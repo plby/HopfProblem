@@ -1,0 +1,19 @@
+import HopfProblem.PeriodTorusLineBundleClassificationFourierBasic
+import HopfProblem.PeriodTorusLineBundleClassificationFourierDerivative
+import HopfProblem.PeriodTorusLineBundleClassificationFourierWeights
+import HopfProblem.PeriodTorusLineBundleClassificationFourierDecay
+import HopfProblem.PeriodTorusLineBundleClassificationFourierSummability
+import HopfProblem.PeriodTorusLineBundleClassificationFourierSymbolMode
+import HopfProblem.PeriodTorusLineBundleClassificationFourierPeriod
+import HopfProblem.PeriodTorusLineBundleClassificationFourierPeriodCoordinates
+import HopfProblem.PeriodTorusLineBundleClassificationFourierDescent
+
+/-!
+# Fourier prerequisites on the actual torus and period lattice
+
+This family proves the directional derivative coefficient formula, rapid
+decay and polynomially weighted absolute summability from actual smoothness,
+and uniform Fourier reconstruction. The period-coordinate Dolbeault symbols
+are computed by genuine differentiation and satisfy proved ellipticity bounds.
+No periodic Dolbeault solver, Hodge theorem, or factor normal form is assumed.
+-/

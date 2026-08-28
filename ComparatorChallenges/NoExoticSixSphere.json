@@ -1,0 +1,7 @@
+{
+  "challenge_module": "ComparatorChallenges.NoExoticSixSphere",
+  "solution_module": "NoExoticSixSphere",
+  "theorem_names": ["NoExoticSixSphere.no_exotic_six_sphere"],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "enable_nanoda": true
+}

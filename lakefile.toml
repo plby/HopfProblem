@@ -1,6 +1,12 @@
 name = "HopfProblem"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution"]
+defaultTargets = ["Solutions", "ComparatorChallenges"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
 
 [[require]]
 name = "Comparator"
@@ -13,7 +19,19 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.33.0"
 
 [[lean_lib]]
-name = "Challenge"
+name = "Solutions"
+roots = [
+  "HomotopyGroupsOfSpheres",
+  "HopfProblem",
+  "NoExoticSixSphere",
+  "SmoothSixDPoincare"
+]
 
 [[lean_lib]]
-name = "Solution"
+name = "ComparatorChallenges"
+roots = [
+  "ComparatorChallenges.HomotopyGroupsOfSpheres",
+  "ComparatorChallenges.HopfProblem",
+  "ComparatorChallenges.NoExoticSixSphere",
+  "ComparatorChallenges.SmoothSixDPoincare"
+]
