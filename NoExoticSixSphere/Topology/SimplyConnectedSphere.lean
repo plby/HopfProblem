@@ -14,7 +14,7 @@ Authors: Sebastian Kumar
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import Wikipedia.NoExoticSixSphere.Topology.VanKampen
+public import NoExoticSixSphere.Topology.VanKampen
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 

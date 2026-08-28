@@ -13,7 +13,7 @@ Authors: Sebastian Kumar
 -/
 module
 
-public import Wikipedia.NoExoticSixSphere.Topology.Compat
+public import NoExoticSixSphere.Topology.Compat
 
 /-!
 # The van Kampen Theorem

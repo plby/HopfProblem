@@ -1,5 +1,5 @@
 import
-  Wikipedia.HopfProblem.SpecialPeriodsThreefoldCanonicalPushforwardRelativeNormalizedContraction
+  HopfProblem.SpecialPeriodsThreefoldCanonicalPushforwardRelativeNormalizedContraction
 
 /-!
 # The literal finite formula for the normalized relative canonical section

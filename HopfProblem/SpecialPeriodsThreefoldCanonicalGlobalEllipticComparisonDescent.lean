@@ -1,5 +1,5 @@
 import
-  Wikipedia.HopfProblem.SpecialPeriodsThreefoldCanonicalGlobalEllipticComparisonDescentCovariance
+  HopfProblem.SpecialPeriodsThreefoldCanonicalGlobalEllipticComparisonDescentCovariance
 import HopfProblem.SpecialPeriodsThreefoldCanonicalSectionsSpecial
 
 /-!
