@@ -21,6 +21,9 @@ import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
+import Center.Native.LatticeTableHigher
+import Center.Native.CyclicCohomology
+import Center.Native.RankOne
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -233,3 +236,44 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Placeholders
 #check @Center.Native.nativeCarrier
 #print axioms Center.Native.nativeCarrier
+
+/-! ## `Center.Native.LatticeTableHigher` -/
+
+#check @Center.Native.wedge2_T₁
+#print axioms Center.Native.wedge2_T₁
+#check @Center.Native.wedge2_invariant_iff
+#print axioms Center.Native.wedge2_invariant_iff
+#check @Center.Native.wedge3_invariant_iff
+#print axioms Center.Native.wedge3_invariant_iff
+#check @Center.Native.mem_wedge2CoinvariantRelations_iff
+#print axioms Center.Native.mem_wedge2CoinvariantRelations_iff
+#check @Center.Native.coinvariantFunctional_q
+#print axioms Center.Native.coinvariantFunctional_q
+
+/-! ## `Center.Native.CyclicCohomology` -/
+
+#check @Center.Native.smul_v₁_not_mem_range_N₁
+#print axioms Center.Native.smul_v₁_not_mem_range_N₁
+#check @Center.Native.smul_v₂_not_mem_range_N₂
+#print axioms Center.Native.smul_v₂_not_mem_range_N₂
+#check @Center.Native.three_smul_v₁_mem_range_N₁
+#print axioms Center.Native.three_smul_v₁_mem_range_N₁
+#check @Center.Native.extendsOverBothCaps_iff
+#print axioms Center.Native.extendsOverBothCaps_iff
+#check @Center.Native.clutching_sum
+#print axioms Center.Native.clutching_sum
+
+/-! ## `Center.Native.RankOne` -/
+
+#check @Center.Native.rankOne_relations_imply
+#print axioms Center.Native.rankOne_relations_imply
+#check @Center.Native.rankOne_model
+#print axioms Center.Native.rankOne_model
+#check @Center.Native.rankOneCharacter_surjective
+#print axioms Center.Native.rankOneCharacter_surjective
+#check @Center.Native.rankOneCharacter_injective
+#print axioms Center.Native.rankOneCharacter_injective
+#check @Center.Native.rankOnePresentedGroup_equiv
+#print axioms Center.Native.rankOnePresentedGroup_equiv
+#check @Center.Native.rankOnePresentedGroup_subsingleton_iff
+#print axioms Center.Native.rankOnePresentedGroup_subsingleton_iff

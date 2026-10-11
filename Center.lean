@@ -16,6 +16,9 @@ import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
+import Center.Native.LatticeTableHigher
+import Center.Native.CyclicCohomology
+import Center.Native.RankOne
 
 /-!
 # `Center`: material specific to the center construction

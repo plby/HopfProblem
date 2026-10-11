@@ -18,11 +18,20 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `native_threeStepCircuit` and `mathoverflow_1973_of_native` (`Center/reports/native/STAGE-3.md`,
   register `Center/Native/PLACEHOLDERS.md`, 11 entries).
 
+- Stage 4 (arithmetic part): `Center/Native/{LatticeTableHigher,CyclicCohomology,RankOne}.lean` —
+  Lemma 4.3 in degrees 2, 3; the orders 3, 4 of the extension classes and the `12`; the clutching
+  sum; the rank-one shadow `RankOneGroup ℓ₀ ≅ ℤ/|12ℓ₀-1|` (`Center/reports/native/STAGE-4.md`).
+
 ## In progress
-- Stage 4: the forward lower page (cyclic-group cohomology of the lattice, the degree-2/3 tables).
+- nothing; the seat stopped here (hand-back).
 
 ## Next
-- Shrinking the register: P1 (freeness) is the nearest; P9/P10 (page) are Stage 4.
+- Shrinking the register (`Center/Native/PLACEHOLDERS.md`): rank-`n` refactor of `Torus`/`OpenCenter`
+  so the rank-one instance runs first; then P1 (freeness: free-product torsion + Lemma 2.4), P9 (the
+  native projection and its Leray page), P5 (`π₁(X°) = DeckGroup` from the covering).
+- Owner decisions: `Center/Proof/Compat/` (keep or migrate to Mathlib twins); the `ℓ`-dependent page
+  for a non-vacuous `W2`; moving the generic recognition stock (`Hopf.Recognition`,
+  `Hopf.Proof.Recognition`, `Hopf.SphereTopology`, the Morse pieces: the 437 constants) to `Lib`.
 
 ## Blocked
 - nothing yet.
