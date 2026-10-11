@@ -132,6 +132,7 @@ import W4W1.CenterNativeComplexAtlas
 import W4W1.CenterNativeBridge
 import W4W1.CarrierCircuit
 import W4W1.LegacyCarrier
+import W4W1.NativeCircuit
 import W4W1.NativeCornerThree
 import W4W1.NativeCornerFour
 import W4W1.NativeStraightSides

@@ -16,6 +16,11 @@ import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable
 import Center.Native.Carrier
+import Center.Native.HomeomorphAction
+import Center.Native.HyperbolicBase
+import Center.Native.OpenCenter
+import Center.Native.CuspShear
+import Center.Native.ClosedCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -174,3 +179,57 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Carrier.w2_to_w3
 #check @Center.Carrier.w3_to_w2
 #print axioms Center.Carrier.w3_to_w2
+
+/-! ## `Center.Native.HyperbolicBase` -/
+
+#check @Center.Native.rot_mul
+#print axioms Center.Native.rot_mul
+#check @Center.Native.ell₁_pow_three
+#print axioms Center.Native.ell₁_pow_three
+#check @Center.Native.ell₂_pow_four
+#print axioms Center.Native.ell₂_pow_four
+#check @Center.Native.trace_ell₁_mul_ell₂
+#print axioms Center.Native.trace_ell₁_mul_ell₂
+#check @Center.Native.sl2_sq_eq
+#print axioms Center.Native.sl2_sq_eq
+#check @Center.Native.sl_neg_one_smul
+#print axioms Center.Native.sl_neg_one_smul
+#check @Center.Native.baseAction
+#print axioms Center.Native.baseAction
+
+/-! ## `Center.Native.OpenCenter` -/
+
+#check @Center.Native.liftHomeo₁_mul_translation
+#print axioms Center.Native.liftHomeo₁_mul_translation
+#check @Center.Native.liftHomeo₂_mul_translation
+#print axioms Center.Native.liftHomeo₂_mul_translation
+#check @Center.Native.liftHomeo₁_pow_three
+#print axioms Center.Native.liftHomeo₁_pow_three
+#check @Center.Native.liftHomeo₂_pow_four
+#print axioms Center.Native.liftHomeo₂_pow_four
+#check @Center.Native.OpenCenter
+#print axioms Center.Native.OpenCenter
+#check @Center.Native.OpenCenterHypotheses.t2Space
+#print axioms Center.Native.OpenCenterHypotheses.t2Space
+#check @Center.Native.OpenCenterHypotheses.isCoveringMap
+#print axioms Center.Native.OpenCenterHypotheses.isCoveringMap
+
+/-! ## `Center.Native.CuspShear` -/
+
+#check @Center.Native.shearVector_succ
+#print axioms Center.Native.shearVector_succ
+#check @Center.Native.shearHomeo_comm_glueHomeo
+#print axioms Center.Native.shearHomeo_comm_glueHomeo
+#check @Center.Native.cuspShear
+#print axioms Center.Native.cuspShear
+#check @Center.Native.continuous_cuspShear
+#print axioms Center.Native.continuous_cuspShear
+
+/-! ## `Center.Native.ClosedCenter` -/
+
+#check @Center.Native.ClosedCenter
+#print axioms Center.Native.ClosedCenter
+#check @Center.Native.Placeholders
+#print axioms Center.Native.Placeholders
+#check @Center.Native.nativeCarrier
+#print axioms Center.Native.nativeCarrier

@@ -11,6 +11,11 @@ import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable
 import Center.Native.Carrier
+import Center.Native.HomeomorphAction
+import Center.Native.HyperbolicBase
+import Center.Native.OpenCenter
+import Center.Native.CuspShear
+import Center.Native.ClosedCenter
 
 /-!
 # `Center`: material specific to the center construction

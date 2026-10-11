@@ -174,6 +174,19 @@ theorem T₀_sub_one_sq : (T₀ - 1) * (T₀ - 1) = 0 := by decide
 /-- `M₀ - I` squares to zero. -/
 theorem M₀_sub_one_sq : (M₀ - 1) * (M₀ - 1) = 0 := by decide
 
+/-- The inverse of the cusp monodromy, `M₀⁻¹ = 2 - M₀ = A₁ A₂`. -/
+def M₀inv : M4 :=
+  !![ 1,  0, 0, 0;
+      0,  1, 0, 0;
+      0, -1, 1, 0;
+      1,  0, 0, 1]
+
+theorem M₀_mul_M₀inv : M₀ * M₀inv = 1 := by decide
+
+theorem M₀inv_mul_M₀ : M₀inv * M₀ = 1 := by decide
+
+theorem M₀inv_eq_A₁_mul_A₂ : M₀inv = A₁ * A₂ := by decide
+
 /-- `B₀` is unimodular (`det B₀ = 1`). -/
 theorem B₀_det : B₀.det = 1 := by decide
 
