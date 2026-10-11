@@ -15,6 +15,7 @@ import Center.Native.TriangleGroup
 import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable
+import Center.Native.Carrier
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -158,3 +159,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.mem_coinvariantRelations_iff
 #check @Center.Native.hiddenKernelRelation_iff
 #print axioms Center.Native.hiddenKernelRelation_iff
+
+/-! ## `Center.Native.Carrier` -/
+
+#check @Center.Native.w4_to_w3
+#print axioms Center.Native.w4_to_w3
+#check @Center.Native.w3_to_w4
+#print axioms Center.Native.w3_to_w4
+#check @Center.Carrier
+#print axioms Center.Carrier
+#check @Center.Carrier.w1_to_w2
+#print axioms Center.Carrier.w1_to_w2
+#check @Center.Carrier.w2_to_w3
+#print axioms Center.Carrier.w2_to_w3
+#check @Center.Carrier.w3_to_w2
+#print axioms Center.Carrier.w3_to_w2

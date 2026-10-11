@@ -1,0 +1,114 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+
+import Hopf.Proof.Recognition
+import Shared.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
+import Center.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
+import Lib.Topology.Homotopy.RelativeDiskLifting
+import Center.Native.Carrier
+
+/-!
+# The world circuit for an arbitrary carrier
+
+For any `Center.Carrier` (the receipt list of `Center/Native/Carrier.lean`) the six directed
+arrows of the circuit hold.  The four arrows `W4 ↔ W3`, `W3 → W2`, `W2 → W3`, `W1 → W2` are
+proved in `Center/Native/Carrier.lean`; this module adds `W2 → W1`, which is the paper's
+Prop. 4.12 in the topological form used by `W4W1`: simple connectivity forces `ℓ = 0`, the
+homology receipts and Hurewicz–Whitehead give a homotopy equivalence with `S⁶`, and the smooth
+six-dimensional recognition theorem `homeomorphic_sixSphere_of_homotopySixSphere` of
+`Hopf/Proof/Recognition.lean` (generic Morse theory, not a fact about the old threefold)
+turns it into a homeomorphism.
+
+The proof is the one of `W4W1/WorldCircuitCoreB.lean` with the concrete zero center replaced
+by the carrier's zero member.
+-/
+
+open scoped Topology ContinuousMap ContDiff Manifold
+
+namespace Center.Carrier
+
+open Center.Native
+
+universe v
+
+variable (C : Center.Carrier.{v})
+
+/-- Given simple connectivity, the zero member admits a sphere map realizing its top class and
+lifting relative disks through dimension six (the paper's Hurewicz–Whitehead step). -/
+theorem exists_sphereMap_with_relativeDiskLifting
+    (hsc : SimplyConnectedSpace (C.Space 0)) (x : C.Space 0) :
+    ∃ f : C(SphereCube.Sphere 6, C.Space 0),
+      f (SphereCube.point 6) = x ∧
+      SingularMayerVietoris.singularHomologyMap f 6
+        (Hurewicz.cubeHomologyClass (SphereCube.quotientLoop 6)) =
+          C.homologySixEquiv.symm 1 ∧
+      Function.Bijective (SingularMayerVietoris.singularHomologyMap f 6) ∧
+      Function.Bijective (SixthHurewicz.homotopyMap f (SphereCube.point 6)) ∧
+      FiniteCells.RelativeDiskLifting f 6 := by
+  let := hsc
+  have hM : ∀ k, 0 < k → k < 6 → ∀ y : C.Space 0, Subsingleton (π_ k (C.Space 0) y) := by
+    intro k hk hk6 y
+    by_cases hk1 : k = 1
+    · subst k
+      exact (HomotopyGroup.pi1EquivFundamentalGroup).injective.subsingleton
+    · exact Hurewicz.pi_subsingleton_of_homology_vanishing y 6
+        (fun j hj hj6 => C.homology_subsingleton j (by omega) hj6) k (by omega) hk6
+  obtain ⟨f, hpoint, hclass, hH6, hpi6⟩ :=
+    SixthHurewicz.exists_sphereMap_of_homologySixEquiv
+      (fun k hk hk6 y => hM k (by omega) hk6 y) x C.homologySixEquiv
+  let : SimplyConnectedSpace (SphereCube.Sphere 6) := EuclideanSphere.simplyConnectedSpace 4
+  have hS : ∀ k, 0 < k → k < 6 → ∀ y : SphereCube.Sphere 6,
+      Subsingleton (π_ k (SphereCube.Sphere 6) y) := by
+    intro k hk hk6 y
+    by_cases hk1 : k = 1
+    · subst k
+      exact (HomotopyGroup.pi1EquivFundamentalGroup).injective.subsingleton
+    · exact Hurewicz.sphere_pi_subsingleton_of_lt 6 k (by omega) hk6 y
+  exact ⟨f, hpoint, hclass, hH6, hpi6,
+    TopCellLifting.relativeDiskLifting_of_pi_vanishing_of_surjective
+      f (SphereCube.point 6) hS hM hpi6.2⟩
+
+/-- A simply connected zero member is homeomorphic to the six-sphere (the paper's Prop. 4.12
+in topological form). -/
+theorem w1_zero_of_simplyConnected (hsc : SimplyConnectedSpace (C.Space 0)) :
+    W1 (C.Space 0) := by
+  let := hsc
+  let x : C.Space 0 := Classical.choice inferInstance
+  obtain ⟨f, _hpoint, _hclass, hH6, _hpi6, hLift⟩ :=
+    C.exists_sphereMap_with_relativeDiskLifting hsc x
+  have hBuilt : FiniteCells.Built 6 (C.Space 0) := by
+    simpa only [C.finrank_model] using
+      (MorseCells.built_of_compact_smooth_manifold (E := C.Model) (M := C.Space 0))
+  obtain ⟨g, hfg⟩ := FiniteCells.mapsLift_of_built f hLift hBuilt
+    (ContinuousMap.id (C.Space 0))
+  have hgf := Hurewicz.right_inverse_is_left_inverse (m := 4) f g hH6.1 hfg
+  let h : SphereCube.Sphere 6 ≃ₕ C.Space 0 :=
+    { toFun := f, invFun := g, left_inv := hgf, right_inv := hfg }
+  exact homeomorphic_sixSphere_of_homotopySixSphere C.Model (C.Space 0) C.finrank_model h.symm
+
+/-- `W2 → W1`: simple connectivity forces zero framing and supplies the recognition
+hypothesis. -/
+theorem w2_to_w1 (ℓ : ℤ) : W2 (C.Space ℓ) C.page → W1 (C.Space ℓ) := by
+  intro hW2
+  obtain rfl : ℓ = 0 := C.ell_eq_zero_of_simplyConnected ℓ hW2.1
+  exact C.w1_zero_of_simplyConnected hW2.1
+
+/-- The six directed arrows of the circuit for an arbitrary carrier. -/
+theorem threeStepCircuit (ℓ : ℤ) :
+    (W4 ℓ → W3 ℓ) ∧
+    (W3 ℓ → W2 (C.Space ℓ) C.page) ∧
+    (W2 (C.Space ℓ) C.page → W1 (C.Space ℓ)) ∧
+    (W1 (C.Space ℓ) → W2 (C.Space ℓ) C.page) ∧
+    (W2 (C.Space ℓ) C.page → W3 ℓ) ∧
+    (W3 ℓ → W4 ℓ) :=
+  ⟨w4_to_w3 ℓ, C.w3_to_w2 ℓ, C.w2_to_w1 ℓ, C.w1_to_w2 ℓ, C.w2_to_w3 ℓ, w3_to_w4 ℓ⟩
+
+/-- The source member is homeomorphic to the six-sphere: `W4 0` holds, so the circuit gives
+`W1 (Space 0)`. -/
+theorem w1_zero : W1 (C.Space 0) :=
+  (C.threeStepCircuit 0).2.2.1 ((C.threeStepCircuit 0).2.1 (w4_to_w3 0 ((w4_iff 0).mpr rfl)))
+
+end Center.Carrier

@@ -28,8 +28,11 @@ theorem:
   is derived from that vanishing through the abutment, not computed forward;
 * the generic six-dimensional recognition theorem is `Hopf.Proof.Recognition`.
 
-`Hopf.Final` is not in the closure.  `W1` is a homeomorphism to the six-sphere; no
-diffeomorphism is claimed.  The complex structure on the six-sphere is the
+`Hopf.Final` is not in the closure.  The theorem is proved through the carrier interface
+`Center.Carrier` (`Center/Native/Carrier.lean`): the `W4W1` receipts instantiate the interface
+in `W4W1/LegacyCarrier.lean`, and the six arrows follow from the generic
+`Center.Carrier.threeStepCircuit` (`W4W1/CarrierCircuit.lean`).  `W1` is a homeomorphism to the
+six-sphere; no diffeomorphism is claimed.  The complex structure on the six-sphere is the
 separate `CenterNativeComplexAtlas.mathoverflow_1973_native`, not exported here.
 
 The final theorem is added only with a complete, elaborating proof.  This file deliberately
@@ -42,8 +45,9 @@ open W4W1.CenterBaseCohomologicalDimension (baseUnitSheaf_hasProjectiveDimension
 namespace W4W1
 
 /-- The six directed arrows of the circuit for each integer family parameter, on the lower
-page of the zero center.  `W1` is a homeomorphism to the topological six-sphere; no smooth or
-analytic realization and no complex structure on the six-sphere is asserted here. -/
+page of the zero center, obtained from the carrier interface instantiated by the old threefold.
+`W1` is a homeomorphism to the topological six-sphere; no smooth or analytic realization and no
+complex structure on the six-sphere is asserted here. -/
 theorem threeStepCircuit (ell : ℤ) :
     (W4W1.W4 ell → W4W1.W3 ell) ∧
     (W4W1.W3 ell → W4W1.W2 (W4W1.CenterFamily.CenterSpace ell)
@@ -57,6 +61,6 @@ theorem threeStepCircuit (ell : ℤ) :
     (W4W1.W2 (W4W1.CenterFamily.CenterSpace ell)
       (lowerPage baseUnitSheaf_hasProjectiveDimensionLT_three) → W4W1.W3 ell) ∧
     (W4W1.W3 ell → W4W1.W4 ell) :=
-  W4W1.CenterBaseCohomologicalDimension.fullCircuit ell
+  W4W1.LegacyCarrier.legacyCarrier_threeStepCircuit ell
 
 end W4W1

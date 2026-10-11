@@ -10,6 +10,7 @@ import Center.Native.TriangleGroup
 import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable
+import Center.Native.Carrier
 
 /-!
 # `Center`: material specific to the center construction
