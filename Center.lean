@@ -3,6 +3,8 @@ import Center.Proof.AlgebraicTopology.FundamentalGroup.VanKampen.FiniteStarChara
 import Center.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Center.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Center.Proof.Topology.Sheaves.Cohomology.SphereTwo
+import Center.Proof.Compat.Contragredient
+import Center.Proof.Compat.LerayDegreeZero
 
 /-!
 # `Center`: material specific to the center construction

@@ -8,6 +8,8 @@ import Center.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Center.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Center.Proof.Algebra.Group.ResidualRelations
 import Center.Proof.AlgebraicTopology.FundamentalGroup.VanKampen.FiniteStarCharacter
+import Center.Proof.Compat.Contragredient
+import Center.Proof.Compat.LerayDegreeZero
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -66,3 +68,21 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check FundamentalGroup.VanKampen.exists_stageCharacter
 #print axioms FundamentalGroup.VanKampen.exists_stageCharacter
+
+/-! ## `Center.Proof.Compat.Contragredient` -/
+
+#check @LinearRepresentation.ofMultiplicativeEquiv
+#print axioms LinearRepresentation.ofMultiplicativeEquiv
+#check @LinearRepresentation.ofMultiplicative
+#print axioms LinearRepresentation.ofMultiplicative
+#check @LinearRepresentation.contragredient
+#print axioms LinearRepresentation.contragredient
+#check @LinearRepresentation.freeGroup_invariant_iff
+#print axioms LinearRepresentation.freeGroup_invariant_iff
+
+/-! ## `Center.Proof.Compat.LerayDegreeZero` -/
+
+#check @CategoryTheory.Sheaf.Leray.higherDirectImageZeroIsoPushforward
+#print axioms CategoryTheory.Sheaf.Leray.higherDirectImageZeroIsoPushforward
+#check @CategoryTheory.Sheaf.Leray.higherDirectImageZeroSheafIsoPushforward
+#print axioms CategoryTheory.Sheaf.Leray.higherDirectImageZeroSheafIsoPushforward
