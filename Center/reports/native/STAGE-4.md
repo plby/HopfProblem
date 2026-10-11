@@ -61,3 +61,24 @@ attacked so that the rank-one instance can be run through the covering-space pla
 * `lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9580 jobs).`
 * 84 probes in `Center/Proof/AxiomAudit.lean`, all `⊆ [propext, Classical.choice, Quot.sound]`.
 * `grep -rnE '^(public )?import (Hopf|W4W1)' Center/ Center.lean` → 0; no `sorry`/`axiom`/`opaque` in `Center/Native/`.
+
+## Final check lines (head `3d466ff2`, 2026-10-12)
+
+* `lake build Lib Shared Center` → `Build completed successfully (9433 jobs).`
+* `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9462 jobs).`;
+  `#print axioms Mathoverflow1973.mathoverflow_1973` → standard.
+* `lake build W4W1` → `Build completed successfully (9573 jobs).`; `lake env lean W4-W1-Solution.lean`
+  silent; `#print axioms W4W1.threeStepCircuit`, `W4W1.CenterBaseCohomologicalDimension.fullCircuit`,
+  `W4W1.CenterNativeComplexAtlas.mathoverflow_1973_native`, `Center.Native.native_threeStepCircuit`,
+  `Center.Native.mathoverflow_1973_of_native` → all `[propext, Classical.choice, Quot.sound]`.
+* `lake build Center.Proof.AxiomAudit Lib.AxiomAudit Shared.Proof.AxiomAudit Unused` → green; the 84
+  Center probes: 74 `[propext, Classical.choice, Quot.sound]`, 8 `[propext, Quot.sound]`, 2 `[propext]`.
+* `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 123 <= baseline 1648`.
+* Isolation greps (`Lib` ↛ `Shared|Hopf|Center|W4W1`; `Shared` ↛ `Hopf|Center|W4W1`; `Hopf`/`S6`/roots ↛
+  `Center|W4W1`; `Center` ↛ `Hopf|W4W1`) → all 0.
+* `W4W1` files importing `Hopf`: **22** = the 21 inherited ones + `W4W1/CarrierCircuit.lean`
+  (`Hopf.Proof.Recognition`, the generic six-dimensional recognition theorem).
+* No `sorry`/`axiom`/`opaque`/`native_decide` in `Center/` or the new `W4W1` modules.
+* Closure counts (`scripts/closure_count.lean`, `Hopf.*` modules): `W4W1.threeStepCircuit` 15,248 (Stage 0,
+  unchanged by Stage 2); `Center.Carrier.threeStepCircuit` 437; `Center.Native.native_threeStepCircuit`
+  437; `Center.Native.mathoverflow_1973_of_native` 437 — all 437 are the generic recognition stock.
