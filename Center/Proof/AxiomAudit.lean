@@ -10,6 +10,11 @@ import Center.Proof.Algebra.Group.ResidualRelations
 import Center.Proof.AlgebraicTopology.FundamentalGroup.VanKampen.FiniteStarCharacter
 import Center.Proof.Compat.Contragredient
 import Center.Proof.Compat.LerayDegreeZero
+import Center.Native.Lattice
+import Center.Native.TriangleGroup
+import Center.Native.Torus
+import Center.Native.EulerClass
+import Center.Native.LatticeTable
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -86,3 +91,70 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms CategoryTheory.Sheaf.Leray.higherDirectImageZeroIsoPushforward
 #check @CategoryTheory.Sheaf.Leray.higherDirectImageZeroSheafIsoPushforward
 #print axioms CategoryTheory.Sheaf.Leray.higherDirectImageZeroSheafIsoPushforward
+
+/-! ## `Center.Native.Lattice` -/
+
+#check @Center.Native.A₁_pow_three
+#print axioms Center.Native.A₁_pow_three
+#check @Center.Native.A₂_pow_four
+#print axioms Center.Native.A₂_pow_four
+#check @Center.Native.A₁_transpose_mul_T₁
+#print axioms Center.Native.A₁_transpose_mul_T₁
+#check @Center.Native.A₁_norm_eγ
+#print axioms Center.Native.A₁_norm_eγ
+#check @Center.Native.γ_A₁_pow
+#print axioms Center.Native.γ_A₁_pow
+#check @Center.Native.M₀_sub_one_mulVec
+#print axioms Center.Native.M₀_sub_one_mulVec
+
+/-! ## `Center.Native.TriangleGroup` -/
+
+#check @Center.Native.MonoidHom.ofPowEqOne
+#print axioms Center.Native.MonoidHom.ofPowEqOne
+#check @Center.Native.Γ.hom_ext
+#print axioms Center.Native.Γ.hom_ext
+#check @Center.Native.homologyRep
+#print axioms Center.Native.homologyRep
+#check @Center.Native.homologyRep_a₀
+#print axioms Center.Native.homologyRep_a₀
+#check @Center.Native.homologyRep_transpose_mul_cohomologyRep
+#print axioms Center.Native.homologyRep_transpose_mul_cohomologyRep
+#check @Center.Native.γ_homologyRep
+#print axioms Center.Native.γ_homologyRep
+
+/-! ## `Center.Native.Torus` -/
+
+#check @Center.Native.intAct_mul
+#print axioms Center.Native.intAct_mul
+#check @Center.Native.affineCap_iterate
+#print axioms Center.Native.affineCap_iterate
+#check @Center.Native.capMap₁_iterate_ne
+#print axioms Center.Native.capMap₁_iterate_ne
+#check @Center.Native.capMap₂_iterate_ne
+#print axioms Center.Native.capMap₂_iterate_ne
+#check @Center.Native.capMap₁_iterate_three
+#print axioms Center.Native.capMap₁_iterate_three
+#check @Center.Native.capMap₂_iterate_four
+#print axioms Center.Native.capMap₂_iterate_four
+#check @Center.Native.continuous_capMap₁
+#print axioms Center.Native.continuous_capMap₁
+
+/-! ## `Center.Native.EulerClass` -/
+
+#check @Center.Native.det_R
+#print axioms Center.Native.det_R
+#check @Center.Native.p_isUnit_iff
+#print axioms Center.Native.p_isUnit_iff
+#check @Center.Native.R_isUnit_iff
+#print axioms Center.Native.R_isUnit_iff
+#check @Center.Native.twelve_mul_euler
+#print axioms Center.Native.twelve_mul_euler
+
+/-! ## `Center.Native.LatticeTable` -/
+
+#check @Center.Native.invariant_iff
+#print axioms Center.Native.invariant_iff
+#check @Center.Native.mem_coinvariantRelations_iff
+#print axioms Center.Native.mem_coinvariantRelations_iff
+#check @Center.Native.hiddenKernelRelation_iff
+#print axioms Center.Native.hiddenKernelRelation_iff

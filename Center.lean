@@ -5,12 +5,19 @@ import Center.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Center.Proof.Topology.Sheaves.Cohomology.SphereTwo
 import Center.Proof.Compat.Contragredient
 import Center.Proof.Compat.LerayDegreeZero
+import Center.Native.Lattice
+import Center.Native.TriangleGroup
+import Center.Native.Torus
+import Center.Native.EulerClass
+import Center.Native.LatticeTable
 
 /-!
 # `Center`: material specific to the center construction
 
 `Center/Proof/` holds declarations that only the center construction (the `W4W1` development of
-branch `center-solution`) needs and that are not library mathematics.  They were moved here
+branch `center-solution`) needs and that are not library mathematics.  `Center/Native/` holds the
+native center: the lattice data, the orbifold group and its representations, the fibre torus and
+cap maps, the charges, and the carrier interface of the world circuit.  They were moved here
 verbatim from `Hopf/Proof/`, whose old proof is frozen.  A module of `Center` imports Mathlib,
 `Lib` and `Shared` only; `Center` never imports `Hopf`, `Hopf` never imports `Center`, and `Lib`
 imports neither.  `Center/Proof/AxiomAudit.lean` probes the tree and is not imported here.
