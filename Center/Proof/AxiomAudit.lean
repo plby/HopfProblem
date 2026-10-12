@@ -20,6 +20,7 @@ import Center.Native.Carrier
 import Center.Native.HomeomorphAction
 import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
+import Center.Native.DeckGroupStructure
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
@@ -305,3 +306,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.LatticeData.liftHomeo₁_mul_translation
 #check @Center.Native.LatticeData.OpenCenterHypotheses.isCoveringMap
 #print axioms Center.Native.LatticeData.OpenCenterHypotheses.isCoveringMap
+
+/-! ## `Center.Native.DeckGroupStructure` -/
+
+#check @Center.Native.LatticeData.torusAction
+#print axioms Center.Native.LatticeData.torusAction
+#check @Center.Native.LatticeData.linRep
+#print axioms Center.Native.LatticeData.linRep
+#check @Center.Native.LatticeData.AffineLift
+#print axioms Center.Native.LatticeData.AffineLift
+#check @Center.Native.LatticeData.deckGroup_le_affineLift
+#print axioms Center.Native.LatticeData.deckGroup_le_affineLift
+#check @Center.Native.BaseFixedPointConjugate
+#print axioms Center.Native.BaseFixedPointConjugate
+#check @Center.Native.LatticeData.isCancelSMul_of_baseFixedPointConjugate
+#print axioms Center.Native.LatticeData.isCancelSMul_of_baseFixedPointConjugate
+#check @Center.Native.LatticeData.OpenCenterHypotheses.ofBase
+#print axioms Center.Native.LatticeData.OpenCenterHypotheses.ofBase

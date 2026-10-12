@@ -30,8 +30,12 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 3: rank-`n` refactor (`LatticeData n`, generic `Torus`/`OpenCenter`, instances
   `paperData`, `rankOneData`; `Center/reports/native/ITEM-3.md`).
 
+- Round 2, items 4–5: `DeckGroupStructure.lean` — `DeckGroup ≤ AffineLift`, freeness of the deck
+  action for every rank from the base statement P1′ (`BaseFixedPointConjugate`); the rank-one
+  instance goes through the same generic statements (`Center/reports/native/ITEM-5.md`).
+
 ## In progress
-- Round 2, items 4–5: the rank-one instance through P1/P2/P5; the reduction of P1 to its base side.
+- Round 2, item 6: the native projection `OpenCenter → ℍ/Γ` (P9, first half).
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.

@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Center.Native.OpenCenter
+import Center.Native.DeckGroupStructure
 import Center.Native.CuspShear
 import Center.Native.Carrier
 
@@ -84,8 +85,11 @@ structure ClosedCenter.Receipts (X : ClosedCenter) : Prop where
 /-- All hypotheses under which the native center runs the circuit.  Each field is a registered
 placeholder of `Center/Native/PLACEHOLDERS.md`. -/
 structure Placeholders where
-  /-- Freeness and proper discontinuity of `DeckGroup` on `ℍ × ℝ⁴`. -/
-  openCenter : OpenCenterHypotheses
+  /-- The base statement behind freeness: a nontrivial element of `Γ` with a fixed point in `ℍ`
+  is conjugate to a power of `a₁` or `a₂` (P1′). -/
+  baseFixedPointConjugate : BaseFixedPointConjugate
+  /-- Proper discontinuity of `DeckGroup` on `ℍ × ℝ⁴` (P2). -/
+  properlyDiscontinuous : ProperlyDiscontinuousSMul DeckGroup (Total 4)
   /-- The closed family (cusp cap and gluing). -/
   closed : ClosedCenter
   /-- The `π₁` and homology conclusions for the closed family. -/
@@ -94,6 +98,10 @@ structure Placeholders where
   page : ℤ → ThreeColumnPage.Data ℤ
   /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
   lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
+
+/-- The open-center hypotheses (freeness and proper discontinuity) follow from the placeholders. -/
+theorem Placeholders.openCenter (P : Placeholders) : OpenCenterHypotheses :=
+  LatticeData.OpenCenterHypotheses.ofBase paperData P.baseFixedPointConjugate P.properlyDiscontinuous
 
 /-- The native center as carrier data, given the placeholders. -/
 def nativeCarrierData (P : Placeholders) : Center.CarrierData where
