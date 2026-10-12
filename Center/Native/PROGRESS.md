@@ -98,8 +98,20 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-18.md`).
 
 ## In progress
-- Round 6: the covering half of the fundamental domain (the translates of `pingRegion` cover `ℍ`),
-  giving P3c and `ℍ/Γ ≃ ℝ²`, hence `OnePoint (ℍ/Γ) ≃ S²`; then P9's packaging at `ℓ = 0`; then P3b.
+- Report to the owner after this batch (items 17, 18).
+
+## Plan for the covering half of the fundamental domain (next)
+- `U = ⋃_g g Q̄` with `Q = pingRegion`: (A) `U` closed in `ℍ` by local finiteness — the truncated
+  tile `Q̄ ∖ (B_{2R} ∪ B'_{2R})` is compact (its closure in `ℂ` meets `ℝ` only at `±c₁`), proper
+  discontinuity bounds the tiles meeting a compact set through their truncated parts, and the
+  shell argument of `CuspEndProper.lean` bounds the cosets whose horoballs meet it, with finitely
+  many strips of width `1/4` per coset; (B) local tiling at every point of `Q̄`: interior points,
+  edge points (the adjacent tiles `a₂^{±1} Q̄`, `a₁^{±1} Q̄` through the four circle equivalences
+  `|a₂ z ∓ 1| ≷ √2 ↔ |z ± 1| ≷ √2`, `|a₁ z ± c₁| ≤ 2c₁ ↔ …`; the third geodesic at `t₁ i` is the
+  imaginary axis), the vertices `i` (four sectors) and `t₁ i` (three sectors); (C) a geodesic from a
+  point of `Q` to a point outside `U` would leave `U` at a point of `U` with a tiled neighbourhood.
+  Then P3c (the core is the image of the compact truncated tile times the torus) and, further,
+  `ℍ/Γ ≃ ℝ²`.
 
 ## Next
 - P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (needs
