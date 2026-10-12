@@ -179,4 +179,31 @@ theorem continuous_cuspShear (ℓ : ℤ) : Continuous (cuspShear ℓ) :=
 theorem cuspShear_mk (ℓ : ℤ) (p : Torus 4 × ℝ) :
     cuspShear ℓ (Quotient.mk'' p) = Quotient.mk'' (shearHomeo ℓ p) := rfl
 
+theorem toTorus_neg (x : Fin 4 → ℝ) : toTorus (-x) = -toTorus x := by
+  funext i; simp [toTorus]
+
+theorem shearHomeo_neg_shearHomeo (ℓ : ℤ) (p : Torus 4 × ℝ) :
+    shearHomeo (-ℓ) (shearHomeo ℓ p) = p := by
+  simp only [shearHomeo_apply, shearVector_neg, toTorus_neg, add_neg_cancel_right]
+
+theorem cuspShear_neg_cuspShear (ℓ : ℤ) (m : MappingTorus) :
+    cuspShear (-ℓ) (cuspShear ℓ m) = m :=
+  Quotient.inductionOn' m fun p => by
+    rw [cuspShear_mk, cuspShear_mk, shearHomeo_neg_shearHomeo]
+
+/-- The framing shear as a homeomorphism of the mapping torus, with inverse the shear by
+`-ℓ`. -/
+def cuspShearHomeo (ℓ : ℤ) : MappingTorus ≃ₜ MappingTorus where
+  toFun := cuspShear ℓ
+  invFun := cuspShear (-ℓ)
+  left_inv := cuspShear_neg_cuspShear ℓ
+  right_inv m := by
+    have := cuspShear_neg_cuspShear (-ℓ) m
+    rwa [neg_neg] at this
+  continuous_toFun := continuous_cuspShear ℓ
+  continuous_invFun := continuous_cuspShear (-ℓ)
+
+@[simp] theorem cuspShearHomeo_apply (ℓ : ℤ) (m : MappingTorus) :
+    cuspShearHomeo ℓ m = cuspShear ℓ m := rfl
+
 end Center.Native

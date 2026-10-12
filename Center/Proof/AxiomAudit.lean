@@ -29,6 +29,7 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
+import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.Placeholders
@@ -376,6 +377,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.inclusion_cuspEnd
 #check @Center.Native.CuspCapData.Glued.compactSpace
 #print axioms Center.Native.CuspCapData.Glued.compactSpace
+#check @Center.Native.CuspCapData.separated
+#print axioms Center.Native.CuspCapData.separated
+#check @Center.Native.CuspCapData.glued_t2Space
+#print axioms Center.Native.CuspCapData.glued_t2Space
+#check @Center.Native.CuspCapData.Glued.secondCountableTopology
+#print axioms Center.Native.CuspCapData.Glued.secondCountableTopology
+#check @Center.Native.CuspCapData.inclusion_isOpenEmbedding
+#print axioms Center.Native.CuspCapData.inclusion_isOpenEmbedding
+#check @Center.Native.CuspCapData.isCompact_compl_range_inclusion
+#print axioms Center.Native.CuspCapData.isCompact_compl_range_inclusion
 #check @Center.Native.CuspCapData.toClosedCenter
 #print axioms Center.Native.CuspCapData.toClosedCenter
 #check @Center.Native.CuspData
@@ -441,6 +452,25 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #check @Center.Native.HoroballPreciselyInvariant
 #print axioms Center.Native.HoroballPreciselyInvariant
 
+/-! ## `Center.Native.OpenGluing` -/
+
+#check @Center.Native.Glue.mk_eq_mk_iff
+#print axioms Center.Native.Glue.mk_eq_mk_iff
+#check @Center.Native.Glue.isOpenMap_mk
+#print axioms Center.Native.Glue.isOpenMap_mk
+#check @Center.Native.Glue.isOpenEmbedding_inl
+#print axioms Center.Native.Glue.isOpenEmbedding_inl
+#check @Center.Native.Glue.isOpenEmbedding_inr
+#print axioms Center.Native.Glue.isOpenEmbedding_inr
+#check @Center.Native.Glue.t2Space
+#print axioms Center.Native.Glue.t2Space
+#check @Center.Native.Glue.secondCountableTopology
+#print axioms Center.Native.Glue.secondCountableTopology
+#check @Center.Native.Glue.compactSpace
+#print axioms Center.Native.Glue.compactSpace
+#check @Center.Native.Glue.isCompact_compl_range_inl
+#print axioms Center.Native.Glue.isCompact_compl_range_inl
+
 /-! ## `Center.Native.CuspEnd` -/
 
 #check @Center.Native.cuspData_liftHomeo₀
@@ -467,3 +497,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.cuspEnd_isOpenEmbedding
 #check @Center.Native.cuspEnd_image_inner
 #print axioms Center.Native.cuspEnd_image_inner
+#check @Center.Native.cuspEnd_image_inner_le
+#print axioms Center.Native.cuspEnd_image_inner_le
+#check @Center.Native.cuspShearHomeo
+#print axioms Center.Native.cuspShearHomeo

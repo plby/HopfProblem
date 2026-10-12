@@ -555,4 +555,34 @@ theorem cuspEnd_image_inner (R : ℝ) (hR : 0 < R) :
     rw [div_lt_iff₀ (show (0 : ℝ) < cuspHeight p from im_pos _)]
     linarith
 
+/-- The closed inner half `t ≤ 1/2` of the cusp end is the image of the closed horoball
+`{im w ≥ 2R}`. -/
+theorem cuspEnd_image_inner_le (R : ℝ) (hR : 0 < R) :
+    cuspEnd R hR '' {q | (q.2 : ℝ) ≤ 1 / 2} = openCenterMk '' {p : Total 4 | 2 * R ≤ cuspHeight p} := by
+  ext x
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    obtain ⟨y, rfl⟩ := (cuspEndHomeo R hR).surjective q
+    induction y using Quotient.ind with
+    | _ p =>
+    change cuspEndHomeo R hR (cuspEndMk R p) ∈ _ at hq
+    change cuspEnd R hR (cuspEndHomeo R hR (cuspEndMk R p)) ∈ _
+    rw [cuspEnd_cuspEndHomeo]
+    refine ⟨p.1, ?_, rfl⟩
+    change R / cuspHeight p.1 ≤ 1 / 2 at hq
+    show 2 * R ≤ cuspHeight p.1
+    rw [div_le_iff₀ (HoroTotal.height_pos p)] at hq
+    linarith
+  · rintro ⟨p, hp, rfl⟩
+    have hp' : p.1 ∈ horoball R := by
+      show R < (cuspCoord p.1).im
+      have : 2 * R ≤ cuspHeight p := hp
+      change 2 * R ≤ (cuspCoord p.1).im at this
+      linarith
+    refine ⟨cuspEndHomeo R hR (cuspEndMk R ⟨p, hp'⟩), ?_, cuspEnd_cuspEndHomeo R hR ⟨p, hp'⟩⟩
+    change R / cuspHeight p ≤ 1 / 2
+    have : 2 * R ≤ cuspHeight p := hp
+    rw [div_le_iff₀ (show (0 : ℝ) < cuspHeight p from im_pos _)]
+    linarith
+
 end Center.Native

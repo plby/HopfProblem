@@ -66,13 +66,21 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   the base statement P3a (precise invariance of the horoball); P3 = P3a + cap + compact core
   (`Center/reports/native/ITEM-13.md`).
 
+- Round 4, item 14: `OpenGluing.lean` (the gluing lemma for two spaces along a common open
+  subset, generic) and `ClosedCenterGluing.lean` rewritten on it — the topology of
+  `X_ℓ = Glue cuspEnd (collar ∘ s_ℓ)` is proved (compact, Hausdorff from P2′, second countable,
+  `X°` openly embedded with compact complement); **P3′ discharged**.  The old compact-cap form of P3
+  was jointly unsatisfiable with P3′; the cap is now the open cap with a closed outer collar and
+  compact inner cap, and the cusp end has a closed inner half (P3a′)
+  (`Center/reports/native/ITEM-14.md`).
+
 ## In progress
-- Round 4, P3′: the gluing lemma (Hausdorff, second countable, open embedding of `X°`, compact
-  complement) for `CuspCapData.Glued ℓ`.
+- Report to the owner after this batch (items 13, 14).
 
 ## Next
-- P9 once the compactified base exists; P2′ (discreteness) is the Poincaré polygon theorem, and
-  P3a, P3c follow from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
+- P3a′ from P3a and P2′ (the horoball shell argument with Mathlib's hyperbolic metric); P9 once the
+  compactified base exists; P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c follow
+  from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
   and `FreeProductTorsion.lean` to `Lib/`.
 

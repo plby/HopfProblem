@@ -6,34 +6,39 @@ Authors: Fabian Franz
 import Mathlib.Topology.Homeomorph.Lemmas
 import Center.Native.ClosedCenter
 import Center.Native.CuspEnd
+import Center.Native.OpenGluing
 
 /-!
 # The closed center as a gluing: `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`
 
 The paper's Construction 2.7 glues the cusp cap `N₀` to the open center `X°` along the mapping
-torus `MT(g₀)` of the affine cusp map `g₀ : x ↦ M₀ x + c₀`, through the standard overlap `φ₀` precomposed with the
-framing shear `s_ℓ`.  This module makes the gluing a definition and isolates what is assumed:
+torus `MT(g₀)` of the affine cusp map `g₀ : x ↦ M₀ x + c₀`, through the standard overlap `φ₀`
+precomposed with the framing shear `s_ℓ`.  This module makes the gluing a definition and proves
+its topology:
 
 * `CuspCapData`: the cusp end of `X°` as an open embedding `cuspEnd : MT(g₀) × (0,1) → X°`
-  (the paper's `φ₀`), the cap `N₀` as a compact Hausdorff second-countable space with an open
-  collar `collar : MT(g₀) × (0,1) → N₀`, and compactness of the complement of the inner half of
-  the cusp end in `X°` (the compact core).  It is **built** (`CuspData.toCuspCapData`) from the
-  placeholder `CuspData` (P3): a horoball radius `R` with precise invariance of `B_R` under
-  `⟨a₀⟩ ≤ Γ` (P3a), the cap with its collar (P3b), and the compact core as the complement of
-  the image of the deeper horoball `B_{2R}` (P3c) — the cusp end itself is the horoball quotient
-  of `Center/Native/CuspEnd.lean`, whose identification with `MT(g₀) × (0,1)` is proved.
-* `Glued D ℓ`: the quotient of `X° ⊕ N₀` identifying `cuspEnd (m, t)` with
-  `collar (cuspShear ℓ m, t)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters here**,
-  so the family is a genuine function of the framing `ℓ`.
-* `GluingHypotheses` (placeholder P3′): the glued space is Hausdorff (the gluing lemma for open
-  embeddings along a common open subset) and second countable; compactness of the glued space is
-  **proved** from the compact core and the compact cap (`Glued.compactSpace`).
-* `ClosedCenter.ofCuspCap`: a `ClosedCenter` from these data together with the smooth structure
-  of the zero member (P4).
+  (the paper's `φ₀`) whose inner half `t ≤ 1/2` is closed (the end is proper) and whose inner
+  half `t < 1/2` has compact complement (the compact core); the **open** cap `N₀` as a Hausdorff
+  second-countable space with an open collar `collar : MT(g₀) × (0,1) → N₀` whose outer half
+  `t ≥ 1/2` is closed and whose outer half `t > 1/2` has compact complement (the inner cap).
+  It is **built** (`CuspData.toCuspCapData`) from the placeholder `CuspData` (P3): a horoball
+  radius `R` with precise invariance of `B_R` under `⟨a₀⟩ ≤ Γ` (P3a), the closedness of the image
+  of the closed horoball `{im w ≥ 2R}` (P3a′), the cap with its collar (P3b), and the compact
+  core as the complement of the image of `B_{2R}` (P3c) — the cusp end itself is the horoball
+  quotient of `Center/Native/CuspEnd.lean`, whose identification with `MT(g₀) × (0,1)` is proved.
+* `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ)`: the gluing of `Center/Native/OpenGluing.lean`
+  along `cuspEnd q ~ collar (s_ℓ q)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters
+  here**, so the family is a genuine function of the framing `ℓ`.
+* The topology of `X_ℓ` is **proved** (the former placeholder P3′): Hausdorff (from the
+  Hausdorffness of `X°`, i.e. P2′, and the gluing lemma with the two closed halves), second
+  countable, compact, with `X° → X_ℓ` an open embedding whose complement (the inner cap) is
+  compact.
+* `CuspCapData.toClosedCenter`: a `ClosedCenter` from these data together with the smooth
+  structure of the zero member (P4).
 
-Compared with the earlier placeholder, `X_ℓ` is now defined and `ℓ` acts through the shear; what
-remains assumed is the horoball identification, the cap, Hausdorffness of the gluing and the
-smooth structure.
+The cap must be the open cap: with a compact cap containing its boundary, a sequence going out
+the collar (`t → 1`) would converge both in `X°` (to the boundary horocycle) and in the cap, and
+the gluing would not be Hausdorff.
 -/
 
 open Topology Set
@@ -49,94 +54,113 @@ structure CuspCapData where
   `g₀` and a collar coordinate (`Center.Native.cuspEnd`, the horoball quotient). -/
   cuspEnd : MappingTorus × Collar → OpenCenter
   cuspEnd_isOpenEmbedding : IsOpenEmbedding cuspEnd
-  /-- The toric cusp cap `N₀`. -/
-  Cap : Type
-  [topologicalSpace : TopologicalSpace Cap]
-  [compactSpace : CompactSpace Cap]
-  [t2Space : T2Space Cap]
-  [secondCountableTopology : SecondCountableTopology Cap]
-  /-- The collar of the boundary of the cap. -/
-  collar : MappingTorus × Collar → Cap
-  collar_isOpenEmbedding : IsOpenEmbedding collar
+  /-- The inner half `t ≤ 1/2` of the cusp end is closed in `X°`: the end is proper. -/
+  isClosed_inner : IsClosed (cuspEnd '' {q | (q.2 : ℝ) ≤ 1 / 2})
   /-- The compact core: the complement of the inner half `t < 1/2` of the cusp end is compact. -/
   isCompact_core : IsCompact (cuspEnd '' {q | (q.2 : ℝ) < 1 / 2})ᶜ
+  /-- The open toric cusp cap `N₀`. -/
+  Cap : Type
+  [topologicalSpace : TopologicalSpace Cap]
+  [t2Space : T2Space Cap]
+  [secondCountableTopology : SecondCountableTopology Cap]
+  /-- The collar of the end of the open cap. -/
+  collar : MappingTorus × Collar → Cap
+  collar_isOpenEmbedding : IsOpenEmbedding collar
+  /-- The outer half `t ≥ 1/2` of the collar is closed in the open cap. -/
+  isClosed_outer : IsClosed (collar '' {q | 1 / 2 ≤ (q.2 : ℝ)})
+  /-- The inner cap, the complement of the outer half `t > 1/2` of the collar, is compact. -/
+  isCompact_innerCap : IsCompact (collar '' {q | 1 / 2 < (q.2 : ℝ)})ᶜ
 
-attribute [instance] CuspCapData.topologicalSpace CuspCapData.compactSpace CuspCapData.t2Space
+attribute [instance] CuspCapData.topologicalSpace CuspCapData.t2Space
   CuspCapData.secondCountableTopology
+
+/-- The open center is second countable (an open quotient of `ℍ × ℝ⁴`). -/
+instance : SecondCountableTopology OpenCenter :=
+  ContinuousConstSMul.secondCountableTopology
 
 namespace CuspCapData
 
 variable (D : CuspCapData)
 
-/-- The gluing relation on `X° ⊕ N₀` for the framing `ℓ`: a point of the cusp end is identified
-with the corresponding point of the collar after the shear `s_ℓ`. -/
-def glueRel (ℓ : ℤ) : OpenCenter ⊕ D.Cap → OpenCenter ⊕ D.Cap → Prop :=
-  fun a b => ∃ q : MappingTorus × Collar,
-    a = Sum.inl (D.cuspEnd q) ∧ b = Sum.inr (D.collar (cuspShear ℓ q.1, q.2))
+/-- The sheared collar `q ↦ collar (s_ℓ q)`: the framing enters here. -/
+def shearedCollar (ℓ : ℤ) : MappingTorus × Collar → D.Cap :=
+  fun q => D.collar (cuspShearHomeo ℓ q.1, q.2)
+
+theorem shearedCollar_isOpenEmbedding (ℓ : ℤ) : IsOpenEmbedding (D.shearedCollar ℓ) :=
+  D.collar_isOpenEmbedding.comp
+    ((cuspShearHomeo ℓ).prodCongr (Homeomorph.refl Collar)).isOpenEmbedding
+
+/-- The shear does not change the collar coordinate. -/
+theorem shearedCollar_image_setOf (ℓ : ℤ) (P : ℝ → Prop) :
+    D.shearedCollar ℓ '' {q | P q.2} = D.collar '' {q | P q.2} := by
+  ext y
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    exact ⟨(cuspShearHomeo ℓ q.1, q.2), hq, rfl⟩
+  · rintro ⟨q, hq, rfl⟩
+    refine ⟨((cuspShearHomeo ℓ).symm q.1, q.2), hq, ?_⟩
+    simp [shearedCollar]
 
 /-- The closed center `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`. -/
-def Glued (ℓ : ℤ) : Type := Quot (D.glueRel ℓ)
-
-instance (ℓ : ℤ) : TopologicalSpace (D.Glued ℓ) := inferInstanceAs (TopologicalSpace (Quot (D.glueRel ℓ)))
+abbrev Glued (ℓ : ℤ) : Type := Glue D.cuspEnd (D.shearedCollar ℓ)
 
 /-- The inclusion of the open center in `X_ℓ`. -/
-def inclusion (ℓ : ℤ) : OpenCenter → D.Glued ℓ := fun x => Quot.mk _ (Sum.inl x)
+def inclusion (ℓ : ℤ) : OpenCenter → D.Glued ℓ := Glue.inl _ _
 
 /-- The inclusion of the cap in `X_ℓ`. -/
-def capInclusion (ℓ : ℤ) : D.Cap → D.Glued ℓ := fun y => Quot.mk _ (Sum.inr y)
+def capInclusion (ℓ : ℤ) : D.Cap → D.Glued ℓ := Glue.inr _ _
 
-theorem continuous_inclusion (ℓ : ℤ) : Continuous (D.inclusion ℓ) :=
-  (continuous_quot_mk (r := D.glueRel ℓ)).comp continuous_inl
+theorem continuous_inclusion (ℓ : ℤ) : Continuous (D.inclusion ℓ) := Glue.continuous_inl _ _
 
 theorem continuous_capInclusion (ℓ : ℤ) : Continuous (D.capInclusion ℓ) :=
-  (continuous_quot_mk (r := D.glueRel ℓ)).comp continuous_inr
+  Glue.continuous_inr _ _
 
 /-- The gluing identity: on the cusp end, the inclusion of `X°` agrees with the inclusion of the
 cap through the sheared collar. -/
 theorem inclusion_cuspEnd (ℓ : ℤ) (q : MappingTorus × Collar) :
     D.inclusion ℓ (D.cuspEnd q) = D.capInclusion ℓ (D.collar (cuspShear ℓ q.1, q.2)) :=
-  Quot.sound ⟨q, rfl, rfl⟩
+  Glue.inl_eq_inr _ _ q
 
-/-- Every point of `X_ℓ` comes from the core of `X°` or from the cap. -/
-theorem exists_core_or_cap (ℓ : ℤ) (z : D.Glued ℓ) :
-    (∃ x ∈ (D.cuspEnd '' {q | (q.2 : ℝ) < 1 / 2})ᶜ, D.inclusion ℓ x = z) ∨
-      ∃ y : D.Cap, D.capInclusion ℓ y = z := by
-  induction z using Quot.ind with
-  | mk a =>
-    rcases a with x | y
-    · by_cases hx : x ∈ D.cuspEnd '' {q | (q.2 : ℝ) < 1 / 2}
-      · obtain ⟨q, _, rfl⟩ := hx
-        exact Or.inr ⟨_, (D.inclusion_cuspEnd ℓ q).symm⟩
-      · exact Or.inl ⟨x, hx, rfl⟩
-    · exact Or.inr ⟨y, rfl⟩
+/-- `X_ℓ` is compact: the compact core of `X°` and the inner cap cover it. -/
+instance Glued.compactSpace (ℓ : ℤ) : CompactSpace (D.Glued ℓ) :=
+  Glue.compactSpace D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ)
+    (S := {q | (q.2 : ℝ) < 1 / 2}) (T := {q | 1 / 2 < (q.2 : ℝ)})
+    (Set.disjoint_left.mpr fun q (h1 : (q.2 : ℝ) < 1 / 2) (h2 : 1 / 2 < (q.2 : ℝ)) => by
+      linarith)
+    D.isCompact_core (by rw [shearedCollar_image_setOf]; exact D.isCompact_innerCap)
 
-/-- `X_ℓ` is compact: it is the union of the images of the compact core and the compact cap. -/
-instance Glued.compactSpace (ℓ : ℤ) : CompactSpace (D.Glued ℓ) := by
-  refine ⟨?_⟩
-  have h1 : IsCompact (D.inclusion ℓ '' (D.cuspEnd '' {q | (q.2 : ℝ) < 1 / 2})ᶜ) :=
-    D.isCompact_core.image (D.continuous_inclusion ℓ)
-  have h2 : IsCompact (Set.range (D.capInclusion ℓ)) :=
-    isCompact_range (D.continuous_capInclusion ℓ)
-  have : (Set.univ : Set (D.Glued ℓ)) =
-      D.inclusion ℓ '' (D.cuspEnd '' {q | (q.2 : ℝ) < 1 / 2})ᶜ ∪ Set.range (D.capInclusion ℓ) := by
-    ext z
-    simp only [Set.mem_univ, true_iff, Set.mem_union, Set.mem_image, Set.mem_range]
-    exact D.exists_core_or_cap ℓ z
-  rw [this]
-  exact h1.union h2
+/-- The separation condition of the gluing lemma, from the two closed halves. -/
+theorem separated (ℓ : ℤ) : Glue.Separated D.cuspEnd (D.shearedCollar ℓ) := by
+  intro x hx y hy
+  refine ⟨(D.cuspEnd '' {q | (q.2 : ℝ) ≤ 1 / 2})ᶜ, D.isClosed_inner.isOpen_compl, ?_,
+    (D.shearedCollar ℓ '' {q | 1 / 2 ≤ (q.2 : ℝ)})ᶜ, ?_, ?_, ?_⟩
+  · exact fun ⟨q, _, hq⟩ => hx ⟨q, hq⟩
+  · rw [shearedCollar_image_setOf]; exact D.isClosed_outer.isOpen_compl
+  · exact fun ⟨q, _, hq⟩ => hy ⟨q, hq⟩
+  · intro q hq hq'
+    refine hq' ⟨q, ?_, rfl⟩
+    show 1 / 2 ≤ (q.2 : ℝ)
+    by_contra h
+    exact hq ⟨q, le_of_lt (not_le.mp h), rfl⟩
 
-/-- The topological hypotheses on the gluing not proved here (placeholder P3′). -/
-structure GluingHypotheses : Prop where
-  /-- The glued space is Hausdorff (the gluing of two Hausdorff spaces along a common open
-  subset through a homeomorphism `cuspEnd q ↔ collar (cuspShear ℓ q.1, q.2)` is Hausdorff
-  because the overlap is "the same open set on both sides"). -/
-  t2Space : ∀ ℓ, T2Space (D.Glued ℓ)
-  /-- The glued space is second countable. -/
-  secondCountableTopology : ∀ ℓ, SecondCountableTopology (D.Glued ℓ)
-  /-- The inclusion of the open center is an open embedding. -/
-  inclusion_isOpenEmbedding : ∀ ℓ, IsOpenEmbedding (D.inclusion ℓ)
-  /-- The complement of the open center is the central fibre of the cap, compact. -/
-  isCompact_compl_range : ∀ ℓ, IsCompact (Set.range (D.inclusion ℓ))ᶜ
+/-- `X_ℓ` is Hausdorff, given that `X°` is (P2′). -/
+theorem glued_t2Space (H : OpenCenterHypotheses) (ℓ : ℤ) : T2Space (D.Glued ℓ) :=
+  have := H.t2Space
+  Glue.t2Space D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ) (D.separated ℓ)
+
+/-- `X_ℓ` is second countable. -/
+instance Glued.secondCountableTopology (ℓ : ℤ) : SecondCountableTopology (D.Glued ℓ) :=
+  Glue.secondCountableTopology D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ)
+
+/-- The inclusion of the open center is an open embedding. -/
+theorem inclusion_isOpenEmbedding (ℓ : ℤ) : IsOpenEmbedding (D.inclusion ℓ) :=
+  Glue.isOpenEmbedding_inl D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ)
+
+/-- The complement of the open center in `X_ℓ` (the central part of the cap) is compact. -/
+theorem isCompact_compl_range_inclusion (ℓ : ℤ) : IsCompact (Set.range (D.inclusion ℓ))ᶜ :=
+  Glue.isCompact_compl_range_inl D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ)
+    (T := {q | 1 / 2 < (q.2 : ℝ)})
+    (by rw [shearedCollar_image_setOf]; exact D.isCompact_innerCap)
 
 /-- The smooth structure on the zero member (placeholder P4), stated on the glued space. -/
 structure SmoothZero where
@@ -151,15 +175,15 @@ structure SmoothZero where
 attribute [instance] SmoothZero.normedAddCommGroup SmoothZero.normedSpace
   SmoothZero.finiteDimensional SmoothZero.chartedSpace SmoothZero.isManifold
 
-/-- The closed center family from the cusp-cap data, the gluing hypotheses and the smooth
-structure of the zero member. -/
-def toClosedCenter (H : D.GluingHypotheses) (S : D.SmoothZero) : ClosedCenter where
+/-- The closed center family from the cusp-cap data, the open-center hypotheses (for
+Hausdorffness) and the smooth structure of the zero member. -/
+def toClosedCenter (H : OpenCenterHypotheses) (S : D.SmoothZero) : ClosedCenter where
   Space := D.Glued
-  t2Space := H.t2Space
-  secondCountableTopology := H.secondCountableTopology
+  t2Space := D.glued_t2Space H
+  secondCountableTopology := fun _ => inferInstance
   inclusion := D.inclusion
-  inclusion_isOpenEmbedding := H.inclusion_isOpenEmbedding
-  isCompact_compl_range := H.isCompact_compl_range
+  inclusion_isOpenEmbedding := D.inclusion_isOpenEmbedding
+  isCompact_compl_range := D.isCompact_compl_range_inclusion
   Model := S.Model
   finrank_model := S.finrank_model
 
@@ -169,37 +193,46 @@ end CuspCapData
 
 /-- The cusp data of the native center (placeholder P3): a horoball radius `R` such that `B_R`
 is precisely invariant under `⟨a₀⟩` in `Γ` (P3a; the cusp end `MT(g₀) × (0,1) → X°` is then the
-open embedding `cuspEnd R`), the toric cusp cap `N₀` with an open collar (P3b), and the compact
-core: the complement in `X°` of the image of the deeper horoball `B_{2R}` is compact (P3c). -/
+open embedding `cuspEnd R`) and the image of the closed horoball `{im w ≥ 2R}` is closed in `X°`
+(P3a′: the end is proper), the open toric cusp cap `N₀` with its collar, closed outer half and
+compact inner cap (P3b), and the compact core: the complement in `X°` of the image of the deeper
+horoball `B_{2R}` is compact (P3c). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
   R_pos : 0 < R
   /-- Precise invariance of `B_R` under the cusp stabiliser (P3a). -/
   preciselyInvariant : HoroballPreciselyInvariant R
-  /-- The toric cusp cap `N₀` (P3b). -/
-  Cap : Type
-  [topologicalSpace : TopologicalSpace Cap]
-  [compactSpace : CompactSpace Cap]
-  [t2Space : T2Space Cap]
-  [secondCountableTopology : SecondCountableTopology Cap]
-  /-- The collar of the boundary of the cap. -/
-  collar : MappingTorus × Collar → Cap
-  collar_isOpenEmbedding : IsOpenEmbedding collar
+  /-- The image of the closed horoball `{im w ≥ 2R}` is closed in `X°` (P3a′). -/
+  isClosed_inner : IsClosed (openCenterMk '' {p : Total 4 | 2 * R ≤ cuspHeight p})
   /-- The compact core (P3c). -/
   isCompact_core : IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ
+  /-- The open toric cusp cap `N₀` (P3b). -/
+  Cap : Type
+  [topologicalSpace : TopologicalSpace Cap]
+  [t2Space : T2Space Cap]
+  [secondCountableTopology : SecondCountableTopology Cap]
+  /-- The collar of the end of the cap. -/
+  collar : MappingTorus × Collar → Cap
+  collar_isOpenEmbedding : IsOpenEmbedding collar
+  /-- The outer half of the collar is closed in the cap. -/
+  isClosed_outer : IsClosed (collar '' {q | 1 / 2 ≤ (q.2 : ℝ)})
+  /-- The inner cap is compact. -/
+  isCompact_innerCap : IsCompact (collar '' {q | 1 / 2 < (q.2 : ℝ)})ᶜ
 
-attribute [instance] CuspData.topologicalSpace CuspData.compactSpace CuspData.t2Space
-  CuspData.secondCountableTopology
+attribute [instance] CuspData.topologicalSpace CuspData.t2Space CuspData.secondCountableTopology
 
 /-- The cusp-cap data of the horoball quotient: the cusp end is `cuspEnd R`, an open embedding by
-precise invariance, and its inner half is the image of `B_{2R}`. -/
+precise invariance, and its inner halves are the images of the horoballs of radius `2R`. -/
 def CuspData.toCuspCapData (C : CuspData) : CuspCapData where
   cuspEnd := cuspEnd C.R C.R_pos
   cuspEnd_isOpenEmbedding := cuspEnd_isOpenEmbedding C.R_pos C.preciselyInvariant
+  isClosed_inner := by rw [cuspEnd_image_inner_le]; exact C.isClosed_inner
+  isCompact_core := by rw [cuspEnd_image_inner]; exact C.isCompact_core
   Cap := C.Cap
   collar := C.collar
   collar_isOpenEmbedding := C.collar_isOpenEmbedding
-  isCompact_core := by rw [cuspEnd_image_inner]; exact C.isCompact_core
+  isClosed_outer := C.isClosed_outer
+  isCompact_innerCap := C.isCompact_innerCap
 
 end Center.Native
