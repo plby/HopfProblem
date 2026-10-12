@@ -30,11 +30,13 @@ import Center.Native.CuspStabilizer
 import Center.Native.Covering
 import Center.Native.CompactCore
 import Center.Native.TileBoundary
+import Center.Native.BasePlane
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
+import Center.Native.BaseSphere
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter

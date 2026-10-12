@@ -35,11 +35,13 @@ import Center.Native.CuspStabilizer
 import Center.Native.Covering
 import Center.Native.CompactCore
 import Center.Native.TileBoundary
+import Center.Native.BasePlane
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
+import Center.Native.BaseSphere
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
@@ -546,6 +548,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.inv_mem_of_smul_mem_closedTile
 #check @Center.Native.smul_eq_reflect_of_mem_closedTile
 #print axioms Center.Native.smul_eq_reflect_of_mem_closedTile
+
+/-! ## `Center.Native.BasePlane` -/
+
+#check @Center.Native.mem_halfTile_iff_stripAngle
+#print axioms Center.Native.mem_halfTile_iff_stripAngle
+#check @Center.Native.chart_injOn
+#print axioms Center.Native.chart_injOn
+#check @Center.Native.exists_chart_eq
+#print axioms Center.Native.exists_chart_eq
+#check @Center.Native.continuous_plane
+#print axioms Center.Native.continuous_plane
+#check @Center.Native.plane_reflect
+#print axioms Center.Native.plane_reflect
+#check @Center.Native.eq_or_reflect_of_plane_eq
+#print axioms Center.Native.eq_or_reflect_of_plane_eq
+#check @Center.Native.norm_plane_large
+#print axioms Center.Native.norm_plane_large
+
+/-! ## `Center.Native.BaseSphere` -/
+
+#check @Center.Native.orbitPlane_smul
+#print axioms Center.Native.orbitPlane_smul
+#check @Center.Native.continuous_orbitPlane
+#print axioms Center.Native.continuous_orbitPlane
+#check @Center.Native.isProperMap_orbitPlaneQuot
+#print axioms Center.Native.isProperMap_orbitPlaneQuot
+#check @Center.Native.baseOrbifoldHomeomorphPlane
+#print axioms Center.Native.baseOrbifoldHomeomorphPlane
+#check @Center.Native.compactBaseHomeomorphOnePoint
+#print axioms Center.Native.compactBaseHomeomorphOnePoint
+#check @Center.Native.compactBaseHomeomorphSphere
+#print axioms Center.Native.compactBaseHomeomorphSphere
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 

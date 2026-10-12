@@ -105,26 +105,24 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
 ## In progress
-- Report to the owner after this batch (items 17–19).
+- Round 8, item 21: P9's packaging at `ℓ = 0` along `W4W1/CenterLowerPage.lean`'s pattern.
 
-## Plan for `OnePoint (ℍ/Γ) ≃ S²` (next)
-- Found while planning: on the side `E₁ = [i, c₁] ⊂ {|z-1| = √2}` the pairing `a₂` coincides with the
-  reflection `σ : z ↦ -z̄` (`(z+1)/(1-z) = -z̄ ⟺ |z-1|² = 2`), and on `F₂ = [t₁ i, -c₁] ⊂ {|z-c₁| = 2c₁}`
-  so does `a₁` (`ell₁ z = -z̄ ⟺ |z-c₁|² = 4c₁²`).  So the identifications on the boundary of the
-  quadrilateral are exactly `z ~ σ z`, and `ℍ/Γ ∪ {cusp} = Q̂/(z ~ σz on ∂Q̂)` is two copies of the
-  half-quadrilateral `Q̂₊ = Q̂ ∩ {Re z ≥ 0}` glued along their whole boundary.
-- Steps: (T1) tiles meeting `Q̄`: if `z, g z ∈ Q̄` with `g ≠ 1` then `z ∈ ∂Q̄` and `g z = σ z` — the local
-  tiling at edges (adjacent tiles `a₂^{±1} Q̄`, `a₁^{±1} Q̄`, via the circle equivalences
-  `|a₂ z ∓ 1| ≷ √2 ↔ |z ± 1| ≷ √2` and `|a₁ z ± c₁| ≤ 2c₁ ↔ …`; the third geodesic at `t₁ i` is the
-  imaginary axis) and at the vertices `i` (four sectors), `t₁ i` (three sectors), plus `closure Q = Q̄`;
-  (T2) the compactified quadrilateral `Q̂ = closure_ℂ Q̄ = Q̄ ∪ {±c₁}` is compact, and `Q̂ → OnePoint (ℍ/Γ)`
-  (ideal vertices to `∞`) is a continuous surjection onto a Hausdorff space — continuity at the
-  ideal vertices because a compact subset of `ℍ/Γ` misses the image of some closed horoball
-  (`isClosed_image_closedHoroball`, Shimizu's bound on `im` along an orbit) — hence a quotient map;
-  (T3) `Q̂₊` is a closed disc (horocyclic coordinates make it a half-strip over an arc, i.e. a cone
-  over a segment, i.e. a triangle), and two discs glued along their boundary are `S²` (explicit
-  hemisphere maps).  Estimate: a week.
-- Then P9's packaging at `ℓ = 0`; then P3b (the open toric cap with its projection).
+## Done in round 8
+- Item 20 (`7d2c3b41`, next commit): **`ℍ/Γ ∪ {cusp} ≃ₜ S²`** — `TileBoundary.lean` (the boundary
+  identifications of the quadrilateral: `z, g z ∈ tile, g ≠ 1 ⟹ z ∈ ∂tile ∧ g z = σ z`, by the
+  coincidence of each side pairing with the reflection `σ : z ↦ -z̄` and local coverings by the
+  adjacent translates), `BasePlane.lean` (the half-quadrilateral onto the closed upper half-plane by
+  `-cos` of the straightened horocyclic coordinate; the plane map `ℍ → ℂ`), `BaseSphere.lean`
+  (`ℍ/Γ ≃ₜ ℂ` as a proper continuous bijection, `CompactBase ≃ₜ OnePoint ℂ ≃ₜ S²`)
+  (`Center/reports/native/ITEM-20.md`).
+
+## Next
+- Item 21: P9's packaging at `ℓ = 0` (bottom-edge `d₂`, `R⁰`/`R²` of the projection, the
+  cohomological dimension of the base now available from `compactBaseHomeomorphSphere` through
+  `Center.Proof.Topology.Sheaves.Cohomology.SphereTwo`).  Receipt `ITEM-21.md`.
+- Item 22: P3b, the open toric cusp cap `N₀` with collar, closed outer half, compact inner cap and
+  projection to the compactified base, for a free `R ≥ 1/2`.  Receipt `ITEM-22.md`.
+- Then the remaining register (P5–P8, P10, P4).
 
 ## Blocked
 - nothing yet.
