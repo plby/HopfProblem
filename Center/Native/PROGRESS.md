@@ -46,11 +46,16 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 8: `ClosedCenterGluing.lean`, `Placeholders.lean` — `X_ℓ = X° ∪_{φ₀∘s_ℓ} N₀` defined
   from the cusp-cap data, compactness proved, P3 split into P3/P3′ (`Center/reports/native/ITEM-8.md`).
 
+- Round 2 summary: `Center/reports/native/ROUND-2.md`.
+
 ## In progress
-- Round 2, item 9: final checks and hand-back.
+- nothing; the seat stopped at the end of the plan (hand-back).
 
 ## Next
-- Plan items 4–9 of `Center/Native/PLAN.md` in order.
+- The register, in the order the plan judged best: P2′ (faithfulness by ping-pong first, then
+  discreteness), P1′'s free-product half, the cusp end of `X°` as the horoball quotient (first field of
+  P3), P3′ (the gluing lemma), then P9 once the compactified base exists.
+- Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`.
 
 ## Blocked
 - nothing yet.
