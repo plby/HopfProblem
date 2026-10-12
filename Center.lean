@@ -16,6 +16,7 @@ import Center.Native.HomeomorphAction
 import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
+import Center.Native.BaseProjection
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher

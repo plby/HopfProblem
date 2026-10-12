@@ -34,8 +34,12 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   action for every rank from the base statement P1′ (`BaseFixedPointConjugate`); the rank-one
   instance goes through the same generic statements (`Center/reports/native/ITEM-5.md`).
 
+- Round 2, item 6: `BaseProjection.lean` — the projection `X° → ℍ/Γ`, continuous, surjective,
+  fibres `Tⁿ/Stab(h)` (`Center/reports/native/ITEM-6.md`).
+
 ## In progress
-- Round 2, item 6: the native projection `OpenCenter → ℍ/Γ` (P9, first half).
+- Round 2, item 6b: proper discontinuity of the deck group from that of `Γ` on `ℍ` (reduction of P2
+  to the base, as for P1).
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.
