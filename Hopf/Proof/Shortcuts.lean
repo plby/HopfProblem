@@ -3,7 +3,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-import Hopf.LibShims
+import Shared.Proof.LibShims
 import Hopf.Proof.FiniteCore
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
@@ -24,7 +24,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Hopf.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension

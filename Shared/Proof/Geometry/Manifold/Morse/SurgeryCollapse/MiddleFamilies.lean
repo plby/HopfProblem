@@ -11,7 +11,7 @@ import Lib.Geometry.Manifold.Morse.HandleAttachment
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient
 import Lib.Geometry.Manifold.Morse.SurgeryHomology
 import Lib.Geometry.Manifold.RegularLevel
-import Hopf.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
+import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
 import Lib.Geometry.Manifold.Morse.OrderedCancellation.PrescribedFlow
 import Lib.Geometry.Manifold.Morse.SurgeryCollapse.LevelTransport
 

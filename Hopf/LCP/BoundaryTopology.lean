@@ -61,7 +61,7 @@ Move-only extraction from HopfProblem Solution.lean at 9ac8a456b526527837d7082ff
 Original source lines 187883--211735; see PROVENANCE.md.
 -/
 
-import Hopf.LibShims
+import Shared.Proof.LibShims
 import Hopf.LCP.PeriodConstruction
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
@@ -82,7 +82,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Hopf.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension

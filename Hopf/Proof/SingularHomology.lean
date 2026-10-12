@@ -61,8 +61,8 @@ Move-only extraction from HopfProblem Solution.lean at 9ac8a456b526527837d7082ff
 Original source lines 31128--62391; see PROVENANCE.md.
 -/
 
-import Hopf.LibShims
-import Hopf.SingularHomology
+import Shared.Proof.LibShims
+import Shared.Proof.SingularHomology
 import Hopf.Proof.DifferentialTopology
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
@@ -85,7 +85,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Hopf.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
 
 /-! Proof-specific part of `Hopf.SingularHomology` (split by lean-agent-ide `split_module`); the stock part that is
 still to be moved into `Lib/` stays in `Hopf/SingularHomology.lean`. Declarations, names and namespaces are unchanged. -/

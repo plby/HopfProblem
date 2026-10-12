@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 
-import Hopf.Proof.Recognition
+import Shared.Proof.Recognition.SixSphere
 import Shared.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Center.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Lib.Topology.Homotopy.RelativeDiskLifting
@@ -19,7 +19,8 @@ proved in `Center/Native/Carrier.lean`; this module adds `W2 → W1`, which is t
 Prop. 4.12 in the topological form used by `W4W1`: simple connectivity forces `ℓ = 0`, the
 homology receipts and Hurewicz–Whitehead give a homotopy equivalence with `S⁶`, and the smooth
 six-dimensional recognition theorem `homeomorphic_sixSphere_of_homotopySixSphere` of
-`Hopf/Proof/Recognition.lean` (generic Morse theory, not a fact about the old threefold)
+`Shared/Proof/Recognition/SixSphere.lean` (generic Morse theory, moved out of `Hopf/` on
+2026-10-12)
 turns it into a homeomorphism.
 
 The proof is the one of `W4W1/WorldCircuitCoreB.lean` with the concrete zero center replaced

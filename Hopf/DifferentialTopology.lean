@@ -61,7 +61,7 @@ Move-only extraction from HopfProblem Solution.lean at 9ac8a456b526527837d7082ff
 Original source lines 80--31127; see PROVENANCE.md.
 -/
 
-import Hopf.LibShims
+import Shared.Proof.LibShims
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel

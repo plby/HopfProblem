@@ -1,0 +1,24 @@
+constants before 45032 after 45032 (keys 44925 44925 )
+lost 0 added 0 of which source declarations: 0 0 ; names with changed type 0 of which source: 0
+auxiliary lost/added/changed (not judged): 0 0 0
+module moves (source declarations, 1-to-1):
+      63  Hopf.LibShims -> Shared.Proof.LibShims
+      10  Hopf.Proof.Geometry.Manifold.Morse.BeltCancellation -> Shared.Proof.Geometry.Manifold.Morse.BeltCancellation
+      52  Hopf.Proof.Geometry.Manifold.Morse.CutTransport -> Shared.Proof.Geometry.Manifold.Morse.CutTransport
+      27  Hopf.Proof.Geometry.Manifold.Morse.MiddleBlocks -> Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks
+       4  Hopf.Proof.Geometry.Manifold.Morse.MinimalSystem -> Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+       5  Hopf.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks -> Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
+       2  Hopf.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel -> Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel
+       2  Hopf.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc -> Shared.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc
+       7  Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections -> Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections
+       6  Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies -> Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies
+      16  Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation -> Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
+       1  Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal -> Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal
+       2  Hopf.Proof.Geometry.Manifold.Morse.SurgeryHomology -> Shared.Proof.Geometry.Manifold.Morse.SurgeryHomology
+      14  Hopf.Proof.Recognition -> Shared.Proof.Recognition.SixSphere
+      60  Hopf.Recognition -> Shared.Proof.Recognition.MorseCancellation
+       2  Hopf.SingularHomology -> Shared.Proof.SingularHomology
+      23  Hopf.SphereTopology -> Shared.Proof.SphereTopology
+ambiguous module changes: 0
+auxiliary constants that changed module: 238
+VERDICT PASS

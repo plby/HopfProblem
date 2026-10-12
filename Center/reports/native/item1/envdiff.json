@@ -1,0 +1,107 @@
+{
+ "before": "/home/goblin/.claude/jobs/06995e68/tmp/center-native/move/dump_base.jsonl",
+ "after": "/home/goblin/.claude/jobs/06995e68/tmp/center-native/move/dump_after.jsonl",
+ "prefix": "",
+ "constants": [
+  45032,
+  45032
+ ],
+ "lost": [],
+ "added": [],
+ "changed_type_source": [],
+ "changed_type_proof_naming": [],
+ "changed_type_accepted": [],
+ "added_accepted": [],
+ "accept_without_effect": [],
+ "changed_type_all": [],
+ "moves": [
+  [
+   "Hopf.LibShims",
+   "Shared.Proof.LibShims",
+   63
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.BeltCancellation",
+   "Shared.Proof.Geometry.Manifold.Morse.BeltCancellation",
+   10
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.CutTransport",
+   "Shared.Proof.Geometry.Manifold.Morse.CutTransport",
+   52
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.MiddleBlocks",
+   "Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks",
+   27
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.MinimalSystem",
+   "Shared.Proof.Geometry.Manifold.Morse.MinimalSystem",
+   4
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks",
+   "Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks",
+   5
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel",
+   "Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel",
+   2
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc",
+   "Shared.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc",
+   2
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections",
+   "Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections",
+   7
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies",
+   "Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies",
+   6
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation",
+   "Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation",
+   16
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal",
+   "Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal",
+   1
+  ],
+  [
+   "Hopf.Proof.Geometry.Manifold.Morse.SurgeryHomology",
+   "Shared.Proof.Geometry.Manifold.Morse.SurgeryHomology",
+   2
+  ],
+  [
+   "Hopf.Proof.Recognition",
+   "Shared.Proof.Recognition.SixSphere",
+   14
+  ],
+  [
+   "Hopf.Recognition",
+   "Shared.Proof.Recognition.MorseCancellation",
+   60
+  ],
+  [
+   "Hopf.SingularHomology",
+   "Shared.Proof.SingularHomology",
+   2
+  ],
+  [
+   "Hopf.SphereTopology",
+   "Shared.Proof.SphereTopology",
+   23
+  ]
+ ],
+ "ambiguous": [],
+ "auxiliary_moved": 238,
+ "verdict": "PASS"
+}
