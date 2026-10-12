@@ -37,9 +37,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 6: `BaseProjection.lean` — the projection `X° → ℍ/Γ`, continuous, surjective,
   fibres `Tⁿ/Stab(h)` (`Center/reports/native/ITEM-6.md`).
 
+- Round 2, item 6b: `DeckGroupProper.lean` — proper discontinuity of the deck action for every rank
+  from `BaseDiscreteness` (P2 → P2′); the open-center placeholders are now base statements only.
+
 ## In progress
-- Round 2, item 6b: proper discontinuity of the deck group from that of `Γ` on `ℍ` (reduction of P2
-  to the base, as for P1).
+- Round 2, item 7: `π₁(OpenCenter) ≅ DeckGroup` (the open half of P5).
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.

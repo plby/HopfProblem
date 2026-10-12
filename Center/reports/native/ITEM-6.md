@@ -17,3 +17,22 @@ over the cusp cap (both inside P3), then the Leray page of that map with the
 
 Check lines: `lake build Center Center.Proof.AxiomAudit` → `Build completed successfully (8883 jobs).`;
 5 probes added, all standard.
+
+# Item 6b — proper discontinuity of the deck group from the base (P2 → P2′)
+
+`Center/Native/DeckGroupProper.lean` (all proved, any rank): `BaseDiscreteness` (P2′: `Γ` acts
+properly discontinuously and faithfully on `ℍ`); `exists_int_of_toTorus_eq` (two real vectors with the
+same image in the torus differ by an integer vector); `finite_coset_inter_of_isBounded` (a coset of
+`ℤⁿ` meets a bounded set in finitely many points, through the sup norm); two affine lifts of the same
+`g` differ by a lattice translation; an affine lift is determined by `(g, c)`, and `g` by the lift under
+faithfulness; **`LatticeData.properlyDiscontinuousSMul_of_base`**: for compact `K, L ⊆ ℍ × ℝⁿ` the deck
+transformations with `e K ∩ L ≠ ∅` inject into `Γ × ℝⁿ` with image in the finite set
+`⋃_{g ∈ S} {g} × ((c₀(g) + ℤⁿ) ∩ (L₂ - A_g K₂))`, `S` the finite set of `g` with `g K₁ ∩ L₁ ≠ ∅`;
+`OpenCenterHypotheses.ofBaseStatements`.  `Placeholders` carries `baseDiscreteness : BaseDiscreteness`
+instead of proper discontinuity of the deck group; register updated (P2 → P2′).
+
+After items 5 and 6b the two open-center placeholders are statements about `Δ(3,4,∞)` on `ℍ` only
+(`BaseFixedPointConjugate`, `BaseDiscreteness`); the whole fibre side of the open center is proved.
+
+Check lines: `lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9586 jobs).`;
+112 probes, all standard (102 full, 8 `[propext, Quot.sound]`, 2 `[propext]`); the native theorems standard.

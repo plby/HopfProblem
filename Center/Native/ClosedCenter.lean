@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
+import Center.Native.DeckGroupProper
 import Center.Native.CuspShear
 import Center.Native.Carrier
 
@@ -88,8 +89,9 @@ structure Placeholders where
   /-- The base statement behind freeness: a nontrivial element of `Γ` with a fixed point in `ℍ`
   is conjugate to a power of `a₁` or `a₂` (P1′). -/
   baseFixedPointConjugate : BaseFixedPointConjugate
-  /-- Proper discontinuity of `DeckGroup` on `ℍ × ℝ⁴` (P2). -/
-  properlyDiscontinuous : ProperlyDiscontinuousSMul DeckGroup (Total 4)
+  /-- The base statement behind proper discontinuity: `Γ` acts properly discontinuously and
+  faithfully on `ℍ` (P2′). -/
+  baseDiscreteness : BaseDiscreteness
   /-- The closed family (cusp cap and gluing). -/
   closed : ClosedCenter
   /-- The `π₁` and homology conclusions for the closed family. -/
@@ -101,7 +103,8 @@ structure Placeholders where
 
 /-- The open-center hypotheses (freeness and proper discontinuity) follow from the placeholders. -/
 theorem Placeholders.openCenter (P : Placeholders) : OpenCenterHypotheses :=
-  LatticeData.OpenCenterHypotheses.ofBase paperData P.baseFixedPointConjugate P.properlyDiscontinuous
+  LatticeData.OpenCenterHypotheses.ofBaseStatements paperData P.baseFixedPointConjugate
+    P.baseDiscreteness
 
 /-- The native center as carrier data, given the placeholders. -/
 def nativeCarrierData (P : Placeholders) : Center.CarrierData where

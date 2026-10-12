@@ -22,6 +22,7 @@ import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
+import Center.Native.DeckGroupProper
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
@@ -337,3 +338,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.LatticeData.baseProjection_surjective
 #check @Center.Native.LatticeData.exists_stabilizer_of_openCenterMk_eq
 #print axioms Center.Native.LatticeData.exists_stabilizer_of_openCenterMk_eq
+
+/-! ## `Center.Native.DeckGroupProper` -/
+
+#check @Center.Native.BaseDiscreteness
+#print axioms Center.Native.BaseDiscreteness
+#check @Center.Native.finite_coset_inter_of_isBounded
+#print axioms Center.Native.finite_coset_inter_of_isBounded
+#check @Center.Native.LatticeData.properlyDiscontinuousSMul_of_base
+#print axioms Center.Native.LatticeData.properlyDiscontinuousSMul_of_base
+#check @Center.Native.LatticeData.OpenCenterHypotheses.ofBaseStatements
+#print axioms Center.Native.LatticeData.OpenCenterHypotheses.ofBaseStatements
