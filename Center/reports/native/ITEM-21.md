@@ -31,8 +31,14 @@ kills them) — `Lib`'s `NatLowerEdge` lemmas; `PageInputs.packaging : Packaging
 coordinates transported through the bijective differentials) and
 `PageInputs.lowerTransfer : LowerDifferentialsBijectiveAndNeZero packaging.page`.
 
+`Center/Native/ZeroCohomology.lean` (new, fully proved): `Hⁿ(X_0; ℤ) = 0` for `1 ≤ n ≤ 5`, constant-sheaf
+cohomology, from the receipts — `H_k(X_0; ℤ) = 0` (P7) through the universal coefficient theorem (in
+degree one with `H_0 = ℤ` from the path-connectedness given by P5), and the sheaf–singular comparison
+on the zero member, locally contractible as a manifold (P4).
+
 `Center/Native/Placeholders.lean`: the fields `packaging : ∀ ℓ, Packaging ℓ` and
-`lowerTransfer_iff` are replaced by `zeroInputs : PageInputs 0`,
+`lowerTransfer_iff` are replaced by `sections : ∀ b ∈ {1,2,3}, E₂^{0,b}(X_0) ≃ₗ[ℤ] ℤ`
+(`Placeholders.zeroInputs : PageInputs 0` is derived from it and the receipts),
 `packagingNonzero : ∀ ℓ ≠ 0, Packaging ℓ` and `notTransfer : ∀ ℓ ≠ 0, ¬ transfer (packagingNonzero ℓ).page`;
 `Placeholders.packaging ℓ` is derived at `ℓ = 0` and the placeholder otherwise, and
 `Placeholders.lowerTransfer_iff : ∀ ℓ, transfer (packaging ℓ).page ↔ ℓ = 0` is a **theorem**
@@ -42,11 +48,10 @@ unchanged.
 ## Old and new forms
 
 Old P9: `packaging : ∀ ℓ, Packaging ℓ` (six coordinates and two vanishings per `ℓ`, all assumed).
-New P9: for `ℓ = 0` the three left-edge coordinates only (`zeroInputs.sections`); for `ℓ ≠ 0` as before
+New P9: for `ℓ = 0` the three left-edge coordinates only (`sections`); for `ℓ ≠ 0` as before
 (`packagingNonzero`).  Old P10: `lowerTransfer_iff : ∀ ℓ, transfer ↔ ℓ = 0`.  New P10: `notTransfer`
-for `ℓ ≠ 0` only; the `ℓ = 0` direction is proved.  New entry P7′: `zeroInputs.totalVanishing`,
-`Hⁿ(X_0; ℤ) = 0` for `1 ≤ n ≤ 4` (the cohomological form of P7, expected from P7 through universal
-coefficients and the sheaf–singular comparison once P4 gives local contractibility).  Compared with
+for `ℓ ≠ 0` only; the `ℓ = 0` direction is proved.  The cohomological vanishing `Hⁿ(X_0; ℤ) = 0`,
+`1 ≤ n ≤ 4`, that the abutment uses is derived from P4, P5, P7, so no new register entry.  Compared with
 the old carrier's `W4W1/CenterLowerPage.lean` pattern: the independent `E₂^{2,0}` coordinate
 (`R⁰ f_* ℤ = ℤ` and `H²(S²; ℤ) = ℤ`) is not needed — it is transported from `E₂^{0,1}` through the
 bijective bottom differential — so no connected-fibre hypothesis on the cap enters; the sphere's
@@ -55,7 +60,8 @@ cohomological dimension replaces the two off-axis vanishings `H³(B, R¹)`, `H�
 
 ## Check lines
 
-`lake build Center Center.Proof.AxiomAudit W4W1` (guarded wrapper) → `Build completed successfully (9608 jobs)`;
-232 probes, all standard, no `sorryAx`.
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `104274 constants, 0 from modules with prefix Hopf` (the closure now contains the abutment and sphere material).
+`lake build Center Center.Proof.AxiomAudit W4W1` (guarded wrapper) → `Build completed successfully (9608 jobs)`
+(after `ZeroCohomology.lean`: `9609 jobs`); 232 (then 235) probes, all standard, no `sorryAx`.
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `104274 constants, 0 from modules with prefix Hopf`
+(after `ZeroCohomology.lean`: `105888 constants, 0`; the closure now contains the abutment, sphere and comparison material).
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.  Isolation greps empty.

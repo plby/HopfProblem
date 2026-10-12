@@ -44,6 +44,7 @@ import Center.Native.ClosedCenterGluing
 import Center.Native.BaseSphere
 import Center.Native.BaseCohomology
 import Center.Native.LowerPage
+import Center.Native.ZeroCohomology
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
@@ -606,6 +607,15 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.PageInputs.lowerTransfer
 #check @Center.Native.Placeholders.lowerTransfer_iff
 #print axioms Center.Native.Placeholders.lowerTransfer_iff
+
+/-! ## `Center.Native.ZeroCohomology` -/
+
+#check @Center.Native.ClosedCenter.locallyContractibleSpace_zero
+#print axioms Center.Native.ClosedCenter.locallyContractibleSpace_zero
+#check @Center.Native.ClosedCenter.Receipts.sheafCohomology_subsingleton
+#print axioms Center.Native.ClosedCenter.Receipts.sheafCohomology_subsingleton
+#check @Center.Native.Placeholders.zeroInputs
+#print axioms Center.Native.Placeholders.zeroInputs
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 

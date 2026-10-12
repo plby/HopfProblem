@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.ClosedCenterGluing
 import Center.Native.LerayPage
 import Center.Native.LowerPage
+import Center.Native.ZeroCohomology
 import Center.Native.BaseDiscrete
 import Center.Native.DeckGroupProper
 import Center.Native.BaseFixedPoint
@@ -28,9 +29,10 @@ import Center.Native.BaseFixedPoint
 * the `π₁` and homology conclusions of the paper's §4 for the closed family (P5–P8);
 * the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` (P9: the page itself is
   the literal page two of `Center/Native/LerayPage.lean`) with the paper's Corollary 4.10 on it
-  (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the inputs
-  `zeroInputs` — rank-one coordinates on `H⁰(B, Rᵇ f_* ℤ)`, `b = 1, 2, 3`, and the vanishing of
-  `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` — together with the two-sphere; for `ℓ ≠ 0` the packaging and the
+  (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the three
+  left-edge coordinates `sections` (rank-one coordinates on `H⁰(B, Rᵇ f_* ℤ)`, `b = 1, 2, 3`), the
+  vanishing of `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` (from the receipts P5, P7 and the manifold P4,
+  `Center/Native/ZeroCohomology.lean`) and the two-sphere; for `ℓ ≠ 0` the packaging and the
   failure of the transfer are the placeholders `packagingNonzero`, `notTransfer`.
 
 `nativeCarrier` turns a `Placeholders` into a `Center.FamilyCarrier`, so that the generic circuit
@@ -53,9 +55,9 @@ structure Placeholders where
   receipts : (cusp.toCuspCapData.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     smooth).Receipts
-  /-- The inputs of the lower page of `X_0` (P9 at `ℓ = 0`, and P7 in cohomological form): rank-one
-  coordinates on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`, and `Hⁿ(X_0; ℤ) = 0` for `1 ≤ n ≤ 4`. -/
-  zeroInputs : cusp.toCuspCapData.PageInputs 0
+  /-- The left-edge coordinates of the lower page of `X_0` (P9 at `ℓ = 0`): rank-one coordinates
+  on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`. -/
+  sections : ∀ i : Fin 3, cusp.toCuspCapData.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ
   /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for `ℓ ≠ 0`
   (P9: rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
   packagingNonzero : ∀ ℓ, ℓ ≠ 0 → cusp.toCuspCapData.Packaging ℓ
@@ -80,6 +82,12 @@ def closed (P : Placeholders) : ClosedCenter :=
 /-- The projection `X_ℓ → ℍ/Γ ∪ {cusp}` of the closed family. -/
 def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBase :=
   P.cusp.toCuspCapData.projection ℓ
+
+/-- The inputs of the lower page of `X_0`: the left-edge coordinates, and the vanishing of
+`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` from the receipts (P5, P7) and the manifold structure (P4). -/
+def zeroInputs (P : Placeholders) : P.cusp.toCuspCapData.PageInputs 0 where
+  sections := P.sections
+  totalVanishing n h1 h4 := P.receipts.sheafCohomology_subsingleton n h1 (by omega)
 
 /-- The packaging of the lower Leray page of `projection ℓ` for every `ℓ`: derived from the
 inputs at `ℓ = 0`, the placeholder for `ℓ ≠ 0`. -/

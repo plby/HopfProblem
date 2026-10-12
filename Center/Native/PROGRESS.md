@@ -105,7 +105,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
 ## In progress
-- Round 8, item 22: P3b, the open toric cusp cap.
+- nothing: report to the owner after this batch (items 20–22).
 
 ## Done in round 8
 - Item 20 (`7d2c3b41`, next commit): **`ℍ/Γ ∪ {cusp} ≃ₜ S²`** — `TileBoundary.lean` (the boundary
@@ -120,13 +120,22 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   every Leray term `E₂^{a,b}` with `a ≥ 3` vanishes for every `ℓ`; `H²(B; ℤ) ≅ ℤ`), `LowerPage.lean`
   (`PageInputs ℓ` = three left-edge coordinates + `Hⁿ(X_ℓ; ℤ) = 0`, `1 ≤ n ≤ 4`; the three lower `d₂`
   bijective and the middle groups zero by first-quadrant stabilisation, `Packaging ℓ` and the
-  lower transfer derived); `Placeholders` now has `zeroInputs`, `packagingNonzero`, `notTransfer`
-  and `lowerTransfer_iff` is a theorem (`Center/reports/native/ITEM-21.md`).
+  lower transfer derived), `ZeroCohomology.lean` (`Hⁿ(X_0; ℤ) = 0` from P4, P5, P7); `Placeholders`
+  now has `sections`, `packagingNonzero`, `notTransfer` and `lowerTransfer_iff` is a theorem (`Center/reports/native/ITEM-21.md`).
+- Item 22 (no code): P3b analysed and registered precisely — the cap is Mumford's toroidal (Type III)
+  degeneration `Y_{<ε}/Λ̄` of the paper's Construction 2.5; toric varieties are not in Mathlib or
+  `Lib`; the cheap fillings make P4, P5 false and are rejected; routes and estimates in
+  `Center/reports/native/ITEM-22.md`, with a recommendation (next: van Kampen reductions of P5, P6
+  against the abstract cap with Lemma 2.6 as fields).
 
-## Next
-- Item 22: P3b, the open toric cusp cap `N₀` with collar, closed outer half, compact inner cap and
-  projection to the compactified base, for a free `R ≥ 1/2`.  Receipt `ITEM-22.md`.
-- Then the remaining register (P5–P8, P10, P4).
+## Next (owner's choice, `ITEM-22.md`)
+- Either the honest cap (route 1 of `ITEM-22.md`: toric charts, several weeks, gives P4), or the
+  van Kampen reductions of P5 and P6 against the abstract `CuspData` with Lemma 2.6's receipt as
+  fields: first `π₁(MT(g₀)) ≅ Λ ⋊ ℤ` (covering `ℝ⁵ → MT(g₀)` as in `OpenCenterFundamentalGroup.lean`)
+  and the naturality of the covering-space `π₁` along the horoball embedding, then the pushout
+  computation with `R_isUnit_iff`.
+- The left-edge coordinates `H⁰(S², Rᵇ f_* ℤ) ≅ ℤ` of P9 at `ℓ = 0` (the local systems over the
+  regular locus and their extension across the cone points and the cusp).
 
 ## Blocked
-- nothing yet.
+- P3b (the cap) and everything geometric behind it (P4, the closed halves of P5–P8): see `ITEM-22.md`.
