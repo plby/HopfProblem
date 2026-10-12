@@ -67,13 +67,53 @@ theorem im_cuspCoord_a₂_cube (z : ℍ) :
 
 /-! ## Deep in the cusps of the quadrilateral -/
 
+/-- The inequality behind the deep cusp: for `R ≥ 1/2`, a point `x + iy` of the right half of the
+quadrilateral with `y < 1/(6R)` has `2R |z - c₁|² < y`, i.e. lies in the horoball `B_{2R}` at `c₁`
+(near the cusp the quadrilateral has `|x - c₁| ≤ y²`). -/
+theorem horoball_key {R : ℝ} (hR : 1 / 2 ≤ R) {x' y : ℝ} (hy0 : 0 < y) (hyR : y * (6 * R) < 1)
+    (hx0 : 0 ≤ x') (hx3 : 2 ≤ (x' - 1) * (x' - 1) + y * y)
+    (hx2 : (x' + (1 + √2)) * (x' + (1 + √2)) + y * y ≤ (2 * (1 + √2)) ^ 2) :
+    2 * R * ((x' - (1 + √2)) * (x' - (1 + √2)) + y * y) < y := by
+  obtain ⟨hs2, h2l, h2u⟩ := sqrt2_facts
+  have hRpos : 0 < R := by linarith
+  have hy1 : y < 1 := by nlinarith
+  have hx1 : 1 ≤ x' := by
+    by_contra h
+    rw [not_le] at h
+    have : (x' - 1) * (x' - 1) ≤ 1 := by nlinarith
+    nlinarith
+  have hxc : x' ≤ 1 + √2 := by
+    have hsq : (x' + (1 + √2)) ^ 2 ≤ (2 * (1 + √2)) ^ 2 := by nlinarith
+    have := abs_le_of_sq_le_sq' hsq (by positivity)
+    linarith [this.2]
+  have hL : 1 + √2 - x' ≤ y ^ 2 := by
+    by_contra h
+    rw [not_le] at h
+    have h0 : 0 ≤ x' - 1 := by linarith
+    have hlt : x' - 1 < √2 - y ^ 2 := by linarith
+    have := mul_self_lt_mul_self h0 hlt
+    nlinarith
+  have hsq : (x' - (1 + √2)) * (x' - (1 + √2)) ≤ y ^ 4 := by
+    have h0 : 0 ≤ 1 + √2 - x' := by linarith
+    have := mul_self_le_mul_self h0 hL
+    nlinarith
+  have hy3 : y ^ 3 ≤ y := by nlinarith
+  have hR4 : y * (4 * R) < 1 := by nlinarith
+  have h1' : 2 * R * ((x' - (1 + √2)) * (x' - (1 + √2)) + y * y) ≤ 2 * R * (y ^ 4 + y ^ 2) := by
+    apply mul_le_mul_of_nonneg_left _ (by positivity)
+    nlinarith
+  have h2' : 2 * R * (y ^ 4 + y ^ 2) ≤ 4 * R * y * y := by
+    nlinarith [mul_nonneg (mul_nonneg hRpos.le hy0.le) (sub_nonneg.mpr hy3)]
+  have h3' : 4 * R * y * y < y := by
+    nlinarith [mul_pos hy0 (sub_pos.mpr hR4)]
+  linarith
+
 /-- A point of the quadrilateral with imaginary part `< 1/(6R)` lies in `B_{2R}` or is carried
 into it by `a₂⁻¹`. -/
 theorem mem_horoball_of_im_lt {R : ℝ} (hR : 1 / 2 ≤ R) {z : ℍ} (hz : z ∈ closedTile)
     (hy : z.im < 1 / (6 * R)) :
     z ∈ horoball (2 * R) ∨ baseAction (a₂ ^ 3) z ∈ horoball (2 * R) := by
   obtain ⟨h1, h2, h3, h4⟩ := hz
-  obtain ⟨hs2, h2l, h2u⟩ := sqrt2_facts
   have hRpos : 0 < R := by linarith
   set x := (z : ℂ).re with hx_def
   set y := (z : ℂ).im with hy_def
@@ -81,45 +121,13 @@ theorem mem_horoball_of_im_lt {R : ℝ} (hR : 1 / 2 ≤ R) {z : ℍ} (hz : z ∈
   have hyim : z.im = y := rfl
   rw [hyim] at hy
   have hyR : y * (6 * R) < 1 := (lt_div_iff₀ (by positivity)).mp hy
-  have hy1 : y < 1 := by nlinarith
   simp only [normSq_apply, Complex.sub_re, Complex.sub_im, Complex.add_re, Complex.add_im,
     Complex.ofReal_re, Complex.ofReal_im, Complex.one_re, Complex.one_im, sub_zero, add_zero,
     r₁, c₁] at h1 h2 h3 h4
   have key : ∀ x' : ℝ, 0 ≤ x' → 2 ≤ (x' - 1) * (x' - 1) + y * y →
       (x' + (1 + √2)) * (x' + (1 + √2)) + y * y ≤ (2 * (1 + √2)) ^ 2 →
-      2 * R * ((x' - (1 + √2)) * (x' - (1 + √2)) + y * y) < y := by
-    intro x' hx0 hx3 hx2
-    clear h1 h2 h3 h4 hx_def hy_def hy hyim
-    have hx1 : 1 ≤ x' := by
-      by_contra h
-      rw [not_le] at h
-      have : (x' - 1) * (x' - 1) ≤ 1 := by nlinarith
-      nlinarith
-    have hxc : x' ≤ 1 + √2 := by
-      have hsq : (x' + (1 + √2)) ^ 2 ≤ (2 * (1 + √2)) ^ 2 := by nlinarith
-      have := abs_le_of_sq_le_sq' hsq (by positivity)
-      linarith [this.2]
-    have hL : 1 + √2 - x' ≤ y ^ 2 := by
-      by_contra h
-      rw [not_le] at h
-      have h0 : 0 ≤ x' - 1 := by linarith
-      have hlt : x' - 1 < √2 - y ^ 2 := by linarith
-      have := mul_self_lt_mul_self h0 hlt
-      nlinarith
-    have hsq : (x' - (1 + √2)) * (x' - (1 + √2)) ≤ y ^ 4 := by
-      have h0 : 0 ≤ 1 + √2 - x' := by linarith
-      have := mul_self_le_mul_self h0 hL
-      nlinarith
-    have hy3 : y ^ 3 ≤ y := by nlinarith
-    have hR4 : y * (4 * R) < 1 := by nlinarith
-    have h1' : 2 * R * ((x' - (1 + √2)) * (x' - (1 + √2)) + y * y) ≤ 2 * R * (y ^ 4 + y ^ 2) := by
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      nlinarith
-    have h2' : 2 * R * (y ^ 4 + y ^ 2) ≤ 4 * R * y * y := by
-      nlinarith [mul_nonneg (mul_nonneg hRpos.le hy0.le) (sub_nonneg.mpr hy3)]
-    have h3' : 4 * R * y * y < y := by
-      nlinarith [mul_pos hy0 (sub_pos.mpr hR4)]
-    linarith
+      2 * R * ((x' - (1 + √2)) * (x' - (1 + √2)) + y * y) < y :=
+    fun x' hx0 hx3 hx2 => horoball_key hR hy0 hyR hx0 hx3 hx2
   rcases le_or_gt 0 x with hx | hx
   · left
     rw [mem_horoball_iff, im_cuspCoord, lt_div_iff₀ (normSq_pos.mpr (sub_ne_zero.mpr ?_))]

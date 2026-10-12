@@ -34,6 +34,7 @@ import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer
 import Center.Native.Covering
 import Center.Native.CompactCore
+import Center.Native.TileBoundary
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing
@@ -532,6 +533,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.exists_deck_lift
 #check @Center.Native.isCompact_core
 #print axioms Center.Native.isCompact_core
+
+/-! ## `Center.Native.TileBoundary` -/
+
+#check @Center.Native.ell₂_smul_eq_reflect
+#print axioms Center.Native.ell₂_smul_eq_reflect
+#check @Center.Native.ell₁_smul_eq_reflect
+#print axioms Center.Native.ell₁_smul_eq_reflect
+#check @Center.Native.closedTile_subset_closure_pingRegion
+#print axioms Center.Native.closedTile_subset_closure_pingRegion
+#check @Center.Native.inv_mem_of_smul_mem_closedTile
+#print axioms Center.Native.inv_mem_of_smul_mem_closedTile
+#check @Center.Native.smul_eq_reflect_of_mem_closedTile
+#print axioms Center.Native.smul_eq_reflect_of_mem_closedTile
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 
