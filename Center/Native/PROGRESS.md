@@ -107,9 +107,24 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 ## In progress
 - Report to the owner after this batch (items 17–19).
 
-## Next
-- `ℍ/Γ ≃ ℝ²` and `OnePoint (ℍ/Γ) ≃ S²` (the quotient of the quadrilateral by its side pairings);
-  P9's packaging at `ℓ = 0`; P3b (the open toric cap).
+## Plan for `OnePoint (ℍ/Γ) ≃ S²` (next)
+- Found while planning: on the side `E₁ = [i, c₁] ⊂ {|z-1| = √2}` the pairing `a₂` coincides with the
+  reflection `σ : z ↦ -z̄` (`(z+1)/(1-z) = -z̄ ⟺ |z-1|² = 2`), and on `F₂ = [t₁ i, -c₁] ⊂ {|z-c₁| = 2c₁}`
+  so does `a₁` (`ell₁ z = -z̄ ⟺ |z-c₁|² = 4c₁²`).  So the identifications on the boundary of the
+  quadrilateral are exactly `z ~ σ z`, and `ℍ/Γ ∪ {cusp} = Q̂/(z ~ σz on ∂Q̂)` is two copies of the
+  half-quadrilateral `Q̂₊ = Q̂ ∩ {Re z ≥ 0}` glued along their whole boundary.
+- Steps: (T1) tiles meeting `Q̄`: if `z, g z ∈ Q̄` with `g ≠ 1` then `z ∈ ∂Q̄` and `g z = σ z` — the local
+  tiling at edges (adjacent tiles `a₂^{±1} Q̄`, `a₁^{±1} Q̄`, via the circle equivalences
+  `|a₂ z ∓ 1| ≷ √2 ↔ |z ± 1| ≷ √2` and `|a₁ z ± c₁| ≤ 2c₁ ↔ …`; the third geodesic at `t₁ i` is the
+  imaginary axis) and at the vertices `i` (four sectors), `t₁ i` (three sectors), plus `closure Q = Q̄`;
+  (T2) the compactified quadrilateral `Q̂ = closure_ℂ Q̄ = Q̄ ∪ {±c₁}` is compact, and `Q̂ → OnePoint (ℍ/Γ)`
+  (ideal vertices to `∞`) is a continuous surjection onto a Hausdorff space — continuity at the
+  ideal vertices because a compact subset of `ℍ/Γ` misses the image of some closed horoball
+  (`isClosed_image_closedHoroball`, Shimizu's bound on `im` along an orbit) — hence a quotient map;
+  (T3) `Q̂₊` is a closed disc (horocyclic coordinates make it a half-strip over an arc, i.e. a cone
+  over a segment, i.e. a triangle), and two discs glued along their boundary are `S²` (explicit
+  hemisphere maps).  Estimate: a week.
+- Then P9's packaging at `ℓ = 0`; then P3b (the open toric cap with its projection).
 
 ## Blocked
 - nothing yet.
