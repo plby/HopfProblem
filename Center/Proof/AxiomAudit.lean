@@ -42,6 +42,8 @@ import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.BaseSphere
+import Center.Native.BaseCohomology
+import Center.Native.LowerPage
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
@@ -580,6 +582,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.compactBaseHomeomorphOnePoint
 #check @Center.Native.compactBaseHomeomorphSphere
 #print axioms Center.Native.compactBaseHomeomorphSphere
+
+/-! ## `Center.Native.BaseCohomology` -/
+
+#check @Center.Native.baseUnitSheaf_hasProjectiveDimensionLT_three
+#print axioms Center.Native.baseUnitSheaf_hasProjectiveDimensionLT_three
+#check @Center.Native.CuspCapData.pageTwo_isZero_of_three_le
+#print axioms Center.Native.CuspCapData.pageTwo_isZero_of_three_le
+#check @Center.Native.baseConstantH2EquivInt
+#print axioms Center.Native.baseConstantH2EquivInt
+
+/-! ## `Center.Native.LowerPage` -/
+
+#check @Center.Native.CuspCapData.page_isZero_of_total
+#print axioms Center.Native.CuspCapData.page_isZero_of_total
+#check @Center.Native.CuspCapData.PageInputs.lowerD₂_bijective
+#print axioms Center.Native.CuspCapData.PageInputs.lowerD₂_bijective
+#check @Center.Native.CuspCapData.PageInputs.middle_subsingleton
+#print axioms Center.Native.CuspCapData.PageInputs.middle_subsingleton
+#check @Center.Native.CuspCapData.PageInputs.packaging
+#print axioms Center.Native.CuspCapData.PageInputs.packaging
+#check @Center.Native.CuspCapData.PageInputs.lowerTransfer
+#print axioms Center.Native.CuspCapData.PageInputs.lowerTransfer
+#check @Center.Native.Placeholders.lowerTransfer_iff
+#print axioms Center.Native.Placeholders.lowerTransfer_iff
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 

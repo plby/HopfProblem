@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Center.Native.ClosedCenterGluing
 import Center.Native.LerayPage
+import Center.Native.LowerPage
 import Center.Native.BaseDiscrete
 import Center.Native.DeckGroupProper
 import Center.Native.BaseFixedPoint
@@ -25,9 +26,12 @@ import Center.Native.BaseFixedPoint
   `Center/Native/CuspEnd.lean`, and the topology of the gluing (the former P3′) is proved in
   `Center/Native/ClosedCenterGluing.lean` from P2′;
 * the `π₁` and homology conclusions of the paper's §4 for the closed family (P5–P8);
-* the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for every `ℓ` (P9: the
-  page itself is the literal page two of `Center/Native/LerayPage.lean`) with the paper's
-  Corollary 4.10 on it (P10).
+* the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` (P9: the page itself is
+  the literal page two of `Center/Native/LerayPage.lean`) with the paper's Corollary 4.10 on it
+  (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the inputs
+  `zeroInputs` — rank-one coordinates on `H⁰(B, Rᵇ f_* ℤ)`, `b = 1, 2, 3`, and the vanishing of
+  `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` — together with the two-sphere; for `ℓ ≠ 0` the packaging and the
+  failure of the transfer are the placeholders `packagingNonzero`, `notTransfer`.
 
 `nativeCarrier` turns a `Placeholders` into a `Center.FamilyCarrier`, so that the generic circuit
 of `W4W1/CarrierCircuit.lean` (world 2 read on the page of `X_ℓ`) applies to the native center.
@@ -49,12 +53,16 @@ structure Placeholders where
   receipts : (cusp.toCuspCapData.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     smooth).Receipts
-  /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for every
-  `ℓ` (P9: rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
-  packaging : ∀ ℓ, cusp.toCuspCapData.Packaging ℓ
-  /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
-  lowerTransfer_iff : ∀ ℓ,
-    ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (packaging ℓ).page ↔ ℓ = 0
+  /-- The inputs of the lower page of `X_0` (P9 at `ℓ = 0`, and P7 in cohomological form): rank-one
+  coordinates on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`, and `Hⁿ(X_0; ℤ) = 0` for `1 ≤ n ≤ 4`. -/
+  zeroInputs : cusp.toCuspCapData.PageInputs 0
+  /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for `ℓ ≠ 0`
+  (P9: rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
+  packagingNonzero : ∀ ℓ, ℓ ≠ 0 → cusp.toCuspCapData.Packaging ℓ
+  /-- Corollary 4.10 for `ℓ ≠ 0` (P10: `d₂ = ×p` with `p = 12ℓ - 1` not a unit, so the lower
+  transfer fails). -/
+  notTransfer : ∀ ℓ (h : ℓ ≠ 0),
+    ¬ ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (packagingNonzero ℓ h).page
 
 namespace Placeholders
 
@@ -73,8 +81,33 @@ def closed (P : Placeholders) : ClosedCenter :=
 def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBase :=
   P.cusp.toCuspCapData.projection ℓ
 
+/-- The packaging of the lower Leray page of `projection ℓ` for every `ℓ`: derived from the
+inputs at `ℓ = 0`, the placeholder for `ℓ ≠ 0`. -/
+def packaging (P : Placeholders) (ℓ : ℤ) : P.cusp.toCuspCapData.Packaging ℓ :=
+  if h : ℓ = 0 then h ▸ P.zeroInputs.packaging else P.packagingNonzero ℓ h
+
+theorem packaging_zero (P : Placeholders) : P.packaging 0 = P.zeroInputs.packaging := by
+  simp [packaging]
+
+theorem packaging_of_ne (P : Placeholders) {ℓ : ℤ} (h : ℓ ≠ 0) :
+    P.packaging ℓ = P.packagingNonzero ℓ h := by
+  simp [packaging, h]
+
 /-- The lower page of `X_ℓ`: the literal Leray page of `projection ℓ` with its packaging. -/
 def page (P : Placeholders) (ℓ : ℤ) : ThreeColumnPage.Data ℤ := (P.packaging ℓ).page
+
+/-- Corollary 4.10 on the page of `X_ℓ`: the lower transfer holds iff `ℓ = 0` — proved at
+`ℓ = 0` from the inputs (`LowerPage.lean`), the placeholder `notTransfer` for `ℓ ≠ 0`. -/
+theorem lowerTransfer_iff (P : Placeholders) (ℓ : ℤ) :
+    ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (P.packaging ℓ).page ↔ ℓ = 0 := by
+  constructor
+  · intro h
+    by_contra hℓ
+    rw [P.packaging_of_ne hℓ] at h
+    exact P.notTransfer ℓ hℓ h
+  · rintro rfl
+    rw [P.packaging_zero]
+    exact P.zeroInputs.lowerTransfer
 
 end Placeholders
 

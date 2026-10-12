@@ -105,7 +105,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
 ## In progress
-- Round 8, item 21: P9's packaging at `ℓ = 0` along `W4W1/CenterLowerPage.lean`'s pattern.
+- Round 8, item 22: P3b, the open toric cusp cap.
 
 ## Done in round 8
 - Item 20 (`7d2c3b41`, next commit): **`ℍ/Γ ∪ {cusp} ≃ₜ S²`** — `TileBoundary.lean` (the boundary
@@ -115,11 +115,15 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `-cos` of the straightened horocyclic coordinate; the plane map `ℍ → ℂ`), `BaseSphere.lean`
   (`ℍ/Γ ≃ₜ ℂ` as a proper continuous bijection, `CompactBase ≃ₜ OnePoint ℂ ≃ₜ S²`)
   (`Center/reports/native/ITEM-20.md`).
+- Item 21 (`3ec34f7f` → next commit): **P9 and P10 at `ℓ = 0` reduced to the abutment** —
+  `BaseCohomology.lean` (the base is the two-sphere: projective dimension `< 3` of its unit sheaf,
+  every Leray term `E₂^{a,b}` with `a ≥ 3` vanishes for every `ℓ`; `H²(B; ℤ) ≅ ℤ`), `LowerPage.lean`
+  (`PageInputs ℓ` = three left-edge coordinates + `Hⁿ(X_ℓ; ℤ) = 0`, `1 ≤ n ≤ 4`; the three lower `d₂`
+  bijective and the middle groups zero by first-quadrant stabilisation, `Packaging ℓ` and the
+  lower transfer derived); `Placeholders` now has `zeroInputs`, `packagingNonzero`, `notTransfer`
+  and `lowerTransfer_iff` is a theorem (`Center/reports/native/ITEM-21.md`).
 
 ## Next
-- Item 21: P9's packaging at `ℓ = 0` (bottom-edge `d₂`, `R⁰`/`R²` of the projection, the
-  cohomological dimension of the base now available from `compactBaseHomeomorphSphere` through
-  `Center.Proof.Topology.Sheaves.Cohomology.SphereTwo`).  Receipt `ITEM-21.md`.
 - Item 22: P3b, the open toric cusp cap `N₀` with collar, closed outer half, compact inner cap and
   projection to the compactified base, for a free `R ≥ 1/2`.  Receipt `ITEM-22.md`.
 - Then the remaining register (P5–P8, P10, P4).

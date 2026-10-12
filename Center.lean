@@ -37,6 +37,8 @@ import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.BaseSphere
+import Center.Native.BaseCohomology
+import Center.Native.LowerPage
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
