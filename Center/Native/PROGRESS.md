@@ -58,8 +58,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   itself stays a placeholder (isotopy affine→linear, horoball embeddedness from P2′)
   (`Center/reports/native/ITEM-11.md`).
 
+- Round 4, item 12: `MappingTorus` on the affine cusp map `g₀` (`Center/reports/native/ITEM-12.md`).
+
 ## In progress
-- nothing; reporting after the batch (items 9–11).
+- Round 4, item 13: the cusp end of `X°` — horoball coordinates at `Q₊ = 1 + √2`, the quotient
+  `(B × ℝ⁴)/⟨ã₀, Λ⟩`, its map to `X°`, embeddedness from P2′.
 
 ## Next
 - The cusp end of `X°` (horoball at the parabolic fixed point; isotopy of the affine cusp map to

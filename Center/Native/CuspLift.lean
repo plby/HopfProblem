@@ -21,7 +21,8 @@ Its charge is `γ(c₀) = -(1/4) γ(v₂) - (1/3) γ(v₁) = 1/4 - 1/3 = -1/12`:
 cusp map `x ↦ M₀ x + c₀` is **not** conjugate to the linear `M₀` by a translation on the torus
 (a translation conjugate would need `c₀ ∈ (M₀ - 1)ℝⁿ + Λ`, on which `γ` is integral); the paper's
 identification of the cusp boundary with the mapping torus of `M₀` is through an isotopy, not a
-conjugacy.  This is recorded for the construction of the cusp end (placeholder P3).
+conjugacy.  Accordingly `MappingTorus` (`Center/Native/CuspShear.lean`) is the mapping torus of the
+affine cusp map `x ↦ M₀ x + c₀`.
 -/
 
 open Matrix UpperHalfPlane

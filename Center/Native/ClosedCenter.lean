@@ -12,13 +12,13 @@ import Center.Native.Carrier
 # The closed center family and the native carrier
 
 The closed center of the paper is `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` (Construction 2.7): the open center
-`X°` (`Center/Native/OpenCenter.lean`) with its cusp end, which is `MT(M₀) × (0, ε)`
+`X°` (`Center/Native/OpenCenter.lean`) with its cusp end, which is `MT(g₀) × (0, ε)`
 (the mapping torus of `Center/Native/CuspShear.lean` times a collar), closed up by the toric
 cusp cap `N₀` of Construction 2.5 through the standard transition `φ₀` precomposed with the
 framing shear `s_ℓ` (`cuspShear ℓ`).
 
 **Placeholder.** The toric cap `N₀`, the identification of the cusp end of `X°` with
-`MT(M₀) × (0, ε)` and the gluing are not constructed on this branch.  `ClosedCenter` records
+`MT(g₀) × (0, ε)` and the gluing are not constructed on this branch.  `ClosedCenter` records
 what the circuit consumes of the result — a compact Hausdorff second-countable family containing
 `X°` as an open subset, with the smooth six-manifold structure of the zero member — and the
 Prop-valued `ClosedCenter.Receipts` records the fundamental-group and homology conclusions of the

@@ -10,13 +10,13 @@ import Center.Native.ClosedCenter
 # The closed center as a gluing: `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`
 
 The paper's Construction 2.7 glues the cusp cap `N₀` to the open center `X°` along the mapping
-torus `MT(M₀)` of the cusp monodromy, through the standard overlap `φ₀` precomposed with the
+torus `MT(g₀)` of the affine cusp map `g₀ : x ↦ M₀ x + c₀`, through the standard overlap `φ₀` precomposed with the
 framing shear `s_ℓ`.  This module makes the gluing a definition and isolates what is assumed:
 
 * `CuspCapData` (placeholder P3, sharpened): the cusp end of `X°` as an open embedding
-  `cuspEnd : MT(M₀) × (0,1) → X°` (the horoball quotient; the paper's `φ₀` is this
+  `cuspEnd : MT(g₀) × (0,1) → X°` (the horoball quotient; the paper's `φ₀` is this
   identification), the cap `N₀` as a compact Hausdorff second-countable space with an open
-  collar `collar : MT(M₀) × (0,1) → N₀`, and compactness of the complement of the inner half of
+  collar `collar : MT(g₀) × (0,1) → N₀`, and compactness of the complement of the inner half of
   the cusp end in `X°` (the compact core).
 * `Glued D ℓ`: the quotient of `X° ⊕ N₀` identifying `cuspEnd (m, t)` with
   `collar (cuspShear ℓ m, t)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters here**,
@@ -44,7 +44,7 @@ abbrev Collar := Set.Ioo (0 : ℝ) 1
 
 /-- The cusp-cap data of the paper's Constructions 2.5–2.7 (placeholder P3). -/
 structure CuspCapData where
-  /-- The cusp end of the open center, parametrised by the mapping torus of `M₀` and a collar
+  /-- The cusp end of the open center, parametrised by the mapping torus of the affine cusp map `g₀` and a collar
   coordinate: the horoball quotient of Lemma 2.6's boundary identification. -/
   cuspEnd : MappingTorus × Collar → OpenCenter
   cuspEnd_isOpenEmbedding : IsOpenEmbedding cuspEnd
