@@ -24,6 +24,8 @@ import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
 import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
+import Center.Native.FreeProductTorsion
+import Center.Native.BaseFixedPoint
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.Placeholders
@@ -390,3 +392,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.coprodI_lift_injective
 #check @Center.Native.baseAction_injective
 #print axioms Center.Native.baseAction_injective
+
+/-! ## `Center.Native.FreeProductTorsion`, `Center.Native.BaseFixedPoint` -/
+
+#check @Monoid.CoprodI.NeWord.prod_ne_one
+#print axioms Monoid.CoprodI.NeWord.prod_ne_one
+#check @Monoid.CoprodI.NeWord.not_isOfFinOrder_prod
+#print axioms Monoid.CoprodI.NeWord.not_isOfFinOrder_prod
+#check @Monoid.CoprodI.NeWord.exists_conj_of_isOfFinOrder
+#print axioms Monoid.CoprodI.NeWord.exists_conj_of_isOfFinOrder
+#check @Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder
+#print axioms Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder
+#check @Center.Native.eq_one_or_conj_of_isOfFinOrder
+#print axioms Center.Native.eq_one_or_conj_of_isOfFinOrder
+#check @Center.Native.isOfFinOrder_of_fixed
+#print axioms Center.Native.isOfFinOrder_of_fixed
+#check @Center.Native.baseFixedPointConjugate_of_properlyDiscontinuous
+#print axioms Center.Native.baseFixedPointConjugate_of_properlyDiscontinuous
+#check @Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness
+#print axioms Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness

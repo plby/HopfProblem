@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Center.Native.ClosedCenterGluing
 import Center.Native.DeckGroupProper
+import Center.Native.BaseFixedPoint
 
 /-!
 # The placeholders of the native center and the native carrier
@@ -12,8 +13,8 @@ import Center.Native.DeckGroupProper
 `Placeholders` bundles every hypothesis under which the native center runs the world circuit
 (`Center/Native/PLACEHOLDERS.md`):
 
-* the two base statements about `Δ(3,4,∞)` on `ℍ` (P1′, P2′), from which the open center is a
-  covering quotient with `π₁(X°) = Γ̃`;
+* the base statement about `Δ(3,4,∞)` on `ℍ` (P2′: proper discontinuity), from which the open
+  center is a covering quotient with `π₁(X°) = Γ̃` (freeness and faithfulness are proved);
 * the cusp-cap data, the gluing hypotheses and the smooth structure of the zero member (P3, P3′,
   P4), from which the closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built
   (`CuspCapData.toClosedCenter`);
@@ -31,11 +32,8 @@ namespace Center.Native
 /-- All hypotheses under which the native center runs the circuit.  Each field is a registered
 placeholder of `Center/Native/PLACEHOLDERS.md`. -/
 structure Placeholders where
-  /-- The base statement behind freeness: a nontrivial element of `Γ` with a fixed point in `ℍ`
-  is conjugate to a power of `a₁` or `a₂` (P1′). -/
-  baseFixedPointConjugate : BaseFixedPointConjugate
-  /-- The base statement behind proper discontinuity: `Γ` acts properly discontinuously and
-  faithfully on `ℍ` (P2′). -/
+  /-- The single base statement: `Γ = Δ(3,4,∞)` acts properly discontinuously on `ℍ` (P2′).
+  Freeness of the deck action (the former P1′) and faithfulness follow from it. -/
   baseDiscreteness : BaseDiscreteness
   /-- The cusp end of `X°`, the toric cap and its collar, the compact core (P3). -/
   cusp : CuspCapData
@@ -59,10 +57,9 @@ def closed (P : Placeholders) : ClosedCenter := P.cusp.toClosedCenter P.gluing P
 @[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ = P.cusp.Glued ℓ := rfl
 
 /-- The open-center hypotheses (freeness and proper discontinuity) follow from the base
-statements. -/
+statement. -/
 theorem openCenter (P : Placeholders) : OpenCenterHypotheses :=
-  LatticeData.OpenCenterHypotheses.ofBaseStatements paperData P.baseFixedPointConjugate
-    P.baseDiscreteness
+  LatticeData.openCenterHypotheses_of_baseDiscreteness paperData P.baseDiscreteness
 
 end Placeholders
 

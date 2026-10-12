@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Homotopy.Contractible
 import Center.Native.DeckGroupProper
+import Center.Native.BaseFixedPoint
 
 /-!
 # The fundamental group of the open center
@@ -52,12 +53,18 @@ def fundamentalGroupEquiv (H₁ : BaseFixedPointConjugate) (H₂ : BaseDiscreten
   (OpenCenterHypotheses.isQuotientCoveringMap
     (OpenCenterHypotheses.ofBaseStatements D H₁ H₂)).fundamentalGroupEquiv ⟨p, rfl⟩
 
+/-- The same from proper discontinuity of `Γ` on `ℍ` alone. -/
+def fundamentalGroupEquiv' (H : BaseDiscreteness) (p : Total n) :
+    FundamentalGroup D.OpenCenter (D.openCenterMk p) ≃* D.DeckGroupᵐᵒᵖ :=
+  D.fundamentalGroupEquiv (baseFixedPointConjugate_of_properlyDiscontinuous H.properlyDiscontinuous)
+    H p
+
 end LatticeData
 
 /-- The fundamental group of the paper's open center is the opposite of its deck group, under
-the base statements. -/
-def openCenter_fundamentalGroupEquiv (H₁ : BaseFixedPointConjugate) (H₂ : BaseDiscreteness)
-    (p : Total 4) : FundamentalGroup OpenCenter (openCenterMk p) ≃* DeckGroupᵐᵒᵖ :=
-  paperData.fundamentalGroupEquiv H₁ H₂ p
+proper discontinuity of `Γ` on `ℍ`. -/
+def openCenter_fundamentalGroupEquiv (H : BaseDiscreteness) (p : Total 4) :
+    FundamentalGroup OpenCenter (openCenterMk p) ≃* DeckGroupᵐᵒᵖ :=
+  paperData.fundamentalGroupEquiv' H p
 
 end Center.Native
