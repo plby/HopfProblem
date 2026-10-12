@@ -27,8 +27,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 2: `W2` reads the page of `X_ℓ` (`Center.FamilyCarrier`, `native_w2_iff`;
   `Center/reports/native/ITEM-2.md`).
 
+- Round 2, item 3: rank-`n` refactor (`LatticeData n`, generic `Torus`/`OpenCenter`, instances
+  `paperData`, `rankOneData`; `Center/reports/native/ITEM-3.md`).
+
 ## In progress
-- Round 2, item 3: rank-`n` refactor of `Torus`/`OpenCenter` (`Center/Native/PLAN.md`).
+- Round 2, items 4–5: the rank-one instance through P1/P2/P5; the reduction of P1 to its base side.
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.

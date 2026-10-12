@@ -12,6 +12,7 @@ import Center.Proof.Compat.Contragredient
 import Center.Proof.Compat.LerayDegreeZero
 import Center.Native.Lattice
 import Center.Native.TriangleGroup
+import Center.Native.LatticeData
 import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable
@@ -222,10 +223,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.liftHomeo₂_pow_four
 #check @Center.Native.OpenCenter
 #print axioms Center.Native.OpenCenter
-#check @Center.Native.OpenCenterHypotheses.t2Space
-#print axioms Center.Native.OpenCenterHypotheses.t2Space
-#check @Center.Native.OpenCenterHypotheses.isCoveringMap
-#print axioms Center.Native.OpenCenterHypotheses.isCoveringMap
+#check @Center.Native.LatticeData.OpenCenterHypotheses.t2Space
+#print axioms Center.Native.LatticeData.OpenCenterHypotheses.t2Space
 
 /-! ## `Center.Native.CuspShear` -/
 
@@ -287,3 +286,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.rankOnePresentedGroup_equiv
 #check @Center.Native.rankOnePresentedGroup_subsingleton_iff
 #print axioms Center.Native.rankOnePresentedGroup_subsingleton_iff
+
+/-! ## `Center.Native.LatticeData`, the generic torus and deck group, and the rank-one instance -/
+
+#check @Center.Native.paperData
+#print axioms Center.Native.paperData
+#check @Center.Native.rankOneData
+#print axioms Center.Native.rankOneData
+#check @Center.Native.affineCap_iterate_ne
+#print axioms Center.Native.affineCap_iterate_ne
+#check @Center.Native.chargeTorus_intAct
+#print axioms Center.Native.chargeTorus_intAct
+#check @Center.Native.rankOne_capMap₁_iterate_ne
+#print axioms Center.Native.rankOne_capMap₁_iterate_ne
+#check @Center.Native.LatticeData.liftHomeo₁_pow_three
+#print axioms Center.Native.LatticeData.liftHomeo₁_pow_three
+#check @Center.Native.LatticeData.liftHomeo₁_mul_translation
+#print axioms Center.Native.LatticeData.liftHomeo₁_mul_translation
+#check @Center.Native.LatticeData.OpenCenterHypotheses.isCoveringMap
+#print axioms Center.Native.LatticeData.OpenCenterHypotheses.isCoveringMap

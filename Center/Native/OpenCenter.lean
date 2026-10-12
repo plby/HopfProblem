@@ -7,6 +7,7 @@ import Mathlib.Topology.Covering.Quotient
 import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib.Topology.Instances.Matrix
 import Center.Native.HyperbolicBase
+import Center.Native.LatticeData
 
 /-!
 # The open center `X° = (ℍ × ℝ⁴) / DeckGroup`
@@ -25,7 +26,7 @@ This module defines `DeckGroup` as the subgroup of homeomorphisms of `ℍ × ℝ
 translations and the two lifts, proves the two relations above, and defines
 `OpenCenter := (ℍ × ℝ⁴) / DeckGroup` with the quotient topology.
 
-Freeness and proper discontinuity of the action are the placeholders `OpenCenterHypotheses`
+Freeness and proper discontinuity of the action are the placeholders `LatticeData.OpenCenterHypotheses`
 (`Center/Native/PLACEHOLDERS.md`); from them Mathlib gives that the quotient map is a covering map
 and that `OpenCenter` is Hausdorff.
 -/
@@ -37,39 +38,42 @@ noncomputable section
 
 namespace Center.Native
 
-/-- The real fibre `ℝ⁴ = Λ ⊗ ℝ`. -/
-abbrev E := Fin 4 → ℝ
+variable {n : ℕ}
 
-/-- The total space `ℍ × ℝ⁴` of the cover. -/
-abbrev Total := ℍ × E
+/-- The real fibre `ℝⁿ = Λ ⊗ ℝ`. -/
+abbrev E (n : ℕ) := Fin n → ℝ
+
+/-- The total space `ℍ × ℝⁿ` of the cover. -/
+abbrev Total (n : ℕ) := ℍ × E n
 
 /-- An integer matrix as a real matrix. -/
-def realMat (A : M4) : Matrix (Fin 4) (Fin 4) ℝ := A.map (Int.castRingHom ℝ)
+def realMat (A : Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n) (Fin n) ℝ := A.map (Int.castRingHom ℝ)
 
-theorem realMat_mul (A B : M4) : realMat (A * B) = realMat A * realMat B :=
+theorem realMat_mul (A B : Matrix (Fin n) (Fin n) ℤ) : realMat (A * B) = realMat A * realMat B :=
   Matrix.map_mul
 
-theorem realMat_one : realMat 1 = 1 :=
+theorem realMat_one : realMat (1 : Matrix (Fin n) (Fin n) ℤ) = 1 :=
   Matrix.map_one _ (map_zero _) (map_one _)
 
-theorem realMat_pow (A : M4) (n : ℕ) : realMat (A ^ n) = realMat A ^ n := by
-  induction n with
+theorem realMat_pow (A : Matrix (Fin n) (Fin n) ℤ) (k : ℕ) : realMat (A ^ k) = realMat A ^ k := by
+  induction k with
   | zero => simp [realMat_one]
-  | succ n ih => rw [pow_succ, realMat_mul, ih, pow_succ]
+  | succ k ih => rw [pow_succ, realMat_mul, ih, pow_succ]
 
 /-- An integer vector as a real vector. -/
-def realVec (l : Λ) : E := fun i => (l i : ℝ)
+def realVec (l : Fin n → ℤ) : E n := fun i => (l i : ℝ)
 
-theorem realMat_mulVec_realVec (A : M4) (l : Λ) :
+theorem realMat_mulVec_realVec (A : Matrix (Fin n) (Fin n) ℤ) (l : Fin n → ℤ) :
     (realMat A).mulVec (realVec l) = realVec (A.mulVec l) := by
   funext i
   simp [realMat, realVec, Matrix.mulVec, dotProduct]
 
-theorem realVec_add (l m : Λ) : realVec (l + m) = realVec l + realVec m := by
+theorem realVec_add (l m : Fin n → ℤ) : realVec (l + m) = realVec l + realVec m := by
   funext i; simp [realVec]
 
-/-- The linear homeomorphism of `ℝ⁴` given by an integer matrix with integer inverse. -/
-def linearHomeo (A B : M4) (hAB : A * B = 1) (hBA : B * A = 1) : E ≃ₜ E where
+/-- The linear homeomorphism of `ℝⁿ` given by an integer matrix with integer inverse. -/
+def linearHomeo (A B : Matrix (Fin n) (Fin n) ℤ) (hAB : A * B = 1) (hBA : B * A = 1) :
+    E n ≃ₜ E n where
   toFun x := (realMat A).mulVec x
   invFun x := (realMat B).mulVec x
   left_inv x := by
@@ -81,111 +85,31 @@ def linearHomeo (A B : M4) (hAB : A * B = 1) (hBA : B * A = 1) : E ≃ₜ E wher
   continuous_toFun := continuous_const.matrix_mulVec continuous_id
   continuous_invFun := continuous_const.matrix_mulVec continuous_id
 
-@[simp] theorem linearHomeo_apply (A B : M4) (hAB : A * B = 1) (hBA : B * A = 1) (x : E) :
-    linearHomeo A B hAB hBA x = (realMat A).mulVec x := rfl
+@[simp] theorem linearHomeo_apply (A B : Matrix (Fin n) (Fin n) ℤ) (hAB : A * B = 1)
+    (hBA : B * A = 1) (x : E n) : linearHomeo A B hAB hBA x = (realMat A).mulVec x := rfl
 
-/-- The affine homeomorphism `x ↦ A x + c` of `ℝ⁴`. -/
-def affineHomeo (A B : M4) (hAB : A * B = 1) (hBA : B * A = 1) (c : E) : E ≃ₜ E :=
+/-- The affine homeomorphism `x ↦ A x + c` of `ℝⁿ`. -/
+def affineHomeo (A B : Matrix (Fin n) (Fin n) ℤ) (hAB : A * B = 1) (hBA : B * A = 1) (c : E n) :
+    E n ≃ₜ E n :=
   (linearHomeo A B hAB hBA).trans (Homeomorph.addRight c)
 
-@[simp] theorem affineHomeo_apply (A B : M4) (hAB : A * B = 1) (hBA : B * A = 1) (c x : E) :
-    affineHomeo A B hAB hBA c x = (realMat A).mulVec x + c := rfl
+@[simp] theorem affineHomeo_apply (A B : Matrix (Fin n) (Fin n) ℤ) (hAB : A * B = 1)
+    (hBA : B * A = 1) (c x : E n) : affineHomeo A B hAB hBA c x = (realMat A).mulVec x + c := rfl
 
-/-! ## The generators of `DeckGroup` -/
+/-! ## The generators of the deck group -/
 
 /-- Translation by a lattice vector on the fibre. -/
-def translationHomeo (l : Λ) : Total ≃ₜ Total :=
+def translationHomeo (l : Fin n → ℤ) : Total n ≃ₜ Total n :=
   (Homeomorph.refl ℍ).prodCongr (Homeomorph.addRight (realVec l))
 
-@[simp] theorem translationHomeo_apply (l : Λ) (p : Total) :
+@[simp] theorem translationHomeo_apply (l : Fin n → ℤ) (p : Total n) :
     translationHomeo l p = (p.1, p.2 + realVec l) := rfl
 
-theorem A₁_mul_A₁_sq : A₁ * A₁ ^ 2 = 1 := by rw [← pow_succ', A₁_pow_three]
-theorem A₁_sq_mul_A₁ : A₁ ^ 2 * A₁ = 1 := by rw [← pow_succ, A₁_pow_three]
-theorem A₂_mul_A₂_cube : A₂ * A₂ ^ 3 = 1 := by rw [← pow_succ', A₂_pow_four]
-theorem A₂_cube_mul_A₂ : A₂ ^ 3 * A₂ = 1 := by rw [← pow_succ, A₂_pow_four]
-
-/-- The affine part of the first lift, `v₁ / 3`. -/
-def shift₁ : E := (1 / 3 : ℝ) • realVec v₁
-
-/-- The affine part of the second lift, `v₂ / 4`. -/
-def shift₂ : E := (1 / 4 : ℝ) • realVec v₂
-
-/-- The lift `ã₁ : (h, x) ↦ (a₁ · h, A₁ x + v₁/3)`. -/
-def liftHomeo₁ : Total ≃ₜ Total :=
-  (baseAction a₁).prodCongr (affineHomeo A₁ (A₁ ^ 2) A₁_mul_A₁_sq A₁_sq_mul_A₁ shift₁)
-
-/-- The lift `ã₂ : (h, x) ↦ (a₂ · h, A₂ x + v₂/4)`. -/
-def liftHomeo₂ : Total ≃ₜ Total :=
-  (baseAction a₂).prodCongr (affineHomeo A₂ (A₂ ^ 3) A₂_mul_A₂_cube A₂_cube_mul_A₂ shift₂)
-
-@[simp] theorem liftHomeo₁_apply (p : Total) :
-    liftHomeo₁ p = (baseAction a₁ p.1, (realMat A₁).mulVec p.2 + shift₁) := rfl
-
-@[simp] theorem liftHomeo₂_apply (p : Total) :
-    liftHomeo₂ p = (baseAction a₂ p.1, (realMat A₂).mulVec p.2 + shift₂) := rfl
-
-/-- The generating set of `DeckGroup`. -/
-def generators : Set (Total ≃ₜ Total) :=
-  Set.range translationHomeo ∪ {liftHomeo₁, liftHomeo₂}
-
-/-- The group `DeckGroup = ⟨Λ, ã₁, ã₂⟩` of deck transformations of the open center. -/
-def DeckGroup : Subgroup (Total ≃ₜ Total) := Subgroup.closure generators
-
-theorem translationHomeo_mem (l : Λ) : translationHomeo l ∈ DeckGroup :=
-  Subgroup.subset_closure (Or.inl ⟨l, rfl⟩)
-
-theorem liftHomeo₁_mem : liftHomeo₁ ∈ DeckGroup :=
-  Subgroup.subset_closure (Or.inr (by simp))
-
-theorem liftHomeo₂_mem : liftHomeo₂ ∈ DeckGroup :=
-  Subgroup.subset_closure (Or.inr (by simp))
-
-/-! ## The relations of `DeckGroup` -/
-
-theorem translationHomeo_add (l m : Λ) :
+theorem translationHomeo_add (l m : Fin n → ℤ) :
     translationHomeo (l + m) = translationHomeo l * translationHomeo m := by
   refine Homeomorph.ext fun p => ?_
   show (p.1, p.2 + realVec (l + m)) = (p.1, p.2 + realVec m + realVec l)
   rw [realVec_add, add_assoc, add_comm (realVec l)]
-
-theorem liftHomeo₁_symm_snd (p : Total) :
-    (realMat A₁).mulVec (liftHomeo₁.symm p).2 + shift₁ = p.2 := by
-  have := congrArg Prod.snd (liftHomeo₁.apply_symm_apply p)
-  rw [liftHomeo₁_apply] at this
-  exact this
-
-theorem liftHomeo₂_symm_snd (p : Total) :
-    (realMat A₂).mulVec (liftHomeo₂.symm p).2 + shift₂ = p.2 := by
-  have := congrArg Prod.snd (liftHomeo₂.apply_symm_apply p)
-  rw [liftHomeo₂_apply] at this
-  exact this
-
-/-- The conjugation relation `ã₁ t_λ ã₁⁻¹ = t_{A₁ λ}`. -/
-theorem liftHomeo₁_mul_translation (l : Λ) :
-    liftHomeo₁ * translationHomeo l * liftHomeo₁⁻¹ = translationHomeo (A₁.mulVec l) := by
-  refine Homeomorph.ext fun p => ?_
-  show (baseAction a₁ ((baseAction a₁).symm p.1),
-      (realMat A₁).mulVec ((liftHomeo₁.symm p).2 + realVec l) + shift₁) =
-    (p.1, p.2 + realVec (A₁.mulVec l))
-  rw [(baseAction a₁).apply_symm_apply, Matrix.mulVec_add, realMat_mulVec_realVec,
-    add_right_comm, liftHomeo₁_symm_snd]
-
-/-- The conjugation relation `ã₂ t_λ ã₂⁻¹ = t_{A₂ λ}`. -/
-theorem liftHomeo₂_mul_translation (l : Λ) :
-    liftHomeo₂ * translationHomeo l * liftHomeo₂⁻¹ = translationHomeo (A₂.mulVec l) := by
-  refine Homeomorph.ext fun p => ?_
-  show (baseAction a₂ ((baseAction a₂).symm p.1),
-      (realMat A₂).mulVec ((liftHomeo₂.symm p).2 + realVec l) + shift₂) =
-    (p.1, p.2 + realVec (A₂.mulVec l))
-  rw [(baseAction a₂).apply_symm_apply, Matrix.mulVec_add, realMat_mulVec_realVec,
-    add_right_comm, liftHomeo₂_symm_snd]
-
-theorem realMat_A₁_mulVec_shift₁ : (realMat A₁).mulVec shift₁ = shift₁ := by
-  rw [shift₁, Matrix.mulVec_smul, realMat_mulVec_realVec, A₁_mulVec_v₁]
-
-theorem realMat_A₂_mulVec_shift₂ : (realMat A₂).mulVec shift₂ = shift₂ := by
-  rw [shift₂, Matrix.mulVec_smul, realMat_mulVec_realVec, A₂_mulVec_v₂]
 
 theorem baseAction_a₁_three (z : ℍ) :
     baseAction a₁ (baseAction a₁ (baseAction a₁ z)) = z := by
@@ -199,89 +123,199 @@ theorem baseAction_a₂_four (z : ℍ) :
   have := congrArg (fun f : ℍ ≃ₜ ℍ => f z) hb
   simpa [pow_succ] using this
 
+namespace LatticeData
+
+variable (D : LatticeData n)
+
+/-- The affine part of the first lift, `v₁ / 3`. -/
+def shift₁ : E n := (1 / 3 : ℝ) • realVec D.v₁
+
+/-- The affine part of the second lift, `v₂ / 4`. -/
+def shift₂ : E n := (1 / 4 : ℝ) • realVec D.v₂
+
+/-- The lift `ã₁ : (h, x) ↦ (a₁ · h, A₁ x + v₁/3)`. -/
+def liftHomeo₁ : Total n ≃ₜ Total n :=
+  (baseAction a₁).prodCongr (affineHomeo D.A₁ (D.A₁ ^ 2) D.A₁_mul_A₁_sq D.A₁_sq_mul_A₁ D.shift₁)
+
+/-- The lift `ã₂ : (h, x) ↦ (a₂ · h, A₂ x + v₂/4)`. -/
+def liftHomeo₂ : Total n ≃ₜ Total n :=
+  (baseAction a₂).prodCongr (affineHomeo D.A₂ (D.A₂ ^ 3) D.A₂_mul_A₂_cube D.A₂_cube_mul_A₂ D.shift₂)
+
+@[simp] theorem liftHomeo₁_apply (p : Total n) :
+    D.liftHomeo₁ p = (baseAction a₁ p.1, (realMat D.A₁).mulVec p.2 + D.shift₁) := rfl
+
+@[simp] theorem liftHomeo₂_apply (p : Total n) :
+    D.liftHomeo₂ p = (baseAction a₂ p.1, (realMat D.A₂).mulVec p.2 + D.shift₂) := rfl
+
+/-- The generating set of the deck group. -/
+def generators : Set (Total n ≃ₜ Total n) :=
+  Set.range translationHomeo ∪ {D.liftHomeo₁, D.liftHomeo₂}
+
+/-- The deck group `Γ̃ = ⟨Λ, ã₁, ã₂⟩` of the open center. -/
+def DeckGroup : Subgroup (Total n ≃ₜ Total n) := Subgroup.closure D.generators
+
+theorem translationHomeo_mem (l : Fin n → ℤ) : translationHomeo l ∈ D.DeckGroup :=
+  Subgroup.subset_closure (Or.inl ⟨l, rfl⟩)
+
+theorem liftHomeo₁_mem : D.liftHomeo₁ ∈ D.DeckGroup :=
+  Subgroup.subset_closure (Or.inr (by simp))
+
+theorem liftHomeo₂_mem : D.liftHomeo₂ ∈ D.DeckGroup :=
+  Subgroup.subset_closure (Or.inr (by simp))
+
+/-! ## The relations of the deck group -/
+
+theorem liftHomeo₁_symm_snd (p : Total n) :
+    (realMat D.A₁).mulVec (D.liftHomeo₁.symm p).2 + D.shift₁ = p.2 := by
+  have := congrArg Prod.snd (D.liftHomeo₁.apply_symm_apply p)
+  rw [liftHomeo₁_apply] at this
+  exact this
+
+theorem liftHomeo₂_symm_snd (p : Total n) :
+    (realMat D.A₂).mulVec (D.liftHomeo₂.symm p).2 + D.shift₂ = p.2 := by
+  have := congrArg Prod.snd (D.liftHomeo₂.apply_symm_apply p)
+  rw [liftHomeo₂_apply] at this
+  exact this
+
+/-- The conjugation relation `ã₁ t_λ ã₁⁻¹ = t_{A₁ λ}`. -/
+theorem liftHomeo₁_mul_translation (l : Fin n → ℤ) :
+    D.liftHomeo₁ * translationHomeo l * D.liftHomeo₁⁻¹ = translationHomeo (D.A₁.mulVec l) := by
+  refine Homeomorph.ext fun p => ?_
+  show (baseAction a₁ ((baseAction a₁).symm p.1),
+      (realMat D.A₁).mulVec ((D.liftHomeo₁.symm p).2 + realVec l) + D.shift₁) =
+    (p.1, p.2 + realVec (D.A₁.mulVec l))
+  rw [(baseAction a₁).apply_symm_apply, Matrix.mulVec_add, realMat_mulVec_realVec,
+    add_right_comm, D.liftHomeo₁_symm_snd]
+
+/-- The conjugation relation `ã₂ t_λ ã₂⁻¹ = t_{A₂ λ}`. -/
+theorem liftHomeo₂_mul_translation (l : Fin n → ℤ) :
+    D.liftHomeo₂ * translationHomeo l * D.liftHomeo₂⁻¹ = translationHomeo (D.A₂.mulVec l) := by
+  refine Homeomorph.ext fun p => ?_
+  show (baseAction a₂ ((baseAction a₂).symm p.1),
+      (realMat D.A₂).mulVec ((D.liftHomeo₂.symm p).2 + realVec l) + D.shift₂) =
+    (p.1, p.2 + realVec (D.A₂.mulVec l))
+  rw [(baseAction a₂).apply_symm_apply, Matrix.mulVec_add, realMat_mulVec_realVec,
+    add_right_comm, D.liftHomeo₂_symm_snd]
+
+theorem realMat_A₁_mulVec_shift₁ : (realMat D.A₁).mulVec D.shift₁ = D.shift₁ := by
+  rw [shift₁, Matrix.mulVec_smul, realMat_mulVec_realVec, D.A₁_mulVec_v₁]
+
+theorem realMat_A₂_mulVec_shift₂ : (realMat D.A₂).mulVec D.shift₂ = D.shift₂ := by
+  rw [shift₂, Matrix.mulVec_smul, realMat_mulVec_realVec, D.A₂_mulVec_v₂]
+
 /-- The cap relation `ã₁³ = t_{v₁}` (the paper's (4.2)). -/
-theorem liftHomeo₁_pow_three : liftHomeo₁ ^ 3 = translationHomeo v₁ := by
+theorem liftHomeo₁_pow_three : D.liftHomeo₁ ^ 3 = translationHomeo D.v₁ := by
   refine Homeomorph.ext fun p => ?_
   show (baseAction a₁ (baseAction a₁ (baseAction a₁ p.1)),
-      (realMat A₁).mulVec ((realMat A₁).mulVec ((realMat A₁).mulVec p.2 + shift₁) + shift₁) +
-        shift₁) = (p.1, p.2 + realVec v₁)
+      (realMat D.A₁).mulVec ((realMat D.A₁).mulVec ((realMat D.A₁).mulVec p.2 + D.shift₁) +
+        D.shift₁) + D.shift₁) = (p.1, p.2 + realVec D.v₁)
   rw [baseAction_a₁_three]
-  simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, realMat_A₁_mulVec_shift₁]
-  rw [← realMat_mul, ← realMat_mul, ← pow_two, ← pow_succ', A₁_pow_three, realMat_one,
+  simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, D.realMat_A₁_mulVec_shift₁]
+  rw [← realMat_mul, ← realMat_mul, ← pow_two, ← pow_succ', D.A₁_pow_three, realMat_one,
     Matrix.one_mulVec]
-  have : shift₁ + shift₁ + shift₁ = realVec v₁ := by
+  have : D.shift₁ + D.shift₁ + D.shift₁ = realVec D.v₁ := by
     rw [shift₁, ← add_smul, ← add_smul]; norm_num
-  rw [add_assoc, add_assoc, ← add_assoc shift₁, this]
+  rw [add_assoc, add_assoc, ← add_assoc D.shift₁, this]
 
 /-- The cap relation `ã₂⁴ = t_{v₂}` (the paper's (4.2)). -/
-theorem liftHomeo₂_pow_four : liftHomeo₂ ^ 4 = translationHomeo v₂ := by
+theorem liftHomeo₂_pow_four : D.liftHomeo₂ ^ 4 = translationHomeo D.v₂ := by
   refine Homeomorph.ext fun p => ?_
   show (baseAction a₂ (baseAction a₂ (baseAction a₂ (baseAction a₂ p.1))),
-      (realMat A₂).mulVec ((realMat A₂).mulVec ((realMat A₂).mulVec
-        ((realMat A₂).mulVec p.2 + shift₂) + shift₂) + shift₂) + shift₂) =
-    (p.1, p.2 + realVec v₂)
+      (realMat D.A₂).mulVec ((realMat D.A₂).mulVec ((realMat D.A₂).mulVec
+        ((realMat D.A₂).mulVec p.2 + D.shift₂) + D.shift₂) + D.shift₂) + D.shift₂) =
+    (p.1, p.2 + realVec D.v₂)
   rw [baseAction_a₂_four]
-  simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, realMat_A₂_mulVec_shift₂]
+  simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, D.realMat_A₂_mulVec_shift₂]
   rw [← realMat_mul, ← realMat_mul, ← realMat_mul, ← pow_two, ← pow_succ', ← pow_succ',
-    A₂_pow_four, realMat_one, Matrix.one_mulVec]
-  have : shift₂ + shift₂ + shift₂ + shift₂ = realVec v₂ := by
+    D.A₂_pow_four, realMat_one, Matrix.one_mulVec]
+  have : D.shift₂ + D.shift₂ + D.shift₂ + D.shift₂ = realVec D.v₂ := by
     rw [shift₂, ← add_smul, ← add_smul, ← add_smul]; norm_num
-  rw [add_assoc, add_assoc, add_assoc, ← add_assoc shift₂, ← add_assoc (shift₂ + shift₂), this]
+  rw [add_assoc, add_assoc, add_assoc, ← add_assoc D.shift₂, ← add_assoc (D.shift₂ + D.shift₂),
+    this]
 
 /-! ## The action and the quotient -/
 
-/-- `DeckGroup` acts on `ℍ × ℝ⁴` by its elements. -/
-instance : MulAction DeckGroup Total := Subgroup.instMulAction
+/-- The deck group acts on `ℍ × ℝⁿ` by its elements. -/
+instance : MulAction D.DeckGroup (Total n) := Subgroup.instMulAction
 
-theorem DeckGroup_smul_def (g : DeckGroup) (p : Total) : g • p = (g : Total ≃ₜ Total) p := rfl
+theorem deckGroup_smul_def (g : D.DeckGroup) (p : Total n) :
+    g • p = (g : Total n ≃ₜ Total n) p := rfl
 
-instance : ContinuousConstSMul DeckGroup Total :=
-  ⟨fun g => (g : Total ≃ₜ Total).continuous⟩
+instance : ContinuousConstSMul D.DeckGroup (Total n) :=
+  ⟨fun g => (g : Total n ≃ₜ Total n).continuous⟩
 
-/-- The open center `X° = (ℍ × ℝ⁴) / DeckGroup`, with the quotient topology. -/
-abbrev OpenCenter := MulAction.orbitRel.Quotient DeckGroup Total
+/-- The open center `X° = (ℍ × ℝⁿ) / Γ̃`, with the quotient topology. -/
+abbrev OpenCenter := MulAction.orbitRel.Quotient D.DeckGroup (Total n)
 
-/-- The quotient map `ℍ × ℝ⁴ → X°`. -/
-def openCenterMk : Total → OpenCenter := Quotient.mk _
+/-- The quotient map `ℍ × ℝⁿ → X°`. -/
+def openCenterMk : Total n → D.OpenCenter := Quotient.mk _
 
-theorem continuous_openCenterMk : Continuous openCenterMk := continuous_quotient_mk'
+theorem continuous_openCenterMk : Continuous D.openCenterMk := continuous_quotient_mk'
 
-theorem isOpenMap_openCenterMk : IsOpenMap openCenterMk := isOpenMap_quotient_mk'_mul
+theorem isOpenMap_openCenterMk : IsOpenMap D.openCenterMk := isOpenMap_quotient_mk'_mul
 
-theorem openCenterMk_smul (g : DeckGroup) (p : Total) : openCenterMk (g • p) = openCenterMk p :=
+theorem openCenterMk_smul (g : D.DeckGroup) (p : Total n) :
+    D.openCenterMk (g • p) = D.openCenterMk p :=
   Quotient.sound ⟨g, rfl⟩
-
-instance : LocallyCompactSpace Total := inferInstance
-
-instance : T2Space Total := inferInstance
 
 /-- The two topological hypotheses on the deck action that are not yet proved: freeness and
 proper discontinuity (registered placeholders). -/
 structure OpenCenterHypotheses : Prop where
   /-- The action is free. -/
-  isCancelSMul : IsCancelSMul DeckGroup Total
+  isCancelSMul : IsCancelSMul D.DeckGroup (Total n)
   /-- The action is properly discontinuous. -/
-  properlyDiscontinuous : ProperlyDiscontinuousSMul DeckGroup Total
+  properlyDiscontinuous : ProperlyDiscontinuousSMul D.DeckGroup (Total n)
 
 namespace OpenCenterHypotheses
 
+variable {D}
+
 /-- Under the hypotheses, the open center is Hausdorff. -/
-theorem t2Space (H : OpenCenterHypotheses) : T2Space OpenCenter := by
+theorem t2Space (H : D.OpenCenterHypotheses) : T2Space D.OpenCenter := by
   have := H.2
   exact t2Space_of_properlyDiscontinuousSMul_of_t2Space
 
 /-- Under the hypotheses, the quotient map is a quotient covering map with deck group
 `DeckGroup`. -/
-theorem isQuotientCoveringMap (H : OpenCenterHypotheses) :
-    IsQuotientCoveringMap openCenterMk DeckGroup := by
+theorem isQuotientCoveringMap (H : D.OpenCenterHypotheses) :
+    IsQuotientCoveringMap D.openCenterMk D.DeckGroup := by
   have := H.2
   have := H.1
   exact isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul
 
 /-- Under the hypotheses, the quotient map is a covering map. -/
-theorem isCoveringMap (H : OpenCenterHypotheses) : IsCoveringMap openCenterMk :=
+theorem isCoveringMap (H : D.OpenCenterHypotheses) : IsCoveringMap D.openCenterMk :=
   (isQuotientCoveringMap H).isCoveringMap
 
 end OpenCenterHypotheses
+
+end LatticeData
+
+/-! ## The paper's rank-four instance -/
+
+/-- The deck group of the paper's open center. -/
+abbrev DeckGroup : Subgroup (Total 4 ≃ₜ Total 4) := paperData.DeckGroup
+
+/-- The paper's open center `X° = (ℍ × ℝ⁴) / Γ̃`. -/
+abbrev OpenCenter := paperData.OpenCenter
+
+/-- The quotient map `ℍ × ℝ⁴ → X°`. -/
+abbrev openCenterMk : Total 4 → OpenCenter := paperData.openCenterMk
+
+/-- The lifts and translations of the paper's deck group. -/
+abbrev liftHomeo₁ : Total 4 ≃ₜ Total 4 := paperData.liftHomeo₁
+abbrev liftHomeo₂ : Total 4 ≃ₜ Total 4 := paperData.liftHomeo₂
+
+theorem liftHomeo₁_pow_three : liftHomeo₁ ^ 3 = translationHomeo v₁ := paperData.liftHomeo₁_pow_three
+theorem liftHomeo₂_pow_four : liftHomeo₂ ^ 4 = translationHomeo v₂ := paperData.liftHomeo₂_pow_four
+theorem liftHomeo₁_mul_translation (l : Λ) :
+    liftHomeo₁ * translationHomeo l * liftHomeo₁⁻¹ = translationHomeo (A₁.mulVec l) :=
+  paperData.liftHomeo₁_mul_translation l
+theorem liftHomeo₂_mul_translation (l : Λ) :
+    liftHomeo₂ * translationHomeo l * liftHomeo₂⁻¹ = translationHomeo (A₂.mulVec l) :=
+  paperData.liftHomeo₂_mul_translation l
+
+/-- Freeness and proper discontinuity for the paper's deck group (placeholders P1, P2). -/
+abbrev OpenCenterHypotheses : Prop := paperData.OpenCenterHypotheses
 
 end Center.Native

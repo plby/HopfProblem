@@ -8,56 +8,63 @@ import Mathlib.Topology.Algebra.Group.Basic
 import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Analysis.Normed.Field.Basic
 import Mathlib.Topology.Compactness.Compact
-import Center.Native.Lattice
+import Center.Native.LatticeData
 
 /-!
-# The fibre torus and the affine cap maps
+# The fibre torus and the affine cap maps, in any rank
 
-The fibre of the center is `T⁴ = Λ ⊗ ℝ / Λ`, realised here as `Fin 4 → AddCircle 1`.  An
-integer matrix `A` acts on it by `x ↦ (i ↦ ∑ j, A i j • x j)` (`intAct`), and the finite caps of
-the paper's §2.5 are the affine maps
+The fibre of a center of rank `n` is `Tⁿ = Λ ⊗ ℝ / Λ`, realised here as `Fin n → AddCircle 1`.
+An integer matrix `A` acts on it by `x ↦ (i ↦ ∑ j, A i j • x j)` (`intAct`), and the finite caps
+of the paper's §2.5 are the affine maps
 
-  `g_i : x ↦ A_i x + v_i / m_i`   (`capMap i`),
+  `g_i : x ↦ A_i x + v_i / m_i`   (`LatticeData.capMap₁`, `capMap₂`),
 
-with `(m₁, v₁) = (3, ε)` and `(m₂, v₂) = (4, -ε')`.
+with `(m₁, m₂) = (3, 4)` and the data of a `LatticeData n`.
 
 The main statement is the arithmetic core of the paper's Lemma 2.4 (freeness of the finite
 caps): for `0 < k < m_i` the `k`-th iterate `g_i^k`, which is `x ↦ A_i^k x + (k/m_i) v_i`, has
-no fixed point on `T⁴`.  The proof is the paper's: apply the invariant character `γ` (the first
-coordinate), which kills `A_i^k x - x` and leaves `k γ(v_i)/m_i = ±k/m_i ∉ ℤ`.
+no fixed point on `Tⁿ`.  The proof is the paper's: apply the invariant character (`charge`),
+which kills `A_i^k x - x` and leaves `k · charge(v_i)/m_i = ±k/m_i ∉ ℤ`.
+
+The paper's fibre `T⁴` is `Torus 4` with `paperData`; the rank-four names of the first version of
+this module (`capMap₁`, `capMap₁_iterate_ne`, …) are kept as the `paperData` instances.
 -/
 
 namespace Center.Native
 
 open scoped BigOperators
 
-/-- The fibre torus `T⁴ = ℝ⁴ / ℤ⁴`. -/
-abbrev Torus := Fin 4 → AddCircle (1 : ℝ)
+/-- The fibre torus `Tⁿ = ℝⁿ / ℤⁿ`. -/
+abbrev Torus (n : ℕ) := Fin n → AddCircle (1 : ℝ)
 
-/-- The quotient map `ℝ⁴ → T⁴`. -/
-def toTorus (x : Fin 4 → ℝ) : Torus := fun i => (x i : AddCircle (1 : ℝ))
+variable {n : ℕ}
+
+/-- The quotient map `ℝⁿ → Tⁿ`. -/
+def toTorus (x : Fin n → ℝ) : Torus n := fun i => (x i : AddCircle (1 : ℝ))
 
 /-- The action of an integer matrix on the torus by integer combinations of coordinates. -/
-def intAct (A : M4) (x : Torus) : Torus := fun i => ∑ j, A i j • x j
+def intAct (A : Matrix (Fin n) (Fin n) ℤ) (x : Torus n) : Torus n := fun i => ∑ j, A i j • x j
 
-theorem intAct_one (x : Torus) : intAct 1 x = x := by
+theorem intAct_one (x : Torus n) : intAct 1 x = x := by
   funext i
   simp [intAct, Matrix.one_apply]
 
-theorem intAct_mul (A B : M4) (x : Torus) : intAct (A * B) x = intAct A (intAct B x) := by
+theorem intAct_mul (A B : Matrix (Fin n) (Fin n) ℤ) (x : Torus n) :
+    intAct (A * B) x = intAct A (intAct B x) := by
   funext i
   simp only [intAct, Matrix.mul_apply, Finset.sum_smul, Finset.smul_sum, mul_smul]
   rw [Finset.sum_comm]
 
-theorem intAct_pow_succ (A : M4) (k : ℕ) (x : Torus) :
+theorem intAct_pow_succ (A : Matrix (Fin n) (Fin n) ℤ) (k : ℕ) (x : Torus n) :
     intAct (A ^ (k + 1)) x = intAct A (intAct (A ^ k) x) := by
   rw [pow_succ', intAct_mul]
 
-theorem intAct_add (A : M4) (x y : Torus) : intAct A (x + y) = intAct A x + intAct A y := by
+theorem intAct_add (A : Matrix (Fin n) (Fin n) ℤ) (x y : Torus n) :
+    intAct A (x + y) = intAct A x + intAct A y := by
   funext i
   simp [intAct, smul_add, Finset.sum_add_distrib]
 
-theorem intAct_toTorus (A : M4) (x : Fin 4 → ℝ) :
+theorem intAct_toTorus (A : Matrix (Fin n) (Fin n) ℤ) (x : Fin n → ℝ) :
     intAct A (toTorus x) = toTorus ((A.map (Int.cast : ℤ → ℝ)).mulVec x) := by
   funext i
   simp only [intAct, toTorus, Matrix.mulVec, dotProduct, Matrix.map_apply]
@@ -66,56 +73,90 @@ theorem intAct_toTorus (A : M4) (x : Fin 4 → ℝ) :
   rw [← zsmul_eq_mul, AddCircle.coe_zsmul]
 
 /-- Translation by the image of an integer vector is trivial on the torus. -/
-theorem toTorus_intCast (l : Λ) : toTorus (fun i => (l i : ℝ)) = 0 := by
+theorem toTorus_intCast (l : Fin n → ℤ) : toTorus (fun i => (l i : ℝ)) = 0 := by
   funext i
   simp only [toTorus, Pi.zero_apply]
   exact (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨l i, by simp⟩
 
-/-! ## The first coordinate is `γ` -/
+theorem toTorus_sub (x y : Fin n → ℝ) : toTorus (x - y) = toTorus x - toTorus y := by
+  funext i; simp [toTorus]
 
-/-- The first coordinate of `A₁^k x` is the first coordinate of `x`: the character `γ` is
-invariant.  Stated for the torus action. -/
-theorem intAct_A₁_pow_apply_zero (k : ℕ) (x : Torus) : intAct (A₁ ^ k) x 0 = x 0 := by
-  have hrow : ∀ j, (A₁ ^ k) 0 j = if 0 = j then 1 else 0 := by
-    intro j
-    have h := γ_A₁_pow k (Pi.single j 1)
-    simp only [γ, LinearMap.proj_apply, Matrix.mulVec, dotProduct, Pi.single_apply,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h
-    simpa using h
-  simp [intAct, hrow]
+/-! ## The character on the torus -/
 
-theorem intAct_A₂_pow_apply_zero (k : ℕ) (x : Torus) : intAct (A₂ ^ k) x 0 = x 0 := by
-  have hrow : ∀ j, (A₂ ^ k) 0 j = if 0 = j then 1 else 0 := by
-    intro j
-    have h := γ_A₂_pow k (Pi.single j 1)
-    simp only [γ, LinearMap.proj_apply, Matrix.mulVec, dotProduct, Pi.single_apply,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at h
-    simpa using h
-  simp [intAct, hrow]
+/-- The real extension of an integer character: `chargeReal c x = ∑ i, c(e_i) x_i`. -/
+def chargeReal (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (x : Fin n → ℝ) : ℝ :=
+  ∑ i, (c (Pi.single i 1) : ℝ) * x i
+
+/-- The character on the torus, `Tⁿ → ℝ/ℤ`. -/
+def chargeTorus (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (x : Torus n) : AddCircle (1 : ℝ) :=
+  ∑ i, c (Pi.single i 1) • x i
+
+theorem chargeTorus_toTorus (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (x : Fin n → ℝ) :
+    chargeTorus c (toTorus x) = (chargeReal c x : AddCircle (1 : ℝ)) := by
+  simp only [chargeTorus, toTorus, chargeReal]
+  rw [QuotientAddGroup.mk_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← zsmul_eq_mul, AddCircle.coe_zsmul]
+
+theorem chargeTorus_add (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (x y : Torus n) :
+    chargeTorus c (x + y) = chargeTorus c x + chargeTorus c y := by
+  simp [chargeTorus, smul_add, Finset.sum_add_distrib]
+
+/-- An integer character as the sum of its values on the basis. -/
+theorem charge_eq_sum (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (l : Fin n → ℤ) :
+    c l = ∑ i, c (Pi.single i 1) * l i := by
+  conv_lhs => rw [← Finset.univ_sum_single l]
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have : Pi.single i (l i) = (l i) • (Pi.single i (1 : ℤ) : Fin n → ℤ) := by
+    rw [← Pi.single_smul, smul_eq_mul, mul_one]
+  rw [this, map_zsmul, smul_eq_mul, mul_comm]
+
+/-- The real extension agrees with the character on integer vectors. -/
+theorem chargeReal_intCast (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (l : Fin n → ℤ) :
+    chargeReal c (fun i => (l i : ℝ)) = (c l : ℝ) := by
+  rw [charge_eq_sum c l, chargeReal]
+  push_cast
+  rfl
+
+/-- An invariant character is invariant on the torus: if `c ∘ A = c` on `Λ` then
+`chargeTorus c ∘ intAct A = chargeTorus c`. -/
+theorem chargeTorus_intAct (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (A : Matrix (Fin n) (Fin n) ℤ)
+    (hA : ∀ x, c (A.mulVec x) = c x) (x : Torus n) :
+    chargeTorus c (intAct A x) = chargeTorus c x := by
+  simp only [chargeTorus, intAct, Finset.smul_sum, smul_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← Finset.sum_smul]
+  congr 1
+  -- `∑ i, c(e_i) A i j = c (A e_j) = c e_j`
+  have h := hA (Pi.single j 1)
+  rw [charge_eq_sum c (A.mulVec (Pi.single j 1))] at h
+  simp only [Matrix.mulVec_single_one] at h
+  rw [← h]
+  rfl
 
 /-! ## The affine cap maps -/
 
 /-- The translation part `v / m` of a cap, as a point of the torus. -/
-noncomputable def capTranslation (v : Λ) (m : ℕ) : Torus := toTorus fun i => (v i : ℝ) / m
+noncomputable def capTranslation (v : Fin n → ℤ) (m : ℕ) : Torus n :=
+  toTorus fun i => (v i : ℝ) / m
 
 /-- The affine cap map `g : x ↦ A x + v/m`. -/
-noncomputable def affineCap (A : M4) (v : Λ) (m : ℕ) (x : Torus) : Torus :=
+noncomputable def affineCap (A : Matrix (Fin n) (Fin n) ℤ) (v : Fin n → ℤ) (m : ℕ)
+    (x : Torus n) : Torus n :=
   intAct A x + capTranslation v m
 
-/-- The order-three cap map `g₁ : x ↦ A₁ x + ε/3`. -/
-noncomputable def capMap₁ : Torus → Torus := affineCap A₁ v₁ 3
-
-/-- The order-four cap map `g₂ : x ↦ A₂ x - ε'/4`. -/
-noncomputable def capMap₂ : Torus → Torus := affineCap A₂ v₂ 4
-
 /-- For `A v = v`, the `k`-th iterate of `x ↦ A x + v/m` is `x ↦ A^k x + (k/m) v`. -/
-theorem affineCap_iterate (A : M4) (v : Λ) (m : ℕ) (hv : A.mulVec v = v) (k : ℕ) (x : Torus) :
+theorem affineCap_iterate (A : Matrix (Fin n) (Fin n) ℤ) (v : Fin n → ℤ) (m : ℕ)
+    (hv : A.mulVec v = v) (k : ℕ) (x : Torus n) :
     (affineCap A v m)^[k] x =
       intAct (A ^ k) x + toTorus fun i => (k : ℝ) * ((v i : ℝ) / m) := by
   induction k generalizing x with
   | zero =>
     simp only [Function.iterate_zero, id_eq, pow_zero, intAct_one, Nat.cast_zero, zero_mul]
-    rw [show (toTorus fun _ => (0 : ℝ)) = 0 from funext fun i => by simp [toTorus], add_zero]
+    rw [show (toTorus fun _ : Fin n => (0 : ℝ)) = 0 from funext fun i => by simp [toTorus],
+      add_zero]
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, affineCap, intAct_add, ← intAct_pow_succ,
       add_assoc, capTranslation, intAct_toTorus]
@@ -138,58 +179,101 @@ theorem affineCap_iterate (A : M4) (v : Λ) (m : ℕ) (hv : A.mulVec v = v) (k :
     congr 1
     ring
 
-/-- The arithmetic core of Lemma 2.4: the `k`-th iterate of `g₁` has no fixed point for
-`0 < k < 3`. -/
-theorem capMap₁_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 3) (x : Torus) :
-    capMap₁^[k] x ≠ x := by
+/-- The arithmetic core of Lemma 2.4 in any rank: for an invariant character `c` with
+`c v = s`, `s = ±1`, the `k`-th iterate of `x ↦ A x + v/m` has no fixed point for `0 < k < m`. -/
+theorem affineCap_iterate_ne (A : Matrix (Fin n) (Fin n) ℤ) (v : Fin n → ℤ) (m : ℕ)
+    (hv : A.mulVec v = v) (c : (Fin n → ℤ) →ₗ[ℤ] ℤ) (hA : ∀ x, c (A.mulVec x) = c x)
+    (s : ℤ) (hs : s = 1 ∨ s = -1) (hcv : c v = s)
+    (k : ℕ) (hk0 : 0 < k) (hk : k < m) (x : Torus n) :
+    (affineCap A v m)^[k] x ≠ x := by
   intro hfix
-  rw [capMap₁, affineCap_iterate A₁ v₁ 3 A₁_mulVec_v₁] at hfix
-  have h0 := congrFun hfix 0
-  rw [Pi.add_apply, intAct_A₁_pow_apply_zero] at h0
-  have hv : (v₁ 0 : ℝ) = 1 := by
-    have : v₁ 0 = 1 := by decide
-    rw [this]; simp
-  simp only [toTorus, hv] at h0
-  have hz : ((((k : ℝ) * (1 / (3 : ℕ))) : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-    have := congrArg (fun y => y - x 0) h0
+  rw [affineCap_iterate A v m hv] at hfix
+  have hAk : ∀ y, c ((A ^ k).mulVec y) = c y := by
+    intro y
+    clear hfix hk hk0
+    induction k with
+    | zero => simp
+    | succ k ih => rw [pow_succ', ← Matrix.mulVec_mulVec, hA, ih]
+  have h := congrArg (chargeTorus c) hfix
+  rw [chargeTorus_add, chargeTorus_intAct c (A ^ k) hAk, chargeTorus_toTorus] at h
+  have hz : ((chargeReal c fun i => (k : ℝ) * ((v i : ℝ) / m) : ℝ) : AddCircle (1 : ℝ)) = 0 := by
+    have := congrArg (fun y => y - chargeTorus c x) h
     simpa using this
-  obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hz
-  have hn' : (n : ℝ) = (k : ℝ) / 3 := by
-    simp only [zsmul_eq_mul, mul_one, Nat.cast_ofNat] at hn
-    rw [hn]; ring
-  have h3 : (3 : ℝ) * n = k := by rw [hn']; ring
-  have h3' : (3 : ℤ) * n = k := by exact_mod_cast h3
-  omega
+  have hval : chargeReal c (fun i => (k : ℝ) * ((v i : ℝ) / m)) = (k : ℝ) / m * s := by
+    have h1 : (fun i => (k : ℝ) * ((v i : ℝ) / m)) = fun i => ((k : ℝ) / m) * (v i : ℝ) := by
+      funext i; ring
+    rw [h1]
+    simp only [chargeReal]
+    have e : ∀ i, (c (Pi.single i 1) : ℝ) * ((k : ℝ) / m * (v i : ℝ)) =
+        (k : ℝ) / m * ((c (Pi.single i 1) : ℝ) * (v i : ℝ)) := fun i => by ring
+    simp only [e, ← Finset.mul_sum]
+    congr 1
+    have := chargeReal_intCast c v
+    simp only [chargeReal] at this
+    rw [this, hcv]
+  rw [hval] at hz
+  obtain ⟨z, hz⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hz
+  have hm : (0 : ℝ) < m := by exact_mod_cast (lt_of_le_of_lt (Nat.zero_le k) hk)
+  have hzz : (z : ℝ) = (k : ℝ) / m * s := by simpa using hz
+  have hmz : (m : ℝ) * z = k * s := by rw [hzz]; field_simp
+  have hmz' : (m : ℤ) * z = k * s := by exact_mod_cast hmz
+  have hk0' : (0 : ℤ) < k := by exact_mod_cast hk0
+  have hk' : (k : ℤ) < m := by exact_mod_cast hk
+  have hm' : (0 : ℤ) < m := by exact_mod_cast hm
+  rcases hs with rfl | rfl
+  · -- `m z = k` with `0 < k < m`
+    have hz : 0 < z := by
+      by_contra hz; push Not at hz
+      nlinarith
+    have hz1 : 1 ≤ z := by omega
+    nlinarith
+  · -- `m z = -k` with `0 < k < m`
+    have hz : z < 0 := by
+      by_contra hz; push Not at hz
+      nlinarith
+    have hz1 : z ≤ -1 := by omega
+    nlinarith
 
-/-- The arithmetic core of Lemma 2.4: the `k`-th iterate of `g₂` has no fixed point for
-`0 < k < 4`. -/
-theorem capMap₂_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 4) (x : Torus) :
-    capMap₂^[k] x ≠ x := by
-  intro hfix
-  rw [capMap₂, affineCap_iterate A₂ v₂ 4 A₂_mulVec_v₂] at hfix
-  have h0 := congrFun hfix 0
-  rw [Pi.add_apply, intAct_A₂_pow_apply_zero] at h0
-  have hv : (v₂ 0 : ℝ) = -1 := by
-    have : v₂ 0 = -1 := by decide
-    rw [this]; simp
-  simp only [toTorus, hv] at h0
-  have hz : ((((k : ℝ) * (-1 / (4 : ℕ))) : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-    have := congrArg (fun y => y - x 0) h0
-    simpa using this
-  obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hz
-  have hn' : (n : ℝ) = -(k : ℝ) / 4 := by
-    simp only [zsmul_eq_mul, mul_one, Nat.cast_ofNat] at hn
-    rw [hn]; ring
-  have h4 : (4 : ℝ) * n = -k := by rw [hn']; ring
-  have h4' : (4 : ℤ) * n = -k := by exact_mod_cast h4
-  omega
+/-! ## Continuity -/
 
-/-- The third iterate of `g₁` is translation by `v₁`, which is trivial on the torus:
-`g₁³ = id`. -/
-theorem capMap₁_iterate_three (x : Torus) : capMap₁^[3] x = x := by
-  rw [capMap₁, affineCap_iterate A₁ v₁ 3 A₁_mulVec_v₁, A₁_pow_three, intAct_one]
-  have : (toTorus fun i => ((3 : ℕ) : ℝ) * ((v₁ i : ℝ) / (3 : ℕ))) = 0 := by
-    rw [← toTorus_intCast v₁]
+theorem continuous_intAct (A : Matrix (Fin n) (Fin n) ℤ) : Continuous (intAct A) := by
+  unfold intAct
+  fun_prop
+
+theorem continuous_affineCap (A : Matrix (Fin n) (Fin n) ℤ) (v : Fin n → ℤ) (m : ℕ) :
+    Continuous (affineCap A v m) := by
+  unfold affineCap
+  exact (continuous_intAct A).add continuous_const
+
+/-! ## The cap maps of a lattice datum -/
+
+namespace LatticeData
+
+variable (D : LatticeData n)
+
+/-- The order-three cap map `g₁ : x ↦ A₁ x + v₁/3`. -/
+noncomputable def capMap₁ : Torus n → Torus n := affineCap D.A₁ D.v₁ 3
+
+/-- The order-four cap map `g₂ : x ↦ A₂ x + v₂/4`. -/
+noncomputable def capMap₂ : Torus n → Torus n := affineCap D.A₂ D.v₂ 4
+
+/-- Lemma 2.4 for the order-three cap: `g₁^k` has no fixed point for `0 < k < 3`. -/
+theorem capMap₁_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 3) (x : Torus n) :
+    D.capMap₁^[k] x ≠ x :=
+  affineCap_iterate_ne D.A₁ D.v₁ 3 D.A₁_mulVec_v₁ D.charge D.charge_A₁ 1 (Or.inl rfl)
+    D.charge_v₁ k hk0 hk x
+
+/-- Lemma 2.4 for the order-four cap: `g₂^k` has no fixed point for `0 < k < 4`. -/
+theorem capMap₂_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 4) (x : Torus n) :
+    D.capMap₂^[k] x ≠ x :=
+  affineCap_iterate_ne D.A₂ D.v₂ 4 D.A₂_mulVec_v₂ D.charge D.charge_A₂ (-1) (Or.inr rfl)
+    D.charge_v₂ k hk0 hk x
+
+/-- `g₁³ = id`: the third iterate is translation by `v₁`, trivial on the torus. -/
+theorem capMap₁_iterate_three (x : Torus n) : D.capMap₁^[3] x = x := by
+  rw [capMap₁, affineCap_iterate D.A₁ D.v₁ 3 D.A₁_mulVec_v₁, D.A₁_pow_three, intAct_one]
+  have : (toTorus fun i => ((3 : ℕ) : ℝ) * ((D.v₁ i : ℝ) / (3 : ℕ))) = 0 := by
+    rw [← toTorus_intCast D.v₁]
     congr 1
     funext i
     push_cast
@@ -197,28 +281,52 @@ theorem capMap₁_iterate_three (x : Torus) : capMap₁^[3] x = x := by
   rw [this, add_zero]
 
 /-- `g₂⁴ = id`. -/
-theorem capMap₂_iterate_four (x : Torus) : capMap₂^[4] x = x := by
-  rw [capMap₂, affineCap_iterate A₂ v₂ 4 A₂_mulVec_v₂, A₂_pow_four, intAct_one]
-  have : (toTorus fun i => ((4 : ℕ) : ℝ) * ((v₂ i : ℝ) / (4 : ℕ))) = 0 := by
-    rw [← toTorus_intCast v₂]
+theorem capMap₂_iterate_four (x : Torus n) : D.capMap₂^[4] x = x := by
+  rw [capMap₂, affineCap_iterate D.A₂ D.v₂ 4 D.A₂_mulVec_v₂, D.A₂_pow_four, intAct_one]
+  have : (toTorus fun i => ((4 : ℕ) : ℝ) * ((D.v₂ i : ℝ) / (4 : ℕ))) = 0 := by
+    rw [← toTorus_intCast D.v₂]
     congr 1
     funext i
     push_cast
     ring
   rw [this, add_zero]
 
-/-! ## Continuity -/
+theorem continuous_capMap₁ : Continuous D.capMap₁ := continuous_affineCap _ _ _
 
-theorem continuous_intAct (A : M4) : Continuous (intAct A) := by
-  unfold intAct
-  fun_prop
+theorem continuous_capMap₂ : Continuous D.capMap₂ := continuous_affineCap _ _ _
 
-theorem continuous_affineCap (A : M4) (v : Λ) (m : ℕ) : Continuous (affineCap A v m) := by
-  unfold affineCap
-  exact (continuous_intAct A).add continuous_const
+end LatticeData
 
-theorem continuous_capMap₁ : Continuous capMap₁ := continuous_affineCap _ _ _
+/-! ## The paper's rank-four instance -/
 
-theorem continuous_capMap₂ : Continuous capMap₂ := continuous_affineCap _ _ _
+/-- The order-three cap map of the paper's center. -/
+noncomputable abbrev capMap₁ : Torus 4 → Torus 4 := paperData.capMap₁
+
+/-- The order-four cap map of the paper's center. -/
+noncomputable abbrev capMap₂ : Torus 4 → Torus 4 := paperData.capMap₂
+
+theorem capMap₁_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 3) (x : Torus 4) :
+    capMap₁^[k] x ≠ x := paperData.capMap₁_iterate_ne k hk0 hk x
+
+theorem capMap₂_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 4) (x : Torus 4) :
+    capMap₂^[k] x ≠ x := paperData.capMap₂_iterate_ne k hk0 hk x
+
+theorem capMap₁_iterate_three (x : Torus 4) : capMap₁^[3] x = x :=
+  paperData.capMap₁_iterate_three x
+
+theorem capMap₂_iterate_four (x : Torus 4) : capMap₂^[4] x = x :=
+  paperData.capMap₂_iterate_four x
+
+theorem continuous_capMap₁ : Continuous capMap₁ := paperData.continuous_capMap₁
+
+theorem continuous_capMap₂ : Continuous capMap₂ := paperData.continuous_capMap₂
+
+/-! ## The rank-one instance: rotations of the circle -/
+
+theorem rankOne_capMap₁_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 3) (x : Torus 1) :
+    rankOneData.capMap₁^[k] x ≠ x := rankOneData.capMap₁_iterate_ne k hk0 hk x
+
+theorem rankOne_capMap₂_iterate_ne (k : ℕ) (hk0 : 0 < k) (hk : k < 4) (x : Torus 1) :
+    rankOneData.capMap₂^[k] x ≠ x := rankOneData.capMap₂_iterate_ne k hk0 hk x
 
 end Center.Native

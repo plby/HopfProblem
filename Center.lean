@@ -7,6 +7,7 @@ import Center.Proof.Compat.Contragredient
 import Center.Proof.Compat.LerayDegreeZero
 import Center.Native.Lattice
 import Center.Native.TriangleGroup
+import Center.Native.LatticeData
 import Center.Native.Torus
 import Center.Native.EulerClass
 import Center.Native.LatticeTable

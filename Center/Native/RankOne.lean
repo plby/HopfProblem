@@ -9,6 +9,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Data.ZMod.Basic
 import Mathlib.GroupTheory.PresentedGroup
 import Center.Native.EulerClass
+import Center.Native.OpenCenter
 
 /-!
 # The rank-one shadow of the center: the three-dimensional check
@@ -52,6 +53,17 @@ from it only by the hidden-kernel closure `Λ_tor + (A₁-1)Λ + (A₂-1)Λ = ke
 -/
 
 namespace Center.Native
+
+/-- The open rank-one center `(ℍ × ℝ)/⟨ℤ, ã₁, ã₂⟩` for the datum `rankOneData`: the Seifert
+fibred circle bundle over the orbifold `ℍ/Δ(3,4,∞)`, i.e. the complement of the `(3,4)` torus
+knot.  Its deck group has the relations `ã₁³ = t_1`, `ã₂⁴ = t_{-1}` with `ℤ` central
+(`LatticeData.liftHomeo₁_pow_three`, `liftHomeo₂_pow_four`, `liftHomeo₁_mul_translation` with
+`A_i = 1`). -/
+abbrev RankOneOpenCenter := rankOneData.OpenCenter
+
+/-- Freeness and proper discontinuity for the rank-one deck group: the same base statement
+`Δ(3,4,∞)` discrete in `PSL₂(ℝ)` as in rank four (placeholders P1, P2). -/
+abbrev RankOneOpenCenterHypotheses : Prop := rankOneData.OpenCenterHypotheses
 
 /-! ## The relations force a cyclic group of order dividing `|p|` -/
 
