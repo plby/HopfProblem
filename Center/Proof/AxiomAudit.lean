@@ -22,6 +22,7 @@ import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
+import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
@@ -374,3 +375,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.toClosedCenter
 #check @Center.Native.Placeholders.closed
 #print axioms Center.Native.Placeholders.closed
+
+/-! ## `Center.Native.BaseFaithful` -/
+
+#check @Center.Native.ell₂_smul_coe
+#print axioms Center.Native.ell₂_smul_coe
+#check @Center.Native.ell₁_smul_coe
+#print axioms Center.Native.ell₁_smul_coe
+#check @Center.Native.pingX_disjoint
+#print axioms Center.Native.pingX_disjoint
+#check @Center.Native.ell₁_smul_mem
+#print axioms Center.Native.ell₁_smul_mem
+#check @Center.Native.coprodI_lift_injective
+#print axioms Center.Native.coprodI_lift_injective
+#check @Center.Native.baseAction_injective
+#print axioms Center.Native.baseAction_injective

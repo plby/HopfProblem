@@ -21,9 +21,9 @@ half-plane `ℍ` through two explicit elliptic elements of `SL(2,ℝ)`:
 
 * `a₂ ↦ rot (π/4)`, the rotation by `π/2` about `i` (order `4` in `PSL(2,ℝ)`);
 * `a₁ ↦ ell₁`, the rotation by `2π/3` about the point `t₁ i` on the imaginary axis (order `3`),
-  where `t₁ > 1` is chosen so that the product `a₁ a₂` is parabolic (`trace = -2`), i.e. so that
-  the triangle with vertices `i`, `t₁ i` and the fixed point of `a₁ a₂` on the boundary has
-  angles `π/4`, `π/3`, `0`.
+  where `t₁ = √3 (1 + √2)` is chosen so that the product `a₁ a₂` is parabolic (`trace = -2`),
+  i.e. so that the triangle with vertices `i`, `t₁ i` and the ideal point `1 + √2` has angles
+  `π/4`, `π/3`, `0`.
 
 Everything about the matrices is proved (orders through Cayley–Hamilton on the trace, the
 parabolic trace by direct computation); the action of `Γ` on `ℍ` is defined through
@@ -101,27 +101,25 @@ theorem four_le_traceParameter : 4 ≤ traceParameter := by
   rw [traceParameter, le_div_iff₀ h3pos]
   nlinarith
 
-/-- The dilation parameter `t₁ = (s + √(s² - 4)) / 2`, the larger root of `t + 1/t = s`. -/
-def t₁ : ℝ := (traceParameter + √(traceParameter ^ 2 - 4)) / 2
+/-- The dilation parameter `t₁ = √3 (1 + √2)`: the rotation about `t₁ i` by `2π/3` sends the
+ideal points `±(1 + √2)` — the endpoints of the rays at `±π/4` from `i` — to each other, so the
+quadrilateral with vertices `i`, `t₁ i` and these two ideal points is the fundamental domain of
+the `(3,4,∞)` triangle group.  It is the larger root of `t + 1/t = s` (`t₁_add_inv`). -/
+def t₁ : ℝ := √3 * (1 + √2)
 
 theorem t₁_pos : 0 < t₁ := by
-  have := four_le_traceParameter
-  have : 0 ≤ √(traceParameter ^ 2 - 4) := Real.sqrt_nonneg _
-  rw [t₁]; linarith
+  have h2 : (0 : ℝ) ≤ √2 := Real.sqrt_nonneg _
+  have h3 : (0 : ℝ) < √3 := Real.sqrt_pos.mpr (by norm_num)
+  rw [t₁]; positivity
 
 theorem t₁_add_inv : t₁ + t₁⁻¹ = traceParameter := by
-  have hs := four_le_traceParameter
-  have hpos := t₁_pos
-  have hsq : √(traceParameter ^ 2 - 4) ^ 2 = traceParameter ^ 2 - 4 :=
-    Real.sq_sqrt (by nlinarith)
-  have hne : t₁ ≠ 0 := hpos.ne'
-  -- t₁ * ((s - √(s²-4))/2) = 1, so t₁⁻¹ = (s - √(s²-4))/2
-  have hinv : t₁⁻¹ = (traceParameter - √(traceParameter ^ 2 - 4)) / 2 := by
-    rw [← mul_eq_one_iff_inv_eq₀ hne]
-    rw [t₁]
-    nlinarith [hsq]
-  rw [hinv, t₁]
-  ring
+  have h2 : √2 * √2 = (2 : ℝ) := Real.mul_self_sqrt (by norm_num)
+  have h3 : √3 * √3 = (3 : ℝ) := Real.mul_self_sqrt (by norm_num)
+  have h3pos : (0 : ℝ) < √3 := Real.sqrt_pos.mpr (by norm_num)
+  have h12 : (1 + √2 : ℝ) ≠ 0 := by positivity
+  rw [t₁, traceParameter]
+  field_simp
+  nlinarith [h2, h3]
 
 /-- The order-three generator: the rotation by `2π/3` about `t₁ i`, conjugate of `rot (π/3)` by
 the dilation `z ↦ t₁ z`. -/

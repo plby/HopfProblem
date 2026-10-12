@@ -17,6 +17,7 @@ import Center.Native.HyperbolicBase
 import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
+import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing

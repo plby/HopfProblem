@@ -48,13 +48,16 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 
 - Round 2 summary: `Center/reports/native/ROUND-2.md`.
 
+- Round 3, item 9 (faithfulness): `BaseFaithful.lean` — `Γ` acts faithfully on `ℍ` by ping-pong
+  (`Center/reports/native/ITEM-9.md`); P2′ is discreteness only.
+
 ## In progress
-- nothing; the seat stopped at the end of the plan (hand-back).
+- Round 3, item 10: P1′'s free-product torsion half.
 
 ## Next
-- The register, in the order the plan judged best: P2′ (faithfulness by ping-pong first, then
-  discreteness), P1′'s free-product half, the cusp end of `X°` as the horoball quotient (first field of
-  P3), P3′ (the gluing lemma), then P9 once the compactified base exists.
+- P1′'s free-product half, the cusp end of `X°` as the horoball quotient (first field of P3), P3′
+  (the gluing lemma), then P9 once the compactified base exists; P2′ (discreteness) is the Poincaré
+  polygon theorem.
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`.
 
 ## Blocked

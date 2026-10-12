@@ -6,13 +6,15 @@ Authors: Fabian Franz
 import Mathlib.Analysis.Normed.Group.Basic
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Center.Native.DeckGroupStructure
+import Center.Native.BaseFaithful
 
 /-!
 # Proper discontinuity of the deck group from the base
 
 The deck group `Γ̃` of a center is an extension of `Γ` by the lattice `Λ`; it acts properly
-discontinuously on `ℍ × ℝⁿ` as soon as `Γ` acts properly discontinuously and faithfully on
-`ℍ` (`LatticeData.properlyDiscontinuousSMul_of_base`).  Proof: for compact `K, L ⊆ ℍ × ℝⁿ`, a
+discontinuously on `ℍ × ℝⁿ` as soon as `Γ` acts properly discontinuously on `ℍ`
+(`LatticeData.properlyDiscontinuousSMul_of_base`; faithfulness of the base action, which the
+argument also uses, is proved by ping-pong in `Center/Native/BaseFaithful.lean`).  Proof: for compact `K, L ⊆ ℍ × ℝⁿ`, a
 deck transformation `e = (g, A_g, c)` with `e K ∩ L ≠ ∅` has `g K₁ ∩ L₁ ≠ ∅` for the compact
 projections to `ℍ`, so `g` lies in a finite set; for fixed `g` the affine part `c` lies in the
 compact set `L₂ - A_g K₂` and in a single coset `c₀ + ℤⁿ` (two lifts of the same `g` differ by a
@@ -21,7 +23,7 @@ compact set in finitely many points; and `e` is determined by `(g, c)` (faithful
 action identifies `g`).  No rank enters.
 
 This reduces placeholder P2 to the base statement `BaseDiscreteness`: `Δ(3,4,∞)` acts properly
-discontinuously and faithfully on `ℍ`.
+discontinuously on `ℍ`.
 -/
 
 open UpperHalfPlane Topology
@@ -31,10 +33,10 @@ noncomputable section
 namespace Center.Native
 
 /-- The base statement behind proper discontinuity (replaces P2): `Γ` acts properly
-discontinuously and faithfully on `ℍ`. -/
+discontinuously on `ℍ`.  (Faithfulness of the action is proved: `baseAction_injective`,
+`Center/Native/BaseFaithful.lean`.) -/
 structure BaseDiscreteness : Prop where
   properlyDiscontinuous : ProperlyDiscontinuousSMul Γ ℍ
-  faithful : Function.Injective baseAction
 
 variable {n : ℕ}
 
@@ -111,8 +113,8 @@ theorem base_eq_of_isAffineLift (hf : Function.Injective baseAction) {e : Total 
   have := congrArg Prod.fst ((h.1 (z, 0)).symm.trans (h'.1 (z, 0)))
   exact this
 
-/-- Proper discontinuity of the deck action from proper discontinuity and faithfulness of the
-base action.  See the module docstring. -/
+/-- Proper discontinuity of the deck action from proper discontinuity of the base action (and
+its faithfulness, `baseAction_injective`).  See the module docstring. -/
 theorem properlyDiscontinuousSMul_of_base (H : BaseDiscreteness) :
     ProperlyDiscontinuousSMul D.DeckGroup (Total n) := by
   classical
