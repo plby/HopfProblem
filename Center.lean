@@ -21,6 +21,7 @@ import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
 import Center.Native.FreeProductTorsion
 import Center.Native.BaseFixedPoint
+import Center.Native.CuspLift
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.Placeholders

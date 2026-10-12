@@ -54,12 +54,17 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 3, item 10: `FreeProductTorsion.lean`, `BaseFixedPoint.lean` — torsion in a free product is
   conjugate into a factor; P1′ follows from P2′ (`Center/reports/native/ITEM-10.md`).
 
+- Round 3, item 11: `CuspLift.lean` — the cusp lift `ã₀` and its charge `-1/12`; the cusp end
+  itself stays a placeholder (isotopy affine→linear, horoball embeddedness from P2′)
+  (`Center/reports/native/ITEM-11.md`).
+
 ## In progress
-- Round 3, item 11: the cusp end of `X°` as the horoball quotient (first field of P3).
+- nothing; reporting after the batch (items 9–11).
 
 ## Next
-- The cusp end of `X°` as the horoball quotient (first field of P3), P3′ (the gluing lemma), then
-  P9 once the compactified base exists; P2′ (discreteness) is the Poincaré polygon theorem.
+- The cusp end of `X°` (horoball at the parabolic fixed point; isotopy of the affine cusp map to
+  `M₀`), P3′ (the gluing lemma), then P9 once the compactified base exists; P2′ (discreteness) is
+  the Poincaré polygon theorem.
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`.
 
 ## Blocked

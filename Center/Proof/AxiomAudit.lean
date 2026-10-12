@@ -26,6 +26,7 @@ import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
 import Center.Native.FreeProductTorsion
 import Center.Native.BaseFixedPoint
+import Center.Native.CuspLift
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.Placeholders
@@ -411,3 +412,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.baseFixedPointConjugate_of_properlyDiscontinuous
 #check @Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness
 #print axioms Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness
+
+/-! ## `Center.Native.CuspLift` -/
+
+#check @Center.Native.LatticeData.liftHomeo₀_isAffineLift
+#print axioms Center.Native.LatticeData.liftHomeo₀_isAffineLift
+#check @Center.Native.chargeReal_cuspShift
+#print axioms Center.Native.chargeReal_cuspShift
