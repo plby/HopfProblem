@@ -27,6 +27,8 @@ import Center.Native.CuspEnd
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer
+import Center.Native.Covering
+import Center.Native.CompactCore
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing

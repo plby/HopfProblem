@@ -32,6 +32,8 @@ import Center.Native.CuspEnd
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer
+import Center.Native.Covering
+import Center.Native.CompactCore
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing
@@ -511,6 +513,25 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.horoballPreciselyInvariant
 #check @Center.Native.CuspData.preciselyInvariant
 #print axioms Center.Native.CuspData.preciselyInvariant
+
+/-! ## `Center.Native.Covering`, `Center.Native.CompactCore` -/
+
+#check @Center.Native.dist_lt_dist_iff
+#print axioms Center.Native.dist_lt_dist_iff
+#check @Center.Native.exists_dist_lt_of_not_mem_closedTile
+#print axioms Center.Native.exists_dist_lt_of_not_mem_closedTile
+#check @Center.Native.exists_min_dist_orbit
+#print axioms Center.Native.exists_min_dist_orbit
+#check @Center.Native.exists_baseAction_mem_closedTile
+#print axioms Center.Native.exists_baseAction_mem_closedTile
+#check @Center.Native.mem_horoball_of_im_lt
+#print axioms Center.Native.mem_horoball_of_im_lt
+#check @Center.Native.isCompact_coreTile
+#print axioms Center.Native.isCompact_coreTile
+#check @Center.Native.exists_deck_lift
+#print axioms Center.Native.exists_deck_lift
+#check @Center.Native.isCompact_core
+#print axioms Center.Native.isCompact_core
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 

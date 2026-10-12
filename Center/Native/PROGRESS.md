@@ -97,27 +97,19 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `Γ → ℤ/4`), precise invariance of `B_R` for `R ≥ 1/2`; `CuspData` keeps only `R ≥ 1/2`
   (`Center/reports/native/ITEM-18.md`).
 
-## In progress
-- Report to the owner after this batch (items 17, 18).
+- Round 7, item 19: `Covering.lean` — **the quadrilateral is a fundamental domain**: its
+  translates cover `ℍ` (Dirichlet argument from `2i`: an orbit point of minimal distance exists by
+  proper discontinuity, and the four sides are the perpendicular bisectors to `a₂^{±1}·2i`,
+  `a₁^{±1}·2i`); `CompactCore.lean` — **P3c proved**: a point of the quadrilateral with
+  `im < 1/(6R)` lies in a horoball of radius `2R`, so the core is the image of a compact set
+  (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
-## Plan for the covering half of the fundamental domain (next)
-- `U = ⋃_g g Q̄` with `Q = pingRegion`: (A) `U` closed in `ℍ` by local finiteness — the truncated
-  tile `Q̄ ∖ (B_{2R} ∪ B'_{2R})` is compact (its closure in `ℂ` meets `ℝ` only at `±c₁`), proper
-  discontinuity bounds the tiles meeting a compact set through their truncated parts, and the
-  shell argument of `CuspEndProper.lean` bounds the cosets whose horoballs meet it, with finitely
-  many strips of width `1/4` per coset; (B) local tiling at every point of `Q̄`: interior points,
-  edge points (the adjacent tiles `a₂^{±1} Q̄`, `a₁^{±1} Q̄` through the four circle equivalences
-  `|a₂ z ∓ 1| ≷ √2 ↔ |z ± 1| ≷ √2`, `|a₁ z ± c₁| ≤ 2c₁ ↔ …`; the third geodesic at `t₁ i` is the
-  imaginary axis), the vertices `i` (four sectors) and `t₁ i` (three sectors); (C) a geodesic from a
-  point of `Q` to a point outside `U` would leave `U` at a point of `U` with a tiled neighbourhood.
-  Then P3c (the core is the image of the compact truncated tile times the torus) and, further,
-  `ℍ/Γ ≃ ℝ²`.
+## In progress
+- Report to the owner after this batch (items 17–19).
 
 ## Next
-- P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (needs
-  `OnePoint (ℍ/Γ) ≃ S²`); P3b (the open toric cap).
-- Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
-  and `FreeProductTorsion.lean` to `Lib/`.
+- `ℍ/Γ ≃ ℝ²` and `OnePoint (ℍ/Γ) ≃ S²` (the quotient of the quadrilateral by its side pairings);
+  P9's packaging at `ℓ = 0`; P3b (the open toric cap).
 
 ## Blocked
 - nothing yet.

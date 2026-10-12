@@ -8,6 +8,7 @@ import Mathlib.Topology.Compactification.OnePoint.Basic
 import Center.Native.ClosedCenter
 import Center.Native.CuspEndProper
 import Center.Native.CuspStabilizer
+import Center.Native.CompactCore
 import Center.Native.BaseCuspEnd
 import Center.Native.OpenGluing
 
@@ -245,18 +246,16 @@ end CuspCapData
 
 /-! ## The cusp data: the horoball and the cap -/
 
-/-- The cusp data of the native center (placeholder P3): a horoball radius `R ≥ 1/2` (so that
-`B_R` is precisely invariant under `⟨a₀⟩` in `Γ` — proved, `Center/Native/CuspStabilizer.lean` —
-and the cusp end `MT(g₀) × (0,1) → X°` is the open embedding `cuspEnd R` with closed inner half),
-the open toric cusp cap `N₀` with its collar, closed outer half and compact inner cap (P3b), and
-the compact core: the complement in `X°` of the image of the deeper horoball `B_{2R}` is compact
-(P3c). -/
+/-- The cusp data of the native center (placeholder P3, now only P3b): a horoball radius
+`R ≥ 1/2` (so that `B_R` is precisely invariant under `⟨a₀⟩` in `Γ` and the complement of the
+image of `B_{2R}` in `X°` is compact — both proved, `Center/Native/CuspStabilizer.lean` and
+`CompactCore.lean` — and the cusp end `MT(g₀) × (0,1) → X°` is the open embedding `cuspEnd R` with
+closed inner half), and the open toric cusp cap `N₀` with its collar, closed outer half, compact
+inner cap and projection to the compactified base (P3b). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
   half_le_R : 1 / 2 ≤ R
-  /-- The compact core (P3c). -/
-  isCompact_core : IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ
   /-- The open toric cusp cap `N₀` (P3b). -/
   Cap : Type
   [topologicalSpace : TopologicalSpace Cap]
@@ -291,7 +290,7 @@ def CuspData.toCuspCapData (C : CuspData) : CuspCapData where
   cuspEnd_isOpenEmbedding := cuspEnd_isOpenEmbedding C.R_pos C.preciselyInvariant
   isClosed_inner := by
     rw [cuspEnd_image_inner_le]; exact isClosed_image_closedHoroball C.R_pos C.preciselyInvariant
-  isCompact_core := by rw [cuspEnd_image_inner]; exact C.isCompact_core
+  isCompact_core := by rw [cuspEnd_image_inner]; exact isCompact_core C.half_le_R
   Cap := C.Cap
   collar := C.collar
   collar_isOpenEmbedding := C.collar_isOpenEmbedding
