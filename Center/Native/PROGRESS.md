@@ -40,8 +40,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 6b: `DeckGroupProper.lean` — proper discontinuity of the deck action for every rank
   from `BaseDiscreteness` (P2 → P2′); the open-center placeholders are now base statements only.
 
+- Round 2, item 7: `OpenCenterFundamentalGroup.lean` — `π₁(X°) ≅ DeckGroupᵐᵒᵖ` under P1′, P2′
+  (`Center/reports/native/ITEM-7.md`).
+
 ## In progress
-- Round 2, item 7: `π₁(OpenCenter) ≅ DeckGroup` (the open half of P5).
+- Round 2, items 8–9: sharpening the statements of P3, P7, P8, P10 in the register (no proofs expected).
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.

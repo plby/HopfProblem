@@ -23,6 +23,7 @@ import Center.Native.OpenCenter
 import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
 import Center.Native.DeckGroupProper
+import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
@@ -349,3 +350,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.LatticeData.properlyDiscontinuousSMul_of_base
 #check @Center.Native.LatticeData.OpenCenterHypotheses.ofBaseStatements
 #print axioms Center.Native.LatticeData.OpenCenterHypotheses.ofBaseStatements
+
+/-! ## `Center.Native.OpenCenterFundamentalGroup` -/
+
+#check @Center.Native.LatticeData.fundamentalGroupEquiv
+#print axioms Center.Native.LatticeData.fundamentalGroupEquiv
+#check @Center.Native.openCenter_fundamentalGroupEquiv
+#print axioms Center.Native.openCenter_fundamentalGroupEquiv
