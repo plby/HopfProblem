@@ -91,9 +91,15 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   isometries of a proper metric space with such a region acts properly discontinuously; the open
   center is unconditional (`Center/reports/native/ITEM-17.md`).
 
+- Round 6, item 18: `CuspStabilizer.lean` — **P3a proved**: Shimizu's lemma (the conjugates
+  `g_{n+1} = g_n a₀ g_n⁻¹` converge against proper discontinuity), elements of the cusp stabiliser
+  are translations, the translation subgroup is `(1/2)ℤ` (free-region strip of width `1/4`,
+  `Γ → ℤ/4`), precise invariance of `B_R` for `R ≥ 1/2`; `CuspData` keeps only `R ≥ 1/2`
+  (`Center/reports/native/ITEM-18.md`).
+
 ## In progress
-- Round 6: the fundamental-domain cluster continues — Shimizu's lemma and `Stab(c₁) = ⟨a₀⟩` (P3a),
-  the compact core (P3c), `ℍ/Γ ≃ ℝ²`; then P9's packaging at `ℓ = 0`; then P3b.
+- Round 6: the covering half of the fundamental domain (the translates of `pingRegion` cover `ℍ`),
+  giving P3c and `ℍ/Γ ≃ ℝ²`, hence `OnePoint (ℍ/Γ) ≃ S²`; then P9's packaging at `ℓ = 0`; then P3b.
 
 ## Next
 - P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (needs

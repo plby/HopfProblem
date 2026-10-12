@@ -31,6 +31,7 @@ import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
+import Center.Native.CuspStabilizer
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing
@@ -489,6 +490,27 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.baseDiscreteness
 #check @Center.Native.Placeholders.openCenter
 #print axioms Center.Native.Placeholders.openCenter
+
+/-! ## `Center.Native.CuspStabilizer` -/
+
+#check @Center.Native.two_le_abs_entry
+#print axioms Center.Native.two_le_abs_entry
+#check @Center.Native.entry_eq_zero_of_mem_horoball
+#print axioms Center.Native.entry_eq_zero_of_mem_horoball
+#check @Center.Native.sq_eq_one_of_entry_eq_zero
+#print axioms Center.Native.sq_eq_one_of_entry_eq_zero
+#check @Center.Native.not_dense_translations
+#print axioms Center.Native.not_dense_translations
+#check @Center.Native.not_translation_small
+#print axioms Center.Native.not_translation_small
+#check @Center.Native.not_sq_eq_a₀
+#print axioms Center.Native.not_sq_eq_a₀
+#check @Center.Native.translations_eq
+#print axioms Center.Native.translations_eq
+#check @Center.Native.horoballPreciselyInvariant
+#print axioms Center.Native.horoballPreciselyInvariant
+#check @Center.Native.CuspData.preciselyInvariant
+#print axioms Center.Native.CuspData.preciselyInvariant
 
 /-! ## `Center.Native.BaseCuspEnd` -/
 

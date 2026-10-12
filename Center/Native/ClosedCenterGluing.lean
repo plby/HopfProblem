@@ -7,6 +7,7 @@ import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Compactification.OnePoint.Basic
 import Center.Native.ClosedCenter
 import Center.Native.CuspEndProper
+import Center.Native.CuspStabilizer
 import Center.Native.BaseCuspEnd
 import Center.Native.OpenGluing
 
@@ -244,18 +245,16 @@ end CuspCapData
 
 /-! ## The cusp data: the horoball and the cap -/
 
-/-- The cusp data of the native center (placeholder P3): a horoball radius `R` such that `B_R`
-is precisely invariant under `⟨a₀⟩` in `Γ` (P3a; the cusp end `MT(g₀) × (0,1) → X°` is then the
-open embedding `cuspEnd R`, and the image of the closed horoball `{im w ≥ 2R}` is closed in `X°`),
+/-- The cusp data of the native center (placeholder P3): a horoball radius `R ≥ 1/2` (so that
+`B_R` is precisely invariant under `⟨a₀⟩` in `Γ` — proved, `Center/Native/CuspStabilizer.lean` —
+and the cusp end `MT(g₀) × (0,1) → X°` is the open embedding `cuspEnd R` with closed inner half),
 the open toric cusp cap `N₀` with its collar, closed outer half and compact inner cap (P3b), and
 the compact core: the complement in `X°` of the image of the deeper horoball `B_{2R}` is compact
 (P3c). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
-  R_pos : 0 < R
-  /-- Precise invariance of `B_R` under the cusp stabiliser (P3a). -/
-  preciselyInvariant : HoroballPreciselyInvariant R
+  half_le_R : 1 / 2 ≤ R
   /-- The compact core (P3c). -/
   isCompact_core : IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ
   /-- The open toric cusp cap `N₀` (P3b). -/
@@ -275,9 +274,15 @@ structure CuspData where
   capProjection : Cap → CompactBase
   continuous_capProjection : Continuous capProjection
   capProjection_collar : ∀ q, capProjection (collar q) =
-    (baseCuspEnd R R_pos (mtProj q.1, q.2) : CompactBase)
+    (baseCuspEnd R (lt_of_lt_of_le one_half_pos half_le_R) (mtProj q.1, q.2) : CompactBase)
 
 attribute [instance] CuspData.topologicalSpace CuspData.t2Space CuspData.secondCountableTopology
+
+theorem CuspData.R_pos (C : CuspData) : 0 < C.R := lt_of_lt_of_le one_half_pos C.half_le_R
+
+/-- Precise invariance of the horoball of the cusp data (P3a, proved). -/
+theorem CuspData.preciselyInvariant (C : CuspData) : HoroballPreciselyInvariant C.R :=
+  horoballPreciselyInvariant C.half_le_R
 
 /-- The cusp-cap data of the horoball quotient: the cusp end is `cuspEnd R`, an open embedding by
 precise invariance, and its inner halves are the images of the horoballs of radius `2R`. -/
