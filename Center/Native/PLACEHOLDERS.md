@@ -21,6 +21,21 @@ of the `W4W1` development).  Shrinking this list is the work of Stages 3 and 4 a
 | P10 | `Placeholders.lowerTransfer_iff : ∀ ℓ, transfer (page ℓ) ↔ ℓ = 0` | Corollary 4.10: the lower differentials of the page of `X_ℓ` are bijective (and `d₂^{0,3} ≠ 0`) iff `p = 12ℓ - 1` is a unit | Props. 4.8, 4.9 (`d₂ = ×p` on all three lines, for every `ℓ`); forward needs the multiplicative structure of the Leray spectral sequence, absent from Mathlib and `Lib` | `W2`, `W3 → W2`, `W2 → W3`, `W1 → W2` | research-level; **not** derivable backward from `H^*(X_0)` alone (the `ℓ ≠ 0` direction needs `d₂^{0,1} = ×p` with `p ≠ ±1`) |
 | P11 | `AnalyticRealization P.closed` (`P.closed = P.cusp.toClosedCenter …`) | a complex atlas with `C¹` transitions on `X_0` | Interface 2.3 (the paper imports it; the old proof's `Hopf/Proof/LCP` constructs it) | `mathoverflow_1973_of_native` only | not a target of this programme: it *is* the old analytic proof |
 
+## Inhabitation (register discipline since 2026-10-13)
+
+Every placeholder is a hypothesis; a hypothesis nobody can satisfy makes the final theorem vacuous
+(the compact-cap form of P3 together with P3′ was such a pair, `Center/reports/native/ITEM-14.md`).
+For each placeholder structure, the mathematical object expected to satisfy it:
+
+| structure | expected inhabitant |
+|---|---|
+| `BaseDiscreteness` (P2′) | `Γ = Δ(3,4,∞)` is the orientation-preserving triangle group of the quadrilateral `i, t₁ i, ±c₁`; Poincaré's polygon theorem gives a discrete subgroup of `PSL₂(ℝ)` acting properly discontinuously on `ℍ` — faithfulness of `baseAction` is proved (`BaseFaithful.lean`), so `Γ` is that discrete group |
+| `CuspData` (P3) | `R ≥ 1/2` (so that Shimizu's bound `im(gw)·im(w) ≤ 1/4` gives P3a), the horoball `B_R` at `c₁` with its closed sub-horoball `B̄_{2R}` whose `Γ`-saturation is locally finite (P3a′), the open toric cap `N₀ = (D² × T⁴)/⟨g₀⟩`-type disc bundle over the core torus with the collar `MT(g₀) × (0,1)` as the complement of the core (outer half closed, inner cap compact: P3b), and the truncated fundamental domain `ℍ ∖ Γ·B_{2R}` modulo `Γ` compact (P3c); consistency check: the collar's `t → 1` end leaves the open cap and the horoball's `t → 1` end stays in `X°`, so the two closed halves do not meet (`CuspCapData.separated`) |
+| `SmoothZero` (P4) | the smooth structure of `X_0 = X° ∪ N₀`: `X°` is a quotient manifold of `ℍ × ℝ⁴` by a free properly discontinuous action (P2′), `N₀` is smooth, the overlap map is `φ₀ ∘ s_0` with `s_0 = id` (real-analytic) |
+| `ClosedCenter.Receipts` (P5–P8) | the paper's Prop. 4.2 (`π₁(X_0) = 1`, `π₁(X_ℓ) ↠ ℤ/|p|` for `ℓ ≠ 0`), Lemma 4.11 and Poincaré duality for the homology of `X_0`, orientability of `X_0` — all for the same `X_ℓ`; `π₁(X°) ≅ Γ̃` is proved (`OpenCenterFundamentalGroup.lean`) and the algebraic halves (`R_isUnit_iff`, the rank-one shadow) are proved |
+| `page`, `lowerTransfer_iff` (P9, P10) | the Leray page of `f : X_ℓ → S²` with the groups of Lemma 4.7 and `d₂ = ×p` (Props. 4.8–4.9); `p_isUnit_iff` and `R_isUnit_iff` are proved, so `lowerTransfer_iff` is consistent with the arithmetic |
+| `AnalyticRealization` (P11) | the complex atlas of the old proof (`Hopf/Proof/LCP`, Interface 2.3 of the paper) on `X_0` |
+
 Dependencies among placeholders: P2′ → (smooth structure of `X°`, `π₁(X°)`, P3a, P3a′, P3c, Hausdorffness of `X_ℓ`); P3 → P4, P9; P5–P8 need P3;
 P10 needs P9.  Discharged, hence **not** in the register: Lemma 2.4's arithmetic in any rank
 (`Torus.lean`), the relations of the deck group and its description as affine lifts
