@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Mathlib.Topology.Homeomorph.Lemmas
 import Center.Native.ClosedCenter
+import Center.Native.CuspEnd
 
 /-!
 # The closed center as a gluing: `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`
@@ -13,11 +14,14 @@ The paper's Construction 2.7 glues the cusp cap `N₀` to the open center `X°` 
 torus `MT(g₀)` of the affine cusp map `g₀ : x ↦ M₀ x + c₀`, through the standard overlap `φ₀` precomposed with the
 framing shear `s_ℓ`.  This module makes the gluing a definition and isolates what is assumed:
 
-* `CuspCapData` (placeholder P3, sharpened): the cusp end of `X°` as an open embedding
-  `cuspEnd : MT(g₀) × (0,1) → X°` (the horoball quotient; the paper's `φ₀` is this
-  identification), the cap `N₀` as a compact Hausdorff second-countable space with an open
+* `CuspCapData`: the cusp end of `X°` as an open embedding `cuspEnd : MT(g₀) × (0,1) → X°`
+  (the paper's `φ₀`), the cap `N₀` as a compact Hausdorff second-countable space with an open
   collar `collar : MT(g₀) × (0,1) → N₀`, and compactness of the complement of the inner half of
-  the cusp end in `X°` (the compact core).
+  the cusp end in `X°` (the compact core).  It is **built** (`CuspData.toCuspCapData`) from the
+  placeholder `CuspData` (P3): a horoball radius `R` with precise invariance of `B_R` under
+  `⟨a₀⟩ ≤ Γ` (P3a), the cap with its collar (P3b), and the compact core as the complement of
+  the image of the deeper horoball `B_{2R}` (P3c) — the cusp end itself is the horoball quotient
+  of `Center/Native/CuspEnd.lean`, whose identification with `MT(g₀) × (0,1)` is proved.
 * `Glued D ℓ`: the quotient of `X° ⊕ N₀` identifying `cuspEnd (m, t)` with
   `collar (cuspShear ℓ m, t)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters here**,
   so the family is a genuine function of the framing `ℓ`.
@@ -39,13 +43,10 @@ noncomputable section
 
 namespace Center.Native
 
-/-- The unit interval parameter of the collars. -/
-abbrev Collar := Set.Ioo (0 : ℝ) 1
-
-/-- The cusp-cap data of the paper's Constructions 2.5–2.7 (placeholder P3). -/
+/-- The cusp-cap data of the paper's Constructions 2.5–2.7; built from `CuspData` below. -/
 structure CuspCapData where
-  /-- The cusp end of the open center, parametrised by the mapping torus of the affine cusp map `g₀` and a collar
-  coordinate: the horoball quotient of Lemma 2.6's boundary identification. -/
+  /-- The cusp end of the open center, parametrised by the mapping torus of the affine cusp map
+  `g₀` and a collar coordinate (`Center.Native.cuspEnd`, the horoball quotient). -/
   cuspEnd : MappingTorus × Collar → OpenCenter
   cuspEnd_isOpenEmbedding : IsOpenEmbedding cuspEnd
   /-- The toric cusp cap `N₀`. -/
@@ -163,5 +164,42 @@ def toClosedCenter (H : D.GluingHypotheses) (S : D.SmoothZero) : ClosedCenter wh
   finrank_model := S.finrank_model
 
 end CuspCapData
+
+/-! ## The cusp data: the horoball and the cap -/
+
+/-- The cusp data of the native center (placeholder P3): a horoball radius `R` such that `B_R`
+is precisely invariant under `⟨a₀⟩` in `Γ` (P3a; the cusp end `MT(g₀) × (0,1) → X°` is then the
+open embedding `cuspEnd R`), the toric cusp cap `N₀` with an open collar (P3b), and the compact
+core: the complement in `X°` of the image of the deeper horoball `B_{2R}` is compact (P3c). -/
+structure CuspData where
+  /-- The horoball radius. -/
+  R : ℝ
+  R_pos : 0 < R
+  /-- Precise invariance of `B_R` under the cusp stabiliser (P3a). -/
+  preciselyInvariant : HoroballPreciselyInvariant R
+  /-- The toric cusp cap `N₀` (P3b). -/
+  Cap : Type
+  [topologicalSpace : TopologicalSpace Cap]
+  [compactSpace : CompactSpace Cap]
+  [t2Space : T2Space Cap]
+  [secondCountableTopology : SecondCountableTopology Cap]
+  /-- The collar of the boundary of the cap. -/
+  collar : MappingTorus × Collar → Cap
+  collar_isOpenEmbedding : IsOpenEmbedding collar
+  /-- The compact core (P3c). -/
+  isCompact_core : IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ
+
+attribute [instance] CuspData.topologicalSpace CuspData.compactSpace CuspData.t2Space
+  CuspData.secondCountableTopology
+
+/-- The cusp-cap data of the horoball quotient: the cusp end is `cuspEnd R`, an open embedding by
+precise invariance, and its inner half is the image of `B_{2R}`. -/
+def CuspData.toCuspCapData (C : CuspData) : CuspCapData where
+  cuspEnd := cuspEnd C.R C.R_pos
+  cuspEnd_isOpenEmbedding := cuspEnd_isOpenEmbedding C.R_pos C.preciselyInvariant
+  Cap := C.Cap
+  collar := C.collar
+  collar_isOpenEmbedding := C.collar_isOpenEmbedding
+  isCompact_core := by rw [cuspEnd_image_inner]; exact C.isCompact_core
 
 end Center.Native

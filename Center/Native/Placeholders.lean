@@ -15,9 +15,11 @@ import Center.Native.BaseFixedPoint
 
 * the base statement about `Δ(3,4,∞)` on `ℍ` (P2′: proper discontinuity), from which the open
   center is a covering quotient with `π₁(X°) = Γ̃` (freeness and faithfulness are proved);
-* the cusp-cap data, the gluing hypotheses and the smooth structure of the zero member (P3, P3′,
-  P4), from which the closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built
-  (`CuspCapData.toClosedCenter`);
+* the cusp data (P3: a precisely invariant horoball, the toric cap with its collar, the compact
+  core), the gluing hypotheses and the smooth structure of the zero member (P3′, P4), from which
+  the closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built (`CuspData.toCuspCapData`,
+  `CuspCapData.toClosedCenter`); the cusp end `φ₀` is the horoball quotient of
+  `Center/Native/CuspEnd.lean`;
 * the `π₁` and homology conclusions of the paper's §4 for the closed family (P5–P8);
 * the `ℓ`-family of lower pages with the paper's Corollary 4.10 (P9, P10).
 
@@ -35,15 +37,15 @@ structure Placeholders where
   /-- The single base statement: `Γ = Δ(3,4,∞)` acts properly discontinuously on `ℍ` (P2′).
   Freeness of the deck action (the former P1′) and faithfulness follow from it. -/
   baseDiscreteness : BaseDiscreteness
-  /-- The cusp end of `X°`, the toric cap and its collar, the compact core (P3). -/
-  cusp : CuspCapData
+  /-- The precisely invariant horoball, the toric cap with its collar, the compact core (P3). -/
+  cusp : CuspData
   /-- Hausdorffness and second countability of the glued family, the open embedding of `X°`
   and compactness of its complement (P3′). -/
-  gluing : cusp.GluingHypotheses
+  gluing : cusp.toCuspCapData.GluingHypotheses
   /-- The smooth six-manifold structure of the zero member (P4). -/
-  smooth : cusp.SmoothZero
+  smooth : cusp.toCuspCapData.SmoothZero
   /-- The `π₁` and homology conclusions for the closed family (P5–P8). -/
-  receipts : (cusp.toClosedCenter gluing smooth).Receipts
+  receipts : (cusp.toCuspCapData.toClosedCenter gluing smooth).Receipts
   /-- The lower page of `X_ℓ` for every `ℓ` (P9: the Leray page of `f : X_ℓ → S²`). -/
   page : ℤ → ThreeColumnPage.Data ℤ
   /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
@@ -52,9 +54,11 @@ structure Placeholders where
 namespace Placeholders
 
 /-- The closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` built from the cusp-cap data. -/
-def closed (P : Placeholders) : ClosedCenter := P.cusp.toClosedCenter P.gluing P.smooth
+def closed (P : Placeholders) : ClosedCenter :=
+  P.cusp.toCuspCapData.toClosedCenter P.gluing P.smooth
 
-@[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ = P.cusp.Glued ℓ := rfl
+@[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) :
+    P.closed.Space ℓ = P.cusp.toCuspCapData.Glued ℓ := rfl
 
 /-- The open-center hypotheses (freeness and proper discontinuity) follow from the base
 statement. -/

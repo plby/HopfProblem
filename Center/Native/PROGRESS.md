@@ -60,15 +60,21 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 
 - Round 4, item 12: `MappingTorus` on the affine cusp map `g₀` (`Center/reports/native/ITEM-12.md`).
 
+- Round 4, item 13: `CuspCoordinate.lean`, `CuspEnd.lean` — the horocyclic coordinate at
+  `c₁ = 1 + √2` in which `a₀` is `w ↦ w + 1/2`; the cusp end `(B_R × ℝ⁴)/⟨ã₀, Λ⟩` of `X°`,
+  identified with `MT(g₀) × (0,1)` (proved), continuous and open into `X°`; its injectivity is
+  the base statement P3a (precise invariance of the horoball); P3 = P3a + cap + compact core
+  (`Center/reports/native/ITEM-13.md`).
+
 ## In progress
-- Round 4, item 13: the cusp end of `X°` — horoball coordinates at `Q₊ = 1 + √2`, the quotient
-  `(B × ℝ⁴)/⟨ã₀, Λ⟩`, its map to `X°`, embeddedness from P2′.
+- Round 4, P3′: the gluing lemma (Hausdorff, second countable, open embedding of `X°`, compact
+  complement) for `CuspCapData.Glued ℓ`.
 
 ## Next
-- The cusp end of `X°` (horoball at the parabolic fixed point; isotopy of the affine cusp map to
-  `M₀`), P3′ (the gluing lemma), then P9 once the compactified base exists; P2′ (discreteness) is
-  the Poincaré polygon theorem.
-- Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`.
+- P9 once the compactified base exists; P2′ (discreteness) is the Poincaré polygon theorem, and
+  P3a, P3c follow from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
+- Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
+  and `FreeProductTorsion.lean` to `Lib/`.
 
 ## Blocked
 - nothing yet.

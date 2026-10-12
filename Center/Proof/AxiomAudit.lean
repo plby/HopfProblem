@@ -27,6 +27,8 @@ import Center.Native.DeckGroupProper
 import Center.Native.FreeProductTorsion
 import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
+import Center.Native.CuspCoordinate
+import Center.Native.CuspEnd
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.Placeholders
@@ -376,6 +378,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.Glued.compactSpace
 #check @Center.Native.CuspCapData.toClosedCenter
 #print axioms Center.Native.CuspCapData.toClosedCenter
+#check @Center.Native.CuspData
+#print axioms Center.Native.CuspData
+#check @Center.Native.CuspData.toCuspCapData
+#print axioms Center.Native.CuspData.toCuspCapData
 #check @Center.Native.Placeholders.closed
 #print axioms Center.Native.Placeholders.closed
 
@@ -419,3 +425,45 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.LatticeData.liftHomeo₀_isAffineLift
 #check @Center.Native.chargeReal_cuspShift
 #print axioms Center.Native.chargeReal_cuspShift
+
+/-! ## `Center.Native.CuspCoordinate` -/
+
+#check @Center.Native.ell₁_mul_ell₂_val
+#print axioms Center.Native.ell₁_mul_ell₂_val
+#check @Center.Native.cuspCoordMat_mul_ell₀
+#print axioms Center.Native.cuspCoordMat_mul_ell₀
+#check @Center.Native.cuspCoord_ell₀
+#print axioms Center.Native.cuspCoord_ell₀
+#check @Center.Native.cuspCoord_a₀_zpow
+#print axioms Center.Native.cuspCoord_a₀_zpow
+#check @Center.Native.baseAction_a₀_zpow_mem_horoball_iff
+#print axioms Center.Native.baseAction_a₀_zpow_mem_horoball_iff
+#check @Center.Native.HoroballPreciselyInvariant
+#print axioms Center.Native.HoroballPreciselyInvariant
+
+/-! ## `Center.Native.CuspEnd` -/
+
+#check @Center.Native.cuspData_liftHomeo₀
+#print axioms Center.Native.cuspData_liftHomeo₀
+#check @Center.Native.cuspData_mk_eq_of_mem
+#print axioms Center.Native.cuspData_mk_eq_of_mem
+#check @Center.Native.cuspSubgroup_le_deckGroup
+#print axioms Center.Native.cuspSubgroup_le_deckGroup
+#check @Center.Native.LatticeData.eq_translationHomeo_of_isAffineLift_one
+#print axioms Center.Native.LatticeData.eq_translationHomeo_of_isAffineLift_one
+#check @Center.Native.mem_cuspSubgroup_of_isAffineLift_a₀_zpow
+#print axioms Center.Native.mem_cuspSubgroup_of_isAffineLift_a₀_zpow
+#check @Center.Native.cuspEndToOpen_injective
+#print axioms Center.Native.cuspEndToOpen_injective
+#check @Center.Native.horoCoord
+#print axioms Center.Native.horoCoord
+#check @Center.Native.cuspEndHomeo
+#print axioms Center.Native.cuspEndHomeo
+#check @Center.Native.cuspEnd
+#print axioms Center.Native.cuspEnd
+#check @Center.Native.isOpenMap_cuspEnd
+#print axioms Center.Native.isOpenMap_cuspEnd
+#check @Center.Native.cuspEnd_isOpenEmbedding
+#print axioms Center.Native.cuspEnd_isOpenEmbedding
+#check @Center.Native.cuspEnd_image_inner
+#print axioms Center.Native.cuspEnd_image_inner

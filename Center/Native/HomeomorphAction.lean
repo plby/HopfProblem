@@ -30,4 +30,9 @@ instance Homeomorph.instContinuousConstSMulSelf {X : Type*} [TopologicalSpace X]
     ContinuousConstSMul (X ≃ₜ X) X :=
   ⟨fun f => f.continuous⟩
 
+/-- Every subgroup of the homeomorphism group acts continuously. -/
+instance Homeomorph.instContinuousConstSMulSubgroup {X : Type*} [TopologicalSpace X]
+    (H : Subgroup (X ≃ₜ X)) : ContinuousConstSMul H X :=
+  ⟨fun f => (f : X ≃ₜ X).continuous⟩
+
 end Center.Native
