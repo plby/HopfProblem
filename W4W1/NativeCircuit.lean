@@ -14,29 +14,37 @@ import Lib.Geometry.Manifold.ChartedSpace.Transport
 For the native center of `Center/Native/` under its registered placeholders
 (`Center.Native.Placeholders`, see `Center/Native/PLACEHOLDERS.md`):
 
-* `native_threeStepCircuit`: the six directed arrows `W4 → W3 → W2 → W1 → W2 → W3 → W4`;
+* `native_threeStepCircuit`: the six directed arrows `W4 → W3 → W2 → W1 → W2 → W3 → W4`, with
+  world 2 read on the page of `X_ℓ` (`W2 → W3` goes through the transfer conjunct, the paper's
+  backward Corollary 4.10); `native_w2_iff`: world 2 holds exactly at `ℓ = 0`;
 * `native_w1_zero`: the native zero center is homeomorphic to the six-sphere;
 * `mathoverflow_1973_of_native`: with the analytic realization of the paper's Interface 2.3
   as a further hypothesis, the statement of `Challenge.lean`: the six-sphere carries a complex
   atlas with `C¹` transitions.
 
-Nothing from `Hopf/Proof/LCP` enters: the only `Hopf` material in the closure is the generic
-six-dimensional recognition of `Hopf/Proof/Recognition.lean` used by `W2 → W1`.
+Nothing from `Hopf/` enters the closure (the six-dimensional recognition used by `W2 → W1` is
+`Shared/Proof/Recognition/SixSphere.lean`).
 -/
 
 open scoped Manifold ContDiff
 
 namespace Center.Native
 
-/-- The six arrows of the circuit for the native center, under the placeholders. -/
+/-- The six arrows of the circuit for the native center, under the placeholders; world 2 is read
+on the page of `X_ℓ` (`P.page ℓ`). -/
 theorem native_threeStepCircuit (P : Placeholders) (ℓ : ℤ) :
     (W4 ℓ → W3 ℓ) ∧
-    (W3 ℓ → W2 (P.closed.Space ℓ) P.page) ∧
-    (W2 (P.closed.Space ℓ) P.page → W1 (P.closed.Space ℓ)) ∧
-    (W1 (P.closed.Space ℓ) → W2 (P.closed.Space ℓ) P.page) ∧
-    (W2 (P.closed.Space ℓ) P.page → W3 ℓ) ∧
+    (W3 ℓ → W2 (P.closed.Space ℓ) (P.page ℓ)) ∧
+    (W2 (P.closed.Space ℓ) (P.page ℓ) → W1 (P.closed.Space ℓ)) ∧
+    (W1 (P.closed.Space ℓ) → W2 (P.closed.Space ℓ) (P.page ℓ)) ∧
+    (W2 (P.closed.Space ℓ) (P.page ℓ) → W3 ℓ) ∧
     (W3 ℓ → W4 ℓ) :=
   (nativeCarrier P).threeStepCircuit ℓ
+
+/-- World 2 of the native center holds exactly for the source framing. -/
+theorem native_w2_iff (P : Placeholders) (ℓ : ℤ) :
+    W2 (P.closed.Space ℓ) (P.page ℓ) ↔ ℓ = 0 :=
+  (nativeCarrier P).w2_iff ℓ
 
 /-- The native zero center is homeomorphic to the six-sphere, under the placeholders. -/
 theorem native_w1_zero (P : Placeholders) : W1 (P.closed.Space 0) :=

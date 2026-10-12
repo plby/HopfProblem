@@ -25,9 +25,10 @@ Prop-valued `ClosedCenter.Receipts` records the fundamental-group and homology c
 paper's §4 for that family.  Every field is a hypothesis of the final theorem, listed with its
 estimate in `Center/Native/PLACEHOLDERS.md`.
 
-`Placeholders` bundles these with the open-center hypotheses and the lower page, and
-`nativeCarrier` turns a `Placeholders` into a `Center.Carrier`, so that the generic circuit of
-`W4W1/CarrierCircuit.lean` applies to the native center.
+`Placeholders` bundles these with the open-center hypotheses and the `ℓ`-family of lower pages
+with the paper's Corollary 4.10, and `nativeCarrier` turns a `Placeholders` into a
+`Center.FamilyCarrier`, so that the generic circuit of `W4W1/CarrierCircuit.lean` (world 2 read on
+the page of `X_ℓ`) applies to the native center.
 -/
 
 open scoped Manifold ContDiff
@@ -89,13 +90,13 @@ structure Placeholders where
   closed : ClosedCenter
   /-- The `π₁` and homology conclusions for the closed family. -/
   receipts : closed.Receipts
-  /-- The lower page of the zero member (Stage 4: the Leray page of `X_0 → S²`). -/
-  page : ThreeColumnPage.Data ℤ
-  /-- The lower-transfer condition on that page (Stage 4: `d₂ = ×p` with `p = -1`). -/
-  lowerTransfer : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero page
+  /-- The lower page of `X_ℓ` for every `ℓ` (P9: the Leray page of `f : X_ℓ → S²`). -/
+  page : ℤ → ThreeColumnPage.Data ℤ
+  /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
+  lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
 
-/-- The native center as a carrier, given the placeholders. -/
-def nativeCarrier (P : Placeholders) : Center.Carrier where
+/-- The native center as carrier data, given the placeholders. -/
+def nativeCarrierData (P : Placeholders) : Center.CarrierData where
   Space := P.closed.Space
   Model := P.closed.Model
   finrank_model := P.closed.finrank_model
@@ -103,13 +104,18 @@ def nativeCarrier (P : Placeholders) : Center.Carrier where
   ell_eq_zero_of_simplyConnected := P.receipts.ell_eq_zero_of_simplyConnected
   homology_subsingleton := P.receipts.homology_subsingleton
   homologySixEquiv := Classical.choice P.receipts.homologySix
+
+/-- The native center as a carrier with its `ℓ`-family of pages, given the placeholders. -/
+def nativeCarrier (P : Placeholders) : Center.FamilyCarrier where
+  toCarrierData := nativeCarrierData P
   page := P.page
-  lowerTransfer := P.lowerTransfer
+  lowerTransfer_iff := P.lowerTransfer_iff
 
 @[simp] theorem nativeCarrier_Space (P : Placeholders) (ℓ : ℤ) :
     (nativeCarrier P).Space ℓ = P.closed.Space ℓ := rfl
 
-@[simp] theorem nativeCarrier_page (P : Placeholders) : (nativeCarrier P).page = P.page := rfl
+@[simp] theorem nativeCarrier_page (P : Placeholders) (ℓ : ℤ) :
+    (nativeCarrier P).page ℓ = P.page ℓ := rfl
 
 /-- The analytic realization of the paper's Interface 2.3, for the native zero member: a
 complex atlas with `C¹` transitions modelled on `ℂ³`.  This is the hypothesis of the paper's

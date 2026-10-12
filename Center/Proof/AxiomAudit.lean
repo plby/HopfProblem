@@ -174,8 +174,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.w4_to_w3
 #check @Center.Native.w3_to_w4
 #print axioms Center.Native.w3_to_w4
+#check @Center.CarrierData
+#print axioms Center.CarrierData
 #check @Center.Carrier
 #print axioms Center.Carrier
+#check @Center.FamilyCarrier
+#print axioms Center.FamilyCarrier
+#check @Center.FamilyCarrier.w3_of_lowerTransfer
+#print axioms Center.FamilyCarrier.w3_of_lowerTransfer
+#check @Center.FamilyCarrier.w3_to_w2
+#print axioms Center.FamilyCarrier.w3_to_w2
+#check @Center.FamilyCarrier.w1_to_w2
+#print axioms Center.FamilyCarrier.w1_to_w2
 #check @Center.Carrier.w1_to_w2
 #print axioms Center.Carrier.w1_to_w2
 #check @Center.Carrier.w2_to_w3

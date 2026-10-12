@@ -22,16 +22,16 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   Lemma 4.3 in degrees 2, 3; the orders 3, 4 of the extension classes and the `12`; the clutching
   sum; the rank-one shadow `RankOneGroup ℓ₀ ≅ ℤ/|12ℓ₀-1|` (`Center/reports/native/STAGE-4.md`).
 
+- Round 2, item 1 (`2e55c403`): the recognition stock out of `Hopf/` → `Shared/Proof/`; closure of
+  the native theorems has 0 `Hopf.*` constants (`Center/reports/native/ITEM-1.md`, envdiff PASS).
+- Round 2, item 2: `W2` reads the page of `X_ℓ` (`Center.FamilyCarrier`, `native_w2_iff`;
+  `Center/reports/native/ITEM-2.md`).
+
 ## In progress
-- nothing; the seat stopped here (hand-back).
+- Round 2, item 3: rank-`n` refactor of `Torus`/`OpenCenter` (`Center/Native/PLAN.md`).
 
 ## Next
-- Shrinking the register (`Center/Native/PLACEHOLDERS.md`): rank-`n` refactor of `Torus`/`OpenCenter`
-  so the rank-one instance runs first; then P1 (freeness: free-product torsion + Lemma 2.4), P9 (the
-  native projection and its Leray page), P5 (`π₁(X°) = DeckGroup` from the covering).
-- Owner decisions: `Center/Proof/Compat/` (keep or migrate to Mathlib twins); the `ℓ`-dependent page
-  for a non-vacuous `W2`; moving the generic recognition stock (`Hopf.Recognition`,
-  `Hopf.Proof.Recognition`, `Hopf.SphereTopology`, the Morse pieces: the 437 constants) to `Lib`.
+- Plan items 4–9 of `Center/Native/PLAN.md` in order.
 
 ## Blocked
 - nothing yet.

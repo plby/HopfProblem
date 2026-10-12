@@ -43,8 +43,8 @@ namespace W4W1.LegacyCarrier
 open W4W1.CenterBaseProjectiveDimensionConsumer (lowerPage)
 open W4W1.CenterBaseCohomologicalDimension (baseUnitSheaf_hasProjectiveDimensionLT_three)
 
-/-- The old analytic threefold family, with the receipts proved by `W4W1`, as a carrier. -/
-noncomputable def legacyCarrier : Center.Carrier.{1} where
+/-- The old analytic threefold family, with the receipts proved by `W4W1`, as carrier data. -/
+noncomputable def legacyCarrierData : Center.CarrierData where
   Space ℓ := CenterFamily.CenterSpace ℓ
   topologicalSpace ℓ := inferInstanceAs (TopologicalSpace (CenterFamily.CenterSpace ℓ))
   Model := ℂ × ComplexPlane₂
@@ -56,6 +56,11 @@ noncomputable def legacyCarrier : Center.Carrier.{1} where
     CenterResidualAssembly.ell_eq_zero_of_centerSpace_simplyConnected
   homology_subsingleton := CenterSphereCohomology.centerHomology_subsingleton
   homologySixEquiv := CenterSphereCohomology.centerHomologySixEquiv
+
+/-- The old analytic threefold family with its single (zero-member) page as a carrier.  It is
+not a `Center.FamilyCarrier`: `W4W1` computes the Leray page of `X_ℓ` only at `ℓ = 0`. -/
+noncomputable def legacyCarrier : Center.Carrier.{1} where
+  toCarrierData := legacyCarrierData
   page := lowerPage baseUnitSheaf_hasProjectiveDimensionLT_three
   lowerTransfer :=
     CenterBaseProjectiveDimensionConsumer.lowerTransferCondition_of_projectiveDimensionLT

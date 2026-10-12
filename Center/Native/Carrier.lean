@@ -16,29 +16,32 @@ import Center.Native.EulerClass
 # The carrier interface of the center and the four worlds
 
 The circuit `W4 → W3 → W2 → W1 → W2 → W3 → W4` of the paper's Theorem 1.1 consumes a fixed
-list of receipts from the center family `X_ℓ`.  This module states that list as a structure,
-`Center.Carrier`, so that the center becomes a replaceable node: the old analytic threefold of
-`Hopf/Proof/LCP` (through the `W4W1` development) and the native center of
-`Center/Native/` both instantiate it, and the circuit is proved once from the structure.
+list of receipts from the center family `X_ℓ`.  This module states that list as structures, so
+that the center becomes a replaceable node: the old analytic threefold of `Hopf/Proof/LCP`
+(through the `W4W1` development) and the native center of `Center/Native/` both instantiate it,
+and the circuit is proved once from the structure.
 
-The receipts (every one a statement about the carrier, none about how it was built):
-
-* a family of topological spaces `Space ℓ`, `ℓ ∈ ℤ`, the member `Space 0` a compact
-  Hausdorff second-countable smooth manifold modelled on a real six-dimensional space;
-* `π₁`: `Space 0` is simply connected, and a simply connected member has `ℓ = 0` (the
-  residual character of the paper's Prop. 4.2, in the form the circuit uses);
-* integral homology of `Space 0`: `H_k = 0` for `0 < k < 6` and `H₆ ≅ ℤ` (the paper's
-  Prop. 4.12 inputs);
-* a three-column page `page` with the lower-transfer condition (the paper's Lemma 4.11; the
-  page is the Leray page of the zero member, as inherited from `W4W1`).
+* `CarrierData`: the receipts that do not involve the lower page — a family of topological
+  spaces `Space ℓ`, the member `Space 0` a compact Hausdorff second-countable smooth manifold
+  modelled on a real six-dimensional space; `π₁`: `Space 0` is simply connected, and a simply
+  connected member has `ℓ = 0` (the residual character of the paper's Prop. 4.2); integral
+  homology of `Space 0`: `H_k = 0` for `0 < k < 6` and `H₆ ≅ ℤ` (the paper's Prop. 4.12 inputs).
+* `Carrier`: `CarrierData` with **one** three-column page and its lower-transfer condition (the
+  paper's Lemma 4.11 in the form the circuit uses).  This is the form inherited from `W4W1`, whose
+  page is the Leray page of the zero member only; `W2 (Space ℓ) page` is then propositionally
+  `SimplyConnectedSpace (Space ℓ)` for every `ℓ` (the review's finding).
+* `FamilyCarrier`: `CarrierData` with an **`ℓ`-family** of pages and the paper's Corollary 4.10
+  as the receipt: `lowerTransfer_iff : ∀ ℓ, LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0`
+  (`d₂ = ×p` on the page of `X_ℓ`, invertible iff `p` is a unit).  With it `W2 ℓ := π₁(X_ℓ) = 1 ∧
+  transfer (page ℓ)` is the paper's world 2, `W3 → W2` is the forward Corollary 4.10 and
+  `W2 → W3` its converse through the transfer conjunct.
 
 The four worlds are restated here on the native arithmetic data of `Center.Native.EulerClass`
 (`W4`, `W3`) and on an arbitrary carrier and page (`W2`, `W1`), exactly as in
 `W4W1/Worlds.lean`; the bridge `W4W1/CenterNativeBridge.lean` shows the two spellings agree.
-
-The circuit theorem for an arbitrary carrier is `W4W1/CarrierCircuit.lean`: its `W2 → W1`
-edge uses the smooth six-dimensional recognition theorem of `Hopf/Proof/Recognition.lean`,
-which `Center` cannot import.
+The arrows `W4 ↔ W3`, `W3 → W2`, `W2 → W3`, `W1 → W2` are proved here; `W2 → W1` needs the
+six-dimensional recognition theorem (`Shared/Proof/Recognition/SixSphere.lean`) and is in
+`W4W1/CarrierCircuit.lean` together with the full circuits.
 -/
 
 open scoped Manifold ContDiff
@@ -76,15 +79,21 @@ theorem w4_iff (ℓ₀ : ℤ) : W4 ℓ₀ ↔ ℓ₀ = 0 := p_natAbs_eq_one_iff 
 
 theorem w3_iff (ℓ₀ : ℤ) : W3 ℓ₀ ↔ ℓ₀ = 0 := R_isUnit_iff ℓ₀
 
+/-- `W1` implies simple connectivity. -/
+theorem simplyConnectedSpace_of_w1 {X : Type} [TopologicalSpace X] (h : W1 X) :
+    SimplyConnectedSpace X := by
+  let _ : SimplyConnectedSpace SixSphere := EuclideanSphere.simplyConnectedSpace 4
+  exact h.some.toHomotopyEquiv.simplyConnectedSpace
+
 end Center.Native
 
 namespace Center
 
 open Center.Native
 
-/-- The receipts of a center family consumed by the world circuit.  See the module docstring.
-The universe parameter is that of the page's entries. -/
-structure Carrier where
+/-- The receipts of a center family consumed by the world circuit, apart from the lower page.
+See the module docstring. -/
+structure CarrierData where
   /-- The family of closed centers `X_ℓ`. -/
   Space : ℤ → Type
   /-- Each member is a topological space. -/
@@ -110,15 +119,28 @@ structure Carrier where
     ∀ k, 0 < k → k < 6 → Subsingleton (SingularMayerVietoris.SingularHomology (Space 0) k)
   /-- Integral homology of the zero member in degree six is `ℤ`. -/
   homologySixEquiv : SingularMayerVietoris.SingularHomology (Space 0) 6 ≃ₗ[ℤ] ℤ
+
+attribute [instance] CarrierData.topologicalSpace CarrierData.normedAddCommGroup
+  CarrierData.normedSpace CarrierData.finiteDimensional CarrierData.chartedSpace
+  CarrierData.isManifold CarrierData.t2Space CarrierData.compactSpace
+  CarrierData.secondCountableTopology
+
+/-- A carrier with one lower page (the form inherited from `W4W1`; see the module docstring).
+The universe parameter is that of the page's entries. -/
+structure Carrier extends CarrierData where
   /-- The three-column lower page of the zero member. -/
   page : ThreeColumnPage.Data.{0, v} ℤ
   /-- The lower-transfer condition on that page (the paper's Lemma 4.11, in the form the
   circuit uses). -/
   lowerTransfer : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero page
 
-attribute [instance] Carrier.topologicalSpace Carrier.normedAddCommGroup Carrier.normedSpace
-  Carrier.finiteDimensional Carrier.chartedSpace Carrier.isManifold Carrier.t2Space
-  Carrier.compactSpace Carrier.secondCountableTopology
+/-- A carrier with an `ℓ`-family of lower pages and the paper's Corollary 4.10 as receipt. -/
+structure FamilyCarrier extends CarrierData where
+  /-- The three-column lower page of `X_ℓ`. -/
+  page : ℤ → ThreeColumnPage.Data.{0, v} ℤ
+  /-- Corollary 4.10: the lower differentials of the page of `X_ℓ` are `×p`, bijective exactly
+  when `p` is a unit, i.e. `ℓ = 0`. -/
+  lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
 
 namespace Carrier
 
@@ -126,11 +148,8 @@ variable (C : Carrier.{v})
 
 /-- The reverse middle edge: a `W1` homeomorphism supplies simple connectivity; the lower
 transfer is a receipt. -/
-theorem w1_to_w2 (ℓ : ℤ) : W1 (C.Space ℓ) → W2 (C.Space ℓ) C.page := by
-  intro h
-  refine ⟨?_, C.lowerTransfer⟩
-  let _ : SimplyConnectedSpace SixSphere := EuclideanSphere.simplyConnectedSpace 4
-  exact h.some.toHomotopyEquiv.simplyConnectedSpace
+theorem w1_to_w2 (ℓ : ℤ) : W1 (C.Space ℓ) → W2 (C.Space ℓ) C.page :=
+  fun h => ⟨simplyConnectedSpace_of_w1 h, C.lowerTransfer⟩
 
 /-- `W2 → W3`: simple connectivity forces zero framing, where the matrix is unimodular. -/
 theorem w2_to_w3 (ℓ : ℤ) : W2 (C.Space ℓ) C.page → W3 ℓ := by
@@ -145,5 +164,49 @@ theorem w3_to_w2 (ℓ : ℤ) : W3 ℓ → W2 (C.Space ℓ) C.page := by
   exact ⟨C.simplyConnected_zero, C.lowerTransfer⟩
 
 end Carrier
+
+namespace FamilyCarrier
+
+variable (C : FamilyCarrier.{v})
+
+/-- The page of the zero member satisfies the lower transfer. -/
+theorem lowerTransfer_zero : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (C.page 0) :=
+  (C.lowerTransfer_iff 0).mpr rfl
+
+/-- Forgetting the family: the carrier with the page of the zero member. -/
+def toCarrier : Carrier.{v} where
+  toCarrierData := C.toCarrierData
+  page := C.page 0
+  lowerTransfer := C.lowerTransfer_zero
+
+/-- The paper's world 2 for `X_ℓ`: simple connectivity and lower transfer on the page of `X_ℓ`. -/
+abbrev W2 (ℓ : ℤ) : Prop := Center.Native.W2 (C.Space ℓ) (C.page ℓ)
+
+/-- The forward Corollary 4.10: `W3 → W2` on the page of `X_ℓ`.  Unimodularity forces `ℓ = 0`,
+where the zero member is simply connected and the lower differentials are `×(-1)`. -/
+theorem w3_to_w2 (ℓ : ℤ) : W3 ℓ → C.W2 ℓ := by
+  intro h
+  obtain rfl : ℓ = 0 := (w3_iff ℓ).mp h
+  exact ⟨C.simplyConnected_zero, C.lowerTransfer_zero⟩
+
+/-- The converse Corollary 4.10: the **transfer conjunct** of `W2` forces `|p| = 1`, hence
+`W3`.  (Simple connectivity would do as well, through the residual character; the paper's
+backward step 2 is this one.) -/
+theorem w3_of_lowerTransfer (ℓ : ℤ)
+    (h : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (C.page ℓ)) : W3 ℓ :=
+  (w3_iff ℓ).mpr ((C.lowerTransfer_iff ℓ).mp h)
+
+theorem w2_to_w3 (ℓ : ℤ) : C.W2 ℓ → W3 ℓ :=
+  fun h => C.w3_of_lowerTransfer ℓ h.2
+
+/-- `W1 → W2`: the homeomorphism gives `π₁ = 1`, the residual character gives `ℓ = 0`, and the
+page of the zero member has the transfer. -/
+theorem w1_to_w2 (ℓ : ℤ) : W1 (C.Space ℓ) → C.W2 ℓ := by
+  intro h
+  have hsc := simplyConnectedSpace_of_w1 h
+  obtain rfl : ℓ = 0 := C.ell_eq_zero_of_simplyConnected ℓ hsc
+  exact ⟨hsc, C.lowerTransfer_zero⟩
+
+end FamilyCarrier
 
 end Center
