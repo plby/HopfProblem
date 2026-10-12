@@ -30,6 +30,8 @@ import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
 import Center.Native.CuspEndProper
+import Center.Native.BaseCuspEnd
+import Center.Native.LerayPage
 import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
@@ -392,6 +394,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.toClosedCenter
 #check @Center.Native.CuspData
 #print axioms Center.Native.CuspData
+#check @Center.Native.CuspCapData.projection
+#print axioms Center.Native.CuspCapData.projection
+#check @Center.Native.CuspCapData.continuous_projection
+#print axioms Center.Native.CuspCapData.continuous_projection
+#check @Center.Native.CuspCapData.spectralSequence
+#print axioms Center.Native.CuspCapData.spectralSequence
+#check @Center.Native.CuspCapData.Packaging.page
+#print axioms Center.Native.CuspCapData.Packaging.page
+#check @Center.Native.Placeholders.page
+#print axioms Center.Native.Placeholders.page
 #check @Center.Native.CuspData.toCuspCapData
 #print axioms Center.Native.CuspData.toCuspCapData
 #check @Center.Native.Placeholders.closed
@@ -463,6 +475,15 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.isClosed_iUnion_preimage_closedHoroball
 #check @Center.Native.isClosed_image_closedHoroball
 #print axioms Center.Native.isClosed_image_closedHoroball
+
+/-! ## `Center.Native.BaseCuspEnd` -/
+
+#check @Center.Native.mtProj_cuspShear
+#print axioms Center.Native.mtProj_cuspShear
+#check @Center.Native.baseCuspEnd_isOpenEmbedding
+#print axioms Center.Native.baseCuspEnd_isOpenEmbedding
+#check @Center.Native.baseProjection_cuspEnd
+#print axioms Center.Native.baseProjection_cuspEnd
 
 /-! ## `Center.Native.OpenGluing` -/
 

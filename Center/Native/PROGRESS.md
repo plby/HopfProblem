@@ -79,12 +79,20 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   of the cusp end is closed in `X°`: P3a′ discharged from P3a alone (`Center/reports/native/ITEM-15.md`).
   Register discipline: an inhabitation table for every placeholder structure (`1fa9eb82`).
 
+- Round 5, item 16: `BaseCuspEnd.lean` (the cusp end `(ℝ/ℤ) × (0,1) → ℍ/Γ` of the base, an open
+  embedding under P3a, over which the cusp end of `X°` lies; the shear covers the identity),
+  the compactified base `CompactBase = OnePoint (ℍ/Γ)` and the continuous projection
+  `X_ℓ → ℍ/Γ ∪ {cusp}` (`ClosedCenterGluing.lean`, the cap projection added to P3b), and
+  `LerayPage.lean`: the literal Leray spectral sequence of that projection with its page two;
+  P9 is now its packaging (`Center/reports/native/ITEM-16.md`).
+
 ## In progress
-- Round 5, item 16: the compactified base `ℍ/Γ ∪ {cusp} ≅ S²`.
+- Report to the owner after this batch (items 15, 16).
 
 ## Next
-- P9 on the compactified base; P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c
-  follow from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
+- P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (bottom-edge `d₂`,
+  `R⁰`, `R²` of the projection, the sphere's cohomological dimension — needs `OnePoint (ℍ/Γ) ≃ S²`);
+  P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c and `ℍ/Γ ≃ ℝ²` follow from it.
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
   and `FreeProductTorsion.lean` to `Lib/`.
 

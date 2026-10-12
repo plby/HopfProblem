@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Topology.Compactification.OnePoint.Basic
 import Center.Native.ClosedCenter
 import Center.Native.CuspEndProper
+import Center.Native.BaseCuspEnd
 import Center.Native.OpenGluing
 
 /-!
@@ -36,6 +38,13 @@ its topology:
   compact.
 * `CuspCapData.toClosedCenter`: a `ClosedCenter` from these data together with the smooth
   structure of the zero member (P4).
+* The compactified base `CompactBase = ℍ/Γ ∪ {cusp}` is the one-point compactification
+  `OnePoint BaseOrbifold`; the cap projects to it with the core at the cusp point
+  (`capProjection`, part of P3b), compatibly with the cusp end of the base over which the cusp
+  end of `X°` lies (`baseEnd`, proved for the horoball quotient in `BaseCuspEnd.lean`); the
+  projections of `X°` and of the cap glue to the continuous `projection ℓ : X_ℓ → CompactBase`,
+  the paper's `f : X_ℓ → S²` (its target identified with `S²` only through the fundamental
+  domain, part of P9).
 
 The cap must be the open cap: with a compact cap containing its boundary, a sequence going out
 the collar (`t → 1`) would converge both in `X°` (to the boundary horocycle) and in the cap, and
@@ -48,6 +57,12 @@ open scoped ContDiff
 noncomputable section
 
 namespace Center.Native
+
+/-- The compactified base `ℍ/Γ ∪ {cusp}`, the one-point compactification of the base orbifold. -/
+abbrev CompactBase := OnePoint BaseOrbifold
+
+/-- The cusp point of the compactified base. -/
+def cuspPoint : CompactBase := OnePoint.infty
 
 /-- The cusp-cap data of the paper's Constructions 2.5–2.7; built from `CuspData` below. -/
 structure CuspCapData where
@@ -71,6 +86,15 @@ structure CuspCapData where
   isClosed_outer : IsClosed (collar '' {q | 1 / 2 ≤ (q.2 : ℝ)})
   /-- The inner cap, the complement of the outer half `t > 1/2` of the collar, is compact. -/
   isCompact_innerCap : IsCompact (collar '' {q | 1 / 2 < (q.2 : ℝ)})ᶜ
+  /-- The cusp end of the base over which the cusp end of `X°` lies. -/
+  baseEnd : MappingTorus × Collar → BaseOrbifold
+  baseProjection_cuspEnd : ∀ q, baseProjection (cuspEnd q) = baseEnd q
+  /-- The framing shear covers the identity of the base. -/
+  baseEnd_shear : ∀ (ℓ : ℤ) q, baseEnd (cuspShear ℓ q.1, q.2) = baseEnd q
+  /-- The projection of the cap to the compactified base (the core to the cusp point). -/
+  capProjection : Cap → CompactBase
+  continuous_capProjection : Continuous capProjection
+  capProjection_collar : ∀ q, capProjection (collar q) = (baseEnd q : CompactBase)
 
 attribute [instance] CuspCapData.topologicalSpace CuspCapData.t2Space
   CuspCapData.secondCountableTopology
@@ -163,6 +187,34 @@ theorem isCompact_compl_range_inclusion (ℓ : ℤ) : IsCompact (Set.range (D.in
     (T := {q | 1 / 2 < (q.2 : ℝ)})
     (by rw [shearedCollar_image_setOf]; exact D.isCompact_innerCap)
 
+/-! ### The projection to the compactified base -/
+
+/-- The projection `f : X_ℓ → ℍ/Γ ∪ {cusp}`: the base projection on `X°`, the cap projection on
+the cap; they agree on the overlap because the shear covers the identity of the base. -/
+def projection (ℓ : ℤ) : D.Glued ℓ → CompactBase :=
+  Quot.lift (Sum.elim (fun x => (baseProjection x : CompactBase)) D.capProjection) (by
+    rintro a b ⟨q, rfl, rfl⟩
+    simp only [Sum.elim_inl, Sum.elim_inr, shearedCollar, D.capProjection_collar,
+      D.baseProjection_cuspEnd, cuspShearHomeo_apply, D.baseEnd_shear])
+
+theorem projection_inclusion (ℓ : ℤ) (x : OpenCenter) :
+    D.projection ℓ (D.inclusion ℓ x) = (baseProjection x : CompactBase) := rfl
+
+theorem projection_capInclusion (ℓ : ℤ) (y : D.Cap) :
+    D.projection ℓ (D.capInclusion ℓ y) = D.capProjection y := rfl
+
+theorem continuous_projection (ℓ : ℤ) : Continuous (D.projection ℓ) :=
+  continuous_quot_lift _
+    ((OnePoint.continuous_coe.comp continuous_baseProjection).sumElim D.continuous_capProjection)
+
+/-- The projection is onto: `X°` covers `ℍ/Γ`, and the cusp point is hit by the cap (the collar
+cannot cover it, so the inner cap does — through surjectivity of the cap projection, which is
+part of the cap data below). -/
+theorem projection_coe_surjective (ℓ : ℤ) (b : BaseOrbifold) :
+    ∃ z, D.projection ℓ z = (b : CompactBase) := by
+  obtain ⟨x, rfl⟩ := baseProjection_surjective b
+  exact ⟨D.inclusion ℓ x, rfl⟩
+
 /-- The smooth structure on the zero member (placeholder P4), stated on the glued space. -/
 structure SmoothZero where
   Model : Type
@@ -218,6 +270,12 @@ structure CuspData where
   isClosed_outer : IsClosed (collar '' {q | 1 / 2 ≤ (q.2 : ℝ)})
   /-- The inner cap is compact. -/
   isCompact_innerCap : IsCompact (collar '' {q | 1 / 2 < (q.2 : ℝ)})ᶜ
+  /-- The projection of the cap to the compactified base, the core to the cusp point, lying over
+  the cusp end of the base on the collar. -/
+  capProjection : Cap → CompactBase
+  continuous_capProjection : Continuous capProjection
+  capProjection_collar : ∀ q, capProjection (collar q) =
+    (baseCuspEnd R R_pos (mtProj q.1, q.2) : CompactBase)
 
 attribute [instance] CuspData.topologicalSpace CuspData.t2Space CuspData.secondCountableTopology
 
@@ -234,5 +292,11 @@ def CuspData.toCuspCapData (C : CuspData) : CuspCapData where
   collar_isOpenEmbedding := C.collar_isOpenEmbedding
   isClosed_outer := C.isClosed_outer
   isCompact_innerCap := C.isCompact_innerCap
+  baseEnd q := baseCuspEnd C.R C.R_pos (mtProj q.1, q.2)
+  baseProjection_cuspEnd := baseProjection_cuspEnd C.R C.R_pos
+  baseEnd_shear ℓ q := by simp only [mtProj_cuspShear]
+  capProjection := C.capProjection
+  continuous_capProjection := C.continuous_capProjection
+  capProjection_collar := C.capProjection_collar
 
 end Center.Native

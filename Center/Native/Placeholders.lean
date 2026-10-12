@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.ClosedCenterGluing
+import Center.Native.LerayPage
 import Center.Native.DeckGroupProper
 import Center.Native.BaseFixedPoint
 
@@ -22,7 +23,9 @@ import Center.Native.BaseFixedPoint
   `Center/Native/CuspEnd.lean`, and the topology of the gluing (the former P3′) is proved in
   `Center/Native/ClosedCenterGluing.lean` from P2′;
 * the `π₁` and homology conclusions of the paper's §4 for the closed family (P5–P8);
-* the `ℓ`-family of lower pages with the paper's Corollary 4.10 (P9, P10).
+* the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for every `ℓ` (P9: the
+  page itself is the literal page two of `Center/Native/LerayPage.lean`) with the paper's
+  Corollary 4.10 on it (P10).
 
 `nativeCarrier` turns a `Placeholders` into a `Center.FamilyCarrier`, so that the generic circuit
 of `W4W1/CarrierCircuit.lean` (world 2 read on the page of `X_ℓ`) applies to the native center.
@@ -47,10 +50,12 @@ structure Placeholders where
   receipts : (cusp.toCuspCapData.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     smooth).Receipts
-  /-- The lower page of `X_ℓ` for every `ℓ` (P9: the Leray page of `f : X_ℓ → S²`). -/
-  page : ℤ → ThreeColumnPage.Data ℤ
+  /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for every
+  `ℓ` (P9: rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
+  packaging : ∀ ℓ, cusp.toCuspCapData.Packaging ℓ
   /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
-  lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
+  lowerTransfer_iff : ∀ ℓ,
+    ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (packaging ℓ).page ↔ ℓ = 0
 
 namespace Placeholders
 
@@ -65,6 +70,13 @@ def closed (P : Placeholders) : ClosedCenter :=
 
 @[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) :
     P.closed.Space ℓ = P.cusp.toCuspCapData.Glued ℓ := rfl
+
+/-- The projection `X_ℓ → ℍ/Γ ∪ {cusp}` of the closed family. -/
+def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBase :=
+  P.cusp.toCuspCapData.projection ℓ
+
+/-- The lower page of `X_ℓ`: the literal Leray page of `projection ℓ` with its packaging. -/
+def page (P : Placeholders) (ℓ : ℤ) : ThreeColumnPage.Data ℤ := (P.packaging ℓ).page
 
 end Placeholders
 
