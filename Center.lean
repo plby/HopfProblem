@@ -24,6 +24,7 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
+import Center.Native.CuspEndProper
 import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing

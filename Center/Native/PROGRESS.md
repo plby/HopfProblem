@@ -74,13 +74,17 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   compact inner cap, and the cusp end has a closed inner half (P3a′)
   (`Center/reports/native/ITEM-14.md`).
 
+- Round 5, item 15: `CuspEndProper.lean` — the `Γ`-saturation of the closed horoball `B̄_{2R}` is
+  closed (shell of width `log 2`, isometry of `baseAction`, precise invariance), so the inner half
+  of the cusp end is closed in `X°`: P3a′ discharged from P3a alone (`Center/reports/native/ITEM-15.md`).
+  Register discipline: an inhabitation table for every placeholder structure (`1fa9eb82`).
+
 ## In progress
-- Report to the owner after this batch (items 13, 14).
+- Round 5, item 16: the compactified base `ℍ/Γ ∪ {cusp} ≅ S²`.
 
 ## Next
-- P3a′ from P3a and P2′ (the horoball shell argument with Mathlib's hyperbolic metric); P9 once the
-  compactified base exists; P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c follow
-  from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
+- P9 on the compactified base; P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c
+  follow from it (Shimizu's lemma, the cusp cycle, the truncated fundamental domain).
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
   and `FreeProductTorsion.lean` to `Lib/`.
 

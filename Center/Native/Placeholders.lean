@@ -15,8 +15,8 @@ import Center.Native.BaseFixedPoint
 
 * the base statement about `Δ(3,4,∞)` on `ℍ` (P2′: proper discontinuity), from which the open
   center is a covering quotient with `π₁(X°) = Γ̃` (freeness and faithfulness are proved);
-* the cusp data (P3: a precisely invariant horoball with proper end, the open toric cap with its
-  collar, the compact core) and the smooth structure of the zero member (P4), from which the
+* the cusp data (P3: a precisely invariant horoball, the open toric cap with its collar, the
+  compact core) and the smooth structure of the zero member (P4), from which the
   closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built (`CuspData.toCuspCapData`,
   `CuspCapData.toClosedCenter`); the cusp end `φ₀` is the horoball quotient of
   `Center/Native/CuspEnd.lean`, and the topology of the gluing (the former P3′) is proved in
@@ -38,8 +38,8 @@ structure Placeholders where
   /-- The single base statement: `Γ = Δ(3,4,∞)` acts properly discontinuously on `ℍ` (P2′).
   Freeness of the deck action (the former P1′) and faithfulness follow from it. -/
   baseDiscreteness : BaseDiscreteness
-  /-- The precisely invariant horoball with proper end, the open toric cap with its collar, the
-  compact core (P3). -/
+  /-- The precisely invariant horoball, the open toric cap with its collar, the compact core
+  (P3). -/
   cusp : CuspData
   /-- The smooth six-manifold structure of the zero member (P4). -/
   smooth : cusp.toCuspCapData.SmoothZero

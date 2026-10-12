@@ -29,6 +29,7 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
+import Center.Native.CuspEndProper
 import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
@@ -451,6 +452,17 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.baseAction_a₀_zpow_mem_horoball_iff
 #check @Center.Native.HoroballPreciselyInvariant
 #print axioms Center.Native.HoroballPreciselyInvariant
+
+/-! ## `Center.Native.CuspEndProper` -/
+
+#check @Center.Native.baseAction_dist
+#print axioms Center.Native.baseAction_dist
+#check @Center.Native.log_two_le_dist_of_mem
+#print axioms Center.Native.log_two_le_dist_of_mem
+#check @Center.Native.isClosed_iUnion_preimage_closedHoroball
+#print axioms Center.Native.isClosed_iUnion_preimage_closedHoroball
+#check @Center.Native.isClosed_image_closedHoroball
+#print axioms Center.Native.isClosed_image_closedHoroball
 
 /-! ## `Center.Native.OpenGluing` -/
 

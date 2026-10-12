@@ -5,7 +5,7 @@ Authors: Fabian Franz
 -/
 import Mathlib.Topology.Homeomorph.Lemmas
 import Center.Native.ClosedCenter
-import Center.Native.CuspEnd
+import Center.Native.CuspEndProper
 import Center.Native.OpenGluing
 
 /-!
@@ -22,10 +22,11 @@ its topology:
   second-countable space with an open collar `collar : MT(g₀) × (0,1) → N₀` whose outer half
   `t ≥ 1/2` is closed and whose outer half `t > 1/2` has compact complement (the inner cap).
   It is **built** (`CuspData.toCuspCapData`) from the placeholder `CuspData` (P3): a horoball
-  radius `R` with precise invariance of `B_R` under `⟨a₀⟩ ≤ Γ` (P3a), the closedness of the image
-  of the closed horoball `{im w ≥ 2R}` (P3a′), the cap with its collar (P3b), and the compact
-  core as the complement of the image of `B_{2R}` (P3c) — the cusp end itself is the horoball
-  quotient of `Center/Native/CuspEnd.lean`, whose identification with `MT(g₀) × (0,1)` is proved.
+  radius `R` with precise invariance of `B_R` under `⟨a₀⟩ ≤ Γ` (P3a), the cap with its collar
+  (P3b), and the compact core as the complement of the image of `B_{2R}` (P3c) — the cusp end
+  itself is the horoball quotient of `Center/Native/CuspEnd.lean`, whose identification with
+  `MT(g₀) × (0,1)` is proved, and the closedness of its inner half follows from P3a
+  (`Center/Native/CuspEndProper.lean`).
 * `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ)`: the gluing of `Center/Native/OpenGluing.lean`
   along `cuspEnd q ~ collar (s_ℓ q)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters
   here**, so the family is a genuine function of the framing `ℓ`.
@@ -193,18 +194,16 @@ end CuspCapData
 
 /-- The cusp data of the native center (placeholder P3): a horoball radius `R` such that `B_R`
 is precisely invariant under `⟨a₀⟩` in `Γ` (P3a; the cusp end `MT(g₀) × (0,1) → X°` is then the
-open embedding `cuspEnd R`) and the image of the closed horoball `{im w ≥ 2R}` is closed in `X°`
-(P3a′: the end is proper), the open toric cusp cap `N₀` with its collar, closed outer half and
-compact inner cap (P3b), and the compact core: the complement in `X°` of the image of the deeper
-horoball `B_{2R}` is compact (P3c). -/
+open embedding `cuspEnd R`, and the image of the closed horoball `{im w ≥ 2R}` is closed in `X°`),
+the open toric cusp cap `N₀` with its collar, closed outer half and compact inner cap (P3b), and
+the compact core: the complement in `X°` of the image of the deeper horoball `B_{2R}` is compact
+(P3c). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
   R_pos : 0 < R
   /-- Precise invariance of `B_R` under the cusp stabiliser (P3a). -/
   preciselyInvariant : HoroballPreciselyInvariant R
-  /-- The image of the closed horoball `{im w ≥ 2R}` is closed in `X°` (P3a′). -/
-  isClosed_inner : IsClosed (openCenterMk '' {p : Total 4 | 2 * R ≤ cuspHeight p})
   /-- The compact core (P3c). -/
   isCompact_core : IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ
   /-- The open toric cusp cap `N₀` (P3b). -/
@@ -227,7 +226,8 @@ precise invariance, and its inner halves are the images of the horoballs of radi
 def CuspData.toCuspCapData (C : CuspData) : CuspCapData where
   cuspEnd := cuspEnd C.R C.R_pos
   cuspEnd_isOpenEmbedding := cuspEnd_isOpenEmbedding C.R_pos C.preciselyInvariant
-  isClosed_inner := by rw [cuspEnd_image_inner_le]; exact C.isClosed_inner
+  isClosed_inner := by
+    rw [cuspEnd_image_inner_le]; exact isClosed_image_closedHoroball C.R_pos C.preciselyInvariant
   isCompact_core := by rw [cuspEnd_image_inner]; exact C.isCompact_core
   Cap := C.Cap
   collar := C.collar
