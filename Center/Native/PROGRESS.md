@@ -43,8 +43,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - Round 2, item 7: `OpenCenterFundamentalGroup.lean` — `π₁(X°) ≅ DeckGroupᵐᵒᵖ` under P1′, P2′
   (`Center/reports/native/ITEM-7.md`).
 
+- Round 2, item 8: `ClosedCenterGluing.lean`, `Placeholders.lean` — `X_ℓ = X° ∪_{φ₀∘s_ℓ} N₀` defined
+  from the cusp-cap data, compactness proved, P3 split into P3/P3′ (`Center/reports/native/ITEM-8.md`).
+
 ## In progress
-- Round 2, items 8–9: sharpening the statements of P3, P7, P8, P10 in the register (no proofs expected).
+- Round 2, item 9: final checks and hand-back.
 
 ## Next
 - Plan items 4–9 of `Center/Native/PLAN.md` in order.

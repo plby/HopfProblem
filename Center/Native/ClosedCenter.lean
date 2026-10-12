@@ -5,8 +5,6 @@ Authors: Fabian Franz
 -/
 import Mathlib.Geometry.Manifold.IsManifold.Basic
 import Center.Native.OpenCenter
-import Center.Native.DeckGroupStructure
-import Center.Native.DeckGroupProper
 import Center.Native.CuspShear
 import Center.Native.Carrier
 
@@ -27,10 +25,9 @@ Prop-valued `ClosedCenter.Receipts` records the fundamental-group and homology c
 paper's §4 for that family.  Every field is a hypothesis of the final theorem, listed with its
 estimate in `Center/Native/PLACEHOLDERS.md`.
 
-`Placeholders` bundles these with the open-center hypotheses and the `ℓ`-family of lower pages
-with the paper's Corollary 4.10, and `nativeCarrier` turns a `Placeholders` into a
-`Center.FamilyCarrier`, so that the generic circuit of `W4W1/CarrierCircuit.lean` (world 2 read on
-the page of `X_ℓ`) applies to the native center.
+`Center/Native/ClosedCenterGluing.lean` constructs a `ClosedCenter` from the cusp-cap data (the
+glued family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`), and `Center/Native/Placeholders.lean` bundles all
+hypotheses and builds the native carrier.
 -/
 
 open scoped Manifold ContDiff
@@ -82,51 +79,6 @@ structure ClosedCenter.Receipts (X : ClosedCenter) : Prop where
     ∀ k, 0 < k → k < 6 → Subsingleton (SingularMayerVietoris.SingularHomology (X.Space 0) k)
   /-- `H₆(X_0; ℤ) ≅ ℤ` (orientation). -/
   homologySix : Nonempty (SingularMayerVietoris.SingularHomology (X.Space 0) 6 ≃ₗ[ℤ] ℤ)
-
-/-- All hypotheses under which the native center runs the circuit.  Each field is a registered
-placeholder of `Center/Native/PLACEHOLDERS.md`. -/
-structure Placeholders where
-  /-- The base statement behind freeness: a nontrivial element of `Γ` with a fixed point in `ℍ`
-  is conjugate to a power of `a₁` or `a₂` (P1′). -/
-  baseFixedPointConjugate : BaseFixedPointConjugate
-  /-- The base statement behind proper discontinuity: `Γ` acts properly discontinuously and
-  faithfully on `ℍ` (P2′). -/
-  baseDiscreteness : BaseDiscreteness
-  /-- The closed family (cusp cap and gluing). -/
-  closed : ClosedCenter
-  /-- The `π₁` and homology conclusions for the closed family. -/
-  receipts : closed.Receipts
-  /-- The lower page of `X_ℓ` for every `ℓ` (P9: the Leray page of `f : X_ℓ → S²`). -/
-  page : ℤ → ThreeColumnPage.Data ℤ
-  /-- Corollary 4.10 on those pages (P10: `d₂ = ×p`, bijective iff `p` is a unit iff `ℓ = 0`). -/
-  lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
-
-/-- The open-center hypotheses (freeness and proper discontinuity) follow from the placeholders. -/
-theorem Placeholders.openCenter (P : Placeholders) : OpenCenterHypotheses :=
-  LatticeData.OpenCenterHypotheses.ofBaseStatements paperData P.baseFixedPointConjugate
-    P.baseDiscreteness
-
-/-- The native center as carrier data, given the placeholders. -/
-def nativeCarrierData (P : Placeholders) : Center.CarrierData where
-  Space := P.closed.Space
-  Model := P.closed.Model
-  finrank_model := P.closed.finrank_model
-  simplyConnected_zero := P.receipts.simplyConnected_zero
-  ell_eq_zero_of_simplyConnected := P.receipts.ell_eq_zero_of_simplyConnected
-  homology_subsingleton := P.receipts.homology_subsingleton
-  homologySixEquiv := Classical.choice P.receipts.homologySix
-
-/-- The native center as a carrier with its `ℓ`-family of pages, given the placeholders. -/
-def nativeCarrier (P : Placeholders) : Center.FamilyCarrier where
-  toCarrierData := nativeCarrierData P
-  page := P.page
-  lowerTransfer_iff := P.lowerTransfer_iff
-
-@[simp] theorem nativeCarrier_Space (P : Placeholders) (ℓ : ℤ) :
-    (nativeCarrier P).Space ℓ = P.closed.Space ℓ := rfl
-
-@[simp] theorem nativeCarrier_page (P : Placeholders) (ℓ : ℤ) :
-    (nativeCarrier P).page ℓ = P.page ℓ := rfl
 
 /-- The analytic realization of the paper's Interface 2.3, for the native zero member: a
 complex atlas with `C¹` transitions modelled on `ℂ³`.  This is the hypothesis of the paper's

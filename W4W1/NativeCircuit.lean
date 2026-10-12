@@ -5,7 +5,7 @@ Authors: Fabian Franz
 -/
 
 import W4W1.CarrierCircuit
-import Center.Native.ClosedCenter
+import Center.Native.Placeholders
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 
 /-!

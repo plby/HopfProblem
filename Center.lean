@@ -19,6 +19,8 @@ import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
 import Center.Native.DeckGroupProper
 import Center.Native.OpenCenterFundamentalGroup
+import Center.Native.ClosedCenterGluing
+import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher

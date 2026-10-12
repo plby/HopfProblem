@@ -24,6 +24,8 @@ import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
 import Center.Native.DeckGroupProper
 import Center.Native.OpenCenterFundamentalGroup
+import Center.Native.ClosedCenterGluing
+import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
@@ -357,3 +359,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.LatticeData.fundamentalGroupEquiv
 #check @Center.Native.openCenter_fundamentalGroupEquiv
 #print axioms Center.Native.openCenter_fundamentalGroupEquiv
+
+/-! ## `Center.Native.ClosedCenterGluing`, `Center.Native.Placeholders` -/
+
+#check @Center.Native.CuspCapData
+#print axioms Center.Native.CuspCapData
+#check @Center.Native.CuspCapData.Glued
+#print axioms Center.Native.CuspCapData.Glued
+#check @Center.Native.CuspCapData.inclusion_cuspEnd
+#print axioms Center.Native.CuspCapData.inclusion_cuspEnd
+#check @Center.Native.CuspCapData.Glued.compactSpace
+#print axioms Center.Native.CuspCapData.Glued.compactSpace
+#check @Center.Native.CuspCapData.toClosedCenter
+#print axioms Center.Native.CuspCapData.toClosedCenter
+#check @Center.Native.Placeholders.closed
+#print axioms Center.Native.Placeholders.closed
