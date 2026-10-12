@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Center.Native.ClosedCenterGluing
 import Center.Native.LerayPage
+import Center.Native.BaseDiscrete
 import Center.Native.DeckGroupProper
 import Center.Native.BaseFixedPoint
 
@@ -14,8 +15,9 @@ import Center.Native.BaseFixedPoint
 `Placeholders` bundles every hypothesis under which the native center runs the world circuit
 (`Center/Native/PLACEHOLDERS.md`):
 
-* the base statement about `Δ(3,4,∞)` on `ℍ` (P2′: proper discontinuity), from which the open
-  center is a covering quotient with `π₁(X°) = Γ̃` (freeness and faithfulness are proved);
+* nothing about the open center: the discreteness of `Δ(3,4,∞)` on `ℍ` (the former P2′) is proved
+  (`Center/Native/BaseDiscrete.lean`), so the open center is a covering quotient with
+  `π₁(X°) = Γ̃` outright (`openCenter`);
 * the cusp data (P3: a precisely invariant horoball, the open toric cap with its collar, the
   compact core) and the smooth structure of the zero member (P4), from which the
   closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built (`CuspData.toCuspCapData`,
@@ -38,9 +40,6 @@ namespace Center.Native
 /-- All hypotheses under which the native center runs the circuit.  Each field is a registered
 placeholder of `Center/Native/PLACEHOLDERS.md`. -/
 structure Placeholders where
-  /-- The single base statement: `Γ = Δ(3,4,∞)` acts properly discontinuously on `ℍ` (P2′).
-  Freeness of the deck action (the former P1′) and faithfulness follow from it. -/
-  baseDiscreteness : BaseDiscreteness
   /-- The precisely invariant horoball, the open toric cap with its collar, the compact core
   (P3). -/
   cusp : CuspData
@@ -59,10 +58,9 @@ structure Placeholders where
 
 namespace Placeholders
 
-/-- The open-center hypotheses (freeness and proper discontinuity) follow from the base
-statement. -/
-theorem openCenter (P : Placeholders) : OpenCenterHypotheses :=
-  LatticeData.openCenterHypotheses_of_baseDiscreteness paperData P.baseDiscreteness
+/-- The open-center hypotheses (freeness and proper discontinuity), proved. -/
+theorem openCenter (_P : Placeholders) : OpenCenterHypotheses :=
+  LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness
 
 /-- The closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` built from the cusp data. -/
 def closed (P : Placeholders) : ClosedCenter :=

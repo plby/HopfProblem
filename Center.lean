@@ -25,6 +25,7 @@ import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
 import Center.Native.CuspEndProper
+import Center.Native.BaseDiscrete
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
 import Center.Native.OpenGluing

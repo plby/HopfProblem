@@ -232,8 +232,8 @@ theorem normSq_sub_one_pos (z : ℍ) : 0 < normSq ((z : ℂ) - 1) :=
 theorem normSq_add_one_pos (z : ℍ) : 0 < normSq ((z : ℂ) + 1) :=
   normSq_pos.mpr (coe_add_one_ne z)
 
-theorem ell₂_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ • z ∈ pingX₂ := by
-  obtain ⟨h1, h2⟩ := small_of_large hz
+/-- Strictly outside the small circle at `1`, `ell₂ z` is inside the small circle at `-1`. -/
+theorem ell₂_smul_mem_of_lt (z : ℍ) (h1 : 2 < normSq ((z : ℂ) - 1)) : ell₂ • z ∈ pingX₂ := by
   refine Or.inr ?_
   rw [ell₂_smul_coe]
   have hd := one_sub_coe_ne z
@@ -245,8 +245,9 @@ theorem ell₂_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ • z ∈ pingX
   norm_num
   linarith
 
-theorem ell₂_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 2 • z ∈ pingX₂ := by
-  obtain ⟨h1, h2⟩ := small_of_large hz
+/-- Strictly outside both small circles, `ell₂² z = -1/z` is inside the small circle at `1`. -/
+theorem ell₂_sq_smul_mem_of_lt (z : ℍ) (h1 : 2 < normSq ((z : ℂ) - 1))
+    (h2 : 2 < normSq ((z : ℂ) + 1)) : ell₂ ^ 2 • z ∈ pingX₂ := by
   refine Or.inl ?_
   rw [ell₂_sq_smul_coe]
   have hz0 := UpperHalfPlane.ne_zero z
@@ -258,8 +259,9 @@ theorem ell₂_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 2 • z �
     Complex.one_re, Complex.one_im, sub_zero, add_zero] at h1 h2 ⊢
   nlinarith
 
-theorem ell₂_cube_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 3 • z ∈ pingX₂ := by
-  obtain ⟨h1, h2⟩ := small_of_large hz
+/-- Strictly outside the small circle at `-1`, `ell₂³ z` is inside the small circle at `1`. -/
+theorem ell₂_cube_smul_mem_of_lt (z : ℍ) (h2 : 2 < normSq ((z : ℂ) + 1)) :
+    ell₂ ^ 3 • z ∈ pingX₂ := by
   refine Or.inl ?_
   rw [ell₂_cube_smul_coe]
   have hd := coe_add_one_ne z
@@ -271,8 +273,9 @@ theorem ell₂_cube_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 3 • z 
 theorem sqrt3_facts : √3 * √3 = (3 : ℝ) ∧ (0 : ℝ) < √3 :=
   ⟨Real.mul_self_sqrt (by norm_num), Real.sqrt_pos.mpr (by norm_num)⟩
 
-theorem ell₁_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ • z ∈ pingX₁ := by
-  obtain ⟨h1, _⟩ := large_of_small hz
+/-- Strictly inside the large circle at `c₁`, `ell₁ z` is outside the large circle at `-c₁`. -/
+theorem ell₁_smul_mem_of_lt (z : ℍ) (h1 : normSq ((z : ℂ) - c₁) < r₁ ^ 2) :
+    ell₁ • z ∈ pingX₁ := by
   refine Or.inr ?_
   rw [ell₁_smul_coe]
   obtain ⟨h3, h3pos⟩ := sqrt3_facts
@@ -307,8 +310,9 @@ theorem ell₁_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ • z ∈ pingX
   rw [hr, div_pow, show (√3 : ℝ) ^ 2 = 3 by nlinarith [h3]] at h1
   nlinarith [mul_pos ht1 ht1, h1]
 
-theorem ell₁_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ ^ 2 • z ∈ pingX₁ := by
-  obtain ⟨_, h2⟩ := large_of_small hz
+/-- Strictly inside the large circle at `-c₁`, `ell₁² z` is outside the large circle at `c₁`. -/
+theorem ell₁_sq_smul_mem_of_lt (z : ℍ) (h2 : normSq ((z : ℂ) + c₁) < r₁ ^ 2) :
+    ell₁ ^ 2 • z ∈ pingX₁ := by
   refine Or.inl ?_
   rw [ell₁_sq_smul_coe]
   obtain ⟨h3, h3pos⟩ := sqrt3_facts
@@ -337,6 +341,21 @@ theorem ell₁_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ ^ 2 • z �
   rw [div_pow, show (√3 : ℝ) ^ 2 = 3 by nlinarith [h3]]
   rw [hr, div_pow, show (√3 : ℝ) ^ 2 = 3 by nlinarith [h3]] at h2
   nlinarith [mul_pos ht1 ht1, h2]
+
+theorem ell₂_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ • z ∈ pingX₂ :=
+  ell₂_smul_mem_of_lt z (small_of_large hz).1
+
+theorem ell₂_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 2 • z ∈ pingX₂ :=
+  ell₂_sq_smul_mem_of_lt z (small_of_large hz).1 (small_of_large hz).2
+
+theorem ell₂_cube_smul_mem (z : ℍ) (hz : z ∈ pingX₁) : ell₂ ^ 3 • z ∈ pingX₂ :=
+  ell₂_cube_smul_mem_of_lt z (small_of_large hz).2
+
+theorem ell₁_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ • z ∈ pingX₁ :=
+  ell₁_smul_mem_of_lt z (large_of_small hz).1
+
+theorem ell₁_sq_smul_mem (z : ℍ) (hz : z ∈ pingX₂) : ell₁ ^ 2 • z ∈ pingX₁ :=
+  ell₁_sq_smul_mem_of_lt z (large_of_small hz).2
 
 /-! ## The ping-pong lemma -/
 

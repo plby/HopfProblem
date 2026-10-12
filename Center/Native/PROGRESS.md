@@ -86,13 +86,18 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `LerayPage.lean`: the literal Leray spectral sequence of that projection with its page two;
   P9 is now its packaging (`Center/reports/native/ITEM-16.md`).
 
+- Round 6, item 17: `BaseDiscrete.lean` — **P2′ proved**: the ping-pong has a free open region
+  (`pingRegion ∋ 2i`), every nontrivial `g ∈ Γ` moves it into `pingX₁ ∪ pingX₂`, and a group of
+  isometries of a proper metric space with such a region acts properly discontinuously; the open
+  center is unconditional (`Center/reports/native/ITEM-17.md`).
+
 ## In progress
-- Report to the owner after this batch (items 15, 16).
+- Round 6: the fundamental-domain cluster continues — Shimizu's lemma and `Stab(c₁) = ⟨a₀⟩` (P3a),
+  the compact core (P3c), `ℍ/Γ ≃ ℝ²`; then P9's packaging at `ℓ = 0`; then P3b.
 
 ## Next
-- P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (bottom-edge `d₂`,
-  `R⁰`, `R²` of the projection, the sphere's cohomological dimension — needs `OnePoint (ℍ/Γ) ≃ S²`);
-  P2′ (discreteness) is the Poincaré polygon theorem, and P3a, P3c and `ℍ/Γ ≃ ℝ²` follow from it.
+- P9's packaging at `ℓ = 0` along the lines of `W4W1/CenterLowerPage.lean` (needs
+  `OnePoint (ℍ/Γ) ≃ S²`); P3b (the open toric cap).
 - Owner: whether to promote the generic Morse-cancellation theory from `Shared/Proof/` to `Lib/`,
   and `FreeProductTorsion.lean` to `Lib/`.
 
