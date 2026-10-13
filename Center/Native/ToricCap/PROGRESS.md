@@ -1,7 +1,9 @@
 # Center/Native/ToricCap — progress (seat Claude Fable 5.1, branch `center/cap`, worktree `/home/goblin/hopf-cap`)
 
-Base: `center/native@ceab7edb`.  Goal: the toric cusp cap `N₀` and `toricCuspData : CuspData R`
-(placeholder P3b of `Center/Native/PLACEHOLDERS.md`; analysis in `Center/reports/native/ITEM-22.md`).
+Base: `center/native@ceab7edb`, merged `center/native@8fd49882` (the Lemma 2.6 fields).  Goal: the
+toric cusp cap `N₀` and `toricCuspData : CuspData R` (placeholder P3b of
+`Center/Native/PLACEHOLDERS.md`; analysis in `Center/reports/native/ITEM-22.md`).  Receipt:
+`Center/reports/native/CAP-1.md`.
 
 ## Design (fixed in this seat)
 - `Y` is built from its affine charts: `Y = (Tri × ℂ³)/~`, `Tri = ℤ × ℤ × Bool` the triangles
@@ -15,33 +17,33 @@ Base: `center/native@ceab7edb`.  Goal: the toric cusp cap `N₀` and `toricCuspD
   the collar coordinate is `r = |t|`, the circle coordinate `s = arg t / 2π`.
 - The collar `MT(g₀) × (0,1) → N₀` is the log-polar parametrisation of the torus part composed with
   the affine isotopy `MT(g₀) ≅ MT(M₀)`, `(x, s) ↦ (x + f(s), s)`,
-  `f(s) = -s c₀ - (s(s-1)/2)(M₀ - I)c₀` (the pattern of the paper's framing shear).
+  `f(s) = -s c₀ - (s(s-1)/2)(M₀ - I)c₀` (the pattern of the paper's framing shear); the exchange
+  `-B₀` is used so that one turn of `t` is `M₀` in the convention `(x, s) ∼ (M₀ x, s + 1)`.
+- `π₁(Y_{<1}) = 0` by `Lib`'s open-cover criterion (star-shaped charts, common torus base point,
+  path-connected overlaps); `π₁(N₀) ≅ Λ̄ᵐᵒᵖ` by the quotient covering; the collar on `π₁` is the
+  exchange of the bar character by covering naturality.
 
-## Done
-- `Fan.lean` (the fan: rays, dual bases, unimodularity, the translation action of `ℤ²`, the
-  separation lemma), `Charts.lean` (chart invariants, transition maps, the transition lemma,
-  continuity on the domain), `Threefold.lean` (`Y`, open quotient map, charts are open embeddings,
-  `T2Space`, `LocallyCompactSpace`, `SecondCountableTopology`, the height map, the dense torus).
-
-- `Action.lean` (the `Λ̄`-action on `Y` by chart translation, its twist on the torus, the tube
-  `Y_{<1}`, proper discontinuity by the tropical estimate `deck_bound`, `N₀ = Y_{<1}/Λ̄` Hausdorff
-  and second countable, the height `capHeight`).
-
-- `CollarParam.lean` (the log-polar parametrisation `param = exp ∘ logParam` of the torus part,
-  monodromy `M₀` after one turn, integer translations act by `Λ̄`, the affine isotopy
-  `MT(g₀) ≅ MT(M₀)`, the explicit inverse `logInv` so that `param` is open and onto the torus
-  part, the injectivity lemma), `Collar.lean` (`collar : MT(g₀) × (0,1) → N₀`, an open embedding
-  with image `{t ≠ 0}`, `|t ∘ collar| = r`, closed outer half `{|t| ≥ 1/2}`, complement of the
-  open outer half `= {|t| ≤ 1/2}`), `InnerCap.lean` (`{|t| ≤ 1/2}/Λ̄` is compact: the two
-  polydiscs of the base charts cover it, by the tropical covering of torus points and density).
+## Done (all proved; sub-register empty)
+- `Fan.lean`, `Charts.lean`, `Threefold.lean` (`78fa8023`): the fan, the charts, `Y` Hausdorff,
+  locally compact, second countable, the height, the dense torus.
+- `Action.lean` (`ea18607d`): the `Λ̄`-action, the tube, proper discontinuity, `N₀` Hausdorff and
+  second countable.
+- `CollarParam.lean`, `Collar.lean`, `InnerCap.lean` (`0301497e`): the collar is an open embedding
+  with image `{t ≠ 0}`, closed outer half, compact inner cap.
+- Merge of `center/native@8fd49882` (`1fa88f13`).
+- `Projection.lean`, `Freeness.lean`, `SimplyConnected.lean`, `FundamentalGroup.lean`,
+  `CuspData.lean` (this commit): the projection to `ℍ/Γ ∪ {cusp}`, freeness and the quotient
+  covering, `π₁(Y_{<1}) = 0`, Lemma 2.6 (`collar_surjective`, `collar_ker`), and
+  **`toricCuspData R hR : CuspData`** for every `R ≥ 1/2`.
 
 ## In progress
-- Merge of `center/native@8fd49882` (three new `CuspData` fields stating Lemma 2.6:
-  `pathConnectedSpace`, `collar_surjective`, `collar_ker`).
+- nothing.
 
-## Next
-- `Projection.lean` (`N₀ → ℍ/Γ ∪ {cusp}`), `CuspData.lean` (`toricCuspData`), the Lemma 2.6
-  fields, receipts `Center/reports/native/CAP-1.md`.
+## Next (owner's choice)
+- The smooth structure of `N₀` (towards P4): charts `ℂ³` with monomial transitions, quotient by the
+  free properly discontinuous `Λ̄` (`Lib`'s `CoveringQuotient.chartedSpace`).
+- The central fibre (the degree-six toric surface with opposite boundary curves identified) and
+  the cusp specialisation `H^b(W) ≅ (∧^b V)^{T₀}` of ITEM-23, if P9 needs it.
 
 ## Blocked
 - nothing.

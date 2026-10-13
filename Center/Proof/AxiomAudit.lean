@@ -63,6 +63,11 @@ import Center.Native.ToricCap.Action
 import Center.Native.ToricCap.CollarParam
 import Center.Native.ToricCap.Collar
 import Center.Native.ToricCap.InnerCap
+import Center.Native.ToricCap.Projection
+import Center.Native.ToricCap.Freeness
+import Center.Native.ToricCap.SimplyConnected
+import Center.Native.ToricCap.FundamentalGroup
+import Center.Native.ToricCap.CuspData
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -831,3 +836,35 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.isCompact_innerCap
 #check @Center.Native.ToricCap.isCompact_compl_collar_outer
 #print axioms Center.Native.ToricCap.isCompact_compl_collar_outer
+#check @Center.Native.ToricCap.exists_depth_of_isCompact
+#print axioms Center.Native.ToricCap.exists_depth_of_isCompact
+#check @Center.Native.ToricCap.continuous_capProjection
+#print axioms Center.Native.ToricCap.continuous_capProjection
+#check @Center.Native.ToricCap.capProjection_collar
+#print axioms Center.Native.ToricCap.capProjection_collar
+#check @Center.Native.ToricCap.deckAct_eq_self_imp
+#print axioms Center.Native.ToricCap.deckAct_eq_self_imp
+#check @Center.Native.ToricCap.isQuotientCoveringMap_capMk
+#print axioms Center.Native.ToricCap.isQuotientCoveringMap_capMk
+#check @Center.Native.ToricCap.isPathConnected_domBall
+#print axioms Center.Native.ToricCap.isPathConnected_domBall
+#check @Center.Native.ToricCap.instSimplyConnectedSpaceTube
+#print axioms Center.Native.ToricCap.instSimplyConnectedSpaceTube
+#check @Center.Native.ToricCap.instPathConnectedSpaceCap
+#print axioms Center.Native.ToricCap.instPathConnectedSpaceCap
+#check @Center.Native.ToricCap.collarLiftHoro_smul
+#print axioms Center.Native.ToricCap.collarLiftHoro_smul
+#check @Center.Native.ToricCap.capEquiv_map_collar
+#print axioms Center.Native.ToricCap.capEquiv_map_collar
+#check @Center.Native.ToricCap.collar_surjective
+#print axioms Center.Native.ToricCap.collar_surjective
+#check @Center.Native.ToricCap.collar_ker
+#print axioms Center.Native.ToricCap.collar_ker
+#check @Center.Native.ToricCap.ker_collarChar
+#print axioms Center.Native.ToricCap.ker_collarChar
+#check @Center.Native.ToricCap.toricCuspData
+#print axioms Center.Native.ToricCap.toricCuspData
+#check @Center.Native.ToricCap.toricCuspDataHalf
+#print axioms Center.Native.ToricCap.toricCuspDataHalf
+#check @Center.Native.ToricCap.toricCapFundamentalGroupEquiv
+#print axioms Center.Native.ToricCap.toricCapFundamentalGroupEquiv

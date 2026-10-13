@@ -58,6 +58,11 @@ import Center.Native.ToricCap.Action
 import Center.Native.ToricCap.CollarParam
 import Center.Native.ToricCap.Collar
 import Center.Native.ToricCap.InnerCap
+import Center.Native.ToricCap.Projection
+import Center.Native.ToricCap.Freeness
+import Center.Native.ToricCap.SimplyConnected
+import Center.Native.ToricCap.FundamentalGroup
+import Center.Native.ToricCap.CuspData
 
 /-!
 # `Center`: material specific to the center construction
