@@ -63,6 +63,13 @@ import Center.Native.ToricCap.Freeness
 import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
+import Center.Native.Smooth.QuotientManifold
+import Center.Native.Smooth.Gluing
+import Center.Native.Smooth.OpenCenter
+import Center.Native.Smooth.ToricCap
+import Center.Native.Smooth.Overlap
+import Center.Native.Smooth.OverlapInverse
+import Center.Native.Smooth.ClosedCenter
 
 /-!
 # `Center`: material specific to the center construction

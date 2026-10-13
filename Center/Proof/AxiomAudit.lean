@@ -68,6 +68,13 @@ import Center.Native.ToricCap.Freeness
 import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
+import Center.Native.Smooth.QuotientManifold
+import Center.Native.Smooth.Gluing
+import Center.Native.Smooth.OpenCenter
+import Center.Native.Smooth.ToricCap
+import Center.Native.Smooth.Overlap
+import Center.Native.Smooth.OverlapInverse
+import Center.Native.Smooth.ClosedCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -885,3 +892,42 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.toric_simplyConnectedSpace_zero
 #check @Center.Native.toric_ell_eq_zero_of_simplyConnected
 #print axioms Center.Native.toric_ell_eq_zero_of_simplyConnected
+
+/-! ## `Center.Native.Smooth`: the smooth structure of `X_0` (round 10, P4 discharged) -/
+
+#check @Center.Native.QuotientManifold.isManifold
+#print axioms Center.Native.QuotientManifold.isManifold
+#check @Center.Native.QuotientManifold.contMDiffOn_of_comp_of_image
+#print axioms Center.Native.QuotientManifold.contMDiffOn_of_comp_of_image
+#check @Center.Native.Glue.chartedSpace
+#print axioms Center.Native.Glue.chartedSpace
+#check @Center.Native.Glue.isManifold
+#print axioms Center.Native.Glue.isManifold
+#check @Center.Native.instIsManifoldTotal
+#print axioms Center.Native.instIsManifoldTotal
+#check @Center.Native.contMDiff_deck_smul
+#print axioms Center.Native.contMDiff_deck_smul
+#check @Center.Native.instIsManifoldOpenCenter
+#print axioms Center.Native.instIsManifoldOpenCenter
+#check @Center.Native.ToricCap.Threefold.instIsManifold
+#print axioms Center.Native.ToricCap.Threefold.instIsManifold
+#check @Center.Native.ToricCap.contMDiff_deckAct
+#print axioms Center.Native.ToricCap.contMDiff_deckAct
+#check @Center.Native.ToricCap.Cap.instIsManifold
+#print axioms Center.Native.ToricCap.Cap.instIsManifold
+#check @Center.Native.ToricCap.contMDiff_overlapLift
+#print axioms Center.Native.ToricCap.contMDiff_overlapLift
+#check @Center.Native.ToricCap.contMDiffOn_transitionLR
+#print axioms Center.Native.ToricCap.contMDiffOn_transitionLR
+#check @Center.Native.ToricCap.affineParam_localParam
+#print axioms Center.Native.ToricCap.affineParam_localParam
+#check @Center.Native.ToricCap.transitionRL_capMk
+#print axioms Center.Native.ToricCap.transitionRL_capMk
+#check @Center.Native.ToricCap.contMDiffOn_transitionRL
+#print axioms Center.Native.ToricCap.contMDiffOn_transitionRL
+#check @Center.Native.ToricCap.gluedIsManifold
+#print axioms Center.Native.ToricCap.gluedIsManifold
+#check @Center.Native.ToricCap.toricSmoothZero
+#print axioms Center.Native.ToricCap.toricSmoothZero
+#check @Center.Native.toricSmoothZero
+#print axioms Center.Native.toricSmoothZero

@@ -12,6 +12,7 @@ import Center.Native.BaseDiscrete
 import Center.Native.DeckGroupProper
 import Center.Native.BaseFixedPoint
 import Center.Native.ToricCap.CuspData
+import Center.Native.Smooth.ClosedCenter
 
 /-!
 # The placeholders of the native center and the native carrier
@@ -27,8 +28,9 @@ import Center.Native.ToricCap.CuspData
   (`Center/Native/ToricCap/`, `ToricCap.toricCuspDataHalf : CuspData`, the horoball radius
   `R = 1/2`); the closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built from it (`toricCusp`,
   `CuspData.toCuspCapData`, `CuspCapData.toClosedCenter`) with the smooth structure of the zero
-  member (P4); the cusp end `φ₀` is the horoball quotient of `Center/Native/CuspEnd.lean`, and
-  the topology of the gluing (the former P3′) is proved in `Center/Native/ClosedCenterGluing.lean`;
+  member (the former P4, **proved**: `Center/Native/Smooth/`, `toricSmoothZero`); the cusp end
+  `φ₀` is the horoball quotient of `Center/Native/CuspEnd.lean`, and the topology of the gluing
+  (the former P3′) is proved in `Center/Native/ClosedCenterGluing.lean`;
 * the `π₁` conclusions of the paper's Proposition 4.2 (the former P5, P6) are **derived** by van
   Kampen from the cap's Lemma 2.6 (`Center/Native/ClosedCenterFundamentalGroup.lean`); the
   homology conclusions for the zero member (P7, P8) remain placeholders (`homology`);
@@ -36,7 +38,7 @@ import Center.Native.ToricCap.CuspData
   the literal page two of `Center/Native/LerayPage.lean`) with the paper's Corollary 4.10 on it
   (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the three
   left-edge coordinates `sections` (rank-one coordinates on `H⁰(B, Rᵇ f_* ℤ)`, `b = 1, 2, 3`), the
-  vanishing of `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` (from the receipts P5, P7 and the manifold P4,
+  vanishing of `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` (from the receipts P5, P7 and the manifold structure,
   `Center/Native/ZeroCohomology.lean`) and the two-sphere; for `ℓ ≠ 0` the packaging and the
   failure of the transfer are the placeholders `packagingNonzero`, `notTransfer`.
 
@@ -91,12 +93,10 @@ theorem toric_ell_eq_zero_of_simplyConnected (ℓ : ℤ) (h : SimplyConnectedSpa
 placeholder of `Center/Native/PLACEHOLDERS.md`; the family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` itself,
 with the toric cap `N₀`, is built (`toricCuspCap`). -/
 structure Placeholders where
-  /-- The smooth six-manifold structure of the zero member (P4). -/
-  smooth : toricCuspCap.SmoothZero
   /-- The homology conclusions for the zero member (P7, P8). -/
   homology : (toricCuspCap.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
-    smooth).HomologyReceipts
+    toricSmoothZero).HomologyReceipts
   /-- The left-edge coordinates of the lower page of `X_0` (P9 at `ℓ = 0`): rank-one coordinates
   on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`. -/
   sections : ∀ i : Fin 3, toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ
@@ -114,9 +114,10 @@ namespace Placeholders
 theorem openCenter (_P : Placeholders) : OpenCenterHypotheses :=
   LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness
 
-/-- The closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` built from the toric cusp data. -/
+/-- The closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` built from the toric cusp data, with the
+smooth structure of the zero member. -/
 def closed (P : Placeholders) : ClosedCenter :=
-  toricCuspCap.toClosedCenter P.openCenter P.smooth
+  toricCuspCap.toClosedCenter P.openCenter toricSmoothZero
 
 @[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) :
     P.closed.Space ℓ = toricCuspCap.Glued ℓ := rfl
@@ -133,7 +134,8 @@ def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBa
   toricCuspCap.projection ℓ
 
 /-- The inputs of the lower page of `X_0`: the left-edge coordinates, and the vanishing of
-`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` from the receipts (P5, P7) and the manifold structure (P4). -/
+`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` from the receipts (former P5, P7) and the manifold structure
+(former P4). -/
 def zeroInputs (P : Placeholders) : toricCuspCap.PageInputs 0 where
   sections := P.sections
   totalVanishing n h1 h4 := P.receipts.sheafCohomology_subsingleton n h1 (by omega)

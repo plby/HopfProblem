@@ -153,9 +153,18 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `π₁(X_ℓ) = 1 → ℓ = 0` are stated with no hypothesis.  Conventions of CAP-1 and ITEM-23 reconciled
   (one automorphism of `ℤ²` in the identification of `π₁(N₀)`, invisible to every statement).
 
+- Item 25 (`ITEM-25.md`): **P4 discharged** — `Center/Native/Smooth/`: `QuotientManifold.lean`
+  (the quotient manifold of a smooth quotient covering over any field; `Lib` candidate),
+  `Gluing.lean` (`Glue e f` is a manifold when both sides and both transitions are; `Lib`
+  candidate), `OpenCenter.lean` (`ℍ × ℝ⁴ ⊆ ℂ³` by one chart, Möbius maps smooth, the affine deck
+  group smooth, `X°` a manifold), `ToricCap.lean` (`Y` charted by `coordChart σ` with the monomial
+  transitions holomorphic on `Dom`, the tube and `N₀ = Y_{<1}/Λ̄` manifolds), `Overlap.lean` (the
+  lift `torusMk ∘ affineParam ∘ horoParam` of `collar ∘ cuspEnd⁻¹` is smooth; descent),
+  `OverlapInverse.lean` (local sections through a branch of `log` and `logInv`; the inverse
+  transition is smooth), `ClosedCenter.lean` (`toricSmoothZero`).  `Placeholders` loses `smooth`;
+  four fields remain (`homology`, `sections`, `packagingNonzero`, `notTransfer`).
+
 ## Next (owner's choice, `ITEM-22.md`, `ITEM-23.md`)
-- P4 (the smooth structure of `X_0`), now that the cap is built: covering quotients of
-  `ℍ × ℝ⁴` and of `Y_{<1}`, smooth gluing, the overlap lift `torusMk ∘ affineParam ∘ horoCoord`.
 - The left-edge coordinates `H⁰(S², Rᵇ f_* ℤ) ≅ ℤ` of P9 at `ℓ = 0`, split in `ITEM-23.md` (stalk
   formula over the regular locus; no sections at the three special points, the cusp one a cap field
   `cuspSpecialization`; extension of the generators).
@@ -166,7 +175,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
 ## Check lines (round 10, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9627 jobs)`; 321 probes,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9635 jobs)`; 339 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `107840 constants, 0 from modules with prefix Hopf`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108407 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
