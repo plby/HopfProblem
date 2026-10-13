@@ -868,3 +868,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.toricCuspDataHalf
 #check @Center.Native.ToricCap.toricCapFundamentalGroupEquiv
 #print axioms Center.Native.ToricCap.toricCapFundamentalGroupEquiv
+
+/-! ## `Center.Native.Placeholders`: the toric closed center (round 10, P3 retired) -/
+
+#check @Center.Native.toricCusp
+#print axioms Center.Native.toricCusp
+#check @Center.Native.toricCuspCap
+#print axioms Center.Native.toricCuspCap
+#check @Center.Native.ToricClosed
+#print axioms Center.Native.ToricClosed
+#check @Center.Native.continuous_toricProjection
+#print axioms Center.Native.continuous_toricProjection
+#check @Center.Native.toric_fundamentalGroupCharacter_surjective
+#print axioms Center.Native.toric_fundamentalGroupCharacter_surjective
+#check @Center.Native.toric_simplyConnectedSpace_zero
+#print axioms Center.Native.toric_simplyConnectedSpace_zero
+#check @Center.Native.toric_ell_eq_zero_of_simplyConnected
+#print axioms Center.Native.toric_ell_eq_zero_of_simplyConnected

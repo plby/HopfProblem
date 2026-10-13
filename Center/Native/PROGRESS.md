@@ -144,9 +144,18 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`ITEM-23.md`: (f) needs the Ext half of the universal coefficient theorem; (d) is three large
   pieces, one of them a cap statement).
 
+## Done in round 10
+- The toric cap landed (`c7088098`, `Center/Native/ToricCap/`, `Center/reports/native/CAP-1.md`:
+  `toricCuspData R hR : CuspData` for every `R ≥ 1/2`, fully proved).
+- Item 24 (`ITEM-24.md`): **P3 retired** — `Placeholders` loses the field `cusp`; the cusp data is
+  `toricCusp := ToricCap.toricCuspDataHalf` (`R = 1/2`), `toricCuspCap` its cap data; the toric
+  closed center `ToricClosed ℓ`, its projection, `π₁(X_ℓ) ↠ ℤ/|12ℓ - 1|`, `π₁(X_0) = 1`,
+  `π₁(X_ℓ) = 1 → ℓ = 0` are stated with no hypothesis.  Conventions of CAP-1 and ITEM-23 reconciled
+  (one automorphism of `ℤ²` in the identification of `π₁(N₀)`, invisible to every statement).
+
 ## Next (owner's choice, `ITEM-22.md`, `ITEM-23.md`)
-- The honest cap (route 1 of `ITEM-22.md`, being built by the cap seat on `center/cap`) must now also
-  supply the three Lemma 2.6 fields.
+- P4 (the smooth structure of `X_0`), now that the cap is built: covering quotients of
+  `ℍ × ℝ⁴` and of `Y_{<1}`, smooth gluing, the overlap lift `torusMk ∘ affineParam ∘ horoCoord`.
 - The left-edge coordinates `H⁰(S², Rᵇ f_* ℤ) ≅ ℤ` of P9 at `ℓ = 0`, split in `ITEM-23.md` (stalk
   formula over the regular locus; no sections at the three special points, the cusp one a cap field
   `cuspSpecialization`; extension of the generators).
@@ -154,10 +163,10 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   given P9 for `ℓ ≠ 0` (`ITEM-23.md`).
 
 ## Blocked
-- P3b (the cap) and everything geometric behind it (P4, P7 in degrees `2`–`5`, P8): see `ITEM-22.md`.
+- P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
-## Check lines (round 9, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9615 jobs)`; 268 probes,
+## Check lines (round 10, head of this commit)
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9627 jobs)`; 321 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `107146 constants, 0 from modules with prefix Hopf`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `107840 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
