@@ -46,6 +46,9 @@ import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
 import Center.Native.CyclicCohomology
 import Center.Native.RankOne
+import Center.Native.ToricCap.Fan
+import Center.Native.ToricCap.Charts
+import Center.Native.ToricCap.Threefold
 
 /-!
 # `Center`: material specific to the center construction

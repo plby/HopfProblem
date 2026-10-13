@@ -51,6 +51,9 @@ import Center.Native.ClosedCenter
 import Center.Native.LatticeTableHigher
 import Center.Native.CyclicCohomology
 import Center.Native.RankOne
+import Center.Native.ToricCap.Fan
+import Center.Native.ToricCap.Charts
+import Center.Native.ToricCap.Threefold
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -675,3 +678,34 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.cuspEnd_image_inner_le
 #check @Center.Native.cuspShearHomeo
 #print axioms Center.Native.cuspShearHomeo
+
+/-! ## `Center.Native.ToricCap` (the toric cusp cap, branch `center/cap`) -/
+
+#check @Center.Native.ToricCap.pair_dual_ray
+#print axioms Center.Native.ToricCap.pair_dual_ray
+#check @Center.Native.ToricCap.sum_pair_smul_dual
+#print axioms Center.Native.ToricCap.sum_pair_smul_dual
+#check @Center.Native.ToricCap.exists_separating
+#print axioms Center.Native.ToricCap.exists_separating
+#check @Center.Native.ToricCap.chartInv_eq_iff
+#print axioms Center.Native.ToricCap.chartInv_eq_iff
+#check @Center.Native.ToricCap.continuousOn_transition
+#print axioms Center.Native.ToricCap.continuousOn_transition
+#check @Center.Native.ToricCap.isOpenMap_toric
+#print axioms Center.Native.ToricCap.isOpenMap_toric
+#check @Center.Native.ToricCap.chart_isOpenEmbedding
+#print axioms Center.Native.ToricCap.chart_isOpenEmbedding
+#check @Center.Native.ToricCap.isClosed_relation
+#print axioms Center.Native.ToricCap.isClosed_relation
+#check @Center.Native.ToricCap.instT2SpaceThreefold
+#print axioms Center.Native.ToricCap.instT2SpaceThreefold
+#check @Center.Native.ToricCap.instLocallyCompactSpaceThreefold
+#print axioms Center.Native.ToricCap.instLocallyCompactSpaceThreefold
+#check @Center.Native.ToricCap.instSecondCountableTopologyThreefold
+#print axioms Center.Native.ToricCap.instSecondCountableTopologyThreefold
+#check @Center.Native.ToricCap.continuous_height
+#print axioms Center.Native.ToricCap.continuous_height
+#check @Center.Native.ToricCap.chart_eq_torusMk
+#print axioms Center.Native.ToricCap.chart_eq_torusMk
+#check @Center.Native.ToricCap.exists_torus_mem
+#print axioms Center.Native.ToricCap.exists_torus_mem
