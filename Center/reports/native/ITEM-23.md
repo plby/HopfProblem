@@ -118,6 +118,15 @@ both available in principle but consumed by nothing).
   Each is several seat-days (the old-carrier analogues `W4W1/CenterCusp*`, `CenterFinite*`,
   `CenterHigher*` run to some forty files); none is a few tool calls.  Registered under P9 with this split.
 
+## `Lib` candidates (listed, not moved — owner's decision pending)
+
+* `IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map`, `_mapOfEq` (`CoveringNaturality.lean`);
+* `FundamentalGroup.mulEquivOfHomeomorph`, `mapOfEq_comp`, `mapOfEq_congr`, `mapOfEq_id`,
+  `map_eq_mapOfEq`, `mapOfEq_symm_mapOfEq`, `mapOfEq_mapOfEq_eq`, `mapOfEq_homeomorph_surjective`,
+  `Path.Homotopic.Quotient.map_id'` (`CuspEndFundamentalGroup.lean`, `ClosedCenterFundamentalGroup.lean`);
+* `MonoidHom.ofOp`, `Subgroup.unop_normal` (`ClosedCenterFundamentalGroup.lean`);
+* `SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected` (`ClosedCenter.lean`).
+
 ## Check lines
 
 `lake build Center Center.Proof.AxiomAudit W4W1` (guarded wrapper) → `Build completed successfully (9615 jobs)`;
