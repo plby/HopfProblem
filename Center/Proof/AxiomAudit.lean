@@ -55,6 +55,9 @@ import Center.Native.ToricCap.Fan
 import Center.Native.ToricCap.Charts
 import Center.Native.ToricCap.Threefold
 import Center.Native.ToricCap.Action
+import Center.Native.ToricCap.CollarParam
+import Center.Native.ToricCap.Collar
+import Center.Native.ToricCap.InnerCap
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -722,3 +725,23 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.instSecondCountableTopologyCap
 #check @Center.Native.ToricCap.continuous_capHeight
 #print axioms Center.Native.ToricCap.continuous_capHeight
+#check @Center.Native.ToricCap.param_M₀
+#print axioms Center.Native.ToricCap.param_M₀
+#check @Center.Native.ToricCap.affineParam_glue
+#print axioms Center.Native.ToricCap.affineParam_glue
+#check @Center.Native.ToricCap.isOpen_affineParam_image
+#print axioms Center.Native.ToricCap.isOpen_affineParam_image
+#check @Center.Native.ToricCap.affineParam_twist_eq_same
+#print axioms Center.Native.ToricCap.affineParam_twist_eq_same
+#check @Center.Native.ToricCap.collar
+#print axioms Center.Native.ToricCap.collar
+#check @Center.Native.ToricCap.collar_isOpenEmbedding
+#print axioms Center.Native.ToricCap.collar_isOpenEmbedding
+#check @Center.Native.ToricCap.collar_image_outer
+#print axioms Center.Native.ToricCap.collar_image_outer
+#check @Center.Native.ToricCap.isClosed_collar_outer
+#print axioms Center.Native.ToricCap.isClosed_collar_outer
+#check @Center.Native.ToricCap.isCompact_innerCap
+#print axioms Center.Native.ToricCap.isCompact_innerCap
+#check @Center.Native.ToricCap.isCompact_compl_collar_outer
+#print axioms Center.Native.ToricCap.isCompact_compl_collar_outer

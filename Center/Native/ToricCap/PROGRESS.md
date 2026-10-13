@@ -27,12 +27,21 @@ Base: `center/native@ceab7edb`.  Goal: the toric cusp cap `N₀` and `toricCuspD
   `Y_{<1}`, proper discontinuity by the tropical estimate `deck_bound`, `N₀ = Y_{<1}/Λ̄` Hausdorff
   and second countable, the height `capHeight`).
 
+- `CollarParam.lean` (the log-polar parametrisation `param = exp ∘ logParam` of the torus part,
+  monodromy `M₀` after one turn, integer translations act by `Λ̄`, the affine isotopy
+  `MT(g₀) ≅ MT(M₀)`, the explicit inverse `logInv` so that `param` is open and onto the torus
+  part, the injectivity lemma), `Collar.lean` (`collar : MT(g₀) × (0,1) → N₀`, an open embedding
+  with image `{t ≠ 0}`, `|t ∘ collar| = r`, closed outer half `{|t| ≥ 1/2}`, complement of the
+  open outer half `= {|t| ≤ 1/2}`), `InnerCap.lean` (`{|t| ≤ 1/2}/Λ̄` is compact: the two
+  polydiscs of the base charts cover it, by the tropical covering of torus points and density).
+
 ## In progress
-- `Collar.lean` (the collar open embedding, image = torus part, closed outer half).
+- Merge of `center/native@8fd49882` (three new `CuspData` fields stating Lemma 2.6:
+  `pathConnectedSpace`, `collar_surjective`, `collar_ker`).
 
 ## Next
-- `InnerCap.lean` (compactness of `{|t| ≤ 1/2}/Λ̄`), `Projection.lean` (`N₀ → ℍ/Γ ∪ {cusp}`),
-  `CuspData.lean` (`toricCuspData`), receipts `Center/reports/native/CAP-1.md`.
+- `Projection.lean` (`N₀ → ℍ/Γ ∪ {cusp}`), `CuspData.lean` (`toricCuspData`), the Lemma 2.6
+  fields, receipts `Center/reports/native/CAP-1.md`.
 
 ## Blocked
 - nothing.

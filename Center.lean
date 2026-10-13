@@ -50,6 +50,9 @@ import Center.Native.ToricCap.Fan
 import Center.Native.ToricCap.Charts
 import Center.Native.ToricCap.Threefold
 import Center.Native.ToricCap.Action
+import Center.Native.ToricCap.CollarParam
+import Center.Native.ToricCap.Collar
+import Center.Native.ToricCap.InnerCap
 
 /-!
 # `Center`: material specific to the center construction

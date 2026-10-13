@@ -122,13 +122,7 @@ def tubeSet : Set Threefold := {y | ‖height y‖ < 1}
 theorem isOpen_tubeSet : IsOpen tubeSet := isOpen_lt (continuous_height.norm) continuous_const
 
 /-- The tube `Y_{<1} = {|t| < 1}` on which the action is free and properly discontinuous. -/
-def Tube : Type := tubeSet
-
-instance : TopologicalSpace Tube := inferInstanceAs (TopologicalSpace tubeSet)
-
-instance : T2Space Tube := inferInstanceAs (T2Space tubeSet)
-
-instance : SecondCountableTopology Tube := inferInstanceAs (SecondCountableTopology tubeSet)
+abbrev Tube : Type := tubeSet
 
 instance : LocallyCompactSpace Tube := isOpen_tubeSet.locallyCompactSpace
 
