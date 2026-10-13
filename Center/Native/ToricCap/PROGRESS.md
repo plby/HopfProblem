@@ -23,13 +23,15 @@ Base: `center/native@ceab7edb`.  Goal: the toric cusp cap `N₀` and `toricCuspD
   continuity on the domain), `Threefold.lean` (`Y`, open quotient map, charts are open embeddings,
   `T2Space`, `LocallyCompactSpace`, `SecondCountableTopology`, the height map, the dense torus).
 
+- `Action.lean` (the `Λ̄`-action on `Y` by chart translation, its twist on the torus, the tube
+  `Y_{<1}`, proper discontinuity by the tropical estimate `deck_bound`, `N₀ = Y_{<1}/Λ̄` Hausdorff
+  and second countable, the height `capHeight`).
+
 ## In progress
-- `Action.lean`: the `Λ̄`-action on `Y`, the tube `Y_{<1}`, proper discontinuity, `N₀` Hausdorff
-  and second countable.
+- `Collar.lean` (the collar open embedding, image = torus part, closed outer half).
 
 ## Next
-- `Collar.lean` (the collar open embedding, image = torus part, closed outer half),
-  `InnerCap.lean` (compactness of `{|t| ≤ 1/2}/Λ̄`), `Projection.lean` (`N₀ → ℍ/Γ ∪ {cusp}`),
+- `InnerCap.lean` (compactness of `{|t| ≤ 1/2}/Λ̄`), `Projection.lean` (`N₀ → ℍ/Γ ∪ {cusp}`),
   `CuspData.lean` (`toricCuspData`), receipts `Center/reports/native/CAP-1.md`.
 
 ## Blocked

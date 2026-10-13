@@ -54,6 +54,7 @@ import Center.Native.RankOne
 import Center.Native.ToricCap.Fan
 import Center.Native.ToricCap.Charts
 import Center.Native.ToricCap.Threefold
+import Center.Native.ToricCap.Action
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -709,3 +710,15 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.chart_eq_torusMk
 #check @Center.Native.ToricCap.exists_torus_mem
 #print axioms Center.Native.ToricCap.exists_torus_mem
+#check @Center.Native.ToricCap.deckAct_torusMk
+#print axioms Center.Native.ToricCap.deckAct_torusMk
+#check @Center.Native.ToricCap.deck_bound
+#print axioms Center.Native.ToricCap.deck_bound
+#check @Center.Native.ToricCap.instProperlyDiscontinuousSMulDeckTube
+#print axioms Center.Native.ToricCap.instProperlyDiscontinuousSMulDeckTube
+#check @Center.Native.ToricCap.instT2SpaceCap
+#print axioms Center.Native.ToricCap.instT2SpaceCap
+#check @Center.Native.ToricCap.instSecondCountableTopologyCap
+#print axioms Center.Native.ToricCap.instSecondCountableTopologyCap
+#check @Center.Native.ToricCap.continuous_capHeight
+#print axioms Center.Native.ToricCap.continuous_capHeight

@@ -49,6 +49,7 @@ import Center.Native.RankOne
 import Center.Native.ToricCap.Fan
 import Center.Native.ToricCap.Charts
 import Center.Native.ToricCap.Threefold
+import Center.Native.ToricCap.Action
 
 /-!
 # `Center`: material specific to the center construction
