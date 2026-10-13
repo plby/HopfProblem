@@ -29,6 +29,10 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
+import Center.Native.CoveringNaturality
+import Center.Native.CuspEndFundamentalGroup
+import Center.Native.DeckGroupCharacter
+import Center.Native.ClosedCenterFundamentalGroup
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer
@@ -675,3 +679,71 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.cuspEnd_image_inner_le
 #check @Center.Native.cuspShearHomeo
 #print axioms Center.Native.cuspShearHomeo
+
+/-! ## `Center.Native.CoveringNaturality` -/
+
+#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
+#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
+#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
+#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
+
+/-! ## `Center.Native.CuspEndFundamentalGroup` -/
+
+#check @Center.Native.isQuotientCoveringMap_openCenterMk
+#print axioms Center.Native.isQuotientCoveringMap_openCenterMk
+#check @Center.Native.isQuotientCoveringMap_cuspEndMk
+#print axioms Center.Native.isQuotientCoveringMap_cuspEndMk
+#check @Center.Native.cuspEndFundamentalGroupEquiv
+#print axioms Center.Native.cuspEndFundamentalGroupEquiv
+#check @Center.Native.fundamentalGroupToMulOpposite_cuspEndToOpen
+#print axioms Center.Native.fundamentalGroupToMulOpposite_cuspEndToOpen
+#check @Center.Native.shearLiftHomeo_mul_liftHomeo₀
+#print axioms Center.Native.shearLiftHomeo_mul_liftHomeo₀
+#check @Center.Native.shearConj_liftHomeo₀
+#print axioms Center.Native.shearConj_liftHomeo₀
+#check @Center.Native.fundamentalGroupToMulOpposite_cuspEndShear
+#print axioms Center.Native.fundamentalGroupToMulOpposite_cuspEndShear
+#check @Center.Native.collarGroupEquiv
+#print axioms Center.Native.collarGroupEquiv
+#check @Center.Native.collarGroupEquiv_map_shear
+#print axioms Center.Native.collarGroupEquiv_map_shear
+
+/-! ## `Center.Native.DeckGroupCharacter` -/
+
+#check @Center.Native.deckCharacter
+#print axioms Center.Native.deckCharacter
+#check @Center.Native.deckCharacter_surjective
+#print axioms Center.Native.deckCharacter_surjective
+#check @Center.Native.deckCharacter_meridianRelator
+#print axioms Center.Native.deckCharacter_meridianRelator
+#check @Center.Native.relationSubgroup_le_ker_deckCharacterMod
+#print axioms Center.Native.relationSubgroup_le_ker_deckCharacterMod
+#check @Center.Native.dTrans_mem_of_charge_zero
+#print axioms Center.Native.dTrans_mem_of_charge_zero
+#check @Center.Native.relationSubgroup_zero_eq_top
+#print axioms Center.Native.relationSubgroup_zero_eq_top
+
+/-! ## `Center.Native.ClosedCenterFundamentalGroup` -/
+
+#check @Center.Native.CuspData.cover
+#print axioms Center.Native.CuspData.cover
+#check @Center.Native.CuspData.equivU_overlapHomU
+#print axioms Center.Native.CuspData.equivU_overlapHomU
+#check @Center.Native.CuspData.equivV_overlapHomV
+#print axioms Center.Native.CuspData.equivV_overlapHomV
+#check @Center.Native.CuspData.compatible
+#print axioms Center.Native.CuspData.compatible
+#check @Center.Native.CuspData.fundamentalGroupCharacter_surjective
+#print axioms Center.Native.CuspData.fundamentalGroupCharacter_surjective
+#check @Center.Native.CuspData.ell_eq_zero_of_simplyConnected
+#print axioms Center.Native.CuspData.ell_eq_zero_of_simplyConnected
+#check @Center.Native.CuspData.relationSubgroup_le_inclusionKernel
+#print axioms Center.Native.CuspData.relationSubgroup_le_inclusionKernel
+#check @Center.Native.CuspData.simplyConnectedSpace_zero
+#print axioms Center.Native.CuspData.simplyConnectedSpace_zero
+#check @Center.Native.Placeholders.receipts
+#print axioms Center.Native.Placeholders.receipts
+#check @Center.Native.SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
+#print axioms Center.Native.SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
+#check @Center.Native.ClosedCenter.Receipts.of_homology
+#print axioms Center.Native.ClosedCenter.Receipts.of_homology

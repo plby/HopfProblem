@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib.Geometry.Manifold.IsManifold.Basic
+import Lib.AlgebraicTopology.SingularHomology.FirstHurewicz
+import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity
 import Center.Native.OpenCenter
 import Center.Native.CuspShear
 import Center.Native.Carrier
@@ -79,6 +81,50 @@ structure ClosedCenter.Receipts (X : ClosedCenter) : Prop where
     ∀ k, 0 < k → k < 6 → Subsingleton (SingularMayerVietoris.SingularHomology (X.Space 0) k)
   /-- `H₆(X_0; ℤ) ≅ ℤ` (orientation). -/
   homologySix : Nonempty (SingularMayerVietoris.SingularHomology (X.Space 0) 6 ≃ₗ[ℤ] ℤ)
+
+/-- `H₁(X; ℤ) = 0` for a simply connected space: the first Hurewicz theorem
+(`Lib/AlgebraicTopology/SingularHomology/FirstHurewicz.lean`, `H₁(X) ≅ π₁(X)^{ab}`). -/
+theorem SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
+    (X : Type) [TopologicalSpace X] [SimplyConnectedSpace X] :
+    Subsingleton (SingularMayerVietoris.SingularHomology X 1) := by
+  have hpc : PathConnectedSpace X := inferInstance
+  obtain ⟨b⟩ := hpc.nonempty
+  have h1 : Subsingleton (FundamentalGroup X b) :=
+    ⟨fun a c => ((FundamentalGroup.simplyConnectedSpace_iff_eq_one b).mp ‹_› a).trans
+      (((FundamentalGroup.simplyConnectedSpace_iff_eq_one b).mp ‹_› c).symm)⟩
+  have h2 : Subsingleton (SingularChains.AbelianPi1 X b) := by
+    refine ⟨fun a c => ?_⟩
+    apply Additive.toMul.injective
+    induction (Additive.toMul a) using QuotientGroup.induction_on with
+    | _ a' =>
+    induction (Additive.toMul c) using QuotientGroup.induction_on with
+    | _ c' =>
+    rw [Subsingleton.elim a' c']
+  exact (SingularChains.firstHurewiczEquiv b).toEquiv.subsingleton_congr.mp h2
+
+/-- The homology conclusions of the paper's §4 about the zero member that the circuit consumes,
+after the fundamental-group conclusions have been derived
+(`Center/Native/ClosedCenterFundamentalGroup.lean`): placeholders P7 (in degrees `2` to `5`;
+degree `1` follows from `π₁(X_0) = 1` by Hurewicz) and P8. -/
+structure ClosedCenter.HomologyReceipts (X : ClosedCenter) : Prop where
+  /-- `H_k(X_0; ℤ) = 0` for `2 ≤ k < 6` (Lemma 4.11 forward for `k ≤ 3`, Poincaré duality for
+  `k = 4, 5`). -/
+  homology_subsingleton :
+    ∀ k, 1 < k → k < 6 → Subsingleton (SingularMayerVietoris.SingularHomology (X.Space 0) k)
+  /-- `H₆(X_0; ℤ) ≅ ℤ` (orientation). -/
+  homologySix : Nonempty (SingularMayerVietoris.SingularHomology (X.Space 0) 6 ≃ₗ[ℤ] ℤ)
+
+/-- The full receipts from the fundamental-group conclusions and the homology receipts:
+`H₁(X_0) = 0` is Hurewicz. -/
+theorem ClosedCenter.Receipts.of_homology (X : ClosedCenter)
+    (h₁ : SimplyConnectedSpace (X.Space 0))
+    (h₂ : ∀ ℓ, SimplyConnectedSpace (X.Space ℓ) → ℓ = 0) (H : X.HomologyReceipts) : X.Receipts :=
+  ⟨h₁, h₂, fun k hk0 hk6 => by
+    rcases Nat.lt_or_ge 1 k with hk | hk
+    · exact H.homology_subsingleton k hk hk6
+    · obtain rfl : k = 1 := by omega
+      exact SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected (X.Space 0),
+    H.homologySix⟩
 
 /-- The analytic realization of the paper's Interface 2.3, for the native zero member: a
 complex atlas with `C¹` transitions modelled on `ℂ³`.  This is the hypothesis of the paper's

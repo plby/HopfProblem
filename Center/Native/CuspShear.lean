@@ -206,4 +206,7 @@ def cuspShearHomeo (ℓ : ℤ) : MappingTorus ≃ₜ MappingTorus where
 @[simp] theorem cuspShearHomeo_apply (ℓ : ℤ) (m : MappingTorus) :
     cuspShearHomeo ℓ m = cuspShear ℓ m := rfl
 
+@[simp] theorem cuspShearHomeo_symm_apply (ℓ : ℤ) (m : MappingTorus) :
+    (cuspShearHomeo ℓ).symm m = cuspShear (-ℓ) m := rfl
+
 end Center.Native

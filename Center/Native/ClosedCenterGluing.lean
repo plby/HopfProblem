@@ -11,6 +11,7 @@ import Center.Native.CuspStabilizer
 import Center.Native.CompactCore
 import Center.Native.BaseCuspEnd
 import Center.Native.OpenGluing
+import Center.Native.CuspEndFundamentalGroup
 
 /-!
 # The closed center as a gluing: `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`
@@ -31,9 +32,13 @@ its topology:
   itself is the horoball quotient of `Center/Native/CuspEnd.lean`, whose identification with
   `MT(g₀) × (0,1)` is proved, and the closedness of its inner half follows from P3a
   (`Center/Native/CuspEndProper.lean`).
-* `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ)`: the gluing of `Center/Native/OpenGluing.lean`
-  along `cuspEnd q ~ collar (s_ℓ q)` — **the shear `s_ℓ` of `Center/Native/CuspShear.lean` enters
-  here**, so the family is a genuine function of the framing `ℓ`.
+* `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ⁻¹)`: the gluing of `Center/Native/OpenGluing.lean`
+  along `cuspEnd (s_ℓ q) ~ collar q`, i.e. the transition from the collar of the cap to the open
+  center is the paper's `φ_ℓ = φ₀ ∘ s_ℓ` (eq. (2.16)) with `φ₀ = cuspEnd` — **the shear `s_ℓ` of
+  `Center/Native/CuspShear.lean` enters here**, so the family is a genuine function of the
+  framing `ℓ`.  (Until round 9 the shear stood on the other side, `cuspEnd q ~ collar (s_ℓ q)`,
+  which is the paper's `X_{-ℓ}`; the fundamental-group computation of
+  `Center/Native/ClosedCenterFundamentalGroup.lean`, `π₁(X_ℓ) ↠ ℤ/|12ℓ - 1|`, fixed the side.)
 * The topology of `X_ℓ` is **proved** (the former placeholder P3′): Hausdorff (from the
   Hausdorffness of `X°`, i.e. P2′, and the gluing lemma with the two closed halves), second
   countable, compact, with `X° → X_ℓ` an open embedding whose complement (the inner cap) is
@@ -109,13 +114,14 @@ namespace CuspCapData
 
 variable (D : CuspCapData)
 
-/-- The sheared collar `q ↦ collar (s_ℓ q)`: the framing enters here. -/
+/-- The sheared collar `q ↦ collar (s_ℓ⁻¹ q)`: the framing enters here.  Gluing `cuspEnd q` to
+`collar (s_ℓ⁻¹ q)` identifies `collar q'` with `cuspEnd (s_ℓ q')`, the paper's `φ₀ ∘ s_ℓ`. -/
 def shearedCollar (ℓ : ℤ) : MappingTorus × Collar → D.Cap :=
-  fun q => D.collar (cuspShearHomeo ℓ q.1, q.2)
+  fun q => D.collar ((cuspShearHomeo ℓ).symm q.1, q.2)
 
 theorem shearedCollar_isOpenEmbedding (ℓ : ℤ) : IsOpenEmbedding (D.shearedCollar ℓ) :=
   D.collar_isOpenEmbedding.comp
-    ((cuspShearHomeo ℓ).prodCongr (Homeomorph.refl Collar)).isOpenEmbedding
+    ((cuspShearHomeo ℓ).symm.prodCongr (Homeomorph.refl Collar)).isOpenEmbedding
 
 /-- The shear does not change the collar coordinate. -/
 theorem shearedCollar_image_setOf (ℓ : ℤ) (P : ℝ → Prop) :
@@ -123,10 +129,10 @@ theorem shearedCollar_image_setOf (ℓ : ℤ) (P : ℝ → Prop) :
   ext y
   constructor
   · rintro ⟨q, hq, rfl⟩
-    exact ⟨(cuspShearHomeo ℓ q.1, q.2), hq, rfl⟩
+    exact ⟨((cuspShearHomeo ℓ).symm q.1, q.2), hq, rfl⟩
   · rintro ⟨q, hq, rfl⟩
-    refine ⟨((cuspShearHomeo ℓ).symm q.1, q.2), hq, ?_⟩
-    simp [shearedCollar]
+    refine ⟨(cuspShearHomeo ℓ q.1, q.2), hq, ?_⟩
+    simp [shearedCollar, cuspShear_neg_cuspShear]
 
 /-- The closed center `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀`. -/
 abbrev Glued (ℓ : ℤ) : Type := Glue D.cuspEnd (D.shearedCollar ℓ)
@@ -145,8 +151,15 @@ theorem continuous_capInclusion (ℓ : ℤ) : Continuous (D.capInclusion ℓ) :=
 /-- The gluing identity: on the cusp end, the inclusion of `X°` agrees with the inclusion of the
 cap through the sheared collar. -/
 theorem inclusion_cuspEnd (ℓ : ℤ) (q : MappingTorus × Collar) :
-    D.inclusion ℓ (D.cuspEnd q) = D.capInclusion ℓ (D.collar (cuspShear ℓ q.1, q.2)) :=
+    D.inclusion ℓ (D.cuspEnd q) = D.capInclusion ℓ (D.collar (cuspShear (-ℓ) q.1, q.2)) :=
   Glue.inl_eq_inr _ _ q
+
+/-- The gluing identity read from the cap: `collar q` is `cuspEnd (s_ℓ q)`, the paper's
+`φ_ℓ = φ₀ ∘ s_ℓ`. -/
+theorem capInclusion_collar (ℓ : ℤ) (q : MappingTorus × Collar) :
+    D.capInclusion ℓ (D.collar q) = D.inclusion ℓ (D.cuspEnd (cuspShear ℓ q.1, q.2)) := by
+  rw [inclusion_cuspEnd]
+  simp only [cuspShear_neg_cuspShear]
 
 /-- `X_ℓ` is compact: the compact core of `X°` and the inner cap cover it. -/
 instance Glued.compactSpace (ℓ : ℤ) : CompactSpace (D.Glued ℓ) :=
@@ -197,7 +210,7 @@ def projection (ℓ : ℤ) : D.Glued ℓ → CompactBase :=
   Quot.lift (Sum.elim (fun x => (baseProjection x : CompactBase)) D.capProjection) (by
     rintro a b ⟨q, rfl, rfl⟩
     simp only [Sum.elim_inl, Sum.elim_inr, shearedCollar, D.capProjection_collar,
-      D.baseProjection_cuspEnd, cuspShearHomeo_apply, D.baseEnd_shear])
+      D.baseProjection_cuspEnd, cuspShearHomeo_symm_apply, D.baseEnd_shear])
 
 theorem projection_inclusion (ℓ : ℤ) (x : OpenCenter) :
     D.projection ℓ (D.inclusion ℓ x) = (baseProjection x : CompactBase) := rfl
@@ -251,7 +264,9 @@ end CuspCapData
 image of `B_{2R}` in `X°` is compact — both proved, `Center/Native/CuspStabilizer.lean` and
 `CompactCore.lean` — and the cusp end `MT(g₀) × (0,1) → X°` is the open embedding `cuspEnd R` with
 closed inner half), and the open toric cusp cap `N₀` with its collar, closed outer half, compact
-inner cap and projection to the compactified base (P3b). -/
+inner cap and projection to the compactified base (P3b), together with the receipt of the paper's
+Lemma 2.6 on its fundamental group (`collar_surjective`, `collar_ker`: the collar generates
+`π₁(N₀)` and dies exactly on the normal closure of `Λ_tor` and the meridian). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
@@ -274,8 +289,22 @@ structure CuspData where
   continuous_capProjection : Continuous capProjection
   capProjection_collar : ∀ q, capProjection (collar q) =
     (baseCuspEnd R (lt_of_lt_of_le one_half_pos half_le_R) (mtProj q.1, q.2) : CompactBase)
+  /-- Lemma 2.6 presupposes it: the cap is path connected. -/
+  [pathConnectedSpace : PathConnectedSpace Cap]
+  /-- **Lemma 2.6, first half** — `π₁(N₀) = Λ̄` is generated by the boundary: the collar inclusion
+  is onto the fundamental group of the cap (at the base point `([0,0], 1/2)` of the collar). -/
+  collar_surjective : Function.Surjective
+    (FundamentalGroup.map ⟨collar, collar_isOpenEmbedding.continuous⟩ cuspBase)
+  /-- **Lemma 2.6, second half** — "the inclusion of the boundary kills precisely the normal
+  closure of `Λ_tor` and of the base meridian": a loop of the collar `MT(g₀) × (0,1)` dies in the
+  cap iff, read in `π₁(MT(g₀) × (0,1)) ≅ ⟨ã₀, Λ⟩` (`collarGroupEquiv`), it lies in the normal
+  closure of `t_{w̃}`, `t_{δ̃}` and `ã₀` (`torusMeridianClosure`). -/
+  collar_ker : ∀ γ : FundamentalGroup (MappingTorus × Collar) cuspBase,
+    FundamentalGroup.map ⟨collar, collar_isOpenEmbedding.continuous⟩ cuspBase γ = 1 ↔
+      (collarGroupEquiv R (lt_of_lt_of_le one_half_pos half_le_R) γ).unop ∈ torusMeridianClosure
 
 attribute [instance] CuspData.topologicalSpace CuspData.t2Space CuspData.secondCountableTopology
+  CuspData.pathConnectedSpace
 
 theorem CuspData.R_pos (C : CuspData) : 0 < C.R := lt_of_lt_of_le one_half_pos C.half_le_R
 

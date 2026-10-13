@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.ClosedCenterGluing
+import Center.Native.ClosedCenterFundamentalGroup
 import Center.Native.LerayPage
 import Center.Native.LowerPage
 import Center.Native.ZeroCohomology
@@ -20,13 +21,15 @@ import Center.Native.BaseFixedPoint
 * nothing about the open center: the discreteness of `Δ(3,4,∞)` on `ℍ` (the former P2′) is proved
   (`Center/Native/BaseDiscrete.lean`), so the open center is a covering quotient with
   `π₁(X°) = Γ̃` outright (`openCenter`);
-* the cusp data (P3: a precisely invariant horoball, the open toric cap with its collar, the
-  compact core) and the smooth structure of the zero member (P4), from which the
+* the cusp data (P3: the open toric cap with its collar, projection and the receipt of Lemma 2.6
+  on its fundamental group), and the smooth structure of the zero member (P4), from which the
   closed family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` is built (`CuspData.toCuspCapData`,
   `CuspCapData.toClosedCenter`); the cusp end `φ₀` is the horoball quotient of
   `Center/Native/CuspEnd.lean`, and the topology of the gluing (the former P3′) is proved in
-  `Center/Native/ClosedCenterGluing.lean` from P2′;
-* the `π₁` and homology conclusions of the paper's §4 for the closed family (P5–P8);
+  `Center/Native/ClosedCenterGluing.lean`;
+* the `π₁` conclusions of the paper's Proposition 4.2 (the former P5, P6) are **derived** by van
+  Kampen from the cap's Lemma 2.6 (`Center/Native/ClosedCenterFundamentalGroup.lean`); the
+  homology conclusions for the zero member (P7, P8) remain placeholders (`homology`);
 * the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` (P9: the page itself is
   the literal page two of `Center/Native/LerayPage.lean`) with the paper's Corollary 4.10 on it
   (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the three
@@ -51,10 +54,10 @@ structure Placeholders where
   cusp : CuspData
   /-- The smooth six-manifold structure of the zero member (P4). -/
   smooth : cusp.toCuspCapData.SmoothZero
-  /-- The `π₁` and homology conclusions for the closed family (P5–P8). -/
-  receipts : (cusp.toCuspCapData.toClosedCenter
+  /-- The homology conclusions for the zero member (P7, P8). -/
+  homology : (cusp.toCuspCapData.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
-    smooth).Receipts
+    smooth).HomologyReceipts
   /-- The left-edge coordinates of the lower page of `X_0` (P9 at `ℓ = 0`): rank-one coordinates
   on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`. -/
   sections : ∀ i : Fin 3, cusp.toCuspCapData.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ
@@ -78,6 +81,13 @@ def closed (P : Placeholders) : ClosedCenter :=
 
 @[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) :
     P.closed.Space ℓ = P.cusp.toCuspCapData.Glued ℓ := rfl
+
+/-- The receipts of the closed family: `π₁(X_0) = 1` and `π₁(X_ℓ) = 1 → ℓ = 0` are **theorems**
+(van Kampen with the cap's Lemma 2.6, `Center/Native/ClosedCenterFundamentalGroup.lean`); the
+homology receipts are the placeholder `homology`. -/
+theorem receipts (P : Placeholders) : P.closed.Receipts :=
+  ClosedCenter.Receipts.of_homology P.closed P.cusp.simplyConnectedSpace_zero
+    P.cusp.ell_eq_zero_of_simplyConnected P.homology
 
 /-- The projection `X_ℓ → ℍ/Γ ∪ {cusp}` of the closed family. -/
 def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBase :=
