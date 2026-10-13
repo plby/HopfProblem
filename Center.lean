@@ -28,6 +28,7 @@ import Center.Native.CoveringNaturality
 import Center.Native.CuspEndFundamentalGroup
 import Center.Native.DeckGroupCharacter
 import Center.Native.ClosedCenterFundamentalGroup
+import Center.Native.CapFundamentalGroup
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer

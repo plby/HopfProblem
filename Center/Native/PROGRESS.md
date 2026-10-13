@@ -137,7 +137,8 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `Γ̃ ↠ ℤ`, `e ↦ 12γ(c(e))`, the cusp relations `⟨⟨t_{w̃}, t_{δ̃}, t_{ℓγ̃} ã₀⟩⟩` with relator charge
   `p = 12ℓ - 1`, and `relationSubgroup 0 = ⊤`), `ClosedCenterFundamentalGroup.lean` (the two-open cover
   `X_ℓ = X° ∪ N₀` with `Lib`'s van Kampen: `π₁(X_ℓ) ↠ ℤ/|12ℓ - 1|`, `π₁(X_0) = 1`).  `CuspData` carries
-  Lemma 2.6 as fields (`pathConnectedSpace`, `collar_surjective`, `collar_ker`); `H₁(X_0) = 0` from P5
+  Lemma 2.6 as fields (`pathConnectedSpace`, `collar_surjective`, `collar_ker`), which give
+  `π₁(N₀) ≅ ℤ²` (`CapFundamentalGroup.lean`, the bar character `ã₀^k t_m ↦ (m₀, m₁)`); `H₁(X_0) = 0` from P5
   by Hurewicz (P7 is now degrees `2`–`5`); the shear moved to the cap side of the gluing (the paper's
   `φ₀ ∘ s_ℓ`; the old side was `X_{-ℓ}`).  (d) and (f) assessed and registered, not built
   (`ITEM-23.md`: (f) needs the Ext half of the universal coefficient theorem; (d) is three large
@@ -156,7 +157,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P3b (the cap) and everything geometric behind it (P4, P7 in degrees `2`–`5`, P8): see `ITEM-22.md`.
 
 ## Check lines (round 9, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9614 jobs)`; 263 probes,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9615 jobs)`; 268 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
 `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `107146 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.

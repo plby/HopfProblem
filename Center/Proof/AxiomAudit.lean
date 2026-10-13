@@ -33,6 +33,7 @@ import Center.Native.CoveringNaturality
 import Center.Native.CuspEndFundamentalGroup
 import Center.Native.DeckGroupCharacter
 import Center.Native.ClosedCenterFundamentalGroup
+import Center.Native.CapFundamentalGroup
 import Center.Native.CuspEndProper
 import Center.Native.BaseDiscrete
 import Center.Native.CuspStabilizer
@@ -747,3 +748,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
 #check @Center.Native.ClosedCenter.Receipts.of_homology
 #print axioms Center.Native.ClosedCenter.Receipts.of_homology
+
+/-! ## `Center.Native.CapFundamentalGroup` -/
+
+#check @Center.Native.exists_isAffineLift_of_mem_cuspSubgroup
+#print axioms Center.Native.exists_isAffineLift_of_mem_cuspSubgroup
+#check @Center.Native.barCharacter
+#print axioms Center.Native.barCharacter
+#check @Center.Native.ker_barCharacter
+#print axioms Center.Native.ker_barCharacter
+#check @Center.Native.cuspQuotientEquiv
+#print axioms Center.Native.cuspQuotientEquiv
+#check @Center.Native.CuspData.capFundamentalGroupEquiv
+#print axioms Center.Native.CuspData.capFundamentalGroupEquiv
