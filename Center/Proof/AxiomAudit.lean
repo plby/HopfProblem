@@ -68,6 +68,7 @@ import Center.Native.ToricCap.Freeness
 import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
+import Center.Native.ToricCap.CentralFibre
 import Center.Native.Smooth.QuotientManifold
 import Center.Native.Smooth.Gluing
 import Center.Native.Smooth.OpenCenter
@@ -931,3 +932,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.toricSmoothZero
 #check @Center.Native.toricSmoothZero
 #print axioms Center.Native.toricSmoothZero
+
+/-! ## `Center.Native.ToricCap.CentralFibre` (round 10, item 26) -/
+
+#check @Center.Native.ToricCap.centralFibre
+#print axioms Center.Native.ToricCap.centralFibre
+#check @Center.Native.ToricCap.isCompact_centralFibre
+#print axioms Center.Native.ToricCap.isCompact_centralFibre
+#check @Center.Native.ToricCap.capProjection_preimage_cuspPoint
+#print axioms Center.Native.ToricCap.capProjection_preimage_cuspPoint
+#check @Center.Native.ToricCap.centralFibre_eq_compl_range_collar
+#print axioms Center.Native.ToricCap.centralFibre_eq_compl_range_collar

@@ -105,7 +105,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
 ## In progress
-- nothing: round 9 (item 23) finished; report to the owner.
+- nothing: round 10 (items 24–26) finished; report to the owner.
 
 ## Done in round 8
 - Item 20 (`7d2c3b41`, next commit): **`ℍ/Γ ∪ {cusp} ≃ₜ S²`** — `TileBoundary.lean` (the boundary
@@ -164,10 +164,17 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   transition is smooth), `ClosedCenter.lean` (`toricSmoothZero`).  `Placeholders` loses `smooth`;
   four fields remain (`homology`, `sections`, `packagingNonzero`, `notTransfer`).
 
-## Next (owner's choice, `ITEM-22.md`, `ITEM-23.md`)
-- The left-edge coordinates `H⁰(S², Rᵇ f_* ℤ) ≅ ℤ` of P9 at `ℓ = 0`, split in `ITEM-23.md` (stalk
-  formula over the regular locus; no sections at the three special points, the cusp one a cap field
-  `cuspSpecialization`; extension of the generators).
+- Item 26 (`ITEM-26.md`): the "if time remains" item — (i) the stalk formula over the regular
+  locus, (ii)/(iii) and `cuspSpecialization` (Lemma 4.4) stated precisely against the concrete
+  cap with the `Lib` tools named (`PrincipalCoverLocalSystem`, `ConstantProductPositiveFibreIndependence`,
+  `FibreStalkEvaluation`) and estimates (about two seat-weeks each); built: the central fibre
+  `W = centralFibre = {capHeight = 0}` (`Center/Native/ToricCap/CentralFibre.lean`), the fibre of the
+  projection over the cusp point, closed, compact, the complement of the torus part, nonempty.
+
+## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`)
+- P9 at `ℓ = 0`, step (i): local triviality of `X° → ℍ/Γ` over the regular locus, fibre
+  independence, the local system `∧ᵇV` (`ITEM-26.md`, about two seat-weeks).
+- `cuspSpecialization`: the retraction of `{|t| < ε}/Λ̄` onto `W` and `Hᵇ(W) ≅ (∧ᵇV)^{T₀}`.
 - The Ext half of the universal coefficient theorem in `Lib` would make P10 for `ℓ ≠ 0` a theorem
   given P9 for `ℓ ≠ 0` (`ITEM-23.md`).
 
@@ -175,7 +182,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
 ## Check lines (round 10, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9635 jobs)`; 339 probes,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9636 jobs)`; 343 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
 `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108407 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.

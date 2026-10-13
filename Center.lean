@@ -63,6 +63,7 @@ import Center.Native.ToricCap.Freeness
 import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
+import Center.Native.ToricCap.CentralFibre
 import Center.Native.Smooth.QuotientManifold
 import Center.Native.Smooth.Gluing
 import Center.Native.Smooth.OpenCenter
