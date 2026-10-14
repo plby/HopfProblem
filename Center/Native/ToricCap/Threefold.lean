@@ -8,6 +8,7 @@ import Mathlib.Topology.Compactness.LocallyCompact
 import Mathlib.Topology.Bases
 import Mathlib.Topology.MetricSpace.Pseudo.Pi
 import Center.Native.ToricCap.Charts
+import Lib.Topology.ProdDiscrete
 
 /-!
 # The toric threefold `Y` of the periodic `A₂` fan
@@ -70,24 +71,6 @@ theorem isQuotientMap_toric : IsQuotientMap toric := isQuotientMap_quotient_mk'
 @[elab_as_elim]
 theorem Threefold.ind {P : Threefold → Prop} (h : ∀ σ x, P (chart σ x)) (y : Threefold) : P y :=
   Quotient.ind (fun p => h p.1 p.2) y
-
-/-! ## Products with a discrete factor -/
-
-/-- A subset of a product with a discrete first factor is open iff all its slices are. -/
-theorem isOpen_prod_discrete_iff {ι X : Type*} [TopologicalSpace ι] [DiscreteTopology ι]
-    [TopologicalSpace X] (S : Set (ι × X)) : IsOpen S ↔ ∀ i, IsOpen (Prod.mk i ⁻¹' S) := by
-  constructor
-  · intro h i; exact h.preimage (Continuous.prodMk continuous_const continuous_id)
-  · intro h
-    have : S = ⋃ i, {i} ×ˢ (Prod.mk i ⁻¹' S) := by
-      ext ⟨i, x⟩; simp
-    rw [this]
-    exact isOpen_iUnion fun i => (isOpen_discrete _).prod (h i)
-
-theorem isClosed_prod_discrete_iff {ι X : Type*} [TopologicalSpace ι] [DiscreteTopology ι]
-    [TopologicalSpace X] (S : Set (ι × X)) : IsClosed S ↔ ∀ i, IsClosed (Prod.mk i ⁻¹' S) := by
-  rw [← isOpen_compl_iff, isOpen_prod_discrete_iff]
-  simp only [Set.preimage_compl, isOpen_compl_iff]
 
 /-! ## The quotient map is open; the charts are open embeddings -/
 

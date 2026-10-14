@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Center.Native.ToricCap.Action
 import Center.Native.CuspShear
+import Lib.Analysis.SpecialFunctions.ComplexExpInjective
 
 /-!
 # The logarithmic parametrisation of the torus part of the cap
@@ -355,14 +356,6 @@ theorem exists_affineParam_eq {u : Fin 3 → ℂ} (hu : ∀ k, u k ≠ 0) (hu2 :
   exact ⟨(x - isotopy s, s, r), hr, hr1, by simp [affineParam, hp]⟩
 
 /-! ## Injectivity -/
-
-/-- Two real numbers with `exp (a + bI) = exp (a' + b'I)` have `a = a'` and `b' = b + 2πn`. -/
-theorem exp_eq_exp_real_imag {z z' : ℂ} (h : exp z = exp z') :
-    z.re = z'.re ∧ ∃ n : ℤ, z.im = z'.im + n * (2 * Real.pi) := by
-  obtain ⟨n, hn⟩ := exp_eq_exp_iff_exists_int.mp h
-  refine ⟨?_, n, ?_⟩
-  · have := congrArg Complex.re hn; simpa using this
-  · have := congrArg Complex.im hn; simpa using this
 
 /-- The injectivity lemma: two parameter points with the same `(s, r)`, `0 < r < 1`, whose torus
 points differ by the twist of `Λ̄`, differ by an integer vector. -/

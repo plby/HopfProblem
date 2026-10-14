@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.ToricCap.CollarParam
 import Center.Native.BaseCuspEnd
 import Center.Native.DeckGroupProper
+import Lib.Topology.Homeomorph.ZpowInvariant
 
 /-!
 # The collar of the cap: `MT(g₀) × (0,1) → N₀`
@@ -96,23 +97,6 @@ theorem collarTorus_glueHomeo (p : Torus 4 × ℝ) (r : Collar) :
   rw [glueHomeo_apply, ← hx, cuspMap_toTorus, collarTorus_toTorus, collarTorus_toTorus,
     collarLift_glue]
 
-/-- A function on `T⁴ × ℝ` invariant under the gluing map is invariant under its powers. -/
-theorem glueHomeo_zpow_invariant {α : Type*} (F : Torus 4 × ℝ → α)
-    (hF : ∀ p, F (glueHomeo p) = F p) (k : ℤ) (p : Torus 4 × ℝ) : F ((glueHomeo ^ k) p) = F p := by
-  induction k using Int.induction_on generalizing p with
-  | zero => simp
-  | succ n ih =>
-    rw [zpow_add_one]
-    show F ((glueHomeo ^ (n : ℤ)) (glueHomeo p)) = F p
-    rw [ih, hF]
-  | pred n ih =>
-    rw [zpow_sub_one]
-    show F ((glueHomeo ^ (-(n : ℤ))) (glueHomeo⁻¹ p)) = F p
-    rw [ih]
-    have := hF (glueHomeo⁻¹ p)
-    rw [show glueHomeo (glueHomeo⁻¹ p) = p from glueHomeo.apply_symm_apply p] at this
-    exact this.symm
-
 /-- The powers of the gluing map do not change the class in `MT(g₀)`. -/
 theorem mappingTorus_mk_glueHomeo_zpow (k : ℤ) (p : Torus 4 × ℝ) :
     (Quotient.mk'' ((glueHomeo ^ k) p) : MappingTorus) = Quotient.mk'' p :=
@@ -129,7 +113,7 @@ def collar (q : MappingTorus × Collar) : Cap :=
     simp only [glueAction, zpowersHom_apply] at hg
     change (glueHomeo ^ k.toAdd) p' = p at hg
     rw [← hg]
-    exact glueHomeo_zpow_invariant (fun p => collarTorus p.1 p.2 q.2)
+    exact glueHomeo.zpow_invariant (fun p => collarTorus p.1 p.2 q.2)
       (fun p => collarTorus_glueHomeo p q.2) _ p'
 
 theorem collar_mk (p : Torus 4 × ℝ) (r : Collar) :

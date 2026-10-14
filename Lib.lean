@@ -6,6 +6,7 @@ import Lib.Algebra.Homology.MayerVietorisShortExact
 import Lib.Topology.Homotopy.Suspension
 import Lib.Topology.Algebra.FreeActionLocus
 import Lib.Topology.OnePointCollapse
+import Lib.Topology.ProdDiscrete
 import Lib.Topology.Compactification.BoundaryLimits
 import Lib.AlgebraicTopology.SingularHomology.Chains
 import Lib.AlgebraicTopology.SingularHomology.ModuleHomology
@@ -94,6 +95,7 @@ import Lib.Geometry.Manifold.Morse.Rearrangement.LevelConnectedness
 import Lib.Geometry.Manifold.Morse.Rearrangement.LevelTime
 import Lib.Geometry.Manifold.Morse.Rearrangement.LongitudinalBlend
 import Lib.Analysis.SpecialFunctions.SmoothTransition
+import Lib.Analysis.SpecialFunctions.ComplexExpInjective
 import Lib.Geometry.Manifold.Morse.Rearrangement.TransverseChart
 import Lib.Geometry.Manifold.Morse.Rearrangement.TubeMotion
 import Lib.Geometry.Manifold.Morse.Connection.BeltArc
@@ -299,6 +301,7 @@ import Lib.AlgebraicTopology.Hurewicz.CubeSphere
 import Lib.AlgebraicTopology.Hurewicz.HopfDegree
 import Lib.AlgebraicTopology.Hurewicz.Naturality
 import Lib.Topology.Homeomorph.DiskCube
+import Lib.Topology.Homeomorph.ZpowInvariant
 import Lib.AlgebraicTopology.Hurewicz.CycleClasses
 import Lib.AlgebraicTopology.Hurewicz.Degree1
 import Lib.AlgebraicTopology.Hurewicz.H1Character

@@ -9304,3 +9304,23 @@ is an evidence command rather than library content.
 
 #check @SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
 #print axioms SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
+
+
+/-! ## `Lib.Topology.ProdDiscrete` -/
+
+#check @isOpen_prod_discrete_iff
+#print axioms isOpen_prod_discrete_iff
+#check @isClosed_prod_discrete_iff
+#print axioms isClosed_prod_discrete_iff
+
+
+/-! ## `Lib.Topology.Homeomorph.ZpowInvariant` -/
+
+#check @Homeomorph.zpow_invariant
+#print axioms Homeomorph.zpow_invariant
+
+
+/-! ## `Lib.Analysis.SpecialFunctions.ComplexExpInjective` -/
+
+#check @Complex.exp_eq_exp_real_imag
+#print axioms Complex.exp_eq_exp_real_imag
