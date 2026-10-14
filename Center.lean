@@ -66,6 +66,10 @@ import Center.Native.Smooth.ToricCap
 import Center.Native.Smooth.Overlap
 import Center.Native.Smooth.OverlapInverse
 import Center.Native.Smooth.ClosedCenter
+import Center.Native.NoTransfer.PageAbutment
+import Center.Native.NoTransfer.FirstHomologyTorsion
+import Center.Native.NoTransfer.LocallyContractible
+import Center.Native.NoTransfer
 
 /-!
 # `Center`: material specific to the center construction
