@@ -77,6 +77,8 @@ import Center.Native.Smooth.ClosedCenter
 import Center.Native.RegularLocus
 import Center.Native.RegularFibre
 import Center.Native.RegularStalk
+import Center.Native.RegularConnected
+import Center.Native.TorusCohomologyAction
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -932,3 +934,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.fibreAt_smul
 #check @Center.Native.fibreAt_injective
 #print axioms Center.Native.fibreAt_injective
+
+/-! ## `Center.Native.RegularConnected`, `Center.Native.TorusCohomologyAction` (round 11, item 29) -/
+
+#check @Center.Native.countable_compl_regularLocus
+#print axioms Center.Native.countable_compl_regularLocus
+#check @Center.Native.isPathConnected_regularLocus
+#print axioms Center.Native.isPathConnected_regularLocus
+#check @Center.Native.continuous_torusAction
+#print axioms Center.Native.continuous_torusAction
+#check @Center.Native.torusCohomologyAction
+#print axioms Center.Native.torusCohomologyAction

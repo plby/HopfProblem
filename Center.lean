@@ -69,6 +69,8 @@ import Center.Native.Smooth.ClosedCenter
 import Center.Native.RegularLocus
 import Center.Native.RegularFibre
 import Center.Native.RegularStalk
+import Center.Native.RegularConnected
+import Center.Native.TorusCohomologyAction
 
 /-!
 # `Center`: material specific to the center construction
