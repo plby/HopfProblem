@@ -92,9 +92,13 @@ With `p = regularMk : ℍ° → B°` and `M := H^b(T⁴; ℤ)` (Ext-defined, thr
    map is `x ↦ [(z, x)]`), after the open-restriction stalk compatibility
    (`Lib/Topology/Sheaves/OpenRestrictionStalk.lean`);
 2. `section_equivariant`: `stalkMap (g • z) = g • stalkMap z` on germs, with `Γ` acting on `M` by
-   the contragredient of the torus action (`torusAction`, `DeckGroupStructure.lean`): geometrically
-   `[(g z, x)] = [(z, A_g⁻¹(x - c_g))]` for a deck lift of `g`, i.e. the fibre identifications at
-   `z` and `g z` differ by `torusAction g` — a lemma of the same kind as `localTriv_injective`;
+   the contragredient of the torus action (`torusAction`, `DeckGroupStructure.lean`).  **The
+   geometric input is built** (`RegularFibre.lean`, third commit): the fibre map
+   `fibreAt ℓ z : T⁴ → X_ℓ`, `x ↦ [(z, x)]` (the slice of every trivialisation through `z`,
+   `closedLocalTriv_eq_fibreAt`, `regularFibreHomeo_apply_val'`), injective at regular points, and
+   **`fibreAt_smul : fibreAt (g • z) (torusAction g x) = fibreAt z x`** — the identifications at `z`
+   and `g z` differ by `torusAction g`.  What remains is the cohomological reading (pullback along
+   `torusAction g` on `Hᵇ(T⁴)` and its compatibility with the stalk-to-fibre map);
 3. `section_isLocallyConstant`: on a product chart `U₁ × T⁴` the fibre inclusions at nearby base
    points are homotopic through the product, so the germwise values agree — the content of the old
    `W4W1/CenterRegularHigherLocalConstancy.lean` and `CenterRegularHigherProductConstancy.lean`
@@ -147,7 +151,7 @@ and part 3 as the remaining stalk/local-system identification with the `Lib` can
 
 * `lake build Center Center.Proof.AxiomAudit W4W1` (guarded wrapper, `taskset -c 0-11`) →
   see `PROGRESS.md` (the values at the final commit); all probes within
-  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; the 13 new probes listed there.
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`; the 15 new probes listed there.
 * `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` →
   `108422 constants, 0 from modules with prefix Hopf` (unchanged: the new modules are not in the
   closure of the final theorem — they feed `sections`, still a hypothesis).

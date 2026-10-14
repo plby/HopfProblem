@@ -928,3 +928,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.cofinalEvaluation_bijective
 #check @Center.Native.regularStalkToFibre_isIso
 #print axioms Center.Native.regularStalkToFibre_isIso
+#check @Center.Native.fibreAt_smul
+#print axioms Center.Native.fibreAt_smul
+#check @Center.Native.fibreAt_injective
+#print axioms Center.Native.fibreAt_injective

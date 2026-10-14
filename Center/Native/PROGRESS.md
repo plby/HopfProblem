@@ -202,8 +202,10 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `ℝ⁴ → T⁴` is a local homeomorphism so `T⁴` is strongly locally contractible),
   `RegularStalk.lean` (**the stalk formula** `(Rᵇ f_* ℤ)_{[z]} ≅ Hᵇ(f⁻¹[z]; ℤ)`, `b ≥ 1`, for every
   regular `[z]` and every `ℓ`, by `Lib`'s cofinal criterion on the images of free contractible
-  Euclidean discs).  P7/P8/orientability assessed, not built (direction of the abutment is forward
-  only; no duality/orientation theory in `Lib`).  Register unchanged (four fields).
+  Euclidean discs); third commit: the fibre map `fibreAt ℓ z : T⁴ → X_ℓ` with its equivariance
+  `fibreAt (g • z) (torusAction g x) = fibreAt z x` (the geometric input of part 3's
+  `section_equivariant`).  P7/P8/orientability assessed, not built (direction of the abutment is
+  forward only; no duality/orientation theory in `Lib`).  Register unchanged (four fields).
 
 ## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-28.md`)
 - P9 at `ℓ = 0`, step (i) part 3: `Rᵇ f_* ℤ|_{B°}` is the local system of `ℍ° → B°` with
@@ -219,10 +221,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
 ## Check lines (round 11, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9648 jobs)`; 335 probes,
-all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` (13 new: `isOpen_regularLocus`,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9648 jobs)`; 337 probes,
+all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` (15 new: `isOpen_regularLocus`,
 `exists_isFreeOpen_subset`, `isQuotientCoveringMap_regularMk`, `localTrivHomeo`, `localTriv_image_slice`,
 `isLocalHomeomorph_toTorus`, `torus_stronglyLocallyContractibleSpace`, `mem_range_inclusion_of_toricProjection_eq_coe`,
-`closedLocalTrivHomeo`, `regularFibreHomeo`, `contractibleSpace_disc`, `cofinalEvaluation_bijective`, `regularStalkToFibre_isIso`);
+`closedLocalTrivHomeo`, `regularFibreHomeo`, `contractibleSpace_disc`, `cofinalEvaluation_bijective`, `regularStalkToFibre_isIso`,
+`fibreAt_smul`, `fibreAt_injective`);
 `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108422 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.

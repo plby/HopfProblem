@@ -197,6 +197,62 @@ def regularFibreHomeo (hU : IsFreeOpen U) (u : U) :
 @[simp] theorem regularFibreHomeo_apply_val (hU : IsFreeOpen U) (u : U) (x : Torus 4) :
     (regularFibreHomeo ℓ hU u x : ToricClosed ℓ) = closedLocalTriv ℓ U (u, x) := rfl
 
+
+/-! ## The fibre map at a point and its equivariance -/
+
+/-- The fibre map at `z ∈ ℍ`: `x ↦ [(z, x)]`, the slice of the local trivialisation; independent
+of the free open through `z`. -/
+def fibreAt (z : ℍ) (x : Torus 4) : ToricClosed ℓ :=
+  toricCuspCap.inclusion ℓ (localTriv univ (⟨z, mem_univ z⟩, x))
+
+theorem fibreAt_toTorus (z : ℍ) (x : E 4) :
+    fibreAt ℓ z (toTorus x) = toricCuspCap.inclusion ℓ (openCenterMk (z, x)) := by
+  unfold fibreAt
+  rw [localTriv_toTorus]
+  rfl
+
+theorem continuous_fibreAt (z : ℍ) : Continuous (fibreAt ℓ z) :=
+  (toricCuspCap.continuous_inclusion ℓ).comp
+    ((continuous_localTriv univ).comp (Continuous.prodMk continuous_const continuous_id))
+
+@[simp] theorem toricProjection_fibreAt (z : ℍ) (x : Torus 4) :
+    toricProjection ℓ (fibreAt ℓ z x) = (baseMk z : CompactBase) := rfl
+
+theorem closedLocalTriv_eq_fibreAt (p : U × Torus 4) :
+    closedLocalTriv ℓ U p = fibreAt ℓ p.1.1 p.2 := by
+  obtain ⟨u, x⟩ := p
+  obtain ⟨y, rfl⟩ := toTorus_surjective x
+  rw [fibreAt_toTorus]
+  change toricCuspCap.inclusion ℓ (localTriv U (u, toTorus y)) = _
+  rw [localTriv_toTorus]
+  rfl
+
+theorem regularFibreHomeo_apply_val' (hU : IsFreeOpen U) (u : U) (x : Torus 4) :
+    (regularFibreHomeo ℓ hU u x : ToricClosed ℓ) = fibreAt ℓ u.1 x :=
+  closedLocalTriv_eq_fibreAt ℓ (u, x)
+
+/-- **Equivariance of the fibre maps**: the fibre identifications at `z` and at `g • z` differ by
+the torus action of `g`, `[(g z, g · x)] = [(z, x)]` — the deck lift of `g` carries `(z, x̃)` to
+`(g z, A_g x̃ + c_g)`, and `x̃ ↦ A_g x̃ + c_g` descends to `torusAction g`. -/
+theorem fibreAt_smul (g : Γ) (z : ℍ) (x : Torus 4) :
+    fibreAt ℓ (g • z) (paperData.torusAction g x) = fibreAt ℓ z x := by
+  obtain ⟨y, rfl⟩ := toTorus_surjective x
+  obtain ⟨e, c, he⟩ := exists_deck_lift g
+  rw [← he.2 y, fibreAt_toTorus, fibreAt_toTorus]
+  congr 1
+  change paperData.openCenterMk (g • z, _) = paperData.openCenterMk (z, y)
+  rw [← paperData.openCenterMk_smul e (z, y), LatticeData.deckGroup_smul_def, he.1]
+  rfl
+
+/-- The fibre map at a regular point is injective. -/
+theorem fibreAt_injective {z : ℍ} (hz : z ∈ regularLocus) : Function.Injective (fibreAt ℓ z) := by
+  obtain ⟨U, hU, hzU⟩ := exists_isFreeOpen_mem hz
+  intro x y hxy
+  have h : closedLocalTriv ℓ U (⟨z, hzU⟩, x) = closedLocalTriv ℓ U (⟨z, hzU⟩, y) := by
+    rw [closedLocalTriv_eq_fibreAt, closedLocalTriv_eq_fibreAt]
+    exact hxy
+  exact (Prod.ext_iff.mp ((closedLocalTriv_isOpenEmbedding ℓ hU).injective h)).2
+
 end Center.Native
 
 end
