@@ -8784,3 +8784,23 @@ is an evidence command rather than library content.
 #print axioms Monoid.CoprodI.NeWord.exists_conj_of_isOfFinOrder
 #check @Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder
 #print axioms Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder
+
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding` -/
+
+#check @Glue.mk_eq_mk_iff
+#print axioms Glue.mk_eq_mk_iff
+#check @Glue.isOpenMap_mk
+#print axioms Glue.isOpenMap_mk
+#check @Glue.isOpenEmbedding_inl
+#print axioms Glue.isOpenEmbedding_inl
+#check @Glue.isOpenEmbedding_inr
+#print axioms Glue.isOpenEmbedding_inr
+#check @Glue.t2Space
+#print axioms Glue.t2Space
+#check @Glue.secondCountableTopology
+#print axioms Glue.secondCountableTopology
+#check @Glue.compactSpace
+#print axioms Glue.compactSpace
+#check @Glue.isCompact_compl_range_inl
+#print axioms Glue.isCompact_compl_range_inl

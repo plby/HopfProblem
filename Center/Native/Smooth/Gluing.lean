@@ -4,12 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib
-import Center.Native.OpenGluing
+import Lib.Topology.Gluing.OpenEmbedding
 
 /-!
 # The smooth structure of a space glued along open embeddings
 
-`Glue e f = X ∪_{f ∘ e⁻¹} Y` of `Center/Native/OpenGluing.lean` carries a charted structure when
+`Glue e f = X ∪_{f ∘ e⁻¹} Y` of `Lib/Topology/Gluing/OpenEmbedding.lean` carries a charted structure when
 `X` and `Y` do (the charts of either side, read through the open embeddings `inl`, `inr`;
 `Glue.chartedSpace`), and it is a `C^n` manifold when `X` and `Y` are and the two transition
 maps `f ∘ e⁻¹ : range e → Y` and `e ∘ f⁻¹ : range f → X` are `C^n` (`Glue.isManifold`).
@@ -25,6 +25,8 @@ open scoped ContDiff
 noncomputable section
 
 namespace Center.Native.Glue
+
+open _root_.Glue
 
 variable {A X Y : Type*} [TopologicalSpace A] [TopologicalSpace X] [TopologicalSpace Y]
   [Nonempty A] [Nonempty X] [Nonempty Y]

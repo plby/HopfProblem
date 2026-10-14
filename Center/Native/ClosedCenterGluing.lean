@@ -10,7 +10,7 @@ import Center.Native.CuspEndProper
 import Center.Native.CuspStabilizer
 import Center.Native.CompactCore
 import Center.Native.BaseCuspEnd
-import Center.Native.OpenGluing
+import Lib.Topology.Gluing.OpenEmbedding
 import Center.Native.CuspEndFundamentalGroup
 
 /-!
@@ -32,7 +32,7 @@ its topology:
   itself is the horoball quotient of `Center/Native/CuspEnd.lean`, whose identification with
   `MT(g₀) × (0,1)` is proved, and the closedness of its inner half follows from P3a
   (`Center/Native/CuspEndProper.lean`).
-* `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ⁻¹)`: the gluing of `Center/Native/OpenGluing.lean`
+* `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ⁻¹)`: the gluing of `Lib/Topology/Gluing/OpenEmbedding.lean`
   along `cuspEnd (s_ℓ q) ~ collar q`, i.e. the transition from the collar of the cap to the open
   center is the paper's `φ_ℓ = φ₀ ∘ s_ℓ` (eq. (2.16)) with `φ₀ = cuspEnd` — **the shear `s_ℓ` of
   `Center/Native/CuspShear.lean` enters here**, so the family is a genuine function of the

@@ -37,7 +37,6 @@ import Center.Native.TileBoundary
 import Center.Native.BasePlane
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
-import Center.Native.OpenGluing
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.BaseSphere

@@ -42,7 +42,7 @@ import Center.Native.TileBoundary
 import Center.Native.BasePlane
 import Center.Native.BaseCuspEnd
 import Center.Native.LerayPage
-import Center.Native.OpenGluing
+import Lib.Topology.Gluing.OpenEmbedding
 import Center.Native.OpenCenterFundamentalGroup
 import Center.Native.ClosedCenterGluing
 import Center.Native.BaseSphere
@@ -641,25 +641,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.baseCuspEnd_isOpenEmbedding
 #check @Center.Native.baseProjection_cuspEnd
 #print axioms Center.Native.baseProjection_cuspEnd
-
-/-! ## `Center.Native.OpenGluing` -/
-
-#check @Center.Native.Glue.mk_eq_mk_iff
-#print axioms Center.Native.Glue.mk_eq_mk_iff
-#check @Center.Native.Glue.isOpenMap_mk
-#print axioms Center.Native.Glue.isOpenMap_mk
-#check @Center.Native.Glue.isOpenEmbedding_inl
-#print axioms Center.Native.Glue.isOpenEmbedding_inl
-#check @Center.Native.Glue.isOpenEmbedding_inr
-#print axioms Center.Native.Glue.isOpenEmbedding_inr
-#check @Center.Native.Glue.t2Space
-#print axioms Center.Native.Glue.t2Space
-#check @Center.Native.Glue.secondCountableTopology
-#print axioms Center.Native.Glue.secondCountableTopology
-#check @Center.Native.Glue.compactSpace
-#print axioms Center.Native.Glue.compactSpace
-#check @Center.Native.Glue.isCompact_compl_range_inl
-#print axioms Center.Native.Glue.isCompact_compl_range_inl
 
 /-! ## `Center.Native.CuspEnd` -/
 

@@ -29,13 +29,11 @@ This module proves the point-set topology of the gluing (the "gluing lemma"):
   complement of the first piece is compact when the part of the second space outside a
   neighbourhood of the overlap is (`Glue.isCompact_compl_range_inl`).
 
-This is generic point-set topology (a candidate for `Lib/`); its consumer is the closed center
-`X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` of `Center/Native/ClosedCenterGluing.lean`.
+(Promoted verbatim from `Center/Native/OpenGluing.lean`, 2026-10-14; the namespace
+`Center.Native` was dropped, so the names are `Glue`, `GlueRel`, `Glue.*`.)
 -/
 
 open Topology Set
-
-namespace Center.Native
 
 variable {A X Y : Type*}
 
@@ -358,5 +356,3 @@ theorem isCompact_compl_range_inl {T : Set A} (hT : IsCompact (f '' T)ᶜ) :
 end OpenEmbedding
 
 end Glue
-
-end Center.Native
