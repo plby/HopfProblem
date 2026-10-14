@@ -1,0 +1,63 @@
+constants before 47659 after 47651 (keys 47552 47544 )
+lost 84 added 76 of which source declarations: 6 0 ; names with changed type 76 of which source: 76
+  LOST Center.Native.QuotientManifold.contDiffOn_transition {'Center.Native.Smooth.QuotientManifold': 1}
+  LOST Center.Native.QuotientManifold.contMDiffOn_lift {'Center.Native.Smooth.QuotientManifold': 1}
+  LOST Center.Native.QuotientManifold.contMDiffOn_of_comp {'Center.Native.Smooth.QuotientManifold': 1}
+  LOST Center.Native.QuotientManifold.contMDiff_of_comp {'Center.Native.Smooth.QuotientManifold': 1}
+  LOST Center.Native.QuotientManifold.contMDiff_project {'Center.Native.Smooth.QuotientManifold': 1}
+  LOST Center.Native.QuotientManifold.isManifold {'Center.Native.Smooth.QuotientManifold': 1}
+  PROOF-NAMING Center.Native.ActsAs.inv
+  PROOF-NAMING Center.Native.ActsAs.pow
+  PROOF-NAMING Center.Native.Shimizu.tendsto_ofReal
+  PROOF-NAMING Center.Native.Shimizu.tendsto_seq'_small
+  PROOF-NAMING Center.Native.ToricCap.chart_isOpenEmbedding
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_affineParam
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_logHeight
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_logInv
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_logParam
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_param
+  PROOF-NAMING Center.Native.ToricCap.continuousOn_torusMk
+  PROOF-NAMING Center.Native.ToricCap.continuous_capHeight
+  PROOF-NAMING Center.Native.ToricCap.continuous_chart
+  PROOF-NAMING Center.Native.ToricCap.continuous_height
+  PROOF-NAMING Center.Native.ToricCap.continuous_relLeft
+  PROOF-NAMING Center.Native.ToricCap.continuous_relRight
+  PROOF-NAMING Center.Native.ToricCap.continuous_relSep
+  PROOF-NAMING Center.Native.ToricCap.continuous_toric
+  PROOF-NAMING Center.Native.ToricCap.continuous_torusCoord_baseCone
+  PROOF-NAMING Center.Native.ToricCap.continuous_tubeHeight
+  ACCEPTED Center.Native.ToricCap.glueHomeo_zpow_invariant
+auxiliary lost/added/changed (not judged): 78 76 0
+module moves (source declarations, 1-to-1):
+       1  Center.Native.ClosedCenter -> Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology
+       3  Center.Native.ClosedCenterFundamentalGroup -> Lib.Algebra.Group.Opposite
+       6  Center.Native.ClosedCenterFundamentalGroup -> Lib.AlgebraicTopology.FundamentalGroup.MapOfEq
+       1  Center.Native.Covering -> Lib.Geometry.Hyperbolic.UpperHalfPlaneDist
+       3  Center.Native.CoveringNaturality -> Lib.Topology.Covering.Naturality
+       4  Center.Native.CuspEndFundamentalGroup -> Lib.AlgebraicTopology.FundamentalGroup.MapOfEq
+      16  Center.Native.FreeProductTorsion -> Lib.GroupTheory.FreeProduct.Torsion
+      37  Center.Native.OpenGluing -> Lib.Topology.Gluing.OpenEmbedding
+      38  Center.Native.Smooth.Gluing -> Lib.Geometry.Manifold.Gluing.OpenEmbedding
+       4  Center.Native.Smooth.OpenCenter -> Lib.Geometry.Hyperbolic.MobiusSmooth
+       1  Center.Native.Smooth.Overlap -> Lib.Analysis.Calculus.ContDiff.ComplexBasic
+       1  Center.Native.Smooth.Overlap -> Lib.Geometry.Hyperbolic.MobiusSmooth
+       1  Center.Native.Smooth.QuotientManifold -> Lib.Topology.Covering.Quotient
+       1  Center.Native.Smooth.ToricCap -> Lib.Analysis.Calculus.ContDiff.ComplexBasic
+       1  Center.Native.ToricCap.CollarParam -> Lib.Analysis.SpecialFunctions.ComplexExpInjective
+       2  Center.Native.ToricCap.Threefold -> Lib.Topology.ProdDiscrete
+      10  Shared.Proof.Geometry.Manifold.Morse.BeltCancellation -> Lib.Geometry.Manifold.Morse.Recognition.BeltCancellation
+      52  Shared.Proof.Geometry.Manifold.Morse.CutTransport -> Lib.Geometry.Manifold.Morse.Recognition.CutTransport
+      27  Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks -> Lib.Geometry.Manifold.Morse.Recognition.MiddleBlocks
+       4  Shared.Proof.Geometry.Manifold.Morse.MinimalSystem -> Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
+       5  Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks -> Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+       2  Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel -> Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.MiddleLevel
+       2  Shared.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc -> Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.SheetArc
+       7  Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections -> Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.BeltIntersections
+       6  Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies -> Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+      16  Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation -> Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
+       1  Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal -> Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.OuterIndexMinimal
+       2  Shared.Proof.Geometry.Manifold.Morse.SurgeryHomology -> Lib.Geometry.Manifold.Morse.Recognition.SurgeryHomology
+      60  Shared.Proof.Recognition.MorseCancellation -> Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
+ambiguous module changes: 0
+auxiliary constants that changed module: 263
+VERDICT FAIL

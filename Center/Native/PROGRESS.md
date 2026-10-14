@@ -130,7 +130,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 
 ## Done in round 9
 - Item 23 (`ITEM-23.md`): **P5 and P6 discharged** against the abstract cap.  `CoveringNaturality.lean`
-  (naturality of Mathlib's monodromy identification `π₁ ≃ Gᵐᵒᵖ`; `Lib` candidate),
+  (naturality of Mathlib's monodromy identification `π₁ ≃ Gᵐᵒᵖ`; promoted to `Lib/Topology/Covering/Naturality.lean` 2026-10-14),
   `CuspEndFundamentalGroup.lean` (`π₁(MT(g₀) × (0,1)) ≅ ⟨ã₀, Λ⟩ᵐᵒᵖ` by the covering `B_R × ℝ⁴ → CuspEnd R`,
   `π₁(X°) ≅ Γ̃ᵐᵒᵖ` unconditional, naturality along the horoball embedding, the shear lift `S_ℓ` with
   `S_ℓ ã₀ S_ℓ⁻¹ = t_{ℓγ̃} ã₀`, `(s_ℓ)_* = shearConj ℓ`), `DeckGroupCharacter.lean` (the charge character
@@ -154,9 +154,9 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (one automorphism of `ℤ²` in the identification of `π₁(N₀)`, invisible to every statement).
 
 - Item 25 (`ITEM-25.md`): **P4 discharged** — `Center/Native/Smooth/`: `QuotientManifold.lean`
-  (the quotient manifold of a smooth quotient covering over any field; `Lib` candidate),
-  `Gluing.lean` (`Glue e f` is a manifold when both sides and both transitions are; `Lib`
-  candidate), `OpenCenter.lean` (`ℍ × ℝ⁴ ⊆ ℂ³` by one chart, Möbius maps smooth, the affine deck
+  (the quotient manifold of a smooth quotient covering over any field; merged into `Lib/Topology/Covering/Quotient.lean` 2026-10-14),
+  `Gluing.lean` (`Glue e f` is a manifold when both sides and both transitions are; now
+  `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean`), `OpenCenter.lean` (`ℍ × ℝ⁴ ⊆ ℂ³` by one chart, Möbius maps smooth, the affine deck
   group smooth, `X°` a manifold), `ToricCap.lean` (`Y` charted by `coordChart σ` with the monomial
   transitions holomorphic on `Dom`, the tube and `N₀ = Y_{<1}/Λ̄` manifolds), `Overlap.lean` (the
   lift `torusMk ∘ affineParam ∘ horoParam` of `collar ∘ cuspEnd⁻¹` is smooth; descent),
@@ -170,6 +170,29 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `FibreStalkEvaluation`) and estimates (about two seat-weeks each); built: the central fibre
   `W = centralFibre = {capHeight = 0}` (`Center/Native/ToricCap/CentralFibre.lean`), the fibre of the
   projection over the cusp point, closed, compact, the complement of the torus part, nonempty.
+
+## Promotions to `Lib` (2026-10-14, owner's decision (a); `Lib/reports/center-promotions/RECEIPT.md`)
+- File moves: `FreeProductTorsion` → `Lib/GroupTheory/FreeProduct/Torsion.lean`; `OpenGluing` →
+  `Lib/Topology/Gluing/OpenEmbedding.lean` (`Center.Native.Glue` is now `Glue`); `Smooth/Gluing` →
+  `Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean`; `CoveringNaturality` → `Lib/Topology/Covering/Naturality.lean`;
+  the 12 Morse pieces and `MorseCancellation` of `Shared/Proof/` → `Lib/Geometry/Manifold/Morse/Recognition/`.
+- `Smooth/QuotientManifold` deleted: `Lib/Topology/Covering/Quotient.lean` states the six quotient-manifold
+  theorems over any nontrivially normed field and gained `CoveringQuotient.contMDiffOn_of_comp_of_image`.
+- Block moves (names without the `Center.Native` prefix): `properlyDiscontinuousSMul_of_free_open`,
+  `UpperHalfPlane.dist_lt_dist_iff`, the `FundamentalGroup.mapOfEq` transport lemmas, `MonoidHom.ofOp`,
+  `Subgroup.unop_normal`, `SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected`,
+  `isOpen_prod_discrete_iff`/`isClosed_prod_discrete_iff`, `Complex.exp_eq_exp_real_imag`,
+  `contDiffAt_zpow_complex`, `contDiff_ofReal_comp`, the `UpperHalfPlane.mobius` block; generalised:
+  `glueHomeo_zpow_invariant` → `Homeomorph.zpow_invariant`.
+- Left in `Center`: `inv_mem_of_smul_mem_closedTile` (generalising needs new typeclass context), the
+  `PageInputs` abutment argument (stated for the page of `X_ℓ`), the singleton-chart criteria of `OpenCenter`
+  (restatement needed), `continuous_if_le` (Mathlib's).
+- Checks at the head of the pass: `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → 9697 jobs, 322 Center
+  probes standard; `lake build Solution S6Shortcuts S6 Challenge` → 9478 jobs; `lake build Lib.AxiomAudit
+  Shared.Proof.AxiomAudit Unused` → 9443 jobs, 4136 probes standard, no `sorryAx`; closure of
+  `mathoverflow_1973_of_native` → `108422 constants, 0 from modules with prefix Hopf`; census `ratchet PASS: 38 <= 1648`;
+  isolation greps empty; envdiff: lost 6 (the deleted `QuotientManifold` copies), added 0, 29 module moves = the moves,
+  the field generalisation and `Homeomorph.zpow_invariant` the only type changes (receipt).
 
 ## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`)
 - P9 at `ℓ = 0`, step (i): local triviality of `X° → ℍ/Γ` over the regular locus, fibre
