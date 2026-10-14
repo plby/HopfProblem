@@ -13,7 +13,7 @@ import Center.Native.Smooth.OverlapInverse
 (`Center/Native/Smooth/ToricCap.lean`), both smooth six-manifolds modelled on `ℂ³`, along the
 transitions `collar ∘ cuspEnd⁻¹` and `cuspEnd ∘ collar⁻¹`, both smooth
 (`Center/Native/Smooth/Overlap.lean`, `OverlapInverse.lean`); the generic gluing theorem
-`Glue.isManifold` (`Center/Native/Smooth/Gluing.lean`) makes `X_0` a smooth manifold.
+`Glue.isManifold` (`Lib/Geometry/Manifold/Gluing/OpenEmbedding.lean`) makes `X_0` a smooth manifold.
 
 `toricSmoothZero R hR : (toricCuspData R hR).toCuspCapData.SmoothZero` is the paper's
 Construction 2.7 ("closed oriented smooth six-manifold", the smooth part) for every horoball

@@ -459,6 +459,7 @@ import Lib.Geometry.Manifold.ContMDiff.Descent
 import Lib.Topology.Gluing.OverBase
 import Lib.Topology.Gluing.OpenEmbedding
 import Lib.Geometry.Manifold.Gluing.OverBase
+import Lib.Geometry.Manifold.Gluing.OpenEmbedding
 import Lib.Geometry.Manifold.LocalDiffeomorph
 import Lib.GroupTheory.FreeGroup.Invariant
 import Lib.GroupTheory.FreeGroup.ZpowersPrimitiveDetector

@@ -6,7 +6,7 @@ Authors: Fabian Franz
 import Mathlib
 import Center.Native.Smooth.OpenCenter
 import Center.Native.Smooth.ToricCap
-import Center.Native.Smooth.Gluing
+import Lib.Geometry.Manifold.Gluing.OpenEmbedding
 import Lib.Geometry.Manifold.ContMDiff.Descent
 import Center.Native.ToricCap.CuspData
 

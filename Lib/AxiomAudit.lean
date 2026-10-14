@@ -8804,3 +8804,11 @@ is an evidence command rather than library content.
 #print axioms Glue.compactSpace
 #check @Glue.isCompact_compl_range_inl
 #print axioms Glue.isCompact_compl_range_inl
+
+
+/-! ## `Lib.Geometry.Manifold.Gluing.OpenEmbedding` -/
+
+#check @Glue.chartedSpace
+#print axioms Glue.chartedSpace
+#check @Glue.isManifold
+#print axioms Glue.isManifold

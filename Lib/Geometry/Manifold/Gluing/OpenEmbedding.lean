@@ -14,8 +14,8 @@ import Lib.Topology.Gluing.OpenEmbedding
 `Glue.chartedSpace`), and it is a `C^n` manifold when `X` and `Y` are and the two transition
 maps `f ∘ e⁻¹ : range e → Y` and `e ∘ f⁻¹ : range f → X` are `C^n` (`Glue.isManifold`).
 
-Generic (a `Lib` candidate); its consumer is the smooth structure of the closed center
-`X_0 = X° ∪ N₀` (placeholder P4, `Center/Native/Smooth/ClosedCenter.lean`).
+(Promoted verbatim from `Center/Native/Smooth/Gluing.lean`, 2026-10-14; the namespace
+`Center.Native` was dropped: `Glue.*`, `contDiffOn_chart_trans`, `contDiffAt_chart_of_contMDiffAt`.)
 -/
 
 open Set Function Manifold Topology
@@ -24,9 +24,7 @@ open scoped ContDiff
 
 noncomputable section
 
-namespace Center.Native.Glue
-
-open _root_.Glue
+namespace Glue
 
 variable {A X Y : Type*} [TopologicalSpace A] [TopologicalSpace X] [TopologicalSpace Y]
   [Nonempty A] [Nonempty X] [Nonempty Y]
@@ -208,7 +206,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
 
 omit he hf in
 /-- Compatibility of two charts of a manifold modelled on `E` itself, as `ContDiffOn`. -/
-theorem _root_.Center.Native.contDiffOn_chart_trans {M : Type*} [TopologicalSpace M]
+theorem _root_.contDiffOn_chart_trans {M : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold (modelWithCornersSelf 𝕜 E) n M] (x x' : M) :
     ContDiffOn 𝕜 n ((chartAt E x).symm ≫ₕ chartAt E x')
       ((chartAt E x).symm ≫ₕ chartAt E x').source := by
@@ -218,7 +216,7 @@ theorem _root_.Center.Native.contDiffOn_chart_trans {M : Type*} [TopologicalSpac
 
 omit he hf in
 /-- The chart representation of a `C^n` map at a point, for manifolds modelled on `E` itself. -/
-theorem _root_.Center.Native.contDiffAt_chart_of_contMDiffAt {M N : Type*} [TopologicalSpace M]
+theorem _root_.contDiffAt_chart_of_contMDiffAt {M N : Type*} [TopologicalSpace M]
     [ChartedSpace E M] [IsManifold (modelWithCornersSelf 𝕜 E) n M] [TopologicalSpace N]
     [ChartedSpace E N] [IsManifold (modelWithCornersSelf 𝕜 E) n N] {g : M → N} {w : M}
     (hg : ContMDiffAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n g w) (x : M)
@@ -326,6 +324,6 @@ theorem isManifold
 
 end Manifold
 
-end Center.Native.Glue
+end Glue
 
 end
