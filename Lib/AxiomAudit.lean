@@ -8812,3 +8812,11 @@ is an evidence command rather than library content.
 #print axioms Glue.chartedSpace
 #check @Glue.isManifold
 #print axioms Glue.isManifold
+
+
+/-! ## `Lib.Topology.Covering.Naturality` -/
+
+#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
+#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
+#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
+#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq

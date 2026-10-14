@@ -28,7 +28,7 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
-import Center.Native.CoveringNaturality
+import Lib.Topology.Covering.Naturality
 import Center.Native.CuspEndFundamentalGroup
 import Center.Native.DeckGroupCharacter
 import Center.Native.ClosedCenterFundamentalGroup
@@ -672,13 +672,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.cuspEnd_image_inner_le
 #check @Center.Native.cuspShearHomeo
 #print axioms Center.Native.cuspShearHomeo
-
-/-! ## `Center.Native.CoveringNaturality` -/
-
-#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
-#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
-#check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
-#print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
 
 /-! ## `Center.Native.CuspEndFundamentalGroup` -/
 

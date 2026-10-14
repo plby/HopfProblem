@@ -495,6 +495,7 @@ import Lib.Topology.Dimension.CubeBoundaryThreeLebesgue
 import Lib.Topology.MetricSpace.LebesgueNumber
 import Lib.Topology.Covering.FiberFrameCentralizer
 import Lib.Topology.Covering.QuotientConnectedness
+import Lib.Topology.Covering.Naturality
 import Lib.Topology.Homotopy.QuotientCoveringSpace
 import Lib.Topology.Homotopy.EquivariantCoveringLift
 import Lib.Topology.Homotopy.LocallyContractible

@@ -18,7 +18,7 @@ covers `collar ∘ cuspEndHomeo R : CuspEnd R → N₀` and is equivariant along
 
 which is the bar character of `Center/Native/CapFundamentalGroup.lean` composed with the
 exchange `-B₀ : (a, b) ↦ (-b, a)` (`collarChar_eq`).  By the naturality of the monodromy
-identifications (`Center/Native/CoveringNaturality.lean`) the map `π₁(MT(g₀) × (0,1)) → π₁(N₀)`
+identifications (`Lib/Topology/Covering/Naturality.lean`) the map `π₁(MT(g₀) × (0,1)) → π₁(N₀)`
 induced by the collar is `collarChar` under `collarGroupEquiv` and `capFundamentalGroupEquiv`
 (`capFundamentalGroupEquiv_map_collar`).  Hence
 

@@ -8,7 +8,7 @@ import Mathlib.Analysis.Convex.Contractible
 import Center.Native.CuspEnd
 import Center.Native.BaseDiscrete
 import Center.Native.OpenCenterFundamentalGroup
-import Center.Native.CoveringNaturality
+import Lib.Topology.Covering.Naturality
 import Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 
 /-!
@@ -26,7 +26,7 @@ the paper's `π₁(MT(M₀)) = Λ ⋊ ℤ` (Lemma 2.6): the cusp subgroup is the
 `⟨a₀⟩ ≅ ℤ`, with the lattice translations `Λ` as the lifts of `1` and `ã₀` as the lift of the
 meridian `a₀`, and `ã₀ t_λ ã₀⁻¹ = t_{M₀ λ}` (`cuspLift_mul_translation`).
 
-Two naturality statements (`Center/Native/CoveringNaturality.lean`) read the maps out of this
+Two naturality statements (`Lib/Topology/Covering/Naturality.lean`) read the maps out of this
 group:
 
 * the inclusion of the cusp end in the open center, `cuspEndToOpen R : CuspEnd R → X°`, induces

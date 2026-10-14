@@ -19,8 +19,7 @@ The proof lifts a loop `γ` at `x` to a path in `E` from `e` to `g • e` (`g` t
 it by `F` to a path in `E'` from `F e` to `φ g • F e` lying over `f ∘ γ`, and reads off the
 monodromy of `f ∘ γ` at `F e` by uniqueness of lifts.
 
-Everything in this module is proved.  (A candidate for `Lib`; it stays here pending the owner's
-decision on the promotion list.)
+(Promoted verbatim from `Center/Native/CoveringNaturality.lean`, 2026-10-14.)
 -/
 
 open Topology

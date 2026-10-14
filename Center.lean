@@ -23,7 +23,6 @@ import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate
 import Center.Native.CuspEnd
-import Center.Native.CoveringNaturality
 import Center.Native.CuspEndFundamentalGroup
 import Center.Native.DeckGroupCharacter
 import Center.Native.ClosedCenterFundamentalGroup
