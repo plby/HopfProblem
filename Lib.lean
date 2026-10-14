@@ -685,6 +685,7 @@ import Lib.Order.Fin.Refinement
 import Lib.Geometry.Manifold.Riemannian.CurveTransport
 import Lib.Geometry.Hyperbolic.GeodesicEquations
 import Lib.Geometry.Hyperbolic.ConformalCoordinates
+import Lib.Geometry.Hyperbolic.UpperHalfPlaneDist
 import Lib.LinearAlgebra.BilinearForm.Reflection
 import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Geometry.Manifold.Morse.Recognition.SurgeryHomology

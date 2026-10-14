@@ -9262,3 +9262,9 @@ is an evidence command rather than library content.
 
 #check @properlyDiscontinuousSMul_of_free_open
 #print axioms properlyDiscontinuousSMul_of_free_open
+
+
+/-! ## `Lib.Geometry.Hyperbolic.UpperHalfPlaneDist` -/
+
+#check @UpperHalfPlane.dist_lt_dist_iff
+#print axioms UpperHalfPlane.dist_lt_dist_iff

@@ -535,8 +535,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 /-! ## `Center.Native.Covering`, `Center.Native.CompactCore` -/
 
-#check @Center.Native.dist_lt_dist_iff
-#print axioms Center.Native.dist_lt_dist_iff
 #check @Center.Native.exists_dist_lt_of_not_mem_closedTile
 #print axioms Center.Native.exists_dist_lt_of_not_mem_closedTile
 #check @Center.Native.exists_min_dist_orbit

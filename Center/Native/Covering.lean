@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Center.Native.CuspStabilizer
+import Lib.Geometry.Hyperbolic.UpperHalfPlaneDist
 
 /-!
 # The translates of the fundamental quadrilateral cover `ℍ`
@@ -50,23 +51,6 @@ theorem isClosed_closedTile : IsClosed closedTile := by
   have h4 : IsClosed {z : ℍ | 2 ≤ normSq ((z : ℂ) + 1)} :=
     isClosed_le continuous_const (continuous_normSq.comp (hc.add continuous_const))
   exact h1.inter (h2.inter (h3.inter h4))
-
-/-! ## Comparing distances through `cosh` -/
-
-/-- `dist z p < dist z q` iff `|z - p|² im q < |z - q|² im p`. -/
-theorem dist_lt_dist_iff (z p q : ℍ) :
-    dist z p < dist z q ↔ normSq ((z : ℂ) - p) * q.im < normSq ((z : ℂ) - q) * p.im := by
-  have h := Real.cosh_lt_cosh (x := dist z p) (y := dist z q)
-  rw [abs_of_nonneg dist_nonneg, abs_of_nonneg dist_nonneg] at h
-  rw [← h, cosh_dist, cosh_dist, add_lt_add_iff_left, Complex.dist_eq, Complex.dist_eq,
-    Complex.sq_norm, Complex.sq_norm]
-  have hz := z.im_pos
-  have hp := p.im_pos
-  have hq := q.im_pos
-  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
-  constructor
-  · intro h; nlinarith
-  · intro h; nlinarith
 
 /-- A point of `ℍ` with given coordinates. -/
 def pt (a b : ℝ) (hb : 0 < b) : ℍ := ⟨(a : ℂ) + (b : ℂ) * Complex.I, by simpa using hb⟩
