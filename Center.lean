@@ -66,6 +66,8 @@ import Center.Native.Smooth.ToricCap
 import Center.Native.Smooth.Overlap
 import Center.Native.Smooth.OverlapInverse
 import Center.Native.Smooth.ClosedCenter
+import Center.Native.RegularLocus
+import Center.Native.RegularFibre
 
 /-!
 # `Center`: material specific to the center construction

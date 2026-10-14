@@ -74,6 +74,8 @@ import Center.Native.Smooth.ToricCap
 import Center.Native.Smooth.Overlap
 import Center.Native.Smooth.OverlapInverse
 import Center.Native.Smooth.ClosedCenter
+import Center.Native.RegularLocus
+import Center.Native.RegularFibre
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -893,3 +895,26 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ToricCap.capProjection_preimage_cuspPoint
 #check @Center.Native.ToricCap.centralFibre_eq_compl_range_collar
 #print axioms Center.Native.ToricCap.centralFibre_eq_compl_range_collar
+
+/-! ## `Center.Native.RegularLocus`, `Center.Native.RegularFibre` (round 11, item 28) -/
+
+#check @Center.Native.isOpen_regularLocus
+#print axioms Center.Native.isOpen_regularLocus
+#check @Center.Native.exists_isFreeOpen_subset
+#print axioms Center.Native.exists_isFreeOpen_subset
+#check @Center.Native.isQuotientCoveringMap_regularMk
+#print axioms Center.Native.isQuotientCoveringMap_regularMk
+#check @Center.Native.localTrivHomeo
+#print axioms Center.Native.localTrivHomeo
+#check @Center.Native.localTriv_image_slice
+#print axioms Center.Native.localTriv_image_slice
+#check @Center.Native.isLocalHomeomorph_toTorus
+#print axioms Center.Native.isLocalHomeomorph_toTorus
+#check @Center.Native.torus_stronglyLocallyContractibleSpace
+#print axioms Center.Native.torus_stronglyLocallyContractibleSpace
+#check @Center.Native.mem_range_inclusion_of_toricProjection_eq_coe
+#print axioms Center.Native.mem_range_inclusion_of_toricProjection_eq_coe
+#check @Center.Native.closedLocalTrivHomeo
+#print axioms Center.Native.closedLocalTrivHomeo
+#check @Center.Native.regularFibreHomeo
+#print axioms Center.Native.regularFibreHomeo
