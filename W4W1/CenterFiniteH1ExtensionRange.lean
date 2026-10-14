@@ -148,8 +148,7 @@ theorem splitFlatTorusHomeomorph_h1_secondCoordinate (j : Elliptic.Kind)
   rw [PeriodFamily.FlatTorus.coordinateH1_flatMarking]
   simp only [Elliptic.HigherHomology.matrixTorusHomeomorph]
   rw [SingularMayerVietoris.singularHomologyMap_one]
-  rw [PeriodTorusHigherHomology.coordinateH1_matrix_natural
-    (Elliptic.examplePeriod .four)]
+  rw [PeriodTorusHigherHomology.coordinateH1_matrix_natural]
   rw [productSuccH1_secondCoordinate, LinearEquiv.apply_symm_apply]
   cases j <;>
     simp [Elliptic.HigherHomology.twistBasisInvMatrix,

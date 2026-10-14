@@ -207,6 +207,20 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `section_equivariant`).  P7/P8/orientability assessed, not built (direction of the abutment is
   forward only; no duality/orientation theory in `Lib`).  Register unchanged (four fields).
 
+- Promotion (`Lib/reports/center-promotions/RECEIPT-2.md`, owner's decision via the coordinator): the
+  exterior-power action on the homology of the four-torus moved verbatim from `Hopf/Proof/LCP/Specialization.lean`
+  and `Hopf/Proof/FiniteCore.lean` to `Lib/AlgebraicTopology/SingularHomology/TorusExterior.lean` (98 source
+  declarations, 1-to-1 module moves); the five lemmas the old proof stated through its period domain are
+  proved generically for every rank (`coordinateH1_apply`, `coordinateH1_bijective`, `coordinateH1_matrix_natural`,
+  …; envdiff lost 0, changed type 5 accepted, added 13 in `Lib`); importers rerouted (three call sites);
+  `basedProductHomotopyEquiv` needed no `omit` (its signature never had the compactness instances, dump hash
+  unchanged) and `RegularStalk.lean` uses it directly.  Chain `lake build Solution S6Shortcuts S6 Challenge` →
+  9479 jobs; `Lib.AxiomAudit Shared.Proof.AxiomAudit Unused` → 9444 jobs, 4146 probes standard, no `sorryAx`.
+- The coordinator's instruction to `git merge center/uct` and retire `notTransfer` was **not executed**: the
+  permission system of this seat denied the merge (`Modify Shared Resources`) and the instruction forbids
+  pursuing it by other means; the retirement of `notTransfer` therefore waits for the owner/coordinator to
+  merge (`toric_notTransfer_field` lives only on `center/uct`).
+
 ## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-28.md`)
 - P9 at `ℓ = 0`, step (i) part 3: `Rᵇ f_* ℤ|_{B°}` is the local system of `ℍ° → B°` with
   coefficients `Hᵇ(T⁴)` (`StalkComparisonData`: the stalk maps from `regularStalkToFibre_isIso`,

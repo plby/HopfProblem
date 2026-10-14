@@ -10073,8 +10073,7 @@ theorem PeriodTorusCohomologyCup.coordinateTorusH2Coordinates_basis_pair (k : Fi
           (PeriodTorusHigherHomology.coordinatePeriodLoop 4
             (Pi.single (PeriodTorusTypeOneOne.coefficientPair k).2 1))) := by
     rw [PeriodTorusHigherHomologyExterior.squareBasis_apply,
-      PeriodTorusHigherHomology.coordinateTorusWedgeTwo_apply_ιMulti_periodLoops
-        (Elliptic.examplePeriod .four),
+      PeriodTorusHigherHomology.coordinateTorusWedgeTwo_apply_ιMulti_periodLoops,
       pairIndices_eq_coefficientPair]
     simp only [Function.comp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
       PeriodTorusHigherHomologyExterior.latticeBasis, Pi.basisFun_apply]

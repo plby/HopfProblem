@@ -63,6 +63,7 @@ Original source lines 104760--105221; see PROVENANCE.md.
 
 import Shared.Proof.LibShims
 import Hopf.Proof.Hurewicz
+import Lib.AlgebraicTopology.SingularHomology.TorusExterior
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
@@ -258,12 +259,6 @@ theorem TrianglePeriodFamilyHomologyAlgebra.overlapMap_mem_range_iff {H : Type*}
     apply (rowEquiv H).injective
     rw [row_overlapMap_column_symm, rowEquiv_apply, hbc]
 
-abbrev PeriodLattice :=
-  Fin 4 → ℤ
-
-abbrev LatticeMatrix :=
-  Matrix (Fin 4) (Fin 4) ℤ
-
 def T₁ : LatticeMatrix :=
   !![1, 0, -6, 2; 0, -1, 1, 1; 0, -1, 0, 1; 0, 0, 0, 1]
 
@@ -370,18 +365,6 @@ abbrev LocalSystemMatrices.Vec (n : ℕ) :=
 
 def LocalSystemMatrices.lastCoordinate : Vec 4 →ₗ[ℤ] ℤ :=
   LinearMap.proj 3
-
-def LocalSystemMatrices.pairIndices : Fin 6 → Fin 2 → Fin 4 :=
-  ![![0, 1], ![0, 2], ![0, 3], ![1, 2], ![1, 3], ![2, 3] ]
-
-def LocalSystemMatrices.exteriorSquare (T : LatticeMatrix) : Matrix (Fin 6) (Fin 6) ℤ :=
-  fun i j => (T.submatrix (pairIndices i) (pairIndices j)).det
-
-def LocalSystemMatrices.tripleIndices : Fin 4 → Fin 3 → Fin 4 :=
-  ![![0, 1, 2], ![0, 1, 3], ![0, 2, 3], ![1, 2, 3] ]
-
-def LocalSystemMatrices.exteriorCube (T : LatticeMatrix) : LatticeMatrix := fun i j =>
-  (T.submatrix (tripleIndices i) (tripleIndices j)).det
 
 def PeriodTorusHigherHomologyExterior.squareA₁ : Matrix (Fin 6) (Fin 6) ℤ :=
   LocalSystemMatrices.exteriorSquare A₁

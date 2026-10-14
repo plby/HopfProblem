@@ -8,6 +8,7 @@ import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantEvaluationBij
 import Lib.Topology.Sheaves.SingularCochainSheaf.Pullback.FiniteClosedPositive
 import Center.Native.RegularFibre
 import Center.Native.LerayPage
+import Lib.Topology.Sheaves.ConstantProductH1
 
 /-!
 # The stalk formula over the regular locus
@@ -99,25 +100,6 @@ theorem contractibleSpace_disc (z : ℍ) {r : ℝ} (hr : 0 < r) (hr' : r ≤ z.i
     (convex_ball (z : ℂ) r).contractibleSpace ⟨z, Metric.mem_ball_self hr⟩
   exact e.contractibleSpace
 
-/-! ## The fibre inclusion into a contractible product -/
-
-/-- The constant map at a point of a contractible space is homotopic to the identity. -/
-theorem const_homotopic_id (S : Type*) [TopologicalSpace S] [ContractibleSpace S] (s : S) :
-    (ContinuousMap.const S s).Homotopic (ContinuousMap.id S) := by
-  obtain ⟨p, hp⟩ := id_nullhomotopic S
-  have hsp : (ContinuousMap.const S s).Homotopic (ContinuousMap.const S p) :=
-    ContinuousMap.homotopic_const_iff.2 (PathConnectedSpace.joined s p)
-  exact hsp.trans hp.symm
-
-/-- The projection `S × X → X` from a contractible factor is a homotopy equivalence, with inverse
-the slice `x ↦ (s, x)`. -/
-def productHomotopyEquiv (S X : Type*) [TopologicalSpace S] [TopologicalSpace X]
-    [ContractibleSpace S] (s : S) : (S × X) ≃ₕ X where
-  toFun := ContinuousMap.snd
-  invFun := (ContinuousMap.const X s).prodMk (ContinuousMap.id X)
-  left_inv := (const_homotopic_id S s).prodMap (.refl (ContinuousMap.id X))
-  right_inv := .refl (ContinuousMap.id X)
-
 /-! ## The cofinal family of product neighbourhoods -/
 
 /-- The integral coefficients of the Leray page. -/
@@ -180,7 +162,8 @@ theorem cofinalEvaluation_bijective (ℓ : ℤ) {z : ℍ} (hz : z ∈ regularLoc
   have : LocallyConnectedSpace (TopCat.of W) := inferInstanceAs (LocallyConnectedSpace W)
   -- the fibre inclusion is the inverse of a homotopy equivalence `W ≃ₕ fibre`
   let e : W ≃ₕ Fibre f y :=
-    eW.toHomotopyEquiv.trans ((productHomotopyEquiv U₁ (Torus 4) u).trans eF.toHomotopyEquiv)
+    eW.toHomotopyEquiv.trans
+      ((TopCat.ConstantProductH1.basedProductHomotopyEquiv U₁ (Torus 4) u).trans eF.toHomotopyEquiv)
   have he : e.symm.toFun = (induced i W hW).hom := by
     apply ContinuousMap.ext
     intro x

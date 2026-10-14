@@ -3,6 +3,7 @@ import Lib.Topology.Homotopy.BasedDiskLifting
 import Lib.Topology.Homotopy.RelativeDiskLifting
 import Lib.Topology.Dimension.CubeBoundaryThree
 import Lib.Topology.Dimension.CubeBoundaryThreeLebesgue
+import Lib.AlgebraicTopology.SingularHomology.TorusExterior
 
 /-!
 # Per-export axiom audit for the reusable library
@@ -9344,3 +9345,26 @@ is an evidence command rather than library content.
 #print axioms UpperHalfPlane.contDiffOn_mobius
 #check @UpperHalfPlane.mobius_im_pos
 #print axioms UpperHalfPlane.mobius_im_pos
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.TorusExterior` -/
+
+#check @PeriodTorusHigherHomology.loopHomologyClass_coordinatePeriodLoop_add
+#print axioms PeriodTorusHigherHomology.loopHomologyClass_coordinatePeriodLoop_add
+#check @PeriodTorusHigherHomology.coordinateH1_apply
+#print axioms PeriodTorusHigherHomology.coordinateH1_apply
+#check @PeriodTorusHigherHomology.coordinateH1_bijective
+#print axioms PeriodTorusHigherHomology.coordinateH1_bijective
+#check @PeriodTorusHigherHomology.coordinateH1_matrix_natural
+#print axioms PeriodTorusHigherHomology.coordinateH1_matrix_natural
+#check @PeriodTorusHigherHomology.coordinateTorusWedgeTwoEquiv
+#print axioms PeriodTorusHigherHomology.coordinateTorusWedgeTwoEquiv
+#check @PeriodTorusHigherHomology.coordinateTorusWedgeThreeEquiv
+#print axioms PeriodTorusHigherHomology.coordinateTorusWedgeThreeEquiv
+#check @PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv_matrix
+#print axioms PeriodTorusHigherHomology.coordinateTorusH2ExteriorEquiv_matrix
+#check @PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv_matrix
+#print axioms PeriodTorusHigherHomology.coordinateTorusH3ExteriorEquiv_matrix
+#check @PeriodTorusHigherHomology.coordinateTorusH2Coordinates_matrix
+#print axioms PeriodTorusHigherHomology.coordinateTorusH2Coordinates_matrix
+#check @PeriodTorusHigherHomology.coordinateTorusH3Coordinates_matrix
+#print axioms PeriodTorusHigherHomology.coordinateTorusH3Coordinates_matrix
