@@ -334,6 +334,7 @@ import Lib.AlgebraicTopology.SingularHomology.PathClass
 import Lib.AlgebraicTopology.SingularHomology.CirclePaths
 import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
 import Lib.AlgebraicTopology.SingularHomology.FirstHurewicz
+import Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.AlgebraicTopology.SingularHomology.LocalDegreeNeighborhoods
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient

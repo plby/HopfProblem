@@ -9298,3 +9298,9 @@ is an evidence command rather than library content.
 #print axioms MonoidHom.ofOp
 #check @Subgroup.unop_normal
 #print axioms Subgroup.unop_normal
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.SimplyConnectedFirstHomology` -/
+
+#check @SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
+#print axioms SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected

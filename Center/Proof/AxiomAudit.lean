@@ -724,8 +724,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspData.simplyConnectedSpace_zero
 #check @Center.Native.Placeholders.receipts
 #print axioms Center.Native.Placeholders.receipts
-#check @Center.Native.SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
-#print axioms Center.Native.SingularMayerVietoris.singularHomology_one_subsingleton_of_simplyConnected
 #check @Center.Native.ClosedCenter.Receipts.of_homology
 #print axioms Center.Native.ClosedCenter.Receipts.of_homology
 
