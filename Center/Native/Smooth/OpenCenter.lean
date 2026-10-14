@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib
-import Center.Native.Smooth.QuotientManifold
+import Lib.Topology.Covering.Quotient
 import Center.Native.CuspEndFundamentalGroup
 
 /-!
@@ -16,7 +16,7 @@ The total space `ℍ × ℝ⁴` is an open subset of `ℂ³ = ModelSpace` throug
 lift `(z, v) ↦ (g · z, A v + c)` (`Center/Native/DeckGroupStructure.lean`) with `g ∈ Γ` acting by
 a Möbius transformation of `SL(2, ℝ)`, so it is smooth in the chart; the deck action being free
 and properly discontinuous (`isQuotientCoveringMap_openCenterMk`), the open center inherits the
-quotient manifold structure of `Center/Native/Smooth/QuotientManifold.lean`
+quotient manifold structure of `Lib/Topology/Covering/Quotient.lean`
 (`Lib`'s `CoveringQuotient.chartedSpace`).
 
 Towards placeholder P4 (`Center/Native/Smooth/ClosedCenter.lean`).
@@ -270,11 +270,11 @@ instance instChartedSpaceOpenCenter : ChartedSpace ModelSpace OpenCenter :=
   CoveringQuotient.chartedSpace (E := ModelSpace) isQuotientCoveringMap_openCenterMk
 
 instance instIsManifoldOpenCenter : IsManifold (modelWithCornersSelf ℝ ModelSpace) ∞ OpenCenter :=
-  QuotientManifold.isManifold isQuotientCoveringMap_openCenterMk ∞ contMDiff_deck_smul
+  CoveringQuotient.isManifold isQuotientCoveringMap_openCenterMk ∞ contMDiff_deck_smul
 
 theorem contMDiff_openCenterMk :
     ContMDiff (modelWithCornersSelf ℝ ModelSpace) (modelWithCornersSelf ℝ ModelSpace) ∞ openCenterMk :=
-  QuotientManifold.contMDiff_project isQuotientCoveringMap_openCenterMk ∞ contMDiff_deck_smul
+  CoveringQuotient.contMDiff_project isQuotientCoveringMap_openCenterMk ∞ contMDiff_deck_smul
 
 end Center.Native
 

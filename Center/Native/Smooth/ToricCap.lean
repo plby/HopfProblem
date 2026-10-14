@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib
-import Center.Native.Smooth.QuotientManifold
+import Lib.Topology.Covering.Quotient
 import Center.Native.Smooth.OpenCenter
 import Center.Native.ToricCap.Freeness
 
@@ -17,7 +17,7 @@ whose transitions are the monomial maps `transition σ σ'` on the open domains 
 `Y` is a real-smooth manifold modelled on `ModelSpace = ℂ³` (`Threefold.instIsManifold`).  The
 tube `Y_{<1}` is an open subset, the deck translations `deckAct μ` are the identity in charts
 (`deckAct_chart`), hence smooth, and the cap is the quotient manifold
-(`Center/Native/Smooth/QuotientManifold.lean`, with `Lib`'s `CoveringQuotient.chartedSpace`).
+(`Lib/Topology/Covering/Quotient.lean`, `CoveringQuotient.chartedSpace`).
 
 Towards placeholder P4 (`Center/Native/Smooth/ClosedCenter.lean`).
 -/
@@ -222,11 +222,11 @@ instance Cap.instChartedSpace : ChartedSpace ModelSpace Cap :=
   CoveringQuotient.chartedSpace (E := ModelSpace) isQuotientCoveringMap_capMk
 
 instance Cap.instIsManifold : IsManifold (modelWithCornersSelf ℝ ModelSpace) ∞ Cap :=
-  QuotientManifold.isManifold isQuotientCoveringMap_capMk ∞ contMDiff_tube_smul
+  CoveringQuotient.isManifold isQuotientCoveringMap_capMk ∞ contMDiff_tube_smul
 
 theorem contMDiff_capMk :
     ContMDiff (modelWithCornersSelf ℝ ModelSpace) (modelWithCornersSelf ℝ ModelSpace) ∞ capMk :=
-  QuotientManifold.contMDiff_project isQuotientCoveringMap_capMk ∞ contMDiff_tube_smul
+  CoveringQuotient.contMDiff_project isQuotientCoveringMap_capMk ∞ contMDiff_tube_smul
 
 end Center.Native.ToricCap
 

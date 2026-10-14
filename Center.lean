@@ -61,7 +61,6 @@ import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
 import Center.Native.ToricCap.CentralFibre
-import Center.Native.Smooth.QuotientManifold
 import Center.Native.Smooth.OpenCenter
 import Center.Native.Smooth.ToricCap
 import Center.Native.Smooth.Overlap

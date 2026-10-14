@@ -252,7 +252,7 @@ theorem contMDiffOn_transitionLR :
         ((toricCuspData R hR).toCuspCapData.shearedCollar 0))
       (range (toricCuspData R hR).toCuspCapData.cuspEnd) := by
   have hR0 : 0 < R := lt_of_lt_of_le one_half_pos hR
-  refine QuotientManifold.contMDiffOn_of_comp_of_image isQuotientCoveringMap_openCenterMk
+  refine CoveringQuotient.contMDiffOn_of_comp_of_image isQuotientCoveringMap_openCenterMk
     (modelWithCornersSelf ℝ ModelSpace) ∞ contMDiff_deck_smul
     (toricCuspData R hR).toCuspCapData.cuspEnd_isOpenEmbedding.isOpen_range (isOpen_horoSet R)
     (range_cuspEnd R hR0).symm ?_

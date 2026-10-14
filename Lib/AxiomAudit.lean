@@ -8820,3 +8820,11 @@ is an evidence command rather than library content.
 #print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_map
 #check @IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
 #print axioms IsQuotientCoveringMap.fundamentalGroupToMulOpposite_mapOfEq
+
+
+/-! ## `Lib.Topology.Covering.Quotient (field-generic smooth structure)` -/
+
+#check @CoveringQuotient.isManifold
+#print axioms CoveringQuotient.isManifold
+#check @CoveringQuotient.contMDiffOn_of_comp_of_image
+#print axioms CoveringQuotient.contMDiffOn_of_comp_of_image

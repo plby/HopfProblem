@@ -68,7 +68,6 @@ import Center.Native.ToricCap.SimplyConnected
 import Center.Native.ToricCap.FundamentalGroup
 import Center.Native.ToricCap.CuspData
 import Center.Native.ToricCap.CentralFibre
-import Center.Native.Smooth.QuotientManifold
 import Lib.Geometry.Manifold.Gluing.OpenEmbedding
 import Center.Native.Smooth.OpenCenter
 import Center.Native.Smooth.ToricCap
@@ -861,10 +860,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 /-! ## `Center.Native.Smooth`: the smooth structure of `X_0` (round 10, P4 discharged) -/
 
-#check @Center.Native.QuotientManifold.isManifold
-#print axioms Center.Native.QuotientManifold.isManifold
-#check @Center.Native.QuotientManifold.contMDiffOn_of_comp_of_image
-#print axioms Center.Native.QuotientManifold.contMDiffOn_of_comp_of_image
 #check @Center.Native.instIsManifoldTotal
 #print axioms Center.Native.instIsManifoldTotal
 #check @Center.Native.contMDiff_deck_smul

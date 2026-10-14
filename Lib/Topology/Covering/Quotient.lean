@@ -10,7 +10,11 @@ import Mathlib
   Quotient covers: the quotient of a space by a properly discontinuous group of
   local homeomorphisms is a covering map, the discreteness of the fiber
   difference set, and the induced smooth structure (Forster, Lectures on Riemann
-  Surfaces, Sections 1-3).
+  Surfaces, Sections 1-3).  The smooth-structure statements `CoveringQuotient.contMDiffOn_lift`,
+  `contDiffOn_transition`, `isManifold`, `contMDiff_project`, `contMDiff_of_comp`,
+  `contMDiffOn_of_comp` are stated over an arbitrary nontrivially normed field `𝕜` (generalised from
+  `ℂ` on 2026-10-14, proofs unchanged; the restatement `Center/Native/Smooth/QuotientManifold.lean`
+  was deleted), and `contMDiffOn_of_comp_of_image` came from the same module.
 -/
 
 
@@ -84,14 +88,14 @@ theorem CoveringQuotient.project_localInverse {M Q G : Type*} [TopologicalSpace 
   hq.isCoveringMap.isLocalHomeomorph.apply_localInverseAt_of_mem hy
 
 /-- A quotient map is smooth when every deck transformation is smooth. -/
-theorem CoveringQuotient.contMDiffOn_lift {E M Q G : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
+theorem CoveringQuotient.contMDiffOn_lift {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
     [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G) (n : ℕ∞ω)
     (hG :
       ∀ g : G,
-        ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (fun x : M => g • x))
+        ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (fun x : M => g • x))
     (a : M) :
-    ContMDiffOn (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (localInverse hq a ∘ q)
+    ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (localInverse hq a ∘ q)
       (q ⁻¹' (localInverse hq a).source) := by
   intro x hx
   have hcont : ContinuousAt (localInverse hq a ∘ q) x :=
@@ -160,15 +164,15 @@ theorem CoveringQuotient.transition_eq {E M Q G : Type*} [NormedAddCommGroup E]
   rfl
 
 /-- Quotient chart transitions are smooth when deck transformations are smooth. -/
-theorem CoveringQuotient.contDiffOn_transition {E M Q G : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
+theorem CoveringQuotient.contDiffOn_transition {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
     [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G) (n : ℕ∞ω)
-    [IsManifold (modelWithCornersSelf ℂ E) n M]
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M]
     (hG :
       ∀ g : G,
-        ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (fun x : M => g • x))
+        ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (fun x : M => g • x))
     (x y : Q) :
-    ContDiffOn ℂ n ((chart (E := E) hq x).symm.trans (chart (E := E) hq y))
+    ContDiffOn 𝕜 n ((chart (E := E) hq x).symm.trans (chart (E := E) hq y))
       ((chart (E := E) hq x).symm.trans (chart (E := E) hq y)).source := by
   intro z hz
   have hza : z ∈ (chartAt E (representative hq x)).target := hz.1.1
@@ -185,7 +189,7 @@ theorem CoveringQuotient.contDiffOn_transition {E M Q G : Type*} [NormedAddCommG
       (((localInverse hq (representative hq y)).open_source.preimage hq.continuous).mem_nhds hy.1)
   have hc := ((contMDiffAt_iff_of_mem_source ha hb).mp hmid).2
   have hc' :
-    ContDiffAt ℂ n
+    ContDiffAt 𝕜 n
       (chartAt E (representative hq y) ∘
         (localInverse hq (representative hq y) ∘ q) ∘ (chartAt E (representative hq x)).symm)
       z := by
@@ -195,30 +199,31 @@ theorem CoveringQuotient.contDiffOn_transition {E M Q G : Type*} [NormedAddCommG
   exact hc'.contDiffWithinAt
 
 /-- The quotient of a manifold by a smooth quotient covering is a manifold. -/
-theorem CoveringQuotient.isManifold {E M Q G : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-    [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G] [MulAction G M]
-    {q : M → Q} (hq : IsQuotientCoveringMap q G) (n : ℕ∞ω)
-    [IsManifold (modelWithCornersSelf ℂ E) n M]
+theorem CoveringQuotient.isManifold {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M]
+    [TopologicalSpace Q] [Group G] [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+    (n : ℕ∞ω)
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M]
     (hG :
       ∀ g : G,
-        ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (fun x : M => g • x)) :
+        ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (fun x : M => g • x)) :
     letI := chartedSpace (E := E) hq
-    IsManifold (modelWithCornersSelf ℂ E) n Q := by
+    IsManifold (modelWithCornersSelf 𝕜 E) n Q := by
   let := chartedSpace (E := E) hq
   apply isManifold_of_contDiffOn
   rintro e e' ⟨x, rfl⟩ ⟨y, rfl⟩
   simpa using contDiffOn_transition hq n hG x y
 
 /-- The covering projection is smooth for the quotient chart structure. -/
-theorem CoveringQuotient.contMDiff_project {E M Q G : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
+theorem CoveringQuotient.contMDiff_project {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
     [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G) (n : ℕ∞ω)
-    [IsManifold (modelWithCornersSelf ℂ E) n M]
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M]
     (hG :
       ∀ g : G,
-        ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (fun x : M => g • x)) :
+        ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (fun x : M => g • x)) :
     letI := chartedSpace (E := E) hq
-    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n q := by
+    ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n q := by
   let := chartedSpace (E := E) hq
   let := isManifold hq n hG
   intro x
@@ -228,48 +233,48 @@ theorem CoveringQuotient.contMDiff_project {E M Q G : Type*} [NormedAddCommGroup
       (((localInverse hq (representative hq (q x))).open_source.preimage hq.continuous).mem_nhds
         hy.1)
   have hc :
-    ContMDiffAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n
+    ContMDiffAt (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n
       (chartAt E (representative hq (q x))) (localInverse hq (representative hq (q x)) (q x)) := by
     simpa [extChartAt, OpenPartialHomeomorph.extend] using
-      (contMDiffAt_extChartAt' (I := modelWithCornersSelf ℂ E) (n := n) hy.2)
+      (contMDiffAt_extChartAt' (I := modelWithCornersSelf 𝕜 E) (n := n) hy.2)
   apply
-    (contMDiffAt_iff_target_of_mem_source (I := modelWithCornersSelf ℂ E) (I' :=
-        modelWithCornersSelf ℂ E) (mem_chart_source E (q x))).mpr
+    (contMDiffAt_iff_target_of_mem_source (I := modelWithCornersSelf 𝕜 E) (I' :=
+        modelWithCornersSelf 𝕜 E) (mem_chart_source E (q x))).mpr
   refine ⟨hq.continuous.continuousAt, ?_⟩
   have hchart : chartAt E (q x) = chart (E := E) hq (q x) := rfl
   simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chart, Function.comp_def] using
     hc.comp x hmid
 
 /-- A map out of the quotient is smooth when its lift is. -/
-theorem CoveringQuotient.contMDiff_of_comp {E M Q G : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
+theorem CoveringQuotient.contMDiff_of_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
     [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G) {F H N : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace H] [TopologicalSpace N]
-    [ChartedSpace H N] (I : ModelWithCorners ℂ F H) (n : ℕ∞ω)
-    [IsManifold (modelWithCornersSelf ℂ E) n M] {f : Q → N}
-    (hf : ContMDiff (modelWithCornersSelf ℂ E) I n (f ∘ q)) :
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H] [TopologicalSpace N]
+    [ChartedSpace H N] (I : ModelWithCorners 𝕜 F H) (n : ℕ∞ω)
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M] {f : Q → N}
+    (hf : ContMDiff (modelWithCornersSelf 𝕜 E) I n (f ∘ q)) :
     letI := chartedSpace (E := E) hq
-    ContMDiff (modelWithCornersSelf ℂ E) I n f := by
+    ContMDiff (modelWithCornersSelf 𝕜 E) I n f := by
   let := chartedSpace (E := E) hq
   intro x
   rw [contMDiffAt_iff_source]
   have hx : x ∈ (chart (E := E) hq x).source := mem_chart_source E x
   have hsrc :=
-    (contMDiffAt_iff_source_of_mem_source (I := modelWithCornersSelf ℂ E) (I' := I) hx.2).mp
+    (contMDiffAt_iff_source_of_mem_source (I := modelWithCornersSelf 𝕜 E) (I' := I) hx.2).mp
       (hf.contMDiffAt (x := localInverse hq (representative hq x) x))
   have hchart : chartAt E x = chart (E := E) hq x := rfl
   simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chart, Function.comp_def] using hsrc
 
 /-- A map out of the quotient is smooth on a set when its lift is. -/
-theorem CoveringQuotient.contMDiffOn_of_comp {E M Q G : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
+theorem CoveringQuotient.contMDiffOn_of_comp {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M] [TopologicalSpace Q] [Group G]
     [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G) {F H N : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace H] [TopologicalSpace N]
-    [ChartedSpace H N] (I : ModelWithCorners ℂ F H) (n : ℕ∞ω)
-    [IsManifold (modelWithCornersSelf ℂ E) n M] {f : Q → N} {U : Set Q} (hU : IsOpen U)
-    (hf : ContMDiffOn (modelWithCornersSelf ℂ E) I n (f ∘ q) (q ⁻¹' U)) :
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H] [TopologicalSpace N]
+    [ChartedSpace H N] (I : ModelWithCorners 𝕜 F H) (n : ℕ∞ω)
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M] {f : Q → N} {U : Set Q} (hU : IsOpen U)
+    (hf : ContMDiffOn (modelWithCornersSelf 𝕜 E) I n (f ∘ q) (q ⁻¹' U)) :
     letI := chartedSpace (E := E) hq
-    ContMDiffOn (modelWithCornersSelf ℂ E) I n f U := by
+    ContMDiffOn (modelWithCornersSelf 𝕜 E) I n f U := by
   let := chartedSpace (E := E) hq
   intro x hxU
   apply ContMDiffAt.contMDiffWithinAt
@@ -281,9 +286,38 @@ theorem CoveringQuotient.contMDiffOn_of_comp {E M Q G : Type*} [NormedAddCommGro
     exact hxU
   have hf' := hf.contMDiffAt ((hU.preimage hq.continuous).mem_nhds hpre)
   have hsrc :=
-    (contMDiffAt_iff_source_of_mem_source (I := modelWithCornersSelf ℂ E) (I' := I) hx.2).mp hf'
+    (contMDiffAt_iff_source_of_mem_source (I := modelWithCornersSelf 𝕜 E) (I' := I) hx.2).mp hf'
   have hchart : chartAt E x = chart (E := E) hq x := rfl
   simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chart, Function.comp_def] using hsrc
+
+/-- A map out of the quotient is smooth on an open set when its lift is smooth on a set of lifts
+covering it, provided the deck transformations are smooth: the lift is smooth near every point
+of the preimage after a deck transformation. -/
+theorem CoveringQuotient.contMDiffOn_of_comp_of_image {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E M Q G : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace M] [ChartedSpace E M]
+    [TopologicalSpace Q] [Group G] [MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+    {F H N : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H]
+    [TopologicalSpace N] [ChartedSpace H N] (I : ModelWithCorners 𝕜 F H) (n : ℕ∞ω)
+    [IsManifold (modelWithCornersSelf 𝕜 E) n M]
+    (hG : ∀ g : G,
+      ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (fun x : M => g • x))
+    {f : Q → N} {U : Set Q} (hU : IsOpen U) {S : Set M} (hS : IsOpen S) (hSU : q '' S = U)
+    (hf : ContMDiffOn (modelWithCornersSelf 𝕜 E) I n (f ∘ q) S) :
+    letI := CoveringQuotient.chartedSpace (E := E) hq
+    ContMDiffOn (modelWithCornersSelf 𝕜 E) I n f U := by
+  refine contMDiffOn_of_comp hq I n hU ?_
+  intro x hx
+  obtain ⟨x', hx', hxx'⟩ : q x ∈ q '' S := hSU ▸ hx
+  obtain ⟨g, rfl⟩ := hq.apply_eq_iff_mem_orbit.mp hxx'.symm
+  have h1 : ContMDiffAt (modelWithCornersSelf 𝕜 E) I n (f ∘ q) x' :=
+    hf.contMDiffAt (hS.mem_nhds hx')
+  have h2 : ContMDiffAt (modelWithCornersSelf 𝕜 E) I n ((f ∘ q) ∘ fun y => g⁻¹ • y) (g • x') := by
+    have h1' : ContMDiffAt (modelWithCornersSelf 𝕜 E) I n (f ∘ q) (g⁻¹ • g • x') := by
+      simpa using h1
+    exact h1'.comp (g • x') (hG g⁻¹).contMDiffAt
+  refine (h2.congr_of_eventuallyEq ?_).contMDiffWithinAt
+  exact Filter.Eventually.of_forall fun y => by
+    simp [Function.comp, hq.map_smul]
 
 /-- Local inverses of the covering are holomorphic. -/
 theorem CoveringQuotient.localInverse_holomorphic {E M Q G : Type*} [NormedAddCommGroup E]
