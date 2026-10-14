@@ -79,6 +79,9 @@ import Center.Native.RegularFibre
 import Center.Native.RegularStalk
 import Center.Native.RegularConnected
 import Center.Native.TorusCohomologyAction
+import Center.Native.RegularStalkMap
+import Center.Native.RegularLocalConstancy
+import Center.Native.RegularLocalSystem
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -945,3 +948,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.continuous_torusAction
 #check @Center.Native.torusCohomologyAction
 #print axioms Center.Native.torusCohomologyAction
+
+/-! ## `Center.Native.RegularStalkMap`, `RegularLocalConstancy`, `RegularLocalSystem` (round 11, item 29) -/
+
+#check @Center.Native.isQuotientCoveringMap_regularMkOpen
+#print axioms Center.Native.isQuotientCoveringMap_regularMkOpen
+#check @Center.Native.stalkMap_isIso
+#print axioms Center.Native.stalkMap_isIso
+#check @Center.Native.stalkMap_smul
+#print axioms Center.Native.stalkMap_smul
+#check @Center.Native.stalkMap_germ_isLocallyConstant
+#print axioms Center.Native.stalkMap_germ_isLocallyConstant
+#check @Center.Native.comparisonHom_isIso
+#print axioms Center.Native.comparisonHom_isIso
+#check @Center.Native.regularSectionsEquivInvariants
+#print axioms Center.Native.regularSectionsEquivInvariants
