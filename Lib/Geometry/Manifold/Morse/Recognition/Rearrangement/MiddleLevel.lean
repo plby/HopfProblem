@@ -7,6 +7,9 @@ module
 
 public import Mathlib
 public import Lib.Geometry.Manifold.Morse.Rearrangement.LevelConnectedness
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Path connectedness of the middle level in dimension six (proof-specific)
 

@@ -76,12 +76,12 @@ import Lib.Geometry.Manifold.Morse.SurgeryHomology
 import Lib.Geometry.Manifold.Morse.SurgeryWindows.Hemisphere
 import Lib.Geometry.Manifold.Morse.SurgeryWindows.SurgeryData
 import Lib.Geometry.Manifold.Morse.SurgeryWindows.Windows
-import Shared.Proof.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.CutTransport
+import Lib.Geometry.Manifold.Morse.Recognition.MiddleBlocks
 import Shared.Proof.SphereTopology
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
@@ -101,7 +101,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension
@@ -160,7 +160,7 @@ import Lib.AlgebraicTopology.Hurewicz.CubeSphere
 import Lib.AlgebraicTopology.Hurewicz.Naturality
 import Shared.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Lib.Topology.Homotopy.CellFilling
-import Shared.Proof.Recognition.MorseCancellation
+import Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.Geometry.Manifold.Morse.CellStructure

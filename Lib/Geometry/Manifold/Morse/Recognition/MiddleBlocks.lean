@@ -6,13 +6,16 @@ Authors: Fabian Franz
 import Mathlib
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.Geometry.Manifold.Morse.AdaptedWindows
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
 import Lib.Geometry.Manifold.Morse.BeltCancellation
-import Shared.Proof.Geometry.Manifold.Morse.BeltCancellation
+import Lib.Geometry.Manifold.Morse.Recognition.BeltCancellation
 import Lib.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.CutTransport
+import Lib.Geometry.Manifold.Morse.Recognition.CutTransport
 import Lib.Geometry.Manifold.Morse.EqualRangeHomology
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Middle blocks of adapted Morse windows (proof-specific)
 

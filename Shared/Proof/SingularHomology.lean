@@ -83,7 +83,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Topology.MappingTorus.Wang
 import Lib.Geometry.Manifold.Morse.CircleGluing
 import Lib.Geometry.Manifold.Whitney.AnnularExtension

@@ -9,6 +9,9 @@ public import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 public import Lib.AlgebraicTopology.SingularHomology.SphereHomology
 public import Lib.AlgebraicTopology.SingularHomology.HomotopyInvariance
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Homotopy six-sphere data: connectivity and homology vanishing (proof-specific)
 

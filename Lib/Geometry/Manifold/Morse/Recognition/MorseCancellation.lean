@@ -61,7 +61,6 @@ Move-only extraction from HopfProblem Solution.lean at 9ac8a456b526527837d7082ff
 Original source lines 237525--248758; see PROVENANCE.md.
 -/
 
-import Shared.Proof.LibShims
 import Lib.AlgebraicTopology.SingularHomology.LocalDegreeNeighborhoods
 import Lib.AlgebraicTopology.SingularHomology.MayerVietoris.Sequence
 import Lib.AlgebraicTopology.SingularHomology.MayerVietoris.SingularHomology
@@ -99,11 +98,11 @@ import Lib.Geometry.Manifold.Transversality.Transverse
 import Lib.Geometry.Manifold.Whitney.CleanStrips.SphereNormal
 import Lib.Topology.MappingTorus.Wang
 import Lib.Geometry.Manifold.Morse.OrderedCancellation.BeltTube
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryHomology
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryHomology
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.BeltIntersections
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
@@ -112,7 +111,7 @@ import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.WhitneyEmbedding
 import Lib.Geometry.Manifold.VectorBundle.ProjectionBundle
 import Lib.Geometry.Manifold.Transversality.Basic
-import Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.MiddleLevel
 import Mathlib
 import Lib.Combinatorics.IndexDisorder
 import Lib.Topology.Homotopy.HandleRetraction
@@ -125,7 +124,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension
@@ -189,9 +188,9 @@ import Lib.LinearAlgebra.Matrix.TransvectionReduction
 import Lib.Algebra.Module.IntegerPresentation
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.BeltCancellation
-import Shared.Proof.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.BeltCancellation
+import Lib.Geometry.Manifold.Morse.Recognition.CutTransport
+import Lib.Geometry.Manifold.Morse.Recognition.MiddleBlocks
 
 set_option maxSynthPendingDepth 3
 
@@ -206,6 +205,9 @@ universe u v
 
 noncomputable section
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-! The Morse-cancellation part of `Hopf/Recognition.lean` (lines 390–3985 of that file at
 `c5e216c6`), moved verbatim to `Shared/Proof/` because both the old proof and the native center's
 `W2 → W1` arrow (`W4W1/CarrierCircuit.lean`) use it; declarations, names and namespaces are
@@ -294,7 +296,7 @@ theorem ManifoldMorse.MorseSurgeryData.indexThreeAttachingClass_parametrized {E 
           (SphereCoordinates.standardParametrization d.chart.NegativeCoordinates
               2).toHomeomorph.toHomotopyEquiv.toFun)
         2 (SphereHomology.unitSphereTopClass 1) := by
-  rw [PeriodTorusHigherHomology.singularHomologyMap_comp]
+  rw [SingularHomology.singularHomologyMap_comp]
   rfl
 
 
@@ -319,7 +321,7 @@ theorem AdaptedWindows.native_attaching_class_of_flow_section {E M : Type} [Norm
   have hh :=
     S.level_transport_homotopic_in_sublevel hf hab ha
       (MorseCancellation.nativeIndexThreeAttachingSphere S p hp) γ horbit
-  have hm := PeriodTorusHigherHomology.homotopic_homologyMap hh 2
+  have hm := SingularHomology.homotopic_homologyMap hh 2
   have hparam :
     SingularMayerVietoris.singularHomologyMap
         ((MorseCancellation.levelSublevelMap f (le_refl (S.toSurgeryWindows.lower p))).comp
@@ -330,7 +332,7 @@ theorem AdaptedWindows.native_attaching_class_of_flow_section {E M : Type} [Norm
     (S.data p).indexThreeAttachingClass_parametrized.symm
   rw [← hparam, hm]
   rw [MorseCancellation.middleSectionClass, ← LinearMap.comp_apply, ←
-    PeriodTorusHigherHomology.singularHomologyMap_comp]
+    SingularHomology.singularHomologyMap_comp]
   rfl
 
 theorem AdaptedWindows.exists_core_inclusion_homology_comparison {E M : Type}
@@ -353,7 +355,7 @@ theorem AdaptedWindows.exists_core_inclusion_homology_comparison {E M : Type}
             k a := by
   obtain ⟨B, hB⟩ := S.exists_native_core_inclusion_equiv hf p
   let d := S.data p
-  let A := PeriodTorusHigherHomology.homotopyEquivHomologyEquiv B k
+  let A := SingularHomology.homotopyEquivHomologyEquiv B k
   let old :=
     (⟨Subtype.val, continuous_subtype_val⟩ :
       C((d.coreCellPresentation hf.continuous).old,
@@ -373,8 +375,8 @@ theorem AdaptedWindows.exists_core_inclusion_homology_comparison {E M : Type}
           (SingularMayerVietoris.singularHomologyMap
             (d.cellOldHomeomorph hf.continuous).toHomotopyEquiv.toFun k a)) =
       _
-  rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp, ←
-    LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp, hmaps]
+  rw [← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp, ←
+    LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp, hmaps]
   rfl
 
 theorem AdaptedWindows.native_sublevel_inclusion_exact {E M : Type} [NormedAddCommGroup E]
@@ -560,7 +562,7 @@ theorem AdaptedWindows.finite_middle_inclusion_relations {E M : Type} [NormedAdd
           SingularMayerVietoris.singularHomologyMap (ContinuousMap.id { y : M // f y ≤ cut 0 })
               2 =
             _
-        exact PeriodTorusHigherHomology.singularHomologyMap_id _ _
+        exact SingularHomology.singularHomologyMap_id _ _
       constructor
       · rw [hid]
         exact Function.surjective_id
@@ -1239,15 +1241,15 @@ theorem AdaptedWindows.exists_passage_derivative_class_addition {E M : Type}
     ((D.comp (MorseCancellation.nativeUpperMeridianInComplement S p w σ hσ)).comp β).Homotopic
       ((S.data p).surgery.attachingSphere.comp β) :=
     (hmeridian w σ hσ).comp (ContinuousMap.Homotopic.refl β)
-  have hlinkMap := PeriodTorusHigherHomology.homotopic_homologyMap (hDlink.trans hatt) 2
+  have hlinkMap := SingularHomology.homotopic_homologyMap (hDlink.trans hatt) 2
   have hderivativeMap :
     SingularMayerVietoris.singularHomologyMap ((S.data p).surgery.attachingSphere.comp β) 2 =
       SingularMayerVietoris.singularHomologyMap
         ((S.data p).surgery.attachingSphere.comp
           (LinearSphereAction.sphereMap L.toContinuousLinearMap L.injective))
         2 := by
-    rw [PeriodTorusHigherHomology.singularHomologyMap_comp,
-      PeriodTorusHigherHomology.singularHomologyMap_comp, hβ]
+    rw [SingularHomology.singularHomologyMap_comp,
+      SingularHomology.singularHomologyMap_comp, hβ]
   refine ⟨D, horbit, hunique, ?_⟩
   have hh := hrelation ε hε hεx
   change
@@ -1618,8 +1620,8 @@ theorem AdaptedWindows.prescribed_passage_actual_endpoint_classes {E M : Type}
                 C((Hemisphere.Sphere 2),
                   Metric.sphere (0 : (S.data q).chart.NegativeCoordinates) 1)))
             2
-    rw [PeriodTorusHigherHomology.singularHomologyMap_comp,
-      PeriodTorusHigherHomology.singularHomologyMap_comp, hunit]
+    rw [SingularHomology.singularHomologyMap_comp,
+      SingularHomology.singularHomologyMap_comp, hunit]
     apply LinearMap.ext
     intro a
     exact
@@ -2847,8 +2849,8 @@ theorem OnePointCover.overlapHomologyEquiv_symm_include {N : Type} [NormedAddCom
         (SingularMayerVietoris.singularHomologyMap overlapHomeomorph.toHomotopyEquiv.toFun k a) =
       SingularMayerVietoris.singularHomologyMap PuncturedRadial.toSphere k a := by
   change
-    (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (overlapSphereEquiv r hr) k).symm _ = _
-  rw [PeriodTorusHigherHomology.homotopyEquivHomologyEquiv_symm_apply]
+    (SingularHomology.homotopyEquivHomologyEquiv (overlapSphereEquiv r hr) k).symm _ = _
+  rw [SingularHomology.homotopyEquivHomologyEquiv_symm_apply]
   have heq :
     (overlapSphereEquiv (N := N) r hr).symm.toFun.comp overlapHomeomorph.toHomotopyEquiv.toFun =
       PuncturedRadial.toSphere := by
@@ -2856,7 +2858,7 @@ theorem OnePointCover.overlapHomologyEquiv_symm_include {N : Type} [NormedAddCom
     intro x
     change PuncturedRadial.toSphere (overlapHomeomorph.symm (overlapHomeomorph x)) = _
     rw [Homeomorph.symm_apply_apply]
-  rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp, heq]
+  rw [← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp, heq]
 
 attribute [local instance 100] Classical.propDecidable in
 def ManifoldMorse.MorseSurgeryData.collapseComponentConnecting {E M : Type}
@@ -2881,7 +2883,7 @@ def ManifoldMorse.MorseSurgeryData.collapseLocalClass {E M : Type} [NormedAddCom
     (a : SingularMayerVietoris.SingularHomology (Hemisphere.Sphere m) (k + 1))
     (i : d.beltIntersectionPoints m g) :
     SingularMayerVietoris.SingularHomology (Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1) k :=
-  (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv i) k).symm
+  (SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv i) k).symm
     (d.collapseComponentConnecting m g D k a i)
 
 attribute [local instance 100] Classical.propDecidable in
@@ -2928,10 +2930,10 @@ theorem ManifoldMorse.MorseSurgeryData.collapseConnecting_sum_boundaries {E M : 
     SingularMayerVietoris.singularHomologyMap (D.overlapSphereEquiv i).toFun k
         (d.collapseLocalClass m g D k a i) =
       d.collapseComponentConnecting m g D k a i :=
-    (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv i)
+    (SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv i)
           k).apply_symm_apply
       _
-  rw [← h, ← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp,
+  rw [← h, ← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp,
     d.collapseOverlapMap_sphereEquiv hf m g D i]
 
 attribute [local instance 100] Classical.propDecidable in
@@ -2956,9 +2958,9 @@ theorem ManifoldMorse.MorseSurgeryData.collapseSphereConnecting_sum {E M : Type}
   rw [d.collapseConnecting_sum_boundaries hf m g D k a, map_sum]
   apply Finset.sum_congr rfl
   intro i _
-  rw [PeriodTorusHigherHomology.singularHomologyMap_comp, LinearMap.comp_apply,
+  rw [SingularHomology.singularHomologyMap_comp, LinearMap.comp_apply,
     OnePointCover.overlapHomologyEquiv_symm_include]
-  rw [← LinearMap.comp_apply, ← PeriodTorusHigherHomology.singularHomologyMap_comp]
+  rw [← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp]
   rfl
 
 
@@ -2977,7 +2979,7 @@ theorem LocalDegree.SeparatedNeighborhoods.sphereConnecting_component {E F M : T
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T1Space M] {P : Set M}
     {f : M → F} {W : Set M} (D : LocalDegree.SeparatedNeighborhoods E P f W) [Fintype P]
     (k : ℕ) (a : SingularMayerVietoris.SingularHomology M (k + 1)) (x : P) :
-    (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
+    (SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
         (CoverLocalContributions.componentConnecting Pᶜ D.neighborhood
           (Set.toFinite P).isClosed.isOpen_compl D.isOpen_neighborhood D.pairwise_disjoint
           D.open_cover k a x) =
@@ -2987,34 +2989,34 @@ theorem LocalDegree.SeparatedNeighborhoods.sphereConnecting_component {E F M : T
       (Set.toFinite P).isClosed.isOpen_compl D.isOpen_neighborhood D.pairwise_disjoint
       D.open_cover k a x
   apply
-    (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv
+    (SingularHomology.homotopyEquivHomologyEquiv
         (LocalDegree.NativeNeighborhood.overlapSphereEquiv (x : M) (D.data x)) k).injective
   change
     SingularMayerVietoris.singularHomologyMap
         (LocalDegree.NativeNeighborhood.overlapSphereEquiv (x : M) (D.data x)).toFun k
-        ((PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
+        ((SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
           c) =
-      (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv
+      (SingularHomology.homotopyEquivHomologyEquiv
           (LocalDegree.NativeNeighborhood.overlapSphereEquiv (x : M) (D.data x)) k)
-        ((PeriodTorusHigherHomology.homotopyEquivHomologyEquiv
+        ((SingularHomology.homotopyEquivHomologyEquiv
               (LocalDegree.NativeNeighborhood.overlapSphereEquiv (x : M) (D.data x)) k).symm
           _)
   rw [LinearEquiv.apply_symm_apply, ← D.pointComplementInclusion_sphereEquiv x]
   change
     SingularMayerVietoris.singularHomologyMap
         ((D.pointComplementInclusion x).comp (D.overlapSphereEquiv x).toFun) k
-        ((PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
+        ((SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
           c) =
       SingularMayerVietoris.connectingHomomorphism {(x : M)}ᶜ (D.neighborhood x)
         isClosed_singleton.isOpen_compl (D.isOpen_neighborhood x)
         (LocalDegree.NativeNeighborhood.singlePoint_cover (x : M) (D.data x)) k a
-  rw [PeriodTorusHigherHomology.singularHomologyMap_comp, LinearMap.comp_apply]
+  rw [SingularHomology.singularHomologyMap_comp, LinearMap.comp_apply]
   have h :
     SingularMayerVietoris.singularHomologyMap (D.overlapSphereEquiv x).toFun k
-        ((PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
+        ((SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x) k).symm
           c) =
       c :=
-    (PeriodTorusHigherHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x)
+    (SingularHomology.homotopyEquivHomologyEquiv (D.overlapSphereEquiv x)
           k).apply_symm_apply
       c
   rw [h]
@@ -3273,7 +3275,7 @@ theorem ManifoldMorse.MorseSurgeryData.indexTwoCoordinate_signed_count {E M : Ty
     d.attachingCollapse hf.continuous 2 g =
       (d.upperCollapseMap hf.continuous).comp (d.upperLevelInclusion.comp g) :=
     rfl
-  rw [hc, PeriodTorusHigherHomology.singularHomologyMap_comp] at h
+  rw [hc, SingularHomology.singularHomologyMap_comp] at h
   exact h
 
 theorem ManifoldMorse.MorseSurgeryData.indexTwoCoordinate_topClass_natAbs {E M : Type}
@@ -3462,11 +3464,11 @@ theorem MorseCancellation.exists_single_intersection_of_unit_coordinate {E M : T
   intro hγ hinj himm hunit
   obtain ⟨D₀, γ₀, hD₀, hγ₀, hgood₀, hhom⟩ :=
     d.exists_transverse_representative hf hdim hindex γ hγ hinj himm
-  have hmaps := PeriodTorusHigherHomology.homotopic_homologyMap hhom 2
+  have hmaps := SingularHomology.homotopic_homologyMap hhom 2
   have hclass :
     middleSectionClass (f := f) (a := f p + d.radius ^ 2) γ₀ =
       middleSectionClass (f := f) (a := f p + d.radius ^ 2) γ := by
-    simp only [middleSectionClass, PeriodTorusHigherHomology.singularHomologyMap_comp,
+    simp only [middleSectionClass, SingularHomology.singularHomologyMap_comp,
       LinearMap.comp_apply]
     rw [← hmaps]
   have hcount :

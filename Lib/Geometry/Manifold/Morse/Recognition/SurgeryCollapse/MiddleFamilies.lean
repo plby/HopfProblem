@@ -11,10 +11,13 @@ import Lib.Geometry.Manifold.Morse.HandleAttachment
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient
 import Lib.Geometry.Manifold.Morse.SurgeryHomology
 import Lib.Geometry.Manifold.RegularLevel
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
 import Lib.Geometry.Manifold.Morse.OrderedCancellation.PrescribedFlow
 import Lib.Geometry.Manifold.Morse.SurgeryCollapse.LevelTransport
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Families of attaching two-spheres of an index-three block (proof-specific)
 

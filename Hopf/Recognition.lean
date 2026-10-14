@@ -63,10 +63,10 @@ Original source lines 237525--248758; see PROVENANCE.md.
 
 import Shared.Proof.LibShims
 import Hopf.LCP.IntegralHomology
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.BeltIntersections
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
@@ -75,7 +75,7 @@ import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.WhitneyEmbedding
 import Lib.Geometry.Manifold.VectorBundle.ProjectionBundle
 import Lib.Geometry.Manifold.Transversality.Basic
-import Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.MiddleLevel
 import Mathlib
 import Lib.Combinatorics.IndexDisorder
 import Lib.Topology.Homotopy.HandleRetraction
@@ -88,7 +88,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension
@@ -155,9 +155,9 @@ import Lib.Algebra.Module.IntegerPresentation
 import Hopf.Proof.AlgebraicTopology.Hurewicz.DegreeSix
 import Lib.AlgebraicTopology.SingularHomology.LocalContributionsNaturality
 import Lib.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.BeltCancellation
-import Shared.Proof.Geometry.Manifold.Morse.CutTransport
-import Shared.Proof.Geometry.Manifold.Morse.MiddleBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.BeltCancellation
+import Lib.Geometry.Manifold.Morse.Recognition.CutTransport
+import Lib.Geometry.Manifold.Morse.Recognition.MiddleBlocks
 
 set_option maxSynthPendingDepth 3
 

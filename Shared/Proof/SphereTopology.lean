@@ -71,7 +71,7 @@ import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.WhitneyEmbedding
 import Lib.Geometry.Manifold.VectorBundle.ProjectionBundle
 import Lib.Geometry.Manifold.Transversality.Basic
-import Shared.Proof.Geometry.Manifold.Morse.Rearrangement.MiddleLevel
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.MiddleLevel
 import Mathlib
 import Lib.Topology.Homotopy.HandleRetraction
 import Lib.Algebra.Homology.MayerVietorisShortExact
@@ -93,7 +93,7 @@ import Lib.AlgebraicTopology.SingularHomology.Coproduct
 import Lib.Algebra.Module.IntegerPresentation
 import Lib.AlgebraicTopology.SingularHomology.LocalContributions
 import Lib.Topology.OnePointCollapse
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.AlgebraicTopology.SingularHomology.Naturality
 import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Geometry.Manifold.Morse.SublevelSets
@@ -106,14 +106,14 @@ import Lib.AlgebraicTopology.SingularHomology.LocalDegreeNeighborhoods
 import Lib.Geometry.Manifold.Morse.RearrangementAmbient
 import Lib.AlgebraicTopology.SingularHomology.OnePointCover
 import Lib.Geometry.Manifold.Morse.SurgeryHomology
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryHomology
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryHomology
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
 import Lib.Geometry.Manifold.Morse.AdaptedWindows
 import Lib.Geometry.Manifold.Morse.SurgeryCollapse.BeltTubeMeridian
 import Lib.Geometry.Manifold.Morse.SurgeryCollapse.LevelIsotopy
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.BeltIntersections
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.OuterIndexMinimal
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.BeltIntersections
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.OuterIndexMinimal
 
 set_option maxSynthPendingDepth 3
 

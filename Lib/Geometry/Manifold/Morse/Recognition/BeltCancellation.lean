@@ -8,6 +8,9 @@ import Mathlib
 import Lib.Geometry.Manifold.Morse.Cancellation.LevelIsotopy
 import Lib.Geometry.Manifold.Morse.BeltCancellation
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Belt-sphere cancellation: lower transport and the radial parameter chart (proof-specific)
 

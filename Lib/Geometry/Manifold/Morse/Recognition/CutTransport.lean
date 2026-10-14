@@ -12,12 +12,15 @@ import Lib.Geometry.Manifold.Morse.HandleAttachment
 import Lib.Geometry.Manifold.Morse.Cancellation.CriticalGerms
 import Lib.Geometry.Manifold.Morse.Rearrangement.LevelTime
 import Lib.Geometry.Manifold.Morse.Rearrangement.TubeMotion
-import Shared.Proof.Geometry.Manifold.Morse.Rearrangement.SheetArc
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.SheetArc
 import Lib.Geometry.Manifold.Morse.Connection.TimeChange
 import Lib.Geometry.Manifold.Morse.CellStructure
 import Lib.LinearAlgebra.Matrix.TransvectionReduction
 import Lib.Geometry.Manifold.Morse.CutTransport
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Cut transport for adapted Morse windows (proof-specific)
 

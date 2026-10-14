@@ -63,9 +63,9 @@ Original source lines 237525--248758; see PROVENANCE.md.
 
 import Shared.Proof.LibShims
 import Hopf.Recognition
-import Shared.Proof.Geometry.Manifold.Morse.OrderedCancellation.MiddleIndexBlocks
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddleFamilies
-import Shared.Proof.Geometry.Manifold.Morse.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
 import Hopf.Proof.LCP.IntegralHomology
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
@@ -86,7 +86,7 @@ import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
 import Lib.Geometry.Manifold.Whitney.BigonModel
-import Shared.Proof.Geometry.Manifold.Morse.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
 import Lib.Topology.Homotopy.Suspension
 import Lib.AlgebraicTopology.SingularHomology.Sphere
 import Lib.AlgebraicTopology.SingularHomology.Suspension

@@ -12,6 +12,9 @@ import Lib.Geometry.Manifold.RegularLevel
 import Lib.Geometry.Manifold.Morse.OrderedCancellation.IndexCounts
 import Lib.Geometry.Manifold.Morse.OrderedCancellation.Negation
 
+/-! Promoted from `Shared/Proof/` to `Lib/` on 2026-10-14 (owner's decision: the Morse-cancellation
+theory used by both proofs is library stock); declarations verbatim.  The module docstring below predates
+the promotion where it says that the module is proof-specific or not registered in `Lib.lean`. -/
 /-!
 # Middle index blocks of a six-dimensional ordered Morse system (proof-specific)
 

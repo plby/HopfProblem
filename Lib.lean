@@ -685,6 +685,20 @@ import Lib.Geometry.Manifold.Riemannian.CurveTransport
 import Lib.Geometry.Hyperbolic.GeodesicEquations
 import Lib.Geometry.Hyperbolic.ConformalCoordinates
 import Lib.LinearAlgebra.BilinearForm.Reflection
+import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryHomology
+import Lib.Geometry.Manifold.Morse.Recognition.BeltCancellation
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.MiddleLevel
+import Lib.Geometry.Manifold.Morse.Recognition.Rearrangement.SheetArc
+import Lib.Geometry.Manifold.Morse.Recognition.CutTransport
+import Lib.Geometry.Manifold.Morse.Recognition.MiddleBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.OrderedCancellation.MiddleIndexBlocks
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.BeltIntersections
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
+import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.OuterIndexMinimal
+import Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
+
 /-!
 # Reusable V10 Section 6 library
 
