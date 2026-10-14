@@ -68,6 +68,7 @@ import Center.Native.Smooth.OverlapInverse
 import Center.Native.Smooth.ClosedCenter
 import Center.Native.RegularLocus
 import Center.Native.RegularFibre
+import Center.Native.RegularStalk
 
 /-!
 # `Center`: material specific to the center construction

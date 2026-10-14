@@ -76,6 +76,7 @@ import Center.Native.Smooth.OverlapInverse
 import Center.Native.Smooth.ClosedCenter
 import Center.Native.RegularLocus
 import Center.Native.RegularFibre
+import Center.Native.RegularStalk
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -918,3 +919,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.closedLocalTrivHomeo
 #check @Center.Native.regularFibreHomeo
 #print axioms Center.Native.regularFibreHomeo
+
+/-! ## `Center.Native.RegularStalk` (round 11, item 28) -/
+
+#check @Center.Native.contractibleSpace_disc
+#print axioms Center.Native.contractibleSpace_disc
+#check @Center.Native.cofinalEvaluation_bijective
+#print axioms Center.Native.cofinalEvaluation_bijective
+#check @Center.Native.regularStalkToFibre_isIso
+#print axioms Center.Native.regularStalkToFibre_isIso
