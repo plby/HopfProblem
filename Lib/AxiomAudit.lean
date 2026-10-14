@@ -9256,3 +9256,9 @@ is an evidence command rather than library content.
 #print axioms ManifoldMorse.MorseSurgeryData.indexThreePresentation_matrix_injective
 #check @ManifoldMorse.SurgeryWindows.middleMatrix_injective_of_upper_third
 #print axioms ManifoldMorse.SurgeryWindows.middleMatrix_injective_of_upper_third
+
+
+/-! ## `Lib.Topology.MetricSpace.ProperlyDiscontinuous` -/
+
+#check @properlyDiscontinuousSMul_of_free_open
+#print axioms properlyDiscontinuousSMul_of_free_open

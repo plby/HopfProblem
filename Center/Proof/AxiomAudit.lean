@@ -505,8 +505,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.disjoint_smul_pingRegion
 #print axioms Center.Native.disjoint_smul_pingRegion
-#check @Center.Native.properlyDiscontinuousSMul_of_free_open
-#print axioms Center.Native.properlyDiscontinuousSMul_of_free_open
 #check @Center.Native.instProperlyDiscontinuousSMulΓ
 #print axioms Center.Native.instProperlyDiscontinuousSMulΓ
 #check @Center.Native.baseDiscreteness

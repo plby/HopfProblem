@@ -493,6 +493,7 @@ import Lib.Topology.Dimension.CubeBoundaryThreeDimension
 import Lib.Topology.Dimension.SphereTwo
 import Lib.Topology.Dimension.CubeBoundaryThreeLebesgue
 import Lib.Topology.MetricSpace.LebesgueNumber
+import Lib.Topology.MetricSpace.ProperlyDiscontinuous
 import Lib.Topology.Covering.FiberFrameCentralizer
 import Lib.Topology.Covering.QuotientConnectedness
 import Lib.Topology.Covering.Naturality
