@@ -105,7 +105,7 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   (`Center/reports/native/ITEM-19.md`).  `CuspData` is now the cap data P3b only.
 
 ## In progress
-- nothing: round 10 (items 24–26) finished; report to the owner.
+- round 11, item 28: P9 step (i) part 3 (see Next); everything committed is green.
 
 ## Done in round 8
 - Item 20 (`7d2c3b41`, next commit): **`ℍ/Γ ∪ {cusp} ≃ₜ S²`** — `TileBoundary.lean` (the boundary
@@ -194,9 +194,23 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   isolation greps empty; envdiff: lost 6 (the deleted `QuotientManifold` copies), added 0, 29 module moves = the moves,
   the field generalisation and `Homeomorph.zpow_invariant` the only type changes (receipt).
 
-## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`)
-- P9 at `ℓ = 0`, step (i): local triviality of `X° → ℍ/Γ` over the regular locus, fibre
-  independence, the local system `∧ᵇV` (`ITEM-26.md`, about two seat-weeks).
+## Done in round 11
+- Item 28 (`ITEM-28.md`, commits `24761f8c`, `ea3f0e34`): **P9 step (i), parts 1–2** —
+  `RegularLocus.lean` (the regular locus of `ℍ` is open, free open neighbourhoods, the principal
+  `Γ`-cover `ℍ° → B°`, `U × T⁴ ≃ₜ baseProjection⁻¹(baseMk '' U)` over every free open `U`),
+  `RegularFibre.lean` (the same for `X_ℓ → S²`, every `ℓ`; the fibre over a regular point is `T⁴`;
+  `ℝ⁴ → T⁴` is a local homeomorphism so `T⁴` is strongly locally contractible),
+  `RegularStalk.lean` (**the stalk formula** `(Rᵇ f_* ℤ)_{[z]} ≅ Hᵇ(f⁻¹[z]; ℤ)`, `b ≥ 1`, for every
+  regular `[z]` and every `ℓ`, by `Lib`'s cofinal criterion on the images of free contractible
+  Euclidean discs).  P7/P8/orientability assessed, not built (direction of the abutment is forward
+  only; no duality/orientation theory in `Lib`).  Register unchanged (four fields).
+
+## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-28.md`)
+- P9 at `ℓ = 0`, step (i) part 3: `Rᵇ f_* ℤ|_{B°}` is the local system of `ℍ° → B°` with
+  coefficients `Hᵇ(T⁴)` (`StalkComparisonData`: the stalk maps from `regularStalkToFibre_isIso`,
+  equivariance under the deck lifts, local constancy on the product charts), then `Hᵇ(T⁴) ≅ ∧ᵇ ℤ⁴`
+  equivariantly (the exterior-power action formula of `Hopf/Proof/LCP/Specialization.lean` is the
+  `Lib` candidate), then the invariants of `LatticeTable*.lean` (about one seat-week).
 - `cuspSpecialization`: the retraction of `{|t| < ε}/Λ̄` onto `W` and `Hᵇ(W) ≅ (∧ᵇV)^{T₀}`.
 - The Ext half of the universal coefficient theorem in `Lib` would make P10 for `ℓ ≠ 0` a theorem
   given P9 for `ℓ ≠ 0` (`ITEM-23.md`).
@@ -204,8 +218,11 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 ## Blocked
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
-## Check lines (round 10, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9636 jobs)`; 343 probes,
-all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108407 constants, 0 from modules with prefix Hopf`;
+## Check lines (round 11, head of this commit)
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9648 jobs)`; 335 probes,
+all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` (13 new: `isOpen_regularLocus`,
+`exists_isFreeOpen_subset`, `isQuotientCoveringMap_regularMk`, `localTrivHomeo`, `localTriv_image_slice`,
+`isLocalHomeomorph_toTorus`, `torus_stronglyLocallyContractibleSpace`, `mem_range_inclusion_of_toricProjection_eq_coe`,
+`closedLocalTrivHomeo`, `regularFibreHomeo`, `contractibleSpace_disc`, `cofinalEvaluation_bijective`, `regularStalkToFibre_isIso`);
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108422 constants, 0 from modules with prefix Hopf`;
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
