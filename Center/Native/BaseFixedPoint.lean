@@ -3,7 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Center.Native.FreeProductTorsion
+import Lib.GroupTheory.FreeProduct.Torsion
 import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
 
@@ -13,7 +13,7 @@ import Center.Native.DeckGroupProper
 Under proper discontinuity of `Γ` on `ℍ` (placeholder P2′), an element `g ≠ 1` fixing a point
 `h ∈ ℍ` has finite order (the stabiliser of `h` is finite, `ProperlyDiscontinuousSMul` applied to
 `K = L = {h}`), hence by the torsion theorem for free products
-(`Center/Native/FreeProductTorsion.lean`, through `Γ ≅ CoprodI CyclicFactor`) it is conjugate to
+(`Lib/GroupTheory/FreeProduct/Torsion.lean`, through `Γ ≅ CoprodI CyclicFactor`) it is conjugate to
 a nontrivial power of `a₁` or `a₂`.  This is `baseFixedPointConjugate_of_properlyDiscontinuous`:
 the former placeholder P1′ follows from P2′, so the open center has a single base hypothesis.
 -/

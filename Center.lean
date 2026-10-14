@@ -19,7 +19,6 @@ import Center.Native.DeckGroupStructure
 import Center.Native.BaseProjection
 import Center.Native.BaseFaithful
 import Center.Native.DeckGroupProper
-import Center.Native.FreeProductTorsion
 import Center.Native.BaseFixedPoint
 import Center.Native.CuspLift
 import Center.Native.CuspCoordinate

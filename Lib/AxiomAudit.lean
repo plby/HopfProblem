@@ -8772,3 +8772,15 @@ is an evidence command rather than library content.
 #print axioms Hyperbolic.hyperboloid_normal_sign_on_preconnected
 #check Hyperbolic.hyperboloid_normal_components
 #print axioms Hyperbolic.hyperboloid_normal_components
+
+
+/-! ## `Lib.GroupTheory.FreeProduct.Torsion` -/
+
+#check @Monoid.CoprodI.NeWord.prod_ne_one
+#print axioms Monoid.CoprodI.NeWord.prod_ne_one
+#check @Monoid.CoprodI.NeWord.not_isOfFinOrder_prod
+#print axioms Monoid.CoprodI.NeWord.not_isOfFinOrder_prod
+#check @Monoid.CoprodI.NeWord.exists_conj_of_isOfFinOrder
+#print axioms Monoid.CoprodI.NeWord.exists_conj_of_isOfFinOrder
+#check @Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder
+#print axioms Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder

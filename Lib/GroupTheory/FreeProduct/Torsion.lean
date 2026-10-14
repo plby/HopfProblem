@@ -31,9 +31,8 @@ last factors `i`, `j`):
   letter `x` turns `x * m * y` into `m * (y x)`, which is either shorter and of the same shape,
   or a word from a factor `k ≠ i` to `i` (infinite order, contradiction).
 
-This is the algebraic half of the base placeholder P1′ of the native center
-(`Center/Native/PLACEHOLDERS.md`); the other half, that an element of `Γ` fixing a point of
-`ℍ` has finite order, follows from proper discontinuity (P2′).
+(Lyndon–Schupp, Combinatorial Group Theory, IV.1.6.  Promoted verbatim from
+`Center/Native/FreeProductTorsion.lean`, 2026-10-14.)
 -/
 
 namespace Monoid.CoprodI

@@ -462,6 +462,7 @@ import Lib.Geometry.Manifold.LocalDiffeomorph
 import Lib.GroupTheory.FreeGroup.Invariant
 import Lib.GroupTheory.FreeGroup.ZpowersPrimitiveDetector
 import Lib.GroupTheory.Pushout.EquivOfCocone
+import Lib.GroupTheory.FreeProduct.Torsion
 import Lib.RepresentationTheory.FreeGroupCoinvariants
 import Lib.RepresentationTheory.FreeGroupGeneratorCokernel
 import Lib.LinearAlgebra.CyclicKernel
