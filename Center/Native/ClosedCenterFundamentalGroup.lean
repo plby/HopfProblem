@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Character
+import Lib.Algebra.Group.Opposite
 import Center.Native.ClosedCenterGluing
 import Center.Native.DeckGroupCharacter
 
@@ -42,71 +43,6 @@ open FundamentalGroup.VanKampen.Cocone
 noncomputable section
 
 namespace Center.Native
-
-/-! ## Opposite-group bookkeeping -/
-
-/-- A homomorphism into a commutative group, precomposed with `unop`. -/
-def _root_.MonoidHom.ofOp {M N : Type*} [Monoid M] [CommMonoid N] (f : M →* N) : Mᵐᵒᵖ →* N where
-  toFun x := f x.unop
-  map_one' := by simp
-  map_mul' x y := by simp [mul_comm]
-
-@[simp] theorem _root_.MonoidHom.ofOp_apply {M N : Type*} [Monoid M] [CommMonoid N] (f : M →* N)
-    (x : Mᵐᵒᵖ) : f.ofOp x = f x.unop := rfl
-
-/-- The `unop` of a normal subgroup is normal. -/
-theorem _root_.Subgroup.unop_normal {G : Type*} [Group G] (H : Subgroup Gᵐᵒᵖ) [hH : H.Normal] :
-    H.unop.Normal := by
-  refine ⟨fun n hn g => ?_⟩
-  rw [Subgroup.mem_unop] at hn ⊢
-  have := hH.conj_mem _ hn (MulOpposite.op g)⁻¹
-  simpa [mul_assoc] using this
-
-/-- A square of continuous maps commuting on the nose gives equal fundamental-group maps. -/
-theorem _root_.FundamentalGroup.mapOfEq_mapOfEq_eq {A B B' C : Type*} [TopologicalSpace A]
-    [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace C] {f : C(A, B)} {g : C(B, C)}
-    {f' : C(A, B')} {g' : C(B', C)} (h : g.comp f = g'.comp f') {a : A} {b : B} {b' : B'} {c : C}
-    (hf : f a = b) (hg : g b = c) (hf' : f' a = b') (hg' : g' b' = c) (γ : FundamentalGroup A a) :
-    FundamentalGroup.mapOfEq g hg (FundamentalGroup.mapOfEq f hf γ) =
-      FundamentalGroup.mapOfEq g' hg' (FundamentalGroup.mapOfEq f' hf' γ) := by
-  rw [FundamentalGroup.mapOfEq_comp, FundamentalGroup.mapOfEq_comp]
-  exact FundamentalGroup.mapOfEq_congr h _ _ γ
-
-theorem _root_.FundamentalGroup.map_eq_mapOfEq {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (f : C(X, Y)) (x : X) (γ : FundamentalGroup X x) :
-    FundamentalGroup.map f x γ = FundamentalGroup.mapOfEq f rfl γ := by
-  rw [FundamentalGroup.mapOfEq_apply, Path.Homotopic.Quotient.cast_rfl_rfl]; rfl
-
-theorem _root_.Path.Homotopic.Quotient.map_id' {X : Type*} [TopologicalSpace X] {x y : X}
-    (γ : Path.Homotopic.Quotient x y) : γ.map (ContinuousMap.id X) = γ := by
-  induction γ using Quotient.inductionOn with
-  | _ p => exact congrArg Path.Homotopic.Quotient.mk (Path.map_id p)
-
-theorem _root_.FundamentalGroup.mapOfEq_id {X : Type*} [TopologicalSpace X] (x : X)
-    (h : ContinuousMap.id X x = x) (γ : FundamentalGroup X x) :
-    FundamentalGroup.mapOfEq (ContinuousMap.id X) h γ = γ := by
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact (Path.Homotopic.Quotient.cast_rfl_rfl _).trans (Path.Homotopic.Quotient.map_id' _)
-
-/-- Transport along a homeomorphism and back. -/
-theorem _root_.FundamentalGroup.mapOfEq_symm_mapOfEq {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y) (hyx : h.symm y = x)
-    (γ : FundamentalGroup X x) :
-    FundamentalGroup.mapOfEq (⟨h.symm, h.symm.continuous⟩ : C(Y, X)) hyx
-      (FundamentalGroup.mapOfEq (⟨h, h.continuous⟩ : C(X, Y)) hxy γ) = γ := by
-  rw [FundamentalGroup.mapOfEq_comp]
-  have hid : (⟨h.symm, h.symm.continuous⟩ : C(Y, X)).comp ⟨h, h.continuous⟩ = ContinuousMap.id X := by
-    ext z; exact h.symm_apply_apply z
-  exact (FundamentalGroup.mapOfEq_congr hid (x := x) (y := x) _ rfl γ).trans
-    (FundamentalGroup.mapOfEq_id x rfl γ)
-
-/-- `mapOfEq` of a homeomorphism is surjective. -/
-theorem _root_.FundamentalGroup.mapOfEq_homeomorph_surjective {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y) :
-    Function.Surjective (FundamentalGroup.mapOfEq (⟨h, h.continuous⟩ : C(X, Y)) hxy) := by
-  intro γ
-  obtain ⟨γ', hγ'⟩ := (FundamentalGroup.mulEquivOfHomeomorph h hxy).surjective γ
-  exact ⟨γ', by rw [← FundamentalGroup.mulEquivOfHomeomorph_apply]; exact hγ'⟩
 
 namespace CuspData
 

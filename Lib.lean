@@ -1,6 +1,7 @@
 import Lib.Algebra.Group.Prod
 import Lib.Algebra.Group.DeterminingFamily
 import Lib.Algebra.Group.Ker
+import Lib.Algebra.Group.Opposite
 import Lib.Algebra.Homology.MayerVietorisShortExact
 import Lib.Topology.Homotopy.Suspension
 import Lib.Topology.Algebra.FreeActionLocus
@@ -367,6 +368,7 @@ import Lib.AlgebraicTopology.SingularHomology.PuncturedBall
 import Lib.Geometry.Manifold.Morse.SurgeryCollapse.SphereOrientation
 
 import Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+import Lib.AlgebraicTopology.FundamentalGroup.MapOfEq
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Pushout
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.TwoSimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity

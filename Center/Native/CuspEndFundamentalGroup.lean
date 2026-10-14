@@ -10,6 +10,7 @@ import Center.Native.BaseDiscrete
 import Center.Native.OpenCenterFundamentalGroup
 import Lib.Topology.Covering.Naturality
 import Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+import Lib.AlgebraicTopology.FundamentalGroup.MapOfEq
 
 /-!
 # The fundamental group of the cusp end: `π₁(MT(g₀) × (0,1)) ≅ ⟨ã₀, Λ⟩`
@@ -367,38 +368,6 @@ theorem cuspEndFundamentalGroupEquiv_map_shear (ℓ : ℤ) (R : ℝ) (hR : 0 < R
     (cuspEndShear_cuspBasePoint ℓ R hR) ⟨_, rfl⟩ (shearLiftHoro_cuspBasePoint ℓ R hR).symm γ
 
 /-! ## The collar group `π₁(MT(g₀) × (0,1))` and the torus–meridian closure -/
-
-/-- A homeomorphism induces an isomorphism of fundamental groups at corresponding base points. -/
-def _root_.FundamentalGroup.mulEquivOfHomeomorph {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y) :
-    FundamentalGroup X x ≃* FundamentalGroup Y y := by
-  subst hxy
-  exact FundamentalGroup.mulEquivOfHomotopyEquiv h.toHomotopyEquiv x
-
-theorem _root_.FundamentalGroup.mulEquivOfHomeomorph_apply {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y) (γ : FundamentalGroup X x) :
-    FundamentalGroup.mulEquivOfHomeomorph h hxy γ =
-      FundamentalGroup.mapOfEq (⟨h, h.continuous⟩ : C(X, Y)) hxy γ := by
-  subst hxy
-  rw [FundamentalGroup.mapOfEq_apply]
-  exact (Path.Homotopic.Quotient.cast_rfl_rfl _).symm
-
-/-- Functoriality of `mapOfEq`. -/
-theorem _root_.FundamentalGroup.mapOfEq_comp {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) {x : X} {y : Y} {z : Z} (hf : f x = y)
-    (hg : g y = z) (γ : FundamentalGroup X x) :
-    FundamentalGroup.mapOfEq g hg (FundamentalGroup.mapOfEq f hf γ) =
-      FundamentalGroup.mapOfEq (g.comp f) (by rw [ContinuousMap.comp_apply, hf, hg]) γ := by
-  subst hf; subst hg
-  rw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply,
-    Path.Homotopic.Quotient.cast_rfl_rfl, Path.Homotopic.Quotient.cast_rfl_rfl,
-    Path.Homotopic.Quotient.cast_rfl_rfl, Path.Homotopic.Quotient.map_comp]
-
-theorem _root_.FundamentalGroup.mapOfEq_congr {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    {f f' : C(X, Y)} (hff' : f = f') {x : X} {y : Y} (hf : f x = y) (hf' : f' x = y)
-    (γ : FundamentalGroup X x) :
-    FundamentalGroup.mapOfEq f hf γ = FundamentalGroup.mapOfEq f' hf' γ := by
-  subst hff'; rfl
 
 /-- The base point `([0, 0], 1/2)` of `MT(g₀) × (0,1)`. -/
 def cuspBase : MappingTorus × Collar := ((Quotient.mk'' (0, 0) : MappingTorus), ⟨1 / 2, by norm_num, by norm_num⟩)

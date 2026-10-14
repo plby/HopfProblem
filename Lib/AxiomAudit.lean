@@ -9268,3 +9268,33 @@ is an evidence command rather than library content.
 
 #check @UpperHalfPlane.dist_lt_dist_iff
 #print axioms UpperHalfPlane.dist_lt_dist_iff
+
+
+/-! ## `Lib.AlgebraicTopology.FundamentalGroup.MapOfEq` -/
+
+#check @FundamentalGroup.mulEquivOfHomeomorph
+#print axioms FundamentalGroup.mulEquivOfHomeomorph
+#check @FundamentalGroup.mapOfEq_comp
+#print axioms FundamentalGroup.mapOfEq_comp
+#check @FundamentalGroup.mapOfEq_congr
+#print axioms FundamentalGroup.mapOfEq_congr
+#check @FundamentalGroup.mapOfEq_mapOfEq_eq
+#print axioms FundamentalGroup.mapOfEq_mapOfEq_eq
+#check @FundamentalGroup.map_eq_mapOfEq
+#print axioms FundamentalGroup.map_eq_mapOfEq
+#check @Path.Homotopic.Quotient.map_id'
+#print axioms Path.Homotopic.Quotient.map_id'
+#check @FundamentalGroup.mapOfEq_id
+#print axioms FundamentalGroup.mapOfEq_id
+#check @FundamentalGroup.mapOfEq_symm_mapOfEq
+#print axioms FundamentalGroup.mapOfEq_symm_mapOfEq
+#check @FundamentalGroup.mapOfEq_homeomorph_surjective
+#print axioms FundamentalGroup.mapOfEq_homeomorph_surjective
+
+
+/-! ## `Lib.Algebra.Group.Opposite` -/
+
+#check @MonoidHom.ofOp
+#print axioms MonoidHom.ofOp
+#check @Subgroup.unop_normal
+#print axioms Subgroup.unop_normal
