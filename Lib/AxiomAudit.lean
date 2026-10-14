@@ -9344,3 +9344,63 @@ is an evidence command rather than library content.
 #print axioms UpperHalfPlane.contDiffOn_mobius
 #check @UpperHalfPlane.mobius_im_pos
 #print axioms UpperHalfPlane.mobius_im_pos
+
+
+/-! ## `Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal` -/
+
+#check @CategoryTheory.Abelian.SpectralObject.totalFiltration_succ_eq_of_isZero_stableE
+#print axioms CategoryTheory.Abelian.SpectralObject.totalFiltration_succ_eq_of_isZero_stableE
+#check @CategoryTheory.Abelian.SpectralObject.totalFiltration_eq_bot_of_le_zero
+#print axioms CategoryTheory.Abelian.SpectralObject.totalFiltration_eq_bot_of_le_zero
+#check @CategoryTheory.Abelian.SpectralObject.totalFiltration_eq_top_of_lt
+#print axioms CategoryTheory.Abelian.SpectralObject.totalFiltration_eq_top_of_lt
+#check @CategoryTheory.Abelian.SpectralObject.subsingleton_total_of_isZero_stableE
+#print axioms CategoryTheory.Abelian.SpectralObject.subsingleton_total_of_isZero_stableE
+#check @CategoryTheory.Abelian.SpectralObject.isZero_total_of_isZero_stableE
+#print axioms CategoryTheory.Abelian.SpectralObject.isZero_total_of_isZero_stableE
+
+
+/-! ## `Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse` -/
+
+#check @CategoryTheory.SpectralSequence.NatLowerEdge.isZero_page_succ_of_isZero
+#print axioms CategoryTheory.SpectralSequence.NatLowerEdge.isZero_page_succ_of_isZero
+#check @CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_twoZero_of_epi
+#print axioms CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_twoZero_of_epi
+#check @CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_zeroTwo_of_mono
+#print axioms CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_zeroTwo_of_mono
+#check @CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_oneOne_of_isZero_pageTwo
+#print axioms CategoryTheory.SpectralSequence.NatLowerEdge.isZero_pageFour_oneOne_of_isZero_pageTwo
+
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm` -/
+
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.ExtTerm
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.ExtTerm
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extTermClass_eq_zero_iff
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extTermClass_eq_zero_iff
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extClassHom_eq_zero_iff
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extClassHom_eq_zero_iff
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extToCohomology
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extToCohomology
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extToCohomology_injective
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.extToCohomology_injective
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.range_extToCohomology
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.range_extToCohomology
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.uct_ext_exact
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.uct_ext_exact
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.exists_addHom_not_dvd
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.exists_addHom_not_dvd
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.exists_extTermClass_ne_zero_of_torsion
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.exists_extTermClass_ne_zero_of_torsion
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.nontrivial_cohomology_of_torsion
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.nontrivial_cohomology_of_torsion
+#check @AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.singular_nontrivial_cohomology_of_torsion
+#print axioms AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.singular_nontrivial_cohomology_of_torsion
+
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion` -/
+
+#check @SingularChains.hurewiczFunction_torsion
+#print axioms SingularChains.hurewiczFunction_torsion
+#check @SingularChains.singularCohomology_two_nontrivial_of_torsion
+#print axioms SingularChains.singularCohomology_two_nontrivial_of_torsion
