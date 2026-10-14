@@ -22,6 +22,7 @@ transition is `openCenterMk ∘ localPoint ∘ torusCoordMap` (`transitionRL_cap
 open Set Function Manifold Topology Complex
 
 open scoped ContDiff UpperHalfPlane MatrixGroups
+open UpperHalfPlane (mobius coe_sl_smul mobius_denom_ne_zero contDiffOn_mobius mobius_im_pos)
 
 noncomputable section
 

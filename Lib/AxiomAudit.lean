@@ -9324,3 +9324,23 @@ is an evidence command rather than library content.
 
 #check @Complex.exp_eq_exp_real_imag
 #print axioms Complex.exp_eq_exp_real_imag
+
+
+/-! ## `Lib.Analysis.Calculus.ContDiff.ComplexBasic` -/
+
+#check @contDiffAt_zpow_complex
+#print axioms contDiffAt_zpow_complex
+#check @contDiff_ofReal_comp
+#print axioms contDiff_ofReal_comp
+
+
+/-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
+
+#check @UpperHalfPlane.coe_sl_smul
+#print axioms UpperHalfPlane.coe_sl_smul
+#check @UpperHalfPlane.mobius_denom_ne_zero
+#print axioms UpperHalfPlane.mobius_denom_ne_zero
+#check @UpperHalfPlane.contDiffOn_mobius
+#print axioms UpperHalfPlane.contDiffOn_mobius
+#check @UpperHalfPlane.mobius_im_pos
+#print axioms UpperHalfPlane.mobius_im_pos

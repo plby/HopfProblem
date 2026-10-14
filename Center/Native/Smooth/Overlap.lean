@@ -28,6 +28,7 @@ The inverse direction is `Center/Native/Smooth/OverlapInverse.lean`.
 open Set Function Manifold Topology Complex
 
 open scoped ContDiff UpperHalfPlane MatrixGroups
+open UpperHalfPlane (mobius coe_sl_smul mobius_denom_ne_zero contDiffOn_mobius mobius_im_pos)
 
 noncomputable section
 
@@ -56,11 +57,6 @@ theorem shearedCollar_zero (C : CuspData) (q : MappingTorus × Collar) :
   rfl
 
 /-! ## The parametrisation is smooth -/
-
-/-- The real coordinates are smooth into `ℂ`. -/
-theorem contDiff_ofReal_comp {α : Type*} [NormedAddCommGroup α] [NormedSpace ℝ α] {f : α → ℝ}
-    (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ fun x => (f x : ℂ) :=
-  Complex.ofRealCLM.contDiff.comp hf
 
 theorem contDiffOn_logHeight :
     ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => logHeight q.1 q.2) {q | 0 < q.2} := by
@@ -146,10 +142,6 @@ def horoParamChart (w : ModelSpace) : (Fin 4 → ℝ) × ℝ × ℝ :=
 
 theorem coe_cuspCoord (z : ℍ) : (cuspCoord z : ℂ) = mobius cuspCoordMat z := by
   rw [cuspCoord_apply, coe_sl_smul]
-
-theorem mobius_im_pos (m : SL(2, ℝ)) {w : ℂ} (hw : 0 < w.im) : 0 < (mobius m w).im := by
-  have := (m • (⟨w, hw⟩ : ℍ)).im_pos
-  rwa [← UpperHalfPlane.coe_im, coe_sl_smul] at this
 
 theorem horoParam_eq (p : Total 4) : horoParam R p = horoParamChart R (totalChart p) := by
   simp only [horoParam, horoParamChart, totalChart_zero, ← UpperHalfPlane.coe_re,

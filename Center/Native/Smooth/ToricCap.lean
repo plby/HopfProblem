@@ -7,6 +7,7 @@ import Mathlib
 import Lib.Topology.Covering.Quotient
 import Center.Native.Smooth.OpenCenter
 import Center.Native.ToricCap.Freeness
+import Lib.Analysis.Calculus.ContDiff.ComplexBasic
 
 /-!
 # The smooth structure of the toric threefold `Y`, its tube and the cap `N₀ = Y_{<1}/Λ̄`
@@ -33,16 +34,6 @@ namespace Center.Native.ToricCap
 open Center.Native
 
 /-! ## Monomials are smooth -/
-
-/-- `x ↦ x ^ m` is smooth at nonzero points, and everywhere for `m ≥ 0`. -/
-theorem contDiffAt_zpow_complex (m : ℤ) {x : ℂ} (h : x ≠ 0 ∨ 0 ≤ m) (n : ℕ∞ω) :
-    ContDiffAt ℂ n (fun x : ℂ => x ^ m) x := by
-  rcases m with k | k
-  · simp only [Int.ofNat_eq_natCast, zpow_natCast]
-    exact (contDiff_id.pow k).contDiffAt
-  · have hx : x ≠ 0 := h.resolve_right (by omega)
-    simp only [zpow_negSucc]
-    exact (contDiff_id.pow (k + 1)).contDiffAt.inv (pow_ne_zero _ hx)
 
 /-- The transition maps are holomorphic on their domains. -/
 theorem contDiffOn_transition (σ' σ : Tri) : ContDiffOn ℂ ∞ (transition σ' σ) (Dom σ' σ) := by

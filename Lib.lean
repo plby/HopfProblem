@@ -57,6 +57,7 @@ import Lib.Geometry.Manifold.Morse.SplitChart
 import Lib.Analysis.Calculus.MorseLemma.SymmetricForm
 import Lib.Analysis.Calculus.MorseLemma.TaylorFactor
 import Lib.Analysis.Calculus.CurveVariation
+import Lib.Analysis.Calculus.ContDiff.ComplexBasic
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
 import Lib.Geometry.Manifold.Morse.HandleAttachment
@@ -691,6 +692,7 @@ import Lib.Order.Fin.Refinement
 import Lib.Geometry.Manifold.Riemannian.CurveTransport
 import Lib.Geometry.Hyperbolic.GeodesicEquations
 import Lib.Geometry.Hyperbolic.ConformalCoordinates
+import Lib.Geometry.Hyperbolic.MobiusSmooth
 import Lib.Geometry.Hyperbolic.UpperHalfPlaneDist
 import Lib.LinearAlgebra.BilinearForm.Reflection
 import Lib.Geometry.Manifold.Morse.Recognition.MinimalSystem
