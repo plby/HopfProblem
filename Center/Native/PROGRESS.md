@@ -240,10 +240,15 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   4411 probes standard, no `sorryAx`.
 
 ## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-29.md`)
-- P9 at `ℓ = 0`, step (ii): `H⁰(S², Rᵇ) → H⁰(B°, Rᵇ)` injective — the cone-point stalks `Hᵇ(T⁴/C_m) ↪ Hᵇ(T⁴)`
-  (cofinal criterion with the quotient chart `(U × T⁴)/C_m`; needs a transfer for finite quotients in `Lib`,
-  Bredon II.19), the cusp stalk `Hᵇ(W)` (Clemens retraction onto the central fibre, ITEM-26); step (iii): the
-  index table of `12γ, 2q, 2γuw`.  Each several seat-days.
+- P9 at `ℓ = 0`, step (ii): `H⁰(S², Rᵇ) → H⁰(B°, Rᵇ)` injective — the cone-point stalks `Hᵇ(T⁴/C_m) → Hᵇ(T⁴)^{C_m}`
+  (cofinal criterion with the quotient chart `(U × T⁴)/C_m`) and the cusp stalk `Hᵇ(W)` (Clemens retraction onto
+  the central fibre, ITEM-26); step (iii): the index table of `12γ, 2q, 2γuw`.  **Caveat to settle against the
+  paper first** (not in the tree): with ℤ coefficients the edge map `Hᵇ(T⁴/C_m; ℤ) → Hᵇ(T⁴; ℤ)^{C_m}` of a free
+  `C_m`-quotient is not injective in general — its kernel is filtered by the `m`-torsion groups
+  `H^p(C_m; H^q(T⁴))`, `p ≥ 1` (Cartan–Leray), and `H²(T⁴/C_m; ℤ) ⊇ Tors H₁(T⁴/C_m) = Tors (π₁^{ab})` with
+  `π₁(T⁴/C_m) = ⟨Λ, ã_i⟩`; the transfer only shows `ker ⊆ m`-torsion.  Lemma 4.5's exact statement (which
+  groups are torsion-free, which indices) must be read from the paper before building; the register's
+  "torsion-freeness" is a summary, not a proof sketch.  Each step several seat-days.
 - (superseded) step (i) part 3: done.
 - P9 at `ℓ = 0`, step (i) part 3: `Rᵇ f_* ℤ|_{B°}` is the local system of `ℍ° → B°` with
   coefficients `Hᵇ(T⁴)` (`StalkComparisonData`: the stalk maps from `regularStalkToFibre_isIso`,
