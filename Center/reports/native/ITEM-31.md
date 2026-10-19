@@ -110,4 +110,16 @@ environment triple. The package-checkout guard did not report any change.
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
 - Isolation greps for Lib, Shared, and Center: empty. Forbidden-declaration grep in the
   six new Lean modules: empty. `git diff --check`: empty.
-- Native theorem closure count: running; the exact line is recorded below when complete.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit
+  Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+Code commits: `3e550d8b` and `e7c3f06e`. The final receipt commit changes documentation only.
+Final per-commit `build Center Center.Proof.AxiomAudit`:
+`Build completed successfully (9110 jobs).`
+The worktree retains the pre-existing untracked `SEAT.md`; it was not committed.
+
+Stopped on the registered CF1/CF2 geometric inputs and the remaining degrees. No owner
+decision is required to interpret the reductions, and no package change or approval
+rejection occurred. The full Lemma 4.4, its five source ranks, and its cusp local-sheaf
+identification remain open.

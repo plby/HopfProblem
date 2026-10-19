@@ -2,6 +2,8 @@
 
 ## Done
 - `3e550d8b`: invariant lattices, branch rows, concrete fibre and divisor maps, CF1 stalk reduction.
+- `e7c3f06e`: degree-two specialization from marked collapse homology, natural UCT,
+  actual pullback identification, and the CF2 register.
 - Read the collaboration protocol, ITEM-26/29/30, CAP-1, and both paper proofs.
 - Checked existing singular homology, cohomology, torus coordinates and stalk APIs.
 - Explicit bases and ranks `(1,2,4,2,1)` of the **target invariant lattices**.
@@ -16,15 +18,20 @@
 - Full `Lib Shared Center Center.Proof.AxiomAudit W4W1` build: 9722 jobs, successful;
   399 Center probes, all standard. Chain: 9483 jobs, successful. Library audits: 9445
   jobs, 4135 probes, all standard. Census PASS, isolation and forbidden-declaration greps empty.
+- Closure: `108600 constants, 0 from modules with prefix Hopf`.
+- Final per-commit `Center Center.Proof.AxiomAudit`: 9110 jobs, successful.
 
 ## In progress
-- Native theorem closure count is running; final receipt update remains.
+- None. Stopped on the registered geometric inputs CF1 and CF2.
 
 ## Next
-- Record closure count and final code commit in the receipt.
-- Resume geometry at CF1/CF2; no unconditional cusp specialization has been proved.
+- Construct the normalisation geometry and branch-to-singular comparison to obtain
+  the geometric homology basis for CF2; construct the marked collapse and its formula.
+- Construct cofinal Clemens retractions for CF1 and their compatibility with nearby
+  restriction; prove the remaining degree-one and cup-product calculations.
 
 ## Blocked
 - The toric collapse, normalisation and branch-to-singular comparison, and the Clemens
   retraction remain unproved. See PLACEHOLDERS.md. In particular no cohomology ranks of
-  the actual `W`, or unconditional specialization, have been obtained.
+  the actual `W`, or specialization, have been obtained unconditionally. The five-degree
+  statement and the sheaf assembly therefore remain open. Receipt: `Center/reports/native/ITEM-31.md`.
