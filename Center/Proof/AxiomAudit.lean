@@ -89,6 +89,7 @@ import Center.Native.CuspFibre.Invariants
 import Center.Native.CuspFibre.BranchRows
 import Center.Native.CuspFibre.Divisor
 import Center.Native.CuspFibre.Stalk
+import Center.Native.CuspFibre.Specialization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1059,3 +1060,32 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.cuspStalkToFibre_isIso
 #check @Center.Native.CuspFibre.cuspStalkEquiv
 #print axioms Center.Native.CuspFibre.cuspStalkEquiv
+
+/-! ## Degree-two pullback from marked collapse homology -/
+
+#check @Center.Native.CuspFibre.collapseHomologyTwo_section
+#print axioms Center.Native.CuspFibre.collapseHomologyTwo_section
+#check @Center.Native.CuspFibre.collapseDualEquiv
+#print axioms Center.Native.CuspFibre.collapseDualEquiv
+#check @Center.Native.CuspFibre.collapseDualEquiv_pairing
+#print axioms Center.Native.CuspFibre.collapseDualEquiv_pairing
+#check @Center.Native.CuspFibre.centralCohomologyDualTwo
+#print axioms Center.Native.CuspFibre.centralCohomologyDualTwo
+#check @Center.Native.CuspFibre.centralDualCoordinates_eval
+#print axioms Center.Native.CuspFibre.centralDualCoordinates_eval
+#check @Center.Native.CuspFibre.collapsePullbackTwo_dual
+#print axioms Center.Native.CuspFibre.collapsePullbackTwo_dual
+#check @Center.Native.CuspFibre.cuspSpecializationTwo
+#print axioms Center.Native.CuspFibre.cuspSpecializationTwo
+#check @Center.Native.CuspFibre.cuspSpecializationTwo_eq_pullback
+#print axioms Center.Native.CuspFibre.cuspSpecializationTwo_eq_pullback
+#check @Center.Native.CuspFibre.collapsePullbackTwo_injective
+#print axioms Center.Native.CuspFibre.collapsePullbackTwo_injective
+#check @Center.Native.CuspFibre.collapsePullbackTwo_surjective_invariants
+#print axioms Center.Native.CuspFibre.collapsePullbackTwo_surjective_invariants
+#check @Center.Native.CuspFibre.centralBasisTwo
+#print axioms Center.Native.CuspFibre.centralBasisTwo
+#check @Center.Native.CuspFibre.cohomologyTwo_free
+#print axioms Center.Native.CuspFibre.cohomologyTwo_free
+#check @Center.Native.CuspFibre.cohomologyTwo_finrank
+#print axioms Center.Native.CuspFibre.cohomologyTwo_finrank

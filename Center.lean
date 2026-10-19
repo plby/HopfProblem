@@ -84,6 +84,7 @@ import Center.Native.CuspFibre.Invariants
 import Center.Native.CuspFibre.BranchRows
 import Center.Native.CuspFibre.Divisor
 import Center.Native.CuspFibre.Stalk
+import Center.Native.CuspFibre.Specialization
 
 /-!
 # `Center`: material specific to the center construction

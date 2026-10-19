@@ -63,4 +63,51 @@ unchanged; new imports extend their import blocks and new probes extend the audi
 No `Lib` or `Hopf` file was changed.
 
 First guarded check: `build Center Center.Proof.AxiomAudit` →
-`Build completed successfully (9109 jobs).` Full-chain checks follow in the final update.
+`Build completed successfully (9109 jobs).` 386 probes, all standard; no `sorryAx`.
+First commit: `3e550d8b`. Full-chain checks follow in the final update.
+
+## Degree-two specialization reduction
+
+`Specialization.lean` additionally defines the full four-by-six marked collapse matrix
+and an integral section. Its dual `collapseDualEquiv : ℤ⁴ ≃+ Invariants 2` is an
+unconditional integer calculation; the pairing identity is proved.
+
+Under **CF2 (`DegreeTwoCollapse`)**, which supplies an actual continuous collapse,
+the geometric `H₂(W)` coordinates, projectivity of `H₁(W)`, and the mixed-cycle formula,
+natural UCT gives:
+
+```
+cuspSpecializationTwo (D : DegreeTwoCollapse) : Cohomology 2 ≃+ Invariants 2
+```
+
+`cuspSpecializationTwo_eq_pullback` proves that its underlying vector is
+`dualCoords coordinateTorusH2Coordinates
+  (torusCohomologyDual 1 (collapsePullbackTwo D m))`.
+Thus the conditional isomorphism is the actual pullback of the displayed continuous map,
+not an arbitrary rank comparison. Actual pullback is injective and reaches every
+integral invariant; `centralBasisTwo`, `cohomologyTwo_free`, and `cohomologyTwo_finrank`
+give its source basis and rank four **conditional on CF2**.
+
+CF2's rank-four homology basis and mixed-cycle formula have not been obtained for the
+concrete geometry. There is no unconditional `cuspSpecialization b`, and no complete
+five-degree specialization theorem even conditional on these two structures. CF1 and
+CF2 are not yet connected by the nearby-restriction compatibility required by the
+sheaf assembly. Their exact statements, expected inhabitants, estimates, and marking
+issue are in the local register.
+
+## Full validation of the degree-two reduction
+
+All Lake commands used `/home/goblin/seats/cusp-fibre/lake.sh` with the required git
+environment triple. The package-checkout guard did not report any change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (9722 jobs).` 399 Center probes, each within
+  `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `build Solution S6Shortcuts S6 Challenge`:
+  `Build completed successfully (9483 jobs).`
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit`:
+  `Build completed successfully (9445 jobs).` 4135 probes, all standard; no `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps for Lib, Shared, and Center: empty. Forbidden-declaration grep in the
+  six new Lean modules: empty. `git diff --check`: empty.
+- Native theorem closure count: running; the exact line is recorded below when complete.
