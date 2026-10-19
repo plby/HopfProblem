@@ -22,8 +22,8 @@ along the torus action) is identified with the paper's `∧ᵇ V` with the monod
   the pushforward is that of the linear map `torusMatrixMap A_g`
   (`singularHomologyMap_torusActionMap`);
 * `H_b((S¹)⁴) ≅ ∧ᵇ ℤ⁴` with `torusMatrixMap A` acting by the `b × b` minors of `A`
-  (`Lib/AlgebraicTopology/SingularHomology/TorusExterior.lean`), so in dual coordinates the
-  action of `a_i⁻¹` is the transpose of the minor matrix of `A_i⁻¹`, i.e. the minor matrix of
+  (`Lib/AlgebraicTopology/SingularHomology/TorusExterior.lean`), so in dual coordinates
+  the pullback along aᵢ⁻¹, hence the Γ-action of aᵢ, is the transpose of the minor matrix of `A_i⁻¹`, i.e. the minor matrix of
   the contragredient `T_i = (A_i⁻¹)ᵗ` (`Center/Native/Lattice.lean`): the paper's `∧ᵇ T_i`;
 * invariance under `Γ = ⟨a₁, a₂⟩` is invariance under the two generators, and the lattice tables
   `Center/Native/LatticeTable*.lean` (Lemma 4.3) compute the invariants `ℤγ`, `ℤq`, `ℤγuw`.

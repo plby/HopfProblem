@@ -1,3 +1,20 @@
+# Documentation corrections — 2026-10-20
+
+## Done
+- F1 prose corrected in TorusInvariants and ITEM-29 (this commit).
+- Wrapper: `Build completed successfully (9038 jobs).`
+
+## In progress
+- F2 mathematical docstrings; receipt: `Center/reports/native/ITEM-32.md`.
+
+## Next
+- F2 mathematical docstrings; dated integration status in ITEM-27 and ITEM-29; final checks.
+
+## Blocked
+- Owner clarification requested: whole-tree F2 cleanup conflicts with the named-file diff restriction.
+
+---
+
 # Center/Native — progress (seat Claude Fable 5.1, branch `center/native`, worktree `/home/goblin/hopf-center`)
 
 Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf6688c0`.
