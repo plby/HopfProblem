@@ -49,6 +49,7 @@ import Center.Native.BaseSphere
 import Center.Native.BaseCohomology
 import Center.Native.LowerPage
 import Center.Native.ZeroCohomology
+import Center.Native.ToricClosed
 import Center.Native.Placeholders
 import Center.Native.CuspShear
 import Center.Native.ClosedCenter
@@ -1012,3 +1013,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.toric_notTransfer
 #check @Center.Native.toric_notTransfer_field
 #print axioms Center.Native.toric_notTransfer_field
+
+/-! ## `Center.Native.Placeholders.notTransfer` (round 11: the field retired, now a theorem) -/
+
+#check @Center.Native.Placeholders.notTransfer
+#print axioms Center.Native.Placeholders.notTransfer

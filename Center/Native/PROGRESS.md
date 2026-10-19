@@ -216,10 +216,8 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `basedProductHomotopyEquiv` needed no `omit` (its signature never had the compactness instances, dump hash
   unchanged) and `RegularStalk.lean` uses it directly.  Chain `lake build Solution S6Shortcuts S6 Challenge` →
   9479 jobs; `Lib.AxiomAudit Shared.Proof.AxiomAudit Unused` → 9444 jobs, 4146 probes standard, no `sorryAx`.
-- The coordinator's instruction to `git merge center/uct` and retire `notTransfer` was **not executed**: the
-  permission system of this seat denied the merge (`Modify Shared Resources`) and the instruction forbids
-  pursuing it by other means; the retirement of `notTransfer` therefore waits for the owner/coordinator to
-  merge (`toric_notTransfer_field` lives only on `center/uct`).
+- The merge of `center/uct` was denied to this seat by its permission system and done by the coordinator
+  (`284ed19c`); the retirement of `notTransfer` followed (below).
 
 - Item 29 (`ITEM-29.md`, commits `ff470735`, `1aedf98a`, this commit): **P9 step (i) complete** —
   `RegularConnected.lean` (ℍ° path connected: the singular locus is the `Γ`-orbit of the two cone points,
@@ -230,6 +228,16 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   `TorusInvariants.lean` (UCT + `TorusExterior` + lattice tables: `Hᵇ(T⁴; ℤ)^Γ ≃ ℤ`, `b = 1, 2, 3`;
   `regularSectionsEquivInt ℓ i : H⁰(B°, R^{i+1} f_* ℤ) ≃+ ℤ` for every `ℓ`).  Register unchanged (four fields);
   `sections` needs (ii) and (iii) only.
+
+- Merge of `center/uct` (`284ed19c`, by the coordinator) and **P10 retired** (this commit): the field
+  `notTransfer` of `Placeholders` is now the theorem `Placeholders.notTransfer := toric_notTransfer_field
+  packagingNonzero` (`Center/Native/NoTransfer.lean`, ITEM-27, backward route: torsion in `H₁(X_ℓ)` from the
+  group relations, `H²(X_ℓ) ≠ 0` by the `Ext` half of the UCT against the forward abutment of a transfer; the
+  forward `d₂ = ×p` of Props. 4.8–4.9 is not claimed).  `Placeholders.lean` split: the family, projection and
+  `π₁` receipts are `Center/Native/ToricClosed.lean` (imported by `NoTransfer`, `RegularFibre`), the structure
+  stays in `Placeholders.lean` (now importing `NoTransfer`).  Three fields remain: `homology`, `sections`,
+  `packagingNonzero`.  Merged tree: `lake build Center Center.Proof.AxiomAudit Lib.AxiomAudit W4W1` → 9713 jobs,
+  4411 probes standard, no `sorryAx`.
 
 ## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-29.md`)
 - P9 at `ℓ = 0`, step (ii): `H⁰(S², Rᵇ) → H⁰(B°, Rᵇ)` injective — the cone-point stalks `Hᵇ(T⁴/C_m) ↪ Hᵇ(T⁴)`
@@ -250,9 +258,10 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
 ## Check lines (round 11, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9655 jobs)`; 352 probes,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9664 jobs)`; 369 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108422 constants, 0 from modules with prefix Hopf`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108600 constants, 0 from modules with prefix Hopf`
+(the closure now contains the backward route of `NoTransfer`);
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
 (Earlier in round 11: `9648 jobs`; 337 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` (15 new: `isOpen_regularLocus`,

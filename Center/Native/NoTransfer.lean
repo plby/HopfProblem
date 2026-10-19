@@ -7,7 +7,7 @@ import Lib.Topology.Sheaves.SingularCochainSheaf.Vanishing
 import Center.Native.NoTransfer.PageAbutment
 import Center.Native.NoTransfer.FirstHomologyTorsion
 import Center.Native.NoTransfer.LocallyContractible
-import Center.Native.Placeholders
+import Center.Native.ToricClosed
 
 /-!
 # Placeholder P10 discharged: the lower transfer fails for `ℓ ≠ 0`

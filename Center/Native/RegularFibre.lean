@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.RegularLocus
-import Center.Native.Placeholders
+import Center.Native.ToricClosed
 import Center.Native.ToricCap.CentralFibre
 
 /-!
