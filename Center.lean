@@ -75,6 +75,10 @@ import Center.Native.RegularStalkMap
 import Center.Native.RegularLocalConstancy
 import Center.Native.RegularLocalSystem
 import Center.Native.TorusInvariants
+import Center.Native.NoTransfer.PageAbutment
+import Center.Native.NoTransfer.FirstHomologyTorsion
+import Center.Native.NoTransfer.LocallyContractible
+import Center.Native.NoTransfer
 
 /-!
 # `Center`: material specific to the center construction

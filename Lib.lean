@@ -708,6 +708,10 @@ import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddleFamilies
 import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.MiddlePresentation
 import Lib.Geometry.Manifold.Morse.Recognition.SurgeryCollapse.OuterIndexMinimal
 import Lib.Geometry.Manifold.Morse.Recognition.MorseCancellation
+import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
+import Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse
+import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
+import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
 
 /-!
 # Reusable V10 Section 6 library

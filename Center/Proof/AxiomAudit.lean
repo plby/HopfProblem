@@ -83,6 +83,7 @@ import Center.Native.RegularStalkMap
 import Center.Native.RegularLocalConstancy
 import Center.Native.RegularLocalSystem
 import Center.Native.TorusInvariants
+import Center.Native.NoTransfer
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -977,3 +978,37 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.torusInvariantsEquivInt
 #check @Center.Native.regularSectionsEquivInt
 #print axioms Center.Native.regularSectionsEquivInt
+/-! ## `Center.Native.NoTransfer` (round 11, item 27: P10 discharged) -/
+
+#check @Center.Native.CuspCapData.spectralObject_isFirstQuadrant
+#print axioms Center.Native.CuspCapData.spectralObject_isFirstQuadrant
+#check @Center.Native.CuspCapData.total_two_subsingleton_of_lowerTransfer
+#print axioms Center.Native.CuspCapData.total_two_subsingleton_of_lowerTransfer
+#check @Center.Native.CuspCapData.sheafCohomology_two_subsingleton_of_lowerTransfer
+#print axioms Center.Native.CuspCapData.sheafCohomology_two_subsingleton_of_lowerTransfer
+#check @Center.Native.deckHom_dTrans_eγ_zpow_p_eq_one
+#print axioms Center.Native.deckHom_dTrans_eγ_zpow_p_eq_one
+#check @Center.Native.deckCharacterMod_dTrans_eγ_ne_one
+#print axioms Center.Native.deckCharacterMod_dTrans_eγ_ne_one
+#check @Center.Native.CuspData.torsionLoop
+#print axioms Center.Native.CuspData.torsionLoop
+#check @Center.Native.CuspData.abelianization_torsionLoop_zpow
+#print axioms Center.Native.CuspData.abelianization_torsionLoop_zpow
+#check @Center.Native.CuspData.fundamentalGroupCharacter_torsionLoop_ne_one
+#print axioms Center.Native.CuspData.fundamentalGroupCharacter_torsionLoop_ne_one
+#check @Center.Native.CuspData.hurewiczFunction_torsionLoop
+#print axioms Center.Native.CuspData.hurewiczFunction_torsionLoop
+#check @Center.Native.CuspData.singularCohomology_two_nontrivial
+#print axioms Center.Native.CuspData.singularCohomology_two_nontrivial
+#check @Center.Native.ToricCap.locallyContractibleSpace_glued
+#print axioms Center.Native.ToricCap.locallyContractibleSpace_glued
+#check @Center.Native.CuspData.sheafCohomology_two_not_subsingleton
+#print axioms Center.Native.CuspData.sheafCohomology_two_not_subsingleton
+#check @Center.Native.CuspData.notTransfer
+#print axioms Center.Native.CuspData.notTransfer
+#check @Center.Native.toric_locallyContractibleSpace
+#print axioms Center.Native.toric_locallyContractibleSpace
+#check @Center.Native.toric_notTransfer
+#print axioms Center.Native.toric_notTransfer
+#check @Center.Native.toric_notTransfer_field
+#print axioms Center.Native.toric_notTransfer_field
