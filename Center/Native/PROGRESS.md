@@ -221,7 +221,22 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
   pursuing it by other means; the retirement of `notTransfer` therefore waits for the owner/coordinator to
   merge (`toric_notTransfer_field` lives only on `center/uct`).
 
-## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-28.md`)
+- Item 29 (`ITEM-29.md`, commits `ff470735`, `1aedf98a`, this commit): **P9 step (i) complete** —
+  `RegularConnected.lean` (ℍ° path connected: the singular locus is the `Γ`-orbit of the two cone points,
+  countable; `ℍ ≃ₜ ℂ`), `TorusCohomologyAction.lean` (`Γ` acts on `Hᵇ(T⁴; ℤ)` by the contragredient pullback),
+  `RegularStalkMap.lean` (the principal cover `ℍ° → B° ⊆ S²`; the stalk maps, isomorphisms, deck-equivariant),
+  `RegularLocalConstancy.lean` (locally constant along sections: local representatives, the slice pullbacks over a
+  contractible disc are homotopic), `RegularLocalSystem.lean` (`Rᵇ f_* ℤ|_{B°} ≅ L(Hᵇ(T⁴))`, `Γ(B°, Rᵇ f_* ℤ) ≃ Hᵇ(T⁴)^Γ`),
+  `TorusInvariants.lean` (UCT + `TorusExterior` + lattice tables: `Hᵇ(T⁴; ℤ)^Γ ≃ ℤ`, `b = 1, 2, 3`;
+  `regularSectionsEquivInt ℓ i : H⁰(B°, R^{i+1} f_* ℤ) ≃+ ℤ` for every `ℓ`).  Register unchanged (four fields);
+  `sections` needs (ii) and (iii) only.
+
+## Next (owner's choice, `ITEM-23.md`, `ITEM-26.md`, `ITEM-29.md`)
+- P9 at `ℓ = 0`, step (ii): `H⁰(S², Rᵇ) → H⁰(B°, Rᵇ)` injective — the cone-point stalks `Hᵇ(T⁴/C_m) ↪ Hᵇ(T⁴)`
+  (cofinal criterion with the quotient chart `(U × T⁴)/C_m`; needs a transfer for finite quotients in `Lib`,
+  Bredon II.19), the cusp stalk `Hᵇ(W)` (Clemens retraction onto the central fibre, ITEM-26); step (iii): the
+  index table of `12γ, 2q, 2γuw`.  Each several seat-days.
+- (superseded) step (i) part 3: done.
 - P9 at `ℓ = 0`, step (i) part 3: `Rᵇ f_* ℤ|_{B°}` is the local system of `ℍ° → B°` with
   coefficients `Hᵇ(T⁴)` (`StalkComparisonData`: the stalk maps from `regularStalkToFibre_isIso`,
   equivariance under the deck lifts, local constancy on the product charts), then `Hᵇ(T⁴) ≅ ∧ᵇ ℤ⁴`
@@ -235,11 +250,13 @@ Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf668
 - P7 in degrees `2`–`5`, P8 (homology of `X_0`): Lemma 4.11 / Poincaré duality, not in `Lib`.
 
 ## Check lines (round 11, head of this commit)
-`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9648 jobs)`; 337 probes,
+`lake build Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9655 jobs)`; 352 probes,
+all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108422 constants, 0 from modules with prefix Hopf`;
+`scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
+(Earlier in round 11: `9648 jobs`; 337 probes,
 all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx` (15 new: `isOpen_regularLocus`,
 `exists_isFreeOpen_subset`, `isQuotientCoveringMap_regularMk`, `localTrivHomeo`, `localTriv_image_slice`,
 `isLocalHomeomorph_toTorus`, `torus_stronglyLocallyContractibleSpace`, `mem_range_inclusion_of_toricProjection_eq_coe`,
 `closedLocalTrivHomeo`, `regularFibreHomeo`, `contractibleSpace_disc`, `cofinalEvaluation_bijective`, `regularStalkToFibre_isIso`,
-`fibreAt_smul`, `fibreAt_injective`);
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf` → `108422 constants, 0 from modules with prefix Hopf`;
-`scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
+`fibreAt_smul`, `fibreAt_injective`).)

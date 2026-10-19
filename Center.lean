@@ -74,6 +74,7 @@ import Center.Native.TorusCohomologyAction
 import Center.Native.RegularStalkMap
 import Center.Native.RegularLocalConstancy
 import Center.Native.RegularLocalSystem
+import Center.Native.TorusInvariants
 
 /-!
 # `Center`: material specific to the center construction

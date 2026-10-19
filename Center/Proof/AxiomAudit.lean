@@ -82,6 +82,7 @@ import Center.Native.TorusCohomologyAction
 import Center.Native.RegularStalkMap
 import Center.Native.RegularLocalConstancy
 import Center.Native.RegularLocalSystem
+import Center.Native.TorusInvariants
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -963,3 +964,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.comparisonHom_isIso
 #check @Center.Native.regularSectionsEquivInvariants
 #print axioms Center.Native.regularSectionsEquivInvariants
+
+/-! ## `Center.Native.TorusInvariants` (round 11, item 29) -/
+
+#check @Center.Native.torusCohomologyDual_smul
+#print axioms Center.Native.torusCohomologyDual_smul
+#check @Center.Native.singularHomologyMap_torusActionMap
+#print axioms Center.Native.singularHomologyMap_torusActionMap
+#check @Center.Native.mem_torusInvariants_iff_coords
+#print axioms Center.Native.mem_torusInvariants_iff_coords
+#check @Center.Native.torusInvariantsEquivInt
+#print axioms Center.Native.torusInvariantsEquivInt
+#check @Center.Native.regularSectionsEquivInt
+#print axioms Center.Native.regularSectionsEquivInt
