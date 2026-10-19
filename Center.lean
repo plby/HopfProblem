@@ -80,6 +80,10 @@ import Center.Native.NoTransfer.PageAbutment
 import Center.Native.NoTransfer.FirstHomologyTorsion
 import Center.Native.NoTransfer.LocallyContractible
 import Center.Native.NoTransfer
+import Center.Native.CuspFibre.Invariants
+import Center.Native.CuspFibre.BranchRows
+import Center.Native.CuspFibre.Divisor
+import Center.Native.CuspFibre.Stalk
 
 /-!
 # `Center`: material specific to the center construction

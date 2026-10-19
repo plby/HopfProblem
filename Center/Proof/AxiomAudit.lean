@@ -85,6 +85,10 @@ import Center.Native.RegularLocalConstancy
 import Center.Native.RegularLocalSystem
 import Center.Native.TorusInvariants
 import Center.Native.NoTransfer
+import Center.Native.CuspFibre.Invariants
+import Center.Native.CuspFibre.BranchRows
+import Center.Native.CuspFibre.Divisor
+import Center.Native.CuspFibre.Stalk
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1018,3 +1022,40 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Placeholders.notTransfer
 #print axioms Center.Native.Placeholders.notTransfer
+
+/-! ## Integral cusp lattices, the marked divisor, and cusp stalk evaluation -/
+
+#check @Center.Native.CuspFibre.invariantsEquiv
+#print axioms Center.Native.CuspFibre.invariantsEquiv
+#check @Center.Native.CuspFibre.invariantBasis
+#print axioms Center.Native.CuspFibre.invariantBasis
+#check @Center.Native.CuspFibre.invariants_finrank
+#print axioms Center.Native.CuspFibre.invariants_finrank
+#check @Center.Native.CuspFibre.T₀_eq_inverse_transpose
+#print axioms Center.Native.CuspFibre.T₀_eq_inverse_transpose
+#check @Center.Native.CuspFibre.branchZeroKernelEquiv
+#print axioms Center.Native.CuspFibre.branchZeroKernelEquiv
+#check @Center.Native.CuspFibre.branchTwoKernelEquiv
+#print axioms Center.Native.CuspFibre.branchTwoKernelEquiv
+#check @Center.Native.CuspFibre.branchZeroCokernelEquiv
+#print axioms Center.Native.CuspFibre.branchZeroCokernelEquiv
+#check @Center.Native.CuspFibre.branchTwoCokernelEquiv
+#print axioms Center.Native.CuspFibre.branchTwoCokernelEquiv
+#check @Center.Native.CuspFibre.det_mixedCertificate
+#print axioms Center.Native.CuspFibre.det_mixedCertificate
+#check @Center.Native.CuspFibre.mixedCertificateEquiv_apply
+#print axioms Center.Native.CuspFibre.mixedCertificateEquiv_apply
+#check @Center.Native.CuspFibre.projectionFibreHomeo
+#print axioms Center.Native.CuspFibre.projectionFibreHomeo
+#check @Center.Native.CuspFibre.exists_coordinateFace
+#print axioms Center.Native.CuspFibre.exists_coordinateFace
+#check @Center.Native.CuspFibre.height_zero_iff_zeroRaySet_nonempty
+#print axioms Center.Native.CuspFibre.height_zero_iff_zeroRaySet_nonempty
+#check @Center.Native.CuspFibre.continuous_divisorToCentral
+#print axioms Center.Native.CuspFibre.continuous_divisorToCentral
+#check @Center.Native.CuspFibre.divisorToCentral_surjective
+#print axioms Center.Native.CuspFibre.divisorToCentral_surjective
+#check @Center.Native.CuspFibre.cuspStalkToFibre_isIso
+#print axioms Center.Native.CuspFibre.cuspStalkToFibre_isIso
+#check @Center.Native.CuspFibre.cuspStalkEquiv
+#print axioms Center.Native.CuspFibre.cuspStalkEquiv
