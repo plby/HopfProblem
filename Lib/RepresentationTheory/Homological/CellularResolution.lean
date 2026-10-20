@@ -529,4 +529,162 @@ def zeroHomology (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ
 
 end Zero
 
+/-! ### The Hom double complex and its total complex
+
+For a resolution `P` and a cochain complex `E` of representations, `B^{p,r} = Hom_G(P_p, E^r)` with
+`d_h F = F ∘ ∂` and `d_v F = d ∘ F` is a commuting double complex (`doubleComplex`, rows indexed by
+`r`), and its total complex `Totⁿ = ⊕_{p+r=n} B^{p,r}` has differential `d_h + (-1)^p d_v`
+(`total`, `total_d`). -/
+
+section Double
+
+variable (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ))
+  (E : CochainComplex (Rep.{0} ℤ G) ℕ)
+
+/-- Postcomposition with a map of coefficients, as a map of Hom complexes. -/
+def postcompose {A B : Rep.{0} ℤ G} (f : A ⟶ B) :
+    P.complex.linearYonedaObj ℤ A ⟶ P.complex.linearYonedaObj ℤ B where
+  f n := ModuleCat.ofHom (Linear.rightComp ℤ (P.complex.X n) f)
+  comm' i j _ := by
+    rw [ChainComplex.linearYonedaObj_d, ChainComplex.linearYonedaObj_d]
+    apply ModuleCat.hom_ext
+    apply LinearMap.ext
+    intro (g : P.complex.X i ⟶ A)
+    exact Category.assoc (P.complex.d j i) g f
+
+/-- **The Hom double complex** `Hom_G(P_p, E^r)`, as a cochain complex (in `r`) of cochain
+complexes (in `p`). -/
+def doubleComplex (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) : CochainComplex (CochainComplex (ModuleCat.{0} ℤ) ℕ) ℕ :=
+  CochainComplex.of (fun r => P.complex.linearYonedaObj ℤ (E.X r))
+    (fun r => postcompose G P (E.d r (r + 1))) (fun r => by
+      ext n : 1
+      apply ModuleCat.hom_ext
+      apply LinearMap.ext
+      intro (g : P.complex.X n ⟶ E.X r)
+      show (g ≫ E.d r (r + 1)) ≫ E.d (r + 1) (r + 1 + 1) = (0 : P.complex.X n ⟶ E.X (r + 1 + 1))
+      rw [Category.assoc, E.d_comp_d, Limits.comp_zero])
+
+/-- The rows of the double complex are the Hom complexes `Hom_G(P, E^r)`. -/
+def doubleRow (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (r : ℕ) :
+    (doubleComplex G P E).X r ≅ P.complex.linearYonedaObj ℤ (E.X r) :=
+  Iso.refl _
+
+/-- The `(p, r)` component of a total cochain of degree `n = p + r`. -/
+def componentAux (n p r : ℕ) (h : p + r = n)
+    (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) : P.complex.X p ⟶ E.X r :=
+  z ⟨p, by omega⟩ ≫ eqToHom (congrArg E.X (show n - p = r by omega))
+
+theorem componentAux_add (n p r : ℕ) (h : p + r = n)
+    (z w : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    componentAux G P E n p r h (z + w) = componentAux G P E n p r h z + componentAux G P E n p r h w :=
+  Preadditive.add_comp _ _ _ _ _ _
+
+theorem componentAux_smul (n p r : ℕ) (h : p + r = n) (c : ℤ)
+    (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    componentAux G P E n p r h (c • z) = c • componentAux G P E n p r h z :=
+  Linear.smul_comp _ _ _ c (z ⟨p, by omega⟩) _
+
+/-- The differential of the total complex, `d_h + (-1)^p d_v`. -/
+def totalDiff (n : ℕ) (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    ∀ q : Fin (n + 2), P.complex.X q.val ⟶ E.X (n + 1 - q.val) := fun q =>
+  (if hp : 0 < q.val then P.complex.d q.val (q.val - 1) ≫
+      componentAux G P E n (q.val - 1) (n + 1 - q.val) (by omega) z else 0) +
+    (-1 : ℤ) ^ q.val • (if hr : 0 < n + 1 - q.val then
+      componentAux G P E n q.val (n + 1 - q.val - 1) (by omega) z ≫
+        E.d (n + 1 - q.val - 1) (n + 1 - q.val) else 0)
+
+theorem totalDiff_add (n : ℕ) (z w : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    totalDiff G P E n (z + w) = totalDiff G P E n z + totalDiff G P E n w := by
+  funext q
+  simp only [totalDiff, componentAux_add, Pi.add_apply]
+  split_ifs <;> simp only [Preadditive.comp_add, Preadditive.add_comp, smul_add, zero_add] <;> abel
+
+theorem totalDiff_smul (n : ℕ) (c : ℤ) (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    totalDiff G P E n (c • z) = c • totalDiff G P E n z := by
+  funext q
+  simp only [totalDiff, componentAux_smul, Pi.smul_apply]
+  split_ifs <;> simp [Linear.comp_smul, Linear.smul_comp, smul_add, smul_comm c ((-1 : ℤ) ^ q.val)]
+
+/-- The differential of the total complex as a linear map. -/
+def totalDiffLinear (n : ℕ) :
+    (∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) →ₗ[ℤ]
+      (∀ q : Fin (n + 2), P.complex.X q.val ⟶ E.X (n + 1 - q.val)) where
+  toFun := totalDiff G P E n
+  map_add' := totalDiff_add G P E n
+  map_smul' := totalDiff_smul G P E n
+
+theorem componentAux_totalDiff (n p r : ℕ) (h : p + r = n + 1)
+    (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    componentAux G P E (n + 1) p r h (totalDiff G P E n z) =
+      (if hp : 0 < p then P.complex.d p (p-1) ≫ componentAux G P E n (p-1) r (by omega) z else 0) +
+      (-1 : ℤ)^p • (if hr : 0 < r then componentAux G P E n p (r-1) (by omega) z ≫ E.d (r-1) r
+        else 0) := by
+  obtain rfl : r = n + 1 - p := by omega
+  simp only [componentAux, eqToHom_refl, Category.comp_id]
+  rfl
+
+theorem componentAux_zero_eq (n : ℕ) (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val))
+    (hz : ∀ p r (h : p + r = n), componentAux G P E n p r h z = 0) : z = 0 := by
+  funext q
+  have := hz q.val (n - q.val) (by omega)
+  simpa [componentAux] using this
+
+theorem totalDiff_totalDiff (n : ℕ) (z : ∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)) :
+    totalDiff G P E (n + 1) (totalDiff G P E n z) = 0 := by
+  apply componentAux_zero_eq
+  intro p r h
+  simp only [componentAux_totalDiff]
+  split_ifs <;> simp only [Preadditive.comp_add, Preadditive.add_comp, Linear.comp_smul,
+    Linear.smul_comp, Category.assoc, HomologicalComplex.d_comp_d_assoc, HomologicalComplex.d_comp_d,
+    Limits.comp_zero, Limits.zero_comp, smul_zero, add_zero, zero_add]
+  all_goals first
+    | rfl
+    | (obtain ⟨p', rfl⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
+       simp only [Nat.add_sub_cancel, pow_succ, mul_neg_one, neg_smul, add_neg_cancel]
+       try simp)
+
+/-- **The signed total complex** `Totⁿ = ⊕_{p+r=n} Hom_G(P_p, E^r)` with differential
+`d_h + (-1)^p d_v`. -/
+def total (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) : CochainComplex (ModuleCat.{0} ℤ) ℕ :=
+  CochainComplex.of (fun n => ModuleCat.of ℤ (∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)))
+    (fun n => ModuleCat.ofHom (totalDiffLinear G P E n)) (fun n => by
+      apply ModuleCat.hom_ext
+      apply LinearMap.ext
+      intro z
+      exact totalDiff_totalDiff G P E n z)
+
+/-- The coordinates of a total cochain. -/
+def totalCoordinates (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n : ℕ) :
+    (total G P E).X n ≃ₗ[ℤ] (∀ p : Fin (n+1), P.complex.X p.val ⟶ E.X (n-p.val)) :=
+  LinearEquiv.refl ℤ _
+
+/-- The `(p, r)` component of a total cochain. -/
+def component (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n) :
+    (total G P E).X n →ₗ[ℤ] (P.complex.X p ⟶ E.X r) where
+  toFun z := componentAux G P E n p r h z
+  map_add' := componentAux_add G P E n p r h
+  map_smul' := componentAux_smul G P E n p r h
+
+theorem component_coordinates (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n) (z : (total G P E).X n) :
+    component G P E n p r h z = cast (by rw [show n-p=r by omega]) (totalCoordinates G P E n z ⟨p,by omega⟩) := by
+  obtain rfl : r = n - p := by omega
+  show componentAux G P E n p (n - p) h z = _
+  simp only [componentAux, eqToHom_refl, Category.comp_id, cast_eq]
+  rfl
+
+/-- **The component formula of the total differential**:
+`(d z)_{p,r} = d_h z_{p-1,r} + (-1)^p d_v z_{p,r-1}`, absent components being zero. -/
+theorem total_d (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n+1) (z : (total G P E).X n) :
+    component G P E (n+1) p r h ((total G P E).d n (n+1) z) =
+      (if hp : 0 < p then P.complex.d p (p-1) ≫ component G P E n (p-1) r (by omega) z else 0) +
+      (-1 : ℤ)^p • (if hr : 0 < r then component G P E n p (r-1) (by omega) z ≫ E.d (r-1) r else 0) := by
+  have hd : (total G P E).d n (n + 1) = ModuleCat.ofHom (totalDiffLinear G P E n) := by
+    exact CochainComplex.of_d
+      (fun n => ModuleCat.of ℤ (∀ q : Fin (n + 1), P.complex.X q.val ⟶ E.X (n - q.val)))
+      (fun n => ModuleCat.ofHom (totalDiffLinear G P E n)) n
+  rw [hd]
+  exact componentAux_totalDiff G P E n p r h z
+
+end Double
+
 end CellularResolution
