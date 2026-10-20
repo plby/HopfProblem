@@ -334,6 +334,68 @@ theorem exteriorBasis_apply (n r : ℕ) (I : Fin r ↪o Fin n) :
   funext j
   simp [Pi.basisFun_apply]
 
+/-! ## The universal graded marking map -/
+
+/-- An ordered product of degree-one classes is homogeneous of degree equal to its length. -/
+theorem list_prod_of_one_homogeneous (X : TopCat.{0}) :
+    ∀ (r : ℕ) (a : Fin r → Coh X 1), ∃ y : Coh X r,
+      (List.ofFn fun j => DirectSum.of (fun k => Coh X k) 1 (a j)).prod =
+        DirectSum.of (fun k => Coh X k) r y
+  | 0, _ => ⟨unitClass X, by rw [List.ofFn_zero, List.prod_nil]; rfl⟩
+  | r + 1, a => by
+    obtain ⟨y, hy⟩ := list_prod_of_one_homogeneous X r (fun j => a j.succ)
+    refine ⟨Nat.add_comm 1 r ▸ cup X 1 r (a 0) y, ?_⟩
+    rw [List.ofFn_succ, List.prod_cons, hy, DirectSum.of_mul_of]
+    exact DirectSum.of_eq_of_gradedMonoid_eq (Sigma.ext (Nat.add_comm 1 r)
+      (cast_coh_heq X (Nat.add_comm 1 r) _).symm)
+
+/-- The algebra map `κ : Λ(ℤⁿ) → H*(Tⁿ)` extending the character marking (P036). -/
+def markingHom (n : ℕ) : ExteriorAlgebra ℤ (Fin n → ℤ) →ₐ[ℤ] Total (torus n) :=
+  ExteriorAlgebra.lift ℤ ⟨(DirectSum.lof ℤ ℕ (fun r => Coh (torus n) r) 1).comp (characterClass n),
+    characterClass_total_sq n⟩
+
+theorem markingHom_generator (n : ℕ) (v : Fin n → ℤ) :
+    markingHom n (ExteriorAlgebra.ι ℤ v) = DirectSum.of (fun r => Coh (torus n) r) 1 (characterClass n v) :=
+  ExteriorAlgebra.lift_ι_apply ℤ _ (characterClass_total_sq n) v
+
+/-- `κ` on a wedge of vectors is the ordered product of their character classes. -/
+theorem markingHom_ιMulti (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
+    markingHom n (ExteriorAlgebra.ιMulti ℤ r v) =
+      (List.ofFn (fun j => DirectSum.of (fun k => Coh (torus n) k) 1 (characterClass n (v j)))).prod := by
+  rw [ExteriorAlgebra.ιMulti_apply, map_list_prod, List.map_ofFn]
+  exact congrArg _ (congrArg _ (funext fun j => markingHom_generator n (v j)))
+
+/-- The degree-`r` restriction `κ_r : Λʳ(ℤⁿ) → Hʳ(Tⁿ)`. -/
+def gradedMarkingHom (n r : ℕ) : (⋀[ℤ]^r (Fin n → ℤ)) →ₗ[ℤ] Coh (torus n) r :=
+  (DirectSum.component ℤ ℕ (fun k => Coh (torus n) k) r).comp
+    ((markingHom n).toLinearMap.comp (⋀[ℤ]^r (Fin n → ℤ)).subtype)
+
+theorem gradedMarkingHom_coherence (n r : ℕ) (x : ⋀[ℤ]^r (Fin n → ℤ)) :
+    DirectSum.of (fun k => Coh (torus n) k) r (gradedMarkingHom n r x) = markingHom n x.val := by
+  have key : (DirectSum.lof ℤ ℕ (fun k => Coh (torus n) k) r).comp (gradedMarkingHom n r) =
+      (markingHom n).toLinearMap.comp (⋀[ℤ]^r (Fin n → ℤ)).subtype := by
+    apply exteriorPower.linearMap_ext
+    refine AlternatingMap.ext fun v => ?_
+    simp only [LinearMap.compAlternatingMap_apply, LinearMap.comp_apply, Submodule.subtype_apply,
+      exteriorPower.ιMulti_apply_coe, AlgHom.toLinearMap_apply]
+    obtain ⟨y, hy⟩ := list_prod_of_one_homogeneous (torus n) r (fun j => characterClass n (v j))
+    rw [gradedMarkingHom, LinearMap.comp_apply, LinearMap.comp_apply, Submodule.subtype_apply,
+      exteriorPower.ιMulti_apply_coe, AlgHom.toLinearMap_apply, markingHom_ιMulti, hy,
+      ← DirectSum.lof_eq_of ℤ, DirectSum.component.lof_self]
+  exact LinearMap.congr_fun key x
+
+/-- The ordered cup product `α(v₁) ∪ ⋯ ∪ α(vᵣ)`. -/
+def orderedCup (n r : ℕ) (v : Fin r → (Fin n → ℤ)) : Coh (torus n) r :=
+  gradedMarkingHom n r (exteriorPower.ιMulti ℤ r v)
+
+theorem orderedCup_total (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
+    DirectSum.of (fun k => Coh (torus n) k) r (orderedCup n r v) =
+      (List.ofFn (fun j => DirectSum.of (fun k => Coh (torus n) k) 1 (characterClass n (v j)))).prod := by
+  rw [orderedCup, gradedMarkingHom_coherence, exteriorPower.ιMulti_apply_coe, markingHom_ιMulti]
+
+theorem orderedCup_gradedMarkingHom (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
+    orderedCup n r v = gradedMarkingHom n r (exteriorPower.ιMulti ℤ r v) := rfl
+
 end SingularIntegralCohomology
 
 end

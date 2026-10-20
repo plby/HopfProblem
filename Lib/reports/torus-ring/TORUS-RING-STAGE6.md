@@ -135,6 +135,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 3 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR014 / N14 — exterior algebra and its coordinate basis
+
+- Commit: `cd828862`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (9): `SingularIntegralCohomology.exteriorBasis`, `SingularIntegralCohomology.exteriorBasis_apply`, `ExteriorAlgebra.lift`, `ExteriorAlgebra.lift_ι_apply`, `ExteriorAlgebra.hom_ext`, `ExteriorAlgebra.gradedAlgebra`, `Module.Basis.exteriorPower`, `exteriorPower.basis_apply`, `exteriorPower.finrank_eq`.
+- Notes: Body of exteriorBasis exactly as recorded. The 7 reused Mathlib outputs (ExteriorAlgebra.lift, lift_ι_apply, hom_ext, gradedAlgebra, Module.Basis.exteriorPower, exteriorPower.basis_apply, exteriorPower.finrank_eq) elaborate against their recorded certificates.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
