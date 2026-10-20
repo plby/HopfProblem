@@ -59,3 +59,14 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
   warnings in the module.
 - Axioms: all 15 outputs within `[propext, Classical.choice, Quot.sound]`
   (`monodromy_inverse_transpose`: `[propext, Quot.sound]`).
+
+### B04 — N04, identify the native marking
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `Center.Native.ToricCap.Collar`
+  and `Lib.Geometry.Toric.A2.Marking` added at this boundary).
+- Outputs: `native_log_exponent`, `native_marking`. The model torus point is the native `torusMk`
+  of the same coordinates (`toNative_torusPoint`), and the model sector coordinates are the
+  native `param` (`sectorCoordinates_eq_param`).
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9010 jobs, no
+  warnings in the module.
+- Axioms: both outputs within `[propext, Classical.choice, Quot.sound]`.

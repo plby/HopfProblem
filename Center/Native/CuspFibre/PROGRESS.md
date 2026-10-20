@@ -17,11 +17,14 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B03 (N03): `Lib/Geometry/Toric/A2/Marking.lean` — sector trivializations of the cap over a
   sector, the circuit relation `J_{r,s+1} ∘ M₀ = J_{r,s}`, the monodromy homotopy.
 
+- B04 (N04): `Center/Native/CuspFibre/Geometry.lean` — the native collar is the model sector
+  marking composed with the affine isotopy.
+
 ## In progress
-- B04 (N04): identify the native marking (`Center/Native/CuspFibre/Geometry.lean`).
+- B05 (N05): normal crossings, countability and metrizability (`Lib/Geometry/Toric/A2/LocalTopology.lean`).
 
 ## Next
-- B05 … B52 in the ledger's order.
+- B06 … B52 in the ledger's order.
 
 ## Blocked
 - None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.

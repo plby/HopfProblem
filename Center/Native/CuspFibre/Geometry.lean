@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.CuspFibre.Divisor
+import Center.Native.ToricCap.Collar
 import Lib.Geometry.Toric.A2.Model
+import Lib.Geometry.Toric.A2.Marking
 
 /-!
 # The native cusp cap is the standard marked `A₂` model
@@ -18,6 +20,10 @@ the zero rays. The established construction of the native cap — Hausdorffness,
 embeddings, freeness and proper discontinuity of the action on the tube, compactness of the
 inner cap with its two compact representatives — supplies the model hypotheses
 (`nativeModelHypotheses`).
+
+The native collar's logarithmic coordinates have real exponent `(−z₁ log r, z₀ log r) = −(log r) B₀ z`
+and angular exponent `2πi y` (`native_log_exponent`), so the native collar is the model's sector
+marking composed with the affine isotopy of `F` (`native_marking`).
 -/
 
 set_option autoImplicit false
@@ -274,5 +280,67 @@ def nativeDivisorEquiv : _root_.Geometry.Toric.A2.S ≃ₜ _root_.Center.Native.
     rfl
 
 theorem nativeDivisorEquiv_val (s : _root_.Geometry.Toric.A2.S) : (nativeDivisorEquiv s).1 = nativeYEquiv s.1 := rfl
+
+/-! ### The native marking -/
+
+theorem native_log_exponent (z : Fin 4 → ℝ) (s r : ℝ) :
+  _root_.Center.Native.ToricCap.logParam (z,s,r) =
+    ![-(_root_.Center.Native.ToricCap.logHeight s r)*(z 1)+2*Real.pi*(z 2)*Complex.I,
+      (_root_.Center.Native.ToricCap.logHeight s r)*(z 0)+2*Real.pi*(z 3)*Complex.I,
+      _root_.Center.Native.ToricCap.logHeight s r] := by
+  ext k
+  fin_cases k
+  · show 2 * Real.pi * z 2 * Complex.I - z 1 * logHeight s r =
+      -(logHeight s r)*(z 1)+2*Real.pi*(z 2)*Complex.I
+    ring
+  · show 2 * Real.pi * z 3 * Complex.I + z 0 * logHeight s r =
+      (logHeight s r)*(z 0)+2*Real.pi*(z 3)*Complex.I
+    ring
+  · rfl
+
+/-- A model torus point is the native torus point of the same coordinates. -/
+theorem toNative_torusPoint (u : Fin 3 → ℂ) (hu : ∀ i, u i ≠ 0) :
+    nativeYEquiv (_root_.Geometry.Toric.A2.torusPoint u hu) = torusMk u := by
+  show ToricCap.chart (0,0,true) (_root_.Geometry.Toric.A2.torusCoordinates u) =
+    ToricCap.chart baseCone fun i => monomial u (dual baseCone i)
+  congr 1
+  funext i
+  fin_cases i <;> simp [_root_.Geometry.Toric.A2.torusCoordinates, monomial, dual, baseCone,
+    Fin.prod_univ_three, div_eq_mul_inv, mul_comm, mul_assoc]
+
+/-- The model sector coordinates are the native parametrisation. -/
+theorem sectorCoordinates_eq_param {r : ℝ} (hr : 0 < r) (s : ℝ) (w : Fin 4 → ℝ) :
+    _root_.Geometry.Toric.A2.sectorCoordinates r s w = param (w, s, r) := by
+  funext k
+  fin_cases k
+  · show Complex.exp _ = Complex.exp (2 * Real.pi * w 2 * Complex.I - w 1 * logHeight s r)
+    congr 1
+    simp only [logHeight]
+    ring
+  · show Complex.exp _ = Complex.exp (2 * Real.pi * w 3 * Complex.I + w 0 * logHeight s r)
+    congr 1
+    simp only [logHeight]
+    ring
+  · show (r:ℂ) * Complex.exp (2*Real.pi*s*Complex.I) = Complex.exp (logHeight s r)
+    rw [logHeight, _root_.Geometry.Toric.A2.exp_log_add hr]
+
+theorem native_marking (r : _root_.Center.Native.Collar) (s : ℝ) (z : Fin 4 → ℝ) :
+  letI := nativeModelHypotheses
+  nativeCapEquiv (_root_.Geometry.Toric.A2.sectorMark r r.2 s (PeriodTorusHigherHomology.coordinateProjection 4
+    (z + _root_.Center.Native.ToricCap.isotopy s))) =
+    _root_.Center.Native.ToricCap.collarLift z s r := by
+  have inst : _root_.Geometry.Toric.A2.ModelHypotheses := nativeModelHypotheses
+  have hr : 0 < (r:ℝ) ∧ (r:ℝ) < 1 := r.2
+  show nativeCapEquiv (_root_.Geometry.Toric.A2.sectorMark r hr s
+    (PeriodTorusHigherHomology.coordinateProjection 4 (z + isotopy s))) = collarLift z s r
+  rw [_root_.Geometry.Toric.A2.sectorMark_coordinateProjection]
+  show ToricCap.capMk (toNativeTube _) = ToricCap.capMk (collarTube z s r)
+  congr 1
+  refine Subtype.ext ?_
+  show nativeYEquiv (_root_.Geometry.Toric.A2.torusPoint
+    (_root_.Geometry.Toric.A2.sectorCoordinates r s (z + isotopy s))
+    (_root_.Geometry.Toric.A2.sectorCoordinates_ne_zero hr.1 s (z + isotopy s))) =
+    torusMk (affineParam (z, s, r.1))
+  rw [toNative_torusPoint, affineParam, sectorCoordinates_eq_param r.2.1]
 
 end Center.Native.CuspFibre
