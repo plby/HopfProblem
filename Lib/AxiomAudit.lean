@@ -10056,3 +10056,29 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.invariantCoordinates_symm
 #check @Geometry.Toric.A2.invariant_degree_two
 #print axioms Geometry.Toric.A2.invariant_degree_two
+
+-- N51 (cusp-fibre Stage 6)
+#print axioms Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement
+#print axioms Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement_hom
+-- N32 (cusp-fibre Stage 6, later outputs and helpers)
+#print axioms Geometry.Toric.A2.allDegreeComparison
+#print axioms Geometry.Toric.A2.allDegreeComparison_succ
+#print axioms Geometry.Toric.A2.allDegreeNormalization_succ
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation
+#print axioms Geometry.Toric.A2.extHomologyIso_symm_eq_positive
+#print axioms Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ
+#print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.extIsoHomologyZero
+#print axioms TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero
+#print axioms CochainComplex.homotopy_on_cocycle_zero
+#print axioms CategoryTheory.HomologicalComplex.isIso_homologyMap_zero_of_cycle_lifts
+#print axioms TopCat.SingularSmallChains.smallCochain_cocycle_lift_exact_zero
+#print axioms TopCat.SingularSmallChains.smallCochain_eq_zero_of_restriction_zero
+#print axioms TopCat.SingularCochainSheaf.globalCochainComparison_homology_isIso_zero
+#print axioms TopCat.SingularCochainSheaf.constantSheafGlobalIsoZero
+#print axioms TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero
+-- N47 (cusp-fibre Stage 6, partial)
+#print axioms Geometry.Toric.A2.locallyConnectedSpace_of_locallyContractible
+#print axioms Geometry.Toric.A2.constantSheafZeroValue
+#print axioms Geometry.Toric.A2.singularOpenComparison
+#print axioms Geometry.Toric.A2.singularOpenComparison_value
+#print axioms Geometry.Toric.A2.cofinalSingularGerm

@@ -33,7 +33,8 @@ commit, update this file and the receipt.
 - N44 `Center/Native/CuspFibre/Geometry.lean` — cea90e3b
 - N45 `Lib/Topology/Homotopy/CofinalRetraction.lean` — 385f1c6f
 - N46 `Center/Native/CuspFibre/Retraction.lean` — 97787cd4; CF1 discharged (the commit titled 'construct the Clemens neighbourhoods of the native cusp')
-- N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — (commit titled 'fixed lattices of the rank-four shear')
+- N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — 600b1446
+- N51 `Lib/Topology/Sheaves/OpenRestriction/SingletonComplement.lean` — (commit titled 'local sheaf isomorphism for a singleton complement')
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
@@ -82,6 +83,8 @@ commit, update this file and the receipt.
 ## Next (in this order)
 - N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest
   of N47 (under the proposed instances), N48, the rest of B32.
+- N26 (`Lib/Geometry/Toric/A2/PositivePart.lean`, 21 outputs, all dependencies available) is the
+  only other node ready without N07/N47.
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
   then N49–N52.
 

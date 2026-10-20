@@ -365,6 +365,19 @@ environment triple; the package-checkout guard reported no change.
   statement `allDegreeComparison_zero_value` and the degree-zero naturality are needed in every
   variant and are being pursued independently (see `PROGRESS.md`).
 
+### B51 — N51, the local sheaf isomorphism for a singleton complement
+
+- File: `Lib/Topology/Sheaves/OpenRestriction/SingletonComplement.lean` (new, legacy header; the
+  ledger's imports plus `OpenRestriction.StalkCriterion`), imported from `Lib.lean`.
+- Outputs (2 of 2): `nearbyRestrictionIsoOfSingletonComplement` (`asIso` of the unit, which is
+  an isomorphism by `nearbyRestrictionUnit_app_isIso_of_isIso_outside`: on stalks at points of
+  `U` by `nearbyStalkUnit_isIso_of_mem`, at the only point outside by the hypothesis),
+  `nearbyRestrictionIsoOfSingletonComplement_hom` (`rfl`). Helper
+  `nearbyStalkUnit_isIso_outside_of_singleton_complement`.
+- Focused check: `lake.sh build Lib.Topology.Sheaves.OpenRestriction.SingletonComplement` —
+  exit 0, 2031 jobs; `#print axioms` of all three: `[propext, Classical.choice, Quot.sound]`
+  (`scratch/b51.log`).
+
 ## Standard checks (head 72c4e498 and later; re-run after the `Ext.lean` change of 4c5b773d)
 
 - `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9774 jobs)`
