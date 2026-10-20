@@ -162,6 +162,234 @@ def baseImage (G : Type u) (B : Type v) [Group G] [TopologicalSpace B] [MulActio
     [ContinuousConstSMul G B] (p : B) (U : Neighborhood G B p) : Opens (DiagonalQuotient.BaseSpace G B) :=
   ⟨DiagonalQuotient.baseQuotient G B '' (U.domain : Set B), isOpenMap_quotient_mk'_mul _ U.domain.isOpen⟩
 
+/-! ## The chart of the total space over the neighbourhood -/
+
+section Chart
+
+variable (G : Type u) (B : Type v) [Group G] [TopologicalSpace B] [MulAction G B]
+    [ContinuousConstSMul G B] (p : B) (U : Neighborhood G B p) (F : Type w) [TopologicalSpace F]
+    [MulAction G F] [ContinuousConstSMul G F]
+
+/-- The map `(U × F)/H → (B × F)/G`. -/
+def chartMap : DiagonalQuotient.Space (MulAction.stabilizer G p) U.domain F →
+    DiagonalQuotient.Space G B F :=
+  Quotient.lift (fun z : U.domain × F => DiagonalQuotient.quotient G B F (z.1.val, z.2)) (by
+    rintro ⟨x, y⟩ ⟨x', y'⟩ ⟨h, hh⟩
+    apply Quotient.sound
+    refine ⟨h.val, ?_⟩
+    have h1 : h.val • x'.val = x.val := congrArg (fun z : U.domain × F => z.1.val) hh
+    have h2 : h.val • y' = y := congrArg Prod.snd hh
+    exact Prod.ext h1 h2)
+
+omit [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem chartMap_mk (x : U.domain) (y : F) :
+    chartMap G B p U F (DiagonalQuotient.quotient (MulAction.stabilizer G p) U.domain F (x, y)) =
+      DiagonalQuotient.quotient G B F (x.val, y) :=
+  rfl
+
+omit [ContinuousConstSMul G F] in
+theorem chartMap_continuous : Continuous (chartMap G B p U F) :=
+  continuous_quot_lift _ ((DiagonalQuotient.quotient_continuous G B F).comp
+    (continuous_subtype_val.prodMap continuous_id))
+
+omit [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem chartMap_injective : Function.Injective (chartMap G B p U F) := by
+  rintro ⟨⟨x, y⟩⟩ ⟨⟨x', y'⟩⟩ hxy
+  change DiagonalQuotient.quotient G B F (x.val, y) = DiagonalQuotient.quotient G B F (x'.val, y') at hxy
+  obtain ⟨g, hg⟩ := (DiagonalQuotient.quotient_eq_iff G B F _ _).mp hxy
+  have hgx : g • x'.val = x.val := congrArg Prod.fst hg
+  have hgy : g • y' = y := congrArg Prod.snd hg
+  by_cases hgp : g ∈ MulAction.stabilizer G p
+  · apply Quotient.sound
+    exact ⟨⟨g, hgp⟩, Prod.ext (Subtype.ext hgx) hgy⟩
+  · exfalso
+    exact Set.disjoint_left.mp (U.precise g hgp) ⟨x'.val, x'.property, hgx⟩ x.property
+
+omit [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem chartMap_image (V : Set (DiagonalQuotient.Space (MulAction.stabilizer G p) U.domain F)) :
+    chartMap G B p U F '' V = DiagonalQuotient.quotient G B F ''
+      (Prod.map Subtype.val id ''
+        (DiagonalQuotient.quotient (MulAction.stabilizer G p) U.domain F ⁻¹' V)) := by
+  ext z
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    induction q using Quotient.inductionOn with
+    | h w => exact ⟨(w.1.val, w.2), ⟨w, hq, rfl⟩, rfl⟩
+  · rintro ⟨_, ⟨w, hw, rfl⟩, rfl⟩
+    exact ⟨DiagonalQuotient.quotient _ _ _ w, hw, rfl⟩
+
+theorem chartMap_isOpenMap : IsOpenMap (chartMap G B p U F) := by
+  intro V hV
+  rw [chartMap_image]
+  apply isOpenMap_quotient_mk'_mul
+  exact (U.domain.isOpen.isOpenMap_subtype_val.prodMap IsOpenMap.id) _
+    (hV.preimage (DiagonalQuotient.quotient_continuous _ _ _))
+
+theorem chartMap_isOpenEmbedding : Topology.IsOpenEmbedding (chartMap G B p U F) :=
+  Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap (chartMap_continuous G B p U F)
+    (chartMap_injective G B p U F) (chartMap_isOpenMap G B p U F)
+
+omit [TopologicalSpace F] [ContinuousConstSMul G F] in
+/-- The range of the chart map is the part of the total space over the image of `U`. -/
+theorem chartMap_range : Set.range (chartMap G B p U F) =
+    DiagonalQuotient.projection G B F ⁻¹' (baseImage G B p U : Set (DiagonalQuotient.BaseSpace G B)) := by
+  ext z
+  constructor
+  · rintro ⟨q, rfl⟩
+    induction q using Quotient.inductionOn with
+    | h w => exact ⟨w.1.val, w.1.property, rfl⟩
+  · intro hz
+    induction z using Quotient.inductionOn with
+    | h w =>
+      obtain ⟨u, hu, huw⟩ := hz
+      change DiagonalQuotient.baseQuotient G B u = DiagonalQuotient.baseQuotient G B w.1 at huw
+      obtain ⟨g, hg⟩ := Quotient.exact huw
+      change g • w.1 = u at hg
+      refine ⟨DiagonalQuotient.quotient _ _ _ (⟨u, hu⟩, g • w.2), ?_⟩
+      rw [chartMap_mk]
+      apply Quotient.sound
+      exact ⟨g, Prod.ext hg rfl⟩
+
+/-- The chart `(U × F)/H ≃ π⁻¹(U/H)` of the total space over the neighbourhood. -/
+def chart :
+    DiagonalQuotient.Space (MulAction.stabilizer G p) U.domain F ≃ₜ
+      (DiagonalQuotient.projection G B F ⁻¹' (baseImage G B p U : Set (DiagonalQuotient.BaseSpace G B))) :=
+  (chartMap_isOpenEmbedding G B p U F).toIsEmbedding.toHomeomorph.trans
+    (Homeomorph.setCongr (chartMap_range G B p U F))
+
+theorem chart_mk (x : U.domain) (y : F) :
+    (chart G B p U F (DiagonalQuotient.quotient (MulAction.stabilizer G p) U.domain F (x,y))).val =
+      DiagonalQuotient.quotient G B F (x.val,y) :=
+  rfl
+
+/-- The chart lies over the identification `U/H → B/G`. -/
+theorem chart_projection (x : U.domain) (y : F) :
+    DiagonalQuotient.projection G B F
+      (chart G B p U F (DiagonalQuotient.quotient (MulAction.stabilizer G p) U.domain F (x,y))).val =
+        DiagonalQuotient.baseQuotient G B x.val :=
+  rfl
+
+/-! ## The central fibre -/
+
+/-- The map `F/H → (B × F)/G`, `[y] ↦ [(p, y)]`. -/
+def fibreMap : MulAction.orbitRel.Quotient (MulAction.stabilizer G p) F → DiagonalQuotient.Space G B F :=
+  Quotient.lift (fun y : F => DiagonalQuotient.quotient G B F (p, y)) (by
+    rintro y y' ⟨h, rfl⟩
+    apply Quotient.sound
+    exact ⟨h.val, Prod.ext (MulAction.mem_stabilizer_iff.mp h.property) rfl⟩)
+
+omit [TopologicalSpace B] [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem fibreMap_mk (y : F) :
+    fibreMap G B p F (Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) y) =
+      DiagonalQuotient.quotient G B F (p, y) :=
+  rfl
+
+omit [TopologicalSpace B] [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem fibreMap_mem_fibre (q : MulAction.orbitRel.Quotient (MulAction.stabilizer G p) F) :
+    fibreMap G B p F q ∈ DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p} := by
+  induction q using Quotient.inductionOn with
+  | h y => exact rfl
+
+omit [TopologicalSpace B] [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem fibreMap_injective : Function.Injective (fibreMap G B p F) := by
+  rintro ⟨y⟩ ⟨y'⟩ hyy
+  change DiagonalQuotient.quotient G B F (p, y) = DiagonalQuotient.quotient G B F (p, y') at hyy
+  obtain ⟨g, hg⟩ := (DiagonalQuotient.quotient_eq_iff G B F _ _).mp hyy
+  have hgp : g • p = p := congrArg Prod.fst hg
+  have hgy : g • y' = y := congrArg Prod.snd hg
+  apply Quotient.sound
+  exact ⟨⟨g, MulAction.mem_stabilizer_iff.mpr hgp⟩, hgy⟩
+
+omit [TopologicalSpace B] [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+theorem fibreMap_surjective (z : DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p}) :
+    ∃ q, fibreMap G B p F q = z.val := by
+  obtain ⟨z, hz⟩ := z
+  induction z using Quotient.inductionOn with
+  | h w =>
+    have hw : DiagonalQuotient.baseQuotient G B w.1 = DiagonalQuotient.baseQuotient G B p := hz
+    obtain ⟨g, hg⟩ := Quotient.exact hw.symm
+    change g • w.1 = p at hg
+    refine ⟨Quotient.mk _ (g • w.2), ?_⟩
+    rw [fibreMap_mk]
+    apply Quotient.sound
+    exact ⟨g, Prod.ext hg rfl⟩
+
+omit [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+/-- The image of an open set of `F/H` in the fibre is the trace of an open set of the total
+space. -/
+theorem fibreMap_image_eq (W : Set (MulAction.orbitRel.Quotient (MulAction.stabilizer G p) F)) :
+    fibreMap G B p F '' W =
+      (DiagonalQuotient.quotient G B F '' ((U.domain : Set B) ×ˢ
+        (Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) ⁻¹' W))) ∩
+        (DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p}) := by
+  ext z
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    induction q using Quotient.inductionOn with
+    | h y => exact ⟨⟨(p, y), ⟨U.center, hq⟩, rfl⟩, rfl⟩
+  · rintro ⟨⟨⟨u, y⟩, ⟨hu, hy⟩, rfl⟩, hz⟩
+    have hw : DiagonalQuotient.baseQuotient G B u = DiagonalQuotient.baseQuotient G B p := hz
+    obtain ⟨g, hg⟩ := Quotient.exact hw.symm
+    change g • u = p at hg
+    have hgp : g ∈ MulAction.stabilizer G p := by
+      by_contra hgp
+      exact Set.disjoint_left.mp (U.precise g hgp) ⟨u, hu, hg⟩ U.center
+    refine ⟨Quotient.mk _ (g • y), ?_, ?_⟩
+    · have : Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) (g • y) =
+          Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) y :=
+        Quotient.sound ⟨⟨g, hgp⟩, rfl⟩
+      rw [this]
+      exact hy
+    · rw [fibreMap_mk]
+      apply Quotient.sound
+      exact ⟨g, Prod.ext hg rfl⟩
+
+omit [ContinuousConstSMul G B] [TopologicalSpace F] [ContinuousConstSMul G F] in
+/-- The image of an open set of `F/H` in the fibre, as a subspace of the total space. -/
+theorem fibreMap_subtype_image (W : Set (MulAction.orbitRel.Quotient (MulAction.stabilizer G p) F)) :
+    (fun q => (⟨fibreMap G B p F q, fibreMap_mem_fibre G B p F q⟩ :
+      DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p})) '' W =
+      Subtype.val ⁻¹' (DiagonalQuotient.quotient G B F '' ((U.domain : Set B) ×ˢ
+        (Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) ⁻¹' W))) := by
+  ext z
+  constructor
+  · rintro ⟨q, hq, rfl⟩
+    exact ((fibreMap_image_eq G B p U F W).subset ⟨q, hq, rfl⟩).1
+  · intro hz
+    obtain ⟨q, hq, hqz⟩ := (fibreMap_image_eq G B p U F W).symm.subset ⟨hz, z.property⟩
+    exact ⟨q, hq, Subtype.ext hqz⟩
+
+/-- The central fibre of the total space over `[p]` is `F/H`. -/
+def fibreHomeomorph (U : Neighborhood G B p) :
+    MulAction.orbitRel.Quotient (MulAction.stabilizer G p) F ≃ₜ
+      (DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p}) :=
+  Equiv.toHomeomorphOfContinuousOpen
+    (Equiv.ofBijective (fun q => ⟨fibreMap G B p F q, fibreMap_mem_fibre G B p F q⟩)
+      ⟨fun q q' h => fibreMap_injective G B p F (congrArg Subtype.val h), fun z => by
+        obtain ⟨q, hq⟩ := fibreMap_surjective G B p F z
+        exact ⟨q, Subtype.ext hq⟩⟩)
+    ((continuous_quot_lift _ ((DiagonalQuotient.quotient_continuous G B F).comp
+      (continuous_const.prodMk continuous_id))).subtype_mk _)
+    (by
+      intro W hW
+      change IsOpen ((fun q => (⟨fibreMap G B p F q, fibreMap_mem_fibre G B p F q⟩ :
+        DiagonalQuotient.projection G B F ⁻¹' {DiagonalQuotient.baseQuotient G B p})) '' W)
+      rw [fibreMap_subtype_image G B p U F W]
+      exact continuous_subtype_val.isOpen_preimage _ (isOpenMap_quotient_mk'_mul _
+        (U.domain.isOpen.prod (hW.preimage continuous_quotient_mk'))))
+
+theorem fibreHomeomorph_mk (U : Neighborhood G B p) (y : F) :
+    (fibreHomeomorph G B p F U (Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) y)).val = DiagonalQuotient.quotient G B F (p,y) :=
+  rfl
+
+/-- The chart and the fibre homeomorphism agree on the central fibre. -/
+theorem central_square (y : F) :
+    (chart G B p U F (DiagonalQuotient.quotient (MulAction.stabilizer G p) U.domain F (⟨p,U.center⟩,y))).val =
+      (fibreHomeomorph G B p F U (Quotient.mk (MulAction.orbitRel (MulAction.stabilizer G p) F) y)).val :=
+  rfl
+
+end Chart
+
 end StabilizerNeighborhood
 
 end
