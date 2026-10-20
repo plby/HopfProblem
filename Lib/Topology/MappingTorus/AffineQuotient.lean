@@ -688,6 +688,106 @@ theorem deckAction_generator {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
   rw [deckAction, liftGenerator, PresentedGroup.toGroup.of]
   rfl
 
+/-! ### Normal forms in `Π` -/
+
+theorem translate_mul_liftGenerator_pow {n : ℕ} (D : Datum n) (k : ℕ) :
+    liftGenerator D ^ (k * D.m) = translate D ((k : ℤ) • D.v) := by
+  induction k with
+  | zero => simp [translate_zero]
+  | succ k ih =>
+    rw [Nat.succ_mul, pow_add, ih, liftGenerator_pow_m, translate_mul]
+    congr 1
+    push_cast
+    rw [add_smul, one_smul]
+
+/-- `G^k = t_{(k / m) v} G^{k mod m}`. -/
+theorem liftGenerator_pow_eq {n : ℕ} (D : Datum n) (k : ℕ) :
+    liftGenerator D ^ k = translate D (((k / D.m : ℕ) : ℤ) • D.v) * liftGenerator D ^ (k % D.m) := by
+  conv_lhs => rw [← Nat.div_add_mod k D.m, pow_add, mul_comm D.m (k / D.m), translate_mul_liftGenerator_pow]
+
+theorem normalForm_mul {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) (k l : ℕ) :
+    translate D lam * liftGenerator D ^ k * (translate D μ * liftGenerator D ^ l) =
+      translate D (lam + (D.A ^ k).mulVec μ + (((k + l) / D.m : ℕ) : ℤ) • D.v) *
+        liftGenerator D ^ ((k + l) % D.m) := by
+  rw [mul_assoc, ← mul_assoc (liftGenerator D ^ k), liftGenerator_pow_mul_translate]
+  simp only [← mul_assoc]
+  rw [translate_mul, mul_assoc, ← pow_add, liftGenerator_pow_eq D (k + l), ← mul_assoc, translate_mul]
+
+theorem normalForm_exists {n : ℕ} (D : Datum n) (g : Pi D) : ∃ lam : Fin n → ℤ, ∃ k : Fin D.m, g = translate D lam * liftGenerator D ^ k.val := by
+  induction g using PresentedGroup.induction_on with
+  | H z =>
+  induction z using FreeGroup.induction_on with
+  | C1 => exact ⟨0, ⟨0, D.positive⟩, by simp [translate_zero]⟩
+  | of x =>
+    rcases x with lam | u
+    · exact ⟨lam, ⟨0, D.positive⟩, by
+        show PresentedGroup.of (Sum.inl lam) = _
+        rw [pow_zero, mul_one]
+        rfl⟩
+    · refine ⟨((1 / D.m : ℕ) : ℤ) • D.v, ⟨1 % D.m, Nat.mod_lt _ D.positive⟩, ?_⟩
+      show liftGenerator D = _
+      conv_lhs => rw [← pow_one (liftGenerator D)]
+      exact liftGenerator_pow_eq D 1
+  | inv_of x _ =>
+    rcases x with lam | u
+    · refine ⟨-lam, ⟨0, D.positive⟩, ?_⟩
+      show (translate D lam)⁻¹ = _
+      rw [pow_zero, mul_one, translate_neg]
+    · -- `G⁻¹ = t_{-v} G^{m-1}`
+      refine ⟨-D.v, ⟨D.m - 1, Nat.sub_lt D.positive one_pos⟩, ?_⟩
+      show (liftGenerator D)⁻¹ = _
+      rw [inv_eq_iff_mul_eq_one, ← mul_assoc, liftGenerator_mul_translate, Matrix.mulVec_neg,
+        D.fixed, mul_assoc, ← pow_succ', Fin.val_mk, Nat.sub_one_add_one D.positive.ne',
+        liftGenerator_pow_m, translate_neg, inv_mul_cancel]
+  | mul x y hx hy =>
+    obtain ⟨lam, k, hk⟩ := hx
+    obtain ⟨μ, l, hl⟩ := hy
+    refine ⟨lam + (D.A ^ k.val).mulVec μ + (((k.val + l.val) / D.m : ℕ) : ℤ) • D.v,
+      ⟨(k.val + l.val) % D.m, Nat.mod_lt _ D.positive⟩, ?_⟩
+    show PresentedGroup.mk (Relations D) x * PresentedGroup.mk (Relations D) y = _
+    rw [hk, hl, normalForm_mul]
+
+/-- The character `Π → ℤ/m`, `t_λ ↦ 0`, `G ↦ 1`. -/
+def cyclicCharacter {n : ℕ} (D : Datum n) : Pi D →* Multiplicative (ZMod D.m) :=
+  PresentedGroup.toGroup (f := fun x => match x with
+    | Sum.inl _ => 1
+    | Sum.inr _ => Multiplicative.ofAdd 1) (by
+    rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+    · simp
+    · simp
+    · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+      simp only [inv_one, mul_one, ← ofAdd_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_self,
+        ofAdd_zero])
+
+theorem cyclicCharacter_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    cyclicCharacter D (translate D lam) = 1 := by
+  rw [cyclicCharacter, translate, PresentedGroup.toGroup.of]
+
+theorem cyclicCharacter_liftGenerator {n : ℕ} (D : Datum n) :
+    cyclicCharacter D (liftGenerator D) = Multiplicative.ofAdd 1 := by
+  rw [cyclicCharacter, liftGenerator, PresentedGroup.toGroup.of]
+
+theorem translate_injective {n : ℕ} (D : Datum n) : Function.Injective (translate D) := by
+  intro lam μ h
+  have := congrArg (fun g => deckAction D g 0) h
+  simp only [deckAction_translate] at this
+  funext j
+  have hj := congrFun this j
+  simp only [Pi.zero_apply, zero_add] at hj
+  exact_mod_cast hj
+
+theorem normalForm_unique {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) (k l : Fin D.m)
+    (h : translate D lam * liftGenerator D ^ k.val = translate D μ * liftGenerator D ^ l.val) : lam = μ ∧ k = l := by
+  have hk : k = l := by
+    have := congrArg (cyclicCharacter D) h
+    simp only [map_mul, map_pow, cyclicCharacter_translate, cyclicCharacter_liftGenerator, one_mul,
+      ← ofAdd_nsmul, nsmul_eq_mul, mul_one] at this
+    have hval := congrArg (fun c : Multiplicative (ZMod D.m) => (Multiplicative.toAdd c).val) this
+    simp only [toAdd_ofAdd, ZMod.val_natCast] at hval
+    exact Fin.ext (by rwa [Nat.mod_eq_of_lt k.isLt, Nat.mod_eq_of_lt l.isLt] at hval)
+  subst hk
+  exact ⟨translate_injective D (mul_right_cancel h), rfl⟩
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/
