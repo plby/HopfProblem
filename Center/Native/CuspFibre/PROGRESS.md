@@ -32,12 +32,11 @@ commit, update this file and the receipt.
 - N42 `Center/Native/CuspFibre/Geometry.lean` — 33ea1465
 
 ## In progress
-- B45 (N45): `Lib/Topology/Homotopy/CofinalRetraction.lean` (FREE, depends on N23). Nothing
-  written yet; read `### N45` in the ledger first.
+- B46 (N46): `Center/Native/CuspFibre/Retraction.lean` (CHARGED, discharges CF1). Nothing
+  written yet; read `### N46` in the ledger first.
 
 ## Next (in this order)
-- N45 (`Lib/Topology/Homotopy/CofinalRetraction.lean`),
-  N46 (`Center/Native/CuspFibre/Retraction.lean`, discharges CF1), N32
+- N46 (`Center/Native/CuspFibre/Retraction.lean`, discharges CF1), N32
   (`Lib/Geometry/Toric/A2/LocalSystem.lean`), N47, N48 (stalk evaluation), N37.
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
   then N49–N52.

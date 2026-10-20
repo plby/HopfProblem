@@ -221,3 +221,17 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9017 jobs, no
   warnings in the module.
 - Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
+
+### B45 — N45, transport of cofinal retractions with prescribed inverse
+
+- File: `Lib/Topology/Homotopy/CofinalRetraction.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: the 20 public declarations of N45 (`CofinalRetractions` with fields,
+  `CompatibleFibreRetractions` with fields, `cofinalRetractions_of_tubes`,
+  `cofinalRetractions_of_tubes_value`, `CompatibleFibreRetractions.metricComparison`). The tube
+  data is bundled in a helper structure `TubeData`; the transported retraction is
+  `e0 ∘ R.retraction ∘ (e ε)⁻¹`, the homotopy the transport of `CompatibleRetraction.tubeHomotopy`
+  (B23); the inverse homeomorphisms are determined by the underlying points (`symm_e_eq`).
+- Focused check: `lake.sh build Lib.Topology.Homotopy.CofinalRetraction` — exit 0, 8729 jobs, no
+  warnings in the module.
+- Axioms: all 20 within `[propext, Classical.choice, Quot.sound]`.
