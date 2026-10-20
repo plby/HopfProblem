@@ -9730,3 +9730,355 @@ is an evidence command rather than library content.
 #print axioms PoincareDuality.cohomologyEquivOfEmpty_cocycleClass
 #check PoincareDuality.cohomologyEvaluation_cupProduct_fundamentalClass
 #print axioms PoincareDuality.cohomologyEvaluation_cupProduct_fundamentalClass
+
+
+/-! ## `Lib.Geometry.Toric.A2.Model` (cusp-fibre Stage 6, N01) -/
+
+#check @Geometry.Toric.A2.L
+#print axioms Geometry.Toric.A2.L
+#check @Geometry.Toric.A2.N
+#print axioms Geometry.Toric.A2.N
+#check @Geometry.Toric.A2.Tri
+#print axioms Geometry.Toric.A2.Tri
+#check @Geometry.Toric.A2.C3
+#print axioms Geometry.Toric.A2.C3
+#check @Geometry.Toric.A2.ray
+#print axioms Geometry.Toric.A2.ray
+#check @Geometry.Toric.A2.pair
+#print axioms Geometry.Toric.A2.pair
+#check @Geometry.Toric.A2.zeroRays
+#print axioms Geometry.Toric.A2.zeroRays
+#check @Geometry.Toric.A2.charValue
+#print axioms Geometry.Toric.A2.charValue
+#check @Geometry.Toric.A2.chartInv
+#print axioms Geometry.Toric.A2.chartInv
+#check @Geometry.Toric.A2.Y
+#print axioms Geometry.Toric.A2.Y
+#check @Geometry.Toric.A2.topologyY
+#print axioms Geometry.Toric.A2.topologyY
+#check @Geometry.Toric.A2.chart
+#print axioms Geometry.Toric.A2.chart
+#check @Geometry.Toric.A2.zeroRaySet
+#print axioms Geometry.Toric.A2.zeroRaySet
+#check @Geometry.Toric.A2.height
+#print axioms Geometry.Toric.A2.height
+#check @Geometry.Toric.A2.shift
+#print axioms Geometry.Toric.A2.shift
+#check @Geometry.Toric.A2.deck
+#print axioms Geometry.Toric.A2.deck
+#check @Geometry.Toric.A2.deck_chart
+#print axioms Geometry.Toric.A2.deck_chart
+#check @Geometry.Toric.A2.Tube
+#print axioms Geometry.Toric.A2.Tube
+#check @Geometry.Toric.A2.capRel
+#print axioms Geometry.Toric.A2.capRel
+#check @Geometry.Toric.A2.Cap
+#print axioms Geometry.Toric.A2.Cap
+#check @Geometry.Toric.A2.topologyCap
+#print axioms Geometry.Toric.A2.topologyCap
+#check @Geometry.Toric.A2.capMk
+#print axioms Geometry.Toric.A2.capMk
+#check @Geometry.Toric.A2.q
+#print axioms Geometry.Toric.A2.q
+#check @Geometry.Toric.A2.W
+#print axioms Geometry.Toric.A2.W
+#check @Geometry.Toric.A2.TubeAt
+#print axioms Geometry.Toric.A2.TubeAt
+#check @Geometry.Toric.A2.S
+#print axioms Geometry.Toric.A2.S
+#check @Geometry.Toric.A2.Torus
+#print axioms Geometry.Toric.A2.Torus
+#check @Geometry.Toric.A2.F
+#print axioms Geometry.Toric.A2.F
+#check @Geometry.Toric.A2.TB
+#print axioms Geometry.Toric.A2.TB
+#check @Geometry.Toric.A2.Tf
+#print axioms Geometry.Toric.A2.Tf
+#check @Geometry.Toric.A2.B0
+#print axioms Geometry.Toric.A2.B0
+#check @Geometry.Toric.A2.M0
+#print axioms Geometry.Toric.A2.M0
+#check @Geometry.Toric.A2.M0inv
+#print axioms Geometry.Toric.A2.M0inv
+#check @Geometry.Toric.A2.T0
+#print axioms Geometry.Toric.A2.T0
+#check @Geometry.Toric.A2.ModelHypotheses
+#print axioms Geometry.Toric.A2.ModelHypotheses
+#check @Geometry.Toric.A2.ModelHypotheses.mk
+#print axioms Geometry.Toric.A2.ModelHypotheses.mk
+#check @Geometry.Toric.A2.ModelHypotheses.hausdorff
+#print axioms Geometry.Toric.A2.ModelHypotheses.hausdorff
+#check @Geometry.Toric.A2.ModelHypotheses.charts
+#print axioms Geometry.Toric.A2.ModelHypotheses.charts
+#check @Geometry.Toric.A2.ModelHypotheses.deck_zero
+#print axioms Geometry.Toric.A2.ModelHypotheses.deck_zero
+#check @Geometry.Toric.A2.ModelHypotheses.deck_add
+#print axioms Geometry.Toric.A2.ModelHypotheses.deck_add
+#check @Geometry.Toric.A2.ModelHypotheses.height_deck
+#print axioms Geometry.Toric.A2.ModelHypotheses.height_deck
+#check @Geometry.Toric.A2.ModelHypotheses.free
+#print axioms Geometry.Toric.A2.ModelHypotheses.free
+#check @Geometry.Toric.A2.ModelHypotheses.proper
+#print axioms Geometry.Toric.A2.ModelHypotheses.proper
+#check @Geometry.Toric.A2.ModelHypotheses.compact_inner
+#print axioms Geometry.Toric.A2.ModelHypotheses.compact_inner
+#check @Geometry.Toric.A2.ModelHypotheses.compact_representatives
+#print axioms Geometry.Toric.A2.ModelHypotheses.compact_representatives
+#check @Geometry.Toric.A2.torusPoint
+#print axioms Geometry.Toric.A2.torusPoint
+#check @Geometry.Toric.A2.torusPoint_character
+#print axioms Geometry.Toric.A2.torusPoint_character
+#check @Geometry.Toric.A2.sectorMark
+#print axioms Geometry.Toric.A2.sectorMark
+#check @Geometry.Toric.A2.sectorMark_lift
+#print axioms Geometry.Toric.A2.sectorMark_lift
+#check @Geometry.Toric.A2.marking
+#print axioms Geometry.Toric.A2.marking
+#check @Geometry.Toric.A2.marking_deck_displacement
+#print axioms Geometry.Toric.A2.marking_deck_displacement
+#check @Geometry.Toric.A2.H
+#print axioms Geometry.Toric.A2.H
+#check @Geometry.Toric.A2.Hmap
+#print axioms Geometry.Toric.A2.Hmap
+#check @Geometry.Toric.A2.Zcoeff
+#print axioms Geometry.Toric.A2.Zcoeff
+#check @Geometry.Toric.A2.Hco
+#print axioms Geometry.Toric.A2.Hco
+#check @Geometry.Toric.A2.Hpull
+#print axioms Geometry.Toric.A2.Hpull
+
+
+/-! ## `Lib.Geometry.Toric.A2.Marking` (cusp-fibre Stage 6, N03) -/
+
+#check @Geometry.Toric.A2.Sector
+#print axioms Geometry.Toric.A2.Sector
+#check @Geometry.Toric.A2.Sector.mk
+#print axioms Geometry.Toric.A2.Sector.mk
+#check @Geometry.Toric.A2.Sector.domain
+#print axioms Geometry.Toric.A2.Sector.domain
+#check @Geometry.Toric.A2.Sector.radius
+#print axioms Geometry.Toric.A2.Sector.radius
+#check @Geometry.Toric.A2.Sector.argument
+#print axioms Geometry.Toric.A2.Sector.argument
+#check @Geometry.Toric.A2.Sector.polar
+#print axioms Geometry.Toric.A2.Sector.polar
+#check @Geometry.Toric.A2.sectorTrivialization
+#print axioms Geometry.Toric.A2.sectorTrivialization
+#check @Geometry.Toric.A2.sectorTrivialization_val
+#print axioms Geometry.Toric.A2.sectorTrivialization_val
+#check @Geometry.Toric.A2.sectorTrivialization_base
+#print axioms Geometry.Toric.A2.sectorTrivialization_base
+#check @Geometry.Toric.A2.sectorMark_circuit
+#print axioms Geometry.Toric.A2.sectorMark_circuit
+#check @Geometry.Toric.A2.markingInto
+#print axioms Geometry.Toric.A2.markingInto
+#check @Geometry.Toric.A2.markingInto_val
+#print axioms Geometry.Toric.A2.markingInto_val
+#check @Geometry.Toric.A2.marking_circuit_homotopic
+#print axioms Geometry.Toric.A2.marking_circuit_homotopic
+#check @Geometry.Toric.A2.monodromy_inverse_transpose
+#print axioms Geometry.Toric.A2.monodromy_inverse_transpose
+#check @Geometry.Toric.A2.affine_translation_homotopic
+#print axioms Geometry.Toric.A2.affine_translation_homotopic
+
+
+/-! ## `Lib.Geometry.Toric.A2.LocalTopology` (cusp-fibre Stage 6, N05) -/
+
+#check @Geometry.Toric.A2.NormalCrossingAt
+#print axioms Geometry.Toric.A2.NormalCrossingAt
+#check @Geometry.Toric.A2.cap_normalCrossing
+#print axioms Geometry.Toric.A2.cap_normalCrossing
+#check @Geometry.Toric.A2.cap_outside_zero
+#print axioms Geometry.Toric.A2.cap_outside_zero
+#check @Geometry.Toric.A2.cap_local_topology
+#print axioms Geometry.Toric.A2.cap_local_topology
+#check @Geometry.Toric.A2.fibre_contractible_basis
+#print axioms Geometry.Toric.A2.fibre_contractible_basis
+#check @Geometry.Toric.A2.cap_t2
+#print axioms Geometry.Toric.A2.cap_t2
+#check @Geometry.Toric.A2.cap_metric
+#print axioms Geometry.Toric.A2.cap_metric
+#check @Geometry.Toric.A2.cap_secondCountable
+#print axioms Geometry.Toric.A2.cap_secondCountable
+#check @Geometry.Toric.A2.fibre_metric
+#print axioms Geometry.Toric.A2.fibre_metric
+#check @Geometry.Toric.A2.fibre_locallyContractible
+#print axioms Geometry.Toric.A2.fibre_locallyContractible
+#check @Geometry.Toric.A2.tube_metric
+#print axioms Geometry.Toric.A2.tube_metric
+#check @Geometry.Toric.A2.tube_locallyContractible
+#print axioms Geometry.Toric.A2.tube_locallyContractible
+
+
+/-! ## `Lib.Topology.Homotopy.LocalCollapse.Retraction` (cusp-fibre Stage 6, N23) -/
+
+#check @Geometry.Toric.A2.CompatibleRetraction
+#print axioms Geometry.Toric.A2.CompatibleRetraction
+#check @Geometry.Toric.A2.CompatibleRetraction.mk
+#print axioms Geometry.Toric.A2.CompatibleRetraction.mk
+#check @Geometry.Toric.A2.CompatibleRetraction.bound
+#print axioms Geometry.Toric.A2.CompatibleRetraction.bound
+#check @Geometry.Toric.A2.CompatibleRetraction.bound_pos
+#print axioms Geometry.Toric.A2.CompatibleRetraction.bound_pos
+#check @Geometry.Toric.A2.CompatibleRetraction.homotopy
+#print axioms Geometry.Toric.A2.CompatibleRetraction.homotopy
+#check @Geometry.Toric.A2.CompatibleRetraction.start
+#print axioms Geometry.Toric.A2.CompatibleRetraction.start
+#check @Geometry.Toric.A2.CompatibleRetraction.fixes
+#print axioms Geometry.Toric.A2.CompatibleRetraction.fixes
+#check @Geometry.Toric.A2.CompatibleRetraction.decreases
+#print axioms Geometry.Toric.A2.CompatibleRetraction.decreases
+#check @Geometry.Toric.A2.CompatibleRetraction.endpoint
+#print axioms Geometry.Toric.A2.CompatibleRetraction.endpoint
+#check @Geometry.Toric.A2.CompatibleRetraction.retraction
+#print axioms Geometry.Toric.A2.CompatibleRetraction.retraction
+#check @Geometry.Toric.A2.CompatibleRetraction.homotopyEquiv
+#print axioms Geometry.Toric.A2.CompatibleRetraction.homotopyEquiv
+#check @Geometry.Toric.A2.CompatibleRetraction.inverse_is_inclusion
+#print axioms Geometry.Toric.A2.CompatibleRetraction.inverse_is_inclusion
+#check @Geometry.Toric.A2.compatibleRetraction_of_local
+#print axioms Geometry.Toric.A2.compatibleRetraction_of_local
+#check @Geometry.Toric.A2.CompatibleRetraction.homotopyEquiv_map
+#print axioms Geometry.Toric.A2.CompatibleRetraction.homotopyEquiv_map
+#check @Geometry.Toric.A2.StrongRetraction
+#print axioms Geometry.Toric.A2.StrongRetraction
+#check @Geometry.Toric.A2.StrongRetraction.mk
+#print axioms Geometry.Toric.A2.StrongRetraction.mk
+#check @Geometry.Toric.A2.StrongRetraction.map
+#print axioms Geometry.Toric.A2.StrongRetraction.map
+#check @Geometry.Toric.A2.StrongRetraction.retract
+#print axioms Geometry.Toric.A2.StrongRetraction.retract
+#check @Geometry.Toric.A2.StrongRetraction.homotopy
+#print axioms Geometry.Toric.A2.StrongRetraction.homotopy
+#check @Geometry.Toric.A2.StrongRetraction.fixed
+#print axioms Geometry.Toric.A2.StrongRetraction.fixed
+
+
+/-! ## `Lib.Topology.Homotopy.NormalCrossingCollapse` (cusp-fibre Stage 6, N22) -/
+
+#check @Geometry.Toric.A2.coordinateShrink
+#print axioms Geometry.Toric.A2.coordinateShrink
+#check @Geometry.Toric.A2.coordinateShrink_continuous
+#print axioms Geometry.Toric.A2.coordinateShrink_continuous
+#check @Geometry.Toric.A2.coordinateProduct_localCollapse
+#print axioms Geometry.Toric.A2.coordinateProduct_localCollapse
+
+
+/-! ## `Lib.Geometry.Toric.A2.Retraction` (cusp-fibre Stage 6, N24) -/
+
+#check @Geometry.Toric.A2.clemensRetraction
+#print axioms Geometry.Toric.A2.clemensRetraction
+#check @Geometry.Toric.A2.clemensRetraction_small
+#print axioms Geometry.Toric.A2.clemensRetraction_small
+
+
+/-! ## `Lib.Topology.Compactification.OnePoint.EndBasis` (cusp-fibre Stage 6, N41) -/
+
+#check @Geometry.Toric.A2.endNeighbourhood
+#print axioms Geometry.Toric.A2.endNeighbourhood
+#check @Geometry.Toric.A2.endNeighbourhood_cofinal
+#print axioms Geometry.Toric.A2.endNeighbourhood_cofinal
+#check @Geometry.Toric.A2.radialDiscHomeo
+#print axioms Geometry.Toric.A2.radialDiscHomeo
+#check @Geometry.Toric.A2.radialDiscHomeo_infty
+#print axioms Geometry.Toric.A2.radialDiscHomeo_infty
+#check @Geometry.Toric.A2.radialDiscHomeo_end
+#print axioms Geometry.Toric.A2.radialDiscHomeo_end
+
+
+/-! ## `Lib.Topology.Gluing.CompletePreimage` (cusp-fibre Stage 6, N43) -/
+
+#check @Geometry.Toric.A2.completePreimageHomeo
+#print axioms Geometry.Toric.A2.completePreimageHomeo
+#check @Geometry.Toric.A2.completePreimageHomeo_val
+#print axioms Geometry.Toric.A2.completePreimageHomeo_val
+
+
+/-! ## `Lib.Topology.Homotopy.CofinalRetraction` (cusp-fibre Stage 6, N45) -/
+
+#check @Geometry.Toric.A2.CofinalRetractions
+#print axioms Geometry.Toric.A2.CofinalRetractions
+#check @Geometry.Toric.A2.CofinalRetractions.mk
+#print axioms Geometry.Toric.A2.CofinalRetractions.mk
+#check @Geometry.Toric.A2.CofinalRetractions.fibre_lc
+#print axioms Geometry.Toric.A2.CofinalRetractions.fibre_lc
+#check @Geometry.Toric.A2.CofinalRetractions.fibre_metric
+#print axioms Geometry.Toric.A2.CofinalRetractions.fibre_metric
+#check @Geometry.Toric.A2.CofinalRetractions.fibre_contractible_basis
+#print axioms Geometry.Toric.A2.CofinalRetractions.fibre_contractible_basis
+#check @Geometry.Toric.A2.CofinalRetractions.cofinal
+#print axioms Geometry.Toric.A2.CofinalRetractions.cofinal
+#check @Geometry.Toric.A2.CompatibleFibreRetractions
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.mk
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.mk
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.bound
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.bound
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.bound_pos
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.bound_pos
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.neighbourhood
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.neighbourhood
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.contains
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.contains
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.cofinal
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.cofinal
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.nested
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.nested
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.retraction
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.retraction
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.compatible_map
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.compatible_map
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.compatible_homotopy
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.compatible_homotopy
+#check @Geometry.Toric.A2.cofinalRetractions_of_tubes
+#print axioms Geometry.Toric.A2.cofinalRetractions_of_tubes
+#check @Geometry.Toric.A2.cofinalRetractions_of_tubes_value
+#print axioms Geometry.Toric.A2.cofinalRetractions_of_tubes_value
+#check @Geometry.Toric.A2.CompatibleFibreRetractions.metricComparison
+#print axioms Geometry.Toric.A2.CompatibleFibreRetractions.metricComparison
+
+
+/-! ## `Lib.LinearAlgebra.ExteriorPower.RankFourShear` (cusp-fibre Stage 6, N37) -/
+
+#check @Geometry.Toric.A2.exteriorRank
+#print axioms Geometry.Toric.A2.exteriorRank
+#check @Geometry.Toric.A2.invariantRank
+#print axioms Geometry.Toric.A2.invariantRank
+#check @Geometry.Toric.A2.monodromy
+#print axioms Geometry.Toric.A2.monodromy
+#check @Geometry.Toric.A2.Invariants
+#print axioms Geometry.Toric.A2.Invariants
+#check @Geometry.Toric.A2.invariantVector
+#print axioms Geometry.Toric.A2.invariantVector
+#check @Geometry.Toric.A2.invariantCoordinates
+#print axioms Geometry.Toric.A2.invariantCoordinates
+#check @Geometry.Toric.A2.invariantCoordinates_symm
+#print axioms Geometry.Toric.A2.invariantCoordinates_symm
+#check @Geometry.Toric.A2.invariant_degree_two
+#print axioms Geometry.Toric.A2.invariant_degree_two
+
+-- N51 (cusp-fibre Stage 6)
+#print axioms Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement
+#print axioms Geometry.Toric.A2.nearbyRestrictionIsoOfSingletonComplement_hom
+-- N32 (cusp-fibre Stage 6, later outputs and helpers)
+#print axioms Geometry.Toric.A2.allDegreeComparison
+#print axioms Geometry.Toric.A2.allDegreeComparison_succ
+#print axioms Geometry.Toric.A2.allDegreeNormalization_succ
+#print axioms Geometry.Toric.A2.sectorStalkEvaluation
+#print axioms Geometry.Toric.A2.extHomologyIso_symm_eq_positive
+#print axioms Geometry.Toric.A2.resolutionHomologyExtIsoAll_succ
+#print axioms CategoryTheory.Abelian.Ext.AcyclicResolution.extIsoHomologyZero
+#print axioms TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero
+#print axioms CochainComplex.homotopy_on_cocycle_zero
+#print axioms CategoryTheory.HomologicalComplex.isIso_homologyMap_zero_of_cycle_lifts
+#print axioms TopCat.SingularSmallChains.smallCochain_cocycle_lift_exact_zero
+#print axioms TopCat.SingularSmallChains.smallCochain_eq_zero_of_restriction_zero
+#print axioms TopCat.SingularCochainSheaf.globalCochainComparison_homology_isIso_zero
+#print axioms TopCat.SingularCochainSheaf.constantSheafGlobalIsoZero
+#print axioms TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero
+-- N47 (cusp-fibre Stage 6, partial)
+#print axioms Geometry.Toric.A2.locallyConnectedSpace_of_locallyContractible
+#print axioms Geometry.Toric.A2.constantSheafZeroValue
+#print axioms Geometry.Toric.A2.singularOpenComparison
+#print axioms Geometry.Toric.A2.singularOpenComparison_value
+#print axioms Geometry.Toric.A2.cofinalSingularGerm

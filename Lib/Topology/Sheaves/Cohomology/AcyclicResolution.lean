@@ -81,6 +81,14 @@ def extIsoGlobalHomology (h : IsAcyclic R) (n : ℕ) :
     (R.extIsoHomology (TopCat.ConstantSheaf.integralSheaf X) (isAcyclicFor R h) n)
     (HomologicalComplex.homologyMapIso (extZeroGlobalIso R) (n + 1))
 
+/-- Native Ext-defined sheaf cohomology in degree `0` is the degree-zero homology of literal
+global sections of the resolution; no acyclicity is needed. -/
+def extIsoGlobalHomologyZero :
+    AddCommGrpCat.of (CategoryTheory.Sheaf.H.{u} (R.Z 0) 0) ≅
+      (globalComplex R).homology 0 :=
+  Iso.trans (R.extIsoHomologyZero (TopCat.ConstantSheaf.integralSheaf X))
+    (HomologicalComplex.homologyMapIso (extZeroGlobalIso R) 0)
+
 namespace Hom
 
 variable {R S T : Resolution (X := X)} (f : Ext.AcyclicResolution.Hom R S)

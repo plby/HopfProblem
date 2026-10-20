@@ -364,10 +364,11 @@ theorem locallyContractibleSpace_of_contractible_nhds {X : Type} [TopologicalSpa
 
 /-- The subspace of a chart source cut out by a star-convex model set, intersected with a ball,
 is homeomorphic to the star-convex set. -/
-def chartSubspaceHomeomorph {X : Type} [TopologicalSpace X] (e : OpenPartialHomeomorph X C3)
-    {Z : Set X} {T : Set C3} (hZ : ∀ x ∈ e.source, x ∈ Z ↔ e x ∈ T) {B : Set C3}
+def chartSubspaceHomeomorph {X : Type} [TopologicalSpace X] {E : Type} [TopologicalSpace E]
+    (e : OpenPartialHomeomorph X E)
+    {Z : Set X} {T : Set E} (hZ : ∀ x ∈ e.source, x ∈ Z ↔ e x ∈ T) {B : Set E}
     (hB : B ⊆ e.target) :
-    (Subtype.val ⁻¹' (e.source ∩ e ⁻¹' B) : Set Z) ≃ₜ (B ∩ T : Set C3) where
+    (Subtype.val ⁻¹' (e.source ∩ e ⁻¹' B) : Set Z) ≃ₜ (B ∩ T : Set E) where
   toFun v := ⟨e v.1.1, v.2.2, (hZ _ v.2.1).mp v.1.2⟩
   invFun w := ⟨⟨e.symm w.1, (hZ _ (e.map_target (hB w.2.1))).mpr
       (by rw [e.right_inv (hB w.2.1)]; exact w.2.2)⟩,
@@ -386,8 +387,9 @@ def chartSubspaceHomeomorph {X : Type} [TopologicalSpace X] (e : OpenPartialHome
 
 /-- Through a chart to `ℂ³` in which a subspace is modelled by a star-convex set, the subspace has
 arbitrarily small contractible open neighbourhoods. -/
-theorem exists_contractible_open_nhd {X : Type} [TopologicalSpace X]
-    (e : OpenPartialHomeomorph X C3) {Z : Set X} {T : Set C3}
+theorem exists_contractible_open_nhd {X : Type} [TopologicalSpace X] {E : Type}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (e : OpenPartialHomeomorph X E) {Z : Set X} {T : Set E}
     (hZ : ∀ x ∈ e.source, x ∈ Z ↔ e x ∈ T) (z : Z) (hz : z.1 ∈ e.source)
     (hT : StarConvex ℝ (e z.1) T) (U : Set Z) (hU : U ∈ 𝓝 z) :
     ∃ V : Set Z, IsOpen V ∧ z ∈ V ∧ V ⊆ U ∧ ContractibleSpace V := by
@@ -410,9 +412,51 @@ theorem exists_contractible_open_nhd {X : Type} [TopologicalSpace X]
     exact hU'U (hW'U' this)
   · have hT' : StarConvex ℝ (e z.1) (Metric.ball (e z.1) δ ∩ T) :=
       ((convex_ball _ _).starConvex (Metric.mem_ball_self hδ)).inter hT
-    have hc : ContractibleSpace (Metric.ball (e z.1) δ ∩ T : Set C3) :=
+    have hc : ContractibleSpace (Metric.ball (e z.1) δ ∩ T : Set E) :=
       hT'.contractibleSpace ⟨e z.1, Metric.mem_ball_self hδ, (hZ _ hz).mp z.2⟩
     exact (chartSubspaceHomeomorph e hZ hB).contractibleSpace
+
+/-- The source of a chart over a subset of its target is homeomorphic to that subset. -/
+def chartSubsetHomeomorph {X : Type} [TopologicalSpace X] {E : Type} [TopologicalSpace E]
+    (e : OpenPartialHomeomorph X E) {B : Set E} (hB : B ⊆ e.target) :
+    (e.source ∩ e ⁻¹' B : Set X) ≃ₜ B where
+  toFun v := ⟨e v.1, v.2.2⟩
+  invFun w := ⟨e.symm w.1, e.map_target (hB w.2), by
+    show e (e.symm w.1) ∈ B
+    rw [e.right_inv (hB w.2)]
+    exact w.2⟩
+  left_inv v := Subtype.ext (e.left_inv v.2.1)
+  right_inv w := Subtype.ext (e.right_inv (hB w.2))
+  continuous_toFun :=
+    (e.continuousOn.comp_continuous continuous_subtype_val fun v => v.2.1).subtype_mk _
+  continuous_invFun :=
+    (e.continuousOn_symm.comp_continuous continuous_subtype_val fun w => hB w.2).subtype_mk _
+
+/-- A space with a chart to a real normed space at every point is locally contractible. -/
+theorem locallyContractibleSpace_of_charts {X : Type} [TopologicalSpace X] {E : Type}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (h : ∀ x : X, ∃ e : OpenPartialHomeomorph X E, x ∈ e.source) :
+    LocallyContractibleSpace X := by
+  refine locallyContractibleSpace_of_contractible_nhds fun x U hU => ?_
+  obtain ⟨e, he⟩ := h x
+  obtain ⟨W', hW'U, hW'open, hxW'⟩ := mem_nhds_iff.mp hU
+  have hopen : IsOpen (e.symm.source ∩ e.symm ⁻¹' W') := e.symm.isOpen_inter_preimage hW'open
+  have hmem : e x ∈ e.symm.source ∩ e.symm ⁻¹' W' := by
+    refine ⟨e.map_source he, ?_⟩
+    show e.symm (e x) ∈ W'
+    rw [e.left_inv he]
+    exact hxW'
+  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.mp hopen _ hmem
+  have hB : Metric.ball (e x) δ ⊆ e.target := fun w hw => (hball hw).1
+  refine ⟨e.source ∩ e ⁻¹' Metric.ball (e x) δ, ?_,
+    (e.isOpen_inter_preimage Metric.isOpen_ball).mem_nhds ⟨he, Metric.mem_ball_self hδ⟩, ?_⟩
+  · rintro v ⟨hv1, hv2⟩
+    have : e.symm (e v) ∈ W' := (hball hv2).2
+    rw [e.left_inv hv1] at this
+    exact hW'U this
+  · have hc : ContractibleSpace (Metric.ball (e x) δ : Set E) :=
+      (convex_ball _ _).contractibleSpace ⟨_, Metric.mem_ball_self hδ⟩
+    exact (chartSubsetHomeomorph e hB).contractibleSpace
 
 /-- Local contractibility transports along homeomorphisms. -/
 theorem locallyContractibleSpace_of_homeomorph {X Y : Type} [TopologicalSpace X]
@@ -484,6 +528,23 @@ theorem tube_locallyContractible [ModelHypotheses] (ε : ℝ) : LocallyContracti
   obtain ⟨V, hVopen, hpV, hVU, hVc⟩ :=
     exists_contractible_open_nhd e' hZ p he'p (starConvex_univ _) U hU
   exact ⟨V, hVU, hVopen.mem_nhds hpV, hVc⟩
+
+/-- Every point of a tube has a basis of contractible open neighbourhoods. -/
+theorem tube_contractible_basis [ModelHypotheses] (ε : ℝ) (p : TubeAt ε) (U : Opens (TubeAt ε))
+    (hp : p ∈ U) : ∃ V : Opens (TubeAt ε), p ∈ V ∧ V ≤ U ∧ ContractibleSpace V := by
+  obtain ⟨e, he, -⟩ := exists_chart_mem p.1
+  have hZopen : IsOpen {x : Cap | ‖q x‖ < ε} := isOpen_lt q.continuous.norm continuous_const
+  set e' := e.restrOpen {x : Cap | ‖q x‖ < ε} hZopen with he'
+  have hZ : ∀ x ∈ e'.source, x ∈ {x : Cap | ‖q x‖ < ε} ↔ e' x ∈ (univ : Set C3) := fun x hx => by
+    rw [he', OpenPartialHomeomorph.restrOpen_source] at hx
+    exact ⟨fun _ => mem_univ _, fun _ => hx.2⟩
+  have he'p : p.1 ∈ e'.source := by
+    rw [he', OpenPartialHomeomorph.restrOpen_source]
+    exact ⟨he, p.2⟩
+  obtain ⟨V, hVopen, hpV, hVU, hVc⟩ :=
+    exists_contractible_open_nhd e' hZ p he'p (starConvex_univ _) (U : Set (TubeAt ε))
+      (U.isOpen.mem_nhds hp)
+  exact ⟨⟨V, hVopen⟩, hpV, hVU, hVc⟩
 
 theorem cap_local_topology [ModelHypotheses] :
   SecondCountableTopology Cap ∧ RegularSpace Cap ∧ MetrizableSpace Cap ∧

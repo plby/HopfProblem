@@ -597,6 +597,7 @@ import Lib.Topology.Sheaves.OpenRestriction.NearbyEvaluationCompatibility
 import Lib.Topology.Sheaves.OpenRestrictionStalk
 import Lib.Topology.Sheaves.OpenRestriction.NearbyRestrictionGerm
 import Lib.Topology.Sheaves.OpenRestriction.StalkCriterion
+import Lib.Topology.Sheaves.OpenRestriction.SingletonComplement
 import Lib.Topology.Sheaves.StalkwiseSectionRange
 import Lib.Topology.Sheaves.OpenRestriction.Cohomology
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
@@ -669,6 +670,7 @@ import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantNormalization
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantNormalizationConsequences
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantEvaluationBijective
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalCriterion
+import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalSingular
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CanonicalPositiveCofinalExt
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Stalk
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Neighborhood
@@ -748,6 +750,10 @@ import Lib.Topology.Homotopy.NormalCrossingCollapse
 import Lib.Geometry.Toric.A2.Retraction
 import Lib.Topology.Compactification.OnePoint.EndBasis
 import Lib.Topology.Gluing.CompletePreimage
+import Lib.Topology.Homotopy.CofinalRetraction
+import Lib.LinearAlgebra.ExteriorPower.RankFourShear
+import Lib.Geometry.Toric.A2.LocalSystem
+import Lib.Geometry.Toric.A2.Surface
 
 /-!
 # Reusable V10 Section 6 library

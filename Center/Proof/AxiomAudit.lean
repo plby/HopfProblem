@@ -93,6 +93,8 @@ import Center.Native.CuspFibre.Specialization
 import Center.Native.AnalyticRealization
 import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
+import Center.Native.CuspFibre.Geometry
+import Center.Native.CuspFibre.Retraction
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1119,3 +1121,99 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.BaseAgreement.compactBaseHomeomorph
 #check @Center.Native.BaseAgreement.compactBaseHomeomorph_cuspPoint
 #print axioms Center.Native.BaseAgreement.compactBaseHomeomorph_cuspPoint
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N02) -/
+
+#check @Center.Native.CuspFibre.nativeYEquiv
+#print axioms Center.Native.CuspFibre.nativeYEquiv
+#check @Center.Native.CuspFibre.nativeCapEquiv
+#print axioms Center.Native.CuspFibre.nativeCapEquiv
+#check @Center.Native.CuspFibre.nativeYEquiv_chart
+#print axioms Center.Native.CuspFibre.nativeYEquiv_chart
+#check @Center.Native.CuspFibre.nativeYEquiv_deck
+#print axioms Center.Native.CuspFibre.nativeYEquiv_deck
+#check @Center.Native.CuspFibre.nativeCapEquiv_q
+#print axioms Center.Native.CuspFibre.nativeCapEquiv_q
+#check @Center.Native.CuspFibre.nativeCapEquiv_mk
+#print axioms Center.Native.CuspFibre.nativeCapEquiv_mk
+#check @Center.Native.CuspFibre.nativeModelHypotheses
+#print axioms Center.Native.CuspFibre.nativeModelHypotheses
+#check @Center.Native.CuspFibre.nativeFibreEquiv
+#print axioms Center.Native.CuspFibre.nativeFibreEquiv
+#check @Center.Native.CuspFibre.nativeFibreEquiv_val
+#print axioms Center.Native.CuspFibre.nativeFibreEquiv_val
+#check @Center.Native.CuspFibre.nativeYEquiv_height
+#print axioms Center.Native.CuspFibre.nativeYEquiv_height
+#check @Center.Native.CuspFibre.nativeYEquiv_zeroRays
+#print axioms Center.Native.CuspFibre.nativeYEquiv_zeroRays
+#check @Center.Native.CuspFibre.nativeDivisorEquiv
+#print axioms Center.Native.CuspFibre.nativeDivisorEquiv
+#check @Center.Native.CuspFibre.nativeDivisorEquiv_val
+#print axioms Center.Native.CuspFibre.nativeDivisorEquiv_val
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N04) -/
+
+#check @Center.Native.CuspFibre.native_log_exponent
+#print axioms Center.Native.CuspFibre.native_log_exponent
+#check @Center.Native.CuspFibre.native_marking
+#print axioms Center.Native.CuspFibre.native_marking
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N06) -/
+
+#check @Center.Native.CuspFibre.native_local_topology
+#print axioms Center.Native.CuspFibre.native_local_topology
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N25) -/
+
+#check @Center.Native.CuspFibre.nativeRetraction
+#print axioms Center.Native.CuspFibre.nativeRetraction
+#check @Center.Native.CuspFibre.nativeRetraction_transport
+#print axioms Center.Native.CuspFibre.nativeRetraction_transport
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N40) -/
+
+#check @Center.Native.CuspFibre.nativeEnd
+#print axioms Center.Native.CuspFibre.nativeEnd
+#check @Center.Native.CuspFibre.nativeClosedEnd
+#print axioms Center.Native.CuspFibre.nativeClosedEnd
+#check @Center.Native.CuspFibre.native_base_inputs
+#print axioms Center.Native.CuspFibre.native_base_inputs
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N42) -/
+
+#check @Center.Native.CuspFibre.nativeCuspSet
+#print axioms Center.Native.CuspFibre.nativeCuspSet
+#check @Center.Native.CuspFibre.native_gluing_inputs
+#print axioms Center.Native.CuspFibre.native_gluing_inputs
+
+
+/-! ## `Center.Native.CuspFibre.Geometry` (cusp-fibre Stage 6, N44) -/
+
+#check @Center.Native.CuspFibre.nativeCuspOpen
+#print axioms Center.Native.CuspFibre.nativeCuspOpen
+#check @Center.Native.CuspFibre.nativeTubeHomeo
+#print axioms Center.Native.CuspFibre.nativeTubeHomeo
+#check @Center.Native.CuspFibre.nativeTubeHomeo_val
+#print axioms Center.Native.CuspFibre.nativeTubeHomeo_val
+#check @Center.Native.CuspFibre.nativeTubeHomeo_local_topology
+#print axioms Center.Native.CuspFibre.nativeTubeHomeo_local_topology
+#check @Center.Native.CuspFibre.nativeTubeHomeo_fibre_square
+#print axioms Center.Native.CuspFibre.nativeTubeHomeo_fibre_square
+
+
+/-! ## `Center.Native.CuspFibre.Retraction` (cusp-fibre Stage 6, N46) -/
+
+#check @Center.Native.CuspFibre.nativeCompatibleFibreRetractions
+#print axioms Center.Native.CuspFibre.nativeCompatibleFibreRetractions
+#check @Center.Native.CuspFibre.nativeCofinalRetractions
+#print axioms Center.Native.CuspFibre.nativeCofinalRetractions
+#check @Center.Native.CuspFibre.clemensNeighbourhoods
+#print axioms Center.Native.CuspFibre.clemensNeighbourhoods
+#check @Center.Native.CuspFibre.clemensNeighbourhoods_fibre
+#print axioms Center.Native.CuspFibre.clemensNeighbourhoods_fibre

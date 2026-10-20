@@ -196,3 +196,216 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
   warnings in the module.
 - Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B42 — N42, established native open-gluing hypotheses
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `ToricClosed`,
+  `ToricCap.Projection` added).
+- Outputs: `nativeCuspSet`, `native_gluing_inputs`. The cap inclusion is `Glue.inr`
+  (`Glue.isOpenEmbedding_inr`); an open-centre point over the deep end lies in the deep
+  horoball image (`exists_deck_lift`, `cuspEnd_image_inner`) hence in the overlap
+  (`inclusion_cuspEnd`); the cap projection formula is `capProjection_of_ne`/`_of_eq` with
+  injectivity of the base end.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B44 — N44, literal native preimages for every framing
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `CuspFibre.Topology`,
+  `LerayPage`, `Lib.Topology.Compactification.OnePoint.EndBasis`,
+  `Lib.Topology.Gluing.CompletePreimage` added).
+- Outputs: `nativeCuspOpen`, `nativeTubeHomeo`, `nativeTubeHomeo_val`,
+  `nativeTubeHomeo_local_topology`, `nativeTubeHomeo_fibre_square`, by `completePreimageHomeo`
+  (N43) on the gluing inputs (N42); the value lemmas are `rfl`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9017 jobs, no
+  warnings in the module.
+- Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
+
+### B45 — N45, transport of cofinal retractions with prescribed inverse
+
+- File: `Lib/Topology/Homotopy/CofinalRetraction.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: the 20 public declarations of N45 (`CofinalRetractions` with fields,
+  `CompatibleFibreRetractions` with fields, `cofinalRetractions_of_tubes`,
+  `cofinalRetractions_of_tubes_value`, `CompatibleFibreRetractions.metricComparison`). The tube
+  data is bundled in a helper structure `TubeData`; the transported retraction is
+  `e0 ∘ R.retraction ∘ (e ε)⁻¹`, the homotopy the transport of `CompatibleRetraction.tubeHomotopy`
+  (B23); the inverse homeomorphisms are determined by the underlying points (`symm_e_eq`).
+- Focused check: `lake.sh build Lib.Topology.Homotopy.CofinalRetraction` — exit 0, 8729 jobs, no
+  warnings in the module.
+- Axioms: all 20 within `[propext, Classical.choice, Quot.sound]`.
+
+### B46 — N46, native cofinal literal-inclusion conclusion (CF1)
+
+- File: `Center/Native/CuspFibre/Retraction.lean` (new, legacy header), imported from
+  `Center.lean`. Two FREE helpers added at this boundary: `tube_contractible_basis`
+  (`Lib/Geometry/Toric/A2/LocalTopology.lean`) and `contractible_basis_of_homeomorph`
+  (`Lib/Topology/Homotopy/CofinalRetraction.lean`).
+- Outputs: `nativeCompatibleFibreRetractions`, `nativeCofinalRetractions`,
+  `clemensNeighbourhoods`, `clemensNeighbourhoods_fibre`. The base end is restricted to depth
+  below `1/2` so that N41's hypotheses are the N40 facts; the cusp open sets of clamped depth
+  give the family `V`; `cofinalRetractions_of_tubes` with `nativeRetraction`, `nativeTubeHomeo`
+  and `projectionFibreHomeo`; `metricComparison` with N06, N44 and the contractible bases of
+  `W` and the tubes transported from the model.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Retraction` — exit 0, 9038 jobs, no
+  warnings in the module.
+- Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
+- CF1 recorded as discharged in `Center/Native/CuspFibre/PLACEHOLDERS.md` and in the register
+  `Center/Native/PLACEHOLDERS.md`.
+
+### B37 — N37, the full integral fixed lattices
+
+- File: `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: the 8 public declarations of N37. `T₀`, `∧²T₀`, `∧³T₀` and `det T₀` are computed
+  explicitly (`T0_eq`, `exteriorSquare_T0`, `exteriorCube_T0`, `det_T0`); the fixed vectors are
+  characterised by `omega` after expanding the matrix action.
+- Focused check: `lake.sh build Lib.LinearAlgebra.ExteriorPower.RankFourShear` — exit 0, 8752
+  jobs, no warnings in the module.
+- Axioms: all 8 within `[propext, Classical.choice, Quot.sound]`.
+
+## Standard checks (head after B37, audits extended with the new outputs)
+
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9773 jobs)`.
+- `build Center.Proof.AxiomAudit` (after appending the 32 Center probes of N02, N04, N06, N25,
+  N40, N42, N44, N46): `Build completed successfully (9406 jobs)`; 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit` (after appending the 143 Lib probes of N01,
+  N03, N05, N23, N22, N24, N41, N43, N45, N37): `Build completed successfully (9494 jobs)`;
+  4432 probes, all standard; no `sorryAx`.
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9528 jobs)`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (Lean files) for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no
+  `Hopf`/`Center`), `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`,
+  `native_decide`, `opaque`) over the eleven new or extended modules: empty. `git diff --check`:
+  empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Summary
+
+- Boundaries done (19): B01, B02, B03, B04, B05, B06, B22, B23, B24, B25, B37, B40, B41, B42,
+  B43, B44, B45, B46, B51. CF1 (N46) discharged: `clemensNeighbourhoods ℓ` for every `ℓ`.
+- Partial: B32 (13/16), B47 (4/10, return proposed), B07 (14/41).
+- Returns to Stage 5: proposed for N47 (missing `[T2Space X] [T1Space Y]`, see the B47 entry).
+  Returns to Stage 1–3: none.
+- Open for size, no obstacle found: the rest of B07 (and everything depending on N07: B08–B21,
+  B26–B31, B33–B36, B38, B39/CF2, B49–B52), the rest of B32 and B47, and B48.
+
+### B32 — N32, product comparison gives the punctured local system (PARTIAL, boundary open)
+
+- File: `Lib/Geometry/Toric/A2/LocalSystem.lean` (new, legacy header), imported from `Lib.lean`;
+  green, no `sorry`. Commits 4c5b773d, d2bd600c, feba71bd, 72c4e498.
+- Outputs proved (13 of 16): `resolutionHomologyExtIsoAll`, `allDegreeNormalization`,
+  `allDegreeComparison` (degree zero through the new degree-zero comparison
+  `constantSheafCohomologyIsoSingularZero`, degrees `n+1` through
+  `constantSheafCohomologyIsoSingular`), `allDegreeComparison_succ` (`rfl`),
+  `allDegreeNormalization_succ` (through `extHomologyIso_symm_eq_positive`: the all-degree
+  Ext/Hom-complex identification agrees with `positiveHomologyExtIso` on explicit cocycle
+  classes), `zeroCohomologyValue`, `modelDirectImage`, `sectorFibreHomeo`, `sectorFibreHomeo_val`,
+  `sectorFibre_metric`, `sectorFibre_lc`, `sectorStalkEvaluation` (verbatim), `circuitMatrix`;
+  all within `[propext, Classical.choice, Quot.sound]` (focused `#print axioms`, scratch logs
+  `b32.log`, `b32b.log`, `b32c.log`).
+- FREE helpers added elsewhere, all green and standard:
+  `CategoryTheory.InjectiveResolution.extHomologyIso_hom_naturality_left`
+  (`Lib/CategoryTheory/Abelian/Injective/Ext.lean`); `chartSubsetHomeomorph`,
+  `locallyContractibleSpace_of_charts` (`Lib/Geometry/Toric/A2/LocalTopology.lean`);
+  the degree-zero comparison chain: `extIsoHomologyZero`, `ker_postcomp_d_zero`,
+  `sc_zero_g_eq_zero_iff`, `kerDZeroEquivCycles`, `extZeroAddEquivHomologyZero`
+  (`Lib/Algebra/Homology/DerivedCategory/Ext/AcyclicResolution.lean`, new import of
+  `ShortExactDegreeOne`), `extIsoGlobalHomologyZero`
+  (`Lib/Topology/Sheaves/Cohomology/AcyclicResolution.lean`), `homotopy_on_cocycle_zero`
+  (`Lib/Algebra/Homology/Homotopy/CocycleEvaluation.lean`),
+  `isIso_homologyMap_zero_of_cycle_lifts` (`Lib/Algebra/Homology/HomologicalComplex/CycleLift.lean`),
+  `smallCochain_cocycle_lift_exact_zero`, `smallCochain_eq_zero_of_restriction_zero`
+  (`Lib/AlgebraicTopology/SingularSmallChains/CochainHomotopy.lean`),
+  `globalCochainComparison_cycle_lift_zero`, `globalCochainComparison_injective_zero`,
+  `globalCochainComparison_homology_isIso_zero_of_small_chains`,
+  `globalCochainComparison_homology_isIso_zero`
+  (`Lib/Topology/Sheaves/SingularCochainSheaf/GlobalUnitPositive.lean`),
+  `constantSheafGlobalIsoZero`, `globalCochainComparison_homology_isIso_zero_of_metrizable`,
+  `constantSheafCohomologyIsoSingularZero`
+  (`Lib/Topology/Sheaves/SingularCochainSheaf/ComparisonPositive.lean`).
+- Outputs NOT yet proved (3): `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap`. They need the stalk evaluation to be an isomorphism at the
+  points of a sector (the content of N47 specialized to `q`), the local constancy of the
+  evaluations along sections, and the circuit monodromy; see `PROGRESS.md`.
+- Focused check of the partial module: `lake.sh build Lib.Geometry.Toric.A2.LocalSystem` —
+  exit 0, 8851 jobs, no warnings in the module.
+
+### B47 — N47, the canonical stalk evaluation (PARTIAL, boundary open; return proposed)
+
+- File: `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalSingular.lean` (new, legacy
+  header, the ledger's imports plus `FibreStalkEvaluation.ConstantEvaluationBijective`),
+  imported from `Lib.lean`; green. Commit 9fc22fe3.
+- Outputs proved (4 of 10): `constantSheafZeroValue` (verbatim), `singularOpenComparison`
+  (`cohomologyEquiv`, the inverse of `openConstantRestrictionHom` on `H`, then
+  `allDegreeComparison`), `singularOpenComparison_value` (`rfl`), `cofinalSingularGerm`
+  (verbatim). FREE helper `locallyConnectedSpace_of_locallyContractible` (the track of a
+  null-homotopy of a small inclusion is a preconnected neighbourhood), used to supply the
+  `LocallyConnectedSpace` instance of the ledger's `singularOpenComparison_value`. All standard
+  (`b47a.log`).
+- Outputs NOT yet proved (6): `allDegreeComparison_zero_value`, `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso`,
+  `canonicalFibreEvaluation_singular_germ`, `canonicalFibreEvaluation_closed`.
+- Return proposed to Stage 5 (hypothesis conservation, node N47): `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso` and
+  `canonicalFibreEvaluation_singular_germ` carry no `[T2Space X] [T1Space Y]`, while
+  `canonicalFibreEvaluation_closed` of the same record does. Every stalk-to-fibre tool of `Lib`
+  needs them: `stalkToFibre`, `stalkToFibre_neighborhoodGerm`, the finite-closed pullback
+  naturality `constantSheafCohomologyIsoSingular_naturality` (the fibre inclusion is a closed
+  map only for `T1Space Y`). Without them the existence half of `∃!` needs the naturality of the
+  sheaf/singular comparison under *open* restriction in every degree, which `Lib` does not have
+  (only the finite-closed form, `Pullback/FiniteClosedPositive.lean`, and only in degrees `n+1`).
+  Recommendation: add `[T2Space X] [T1Space Y]` to the four signatures; both consumers (N48 on
+  the native cap, B32 on `Cap → ℂ`) have these instances. Not blocking: the degree-zero value
+  statement `allDegreeComparison_zero_value` and the degree-zero naturality are needed in every
+  variant and are being pursued independently (see `PROGRESS.md`).
+
+### B51 — N51, the local sheaf isomorphism for a singleton complement
+
+- File: `Lib/Topology/Sheaves/OpenRestriction/SingletonComplement.lean` (new, legacy header; the
+  ledger's imports plus `OpenRestriction.StalkCriterion`), imported from `Lib.lean`.
+- Outputs (2 of 2): `nearbyRestrictionIsoOfSingletonComplement` (`asIso` of the unit, which is
+  an isomorphism by `nearbyRestrictionUnit_app_isIso_of_isIso_outside`: on stalks at points of
+  `U` by `nearbyStalkUnit_isIso_of_mem`, at the only point outside by the hypothesis),
+  `nearbyRestrictionIsoOfSingletonComplement_hom` (`rfl`). Helper
+  `nearbyStalkUnit_isIso_outside_of_singleton_complement`.
+- Focused check: `lake.sh build Lib.Topology.Sheaves.OpenRestriction.SingletonComplement` —
+  exit 0, 2031 jobs; `#print axioms` of all three: `[propext, Classical.choice, Quot.sound]`
+  (`scratch/b51.log`).
+
+### B07 — N07, the marked divisor and its fan (PARTIAL, boundary open)
+
+- File: `Lib/Geometry/Toric/A2/Surface.lean` (new, legacy header, the ledger's imports),
+  imported from `Lib.lean`; green.
+- Outputs proved (14 of 41): `CP`, `topologyCP`, `BlowupThree`, `blowupTransition`,
+  `blowupTransitionInv`, `blowupTransition_inverse`, `boundaryRay`, `boundaryCurve`,
+  `surfaceCharacter`, `boundaryCharacter`, `C2`, `projectiveNorth`, `projectiveSouth`,
+  `projectiveNorthSouth`; all standard (`scratch/b07a.log`). The remaining 27 are listed in
+  `PROGRESS.md`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Surface` — exit 0, 8748 jobs.
+
+## Standard checks (head b3af228b, the final state of this seat)
+
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9777 jobs)`
+  (`scratch/full3.log` at 40b7fc2d plus the focused build of `Surface.lean`, then re-run at
+  b3af228b: 9777 jobs, nothing to rebuild). Center audit: 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- `build Lib.AxiomAudit`: `Build completed successfully (9475 jobs)`; 4329 probes (4310 with
+  axioms, 19 axiom-free), all standard (`scratch/audit_lib3.log`). `build Shared.Proof.AxiomAudit`:
+  `Build completed successfully (9120 jobs)`; 125 probes, all standard (`scratch/audit_shared3.log`).
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9532 jobs)`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no `Hopf`/`Center`),
+  `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`, `native_decide`,
+  `opaque`) over the new modules: empty. `git diff --check`: empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.

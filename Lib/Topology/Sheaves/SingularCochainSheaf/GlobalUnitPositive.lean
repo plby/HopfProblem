@@ -112,6 +112,67 @@ theorem globalCochainComparison_boundary_detect_succ (n : ℕ)
   exact TopCat.SingularSmallChains.smallCochain_boundary_of_restriction_boundary_succ A
     (fun x => (U x : Set X)) e he n phi hphi (r.f n beta) hboundary
 
+/-- Cocycle lifting in degree `0`: every cocycle in `Γ(X, 𝒮^0(·; A))` is the image of a singular
+cocycle on `X`. -/
+theorem globalCochainComparison_cycle_lift_zero
+    (hunit : GlobalUnitSurjective X A 0)
+    (hkernelNext : GlobalKernelLocallySmall X A 1)
+    (hkernelReverse : SmallKernelGlobal X A 0)
+    (hsmall : HasSmallChainEquivalences X)
+    (s : (globalCochainComplex X A).X 0)
+    (hs : (globalCochainComplex X A).d 0 1 s = 0) :
+    ∃ phi : (AlgebraicTopology.SingularCochains.complex X A).X 0,
+      (AlgebraicTopology.SingularCochains.complex X A).d 0 1 phi = 0 ∧
+      globalCochainUnit X A 0 phi = s := by
+  obtain ⟨alpha, rfl⟩ := hunit s
+  have hdelta : globalCochainUnit X A 1
+      ((AlgebraicTopology.SingularCochains.complex X A).d 0 1 alpha) = 0 := by
+    exact (TopCat.SingularSmallChains.cochainMap_d
+      (globalCochainComparison X A) 0 1 alpha).symm.trans hs
+  obtain ⟨U, hxU, hU⟩ := hkernelNext _ hdelta
+  let r := TopCat.SingularSmallChains.cochainRestriction A (fun x => (U x : Set X))
+  obtain ⟨e, he⟩ := hsmall U hxU
+  have hsmallCocycle :
+      (AlgebraicTopology.SingularCochains.dualComplex A
+        (TopCat.SingularSmallChains.complex
+          (fun x => (U x : Set X)))).d 0 1 (r.f 0 alpha) = 0 :=
+    (TopCat.SingularSmallChains.cochainMap_d r 0 1 alpha).trans hU
+  obtain ⟨phi, hphi, hphiRestriction⟩ :=
+    TopCat.SingularSmallChains.smallCochain_cocycle_lift_exact_zero A
+      (fun x => (U x : Set X)) e he (r.f 0 alpha) hsmallCocycle
+  have hdiff : r.f 0 (phi - alpha) = 0 := by
+    rw [map_sub, hphiRestriction, sub_self]
+  have hunitDiff := hkernelReverse U hxU (phi - alpha) hdiff
+  refine ⟨phi, hphi, ?_⟩
+  exact sub_eq_zero.mp
+    ((map_sub (globalCochainUnit X A 0).hom phi alpha).symm.trans hunitDiff)
+
+/-- Injectivity in degree `0`: a singular `0`-cocycle killed by the comparison map is zero. -/
+theorem globalCochainComparison_injective_zero
+    (hkernel : GlobalKernelLocallySmall X A 0)
+    (hsmall : HasSmallChainEquivalences X)
+    (phi : (AlgebraicTopology.SingularCochains.complex X A).X 0)
+    (hphi : (AlgebraicTopology.SingularCochains.complex X A).d 0 1 phi = 0)
+    (h : globalCochainUnit X A 0 phi = 0) : phi = 0 := by
+  obtain ⟨U, hxU, hU⟩ := hkernel phi h
+  obtain ⟨e, he⟩ := hsmall U hxU
+  exact TopCat.SingularSmallChains.smallCochain_eq_zero_of_restriction_zero A
+    (fun x => (U x : Set X)) e he phi hphi hU
+
+/-- The comparison `S^•(X; A) → Γ(X, 𝒮^•(·; A))` is an isomorphism on cohomology in degree `0`
+as soon as it is surjective, its kernel is detected on point-indexed open covers, and the
+small-chain inclusions are chain-homotopy equivalences. -/
+theorem globalCochainComparison_homology_isIso_zero_of_small_chains
+    (hunit : GlobalUnitSurjective X A 0)
+    (hkernel : GlobalKernelLocallySmall X A 0)
+    (hkernelNext : GlobalKernelLocallySmall X A 1)
+    (hkernelReverse : SmallKernelGlobal X A 0)
+    (hsmall : HasSmallChainEquivalences X) :
+    IsIso (HomologicalComplex.homologyMap (globalCochainComparison X A) 0) := by
+  apply HomologicalComplex.isIso_homologyMap_zero_of_cycle_lifts (globalCochainComparison X A)
+  · exact globalCochainComparison_cycle_lift_zero X A hunit hkernelNext hkernelReverse hsmall
+  · exact globalCochainComparison_injective_zero X A hkernel hsmall
+
 /-- The comparison `S^•(X; A) → Γ(X, 𝒮^•(·; A))` is an isomorphism on cohomology in degree
 `n + 1` as soon as it is surjective, its kernel is detected on point-indexed open covers, and the
 small-chain inclusions are chain-homotopy equivalences. -/
@@ -145,5 +206,18 @@ theorem globalCochainComparison_homology_isIso_succ
     (globalKernelLocallySmall X A (n + 1))
     (globalKernelLocallySmall X A (n + 2))
     (smallKernelGlobal X A (n + 1)) hsmall
+
+/-- On a normal paracompact space the comparison `S^•(X; A) → Γ(X, 𝒮^•(·; A))` is an isomorphism
+on cohomology in degree `0`, given the small-chain homotopy equivalences for open covers of `X`. -/
+theorem globalCochainComparison_homology_isIso_zero
+    [NormalSpace X] [ParacompactSpace X]
+    (hsmall : HasSmallChainEquivalences X) :
+    IsIso (HomologicalComplex.homologyMap (globalCochainComparison X A) 0) :=
+  globalCochainComparison_homology_isIso_zero_of_small_chains X A
+    (globalCochainUnit_surjective X A 0)
+    (globalKernelLocallySmall X A 0)
+    (globalKernelLocallySmall X A 1)
+    (smallKernelGlobal X A 0)
+    hsmall
 
 end TopCat.SingularCochainSheaf
