@@ -96,6 +96,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B018g, B018h (N03fg, N03fh) `01423a63` — OrientedManifold.lean (descent along a covering with a transitive deck group, local formula O3).
 - B018i–B018l (N03fi–N03fl) `7bd7c183` — OrientedManifold.lean (positive determinant on sphere homology, the `Ψ`-square, affine family, positive affine local degree).
 - B018m–B018o (N03fm–N03fo) `c4510310` — OrientedManifold.lean (lattice covering of `T⁴`, the torus orientation, equation O7).
+- B018p–B018r, B018, B018s (N03fp–N03fr, N03f, N03fs) `2a757800` — FinitePointManifolds.lean (affine lift square O8, invariance O9, finite-action invariance, the actual orientations, O10). The R2 packet is complete.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -123,7 +124,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a–B018o done; next B018p (N03fp).
+- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a–B018s and B018 done (the R2 packet is complete); next B081 (N03g) and B197 onward.
 
 ## Next
 - The re-frozen ledger (SHA-256 `eb598e20…`) adds N03fa–N03fs (B018a–B018s) and unblocks N03f (R2 resolved): next
