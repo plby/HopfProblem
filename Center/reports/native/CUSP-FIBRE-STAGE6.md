@@ -30,3 +30,16 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Axioms: `#print axioms` of all 56 outputs, each within `[propext, Classical.choice, Quot.sound]`
   (consumer probe importing the module, 56 lines, all standard).
 - Commit: see below.
+
+### B02 — N02, identify the native cap with the model
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (new, legacy header, namespace
+  `Center.Native.CuspFibre`), imported from `Center.lean`.
+- Outputs: the 13 public declarations of N02. The native threefold is literally the same
+  quotient of chart points (`Quotient.map' id`); the cap identification is the induced map of
+  tubes; the model hypotheses come from `ToricCap`'s `T2Space`, `chart_isOpenEmbedding`,
+  `deckAct_eq_self_imp`, `ProperlyDiscontinuousSMul Deck Tube`, `isCompact_innerCap` and
+  `innerCap_eq_innerCore`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9004 jobs, no
+  warnings in the module.
+- Axioms: all 13 outputs within `[propext, Classical.choice, Quot.sound]`.

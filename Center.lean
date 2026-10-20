@@ -85,6 +85,7 @@ import Center.Native.CuspFibre.BranchRows
 import Center.Native.CuspFibre.Divisor
 import Center.Native.CuspFibre.Stalk
 import Center.Native.CuspFibre.Specialization
+import Center.Native.CuspFibre.Geometry
 import Center.Native.AnalyticRealization
 import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement

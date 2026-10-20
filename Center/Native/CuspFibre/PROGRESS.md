@@ -11,11 +11,14 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
   the translation action, the cap, the central fibre, the dense torus, the sector marking and
   the homology/cohomology abbreviations; 56 outputs, focused build green, axioms standard.
 
+- B02 (N02): `Center/Native/CuspFibre/Geometry.lean` — the native threefold, cap, central
+  fibre and divisor identified with the model; the model hypotheses from the native construction.
+
 ## In progress
-- B02 (N02): identify the native cap with the model (`Center/Native/CuspFibre/Geometry.lean`).
+- B03 (N03): sector trivialization and monodromy (`Lib/Geometry/Toric/A2/Marking.lean`).
 
 ## Next
-- B03 … B52 in the ledger's order.
+- B04 … B52 in the ledger's order.
 
 ## Blocked
 - None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.
