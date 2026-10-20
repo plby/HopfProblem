@@ -540,6 +540,103 @@ theorem orderedCup_coordinate_period (n r : ℕ) (I J : Fin r ↪o Fin n) :
       rw [if_neg (fun h => hj ⟨a, h.symm⟩), zero_mul]
     · rw [Pi.single_eq_of_ne hi, mul_zero]
 
+/-! ## The coherent exterior isomorphisms -/
+
+instance finite_orderEmbedding (n r : ℕ) : Finite (Fin r ↪o Fin n) :=
+  Finite.of_injective _ DFunLike.coe_injective
+
+open Classical in
+/-- The basis `a_I` of `Hʳ(Tⁿ)`: the evaluation-dual of the coordinate sub-torus basis (P039). -/
+def coordinateCohomologyBasis (n r : ℕ) : Module.Basis (Fin r ↪o Fin n) ℤ (Coh (torus n) r) :=
+  (coordinateHomologyBasis n r).dualBasis.map (torusEvaluationEquiv n r).symm
+
+theorem coordinateCohomologyBasis_apply (n r : ℕ) (I : Fin r ↪o Fin n) :
+    coordinateCohomologyBasis n r I = orderedCup n r (fun j => Pi.single (I j) 1) := by
+  classical
+  rw [coordinateCohomologyBasis, Module.Basis.map_apply, LinearEquiv.symm_apply_eq,
+    torusEvaluationEquiv_apply]
+  refine (coordinateHomologyBasis n r).ext fun J => ?_
+  rw [Module.Basis.dualBasis_apply_self, coordinateHomologyBasis_apply,
+    orderedCup_coordinate_period]
+  by_cases h : I = J
+  · rw [if_pos h, if_pos h.symm]
+  · rw [if_neg h, if_neg (Ne.symm h)]
+
+theorem gradedMarkingHom_basis (n r : ℕ) (I : Fin r ↪o Fin n) :
+    gradedMarkingHom n r (exteriorBasis n r I) = coordinateCohomologyBasis n r I := by
+  rw [exteriorBasis_apply, coordinateCohomologyBasis_apply, orderedCup_gradedMarkingHom]
+
+theorem gradedMarkingHom_bijective (n r : ℕ) : Function.Bijective (gradedMarkingHom n r) := by
+  have h : gradedMarkingHom n r =
+      ((exteriorBasis n r).equiv (coordinateCohomologyBasis n r) (Equiv.refl _)).toLinearMap :=
+    (exteriorBasis n r).ext fun I => by
+      rw [gradedMarkingHom_basis, LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+  rw [h]
+  exact LinearEquiv.bijective _
+
+def gradedMarking (n r : ℕ) : (⋀[ℤ]^r (Fin n → ℤ)) ≃ₗ[ℤ] Coh (torus n) r :=
+  LinearEquiv.ofBijective (gradedMarkingHom n r) (gradedMarkingHom_bijective n r)
+
+theorem gradedMarking_toLinearMap (n r : ℕ) :
+    (gradedMarking n r).toLinearMap = gradedMarkingHom n r := rfl
+
+/-- `κ` is the direct sum of its graded pieces through the exterior grading. -/
+theorem markingHom_eq_sum (n : ℕ) (x : ExteriorAlgebra ℤ (Fin n → ℤ)) :
+    markingHom n x = DirectSum.lmap (fun r => gradedMarkingHom n r)
+      (DirectSum.decompose (fun r : ℕ => ⋀[ℤ]^r (Fin n → ℤ)) x) := by
+  induction x using DirectSum.Decomposition.inductionOn (fun r : ℕ => ⋀[ℤ]^r (Fin n → ℤ)) with
+  | zero => rw [map_zero, DirectSum.decompose_zero, map_zero]
+  | homogeneous y =>
+    rw [DirectSum.decompose_coe, ← DirectSum.lof_eq_of ℤ, DirectSum.lmap_lof,
+      DirectSum.lof_eq_of, gradedMarkingHom_coherence]
+  | add x y hx hy => rw [map_add, DirectSum.decompose_add, map_add, hx, hy]
+
+theorem markingHom_bijective (n : ℕ) : Function.Bijective (markingHom n) := by
+  have h : ⇑(markingHom n) = ⇑((DirectSum.decomposeLinearEquiv
+      (fun r : ℕ => ⋀[ℤ]^r (Fin n → ℤ))).trans
+      (DFinsupp.mapRange.linearEquiv (fun r => gradedMarking n r))) := by
+    funext x
+    rw [markingHom_eq_sum]
+    rfl
+  rw [h]
+  exact LinearEquiv.bijective _
+
+def marking (n : ℕ) : ExteriorAlgebra ℤ (Fin n → ℤ) ≃ₐ[ℤ] Total (torus n) :=
+  AlgEquiv.ofBijective (markingHom n) (markingHom_bijective n)
+
+theorem marking_toAlgHom (n : ℕ) : (marking n).toAlgHom = markingHom n := rfl
+
+theorem marking_generator (n : ℕ) (v : Fin n → ℤ) :
+    marking n (ExteriorAlgebra.ι ℤ v) =
+      DirectSum.of (fun r => Coh (torus n) r) 1 (pullback (character v) 1 circleGenerator) :=
+  markingHom_generator n v
+
+theorem gradedMarking_product (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
+    DirectSum.of (fun k => Coh (torus n) k) r (gradedMarking n r (exteriorPower.ιMulti ℤ r v)) =
+      marking n ((List.ofFn (fun j => ExteriorAlgebra.ι ℤ (v j))).prod) :=
+  gradedMarkingHom_coherence n r (exteriorPower.ιMulti ℤ r v)
+
+theorem torusCoh_free (n r : ℕ) : Module.Free ℤ (Coh (torus n) r) :=
+  Module.Free.of_basis (coordinateCohomologyBasis n r)
+
+theorem torusCoh_finite (n r : ℕ) : Module.Finite ℤ (Coh (torus n) r) :=
+  Module.Finite.of_basis (coordinateCohomologyBasis n r)
+
+theorem torusCoh_finrank (n r : ℕ) : Module.finrank ℤ (Coh (torus n) r) = n.choose r := by
+  rw [Module.finrank_eq_nat_card_basis (coordinateCohomologyBasis n r),
+    Nat.card_congr Set.powersetCard.ofFinEmbEquiv, Set.powersetCard.card, Nat.card_eq_fintype_card,
+    Fintype.card_fin]
+
+theorem torusCoh_subsingleton (n r : ℕ) (h : n < r) : Subsingleton (Coh (torus n) r) := by
+  have : IsEmpty (Fin r ↪o Fin n) :=
+    ⟨fun I => absurd (Fintype.card_le_of_injective I I.injective) (by simpa using h)⟩
+  exact (coordinateCohomologyBasis n r).repr.toEquiv.injective.subsingleton
+
+theorem marked_period {n r : ℕ} (I J : Fin r ↪o Fin n) :
+    evaluation (torus n) r (gradedMarking n r (exteriorPower.ιMulti ℤ r (fun j => Pi.single (I j) 1)))
+      (coordinateClass J) = if I = J then 1 else 0 :=
+  orderedCup_coordinate_period n r I J
+
 end SingularIntegralCohomology
 
 end

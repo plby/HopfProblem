@@ -162,6 +162,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR017 / N17 — integral Kronecker matrix
+
+- Commit: `99b9b642`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (1): `SingularIntegralCohomology.orderedCup_coordinate_period`.
+- Notes: Pullback along ι_J sends a_I to the ordered cup of Jᵀ-images; for I = J this is the top cup (period 1), otherwise a factor vanishes (P038). Helpers: orderedCup_natural, orderedCup_eq_zero_of_zero, orderEmbedding_eq_of_range_subset, coordMatrix, coordinateSubtorus_eq.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
