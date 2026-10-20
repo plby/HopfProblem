@@ -29,7 +29,7 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.Model` — exit 0, no warnings in the module.
 - Axioms: `#print axioms` of all 56 outputs, each within `[propext, Classical.choice, Quot.sound]`
   (consumer probe importing the module, 56 lines, all standard).
-- Commit: see below.
+- Commit: `1006a6f3`.
 
 ### B02 — N02, identify the native cap with the model
 
@@ -43,3 +43,19 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9004 jobs, no
   warnings in the module.
 - Axioms: all 13 outputs within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `4779ffe8`.
+
+### B03 — N03, sector trivialization and monodromy
+
+- File: `Lib/Geometry/Toric/A2/Marking.lean` (new, legacy header), imported from `Lib.lean`.
+  One import beyond the ledger's minimal list: `Lib.AlgebraicTopology.SingularHomology.TorusExterior`
+  for `torusMatrixMap_coordinateProjection` (proof only; no signature depends on it).
+- Outputs: the 15 public declarations of N03. The trivialization's inverse is built from the
+  torus coordinates `χ^{e_k}` (continuous where the height is nonzero, via the open chart
+  embeddings of `ModelHypotheses`), the real logarithms of their moduli and their arguments as
+  angles (`Complex.continuousAt_arg_coe_angle`), descended along the restricted quotient map
+  `q⁻¹(O) ∩ Tube → q⁻¹(O)`; its invariance under the deck twist is `inverseTorus_twist`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Marking` — exit 0, 8751 jobs, no
+  warnings in the module.
+- Axioms: all 15 outputs within `[propext, Classical.choice, Quot.sound]`
+  (`monodromy_inverse_transpose`: `[propext, Quot.sound]`).
