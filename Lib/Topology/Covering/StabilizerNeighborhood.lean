@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Lib.Topology.Covering.FiniteQuotientGeometry
 import Lib.Topology.Covering.DiagonalQuotient
 import Mathlib.GroupTheory.Coprod.Basic
+import Lib.GroupTheory.FreeProduct.Centralizer
 import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 import Mathlib.Analysis.Complex.UpperHalfPlane.Manifold
 
@@ -389,6 +390,15 @@ theorem central_square (y : F) :
   rfl
 
 end Chart
+
+/-! ## Centralizers in a free product -/
+
+/-- The centralizer of a nontrivial element of the first factor of a free product `A * B` is the
+image of its centralizer in `A`. -/
+theorem centralizer_inl (A : Type u) (B : Type v) [Group A] [Group B] (a : A) (ha : a ≠ 1) :
+    Subgroup.centralizer ({Monoid.Coprod.inl a} : Set (Monoid.Coprod A B)) =
+      (Subgroup.centralizer ({a} : Set A)).map Monoid.Coprod.inl :=
+  Monoid.Coprod.centralizer_inl a ha
 
 end StabilizerNeighborhood
 
