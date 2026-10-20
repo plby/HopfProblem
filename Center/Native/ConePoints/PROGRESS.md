@@ -97,6 +97,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B018i–B018l (N03fi–N03fl) `7bd7c183` — OrientedManifold.lean (positive determinant on sphere homology, the `Ψ`-square, affine family, positive affine local degree).
 - B018m–B018o (N03fm–N03fo) `c4510310` — OrientedManifold.lean (lattice covering of `T⁴`, the torus orientation, equation O7).
 - B018p–B018r, B018, B018s (N03fp–N03fr, N03f, N03fs) `2a757800` — FinitePointManifolds.lean (affine lift square O8, invariance O9, finite-action invariance, the actual orientations, O10). The R2 packet is complete.
+- B197–B203 (N23a–N23g) `1e4817c8` — CyclicIntegralAlgebra.lean (periodic resolution, Hom identification, differentials, norm formulas, integral recurrence); B204 (N23h) `80945406` — CellularResolution.lean (cyclic components of the total complex).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -112,8 +113,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B197–B204 (N23, group
-  cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
+- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return),
@@ -124,7 +124,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- None (the R2 packet B018a–B018s, B018 is complete); next B197 (N23a).
+- None; next B205 (N25a).
 
 ## Next
 - In ledger order: B197–B219 (N23–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
