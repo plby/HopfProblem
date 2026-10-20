@@ -11,6 +11,8 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupport
 import Lib.AlgebraicTopology.CellularCohomology.FreeAction
 import Lib.AlgebraicTopology.SingularHomology.Orientation.AllDimensions
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
+import Lib.AlgebraicTopology.SingularHomology.LinearSphereAction
 
 /-!
 # Orientations of manifolds and their descent along finite free quotients
@@ -943,6 +945,266 @@ theorem cover_pairing (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
   simp only [cast_eq]
   rw [cup_pullback, evaluation_pullback,
     cover_fundamentalClass (r + s) X Y oX oY p m hp hm ho, map_nsmul, nsmul_eq_mul]
+
+/-! ## The specified orientation of `ℝ⁴`
+
+The positive coordinate generator `σ ∈ H₃(S³)` is the radial image of the boundary of the
+simplex `[a₀, …, a₄]`, `a₀ = (-1, -1, -1, -1)`, `aⱼ = eⱼ`; it generates because the simplex is an
+affine image of the standard simplex, whose class generates the local homology at the
+barycentre (`SimplexGenerator.span_stdClass`).  The local generators of `ℝ⁴` are
+`Ψₓ⁻¹(kσ)`, `Ψₓ` the connecting map followed by the radial retraction. -/
+
+section EuclideanOrientation
+
+/-- `ℝ⁴` in product coordinates. -/
+abbrev Euclidean4 : Type :=
+  Fin 4 → ℝ
+
+/-- The identity on coordinates between the Euclidean and the product presentation of `ℝ⁴`. -/
+def euclideanCoordinates : EuclideanSpace ℝ (Fin 4) ≃L[ℝ] Euclidean4 :=
+  PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
+
+theorem euclideanCoordinates_apply (z : EuclideanSpace ℝ (Fin 4)) (j : Fin 4) : euclideanCoordinates z j = z j :=
+  rfl
+
+/-- The local map of a homeomorphism. -/
+def homeomorphLocalMap (n : ℕ) {X Y : TopCat.{0}} (F : X ≃ₜ Y) (x : X) : relativeHomology X ({x}ᶜ) n →ₗ[ℤ] relativeHomology Y ({F x}ᶜ) n :=
+  (HomologicalComplex.homologyMap (relativeMap ({x}ᶜ) ({F x}ᶜ) (TopCat.ofHom ⟨F, F.continuous⟩) (by intro y hy h; exact hy (F.injective h))) n).hom
+
+/-- The vertices `a₀ = (-1, -1, -1, -1)`, `aⱼ = eⱼ`. -/
+def coordinateVertex (j : Fin 5) : EuclideanSpace ℝ (Fin 4) :=
+  euclideanCoordinates.symm (fun k => if j.val = 0 then -1 else if j.val = k.val + 1 then 1 else 0)
+
+/-- The point of the `j`-th face with barycentric coordinates `s`. -/
+def coordinateFaceVector (j : Fin 5) (s : SingularChains.Simplex 3) : EuclideanSpace ℝ (Fin 4) :=
+  ∑ k : Fin 4, (s k : ℝ) • coordinateVertex (j.succAbove k)
+
+/-- The affine map `x ↦ x + (Σ xᵢ - 1)(1, 1, 1, 1)` carrying the standard simplex to
+`[a₀, …, a₄]`. -/
+def vertexAffine : SimplexGenerator.E 4 ≃ₜ SimplexGenerator.E 4 where
+  toFun x := x + (∑ i, x i - 1) • euclideanCoordinates.symm (fun _ => 1)
+  invFun z := z - ((∑ i, z i - 1) / 5) • euclideanCoordinates.symm (fun _ => 1)
+  left_inv x := by
+    ext j
+    simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, Finset.sum_add_distrib,
+      ← Finset.mul_sum]
+    simp [euclideanCoordinates, Fin.sum_univ_four]
+    ring
+  right_inv z := by
+    ext j
+    simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul, Finset.sum_sub_distrib,
+      ← Finset.mul_sum]
+    simp [euclideanCoordinates, Fin.sum_univ_four]
+    ring
+  continuous_toFun := by
+    have hs : Continuous fun x : SimplexGenerator.E 4 => ∑ i, x i - 1 :=
+      (continuous_finsetSum _ fun i _ =>
+        (EuclideanSpace.proj i : SimplexGenerator.E 4 →L[ℝ] ℝ).continuous).sub continuous_const
+    exact continuous_id.add (hs.smul continuous_const)
+  continuous_invFun := by
+    have hs : Continuous fun x : SimplexGenerator.E 4 => (∑ i, x i - 1) / 5 :=
+      ((continuous_finsetSum _ fun i _ =>
+        (EuclideanSpace.proj i : SimplexGenerator.E 4 →L[ℝ] ℝ).continuous).sub continuous_const).div_const _
+    exact continuous_id.sub (hs.smul continuous_const)
+
+theorem vertexAffine_bary : vertexAffine (SimplexGenerator.bary 4) = 0 := by
+  ext j
+  simp [vertexAffine, SimplexGenerator.bary, euclideanCoordinates, Fin.sum_univ_four]
+  norm_num
+
+theorem vertexAffine_stdMap_face (j : Fin 5) (s : SingularChains.Simplex 3) :
+    vertexAffine (SimplexGenerator.stdMap 4 (SingularChains.simplexFace 3 j s)) =
+      coordinateFaceVector j s := by
+  set t := SingularChains.simplexFace 3 j s
+  have key : coordinateFaceVector j s = ∑ m : Fin 5, (t m : ℝ) • coordinateVertex m := by
+    rw [Fin.sum_univ_succAbove _ j]
+    simp only [t, SingularChains.simplexFace_apply_self, zero_smul, zero_add,
+      SingularChains.simplexFace_apply_succAbove]
+    rfl
+  have hsum : ∑ l : Fin 4, (t l.succ : ℝ) = 1 - t 0 := by
+    have h1 := stdSimplex.sum_eq_one t
+    rw [Fin.sum_univ_succ] at h1
+    linarith
+  rw [key]
+  ext i
+  have hl : vertexAffine (SimplexGenerator.stdMap 4 t) i = t i.succ + (1 - t 0 - 1) := by
+    show (SimplexGenerator.stdMap 4 t) i + (∑ l, (SimplexGenerator.stdMap 4 t) l - 1) * 1 = _
+    simp only [SimplexGenerator.stdMap_apply, hsum, mul_one]
+  rw [hl]
+  simp only [WithLp.ofLp_sum, WithLp.ofLp_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  fin_cases i <;> simp [coordinateVertex, euclideanCoordinates, Fin.sum_univ_five] <;> ring
+
+theorem vertexAffine_ne {z : SimplexGenerator.E 4} (hz : z ≠ SimplexGenerator.bary 4) :
+    vertexAffine z ≠ 0 := fun h => hz (vertexAffine.injective (h.trans vertexAffine_bary.symm))
+
+/-- `vertexAffine` on the punctured spaces. -/
+def vertexAffinePunctured : ({SimplexGenerator.bary 4}ᶜ : Set (SimplexGenerator.E 4)) ≃ₜ
+    ({0}ᶜ : Set (SimplexGenerator.E 4)) where
+  toFun z := ⟨vertexAffine z, vertexAffine_ne z.2⟩
+  invFun z := ⟨vertexAffine.symm z, fun h => z.2 (by
+    rw [Set.mem_singleton_iff] at h ⊢
+    rw [← vertexAffine.apply_symm_apply z.1, h, vertexAffine_bary])⟩
+  left_inv z := Subtype.ext (vertexAffine.symm_apply_apply z.1)
+  right_inv z := Subtype.ext (vertexAffine.apply_symm_apply z.1)
+  continuous_toFun := (vertexAffine.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (vertexAffine.symm.continuous.comp continuous_subtype_val).subtype_mk _
+
+/-- The radial projection of the boundary of `[a₀, …, a₄]` to the sphere. -/
+def sphereFaceMap : C(({SimplexGenerator.bary 4}ᶜ : Set (SimplexGenerator.E 4)),
+    SphereHomology.UnitSphere 3) :=
+  (SimplexGenerator.radial 3 0).comp (⟨vertexAffinePunctured, vertexAffinePunctured.continuous⟩ : C(_, _))
+
+theorem sphereFaceMap_bijective (n : ℕ) :
+    Function.Bijective (singularHomologyMap sphereFaceMap n) := by
+  have h := SingularHomology.singularHomologyMap_comp (⟨vertexAffinePunctured, vertexAffinePunctured.continuous⟩ : C(_, _))
+    (SimplexGenerator.radial 3 0) n
+  have h' : ⇑(singularHomologyMap sphereFaceMap n) =
+      ⇑(singularHomologyMap (SimplexGenerator.radial 3 0) n) ∘
+        ⇑(SingularHomology.homeomorphHomologyEquiv vertexAffinePunctured n) := by
+    rw [sphereFaceMap, h]
+    rfl
+  rw [h']
+  exact (SimplexGenerator.radial_bijective 2 0 n).comp (LinearEquiv.bijective _)
+
+/-- The radially projected `j`-th face of `[a₀, …, a₄]`. -/
+def coordinateRadialFace (j : Fin 5) : C(SingularChains.Simplex 3, SphereHomology.UnitSphere 3) :=
+  sphereFaceMap.comp (SimplexGenerator.faceIn 3 j)
+
+theorem coordinateRadialFace_apply (j : Fin 5) (s : SingularChains.Simplex 3) : (coordinateRadialFace j s).val = ‖coordinateFaceVector j s‖⁻¹ • coordinateFaceVector j s := by
+  show ‖vertexAffine (SimplexGenerator.stdMap 4 (SingularChains.simplexFace 3 j s)) - 0‖⁻¹ •
+    (vertexAffine (SimplexGenerator.stdMap 4 (SingularChains.simplexFace 3 j s)) - 0) = _
+  rw [sub_zero, vertexAffine_stdMap_face]
+
+/-- The coordinate cycle `Σ (-1)ʲ [a₀, …, âⱼ, …, a₄]` on `S³`. -/
+def coordinateSphereCycle : SingularChains.Chains (SphereHomology.UnitSphere 3) 3 :=
+  ∑ j : Fin 5, ((-1 : ℤ) ^ j.val) • SingularChains.simplexChain (SphereHomology.UnitSphere 3) 3 (coordinateRadialFace j)
+
+theorem coordinateSphereCycle_eq :
+    coordinateSphereCycle = inducedChain sphereFaceMap 3 (SimplexGenerator.liftedBoundary 3) := by
+  rw [SimplexGenerator.liftedBoundary, map_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [map_zsmul, inducedChain_simplex]
+  rfl
+
+theorem coordinateSphereCycle_closed : ((SingularChains.singularComplex (SphereHomology.UnitSphere 3)).d 3 2).hom coordinateSphereCycle = 0 := by
+  rw [coordinateSphereCycle_eq, ← SimplexGenerator.inducedChain_boundary]
+  have := SimplexGenerator.liftedBoundary_cycle 3
+  change ((singularComplex _).d 3 2).hom (SimplexGenerator.liftedBoundary 3) = 0 at this
+  rw [this, map_zero]
+
+/-- The positive coordinate generator `σ ∈ H₃(S³)`. -/
+def coordinateSphereGenerator : SingularMayerVietoris.SingularHomology (SphereHomology.UnitSphere 3) 3 :=
+  SingularMayerVietoris.ModuleHomology.cycleClass (SingularChains.singularComplex (SphereHomology.UnitSphere 3)) 3 (SingularMayerVietoris.ModuleHomology.mkCycle _ 3 coordinateSphereCycle coordinateSphereCycle_closed)
+
+theorem coordinateSphereGenerator_eq :
+    coordinateSphereGenerator = singularHomologyMap sphereFaceMap 3
+      (pairConnecting (SimplexGenerator.E 4) ({SimplexGenerator.bary 4}ᶜ) 3
+        (SimplexGenerator.stdClass 3)) := by
+  rw [SimplexGenerator.pairConnecting_stdClass, SimplexGenerator.singularHomologyMap_cycleClass']
+  unfold coordinateSphereGenerator
+  congr 1
+  apply Subtype.ext
+  rw [ModuleHomology.mapCycles_val]
+  exact coordinateSphereCycle_eq
+
+theorem span_coordinateSphereGenerator : Submodule.span ℤ {coordinateSphereGenerator} = ⊤ := by
+  have hpc : Function.Bijective (pairConnecting (SimplexGenerator.E 4)
+      ({SimplexGenerator.bary 4}ᶜ : Set (SimplexGenerator.E 4)) 3) :=
+    ⟨pairConnecting_injective _ 3
+      (SingularHomology.contractible_homology_subsingleton _ (3 + 1) (by omega)),
+     pairConnecting_surjective _ 3
+      (SingularHomology.contractible_homology_subsingleton _ 3 (by omega))⟩
+  rw [coordinateSphereGenerator_eq]
+  apply SimplexGenerator.span_map_equiv (LinearEquiv.ofBijective _ (sphereFaceMap_bijective 3))
+  exact SimplexGenerator.span_map_equiv (LinearEquiv.ofBijective _ hpc) _
+    (SimplexGenerator.span_stdClass 3)
+
+theorem toSpanSingleton_coordinateSphereGenerator_bijective :
+    Function.Bijective (LinearMap.toSpanSingleton ℤ _ coordinateSphereGenerator) := by
+  set e := SphereHomology.unitSphereHomologyTopEquiv 2
+  constructor
+  · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro c hc
+    have hne : e coordinateSphereGenerator ≠ 0 := by
+      intro h0
+      have h1 : coordinateSphereGenerator = 0 := e.injective (h0.trans e.map_zero.symm)
+      have htop := span_coordinateSphereGenerator
+      rw [h1, Submodule.span_singleton_eq_bot.mpr rfl] at htop
+      have := congrArg (fun S : Submodule ℤ _ => e.symm 1 ∈ S) htop
+      simp only [Submodule.mem_bot, Submodule.mem_top, eq_iff_iff, iff_true] at this
+      have := congrArg e this
+      simp at this
+    have := congrArg e hc
+    rw [LinearMap.toSpanSingleton_apply, LinearEquiv.map_smul, map_zero, smul_eq_mul] at this
+    exact (mul_eq_zero.mp this).resolve_right hne
+  · intro y
+    have hy : y ∈ Submodule.span ℤ {coordinateSphereGenerator} :=
+      span_coordinateSphereGenerator ▸ Submodule.mem_top
+    obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hy
+    exact ⟨c, hc⟩
+
+/-- The marking `k ↦ kσ` of `H₃(S³)`. -/
+def coordinateSphereMarking : ℤ ≃ₗ[ℤ] SingularMayerVietoris.SingularHomology (SphereHomology.UnitSphere 3) 3 :=
+  LinearEquiv.ofBijective _ toSpanSingleton_coordinateSphereGenerator_bijective
+
+theorem coordinateSphereMarking_apply (k : ℤ) : coordinateSphereMarking k = k • coordinateSphereGenerator :=
+  (LinearMap.toSpanSingleton_apply _ _ _ _).trans (int_smul_eq_zsmul _ k _)
+
+/-- The coordinate identification of the punctured spaces. -/
+def coordinatesPunctured (x : Euclidean4) : ({x}ᶜ : Set Euclidean4) ≃ₜ
+    ({euclideanCoordinates.symm x}ᶜ : Set (EuclideanSpace ℝ (Fin 4))) where
+  toFun z := ⟨euclideanCoordinates.symm z, fun h => z.2 (euclideanCoordinates.symm.injective h)⟩
+  invFun z := ⟨euclideanCoordinates z, fun h => z.2 (by
+    rw [Set.mem_singleton_iff] at h ⊢
+    exact (euclideanCoordinates.symm_apply_apply z.1).symm.trans (congrArg _ h))⟩
+  left_inv z := rfl
+  right_inv z := rfl
+  continuous_toFun := (euclideanCoordinates.symm.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (euclideanCoordinates.continuous.comp continuous_subtype_val).subtype_mk _
+
+/-- The radial retraction `r_x(z) = (z - x)/‖z - x‖` of the punctured `ℝ⁴` onto `S³`. -/
+def euclideanRadial (x : Euclidean4) : C(({x}ᶜ : Set Euclidean4), SphereHomology.UnitSphere 3) :=
+  (SimplexGenerator.radial 3 (euclideanCoordinates.symm x)).comp
+    (⟨coordinatesPunctured x, (coordinatesPunctured x).continuous⟩ : C(_, _))
+
+theorem euclideanRadial_apply (x : Euclidean4) (z : ({x}ᶜ : Set Euclidean4)) : (euclideanRadial x z).val = ‖euclideanCoordinates.symm (z.val - x)‖⁻¹ • euclideanCoordinates.symm (z.val - x) := by
+  show ‖euclideanCoordinates.symm z.val - euclideanCoordinates.symm x‖⁻¹ •
+    (euclideanCoordinates.symm z.val - euclideanCoordinates.symm x) = _
+  rw [← map_sub]
+
+theorem euclideanRadial_bijective (x : Euclidean4) (n : ℕ) :
+    Function.Bijective (singularHomologyMap (euclideanRadial x) n) := by
+  have h := SingularHomology.singularHomologyMap_comp
+    (⟨coordinatesPunctured x, (coordinatesPunctured x).continuous⟩ : C(_, _))
+    (SimplexGenerator.radial 3 (euclideanCoordinates.symm x)) n
+  have h' : ⇑(singularHomologyMap (euclideanRadial x) n) =
+      ⇑(singularHomologyMap (SimplexGenerator.radial 3 (euclideanCoordinates.symm x)) n) ∘
+        ⇑(SingularHomology.homeomorphHomologyEquiv (coordinatesPunctured x) n) := by
+    rw [euclideanRadial, h]
+    rfl
+  rw [h']
+  exact (SimplexGenerator.radial_bijective 2 _ n).comp (LinearEquiv.bijective _)
+
+/-- `Ψₓ : H₄(ℝ⁴, ℝ⁴ ∖ x) ≅ H₃(S³)`, the connecting map followed by the radial retraction. -/
+def euclideanPsi (x : Euclidean4) : relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4 ≃ₗ[ℤ] SingularMayerVietoris.SingularHomology (SphereHomology.UnitSphere 3) 3 :=
+  (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({x}ᶜ) 4).trans
+    ((RelativeSingularHomology.pairConnectingEquiv ({x}ᶜ : Set Euclidean4) 3
+      (SingularHomology.contractible_homology_subsingleton _ (3 + 1) (by omega))
+      (SingularHomology.contractible_homology_subsingleton _ 3 (by omega))).trans
+      (LinearEquiv.ofBijective _ (euclideanRadial_bijective x 3)))
+
+theorem euclideanPsi_apply (x : Euclidean4) (a : relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4) : euclideanPsi x a = SingularMayerVietoris.singularHomologyMap (euclideanRadial x) 3 (RelativeSingularHomology.pairConnecting Euclidean4 ({x}ᶜ) 3 (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({x}ᶜ) 4 a)) :=
+  rfl
+
+/-- The local generators `θ(x)(k) = Ψₓ⁻¹(kσ)` of `ℝ⁴`. -/
+def euclideanLocalGenerator (x : Euclidean4) : ℤ ≃ₗ[ℤ] relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4 :=
+  coordinateSphereMarking.trans (euclideanPsi x).symm
+
+theorem euclideanLocalGenerator_normalization (x : Euclidean4) (k : ℤ) : euclideanPsi x (euclideanLocalGenerator x k) = k • coordinateSphereGenerator := by
+  rw [euclideanLocalGenerator, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
+    coordinateSphereMarking_apply]
+
+end EuclideanOrientation
 
 end OrientedManifoldCohomology
 
