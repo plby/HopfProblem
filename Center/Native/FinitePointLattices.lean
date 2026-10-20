@@ -88,6 +88,22 @@ theorem kernelMatrix_restriction (i : Fin 2) (x : Fin 3 → ℤ) :
     simp [matrix, kernelMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Center.Native.A₁,
       Center.Native.A₂]
 
+/-- Every integral solution of `2x + y + 3z = 0` is in the image of `B₁ - I`. -/
+theorem kernel_witness_three (x y z : ℤ) (h : 2*x + y + 3*z = 0) :
+    (kernelMatrix 0 - 1).mulVec ![z,x+z,0] = ![x,y,z] := by
+  ext j
+  fin_cases j <;> simp [kernelMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+    Matrix.one_apply]
+  linarith
+
+/-- Every integral solution of `x + y + 2z = 0` is in the image of `B₂ - I`. -/
+theorem kernel_witness_four (x y z : ℤ) (h : x + y + 2*z = 0) :
+    (kernelMatrix 1 - 1).mulVec ![-x-z,z,0] = ![x,y,z] := by
+  ext j
+  fin_cases j <;> simp [kernelMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+    Matrix.one_apply]
+  linarith
+
 end Center.Native.FinitePoint.Lattice
 
 end
