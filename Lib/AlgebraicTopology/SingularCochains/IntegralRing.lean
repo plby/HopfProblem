@@ -9,6 +9,7 @@ import Mathlib.Algebra.DirectSum.Ring
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
 import Lib.AlgebraicTopology.SingularCochains.Generators
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
+import Lib.AlgebraicTopology.SingularCochains.Vanishing
 
 /-!
 # The integral cohomology ring of the torus
@@ -221,6 +222,91 @@ def cupCochain (X : TopCat.{0}) (p q : ℕ)
   SingularCochains.cochainFromValues (AddCommGrpCat.of ℤ) (p+q) (fun σ =>
     a (TopCat.SingularSmallChains.simplexChain X p (σ.comp (frontFace p q))) *
     b (TopCat.SingularSmallChains.simplexChain X q (σ.comp (backFace p q))))
+
+end SingularIntegralCohomology
+
+/-! ## Naturality of evaluation, functoriality and homotopy invariance of pullback -/
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-- Pullback sends the class of a cocycle to the class of the pulled-back cocycle. -/
+theorem pullback_cocycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
+    (φ : CochainCocycle.Cocycle (complex Y (AddCommGrpCat.of ℤ)) r) :
+    pullback f r (CochainCocycle.cocycleClass _ r φ) =
+      CochainCocycle.cocycleClass _ r
+        (CochainCocycle.mapCocycle r (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) φ) :=
+  CochainCocycle.cohomologyHom_cocycleClass r _ φ
+
+/-- Pushforward sends the class of a cycle to the class of the pushed-forward cycle. -/
+theorem pushforward_cycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
+    (c : HomologicalComplex.ChainCycleLift.Cycle (chains X) r) :
+    pushforward f r (HomologicalComplex.ChainCycleLift.cycleClass _ r c) =
+      HomologicalComplex.ChainCycleLift.cycleClass _ r
+        (HomologicalComplex.ChainCycleLift.mapCycles
+          (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
+            (ModuleCat.of ℤ ℤ)).map f) r c) :=
+  HomologicalComplex.ChainCycleLift.homologyMap_cycleClass _ r c
+
+/-- Kronecker evaluation is natural: `⟨f^* a, z⟩ = ⟨a, f_* z⟩`. -/
+theorem evaluation_natural {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
+    (a : Coh Y r) (z : Hom X r) :
+    evaluation X r (pullback f r a) z = evaluation Y r a (pushforward f r z) := by
+  obtain ⟨φ, rfl⟩ := CochainCocycle.cocycleClass_surjective _ r a
+  obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective _ r z
+  rw [pullback_cocycleClass, pushforward_cycleClass, evaluation_cocycleClass,
+    evaluation_cocycleClass, HomologicalComplex.ChainCycleLift.mapCycles_val]
+  rfl
+
+/-- In positive degree the Kronecker evaluation is the local universal-coefficient
+evaluation. -/
+theorem evaluation_eq_localUCT (X : TopCat.{0}) (k : ℕ)
+    (a : Coh X (k+1)) (z : Hom X (k+1)) :
+    evaluation X (k+1) a z =
+      DualEvaluation.LocalUCT.cohomologyEvaluationLinear (chains X) k a z := by
+  obtain ⟨φ, rfl⟩ := CochainCocycle.cocycleClass_surjective _ (k+1) a
+  obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective _ (k+1) z
+  rw [evaluation_cocycleClass, DualEvaluation.LocalUCT.cohomologyEvaluationLinear_apply]
+  change _ = DualEvaluation.cohomologyEvaluation (AddCommGrpCat.of ℤ) (chains X) k
+    (DualEvaluation.positiveCocycleClass _ k (CochainCocycle.ofCocycle _ (k+1) φ))
+      (HomologicalComplex.ChainCycleLift.cycleClass _ (k+1) c)
+  rw [DualEvaluation.cohomologyEvaluation_cocycle_cycle,
+    DualEvaluation.positiveCocycleValue_eq_literal_val]
+  rfl
+
+/-- Homotopic maps induce the same pullback on integral cohomology. -/
+theorem pullback_homotopy {X Y : TopCat.{0}} {f g : X ⟶ Y}
+    (H : ContinuousMap.Homotopy f.hom g.hom) (r : ℕ) :
+    pullback f r = pullback g r := by
+  unfold pullback
+  rw [SingularCochains.homologyMap_eq_of_homotopy (AddCommGrpCat.of ℤ) H r]
+
+/-- Pullback along the identity is the identity. -/
+theorem pullback_id (X : TopCat.{0}) (r : ℕ) : pullback (𝟙 X) r = LinearMap.id := by
+  apply LinearMap.ext
+  intro a
+  change (HomologicalComplex.homologyMap
+    (SingularCochains.pullback (AddCommGrpCat.of ℤ) (ContinuousMap.id X)) r).hom a = a
+  rw [SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
+  rfl
+
+/-- Pullback along a composite is the composite of the pullbacks in the opposite order. -/
+theorem pullback_comp {X Y Z : TopCat.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (r : ℕ) :
+    pullback (f ≫ g) r = (pullback f r).comp (pullback g r) := by
+  apply LinearMap.ext
+  intro a
+  change (HomologicalComplex.homologyMap
+    (SingularCochains.pullback (AddCommGrpCat.of ℤ) (g.hom.comp f.hom)) r).hom a = _
+  rw [SingularCochains.pullback_comp, HomologicalComplex.homologyMap_comp]
+  rfl
+
+/-- The integral cohomology of a point vanishes in positive degrees. -/
+theorem pointCohSucc_subsingleton (r : ℕ) : Subsingleton (Coh (TopCat.of PUnit) (r+1)) :=
+  SingularCochains.pointCohomology_subsingleton (AddCommGrpCat.of ℤ) (r+1) (Nat.succ_ne_zero r)
+
+/-- Pushforward on integral homology is the singular homology map. -/
+theorem pushforward_eq_singularHomologyMap {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ) :
+    pushforward f r = SingularMayerVietoris.singularHomologyMap f.hom r := rfl
 
 end SingularIntegralCohomology
 
