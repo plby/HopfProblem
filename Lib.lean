@@ -754,6 +754,7 @@ import Lib.Topology.Homotopy.CofinalRetraction
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 import Lib.Geometry.Toric.A2.LocalSystem
 import Lib.Geometry.Toric.A2.Surface
+import Lib.Geometry.Toric.A2.ChartTransition
 
 /-!
 # Reusable V10 Section 6 library
