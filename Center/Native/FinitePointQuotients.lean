@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.Torus
 import Center.Native.HomeomorphAction
 import Lib.Topology.Covering.Quotient
+import Lib.Topology.Covering.FiniteQuotientGeometry
 
 /-!
 # The two finite cone-point quotients `Sᵢ = T⁴ / Cᵢ`
@@ -190,6 +191,55 @@ theorem translation_character (i : Fin 2) : Center.Native.γ (translation i) = s
   fin_cases i
   · simp [translation, sign]
   · simp [translation, sign]
+
+/-! ## Freeness and the covering -/
+
+instance order_neZero (i : Fin 2) : NeZero (order i) := ⟨(order_pos i).ne'⟩
+
+/-- `σᵢ = ±1`. -/
+theorem sign_eq (i : Fin 2) : sign i = 1 ∨ sign i = -1 := by
+  fin_cases i <;> simp [sign]
+
+/-- The action of `Cᵢ` on the torus is free: `ρᵢ(c) x = x` forces `c = 0` (P003: applying `γ`
+modulo `ℤ` to `Aᵢᵏ x + (k/mᵢ) vᵢ = x` gives `k σᵢ / mᵢ ∈ ℤ`, impossible for `0 < k < mᵢ`). -/
+theorem cyclicAction_free (i : Fin 2) (c : Multiplicative (ZMod (order i)))
+    (x : Center.Native.Torus 4) (h : cyclicAction i c x = x) : c = 1 := by
+  set k := (Multiplicative.toAdd c).val with hk
+  have hc : c = Multiplicative.ofAdd (k : ZMod (order i)) := by
+    rw [hk, ZMod.natCast_zmod_val]; rfl
+  by_cases hk0 : k = 0
+  · rw [hc, hk0, Nat.cast_zero]; rfl
+  · exfalso
+    have hkm : k < order i := ZMod.val_lt _
+    rw [hc, cyclicAction_nat] at h
+    refine Center.Native.affineCap_iterate_ne (matrix i) (translation i) (order i)
+      (matrix_translation i) Center.Native.γ (invariant_character i) (sign i) (sign_eq i)
+      (translation_character i) k (Nat.pos_of_ne_zero hk0) hkm x ?_
+    rw [Center.Native.affineCap_iterate _ _ _ (matrix_translation i), ← h]
+    congr 2
+    funext j
+    ring
+
+/-- The orbit map `πᵢ : T → Sᵢ` is a principal `Cᵢ`-covering. -/
+theorem orbitMap_cover (i : Fin 2) :
+    IsQuotientCoveringMap (orbitMap i) (Multiplicative (ZMod (order i))) :=
+  EquivariantQuotientGeometry.finiteFreeCover _ (cyclicAction_free i)
+
+/-- The orbit map has `mᵢ` points in each fibre. -/
+theorem orbitMap_degree (i : Fin 2) (y : Space i) :
+    Nat.card {x : Center.Native.Torus 4 // orbitMap i x = y} = order i := by
+  have h := EquivariantQuotientGeometry.finiteFreeCover_degree _ (cyclicAction_free i) y
+  have hG : Nat.card (Multiplicative (ZMod (order i))) = order i := by
+    rw [Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card]
+  exact h.trans hG
+
+/-- `Sᵢ` is compact. -/
+instance space_compact (i : Fin 2) : CompactSpace (Space i) :=
+  Quotient.compactSpace
+
+/-- `Sᵢ` is connected. -/
+instance space_connected (i : Fin 2) : ConnectedSpace (Space i) :=
+  Quotient.mk_surjective.connectedSpace continuous_quotient_mk'
 
 end Center.Native.FinitePoint
 
