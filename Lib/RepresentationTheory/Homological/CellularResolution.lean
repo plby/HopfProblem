@@ -687,4 +687,84 @@ theorem total_d (G : Type) [Group G] (P : ProjectiveResolution (Rep.trivial ℤ 
 
 end Double
 
+/-! ## The cyclic case -/
+
+section Cyclic
+
+/-- Evaluation at `1` of a map out of the `q`-th term of the periodic resolution. -/
+def periodicEval (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (A : Rep.{0} ℤ G) (q : ℕ) :
+    ((CyclicIntegralAlgebra.periodicResolution ℤ g hg).complex.X q ⟶ A) →+ A :=
+  ((CyclicIntegralAlgebra.periodicHomIso A g hg).hom.f q).hom.toAddMonoidHom
+
+/-- The `(p, r)` component of a total cochain for the periodic resolution of a finite cyclic group,
+evaluated at `1`. -/
+def cyclicComponent (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n) :
+    (total G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E).X n →ₗ[ℤ] E.X r :=
+  toLinearZ ((periodicEval G g hg (E.X r) p).comp
+    (component G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E n p r h).toAddMonoidHom)
+
+theorem cyclicComponent_periodic (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n)
+    (z : (total G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E).X n) :
+    cyclicComponent G g hg E n p r h z =
+      ((CyclicIntegralAlgebra.periodicHomIso (E.X r) g hg).hom.f p)
+        (component G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E n p r h z) :=
+  rfl
+
+/-- Evaluation at `1` turns precomposition with the resolution differential into the periodic
+differential. -/
+theorem periodicEval_d (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (A : Rep.{0} ℤ G) (q : ℕ)
+    (f : (CyclicIntegralAlgebra.periodicResolution ℤ g hg).complex.X q ⟶ A) :
+    periodicEval G g hg A (q + 1)
+        ((CyclicIntegralAlgebra.periodicResolution ℤ g hg).complex.d (q + 1) q ≫ f) =
+      (if Even q then A.ρ g - 1 else ∑ j ∈ Finset.range (Fintype.card G), A.ρ (g ^ j))
+        (periodicEval G g hg A q f) := by
+  have hc := LinearMap.congr_fun (congrArg ModuleCat.Hom.hom
+    ((CyclicIntegralAlgebra.periodicHomIso A g hg).hom.comm q (q + 1))) f
+  simp only [ModuleCat.hom_comp] at hc
+  refine Eq.trans (Eq.trans rfl hc.symm) ?_
+  show ((Rep.FiniteCyclicGroup.moduleCatCochainComplex A g).d q (q + 1)).hom
+    (periodicEval G g hg A q f) = _
+  rw [CyclicIntegralAlgebra.periodic_d]
+  split_ifs with he
+  · rfl
+  · show A.norm.hom.toLinearMap (periodicEval G g hg A q f) = _
+    rw [CyclicIntegralAlgebra.norm_generator_powers A g hg]
+    simp only [map_pow]
+
+theorem periodicEval_comp (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) {A B : Rep.{0} ℤ G} (q : ℕ)
+    (f : (CyclicIntegralAlgebra.periodicResolution ℤ g hg).complex.X q ⟶ A) (e : A ⟶ B) :
+    periodicEval G g hg B q (f ≫ e) = e.hom (periodicEval G g hg A q f) :=
+  rfl
+
+theorem cyclicTotal_d (G : Type) [CommGroup G] [Fintype G] (g : G)
+    (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (E : CochainComplex (Rep.{0} ℤ G) ℕ) (n p r : ℕ) (h : p+r=n+1)
+    (z : (total G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E).X n) :
+    cyclicComponent G g hg E (n+1) p r h
+      ((total G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E).d n (n+1) z) =
+    (if hp : 0<p then
+      (if Even (p-1) then (E.X r).ρ g - 1 else ∑ j ∈ Finset.range (Fintype.card G), (E.X r).ρ (g^j))
+        (cyclicComponent G g hg E n (p-1) r (by omega) z) else 0) +
+    (-1 : ℤ)^p • (if hr : 0<r then (E.d (r-1) r).hom
+      (cyclicComponent G g hg E n p (r-1) (by omega) z) else 0) := by
+  change periodicEval G g hg (E.X r) p (component G _ E (n+1) p r h
+    ((total G (CyclicIntegralAlgebra.periodicResolution ℤ g hg) E).d n (n+1) z)) = _
+  rw [total_d, map_add]
+  congr 1
+  · rcases p with _ | q
+    · simp
+    · simp only [Nat.lt_add_one_iff, Nat.zero_le, dif_pos, Nat.add_sub_cancel]
+      exact periodicEval_d G g hg (E.X r) q _
+  · rw [map_zsmul]
+    congr 1
+    split_ifs
+    · rfl
+    · exact map_zero _
+
+end Cyclic
+
 end CellularResolution
