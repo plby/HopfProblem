@@ -5,6 +5,11 @@ Authors: Fabian Franz
 -/
 import Center.Native.CuspFibre.Divisor
 import Center.Native.ToricCap.Collar
+import Center.Native.BaseCuspEnd
+import Center.Native.BaseSphere
+import Center.Native.CompactCore
+import Center.Native.CuspEndProper
+import Center.Native.CuspStabilizer
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
@@ -30,6 +35,12 @@ marking composed with the affine isotopy of `F` (`native_marking`).  The identif
 the metrics and the local contractibility of the model's central fibre and tubes to the native
 ones (`native_local_topology`), and the model's Clemens retraction to a compatible retraction of
 the native cap onto its central fibre (`nativeRetraction`).
+
+The base orbifold `ℍ/Γ` is locally compact Hausdorff with the cusp end `baseCuspEnd (1/2)` an
+open embedded cylinder whose deep tails have compact complements and closed closures
+(`native_base_inputs`): the tails are the images of horoballs, the complement of a tail lies
+in the image of the compact core of the quadrilateral, and the saturation of a closed horoball
+is closed.
 -/
 
 set_option autoImplicit false
@@ -380,5 +391,162 @@ theorem nativeRetraction_transport (s : unitInterval) (p : _root_.Geometry.Toric
   letI := nativeModelHypotheses
   nativeRetraction.homotopy (s,nativeCapEquiv p) = nativeCapEquiv (_root_.Geometry.Toric.A2.clemensRetraction.homotopy (s,p)) :=
   _root_.Geometry.Toric.A2.CompatibleRetraction.transport_homotopy _ nativeCapEquiv _ _ s p
+
+
+/-! ### The compactified base -/
+
+open UpperHalfPlane
+
+def nativeEnd (ε : ℝ) : Set _root_.Center.Native.BaseOrbifold :=
+  _root_.Center.Native.baseCuspEnd (1/2) (by norm_num) ''
+    {x : _root_.Center.Native.Circle₁ × _root_.Center.Native.Collar | (x.2:ℝ)<ε}
+
+def nativeClosedEnd (ε : ℝ) : Set _root_.Center.Native.BaseOrbifold :=
+  _root_.Center.Native.baseCuspEnd (1/2) (by norm_num) ''
+    {x : _root_.Center.Native.Circle₁ × _root_.Center.Native.Collar | (x.2:ℝ)≤ε}
+
+/-- A point of the deep horoball is a cusp-end point of small depth. -/
+theorem exists_baseCuspEnd_of_mem_horoball {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) {z : ℍ}
+    (hz : 1 / (2 * ε) ≤ (cuspCoord z).im) :
+    ∃ x : Circle₁ × Collar, (x.2 : ℝ) = (1/2) / (cuspCoord z).im ∧
+      baseCuspEnd (1/2) (by norm_num) x = baseMk z := by
+  have hz' : z ∈ horoball (1/2) := by
+    rw [mem_horoball_iff]
+    refine lt_of_lt_of_le ?_ hz
+    exact one_div_lt_one_div_of_lt (by linarith) (by linarith)
+  refine ⟨(((horoBaseCoord (1/2) (by norm_num) ⟨z, hz'⟩).1 : Circle₁),
+    (horoBaseCoord (1/2) (by norm_num) ⟨z, hz'⟩).2), rfl, ?_⟩
+  rw [baseCuspEnd_coe]
+  congr 1
+  have := (horoBaseCoord (1/2) (by norm_num)).symm_apply_apply ⟨z, hz'⟩
+  exact congrArg Subtype.val this
+
+theorem mem_nativeEnd_iff {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) (b : BaseOrbifold) :
+    b ∈ nativeEnd ε ↔ ∃ z ∈ horoball (1 / (2 * ε)), baseMk z = b := by
+  constructor
+  · rintro ⟨⟨s, t⟩, ht, rfl⟩
+    induction s using QuotientAddGroup.induction_on with
+    | H s =>
+      refine ⟨horoPoint (1/2) (by norm_num) s t, ?_, (baseCuspEnd_coe _ _ s t)⟩
+      rw [mem_horoball_iff, im_cuspCoord_horoPoint, div_div]
+      have ht' : (t : ℝ) < ε := ht
+      exact one_div_lt_one_div_of_lt (by linarith [t.2.1]) (by linarith)
+  · rintro ⟨z, hz, rfl⟩
+    obtain ⟨x, hx, hxz⟩ := exists_baseCuspEnd_of_mem_horoball hε (le_of_lt hz)
+    refine ⟨x, ?_, hxz⟩
+    show (x.2 : ℝ) < ε
+    rw [hx]
+    rw [mem_horoball_iff] at hz
+    have him : 0 < (cuspCoord z).im := im_pos _
+    rw [div_lt_iff₀ him]
+    rw [div_lt_iff₀ (by linarith : (0:ℝ) < 2 * ε)] at hz
+    linarith
+
+theorem mem_nativeClosedEnd_iff {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) (b : BaseOrbifold) :
+    b ∈ nativeClosedEnd ε ↔ ∃ z ∈ closedHoroball (1 / (2 * ε)), baseMk z = b := by
+  constructor
+  · rintro ⟨⟨s, t⟩, ht, rfl⟩
+    induction s using QuotientAddGroup.induction_on with
+    | H s =>
+      refine ⟨horoPoint (1/2) (by norm_num) s t, ?_, (baseCuspEnd_coe _ _ s t)⟩
+      rw [mem_closedHoroball_iff, im_cuspCoord_horoPoint, div_div]
+      have ht' : (t : ℝ) ≤ ε := ht
+      exact one_div_le_one_div_of_le (by linarith [t.2.1]) (by linarith)
+  · rintro ⟨z, hz, rfl⟩
+    rw [mem_closedHoroball_iff] at hz
+    obtain ⟨x, hx, hxz⟩ := exists_baseCuspEnd_of_mem_horoball hε hz
+    refine ⟨x, ?_, hxz⟩
+    show (x.2 : ℝ) ≤ ε
+    have him : 0 < (cuspCoord z).im := im_pos _
+    rw [hx, div_le_iff₀ him]
+    rw [div_le_iff₀ (by linarith : (0:ℝ) < 2 * ε)] at hz
+    linarith
+
+/-- The saturation of a `Γ`-invariant image. -/
+theorem baseMk_preimage_image (S : Set ℍ) :
+    baseMk ⁻¹' (baseMk '' S) = ⋃ γ ∈ (Set.univ : Set Γ), baseAction γ ⁻¹' S := by
+  ext w
+  simp only [mem_preimage, mem_image, mem_iUnion, mem_univ, exists_true_left]
+  constructor
+  · rintro ⟨z, hz, hzw⟩
+    obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.mp (Quotient.exact hzw)
+    refine ⟨g, ?_⟩
+    have hg' : g • w = z := hg
+    show g • w ∈ S
+    rw [hg']
+    exact hz
+  · rintro ⟨g, hg⟩
+    exact ⟨baseAction g w, hg, baseMk_smul g w⟩
+
+theorem isClosed_nativeClosedEnd {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) : IsClosed (nativeClosedEnd ε) := by
+  have h4 : (0 : ℝ) < 4 * ε := by linarith
+  have hR : (0 : ℝ) < 1 / (4 * ε) := div_pos one_pos h4
+  have hP : HoroballPreciselyInvariant (1 / (4 * ε)) := by
+    refine horoballPreciselyInvariant ?_
+    rw [le_div_iff₀ h4]
+    linarith
+  have h2R : (2 * (1 / (4 * ε)) : ℝ) = 1 / (2 * ε) := by
+    field_simp
+    ring
+  have heq : nativeClosedEnd ε = baseMk '' closedHoroball (2 * (1 / (4 * ε))) := by
+    ext b
+    rw [mem_nativeClosedEnd_iff hε, h2R]
+    rfl
+  rw [heq]
+  have hq : IsQuotientMap baseMk := isQuotientMap_quotient_mk'
+  rw [← hq.isCoinducing.isClosed_preimage, baseMk_preimage_image]
+  exact isClosed_iUnion_preimage_closedHoroball hR hP Set.univ
+
+theorem isOpen_nativeEnd (ε : ℝ) : IsOpen (nativeEnd ε) :=
+  isOpenMap_baseCuspEnd (1/2) (by norm_num) _
+    (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)
+
+theorem isCompact_compl_nativeEnd {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) : IsCompact (nativeEnd ε)ᶜ := by
+  have h4 : (0 : ℝ) < 4 * ε := by linarith
+  have hR : (1 : ℝ) / 2 ≤ 1 / (4 * ε) := one_div_le_one_div_of_le h4 (by linarith)
+  have h2R : (2 * (1 / (4 * ε)) : ℝ) = 1 / (2 * ε) := by
+    field_simp
+    ring
+  have h6 : (0 : ℝ) < 1 / (6 * (1 / (4 * ε))) := div_pos one_pos (by positivity)
+  refine ((isCompact_coreTile h6).image
+    continuous_baseMk).of_isClosed_subset (isOpen_nativeEnd ε).isClosed_compl ?_
+  intro b hb
+  induction b using Quotient.inductionOn with
+  | h z =>
+    obtain ⟨g, hg⟩ := exists_baseAction_mem_closedTile z
+    refine ⟨baseAction g z, ⟨hg, ?_⟩, baseMk_smul g z⟩
+    by_contra hlt
+    rw [not_le] at hlt
+    refine hb ?_
+    rw [mem_nativeEnd_iff hε]
+    rcases mem_horoball_of_im_lt hR hg hlt with h | h
+    · rw [h2R] at h
+      exact ⟨baseAction g z, h, baseMk_smul g z⟩
+    · rw [h2R] at h
+      refine ⟨baseAction (a₂ ^ 3) (baseAction g z), h, ?_⟩
+      show baseMk ((a₂ ^ 3) • (g • z)) = baseMk z
+      rw [baseMk_smul, baseMk_smul]
+
+theorem native_base_inputs :
+  LocallyCompactSpace _root_.Center.Native.BaseOrbifold ∧ T2Space _root_.Center.Native.BaseOrbifold ∧
+  IsOpenEmbedding (_root_.Center.Native.baseCuspEnd (1/2) (by norm_num)) ∧
+  (∀ ε : ℝ, 0<ε → ε≤1/2 → IsCompact (nativeEnd ε)ᶜ ∧ IsClosed (nativeClosedEnd ε)) ∧
+  (⋂ ε : {ε : ℝ // 0<ε ∧ ε≤1/2}, nativeClosedEnd ε.1) = ∅ := by
+  have hemb : IsOpenEmbedding (baseCuspEnd (1/2) (by norm_num)) :=
+    baseCuspEnd_isOpenEmbedding (by norm_num) (horoballPreciselyInvariant le_rfl)
+  refine ⟨baseOrbifoldHomeomorphPlane.locallyCompactSpace_iff.mpr inferInstance,
+    baseOrbifoldHomeomorphPlane.symm.t2Space, hemb,
+    fun ε h1 h2 => ⟨isCompact_compl_nativeEnd ⟨h1, h2⟩, isClosed_nativeClosedEnd ⟨h1, h2⟩⟩, ?_⟩
+  refine Set.eq_empty_of_forall_notMem fun b hb => ?_
+  rw [mem_iInter] at hb
+  obtain ⟨x, hx, hxb⟩ := hb ⟨1/2, by norm_num, le_rfl⟩
+  have hpos : 0 < (x.2 : ℝ) / 2 := half_pos x.2.2.1
+  obtain ⟨x', hx', hx'b⟩ := hb ⟨(x.2 : ℝ) / 2, hpos, by
+    have := x.2.2.2
+    linarith⟩
+  have hxx' : x' = x := hemb.injective (hx'b.trans hxb.symm)
+  have h1 : (x'.2 : ℝ) ≤ (x.2 : ℝ) / 2 := hx'
+  rw [hxx'] at h1
+  linarith [x.2.2.1]
 
 end Center.Native.CuspFibre

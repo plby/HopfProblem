@@ -41,11 +41,13 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B43 (N43): `Lib/Topology/Gluing/CompletePreimage.lean` — the complete preimage under an open
   gluing is the cap part.
 
+- B40 (N40): `native_base_inputs` in `Center/Native/CuspFibre/Geometry.lean`.
+
 ## In progress
-- B40 (N40): established native compactified-base hypotheses (`Center/Native/CuspFibre/Geometry.lean`).
+- B42 (N42): established native open-gluing hypotheses.
 
 ## Next
-- The CF1 chain in dependency order: B42, B44, B45, B46; then B32, B47,
+- The CF1 chain in dependency order: B44, B45, B46; then B32, B47,
   B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
 
 ## Deferred

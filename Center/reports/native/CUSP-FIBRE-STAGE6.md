@@ -181,3 +181,18 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.Topology.Gluing.CompletePreimage` — exit 0, 8706 jobs, no
   warnings in the module.
 - Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B40 — N40, established native compactified-base hypotheses
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `BaseCuspEnd`, `BaseSphere`,
+  `CompactCore`, `CuspEndProper`, `CuspStabilizer` added).
+- Outputs: `nativeEnd`, `nativeClosedEnd`, `native_base_inputs`. The end of depth `< ε` is the
+  image of the horoball `{im > 1/(2ε)}`, its closure the image of the closed horoball; the
+  closed tails are closed since the `Γ`-saturation of a closed horoball is closed
+  (`isClosed_iUnion_preimage_closedHoroball` under precise invariance, `ε ≤ 1/2`); the
+  complement of a tail lies in the image of the compact core of the quadrilateral
+  (`mem_horoball_of_im_lt`); local compactness and Hausdorffness from
+  `baseOrbifoldHomeomorphPlane`; the empty intersection by injectivity of the end.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
