@@ -465,24 +465,6 @@ end SingularIntegralCohomology
 namespace SingularIntegralCohomology
 open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
 
-/-- Pullback sends the class of a cocycle to the class of the pulled-back cocycle. -/
-theorem pullback_cocycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
-    (φ : CochainCocycle.Cocycle (complex Y (AddCommGrpCat.of ℤ)) r) :
-    pullback f r (CochainCocycle.cocycleClass _ r φ) =
-      CochainCocycle.cocycleClass _ r
-        (CochainCocycle.mapCocycle r (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) φ) :=
-  CochainCocycle.cohomologyHom_cocycleClass r _ φ
-
-/-- Pushforward sends the class of a cycle to the class of the pushed-forward cycle. -/
-theorem pushforward_cycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
-    (c : HomologicalComplex.ChainCycleLift.Cycle (chains X) r) :
-    pushforward f r (HomologicalComplex.ChainCycleLift.cycleClass _ r c) =
-      HomologicalComplex.ChainCycleLift.cycleClass _ r
-        (HomologicalComplex.ChainCycleLift.mapCycles
-          (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
-            (ModuleCat.of ℤ ℤ)).map f) r c) :=
-  HomologicalComplex.ChainCycleLift.homologyMap_cycleClass _ r c
-
 /-- Kronecker evaluation is natural: `⟨f^* a, z⟩ = ⟨a, f_* z⟩`. -/
 theorem evaluation_natural {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
     (a : Coh Y r) (z : Hom X r) :
