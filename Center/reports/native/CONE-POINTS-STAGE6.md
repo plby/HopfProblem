@@ -85,6 +85,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B082–B083 | N08a, N08b | `f5fa6a89` | `AffineCyclicQuotient.{Relations, Pi, translate, liftGenerator, deckAction, deckAction_translate, deckAction_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
 | B084–B085 | N08c, N08d | `ee6813e7` | `AffineCyclicQuotient.{normalForm_exists, normalForm_unique}` | same | within bounds |
 | B089–B090 | N08h, N08i | `dac88793` | `SingularCohomologyCoverTransfer.{firstHurewicz, firstHurewicz_loop, abelianPi1Map, firstHurewicz_natural}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully` | within bounds |
+| B088 | N08g | `107cacd8` | `AffineCyclicQuotient.{LatticeCokernel, AbelianPresentation, abelianClass, abelianEquiv, abelianEquiv_translate, abelianEquiv_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -164,6 +165,10 @@ Implementation notes:
   `realMatrix_pow_mulVec_affineShift`, `affineHomeo` (+ `_apply`, `_symm_apply`, `_pow_apply`),
   `deckGenerator`, `deckGenerator_relations`, `translate_mul_liftGenerator_pow`, `liftGenerator_pow_eq`,
   `normalForm_mul`, `cyclicCharacter` (+ `_translate`, `_liftGenerator`), `translate_injective`.
+- B088 helpers (AffineQuotient.lean): `abelianClass_add`, `abelianClass_smul`, `abelianClass_eq`,
+  `abelianClass_mulVec`, `abelianClass_v`, `abelianGenerator_relations`, `toAbelianPresentation`
+  (+ `_translate`, `_liftGenerator`, `_normalForm`), `translate_zpow`, `translateAb` (+ `_apply`, `_mulVec`),
+  `cokernelAb`, `pairAb` (+ `_apply`, `_apply'`), `span_le_ker_pairAb`, `exists_normalForm_zpow`.
 - B089–B090 helpers: `abelianPi1Map_loopClass`, `pushforward_eq_inducedHomology`.
 - B370: the proof lives in the new file `Lib/GroupTheory/FreeProduct/Centralizer.lean`
   (`Monoid.CoprodI.{NeWord.toWord_eq_of_prod_eq, NeWord.toList_eq_of_prod_eq, NeWord.fst_eq_of_prod_eq,
