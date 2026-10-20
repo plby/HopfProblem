@@ -78,6 +78,12 @@ theorem relativeMap_projection {X Y : TopCat.{0}} (A : Set X) (B : Set Y) (f : X
         (inclusion Y B)) :=
   cokernel.π_desc _ _ _
 
+/-- A space has finite CW type if it is homotopy equivalent to a Hausdorff space carrying the
+structure of a finite CW complex. -/
+def FiniteCWType (M : TopCat.{0}) : Prop :=
+  ∃ (X : TopCat.{0}) (_ : T2Space X) (_ : Topology.CWComplex (Set.univ : Set X)),
+    Topology.CWComplex.Finite (Set.univ : Set X) ∧ Nonempty (ContinuousMap.HomotopyEquiv X M)
+
 end IntegralCellularCohomology
 
 end
