@@ -36,6 +36,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
 - Axioms (`#print axioms` of every output): all 12 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR003 / N03 — associativity and the constant unit
+
+- Commit: `dd687579`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (13): `SingularIntegralCohomology.unitCochain`, `SingularIntegralCohomology.unitCochain_closed`, `SingularIntegralCohomology.unitClass`, `SingularIntegralCohomology.unitClass_representative`, `SingularIntegralCohomology.cupCochain_assoc`, `SingularIntegralCohomology.unitCochain_cup`, `SingularIntegralCohomology.cup_unitCochain`, `SingularIntegralCohomology.cup_assoc`, `SingularIntegralCohomology.unitClass_cup`, `SingularIntegralCohomology.cup_unitClass`, `SingularIntegralCohomology.pullback_cup`, `SingularIntegralCohomology.pullback_unitClass`, `SingularIntegralCohomology.unitClass_period`.
+- Notes: unitClass is defined as the class of the closed unit cochain, so unitClass_representative is rfl. Helpers: frontFace_eq_simplexMap, backFace_eq_simplexMap, cupCochain_simplex, cast_cochain_simplex, simplexChain_comp_simplexMap_congr, unitCochain_simplex, cupCochain_cocycle_closed, cupCocycleOf, cup_cocycleClass, cast_cocycleClass, cast_cocycle_val, pullback_cupCochain.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 13 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

@@ -660,4 +660,104 @@ theorem unitClass_period (X : TopCat.{0}) (x : X) :
 
 end SingularIntegralCohomology
 
+/-! ## The total cup ring and its pullback algebra maps -/
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-- A class transported along an equality of degrees is heterogeneously equal to itself. -/
+theorem cast_coh_heq (X : TopCat.{0}) {m m' : ℕ} (h : m = m') (a : Coh X m) :
+    HEq (h ▸ a : Coh X m') a := by
+  subst h; rfl
+
+/-- The cup product makes `⨁ᵣ Hʳ(X; ℤ)` a graded ring with unit the unit class. -/
+instance gradedRing (X : TopCat.{0}) : DirectSum.GRing (fun n => Coh X n) where
+  mul {i j} a b := cup X i j a b
+  one := unitClass X
+  mul_zero {i j} a := (cup X i j a).map_zero
+  zero_mul {i j} b := LinearMap.congr_fun (cup X i j).map_zero b
+  mul_add {i j} a b c := (cup X i j a).map_add b c
+  add_mul {i j} a b c := LinearMap.congr_fun ((cup X i j).map_add a b) c
+  one_mul a := Sigma.ext (zero_add _)
+    ((cast_coh_heq X (Nat.zero_add a.1) _).symm.trans (heq_of_eq (unitClass_cup X a.1 a.2)))
+  mul_one a := Sigma.ext (add_zero _) (heq_of_eq (cup_unitClass X a.1 a.2))
+  mul_assoc a b c := Sigma.ext (add_assoc _ _ _)
+    ((cast_coh_heq X (Nat.add_assoc a.1 b.1 c.1) _).symm.trans
+      (heq_of_eq (cup_assoc X a.1 b.1 c.1 a.2 b.2 c.2)))
+  gnpow n {i} a := @GradedMonoid.GMonoid.gnpowRec ℕ (fun n => Coh X n) _
+    ⟨fun a b => cup X _ _ a b⟩ ⟨unitClass X⟩ n i a
+  gnpow_zero' a := @GradedMonoid.GMonoid.gnpowRec_zero ℕ (fun n => Coh X n) _
+    ⟨fun a b => cup X _ _ a b⟩ ⟨unitClass X⟩ a
+  gnpow_succ' n a := @GradedMonoid.GMonoid.gnpowRec_succ ℕ (fun n => Coh X n) _
+    ⟨fun a b => cup X _ _ a b⟩ ⟨unitClass X⟩ n a
+  natCast n := n • unitClass X
+  natCast_zero := zero_smul ℕ (unitClass X)
+  natCast_succ n := succ_nsmul (unitClass X) n
+  intCast z := z • unitClass X
+  intCast_ofNat n := natCast_zsmul (unitClass X) n
+  intCast_negSucc_ofNat n := negSucc_zsmul (unitClass X) n
+
+theorem gradedRing_mul (X : TopCat.{0}) (p q : ℕ) (a : Coh X p) (b : Coh X q) :
+    GradedMonoid.GMul.mul a b = cup X p q a b := rfl
+
+theorem gradedRing_one (X : TopCat.{0}) :
+    (1 : Total X) = DirectSum.of (fun r => Coh X r) 0 (unitClass X) := rfl
+
+theorem gradedRing_intCast (X : TopCat.{0}) (z : ℤ) :
+    (z : Total X) = DirectSum.of (fun r => Coh X r) 0 (z • unitClass X) := rfl
+
+/-- Pullback preserves the unit of the total cup ring. -/
+theorem totalPullback_one {X Y : TopCat.{0}} (f : X ⟶ Y) :
+    (fun n => (DirectSum.of (fun n => Coh X n) n).comp (pullback f n).toAddMonoidHom) 0
+      (GradedMonoid.GOne.one : Coh Y 0) = 1 := by
+  change DirectSum.of (fun n => Coh X n) 0 (pullback f 0 (unitClass Y)) = 1
+  rw [pullback_unitClass]
+  rfl
+
+/-- Pullback is multiplicative on homogeneous elements of the total cup ring. -/
+theorem totalPullback_mul {X Y : TopCat.{0}} (f : X ⟶ Y) {i j : ℕ} (a : Coh Y i) (b : Coh Y j) :
+    (fun n => (DirectSum.of (fun n => Coh X n) n).comp (pullback f n).toAddMonoidHom) (i + j)
+      (GradedMonoid.GMul.mul a b) =
+    (fun n => (DirectSum.of (fun n => Coh X n) n).comp (pullback f n).toAddMonoidHom) i a *
+      (fun n => (DirectSum.of (fun n => Coh X n) n).comp (pullback f n).toAddMonoidHom) j b := by
+  change DirectSum.of (fun n => Coh X n) (i + j) (pullback f (i + j) (cup Y i j a b)) =
+    DirectSum.of (fun n => Coh X n) i (pullback f i a) *
+      DirectSum.of (fun n => Coh X n) j (pullback f j b)
+  rw [DirectSum.of_mul_of, pullback_cup]
+  rfl
+
+/-- Pullback along `f : X → Y` as a homomorphism of integral algebras `H*(Y) → H*(X)`. -/
+def totalPullback {X Y : TopCat.{0}} (f : X ⟶ Y) : Total Y →ₐ[ℤ] Total X :=
+  (DirectSum.toSemiring
+    (fun n => (DirectSum.of (fun n => Coh X n) n).comp (pullback f n).toAddMonoidHom)
+    (totalPullback_one f) (fun a b => totalPullback_mul f a b)).toIntAlgHom
+
+theorem totalPullback_of {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ) (x : Coh Y n) :
+    totalPullback f (DirectSum.of (fun n => Coh Y n) n x) =
+      DirectSum.of (fun n => Coh X n) n (pullback f n x) := by
+  unfold totalPullback
+  rw [RingHom.toIntAlgHom_apply, DirectSum.toSemiring_of]
+  rfl
+
+theorem totalPullback_id (X : TopCat.{0}) : totalPullback (𝟙 X) = AlgHom.id ℤ (Total X) := by
+  apply AlgHom.ext
+  intro x
+  induction x using DirectSum.induction_on with
+  | zero => rw [map_zero, map_zero]
+  | of n a => rw [totalPullback_of, pullback_id]; rfl
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+theorem totalPullback_comp {X Y Z : TopCat.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) :
+    totalPullback (f ≫ g) = (totalPullback f).comp (totalPullback g) := by
+  apply AlgHom.ext
+  intro x
+  induction x using DirectSum.induction_on with
+  | zero => rw [map_zero, map_zero]
+  | of n a =>
+    rw [AlgHom.comp_apply, totalPullback_of, totalPullback_of, totalPullback_of, pullback_comp]
+    rfl
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+end SingularIntegralCohomology
+
 end
