@@ -64,7 +64,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B082–B083 (N08a–b) `f5fa6a89`; B084–B085 (N08c–d) `ee6813e7` — AffineQuotient.lean (presented group
   `Π`, deck action on `ℝⁿ`, normal forms); B089–B090 (N08h–i) `dac88793` — CoverTransfer.lean (Hurewicz
   isomorphism and naturality); B111–B112 (N13a–b) `682f19b3` — AffineQuotient.lean (characters of `Π`);
-  B088 (N08g) `107cacd8` — AffineQuotient.lean (abelianization of `Π`).
+  B235–B236 (N28a–b) `84384cde` — FinitePointLattices.lean; B237 (N29a) `17e29ee4` —
+  `Center/Native/FinitePointPolyhedron.lean` (created); B088 (N08g) `107cacd8` — AffineQuotient.lean (abelianization of `Π`).
 - B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
   cohomology isomorphism); B361, B363 (N37e, N37g) `a0180db0` — StabilizerNeighborhood.lean
   (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
@@ -92,7 +93,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   uniqueness, and the description of the fibre over `π(0)` as the `Π`-orbit of `0`).
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c: transfer of singular chains along finite coverings, needs simplex lifting), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
-  cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
+  cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return), B364–B381 (N38, N01i–j),
@@ -111,8 +112,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
-  `FinitePointMappingTori.lean`; `Center/Native/ConePoints/PROGRESS.md`;
+  `FinitePointMappingTori.lean`, `FinitePointCharts.lean`, `FinitePointPolyhedron.lean`; `Center/Native/ConePoints/PROGRESS.md`;
   `Center/reports/native/CONE-POINTS-STAGE6.md`.
+- `Lib/GroupTheory/FreeProduct/Centralizer.lean`;
 - `Lib/Topology/Covering/FiniteQuotientGeometry.lean`, `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`,
   `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, `Lib/AlgebraicTopology/CellularCohomology/Basic.lean`,
   `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean`, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`,

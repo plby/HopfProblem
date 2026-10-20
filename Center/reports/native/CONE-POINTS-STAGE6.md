@@ -87,6 +87,8 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B089–B090 | N08h, N08i | `dac88793` | `SingularCohomologyCoverTransfer.{firstHurewicz, firstHurewicz_loop, abelianPi1Map, firstHurewicz_natural}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully` | within bounds |
 | B088 | N08g | `107cacd8` | `AffineCyclicQuotient.{LatticeCokernel, AbelianPresentation, abelianClass, abelianEquiv, abelianEquiv_translate, abelianEquiv_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
 | B111–B112 | N13a, N13b | `682f19b3` | `AffineCyclicQuotient.{characterRestriction, characterRestriction_apply, characterRestriction_range}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B235–B236 | N28a, N28b | `84384cde` | `Center.Native.FinitePoint.Lattice.{cubeBasisMatrix, cubeBasisMatrix_det, cubeBasisMatrix_conjugacy}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully` | within bounds |
+| B237 | N29a | `17e29ee4` | `Center.Native.FinitePoint.Polyhedron.{parityLattice, latticeEquiv, latticeEquiv_apply, latticeEquiv_symm}` | `lake.sh build Center.Native.FinitePointPolyhedron`: `Build completed successfully` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -166,6 +168,9 @@ Implementation notes:
   `realMatrix_pow_mulVec_affineShift`, `affineHomeo` (+ `_apply`, `_symm_apply`, `_pow_apply`),
   `deckGenerator`, `deckGenerator_relations`, `translate_mul_liftGenerator_pow`, `liftGenerator_pow_eq`,
   `normalForm_mul`, `cyclicCharacter` (+ `_translate`, `_liftGenerator`), `translate_injective`.
+- B237: `Center/Native/FinitePointPolyhedron.lean` created with the single import
+  `Center.Native.FinitePointLattices`; the recorded `Lib.Geometry.Convex.PolytopeRadial` does not exist
+  (it is created by a later node). Helper: `mem_parityLattice_iff`.
 - B088 helpers (AffineQuotient.lean): `abelianClass_add`, `abelianClass_smul`, `abelianClass_eq`,
   `abelianClass_mulVec`, `abelianClass_v`, `abelianGenerator_relations`, `toAbelianPresentation`
   (+ `_translate`, `_liftGenerator`, `_normalForm`), `translate_zpow`, `translateAb` (+ `_apply`, `_mulVec`),
