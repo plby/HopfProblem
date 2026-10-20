@@ -13,6 +13,16 @@ import Shared.Proof.LibShims
 import Shared.Proof.Recognition.SixSphere
 import Shared.Proof.SingularHomology
 import Shared.Proof.SphereTopology
+import Shared.Proof.LatticeMatrices
+import Shared.Proof.Shortcuts
+import Shared.Proof.LCP.LocalModels
+import Shared.Proof.LCP.EllipticPeriods
+import Shared.Proof.LCP.PeriodConstruction
+import Shared.Proof.Analysis.Complex.RiemannMapping.CornerRoots
+import Shared.Proof.Analysis.Complex.RiemannMapping.DiscTriangle
+import Shared.Proof.LCP.AnalyticFillings
+import Shared.Proof.LCP.GlobalAssembly
+import Shared.Proof.LCP.CuspSpecialData
 
 /-!
 # Axiom probes for the declarations under `Shared/Proof`
@@ -237,3 +247,109 @@ the tree regardless.
 #print axioms ManifoldMorse.SurgeryWindows.middleMatrix_surjective_of_homotopySphere
 #check @ManifoldMorse.SurgeryWindows.middleMatrix_surjective_of_complete_blocks
 #print axioms ManifoldMorse.SurgeryWindows.middleMatrix_surjective_of_complete_blocks
+
+
+/-! ## `Shared.Proof.LatticeMatrices` -/
+
+#check @det_T₁
+#print axioms det_T₁
+#check @det_T₂
+#print axioms det_T₂
+#check @T₁_cube
+#print axioms T₁_cube
+#check @T₂_fourth
+#print axioms T₂_fourth
+#check @M₀_sub_one_mulVec
+#print axioms M₀_sub_one_mulVec
+#check @A₁_fixed_iff
+#print axioms A₁_fixed_iff
+#check @A₂_fixed_iff
+#print axioms A₂_fixed_iff
+
+
+/-! ## `Shared.Proof.Shortcuts` -/
+
+#check @dualCuspN_square_zero
+#print axioms dualCuspN_square_zero
+#check @dualCuspNReal_square_zero
+#print axioms dualCuspNReal_square_zero
+
+
+/-! ## `Shared.Proof.LCP.LocalModels` -/
+
+#check @CuspUniformization.exponential
+#print axioms CuspUniformization.exponential
+#check @CuspQuotient.projection_quotientMap
+#print axioms CuspQuotient.projection_quotientMap
+#check @SpecialPeriods.CuspFamily.Data
+#print axioms SpecialPeriods.CuspFamily.Data
+
+
+/-! ## `Shared.Proof.LCP.EllipticPeriods` -/
+
+#check @SpecialPeriods.rho_cube
+#print axioms SpecialPeriods.rho_cube
+#check @Elliptic.FiniteQuotient.chartedSpace
+#print axioms Elliptic.FiniteQuotient.chartedSpace
+#check @Elliptic.FiniteQuotient.project_holomorphic
+#print axioms Elliptic.FiniteQuotient.project_holomorphic
+#check @Elliptic.FiniteQuotient.spaceSecondCountableTopology
+#print axioms Elliptic.FiniteQuotient.spaceSecondCountableTopology
+
+
+/-! ## `Shared.Proof.LCP.PeriodConstruction` -/
+
+#check @SpecialPeriods.Triangle.generatorOneSL_cube
+#print axioms SpecialPeriods.Triangle.generatorOneSL_cube
+#check @SpecialPeriods.Triangle.generatorTwoSL_fourth
+#print axioms SpecialPeriods.Triangle.generatorTwoSL_fourth
+#check @SpecialPeriods.triangleGeometricAction
+#print axioms SpecialPeriods.triangleGeometricAction
+#check @SpecialPeriods.triangleOrbitProjection_isOpenQuotientMap
+#print axioms SpecialPeriods.triangleOrbitProjection_isOpenQuotientMap
+#check @SpecialPeriods.triangleCompactifiedChartedSpace
+#print axioms SpecialPeriods.triangleCompactifiedChartedSpace
+
+
+/-! ## `Shared.Proof.Analysis.Complex.RiemannMapping.CornerRoots` -/
+
+#check @RiemannBoundary.principalRoot_three_real_boundary
+#print axioms RiemannBoundary.principalRoot_three_real_boundary
+
+
+/-! ## `Shared.Proof.Analysis.Complex.RiemannMapping.DiscTriangle` -/
+
+#check @RiemannMapping.triangleSideParameter
+#print axioms RiemannMapping.triangleSideParameter
+
+
+/-! ## `Shared.Proof.LCP.AnalyticFillings` -/
+
+#check @SpecialPeriods.Threefold.specialBaseCover
+#print axioms SpecialPeriods.Threefold.specialBaseCover
+#check @SpecialPeriods.Threefold.cuspModelEquiv
+#print axioms SpecialPeriods.Threefold.cuspModelEquiv
+#check @SpecialPeriods.Threefold.ModelChange.isManifold
+#print axioms SpecialPeriods.Threefold.ModelChange.isManifold
+
+
+/-! ## `Shared.Proof.LCP.GlobalAssembly` -/
+
+#check @SpecialPeriods.Threefold.localPiece_isManifold
+#print axioms SpecialPeriods.Threefold.localPiece_isManifold
+#check @SpecialPeriods.Threefold.specialCuspPiece_isManifold
+#print axioms SpecialPeriods.Threefold.specialCuspPiece_isManifold
+#check @SpecialPeriods.Threefold.gluingData
+#print axioms SpecialPeriods.Threefold.gluingData
+#check @SpecialPeriods.Threefold.gluingData_transition_holomorphic
+#print axioms SpecialPeriods.Threefold.gluingData_transition_holomorphic
+
+
+/-! ## `Shared.Proof.LCP.CuspSpecialData` -/
+
+#check @ThreefoldOverlapMappingTorus.Cusp.specialData
+#print axioms ThreefoldOverlapMappingTorus.Cusp.specialData
+#check @ThreefoldOverlapMappingTorus.Cusp.specialPuncturedHomeomorph
+#print axioms ThreefoldOverlapMappingTorus.Cusp.specialPuncturedHomeomorph
+#check @ThreefoldOverlapMappingTorus.Cusp.specialBoundaryInclusion
+#print axioms ThreefoldOverlapMappingTorus.Cusp.specialBoundaryInclusion

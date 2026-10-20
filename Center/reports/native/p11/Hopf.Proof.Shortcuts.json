@@ -1,0 +1,64 @@
+{
+"module": "Hopf.Proof.Shortcuts",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/Shortcuts.lean",
+"source_sha256": "ff3774b6faa70ddb57962ed84a5b9af7ae46602a7de81c66bf67d98ebecb6a79",
+"units_kept": 0,
+"units_moved": 5,
+"units": [
+{
+"names": [
+"dualCuspN"
+],
+"class": "move",
+"lines": [
+68,
+70
+],
+"sha256": "6fa9db5ebc075a08832a62ea9ac3e55713cf4c66ca5d229536a5183ba8837e86"
+},
+{
+"names": [
+"dualCuspN_square_zero"
+],
+"class": "move",
+"lines": [
+72,
+79
+],
+"sha256": "1920de2d8b963d7377a24665c746c640824c54d822819203a900aae2e317c761"
+},
+{
+"names": [
+"dualCuspNReal"
+],
+"class": "move",
+"lines": [
+81,
+83
+],
+"sha256": "e702c64e3a0da34439045ccd1ec8174ef4b3af903474b1e2f4aac977bf4f94e6"
+},
+{
+"names": [
+"dualCuspNReal_apply"
+],
+"class": "move",
+"lines": [
+85,
+91
+],
+"sha256": "ae86cac09965aa97a85cc679d2b15401612f91adcafdf046d0458c74e2a0418f"
+},
+{
+"names": [
+"dualCuspNReal_square_zero"
+],
+"class": "move",
+"lines": [
+93,
+99
+],
+"sha256": "55f4de0dc1df3b1334ef1bc931d906c703e5937dc4276d6245a423a51fa065ef"
+}
+]
+}

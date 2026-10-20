@@ -4,7 +4,6 @@ SPDX-License-Identifier: Apache-2.0
 -/
 
 import Shared.Proof.LibShims
-import Hopf.Proof.FiniteCore
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel
@@ -53,6 +52,13 @@ import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity
 import Lib.Topology.Homeomorph.DiskCube
+import Shared.Proof.SphereTopology
+import Lib.AlgebraicTopology.SingularHomology.SuspensionCover
+import Lib.AlgebraicTopology.Hurewicz.CubeSphere
+import Shared.Proof.SingularHomology
+import Lib.Topology.Homotopy.CellAttachment
+import Lib.AlgebraicTopology.SingularHomology.TorusExterior
+import Shared.Proof.LatticeMatrices
 
 /-!
 # Short-proof adapters for HopfProblem
@@ -60,6 +66,9 @@ import Lib.Topology.Homeomorph.DiskCube
 This module owns finite, dependency-early bridges from the HopfProblem data to the reusable V10
 algebraic interfaces.  It contains no analytic construction and makes no assertion that the
 six-sphere carries a complex structure.
+
+Moved verbatim from `Hopf/Proof/Shortcuts.lean` on 2026-10-20 (all of it lies in the dependency closure of
+the complex atlas of the old threefold, which the analytic realization of the native zero center uses).
 -/
 
 open Matrix
@@ -97,4 +106,3 @@ theorem dualCuspNReal_square_zero : dualCuspNReal * dualCuspNReal = 0 := by
   rw [Module.End.mul_apply, dualCuspNReal_apply, dualCuspNReal_apply]
   ext i
   fin_cases i <;> simp
-

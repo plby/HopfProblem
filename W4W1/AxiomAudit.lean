@@ -246,7 +246,6 @@ census is mechanically comparable with the production sources.
 
 /-! ## `W4W1.CenterDegreeTwoExteriorMatrices` -/
 
-
 /-! ## `W4W1.CuspGammaFraming` -/
 
 #check W4W1.CuspGammaFraming.gammaData
@@ -375,9 +374,7 @@ census is mechanically comparable with the production sources.
 
 /-! ## `W4W1.CenterFamilySmooth` -/
 
-
 /-! ## `W4W1.CenterFamilyManifold` -/
-
 
 /-! ## `W4W1.CenterTopology` -/
 
@@ -953,7 +950,6 @@ census is mechanically comparable with the production sources.
 
 /-! ## `W4W1.CenterRegularPreimageZero` -/
 
-
 /-! ## `W4W1.CenterR1ZeroStalkCriterion` -/
 
 #check W4W1.CenterR1ZeroStalkCriterion.A
@@ -1446,8 +1442,6 @@ census is mechanically comparable with the production sources.
 #print axioms W4W1.CenterHigherNearbyComparison.evaluatedCommonExtensionCoefficientsThree_three_index
 #check W4W1.CenterHigherNearbyComparison.evaluatedCommonExtensionCoefficientsThree_four_index
 #print axioms W4W1.CenterHigherNearbyComparison.evaluatedCommonExtensionCoefficientsThree_four_index
-
-
 
 /-! ## `W4W1.CenterFiniteFibreComparison` -/
 
@@ -2066,7 +2060,6 @@ census is mechanically comparable with the production sources.
 
 /-! ## `W4W1.CenterNativeTailInvariant` -/
 
-
 /-! ## `W4W1.CenterHigherNearbyRegularRadiusBridge` -/
 
 #check W4W1.CenterHigherNearbyRegularRadiusBridge.restrictedCoordinateSection
@@ -2435,8 +2428,6 @@ census is mechanically comparable with the production sources.
 #print axioms W4W1.CenterHigherNearbyUnitMonicity.normalizedFiniteNearbyUnitThree_mono
 
 /-! ## `W4W1.CenterR2ConstructibleComplex` -/
-
-
 
 /-! ## `W4W1.CenterRegularHigherComparison` -/
 
@@ -4425,7 +4416,6 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 /-! ## `W4W1.CenterRegularH1ChartTrivialization` -/
 
-
 /-! ## `W4W1.CenterFiniteH1NearbyComparison` -/
 
 #check W4W1.CenterFiniteH1NearbyComparison.Coeff
@@ -4609,7 +4599,6 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 /-! ## `W4W1.CenterThirdResolutionTransgression` -/
 
-
 /-! ## `W4W1.CenterCuspH1ExtensionRange` -/
 
 #check W4W1.CenterCuspH1ExtensionRange.commonCharacterOne_cusp_fixed
@@ -4741,9 +4730,7 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 /-! ## `W4W1.CenterRegularH2Coinvariants` -/
 
-
 /-! ## `W4W1.CenterRegularH2TopCellCokernel` -/
-
 
 /-! ## `W4W1.CenterFinitePageStabilization` -/
 
@@ -5004,7 +4991,6 @@ FirstHurewicz owner and must not be co-imported with that package.
 #print axioms W4W1.CenterBaseProjectiveDimensionConsumer.w4_iff_w1_of_projectiveDimensionLT
 
 /-! ## `W4W1.CenterSphereProjectiveDimensionConsumer` -/
-
 
 /-! ## `W4W1.CenterCuspH1RadiusComparison` -/
 
@@ -5811,3 +5797,15 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 #check W4W1.NativeFordFold.exists_fold
 #print axioms W4W1.NativeFordFold.exists_fold
+
+#check W4W1.LegacyAnalyticRealization.homeomorph
+#print axioms W4W1.LegacyAnalyticRealization.homeomorph
+
+#check W4W1.LegacyAnalyticRealization.legacyAnalyticRealization
+#print axioms W4W1.LegacyAnalyticRealization.legacyAnalyticRealization
+
+#check W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
+#print axioms W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
+
+#check Center.Native.mathoverflow_1973_of_identification
+#print axioms Center.Native.mathoverflow_1973_of_identification

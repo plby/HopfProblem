@@ -1,3 +1,67 @@
+# P11 — the analytic realization (seat `p11`, branch `seat/p11`, worktree `/home/goblin/hopf-p11`)
+
+Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`.
+
+## Done
+- Stage 0 (this commit): `W4W1/LegacyAnalyticRealization.lean` — `legacyAnalyticRealization P :
+  AnalyticRealization P.closed` (the old complex atlas transported along `X_0 ≃ₜ S⁶ ≃ₜ CenterSpace 0`),
+  `mathoverflow_1973_of_legacyRealization P` (the theorem of `Challenge.lean` under `Placeholders`
+  alone); closure 14,697 `Hopf.*` constants (= the legacy `W1`; the complex atlas alone is 5,078).
+  P11 row of `PLACEHOLDERS.md` marked inhabited.
+
+- Stage 1 (two commits): `Glue.lift`/`Glue.homeomorphOfLift` in `Lib/Topology/Gluing/OpenEmbedding.lean`;
+  `W4W1/LegacyZeroIdentification.lean` — the register `ZeroIdentification` (P11a: the open center inside
+  the old threefold, P11b: the toric cap inside it, agreeing along the cusp end, covering, meeting only
+  there), `ZeroIdentification.homeomorph`, `analyticRealization I P` (conditional closure 5,091 `Hopf.*`,
+  of which 4,959 is the definition of the old threefold); `W4W1/CenterNativeBaseBridge.lean` — the base
+  identification `CompactBase ≃ₜ TriangleCompactifiedOrbitSpace` proved by the explicit conjugator
+  (closure 39).
+
+- Stage 2 (`f2dbe7d7` … `fbf17585`, docs `d7041733`): the declaration-level closure of the old
+  complex atlas (4,124 declarations of ten `Hopf/Proof` modules) moved verbatim to `Shared/Proof/`
+  (`LatticeMatrices`, `Shortcuts`, `Analysis/Complex/RiemannMapping/{CornerRoots,DiscTriangle}`,
+  `LCP/{LocalModels,EllipticPeriods,PeriodConstruction,AnalyticFillings,GlobalAssembly,CuspSpecialData}`),
+  one commit per module, the kept remainders importing the moved parts; receipts per unit under
+  `Center/reports/native/p11/`.  Closure of the conditional realization: 5,091 → 0 `Hopf.*`.
+- Stage 3 (this commit): `Center/Native/AnalyticRealization.lean` — `closedCenter`, the old threefold
+  `LegacyThreefold` with its complex atlas from `Shared`, the register `ZeroIdentification` (P11a, P11b)
+  and `ZeroIdentification.analyticRealization I : AnalyticRealization closedCenter` stated in `Center/Native/`
+  with 0 `Hopf.*` constants; `mathoverflow_1973_of_identification` in `W4W1/NativeCircuit.lean`; agreement
+  theorems `Center/Native/LatticeAgreement.lean` (the lattice matrices, by `decide`) and
+  `Center/Native/BaseAgreement.lean` (the base identification, moved from `W4W1`).  The `W4W1`
+  identification module is retired (superseded by the `Center` statement).
+
+## In progress
+- None.
+
+## Next
+- P11a, P11b (the open center against the old period family plus elliptic fillings; the toric cap
+  against the old analytic cusp filling): several seat-weeks each, see `PLACEHOLDERS.md`.
+- The unconditional inhabitant `legacyAnalyticRealization` (through the six-sphere) still carries the
+  legacy `W1` (9,589 `Hopf.*` constants: `BoundaryTopology`, `IntegralHomology`, `CuspFilling`, the kept
+  parts); it disappears only with P11a/P11b.
+- Native twins inside the moved material (the old triangle group and lattice data are used by the old
+  threefold's definition in `Shared/`, which may not import `Center/`): only agreement theorems, no
+  retirement.
+
+## Blocked
+- None (P11a, P11b are registered items, not blockers: the native theorem is green with them as
+  hypotheses and unconditionally through the six-sphere).
+
+## Check lines (head of this commit)
+`lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9733 jobs)`,
+411 probes, all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
+`lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9490 jobs)`,
+`Mathoverflow1973.mathoverflow_1973` within the three axioms;
+`lake build Lib.AxiomAudit Shared.Proof.AxiomAudit Unused W4W1.AxiomAudit S6.AxiomAudit` →
+`Build completed successfully (9716 jobs)`, 6,886 probes, all within the three axioms, no `sorryAx`;
+`closure_count Center.Native.AnalyticRealization Center.Native.ZeroIdentification.analyticRealization Hopf`
+→ `93801 constants, 0 from modules with prefix Hopf`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_identification Hopf` → `131913 constants, 0`;
+`scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
+
+---
+
 # Documentation corrections — 2026-10-20
 
 ## Done

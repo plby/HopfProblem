@@ -8,6 +8,7 @@ import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Maps.Basic
+import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
 # Gluing two spaces along a common open subset
@@ -354,5 +355,68 @@ theorem isCompact_compl_range_inl {T : Set A} (hT : IsCompact (f '' T)ᶜ) :
   exact compl_subset_compl.mpr (image_subset_range f T)
 
 end OpenEmbedding
+
+/-! ### The universal property -/
+
+section Lift
+
+variable {Z : Type*} {e : A → X} {f : A → Y}
+
+/-- A map out of the glued space from maps on the two pieces that agree on the overlap. -/
+def lift (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q)) : Glue e f → Z :=
+  Quot.lift (Sum.elim g h) (by rintro _ _ ⟨q, rfl, rfl⟩; exact hgh q)
+
+@[simp] theorem lift_inl (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q)) (x : X) :
+    lift g h hgh (inl e f x) = g x := rfl
+
+@[simp] theorem lift_inr (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q)) (y : Y) :
+    lift g h hgh (inr e f y) = h y := rfl
+
+theorem lift_surjective (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
+    (hcover : range g ∪ range h = univ) : Function.Surjective (lift g h hgh) := by
+  intro z
+  have hz : z ∈ range g ∪ range h := hcover ▸ mem_univ z
+  rcases hz with ⟨x, rfl⟩ | ⟨y, rfl⟩
+  · exact ⟨inl e f x, rfl⟩
+  · exact ⟨inr e f y, rfl⟩
+
+/-- The lift is injective when both maps are, and when a point of `X` and a point of `Y` with
+the same image come from a common point of the overlap. -/
+theorem lift_injective (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
+    (hg : Function.Injective g) (hh : Function.Injective h)
+    (hmeet : ∀ x y, g x = h y → ∃ q, x = e q ∧ y = f q) : Function.Injective (lift g h hgh) := by
+  intro a b hab
+  induction a using Quot.ind with
+  | mk a =>
+    induction b using Quot.ind with
+    | mk b =>
+      rcases a with x | y <;> rcases b with x' | y'
+      · exact congrArg (inl e f) (hg hab)
+      · obtain ⟨q, rfl, rfl⟩ := hmeet x y' hab
+        exact inl_eq_inr e f q
+      · obtain ⟨q, rfl, rfl⟩ := hmeet x' y hab.symm
+        exact (inl_eq_inr e f q).symm
+      · exact congrArg (inr e f) (hh hab)
+
+variable [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+
+theorem continuous_lift (g : X → Z) (h : Y → Z) (hgh : ∀ q, g (e q) = h (f q))
+    (hg : Continuous g) (hh : Continuous h) : Continuous (lift g h hgh) :=
+  (isQuotientMap_mk e f).continuous_iff.mpr (hg.sumElim hh)
+
+/-- A continuous bijective lift from a compact gluing to a Hausdorff space is a homeomorphism. -/
+noncomputable def homeomorphOfLift [CompactSpace (Glue e f)] [T2Space Z] (g : X → Z) (h : Y → Z)
+    (hgh : ∀ q, g (e q) = h (f q)) (hg : Continuous g) (hh : Continuous h)
+    (hinj : Function.Injective (lift g h hgh)) (hsurj : Function.Surjective (lift g h hgh)) :
+    Glue e f ≃ₜ Z :=
+  Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective _ ⟨hinj, hsurj⟩)
+    (continuous_lift g h hgh hg hh)
+
+@[simp] theorem homeomorphOfLift_apply [CompactSpace (Glue e f)] [T2Space Z] (g : X → Z) (h : Y → Z)
+    (hgh : ∀ q, g (e q) = h (f q)) (hg : Continuous g) (hh : Continuous h)
+    (hinj : Function.Injective (lift g h hgh)) (hsurj : Function.Surjective (lift g h hgh))
+    (z : Glue e f) : homeomorphOfLift g h hgh hg hh hinj hsurj z = lift g h hgh z := rfl
+
+end Lift
 
 end Glue

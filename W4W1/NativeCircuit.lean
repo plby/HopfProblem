@@ -6,6 +6,7 @@ Authors: Fabian Franz
 
 import W4W1.CarrierCircuit
 import Center.Native.Placeholders
+import Center.Native.AnalyticRealization
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 
 /-!
@@ -20,7 +21,9 @@ For the native center of `Center/Native/` under its registered placeholders
 * `native_w1_zero`: the native zero center is homeomorphic to the six-sphere;
 * `mathoverflow_1973_of_native`: with the analytic realization of the paper's Interface 2.3
   as a further hypothesis, the statement of `Challenge.lean`: the six-sphere carries a complex
-  atlas with `C¹` transitions.
+  atlas with `C¹` transitions;
+* `mathoverflow_1973_of_identification`: the same with the realization supplied by the old
+  threefold through an identification of the zero members (`Center/Native/AnalyticRealization.lean`).
 
 Nothing from `Hopf/` enters the closure (the six-dimensional recognition used by `W2 → W1` is
 `Shared/Proof/Recognition/SixSphere.lean`).
@@ -64,5 +67,15 @@ theorem mathoverflow_1973_of_native (P : Placeholders) (A : AnalyticRealization 
   let := A.isManifold
   let := ManifoldAtlasTransport.chartedSpace (H := EuclideanSpace ℂ (Fin 3)) h
   exact ⟨_, ManifoldAtlasTransport.isManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 h⟩
+
+/-- The statement of `Challenge.lean` under the placeholders and an identification of the native
+zero center with the old threefold, whose complex atlas supplies the analytic realization. -/
+theorem mathoverflow_1973_of_identification (P : Placeholders) (I : ZeroIdentification) :
+    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
+      letI := atlas
+      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) :=
+  mathoverflow_1973_of_native P I.analyticRealization
 
 end Center.Native

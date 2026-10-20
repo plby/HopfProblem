@@ -1,0 +1,64 @@
+{
+"module": "Hopf.Proof.Analysis.Complex.RiemannMapping.SectorRoots",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/Analysis/Complex/RiemannMapping/SectorRoots.lean",
+"source_sha256": "debde7b6f8e58e584098cabfb51eff04c4380eef6e4208c3377189a0ce732a28",
+"units_kept": 0,
+"units_moved": 5,
+"units": [
+{
+"names": [
+"RiemannBoundary.principalRoot_three_ofReal_nonneg_im"
+],
+"class": "move",
+"lines": [
+23,
+27
+],
+"sha256": "e6dbca3f79332d7f12bb897333bc2281644d5f587b296a60b695ec109bc30e61"
+},
+{
+"names": [
+"RiemannBoundary.principalRoot_three_ofReal_nonpos_boundary"
+],
+"class": "move",
+"lines": [
+29,
+40
+],
+"sha256": "e78adfae912ea49569b4c85046882f7cf2e2f366cda75cb96107facacb90afe0"
+},
+{
+"names": [
+"RiemannBoundary.principalRoot_three_real_boundary"
+],
+"class": "move",
+"lines": [
+42,
+50
+],
+"sha256": "d597e46a84e81e43a7c09a25185c7f8a36a0eb42df1701161a5c9831bd722a07"
+},
+{
+"names": [
+"RiemannBoundary.quarticRootRotation_ne_zero"
+],
+"class": "move",
+"lines": [
+52,
+54
+],
+"sha256": "1645d8dbf9a0410cbc2387fc2c13caf38ba2f1b0faba23cf95919bafa1660fd5"
+},
+{
+"names": [
+"RiemannBoundary.rotatedPrincipalRootFour_real_boundary"
+],
+"class": "move",
+"lines": [
+56,
+64
+],
+"sha256": "31ade25b13f40fb5a849376262cfe265a61fa2117ec610f102d7649544af9f8c"
+}
+]
+}

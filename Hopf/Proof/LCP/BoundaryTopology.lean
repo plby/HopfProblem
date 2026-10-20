@@ -140,6 +140,7 @@ import Lib.Topology.Covering.DiagonalQuotient
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity
 import S6.TwoExceptionalGluing
+import Shared.Proof.LCP.CuspSpecialData
 
 /-! Proof-specific part of `Hopf.LCP.BoundaryTopology` (split by lean-agent-ide `split_module`); the stock part that is
 still to be moved into `Lib/` stays in `Hopf/LCP/BoundaryTopology.lean`. Declarations, names and namespaces are unchanged. -/
@@ -865,54 +866,6 @@ theorem ThreefoldOverlapMappingTorus.Elliptic.specialBoundaryInclusion_mk (j : E
   rw [boundaryInclusion_mk]
   rfl
 
-def ThreefoldOverlapMappingTorus.Cusp.specialData : SpecialPeriods.CuspFamily.Data :=
-  SpecialPeriods.Threefold.CuspPiece.restrictedData SpecialPeriods.specialCuspData
-    SpecialPeriods.Threefold.specialBaseCover SpecialPeriods.Threefold.specialCuspRadius_le
-
-abbrev ThreefoldOverlapMappingTorus.Cusp.SpecialPuncturedPiece :=
-  {x : SpecialPeriods.Threefold.SpecialCuspPiece |
-    SpecialPeriods.Threefold.specialCuspPieceProjectionToBase x ∈
-      SpecialPeriods.Threefold.regularPatch}
-
-def ThreefoldOverlapMappingTorus.Cusp.specialPuncturedHomeomorph :
-    SpecialPuncturedPiece ≃ₜ
-      CuspUniformization.PuncturedQuotient specialData.correction specialData.radius
-    where
-  toFun
-    x :=
-    ⟨x.1,
-      (SpecialPeriods.Threefold.CuspPiece.projectionToBase_mem_regular_iff
-            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.1).mp
-        x.property⟩
-  invFun
-    x :=
-    ⟨x.1,
-      (SpecialPeriods.Threefold.CuspPiece.projectionToBase_mem_regular_iff
-            SpecialPeriods.specialCuspData SpecialPeriods.Threefold.specialBaseCover x.1).mpr
-        x.property⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  continuous_toFun := continuous_subtype_val.subtype_mk _
-  continuous_invFun := continuous_subtype_val.subtype_mk _
-
-def ThreefoldOverlapMappingTorus.Cusp.specialHeight : Height specialData.radius :=
-  ⟨heightThreshold specialData.radius + 1,
-    by
-    change heightThreshold specialData.radius < heightThreshold specialData.radius + 1
-    exact lt_add_one _⟩
-
-def ThreefoldOverlapMappingTorus.Cusp.specialMappingTorusHomotopyEquivAt
-    (h : Height specialData.radius) : SpecialPuncturedPiece ≃ₕ Boundary :=
-  specialPuncturedHomeomorph.toHomotopyEquiv.trans
-    (puncturedMappingTorusHomotopyEquiv specialData h)
-
-def ThreefoldOverlapMappingTorus.Cusp.specialMappingTorusHomotopyEquiv :
-    SpecialPuncturedPiece ≃ₕ Boundary :=
-  specialMappingTorusHomotopyEquivAt specialHeight
-
-def ThreefoldOverlapMappingTorus.Cusp.specialBoundaryInclusion :
-    C(Boundary, SpecialPuncturedPiece) :=
-  specialMappingTorusHomotopyEquiv.invFun
 
 def ThreefoldOverlapMappingTorus.Cusp.specialBoundaryToPiece :
     C(Boundary, SpecialPeriods.Threefold.SpecialCuspPiece) :=
