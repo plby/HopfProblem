@@ -5820,3 +5820,30 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 #check W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
 #print axioms W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
+
+#check W4W1.LegacyZeroIdentification.ZeroIdentification.homeomorph
+#print axioms W4W1.LegacyZeroIdentification.ZeroIdentification.homeomorph
+
+#check W4W1.LegacyZeroIdentification.ZeroIdentification.analyticRealization
+#print axioms W4W1.LegacyZeroIdentification.ZeroIdentification.analyticRealization
+
+#check W4W1.LegacyZeroIdentification.ZeroIdentification.mathoverflow_1973
+#print axioms W4W1.LegacyZeroIdentification.ZeroIdentification.mathoverflow_1973
+
+#check W4W1.CenterNativeBaseBridge.conjugator_mul_ell₁
+#print axioms W4W1.CenterNativeBaseBridge.conjugator_mul_ell₁
+
+#check W4W1.CenterNativeBaseBridge.conjugator_mul_ell₂
+#print axioms W4W1.CenterNativeBaseBridge.conjugator_mul_ell₂
+
+#check W4W1.CenterNativeBaseBridge.conjugatedRep_eq
+#print axioms W4W1.CenterNativeBaseBridge.conjugatedRep_eq
+
+#check W4W1.CenterNativeBaseBridge.baseHomeomorph
+#print axioms W4W1.CenterNativeBaseBridge.baseHomeomorph
+
+#check W4W1.CenterNativeBaseBridge.compactBaseHomeomorph
+#print axioms W4W1.CenterNativeBaseBridge.compactBaseHomeomorph
+
+#check W4W1.CenterNativeBaseBridge.compactBaseHomeomorph_cuspPoint
+#print axioms W4W1.CenterNativeBaseBridge.compactBaseHomeomorph_cuspPoint

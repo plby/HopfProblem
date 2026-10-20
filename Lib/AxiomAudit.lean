@@ -8835,6 +8835,14 @@ is an evidence command rather than library content.
 #print axioms Glue.compactSpace
 #check @Glue.isCompact_compl_range_inl
 #print axioms Glue.isCompact_compl_range_inl
+#check @Glue.lift_injective
+#print axioms Glue.lift_injective
+#check @Glue.lift_surjective
+#print axioms Glue.lift_surjective
+#check @Glue.continuous_lift
+#print axioms Glue.continuous_lift
+#check @Glue.homeomorphOfLift
+#print axioms Glue.homeomorphOfLift
 
 
 /-! ## `Lib.Geometry.Manifold.Gluing.OpenEmbedding` -/
