@@ -63,6 +63,11 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - N15 `Lib/Geometry/Toric/A2/DoubleHomology.lean` (+ helper module `ProjectiveLineHomology.lean`) —
   PARTIAL, 3 of 4 (commit titled 'compute the homology of the double curves'); deferred:
   `thetaHomologyCoordinates`.
+- N16 `Lib/Geometry/Toric/A2/RelativeBoundary.lean` — IN PROGRESS, 4 of 6 committed (commit titled
+  'identify the relative homology of the central fibre'): `fibreRelativeCoordinates`,
+  `fibreRelative_low`, `polygonProductChain`, `paired_boundary_cancellation`. Open:
+  `fibreRelativeCoordinates_generator` (the polygon loop has perimeter degree one; edge lifts and
+  vertex values done, the telescoping sum remains), then `relativeBoundary_zero` from it.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
