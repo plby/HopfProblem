@@ -45,6 +45,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
 - Axioms (`#print axioms` of every output): all 13 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR004 / N04 — total cup ring and algebra pullback
+
+- Commit: `5cebe7fa`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (9): `SingularIntegralCohomology.gradedRing`, `SingularIntegralCohomology.gradedRing_mul`, `SingularIntegralCohomology.gradedRing_one`, `SingularIntegralCohomology.gradedRing_intCast`, `SingularIntegralCohomology.totalPullback`, `SingularIntegralCohomology.totalPullback_of`, `SingularIntegralCohomology.totalPullback_id`, `SingularIntegralCohomology.totalPullback_comp`, `SingularIntegralCohomology.Total`.
+- Notes: GRing record as recorded: mul := cup, one := unitClass, natCast/intCast := scalar multiples of unitClass, gnpow the standard gnpowRec with gnpow_zero'/gnpow_succ' supplied explicitly through @-instances of the multiplication and unit. totalPullback := (DirectSum.toSemiring …).toIntAlgHom over the canonical integer algebra. Helpers: cast_coh_heq, totalPullback_one, totalPullback_mul.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

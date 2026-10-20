@@ -8,14 +8,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR001 / N01 singular objects and evaluation — `0a5eec2f`
 - TR002 / N02 cup descent and categorical representatives — `dd6400c4`
 - TR003 / N03 associativity and the constant unit — `dd687579`
+- TR004 / N04 total cup ring and algebra pullback — `5cebe7fa`
 
 ## In progress
 
-- TR004
+- TR005
 
 ## Next
 
-TR005, TR006, TR007, REUSE-N08, TR009, TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
+TR006, TR007, REUSE-N08, TR009, TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 
