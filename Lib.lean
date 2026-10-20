@@ -597,6 +597,7 @@ import Lib.Topology.Sheaves.OpenRestriction.NearbyEvaluationCompatibility
 import Lib.Topology.Sheaves.OpenRestrictionStalk
 import Lib.Topology.Sheaves.OpenRestriction.NearbyRestrictionGerm
 import Lib.Topology.Sheaves.OpenRestriction.StalkCriterion
+import Lib.Topology.Sheaves.OpenRestriction.SingletonComplement
 import Lib.Topology.Sheaves.StalkwiseSectionRange
 import Lib.Topology.Sheaves.OpenRestriction.Cohomology
 import Lib.Topology.Sheaves.PrincipalCoverLocalSystem
