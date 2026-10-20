@@ -740,6 +740,7 @@ import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
 import Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse
 import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
 import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
+import Lib.Geometry.Toric.A2.Model
 
 /-!
 # Reusable V10 Section 6 library
