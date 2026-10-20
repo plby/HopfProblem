@@ -1758,6 +1758,69 @@ theorem coveringOrientation_local (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Sp
 
 end CoveringLocal
 
+/-! ### The torus orientation from the lattice covering -/
+
+section TorusOrientation
+
+attribute [local instance] _root_.EquivariantQuotientGeometry.latticeTranslation
+
+/-- The integer translations of `ℝ⁴`. -/
+def integerTranslations : Multiplicative (Fin 4 → ℤ) →* (Euclidean4 ≃ₜ Euclidean4) where
+  toFun g := Homeomorph.addRight (fun j => ((Multiplicative.toAdd g) j : ℝ))
+  map_one' := by
+    ext x j
+    simp
+  map_mul' g h := by
+    ext x j
+    simp only [Homeomorph.coe_addRight, Homeomorph.mul_apply, toAdd_mul, Pi.add_apply,
+      Int.cast_add]
+    ring
+
+theorem integerTranslations_apply (g : Multiplicative (Fin 4 → ℤ)) (x : Euclidean4) : integerTranslations g x = x + (fun j => ((Multiplicative.toAdd g) j : ℝ)) :=
+  rfl
+
+/-- The projection `ℝ⁴ → T⁴`. -/
+def euclideanTorusProjection : TopCat.of Euclidean4 ⟶ torus 4 :=
+  TopCat.ofHom ⟨_root_.EquivariantQuotientGeometry.unitTorusMk 4, _root_.EquivariantQuotientGeometry.continuous_unitTorusMk 4⟩
+
+theorem euclideanTorusCover : IsCoveringMap euclideanTorusProjection :=
+  (_root_.EquivariantQuotientGeometry.unitTorusCover 4).isCoveringMap
+
+theorem euclideanTorusSurjective : Function.Surjective euclideanTorusProjection :=
+  _root_.EquivariantQuotientGeometry.unitTorusMk_surjective 4
+
+theorem euclideanTorusDeck (g : Multiplicative (Fin 4 → ℤ)) (x : Euclidean4) : euclideanTorusProjection (integerTranslations g x) = euclideanTorusProjection x :=
+  (_root_.EquivariantQuotientGeometry.unitTorusMk_eq_iff 4 _ _).mpr
+    ⟨Multiplicative.toAdd g, add_comm _ _⟩
+
+theorem euclideanTorusOrbit (x y : Euclidean4) : euclideanTorusProjection x = euclideanTorusProjection y ↔ ∃ g, integerTranslations g x = y := by
+  constructor
+  · intro h
+    obtain ⟨m, hm⟩ := (_root_.EquivariantQuotientGeometry.unitTorusMk_eq_iff 4 y x).mp h.symm
+    exact ⟨Multiplicative.ofAdd m, by rw [integerTranslations_apply, hm, add_comm]; rfl⟩
+  · rintro ⟨g, rfl⟩
+    exact (euclideanTorusDeck g x).symm
+
+/-- The orientation of `T⁴` descended from the Euclidean orientation along the lattice
+covering. -/
+def torusOrientation : Orientation (torus 4) 4 :=
+  by
+    letI : ChartedSpace (Fin 4 → ℝ) (torus 4) := _root_.EquivariantQuotientGeometry.unitTorusAtlas 4
+    exact coveringOrientation 4 (TopCat.of Euclidean4) (torus 4)
+      euclideanTorusProjection euclideanTorusCover euclideanTorusSurjective
+      (Multiplicative (Fin 4 → ℤ)) integerTranslations euclideanTorusDeck
+      (fun x y h => (euclideanTorusOrbit x y).mp h) euclideanOrientation
+      (fun _ x => euclideanOrientation_translation _ x 1)
+
+theorem torusOrientation_local (x : Euclidean4) (k : ℤ) : torusOrientation.localGenerator (euclideanTorusProjection x) k = coveringLocalEquiv 4 euclideanTorusProjection euclideanTorusCover x (euclideanOrientation.localGenerator x k) :=
+  coveringOrientation_local 4 (TopCat.of Euclidean4) (torus 4)
+    euclideanTorusProjection euclideanTorusCover euclideanTorusSurjective
+    (Multiplicative (Fin 4 → ℤ)) integerTranslations euclideanTorusDeck
+    (fun x y h => (euclideanTorusOrbit x y).mp h) euclideanOrientation
+    (fun _ x => euclideanOrientation_translation _ x 1) x k
+
+end TorusOrientation
+
 end OrientedManifoldCohomology
 
 end
