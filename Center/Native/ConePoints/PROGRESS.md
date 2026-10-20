@@ -78,6 +78,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   covering; naturality of evaluation and cup in IntegralRing.lean).
 - B080 (N07i) `086bbf29` — **partial**: `FiniteCWType` in CellularCohomology/Basic.lean; `smooth_finiteCWType`
   returned (R4).
+- B086 (N08e) `10d02748` — AffineQuotient.lean (`ℝⁿ → T/⟨g⟩` is a quotient covering map; deck group `≃* Π`).
+- B087 (N08f) `8c8a9137` — **returned (R5)**, supplied as `endpointEquivOp`/`endpointEquivOp_lift` (`≃* (Pi D)ᵐᵒᵖ`).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -87,11 +89,10 @@ fields signature / visibility / imports / dependencies / representation / destin
   cellular approximation / triangulation; Lib has the Morse cell construction `FiniteCells.Built`.
 - Blocked on register P-1 (not returned): B076 (N07c, unconditional Poincaré duality).
 - Blocked by R2/R4: B081 (N03g: `torusOrientation`, `smooth_finiteCWType`).
+- R5 (Stage 5): N08f `endpointEquiv` — with Mathlib's `FundamentalGroup` multiplication the endpoint map is an
+  anti-isomorphism; corrected form `≃* (Pi D)ᵐᵒᵖ` implemented as `endpointEquivOp`.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B086–B087 (N08e–N08f): the identification of `Π` with the deck group and with `π₁(T/⟨g⟩)`
-  (need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π` through `deckAction`, lifting
-  uniqueness, and the description of the fibre over `π(0)` as the `Π`-orbit of `0`).
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c: transfer of singular chains along finite coverings, needs simplex lifting), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
@@ -108,7 +109,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B086–B087 (N08e–f), B101–B105 (N10f,
+- In ledger order among the free nodes: B101–B105 (N10f,
   N10h, N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).

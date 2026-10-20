@@ -250,6 +250,8 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B080 | N07i | `086bbf29` | **partial**: `IntegralCellularCohomology.FiniteCWType` (the recorded constructor); `OrientedManifoldCohomology.smooth_finiteCWType` returned (R4) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | (a definition of a `Prop`) |
 | B076 | N07c | — | not implemented: blocked on register P-1 (unconditional Poincaré duality; Lib has only `PoincareDuality.IsPoincareDuality`). Not a return. | — | — |
 | B081 | N03g | — | not implemented: `torus_fundamentalClass` names `torusOrientation` (N03f, returned R2) and `space_finiteCWType` needs `smooth_finiteCWType` (R4) or the explicit cells (N29h–i). Blocked. | — | — |
+| B086 | N08e | `10d02748` | `AffineCyclicQuotient.{universalProjection, Deck, deckEquiv, deckEquiv_val}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8806 jobs).` | within bounds |
+| B087 | N08f | `8c8a9137` | **returned (R5)**; supplied in corrected form as `AffineCyclicQuotient.{endpointEquivOp, endpointEquivOp_lift}` (`≃* (Pi D)ᵐᵒᵖ`, lift lemma through `.unop`) | same (`8806 jobs`) | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -282,6 +284,14 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `evaluation_pullback` (`⟨f^*a, z⟩ = ⟨a, f_*z⟩`), `cup_pullback` (`f^*a ∪ f^*b = f^*(a ∪ b)`).
 - The textbook file at the recorded path has changed since the freeze (its SHA-256 is now
   `f9a759c1…`, Stage 1–3 work on R2/R3); this seat works against the frozen ledger only.
+- B086 helpers (AffineQuotient.lean): `universalProjection_apply`, `torusCoe_eq_iff`, `generator_torusCoe`,
+  `generator_zpow_torusCoe`, `deckAction_liftGenerator_zpow`, `universalProjection_eq_iff` (the fibres are the
+  `Π`-orbits), `realCharge` (+ `_add`, `_smul`, `_cast`, `_realMatrix`, `_realMatrix_pow`, `_affineShift`,
+  `_deckAction`), `abs_realCharge_sub_le`, `eq_one_of_small_displacement`, the instance `deckMulAction`
+  (`Π` acts on `ℝⁿ` through `deckAction`), `smul_eq_deckAction`, `isQuotientCoveringMap_universalProjection`
+  (Mathlib `IsQuotientCoveringMap`), `deckAction_mem_deck`, `deckHom`, `deckHom_bijective` (surjectivity by
+  uniqueness of lifts, `IsCoveringMap.eq_of_comp_eq`). `universalProjection` and the carrier of `Deck` are the
+  recorded constructors; the three subgroup obligations recorded as `sorry` in the temporary constructor are proved.
 
 ## Returns
 
@@ -348,6 +358,18 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   theorem; the consumers N07d, N07f, N10a–e, N10i need only finite generation and cellular bounds of
   homology), or route the consumers for `Sᵢ` through the explicit cells (N29h–i) and drop the general node.
   `FiniteCWType` itself is implemented (commit `086bbf29`).
+- **R5 (to Stage 5), node N08f, outputs `AffineCyclicQuotient.endpointEquiv`, `endpointEquiv_lift`,
+  boundary B087.** The recorded `endpointEquiv : FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* Pi D`
+  together with `endpointEquiv_lift` (the image of `[p]` carries `0` to the endpoint of the lift of `p`) cannot be
+  inhabited for a general datum: since `Π` acts freely, `endpointEquiv_lift` determines the map as the endpoint map
+  `e`, and with Mathlib's multiplication of `FundamentalGroup` (`FundamentalGroup.mul_def : p * q = q.trans p`,
+  i.e. `q` first) one has `e (p * q) = e q * e p` (`IsCoveringMap.monodromy_trans_apply`: the lift of `q.trans p`
+  ends at `e q • (lift of p).end`). So `e` is an anti-isomorphism and a `MulEquiv` exists with this lift property
+  only if `Π` is commutative, which fails as soon as `A ≠ 1` (`G t_λ G⁻¹ = t_{Aλ}`). The textbook's
+  "left-loop-first concatenation" is the opposite of Mathlib's convention. Proposed correction: type it as
+  `FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* (Pi D)ᵐᵒᵖ` (Mathlib's
+  `IsQuotientCoveringMap.fundamentalGroupEquiv`) with `deckAction D (endpointEquiv D [p]).unop 0 = x`; implemented in
+  exactly that form as `endpointEquivOp`, `endpointEquivOp_lift` (commit `8c8a9137`). Consumers: N09d, N13d.
 
 ## Final check lines
 
