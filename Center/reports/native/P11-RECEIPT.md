@@ -161,6 +161,29 @@ and `legacyThreefold_isManifold` (the holomorphic transitions `gluingData_transi
 P11a (`ZeroIdentification.openCenter`), P11b (`ZeroIdentification.cap`); see stage 1 above and
 `Center/Native/PLACEHOLDERS.md`.
 
+## Checks at the head (`f0488d50` and the receipt commit)
+
+`lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9733 jobs)`,
+411 probes within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
+`lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9490 jobs)`;
+`lake build Lib.AxiomAudit Shared.Proof.AxiomAudit Unused W4W1.AxiomAudit S6.AxiomAudit` →
+`Build completed successfully (9716 jobs)`, 6,886 probes within the three axioms, no `sorryAx`;
+census `ratchet PASS: 38 <= baseline 1648`; isolation greps (`Lib` imports nothing of
+`Shared/Hopf/Center/W4W1`, `Shared` nothing of `Hopf/Center/W4W1`, `Center` nothing of `Hopf/W4W1`) empty;
+no `sorry`, `axiom`, `opaque`, `native_decide` in any file touched.
+
+## Open items
+
+- P11a, P11b (registered, `PLACEHOLDERS.md`): the two embeddings of `ZeroIdentification`.
+- The unconditional inhabitant through the six-sphere keeps the legacy `W1` (9,589 `Hopf.*`).
+- The old proof's `Hopf/Proof/LCP/{LocalModels,Specialization,PeriodConstruction,AnalyticFillings,
+  GlobalAssembly,BoundaryTopology}.lean` and `FiniteCore.lean` are now the remainders (they import
+  the moved parts); `Hopf/Proof/Shortcuts.lean` and the two corner modules are gone from `Hopf/`.
+  `Hopf.Proof.LCP.CuspFilling` is untouched (0 of it in the closure).
+- The tooling of the moves (the dependency table over `getUsedConstantsAsSet`, the driver around
+  lean-agent-ide's `split_module.py`, the iteration forcing `rfl` simp lemmas and instances) lives
+  in the seat directory `/home/goblin/seats/p11/scratch/` and is not in the repository.
+
 ## Seat notes
 
 - The brief's wrapper pinned the build to cores `20-27` on a 20-core host; the coordinator

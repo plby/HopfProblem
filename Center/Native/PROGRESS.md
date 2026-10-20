@@ -45,7 +45,20 @@ Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`
   retirement.
 
 ## Blocked
-- None.
+- None (P11a, P11b are registered items, not blockers: the native theorem is green with them as
+  hypotheses and unconditionally through the six-sphere).
+
+## Check lines (head of this commit)
+`lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9733 jobs)`,
+411 probes, all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`;
+`lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9490 jobs)`,
+`Mathoverflow1973.mathoverflow_1973` within the three axioms;
+`lake build Lib.AxiomAudit Shared.Proof.AxiomAudit Unused W4W1.AxiomAudit S6.AxiomAudit` →
+`Build completed successfully (9716 jobs)`, 6,886 probes, all within the three axioms, no `sorryAx`;
+`closure_count Center.Native.AnalyticRealization Center.Native.ZeroIdentification.analyticRealization Hopf`
+→ `93801 constants, 0 from modules with prefix Hopf`;
+`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_identification Hopf` → `131913 constants, 0`;
+`scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
 
 ---
 
