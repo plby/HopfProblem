@@ -486,6 +486,127 @@ theorem edgeLift_values :
     (first | rw [v5.2] | rw [v0.2] | rw [v1.2] | rw [v2.2] | rw [v2.1] | rw [v3.1] | rw [v4.1] | rw [v5.1]) <;>
     norm_num
 
+theorem polygonLoop_chainClass :
+    chainClass SingularHomology.CircleTopology.Circle (inducedChain (perimeterHomeo : C(squareEdge, SingularHomology.CircleTopology.Circle)) 1 polygonLoop) =
+      pathClass PeriodTorusHigherHomology.CirclePaths.positiveLoop := by
+  have hk : ∀ k : Fin 6, chainClass SingularHomology.CircleTopology.Circle (simplexChain SingularHomology.CircleTopology.Circle 1 ((perimeterHomeo : C(squareEdge, SingularHomology.CircleTopology.Circle)).comp (edgeSq k))) =
+      pathClass (circPath (edgeLift k 0) (edgeLift k 1)) := fun k =>
+    chainClass_simplex_of_lift _ (edgeLift k) (edgeLift_spec k)
+  obtain ⟨a0, b0, a1, b1, a2, b2, a3, b3, a4, b4, a5, b5⟩ := edgeLift_values
+  rw [polygonLoop, map_sum, map_sum]
+  simp only [map_zsmul, inducedChain_simplex, hk]
+  rw [Fin.sum_univ_six]
+  simp only [show ((0 : Fin 6) : ℕ) = 0 from rfl, show ((1 : Fin 6) : ℕ) = 1 from rfl,
+    show ((2 : Fin 6) : ℕ) = 2 from rfl, show ((3 : Fin 6) : ℕ) = 3 from rfl,
+    show ((4 : Fin 6) : ℕ) = 4 from rfl, show ((5 : Fin 6) : ℕ) = 5 from rfl]
+  norm_num
+  rw [a0, b0, a1, b1, a2, b2, a3, b3, a4, b4, a5, b5]
+  rw [pathClass_circPath_symm (1 : ℝ) (7 / 8), pathClass_circPath_symm (5 / 8 : ℝ) (1 / 2),
+    pathClass_circPath_symm (3 / 8 : ℝ) (1 / 8)]
+  simp only [neg_neg]
+  have t1 := pathClass_circPath_trans 0 (1 / 8) (3 / 8)
+  have t2 := pathClass_circPath_trans 0 (3 / 8) (1 / 2)
+  have t3 := pathClass_circPath_trans 0 (1 / 2) (5 / 8)
+  have t4 := pathClass_circPath_trans 0 (5 / 8) (7 / 8)
+  have t5 := pathClass_circPath_trans 0 (7 / 8) 1
+  have hloop : pathClass (circPath 0 1) = pathClass PeriodTorusHigherHomology.CirclePaths.positiveLoop := by
+    show chainClass _ (pathChain _) = chainClass _ (pathChain _)
+    congr 1
+    apply pathChain_congr
+    intro t
+    rw [circPath_apply, PeriodTorusHigherHomology.CirclePaths.positiveLoop_apply]
+    congr 1; ring
+  rw [← hloop, ← t5, ← t4, ← t3, ← t2, ← t1]
+  abel
+
+theorem polygonLoop_class :
+    ModuleHomology.cycleClass (singularComplex SingularHomology.CircleTopology.Circle) 1
+      (ModuleHomology.mapCycles (singularChainMap (perimeterHomeo : C(squareEdge, SingularHomology.CircleTopology.Circle))) 1 polygonLoopCycle) =
+      loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop := by
+  apply homologyToChainClass_injective SingularHomology.CircleTopology.Circle
+  rw [homologyToChainClass_loopHomologyClass, ← polygonLoop_chainClass]
+  have h := homologyToChainClass_cycleClass SingularHomology.CircleTopology.Circle
+    (ModuleHomology.mapCycles (singularChainMap (perimeterHomeo : C(squareEdge, SingularHomology.CircleTopology.Circle))) 1 polygonLoopCycle)
+  exact h.trans (congrArg _ (ModuleHomology.mapCycles_val _ 1 polygonLoopCycle))
+
 end Model
+
+theorem fibreRelativeCoordinates_generator [ModelHypotheses] (n : ℕ)
+  (a : SingularMayerVietoris.ModuleHomology.Cycle (SingularChains.singularComplex Tf) n) :
+  ∃ h, fibreRelativeCoordinates n (relativeClass doubleLocus (n+2) (polygonProductChain n a.1) h) =
+    SingularMayerVietoris.ModuleHomology.cycleClass (SingularChains.singularComplex Tf) n a := by
+  have hcyc := ModuleHomology.cycle_condition _ n a
+  set c := SingularHomology.crossProductTriangle Hexagon Tf n polygonChain a.1 with hcdef
+  let Φ : C(Hexagon × Tf, (unitInterval × unitInterval) × Tf) := (polygonSquareProd : C(Hexagon × Tf, (unitInterval × unitInterval) × Tf))
+  -- the square side
+  have hcsq : ((singularComplex ((unitInterval × unitInterval) × Tf)).d (n + 2) (n + 1)).hom
+      (inducedChain Φ (n + 2) c) =
+      inducedChain (squareEdgeProd Tf) (n + 1) (SingularHomology.crossProductEdge squareEdge Tf n
+        polygonLoopCycle.1 a.1) := by
+    rw [← inducedChain_boundary, hcdef, SingularHomology.crossProductTriangle_boundary_of_right_cycle n _ _ hcyc]
+    show inducedChain ((polygonSquare : C(Hexagon, unitInterval × unitInterval)).prodMap (ContinuousMap.id Tf)) (n + 1)
+      (SingularHomology.crossProductEdge Hexagon Tf n (((singularComplex Hexagon).d 2 1).hom polygonChain) a.1) =
+      inducedChain ((subtypeInclusion squareEdge).prodMap (ContinuousMap.id Tf)) (n + 1)
+        (SingularHomology.crossProductEdge squareEdge Tf n polygonLoop a.1)
+    rw [SingularHomology.crossProductEdge_natural, SingularHomology.crossProductEdge_natural, polygonLoop_val]
+  obtain ⟨hasq, hgen⟩ := squareRelative_of_loop Tf n _ polygonLoopCycle a polygonLoop_class hcsq
+  -- the polygon side
+  let g : C(squareBoundary Tf, {x : Hexagon × Tf | x.1 ∈ boundaryHex}) :=
+    ⟨fun x => ⟨(polygonSquare.symm x.1.1, x.1.2), by
+      show polygonSquare.symm x.1.1 ∈ boundaryHex
+      rw [mem_boundaryHex_iff_square, Homeomorph.apply_symm_apply]; exact x.2⟩, by fun_prop⟩
+  have hginc : (inclusion {x : Hexagon × Tf | x.1 ∈ boundaryHex}).comp g =
+      (polygonSquareProd.symm : C((unitInterval × unitInterval) × Tf, Hexagon × Tf)).comp
+        (inclusion (squareBoundary Tf)) := rfl
+  have hzhex : ((singularChainMap (inclusion {x : Hexagon × Tf | x.1 ∈ boundaryHex})).f (n + 1)).hom
+      (inducedChain g (n + 1) (inducedChain (squareEdgeInclusion Tf) (n + 1)
+        (SingularHomology.crossProductEdge squareEdge Tf n polygonLoopCycle.1 a.1))) =
+      ((singularComplex (Hexagon × Tf)).d (n + 2) (n + 1)).hom c := by
+    show inducedChain _ (n + 1) (inducedChain g (n + 1) _) = _
+    rw [inducedChain_comp_apply, hginc, ← inducedChain_comp_apply, inducedChain_comp_apply (squareEdgeInclusion Tf),
+      inclusion_comp_squareEdgeInclusion, ← hcsq, ← inducedChain_boundary, inducedChain_comp_apply]
+    have : (polygonSquareProd.symm : C((unitInterval × unitInterval) × Tf, Hexagon × Tf)).comp Φ =
+        ContinuousMap.id _ := by ext1 x; exact polygonSquareProd.symm_apply_apply x
+    rw [this, inducedChain_id]; rfl
+  have hhex := relative_cycle_of_boundary {x : Hexagon × Tf | x.1 ∈ boundaryHex} (n + 1) c _ hzhex
+  -- the central fibre side
+  have hW : ((RelativeComplex doubleLocus).d (n + 2) (n + 1)).hom
+      (((cokernel.π (singularChainMap (inclusion doubleLocus))).f (n + 2)).hom (polygonProductChain n a.1)) = 0 :=
+    relative_cycle_of_boundary doubleLocus (n + 1) _ 0 (by rw [map_zero, paired_boundary_cancellation])
+  refine ⟨hW, ?_⟩
+  obtain ⟨h1, e1⟩ := relativeMap_relativeClass polarQ _ _ polarQ_mapsTo (n + 2) c hhex
+  obtain ⟨h2, e2⟩ := relativeMap_relativeClass Φ _ _ (fun x hx => (mem_polygonBoundary_iff x).mp hx) (n + 2) c hhex
+  have eW : relativeClass doubleLocus (n + 2) (polygonProductChain n a.1) hW =
+      relativeClass doubleLocus (n + 2) (inducedChain polarQ (n + 2) c) h1 := relativeClass_congr _ _ rfl _ _
+  show squareRelativeEquiv Tf n ((LinearEquiv.ofBijective _ (polygonSquare_relativeMap_bijective (n + 2)))
+    ((LinearEquiv.ofBijective _ (polarQ_relativeMap_bijective (n + 2))).symm
+      (relativeClass doubleLocus (n + 2) (polygonProductChain n a.1) hW))) = _
+  rw [eW, ← e1, LinearEquiv.ofBijective_symm_apply_apply, LinearEquiv.ofBijective_apply]
+  rw [show relativeMap (polygonSquareProd : C(Hexagon × Tf, (unitInterval × unitInterval) × Tf))
+      {x : Hexagon × Tf | x.1 ∈ boundaryHex} (squareBoundary Tf) (fun x hx => (mem_polygonBoundary_iff x).mp hx) (n + 2)
+      (relativeClass _ (n + 2) c hhex) = _ from e2]
+  rw [relativeClass_congr _ _ rfl h2 hasq, hgen]
+
+theorem relativeBoundary_zero [ModelHypotheses] (n : ℕ) : relativeBoundary doubleLocus n = 0 := by
+  ext x
+  rw [LinearMap.zero_apply]
+  cases n with
+  | zero =>
+    have := fibreRelative_low.2
+    rw [Subsingleton.elim x 0, map_zero]
+  | succ m =>
+    obtain ⟨a, ha⟩ := ModuleHomology.cycleClass_surjective _ m (fibreRelativeCoordinates m x)
+    obtain ⟨h, hg⟩ := fibreRelativeCoordinates_generator m a
+    have hx : x = relativeClass doubleLocus (m + 2) (polygonProductChain m a.1) h :=
+      (fibreRelativeCoordinates m).injective (hg.trans ha).symm
+    subst hx
+    have hz : ((singularChainMap (inclusion doubleLocus)).f (m + 1)).hom
+        (0 : ModuleHomology.Cycle (singularComplex doubleLocus) (m + 1)).1 =
+        ((singularComplex W).d (m + 2) (m + 1)).hom (polygonProductChain m a.1) := by
+      rw [paired_boundary_cancellation]; exact map_zero _
+    have hδ := SingularHomology.connectingMap_cycleClass (relativeSequence_shortExact doubleLocus) (m + 1)
+      (ModuleHomology.mkCycle (RelativeComplex doubleLocus) (m + 2) _ h) (polygonProductChain m a.1) rfl 0 hz
+    show connectingMap (relativeSequence_shortExact doubleLocus) (m + 1) (ModuleHomology.cycleClass _ (m + 2) _) = 0
+    rw [hδ, map_zero]
 
 end Geometry.Toric.A2

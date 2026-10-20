@@ -696,3 +696,22 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   completed successfully (8807 jobs)`; probe of the two outputs within the standard axioms
   (`scratch/b12b.log`).
 
+### B16 — N16, vanishing of the relative connecting maps (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/RelativeBoundary.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs: all 6. `fibreRelativeCoordinates`: `H_{n+2}(W, D) ≅ H_{n+2}(H × T_f, ∂H × T_f)` (polar
+  quotient; good pairs and `polygon_quotientHomeo`) `≅ H_{n+2}(I² × T_f, ∂I² × T_f)` (the radial
+  homeomorphism of the polygon with the square; `relativeMap_bijective_of_homeomorph`) `≅ H_n(T_f)`
+  (`squareRelativeEquiv`); `fibreRelative_low` likewise. `paired_boundary_cancellation`:
+  `polarQ ∘ (edge_{k+3} × id) = polarQ ∘ (edge_k × id)` (deck pairing, `normalization_polar_deck`)
+  and the signs `(-1)^{k+1}` are opposite. Generator: `squareRelative_of_loop` evaluates the square
+  equivalence on any relative cycle whose boundary is a loop of perimeter class one times `a`; the
+  polygon loop has class one — the six edges lie on the sides `X = -1, Y - X = 1, Y = 1, X = 1,
+  Y - X = -1, Y = -1` (fixed exceptional coordinates), each lifts continuously along one branch of the
+  perimeter coordinate, and the vertex values `1, 7/8, 5/8, 1/2, 3/8, 1/8, 0` telescope to the
+  positive loop. `relativeBoundary_zero`: every class is a generator, whose boundary chain is zero.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.RelativeBoundary` — `Build completed
+  successfully (8808 jobs)`; probe `scratch/probe_N16.lean`, 6 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b16.log`).
+
