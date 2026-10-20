@@ -103,6 +103,16 @@ theorem cochainFunctional_add (X : TopCat.{0}) (n : ℕ)
     cochainFunctional X n (φ + ψ) = cochainFunctional X n φ + cochainFunctional X n ψ :=
   LinearMap.ext fun _ => rfl
 
+theorem cochainFunctional_sub (X : TopCat.{0}) (n : ℕ)
+    (φ ψ : (SingularCochains.complex X intCoeff).X n) :
+    cochainFunctional X n (φ - ψ) = cochainFunctional X n φ - cochainFunctional X n ψ :=
+  LinearMap.ext fun _ => rfl
+
+/-- Two cochains with the same values are equal. -/
+theorem cochain_ext (X : TopCat.{0}) (n : ℕ) {φ ψ : (SingularCochains.complex X intCoeff).X n}
+    (h : ∀ c, cochainFunctional X n φ c = cochainFunctional X n ψ c) : φ = ψ :=
+  AddMonoidHom.ext h
+
 /-- A cocycle is a closed functional on chains. -/
 theorem isClosedFunctional_cochainFunctional (X : TopCat.{0}) (n : ℕ)
     (φ : Cocycle (SingularCochains.complex X intCoeff) n) :
