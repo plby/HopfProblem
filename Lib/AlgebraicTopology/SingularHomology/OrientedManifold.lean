@@ -1505,6 +1505,149 @@ theorem coveringLocalEquiv_naturality (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [
   rw [relativeHomologyEquiv_relativeMap]
   exact (sheetLocalMap_naturality p.hom F H h hV hinj hFV hinj' x hx rfl (h x) hmF hmH n _).symm
 
+/-- The local map of a covering is invariant under deck homeomorphisms. -/
+theorem localCoverMapAt_deck (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : X ⟶ Y)
+    (hp : IsCoveringMap p) (F : X ≃ₜ X) (hF : ∀ x, p (F x) = p x) (x : X) (y : Y) (hxy : p x = y)
+    (a : relativeHomology X ({x}ᶜ) n) :
+    localCoverMapAt n p hp (F x) y ((hF x).trans hxy) (homeomorphLocalMap n F x a) =
+      localCoverMapAt n p hp x y hxy a := by
+  set V := (coverSheet hp x).source
+  have hV : IsOpen V := (coverSheet hp x).open_source
+  have hxV : x ∈ V := mem_coverSheet hp x
+  have hinj : Set.InjOn p V := coverSheet_injOn hp x
+  have hgV : IsOpen (F '' V) := F.isOpenMap V hV
+  have hinj' : Set.InjOn p (F '' V) := by
+    rintro _ ⟨v, hv, rfl⟩ _ ⟨w, hw, rfl⟩ h
+    exact congrArg F (hinj hv hw ((hF v).symm.trans (h.trans (hF w))))
+  have hmaps : Set.MapsTo (F : C(X, X)) ({x}ᶜ) ({F x}ᶜ) := homeomorph_mapsTo_compl_singleton F x
+  have hA := relativeHomologyEquiv_relativeMap ({x}ᶜ) ({F x}ᶜ)
+    (TopCat.ofHom ⟨F, F.continuous⟩) hmaps n a
+  rw [localCoverMapAt_apply n p hp (F x) y _ hgV hinj' ⟨x, hxV, rfl⟩,
+    localCoverMapAt_apply n p hp x y hxy hV hinj hxV, homeomorphLocalMap, hA]
+  congr 1
+  exact sheetLocalMap_homeomorph p.hom F hF hV hinj hgV hinj' x hxV (F x) rfl hmaps hxy _ n _
+
+section CoveringOrientation
+
+variable (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
+    [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+    (p : X ⟶ Y) (hp : IsCoveringMap p) (hs : Function.Surjective p)
+    (Γ : Type) [Group Γ] (ρ : Γ →* (X ≃ₜ X))
+    (hdeck : ∀ g x, p (ρ g x) = p x)
+    (horbit : ∀ x x', p x = p x' → ∃ g, ρ g x = x')
+    (oX : Orientation X n)
+    (hpres : ∀ g x, homeomorphLocalMap n (ρ g) x (oX.localGenerator x 1) = oX.localGenerator (ρ g x) 1)
+
+omit [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y] in
+include hpres horbit hdeck in
+/-- The image of a local generator under the local map of the covering does not depend on the
+lift. -/
+theorem localCoverMapAt_generator (x x' : X) (y : Y) (hxy : p x = y) (hx'y : p x' = y) (k : ℤ) :
+    localCoverMapAt n p hp x' y hx'y (oX.localGenerator x' k) =
+      localCoverMapAt n p hp x y hxy (oX.localGenerator x k) := by
+  obtain ⟨g, rfl⟩ := horbit x x' (hxy.trans hx'y.symm)
+  have hk : ∀ z : X, oX.localGenerator z k = k • oX.localGenerator z 1 := by
+    intro z
+    rw [← map_zsmul, smul_eq_mul, mul_one]
+  rw [hk, hk, map_zsmul, map_zsmul, ← hpres g x]
+  congr 1
+  exact localCoverMapAt_deck n p hp (ρ g) (hdeck g) x y hxy _
+
+/-- The local generators of the descended orientation, through a chosen lift. -/
+def coveringLocalGenerator (y : Y) : ℤ ≃ₗ[ℤ] relativeHomology Y ({y}ᶜ) n :=
+  (oX.localGenerator (hs y).choose).trans (localCoverMapAt n p hp _ y (hs y).choose_spec)
+
+omit [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y] in
+include hpres horbit hdeck in
+theorem coveringLocalGenerator_eq (x : X) (y : Y) (hxy : p x = y) (k : ℤ) :
+    coveringLocalGenerator n X Y p hp hs oX y k =
+      localCoverMapAt n p hp x y hxy (oX.localGenerator x k) :=
+  localCoverMapAt_generator n X Y p hp Γ ρ hdeck horbit oX hpres x _ y hxy _ k
+
+/-- The orientation of the base of a covering by a group of deck homeomorphisms transitive on the
+fibres, descended from an invariant orientation of the total space. -/
+def coveringOrientation (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
+    [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+    (p : X ⟶ Y) (hp : IsCoveringMap p) (hs : Function.Surjective p)
+    (Γ : Type) [Group Γ] (ρ : Γ →* (X ≃ₜ X))
+    (hdeck : ∀ g x, p (ρ g x) = p x)
+    (horbit : ∀ x x', p x = p x' → ∃ g, ρ g x = x')
+    (oX : Orientation X n)
+    (hpres : ∀ g x, homeomorphLocalMap n (ρ g) x (oX.localGenerator x 1) = oX.localGenerator (ρ g x) 1) : Orientation Y n where
+  localGenerator := coveringLocalGenerator n X Y p hp hs oX
+  compatible y := by
+    have hLC := locallyCompactSpace_of_charted n X
+    set q := p with hq_def
+    set x := (hs y).choose with hx_def
+    have hxy : q x = y := (hs y).choose_spec
+    obtain ⟨U, hxU, c, hc⟩ := oX.compatible x
+    set V := (coverSheet hp x).source with hV_def
+    have hV : IsOpen V := (coverSheet hp x).open_source
+    have hxV : x ∈ V := mem_coverSheet hp x
+    have hinj : Set.InjOn q V := coverSheet_injOn hp x
+    obtain ⟨K, hK, hKc, hKUV⟩ :=
+      exists_mem_nhds_isClosed_subset ((U.isOpen.inter hV).mem_nhds ⟨hxU, hxV⟩)
+    have hKU : K ⊆ U := fun z hz => (hKUV hz).1
+    have hKV : K ⊆ V := fun z hz => (hKUV hz).2
+    have hqopen : IsOpenMap q := hp.isOpenMap
+    refine ⟨⟨q '' interior K, hqopen _ isOpen_interior⟩,
+      ⟨x, mem_interior_iff_mem_nhds.mpr hK, hxy⟩, ?_⟩
+    have hUK : (U : Set X)ᶜ ⊆ Kᶜ := Set.compl_subset_compl.mpr hKU
+    set c' := relativeHomologyEquiv X (U : Set X)ᶜ n c with hc'
+    set c₁ := restriction hUK n c' with hc₁
+    have hcover : Kᶜ ∪ V = Set.univ := ManifoldOrientation.compl_union_eq_univ_of_subset hKV
+    set exc := excisionEquiv Kᶜ V hKc.isOpen_compl hV hcover n with hexc
+    set c₂ := exc.symm c₁ with hc₂
+    have hmapsK : Set.MapsTo (sheetMap q.hom V) (trace Kᶜ V) ((q '' K)ᶜ) := by
+      intro v hv hv'
+      obtain ⟨k, hk, hkv⟩ := hv'
+      exact hv ((hinj (hKV hk) v.property hkv) ▸ hk)
+    set c₃ := relativeHomologyMap (sheetMap q.hom V) hmapsK n c₂ with hc₃
+    have hKint : (q '' K)ᶜ ⊆ (q '' interior K)ᶜ :=
+      Set.compl_subset_compl.mpr (Set.image_mono interior_subset)
+    refine ⟨(relativeHomologyEquiv _ _ n).symm (restriction hKint n c₃), ?_⟩
+    rintro ⟨z, w, hw, rfl⟩
+    have hwK : w ∈ K := interior_subset hw
+    have hwV : w ∈ V := hKV hwK
+    have hwU : w ∈ U := hKU hwK
+    have hz : (q '' interior K)ᶜ ⊆ ({q w}ᶜ : Set _) := by
+      intro z hz hz'
+      exact hz ⟨w, hw, (Set.mem_singleton_iff.mp hz').symm⟩
+    change relativeRestriction _ _ _ hz n _ = coveringLocalGenerator n X Y p hp hs oX (q w) 1
+    rw [coveringLocalGenerator_eq n X Y p hp hs Γ ρ hdeck horbit oX hpres w (q w) rfl,
+      localCoverMapAt_apply n q hp w (q w) rfl hV hinj hwV]
+    apply (relativeHomologyEquiv _ ({q w}ᶜ) n).injective
+    rw [relativeHomologyEquiv_relativeRestriction, LinearEquiv.apply_symm_apply]
+    simp only [TopologicalSpace.Opens.coe_mk]
+    rw [LinearEquiv.apply_symm_apply, restriction_restriction hKint hz n c₃]
+    have hUw : (U : Set X)ᶜ ⊆ {w}ᶜ := fun z hz hz' => hz (Set.mem_singleton_iff.mp hz' ▸ hwU)
+    have hw1 : relativeHomologyEquiv X ({w}ᶜ) n (oX.localGenerator w 1) = restriction hUw n c' :=
+      (congrArg (relativeHomologyEquiv X ({w}ᶜ) n) (hc ⟨w, hwU⟩).symm).trans
+        (relativeHomologyEquiv_relativeRestriction X (U : Set X)ᶜ ({w}ᶜ) hUw n c)
+    rw [hw1]
+    have hKw : trace Kᶜ V ⊆ {(⟨w, hwV⟩ : V)}ᶜ := fun v hv hv' =>
+      hv (by rw [Set.mem_singleton_iff] at hv'; rw [hv']; exact hwK)
+    have hKw' : Kᶜ ⊆ {w}ᶜ := fun z hz hz' => hz (Set.mem_singleton_iff.mp hz' ▸ hwK)
+    rw [hc₃, restriction_relativeHomologyMap (sheetMap q.hom V) hKw (hKint.trans hz) hmapsK
+      (sheetMap_mapsTo q.hom hinj ⟨w, hwV⟩ rfl) n c₂,
+      ← restriction_restriction hUK hKw' n c', ← hc₁,
+      ← exc.apply_symm_apply c₁, ← hc₂, hexc, excisionEquiv_apply,
+      restriction_relativeHomologyMap (subtypeInclusion V) hKw hKw' _
+        (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton (⟨w, hwV⟩ : V)) n c₂]
+    exact (sheetLocalMap_sheetInclusionMap q.hom hV hinj ⟨w, hwV⟩ rfl n _).symm
+
+end CoveringOrientation
+
+theorem coveringOrientation_local (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
+    [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+    (p : X ⟶ Y) (hp : IsCoveringMap p) (hs : Function.Surjective p)
+    (Γ : Type) [Group Γ] (ρ : Γ →* (X ≃ₜ X))
+    (hdeck : ∀ g x, p (ρ g x) = p x)
+    (horbit : ∀ x x', p x = p x' → ∃ g, ρ g x = x')
+    (oX : Orientation X n)
+    (hpres : ∀ g x, homeomorphLocalMap n (ρ g) x (oX.localGenerator x 1) = oX.localGenerator (ρ g x) 1) (x : X) (k : ℤ) : (coveringOrientation n X Y p hp hs Γ ρ hdeck horbit oX hpres).localGenerator (p x) k = coveringLocalEquiv n p hp x (oX.localGenerator x k) :=
+  coveringLocalGenerator_eq n X Y p hp hs Γ ρ hdeck horbit oX hpres x (p x) rfl k
+
 end CoveringLocal
 
 end OrientedManifoldCohomology
