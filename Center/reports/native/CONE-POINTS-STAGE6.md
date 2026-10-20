@@ -523,3 +523,11 @@ Continuation, run at head `01c22042` (all code commits of the continuation; the 
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
 - Isolation greps: no `Lib` file imports `Shared`/`Hopf`/`Center`/`W4W1`; `Hopf/` untouched; no `sorry`, `axiom`,
   `opaque`, `native_decide` in touched `.lean` files.
+
+Root registration, commit `33b4fdcb` ("chore(root): register the cone-points packet modules in Lib.lean and Center.lean"):
+16 Lib modules appended to `Lib.lean`, 6 `Center.Native.FinitePoint*` modules appended to `Center.lean`
+(in creation order, after the existing imports). With them registered:
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9799 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9548 jobs).`
+- Isolation greps (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center, Center → Hopf, including the root files): all `0`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
