@@ -100,19 +100,19 @@ fields signature / visibility / imports / dependencies / representation / destin
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
-- R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`.
+- R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`; resolved by the re-freeze (N03fa–N03fs), implemented.
 - R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
 - R4 (Stages 1–3 or Stage 5 re-typing): N07i `smooth_finiteCWType` — classical finite CW structure needs
   cellular approximation / triangulation; Lib has the Morse cell construction `FiniteCells.Built`.
 - Blocked on register P-1 (not returned): B076 (N07c, unconditional Poincaré duality).
-- Blocked by R2/R4: B081 (N03g: `torusOrientation`, `smooth_finiteCWType`).
+- Blocked by R4: B081 (N03g: consumes `smooth_finiteCWType`; `torusOrientation` now exists).
 - R5 (Stage 5): N08f `endpointEquiv` — with Mathlib's `FundamentalGroup` multiplication the endpoint map is an
   anti-isomorphism; corrected form `≃* (Pi D)ᵐᵒᵖ` implemented as `endpointEquivOp`.
 - R6 (Stages 1–3): N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l — characteristic classes, Steenrod squares,
   mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B018a–B018s, B018 (N03fa–N03fs, N03f; unblocked by the re-freeze), B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B197–B204 (N23, group
+- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B197–B204 (N23, group
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
@@ -124,11 +124,10 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a–B018s and B018 done (the R2 packet is complete); next B081 (N03g) and B197 onward.
+- None (the R2 packet B018a–B018s, B018 is complete); next B197 (N23a).
 
 ## Next
-- The re-frozen ledger (SHA-256 `eb598e20…`) adds N03fa–N03fs (B018a–B018s) and unblocks N03f (R2 resolved): next
-  after N22 are B018a–B018s and B018, then in ledger order: B197–B219 (N23–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- In ledger order: B197–B219 (N23–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
