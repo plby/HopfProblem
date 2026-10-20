@@ -570,6 +570,264 @@ theorem chart_projection (ℓ : ℤ) (i : Fin 2) (r : Radius i) (z : disc i r) (
       (baseMk z.val : CompactBase) :=
   rfl
 
+/-! ## The central fibre -/
+
+abbrev Fibre (ℓ : ℤ) (i : Fin 2) : Type :=
+  toricProjection ℓ ⁻¹' {basePoint i}
+
+/-- The central slice `({pᵢ} × T⁴)/C` of the chart source. -/
+def centralSubset (i : Fin 2) (r : Radius i) : Set (ChartSource i r) :=
+  Set.range (fun x : Torus 4 => Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)) (⟨point i,Metric.mem_ball_self r.property.1⟩,x))
+
+/-- A point of `ℍ` in the disc over the base point is a stabiliser translate of `pᵢ`. -/
+theorem exists_factor_smul_of_baseMk_eq (i : Fin 2) (r : Radius i) {z : ℍ} (hz : z ∈ disc i r)
+    (h : (baseMk z : CompactBase) = basePoint i) :
+    ∃ c : Multiplicative (ZMod (order i)), factor i c • point i = z := by
+  obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.mp (Quotient.exact (OnePoint.coe_injective h))
+  have hg' : g • point i = z := hg
+  have hgs : g ∈ MulAction.stabilizer Γ (point i) :=
+    mem_stabilizer_of_smul_mem_disc i r (point_mem_disc i r) (hg' ▸ hz)
+  obtain ⟨c, hc⟩ := factor_surjective_stabilizer i ⟨g, hgs⟩
+  exact ⟨c, by rw [hc]; exact hg'⟩
+
+theorem mem_centralSubset_of_chart_mem (ℓ : ℤ) (i : Fin 2) (r : Radius i) (a : ChartSource i r)
+    (ha : (chart ℓ i r a).val ∈ toricProjection ℓ ⁻¹' {basePoint i}) : a ∈ centralSubset i r := by
+  induction a using Quotient.inductionOn' with
+  | h p =>
+  obtain ⟨z, x⟩ := p
+  have h : (baseMk z.val : CompactBase) = basePoint i := ha
+  obtain ⟨c, hc⟩ := exists_factor_smul_of_baseMk_eq i r z.property h
+  refine ⟨c⁻¹ • x, Quotient.sound (MulAction.orbitRel_apply.mpr ⟨c⁻¹, Prod.ext (Subtype.ext ?_) rfl⟩)⟩
+  show factor i c⁻¹ • z.val = point i
+  rw [map_inv, inv_smul_eq_iff, hc]
+
+theorem chart_centralSubset_mem (ℓ : ℤ) (i : Fin 2) (r : Radius i) (a : centralSubset i r) :
+    (chart ℓ i r a.val).val ∈ toricProjection ℓ ⁻¹' {basePoint i} := by
+  obtain ⟨a, x, rfl⟩ := a
+  exact rfl
+
+/-- The chart restricted to the central slice is a homeomorphism onto the central fibre. -/
+def centralFibreHomeo (ℓ : ℤ) (i : Fin 2) (r : Radius i) : centralSubset i r ≃ₜ Fibre ℓ i where
+  toFun a := ⟨(chart ℓ i r a.val).val, chart_centralSubset_mem ℓ i r a⟩
+  invFun w := ⟨(chart ℓ i r).symm ⟨w.val, by
+      show toricProjection ℓ w.val ∈ baseDisc i r
+      rw [show toricProjection ℓ w.val = basePoint i from w.property]
+      exact baseDisc_center i r⟩,
+    mem_centralSubset_of_chart_mem ℓ i r _ (by
+      show toricProjection ℓ (chart ℓ i r ((chart ℓ i r).symm ⟨w.val, _⟩)).val = basePoint i
+      rw [Homeomorph.apply_symm_apply]
+      exact w.property)⟩
+  left_inv a := Subtype.ext (by
+    show (chart ℓ i r).symm ⟨(chart ℓ i r a.val).val, _⟩ = a.val
+    exact (chart ℓ i r).symm_apply_apply a.val)
+  right_inv w := Subtype.ext (by
+    show (chart ℓ i r ((chart ℓ i r).symm ⟨w.val, _⟩)).val = w.val
+    rw [Homeomorph.apply_symm_apply])
+  continuous_toFun :=
+    (continuous_subtype_val.comp ((chart ℓ i r).continuous.comp continuous_subtype_val)).subtype_mk _
+  continuous_invFun :=
+    ((chart ℓ i r).symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
+
+theorem centralFibreHomeo_val (ℓ : ℤ) (i : Fin 2) (r : Radius i) (x : centralSubset i r) : (centralFibreHomeo ℓ i r x).val = (chart ℓ i r x.val).val :=
+  rfl
+
+/-! ## The fibre over the cone point as the quotient of the torus -/
+
+theorem fibreAt_point_mem_fibre (ℓ : ℤ) (i : Fin 2) (x : Torus 4) :
+    Center.Native.fibreAt ℓ (point i) x ∈ toricProjection ℓ ⁻¹' {basePoint i} :=
+  rfl
+
+theorem fibreAt_point_cyclicAction (ℓ : ℤ) (i : Fin 2) (c : Multiplicative (ZMod (order i))) (x : Torus 4) :
+    Center.Native.fibreAt ℓ (point i) (cyclicAction i c x) = Center.Native.fibreAt ℓ (point i) x := by
+  have h : factor i c • point i = point i := factor_mem_stabilizer i c
+  rw [← torusAction_factor]
+  calc Center.Native.fibreAt ℓ (point i) (paperData.torusAction (factor i c) x)
+      = Center.Native.fibreAt ℓ (factor i c • point i) (paperData.torusAction (factor i c) x) := by
+        rw [h]
+    _ = Center.Native.fibreAt ℓ (point i) x := fibreAt_smul ℓ _ _ _
+
+/-- The map `Sᵢ → F_{ℓ,i}`, `[x] ↦ [(pᵢ, x)]`. -/
+def fibreMap (ℓ : ℤ) (i : Fin 2) : Space i → Fibre ℓ i :=
+  Quotient.lift (fun x : Torus 4 => (⟨Center.Native.fibreAt ℓ (point i) x, fibreAt_point_mem_fibre ℓ i x⟩ : Fibre ℓ i))
+    (by
+      intro x y hxy
+      obtain ⟨c, hc⟩ := MulAction.orbitRel_apply.mp hxy
+      apply Subtype.ext
+      show Center.Native.fibreAt ℓ (point i) x = Center.Native.fibreAt ℓ (point i) y
+      rw [← hc]
+      exact fibreAt_point_cyclicAction ℓ i c y)
+
+theorem fibreMap_orbit (ℓ : ℤ) (i : Fin 2) (x : Torus 4) :
+    (fibreMap ℓ i (orbitMap i x)).val = Center.Native.fibreAt ℓ (point i) x :=
+  rfl
+
+theorem fibreMap_continuous (ℓ : ℤ) (i : Fin 2) : Continuous (fibreMap ℓ i) :=
+  continuous_quot_lift _ ((continuous_fibreAt ℓ (point i)).subtype_mk _)
+
+theorem fibreMap_injective (ℓ : ℤ) (i : Fin 2) : Function.Injective (fibreMap ℓ i) := by
+  intro a b hab
+  induction a using Quotient.inductionOn' with
+  | h x =>
+  induction b using Quotient.inductionOn' with
+  | h y =>
+  have h : closedLocalTriv ℓ Set.univ (⟨point i, Set.mem_univ _⟩, x) =
+      closedLocalTriv ℓ Set.univ (⟨point i, Set.mem_univ _⟩, y) := by
+    rw [closedLocalTriv_eq_fibreAt, closedLocalTriv_eq_fibreAt]
+    exact congrArg Subtype.val hab
+  obtain ⟨g, hg1, hg2⟩ := exists_of_closedLocalTriv_eq ℓ _ h
+  have hgs : g ∈ MulAction.stabilizer Γ (point i) := hg1
+  obtain ⟨c, hc⟩ := factor_surjective_stabilizer i ⟨g, hgs⟩
+  apply Quotient.sound
+  refine MulAction.orbitRel_apply.mpr ⟨c, ?_⟩
+  change cyclicAction i c y = x
+  rw [← torusAction_factor, hc]
+  exact hg2
+
+theorem fibreMap_surjective (ℓ : ℤ) (i : Fin 2) : Function.Surjective (fibreMap ℓ i) := by
+  intro w
+  have hw : w.val ∈ Set.range (closedLocalTriv ℓ Set.univ) := by
+    rw [range_closedLocalTriv]
+    exact ⟨baseMk (point i), ⟨point i, Set.mem_univ _, rfl⟩, w.property.symm⟩
+  obtain ⟨⟨u, x⟩, hux⟩ := hw
+  have hb : (baseMk u.val : CompactBase) = basePoint i := by
+    rw [← w.property, ← hux]
+    rfl
+  obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.mp (Quotient.exact (OnePoint.coe_injective hb))
+  have hg' : g • point i = u.val := hg
+  refine ⟨orbitMap i (paperData.torusAction g⁻¹ x), Subtype.ext ?_⟩
+  rw [fibreMap_orbit, ← hux, closedLocalTriv_eq_fibreAt]
+  show Center.Native.fibreAt ℓ (point i) (paperData.torusAction g⁻¹ x) = Center.Native.fibreAt ℓ u.val x
+  rw [← hg', ← fibreAt_smul ℓ g (point i) (paperData.torusAction g⁻¹ x)]
+  congr 1
+  rw [← Equiv.Perm.mul_apply, ← map_mul, mul_inv_cancel, map_one]
+  rfl
+
+/-- The fibre over the cone point is the quotient `Sᵢ = T⁴/Cᵢ`. -/
+def fibreHomeo (ℓ : ℤ) (i : Fin 2) : Space i ≃ₜ Fibre ℓ i :=
+  Continuous.homeoOfEquivCompactToT2
+    (f := Equiv.ofBijective (fibreMap ℓ i) ⟨fibreMap_injective ℓ i, fibreMap_surjective ℓ i⟩)
+    (fibreMap_continuous ℓ i)
+
+theorem fibreHomeo_orbit (ℓ : ℤ) (i : Fin 2) (x : Torus 4) :
+    (fibreHomeo ℓ i (orbitMap i x)).val = Center.Native.fibreAt ℓ (point i) x :=
+  rfl
+
+/-! ## The central square -/
+
+def fibreInclusion (ℓ : ℤ) (i : Fin 2) (r : Radius i) : C(Fibre ℓ i, Neighborhood ℓ i r) :=
+  ⟨fun x => ⟨x.val,by change toricProjection ℓ x.val ∈ baseDisc i r; rw [show toricProjection ℓ x.val = basePoint i from x.property]; exact baseDisc_center i r⟩,by fun_prop⟩
+
+def centralInclusion (i : Fin 2) (r : Radius i) : C(Space i,ChartSource i r) :=
+  ⟨Quotient.map' (fun x : Torus 4 => ((⟨point i, Metric.mem_ball_self r.property.1⟩ : disc i r), x))
+    (by
+      intro x y hxy
+      obtain ⟨c, hc⟩ := MulAction.orbitRel_apply.mp hxy
+      refine MulAction.orbitRel_apply.mpr ⟨c, Prod.ext (Subtype.ext ?_) hc⟩
+      exact factor_mem_stabilizer i c),
+   (Continuous.prodMk continuous_const continuous_id).quotient_map' _⟩
+
+theorem centralInclusion_mk (i : Fin 2) (r : Radius i) (x : Torus 4) :
+    centralInclusion i r (orbitMap i x) = Quotient.mk
+      (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4))
+      (⟨point i, Metric.mem_ball_self r.property.1⟩,x) :=
+  rfl
+
+theorem central_square (ℓ : ℤ) (i : Fin 2) (r : Radius i) :
+    (chart ℓ i r : C(ChartSource i r,Neighborhood ℓ i r)).comp (centralInclusion i r) =
+      (fibreInclusion ℓ i r).comp (fibreHomeo ℓ i : C(Space i,Fibre ℓ i)) := by
+  apply ContinuousMap.ext
+  intro a
+  induction a using Quotient.inductionOn' with
+  | h x =>
+  apply Subtype.ext
+  show (chart ℓ i r (centralInclusion i r (orbitMap i x))).val = (fibreHomeo ℓ i (orbitMap i x)).val
+  rw [centralInclusion_mk, chart_mk, fibreHomeo_orbit]
+
+/-! ## Shrinking -/
+
+theorem disc_mono (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) : disc i s ≤ disc i r :=
+  fun _ hz => lt_of_lt_of_le hz h
+
+theorem baseDisc_mono (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) : baseDisc i s ≤ baseDisc i r :=
+  Set.image_mono (Set.image_mono (disc_mono i r s h))
+
+def shrink (ℓ : ℤ) (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) :
+    C(Neighborhood ℓ i s, Neighborhood ℓ i r) :=
+  ⟨fun x => ⟨x.val,baseDisc_mono i r s h x.property⟩,by fun_prop⟩
+
+def chartShrink (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) : C(ChartSource i s,ChartSource i r) :=
+  ⟨Quotient.map' (fun p : disc i s × Torus 4 => ((⟨p.1.val, lt_of_lt_of_le p.1.property h⟩ : disc i r), p.2))
+    (by
+      intro p q hpq
+      obtain ⟨c, hc⟩ := MulAction.orbitRel_apply.mp hpq
+      have h1 : factor i c • q.1.val = p.1.val := congrArg (fun p : disc i s × Torus 4 => p.1.val) hc
+      have h2 : c • q.2 = p.2 := congrArg Prod.snd hc
+      exact MulAction.orbitRel_apply.mpr ⟨c, Prod.ext (Subtype.ext h1) h2⟩),
+   ((continuous_subtype_val.comp continuous_fst).subtype_mk _ |>.prodMk continuous_snd).quotient_map' _⟩
+
+theorem chartShrink_mk (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) (z : disc i s) (x : Torus 4) :
+    chartShrink i r s h (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i s) × Torus 4)) (z,x)) =
+      Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4))
+        (⟨z.val,lt_of_lt_of_le z.property h⟩,x) :=
+  rfl
+
+theorem shrinking_square (ℓ : ℤ) (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) :
+    (chart ℓ i r : C(ChartSource i r,Neighborhood ℓ i r)).comp (chartShrink i r s h) =
+      (shrink ℓ i r s h).comp (chart ℓ i s : C(ChartSource i s,Neighborhood ℓ i s)) := by
+  apply ContinuousMap.ext
+  intro a
+  induction a using Quotient.inductionOn' with
+  | h p =>
+  obtain ⟨z, x⟩ := p
+  apply Subtype.ext
+  show (chart ℓ i r (chartShrink i r s h (sourceMk i s (z, x)))).val = (chart ℓ i s (sourceMk i s (z, x))).val
+  rw [chartShrink_mk, chart_mk, chart_mk]
+
+/-! ## The punctured disc is regular -/
+
+theorem gen_pow_smul_eq_self (i : Fin 2) (j : ℕ) (hj0 : 0 < j) (hj : j < order i) {z : ℍ}
+    (hz : gen i ^ j • z = z) : z = point i := by
+  apply UpperHalfPlane.ext
+  match i, j with
+  | 0, 1 =>
+    rw [point_zero_coe]
+    exact eq_of_a₁_smul_eq (by simpa [gen] using hz)
+  | 0, 2 =>
+    rw [point_zero_coe]
+    apply eq_of_a₁_smul_eq
+    simp only [gen, Fin.isValue, ↓reduceIte] at hz
+    have : a₁ • a₁ ^ 2 • z = a₁ • z := congrArg (fun w : ℍ => a₁ • w) hz
+    rw [smul_smul, ← pow_succ', a₁_pow_three, one_smul] at this
+    exact this.symm
+  | 1, 1 =>
+    rw [point_one_coe]
+    exact eq_of_a₂_smul_eq (by simpa [gen] using hz)
+  | 1, 2 =>
+    rw [point_one_coe]
+    exact eq_of_a₂_sq_smul_eq (by simpa [gen] using hz)
+  | 1, 3 =>
+    rw [point_one_coe]
+    apply eq_of_a₂_smul_eq
+    simp only [gen, Fin.isValue, one_ne_zero, ↓reduceIte] at hz
+    have : a₂ • a₂ ^ 3 • z = a₂ • z := congrArg (fun w : ℍ => a₂ • w) hz
+    rw [smul_smul, ← pow_succ', a₂_pow_four, one_smul] at this
+    exact this.symm
+  | 0, j + 3 => exact absurd hj (by simp [order])
+  | 1, j + 4 => exact absurd hj (by simp [order])
+
+theorem punctured_regular (i : Fin 2) (r : Radius i) (z : disc i r) (hz : z.val ≠ point i) : z.val ∈ regularLocus := by
+  intro g hg
+  have hgs : g ∈ MulAction.stabilizer Γ (point i) :=
+    mem_stabilizer_of_smul_mem_disc i r z.property (by rw [hg]; exact z.property)
+  obtain ⟨j, rfl⟩ := exists_pow_of_mem_stabilizer i hgs
+  rw [pow_eq_pow_mod j (gen_pow_order i)]
+  rcases Nat.eq_zero_or_pos (j % order i) with h0 | h0
+  · rw [h0, pow_zero]
+  · exfalso
+    apply hz
+    rw [pow_eq_pow_mod j (gen_pow_order i)] at hg
+    exact gen_pow_smul_eq_self i _ h0 (Nat.mod_lt _ (order_pos i)) hg
+
 end Center.Native.FinitePoint.Charts
 
 end
