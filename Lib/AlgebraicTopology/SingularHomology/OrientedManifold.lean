@@ -9,6 +9,7 @@ import Mathlib.Geometry.Manifold.Instances.Real
 import Lib.AlgebraicTopology.SingularHomology.Orientation.DualityConsequences
 import Lib.AlgebraicTopology.SingularHomology.Orientation.IntersectionForm
 import Lib.AlgebraicTopology.SingularHomology.Orientation.CompactSupport
+import Lib.AlgebraicTopology.CellularCohomology.FreeAction
 
 /-!
 # Orientations of manifolds and their descent along finite free quotients
