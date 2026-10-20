@@ -740,6 +740,14 @@ import Lib.Algebra.Homology.SpectralObject.FirstQuadrantTotal
 import Lib.Algebra.Homology.SpectralSequence.NatLowerEdgeConverse
 import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
 import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
+import Lib.Geometry.Toric.A2.Model
+import Lib.Geometry.Toric.A2.Marking
+import Lib.Geometry.Toric.A2.LocalTopology
+import Lib.Topology.Homotopy.LocalCollapse.Retraction
+import Lib.Topology.Homotopy.NormalCrossingCollapse
+import Lib.Geometry.Toric.A2.Retraction
+import Lib.Topology.Compactification.OnePoint.EndBasis
+import Lib.Topology.Gluing.CompletePreimage
 
 /-!
 # Reusable V10 Section 6 library

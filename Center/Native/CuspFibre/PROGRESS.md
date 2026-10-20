@@ -1,37 +1,58 @@
 # Cusp fibre
 
+Stage 6 of the frozen cusp-fibre Challenge (ledger hash `74151c72…`, 52 boundaries B01–B52,
+receipt `Center/reports/native/CUSP-FIBRE-STAGE6.md`). The earlier conditional modules of this
+directory (`Invariants`, `BranchRows`, `Divisor`, `Topology`, `Specialization`, `Stalk`) are
+unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 and N39 are proved.
+
 ## Done
-- `3e550d8b`: invariant lattices, branch rows, concrete fibre and divisor maps, CF1 stalk reduction.
-- `e7c3f06e`: degree-two specialization from marked collapse homology, natural UCT,
-  actual pullback identification, and the CF2 register.
-- Read the collaboration protocol, ITEM-26/29/30, CAP-1, and both paper proofs.
-- Checked existing singular homology, cohomology, torus coordinates and stalk APIs.
-- Explicit bases and ranks `(1,2,4,2,1)` of the **target invariant lattices**.
-- Integral kernels/cokernels of both branch rows and the mixed minor of determinant one.
-- The central fibre is homeomorphic to the actual projection fibre for every framing;
-  six coordinate faces cover it. The marked toric divisor maps onto it continuously.
-- Conditional positive-degree stalk theorem from the geometric conditions CF1.
-- Guarded `build Center Center.Proof.AxiomAudit`: 9109 jobs, successful.
-- Degree-two collapse matrix, integral section, and natural UCT reduction checked:
-  `cuspSpecializationTwo` is actual pullback under CF2; injectivity, full invariant image,
-  and the conditional source basis/freeness/rank are proved.
-- Full `Lib Shared Center Center.Proof.AxiomAudit W4W1` build: 9722 jobs, successful;
-  399 Center probes, all standard. Chain: 9483 jobs, successful. Library audits: 9445
-  jobs, 4135 probes, all standard. Census PASS, isolation and forbidden-declaration greps empty.
-- Closure: `108600 constants, 0 from modules with prefix Hopf`.
-- Final per-commit `Center Center.Proof.AxiomAudit`: 9110 jobs, successful.
+- `3e550d8b`, `e7c3f06e`: the conditional modules (see git history).
+- B01 (N01): `Lib/Geometry/Toric/A2/Model.lean` — the glued toric threefold `Y`, its height,
+  the translation action, the cap, the central fibre, the dense torus, the sector marking and
+  the homology/cohomology abbreviations; 56 outputs, focused build green, axioms standard.
+
+- B02 (N02): `Center/Native/CuspFibre/Geometry.lean` — the native threefold, cap, central
+  fibre and divisor identified with the model; the model hypotheses from the native construction.
+
+- B03 (N03): `Lib/Geometry/Toric/A2/Marking.lean` — sector trivializations of the cap over a
+  sector, the circuit relation `J_{r,s+1} ∘ M₀ = J_{r,s}`, the monodromy homotopy.
+
+- B04 (N04): `Center/Native/CuspFibre/Geometry.lean` — the native collar is the model sector
+  marking composed with the affine isotopy.
+
+- B05 (N05): `Lib/Geometry/Toric/A2/LocalTopology.lean` — the deck action as a covering, normal
+  crossings of the height along `W`, Hausdorff/second-countable/metrizable cap, local
+  contractibility of `W` and the tubes.
+
+- B06 (N06): `native_local_topology` in `Center/Native/CuspFibre/Geometry.lean`.
+
+- B23 (N23): `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` — compatible retractions
+  of small tubes onto a zero set from local collapses.
+
+- B22 (N22): `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` — the local collapse of a
+  normal crossing.
+
+- B24 (N24): `Lib/Geometry/Toric/A2/Retraction.lean` — the Clemens retraction of the cap.
+- B25 (N25): `nativeRetraction` in `Center/Native/CuspFibre/Geometry.lean`.
+
+- B41 (N41): `Lib/Topology/Compactification/OnePoint/EndBasis.lean` — cofinal end
+  neighbourhoods of a one-point compactification and the radial disc homeomorphism.
+
+- B43 (N43): `Lib/Topology/Gluing/CompletePreimage.lean` — the complete preimage under an open
+  gluing is the cap part.
+
+- B40 (N40): `native_base_inputs` in `Center/Native/CuspFibre/Geometry.lean`.
 
 ## In progress
-- None. Stopped on the registered geometric inputs CF1 and CF2.
+- B42 (N42): established native open-gluing hypotheses.
 
 ## Next
-- Construct the normalisation geometry and branch-to-singular comparison to obtain
-  the geometric homology basis for CF2; construct the marked collapse and its formula.
-- Construct cofinal Clemens retractions for CF1 and their compatibility with nearby
-  restriction; prove the remaining degree-one and cup-product calculations.
+- The CF1 chain in dependency order: B44, B45, B46; then B32, B47,
+  B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
+
+## Deferred
+- B07 (N07) is deferred for size (41 outputs: blowup atlas, analytic manifold structures,
+  holomorphic embeddings); no obstacle found. Everything depending on it waits.
 
 ## Blocked
-- The toric collapse, normalisation and branch-to-singular comparison, and the Clemens
-  retraction remain unproved. See PLACEHOLDERS.md. In particular no cohomology ranks of
-  the actual `W`, or specialization, have been obtained unconditionally. The five-degree
-  statement and the sheaf assembly therefore remain open. Receipt: `Center/reports/native/ITEM-31.md`.
+- None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.

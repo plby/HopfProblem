@@ -1,0 +1,198 @@
+# Cusp fibre — Stage 6 receipt
+
+Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
+`seat/stage6-cusp-fibre` from `center/native`.
+
+## Preconditions
+
+- `git rev-parse HEAD` before editing: `2bef94762fe4a099892dd13b10ea7445f652c537` (equals the
+  handoff head).
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_LEDGER.md`:
+  `74151c7237587528aa633966adfba9e13713596082b989e8f5e07aa6d833b118` (equals the reviewed hash).
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_TEXTBOOK.md`:
+  `c773ab0a748adb29fae4aafab3dfe4ed982fadd89db2130e976626509cbac7fb` (equals the handoff hash).
+- Toolchain: Lean v4.33.0 through `/home/goblin/seats/stage6-cusp-fibre/lake.sh`.
+
+## Boundaries
+
+### B01 — N01, the standard marked A₂ model
+
+- File: `Lib/Geometry/Toric/A2/Model.lean` (new, legacy header, namespace `Geometry.Toric.A2`),
+  imported from `Lib.lean`.
+- Outputs: the 56 public declarations of N01 (`L` … `Hpull`), with the recorded signatures.
+  Inhabited: `height`, `deck`, `deck_chart`, `capRel`, `q`, `torusPoint`, `torusPoint_character`,
+  `sectorMark`, `sectorMark_lift`, `marking_deck_displacement`. The choice made where the
+  ledger leaves a body open: `torusPoint u = chart (0,0,true) ![u 2/(u 0 u 1), u 0, u 1]`;
+  `sectorMark` descends the lifted marking `ℝ⁴ → Cap` along the covering `ℝ⁴ → F`
+  (`coordinateProjection 4`, a quotient map), the integral shift `β` acting by the deck
+  translation `(−β₁, β₀)`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Model` — exit 0, no warnings in the module.
+- Axioms: `#print axioms` of all 56 outputs, each within `[propext, Classical.choice, Quot.sound]`
+  (consumer probe importing the module, 56 lines, all standard).
+- Commit: `1006a6f3`.
+
+### B02 — N02, identify the native cap with the model
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (new, legacy header, namespace
+  `Center.Native.CuspFibre`), imported from `Center.lean`.
+- Outputs: the 13 public declarations of N02. The native threefold is literally the same
+  quotient of chart points (`Quotient.map' id`); the cap identification is the induced map of
+  tubes; the model hypotheses come from `ToricCap`'s `T2Space`, `chart_isOpenEmbedding`,
+  `deckAct_eq_self_imp`, `ProperlyDiscontinuousSMul Deck Tube`, `isCompact_innerCap` and
+  `innerCap_eq_innerCore`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9004 jobs, no
+  warnings in the module.
+- Axioms: all 13 outputs within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `4779ffe8`.
+
+### B03 — N03, sector trivialization and monodromy
+
+- File: `Lib/Geometry/Toric/A2/Marking.lean` (new, legacy header), imported from `Lib.lean`.
+  One import beyond the ledger's minimal list: `Lib.AlgebraicTopology.SingularHomology.TorusExterior`
+  for `torusMatrixMap_coordinateProjection` (proof only; no signature depends on it).
+- Outputs: the 15 public declarations of N03. The trivialization's inverse is built from the
+  torus coordinates `χ^{e_k}` (continuous where the height is nonzero, via the open chart
+  embeddings of `ModelHypotheses`), the real logarithms of their moduli and their arguments as
+  angles (`Complex.continuousAt_arg_coe_angle`), descended along the restricted quotient map
+  `q⁻¹(O) ∩ Tube → q⁻¹(O)`; its invariance under the deck twist is `inverseTorus_twist`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Marking` — exit 0, 8751 jobs, no
+  warnings in the module.
+- Axioms: all 15 outputs within `[propext, Classical.choice, Quot.sound]`
+  (`monodromy_inverse_transpose`: `[propext, Quot.sound]`).
+
+### B04 — N04, identify the native marking
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `Center.Native.ToricCap.Collar`
+  and `Lib.Geometry.Toric.A2.Marking` added at this boundary).
+- Outputs: `native_log_exponent`, `native_marking`. The model torus point is the native `torusMk`
+  of the same coordinates (`toNative_torusPoint`), and the model sector coordinates are the
+  native `param` (`sectorCoordinates_eq_param`).
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9010 jobs, no
+  warnings in the module.
+- Axioms: both outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B05 — N05, normal crossings, countability and metrizability
+
+- File: `Lib/Geometry/Toric/A2/LocalTopology.lean` (new, legacy header), imported from `Lib.lean`.
+- Outputs: the 12 public declarations of N05. The deck action is a Mathlib `MulAction` of
+  `Multiplicative L` on the tube (continuous, cancellative by `free`, properly discontinuous by
+  `proper`); `capMk` is a quotient covering map (`IsQuotientMap.isQuotientCoveringMap_of_properlyDiscontinuousSMul`),
+  hence a local homeomorphism; charts of the cap are the composites with the open chart embeddings
+  of `ModelHypotheses`; `cap_t2` by `capRel = MulAction.orbitRel`; second countability and local
+  compactness of `Y` from the open quotient map of the charts; local contractibility through a
+  general lemma (`exists_contractible_open_nhd`) for subspaces modelled by star-convex sets in a
+  chart.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.LocalTopology` — exit 0, 8746 jobs, no
+  warnings in the module.
+- Axioms: all 12 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B06 — N06, transport the local properties to the native cap
+
+- Files: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `Lib.Geometry.Toric.A2.LocalTopology`),
+  and one FREE helper added to `Lib/Geometry/Toric/A2/LocalTopology.lean`:
+  `locallyContractibleSpace_of_homeomorph` (local contractibility transports along homeomorphisms;
+  general topology, kept in the `Geometry.Toric.A2` namespace of the destination file).
+- Output: `native_local_topology`, by transport along `nativeFibreEquiv` and the tube
+  homeomorphisms `nativeCapEquiv.subtype`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9011 jobs, no
+  warnings in the modules.
+- Axioms: within `[propext, Classical.choice, Quot.sound]`.
+
+### Order of work after B06
+
+B07 (N07, 41 outputs: the blowup atlas of the divisor, analytic manifold structures on `S`,
+`CP 1` and `Cap`, holomorphic embeddings with injective `mfderiv`) is the largest boundary of
+the packet and is deferred, not returned: no mathematical or interface obstacle was found; it
+is a matter of size.  The boundaries independent of N07–N21 — the Clemens retraction and the
+cofinal-neighbourhood chain leading to CF1 (N23, N22, N24, N25, N41, N43, N40, N42, N44, N45,
+N46) and the stalk evaluation (N32, N47, N48) — are taken first, in dependency order; the
+homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session allows.
+
+### B23 — N23, finite composition and compatible small-sublevel retractions
+
+- File: `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` (new, legacy header), imported
+  from `Lib.lean`.
+- Outputs: the 20 public declarations of N23 (structure `CompatibleRetraction` with its fields and
+  `mk`, `retraction`, `homotopyEquiv`, `inverse_is_inclusion`, `compatibleRetraction_of_local`,
+  `homotopyEquiv_map`, structure `StrongRetraction` with fields). The existence theorem is
+  `LocalCollapse.exists_small_sublevel_localCollapse` with bound `η/2`.
+- Focused check: `lake.sh build Lib.Topology.Homotopy.LocalCollapse.Retraction` — exit 0, 8707
+  jobs, no warnings in the module.
+- Axioms: all 20 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B22 — N22, supported normal-crossing coordinate collapse
+
+- File: `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: `coordinateShrink`, `coordinateShrink_continuous`, `coordinateProduct_localCollapse`.
+  The polydisc is chosen inside the chart target with radius at most the modulus of every
+  nonvanishing coordinate; the cutoff is radial in the sup norm (`radialCutoff`); the global
+  homotopy is the chart conjugate of the shrink on the chart set and the identity off the
+  compact image of the three-quarter polydisc (`continuous_of_cover_nhds`). One technical note:
+  `coordinateShrink` is made locally irreducible for the composition lemma
+  `coordinateShrink_continuousOn`, otherwise the unifier unfolds the `Finset` decision inside
+  it and times out.
+- Focused check: `lake.sh build Lib.Topology.Homotopy.NormalCrossingCollapse` — exit 0, 8747
+  jobs, no warnings in the module.
+- Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B24 — N24, Clemens retractions of the standard model
+
+- File: `Lib/Geometry/Toric/A2/Retraction.lean` (new, legacy header), imported from `Lib.lean`;
+  one FREE helper added to `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean`
+  (`CompatibleRetraction.transport`, transport of a compatible retraction along a homeomorphism,
+  with `transport_homotopy`).
+- Outputs: `clemensRetraction`, `clemensRetraction_small`, by `compatibleRetraction_of_local`
+  with `a = 1/2` (`ModelHypotheses.compact_inner`) and the local collapses of B22 in the charts
+  of B05.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Retraction` — exit 0, 8750 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B25 — N25, native Clemens retractions
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended).
+- Outputs: `nativeRetraction`, `nativeRetraction_transport`, by transport along `nativeCapEquiv`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B41 — N41, cofinality in a one-point compactification
+
+- File: `Lib/Topology/Compactification/OnePoint/EndBasis.lean` (new, legacy header; imports the
+  ledger's three modules plus `Mathlib`, which the recorded `open` scope needs), imported from
+  `Lib.lean`.
+- Outputs: `endNeighbourhood`, `endNeighbourhood_cofinal`, `radialDiscHomeo`,
+  `radialDiscHomeo_infty`, `radialDiscHomeo_end`. Cofinality by a finite subcover of the compact
+  complement by the complements of the closed tails; the radial map through
+  `AddCircle.toCircle` and the argument class `argCircle` (continuous off zero by
+  `Complex.continuousAt_arg_coe_angle`), continuous at `∞` and at `0` by the cofinal
+  neighbourhoods.
+- Focused check: `lake.sh build Lib.Topology.Compactification.OnePoint.EndBasis` — exit 0, 8706
+  jobs, no warnings in the module.
+- Axioms: all 5 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B43 — N43, complete-preimage comparison for open gluing
+
+- File: `Lib/Topology/Gluing/CompletePreimage.lean` (new, legacy header; imports the ledger's
+  module plus `Mathlib` for the recorded `open` scope), imported from `Lib.lean`.
+- Outputs: `completePreimageHomeo`, `completePreimageHomeo_val`, via
+  `IsEmbedding.toHomeomorph` of the cap embedding.
+- Focused check: `lake.sh build Lib.Topology.Gluing.CompletePreimage` — exit 0, 8706 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B40 — N40, established native compactified-base hypotheses
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `BaseCuspEnd`, `BaseSphere`,
+  `CompactCore`, `CuspEndProper`, `CuspStabilizer` added).
+- Outputs: `nativeEnd`, `nativeClosedEnd`, `native_base_inputs`. The end of depth `< ε` is the
+  image of the horoball `{im > 1/(2ε)}`, its closure the image of the closed horoball; the
+  closed tails are closed since the `Γ`-saturation of a closed horoball is closed
+  (`isClosed_iUnion_preimage_closedHoroball` under precise invariance, `ε ≤ 1/2`); the
+  complement of a tail lies in the image of the compact core of the quadrilateral
+  (`mem_horoball_of_im_lt`); local compactness and Hausdorffness from
+  `baseOrbifoldHomeomorphPlane`; the empty intersection by injectivity of the end.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
