@@ -43,7 +43,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B023 | N04e | `e369bc67` | `SingularIntegralCohomology.{torusMap, affineTorusMap}`, `AffineCyclicQuotient.{linearPart, linearPart_apply, generator, generator_apply, splitting_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8800 jobs).` | within bounds |
 | B024 | N04f | `7b2fdc9c` | `AffineCyclicQuotient.{orbitSetoid, QuotientSpace, projection, mappingTorusEquiv}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8800 jobs).` | within bounds |
 | B025 | N04g | `7b2fdc9c` | `AffineCyclicQuotient.{unrolling, unrolling_apply, mappingTorusEquiv_projection, cover_square}` | same (one commit with B024: the recorded `mappingTorusEquiv` is built through the unrolling) | within bounds |
-| B026 | N04h | — | **returned** (R3) | — | — |
+| B026 | N04h | `aea99fd7` | `SingularIntegralCohomology.{Coh, Hom, pullback, pushforward, evaluation, cup, Total, circle, character, frontFace, backFace, cupCochain}`; **not** `gradedRing`, `gradedRing_mul`, `totalPullback`, `totalPullback_of`, `circleGenerator`, `circleGenerator_period`, `cupCycle`, `cupCycle_cochain`, `cup_representative` (feasible, not done, see PROGRESS.md) nor `marking`, `marking_generator`, `gradedMarking`, `gradedMarking_product` (**returned**, R3) | `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8793 jobs).` | within bounds |
 | B027 | N04i | — | blocked by R3 | — | — |
 | B028 | N04j | — | blocked by R3 | — | — |
 | B029 | N04k | — | blocked by R3 | — | — |
@@ -53,6 +53,43 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B033 | N05d | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{monodromy, monodromy_apply, quotientEquiv, quotientEquiv_orbit, mappingEquiv}` | same | within bounds |
 | B034 | N05e | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{unrolling, unrolling_real, cover_square}` | same | within bounds |
 | B035–B073 | N05f–N06u | — | blocked by R3 (all consume the marked cohomology of N04h) | — | — |
+| B077 | N07e | `20a520f1` | `SingularCohomologyCoverTransfer.{uctInjection, uct_exact, uct_zero, evaluation_positive}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8802 jobs).` | within bounds |
+| B091 | N09f | `decc6ae7` | `Center.Native.FinitePoint.Lattice.kernel_witness_three` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
+| B092 | N09g | `decc6ae7` | `Center.Native.FinitePoint.Lattice.kernel_witness_four` | same | within bounds |
+| B134 | N16a | `522e1b1f` | `Center.Native.FinitePoint.Manifolds.{averaging, fixedPlane, rotatingPlane, planes_complement, planes_dimension}` | `lake.sh build Center.Native.FinitePointManifolds`: `Build completed successfully (8832 jobs).` | within bounds |
+| B135 | N16b | `7dc11354` | `Center.Native.FinitePoint.Manifolds.{complexStructure, complexStructure_fixed, complexStructure_rotating}` | same | within bounds |
+| B136 | N16c | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_square` | same | within bounds |
+| B137 | N16d | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_commute` | same | within bounds |
+| B350 | N36a | `6712fbd1` | `StabilizerNeighborhood.preciselyInvariant_exists` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully (8710 jobs).` | within bounds |
+| B351 | N36b | `6712fbd1` | `StabilizerNeighborhood.{Neighborhood, symmetrize, symmetrize_domain}` | same | within bounds |
+| B352 | N36c | `6712fbd1` | `StabilizerNeighborhood.{neighborhoodAction, neighborhoodContinuous, baseChart, baseChart_mk, baseChart_openEmbedding, baseImage}` | same | within bounds |
+| B353 | N36d | `3d070a25` | `StabilizerNeighborhood.{chart, chart_mk}` | same | within bounds |
+| B354 | N36e | `3d070a25` | `StabilizerNeighborhood.chart_projection` | same | within bounds |
+| B355 | N36f | `3d070a25` | `StabilizerNeighborhood.{fibreHomeomorph, fibreHomeomorph_mk}` | same | within bounds |
+| B356 | N36g | `3d070a25` | `StabilizerNeighborhood.central_square` | same | within bounds |
+| B382–B393 | N39a–N39l | `43442c95` | `EquivariantQuotientGeometry.{retraction, retraction_mk, inclusion, inclusion_mk, interval_quotient_open, quotientHomotopy, quotientHomotopy_mk, quotientHomotopy_zero, quotientHomotopy_one, retraction_inclusion, quotientHomotopy_fixed, quotientInclusion, quotientInclusion_mk, retraction_shrink, inclusion_shrink, homotopy_shrink}` (one commit: twelve one-declaration boundaries) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
+| B394, B395, B398 | N40a, N40b, N40e | `d90c3a75` | `EquivariantQuotientGeometry.{finiteQuotient_t2, quotient_countable_basis, quotientLocalChart}` (one commit: three one-declaration boundaries) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
+| B399 | N40f | `3d1839c8` | `EquivariantQuotientGeometry.quotient_locallyContractible` | same | within bounds |
+| B396 | N40c | `3957d23c` | `EquivariantQuotientGeometry.{averagedMetric, averagedMetric_dist, averagedMetric_topology}` | same | within bounds |
+| B397 | N40d | `c74254ef` | `EquivariantQuotientGeometry.{orbitMetric, orbitMetric_dist, orbitMetric_topology}` | same | within bounds |
+| B364–B369 | N38a, N38d, N38e, N38f, N38n, N38o | `2adf1111` | `Center.Native.FinitePoint.Charts.{point, point_values, action_faithful, action_isometry, action_smooth, action_orientation, closed_projection_square, closed_t2, base_t2, generator_fixed}` (one commit: six short boundaries) | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B371–B372 | N38b, N38c | `05677093` | `Center.Native.FinitePoint.Charts.{factor, factor_nat, stabilizerEquiv, stabilizerEquiv_val, torusAction_factor}` | same | within bounds |
+| B373–B375 | N38g, N38h, N38i | `19788823` | `Center.Native.FinitePoint.Charts.{Radius, disc, basePoint, baseDisc, baseDisc_center, radius_cofinal, discAction, discAction_val, discContinuous, ChartSource, Neighborhood, chart, chart_mk, chart_projection}` | same | within bounds |
+| B376–B381 | N38j, N01i, N01j, N38k, N38l, N38m | `0a7a3f8c` | `Center.Native.FinitePoint.Charts.{Fibre, centralSubset, centralFibreHomeo, centralFibreHomeo_val, fibreHomeo, fibreHomeo_orbit, fibreInclusion, centralInclusion, centralInclusion_mk, central_square, baseDisc_mono, shrink, chartShrink, shrinking_square, chartShrink_mk, punctured_regular}` | same | within bounds |
+| B370 | N38p | `32f2b26c` | `StabilizerNeighborhood.centralizer_inl` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully` | within bounds |
+| B400, B402, B404–B413 | N41a, N41c, N41e–N41n | `d4360163` | `Center.Native.FinitePoint.Charts.{retraction, retraction_chart, retraction_shrink, neighborhoodAtlas, fibreAtlas, neighborhood_t2, fibre_t2, neighborhood_secondCountable, fibre_secondCountable, neighborhood_metrizable, fibre_metrizable, neighborhood_locallyContractible, fibre_locallyContractible}` (one commit: twelve short boundaries; B401 N41b and B403 N41d need the hyperbolic radial contraction of N37e–g) | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B435–B442 | N46a–N46h minus N46h | `326c1ef8` | `EquivariantQuotientGeometry.{centralSlice, slice, slice_apply, retraction_slice, retraction_centralSlice, centralSlice_homotopy, centralSliceCohomologyIso, centralSliceCohomologyIso_hom, slice_cohomology, slice_shrink}` (B435–B441; B442 N46h needs N43d) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully` | within bounds |
+| B433 | N45d | `db7d9472` | `Center.Native.FinitePoint.Charts.canonicalFibreHomeo` | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B361, B363 | N37e, N37g | `a0180db0` | `StabilizerNeighborhood.{hyperbolicExp, hyperbolicExp_zero, hyperbolicExp_formula, hyperbolicExp_distance, radialContraction, radial_zero, radial_one, radial_center, radial_shrinks}` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully` | within bounds |
+| B401, B403 | N41b, N41d | `8a77adaa` | `Center.Native.FinitePoint.Charts.{contraction, contraction_zero, contraction_one, contraction_fixed, retraction_inclusion, contraction_chart, contraction_shrink}` | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B082–B083 | N08a, N08b | `f5fa6a89` | `AffineCyclicQuotient.{Relations, Pi, translate, liftGenerator, deckAction, deckAction_translate, deckAction_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B084–B085 | N08c, N08d | `ee6813e7` | `AffineCyclicQuotient.{normalForm_exists, normalForm_unique}` | same | within bounds |
+| B089–B090 | N08h, N08i | `dac88793` | `SingularCohomologyCoverTransfer.{firstHurewicz, firstHurewicz_loop, abelianPi1Map, firstHurewicz_natural}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully` | within bounds |
+| B088 | N08g | `107cacd8` | `AffineCyclicQuotient.{LatticeCokernel, AbelianPresentation, abelianClass, abelianEquiv, abelianEquiv_translate, abelianEquiv_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B111–B112 | N13a, N13b | `682f19b3` | `AffineCyclicQuotient.{characterRestriction, characterRestriction_apply, characterRestriction_range}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B235–B236 | N28a, N28b | `84384cde` | `Center.Native.FinitePoint.Lattice.{cubeBasisMatrix, cubeBasisMatrix_det, cubeBasisMatrix_conjugacy}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully` | within bounds |
+| B237 | N29a | `17e29ee4` | `Center.Native.FinitePoint.Polyhedron.{parityLattice, latticeEquiv, latticeEquiv_apply, latticeEquiv_symm}` | `lake.sh build Center.Native.FinitePointPolyhedron`: `Build completed successfully` | within bounds |
+| B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
 `generatorMap_iterate_order`, `continuous_generatorMap`, `generator`, `generator_apply`,
@@ -69,10 +106,85 @@ Implementation notes:
 - B012: `relativeChains` is declared `abbrev` (same constant, type and body as the recorded `def`): the
   rewriting of composites through the cokernel projection needs it reducible.
 - B012: `quotientAtlas` carries `@[instance_reducible]` (Lean's lint for class-valued definitions); same
-  signature.
+  signature. Likewise `averagedMetric` (B396) and `orbitMetric` (B397); both are built as
+  `MetricSpace.replaceTopology` of a core metric, so `averagedMetric_topology` and `orbitMetric_topology`
+  hold by `rfl`.
+- B394–B399 helpers (same file): `exists_disjoint_invariant_nhds`; `averagedDist` with `_self`, `_comm`,
+  `_triangle`, `_nonneg`, `_smul`, `_eq_zero`, `_continuous`, `dist_le_averagedDist`, `averagedMetricCore`,
+  `averagedMetricCore_topology`, `averagedMetric_smul`; `orbitDist` with `orbitDist_le`, `exists_orbitDist_eq`,
+  `le_orbitDist`, `_nonneg`, `_self`, `_smul_left`, `_smul_right`, `_comm`, `_triangle`, `_eq_zero`,
+  `_lt_iff`, `orbitQuotientDist`, `orbitQuotientDist_mk`, `orbitMetricCore`, `orbitMetricCore_topology`.
 - B012: `OrientedManifold.lean` does not yet import `Lib.AlgebraicTopology.CellularCohomology.FreeAction`
   (recorded in its final import list; the file is created by N10h/B102). The import will be added
   when that file exists.
+- B364: `Center/Native/FinitePointCharts.lean` imports `Center.Native.FinitePointQuotients` in place of the
+  recorded `Center.Native.FinitePointCohomology` (blocked by R2/R3; the file does not exist). The
+  carrier of `baseDisc i r` is `(↑) '' (baseMk '' disc)` (equal to the recorded image of the composite).
+  The chart (N38h) is built directly from `closedLocalTriv` of RegularFibre.lean rather than through
+  `StabilizerNeighborhood.chart`. `action_smooth` uses the real-analytic structure
+  `IsManifold 𝓘(ℝ, ℂ) ω ℍ` declared as an instance in the file (`upperHalfPlane_isManifold_real`).
+  Helpers (same file): `point_zero_coe`, `point_one_coe`, `action_induction`, `contMDiff_real_of_complex`,
+  `sl_smul_eq_gl_smul`, `mfderiv_eq_fderiv_ofComplex`, `det_fderiv_sl_smul`, `det_comp_pos`,
+  `base_locallyCompact`, `gen`, `gen_pow_order`, `gen_smul_point`, `factor_apply`, `factor_ofAdd_one`,
+  `factor_mem_stabilizer`, `gen_pow_ne_one`, `c₁_gt_one`, `t₁_sq`, `factor_injective`,
+  `point_zero_mem_closedTile`, `point_one_mem_closedTile`, `gen_pow_inv`, `exists_pow_of_mem_stabilizer`,
+  `factor_surjective_stabilizer`, `cyclicAction_ofAdd_one`, `torusAction_gen_pow`, `mem_disc_iff`,
+  `point_mem_disc`, `mem_baseDisc`, `continuous_baseCoe`, `factor_smul_mem_disc`, `sourceMk`,
+  `exists_of_closedLocalTriv_eq`, `closedLocalTriv_disc_smul`, `chartMap` (+ `_mk`, `_continuous`,
+  `_injective`, `_isOpenMap`, `_range`, `_isOpenEmbedding`), `mem_stabilizer_of_smul_mem_disc`, `chart_val`,
+  `exists_factor_smul_of_baseMk_eq`, `mem_centralSubset_of_chart_mem`, `chart_centralSubset_mem`,
+  `fibreAt_point_mem_fibre`, `fibreAt_point_cyclicAction`, `fibreMap` (+ `_orbit`, `_continuous`,
+  `_injective`, `_surjective`), `disc_mono`, `gen_pow_smul_eq_self`.
+- B400–B413: `FinitePointCharts.lean` additionally imports `Center.Native.FinitePointManifolds`,
+  `Lib.Geometry.Manifold.ChartedSpace.LocallyContractible`, `Lib.Analysis.Normed.LocallyContractible`.
+  Helpers: `torusAtlas'`, `modelLinearEquiv`, `modelEquiv`, `modelProdAtlas`, `sourceAtlas`,
+  `source_free`, `chartSourceAtlas`, `chartSource_secondCountable`, `metrizableSpace_of_metricSpace`,
+  `chartSource_metrizable`, `space_metrizable`, `source_locallyContractible`,
+  `torus_locallyContractible`, `chartSource_locallyContractible`, `space_locallyContractible`,
+  `locallyContractible_of_homeomorph`.
+- B435–B441 helpers (FiniteQuotientGeometry.lean): `contractionHomotopy`, `centralSliceHomotopyEquiv`,
+  `centralSliceCohomologyIso_inv`.
+- B361/B363: `StabilizerNeighborhood.lean` additionally imports `Mathlib.Analysis.SpecialFunctions.Artanh`.
+  Helpers: `discCoord`, `norm_discCoord`, `norm_discCoord_lt_one`, `discCoord_zero`, `tanh_nonneg_of_nonneg`,
+  `norm_discCoord_of_pos`, `continuous_tanh`, `continuous_discCoord`, `invDiscCoord`, `invDiscCoord_zero`,
+  `norm_invDiscCoord`, `discCoord_invDiscCoord`, `invDiscCoord_discCoord`, `continuousOn_artanh`,
+  `continuousOn_invDiscCoord`, `cayley`, `cayleyInv`, `coe_eq_re_add_im`, `one_sub_ne_zero_of_norm_lt_one`,
+  `cayley_zero`, `cayley_im`, `cayley_im_pos`, `cayley_sub_coe`, `norm_cayley_sub_coe`,
+  `cayleyInv_denom_ne_zero`, `norm_cayleyInv_lt_one`, `cayley_cayleyInv`, `cayleyInv_cayley`,
+  `continuous_cayley_comp`, `continuous_cayleyInv_coe`, `hyperbolicExp_coe`, `hyperbolicExp_symm_apply`,
+  `radialContraction_apply`, `hyperbolicExp_symm_self`.
+- B401/B403: the equivariance of the radial contraction is proved for the Möbius action
+  (`StabilizerNeighborhood.radialContraction_sl_smul`, with `slDenom`, `sl_smul_coe`, `sl_det`,
+  `slDenom_ne_zero`, `sl_sub_sl`, `rotationFactor`, `slDenom_conj`, `norm_rotationFactor`, `sl_smul_conj`,
+  `cayleyInv_sl_smul`, `invDiscCoord_mul_of_norm_eq_one`, `hyperbolicExp_symm_sl_smul`,
+  `hyperbolicExp_sl_smul`, commit `b1240deb`), not through the general N37f. Helpers in
+  FinitePointCharts.lean: `ell`, `gen_pow_smul`, `factor_smul_eq`, `ell_pow_smul_point`, `discContraction`
+  (+ `_val`, `_equivariant`, `_zero`, `_one`, `_center`), `discCenter`, `discCenter_fixed`,
+  `sourceContraction`, `contraction_apply`, `chart_inclusion_val`, `exists_central_of_mem_fibre`.
+- B082–B085 helpers (AffineQuotient.lean): `translate_mul`, `translate_zero`, `translate_neg`,
+  `liftGenerator_conj`, `liftGenerator_pow_m`, `liftGenerator_mul_translate`,
+  `liftGenerator_pow_mul_translate`, `realMatrix` (+ `_pow`, `_pow_m`, `_mulVec_cast`), `translationHomeo`
+  (+ `_apply`), `continuous_realMatrix_mulVec`, `affineShift`, `realMatrix_mulVec_affineShift`,
+  `realMatrix_pow_mulVec_affineShift`, `affineHomeo` (+ `_apply`, `_symm_apply`, `_pow_apply`),
+  `deckGenerator`, `deckGenerator_relations`, `translate_mul_liftGenerator_pow`, `liftGenerator_pow_eq`,
+  `normalForm_mul`, `cyclicCharacter` (+ `_translate`, `_liftGenerator`), `translate_injective`.
+- B237: `Center/Native/FinitePointPolyhedron.lean` created with the single import
+  `Center.Native.FinitePointLattices`; the recorded `Lib.Geometry.Convex.PolytopeRadial` does not exist
+  (it is created by a later node). Helper: `mem_parityLattice_iff`.
+- B088 helpers (AffineQuotient.lean): `abelianClass_add`, `abelianClass_smul`, `abelianClass_eq`,
+  `abelianClass_mulVec`, `abelianClass_v`, `abelianGenerator_relations`, `toAbelianPresentation`
+  (+ `_translate`, `_liftGenerator`, `_normalForm`), `translate_zpow`, `translateAb` (+ `_apply`, `_mulVec`),
+  `cokernelAb`, `pairAb` (+ `_apply`, `_apply'`), `span_le_ker_pairAb`, `exists_normalForm_zpow`.
+- B089–B090 helpers: `abelianPi1Map_loopClass`, `pushforward_eq_inducedHomology`.
+- B370: the proof lives in the new file `Lib/GroupTheory/FreeProduct/Centralizer.lean`
+  (`Monoid.CoprodI.{NeWord.toWord_eq_of_prod_eq, NeWord.toList_eq_of_prod_eq, NeWord.fst_eq_of_prod_eq,
+  NeWord.head_eq_of_prod_eq, NeWord.replaceHead_last, NeWord.mulHead_last, NeWord.exists_prod_mul_of,
+  NeWord.fst_eq_of_commute, NeWord.mul_head_ne_one_of_commute, exists_eq_of_of_commute, centralizer_of}`,
+  `Monoid.Coprod.{Factor, toCoprodI, ofCoprodI, toCoprodI_inl, toCoprodI_inr, ofCoprodI_of_false,
+  ofCoprodI_of_true, ofCoprodI_comp_toCoprodI, toCoprodI_comp_ofCoprodI, equivCoprodI,
+  equivCoprodI_apply, equivCoprodI_symm_apply, centralizer_inl}`), imported by
+  `Lib/Topology/Covering/StabilizerNeighborhood.lean` (one import added to the recorded list);
+  `StabilizerNeighborhood.centralizer_inl` is the recorded wrapper.
 - B014: `Center/Native/FinitePointQuotients.lean` imports `Lib.Topology.Covering.FiniteQuotientGeometry`
   (not in its recorded import list, but N03b's recorded dependency `finiteFreeCover` lives there; no
   signature or visibility changes, isolation respected).
@@ -81,9 +193,8 @@ Implementation notes:
   `contMDiff_affineCap`, `contMDiff_cyclicAction` (Center) and `latticeTranslation_contMDiff`,
   `contMDiff_unitTorusMk`, `unitTorus_contMDiff_of_comp`, `unitTorus_contMDiff_of_lift` (Lib).
 
-- B023: `Lib/Topology/MappingTorus/AffineQuotient.lean` imports `Lib.AlgebraicTopology.SingularCochains.IntegralRing`
-  (for `torusMap`) in place of the recorded `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`, which is
-  created by N07e/B077; to be switched when that file exists (if it imports IntegralRing). Helpers in
+- B023: `Lib/Topology/MappingTorus/AffineQuotient.lean` imported `Lib.AlgebraicTopology.SingularCochains.IntegralRing`
+  until B077 created the recorded `CoverTransfer` (switched in `50b2c5ff`). Helpers in
   AffineQuotient.lean: `charge_continuous`, `character_eq_sum`, `charge_smul_vector`, `charge_v_smul`,
   `charge_torusMap`, `sign_mul_self`, `sign_smul_sign_smul`, `mem_kernelTorus`, `splitting_symm_apply`,
   `torusMap_mem_ker`, `torusMap_pow_apply`, `torusMap_one_apply`, `charge_torusMap_pow`, `shift`,
@@ -91,6 +202,24 @@ Implementation notes:
   `toMappingTorus`, `ofCylinder`, `ofCylinder_deck`, `ofMappingTorus`, and the section
   `MappingTorus.conj`/`conjugate` (commit `2da4ff53`); in IntegralRing.lean: `torusMap_apply`,
   `torusMap_coe`, `torusMap_add`, `torusMap_sub`, `affineTorusMap_apply`.
+- B019: `CyclicIntegralAlgebra.lean` was first written with the legacy header; the recorded `module`
+  header (`public import`, `@[expose] public section`) is in place since `32ded8f7`.
+- B134–B137: helpers in FinitePointManifolds.lean: `realLin`, `realLin_pow_order`, `order_eq_succ`,
+  `sum_pow_succ`, `realLin_mul_sum`, `realLin_mul_averaging`, `sum_mul_realLin`, `averaging_mul_realLin`,
+  `averaging_mul_realLin_pow`, `averaging_idem`, `mem_fixedPlane_iff`, `fixedPlane_eq_span`,
+  `fixedPlane_generators_linearIndependent`, `rotatingQuarter` (+ `_apply`, `_zero_apply`, `_one_apply`,
+  `_mem`, `_sq_zero`, `_sq_one`), `realLin_mem_rotatingPlane`, `rotatingStructure` (+ `_val`, `_sq`),
+  `fixedStructure` (+ `_zero`, `_one`, `_sq`), `planesEquiv`, `complexStructure_apply_fixed`,
+  `complexStructure_apply_rotating`, `complexStructure_apply`, `rotating_three`, `rotating_four`,
+  `realLin_one_add_injective`.
+- B350–B356: helpers in StabilizerNeighborhood.lean: `neighborhoodAction_smul_val`, `baseChart_injective`,
+  `baseChart_isOpenMap`, `chartMap` (+ `_mk`, `_continuous`, `_injective`, `_image`, `_isOpenMap`,
+  `_isOpenEmbedding`, `_range`), `fibreMap` (+ `_mk`, `_mem_fibre`, `_injective`, `_surjective`,
+  `_image_eq`, `_subtype_image`).
+- B026: helpers in IntegralRing.lean: `cochainFunctional` (+ `_apply`, `_zero`, `_add`, `_sub`),
+  `cochain_ext`, `isClosedFunctional_cochainFunctional`, `cocycleEvaluation` (+ `_cycleClass`,
+  `_coboundary`), `evaluation_cocycleClass`. B077: `singularChains_free` instance,
+  `evaluation_toAddMonoidHom_ker`, `chains_d_zero_zero`, `zeroCycle`, `zeroClass`, `zeroClass_boundary`.
 - B030: `Center/Native/FinitePointLattices.lean` imports `Lib.RepresentationTheory.CyclicIntegralAlgebra`
   (N05a's recorded dependency `primitiveCharacterEquiv`, absent from the recorded import list).
 - B032: `Center/Native/FinitePointMappingTori.lean` imports `Center.Native.FinitePointLattices` in place of
@@ -149,4 +278,12 @@ Implementation notes:
 
 ## Final check lines
 
-(pending)
+Run at head `2a9dd34c` (all code commits up to and including `17e29ee4`; later commits touch only the receipt and PROGRESS.md) through the guarded wrapper:
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9761 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9518 jobs).`
+  (`Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]`)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9741 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps on `*.lean` (Lib importing Shared/Hopf/Center/W4W1; Shared importing Hopf/Center; Center
+  importing Hopf): all `0`. `Hopf/` untouched. No `sorry`, `axiom`, `opaque`, `native_decide` in the touched files.
+- `git diff --check` clean before every commit.

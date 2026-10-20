@@ -492,6 +492,552 @@ theorem cover_square {n : ℕ} (D : Datum n) :
   ext x
   rfl
 
+/-! ## The presented group of the affine action -/
+
+/-- The relations of `Π = ⟨t_λ, G | t_λ t_μ = t_{λ+μ}, G t_λ G⁻¹ = t_{Aλ}, Gᵐ = t_v⟩`. -/
+def Relations {n : ℕ} (D : Datum n) : Set (FreeGroup ((Fin n → ℤ) ⊕ Unit)) :=
+  {w | (∃ lam μ : Fin n → ℤ,
+      w = FreeGroup.of (Sum.inl lam) * FreeGroup.of (Sum.inl μ) * (FreeGroup.of (Sum.inl (lam + μ)))⁻¹) ∨
+    (∃ lam : Fin n → ℤ,
+      w = FreeGroup.of (Sum.inr ()) * FreeGroup.of (Sum.inl lam) * (FreeGroup.of (Sum.inr ()))⁻¹ *
+        (FreeGroup.of (Sum.inl (D.A.mulVec lam)))⁻¹) ∨
+    w = FreeGroup.of (Sum.inr ()) ^ D.m * (FreeGroup.of (Sum.inl D.v))⁻¹}
+
+/-- The presented group `Π`. -/
+abbrev Pi {n : ℕ} (D : Datum n) : Type :=
+  PresentedGroup (Relations D)
+
+/-- The translation generator `t_λ`. -/
+def translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) : Pi D :=
+  PresentedGroup.of (Sum.inl lam)
+
+/-- The generator `G` lifting the affine map. -/
+def liftGenerator {n : ℕ} (D : Datum n) : Pi D :=
+  PresentedGroup.of (Sum.inr ())
+
+theorem translate_mul {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) :
+    translate D lam * translate D μ = translate D (lam + μ) := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inl lam) * FreeGroup.of (Sum.inl μ) * (FreeGroup.of (Sum.inl (lam + μ)))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inl ⟨lam, μ, rfl⟩))
+  rw [map_mul, map_mul, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem translate_zero {n : ℕ} (D : Datum n) : translate D 0 = 1 := by
+  have h := translate_mul D 0 0
+  rw [add_zero] at h
+  exact mul_left_cancel (h.trans (mul_one _).symm)
+
+theorem translate_neg {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    translate D (-lam) = (translate D lam)⁻¹ := by
+  rw [eq_inv_iff_mul_eq_one, translate_mul, neg_add_cancel, translate_zero]
+
+theorem liftGenerator_conj {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    liftGenerator D * translate D lam * (liftGenerator D)⁻¹ = translate D (D.A.mulVec lam) := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inr ()) * FreeGroup.of (Sum.inl lam) * (FreeGroup.of (Sum.inr ()))⁻¹ *
+        (FreeGroup.of (Sum.inl (D.A.mulVec lam)))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inr (Or.inl ⟨lam, rfl⟩)))
+  rw [map_mul, map_mul, map_mul, map_inv, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem liftGenerator_pow_m {n : ℕ} (D : Datum n) : liftGenerator D ^ D.m = translate D D.v := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inr ()) ^ D.m * (FreeGroup.of (Sum.inl D.v))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inr (Or.inr rfl)))
+  rw [map_mul, map_pow, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem liftGenerator_mul_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    liftGenerator D * translate D lam = translate D (D.A.mulVec lam) * liftGenerator D := by
+  rw [← liftGenerator_conj, inv_mul_cancel_right]
+
+theorem liftGenerator_pow_mul_translate {n : ℕ} (D : Datum n) (k : ℕ) (lam : Fin n → ℤ) :
+    liftGenerator D ^ k * translate D lam = translate D ((D.A ^ k).mulVec lam) * liftGenerator D ^ k := by
+  induction k generalizing lam with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, mul_assoc, liftGenerator_mul_translate, ← mul_assoc, ih, pow_succ,
+      Matrix.mulVec_mulVec, mul_assoc]
+
+/-! ### The deck action on `ℝⁿ` -/
+
+/-- The real matrix of `A`. -/
+def realMatrix {n : ℕ} (D : Datum n) : Matrix (Fin n) (Fin n) ℝ :=
+  D.A.map (Int.castRingHom ℝ)
+
+theorem realMatrix_pow {n : ℕ} (D : Datum n) (k : ℕ) : realMatrix D ^ k = (D.A ^ k).map (Int.castRingHom ℝ) := by
+  unfold realMatrix
+  rw [← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, map_pow]
+
+theorem realMatrix_pow_m {n : ℕ} (D : Datum n) : realMatrix D ^ D.m = 1 := by
+  rw [realMatrix_pow, D.power]
+  ext i j
+  simp [Matrix.one_apply]
+
+theorem realMatrix_mulVec_cast {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    (realMatrix D).mulVec (fun j => (lam j : ℝ)) = fun j => ((D.A.mulVec lam) j : ℝ) := by
+  funext i
+  exact (RingHom.map_mulVec (Int.castRingHom ℝ) D.A lam i).symm
+
+/-- The translation `x ↦ x + λ`. -/
+def translationHomeo {n : ℕ} (lam : Fin n → ℤ) : (Fin n → ℝ) ≃ₜ (Fin n → ℝ) :=
+  Homeomorph.addRight (fun j => (lam j : ℝ))
+
+theorem translationHomeo_apply {n : ℕ} (lam : Fin n → ℤ) (x : Fin n → ℝ) :
+    translationHomeo lam x = fun j => x j + lam j :=
+  rfl
+
+theorem continuous_realMatrix_mulVec {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
+    Continuous fun x : Fin n → ℝ => M.mulVec x := by
+  refine continuous_pi fun i => ?_
+  simp only [Matrix.mulVec, dotProduct]
+  exact continuous_finsetSum _ fun j _ => continuous_const.mul (continuous_apply j)
+
+/-- The shift `v/m` of the affine map. -/
+def affineShift {n : ℕ} (D : Datum n) : Fin n → ℝ := fun j => (D.v j : ℝ) / D.m
+
+theorem realMatrix_mulVec_affineShift {n : ℕ} (D : Datum n) :
+    (realMatrix D).mulVec (affineShift D) = affineShift D := by
+  have h : affineShift D = (1 / (D.m : ℝ)) • fun j => (D.v j : ℝ) := by
+    funext j; simp [affineShift, div_eq_inv_mul]
+  rw [h, Matrix.mulVec_smul, realMatrix_mulVec_cast, D.fixed]
+
+theorem realMatrix_pow_mulVec_affineShift {n : ℕ} (D : Datum n) (k : ℕ) :
+    (realMatrix D ^ k).mulVec (affineShift D) = affineShift D := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ, ← Matrix.mulVec_mulVec, realMatrix_mulVec_affineShift, ih]
+
+/-- The affine map `x ↦ A x + v/m` as a homeomorphism of `ℝⁿ`, with inverse `y ↦ A^{m-1}(y - v/m)`. -/
+def affineHomeo {n : ℕ} (D : Datum n) : (Fin n → ℝ) ≃ₜ (Fin n → ℝ) where
+  toFun x := (realMatrix D).mulVec x + affineShift D
+  invFun y := (realMatrix D ^ (D.m - 1)).mulVec (y - affineShift D)
+  left_inv x := by
+    simp only [add_sub_cancel_right, Matrix.mulVec_mulVec, ← pow_succ, Nat.sub_add_cancel D.positive,
+      realMatrix_pow_m, Matrix.one_mulVec]
+  right_inv y := by
+    simp only [Matrix.mulVec_mulVec, ← pow_succ', Nat.sub_add_cancel D.positive, realMatrix_pow_m,
+      Matrix.one_mulVec, sub_add_cancel]
+  continuous_toFun := (continuous_realMatrix_mulVec _).add continuous_const
+  continuous_invFun := (continuous_realMatrix_mulVec _).comp (continuous_id.sub continuous_const)
+
+theorem affineHomeo_apply {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    affineHomeo D x = (realMatrix D).mulVec x + affineShift D :=
+  rfl
+
+theorem affineHomeo_symm_apply {n : ℕ} (D : Datum n) (y : Fin n → ℝ) :
+    (affineHomeo D).symm y = (realMatrix D ^ (D.m - 1)).mulVec (y - affineShift D) :=
+  rfl
+
+theorem affineHomeo_pow_apply {n : ℕ} (D : Datum n) (k : ℕ) (x : Fin n → ℝ) :
+    (affineHomeo D ^ k) x = (realMatrix D ^ k).mulVec x + (k : ℝ) • affineShift D := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Homeomorph.mul_apply, ih, affineHomeo_apply, Matrix.mulVec_add,
+      Matrix.mulVec_mulVec, ← pow_succ', Matrix.mulVec_smul, realMatrix_mulVec_affineShift]
+    push_cast
+    rw [add_smul, one_smul, add_assoc]
+
+/-- The generators of `Π` as homeomorphisms of `ℝⁿ`. -/
+def deckGenerator {n : ℕ} (D : Datum n) : (Fin n → ℤ) ⊕ Unit → ((Fin n → ℝ) ≃ₜ (Fin n → ℝ))
+  | Sum.inl lam => translationHomeo lam
+  | Sum.inr _ => affineHomeo D
+
+theorem deckGenerator_relations {n : ℕ} (D : Datum n) :
+    ∀ r ∈ Relations D, FreeGroup.lift (deckGenerator D) r = 1 := by
+  rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+  · rw [map_mul, map_mul, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x
+    simp only [deckGenerator, Homeomorph.mul_apply, translationHomeo_apply, Pi.add_apply,
+      Int.cast_add]
+    ring
+  · rw [map_mul, map_mul, map_mul, map_inv, map_inv, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x i
+    simp only [deckGenerator, Homeomorph.mul_apply]
+    show (affineHomeo D (translationHomeo lam ((affineHomeo D).symm x))) i = translationHomeo _ x i
+    rw [affineHomeo_apply, translationHomeo_apply, affineHomeo_symm_apply, translationHomeo_apply]
+    have hx : (fun j => ((realMatrix D ^ (D.m - 1)).mulVec (x - affineShift D)) j + (lam j : ℝ)) =
+        (realMatrix D ^ (D.m - 1)).mulVec (x - affineShift D) + fun j => (lam j : ℝ) := rfl
+    rw [hx, Matrix.mulVec_add, Matrix.mulVec_mulVec, ← pow_succ', Nat.sub_add_cancel D.positive,
+      realMatrix_pow_m, Matrix.one_mulVec, realMatrix_mulVec_cast]
+    simp only [Pi.add_apply, Pi.sub_apply]
+    ring
+  · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x
+    simp only [deckGenerator]
+    rw [affineHomeo_pow_apply, realMatrix_pow_m, Matrix.one_mulVec, translationHomeo_apply]
+    simp only [Pi.add_apply, Pi.smul_apply, affineShift, smul_eq_mul]
+    have hm : (D.m : ℝ) ≠ 0 := by exact_mod_cast D.positive.ne'
+    field_simp
+
+/-- The deck action `d : Π → Homeo(ℝⁿ)`. -/
+def deckAction {n : ℕ} (D : Datum n) : Pi D →* ((Fin n → ℝ) ≃ₜ (Fin n → ℝ)) :=
+  PresentedGroup.toGroup (deckGenerator_relations D)
+
+theorem deckAction_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (x : Fin n → ℝ) :
+    deckAction D (translate D lam) x = fun j => x j + lam j := by
+  rw [deckAction, translate, PresentedGroup.toGroup.of]
+  rfl
+
+theorem deckAction_generator {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    deckAction D (liftGenerator D) x = (D.A.map (Int.castRingHom ℝ)).mulVec x + fun j => (D.v j : ℝ) / D.m := by
+  rw [deckAction, liftGenerator, PresentedGroup.toGroup.of]
+  rfl
+
+/-! ### Normal forms in `Π` -/
+
+theorem translate_mul_liftGenerator_pow {n : ℕ} (D : Datum n) (k : ℕ) :
+    liftGenerator D ^ (k * D.m) = translate D ((k : ℤ) • D.v) := by
+  induction k with
+  | zero => simp [translate_zero]
+  | succ k ih =>
+    rw [Nat.succ_mul, pow_add, ih, liftGenerator_pow_m, translate_mul]
+    congr 1
+    push_cast
+    rw [add_smul, one_smul]
+
+/-- `G^k = t_{(k / m) v} G^{k mod m}`. -/
+theorem liftGenerator_pow_eq {n : ℕ} (D : Datum n) (k : ℕ) :
+    liftGenerator D ^ k = translate D (((k / D.m : ℕ) : ℤ) • D.v) * liftGenerator D ^ (k % D.m) := by
+  conv_lhs => rw [← Nat.div_add_mod k D.m, pow_add, mul_comm D.m (k / D.m), translate_mul_liftGenerator_pow]
+
+theorem normalForm_mul {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) (k l : ℕ) :
+    translate D lam * liftGenerator D ^ k * (translate D μ * liftGenerator D ^ l) =
+      translate D (lam + (D.A ^ k).mulVec μ + (((k + l) / D.m : ℕ) : ℤ) • D.v) *
+        liftGenerator D ^ ((k + l) % D.m) := by
+  rw [mul_assoc, ← mul_assoc (liftGenerator D ^ k), liftGenerator_pow_mul_translate]
+  simp only [← mul_assoc]
+  rw [translate_mul, mul_assoc, ← pow_add, liftGenerator_pow_eq D (k + l), ← mul_assoc, translate_mul]
+
+theorem normalForm_exists {n : ℕ} (D : Datum n) (g : Pi D) : ∃ lam : Fin n → ℤ, ∃ k : Fin D.m, g = translate D lam * liftGenerator D ^ k.val := by
+  induction g using PresentedGroup.induction_on with
+  | H z =>
+  induction z using FreeGroup.induction_on with
+  | C1 => exact ⟨0, ⟨0, D.positive⟩, by simp [translate_zero]⟩
+  | of x =>
+    rcases x with lam | u
+    · exact ⟨lam, ⟨0, D.positive⟩, by
+        show PresentedGroup.of (Sum.inl lam) = _
+        rw [pow_zero, mul_one]
+        rfl⟩
+    · refine ⟨((1 / D.m : ℕ) : ℤ) • D.v, ⟨1 % D.m, Nat.mod_lt _ D.positive⟩, ?_⟩
+      show liftGenerator D = _
+      conv_lhs => rw [← pow_one (liftGenerator D)]
+      exact liftGenerator_pow_eq D 1
+  | inv_of x _ =>
+    rcases x with lam | u
+    · refine ⟨-lam, ⟨0, D.positive⟩, ?_⟩
+      show (translate D lam)⁻¹ = _
+      rw [pow_zero, mul_one, translate_neg]
+    · -- `G⁻¹ = t_{-v} G^{m-1}`
+      refine ⟨-D.v, ⟨D.m - 1, Nat.sub_lt D.positive one_pos⟩, ?_⟩
+      show (liftGenerator D)⁻¹ = _
+      rw [inv_eq_iff_mul_eq_one, ← mul_assoc, liftGenerator_mul_translate, Matrix.mulVec_neg,
+        D.fixed, mul_assoc, ← pow_succ', Fin.val_mk, Nat.sub_one_add_one D.positive.ne',
+        liftGenerator_pow_m, translate_neg, inv_mul_cancel]
+  | mul x y hx hy =>
+    obtain ⟨lam, k, hk⟩ := hx
+    obtain ⟨μ, l, hl⟩ := hy
+    refine ⟨lam + (D.A ^ k.val).mulVec μ + (((k.val + l.val) / D.m : ℕ) : ℤ) • D.v,
+      ⟨(k.val + l.val) % D.m, Nat.mod_lt _ D.positive⟩, ?_⟩
+    show PresentedGroup.mk (Relations D) x * PresentedGroup.mk (Relations D) y = _
+    rw [hk, hl, normalForm_mul]
+
+/-- The character `Π → ℤ/m`, `t_λ ↦ 0`, `G ↦ 1`. -/
+def cyclicCharacter {n : ℕ} (D : Datum n) : Pi D →* Multiplicative (ZMod D.m) :=
+  PresentedGroup.toGroup (f := fun x => match x with
+    | Sum.inl _ => 1
+    | Sum.inr _ => Multiplicative.ofAdd 1) (by
+    rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+    · simp
+    · simp
+    · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+      simp only [inv_one, mul_one, ← ofAdd_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_self,
+        ofAdd_zero])
+
+theorem cyclicCharacter_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    cyclicCharacter D (translate D lam) = 1 := by
+  rw [cyclicCharacter, translate, PresentedGroup.toGroup.of]
+
+theorem cyclicCharacter_liftGenerator {n : ℕ} (D : Datum n) :
+    cyclicCharacter D (liftGenerator D) = Multiplicative.ofAdd 1 := by
+  rw [cyclicCharacter, liftGenerator, PresentedGroup.toGroup.of]
+
+theorem translate_injective {n : ℕ} (D : Datum n) : Function.Injective (translate D) := by
+  intro lam μ h
+  have := congrArg (fun g => deckAction D g 0) h
+  simp only [deckAction_translate] at this
+  funext j
+  have hj := congrFun this j
+  simp only [Pi.zero_apply, zero_add] at hj
+  exact_mod_cast hj
+
+theorem normalForm_unique {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) (k l : Fin D.m)
+    (h : translate D lam * liftGenerator D ^ k.val = translate D μ * liftGenerator D ^ l.val) : lam = μ ∧ k = l := by
+  have hk : k = l := by
+    have := congrArg (cyclicCharacter D) h
+    simp only [map_mul, map_pow, cyclicCharacter_translate, cyclicCharacter_liftGenerator, one_mul,
+      ← ofAdd_nsmul, nsmul_eq_mul, mul_one] at this
+    have hval := congrArg (fun c : Multiplicative (ZMod D.m) => (Multiplicative.toAdd c).val) this
+    simp only [toAdd_ofAdd, ZMod.val_natCast] at hval
+    exact Fin.ext (by rwa [Nat.mod_eq_of_lt k.isLt, Nat.mod_eq_of_lt l.isLt] at hval)
+  subst hk
+  exact ⟨translate_injective D (mul_right_cancel h), rfl⟩
+
+/-! ### The abelianization of `Π` -/
+
+/-- The cokernel `Λ/(A - 1)Λ`. -/
+abbrev LatticeCokernel {n : ℕ} (D : Datum n) : Type :=
+  (Fin n → ℤ) ⧸ LinearMap.range (Matrix.toLin' D.A - LinearMap.id)
+
+/-- The abelian group `(Λ/(A-1)Λ ⊕ ℤ)/⟨([v], -m)⟩`. -/
+abbrev AbelianPresentation {n : ℕ} (D : Datum n) : Type :=
+  (LatticeCokernel D × ℤ) ⧸ Submodule.span ℤ {((Submodule.mkQ (LinearMap.range (Matrix.toLin' D.A - LinearMap.id))) D.v, -(D.m : ℤ))}
+
+/-- The class of `(λ, k)`. -/
+def abelianClass {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℤ) : AbelianPresentation D :=
+  Submodule.mkQ _ (Submodule.mkQ _ lam,k)
+
+theorem abelianClass_add {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) (k l : ℤ) :
+    abelianClass D lam k + abelianClass D μ l = abelianClass D (lam + μ) (k + l) := by
+  unfold abelianClass
+  rw [← map_add, Prod.mk_add_mk, ← map_add]
+
+theorem abelianClass_smul {n : ℕ} (D : Datum n) (c : ℤ) (lam : Fin n → ℤ) (k : ℤ) :
+    c • abelianClass D lam k = abelianClass D (c • lam) (c * k) := by
+  unfold abelianClass
+  rw [← map_smul, Prod.smul_mk, ← map_smul, smul_eq_mul]
+
+theorem abelianClass_eq {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℤ) :
+    abelianClass D lam 0 + k • abelianClass D 0 1 = abelianClass D lam k := by
+  rw [abelianClass_smul, abelianClass_add, smul_zero, add_zero, mul_one, zero_add]
+
+theorem abelianClass_mulVec {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    abelianClass D (D.A.mulVec lam) 0 = abelianClass D lam 0 := by
+  unfold abelianClass
+  congr 1
+  refine Prod.ext ?_ rfl
+  show Submodule.Quotient.mk _ = Submodule.Quotient.mk _
+  rw [Submodule.Quotient.eq]
+  exact ⟨lam, by simp [Matrix.toLin'_apply]⟩
+
+theorem abelianClass_v {n : ℕ} (D : Datum n) : abelianClass D D.v 0 = abelianClass D 0 D.m := by
+  show Submodule.Quotient.mk _ = Submodule.Quotient.mk _
+  rw [Submodule.Quotient.eq]
+  have h : ((Submodule.mkQ (LinearMap.range (Matrix.toLin' D.A - LinearMap.id))) D.v, (0 : ℤ)) -
+      ((Submodule.mkQ (LinearMap.range (Matrix.toLin' D.A - LinearMap.id))) 0, (D.m : ℤ)) =
+      ((Submodule.mkQ (LinearMap.range (Matrix.toLin' D.A - LinearMap.id))) D.v, -(D.m : ℤ)) :=
+    Prod.ext (by simp) (by simp)
+  rw [h]
+  exact Submodule.subset_span (Set.mem_singleton _)
+
+theorem abelianGenerator_relations {n : ℕ} (D : Datum n) :
+    ∀ r ∈ Relations D, FreeGroup.lift (fun x : (Fin n → ℤ) ⊕ Unit => match x with
+      | Sum.inl lam => Multiplicative.ofAdd (abelianClass D lam 0)
+      | Sum.inr _ => Multiplicative.ofAdd (abelianClass D 0 1)) r = 1 := by
+  rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+  · rw [map_mul, map_mul, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of]
+    dsimp only
+    rw [mul_inv_eq_one, ← ofAdd_add, abelianClass_add, add_zero]
+  · rw [map_mul, map_mul, map_mul, map_inv, map_inv, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+    dsimp only
+    rw [mul_inv_eq_one, mul_inv_cancel_comm, abelianClass_mulVec]
+  · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+    dsimp only
+    rw [mul_inv_eq_one, ← ofAdd_nsmul, abelianClass_v, ← natCast_zsmul, abelianClass_smul, smul_zero,
+      mul_one]
+
+/-- `Π → Π_ab`, through the presentation. -/
+def toAbelianPresentation {n : ℕ} (D : Datum n) : Pi D →* Multiplicative (AbelianPresentation D) :=
+  PresentedGroup.toGroup (abelianGenerator_relations D)
+
+theorem toAbelianPresentation_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    toAbelianPresentation D (translate D lam) = Multiplicative.ofAdd (abelianClass D lam 0) := by
+  rw [toAbelianPresentation, translate, PresentedGroup.toGroup.of]
+
+theorem toAbelianPresentation_liftGenerator {n : ℕ} (D : Datum n) :
+    toAbelianPresentation D (liftGenerator D) = Multiplicative.ofAdd (abelianClass D 0 1) := by
+  rw [toAbelianPresentation, liftGenerator, PresentedGroup.toGroup.of]
+
+theorem translate_zpow {n : ℕ} (D : Datum n) (c : ℤ) (lam : Fin n → ℤ) :
+    translate D (c • lam) = translate D lam ^ c := by
+  induction c using Int.induction_on with
+  | zero => simp [translate_zero]
+  | succ k ih => rw [add_smul, one_smul, ← translate_mul, ih, zpow_add_one]
+  | pred k ih => rw [sub_smul, one_smul, sub_eq_add_neg, ← translate_mul, translate_neg, ih, zpow_sub_one]
+
+/-- The additive map `Λ → Π_ab`, `λ ↦ [t_λ]`. -/
+def translateAb {n : ℕ} (D : Datum n) : (Fin n → ℤ) →ₗ[ℤ] Additive (Abelianization (Pi D)) where
+  toFun lam := Additive.ofMul (Abelianization.of (translate D lam))
+  map_add' lam μ := by
+    show Additive.ofMul (Abelianization.of (translate D (lam + μ))) = _
+    rw [← translate_mul, map_mul, ofMul_mul]
+  map_smul' c lam := by
+    show Additive.ofMul (Abelianization.of (translate D (c • lam))) =
+      c • Additive.ofMul (Abelianization.of (translate D lam))
+    rw [← ofMul_zpow, ← map_zpow, translate_zpow]
+
+theorem translateAb_apply {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    translateAb D lam = Additive.ofMul (Abelianization.of (translate D lam)) :=
+  rfl
+
+theorem translateAb_mulVec {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    translateAb D (D.A.mulVec lam) = translateAb D lam := by
+  rw [translateAb_apply, translateAb_apply, ← liftGenerator_conj]
+  simp only [map_mul, map_inv, ofMul_mul, ofMul_inv, add_neg_cancel_comm]
+
+/-- `Λ/(A-1)Λ → Π_ab`. -/
+def cokernelAb {n : ℕ} (D : Datum n) : LatticeCokernel D →ₗ[ℤ] Additive (Abelianization (Pi D)) :=
+  Submodule.liftQ _ (translateAb D) (by
+    rintro _ ⟨lam, rfl⟩
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, Matrix.toLin'_apply, LinearMap.id_apply, map_sub,
+      translateAb_mulVec, sub_self])
+
+/-- `(Λ/(A-1)Λ ⊕ ℤ) → Π_ab`. -/
+def pairAb {n : ℕ} (D : Datum n) : (LatticeCokernel D × ℤ) →ₗ[ℤ] Additive (Abelianization (Pi D)) :=
+  (cokernelAb D).comp (LinearMap.fst ℤ _ _) +
+    (LinearMap.toSpanSingleton ℤ _ (Additive.ofMul (Abelianization.of (liftGenerator D)))).comp
+      (LinearMap.snd ℤ _ _)
+
+theorem pairAb_apply {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℤ) :
+    pairAb D (Submodule.mkQ _ lam, k) =
+      Additive.ofMul (Abelianization.of (translate D lam)) +
+        k • Additive.ofMul (Abelianization.of (liftGenerator D)) := by
+  simp only [pairAb, LinearMap.add_apply, LinearMap.comp_apply, LinearMap.fst_apply,
+    LinearMap.snd_apply, cokernelAb, Submodule.mkQ_apply, Submodule.liftQ_apply,
+    LinearMap.toSpanSingleton_apply, translateAb_apply]
+
+theorem pairAb_apply' {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℤ) :
+    pairAb D (Submodule.mkQ _ lam, k) =
+      Additive.ofMul (Abelianization.of (translate D lam * liftGenerator D ^ k)) := by
+  rw [pairAb_apply, map_mul, map_zpow, ofMul_mul, ofMul_zpow]
+
+theorem span_le_ker_pairAb {n : ℕ} (D : Datum n) :
+    Submodule.span ℤ {((Submodule.mkQ (LinearMap.range (Matrix.toLin' D.A - LinearMap.id))) D.v, -(D.m : ℤ))} ≤
+      LinearMap.ker (pairAb D) := by
+  rw [Submodule.span_le]
+  intro x hx
+  rw [Set.mem_singleton_iff] at hx
+  subst hx
+  rw [SetLike.mem_coe, LinearMap.mem_ker, pairAb_apply', zpow_neg, zpow_natCast, liftGenerator_pow_m,
+    mul_inv_cancel, map_one, ofMul_one]
+
+theorem toAbelianPresentation_normalForm {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℤ) :
+    Multiplicative.toAdd (toAbelianPresentation D (translate D lam * liftGenerator D ^ k)) =
+      abelianClass D lam k := by
+  rw [map_mul, map_zpow, toAbelianPresentation_translate, toAbelianPresentation_liftGenerator,
+    toAdd_mul, toAdd_zpow, toAdd_ofAdd, toAdd_ofAdd, abelianClass_eq]
+
+theorem exists_normalForm_zpow {n : ℕ} (D : Datum n) (g : Pi D) :
+    ∃ lam : Fin n → ℤ, ∃ k : ℤ, g = translate D lam * liftGenerator D ^ k := by
+  obtain ⟨lam, k, hk⟩ := normalForm_exists D g
+  exact ⟨lam, k.val, by rw [hk, zpow_natCast]⟩
+
+/-- `Π_ab ≃ (Λ/(A-1)Λ ⊕ ℤ)/⟨([v], -m)⟩`. -/
+def abelianEquiv {n : ℕ} (D : Datum n) : Additive (Abelianization (Pi D)) ≃+ AbelianPresentation D where
+  toFun a := Multiplicative.toAdd (Abelianization.lift (toAbelianPresentation D) (Additive.toMul a))
+  invFun := Submodule.liftQ _ (pairAb D) (span_le_ker_pairAb D)
+  left_inv a := by
+    obtain ⟨g, rfl⟩ := Additive.ofMul.surjective a
+    induction g using QuotientGroup.induction_on with
+    | H g =>
+    obtain ⟨lam, k, rfl⟩ := exists_normalForm_zpow D g
+    show Submodule.liftQ _ (pairAb D) _ (Multiplicative.toAdd (Abelianization.lift (toAbelianPresentation D)
+      (Abelianization.of (translate D lam * liftGenerator D ^ k)))) = _
+    have h1 : Submodule.liftQ _ (pairAb D) (span_le_ker_pairAb D)
+        (Submodule.mkQ _ (Submodule.mkQ _ lam, k)) = pairAb D (Submodule.mkQ _ lam, k) :=
+      Submodule.liftQ_apply _ _ _
+    rw [Abelianization.lift_apply_of, toAbelianPresentation_normalForm, abelianClass, h1, pairAb_apply']
+    rfl
+  right_inv b := by
+    obtain ⟨⟨x, k⟩, rfl⟩ := Submodule.mkQ_surjective _ b
+    obtain ⟨lam, rfl⟩ := Submodule.mkQ_surjective _ x
+    have h1 : Submodule.liftQ _ (pairAb D) (span_le_ker_pairAb D)
+        (Submodule.mkQ _ (Submodule.mkQ _ lam, k)) = pairAb D (Submodule.mkQ _ lam, k) :=
+      Submodule.liftQ_apply _ _ _
+    show Multiplicative.toAdd (Abelianization.lift (toAbelianPresentation D)
+      (Additive.toMul (Submodule.liftQ _ (pairAb D) (span_le_ker_pairAb D)
+        (Submodule.mkQ _ (Submodule.mkQ _ lam, k))))) = _
+    rw [h1, pairAb_apply', toMul_ofMul, Abelianization.lift_apply_of, toAbelianPresentation_normalForm]
+    rfl
+  map_add' a b := by
+    simp only [toMul_add, map_mul, toAdd_mul]
+
+theorem abelianEquiv_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    abelianEquiv D (Additive.ofMul (Abelianization.of (translate D lam))) = abelianClass D lam 0 := by
+  show Multiplicative.toAdd (toAbelianPresentation D (translate D lam)) = _
+  rw [toAbelianPresentation_translate, toAdd_ofAdd]
+
+theorem abelianEquiv_generator {n : ℕ} (D : Datum n) :
+    abelianEquiv D (Additive.ofMul (Abelianization.of (liftGenerator D))) = abelianClass D 0 1 := by
+  show Multiplicative.toAdd (toAbelianPresentation D (liftGenerator D)) = _
+  rw [toAbelianPresentation_liftGenerator, toAdd_ofAdd]
+
+/-! ### Characters of `Π` -/
+
+/-- The restriction of a character `Π → ℤ` to the lattice of translations. -/
+def characterRestriction {n : ℕ} (D : Datum n) :
+    Additive (Pi D →* Multiplicative ℤ) →+ ((Fin n → ℤ) →ₗ[ℤ] ℤ) where
+  toFun χ :=
+    { toFun := fun lam => Multiplicative.toAdd (Additive.toMul χ (translate D lam))
+      map_add' := fun lam μ => by
+        rw [← translate_mul, map_mul, toAdd_mul]
+      map_smul' := fun c lam => by
+        rw [translate_zpow, map_zpow, toAdd_zpow, smul_eq_mul]
+        rfl }
+  map_zero' := by
+    apply LinearMap.ext
+    intro lam
+    rfl
+  map_add' χ ψ := by
+    apply LinearMap.ext
+    intro lam
+    rfl
+
+theorem characterRestriction_apply {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) (lam : Fin n → ℤ) :
+    characterRestriction D (Additive.ofMul χ) lam = Multiplicative.toAdd (χ (translate D lam)) :=
+  rfl
+
+theorem characterRestriction_range {n : ℕ} (D : Datum n) :
+    Set.range (characterRestriction D) = {ξ | (∀ lam, ξ (D.A.mulVec lam) = ξ lam) ∧ (D.m : ℤ) ∣ ξ D.v} := by
+  ext ξ
+  constructor
+  · rintro ⟨χ, rfl⟩
+    obtain ⟨χ, rfl⟩ := Additive.ofMul.surjective χ
+    refine ⟨fun lam => ?_, ?_⟩
+    · rw [characterRestriction_apply, characterRestriction_apply, ← liftGenerator_conj]
+      simp only [map_mul, map_inv, toAdd_mul, toAdd_inv, add_neg_cancel_comm]
+    · refine ⟨Multiplicative.toAdd (χ (liftGenerator D)), ?_⟩
+      rw [characterRestriction_apply, ← liftGenerator_pow_m, map_pow, toAdd_pow, nsmul_eq_mul]
+  · rintro ⟨hA, c, hc⟩
+    let f : (Fin n → ℤ) ⊕ Unit → Multiplicative ℤ := fun x => match x with
+      | Sum.inl lam => Multiplicative.ofAdd (ξ lam)
+      | Sum.inr _ => Multiplicative.ofAdd c
+    have hf : ∀ r ∈ Relations D, FreeGroup.lift f r = 1 := by
+      rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+      · rw [map_mul, map_mul, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of,
+          FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, ← ofAdd_add, ← map_add]
+      · rw [map_mul, map_mul, map_mul, map_inv, map_inv, FreeGroup.lift_apply_of,
+          FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, mul_inv_cancel_comm, hA]
+      · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, ← ofAdd_nsmul, hc, nsmul_eq_mul]
+    refine ⟨Additive.ofMul (PresentedGroup.toGroup hf), ?_⟩
+    apply LinearMap.ext
+    intro lam
+    rw [characterRestriction_apply, translate, PresentedGroup.toGroup.of]
+    rfl
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/
