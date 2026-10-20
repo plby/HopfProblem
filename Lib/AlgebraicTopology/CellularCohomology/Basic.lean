@@ -78,6 +78,17 @@ theorem relativeMap_projection {X Y : TopCat.{0}} (A : Set X) (B : Set Y) (f : X
         (inclusion Y B)) :=
   cokernel.π_desc _ _ _
 
+/-- A space has finite CW type if it is homotopy equivalent to a Hausdorff space carrying the
+structure of a finite CW complex. -/
+def FiniteCWType (M : TopCat.{0}) : Prop :=
+  ∃ (X : TopCat.{0}) (_ : T2Space X) (_ : Topology.CWComplex (Set.univ : Set X)),
+    Topology.CWComplex.Finite (Set.univ : Set X) ∧ Nonempty (ContinuousMap.HomotopyEquiv X M)
+
+/-- The cellular Euler characteristic `Σⱼ (-1)ʲ |Eⱼ|` of a finite CW complex, `Eⱼ` the set of
+`j`-cells. -/
+def cellularEuler (X : TopCat.{0}) [T2Space X] [Topology.CWComplex (Set.univ : Set X)] [Topology.CWComplex.Finite (Set.univ : Set X)] : ℤ :=
+  ∑ᶠ n : ℕ, (-1 : ℤ)^n * Nat.card (Topology.CWComplex.cell (Set.univ : Set X) n)
+
 end IntegralCellularCohomology
 
 end

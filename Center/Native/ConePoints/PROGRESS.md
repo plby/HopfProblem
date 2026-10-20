@@ -71,44 +71,67 @@ fields signature / visibility / imports / dependencies / representation / destin
   (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
   (N41b, N41d) `8a77adaa` — FinitePointCharts.lean (contraction of the tube). N41 complete; B433 (N45d) `db7d9472` — FinitePointCharts.lean.
 
+## Done by the continuation seat `stage6-cone-points-2` (Claude Opus 5.5; branch `seat/stage6-cone-points-2`, base `center/native@75930f3b`)
+- B074 (N07a) `ba123a7a` — IntegralRing.lean (cap product on homology, `cap_cup_evaluation`).
+- B075 (N07b) `a14a1819` — OrientedManifold.lean (fundamental class in every dimension).
+- B078 (N07g) `3ac79d13`, B079 (N07h) `92563c50` — OrientedManifold.lean (`p_*[X] = m[Y]`, cup pairing of a
+  covering; naturality of evaluation and cup in IntegralRing.lean).
+- B080 (N07i) `086bbf29` — **partial**: `FiniteCWType` in CellularCohomology/Basic.lean; `smooth_finiteCWType`
+  returned (R4).
+- B086 (N08e) `10d02748` — AffineQuotient.lean (`ℝⁿ → T/⟨g⟩` is a quotient covering map; deck group `≃* Π`).
+- B087 (N08f) `8c8a9137` — **returned (R5)**, supplied as `endpointEquivOp`/`endpointEquivOp_lift` (`≃* (Pi D)ᵐᵒᵖ`).
+- B101 (N10f) `9208e54d` — CellularCohomology/Basic.lean (`cellularEuler`).
+- B102 (N10h) `8801a79d` — new `Lib/AlgebraicTopology/CellularCohomology/FreeAction.lean` (lifted CW structure,
+  `χ(X) = m χ(Y)`).
+- B103–B105 (N12a–c) `2bc09fb1` — CoverTransfer.lean (lifts of simplices, face bijection, chain transfer).
+- R6 recorded for N15b, N15h–l, N15o, N15p (characteristic classes, Steenrod squares, Wu formula).
+- B183–B188 (N21a–f) `95c32215` — new `Lib/RepresentationTheory/Homological/CellularResolution.lean`.
+- B190–B192 (N22a–c) `05606c86` — CellularResolution.lean (Hom double complex, signed total complex).
+- B012 completion (amended N02c, R1 resolved) `a341e450` — `localCoverMap`, `quotientOrientation_local`.
+- B018a (N03fa) `07ed13ac` — OrientedManifold.lean (coordinate generator of `H₃(S³)`, local generators of `ℝ⁴`), with
+  the new Lib files `Orientation/AllDimensions.lean` (`1ce8cdb7`) and `Orientation/SimplexGenerator.lean` (`66ff1075`).
+- B018b (N03fb) `498229ae` — OrientedManifold.lean (compatible class on each Euclidean ball, boundary equation).
+- B018c (N03fc) `00682d2a`, B018d (N03fd) `affdb790` — OrientedManifold.lean (orientation of `ℝ⁴`, translation invariance).
+- B018e, B018f (N03fe, N03ff) `da2501a1` — OrientedManifold.lean (local map of a covering, sheet formula, naturality O1).
+- B018g, B018h (N03fg, N03fh) `01423a63` — OrientedManifold.lean (descent along a covering with a transitive deck group, local formula O3).
+- B018i–B018l (N03fi–N03fl) `7bd7c183` — OrientedManifold.lean (positive determinant on sphere homology, the `Ψ`-square, affine family, positive affine local degree).
+- B018m–B018o (N03fm–N03fo) `c4510310` — OrientedManifold.lean (lattice covering of `T⁴`, the torus orientation, equation O7).
+- B018p–B018r, B018, B018s (N03fp–N03fr, N03f, N03fs) `2a757800` — FinitePointManifolds.lean (affine lift square O8, invariance O9, finite-action invariance, the actual orientations, O10). The R2 packet is complete.
+- B197–B203 (N23a–N23g) `1e4817c8` — CyclicIntegralAlgebra.lean (periodic resolution, Hom identification, differentials, norm formulas, integral recurrence); B204 (N23h) `80945406` — CellularResolution.lean (cyclic components of the total complex).
+- B205, B211–B219 (N25a, N25d, N25j, N25b, N25c, N25e–N25i) `9e7076f9` — new `Lib/AlgebraicTopology/CellularCohomology/SubdividedCircle.lean` (subdivided and one-vertex circle, `J`, `K`, `KJ = 1`, the homotopy, its tensor extension, dual formulas).
+- B238–B241 (N29b–N29e) `747e15e4`, B242–B243 (N29f, N29g) `61d5f75a` — FinitePointPolyhedron.lean (Voronoi cell, nearest point, tiling, face translations, normalization, cell labels).
+- B244 (N29j) `d2d86144` — new `Lib/Geometry/Convex/PolytopeRadial.lean` (radial homeomorphism of bounded polytopes, unit-ball homeomorphism).
+- B329 (N34b) `5b08fb37` — new `Lib/AlgebraicTopology/CellularCohomology/PolyhedralSubdivision.lean` (distinguished-vertex regions as cubes).
+
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
-- R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`.
+- R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`; resolved by the re-freeze (N03fa–N03fs), implemented.
 - R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
+- R4 (Stages 1–3 or Stage 5 re-typing): N07i `smooth_finiteCWType` — classical finite CW structure needs
+  cellular approximation / triangulation; Lib has the Morse cell construction `FiniteCells.Built`.
+- Blocked on register P-1 (not returned): B076 (N07c, unconditional Poincaré duality).
+- Blocked by R4: B081 (N03g: consumes `smooth_finiteCWType`; `torusOrientation` now exists).
+- R5 (Stage 5): N08f `endpointEquiv` — with Mathlib's `FundamentalGroup` multiplication the endpoint map is an
+  anti-isomorphism; corrected form `≃* (Pi D)ᵐᵒᵖ` implemented as `endpointEquivOp`.
+- R6 (Stages 1–3): N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l — characteristic classes, Steenrod squares,
+  mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B074 (N07a) cap product on homology with `cap_cup_evaluation`: chain-level `SingularCapProduct.capChain`
-  and the identity `ψ(φ ∩ σ) = (φ ∪ ψ)(σ)` exist in Lib (`CapProduct/Chain.lean`); the descent of the
-  cap to homology classes (Leibniz `boundary_capChain`), the `n - r` convention (zero for `r > n`) and
-  the `cast` are to be written (estimate: several hours).
-- B075 (N07b) fundamental class: transport `ManifoldOrientation.fundamentalClass` (needs `2 ≤ n` and
-  EuclideanSpace charts) through `relativeHomologyEquiv`; dimensions `0`, `1` need separate proofs
-  or a Stage 5 hypothesis `2 ≤ n`.
-- B076 (N07c) Poincaré duality: unconditional statement; Lib has only the conditional
-  `PoincareDuality.IsPoincareDuality` (registered P-1) — likely a return to Stages 1–3.
-- B078–B079 (N07g, N07h), B080 (N07i, finite CW models of compact smooth manifolds: a triangulation
-  theorem, not in Lib — likely a return), B081 (N03g).
-- B086–B087 (N08e–N08f): the identification of `Π` with the deck group and with `π₁(T/⟨g⟩)`
-  (need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π` through `deckAction`, lifting
-  uniqueness, and the description of the fibre over `π(0)` as the `Π`-orbit of `0`).
-- B101–B102 (N10f, N10h), B103–B105 (N12a–c: transfer of singular chains along finite coverings, needs simplex lifting), B119, B125–B131 (N15b, h–l:
-  Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
-  cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
-  B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
+- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), N29h (characteristic maps of the face orbits), N29i (the CW structure on `ℝ³/L` — large),
+  B328, B330, B331 (N34a, N34c, N34d: the face-flag triangulation of a finite polyhedral CW complex and its consumers — large), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return),
   B414–B429 (N42–N44: pullback of Ext-defined sheaf cohomology along arbitrary continuous maps
   and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
   Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
   (N45a–c, N45e: depend on N42/N43), B442 (N46h: depends on N43d).
-- Everything else (261 nodes by typed inputs) is blocked by R2/R3.
+- Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
+- None. Remaining free nodes are listed above; all are large (see the receipt).
 
 ## Next
-- In ledger order among the free nodes: B074–B075 (N07a–b), B086–B087 (N08e–f), B101–B105 (N10f,
-  N10h, N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- In ledger order: B142 (N19a, deferred), N29h, N29i, then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 

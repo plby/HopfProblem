@@ -225,6 +225,187 @@ Implementation notes:
 - B032: `Center/Native/FinitePointMappingTori.lean` imports `Center.Native.FinitePointLattices` in place of
   the recorded `Center.Native.FinitePointCohomology` (N05f, blocked by R3).
 
+## Continuation: seat `stage6-cone-points-2`
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-2`, branch
+`seat/stage6-cone-points-2`, from `center/native@75930f3b` (the first seat's 117 boundaries merged).
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `75930f3bca77786819d804379750543b72308c51` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c` (the reviewed hash).
+
+Builds through `/home/goblin/seats/stage6-cone-points-2/lake.sh` (cores 16–19, no `-j`) with the git
+environment triple exported; axiom lines from `lake.sh env lean` on a scratch file under
+`/home/goblin/seats/stage6-cone-points-2/scratch/` printing `#print axioms` of every public output.
+Scope: the nodes the first seat listed as "not implemented, not returned", in ledger order; the 261
+nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
+
+| Boundary | Node | Commit | Public outputs | Focused check | Axioms |
+|---|---|---|---|---|---|
+| B074 | N07a | `ba123a7a` | `SingularIntegralCohomology.{cap, cap_cup_evaluation}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8793 jobs).` | within bounds |
+| B075 | N07b | `a14a1819` | `OrientedManifoldCohomology.{absoluteRestriction, fundamentalClass, fundamentalClass_local, fundamentalClass_unique}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
+| B078 | N07g | `3ac79d13` | `OrientedManifoldCohomology.cover_fundamentalClass` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
+| B079 | N07h | `92563c50` | `OrientedManifoldCohomology.cover_pairing` | same (`8811 jobs`) | within bounds |
+| B080 | N07i | `086bbf29` | **partial**: `IntegralCellularCohomology.FiniteCWType` (the recorded constructor); `OrientedManifoldCohomology.smooth_finiteCWType` returned (R4) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | (a definition of a `Prop`) |
+| B076 | N07c | — | not implemented: blocked on register P-1 (unconditional Poincaré duality; Lib has only `PoincareDuality.IsPoincareDuality`). Not a return. | — | — |
+| B081 | N03g | — | not implemented: `torus_fundamentalClass` names `torusOrientation` (N03f, returned R2) and `space_finiteCWType` needs `smooth_finiteCWType` (R4) or the explicit cells (N29h–i). Blocked. | — | — |
+| B086 | N08e | `10d02748` | `AffineCyclicQuotient.{universalProjection, Deck, deckEquiv, deckEquiv_val}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8806 jobs).` | within bounds |
+| B087 | N08f | `8c8a9137` | **returned (R5)**; supplied in corrected form as `AffineCyclicQuotient.{endpointEquivOp, endpointEquivOp_lift}` (`≃* (Pi D)ᵐᵒᵖ`, lift lemma through `.unop`) | same (`8806 jobs`) | within bounds |
+| B101 | N10f | `9208e54d` | `IntegralCellularCohomology.cellularEuler` (recorded constructor) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic`: `Build completed successfully (8794 jobs).` | within bounds |
+| B102 | N10h | `8801a79d` | `FreeCellularAction.{liftedCW, lifted_cell_count, liftedFinite, lifted_euler}` | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.FreeAction Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
+| B103 | N12a | `2bc09fb1` | `SingularCohomologyCoverTransfer.{SimplexLift, simplexLift_card}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8802 jobs).` | within bounds |
+| B104 | N12b | `2bc09fb1` | `SingularCohomologyCoverTransfer.{simplexLift_face, simplexLift_face_val}` | same | within bounds |
+| B105 | N12c | `2bc09fb1` | `SingularCohomologyCoverTransfer.{chainTransfer, chainTransfer_simplex}` | same | within bounds |
+| B119, B125–B131 | N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l | — | returned (R6); N15p additionally needs mod-two Poincaré duality (the mod-two analogue of register P-1) | — | — |
+| B183 | N21a | `95c32215` | `CellularResolution.{leftFunctions, rightFunctions, leftCoordinates, rightCoordinates, leftAction, rightAction, inversion, inversion_apply}` | `lake.sh build Lib.RepresentationTheory.Homological.CellularResolution`: `Build completed successfully (8797 jobs).` | within bounds |
+| B184 | N21b | `95c32215` | `CellularResolution.{forgotten, evaluationIso, evaluationIso_apply, evaluationIso_inverse}` | same | within bounds |
+| B185 | N21c | `95c32215` | `CellularResolution.forgotten_projective` | same | within bounds |
+| B186 | N21d | `95c32215` | `CellularResolution.{augmentationScalar, augmentationSection, augmentationSection_rightInverse, augmentedKernel, kernelSection, kernelSection_rightInverse}` | same | within bounds |
+| B187 | N21e | `95c32215` | `CellularResolution.coinduced_acyclic` | same | within bounds |
+| B188 | N21f | `95c32215` | `CellularResolution.{zeroHomology, augmentationHom, augmentationHom_apply}` | same | within bounds |
+| B190 | N22a | `05606c86` | `CellularResolution.{doubleComplex, doubleRow}` | `lake.sh build Lib.RepresentationTheory.Homological.CellularResolution`: `Build completed successfully (8797 jobs).` | within bounds |
+| B191 | N22b | `05606c86` | `CellularResolution.{total, totalCoordinates}` | same | within bounds |
+| B192 | N22c | `05606c86` | `CellularResolution.{component, component_coordinates, total_d}` | same | within bounds |
+| B012 (completion, re-frozen ledger) | N02c | `a341e450` | `OrientedManifoldCohomology.{localCoverMap, quotientOrientation_local}` with the amended `[T2Space _]` signatures (`localCoverMap` is the recorded constructor `localCoverMapOfT1 n p hp x`; `quotientOrientation_local` from `quotientOrientation_localOfT1`; the `…OfT1` declarations stay, the recorded constructor uses `localCoverMapOfT1`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
+| B018a | N03fa | `07ed13ac` (with `1ce8cdb7`, `66ff1075`) | `OrientedManifoldCohomology.{Euclidean4, euclideanCoordinates, euclideanCoordinates_apply, homeomorphLocalMap, coordinateVertex, coordinateFaceVector, coordinateRadialFace, coordinateRadialFace_apply, coordinateSphereCycle, coordinateSphereCycle_closed, coordinateSphereGenerator, coordinateSphereMarking, coordinateSphereMarking_apply, euclideanRadial, euclideanRadial_apply, euclideanPsi, euclideanPsi_apply, euclideanLocalGenerator, euclideanLocalGenerator_normalization}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018b | N03fb | `498229ae` | `OrientedManifoldCohomology.{euclideanBall, euclideanBallBoundary, euclideanBallBoundary_apply, euclideanBallClass, euclideanBallClass_boundary}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018c | N03fc | `00682d2a` | `OrientedManifoldCohomology.{euclideanOrientation, euclideanOrientation_local}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018d | N03fd | `affdb790` | `OrientedManifoldCohomology.euclideanOrientation_translation` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018e, B018f | N03fe, N03ff | `da2501a1` | `OrientedManifoldCohomology.{coveringLocalEquiv, coveringLocalEquiv_sheet, coveringLocalEquiv_naturality}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018g, B018h | N03fg, N03fh | `01423a63` | `OrientedManifoldCohomology.{coveringOrientation, coveringOrientation_local}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018i–B018l | N03fi–N03fl | `7bd7c183` | `OrientedManifoldCohomology.{positiveSphereAction, euclideanPsi_linear, affineHomeomorph, affineHomeomorph_apply, affineRecentered, affineRecentered_nonzero, affineRecenteredHomotopy, affineRecenteredHomotopy_apply, euclideanOrientation_affine}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018m–B018o | N03fm–N03fo | `c4510310` | `OrientedManifoldCohomology.{integerTranslations, integerTranslations_apply, euclideanTorusProjection, euclideanTorusCover, euclideanTorusSurjective, euclideanTorusDeck, euclideanTorusOrbit, torusOrientation, torusOrientation_local}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018p–B018r, B018, B018s | N03fp–N03fr, N03f, N03fs | `2a757800` | `Center.Native.FinitePoint.Manifolds.{orientationOrderNeZero, affineLinearLift, affineLinearLift_apply, affineLinearLift_det, affineLift, generatorHomeomorph, affineLift_square, generator_preserves_orientation, cyclicAction_preserves_orientation, cyclicAction_orientation, torusOrientation, spaceOrientation, cover_orientation, spaceOrientation_local}` | `lake.sh build Center.Native.FinitePointManifolds`: `Build completed successfully`; importer `Center.Native.FinitePointCharts`: `Build completed successfully (9190 jobs).` | within bounds (`orientationOrderNeZero`: `[propext]`) |
+| B197–B203 | N23a–N23g | `1e4817c8` | `CyclicIntegralAlgebra.{periodicResolution, periodicResolution_complex, periodicHomIso, periodic_d, norm_apply, cyclic_coefficient_recurrence, norm_generator_powers, norm_matrix}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully` | within bounds |
+| B204 | N23h | `80945406` | `CellularResolution.{cyclicComponent, cyclicComponent_periodic, cyclicTotal_d}` | `lake.sh build Lib.RepresentationTheory.Homological.CellularResolution`: `Build completed successfully (8797 jobs).` | within bounds |
+| B205, B211–B219 | N25a, N25d, N25j, N25b, N25c, N25e–N25i | `9e7076f9` | `SubdividedCircleChains.{subdivided, vertices, edges, above_one, boundary_edge, H, H_vertex, oneVertex, vertex, edge, oneVertex_d, oneVertex_above, J, J_vertex, J_edge, K, K_vertex, K_edge, KJ, homotopy, homotopy_zero_one, homotopy_other, tensorHomotopy, dualJ_vertex, dualJ_edge}` | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.SubdividedCircle`: `Build completed successfully (1604 jobs).` | within bounds (`oneVertex`, `vertex`, `edge`, `oneVertex_d`, `oneVertex_above`: `[propext, Quot.sound]`) |
+| B238–B241 | N29b–N29e | `747e15e4` | `Center.Native.FinitePoint.Polyhedron.{ambient, latticePoint, polyhedron, voronoi, nearest_point, translate, tiling_cover, tiling_interiors, face_translation}` | `lake.sh build Center.Native.FinitePointPolyhedron`: `Build completed successfully (8717 jobs).` | within bounds |
+| B242, B243 | N29f, N29g | `61d5f75a` | `Center.Native.FinitePoint.Polyhedron.{vertexRepresentative, normalize, normalize_translate, lexLE, leastVertex, leastVertex_spec, normalize_formula, vertexLabels, edgeLabels, faceLabels, faceOrbitLabels, orbit_exhaustion, faceOrbitLabels_card}` | `lake.sh build Center.Native.FinitePointPolyhedron`: `Build completed successfully (8717 jobs).` | within bounds (`lexLE`: none; `vertexLabels`, `edgeLabels`: `[propext]`) |
+| B244 | N29j | `d2d86144` | `PolytopeRadial.{polytope, radius, radialHomeomorph, radialHomeomorph_zero, radialHomeomorph_ray, unitBallHomeomorph, unitBallHomeomorph_value}` | `lake.sh build Lib.Geometry.Convex.PolytopeRadial`: `Build completed successfully` | within bounds |
+| B329 | N34b | `5b08fb37` | `PolyhedralCellSubdivision.{Region, regionCube, regionCube_distinguished, regionCube_other}` | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.PolyhedralSubdivision`: `Build completed successfully (8915 jobs).` | within bounds |
+
+### Implementation notes (continuation)
+
+- B074 helpers (IntegralRing.lean): `boundary_capChain_of_cycle`, `boundary_capChain_of_closed`,
+  `boundary_capChain_coboundary`, `capChain_cycle`, `capCycleMap` (+ `_val`),
+  `cycleClass_capCycleMap_boundary`, `capCocycleHom` (+ `_cycleClass`, `_add`, `_coboundary`),
+  `capCohomology` (+ `_cocycleClass`), `cap_of_le`, `cast_capCohomology`. `cap X r n` is
+  `capCohomology X r (n - r) n` for `r ≤ n` and `0` for `r > n`.
+- B075 (OrientedManifold.lean): all dimensions are proved, as the record asks. The proof of
+  `ManifoldOrientation.LocalToGlobal.of_isCompact` (Lib, `2 ≤ n`) uses its hypothesis only for the
+  vanishing of local homology above `n`; the four steps are re-proved here with that vanishing as
+  the input (`localToGlobal_of_isChartConvex`, `_list`, `localToGlobal_of_isCompact_subset`,
+  `localToGlobal_of_isCompact`, `localToGlobal_empty`) — the existing Lib file is unchanged. The
+  vanishing (`LocalVanishing`, `localVanishing_of_charted`, `euclidean_localVanishing`) is the
+  existing `localHomologyEuclidean_subsingleton` for `n ≥ 2`, the empty punctured space for `n = 0`,
+  and for `n = 1` the clopen splitting of the punctured line (`homology_subsingleton_of_isClopen`,
+  `complSingletonTraceHomeomorph`, `convex_homology_subsingleton`,
+  `euclideanOne_punctured_homology_subsingleton`). Other helpers: `relativeHomologyEquiv_absoluteRestriction`,
+  `euclideanChartedSpace` (charts composed with `EuclideanSpace.equiv`), `orientationClass`,
+  `isGenerator_orientationClass`, `isLocallyConsistent_orientationClass`.
+  `absoluteRestriction` is the recorded constructor verbatim.
+- B078 helpers (OrientedManifold.lean, section `CoverDegree`): `restriction_relativeHomologyMap_apply`,
+  `restriction_fundamentalClass`, `relativeHomologyEquivOfEmpty_nsmul`, `eq_of_restriction_eq`, `finite_fiber`,
+  `coverSheet_mapsTo_compl_fiber`, `fiberClass`, `pointRestriction_fiberClass_self`,
+  `pointRestriction_fiberClass_ne`, `relativeHomologyMap_fiberClass`, `sheetLocalMap_orientationClass`.
+  Proof: over `y` the fibre `F` is finite; `[X]|_(X, X ∖ F)` equals the sum of the local generators carried
+  through the sheets (Lemma 3.27 for the compact `F`, `localToGlobal_of_isCompact`), each mapping to the
+  local generator at `y`.
+- B079 helpers (IntegralRing.lean, section `Naturality`): `pullback_cocycleClass`, `pushforward_cycleClass`,
+  `evaluation_pullback` (`⟨f^*a, z⟩ = ⟨a, f_*z⟩`), `cup_pullback` (`f^*a ∪ f^*b = f^*(a ∪ b)`).
+- The textbook file at the recorded path has changed since the freeze (its SHA-256 is now
+  `f9a759c1…`, Stage 1–3 work on R2/R3); this seat works against the frozen ledger only.
+- B086 helpers (AffineQuotient.lean): `universalProjection_apply`, `torusCoe_eq_iff`, `generator_torusCoe`,
+  `generator_zpow_torusCoe`, `deckAction_liftGenerator_zpow`, `universalProjection_eq_iff` (the fibres are the
+  `Π`-orbits), `realCharge` (+ `_add`, `_smul`, `_cast`, `_realMatrix`, `_realMatrix_pow`, `_affineShift`,
+  `_deckAction`), `abs_realCharge_sub_le`, `eq_one_of_small_displacement`, the instance `deckMulAction`
+  (`Π` acts on `ℝⁿ` through `deckAction`), `smul_eq_deckAction`, `isQuotientCoveringMap_universalProjection`
+  (Mathlib `IsQuotientCoveringMap`), `deckAction_mem_deck`, `deckHom`, `deckHom_bijective` (surjectivity by
+  uniqueness of lifts, `IsCoveringMap.eq_of_comp_eq`). `universalProjection` and the carrier of `Deck` are the
+  recorded constructors; the three subgroup obligations recorded as `sorry` in the temporary constructor are proved.
+- B102: `Lib/AlgebraicTopology/CellularCohomology/FreeAction.lean` created with the imports
+  `Lib.Topology.Covering.FiniteQuotientGeometry`, `Lib.AlgebraicTopology.CellularCohomology.Basic` in place of the
+  recorded `Lib.RepresentationTheory.Homological.CellularResolution` (created by N21a–N21f, later in the order;
+  `cellularEuler` lives in Basic). `OrientedManifold.lean` now imports `FreeAction` as recorded (the first seat's
+  deviation for B012 is resolved). Helpers: `Disk`, `disk_simplyConnected`, `disk_locallyPathConnected`,
+  `diskCenter`, `cellMap`, `Fiber`, `liftAt` (+ `_spec`), `lift` (+ `_center`, `_lifts`), `eq_lift`,
+  `exists_lift_eq`, `lift_injective`, `liftFun` (+ `_of_mem`, `_lifts`), `liftedMap` (+ `_apply`,
+  `_continuousOn`, `_continuousOn_symm`, `_pairwiseDisjoint`, `_mapsTo`, `_union`), `mem_liftedMap_image`,
+  `fiber_finite`, `cellX_finite`, `cellX_eventually_isEmpty`. The structure is built with Mathlib's
+  `CWComplex.mkFinite` (lifting criterion for the simply connected disk,
+  `IsCoveringMap.existsUnique_continuousMap_lifts`).
+- B103–B105 helpers (CoverTransfer.lean): instances `simplex_simplyConnected`, `simplex_locallyPathConnected`
+  (the standard simplex is convex), `simplexLift_apply`, `simplexLiftEquivFiber` (+ `_apply`; lifts ≃ any fibre,
+  by `IsCoveringMap.existsUnique_continuousMap_lifts`), `simplexLift_finite`, `chainTransferDegree`
+  (+ `_simplex`, `_comm`). `SimplexLift` is the recorded constructor.
+- The ledger file at the recorded path was rewritten at 16:19 by a Stage 5 amendment round (candidate SHA-256
+  `eb598e20…`, R1/R2 amendment, "independent review and a new freeze are still required"); its receipt states
+  that all other 454 old records are byte-identical to the frozen ledger. This seat continues on the frozen
+  records only (B076 onward all byte-identical) and does not touch the candidate N03fa–N03fs.
+- B183–B188: new file `Lib/RepresentationTheory/Homological/CellularResolution.lean` with the recorded imports and
+  the recorded header lines `open CategoryTheory.Limits` and `attribute [local instance 2000] Rep.hV2`. Helpers:
+  `toLinearZ` (+ `_apply`; an additive map as a `ℤ`-linear map for arbitrary `ℤ`-module structures — needed because
+  the module structure `Rep.hV2` of a representation is not definitionally the canonical `AddCommGroup.toIntModule`),
+  `leftRep`, `rightRep`, `inversionEquiv`, `coinducedMap`, `evalEquiv`, `augmentationScalar_apply`,
+  `augmentationScalar_surjective`, `augmentationScalar_d`, `augmentationScalar_smul`, `augmentationPoint`,
+  `augmentationScalar_point`, `augmentationScalar_section`, `mem_augmentedKernel_zero`, `mem_augmentedKernel_succ`,
+  `d_mem_augmentedKernel`, `exists_d_eq` (exactness of the resolution over `ℤ`), `dToKernel` (+ `_val`, `_surjective`),
+  `retractionZero` (+ `_apply`), `retractionSucc` (+ `_apply`), `exists_section`, `sectionData` (the sections and
+  retractions by induction: each kernel is a direct summand of a projective `ℤ`-module), `kernelRetraction`
+  (+ `_apply`), `forgotten_dual_exactAt`, `augmentationAdd`, `augmentationHom_d`, `value_mem_invariants`,
+  `eq_augmentationHom`, `mem_ker_d_zero`, `cyclesZeroEquiv`. `forgotten`, `augmentationScalar`, `augmentedKernel`
+  are the recorded constructors.
+- B190–B192 helpers (CellularResolution.lean, section `Double`): `postcompose`, `componentAux` (+ `_add`,
+  `_smul`, `_totalDiff`, `_zero_eq`), `totalDiff` (+ `_add`, `_smul`, `_totalDiff`), `totalDiffLinear`.
+  `total` is `CochainComplex.of` on `Totⁿ = Π_{p ≤ n} Hom_G(P_p, E^{n-p})`; `totalCoordinates` is the identity.
+- **Re-freeze (coordinator, 2026-10-20 ~16:40):** the amended ledger at the recorded path is frozen again (GO) with
+  SHA-256 `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` at HEAD `75930f3b` (review appended to
+  `CENTER_NATIVE_CONE_POINTS_LEDGER_REVIEW.md`); the previous frozen ledger was
+  `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c`. Verified with `sha256sum`. R1 is resolved by the
+  amended N02c (implemented, `a341e450`); R2 is resolved by the new nodes N03fa–N03fs (B018a–B018s) preceding N03f; R3
+  (N04h) remains open. Recomputed closure with `deps2.py N04h` against the new ledger (the script's class table now
+  reads the whole file): 260 blocked, 215 free; newly free are exactly N03fa–N03fs and N03f.
+- B018a (N03fa): the generator property of the coordinate cycle `σ` (needed for `coordinateSphereMarking` to be an
+  equivalence) is proved in the new FREE file `Lib/AlgebraicTopology/SingularHomology/Orientation/SimplexGenerator.lean`
+  (`66ff1075`): `SimplexGenerator.span_stdClass` — the standard affine `k`-simplex generates `H_k(ℝᵏ, ℝᵏ ∖ b)` at its
+  barycentre, by induction on `k` (connecting map, radial retraction, restriction to a point of the sphere, the
+  radial chart of the zeroth face hyperplane; in dimension one through path components). This replaces the
+  textbook's appeal to the simplicial–singular comparison (Hatcher 2.27), which is not in Lib. The general
+  local-to-global section of B075 moved verbatim to the new file `Orientation/AllDimensions.lean` (`1ce8cdb7`), with
+  the added `absoluteRestriction_injective_all`. OrientedManifold.lean imports `AllDimensions`, `SimplexGenerator` and
+  the recorded `LinearSphereAction`. Helpers of N03fa: `vertexAffine` (+ `_bary`, `_stdMap_face`, `_ne`),
+  `vertexAffinePunctured`, `sphereFaceMap` (+ `_bijective`), `coordinateSphereCycle_eq`,
+  `coordinateSphereGenerator_eq`, `span_coordinateSphereGenerator`,
+  `toSpanSingleton_coordinateSphereGenerator_bijective`, `coordinatesPunctured`, `euclideanRadial_bijective`.
+- B018b (N03fb): the ball class is the preimage of `∂_*(σ)` under the connecting isomorphism of `(ℝ⁴, ℝ⁴ ∖ U)`; compatibility at `y ∈ U` by naturality of the connecting map and the straight-line homotopy `u ↦ ((1-t)(c-y) + R u)/‖·‖` from the radial projection at `y` composed with the boundary sphere to the identity. Helpers: `mem_euclideanBall`, `ballConnectingEquiv`, `ball_compl_subset`, `ballVector_ne`, `ballVector_continuous`, `ballSphereHomotopy`, `ballSphere_identity`, `ballClass_compatible`.
+- B018c (N03fc): recorded constructor verbatim. B018d (N03fd): helper `euclideanPsi_translation` (`Ψ_{x+a} ∘ τ_a = Ψ_x`, by naturality of the connecting map and the pointwise identity of the radial projections).
+- B018e/B018f (N03fe, N03ff): helpers `sheetLocalMap_naturality` (the sheet local map commutes with `F`, `H` when `p ∘ F = H ∘ p`, using the sheet `F(V)`) and `localCoverMapAt_heq` (the local map does not depend on the name of the target point, as heterogeneous equality); the `cast` is eliminated via `cast_eq_iff_heq`.
+- B018g/B018h (N03fg, N03fh): the local generator at `y` is taken through the lift `(hs y).choose`; helpers `localCoverMapAt_deck` (deck invariance of the sheet local map), `localCoverMapAt_generator` (independence of the lift, all integers), `coveringLocalGenerator`, `coveringLocalGenerator_eq`; the compatible classes are built as in the finite-quotient descent (closed neighbourhood in a sheet, excision). Regularity of `X` comes from the charted structure.
+- B018i–B018l (N03fi–N03fl): N03fk uses the recorded constructors. The affine local degree is proved directly at every point: helpers `normalize_smul_of_pos`, `euclideanPsi_homeomorph` (the `Ψ`-square for a homeomorphism whose radial projections are related by a sphere map) and `euclideanPsi_of_linear_difference` (`F z - F x = A (z - x)` gives the square with the normalized sphere map of `A`); `euclideanPsi_linear` and `euclideanOrientation_affine` are its instances, the latter combined with `positiveSphereAction`. The recentred homotopy N03fk is therefore not consumed. Unused-variable linter disabled locally on the recorded `affineRecenteredHomotopy` signature.
+- B018m–B018o (N03fm–N03fo): recorded constructors for `euclideanTorusProjection` and `torusOrientation`; the `sorry` placeholder of the recorded `torusOrientation` constructor (the invariance obligation) is discharged by `fun _ x => euclideanOrientation_translation _ x 1` (N03fd). `euclideanTorusCover` is `(unitTorusCover 4).isCoveringMap`; the lattice action instance `latticeTranslation` is made a local instance in the section.
+- B018p–B018s, B018 (N03fp–N03fs, N03f): recorded constructors for `orientationOrderNeZero`, `affineLift`, `generatorHomeomorph`, `torusOrientation`, `spaceOrientation`. `affineLinearLift` is `Matrix.toLinearEquiv'` of the real matrix (invertible since its determinant is `1`, helper `realMatrix_det`). Helpers: `generatorHomeomorph_apply` (from `cyclicAction_nat` and `generatorMap_iterate`), `relativeHomologyEquiv_homeomorphLocalMap`, `homeomorphLocalMap_mul`, `homeomorphLocalMap_one`, `cast_linearMap_apply`, `eq_of_cast_eq` (elimination of the transport in O1), `cyclicAction_pow`, `generatorPow_preserves_orientation`. `cover_orientation` is `quotientOrientation_localOfT1`; `spaceOrientation_local` is `quotientOrientation_local` extended to all integers by linearity.
+- B197–B204 (N23a–N23h): recorded constructors for N23a–N23d. Helpers `sum_generator_powers` (sums over a finite cyclic group as sums over `gʲ`, `j < |G|`) and `toMatrix_pow`. N23h: `cyclicComponent` is built through `toLinearZ` from the additive evaluation `periodicEval` (the `ℤ`-module structures on `Hom` from linearity and from the additive group differ syntactically); helpers `periodicEval`, `periodicEval_d` (the cochain-isomorphism square of `periodicHomIso`), `periodicEval_comp`.
+- B205, B211–B219 (N25): new file `Lib/AlgebraicTopology/CellularCohomology/SubdividedCircle.lean`. Import deviation: the recorded import `Lib.Algebra.Homology.CyclicCochainCone` does not exist yet (it is created by N24d, blocked by R3) and N25 uses nothing from it; the file imports `Mathlib.Algebra.Homology.Monoidal`, `Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic` (recorded) and `Mathlib.Algebra.Homology.BifunctorHomotopy`, `Mathlib.Algebra.Category.ModuleCat.Colimits` (for `HasTensor`), `Mathlib.LinearAlgebra.Finsupp.LinearCombination`. The preamble line `open AlgebraicTopology` is dropped (no namespace of that name is in scope without the missing import). Construction: `ChainComplex.of` on `chainGroup`/`oneGroup` with coordinates `Fin m → ℤ`, maps by `Fintype.linearCombination`; helpers `next`, `next_val`, `next_bijective`, `boundaryMap`, `homotopyMap`, `subdivisionMap`, `retractionVertex`, `retractionEdge`, `retractionMap`, `homotopyHom`, `sum_lt_succ`, `boundary_homotopy_vertex` (telescoping), `sum_lt_all`. `tensorHomotopy` is Mathlib's `mapBifunctorMapHomotopy₁` composed with the two functoriality equalities.
+- B238–B241 (N29b–N29e): recorded constructors for `ambient`, `latticePoint`, `polyhedron`, `translate`. `voronoi` (⇒) by a five-way classification of each coordinate's contribution `a² - 2ax` (`coordinate_cases`) and the parity of `Σaⱼ`; (⇐) from the twelve short vectors. `nearest_point` by finiteness of the lattice vectors at most `‖x‖` from `x`. `tiling_interiors`: equality of the two distances at an interior point is perturbed along the difference vector. `face_translation` holds for every lattice vector (the shortness hypothesis is not needed; unused-variable linter disabled on the recorded signature). Helpers `latticePoint_apply`, `latticePoint_add`, `latticePoint_neg`, `latticePoint_sub`, `latticePoint_eq_zero`, `norm_sq_three`, `norm_le_sub_iff`, `coordinate_cases`, `polyhedron_nearest`.
+- B242, B243 (N29f, N29g): recorded constructors for `vertexRepresentative`, `lexLE`, `vertexLabels`, `edgeLabels`, `faceLabels`. `leastVertex` is the `min'` in `Lex (Fin 3 → ℤ)`, `normalize V` the recorded formula for nonempty `V` and `∅` otherwise. `faceOrbitLabels k` (no recorded constructor; the recorded API names are only `ite`, `Finset.image`, literals) is the list of P029 for `k ≤ 2`, the normalized vertex set `topLabel` of the rhombic dodecahedron for `k = 3` and `∅` above; `faceOrbitLabels_card` by `decide`. Helpers `vertexRepresentative_translate`, `lexLE_iff`, `toLex_add_monotone`, `leastVertex_translate`, `topLabel`.
+- B244 (N29j): new file `Lib/Geometry/Convex/PolytopeRadial.lean` with the recorded imports. Recorded constructors for `polytope`, `radius`. `radialHomeomorph` is `z ↦ b + (‖z‖ / γ(L z)) • L z` with `γ = maxⱼ λⱼ/aⱼ` (equal to `b + t r(ω) L ω` on `z = t ω`), inverse `y ↦ (γ(y - b)/‖y - b‖) • L⁻¹(y - b)` through `LinearIsometry.equivRange`; continuity at the centre by the bound `‖h(z) - b‖ ≤ R ‖z‖` from boundedness (no compactness argument). `unitBallHomeomorph` is `x ↦ (‖x‖_∞/‖x‖₂) • x` with inverse `y ↦ (‖y‖₂/‖y‖_∞) • y`. Helpers `gaugeFn`, `le_gaugeFn`, `gaugeFn_smul`, `gaugeFn_zero`, `continuous_gaugeFn`, `gaugeFn_le_one_iff`, `le_mul_gaugeFn`, `mem_polytope_of`, `gaugeFn_pos`, `radialFun`, `radialFun_mem`, `radial_direction_mem`, `continuous_radialFun`, `radialW`, `radialInv`, `L_equivRange_symm`, `norm_equivRange_symm`, `L_radialW`, `norm_radialW`, `continuous_radialW`, `norm_radialInv`, `continuous_radialInv`, `ballFun`, `ballInv` and their norm, continuity and inverse lemmas.
+- B329 (N34b): new file `Lib/AlgebraicTopology/CellularCohomology/PolyhedralSubdivision.lean` with the recorded imports, containing only N34b (its typed inputs are empty; N34a, which would also create the file, is not implemented). `regionCube` is `x ↦ Fin.insertNth v (1 + Σx)⁻¹ (xⱼ / (1 + Σx))` with inverse `xⱼ = λ_{v.succAbove j} / λ_v`; helpers `cubePoint`, `cube_sum_pos`, `cubePoint_mem`, `region_pos`, `cubeCoordinates`, `cubeCoordinates_sum`. N34a (the face-flag triangulation of an arbitrary finite polyhedral CW complex) and N34c, N34d (consuming its `Polyhedral`, `refinedSpace`, `identityHomeo`) are not implemented.
+
+### State at hand-off (continuation)
+
+- Implemented in this continuation after the re-freeze: the whole R2 packet B018a–B018s and B018 (N03fa–N03fs,
+  N03f), B197–B204 (N23a–N23h), B205 and B211–B219 (N25), B238–B244 (N29b–N29g, N29j), B329 (N34b).
+- Free by typed inputs but not implemented (all large): B142 (N19a, cellular chain groups of a general CW complex);
+  B266 (N29h, characteristic maps: frames, centres in the relative interior and H-descriptions of the 18 face-orbit
+  polytopes) and B267 (N29i, the CW structure on `ℝ³/L`); B328, B330, B331 (N34a, the face-flag triangulation of an
+  arbitrary finite polyhedral CW complex, and N34c, N34d which consume its `Polyhedral`/`refinedSpace`); B357–B360,
+  B362 (N37a–N37d, N37f: the derivative of a hyperbolic isometry fixing `p` is a rotation, and rigidity of isometries
+  with identity derivative); B414–B429 (N42–N44, pullback of Ext-defined sheaf cohomology along arbitrary continuous
+  maps) and their consumers B430–B432, B434, B442 (N45a–c, N45e, N46h).
+- Returned: R4 (N07i), R5 (N08f), R6 (N15b, N15h–l, N15o, N15p); R1 and R2 resolved by the re-freeze; R3 (N04h)
+  remains open and blocks 260 nodes. Blocked on register P-1: B076 (N07c). Blocked by R4: B081 (N03g).
+
 ## Returns
 
 - **R1 (to Stage 5), node N02c, outputs `OrientedManifoldCohomology.localCoverMap` and
@@ -275,6 +456,48 @@ Implementation notes:
   plus associativity/graded commutativity for the ring structure). Proposed: a FREE sub-packet "the
   cohomology ring of the torus" with its own Stages 1–5; its consumers are N04i–N04k, N05f–N06u, N09a–e,
   N11*, N14*, N16h–k, N18*, N28*, N31–N35*, N47–N48 (137 nodes with N03f's closure).
+- **R4 (to Stages 1–3; alternatively a Stage 5 re-typing), node N07i, output
+  `OrientedManifoldCohomology.smooth_finiteCWType`, boundary B080.** The recorded `FiniteCWType`
+  (implemented verbatim) asks for a homotopy equivalence from a Hausdorff space with a finite *classical*
+  CW structure (`Topology.CWComplex`, Whitehead: the boundary of every cell lies in finitely many cells of
+  lower dimension). What Lib proves for a compact smooth manifold is `MorseCells.built_of_compact_smooth_manifold :
+  FiniteCells.Built (finrank ℝ E) M` (Milnor, *Morse Theory*, Theorem 3.5): `M` is homotopy equivalent to a space
+  obtained by attaching disks of dimension `≤ d` along *arbitrary* maps of their boundary spheres, in the order of
+  the critical values. Passing to a classical CW complex needs the cellular approximation theorem (Hatcher,
+  Theorem 4.8) and the homotopy invariance of attaching maps (Hatcher, Proposition 0.18), or a triangulation
+  theorem (Cairns–Whitehead); none of these is in Lib, Mathlib or the textbook (P009 cites the finite-CW-type
+  theorem as a standard input and offers "the explicit cells below" as the alternative). Proposed: either a
+  Stage 5 re-typing `FiniteCWType M := ∃ d, FiniteCells.Built d M` (then `smooth_finiteCWType` is the Lib
+  theorem; the consumers N07d, N07f, N10a–e, N10i need only finite generation and cellular bounds of
+  homology), or route the consumers for `Sᵢ` through the explicit cells (N29h–i) and drop the general node.
+  `FiniteCWType` itself is implemented (commit `086bbf29`).
+- **R5 (to Stage 5), node N08f, outputs `AffineCyclicQuotient.endpointEquiv`, `endpointEquiv_lift`,
+  boundary B087.** The recorded `endpointEquiv : FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* Pi D`
+  together with `endpointEquiv_lift` (the image of `[p]` carries `0` to the endpoint of the lift of `p`) cannot be
+  inhabited for a general datum: since `Π` acts freely, `endpointEquiv_lift` determines the map as the endpoint map
+  `e`, and with Mathlib's multiplication of `FundamentalGroup` (`FundamentalGroup.mul_def : p * q = q.trans p`,
+  i.e. `q` first) one has `e (p * q) = e q * e p` (`IsCoveringMap.monodromy_trans_apply`: the lift of `q.trans p`
+  ends at `e q • (lift of p).end`). So `e` is an anti-isomorphism and a `MulEquiv` exists with this lift property
+  only if `Π` is commutative, which fails as soon as `A ≠ 1` (`G t_λ G⁻¹ = t_{Aλ}`). The textbook's
+  "left-loop-first concatenation" is the opposite of Mathlib's convention. Proposed correction: type it as
+  `FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* (Pi D)ᵐᵒᵖ` (Mathlib's
+  `IsQuotientCoveringMap.fundamentalGroupEquiv`) with `deckAction D (endpointEquiv D [p]).unop 0 = x`; implemented in
+  exactly that form as `endpointEquivOp`, `endpointEquivOp_lift` (commit `8c8a9137`). Consumers: N09d, N13d.
+- **R6 (to Stages 1–3), nodes N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l (boundaries B119, B125–B131):
+  the characteristic-class part of the manifold route (P015, P015a).** The outputs ask for the genuine universal
+  Stiefel–Whitney classes `universalW r j ∈ H^j(BO(r); ℤ/2)` of the recorded Grassmannian model with classifying maps
+  of vector bundles over paracompact spaces (N15b), the Steenrod squares on mod-two singular cohomology (N15h) with
+  `Sq^k x = x²` (N15i), the mod-two fundamental class (N15o) and mod-two Poincaré duality (N15p), the Wu classes
+  (N15j), the Wu formula `w = Sq(v)` for the tangent bundle (N15k) and `w₂ = v₂` (N15l). None of this exists in Lib or
+  Mathlib: there are no characteristic classes, no cup-`i` products or Steenrod squares, Lib's relative and local
+  homology is integral only (the mod-two fundamental class would need the whole local-to-global machinery with `ℤ/2`
+  coefficients), and Poincaré duality is only the conditional register P-1. The definitions cannot be supplied by
+  placeholders, since N15k/N15l constrain them. The textbook cites these as standard (Milnor–Stasheff, Theorem 11.14,
+  Problem 14-B) and says itself (P047) that the cellular route P020–P031 "avoids duality, intersection forms,
+  transfer, Chern classes, Stiefel–Whitney classes, and the Wu formula". Proposed: drop the manifold-route evenness
+  argument (N15*, N16j–k, and the duality-based nodes N07c, N07f, N10a–e) from the Challenge and take the cellular route
+  for the corresponding conclusions, or open a separate FREE packet "mod-two cohomology operations and Wu's formula"
+  (several seat-weeks). The consumers are N15m, N15n, N16j, N16k.
 
 ## Final check lines
 
@@ -287,3 +510,24 @@ Run at head `2a9dd34c` (all code commits up to and including `17e29ee4`; later c
 - Isolation greps on `*.lean` (Lib importing Shared/Hopf/Center/W4W1; Shared importing Hopf/Center; Center
   importing Hopf): all `0`. `Hopf/` untouched. No `sorry`, `axiom`, `opaque`, `native_decide` in the touched files.
 - `git diff --check` clean before every commit.
+
+Continuation, run at head `01c22042` (all code commits of the continuation; the following commit touches only this receipt):
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9777 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9532 jobs).`
+  (`Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]`)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9755 jobs).`
+- Packet modules outside the default roots (`Center.Native.FinitePoint{Quotients,Manifolds,Lattices,MappingTori,Charts,Polyhedron}`,
+  `Lib.AlgebraicTopology.CellularCohomology.{SubdividedCircle,PolyhedralSubdivision,FreeAction}`,
+  `Lib.RepresentationTheory.Homological.CellularResolution`, `Lib.Topology.MappingTorus.AffineQuotient`,
+  `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`): `Build completed successfully (9195 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps: no `Lib` file imports `Shared`/`Hopf`/`Center`/`W4W1`; `Hopf/` untouched; no `sorry`, `axiom`,
+  `opaque`, `native_decide` in touched `.lean` files.
+
+Root registration, commit `33b4fdcb` ("chore(root): register the cone-points packet modules in Lib.lean and Center.lean"):
+16 Lib modules appended to `Lib.lean`, 6 `Center.Native.FinitePoint*` modules appended to `Center.lean`
+(in creation order, after the existing imports). With them registered:
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9799 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9548 jobs).`
+- Isolation greps (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center, Center → Hopf, including the root files): all `0`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`

@@ -1038,6 +1038,394 @@ theorem characterRestriction_range {n : ℕ} (D : Datum n) :
     rw [characterRestriction_apply, translate, PresentedGroup.toGroup.of]
     rfl
 
+/-! ### The covering `ℝⁿ → T/⟨g⟩` and its deck group
+
+The composite `ℝⁿ → Tⁿ → T/⟨g⟩` is the quotient map of the deck action of `Π` on `ℝⁿ`: two
+points have the same image exactly when they differ by an element of `Π`, and since the real
+extension of `γ` moves by `γ(λ) + kσ/m` under `t_λ Gᵏ`, small boxes are disjoint from their
+translates.  Hence it is a covering map (`isQuotientCoveringMap_universalProjection`), and the
+deck action identifies `Π` with the group of homeomorphisms of `ℝⁿ` over `T/⟨g⟩` (`deckEquiv`). -/
+
+/-- The universal projection `ℝⁿ → Tⁿ → T/⟨g⟩`. -/
+def universalProjection {n : ℕ} (D : Datum n) : C(Fin n → ℝ, QuotientSpace D) :=
+  (projection D).comp ⟨fun x j => (x j : AddCircle (1 : ℝ)), by fun_prop⟩
+
+theorem universalProjection_apply {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    universalProjection D x = projection D (fun j => (x j : AddCircle (1 : ℝ))) :=
+  rfl
+
+/-- Two real vectors have the same image in the torus exactly when they differ by an integer
+vector. -/
+theorem torusCoe_eq_iff {n : ℕ} (x y : Fin n → ℝ) :
+    ((fun j => (x j : AddCircle (1 : ℝ))) = fun j => (y j : AddCircle (1 : ℝ))) ↔
+      ∃ lam : Fin n → ℤ, x = fun j => y j + lam j := by
+  constructor
+  · intro h
+    have hj : ∀ j, ∃ k : ℤ, x j = y j + k := by
+      intro j
+      have h' : ((x j - y j : ℝ) : AddCircle (1 : ℝ)) = 0 := by
+        rw [AddCircle.coe_sub, congrFun h j, sub_self]
+      obtain ⟨k, hk⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp h'
+      exact ⟨k, by rw [zsmul_eq_mul, mul_one] at hk; linarith⟩
+    choose lam hlam using hj
+    exact ⟨lam, funext hlam⟩
+  · rintro ⟨lam, rfl⟩
+    funext j
+    rw [AddCircle.coe_add]
+    have : ((lam j : ℝ) : AddCircle (1 : ℝ)) = 0 :=
+      (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨lam j, by rw [zsmul_eq_mul, mul_one]⟩
+    rw [this, add_zero]
+
+/-- The affine generator of the torus lifts to the affine map of `ℝⁿ`. -/
+theorem generator_torusCoe {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    generator D (fun j => (x j : AddCircle (1 : ℝ))) =
+      fun j => (affineHomeo D x j : AddCircle (1 : ℝ)) := by
+  rw [generator_apply]
+  funext i
+  rw [affineTorusMap_apply, torusMap_apply, affineHomeo_apply]
+  simp only [Pi.add_apply, affineShift, realMatrix, Matrix.mulVec, dotProduct, Matrix.map_apply,
+    Int.coe_castRingHom, AddCircle.coe_add]
+  congr 1
+  rw [show (((∑ j, (D.A i j : ℝ) * x j : ℝ)) : AddCircle (1 : ℝ)) =
+      ∑ j, (((D.A i j : ℝ) * x j : ℝ) : AddCircle (1 : ℝ)) from
+    map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℝ))) _ _]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← zsmul_eq_mul, AddCircle.coe_zsmul]
+
+theorem generator_zpow_torusCoe {n : ℕ} (D : Datum n) (k : ℤ) (x : Fin n → ℝ) :
+    (generator D ^ k) (fun j => (x j : AddCircle (1 : ℝ))) =
+      fun j => ((affineHomeo D ^ k) x j : AddCircle (1 : ℝ)) := by
+  have hc : ∀ (f : (Fin n → AddCircle (1 : ℝ)) ≃ₜ (Fin n → AddCircle (1 : ℝ)))
+      (g : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)),
+      (∀ x : Fin n → ℝ, f (fun j => (x j : AddCircle (1 : ℝ))) = fun j => (g x j : AddCircle (1 : ℝ))) →
+      ∀ x : Fin n → ℝ, f.symm (fun j => (x j : AddCircle (1 : ℝ))) =
+        fun j => (g.symm x j : AddCircle (1 : ℝ)) := by
+    intro f g h x
+    rw [Homeomorph.symm_apply_eq, h, Homeomorph.apply_symm_apply]
+  have hn : ∀ k : ℕ, ∀ x : Fin n → ℝ, (generator D ^ k) (fun j => (x j : AddCircle (1 : ℝ))) =
+      fun j => ((affineHomeo D ^ k) x j : AddCircle (1 : ℝ)) := by
+    intro k
+    induction k with
+    | zero => intro x; rfl
+    | succ k ih =>
+      intro x
+      rw [pow_succ', Homeomorph.mul_apply, ih, generator_torusCoe, pow_succ', Homeomorph.mul_apply]
+  cases k with
+  | ofNat k => exact hn k x
+  | negSucc k =>
+    rw [zpow_negSucc, zpow_negSucc]
+    exact hc _ _ (hn (k + 1)) x
+
+/-- The deck action of the generators. -/
+theorem deckAction_liftGenerator_zpow {n : ℕ} (D : Datum n) (k : ℤ) :
+    deckAction D (liftGenerator D ^ k) = affineHomeo D ^ k := by
+  rw [map_zpow]
+  rfl
+
+/-- Two points of `ℝⁿ` have the same image in `T/⟨g⟩` exactly when they differ by an element of
+`Π`. -/
+theorem universalProjection_eq_iff {n : ℕ} (D : Datum n) (x y : Fin n → ℝ) :
+    universalProjection D x = universalProjection D y ↔ ∃ g : Pi D, deckAction D g y = x := by
+  constructor
+  · intro h
+    have hr : Relation.EqvGen (fun x y => generator D x = y) (fun j => (x j : AddCircle (1 : ℝ)))
+        (fun j => (y j : AddCircle (1 : ℝ))) := Quotient.exact h
+    have hk : ∀ a b, Relation.EqvGen (fun x y => generator D x = y) a b →
+        ∃ k : ℤ, (generator D ^ k) b = a := by
+      intro a b hab
+      induction hab with
+      | rel a b h => exact ⟨-1, by rw [← h, zpow_neg_one, Homeomorph.inv_apply,
+          Homeomorph.symm_apply_apply]⟩
+      | refl a => exact ⟨0, rfl⟩
+      | symm a b _ ih =>
+        obtain ⟨k, hk⟩ := ih
+        exact ⟨-k, by rw [← hk, ← Homeomorph.mul_apply, ← zpow_add, neg_add_cancel, zpow_zero]; rfl⟩
+      | trans a b c _ _ ih₁ ih₂ =>
+        obtain ⟨k, hk⟩ := ih₁
+        obtain ⟨l, hl⟩ := ih₂
+        exact ⟨k + l, by rw [zpow_add, Homeomorph.mul_apply, hl, hk]⟩
+    obtain ⟨k, hk⟩ := hk _ _ hr
+    rw [generator_zpow_torusCoe] at hk
+    obtain ⟨lam, hlam⟩ := (torusCoe_eq_iff _ _).mp hk.symm
+    refine ⟨translate D lam * liftGenerator D ^ k, ?_⟩
+    rw [map_mul, Homeomorph.mul_apply, deckAction_liftGenerator_zpow, deckAction_translate, hlam]
+  · rintro ⟨g, rfl⟩
+    obtain ⟨lam, k, rfl⟩ := normalForm_exists D g
+    rw [map_mul, Homeomorph.mul_apply, deckAction_translate, map_pow, universalProjection_apply,
+      universalProjection_apply]
+    have h₁ : (fun j => ((fun i => (deckAction D (liftGenerator D) ^ k.val) y i + lam i) j :
+        AddCircle (1 : ℝ))) = fun j => ((deckAction D (liftGenerator D) ^ k.val) y j : AddCircle (1 : ℝ)) :=
+      (torusCoe_eq_iff _ _).mpr ⟨lam, rfl⟩
+    rw [h₁]
+    have h₂ := deckAction_liftGenerator_zpow D k.val
+    rw [zpow_natCast, map_pow] at h₂
+    rw [h₂, ← generator_zpow_torusCoe]
+    clear h₁ h₂
+    induction (k.val : ℕ) with
+    | zero => rfl
+    | succ j ih =>
+      rw [Nat.cast_succ, add_comm, zpow_add, zpow_one, Homeomorph.mul_apply, projection_generator, ih]
+
+
+/-- The real extension `x ↦ ∑ γ(eⱼ) xⱼ` of the invariant character. -/
+def realCharge {n : ℕ} (D : Datum n) (x : Fin n → ℝ) : ℝ :=
+  ∑ j, (D.γ (Pi.single j 1) : ℝ) * x j
+
+theorem realCharge_add {n : ℕ} (D : Datum n) (x y : Fin n → ℝ) :
+    realCharge D (x + y) = realCharge D x + realCharge D y := by
+  simp only [realCharge, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+
+theorem realCharge_smul {n : ℕ} (D : Datum n) (c : ℝ) (x : Fin n → ℝ) :
+    realCharge D (c • x) = c * realCharge D x := by
+  simp only [realCharge, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun _ _ => by ring
+
+theorem realCharge_cast {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    realCharge D (fun j => (lam j : ℝ)) = D.γ lam := by
+  rw [character_eq_sum D.γ lam, realCharge]
+  push_cast
+  rfl
+
+/-- The real extension of `γ` is invariant under `A`. -/
+theorem realCharge_realMatrix {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    realCharge D ((realMatrix D).mulVec x) = realCharge D x := by
+  have hcol : ∀ j, ∑ i, (D.γ (Pi.single i 1) : ℝ) * (D.A i j : ℝ) = D.γ (Pi.single j 1) := by
+    intro j
+    have h := D.invariant (Pi.single j 1)
+    rw [character_eq_sum D.γ (D.A.mulVec (Pi.single j 1))] at h
+    have h' : ∀ i, D.A.mulVec (Pi.single j 1) i = D.A i j := fun i => by
+      simp [Matrix.mulVec_single]
+    simp only [h'] at h
+    exact_mod_cast h
+  simp only [realCharge, realMatrix, Matrix.mulVec, dotProduct, Matrix.map_apply,
+    Int.coe_castRingHom, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← hcol j, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem realCharge_realMatrix_pow {n : ℕ} (D : Datum n) (k : ℕ) (x : Fin n → ℝ) :
+    realCharge D ((realMatrix D ^ k).mulVec x) = realCharge D x := by
+  induction k with
+  | zero => rw [pow_zero, Matrix.one_mulVec]
+  | succ k ih => rw [pow_succ', ← Matrix.mulVec_mulVec, realCharge_realMatrix, ih]
+
+theorem realCharge_affineShift {n : ℕ} (D : Datum n) :
+    realCharge D (affineShift D) = D.σ / D.m := by
+  have h : affineShift D = (1 / (D.m : ℝ)) • fun j => (D.v j : ℝ) := by
+    funext j
+    simp [affineShift, div_eq_inv_mul]
+  rw [h, realCharge_smul, realCharge_cast, D.primitive]
+  ring
+
+/-- Under `t_λ Gᵏ` the real charge moves by `γ(λ) + kσ/m`. -/
+theorem realCharge_deckAction {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (k : ℕ) (x : Fin n → ℝ) :
+    realCharge D (deckAction D (translate D lam * liftGenerator D ^ k) x) =
+      realCharge D x + D.γ lam + k * D.σ / D.m := by
+  have h := deckAction_liftGenerator_zpow D k
+  rw [zpow_natCast, zpow_natCast] at h
+  rw [map_mul, Homeomorph.mul_apply, h, deckAction_translate, affineHomeo_pow_apply]
+  have hs : (fun j => ((realMatrix D ^ k).mulVec x + (k : ℝ) • affineShift D) j + (lam j : ℝ)) =
+      ((realMatrix D ^ k).mulVec x + (k : ℝ) • affineShift D) + fun j => (lam j : ℝ) := rfl
+  rw [hs, realCharge_add, realCharge_add, realCharge_smul, realCharge_realMatrix_pow,
+    realCharge_affineShift, realCharge_cast]
+  ring
+
+/-- The real charge is Lipschitz for the sup distance. -/
+theorem abs_realCharge_sub_le {n : ℕ} (D : Datum n) (x y : Fin n → ℝ) :
+    |realCharge D x - realCharge D y| ≤ (∑ j, |(D.γ (Pi.single j 1) : ℝ)|) * dist x y := by
+  have h : realCharge D x - realCharge D y = ∑ j, (D.γ (Pi.single j 1) : ℝ) * (x j - y j) := by
+    simp only [realCharge, ← Finset.sum_sub_distrib, mul_sub]
+  rw [h, Finset.sum_mul]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  rw [abs_mul]
+  exact mul_le_mul_of_nonneg_left ((Real.dist_eq _ _).symm.le.trans (dist_le_pi_dist x y j))
+    (abs_nonneg _)
+
+/-- An element of `Π` moving some point by less than `1` in every coordinate and changing the
+real charge by less than `1/m` is the identity. -/
+theorem eq_one_of_small_displacement {n : ℕ} (D : Datum n) (g : Pi D) (x : Fin n → ℝ)
+    (hc : |realCharge D (deckAction D g x) - realCharge D x| < 1 / D.m)
+    (hd : ∀ j, |deckAction D g x j - x j| < 1) : g = 1 := by
+  obtain ⟨lam, k, rfl⟩ := normalForm_exists D g
+  have hm : (0 : ℝ) < D.m := by exact_mod_cast D.positive
+  rw [realCharge_deckAction] at hc
+  have hc' : |((D.m * D.γ lam + k.val * D.σ : ℤ) : ℝ)| < 1 := by
+    have : ((D.m * D.γ lam + k.val * D.σ : ℤ) : ℝ) =
+        D.m * (realCharge D x + D.γ lam + k.val * D.σ / D.m - realCharge D x) := by
+      push_cast
+      field_simp
+      ring
+    rw [this, abs_mul, abs_of_pos hm]
+    calc (D.m : ℝ) * |_| < D.m * (1 / D.m) := mul_lt_mul_of_pos_left hc hm
+      _ = 1 := by field_simp
+  have hz : D.m * D.γ lam + k.val * D.σ = 0 := by
+    have := (abs_lt.mp hc')
+    have h1 : -1 < D.m * D.γ lam + k.val * D.σ := by exact_mod_cast this.1
+    have h2 : D.m * D.γ lam + k.val * D.σ < 1 := by exact_mod_cast this.2
+    omega
+  have hk : k.val = 0 := by
+    have hσ : D.σ * D.σ = 1 := sign_mul_self D
+    have hk' : (k.val : ℤ) = D.m * (-(D.γ lam) * D.σ) := by
+      linear_combination D.σ * hz - k.val * hσ
+    have hlt : (k.val : ℤ) < D.m := by exact_mod_cast k.isLt
+    have hge : (0 : ℤ) ≤ k.val := by positivity
+    rcases lt_trichotomy (-(D.γ lam) * D.σ) 0 with h | h | h
+    · nlinarith
+    · rw [h, mul_zero] at hk'
+      exact_mod_cast hk'
+    · nlinarith
+  have hk0 : k = ⟨0, D.positive⟩ := Fin.ext hk
+  subst hk0
+  have hlam : lam = 0 := by
+    funext j
+    have := hd j
+    simp only [pow_zero, mul_one, deckAction_translate] at this
+    simp only [add_sub_cancel_left] at this
+    have h1 : -1 < (lam j : ℝ) := (abs_lt.mp this).1
+    have h2 : (lam j : ℝ) < 1 := (abs_lt.mp this).2
+    have h1' : -1 < lam j := by exact_mod_cast h1
+    have h2' : lam j < 1 := by exact_mod_cast h2
+    simp only [Pi.zero_apply]
+    omega
+  rw [hlam, translate_zero, pow_zero, mul_one]
+
+/-- `Π` acts on `ℝⁿ` through the deck action. -/
+instance deckMulAction {n : ℕ} (D : Datum n) : MulAction (Pi D) (Fin n → ℝ) where
+  smul g x := deckAction D g x
+  one_smul x := by
+    show deckAction D 1 x = x
+    rw [map_one]
+    rfl
+  mul_smul g h x := by
+    show deckAction D (g * h) x = deckAction D g (deckAction D h x)
+    rw [map_mul]
+    rfl
+
+theorem smul_eq_deckAction {n : ℕ} (D : Datum n) (g : Pi D) (x : Fin n → ℝ) :
+    g • x = deckAction D g x :=
+  rfl
+
+/-- **The universal projection `ℝⁿ → T/⟨g⟩` is the quotient covering map of the deck action
+of `Π`.** -/
+theorem isQuotientCoveringMap_universalProjection {n : ℕ} (D : Datum n) :
+    IsQuotientCoveringMap (universalProjection D) (Pi D) where
+  toIsQuotientMap := by
+    have h₁ : Topology.IsQuotientMap
+        (fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ))) :=
+      (IsOpenQuotientMap.piMap fun _ => QuotientAddGroup.isOpenQuotientMap_mk).isQuotientMap
+    exact isQuotientMap_quotient_mk'.comp h₁
+  continuous_const_smul g := (deckAction D g).continuous
+  apply_eq_iff_mem_orbit {e₁ e₂} := by
+    rw [universalProjection_eq_iff]
+    rfl
+  disjoint e := by
+    set C : ℝ := ∑ j, |(D.γ (Pi.single j 1) : ℝ)|
+    have hC : 0 ≤ C := Finset.sum_nonneg fun _ _ => abs_nonneg _
+    have hm : (0 : ℝ) < D.m := by exact_mod_cast D.positive
+    set ε : ℝ := min (1 / 2) (1 / (4 * D.m * (C + 1)))
+    have hε : 0 < ε := lt_min (by norm_num) (by positivity)
+    refine ⟨Metric.ball e ε, Metric.ball_mem_nhds e hε, fun g ⟨_, ⟨y, hy, rfl⟩, hgy⟩ => ?_⟩
+    have hd : dist (deckAction D g y) y < 2 * ε := by
+      calc dist (deckAction D g y) y ≤ dist (deckAction D g y) e + dist e y := dist_triangle _ _ _
+        _ < ε + ε := add_lt_add (Metric.mem_ball.mp hgy) (by rw [dist_comm]; exact Metric.mem_ball.mp hy)
+        _ = 2 * ε := by ring
+    apply eq_one_of_small_displacement D g y
+    · calc |realCharge D (deckAction D g y) - realCharge D y| ≤ C * dist (deckAction D g y) y :=
+            abs_realCharge_sub_le D _ _
+        _ ≤ C * (2 * ε) := mul_le_mul_of_nonneg_left hd.le hC
+        _ ≤ (C + 1) * (2 * (1 / (4 * D.m * (C + 1)))) := by
+            apply mul_le_mul (by linarith) (by linarith [min_le_right (1 / 2 : ℝ) (1 / (4 * D.m * (C + 1)))])
+              (by positivity) (by positivity)
+        _ = 1 / (2 * D.m) := by
+            field_simp
+            ring
+        _ < 1 / D.m := by
+            apply one_div_lt_one_div_of_lt hm
+            linarith
+    · intro j
+      rw [← Real.dist_eq]
+      calc dist (deckAction D g y j) (y j) ≤ dist (deckAction D g y) y := dist_le_pi_dist _ _ j
+        _ < 2 * ε := hd
+        _ ≤ 2 * (1 / 2) := by linarith [min_le_left (1 / 2 : ℝ) (1 / (4 * D.m * (C + 1)))]
+        _ = 1 := by norm_num
+
+/-- The deck group of the universal projection: homeomorphisms of `ℝⁿ` over `T/⟨g⟩`. -/
+def Deck {n : ℕ} (D : Datum n) : Subgroup ((Fin n → ℝ) ≃ₜ (Fin n → ℝ)) :=
+  { carrier := {h | ∀ x, universalProjection D (h x) = universalProjection D x}
+    one_mem' := fun _ => rfl
+    mul_mem' := fun {a b} ha hb x => by
+      show universalProjection D (a (b x)) = _
+      rw [ha, hb]
+    inv_mem' := fun {a} ha x => by
+      show universalProjection D (a.symm x) = _
+      conv_rhs => rw [← a.apply_symm_apply x]
+      rw [ha] }
+
+theorem deckAction_mem_deck {n : ℕ} (D : Datum n) (g : Pi D) : deckAction D g ∈ Deck D :=
+  fun _ => (universalProjection_eq_iff D _ _).mpr ⟨g, rfl⟩
+
+/-- The deck action as a homomorphism into the deck group. -/
+def deckHom {n : ℕ} (D : Datum n) : Pi D →* Deck D :=
+  (deckAction D).codRestrict (Deck D) (deckAction_mem_deck D)
+
+theorem deckHom_bijective {n : ℕ} (D : Datum n) : Function.Bijective (deckHom D) := by
+  constructor
+  · rw [injective_iff_map_eq_one]
+    intro g hg
+    have h0 : deckAction D g 0 = 0 :=
+      congrArg (fun h : Deck D => (h : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)) 0) hg
+    have hm : (0 : ℝ) < D.m := by exact_mod_cast D.positive
+    apply eq_one_of_small_displacement D g 0
+    · rw [h0, sub_self, abs_zero]
+      positivity
+    · intro j
+      rw [h0, sub_self, abs_zero]
+      exact one_pos
+  · rintro ⟨h, hh⟩
+    obtain ⟨g, hg⟩ := (universalProjection_eq_iff D (h 0) 0).mp (hh 0)
+    refine ⟨g, Subtype.ext ?_⟩
+    have hcov := (isQuotientCoveringMap_universalProjection D).isCoveringMap
+    have := hcov.eq_of_comp_eq (deckAction D g).continuous h.continuous
+      (funext fun x => (deckAction_mem_deck D g x).trans (hh x).symm) 0 hg
+    exact DFunLike.coe_injective this
+
+/-- **The deck group**: the deck action is an isomorphism of `Π` onto the group of
+homeomorphisms of `ℝⁿ` over `T/⟨g⟩`. -/
+def deckEquiv {n : ℕ} (D : Datum n) : Pi D ≃* Deck D :=
+  MulEquiv.ofBijective (deckHom D) (deckHom_bijective D)
+
+theorem deckEquiv_val {n : ℕ} (D : Datum n) (g : Pi D) :
+    (deckEquiv D g : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)) = deckAction D g :=
+  rfl
+
+/-- The fundamental group of `T/⟨g⟩` is anti-isomorphic to `Π`: with the multiplication of
+`FundamentalGroup` (`γ * γ' = γ'.trans γ`), a loop goes to the element of `Π` carrying `0` to the
+endpoint of its lift at `0`. -/
+def endpointEquivOp {n : ℕ} (D : Datum n) :
+    FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* (Pi D)ᵐᵒᵖ :=
+  (isQuotientCoveringMap_universalProjection D).fundamentalGroupEquiv
+    (⟨0, rfl⟩ : universalProjection D ⁻¹' {universalProjection D 0})
+
+theorem endpointEquivOp_lift {n : ℕ} (D : Datum n)
+    (p : Path (universalProjection D 0) (universalProjection D 0))
+    (x : Fin n → ℝ) (q : Path (0 : Fin n → ℝ) x)
+    (hq : ∀ t, universalProjection D (q t) = p t) :
+    deckAction D (endpointEquivOp D (Path.Homotopic.Quotient.mk p)).unop 0 = x := by
+  have hcov := (isQuotientCoveringMap_universalProjection D).isCoveringMap
+  have h := (isQuotientCoveringMap_universalProjection D).unop_fundamentalGroupToMulOpposite_smul
+    (e := (⟨0, rfl⟩ : universalProjection D ⁻¹' {universalProjection D 0}))
+    (γ := Path.Homotopic.Quotient.mk p)
+  rw [smul_eq_deckAction] at h
+  refine h.trans ?_
+  have hlift : (q : C(unitInterval, Fin n → ℝ)) = hcov.liftPath (p : C(unitInterval, _)) 0
+      (by simp) := by
+    rw [hcov.eq_liftPath_iff']
+    exact ⟨funext hq, q.source⟩
+  show hcov.liftPath (p : C(unitInterval, _)) 0 _ 1 = x
+  rw [← hlift]
+  exact q.target
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/

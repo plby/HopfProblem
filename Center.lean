@@ -90,6 +90,12 @@ import Center.Native.CuspFibre.Retraction
 import Center.Native.AnalyticRealization
 import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
+import Center.Native.FinitePointQuotients
+import Center.Native.FinitePointLattices
+import Center.Native.FinitePointMappingTori
+import Center.Native.FinitePointManifolds
+import Center.Native.FinitePointCharts
+import Center.Native.FinitePointPolyhedron
 
 /-!
 # `Center`: material specific to the center construction
