@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.TorusInvariants
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
+import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 
 /-!
 # The cohomology ring of the fibre torus in the paper's coordinates
@@ -21,7 +22,10 @@ coefficient normalization gives:
 * the graded marking `paperGradedMarking r : ∧ʳ V ≃ Hʳ(T⁴)` and the algebra marking
   `paperMarking : ∧ V ≃ H*(T⁴)`, compatible with ordered products;
 * the period formulas of the degree-two and degree-three marked classes on the exterior homology
-  coordinates (determinants of period matrices), and the period description of `γ`.
+  coordinates (determinants of period matrices), and the period description of `γ`;
+* the monodromy: the contragredient action `g • m = (torusAction g⁻¹)^* m` acts on the marking
+  by the exterior power of the transpose of the matrix of `g⁻¹`, i.e. by `∧ T₁`, `∧ T₂` for the
+  generators.
 -/
 
 noncomputable section
@@ -112,6 +116,67 @@ theorem paperGamma_period (w : Λ) :
       (PeriodTorusHigherHomology.coordinateH1 4 w) = γ w := by
   rw [paperCharacterClass_period]
   simp [γ, Pi.single_apply]
+
+/-! ## Inverse-action monodromy -/
+
+/-- Every element of `Γ` acts on the torus by an affine map `x ↦ A_g x + c` with a real lift of
+the translation part. -/
+theorem exists_torusActionMap_affine (g : Γ) :
+    ∃ a : Fin 4 → ℝ, TopCat.ofHom (torusActionMap g) =
+      affineTorusMap (paperData.linRep g : Matrix (Fin 4) (Fin 4) ℤ) a := by
+  obtain ⟨c, hc⟩ := torusActionMap_eq g
+  refine ⟨fun j => (QuotientAddGroup.mk_surjective (c j)).choose, ?_⟩
+  rw [hc]
+  congr 1
+  ext x j
+  change PeriodTorusHigherHomology.torusMatrixMap _ x j + c j = torusMap _ x j +
+    (((QuotientAddGroup.mk_surjective (c j)).choose : ℝ) : AddCircle (1 : ℝ))
+  rw [(QuotientAddGroup.mk_surjective (c j)).choose_spec]
+  rfl
+
+theorem paperMarking_action (g : Γ) (x : ExteriorAlgebra ℤ V) :
+    liftedTotalPullback (TopCat.ofHom (torusActionMap g⁻¹)) (paperMarking x) =
+      paperMarking (ExteriorAlgebra.map
+        (Matrix.toLin' (paperData.linRep g⁻¹ : Matrix (Fin 4) (Fin 4) ℤ).transpose) x) := by
+  obtain ⟨a, ha⟩ := exists_torusActionMap_affine g⁻¹
+  apply (totalCoefficientNormalization (torus 4)).injective
+  refine (coefficientTotalEquiv_natural ULift.ringEquiv (TopCat.ofHom (torusActionMap g⁻¹))
+    (paperMarking x)).trans ?_
+  change totalPullback _ (totalCoefficientNormalization (torus 4) (paperMarking x)) = _
+  rw [ha, totalCoefficientNormalization_paperMarking, totalCoefficientNormalization_paperMarking,
+    marking_affine]
+
+theorem paperGradedMarking_action (g : Γ) (r : ℕ) (x : ⋀[ℤ]^r V) :
+    torusCohomologyPullback r g (paperGradedMarking r x) =
+      paperGradedMarking r (exteriorPower.map r
+        (Matrix.toLin' (paperData.linRep g⁻¹ : Matrix (Fin 4) (Fin 4) ℤ).transpose) x) := by
+  obtain ⟨a, ha⟩ := exists_torusActionMap_affine g⁻¹
+  apply (coefficientNormalization (torus 4) r).injective
+  refine (coefficientEquiv_pullback ULift.ringEquiv (TopCat.ofHom (torusActionMap g⁻¹)) r
+    (paperGradedMarking r x)).trans ?_
+  change pullback _ r (coefficientNormalization (torus 4) r (paperGradedMarking r x)) = _
+  rw [ha, pullback_affine, paperGradedMarking_normalize, paperGradedMarking_normalize,
+    gradedMarking_natural]
+
+theorem paperGradedMarking_a₁ (r : ℕ) (x : ⋀[ℤ]^r V) :
+    torusCohomologyPullback r a₁ (paperGradedMarking r x) =
+      paperGradedMarking r (exteriorPower.map r (Matrix.toLin' T₁) x) := by
+  rw [paperGradedMarking_action, linRep_a₁_inv, ← T₁_eq]
+
+theorem paperGradedMarking_a₂ (r : ℕ) (x : ⋀[ℤ]^r V) :
+    torusCohomologyPullback r a₂ (paperGradedMarking r x) =
+      paperGradedMarking r (exteriorPower.map r (Matrix.toLin' T₂) x) := by
+  rw [paperGradedMarking_action, linRep_a₂_inv, ← T₂_eq]
+
+theorem paperMarking_a₁ (x : ExteriorAlgebra ℤ V) :
+    liftedTotalPullback (TopCat.ofHom (torusActionMap a₁⁻¹)) (paperMarking x) =
+      paperMarking (ExteriorAlgebra.map (Matrix.toLin' T₁) x) := by
+  rw [paperMarking_action, linRep_a₁_inv, ← T₁_eq]
+
+theorem paperMarking_a₂ (x : ExteriorAlgebra ℤ V) :
+    liftedTotalPullback (TopCat.ofHom (torusActionMap a₂⁻¹)) (paperMarking x) =
+      paperMarking (ExteriorAlgebra.map (Matrix.toLin' T₂) x) := by
+  rw [paperMarking_action, linRep_a₂_inv, ← T₂_eq]
 
 end Center.Native
 

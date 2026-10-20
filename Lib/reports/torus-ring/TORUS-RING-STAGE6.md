@@ -225,6 +225,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison` — `Build completed successfully (8797 jobs).`
 - Axioms (`#print axioms` of every output): all 38 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR024 / N24 — Fixed characters and native coordinates
+
+- Commit: `9c9af04d`.
+- Files: `Center/Native/TorusCohomologyRing.lean`, `Center.lean`.
+- Outputs (12): `Center.Native.paperCharacterClass`, `Center.Native.paperGradedMarking`, `Center.Native.paperMarking`, `Center.Native.paperCharacterClass_period`, `Center.Native.paperCoordinateClass_period`, `Center.Native.eq_paperCharacterClass_of_periods`, `Center.Native.paperGradedMarking_normalize`, `Center.Native.paperGradedMarking_product`, `Center.Native.paperGradedMarking_dual_two`, `Center.Native.paperGradedMarking_dual_three`, `Center.Native.paperGamma_period`, `Center.Native.totalCoefficientNormalization_paperMarking`.
+- Notes: CHARGED. Native torus classes are the Lib marking transported through the ULift coefficient normalization; periods, determinant formulas and gamma via characterClass_period, coefficientNormalization_evaluation and wedgeTwo/Three_period. One extra public helper: totalCoefficientNormalization_paperMarking.
+- Focused check: `lake.sh build Center.Native.TorusCohomologyRing` — `Build completed successfully (9057 jobs).`
+- Axioms (`#print axioms` of every output): all 12 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

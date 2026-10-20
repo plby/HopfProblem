@@ -28,14 +28,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR021 / N21 affine naturality and intrinsic lattices — `985a1a7c`
 - TR022 / N22 Pontryagin comparison and dimension four — `c8c322ec`
 - TR023 / N23 Coefficient presentations of the integral ring — `b248e909`
+- TR024 / N24 Fixed characters and native coordinates — `9c9af04d`
 
 ## In progress
 
-- TR024
+- TR025
 
 ## Next
 
-TR025
+None.
 
 ## Blocked
 
