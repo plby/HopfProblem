@@ -1,5 +1,7 @@
 # Item 27 — P10 `notTransfer` discharged for `ℓ ≠ 0` by the backward route: the `Ext` half of the universal coefficient theorem (round 11)
 
+Status (2026-10-20): `center/uct` is merged; `toric_notTransfer_field` is consumed by `Placeholders.notTransfer`. The integration remarks below describe the historical state.
+
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/uct`, worktree
 `/home/goblin/hopf-uct`, base `center/native` at `64da09a2`.  Owned files are listed in
 `Center/Native/NoTransfer/PROGRESS.md`; the other seat's files (`Placeholders.lean`,

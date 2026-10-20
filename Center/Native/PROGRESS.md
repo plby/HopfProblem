@@ -1,14 +1,18 @@
 # Documentation corrections — 2026-10-20
 
 ## Done
-- F1 prose corrected in TorusInvariants and ITEM-29 (this commit).
-- Wrapper: `Build completed successfully (9038 jobs).`
+- F1: `7943868a`; contragredient action wording corrected.
+- Dated integration status in ITEM-27 and ITEM-29 (this commit).
+- Guarded wrapper: `Build completed successfully (9110 jobs).`
+- Full standing build and audit targets: `Build completed successfully (9738 jobs).`
+- Comment-only comparison, import isolation and census passed.
 
 ## In progress
-- F2 mathematical docstrings; receipt: `Center/reports/native/ITEM-32.md`.
+- Named F2 mathematical docstrings drafted and green, uncommitted pending scope decision.
+- Receipt: `Center/reports/native/ITEM-32.md`.
 
 ## Next
-- F2 mathematical docstrings; dated integration status in ITEM-27 and ITEM-29; final checks.
+- Resolve F2 scope and commit its complete changes.
 
 ## Blocked
 - Owner clarification requested: whole-tree F2 cleanup conflicts with the named-file diff restriction.
