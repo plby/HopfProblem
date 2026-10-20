@@ -492,6 +492,202 @@ theorem cover_square {n : ℕ} (D : Datum n) :
   ext x
   rfl
 
+/-! ## The presented group of the affine action -/
+
+/-- The relations of `Π = ⟨t_λ, G | t_λ t_μ = t_{λ+μ}, G t_λ G⁻¹ = t_{Aλ}, Gᵐ = t_v⟩`. -/
+def Relations {n : ℕ} (D : Datum n) : Set (FreeGroup ((Fin n → ℤ) ⊕ Unit)) :=
+  {w | (∃ lam μ : Fin n → ℤ,
+      w = FreeGroup.of (Sum.inl lam) * FreeGroup.of (Sum.inl μ) * (FreeGroup.of (Sum.inl (lam + μ)))⁻¹) ∨
+    (∃ lam : Fin n → ℤ,
+      w = FreeGroup.of (Sum.inr ()) * FreeGroup.of (Sum.inl lam) * (FreeGroup.of (Sum.inr ()))⁻¹ *
+        (FreeGroup.of (Sum.inl (D.A.mulVec lam)))⁻¹) ∨
+    w = FreeGroup.of (Sum.inr ()) ^ D.m * (FreeGroup.of (Sum.inl D.v))⁻¹}
+
+/-- The presented group `Π`. -/
+abbrev Pi {n : ℕ} (D : Datum n) : Type :=
+  PresentedGroup (Relations D)
+
+/-- The translation generator `t_λ`. -/
+def translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) : Pi D :=
+  PresentedGroup.of (Sum.inl lam)
+
+/-- The generator `G` lifting the affine map. -/
+def liftGenerator {n : ℕ} (D : Datum n) : Pi D :=
+  PresentedGroup.of (Sum.inr ())
+
+theorem translate_mul {n : ℕ} (D : Datum n) (lam μ : Fin n → ℤ) :
+    translate D lam * translate D μ = translate D (lam + μ) := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inl lam) * FreeGroup.of (Sum.inl μ) * (FreeGroup.of (Sum.inl (lam + μ)))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inl ⟨lam, μ, rfl⟩))
+  rw [map_mul, map_mul, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem translate_zero {n : ℕ} (D : Datum n) : translate D 0 = 1 := by
+  have h := translate_mul D 0 0
+  rw [add_zero] at h
+  exact mul_left_cancel (h.trans (mul_one _).symm)
+
+theorem translate_neg {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    translate D (-lam) = (translate D lam)⁻¹ := by
+  rw [eq_inv_iff_mul_eq_one, translate_mul, neg_add_cancel, translate_zero]
+
+theorem liftGenerator_conj {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    liftGenerator D * translate D lam * (liftGenerator D)⁻¹ = translate D (D.A.mulVec lam) := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inr ()) * FreeGroup.of (Sum.inl lam) * (FreeGroup.of (Sum.inr ()))⁻¹ *
+        (FreeGroup.of (Sum.inl (D.A.mulVec lam)))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inr (Or.inl ⟨lam, rfl⟩)))
+  rw [map_mul, map_mul, map_mul, map_inv, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem liftGenerator_pow_m {n : ℕ} (D : Datum n) : liftGenerator D ^ D.m = translate D D.v := by
+  have h : PresentedGroup.mk (Relations D)
+      (FreeGroup.of (Sum.inr ()) ^ D.m * (FreeGroup.of (Sum.inl D.v))⁻¹) = 1 :=
+    (QuotientGroup.eq_one_iff _).mpr (Subgroup.subset_normalClosure (Or.inr (Or.inr rfl)))
+  rw [map_mul, map_pow, map_inv, mul_inv_eq_one] at h
+  exact h
+
+theorem liftGenerator_mul_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    liftGenerator D * translate D lam = translate D (D.A.mulVec lam) * liftGenerator D := by
+  rw [← liftGenerator_conj, inv_mul_cancel_right]
+
+theorem liftGenerator_pow_mul_translate {n : ℕ} (D : Datum n) (k : ℕ) (lam : Fin n → ℤ) :
+    liftGenerator D ^ k * translate D lam = translate D ((D.A ^ k).mulVec lam) * liftGenerator D ^ k := by
+  induction k generalizing lam with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, mul_assoc, liftGenerator_mul_translate, ← mul_assoc, ih, pow_succ,
+      Matrix.mulVec_mulVec, mul_assoc]
+
+/-! ### The deck action on `ℝⁿ` -/
+
+/-- The real matrix of `A`. -/
+def realMatrix {n : ℕ} (D : Datum n) : Matrix (Fin n) (Fin n) ℝ :=
+  D.A.map (Int.castRingHom ℝ)
+
+theorem realMatrix_pow {n : ℕ} (D : Datum n) (k : ℕ) : realMatrix D ^ k = (D.A ^ k).map (Int.castRingHom ℝ) := by
+  unfold realMatrix
+  rw [← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, map_pow]
+
+theorem realMatrix_pow_m {n : ℕ} (D : Datum n) : realMatrix D ^ D.m = 1 := by
+  rw [realMatrix_pow, D.power]
+  ext i j
+  simp [Matrix.one_apply]
+
+theorem realMatrix_mulVec_cast {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) :
+    (realMatrix D).mulVec (fun j => (lam j : ℝ)) = fun j => ((D.A.mulVec lam) j : ℝ) := by
+  funext i
+  exact (RingHom.map_mulVec (Int.castRingHom ℝ) D.A lam i).symm
+
+/-- The translation `x ↦ x + λ`. -/
+def translationHomeo {n : ℕ} (lam : Fin n → ℤ) : (Fin n → ℝ) ≃ₜ (Fin n → ℝ) :=
+  Homeomorph.addRight (fun j => (lam j : ℝ))
+
+theorem translationHomeo_apply {n : ℕ} (lam : Fin n → ℤ) (x : Fin n → ℝ) :
+    translationHomeo lam x = fun j => x j + lam j :=
+  rfl
+
+theorem continuous_realMatrix_mulVec {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
+    Continuous fun x : Fin n → ℝ => M.mulVec x := by
+  refine continuous_pi fun i => ?_
+  simp only [Matrix.mulVec, dotProduct]
+  exact continuous_finsetSum _ fun j _ => continuous_const.mul (continuous_apply j)
+
+/-- The shift `v/m` of the affine map. -/
+def affineShift {n : ℕ} (D : Datum n) : Fin n → ℝ := fun j => (D.v j : ℝ) / D.m
+
+theorem realMatrix_mulVec_affineShift {n : ℕ} (D : Datum n) :
+    (realMatrix D).mulVec (affineShift D) = affineShift D := by
+  have h : affineShift D = (1 / (D.m : ℝ)) • fun j => (D.v j : ℝ) := by
+    funext j; simp [affineShift, div_eq_inv_mul]
+  rw [h, Matrix.mulVec_smul, realMatrix_mulVec_cast, D.fixed]
+
+theorem realMatrix_pow_mulVec_affineShift {n : ℕ} (D : Datum n) (k : ℕ) :
+    (realMatrix D ^ k).mulVec (affineShift D) = affineShift D := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [pow_succ, ← Matrix.mulVec_mulVec, realMatrix_mulVec_affineShift, ih]
+
+/-- The affine map `x ↦ A x + v/m` as a homeomorphism of `ℝⁿ`, with inverse `y ↦ A^{m-1}(y - v/m)`. -/
+def affineHomeo {n : ℕ} (D : Datum n) : (Fin n → ℝ) ≃ₜ (Fin n → ℝ) where
+  toFun x := (realMatrix D).mulVec x + affineShift D
+  invFun y := (realMatrix D ^ (D.m - 1)).mulVec (y - affineShift D)
+  left_inv x := by
+    simp only [add_sub_cancel_right, Matrix.mulVec_mulVec, ← pow_succ, Nat.sub_add_cancel D.positive,
+      realMatrix_pow_m, Matrix.one_mulVec]
+  right_inv y := by
+    simp only [Matrix.mulVec_mulVec, ← pow_succ', Nat.sub_add_cancel D.positive, realMatrix_pow_m,
+      Matrix.one_mulVec, sub_add_cancel]
+  continuous_toFun := (continuous_realMatrix_mulVec _).add continuous_const
+  continuous_invFun := (continuous_realMatrix_mulVec _).comp (continuous_id.sub continuous_const)
+
+theorem affineHomeo_apply {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    affineHomeo D x = (realMatrix D).mulVec x + affineShift D :=
+  rfl
+
+theorem affineHomeo_symm_apply {n : ℕ} (D : Datum n) (y : Fin n → ℝ) :
+    (affineHomeo D).symm y = (realMatrix D ^ (D.m - 1)).mulVec (y - affineShift D) :=
+  rfl
+
+theorem affineHomeo_pow_apply {n : ℕ} (D : Datum n) (k : ℕ) (x : Fin n → ℝ) :
+    (affineHomeo D ^ k) x = (realMatrix D ^ k).mulVec x + (k : ℝ) • affineShift D := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ', Homeomorph.mul_apply, ih, affineHomeo_apply, Matrix.mulVec_add,
+      Matrix.mulVec_mulVec, ← pow_succ', Matrix.mulVec_smul, realMatrix_mulVec_affineShift]
+    push_cast
+    rw [add_smul, one_smul, add_assoc]
+
+/-- The generators of `Π` as homeomorphisms of `ℝⁿ`. -/
+def deckGenerator {n : ℕ} (D : Datum n) : (Fin n → ℤ) ⊕ Unit → ((Fin n → ℝ) ≃ₜ (Fin n → ℝ))
+  | Sum.inl lam => translationHomeo lam
+  | Sum.inr _ => affineHomeo D
+
+theorem deckGenerator_relations {n : ℕ} (D : Datum n) :
+    ∀ r ∈ Relations D, FreeGroup.lift (deckGenerator D) r = 1 := by
+  rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+  · rw [map_mul, map_mul, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x
+    simp only [deckGenerator, Homeomorph.mul_apply, translationHomeo_apply, Pi.add_apply,
+      Int.cast_add]
+    ring
+  · rw [map_mul, map_mul, map_mul, map_inv, map_inv, FreeGroup.lift_apply_of,
+      FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x i
+    simp only [deckGenerator, Homeomorph.mul_apply]
+    show (affineHomeo D (translationHomeo lam ((affineHomeo D).symm x))) i = translationHomeo _ x i
+    rw [affineHomeo_apply, translationHomeo_apply, affineHomeo_symm_apply, translationHomeo_apply]
+    have hx : (fun j => ((realMatrix D ^ (D.m - 1)).mulVec (x - affineShift D)) j + (lam j : ℝ)) =
+        (realMatrix D ^ (D.m - 1)).mulVec (x - affineShift D) + fun j => (lam j : ℝ) := rfl
+    rw [hx, Matrix.mulVec_add, Matrix.mulVec_mulVec, ← pow_succ', Nat.sub_add_cancel D.positive,
+      realMatrix_pow_m, Matrix.one_mulVec, realMatrix_mulVec_cast]
+    simp only [Pi.add_apply, Pi.sub_apply]
+    ring
+  · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of, mul_inv_eq_one]
+    ext x
+    simp only [deckGenerator]
+    rw [affineHomeo_pow_apply, realMatrix_pow_m, Matrix.one_mulVec, translationHomeo_apply]
+    simp only [Pi.add_apply, Pi.smul_apply, affineShift, smul_eq_mul]
+    have hm : (D.m : ℝ) ≠ 0 := by exact_mod_cast D.positive.ne'
+    field_simp
+
+/-- The deck action `d : Π → Homeo(ℝⁿ)`. -/
+def deckAction {n : ℕ} (D : Datum n) : Pi D →* ((Fin n → ℝ) ≃ₜ (Fin n → ℝ)) :=
+  PresentedGroup.toGroup (deckGenerator_relations D)
+
+theorem deckAction_translate {n : ℕ} (D : Datum n) (lam : Fin n → ℤ) (x : Fin n → ℝ) :
+    deckAction D (translate D lam) x = fun j => x j + lam j := by
+  rw [deckAction, translate, PresentedGroup.toGroup.of]
+  rfl
+
+theorem deckAction_generator {n : ℕ} (D : Datum n) (x : Fin n → ℝ) :
+    deckAction D (liftGenerator D) x = (D.A.map (Int.castRingHom ℝ)).mulVec x + fun j => (D.v j : ℝ) / D.m := by
+  rw [deckAction, liftGenerator, PresentedGroup.toGroup.of]
+  rfl
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/
