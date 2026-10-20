@@ -32,14 +32,16 @@ commit, update this file and the receipt.
 - N42 `Center/Native/CuspFibre/Geometry.lean` — 4a12efc7
 - N44 `Center/Native/CuspFibre/Geometry.lean` — cea90e3b
 - N45 `Lib/Topology/Homotopy/CofinalRetraction.lean` — 385f1c6f
-- N46 `Center/Native/CuspFibre/Retraction.lean` — 97787cd4; CF1 discharged
+- N46 `Center/Native/CuspFibre/Retraction.lean` — 97787cd4; CF1 discharged (the commit titled 'construct the Clemens neighbourhoods of the native cusp')
+- N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — (commit titled 'fixed lattices of the rank-four shear')
 
 ## In progress
-- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` (FREE; deps N01, N03, N05). Nothing
-  written yet; read `### N32` in the ledger first.
+- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` (FREE; sheaf-theoretic: all-degree
+  comparison of constant-sheaf and singular cohomology, the local system on sectors, the
+  circuit monodromy of stalk evaluations). Nothing written yet; read `### N32` in the ledger.
 
 ## Next (in this order)
-- N47, N48 (stalk evaluation), N37.
+- N47, N48 (stalk evaluation).
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
   then N49–N52.
 

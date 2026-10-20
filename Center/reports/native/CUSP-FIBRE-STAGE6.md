@@ -253,3 +253,14 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
 - CF1 recorded as discharged in `Center/Native/CuspFibre/PLACEHOLDERS.md` and in the register
   `Center/Native/PLACEHOLDERS.md`.
+
+### B37 — N37, the full integral fixed lattices
+
+- File: `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: the 8 public declarations of N37. `T₀`, `∧²T₀`, `∧³T₀` and `det T₀` are computed
+  explicitly (`T0_eq`, `exteriorSquare_T0`, `exteriorCube_T0`, `det_T0`); the fixed vectors are
+  characterised by `omega` after expanding the matrix action.
+- Focused check: `lake.sh build Lib.LinearAlgebra.ExteriorPower.RankFourShear` — exit 0, 8752
+  jobs, no warnings in the module.
+- Axioms: all 8 within `[propext, Classical.choice, Quot.sound]`.
