@@ -564,3 +564,23 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.PolarSurface` — `Build completed
   successfully (8758 jobs)`; probe `scratch/probe_N10.lean` re-elaborates all statements, 11
   `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b10.log`).
+
+### B11 — N11, the standard collapse and theta graph (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/Collapse.lean` (new, legacy header; imports the ledger's module,
+  `Model`, `Normalization`, `PolarSurface`, `Surface`), imported from `Lib.lean`.
+- Outputs: all 12. The planar hexagon tiles the plane under `Λ = G(ℤ²)`,
+  `G(z) = (2z₁ - z₀, z₁ - 2z₀)` (`exists_hexagon_translate`, a floor/triangle argument); two
+  hexagon points differing by a nonzero lattice vector lie on opposite sides paired by one of the six
+  gauge-two vectors (`hexagon_translate_cases`), and the corresponding positive points differ by the
+  translation by the boundary ray (`hexagon_pair`). `collapse(z, y) = ν(y · h)` with `h` the
+  positive point over `G(z̃ - n)` (independent of `n`, continuous by the locally finite closed cover
+  by the cells, descended along `ℝ² × T_f → T_B × T_f`); with `G = T⁻¹ ∘ (-B₀)`, `T` the linear map
+  sending the hexagon sides to the dual-cell sides facing the boundary rays, so that the base point
+  of `collapse(z, y)` is `-B₀ z` as for the marking. `baseProjection` descends
+  `(h, y) ↦ G⁻¹(hexagon coordinates of h)` along the closed quotient map `H × T_f → W`
+  (`polar_fibre`); `baseSection = collapse ∘ baseIncl`; the homeomorphism off the double locus by
+  injectivity (trivial stabilizers off the boundary) and the closed-map criterion.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Collapse` — `Build completed successfully
+  (8759 jobs)`; probe `scratch/probe_N11.lean`, 12 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b11.log`).

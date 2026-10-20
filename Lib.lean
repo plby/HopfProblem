@@ -758,6 +758,7 @@ import Lib.Geometry.Toric.A2.ChartTransition
 import Lib.Geometry.Toric.A2.Divisors
 import Lib.Geometry.Toric.A2.Normalization
 import Lib.Geometry.Toric.A2.PolarSurface
+import Lib.Geometry.Toric.A2.Collapse
 
 /-!
 # Reusable V10 Section 6 library
