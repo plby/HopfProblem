@@ -378,6 +378,11 @@ def localCoverMapOfT1 (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : 
     relativeHomology X ({x}ᶜ) n ≃ₗ[ℤ] relativeHomology Y ({p x}ᶜ) n :=
   localCoverMapAt n p hp x (p x) rfl
 
+/-- The local map `H_n(X, X ∖ x) ≃ H_n(Y, Y ∖ p x)` of a covering of Hausdorff spaces. -/
+def localCoverMap (n : ℕ) {X Y : TopCat.{0}} [T2Space X] [T2Space Y] (p : X ⟶ Y) (hp : IsCoveringMap p) (x : X) :
+    relativeHomology X ({x}ᶜ) n ≃ₗ[ℤ] relativeHomology Y ({p x}ᶜ) n :=
+  _root_.OrientedManifoldCohomology.localCoverMapOfT1 n p hp x
+
 set_option linter.unusedVariables false in
 /-- The local map of a covering between compact oriented manifolds, as a linear map. -/
 def coverLocalMap (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
@@ -637,6 +642,18 @@ theorem quotientOrientation_localOfT1 (hfree : ∀ (g : G) (x : X), g • x=x �
   quotientLocalGenerator_eq G n X hfree o ho x _ rfl
 
 end Quotient
+
+/-- The local generator of the descended orientation at `q x` is the image of the local
+generator at `x` under the local map of the orbit covering. -/
+theorem quotientOrientation_local (G : Type) [Group G] [Finite G] (n : ℕ) (X : TopCat.{0})
+    [T2Space X] [SecondCountableTopology X] [ChartedSpace (Fin n → ℝ) X]
+    [MulAction G X] [ContinuousConstSMul G X]
+    [T2Space (MulAction.orbitRel.Quotient G X)]
+    (hfree : ∀ (g : G) (x : X), g • x=x → g=1) (o : Orientation X n) (ho : actionOrientation G n X hfree o) (x : X) :
+    (quotientOrientation G n X hfree o ho).localGenerator (Quotient.mk (MulAction.orbitRel G X) x) 1 =
+      localCoverMap n (TopCat.ofHom ⟨Quotient.mk (MulAction.orbitRel G X),continuous_quotient_mk'⟩)
+        (EquivariantQuotientGeometry.finiteFreeCover G hfree).isCoveringMap x (o.localGenerator x 1) :=
+  quotientOrientation_localOfT1 G n X hfree o ho x
 
 /-! ## The fundamental class of a closed oriented manifold
 
