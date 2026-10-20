@@ -485,6 +485,103 @@ theorem quotient_locallyContractible (G : Type u) [Group G] [Finite G] {M : Type
   rw [← hcomp]
   exact (hnull.comp_left j).comp_right p
 
+/-! ## Averaged and orbit metrics -/
+
+section Metrics
+
+variable (G : Type u) [Group G] [Fintype G] {M : Type v} [MetricSpace M] [MulAction G M]
+
+/-- The sum of the distances between all translates of two points. -/
+def averagedDist (x y : M) : ℝ := ∑ g : G, dist (g • x) (g • y)
+
+theorem averagedDist_self (x : M) : averagedDist G x x = 0 := by
+  simp [averagedDist]
+
+theorem averagedDist_comm (x y : M) : averagedDist G x y = averagedDist G y x := by
+  simp [averagedDist, dist_comm]
+
+theorem averagedDist_triangle (x y z : M) :
+    averagedDist G x z ≤ averagedDist G x y + averagedDist G y z := by
+  unfold averagedDist
+  rw [← Finset.sum_add_distrib]
+  exact Finset.sum_le_sum fun g _ => dist_triangle _ _ _
+
+theorem averagedDist_nonneg (x y : M) : 0 ≤ averagedDist G x y :=
+  Finset.sum_nonneg fun _ _ => dist_nonneg
+
+theorem dist_le_averagedDist (x y : M) : dist x y ≤ averagedDist G x y := by
+  have h := Finset.single_le_sum (f := fun g : G => dist (g • x) (g • y))
+    (fun g _ => dist_nonneg) (Finset.mem_univ (1 : G))
+  simpa [averagedDist] using h
+
+theorem averagedDist_eq_zero {x y : M} (h : averagedDist G x y = 0) : x = y :=
+  dist_le_zero.mp (h ▸ dist_le_averagedDist G x y)
+
+/-- The averaged distance is invariant under the action. -/
+theorem averagedDist_smul (h : G) (x y : M) : averagedDist G (h • x) (h • y) = averagedDist G x y := by
+  unfold averagedDist
+  simp_rw [smul_smul]
+  exact Fintype.sum_equiv (Equiv.mulRight h) _ _ fun g => rfl
+
+theorem averagedDist_continuous [ContinuousConstSMul G M] (x : M) :
+    Continuous fun y : M => averagedDist G x y :=
+  continuous_finsetSum _ fun g _ => continuous_const.dist (continuous_const_smul g)
+
+/-- The averaged metric, with its own metric topology. -/
+@[instance_reducible] def averagedMetricCore : MetricSpace M where
+  dist := averagedDist G
+  dist_self := averagedDist_self G
+  dist_comm := averagedDist_comm G
+  dist_triangle := averagedDist_triangle G
+  edist_dist _ _ := rfl
+  eq_of_dist_eq_zero := averagedDist_eq_zero G
+
+end Metrics
+
+section AveragedTopology
+
+variable (G : Type u) [Group G] [Fintype G] {M : Type v} [MetricSpace M] [MulAction G M]
+  [ContinuousConstSMul G M]
+
+theorem averagedMetricCore_topology :
+    (inferInstance : TopologicalSpace M) = (averagedMetricCore G (M := M)).toUniformSpace.toTopologicalSpace := by
+  apply TopologicalSpace.ext_nhds
+  intro x
+  have hb := @Metric.nhds_basis_ball M (averagedMetricCore G).toPseudoMetricSpace x
+  apply le_antisymm
+  · rw [hb.ge_iff]
+    intro ε hε
+    have hopen : IsOpen {y : M | averagedDist G y x < ε} := by
+      have : {y : M | averagedDist G y x < ε} = {y : M | averagedDist G x y < ε} := by
+        ext y; simp only [Set.mem_ofPred_eq, averagedDist_comm G y x]
+      rw [this]
+      exact isOpen_lt (averagedDist_continuous G x) continuous_const
+    have hx : x ∈ {y : M | averagedDist G y x < ε} := by
+      simp only [Set.mem_ofPred_eq, averagedDist_self]; exact hε
+    exact hopen.mem_nhds hx
+  · intro s hs
+    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp hs
+    exact hb.mem_iff.mpr ⟨ε, hε, fun y hy =>
+      hball (lt_of_le_of_lt (dist_le_averagedDist G y x) hy)⟩
+
+/-- The averaged metric `d_G(x, y) = ∑ d(g x, g y)`, inducing the original topology. -/
+@[instance_reducible] def averagedMetric : MetricSpace M :=
+  (averagedMetricCore G (M := M)).replaceTopology (averagedMetricCore_topology G)
+
+theorem averagedMetric_dist (x y : M) :
+    (averagedMetric G (M := M)).dist x y = ∑ g : G, dist (g • x) (g • y) :=
+  rfl
+
+theorem averagedMetric_topology :
+    (averagedMetric G (M := M)).toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace M) :=
+  rfl
+
+theorem averagedMetric_smul (h : G) (x y : M) :
+    (averagedMetric G (M := M)).dist (h • x) (h • y) = (averagedMetric G (M := M)).dist x y :=
+  averagedDist_smul G h x y
+
+end AveragedTopology
+
 end EquivariantQuotientGeometry
 
 end
