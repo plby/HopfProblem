@@ -63,7 +63,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   separation, countability, metrizability, local contractibility of the tube and the fibre).
 - B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
   cohomology isomorphism); B361, B363 (N37e, N37g) `a0180db0` — StabilizerNeighborhood.lean
-  (hyperbolic exponential map, radial contraction); B433 (N45d) `db7d9472` — FinitePointCharts.lean.
+  (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
+  (N41b, N41d) `8a77adaa` — FinitePointCharts.lean (contraction of the tube). N41 complete; B433 (N45d) `db7d9472` — FinitePointCharts.lean.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -91,8 +92,6 @@ fields signature / visibility / imports / dependencies / representation / destin
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return), B364–B381 (N38, N01i–j),
-  B401, B403 (N41b, N41d: the strong deformation retraction of the tube, whose signature names
-  `StabilizerNeighborhood.radialContraction`/`radial_shrinks` of N37e/N37g — needs N37e–g first),
   B414–B429 (N42–N44: pullback of Ext-defined sheaf cohomology along arbitrary continuous maps
   and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
   Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
@@ -103,9 +102,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- N41b, N41d (B401, B403: the contraction of the tube; needs the equivariance of the radial
-  contraction under the Möbius stabiliser — for the specific action `baseAction`, not the general
-  N37f); then N42–N44 if feasible; N37a–d, N37f as described above.
+- N42–N44 (B414–B429) if feasible (large: pullback of Ext-defined sheaf cohomology along
+  arbitrary continuous maps); N37a–d, N37f as described above (likely returns).
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
