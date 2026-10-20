@@ -171,3 +171,13 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.Topology.Compactification.OnePoint.EndBasis` — exit 0, 8706
   jobs, no warnings in the module.
 - Axioms: all 5 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B43 — N43, complete-preimage comparison for open gluing
+
+- File: `Lib/Topology/Gluing/CompletePreimage.lean` (new, legacy header; imports the ledger's
+  module plus `Mathlib` for the recorded `open` scope), imported from `Lib.lean`.
+- Outputs: `completePreimageHomeo`, `completePreimageHomeo_val`, via
+  `IsEmbedding.toHomeomorph` of the cap embedding.
+- Focused check: `lake.sh build Lib.Topology.Gluing.CompletePreimage` — exit 0, 8706 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.

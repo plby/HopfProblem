@@ -38,11 +38,14 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B41 (N41): `Lib/Topology/Compactification/OnePoint/EndBasis.lean` — cofinal end
   neighbourhoods of a one-point compactification and the radial disc homeomorphism.
 
+- B43 (N43): `Lib/Topology/Gluing/CompletePreimage.lean` — the complete preimage under an open
+  gluing is the cap part.
+
 ## In progress
-- B43 (N43): complete-preimage comparison for open gluing (`Lib/Topology/Gluing/CompletePreimage.lean`).
+- B40 (N40): established native compactified-base hypotheses (`Center/Native/CuspFibre/Geometry.lean`).
 
 ## Next
-- The CF1 chain in dependency order: B40, B42, B44, B45, B46; then B32, B47,
+- The CF1 chain in dependency order: B42, B44, B45, B46; then B32, B47,
   B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
 
 ## Deferred

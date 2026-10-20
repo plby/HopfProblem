@@ -747,6 +747,7 @@ import Lib.Topology.Homotopy.LocalCollapse.Retraction
 import Lib.Topology.Homotopy.NormalCrossingCollapse
 import Lib.Geometry.Toric.A2.Retraction
 import Lib.Topology.Compactification.OnePoint.EndBasis
+import Lib.Topology.Gluing.CompletePreimage
 
 /-!
 # Reusable V10 Section 6 library
