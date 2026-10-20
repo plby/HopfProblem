@@ -46,6 +46,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B134 (N16a) `522e1b1f`; B135–B137 (N16b–N16d) `7dc11354` — FinitePointManifolds.lean (averaging
   projector, fixed/rotating planes, the complex structure `J`, `J² = -1`, `J` commutes with `Aᵢ`).
 - B141 (N17) `71385d7c` — CyclicIntegralAlgebra.lean (module header fixed in `32ded8f7`).
+- B350–B352 (N36a–N36c) `6712fbd1`; B353–B356 (N36d–N36g) `3d070a25` —
+  `Lib/Topology/Covering/StabilizerNeighborhood.lean` (precisely invariant neighbourhoods, the
+  chart `(U × F)/H ≃ π⁻¹(U/H)`, the central fibre `F/H`).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -70,7 +73,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
-  B328–B331 (N34), B350–B363 (N36–N37), B364–B381 (N38, N01i–j), B382–B399 (N39–N40),
+  B328–B331 (N34), B357–B363 (N37), B364–B381 (N38, N01i–j), B382–B399 (N39–N40),
   B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
@@ -78,8 +81,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- The N36–N46 region (charts at the cone points, retractions, stalks): B350 (N36a) first, in the
-  destination file its ledger record names; then N37, N38 (+ N01i, N01j), N39–N46.
+- B357 (N37a) and the rest of N37 (derivative representation, radial contraction), then N38
+  (+ N01i, N01j), N39–N46, in the destination files their ledger records name.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,

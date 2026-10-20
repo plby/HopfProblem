@@ -60,6 +60,13 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B135 | N16b | `7dc11354` | `Center.Native.FinitePoint.Manifolds.{complexStructure, complexStructure_fixed, complexStructure_rotating}` | same | within bounds |
 | B136 | N16c | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_square` | same | within bounds |
 | B137 | N16d | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_commute` | same | within bounds |
+| B350 | N36a | `6712fbd1` | `StabilizerNeighborhood.preciselyInvariant_exists` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully (8710 jobs).` | within bounds |
+| B351 | N36b | `6712fbd1` | `StabilizerNeighborhood.{Neighborhood, symmetrize, symmetrize_domain}` | same | within bounds |
+| B352 | N36c | `6712fbd1` | `StabilizerNeighborhood.{neighborhoodAction, neighborhoodContinuous, baseChart, baseChart_mk, baseChart_openEmbedding, baseImage}` | same | within bounds |
+| B353 | N36d | `3d070a25` | `StabilizerNeighborhood.{chart, chart_mk}` | same | within bounds |
+| B354 | N36e | `3d070a25` | `StabilizerNeighborhood.chart_projection` | same | within bounds |
+| B355 | N36f | `3d070a25` | `StabilizerNeighborhood.{fibreHomeomorph, fibreHomeomorph_mk}` | same | within bounds |
+| B356 | N36g | `3d070a25` | `StabilizerNeighborhood.central_square` | same | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -108,6 +115,10 @@ Implementation notes:
   `fixedStructure` (+ `_zero`, `_one`, `_sq`), `planesEquiv`, `complexStructure_apply_fixed`,
   `complexStructure_apply_rotating`, `complexStructure_apply`, `rotating_three`, `rotating_four`,
   `realLin_one_add_injective`.
+- B350–B356: helpers in StabilizerNeighborhood.lean: `neighborhoodAction_smul_val`, `baseChart_injective`,
+  `baseChart_isOpenMap`, `chartMap` (+ `_mk`, `_continuous`, `_injective`, `_image`, `_isOpenMap`,
+  `_isOpenEmbedding`, `_range`), `fibreMap` (+ `_mk`, `_mem_fibre`, `_injective`, `_surjective`,
+  `_image_eq`, `_subtype_image`).
 - B026: helpers in IntegralRing.lean: `cochainFunctional` (+ `_apply`, `_zero`, `_add`, `_sub`),
   `cochain_ext`, `isClosedFunctional_cochainFunctional`, `cocycleEvaluation` (+ `_cycleClass`,
   `_coboundary`), `evaluation_cocycleClass`. B077: `singularChains_free` instance,
