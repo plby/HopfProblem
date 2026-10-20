@@ -171,6 +171,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR018 / N18 — coherent exterior isomorphisms
+
+- Commit: `15533f5f`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (15): `SingularIntegralCohomology.coordinateCohomologyBasis`, `SingularIntegralCohomology.coordinateCohomologyBasis_apply`, `SingularIntegralCohomology.markingHom_bijective`, `SingularIntegralCohomology.marking`, `SingularIntegralCohomology.marking_toAlgHom`, `SingularIntegralCohomology.marking_generator`, `SingularIntegralCohomology.gradedMarkingHom_bijective`, `SingularIntegralCohomology.gradedMarking`, `SingularIntegralCohomology.gradedMarking_toLinearMap`, `SingularIntegralCohomology.gradedMarking_product`, `SingularIntegralCohomology.torusCoh_free`, `SingularIntegralCohomology.torusCoh_finite`, `SingularIntegralCohomology.torusCoh_finrank`, `SingularIntegralCohomology.torusCoh_subsingleton`, `SingularIntegralCohomology.marked_period`.
+- Notes: Bodies of marking and gradedMarking exactly as recorded. coordinateCohomologyBasis := evaluation-dual of the coordinate homology basis; the Kronecker matrix identifies its vectors with a_I (P039); κ_r sends the basis e_I to a_I (P040); κ is the direct sum of the κ_r through the exterior grading. In-file order: gradedMarkingHom_bijective and gradedMarking precede markingHom_bijective, which uses them. Helpers: finite_orderEmbedding (instance), gradedMarkingHom_basis, markingHom_eq_sum.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 15 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

@@ -637,6 +637,39 @@ theorem marked_period {n r : ℕ} (I J : Fin r ↪o Fin n) :
       (coordinateClass J) = if I = J then 1 else 0 :=
   orderedCup_coordinate_period n r I J
 
+/-! ## Determinantal periods -/
+
+/-- The period of an ordered cup product of `r` characters on the top class of `Tʳ` is the
+determinant of the character vectors. -/
+theorem orderedCup_top_period (r : ℕ) (w : Fin r → (Fin r → ℤ)) :
+    evaluation (torus r) r (orderedCup r r w) (PeriodTorusHigherHomology.productTorusTopClass r) =
+      Matrix.det (Matrix.of w) := by
+  let f : (Fin r → ℤ) [⋀^Fin r]→ₗ[ℤ] ℤ :=
+    ((evaluation (torus r) r).flip (PeriodTorusHigherHomology.productTorusTopClass r) ∘ₗ
+      gradedMarkingHom r r).compAlternatingMap (exteriorPower.ιMulti ℤ r)
+  have hf : ∀ w, f w = evaluation (torus r) r (orderedCup r r w)
+      (PeriodTorusHigherHomology.productTorusTopClass r) := fun _ => rfl
+  have h1 : f (Pi.basisFun ℤ (Fin r)) = 1 := by
+    rw [hf]
+    have : (⇑(Pi.basisFun ℤ (Fin r)) : Fin r → Fin r → ℤ) = fun j => Pi.single j 1 := by
+      funext j
+      exact Pi.basisFun_apply ℤ (Fin r) j
+    rw [this]
+    exact topCup_period r
+  rw [← hf, AlternatingMap.eq_smul_basis_det (Pi.basisFun ℤ (Fin r)) f, AlternatingMap.smul_apply,
+    h1, one_smul, Pi.basisFun_det_apply]
+
+theorem determinant_period (n r : ℕ) (v : Fin r → (Fin n → ℤ)) (J : Fin r ↪o Fin n) :
+    evaluation (torus n) r (gradedMarking n r (exteriorPower.ιMulti ℤ r v))
+      (coordinateClass J) = Matrix.det (fun a b => v a (J b)) := by
+  change evaluation (torus n) r (orderedCup n r v) (coordinateClass J) = _
+  rw [coordinateClass]
+  refine (evaluation_natural _ _ _ _).symm.trans ?_
+  rw [coordinateSubtorus_eq, orderedCup_natural, orderedCup_top_period]
+  congr 1
+  ext a b
+  simp [Matrix.of_apply, coordMatrix, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
+
 end SingularIntegralCohomology
 
 end
