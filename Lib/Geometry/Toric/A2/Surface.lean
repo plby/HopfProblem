@@ -155,6 +155,58 @@ theorem rep_mul_rep_eq_iff {m : ℕ} {v : Fin (n+1) → ℂ} {w : Fin (m+1) → 
   · intro e
     linear_combination (c * d) * e
 
+/-- The quotient map onto projective space is open. -/
+theorem isOpenMap_projMk' : IsOpenMap (Projectivization.mk' ℂ : {v : Fin (n+1) → ℂ // v ≠ 0} → CP n) := by
+  intro U hU
+  rw [isOpen_CP_iff]
+  have hsm : ∀ (c : ℂˣ) (v : {v : Fin (n+1) → ℂ // v ≠ 0}), c • v.1 ≠ 0 := by
+    intro c v h
+    apply v.2
+    have := congrArg (fun w => c⁻¹ • w) h
+    simpa [smul_smul] using this
+  have : (Projectivization.mk' ℂ ⁻¹' (Projectivization.mk' ℂ '' U) : Set {v : Fin (n+1) → ℂ // v ≠ 0}) =
+      ⋃ c : ℂˣ, (fun v : {v : Fin (n+1) → ℂ // v ≠ 0} =>
+        (⟨c • v.1, hsm c v⟩ : {v : Fin (n+1) → ℂ // v ≠ 0})) ⁻¹' U := by
+    ext v
+    simp only [mem_preimage, mem_image, mem_iUnion]
+    constructor
+    · rintro ⟨u, hu, e⟩
+      rw [Projectivization.mk'_eq_mk, Projectivization.mk'_eq_mk, Projectivization.mk_eq_mk_iff] at e
+      obtain ⟨c, hc⟩ := e
+      refine ⟨c, ?_⟩
+      convert hu using 1
+      exact Subtype.ext hc
+    · rintro ⟨c, hc⟩
+      refine ⟨_, hc, ?_⟩
+      rw [Projectivization.mk'_eq_mk, Projectivization.mk'_eq_mk, Projectivization.mk_eq_mk_iff]
+      exact ⟨c, rfl⟩
+  rw [this]
+  refine isOpen_iUnion fun c => hU.preimage ?_
+  exact ((continuous_const_smul _).comp continuous_subtype_val).subtype_mk _
+
+theorem isOpenQuotientMap_projMk' :
+    IsOpenQuotientMap (Projectivization.mk' ℂ : {v : Fin (n+1) → ℂ // v ≠ 0} → CP n) :=
+  ⟨fun p => ⟨⟨p.rep, p.rep_nonzero⟩, projMk_rep p⟩, continuous_projMk', isOpenMap_projMk'⟩
+
+/-- Projective space is compact: it is the image of the unit sphere. -/
+instance compactSpace_CP : CompactSpace (CP n) := by
+  refine ⟨?_⟩
+  have hS : IsCompact (Metric.sphere (0 : Fin (n+1) → ℂ) 1) := isCompact_sphere 0 1
+  have hne : ∀ v ∈ Metric.sphere (0 : Fin (n+1) → ℂ) 1, v ≠ 0 := by
+    intro v hv h; rw [h, mem_sphere_zero_iff_norm, norm_zero] at hv; exact zero_ne_one hv
+  have : (univ : Set (CP n)) = (fun v : Metric.sphere (0 : Fin (n+1) → ℂ) 1 =>
+      Projectivization.mk ℂ v.1 (hne v.1 v.2)) '' univ := by
+    refine (eq_univ_of_forall fun p => ?_).symm
+    refine ⟨⟨(‖p.rep‖⁻¹ : ℂ) • p.rep, ?_⟩, mem_univ _, ?_⟩
+    · rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Complex.norm_real, Real.norm_eq_abs,
+        abs_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr p.rep_nonzero)]
+    · conv_rhs => rw [← projMk_rep p]
+      rw [Projectivization.mk_eq_mk_iff']
+      refine ⟨(‖p.rep‖⁻¹ : ℂ), rfl⟩
+  rw [this]
+  exact (isCompact_univ_iff.mpr (isCompact_iff_compactSpace.mp hS)).image
+    (continuous_projMk continuous_subtype_val _)
+
 end Projective
 
 /-! ### The fundamental class of the projective line -/
@@ -2181,5 +2233,35 @@ theorem lineParam_line_two [ModelHypotheses] (p : CP 1) :
 theorem lineParam_holomorphic [ModelHypotheses] : HolomorphicEmbedding lineParam :=
   holomorphicEmbedding_of_leftInverse _ contMDiff_lineParam _ (contMDiff_projCharMap _)
     lineParam_line_two
+
+/-- The blowup is a closed subset of `ℙ² × (ℙ¹)³`. -/
+theorem isClosed_blowupThree : IsClosed {p : CP 2 × (Fin 3 → CP 1) | ∀ i : Fin 3,
+    p.1.rep (i+1) * (p.2 i).rep 1 = p.1.rep (i+2) * (p.2 i).rep 0} := by
+  have hq : IsQuotientMap (Prod.map (Projectivization.mk' ℂ : {v : Fin 3 → ℂ // v ≠ 0} → CP 2)
+      (fun w : Fin 3 → {w : Fin 2 → ℂ // w ≠ 0} => fun i => Projectivization.mk' ℂ (w i))) :=
+    (isOpenQuotientMap_projMk'.prodMap (IsOpenQuotientMap.piMap fun _ => isOpenQuotientMap_projMk')).isQuotientMap
+  rw [← hq.isClosed_preimage]
+  have : (Prod.map (Projectivization.mk' ℂ : {v : Fin 3 → ℂ // v ≠ 0} → CP 2)
+      (fun w : Fin 3 → {w : Fin 2 → ℂ // w ≠ 0} => fun i => Projectivization.mk' ℂ (w i))) ⁻¹'
+      {p : CP 2 × (Fin 3 → CP 1) | ∀ i : Fin 3,
+        p.1.rep (i+1) * (p.2 i).rep 1 = p.1.rep (i+2) * (p.2 i).rep 0} =
+      {q : {v : Fin 3 → ℂ // v ≠ 0} × (Fin 3 → {w : Fin 2 → ℂ // w ≠ 0}) |
+        ∀ i : Fin 3, q.1.1 (i+1) * (q.2 i).1 1 = q.1.1 (i+2) * (q.2 i).1 0} := by
+    ext q
+    simp only [mem_preimage, Prod.map_fst, Prod.map_snd, mem_ofPred_eq, Projectivization.mk'_eq_mk]
+    refine forall_congr' fun i => ?_
+    exact rep_mul_rep_eq_iff q.1.2 (q.2 i).2 _ _ _ _
+  rw [this, Set.ofPred_forall]
+  refine isClosed_iInter fun i : Fin 3 => isClosed_eq ?_ ?_
+  · exact ((continuous_apply _).comp (continuous_subtype_val.comp continuous_fst)).mul
+      ((continuous_apply 1).comp (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd)))
+  · exact ((continuous_apply _).comp (continuous_subtype_val.comp continuous_fst)).mul
+      ((continuous_apply 0).comp (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd)))
+
+instance compactSpace_blowupThree : CompactSpace BlowupThree :=
+  isCompact_iff_compactSpace.mp isClosed_blowupThree.isCompact
+
+instance compactSpace_S [ModelHypotheses] : CompactSpace S :=
+  surfaceBlowupHomeo.symm.compactSpace
 
 end Geometry.Toric.A2
