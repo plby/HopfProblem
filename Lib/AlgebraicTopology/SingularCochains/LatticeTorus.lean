@@ -1,0 +1,460 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+
+/-!
+# Affine torus maps and intrinsic lattice tori
+
+Affine maps `x ↦ Lx + [a]` of tori are homotopic to their linear parts, so the exterior marking
+is natural for them as well.  For a finite free lattice `Λ` the torus `T_Λ = (ℝ ⊗ Λ)/Λ` carries
+the intrinsic marking `Λ*(Hom(Λ, ℤ)) ≅ H*(T_Λ; ℤ)` by the characters `χ_ξ`, contravariant in
+lattice maps through the dual map.
+-/
+
+noncomputable section
+universe u v w
+open CategoryTheory AlgebraicTopology
+open scoped BigOperators Matrix DirectSum TensorProduct
+open Topology
+open scoped ContinuousMap
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-! ## Affine torus maps -/
+
+/-- The straight-line homotopy `t ↦ Lx + [t a]` from the linear to the affine torus map. -/
+def affineTorusHomotopy {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (a : Fin m → ℝ) :
+    ContinuousMap.Homotopy (torusMap L).hom (affineTorusMap L a).hom where
+  toFun p := torusMap L p.2 + fun j => (((p.1 : ℝ) * a j : ℝ) : AddCircle (1 : ℝ))
+  continuous_toFun := by
+    refine ((torusMap L).hom.continuous.comp continuous_snd).add ?_
+    exact continuous_pi fun j => (AddCircle.continuous_mk' (1 : ℝ)).comp
+      ((continuous_subtype_val.comp continuous_fst).mul continuous_const)
+  map_zero_left x := by
+    change torusMap L x + (fun j => (((0 : ℝ) * a j : ℝ) : AddCircle (1 : ℝ))) = torusMap L x
+    rw [add_eq_left]
+    funext j
+    simp only [zero_mul, AddCircle.coe_zero]
+    rfl
+  map_one_left x := by
+    change torusMap L x + (fun j => (((1 : ℝ) * a j : ℝ) : AddCircle (1 : ℝ))) =
+      torusMap L x + fun j => (a j : AddCircle (1 : ℝ))
+    simp
+
+theorem pullback_affine {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (a : Fin m → ℝ) (r : ℕ) :
+    pullback (affineTorusMap L a) r = pullback (torusMap L) r :=
+  (pullback_homotopy (affineTorusHomotopy L a) r).symm
+
+/-- Maps with equal pullbacks in every degree have equal total pullbacks. -/
+theorem totalPullback_congr {X Y : TopCat.{0}} {f g : X ⟶ Y}
+    (h : ∀ r, pullback f r = pullback g r) : totalPullback f = totalPullback g := by
+  apply AlgHom.ext
+  intro x
+  induction x using DirectSum.induction_on with
+  | zero => rw [map_zero, map_zero]
+  | of r y => rw [totalPullback_of, totalPullback_of, h r]
+  | add x y hx hy => rw [map_add, map_add, hx, hy]
+
+theorem marking_affine {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (a : Fin m → ℝ)
+    (x : ExteriorAlgebra ℤ (Fin m → ℤ)) :
+    totalPullback (affineTorusMap L a) (marking m x) =
+      marking n (ExteriorAlgebra.map (Matrix.toLin' L.transpose) x) := by
+  rw [totalPullback_congr (pullback_affine L a), marking_natural]
+
+/-! ## Lattice tori -/
+
+/-- The real vector space `ℝ ⊗ Λ` of a lattice. -/
+abbrev LatticeReal (Λ : Type) [AddCommGroup Λ] : Type := ℝ ⊗[ℤ] Λ
+
+/-- The canonical (finite-dimensional) module topology on `ℝ ⊗ Λ`. -/
+instance latticeRealTopology (Λ : Type) [AddCommGroup Λ] : TopologicalSpace (LatticeReal Λ) :=
+  moduleTopology ℝ (LatticeReal Λ)
+
+instance latticeReal_isModuleTopology (Λ : Type) [AddCommGroup Λ] :
+    IsModuleTopology ℝ (LatticeReal Λ) := ⟨rfl⟩
+
+instance latticeReal_topologicalAddGroup (Λ : Type) [AddCommGroup Λ] :
+    IsTopologicalAddGroup (LatticeReal Λ) :=
+  IsModuleTopology.topologicalAddGroup ℝ _
+
+/-- The lattice `Λ ⊂ ℝ ⊗ Λ`, `l ↦ 1 ⊗ l`. -/
+def latticeEmbedding (Λ : Type) [AddCommGroup Λ] : Λ →+ LatticeReal Λ :=
+  (TensorProduct.mk ℤ ℝ Λ 1).toAddMonoidHom
+
+/-- The lattice torus `T_Λ = (ℝ ⊗ Λ)/Λ`. -/
+abbrev latticeTorus (Λ : Type) [AddCommGroup Λ] : TopCat.{0} :=
+  TopCat.of (LatticeReal Λ ⧸ (latticeEmbedding Λ).range)
+
+/-- The real extension `ℝ ⊗ Λ → ℝ` of a lattice functional. -/
+def latticeFunctional {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) : LatticeReal Λ →ₗ[ℝ] ℝ :=
+  (TensorProduct.AlgebraTensorModule.rid ℤ ℝ ℝ).toLinearMap ∘ₗ LinearMap.baseChange ℝ ξ
+
+theorem latticeFunctional_tmul {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) (r : ℝ) (l : Λ) :
+    latticeFunctional ξ (r ⊗ₜ[ℤ] l) = r * (ξ l : ℝ) := by
+  rw [latticeFunctional, LinearMap.comp_apply, LinearMap.baseChange_tmul]
+  change (ξ l) • r = _
+  rw [zsmul_eq_mul, mul_comm]
+
+/-- The character of a lattice functional on the real space, reduced modulo `ℤ`. -/
+def latticeCharacterLift {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) :
+    LatticeReal Λ →+ AddCircle (1 : ℝ) :=
+  (QuotientAddGroup.mk' _).comp (latticeFunctional ξ).toAddMonoidHom
+
+theorem latticeCharacterLift_lattice {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) :
+    (latticeEmbedding Λ).range ≤ (latticeCharacterLift ξ).ker := by
+  rintro _ ⟨l, rfl⟩
+  change (((latticeFunctional ξ) ((1 : ℝ) ⊗ₜ[ℤ] l) : ℝ) : AddCircle (1 : ℝ)) = 0
+  rw [latticeFunctional_tmul, one_mul]
+  exact (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨ξ l, by simp⟩
+
+/-- The circle character `χ_ξ : T_Λ → S¹` of `ξ ∈ Hom(Λ, ℤ)`. -/
+def latticeCharacter {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) : latticeTorus Λ ⟶ circle :=
+  TopCat.ofHom ⟨QuotientAddGroup.lift _ (latticeCharacterLift ξ) (latticeCharacterLift_lattice ξ), by
+    apply (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.mpr
+    exact (AddCircle.continuous_mk' (1 : ℝ)).comp
+      (IsModuleTopology.continuous_of_linearMap (latticeFunctional ξ))⟩
+
+theorem latticeCharacter_tmul {Λ : Type} [AddCommGroup Λ] (ξ : Module.Dual ℤ Λ) (r : ℝ) (l : Λ) :
+    latticeCharacter ξ (QuotientAddGroup.mk (r ⊗ₜ[ℤ] l)) =
+      ((r * (ξ l : ℝ) : ℝ) : AddCircle (1 : ℝ)) := by
+  change ((latticeFunctional ξ (r ⊗ₜ[ℤ] l) : ℝ) : AddCircle (1 : ℝ)) = _
+  rw [latticeFunctional_tmul]
+
+theorem latticeTorusMap_le {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ'] (f : Λ →ₗ[ℤ] Λ') :
+    (latticeEmbedding Λ).range ≤
+      ((latticeEmbedding Λ').range).comap (f.baseChange ℝ).toAddMonoidHom := by
+  rintro _ ⟨l, rfl⟩
+  exact ⟨f l, (LinearMap.baseChange_tmul f (1 : ℝ) l).symm⟩
+
+/-- The torus map `T_Λ → T_Λ'` of a lattice map. -/
+def latticeTorusMap {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    (f : Λ →ₗ[ℤ] Λ') : latticeTorus Λ ⟶ latticeTorus Λ' :=
+  TopCat.ofHom ⟨QuotientAddGroup.map _ _ (f.baseChange ℝ).toAddMonoidHom (latticeTorusMap_le f), by
+    apply (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.mpr
+    exact (QuotientAddGroup.continuous_mk).comp
+      (IsModuleTopology.continuous_of_linearMap (f.baseChange ℝ))⟩
+
+theorem latticeTorusMap_tmul {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    (f : Λ →ₗ[ℤ] Λ') (r : ℝ) (l : Λ) :
+    latticeTorusMap f (QuotientAddGroup.mk (r ⊗ₜ[ℤ] l)) =
+      QuotientAddGroup.mk (r ⊗ₜ[ℤ] f l) := by
+  change QuotientAddGroup.mk ((f.baseChange ℝ) (r ⊗ₜ[ℤ] l)) = _
+  rw [LinearMap.baseChange_tmul]
+
+/-! ## Coordinates of a lattice torus -/
+
+section Coordinates
+
+variable {Λ : Type} [AddCommGroup Λ] {n : ℕ} (b : Module.Basis (Fin n) ℤ Λ)
+
+/-- The real coordinates `ℝ ⊗ Λ ≅ ℝⁿ` of a lattice basis. -/
+def latticeRealCoordinates : LatticeReal Λ ≃ₗ[ℝ] (Fin n → ℝ) :=
+  (b.baseChange ℝ).equivFun
+
+theorem latticeRealCoordinates_tmul (r : ℝ) (l : Λ) (j : Fin n) :
+    latticeRealCoordinates b (r ⊗ₜ[ℤ] l) j = r * (b.repr l j : ℝ) := by
+  rw [latticeRealCoordinates, Module.Basis.equivFun_apply, Module.Basis.baseChange_repr_tmul,
+    zsmul_eq_mul, mul_comm]
+
+/-- Real coordinates followed by reduction modulo `ℤⁿ`. -/
+def latticeCoordinatesLift : LatticeReal Λ →+ torus n :=
+  (PeriodTorusHigherHomology.coordinateProjection n).comp
+    (latticeRealCoordinates b).toLinearMap.toAddMonoidHom
+
+theorem latticeCoordinatesLift_ker :
+    (latticeEmbedding Λ).range = (latticeCoordinatesLift b).ker := by
+  ext x
+  constructor
+  · rintro ⟨l, rfl⟩
+    rw [AddMonoidHom.mem_ker]
+    apply (PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff n _).mpr
+    refine ⟨b.repr l, funext fun j => ?_⟩
+    change latticeRealCoordinates b ((1 : ℝ) ⊗ₜ[ℤ] l) j = _
+    rw [latticeRealCoordinates_tmul, one_mul]
+  · intro hx
+    rw [AddMonoidHom.mem_ker] at hx
+    obtain ⟨v, hv⟩ := (PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff n _).mp hx
+    refine ⟨b.equivFun.symm v, ?_⟩
+    apply (latticeRealCoordinates b).injective
+    have hv' : latticeRealCoordinates b x = fun i => (v i : ℝ) := hv
+    change latticeRealCoordinates b ((1 : ℝ) ⊗ₜ[ℤ] (b.equivFun.symm v)) = _
+    rw [hv']
+    funext j
+    rw [latticeRealCoordinates_tmul, one_mul, ← Module.Basis.equivFun_apply,
+      LinearEquiv.apply_symm_apply]
+
+/-- The continuous isomorphism `T_Λ → Tⁿ` of a lattice basis. -/
+def latticeCoordinatesHom : (LatticeReal Λ ⧸ (latticeEmbedding Λ).range) →+ torus n :=
+  QuotientAddGroup.lift _ (latticeCoordinatesLift b) (latticeCoordinatesLift_ker b).le
+
+theorem latticeCoordinatesHom_bijective : Function.Bijective (latticeCoordinatesHom b) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+    rw [QuotientAddGroup.eq_zero_iff, latticeCoordinatesLift_ker b]
+    exact hx
+  · intro t
+    obtain ⟨x, rfl⟩ := PeriodTorusHigherHomology.coordinateProjection_surjective n t
+    refine ⟨QuotientAddGroup.mk ((latticeRealCoordinates b).symm x), ?_⟩
+    change PeriodTorusHigherHomology.coordinateProjection n
+      (latticeRealCoordinates b ((latticeRealCoordinates b).symm x)) = _
+    rw [LinearEquiv.apply_symm_apply]
+
+theorem continuous_latticeRealCoordinates : Continuous (latticeRealCoordinates b) :=
+  IsModuleTopology.continuous_of_linearMap (latticeRealCoordinates b).toLinearMap
+
+theorem continuous_latticeRealCoordinates_symm : Continuous (latticeRealCoordinates b).symm :=
+  IsModuleTopology.continuous_of_linearMap (latticeRealCoordinates b).symm.toLinearMap
+
+theorem continuous_latticeCoordinatesHom : Continuous (latticeCoordinatesHom b) := by
+  apply (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.mpr
+  exact (PeriodTorusHigherHomology.coordinateProjection_continuous n).comp
+    (continuous_latticeRealCoordinates b)
+
+theorem isOpenMap_latticeCoordinatesHom : IsOpenMap (latticeCoordinatesHom b) := by
+  intro U hU
+  have hproj : IsOpenMap (PeriodTorusHigherHomology.coordinateProjection n) := by
+    have : ⇑(PeriodTorusHigherHomology.coordinateProjection n) =
+        Pi.map (fun _ : Fin n => ((↑) : ℝ → AddCircle (1 : ℝ))) := rfl
+    rw [this]
+    exact IsOpenMap.piMap (fun _ => QuotientAddGroup.isOpenMap_coe)
+      (Filter.Eventually.of_forall fun _ => QuotientAddGroup.mk_surjective)
+  have hP : IsOpenMap (latticeRealCoordinates b) := fun V hV => by
+    rw [Set.image_eq_preimage_of_inverse (f := ⇑(latticeRealCoordinates b))
+      (g := ⇑(latticeRealCoordinates b).symm) (latticeRealCoordinates b).symm_apply_apply
+      (latticeRealCoordinates b).apply_symm_apply]
+    exact hV.preimage (continuous_latticeRealCoordinates_symm b)
+  have hU' : IsOpen ((QuotientAddGroup.mk : LatticeReal Λ → _) ⁻¹' U) :=
+    hU.preimage QuotientAddGroup.continuous_mk
+  have := hproj _ (hP _ hU')
+  convert this using 1
+  ext t
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+    exact ⟨latticeRealCoordinates b y, ⟨y, hx, rfl⟩, rfl⟩
+  · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    exact ⟨QuotientAddGroup.mk y, hy, rfl⟩
+
+/-- The homeomorphism `T_Λ ≅ Tⁿ` of a lattice basis. -/
+def latticeCoordinates : latticeTorus Λ ≃ₜ torus n :=
+  (Equiv.ofBijective _ (latticeCoordinatesHom_bijective b)).toHomeomorphOfContinuousOpen
+    (continuous_latticeCoordinatesHom b) (isOpenMap_latticeCoordinatesHom b)
+
+theorem latticeCoordinates_apply (x : latticeTorus Λ) :
+    latticeCoordinates b x = latticeCoordinatesHom b x := rfl
+
+end Coordinates
+
+theorem latticeCoordinates_tmul {Λ : Type} [AddCommGroup Λ] {n : ℕ}
+    (b : Module.Basis (Fin n) ℤ Λ) (r : ℝ) (l : Λ) (j : Fin n) :
+    latticeCoordinates b (QuotientAddGroup.mk (r ⊗ₜ[ℤ] l)) j =
+      ((r * (b.repr l j : ℝ) : ℝ) : AddCircle (1 : ℝ)) := by
+  change ((latticeRealCoordinates b (r ⊗ₜ[ℤ] l) j : ℝ) : AddCircle (1 : ℝ)) = _
+  rw [latticeRealCoordinates_tmul]
+
+/-! ## The intrinsic marking of a lattice torus -/
+
+section Marking
+
+variable (Λ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+
+/-- The chosen lattice basis indexed by `Fin (rank Λ)`. -/
+abbrev latticeBasis : Module.Basis (Fin (Module.finrank ℤ Λ)) ℤ Λ := Module.finBasis ℤ Λ
+
+/-- The coordinate homeomorphism of the chosen basis, as a map of spaces. -/
+def latticeChart : latticeTorus Λ ⟶ torus (Module.finrank ℤ Λ) :=
+  TopCat.ofHom (latticeCoordinates (latticeBasis Λ) : C(latticeTorus Λ, torus (Module.finrank ℤ Λ)))
+
+/-- The inverse coordinate homeomorphism. -/
+def latticeChartInv : torus (Module.finrank ℤ Λ) ⟶ latticeTorus Λ :=
+  TopCat.ofHom ((latticeCoordinates (latticeBasis Λ)).symm :
+    C(torus (Module.finrank ℤ Λ), latticeTorus Λ))
+
+theorem latticeChart_inv : latticeChart Λ ≫ latticeChartInv Λ = 𝟙 _ := by
+  ext x
+  exact (latticeCoordinates (latticeBasis Λ)).symm_apply_apply x
+
+theorem latticeChartInv_chart : latticeChartInv Λ ≫ latticeChart Λ = 𝟙 _ := by
+  ext x j
+  exact congrFun ((latticeCoordinates (latticeBasis Λ)).apply_symm_apply x) j
+
+/-- Total pullback along the chart, as an algebra isomorphism. -/
+def latticeChartTotal : Total (torus (Module.finrank ℤ Λ)) ≃ₐ[ℤ] Total (latticeTorus Λ) :=
+  AlgEquiv.ofAlgHom (totalPullback (latticeChart Λ)) (totalPullback (latticeChartInv Λ))
+    (by rw [← totalPullback_comp, latticeChart_inv, totalPullback_id])
+    (by rw [← totalPullback_comp, latticeChartInv_chart, totalPullback_id])
+
+/-- Pullback along the chart in degree `r`, as a linear isomorphism. -/
+def latticeChartCoh (r : ℕ) : Coh (torus (Module.finrank ℤ Λ)) r ≃ₗ[ℤ] Coh (latticeTorus Λ) r :=
+  LinearEquiv.ofLinearMap (pullback (latticeChart Λ) r) (pullback (latticeChartInv Λ) r)
+    (by rw [← pullback_comp, latticeChart_inv, pullback_id])
+    (by rw [← pullback_comp, latticeChartInv_chart, pullback_id])
+
+/-- The dual coordinates `Hom(Λ, ℤ) ≅ ℤⁿ`, `ξ ↦ (ξ(b_j))_j`. -/
+def latticeDualCoordinates : Module.Dual ℤ Λ ≃ₗ[ℤ] (Fin (Module.finrank ℤ Λ) → ℤ) :=
+  (latticeBasis Λ).dualBasis.equivFun
+
+theorem latticeDualCoordinates_apply (ξ : Module.Dual ℤ Λ) (j : Fin (Module.finrank ℤ Λ)) :
+    latticeDualCoordinates Λ ξ j = ξ (latticeBasis Λ j) := by
+  rw [latticeDualCoordinates, Module.Basis.equivFun_apply, Module.Basis.dualBasis_repr]
+
+/-- The exterior algebras of `Hom(Λ, ℤ)` and `ℤⁿ` are identified by the dual coordinates. -/
+def latticeExteriorEquiv :
+    ExteriorAlgebra ℤ (Module.Dual ℤ Λ) ≃ₐ[ℤ] ExteriorAlgebra ℤ (Fin (Module.finrank ℤ Λ) → ℤ) :=
+  AlgEquiv.ofAlgHom (ExteriorAlgebra.map (latticeDualCoordinates Λ).toLinearMap)
+    (ExteriorAlgebra.map (latticeDualCoordinates Λ).symm.toLinearMap)
+    (by rw [ExteriorAlgebra.map_comp_map, LinearEquiv.comp_symm, ExteriorAlgebra.map_id])
+    (by rw [ExteriorAlgebra.map_comp_map, LinearEquiv.symm_comp, ExteriorAlgebra.map_id])
+
+/-- The degree-`r` exterior powers of `Hom(Λ, ℤ)` and `ℤⁿ` are identified likewise. -/
+def latticeExteriorPowerEquiv (r : ℕ) :
+    (⋀[ℤ]^r (Module.Dual ℤ Λ)) ≃ₗ[ℤ] (⋀[ℤ]^r (Fin (Module.finrank ℤ Λ) → ℤ)) :=
+  LinearEquiv.ofLinearMap (exteriorPower.map r (latticeDualCoordinates Λ).toLinearMap)
+    (exteriorPower.map r (latticeDualCoordinates Λ).symm.toLinearMap)
+    (by rw [← exteriorPower.map_comp, LinearEquiv.comp_symm, exteriorPower.map_id])
+    (by rw [← exteriorPower.map_comp, LinearEquiv.symm_comp, exteriorPower.map_id])
+
+/-- The intrinsic marking `Λ*(Hom(Λ, ℤ)) ≅ H*(T_Λ; ℤ)` (P044). -/
+def latticeMarking : ExteriorAlgebra ℤ (Module.Dual ℤ Λ) ≃ₐ[ℤ] Total (latticeTorus Λ) :=
+  (latticeExteriorEquiv Λ).trans ((marking (Module.finrank ℤ Λ)).trans (latticeChartTotal Λ))
+
+/-- The degree-`r` intrinsic marking. -/
+def latticeGradedMarking (r : ℕ) : (⋀[ℤ]^r (Module.Dual ℤ Λ)) ≃ₗ[ℤ] Coh (latticeTorus Λ) r :=
+  (latticeExteriorPowerEquiv Λ r).trans
+    ((gradedMarking (Module.finrank ℤ Λ) r).trans (latticeChartCoh Λ r))
+
+end Marking
+
+/-- The character of a coordinate vector on the reduction of a real vector. -/
+theorem character_coordinateProjection {n : ℕ} (v : Fin n → ℤ) (t : Fin n → ℝ) :
+    character v (PeriodTorusHigherHomology.coordinateProjection n t) =
+      ((∑ j, (v j : ℝ) * t j : ℝ) : AddCircle (1 : ℝ)) := by
+  change ∑ j, v j • ((t j : ℝ) : AddCircle (1 : ℝ)) = _
+  rw [show ((∑ j, (v j : ℝ) * t j : ℝ) : AddCircle (1 : ℝ)) =
+      ∑ j, (((v j : ℝ) * t j : ℝ) : AddCircle (1 : ℝ)) from
+    map_sum (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℝ))) _ _]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← zsmul_eq_mul]
+  exact (map_zsmul (QuotientAddGroup.mk' (AddSubgroup.zmultiples (1 : ℝ))) (v j) (t j)).symm
+
+theorem latticeChart_character {Λ : Type} [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (ξ : Module.Dual ℤ Λ) :
+    latticeChart Λ ≫ character (latticeDualCoordinates Λ ξ) = latticeCharacter ξ := by
+  ext x
+  obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+  change character (latticeDualCoordinates Λ ξ) (PeriodTorusHigherHomology.coordinateProjection _
+    (latticeRealCoordinates (latticeBasis Λ) y)) = ((latticeFunctional ξ y : ℝ) : AddCircle (1 : ℝ))
+  rw [character_coordinateProjection]
+  congr 1
+  have key : (∑ j, ((latticeDualCoordinates Λ ξ j : ℤ) : ℝ) •
+      (LinearMap.proj j ∘ₗ (latticeRealCoordinates (latticeBasis Λ)).toLinearMap)) =
+      latticeFunctional ξ := by
+    refine ((latticeBasis Λ).baseChange ℝ).ext fun i => ?_
+    rw [Module.Basis.baseChange_apply, LinearMap.sum_apply, latticeFunctional_tmul, one_mul]
+    simp only [LinearMap.smul_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.proj_apply,
+      latticeRealCoordinates_tmul, one_mul, Module.Basis.repr_self, smul_eq_mul]
+    rw [Finset.sum_eq_single i]
+    · simp [latticeDualCoordinates_apply]
+    · intro j _ hj
+      simp [Ne.symm hj]
+    · intro h; exact absurd (Finset.mem_univ i) h
+  rw [← key, LinearMap.sum_apply]
+  rfl
+
+theorem latticeMarking_apply (Λ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (x : ExteriorAlgebra ℤ (Module.Dual ℤ Λ)) :
+    latticeMarking Λ x = totalPullback (latticeChart Λ)
+      (marking _ (ExteriorAlgebra.map (latticeDualCoordinates Λ).toLinearMap x)) := rfl
+
+theorem latticeMarking_generator (Λ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (ξ : Module.Dual ℤ Λ) :
+    latticeMarking Λ (ExteriorAlgebra.ι ℤ ξ) =
+      DirectSum.of (fun r => Coh (latticeTorus Λ) r) 1 (pullback (latticeCharacter ξ) 1 circleGenerator) := by
+  rw [latticeMarking_apply, ExteriorAlgebra.map_apply_ι, marking_generator, totalPullback_of,
+    ← latticeChart_character, pullback_comp, LinearMap.comp_apply]
+  rfl
+
+theorem latticeMarking_unique (Λ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (κ : ExteriorAlgebra ℤ (Module.Dual ℤ Λ) →ₐ[ℤ] Total (latticeTorus Λ))
+    (hκ : ∀ ξ : Module.Dual ℤ Λ, κ (ExteriorAlgebra.ι ℤ ξ) =
+      DirectSum.of (fun r => Coh (latticeTorus Λ) r) 1 (pullback (latticeCharacter ξ) 1 circleGenerator)) :
+    κ = (latticeMarking Λ).toAlgHom := by
+  apply ExteriorAlgebra.hom_ext
+  apply LinearMap.ext
+  intro ξ
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgHom.toLinearMap_apply,
+    hκ]
+  exact (latticeMarking_generator Λ ξ).symm
+
+/-- The torus map of a lattice map pulls the character of `ξ` back to that of `ξ ∘ f`. -/
+theorem latticeTorusMap_character {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    (f : Λ →ₗ[ℤ] Λ') (ξ : Module.Dual ℤ Λ') :
+    latticeTorusMap f ≫ latticeCharacter ξ = latticeCharacter (f.dualMap ξ) := by
+  ext x
+  obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+  change ((latticeFunctional ξ (f.baseChange ℝ y) : ℝ) : AddCircle (1 : ℝ)) =
+    ((latticeFunctional (f.dualMap ξ) y : ℝ) : AddCircle (1 : ℝ))
+  congr 1
+  induction y using TensorProduct.induction_on with
+  | zero => rw [map_zero, map_zero, map_zero]
+  | tmul r l =>
+    rw [LinearMap.baseChange_tmul, latticeFunctional_tmul, latticeFunctional_tmul,
+      LinearMap.dualMap_apply]
+  | add y y' hy hy' => rw [map_add, map_add, map_add, hy, hy']
+
+theorem latticeMarking_natural {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    [Module.Free ℤ Λ] [Module.Finite ℤ Λ] [Module.Free ℤ Λ'] [Module.Finite ℤ Λ']
+    (f : Λ →ₗ[ℤ] Λ') (x : ExteriorAlgebra ℤ (Module.Dual ℤ Λ')) :
+    totalPullback (latticeTorusMap f) (latticeMarking Λ' x) =
+      latticeMarking Λ (ExteriorAlgebra.map f.dualMap x) := by
+  have key : (totalPullback (latticeTorusMap f)).comp (latticeMarking Λ').toAlgHom =
+      (latticeMarking Λ).toAlgHom.comp (ExteriorAlgebra.map f.dualMap) := by
+    apply ExteriorAlgebra.hom_ext
+    apply LinearMap.ext
+    intro ξ
+    change totalPullback (latticeTorusMap f) (latticeMarking Λ' (ExteriorAlgebra.ι ℤ ξ)) =
+      latticeMarking Λ (ExteriorAlgebra.map f.dualMap (ExteriorAlgebra.ι ℤ ξ))
+    rw [ExteriorAlgebra.map_apply_ι, latticeMarking_generator, latticeMarking_generator,
+      totalPullback_of, ← LinearMap.comp_apply, ← pullback_comp, latticeTorusMap_character]
+  exact AlgHom.congr_fun key x
+
+theorem latticeGradedMarking_product (Λ : Type) [AddCommGroup Λ] [Module.Free ℤ Λ] [Module.Finite ℤ Λ]
+    (r : ℕ) (v : Fin r → Module.Dual ℤ Λ) :
+    DirectSum.of (fun k => Coh (latticeTorus Λ) k) r (latticeGradedMarking Λ r (exteriorPower.ιMulti ℤ r v)) =
+      latticeMarking Λ ((List.ofFn (fun j => ExteriorAlgebra.ι ℤ (v j))).prod) := by
+  change DirectSum.of _ r (pullback (latticeChart Λ) r (gradedMarking _ r
+    (exteriorPower.map r (latticeDualCoordinates Λ).toLinearMap (exteriorPower.ιMulti ℤ r v)))) = _
+  rw [← totalPullback_of, exteriorPower.map_apply_ιMulti, gradedMarking_product, latticeMarking_apply]
+  congr 2
+  rw [map_list_prod, List.map_ofFn]
+  refine congrArg List.prod (congrArg List.ofFn (funext fun j => ?_))
+  exact (ExteriorAlgebra.map_apply_ι _ _).symm
+
+theorem latticeGradedMarking_natural {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    [Module.Free ℤ Λ] [Module.Finite ℤ Λ] [Module.Free ℤ Λ'] [Module.Finite ℤ Λ']
+    (f : Λ →ₗ[ℤ] Λ') (r : ℕ) (x : ⋀[ℤ]^r (Module.Dual ℤ Λ')) :
+    pullback (latticeTorusMap f) r (latticeGradedMarking Λ' r x) =
+      latticeGradedMarking Λ r (exteriorPower.map r f.dualMap x) := by
+  have key : (pullback (latticeTorusMap f) r).comp (latticeGradedMarking Λ' r).toLinearMap =
+      (latticeGradedMarking Λ r).toLinearMap.comp (exteriorPower.map r f.dualMap) := by
+    apply exteriorPower.linearMap_ext
+    refine AlternatingMap.ext fun v => ?_
+    simp only [LinearMap.compAlternatingMap_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      exteriorPower.map_apply_ιMulti]
+    apply DirectSum.of_injective (β := fun k => Coh (latticeTorus Λ) k) r
+    rw [← totalPullback_of, latticeGradedMarking_product, latticeGradedMarking_product,
+      latticeMarking_natural, map_list_prod, List.map_ofFn]
+    congr 2
+    refine congrArg List.ofFn (funext fun j => ?_)
+    exact ExteriorAlgebra.map_apply_ι _ _
+  exact LinearMap.congr_fun key x
+
+end SingularIntegralCohomology
+
+end

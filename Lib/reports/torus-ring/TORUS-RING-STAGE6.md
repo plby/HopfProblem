@@ -189,6 +189,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR020 / N20 — matrix naturality
+
+- Commit: `64f3698b`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (2): `SingularIntegralCohomology.marking_natural`, `SingularIntegralCohomology.gradedMarking_natural`.
+- Notes: Algebra homs agreeing on generators (ExteriorAlgebra.hom_ext) and linear maps on Λ^r agreeing on wedges (exteriorPower.linearMap_ext) (P042).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 2 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

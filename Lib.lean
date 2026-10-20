@@ -695,6 +695,7 @@ import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 import Lib.Topology.Sheaves.SingularCochainSheaf.LocalExactPositive
 import Lib.Topology.Sheaves.SingularCochainSheaf.OpenRestriction
 import Lib.Topology.Sheaves.SingularCochainSheaf.ResolutionPositive
