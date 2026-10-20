@@ -27,14 +27,45 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B007 | N01g | `6ce448d0` | `Center.Native.FinitePoint.Space` | `lake.sh build Center.Native.FinitePointQuotients`: `Build completed successfully (8711 jobs).` | within bounds |
 | B008 | N01h | `6ce448d0` | `Center.Native.FinitePoint.{orbitMap, orbitMap_apply}` | same | within bounds |
 | B009 | N01k | `6ce448d0` | `Center.Native.FinitePoint.translation_character` | same | within bounds |
+| B010 | N02a | `928bbdc4` | `EquivariantQuotientGeometry.{finiteFreeCover, finiteFreeCover_degree}` | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
+| B011 | N02b | `78fc26da` | `EquivariantQuotientGeometry.{quotientAtlas, quotientAtlas_smooth, unitTorusAtlas, unitTorusSmooth}`, `SingularIntegralCohomology.torus` | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8795 jobs).` | within bounds |
+| B012 | N02c | `5383de2a` | `IntegralCellularCohomology.{subspace, inclusion, relativeChains, relativeHomology, relativeMap, relativeMap_projection}`, `OrientedManifoldCohomology.{relativeRestriction, Orientation, coverLocalMap, localDegreePreserving, actionOrientation, quotientOrientation}`; **not** `localCoverMap`, `quotientOrientation_local` (return R1 below; supplied as `localCoverMapOfT1`, `quotientOrientation_localOfT1`) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
 `generatorMap_iterate_order`, `continuous_generatorMap`, `generator`, `generator_apply`,
-`generator_pow_apply`, `generator_pow_order` (B006).
+`generator_pow_apply`, `generator_pow_order` (B006); `latticeTranslation`, `unitTorusMk`,
+`continuous_unitTorusMk`, `isOpenMap_unitTorusMk`, `unitTorusMk_surjective`, `unitCircle_coe_eq_iff`,
+`unitTorusMk_eq_iff`, `unitTorusCover` (B011); `restrict`, `restrict_inclusion` (B012, Basic.lean);
+`chainFunctor`, `relativeChainsIso`, `relativeHomologyEquiv` and its naturality, the sheet section
+(`sheetMap`, `sheetInclusionMap`, `sheetLocalMap`, `sheetLocalMap_eq`, `sheetLocalMap_homeomorph`, …),
+`coverSheet`, `localCoverMapAt`, `localCoverMapAt_apply`, `localCoverMapOfT1`, `restriction_relativeHomologyMap`,
+`orbitMorphism`, `quotientLocalGenerator`, `quotientLocalGenerator_eq`, `quotientOrientation_localOfT1`
+(B012, OrientedManifold.lean).
+
+Implementation notes:
+- B012: `relativeChains` is declared `abbrev` (same constant, type and body as the recorded `def`): the
+  rewriting of composites through the cokernel projection needs it reducible.
+- B012: `quotientAtlas` carries `@[instance_reducible]` (Lean's lint for class-valued definitions); same
+  signature.
+- B012: `OrientedManifold.lean` does not yet import `Lib.AlgebraicTopology.CellularCohomology.FreeAction`
+  (recorded in its final import list; the file is created by N10h/B102). The import will be added
+  when that file exists.
 
 ## Returns
 
-None so far.
+- **R1 (to Stage 5), node N02c, outputs `OrientedManifoldCohomology.localCoverMap` and
+  `OrientedManifoldCohomology.quotientOrientation_local`.** The recorded signature
+  `def localCoverMap (n : ℕ) {X Y : TopCat.{0}} (p : X ⟶ Y) (hp : IsCoveringMap p) (x : X) :
+  relativeHomology X ({x}ᶜ) n ≃ₗ[ℤ] relativeHomology Y ({p x}ᶜ) n` has no separation hypothesis on `X`, `Y`.
+  The only available construction (the textbook's: excision onto a sheet `V ∋ x`, then the map induced by
+  `p|V`) needs `{x}` closed, i.e. `[T1Space X]` (and `[T1Space Y]` for the inverse), since excision in the
+  form `H_n(V, V ∖ x) ≅ H_n(X, X ∖ x)` requires `X ∖ {x}` open; for arbitrary spaces I see no isomorphism to
+  construct. Every recorded consumer of `localCoverMap` (`coverLocalMap`, `quotientOrientation_local`, N03f)
+  has `[T2Space _]` on both spaces (the orbit space of a finite group acting on a Hausdorff manifold is
+  Hausdorff, `t2Space_orbitQuotient`). Proposed correction: add `[T2Space X] [T2Space Y]` (or `[T1Space _]`)
+  to `localCoverMap`; `quotientOrientation_local` then elaborates unchanged. Both are implemented in exactly
+  that form as `localCoverMapOfT1` and `quotientOrientation_localOfT1` (commit `5383de2a`); after the
+  correction they are renames. The other twelve outputs of N02c are implemented.
 
 ## Final check lines
 

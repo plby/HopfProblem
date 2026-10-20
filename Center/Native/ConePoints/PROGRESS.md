@@ -10,12 +10,25 @@ in the order of its section 3; implement in that order, one boundary at a time.
 - B006 (N01f), `de4d81f5`: the cyclic action `ρᵢ : ℤ/mᵢ →* Homeo(T⁴)` and the induced continuous
   `MulAction`.
 - B007–B009 (N01g, N01h, N01k), `6ce448d0`: the orbit space `Space i`, the orbit map, `γ(vᵢ) = σᵢ`.
+- B010 (N02a), `928bbdc4`: `Lib/Topology/Covering/FiniteQuotientGeometry.lean` — a free action of a finite
+  group on a Hausdorff space is a quotient covering with `|G|`-point fibres.
+- B011 (N02b), `78fc26da`: the transported atlas and its smoothness; the unit torus `(ℝ/ℤ)ⁿ` as the
+  quotient of `ℝⁿ` by `ℤⁿ` with its atlas and (analytic) manifold structure;
+  `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` with `SingularIntegralCohomology.torus`.
+- B012 (N02c), `5383de2a`: `Lib/AlgebraicTopology/CellularCohomology/Basic.lean` (relative chains as a
+  cokernel) and `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean` (comparison with the
+  quotient presentation, orientations, the local map of a covering through a sheet, descent of an
+  invariant orientation to the orbit space). Twelve of fourteen outputs; `localCoverMap` and
+  `quotientOrientation_local` returned to Stage 5 (R1 in the receipt: missing `[T2Space _]`), supplied
+  as `localCoverMapOfT1`, `quotientOrientation_localOfT1`.
 
 ## In progress
-- B010 (N02a): `Lib/Topology/Covering/FiniteQuotientGeometry.lean`, `EquivariantQuotientGeometry.finiteFreeCover`.
+- B013 (N03a): `Center.Native.FinitePoint.cyclicAction_free`.
 
 ## Next
-- B011–B018 (N02b, N02c, N03a–N03f), then the rest in ledger order.
+- B014–B018 (N03b–N03f), then the rest in ledger order.
 
 ## Blocked
-- None.
+- R1: `localCoverMap`, `quotientOrientation_local` (N02c) await the Stage 5 correction; boundaries whose
+  statements mention them are blocked, boundaries that only use `coverLocalMap`/`localDegreePreserving`
+  are not.
