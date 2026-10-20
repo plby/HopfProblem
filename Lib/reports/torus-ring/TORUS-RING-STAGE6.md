@@ -234,6 +234,42 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Center.Native.TorusCohomologyRing` — `Build completed successfully (9057 jobs).`
 - Axioms (`#print axioms` of every output): all 12 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR025 / N25 — Inverse-action monodromy
+
+- Commit: `87843207`.
+- Files: `Center/Native/TorusCohomologyRing.lean`.
+- Outputs (7): `Center.Native.paperMarking_action`, `Center.Native.paperGradedMarking_action`, `Center.Native.paperGradedMarking_a₁`, `Center.Native.paperGradedMarking_a₂`, `Center.Native.paperMarking_a₁`, `Center.Native.paperMarking_a₂`, `Center.Native.exists_torusActionMap_affine`.
+- Notes: CHARGED. torusActionMap g is affine with a real lift of its translation (exists_torusActionMap_affine, extra public helper); marking_affine / pullback_affine plus coefficient naturality give the action; T1_eq, T2_eq for the generators. Import deviation: Lib.AlgebraicTopology.SingularCochains.LatticeTorus added to the recorded three imports, since N21's marking_affine/pullback_affine live there (recorded N21 destination); no type/API change.
+- Focused check: `lake.sh build Center.Native.TorusCohomologyRing` — `Build completed successfully (9058 jobs).`
+- Axioms (`#print axioms` of every output): all 7 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
+
+## Final standard checks (head `87843207`, run sequentially through `lake.sh`)
+
+- `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0, `Build completed successfully (9784 jobs).`
+- `lake build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9538 jobs).`
+- `lake build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` — exit 0, `Build completed successfully (9761 jobs).`; no `sorryAx`, every axiom list within [propext, Classical.choice, Quot.sound].
+- `python3 scripts/lib_stock_census.py --check` — exit 0, `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps: Lib imports nothing of Shared/Hopf/Center/W4W1; Shared imports nothing of Hopf/Center; Center imports nothing of Hopf — all empty. No `sorry`/`axiom`/`opaque`/`native_decide` in the touched files. `Hopf/Proof` untouched (`git diff 75930f3b..HEAD -- Hopf/Proof` empty).
+- N04k consumer check (scratch, uncommitted; `lake.sh env lean scratch/n04kcheck.lean`, exit 0): `example {n r : ℕ} (I J : Fin r ↪o Fin n) : … := marked_period I J` elaborates with implicit dimension binders; `DirectSum.GRing (fun n => Coh X n)`, `Ring (Total X)`, `Ring (LiftedTotal X)` and `Algebra ℤ (LiftedTotal X)` are synthesized.
+
+## N04h supply table (the 13 missing outputs)
+
+| Output | Supplied by | File |
+|---|---|---|
+| `cupCycle`, `cupCycle_cochain`, `cup_representative` | TR002 / N02 | `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` |
+| `gradedRing`, `gradedRing_mul`, `totalPullback`, `totalPullback_of` | TR004 / N04 | `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` |
+| `circleGenerator`, `circleGenerator_period` | TR011 / N11 | `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` |
+| `marking`, `marking_generator`, `gradedMarking`, `gradedMarking_product` | TR018 / N18 | `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean` |
+
+The completed N04h consumer must import `Lib.AlgebraicTopology.SingularCochains.TorusExterior` in addition to IntegralRing (ledger §5).
+
+## Recorded deviations
+
+- TR025: `Center/Native/TorusCohomologyRing.lean` also imports `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` (the recorded N21 destination of `marking_affine`/`pullback_affine`), on top of the three recorded imports. No type, API or visibility change.
+- Extra public helpers beyond the 206 ledger declarations are named in each boundary entry (e.g. `coefficientTotalRingHom`, `coefficientTotalPullbackRingHom`, `totalCoefficientNormalization_paperMarking`, `exists_torusActionMap_affine`).
+- The new outputs are not yet probed in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`. The per-boundary `#print axioms` runs are recorded above.
+
