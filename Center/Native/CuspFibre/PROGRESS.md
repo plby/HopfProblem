@@ -32,8 +32,8 @@ commit, update this file and the receipt.
 - N42 `Center/Native/CuspFibre/Geometry.lean` — 33ea1465
 
 ## In progress
-- B44 (N44): literal native preimages for every framing, `Center/Native/CuspFibre/Geometry.lean`.
-  Nothing written yet; read `### N44` in the ledger first.
+- B45 (N45): `Lib/Topology/Homotopy/CofinalRetraction.lean` (FREE, depends on N23). Nothing
+  written yet; read `### N45` in the ledger first.
 
 ## Next (in this order)
 - N45 (`Lib/Topology/Homotopy/CofinalRetraction.lean`),

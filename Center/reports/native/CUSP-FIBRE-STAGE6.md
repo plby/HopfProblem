@@ -209,3 +209,15 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
   warnings in the module.
 - Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B44 — N44, literal native preimages for every framing
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `CuspFibre.Topology`,
+  `LerayPage`, `Lib.Topology.Compactification.OnePoint.EndBasis`,
+  `Lib.Topology.Gluing.CompletePreimage` added).
+- Outputs: `nativeCuspOpen`, `nativeTubeHomeo`, `nativeTubeHomeo_val`,
+  `nativeTubeHomeo_local_topology`, `nativeTubeHomeo_fibre_square`, by `completePreimageHomeo`
+  (N43) on the gluing inputs (N42); the value lemmas are `rfl`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9017 jobs, no
+  warnings in the module.
+- Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.

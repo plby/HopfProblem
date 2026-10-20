@@ -12,6 +12,10 @@ import Center.Native.CuspEndProper
 import Center.Native.CuspStabilizer
 import Center.Native.ToricClosed
 import Center.Native.ToricCap.Projection
+import Center.Native.CuspFibre.Topology
+import Center.Native.LerayPage
+import Lib.Topology.Compactification.OnePoint.EndBasis
+import Lib.Topology.Gluing.CompletePreimage
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
@@ -45,7 +49,10 @@ in the image of the compact core of the quadrilateral, and the saturation of a c
 is closed.  The closed family `X_ℓ` is the open gluing of the open centre and the toric cap:
 the cap inclusion is an open embedding, every point over the deep cusp set lies in the cap, and
 a cap point lies over the cusp set of depth `ε` exactly when its height has modulus below `ε`
-(`native_gluing_inputs`).
+(`native_gluing_inputs`).  Hence the complete preimage of the cusp set of depth `ε` under the
+projection of `X_ℓ` is the tube `{|t| < ε}` of the cap (`nativeTubeHomeo`), by the literal cap
+inclusion, restricting on the central fibre to the identification of `W` with the point fibre
+(`nativeTubeHomeo_fibre_square`); the tubes inherit the metrics and local contractibility.
 -/
 
 set_option autoImplicit false
@@ -639,5 +646,50 @@ theorem native_gluing_inputs (ℓ : ℤ) :
         show (depth p : ℝ) < ε
         rw [depth_val h]
         exact hp
+
+
+/-! ### The literal preimages of the cusp sets -/
+
+theorem isOpen_nativeCuspSet {ε : ℝ} (hε : 0<ε ∧ ε<1/2) : IsOpen (nativeCuspSet ε) := by
+  rw [OnePoint.isOpen_iff_of_mem (Or.inl rfl)]
+  have hpre : (OnePoint.some ⁻¹' nativeCuspSet ε : Set BaseOrbifold) = nativeEnd ε := by
+    ext b
+    exact coe_mem_nativeCuspSet_iff ε b
+  rw [hpre]
+  exact ⟨(isOpen_nativeEnd ε).isClosed_compl, isCompact_compl_nativeEnd ⟨hε.1, le_of_lt hε.2⟩⟩
+
+def nativeCuspOpen (ε : ℝ) (hε : 0<ε ∧ ε<1/2) : Opens _root_.Center.Native.CompactBaseCat :=
+  ⟨nativeCuspSet ε, isOpen_nativeCuspSet hε⟩
+
+def nativeTubeHomeo (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
+  {p : _root_.Center.Native.ToricCap.Cap // ‖_root_.Center.Native.ToricCap.capHeight p‖<ε} ≃ₜ
+  ((Opens.map (_root_.Center.Native.toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε)) :=
+  _root_.Geometry.Toric.A2.completePreimageHomeo
+    ⟨toricCuspCap.inclusion ℓ, toricCuspCap.continuous_inclusion ℓ⟩
+    ⟨toricCuspCap.capInclusion ℓ, toricCuspCap.continuous_capInclusion ℓ⟩
+    (toricCuspCap.projectionHom ℓ).hom (nativeCuspSet ε) {p | ‖capHeight p‖ < ε}
+    (native_gluing_inputs ℓ).1
+    (fun x => by
+      rcases Glue.exists_rep x with ⟨o, rfl⟩ | ⟨y, -, rfl⟩
+      · exact Or.inl ⟨o, rfl⟩
+      · exact Or.inr ⟨y, rfl⟩)
+    (fun c => (native_gluing_inputs ℓ).2.2 ε hε.1 hε.2 c)
+    (fun o ho => (native_gluing_inputs ℓ).2.1 ε hε.1 hε.2 _ ho)
+
+theorem nativeTubeHomeo_val (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2)
+  (p : {p : _root_.Center.Native.ToricCap.Cap // ‖_root_.Center.Native.ToricCap.capHeight p‖<ε}) :
+  (nativeTubeHomeo ℓ ε hε p).1 = _root_.Center.Native.toricCuspCap.capInclusion ℓ p.1 := rfl
+
+theorem nativeTubeHomeo_local_topology (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) :
+  MetrizableSpace ((Opens.map (_root_.Center.Native.toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε)) ∧
+  LocallyContractibleSpace ((Opens.map (_root_.Center.Native.toricCuspCap.projectionHom ℓ)).obj (nativeCuspOpen ε hε)) := by
+  have h := (native_local_topology.2.2 ε)
+  have := h.1
+  exact ⟨(nativeTubeHomeo ℓ ε hε).symm.isEmbedding.metrizableSpace,
+    _root_.Geometry.Toric.A2.locallyContractibleSpace_of_homeomorph (nativeTubeHomeo ℓ ε hε) h.2⟩
+
+theorem nativeTubeHomeo_fibre_square (ℓ : ℤ) (ε : ℝ) (hε : 0<ε ∧ ε<1/2) (w : _root_.Center.Native.CuspFibre.W) :
+  (nativeTubeHomeo ℓ ε hε ⟨w.1,by rw [w.2,norm_zero]; exact hε.1⟩).1 =
+    (_root_.Center.Native.CuspFibre.projectionFibreHomeo ℓ w).1 := rfl
 
 end Center.Native.CuspFibre
