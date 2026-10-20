@@ -267,4 +267,12 @@ Implementation notes:
 
 ## Final check lines
 
-(pending)
+Run at head `8481f8ac` (before the docs commit that records them) through the guarded wrapper:
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9761 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9518 jobs).`
+  (`Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]`)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9741 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps on `*.lean` (Lib importing Shared/Hopf/Center/W4W1; Shared importing Hopf/Center; Center
+  importing Hopf): all `0`. `Hopf/` untouched. No `sorry`, `axiom`, `opaque`, `native_decide` in the touched files.
+- `git diff --check` clean before every commit.
