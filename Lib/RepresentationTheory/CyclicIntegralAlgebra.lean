@@ -3,10 +3,12 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Lib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
-import Mathlib.GroupTheory.Coprod.Basic
+module
+
+public import Lib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
+public import Mathlib.GroupTheory.Coprod.Basic
 
 /-!
 # Integral linear algebra of a cyclic action
@@ -15,6 +17,8 @@ The integral splitting of a lattice along a primitive character: for a character
 a vector `v` with `γ v = σ = ±1`, `M = ℤ v ⊕ ker γ`, by `x = σ γ(x) v + (x - σ γ(x) v)` uniquely
 (`primitiveCharacterEquiv`).
 -/
+
+@[expose] public section
 
 noncomputable section
 universe u v w
@@ -91,5 +95,7 @@ theorem primitiveCharacterEquiv_snd {M : Type u} [AddCommGroup M] [Module ℤ M]
   rfl
 
 end CyclicIntegralAlgebra
+
+end
 
 end
