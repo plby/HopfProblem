@@ -61,6 +61,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   wrapper in StabilizerNeighborhood.lean. N38 complete.
 - B400, B402, B404–B413 (N41a, N41c, N41e–n) `d4360163` — FinitePointCharts.lean (retraction, charts,
   separation, countability, metrizability, local contractibility of the tube and the fibre).
+- B082–B083 (N08a–b) `f5fa6a89`; B084–B085 (N08c–d) `ee6813e7` — AffineQuotient.lean (presented group
+  `Π`, deck action on `ℝⁿ`, normal forms).
 - B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
   cohomology isomorphism); B361, B363 (N37e, N37g) `a0180db0` — StabilizerNeighborhood.lean
   (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
@@ -83,9 +85,9 @@ fields signature / visibility / imports / dependencies / representation / destin
   `PoincareDuality.IsPoincareDuality` (registered P-1) — likely a return to Stages 1–3.
 - B078–B079 (N07g, N07h), B080 (N07i, finite CW models of compact smooth manifolds: a triangulation
   theorem, not in Lib — likely a return), B081 (N03g).
-- B082–B090 (N08a–N08i): the presented group `Π` of the affine action, its deck action, normal forms,
-  the identification with the deck group and with `π₁(T/⟨g⟩)`, abelianization, Hurewicz. All
-  feasible; N08e–f need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π`.
+- B086–B090 (N08e–N08i): the identification of `Π` with the deck group and with `π₁(T/⟨g⟩)`,
+  abelianization, Hurewicz. Feasible; N08e–f need the quotient covering `ℝⁿ → T/⟨g⟩` for the
+  group `Π` (through `deckAction`).
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),

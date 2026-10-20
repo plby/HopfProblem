@@ -82,6 +82,8 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B433 | N45d | `db7d9472` | `Center.Native.FinitePoint.Charts.canonicalFibreHomeo` | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
 | B361, B363 | N37e, N37g | `a0180db0` | `StabilizerNeighborhood.{hyperbolicExp, hyperbolicExp_zero, hyperbolicExp_formula, hyperbolicExp_distance, radialContraction, radial_zero, radial_one, radial_center, radial_shrinks}` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully` | within bounds |
 | B401, B403 | N41b, N41d | `8a77adaa` | `Center.Native.FinitePoint.Charts.{contraction, contraction_zero, contraction_one, contraction_fixed, retraction_inclusion, contraction_chart, contraction_shrink}` | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B082–B083 | N08a, N08b | `f5fa6a89` | `AffineCyclicQuotient.{Relations, Pi, translate, liftGenerator, deckAction, deckAction_translate, deckAction_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B084–B085 | N08c, N08d | `ee6813e7` | `AffineCyclicQuotient.{normalForm_exists, normalForm_unique}` | same | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -154,6 +156,13 @@ Implementation notes:
   FinitePointCharts.lean: `ell`, `gen_pow_smul`, `factor_smul_eq`, `ell_pow_smul_point`, `discContraction`
   (+ `_val`, `_equivariant`, `_zero`, `_one`, `_center`), `discCenter`, `discCenter_fixed`,
   `sourceContraction`, `contraction_apply`, `chart_inclusion_val`, `exists_central_of_mem_fibre`.
+- B082–B085 helpers (AffineQuotient.lean): `translate_mul`, `translate_zero`, `translate_neg`,
+  `liftGenerator_conj`, `liftGenerator_pow_m`, `liftGenerator_mul_translate`,
+  `liftGenerator_pow_mul_translate`, `realMatrix` (+ `_pow`, `_pow_m`, `_mulVec_cast`), `translationHomeo`
+  (+ `_apply`), `continuous_realMatrix_mulVec`, `affineShift`, `realMatrix_mulVec_affineShift`,
+  `realMatrix_pow_mulVec_affineShift`, `affineHomeo` (+ `_apply`, `_symm_apply`, `_pow_apply`),
+  `deckGenerator`, `deckGenerator_relations`, `translate_mul_liftGenerator_pow`, `liftGenerator_pow_eq`,
+  `normalForm_mul`, `cyclicCharacter` (+ `_translate`, `_liftGenerator`), `translate_injective`.
 - B370: the proof lives in the new file `Lib/GroupTheory/FreeProduct/Centralizer.lean`
   (`Monoid.CoprodI.{NeWord.toWord_eq_of_prod_eq, NeWord.toList_eq_of_prod_eq, NeWord.fst_eq_of_prod_eq,
   NeWord.head_eq_of_prod_eq, NeWord.replaceHead_last, NeWord.mulHead_last, NeWord.exists_prod_mul_of,
