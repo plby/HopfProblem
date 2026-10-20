@@ -264,3 +264,33 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.LinearAlgebra.ExteriorPower.RankFourShear` — exit 0, 8752
   jobs, no warnings in the module.
 - Axioms: all 8 within `[propext, Classical.choice, Quot.sound]`.
+
+## Standard checks (head after B37, audits extended with the new outputs)
+
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9773 jobs)`.
+- `build Center.Proof.AxiomAudit` (after appending the 32 Center probes of N02, N04, N06, N25,
+  N40, N42, N44, N46): `Build completed successfully (9406 jobs)`; 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit` (after appending the 143 Lib probes of N01,
+  N03, N05, N23, N22, N24, N41, N43, N45, N37): `Build completed successfully (9494 jobs)`;
+  4432 probes, all standard; no `sorryAx`.
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9528 jobs)`.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (Lean files) for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no
+  `Hopf`/`Center`), `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`,
+  `native_decide`, `opaque`) over the eleven new or extended modules: empty. `git diff --check`:
+  empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Summary
+
+- Boundaries done (18): B01, B02, B03, B04, B05, B06, B22, B23, B24, B25, B37, B40, B41, B42,
+  B43, B44, B45, B46. CF1 (N46) discharged: `clemensNeighbourhoods ℓ` for every `ℓ`.
+- Returns to Stage 5: none. Returns to Stage 1–3: none.
+- Deferred for size, no obstacle found: B07 (and everything depending on N07: B08–B21, B26–B31,
+  B33–B36, B38, B39/CF2, B49–B52); B32 (the all-degree sheaf/singular comparison and the sector
+  local system), B47, B48.
