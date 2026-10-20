@@ -74,17 +74,21 @@ fields signature / visibility / imports / dependencies / representation / destin
 ## Done by the continuation seat `stage6-cone-points-2` (Claude Opus 5.5; branch `seat/stage6-cone-points-2`, base `center/native@75930f3b`)
 - B074 (N07a) `ba123a7a` — IntegralRing.lean (cap product on homology, `cap_cup_evaluation`).
 - B075 (N07b) `a14a1819` — OrientedManifold.lean (fundamental class in every dimension).
+- B078 (N07g) `3ac79d13`, B079 (N07h) `92563c50` — OrientedManifold.lean (`p_*[X] = m[Y]`, cup pairing of a
+  covering; naturality of evaluation and cup in IntegralRing.lean).
+- B080 (N07i) `086bbf29` — **partial**: `FiniteCWType` in CellularCohomology/Basic.lean; `smooth_finiteCWType`
+  returned (R4).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
 - R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`.
 - R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
+- R4 (Stages 1–3 or Stage 5 re-typing): N07i `smooth_finiteCWType` — classical finite CW structure needs
+  cellular approximation / triangulation; Lib has the Morse cell construction `FiniteCells.Built`.
+- Blocked on register P-1 (not returned): B076 (N07c, unconditional Poincaré duality).
+- Blocked by R2/R4: B081 (N03g: `torusOrientation`, `smooth_finiteCWType`).
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B076 (N07c) Poincaré duality: unconditional statement; Lib has only the conditional
-  `PoincareDuality.IsPoincareDuality` (registered P-1) — likely a return to Stages 1–3.
-- B078–B079 (N07g, N07h), B080 (N07i, finite CW models of compact smooth manifolds: a triangulation
-  theorem, not in Lib — likely a return), B081 (N03g).
 - B086–B087 (N08e–N08f): the identification of `Π` with the deck group and with `π₁(T/⟨g⟩)`
   (need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π` through `deckAction`, lifting
   uniqueness, and the description of the fibre over `π(0)` as the `Π`-orbit of `0`).
@@ -104,7 +108,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B076 (N07c), B078–B081, B086–B087 (N08e–f), B101–B105 (N10f,
+- In ledger order among the free nodes: B086–B087 (N08e–f), B101–B105 (N10f,
   N10h, N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).

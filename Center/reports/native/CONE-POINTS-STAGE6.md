@@ -245,6 +245,11 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 |---|---|---|---|---|---|
 | B074 | N07a | `ba123a7a` | `SingularIntegralCohomology.{cap, cap_cup_evaluation}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8793 jobs).` | within bounds |
 | B075 | N07b | `a14a1819` | `OrientedManifoldCohomology.{absoluteRestriction, fundamentalClass, fundamentalClass_local, fundamentalClass_unique}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
+| B078 | N07g | `3ac79d13` | `OrientedManifoldCohomology.cover_fundamentalClass` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
+| B079 | N07h | `92563c50` | `OrientedManifoldCohomology.cover_pairing` | same (`8811 jobs`) | within bounds |
+| B080 | N07i | `086bbf29` | **partial**: `IntegralCellularCohomology.FiniteCWType` (the recorded constructor); `OrientedManifoldCohomology.smooth_finiteCWType` returned (R4) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | (a definition of a `Prop`) |
+| B076 | N07c | — | not implemented: blocked on register P-1 (unconditional Poincaré duality; Lib has only `PoincareDuality.IsPoincareDuality`). Not a return. | — | — |
+| B081 | N03g | — | not implemented: `torus_fundamentalClass` names `torusOrientation` (N03f, returned R2) and `space_finiteCWType` needs `smooth_finiteCWType` (R4) or the explicit cells (N29h–i). Blocked. | — | — |
 
 ### Implementation notes (continuation)
 
@@ -266,6 +271,17 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `euclideanChartedSpace` (charts composed with `EuclideanSpace.equiv`), `orientationClass`,
   `isGenerator_orientationClass`, `isLocallyConsistent_orientationClass`.
   `absoluteRestriction` is the recorded constructor verbatim.
+- B078 helpers (OrientedManifold.lean, section `CoverDegree`): `restriction_relativeHomologyMap_apply`,
+  `restriction_fundamentalClass`, `relativeHomologyEquivOfEmpty_nsmul`, `eq_of_restriction_eq`, `finite_fiber`,
+  `coverSheet_mapsTo_compl_fiber`, `fiberClass`, `pointRestriction_fiberClass_self`,
+  `pointRestriction_fiberClass_ne`, `relativeHomologyMap_fiberClass`, `sheetLocalMap_orientationClass`.
+  Proof: over `y` the fibre `F` is finite; `[X]|_(X, X ∖ F)` equals the sum of the local generators carried
+  through the sheets (Lemma 3.27 for the compact `F`, `localToGlobal_of_isCompact`), each mapping to the
+  local generator at `y`.
+- B079 helpers (IntegralRing.lean, section `Naturality`): `pullback_cocycleClass`, `pushforward_cycleClass`,
+  `evaluation_pullback` (`⟨f^*a, z⟩ = ⟨a, f_*z⟩`), `cup_pullback` (`f^*a ∪ f^*b = f^*(a ∪ b)`).
+- The textbook file at the recorded path has changed since the freeze (its SHA-256 is now
+  `f9a759c1…`, Stage 1–3 work on R2/R3); this seat works against the frozen ledger only.
 
 ## Returns
 
@@ -317,6 +333,21 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   plus associativity/graded commutativity for the ring structure). Proposed: a FREE sub-packet "the
   cohomology ring of the torus" with its own Stages 1–5; its consumers are N04i–N04k, N05f–N06u, N09a–e,
   N11*, N14*, N16h–k, N18*, N28*, N31–N35*, N47–N48 (137 nodes with N03f's closure).
+- **R4 (to Stages 1–3; alternatively a Stage 5 re-typing), node N07i, output
+  `OrientedManifoldCohomology.smooth_finiteCWType`, boundary B080.** The recorded `FiniteCWType`
+  (implemented verbatim) asks for a homotopy equivalence from a Hausdorff space with a finite *classical*
+  CW structure (`Topology.CWComplex`, Whitehead: the boundary of every cell lies in finitely many cells of
+  lower dimension). What Lib proves for a compact smooth manifold is `MorseCells.built_of_compact_smooth_manifold :
+  FiniteCells.Built (finrank ℝ E) M` (Milnor, *Morse Theory*, Theorem 3.5): `M` is homotopy equivalent to a space
+  obtained by attaching disks of dimension `≤ d` along *arbitrary* maps of their boundary spheres, in the order of
+  the critical values. Passing to a classical CW complex needs the cellular approximation theorem (Hatcher,
+  Theorem 4.8) and the homotopy invariance of attaching maps (Hatcher, Proposition 0.18), or a triangulation
+  theorem (Cairns–Whitehead); none of these is in Lib, Mathlib or the textbook (P009 cites the finite-CW-type
+  theorem as a standard input and offers "the explicit cells below" as the alternative). Proposed: either a
+  Stage 5 re-typing `FiniteCWType M := ∃ d, FiniteCells.Built d M` (then `smooth_finiteCWType` is the Lib
+  theorem; the consumers N07d, N07f, N10a–e, N10i need only finite generation and cellular bounds of
+  homology), or route the consumers for `Sᵢ` through the explicit cells (N29h–i) and drop the general node.
+  `FiniteCWType` itself is implemented (commit `086bbf29`).
 
 ## Final check lines
 
