@@ -745,6 +745,7 @@ import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
 import Lib.Topology.Homotopy.LocalCollapse.Retraction
 import Lib.Topology.Homotopy.NormalCrossingCollapse
+import Lib.Geometry.Toric.A2.Retraction
 
 /-!
 # Reusable V10 Section 6 library

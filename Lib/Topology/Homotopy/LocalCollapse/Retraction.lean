@@ -116,6 +116,40 @@ theorem CompatibleRetraction.homotopyEquiv_map {X : Type} [TopologicalSpace X] {
   (R : CompatibleRetraction ρ) (ε : ℝ) (hε : 0 < ε ∧ ε ≤ R.bound) :
   (R.homotopyEquiv ε hε).toFun = R.retraction ε hε := rfl
 
+/-- A compatible retraction transported along a homeomorphism matching the functions. -/
+def CompatibleRetraction.transport {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    {ρ : C(X,ℝ)} (R : CompatibleRetraction ρ) (h : X ≃ₜ Y) (ρ' : C(Y,ℝ))
+    (hρ : ∀ x, ρ' (h x) = ρ x) : CompatibleRetraction ρ' where
+  bound := R.bound
+  bound_pos := R.bound_pos
+  homotopy := ⟨fun p => h (R.homotopy (p.1, h.symm p.2)),
+    h.continuous.comp (R.homotopy.continuous.comp
+      (continuous_fst.prodMk (h.symm.continuous.comp continuous_snd)))⟩
+  start y := by
+    show h (R.homotopy (0, h.symm y)) = y
+    rw [R.start, h.apply_symm_apply]
+  fixes s y hy := by
+    show h (R.homotopy (s, h.symm y)) = y
+    rw [R.fixes s _ (by rw [← hρ, h.apply_symm_apply]; exact hy), h.apply_symm_apply]
+  decreases s y := by
+    show ρ' (h (R.homotopy (s, h.symm y))) ≤ ρ' y
+    rw [hρ]
+    conv_rhs => rw [← h.apply_symm_apply y, hρ]
+    exact R.decreases s _
+  endpoint y hy := by
+    show ρ' (h (R.homotopy (1, h.symm y))) = 0
+    rw [hρ]
+    refine R.endpoint _ ?_
+    rw [← hρ, h.apply_symm_apply]
+    exact hy
+
+theorem CompatibleRetraction.transport_homotopy {X Y : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] {ρ : C(X,ℝ)} (R : CompatibleRetraction ρ) (h : X ≃ₜ Y) (ρ' : C(Y,ℝ))
+    (hρ : ∀ x, ρ' (h x) = ρ x) (s : unitInterval) (x : X) :
+    (R.transport h ρ' hρ).homotopy (s, h x) = h (R.homotopy (s, x)) := by
+  show h (R.homotopy (s, h.symm (h x))) = h (R.homotopy (s, x))
+  rw [h.symm_apply_apply]
+
 /-- A strong deformation retraction of `X` onto the subspace `i : A → X`: a retraction `map` and
 a homotopy from `i ∘ map` to the identity fixing `A` pointwise. -/
 structure StrongRetraction {A X : Type} [TopologicalSpace A] [TopologicalSpace X] (i : C(A,X)) where
