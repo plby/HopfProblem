@@ -222,6 +222,181 @@ def cupCochain (X : TopCat.{0}) (p q : ℕ)
     a (TopCat.SingularSmallChains.simplexChain X p (σ.comp (frontFace p q))) *
     b (TopCat.SingularSmallChains.simplexChain X q (σ.comp (backFace p q))))
 
+/-! ## The cap product `Hʳ(X) × Hₙ(X) → Hₙ₋ᵣ(X)` -/
+
+section Cap
+
+open HomologicalComplex.ChainCycleLift
+
+/-- The cap of a cycle with a closed cochain has zero boundary. -/
+theorem boundary_capChain_of_cycle (X : TopCat.{0}) (k l : ℕ) (φ : Cochain X k)
+    (hφ : coboundary k φ = 0) (c : SingularChains.Chains X (k + l + 1))
+    (hc : ((SingularChains.singularComplex X).d (k + l + 1) (k + l)).hom c = 0) :
+    ((SingularChains.singularComplex X).d (l + 1) l).hom (capChain k (l + 1) (k + l + 1) rfl φ c) = 0 := by
+  rw [boundary_capChain, hφ, capChain_zero, LinearMap.zero_apply, sub_zero, hc, map_zero]
+  exact zsmul_zero _
+
+/-- For a closed cochain, `∂b ⌢ φ = ∂((-1)ᵏ b ⌢ φ)`. -/
+theorem boundary_capChain_of_closed (X : TopCat.{0}) (k l : ℕ) (φ : Cochain X k)
+    (hφ : coboundary k φ = 0) (b : SingularChains.Chains X (k + l + 1)) :
+    ((SingularChains.singularComplex X).d (l + 1) l).hom
+        ((-1 : ℤ) ^ k • capChain k (l + 1) (k + l + 1) rfl φ b) =
+      capChain k l (k + l) rfl φ (((SingularChains.singularComplex X).d (k + l + 1) (k + l)).hom b) := by
+  rw [map_zsmul, boundary_capChain, hφ, capChain_zero, LinearMap.zero_apply, sub_zero,
+    ← mul_zsmul, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow, one_zsmul]
+
+/-- For a cycle `c`, `c ⌢ δχ = ∂(-(-1)ᵏ c ⌢ χ)`. -/
+theorem boundary_capChain_coboundary (X : TopCat.{0}) (k l : ℕ) (h : k + 1 + l = k + l + 1)
+    (χ : Cochain X k) (c : SingularChains.Chains X (k + l + 1))
+    (hc : ((SingularChains.singularComplex X).d (k + l + 1) (k + l)).hom c = 0) :
+    ((SingularChains.singularComplex X).d (l + 1) l).hom
+        (-((-1 : ℤ) ^ k • capChain k (l + 1) (k + l + 1) rfl χ c)) =
+      capChain (k + 1) l (k + l + 1) h (coboundary k χ) c := by
+  rw [map_neg, map_zsmul, boundary_capChain, hc, map_zero, zero_sub]
+  simp only [neg_neg, smul_smul, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow,
+    one_smul]
+
+/-- The cap of a cycle with a cocycle is a cycle (Leibniz: `∂(c ⌢ φ) = ±(∂c ⌢ φ - c ⌢ δφ)`). -/
+theorem capChain_cycle (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m) (φ : Cochain X k)
+    (hφ : coboundary k φ = 0) (c : Cycle (SingularCochains.chains X) m) :
+    ((SingularCochains.chains X).d l (l - 1)).hom (capChain k l m h φ c.1) = 0 := by
+  cases l with
+  | zero =>
+    rw [(SingularCochains.chains X).shape 0 (0 - 1) (by simp)]
+    rfl
+  | succ l =>
+    obtain rfl : m = k + l + 1 := by omega
+    exact boundary_capChain_of_cycle X k l φ hφ c.1 (cycle_condition _ (k + l + 1) c)
+
+/-- The cap with a cocycle, on cycles. -/
+def capCycleMap (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) :
+    Cycle (SingularCochains.chains X) m →ₗ[ℤ] Cycle (SingularCochains.chains X) l :=
+  ((capChain k l m h (toCochain k φ.1)).comp (Cycle (SingularCochains.chains X) m).subtype).codRestrict
+    _ fun c => by
+      change ((SingularCochains.chains X).d l ((ComplexShape.down ℕ).next l)).hom _ = 0
+      rw [next_nat]
+      exact capChain_cycle X k l m h _ (coboundary_toCochain k φ) c
+
+@[simp]
+theorem capCycleMap_val (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) (c : Cycle (SingularCochains.chains X) m) :
+    (capCycleMap X k l m h φ c).1 = capChain k l m h (toCochain k φ.1) c.1 :=
+  rfl
+
+/-- The cap of a boundary with a cocycle is a boundary: `∂b ⌢ φ = (-1)ᵏ ∂(b ⌢ φ)`. -/
+theorem cycleClass_capCycleMap_boundary (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) (b : (SingularCochains.chains X).X (m + 1)) :
+    cycleClass (SingularCochains.chains X) l
+      (capCycleMap X k l m h φ
+        (SingularMayerVietoris.ModuleHomology.boundaryCycle (SingularCochains.chains X) m b)) = 0 := by
+  subst h
+  rw [cycleClass_eq_zero_iff]
+  exact ⟨(-1 : ℤ) ^ k • capChain k (l + 1) (k + l + 1) rfl (toCochain k φ.1) b,
+    boundary_capChain_of_closed X k l _ (coboundary_toCochain k φ) b⟩
+
+/-- The cap with a fixed cocycle, on homology. -/
+def capCocycleHom (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) : Hom X m →ₗ[ℤ] Hom X l :=
+  SingularHomology.homologyDesc (SingularCochains.chains X) m
+    ((cycleClass (SingularCochains.chains X) l).comp (capCycleMap X k l m h φ))
+    (cycleClass_capCycleMap_boundary X k l m h φ)
+
+theorem capCocycleHom_cycleClass (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) (c : Cycle (SingularCochains.chains X) m) :
+    capCocycleHom X k l m h φ (cycleClass _ m c) = cycleClass _ l (capCycleMap X k l m h φ c) :=
+  SingularHomology.homologyDesc_cycleClass _ m _ _ c
+
+theorem capCocycleHom_add (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ φ' : Cocycle (SingularCochains.complex X intCoeff) k) :
+    capCocycleHom X k l m h (φ + φ') = capCocycleHom X k l m h φ + capCocycleHom X k l m h φ' := by
+  apply SingularHomology.homologyLinearMap_ext
+  intro c
+  change capCocycleHom X k l m h (φ + φ') (cycleClass _ m c) =
+    capCocycleHom X k l m h φ (cycleClass _ m c) + capCocycleHom X k l m h φ' (cycleClass _ m c)
+  rw [capCocycleHom_cycleClass, capCocycleHom_cycleClass, capCocycleHom_cycleClass, ← map_add]
+  congr 1
+  apply Subtype.ext
+  change capChain k l m h (toCochain k (φ.1 + φ'.1)) c.1 =
+    capChain k l m h (toCochain k φ.1) c.1 + capChain k l m h (toCochain k φ'.1) c.1
+  rw [toCochain_add, capChain_add]
+  rfl
+
+/-- The cap with a coboundary vanishes on homology: `c ⌢ δχ = ±∂(c ⌢ χ)` for a cycle `c`. -/
+theorem capCocycleHom_coboundary (X : TopCat.{0}) (k l m : ℕ) (h : k + 1 + l = m)
+    (χ : (SingularCochains.complex X intCoeff).X k)
+    (hb : (SingularCochains.complex X intCoeff).d (k + 1) (k + 1 + 1)
+      ((SingularCochains.complex X intCoeff).d k (k + 1) χ) = 0) :
+    capCocycleHom X (k + 1) l m h
+      (mkCocycle _ (k + 1) ((SingularCochains.complex X intCoeff).d k (k + 1) χ) hb) = 0 := by
+  obtain rfl : m = k + l + 1 := by omega
+  apply SingularHomology.homologyLinearMap_ext
+  intro c
+  change capCocycleHom X (k + 1) l (k + l + 1) h _ (cycleClass _ _ c) = 0
+  rw [capCocycleHom_cycleClass, cycleClass_eq_zero_iff]
+  have hc : ((SingularCochains.chains X).d (k + l + 1) (k + l)).hom c.1 = 0 :=
+    cycle_condition _ (k + l + 1) c
+  refine ⟨-((-1 : ℤ) ^ k • capChain k (l + 1) (k + l + 1) rfl (toCochain k χ) c.1), ?_⟩
+  rw [capCycleMap_val, mkCocycle_val, toCochain_d]
+  exact boundary_capChain_coboundary X k l h (toCochain k χ) c.1 hc
+
+/-- The cap product `Hᵏ(X) × Hₘ(X) → Hₗ(X)` for `k + l = m`, as an additive map. -/
+def capCohomology (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m) :
+    Coh X k →+ (Hom X m →ₗ[ℤ] Hom X l) :=
+  match k, h with
+  | 0, h => cohomologyDescZero _
+      (AddMonoidHom.mk' (capCocycleHom X 0 l m h) (capCocycleHom_add X 0 l m h))
+  | k + 1, h => cohomologyDescSucc _ k
+      (AddMonoidHom.mk' (capCocycleHom X (k + 1) l m h) (capCocycleHom_add X (k + 1) l m h))
+      (capCocycleHom_coboundary X k l m h)
+
+theorem capCohomology_cocycleClass (X : TopCat.{0}) (k l m : ℕ) (h : k + l = m)
+    (φ : Cocycle (SingularCochains.complex X intCoeff) k) :
+    capCohomology X k l m h (cocycleClass _ k φ) = capCocycleHom X k l m h φ := by
+  cases k with
+  | zero =>
+    exact cohomologyDescZero_cocycleClass _
+      (AddMonoidHom.mk' (capCocycleHom X 0 l m h) (capCocycleHom_add X 0 l m h)) φ
+  | succ k =>
+    exact cohomologyDescSucc_cocycleClass _ k
+      (AddMonoidHom.mk' (capCocycleHom X (k + 1) l m h) (capCocycleHom_add X (k + 1) l m h))
+      (capCocycleHom_coboundary X k l m h) φ
+
+/-- The cap product `Hʳ(X; ℤ) × Hₙ(X; ℤ) → Hₙ₋ᵣ(X; ℤ)`, `[φ] ⌢ [c] = [c ⌢ φ]` with
+`σ ⌢ φ = φ(σ|front) · σ|back`; it is zero for `r > n`. -/
+def cap (X : TopCat.{0}) (r n : ℕ) : Coh X r →ₗ[ℤ] Hom X n →ₗ[ℤ] Hom X (n-r) :=
+  if hr : r ≤ n then (capCohomology X r (n - r) n (by omega)).toIntLinearMap else 0
+
+theorem cap_of_le (X : TopCat.{0}) (r n : ℕ) (hr : r ≤ n) (a : Coh X r) :
+    cap X r n a = capCohomology X r (n - r) n (by omega) a := by
+  rw [cap, dif_pos hr]
+  rfl
+
+/-- Transport of the cap product along an equation of the complementary degree. -/
+theorem cast_capCohomology (X : TopCat.{0}) (k l l' m : ℕ) (e : l = l') (h : k + l = m)
+    (h' : k + l' = m) (a : Coh X k) (z : Hom X m) :
+    cast (congrArg (Hom X) e) (capCohomology X k l m h a z) = capCohomology X k l' m h' a z := by
+  subst e
+  rfl
+
+/-- The cap product is dual to the cup product: `⟨a ∪ b, z⟩ = ⟨b, a ⌢ z⟩`. -/
+theorem cap_cup_evaluation (X : TopCat.{0}) (r s : ℕ) (a : Coh X r) (b : Coh X s)
+    (z : Hom X (r+s)) :
+    evaluation X (r+s) (cup X r s a b) z =
+      evaluation X s b (cast (by congr 1; omega) (cap X r (r+s) a z)) := by
+  rw [cap_of_le X r (r + s) (by omega) a, cast_capCohomology X r (r + s - r) s (r + s) (by omega) _ rfl]
+  obtain ⟨φ, rfl⟩ := cocycleClass_surjective _ r a
+  obtain ⟨ψ, rfl⟩ := cocycleClass_surjective _ s b
+  obtain ⟨c, rfl⟩ := cycleClass_surjective _ (r + s) z
+  rw [capCohomology_cocycleClass, capCocycleHom_cycleClass, evaluation_cocycleClass]
+  have hcup : cup X r s (cocycleClass _ r φ) (cocycleClass _ s ψ) =
+      cocycleClass _ (r + s) (cupCocycle r s (r + s) rfl φ ψ) :=
+    cupProduct_cocycleClass r s (r + s) rfl φ ψ
+  rw [hcup, evaluation_cocycleClass]
+  rfl
+
+end Cap
+
 end SingularIntegralCohomology
 
 end
