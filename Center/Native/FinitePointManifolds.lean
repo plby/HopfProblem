@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
-import Center.Native.FinitePointQuotients
+import Center.Native.FinitePointMappingTori
 
 /-!
 # The two finite cone-point quotients as manifolds
