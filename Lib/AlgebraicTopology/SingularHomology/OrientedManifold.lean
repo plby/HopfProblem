@@ -1377,6 +1377,40 @@ def euclideanOrientation : Orientation (TopCat.of Euclidean4) 4 :=
 theorem euclideanOrientation_local (x : Euclidean4) (k : ℤ) : euclideanOrientation.localGenerator x k = euclideanLocalGenerator x k :=
   rfl
 
+theorem euclideanPsi_translation (a x : Euclidean4) (b : relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4) :
+    euclideanPsi (x + a) (homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4)
+      (Homeomorph.addRight a) x b) = euclideanPsi x b := by
+  have hf : Set.MapsTo (⟨Homeomorph.addRight a, (Homeomorph.addRight a).continuous⟩ : C(Euclidean4, Euclidean4))
+      ({x}ᶜ) ({x + a}ᶜ) := by
+    intro y hy h
+    exact hy ((Homeomorph.addRight a).injective h)
+  rw [euclideanPsi_apply]
+  change singularHomologyMap (euclideanRadial (x + a)) 3 (RelativeSingularHomology.pairConnecting Euclidean4
+    ({x + a}ᶜ) 3 (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({x + a}ᶜ) 4
+      ((HomologicalComplex.homologyMap (relativeMap (X := TopCat.of Euclidean4)
+        (Y := TopCat.of Euclidean4) ({x}ᶜ) ({x + a}ᶜ) (TopCat.ofHom ⟨Homeomorph.addRight a, (Homeomorph.addRight a).continuous⟩) hf) 4).hom b))) = _
+  rw [relativeHomologyEquiv_relativeMap]
+  have hnat := LinearMap.congr_fun (RelativeSingularHomology.pairConnecting_naturality
+    (⟨Homeomorph.addRight a, (Homeomorph.addRight a).continuous⟩ : C(Euclidean4, Euclidean4)) hf 3)
+    (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({x}ᶜ) 4 b)
+  simp only [LinearMap.comp_apply] at hnat
+  change singularHomologyMap (euclideanRadial (x + a)) 3 (RelativeSingularHomology.pairConnecting Euclidean4
+    ({x + a}ᶜ) 3 (RelativeSingularHomology.relativeHomologyMap _ hf (3 + 1) _)) = _
+  rw [← hnat, ← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp]
+  congr 2
+  ext z
+  rw [ContinuousMap.comp_apply, euclideanRadial_apply, euclideanRadial_apply,
+    RelativeSingularHomology.pairRestrict_apply_coe]
+  have hz : (⟨Homeomorph.addRight a, (Homeomorph.addRight a).continuous⟩ : C(Euclidean4, Euclidean4))
+      z.val - (x + a) = z.val - x := add_sub_add_right_eq_sub _ _ _
+  rw [hz]
+
+/-- The Euclidean local generators are invariant under all translations. -/
+theorem euclideanOrientation_translation (a x : Euclidean4) (k : ℤ) : homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4) (Homeomorph.addRight a) x (euclideanOrientation.localGenerator x k) = euclideanOrientation.localGenerator (x + a) k := by
+  apply (euclideanPsi (x + a)).injective
+  rw [euclideanPsi_translation, euclideanOrientation_local, euclideanOrientation_local,
+    euclideanLocalGenerator_normalization, euclideanLocalGenerator_normalization]
+
 end EuclideanOrientation
 
 end OrientedManifoldCohomology
