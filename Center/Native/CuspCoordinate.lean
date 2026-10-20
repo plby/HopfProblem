@@ -164,7 +164,7 @@ theorem baseAction_a₀_zpow_mem_horoball_iff (R : ℝ) (k : ℤ) (z : ℍ) :
     baseAction (a₀ ^ k) z ∈ horoball R ↔ z ∈ horoball R := by
   simp only [mem_horoball_iff, im_cuspCoord_a₀_zpow]
 
-/-- Precise invariance of the horoball `B_R` (the sharpened cusp hypothesis P3a): an element of
+/-- Precise invariance of the horoball `B_R`: an element of
 `Γ` that moves a point of `B_R` into `B_R` is a power of the cusp loop.  For `R ≥ 1/2` this
 follows from the discreteness of `Γ` (Shimizu's lemma: a discrete group containing `w ↦ w + 1/2`
 has `|c| ≥ 2` for every element `[[a, b], [c, d]]` not fixing `∞`, so

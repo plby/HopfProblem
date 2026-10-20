@@ -22,7 +22,7 @@ lattice translation, because both descend to the torus action of `g`); a coset o
 compact set in finitely many points; and `e` is determined by `(g, c)` (faithfulness of the base
 action identifies `g`).  No rank enters.
 
-This reduces placeholder P2 to the base statement `BaseDiscreteness`: `Δ(3,4,∞)` acts properly
+Proper discontinuity of the deck action follows from `BaseDiscreteness`: `Δ(3,4,∞)` acts properly
 discontinuously on `ℍ`.
 -/
 
@@ -32,7 +32,7 @@ noncomputable section
 
 namespace Center.Native
 
-/-- The base statement behind proper discontinuity (replaces P2): `Γ` acts properly
+/-- The base statement behind proper discontinuity: `Γ` acts properly
 discontinuously on `ℍ`.  (Faithfulness of the action is proved: `baseAction_injective`,
 `Center/Native/BaseFaithful.lean`.) -/
 structure BaseDiscreteness : Prop where

@@ -11,7 +11,7 @@ import Center.Native.ClosedCenterFundamentalGroup
 The cap fields `collar_surjective` and `collar_ker` of `CuspData` say that `π₁(N₀)` is the quotient
 of `π₁(MT(g₀) × (0,1)) ≅ ⟨ã₀, Λ⟩` by the normal closure of `Λ_tor = ⟨w̃, δ̃⟩` and the meridian `ã₀`.
 This module identifies that quotient with `Λ̄ = Λ/Λ_tor ≅ ℤ²` in the basis `(γ̄, ū)` — the first
-clause of Lemma 2.6, "`π₁(N₀) = Λ̄`" — so that the two fields are exactly the paper's receipt and
+clause of Lemma 2.6, "`π₁(N₀) = Λ̄`" — so that the two fields are exactly the paper's condition and
 are consistent with it:
 
 * every element of `⟨ã₀, Λ⟩` is an affine lift over a power `a₀^k` of the cusp loop, and is

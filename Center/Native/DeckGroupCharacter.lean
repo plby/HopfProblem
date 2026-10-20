@@ -27,11 +27,11 @@ collar, `Center/Native/CuspEndFundamentalGroup.lean`); `relationSubgroup ℓ` is
 in `Γ̃`.  Two facts about it drive the paper's Proposition 4.2:
 
 * `deckCharacter_relator`: the character takes the value `p = 12ℓ - 1` on the meridian relator, so
-  it descends to `Γ̃/relationSubgroup ℓ ↠ ℤ/|p|` (`W2 → W3`, placeholder P6 after van Kampen);
+  it descends to `Γ̃/relationSubgroup ℓ ↠ ℤ/|p|` (`W2 → W3` after van Kampen);
 * `relationSubgroup_zero_eq_top`: for `ℓ = 0` the relations kill everything — the hidden-kernel
   closure (`t_u = t_{A₁ w} t_w`, so all of `ker γ` dies), then `x = ã₁`, `y = ã₂` satisfy `xy = 1`,
   `x³ = c`, `y⁴ = c⁻¹` with `c = t_{γ̃}`, forcing `x⁴ = x³`, so `x = y = c = 1`: this is the paper's
-  `R₀ ∈ GL₂(ℤ)` read in the group (`W3 → W2`, placeholder P5 after van Kampen).
+  `R₀ ∈ GL₂(ℤ)` read in the group (`W3 → W2` after van Kampen).
 
 Everything in this module is proved.
 -/

@@ -20,7 +20,7 @@ in the collar, `Center/Native/ToricCap/CentralFibre.lean`), so
 
 over the base, and the fibre over a regular point `[u]` is `T⁴`
 (`regularFibreHomeo ℓ hU u : T⁴ ≃ₜ projection ℓ ⁻¹' {[u]}`).  This is the geometric input of
-the stalk formula `(Rᵇ f_* ℤ)_{[u]} ≅ Hᵇ(T⁴; ℤ)` (step (i) of P9, `ITEM-26.md`), together with
+the stalk formula `(Rᵇ f_* ℤ)_{[u]} ≅ Hᵇ(T⁴; ℤ)`, together with
 the local contractibility of the torus: `ℝ⁴ → T⁴` is a local homeomorphism
 (`isLocalHomeomorph_toTorus`), so `T⁴` is strongly locally contractible.
 

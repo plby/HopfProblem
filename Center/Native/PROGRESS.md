@@ -2,20 +2,22 @@
 
 ## Done
 - F1: `7943868a`; contragredient action wording corrected.
-- Dated integration status in ITEM-27 and ITEM-29 (this commit).
-- Guarded wrapper: `Build completed successfully (9110 jobs).`
-- Full standing build and audit targets: `Build completed successfully (9738 jobs).`
-- Comment-only comparison, import isolation and census passed.
+- Dated integration status in ITEM-27 and ITEM-29: `3f40ffca`.
+- F2: this commit (parent `3f40ffca`); mathematical docstrings throughout Center/Native,
+  43 Lean files, with declarations and proofs byte-for-byte unchanged outside docstrings.
+- Guarded Center build/audit: `Build completed successfully (9110 jobs).`
+- Full standing build/audit targets: `Build completed successfully (9738 jobs).`
+- All axiom probes allowed; shared packages unchanged; isolation, census and diff checks pass.
+- Receipt and full file list: `Center/reports/native/ITEM-32.md`.
 
 ## In progress
-- Named F2 mathematical docstrings drafted and green, uncommitted pending scope decision.
-- Receipt: `Center/reports/native/ITEM-32.md`.
+- None.
 
 ## Next
-- Resolve F2 scope and commit its complete changes.
+- Coordinator integration; no push or merge performed by this seat.
 
 ## Blocked
-- Owner clarification requested: whole-tree F2 cleanup conflicts with the named-file diff restriction.
+- None.
 
 ---
 

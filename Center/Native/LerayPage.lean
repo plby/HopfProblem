@@ -13,12 +13,12 @@ For every framing `ℓ` the projection `projection ℓ : X_ℓ → CompactBase` 
 `Center/Native/ClosedCenterGluing.lean` is a continuous map of spaces, so `Lib`'s resolution
 Postnikov construction attaches to it, with the constant integral sheaf on `X_ℓ`, the Leray
 spectral sequence (`spectralSequence ℓ`) whose page-two terms are
-`Hᵃ(ℍ/Γ ∪ {cusp}, Rᵇ(projection ℓ)_* ℤ)`.  The lower three-column page of placeholder P9 is now
-**this** page: its entries are the literal page-two groups `PageTwoTerm ℓ a b` and its three
-lower differentials the literal `d₂ : E₂^{0,b+1} → E₂^{2,b}` (`lowerD₂ ℓ`); what remains of P9 is
-the `Packaging ℓ` — rank-one coordinates on the six outer groups and the vanishing of the two
-middle groups (the paper's Lemma 4.7, which also identifies the base with `S²`).  P10 is then a
-statement about this literal page (`d₂ = ×p`, Props. 4.8–4.9).
+`Hᵃ(ℍ/Γ ∪ {cusp}, Rᵇ(projection ℓ)_* ℤ)`.  The lower three-column page has
+the literal page-two groups `PageTwoTerm ℓ a b` as entries and the three literal
+lower differentials `d₂ : E₂^{0,b+1} → E₂^{2,b}` (`lowerD₂ ℓ`).
+`Packaging ℓ` consists of rank-one coordinates on the six outer groups and the vanishing of the two
+middle groups (the paper's Lemma 4.7, which also identifies the base with `S²`).  The formula
+`d₂ = ×p` of Props. 4.8–4.9 concerns this literal page.
 
 This is the native analogue of `W4W1/CenterPageEntrance.lean` and `W4W1/CenterLowerPage.lean`,
 for every `ℓ` and on the native compactified base.
@@ -81,7 +81,7 @@ def pageTwoTermEquivLeray (ℓ : ℤ) (a : Fin 3) (b : Fin 4) :
     D.PageTwoTerm ℓ a b ≃ₗ[ℤ] D.E₂ ℓ a b :=
   (resolutionPostnikovE₂AddEquiv (D.projectionHom ℓ) (D.Resolution ℓ) a b).toIntLinearEquiv
 
-/-- The packaging of the lower page of `X_ℓ` (placeholder P9): rank-one coordinates on the six
+/-- The packaging of the lower page of `X_ℓ`: rank-one coordinates on the six
 outer groups and the vanishing of the two middle groups of the literal page two. -/
 structure Packaging (ℓ : ℤ) where
   source : ∀ i : Fin 3, D.PageTwoTerm ℓ 0 i.succ ≃ₗ[ℤ] ℤ

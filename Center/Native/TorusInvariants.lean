@@ -28,10 +28,8 @@ along the torus action) is identified with the paper's `∧ᵇ V` with the monod
 * invariance under `Γ = ⟨a₁, a₂⟩` is invariance under the two generators, and the lattice tables
   `Center/Native/LatticeTable*.lean` (Lemma 4.3) compute the invariants `ℤγ`, `ℤq`, `ℤγuw`.
 
-Hence **`Hᵇ(T⁴; ℤ)^Γ ≃+ ℤ` for `b = 1, 2, 3`** (`torusInvariantsEquivInt`), the algebraic half of
-step (i) of P9's left-edge coordinates.
-
-Everything in this module is proved.
+Hence **`Hᵇ(T⁴; ℤ)^Γ ≃+ ℤ` for `b = 1, 2, 3`** (`torusInvariantsEquivInt`), with generators
+`γ`, `q`, and `γuw` in the exterior-power coordinates.
 -/
 
 open CategoryTheory Topology

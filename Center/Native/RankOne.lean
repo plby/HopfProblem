@@ -40,14 +40,14 @@ the paper's §2.7) exactly for `ℓ₀ = 0`.  In Moser's classification of surge
 this is the case `|12 q - p| = 1`.  The Brieskorn homology spheres `Σ(3, 4, |12ℓ₀ - 1|)` arise
 from the *other* filling (`|12 q - p| = |12ℓ₀ - 1| ≥ 11` for `ℓ₀ ≠ 0`, a third exceptional fibre):
 they have `H₁ = 0` for every `ℓ₀` and infinite `π₁` for `ℓ₀ ≠ 0`, so on them the homological
-receipt `H₁ = 0` is **not** equivalent to the unit condition; `π₁ = 1 ⇔ ℓ₀ = 0` still holds.
+condition `H₁ = 0` is **not** equivalent to the unit condition; `π₁ = 1 ⇔ ℓ₀ = 0` still holds.
 The rank-one shadow of the paper's center is the lens-space family, on which
 `|p| = 1 ⇔ R unimodular ⇔ π₁ = 1 ⇔ H₁ = 0 ⇔ S³` is exactly the circuit `W4 ⇔ W3 ⇔ W2 ⇔ W1`.
 
 What the shadow does **not** shortcut: the identification of the lens space's `π₁` with the
-presented group is van Kampen on the geometric pieces (the rank-one version of placeholder P5),
-and the cusp filling is the rank-one version of P3.  The algebra below is the part of the
-circuit that is independent of the rank; the rank-four statement `π₁(X_ℓ) ≅ coker R_ℓ` differs
+presented group is van Kampen on the geometric pieces,
+and the cusp filling is a Dehn filling along the specified meridian.  The algebra below is the
+part of the circuit that is independent of the rank; the rank-four statement `π₁(X_ℓ) ≅ coker R_ℓ` differs
 from it only by the hidden-kernel closure `Λ_tor + (A₁-1)Λ + (A₂-1)Λ = ker γ`
 (`hiddenKernelRelation_iff`, proved in `LatticeTable.lean`).
 -/
@@ -62,7 +62,7 @@ knot.  Its deck group has the relations `ã₁³ = t_1`, `ã₂⁴ = t_{-1}` wit
 abbrev RankOneOpenCenter := rankOneData.OpenCenter
 
 /-- Freeness and proper discontinuity for the rank-one deck group: the same base statement
-`Δ(3,4,∞)` discrete in `PSL₂(ℝ)` as in rank four (placeholders P1, P2). -/
+`Δ(3,4,∞)` discrete in `PSL₂(ℝ)` as in rank four. -/
 abbrev RankOneOpenCenterHypotheses : Prop := rankOneData.OpenCenterHypotheses
 
 /-! ## The relations force a cyclic group of order dividing `|p|` -/

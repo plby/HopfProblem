@@ -15,8 +15,8 @@ first projection `ℍ × ℝⁿ → ℍ` descends to a continuous surjection
 
   `LatticeData.baseProjection : D.OpenCenter → BaseOrbifold`,   `BaseOrbifold := ℍ / Γ`.
 
-This is the first half of placeholder P9: the Leray page of the paper is that of the extension of
-this map to the compactified base `S² = ℍ/Γ ∪ {cusp}` (part of P3).  Over a point of `ℍ/Γ` with
+The Leray page of the paper is that of the extension of
+this map to the compactified base `S² = ℍ/Γ ∪ {cusp}`.  Over a point of `ℍ/Γ` with
 trivial stabiliser the fibre is the torus `Tⁿ` and over a cone point it is `Tⁿ/⟨g_i⟩`
 (`fibre_eq`, stated through the torus action); the identification of these fibres with the
 paper's `T⁴` and `S_i` is left to the page construction.

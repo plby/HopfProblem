@@ -7,17 +7,17 @@ import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
 import Center.Native.CuspEnd
 
 /-!
-# The cusp end is proper: the image of the closed horoball is closed (P3a′ from P3a)
+# The cusp end is proper: the image of the closed horoball is closed
 
 The closed horoball `B̄_{2R} = {im w ≥ 2R}` lies at hyperbolic distance `≥ log 2` from the
 complement of `B_R` (`log_two_le_dist_of_mem`: `im (g w) ≤ im w · exp (dist)`, Mathlib's
 `im_le_im_mul_exp_dist`, in the horocyclic coordinate, which is an isometry).  Hence if a sequence
 `z_n ∈ γ_n⁻¹ B̄_{2R}` converges to `z`, then `γ_n z ∈ B_R` for all large `n`, so by precise
-invariance of `B_R` (P3a) all `γ_n` lie in one coset `⟨a₀⟩ γ_N`, and since `B̄_{2R}` is
+invariance of `B_R` all `γ_n` lie in one coset `⟨a₀⟩ γ_N`, and since `B̄_{2R}` is
 `⟨a₀⟩`-invariant the sequence lies in the single closed set `γ_N⁻¹ B̄_{2R}` — so the `Γ`-saturation
 of the closed horoball is closed (`isClosed_iUnion_preimage_closedHoroball`).  Pulling back to
 `ℍ × ℝ⁴` and pushing to the open quotient `X°`, the image of the closed horoball in `X°` is closed
-(`isClosed_image_closedHoroball`): the placeholder P3a′ follows from P3a alone.
+(`isClosed_image_closedHoroball`) under precise invariance of the horoball.
 
 Everything in this module is proved.
 -/
@@ -121,7 +121,7 @@ theorem deckGroup_smul_fst (g : DeckGroup) (p : Total 4) :
   obtain ⟨c, hc⟩ := deckBase_spec g
   rw [LatticeData.deckGroup_smul_def, hc.1]
 
-/-- P3a′ from P3a: the image in `X°` of the closed horoball `{im w ≥ 2R}` is closed. -/
+/-- Under precise invariance, the image in `X°` of the closed horoball `{im w ≥ 2R}` is closed. -/
 theorem isClosed_image_closedHoroball {R : ℝ} (hR : 0 < R) (hP : HoroballPreciselyInvariant R) :
     IsClosed (openCenterMk '' {p : Total 4 | 2 * R ≤ cuspHeight p}) := by
   have hq : IsQuotientMap openCenterMk := isQuotientMap_quotient_mk'

@@ -11,8 +11,8 @@ import Center.Native.BaseFixedPoint
 /-!
 # The fundamental group of the open center
 
-`ℍ × ℝⁿ` is contractible (`ℍ` is convex in `ℂ`), so under the base statements P1′ and P2′
-(freeness and proper discontinuity of the deck action, `Center/Native/DeckGroupStructure.lean`,
+`ℍ × ℝⁿ` is contractible (`ℍ` is convex in `ℂ`), so under freeness and proper discontinuity
+of the deck action (`Center/Native/DeckGroupStructure.lean`,
 `DeckGroupProper.lean`) the quotient map `ℍ × ℝⁿ → X°` is a quotient covering map with a simply
 connected total space, and Mathlib's `IsQuotientCoveringMap.fundamentalGroupEquiv` gives
 
@@ -20,8 +20,8 @@ connected total space, and Mathlib's `IsQuotientCoveringMap.fundamentalGroupEqui
 
 the paper's `π₁(J ∪ N₁ ∪ N₂) = Γ̃` (eq. (4.1)–(4.2)).  Also: `X°` is path connected.
 
-This is the open half of placeholder P5; the closed half (`π₁(X_ℓ)` by van Kampen with the cusp
-cap, Lemma 2.6, the presentation (4.5) and `coker R_ℓ`) needs the cap (P3).
+The fundamental group of the closed family `X_ℓ` is computed by van Kampen after attaching
+the cusp cap, using its fundamental group and the collar inclusion of Lemma 2.6.
 -/
 
 open UpperHalfPlane Topology

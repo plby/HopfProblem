@@ -21,7 +21,7 @@ and `Λ` translates `v`, so the quotient is the mapping torus `MT(g₀)` of the 
 times the collar `(0, 1)` (`cuspEndHomeo`; `t = R / im w`, deep in the cusp is `t → 0`).  This
 identification is **proved**, as is that the induced map `cuspEnd R : MT(g₀) × (0,1) → X°` is
 continuous and open.  Its injectivity is exactly the precise invariance of the horoball under
-`⟨a₀⟩ ≤ Γ` (`HoroballPreciselyInvariant R`, the hypothesis P3a): the fibre half — a deck
+`⟨a₀⟩ ≤ Γ` (`HoroballPreciselyInvariant R`): the fibre half — a deck
 transformation over a power of `a₀` lies in `⟨ã₀, Λ⟩` — is proved
 (`mem_cuspSubgroup_of_isAffineLift_a₀_zpow`).
 
@@ -519,8 +519,7 @@ theorem cuspEnd_cuspEndHomeo (R : ℝ) (hR : 0 < R) (p : HoroTotal R) :
   rw [cuspEnd, Function.comp_apply, Homeomorph.symm_apply_apply]
   rfl
 
-/-- Under precise invariance of the horoball, the cusp end is an open embedding (the cusp half
-of the old placeholder P3). -/
+/-- Under precise invariance of the horoball, the cusp end is an open embedding. -/
 theorem cuspEnd_isOpenEmbedding {R : ℝ} (hR : 0 < R) (hP : HoroballPreciselyInvariant R) :
     IsOpenEmbedding (cuspEnd R hR) :=
   IsOpenEmbedding.of_continuous_injective_isOpenMap (continuous_cuspEnd R hR)

@@ -16,13 +16,13 @@ This module defines
   `baseCuspEnd R : (ℝ/ℤ) × (0,1) → ℍ/Γ`,   `(s, t) ↦ [horoPoint s t]`,
 
 proves it continuous and open, and proves that it is injective — an open embedding — under precise
-invariance of the horoball (P3a).  The projection `mtProj : MT(g₀) → ℝ/ℤ` of the mapping torus to
+invariance of the horoball.  The projection `mtProj : MT(g₀) → ℝ/ℤ` of the mapping torus to
 its circle direction makes the diagram with the cusp end of the open center commute
 (`baseProjection_cuspEnd`), and the framing shear covers the identity of the circle
 (`mtProj_cuspShear`).  These are the pieces of the compactified base
 `ℍ/Γ ∪ {cusp}` (`Center/Native/CompactBase.lean`).
 
-Everything in this module is proved; P3a is an explicit hypothesis where used.
+Precise invariance is an explicit hypothesis of the open-embedding theorem.
 -/
 
 open UpperHalfPlane Topology Set

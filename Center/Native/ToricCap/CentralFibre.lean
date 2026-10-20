@@ -14,10 +14,8 @@ cusp point: `capProjection⁻¹ {cusp} = W` (`capProjection_eq_cuspPoint_iff`), 
 compact (the complement of the open collar image, inside the compact inner cap), and it is
 exactly the complement of the torus part `range collar`.
 
-This fixes the object of the paper's Lemma 4.4 (`cuspSpecialization` of
-`Center/reports/native/ITEM-23.md`, item (ii) of P9 at the cusp): the stalk of `Rᵇ f_* ℤ` at the
-cusp point against `Hᵇ(W; ℤ)`.  The statement is recorded in `Center/reports/native/ITEM-26.md`;
-nothing consumes it yet.
+The fibre `W` is the space appearing in the paper's Lemma 4.4, which compares
+the stalk of `Rᵇ f_* ℤ` at the cusp point with `Hᵇ(W; ℤ)`.
 -/
 
 open Set Topology

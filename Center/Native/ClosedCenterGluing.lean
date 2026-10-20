@@ -26,32 +26,30 @@ its topology:
   half `t < 1/2` has compact complement (the compact core); the **open** cap `N₀` as a Hausdorff
   second-countable space with an open collar `collar : MT(g₀) × (0,1) → N₀` whose outer half
   `t ≥ 1/2` is closed and whose outer half `t > 1/2` has compact complement (the inner cap).
-  It is **built** (`CuspData.toCuspCapData`) from the placeholder `CuspData` (P3): a horoball
-  radius `R` with precise invariance of `B_R` under `⟨a₀⟩ ≤ Γ` (P3a), the cap with its collar
-  (P3b), and the compact core as the complement of the image of `B_{2R}` (P3c) — the cusp end
+  It is **built** (`CuspData.toCuspCapData`) from `CuspData`: a horoball
+  radius `R` with precise invariance of `B_R` under `⟨a₀⟩ ≤ Γ`, the cap with its collar,
+  and the compact core as the complement of the image of `B_{2R}` — the cusp end
   itself is the horoball quotient of `Center/Native/CuspEnd.lean`, whose identification with
-  `MT(g₀) × (0,1)` is proved, and the closedness of its inner half follows from P3a
+  `MT(g₀) × (0,1)` is proved, and the closedness of its inner half follows from precise invariance
   (`Center/Native/CuspEndProper.lean`).
 * `Glued D ℓ = Glue cuspEnd (collar ∘ s_ℓ⁻¹)`: the gluing of `Lib/Topology/Gluing/OpenEmbedding.lean`
   along `cuspEnd (s_ℓ q) ~ collar q`, i.e. the transition from the collar of the cap to the open
   center is the paper's `φ_ℓ = φ₀ ∘ s_ℓ` (eq. (2.16)) with `φ₀ = cuspEnd` — **the shear `s_ℓ` of
   `Center/Native/CuspShear.lean` enters here**, so the family is a genuine function of the
-  framing `ℓ`.  (Until round 9 the shear stood on the other side, `cuspEnd q ~ collar (s_ℓ q)`,
-  which is the paper's `X_{-ℓ}`; the fundamental-group computation of
-  `Center/Native/ClosedCenterFundamentalGroup.lean`, `π₁(X_ℓ) ↠ ℤ/|12ℓ - 1|`, fixed the side.)
-* The topology of `X_ℓ` is **proved** (the former placeholder P3′): Hausdorff (from the
-  Hausdorffness of `X°`, i.e. P2′, and the gluing lemma with the two closed halves), second
+  framing `ℓ`.
+* The topology of `X_ℓ` is **proved**: Hausdorff (from the
+  Hausdorffness of `X°`, and the gluing lemma with the two closed halves), second
   countable, compact, with `X° → X_ℓ` an open embedding whose complement (the inner cap) is
   compact.
 * `CuspCapData.toClosedCenter`: a `ClosedCenter` from these data together with the smooth
-  structure of the zero member (P4).
+  structure of the zero member.
 * The compactified base `CompactBase = ℍ/Γ ∪ {cusp}` is the one-point compactification
   `OnePoint BaseOrbifold`; the cap projects to it with the core at the cusp point
-  (`capProjection`, part of P3b), compatibly with the cusp end of the base over which the cusp
+  (`capProjection`), compatibly with the cusp end of the base over which the cusp
   end of `X°` lies (`baseEnd`, proved for the horoball quotient in `BaseCuspEnd.lean`); the
   projections of `X°` and of the cap glue to the continuous `projection ℓ : X_ℓ → CompactBase`,
   the paper's `f : X_ℓ → S²` (its target identified with `S²` only through the fundamental
-  domain, part of P9).
+  domain).
 
 The cap must be the open cap: with a compact cap containing its boundary, a sequence going out
 the collar (`t → 1`) would converge both in `X°` (to the boundary horocycle) and in the cap, and
@@ -183,7 +181,7 @@ theorem separated (ℓ : ℤ) : Glue.Separated D.cuspEnd (D.shearedCollar ℓ) :
     by_contra h
     exact hq ⟨q, le_of_lt (not_le.mp h), rfl⟩
 
-/-- `X_ℓ` is Hausdorff, given that `X°` is (P2′). -/
+/-- `X_ℓ` is Hausdorff, given that `X°` is. -/
 theorem glued_t2Space (H : OpenCenterHypotheses) (ℓ : ℤ) : T2Space (D.Glued ℓ) :=
   have := H.t2Space
   Glue.t2Space D.cuspEnd_isOpenEmbedding (D.shearedCollar_isOpenEmbedding ℓ) (D.separated ℓ)
@@ -230,7 +228,7 @@ theorem projection_coe_surjective (ℓ : ℤ) (b : BaseOrbifold) :
   obtain ⟨x, rfl⟩ := baseProjection_surjective b
   exact ⟨D.inclusion ℓ x, rfl⟩
 
-/-- The smooth structure on the zero member (placeholder P4), stated on the glued space. -/
+/-- The smooth structure on the zero member, stated on the glued space. -/
 structure SmoothZero where
   Model : Type
   [normedAddCommGroup : NormedAddCommGroup Model]
@@ -259,19 +257,19 @@ end CuspCapData
 
 /-! ## The cusp data: the horoball and the cap -/
 
-/-- The cusp data of the native center (placeholder P3, now only P3b): a horoball radius
+/-- The cusp data of the native center: a horoball radius
 `R ≥ 1/2` (so that `B_R` is precisely invariant under `⟨a₀⟩` in `Γ` and the complement of the
 image of `B_{2R}` in `X°` is compact — both proved, `Center/Native/CuspStabilizer.lean` and
 `CompactCore.lean` — and the cusp end `MT(g₀) × (0,1) → X°` is the open embedding `cuspEnd R` with
 closed inner half), and the open toric cusp cap `N₀` with its collar, closed outer half, compact
-inner cap and projection to the compactified base (P3b), together with the receipt of the paper's
+inner cap and projection to the compactified base, together with the condition of the paper's
 Lemma 2.6 on its fundamental group (`collar_surjective`, `collar_ker`: the collar generates
 `π₁(N₀)` and dies exactly on the normal closure of `Λ_tor` and the meridian). -/
 structure CuspData where
   /-- The horoball radius. -/
   R : ℝ
   half_le_R : 1 / 2 ≤ R
-  /-- The open toric cusp cap `N₀` (P3b). -/
+  /-- The open toric cusp cap `N₀`. -/
   Cap : Type
   [topologicalSpace : TopologicalSpace Cap]
   [t2Space : T2Space Cap]
@@ -308,7 +306,7 @@ attribute [instance] CuspData.topologicalSpace CuspData.t2Space CuspData.secondC
 
 theorem CuspData.R_pos (C : CuspData) : 0 < C.R := lt_of_lt_of_le one_half_pos C.half_le_R
 
-/-- Precise invariance of the horoball of the cusp data (P3a, proved). -/
+/-- Precise invariance of the horoball of the cusp data. -/
 theorem CuspData.preciselyInvariant (C : CuspData) : HoroballPreciselyInvariant C.R :=
   horoballPreciselyInvariant C.half_le_R
 

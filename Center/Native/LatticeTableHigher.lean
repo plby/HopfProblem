@@ -25,7 +25,7 @@ algebra:
   `(∧² V)_G = ℤ [γδ]` with `[uw] = 6 [γδ]` and `[q] = 12 [γδ]` (paper (4.6)–(4.7)).
 
 The cusp monodromy `∧² T₀` is recorded as well (`wedge2_T₀`), with the rank statement
-`(∧²V)^{T₀}` of rank 4 left to Stage 4's cusp specialization.
+`(∧²V)^{T₀}` of rank 4 enters the cusp specialization.
 -/
 
 namespace Center.Native

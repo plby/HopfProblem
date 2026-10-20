@@ -10,12 +10,12 @@ import Center.Native.DeckGroupProper
 /-!
 # Stabilisers in `Γ = ℤ/3 * ℤ/4` are conjugate into the factors
 
-Under proper discontinuity of `Γ` on `ℍ` (placeholder P2′), an element `g ≠ 1` fixing a point
+Under proper discontinuity of `Γ` on `ℍ`, an element `g ≠ 1` fixing a point
 `h ∈ ℍ` has finite order (the stabiliser of `h` is finite, `ProperlyDiscontinuousSMul` applied to
 `K = L = {h}`), hence by the torsion theorem for free products
 (`Lib/GroupTheory/FreeProduct/Torsion.lean`, through `Γ ≅ CoprodI CyclicFactor`) it is conjugate to
 a nontrivial power of `a₁` or `a₂`.  This is `baseFixedPointConjugate_of_properlyDiscontinuous`:
-the former placeholder P1′ follows from P2′, so the open center has a single base hypothesis.
+the fixed-point conjugacy condition follows from proper discontinuity.
 -/
 
 open UpperHalfPlane
@@ -104,7 +104,7 @@ theorem isOfFinOrder_of_fixed (H : ProperlyDiscontinuousSMul Γ ℍ) (g : Γ) {h
   rw [← hpow] at this
   exact mul_right_cancel (this.trans (one_mul _).symm)
 
-/-- The former placeholder P1′ follows from proper discontinuity of `Γ` on `ℍ`. -/
+/-- The fixed-point conjugacy condition follows from proper discontinuity of `Γ` on `ℍ`. -/
 theorem baseFixedPointConjugate_of_properlyDiscontinuous (H : ProperlyDiscontinuousSMul Γ ℍ) :
     BaseFixedPointConjugate := by
   intro g hg hfix

@@ -19,7 +19,7 @@ van Kampen theorem applies at the base point `cuspEnd ([0,0], 1/2)`:
 
 The three groups are known: `π₁(X°) = Γ̃ᵐᵒᵖ` (the deck group, `Center/Native/CuspEndFundamentalGroup.lean`,
 unconditional), `π₁(MT(g₀) × (0,1)) = ⟨ã₀, Λ⟩ᵐᵒᵖ` (the cusp subgroup, same module), and `π₁(N₀)` is
-the quotient of the latter by the normal closure of `Λ_tor` and the meridian — the receipt of the
+the quotient of the latter by the normal closure of `Λ_tor` and the meridian — the condition of the
 paper's Lemma 2.6, the fields `collar_surjective`, `collar_ker` of `CuspData`.  The map
 `π₁(U ∩ V) → π₁(U)` is the inclusion `⟨ã₀, Λ⟩ ≤ Γ̃` (naturality of the monodromy identification) and
 the map `π₁(U ∩ V) → π₁(V)` is the collar inclusion precomposed with the framing shear `s_ℓ⁻¹`,
@@ -27,14 +27,14 @@ which acts on `⟨ã₀, Λ⟩` by `shearConj (-ℓ)`.  Hence `π₁(X_ℓ)` is 
 `t_{w̃}`, `t_{δ̃}` and the sheared meridian `t_{ℓγ̃} ã₀` (`relationSubgroup ℓ` of
 `Center/Native/DeckGroupCharacter.lean`), and the paper's Proposition 4.2 follows:
 
-* `simplyConnectedSpace_zero` (**P5**): for the source framing the relations kill `Γ̃`
+* `simplyConnectedSpace_zero`: for the source framing the relations kill `Γ̃`
   (`relationSubgroup_zero_eq_top`), so `X_0` is simply connected;
-* `ell_eq_zero_of_simplyConnected` (**P6**): the charge character descends to a surjection
+* `ell_eq_zero_of_simplyConnected`: the charge character descends to a surjection
   `π₁(X_ℓ) ↠ ℤ/|12ℓ - 1|` (`fundamentalGroupCharacter`), so a simply connected member has
   `|12ℓ - 1| = 1`, i.e. `ℓ = 0`.
 
 Both are derived **forward from `p`** in the sense of the paper's §4.1: the only input beyond
-the proved topology is the cap receipt of Lemma 2.6.  Everything in this module is proved.
+the proved topology is the cap condition of Lemma 2.6.  Everything in this module is proved.
 -/
 
 open Topology Set
@@ -352,7 +352,7 @@ theorem fundamentalGroupCharacter_surjective (ℓ : ℤ) :
 
 instance (ℓ : ℤ) : PathConnectedSpace (C.cap.Glued ℓ) := (C.cover ℓ).pathConnectedSpace
 
-/-- **P6** (the backward Proposition 4.2): a simply connected member has `|12ℓ - 1| = 1`, so
+/-- The backward Proposition 4.2: a simply connected member has `|12ℓ - 1| = 1`, so
 `ℓ = 0`. -/
 theorem ell_eq_zero_of_simplyConnected (ℓ : ℤ) (h : SimplyConnectedSpace (C.cap.Glued ℓ)) : ℓ = 0 := by
   have h1 := (FundamentalGroup.simplyConnectedSpace_iff_eq_one (C.basePoint ℓ)).mp h
@@ -416,7 +416,7 @@ theorem overlapHomV_surjective (ℓ : ℤ) : Function.Surjective (C.cover ℓ).o
   rw [C.equivV_overlapHomV, mapOfEq_shearMap_neg_shearMap]
   exact hc
 
-/-- **P5** (Proposition 4.2 at `ℓ₀ = 0`): every loop of `X_0` is trivial. -/
+/-- Proposition 4.2 at `ℓ₀ = 0`: every loop of `X_0` is trivial. -/
 theorem fundamentalGroup_zero_eq_one (g : FundamentalGroup (C.cap.Glued 0) (C.basePoint 0)) : g = 1 := by
   obtain ⟨u, rfl⟩ := (C.cover 0).inclusionHomU_surjective_of_overlapHomV_surjective
     (C.overlapHomV_surjective 0) g
@@ -426,7 +426,7 @@ theorem fundamentalGroup_zero_eq_one (g : FundamentalGroup (C.cap.Glued 0) (C.ba
     C.relationSubgroup_le_inclusionKernel 0 (by rw [relationSubgroup_zero_eq_top]; exact Subgroup.mem_top _)
   exact (C.mem_inclusionKernel 0 _).mp hmem
 
-/-- **P5**: the source member `X_0` is simply connected. -/
+/-- The source member `X_0` is simply connected. -/
 theorem simplyConnectedSpace_zero : SimplyConnectedSpace (C.cap.Glued 0) :=
   FundamentalGroup.simplyConnectedSpace_of_eq_one (C.basePoint 0) C.fundamentalGroup_zero_eq_one
 

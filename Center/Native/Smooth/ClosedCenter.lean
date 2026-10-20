@@ -6,7 +6,7 @@ Authors: Fabian Franz
 import Center.Native.Smooth.OverlapInverse
 
 /-!
-# The smooth structure of the closed center `X_0 = X° ∪ N₀`: placeholder P4 discharged
+# The smooth structure of the closed center `X_0 = X° ∪ N₀`
 
 `X_0 = Glue cuspEnd collar` is glued from the open center `X° = (ℍ × ℝ⁴)/Γ̃`
 (`Center/Native/Smooth/OpenCenter.lean`) and the toric cap `N₀ = Y_{<1}/Λ̄`
@@ -55,7 +55,7 @@ theorem gluedIsManifold :
     ((toricCuspData R hR).toCuspCapData.shearedCollar_isOpenEmbedding 0) ∞
     (contMDiffOn_transitionLR R hR) (contMDiffOn_transitionRL R hR)
 
-/-- **Placeholder P4 discharged**: the smooth six-manifold structure of the zero member of the
+/-- The smooth six-manifold structure of the zero member of the
 toric closed center, for every horoball radius `R ≥ 1/2`. -/
 def toricSmoothZero : (toricCuspData R hR).toCuspCapData.SmoothZero where
   Model := ModelSpace
@@ -65,7 +65,7 @@ def toricSmoothZero : (toricCuspData R hR).toCuspCapData.SmoothZero where
 
 end ToricCap
 
-/-- The smooth structure of the zero member of the native center (P4, discharged), at the
+/-- The smooth structure of the zero member of the native center, at the
 radius `R = 1/2` of `toricCusp`. -/
 def toricSmoothZero : (ToricCap.toricCuspDataHalf).toCuspCapData.SmoothZero :=
   ToricCap.toricSmoothZero (1 / 2) le_rfl
