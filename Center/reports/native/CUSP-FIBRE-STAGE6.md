@@ -298,24 +298,87 @@ environment triple; the package-checkout guard reported no change.
 ### B32 — N32, product comparison gives the punctured local system (PARTIAL, boundary open)
 
 - File: `Lib/Geometry/Toric/A2/LocalSystem.lean` (new, legacy header), imported from `Lib.lean`;
-  green, no `sorry`. Two FREE helpers added elsewhere:
+  green, no `sorry`. Commits 4c5b773d, d2bd600c, feba71bd, 72c4e498.
+- Outputs proved (13 of 16): `resolutionHomologyExtIsoAll`, `allDegreeNormalization`,
+  `allDegreeComparison` (degree zero through the new degree-zero comparison
+  `constantSheafCohomologyIsoSingularZero`, degrees `n+1` through
+  `constantSheafCohomologyIsoSingular`), `allDegreeComparison_succ` (`rfl`),
+  `allDegreeNormalization_succ` (through `extHomologyIso_symm_eq_positive`: the all-degree
+  Ext/Hom-complex identification agrees with `positiveHomologyExtIso` on explicit cocycle
+  classes), `zeroCohomologyValue`, `modelDirectImage`, `sectorFibreHomeo`, `sectorFibreHomeo_val`,
+  `sectorFibre_metric`, `sectorFibre_lc`, `sectorStalkEvaluation` (verbatim), `circuitMatrix`;
+  all within `[propext, Classical.choice, Quot.sound]` (focused `#print axioms`, scratch logs
+  `b32.log`, `b32b.log`, `b32c.log`).
+- FREE helpers added elsewhere, all green and standard:
   `CategoryTheory.InjectiveResolution.extHomologyIso_hom_naturality_left`
-  (`Lib/CategoryTheory/Abelian/Injective/Ext.lean`: the Ext/Hom-complex identification is
-  natural in the fixed source) and, in `Lib/Geometry/Toric/A2/LocalTopology.lean`, the chart
-  lemmas generalized from `ℂ³` to any real normed space with `chartSubsetHomeomorph` and
-  `locallyContractibleSpace_of_charts`.
-- Outputs proved (10 of 16): `resolutionHomologyExtIsoAll` (naturality from the new Ext lemma),
-  `allDegreeNormalization`, `zeroCohomologyValue`, `modelDirectImage`, `sectorFibreHomeo`,
-  `sectorFibreHomeo_val`, `sectorFibre_metric`, `sectorFibre_lc` (the torus is locally
-  contractible through the charts of `AddCircle.isLocalHomeomorph_coe` and
-  `OpenPartialHomeomorph.pi`), `circuitMatrix`; all within `[propext, Classical.choice, Quot.sound]`.
-- Outputs NOT yet proved (6): `allDegreeComparison` (the degree-zero sheaf/singular comparison
-  is not in `Lib`; degrees `n+1` are `constantSheafCohomologyIsoSingular`),
-  `allDegreeComparison_succ`, `allDegreeNormalization_succ` (this one needs the agreement of
-  `InjectiveResolution.extHomologyIso` with `positiveHomologyExtIso` in positive degrees, two
-  independently constructed isomorphisms of `Lib` — provable on cycle classes through
-  `extHomologyIso_hom_extMk` and `positiveHomologyExtIso_hom_cycleClass`, not yet done),
-  `sectorLocalSystemIso`, `sectorStalkEvaluation`, `sectorLocalSystemIso_stalk`,
-  `sectorStalkEvaluation_overlap`.
+  (`Lib/CategoryTheory/Abelian/Injective/Ext.lean`); `chartSubsetHomeomorph`,
+  `locallyContractibleSpace_of_charts` (`Lib/Geometry/Toric/A2/LocalTopology.lean`);
+  the degree-zero comparison chain: `extIsoHomologyZero`, `ker_postcomp_d_zero`,
+  `sc_zero_g_eq_zero_iff`, `kerDZeroEquivCycles`, `extZeroAddEquivHomologyZero`
+  (`Lib/Algebra/Homology/DerivedCategory/Ext/AcyclicResolution.lean`, new import of
+  `ShortExactDegreeOne`), `extIsoGlobalHomologyZero`
+  (`Lib/Topology/Sheaves/Cohomology/AcyclicResolution.lean`), `homotopy_on_cocycle_zero`
+  (`Lib/Algebra/Homology/Homotopy/CocycleEvaluation.lean`),
+  `isIso_homologyMap_zero_of_cycle_lifts` (`Lib/Algebra/Homology/HomologicalComplex/CycleLift.lean`),
+  `smallCochain_cocycle_lift_exact_zero`, `smallCochain_eq_zero_of_restriction_zero`
+  (`Lib/AlgebraicTopology/SingularSmallChains/CochainHomotopy.lean`),
+  `globalCochainComparison_cycle_lift_zero`, `globalCochainComparison_injective_zero`,
+  `globalCochainComparison_homology_isIso_zero_of_small_chains`,
+  `globalCochainComparison_homology_isIso_zero`
+  (`Lib/Topology/Sheaves/SingularCochainSheaf/GlobalUnitPositive.lean`),
+  `constantSheafGlobalIsoZero`, `globalCochainComparison_homology_isIso_zero_of_metrizable`,
+  `constantSheafCohomologyIsoSingularZero`
+  (`Lib/Topology/Sheaves/SingularCochainSheaf/ComparisonPositive.lean`).
+- Outputs NOT yet proved (3): `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap`. They need the stalk evaluation to be an isomorphism at the
+  points of a sector (the content of N47 specialized to `q`), the local constancy of the
+  evaluations along sections, and the circuit monodromy; see `PROGRESS.md`.
 - Focused check of the partial module: `lake.sh build Lib.Geometry.Toric.A2.LocalSystem` —
-  exit 0, 8850 jobs, no warnings in the module.
+  exit 0, 8851 jobs, no warnings in the module.
+
+### B47 — N47, the canonical stalk evaluation (PARTIAL, boundary open; return proposed)
+
+- File: `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalSingular.lean` (new, legacy
+  header, the ledger's imports plus `FibreStalkEvaluation.ConstantEvaluationBijective`),
+  imported from `Lib.lean`; green. Commit 9fc22fe3.
+- Outputs proved (4 of 10): `constantSheafZeroValue` (verbatim), `singularOpenComparison`
+  (`cohomologyEquiv`, the inverse of `openConstantRestrictionHom` on `H`, then
+  `allDegreeComparison`), `singularOpenComparison_value` (`rfl`), `cofinalSingularGerm`
+  (verbatim). FREE helper `locallyConnectedSpace_of_locallyContractible` (the track of a
+  null-homotopy of a small inclusion is a preconnected neighbourhood), used to supply the
+  `LocallyConnectedSpace` instance of the ledger's `singularOpenComparison_value`. All standard
+  (`b47a.log`).
+- Outputs NOT yet proved (6): `allDegreeComparison_zero_value`, `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso`,
+  `canonicalFibreEvaluation_singular_germ`, `canonicalFibreEvaluation_closed`.
+- Return proposed to Stage 5 (hypothesis conservation, node N47): `cofinalEvaluation_existsUnique`,
+  `canonicalFibreEvaluation`, `canonicalFibreEvaluation_isIso` and
+  `canonicalFibreEvaluation_singular_germ` carry no `[T2Space X] [T1Space Y]`, while
+  `canonicalFibreEvaluation_closed` of the same record does. Every stalk-to-fibre tool of `Lib`
+  needs them: `stalkToFibre`, `stalkToFibre_neighborhoodGerm`, the finite-closed pullback
+  naturality `constantSheafCohomologyIsoSingular_naturality` (the fibre inclusion is a closed
+  map only for `T1Space Y`). Without them the existence half of `∃!` needs the naturality of the
+  sheaf/singular comparison under *open* restriction in every degree, which `Lib` does not have
+  (only the finite-closed form, `Pullback/FiniteClosedPositive.lean`, and only in degrees `n+1`).
+  Recommendation: add `[T2Space X] [T1Space Y]` to the four signatures; both consumers (N48 on
+  the native cap, B32 on `Cap → ℂ`) have these instances. Not blocking: the degree-zero value
+  statement `allDegreeComparison_zero_value` and the degree-zero naturality are needed in every
+  variant and are being pursued independently (see `PROGRESS.md`).
+
+## Standard checks (head 72c4e498 and later; re-run after the `Ext.lean` change of 4c5b773d)
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9774 jobs)`
+  (`scratch/full2.log`); the Center audit rebuilt in it: 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit`: `Build completed successfully (9495 jobs)`;
+  4432 probes (4413 with axioms, 19 axiom-free), all standard; no `sorryAx` (`scratch/audit_lib2.log`).
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9529 jobs)` (`scratch/chain2.log`).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps for `Lib/`, `Shared/`, `Center/`: empty. Forbidden-declaration grep over the
+  new or extended modules: empty. `git diff --check`: empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`
+  (`scratch/closure2.log`).
+- The modules of d2bd600c, feba71bd, 72c4e498 and 9fc22fe3 were each checked by their focused
+  build and `#print axioms`; the full-build lines above predate them (the coordinator's merge
+  rebuilds everything).

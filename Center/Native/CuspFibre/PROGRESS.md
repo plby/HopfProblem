@@ -36,35 +36,52 @@ commit, update this file and the receipt.
 - N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — (commit titled 'fixed lattices of the rank-four shear')
 
 ## In progress
-- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` exists, green, with 13 of the 16 outputs
-  (`resolutionHomologyExtIsoAll`, `allDegreeNormalization`, `allDegreeComparison`,
-  `allDegreeComparison_succ`, `allDegreeNormalization_succ`, `zeroCohomologyValue`,
-  `modelDirectImage`, `sectorFibreHomeo`, `sectorFibreHomeo_val`, `sectorFibre_metric`,
-  `sectorFibre_lc`, `circuitMatrix`; commits 4c5b773d, d2bd600c, feba71bd). Helpers added
-  elsewhere (all FREE, all green): `extHomologyIso_hom_naturality_left`
-  (`Lib/CategoryTheory/Abelian/Injective/Ext.lean`); `extHomologyIso_symm_eq_positive`,
-  `resolutionHomologyExtIsoAll_succ` (LocalSystem.lean); degree-zero comparison chain:
-  `extIsoHomologyZero` (`Lib/Algebra/Homology/DerivedCategory/Ext/AcyclicResolution.lean`,
-  new import `ShortExactDegreeOne`), `extIsoGlobalHomologyZero`
-  (`Lib/Topology/Sheaves/Cohomology/AcyclicResolution.lean`), `homotopy_on_cocycle_zero`
-  (`Lib/Algebra/Homology/Homotopy/CocycleEvaluation.lean`), `isIso_homologyMap_zero_of_cycle_lifts`
-  (`Lib/Algebra/Homology/HomologicalComplex/CycleLift.lean`),
-  `smallCochain_cocycle_lift_exact_zero`, `smallCochain_eq_zero_of_restriction_zero`
-  (`Lib/AlgebraicTopology/SingularSmallChains/CochainHomotopy.lean`),
-  `globalCochainComparison_homology_isIso_zero` (+ `_of_small_chains`, `_cycle_lift_zero`,
-  `_injective_zero`; `Lib/Topology/Sheaves/SingularCochainSheaf/GlobalUnitPositive.lean`),
-  `constantSheafGlobalIsoZero`, `globalCochainComparison_homology_isIso_zero_of_metrizable`,
-  `constantSheafCohomologyIsoSingularZero` (`.../ComparisonPositive.lean`).
-  Missing, in the order to do them: `sectorStalkEvaluation` (a definition; all its ingredients
-  now exist, so it should elaborate verbatim), `sectorLocalSystemIso` (the hard one:
-  `Rⁿq_*ℤ|_O ≅ ℤ_O ⊗ Hⁿ(F)` on a contractible sector through `sectorTrivialization` and the
-  product/fibre-independence modules `Lib/Topology/Sheaves/ConstantProduct*`),
-  `sectorLocalSystemIso_stalk`, `sectorStalkEvaluation_overlap` (circuit monodromy `∧ᵇT₀`).
-  The new Lib helpers are not yet probed in `Lib/AxiomAudit.lean` (add probes with the
-  remaining outputs when the boundary closes; the focused `#print axioms` of each was standard).
+- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
+  4c5b773d, d2bd600c, feba71bd, 72c4e498; helpers listed in the receipt). Missing:
+  `sectorLocalSystemIso`, `sectorLocalSystemIso_stalk`, `sectorStalkEvaluation_overlap`.
+  Plan: (1) show `sectorStalkEvaluation O t n` is an isomorphism — on `Cap → ℂ` the instances
+  `T2Space Cap` (`cap_t2`) and `T1Space ℂ` exist, so `stalkToFibre_neighborhoodGerm`,
+  `canonicalConstantEvaluation_eq_intrinsicConstantPullback`,
+  `constantSheafCohomology_pullback_isIso_of_singular` (degrees `n+1`) and
+  `derivedStalkEvaluation_isIso_of_local_lift_kill` apply; the cofinal neighbourhoods of `t`
+  are small discs `V ⊂ O.domain` with `q⁻¹V ≅ V × F` (`sectorTrivialization`), retracting onto
+  the fibre; degree 0 needs the degree-zero naturality (see N47). (2) local constancy of the
+  evaluations in `t` along sections of `Rⁿq_*ℤ|_O` (the fibre inclusions at nearby `t` are
+  homotopic inside `q⁻¹V ≅ V × F`), then `PrincipalCoverLocalSystem.Comparison` with the
+  trivial cover, or a direct morphism into `TopCat.ConstantSheaf.sheaf`, and
+  `TopCat.Presheaf.isIso_of_stalkFunctor_map_iso`. (3) the overlap formula from
+  `marking_circuit_homotopic` (N03) and `invariant_degree_two`-style matrices.
+- B47 (N47): `Lib/CategoryTheory/Sites/Leray/FibreStalkEvaluation/CofinalSingular.lean`, green,
+  4 of 10 outputs (commit 9fc22fe3): `constantSheafZeroValue`, `singularOpenComparison`,
+  `singularOpenComparison_value`, `cofinalSingularGerm`. A RETURN to Stage 5 is proposed in the
+  receipt: the four `canonicalFibreEvaluation*`/`cofinalEvaluation_existsUnique` signatures
+  lack `[T2Space X] [T1Space Y]` (present in `canonicalFibreEvaluation_closed`); every `Lib`
+  stalk-to-fibre tool needs them. Independently of the return, the keystone lemma is the
+  degree-zero value statement `allDegreeComparison_zero_value`; its chase through the
+  construction of `allDegreeComparison X hLC 0 = constantSheafCohomologyIsoSingularZero`:
+  (a) `a ↦ a.comp (mk₀ (R.i 0))` (`extZeroEquivKerPostcompG`), `R.i 0` is the augmentation
+  `ℤ_X ⟶ sheaf X A 0` of `exactAugmentedComplex`; (b) `h0GlobalIso = H.equiv₀`, naturality
+  `H.equiv₀_naturality` turns it into `augmentation.app ⊤ (H.equiv₀ a)`; (c)
+  `resolutionGlobalComplexIso` is the identity on sections in degree 0 (check); (d) the
+  inverse of `homologyMap (globalCochainComparison X A) 0`: the 0-cocycle `φ` with
+  `globalCochainUnit X A 0 φ = augmentation.app ⊤ s`; (e) `zeroCochainEvaluate φ x` equals the
+  germ value of `s` at `x` (`globalCochainUnit_germ`, `Augmentation.lean`,
+  `DegreeZeroFunctions.lean`); (f) `H.equiv₀ a = extFunctorObjZeroIsoGlobalSections.hom.app _ a`
+  (both evaluate the representing morphism on the generator; needs a lemma relating
+  `extFunctorObjZeroIsoCoyoneda` to `Ext.addEquiv₀`). With (a)–(f), degree-zero naturality of
+  `allDegreeComparison` under any pullback follows from `zeroCochainEvaluate_injective`.
+  Then (with T1/T2) `cofinalEvaluation_existsUnique`: existence `E := stalkToFibre ≫
+  (allDegreeComparison _ H.fibre_lc n).hom` using `stalkToFibre_neighborhoodGerm`,
+  `canonicalConstantEvaluation_eq_intrinsicConstantPullback`,
+  `constantSheafCohomologyIsoSingular_naturality` (degrees `n+1`) and the degree-zero
+  naturality; uniqueness from `germ_bijective_of_cofinal_restriction` or
+  `stalk_hom_ext_of_cofinal` with `H.cofinal`; `_isIso` from
+  `canonicalConstantEvaluation_bijective_of_pullback_isIso` and
+  `derivedStalkEvaluation_isIso_of_local_lift_kill`; `_closed` by uniqueness.
 
 ## Next (in this order)
-- N47, N48 (stalk evaluation).
+- N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest
+  of N47 (under the proposed instances), N48, the rest of B32.
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
   then N49–N52.
 
@@ -74,7 +91,8 @@ commit, update this file and the receipt.
   `mfderiv`). No mathematical or interface obstacle found. All nodes depending on N07 wait.
 
 ## Returns to Stage 5 / Stage 1–3
-- None so far.
+- Proposed (not yet acknowledged): N47, hypothesis conservation (`[T2Space X] [T1Space Y]`
+  missing on four signatures); details in the receipt's B47 entry.
 
 ## Notes for a different model
 - Legacy headers (no `module`), scope block of the ledger at the top of every new file.
