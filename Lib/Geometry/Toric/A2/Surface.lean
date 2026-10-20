@@ -14,13 +14,29 @@ import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 /-!
 # The marked divisor and its fan
 
-The divisor `S` of the ray `(0,0,1)` in the toric model `Y` is the blowup of `ℙ²` at its three
-coordinate points.  This module is the part of the node proved so far: the projective spaces
-and the blowup as a subset of `ℙ² × (ℙ¹)³`, the blowup transition functions and their inversion,
-the six boundary rays and curves, the characters of the surface, the two affine charts of `ℙ¹`
-and their transition.  The
-homeomorphism of `S` with the blowup, the boundary parametrizations, the complex-analytic
-structures and the holomorphic embeddings are not yet proved.
+The divisor `S` of the ray `(0,0,1)` in the toric model `Y` is the toric surface of the six-ray
+fan `w, d, d−w, −w, −d, w−d`, and it is the blowup of `ℙ²` at its three coordinate points.
+
+The projective spaces carry the quotient topology of the nonzero vectors; the blowup is the
+subset of `ℙ² × (ℙ¹)³` cut out by the equations `p_{i+1} ℓᵢ₁ = p_{i+2} ℓᵢ₀`.  The divisor is
+covered by the six face charts `y ↦ chart σ (y with 0 inserted at the ray (0,0,1))` of the cones
+containing `(0,0,1)`; their transitions are monomial, which gives `S` its complex structure, and
+the cap `{|t| < 1}/L` gets its complex structure from the local inverses of the monomial chart maps.
+The map `S → Bl₃ℙ²` is the projective character map `[χ^{(1,1,0)} : χ^{(1,0,0)} : 1]` with the three
+exceptional coordinates `ℓᵢ = [χ^{a_{i+1}} : χ^{a_{i+2}}]`; it is a homeomorphism, its inverse
+being given on the six affine regions of the blowup by the face charts.  The six boundary curves
+are parametrized by `ℙ¹` through the two face charts containing their rays; these
+parametrizations and the generic line `x + y + z = 0` are holomorphic embeddings, each with a
+holomorphic left inverse given by an exceptional coordinate.
+
+## Main definitions
+
+* `Geometry.Toric.A2.surfaceBlowupHomeo`: the homeomorphism `S ≃ₜ Bl₃ℙ²`.
+* `Geometry.Toric.A2.boundaryParam`: the parametrizations of the boundary curves.
+* `Geometry.Toric.A2.surfaceComplexCharts`, `projectiveLineComplexCharts`, `capComplexCharts`:
+  the complex charts of `S`, `ℙ¹` and the cap.
+* `Geometry.Toric.A2.projectiveLineClass`, `lineClass`, `boundaryFundamentalClass`,
+  `surfaceGenerator`: the fundamental classes of the projective line and of the curves in `S`.
 -/
 
 set_option autoImplicit false
@@ -1670,5 +1686,500 @@ theorem surfaceBlowupHomeo_torus [ModelHypotheses] (s : S)
   conv_rhs => rw [← chart_out s.1]
   funext j
   fin_cases j <;> simp [projChar, blowdownChar, surfaceCharacter_chart, charValue_zero]
+
+/-! ### The boundary curves -/
+
+/-- The affine vector `[z : 1]` or `[1 : z]` of the `c`-th chart. -/
+def lineW (c : Fin 6) (z : ℂ) : Fin 2 → ℂ := fun j => if j = otherIndex c then z else 1
+
+theorem lineW_ne_zero (c : Fin 6) (z : ℂ) : lineW c z ≠ 0 := by
+  intro h; have := congrFun h (sideIndex c); fin_cases c <;> simp [lineW, sideIndex, otherIndex] at this
+
+/-- All three exceptional coordinates of a face point of the `c`-th chart. -/
+def fullLineVec (c : Fin 6) (y : C2) (i : Fin 3) : Fin 2 → ℂ :=
+  if i = chartLine c 0 then lineW c (y 0) else if i = chartLine c 1 then lineW c (y 1) else thirdVec c y
+
+theorem fullLineVec_ne_zero (c : Fin 6) (y : C2) (i : Fin 3) : fullLineVec c y i ≠ 0 := by
+  unfold fullLineVec
+  split_ifs
+  · exact lineW_ne_zero c _
+  · exact lineW_ne_zero c _
+  · exact thirdVec_ne_zero c y
+
+theorem blowupMap_facePoint_lines (c : Fin 6) (y : C2) (i : Fin 3) :
+    (blowupMap (facePoint (chartCone c) (chartPos c) (chartPos_spec c) y)).1.2 i =
+      Projectivization.mk ℂ (fullLineVec c y i) (fullLineVec_ne_zero c y i) := by
+  have hcover : i = chartLine c 0 ∨ i = chartLine c 1 ∨ i = thirdLine c := by
+    fin_cases c <;> fin_cases i <;> simp [chartLine, thirdLine]
+  have h01 : chartLine c 0 ≠ chartLine c 1 := by fin_cases c <;> decide
+  have h0t : thirdLine c ≠ chartLine c 0 := by fin_cases c <;> decide
+  have h1t : thirdLine c ≠ chartLine c 1 := by fin_cases c <;> decide
+  rcases hcover with rfl | rfl | rfl
+  · rw [blowupMap_facePoint_line, lineChart_symm_apply]
+    congr 1
+    simp only [fullLineVec]
+    rfl
+  · rw [blowupMap_facePoint_line, lineChart_symm_apply]
+    congr 1
+    simp only [fullLineVec, if_neg h01.symm]
+    rfl
+  · rw [blowupMap_facePoint_third]
+    congr 1
+    simp [fullLineVec, h0t, h1t]
+
+/-- Two face points are equal when their blowdown and exceptional coordinates agree. -/
+theorem facePoint_eq_of_coords (c c' : Fin 6) (y y' : C2)
+    (hP : Projectivization.mk ℂ (blowdownVec c y) (blowdownVec_ne_zero c y) =
+      Projectivization.mk ℂ (blowdownVec c' y') (blowdownVec_ne_zero c' y'))
+    (hl : ∀ i, Projectivization.mk ℂ (fullLineVec c y i) (fullLineVec_ne_zero c y i) =
+      Projectivization.mk ℂ (fullLineVec c' y' i) (fullLineVec_ne_zero c' y' i)) :
+    facePoint (chartCone c) (chartPos c) (chartPos_spec c) y =
+      facePoint (chartCone c') (chartPos c') (chartPos_spec c') y' := by
+  refine blowupMap_injective (Subtype.ext (Prod.ext ?_ (funext fun i => ?_)))
+  · rw [blowupMap_facePoint_P, blowupMap_facePoint_P]
+    exact hP
+  · rw [blowupMap_facePoint_lines, blowupMap_facePoint_lines]
+    exact hl i
+
+/-- The chart of the `k`-th boundary curve containing `[z : 1]`. -/
+def curveNorth : Fin 6 → Fin 6 := ![5,1,1,3,3,5]
+
+/-- The chart of the `k`-th boundary curve containing `[1 : w]`. -/
+def curveSouth : Fin 6 → Fin 6 := ![0,0,2,2,4,4]
+
+/-- The position of the nonvanishing face coordinate along the curve in the north chart. -/
+def curveNorthPos : Fin 6 → Fin 2 := ![1,0,1,1,0,0]
+
+/-- The position of the nonvanishing face coordinate along the curve in the south chart. -/
+def curveSouthPos : Fin 6 → Fin 2 := ![0,1,1,0,1,0]
+
+/-- The point `[z : 1]` of the `k`-th boundary curve. -/
+def curveNorthPt (k : Fin 6) (z : ℂ) : S :=
+  facePoint (chartCone (curveNorth k)) (chartPos (curveNorth k)) (chartPos_spec _)
+    (fun j => if j = curveNorthPos k then z else 0)
+
+/-- The point `[1 : w]` of the `k`-th boundary curve. -/
+def curveSouthPt (k : Fin 6) (w : ℂ) : S :=
+  facePoint (chartCone (curveSouth k)) (chartPos (curveSouth k)) (chartPos_spec _)
+    (fun j => if j = curveSouthPos k then w else 0)
+
+/-- The two charts of a boundary curve agree on the overlap. -/
+theorem curveNorthPt_eq_curveSouthPt (k : Fin 6) (z : ℂ) (hz : z ≠ 0) :
+    curveNorthPt k z = curveSouthPt k z⁻¹ := by
+  refine facePoint_eq_of_coords _ _ _ _ ?_ fun i => ?_
+  · rw [projMk_eq_projMk_iff]
+    intro a b
+    fin_cases k <;> fin_cases a <;> fin_cases b <;>
+      simp [blowdownVec, curveNorth, curveSouth, curveNorthPos, curveSouthPos, hz]
+  · rw [projMk_eq_projMk_iff]
+    intro a b
+    fin_cases k <;> fin_cases i <;> fin_cases a <;> fin_cases b <;>
+      simp [fullLineVec, lineW, thirdVec, chartLine, sideIndex, otherIndex, curveNorth, curveSouth,
+        curveNorthPos, curveSouthPos, hz]
+
+/-- The parametrization of the `k`-th boundary curve by the projective line. -/
+def curveMap (k : Fin 6) (p : CP 1) : S :=
+  if p.rep 1 ≠ 0 then curveNorthPt k (northChart p) else curveSouthPt k (southChart p)
+
+theorem curveMap_north (k : Fin 6) (z : ℂ) : curveMap k (projectiveNorth z) = curveNorthPt k z := by
+  have h : (projectiveNorth z).rep 1 ≠ 0 := (mem_range_projectiveNorth _).mp (mem_range_self z)
+  rw [curveMap, if_pos h, northChart_projectiveNorth]
+
+theorem curveMap_south (k : Fin 6) (w : ℂ) : curveMap k (projectiveSouth w) = curveSouthPt k w := by
+  by_cases hw : w = 0
+  · have h : ¬ (projectiveSouth w).rep 1 ≠ 0 := by
+      rw [not_not]
+      unfold projectiveSouth
+      rw [rep_projMk_eq_zero_iff]
+      simp [hw]
+    rw [curveMap, if_neg h, southChart_projectiveSouth]
+  · have hm : projectiveSouth w ∈ northChart.source := by
+      rw [northChart_source, mem_range_projectiveNorth]
+      unfold projectiveSouth
+      rw [Ne, rep_projMk_eq_zero_iff]
+      simpa using hw
+    have h : (projectiveSouth w).rep 1 ≠ 0 := by
+      rwa [northChart_source, mem_range_projectiveNorth] at hm
+    rw [curveMap, if_pos h, (northChart_projectiveSouth hm).2,
+      curveNorthPt_eq_curveSouthPt k _ (inv_ne_zero hw), inv_inv]
+
+theorem continuous_curveNorthPt (k : Fin 6) : Continuous (curveNorthPt k) :=
+  (continuous_facePoint _ _ _).comp (continuous_pi fun j => by
+    split_ifs <;> fun_prop)
+
+theorem continuous_curveSouthPt (k : Fin 6) : Continuous (curveSouthPt k) :=
+  (continuous_facePoint _ _ _).comp (continuous_pi fun j => by
+    split_ifs <;> fun_prop)
+
+/-- Near a point of the north chart the curve map is the north parametrization. -/
+theorem curveMap_eventually_north (k : Fin 6) {p : CP 1} (hp : p ∈ northChart.source) :
+    curveMap k =ᶠ[𝓝 p] fun q => curveNorthPt k (northChart q) := by
+  filter_upwards [northChart.open_source.mem_nhds hp] with q hq
+  rw [northChart_source] at hq
+  obtain ⟨z, rfl⟩ := hq
+  rw [curveMap_north, northChart_projectiveNorth]
+
+/-- Near a point of the south chart the curve map is the south parametrization. -/
+theorem curveMap_eventually_south (k : Fin 6) {p : CP 1} (hp : p ∈ southChart.source) :
+    curveMap k =ᶠ[𝓝 p] fun q => curveSouthPt k (southChart q) := by
+  filter_upwards [southChart.open_source.mem_nhds hp] with q hq
+  rw [southChart_source] at hq
+  obtain ⟨w, rfl⟩ := hq
+  rw [curveMap_south, southChart_projectiveSouth]
+
+theorem continuous_curveMap (k : Fin 6) : Continuous (curveMap k) := by
+  refine continuous_iff_continuousAt.mpr fun p => ?_
+  rcases mem_range_projectiveNorth_or_south p with hp | hp
+  · rw [← northChart_source] at hp
+    exact ((continuous_curveNorthPt k).continuousAt.comp (northChart.continuousAt hp)).congr
+      (curveMap_eventually_north k hp).symm
+  · rw [← southChart_source] at hp
+    exact ((continuous_curveSouthPt k).continuousAt.comp (southChart.continuousAt hp)).congr
+      (curveMap_eventually_south k hp).symm
+
+/-- The exceptional coordinate restricting to the identity on the `k`-th boundary curve. -/
+def freeLine : Fin 6 → Fin 3 := ![2,1,0,2,1,0]
+
+theorem curveMap_freeLine (k : Fin 6) (p : CP 1) :
+    (blowupMap (curveMap k p)).1.2 (freeLine k) = p := by
+  rcases mem_range_projectiveNorth_or_south p with ⟨z, rfl⟩ | ⟨w, rfl⟩
+  · rw [curveMap_north, curveNorthPt, blowupMap_facePoint_lines]
+    unfold projectiveNorth
+    rw [projMk_eq_projMk_iff]
+    intro a b
+    fin_cases k <;> fin_cases a <;> fin_cases b <;>
+      simp [fullLineVec, lineW, chartLine, otherIndex, curveNorth, curveNorthPos, freeLine]
+  · rw [curveMap_south, curveSouthPt, blowupMap_facePoint_lines]
+    unfold projectiveSouth
+    rw [projMk_eq_projMk_iff]
+    intro a b
+    fin_cases k <;> fin_cases a <;> fin_cases b <;>
+      simp [fullLineVec, lineW, chartLine, otherIndex, curveSouth, curveSouthPos, freeLine]
+
+theorem curveMap_injective (k : Fin 6) : Function.Injective (curveMap k) := by
+  intro p p' h
+  rw [← curveMap_freeLine k p, ← curveMap_freeLine k p', h]
+
+theorem curveNorthPt_mem (k : Fin 6) (z : ℂ) : curveNorthPt k z ∈ boundaryCurve k := by
+  show ![boundaryRay k 0, boundaryRay k 1, 1] ∈ zeroRays (_, _)
+  fin_cases k <;> simp [zeroRays, Fin.exists_fin_succ, ray, chartCone, chartPos, curveNorth,
+    curveNorthPos, boundaryRay, insertNth_one_eq, insertNth_two_eq]
+
+theorem curveSouthPt_mem (k : Fin 6) (w : ℂ) : curveSouthPt k w ∈ boundaryCurve k := by
+  show ![boundaryRay k 0, boundaryRay k 1, 1] ∈ zeroRays (_, _)
+  fin_cases k <;> simp [zeroRays, Fin.exists_fin_succ, ray, chartCone, chartPos, curveSouth,
+    curveSouthPos, boundaryRay, insertNth_one_eq, insertNth_two_eq]
+
+/-- The only cones containing the `k`-th boundary ray are the two charts of the `k`-th curve. -/
+theorem chartCone_ray_eq_boundary (k c : Fin 6) (l : Fin 3)
+    (h : ray (chartCone c) l = ![boundaryRay k 0, boundaryRay k 1, 1]) :
+    (c = curveNorth k ∧ l = ![1,1,0,0,2,2] k) ∨ (c = curveSouth k ∧ l = ![2,0,0,1,1,2] k) := by
+  revert h
+  fin_cases k <;> fin_cases c <;> fin_cases l <;> decide
+
+/-- A face point on the `k`-th boundary curve is in the range of the curve map. -/
+theorem facePoint_mem_range_curveMap (k c : Fin 6) (y : C2)
+    (h : ![boundaryRay k 0, boundaryRay k 1, 1] ∈
+      zeroRays (chartCone c, Fin.insertNth (chartPos c) 0 y)) :
+    ∃ p, curveMap k p = facePoint (chartCone c) (chartPos c) (chartPos_spec c) y := by
+  obtain ⟨l, hl0, hl⟩ := h
+  rcases chartCone_ray_eq_boundary k c l hl with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+  · refine ⟨projectiveNorth (y (curveNorthPos k)), ?_⟩
+    rw [curveMap_north, curveNorthPt]
+    congr 1
+    funext j
+    fin_cases k <;> fin_cases j <;>
+      simp [curveNorth, curveNorthPos, chartPos, insertNth_one_eq, insertNth_two_eq] at hl0 ⊢ <;>
+      first | rfl | exact hl0.symm
+  · refine ⟨projectiveSouth (y (curveSouthPos k)), ?_⟩
+    rw [curveMap_south, curveSouthPt]
+    congr 1
+    funext j
+    fin_cases k <;> fin_cases j <;>
+      simp [curveSouth, curveSouthPos, chartPos, insertNth_one_eq, insertNth_two_eq] at hl0 ⊢ <;>
+      first | rfl | exact hl0.symm
+
+theorem range_curveMap (k : Fin 6) : range (curveMap k) = boundaryCurve k := by
+  ext s
+  constructor
+  · rintro ⟨p, rfl⟩
+    rcases mem_range_projectiveNorth_or_south p with ⟨z, rfl⟩ | ⟨w, rfl⟩
+    · rw [curveMap_north]; exact curveNorthPt_mem k z
+    · rw [curveMap_south]; exact curveSouthPt_mem k w
+  · intro hs
+    have hs' := (blowupInv_blowupMap s).symm
+    unfold blowupInv at hs'
+    rw [hs'] at hs ⊢
+    exact facePoint_mem_range_curveMap k _ _ hs
+
+theorem isClosedEmbedding_curveMap [ModelHypotheses] (k : Fin 6) : IsClosedEmbedding (curveMap k) :=
+  (continuous_curveMap k).isClosedEmbedding (curveMap_injective k)
+
+def boundaryParam [ModelHypotheses] (k : Fin 6) : CP 1 ≃ₜ boundaryCurve k :=
+  (isClosedEmbedding_curveMap k).isEmbedding.toHomeomorph.trans (Homeomorph.setCongr (range_curveMap k))
+
+theorem boundaryParam_val [ModelHypotheses] (k : Fin 6) (p : CP 1) :
+    (boundaryParam k p).1 = curveMap k p := rfl
+
+set_option linter.unusedVariables false in
+theorem boundaryParam_character [ModelHypotheses] (k : Fin 6) (z : ℂ) (hz : z≠0) :
+  surfaceCharacter (boundaryCharacter k)
+    (boundaryParam k (Projectivization.mk ℂ ![z,1] (by
+      intro h; have := congrFun h 1; simp at this))).1.1 = z := by
+  rw [boundaryParam_val]
+  have : (Projectivization.mk ℂ ![z,1] (by intro h; have := congrFun h 1; simp at this) : CP 1) =
+      projectiveNorth z := rfl
+  rw [this, curveMap_north]
+  show charValue _ _ = z
+  fin_cases k <;> simp [charValue, pair, ray, Fin.prod_univ_three, Fin.sum_univ_three,
+    insertNth_one_eq, insertNth_two_eq, cons_zero_two, boundaryCharacter, chartCone, chartPos,
+    curveNorth, curveNorthPos]
+
+def lineParam [ModelHypotheses] : C(CP 1,S) := (surfaceBlowupHomeo.symm : C(BlowupThree,S)).comp genericLineBlowup
+def lineClass [ModelHypotheses] : H S 2 := Hmap lineParam 2 projectiveLineClass
+def boundaryFundamentalClass [ModelHypotheses] (k : Fin 6) : H S 2 :=
+  Hmap (⟨fun z => (boundaryParam k z).1,by fun_prop⟩ : C(CP 1,S)) 2 projectiveLineClass
+def surfaceGenerator [ModelHypotheses] : Fin 4 → H S 2 :=
+  ![lineClass,boundaryFundamentalClass 0,boundaryFundamentalClass 2,boundaryFundamentalClass 4]
+
+def boundaryCurveMap [ModelHypotheses] (k : Fin 6) : C(CP 1,S) := ⟨fun z => (boundaryParam k z).1,by fun_prop⟩
+
+theorem boundaryCurveMap_apply [ModelHypotheses] (k : Fin 6) (p : CP 1) :
+    boundaryCurveMap k p = curveMap k p := rfl
+
+/-! ### Holomorphic maps -/
+
+/-- The class of an analytic nonvanishing vector-valued function is holomorphic into `ℙ¹`. -/
+theorem contMDiffAt_projMk {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {V : E → Fin 2 → ℂ} {x₀ : E} (hV : AnalyticAt ℂ V x₀) (h : ∀ x, V x ≠ 0) :
+    ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,ℂ) ω (fun x => (Projectivization.mk ℂ (V x) (h x) : CP 1)) x₀ := by
+  have hV0 : AnalyticAt ℂ (fun x => V x 0) x₀ := (analyticAt_pi_iff.mp hV) 0
+  have hV1 : AnalyticAt ℂ (fun x => V x 1) x₀ := (analyticAt_pi_iff.mp hV) 1
+  by_cases h1 : V x₀ 1 ≠ 0
+  · have hev : (fun x => (Projectivization.mk ℂ (V x) (h x) : CP 1)) =ᶠ[𝓝 x₀]
+        fun x => projectiveNorth (V x 0 / V x 1) := by
+      filter_upwards [hV1.continuousAt.eventually_ne h1] with x hx
+      exact (projMk_eq_projectiveNorth_iff (h x) _).mpr ⟨hx, rfl⟩
+    refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
+    exact projectiveLineCharts_standard.1.contMDiffAt.comp x₀ ((hV0.div hV1 h1).contDiffAt.contMDiffAt)
+  · have h0 : V x₀ 0 ≠ 0 := by
+      intro h0
+      apply h x₀
+      funext j
+      fin_cases j
+      · exact h0
+      · exact not_not.mp h1
+    have hev : (fun x => (Projectivization.mk ℂ (V x) (h x) : CP 1)) =ᶠ[𝓝 x₀]
+        fun x => projectiveSouth (V x 1 / V x 0) := by
+      filter_upwards [hV0.continuousAt.eventually_ne h0] with x hx
+      exact (projMk_eq_projectiveSouth_iff (h x) _).mpr ⟨hx, rfl⟩
+    refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
+    exact projectiveLineCharts_standard.2.2.1.contMDiffAt.comp x₀
+      ((hV1.div hV0 h0).contDiffAt.contMDiffAt)
+
+/-- A map out of the projective line is holomorphic when it is holomorphic in both affine charts. -/
+theorem contMDiff_of_projectiveCharts {M : Type} [TopologicalSpace M] {H : Type}
+    [TopologicalSpace H] {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {I : ModelWithCorners ℂ E H} [ChartedSpace H M] {f : CP 1 → M}
+    (hN : ContMDiff 𝓘(ℂ,ℂ) I ω (f ∘ projectiveNorth)) (hS : ContMDiff 𝓘(ℂ,ℂ) I ω (f ∘ projectiveSouth)) :
+    ContMDiff 𝓘(ℂ,ℂ) I ω f := by
+  intro p
+  have hNa : northChart ∈ atlas ℂ (CP 1) := Or.inl rfl
+  have hSa : southChart ∈ atlas ℂ (CP 1) := Or.inr rfl
+  rcases mem_range_projectiveNorth_or_south p with hp | hp
+  · rw [← northChart_source] at hp
+    have hev : f =ᶠ[𝓝 p] (f ∘ projectiveNorth) ∘ northChart := by
+      filter_upwards [northChart.open_source.mem_nhds hp] with q hq
+      rw [northChart_source] at hq
+      obtain ⟨z, rfl⟩ := hq
+      simp [northChart_projectiveNorth]
+    refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
+    exact (hN _).comp p ((contMDiffOn_of_mem_maximalAtlas
+      (IsManifold.subset_maximalAtlas (n := ω) hNa)).contMDiffAt (northChart.open_source.mem_nhds hp))
+  · rw [← southChart_source] at hp
+    have hev : f =ᶠ[𝓝 p] (f ∘ projectiveSouth) ∘ southChart := by
+      filter_upwards [southChart.open_source.mem_nhds hp] with q hq
+      rw [southChart_source] at hq
+      obtain ⟨z, rfl⟩ := hq
+      simp [southChart_projectiveSouth]
+    refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
+    exact (hS _).comp p ((contMDiffOn_of_mem_maximalAtlas
+      (IsManifold.subset_maximalAtlas (n := ω) hSa)).contMDiffAt (southChart.open_source.mem_nhds hp))
+
+/-- A face chart parametrization is holomorphic. -/
+theorem contMDiff_facePoint [ModelHypotheses] (σ : Tri) (i : Fin 3) (hi : ray σ i = ![0,0,1]) :
+    ContMDiff 𝓘(ℂ,C2) 𝓘(ℂ,C2) ω (facePoint σ i hi) := by
+  have := contMDiffOn_symm_of_mem_maximalAtlas (I := 𝓘(ℂ,C2)) (n := ω)
+    (IsManifold.subset_maximalAtlas (surfaceMonomialChart_atlas σ i hi))
+  rw [surfaceMonomialChart_target, contMDiffOn_univ] at this
+  have heq : facePoint σ i hi = (surfaceMonomialChart σ i hi).symm :=
+    funext fun y => (surfaceMonomialChart_symm_apply σ i hi y).symm
+  rw [heq]
+  exact this
+
+/-- A projective character map into `ℙ¹` is holomorphic. -/
+theorem contMDiff_projCharMap [ModelHypotheses] {A : Fin 2 → N} (hA : SurfaceAdmissible A) :
+    ContMDiff 𝓘(ℂ,C2) 𝓘(ℂ,ℂ) ω (projCharMap A hA) := by
+  intro s₀
+  obtain ⟨⟨σ, i⟩, hi, hs₀⟩ := exists_facePoint s₀
+  obtain ⟨κ, hκ⟩ := hA σ i hi
+  have hsrc : s₀ ∈ (surfaceMonomialChart σ i hi).source := by
+    rw [surfaceMonomialChart_source]; exact hs₀
+  have heq : projCharMap A hA =ᶠ[𝓝 s₀] fun s => (Projectivization.mk ℂ
+      (projChar A κ (σ, Fin.insertNth i 0 (surfaceMonomialChart σ i hi s))) (projChar_ne_zero _ _ _) : CP 1) := by
+    filter_upwards [(surfaceMonomialChart σ i hi).open_source.mem_nhds hsrc] with s hs
+    rw [surfaceMonomialChart_source] at hs
+    obtain ⟨y, rfl⟩ := hs
+    rw [surfaceMonomialChart_facePoint, projCharMap_facePoint hA σ i hi hκ]
+  refine ContMDiffAt.congr_of_eventuallyEq ?_ heq
+  have hG : ContMDiffAt 𝓘(ℂ,C2) 𝓘(ℂ,ℂ) ω (fun y : C2 => (Projectivization.mk ℂ
+      (projChar A κ (σ, Fin.insertNth i 0 y)) (projChar_ne_zero _ _ _) : CP 1))
+      (surfaceMonomialChart σ i hi s₀) :=
+    contMDiffAt_projMk ((analyticAt_projChar A σ hκ _).comp (analyticAt_insertNth_zero i _)) _
+  exact hG.comp s₀ ((contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas (n := ω)
+    (surfaceMonomialChart_atlas σ i hi))).contMDiffAt
+    ((surfaceMonomialChart σ i hi).open_source.mem_nhds hsrc))
+
+def HolomorphicEmbedding [ModelHypotheses] (c : C(CP 1,S)) : Prop :=
+  ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω c ∧ IsClosedEmbedding c ∧
+  ∀ p, Function.Injective (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) c p)
+
+/-- A holomorphic map of the projective line with a holomorphic left inverse is a holomorphic
+embedding. -/
+theorem holomorphicEmbedding_of_leftInverse [ModelHypotheses] (c : C(CP 1,S))
+    (hc : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω c) (g : S → CP 1) (hg : ContMDiff 𝓘(ℂ,C2) 𝓘(ℂ,ℂ) ω g)
+    (hgc : ∀ p, g (c p) = p) : HolomorphicEmbedding c := by
+  have hinj : Function.Injective c := Function.LeftInverse.injective hgc
+  refine ⟨hc, c.continuous.isClosedEmbedding hinj, fun p => ?_⟩
+  have hcomp : mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) (g ∘ c) p =
+      (mfderiv 𝓘(ℂ,C2) 𝓘(ℂ,ℂ) g (c p)).comp (mfderiv 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) c p) :=
+    mfderiv_comp p (hg.mdifferentiableAt (by decide)) (hc.mdifferentiableAt (by decide))
+  have hid : g ∘ c = id := funext hgc
+  rw [hid, mfderiv_id] at hcomp
+  intro v w hvw
+  have := congrArg (mfderiv 𝓘(ℂ,C2) 𝓘(ℂ,ℂ) g (c p)) hvw
+  have hv := congrArg (fun L => L v) hcomp
+  have hw := congrArg (fun L => L w) hcomp
+  simp only [ContinuousLinearMap.id_apply] at hv hw
+  rw [hv, hw]
+  exact this
+
+theorem contMDiff_curveNorthPt [ModelHypotheses] (k : Fin 6) :
+    ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω (curveNorthPt k) := by
+  refine (contMDiff_facePoint _ _ _).comp (ContDiff.contMDiff ?_)
+  refine contDiff_pi.mpr fun j => ?_
+  split_ifs
+  · exact contDiff_id
+  · exact contDiff_const
+
+theorem contMDiff_curveSouthPt [ModelHypotheses] (k : Fin 6) :
+    ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω (curveSouthPt k) := by
+  refine (contMDiff_facePoint _ _ _).comp (ContDiff.contMDiff ?_)
+  refine contDiff_pi.mpr fun j => ?_
+  split_ifs
+  · exact contDiff_id
+  · exact contDiff_const
+
+theorem contMDiff_curveMap [ModelHypotheses] (k : Fin 6) :
+    ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω (curveMap k) := by
+  refine contMDiff_of_projectiveCharts ?_ ?_
+  · have : curveMap k ∘ projectiveNorth = curveNorthPt k := funext (curveMap_north k)
+    rw [this]; exact contMDiff_curveNorthPt k
+  · have : curveMap k ∘ projectiveSouth = curveSouthPt k := funext (curveMap_south k)
+    rw [this]; exact contMDiff_curveSouthPt k
+
+theorem boundaryCurve_holomorphic [ModelHypotheses] (k : Fin 6) : HolomorphicEmbedding (boundaryCurveMap k) := by
+  refine holomorphicEmbedding_of_leftInverse _ ?_ (projCharMap _ (blowupChar_admissible (freeLine k)))
+    (contMDiff_projCharMap _) fun p => ?_
+  · exact contMDiff_curveMap k
+  · exact curveMap_freeLine k p
+
+/-- The coordinate pair `(p_{a+1}, p_{a+2})` of the line vector. -/
+def linePairVec (v : Fin 2 → ℂ) (a : Fin 3) : Fin 2 → ℂ := ![lineVector v (a+1),lineVector v (a+2)]
+
+theorem linePairVec_ne_zero {v : Fin 2 → ℂ} (hv : v ≠ 0) (a : Fin 3) : linePairVec v a ≠ 0 :=
+  linePair_ne_zero hv a
+
+theorem genericLineBlowup_line {v : Fin 2 → ℂ} (hv : v ≠ 0) (a : Fin 3) :
+    (genericLineBlowup (Projectivization.mk ℂ v hv)).1.2 a =
+      Projectivization.mk ℂ (linePairVec v a) (linePairVec_ne_zero hv a) :=
+  projMk_pair_rep' _ _ (genericLinePoint_mk hv) _ _ _ _
+
+/-- An affine chart of the projective line on the class of a vector. -/
+theorem lineChart_projMk (c : Fin 6) {W : Fin 2 → ℂ} (hW : W ≠ 0) (h : W (sideIndex c) ≠ 0) :
+    lineChart c (Projectivization.mk ℂ W hW) = W (otherIndex c) / W (sideIndex c) := by
+  unfold lineChart sideIndex otherIndex at *
+  split_ifs at * with hc
+  · rw [(projMk_eq_projectiveNorth_iff hW _).mpr ⟨h, rfl⟩, northChart_projectiveNorth]
+  · rw [(projMk_eq_projectiveSouth_iff hW _).mpr ⟨h, rfl⟩, southChart_projectiveSouth]
+
+/-- The generic line, read in an affine chart of the projective line, is holomorphic. -/
+theorem contMDiffAt_lineParam_chart [ModelHypotheses] {v : ℂ → Fin 2 → ℂ} (hv : ContDiff ℂ ω v)
+    (hv0 : ∀ z, v z ≠ 0) (z₀ : ℂ) :
+    ContMDiffAt 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω
+      (fun z => blowupInv (genericLineBlowup (Projectivization.mk ℂ (v z) (hv0 z)))) z₀ := by
+  set b := fun z => genericLineBlowup (Projectivization.mk ℂ (v z) (hv0 z))
+  have hb : Continuous b := genericLineBlowup.continuous.comp (continuous_projMk hv.continuous _)
+  set c := blowupRegionIndex (b z₀)
+  have hreg : ∀ᶠ z in 𝓝 z₀, b z ∈ blowupRegion c :=
+    hb.continuousAt.preimage_mem_nhds ((isOpen_blowupRegion c).mem_nhds (mem_blowupRegionIndex _))
+  let W : ℂ → Fin 2 → Fin 2 → ℂ := fun z k => linePairVec (v z) (chartLine c k)
+  have hWne : ∀ z k, W z k ≠ 0 := fun z k => linePairVec_ne_zero (hv0 z) _
+  have hWline : ∀ z k, (b z).1.2 (chartLine c k) = Projectivization.mk ℂ (W z k) (hWne z k) :=
+    fun z k => genericLineBlowup_line (hv0 z) _
+  have hside : ∀ z, b z ∈ blowupRegion c → ∀ k, W z k (sideIndex c) ≠ 0 := by
+    intro z hz k
+    have := hz k
+    rw [mem_lineChart_source, hWline, Ne, rep_projMk_eq_zero_iff] at this
+    exact this
+  let G : ℂ → C2 := fun z k => W z k (otherIndex c) / W z k (sideIndex c)
+  have hev : (fun z => blowupInv (b z)) =ᶠ[𝓝 z₀]
+      fun z => facePoint (chartCone c) (chartPos c) (chartPos_spec c) (G z) := by
+    filter_upwards [hreg] with z hz
+    rw [blowupInv_eq_of_mem c _ hz]
+    congr 1
+    funext k
+    unfold blowupCoords
+    rw [hWline, lineChart_projMk c _ (hside z hz k)]
+  refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
+  refine (contMDiff_facePoint _ _ _).contMDiffAt.comp z₀ (ContDiffAt.contMDiffAt ?_)
+  refine contDiffAt_pi.mpr fun k => ?_
+  have hv0' : ContDiff ℂ ω fun z => v z 0 := contDiff_pi.mp hv 0
+  have hv1' : ContDiff ℂ ω fun z => v z 1 := contDiff_pi.mp hv 1
+  have hpair : ∀ a : Fin 3, ContDiff ℂ ω fun z => linePairVec (v z) a := by
+    intro a
+    refine contDiff_pi.mpr fun j => ?_
+    fin_cases a <;> fin_cases j <;> simp [linePairVec, lineVector] <;>
+      first | exact hv0' | exact hv1' | exact hv0'.neg.sub hv1'
+  have hWc : ContDiff ℂ ω fun z => W z k := hpair (chartLine c k)
+  exact ((contDiff_pi.mp hWc) _).contDiffAt.div ((contDiff_pi.mp hWc) _).contDiffAt
+    (hside z₀ (mem_blowupRegionIndex _) k)
+
+theorem contMDiff_lineParam [ModelHypotheses] : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,C2) ω lineParam := by
+  refine contMDiff_of_projectiveCharts (fun z₀ => ?_) (fun z₀ => ?_)
+  · have := contMDiffAt_lineParam_chart (v := fun z => ![z,1])
+      (contDiff_pi.mpr fun j => by fin_cases j <;> simp <;> fun_prop)
+      (fun z h => by have := congrFun h 1; simp at this) z₀
+    exact this
+  · have := contMDiffAt_lineParam_chart (v := fun z => ![1,z])
+      (contDiff_pi.mpr fun j => by fin_cases j <;> simp <;> fun_prop)
+      (fun z h => by have := congrFun h 0; simp at this) z₀
+    exact this
+
+/-- The exceptional coordinate `ℓ₂ = [p₀ : p₁]` inverts the generic line. -/
+theorem lineParam_line_two [ModelHypotheses] (p : CP 1) :
+    projCharMap _ (blowupChar_admissible 2) (lineParam p) = p := by
+  show (blowupMap (blowupInv (genericLineBlowup p))).1.2 2 = p
+  rw [blowupMap_blowupInv]
+  conv_lhs => rw [← projMk_rep p]
+  rw [genericLineBlowup_line]
+  conv_rhs => rw [← projMk_rep p]
+  rw [projMk_eq_projMk_iff]
+  intro a b
+  fin_cases a <;> fin_cases b <;> simp [linePairVec, lineVector] <;> ring
+
+theorem lineParam_holomorphic [ModelHypotheses] : HolomorphicEmbedding lineParam :=
+  holomorphicEmbedding_of_leftInverse _ contMDiff_lineParam _ (contMDiff_projCharMap _)
+    lineParam_line_two
 
 end Geometry.Toric.A2

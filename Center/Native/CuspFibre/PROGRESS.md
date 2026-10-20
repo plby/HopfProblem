@@ -36,6 +36,12 @@ commit, update this file and the receipt.
 - N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — 600b1446
 - N51 `Lib/Topology/Sheaves/OpenRestriction/SingletonComplement.lean` — (commit titled 'local sheaf isomorphism for a singleton complement')
 
+Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fibre-2` from
+`center/native @ 75930f3b`; ledger now `0cfc9b00…`, the re-frozen amendment of N47, GO):
+- N07 `Lib/Geometry/Toric/A2/Surface.lean` (+ helper module `ChartTransition.lean`) — commits
+  90a3a1c5 and the one titled 'parametrize the boundary curves and the generic line
+  holomorphically'; all 41 outputs.
+
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
   4c5b773d, d2bd600c, feba71bd, 72c4e498; helpers listed in the receipt). Missing:
@@ -80,7 +86,11 @@ commit, update this file and the receipt.
   `canonicalConstantEvaluation_bijective_of_pullback_isIso` and
   `derivedStalkEvaluation_isIso_of_local_lift_kill`; `_closed` by uniqueness.
 
-## Next (in this order)
+## Next (in this order; second seat)
+- N08 (`Lib/Geometry/Toric/A2/Divisors.lean`, 55 outputs), then N09, N10, … in ledger order;
+  N47 (amended, unfenced), N48 and the rest of N32 when reached.
+
+## Next (first seat's plan, kept for reference)
 - N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest
   of N47 (under the proposed instances), N48, the rest of B32.
 - N26 (`Lib/Geometry/Toric/A2/PositivePart.lean`, 21 outputs, all dependencies available) is the
@@ -89,24 +99,6 @@ commit, update this file and the receipt.
   then N49–N52.
 
 ## Deferred (not returned)
-- N07 (B07): PARTIAL — `Lib/Geometry/Toric/A2/Surface.lean` (commit titled 'projective spaces,
-  blowup transitions and boundary data of the marked divisor') holds 14 of the 41 outputs:
-  `CP`, `topologyCP`, `BlowupThree`, `blowupTransition`, `blowupTransitionInv`,
-  `blowupTransition_inverse`, `boundaryRay`, `boundaryCurve`, `surfaceCharacter`,
-  `boundaryCharacter`, `C2`, `projectiveNorth`, `projectiveSouth`, `projectiveNorthSouth`.
-  Not yet done (27): `surfaceBlowupHomeo`, `boundaryParam`, `surfaceBlowupHomeo_torus`,
-  `squareProjectiveLine` (needs the nonvanishing of `![…, 1 - max …]` and continuity into the
-  coinduced topology), `projectiveLineClass` (the pushed fundamental square chain is a cycle:
-  the boundary of the square maps to `[1:0]`), `genericLinePoint`, `genericLineBlowup`,
-  `lineParam`, `lineClass`, `boundaryFundamentalClass`, `surfaceGenerator`,
-  `boundaryParam_character`, the six chart/manifold instances (`surfaceComplexCharts`,
-  `surfaceComplexManifold`, `projectiveLineComplexCharts`, `projectiveLineComplexManifold`,
-  `capComplexCharts`, `capComplexManifold`), `surfaceMonomialChart` (+ `_value`, `_atlas`),
-  `projectiveLineCharts_standard`, `boundaryCurveMap`, `HolomorphicEmbedding` (must come after
-  the chart instances: its signature uses them), `boundaryCurve_holomorphic`,
-  `lineParam_holomorphic`, `capCharts_monomial`. No mathematical or interface obstacle found;
-  the remaining outputs are the blowup atlas and the analytic structures. All nodes depending
-  on N07 wait.
 - N26 (B26): not started; 21 outputs (manifold-with-corners structure on the positive part and
   an inward corner field); its ledger imports `Collapse` and `PolarSurface` do not exist yet
   (N11, N10), only `Model` does.

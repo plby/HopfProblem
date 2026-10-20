@@ -409,3 +409,64 @@ environment triple; the package-checkout guard reported no change.
   `opaque`) over the new modules: empty. `git diff --check`: empty.
 - `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
   `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Second seat (`stage6-cusp-fibre-2`)
+
+Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
+`/home/goblin/hopf-stage6-cusp-fibre-2`, branch `seat/stage6-cusp-fibre-2` from `center/native`.
+
+### Preconditions
+
+- `git rev-parse HEAD` before editing: `75930f3bca77786819d804379750543b72308c51` (equals the
+  handoff head).
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_LEDGER.md`:
+  `0cfc9b0061c5b2df6fe747b0d9b0b53a2bd65a9b7eff3c471a53857beea07201`. The manifest names the
+  first frozen hash `74151c7237587528aa633966adfba9e13713596082b989e8f5e07aa6d833b118`; node N47
+  was amended at Stage 5 (its four signatures gained `[T2Space X] [T1Space Y]`, the return
+  proposed by the first seat), everything outside N47 byte-identical. The coordinator reported
+  the independent re-freeze of the amended ledger as GO (hash `0cfc9b00…`, at HEAD 75930f3b,
+  review appended to `CENTER_NATIVE_CUSP_FIBRE_LEDGER_REVIEW.md`); N47, N48 and the remainder
+  of N32 are therefore unfenced and taken in ledger order.
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_TEXTBOOK.md`:
+  `c773ab0a748adb29fae4aafab3dfe4ed982fadd89db2130e976626509cbac7fb` (equals the handoff hash).
+- Toolchain: Lean v4.33.0 through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh`.
+
+### B07 — N07, six-ray surface and blowup atlas (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/Surface.lean` (legacy header; imports beyond the ledger's:
+  `Lib.Geometry.Toric.A2.ChartTransition`, `Lib.Geometry.Toric.A2.LocalTopology`,
+  `Mathlib.Geometry.Manifold.{IsManifold.Basic, ContMDiff.Atlas, MFDeriv.SpecificFunctions}`).
+  New FREE helper module `Lib/Geometry/Toric/A2/ChartTransition.lean` (imported from `Lib.lean`;
+  no project constants): dual bases of the cones (`dualChar`), the chart transition theorem
+  `chart_eq_chart_dual` (a chart point whose vanishing rays are rays of `τ` lies in `chart τ`,
+  with the dual characters of `τ` as coordinates), analyticity of characters, multiplicativity
+  `charValue_add`, and the normalized character vectors `projChar`.
+- Outputs: all 41 public declarations of N07, the remaining 27 added at this boundary
+  (`surfaceBlowupHomeo`, `boundaryParam`, `surfaceBlowupHomeo_torus`, `squareProjectiveLine`,
+  `projectiveLineClass`, `genericLinePoint`, `genericLineBlowup`, `lineParam`, `lineClass`,
+  `boundaryFundamentalClass`, `surfaceGenerator`, `boundaryParam_character`, the six chart and
+  manifold instances, `surfaceMonomialChart` (+ `_value`, `_atlas`), `projectiveLineCharts_standard`,
+  `boundaryCurveMap`, `HolomorphicEmbedding`, `boundaryCurve_holomorphic`, `lineParam_holomorphic`,
+  `capCharts_monomial`). Choices where the ledger leaves a body open:
+  - `surfaceBlowupHomeo`: the projective character maps `[χ^{(1,1,0)} : χ^{(1,0,0)} : 1]` and
+    `ℓᵢ = [χ^{a_{i+1}} : χ^{a_{i+2}}]`, normalized in each chart at a character minimal on its rays;
+    inverse on the six affine regions `{ℓ_a, ℓ_b in fixed affine charts}` of `Bl₃ℙ²` by the face
+    charts; that a point whose image lies in the `c`-th region lies in the `c`-th face chart is a
+    finite check on rays (`ray_mem_chartCone`, by `decide`).
+  - `surfaceMonomialChart σ i hi`: the inverse of the open embedding
+    `y ↦ chart σ (Fin.insertNth i 0 y)`; the atlas of `S` is the set of these, `chartAt` a chosen one.
+  - `projectiveLineComplexCharts`: the inverses of `projectiveNorth` and `projectiveSouth`.
+  - `capComplexCharts`: the atlas of all open partial homeomorphisms whose inverse is the monomial
+    chart map `capMk ∘ chart σ` on a target inside the tube; transitions are chart transitions
+    after a translation (`analyticAt_capChart_capChartMap`).
+  - `boundaryParam k`: `[z : 1]` and `[1 : w]` go to the two face charts of the cones containing
+    the `k`-th ray; it is a homeomorphism onto the curve (closed embedding of the compact `ℙ¹`).
+  - `squareProjectiveLine` maps the boundary of the square to `[1 : 0]`; the cycle condition is
+    `squareChain_boundary` for the corresponding based square.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Surface` — `Build completed successfully
+  (8750 jobs)`, no warnings in the two modules.
+- Consumer probe `scratch/probe_N07.lean`: every theorem and definition statement of the ledger
+  block re-elaborated verbatim against the declarations (38 statements, the three `abbrev`s are
+  verbatim in the file); `#print axioms` of all 41 outputs within
+  `[propext, Classical.choice, Quot.sound]` (`boundaryRay`, `boundaryCharacter`: `[propext]`)
+  (`scratch/b07.log`).
