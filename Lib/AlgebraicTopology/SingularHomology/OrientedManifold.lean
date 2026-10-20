@@ -979,6 +979,173 @@ theorem fundamentalClass_unique (n : ℕ) (X : TopCat.{0}) [T2Space X] [SecondCo
 
 end FundamentalClass
 
+/-! ## The degree of a covering on fundamental classes
+
+For a covering `p : X → Y` of degree `m` of closed connected oriented manifolds preserving the
+local orientations, `p_*[X] = m [Y]`: over `y`, the fibre `F = p⁻¹(y)` is finite, the class
+`[X]|_(X, X ∖ F)` is the sum of the images of the local generators at the points of `F` through
+sheets (Lemma 3.27 for the compact set `F`), and each of them maps to the local generator at `y`. -/
+
+section CoverDegree
+
+open ManifoldOrientation
+
+/-- Restriction after a map of pairs is the map of pairs into the smaller pair. -/
+theorem restriction_relativeHomologyMap_apply {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) {A : Set X} {B B' : Set Y} (hB : B ⊆ B') (hf : Set.MapsTo f A B) (n : ℕ)
+    (a : RelativeHomology X A n) :
+    restriction hB n (relativeHomologyMap f hf n a) = relativeHomologyMap f (hf.mono_right hB) n a := by
+  rw [restriction_relativeHomologyMap f (subset_refl A) hB hf (hf.mono_right hB) n a,
+    restriction_refl, LinearMap.id_apply]
+
+/-- The class of `H_n(X, ∅)` of the fundamental class restricts to the local generators. -/
+theorem restriction_fundamentalClass (n : ℕ) (X : TopCat.{0}) [T2Space X] [SecondCountableTopology X]
+    [ChartedSpace (Fin n → ℝ) X] [CompactSpace X] [ConnectedSpace X] (o : Orientation X n) (x : X) :
+    restriction (Set.empty_subset ({x}ᶜ)) n (relativeHomologyEquivOfEmpty X n (fundamentalClass n X o)) =
+      orientationClass o x := by
+  rw [← relativeHomologyEquiv_absoluteRestriction, fundamentalClass_local]
+  rfl
+
+theorem relativeHomologyEquivOfEmpty_nsmul (X : TopCat.{0}) (n m : ℕ) (z : Hom X n) :
+    relativeHomologyEquivOfEmpty X n (m • z) = m • relativeHomologyEquivOfEmpty X n z :=
+  map_nsmul (relativeHomologyEquivOfEmpty X n) m z
+
+/-- Two classes of a closed oriented manifold with the same local restrictions are equal. -/
+theorem eq_of_restriction_eq (n : ℕ) (X : TopCat.{0}) [T2Space X] [ChartedSpace (Fin n → ℝ) X]
+    [CompactSpace X] (z w : Hom X n)
+    (h : ∀ x : X, restriction (Set.empty_subset ({x}ᶜ)) n (relativeHomologyEquivOfEmpty X n z) =
+      restriction (Set.empty_subset ({x}ᶜ)) n (relativeHomologyEquivOfEmpty X n w)) : z = w := by
+  let := euclideanChartedSpace n X
+  apply (relativeHomologyEquivOfEmpty X n).injective
+  exact (localToGlobal_empty (n := n) (M := X)).eq_of_pointRestriction_eq fun x _ => h x
+
+/-- A covering map from a compact space to a `T₁` space has finite fibres. -/
+theorem finite_fiber {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X]
+    [T1Space Y] {p : X → Y} (hp : IsCoveringMap p) (y : Y) : {x | p x = y}.Finite := by
+  have hc : IsCompact {x | p x = y} := (isClosed_singleton.preimage hp.continuous).isCompact
+  exact hc.finite (IsDiscrete.of_openPartialHomeomorph p (fun _ h => h)
+    fun x _ => ⟨coverSheet hp x, mem_coverSheet hp x, (coverSheet_eq hp x).symm⟩)
+
+variable (n : ℕ) {X Y : TopCat.{0}} [T2Space X] (p : X ⟶ Y) (hp : IsCoveringMap p)
+
+omit [T2Space X] in
+/-- A sheet at a point of the fibre over `y` meets the fibre only in that point. -/
+theorem coverSheet_mapsTo_compl_fiber {y : Y} (x : X) (hx : p x = y) :
+    Set.MapsTo (subtypeInclusion (coverSheet hp x).source)
+      ({(⟨x, mem_coverSheet hp x⟩ : (coverSheet hp x).source)}ᶜ) ({z : X | p z = y}ᶜ) := by
+  intro v hv hpv
+  apply hv
+  rw [Set.mem_singleton_iff]
+  exact Subtype.ext (coverSheet_injOn hp x v.2 (mem_coverSheet hp x) (hpv.trans hx.symm))
+
+/-- The local class at `x` of the fibre, carried to `H_n(X, X ∖ F)` through the sheet at `x`. -/
+def fiberClass {y : Y} (c : ∀ x : X, RelativeHomology X ({x}ᶜ) n) (x : X) (hx : p x = y) :
+    RelativeHomology X ({z : X | p z = y}ᶜ) n :=
+  relativeHomologyMap (subtypeInclusion (coverSheet hp x).source)
+    (coverSheet_mapsTo_compl_fiber p hp x hx) n
+    ((sheetInclusionEquiv (coverSheet hp x).open_source ⟨x, mem_coverSheet hp x⟩ n).symm (c x))
+
+theorem pointRestriction_fiberClass_self {y : Y} (c : ∀ x : X, RelativeHomology X ({x}ᶜ) n)
+    (x : X) (hx : p x = y) (hx' : x ∉ ({z : X | p z = y}ᶜ)) :
+    pointRestriction hx' n (fiberClass n p hp c x hx) = c x := by
+  rw [fiberClass, pointRestriction, restriction_relativeHomologyMap_apply]
+  exact (sheetInclusionEquiv (coverSheet hp x).open_source ⟨x, mem_coverSheet hp x⟩ n).apply_symm_apply _
+
+theorem pointRestriction_fiberClass_ne {y : Y} (c : ∀ x : X, RelativeHomology X ({x}ᶜ) n)
+    (x : X) (hx : p x = y) (x' : X) (hx' : x' ∉ ({z : X | p z = y}ᶜ)) (hne : x ≠ x') :
+    pointRestriction hx' n (fiberClass n p hp c x hx) = 0 := by
+  have hx'' : p x' = y := not_not.mp hx'
+  have hV : Set.MapsTo (subtypeInclusion (coverSheet hp x).source) Set.univ ({x'}ᶜ) := by
+    intro v _ hv
+    apply hne
+    rw [Set.mem_singleton_iff] at hv
+    have hvx := coverSheet_injOn hp x v.2 (mem_coverSheet hp x)
+      (by rw [show (v : X) = x' from hv, hx'', hx])
+    rw [← hvx, show (v : X) = x' from hv]
+  rw [fiberClass, pointRestriction, restriction_relativeHomologyMap_apply]
+  have := relativeHomology_subsingleton_of_univ (X := (coverSheet hp x).source) n
+  refine (relativeHomologyMap_comp_apply (ContinuousMap.id _) (subtypeInclusion _)
+    (Set.mapsTo_univ _ _) hV (fun v _ => hV (Set.mem_univ v)) n _).symm.trans ?_
+  rw [Subsingleton.elim (relativeHomologyMap (ContinuousMap.id _) (Set.mapsTo_univ _ _) n _) 0,
+    map_zero]
+
+theorem relativeHomologyMap_fiberClass {y : Y} (c : ∀ x : X, RelativeHomology X ({x}ᶜ) n) (x : X)
+    (hx : p x = y) (hmaps : Set.MapsTo p.hom ({z : X | p z = y}ᶜ) ({y}ᶜ)) :
+    relativeHomologyMap p.hom hmaps n (fiberClass n p hp c x hx) =
+      sheetLocalMap p.hom (coverSheet hp x).open_source (coverSheet_injOn hp x)
+        ⟨x, mem_coverSheet hp x⟩ hx n (c x) := by
+  rw [fiberClass, relativeHomologyMap_comp_apply _ _ _ _
+    (sheetMap_mapsTo p.hom (coverSheet_injOn hp x) ⟨x, mem_coverSheet hp x⟩ hx)]
+  rfl
+
+variable [T2Space Y] [SecondCountableTopology X] [SecondCountableTopology Y]
+  [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+  [CompactSpace X] [CompactSpace Y] [ConnectedSpace X] [ConnectedSpace Y]
+
+/-- Through a sheet, a covering preserving the local orientations carries the local generator at
+`x` to the local generator at `p x`. -/
+theorem sheetLocalMap_orientationClass (oX : Orientation X n) (oY : Orientation Y n)
+    (m : ℕ) (hm : ∀ y, Nat.card {x : X // p x = y} = m)
+    (ho : localDegreePreserving n X Y oX oY p m hp hm) (x : X) {y : Y} (hx : p x = y) :
+    sheetLocalMap p.hom (coverSheet hp x).open_source (coverSheet_injOn hp x)
+        ⟨x, mem_coverSheet hp x⟩ hx n (orientationClass oX x) = orientationClass oY y := by
+  subst hx
+  have h := congrArg (relativeHomologyEquiv Y ({p x}ᶜ) n) (ho x)
+  simp only [coverLocalMap, localCoverMapOfT1, localCoverMapAt, LinearEquiv.coe_coe,
+    LinearEquiv.trans_apply, LinearEquiv.ofBijective_apply, LinearEquiv.apply_symm_apply] at h
+  exact h
+
+end CoverDegree
+
+open ManifoldOrientation in
+/-- **The degree of a covering on fundamental classes**: a covering `p : X → Y` of degree `m` of
+closed connected oriented manifolds which preserves the local orientations satisfies
+`p_*[X] = m [Y]`. -/
+theorem cover_fundamentalClass (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
+    [SecondCountableTopology X] [SecondCountableTopology Y]
+    [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+    [CompactSpace X] [CompactSpace Y] [ConnectedSpace X] [ConnectedSpace Y]
+    (oX : Orientation X n) (oY : Orientation Y n) (p : X ⟶ Y)
+    (m : ℕ) (hp : IsCoveringMap p) (hm : ∀ y, Nat.card {x : X // p x = y} = m) (ho : localDegreePreserving n X Y oX oY p m hp hm) :
+    pushforward p n (fundamentalClass n X oX) = m • fundamentalClass n Y oY := by
+  apply eq_of_restriction_eq n Y
+  intro y
+  have hFfin := finite_fiber hp y
+  have : Fintype {z : X | p z = y} := hFfin.fintype
+  let := euclideanChartedSpace n X
+  have hβ : restriction (Set.empty_subset ({z : X | p z = y}ᶜ)) n
+      (relativeHomologyEquivOfEmpty X n (fundamentalClass n X oX)) =
+        ∑ x : {z : X | p z = y}, fiberClass n p hp (orientationClass oX) x.1 x.2 := by
+    apply (localToGlobal_of_isCompact (n := n) (M := X)
+      (by simpa using hFfin.isCompact)).eq_of_pointRestriction_eq
+    intro x hx
+    rw [pointRestriction_restriction, map_sum,
+      Finset.sum_eq_single (⟨x, not_not.mp hx⟩ : {z : X | p z = y})]
+    · rw [pointRestriction_fiberClass_self]
+      exact restriction_fundamentalClass n X oX x
+    · intro b _ hb
+      exact pointRestriction_fiberClass_ne n p hp _ b.1 b.2 x hx fun h => hb (Subtype.ext h)
+    · intro h
+      exact absurd (Finset.mem_univ _) h
+  have hmaps : Set.MapsTo p.hom ({z : X | p z = y}ᶜ) ({y}ᶜ) := fun z hz hzy => hz hzy
+  have hpush : relativeHomologyEquivOfEmpty Y n (pushforward p n (fundamentalClass n X oX)) =
+      relativeHomologyMap p.hom (Set.mapsTo_empty _ _) n
+        (relativeHomologyEquivOfEmpty X n (fundamentalClass n X oX)) :=
+    (LinearMap.congr_fun (relativeHomologyMap_relativeProjectionHomologyMap p.hom
+      (Set.mapsTo_empty _ _) n) (fundamentalClass n X oX)).symm
+  rw [hpush, restriction_relativeHomologyMap p.hom (Set.empty_subset _) (Set.empty_subset _) _ hmaps,
+    hβ, map_sum, relativeHomologyEquivOfEmpty_nsmul, map_nsmul, restriction_fundamentalClass]
+  have hterm : ∀ x : {z : X | p z = y},
+      relativeHomologyMap p.hom hmaps n (fiberClass n p hp (orientationClass oX) x.1 x.2) =
+        orientationClass oY y := fun x =>
+    (relativeHomologyMap_fiberClass n p hp _ x.1 x.2 hmaps).trans
+      (sheetLocalMap_orientationClass n p hp oX oY m hm ho x.1 x.2)
+  have hcard : Fintype.card {z : X | p z = y} = m := by
+    rw [← hm y]
+    exact (Nat.card_eq_fintype_card (α := {z : X | p z = y})).symm
+  rw [Finset.sum_congr rfl fun x _ => hterm x, Finset.sum_const, Finset.card_univ, hcard]
+
+
 end OrientedManifoldCohomology
 
 end
