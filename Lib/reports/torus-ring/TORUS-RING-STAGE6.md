@@ -216,6 +216,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 11 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR023 / N23 — Coefficient presentations of the integral ring
+
+- Commit: `b248e909`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing/CoefficientComparison.lean`, `Lib.lean`.
+- Outputs (38): `SingularIntegralCohomology.CoefficientCoh`, `SingularIntegralCohomology.coefficientComplexIso`, `SingularIntegralCohomology.coefficientComplexIso_apply`, `SingularIntegralCohomology.coefficientEquiv`, `SingularIntegralCohomology.coefficientEquiv_representative`, `SingularIntegralCohomology.coefficientCupCochain`, `SingularIntegralCohomology.coefficientCup`, `SingularIntegralCohomology.coefficientCupCycle`, `SingularIntegralCohomology.coefficientCupCycle_cochain`, `SingularIntegralCohomology.coefficientCup_representative`, `SingularIntegralCohomology.coefficientPullback`, `SingularIntegralCohomology.coefficientEquiv_pullback`, `SingularIntegralCohomology.coefficientEvaluation`, `SingularIntegralCohomology.coefficientEvaluation_representative`, `SingularIntegralCohomology.coefficientUnit`, `SingularIntegralCohomology.coefficientGradedRing`, `SingularIntegralCohomology.CoefficientTotal`, `SingularIntegralCohomology.coefficientTotalEquiv`, `SingularIntegralCohomology.coefficientTotalEquiv_of`, `SingularIntegralCohomology.coefficientGradedRing_mul`, `SingularIntegralCohomology.coefficientGradedRing_one`, `SingularIntegralCohomology.LiftedCoh`, `SingularIntegralCohomology.LiftedTotal`, `SingularIntegralCohomology.coefficientNormalization`, `SingularIntegralCohomology.liftedGradedRing`, `SingularIntegralCohomology.totalCoefficientNormalization`, `SingularIntegralCohomology.liftedPullback`, `SingularIntegralCohomology.liftedTotalPullback`, `SingularIntegralCohomology.liftedTotalPullback_of`, `SingularIntegralCohomology.coefficientNormalization_evaluation`, `SingularIntegralCohomology.coefficientEquiv_cup`, `SingularIntegralCohomology.coefficientEquiv_unit`, `SingularIntegralCohomology.coefficientUnit_representative`, `SingularIntegralCohomology.coefficientEquiv_evaluation`, `SingularIntegralCohomology.coefficientTotalPullback`, `SingularIntegralCohomology.coefficientTotalPullback_of`, `SingularIntegralCohomology.coefficientTotalEquiv_natural`, `SingularIntegralCohomology.liftedTotalPullback_eq`.
+- Notes: Postcomposition with a ring isomorphism theta : R = Z gives a cochain-complex isomorphism; cup, unit, pullback, evaluation and the graded ring are transported through it. ULift Z specialization as global instance. Signatures checked verbatim (sigcheck letI-aware).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison` — `Build completed successfully (8797 jobs).`
+- Axioms (`#print axioms` of every output): all 38 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
