@@ -86,10 +86,15 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
 ## In progress
-- None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
+- N38 group in `Center/Native/FinitePointCharts.lean` (created; imports `Center.Native.FinitePointQuotients`
+  instead of the blocked `Center.Native.FinitePointCohomology`). Done there: B364 (N38a), B365 (N38d),
+  B366 (N38e), B367 (N38f), B368 (N38n), B369 (N38o). Next in the file: B370 (N38p, in
+  StabilizerNeighborhood.lean), B371 (N38b `factor`, `stabilizerEquiv`: the stabiliser of `point i` is
+  the cyclic factor — needs the ping-pong sets of BaseFaithful or BaseFixedPoint's torsion theorem plus
+  `eq_of_a₁_smul_eq`/`eq_of_a₂_smul_eq` of RegularConnected), B372 (N38c), B373 (N38g).
 
 ## Next
-- B364 (N38a) and the rest of N38 (+ N01i, N01j), then N41–N46, in the destination files their ledger
+- B370 (N38p) and the rest of N38 (+ N01i, N01j), then N41–N46, in the destination files their ledger
   records name; N37 as described above.
 
 ## Files created by this packet so far
