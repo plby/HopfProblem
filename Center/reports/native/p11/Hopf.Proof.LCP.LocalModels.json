@@ -1,0 +1,11007 @@
+{
+"module": "Hopf.Proof.LCP.LocalModels",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/LocalModels.lean",
+"source_sha256": "6eea7ab23a2382fc4f7880fdda38dfa89e1bf5774ac1b81fbc53fc3e3fca7526",
+"units_kept": 206,
+"units_moved": 790,
+"units": [
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.\u00abterm_\u226b\u209a_\u00bb"
+],
+"class": "keep",
+"lines": [
+132,
+132
+],
+"sha256": "8d095093345461faac1e010d0478941ed42e0e575ad161ca2a59316efc9b73f4"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.\u00abterm_\u2223[_]_\u00bb"
+],
+"class": "keep",
+"lines": [
+134,
+134
+],
+"sha256": "c826f8a48c119eec2c0f69fb208cac85a241ac194402fc2e0571c056e86b7351"
+},
+{
+"names": [
+"PeriodPoint.ext",
+"PeriodPoint.ext_iff",
+"PeriodPoint",
+"PeriodPoint.mk",
+"PeriodPoint.\u03c4",
+"PeriodPoint.\u03bc",
+"PeriodPoint.\u03b2"
+],
+"class": "move",
+"lines": [
+136,
+140
+],
+"sha256": "cad8967561cfa4480b61bd5a172ba6d89450c158356dd65e12a4e219d5a262b0"
+},
+{
+"names": [
+"PeriodPoint.discriminant"
+],
+"class": "move",
+"lines": [
+142,
+143
+],
+"sha256": "a7c33ad381c0dabf83091342c969137a504840254a636b69d92b326ab9de6de1"
+},
+{
+"names": [
+"PeriodPoint.Admissible"
+],
+"class": "move",
+"lines": [
+145,
+146
+],
+"sha256": "16a2244f4556504aecf90e182190d048d0f85cb16bb9afaec97dfb79250cd679"
+},
+{
+"names": [
+"PeriodPoint.matrix"
+],
+"class": "move",
+"lines": [
+148,
+149
+],
+"sha256": "e002fc59c7991e42dd2e5fb3222c4f5694cda90c0ae5b32818933256e8c9d427"
+},
+{
+"names": [
+"PeriodPoint.realMatrix"
+],
+"class": "move",
+"lines": [
+151,
+155
+],
+"sha256": "09d21abdd49e51dbe52dcce72e9eb64c0dfdab20465bd59482718735423e17bd"
+},
+{
+"names": [
+"PeriodPoint.step\u2081"
+],
+"class": "move",
+"lines": [
+157,
+158
+],
+"sha256": "fbbfb1870d4943d73aee2b82fb9d477877f8dd6b6b2f3433313a2c4ab3df36e3"
+},
+{
+"names": [
+"PeriodPoint.step\u2082"
+],
+"class": "move",
+"lines": [
+160,
+161
+],
+"sha256": "f44785b52d0310568615688bd1bdcb97c7c2bd570024d07515b20ed09b515c15"
+},
+{
+"names": [
+"PeriodPoint.R\u2081"
+],
+"class": "move",
+"lines": [
+163,
+164
+],
+"sha256": "7f1568afaf2d1b099e84e733ca16be4e95a4d6943471719cc8c86459f2fd7ec0"
+},
+{
+"names": [
+"PeriodPoint.R\u2082"
+],
+"class": "move",
+"lines": [
+166,
+167
+],
+"sha256": "28cb0effad4c1923e506d2ec6169c73a1bde6dd1dedfd61a0ff777c30e2ccd60"
+},
+{
+"names": [
+"PeriodPoint.\u03c4_ne_zero"
+],
+"class": "move",
+"lines": [
+169,
+171
+],
+"sha256": "e56526cdb8fc20b591695deb1518dea09dcd65ae3bdc32314d8c918f47838881"
+},
+{
+"names": [
+"PeriodPoint.det_realMatrix"
+],
+"class": "move",
+"lines": [
+173,
+182
+],
+"sha256": "f1ed017b5b414e5a137839ad551be72a864e9622008b83ef1c7da2899e8ccefd"
+},
+{
+"names": [
+"PeriodPoint.det_realMatrix_eq_discriminant"
+],
+"class": "move",
+"lines": [
+184,
+188
+],
+"sha256": "ee41d73f36b8fad382f0ae604c7b11a05f9950d869d81598f929a88ac538b042"
+},
+{
+"names": [
+"PeriodPoint.det_realMatrix_neg"
+],
+"class": "move",
+"lines": [
+190,
+193
+],
+"sha256": "3d53c94eac7b9e6617651710bb108fd48a1623df13d4098e0cfdcf2886f1168e"
+},
+{
+"names": [
+"PeriodPoint.det_R\u2081"
+],
+"class": "move",
+"lines": [
+195,
+196
+],
+"sha256": "1fbe4ee1113ce50a067bfc6cd2ffbe60a0fd7d9fbef07f6ff8f50edc002f63bc"
+},
+{
+"names": [
+"PeriodPoint.det_R\u2082"
+],
+"class": "move",
+"lines": [
+198,
+199
+],
+"sha256": "f976708d3c51e62238364ff1edce52ba89ebbc94c24caf4d4314da5ac3dc1bb2"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_matrix"
+],
+"class": "move",
+"lines": [
+201,
+207
+],
+"sha256": "242f6c9e768b1c385119eb345a95497e51c257a5da5e6dd4356eb38724702261"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_matrix"
+],
+"class": "move",
+"lines": [
+209,
+215
+],
+"sha256": "3b396163c43b90b01d6864e6ee8d5f8f107e971a2989911372e0534539d6b60d"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_discriminant"
+],
+"class": "move",
+"lines": [
+217,
+226
+],
+"sha256": "12c730895e1f3485735671c3f5149e161e8be788ae5b4e53bba00d9363d63db9"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_discriminant"
+],
+"class": "move",
+"lines": [
+228,
+234
+],
+"sha256": "06b25ca5b05683f1f3842265edb262f9e5ecf18c092821a4096f62e205f6caac"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_im"
+],
+"class": "move",
+"lines": [
+236,
+237
+],
+"sha256": "f8128947308dd702dea8b1bc79bd130382f79dae13eb71fa6cc01408ceb29f82"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_im"
+],
+"class": "move",
+"lines": [
+239,
+240
+],
+"sha256": "ee1ae1c322df2b5c058ad22d593f81e4da132feafc35cd6d28cad7dc2029962b"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_admissible"
+],
+"class": "move",
+"lines": [
+242,
+247
+],
+"sha256": "08d610afff5ccad1b3be1ec6a6972015c378f13a2f5990eed1cc452d3f7aed80"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_admissible"
+],
+"class": "move",
+"lines": [
+249,
+254
+],
+"sha256": "83f10dcc3ab04b6564e27c6b1bc5178ac9a0a982df52f16f98344c8fb119c5e3"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_sq"
+],
+"class": "move",
+"lines": [
+256,
+259
+],
+"sha256": "033cd14d5fa78c3dbc94b8100f5beaec36839398039a55e7084518fa19f60292"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_sq"
+],
+"class": "move",
+"lines": [
+261,
+263
+],
+"sha256": "9df372a68b50fe8917c5542d7bc3e45c1113196ed9281bacc4365daf8baf6665"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_cube"
+],
+"class": "move",
+"lines": [
+265,
+268
+],
+"sha256": "6586b2fa38ee121448487e6ebbeb0f3c7f5b097f17999c945053c18896fd0a96"
+},
+{
+"names": [
+"PeriodPoint.step\u2082_fourth"
+],
+"class": "move",
+"lines": [
+270,
+275
+],
+"sha256": "c00b496838e3cc906abc6ba48ed9bf39861f9dc7852d3b94ebcb42701df0cb05"
+},
+{
+"names": [
+"PeriodPoint.step\u2081_step\u2082"
+],
+"class": "move",
+"lines": [
+277,
+279
+],
+"sha256": "a16d9207f6ad647fe43f00f0b344bdf05bb58f3126a93d84da115b7143ccbd23"
+},
+{
+"names": [
+"ComplexPlane\u2082"
+],
+"class": "move",
+"lines": [
+281,
+282
+],
+"sha256": "780a643a91c9eb3574dbf7494a6503761417a81fcb54361b4facfd32bdb129f1"
+},
+{
+"names": [
+"complexCoordinates"
+],
+"class": "move",
+"lines": [
+284,
+294
+],
+"sha256": "54ccc98e3a29f205e77ed75a9611596bbd1282f1140b9820d2e8a4b10fe4b9d9"
+},
+{
+"names": [
+"PeriodDomain"
+],
+"class": "move",
+"lines": [
+296,
+297
+],
+"sha256": "762dc2859e7bf8887e7c1a4c30144e1d267efba87d6893b8654cfbc12e1dd050"
+},
+{
+"names": [
+"PeriodDomain.realEquiv"
+],
+"class": "move",
+"lines": [
+299,
+301
+],
+"sha256": "c7a12d33d3668eb2b5d981686ae36a9b4d5c372d4e8eec8b0a04bba3542d0c51"
+},
+{
+"names": [
+"PeriodDomain.realEquiv_apply"
+],
+"class": "move",
+"lines": [
+303,
+305
+],
+"sha256": "0c1bd8b3657afeb3fa4739bdece9874cc816283b7245dd47ca4b942b21beaa79"
+},
+{
+"names": [
+"PeriodDomain.basis"
+],
+"class": "move",
+"lines": [
+307,
+308
+],
+"sha256": "817487076f1c45d3e1f6a8cadd2ab807285922ba7f8b66350844a98d12153173"
+},
+{
+"names": [
+"PeriodDomain.basis_apply"
+],
+"class": "move",
+"lines": [
+310,
+316
+],
+"sha256": "ef4d319a12506d7c9f638bec439d2906813d06a534ca1a9193eff1fad12ccfa4"
+},
+{
+"names": [
+"PeriodDomain.lattice"
+],
+"class": "move",
+"lines": [
+318,
+319
+],
+"sha256": "ada39baf29e672a26b3b5ad1132e487b6bcb38ad56b6dd499a14dae137fc83f9"
+},
+{
+"names": [
+"PeriodDomain.lattice_eq_span_basis"
+],
+"class": "move",
+"lines": [
+321,
+326
+],
+"sha256": "cffe38dd4ad2cf5cecf7f0a2dc9fe03d98354e9705510295bad9d39719dc3127"
+},
+{
+"names": [
+"PeriodDomain.lattice_discrete"
+],
+"class": "move",
+"lines": [
+328,
+330
+],
+"sha256": "49a0af5d0107f906c831cf08cdd78a3ef3049ef7d55a1d00e19210d07f566477"
+},
+{
+"names": [
+"PeriodDomain.lattice_isZLattice"
+],
+"class": "keep",
+"lines": [
+332,
+335
+],
+"sha256": "e5150a6f263ad0b3e041f962b4d5d08cdcda244b4a9d9b3dc803a59b59e27dde"
+},
+{
+"names": [
+"PeriodDomain.lattice_addSubgroup_discrete"
+],
+"class": "keep",
+"lines": [
+337,
+339
+],
+"sha256": "a1c743601a12fa0a1039c1e1e9ca26be5f41a594a0c2601ef70683c8022857ce"
+},
+{
+"names": [
+"PeriodDomain.lattice_isClosed"
+],
+"class": "keep",
+"lines": [
+341,
+344
+],
+"sha256": "9328490885ffc3ed57de88d26fe2c2bebfa5053426bf197bfe501cab43a83d3c"
+},
+{
+"names": [
+"PeriodDomain.Torus"
+],
+"class": "move",
+"lines": [
+346,
+347
+],
+"sha256": "2282e3e3deb26b197a0c13d8cdabc6434102116aea1cce85a6f07bcdd2dd3c53"
+},
+{
+"names": [
+"PeriodDomain.torus_pathConnected"
+],
+"class": "keep",
+"lines": [
+349,
+350
+],
+"sha256": "4c2071a54394ac28ef85b94154e584857cd5714fb951e56b9134683385d49dd9"
+},
+{
+"names": [
+"PeriodDomain.torus_compact"
+],
+"class": "keep",
+"lines": [
+352,
+361
+],
+"sha256": "3d97f03c473fe5dc8e8ed9b20aa412ed1f210d669b8a873694e4b743925be51c"
+},
+{
+"names": [
+"RealPair\u2082"
+],
+"class": "move",
+"lines": [
+363,
+364
+],
+"sha256": "20de6c2a599a57d9dec23427cd7323985676868c74eff076b7f834006ca2ae7d"
+},
+{
+"names": [
+"FullPeriodMatrix.mk",
+"FullPeriodMatrix",
+"FullPeriodMatrix.matrix",
+"FullPeriodMatrix.nondegenerate"
+],
+"class": "move",
+"lines": [
+366,
+368
+],
+"sha256": "2c9ade7bc9983ea4d3a2d3a062790dbb37d541a4135191d73ef945bf57f87f10"
+},
+{
+"names": [
+"FullPeriodMatrix.imaginaryEquiv"
+],
+"class": "move",
+"lines": [
+370,
+371
+],
+"sha256": "49c1091c25d7d717d0e924463dc52594c9b08f8012f2b93445a7018ea3e2bcb9"
+},
+{
+"names": [
+"FullPeriodMatrix.periodLinear"
+],
+"class": "move",
+"lines": [
+373,
+388
+],
+"sha256": "edc6b05a55818b507f3609ce160304ab5424d38b3a8266f19ee6065686dd2cc2"
+},
+{
+"names": [
+"FullPeriodMatrix.periodLinear_re"
+],
+"class": "move",
+"lines": [
+390,
+392
+],
+"sha256": "dbacdd3b8ea23b3f36bdcd53cfc56d641039194aef0f56cbeb6c2a9ef47ddbde"
+},
+{
+"names": [
+"FullPeriodMatrix.periodLinear_im"
+],
+"class": "move",
+"lines": [
+394,
+396
+],
+"sha256": "6b9aef94cdd3194f0721d6da7298334ebf57844324aaa0b076f655a41c4d9b75"
+},
+{
+"names": [
+"FullPeriodMatrix.periodLinear_bijective"
+],
+"class": "move",
+"lines": [
+398,
+417
+],
+"sha256": "cb7821c3e363e0b714c93953e29dd0119eb4cc607b1377d2a5cdf62c6fa5c26c"
+},
+{
+"names": [
+"FullPeriodMatrix.periodEquiv"
+],
+"class": "move",
+"lines": [
+419,
+420
+],
+"sha256": "d33ce4618a5a185776aaf043822700c953de7aacdf16e3cacbf82551797f51a8"
+},
+{
+"names": [
+"FullPeriodMatrix.basis"
+],
+"class": "move",
+"lines": [
+422,
+424
+],
+"sha256": "4d74f1ef50037024c38b3f4831edc999c8fa3f38e0760d9d69f348347c18ea9a"
+},
+{
+"names": [
+"FullPeriodMatrix.basis_inl"
+],
+"class": "move",
+"lines": [
+426,
+431
+],
+"sha256": "ac29823a5c090d9aa75503ba78eeb6daecf369b2d09c028a0a06090215987b31"
+},
+{
+"names": [
+"FullPeriodMatrix.basis_inr"
+],
+"class": "move",
+"lines": [
+433,
+438
+],
+"sha256": "7af52b62ffc6e85e5bc4e5d54ecb51bbc64d0057349534bf40b02b0f60cb6896"
+},
+{
+"names": [
+"FullPeriodMatrix.lattice"
+],
+"class": "move",
+"lines": [
+440,
+441
+],
+"sha256": "7a6c813b55a162ed28567b1a7ac8dd1e11fd8386a010c3702068899615f20f32"
+},
+{
+"names": [
+"FullPeriodMatrix.basis_integer_sum"
+],
+"class": "move",
+"lines": [
+443,
+449
+],
+"sha256": "73a71b51a83c33537576d8ab5a35df78682e4c6fe705913dac464de5de3559a3"
+},
+{
+"names": [
+"FullPeriodMatrix.mem_lattice_iff"
+],
+"class": "move",
+"lines": [
+451,
+459
+],
+"sha256": "ce440fb8e4fb2c996a9985f37fbd478bca28993cc215e6a213430403f072b4f4"
+},
+{
+"names": [
+"FullPeriodMatrix.lattice_discrete"
+],
+"class": "keep",
+"lines": [
+461,
+462
+],
+"sha256": "76f747f63df9d1f1380abcac10438a585b607bcef0f8cd46cc730d49813930b1"
+},
+{
+"names": [
+"FullPeriodMatrix.lattice_isZLattice"
+],
+"class": "keep",
+"lines": [
+464,
+465
+],
+"sha256": "6c8703da371854be246d8700cc24b5e63ed242928f257f6ffb561a6024498e21"
+},
+{
+"names": [
+"FullPeriodMatrix.Torus"
+],
+"class": "keep",
+"lines": [
+467,
+468
+],
+"sha256": "b68bd7dd51fdd8d2ae51dde7fcef3d7354fb9e6bbb5ece046635ca5dd36b351b"
+},
+{
+"names": [
+"FullPeriodMatrix.torus_pathConnected"
+],
+"class": "keep",
+"lines": [
+470,
+472
+],
+"sha256": "25cde3c1acb3a7c3a57da2478f149ed9c5aab25c3a3ce1454e5aeb893a5cc3eb"
+},
+{
+"names": [
+"FullPeriodMatrix.torus_compact"
+],
+"class": "keep",
+"lines": [
+474,
+481
+],
+"sha256": "9810789aaad9e23ab3690df6df0d0769ad264d905091794e118eb604f8892ee6"
+},
+{
+"names": [
+"columnLattice"
+],
+"class": "move",
+"lines": [
+483,
+484
+],
+"sha256": "b2cd6203c4c57280619e283425c71bb6bb04e65631e0a43eb5ac00cac6cab008"
+},
+{
+"names": [
+"column_mul_mem"
+],
+"class": "move",
+"lines": [
+486,
+494
+],
+"sha256": "eb4105bf0d1646aecfbdd0b30899a4b8c29af8ee83501ddcb911c0e6ff8fb599"
+},
+{
+"names": [
+"columnLattice_mul_le"
+],
+"class": "move",
+"lines": [
+496,
+500
+],
+"sha256": "b04698c7a13124744a022697abb53ae83eacc80ab14df1931322efc3aba7ee0f"
+},
+{
+"names": [
+"columnLattice_mul_eq"
+],
+"class": "move",
+"lines": [
+502,
+509
+],
+"sha256": "08f3472ee09945ee6529f83c5cf3b576392dadf5666397aa06738f2a6ba62391"
+},
+{
+"names": [
+"map_columnLattice"
+],
+"class": "move",
+"lines": [
+511,
+516
+],
+"sha256": "00fcf36d397cce7d4fdb6c26b45616eedf75e3bba4334ba49c3da524609556ff"
+},
+{
+"names": [
+"PeriodDomain.step\u2081"
+],
+"class": "move",
+"lines": [
+518,
+519
+],
+"sha256": "0e0f9decbd011cfd734890904df5e78f55dc63b02012af6aadafbf3cee7ec482"
+},
+{
+"names": [
+"PeriodDomain.step\u2082"
+],
+"class": "move",
+"lines": [
+521,
+522
+],
+"sha256": "340061370117365af441e6a4208926d5e33279cd1f3da3cf79d3e22a73abbce5"
+},
+{
+"names": [
+"PeriodDomain.R\u2081Equiv"
+],
+"class": "move",
+"lines": [
+524,
+530
+],
+"sha256": "66cb9c49ec147cf3ec69ebc3b541f9327529a29d52657bbb699f1e92cb05aa8d"
+},
+{
+"names": [
+"PeriodDomain.R\u2082Equiv"
+],
+"class": "move",
+"lines": [
+532,
+537
+],
+"sha256": "900315840e8c1967afa721eb8cf336519502aac8d904497cab8201e9c909155b"
+},
+{
+"names": [
+"PeriodDomain.R\u2081Equiv_apply"
+],
+"class": "move",
+"lines": [
+539,
+540
+],
+"sha256": "54eae76692c5114a20abdba8065f39f111b13661e91029a8ffab360dac0d93a9"
+},
+{
+"names": [
+"PeriodDomain.R\u2082Equiv_apply"
+],
+"class": "move",
+"lines": [
+542,
+543
+],
+"sha256": "36d2265c2afd1438054136d54c25662c9173f5a3450b0cf10164f1ec5c71ac54"
+},
+{
+"names": [
+"PeriodDomain.R\u2081Equiv_map_lattice"
+],
+"class": "move",
+"lines": [
+545,
+552
+],
+"sha256": "7e00b79e57f605cff71115d7653cb2eff6f6a901d22e2e285fc34c6c91df03b8"
+},
+{
+"names": [
+"PeriodDomain.R\u2082Equiv_map_lattice"
+],
+"class": "move",
+"lines": [
+554,
+561
+],
+"sha256": "5d3b9bcca41537e90d24ad756b2bf791419d65144224d9856123151230d3a444"
+},
+{
+"names": [
+"PeriodPoint.leftBlock"
+],
+"class": "move",
+"lines": [
+563,
+564
+],
+"sha256": "30c98aa5be3f8913c3ff4002b76b7fca065640860f6d896740dea37f65dc34f9"
+},
+{
+"names": [
+"PeriodPoint.leftBlock_apply"
+],
+"class": "move",
+"lines": [
+566,
+567
+],
+"sha256": "d80b2ce2fc1969acff3636a3c9b59866107505c0bf57aa6fcf21b2b77a4d5ec9"
+},
+{
+"names": [
+"PeriodPoint.matrix_rightBlock"
+],
+"class": "move",
+"lines": [
+569,
+571
+],
+"sha256": "f1174a7da479a4d40c2e73e4acd8801ddd4e4a3dddeb81f88e77ce942b7107f5"
+},
+{
+"names": [
+"PeriodDomain.fullPeriodLattice_eq"
+],
+"class": "move",
+"lines": [
+573,
+608
+],
+"sha256": "a3635c93e46bec919fd2e0889586c8d14cb7a9f63a29b95f1e108890a02855c3"
+},
+{
+"names": [
+"ToricCharts.CoordinateSpace"
+],
+"class": "move",
+"lines": [
+610,
+611
+],
+"sha256": "a909a16ea3265e6c47e58398acff348210ca3c635818cee64548d8abdfb5d85a"
+},
+{
+"names": [
+"ToricCharts.torus"
+],
+"class": "move",
+"lines": [
+613,
+614
+],
+"sha256": "5c4e11f6e45c766ca92eef7d5fdca866bb754d10e1c399dd30be18b0d6b47ee8"
+},
+{
+"names": [
+"ToricCharts.torus_open"
+],
+"class": "move",
+"lines": [
+616,
+619
+],
+"sha256": "e67828b54fcb360d91024a1e2cb2b9eddf288805b079250a900b3a853db10a35"
+},
+{
+"names": [
+"ToricCharts.torus_dense"
+],
+"class": "move",
+"lines": [
+621,
+623
+],
+"sha256": "735eaa73f0159ec2dde3de323ed354162e6c6a30dc1dd08c44ce4ec02bd0d097"
+},
+{
+"names": [
+"ToricCharts.monomial"
+],
+"class": "move",
+"lines": [
+625,
+626
+],
+"sha256": "fb5838361d35fcad490119756dbb907a51342e9086886a9a2fa7f79883863384"
+},
+{
+"names": [
+"ToricCharts.domain"
+],
+"class": "move",
+"lines": [
+628,
+629
+],
+"sha256": "e9dd339c185761b40b1d2d8cba1a27f2dd46b407434caf38abe7e0d4cdb7fb2b"
+},
+{
+"names": [
+"ToricCharts.domain_open"
+],
+"class": "move",
+"lines": [
+631,
+640
+],
+"sha256": "b410aceec581c7645c21cd417072aae833b791163c3cccf18489a332cf65512d"
+},
+{
+"names": [
+"ToricCharts.torus_subset_domain"
+],
+"class": "move",
+"lines": [
+642,
+643
+],
+"sha256": "bd3e6ec6f9aa63cff82098068608d9c72c5a1941f110159276b5dbae956fc8d6"
+},
+{
+"names": [
+"ToricCharts.monomial_mapsTo_torus"
+],
+"class": "move",
+"lines": [
+645,
+648
+],
+"sha256": "47a698219b66904383a90a33966d666fe2024cd598515762b56c68b20ffcedbb"
+},
+{
+"names": [
+"ToricCharts.monomial_contDiffOn"
+],
+"class": "move",
+"lines": [
+650,
+664
+],
+"sha256": "f8daa9a06ddfc2899400a888eb138e22220b0ffd1c3b434a4bb5a033cbd311ce"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.ToricCharts.prod_zpow_eq_mo1973_9082"
+],
+"class": "move",
+"lines": [
+666,
+670
+],
+"sha256": "b59aa18877e4a20ae32f4d23658ea6282757a0a12d3f7e13b1278d3ed9342b97"
+},
+{
+"names": [
+"ToricCharts.monomial_mul_on_torus"
+],
+"class": "move",
+"lines": [
+672,
+688
+],
+"sha256": "94c1f996891c1fc663bbb49e95966f928c89a7fafdc7e98e21deae9f435f3da8"
+},
+{
+"names": [
+"ToricCharts.monomial_one"
+],
+"class": "move",
+"lines": [
+690,
+693
+],
+"sha256": "4027a6e859e852f8dda45beb79677d314c2c99e29dbd6be71310327fed46b1e1"
+},
+{
+"names": [
+"ToricCharts.monomial_mul"
+],
+"class": "move",
+"lines": [
+695,
+698
+],
+"sha256": "73e3be0cc655413a4daac9eb148b29b3e6e996d071524d54b8b9b918c6808f50"
+},
+{
+"names": [
+"ToricCharts.monomial_ones"
+],
+"class": "move",
+"lines": [
+700,
+703
+],
+"sha256": "d64bfa46ac3b7dfe09e39b00460d4a922efe1886c8cc634f6346aa93f1e7b688"
+},
+{
+"names": [
+"ToricCharts.overlap"
+],
+"class": "move",
+"lines": [
+705,
+706
+],
+"sha256": "be60c6a28f40b723589b7121927c436703d4110d995871da1a4186ee8dec4d1c"
+},
+{
+"names": [
+"ToricCharts.overlap_open"
+],
+"class": "move",
+"lines": [
+708,
+710
+],
+"sha256": "a6aae1204be470f363d09a5950dfdf4eb5ca6d812902c2859724ed2fe44ef115"
+},
+{
+"names": [
+"ToricCharts.torus_subset_overlap"
+],
+"class": "move",
+"lines": [
+712,
+714
+],
+"sha256": "03368558c040685f93511b896a99eee8d15106fe7d6840afeceaf6cab561fc1d"
+},
+{
+"names": [
+"ToricCharts.monomial_inverse_on_overlap"
+],
+"class": "move",
+"lines": [
+716,
+726
+],
+"sha256": "c12408a3de5f9cf020dc818b9d331b6566d9c1f567b5cbce120a17a772a96125"
+},
+{
+"names": [
+"ToricCharts.changeOfCoordinates"
+],
+"class": "move",
+"lines": [
+728,
+752
+],
+"sha256": "481fd89525601a93e3ec0e56596b8f2ce3776e4a51718fe052876c49f1bf71a0"
+},
+{
+"names": [
+"ToricCharts.changeOfCoordinates_holomorphic"
+],
+"class": "move",
+"lines": [
+754,
+757
+],
+"sha256": "15fcdc7e70b7e86375b9c6197512920ca972364fafd11b7455d572153e28922a"
+},
+{
+"names": [
+"ToricCharts.changeOfCoordinates_symm_holomorphic"
+],
+"class": "keep",
+"lines": [
+759,
+763
+],
+"sha256": "0e2c5dbc5f4006b60b4d3237c251af3f7d2ed4d71d5770950f81cccb787e81f1"
+},
+{
+"names": [
+"ToricCharts.HeightOne"
+],
+"class": "move",
+"lines": [
+765,
+766
+],
+"sha256": "54dc7c7fadbdfd567edce80d021ce1bc7a7d9cba763dc999869fcba1b17dcc9e"
+},
+{
+"names": [
+"ToricCharts.column_single_of_zero"
+],
+"class": "move",
+"lines": [
+768,
+790
+],
+"sha256": "ec2e9dc587dfeb198de7c0cdc31bc68aefd465730363447b59c4795000121b93"
+},
+{
+"names": [
+"ToricCharts.monomial_zero_of_column_single"
+],
+"class": "move",
+"lines": [
+792,
+796
+],
+"sha256": "45054459f821b91ffc653d02761c9528ba84070ded8353864e5370d182cd591f"
+},
+{
+"names": [
+"ToricCharts.inverse_mapsTo_domain"
+],
+"class": "move",
+"lines": [
+798,
+817
+],
+"sha256": "fe8d5874c419b8c54cab73a427989ee2de25864e8c14d0b01ada4da7337e6dca"
+},
+{
+"names": [
+"ToricCharts.overlap_eq_domain"
+],
+"class": "move",
+"lines": [
+819,
+821
+],
+"sha256": "ea3a918b0c4837a6851189c2ce912ecd7d3e11aadb068ac00589186187a0e592"
+},
+{
+"names": [
+"ToricCharts.domain_composition"
+],
+"class": "move",
+"lines": [
+823,
+829
+],
+"sha256": "eea8be306b24833eba6605bd25757eb9ca92037933ff6553f3fae9d94044cf8c"
+},
+{
+"names": [
+"ToricCharts.monomial_mul_on_overlap"
+],
+"class": "move",
+"lines": [
+831,
+841
+],
+"sha256": "9479366307f9a9e93f59f7590d60f37c36468fe750dd988e0f728b738cf3aaf9"
+},
+{
+"names": [
+"ToricFan.Triangle.ext",
+"ToricFan.Triangle.ext_iff",
+"ToricFan.Triangle",
+"ToricFan.Triangle.mk",
+"ToricFan.Triangle.a",
+"ToricFan.Triangle.b",
+"ToricFan.Triangle.upper",
+"ToricFan.instDecidableEqTriangle",
+"ToricFan.instDecidableEqTriangle.decEq"
+],
+"class": "move",
+"lines": [
+843,
+848
+],
+"sha256": "155fd40a1b1045f491294d9b890445e528b6e60bab49a10768d582fc1506a6a3"
+},
+{
+"names": [
+"ToricFan.instLocal1"
+],
+"class": "keep",
+"lines": [
+850,
+853
+],
+"sha256": "63fb974800c8dc68bf5b8542204b30199561be09adc6c8831e79d669bf7fc569"
+},
+{
+"names": [
+"ToricFan.Triangle.rays"
+],
+"class": "move",
+"lines": [
+855,
+857
+],
+"sha256": "f6a47a04f901cdfb1759c046806126dc7d87a9df32d1c336fe726d628772a909"
+},
+{
+"names": [
+"ToricFan.Triangle.dual"
+],
+"class": "move",
+"lines": [
+859,
+861
+],
+"sha256": "ec376cbc6ceadd419526189f3c85c7fbbda608eac0302bf725bbb313f840c969"
+},
+{
+"names": [
+"ToricFan.Triangle.dual_rays"
+],
+"class": "move",
+"lines": [
+863,
+867
+],
+"sha256": "399c1f19eaa71e9ec7ccbab82b6fab61721adc764053c2472a4309e8d8c94a00"
+},
+{
+"names": [
+"ToricFan.Triangle.rays_dual"
+],
+"class": "move",
+"lines": [
+869,
+873
+],
+"sha256": "1c99ee5e8ef8268c6c1f00fe9effd5e7ab995cd7b92f3744bef408c5183adf9d"
+},
+{
+"names": [
+"ToricFan.Triangle.rays_det"
+],
+"class": "keep",
+"lines": [
+875,
+877
+],
+"sha256": "c6fae4e4c970085066b8d2d66f817e7528ad55e08709aa1148855018fbf88aa6"
+},
+{
+"names": [
+"ToricFan.Triangle.rays_height"
+],
+"class": "move",
+"lines": [
+879,
+881
+],
+"sha256": "0815eb72e7054496408cb4035d3dcf85c4b55ad5094c653e9a0a1fb79a222485"
+},
+{
+"names": [
+"ToricFan.Triangle.transition"
+],
+"class": "move",
+"lines": [
+883,
+884
+],
+"sha256": "66ecc389767d85326b9adef1951721dfb4b8f97a93814c0c541b4f1aee7a1851"
+},
+{
+"names": [
+"ToricFan.Triangle.transition_self"
+],
+"class": "move",
+"lines": [
+886,
+888
+],
+"sha256": "eaba1b3a6d1881427857c21d5bd88f0e92b8c9f5b6986b302ee35b9b12e48a6d"
+},
+{
+"names": [
+"ToricFan.Triangle.transition_mul"
+],
+"class": "move",
+"lines": [
+890,
+893
+],
+"sha256": "dfd02a83f17977e678d8ea1bfc8c1fd90be0f0ea3f711e647185625422cef03a"
+},
+{
+"names": [
+"ToricFan.Triangle.transition_covariance"
+],
+"class": "move",
+"lines": [
+895,
+897
+],
+"sha256": "69f1f228007a0e67a29dce226352d25cff4292a06759a00f1ff1cdf744e2c62d"
+},
+{
+"names": [
+"ToricFan.Triangle.transition_heightOne"
+],
+"class": "move",
+"lines": [
+899,
+903
+],
+"sha256": "a568653c96743e8e65f3ec0488ec526b757e9ae329086d63e21955b98d435d84"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange"
+],
+"class": "move",
+"lines": [
+905,
+908
+],
+"sha256": "9c3353a2810c2e062f3906a0cd5851bd4d13dc919c8e586a69870b8cd45d1a9b"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_source"
+],
+"class": "move",
+"lines": [
+910,
+914
+],
+"sha256": "43e0a583ad6a5e8a75a3df226a8c72468e490d68109c00ce0bae094424ad5ed7"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_self_source"
+],
+"class": "move",
+"lines": [
+916,
+924
+],
+"sha256": "fb50922cc27e581fab09879d652633a8396bbda0d94b3e380f0327a29f513537"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_self_apply"
+],
+"class": "move",
+"lines": [
+926,
+930
+],
+"sha256": "169144e0700461595b0df73d38f500fee240ff31448742ca719e18429a015693"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_cocycle"
+],
+"class": "move",
+"lines": [
+932,
+944
+],
+"sha256": "be9c1d25550ac3e5e144537c43d03dbcc5e7bb0e102408bb6bd737c7fae3e74f"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_inter"
+],
+"class": "move",
+"lines": [
+946,
+951
+],
+"sha256": "8ae69645e657d4e6da6f0a56387663cb6cb9428a8f9936e4f0324b546cd455e2"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_holomorphic"
+],
+"class": "move",
+"lines": [
+953,
+955
+],
+"sha256": "1c608a85d163dff806a55447a0f73ba8ab60c78e90007cd92925fc745b959a52"
+},
+{
+"names": [
+"ToricFan.Triangle.time"
+],
+"class": "move",
+"lines": [
+957,
+958
+],
+"sha256": "1f9e44b46734f310900303793984c7a7317599e7bf8142151f5981909225f924"
+},
+{
+"names": [
+"ToricFan.Triangle.time_holomorphic"
+],
+"class": "move",
+"lines": [
+960,
+961
+],
+"sha256": "ee169662a4d215fa1c2f744d4d0ca5e7c98ae34d4ba1cf1035284e4b9fce5348"
+},
+{
+"names": [
+"ToricFan.Triangle.monomial_rays_height"
+],
+"class": "move",
+"lines": [
+963,
+965
+],
+"sha256": "ced7be37bea78e74f5eaeca408d66977e285630912ab153111e4d011eec6e767"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_preserves_time"
+],
+"class": "move",
+"lines": [
+967,
+978
+],
+"sha256": "5d2eb639f7d5896b3c82d84475821fbbac0e72ed2ea1cc716c8af9c68adb313a"
+},
+{
+"names": [
+"ToricFan.Triangle.central_fibre"
+],
+"class": "keep",
+"lines": [
+980,
+981
+],
+"sha256": "1d4e7386cc2fe9dc31b4ca37d6018beb9711b5f97453937399d9e8fa48c74d33"
+},
+{
+"names": [
+"ToricSpace.gluingCore"
+],
+"class": "move",
+"lines": [
+983,
+1012
+],
+"sha256": "078e86435e52e65c0866d6f82ff7952c1d8b0a2869342894449c7a1fb1556910"
+},
+{
+"names": [
+"ToricSpace.gluing"
+],
+"class": "move",
+"lines": [
+1014,
+1015
+],
+"sha256": "61984578af05007acd1f6ca65ab0d69c0ba983a86fbb1fc43f5afb183cd052ea"
+},
+{
+"names": [
+"ToricSpace.Space"
+],
+"class": "move",
+"lines": [
+1017,
+1018
+],
+"sha256": "6ad6730a4a2644deb7ca210a17a19f27dfaf07bfd255d85b3c7f02774879f55a"
+},
+{
+"names": [
+"ToricSpace.inclusion"
+],
+"class": "move",
+"lines": [
+1020,
+1021
+],
+"sha256": "7e89d66105694d5a836c94d7c840bb4bea2a612ec05334c39afd47ea49ce9979"
+},
+{
+"names": [
+"ToricSpace.inclusion_openEmbedding"
+],
+"class": "move",
+"lines": [
+1023,
+1025
+],
+"sha256": "d88242ba68c87df9b29b1801660934298bc65476fe6c7073f267917bc19a464a"
+},
+{
+"names": [
+"ToricSpace.inclusion_jointly_surjective"
+],
+"class": "move",
+"lines": [
+1027,
+1029
+],
+"sha256": "2be093eeeea00bd1f9246775ecbaa8f3e17ef4780f7543ca695aa55812520bb5"
+},
+{
+"names": [
+"ToricSpace.inclusion_eq_iff"
+],
+"class": "move",
+"lines": [
+1031,
+1043
+],
+"sha256": "472630b5bd1da12fdf70500b6cc04ccb2a9b9a5d57ae1052945ae360292ed048"
+},
+{
+"names": [
+"ToricSpace.parametrization"
+],
+"class": "move",
+"lines": [
+1045,
+1047
+],
+"sha256": "01c41a8a9f6dccc40870f9ba21566ea612c47d8c1f19aa0bdb33d34e0b7e7d93"
+},
+{
+"names": [
+"ToricSpace.parametrization_target"
+],
+"class": "move",
+"lines": [
+1049,
+1051
+],
+"sha256": "aca1bcb99a370332be41418b1ee73d9242f340a25511dad16f6b3dd7853067f5"
+},
+{
+"names": [
+"ToricSpace.parametrization_transition"
+],
+"class": "move",
+"lines": [
+1053,
+1063
+],
+"sha256": "a729e5d5a20b71b4b5a369aae8fac03ec2b99e55604dd3f2feca6a7cc7366128"
+},
+{
+"names": [
+"ToricSpace.preferredTriangle"
+],
+"class": "move",
+"lines": [
+1065,
+1066
+],
+"sha256": "c50ad76a875c706b0bb461c5fb5544ed7e6c06626b254abdb5cc21fca80d670b"
+},
+{
+"names": [
+"ToricSpace.preferred_mem"
+],
+"class": "move",
+"lines": [
+1068,
+1070
+],
+"sha256": "c7235a8a3474204a2e34d441f4288a680b4648bd5133934ae9ca28a28ef5650d"
+},
+{
+"names": [
+"ToricSpace.chartedSpace"
+],
+"class": "move",
+"lines": [
+1072,
+1081
+],
+"sha256": "1ca83eefcae04ba3487f4e4a80908d71171e1fd4ae1bcef61a9e93cd99ab9d01"
+},
+{
+"names": [
+"ToricSpace.transition_holomorphic"
+],
+"class": "move",
+"lines": [
+1083,
+1097
+],
+"sha256": "7e3fd254c88ac2084f2157f0db2225b793b859b1391fbbf9a6b62865bf0405cb"
+},
+{
+"names": [
+"ToricSpace.isManifold"
+],
+"class": "move",
+"lines": [
+1099,
+1105
+],
+"sha256": "faf858ab2d1860f3452b2c5bfed92c8d9b5d9a6cc1fde21e87a91bd68b558e14"
+},
+{
+"names": [
+"ToricSpace.secondCountableTopology"
+],
+"class": "keep",
+"lines": [
+1107,
+1117
+],
+"sha256": "7823555e12fdb064016e594c190a18ee2e48743533369e0f42d1523966ad3d1f"
+},
+{
+"names": [
+"ToricSpace.time"
+],
+"class": "move",
+"lines": [
+1119,
+1120
+],
+"sha256": "dc389d0f4cb187cfc64e457bfb7eb802d0b14073e5d5a5343e82ed2c63b501a2"
+},
+{
+"names": [
+"ToricSpace.time_inclusion"
+],
+"class": "move",
+"lines": [
+1122,
+1134
+],
+"sha256": "cc50f75b2138ba154dc777574941ae157a8cb68b4ccf9d149e2b3e6fd0661cc8"
+},
+{
+"names": [
+"ToricSpace.time_comp_parametrization"
+],
+"class": "move",
+"lines": [
+1136,
+1139
+],
+"sha256": "d1681f8307916652f79d582ab2a5d163aaa772d401ccdb1b4caa82f026c56432"
+},
+{
+"names": [
+"ToricSpace.time_holomorphic"
+],
+"class": "move",
+"lines": [
+1141,
+1151
+],
+"sha256": "ae23c855600257e29c997a67afdd300be4f48fcb081d792da3752ebd79073a7a"
+},
+{
+"names": [
+"ToricSpace.referenceTriangle"
+],
+"class": "move",
+"lines": [
+1153,
+1154
+],
+"sha256": "47bbdc802b2eb3759865752758baccb9544e496ae323d4628bbaa847bc5a129f"
+},
+{
+"names": [
+"ToricSpace.openTorus"
+],
+"class": "move",
+"lines": [
+1156,
+1157
+],
+"sha256": "6baf209898bcbed5be78a8ca93a6a646911f776ba720b2e6c2e0104bb79a60b8"
+},
+{
+"names": [
+"ToricSpace.inclusion_torus_subset"
+],
+"class": "move",
+"lines": [
+1159,
+1167
+],
+"sha256": "e284191c40bbb2b876621dc8b85f8f3a18c2c2469690d2773e8a315fb04110c0"
+},
+{
+"names": [
+"ToricSpace.mem_openTorus_iff"
+],
+"class": "move",
+"lines": [
+1169,
+1184
+],
+"sha256": "331cca2579f4d4094cc3f507b73e5e5a2b0a081fc8ef1d3881f1bffbfc486b64"
+},
+{
+"names": [
+"ToricSpace.openTorus_isOpen"
+],
+"class": "move",
+"lines": [
+1186,
+1189
+],
+"sha256": "7b360e7de3eec69788188bdfdb86d6659a56ae84f24189fb5054ff2953dd0cc3"
+},
+{
+"names": [
+"ToricSpace.openTorus_dense"
+],
+"class": "move",
+"lines": [
+1191,
+1197
+],
+"sha256": "ac7b7b67cabc19ac041d8d0001c9c7ca30002e2e4d8d2f914eea06743c5b0c03"
+},
+{
+"names": [
+"ToricSpace.inclusion_holomorphic"
+],
+"class": "move",
+"lines": [
+1199,
+1211
+],
+"sha256": "45009604ac8fb0f4d810d1d707d061dfe5bfb85aab00c585c4bfecf6ef83adb0"
+},
+{
+"names": [
+"ToricSpace.descend"
+],
+"class": "move",
+"lines": [
+1213,
+1215
+],
+"sha256": "e9b796db21494adf73599c6897eb354e0f6077c8ee8659c4c5100ec15814d6a1"
+},
+{
+"names": [
+"ToricSpace.descend_inclusion"
+],
+"class": "move",
+"lines": [
+1217,
+1234
+],
+"sha256": "307a348b81a8f93604b19f9d6918bdfae4710cb274653df7c2c95272ccdd3d53"
+},
+{
+"names": [
+"ToricSpace.descend_holomorphic"
+],
+"class": "move",
+"lines": [
+1236,
+1255
+],
+"sha256": "2d020f811d843c3aa952449d5cd4e00d950939860e0f4c9ca3db83fee8627f2b"
+},
+{
+"names": [
+"ToricSpace.contMDiffOn_of_comp_inclusion"
+],
+"class": "move",
+"lines": [
+1257,
+1287
+],
+"sha256": "cd4cdc4ecee6bc718dbda6184c7ce9327ce9125fa2911940404794281688544e"
+},
+{
+"names": [
+"ToricSeparation.stripIndex"
+],
+"class": "move",
+"lines": [
+1289,
+1290
+],
+"sha256": "c11c5e2125a32fa5e36455029596e3c8ec9ed551db8ff8b10017d7924f724cee"
+},
+{
+"names": [
+"ToricSeparation.pencil"
+],
+"class": "move",
+"lines": [
+1292,
+1293
+],
+"sha256": "3c09d4d9c96437dbb93e4a6ca2464b4c6db7f41cd10b90250831922918f8b160"
+},
+{
+"names": [
+"ToricSeparation.sign"
+],
+"class": "move",
+"lines": [
+1295,
+1296
+],
+"sha256": "e67523b6497d93f4a26ecc398ca3cd6554f318045a48edd65b80651bdefd2e6d"
+},
+{
+"names": [
+"ToricSeparation.stripValue"
+],
+"class": "move",
+"lines": [
+1298,
+1299
+],
+"sha256": "1edaa6f2405a43728f6ca38c28eb3cab75780d17797a8c54d233b141ee0494ee"
+},
+{
+"names": [
+"ToricSeparation.sign_swap"
+],
+"class": "move",
+"lines": [
+1301,
+1303
+],
+"sha256": "0a52b886568d83c4d9327de83e0be736ba984ee28271ba21de035cfadcdafab2"
+},
+{
+"names": [
+"ToricSeparation.stripValue_nonneg"
+],
+"class": "move",
+"lines": [
+1305,
+1308
+],
+"sha256": "7260824731a0d97193efc06da78d966245fe70faed5b7044edd80a6a5577a2c1"
+},
+{
+"names": [
+"ToricSeparation.stripValue_zero_bounds"
+],
+"class": "move",
+"lines": [
+1310,
+1313
+],
+"sha256": "b5ab0a1b07071eb2ee2a66aad65dc5d52912c49c39e8aad80b621c26dfe57ba4"
+},
+{
+"names": [
+"ToricSeparation.ray_strip_bounds"
+],
+"class": "move",
+"lines": [
+1315,
+1320
+],
+"sha256": "a1aa39680b37892419765c55c5882705bbe2c407dea0b5f4a998c01af28bfbe9"
+},
+{
+"names": [
+"ToricSeparation.transition_nonneg_of_bounds"
+],
+"class": "move",
+"lines": [
+1322,
+1336
+],
+"sha256": "88c983909f4c762585ddbf0a6c8179ce81ad21aaa5b334402a89d5642abf4153"
+},
+{
+"names": [
+"ToricSeparation.character"
+],
+"class": "move",
+"lines": [
+1338,
+1342
+],
+"sha256": "0ca6ecfa05120fd12d6ad216fc076241f6d3b440eafdcb87fdd33925e30e662a"
+},
+{
+"names": [
+"ToricSeparation.character_swap"
+],
+"class": "move",
+"lines": [
+1344,
+1352
+],
+"sha256": "781af0391d1daa6e877578e47ee295a0abc67ec494f45675a539b2881330fe48"
+},
+{
+"names": [
+"ToricSeparation.exponents"
+],
+"class": "move",
+"lines": [
+1354,
+1355
+],
+"sha256": "08fb0f383dbd423d94d22da164e1715e5e404c7cab156fdef787755e20753219"
+},
+{
+"names": [
+"ToricSeparation.exponents_eq_sum"
+],
+"class": "move",
+"lines": [
+1357,
+1361
+],
+"sha256": "fa2ddaeeb88d719a33b361fe75314951e002c245269a6224f79cd947ac9e27bd"
+},
+{
+"names": [
+"ToricSeparation.exponents_nonneg"
+],
+"class": "move",
+"lines": [
+1363,
+1366
+],
+"sha256": "fb9472b6bd3b021849fd39deab7f1d75c4c1504709521486904775c71535fd38"
+},
+{
+"names": [
+"ToricSeparation.transition_nonneg_of_exponent_zero"
+],
+"class": "move",
+"lines": [
+1368,
+1376
+],
+"sha256": "e6d8c7d84e6d02e2c180cbfe0b73d444cb7362cb8b35fd717cb9b2ae9f2469cd"
+},
+{
+"names": [
+"ToricSeparation.exponents_pos_of_transition_neg"
+],
+"class": "move",
+"lines": [
+1378,
+1383
+],
+"sha256": "d7b078c6c985b5dc6385b048524fa2f634ecfd7c9b0b27e0da7417fafdf2fff0"
+},
+{
+"names": [
+"ToricSeparation.exponents_transition"
+],
+"class": "move",
+"lines": [
+1385,
+1388
+],
+"sha256": "957a5b553ca11e9eb9944a331e9aaf16352417aaa7594b2996911d7cee82b2f9"
+},
+{
+"names": [
+"ToricSeparation.exponents_cancel"
+],
+"class": "move",
+"lines": [
+1390,
+1394
+],
+"sha256": "1dc5dada941708d275d5234e64b2d23c92e544f38a3536985882e3565413f23d"
+},
+{
+"names": [
+"ToricCharts.character"
+],
+"class": "move",
+"lines": [
+1396,
+1397
+],
+"sha256": "c7da10ae7c6d9193bd4ca0763b30c1fd69a4462e5f64031891ee4baedf82b5b2"
+},
+{
+"names": [
+"ToricCharts.character_contDiff"
+],
+"class": "move",
+"lines": [
+1399,
+1409
+],
+"sha256": "5ebf74342724c72c803e60c4417c3ae486e201154057203697352c38a6d9d9cf"
+},
+{
+"names": [
+"ToricCharts.characters_mul_on_torus"
+],
+"class": "move",
+"lines": [
+1411,
+1424
+],
+"sha256": "2f03f233c69fa2320a39fc1c508dfa1fb142e5aa39b6c2ad876ace14794d531c"
+},
+{
+"names": [
+"ToricCharts.characters_mul_on_domain"
+],
+"class": "move",
+"lines": [
+1426,
+1439
+],
+"sha256": "7f387099b4bb77fc506f4821b496af30ad69cee4fafbe1412d2d622c9356bc3f"
+},
+{
+"names": [
+"ToricCharts.overlapGraph"
+],
+"class": "move",
+"lines": [
+1441,
+1443
+],
+"sha256": "c7f4016ff5b2a6e2e48464dadee262ddbbb48b1c22576535a4525ccb343dc8b9"
+},
+{
+"names": [
+"ToricCharts.overlapGraph_closed"
+],
+"class": "move",
+"lines": [
+1445,
+1479
+],
+"sha256": "294945a2a07c6daca139d1d914e877e09a7cd2a40368dcdf6a311b344b99e5cf"
+},
+{
+"names": [
+"ToricSpace.chart_overlap_graph_closed"
+],
+"class": "move",
+"lines": [
+1481,
+1486
+],
+"sha256": "3e98c684f2446b7e26e1c5ee295ff29ea37531353f9dd6726eaed57f926fd24e"
+},
+{
+"names": [
+"ToricSpace.t2Space"
+],
+"class": "move",
+"lines": [
+1488,
+1506
+],
+"sha256": "722a2ff10581ae4be39428c6e1508f2e1b6b0f3a087b93af8b73e76114c8174a"
+},
+{
+"names": [
+"ToricFan.Triangle.shift"
+],
+"class": "move",
+"lines": [
+1508,
+1509
+],
+"sha256": "26f0d09727babe03fe6666244e3c7d098cd8ed71308e9a047d5d0c69049237b7"
+},
+{
+"names": [
+"ToricFan.Triangle.shift_zero"
+],
+"class": "move",
+"lines": [
+1511,
+1513
+],
+"sha256": "d735356a18ab5c688c258d30b170a11e110dc81cfcad9f42f5552307f0fc4a3e"
+},
+{
+"names": [
+"ToricFan.Triangle.shift_add"
+],
+"class": "move",
+"lines": [
+1515,
+1516
+],
+"sha256": "29ff14e51a4427ee8a7afb6142936887376eb3a69e63c5564f48f56d0e5d8d44"
+},
+{
+"names": [
+"ToricFan.Triangle.shear"
+],
+"class": "move",
+"lines": [
+1518,
+1519
+],
+"sha256": "bb7a2523c16633bafebe74df5f4c6d7e0baa99fe971c1ab3cff244bb9f56b79b"
+},
+{
+"names": [
+"ToricFan.Triangle.shear_zero"
+],
+"class": "move",
+"lines": [
+1521,
+1522
+],
+"sha256": "7990e8d6b18e62d65c8d3839216c7f0e2c7e39c6ebe8addc946a673233d01d7f"
+},
+{
+"names": [
+"ToricFan.Triangle.shear_add"
+],
+"class": "move",
+"lines": [
+1524,
+1526
+],
+"sha256": "84a12d79869868e3ed7f723e85a6e4d974275aa294f179a702205796ae1ca072"
+},
+{
+"names": [
+"ToricFan.Triangle.rays_shift"
+],
+"class": "move",
+"lines": [
+1528,
+1533
+],
+"sha256": "834b4de214d97096215520f4fc5eb130a20075bc622bee2eabeadfe7ed028321"
+},
+{
+"names": [
+"ToricFan.Triangle.dual_shift"
+],
+"class": "move",
+"lines": [
+1535,
+1540
+],
+"sha256": "b110ffb436acb583a883b7e7961a706e97cf5821e4456218cb2c8e270b7ce373"
+},
+{
+"names": [
+"ToricFan.Triangle.transition_shift"
+],
+"class": "move",
+"lines": [
+1542,
+1546
+],
+"sha256": "c2545f81edc4a4629a72f0a7e205951f4b080c1e58e7abf077d5b3baece0d3ac"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_shift_source"
+],
+"class": "move",
+"lines": [
+1548,
+1550
+],
+"sha256": "0fd8fc2064ffd968aae459579b2a5113d4522775b592c5c866b04de5997b08a1"
+},
+{
+"names": [
+"ToricFan.Triangle.chartChange_shift_apply"
+],
+"class": "move",
+"lines": [
+1552,
+1558
+],
+"sha256": "fcc8f834f9bfbaec0a6e1b7294c3119fa7772cac48f08023d8b7f705284b7437"
+},
+{
+"names": [
+"ToricSpace.translation_compatible"
+],
+"class": "move",
+"lines": [
+1560,
+1567
+],
+"sha256": "a5d757e23ffe8f9457e8a0996717d6971662599f39f3a1d40849494ea1f5756a"
+},
+{
+"names": [
+"ToricSpace.translate"
+],
+"class": "move",
+"lines": [
+1569,
+1570
+],
+"sha256": "3892b7777f1a706357df79c96c1efefa7284660ff984aa0c5e3cc6f1aa3a663e"
+},
+{
+"names": [
+"ToricSpace.translate_inclusion"
+],
+"class": "move",
+"lines": [
+1572,
+1576
+],
+"sha256": "25283513b65ee8bc6550e8ab2dee9c705b4a4a6bd99ae5ce440547ffd18b8fb6"
+},
+{
+"names": [
+"ToricSpace.translate_holomorphic"
+],
+"class": "move",
+"lines": [
+1578,
+1581
+],
+"sha256": "e6f3054233e4d0a670bbade0b14b357e29601ba6858e08aa0da0206510b725fe"
+},
+{
+"names": [
+"ToricSpace.translate_zero"
+],
+"class": "move",
+"lines": [
+1583,
+1586
+],
+"sha256": "bf625b05e80cb4e6b98d131b64bc08a5747f2ace6b91924fcac32b08b85c040a"
+},
+{
+"names": [
+"ToricSpace.translate_add"
+],
+"class": "move",
+"lines": [
+1588,
+1591
+],
+"sha256": "9535d4dda5afaabe45205145be462242be0af0319902c565fb13922b7eb3a21b"
+},
+{
+"names": [
+"ToricSpace.translationHomeomorph"
+],
+"class": "keep",
+"lines": [
+1593,
+1600
+],
+"sha256": "a23c5a8af7fc5e7528f55a68aaf73e092b1cf1767716cde37138ee1512767040"
+},
+{
+"names": [
+"ToricSpace.time_translate"
+],
+"class": "move",
+"lines": [
+1602,
+1606
+],
+"sha256": "13f6e93c495eb8621c09f488988102e07d88b1ddb6a9df1ee2c1e3e2847c3b2b"
+},
+{
+"names": [
+"ToricSpace.ActingTorus"
+],
+"class": "move",
+"lines": [
+1608,
+1609
+],
+"sha256": "ffd7a396e05873a0709d0cb6b478b1fac7b53cdb344c813d99643d7441aadb4f"
+},
+{
+"names": [
+"ToricSpace.factors"
+],
+"class": "move",
+"lines": [
+1611,
+1613
+],
+"sha256": "4f3b48aeaadb593b09913d29373f4edcc56ad0b9dfd493a2dc7cf5f528812320"
+},
+{
+"names": [
+"ToricSpace.factors_nonzero"
+],
+"class": "move",
+"lines": [
+1615,
+1617
+],
+"sha256": "d3ab160108031e33d81981e9e6232cf959395d19ab6094b16d0c5b1b37a9e1b7"
+},
+{
+"names": [
+"ToricSpace.scale"
+],
+"class": "move",
+"lines": [
+1619,
+1621
+],
+"sha256": "2ba8e4527c4025980f5d87b8db279cc417590f64a549c0ceeec3e44c81a1d137"
+},
+{
+"names": [
+"ToricSpace.scale_holomorphic"
+],
+"class": "keep",
+"lines": [
+1623,
+1627
+],
+"sha256": "ea7c5985f97bf9ee63eeec55578aa46e5dd445ae74320e9e7c37edd58e62cfb3"
+},
+{
+"names": [
+"ToricSpace.scale_mem_source"
+],
+"class": "move",
+"lines": [
+1629,
+1633
+],
+"sha256": "69e35ca26cc1ceb645c2b258f731021e287ba91861658cf526dcc7c87d9744e9"
+},
+{
+"names": [
+"ToricSpace.transition_factors"
+],
+"class": "move",
+"lines": [
+1635,
+1645
+],
+"sha256": "2e8673014cd89a407f9f0ee42a6f11ac95bcf08dfacb056f6e8e222455d7feba"
+},
+{
+"names": [
+"ToricSpace.scale_transition"
+],
+"class": "move",
+"lines": [
+1647,
+1654
+],
+"sha256": "7b4ef3c431f948df853035ccdbc03852cb6304973e9e96727c864e9036970b8c"
+},
+{
+"names": [
+"ToricSpace.action_compatible"
+],
+"class": "move",
+"lines": [
+1656,
+1662
+],
+"sha256": "efaf6643a82494beb11819cafbca2ec439ed0cb68a1e707fc1f240e474ee4a1e"
+},
+{
+"names": [
+"ToricSpace.torusAction"
+],
+"class": "move",
+"lines": [
+1664,
+1665
+],
+"sha256": "99cd75e1f9fcce6f8804f1b09cf9bbdc92b634039ebd15a7fa14594a041197b9"
+},
+{
+"names": [
+"ToricSpace.torusAction_inclusion"
+],
+"class": "move",
+"lines": [
+1667,
+1671
+],
+"sha256": "37706a2e18af1e78543f1fa72c164e444808198bf068a2606cf6cdbb6337d3d0"
+},
+{
+"names": [
+"ToricSpace.torusAction_holomorphic"
+],
+"class": "keep",
+"lines": [
+1673,
+1677
+],
+"sha256": "52e59ea417e07fef8fb98ffa6cb23ff0703e561d129ce6df8bcff2700a9e4f90"
+},
+{
+"names": [
+"ToricSpace.factors_one"
+],
+"class": "move",
+"lines": [
+1679,
+1682
+],
+"sha256": "6724d67348830d3e27ed3969222d8268631ef83cdeb918bb0cdfc102ac68c5b4"
+},
+{
+"names": [
+"ToricSpace.factors_mul"
+],
+"class": "move",
+"lines": [
+1684,
+1687
+],
+"sha256": "a1d2b38a4d5b98d84a1c9d4f75914879742d9c05c8657c2f671933440a4cafa3"
+},
+{
+"names": [
+"ToricSpace.scale_one"
+],
+"class": "move",
+"lines": [
+1689,
+1691
+],
+"sha256": "fdf42902c6b386d5892ef09bbef33c4e162bfac06fe605cdafecc9938d2723f8"
+},
+{
+"names": [
+"ToricSpace.scale_mul"
+],
+"class": "move",
+"lines": [
+1693,
+1695
+],
+"sha256": "46d4c9965c75fc0a14ce11b7e96ec093768faec97400622f012badf0cf0a158b"
+},
+{
+"names": [
+"ToricSpace.torusAction_one"
+],
+"class": "move",
+"lines": [
+1697,
+1700
+],
+"sha256": "88523e1f10b23090dadf61de9651f8a1675e387acfacc96c3f1dd9687d9109b1"
+},
+{
+"names": [
+"ToricSpace.torusAction_mul"
+],
+"class": "move",
+"lines": [
+1702,
+1705
+],
+"sha256": "5a4187fef1b8f7d3537e6d0af965a0cf8e1be3bf9a9f19c4a3e438c1a6a5994a"
+},
+{
+"names": [
+"ToricSpace.torusHomeomorph"
+],
+"class": "keep",
+"lines": [
+1707,
+1714
+],
+"sha256": "ca574a30dcd4d2bab7741c968c7561a720606a317cfeba288965580231285f1c"
+},
+{
+"names": [
+"ToricSpace.time_factors"
+],
+"class": "move",
+"lines": [
+1716,
+1720
+],
+"sha256": "dbbd8037193c13b9a9a7def938defd028f65730bb0540b52e6f5ead95e121b73"
+},
+{
+"names": [
+"ToricSpace.time_scale"
+],
+"class": "move",
+"lines": [
+1722,
+1727
+],
+"sha256": "6a0d75c8c52f923490c4f8c86778bfbe3eeb49c03256825aee64fd06f4334f41"
+},
+{
+"names": [
+"ToricSpace.time_torusAction"
+],
+"class": "move",
+"lines": [
+1729,
+1732
+],
+"sha256": "faa8219a043101e9ac815441143f1828893d643e3bbf16a25f5fd56782814aa5"
+},
+{
+"names": [
+"ToricSpace.fibreMultiplier"
+],
+"class": "move",
+"lines": [
+1734,
+1735
+],
+"sha256": "e91e2888f81a80805466d2e144d226a8552181a3074479491165eb72c5920278"
+},
+{
+"names": [
+"ToricSpace.time_fibreMultiplier"
+],
+"class": "move",
+"lines": [
+1737,
+1740
+],
+"sha256": "94b9046aad9189a0ccc92da1be5f5eef379660f80dcf90ccec9daa33c0c1f643"
+},
+{
+"names": [
+"ToricSpace.shear_fibreMultiplier"
+],
+"class": "move",
+"lines": [
+1742,
+1747
+],
+"sha256": "c77157489e6896ce82bce18a17cfd779acae249a63175f4f5d567bc028f9f793"
+},
+{
+"names": [
+"ToricSpace.factors_shift_fibreMultiplier"
+],
+"class": "move",
+"lines": [
+1749,
+1755
+],
+"sha256": "445f3f11912097282dc1d901ebe86504406224c0345287023305e052c5025c92"
+},
+{
+"names": [
+"ToricSpace.fibreMultiplier_translate"
+],
+"class": "move",
+"lines": [
+1757,
+1761
+],
+"sha256": "7e75cfd004e37f72d68813dfb9ac65322d13467ef5c0dca6cbc84654d0d488bc"
+},
+{
+"names": [
+"ToricSpace.fibreMultiplier_one"
+],
+"class": "move",
+"lines": [
+1763,
+1766
+],
+"sha256": "9c37fdfb7974dcbffe3e7184004a96cf85306306db88237d8e96205908128116"
+},
+{
+"names": [
+"ToricSpace.fibreMultiplier_mul"
+],
+"class": "move",
+"lines": [
+1768,
+1771
+],
+"sha256": "707c36f769811068e5a3176838c2bef1d2dcb3836486f541f746bc3e34605d95"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier"
+],
+"class": "move",
+"lines": [
+1773,
+1774
+],
+"sha256": "a79948fe8bb9f044dec4b38377998ff01f59e9a80300afe18a7d042e4d3991ad"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier_inclusion"
+],
+"class": "move",
+"lines": [
+1776,
+1781
+],
+"sha256": "5a66d711fb5c9a77a859345957af7863e80526e80315ff120ebf4d138760e1d2"
+},
+{
+"names": [
+"ToricSpace.time_variableMultiplier"
+],
+"class": "move",
+"lines": [
+1783,
+1785
+],
+"sha256": "47f5ab50d51439035b23523c9f6bf502801a1e76fa24321f91ebad2ff8458129"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier_one"
+],
+"class": "move",
+"lines": [
+1787,
+1789
+],
+"sha256": "ae09b9bf761c972b1fdcfb68d26cfd672f4812bd128ab7c1bc0d833d0f0e2c30"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier_mul"
+],
+"class": "move",
+"lines": [
+1791,
+1793
+],
+"sha256": "c5477522faed51572a89760fc8e83c4ae772314391cffbe03b326c79766f14dd"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier_translate"
+],
+"class": "move",
+"lines": [
+1795,
+1798
+],
+"sha256": "da8eb51bca1e2ad8fc62b137babcccd92fea05270a7b3ea350a9230b36e6a732"
+},
+{
+"names": [
+"ToricSpace.varying_scale_holomorphic"
+],
+"class": "move",
+"lines": [
+1800,
+1824
+],
+"sha256": "8356d7abacb49953cc88f805deb4524309f47bd251ed04f65f353df4088119a0"
+},
+{
+"names": [
+"ToricSpace.variableMultiplier_holomorphic"
+],
+"class": "move",
+"lines": [
+1826,
+1844
+],
+"sha256": "58f543c355b66e2cf5aea221f76ea3bfb972ad8575b7d194ba8b7f0af137d6f1"
+},
+{
+"names": [
+"ToricSpace.cuspVector"
+],
+"class": "move",
+"lines": [
+1846,
+1847
+],
+"sha256": "635e8387cf4e5b6b95d250b00abba407edc7369a183332250be809ab1f4fb11f"
+},
+{
+"names": [
+"ToricSpace.cuspVector_zero"
+],
+"class": "move",
+"lines": [
+1849,
+1850
+],
+"sha256": "40ddaf9251ea358d6f9f61c7578c95c9de595bb1d7323ad42516e973ec987528"
+},
+{
+"names": [
+"ToricSpace.cuspVector_add"
+],
+"class": "move",
+"lines": [
+1852,
+1855
+],
+"sha256": "d98b1dc1626a9a331c661763864d2d4f79f39b98d15db4470120963f774dfd02"
+},
+{
+"names": [
+"ToricSpace.exponentialMultiplier"
+],
+"class": "move",
+"lines": [
+1857,
+1860
+],
+"sha256": "8c5d36e0f67350d6046e34e15311d40cfe19ba93b479a97e503f6b73424db559"
+},
+{
+"names": [
+"ToricSpace.exponentialMultiplier_zero"
+],
+"class": "move",
+"lines": [
+1862,
+1866
+],
+"sha256": "fc8c1f41725d91153feb00801926b723daa4595778190b1f9c50643b51da516c"
+},
+{
+"names": [
+"ToricSpace.exponentialMultiplier_add"
+],
+"class": "move",
+"lines": [
+1868,
+1881
+],
+"sha256": "56465c44e17f5e18059ecb1048d2c3eb187a91914e18970bd2ad6e3dc8073550"
+},
+{
+"names": [
+"ToricSpace.exponentialMultiplier_holomorphic"
+],
+"class": "move",
+"lines": [
+1883,
+1891
+],
+"sha256": "4eed909a86152492f30f62916694c0bc747985f03c9c3b4f2acb9ee810d8ef6b"
+},
+{
+"names": [
+"ToricSpace.twistedTranslate"
+],
+"class": "move",
+"lines": [
+1893,
+1895
+],
+"sha256": "4412bec7336bd480df512a508e9db76e42b71e29299fdb9ad01c43709859874f"
+},
+{
+"names": [
+"ToricSpace.time_twistedTranslate"
+],
+"class": "move",
+"lines": [
+1897,
+1899
+],
+"sha256": "1f63196b7590282da11721360c9fac6ba828a33d22a97b4a18eeea9cd402155e"
+},
+{
+"names": [
+"ToricSpace.twistedTranslate_zero"
+],
+"class": "move",
+"lines": [
+1901,
+1905
+],
+"sha256": "ee8551cd76ecbcdbd1c83cd848ecc103ea9f2d80f4b68c56034470889c823873"
+},
+{
+"names": [
+"ToricSpace.twistedTranslate_add"
+],
+"class": "move",
+"lines": [
+1907,
+1915
+],
+"sha256": "890dd3ee561c0c014de03b1bfb1eb6fe145e5185eff3f80d785929df0d33bd6c"
+},
+{
+"names": [
+"ToricSpace.twistedTranslate_holomorphic"
+],
+"class": "move",
+"lines": [
+1917,
+1924
+],
+"sha256": "b2332c7b734068798d6aa31941f422cd04de9137f3e29138fc5f689e1a286bce"
+},
+{
+"names": [
+"ToricSpace.tubeOpen"
+],
+"class": "move",
+"lines": [
+1926,
+1927
+],
+"sha256": "63299d5ce6bc7f92047f792225898202f9dba28744bd842ed6c809c0ff3c31db"
+},
+{
+"names": [
+"ToricSpace.Tube"
+],
+"class": "move",
+"lines": [
+1929,
+1930
+],
+"sha256": "9abd907f369140c80e093a63e40d42dfe2ca858ee1dc7f85a89ea02668b48daf"
+},
+{
+"names": [
+"ToricSpace.tubeTranslate"
+],
+"class": "move",
+"lines": [
+1932,
+1937
+],
+"sha256": "0aea8b89bedf2884d78e036c0c32f9606eae3822e81b62c448dc514fc34a0678"
+},
+{
+"names": [
+"ToricSpace.tubeAction"
+],
+"class": "move",
+"lines": [
+1939,
+1945
+],
+"sha256": "dd7565cd93e1935b3bd60bedd3281f535d353a5cc1dca8544d3951996221a3c6"
+},
+{
+"names": [
+"ToricSpace.tubeTranslate_holomorphic"
+],
+"class": "move",
+"lines": [
+1947,
+1967
+],
+"sha256": "2a985254a575c1d93fb2450c4fc48f4d4362914345cee717a5d3b3046ed9ee1a"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates"
+],
+"class": "move",
+"lines": [
+1969,
+1970
+],
+"sha256": "1219f4ce93ab396d178d01f240a3ffcdc827a550c5c182d6d2ba37190ee4b528"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_inclusion"
+],
+"class": "move",
+"lines": [
+1972,
+1985
+],
+"sha256": "8afeaed0330d6bc4b4d444f034db376592ceef71cbb9d04380dab821bf178382"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_time"
+],
+"class": "move",
+"lines": [
+1987,
+1989
+],
+"sha256": "7b3350dbdef38ef40108104b377cd36947d12b1121105c7e3fac5de96d8248f1"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_nonzero"
+],
+"class": "move",
+"lines": [
+1991,
+1995
+],
+"sha256": "660bd06e52619962d83e7ba44ed3778f76d5b69c7420d39d72baa71b29e55094"
+},
+{
+"names": [
+"ToricSpace.inclusion_preimage_openTorus"
+],
+"class": "move",
+"lines": [
+1997,
+2001
+],
+"sha256": "6d5915792a9dfa3a1f516821c085da54c77c96b3fe1a956d3ea67915206aadf8"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_holomorphic"
+],
+"class": "move",
+"lines": [
+2003,
+2012
+],
+"sha256": "8811f7af2ca2cf59fa7b6db3a3cf136c1bac6b0ae1673548e819d8ee95b1cfae"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_translate"
+],
+"class": "move",
+"lines": [
+2014,
+2020
+],
+"sha256": "1b691b4a9023ebd337527fb04c3cb087b5c36928c8828b2c935146be171cf594"
+},
+{
+"names": [
+"ToricSpace.monomial_rays_factors"
+],
+"class": "move",
+"lines": [
+2022,
+2025
+],
+"sha256": "b35839040d0e1650c902d500ff9c137202ac0fac613596a18576b5580a81572a"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_action"
+],
+"class": "move",
+"lines": [
+2027,
+2033
+],
+"sha256": "3346944b39cef4411bbd8e1735d714565f5aaef334816ce9953fbe21dacc4c95"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_variableMultiplier"
+],
+"class": "move",
+"lines": [
+2035,
+2039
+],
+"sha256": "8f51608cd3fdf667c57b2715eae66387dc4f80b521ceda33f77156652d07bd80"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_twistedTranslate"
+],
+"class": "move",
+"lines": [
+2041,
+2049
+],
+"sha256": "342e5e255ed10dbd494a740fc84ea2a2094dc56187f8f1eff28d163ce4f5ece8"
+},
+{
+"names": [
+"ToricSpace.torusCoordinates_twistedTranslate_apply"
+],
+"class": "move",
+"lines": [
+2051,
+2059
+],
+"sha256": "8eb37815e52094eadbdb3614eb2d9ae9245edd828c1348ea3cf82ecfa1900d55"
+},
+{
+"names": [
+"ToricSpace.logNorm"
+],
+"class": "move",
+"lines": [
+2061,
+2061
+],
+"sha256": "29136dfea1d3320128bcd343ef2112c25ea4daed7b17dbd868ee235675642c16"
+},
+{
+"names": [
+"ToricSpace.logNorm_monomial"
+],
+"class": "move",
+"lines": [
+2063,
+2069
+],
+"sha256": "9be6845c438064399a82b83b65846f496316cbcfcb4e46fc57cbd82ea12668db"
+},
+{
+"names": [
+"ToricSpace.logCoordinates"
+],
+"class": "move",
+"lines": [
+2071,
+2072
+],
+"sha256": "f7bbf069bb6df75f705a91806ace4b5dcae0b2227f3c115fc893e6b93c472156"
+},
+{
+"names": [
+"ToricSpace.logCoordinates_inclusion"
+],
+"class": "move",
+"lines": [
+2074,
+2077
+],
+"sha256": "0d58aaa353303760c2551ece318ec3286249a472d4e51522fecd2f808fbcdea7"
+},
+{
+"names": [
+"ToricSpace.logCoordinates_time"
+],
+"class": "move",
+"lines": [
+2079,
+2081
+],
+"sha256": "e0e23e2c787e69cedbc4e32ef85f342592df59b1427fc07e8bf71cdf04ea3ca8"
+},
+{
+"names": [
+"ToricSpace.logNorm_sum"
+],
+"class": "move",
+"lines": [
+2083,
+2086
+],
+"sha256": "703aafd1f38b29652fdd2e4bcc2b084eecaba6390a8cc67bcdea633f6d19585d"
+},
+{
+"names": [
+"ToricSpace.driftMatrix"
+],
+"class": "move",
+"lines": [
+2088,
+2089
+],
+"sha256": "97fd17be2741b057c1b9f15cf20e64a3a6007e1bb5c666326290933acd1a1613"
+},
+{
+"names": [
+"ToricSpace.exponentialMultiplier_log_norm"
+],
+"class": "move",
+"lines": [
+2091,
+2097
+],
+"sha256": "c40457cf764191a52c097981d5e640bc1cbd49b463b733e8d8ae23861d0a5b89"
+},
+{
+"names": [
+"ToricSpace.logCoordinates_twistedTranslate"
+],
+"class": "move",
+"lines": [
+2099,
+2113
+],
+"sha256": "d4b14d7302ab327d245e90704feafb0113bc3965f274da3fe116bacab6ad67c5"
+},
+{
+"names": [
+"ToricSpace.position"
+],
+"class": "move",
+"lines": [
+2115,
+2116
+],
+"sha256": "9f65e4454a664f4533b1b03ebf230cff953ab032dd4669c28f515eaf4d9da464"
+},
+{
+"names": [
+"ToricSpace.position_twistedTranslate"
+],
+"class": "move",
+"lines": [
+2118,
+2124
+],
+"sha256": "f8c0ae55674f52abf766f73af7b01b02a627e3363455176e48ccf042a10fbbce"
+},
+{
+"names": [
+"ToricSpace.latticeReal"
+],
+"class": "move",
+"lines": [
+2126,
+2126
+],
+"sha256": "d0f4fad7890889053afa6c4a8b6f48e70e9083afc0f944c8f353021333367898"
+},
+{
+"names": [
+"ToricSpace.norm_latticeReal"
+],
+"class": "move",
+"lines": [
+2128,
+2136
+],
+"sha256": "55f1216143df52826e0888846f1bae9306087c13217a404c1b7ec1a0e88656ee"
+},
+{
+"names": [
+"ToricSpace.lattice_bounded_finite"
+],
+"class": "move",
+"lines": [
+2138,
+2144
+],
+"sha256": "ed3c831dfb3298cf6788d8f44e6c5c9d73f8a4fdf75b24d42955e7b79f558d3d"
+},
+{
+"names": [
+"ToricSpace.entryNorm"
+],
+"class": "move",
+"lines": [
+2146,
+2147
+],
+"sha256": "153682ed87ba1f90a4391fd2641fab39da8a39846210dd054a66e3010e572c40"
+},
+{
+"names": [
+"ToricSpace.entryNorm_nonneg"
+],
+"class": "move",
+"lines": [
+2149,
+2150
+],
+"sha256": "a28ef71e2facd5b703239ee3c619e4c3d0607aedad9338a6b66ac47057cc3ca1"
+},
+{
+"names": [
+"ToricSpace.norm_cuspVector"
+],
+"class": "move",
+"lines": [
+2152,
+2164
+],
+"sha256": "40684ca96bcb9feecabcdbd917025df85bcab39ae05ba6b39852cf7123236444"
+},
+{
+"names": [
+"ToricSpace.norm_matrix_mulVec_le"
+],
+"class": "move",
+"lines": [
+2166,
+2184
+],
+"sha256": "b82b93e49e6644c390db6603e3ab2098e4d8f4ab7bc09778e98d5b3e9d36e32e"
+},
+{
+"names": [
+"ToricSpace.position_displacement"
+],
+"class": "move",
+"lines": [
+2186,
+2195
+],
+"sha256": "1b145eb56d4131d54747296a49cc6e0568a7f0696df6adc073b412b721fb22aa"
+},
+{
+"names": [
+"ToricSpace.lattice_bound_of_small_drift"
+],
+"class": "move",
+"lines": [
+2197,
+2217
+],
+"sha256": "770f837f93db40fb860e10a8c9adcc9550b5bb002b8be4c255bbc5d35fa2f041"
+},
+{
+"names": [
+"ToricSpace.barycentric"
+],
+"class": "move",
+"lines": [
+2219,
+2220
+],
+"sha256": "b2d160787eaa196e323fcd1f94370e148a751da8a9b69fb83d0276bf94c23c9a"
+},
+{
+"names": [
+"ToricSpace.barycentric_sum"
+],
+"class": "move",
+"lines": [
+2222,
+2225
+],
+"sha256": "d9d7e01ee604a6564ee10213994e702d1f61f9eac0d2bac57139f9a8da0ae5a4"
+},
+{
+"names": [
+"ToricSpace.position_inclusion"
+],
+"class": "move",
+"lines": [
+2227,
+2232
+],
+"sha256": "ed7e30434f1ff7de74a280068f4060d08ed10045fa53f996bead54f896e214c7"
+},
+{
+"names": [
+"ToricSpace.chartSize"
+],
+"class": "move",
+"lines": [
+2234,
+2235
+],
+"sha256": "638d8a19180c51e7b4c59de3fac3a3eeba68f7851943c96c5af67f732f946ab8"
+},
+{
+"names": [
+"ToricSpace.chartSize_pos"
+],
+"class": "move",
+"lines": [
+2237,
+2239
+],
+"sha256": "66ba8ed59d1822d73b3c50c94105460a97a36b23250d6d623c26f4218ce5a03e"
+},
+{
+"names": [
+"ToricSpace.ray_norm_le_chartSize"
+],
+"class": "move",
+"lines": [
+2241,
+2252
+],
+"sha256": "8dbd7e6a1212193ef5db9983229635421e360fec41b4c1ae89fd5589d204af2a"
+},
+{
+"names": [
+"ToricSpace.barycentric_lower_bound"
+],
+"class": "move",
+"lines": [
+2254,
+2268
+],
+"sha256": "192dbf9c0dddbf88a25dd78a1a702856d47ebfaf0629ab73478dadb99297488d"
+},
+{
+"names": [
+"ToricSpace.barycentric_norm_bound"
+],
+"class": "move",
+"lines": [
+2270,
+2289
+],
+"sha256": "cba6b6fda7f06530f2991e5cc3f3253c8d9834196f160cd866d45971b3cab2ef"
+},
+{
+"names": [
+"ToricSpace.positionBound"
+],
+"class": "move",
+"lines": [
+2291,
+2292
+],
+"sha256": "949b6c54c63871cb38857d4af7dc2f1668a004ed2abb08fc72789f2489d6748c"
+},
+{
+"names": [
+"ToricSpace.position_norm_bound"
+],
+"class": "move",
+"lines": [
+2294,
+2315
+],
+"sha256": "5c1d9fe946cf0f4a79fcee2e00d9b6aec620edfbdd28cd5aa82c62a9953ba5e9"
+},
+{
+"names": [
+"ToricSpace.SmallDrift"
+],
+"class": "move",
+"lines": [
+2317,
+2318
+],
+"sha256": "71158da7d61bee6fc91ee2a5631aa7cc587da54907c26b98ca3cf21caa4f03e0"
+},
+{
+"names": [
+"ToricSpace.chartNeighbourhood"
+],
+"class": "move",
+"lines": [
+2320,
+2323
+],
+"sha256": "347a614192a4e04b355ad045272ded5dd1778cf5b21204025d27e68fdf5abfc7"
+},
+{
+"names": [
+"ToricSpace.chartNeighbourhood_open"
+],
+"class": "move",
+"lines": [
+2325,
+2331
+],
+"sha256": "6b2ba2b3879a5ece26412c6abbebff0c5c15e03f09dbc5136710018c4099ee25"
+},
+{
+"names": [
+"ToricSpace.chartNeighbourhood_time"
+],
+"class": "move",
+"lines": [
+2333,
+2336
+],
+"sha256": "8a1a9481486e5b89be7289c527702d693190be5dab10be38ff17dcabfe1ce8b9"
+},
+{
+"names": [
+"ToricSpace.chartNeighbourhood_cover"
+],
+"class": "move",
+"lines": [
+2338,
+2345
+],
+"sha256": "71750149de36982ed9b5cee0087a74779df3dffc1cd52d2e03b50dfc65ecd655"
+},
+{
+"names": [
+"ToricSpace.chartTranslates"
+],
+"class": "move",
+"lines": [
+2347,
+2349
+],
+"sha256": "3fdfc35a52605dfe9582b2a54112460b893fe41ba8f988a949ebb20d716bce1a"
+},
+{
+"names": [
+"ToricSpace.chartTranslates_finite"
+],
+"class": "move",
+"lines": [
+2351,
+2396
+],
+"sha256": "944cf067339be77b01d6d1ba7b13a5d56a83a355037e0af318a8130338d50b58"
+},
+{
+"names": [
+"ToricSpace.compact_translates_finite"
+],
+"class": "move",
+"lines": [
+2398,
+2417
+],
+"sha256": "e5fa1088ac588dadaba7e256e03af3337eb24a3645d599a2b2b0a62d526fd7f6"
+},
+{
+"names": [
+"ToricSpace.SmallDrift.mono"
+],
+"class": "move",
+"lines": [
+2419,
+2421
+],
+"sha256": "c1c2967a6916433d1b33ce26e9e4e30245f7069d3828af4b4597b2f7eba6c071"
+},
+{
+"names": [
+"ToricSpace.exists_smallDrift_radius"
+],
+"class": "move",
+"lines": [
+2423,
+2448
+],
+"sha256": "ceddabc06a10a9fafdda4cbd7a80a826aad206af7cf736a446247eb827353377"
+},
+{
+"names": [
+"quotientCoveringMap_of_localHomeomorph"
+],
+"class": "move",
+"lines": [
+2450,
+2466
+],
+"sha256": "14e77df9fa8dcd35c4ea4435e688cc1d9d717bafc6c4dab1c625243aa3f07a42"
+},
+{
+"names": [
+"localHomeomorph_prod_id"
+],
+"class": "move",
+"lines": [
+2468,
+2475
+],
+"sha256": "2bf510bf0a45f40e5bf6d3b7c475ffa9d33dd5c771a59ee21a497f1e6360b3e5"
+},
+{
+"names": [
+"CuspQuotient.LatticeGroup"
+],
+"class": "move",
+"lines": [
+2477,
+2478
+],
+"sha256": "1f99238b3da523a1a9bfe745b8f548512da29bad3536539506d27b65db16fcf3"
+},
+{
+"names": [
+"CuspQuotient.disc"
+],
+"class": "move",
+"lines": [
+2480,
+2481
+],
+"sha256": "331d15cf7e48fab493afeb2985791afbe55bb3ea684152dd0318fdca24293b11"
+},
+{
+"names": [
+"CuspQuotient.tube_locallyCompactSpace"
+],
+"class": "move",
+"lines": [
+2483,
+2485
+],
+"sha256": "c6b327d0b597b1dea7ea0414918a461b0071c9fbd79c10770d203352168ee39f"
+},
+{
+"names": [
+"CuspQuotient.continuous_action"
+],
+"class": "move",
+"lines": [
+2487,
+2492
+],
+"sha256": "506f5e88a9142f659b873601038b24c8222ed302663f4268d6a3250e1eb29771"
+},
+{
+"names": [
+"CuspQuotient.proper_action"
+],
+"class": "move",
+"lines": [
+2494,
+2516
+],
+"sha256": "10e63a0a5da9362f8620df8edd221a04e5971d7621f89aecae695b7e8c9a5b48"
+},
+{
+"names": [
+"CuspQuotient.free_action"
+],
+"class": "move",
+"lines": [
+2518,
+2531
+],
+"sha256": "69ff7dd7f7857eb3dce3950c22872d614661e7b01dcf0648a8b197755022788c"
+},
+{
+"names": [
+"CuspQuotient.relation"
+],
+"class": "move",
+"lines": [
+2533,
+2536
+],
+"sha256": "54db23994a89dcb22e228259473fab6b3ae4a10429747667cac5e3359fc2cf41"
+},
+{
+"names": [
+"CuspQuotient.QuotientSpace"
+],
+"class": "move",
+"lines": [
+2538,
+2539
+],
+"sha256": "59e5c926ea910605d285060b4d31f3346f21ffb95e78712c349c62a6b805f726"
+},
+{
+"names": [
+"CuspQuotient.quotientMap"
+],
+"class": "move",
+"lines": [
+2541,
+2543
+],
+"sha256": "d92423d2a0147d8f2a97a9c574c69e6f42ad0584dec5e3c27e0cc6dbace5ab2c"
+},
+{
+"names": [
+"CuspQuotient.quotientMap_continuous"
+],
+"class": "move",
+"lines": [
+2545,
+2547
+],
+"sha256": "1cea64329d871393e80df542905947c4253bbeede640ca2ef16898e098e8805f"
+},
+{
+"names": [
+"CuspQuotient.quotientMap_translate"
+],
+"class": "move",
+"lines": [
+2549,
+2554
+],
+"sha256": "73eb73d4d86f044c2e33ae914adeac18adcfa6cc5c69333fc45c7b718978c98c"
+},
+{
+"names": [
+"CuspQuotient.projection"
+],
+"class": "move",
+"lines": [
+2556,
+2563
+],
+"sha256": "9bf5373a09aa0c704c95ff0a08cf3ca6a82dbe30de384f31ebff74e8b2e97ea4"
+},
+{
+"names": [
+"CuspQuotient.projection_quotientMap"
+],
+"class": "move",
+"lines": [
+2565,
+2569
+],
+"sha256": "e393b5eff60221e63d8380846042db73f358d29a3faa5ac060cb05a23c2ed335"
+},
+{
+"names": [
+"CuspQuotient.projection_mem_disc"
+],
+"class": "move",
+"lines": [
+2571,
+2574
+],
+"sha256": "5d4459349c22c4022fb018f7b702184d8a2404d51d62d7a0a2a3643178ca844f"
+},
+{
+"names": [
+"CuspQuotient.baseMap"
+],
+"class": "move",
+"lines": [
+2576,
+2578
+],
+"sha256": "3189ca8570a3eceb3f61dcbdb12a55e88499426674eb6f0e39922e031162c2b0"
+},
+{
+"names": [
+"CuspQuotient.projection_continuous"
+],
+"class": "move",
+"lines": [
+2580,
+2582
+],
+"sha256": "bc054f2f68eda749dbb6fc2c5cc7b8d340ab223845e3d90b96709a73d99f339d"
+},
+{
+"names": [
+"CuspQuotient.baseMap_continuous"
+],
+"class": "move",
+"lines": [
+2584,
+2586
+],
+"sha256": "2a7a4bfcdc782c6acb0b8ffa6507db6030e5efcbab83fbc6d62ccd50127f9bf1"
+},
+{
+"names": [
+"CuspQuotient.quotientMap_covering"
+],
+"class": "move",
+"lines": [
+2588,
+2597
+],
+"sha256": "c58f61fa6cad77b4bd73a9e1c6e048f0d10b28c070ebee229aca09bb93bf55e6"
+},
+{
+"names": [
+"CuspQuotient.quotient_t2Space"
+],
+"class": "move",
+"lines": [
+2599,
+2606
+],
+"sha256": "83b988f9e48be1ba06e42c75bc6a90c0e6df7adf5a84bbc90c4085fd21dd56c5"
+},
+{
+"names": [
+"CuspQuotient.chartedSpace"
+],
+"class": "move",
+"lines": [
+2608,
+2615
+],
+"sha256": "ea1cbedf0202805c7841dd0aa4caf541923d3a09f121ea9bc35b275d9e2669b2"
+},
+{
+"names": [
+"CuspQuotient.isManifold"
+],
+"class": "move",
+"lines": [
+2617,
+2626
+],
+"sha256": "c520bc019da2ddfb3cb6a6a0143bc3ecffe5d91ac18e2f851859c5b87a457a30"
+},
+{
+"names": [
+"CuspQuotient.quotientMap_holomorphic"
+],
+"class": "keep",
+"lines": [
+2628,
+2638
+],
+"sha256": "458ec769c0808299b44d453d8679f2b46600862894814f4224eab635c3f2e07b"
+},
+{
+"names": [
+"CuspQuotient.exists_admissible_radius"
+],
+"class": "move",
+"lines": [
+2640,
+2656
+],
+"sha256": "bca073729523bb6eff080b3315d7c323c7a1507653360a72071a64162ddca5ec"
+},
+{
+"names": [
+"CuspUniformization.exponential"
+],
+"class": "move",
+"lines": [
+2658,
+2659
+],
+"sha256": "4d9fc808f7a54a1750a844c4061a05831a52b2e2c74e765dd1b3a5bb86b95d84"
+},
+{
+"names": [
+"CuspUniformization.exponential_factor_ne_zero"
+],
+"class": "move",
+"lines": [
+2661,
+2663
+],
+"sha256": "9e72d4697445a225e35e0990f9b4670b7c474b1a4317b5484f9f37ba83a40e49"
+},
+{
+"names": [
+"CuspUniformization.exponential_ne_zero"
+],
+"class": "move",
+"lines": [
+2665,
+2667
+],
+"sha256": "e130fc4c75bd5a5dda336e214d68484e22b93ce12ee06f92a490cf17f5a77aa9"
+},
+{
+"names": [
+"CuspUniformization.exponential_zero"
+],
+"class": "keep",
+"lines": [
+2669,
+2670
+],
+"sha256": "43d36951fc6fa00299eac433604fea5020791030093293896382ded2fa687fbe"
+},
+{
+"names": [
+"CuspUniformization.exponential_add"
+],
+"class": "move",
+"lines": [
+2672,
+2674
+],
+"sha256": "264c9a4fee7c29e08539e55c5454f6aab4940811fdddce19c00060b1057062af"
+},
+{
+"names": [
+"CuspUniformization.exponential_int"
+],
+"class": "move",
+"lines": [
+2676,
+2678
+],
+"sha256": "93f68e17fe3c6d068fc1f39d5ba79c7af2b5be8b0677210ffdfd2c8b4727a71d"
+},
+{
+"names": [
+"CuspUniformization.exponential_eq_iff"
+],
+"class": "move",
+"lines": [
+2680,
+2690
+],
+"sha256": "dba5ddb6472ef066212b85068b4877a49ce7481c09710aeb8716bf52c2c78e1f"
+},
+{
+"names": [
+"CuspUniformization.logarithm"
+],
+"class": "move",
+"lines": [
+2692,
+2693
+],
+"sha256": "63bb85ce7480ff74811b1c8f20fc3b2f5b98972cac04990226ec404325f7fd28"
+},
+{
+"names": [
+"CuspUniformization.exponential_logarithm"
+],
+"class": "move",
+"lines": [
+2695,
+2698
+],
+"sha256": "4460797701034caf514b5d0e57a6cde70752f1dae01c416d2007f2a2eb67eb5b"
+},
+{
+"names": [
+"CuspUniformization.exponential_holomorphic"
+],
+"class": "move",
+"lines": [
+2700,
+2701
+],
+"sha256": "1e8ec5ae155db9df777a578b759a4bc84f17561ffad45d75d335634bd1cd6934"
+},
+{
+"names": [
+"CuspUniformization.log_norm_exponential"
+],
+"class": "move",
+"lines": [
+2703,
+2705
+],
+"sha256": "4deb94c4d7dec1308998c18970b1c8f7a8f4444e2c587e2d2680ee0840857eb7"
+},
+{
+"names": [
+"CuspUniformization.torusPoint"
+],
+"class": "move",
+"lines": [
+2707,
+2709
+],
+"sha256": "38fc35682c9a14f5f724eee99b9956ef7ee02a1d61d63c6c914e2a0d5b04aef4"
+},
+{
+"names": [
+"CuspUniformization.torusPoint_mem"
+],
+"class": "move",
+"lines": [
+2711,
+2713
+],
+"sha256": "ec82e969cf4be8ae8a7ecc664e31fa35e9e30f423ee4f1a3dff0376c498ed1b6"
+},
+{
+"names": [
+"CuspUniformization.torusCoordinates_torusPoint"
+],
+"class": "move",
+"lines": [
+2715,
+2720
+],
+"sha256": "5097cb72ed6071da3d4f15c22792fee1b8e03ab01e92d8050d29e53824d3acd4"
+},
+{
+"names": [
+"CuspUniformization.torusPoint_torusCoordinates"
+],
+"class": "move",
+"lines": [
+2722,
+2727
+],
+"sha256": "9bdadd9d8027e98f44c4da8fcfdd0b9e14d2f16206b4f709867c883246bf7880"
+},
+{
+"names": [
+"CuspUniformization.torusCoordinates_injective"
+],
+"class": "move",
+"lines": [
+2729,
+2732
+],
+"sha256": "b8c94de3021c890ba38f8d9af645bb0f26b2302990dd44ebc19802d7a503386f"
+},
+{
+"names": [
+"CuspUniformization.exponentialCoordinates"
+],
+"class": "move",
+"lines": [
+2734,
+2736
+],
+"sha256": "ece135c81527003d575d2dfc7461ebe38b6eb6e9a94cc5bf765fe46ed148108e"
+},
+{
+"names": [
+"CuspUniformization.exponentialCoordinates_mem"
+],
+"class": "move",
+"lines": [
+2738,
+2744
+],
+"sha256": "ecd9b918fa28d38dda6f38f5451e19f5f29d3bd9a56dc6dab32be925fa2ced40"
+},
+{
+"names": [
+"CuspUniformization.exponentialCoordinates_holomorphic"
+],
+"class": "keep",
+"lines": [
+2746,
+2753
+],
+"sha256": "f9d72ebf4ca7e469369a5ffe7ba1ebecf276f87965f6a1cb116eecf50e81f1d1"
+},
+{
+"names": [
+"CuspUniformization.exponentialPoint"
+],
+"class": "move",
+"lines": [
+2755,
+2756
+],
+"sha256": "8115e9d45b7f94f037074ed1279b9cdafb05d3752af08dd0773fdb35a5ee7a48"
+},
+{
+"names": [
+"CuspUniformization.exponentialPoint_mem"
+],
+"class": "move",
+"lines": [
+2758,
+2760
+],
+"sha256": "a847fefc13247fcce6e948bbe35464900006a5c8a18b8835efcfe74da870431b"
+},
+{
+"names": [
+"CuspUniformization.torusCoordinates_exponentialPoint"
+],
+"class": "move",
+"lines": [
+2762,
+2765
+],
+"sha256": "04d471e58c543e9be9cf0b0981159b3bc33f42c760f8fa94f09d75487a78d14b"
+},
+{
+"names": [
+"CuspUniformization.time_exponentialPoint"
+],
+"class": "move",
+"lines": [
+2767,
+2769
+],
+"sha256": "7ccde49d51c554d43a44e908cfe4221eeac425979be72453d109fecce92290e8"
+},
+{
+"names": [
+"CuspUniformization.exponentialPoint_holomorphic"
+],
+"class": "keep",
+"lines": [
+2771,
+2780
+],
+"sha256": "1027e8025f9f17573c9c94ed0e364e4d02b13b4d44809b15036e04bb4c314824"
+},
+{
+"names": [
+"CuspUniformization.exponentialPoint_surjective_fibre"
+],
+"class": "move",
+"lines": [
+2782,
+2793
+],
+"sha256": "75dad6f872291b3a77a7fc35dd0d55c22df7eec1b29f34b66ee273f2c14dbb40"
+},
+{
+"names": [
+"CuspUniformization.exponentialPoint_eq_iff"
+],
+"class": "move",
+"lines": [
+2795,
+2815
+],
+"sha256": "a4e49b1ab7fa41bdb6b213b4883d892c19d9b707619eabcb7c931652bd044f72"
+},
+{
+"names": [
+"CuspUniformization.torusPoint_holomorphic"
+],
+"class": "move",
+"lines": [
+2817,
+2822
+],
+"sha256": "e509bf234897d3d93f95f56ca87b1d11effddad5238d3eaa576641e6a9dab8e9"
+},
+{
+"names": [
+"CuspUniformization.torusChart"
+],
+"class": "move",
+"lines": [
+2824,
+2838
+],
+"sha256": "675b59dd0bdc1cd172ad5b552abcb149b6536ed0bf045a4b76d3086c2a82d4a9"
+},
+{
+"names": [
+"ToricFan.Triangle.RealCoordinates"
+],
+"class": "move",
+"lines": [
+2840,
+2841
+],
+"sha256": "924bcb21d4f6db240db4267fc024f8e323557ef5a129ced0a66572ca317aff10"
+},
+{
+"names": [
+"ToricFan.Triangle.coordinates"
+],
+"class": "move",
+"lines": [
+2843,
+2845
+],
+"sha256": "3bf5fe9c2d25349ed62f81a3356589bcb0d0da499533318b8798f299674c833c"
+},
+{
+"names": [
+"ToricFan.Triangle.generate"
+],
+"class": "move",
+"lines": [
+2847,
+2848
+],
+"sha256": "d933e1db3bce051b48bc057215a92e44a0e0515cda5dd0591aaaaa2086fc31e5"
+},
+{
+"names": [
+"ToricFan.Triangle.coordinates_lower"
+],
+"class": "move",
+"lines": [
+2850,
+2854
+],
+"sha256": "ea0cd64ac0ebc132ed790a3eef72acc6293fabc806b36ce8b12a4effdd962423"
+},
+{
+"names": [
+"ToricFan.Triangle.coordinates_upper"
+],
+"class": "move",
+"lines": [
+2856,
+2861
+],
+"sha256": "a326240b8db4dedec1f7ae024dbe317069cda068f00ae784e61953b918e1616e"
+},
+{
+"names": [
+"ToricFan.Triangle.coordinates_generate"
+],
+"class": "move",
+"lines": [
+2863,
+2867
+],
+"sha256": "6de3e5432ed2841e57e490b9fc5717ee2dc5cc1d81e79382016baf75ee718f4b"
+},
+{
+"names": [
+"ToricFan.Triangle.cone"
+],
+"class": "move",
+"lines": [
+2869,
+2877
+],
+"sha256": "22ac2780f5d266947552d38d93c8e3240edd2212d2a750be5e57c913f3615335"
+},
+{
+"names": [
+"ToricFan.Triangle.mem_cone"
+],
+"class": "move",
+"lines": [
+2879,
+2882
+],
+"sha256": "718b08ba62a5c53148cebdc1aac6acd3bfd3e1d6f373860496c4ea10457e6f0a"
+},
+{
+"names": [
+"ToricSpace.realCuspVector"
+],
+"class": "move",
+"lines": [
+2884,
+2888
+],
+"sha256": "a1ccd92e401f1f503dd19eb1fba8462493004bb3d4d0a39e7f39f9d5aad41610"
+},
+{
+"names": [
+"ToricSpace.realCuspVector_latticeReal"
+],
+"class": "move",
+"lines": [
+2890,
+2893
+],
+"sha256": "b3d73e0aae088cd350acdf62f4661828f4935d4cc70db841c799032931d064fa"
+},
+{
+"names": [
+"ToricSpace.realCuspVector_norm"
+],
+"class": "move",
+"lines": [
+2895,
+2906
+],
+"sha256": "041791a87ae721c87f3e36b22cb1a67a6f884dc5c309a6a3633070ac59bc9327"
+},
+{
+"names": [
+"ToricSpace.displacement"
+],
+"class": "move",
+"lines": [
+2908,
+2910
+],
+"sha256": "7187cb25c5776588c55f187a8aa20357a38b2cd15a365aed90a9ea25a2665a23"
+},
+{
+"names": [
+"ToricSpace.displacement_error_bound"
+],
+"class": "move",
+"lines": [
+2912,
+2925
+],
+"sha256": "7c62c3df055eaff604a0eaae51b0599d63f7071ab538a4649c810170391c95ad"
+},
+{
+"names": [
+"ToricSpace.displacement_lower_bound"
+],
+"class": "move",
+"lines": [
+2927,
+2933
+],
+"sha256": "0e69e7c92882c63464dd2dfbfc1c2f65ec561605c8fbd2c994a185ed5e8b1468"
+},
+{
+"names": [
+"ToricSpace.displacement_upper_bound"
+],
+"class": "move",
+"lines": [
+2935,
+2941
+],
+"sha256": "a3b8b28a03214d992f7c4a6e9727f74ee31f456dc169a0a8fcb70b63e09092bc"
+},
+{
+"names": [
+"ToricSpace.displacement_bijective"
+],
+"class": "move",
+"lines": [
+2943,
+2953
+],
+"sha256": "a42c194e24ab13d2c48cab8b189355ca89013fe4cc9499cd51d58e2f6e4876c6"
+},
+{
+"names": [
+"ToricSpace.exists_integer_rounding"
+],
+"class": "move",
+"lines": [
+2955,
+2962
+],
+"sha256": "aeb0b4e5f8ed0bcda68b61c66f618aafb9888dd6c521479379774ea17e23b271"
+},
+{
+"names": [
+"ToricSpace.position_twistedTranslate_displacement"
+],
+"class": "move",
+"lines": [
+2964,
+2971
+],
+"sha256": "5aed2abf85bb6dc1115b7035b621a1d7396430cefa41c651a5f5981d80fedd35"
+},
+{
+"names": [
+"ToricSpace.exists_bounded_translate"
+],
+"class": "move",
+"lines": [
+2973,
+2981
+],
+"sha256": "803689688467ecb0d28cae45bcf970969e0dc4ccfb22e779812314e86412ac65"
+},
+{
+"names": [
+"ToricSpace.exists_torus_chart"
+],
+"class": "move",
+"lines": [
+2983,
+2991
+],
+"sha256": "4743d9ac989ff755c953d8067daab839d6c339c8b27827566c52664a48e8214d"
+},
+{
+"names": [
+"ToricSpace.positionPoint"
+],
+"class": "move",
+"lines": [
+2993,
+2994
+],
+"sha256": "5cdbbb32106832deed32780741731514e667ce06e72fff36cb597d98f69fdbad"
+},
+{
+"names": [
+"ToricSpace.generate_barycentric"
+],
+"class": "move",
+"lines": [
+2996,
+3005
+],
+"sha256": "499e209156ba57022611556b5db1845dcba87f36cdb4581db300f88ab0268d70"
+},
+{
+"names": [
+"ToricSpace.unit_chart_of_position_mem_cone"
+],
+"class": "move",
+"lines": [
+3007,
+3017
+],
+"sha256": "0c8964f7ba8003498b42573aca4bda2abdac5c4398d82d83084be6f51e10ad38"
+},
+{
+"names": [
+"ToricSpace.boundedTriangles"
+],
+"class": "move",
+"lines": [
+3019,
+3020
+],
+"sha256": "39302b3e4115a9e9c36e201f8e2ea588734cc293ff8a8df34a6221a4994760c3"
+},
+{
+"names": [
+"ToricSpace.boundedTriangles_finite"
+],
+"class": "move",
+"lines": [
+3022,
+3031
+],
+"sha256": "a3531ae1f5d3ea87a26e7059c7257f539f37327a3ace377c44ae7617eec71fc8"
+},
+{
+"names": [
+"ToricSpace.exists_bounded_cone"
+],
+"class": "move",
+"lines": [
+3033,
+3061
+],
+"sha256": "cee3020375e3882e955ab8871f908ce09ffb9489fdba3fd32d6df2fb89579e36"
+},
+{
+"names": [
+"ToricSpace.exists_unit_chart_of_bounded_position"
+],
+"class": "move",
+"lines": [
+3063,
+3072
+],
+"sha256": "a175a9effb96066dd3c503d58df9ace73c8f8e586219a0fde013a799ddf357f6"
+},
+{
+"names": [
+"ToricSpace.exists_bounded_chart_translate"
+],
+"class": "move",
+"lines": [
+3074,
+3084
+],
+"sha256": "d813d9af214a5ddee7d81559ac18509b0986d35806c32fcf3e9b431008022bbd"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod"
+],
+"class": "move",
+"lines": [
+3086,
+3088
+],
+"sha256": "dde4f3b387ec3bb1065ffe5a8a4d6741bf05317690dd6d94b2a3703992373561"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod_apply"
+],
+"class": "move",
+"lines": [
+3090,
+3097
+],
+"sha256": "d74c6d56d9f13c8cc2ec534a7bfd519ebe6b6d34a591f3689b7ee4d90ae40853"
+},
+{
+"names": [
+"CuspUniformization.imaginary_displacement"
+],
+"class": "move",
+"lines": [
+3099,
+3113
+],
+"sha256": "594769b4032e240f9c9d20d49718c5e4a8b643c585e4c634472f2c4b7bf50cff"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod_nondegenerate"
+],
+"class": "move",
+"lines": [
+3115,
+3131
+],
+"sha256": "ce35e6cfaa32f0a564adea65da29583a0235e47be23489a34eba277205492557"
+},
+{
+"names": [
+"CuspUniformization.periodData"
+],
+"class": "move",
+"lines": [
+3133,
+3139
+],
+"sha256": "41890e4ad016d1848aab22925bb08a7bfb9e6de279ec5a5531ae216dcb73276b"
+},
+{
+"names": [
+"CuspUniformization.exponential_logarithmicPeriod"
+],
+"class": "move",
+"lines": [
+3141,
+3157
+],
+"sha256": "b3589775267b7fdc9c5395ecb135aa7940fea3101ce6710fe6f0fd0daee23079"
+},
+{
+"names": [
+"CuspUniformization.twistedTranslate_exponentialPoint"
+],
+"class": "move",
+"lines": [
+3159,
+3186
+],
+"sha256": "988ec0bca12a2bd1f105d629e114c3acf3736e926be51e1d54b1ce1a6724fc52"
+},
+{
+"names": [
+"CuspQuotient.compactRepresentatives"
+],
+"class": "move",
+"lines": [
+3188,
+3192
+],
+"sha256": "5f0d88f1b098e457bf4d584d4b8e1aa980c84db0a45d0a411d4c2023e82d5ae4"
+},
+{
+"names": [
+"CuspQuotient.compactRepresentatives_compact"
+],
+"class": "move",
+"lines": [
+3194,
+3202
+],
+"sha256": "19b7c7881632ca4553def3b6f75ba85432bf4e4405cd004d27e50568bdb490a1"
+},
+{
+"names": [
+"CuspQuotient.compactRepresentatives_time"
+],
+"class": "move",
+"lines": [
+3204,
+3208
+],
+"sha256": "e51117f1b1ea5c7b11c69f12722ff3dfe288efb5df7c74c117279826b3c5e7c7"
+},
+{
+"names": [
+"CuspQuotient.tubeRepresentatives"
+],
+"class": "move",
+"lines": [
+3210,
+3211
+],
+"sha256": "1d932f7b4ce38e0eb88b526dc7206619d69a6e4d26bd8e6f1b7f57b18fcb40d1"
+},
+{
+"names": [
+"CuspQuotient.tubeRepresentatives_compact"
+],
+"class": "move",
+"lines": [
+3213,
+3223
+],
+"sha256": "4398330649a907600fc919e8ab459c2693896b47dfbbecf43d0e01910648ceac"
+},
+{
+"names": [
+"CuspQuotient.quotientRepresentatives"
+],
+"class": "move",
+"lines": [
+3225,
+3227
+],
+"sha256": "42fdb5930a970a5a89859242f7e0c7918ec67576fc9f7df95afa6cc10d531b45"
+},
+{
+"names": [
+"CuspQuotient.quotientRepresentatives_compact"
+],
+"class": "move",
+"lines": [
+3229,
+3231
+],
+"sha256": "9d3e73aecb28831138b98319e0537e73ba42d253585d2e1bc80f57191b788261"
+},
+{
+"names": [
+"CuspQuotient.torus_mem_quotientRepresentatives"
+],
+"class": "move",
+"lines": [
+3233,
+3251
+],
+"sha256": "1cf1042c3b709b397bf86e2bce8936eb3ef779553ea56959519f82c4782fe2a1"
+},
+{
+"names": [
+"CuspQuotient.tube_torus_dense"
+],
+"class": "move",
+"lines": [
+3253,
+3257
+],
+"sha256": "4d4f9a37541dbc920a88b7aa9ee2e28b48e8e22ca9c7e4a58379b414e25995ee"
+},
+{
+"names": [
+"CuspQuotient.mem_quotientRepresentatives"
+],
+"class": "move",
+"lines": [
+3259,
+3280
+],
+"sha256": "37a9e1a89bd7c5660eb8faba6404963c2a58f19bcb114860a6245f23fc4e7b68"
+},
+{
+"names": [
+"CuspQuotient.closedDisc_preimage_compact"
+],
+"class": "move",
+"lines": [
+3282,
+3301
+],
+"sha256": "969847a6021ff3b49ed5bd90ac06dc70355e1fc157a1cb457138230e432bd9c6"
+},
+{
+"names": [
+"CuspQuotient.baseMap_proper"
+],
+"class": "move",
+"lines": [
+3303,
+3322
+],
+"sha256": "5fc127fadb93a82d2f31a2f34366c609c8890d4cd6297d4220a67685b8235078"
+},
+{
+"names": [
+"CuspQuotient.affineTube"
+],
+"class": "move",
+"lines": [
+3324,
+3325
+],
+"sha256": "583654dd99f3928420d330cfa816aa9f4fd4fd1f0cbc8e0f0df80b66b13b11cf"
+},
+{
+"names": [
+"CuspQuotient.affineTube_starConvex"
+],
+"class": "move",
+"lines": [
+3327,
+3337
+],
+"sha256": "cfda204ec2e95347c9014f48cd7020979055d1401bd026bfa8d4631b68652f17"
+},
+{
+"names": [
+"CuspQuotient.affineTube_connected"
+],
+"class": "move",
+"lines": [
+3339,
+3341
+],
+"sha256": "803ab641ad739c03c55c053e0c03142d3c63908139c54ad72237cbb9e75b1c85"
+},
+{
+"names": [
+"CuspQuotient.tube_eq_union"
+],
+"class": "move",
+"lines": [
+3343,
+3358
+],
+"sha256": "70964384d196ed969ae7f9bac883dd180756a84b23fbe593da5e0dad01edd5f9"
+},
+{
+"names": [
+"CuspQuotient.tube_charts_common_point"
+],
+"class": "move",
+"lines": [
+3360,
+3379
+],
+"sha256": "236334c53dfabc2999edcf6cdcffbf1538099cea60948fa320a5f8ba4526384e"
+},
+{
+"names": [
+"CuspQuotient.tube_connected"
+],
+"class": "move",
+"lines": [
+3381,
+3392
+],
+"sha256": "79d81365391aeb4299d5782d3405abbd1661ca121724cda2352d0c9f95f97241"
+},
+{
+"names": [
+"CuspQuotient.quotient_connected"
+],
+"class": "move",
+"lines": [
+3394,
+3397
+],
+"sha256": "c6c4800fc0f324297159ce3c3a03d8083c64fe741ab0efbe926aea252f651993"
+},
+{
+"names": [
+"CuspQuotient.quotient_secondCountable"
+],
+"class": "keep",
+"lines": [
+3399,
+3404
+],
+"sha256": "e37e32a8646661a8554b634c0f649e7a1a3a56b409f9c84069670168d027e061"
+},
+{
+"names": [
+"CuspQuotient.centralAffine"
+],
+"class": "keep",
+"lines": [
+3406,
+3407
+],
+"sha256": "597d6a0bfdea162e9c8fbab274f7d49d84e29667e7bfa50cac07c3242bc806fa"
+},
+{
+"names": [
+"CuspQuotient.centralOrigin"
+],
+"class": "keep",
+"lines": [
+3409,
+3410
+],
+"sha256": "8d83df09746bad848f8fd6ee032147e5960bee136df2038f1ea3408fd74e91db"
+},
+{
+"names": [
+"CuspQuotient.centralAffine_starConvex"
+],
+"class": "keep",
+"lines": [
+3412,
+3417
+],
+"sha256": "015ced81dcf8f878cac06c1c0a7a8026b9bb959523dbb2fe2fbc265f911c8ef4"
+},
+{
+"names": [
+"CuspQuotient.centralAffine_connected"
+],
+"class": "keep",
+"lines": [
+3419,
+3421
+],
+"sha256": "cb6e4efe78b89231a0680ce04dc9c4dc6e5f0d7d8446a70c7cd2c743f03e827e"
+},
+{
+"names": [
+"CuspQuotient.centralLift"
+],
+"class": "keep",
+"lines": [
+3423,
+3429
+],
+"sha256": "9704eaad57e939d0ddaef66088152a2abb323e3ae251488e632f749633500563"
+},
+{
+"names": [
+"CuspQuotient.centralLift_continuous"
+],
+"class": "keep",
+"lines": [
+3431,
+3433
+],
+"sha256": "7d795c11764e941b961847dbc4c809a00c6ff24e9c083d937271debe3f89e298"
+},
+{
+"names": [
+"CuspQuotient.centralChartMap"
+],
+"class": "keep",
+"lines": [
+3435,
+3437
+],
+"sha256": "9745ef24368ec3f87367d225c3943eca6552eacd6ff722e669895f04ee3fdd5a"
+},
+{
+"names": [
+"CuspQuotient.centralChartMap_continuous"
+],
+"class": "keep",
+"lines": [
+3439,
+3441
+],
+"sha256": "2b11985da77494664711378af2b07f71ce02d94df7818963c282b9f3c43006f8"
+},
+{
+"names": [
+"CuspQuotient.centralChartMap_range_connected"
+],
+"class": "keep",
+"lines": [
+3443,
+3445
+],
+"sha256": "58ea27d19d7f3c4997ded33d7baf34a47d28950f618dba12a02feeaec75a9a57"
+},
+{
+"names": [
+"CuspQuotient.projection_centralChartMap"
+],
+"class": "keep",
+"lines": [
+3447,
+3452
+],
+"sha256": "57dfe6635d29f2ded47809eb9a2899a7a112d0c4c96ae6c80a97ac9e3d50e4c8"
+},
+{
+"names": [
+"CuspQuotient.centralChartMap_origin_shift"
+],
+"class": "keep",
+"lines": [
+3454,
+3467
+],
+"sha256": "eba20c2dae640630d8ea72b9a90e578627989bd59ff1a1687736ab77060b9d91"
+},
+{
+"names": [
+"CuspQuotient.centralChartMap_origin_reference"
+],
+"class": "keep",
+"lines": [
+3469,
+3476
+],
+"sha256": "90a47835c296f52674580513da0f504b7a5b7154ca89937d74cf0f4c9e411df8"
+},
+{
+"names": [
+"CuspQuotient.reference_central_overlap"
+],
+"class": "keep",
+"lines": [
+3478,
+3494
+],
+"sha256": "ea40321425f135695edf0d8d71c3cb3e3590f28aa1400459326378ff5b55a690"
+},
+{
+"names": [
+"CuspQuotient.reference_centralChartMap_overlap"
+],
+"class": "keep",
+"lines": [
+3496,
+3504
+],
+"sha256": "b7564a1a353288307ae7f8cde7ce827df6e54a04c7eb2dd8714b8a7571d4695c"
+},
+{
+"names": [
+"CuspQuotient.central_fibre_eq_union"
+],
+"class": "keep",
+"lines": [
+3506,
+3524
+],
+"sha256": "5b07983369132e2e657957491a24cd7007c0f8cac8e769878b81f63d202c7162"
+},
+{
+"names": [
+"CuspQuotient.central_fibre_connected"
+],
+"class": "keep",
+"lines": [
+3526,
+3564
+],
+"sha256": "6baa996c2a2e272ae02c8634c6964354572b3adea6baf1c8b5ba032414fabda4"
+},
+{
+"names": [
+"CuspUniformization.exponentialLift"
+],
+"class": "keep",
+"lines": [
+3566,
+3572
+],
+"sha256": "517c22b01ac72392d47224c4a1a2e86154c243874474ca045ff28ee046808f76"
+},
+{
+"names": [
+"CuspUniformization.exponentialLift_continuous"
+],
+"class": "keep",
+"lines": [
+3574,
+3576
+],
+"sha256": "73823e0ea7ce6d3e72e910ea2b10b3d07cc7852943ac86f7049190a4b9c4449e"
+},
+{
+"names": [
+"CuspUniformization.exponentialLift_holomorphic"
+],
+"class": "keep",
+"lines": [
+3578,
+3590
+],
+"sha256": "b8f4e691a6d3d3b18ba91e85bb7f0270ec7201fb31b60bbbbe24c77a4b0b2ab4"
+},
+{
+"names": [
+"CuspUniformization.fibreCover"
+],
+"class": "keep",
+"lines": [
+3592,
+3594
+],
+"sha256": "adc04a580775bfd7ae11fe1d5241cb07f38ad4d29a081fff28635bc795345c3d"
+},
+{
+"names": [
+"CuspUniformization.fibreCover_continuous"
+],
+"class": "keep",
+"lines": [
+3596,
+3598
+],
+"sha256": "f2a78ab52fe6fcdc75af1e5db1b0c100ba6771a121c5c0b22007e2255c69a552"
+},
+{
+"names": [
+"CuspUniformization.projection_fibreCover"
+],
+"class": "keep",
+"lines": [
+3600,
+3604
+],
+"sha256": "0eb0053e5236fef1b451c9558649ef54692efeb74deade7cf962dc7b6bcc9dab"
+},
+{
+"names": [
+"CuspUniformization.fibreCover_eq_iff"
+],
+"class": "keep",
+"lines": [
+3606,
+3650
+],
+"sha256": "3395fa31d0f9cf084a0b740d773fd0c2c856901ef4c65340b6a8a8ccacf76dcc"
+},
+{
+"names": [
+"CuspUniformization.fibreMap"
+],
+"class": "keep",
+"lines": [
+3652,
+3662
+],
+"sha256": "dec374d6d4a4743f12c0f500f1b8a9eb2c907dc0e1ce2d6383eac22b6e2b7f1a"
+},
+{
+"names": [
+"CuspUniformization.fibreMap_injective"
+],
+"class": "keep",
+"lines": [
+3664,
+3676
+],
+"sha256": "bc6c345aa54cb6d8efdccf74f945565f2d3bd0e8144427b912781dc79e8ed4ef"
+},
+{
+"names": [
+"CuspUniformization.fibreMap_continuous"
+],
+"class": "keep",
+"lines": [
+3678,
+3684
+],
+"sha256": "fcb1c45ede13b4b3af4a13af4f96b415ebe4db78e9713eb0d9d4be7b8b7714a6"
+},
+{
+"names": [
+"CuspUniformization.projection_fibreMap"
+],
+"class": "keep",
+"lines": [
+3686,
+3695
+],
+"sha256": "b2529871e12569736db5357e052893143f03c615155dc84b0a13ebd85c149f38"
+},
+{
+"names": [
+"CuspUniformization.fibreMap_range"
+],
+"class": "keep",
+"lines": [
+3697,
+3714
+],
+"sha256": "7747ec234b440da9ed47a4bed47d48ce2941ef3437922a71a9e8a77449daac37"
+},
+{
+"names": [
+"CuspUniformization.fibreMap_holomorphic"
+],
+"class": "keep",
+"lines": [
+3716,
+3730
+],
+"sha256": "68ef7ac887f945b3074594634f6cfbf16f7ded3e25ba6bd6d5752789a7ca508f"
+},
+{
+"names": [
+"CuspUniformization.fibreMapToFibre"
+],
+"class": "keep",
+"lines": [
+3732,
+3738
+],
+"sha256": "c522960bc9eeb582c1ee5432e6bddc668e3b2dd98cb2c403b3a09d86d5957509"
+},
+{
+"names": [
+"CuspUniformization.fibreMapToFibre_bijective"
+],
+"class": "keep",
+"lines": [
+3740,
+3754
+],
+"sha256": "3b8f9b803fce2f40a1c1e0b0c877f94a1346685ca810d66ce1b3b7ff868f08b4"
+},
+{
+"names": [
+"CuspUniformization.fibreHomeomorph"
+],
+"class": "keep",
+"lines": [
+3756,
+3770
+],
+"sha256": "4475068245506a2af3c235434703a2f535aa67b105268d35e321f679b7565047"
+},
+{
+"names": [
+"CuspUniformization.fibreMap_isEmbedding"
+],
+"class": "keep",
+"lines": [
+3772,
+3781
+],
+"sha256": "2b5cdaf22243b046f49bccaa3aab53f72738a249f2c4634716d1809432dd7069"
+},
+{
+"names": [
+"CuspUniformization.nonzero_fibre_torus"
+],
+"class": "keep",
+"lines": [
+3783,
+3803
+],
+"sha256": "3a5bb1f20f9fe60926502fa61f10ddfa61881f55aa102751230796c76166e72c"
+},
+{
+"names": [
+"CuspUniformization.nonzero_fibre_pathConnected"
+],
+"class": "keep",
+"lines": [
+3805,
+3812
+],
+"sha256": "a4e1187fbb3b32fed9c31ebc17ec45979cc17b3ec938ea4f5ca7689ee478ce65"
+},
+{
+"names": [
+"CuspUniformization.fibre_connected"
+],
+"class": "keep",
+"lines": [
+3814,
+3824
+],
+"sha256": "91eeaa981d0416b7b96cf25999edbbb06cfede9e361b1da48a2841b9ff95471c"
+},
+{
+"names": [
+"CuspUniformization.exponentialPair"
+],
+"class": "move",
+"lines": [
+3826,
+3827
+],
+"sha256": "67c0d9ae52226f3b1e9aaa89e1562c2d09b585abd9a6158615225d826539e2ba"
+},
+{
+"names": [
+"CuspUniformization.exponential_hasDerivAt"
+],
+"class": "move",
+"lines": [
+3829,
+3835
+],
+"sha256": "426ab8372f1d4a747c1ce4d12c626ecb7caf1f903071f31a0d473f060e41d78f"
+},
+{
+"names": [
+"CuspUniformization.exponentialPairDerivative"
+],
+"class": "move",
+"lines": [
+3837,
+3842
+],
+"sha256": "e41659620aedddd8f715327e3b4b1bce14d558e50e190c088c034e954bd66973"
+},
+{
+"names": [
+"CuspUniformization.exponentialPair_hasFDerivAt"
+],
+"class": "move",
+"lines": [
+3844,
+3853
+],
+"sha256": "1f56211ba6f66614a103a716d9b321b2c412b8efdf826c924d7d836c8220f1f0"
+},
+{
+"names": [
+"SpecialPeriods.cuspCorrection"
+],
+"class": "move",
+"lines": [
+3855,
+3856
+],
+"sha256": "2dd3609f4812400f1302fa78e3a828fe36e103f8df7c906415d96d4098ff67fa"
+},
+{
+"names": [
+"SpecialPeriods.cuspCorrection_holomorphicOn"
+],
+"class": "move",
+"lines": [
+3858,
+3865
+],
+"sha256": "a00e361d8f775b49028cd74be3ba50e529e73137d7e042034f8bf3baecf0cd6b"
+},
+{
+"names": [
+"SpecialPeriods.exists_cuspCorrection_admissible_radius"
+],
+"class": "move",
+"lines": [
+3867,
+3877
+],
+"sha256": "9e514f15c87d1986934e8be82a062241f7362d7d5297097d0425e600bb9bc427"
+},
+{
+"names": [
+"SpecialPeriods.exists_cuspCorrection_admissible_radius_of_analyticAt"
+],
+"class": "move",
+"lines": [
+3879,
+3896
+],
+"sha256": "157f709214a206bf1e1180d1f681f89f3e0c16cf2d3ef6ba0ef6cd39a2a4af2c"
+},
+{
+"names": [
+"SpecialPeriods.cuspPeriodPoint"
+],
+"class": "move",
+"lines": [
+3898,
+3900
+],
+"sha256": "e1b347cb55595e0d9c0fecfd71cbcc6a1b7031512ecddb7ccc679f84117cc234"
+},
+{
+"names": [
+"SpecialPeriods.cuspPeriodPoint_leftBlock"
+],
+"class": "move",
+"lines": [
+3902,
+3909
+],
+"sha256": "fbadb71c268240faf28febd264ca6e47e512b8aac45c17095788daefa236e19c"
+},
+{
+"names": [
+"SpecialPeriods.correction_im_bound_of_smallDrift"
+],
+"class": "move",
+"lines": [
+3911,
+3931
+],
+"sha256": "5826357d048578ae859ceb08c0f805894d7ae8fdf37a2b2494a1be8578b99472"
+},
+{
+"names": [
+"SpecialPeriods.cuspPeriodPoint_admissible"
+],
+"class": "move",
+"lines": [
+3933,
+3969
+],
+"sha256": "243eb247a079ea0cc978537370d0c14a9907601be3cafea464a9ed7348453762"
+},
+{
+"names": [
+"SpecialPeriods.cuspPeriodDomain"
+],
+"class": "move",
+"lines": [
+3971,
+3978
+],
+"sha256": "bcf9b49c1b2d517ae725a4a6486672fb2b12f5689440814bd6a50c96076bca3f"
+},
+{
+"names": [
+"SpecialPeriods.leftBlock_eq_logarithmicPeriod_of_cusp_expansion"
+],
+"class": "move",
+"lines": [
+3980,
+3986
+],
+"sha256": "6339cd36bdef2acaca3cc062ad2732cda078c514d02317c9c94c7c56a5da03a6"
+},
+{
+"names": [
+"SpecialPeriods.cusp_period_lattice_eq"
+],
+"class": "move",
+"lines": [
+3988,
+4000
+],
+"sha256": "1ca3482d1e5acb24d59d039959dd9fa21e0b4e6f15f8bf9f8304cbbc4a3f2fcd"
+},
+{
+"names": [
+"CuspUniformization.logDomain"
+],
+"class": "move",
+"lines": [
+4002,
+4004
+],
+"sha256": "05152e7fb570ed2113b1b802895922c62c0caadbbb616064ead677c05201d318"
+},
+{
+"names": [
+"CuspUniformization.LogCover"
+],
+"class": "move",
+"lines": [
+4006,
+4007
+],
+"sha256": "5bf2ca08f119a44a61b3ffafbe7fe9c59ca28bb58a80489859a7fe5e3d94a079"
+},
+{
+"names": [
+"CuspUniformization.mem_logDomain"
+],
+"class": "move",
+"lines": [
+4009,
+4011
+],
+"sha256": "406a1b369741f95a4d8f4047188d8eb174252fdd046ef5d20247caaaa8fe761b"
+},
+{
+"names": [
+"CuspUniformization.puncturedTubeOpen"
+],
+"class": "move",
+"lines": [
+4013,
+4017
+],
+"sha256": "b284eed9049b46fdf95532b49ae13258113b5f6c82392bb2a4110a94f24d0c5b"
+},
+{
+"names": [
+"CuspUniformization.PuncturedTube"
+],
+"class": "move",
+"lines": [
+4019,
+4020
+],
+"sha256": "ab6f9cae77d9da1ef36b7b2bdd5579c0442cbdf6438abed99837ba431664a017"
+},
+{
+"names": [
+"CuspUniformization.puncturedQuotientOpen"
+],
+"class": "move",
+"lines": [
+4022,
+4025
+],
+"sha256": "c673ebbadd66217002347bad768e13e1f4d514e1d4fb8ba205f26b3b60c03596"
+},
+{
+"names": [
+"CuspUniformization.PuncturedQuotient"
+],
+"class": "move",
+"lines": [
+4027,
+4028
+],
+"sha256": "1402b7e679d87ffa19d0a05e197f2f051cb022c0e4498d10674f96d688151576"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialPoint"
+],
+"class": "move",
+"lines": [
+4030,
+4031
+],
+"sha256": "299ae36223a18348d60a6fc1add9c8e578dbe5b465f1d0514ab60464b9d0a287"
+},
+{
+"names": [
+"CuspUniformization.time_totalExponentialPoint"
+],
+"class": "move",
+"lines": [
+4033,
+4036
+],
+"sha256": "6852357e664b7a6ead5a78675c318b811e7ea1f3bde43073859f7350ec213fd2"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialPoint_holomorphic"
+],
+"class": "move",
+"lines": [
+4038,
+4054
+],
+"sha256": "6d723eac8d677510040164893107e96f59a86c342d7fd0c4efe1214201e33cf2"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialLift"
+],
+"class": "move",
+"lines": [
+4056,
+4062
+],
+"sha256": "52fda7bc7bfa2990dd76fe1883643924ba87e4d16c2ab6a0a53add88e1313526"
+},
+{
+"names": [
+"CuspUniformization.puncturedExponential"
+],
+"class": "move",
+"lines": [
+4064,
+4069
+],
+"sha256": "483022d8ad8e26e1437232a83b9cf998060250d8b06f7a170ab90171ed8f4d02"
+},
+{
+"names": [
+"CuspUniformization.totalCuspCover"
+],
+"class": "move",
+"lines": [
+4071,
+4073
+],
+"sha256": "6bda65fcc80125ea49415393443144d6e9c8a1f24fd93a6a921a63d316cbb2d2"
+},
+{
+"names": [
+"CuspUniformization.projection_totalCuspCover"
+],
+"class": "move",
+"lines": [
+4075,
+4078
+],
+"sha256": "c5beed4087e84b567bd07c21d9fafd22e7b564afd4077c5982bfb5d28dc07661"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover"
+],
+"class": "move",
+"lines": [
+4080,
+4086
+],
+"sha256": "a885f28d55d5f6d673b0dbdba1ece5d8b21b5a4011209b857cca0c63ae241621"
+},
+{
+"names": [
+"CuspUniformization.puncturedQuotientMap"
+],
+"class": "move",
+"lines": [
+4088,
+4090
+],
+"sha256": "f3a0cf6464e712e0fdee2b72a62e0635dde7a7acf5afa1f829f40f09a178176f"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialLift_holomorphic"
+],
+"class": "move",
+"lines": [
+4092,
+4103
+],
+"sha256": "dc9ad65c810221a2666c7b0884b8705bf973652f89a76ec5d2d6db060cbeeae6"
+},
+{
+"names": [
+"CuspUniformization.puncturedExponential_surjective"
+],
+"class": "move",
+"lines": [
+4105,
+4119
+],
+"sha256": "d6e10207a8cf3d21b96bb2689d895d6e38c2c250a26ee6176c99b3dce9826676"
+},
+{
+"names": [
+"CuspUniformization.puncturedQuotientMap_surjective"
+],
+"class": "move",
+"lines": [
+4121,
+4129
+],
+"sha256": "fd6dd3c293124f48d2559a98bab1699c17f426a8c956453342379a73aeaf8f2c"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_surjective"
+],
+"class": "move",
+"lines": [
+4131,
+4133
+],
+"sha256": "b229ef9c30f235636a58982e60d9a7fd7aba7a1a2e03a776a421a0818a32f734"
+},
+{
+"names": [
+"CuspUniformization.TotalPeriodRelated"
+],
+"class": "move",
+"lines": [
+4135,
+4139
+],
+"sha256": "0e8e4896c8aee3f1d5f87c7d1570d1e4ba6e75b930163c0c3dbda085842ea827"
+},
+{
+"names": [
+"CuspUniformization.totalCuspCover_eq_iff"
+],
+"class": "move",
+"lines": [
+4141,
+4187
+],
+"sha256": "b8f3925becbc73dd399fb1ac2956ef94237d6523f482de9b49d7683aba8d0f15"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_eq_iff"
+],
+"class": "move",
+"lines": [
+4189,
+4193
+],
+"sha256": "5116c86a578875b2034a38f26cf0592fc1b0757b1898a06dd5558788e8d6d0dd"
+},
+{
+"names": [
+"opensInclusionPartialDiffeomorph"
+],
+"class": "move",
+"lines": [
+4195,
+4216
+],
+"sha256": "0691e2bf07207762f4820c332ef77613d562e3556bcc487d5b3b76346ce5cb9d"
+},
+{
+"names": [
+"isLocalDiffeomorph_subtypeVal"
+],
+"class": "move",
+"lines": [
+4218,
+4224
+],
+"sha256": "2729c351e8ac5cf17dbdbc79b52ba154b8766eb9209329af8defa3be9728f571"
+},
+{
+"names": [
+"isLocalDiffeomorphAt_codRestrictOpens"
+],
+"class": "move",
+"lines": [
+4226,
+4245
+],
+"sha256": "2c8248855034b35dce3fac242dcf95f20af0685298a0d1ca7ca60beb03c8ac82"
+},
+{
+"names": [
+"isLocalDiffeomorph_codRestrictOpens"
+],
+"class": "move",
+"lines": [
+4247,
+4253
+],
+"sha256": "3d11b6d699a2309ca5a6654cad6022364902c308fb44373f0a6da02b0521c1a0"
+},
+{
+"names": [
+"isLocalDiffeomorphAt_restrictOpens"
+],
+"class": "move",
+"lines": [
+4255,
+4264
+],
+"sha256": "a01b6974e3dbd53557935ddfe11edd08057c0f760099fcaef4e1432d7e985396"
+},
+{
+"names": [
+"isLocalDiffeomorph_restrictOpens"
+],
+"class": "move",
+"lines": [
+4266,
+4276
+],
+"sha256": "5fc74f21a6f38dddd26d63891df81d51eb40c3f3a81f28f234ac2d95e9c4c360"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBase"
+],
+"class": "move",
+"lines": [
+4278,
+4280
+],
+"sha256": "5e82d87c2dabece6f8e591a6688ff675e0a60807fa899ca029a74e529c325353"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.LogBase"
+],
+"class": "move",
+"lines": [
+4282,
+4283
+],
+"sha256": "7e17aa92cf567c39e30373d3c20c66f83629700fba396b584354e0fd683ff91e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.mem_logBase"
+],
+"class": "move",
+"lines": [
+4285,
+4287
+],
+"sha256": "e590c5af5cea3c07ce20aa4251b2231c5517e7073a74945450fa64836266c42d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.puncturedDisc"
+],
+"class": "move",
+"lines": [
+4289,
+4291
+],
+"sha256": "a57067e372f9e5efdb0966d3f8ee216109cc55b210f18ced871b9f661035d03e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.mem_puncturedDisc"
+],
+"class": "move",
+"lines": [
+4293,
+4295
+],
+"sha256": "19a8233827a3213e72e54e6ddf923162636ef75dd4d071567b72a8a74de4209b"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential"
+],
+"class": "move",
+"lines": [
+4297,
+4298
+],
+"sha256": "be5f6d74ab6ba676f4952e91ec1efa21c8c834bba36be52cf814b199db9bf278"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_surjective"
+],
+"class": "move",
+"lines": [
+4300,
+4309
+],
+"sha256": "277175634582d279c111541dab40b76b99c26de10638a85472247cb68fcae352"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.exponential_sub_int"
+],
+"class": "move",
+"lines": [
+4311,
+4314
+],
+"sha256": "f7009c5e0d8ffc9843fe2e96dc1cbef6a9b3d87a705ff28f70e7babcfa7e7a11"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseTranslate"
+],
+"class": "move",
+"lines": [
+4316,
+4321
+],
+"sha256": "c3ae96683d3c2413a16f5e704901fe3ec5d5fda77c341e4029d78fa59a6b0aa2"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseTranslate_coe"
+],
+"class": "move",
+"lines": [
+4323,
+4326
+],
+"sha256": "c8b5b494af3e0e55ddbbbeccab073c71bd121820b030a6c14935dbb0f5c20bb2"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseAction"
+],
+"class": "move",
+"lines": [
+4328,
+4342
+],
+"sha256": "167f2fa50be2fdd789034804c77397711af44ae8875c7b5bc4a1be338005a803"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseTranslate_holomorphic"
+],
+"class": "move",
+"lines": [
+4344,
+4353
+],
+"sha256": "307c202808467fcaa05f318c91844a11d2b9208c31b8292a29fcba134c1d4e52"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBase_action_holomorphic"
+],
+"class": "move",
+"lines": [
+4355,
+4362
+],
+"sha256": "c112b549a7a4c2a954463aa753810a39d7cf72796e05ce942398595edf672617"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBase_continuousConstSMul"
+],
+"class": "move",
+"lines": [
+4364,
+4368
+],
+"sha256": "8b5988d97fac11540e36eb7d690562a7594aee5d3c635e29c6e292d2213d5257"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBase_free_action"
+],
+"class": "move",
+"lines": [
+4370,
+4379
+],
+"sha256": "3e8c9d975009ec1f3bfa91b1df3c954eecec9a1a14d70c04cbf7e7e1b3b395fa"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_smul"
+],
+"class": "move",
+"lines": [
+4381,
+4388
+],
+"sha256": "b935975bb1913a75f0fcafc3dd2d38e9d69923ce9115b8424037df954f767aa0"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_eq_iff_orbit"
+],
+"class": "move",
+"lines": [
+4390,
+4402
+],
+"sha256": "cda43c99bcdf15cf0342fe6c10174afcd0e941c686708452208cc15eccd45b38"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.scalarExponentialChart"
+],
+"class": "move",
+"lines": [
+4404,
+4410
+],
+"sha256": "5a621d6e5cd1960c2648a9099a95029e1bed8f86f0840b556a3917b27a541d3a"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.scalarExponentialChart_mem_source"
+],
+"class": "move",
+"lines": [
+4412,
+4418
+],
+"sha256": "73d4cdc3896db87aa26e6596818aa935169fb459032e3309af196a94be5af520"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.scalarExponentialChart_holomorphic"
+],
+"class": "move",
+"lines": [
+4420,
+4422
+],
+"sha256": "e5701dfff1a163da40a0a1fc9e19ae49d9ef1201e713db6f70467c435c982382"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.scalarExponentialChart_symm_holomorphic"
+],
+"class": "move",
+"lines": [
+4424,
+4433
+],
+"sha256": "71d5db783da74712c093dfd61be234741690cac8a4a80aa46b0321ae4f0a8bd2"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.exponential_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+4435,
+4447
+],
+"sha256": "df36e6a94b32bc057a0067d9a4b2fc8094519d93508f3d0caf8feec0e952d13d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+4449,
+4454
+],
+"sha256": "2d211a13559ba18e1f72c9654ea0cd018130e06b3723b7fef43da29db8e5b2b9"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_isLocalHomeomorph"
+],
+"class": "move",
+"lines": [
+4456,
+4458
+],
+"sha256": "4d462268aa8e377fecbc786bdac83879d961cfd48957f5b4651f4cf54317e205"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.baseExponential_covering"
+],
+"class": "move",
+"lines": [
+4460,
+4468
+],
+"sha256": "1db77cf23095cbee44eff323f33f619d1adcbcb59ec45c5d90377749a675a136"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseProductChartedSpace"
+],
+"class": "move",
+"lines": [
+4470,
+4472
+],
+"sha256": "7c38f4138c2c2b5b7a79862111c3347455f002c56a2db517a5ecadb8dfd10b8b"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logBaseProductManifold"
+],
+"class": "move",
+"lines": [
+4474,
+4479
+],
+"sha256": "e1dfd56c157abe388df04c0e9a6e26afffd7d7683b74d23684e22ac88af9bca9"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logCoverProductEquiv"
+],
+"class": "move",
+"lines": [
+4481,
+4487
+],
+"sha256": "f3f17de719f0f127d17f1cd9e99cf380e6f7761c302cafb14974c584f7946fb9"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logCoverProductEquiv_snd"
+],
+"class": "move",
+"lines": [
+4489,
+4492
+],
+"sha256": "437d135d8bd59cb6a4cc8e31c19177541e186d0dcffa35321e2fdb56e3979e3a"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logCoverProductEquiv_holomorphic"
+],
+"class": "move",
+"lines": [
+4494,
+4517
+],
+"sha256": "32133da6603b40e3d94d05c5ec219a5c0cb0434f395c901217346b8eb5b465e9"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logCoverProductEquiv_symm_holomorphic"
+],
+"class": "move",
+"lines": [
+4519,
+4545
+],
+"sha256": "386841e7abc64a0f8704bbe865fadf39f01e5a40fdfe517e41dd1a2c5f51c858"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.logCoverProductBiholomorph"
+],
+"class": "move",
+"lines": [
+4547,
+4554
+],
+"sha256": "ff16e44957f7f638cd27b3fba51c8a7258c84df98ffb8f07ca80517c3045ce84"
+},
+{
+"names": [
+"RealPlane\u2084"
+],
+"class": "move",
+"lines": [
+4556,
+4557
+],
+"sha256": "5451cac799d56a63e03a0bd42d5d2fa17fa2bfb341429c869f26f7fec8c97d29"
+},
+{
+"names": [
+"standardLattice"
+],
+"class": "move",
+"lines": [
+4559,
+4560
+],
+"sha256": "5147b9156da1b657e166025d3cfd690ecf562d1a61d0827f47dc06a3f75ace61"
+},
+{
+"names": [
+"standardLattice_discrete"
+],
+"class": "move",
+"lines": [
+4562,
+4563
+],
+"sha256": "4f0391097803a15b36de45792b730d5769f39b5e373117380a430c721151c760"
+},
+{
+"names": [
+"standardLattice_isZLattice"
+],
+"class": "move",
+"lines": [
+4565,
+4566
+],
+"sha256": "113d959e5a6b4004749dcf850477195dd7b54d24871c6cca6744c013441a761a"
+},
+{
+"names": [
+"standardLattice_closed"
+],
+"class": "move",
+"lines": [
+4568,
+4571
+],
+"sha256": "25049942d1c04e94e80fb938cc83585a9bbfd462ae8f4a7d8c3da26997318e4d"
+},
+{
+"names": [
+"RealTorus\u2084"
+],
+"class": "move",
+"lines": [
+4573,
+4574
+],
+"sha256": "47e6871e18cd922d48432d155965d11a86eb8ed2ee5ed4107acbfd21ebb029b0"
+},
+{
+"names": [
+"realTorus_secondCountable"
+],
+"class": "keep",
+"lines": [
+4576,
+4577
+],
+"sha256": "ad5e357508a35864ad8eb9e1b5865b8c8017d9f02aabbb6fabf373884ff8267e"
+},
+{
+"names": [
+"realTorus_pathConnected"
+],
+"class": "keep",
+"lines": [
+4579,
+4580
+],
+"sha256": "f0d988c5560579cb9344899684d83f8d781e95f8c98575cd755602efb5414db6"
+},
+{
+"names": [
+"realTorus_compact"
+],
+"class": "move",
+"lines": [
+4582,
+4590
+],
+"sha256": "c5c6e333412010070f667e6074789051e1c0d5c96ea709f7c430e77c7f6348ff"
+},
+{
+"names": [
+"HolomorphicPeriodMap.mk",
+"HolomorphicPeriodMap",
+"HolomorphicPeriodMap.point",
+"HolomorphicPeriodMap.holomorphic_tau",
+"HolomorphicPeriodMap.holomorphic_mu",
+"HolomorphicPeriodMap.holomorphic_beta"
+],
+"class": "move",
+"lines": [
+4592,
+4600
+],
+"sha256": "104f34308b29e8426805144b5cd99c85189d8ea515adb4f9aa156caf16eff2bc"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv"
+],
+"class": "move",
+"lines": [
+4602,
+4605
+],
+"sha256": "c65fde427426a371debc095b6c0f0a8ebda716b9c29cf111200b7784b57afe76"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv_apply"
+],
+"class": "move",
+"lines": [
+4607,
+4611
+],
+"sha256": "8cc9626a133326d6d5442af741f1cbf108ae301636a01a072a266f26cbbf36b2"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv_symm_apply"
+],
+"class": "move",
+"lines": [
+4613,
+4618
+],
+"sha256": "1a2aa03bfa79aa1bfe637a080ba9d92bc6b4a9bc62997cb0539648c21f7eddb0"
+},
+{
+"names": [
+"HolomorphicPeriodMap.continuous_realMatrix"
+],
+"class": "move",
+"lines": [
+4620,
+4628
+],
+"sha256": "b206d006b6bf0964d846711d94eb8165e915b797c02b78d8a0bb08270ca87650"
+},
+{
+"names": [
+"HolomorphicPeriodMap.continuous_realMatrix_inv"
+],
+"class": "move",
+"lines": [
+4630,
+4643
+],
+"sha256": "2a952ccd3f039f0af3665eefd7340252728b1dbb0e8dfa093410da2e722792d6"
+},
+{
+"names": [
+"HolomorphicPeriodMap.continuous_periodEquiv"
+],
+"class": "move",
+"lines": [
+4645,
+4651
+],
+"sha256": "ec84867c42799ed06f73d766aca74e4d979664e45b4d882ff943c927112a9134"
+},
+{
+"names": [
+"HolomorphicPeriodMap.continuous_periodEquiv_symm"
+],
+"class": "move",
+"lines": [
+4653,
+4659
+],
+"sha256": "587a74081a782358c85d3a1e9b00aa73b777aa6cf7c847cdeb08e91b06108d86"
+},
+{
+"names": [
+"HolomorphicPeriodMap.realTrivialization"
+],
+"class": "move",
+"lines": [
+4661,
+4670
+],
+"sha256": "322c24a6ef1dfe384c760876fe93a50444ad16fa55fcb3b73d43a0bc92a79ffa"
+},
+{
+"names": [
+"HolomorphicPeriodMap.TotalSpace"
+],
+"class": "move",
+"lines": [
+4672,
+4674
+],
+"sha256": "de6aff9fe35f808f525de9cf7cf6549b6123a999f0e052419d437fdff09df803"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap"
+],
+"class": "move",
+"lines": [
+4676,
+4679
+],
+"sha256": "93dd9881e7b2728aa702190b1ccf52a312ca765f23a9cf7da0b2873adc30717c"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_localHomeomorph"
+],
+"class": "move",
+"lines": [
+4681,
+4689
+],
+"sha256": "dc70c70009edb705485c1e0de28ba05583f04517e72e4a5438c3bf6af9ecb4ad"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_surjective"
+],
+"class": "move",
+"lines": [
+4691,
+4697
+],
+"sha256": "f69f8daadc05d2025ee35198bd52955e8ebb3482a3c7858defb38f6a7596b9a6"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv_coordinates"
+],
+"class": "move",
+"lines": [
+4699,
+4709
+],
+"sha256": "549e49ec7877779f139f947b8e36a3c40084154f1eb4f92afe197496df5348c3"
+},
+{
+"names": [
+"HolomorphicPeriodMap.holomorphic_periodEquiv_const"
+],
+"class": "move",
+"lines": [
+4711,
+4726
+],
+"sha256": "83baea8a1a5399275c460f1fdb49bad04026550e1290de2b722f57e62f220f75"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv_map_lattice"
+],
+"class": "move",
+"lines": [
+4728,
+4736
+],
+"sha256": "77b8aa5bb518be8825c5db2ff6d9a5015e1865fbb9be06389664df9094323dc6"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringAction"
+],
+"class": "move",
+"lines": [
+4738,
+4756
+],
+"sha256": "9b47969e8eff4f1c2d7fb2e5fd8c3f6291eef9a7bd4a37546c7de18e2a14f9c3"
+},
+{
+"names": [
+"HolomorphicPeriodMap.realTrivialization_smul"
+],
+"class": "move",
+"lines": [
+4758,
+4766
+],
+"sha256": "cf2e42a944f563a3f676bbe8f521af09e1013bdceb190d3ad49fcdd1a64154e4"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringAction_continuous"
+],
+"class": "move",
+"lines": [
+4768,
+4781
+],
+"sha256": "6e2ff584f7bfbf337566672ee6b0fd18c125b824e6077019cce2e6b33349d5ee"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringAction_free"
+],
+"class": "move",
+"lines": [
+4783,
+4794
+],
+"sha256": "b533e71bbe90fce7e65942a4827970ec7b0ab11def8bd467a3a82a46fc42d4d4"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_smul"
+],
+"class": "move",
+"lines": [
+4796,
+4810
+],
+"sha256": "ca942682ba8442c75ed5c59f11beda334e8185a41f022d64c0a35b78b96c0b04"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_orbit"
+],
+"class": "move",
+"lines": [
+4812,
+4833
+],
+"sha256": "33821d13aa1a70e85cf816970f24e0a46398b389b504e3f048889804abcbce99"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientCoveringMap"
+],
+"class": "move",
+"lines": [
+4835,
+4844
+],
+"sha256": "8e5fe5f06ebf2b8daf18771153c6d0957081fdecf9d36b20d76636c05d7d6582"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringChartedSpace"
+],
+"class": "move",
+"lines": [
+4846,
+4850
+],
+"sha256": "55cbd18c299aad1bfef873d6a533ec55ae985e30e7f683d8b39f1c6b5a24be45"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringManifold"
+],
+"class": "move",
+"lines": [
+4852,
+4860
+],
+"sha256": "f3c639bcc6fff5335c08e142f7b75b74de6f7f72c66ffcdff9e225045733189d"
+},
+{
+"names": [
+"HolomorphicPeriodMap.coveringAction_holomorphic"
+],
+"class": "move",
+"lines": [
+4862,
+4878
+],
+"sha256": "ee26eb0717da94569ead037b16d89585f52f81271c81fc9cbb9d7f6f0c88c965"
+},
+{
+"names": [
+"HolomorphicPeriodMap.totalChartedSpace"
+],
+"class": "move",
+"lines": [
+4880,
+4887
+],
+"sha256": "2aae29f76c04da3dd1531f4d2b4eb1d9cc681dc8f66bd8aefc65a3ac909d5bac"
+},
+{
+"names": [
+"HolomorphicPeriodMap.totalSpace_isManifold"
+],
+"class": "move",
+"lines": [
+4889,
+4901
+],
+"sha256": "f546c1661bb56350198046918894a14ef88a06d38fdadfb970b691b95275a8fa"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_holomorphic"
+],
+"class": "move",
+"lines": [
+4903,
+4916
+],
+"sha256": "04fca679db228a8b357037efc92cf50b0aa85c33c8154bc9e1986b1ea68c91db"
+},
+{
+"names": [
+"HolomorphicPeriodMap.projection"
+],
+"class": "move",
+"lines": [
+4918,
+4922
+],
+"sha256": "a4efa0805469e0e6005ed4a890ead1ff4302df8038b4543e7285dfd92c695c71"
+},
+{
+"names": [
+"HolomorphicPeriodMap.projection_surjective"
+],
+"class": "move",
+"lines": [
+4924,
+4928
+],
+"sha256": "645549f908bf575c3a760c3e856f6608e4c433c0dced4b0dda6ea2cd19205d06"
+},
+{
+"names": [
+"HolomorphicPeriodMap.projection_proper"
+],
+"class": "move",
+"lines": [
+4930,
+4935
+],
+"sha256": "55799c74d4dc567ec3be70b8833d26661042bce4ad1a1d6f941f35863b492c45"
+},
+{
+"names": [
+"HolomorphicPeriodMap.torusHomeomorph"
+],
+"class": "move",
+"lines": [
+4937,
+4954
+],
+"sha256": "87ce7d69021def07d354c6fe9d4e70e576a8ec735bff4d4fb2ba482dd397c4f5"
+},
+{
+"names": [
+"HolomorphicPeriodMap.fibreInclusion"
+],
+"class": "move",
+"lines": [
+4956,
+4960
+],
+"sha256": "4361cae7efab85815684cc1fe5692930a88d416a5284e8cc0c13f62e8ad11836"
+},
+{
+"names": [
+"HolomorphicPeriodMap.fibreInclusion_injective"
+],
+"class": "move",
+"lines": [
+4962,
+4968
+],
+"sha256": "9a14465c41ee051137a62f970e8211b1fb52afa2b0ad1c0447e81e2bab130c5e"
+},
+{
+"names": [
+"HolomorphicPeriodMap.fibreInclusion_mkQ"
+],
+"class": "move",
+"lines": [
+4970,
+4977
+],
+"sha256": "c2fd3931ecfd8427a610b6abbadc2fe9368c24192437b7b68bd98052f7f17787"
+},
+{
+"names": [
+"HolomorphicPeriodMap.range_fibreInclusion"
+],
+"class": "keep",
+"lines": [
+4979,
+4991
+],
+"sha256": "296d1d1352bc0c53e7720ce45e70c3323f4bec8c502a881c3458e4139e6bea9d"
+},
+{
+"names": [
+"HolomorphicPeriodMap.fibreInclusion_holomorphic"
+],
+"class": "keep",
+"lines": [
+4993,
+5008
+],
+"sha256": "5ffc23a0faa12fc0f4dce3d038b90323844ccec42f50d15e470b35a810b21dac"
+},
+{
+"names": [
+"HolomorphicPeriodMap.zeroSection"
+],
+"class": "move",
+"lines": [
+5010,
+5014
+],
+"sha256": "44f4445efd80cdaaafba9eafc6c32f9561289bf40c08ca532492c06d30fa305e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.mk",
+"SpecialPeriods.CuspFamily.Data",
+"SpecialPeriods.CuspFamily.Data.\u03bc",
+"SpecialPeriods.CuspFamily.Data.b",
+"SpecialPeriods.CuspFamily.Data.h",
+"SpecialPeriods.CuspFamily.Data.radius",
+"SpecialPeriods.CuspFamily.Data.radius_pos",
+"SpecialPeriods.CuspFamily.Data.radius_lt_one",
+"SpecialPeriods.CuspFamily.Data.holomorphic",
+"SpecialPeriods.CuspFamily.Data.smallDrift"
+],
+"class": "move",
+"lines": [
+5016,
+5026
+],
+"sha256": "09b85d806e0b013c52f76a8c5adea9b2c87fc984d66c38ed30c8592e137b499b"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.correction"
+],
+"class": "move",
+"lines": [
+5028,
+5030
+],
+"sha256": "0508cca288773bdc8bff69977eab6b98b73d7ec2e8f5a0518bb35f7d838b0d37"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.logarithmic_height"
+],
+"class": "move",
+"lines": [
+5032,
+5036
+],
+"sha256": "39c046a9c94b0ac048a565361dbacbb67d22472570411aee021e8d536166ebe0"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.logarithmic_drift"
+],
+"class": "move",
+"lines": [
+5038,
+5044
+],
+"sha256": "0f6d8a6b0ea8fd7d2f5f93afe459f2571cce64713711ff2269d4a11d613543a3"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.point"
+],
+"class": "move",
+"lines": [
+5046,
+5048
+],
+"sha256": "5d9f75f7aef70babfa581053f1931adf3400905aedca2d2bf1a12f9716c0999d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.correction_entry_holomorphic"
+],
+"class": "move",
+"lines": [
+5050,
+5063
+],
+"sha256": "086972394dc1a617ec30a3016c6adf248bbcd35bb67ccce042cd793c337b5d81"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.periods"
+],
+"class": "move",
+"lines": [
+5065,
+5080
+],
+"sha256": "93b6d35c451f40899e0157c76d326e8ab294cd8c8dacb43419c450b5731eea29"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.periods_point"
+],
+"class": "keep",
+"lines": [
+5082,
+5085
+],
+"sha256": "46acf2ef69095f8180086a33b189420d82d969a5986e4701555e646595b21605"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.point_leftBlock"
+],
+"class": "keep",
+"lines": [
+5087,
+5090
+],
+"sha256": "9af9419c65fbf16b10413a55192859b938225142acc40a5b59eefe04da8466a8"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.TotalSpace"
+],
+"class": "move",
+"lines": [
+5092,
+5093
+],
+"sha256": "fde28b9bbbb03a99343550fca5a3b2662350a6ffadc174ee9b5112e77f37e48d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover"
+],
+"class": "move",
+"lines": [
+5095,
+5097
+],
+"sha256": "0064fa1b8482942bd88826aa864a0310ed7f882806a16a015e3b606c00ea6bfb"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_apply"
+],
+"class": "move",
+"lines": [
+5099,
+5103
+],
+"sha256": "c2b80a2e73ff0ef4332c7948051e484eb8a9b954a2f6222f1157baf74d45d0f3"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_surjective"
+],
+"class": "move",
+"lines": [
+5105,
+5108
+],
+"sha256": "ad7ccfa380812a55391466b2d9593bf3e85614ff9c5fcd98084817c96cab2f7e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_holomorphic"
+],
+"class": "move",
+"lines": [
+5110,
+5118
+],
+"sha256": "f0eda9ca86092999a1ce68b046300165623a59f7d10fff2f39a42719a31ec12c"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+5120,
+5134
+],
+"sha256": "d2c02c2ac7675d92d4cc330f95e010cb2228313134352f9567e1075d20472c88"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotientMap_eq_iff"
+],
+"class": "move",
+"lines": [
+5136,
+5152
+],
+"sha256": "89e347c162090dcd9eda25d6cd099e8372eafcd083094adb51614315abc077a1"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_eq_iff"
+],
+"class": "move",
+"lines": [
+5154,
+5193
+],
+"sha256": "4db60433fd8175481058a0bf039218f1b1eb9af3f572248281807cf61791a297"
+},
+{
+"names": [
+"Elliptic.Kind",
+"Elliptic.Kind.three",
+"Elliptic.Kind.four",
+"Elliptic.instDecidableEqKind"
+],
+"class": "move",
+"lines": [
+5195,
+5198
+],
+"sha256": "58c176b376be97342105d63b8dd3b3c209eab0d906726ce550ed78d3cb712a24"
+},
+{
+"names": [
+"Elliptic.instLocal1"
+],
+"class": "move",
+"lines": [
+5200,
+5201
+],
+"sha256": "ceb521347a4833eeb2f9634c3cad315e7d83e22e01706f3eb6516f0eeee585dc"
+},
+{
+"names": [
+"Elliptic.Kind.order"
+],
+"class": "move",
+"lines": [
+5203,
+5205
+],
+"sha256": "e18aa6461842c4352dd4170d48ad43482fe6a214741e3e6f92fad5176ff48578"
+},
+{
+"names": [
+"Elliptic.Kind.matrix"
+],
+"class": "move",
+"lines": [
+5207,
+5209
+],
+"sha256": "3dde52241a251e02a38a1fe43b1d3ddffbdf99bbbc23d5c300a72bc7da5b8739"
+},
+{
+"names": [
+"Elliptic.Kind.twist"
+],
+"class": "move",
+"lines": [
+5211,
+5213
+],
+"sha256": "99e12fa81c1656e94b883a6e5a0624e3f2c3718871aa7b31e70eaa29b16062ef"
+},
+{
+"names": [
+"Elliptic.Kind.order_pos"
+],
+"class": "move",
+"lines": [
+5215,
+5215
+],
+"sha256": "3c2599755b1cb183da48aee16a2fbe3680622e3f35e8101fcfe7c937d083e900"
+},
+{
+"names": [
+"Elliptic.Kind.matrix_pow_order"
+],
+"class": "move",
+"lines": [
+5217,
+5218
+],
+"sha256": "e74c7c74f955f499dbfa6a931563cf5e111cd34c330e8225225e243ee85ee944"
+},
+{
+"names": [
+"Elliptic.Kind.matrix_fixes_twist"
+],
+"class": "move",
+"lines": [
+5220,
+5221
+],
+"sha256": "15f1ada736300de62ace0e562614c1d167f9de33ce8d37536d52a7ce8d8eb0d4"
+},
+{
+"names": [
+"Elliptic.RealCoordinates"
+],
+"class": "move",
+"lines": [
+5223,
+5224
+],
+"sha256": "e263b9565400ad9533e4416e2357f22d5a0a1adf1747cf3fd277a9a484383d3c"
+},
+{
+"names": [
+"Elliptic.realCast"
+],
+"class": "move",
+"lines": [
+5226,
+5226
+],
+"sha256": "892b4da841c493677e84d993f42ed01ce02c967f9b60482399a4989d366222ce"
+},
+{
+"names": [
+"Elliptic.flatLinear"
+],
+"class": "move",
+"lines": [
+5228,
+5229
+],
+"sha256": "69077c666abe93031b7edb1a39cb23f20a1f94d1a5c927f3262741d6f776065a"
+},
+{
+"names": [
+"Elliptic.flatAffine"
+],
+"class": "move",
+"lines": [
+5231,
+5232
+],
+"sha256": "b94176df9808c6e2856256623f674b72110ded55989ac135e96602f73807e741"
+},
+{
+"names": [
+"Elliptic.FlatCongruent"
+],
+"class": "move",
+"lines": [
+5234,
+5235
+],
+"sha256": "7de21dd4bc4acdb1b0e61ef60ab2e8acebda4044b18bb58d245dcb672c5dfd9f"
+},
+{
+"names": [
+"Elliptic.AdmissibleTwist"
+],
+"class": "move",
+"lines": [
+5237,
+5238
+],
+"sha256": "a196f53d8a907b6a47d680073f9d371d796bb0939ccaabef3f3623a57c8849b4"
+},
+{
+"names": [
+"Elliptic.mainTwist_admissible"
+],
+"class": "move",
+"lines": [
+5240,
+5242
+],
+"sha256": "cd28d7637527dd2beeb3bf33db83eb83c9bf17217b2338a8346e04291231ec80"
+},
+{
+"names": [
+"Elliptic.periodEquiv"
+],
+"class": "move",
+"lines": [
+5244,
+5245
+],
+"sha256": "d163e3d67511fe8b2ad54b2b5049730e91dfcab2ccc9d324b2b1e8c0b915e887"
+},
+{
+"names": [
+"Elliptic.periodEquiv_apply"
+],
+"class": "move",
+"lines": [
+5247,
+5249
+],
+"sha256": "f260b99c4101333450d960b7c46ce586baf517dea68b02859a6f6995b5c89778"
+},
+{
+"names": [
+"Elliptic.periodEquiv_matrix"
+],
+"class": "move",
+"lines": [
+5251,
+5259
+],
+"sha256": "879f3567fccde7dbf0d8cb0cbfa834d5dbe8db56247c634b427a7da9bfd16a4e"
+},
+{
+"names": [
+"Elliptic.periodEquiv_realCast"
+],
+"class": "move",
+"lines": [
+5261,
+5264
+],
+"sha256": "501899ad0df285fb30838a9b2205b63b69a6c618b4169db1253ddbee843d4f57"
+},
+{
+"names": [
+"Elliptic.periodEquiv_mem_lattice_iff"
+],
+"class": "move",
+"lines": [
+5266,
+5275
+],
+"sha256": "87e7b5eb739e071d6c64a822db73f41e32b97e991e3fd967499344e479be55a5"
+},
+{
+"names": [
+"Elliptic.flatProjection"
+],
+"class": "move",
+"lines": [
+5277,
+5278
+],
+"sha256": "071fa8bffb9d6a611a5a5b8703ae1cc6b973b5420421c470eac42a6268b6cc0c"
+},
+{
+"names": [
+"Elliptic.flatProjection_continuous"
+],
+"class": "keep",
+"lines": [
+5280,
+5281
+],
+"sha256": "05144d3651d29a3920397a57acb00c48b0609adb5ca2123f226e73ad7daa4113"
+},
+{
+"names": [
+"Elliptic.flatProjection_surjective"
+],
+"class": "keep",
+"lines": [
+5283,
+5285
+],
+"sha256": "f15f72bf5b746730be9158fc608e742d97ffb5e7f767eca81e521dabc464c744"
+},
+{
+"names": [
+"Elliptic.flatProjection_eq_iff"
+],
+"class": "keep",
+"lines": [
+5287,
+5294
+],
+"sha256": "318f5bc70c38dfd3681f31fb3bc94188f6808edc36184d83940e16600d7cabe7"
+},
+{
+"names": [
+"Elliptic.flatProjection_add"
+],
+"class": "move",
+"lines": [
+5296,
+5299
+],
+"sha256": "6aea8ea64187dee10364d5eff3db6ae07cf51701e882db28c51d632f6ea351d2"
+},
+{
+"names": [
+"Elliptic.flatProjection_realCast"
+],
+"class": "keep",
+"lines": [
+5301,
+5305
+],
+"sha256": "f4f862f4384394a7c66e1880276ce6ca205a06c6eea746747130da224c057cad"
+},
+{
+"names": [
+"Elliptic.flatLinear_realCast"
+],
+"class": "move",
+"lines": [
+5307,
+5310
+],
+"sha256": "ad22ce11b4911b962377c7b7a95c25a55ccd1686521a49fd9e142ff2fe6190a4"
+},
+{
+"names": [
+"Elliptic.flatLinear_fixes_realCast"
+],
+"class": "move",
+"lines": [
+5312,
+5313
+],
+"sha256": "28851efa2f057a93193b6eb93cbb297e042eba6d93f8d274ff96fc2a404d0ff4"
+},
+{
+"names": [
+"Elliptic.flatAffine_iterate"
+],
+"class": "move",
+"lines": [
+5315,
+5332
+],
+"sha256": "596d0069a430117e13ec1f9970df7294ae648889f99dba6b20dc642a36982598"
+},
+{
+"names": [
+"Elliptic.flatAffine_iterate_order"
+],
+"class": "move",
+"lines": [
+5334,
+5338
+],
+"sha256": "dabf24180a3b8c7d64882745a0446ed366c4c92bbd931aa23ea62d62ec630dfc"
+},
+{
+"names": [
+"Elliptic.flatAffine_iterate_order_congruent"
+],
+"class": "move",
+"lines": [
+5340,
+5345
+],
+"sha256": "48a4b0632c47caeec3623a2c084acd65a92c5905e77016c2461009bd008e20a6"
+},
+{
+"names": [
+"Elliptic.flatLinear_gamma"
+],
+"class": "move",
+"lines": [
+5347,
+5349
+],
+"sha256": "67e197dd4f6fb0e78c87d43b030175e1ddf308b162a5ad51626cd5ae91a46d06"
+},
+{
+"names": [
+"Elliptic.flatAffine_iterate_gamma"
+],
+"class": "move",
+"lines": [
+5351,
+5360
+],
+"sha256": "812d5d3425efec0074fde724647a570b40d08791b0a96f80a245fd97553275e3"
+},
+{
+"names": [
+"Elliptic.flatAffine_iterate_not_congruent"
+],
+"class": "move",
+"lines": [
+5362,
+5385
+],
+"sha256": "18e454273b7ec399b744474e26ee064a511b1a3e3c59e4d2b4f09e07086bcc6b"
+},
+{
+"names": [
+"Elliptic.bad_three_twist_has_fixed_point"
+],
+"class": "move",
+"lines": [
+5387,
+5397
+],
+"sha256": "044ba5e0940afc9e565127789bdf71b50691828f246cd596549df014227bf434"
+},
+{
+"names": [
+"Elliptic.bad_four_twist_has_square_fixed_point"
+],
+"class": "move",
+"lines": [
+5399,
+5411
+],
+"sha256": "b7ce5b4d386b069be76e96efeac5e9d8dee93e05747631d2f454cc6e9e65c0c2"
+},
+{
+"names": [
+"Elliptic.flatAffine_free_iff"
+],
+"class": "move",
+"lines": [
+5413,
+5433
+],
+"sha256": "a390c722cf655bb012b68f4b14726d8a762ee7c89de549e166e868f9b28d5146"
+},
+{
+"names": [
+"Elliptic.periodStep"
+],
+"class": "move",
+"lines": [
+5435,
+5438
+],
+"sha256": "19c3eefa8bf6cce64fc87604638d94ce1b3c3032f37377453ee800a89fe80a8b"
+},
+{
+"names": [
+"Elliptic.FixedPeriod"
+],
+"class": "move",
+"lines": [
+5440,
+5441
+],
+"sha256": "65a97b71034d1f7ccb461c364df29beb7ab22d9b60cec06a479f74af51669274"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint"
+],
+"class": "move",
+"lines": [
+5443,
+5447
+],
+"sha256": "03af1ff2321a5aeb7b3146de9b4870ec46bcdc22fe0ab7404ecea5dcea29d311"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint_tau_im_pos"
+],
+"class": "move",
+"lines": [
+5449,
+5455
+],
+"sha256": "23e143bc635de111f530fd6e67d74e8a47589527a595f557c3bb1b61a0071c57"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint_beta_im"
+],
+"class": "move",
+"lines": [
+5457,
+5459
+],
+"sha256": "c2a3c1d5f6c082c0ca84b0fcc79499a2ac2a64d55914bd4211e0ea315034e0d4"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint_admissible"
+],
+"class": "move",
+"lines": [
+5461,
+5466
+],
+"sha256": "a096ce19253d4768a95fd6889e2d287792009224b427b9dbcd2398bf313aa33a"
+},
+{
+"names": [
+"Elliptic.examplePeriod"
+],
+"class": "move",
+"lines": [
+5468,
+5469
+],
+"sha256": "5f9dd7f60e786e56ecfe13a453b5f4664cd8ac60dfe7017b2a145c653ef9530b"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint_three_fixed"
+],
+"class": "move",
+"lines": [
+5471,
+5483
+],
+"sha256": "2ee78dbea78922762c22688827464cc9385dc809a3a9b2ea173f301e282359e3"
+},
+{
+"names": [
+"Elliptic.examplePeriodPoint_four_fixed"
+],
+"class": "move",
+"lines": [
+5485,
+5489
+],
+"sha256": "2ca5fe8f77d67a8f2b8a0c50a2366b2a7391cd96c179fc553886846e6308d202"
+},
+{
+"names": [
+"Elliptic.examplePeriod_fixed"
+],
+"class": "move",
+"lines": [
+5491,
+5495
+],
+"sha256": "e56ff55977e592e62045163fb717b539874408cc5a43fd4acde3d20a9a3f9439"
+},
+{
+"names": [
+"Elliptic.exampleFixedPeriod"
+],
+"class": "move",
+"lines": [
+5497,
+5498
+],
+"sha256": "7516f795b8d3fcfbdcaba67c4736d5e1300d4503cfb62e16a32fb7195f638f19"
+},
+{
+"names": [
+"Elliptic.linearMatrix"
+],
+"class": "move",
+"lines": [
+5500,
+5503
+],
+"sha256": "b863c41bb5ab3f35fe88d9e71f49b2d8b188cce5d4b1403bb5110a4d4beceb9d"
+},
+{
+"names": [
+"Elliptic.linearEquiv"
+],
+"class": "move",
+"lines": [
+5505,
+5508
+],
+"sha256": "5851d50b628a88c1e20491cd8ada2884f8f96b3c12b68d6a5bdb1c1e07192e1d"
+},
+{
+"names": [
+"Elliptic.linearEquiv_apply"
+],
+"class": "move",
+"lines": [
+5510,
+5514
+],
+"sha256": "f03cc4b43e1fbded1bae32afa9625b05261988097bbce2a230e176946ca6d761"
+},
+{
+"names": [
+"Elliptic.linearEquiv_map_lattice"
+],
+"class": "move",
+"lines": [
+5516,
+5521
+],
+"sha256": "bf9e6a42f6f01732d1eeca52a185113950c619ba0ca0d630f8d8a288a280fa4e"
+},
+{
+"names": [
+"Elliptic.linearMatrix_period_matrix"
+],
+"class": "move",
+"lines": [
+5523,
+5544
+],
+"sha256": "fab5602a299a68cb9bed914542ace70e6a32b0144a203a16f99e4feb10d83b61"
+},
+{
+"names": [
+"Elliptic.flatLinear_complexCast"
+],
+"class": "move",
+"lines": [
+5546,
+5550
+],
+"sha256": "b6f6f2366b715c802a756a2fe5f49c009593e3ec0b0aa75d1145afd01935eb72"
+},
+{
+"names": [
+"Elliptic.linearEquiv_periodEquiv"
+],
+"class": "move",
+"lines": [
+5552,
+5555
+],
+"sha256": "1066968a2cc2023a45b80d2edcb108873413a618d4102c28a8158bcad642ff7e"
+},
+{
+"names": [
+"Elliptic.linearBiholomorph"
+],
+"class": "move",
+"lines": [
+5557,
+5561
+],
+"sha256": "734bccb5a2242fea48b47d1c2fc6264a5b86aa8baa8a9a7550a6d8cd1905b109"
+},
+{
+"names": [
+"Elliptic.linearBiholomorph_mkQ"
+],
+"class": "move",
+"lines": [
+5563,
+5566
+],
+"sha256": "3adb9acacb21fd6fd2521e9ff98b356492bae6735f443ad34c396868fc955693"
+},
+{
+"names": [
+"Elliptic.linearBiholomorph_flatProjection"
+],
+"class": "move",
+"lines": [
+5568,
+5573
+],
+"sha256": "8b3e6d841d7e717259828f2560b5f898676b2597b0ea8d115ba1bd05671bb3d6"
+},
+{
+"names": [
+"Elliptic.torusTranslation"
+],
+"class": "move",
+"lines": [
+5575,
+5584
+],
+"sha256": "eef86b4122c61374d3184961e842a4db63123f90cc48203536dc6fbf51b79a36"
+},
+{
+"names": [
+"Elliptic.affineBiholomorph"
+],
+"class": "move",
+"lines": [
+5586,
+5590
+],
+"sha256": "14381eb184f61f2d5e242db4a4611b694a06e154746512368cbb238316b69d72"
+},
+{
+"names": [
+"Elliptic.affineBiholomorph_apply"
+],
+"class": "move",
+"lines": [
+5592,
+5596
+],
+"sha256": "bdb655ee91cab5ddf23a6326e36bcd44ba56675ac270b0502e068dab0db4b2e8"
+},
+{
+"names": [
+"Elliptic.affineBiholomorph_flatProjection"
+],
+"class": "move",
+"lines": [
+5598,
+5601
+],
+"sha256": "62627419c13adca3ad60f497d222179a7149210572166b3c678b5d5e859b86be"
+},
+{
+"names": [
+"Elliptic.affineBiholomorph_iterate_flatProjection"
+],
+"class": "keep",
+"lines": [
+5603,
+5611
+],
+"sha256": "5525ab0279e73716aef5a533a78e72f710a0b6b4fa0f9070648bd4f2b147fcf2"
+},
+{
+"names": [
+"Elliptic.affinePermutation"
+],
+"class": "keep",
+"lines": [
+5613,
+5615
+],
+"sha256": "5bd2fe6c7ca35a5a19a66a8f97519cfbd55619d9944dee4f2bc194df2d046478"
+},
+{
+"names": [
+"Elliptic.affinePermutation_pow_flatProjection"
+],
+"class": "keep",
+"lines": [
+5617,
+5622
+],
+"sha256": "4370729ba5c1e422e1c3ec8a038e28d8841e71df6e22e9befc44d71e99fef875"
+},
+{
+"names": [
+"Elliptic.affinePermutation_pow_order"
+],
+"class": "keep",
+"lines": [
+5624,
+5631
+],
+"sha256": "5646be9200d41efff752837d8a33bc36fefa58f3c7df4567293704eb7b7f815c"
+},
+{
+"names": [
+"Elliptic.affinePermutation_pow_ne"
+],
+"class": "keep",
+"lines": [
+5633,
+5639
+],
+"sha256": "1b0c3614d2cd256d33246268b7b79ee280e9782e6dc2af02988be47c83795d14"
+},
+{
+"names": [
+"Elliptic.affinePermutation_free_iff"
+],
+"class": "keep",
+"lines": [
+5641,
+5653
+],
+"sha256": "d1626702387a9a040843f52a073e8ddf23a2bd8f952de309b53e5fe51509a0bd"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.Elliptic.sum_zsmul_basisFun_mo1973_9836"
+],
+"class": "move",
+"lines": [
+5655,
+5658
+],
+"sha256": "e7fb6d5bf2dd635b51e72b01f8810cba4c777e87ca77384ea36a407129a42a46"
+},
+{
+"names": [
+"Elliptic.standardLattice_mem_iff"
+],
+"class": "move",
+"lines": [
+5660,
+5667
+],
+"sha256": "d7fb44f889cca9eea390bb9e6a5efa2286adfac4654491849e11464411dd282b"
+},
+{
+"names": [
+"Elliptic.flatTorus_mkQ_eq_iff"
+],
+"class": "move",
+"lines": [
+5669,
+5673
+],
+"sha256": "e17459c24ab0512d968527185161111fa7baddf2ae311302c41b59dc082bc3e1"
+},
+{
+"names": [
+"Elliptic.periodEquiv_map_standardLattice"
+],
+"class": "move",
+"lines": [
+5675,
+5687
+],
+"sha256": "535d899b4175d3832ed9d7234385147c197b667bec7891f358e5474cc1ad82ce"
+},
+{
+"names": [
+"Elliptic.flatTorusPeriodHomeomorph"
+],
+"class": "move",
+"lines": [
+5689,
+5700
+],
+"sha256": "2a77d10e5b18fb05f7bd52c2e493cf04ba08e2ba90e57d013ecf6f36761f7636"
+},
+{
+"names": [
+"Elliptic.flatTorusPeriodHomeomorph_mkQ"
+],
+"class": "move",
+"lines": [
+5702,
+5705
+],
+"sha256": "4d00e2297a892d5f050a2f394112009132a67204357793c39d77d5dcc4bbacab"
+},
+{
+"names": [
+"Elliptic.flatTorusPeriodHomeomorph_symm_flatProjection"
+],
+"class": "move",
+"lines": [
+5707,
+5711
+],
+"sha256": "5e27d0a7ccb0a50225fa847cf716473979d4964e67b1c9d09fb44926c32b2f0b"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine"
+],
+"class": "move",
+"lines": [
+5713,
+5716
+],
+"sha256": "331d1f8e91de8fcb54589038aeb1561175128de42a414e15d774855aa967fc3a"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine_mkQ"
+],
+"class": "move",
+"lines": [
+5718,
+5727
+],
+"sha256": "697e0dd45fd303c0d33c9e2a56d095aabc4636282690ba117f7b256351aa923b"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine_periodHomeomorph"
+],
+"class": "keep",
+"lines": [
+5729,
+5735
+],
+"sha256": "cd133a2093fe0f4030e76d40e67db75e8448f9e2063303c8ab2fe5ee1eb0a1ce"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine_iterate_mkQ"
+],
+"class": "move",
+"lines": [
+5737,
+5744
+],
+"sha256": "fd2d89978c21cf42f1cbd149bd093936d62cb6ea0428e35c89187df674cd4c86"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine_iterate_order"
+],
+"class": "move",
+"lines": [
+5746,
+5750
+],
+"sha256": "273c0bf739f4ea92293c1e805668c6ba087afde6debaee24e77cbcb987309e2b"
+},
+{
+"names": [
+"Elliptic.flatTorusAffine_iterate_ne"
+],
+"class": "move",
+"lines": [
+5752,
+5758
+],
+"sha256": "3a7bec4340bc2e8211f793d54818cba2038449e1fddc1072cfdb5661d9c982c5"
+},
+{
+"names": [
+"Elliptic.flatTorusPermutation"
+],
+"class": "move",
+"lines": [
+5760,
+5761
+],
+"sha256": "267f2e275b32ca96a5b3370a8b5b83d94290633ae6fa9a9f91b4bd8c093b5e0c"
+},
+{
+"names": [
+"Elliptic.flatTorusPermutation_pow_mkQ"
+],
+"class": "move",
+"lines": [
+5763,
+5768
+],
+"sha256": "1358d6301db09d82da43f258d21a3ff408ae199993b21111ac51b50684ea7101"
+},
+{
+"names": [
+"Elliptic.flatTorusPermutation_pow_order"
+],
+"class": "keep",
+"lines": [
+5770,
+5775
+],
+"sha256": "54dde390e9c405fa74ab92bd519780ff6c31bec0b22273b0772f62b1cbde7b3f"
+},
+{
+"names": [
+"Elliptic.flatTorusPermutation_pow_ne"
+],
+"class": "move",
+"lines": [
+5777,
+5781
+],
+"sha256": "4665eeeb95404fc44fac46225d06894d43d6b2b0f5cc8ee3573e4f17b7f79ada"
+},
+{
+"names": [
+"Elliptic.flatTorusPermutation_free_iff"
+],
+"class": "move",
+"lines": [
+5783,
+5794
+],
+"sha256": "eed568d1d63272ea3a2e58be29eace5f9db4346d4bfb9e958368a44cc1a13d5f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix"
+],
+"class": "move",
+"lines": [
+5796,
+5797
+],
+"sha256": "af68eefb7396d76e7af2e3899be1517e759416ec5a02dc16da1bc2fd61b71aaa"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix_zero"
+],
+"class": "move",
+"lines": [
+5799,
+5802
+],
+"sha256": "be3635a86f4406895d1089f95b859198964059eb6a483d758692cf90f6b523f4"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix_one"
+],
+"class": "move",
+"lines": [
+5804,
+5806
+],
+"sha256": "afbc2d03c7a17785d72ffc2e162fe92248c58ec383bce917cdecb5a2b1642d12"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix_toLin_eq_exchange"
+],
+"class": "move",
+"lines": [
+5808,
+5816
+],
+"sha256": "d8158cd04c19c80bfbf3500304469ef32d64b9fb35deb697136c1bf0236bf307"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix_add"
+],
+"class": "move",
+"lines": [
+5818,
+5824
+],
+"sha256": "52e779f9bae6bd309e22ec83777e5b87257d810097121e8797182eb80568f3ac"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspIntegralMatrix_real_toLin_eq_exchange"
+],
+"class": "move",
+"lines": [
+5826,
+5836
+],
+"sha256": "205d5aaf847fcfe266d4b1a2d8294014c2ecdee954fe63d713a2e6dbec194599"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv"
+],
+"class": "move",
+"lines": [
+5838,
+5840
+],
+"sha256": "b77b167683f6bce70847d7b3d2170be30e97fcbb5acb5a846cafa25bcf02d38f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_apply"
+],
+"class": "move",
+"lines": [
+5842,
+5845
+],
+"sha256": "d13047661e7a4650735906009230c234c13e59f26cd80d88e5356c2ed0c782ad"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_zero"
+],
+"class": "move",
+"lines": [
+5847,
+5852
+],
+"sha256": "5da40f6a4d0d6645e07035473ad88a68bc855afb3be2a2a96ef01df2ce5a29d4"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_add_apply"
+],
+"class": "move",
+"lines": [
+5854,
+5859
+],
+"sha256": "e61e1b53be1577d4e1a780a24c05c66240f96f6ab44eb6ddc02a65cf7465abdb"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_neg"
+],
+"class": "move",
+"lines": [
+5861,
+5868
+],
+"sha256": "2790e216f3cf5bd52d13cbb292814a095ed4b96f18672a0033c3d027ba14fb83"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_realCast"
+],
+"class": "move",
+"lines": [
+5870,
+5874
+],
+"sha256": "bf4b4df94e51d739baf055bc2cd1c776d51e8e092ab2b6d4dd0026468743e0ea"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_complexCast"
+],
+"class": "move",
+"lines": [
+5876,
+5882
+],
+"sha256": "7cf58e0c37fd4b4357fd5116245ae31bc09afdeb3fa08833d32a0ab1f61cd7c4"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_mem_standardLattice"
+],
+"class": "move",
+"lines": [
+5884,
+5889
+],
+"sha256": "fd5328c859c75dc035d9867fac40b571a1549a8a8f7305082316a8ee4920e409"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspRealEquiv_map_standardLattice"
+],
+"class": "move",
+"lines": [
+5891,
+5901
+],
+"sha256": "3021da7b6cd715c462ccda873ce6d31cb9c00ab3e86555341811b2016fd3ae96"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusLinearEquiv"
+],
+"class": "move",
+"lines": [
+5903,
+5905
+],
+"sha256": "66290d9fbfd7eead8f57d0a5cf1c658dd0c556e61923c011f389d81c29891d0a"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusHomeomorph"
+],
+"class": "move",
+"lines": [
+5907,
+5917
+],
+"sha256": "2a20c27e82ea14940b6c79e0f19ddb62c863c8f5e96ebc313b8f1ad747f042aa"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusHomeomorph_mkQ"
+],
+"class": "move",
+"lines": [
+5919,
+5922
+],
+"sha256": "7ec4a39038f495cd1c37187b1616d7391152d47fefa5a2d84045850aa2040207"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusHomeomorph_zero_apply"
+],
+"class": "move",
+"lines": [
+5924,
+5929
+],
+"sha256": "de53a82709f1b87c2406ea17efa9e6600937eaa5ca943856e6d3efd3e0bf41eb"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusHomeomorph_zero_eq"
+],
+"class": "move",
+"lines": [
+5931,
+5935
+],
+"sha256": "d53a71e7d67c05e08bddab1bc4bde1e1d530664d3088f099a1e30f814d9cef1f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusHomeomorph_add_apply"
+],
+"class": "move",
+"lines": [
+5937,
+5941
+],
+"sha256": "2a7dc631bd68a2fb98f8c8435434f9709557b2d76aebc9bf9d149ad577a53e8d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspTorusAction"
+],
+"class": "move",
+"lines": [
+5943,
+5948
+],
+"sha256": "cf446b5af3b2e5c8601c5a4827621177f57541865706085903a4a263d6f14191"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cusp_exponential_sub_int"
+],
+"class": "move",
+"lines": [
+5950,
+5954
+],
+"sha256": "402994c15f27d46ebfa3510f8aace99963fd4d457a4abe308dc1d426cd31761e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.cuspPeriodPoint_matrix_covariance"
+],
+"class": "move",
+"lines": [
+5956,
+5965
+],
+"sha256": "0222c42df93c077f84b2138b4f038e9b02ebaa8c4950a30cb9ca314d59746ddc"
+},
+{
+"names": [
+"CuspUniformization.exponential_add_int"
+],
+"class": "move",
+"lines": [
+5967,
+5969
+],
+"sha256": "b456111775fd9dbeca9166447e6024a4e9d256252bd9faaeab78a56dfbbf1c97"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod_mulVec_add_int"
+],
+"class": "move",
+"lines": [
+5971,
+5978
+],
+"sha256": "d6e05c70ea540f718ffef8ba6d87d35b868a806ddffc86983903d234330b44b8"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.ext",
+"CuspUniformization.LogDeck.ext_iff",
+"CuspUniformization.LogDeck",
+"CuspUniformization.LogDeck.mk",
+"CuspUniformization.LogDeck.k",
+"CuspUniformization.LogDeck.m",
+"CuspUniformization.LogDeck.n",
+"CuspUniformization.instDecidableEqLogDeck",
+"CuspUniformization.instDecidableEqLogDeck.decEq"
+],
+"class": "move",
+"lines": [
+5980,
+5985
+],
+"sha256": "74dea972116e5a35a829c0b3c94c0b053d95c5ef3fd45ba3c1fddca8394c781d"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.instLocal1"
+],
+"class": "move",
+"lines": [
+5987,
+5988
+],
+"sha256": "c30b6cd19f81c8b5fa1a7c2c67197c1732771bcebddc5bcb8874cd198d69175f"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.instLocal2"
+],
+"class": "move",
+"lines": [
+5990,
+5991
+],
+"sha256": "1cc9630b41eef7702388d918b7e4cb462d80457cf2fceb594ffbfe6fa61ce13d"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.instLocal3"
+],
+"class": "move",
+"lines": [
+5993,
+5994
+],
+"sha256": "826dba832b4a5526fb759934f4f146bb7cc33b0cb2ddbbea4f4f3019b3d1ceb4"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.mul_k"
+],
+"class": "move",
+"lines": [
+5996,
+5999
+],
+"sha256": "8043ac0dc5dcfe0b4586b0eb6f2318a4cf719462f417411ed5eae06568d2041a"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.mul_m"
+],
+"class": "move",
+"lines": [
+6001,
+6004
+],
+"sha256": "f496118c2e32a128b02207867a40701ada53b47283be1d075ab58bf10c867470"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.mul_n"
+],
+"class": "move",
+"lines": [
+6006,
+6009
+],
+"sha256": "bc973647381725df6ff0d6b5a311c89cbae1e4b7274915e4c6702aba7a165ddc"
+},
+{
+"names": [
+"CuspUniformization.LogDeck.instLocal4"
+],
+"class": "move",
+"lines": [
+6011,
+6036
+],
+"sha256": "b7bc7db680edacdf651672e60395b519e314952730dd323f58ba226f0f5a1a47"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform"
+],
+"class": "move",
+"lines": [
+6038,
+6040
+],
+"sha256": "269d24698830a9c7f9496a4638fab6d4e3ee1df4544a9335a961e859fedbb83f"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_fst"
+],
+"class": "move",
+"lines": [
+6042,
+6045
+],
+"sha256": "8f6a4657f379b33dc354f2f66c19b224c00a495a3ed6cd6369e2c46bd0b7ba27"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_snd"
+],
+"class": "move",
+"lines": [
+6047,
+6052
+],
+"sha256": "e4efcdd6e920f8a74da0e27e6fd078291ad060d02e4a20e64121deea8c3e7c19"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_one"
+],
+"class": "move",
+"lines": [
+6054,
+6061
+],
+"sha256": "b3a28a5bbc68d9cdb6c275016c292265c7347bf5c1d87080f08b0fdc5adc3325"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_mul"
+],
+"class": "move",
+"lines": [
+6063,
+6074
+],
+"sha256": "59c010506ec285875f13c258fcea5b539f7c99eacc849da1b51a2811d7df081b"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_eq_self_iff"
+],
+"class": "move",
+"lines": [
+6076,
+6107
+],
+"sha256": "44ddb7105abbd96a95a47ce5035d3b39b07cebdf37fa92cca84f79806b287e0d"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_mem_logDomain"
+],
+"class": "move",
+"lines": [
+6109,
+6111
+],
+"sha256": "ba3ecb1d304bb65ca6f7c8c92bcffd4b7a160fd19515a6a588366d3c18c90cc7"
+},
+{
+"names": [
+"CuspUniformization.logCoverTransform"
+],
+"class": "move",
+"lines": [
+6113,
+6115
+],
+"sha256": "d9d8586760c51a5a83ea627fc44cfb7a78e489d872f9d6a7c22e9da727899385"
+},
+{
+"names": [
+"CuspUniformization.logCoverTransform_coe"
+],
+"class": "move",
+"lines": [
+6117,
+6121
+],
+"sha256": "52571b02a611cfbc628456fcd0fd38cb52bf4c38812a87acb794da598332fea6"
+},
+{
+"names": [
+"CuspUniformization.logCoverAction"
+],
+"class": "move",
+"lines": [
+6123,
+6129
+],
+"sha256": "e0c9c368eb2058241b3f3616f165a506fa0108a9359aa66e91d897ba1e9c62f0"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod_logDomain_holomorphic"
+],
+"class": "move",
+"lines": [
+6131,
+6144
+],
+"sha256": "2fb3f7864cf343b9ad695de0c53bd974040acf623160e125de2ce93b530947fc"
+},
+{
+"names": [
+"CuspUniformization.logarithmicPeriod_logDomain_mulVec_holomorphic"
+],
+"class": "move",
+"lines": [
+6146,
+6156
+],
+"sha256": "9e2a4845fee098ea3a1a2390eb4bc6be2c7c5c5b225857ac602d1c99228d28fc"
+},
+{
+"names": [
+"CuspUniformization.logDeckTransform_holomorphic"
+],
+"class": "move",
+"lines": [
+6158,
+6168
+],
+"sha256": "caca08e7465d5e08aeb0160535c7390a54b677256c5be3d3151679341dbd0bff"
+},
+{
+"names": [
+"CuspUniformization.logCover_action_holomorphic"
+],
+"class": "move",
+"lines": [
+6170,
+6187
+],
+"sha256": "3550ae257b92806ac9acd5e429648b7a7f9dd552c0f9437ba703292308a603d9"
+},
+{
+"names": [
+"CuspUniformization.logCover_continuousConstSMul"
+],
+"class": "move",
+"lines": [
+6189,
+6194
+],
+"sha256": "e74c58399b23e5cf6542c6d124b5a2f201387aeda1697dc7a777016daf162fdc"
+},
+{
+"names": [
+"CuspUniformization.logCover_free_action"
+],
+"class": "move",
+"lines": [
+6196,
+6209
+],
+"sha256": "6c8805c05ac806d6959914d0871b70631e4eb2cb418aa7a2074c0e15d568c5b2"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodRelated_iff_exists_logDeck"
+],
+"class": "move",
+"lines": [
+6211,
+6218
+],
+"sha256": "ea7960207e3eb4379a3d47b870e32d03ba870c1c4ec98237fadd40e8f1923c26"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_eq_iff_orbit"
+],
+"class": "move",
+"lines": [
+6220,
+6230
+],
+"sha256": "a5f226757d6afefd93d1007c880e56385e550fedd147f74dd920b3c659e3dabc"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.totalAction"
+],
+"class": "move",
+"lines": [
+6232,
+6239
+],
+"sha256": "d20a1799104e8446f39bd54374374f78314f250118b2c5b5966bb72482025216"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.totalAction_continuous"
+],
+"class": "move",
+"lines": [
+6241,
+6251
+],
+"sha256": "56c8737c3f10fc4ae5d45e734c77b1db8c505bd43f6fac3e23d119a8207b40be"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.periodEquiv_matrix"
+],
+"class": "move",
+"lines": [
+6253,
+6258
+],
+"sha256": "60fdd9420538e2ce027d77b17735a73c517e40c20c83c1b9443ed3143dbfa66c"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.periodEquiv_monodromy"
+],
+"class": "move",
+"lines": [
+6260,
+6273
+],
+"sha256": "cf4b3f0502ca5e7c6a9b51d3a5a442f4d8e5888903e0125477e44dd1a0be77fe"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.periodEquiv_symm_monodromy"
+],
+"class": "move",
+"lines": [
+6275,
+6282
+],
+"sha256": "f64ff4de8bf75da8de151e2f2cc2b7c9e77f561d10eae1b1c4e5087ca48a400c"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.complexLift"
+],
+"class": "move",
+"lines": [
+6284,
+6287
+],
+"sha256": "9ce4826e56a6c1e255f9d520bed4ce7631f018de28b6857037fc1bd305222d22"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.complexLift_quotientMap"
+],
+"class": "move",
+"lines": [
+6289,
+6304
+],
+"sha256": "088654523bcefe3e3f8cde9098297edea4e8fe45438ac757cc7c9bf2c904d71f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.complexLift_holomorphic"
+],
+"class": "move",
+"lines": [
+6306,
+6314
+],
+"sha256": "4641207650ff550f8164448de9a47a3e402ffb908973cb42dc846354014b64ac"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.totalAction_holomorphic"
+],
+"class": "move",
+"lines": [
+6316,
+6329
+],
+"sha256": "0310537f4207cfb493b6c7664464a5cde377602efe00212798369db64077f722"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_logarithmicShift"
+],
+"class": "move",
+"lines": [
+6331,
+6356
+],
+"sha256": "daf8ec3d91ce06750a59c0a0b7d425012ca8e89fd256684e38dbcee8fd909950"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_period"
+],
+"class": "move",
+"lines": [
+6358,
+6365
+],
+"sha256": "f18dc38623939e6ed809ec12a5308eeaff50c0a414d7124d55f1580171a4b75b"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.familyCover_logDeck"
+],
+"class": "move",
+"lines": [
+6367,
+6383
+],
+"sha256": "453ff5ecc8fdb23866e7bddc732c3e24d30b2eaefdefd1db0cb7034140424e3b"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.Space"
+],
+"class": "move",
+"lines": [
+6385,
+6386
+],
+"sha256": "d409d02131a72676db19ac49bcd98d870b23091b016fc7bec4f72eb1de841b94"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.spaceTopology"
+],
+"class": "move",
+"lines": [
+6388,
+6392
+],
+"sha256": "f074d4bbeb92488fe2eaa96a1e9809901f5b99bb820656122dc456c78397da61"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient"
+],
+"class": "move",
+"lines": [
+6394,
+6397
+],
+"sha256": "0af20784f768e739b8801510c8759e6b6b01d645b0924ee06c75da5caa6a335f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient_surjective"
+],
+"class": "move",
+"lines": [
+6399,
+6401
+],
+"sha256": "731de9c935d5f27ccf1dd21ccbb0a8ce282928754618d36c272785df1009f6b7"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient_eq_iff"
+],
+"class": "move",
+"lines": [
+6403,
+6407
+],
+"sha256": "39ea4a514e9230c28d1311b7d2b2ed59cb9caddef3b373cbaf13ed7a5ab19f53"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient_smul"
+],
+"class": "move",
+"lines": [
+6409,
+6415
+],
+"sha256": "35a49efdd9969d8fbadb2f0f6b5368a63dfeec80ed63ed9e031d3a43cfefbd19"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.projection"
+],
+"class": "move",
+"lines": [
+6417,
+6426
+],
+"sha256": "9dcc1d8bcc0d61847f03a6dc9de773c43c2e784f66a52f7f8f6e409a45dcaea7"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.projection_quotient"
+],
+"class": "move",
+"lines": [
+6428,
+6432
+],
+"sha256": "fb396a3eacc3fa45a56e33b8ded3156f68573581a04be030e55d55e5b347d500"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotientCoveringMap"
+],
+"class": "move",
+"lines": [
+6434,
+6449
+],
+"sha256": "6d655dc5fa6fbb6aef90561eb80b7a901d447d707d27cc42dd6e3a570b655790"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.chartedSpace"
+],
+"class": "move",
+"lines": [
+6451,
+6456
+],
+"sha256": "d9bef295e9ba5e07c51c47c6f7632784ae116e41e5ccc6fcc2509d81293a57be"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient_holomorphic"
+],
+"class": "move",
+"lines": [
+6458,
+6466
+],
+"sha256": "13ec60d1a2088f68b31c7f0ce6454df41fa7bd71c16f0364e08f602ebf88b8b2"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.quotient_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6468,
+6478
+],
+"sha256": "d27fa6650563c6ea18370cb937e7171a60b67394c421dbd49f44b179d7c787a1"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover"
+],
+"class": "move",
+"lines": [
+6480,
+6482
+],
+"sha256": "b4bd115313e55d5423fd0af845fc0214bef7d7836506bdb0c1ee772a80a4c2fc"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover_surjective"
+],
+"class": "move",
+"lines": [
+6484,
+6486
+],
+"sha256": "8204a1c393568deb972e70833e57049c0a90bb1ca2982806635a1fbcc3e2108d"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover_holomorphic"
+],
+"class": "move",
+"lines": [
+6488,
+6495
+],
+"sha256": "08c41c28a718b90b6081fc4c573c90b76516fb25e11af843ac826a379eb02cda"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6497,
+6507
+],
+"sha256": "37e9d94bae49bcb9ce85cc8937bec45674f418317899ab5f83396d41d9bd332f"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.projection_iteratedCover"
+],
+"class": "move",
+"lines": [
+6509,
+6513
+],
+"sha256": "ab4412d0535414ea7464958ecbfe080d73a0d5d245f786bccec09d50bc2788f7"
+},
+{
+"names": [
+"CuspUniformization.mem_logDomain_iff_im"
+],
+"class": "move",
+"lines": [
+6515,
+6519
+],
+"sha256": "04263ca8676a41be7a38e67f7fc911eeea5646a6f88362636a0fe8d4479ffdd6"
+},
+{
+"names": [
+"CuspUniformization.logDomain_nonempty"
+],
+"class": "move",
+"lines": [
+6521,
+6527
+],
+"sha256": "580e057a4f1735f87440ad93d4760b4435b4b07ac9ef202388230beaf7e168de"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.monodromy"
+],
+"class": "move",
+"lines": [
+6529,
+6530
+],
+"sha256": "7fdae806697a172e4f93b0da21a985fab68c49fc9be27bfaac890936e0a39fea"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.Boundary"
+],
+"class": "move",
+"lines": [
+6532,
+6533
+],
+"sha256": "f09246931832f21945f69743511494bda064ae24dcb060465ed1bbdd9a42601a"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.ThreefoldOverlapMappingTorus.Cusp.monodromyHom_mo1973_10002"
+],
+"class": "move",
+"lines": [
+6535,
+6543
+],
+"sha256": "3d3fb70fb90a5c48eebe7126f0cdbb09c371fa599dd6bc3d16d3355130869fe3"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.monodromy_zpow"
+],
+"class": "move",
+"lines": [
+6545,
+6551
+],
+"sha256": "8cfda71e16d2854abb4f5f17e1a0a8643e00e325b0787902417b8a602f66085b"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.heightThreshold"
+],
+"class": "move",
+"lines": [
+6553,
+6554
+],
+"sha256": "50299bf8dd9ef529be6b6b2679df4d4e677d24bff3436aaa7af9461dce800fb4"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.Height"
+],
+"class": "move",
+"lines": [
+6556,
+6557
+],
+"sha256": "1d74a3e83f431f8297e3a51674037c31015b876f33e2cde5c3e5b4fa0a3bb3b6"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.mem_logBase_iff_height"
+],
+"class": "move",
+"lines": [
+6559,
+6562
+],
+"sha256": "0e7b7944cd10c894411def50bfc20322f84f3021251a4afd37bb37c6242820ac"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.logPoint"
+],
+"class": "move",
+"lines": [
+6564,
+6571
+],
+"sha256": "6806e7a64f3ddba36d97917abdb111c20024637bfe8679b1d148bb331872fb10"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.logPoint_re"
+],
+"class": "move",
+"lines": [
+6573,
+6575
+],
+"sha256": "ea1541d28e826a30248702ab37c3b10e80210f86d1793b8098b6be89ffc08683"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.logPoint_im"
+],
+"class": "move",
+"lines": [
+6577,
+6579
+],
+"sha256": "62477ff754a424f854274291b79cbdc3ac5e180359e25b01d6d92697ed1fdb58"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.logBaseHeightHomeomorph"
+],
+"class": "move",
+"lines": [
+6581,
+6603
+],
+"sha256": "8a7a3ba3bc076ec6682e79092d88d33bfa3f74aa5ff2c4fda60fb1ee3c863182"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.logPoint_translate"
+],
+"class": "keep",
+"lines": [
+6605,
+6612
+],
+"sha256": "e0db3b1ca628c720e9974fdc9d6c2bad4e4f7748d94a8af40cb6b5e1b33560b6"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyCylinderHomeomorph"
+],
+"class": "move",
+"lines": [
+6614,
+6617
+],
+"sha256": "d9e4e32bc7e0dc6255dffb8795d0b9d8cdd37e3d236dc51a7cc883217a57fb8f"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyCylinderHomeomorph_smul"
+],
+"class": "move",
+"lines": [
+6619,
+6636
+],
+"sha256": "2a16a0309129966b81de86644e52c7d9f386c64f83c07b3f78c5179521bbcd8c"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.descend"
+],
+"class": "move",
+"lines": [
+6638,
+6640
+],
+"sha256": "d575ac5aeb5cc84946df63aaf7d38dd29dc2b763c94ca2657f28499cae728a6a"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.descend_apply"
+],
+"class": "move",
+"lines": [
+6642,
+6645
+],
+"sha256": "5079832f041d96301b00338b5697b8a6bcb95a6e4f856608350cbaa066e14f98"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.descend_surjective"
+],
+"class": "move",
+"lines": [
+6647,
+6652
+],
+"sha256": "ed9e7cbfc22b4fee3f55c12c8fa86a2c32a32e56edfbe0ec8263dda4cc7a06b0"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.descend_injective"
+],
+"class": "move",
+"lines": [
+6654,
+6659
+],
+"sha256": "2dc26fd4aa36871ed5786c4a7fdd4f18250a5aef2f9a9060c9f32a46b47242d3"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.descend_continuous"
+],
+"class": "move",
+"lines": [
+6661,
+6667
+],
+"sha256": "8766cd9b93ed541203eb25d773fbb3cc9d9f0a545942d26f13ac408689f0e80b"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.homeomorph"
+],
+"class": "keep",
+"lines": [
+6669,
+6683
+],
+"sha256": "c39660926b022717c4a96e6939c72ca2d3adec75e29f42dca3654f1ff1b9cf70"
+},
+{
+"names": [
+"CuspHoneycombHexagon.CommonFibres.homeomorph_apply"
+],
+"class": "keep",
+"lines": [
+6685,
+6691
+],
+"sha256": "364fb117ff52e1a3b7a6e87674d760938b3b2bd44c0114769be94170e5da5025"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.ThreefoldOverlapMappingTorus.Cusp.commonQuotientHomeomorph_mo1973_10028"
+],
+"class": "move",
+"lines": [
+6693,
+6720
+],
+"sha256": "768e4d8e34eb79e279baf83bccfc86c57e9ebaf97437252628223b285e30754a"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.ThreefoldOverlapMappingTorus.Cusp.commonQuotientHomeomorph_apply_mo1973_10029"
+],
+"class": "move",
+"lines": [
+6722,
+6727
+],
+"sha256": "68566e0c96495d2a1fdcf4225918168aa64386013ab6912656aa2f534c5f8998"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.cylinderProjection"
+],
+"class": "move",
+"lines": [
+6729,
+6732
+],
+"sha256": "f311098045f7c3a419f6833fbc634e7d85bae12b091d31c31dd2b9717639302f"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.cylinderProjection_isOpenQuotientMap"
+],
+"class": "move",
+"lines": [
+6734,
+6738
+],
+"sha256": "c696e96b5667a47d15c0ec1a309fd7c3a40b2d023e02596192cff1a448f3b046"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductMap"
+],
+"class": "move",
+"lines": [
+6740,
+6743
+],
+"sha256": "1236ca2cebe280d66bf8df9e678e699a3028b702ef45b26c5b7fe400e5efeede"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductMap_isOpenQuotientMap"
+],
+"class": "move",
+"lines": [
+6745,
+6748
+],
+"sha256": "b0fab5e903111ad2f977e7fd9e4e7ed889008aafd0b47c50e1a7c78d15df5709"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductMap_smul"
+],
+"class": "move",
+"lines": [
+6750,
+6757
+],
+"sha256": "23ccbfa0b9de285eae678ad6461c932829bc44188536dc069b4b1935c49058c7"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductMap_eq_iff"
+],
+"class": "move",
+"lines": [
+6759,
+6790
+],
+"sha256": "87138246a00f7c4902038e6f4d67d399f5f257fc737390e27c82f293cff8c4f3"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyQuotient_isQuotientMap"
+],
+"class": "move",
+"lines": [
+6792,
+6795
+],
+"sha256": "bc9f4bfd666f0f9d28b9dea0e3eff5005ec76f1fe4de844be084219b5db28d3c"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductHomeomorph"
+],
+"class": "move",
+"lines": [
+6797,
+6801
+],
+"sha256": "5e8aff010baca232058cdfd0dd3a5443fd923e1f887720c6f7f3000c6f54b397"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductHomeomorph_quotient"
+],
+"class": "move",
+"lines": [
+6803,
+6809
+],
+"sha256": "337211e68e5fea8081e45532e636f7f4720c7324e1e7168c9f891b1436f4fc54"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductMap_logPoint"
+],
+"class": "move",
+"lines": [
+6811,
+6819
+],
+"sha256": "3480aa50096dba8cbf9d761a8b860c10f1c4bd2599fcfa2a7a15ef71da160bc5"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyProductHomeomorph_symm_mk"
+],
+"class": "move",
+"lines": [
+6821,
+6827
+],
+"sha256": "370b5ea1836ba3ad374f5417c8f9769ff900e65344a54b21c6342174d4d97b74"
+},
+{
+"names": [
+"CuspUniformization.LogModel"
+],
+"class": "move",
+"lines": [
+6829,
+6830
+],
+"sha256": "8ec5fa6ff8cc1529f3464005d24e90e221209c8ffb38be6f58c4eee6f8ee926b"
+},
+{
+"names": [
+"CuspUniformization.logCoordinateLinear"
+],
+"class": "move",
+"lines": [
+6832,
+6853
+],
+"sha256": "e12b5b5ab52751e586109784d591a5c3a74b868fa6cd4e577e3b607d17dc7e45"
+},
+{
+"names": [
+"CuspUniformization.logCoordinateEquiv"
+],
+"class": "move",
+"lines": [
+6855,
+6856
+],
+"sha256": "bbdff9083d40381e77236677af040f4cb704271e17819cf7b9880e489bd7d290"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialCoordinates"
+],
+"class": "move",
+"lines": [
+6858,
+6860
+],
+"sha256": "0dce679be41e8864dccd52b389ab010eae44faae097521662ff7952433278810"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialCoordinates_mem_torus"
+],
+"class": "move",
+"lines": [
+6862,
+6865
+],
+"sha256": "9fbd38bc4f9b105d9970151dfbd4442d6453ab8c520a32f783a64fee2892d142"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialCoordinates_holomorphic"
+],
+"class": "move",
+"lines": [
+6867,
+6874
+],
+"sha256": "fb245dc2dab45d1e585c91c84bf6baa1b5f70e8695eba7f5143269d62afcb911"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialDerivative"
+],
+"class": "move",
+"lines": [
+6876,
+6882
+],
+"sha256": "4424d7c837a9144c3b1b59f067e441a79138692e633ec82fe00b8ca6e2fd33f1"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialCoordinates_hasFDerivAt"
+],
+"class": "move",
+"lines": [
+6884,
+6892
+],
+"sha256": "c92371e19aeeef492263621c73316778d3c305bd2933c5dd2aa551641839a051"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialChart"
+],
+"class": "move",
+"lines": [
+6894,
+6897
+],
+"sha256": "1ea9a8739c95b84b6243696c2b6eb18f90147d3d43c481c580ba470c60e23134"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialChart_mem_source"
+],
+"class": "move",
+"lines": [
+6899,
+6902
+],
+"sha256": "a79cfe34bd1770279b026a2215477399ce9b4e1c8f8a0847fa446d8545cc7b81"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialChart_holomorphic"
+],
+"class": "move",
+"lines": [
+6904,
+6906
+],
+"sha256": "45375459b44182f609102b029c40bdbad179431d2288a82f423dbbe8d0098fee"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialChart_symm_holomorphic"
+],
+"class": "move",
+"lines": [
+6908,
+6914
+],
+"sha256": "753629180377b8524977b17c84c24f8c83065d4f95b0b73947112789b974badc"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialCoordinates_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6916,
+6928
+],
+"sha256": "23fa1b08d6b45f4ea60610c628a03dd6fa2c067c9e296ac5c5ddee5f5a62c68f"
+},
+{
+"names": [
+"CuspUniformization.torusPoint_isLocalDiffeomorphAt"
+],
+"class": "move",
+"lines": [
+6930,
+6941
+],
+"sha256": "a4e4d2949c3629ff57d6d663b9e487d69b8bfe33654956355162bece8ef9033c"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialPoint_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6943,
+6954
+],
+"sha256": "1ba2a3d72f8f0cf058f86e4a8095d603ac31ff84c964e61dad1384df1c31013a"
+},
+{
+"names": [
+"CuspUniformization.totalExponentialLift_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6956,
+6964
+],
+"sha256": "5c98fb0f8efde3fb1b5f5d23f23bd1a98e33cefdb96181f9288ce1f32caeb153"
+},
+{
+"names": [
+"CuspUniformization.puncturedExponential_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6966,
+6973
+],
+"sha256": "97b9cdd11d994ca871891730ebeec1f7131525e3f9812b902dd7e5c57ce96a9e"
+},
+{
+"names": [
+"contMDiff_of_comp_localDiffeomorph"
+],
+"class": "move",
+"lines": [
+6975,
+6989
+],
+"sha256": "03784c2aa8974df0cb1b9980dfa4a35ac5025ed2b105c0304fcc2368bd243edb"
+},
+{
+"names": [
+"CuspUniformization.quotientMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+6991,
+7004
+],
+"sha256": "3ca6a3c03f56cdf8c4cfbee8922378ac43be45956a672c885e7a513364188162"
+},
+{
+"names": [
+"CuspUniformization.puncturedQuotientMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+7006,
+7018
+],
+"sha256": "12231cff4f12a7c22be19499228fd24b7182869402ca1191e38a4e631b1cae05"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+7020,
+7036
+],
+"sha256": "f52d72b6631cea2a1221697e4f667f0ffe466a429e22529320fe6f04d16758d9"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_holomorphic"
+],
+"class": "move",
+"lines": [
+7038,
+7046
+],
+"sha256": "57af046cb575d2feb48f026046feabc4acfb9882c23b01c9efe8073c94b25c0b"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_isLocalHomeomorph"
+],
+"class": "move",
+"lines": [
+7048,
+7053
+],
+"sha256": "095a1d1e8b7f2b4864acdb73322651db9fe06951050feb42a1fda81959c3f575"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_isOpenMap"
+],
+"class": "move",
+"lines": [
+7055,
+7058
+],
+"sha256": "c2d511dc4c3c5283f4d2daefb4b9dfe8455410f838c42a9f73af9e326937b872"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodRelation"
+],
+"class": "move",
+"lines": [
+7060,
+7072
+],
+"sha256": "ec5c7dbd4220ecf42de027c6a1786efddf4ebc1784548630e5f62a9a471b93c8"
+},
+{
+"names": [
+"CuspUniformization.TotalPeriodQuotient"
+],
+"class": "move",
+"lines": [
+7074,
+7075
+],
+"sha256": "cc9d374a277393554f960e30a0c3b5d7f2bcbe217d18b91333919afc56d9c59d"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap"
+],
+"class": "move",
+"lines": [
+7077,
+7079
+],
+"sha256": "9bb8a6aae20abb8ff96909b50bd5852020d45e65d00b5dc4dbfa5d95e6e4f222"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap_surjective"
+],
+"class": "move",
+"lines": [
+7081,
+7083
+],
+"sha256": "14ba45db0aadfcaf9bca3f29893e04ed48793db84072d6b99615f42f75b5a33d"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap_continuous"
+],
+"class": "move",
+"lines": [
+7085,
+7087
+],
+"sha256": "0879db371af139051df82aa59306fffbf7be6fb69d78bd622994d5d03a41622d"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap_eq_iff"
+],
+"class": "move",
+"lines": [
+7089,
+7093
+],
+"sha256": "c67bea9a05b949f10c471055d638402fd672085ef69a12178b8602a7b577d863"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationMap"
+],
+"class": "move",
+"lines": [
+7095,
+7097
+],
+"sha256": "998ef043fa9a7c2060bae9179cb60e005e9408227c0733b26599ad997f657cea"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationMap_bijective"
+],
+"class": "move",
+"lines": [
+7099,
+7111
+],
+"sha256": "e96d7a6ecb64a4026a7c9812e0a52f9c3a6532fda96998f2970c4f0108eefd14"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationEquiv"
+],
+"class": "move",
+"lines": [
+7113,
+7115
+],
+"sha256": "8c54360a2e15098a8094a379d142ce9acfabba6b51a688cf8a5780fd03b06b19"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationEquiv_quotientMap"
+],
+"class": "move",
+"lines": [
+7117,
+7121
+],
+"sha256": "a6a1278ff56d2b8576a84847214a8310db127b2f009ad050c4f181c2bc5b9184"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationEquiv_symm_cover"
+],
+"class": "move",
+"lines": [
+7123,
+7129
+],
+"sha256": "9f21fd5bbda06c682416d89c4a77d5a1ceadbea36940504e4f08f854590092fd"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationMap_continuous"
+],
+"class": "move",
+"lines": [
+7131,
+7137
+],
+"sha256": "b4b3c73716d6bf4a8a49480114794e2190de33b9050bb31e03c2db509c367953"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationMap_isOpenMap"
+],
+"class": "move",
+"lines": [
+7139,
+7146
+],
+"sha256": "e52e52c954bccf0628489da7dd33bbfbc5f80d321031741142f30ae4f5e2b8e4"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationHomeomorph"
+],
+"class": "move",
+"lines": [
+7148,
+7152
+],
+"sha256": "bb4a5d28972ad528d256443daa60e704faeab1770360661a7fde1fab30169f57"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationHomeomorph_symm_cover"
+],
+"class": "move",
+"lines": [
+7154,
+7161
+],
+"sha256": "14554aebf57ef66349a7b770427e3b697135c9a06f0986cb74cc375777e21611"
+},
+{
+"names": [
+"CuspUniformization.puncturedCuspCover_covering"
+],
+"class": "move",
+"lines": [
+7163,
+7173
+],
+"sha256": "d9a7a5953ee568440feb03208742c004e00e8dc7c3afa9e068cc44b9ce745c3b"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap_covering"
+],
+"class": "move",
+"lines": [
+7175,
+7190
+],
+"sha256": "45a51191f6ff3cb0e9d7b881c52933d0f37ba32fbd6dc4cadb04511d1bba584a"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientChartedSpace"
+],
+"class": "move",
+"lines": [
+7192,
+7199
+],
+"sha256": "5799f6a5f86a4f653710d628f275a462f28d66bd7b8c4a7d2db5ae251fed7252"
+},
+{
+"names": [
+"CuspUniformization.totalPeriodQuotientMap_holomorphic"
+],
+"class": "move",
+"lines": [
+7201,
+7211
+],
+"sha256": "200eaf67393b74c35504070d8906588040cb23b958c6c7fcd469bdf08ad87e84"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationMap_holomorphic"
+],
+"class": "move",
+"lines": [
+7213,
+7227
+],
+"sha256": "1c8d17d39e8ba96558434d3b101d2908f1d8fca795f12b129cb6b5795788dfad"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationEquiv_symm_holomorphic"
+],
+"class": "move",
+"lines": [
+7229,
+7249
+],
+"sha256": "c8283217354aa6b2790a1f51e25f6cce6d2b9ffc86e45457c046340e4782aa85"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationBiholomorph"
+],
+"class": "move",
+"lines": [
+7251,
+7264
+],
+"sha256": "e89455c26d8f5444e9ce1342606b28cd9894ddae603ed3763032cbb1de42f114"
+},
+{
+"names": [
+"CuspUniformization.totalUniformizationBiholomorph_quotientMap"
+],
+"class": "move",
+"lines": [
+7266,
+7275
+],
+"sha256": "f7312ddac3ad4041280a82ba734c8bf19fc02d239979cdbf10beebe00a1f8067"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.totalPeriodQuotientMap_eq_of_familyCover_eq"
+],
+"class": "move",
+"lines": [
+7277,
+7284
+],
+"sha256": "b4674271ebe679d080eab6baa6e3e6be15f4d70c26936d6871ca03ebf6443c79"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover_logDeck"
+],
+"class": "move",
+"lines": [
+7286,
+7294
+],
+"sha256": "7d0c9a796ea0b7450346d03d5d1876f49a9c712eb731415c6a076d8f0fdf9908"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.iteratedCover_eq_iff"
+],
+"class": "move",
+"lines": [
+7296,
+7320
+],
+"sha256": "bee6431f0263824574e3a835ca461b478e112316949bebf30764dd0f094a0841"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIterated"
+],
+"class": "move",
+"lines": [
+7322,
+7324
+],
+"sha256": "17b768b8037143372585ed1a9168ee13e40995c2ee4692939507a11677cd53af"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIterated_bijective"
+],
+"class": "move",
+"lines": [
+7326,
+7338
+],
+"sha256": "9f94ff8335842b4796989bdb363e37cc2305a3e0d66cee9c2e18d347f23e4436"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIteratedEquiv"
+],
+"class": "move",
+"lines": [
+7340,
+7342
+],
+"sha256": "52ebfd7d2f4e2dc2129e7dae823ca481c956cd5ebb7f20d91b67f002f4b1e159"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIteratedEquiv_symm_iteratedCover"
+],
+"class": "move",
+"lines": [
+7344,
+7350
+],
+"sha256": "e93b2a7ae5f2513a04351c18eb61052d6a96a8e554d5bf35f28c2081442107dd"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIterated_holomorphic"
+],
+"class": "move",
+"lines": [
+7352,
+7370
+],
+"sha256": "3751ed15efce2fd46054280f151841259eadac806c7070dbf353a0967abd7935"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directToIteratedEquiv_symm_holomorphic"
+],
+"class": "move",
+"lines": [
+7372,
+7395
+],
+"sha256": "fc9356934664405f7de6fe0e5c0ec72709783860c0c27b6c0d5800732de6df69"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.directQuotientBiholomorph"
+],
+"class": "move",
+"lines": [
+7397,
+7413
+],
+"sha256": "1490dda7dcd74beca7089f853d17693cad6c55af24158934f80e444e0e296d07"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.puncturedFamilyBiholomorph"
+],
+"class": "move",
+"lines": [
+7415,
+7434
+],
+"sha256": "565ffbd464aecbe9ed119056157ed37b7b041947f3c7566c2f9e7d25060c8e4e"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.puncturedFamilyBiholomorph_iteratedCover"
+],
+"class": "move",
+"lines": [
+7436,
+7458
+],
+"sha256": "7485f5a0cf82b4a64f3bc5469c5d3d367208646d25a98b8486dd79a1515562bf"
+},
+{
+"names": [
+"SpecialPeriods.CuspFamily.Data.puncturedFamilyBiholomorph_preserves_base"
+],
+"class": "move",
+"lines": [
+7460,
+7474
+],
+"sha256": "16b525d728ab8c43b7dc67f08a0c8aee85a6353a8411ffae1e106eea9e11e173"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.heightContraction"
+],
+"class": "move",
+"lines": [
+7476,
+7499
+],
+"sha256": "35ccb6bb37a6515716c5f0b57a0a706aea543a43f4bb4159e8962f9eb0f781f8"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.heightProductHomotopyEquiv"
+],
+"class": "move",
+"lines": [
+7501,
+7510
+],
+"sha256": "b53b6f9d6834b69306effddb33f3e1c2d1693d7a172d563394c85c2180a31e9f"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.familyMappingTorusHomotopyEquiv"
+],
+"class": "move",
+"lines": [
+7512,
+7514
+],
+"sha256": "263445cd30db2a1fc25d11e38e4c369ee1a600beb00376b373cef075ab82ebe8"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedFamilyHomeomorph"
+],
+"class": "move",
+"lines": [
+7516,
+7523
+],
+"sha256": "5e2c529ea0e50a6b89f401bdeb9b707545521e67c69b5e2e4e64899d136b37e1"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedFamilyHomeomorph_iteratedCover"
+],
+"class": "keep",
+"lines": [
+7525,
+7534
+],
+"sha256": "71db69cdb26bd252c503da52ae8825113a59debf72cbc1907205b5ef06297b0b"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedFamilyHomeomorph_base"
+],
+"class": "move",
+"lines": [
+7536,
+7544
+],
+"sha256": "998831d17598095c92c2e725af7b4101f022727d9bd3b7591d39d45e2649d562"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedFamilyHomeomorph_realCoordinates"
+],
+"class": "keep",
+"lines": [
+7546,
+7560
+],
+"sha256": "3adb654d2a583c3f9ea97a4bff369acd9a219ebde9e7f32107fd499eea660e0a"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedProductHomeomorph"
+],
+"class": "move",
+"lines": [
+7562,
+7565
+],
+"sha256": "f11a68514833543b6e51af5081c2c16ef358e028895541575e394598a0ba8ac3"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.puncturedMappingTorusHomotopyEquiv"
+],
+"class": "move",
+"lines": [
+7567,
+7570
+],
+"sha256": "aaeeb57d9c951442ebde43fbc2a2353310185031d41d3d9d53e08603c221fc4f"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.boundaryInclusion"
+],
+"class": "keep",
+"lines": [
+7572,
+7575
+],
+"sha256": "f82338a6ff50c470cce941086498b382cefbd3e7f491caffba01f40fc3bf68a0"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.boundaryCylinder"
+],
+"class": "keep",
+"lines": [
+7577,
+7580
+],
+"sha256": "1977f2cd7a0985c13d04f716079716b5a3fdaeaf6b53587e5ded84a40ede60df"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.boundaryCylinder_apply"
+],
+"class": "keep",
+"lines": [
+7582,
+7590
+],
+"sha256": "7c8c4e16506d50a27d587a78e7d1090dfd053b67b23a2487af2fcb1df208592b"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.boundaryCylinder_realCoordinates"
+],
+"class": "keep",
+"lines": [
+7592,
+7599
+],
+"sha256": "c8cb093e8021066b53688c26721e59c76a81a31ee2e4afd292cd4c4b991a2ac4"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.boundaryCylinder_base"
+],
+"class": "keep",
+"lines": [
+7601,
+7606
+],
+"sha256": "ff2be5f55ed3f1cadfaabbc7e6b8c73611c4b2dad34055525c1d202c1a1f1ecc"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.fibreToPunctured"
+],
+"class": "keep",
+"lines": [
+7608,
+7611
+],
+"sha256": "16a467e401792fcd9fbc28ad140bf77afa2755c09c15a297def417149851126c"
+},
+{
+"names": [
+"ThreefoldOverlapMappingTorus.Cusp.fibreToPunctured_realCoordinates"
+],
+"class": "keep",
+"lines": [
+7613,
+7620
+],
+"sha256": "d17d0f98395f14001eb74b9a76a217c8c28e808bd6b9447b4657374cf823db5d"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.FullSpace"
+],
+"class": "keep",
+"lines": [
+7622,
+7623
+],
+"sha256": "cdd426d55dcdc0ef0db054d7cc450a3762f544e272123c779e92f4cb7132f071"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.parameterNorm"
+],
+"class": "keep",
+"lines": [
+7625,
+7628
+],
+"sha256": "9276bbcc3f428cbeb309831deea5086442a5ae0c1e2226344fa2bf32ddbb69b4"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.ThreefoldHomologyFinitenessCusp.exponential_norm_mo1973_10230"
+],
+"class": "keep",
+"lines": [
+7630,
+7633
+],
+"sha256": "f79f5e1a8bfc08ac8b6d213d134a274c2ec22b302b0b5a8b10e5109403d21b40"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.parameterNorm_product_symm"
+],
+"class": "keep",
+"lines": [
+7635,
+7656
+],
+"sha256": "8303db193cc866b53b988ba79f308c354f13db24392a6ac0e3de4dc7e1c51c3c"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.parameterNorm_punctured"
+],
+"class": "keep",
+"lines": [
+7658,
+7668
+],
+"sha256": "d5253dfffffcbb9e2bcc48912651e7260fb3937d6f816f8a1cd9725b5432c19a"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.heightCutoff"
+],
+"class": "keep",
+"lines": [
+7670,
+7684
+],
+"sha256": "126ff9c9c7ce39a1805bd9936787cf6d76944aa1b8803d265ec03c11727311a0"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.heightCutoff_zero"
+],
+"class": "keep",
+"lines": [
+7686,
+7691
+],
+"sha256": "4caeda169aadaff7e22b6ce93d45cd1c69a3d75e5fba8b2e19a29fd6790e6918"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.heightCutoff_one"
+],
+"class": "keep",
+"lines": [
+7693,
+7697
+],
+"sha256": "0661df166cb2b38714f4a91eabee8ac1d4b5c5cf1911c2116a366062bb588a97"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.heightCutoff_ge"
+],
+"class": "keep",
+"lines": [
+7699,
+7701
+],
+"sha256": "82f9dac487031594019cfafe5a76b93c29e447c8bfd4dace871a6e4435918067"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.heightCutoff_fixed"
+],
+"class": "keep",
+"lines": [
+7703,
+7708
+],
+"sha256": "fd625729154455984dfac1d4accc2b2bb5a67ec952d07a860c9cdc02ee916deb"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff"
+],
+"class": "keep",
+"lines": [
+7710,
+7730
+],
+"sha256": "2fde36bec9d0374af99e80d415762351357d8aa575e46a66856f8ddbd30e142f"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_product"
+],
+"class": "keep",
+"lines": [
+7732,
+7740
+],
+"sha256": "31c0c290218061a3447420e6ec790b6e269f0b1c7d6f0f1006316461647ae01c"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_zero"
+],
+"class": "keep",
+"lines": [
+7742,
+7748
+],
+"sha256": "032bedc6b1d4840c67abec405e806e71663dd8b62d0489dd8066ce8a8f1d4f3f"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_parameterNorm"
+],
+"class": "keep",
+"lines": [
+7750,
+7758
+],
+"sha256": "a3b8c06e1e618294266057833fb37ab42fdfcbe9b9503b0b62315d6cd4d65993"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_norm_nonincrease"
+],
+"class": "keep",
+"lines": [
+7760,
+7769
+],
+"sha256": "8732fa8690a8eeab0fe74697986dd81001c3f4debb6fa1873d75a6c1111c1233"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.cutoffRadius"
+],
+"class": "keep",
+"lines": [
+7771,
+7772
+],
+"sha256": "e1d0fb68dc17d49a7714d67c21ac001b977e8cb71cb379714c406097ac03a267"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.cutoffRadius_pos"
+],
+"class": "keep",
+"lines": [
+7774,
+7775
+],
+"sha256": "a6cd27c6d5bd9a66fac374d2ea0609585a7e272e688e48b99ce06fce5f101367"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_one_norm_le"
+],
+"class": "keep",
+"lines": [
+7777,
+7785
+],
+"sha256": "a5771c9140b11659f8e9e2fef209ddc05f22476be940cfe2edb2083498f9ba58"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.puncturedHeightCutoff_fixed"
+],
+"class": "keep",
+"lines": [
+7787,
+7796
+],
+"sha256": "d7be7114a3b5002d8587ff6bec5e0bb3c1765e3f616271b6a0d9d62556cb4d01"
+},
+{
+"names": [
+"ThreefoldHomologyFinitenessCusp.cutoffRadius_threshold_lt"
+],
+"class": "keep",
+"lines": [
+7798,
+7809
+],
+"sha256": "78a6251fd339870674978131755d679124ba04eb99463a0438d212099634824c"
+},
+{
+"names": [
+"ToricSpace.factors_continuous"
+],
+"class": "keep",
+"lines": [
+7811,
+7818
+],
+"sha256": "5ad0c8a5418fbeb4f2708871a36027f2a8bdc0d1bb40747cba93b80e1a1e53e2"
+},
+{
+"names": [
+"ToricSpace.torusAction_joint_continuous"
+],
+"class": "keep",
+"lines": [
+7820,
+7840
+],
+"sha256": "054820b932284c19860651b3cd3f07c2007aac59ef2c325fc47ee819ade7555c"
+},
+{
+"names": [
+"ToricSpace.fibreMultiplier_continuous"
+],
+"class": "keep",
+"lines": [
+7842,
+7848
+],
+"sha256": "bb6ad065533e78bdd302b6ca612b426f145e5adc0ad26c67763a2b2ad83d910a"
+},
+{
+"names": [
+"CuspRetraction.realToComplex"
+],
+"class": "keep",
+"lines": [
+7850,
+7854
+],
+"sha256": "8c7d9d9b2b1e5a3687e98d99267ffb06eecb1e5581b8c52e4e15974f078e8fea"
+},
+{
+"names": [
+"CuspRetraction.realToComplex_apply"
+],
+"class": "keep",
+"lines": [
+7856,
+7859
+],
+"sha256": "33cb53ce01e3d08322a654ebfd59c670c374f3a1f822533fa0e73b1076b8f542"
+},
+{
+"names": [
+"CuspRetraction.realToComplex_continuous"
+],
+"class": "keep",
+"lines": [
+7861,
+7864
+],
+"sha256": "0c7b36df008375f9e77b01cb2b143d54e7cfaeb78ede1eb130fd6db7ba85169a"
+},
+{
+"names": [
+"CuspRetraction.norm_realToComplex"
+],
+"class": "keep",
+"lines": [
+7866,
+7874
+],
+"sha256": "8a1ccdf431e629042e51bd2386d90faae6b3a6c9f1f026ee031073ae0e80c957"
+},
+{
+"names": [
+"CuspRetraction.expFibreUnits"
+],
+"class": "keep",
+"lines": [
+7876,
+7877
+],
+"sha256": "4b3af842eff99971db54794a9fc5142194295557c858ba57492413595bb15e9a"
+},
+{
+"names": [
+"CuspRetraction.expFibreUnits_coe"
+],
+"class": "keep",
+"lines": [
+7879,
+7882
+],
+"sha256": "0e2df2e5125adcb655b692a474002955384112268550eea44fa4b689ea909622"
+},
+{
+"names": [
+"CuspRetraction.expFibreUnits_zero"
+],
+"class": "keep",
+"lines": [
+7884,
+7887
+],
+"sha256": "e91823071f5001fee57900ec3e096293accfc58779e360fc0e64bd69d7f95583"
+},
+{
+"names": [
+"CuspRetraction.expFibreUnits_add"
+],
+"class": "keep",
+"lines": [
+7889,
+7892
+],
+"sha256": "81933fce4e7d0058075ec68ae57f3d37d08014dbbe508734c3bfd3844b97ad4f"
+},
+{
+"names": [
+"CuspRetraction.expFibreUnits_continuous"
+],
+"class": "keep",
+"lines": [
+7894,
+7900
+],
+"sha256": "2fdfc5436285cf559b8b689bfa5fdb579bb3673ee217bb2b42b149758bf41b05"
+},
+{
+"names": [
+"CuspRetraction.expFibreAction"
+],
+"class": "keep",
+"lines": [
+7902,
+7903
+],
+"sha256": "2f81900726829bc904c2e510f297d9a5849310485080b9d4ce87b9265f0bced6"
+},
+{
+"names": [
+"CuspRetraction.expFibreAction_zero"
+],
+"class": "keep",
+"lines": [
+7905,
+7907
+],
+"sha256": "1c2f9a7ea8b2bb2527a4b988a81e6f7fb387aaf0635ee600bc634676b29e4d64"
+},
+{
+"names": [
+"CuspRetraction.expFibreAction_add"
+],
+"class": "keep",
+"lines": [
+7909,
+7912
+],
+"sha256": "2314c828f670c5f61e68c491e85091806e2b1cea4287671e98e2b9660f43ed4c"
+},
+{
+"names": [
+"CuspRetraction.time_expFibreAction"
+],
+"class": "keep",
+"lines": [
+7914,
+7917
+],
+"sha256": "2d5a19eac8a18a566ca716893102a28a376c0439a11ccb9fa4ff96c57cef157f"
+},
+{
+"names": [
+"CuspRetraction.expFibreAction_continuous"
+],
+"class": "keep",
+"lines": [
+7919,
+7933
+],
+"sha256": "0e805d86d9deee5cbf9a939cb7109fa33a6b08338616d462fcaa18433c9a2983"
+},
+{
+"names": [
+"CuspRetraction.expFibreAction_translate"
+],
+"class": "keep",
+"lines": [
+7935,
+7938
+],
+"sha256": "3d4ce23ce6c7be66d7a7d11d58efd738961f0ffed1066dca9a09236d42cf9055"
+},
+{
+"names": [
+"CuspRetraction.torusCoordinates_expFibreAction"
+],
+"class": "keep",
+"lines": [
+7940,
+7945
+],
+"sha256": "3b6e1b9d783b9a12aeb721189fe5e9f9337c549dc701c75a77241d0b807c07e2"
+},
+{
+"names": [
+"CuspRetraction.position_expFibreAction"
+],
+"class": "keep",
+"lines": [
+7947,
+7959
+],
+"sha256": "7556a28aabadf13b241431150927a493470a252034a63cd325c6489ee7f28a3d"
+},
+{
+"names": [
+"CuspRetraction.twistedTranslate_eq_expFibreAction"
+],
+"class": "keep",
+"lines": [
+7961,
+7968
+],
+"sha256": "7fed6dc0f89686ab1200f1b1200b780b95b19d4359c8baa7cc327a76d60ebf10"
+},
+{
+"names": [
+"CuspRetraction.position_of_time_zero"
+],
+"class": "keep",
+"lines": [
+7970,
+7974
+],
+"sha256": "de6f723f4f6525dd438bd1db9c719c8b9b190516d4518bac57f1dec951ae07c5"
+},
+{
+"names": [
+"ToricSpace.displacementMatrix"
+],
+"class": "keep",
+"lines": [
+7976,
+7978
+],
+"sha256": "aa1faceb9df004bc25b25738cf392bef8479de71455de3aa73161b7f37e9bd60"
+},
+{
+"names": [
+"ToricSpace.displacementMatrix_mulVec"
+],
+"class": "keep",
+"lines": [
+7980,
+7988
+],
+"sha256": "dbb3d9f21c1cd9cdbea6030dc7b41f351fc400a51933af41cd1863867786e3e3"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement"
+],
+"class": "keep",
+"lines": [
+7990,
+7992
+],
+"sha256": "e0a3ad0b887a1d61ac4cc4a364100fbab96ce70752c3fa05a565bdc03a927772"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement_add"
+],
+"class": "keep",
+"lines": [
+7994,
+7998
+],
+"sha256": "45469c9a7998ba3b91fbf1dfe6a80e42aa87f30e46c012cfe20083b914dcf8ea"
+},
+{
+"names": [
+"ToricSpace.displacementMatrix_isUnit"
+],
+"class": "keep",
+"lines": [
+8000,
+8006
+],
+"sha256": "7f874b90d4188b7894433d034a522776f01efaabfcfb31e96714416c095b5000"
+},
+{
+"names": [
+"ToricSpace.displacementMatrix_det_ne_zero"
+],
+"class": "keep",
+"lines": [
+8008,
+8011
+],
+"sha256": "02770e36c755aa29659fbd5cdbb1b96d42cc3c855019041dd4f1f91ae27405db"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement_displacement"
+],
+"class": "keep",
+"lines": [
+8013,
+8019
+],
+"sha256": "9d47458a9ad6cc854151b01ca91443cd7b91d9c4356ad5f0e47ee13f1d0c5ce2"
+},
+{
+"names": [
+"ToricSpace.displacement_inverseDisplacement"
+],
+"class": "keep",
+"lines": [
+8021,
+8028
+],
+"sha256": "2b4978ad11fd5da54711b875d2fa7260cb821da6f3e4a080b9f1806ff310e401"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement_norm_le"
+],
+"class": "keep",
+"lines": [
+8030,
+8034
+],
+"sha256": "00d95590b9a6888b76391c5d050ccd52de84ab7082940419d7ebe5f08bfb2df1"
+},
+{
+"names": [
+"ToricSpace.displacementMatrix_continuousAt"
+],
+"class": "keep",
+"lines": [
+8036,
+8052
+],
+"sha256": "e364ca427a16eac93b960c6dbb5b546f80c6157a8fbb94f31ded911f4c8124fa"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement_continuousAt_of_det_ne_zero"
+],
+"class": "keep",
+"lines": [
+8054,
+8068
+],
+"sha256": "5805ad013f3b2f30019dec3c6dc68b80abe457ea0bb592fd0303a471c6183ec0"
+},
+{
+"names": [
+"ToricSpace.inverseDisplacement_continuousAt"
+],
+"class": "keep",
+"lines": [
+8070,
+8079
+],
+"sha256": "4134f63e1035b7d64e5c34243980ca776be53934ac54a7104e6e1f6a9c121702"
+},
+{
+"names": [
+"CuspRetraction.frozen"
+],
+"class": "keep",
+"lines": [
+8081,
+8083
+],
+"sha256": "84c08f9da6c1ba2fe3831106733098d2c55737e2d78074a74924abd5f3e3ed28"
+},
+{
+"names": [
+"CuspRetraction.correction"
+],
+"class": "keep",
+"lines": [
+8085,
+8088
+],
+"sha256": "413d938af13f4116da137770dd04bbe585348ef6a667eb2e96509bf7cdec6995"
+},
+{
+"names": [
+"CuspRetraction.changeTwist"
+],
+"class": "keep",
+"lines": [
+8090,
+8092
+],
+"sha256": "99674a4f2571fcc0763b9cfa09b043078d0668fa8e273a8cd23843a12b7c57a2"
+},
+{
+"names": [
+"CuspRetraction.time_changeTwist"
+],
+"class": "keep",
+"lines": [
+8094,
+8097
+],
+"sha256": "bcec5544cbe8356d01c988ab92652c1f4319e3817ef6c39676bf9b5877a26bd4"
+},
+{
+"names": [
+"CuspRetraction.correction_of_time_zero"
+],
+"class": "keep",
+"lines": [
+8099,
+8102
+],
+"sha256": "858cf1647dadf239dcfdc531d3a04defcf5ae84d3e8eea8a3759c4fd512a07ac"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_of_time_zero"
+],
+"class": "keep",
+"lines": [
+8104,
+8107
+],
+"sha256": "e6f97ca612973aee51d0c11476fcbc4f207f379a3017405a5819d6539eca4f8d"
+},
+{
+"names": [
+"CuspRetraction.tubeChangeTwist"
+],
+"class": "keep",
+"lines": [
+8109,
+8115
+],
+"sha256": "7362648ed2dcf41bdab247a5c0ef3b3fd7d0f5696c9ef174c6d452d2a350c23e"
+},
+{
+"names": [
+"CuspRetraction.ClosedTube"
+],
+"class": "keep",
+"lines": [
+8117,
+8118
+],
+"sha256": "69fe57f4b91dcb46d84f47b1cdaf7e92efd5bc0aa83d613e85b8752abbd8ca9a"
+},
+{
+"names": [
+"CuspRetraction.closedTubeChangeTwist"
+],
+"class": "keep",
+"lines": [
+8120,
+8124
+],
+"sha256": "549116bd31e203d7a1f8da686ee9c42147c73621496f872e88b1a8b3b0cd0d6f"
+},
+{
+"names": [
+"ToricSpace.position_continuousAt"
+],
+"class": "keep",
+"lines": [
+8126,
+8143
+],
+"sha256": "e0dd7e445a8bba33620bc0bed4b81b0d0328f8cdee3fe29935a3ea3961440dc1"
+},
+{
+"names": [
+"ToricSpace.position_norm_le_on_chartNeighbourhood"
+],
+"class": "keep",
+"lines": [
+8145,
+8162
+],
+"sha256": "104b0c3bb62265c4a758777a2b104cd9176c6b1330827c8e3611208d2c33bbbf"
+},
+{
+"names": [
+"ToricSpace.position_locally_bounded"
+],
+"class": "keep",
+"lines": [
+8164,
+8169
+],
+"sha256": "4c8860ff7f0a1c63d52619cf0fbe0b71056808eaf76e956f791be7f11fb2aee8"
+},
+{
+"names": [
+"CuspRetraction.complexEntryNorm"
+],
+"class": "keep",
+"lines": [
+8171,
+8172
+],
+"sha256": "a3511086c1f7672352e81b35e675c3f73e192cf5942260aee33d1a33b0439e85"
+},
+{
+"names": [
+"CuspRetraction.complexEntryNorm_nonneg"
+],
+"class": "keep",
+"lines": [
+8174,
+8176
+],
+"sha256": "667ccf5457c675f5783bc3c0c9617b5388624b4e64f512c611eff0a5f10ebf81"
+},
+{
+"names": [
+"CuspRetraction.norm_complex_mulVec_le"
+],
+"class": "keep",
+"lines": [
+8178,
+8199
+],
+"sha256": "1705381e35fe227b92efd2c57c0c4e3ad9d5523afb6e287fd96744e8a8e6a116"
+},
+{
+"names": [
+"CuspRetraction.correction_norm_le"
+],
+"class": "keep",
+"lines": [
+8201,
+8226
+],
+"sha256": "e042f5afd7eeca6ea768b33f0cb3f37323deccadc50d95c4fd1a7d60da51927d"
+},
+{
+"names": [
+"CuspRetraction.correction_continuousAt_central"
+],
+"class": "keep",
+"lines": [
+8228,
+8280
+],
+"sha256": "821a5c0904b23200e5050343de839abd9c47244c0c13b6f0eac4dea8c6603e42"
+},
+{
+"names": [
+"CuspRetraction.correction_continuousAt_of_time_ne_zero"
+],
+"class": "keep",
+"lines": [
+8282,
+8337
+],
+"sha256": "a0e1d366c323e59b4ae338839e4aa2ee6c76a33098954a21c7aa6cbafa040bd5"
+},
+{
+"names": [
+"CuspRetraction.correction_continuousAt"
+],
+"class": "keep",
+"lines": [
+8339,
+8350
+],
+"sha256": "e32547c46a7e27117d78c8090d0944c800c00f026064b7c225652de49b36d6e1"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_continuousAt"
+],
+"class": "keep",
+"lines": [
+8352,
+8364
+],
+"sha256": "fcf8e7671b8e034e3dc76660264ef00beca040092d8fab056d1902da9a66ee6f"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_continuousOn"
+],
+"class": "keep",
+"lines": [
+8366,
+8374
+],
+"sha256": "d91a9c2d8aca325c6f9bce55a06a54f5212294f6c88036b8eca8bca29424cb80"
+},
+{
+"names": [
+"CuspRetraction.tubeChangeTwist_continuous"
+],
+"class": "keep",
+"lines": [
+8376,
+8380
+],
+"sha256": "83eda9f86a690fe4deba6364c26a5764fedc0a8951ecf023f32ae9d3bf59d287"
+},
+{
+"names": [
+"CuspRetraction.displacement_change_matrix"
+],
+"class": "keep",
+"lines": [
+8382,
+8393
+],
+"sha256": "8733ea5fea30d46899b4583a06f81f77e4b9e682b6065b3036e54b17418ac3f6"
+},
+{
+"names": [
+"CuspRetraction.position_changeTwist"
+],
+"class": "keep",
+"lines": [
+8395,
+8419
+],
+"sha256": "24f60988b1cd20310118393d3b057a64e17f4578b05b9155f695497fe11a0038"
+},
+{
+"names": [
+"CuspRetraction.correction_reverse"
+],
+"class": "keep",
+"lines": [
+8421,
+8437
+],
+"sha256": "89980e144ff76ba45c4839d8e7414a480d91437949942ef8752b1983bdd69814"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_inverse_on_torus"
+],
+"class": "keep",
+"lines": [
+8439,
+8451
+],
+"sha256": "aeeed11470adc1574310248842c81dc22cff5907e3f8a919af4ec9b6dca18b1e"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_inverse_on_disc"
+],
+"class": "keep",
+"lines": [
+8453,
+8462
+],
+"sha256": "4dbf1a693432f9416a234211f9d11f09e00e796047e89ea8b720ae2484c4c700"
+},
+{
+"names": [
+"CuspRetraction.correction_twistedTranslate"
+],
+"class": "keep",
+"lines": [
+8464,
+8478
+],
+"sha256": "7d44525eabc1df29080c049e9b1805d498e1b7f90f99a68ff713b1e9f897a0e1"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_equivariant_on_torus"
+],
+"class": "keep",
+"lines": [
+8480,
+8497
+],
+"sha256": "f69f98f4d4ffdc8740ebea35a896dc449f0b7987d5d3dc78374041bb42278aec"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_equivariant_on_disc"
+],
+"class": "keep",
+"lines": [
+8499,
+8511
+],
+"sha256": "0e6e218c4cae95d245ccffbf8e75f5b13e92220eda1ff40f57a7484a1de909e0"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_frozen_equivariant"
+],
+"class": "keep",
+"lines": [
+8513,
+8518
+],
+"sha256": "b04d1445d48cb5fe4c322012dabdd151e8f928685bbccff808984e36694e5133"
+},
+{
+"names": [
+"CuspRetraction.position_unit_fibreAction"
+],
+"class": "keep",
+"lines": [
+8520,
+8531
+],
+"sha256": "9bfb41a4413d6dd35edeb458140d32cc2d564abac47559ea54c4e457d0b7f036"
+},
+{
+"names": [
+"CuspRetraction.changeTwist_unit_fibreAction"
+],
+"class": "keep",
+"lines": [
+8533,
+8541
+],
+"sha256": "e1edbad3394cf6dc8c704e455312a62a414308e006b21840900f7edda8834b4c"
+},
+{
+"names": [
+"CuspRetraction.tubeHomeomorph"
+],
+"class": "keep",
+"lines": [
+8543,
+8568
+],
+"sha256": "fabec003d081151fef781f13301cf08641b5b7adf84a3f753bd508f4d41a2c50"
+},
+{
+"names": [
+"CuspRetraction.closedTubeChangeTwist_continuous"
+],
+"class": "keep",
+"lines": [
+8570,
+8579
+],
+"sha256": "e0612f8ce6da31b254f0056ac96d6ea4c22036b743cf8abf69e6e797dd61a6ec"
+},
+{
+"names": [
+"CuspRetraction.closedTubeHomeomorph"
+],
+"class": "keep",
+"lines": [
+8581,
+8592
+],
+"sha256": "4f51b87929e51f15183bb071b34ce81a4e92d995079c4134473d03462e9e2e27"
+},
+{
+"names": [
+"CuspRetraction.closedTranslate"
+],
+"class": "keep",
+"lines": [
+8594,
+8596
+],
+"sha256": "88da53917eb7a9dc04f60988e94f2e74652665749e71809c4053ce318095d255"
+},
+{
+"names": [
+"CuspRetraction.closedFibreAction"
+],
+"class": "keep",
+"lines": [
+8598,
+8600
+],
+"sha256": "6bfc711b6ca451505a1891441cc40d7a7a09c4139e0fb440367cf038a271bfd7"
+},
+{
+"names": [
+"CuspRetraction.closedTubeHomeomorph_base"
+],
+"class": "keep",
+"lines": [
+8602,
+8610
+],
+"sha256": "26b73530d8144ffe6f718539a8a914ffa13b44759cc994cefb43fa4ad01f3fac"
+},
+{
+"names": [
+"CuspRetraction.closedTubeHomeomorph_fixes_central"
+],
+"class": "keep",
+"lines": [
+8612,
+8619
+],
+"sha256": "066519964dfae68565011dec9222cda16b43a1cc385a7eba6bc55e48af2edbed"
+},
+{
+"names": [
+"CuspRetraction.closedTubeHomeomorph_equivariant"
+],
+"class": "keep",
+"lines": [
+8621,
+8629
+],
+"sha256": "f73ab975e27d544e6da50db3ea3d5d64d9012202f9323b5d30863a09fb98fee2"
+},
+{
+"names": [
+"CuspRetraction.closedTubeHomeomorph_fibre_torus"
+],
+"class": "keep",
+"lines": [
+8631,
+8639
+],
+"sha256": "9b67aecec189e1cb001ca0bf90d6b65c42f6a2489725977efc25ccf7080fe102"
+},
+{
+"names": [
+"CuspRetraction.exists_common_frozen_radius"
+],
+"class": "keep",
+"lines": [
+8641,
+8655
+],
+"sha256": "93f7588722115c21040e9eb3c9962b6b8412662e34a1dbace6db0a5f38188faa"
+},
+{
+"names": [
+"CuspRetraction.ClosedQuotient"
+],
+"class": "keep",
+"lines": [
+8657,
+8658
+],
+"sha256": "3be337de52fec0f330dd180d5c97235abb8fb9f17ef9113a22bf50771a391f2a"
+},
+{
+"names": [
+"CuspRetraction.closedQuotientMap"
+],
+"class": "keep",
+"lines": [
+8660,
+8666
+],
+"sha256": "7042e75b5037199ad51dd9d21a3e4e7fa342d0fc481ba3610e6c80f4455f16a1"
+},
+{
+"names": [
+"CuspRetraction.closedQuotientMap_projection"
+],
+"class": "keep",
+"lines": [
+8668,
+8673
+],
+"sha256": "e31a7fd9813d7f1e584418dc188c20eed2601c179f0bed12339d6ad01ebf8f8e"
+},
+{
+"names": [
+"CuspRetraction.closedQuotientMap_surjective"
+],
+"class": "keep",
+"lines": [
+8675,
+8679
+],
+"sha256": "f2c8df5ee0d197531f0f98cfbcd288798d6e6941c7113c2a8880adc2530613cb"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.CuspRetraction.closedTubePreimageHomeomorph_mo1973_10381"
+],
+"class": "keep",
+"lines": [
+8681,
+8702
+],
+"sha256": "2972c42119af199341fd35621f3245b6d0f055ce650b7af0c4e572ea459c7050"
+},
+{
+"names": [
+"CuspRetraction.closedQuotientMap_isOpenQuotientMap"
+],
+"class": "keep",
+"lines": [
+8704,
+8714
+],
+"sha256": "304083e383646cdf9844395e9787b525106331295c48765aee22356108460cc7"
+},
+{
+"names": [
+"CuspRetraction.closedQuotientMap_eq_iff"
+],
+"class": "keep",
+"lines": [
+8716,
+8738
+],
+"sha256": "9d6453946ce68751ee48fccafe23cb7fb8a8212b62214cf23c95392e1c0f26d0"
+},
+{
+"names": [
+"CuspCentralHomology.cuspQuotientMap_surjective"
+],
+"class": "keep",
+"lines": [
+8740,
+8742
+],
+"sha256": "26d85dd4498e4af793f76602233da3aeba9748f0f77175369b941e05ed72e9f3"
+},
+{
+"names": [
+"CuspCentralHomology.OpenQuotient"
+],
+"class": "keep",
+"lines": [
+8744,
+8745
+],
+"sha256": "e95fb1b37f176189c0b9e8d59b7e676824fca234076bab40bba96d62f118f50d"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientMap"
+],
+"class": "keep",
+"lines": [
+8747,
+8756
+],
+"sha256": "c92fd517f4abfccc31be7c229a36eb43199b22370914aa0a3f2ee1e55af40588"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientMap_surjective"
+],
+"class": "keep",
+"lines": [
+8758,
+8765
+],
+"sha256": "5685b487e3e19fcede38c95ef1216067f3c68446282b66adb2a4f7bd0fa35fe5"
+},
+{
+"names": [
+"_private.Hopf.Proof.LCP.LocalModels.0.CuspCentralHomology.openTubePreimageHomeomorph_mo1973_10400"
+],
+"class": "keep",
+"lines": [
+8767,
+8794
+],
+"sha256": "1d2dbe05c1e0c0de8efb58051b1aab16a877b662a0b12435bbdd57daa0311529"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientMap_isOpenQuotientMap"
+],
+"class": "keep",
+"lines": [
+8796,
+8806
+],
+"sha256": "4c1f799077125735ebfab32b8c0208559521143c1d9e9aa57f9d7054583605bd"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientMap_eq_iff"
+],
+"class": "keep",
+"lines": [
+8808,
+8841
+],
+"sha256": "5af621aff58af46d4fae94b82bdb4f81159b4953d04a1ccfab3b7b934da355d4"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientRadiusHomeomorph"
+],
+"class": "keep",
+"lines": [
+8843,
+8874
+],
+"sha256": "8bf573ad698081894c82beaad34facdb7278e920b4e423d5ff97728f6431094d"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientRadiusHomeomorph_quotientMap"
+],
+"class": "keep",
+"lines": [
+8876,
+8884
+],
+"sha256": "13d991c9bac365c166ccd4526085dd5c25026c0692ee760bdd64ed2db7e7a871"
+},
+{
+"names": [
+"CuspCentralHomology.openQuotientRadiusHomeomorph_projection"
+],
+"class": "keep",
+"lines": [
+8886,
+8894
+],
+"sha256": "9a1f1d88024a533b7a51820c6e3ca2a9d4bfa3ab8e3d2a26c75f62bbeccec478"
+}
+]
+}
