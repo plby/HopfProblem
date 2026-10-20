@@ -119,3 +119,19 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.Topology.Homotopy.LocalCollapse.Retraction` — exit 0, 8707
   jobs, no warnings in the module.
 - Axioms: all 20 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B22 — N22, supported normal-crossing coordinate collapse
+
+- File: `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` (new, legacy header), imported from
+  `Lib.lean`.
+- Outputs: `coordinateShrink`, `coordinateShrink_continuous`, `coordinateProduct_localCollapse`.
+  The polydisc is chosen inside the chart target with radius at most the modulus of every
+  nonvanishing coordinate; the cutoff is radial in the sup norm (`radialCutoff`); the global
+  homotopy is the chart conjugate of the shrink on the chart set and the identity off the
+  compact image of the three-quarter polydisc (`continuous_of_cover_nhds`). One technical note:
+  `coordinateShrink` is made locally irreducible for the composition lemma
+  `coordinateShrink_continuousOn`, otherwise the unifier unfolds the `Finset` decision inside
+  it and times out.
+- Focused check: `lake.sh build Lib.Topology.Homotopy.NormalCrossingCollapse` — exit 0, 8747
+  jobs, no warnings in the module.
+- Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.

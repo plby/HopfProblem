@@ -29,8 +29,11 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B23 (N23): `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` — compatible retractions
   of small tubes onto a zero set from local collapses.
 
+- B22 (N22): `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` — the local collapse of a
+  normal crossing.
+
 ## In progress
-- B22 (N22): the normal-crossing coordinate collapse (`Lib/Topology/Homotopy/NormalCrossingCollapse.lean`).
+- B24 (N24): the Clemens retraction of the standard model (`Lib/Geometry/Toric/A2/Retraction.lean`).
 
 ## Next
 - The CF1 chain in dependency order: B24, B25, B41, B43, B40, B42, B44, B45, B46; then B32, B47,
