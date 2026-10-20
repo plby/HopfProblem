@@ -1413,6 +1413,100 @@ theorem euclideanOrientation_translation (a x : Euclidean4) (k : ℤ) : homeomor
 
 end EuclideanOrientation
 
+/-! ### The local map of a covering and its naturality -/
+
+section CoveringLocal
+
+/-- The local map through a sheet is natural for homeomorphisms `F`, `H` with `p ∘ F = H ∘ p`. -/
+theorem sheetLocalMap_naturality {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [T1Space X]
+    (p : C(X, Y)) (F : X ≃ₜ X) (H : Y ≃ₜ Y) (h : ∀ x, p (F x) = H (p x)) {V : Set X}
+    (hV : IsOpen V) (hinj : Set.InjOn p V) (hFV : IsOpen (F '' V)) (hinj' : Set.InjOn p (F '' V))
+    (x : X) (hx : x ∈ V) {y y' : Y} (hxy : p x = y) (hxy' : p (F x) = y')
+    (hmF : Set.MapsTo (F : C(X, X)) ({x}ᶜ) ({F x}ᶜ)) (hmH : Set.MapsTo (H : C(Y, Y)) ({y}ᶜ) ({y'}ᶜ))
+    (n : ℕ) (a : RelativeHomology X ({x}ᶜ) n) :
+    sheetLocalMap p hFV hinj' ⟨F x, ⟨x, hx, rfl⟩⟩ hxy' n (relativeHomologyMap (F : C(X, X)) hmF n a) =
+      relativeHomologyMap (H : C(Y, Y)) hmH n (sheetLocalMap p hV hinj ⟨x, hx⟩ hxy n a) := by
+  obtain ⟨b, rfl⟩ := (sheetInclusionMap_bijective hV ⟨x, hx⟩ n).2 a
+  let FV : C(V, F '' V) := ⟨fun v => ⟨F v, ⟨v, v.property, rfl⟩⟩,
+    (F.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  have hFV_mapsTo : Set.MapsTo FV ({(⟨x, hx⟩ : V)}ᶜ) ({(⟨F x, ⟨x, hx, rfl⟩⟩ : F '' V)}ᶜ) := by
+    intro v hv hv'
+    apply hv
+    rw [Set.mem_singleton_iff] at hv' ⊢
+    exact Subtype.ext (F.injective (congrArg Subtype.val hv'))
+  have h1 : (F : C(X, X)).comp (subtypeInclusion V) = (subtypeInclusion (F '' V)).comp FV := by
+    ext; rfl
+  have h2 : (sheetMap p (F '' V)).comp FV = (H : C(Y, Y)).comp (sheetMap p V) := by
+    ext v; exact h v
+  have hc1 : Set.MapsTo ((F : C(X, X)).comp (subtypeInclusion V)) ({(⟨x, hx⟩ : V)}ᶜ) ({F x}ᶜ) :=
+    hmF.comp (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton ⟨x, hx⟩)
+  have hc2 : Set.MapsTo ((subtypeInclusion (F '' V)).comp FV) ({(⟨x, hx⟩ : V)}ᶜ) ({F x}ᶜ) :=
+    h1 ▸ hc1
+  have hc4 : Set.MapsTo ((H : C(Y, Y)).comp (sheetMap p V)) ({(⟨x, hx⟩ : V)}ᶜ) ({y'}ᶜ) :=
+    hmH.comp (sheetMap_mapsTo p hinj ⟨x, hx⟩ hxy)
+  have hc3 : Set.MapsTo ((sheetMap p (F '' V)).comp FV) ({(⟨x, hx⟩ : V)}ᶜ) ({y'}ᶜ) :=
+    h2.symm ▸ hc4
+  have stepA : relativeHomologyMap (F : C(X, X)) hmF n
+      (sheetInclusionMap V ⟨x, hx⟩ n b) =
+      sheetInclusionMap (F '' V) ⟨F x, ⟨x, hx, rfl⟩⟩ n (relativeHomologyMap FV hFV_mapsTo n b) := by
+    rw [relativeHomologyMap_comp_apply _ _ _ _ hc1, relativeHomologyMap_comp_apply _ _ _ _ hc2]
+    exact LinearMap.congr_fun (relativeHomologyMap_congr h1 hc1 hc2 n) b
+  rw [stepA, sheetLocalMap_sheetInclusionMap, sheetLocalMap_sheetInclusionMap,
+    relativeHomologyMap_comp_apply _ _ _ _ hc3, relativeHomologyMap_comp_apply _ _ _ _ hc4]
+  exact LinearMap.congr_fun (relativeHomologyMap_congr h2 hc3 hc4 n) b
+
+/-- The local map `H_n(X, X ∖ x) ≃ H_n(Y, Y ∖ p x)` of a covering, through a sheet. -/
+def coveringLocalEquiv (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : X ⟶ Y) (hp : IsCoveringMap p) (x : X) : relativeHomology X ({x}ᶜ) n ≃ₗ[ℤ] relativeHomology Y ({p x}ᶜ) n :=
+  _root_.OrientedManifoldCohomology.localCoverMapOfT1 n p hp x
+
+theorem coveringLocalEquiv_sheet (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : X ⟶ Y) (hp : IsCoveringMap p) (x : X) {V : Set X} (hV : IsOpen V) (hinj : Set.InjOn p V) (hx : x ∈ V) (a : relativeHomology X ({x}ᶜ) n) : coveringLocalEquiv n p hp x a = (_root_.OrientedManifoldCohomology.relativeHomologyEquiv Y ({p x}ᶜ) n).symm (_root_.OrientedManifoldCohomology.sheetLocalMap p.hom hV hinj ⟨x,hx⟩ rfl n (_root_.OrientedManifoldCohomology.relativeHomologyEquiv X ({x}ᶜ) n a)) :=
+  localCoverMapAt_apply n p hp x (p x) rfl hV hinj hx a
+
+theorem localCoverMapAt_heq (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : X ⟶ Y)
+    (hp : IsCoveringMap p) (x : X) {M : Type} [AddCommGroup M] [Module ℤ M] (f : M →ₗ[ℤ] relativeHomology X ({x}ᶜ) n)
+    (y y' : Y) (e : y = y') (hxy : p x = y) (hxy' : p x = y') :
+    HEq ((localCoverMapAt n p hp x y hxy).toLinearMap.comp f)
+      ((localCoverMapAt n p hp x y' hxy').toLinearMap.comp f) := by
+  subst e
+  rfl
+
+theorem coveringLocalEquiv_naturality (n : ℕ) {X Y : TopCat.{0}} [T1Space X] [T1Space Y] (p : X ⟶ Y) (hp : IsCoveringMap p) (F : X ≃ₜ X) (H : Y ≃ₜ Y) (h : ∀ x, p (F x) = H (p x)) (x : X) : (coveringLocalEquiv n p hp (F x)).toLinearMap.comp (homeomorphLocalMap n F x) = cast (congrArg (fun y => relativeHomology X ({x}ᶜ) n →ₗ[ℤ] relativeHomology Y ({y}ᶜ) n) (h x).symm) ((homeomorphLocalMap n H (p x)).comp (coveringLocalEquiv n p hp x).toLinearMap) := by
+  rw [eq_comm, cast_eq_iff_heq]
+  refine HEq.trans ?_ (localCoverMapAt_heq n p hp (F x) (homeomorphLocalMap n F x) _ _ (h x).symm
+    (h x) rfl)
+  apply heq_of_eq
+  ext a
+  -- the sheets at `x` and `F x`
+  set V := (coverSheet hp x).source
+  have hV : IsOpen V := (coverSheet hp x).open_source
+  have hinj : Set.InjOn p V := coverSheet_injOn hp x
+  have hx : x ∈ V := mem_coverSheet hp x
+  have hFV : IsOpen (F '' V) := F.isOpenMap V hV
+  have hinj' : Set.InjOn p (F '' V) := by
+    rintro _ ⟨v, hv, rfl⟩ _ ⟨w, hw, rfl⟩ hvw
+    rw [h, h] at hvw
+    exact congrArg F (hinj hv hw (H.injective hvw))
+  have hmF : Set.MapsTo (⟨F, F.continuous⟩ : C(X, X)) ({x}ᶜ) ({F x}ᶜ) :=
+    homeomorph_mapsTo_compl_singleton F x
+  have hmH : Set.MapsTo (⟨H, H.continuous⟩ : C(Y, Y)) ({p x}ᶜ) ({H (p x)}ᶜ) :=
+    homeomorph_mapsTo_compl_singleton H (p x)
+  apply (_root_.OrientedManifoldCohomology.relativeHomologyEquiv Y ({H (p x)}ᶜ) n).injective
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [localCoverMapAt_apply n p hp (F x) (H (p x)) (h x) hFV hinj' ⟨x, hx, rfl⟩,
+    LinearEquiv.apply_symm_apply]
+  change relativeHomologyEquiv Y ({H (p x)}ᶜ) n
+    ((HomologicalComplex.homologyMap (relativeMap ({p x}ᶜ) ({H (p x)}ᶜ)
+      (TopCat.ofHom ⟨H, H.continuous⟩) hmH) n).hom (coveringLocalEquiv n p hp x a)) = _
+  rw [relativeHomologyEquiv_relativeMap, coveringLocalEquiv_sheet n p hp x hV hinj hx,
+    LinearEquiv.apply_symm_apply]
+  change _ = sheetLocalMap p.hom hFV hinj' ⟨F x, ⟨x, hx, rfl⟩⟩ (h x) n (relativeHomologyEquiv X ({F x}ᶜ) n
+    ((HomologicalComplex.homologyMap (relativeMap ({x}ᶜ) ({F x}ᶜ)
+      (TopCat.ofHom ⟨F, F.continuous⟩) hmF) n).hom a))
+  rw [relativeHomologyEquiv_relativeMap]
+  exact (sheetLocalMap_naturality p.hom F H h hV hinj hFV hinj' x hx rfl (h x) hmF hmH n _).symm
+
+end CoveringLocal
+
 end OrientedManifoldCohomology
 
 end
