@@ -25,19 +25,21 @@ commit, update this file and the receipt.
 - N23 `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` — eab56752
 - N22 `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` — 20a3b62f
 - N24 `Lib/Geometry/Toric/A2/Retraction.lean` — 311c7ad3
-- N25 `Center/Native/CuspFibre/Geometry.lean` — 904ca0f9
+- N25 `Center/Native/CuspFibre/Geometry.lean` — 0ae8dc16
 - N41 `Lib/Topology/Compactification/OnePoint/EndBasis.lean` — bfa93bb4
 - N43 `Lib/Topology/Gluing/CompletePreimage.lean` — 7f71146d
 - N40 `Center/Native/CuspFibre/Geometry.lean` — f431a421
-- N42 `Center/Native/CuspFibre/Geometry.lean` — 33ea1465
+- N42 `Center/Native/CuspFibre/Geometry.lean` — 4a12efc7
+- N44 `Center/Native/CuspFibre/Geometry.lean` — cea90e3b
+- N45 `Lib/Topology/Homotopy/CofinalRetraction.lean` — 385f1c6f
+- N46 `Center/Native/CuspFibre/Retraction.lean` — 97787cd4; CF1 discharged
 
 ## In progress
-- B46 (N46): `Center/Native/CuspFibre/Retraction.lean` (CHARGED, discharges CF1). Nothing
-  written yet; read `### N46` in the ledger first.
+- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` (FREE; deps N01, N03, N05). Nothing
+  written yet; read `### N32` in the ledger first.
 
 ## Next (in this order)
-- N46 (`Center/Native/CuspFibre/Retraction.lean`, discharges CF1), N32
-  (`Lib/Geometry/Toric/A2/LocalSystem.lean`), N47, N48 (stalk evaluation), N37.
+- N47, N48 (stalk evaluation), N37.
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
   then N49–N52.
 

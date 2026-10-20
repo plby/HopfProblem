@@ -17,11 +17,16 @@ Consumed by `cofinalEvaluation_bijective`, `cuspStalkToFibre_isIso`, and `cuspSt
 The latter identifies the actual higher-direct-image stalk with **singular** cohomology
 of `W`, in every positive degree, using the proved `projectionFibreHomeo ℓ`.
 
-Inhabitation: expected from the compatible moment/Clemens retractions on small cusp
-tubes, together with the normal-crossing local charts of the central fibre. No inhabitant
-is constructed, even at `ℓ = 0`. A homotopy equivalence with an arbitrary inverse does not
-suffice: the inverse must be the displayed inclusion. Size estimate: several days to a
-seat-week for the geometric construction, compatibility, and cofinality.
+**Discharged** (Stage 6 of the cusp-fibre Challenge, node N46): `clemensNeighbourhoods ℓ :
+ClemensNeighbourhoods ℓ` for every integer `ℓ` in `Center/Native/CuspFibre/Retraction.lean`,
+from the Clemens retraction of the toric cap (`Lib/Geometry/Toric/A2/Retraction.lean`: the
+normal-crossing local collapses of the height in the quotient charts combined over the compact
+inner cap), the cofinal cusp sets of the compactified base
+(`Lib/Topology/Compactification/OnePoint/EndBasis.lean`), the identification of their complete
+preimages with the tubes of the cap and of the point fibre with `W`
+(`Center/Native/CuspFibre/Geometry.lean`), and the transport of compatible retractions with
+prescribed inverse (`Lib/Topology/Homotopy/CofinalRetraction.lean`). Axioms of
+`clemensNeighbourhoods`: `[propext, Classical.choice, Quot.sound]`.
 
 ## Remaining geometric constructions
 
@@ -70,6 +75,6 @@ with this marking when constructing `collapse`; no compatibility with the nearby
 specialization or the retractions in CF1 is presently proved. Estimate: several
 seat-weeks, overlapping the geometric constructions above.
 
-CF1 and CF2 are **independent inputs** in the current code. The remaining identification
+CF1 is discharged (above); CF2 remains an input. The remaining identification
 of collapse pullback with the nearby restriction of the higher-direct-image sheaf is
 also required for the `sections` assembly. Neither conditional theorem asserts it.

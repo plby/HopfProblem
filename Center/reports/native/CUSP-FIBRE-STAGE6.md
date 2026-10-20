@@ -235,3 +235,21 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.Topology.Homotopy.CofinalRetraction` — exit 0, 8729 jobs, no
   warnings in the module.
 - Axioms: all 20 within `[propext, Classical.choice, Quot.sound]`.
+
+### B46 — N46, native cofinal literal-inclusion conclusion (CF1)
+
+- File: `Center/Native/CuspFibre/Retraction.lean` (new, legacy header), imported from
+  `Center.lean`. Two FREE helpers added at this boundary: `tube_contractible_basis`
+  (`Lib/Geometry/Toric/A2/LocalTopology.lean`) and `contractible_basis_of_homeomorph`
+  (`Lib/Topology/Homotopy/CofinalRetraction.lean`).
+- Outputs: `nativeCompatibleFibreRetractions`, `nativeCofinalRetractions`,
+  `clemensNeighbourhoods`, `clemensNeighbourhoods_fibre`. The base end is restricted to depth
+  below `1/2` so that N41's hypotheses are the N40 facts; the cusp open sets of clamped depth
+  give the family `V`; `cofinalRetractions_of_tubes` with `nativeRetraction`, `nativeTubeHomeo`
+  and `projectionFibreHomeo`; `metricComparison` with N06, N44 and the contractible bases of
+  `W` and the tubes transported from the model.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Retraction` — exit 0, 9038 jobs, no
+  warnings in the module.
+- Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
+- CF1 recorded as discharged in `Center/Native/CuspFibre/PLACEHOLDERS.md` and in the register
+  `Center/Native/PLACEHOLDERS.md`.

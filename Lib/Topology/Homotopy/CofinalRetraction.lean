@@ -247,6 +247,19 @@ theorem cofinalRetractions_of_tubes_value {X Y : TopCat.{0}} {Z : Type} [Topolog
   let T : TubeData f p ρ R κ V := ⟨hp, e0, he0, e, he⟩
   exact ⟨T.map_val ε hε hR x z hx', fun t => T.homotopyMap_val ε hε hR t x z hx'⟩
 
+/-- Bases of contractible open neighbourhoods transport along homeomorphisms. -/
+theorem contractible_basis_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (h : X ≃ₜ Y)
+    (hX : ∀ (x : X) (U : Opens X), x ∈ U → ∃ V : Opens X, x ∈ V ∧ V ≤ U ∧ ContractibleSpace V) :
+    ∀ (y : Y) (U : Opens Y), y ∈ U → ∃ V : Opens Y, y ∈ V ∧ V ≤ U ∧ ContractibleSpace V := by
+  intro y U hy
+  obtain ⟨V, hxV, hVU, hVc⟩ := hX (h.symm y) ⟨h ⁻¹' U, U.isOpen.preimage h.continuous⟩
+    (by show h (h.symm y) ∈ U; rwa [h.apply_symm_apply])
+  refine ⟨⟨h '' V, h.isOpenMap V V.isOpen⟩, ⟨h.symm y, hxV, h.apply_symm_apply y⟩, ?_, ?_⟩
+  · rintro _ ⟨v, hv, rfl⟩
+    exact hVU hv
+  · exact (h.image (V : Set X)).symm.contractibleSpace
+
 theorem CompatibleFibreRetractions.metricComparison {X Y : TopCat.{0}} (f : X ⟶ Y) (p : Y)
   (K : CompatibleFibreRetractions f p)
   (hf : MetrizableSpace (Fibre f p) ∧ LocallyContractibleSpace (Fibre f p))

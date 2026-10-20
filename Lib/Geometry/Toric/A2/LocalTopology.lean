@@ -485,6 +485,23 @@ theorem tube_locallyContractible [ModelHypotheses] (ε : ℝ) : LocallyContracti
     exists_contractible_open_nhd e' hZ p he'p (starConvex_univ _) U hU
   exact ⟨V, hVU, hVopen.mem_nhds hpV, hVc⟩
 
+/-- Every point of a tube has a basis of contractible open neighbourhoods. -/
+theorem tube_contractible_basis [ModelHypotheses] (ε : ℝ) (p : TubeAt ε) (U : Opens (TubeAt ε))
+    (hp : p ∈ U) : ∃ V : Opens (TubeAt ε), p ∈ V ∧ V ≤ U ∧ ContractibleSpace V := by
+  obtain ⟨e, he, -⟩ := exists_chart_mem p.1
+  have hZopen : IsOpen {x : Cap | ‖q x‖ < ε} := isOpen_lt q.continuous.norm continuous_const
+  set e' := e.restrOpen {x : Cap | ‖q x‖ < ε} hZopen with he'
+  have hZ : ∀ x ∈ e'.source, x ∈ {x : Cap | ‖q x‖ < ε} ↔ e' x ∈ (univ : Set C3) := fun x hx => by
+    rw [he', OpenPartialHomeomorph.restrOpen_source] at hx
+    exact ⟨fun _ => mem_univ _, fun _ => hx.2⟩
+  have he'p : p.1 ∈ e'.source := by
+    rw [he', OpenPartialHomeomorph.restrOpen_source]
+    exact ⟨he, p.2⟩
+  obtain ⟨V, hVopen, hpV, hVU, hVc⟩ :=
+    exists_contractible_open_nhd e' hZ p he'p (starConvex_univ _) (U : Set (TubeAt ε))
+      (U.isOpen.mem_nhds hp)
+  exact ⟨⟨V, hVopen⟩, hpV, hVU, hVc⟩
+
 theorem cap_local_topology [ModelHypotheses] :
   SecondCountableTopology Cap ∧ RegularSpace Cap ∧ MetrizableSpace Cap ∧
   MetrizableSpace W ∧ LocallyContractibleSpace W ∧
