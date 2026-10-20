@@ -181,6 +181,148 @@ theorem firstHurewicz_natural {X Y : TopCat.{0}} [PathConnectedSpace X] [PathCon
     firstHurewicz_loop, abelianPi1Map_loopClass, firstHurewicz_loop]
   exact SingularChains.inducedHomology_loopHomologyClass f.hom x p
 
+/-! ## Lifts of singular simplices along a covering and the chain transfer
+
+The standard simplex is simply connected and locally path connected, so a singular simplex of
+`Y` has exactly one lift through a covering `p : X → Y` with any prescribed value over a given
+point: the lifts are in bijection with any fibre (`simplexLiftEquivFiber`), their number is the
+degree, restriction to a face is a bijection of lifts (`simplexLift_face`), and the sum of all
+lifts is a chain map `C_*(Y) → C_*(X)` (`chainTransfer`, Hatcher, §3.G). -/
+
+instance simplex_simplyConnected (n : ℕ) : SimplyConnectedSpace (stdSimplex ℝ (Fin (n + 1))) :=
+  haveI := (convex_stdSimplex ℝ (Fin (n + 1))).contractibleSpace
+    ⟨_, (stdSimplex.vertex (S := ℝ) (0 : Fin (n + 1))).2⟩
+  inferInstance
+
+instance simplex_locallyPathConnected (n : ℕ) :
+    LocallyPathConnectedSpace (stdSimplex ℝ (Fin (n + 1))) :=
+  (convex_stdSimplex ℝ (Fin (n + 1))).locallyPathConnectedSpace
+
+/-- The lifts of a singular simplex through `p`. -/
+abbrev SimplexLift {X Y : TopCat.{0}} (p : X ⟶ Y) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y n) : Type :=
+  {t : SingularChains.SingularSimplex X n // p.hom.comp t = s}
+
+theorem simplexLift_apply {X Y : TopCat.{0}} {p : X ⟶ Y} {n : ℕ}
+    {s : SingularChains.SingularSimplex Y n} (t : SimplexLift p n s) (v : stdSimplex ℝ (Fin (n + 1))) :
+    p (t.1 v) = s v :=
+  DFunLike.congr_fun t.2 v
+
+/-- A lift of a singular simplex is determined by its value at a point, which can be any point
+over the image. -/
+def simplexLiftEquivFiber {X Y : TopCat.{0}} (p : X ⟶ Y) (hp : IsCoveringMap p) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y n) (v : stdSimplex ℝ (Fin (n + 1))) :
+    SimplexLift p n s ≃ {x : X // p x = s v} where
+  toFun t := ⟨t.1 v, simplexLift_apply t v⟩
+  invFun x := ⟨(hp.existsUnique_continuousMap_lifts s v x.1 x.2).exists.choose,
+    ContinuousMap.ext fun w => congrFun (hp.existsUnique_continuousMap_lifts s v x.1 x.2).exists.choose_spec.2 w⟩
+  left_inv t := by
+    apply Subtype.ext
+    exact (hp.existsUnique_continuousMap_lifts s v (t.1 v) (simplexLift_apply t v)).unique
+      (hp.existsUnique_continuousMap_lifts s v (t.1 v) (simplexLift_apply t v)).exists.choose_spec
+      ⟨rfl, funext fun w => congrArg (fun f : SingularChains.SingularSimplex Y n => f w) t.2⟩
+  right_inv x := Subtype.ext (hp.existsUnique_continuousMap_lifts s v x.1 x.2).exists.choose_spec.1
+
+theorem simplexLiftEquivFiber_apply {X Y : TopCat.{0}} (p : X ⟶ Y) (hp : IsCoveringMap p) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y n) (v : stdSimplex ℝ (Fin (n + 1))) (t : SimplexLift p n s) :
+    (simplexLiftEquivFiber p hp n s v t).1 = t.1 v :=
+  rfl
+
+set_option linter.unusedVariables false in
+/-- A singular simplex has exactly `m` lifts through a covering of degree `m`. -/
+theorem simplexLift_card {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ) (s : SingularChains.SingularSimplex Y n) :
+    Nat.card (SimplexLift p n s) = m := by
+  rw [Nat.card_congr (simplexLiftEquivFiber p hp n s (stdSimplex.vertex 0)), hdegree]
+
+theorem simplexLift_finite {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y n) : Finite (SimplexLift p n s) :=
+  (Nat.card_pos_iff.mp (by rw [simplexLift_card p m hm hp hdegree n s]; exact hm)).2
+
+set_option linter.unusedVariables false in
+/-- Restriction to a face is a bijection of lifts. -/
+def simplexLift_face {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y (n+1)) (j : Fin (n+2)) :
+    SimplexLift p (n+1) s ≃ SimplexLift p n (s.comp (SingularChains.simplexFace n j)) :=
+  Equiv.ofBijective
+    (fun t => ⟨t.1.comp (SingularChains.simplexFace n j), by
+      rw [← ContinuousMap.comp_assoc, t.2]⟩) (by
+    set v : stdSimplex ℝ (Fin (n + 1)) := stdSimplex.vertex 0
+    constructor
+    · intro t₁ t₂ h
+      apply (simplexLiftEquivFiber p hp (n + 1) s (SingularChains.simplexFace n j v)).injective
+      apply Subtype.ext
+      have := congrArg (fun u : SimplexLift p n (s.comp (SingularChains.simplexFace n j)) => u.1 v) h
+      exact this
+    · intro u
+      set e := simplexLiftEquivFiber p hp (n + 1) s (SingularChains.simplexFace n j v)
+      refine ⟨e.symm ⟨u.1 v, simplexLift_apply u v⟩, ?_⟩
+      apply (simplexLiftEquivFiber p hp n (s.comp (SingularChains.simplexFace n j)) v).injective
+      apply Subtype.ext
+      show (e.symm ⟨u.1 v, _⟩).1 (SingularChains.simplexFace n j v) = u.1 v
+      have := congrArg Subtype.val (e.apply_symm_apply ⟨u.1 v, simplexLift_apply u v⟩)
+      exact this)
+
+set_option linter.unusedVariables false in
+theorem simplexLift_face_val {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y (n+1)) (j : Fin (n+2)) (t : SimplexLift p (n+1) s) :
+    (simplexLift_face p m hm hp hdegree n s j t).val = t.val.comp (SingularChains.simplexFace n j) :=
+  rfl
+
+/-- The transfer in degree `n`: a simplex goes to the sum of its lifts. -/
+def chainTransferDegree {X Y : TopCat.{0}} (p : X ⟶ Y) (n : ℕ) :
+    SingularChains.Chains Y n →ₗ[ℤ] SingularChains.Chains X n :=
+  SingularChains.chainLift Y n (fun s => ∑ᶠ t : SimplexLift p n s, SingularChains.simplexChain X n t.val)
+
+theorem chainTransferDegree_simplex {X Y : TopCat.{0}} (p : X ⟶ Y) (n : ℕ)
+    (s : SingularChains.SingularSimplex Y n) :
+    chainTransferDegree p n (SingularChains.simplexChain Y n s) =
+      ∑ᶠ t : SimplexLift p n s, SingularChains.simplexChain X n t.val :=
+  SingularChains.chainLift_simplex Y n _ s
+
+theorem chainTransferDegree_comm {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ) :
+    ((SingularChains.singularComplex X).d (n + 1) n).hom.comp (chainTransferDegree p (n + 1)) =
+      (chainTransferDegree p n).comp ((SingularChains.singularComplex Y).d (n + 1) n).hom := by
+  apply SingularChains.chainMap_ext Y (n + 1)
+  intro s
+  have := simplexLift_finite p m hm hp hdegree (n + 1) s
+  have := Fintype.ofFinite (SimplexLift p (n + 1) s)
+  have hfin : ∀ j : Fin (n + 2), Finite (SimplexLift p n (s.comp (SingularChains.simplexFace n j))) :=
+    fun j => simplexLift_finite p m hm hp hdegree n _
+  have := fun j => Fintype.ofFinite (SimplexLift p n (s.comp (SingularChains.simplexFace n j)))
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, chainTransferDegree_simplex,
+    finsum_eq_sum_of_fintype, map_sum, SingularChains.boundary_simplex, map_sum]
+  simp_rw [SingularChains.boundary_simplex, map_zsmul, chainTransferDegree_simplex,
+    finsum_eq_sum_of_fintype]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have h := Fintype.sum_equiv (simplexLift_face p m hm hp hdegree n s j)
+    (fun x => SingularChains.simplexChain X n (x.1.comp (SingularChains.simplexFace n j)))
+    (fun t => SingularChains.simplexChain X n t.1) (fun _ => rfl)
+  rw [← h]
+  exact (map_sum (zsmulAddGroupHom ((-1 : ℤ) ^ j.val)) (fun x : SimplexLift p (n + 1) s =>
+      SingularChains.simplexChain X n (x.1.comp (SingularChains.simplexFace n j))) Finset.univ).symm
+
+/-- **The transfer chain map** `C_*(Y) → C_*(X)` of a finite covering: a simplex goes to the sum of
+its lifts. -/
+def chainTransfer {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) : SingularCochains.chains Y ⟶ SingularCochains.chains X where
+  f n := ModuleCat.ofHom (chainTransferDegree p n)
+  comm' i j hij := by
+    obtain rfl : i = j + 1 := hij.symm
+    apply ModuleCat.hom_ext
+    exact LinearMap.ext fun c => LinearMap.congr_fun (chainTransferDegree_comm p m hm hp hdegree j) c
+
+theorem chainTransfer_simplex {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ) (s : SingularChains.SingularSimplex Y n) :
+    (chainTransfer p m hm hp hdegree).f n (SingularChains.simplexChain Y n s) =
+      ∑ᶠ t : SimplexLift p n s, SingularChains.simplexChain X n t.val :=
+  chainTransferDegree_simplex p n s
+
 end SingularCohomologyCoverTransfer
 
 end
