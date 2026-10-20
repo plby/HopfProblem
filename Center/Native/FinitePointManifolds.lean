@@ -463,6 +463,166 @@ theorem complexStructure_commute (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixe
   rw [map_add, hp, complexStructure_apply i b p ⟨realLin i q.val, hAq⟩, complexStructure_apply,
     map_add, hFp, rotatingStructure_val, rotatingStructure_val, hcomm]
 
+/-! ## The orientation of the torus and of the quotients -/
+
+instance orientationOrderNeZero (i : Fin 2) : NeZero (order i) :=
+  ⟨by change (if i = 0 then 3 else 4) ≠ 0; split <;> norm_num⟩
+
+theorem realMatrix_det (i : Fin 2) : ((matrix i).map (Int.cast : ℤ → ℝ)).det = 1 := by
+  rw [show (matrix i).map (Int.cast : ℤ → ℝ) = (Int.castRingHom ℝ).mapMatrix (matrix i) from rfl,
+    ← RingHom.map_det, matrix_det, map_one]
+
+/-- The linear part `Aᵢ ⊗ ℝ` of the affine lift of the generator. -/
+def affineLinearLift (i : Fin 2) : OrientedManifoldCohomology.Euclidean4 ≃L[ℝ] OrientedManifoldCohomology.Euclidean4 :=
+  LinearEquiv.toContinuousLinearEquiv (Matrix.toLinearEquiv' ((matrix i).map (Int.cast : ℤ → ℝ))
+    (Matrix.invertibleOfIsUnitDet _ (by rw [realMatrix_det]; exact isUnit_one)))
+
+theorem affineLinearLift_apply (i : Fin 2) (x : OrientedManifoldCohomology.Euclidean4) : affineLinearLift i x = ((matrix i).map (Int.cast : ℤ → ℝ)).mulVec x :=
+  rfl
+
+theorem affineLinearLift_det (i : Fin 2) : (affineLinearLift i).toLinearEquiv.toLinearMap.det = 1 := by
+  change LinearMap.det (Matrix.toLin' ((matrix i).map (Int.cast : ℤ → ℝ))) = 1
+  rw [LinearMap.det_toLin', realMatrix_det]
+
+/-- The affine lift `x ↦ Aᵢ x + vᵢ/mᵢ` of the generator to `ℝ⁴`. -/
+def affineLift (i : Fin 2) : OrientedManifoldCohomology.Euclidean4 ≃ₜ OrientedManifoldCohomology.Euclidean4 :=
+  OrientedManifoldCohomology.affineHomeomorph (affineLinearLift i) (fun j => (translation i j : ℝ) / (order i : ℝ))
+
+/-- The generator `gᵢ` of the action. -/
+def generatorHomeomorph (i : Fin 2) : torus 4 ≃ₜ torus 4 :=
+  cyclicAction i (Multiplicative.ofAdd (1 : ZMod (order i)))
+
+theorem generatorHomeomorph_apply (i : Fin 2) (t : torus 4) : generatorHomeomorph i t = generatorMap i t := by
+  have h := cyclicAction_nat i 1 t
+  rw [Nat.cast_one] at h
+  rw [generatorHomeomorph, h, ← Function.iterate_one (generatorMap i), generatorMap_iterate]
+  congr 2
+  funext j
+  ring
+
+theorem affineLift_square (i : Fin 2) (x : OrientedManifoldCohomology.Euclidean4) : OrientedManifoldCohomology.euclideanTorusProjection (affineLift i x) = generatorHomeomorph i (OrientedManifoldCohomology.euclideanTorusProjection x) := by
+  rw [generatorHomeomorph_apply]
+  exact (affineCap_unitTorusMk (matrix i) (translation i) (order i) x).symm
+
+theorem relativeHomologyEquiv_homeomorphLocalMap {X : TopCat.{0}} (F : X ≃ₜ X) (x : X) (n : ℕ)
+    (a : relativeHomology X ({x}ᶜ) n) :
+    OrientedManifoldCohomology.relativeHomologyEquiv X ({F x}ᶜ) n
+        (OrientedManifoldCohomology.homeomorphLocalMap n F x a) =
+      RelativeSingularHomology.relativeHomologyMap (F : C(X, X))
+        (OrientedManifoldCohomology.homeomorph_mapsTo_compl_singleton F x) n
+        (OrientedManifoldCohomology.relativeHomologyEquiv X ({x}ᶜ) n a) :=
+  OrientedManifoldCohomology.relativeHomologyEquiv_relativeMap _ _ _ _ n a
+
+/-- The local map of a composite of homeomorphisms is the composite of the local maps. -/
+theorem homeomorphLocalMap_mul {X : TopCat.{0}} (F G : X ≃ₜ X) (x : X) (n : ℕ)
+    (a : relativeHomology X ({x}ᶜ) n) :
+    OrientedManifoldCohomology.homeomorphLocalMap n (F * G) x a =
+      OrientedManifoldCohomology.homeomorphLocalMap n F (G x)
+        (OrientedManifoldCohomology.homeomorphLocalMap n G x a) := by
+  have h1 := relativeHomologyEquiv_homeomorphLocalMap (F * G) x n a
+  have h2 := relativeHomologyEquiv_homeomorphLocalMap F (G x) n
+    (OrientedManifoldCohomology.homeomorphLocalMap n G x a)
+  have h3 := relativeHomologyEquiv_homeomorphLocalMap G x n a
+  apply (OrientedManifoldCohomology.relativeHomologyEquiv X ({F (G x)}ᶜ) n).injective
+  refine (h1.trans ?_).trans h2.symm
+  rw [h3, RelativeSingularHomology.relativeHomologyMap_comp_apply (G : C(X, X)) (F : C(X, X)) _ _
+    ((OrientedManifoldCohomology.homeomorph_mapsTo_compl_singleton F (G x)).comp
+      (OrientedManifoldCohomology.homeomorph_mapsTo_compl_singleton G x))]
+  rfl
+
+theorem homeomorphLocalMap_one {X : TopCat.{0}} (x : X) (n : ℕ) (a : relativeHomology X ({x}ᶜ) n) :
+    OrientedManifoldCohomology.homeomorphLocalMap n (1 : X ≃ₜ X) x a = a := by
+  have h1 := relativeHomologyEquiv_homeomorphLocalMap (1 : X ≃ₜ X) x n a
+  apply (OrientedManifoldCohomology.relativeHomologyEquiv X ({x}ᶜ) n).injective
+  refine h1.trans ?_
+  exact LinearMap.congr_fun (RelativeSingularHomology.relativeHomologyMap_id _ n) _
+
+theorem cast_linearMap_apply {M : Type} [AddCommGroup M] [Module ℤ M] {Y : TopCat.{0}} {n : ℕ}
+    {y y' : Y} (h : y' = y) (L : M →ₗ[ℤ] relativeHomology Y ({y'}ᶜ) n) (a : M) :
+    (cast (congrArg (fun y => M →ₗ[ℤ] relativeHomology Y ({y}ᶜ) n) h) L) a =
+      cast (congrArg (fun y => relativeHomology Y ({y}ᶜ) n) h) (L a) := by
+  subst h
+  rfl
+
+theorem eq_of_cast_eq {Y : TopCat.{0}} {n : ℕ} (o : Orientation Y n) {y y' : Y} (h : y' = y)
+    (b : relativeHomology Y ({y'}ᶜ) n) (k : ℤ)
+    (hb : cast (congrArg (fun y => relativeHomology Y ({y}ᶜ) n) h) b = o.localGenerator y k) :
+    b = o.localGenerator y' k := by
+  subst h
+  exact hb
+
+theorem generator_preserves_orientation (i : Fin 2) (t : torus 4) (k : ℤ) : OrientedManifoldCohomology.homeomorphLocalMap 4 (generatorHomeomorph i) t (OrientedManifoldCohomology.torusOrientation.localGenerator t k) = OrientedManifoldCohomology.torusOrientation.localGenerator (generatorHomeomorph i t) k := by
+  obtain ⟨x, rfl⟩ := OrientedManifoldCohomology.euclideanTorusSurjective t
+  have hdet : 0 < (affineLinearLift i).toLinearEquiv.toLinearMap.det := by
+    rw [affineLinearLift_det]; exact one_pos
+  have hA := OrientedManifoldCohomology.euclideanOrientation_affine (affineLinearLift i) hdet
+    (fun j => (translation i j : ℝ) / (order i : ℝ)) x k
+  have hsq : ∀ z, OrientedManifoldCohomology.euclideanTorusProjection
+      (OrientedManifoldCohomology.affineHomeomorph (affineLinearLift i)
+        (fun j => (translation i j : ℝ) / (order i : ℝ)) z) =
+      generatorHomeomorph i (OrientedManifoldCohomology.euclideanTorusProjection z) :=
+    affineLift_square i
+  have hnat := LinearMap.congr_fun (OrientedManifoldCohomology.coveringLocalEquiv_naturality 4
+    OrientedManifoldCohomology.euclideanTorusProjection OrientedManifoldCohomology.euclideanTorusCover
+    _ (generatorHomeomorph i) hsq x)
+    (OrientedManifoldCohomology.euclideanOrientation.localGenerator x k)
+  rw [LinearMap.comp_apply, cast_linearMap_apply (hsq x).symm, LinearMap.comp_apply] at hnat
+  rw [hA] at hnat
+  simp only [LinearEquiv.coe_coe] at hnat
+  rw [← OrientedManifoldCohomology.torusOrientation_local,
+    ← OrientedManifoldCohomology.torusOrientation_local] at hnat
+  exact eq_of_cast_eq _ (hsq x).symm _ k hnat.symm
+
+theorem cyclicAction_pow (i : Fin 2) (g : Multiplicative (ZMod (order i))) :
+    cyclicAction i g = generatorHomeomorph i ^ (Multiplicative.toAdd g).val := by
+  have hg : g = Multiplicative.ofAdd (1 : ZMod (order i)) ^ (Multiplicative.toAdd g).val := by
+    rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val]
+    rfl
+  conv_lhs => rw [hg]
+  rw [map_pow]
+  rfl
+
+theorem generatorPow_preserves_orientation (i : Fin 2) (m : ℕ) (t : torus 4) (k : ℤ) :
+    OrientedManifoldCohomology.homeomorphLocalMap 4 (generatorHomeomorph i ^ m) t
+        (OrientedManifoldCohomology.torusOrientation.localGenerator t k) =
+      OrientedManifoldCohomology.torusOrientation.localGenerator ((generatorHomeomorph i ^ m) t) k := by
+  induction m generalizing t with
+  | zero => exact homeomorphLocalMap_one t 4 _
+  | succ m ih =>
+    rw [pow_succ, homeomorphLocalMap_mul, generator_preserves_orientation]
+    exact ih _
+
+theorem cyclicAction_preserves_orientation (i : Fin 2) (g : Multiplicative (ZMod (order i))) (t : torus 4) (k : ℤ) : OrientedManifoldCohomology.homeomorphLocalMap 4 (X := torus 4) (Y := torus 4) (cyclicAction i g) t (OrientedManifoldCohomology.torusOrientation.localGenerator t k) = OrientedManifoldCohomology.torusOrientation.localGenerator (cyclicAction i g t) k := by
+  rw [cyclicAction_pow]
+  exact generatorPow_preserves_orientation i _ t k
+
+theorem cyclicAction_orientation (i : Fin 2) : actionOrientation (Multiplicative (ZMod (order i))) 4 (torus 4) (cyclicAction_free i) OrientedManifoldCohomology.torusOrientation :=
+  fun g t => cyclicAction_preserves_orientation i g t 1
+
+/-- The orientation of the torus. -/
+def torusOrientation : Orientation (torus 4) 4 :=
+  OrientedManifoldCohomology.torusOrientation
+
+/-- The orientation of `Sᵢ` descended from the torus. -/
+def spaceOrientation (i : Fin 2) : Orientation (TopCat.of (Space i)) 4 :=
+  quotientOrientation (Multiplicative (ZMod (order i))) 4 (torus 4) (cyclicAction_free i) torusOrientation (cyclicAction_orientation i)
+
+theorem cover_orientation (i : Fin 2) :
+    localDegreePreserving 4 (torus 4) (TopCat.of (Space i)) torusOrientation (spaceOrientation i)
+      (TopCat.ofHom (orbitMap i)) (order i) (orbitMap_cover i).isCoveringMap (orbitMap_degree i) :=
+  fun t => (quotientOrientation_localOfT1 (Multiplicative (ZMod (order i))) 4 (torus 4)
+    (cyclicAction_free i) torusOrientation (cyclicAction_orientation i) t).symm
+
+theorem spaceOrientation_local (i : Fin 2) (t : torus 4) (k : ℤ) : (spaceOrientation i).localGenerator (orbitMap i t) k = localCoverMap 4 (TopCat.ofHom (orbitMap i)) (orbitMap_cover i).isCoveringMap t (torusOrientation.localGenerator t k) := by
+  have hk : ∀ (M : Type) [AddCommGroup M] [Module ℤ M] (e : ℤ ≃ₗ[ℤ] M), e k = k • e 1 := by
+    intro M _ _ e
+    rw [← map_zsmul, smul_eq_mul, mul_one]
+  rw [hk _ ((spaceOrientation i).localGenerator (orbitMap i t)), hk _ (torusOrientation.localGenerator t),
+    map_zsmul]
+  congr 1
+  exact quotientOrientation_local (Multiplicative (ZMod (order i))) 4 (torus 4)
+    (cyclicAction_free i) torusOrientation (cyclicAction_orientation i) t
+
 end Center.Native.FinitePoint.Manifolds
 
 end
