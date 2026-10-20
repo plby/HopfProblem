@@ -252,6 +252,8 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B081 | N03g | — | not implemented: `torus_fundamentalClass` names `torusOrientation` (N03f, returned R2) and `space_finiteCWType` needs `smooth_finiteCWType` (R4) or the explicit cells (N29h–i). Blocked. | — | — |
 | B086 | N08e | `10d02748` | `AffineCyclicQuotient.{universalProjection, Deck, deckEquiv, deckEquiv_val}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8806 jobs).` | within bounds |
 | B087 | N08f | `8c8a9137` | **returned (R5)**; supplied in corrected form as `AffineCyclicQuotient.{endpointEquivOp, endpointEquivOp_lift}` (`≃* (Pi D)ᵐᵒᵖ`, lift lemma through `.unop`) | same (`8806 jobs`) | within bounds |
+| B101 | N10f | `9208e54d` | `IntegralCellularCohomology.cellularEuler` (recorded constructor) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic`: `Build completed successfully (8794 jobs).` | within bounds |
+| B102 | N10h | `8801a79d` | `FreeCellularAction.{liftedCW, lifted_cell_count, liftedFinite, lifted_euler}` | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.FreeAction Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -292,6 +294,17 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   (Mathlib `IsQuotientCoveringMap`), `deckAction_mem_deck`, `deckHom`, `deckHom_bijective` (surjectivity by
   uniqueness of lifts, `IsCoveringMap.eq_of_comp_eq`). `universalProjection` and the carrier of `Deck` are the
   recorded constructors; the three subgroup obligations recorded as `sorry` in the temporary constructor are proved.
+- B102: `Lib/AlgebraicTopology/CellularCohomology/FreeAction.lean` created with the imports
+  `Lib.Topology.Covering.FiniteQuotientGeometry`, `Lib.AlgebraicTopology.CellularCohomology.Basic` in place of the
+  recorded `Lib.RepresentationTheory.Homological.CellularResolution` (created by N21a–N21f, later in the order;
+  `cellularEuler` lives in Basic). `OrientedManifold.lean` now imports `FreeAction` as recorded (the first seat's
+  deviation for B012 is resolved). Helpers: `Disk`, `disk_simplyConnected`, `disk_locallyPathConnected`,
+  `diskCenter`, `cellMap`, `Fiber`, `liftAt` (+ `_spec`), `lift` (+ `_center`, `_lifts`), `eq_lift`,
+  `exists_lift_eq`, `lift_injective`, `liftFun` (+ `_of_mem`, `_lifts`), `liftedMap` (+ `_apply`,
+  `_continuousOn`, `_continuousOn_symm`, `_pairwiseDisjoint`, `_mapsTo`, `_union`), `mem_liftedMap_image`,
+  `fiber_finite`, `cellX_finite`, `cellX_eventually_isEmpty`. The structure is built with Mathlib's
+  `CWComplex.mkFinite` (lifting criterion for the simply connected disk,
+  `IsCoveringMap.existsUnique_continuousMap_lifts`).
 
 ## Returns
 
