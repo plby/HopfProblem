@@ -669,6 +669,7 @@ import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantNormalization
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantNormalizationConsequences
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.ConstantEvaluationBijective
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalCriterion
+import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CofinalSingular
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.CanonicalPositiveCofinalExt
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Stalk
 import Lib.CategoryTheory.Sites.Leray.FibreStalkEvaluation.Neighborhood
