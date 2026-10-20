@@ -10,14 +10,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR003 / N03 associativity and the constant unit — `dd687579`
 - TR004 / N04 total cup ring and algebra pullback — `5cebe7fa`
 - TR005 / N05 tensor diagonal and graded commutativity — `8a6111f5`
+- TR006 / N06 recursive edge normalization — `99494572`
 
 ## In progress
 
-- TR006
+- TR007
 
 ## Next
 
-TR007, REUSE-N08, TR009, TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
+REUSE-N08, TR009, TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 

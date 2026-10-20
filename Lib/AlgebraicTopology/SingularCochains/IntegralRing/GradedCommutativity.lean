@@ -1517,15 +1517,6 @@ theorem tensorEval_zero_right (p q n : ℕ) (a : SingularCapProduct.Cochain X p)
     split_ifs <;> simp
   rw [key]; rfl
 
-/-- A transported cup product of cochains is the linear cup product in the target degree. -/
-theorem toCochain_cast_cupCochain {p q n : ℕ} (h : p + q = n)
-    (a : Cochains X (AddCommGrpCat.of ℤ) p) (b : Cochains X (AddCommGrpCat.of ℤ) q) :
-    SingularCapProduct.toCochain n (h ▸ cupCochain X p q a b) =
-      SingularCapProduct.cupChain p q n h (SingularCapProduct.toCochain p a)
-        (SingularCapProduct.toCochain q b) := by
-  subst h
-  exact cupCochain_toCochain X p q a b
-
 /-- The cochain-level graded commutativity: `a ∪ b - (-1)^{pq} b ∪ a = δ(F K)`. -/
 theorem graded_comm_classes (p q n : ℕ) (h : p + q = n) (h' : q + p = n)
     (φ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p)

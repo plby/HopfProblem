@@ -550,6 +550,15 @@ theorem cupCochain_cocycle_closed (X : TopCat.{0}) (p q : ℕ)
   exact (congrArg (fun x => (complex X (AddCommGrpCat.of ℤ)).d (p+q) (p+q+1) x)
     (ofCochain_cupChain X p q φ.1 ψ.1)).symm.trans h
 
+/-- A transported cup product of cochains is the linear cup product in the target degree. -/
+theorem toCochain_cast_cupCochain (X : TopCat.{0}) {p q n : ℕ} (h : p + q = n)
+    (a : Cochains X (AddCommGrpCat.of ℤ) p) (b : Cochains X (AddCommGrpCat.of ℤ) q) :
+    SingularCapProduct.toCochain n (h ▸ cupCochain X p q a b) =
+      SingularCapProduct.cupChain p q n h (SingularCapProduct.toCochain p a)
+        (SingularCapProduct.toCochain q b) := by
+  subst h
+  exact cupCochain_toCochain X p q a b
+
 /-- The cup product of two cocycles, as a cocycle. -/
 def cupCocycleOf (X : TopCat.{0}) (p q : ℕ)
     (φ : CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p)

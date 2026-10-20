@@ -63,6 +63,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity` — `Build completed successfully (8797 jobs).`
 - Axioms (`#print axioms` of every output): all 25 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR006 / N06 — recursive edge normalization
+
+- Commit: `99494572`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/CapProduct/CrossEvaluation.lean`, `Lib.lean`.
+- Outputs (2): `SingularIntegralCohomology.oneCocycle_constantEdge`, `SingularIntegralCohomology.formalEdgeCrossProduct_firstVertex`.
+- Notes: New legacy file, imported from Lib.lean.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation` — `Build completed successfully (8797 jobs).`
+- Axioms (`#print axioms` of every output): all 2 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
