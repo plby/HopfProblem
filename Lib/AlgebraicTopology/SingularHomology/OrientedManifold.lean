@@ -1411,6 +1411,114 @@ theorem euclideanOrientation_translation (a x : Euclidean4) (k : ℤ) : homeomor
   rw [euclideanPsi_translation, euclideanOrientation_local, euclideanOrientation_local,
     euclideanLocalGenerator_normalization, euclideanLocalGenerator_normalization]
 
+/-! ### Positive affine maps preserve the Euclidean orientation -/
+
+theorem positiveSphereAction (A : Euclidean4 ≃L[ℝ] Euclidean4) (hA : 0 < A.toLinearEquiv.toLinearMap.det) (a : SingularMayerVietoris.SingularHomology (SphereHomology.UnitSphere 3) 3) : SingularMayerVietoris.singularHomologyMap (LinearSphereAction.sphereMap ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).toContinuousLinearMap ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).injective) 3 a = a := by
+  refine LinearSphereAction.homology_of_det_pos 2 ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm) ?_ 3 a
+  have hdet : ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).toLinearEquiv.toLinearMap =
+      euclideanCoordinates.symm.toLinearEquiv.toLinearMap ∘ₗ A.toLinearEquiv.toLinearMap ∘ₗ
+        euclideanCoordinates.symm.toLinearEquiv.symm.toLinearMap :=
+    LinearMap.ext fun _ => rfl
+  rw [hdet, LinearMap.det_conj A.toLinearEquiv.toLinearMap euclideanCoordinates.symm.toLinearEquiv]
+  exact hA
+
+theorem normalize_smul_of_pos (v : EuclideanSpace ℝ (Fin 4)) {c : ℝ} (hc : 0 < c) :
+    ‖c • v‖⁻¹ • (c • v) = ‖v‖⁻¹ • v := by
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hc, smul_smul, mul_inv, mul_comm c⁻¹, mul_assoc,
+    inv_mul_cancel₀ hc.ne', mul_one]
+
+/-- The square relating `Ψ` at `x` and at `F x` for a homeomorphism `F` whose radial projections
+are related by a map `g` of spheres. -/
+theorem euclideanPsi_homeomorph (F : Euclidean4 ≃ₜ Euclidean4) (x : Euclidean4)
+    (g : C(SphereHomology.UnitSphere 3, SphereHomology.UnitSphere 3))
+    (hg : ∀ z : ({x}ᶜ : Set Euclidean4),
+      (euclideanRadial (F x) ⟨F z, fun h => z.property (F.injective h)⟩ : EuclideanSpace ℝ (Fin 4)) =
+        g (euclideanRadial x z))
+    (b : relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4) :
+    euclideanPsi (F x) (homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4)
+      F x b) = singularHomologyMap g 3 (euclideanPsi x b) := by
+  have hf : Set.MapsTo (⟨F, F.continuous⟩ : C(Euclidean4, Euclidean4)) ({x}ᶜ) ({F x}ᶜ) := by
+    intro y hy h
+    exact hy (F.injective h)
+  rw [euclideanPsi_apply]
+  change singularHomologyMap (euclideanRadial (F x)) 3 (RelativeSingularHomology.pairConnecting Euclidean4
+    ({F x}ᶜ) 3 (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({F x}ᶜ) 4
+      ((HomologicalComplex.homologyMap (relativeMap (X := TopCat.of Euclidean4)
+        (Y := TopCat.of Euclidean4) ({x}ᶜ) ({F x}ᶜ) (TopCat.ofHom ⟨F, F.continuous⟩) hf) 4).hom b))) = _
+  rw [relativeHomologyEquiv_relativeMap]
+  have hnat := LinearMap.congr_fun (RelativeSingularHomology.pairConnecting_naturality
+    (⟨F, F.continuous⟩ : C(Euclidean4, Euclidean4)) hf 3)
+    (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) ({x}ᶜ) 4 b)
+  simp only [LinearMap.comp_apply] at hnat
+  change singularHomologyMap (euclideanRadial (F x)) 3 (RelativeSingularHomology.pairConnecting Euclidean4
+    ({F x}ᶜ) 3 (RelativeSingularHomology.relativeHomologyMap _ hf (3 + 1) _)) = _
+  rw [← hnat, ← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp,
+    euclideanPsi_apply x b, ← LinearMap.comp_apply (singularHomologyMap g 3), ← SingularHomology.singularHomologyMap_comp]
+  congr 2
+  exact ContinuousMap.ext fun z => Subtype.ext (hg z)
+
+/-- The square for a homeomorphism whose differences are given by a linear automorphism. -/
+theorem euclideanPsi_of_linear_difference (F : Euclidean4 ≃ₜ Euclidean4) (A : Euclidean4 ≃L[ℝ] Euclidean4)
+    (hF : ∀ z x, F z - F x = A (z - x)) (x : Euclidean4)
+    (b : relativeHomology (TopCat.of Euclidean4) ({x}ᶜ) 4) :
+    euclideanPsi (F x) (homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4)
+      F x b) = singularHomologyMap (LinearSphereAction.sphereMap
+        ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).toContinuousLinearMap
+        ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).injective) 3 (euclideanPsi x b) := by
+  refine euclideanPsi_homeomorph F x _ (fun z => ?_) b
+  rw [euclideanRadial_apply]
+  set w := euclideanCoordinates.symm (z.val - x)
+  have hw : w ≠ 0 := by
+    intro h
+    apply z.property
+    rw [Set.mem_singleton_iff, ← sub_eq_zero]
+    exact euclideanCoordinates.symm.injective (h.trans (map_zero _).symm)
+  have hB : ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm) w =
+      euclideanCoordinates.symm (A (z.val - x)) := by
+    show euclideanCoordinates.symm (A (euclideanCoordinates (euclideanCoordinates.symm (z.val - x)))) = _
+    rw [ContinuousLinearEquiv.apply_symm_apply]
+  change _ = ‖((euclideanCoordinates.trans A).trans euclideanCoordinates.symm)
+      (euclideanRadial x z : EuclideanSpace ℝ (Fin 4))‖⁻¹ •
+    ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm)
+      (euclideanRadial x z : EuclideanSpace ℝ (Fin 4))
+  rw [euclideanRadial_apply, map_smul, normalize_smul_of_pos _ (inv_pos.mpr (norm_pos_iff.mpr hw)),
+    hB, hF]
+
+theorem euclideanPsi_linear (A : Euclidean4 ≃L[ℝ] Euclidean4) (a : relativeHomology (TopCat.of Euclidean4) ({(0 : Euclidean4)}ᶜ) 4) : euclideanPsi (A 0) (homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4) A.toHomeomorph 0 a) = SingularMayerVietoris.singularHomologyMap (LinearSphereAction.sphereMap ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).toContinuousLinearMap ((euclideanCoordinates.trans A).trans euclideanCoordinates.symm).injective) 3 (euclideanPsi 0 a) :=
+  euclideanPsi_of_linear_difference A.toHomeomorph A (fun z x => (map_sub A z x).symm) 0 a
+
+/-- The affine homeomorphism `z ↦ A z + b`. -/
+def affineHomeomorph (A : Euclidean4 ≃L[ℝ] Euclidean4) (b : Euclidean4) : Euclidean4 ≃ₜ Euclidean4 :=
+  A.toHomeomorph.trans (Homeomorph.addRight b)
+
+theorem affineHomeomorph_apply (A : Euclidean4 ≃L[ℝ] Euclidean4) (b z : Euclidean4) : affineHomeomorph A b z = A z + b :=
+  rfl
+
+theorem affineRecentered (A : Euclidean4 ≃L[ℝ] Euclidean4) (b x z : Euclidean4) (t : unitInterval) : affineHomeomorph A ((t : ℝ) • b) (z + x) - affineHomeomorph A ((t : ℝ) • b) x = A z := by
+  rw [affineHomeomorph_apply, affineHomeomorph_apply, map_add]
+  abel
+
+theorem affineRecentered_nonzero (A : Euclidean4 ≃L[ℝ] Euclidean4) (b x z : Euclidean4) (t : unitInterval) (hz : z ≠ 0) : affineHomeomorph A ((t : ℝ) • b) (z + x) - affineHomeomorph A ((t : ℝ) • b) x ≠ 0 := by
+  rw [affineRecentered]
+  intro h
+  exact hz (A.injective (h.trans (map_zero A).symm))
+
+set_option linter.unusedVariables false in
+/-- The recentred affine family `z ↦ F_t(z + x) - F_t(x)`, `F_t(z) = A z + t b`: pointwise the
+constant linear map `A`. -/
+def affineRecenteredHomotopy (A : Euclidean4 ≃L[ℝ] Euclidean4) (b x : Euclidean4) : ContinuousMap.Homotopy (⟨A, A.continuous⟩ : C(Euclidean4, Euclidean4)) (⟨A, A.continuous⟩ : C(Euclidean4, Euclidean4)) :=
+  ContinuousMap.Homotopy.refl (⟨A, A.continuous⟩ : C(Euclidean4, Euclidean4))
+
+theorem affineRecenteredHomotopy_apply (A : Euclidean4 ≃L[ℝ] Euclidean4) (b x z : Euclidean4) (t : unitInterval) : affineRecenteredHomotopy A b x (t,z) = affineHomeomorph A ((t : ℝ) • b) (z + x) - affineHomeomorph A ((t : ℝ) • b) x :=
+  (affineRecentered A b x z t).symm
+
+theorem euclideanOrientation_affine (A : Euclidean4 ≃L[ℝ] Euclidean4) (hA : 0 < A.toLinearEquiv.toLinearMap.det) (b x : Euclidean4) (k : ℤ) : homeomorphLocalMap 4 (X := TopCat.of Euclidean4) (Y := TopCat.of Euclidean4) (affineHomeomorph A b) x (euclideanOrientation.localGenerator x k) = euclideanOrientation.localGenerator (affineHomeomorph A b x) k := by
+  apply (euclideanPsi (affineHomeomorph A b x)).injective
+  rw [euclideanPsi_of_linear_difference (affineHomeomorph A b) A
+      (fun z x => by rw [affineHomeomorph_apply, affineHomeomorph_apply, map_sub]; abel) x,
+    euclideanOrientation_local, euclideanOrientation_local, euclideanLocalGenerator_normalization,
+    euclideanLocalGenerator_normalization, positiveSphereAction A hA]
+
 end EuclideanOrientation
 
 /-! ### The local map of a covering and its naturality -/
