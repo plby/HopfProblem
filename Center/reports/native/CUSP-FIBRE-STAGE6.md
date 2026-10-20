@@ -657,3 +657,29 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   `Build completed successfully (8767 jobs)`; probe `scratch/probe_N14.lean`, 12 `#print axioms`
   lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b14.log`).
 
+### B15 — N15, homology of the double curves (PARTIAL, 3 of 4)
+
+- Files: `Lib/Geometry/Toric/A2/DoubleHomology.lean` (new, legacy header; the ledger's imports plus
+  `Coproduct`, `Suspension`, `SphereHomology`, `PathComponents`, `CircleProduct`) and the FREE
+  helper `Lib/Geometry/Toric/A2/ProjectiveLineHomology.lean`; both imported from `Lib.lean`.
+  `RelativePairs.lean` gained `collar_descend_mem` (fibre condition only on the collar) and
+  `contractibleSpace_of_collar`.
+- Helper: `ℙⁿ` is Hausdorff (`projector`, the injective continuous map `[v] ↦ v v*/|v|²`);
+  `lineDegree : H₂(ℙ¹) ≃ ℤ` with `lineDegree projectiveLineClass = 1` — the square map collapses
+  `∂I²` to `[1 : 0]` and is bijective elsewhere (inverse `w ↦ w/(1 + max(|Re w|, |Im w|))`), the square
+  collar descends to a collar of `[1 : 0]`, so `H₂(ℙ¹) ≅ H₂(ℙ¹, [1:0]) ≅ H₂(I², ∂I²) ≅ H₀(pt)` and
+  `squareRelative_generator` evaluates the class.
+- Outputs (3): `D ≅` the bouquet `(Fin 3 × ℙ¹)/(poles)`; Mayer–Vietoris for the complements of the
+  two poles (contractible by the affine scalings; their overlap is `Fin 3 × (ℙ¹ ∖ poles) ≃ₕ` three
+  circles) gives `H₀ = ℤ`, `H₁ ≅ ker(ℤ³ → ℤ) ≅ ℤ²`, `H₂ ≅ ℤ³`, zero above. The degree-two coordinates
+  are the degrees of the retractions `D → ℙ¹` (identity on one sphere, the fold
+  `[z₀ : z₁] ↦ [|z₀| : |z₁|]` on the others), surjective by the sphere classes and hence bijective
+  (surjective endomorphisms of `ℤ³` are injective); `doubleHomologyCoordinates_generators` follows.
+- Deferred (not returned): `thetaHomologyCoordinates`. It needs the identification of `theta =
+  baseProjection '' D` with the theta graph (base points of the boundary curves through the moment
+  coordinate, the side pairings of the hexagon); the consumer N33 uses its edge coordinates, so it
+  must be the Mayer–Vietoris coordinate of the three edges.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.DoubleHomology` — `Build completed successfully
+  (8807 jobs)`; probe `scratch/probe_N15.lean`, 3 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b15.log`).
+

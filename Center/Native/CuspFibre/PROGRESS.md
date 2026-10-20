@@ -60,6 +60,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - N14 `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` — PARTIAL, 12 of 15 (commit
   titled 'compute the relative homology of the square times a compact space'); deferred:
   `reducedSuspensionEquiv`, `reducedSuspension_natural`, `squareSuspension_reduced_composite`.
+- N15 `Lib/Geometry/Toric/A2/DoubleHomology.lean` (+ helper module `ProjectiveLineHomology.lean`) —
+  PARTIAL, 3 of 4 (commit titled 'compute the homology of the double curves'); deferred:
+  `thetaHomologyCoordinates`.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

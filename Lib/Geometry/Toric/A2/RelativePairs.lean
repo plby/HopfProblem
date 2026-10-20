@@ -613,17 +613,17 @@ theorem goodPair_of_collar {A U : Set X} {G : unitInterval × U → U} (hcl : Is
     fun t a => hfix t ⟨a.1, hAU a.2⟩ a.2⟩
 
 /-- Collars descend along quotient maps whose only identifications lie over `A`. -/
-theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQuotientMap π)
+theorem collar_descend_mem {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQuotientMap π)
     {A : Set X} {B V : Set Z} {G : unitInterval × V → V} (hB : π ⁻¹' A = B) (hG : IsCollar B V G)
-    (hfib : ∀ z z', π z = π z' → z = z' ∨ π z ∈ A) :
-    ∃ (U : Set X) (G' : unitInterval × U → U), IsCollar A U G' := by
+    (hfib : ∀ z ∈ V, ∀ z', π z = π z' → z = z' ∨ π z ∈ A) :
+    ∃ G' : unitInterval × (π '' V) → π '' V, IsCollar A (π '' V) G' := by
   obtain ⟨hV, hBV, hc, h1, h0, hfix⟩ := hG
   subst hB
   have hsat : π ⁻¹' (π '' V) = V := by
     ext z
     refine ⟨?_, fun hz => ⟨z, hz, rfl⟩⟩
     rintro ⟨v, hv, e⟩
-    rcases hfib v z e with rfl | hA
+    rcases hfib v hv z e with rfl | hA
     · exact hv
     · exact hBV (show π z ∈ A from e ▸ hA)
   have hUo : IsOpen (π '' V) := by rw [← hπ.isOpen_preimage, hsat]; exact hV
@@ -631,7 +631,7 @@ theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQ
     obtain ⟨v, hv, e⟩ := w.2; exact ⟨⟨v, hv⟩, e⟩
   have hcomp : ∀ t (v v' : V), π v.1 = π v'.1 → π (G (t, v)).1 = π (G (t, v')).1 := by
     intro t v v' e
-    rcases hfib v.1 v'.1 e with h | hA
+    rcases hfib v.1 v.2 v'.1 e with h | hA
     · rw [Subtype.ext h]
     · have hA' : π v'.1 ∈ A := e ▸ hA
       rw [hfix t v hA, hfix t v' hA']; exact e
@@ -641,7 +641,7 @@ theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQ
   have hg : ∀ t (v : V), G' (t, ⟨π v.1, v.1, v.2, rfl⟩) = ⟨π (G (t, v)).1, _, (G _).2, rfl⟩ := by
     intro t v
     exact Subtype.ext (hcomp t _ _ (hsec ⟨π v.1, v.1, v.2, rfl⟩).choose_spec)
-  refine ⟨π '' V, G', hUo, fun x hx => ?_, ?_, fun w => ?_, fun w => ?_, fun t w hw => ?_⟩
+  refine ⟨G', hUo, fun x hx => ?_, ?_, fun w => ?_, fun w => ?_, fun t w hw => ?_⟩
   · obtain ⟨z, rfl⟩ := hπ.surjective x
     exact ⟨z, hBV hx, rfl⟩
   · refine (hπ.restrictPreimage_isOpen hUo).continuous_lift_prod_right ?_
@@ -662,6 +662,23 @@ theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQ
     have hA : (hsec w).choose.1 ∈ π ⁻¹' A := by
       show π _ ∈ A; rw [(hsec w).choose_spec]; exact hw
     rw [hfix t _ hA]; exact (hsec w).choose_spec
+
+theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQuotientMap π)
+    {A : Set X} {B V : Set Z} {G : unitInterval × V → V} (hB : π ⁻¹' A = B) (hG : IsCollar B V G)
+    (hfib : ∀ z z', π z = π z' → z = z' ∨ π z ∈ A) :
+    ∃ (U : Set X) (G' : unitInterval × U → U), IsCollar A U G' := by
+  obtain ⟨G', hG'⟩ := collar_descend_mem hπ hB hG fun z _ z' e => hfib z z' e
+  exact ⟨_, G', hG'⟩
+
+/-- A collar of a point is a contractible neighbourhood. -/
+theorem contractibleSpace_of_collar {x : X} {U : Set X} {G : unitInterval × U → U}
+    (hG : IsCollar {x} U G) : ContractibleSpace U := by
+  obtain ⟨hUo, hpU, hc, h1, h0, -⟩ := hG
+  have : Nonempty U := ⟨⟨x, hpU rfl⟩⟩
+  rw [contractible_iff_id_nullhomotopic]
+  refine ⟨⟨x, hpU rfl⟩, ⟨(ContinuousMap.Homotopy.symm
+    { toFun := G, continuous_toFun := hc, map_zero_left := fun u => ?_, map_one_left := h1 })⟩⟩
+  exact Subtype.ext (h0 u)
 
 /-- Collars along a homeomorphism. -/
 theorem collar_homeomorph {Z : Type} [TopologicalSpace Z] (e : Z ≃ₜ X) {A : Set X} {B V : Set Z}
