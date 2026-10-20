@@ -798,6 +798,139 @@ theorem radial_shrinks (p : UpperHalfPlane) (r : ℝ) (s : unitInterval) (z : Up
         nlinarith
     _ < r := hz
 
+/-! ### Equivariance under Möbius transformations fixing the centre -/
+
+open scoped MatrixGroups in
+/-- The denominator `c z + d` of a Möbius transformation. -/
+def slDenom (m : SL(2, ℝ)) (z : ℂ) : ℂ := ((m 1 0 : ℝ) : ℂ) * z + ((m 1 1 : ℝ) : ℂ)
+
+open scoped MatrixGroups in
+theorem sl_smul_coe (m : SL(2, ℝ)) (z : UpperHalfPlane) :
+    ((m • z : UpperHalfPlane) : ℂ) = (((m 0 0 : ℝ) : ℂ) * z + ((m 0 1 : ℝ) : ℂ)) / slDenom m z := by
+  rw [UpperHalfPlane.coe_specialLinearGroup_apply]
+  simp only [Algebra.algebraMap_self, RingHom.id_apply, slDenom]
+
+open scoped MatrixGroups in
+theorem sl_det (m : SL(2, ℝ)) : m 0 0 * m 1 1 - m 0 1 * m 1 0 = 1 := by
+  have h := m.2
+  rwa [Matrix.det_fin_two] at h
+
+open scoped MatrixGroups in
+theorem slDenom_ne_zero (m : SL(2, ℝ)) {z : ℂ} (hz : z.im ≠ 0) : slDenom m z ≠ 0 := by
+  intro h
+  have him := congrArg Complex.im h
+  simp only [slDenom, Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, add_zero, Complex.zero_im] at him
+  have hc : m 1 0 = 0 := by
+    rcases mul_eq_zero.mp him with h0 | h0
+    · exact h0
+    · exact absurd h0 hz
+  have hre := congrArg Complex.re h
+  simp only [slDenom, Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, sub_zero, Complex.zero_re, hc, zero_add] at hre
+  have hdet := sl_det m
+  rw [hc, hre] at hdet
+  norm_num at hdet
+
+open scoped MatrixGroups in
+/-- `m z - m w = (z - w)/((c z + d)(c w + d))`. -/
+theorem sl_sub_sl (m : SL(2, ℝ)) {z w : ℂ} (hz : slDenom m z ≠ 0) (hw : slDenom m w ≠ 0) :
+    (((m 0 0 : ℝ) : ℂ) * z + ((m 0 1 : ℝ) : ℂ)) / slDenom m z -
+      (((m 0 0 : ℝ) : ℂ) * w + ((m 0 1 : ℝ) : ℂ)) / slDenom m w =
+      (z - w) / (slDenom m z * slDenom m w) := by
+  have hdet : ((m 0 0 : ℝ) : ℂ) * ((m 1 1 : ℝ) : ℂ) - ((m 0 1 : ℝ) : ℂ) * ((m 1 0 : ℝ) : ℂ) = 1 := by
+    exact_mod_cast sl_det m
+  rw [div_sub_div _ _ hz hw]
+  congr 1
+  unfold slDenom
+  linear_combination (z - w) * hdet
+
+open scoped MatrixGroups in
+/-- The rotation factor of a Möbius transformation fixing `p`, in the disc coordinate. -/
+def rotationFactor (p : UpperHalfPlane) (m : SL(2, ℝ)) : ℂ :=
+  slDenom m (starRingEnd ℂ (p : ℂ)) / slDenom m (p : ℂ)
+
+open scoped MatrixGroups in
+theorem slDenom_conj (m : SL(2, ℝ)) (z : ℂ) : slDenom m (starRingEnd ℂ z) = starRingEnd ℂ (slDenom m z) := by
+  unfold slDenom
+  rw [map_add, map_mul, Complex.conj_ofReal, Complex.conj_ofReal]
+
+open scoped MatrixGroups in
+theorem norm_rotationFactor (p : UpperHalfPlane) (m : SL(2, ℝ)) : ‖rotationFactor p m‖ = 1 := by
+  unfold rotationFactor
+  rw [slDenom_conj, norm_div, Complex.norm_conj,
+    div_self (norm_ne_zero_iff.mpr (slDenom_ne_zero m p.im_pos.ne'))]
+
+open scoped MatrixGroups in
+theorem sl_smul_conj (m : SL(2, ℝ)) (p : UpperHalfPlane) (hm : m • p = p) :
+    (((m 0 0 : ℝ) : ℂ) * starRingEnd ℂ (p : ℂ) + ((m 0 1 : ℝ) : ℂ)) / slDenom m (starRingEnd ℂ (p : ℂ)) =
+      starRingEnd ℂ (p : ℂ) := by
+  have h : starRingEnd ℂ ((m • p : UpperHalfPlane) : ℂ) = starRingEnd ℂ (p : ℂ) :=
+    congrArg (fun z : UpperHalfPlane => starRingEnd ℂ (z : ℂ)) hm
+  rw [sl_smul_coe, map_div₀, map_add, map_mul, Complex.conj_ofReal, Complex.conj_ofReal,
+    ← slDenom_conj] at h
+  exact h
+
+open scoped MatrixGroups in
+theorem cayleyInv_sl_smul (p : UpperHalfPlane) (m : SL(2, ℝ)) (hm : m • p = p) (z : UpperHalfPlane) :
+    cayleyInv p ((m • z : UpperHalfPlane) : ℂ) = rotationFactor p m * cayleyInv p (z : ℂ) := by
+  have hp : (p.re : ℂ) + (p.im : ℂ) * Complex.I = (p : ℂ) := UpperHalfPlane.re_add_im p
+  have hpbar : (p.re : ℂ) - (p.im : ℂ) * Complex.I = starRingEnd ℂ (p : ℂ) := by
+    apply Complex.ext <;> simp
+  have hpim : (starRingEnd ℂ (p : ℂ)).im ≠ 0 := by
+    rw [Complex.conj_im]; exact neg_ne_zero.mpr p.im_pos.ne'
+  have hdz : slDenom m (z : ℂ) ≠ 0 := slDenom_ne_zero m z.im_pos.ne'
+  have hdp : slDenom m (p : ℂ) ≠ 0 := slDenom_ne_zero m p.im_pos.ne'
+  have hdpb : slDenom m (starRingEnd ℂ (p : ℂ)) ≠ 0 := slDenom_ne_zero m hpim
+  have hz1 : (z : ℂ) - starRingEnd ℂ (p : ℂ) ≠ 0 := by
+    intro h
+    have := congrArg Complex.im h
+    simp only [Complex.sub_im, Complex.conj_im, Complex.zero_im, UpperHalfPlane.coe_im] at this
+    linarith [z.im_pos, p.im_pos]
+  have hmz : ((m • z : UpperHalfPlane) : ℂ) - (p : ℂ) = ((z : ℂ) - p) / (slDenom m z * slDenom m p) := by
+    conv_lhs => rw [← hm]
+    rw [sl_smul_coe, sl_smul_coe]
+    exact sl_sub_sl m hdz hdp
+  have hmzb : ((m • z : UpperHalfPlane) : ℂ) - starRingEnd ℂ (p : ℂ) =
+      ((z : ℂ) - starRingEnd ℂ (p : ℂ)) / (slDenom m z * slDenom m (starRingEnd ℂ (p : ℂ))) := by
+    conv_lhs => rw [← sl_smul_conj m p hm]
+    rw [sl_smul_coe]
+    exact sl_sub_sl m hdz hdpb
+  have e1 : ∀ w : ℂ, w - (p.re : ℂ) - (p.im : ℂ) * Complex.I = w - (p : ℂ) := fun w => by
+    rw [sub_sub, hp]
+  have e2 : ∀ w : ℂ, w - (p.re : ℂ) + (p.im : ℂ) * Complex.I = w - starRingEnd ℂ (p : ℂ) :=
+    fun w => by rw [← hpbar]; ring
+  unfold cayleyInv
+  rw [e1, e2, e1, e2, hmz, hmzb]
+  unfold rotationFactor
+  field_simp
+
+theorem invDiscCoord_mul_of_norm_eq_one (a : ℝ) {u : ℂ} (hu : ‖u‖ = 1) (w : ℂ) :
+    invDiscCoord a (u * w) = u * invDiscCoord a w := by
+  unfold invDiscCoord
+  rw [norm_mul, hu, one_mul]
+  ring
+
+open scoped MatrixGroups in
+theorem hyperbolicExp_symm_sl_smul (p : UpperHalfPlane) (m : SL(2, ℝ)) (hm : m • p = p) (z : UpperHalfPlane) :
+    (hyperbolicExp p).symm (m • z) = rotationFactor p m * (hyperbolicExp p).symm z := by
+  rw [hyperbolicExp_symm_apply, hyperbolicExp_symm_apply, cayleyInv_sl_smul p m hm,
+    invDiscCoord_mul_of_norm_eq_one _ (norm_rotationFactor p m)]
+
+open scoped MatrixGroups in
+theorem hyperbolicExp_sl_smul (p : UpperHalfPlane) (m : SL(2, ℝ)) (hm : m • p = p) (v : ℂ) :
+    m • hyperbolicExp p v = hyperbolicExp p (rotationFactor p m * v) := by
+  apply (hyperbolicExp p).symm.injective
+  rw [hyperbolicExp_symm_sl_smul p m hm, Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply]
+
+open scoped MatrixGroups in
+/-- The radial contraction commutes with the Möbius transformations fixing the centre. -/
+theorem radialContraction_sl_smul (p : UpperHalfPlane) (m : SL(2, ℝ)) (hm : m • p = p)
+    (s : unitInterval) (z : UpperHalfPlane) :
+    radialContraction p (s, m • z) = m • radialContraction p (s, z) := by
+  rw [radialContraction_apply, radialContraction_apply, hyperbolicExp_symm_sl_smul p m hm,
+    hyperbolicExp_sl_smul p m hm, mul_smul_comm]
+
 end HyperbolicExp
 
 end StabilizerNeighborhood
