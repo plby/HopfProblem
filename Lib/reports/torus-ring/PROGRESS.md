@@ -19,14 +19,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR012 / N12 character marking — `b5f9b660`
 - TR013 / N13 character squares and anticommutation — `9e8a06c0`
 - TR014 / N14 exterior algebra and its coordinate basis — `cd828862`
+- TR015 / N15 universal graded marking map — `86704e42`
 
 ## In progress
 
-- TR015
+- TR016
 
 ## Next
 
-TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
+TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 

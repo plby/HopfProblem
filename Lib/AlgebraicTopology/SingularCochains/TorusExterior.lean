@@ -396,6 +396,84 @@ theorem orderedCup_total (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
 theorem orderedCup_gradedMarkingHom (n r : ℕ) (v : Fin r → (Fin n → ℤ)) :
     orderedCup n r v = gradedMarkingHom n r (exteriorPower.ιMulti ℤ r v) := rfl
 
+/-! ## The top cup period -/
+
+/-- A class transported along an equality of degrees has the same total image. -/
+theorem of_cast_coh (X : TopCat.{0}) {m m' : ℕ} (h : m = m') (x : Coh X m) :
+    DirectSum.of (fun k => Coh X k) m' (h ▸ x) = DirectSum.of (fun k => Coh X k) m x := by
+  subst h; rfl
+
+/-- The splitting `S × Tʳ ≅ Tʳ⁺¹` with the new circle in coordinate `0`. -/
+def torusSplit (r : ℕ) : TopCat.of (circle × torus r) ⟶ torus (r + 1) :=
+  TopCat.ofHom ((PeriodTorusHigherHomology.productTorusSuccHomeomorph r).symm :
+    C(AddCircle (1 : ℝ) × PeriodTorusHigherHomology.ProductTorus r,
+      PeriodTorusHigherHomology.ProductTorus (r + 1)))
+
+theorem torusSplit_character_zero (r : ℕ) :
+    torusSplit r ≫ character (Pi.single (0 : Fin (r+1)) (1 : ℤ)) = TopCat.ofHom ContinuousMap.fst := by
+  ext x
+  change ∑ j, (Pi.single (0 : Fin (r+1)) (1 : ℤ) : Fin (r+1) → ℤ) j •
+    (Fin.cons x.1 x.2 : Fin (r+1) → AddCircle (1 : ℝ)) j = x.1
+  rw [Finset.sum_eq_single 0 (fun j _ hj => by rw [Pi.single_eq_of_ne hj, zero_smul])
+    (fun h => absurd (Finset.mem_univ _) h), Pi.single_eq_same, one_smul, Fin.cons_zero]
+
+theorem torusSplit_character_succ (r : ℕ) (j : Fin r) :
+    torusSplit r ≫ character (Pi.single j.succ (1 : ℤ)) =
+      TopCat.ofHom ContinuousMap.snd ≫ character (Pi.single j (1 : ℤ)) := by
+  ext x
+  change ∑ k, (Pi.single j.succ (1 : ℤ) : Fin (r+1) → ℤ) k •
+    (Fin.cons x.1 x.2 : Fin (r+1) → AddCircle (1 : ℝ)) k =
+      ∑ k, (Pi.single j (1 : ℤ) : Fin r → ℤ) k • x.2 k
+  rw [Fin.sum_univ_succ]
+  simp [Pi.single_apply, Fin.succ_ne_zero]
+
+/-- The top class pulls back along the splitting to the cross product form
+`ω_{r+1} ↦ pr_S^* e ∪ pr_T^* ω_r`. -/
+theorem pullback_torusSplit_topCup (r : ℕ) :
+    pullback (torusSplit r) (r+1) (orderedCup (r+1) (r+1) (fun j => Pi.single j 1)) =
+      Nat.add_comm 1 r ▸ cup (TopCat.of (circle × torus r)) 1 r
+        (pullback (TopCat.ofHom ContinuousMap.fst) 1 circleGenerator)
+        (pullback (TopCat.ofHom ContinuousMap.snd) r (orderedCup r r (fun j => Pi.single j 1))) := by
+  apply DirectSum.of_injective (β := fun k => Coh (TopCat.of (circle × torus r)) k) (r+1)
+  rw [of_cast_coh, ← totalPullback_of, orderedCup_total, map_list_prod, List.map_ofFn,
+    List.ofFn_succ, List.prod_cons]
+  change _ = DirectSum.of _ (1 + r) (GradedMonoid.GMul.mul _ _)
+  rw [← DirectSum.of_mul_of, ← totalPullback_of (TopCat.ofHom ContinuousMap.snd), orderedCup_total,
+    map_list_prod, List.map_ofFn]
+  congr 1
+  · change totalPullback (torusSplit r) (DirectSum.of _ 1 (characterClass (r+1) (Pi.single 0 1))) = _
+    rw [totalPullback_of, characterClass_apply, ← LinearMap.comp_apply, ← pullback_comp,
+      torusSplit_character_zero]
+  · refine congrArg List.prod (congrArg List.ofFn (funext fun j => ?_))
+    change totalPullback (torusSplit r) (DirectSum.of _ 1 (characterClass (r+1) (Pi.single j.succ 1))) =
+      totalPullback (TopCat.ofHom ContinuousMap.snd) (DirectSum.of _ 1 (characterClass r (Pi.single j 1)))
+    rw [totalPullback_of, totalPullback_of, characterClass_apply, characterClass_apply,
+      ← LinearMap.comp_apply, ← pullback_comp, ← LinearMap.comp_apply, ← pullback_comp,
+      torusSplit_character_succ]
+
+theorem topCup_period (r : ℕ) :
+    evaluation (torus r) r (orderedCup r r (fun j => Pi.single j 1))
+      (PeriodTorusHigherHomology.productTorusTopClass r) = 1 := by
+  induction r with
+  | zero =>
+    rw [PeriodTorusHigherHomology.productTorusTopClass_zero]
+    have h : orderedCup 0 0 (fun j => Pi.single j 1) = unitClass (torus 0) := by
+      apply DirectSum.of_injective (β := fun k => Coh (torus 0) k) 0
+      rw [orderedCup_total, List.ofFn_zero, List.prod_nil]
+      rfl
+    rw [h]
+    exact unitClass_period (torus 0) 0
+  | succ r ih =>
+    rw [PeriodTorusHigherHomology.productTorusTopClass_succ_cross]
+    change evaluation (torus (r+1)) (r+1) _ (pushforward (torusSplit r) (r+1)
+      (SingularHomology.crossProductHomology circle (torus r) r circleLoop
+        (PeriodTorusHigherHomology.productTorusTopClass r))) = 1
+    refine (evaluation_natural (torusSplit r) (r+1) _ _).symm.trans ?_
+    rw [pullback_torusSplit_topCup]
+    refine (cup_cross_evaluation circle (torus r) r circleGenerator _ circleLoop _).trans ?_
+    rw [ih, mul_one]
+    exact circleGenerator_period
+
 end SingularIntegralCohomology
 
 end

@@ -144,6 +144,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR015 / N15 — universal graded marking map
+
+- Commit: `86704e42`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (7): `SingularIntegralCohomology.markingHom`, `SingularIntegralCohomology.markingHom_generator`, `SingularIntegralCohomology.gradedMarkingHom`, `SingularIntegralCohomology.gradedMarkingHom_coherence`, `SingularIntegralCohomology.orderedCup`, `SingularIntegralCohomology.orderedCup_total`, `SingularIntegralCohomology.orderedCup_gradedMarkingHom`.
+- Notes: markingHom body as recorded. gradedMarkingHom := degree-r component of markingHom on Λ^r; coherence by exteriorPower.linearMap_ext and homogeneity of ordered products of degree-one classes. orderedCup := gradedMarkingHom of ιMulti (so orderedCup_gradedMarkingHom is rfl). Helpers: list_prod_of_one_homogeneous, markingHom_ιMulti.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 7 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
