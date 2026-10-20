@@ -206,6 +206,105 @@ theorem matrix_range_representation {ι : Type u} [Fintype ι] [DecidableEq ι]
     (P : Matrix ι ι ℤ) (x : ι → ℤ) : Matrix.toLin' P x = P.mulVec x :=
   rfl
 
+/-! ## The periodic resolution of a finite cyclic group -/
+
+/-- The periodic free resolution `⋯ → R → R → R → k` of the trivial module over a finite cyclic
+group with generator `g`: odd differentials `g - 1`, even positive differentials the norm. -/
+def periodicResolution (k : Type u) {G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g) :
+    CategoryTheory.ProjectiveResolution (Rep.trivial k G k) :=
+  Rep.FiniteCyclicGroup.resolution k g hg
+
+theorem periodicResolution_complex (k : Type u) {G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g) :
+    (periodicResolution k g hg).complex =
+      (Rep.FiniteCyclicGroup.chainComplexFunctor k g).obj (Rep.leftRegular k G) :=
+  rfl
+
+/-- `Hom(P_*, A)` is the periodic complex `A → A → A → ⋯` with differentials `g - 1` and the
+norm, by evaluation at `1`. -/
+def periodicHomIso {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (A : Rep.{u} k G) (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g) :
+    (periodicResolution k g hg).complex.linearYonedaObj k A ≅
+      Rep.FiniteCyclicGroup.moduleCatCochainComplex A g :=
+  Rep.FiniteCyclicGroup.homResolutionIso A g hg
+
+theorem periodic_d {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (A : Rep.{u} k G) (g : G) (n : ℕ) :
+    (Rep.FiniteCyclicGroup.moduleCatCochainComplex A g).d n (n + 1) =
+      if Even n then ModuleCat.ofHom (Rep.applyAsHom A g - 𝟙 A).hom.toLinearMap
+      else ModuleCat.ofHom A.norm.hom.toLinearMap :=
+  by simp [Rep.FiniteCyclicGroup.moduleCatCochainComplex, HomologicalComplex.alternatingConst]
+
+theorem norm_apply {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (A : Rep.{u} k G) (a : A) : A.norm.hom a = ∑ g : G, A.ρ g a :=
+  by simp [Rep.norm, Representation.norm]
+
+/-- The integral recurrence: for `Σⱼ aⱼ = 0`, `bⱼ = -Σ_{k ≤ j} aₖ` solves `(s - 1) b = a`. -/
+theorem cyclic_coefficient_recurrence (m : ℕ) (hm : 0 < m) (a : Fin m → ℤ)
+    (ha : ∑ j, a j = 0) :
+    let b : Fin m → ℤ := fun j => - ∑ k ∈ Finset.range (j.val + 1), a ⟨k % m, Nat.mod_lt _ hm⟩
+    ∀ j : Fin m, b ⟨(j.val + m - 1) % m, Nat.mod_lt _ hm⟩ - b j = a j := by
+  intro b j
+  have hfull : ∑ k ∈ Finset.range m, a ⟨k % m, Nat.mod_lt _ hm⟩ = 0 := by
+    rw [← ha, ← Fin.sum_univ_eq_sum_range (fun k => a ⟨k % m, Nat.mod_lt _ hm⟩)]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    congr 1
+    exact Fin.ext (Nat.mod_eq_of_lt i.isLt)
+  have hj : a ⟨j.val % m, Nat.mod_lt _ hm⟩ = a j := congrArg a (Fin.ext (Nat.mod_eq_of_lt j.isLt))
+  rcases Nat.eq_zero_or_pos j.val with h0 | hpos
+  · have hidx : (j.val + m - 1) % m = m - 1 := by
+      rw [h0, Nat.zero_add]; exact Nat.mod_eq_of_lt (by omega)
+    have hb1 : b ⟨(j.val + m - 1) % m, Nat.mod_lt _ hm⟩ = 0 := by
+      show - ∑ k ∈ Finset.range ((j.val + m - 1) % m + 1), a ⟨k % m, Nat.mod_lt _ hm⟩ = 0
+      rw [hidx, Nat.sub_add_cancel hm, hfull, neg_zero]
+    have hb2 : b j = - a j := by
+      show - ∑ k ∈ Finset.range (j.val + 1), a ⟨k % m, Nat.mod_lt _ hm⟩ = - a j
+      rw [h0, Finset.sum_range_one, ← hj, h0]
+    rw [hb1, hb2, zero_sub, neg_neg]
+  · have hidx : (j.val + m - 1) % m = j.val - 1 := by
+      rw [show j.val + m - 1 = (j.val - 1) + m by omega, Nat.add_mod_right]
+      exact Nat.mod_eq_of_lt (by omega)
+    show - ∑ k ∈ Finset.range ((j.val + m - 1) % m + 1), a ⟨k % m, Nat.mod_lt _ hm⟩ -
+      - ∑ k ∈ Finset.range (j.val + 1), a ⟨k % m, Nat.mod_lt _ hm⟩ = a j
+    rw [hidx, Nat.sub_add_cancel hpos, Finset.sum_range_succ, hj]
+    ring
+
+/-- Sums over a finite cyclic group are sums over the powers `gʲ`, `j < |G|`. -/
+theorem sum_generator_powers {G : Type u} [CommGroup G] [Fintype G] {M : Type v}
+    [AddCommMonoid M] (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g) (f : G → M) :
+    ∑ h : G, f h = ∑ j ∈ Finset.range (Fintype.card G), f (g ^ j) := by
+  have hord : orderOf g = Fintype.card G := by
+    rw [orderOf_eq_card_of_forall_mem_zpowers hg, Nat.card_eq_fintype_card]
+  rw [← hord, ← Finset.sum_image (f := f) (g := fun j => g ^ j)
+    (fun a ha b hb h => pow_injOn_Iio_orderOf (Finset.mem_range.mp ha) (Finset.mem_range.mp hb) h)]
+  refine Finset.sum_congr (Finset.eq_univ_of_forall fun h => ?_).symm fun _ _ => rfl
+  exact (mem_powers_iff_mem_range_orderOf).mp (mem_powers_iff_mem_zpowers.mpr (hg h))
+
+theorem norm_generator_powers {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (A : Rep.{u} k G) (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g) :
+    A.norm.hom.toLinearMap = ∑ j ∈ Finset.range (Fintype.card G), (A.ρ g) ^ j := by
+  ext a
+  change A.norm.hom a = _
+  rw [norm_apply, sum_generator_powers g hg (fun h => A.ρ h a), LinearMap.sum_apply]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [map_pow]
+
+theorem toMatrix_pow {k : Type u} [CommRing k] {M : Type v} [AddCommGroup M] [Module k M]
+    {ι : Type w} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k M) (f : M →ₗ[k] M) (j : ℕ) :
+    LinearMap.toMatrix b b (f ^ j) = (LinearMap.toMatrix b b f) ^ j := by
+  induction j with
+  | zero => rw [pow_zero, pow_zero, LinearMap.toMatrix_one]
+  | succ j ih => rw [pow_succ, pow_succ, LinearMap.toMatrix_mul, ih]
+
+theorem norm_matrix {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
+    (A : Rep.{u} k G) (g : G) (hg : ∀ x : G, x ∈ Subgroup.zpowers g)
+    {ι : Type v} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k A) :
+    LinearMap.toMatrix b b A.norm.hom.toLinearMap =
+      ∑ j ∈ Finset.range (Fintype.card G), (LinearMap.toMatrix b b (A.ρ g)) ^ j := by
+  rw [norm_generator_powers A g hg, map_sum]
+  exact Finset.sum_congr rfl fun j _ => toMatrix_pow b _ j
+
 end CyclicIntegralAlgebra
 
 end
