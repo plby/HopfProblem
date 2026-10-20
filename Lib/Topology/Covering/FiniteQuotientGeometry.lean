@@ -582,6 +582,157 @@ theorem averagedMetric_smul (h : G) (x y : M) :
 
 end AveragedTopology
 
+section OrbitMetric
+
+variable (G : Type u) [Group G] [Fintype G] {M : Type v} [MetricSpace M] [MulAction G M]
+  [ContinuousConstSMul G M]
+
+/-- The distance between two orbits: the minimum of the averaged distance over one orbit. -/
+def orbitDist (x y : M) : ℝ := ⨅ g : G, averagedDist G x (g • y)
+
+theorem orbitDist_le (x y : M) (g : G) : orbitDist G x y ≤ averagedDist G x (g • y) :=
+  ciInf_le (Set.finite_range _).bddBelow g
+
+theorem exists_orbitDist_eq (x y : M) : ∃ g : G, averagedDist G x (g • y) = orbitDist G x y :=
+  exists_eq_ciInf_of_finite
+
+theorem le_orbitDist {x y : M} {c : ℝ} (h : ∀ g : G, c ≤ averagedDist G x (g • y)) :
+    c ≤ orbitDist G x y :=
+  le_ciInf h
+
+theorem orbitDist_nonneg (x y : M) : 0 ≤ orbitDist G x y :=
+  le_orbitDist G fun g => averagedDist_nonneg G x (g • y)
+
+theorem orbitDist_self (x : M) : orbitDist G x x = 0 :=
+  le_antisymm (by simpa [averagedDist_self] using orbitDist_le G x x 1) (orbitDist_nonneg G x x)
+
+theorem orbitDist_smul_right (x y : M) (h : G) : orbitDist G x (h • y) = orbitDist G x y := by
+  apply le_antisymm
+  · refine le_orbitDist G fun g => ?_
+    have := orbitDist_le G x (h • y) (g * h⁻¹)
+    rwa [mul_smul, inv_smul_smul] at this
+  · refine le_orbitDist G fun g => ?_
+    have := orbitDist_le G x y (g * h)
+    rwa [mul_smul] at this
+
+theorem orbitDist_smul_left (x y : M) (h : G) : orbitDist G (h • x) y = orbitDist G x y := by
+  apply le_antisymm
+  · refine le_orbitDist G fun g => ?_
+    have := orbitDist_le G (h • x) y (h * g)
+    rwa [mul_smul, averagedDist_smul] at this
+  · refine le_orbitDist G fun g => ?_
+    have := orbitDist_le G x y (h⁻¹ * g)
+    rwa [mul_smul, ← averagedDist_smul G h, smul_inv_smul] at this
+
+theorem orbitDist_comm (x y : M) : orbitDist G x y = orbitDist G y x := by
+  have key : ∀ x y : M, orbitDist G x y ≤ orbitDist G y x := by
+    intro x y
+    obtain ⟨g, hg⟩ := exists_orbitDist_eq G y x
+    rw [← hg, averagedDist_comm, ← orbitDist_smul_left G _ _ g]
+    exact orbitDist_le G _ _ 1 |>.trans_eq (by rw [one_smul])
+  exact le_antisymm (key x y) (key y x)
+
+theorem orbitDist_triangle (x y z : M) :
+    orbitDist G x z ≤ orbitDist G x y + orbitDist G y z := by
+  obtain ⟨g, hg⟩ := exists_orbitDist_eq G x y
+  obtain ⟨h, hh⟩ := exists_orbitDist_eq G y z
+  rw [← hg, ← hh, ← averagedDist_smul G g y (h • z), smul_smul]
+  exact (orbitDist_le G x z (g * h)).trans (averagedDist_triangle G _ _ _)
+
+theorem orbitDist_eq_zero {x y : M} (h : orbitDist G x y = 0) : ∃ g : G, g • y = x := by
+  obtain ⟨g, hg⟩ := exists_orbitDist_eq G x y
+  exact ⟨g, (averagedDist_eq_zero G (hg.trans h)).symm⟩
+
+theorem orbitDist_lt_iff (x y : M) (ε : ℝ) :
+    orbitDist G x y < ε ↔ ∃ g : G, averagedDist G x (g • y) < ε := by
+  constructor
+  · intro h
+    obtain ⟨g, hg⟩ := exists_orbitDist_eq G x y
+    exact ⟨g, hg ▸ h⟩
+  · rintro ⟨g, hg⟩
+    exact (orbitDist_le G x y g).trans_lt hg
+
+/-- The orbit distance descends to the orbit space. -/
+def orbitQuotientDist (p q : MulAction.orbitRel.Quotient G M) : ℝ :=
+  Quotient.liftOn₂' p q (orbitDist G) fun x y x' y' hx hy => by
+    obtain ⟨g, rfl⟩ := MulAction.orbitRel_apply.mp hx
+    obtain ⟨h, rfl⟩ := MulAction.orbitRel_apply.mp hy
+    rw [orbitDist_smul_left, orbitDist_smul_right]
+
+theorem orbitQuotientDist_mk (x y : M) :
+    orbitQuotientDist G (Quotient.mk (MulAction.orbitRel G M) x) (Quotient.mk (MulAction.orbitRel G M) y) =
+      orbitDist G x y :=
+  rfl
+
+/-- The orbit metric with its own metric topology. -/
+@[instance_reducible] def orbitMetricCore : MetricSpace (MulAction.orbitRel.Quotient G M) where
+  dist := orbitQuotientDist G
+  dist_self p := by
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective p
+    exact orbitDist_self G x
+  dist_comm p q := by
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective p
+    obtain ⟨y, rfl⟩ := Quotient.mk_surjective q
+    exact orbitDist_comm G x y
+  dist_triangle p q r := by
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective p
+    obtain ⟨y, rfl⟩ := Quotient.mk_surjective q
+    obtain ⟨z, rfl⟩ := Quotient.mk_surjective r
+    exact orbitDist_triangle G x y z
+  edist_dist _ _ := rfl
+  eq_of_dist_eq_zero {p q} h := by
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective p
+    obtain ⟨y, rfl⟩ := Quotient.mk_surjective q
+    obtain ⟨g, hg⟩ := orbitDist_eq_zero G h
+    exact (Quotient.sound (MulAction.orbitRel_apply.mpr ⟨g, hg⟩) :
+      Quotient.mk (MulAction.orbitRel G M) x = Quotient.mk _ y)
+
+theorem orbitMetricCore_topology :
+    (inferInstance : TopologicalSpace (MulAction.orbitRel.Quotient G M)) =
+      (orbitMetricCore G (M := M)).toUniformSpace.toTopologicalSpace := by
+  apply le_antisymm
+  · -- the projection is `1`-Lipschitz for the averaged metric
+    have hcont : @Continuous M (MulAction.orbitRel.Quotient G M) _
+        (orbitMetricCore G (M := M)).toUniformSpace.toTopologicalSpace
+        (Quotient.mk (MulAction.orbitRel G M)) := by
+      refine (@Metric.continuous_iff M _ (averagedMetric G (M := M)).toPseudoMetricSpace
+        (orbitMetricCore G (M := M)).toPseudoMetricSpace _).mpr fun x ε hε => ⟨ε, hε, fun y hy => ?_⟩
+      change orbitDist G y x < ε
+      have : averagedDist G y x < ε := hy
+      exact (orbitDist_lt_iff G y x ε).mpr ⟨1, by rwa [one_smul]⟩
+    exact continuous_iff_coinduced_le.mp hcont
+  · rw [TopologicalSpace.le_def]
+    intro s hs
+    rw [@Metric.isOpen_iff _ (orbitMetricCore G (M := M)).toPseudoMetricSpace]
+    rintro ⟨x⟩ hx
+    have hopen : IsOpen (Quotient.mk (MulAction.orbitRel G M) ⁻¹' s) := hs
+    obtain ⟨ε, hε, hball⟩ :=
+      (@Metric.isOpen_iff M (averagedMetric G (M := M)).toPseudoMetricSpace _).mp hopen x hx
+    refine ⟨ε, hε, ?_⟩
+    rintro ⟨y⟩ hy
+    obtain ⟨g, hg⟩ := (orbitDist_lt_iff G y x ε).mp hy
+    have hmem : g⁻¹ • y ∈ @Metric.ball M (averagedMetric G (M := M)).toPseudoMetricSpace x ε := by
+      show averagedDist G (g⁻¹ • y) x < ε
+      rwa [← averagedDist_smul G g, smul_inv_smul]
+    have := hball hmem
+    rwa [Set.mem_preimage, (Quotient.sound (MulAction.orbitRel_apply.mpr ⟨g⁻¹, rfl⟩) :
+      Quotient.mk (MulAction.orbitRel G M) (g⁻¹ • y) = Quotient.mk _ y)] at this
+
+/-- The orbit metric `d̄([x], [y]) = min_g d_G(x, g y)`, inducing the quotient topology. -/
+@[instance_reducible] def orbitMetric : MetricSpace (MulAction.orbitRel.Quotient G M) :=
+  (orbitMetricCore G (M := M)).replaceTopology (orbitMetricCore_topology G)
+
+theorem orbitMetric_dist (x y : M) :
+    (orbitMetric G (M := M)).dist (Quotient.mk (MulAction.orbitRel G M) x) (Quotient.mk (MulAction.orbitRel G M) y) =
+      ⨅ g : G, (averagedMetric G (M := M)).dist x (g • y) :=
+  rfl
+
+theorem orbitMetric_topology :
+    (orbitMetric G (M := M)).toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace (MulAction.orbitRel.Quotient G M)) :=
+  rfl
+
+end OrbitMetric
+
 end EquivariantQuotientGeometry
 
 end
