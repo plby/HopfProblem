@@ -49,6 +49,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B350–B352 (N36a–N36c) `6712fbd1`; B353–B356 (N36d–N36g) `3d070a25` —
   `Lib/Topology/Covering/StabilizerNeighborhood.lean` (precisely invariant neighbourhoods, the
   chart `(U × F)/H ≃ π⁻¹(U/H)`, the central fibre `F/H`).
+- B382–B393 (N39a–N39l) `43442c95` — FiniteQuotientGeometry.lean (equivariant contractions descend
+  to the diagonal quotient, shrinking squares).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -73,7 +75,11 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
-  B328–B331 (N34), B357–B363 (N37), B364–B381 (N38, N01i–j), B382–B399 (N39–N40),
+  B328–B331 (N34), B357–B363 (N37: N37a–d need the infinitesimal rigidity of hyperbolic
+  isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
+  identity differential is the identity — absent from Lib/Mathlib, likely a return; N37e, N37g
+  are explicit formulas for the hyperbolic exponential map, feasible), B364–B381 (N38, N01i–j),
+  B394–B399 (N40),
   B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
@@ -81,8 +87,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B357 (N37a) and the rest of N37 (derivative representation, radial contraction), then N38
-  (+ N01i, N01j), N39–N46, in the destination files their ledger records name.
+- B394 (N40a) and the rest of N40 (Hausdorff, second countable, metrizable, locally contractible
+  orbit quotients), then N38 (+ N01i, N01j), N41–N46, in the destination files their ledger records
+  name; N37 as described above.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,

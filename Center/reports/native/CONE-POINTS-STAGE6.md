@@ -67,6 +67,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B354 | N36e | `3d070a25` | `StabilizerNeighborhood.chart_projection` | same | within bounds |
 | B355 | N36f | `3d070a25` | `StabilizerNeighborhood.{fibreHomeomorph, fibreHomeomorph_mk}` | same | within bounds |
 | B356 | N36g | `3d070a25` | `StabilizerNeighborhood.central_square` | same | within bounds |
+| B382–B393 | N39a–N39l | `43442c95` | `EquivariantQuotientGeometry.{retraction, retraction_mk, inclusion, inclusion_mk, interval_quotient_open, quotientHomotopy, quotientHomotopy_mk, quotientHomotopy_zero, quotientHomotopy_one, retraction_inclusion, quotientHomotopy_fixed, quotientInclusion, quotientInclusion_mk, retraction_shrink, inclusion_shrink, homotopy_shrink}` (one commit: twelve one-declaration boundaries) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
