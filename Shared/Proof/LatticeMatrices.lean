@@ -117,6 +117,20 @@ import Lib.AlgebraicTopology.Hurewicz.CubeSphere
 import Shared.Proof.SingularHomology
 import Lib.Topology.Homotopy.CellAttachment
 
+/-!
+# The lattice matrices of the period construction
+
+The integral matrices `T₁, T₂, T₀, A₁, A₂, M₀` of the period lattice, the vectors `ε, ε'`, the charge `γ`
+and `B₀`, with their determinants, orders and fixed vectors.
+
+Moved verbatim from `Hopf/Proof/FiniteCore.lean` on 2026-10-20: the declarations of that module in
+the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/FiniteCore.lean`, which imports this module.  Names and namespaces are
+unchanged.
+-/
+
 set_option maxSynthPendingDepth 3
 
 open Set Function Filter Manifold Topology

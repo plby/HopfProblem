@@ -154,6 +154,22 @@ import Shared.Proof.Analysis.Complex.RiemannMapping.DiscTriangle
 import Shared.Proof.Analysis.Complex.RiemannMapping.CornerRoots
 import Shared.Proof.LCP.AnalyticFillings
 
+/-!
+# The global assembly of the old threefold
+
+Holomorphic transitions and patch biholomorphisms of a gluing over a base, the special cusp piece,
+the local pieces with their charted structures, the star of the gluing, `gluingData` with its
+holomorphic transitions, and the threefold `Space` with its complex atlas and its real smooth
+structure.
+
+Moved verbatim from `Hopf/Proof/LCP/GlobalAssembly.lean` on 2026-10-20: the declarations of that
+module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/GlobalAssembly.lean`, which imports this module.  Names and namespaces are
+unchanged.
+-/
+
 set_option maxSynthPendingDepth 3
 
 open Set Function Filter Manifold Topology

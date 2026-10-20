@@ -152,6 +152,21 @@ import Shared.Proof.LCP.LocalModels
 import Shared.Proof.LCP.EllipticPeriods
 import Shared.Proof.LCP.PeriodConstruction
 
+/-!
+# The analytic fillings of the old threefold
+
+The triangle uniformization gluing, the Ford region and its boundary maps, the base cover of the
+compactified triangle orbit space with its filling charts, the regular family, the elliptic
+fillings, the cusp piece and the model change of its atlas.
+
+Moved verbatim from `Hopf/Proof/LCP/AnalyticFillings.lean` on 2026-10-20: the declarations of that
+module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/AnalyticFillings.lean`, which imports this module.  Names and namespaces
+are unchanged.
+-/
+
 set_option maxSynthPendingDepth 3
 
 open Set Function Filter Manifold Topology

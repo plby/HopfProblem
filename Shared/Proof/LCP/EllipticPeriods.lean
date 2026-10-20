@@ -135,8 +135,19 @@ import Lib.Topology.Homotopy.CellAttachment
 import Shared.Proof.LatticeMatrices
 import Shared.Proof.LCP.LocalModels
 
-/-! Proof-specific part of `Hopf.LCP.Specialization` (split by lean-agent-ide `split_module`); the stock part that is
-still to be moved into `Lib/` stays in `Hopf/LCP/Specialization.lean`. Declarations, names and namespaces are unchanged. -/
+/-!
+# The elliptic period data of the old threefold
+
+The special periods `ρ`, the Cayley map, the sections and rotations of orders three and four, the
+elliptic families with their cyclic actions and finite quotients, and the disc powers.
+
+Moved verbatim from `Hopf/Proof/LCP/Specialization.lean` on 2026-10-20: the declarations of that
+module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/Specialization.lean`, which imports this module.  Names and namespaces are
+unchanged.
+-/
 
 set_option maxSynthPendingDepth 3
 

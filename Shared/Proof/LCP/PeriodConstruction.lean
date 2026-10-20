@@ -141,8 +141,20 @@ import Shared.Proof.LatticeMatrices
 import Shared.Proof.LCP.LocalModels
 import Shared.Proof.LCP.EllipticPeriods
 
-/-! Proof-specific part of `Hopf.LCP.PeriodConstruction` (split by lean-agent-ide `split_module`); the stock part that is
-still to be moved into `Lib/` stays in `Hopf/LCP/PeriodConstruction.lean`. Declarations, names and namespaces are unchanged. -/
+/-!
+# The period construction of the old threefold
+
+The `(3,4,∞)` triangle group with its generators, ping-pong, fundamental domain and orbit space, the
+elliptic centres and neighbourhoods, the modular period functions, the `μ`- and `β`-torsors, the
+cusp coordinates, the regular quotient and its charts.
+
+Moved verbatim from `Hopf/Proof/LCP/PeriodConstruction.lean` on 2026-10-20: the declarations of
+that module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/PeriodConstruction.lean`, which imports this module.  Names and namespaces
+are unchanged.
+-/
 
 set_option maxSynthPendingDepth 3
 

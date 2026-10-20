@@ -66,6 +66,9 @@ import Shared.Proof.LatticeMatrices
 This module owns finite, dependency-early bridges from the HopfProblem data to the reusable V10
 algebraic interfaces.  It contains no analytic construction and makes no assertion that the
 six-sphere carries a complex structure.
+
+Moved verbatim from `Hopf/Proof/Shortcuts.lean` on 2026-10-20 (all of it lies in the dependency closure of
+the complex atlas of the old threefold, which the analytic realization of the native zero center uses).
 -/
 
 open Matrix

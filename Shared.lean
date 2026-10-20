@@ -28,7 +28,12 @@ verbatim from `Hopf/Proof/`; the six-dimensional Morse-cancellation recognition 
 `Shared/Proof/Geometry/Manifold/Morse/`, `SphereTopology`, `SingularHomology`, `LibShims`) was moved here
 verbatim from `Hopf/` on 2026-10-12 because the native center's `W2 → W1` arrow uses it; on 2026-10-14 the
 Morse pieces and `MorseCancellation` went on to `Lib/Geometry/Manifold/Morse/Recognition/` (owner's decision),
-`SixSphere`, `SphereTopology`, `SingularHomology` and the shim stay.  A module of `Shared` imports Mathlib and `Lib` only; `Hopf` and
+`SixSphere`, `SphereTopology`, `SingularHomology` and the shim stay.  On 2026-10-20 the part of
+`Hopf/Proof` in the dependency closure of the old threefold's complex atlas (the analytic realization
+of the native zero center, `W4W1/LegacyZeroIdentification.lean`) moved here verbatim: `LatticeMatrices`,
+`Shortcuts`, `Analysis/Complex/RiemannMapping/{CornerRoots,DiscTriangle}` and `LCP/{LocalModels,
+EllipticPeriods, PeriodConstruction, AnalyticFillings, GlobalAssembly, CuspSpecialData}`; the old
+proof's modules keep what only they use and import these.  A module of `Shared` imports Mathlib and `Lib` only; `Hopf` and
 `Center` may import `Shared`, `Lib` never does.  `Shared/Proof/AxiomAudit.lean` probes the tree
 and is not imported here.
 -/

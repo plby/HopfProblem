@@ -116,6 +116,20 @@ import Lib.Topology.MappingTorus.Basic
 import Lib.Topology.Covering.Quotient
 import Lib.Topology.Homotopy.SublevelRetraction
 
+/-!
+# The local models of the old threefold
+
+Period points and their steps, the complex coordinates, the toric fan and its charts, the cusp
+uniformization with its log cover and deck group, the cusp quotient and the cusp family data.
+
+Moved verbatim from `Hopf/Proof/LCP/LocalModels.lean` on 2026-10-20: the declarations of that
+module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/LocalModels.lean`, which imports this module.  Names and namespaces are
+unchanged.
+-/
+
 set_option maxSynthPendingDepth 3
 
 open Set Function Filter Manifold Topology

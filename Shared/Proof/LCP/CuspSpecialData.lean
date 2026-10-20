@@ -160,8 +160,20 @@ import Shared.Proof.LCP.AnalyticFillings
 import Lib.Geometry.Manifold.Gluing.OverBase
 import Shared.Proof.LCP.GlobalAssembly
 
-/-! Proof-specific part of `Hopf.LCP.BoundaryTopology` (split by lean-agent-ide `split_module`); the stock part that is
-still to be moved into `Lib/` stays in `Hopf/LCP/BoundaryTopology.lean`. Declarations, names and namespaces are unchanged. -/
+/-!
+# The special cusp data of the mapping-torus overlap
+
+The restricted cusp family data `ThreefoldOverlapMappingTorus.Cusp.specialData`, the special
+punctured piece and its homeomorphism with the punctured quotient, the special height, the
+mapping-torus homotopy equivalence and the boundary inclusion.
+
+Moved verbatim from `Hopf/Proof/LCP/BoundaryTopology.lean` on 2026-10-20: the declarations of that
+module in the dependency closure of the complex atlas of the old threefold
+(`SpecialPeriods.Threefold.space_isManifold`), which the analytic realization of the native zero
+center uses (`W4W1/LegacyZeroIdentification.lean`).  The declarations the old proof alone uses
+stay in `Hopf/Proof/LCP/BoundaryTopology.lean`, which imports this module.  Names and namespaces
+are unchanged.
+-/
 
 set_option maxSynthPendingDepth 3
 

@@ -10,11 +10,14 @@ import Shared.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
 /-!
 # Normalization of a disc triangle and the triangle side parameter
 
-Project material for the analytic fillings of `Hopf/Proof/LCP/AnalyticFillings.lean`: a space `K`
+Project material for the analytic fillings of `Shared/Proof/LCP/AnalyticFillings.lean`: a space `K`
 homeomorphic to the closed unit disc with three marked boundary points `p0, p1, pinf` (a triangle),
 punctured at `pinf`, is identified with a closed half-plane by the cross ratio sending `p0 ↦ 0`,
 `p1 ↦ 1`, `pinf ↦ ∞` (`TriangleRiemannNormalization.normalizationHomeomorph`), and
 `RiemannMapping.triangleSideParameter` parametrizes a triangle side through a chart.
+
+Moved verbatim from `Hopf/Proof/Analysis/Complex/RiemannMapping/TriangleNormalization.lean` on 2026-10-20 (all of it lies in the dependency closure of the complex
+atlas of the old threefold, which the analytic realization of the native zero center uses).
 -/
 
 open Set Function Filter Topology

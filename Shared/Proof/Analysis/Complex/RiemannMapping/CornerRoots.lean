@@ -10,10 +10,13 @@ import Shared.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 /-!
 # Cube and rotated fourth roots for the corners of the project's triangles
 
-Project material for `Hopf/Proof/LCP/AnalyticFillings.lean`: the corner-straightening maps at the
+Project material for `Shared/Proof/LCP/AnalyticFillings.lean`: the corner-straightening maps at the
 triangle corners of opening `π / 3` and `π / 4`, i.e. `principalRoot 3` (onto the sector
 `0 < arg w < π / 3`) and `rotatedPrincipalRootFour = e^{-iπ/4} · principalRoot 4` (onto the sector
 `-π/4 < arg w < 0`), with the images of the upper half-plane and of the real axis.
+
+Moved verbatim from `Hopf/Proof/Analysis/Complex/RiemannMapping/SectorRoots.lean` on 2026-10-20 (all of it lies in the dependency closure of the complex
+atlas of the old threefold, which the analytic realization of the native zero center uses).
 -/
 
 open Set Function Filter Topology
