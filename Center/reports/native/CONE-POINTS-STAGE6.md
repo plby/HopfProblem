@@ -78,6 +78,8 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B376–B381 | N38j, N01i, N01j, N38k, N38l, N38m | `0a7a3f8c` | `Center.Native.FinitePoint.Charts.{Fibre, centralSubset, centralFibreHomeo, centralFibreHomeo_val, fibreHomeo, fibreHomeo_orbit, fibreInclusion, centralInclusion, centralInclusion_mk, central_square, baseDisc_mono, shrink, chartShrink, shrinking_square, chartShrink_mk, punctured_regular}` | same | within bounds |
 | B370 | N38p | `32f2b26c` | `StabilizerNeighborhood.centralizer_inl` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully` | within bounds |
 | B400, B402, B404–B413 | N41a, N41c, N41e–N41n | `d4360163` | `Center.Native.FinitePoint.Charts.{retraction, retraction_chart, retraction_shrink, neighborhoodAtlas, fibreAtlas, neighborhood_t2, fibre_t2, neighborhood_secondCountable, fibre_secondCountable, neighborhood_metrizable, fibre_metrizable, neighborhood_locallyContractible, fibre_locallyContractible}` (one commit: twelve short boundaries; B401 N41b and B403 N41d need the hyperbolic radial contraction of N37e–g) | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B435–B442 | N46a–N46h minus N46h | `326c1ef8` | `EquivariantQuotientGeometry.{centralSlice, slice, slice_apply, retraction_slice, retraction_centralSlice, centralSlice_homotopy, centralSliceCohomologyIso, centralSliceCohomologyIso_hom, slice_cohomology, slice_shrink}` (B435–B441; B442 N46h needs N43d) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully` | within bounds |
+| B433 | N45d | `db7d9472` | `Center.Native.FinitePoint.Charts.canonicalFibreHomeo` | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -131,6 +133,8 @@ Implementation notes:
   `chartSource_metrizable`, `space_metrizable`, `source_locallyContractible`,
   `torus_locallyContractible`, `chartSource_locallyContractible`, `space_locallyContractible`,
   `locallyContractible_of_homeomorph`.
+- B435–B441 helpers (FiniteQuotientGeometry.lean): `contractionHomotopy`, `centralSliceHomotopyEquiv`,
+  `centralSliceCohomologyIso_inv`.
 - B370: the proof lives in the new file `Lib/GroupTheory/FreeProduct/Centralizer.lean`
   (`Monoid.CoprodI.{NeWord.toWord_eq_of_prod_eq, NeWord.toList_eq_of_prod_eq, NeWord.fst_eq_of_prod_eq,
   NeWord.head_eq_of_prod_eq, NeWord.replaceHead_last, NeWord.mulHead_last, NeWord.exists_prod_mul_of,

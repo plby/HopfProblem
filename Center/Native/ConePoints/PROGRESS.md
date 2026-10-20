@@ -61,6 +61,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   wrapper in StabilizerNeighborhood.lean. N38 complete.
 - B400, B402, B404–B413 (N41a, N41c, N41e–n) `d4360163` — FinitePointCharts.lean (retraction, charts,
   separation, countability, metrizability, local contractibility of the tube and the fibre).
+- B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
+  cohomology isomorphism); B433 (N45d) `db7d9472` — FinitePointCharts.lean.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
