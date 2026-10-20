@@ -8,7 +8,7 @@ import Center.Native.RegularLocalConstancy
 /-!
 # `Rᵇ f_* ℤ` over the regular locus is the local system of `ℍ° → B°`, and its global sections
 
-The three fields of `Lib`'s `PrincipalCoverLocalSystem.StalkComparisonData` are now in hand for
+The comparison `PrincipalCoverLocalSystem.StalkComparisonData` consists of three properties for
 the principal cover `regularMkOpen : ℍ° → B°`, the sheaf `Rᵇ(projection ℓ)_* ℤ|_{B°}` (`b = n + 1`)
 and the `Γ`-module `Hᵇ(T⁴; ℤ)` with the contragredient action:
 
@@ -24,11 +24,6 @@ global sections of the local system are the invariants (`Lib`'s
 
   `Γ(B°, Rᵇ f_* ℤ) ≃+ Hᵇ(T⁴; ℤ)^Γ`   (`regularSectionsEquivInvariants`).
 
-This completes step (i) of the left-edge coordinates of P9 (`Center/reports/native/ITEM-26.md`)
-except for the identification `Hᵇ(T⁴; ℤ)^Γ ≅ ℤ` for `b = 1, 2, 3` through `∧ᵇ V` and the lattice
-tables (`Center/Native/LatticeTable*.lean`), which is the algebraic half of step (i).
-
-Everything in this module is proved.
 -/
 
 open CategoryTheory TopologicalSpace Opposite

@@ -11,15 +11,15 @@ import Lib.Geometry.Manifold.ChartedSpace.LocallyContractible
 import Center.Native.ClosedCenter
 
 /-!
-# The constant-sheaf cohomology of the zero member from its homology receipts
+# The constant-sheaf cohomology of the zero member from its homology
 
 The abutment argument of `Center/Native/LowerPage.lean` consumes the vanishing of the
-constant-sheaf cohomology `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4`.  This follows from the receipts of the
-paper's §4 already in the register: the singular homology `H_k(X_0; ℤ) = 0` for `0 < k < 6` (P7)
+constant-sheaf cohomology `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4`.  This follows from the homology
+conclusions of the paper's §4: the singular homology `H_k(X_0; ℤ) = 0` for `0 < k < 6`
 gives the vanishing of singular cohomology in degrees `1` to `5` by the universal coefficient
 theorem (`Lib/AlgebraicTopology/SingularCochains/Vanishing.lean`; in degree one the free
-`H_0 = ℤ` of the path-connected — simply connected, P5 — space is used), and the zero member is
-a smooth manifold (P4), hence locally contractible, so its constant-sheaf cohomology is its
+`H_0 = ℤ` of the path-connected — simply connected — space is used), and the zero member is
+a smooth manifold, hence locally contractible, so its constant-sheaf cohomology is its
 singular cohomology (`Lib/Topology/Sheaves/SingularCochainSheaf/Vanishing.lean`).
 
 Everything in this module is proved.

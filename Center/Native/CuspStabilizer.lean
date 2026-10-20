@@ -7,7 +7,7 @@ import Center.Native.BaseDiscrete
 import Center.Native.CuspCoordinate
 
 /-!
-# The cusp stabiliser of `Γ` and precise invariance of the horoball (P3a)
+# The cusp stabiliser of `Γ` and precise invariance of the horoball
 
 In the horocyclic coordinate `w = cuspCoord z` every `g ∈ Γ` acts by a matrix
 `N = cuspCoordMat · M · cuspCoordMat⁻¹` (`M` a matrix of `g`, determined up to sign), and `a₀` acts
@@ -28,7 +28,7 @@ by the translation `w ↦ w + 1/2`.  This module proves, from the discreteness o
   `a₂ ↦ 1` (where `a₀ ↦ 3` is not a square).
 
 So `Stab_Γ(c₁) = ⟨a₀⟩` and `HoroballPreciselyInvariant R` holds for every `R ≥ 1/2`
-(`horoballPreciselyInvariant`): placeholder P3a is discharged.
+(`horoballPreciselyInvariant`).
 -/
 
 open Complex UpperHalfPlane Topology Filter Set
@@ -980,7 +980,7 @@ theorem mem_zpowers_a₀_of_transl {g : Γ} {t : ℝ} (hg : ActsAs g (transl t))
     ring
   exact Subgroup.mem_zpowers_iff.mpr ⟨k, hk'.eq_of_eq hg⟩
 
-/-- **Precise invariance of the horoball** (placeholder P3a): for `R ≥ 1/2`, an element of `Γ`
+/-- **Precise invariance of the horoball**: for `R ≥ 1/2`, an element of `Γ`
 moving a point of `B_R` into `B_R` is a power of the cusp loop. -/
 theorem horoballPreciselyInvariant {R : ℝ} (hR : 1 / 2 ≤ R) : HoroballPreciselyInvariant R := by
   intro g z hz hgz

@@ -29,7 +29,7 @@ constant sheaf.
 The packaging does not speak about `E₂^{1,0} = H¹(B, f_* ℤ)`, so `H¹(X_ℓ; ℤ) = 0` is **not**
 derivable from it; the backward route to `notTransfer` therefore uses `H²` alone
 (`Center/Native/NoTransfer/FirstHomologyTorsion.lean` exhibits the torsion in `H₁(X_ℓ)` directly
-from the group relations, without the finite generation and `H¹ = 0` of `ITEM-23.md`'s sketch).
+from the group relations, without assuming finite generation or `H¹ = 0`).
 
 Everything in this module is proved.
 -/

@@ -11,13 +11,13 @@ import Center.Native.BaseCohomology
 /-!
 # The lower Leray page from the abutment
 
-The packaging of the lower page of `X_ℓ` (placeholder P9) and its lower-transfer condition
-(the `ℓ = 0` direction of P10) follow from two inputs and the two-sphere:
+The packaging of the lower page of `X_ℓ` and its lower-transfer condition
+follow from two inputs and the two-sphere:
 
 * `sections`: rank-one coordinates on the three left-edge groups `E₂^{0,b} = H⁰(B, Rᵇ f_* ℤ)`,
   `b = 1, 2, 3` (the global sections of the higher direct images; Lemma 4.7's left column);
 * `totalVanishing`: the constant-sheaf cohomology `Hⁿ(X_ℓ; ℤ)` vanishes for `1 ≤ n ≤ 4` (the
-  abutment of the Leray spectral sequence; for `ℓ = 0` this is the cohomological form of P7).
+  abutment of the Leray spectral sequence).
 
 The base is the two-sphere, so every page-two group in a column `a ≥ 3` vanishes
 (`BaseCohomology.lean`).  A first-quadrant spectral sequence stabilises at `E_r^{p,q}` for
@@ -211,7 +211,7 @@ def source (i : Fin 3) : D.PageTwoTerm ℓ 0 i.succ ≃ₗ[ℤ] ℤ :=
 def target (i : Fin 3) : D.PageTwoTerm ℓ 2 i.castSucc ≃ₗ[ℤ] ℤ :=
   (LinearEquiv.ofBijective (D.lowerD₂ ℓ i) (I.lowerD₂_bijective i)).symm.trans (I.source i)
 
-/-- **The packaging of the lower page** (P9 at this `ℓ`) from the inputs. -/
+/-- **The packaging of the lower page** from the inputs. -/
 def packaging : D.Packaging ℓ where
   source := I.source
   target := I.target
@@ -227,7 +227,7 @@ theorem lowerD₂_two_ne_zero : D.lowerD₂ ℓ 2 ≠ 0 := by
   have := congrArg (I.source 2) this
   simp at this
 
-/-- **The lower-transfer condition** (the `ℓ = 0` direction of P10, Corollary 4.10) on the
+/-- **The lower-transfer condition** (Corollary 4.10) on the
 packaged page. -/
 theorem lowerTransfer :
     ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero I.packaging.page :=

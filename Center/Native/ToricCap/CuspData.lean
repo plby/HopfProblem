@@ -8,7 +8,7 @@ import Center.Native.ToricCap.Projection
 import Center.Native.ToricCap.FundamentalGroup
 
 /-!
-# The toric cusp cap as `CuspData`: placeholder P3b discharged
+# The toric cusp cap as `CuspData`
 
 `toricCuspData R hR : CuspData` for every horoball radius `R ≥ 1/2`: the cap is
 `N₀ = Y_{<1}/Λ̄` of `Center/Native/ToricCap/Action.lean` (Hausdorff, second countable), the
@@ -29,7 +29,7 @@ namespace Center.Native.ToricCap
 
 open Center.Native
 
-/-- **The toric cusp cap** of the paper's Construction 2.5 as cusp data (placeholder P3b). -/
+/-- **The toric cusp cap** of the paper's Construction 2.5 as cusp data. -/
 def toricCuspData (R : ℝ) (hR : 1 / 2 ≤ R) : CuspData where
   R := R
   half_le_R := hR

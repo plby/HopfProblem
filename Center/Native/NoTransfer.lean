@@ -10,9 +10,9 @@ import Center.Native.NoTransfer.LocallyContractible
 import Center.Native.ToricClosed
 
 /-!
-# Placeholder P10 discharged: the lower transfer fails for `ℓ ≠ 0`
+# The lower transfer fails for `ℓ ≠ 0`
 
-The backward route of `Center/reports/native/ITEM-23.md` (f), completed:
+The obstruction follows from cohomology and the first-quadrant abutment:
 
 * if the page of `X_ℓ` is packaged (`Packaging ℓ`) and the lower transfer holds, then
   `H²(X_ℓ; ℤ) = 0` for the constant sheaf, by the first-quadrant abutment run backward in total
@@ -29,13 +29,10 @@ The backward route of `Center/reports/native/ITEM-23.md` (f), completed:
 Hence `notTransfer`: for `ℓ ≠ 0` and any packaging of the page of `X_ℓ`, the lower differentials
 are not all bijective with the third nonzero (`toric_notTransfer`).  This is the paper's
 Corollary 4.10 for `ℓ ≠ 0` read backward from the topology of `X_ℓ`; the forward statement
-`d₂ = ×p` (Prop. 4.8, the clutching computation) is not touched and stays research-level.
+`d₂ = ×p` (Prop. 4.8) requires the clutching computation.
 
-`toric_notTransfer_field` has exactly the type of the field `Placeholders.notTransfer`
-(`Center/Native/Placeholders.lean`), given the field `packagingNonzero`, so the field can be
-replaced by it.
-
-Everything in this module is proved.
+`toric_notTransfer_field` gives the obstruction for a family of packaged pages
+at all nonzero framings.
 -/
 
 noncomputable section
@@ -73,7 +70,7 @@ end CuspData
 theorem toric_locallyContractibleSpace (ℓ : ℤ) : LocallyContractibleSpace (ToricClosed ℓ) :=
   ToricCap.locallyContractibleSpace_glued (1 / 2) le_rfl ℓ
 
-/-- **Placeholder P10 discharged** (Corollary 4.10 for `ℓ ≠ 0`, backward): for `ℓ ≠ 0` and any
+/-- **The lower transfer fails** (Corollary 4.10 for `ℓ ≠ 0`, backward): for `ℓ ≠ 0` and any
 packaging of the lower page of the toric closed center `X_ℓ`, the lower transfer fails. -/
 theorem toric_notTransfer (ℓ : ℤ) (hℓ : ℓ ≠ 0) (P : toricCuspCap.Packaging ℓ) :
     ¬ ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero P.page :=
@@ -81,7 +78,7 @@ theorem toric_notTransfer (ℓ : ℤ) (hℓ : ℓ ≠ 0) (P : toricCuspCap.Packa
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     (toric_locallyContractibleSpace ℓ) hℓ P
 
-/-- The field `Placeholders.notTransfer`, as a theorem from the field `packagingNonzero`. -/
+/-- The lower transfer fails for any family of packaged pages at nonzero framings. -/
 theorem toric_notTransfer_field (packagingNonzero : ∀ ℓ, ℓ ≠ 0 → toricCuspCap.Packaging ℓ) :
     ∀ ℓ (h : ℓ ≠ 0),
       ¬ ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (packagingNonzero ℓ h).page :=

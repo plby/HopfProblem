@@ -9,7 +9,7 @@ import Center.Native.CuspEndProper
 import Lib.Topology.MetricSpace.ProperlyDiscontinuous
 
 /-!
-# Discreteness of `Γ = Δ(3,4,∞)`: the base statement P2′ is proved
+# Discreteness of `Γ = Δ(3,4,∞)`
 
 The ping-pong of `Center/Native/BaseFaithful.lean` has a free region: the open set
 
@@ -28,7 +28,7 @@ a compact `K` into a compact `L` send `x₀` into a closed ball, which is compac
 
   `ProperlyDiscontinuousSMul Γ ℍ`   (`instance`),   `baseDiscreteness : BaseDiscreteness`:
 
-placeholder P2′ is discharged, and with it freeness of the deck action, the covering-map and
+proper discontinuity implies freeness of the deck action, the covering-map and
 Hausdorff properties of `X°`, `π₁(X°) ≅ Γ̃`, and the Hausdorffness of `X_ℓ`.
 
 Everything in this module is proved.
@@ -192,7 +192,7 @@ instance instProperlyDiscontinuousSMulΓ : ProperlyDiscontinuousSMul Γ ℍ :=
   properlyDiscontinuousSMul_of_free_open (fun g x y => baseAction_dist g x y)
     isOpen_pingRegion twoI_mem_pingRegion disjoint_smul_pingRegion
 
-/-- The base statement P2′, proved. -/
+/-- Proper discontinuity of the triangle-group action on the upper half-plane. -/
 theorem baseDiscreteness : BaseDiscreteness := ⟨inferInstance⟩
 
 end Center.Native

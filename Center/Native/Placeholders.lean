@@ -7,52 +7,44 @@ import Center.Native.ToricClosed
 import Center.Native.NoTransfer
 
 /-!
-# The placeholders of the native center and the native carrier
+# Hypotheses for the native center and its carrier
 
-`Placeholders` bundles every hypothesis under which the native center runs the world circuit
-(`Center/Native/PLACEHOLDERS.md`); the toric closed family itself is `Center/Native/ToricClosed.lean`:
+`Placeholders` bundles the homology conditions on the toric zero member, rank-one coordinates
+on the three left-edge groups `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`, and a packaging of the
+lower Leray page at each nonzero framing.
 
-* nothing about the open center, the cusp data, the smooth structure of `X_0` or the `π₁`
-  receipts (all built or derived, see `ToricClosed.lean`); the homology conclusions for the zero
-  member (P7, P8) remain placeholders (`homology`);
-* the packaging of the Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` (P9: the page itself is
-  the literal page two of `Center/Native/LerayPage.lean`) with the paper's Corollary 4.10 on it
-  (P10): at `ℓ = 0` both are **derived** (`Center/Native/LowerPage.lean`) from the three
-  left-edge coordinates `sections` (rank-one coordinates on `H⁰(B, Rᵇ f_* ℤ)`, `b = 1, 2, 3`), the
-  vanishing of `Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` (from the receipts P5, P7 and the manifold structure,
-  `Center/Native/ZeroCohomology.lean`) and the two-sphere; for `ℓ ≠ 0` the packaging is the
-  placeholder `packagingNonzero`, and the failure of the transfer (the former P10 for `ℓ ≠ 0`) is
-  **derived** from it by the backward route of `Center/Native/NoTransfer.lean`
-  (`toric_notTransfer_field`: `π₁(X_ℓ)` has torsion, so `H²(X_ℓ; ℤ) ≠ 0` by the `Ext` half of the
-  universal coefficient theorem, against the forward abutment of a transfer).
+At zero framing, the homology conditions and the smooth manifold structure give vanishing
+constant-sheaf cohomology in degrees `1` to `4` (`ZeroCohomology.lean`). Together with the
+left-edge coordinates and the two-sphere base, this yields the packaged page and the lower
+transfer (`LowerPage.lean`). At nonzero framing, torsion in `H₁(X_ℓ; ℤ)` gives nonzero
+`H²(X_ℓ; ℤ)` by the universal coefficient theorem, contradicting the abutment consequence
+of the lower transfer (`NoTransfer.lean`). Thus the lower transfer holds exactly at `ℓ = 0`.
 
-`nativeCarrier` turns a `Placeholders` into a `Center.FamilyCarrier`, so that the generic circuit
-of `W4W1/CarrierCircuit.lean` (world 2 read on the page of `X_ℓ`) applies to the native center.
+`nativeCarrier` assembles these data into a `Center.FamilyCarrier`, whose pages are those of
+the toric closed family `X_ℓ`.
 -/
 
 noncomputable section
 
 namespace Center.Native
 
-/-- All hypotheses under which the native center runs the circuit.  Each field is a registered
-placeholder of `Center/Native/PLACEHOLDERS.md`; the family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` itself,
-with the toric cap `N₀`, is built (`toricCuspCap`). -/
+/-- Homology and Leray-page hypotheses for the toric closed family
+`X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with cusp cap `toricCuspCap`. -/
 structure Placeholders where
-  /-- The homology conclusions for the zero member (P7, P8). -/
+  /-- The homology conclusions for the zero member. -/
   homology : (toricCuspCap.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     toricSmoothZero).HomologyReceipts
-  /-- The left-edge coordinates of the lower page of `X_0` (P9 at `ℓ = 0`): rank-one coordinates
+  /-- The left-edge coordinates of the lower page of `X_0`: rank-one coordinates
   on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`. -/
   sections : ∀ i : Fin 3, toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ
   /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for `ℓ ≠ 0`
-  (P9: rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
+  (rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
   packagingNonzero : ∀ ℓ, ℓ ≠ 0 → toricCuspCap.Packaging ℓ
 
 namespace Placeholders
 
-/-- Corollary 4.10 for `ℓ ≠ 0` (the former placeholder P10, now a theorem by the backward route
-of `Center/Native/NoTransfer.lean`): the lower transfer fails on the page of `X_ℓ`. -/
+/-- Corollary 4.10 for `ℓ ≠ 0`: the lower transfer fails on the page of `X_ℓ`. -/
 theorem notTransfer (P : Placeholders) : ∀ ℓ (h : ℓ ≠ 0),
     ¬ ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (P.packagingNonzero ℓ h).page :=
   toric_notTransfer_field P.packagingNonzero
@@ -69,9 +61,10 @@ def closed (P : Placeholders) : ClosedCenter :=
 @[simp] theorem closed_Space (P : Placeholders) (ℓ : ℤ) :
     P.closed.Space ℓ = toricCuspCap.Glued ℓ := rfl
 
-/-- The receipts of the closed family: `π₁(X_0) = 1` and `π₁(X_ℓ) = 1 → ℓ = 0` are **theorems**
+/-- The fundamental-group and homology properties of the closed family:
+`π₁(X_0) = 1` and `π₁(X_ℓ) = 1 → ℓ = 0` are **theorems**
 (van Kampen with the cap's Lemma 2.6, `Center/Native/ClosedCenterFundamentalGroup.lean`); the
-homology receipts are the placeholder `homology`. -/
+homology conditions are supplied by `homology`. -/
 theorem receipts (P : Placeholders) : P.closed.Receipts :=
   ClosedCenter.Receipts.of_homology P.closed (CuspData.simplyConnectedSpace_zero toricCusp)
     (CuspData.ell_eq_zero_of_simplyConnected toricCusp) P.homology
@@ -81,14 +74,14 @@ def projection (P : Placeholders) (ℓ : ℤ) : P.closed.Space ℓ → CompactBa
   toricCuspCap.projection ℓ
 
 /-- The inputs of the lower page of `X_0`: the left-edge coordinates, and the vanishing of
-`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` from the receipts (former P5, P7) and the manifold structure
-(former P4). -/
+`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 4` from the fundamental-group and homology conditions and the
+manifold structure. -/
 def zeroInputs (P : Placeholders) : toricCuspCap.PageInputs 0 where
   sections := P.sections
   totalVanishing n h1 h4 := P.receipts.sheafCohomology_subsingleton n h1 (by omega)
 
 /-- The packaging of the lower Leray page of `projection ℓ` for every `ℓ`: derived from the
-inputs at `ℓ = 0`, the placeholder for `ℓ ≠ 0`. -/
+inputs at `ℓ = 0`, and supplied by the packaging hypothesis for `ℓ ≠ 0`. -/
 def packaging (P : Placeholders) (ℓ : ℤ) : toricCuspCap.Packaging ℓ :=
   if h : ℓ = 0 then h ▸ P.zeroInputs.packaging else P.packagingNonzero ℓ h
 
@@ -117,7 +110,7 @@ theorem lowerTransfer_iff (P : Placeholders) (ℓ : ℤ) :
 
 end Placeholders
 
-/-- The native center as carrier data, given the placeholders. -/
+/-- The native center as carrier data, under the homology and Leray-page hypotheses. -/
 def nativeCarrierData (P : Placeholders) : Center.CarrierData where
   Space := P.closed.Space
   Model := P.closed.Model
@@ -127,7 +120,8 @@ def nativeCarrierData (P : Placeholders) : Center.CarrierData where
   homology_subsingleton := P.receipts.homology_subsingleton
   homologySixEquiv := Classical.choice P.receipts.homologySix
 
-/-- The native center as a carrier with its `ℓ`-family of pages, given the placeholders. -/
+/-- The native center as a carrier with its `ℓ`-family of pages,
+under the homology and Leray-page hypotheses. -/
 def nativeCarrier (P : Placeholders) : Center.FamilyCarrier where
   toCarrierData := nativeCarrierData P
   page := P.page

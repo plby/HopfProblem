@@ -12,8 +12,8 @@ import Center.Native.RegularStalk
 The torus action `torusAction : Γ →* Perm (T⁴)` of `Center/Native/DeckGroupStructure.lean`
 (the paper's `x ↦ A_g x + c_g` on `T⁴ = ℝ⁴/ℤ⁴`) is by homeomorphisms (`continuous_torusAction`:
 every element is an affine lift, `Center/Native/CompactCore.lean`), so it acts on the integral
-singular cohomology `Hᵇ(T⁴; ℤ)` by pullback.  The action used for the local system of P9 is the
-**contragredient** one, `g • m := (torusAction g⁻¹)^* m` (`torusCohomologyAction`): the fibre
+singular cohomology `Hᵇ(T⁴; ℤ)` by pullback.  The action used for the higher-direct-image
+local system is the **contragredient** one, `g • m := (torusAction g⁻¹)^* m` (`torusCohomologyAction`): the fibre
 identifications `fibreAt z : T⁴ → f⁻¹[z]` at `z` and at `g • z` differ by `torusAction g`
 (`fibreAt_smul`, `Center/Native/RegularFibre.lean`), so the comparison of the stalk of `Rᵇ f_* ℤ`
 with `Hᵇ(T⁴)` through `fibreAt (g • z)` is `g •` the comparison through `fibreAt z`.

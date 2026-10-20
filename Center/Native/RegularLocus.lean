@@ -11,8 +11,7 @@ import Center.Native.CuspEnd
 
 The projection `baseProjection : X° → ℍ/Γ` of `Center/Native/BaseProjection.lean` is a locally
 trivial `T⁴`-bundle over the **regular locus** — the image of the points of `ℍ` with trivial
-stabiliser in `Γ`.  This is step (i) of the left-edge coordinates of placeholder P9
-(`Center/reports/native/ITEM-26.md`): the first brick of the stalk formula
+stabiliser in `Γ`.  This local triviality gives the geometric input to the stalk formula
 `(Rᵇ f_* ℤ)_x ≅ Hᵇ(T⁴; ℤ)` over the regular locus.
 
 * `regularLocus ⊆ ℍ`: the points with trivial stabiliser; **open**, because `Γ` acts properly

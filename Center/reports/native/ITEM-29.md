@@ -1,5 +1,7 @@
 # Item 29 — P9 step (i) complete: `Γ(B°, Rᵇ f_* ℤ) ≃ ℤ` for `b = 1, 2, 3`, every `ℓ` (round 11)
 
+Status (2026-10-20): `center/uct` is merged; `toric_notTransfer_field` is consumed by `Placeholders.notTransfer`. The integration remarks below describe the historical state.
+
 Seat: Claude Fable 5.1 (model ID `claude-fable-5-1`).  Branch `center/native`, worktree
 `/home/goblin/hopf-center`, base of the item `d03d87c7` (ITEM-28), with the `Lib` promotion
 `8e17cfeb` (`Lib/reports/center-promotions/RECEIPT-2.md`) in between.  Coordinator's instruction:
@@ -44,7 +46,7 @@ over the regular locus (`ℤγ`, `ℤq`, `ℤγuw`).  The chain, all proved, no 
    homology is free, natural: the action is the dual of the pushforward along `torusAction g⁻¹`),
    translations act trivially on homology so the pushforward is that of `torusMatrixMap A_g`, the
    promoted `TorusExterior.lean` gives the action by minors in the coordinates `H_b ≅ ∧ᵇℤ⁴`, in dual
-   coordinates the action of `a_i⁻¹` is `(∧ᵇ A_i⁻¹)ᵗ = ∧ᵇ T_i` (`T₁ = (A₁²)ᵗ`, `T₂ = (A₂³)ᵗ` by
+   coordinates the pullback along aᵢ⁻¹, hence the Γ-action of aᵢ, is `(∧ᵇ A_i⁻¹)ᵗ = ∧ᵇ T_i` (`T₁ = (A₁²)ᵗ`, `T₂ = (A₂³)ᵗ` by
    `decide`; minors commute with transposition), invariance under `Γ` is invariance under the two
    generators (`Monoid.Coprod.induction_on`), and `invariant_iff`, `wedge2_invariant_iff`,
    `wedge3_invariant_iff` of `LatticeTable*.lean` give the lines `ℤγ`, `ℤq`, `ℤγuw`

@@ -25,9 +25,9 @@ subgroups is the pair of classes `[v₁] ∈ Λ^{A₁}/N₁Λ`, `[v₂] ∈ Λ^{
   `12 ∣ n`.  This is where `E₂^{0,1} = ℤ (12 γ)` gets its `12 = lcm(3, 4)`;
 * the clutching sum of Prop. 4.8: the three annular discrepancies add up to `-p`.
 
-What is **not** here (Stage 4, open): the identification of these finite computations with the
-stalks and global sections of `R^b f_* ℤ` on the native base, i.e. the Leray page itself (P9), and
-the value `d₂^{0,1}(12γ) = p ω` on it (P10).
+These finite computations concern the lattice and cyclic-group cohomology; identifying them
+with stalks and global sections of `R^b f_* ℤ` and with `d₂^{0,1}(12γ) = p ω` requires
+comparison with the Leray spectral sequence.
 -/
 
 namespace Center.Native

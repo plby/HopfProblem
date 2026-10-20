@@ -26,8 +26,8 @@ This module defines `DeckGroup` as the subgroup of homeomorphisms of `ℍ × ℝ
 translations and the two lifts, proves the two relations above, and defines
 `OpenCenter := (ℍ × ℝ⁴) / DeckGroup` with the quotient topology.
 
-Freeness and proper discontinuity of the action are the placeholders `LatticeData.OpenCenterHypotheses`
-(`Center/Native/PLACEHOLDERS.md`); from them Mathlib gives that the quotient map is a covering map
+Freeness and proper discontinuity of the action are the hypotheses in
+`LatticeData.OpenCenterHypotheses`; from them Mathlib gives that the quotient map is a covering map
 and that `OpenCenter` is Hausdorff.
 -/
 
@@ -258,8 +258,7 @@ theorem openCenterMk_smul (g : D.DeckGroup) (p : Total n) :
     D.openCenterMk (g • p) = D.openCenterMk p :=
   Quotient.sound ⟨g, rfl⟩
 
-/-- The two topological hypotheses on the deck action that are not yet proved: freeness and
-proper discontinuity (registered placeholders). -/
+/-- The two topological hypotheses on the deck action: freeness and proper discontinuity. -/
 structure OpenCenterHypotheses : Prop where
   /-- The action is free. -/
   isCancelSMul : IsCancelSMul D.DeckGroup (Total n)
@@ -315,7 +314,7 @@ theorem liftHomeo₂_mul_translation (l : Λ) :
     liftHomeo₂ * translationHomeo l * liftHomeo₂⁻¹ = translationHomeo (A₂.mulVec l) :=
   paperData.liftHomeo₂_mul_translation l
 
-/-- Freeness and proper discontinuity for the paper's deck group (placeholders P1, P2). -/
+/-- Freeness and proper discontinuity for the paper's deck group. -/
 abbrev OpenCenterHypotheses : Prop := paperData.OpenCenterHypotheses
 
 end Center.Native

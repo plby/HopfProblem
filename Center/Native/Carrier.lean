@@ -16,12 +16,12 @@ import Center.Native.EulerClass
 # The carrier interface of the center and the four worlds
 
 The circuit `W4 → W3 → W2 → W1 → W2 → W3 → W4` of the paper's Theorem 1.1 consumes a fixed
-list of receipts from the center family `X_ℓ`.  This module states that list as structures, so
+list of properties from the center family `X_ℓ`.  This module states that list as structures, so
 that the center becomes a replaceable node: the old analytic threefold of `Hopf/Proof/LCP`
 (through the `W4W1` development) and the native center of `Center/Native/` both instantiate it,
 and the circuit is proved once from the structure.
 
-* `CarrierData`: the receipts that do not involve the lower page — a family of topological
+* `CarrierData`: the properties that do not involve the lower page — a family of topological
   spaces `Space ℓ`, the member `Space 0` a compact Hausdorff second-countable smooth manifold
   modelled on a real six-dimensional space; `π₁`: `Space 0` is simply connected, and a simply
   connected member has `ℓ = 0` (the residual character of the paper's Prop. 4.2); integral
@@ -29,9 +29,9 @@ and the circuit is proved once from the structure.
 * `Carrier`: `CarrierData` with **one** three-column page and its lower-transfer condition (the
   paper's Lemma 4.11 in the form the circuit uses).  This is the form inherited from `W4W1`, whose
   page is the Leray page of the zero member only; `W2 (Space ℓ) page` is then propositionally
-  `SimplyConnectedSpace (Space ℓ)` for every `ℓ` (the review's finding).
+  `SimplyConnectedSpace (Space ℓ)` for every `ℓ`.
 * `FamilyCarrier`: `CarrierData` with an **`ℓ`-family** of pages and the paper's Corollary 4.10
-  as the receipt: `lowerTransfer_iff : ∀ ℓ, LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0`
+  as the condition: `lowerTransfer_iff : ∀ ℓ, LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0`
   (`d₂ = ×p` on the page of `X_ℓ`, invertible iff `p` is a unit).  With it `W2 ℓ := π₁(X_ℓ) = 1 ∧
   transfer (page ℓ)` is the paper's world 2, `W3 → W2` is the forward Corollary 4.10 and
   `W2 → W3` its converse through the transfer conjunct.
@@ -91,7 +91,7 @@ namespace Center
 
 open Center.Native
 
-/-- The receipts of a center family consumed by the world circuit, apart from the lower page.
+/-- The properties of a center family consumed by the world circuit, apart from the lower page.
 See the module docstring. -/
 structure CarrierData where
   /-- The family of closed centers `X_ℓ`. -/
@@ -134,7 +134,7 @@ structure Carrier extends CarrierData where
   circuit uses). -/
   lowerTransfer : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero page
 
-/-- A carrier with an `ℓ`-family of lower pages and the paper's Corollary 4.10 as receipt. -/
+/-- A carrier with an `ℓ`-family of lower pages and the paper's Corollary 4.10 as a hypothesis. -/
 structure FamilyCarrier extends CarrierData where
   /-- The three-column lower page of `X_ℓ`. -/
   page : ℤ → ThreeColumnPage.Data.{0, v} ℤ
@@ -147,7 +147,7 @@ namespace Carrier
 variable (C : Carrier.{v})
 
 /-- The reverse middle edge: a `W1` homeomorphism supplies simple connectivity; the lower
-transfer is a receipt. -/
+transfer is a hypothesis. -/
 theorem w1_to_w2 (ℓ : ℤ) : W1 (C.Space ℓ) → W2 (C.Space ℓ) C.page :=
   fun h => ⟨simplyConnectedSpace_of_w1 h, C.lowerTransfer⟩
 
@@ -157,7 +157,7 @@ theorem w2_to_w3 (ℓ : ℤ) : W2 (C.Space ℓ) C.page → W3 ℓ := by
   exact (w3_iff ℓ).mpr (C.ell_eq_zero_of_simplyConnected ℓ h.1)
 
 /-- `W3 → W2`: unimodularity forces zero framing, where the zero member is simply connected;
-the lower transfer is a receipt. -/
+the lower transfer is a hypothesis. -/
 theorem w3_to_w2 (ℓ : ℤ) : W3 ℓ → W2 (C.Space ℓ) C.page := by
   intro h
   obtain rfl : ℓ = 0 := (w3_iff ℓ).mp h

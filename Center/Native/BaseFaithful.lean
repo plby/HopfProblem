@@ -25,7 +25,7 @@ discs at the ideal points), which is the content of the four inclusions `ell₂^
 `ell₂ z + 1 = 2/(1 - z)`, `ell₂² z = -1/z`, `ell₂³ z - 1 = -2/(z + 1)`,
 `ell₁ z + c₁ = 4t₁²/(√3 (t₁ - √3 z))`, `ell₁² z - c₁ = -4t₁²/(√3 (√3 z + t₁))`.
 Mathlib's ping-pong lemma (`Monoid.CoprodI.lift_injective_of_ping_pong`) then gives
-**`baseAction_injective`**: the faithfulness half of placeholder P2′.
+**`baseAction_injective`**: faithfulness of the triangle-group action.
 -/
 
 open Real Matrix UpperHalfPlane Complex

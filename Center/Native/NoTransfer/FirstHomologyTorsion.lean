@@ -19,9 +19,8 @@ is `p`-torsion.  It is nonzero because the charge character `π₁(X_ℓ) ↠ �
 `12 ≢ 0 (mod |p|)` for `ℓ ≠ 0`.  By the `Ext` half of the universal coefficient theorem
 (`Lib/AlgebraicTopology/SingularHomology/FirstHomologyTorsion.lean`), `H²(X_ℓ; ℤ) ≠ 0`.
 
-This is the input the backward route of P10 needs (`Center/Native/NoTransfer.lean`).  It
-replaces the sketch of `ITEM-23.md` (f), which read torsion off `π₁(X_ℓ) ↠ ℤ/|p|` together with
-finite generation and `H¹ = 0`: a surjection onto `ℤ/|p|` alone gives no torsion (`π₁(S¹) = ℤ`),
+This cohomology obstructs the lower transfer (`Center/Native/NoTransfer.lean`).
+A surjection onto `ℤ/|p|` alone gives no torsion (`π₁(S¹) = ℤ`),
 and `H¹(X_ℓ) = 0` is not available from the packaging of the page; the torsion element has to be
 exhibited, and the group relations do that.
 

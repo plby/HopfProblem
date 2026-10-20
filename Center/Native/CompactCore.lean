@@ -7,7 +7,7 @@ import Center.Native.Covering
 import Center.Native.BaseCuspEnd
 
 /-!
-# The compact core of the open center (P3c)
+# The compact core of the open center
 
 The complement in `X°` of the image of the horoball `B_{2R}` (`R ≥ 1/2`) is compact.  By the
 covering theorem (`Covering.lean`) every point of `ℍ` is a `Γ`-translate of a point of the closed
@@ -228,7 +228,7 @@ theorem exists_translation_mem_unitCube (v : E 4) : ∃ l : Fin 4 → ℤ, v + r
   rw [show v i + -(⌊v i⌋ : ℝ) = Int.fract (v i) by rw [Int.fract]; ring]
   exact ⟨Int.fract_nonneg _, (Int.fract_lt_one _).le⟩
 
-/-- **The compact core** (placeholder P3c): for `R ≥ 1/2` the complement in `X°` of the image of
+/-- **The compact core**: for `R ≥ 1/2` the complement in `X°` of the image of
 the horoball `B_{2R}` is compact. -/
 theorem isCompact_core {R : ℝ} (hR : 1 / 2 ≤ R) :
     IsCompact (openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * R)})ᶜ := by

@@ -17,7 +17,7 @@ part `c` is such that `x ↦ A_g x + c` descends to the torus `Tⁿ = ℝⁿ/Λ`
 lifts form a subgroup `LatticeData.AffineLift` of the homeomorphism group containing the
 generators, hence `DeckGroup ≤ AffineLift` (`deckGroup_le_affineLift`).
 
-This reduces freeness of the deck action (placeholder P1) to a statement about the base alone:
+This reduces freeness of the deck action to a statement about the base alone:
 
 * `BaseFixedPointConjugate`: an element `g ≠ 1` of `Γ = ℤ/3 * ℤ/4` with a fixed point in `ℍ` is
   conjugate to a power `a₁^k` (`0 < k < 3`) or `a₂^k` (`0 < k < 4`).  This is the statement
@@ -31,8 +31,6 @@ This reduces freeness of the deck action (placeholder P1) to a statement about t
   if `g = 1` then `x + c = x` and the lift is the identity; otherwise `g = u a_i^k u⁻¹`, so the
   torus action of `g` has the fixed point `[x]`, hence `g_i^k` has the fixed point `u⁻¹ · [x]`,
   contradicting Lemma 2.4 (`LatticeData.capMap_i_iterate_ne`).
-
-`BaseFixedPointConjugate` replaces P1 in `Center/Native/PLACEHOLDERS.md`.
 -/
 
 open Matrix UpperHalfPlane
@@ -233,7 +231,7 @@ end LatticeData
 
 /-! ## The base statement and freeness -/
 
-/-- The base statement behind freeness (replaces P1): a nontrivial element of `Γ` with a fixed
+/-- The base statement behind freeness: a nontrivial element of `Γ` with a fixed
 point in `ℍ` is conjugate to a nontrivial power of `a₁` or of `a₂`. -/
 def BaseFixedPointConjugate : Prop :=
   ∀ g : Γ, g ≠ 1 → (∃ h : ℍ, baseAction g h = h) →
@@ -297,8 +295,8 @@ theorem isCancelSMul_of_baseFixedPointConjugate (H : BaseFixedPointConjugate) :
   obtain ⟨g, c, he⟩ := D.deckGroup_le_affineLift e.2
   exact Subtype.ext (D.eq_one_of_isAffineLift_fixed H he hp)
 
-/-- The open-center hypotheses from the base statement and proper discontinuity: freeness is no
-longer an independent placeholder. -/
+/-- Freeness and proper discontinuity of the deck action from fixed-point conjugacy and
+proper discontinuity of the base action. -/
 theorem OpenCenterHypotheses.ofBase (H : BaseFixedPointConjugate)
     (hpd : ProperlyDiscontinuousSMul D.DeckGroup (Total n)) : D.OpenCenterHypotheses :=
   ⟨D.isCancelSMul_of_baseFixedPointConjugate H, hpd⟩

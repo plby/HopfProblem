@@ -30,11 +30,7 @@ comparison on the locally contractible metrizable spaces `f⁻¹V` and `T⁴`
 (`Lib/Topology/Sheaves/SingularCochainSheaf/Pullback/FiniteClosedPositive.lean`) make the
 restriction bijective.
 
-This is step (i), part 2, of the left-edge coordinates of P9 (`Center/reports/native/ITEM-26.md`);
-the identification of the stalks with `∧ᵇ ℤ⁴` and of the restricted sheaf with the local system
-of the principal cover `ℍ° → B°` is part 3.  It holds for every framing `ℓ`.
-
-Everything in this module is proved.
+The stalk formula holds for every framing `ℓ`.
 -/
 
 open UpperHalfPlane Topology Set

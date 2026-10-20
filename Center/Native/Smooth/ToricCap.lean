@@ -20,7 +20,8 @@ tube `Y_{<1}` is an open subset, the deck translations `deckAct μ` are the iden
 (`deckAct_chart`), hence smooth, and the cap is the quotient manifold
 (`Lib/Topology/Covering/Quotient.lean`, `CoveringQuotient.chartedSpace`).
 
-Towards placeholder P4 (`Center/Native/Smooth/ClosedCenter.lean`).
+This smooth structure is used in the gluing construction of
+`Center/Native/Smooth/ClosedCenter.lean`.
 -/
 
 open Set Function Manifold Topology Complex

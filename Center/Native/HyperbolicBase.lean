@@ -29,9 +29,8 @@ Everything about the matrices is proved (orders through Cayley–Hamilton on the
 parabolic trace by direct computation); the action of `Γ` on `ℍ` is defined through
 `Γ.lift` into the group of homeomorphisms of `ℍ`, using that `-1 ∈ SL(2,ℝ)` acts trivially.
 
-What is **not** proved here, and is a registered placeholder of `Center/Native/PLACEHOLDERS.md`:
-that this action is properly discontinuous (the Poincaré polygon theorem for the
-`(3,4,∞)`-triangle), and that it is faithful.
+Faithfulness and proper discontinuity of this action are established in
+`Center/Native/BaseFaithful.lean` and `Center/Native/BaseDiscrete.lean`.
 -/
 
 open Real Matrix UpperHalfPlane

@@ -20,7 +20,8 @@ and properly discontinuous (`isQuotientCoveringMap_openCenterMk`), the open cent
 quotient manifold structure of `Lib/Topology/Covering/Quotient.lean`
 (`Lib`'s `CoveringQuotient.chartedSpace`).
 
-Towards placeholder P4 (`Center/Native/Smooth/ClosedCenter.lean`).
+This smooth structure is used in the gluing construction of
+`Center/Native/Smooth/ClosedCenter.lean`.
 -/
 
 open Set Function Manifold Topology Complex

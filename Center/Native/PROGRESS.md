@@ -1,3 +1,26 @@
+# Documentation corrections — 2026-10-20
+
+## Done
+- F1: `7943868a`; contragredient action wording corrected.
+- Dated integration status in ITEM-27 and ITEM-29: `3f40ffca`.
+- F2: this commit (parent `3f40ffca`); mathematical docstrings throughout Center/Native,
+  43 Lean files, with declarations and proofs byte-for-byte unchanged outside docstrings.
+- Guarded Center build/audit: `Build completed successfully (9110 jobs).`
+- Full standing build/audit targets: `Build completed successfully (9738 jobs).`
+- All axiom probes allowed; shared packages unchanged; isolation, census and diff checks pass.
+- Receipt and full file list: `Center/reports/native/ITEM-32.md`.
+
+## In progress
+- None.
+
+## Next
+- Coordinator integration; no push or merge performed by this seat.
+
+## Blocked
+- None.
+
+---
+
 # Center/Native — progress (seat Claude Fable 5.1, branch `center/native`, worktree `/home/goblin/hopf-center`)
 
 Source head of `W4W1`: `center-solution@84a62a02`.  Base: `lib/integration@bf6688c0`.
