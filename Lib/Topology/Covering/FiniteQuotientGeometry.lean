@@ -373,6 +373,73 @@ theorem homotopy_shrink (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g 
 
 end QuotientRetraction
 
+/-! ## Separation and countability of finite orbit quotients -/
+
+/-- Two points of a Hausdorff space with disjoint `G`-orbits have `G`-stable disjoint open
+neighbourhoods: separate the finitely many pairs of translates and intersect. -/
+theorem exists_disjoint_invariant_nhds (G : Type u) [Group G] [Finite G] {M : Type v}
+    [TopologicalSpace M] [T2Space M] [MulAction G M] [ContinuousConstSMul G M] (x y : M)
+    (hxy : ∀ g : G, g • y ≠ x) :
+    ∃ U V : Set M, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧
+      Disjoint (⋃ g : G, (fun z => g • z) '' U) (⋃ g : G, (fun z => g • z) '' V) := by
+  have hsep : ∀ p : G × G, ∃ A B : Set M, IsOpen A ∧ IsOpen B ∧ p.1 • x ∈ A ∧ p.2 • y ∈ B ∧
+      Disjoint A B := by
+    intro p
+    have hne : p.1 • x ≠ p.2 • y := by
+      intro h
+      apply hxy (p.1⁻¹ * p.2)
+      rw [mul_smul, ← h, inv_smul_smul]
+    obtain ⟨A, B, hA, hB, hxA, hyB, hAB⟩ := t2_separation hne
+    exact ⟨A, B, hA, hB, hxA, hyB, hAB⟩
+  choose A B hA hB hxA hyB hAB using hsep
+  refine ⟨⋂ p : G × G, (fun z => p.1 • z) ⁻¹' A p, ⋂ p : G × G, (fun z => p.2 • z) ⁻¹' B p,
+    isOpen_iInter_of_finite fun p => (hA p).preimage (continuous_const_smul _),
+    isOpen_iInter_of_finite fun p => (hB p).preimage (continuous_const_smul _),
+    Set.mem_iInter.mpr fun p => hxA p, Set.mem_iInter.mpr fun p => hyB p, ?_⟩
+  rw [Set.disjoint_left]
+  rintro z ⟨_, ⟨g, rfl⟩, ⟨u, hu, rfl⟩⟩ ⟨_, ⟨h, rfl⟩, ⟨v, hv, hvz⟩⟩
+  have hu' : g • u ∈ A (g, h) := Set.mem_iInter.mp hu (g, h)
+  have hv' : h • v ∈ B (g, h) := Set.mem_iInter.mp hv (g, h)
+  have hvz' : h • v = g • u := hvz
+  rw [hvz'] at hv'
+  exact Set.disjoint_left.mp (hAB (g, h)) hu' hv'
+
+/-- The orbit space of a finite group acting on a Hausdorff space is Hausdorff. -/
+theorem finiteQuotient_t2 (G : Type u) [Group G] [Finite G] {M : Type v} [TopologicalSpace M] [T2Space M]
+    [MulAction G M] [ContinuousConstSMul G M] : T2Space (MulAction.orbitRel.Quotient G M) := by
+  constructor
+  rintro ⟨x⟩ ⟨y⟩ hne
+  have hxy : ∀ g : G, g • y ≠ x := by
+    intro g hg
+    exact hne (Quotient.sound (MulAction.orbitRel_apply.mpr ⟨g, hg⟩) :
+      Quotient.mk (MulAction.orbitRel G M) x = Quotient.mk _ y)
+  obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := exists_disjoint_invariant_nhds G x y hxy
+  refine ⟨Quotient.mk _ '' U, Quotient.mk _ '' V, isOpenMap_quotient_mk'_mul _ hU,
+    isOpenMap_quotient_mk'_mul _ hV, ⟨x, hxU, rfl⟩, ⟨y, hyV, rfl⟩, ?_⟩
+  rw [Set.disjoint_left]
+  rintro _ ⟨u, hu, rfl⟩ ⟨v, hv, hvu⟩
+  obtain ⟨g, hg⟩ := MulAction.orbitRel_apply.mp (Quotient.exact hvu)
+  have hg' : g • u = v := hg
+  exact Set.disjoint_left.mp hUV (Set.mem_iUnion.mpr ⟨g, u, hu, hg'⟩)
+    (Set.mem_iUnion.mpr ⟨1, v, hv, one_smul G v⟩)
+
+/-- The images of a countable basis form a countable basis of the orbit space. -/
+theorem quotient_countable_basis (G : Type u) [Group G] {M : Type v} [TopologicalSpace M]
+    [MulAction G M] [ContinuousConstSMul G M]
+    (B : Set (Set M)) (hB : IsTopologicalBasis B) (hc : B.Countable) :
+    IsTopologicalBasis ((fun s => Quotient.mk (MulAction.orbitRel G M) '' s) '' B) ∧
+      ((fun s => Quotient.mk (MulAction.orbitRel G M) '' s) '' B).Countable :=
+  ⟨hB.isQuotientMap isQuotientMap_quotient_mk' (isOpenMap_quotient_mk'_mul), hc.image _⟩
+
+/-- The quotient chart of a free action of a finite group at a point of the orbit space. -/
+def quotientLocalChart (G : Type u) [Group G] [Finite G] {E M : Type v} [NormedAddCommGroup E]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
+    [MulAction G M] [ContinuousConstSMul G M]
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1)
+    (x : MulAction.orbitRel.Quotient G M) :
+    OpenPartialHomeomorph (MulAction.orbitRel.Quotient G M) E :=
+  CoveringQuotient.chart (E := E) (finiteFreeCover G hfree) x
+
 end EquivariantQuotientGeometry
 
 end
