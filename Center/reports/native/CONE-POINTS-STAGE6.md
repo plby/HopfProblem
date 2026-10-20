@@ -258,6 +258,12 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B104 | N12b | `2bc09fb1` | `SingularCohomologyCoverTransfer.{simplexLift_face, simplexLift_face_val}` | same | within bounds |
 | B105 | N12c | `2bc09fb1` | `SingularCohomologyCoverTransfer.{chainTransfer, chainTransfer_simplex}` | same | within bounds |
 | B119, B125–B131 | N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l | — | returned (R6); N15p additionally needs mod-two Poincaré duality (the mod-two analogue of register P-1) | — | — |
+| B183 | N21a | `95c32215` | `CellularResolution.{leftFunctions, rightFunctions, leftCoordinates, rightCoordinates, leftAction, rightAction, inversion, inversion_apply}` | `lake.sh build Lib.RepresentationTheory.Homological.CellularResolution`: `Build completed successfully (8797 jobs).` | within bounds |
+| B184 | N21b | `95c32215` | `CellularResolution.{forgotten, evaluationIso, evaluationIso_apply, evaluationIso_inverse}` | same | within bounds |
+| B185 | N21c | `95c32215` | `CellularResolution.forgotten_projective` | same | within bounds |
+| B186 | N21d | `95c32215` | `CellularResolution.{augmentationScalar, augmentationSection, augmentationSection_rightInverse, augmentedKernel, kernelSection, kernelSection_rightInverse}` | same | within bounds |
+| B187 | N21e | `95c32215` | `CellularResolution.coinduced_acyclic` | same | within bounds |
+| B188 | N21f | `95c32215` | `CellularResolution.{zeroHomology, augmentationHom, augmentationHom_apply}` | same | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -317,6 +323,19 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `eb598e20…`, R1/R2 amendment, "independent review and a new freeze are still required"); its receipt states
   that all other 454 old records are byte-identical to the frozen ledger. This seat continues on the frozen
   records only (B076 onward all byte-identical) and does not touch the candidate N03fa–N03fs.
+- B183–B188: new file `Lib/RepresentationTheory/Homological/CellularResolution.lean` with the recorded imports and
+  the recorded header lines `open CategoryTheory.Limits` and `attribute [local instance 2000] Rep.hV2`. Helpers:
+  `toLinearZ` (+ `_apply`; an additive map as a `ℤ`-linear map for arbitrary `ℤ`-module structures — needed because
+  the module structure `Rep.hV2` of a representation is not definitionally the canonical `AddCommGroup.toIntModule`),
+  `leftRep`, `rightRep`, `inversionEquiv`, `coinducedMap`, `evalEquiv`, `augmentationScalar_apply`,
+  `augmentationScalar_surjective`, `augmentationScalar_d`, `augmentationScalar_smul`, `augmentationPoint`,
+  `augmentationScalar_point`, `augmentationScalar_section`, `mem_augmentedKernel_zero`, `mem_augmentedKernel_succ`,
+  `d_mem_augmentedKernel`, `exists_d_eq` (exactness of the resolution over `ℤ`), `dToKernel` (+ `_val`, `_surjective`),
+  `retractionZero` (+ `_apply`), `retractionSucc` (+ `_apply`), `exists_section`, `sectionData` (the sections and
+  retractions by induction: each kernel is a direct summand of a projective `ℤ`-module), `kernelRetraction`
+  (+ `_apply`), `forgotten_dual_exactAt`, `augmentationAdd`, `augmentationHom_d`, `value_mem_invariants`,
+  `eq_augmentationHom`, `mem_ker_d_zero`, `cyclesZeroEquiv`. `forgotten`, `augmentationScalar`, `augmentedKernel`
+  are the recorded constructors.
 
 ## Returns
 

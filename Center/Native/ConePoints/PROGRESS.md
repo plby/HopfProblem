@@ -85,6 +85,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   `χ(X) = m χ(Y)`).
 - B103–B105 (N12a–c) `2bc09fb1` — CoverTransfer.lean (lifts of simplices, face bijection, chain transfer).
 - R6 recorded for N15b, N15h–l, N15o, N15p (characteristic classes, Steenrod squares, Wu formula).
+- B183–B188 (N21a–f) `95c32215` — new `Lib/RepresentationTheory/Homological/CellularResolution.lean`.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -100,7 +101,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B142 (N19a), B183–B204 (N21–N23, group
+- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B190–B204 (N22–N23, group
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
@@ -115,7 +116,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- In ledger order among the free nodes: B190–B219 (N22–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
