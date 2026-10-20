@@ -17,14 +17,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR010 / N10 canonical evaluation isomorphisms — `81eaccf0`
 - TR011 / N11 positive circle generator — `3c6988e0`
 - TR012 / N12 character marking — `b5f9b660`
+- TR013 / N13 character squares and anticommutation — `9e8a06c0`
 
 ## In progress
 
-- TR013
+- TR014
 
 ## Next
 
-TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
+TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 

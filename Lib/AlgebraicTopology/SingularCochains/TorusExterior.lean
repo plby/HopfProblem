@@ -320,6 +320,20 @@ theorem characterClass_total_sq (n : ℕ) (v : Fin n → ℤ) :
     (cup (torus n) 1 1 (characterClass n v) (characterClass n v)) = 0
   rw [characterClass_sq, map_zero]
 
+/-! ## The exterior algebra of `ℤⁿ` and its coordinate basis -/
+
+/-- The basis `e_I` of `Λʳ(ℤⁿ)` indexed by increasing tuples. -/
+def exteriorBasis (n r : ℕ) : Module.Basis (Fin r ↪o Fin n) ℤ (⋀[ℤ]^r (Fin n → ℤ)) :=
+  ((Pi.basisFun ℤ (Fin n)).exteriorPower r).reindex Set.powersetCard.ofFinEmbEquiv.symm
+
+theorem exteriorBasis_apply (n r : ℕ) (I : Fin r ↪o Fin n) :
+    exteriorBasis n r I = exteriorPower.ιMulti ℤ r (fun j => Pi.single (I j) 1) := by
+  rw [exteriorBasis, Module.Basis.reindex_apply, Equiv.symm_symm, exteriorPower.basis_apply,
+    exteriorPower.ιMulti_family, Equiv.symm_apply_apply]
+  congr 1
+  funext j
+  simp [Pi.basisFun_apply]
+
 end SingularIntegralCohomology
 
 end

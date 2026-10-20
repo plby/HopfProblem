@@ -126,6 +126,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 7 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR013 / N13 — character squares and anticommutation
+
+- Commit: `9e8a06c0`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (3): `SingularIntegralCohomology.characterClass_sq`, `SingularIntegralCohomology.characterClass_anticomm`, `SingularIntegralCohomology.characterClass_total_sq`.
+- Notes: Squares from the circle (pullback_cup, circleGenerator_sq), then polarization; no use of the general sign theorem (P034).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 3 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
