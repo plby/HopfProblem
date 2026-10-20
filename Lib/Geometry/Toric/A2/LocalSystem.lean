@@ -226,6 +226,15 @@ theorem sectorFibre_lc [ModelHypotheses] (O : Sector) (t : O.domain) :
   LocallyContractibleSpace (Fibre (TopCat.ofHom q) (t:ℂ)) :=
   locallyContractibleSpace_of_homeomorph (sectorFibreHomeo O t) (torus_locallyContractible 4)
 
+/-- The stalk of `Rⁿq_*ℤ` at a point of a sector evaluated on the fibre torus. -/
+def sectorStalkEvaluation [ModelHypotheses] (O : Sector) (t : O.domain) (n : ℕ) :
+  TopCat.Presheaf.stalk (modelDirectImage n).obj (t:ℂ) ⟶ Hco F n :=
+  stalkToFibre (TopCat.ofHom q) (t:ℂ) Zcoeff
+    (injectiveResolution (TopCat.ConstantSheaf.sheaf (TopCat.of Cap) Zcoeff)) n
+    (allDegreeNormalization (TopCat.ofHom q) _ n) ≫
+    (allDegreeComparison (TopCat.of (Fibre (TopCat.ofHom q) (t:ℂ))) (sectorFibre_lc O t) n).hom ≫
+    (AlgebraicTopology.SingularCochains.homotopyEquivCohomologyIso Zcoeff (sectorFibreHomeo O t).toHomotopyEquiv n).hom
+
 /-- The circuit matrix `M₀^{-k}` for `k` turns. -/
 def circuitMatrix (k : ℤ) : Matrix (Fin 4) (Fin 4) ℤ := if 0≤k then M0inv^k.natAbs else M0^k.natAbs
 
