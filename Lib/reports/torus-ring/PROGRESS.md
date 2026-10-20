@@ -13,14 +13,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR006 / N06 recursive edge normalization — `99494572`
 - TR007 / N07 cup-cross evaluation — `f70eed3f`
 - REUSE-N08 / N08 positive circle splitting (existing-API reuse, no code) — `75930f3b (existing)`
+- TR009 / N09 coordinate homology basis — `01c49788`
 
 ## In progress
 
-- TR009
+- TR010
 
 ## Next
 
-TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
+TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 

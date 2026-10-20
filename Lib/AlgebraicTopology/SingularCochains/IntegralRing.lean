@@ -769,4 +769,167 @@ theorem totalPullback_comp {X Y Z : TopCat.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 end SingularIntegralCohomology
 
+/-! ## Canonical evaluation isomorphisms -/
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-- A degree-zero cocycle of the additive dual is a closed functional on chains. -/
+theorem zeroCocycle_isClosed (K : ChainComplex (ModuleCat.{0} ℤ) ℕ)
+    (a : CochainCocycle.Cocycle (dualComplex (AddCommGrpCat.of ℤ) K) 0) :
+    DualEvaluation.IsClosedFunctional (AddCommGrpCat.of ℤ) K 0
+      (DualEvaluation.cochainLinear (AddCommGrpCat.of ℤ) K 0 a.1) := by
+  intro b
+  have h := congrArg (fun φ => DualEvaluation.cochainAddHom (AddCommGrpCat.of ℤ) K 1 φ b)
+    (CochainCocycle.cocycle_condition _ 0 a)
+  simp only [DualEvaluation.dualComplex_d_apply_apply] at h
+  exact h
+
+/-- Evaluation of degree-zero cocycles on degree-zero homology. -/
+def zeroCocycleEvaluation (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) :
+    CochainCocycle.Cocycle (dualComplex (AddCommGrpCat.of ℤ) K) 0 →+ Module.Dual ℤ (K.homology 0) where
+  toFun a := DualEvaluation.evaluationOfClosed (AddCommGrpCat.of ℤ) K 0
+    (DualEvaluation.cochainLinear (AddCommGrpCat.of ℤ) K 0 a.1) (zeroCocycle_isClosed K a)
+  map_zero' := by
+    apply LinearMap.ext
+    intro z
+    obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective K 0 z
+    rw [DualEvaluation.evaluationOfClosed_cycleClass]
+    rfl
+  map_add' a b := by
+    apply LinearMap.ext
+    intro z
+    obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective K 0 z
+    rw [LinearMap.add_apply, DualEvaluation.evaluationOfClosed_cycleClass,
+      DualEvaluation.evaluationOfClosed_cycleClass, DualEvaluation.evaluationOfClosed_cycleClass]
+    rfl
+
+/-- The degree-zero evaluation map `H⁰(Hom(K, ℤ)) → Hom(H₀(K), ℤ)`. -/
+def dualEvaluationZeroHom (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) :
+    (dualComplex (AddCommGrpCat.of ℤ) K).homology 0 →ₗ[ℤ] Module.Dual ℤ (K.homology 0) :=
+  (CochainCocycle.cohomologyDescZero _ (zeroCocycleEvaluation K)).toIntLinearMap
+
+theorem dualEvaluationZeroHom_class (K : ChainComplex (ModuleCat.{0} ℤ) ℕ)
+    (a : CochainCocycle.Cocycle (dualComplex (AddCommGrpCat.of ℤ) K) 0)
+    (z : HomologicalComplex.ChainCycleLift.Cycle K 0) :
+    dualEvaluationZeroHom K (CochainCocycle.cocycleClass _ 0 a)
+      (HomologicalComplex.ChainCycleLift.cycleClass K 0 z) =
+      DualEvaluation.cochainAddHom (AddCommGrpCat.of ℤ) K 0 a.val z.val := by
+  change CochainCocycle.cohomologyDescZero _ (zeroCocycleEvaluation K)
+    (CochainCocycle.cocycleClass _ 0 a) (HomologicalComplex.ChainCycleLift.cycleClass K 0 z) = _
+  rw [CochainCocycle.cohomologyDescZero_cocycleClass]
+  exact DualEvaluation.evaluationOfClosed_cycleClass _ _ _ _ (zeroCocycle_isClosed K a) z
+
+/-- Every degree-zero chain is a cycle. -/
+def zeroCycle (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) (c : K.X 0) :
+    HomologicalComplex.ChainCycleLift.Cycle K 0 :=
+  HomologicalComplex.ChainCycleLift.mkCycle K 0 c (by rw [K.shape 0 (0-1) (by simp)]; rfl)
+
+/-- Degree-zero evaluation is bijective: a degree-zero cocycle is a functional on chains killing
+boundaries, which is the same as a functional on `H₀`. -/
+theorem dualEvaluationZeroHom_bijective (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) :
+    Function.Bijective (dualEvaluationZeroHom K) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro x hx
+    obtain ⟨a, rfl⟩ := CochainCocycle.cocycleClass_surjective _ 0 x
+    rw [CochainCocycle.cocycleClass_eq_zero_iff_zero]
+    apply AddMonoidHom.ext
+    intro c
+    have h := LinearMap.congr_fun hx (HomologicalComplex.ChainCycleLift.cycleClass K 0 (zeroCycle K c))
+    rw [dualEvaluationZeroHom_class] at h
+    exact h
+  · intro f
+    let g : K.X 0 →+ ℤ :=
+      { toFun := fun c => f (HomologicalComplex.ChainCycleLift.cycleClass K 0 (zeroCycle K c))
+        map_zero' := by
+          have e : zeroCycle K 0 = 0 := Subtype.ext rfl
+          rw [e, map_zero, map_zero]
+        map_add' := fun c c' => by
+          have e : zeroCycle K (c + c') = zeroCycle K c + zeroCycle K c' := Subtype.ext rfl
+          rw [e, map_add, map_add] }
+    let φ0 : (dualComplex (AddCommGrpCat.of ℤ) K).X 0 := by
+      change ((K.X 0 : Type) →+ ℤ)
+      exact g
+    have hclosed : (dualComplex (AddCommGrpCat.of ℤ) K).d 0 1 φ0 = 0 := by
+      apply AddMonoidHom.ext
+      intro b
+      change f (HomologicalComplex.ChainCycleLift.cycleClass K 0 (zeroCycle K ((K.d 1 0).hom b))) = 0
+      rw [(HomologicalComplex.ChainCycleLift.cycleClass_eq_zero_iff K 0 _).mpr ⟨b, rfl⟩, map_zero]
+    refine ⟨CochainCocycle.cocycleClass _ 0 (CochainCocycle.mkCocycle _ 0 _ hclosed), ?_⟩
+    apply LinearMap.ext
+    intro z
+    obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective K 0 z
+    rw [dualEvaluationZeroHom_class]
+    change f (HomologicalComplex.ChainCycleLift.cycleClass K 0 (zeroCycle K c.1)) = _
+    congr 2
+
+/-- The degree-zero evaluation isomorphism `H⁰(Hom(K, ℤ)) ≅ Hom(H₀(K), ℤ)`. -/
+def dualEvaluationZero (K : ChainComplex (ModuleCat.{0} ℤ) ℕ) :
+    (dualComplex (AddCommGrpCat.of ℤ) K).homology 0 ≃ₗ[ℤ] Module.Dual ℤ (K.homology 0) :=
+  LinearEquiv.ofBijective (dualEvaluationZeroHom K) (dualEvaluationZeroHom_bijective K)
+
+theorem dualEvaluationZero_representative (K : ChainComplex (ModuleCat.{0} ℤ) ℕ)
+    (a : CochainCocycle.Cocycle (dualComplex (AddCommGrpCat.of ℤ) K) 0)
+    (z : HomologicalComplex.ChainCycleLift.Cycle K 0) :
+    dualEvaluationZero K (CochainCocycle.cocycleClass _ 0 a)
+      (HomologicalComplex.ChainCycleLift.cycleClass K 0 z) =
+      DualEvaluation.cochainAddHom (AddCommGrpCat.of ℤ) K 0 a.val z.val :=
+  dualEvaluationZeroHom_class K a z
+
+/-- The degree-zero Kronecker evaluation of a space is an isomorphism. -/
+def evaluationZeroEquiv (X : TopCat.{0}) : Coh X 0 ≃ₗ[ℤ] Module.Dual ℤ (Hom X 0) :=
+  dualEvaluationZero (chains X)
+
+theorem evaluationZeroEquiv_apply (X : TopCat.{0}) (a : Coh X 0) :
+    evaluationZeroEquiv X a = evaluation X 0 a := by
+  obtain ⟨φ, rfl⟩ := CochainCocycle.cocycleClass_surjective _ 0 a
+  apply LinearMap.ext
+  intro z
+  obtain ⟨c, rfl⟩ := HomologicalComplex.ChainCycleLift.cycleClass_surjective _ 0 z
+  rw [evaluation_cocycleClass]
+  exact dualEvaluationZero_representative (chains X) φ c
+
+/-- In positive degree the Kronecker evaluation is an isomorphism when the homology one degree
+lower is free (the zero-`Ext` case of the universal coefficient theorem). -/
+theorem evaluation_succ_bijective (X : TopCat.{0}) (k : ℕ) [Module.Free ℤ (Hom X k)] :
+    Function.Bijective (evaluation X (k+1)) := by
+  have : ∀ n, Module.Free ℤ ((chains X).X n) :=
+    fun n => DualEvaluation.LocalUCT.singularChains_free X n
+  have : Module.Projective ℤ ((chains X).homology k) := Module.Projective.of_free
+  have hiso := DualEvaluation.LocalUCT.cohomologyEvaluationLinear_isIso_of_free_of_projective
+    (chains X) k
+  have hb := (ConcreteCategory.isIso_iff_bijective _).mp hiso
+  have heq : ⇑(evaluation X (k+1)) =
+      ⇑(DualEvaluation.LocalUCT.cohomologyEvaluationLinear (chains X) k) := by
+    funext a
+    exact LinearMap.ext fun z => evaluation_eq_localUCT X k a z
+  rw [heq]
+  exact hb
+
+def evaluationSuccEquiv (X : TopCat.{0}) (k : ℕ) [Module.Free ℤ (Hom X k)] :
+    Coh X (k+1) ≃ₗ[ℤ] Module.Dual ℤ (Hom X (k+1)) :=
+  LinearEquiv.ofBijective (evaluation X (k+1)) (evaluation_succ_bijective X k)
+
+theorem evaluationSuccEquiv_apply (X : TopCat.{0}) (k : ℕ) [Module.Free ℤ (Hom X k)]
+    (a : Coh X (k+1)) : evaluationSuccEquiv X k a = evaluation X (k+1) a := rfl
+
+/-- The Kronecker evaluation of the torus is an isomorphism in every degree, since all torus
+homology groups are free. -/
+def torusEvaluationEquiv (n r : ℕ) :
+    Coh (torus n) r ≃ₗ[ℤ] Module.Dual ℤ (Hom (torus n) r) :=
+  match r with
+  | 0 => evaluationZeroEquiv (torus n)
+  | k + 1 =>
+    haveI : Module.Free ℤ (Hom (torus n) k) := PeriodTorusHigherHomology.productTorus_homology_free n k
+    evaluationSuccEquiv (torus n) k
+
+theorem torusEvaluationEquiv_apply (n r : ℕ) (a : Coh (torus n) r) :
+    torusEvaluationEquiv n r a = evaluation (torus n) r a := by
+  cases r with
+  | zero => exact evaluationZeroEquiv_apply (torus n) a
+  | succ k => rfl
+
+end SingularIntegralCohomology
+
 end

@@ -90,6 +90,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.CirclePaths` — `(reuse; checked by lake env lean, 0 errors)`
 - Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR009 / N09 — coordinate homology basis
+
+- Commit: `01c49788`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`, `Lib.lean`.
+- Outputs (14): `SingularIntegralCohomology.coordinateIndexEquiv`, `SingularIntegralCohomology.coordinateSubtorus`, `SingularIntegralCohomology.coordinateClass`, `SingularIntegralCohomology.coordinateIndexEquiv_map`, `SingularIntegralCohomology.coordinateHomologyBasis`, `SingularIntegralCohomology.coordinateHomologyBasis_apply`, `PeriodTorusHigherHomology.productTorusHomologyEquiv`, `PeriodTorusHigherHomology.productTorus_homology_free`, `PeriodTorusHigherHomology.productTorus_homology_finite`, `PeriodTorusHigherHomology.productTorus_homology_finrank`, `PeriodTorusHigherHomology.productTorus_homology_subsingleton_of_lt`, `PeriodTorusHigherHomology.productTorusTopClass`, `PeriodTorusHigherHomology.productTorusTopClass_zero`, `PeriodTorusHigherHomology.productTorusTopClass_succ_cross`.
+- Notes: New legacy file, imported from Lib.lean. The 8 reused PeriodTorusHigherHomology outputs elaborate against their recorded certificates (scratch/reusecheck.py). Helpers: coordinateEmbedding (Pascal recursion), coordinateEmbedding_omit/_take_zero/_take_succ, coordinateEmbedding_injective, coordinateTorusMatrix_eq; coordinateIndexEquiv := Equiv.ofBijective by injectivity and Nat.card via Set.powersetCard.ofFinEmbEquiv.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 14 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
