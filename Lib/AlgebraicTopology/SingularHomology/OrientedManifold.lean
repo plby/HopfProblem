@@ -1364,6 +1364,19 @@ theorem euclideanBallClass_boundary (c : Euclidean4) (R : ℝ) (hR : 0 < R) : Re
   rw [LinearEquiv.apply_symm_apply]
   exact (ballConnectingEquiv c R).apply_symm_apply _
 
+/-- The orientation of `ℝ⁴` given by the local generators `θ(x)`. -/
+def euclideanOrientation : Orientation (TopCat.of Euclidean4) 4 :=
+  { localGenerator := euclideanLocalGenerator
+    compatible := by
+      intro x
+      refine ⟨euclideanBall x 1, ?_, (euclideanBallClass x 1 (by norm_num)).val, ?_⟩
+      · change dist (euclideanCoordinates.symm x) (euclideanCoordinates.symm x) < 1
+        simp
+      · exact (euclideanBallClass x 1 (by norm_num)).property }
+
+theorem euclideanOrientation_local (x : Euclidean4) (k : ℤ) : euclideanOrientation.localGenerator x k = euclideanLocalGenerator x k :=
+  rfl
+
 end EuclideanOrientation
 
 end OrientedManifoldCohomology
