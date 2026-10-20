@@ -271,5 +271,9 @@ The completed N04h consumer must import `Lib.AlgebraicTopology.SingularCochains.
 
 - TR025: `Center/Native/TorusCohomologyRing.lean` also imports `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` (the recorded N21 destination of `marking_affine`/`pullback_affine`), on top of the three recorded imports. No type, API or visibility change.
 - Extra public helpers beyond the 206 ledger declarations are named in each boundary entry (e.g. `coefficientTotalRingHom`, `coefficientTotalPullbackRingHom`, `totalCoefficientNormalization_paperMarking`, `exists_torusActionMap_affine`).
-- The new outputs are not yet probed in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`. The per-boundary `#print axioms` runs are recorded above.
+
+## Audit probes (append-only)
+
+- `Lib/AxiomAudit.lean`: appended `#check` / `#print axioms` for the 189 FREE ledger declarations of N01–N07, N09–N23. `Center/Proof/AxiomAudit.lean`: added `import Center.Native.TorusCohomologyRing` after the last import and appended `#check @` / `#print axioms` for the 17 CHARGED declarations of N24–N25 (206 in total).
+- `lake.sh build Lib.AxiomAudit`: exit 0, `Build completed successfully (9482 jobs).` `lake.sh build Center.Proof.AxiomAudit`: exit 0, `Build completed successfully (9426 jobs).` No `sorryAx`. Every axiom list in both logs is within [propext, Classical.choice, Quot.sound].
 

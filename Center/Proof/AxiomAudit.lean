@@ -95,6 +95,7 @@ import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
+import Center.Native.TorusCohomologyRing
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1217,3 +1218,41 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.clemensNeighbourhoods
 #check @Center.Native.CuspFibre.clemensNeighbourhoods_fibre
 #print axioms Center.Native.CuspFibre.clemensNeighbourhoods_fibre
+
+/-! ## `Center.Native.TorusCohomologyRing` (torus-ring Stage 6, TR024–TR025) -/
+-- N24
+#check @Center.Native.paperCharacterClass
+#print axioms Center.Native.paperCharacterClass
+#check @Center.Native.paperGradedMarking
+#print axioms Center.Native.paperGradedMarking
+#check @Center.Native.paperMarking
+#print axioms Center.Native.paperMarking
+#check @Center.Native.paperCharacterClass_period
+#print axioms Center.Native.paperCharacterClass_period
+#check @Center.Native.paperCoordinateClass_period
+#print axioms Center.Native.paperCoordinateClass_period
+#check @Center.Native.eq_paperCharacterClass_of_periods
+#print axioms Center.Native.eq_paperCharacterClass_of_periods
+#check @Center.Native.paperGradedMarking_normalize
+#print axioms Center.Native.paperGradedMarking_normalize
+#check @Center.Native.paperGradedMarking_product
+#print axioms Center.Native.paperGradedMarking_product
+#check @Center.Native.paperGradedMarking_dual_two
+#print axioms Center.Native.paperGradedMarking_dual_two
+#check @Center.Native.paperGradedMarking_dual_three
+#print axioms Center.Native.paperGradedMarking_dual_three
+#check @Center.Native.paperGamma_period
+#print axioms Center.Native.paperGamma_period
+-- N25
+#check @Center.Native.paperMarking_action
+#print axioms Center.Native.paperMarking_action
+#check @Center.Native.paperGradedMarking_action
+#print axioms Center.Native.paperGradedMarking_action
+#check @Center.Native.paperGradedMarking_a₁
+#print axioms Center.Native.paperGradedMarking_a₁
+#check @Center.Native.paperGradedMarking_a₂
+#print axioms Center.Native.paperGradedMarking_a₂
+#check @Center.Native.paperMarking_a₁
+#print axioms Center.Native.paperMarking_a₁
+#check @Center.Native.paperMarking_a₂
+#print axioms Center.Native.paperMarking_a₂
