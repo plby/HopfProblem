@@ -1204,6 +1204,166 @@ theorem euclideanLocalGenerator_normalization (x : Euclidean4) (k : ℤ) : eucli
   rw [euclideanLocalGenerator, LinearEquiv.trans_apply, LinearEquiv.apply_symm_apply,
     coordinateSphereMarking_apply]
 
+/-! ### Compatibility on Euclidean balls -/
+
+/-- The Euclidean ball, in product coordinates. -/
+def euclideanBall (c : Euclidean4) (R : ℝ) : Opens Euclidean4 :=
+  ⟨euclideanCoordinates.symm ⁻¹' Metric.ball (euclideanCoordinates.symm c) R, Metric.isOpen_ball.preimage euclideanCoordinates.symm.continuous⟩
+
+theorem mem_euclideanBall (c : Euclidean4) (R : ℝ) (z : Euclidean4) :
+    z ∈ (euclideanBall c R : Set Euclidean4) ↔ ‖euclideanCoordinates.symm (z - c)‖ < R := by
+  show dist (euclideanCoordinates.symm z) (euclideanCoordinates.symm c) < R ↔ _
+  rw [dist_eq_norm, ← map_sub]
+
+/-- The boundary sphere `u ↦ c + R u` of the ball. -/
+def euclideanBallBoundary (c : Euclidean4) (R : ℝ) (hR : 0 < R) : C(SphereHomology.UnitSphere 3, ↥((euclideanBall c R : Set Euclidean4)ᶜ)) :=
+  ⟨fun u => ⟨c + R • euclideanCoordinates u.val, by
+    rw [Set.mem_compl_iff, mem_euclideanBall, add_sub_cancel_left, map_smul,
+      ContinuousLinearEquiv.symm_apply_apply, norm_smul, Real.norm_eq_abs, abs_of_pos hR,
+      mem_sphere_zero_iff_norm.mp u.2, mul_one]
+    exact lt_irrefl R⟩, by
+    have : Continuous fun u : SphereHomology.UnitSphere 3 =>
+        c + R • euclideanCoordinates (u : EuclideanSpace ℝ (Fin 4)) :=
+      continuous_const.add ((euclideanCoordinates.continuous.comp continuous_subtype_val).const_smul R)
+    exact this.subtype_mk _⟩
+
+theorem euclideanBallBoundary_apply (c : Euclidean4) (R : ℝ) (hR : 0 < R) (u : SphereHomology.UnitSphere 3) : (euclideanBallBoundary c R hR u).val = c + R • euclideanCoordinates u.val :=
+  rfl
+
+/-- The connecting isomorphism of the pair `(ℝ⁴, ℝ⁴ ∖ U)`. -/
+def ballConnectingEquiv (c : Euclidean4) (R : ℝ) :
+    RelativeHomology Euclidean4 ((euclideanBall c R : Set Euclidean4)ᶜ) (3 + 1) ≃ₗ[ℤ]
+      SingularHomology ↥((euclideanBall c R : Set Euclidean4)ᶜ) 3 :=
+  RelativeSingularHomology.pairConnectingEquiv _ 3
+    (SingularHomology.contractible_homology_subsingleton _ (3 + 1) (by omega))
+    (SingularHomology.contractible_homology_subsingleton _ 3 (by omega))
+
+theorem ball_compl_subset {c y : Euclidean4} {R : ℝ} (hy : y ∈ (euclideanBall c R : Set Euclidean4)) :
+    (euclideanBall c R : Set Euclidean4)ᶜ ⊆ {y}ᶜ := by
+  intro z hz h
+  apply hz
+  rw [Set.mem_singleton_iff.mp h]
+  exact hy
+
+theorem ballVector_ne (c y : Euclidean4) (R : ℝ) (hR : 0 < R)
+    (hy : y ∈ (euclideanBall c R : Set Euclidean4)) (t : unitInterval)
+    (u : SphereHomology.UnitSphere 3) :
+    (1 - (t : ℝ)) • euclideanCoordinates.symm (c - y) + R • (u : EuclideanSpace ℝ (Fin 4)) ≠ 0 := by
+  intro h
+  have hw : ‖euclideanCoordinates.symm (c - y)‖ < R := by
+    rw [← norm_neg, ← map_neg, neg_sub]
+    exact (mem_euclideanBall c R y).mp hy
+  have hu : ‖R • (u : EuclideanSpace ℝ (Fin 4))‖ = R := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR, mem_sphere_zero_iff_norm.mp u.2, mul_one]
+  have h2 : R • (u : EuclideanSpace ℝ (Fin 4)) = -((1 - (t : ℝ)) • euclideanCoordinates.symm (c - y)) :=
+    eq_neg_of_add_eq_zero_right h
+  have ht0 : 0 ≤ 1 - (t : ℝ) := by linarith [t.2.2]
+  have ht1 : 1 - (t : ℝ) ≤ 1 := by linarith [t.2.1]
+  have : ‖R • (u : EuclideanSpace ℝ (Fin 4))‖ ≤ ‖euclideanCoordinates.symm (c - y)‖ := by
+    rw [h2, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht0]
+    exact mul_le_of_le_one_left (norm_nonneg _) ht1
+  linarith
+
+theorem ballVector_continuous (c y : Euclidean4) (R : ℝ) :
+    Continuous fun p : unitInterval × SphereHomology.UnitSphere 3 =>
+      (1 - (p.1 : ℝ)) • euclideanCoordinates.symm (c - y) + R • (p.2 : EuclideanSpace ℝ (Fin 4)) :=
+  ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul continuous_const).add
+    ((continuous_subtype_val.comp continuous_snd).const_smul R)
+
+/-- The homotopy `u ↦ ((1 - t)(c - y) + R u)/‖(1 - t)(c - y) + R u‖`, for `y` in the ball. -/
+def ballSphereHomotopy (c y : Euclidean4) (R : ℝ) (hR : 0 < R)
+    (hy : y ∈ (euclideanBall c R : Set Euclidean4)) :
+    ContinuousMap.Homotopy ((euclideanRadial y).comp
+        ((ContinuousMap.inclusion (ball_compl_subset hy)).comp (euclideanBallBoundary c R hR)))
+      (ContinuousMap.id _) where
+  toFun p := ⟨‖(1 - (p.1 : ℝ)) • euclideanCoordinates.symm (c - y) + R • (p.2 : EuclideanSpace ℝ (Fin 4))‖⁻¹ •
+      ((1 - (p.1 : ℝ)) • euclideanCoordinates.symm (c - y) + R • (p.2 : EuclideanSpace ℝ (Fin 4))), by
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr (ballVector_ne c y R hR hy p.1 p.2))]⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact ((ballVector_continuous c y R).norm.inv₀ fun p =>
+      norm_ne_zero_iff.mpr (ballVector_ne c y R hR hy p.1 p.2)).smul (ballVector_continuous c y R)
+  map_zero_left u := by
+    apply Subtype.ext
+    show _ = (euclideanRadial y ⟨c + R • euclideanCoordinates (u : EuclideanSpace ℝ (Fin 4)), _⟩ :
+      EuclideanSpace ℝ (Fin 4))
+    rw [euclideanRadial_apply]
+    have : euclideanCoordinates.symm (c + R • euclideanCoordinates (u : EuclideanSpace ℝ (Fin 4)) - y) =
+        (1 - ((0 : unitInterval) : ℝ)) • euclideanCoordinates.symm (c - y) +
+          R • (u : EuclideanSpace ℝ (Fin 4)) := by
+      rw [Set.Icc.coe_zero, sub_zero, one_smul, add_sub_right_comm, map_add, map_smul,
+        ContinuousLinearEquiv.symm_apply_apply]
+    rw [this]
+  map_one_left u := by
+    apply Subtype.ext
+    show ‖(1 - ((1 : unitInterval) : ℝ)) • euclideanCoordinates.symm (c - y) +
+        R • (u : EuclideanSpace ℝ (Fin 4))‖⁻¹ • ((1 - ((1 : unitInterval) : ℝ)) •
+        euclideanCoordinates.symm (c - y) + R • (u : EuclideanSpace ℝ (Fin 4))) = u
+    rw [Set.Icc.coe_one, sub_self, zero_smul, zero_add, norm_smul, Real.norm_eq_abs, abs_of_pos hR,
+      mem_sphere_zero_iff_norm.mp u.2, mul_one, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
+
+theorem ballSphere_identity (c y : Euclidean4) (R : ℝ) (hR : 0 < R)
+    (hy : y ∈ (euclideanBall c R : Set Euclidean4)) (h' : Set.MapsTo (ContinuousMap.id Euclidean4)
+      ((euclideanBall c R : Set Euclidean4)ᶜ) ({y}ᶜ)) (σ : SingularHomology (SphereHomology.UnitSphere 3) 3) :
+    singularHomologyMap (euclideanRadial y) 3
+        (singularHomologyMap (RelativeSingularHomology.pairRestrict (ContinuousMap.id Euclidean4) h') 3
+          (singularHomologyMap (euclideanBallBoundary c R hR) 3 σ)) = σ := by
+  have hcomp := SingularHomology.homotopy_homologyMap (ballSphereHomotopy c y R hR hy) 3
+  rw [SingularHomology.singularHomologyMap_comp, SingularHomology.singularHomologyMap_comp,
+    SingularHomology.singularHomologyMap_id] at hcomp
+  exact LinearMap.congr_fun hcomp σ
+
+theorem ballClass_compatible (c y : Euclidean4) (R : ℝ) (hR : 0 < R)
+    (hy : y ∈ (euclideanBall c R : Set Euclidean4))
+    (h : (euclideanBall c R : Set Euclidean4)ᶜ ⊆ {y}ᶜ)
+    (b : relativeHomology (TopCat.of Euclidean4) (euclideanBall c R : Set Euclidean4)ᶜ 4)
+    (hb : b = (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4)
+      ((euclideanBall c R : Set Euclidean4)ᶜ) 4).symm
+      ((ballConnectingEquiv c R).symm
+        (singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator))) :
+    euclideanPsi y (relativeRestriction (TopCat.of Euclidean4) _ _ h 4 b) =
+      coordinateSphereGenerator := by
+  subst hb
+  rw [euclideanPsi_apply, relativeHomologyEquiv_relativeRestriction, LinearEquiv.apply_symm_apply,
+    RelativeSingularHomology.restriction_eq h h]
+  have hnat := LinearMap.congr_fun (RelativeSingularHomology.pairConnecting_naturality
+    (ContinuousMap.id Euclidean4) (h : Set.MapsTo (ContinuousMap.id Euclidean4)
+      ((euclideanBall c R : Set Euclidean4)ᶜ) ({y}ᶜ)) 3)
+    ((ballConnectingEquiv c R).symm
+      (singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator))
+  simp only [LinearMap.comp_apply] at hnat
+  have hb : RelativeSingularHomology.pairConnecting Euclidean4 ((euclideanBall c R : Set Euclidean4)ᶜ) 3
+      ((ballConnectingEquiv c R).symm
+        (singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator)) =
+      singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator :=
+    (ballConnectingEquiv c R).apply_symm_apply _
+  rw [hb] at hnat
+  change singularHomologyMap (euclideanRadial y) 3 (RelativeSingularHomology.pairConnecting
+    Euclidean4 ({y}ᶜ) 3 (RelativeSingularHomology.relativeHomologyMap (ContinuousMap.id Euclidean4)
+      h (3 + 1) _)) = _
+  rw [← hnat]
+  exact ballSphere_identity c y R hR hy h _
+
+/-- The class of `H₄(ℝ⁴, ℝ⁴ ∖ U)` on a Euclidean ball `U`, compatible with all local generators. -/
+def euclideanBallClass (c : Euclidean4) (R : ℝ) (hR : 0 < R) : {a : relativeHomology (TopCat.of Euclidean4) (euclideanBall c R : Set Euclidean4)ᶜ 4 // ∀ y : euclideanBall c R, relativeRestriction (TopCat.of Euclidean4) (euclideanBall c R : Set Euclidean4)ᶜ ({y.val}ᶜ) (by intro z hz hzy; exact hz (hzy ▸ y.property)) 4 a = euclideanLocalGenerator y.val 1} :=
+  ⟨(_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4)
+      ((euclideanBall c R : Set Euclidean4)ᶜ) 4).symm
+      ((ballConnectingEquiv c R).symm
+        (singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator)), by
+    intro y
+    apply (euclideanPsi y.val).injective
+    rw [euclideanLocalGenerator_normalization, one_smul]
+    exact ballClass_compatible c y.val R hR y.property _ _ rfl
+⟩
+
+theorem euclideanBallClass_boundary (c : Euclidean4) (R : ℝ) (hR : 0 < R) : RelativeSingularHomology.pairConnecting Euclidean4 (euclideanBall c R : Set Euclidean4)ᶜ 3 (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) (euclideanBall c R : Set Euclidean4)ᶜ 4 (euclideanBallClass c R hR).val) = SingularMayerVietoris.singularHomologyMap (euclideanBallBoundary c R hR) 3 coordinateSphereGenerator := by
+  show RelativeSingularHomology.pairConnecting Euclidean4 _ 3
+    (_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) _ 4
+      ((_root_.OrientedManifoldCohomology.relativeHomologyEquiv (TopCat.of Euclidean4) _ 4).symm _)) = _
+  rw [LinearEquiv.apply_symm_apply]
+  exact (ballConnectingEquiv c R).apply_symm_apply _
+
 end EuclideanOrientation
 
 end OrientedManifoldCohomology
