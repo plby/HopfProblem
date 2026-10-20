@@ -76,6 +76,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B371–B372 | N38b, N38c | `05677093` | `Center.Native.FinitePoint.Charts.{factor, factor_nat, stabilizerEquiv, stabilizerEquiv_val, torusAction_factor}` | same | within bounds |
 | B373–B375 | N38g, N38h, N38i | `19788823` | `Center.Native.FinitePoint.Charts.{Radius, disc, basePoint, baseDisc, baseDisc_center, radius_cofinal, discAction, discAction_val, discContinuous, ChartSource, Neighborhood, chart, chart_mk, chart_projection}` | same | within bounds |
 | B376–B381 | N38j, N01i, N01j, N38k, N38l, N38m | `0a7a3f8c` | `Center.Native.FinitePoint.Charts.{Fibre, centralSubset, centralFibreHomeo, centralFibreHomeo_val, fibreHomeo, fibreHomeo_orbit, fibreInclusion, centralInclusion, centralInclusion_mk, central_square, baseDisc_mono, shrink, chartShrink, shrinking_square, chartShrink_mk, punctured_regular}` | same | within bounds |
+| B370 | N38p | `32f2b26c` | `StabilizerNeighborhood.centralizer_inl` | `lake.sh build Lib.Topology.Covering.StabilizerNeighborhood`: `Build completed successfully` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -122,6 +123,15 @@ Implementation notes:
   `exists_factor_smul_of_baseMk_eq`, `mem_centralSubset_of_chart_mem`, `chart_centralSubset_mem`,
   `fibreAt_point_mem_fibre`, `fibreAt_point_cyclicAction`, `fibreMap` (+ `_orbit`, `_continuous`,
   `_injective`, `_surjective`), `disc_mono`, `gen_pow_smul_eq_self`.
+- B370: the proof lives in the new file `Lib/GroupTheory/FreeProduct/Centralizer.lean`
+  (`Monoid.CoprodI.{NeWord.toWord_eq_of_prod_eq, NeWord.toList_eq_of_prod_eq, NeWord.fst_eq_of_prod_eq,
+  NeWord.head_eq_of_prod_eq, NeWord.replaceHead_last, NeWord.mulHead_last, NeWord.exists_prod_mul_of,
+  NeWord.fst_eq_of_commute, NeWord.mul_head_ne_one_of_commute, exists_eq_of_of_commute, centralizer_of}`,
+  `Monoid.Coprod.{Factor, toCoprodI, ofCoprodI, toCoprodI_inl, toCoprodI_inr, ofCoprodI_of_false,
+  ofCoprodI_of_true, ofCoprodI_comp_toCoprodI, toCoprodI_comp_ofCoprodI, equivCoprodI,
+  equivCoprodI_apply, equivCoprodI_symm_apply, centralizer_inl}`), imported by
+  `Lib/Topology/Covering/StabilizerNeighborhood.lean` (one import added to the recorded list);
+  `StabilizerNeighborhood.centralizer_inl` is the recorded wrapper.
 - B014: `Center/Native/FinitePointQuotients.lean` imports `Lib.Topology.Covering.FiniteQuotientGeometry`
   (not in its recorded import list, but N03b's recorded dependency `finiteFreeCover` lives there; no
   signature or visibility changes, isolation respected).

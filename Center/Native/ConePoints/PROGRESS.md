@@ -57,7 +57,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B364–B369 (N38a, d, e, f, n, o) `2adf1111`; B371–B372 (N38b–c) `05677093`; B373–B375 (N38g–i)
   `19788823`; B376–B381 (N38j, N01i, N01j, N38k, N38l, N38m) `0a7a3f8c` —
   `Center/Native/FinitePointCharts.lean` (base points, stabilisers, precisely invariant discs, charts,
-  central fibres, shrinking). Only B370 (N38p) of N38 remains.
+  central fibres, shrinking); B370 (N38p) `32f2b26c` — `Lib/GroupTheory/FreeProduct/Centralizer.lean` +
+  wrapper in StabilizerNeighborhood.lean. N38 complete.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -93,7 +94,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B370 (N38p) if feasible, then N41–N46, in the destination files their ledger records name; N37 as
+- B400 (N41a) and the rest of N41–N46, in the destination files their ledger records name; N37 as
   described above.
 
 ## Files created by this packet so far
