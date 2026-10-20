@@ -2,31 +2,9 @@
 "module": "Hopf.Proof.LCP.Specialization",
 "source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/Specialization.lean",
 "source_sha256": "bdd48b274302b15fb650c7ea083da0f2d0243102e1372bf8e5dfdfab22273bea",
-"units_kept": 929,
-"units_moved": 148,
+"units_kept": 924,
+"units_moved": 151,
 "units": [
-{
-"names": [
-"_private.Hopf.Proof.LCP.Specialization.0.\u00abterm_\u226b\u209a_\u00bb"
-],
-"class": "keep",
-"lines": [
-144,
-144
-],
-"sha256": "8d095093345461faac1e010d0478941ed42e0e575ad161ca2a59316efc9b73f4"
-},
-{
-"names": [
-"_private.Hopf.Proof.LCP.Specialization.0.\u00abterm_\u2223[_]_\u00bb"
-],
-"class": "keep",
-"lines": [
-146,
-146
-],
-"sha256": "c826f8a48c119eec2c0f69fb208cac85a241ac194402fc2e0571c056e86b7351"
-},
 {
 "names": [
 "CuspSpecialization.ToricFibre"
@@ -10294,7 +10272,7 @@
 "names": [
 "Elliptic.FiniteQuotient.project_isOpenQuotientMap"
 ],
-"class": "keep",
+"class": "move",
 "lines": [
 9198,
 9200
@@ -10316,7 +10294,7 @@
 "names": [
 "Elliptic.FiniteQuotient.spaceSecondCountableTopology"
 ],
-"class": "keep",
+"class": "move",
 "lines": [
 9206,
 9209
@@ -10954,7 +10932,7 @@
 "names": [
 "Elliptic.discLocallyCompact"
 ],
-"class": "keep",
+"class": "move",
 "lines": [
 9588,
 9589

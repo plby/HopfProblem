@@ -130,6 +130,9 @@ import Lib.AlgebraicTopology.SingularHomology.FirstHurewicz
 import Lib.AlgebraicTopology.SingularHomology.TorusCoordinates
 import Lib.Geometry.Manifold.Quotient.Atlas
 import Shared.Proof.Shortcuts
+import Shared.Proof.SingularHomology
+import Lib.Topology.Homotopy.CellAttachment
+import Shared.Proof.LatticeMatrices
 import Shared.Proof.LCP.LocalModels
 
 /-! Proof-specific part of `Hopf.LCP.Specialization` (split by lean-agent-ide `split_module`); the stock part that is
@@ -147,6 +150,10 @@ open scoped BigOperators CategoryTheory Complex.UnitDisc ComplexConjugate ContDi
 universe u v
 
 noncomputable section
+
+local infixr:80 " ≫ₚ " => Path.trans
+
+local notation:100 f " ∣[" k "] " a:100 => SlashAction.map k a f
 
 
 def SpecialPeriods.rho : ℂ :=
@@ -896,6 +903,15 @@ theorem Elliptic.FiniteQuotient.project_continuous (G M : Type*) [Group G] [MulA
     [TopologicalSpace M] : Continuous (project G M) :=
   (project_isQuotientMap G M).continuous
 
+theorem Elliptic.FiniteQuotient.project_isOpenQuotientMap (G M : Type*) [Group G] [MulAction G M]
+    [TopologicalSpace M] [ContinuousConstSMul G M] : IsOpenQuotientMap (project G M) :=
+  MulAction.isOpenQuotientMap_quotientMk
+
+
+theorem Elliptic.FiniteQuotient.spaceSecondCountableTopology (G M : Type*) [Group G]
+    [MulAction G M] [TopologicalSpace M] [SecondCountableTopology M] [ContinuousConstSMul G M] :
+    SecondCountableTopology (Space G M) :=
+  (project_isQuotientMap G M).secondCountableTopology (project_isOpenQuotientMap G M).isOpenMap
 
 theorem Elliptic.FiniteQuotient.spaceT2Space (G M : Type*) [Group G] [MulAction G M]
     [TopologicalSpace M] [Finite G] [LocallyCompactSpace M] [T2Space M]
@@ -1140,6 +1156,9 @@ theorem Elliptic.FiniteQuotient.descend_isProperMap {G M B : Type*} [Group G] [M
     [TopologicalSpace B] (hp : IsProperMap f) : IsProperMap (descend f hf) :=
   isProperMap_of_comp_of_surj (project_continuous G M) (descend_continuous f hf hp.continuous) hp
     (project_surjective G M)
+
+instance Elliptic.discLocallyCompact : LocallyCompactSpace SpecialPeriods.Disc :=
+  SpecialPeriods.unitDisc.isOpen.locallyCompactSpace
 
 
 def Elliptic.LogGauge.quotientEquiv (G : Type*) [Group G] {M N : Type*} [MulAction G M]

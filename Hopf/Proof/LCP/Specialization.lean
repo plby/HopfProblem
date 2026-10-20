@@ -8458,18 +8458,9 @@ theorem Elliptic.FiniteQuotient.project_smul (G M : Type*) [Group G] [MulAction 
   (project_eq_iff_mem_orbit G M _ _).mpr ⟨g, rfl⟩
 
 
-theorem Elliptic.FiniteQuotient.project_isOpenQuotientMap (G M : Type*) [Group G] [MulAction G M]
-    [TopologicalSpace M] [ContinuousConstSMul G M] : IsOpenQuotientMap (project G M) :=
-  MulAction.isOpenQuotientMap_quotientMk
-
 theorem Elliptic.FiniteQuotient.spaceCompactSpace (G M : Type*) [Group G] [MulAction G M]
     [TopologicalSpace M] [CompactSpace M] : CompactSpace (Space G M) :=
   inferInstance
-
-theorem Elliptic.FiniteQuotient.spaceSecondCountableTopology (G M : Type*) [Group G]
-    [MulAction G M] [TopologicalSpace M] [SecondCountableTopology M] [ContinuousConstSMul G M] :
-    SecondCountableTopology (Space G M) :=
-  (project_isQuotientMap G M).secondCountableTopology (project_isOpenQuotientMap G M).isOpenMap
 
 
 theorem Elliptic.FiniteQuotient.project_isCoveringMap (G M : Type*) [Group G] [MulAction G M]
@@ -8618,9 +8609,6 @@ theorem Elliptic.FiniteQuotient.descend_preimage_eq_image {G M B : Type*} [Group
     rw [← hxy, descend_project]
     exact hy
 
-
-instance Elliptic.discLocallyCompact : LocallyCompactSpace SpecialPeriods.Disc :=
-  SpecialPeriods.unitDisc.isOpen.locallyCompactSpace
 
 def Elliptic.upstairsProjection (j : Kind) (x : Family j) : SpecialPeriods.Disc :=
   discPower j.order j.order_pos x.1
