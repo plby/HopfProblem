@@ -62,7 +62,8 @@ Original source lines 105222--115134; see PROVENANCE.md.
 -/
 
 import Shared.Proof.LibShims
-import Hopf.Proof.Shortcuts
+import Shared.Proof.Shortcuts
+import Hopf.Proof.FiniteCore
 import Lib.Geometry.Manifold.Morse.Handle
 import Lib.Geometry.Manifold.Flow.Compact
 import Lib.Geometry.Manifold.RegularLevel

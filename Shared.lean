@@ -6,6 +6,7 @@ import Shared.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
 import Shared.Proof.Data.Int.SignedResidual
 import Shared.Proof.LatticeMatrices
 import Shared.Proof.LibShims
+import Shared.Proof.Shortcuts
 import Shared.Proof.SingularHomology
 import Shared.Proof.SphereTopology
 import Shared.Proof.Recognition.SixSphere
