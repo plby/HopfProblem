@@ -99,6 +99,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B018p–B018r, B018, B018s (N03fp–N03fr, N03f, N03fs) `2a757800` — FinitePointManifolds.lean (affine lift square O8, invariance O9, finite-action invariance, the actual orientations, O10). The R2 packet is complete.
 - B197–B203 (N23a–N23g) `1e4817c8` — CyclicIntegralAlgebra.lean (periodic resolution, Hom identification, differentials, norm formulas, integral recurrence); B204 (N23h) `80945406` — CellularResolution.lean (cyclic components of the total complex).
 - B205, B211–B219 (N25a, N25d, N25j, N25b, N25c, N25e–N25i) `9e7076f9` — new `Lib/AlgebraicTopology/CellularCohomology/SubdividedCircle.lean` (subdivided and one-vertex circle, `J`, `K`, `KJ = 1`, the homotopy, its tensor extension, dual formulas).
+- B238–B241 (N29b–N29e) `747e15e4`, B242–B243 (N29f, N29g) `61d5f75a` — FinitePointPolyhedron.lean (Voronoi cell, nearest point, tiling, face translations, normalization, cell labels).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -114,7 +115,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
+- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), N29j, N29h (radial parametrization of polytopes, characteristic maps), N29i (the CW structure on `ℝ³/L` — large),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return),
@@ -125,10 +126,10 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- None; next B238 onward (N29b–g) after B142 (deferred).
+- None; next N29j (Lib/Geometry/Convex/PolytopeRadial.lean), then N29h.
 
 ## Next
-- In ledger order: B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- In ledger order: B142 (N19a, deferred), N29j, N29h, N29i, then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
