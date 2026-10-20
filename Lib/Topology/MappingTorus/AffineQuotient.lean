@@ -3,7 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Lib.AlgebraicTopology.SingularCochains.IntegralRing
+import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
 import Lib.RepresentationTheory.CyclicIntegralAlgebra
 import Lib.Topology.MappingTorus.Basic
 import Mathlib.GroupTheory.PresentedGroup
