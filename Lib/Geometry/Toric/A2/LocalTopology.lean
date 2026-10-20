@@ -414,6 +414,37 @@ theorem exists_contractible_open_nhd {X : Type} [TopologicalSpace X]
       hT'.contractibleSpace ⟨e z.1, Metric.mem_ball_self hδ, (hZ _ hz).mp z.2⟩
     exact (chartSubspaceHomeomorph e hZ hB).contractibleSpace
 
+/-- Local contractibility transports along homeomorphisms. -/
+theorem locallyContractibleSpace_of_homeomorph {X Y : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] (h : X ≃ₜ Y) (hX : LocallyContractibleSpace X) :
+    LocallyContractibleSpace Y := by
+  intro y U hU
+  have hU' : h ⁻¹' U ∈ 𝓝 (h.symm y) := by
+    refine h.continuous.continuousAt.preimage_mem_nhds ?_
+    rwa [h.apply_symm_apply]
+  obtain ⟨V, hVU, hV, hnull⟩ := hX (h.symm y) (h ⁻¹' U) hU'
+  have hsub : h '' V ⊆ U := by
+    rintro _ ⟨v, hv, rfl⟩
+    exact hVU hv
+  refine ⟨h '' V, hsub, ?_, ?_⟩
+  · have := h.isOpenMap.image_mem_nhds hV
+    rwa [h.apply_symm_apply] at this
+  · have hmem : ∀ z : h '' V, h.symm z.1 ∈ V := fun z => by
+      obtain ⟨v, hv, hz⟩ := z.2
+      rw [← hz, h.symm_apply_apply]
+      exact hv
+    let f₁ : C(h '' V, V) :=
+      ⟨fun z => ⟨h.symm z.1, hmem z⟩,
+        (h.symm.continuous.comp continuous_subtype_val).subtype_mk hmem⟩
+    let f₂ : C(h ⁻¹' U, U) :=
+      ⟨fun x => ⟨h x.1, x.2⟩, (h.continuous.comp continuous_subtype_val).subtype_mk fun x => x.2⟩
+    have : ContinuousMap.inclusion hsub = f₂.comp ((ContinuousMap.inclusion hVU).comp f₁) := by
+      ext z
+      show z.1 = h (h.symm z.1)
+      rw [h.apply_symm_apply]
+    rw [this]
+    exact (hnull.comp_left f₁).comp_right f₂
+
 theorem fibre_contractible_basis [ModelHypotheses] (p : W) (U : Opens W) (hp : p ∈ U) :
   ∃ V : Opens W, p ∈ V ∧ V ≤ U ∧ ContractibleSpace V := by
   obtain ⟨e, I, he, hI, hpI, hpI', hq, hne, hiff⟩ := cap_normalCrossing p

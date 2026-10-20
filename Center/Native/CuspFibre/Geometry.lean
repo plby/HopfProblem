@@ -7,6 +7,7 @@ import Center.Native.CuspFibre.Divisor
 import Center.Native.ToricCap.Collar
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
+import Lib.Geometry.Toric.A2.LocalTopology
 
 /-!
 # The native cusp cap is the standard marked `A₂` model
@@ -23,7 +24,9 @@ inner cap with its two compact representatives — supplies the model hypotheses
 
 The native collar's logarithmic coordinates have real exponent `(−z₁ log r, z₀ log r) = −(log r) B₀ z`
 and angular exponent `2πi y` (`native_log_exponent`), so the native collar is the model's sector
-marking composed with the affine isotopy of `F` (`native_marking`).
+marking composed with the affine isotopy of `F` (`native_marking`).  The identifications transport
+the metrics and the local contractibility of the model's central fibre and tubes to the native
+ones (`native_local_topology`).
 -/
 
 set_option autoImplicit false
@@ -342,5 +345,22 @@ theorem native_marking (r : _root_.Center.Native.Collar) (s : ℝ) (z : Fin 4 �
     (_root_.Geometry.Toric.A2.sectorCoordinates_ne_zero hr.1 s (z + isotopy s))) =
     torusMk (affineParam (z, s, r.1))
   rw [toNative_torusPoint, affineParam, sectorCoordinates_eq_param r.2.1]
+
+
+/-! ### The local topology of the native fibre and tubes -/
+
+theorem native_local_topology :
+  MetrizableSpace _root_.Center.Native.CuspFibre.W ∧ LocallyContractibleSpace _root_.Center.Native.CuspFibre.W ∧
+  ∀ ε : ℝ, MetrizableSpace {p : _root_.Center.Native.ToricCap.Cap // ‖_root_.Center.Native.ToricCap.capHeight p‖ < ε} ∧
+    LocallyContractibleSpace {p : _root_.Center.Native.ToricCap.Cap // ‖_root_.Center.Native.ToricCap.capHeight p‖ < ε} := by
+  have := nativeModelHypotheses
+  refine ⟨nativeFibreEquiv.symm.isEmbedding.metrizableSpace,
+    _root_.Geometry.Toric.A2.locallyContractibleSpace_of_homeomorph nativeFibreEquiv
+      _root_.Geometry.Toric.A2.fibre_locallyContractible, fun ε => ?_⟩
+  let e : _root_.Geometry.Toric.A2.TubeAt ε ≃ₜ {p : Cap // ‖capHeight p‖ < ε} :=
+    nativeCapEquiv.subtype fun p => by rw [nativeCapEquiv_q]
+  exact ⟨e.symm.isEmbedding.metrizableSpace,
+    _root_.Geometry.Toric.A2.locallyContractibleSpace_of_homeomorph e
+      (_root_.Geometry.Toric.A2.tube_locallyContractible ε)⟩
 
 end Center.Native.CuspFibre

@@ -85,3 +85,15 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.LocalTopology` — exit 0, 8746 jobs, no
   warnings in the module.
 - Axioms: all 12 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B06 — N06, transport the local properties to the native cap
+
+- Files: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `Lib.Geometry.Toric.A2.LocalTopology`),
+  and one FREE helper added to `Lib/Geometry/Toric/A2/LocalTopology.lean`:
+  `locallyContractibleSpace_of_homeomorph` (local contractibility transports along homeomorphisms;
+  general topology, kept in the `Geometry.Toric.A2` namespace of the destination file).
+- Output: `native_local_topology`, by transport along `nativeFibreEquiv` and the tube
+  homeomorphisms `nativeCapEquiv.subtype`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9011 jobs, no
+  warnings in the modules.
+- Axioms: within `[propext, Classical.choice, Quot.sound]`.

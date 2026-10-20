@@ -24,11 +24,13 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
   crossings of the height along `W`, Hausdorff/second-countable/metrizable cap, local
   contractibility of `W` and the tubes.
 
+- B06 (N06): `native_local_topology` in `Center/Native/CuspFibre/Geometry.lean`.
+
 ## In progress
-- B06 (N06): transport the local properties to the native cap.
+- B07 (N07): six-ray surface and blowup atlas (`Lib/Geometry/Toric/A2/Surface.lean`).
 
 ## Next
-- B07 … B52 in the ledger's order.
+- B08 … B52 in the ledger's order.
 
 ## Blocked
 - None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.
