@@ -35,11 +35,14 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B24 (N24): `Lib/Geometry/Toric/A2/Retraction.lean` — the Clemens retraction of the cap.
 - B25 (N25): `nativeRetraction` in `Center/Native/CuspFibre/Geometry.lean`.
 
+- B41 (N41): `Lib/Topology/Compactification/OnePoint/EndBasis.lean` — cofinal end
+  neighbourhoods of a one-point compactification and the radial disc homeomorphism.
+
 ## In progress
-- B41 (N41): cofinality in a one-point compactification (`Lib/Topology/Compactification/OnePoint/EndBasis.lean`).
+- B43 (N43): complete-preimage comparison for open gluing (`Lib/Topology/Gluing/CompletePreimage.lean`).
 
 ## Next
-- The CF1 chain in dependency order: B43, B40, B42, B44, B45, B46; then B32, B47,
+- The CF1 chain in dependency order: B40, B42, B44, B45, B46; then B32, B47,
   B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
 
 ## Deferred

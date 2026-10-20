@@ -156,3 +156,18 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
   warnings in the module.
 - Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B41 — N41, cofinality in a one-point compactification
+
+- File: `Lib/Topology/Compactification/OnePoint/EndBasis.lean` (new, legacy header; imports the
+  ledger's three modules plus `Mathlib`, which the recorded `open` scope needs), imported from
+  `Lib.lean`.
+- Outputs: `endNeighbourhood`, `endNeighbourhood_cofinal`, `radialDiscHomeo`,
+  `radialDiscHomeo_infty`, `radialDiscHomeo_end`. Cofinality by a finite subcover of the compact
+  complement by the complements of the closed tails; the radial map through
+  `AddCircle.toCircle` and the argument class `argCircle` (continuous off zero by
+  `Complex.continuousAt_arg_coe_angle`), continuous at `∞` and at `0` by the cofinal
+  neighbourhoods.
+- Focused check: `lake.sh build Lib.Topology.Compactification.OnePoint.EndBasis` — exit 0, 8706
+  jobs, no warnings in the module.
+- Axioms: all 5 outputs within `[propext, Classical.choice, Quot.sound]`.
