@@ -1,0 +1,4365 @@
+{
+"module": "Hopf.Proof.LCP.GlobalAssembly",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/LCP/GlobalAssembly.lean",
+"source_sha256": "648e3022e88a240241985879fc72a658538a12ef46d8a917d98a5fb475302ae8",
+"units_kept": 110,
+"units_moved": 286,
+"units": [
+{
+"names": [
+"ThreefoldGluing.Data.spaceT2"
+],
+"class": "move",
+"lines": [
+154,
+181
+],
+"sha256": "620c757855b96104fe3d73720719d29ec0efc9e8e229fcb19656faf494249c6d"
+},
+{
+"names": [
+"ThreefoldGluing.Data.contMDiffOn_of_comp_inclusion"
+],
+"class": "keep",
+"lines": [
+184,
+218
+],
+"sha256": "f3f416791179a2059c1745c6aa17c72311ddda1133c1adfb69dceb8dafd3c22d"
+},
+{
+"names": [
+"ThreefoldGluing.Data.gluedChart_transition_holomorphic"
+],
+"class": "keep",
+"lines": [
+220,
+248
+],
+"sha256": "0acaced5da022c4cf052888f1cef24a2efbeb971d3723fea3ca5f60826db8340"
+},
+{
+"names": [
+"ThreefoldGluing.Data.isManifold"
+],
+"class": "keep",
+"lines": [
+250,
+263
+],
+"sha256": "4675e116751d7c7e3c275fa48df756082a0f0122ecbd6eda556df12568dff563"
+},
+{
+"names": [
+"ThreefoldGluing.Data.inclusion_holomorphic"
+],
+"class": "keep",
+"lines": [
+265,
+291
+],
+"sha256": "0398abddc1495e2456456ef0d6ea1e71db25ff39831e02ede7c25598529a5d89"
+},
+{
+"names": [
+"ThreefoldGluing.Data.parametrization_symm_holomorphic"
+],
+"class": "keep",
+"lines": [
+293,
+313
+],
+"sha256": "9c3bb019a129b32e1f519fc159efbec6612e84258022344ccfa0421dfcc34a6a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.Star.Input.transition_holomorphic"
+],
+"class": "move",
+"lines": [
+315,
+355
+],
+"sha256": "f7cede15cd445254609ed81b92bd1d23d1a10c19558438638bdb040ca05e9ade"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.Star.Input.toData_transition_holomorphic"
+],
+"class": "move",
+"lines": [
+357,
+374
+],
+"sha256": "86fb8cd1d4d5f6e5cb55ab6a221fa10aa3bef6571f26317a4e95f7475dbd835a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspRadius_le"
+],
+"class": "move",
+"lines": [
+376,
+379
+],
+"sha256": "dbe6d9f62cb2816572779928ba8c0ee21d135f8d98ea800ff8c9ec8919a73b89"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.SpecialCuspPiece"
+],
+"class": "move",
+"lines": [
+381,
+383
+],
+"sha256": "23b06aec8b1a72d9f6750c5242706d233691c012acd9f248da7377cf27afa728"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceChartedSpace"
+],
+"class": "move",
+"lines": [
+385,
+390
+],
+"sha256": "c361fb73cf3223b228033e59cd5f3b9b2a4bf27f7c3b513b46d013f08d91714f"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceProjection"
+],
+"class": "move",
+"lines": [
+392,
+395
+],
+"sha256": "677f8f88da77a758f117e046c0d5a98d2ffd080dab68e26393ba4a69f1f33d01"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceProjectionToBase"
+],
+"class": "move",
+"lines": [
+397,
+400
+],
+"sha256": "ae09afce928c1e34876ad112ad9d1c48e1f1ba2c2e6d4479f56e7fa6f6421334"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceProjection_proper"
+],
+"class": "move",
+"lines": [
+402,
+405
+],
+"sha256": "d831c2919aca685fbadbc4ec757b05c29e707e9f10b55484548fbc2062895b0b"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPiece_t2Space"
+],
+"class": "move",
+"lines": [
+407,
+409
+],
+"sha256": "948bd878fe04181d6442a2012a6c0f9838e6b0c7b44ed267b25170c3166a097c"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPiece_secondCountable"
+],
+"class": "keep",
+"lines": [
+411,
+415
+],
+"sha256": "fb0cc0e7b9b897514a0bb81f91dc167ab7cbb5a65535e72d5ac8263679de3002"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPiece_isManifold"
+],
+"class": "move",
+"lines": [
+417,
+421
+],
+"sha256": "b0fdb409097eaf4d0808df4155f44550f1e7821c89da315601810ee70d323cfa"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPiece_nonempty"
+],
+"class": "move",
+"lines": [
+423,
+425
+],
+"sha256": "758956a1bcee749bbae5e9f2aba1cd6f15673d8e9fca26be8b1438c090fe499e"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPiece"
+],
+"class": "move",
+"lines": [
+427,
+431
+],
+"sha256": "a0fb9bd440ebb2d58eb4881fe0ea1edd194e787e5dfdae58c4fb0490c4a84a5a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPieceChartedSpace"
+],
+"class": "move",
+"lines": [
+433,
+442
+],
+"sha256": "0c0cb18d94349969504cfbce6153b33d1d11aae473fded8f4dd9567249f0bd25"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPiece_nonempty"
+],
+"class": "move",
+"lines": [
+444,
+452
+],
+"sha256": "51b50a8ee28218f2ced4ad091f1a0f91241af6c3a3ab314ac7a20af9ed6f1cc0"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPiece_t2Space"
+],
+"class": "move",
+"lines": [
+454,
+462
+],
+"sha256": "66b60971ce22c4a7685e484cabed884c35141fb7cda13db802e479ec5eb8f541"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPiece_secondCountable"
+],
+"class": "keep",
+"lines": [
+464,
+473
+],
+"sha256": "012ee19f44b990f1cddcde7c1176a92ebb7be9c2d33190481626788e1fc6aee8"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localPiece_isManifold"
+],
+"class": "move",
+"lines": [
+475,
+484
+],
+"sha256": "e27d4a6978967ce65faa263e5d68fb2ad91743c3adb7747fc4ff951713d951bf"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjection"
+],
+"class": "move",
+"lines": [
+486,
+492
+],
+"sha256": "1a9df2edd93a82b969d6686222368bba37ab10e010e6b7a26d43ebb29b4c13eb"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjection_proper"
+],
+"class": "move",
+"lines": [
+494,
+503
+],
+"sha256": "15f3ccd7f89e110ae82d8b1528550b90c664aca176f2dd1a357f2e19ec2dc4d1"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjectionToBase"
+],
+"class": "move",
+"lines": [
+505,
+509
+],
+"sha256": "b7cf7c2b1003bb2834f7c55b4c9315007264e467aa68bb37379410a99f4547c4"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjectionToBase_mem"
+],
+"class": "move",
+"lines": [
+511,
+515
+],
+"sha256": "18de3a2d28113eed685266aef7681a04ca70dd578e80f7ceb5d0b6f7bdc10f03"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjectionToBase_continuous"
+],
+"class": "move",
+"lines": [
+517,
+521
+],
+"sha256": "05ecbc7fe980120988fdde9ae63479ec5c1b0f759c57b216b9cb0218c16c241d"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localBaseMap"
+],
+"class": "move",
+"lines": [
+523,
+527
+],
+"sha256": "654bce3a001400e4fc78bf1a2bce9a20df931ffb25334840cca45e998cea5745"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereRegularData"
+],
+"class": "move",
+"lines": [
+529,
+542
+],
+"sha256": "bc43b8747dec34fdab97ebe28237dcd33cd6698cf3d718d67d1b1e588e3546b7"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspData"
+],
+"class": "move",
+"lines": [
+544,
+557
+],
+"sha256": "be607e6dcb3d071f16907f3b6de4ffe02df8af6eeff4cc2578851949b69d3e5f"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspData_periodPoint"
+],
+"class": "move",
+"lines": [
+559,
+576
+],
+"sha256": "35011126d03e1ac7be05af4fffbf96ce87c0cf3db26455ca6ac6a240d3ae3fbd"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.spherePeriod_point"
+],
+"class": "move",
+"lines": [
+578,
+607
+],
+"sha256": "982606057ef3fa8a4720bf26dea073e0d0ab19767c84f0a0e88c4883a5cf91c4"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.spherePeriod_agreement"
+],
+"class": "move",
+"lines": [
+609,
+628
+],
+"sha256": "c7d813334635b48459b851928d4069baad8c7455c9adb85cb3c35a04cd62bb7d"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.totalMap"
+],
+"class": "move",
+"lines": [
+630,
+635
+],
+"sha256": "337137191ee84b0cbb748429bcab3f9ebbb7321b3ecc1f8300ebe8ee8471f003"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.totalMap_injective"
+],
+"class": "move",
+"lines": [
+637,
+643
+],
+"sha256": "b18f938b31b626d1d8f8967a8c26900813b69fa7d0e986f0dd71f8216d92a916"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.totalMap_equivariant"
+],
+"class": "move",
+"lines": [
+645,
+669
+],
+"sha256": "4e81adecb332106f1611d82e7c59ef3449a6659071ae63ca99b58ccc74fb5dc4"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.descend"
+],
+"class": "move",
+"lines": [
+671,
+691
+],
+"sha256": "4cb200b3d2ed6f42d231225f5b097ab26a22b21eb900d0bda0a1e5c2c4a3fbff"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.descend_injective"
+],
+"class": "move",
+"lines": [
+693,
+722
+],
+"sha256": "7054c1fb05881df0863ef4b5e7d5ea91e95c48e1fc5f1ea0f65bb7cb8b4b12c2"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.QuotientComparison.range_descend"
+],
+"class": "move",
+"lines": [
+724,
+750
+],
+"sha256": "3b90d8c38ef0a8448b839680f106d8d2ed470a88930e416854b5e0dec8ffbff1"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.baseCover"
+],
+"class": "move",
+"lines": [
+752,
+756
+],
+"sha256": "cc6dbf15ed0fd6b5d3611f619c41980e652cb7db6bdb6402e7f9b5141b66c1b4"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.baseCover_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+758,
+767
+],
+"sha256": "d9ebfdc7a1474c539af148abc5dcf77b1828e61f202d1c8c1ce132f42bee07b4"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.basePatch"
+],
+"class": "move",
+"lines": [
+769,
+773
+],
+"sha256": "74e9ae61c41f59ecf604ac956885e29af1e5782f9f9bb5ed021dda9c1063295a"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.compactBase"
+],
+"class": "move",
+"lines": [
+775,
+778
+],
+"sha256": "9e12403c6b9173d909a5853c521dc5c9ddcd5ad344fcd7635b314f13b38eff4b"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.compactBase_baseCover"
+],
+"class": "move",
+"lines": [
+780,
+789
+],
+"sha256": "c95faba9db63584ab66587e41516cdf6e2dfacda49e75372c5ac1ce5806ab2b3"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.compactBase_baseCover_mem_chart"
+],
+"class": "move",
+"lines": [
+791,
+802
+],
+"sha256": "a3ea30c6d5abc185c1ecb6c8b179cd03aeee94e9e46bddc8d9252f95432a17dd"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspFullChart_compactBase_baseCover"
+],
+"class": "move",
+"lines": [
+804,
+817
+],
+"sha256": "216c6c1a1a00c4fe3523ae64debdd9229313b92ad16fa74daab9b47b9f3909f4"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.logBaseToRegular_return"
+],
+"class": "move",
+"lines": [
+819,
+836
+],
+"sha256": "0e4674cbcd31cf9c3b42107f7178889afe2d8890df8c9c29a59d43f9aee3f245"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.mem_basePatch_iff"
+],
+"class": "move",
+"lines": [
+838,
+880
+],
+"sha256": "af5a7d08d0ee83f03aedf21f6f0435da4502a38436ab6ccb55214c9dcef9b9fd"
+},
+{
+"names": [
+"SpecialPeriods.triangleDualRepresentation_cusp_zpow_matrix"
+],
+"class": "move",
+"lines": [
+882,
+906
+],
+"sha256": "3f612557d8fb04bed64731415f8c9e1651568897ce2dafd6b887a2c540c38a6f"
+},
+{
+"names": [
+"SpecialPeriods.triangleRealEquiv_cusp_zpow"
+],
+"class": "move",
+"lines": [
+908,
+913
+],
+"sha256": "6ac421b3b63adfdc635e25989e9c4af4dddc3511c78d4ad7001d6833b9440d2c"
+},
+{
+"names": [
+"SpecialPeriods.triangleTorusHomeomorph_cusp_zpow"
+],
+"class": "move",
+"lines": [
+915,
+921
+],
+"sha256": "04fcfe9222a95d1684b1a9550a0def44307adbb6600439120f7285ba3d92975e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.coveringChartedSpace"
+],
+"class": "move",
+"lines": [
+923,
+926
+],
+"sha256": "f03b87cab1597c215046fb7baf585221d3188c82fdb209d815275dbc5151a865"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.coveringManifold"
+],
+"class": "move",
+"lines": [
+928,
+935
+],
+"sha256": "67ecdef886f00cf7bf0c9eaba43172901c185311a21b1dbb0dc3dbfd471bdbe3"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localDiffeomorphAt_of_comp"
+],
+"class": "move",
+"lines": [
+937,
+958
+],
+"sha256": "4a7033e7023ddee33bb52a26b448036c6aeb09933afa5a019ae67e7aec1d524e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.productPartialDiffeomorph"
+],
+"class": "move",
+"lines": [
+960,
+981
+],
+"sha256": "358b406ee5390b12dafceef6c40b0d91d5685afcd1886092a516d9da71a15dbe"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.productMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+983,
+995
+],
+"sha256": "38d29ff26d6a7a5f5bec9506f324b9eadee206041df07e4c5b720ea7e2a1458e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.periodFamilyMap"
+],
+"class": "move",
+"lines": [
+997,
+1002
+],
+"sha256": "cf3b4cbd05a76e12ccd710c33aaf934a12c4b1c41359172641cfded39fa7f239"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.periodFamilyMap_cover"
+],
+"class": "move",
+"lines": [
+1004,
+1017
+],
+"sha256": "a4d0e6b5c69ccc6fe4c49c7bb3ee7c5a77b03259c601bb42d4328da33f350aeb"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.periodFamilyMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+1019,
+1053
+],
+"sha256": "a1382bd4605aababfa027c852b4c1330504c48e531eb9ecde3ca9c75610fef3a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictPeriods"
+],
+"class": "move",
+"lines": [
+1055,
+1063
+],
+"sha256": "2478ff9eb3a80e93dca0f16871a3cc7886f3fdd19e84239bdfea53d4980be385"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.periodFamilyOpen"
+],
+"class": "move",
+"lines": [
+1065,
+1070
+],
+"sha256": "cca822278d51726cedcb166f205154b3bba15fd756bf9e02c425b9dc357a3928"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictFamilyMap"
+],
+"class": "move",
+"lines": [
+1072,
+1076
+],
+"sha256": "346784a2b21b02ce869a1d1089a60183d0b6d6a05aebee8ba4032453da376ce5"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictFamilyMap_bijective"
+],
+"class": "move",
+"lines": [
+1078,
+1090
+],
+"sha256": "1240ba47b755aaa0f579f5c8a409ce9df8445c0c889237814f52b236c18a268e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictFamilyMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+1092,
+1108
+],
+"sha256": "05a08ef7a81e3a05a281d9b93c5048a114580b41b5fdd301094f8d554400b76d"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictFamilyBiholomorph"
+],
+"class": "move",
+"lines": [
+1110,
+1124
+],
+"sha256": "118f267988c303cc45307b3ace51d334073f8e3428dcaa156841ebdc6e0fc2c1"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.restrictFamilyBiholomorph_symm_apply"
+],
+"class": "move",
+"lines": [
+1126,
+1138
+],
+"sha256": "e4dd48a650c629a6f6003e5db60c60406d52647f20d2efd8791ebd61aa2a0ebc"
+},
+{
+"names": [
+"isLocalDiffeomorphAt_of_comp_localDiffeomorph"
+],
+"class": "move",
+"lines": [
+1140,
+1155
+],
+"sha256": "317b17d8c36569f4a4442abbbb2b57c322fed021e97f5df7a487b4da9a2f4635"
+},
+{
+"names": [
+"isLocalDiffeomorph_of_comp_surjective"
+],
+"class": "move",
+"lines": [
+1157,
+1167
+],
+"sha256": "27de60e303e206df2ef2a8649873bce68c1cbf4ff63d66e0b84d92fc49ccd499"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackCoveringChartedSpace"
+],
+"class": "move",
+"lines": [
+1169,
+1173
+],
+"sha256": "75fab5c6d74eff90b5f94952e4dce41a97df0cfaa248e8d8a81ba161885ce21d"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackCoveringManifold"
+],
+"class": "move",
+"lines": [
+1175,
+1183
+],
+"sha256": "38244a5af2bd80eb80a6576bdd7cfcf4cfc8de0fb09e476c497a5e3f0fbe6500"
+},
+{
+"names": [
+"HolomorphicPeriodMap.quotientMap_isLocalDiffeomorph"
+],
+"class": "keep",
+"lines": [
+1185,
+1196
+],
+"sha256": "2f9dc86af90ca0ea36286337b7d27102a5283a44f14b63518b0564085c3e40c2"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackMap"
+],
+"class": "move",
+"lines": [
+1198,
+1203
+],
+"sha256": "54ae6721019fdbcd60084c163cf049dba0880483a09b0af4baceb580a0ad82e8"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackVectorMap"
+],
+"class": "keep",
+"lines": [
+1205,
+1208
+],
+"sha256": "95500ac56935ea653bec988b95f57227a6b5533e7706161402c58ec6c0e7479f"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodEquiv_pullback_eq"
+],
+"class": "keep",
+"lines": [
+1210,
+1215
+],
+"sha256": "c29e962822d0b6fc2c30c3045cf65e158712bdf96ab85e28fc692511b957675a"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackMap_quotientMap"
+],
+"class": "keep",
+"lines": [
+1217,
+1227
+],
+"sha256": "72448b8fa5213db9480264f007c2ae1ee486ffc739f8acd97fc45f3722721543"
+},
+{
+"names": [
+"HolomorphicPeriodMap.periodPullbackMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+1229,
+1244
+],
+"sha256": "d117094efb219bd7f58f806260103a9f969ad058bcbfe311b472003eff3f22a9"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyCovering"
+],
+"class": "move",
+"lines": [
+1246,
+1249
+],
+"sha256": "4d09eb04e08672397a00ba032c2d2952e59e98ce760f8d7c2d2c85c1fcaf0f00"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap"
+],
+"class": "move",
+"lines": [
+1251,
+1257
+],
+"sha256": "0f4b8a95ed22d1a06d492f3d4014eb2d23adb6a3aba6aadbe1e5222cfdc6795b"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_quotient"
+],
+"class": "keep",
+"lines": [
+1259,
+1266
+],
+"sha256": "6733312f321e7490e478ab71d679e2a4d7712be2cacc33b069f5357900d02811"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_injective"
+],
+"class": "move",
+"lines": [
+1268,
+1277
+],
+"sha256": "873084055032aca8b4afb14f63db245191e47c4e2eb0784d14f486e07a17ecb0"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyPatch"
+],
+"class": "move",
+"lines": [
+1279,
+1284
+],
+"sha256": "8cafda2919561c95c53ad2c7c0d58b388d68338ac0fa399e84cf3b93d4083ec2"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_range"
+],
+"class": "move",
+"lines": [
+1286,
+1292
+],
+"sha256": "9d016af561e1501eb601ba03e843eacd2e4f147b53a1a73c93a5511d401a02b9"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_mem_patch"
+],
+"class": "move",
+"lines": [
+1294,
+1300
+],
+"sha256": "b471190262121773e6318cc1c92ef4afb97f5d778deb4d859d6b7691fd38f5fc"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMapInto"
+],
+"class": "move",
+"lines": [
+1302,
+1306
+],
+"sha256": "f8383a4552deb6f0886a8aa7344ebd4b9770be3daa8468d0407ed16d58b43134"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMapInto_bijective"
+],
+"class": "move",
+"lines": [
+1308,
+1321
+],
+"sha256": "79b88ecf71ec2c4b2a422509451ce3d72a604389a09b5fd70497e5096d52f4d8"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+1323,
+1358
+],
+"sha256": "ab15b388657a05d9a0d72cda0f07ef0e78960e7a993a1b6024f3f2329b2b8e05"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMapInto_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+1360,
+1378
+],
+"sha256": "e6cdcdae16917f8abf584428293e6c62804d2f25117fae9ce8c3cc705a083d7f"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyBiholomorph"
+],
+"class": "move",
+"lines": [
+1380,
+1395
+],
+"sha256": "7f4a7d955626491c43fa25a96cd042a4c20291c12ae757486e38a66067b5551e"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.compactProjection"
+],
+"class": "move",
+"lines": [
+1397,
+1400
+],
+"sha256": "23e7a0e47eea5a35da3ec7bd1b47d59047a1f2bc185f56ccb38a88f5b51b75f7"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedBiholomorph"
+],
+"class": "move",
+"lines": [
+1402,
+1421
+],
+"sha256": "05ed97851c8ed83405cf551695a5268b3ce090e0c257ca29dbd47a236980f1c7"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedBiholomorph_cover"
+],
+"class": "keep",
+"lines": [
+1423,
+1450
+],
+"sha256": "b06b5093f1cf64542bdebb575db3b6d10f524bf3fdd7008b8fdb1dcd732c9ccf"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_compactProjection_mem_chart"
+],
+"class": "move",
+"lines": [
+1452,
+1460
+],
+"sha256": "cf05e25809d440d53f574abc3dfb444333de4ae3fcb4ea3f2fb5bc77a0c709e1"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyMap_compactProjection_coordinate"
+],
+"class": "move",
+"lines": [
+1462,
+1471
+],
+"sha256": "4d0096ba737d9b2d6de19a6b8776d4eab739089cb3d89cffdcfda5a685b0a6c6"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedBiholomorph_coordinate"
+],
+"class": "move",
+"lines": [
+1473,
+1502
+],
+"sha256": "a68e84b313c46d144e59dfdb691c27934067429f44519e808b8b071e417824ab"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedBiholomorph_base_mem_chart"
+],
+"class": "move",
+"lines": [
+1504,
+1524
+],
+"sha256": "2aa30458b272ca9912944d49eec4fa870ae32ddf4cff1f4aa1d1bfa161a25817"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedBiholomorph_preserves_base"
+],
+"class": "move",
+"lines": [
+1526,
+1549
+],
+"sha256": "0632a524aacbbafaa02333089c1b6187c3d286a419c14698dc1613ff69e882ea"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.logBase_nonempty"
+],
+"class": "move",
+"lines": [
+1551,
+1562
+],
+"sha256": "de7fc205c1ea147943f791411a8052fee67cf0b4324a9c956e7b60e5294d6c09"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cyclicSpace_nonempty"
+],
+"class": "move",
+"lines": [
+1564,
+1567
+],
+"sha256": "90f420a5edba79a3276c16d2ec63353c60e91a10ec5c35573f074385772313ed"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.puncturedSpace_nonempty"
+],
+"class": "move",
+"lines": [
+1569,
+1573
+],
+"sha256": "c4ccdbec262c2a97a9729b15678cd46a1a17bc4f847781e12fd144ba0afffd1a"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.familyPatch_nonempty"
+],
+"class": "move",
+"lines": [
+1575,
+1579
+],
+"sha256": "d09e320f6941d839379850bdf13cf6e78857ecef12eb62ff7105d73f7d38fce2"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial"
+],
+"class": "move",
+"lines": [
+1581,
+1605
+],
+"sha256": "a6aaf20ec29692913c12ddb73efae939c31f778b38d323f86b38e7492a78ba9a"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_source"
+],
+"class": "move",
+"lines": [
+1607,
+1627
+],
+"sha256": "87f347d1d319c2042946b229e632c57fcec245db30a11c410d49b85a3afa6524"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_target"
+],
+"class": "move",
+"lines": [
+1629,
+1648
+],
+"sha256": "c0888223148a80dfcd510c67be094ef54eb53d4482084214b4ce059f29122483"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_source_iff"
+],
+"class": "move",
+"lines": [
+1650,
+1670
+],
+"sha256": "cd89cad7a1453fb5d7ebb57c15d6dfdf50bbf01385e16aac164ba2f59c78b5bf"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_target_iff"
+],
+"class": "move",
+"lines": [
+1672,
+1696
+],
+"sha256": "2d69055f5aa7a39bb5dd5b587f9620c7cecd3ce5bb9cc765b765631f1ecc0a98"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_apply"
+],
+"class": "move",
+"lines": [
+1698,
+1725
+],
+"sha256": "8fa84d86aa3ee2b750edb88f4d3c0df667c1dde7be37849c0e7d3efeb1902931"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.cuspToRegularPartial_preserves_base"
+],
+"class": "move",
+"lines": [
+1727,
+1749
+],
+"sha256": "4f47c31ad800152dba482a471d85c88124b9b93ef9b200807cecf4169b85d288"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspToRegularPartial"
+],
+"class": "move",
+"lines": [
+1751,
+1780
+],
+"sha256": "7ee918bf6aef6c4391c598e74aa32301a30ebd87c8c5f7b0c70f030ccf922cfe"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspToRegularPartial_source_iff"
+],
+"class": "move",
+"lines": [
+1782,
+1813
+],
+"sha256": "24cfbebef67a94acbf3ccaedf3c6d1f45276c3f3ddc2d6dc3ccca408c8500f24"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspToRegularPartial_target_iff"
+],
+"class": "move",
+"lines": [
+1815,
+1846
+],
+"sha256": "57009493e618bb792631ff0b04711a3de4a2cd00b40f5f5206d5990a5f475ee2"
+},
+{
+"names": [
+"SpecialPeriods.CuspGlobalOverlap.sphereCuspToRegularPartial_preserves_base"
+],
+"class": "move",
+"lines": [
+1848,
+1884
+],
+"sha256": "73ee797a5a4b58e1903a4f9b8917d7280da816c37550531216dd03ff119e3389"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.instChartedSpace1"
+],
+"class": "move",
+"lines": [
+1886,
+1893
+],
+"sha256": "76b3c68ac90aa9e42bc1dbbea49a6ffdbea537e7ac7474a6c23c4e760c0dcd30"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspNativeOverlap"
+],
+"class": "move",
+"lines": [
+1895,
+1908
+],
+"sha256": "183599b71d84d1d78f173d56c9f72515650f63b2c06da595239a1ff2d058fd0f"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspNativeOverlap_source_iff"
+],
+"class": "move",
+"lines": [
+1910,
+1925
+],
+"sha256": "edfbd27936fe98f6250abcb04d05c79a009d82001191499fd8e259a40679eae6"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspNativeOverlap_target_iff"
+],
+"class": "move",
+"lines": [
+1927,
+1942
+],
+"sha256": "09908d061b23587277272c7012ebe83e79cf767083868288bfdbad6ba32dfe90"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspNativeOverlap_base"
+],
+"class": "move",
+"lines": [
+1944,
+1959
+],
+"sha256": "425d0001d032343744a5c713cd9eec5e98457bf8b965584f02adf2fa5fa0450a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspOverlap"
+],
+"class": "move",
+"lines": [
+1961,
+1971
+],
+"sha256": "2c91fdf43dc82fc3974315f283a7f380ab735b2febd57e199fa262fb422cce70"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspOverlap_source"
+],
+"class": "move",
+"lines": [
+1973,
+1987
+],
+"sha256": "cd84714e99bc250f2fba45bf6c7e3194a503b30c582c3bbe132b1c7567350dd7"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspOverlap_target"
+],
+"class": "move",
+"lines": [
+1989,
+2007
+],
+"sha256": "d11ac299d2c63add61b678fca880520fa5d1e4910da6376e567f9dd65249dc59"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspOverlap_base"
+],
+"class": "move",
+"lines": [
+2009,
+2017
+],
+"sha256": "0fa90213107eafa6bc26f7924598eb901fa59fddd7ad5e5c482d5f5928cf6100"
+},
+{
+"names": [
+"CuspUniformization.localLog"
+],
+"class": "move",
+"lines": [
+2019,
+2020
+],
+"sha256": "bdf40984cf564da00b5cc23db96dc0a1ba8856796e6cdd4800e9a7ce76f2314f"
+},
+{
+"names": [
+"CuspUniformization.localLog_contDiffAt_of_mem_slitPlane"
+],
+"class": "move",
+"lines": [
+2022,
+2029
+],
+"sha256": "2abef374ac0e342d89c5621f7f93b318d9a245c77585fa84d290c3d67f4f86f5"
+},
+{
+"names": [
+"CuspUniformization.localLog_contDiffAt"
+],
+"class": "move",
+"lines": [
+2031,
+2033
+],
+"sha256": "a2575583bff981b655e3fc5b020546af8bb32fef24aaccc42eb4c9818124bc55"
+},
+{
+"names": [
+"CuspUniformization.exponential_localLog"
+],
+"class": "move",
+"lines": [
+2035,
+2038
+],
+"sha256": "493a1d6f06bc0343142b992802d6273a2b8e21f368f761d8589e2512f25f7f01"
+},
+{
+"names": [
+"CuspUniformization.logarithm_eq_localLog_add_int"
+],
+"class": "move",
+"lines": [
+2040,
+2043
+],
+"sha256": "a49b2640a9533bdbd656b7e5fda0f42b8d33dd27889105246909619ea63c48d1"
+},
+{
+"names": [
+"Elliptic.LogGauge.baseOpen"
+],
+"class": "move",
+"lines": [
+2045,
+2046
+],
+"sha256": "7f5554a0ca47f789a993cf9d7690c460dafcea38052862ab3de5e47eb793a177"
+},
+{
+"names": [
+"Elliptic.LogGauge.BaseStar"
+],
+"class": "move",
+"lines": [
+2048,
+2049
+],
+"sha256": "ed2f58a484f4a4641a66d6514cdcb0597ea3b7fdf32a18802384dc51779e6d33"
+},
+{
+"names": [
+"Elliptic.LogGauge.familyOpen"
+],
+"class": "move",
+"lines": [
+2051,
+2053
+],
+"sha256": "71f363415d5886e3b5646a84e2686adc0089477aedd1d3ff7496d299032dce0a"
+},
+{
+"names": [
+"Elliptic.LogGauge.FamilyStar"
+],
+"class": "move",
+"lines": [
+2055,
+2056
+],
+"sha256": "20cc200c3c8b03c764a4a82ffea42f1901a28ebb4a388c37d827f1ac626ec801"
+},
+{
+"names": [
+"Elliptic.LogGauge.coverOpen"
+],
+"class": "move",
+"lines": [
+2058,
+2060
+],
+"sha256": "8119586b054cb17cd801dbe480550740bd0ab29f31da79a337a8d73f2196f580"
+},
+{
+"names": [
+"Elliptic.LogGauge.CoverStar"
+],
+"class": "move",
+"lines": [
+2062,
+2063
+],
+"sha256": "03b8828e98e3c62b978b6c42384bc42c43e9641e2e83628cf528f311876dcc15"
+},
+{
+"names": [
+"Elliptic.LogGauge.project"
+],
+"class": "move",
+"lines": [
+2065,
+2067
+],
+"sha256": "0a7746997c7ee51e3ec104182294279867cb5b2310ee90f78ea3fb35b1772685"
+},
+{
+"names": [
+"Elliptic.LogGauge.project_surjective"
+],
+"class": "move",
+"lines": [
+2069,
+2077
+],
+"sha256": "9cab6cf31091854383ea4b8efc090ad1ea06048813d9bcc2ff6183b6411a2c2e"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector"
+],
+"class": "move",
+"lines": [
+2079,
+2081
+],
+"sha256": "53a75f0c1f4bed4e30ef5f1829a45f70124818f50ca06129a338ca6ce2b24012"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector_neg"
+],
+"class": "move",
+"lines": [
+2083,
+2088
+],
+"sha256": "4da50a400140b7c2a48c5dd619d1629f7437d738bee14f41262823db5d24552e"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector_mem_lattice"
+],
+"class": "move",
+"lines": [
+2090,
+2096
+],
+"sha256": "91e1be1226375f3ef89162e76303e58150398f14fe5ba25f0e4457a0ae57d966"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector_holomorphic"
+],
+"class": "move",
+"lines": [
+2098,
+2102
+],
+"sha256": "fcf30cb820a1824fafc52c1398a286e3ec63c1d8af8a04b701be61553bd0ff45"
+},
+{
+"names": [
+"Elliptic.LogGauge.quotientMap_integer_period"
+],
+"class": "move",
+"lines": [
+2104,
+2115
+],
+"sha256": "32a854b32fd5b16e8b254d02a127ecce4eaf03132d96322a4465aa0e9c03ca64"
+},
+{
+"names": [
+"Elliptic.LogGauge.quotientMap_eq_of_scalar_int"
+],
+"class": "move",
+"lines": [
+2117,
+2123
+],
+"sha256": "a44bac3ec65d40e3bdd1b5b10becfd236125d2d30e1c534d3082f45c1af2ed2f"
+},
+{
+"names": [
+"Elliptic.LogGauge.sectionCoordinate"
+],
+"class": "move",
+"lines": [
+2125,
+2128
+],
+"sha256": "b525172ef6ca9be9725c88a969dc66d523014f7db78766efb7270d1d96b102a8"
+},
+{
+"names": [
+"Elliptic.LogGauge.sectionCoordinate_neg"
+],
+"class": "move",
+"lines": [
+2130,
+2134
+],
+"sha256": "25712bc89dc58f3f5a3802aae7ebb0339ee5ce8b8fd713a8492f4a0f027f81a7"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap"
+],
+"class": "move",
+"lines": [
+2136,
+2138
+],
+"sha256": "5f5851d9cc26893d86e565cf2454c80e1e0f9ee781525616c26d65f3be7470d0"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_neg_gaugeMap"
+],
+"class": "move",
+"lines": [
+2140,
+2147
+],
+"sha256": "7c1e2fabecc11568cc50f071553cc4ccf31312264c5cd40a5594f1f2e2f78fe2"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeEquiv"
+],
+"class": "move",
+"lines": [
+2149,
+2154
+],
+"sha256": "99e2d918477c84d378b78fc58025b555f31da0b749d9d980110f97b328f08530"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeLift"
+],
+"class": "move",
+"lines": [
+2156,
+2158
+],
+"sha256": "38bf32808e82307194930a66220853bf2f91c0cf02ee9ae96a87281631923508"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_project"
+],
+"class": "move",
+"lines": [
+2160,
+2175
+],
+"sha256": "1b0aede90bff4a5fe5d0d68a9d968c768a7e39809ff3424de03c90be100a3c11"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_project_localLog"
+],
+"class": "move",
+"lines": [
+2177,
+2185
+],
+"sha256": "d9c70ac95d92160b11df19d59e551d6305369ac3870cce04ceb9668f4847dc8b"
+},
+{
+"names": [
+"Elliptic.LogGauge.zeroSection"
+],
+"class": "keep",
+"lines": [
+2187,
+2189
+],
+"sha256": "599513068ace47c715a24c3d4fa8547be6c1df7e2b05a6c32b6e6ff285fb1878"
+},
+{
+"names": [
+"Elliptic.LogGauge.sectionMap"
+],
+"class": "keep",
+"lines": [
+2191,
+2193
+],
+"sha256": "b2b5c38d8743368bf2bbe8f8d661e796df09ad10b104ac27d35b9b482c3752cf"
+},
+{
+"names": [
+"Elliptic.LogGauge.sectionMap_formula"
+],
+"class": "keep",
+"lines": [
+2195,
+2201
+],
+"sha256": "dc0ec7bcce232aaadfa1d1b7336e0237e38047d44097f553ad97a5fbccbcdfee"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.neighborhoodPoint"
+],
+"class": "move",
+"lines": [
+2203,
+2206
+],
+"sha256": "ed40a2e2b784584de61dd92417b93f5b423b86e057ba4c0802db92602a1acf85"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.neighborhoodPoint_ne_center"
+],
+"class": "move",
+"lines": [
+2208,
+2217
+],
+"sha256": "923efc850f3373e4d17b31d08608e5fe1f4b763b114f4ee4b7afb3ab388fbea6"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_regular"
+],
+"class": "move",
+"lines": [
+2219,
+2238
+],
+"sha256": "fe9aa18b1458f1ce739cb719e7c03efa2882688cdacfb1909e3da665b483cb0e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase"
+],
+"class": "move",
+"lines": [
+2240,
+2243
+],
+"sha256": "3ab47f7a6051f2627d131b7ba144df0aab3aecb8580d5b0ca4bf7311bafd6cc1"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_val"
+],
+"class": "move",
+"lines": [
+2245,
+2251
+],
+"sha256": "c5cc1a8006c3b794bbc1be1303e4fcce7c732954c51e258f4cfd2283be2bec09"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_mem_neighborhood"
+],
+"class": "move",
+"lines": [
+2253,
+2257
+],
+"sha256": "acd148227f9c9802533e7a8577ef84e009cf679021248e03d99366fad380c04b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_injective"
+],
+"class": "move",
+"lines": [
+2259,
+2269
+],
+"sha256": "078af7a5585d28ec88abb31b8234e50c22eaf185549fe034a2fac5d59ef19cb8"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+2271,
+2290
+],
+"sha256": "1368b6262451186b68f040bd9f1edeef474d426122b02f1ee63e325644cd3693"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_holomorphic"
+],
+"class": "keep",
+"lines": [
+2292,
+2295
+],
+"sha256": "c77cb4e74b506aa2b998c44902f711a19a7a1c37fa03e1a8f5e9b27264094913"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_continuous"
+],
+"class": "keep",
+"lines": [
+2297,
+2300
+],
+"sha256": "c23f2fd89957c4cfadf0e8884e79eca0f43d5c3b12a38307fe9fe3fa8c0a7e20"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticCenter_not_regular"
+],
+"class": "move",
+"lines": [
+2302,
+2307
+],
+"sha256": "53545e2fb6d07555f26b91e9d87fd1e0c2aecdf1cb904c43c772ec67bbe08538"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.neighborhoodChart_ne_zero_of_regular"
+],
+"class": "move",
+"lines": [
+2309,
+2321
+],
+"sha256": "7a8becef2e980ba0e0a0c2daa4e7c428fccf13ef9a52f54a2a6952a45a95690d"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_range"
+],
+"class": "move",
+"lines": [
+2323,
+2346
+],
+"sha256": "ad625c09e9d5e767486d6af8fe7a77f6a083a771d4385c73231693b8a674f54a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedRotation"
+],
+"class": "move",
+"lines": [
+2348,
+2351
+],
+"sha256": "0fb37402ce1bfe82eba41796026af83d2b002a661c585567885a2fadce9e2e4b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedRotation_val"
+],
+"class": "move",
+"lines": [
+2353,
+2358
+],
+"sha256": "dab6297de4047f33f5ef90756eaa278c9c6a434061426802230209c1cfc45a9a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_rotation"
+],
+"class": "move",
+"lines": [
+2360,
+2381
+],
+"sha256": "3f47a139feb53ef29ddfcfc2b807cace2541aea1fa5bf0a04a83e2cc7f58e362"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_rotation_iterate"
+],
+"class": "move",
+"lines": [
+2383,
+2391
+],
+"sha256": "ba902597ea4dca282eefb60da420bc59099d16f6ea7332678786901ec95450a3"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.baseQuotient"
+],
+"class": "move",
+"lines": [
+2393,
+2396
+],
+"sha256": "6e55e9b72ed5e2681c044e69441961bef6b06e63406fca60ba739d7d36905645"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.baseQuotient_toOrbit"
+],
+"class": "move",
+"lines": [
+2398,
+2404
+],
+"sha256": "2a39042b64725c0a4b383db0345ebbc104b7c3ee0003cf4e0a5bc9275cf8e536"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localBase_orbit_classification"
+],
+"class": "move",
+"lines": [
+2406,
+2421
+],
+"sha256": "9e6cdb2f8b72a58891d2ad90a13533ee36b1ea5447c2aca5e01b5ed436f2d8c6"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticFullChart_localBase"
+],
+"class": "move",
+"lines": [
+2423,
+2437
+],
+"sha256": "9f9b3c39a193c1690645314a8cb3dae9359eaa5fcbaae47aa9b3b4e5f501491b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticFullChart_baseQuotient"
+],
+"class": "move",
+"lines": [
+2439,
+2445
+],
+"sha256": "6a0aa10f48f92fdc691599d1180cc7dd13036c9672f3f400bb8c8174e463e7fa"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularBasePatch"
+],
+"class": "move",
+"lines": [
+2447,
+2454
+],
+"sha256": "21a975db83cde56ac20486c1454f224e4a71bf7284e21a6045674cba9b77313a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.baseQuotient_mem_regularBasePatch"
+],
+"class": "move",
+"lines": [
+2456,
+2459
+],
+"sha256": "14b8d1aa3af41dab91afa44877d46c9c95c31590f93d23461e56698f70bbe6a4"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.baseQuotient_range"
+],
+"class": "move",
+"lines": [
+2461,
+2482
+],
+"sha256": "d70d755d9e438d5e81b9a29f7c381966aea3b7e783efdccad3dd7c8bfc500277"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularBasePatch_mem_iff_compactifiedChart"
+],
+"class": "move",
+"lines": [
+2484,
+2492
+],
+"sha256": "0c50ae9fa44868572dff455a2c648b30d3a887ecdbd1cf2e99f3880dd5525b72"
+},
+{
+"names": [
+"Elliptic.LogGauge.starPermutation"
+],
+"class": "move",
+"lines": [
+2494,
+2500
+],
+"sha256": "237d6c474c3096d1d5c6010e3429cf5a4091deac7855610911f9ceb4830ed39f"
+},
+{
+"names": [
+"Elliptic.LogGauge.starPermutation_coe"
+],
+"class": "move",
+"lines": [
+2502,
+2506
+],
+"sha256": "dcca98d4fe115cdf31a8cbc664122fa59bc5ff6dc71ec7dee9a09c5ec0cd11ab"
+},
+{
+"names": [
+"Elliptic.LogGauge.starLift"
+],
+"class": "move",
+"lines": [
+2508,
+2510
+],
+"sha256": "35802b784fdf90b7e3784cc190f8697f84b56d8f5faa3aa4ef40806425ca0f3f"
+},
+{
+"names": [
+"Elliptic.LogGauge.starPermutation_project"
+],
+"class": "move",
+"lines": [
+2512,
+2517
+],
+"sha256": "e442250227068a9316e7172d8ec9f8f6fa67f11a1d8dc38af686dd92b94cd2ea"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector_covariance"
+],
+"class": "move",
+"lines": [
+2519,
+2526
+],
+"sha256": "7ac37a4ee0594999f16dfaeb5f71c7489f58e487844753e44a57359e0aa76346"
+},
+{
+"names": [
+"Elliptic.LogGauge.complexLift_translation"
+],
+"class": "move",
+"lines": [
+2528,
+2535
+],
+"sha256": "bd0fdc585a67b8345703a8c785299d7e15ccedddcf905f8126d0cbaeb1d594b3"
+},
+{
+"names": [
+"Elliptic.LogGauge.complexLift_formula"
+],
+"class": "move",
+"lines": [
+2537,
+2545
+],
+"sha256": "6b4a9a4af8814367e43105806e04e4be53816c178a2bd63287d8e098181519b4"
+},
+{
+"names": [
+"Elliptic.LogGauge.periodVector_zero"
+],
+"class": "move",
+"lines": [
+2547,
+2550
+],
+"sha256": "974b0de113c9c2bd4f2a6a349b6e72d3d78c1b649023fdc44b4b1ff5e3bbe15a"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeLift_starLift_project"
+],
+"class": "move",
+"lines": [
+2552,
+2575
+],
+"sha256": "f505899c6aa69cef03077c64f208b1227ea27009c727309acaf42e56561ec590"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_intertwines"
+],
+"class": "move",
+"lines": [
+2577,
+2584
+],
+"sha256": "937139cf427a054ab041bab0845d2a39b4482ee982a915d5eb1d04d5874712e9"
+},
+{
+"names": [
+"Elliptic.LogGauge.starPermutation_iterate_coe"
+],
+"class": "move",
+"lines": [
+2586,
+2592
+],
+"sha256": "9336e95cd9430275cd21f733bd9ade5b623a9097b0776db03935dda93fa4f58d"
+},
+{
+"names": [
+"Elliptic.LogGauge.starPermutation_pow_order"
+],
+"class": "move",
+"lines": [
+2594,
+2603
+],
+"sha256": "a1bdcc2ef7493c272bb87b9f18aede3e1e75710a8b19fed1a093b0117a715b68"
+},
+{
+"names": [
+"Elliptic.LogGauge.starAction"
+],
+"class": "move",
+"lines": [
+2605,
+2609
+],
+"sha256": "00a827761b86cf825a576fb457ac0d1d96b7b28f4fb038f4465496443296c48e"
+},
+{
+"names": [
+"Elliptic.LogGauge.starAction_coe"
+],
+"class": "move",
+"lines": [
+2611,
+2622
+],
+"sha256": "5b65e2dc02e5bed8c9b9184d54049c384427ad29c4bff23c92360c557fc6c94a"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_starAction"
+],
+"class": "move",
+"lines": [
+2624,
+2635
+],
+"sha256": "4591039c4cd222f21d46887c55186ec5e2eb79994c08465bf7f1d73472c530e0"
+},
+{
+"names": [
+"Elliptic.LogGauge.starAction_free"
+],
+"class": "move",
+"lines": [
+2637,
+2657
+],
+"sha256": "d634efb2c3656b6513d666bacd174eb72d56fe65c7c41ee54044fc092d124558"
+},
+{
+"names": [
+"Elliptic.LogGauge.starAction_holomorphic"
+],
+"class": "move",
+"lines": [
+2659,
+2684
+],
+"sha256": "b45489ab7df4f5f3ad32500bea515b6b60a7ef79f686753af42971ae22ddd81d"
+},
+{
+"names": [
+"Elliptic.LogGauge.starAction_continuous"
+],
+"class": "move",
+"lines": [
+2686,
+2692
+],
+"sha256": "54cfcc62f8b92c56e5f6e043c010a4f8e94a675695a194fa60bc9e199ee98953"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeCoveringChartedSpace"
+],
+"class": "move",
+"lines": [
+2694,
+2697
+],
+"sha256": "f3312c4c779c1244565c7da20403b6df36b80847d7999eeffe890ad321f6b95e"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeCoveringManifold"
+],
+"class": "move",
+"lines": [
+2699,
+2706
+],
+"sha256": "b28732baac4f90cc738f7096661c0d881dbee70b8665f721831721d58077dd02"
+},
+{
+"names": [
+"Elliptic.LogGauge.project_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+2708,
+2723
+],
+"sha256": "da20ecd65c2506e30f4aa653813a9a83d77bd4e7e2fde2d388558536c838ce96"
+},
+{
+"names": [
+"Elliptic.LogGauge.project_holomorphic"
+],
+"class": "move",
+"lines": [
+2725,
+2732
+],
+"sha256": "a67d9c5aa0677f843f6c6d5c950758095983d816969e1aeb52e4c0fc5d619d84"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeLift_holomorphicAt"
+],
+"class": "move",
+"lines": [
+2734,
+2787
+],
+"sha256": "de9a18d00f2feb312bd3570d397f7010e52437c4ea23550a9bbc7836c0f2d3d8"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_comp_project_holomorphic"
+],
+"class": "move",
+"lines": [
+2789,
+2801
+],
+"sha256": "2268c442e4296d5394ec1c1849f3979061c2dd970e581e67250427c3627f281d"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_holomorphic"
+],
+"class": "move",
+"lines": [
+2803,
+2815
+],
+"sha256": "90779b8e2b25acf4bda08b131e7463892ac91b9d145e94a461532aec7d4d4872"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_continuous"
+],
+"class": "keep",
+"lines": [
+2817,
+2822
+],
+"sha256": "dc576650aa6664fd4b18f00b6075c80dab1df6149b5c509c724cb5ade3607c98"
+},
+{
+"names": [
+"Elliptic.LogGauge.restrictedProject"
+],
+"class": "move",
+"lines": [
+2824,
+2837
+],
+"sha256": "34222bfffa180eacaa82f9a1e339c9df7a4d70c1552a77a3fc6515090566c49b"
+},
+{
+"names": [
+"Elliptic.LogGauge.restrictedProject_surjective"
+],
+"class": "move",
+"lines": [
+2839,
+2853
+],
+"sha256": "cefa934b2952051957cf0189535520f8d8a24209eebe73ffc583c2bd9fddb59d"
+},
+{
+"names": [
+"Elliptic.LogGauge.openQuotientEquiv"
+],
+"class": "move",
+"lines": [
+2855,
+2877
+],
+"sha256": "e2752e691410c789e25e9f4eb88e765522826a8846ba12a7feb8cb237f4220eb"
+},
+{
+"names": [
+"Elliptic.LogGauge.openQuotientEquiv_project"
+],
+"class": "move",
+"lines": [
+2879,
+2890
+],
+"sha256": "eac36d4ea2e8facb8d288e4c3eb6b249361fd86ae80c9cee61f2f14f2b3ecdc9"
+},
+{
+"names": [
+"Elliptic.LogGauge.openQuotientEquiv_symm_restrictedProject"
+],
+"class": "move",
+"lines": [
+2892,
+2903
+],
+"sha256": "c9613c20abf02c6f311d714a2727a8791a9935caa6b711a864a97b4a778f0dd9"
+},
+{
+"names": [
+"Elliptic.LogGauge.subtypeAction_isCancelSMul"
+],
+"class": "move",
+"lines": [
+2905,
+2912
+],
+"sha256": "352390a5a1059718cf09c0cb9bcacbca7516e32718cf3c30c7b3970ed005d542"
+},
+{
+"names": [
+"Elliptic.LogGauge.subtypeAction_holomorphic"
+],
+"class": "move",
+"lines": [
+2914,
+2932
+],
+"sha256": "71f8dbcf35c668b4f533e7dc8ea31612d3a2b71728d13c0d089334bcd67c3a3b"
+},
+{
+"names": [
+"Elliptic.LogGauge.subtypeAction_continuousConstSMul"
+],
+"class": "move",
+"lines": [
+2934,
+2942
+],
+"sha256": "2f5c6e416ba6ec4efe5fc4b455283f666d6d40b549cc91dddbe2aabfd5d32f46"
+},
+{
+"names": [
+"Elliptic.LogGauge.restrictedProject_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+2944,
+2968
+],
+"sha256": "0e88505cd936ce5fa1a5523893a7c30b996c41f524f2de2066b38f61f2c983d5"
+},
+{
+"names": [
+"Elliptic.LogGauge.openQuotientBiholomorph"
+],
+"class": "move",
+"lines": [
+2970,
+3014
+],
+"sha256": "394ada6d54ecc7103020ebdf6594868d5693d49669117792c9f48a0dc2d01ad1"
+},
+{
+"names": [
+"Elliptic.LogGauge.discLocallyCompact"
+],
+"class": "move",
+"lines": [
+3016,
+3017
+],
+"sha256": "78febf51fd88888c9e1dff84ea033f68cb00e87afb51927d8f82a7c55ebdc362"
+},
+{
+"names": [
+"Elliptic.LogGauge.familyStarLocallyCompact"
+],
+"class": "move",
+"lines": [
+3019,
+3021
+],
+"sha256": "c512af734dde71f8cdbc86dbf4bfd4d7e5e80cae58fe5c6e69dfeadc09602705"
+},
+{
+"names": [
+"Elliptic.LogGauge.StarQuotient"
+],
+"class": "move",
+"lines": [
+3023,
+3028
+],
+"sha256": "9bc90c6da672afddf9349bd36a9421c4df57eb4b22d4300a0ff52d9cf5b73fdf"
+},
+{
+"names": [
+"Elliptic.LogGauge.starTopology"
+],
+"class": "move",
+"lines": [
+3030,
+3037
+],
+"sha256": "dc54c75b99609b69aa2bf4a039a1fae3ecb71c58e206cd2f31a878799a64f12b"
+},
+{
+"names": [
+"Elliptic.LogGauge.starProject"
+],
+"class": "move",
+"lines": [
+3039,
+3044
+],
+"sha256": "77ddfde56e163cb7217b27ee712cb6db96a7af4050b7ce81d27893a0098f301a"
+},
+{
+"names": [
+"Elliptic.LogGauge.starProject_surjective"
+],
+"class": "move",
+"lines": [
+3046,
+3051
+],
+"sha256": "48f857e8e382ebc7589dc1f4f1f4fc61bd8aaaedbc23d7bc119d15f2da5d452e"
+},
+{
+"names": [
+"Elliptic.LogGauge.starCoveringMap"
+],
+"class": "move",
+"lines": [
+3053,
+3064
+],
+"sha256": "4faacb3172dba7ec3e56a56aca3041701d56847be8a7ae8c737821a1d2c26e95"
+},
+{
+"names": [
+"Elliptic.LogGauge.starChartedSpace"
+],
+"class": "move",
+"lines": [
+3066,
+3074
+],
+"sha256": "18c9c748d0ad5d29266812153f14af7fb90b9706927d35643c12e60b4f40d75d"
+},
+{
+"names": [
+"Elliptic.LogGauge.starProject_holomorphic"
+],
+"class": "move",
+"lines": [
+3076,
+3088
+],
+"sha256": "3edbf8a21d0532388c03f3b01e2ef6e5d1a164e39632d4d46a39279e112ac375"
+},
+{
+"names": [
+"Elliptic.LogGauge.TautologicalStar"
+],
+"class": "move",
+"lines": [
+3090,
+3093
+],
+"sha256": "51706afdf4dfb602dba95fe00d6397a46feee4006c048be0f7da895ff4cd5aee"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeQuotientEquiv"
+],
+"class": "move",
+"lines": [
+3095,
+3101
+],
+"sha256": "0c2bc2f14bdce35d0b24e574f86331b5a23063ba90fa507f0961f7a7bc70874c"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeQuotientBiholomorph"
+],
+"class": "move",
+"lines": [
+3103,
+3131
+],
+"sha256": "d3a4cdc971c3b642a324400ea7be84f87a232fb505359265c803ad0615a1daae"
+},
+{
+"names": [
+"Elliptic.LogGauge.starUpstairsProjection"
+],
+"class": "move",
+"lines": [
+3133,
+3140
+],
+"sha256": "43dfc1d2c6fd11329f65b59fb7c59df0835fc3b97496b44c9360324d25fd252e"
+},
+{
+"names": [
+"Elliptic.LogGauge.starUpstairsProjection_invariant"
+],
+"class": "move",
+"lines": [
+3142,
+3156
+],
+"sha256": "086b3bb8d59093742b20f154bb20d0d335b4fff9d1c95f70df085d5ccc0bc4fd"
+},
+{
+"names": [
+"Elliptic.LogGauge.starProjection"
+],
+"class": "move",
+"lines": [
+3158,
+3165
+],
+"sha256": "c0ac1bebb2c1a220470bf2977e40811f167b2a87aaa6da85b8f4ec3e2f16487d"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingOpen"
+],
+"class": "move",
+"lines": [
+3167,
+3172
+],
+"sha256": "4c94f35a53ba001f8a67e7e657caa98826eec4f38337c41d69defc59c34f92cb"
+},
+{
+"names": [
+"Elliptic.LogGauge.FillingStar"
+],
+"class": "move",
+"lines": [
+3174,
+3178
+],
+"sha256": "4554ea5381e5b658b3d91f3d0e12f3df88e1d7984a2bb7b878dab442c1dd345e"
+},
+{
+"names": [
+"Elliptic.LogGauge.quotient_preimage_fillingOpen"
+],
+"class": "move",
+"lines": [
+3180,
+3190
+],
+"sha256": "8c623e27b421faf7dc3600a8ea4aede9f2924fe805746ce3e29194598579881c"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingStarProject"
+],
+"class": "move",
+"lines": [
+3192,
+3200
+],
+"sha256": "def020fe03e19000aa2d7e75bde8965a1fde56fb31821bb4446363a96cc0375d"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingStarProject_surjective"
+],
+"class": "move",
+"lines": [
+3202,
+3210
+],
+"sha256": "6c771bcbc22dfef714066f1b5b0a0fa3db836837039236b33e302ccf1d694c66"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingStarProjection"
+],
+"class": "move",
+"lines": [
+3212,
+3216
+],
+"sha256": "c5f00a77ce3204daba220730b673cc6fb248b064281b76a0e3c587ba9cbb1777"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingOpenComparison"
+],
+"class": "move",
+"lines": [
+3218,
+3236
+],
+"sha256": "ac786f6a8f640dea76cafeaa33e91f94cebecc7c885210d853e855e698937432"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingToTautologicalBiholomorph"
+],
+"class": "move",
+"lines": [
+3238,
+3250
+],
+"sha256": "50e08f53f75a9746370c0eb1ca124da805e085f263a7311e796fb94529739108"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingToTautologicalBiholomorph_project"
+],
+"class": "keep",
+"lines": [
+3252,
+3260
+],
+"sha256": "17c1e5c4f11b73c9f85bee4ea4e5d59a5fc76f603b62895a44f4e332d6172149"
+},
+{
+"names": [
+"Elliptic.LogGauge.fillingToTautologicalBiholomorph_base"
+],
+"class": "move",
+"lines": [
+3262,
+3270
+],
+"sha256": "a62e05e2f38e7ae26208d5bf955df2aa082d0ecd3ffc42684183a4179b70ff97"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticGenerator_dual_matrix"
+],
+"class": "move",
+"lines": [
+3272,
+3278
+],
+"sha256": "aebc8601a3bbdd72fed66ebd5d531dd9b4aa041faef4b2b6ba20e67b37a88be6"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticGenerator_torus_mkQ"
+],
+"class": "move",
+"lines": [
+3280,
+3287
+],
+"sha256": "1b9f12ebbe48f3186d91ad9195c0e5e4fe40ad19d484a0f2d2ff14679b0058d0"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.ellipticGenerator_torus_eq"
+],
+"class": "move",
+"lines": [
+3289,
+3299
+],
+"sha256": "9881c26c1fbe0df3fac1e8823beb62d41f2c455acd04d147f7ca0136f1f97f8b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.flatTorusAffine_zero_iterate"
+],
+"class": "move",
+"lines": [
+3301,
+3310
+],
+"sha256": "82fd6a26f6ea0dd40db5d71b3178a883d78c67f531d3822fb2bf8e6cad3b1d9f"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.zeroAction_apply"
+],
+"class": "move",
+"lines": [
+3312,
+3320
+],
+"sha256": "a3592a03b0208743ccc42196f0d0f3dcf668c9be535456a76d62e9fe3e56d135"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.zeroStarAction_coe"
+],
+"class": "move",
+"lines": [
+3322,
+3332
+],
+"sha256": "ade49c30f19934210686d960dc6e5f1f2646a82df35d5c25f56dfaf1b12ce91a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.zeroStarAction_fst"
+],
+"class": "move",
+"lines": [
+3334,
+3341
+],
+"sha256": "85919251f1dcebe97e9c08dd5050f2b1e396b5adb453f6bb29db1a6c9f12fde9"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.zeroStarAction_snd"
+],
+"class": "move",
+"lines": [
+3343,
+3351
+],
+"sha256": "eacffa7dc11afbe6be88114c4acd36234f47371effc4b41ca1544aba2af3d480"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localTotalMap"
+],
+"class": "move",
+"lines": [
+3353,
+3357
+],
+"sha256": "3dbc4a81efb145756f4f592c68cb6253b4a9c5718eca3fa09077ad7899229e3c"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localTotalMap_injective"
+],
+"class": "move",
+"lines": [
+3359,
+3366
+],
+"sha256": "f8c26ac16659144f28f101747d8b6896874ca5baecd86d02d77bdfadf525e1a5"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localTotalMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+3368,
+3394
+],
+"sha256": "632a98db2b83c7ac262f6bd8f7e2f5ee9c7d4cfbdf8212c35ac1b4d69df0fb10"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedRotation_iterate_coe"
+],
+"class": "move",
+"lines": [
+3396,
+3402
+],
+"sha256": "636cdd30cca70a4d64aae64652e5019de9b8b6eca2b887fc2b7a7b38001605f8"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.localTotalMap_smul"
+],
+"class": "move",
+"lines": [
+3404,
+3433
+],
+"sha256": "9be772bb9c42c7ee40a216de9880d27401d3826280efe4817db1eb431c917004"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap"
+],
+"class": "move",
+"lines": [
+3435,
+3439
+],
+"sha256": "1e541ab83d431f6911fbbeb34bd1bf84754a46fe6238ba9006d24896e03e6c1f"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_base"
+],
+"class": "move",
+"lines": [
+3441,
+3449
+],
+"sha256": "77b244c8bc8e6310ac78b76983a8a6154d1f2768eb4f378db55a4bb84834af83"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_smul"
+],
+"class": "move",
+"lines": [
+3451,
+3463
+],
+"sha256": "6f6b73d5e1ae56aac9cfa7ca4cd4fbf5e4c19cbf6d51702b5f2f54110b8883ee"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+3465,
+3482
+],
+"sha256": "51217f6bcb20af2b6e0d8a3b489916e31a102be4946f3f9895544bd6276bd8de"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularOverlap"
+],
+"class": "move",
+"lines": [
+3484,
+3491
+],
+"sha256": "dafa509ed9ac7329998c2fef5b47c9ca8ef968f650d09cbdca4519ee9c2dc465"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularOverlap_mem"
+],
+"class": "move",
+"lines": [
+3493,
+3501
+],
+"sha256": "b970e8073eeb6453eff6ec9b5f09a7e3681eaaab50b151e5aeb4713469fd5496"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_mem_overlap"
+],
+"class": "move",
+"lines": [
+3503,
+3510
+],
+"sha256": "328992fe4867e40b9d0caeb81a008fbc229a8eb32a5804a927855cf47ee2508d"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_range"
+],
+"class": "move",
+"lines": [
+3512,
+3538
+],
+"sha256": "9bca6db06dca85491db915d2c8a8b2f8ac357ce60c40148092156a5442f5296d"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMap_eq_iff"
+],
+"class": "move",
+"lines": [
+3540,
+3565
+],
+"sha256": "5b5c0f4c3df3261ff3fed88cfc188876e47b7ac396d4e486c34ff70b86df4156"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMapToOverlap"
+],
+"class": "move",
+"lines": [
+3567,
+3572
+],
+"sha256": "4faadefeb7f3289a9d3599c98b844d5ba1a26ceebaf393bb3d580435910272d8"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMapToOverlap_surjective"
+],
+"class": "move",
+"lines": [
+3574,
+3584
+],
+"sha256": "e869ee8031db66fa15212de260625d7c95312fbd8e0ae99e0ae0139436dd1dc2"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalToOverlap"
+],
+"class": "move",
+"lines": [
+3586,
+3597
+],
+"sha256": "0e3aea501030adb7bc28dc25ea504ad17a0b56a49bcfffbd400114c42a192d89"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalToOverlap_injective"
+],
+"class": "move",
+"lines": [
+3599,
+3610
+],
+"sha256": "61ba3ab79fb7c659cad6a894b13c3168dd0efef7d685aa5e8d63d23c9e765203"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalToOverlap_surjective"
+],
+"class": "move",
+"lines": [
+3612,
+3620
+],
+"sha256": "9bfb277d55b5ee4bc3f5d87ac202979e35b33b4117b6d87bd2f611b27a44eae9"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalToOverlap_bijective"
+],
+"class": "move",
+"lines": [
+3622,
+3627
+],
+"sha256": "7c574d19d9fff066f564c2cfe92ca4fa22aa3beacbb83e57a338e157d5c4f698"
+},
+{
+"names": [
+"Elliptic.LogGauge.sectionMap_formula_of_exponential"
+],
+"class": "keep",
+"lines": [
+3629,
+3637
+],
+"sha256": "722666f410fe079989f640f75d981d5f92fee77ba05c0b8ab616ea3d34fb0485"
+},
+{
+"names": [
+"Elliptic.LogGauge.gaugeMap_project_of_exponential"
+],
+"class": "keep",
+"lines": [
+3639,
+3648
+],
+"sha256": "df510ec387be2966a82e6e6c73b029b2b3f6d195c2bb52c4879caeada5c98c16"
+},
+{
+"names": [
+"Elliptic.LogGauge.mainFillingToTautologicalBiholomorph"
+],
+"class": "move",
+"lines": [
+3650,
+3657
+],
+"sha256": "af250754067261e0aa291937c75f811c359b5be8116dfb8ad50b0ff2e53d8483"
+},
+{
+"names": [
+"Elliptic.LogGauge.mainFillingToTautologicalBiholomorph_base"
+],
+"class": "move",
+"lines": [
+3659,
+3664
+],
+"sha256": "3662c62528ce51452a95ee989f37faa0991c46efcea154b9120fb1e6ab52b122"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularMapToOverlap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+3666,
+3679
+],
+"sha256": "580c6818cb2974db0a638244f82c5b6d56dcfee6c5492ead2b6c48e13cb8db2c"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalToOverlap_isLocalDiffeomorph"
+],
+"class": "move",
+"lines": [
+3681,
+3705
+],
+"sha256": "5538e292bd729cbb7bdf915a7fe5755cc7275dec9dcfeef245ad019404f4462a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalOverlapBiholomorph"
+],
+"class": "move",
+"lines": [
+3707,
+3721
+],
+"sha256": "a00d92e9b0ce3d09fa5dc7cacbda1201b4953acd2f46eefbed40d0f159056b3a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalOverlapBiholomorph_project"
+],
+"class": "keep",
+"lines": [
+3723,
+3732
+],
+"sha256": "bafef9e5827a2b80a85b7e20d7b0219ed74413a180355f4d2131ed4f8f7c9f71"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.tautologicalOverlapBiholomorph_coordinate"
+],
+"class": "move",
+"lines": [
+3734,
+3753
+],
+"sha256": "242b0c451af9990fe86dfddb6d9d84a16764263fd14f3416ccfaca6c25c81a8e"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.MainFillingStar"
+],
+"class": "move",
+"lines": [
+3755,
+3759
+],
+"sha256": "b6c124497bd702413e9926e0ae21f6d4dbf5e30da8e8a2c73a4b3b82cb00e93a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingBiholomorph"
+],
+"class": "move",
+"lines": [
+3761,
+3776
+],
+"sha256": "c67e8e04c2040857579b2e71fa5d1ce6a19af8ec2d11383807c287dddd33d461"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingBiholomorph_coordinate"
+],
+"class": "move",
+"lines": [
+3778,
+3795
+],
+"sha256": "c2e5bbcea36edc1baa7d30caddf614f02277475aba8dbbec4ae539cadd907258"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularCompactProjection"
+],
+"class": "move",
+"lines": [
+3797,
+3803
+],
+"sha256": "a18951698e73a5442d42b62590098ad047c87f158b2c2bfc38448817977ecf92"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingBiholomorph_base"
+],
+"class": "move",
+"lines": [
+3805,
+3825
+],
+"sha256": "de98a362434d1a5ccb5208d0bcb2c60649e0e70bed5f9495c68f8bbe26616635"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.mainFillingStar_nonempty"
+],
+"class": "move",
+"lines": [
+3827,
+3836
+],
+"sha256": "705e2552221c15f44b6990fe12b470a218684799b8593c99a0907a05e303689a"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularOverlap_nonempty"
+],
+"class": "move",
+"lines": [
+3838,
+3843
+],
+"sha256": "7e776b20cbf7548a3245893be00b93c5fdd5f122422ced17ec158508cc5ed0cf"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.piece_nonempty"
+],
+"class": "move",
+"lines": [
+3845,
+3854
+],
+"sha256": "eda3bd0c60d1bb555f6184d07fde98acfe5bff629baf71403cd7d56d32e634ad"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.regularOverlap_mem_iff_compactifiedChart"
+],
+"class": "move",
+"lines": [
+3856,
+3864
+],
+"sha256": "16c6268169fc86bcea5d57153bd3add958b225c4c374693c516218fc2665d8ba"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial"
+],
+"class": "move",
+"lines": [
+3866,
+3884
+],
+"sha256": "e2c047dbb5eb2d056ce6f00a84a0a4457bf4d6d34acbfd378056364013587eb8"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_source"
+],
+"class": "move",
+"lines": [
+3886,
+3901
+],
+"sha256": "26c357a144eb4eaf2ea1c28d1e6ea148a8b73ce97ee92a947adc4eb0aad4bb3b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_target"
+],
+"class": "move",
+"lines": [
+3903,
+3916
+],
+"sha256": "32b10c9ce3fbedb5feb65efc03b8deeff24ba4e41f3f8ff1fd9d52fa9222c71d"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_apply"
+],
+"class": "move",
+"lines": [
+3918,
+3938
+],
+"sha256": "83bb156ae7ae15f5fea2dae6206bff9e6b8641518bf43e65b1640a565dd1decc"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_base"
+],
+"class": "move",
+"lines": [
+3940,
+3958
+],
+"sha256": "04ee41ffa8cddf5825208723fa481a7e57b50e133619ed10f9005b40f3f71589"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_coordinate"
+],
+"class": "move",
+"lines": [
+3960,
+3980
+],
+"sha256": "6db2d24faaee5353ef303e67d4c62f03ce4f50ab65a66d2947076fbc1c1fe5ef"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.puncturedFillingPartial_symm_coordinate"
+],
+"class": "move",
+"lines": [
+3982,
+4005
+],
+"sha256": "af8ec2a2a02655d6474b136ac1bd594664bc649a4584f9d0400ebb26784d1470"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap"
+],
+"class": "move",
+"lines": [
+4007,
+4021
+],
+"sha256": "a4869b42bedfe0c8f00c3e235603f841edba23b67eb03ccc386d777d0b3cf945"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_apply"
+],
+"class": "move",
+"lines": [
+4023,
+4029
+],
+"sha256": "9dee57895cc6391de8cd024aa63641f96dc7edea0ff0353a8b44205e2c3ec8a9"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_source"
+],
+"class": "move",
+"lines": [
+4031,
+4049
+],
+"sha256": "5e5d9fa30d6cf29b7d8c3f73e9be8035b23b00c4d11d981df1e3d1ba44c8b798"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_mem_source"
+],
+"class": "move",
+"lines": [
+4051,
+4057
+],
+"sha256": "d054c1579889c6bcb12ea62ec7d4272ab6ae76f3069cdc7fc4105c19f97a5b2b"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_apply_mainStar"
+],
+"class": "keep",
+"lines": [
+4059,
+4066
+],
+"sha256": "2217c2bfc2052f7040b863dfb7f4e24318cbc3839b96f62e2363b0aab6d276aa"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_target"
+],
+"class": "move",
+"lines": [
+4068,
+4110
+],
+"sha256": "9c1f9a01cf3c66eb8d9e521265b04d1ac5dd4835f87ba3c71230b2c4694b0560"
+},
+{
+"names": [
+"SpecialPeriods.EllipticFilling.smallOverlap_base"
+],
+"class": "move",
+"lines": [
+4112,
+4124
+],
+"sha256": "5c7113a32fc1993a3ec1a9c05299a70283791caf610c027f5cdd227acb6b26f1"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticOverlap"
+],
+"class": "move",
+"lines": [
+4126,
+4135
+],
+"sha256": "6364fa44e4e059ca6b4688d3cedef125caf4a49da77bf9be61bd35b617ce7660"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticOverlap_source"
+],
+"class": "move",
+"lines": [
+4137,
+4146
+],
+"sha256": "e6fd61b60f898ca2a94e018aa6e8cdc4705558fe814e3ce933b2c9777e6f8e1b"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticOverlap_target"
+],
+"class": "move",
+"lines": [
+4148,
+4158
+],
+"sha256": "fcdcd4ab77494f20050e2785caa13b03defa671b31623b51c30e9308a9317c65"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticOverlap_base"
+],
+"class": "move",
+"lines": [
+4160,
+4169
+],
+"sha256": "ea8c79a66a2b659e99ced0d3ec613f0f88cc27f27c241a6a2b48dc9dabd07b9c"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localOverlap"
+],
+"class": "move",
+"lines": [
+4171,
+4179
+],
+"sha256": "bf03f268af4618601a7ccfa7f08e07ab650820904db315f9c340e0705fc5a8cf"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localOverlap_source"
+],
+"class": "move",
+"lines": [
+4181,
+4190
+],
+"sha256": "1e6d8c45e93bd16a65c5b2ec83d09a4be60b3dabcfa911620596ba2acf79bb82"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localOverlap_target"
+],
+"class": "move",
+"lines": [
+4192,
+4201
+],
+"sha256": "8c3e921b6907f507ffd0410d577a7495998370bda969dbfff231e0b076028868"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localOverlap_base"
+],
+"class": "move",
+"lines": [
+4203,
+4210
+],
+"sha256": "b63c63b9606b58883cb541f2ae7617c5fb43ab0b9f3f1f4a8bb214a1a5aa1551"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.gluingStar"
+],
+"class": "move",
+"lines": [
+4212,
+4226
+],
+"sha256": "429bad317bc6dec972f077ac045ed2872c3f8d1773a7991767057f3ae44fa8cc"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.gluingData"
+],
+"class": "move",
+"lines": [
+4228,
+4232
+],
+"sha256": "1bf6b2d3b64192a69b50eb0eb27242dfb8006bf1709922b889a5c36e7232c164"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.gluingData_transition_holomorphic"
+],
+"class": "move",
+"lines": [
+4234,
+4241
+],
+"sha256": "a703cb6f9d401887fb4da8f12d9a2d9ac6925d369f0d3c1c9edf7472776e3615"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.gluingData_localProjection_proper"
+],
+"class": "keep",
+"lines": [
+4243,
+4247
+],
+"sha256": "a0d1ace96b0ffcd1df73c9dc6869924064099d61b259382b1036cb6caeb912d7"
+},
+{
+"names": [
+"ThreefoldGluing.Data.restrictedProjection_eq"
+],
+"class": "keep",
+"lines": [
+4249,
+4255
+],
+"sha256": "009bec0763d1df5e1a83524da010708d48403e0e7ab64162a575305ce2e3201b"
+},
+{
+"names": [
+"ThreefoldGluing.Data.restrictedProjection_proper"
+],
+"class": "keep",
+"lines": [
+4257,
+4261
+],
+"sha256": "d70d18c81b629499db5c3b99359c4808a3df3853db4e32ed4416816ae452810d"
+},
+{
+"names": [
+"ThreefoldGluing.Data.projection_fibre_eq_localImage"
+],
+"class": "keep",
+"lines": [
+4263,
+4283
+],
+"sha256": "cb4f94a3a1da0e56496cc4602a12ca442ae3500c6171988df0122bb4f987fbf9"
+},
+{
+"names": [
+"ThreefoldGluing.Data.projection_fibre_compact"
+],
+"class": "keep",
+"lines": [
+4285,
+4292
+],
+"sha256": "71ee2c9edda50bb6d870d3289e2570370892684321b77a47ae4b4823b75de15b"
+},
+{
+"names": [
+"ThreefoldGluing.Data.projection_proper"
+],
+"class": "keep",
+"lines": [
+4294,
+4301
+],
+"sha256": "374722c43af790d5a4e13ac79dc775bfb183c5d1d441500c7fe997a6b2e76226"
+},
+{
+"names": [
+"ThreefoldGluing.Data.compactSpace"
+],
+"class": "keep",
+"lines": [
+4303,
+4309
+],
+"sha256": "f7d32acea061141e6a238faf0847f762af20723a2a4f3fa0157e994a5ef3a955"
+},
+{
+"names": [
+"ThreefoldGluing.Data.secondCountableSpace_of_compactBase"
+],
+"class": "keep",
+"lines": [
+4311,
+4326
+],
+"sha256": "4154f290babad25e03b937216f0304bebcfc6585cf184b6d0c59b33a7f0c62ab"
+},
+{
+"names": [
+"ThreefoldGluing.Data.Compatible"
+],
+"class": "keep",
+"lines": [
+4328,
+4330
+],
+"sha256": "6cbab167e4b7ad7c598b024c854e159d7bf02c8f1aa323b2f1d9f29ecef5c796"
+},
+{
+"names": [
+"ThreefoldGluing.Data.descend"
+],
+"class": "keep",
+"lines": [
+4332,
+4334
+],
+"sha256": "17ee9099318e3203d873855c2aaf0d444edeaa18ad9774d8bb838d1ad80beac4"
+},
+{
+"names": [
+"ThreefoldGluing.Data.descend_inclusion"
+],
+"class": "keep",
+"lines": [
+4336,
+4344
+],
+"sha256": "ac719f66ad7cabb0f72699f0d4fa66a2a3efa6b0f5485fae680f2bd052fb4163"
+},
+{
+"names": [
+"ThreefoldGluing.Data.liftedPatch"
+],
+"class": "keep",
+"lines": [
+4346,
+4348
+],
+"sha256": "ff4740370dfdf7d18cfef93061e128d09704e319fee887224373f437f135a612"
+},
+{
+"names": [
+"ThreefoldGluing.Data.patchHomeomorph_symm_eq_parametrization"
+],
+"class": "keep",
+"lines": [
+4350,
+4355
+],
+"sha256": "8620b88864d79e3802afe2f84475bb1cff44cf61f01a62a49c704e5abb897c22"
+},
+{
+"names": [
+"ThreefoldGluing.Data.patchBiholomorph"
+],
+"class": "keep",
+"lines": [
+4357,
+4392
+],
+"sha256": "876c7a9f274551a2d7fe5d4db9e9da87124c395f3efc647391265447ebd1908b"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.Space"
+],
+"class": "keep",
+"lines": [
+4394,
+4400
+],
+"sha256": "d057796a3eb54d6479246327b2dda350ffbcaef314ed568f9ab6da230a33fd64"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.chartedSpace"
+],
+"class": "keep",
+"lines": [
+4402,
+4409
+],
+"sha256": "cb125661fc25f0f30fc9c6c46730e508c5075fbf2139c19241b00245fe69ea81"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.projection"
+],
+"class": "keep",
+"lines": [
+4411,
+4419
+],
+"sha256": "6c2976e69eae730bc231dbb747c287d16ad07a68563de137e3d196d0fba7b488"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.projection_proper"
+],
+"class": "keep",
+"lines": [
+4421,
+4428
+],
+"sha256": "1c9911f0c8e558cbba19f993bcdf279437c7d45e1957fea26596d1ecd925b3b9"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_compact"
+],
+"class": "keep",
+"lines": [
+4430,
+4437
+],
+"sha256": "8256d81fc39ff273217c410aac1d7cbee9b983403ccf6f1909954043c8e1fe9d"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_t2Space"
+],
+"class": "keep",
+"lines": [
+4439,
+4446
+],
+"sha256": "b1ebb95ee28713272f9b70e8a6dbbca19db29b207600b1ce8d9eae4a0e96d54a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_secondCountable"
+],
+"class": "keep",
+"lines": [
+4448,
+4455
+],
+"sha256": "887f34e96b8555d9b3bdb56395442d891e7c7d5619478a24593d10ee009adc04"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_isManifold"
+],
+"class": "keep",
+"lines": [
+4457,
+4465
+],
+"sha256": "801a5b4a448e8b0eea2770f979dff907e8487f62658009d3591cd95d7beeaa6e"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_nonempty"
+],
+"class": "keep",
+"lines": [
+4467,
+4474
+],
+"sha256": "effef0b3e3320f166ff2e0d9bb036a0430b054e49d80fcb1784ccd9844f2df7c"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.projectionSphere"
+],
+"class": "keep",
+"lines": [
+4476,
+4483
+],
+"sha256": "6c1e280b06f981c07674685e3ce6fb09fd2e3b93b6fd1214381efb1f6f483229"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.inclusion"
+],
+"class": "keep",
+"lines": [
+4485,
+4492
+],
+"sha256": "8387ddff86d4bcd0e285b801e44ac5b1b198984df22d226ed8461467acdec6d1"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.inclusion_openEmbedding"
+],
+"class": "keep",
+"lines": [
+4494,
+4502
+],
+"sha256": "a834c89881871be0bbb5cac1090bdac2068284c32184d9ba4fd10b17ca55ab50"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.inclusion_holomorphic"
+],
+"class": "keep",
+"lines": [
+4504,
+4513
+],
+"sha256": "b7012a4ef59786665f8da298b06374dae67fd4c06c74a42995dd9df47a80f0f8"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.projection_inclusion"
+],
+"class": "keep",
+"lines": [
+4515,
+4524
+],
+"sha256": "19adcdfd9d05f043f542a3d3e9389df6e70a0a4c2a614b94adbe71105108a893"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.inclusion_range"
+],
+"class": "keep",
+"lines": [
+4526,
+4536
+],
+"sha256": "95ff4fcd13913a8072496fb71cf44ed463b523f0e5cffc35b5dca0aa84039e0c"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.liftedPatch"
+],
+"class": "keep",
+"lines": [
+4538,
+4545
+],
+"sha256": "34aac16e3cab4c2936e576e16b5106e5a33163ee454e930bcc9595a3050995a6"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.patchBiholomorph"
+],
+"class": "keep",
+"lines": [
+4547,
+4556
+],
+"sha256": "f0c845bdbefe33cc681cb1e612aafd638d6010274c2bea54127bb438f3ff6bee"
+},
+{
+"names": [
+"retraction_leftInverse"
+],
+"class": "keep",
+"lines": [
+4558,
+4560
+],
+"sha256": "682b1d6bf60da98c0ceb6d5a86fce4561f6cac26d92307ceb2fc77cf3aeff15b"
+},
+{
+"names": [
+"retractionHomotopyEquiv"
+],
+"class": "keep",
+"lines": [
+4562,
+4569
+],
+"sha256": "6afc998b36f282615d53f67b925f7836d853d6e3cff5955190fa3589b76c7025"
+},
+{
+"names": [
+"Elliptic.discRadial"
+],
+"class": "keep",
+"lines": [
+4571,
+4580
+],
+"sha256": "d1dacbd7a318c0148dc6f4fe9bf4ebec6df9133b162270a177fc63e07287f378"
+},
+{
+"names": [
+"Elliptic.discRadial_continuous"
+],
+"class": "keep",
+"lines": [
+4582,
+4586
+],
+"sha256": "ed810729ebcb92c47c88a63a6300c6298dcc8697eec3b2b12f14bde8c10c7ffe"
+},
+{
+"names": [
+"Elliptic.discRadial_zero"
+],
+"class": "keep",
+"lines": [
+4588,
+4591
+],
+"sha256": "145c42e736b228c211833007ade7b38d4b296643f679d8914d1068ec57318aaf"
+},
+{
+"names": [
+"Elliptic.discRadial_one"
+],
+"class": "keep",
+"lines": [
+4593,
+4596
+],
+"sha256": "6da11046dc20b10dfbc504fd6d6bbbc513beef13b2772ee2aaaea6bc4300185f"
+},
+{
+"names": [
+"Elliptic.discRadial_discZero"
+],
+"class": "keep",
+"lines": [
+4598,
+4601
+],
+"sha256": "0cf5eb998840c87188ae0fbb2f3fb048ee272c46902059e7dc0504d5ff43d42e"
+},
+{
+"names": [
+"Elliptic.discRadial_familyRotation"
+],
+"class": "keep",
+"lines": [
+4603,
+4614
+],
+"sha256": "075e3f9194c62f62b22408864e23c43b6bca4f7ef52644bd2d4eb176a8c68f7c"
+},
+{
+"names": [
+"Elliptic.discRadial_familyRotation_iterate"
+],
+"class": "keep",
+"lines": [
+4616,
+4622
+],
+"sha256": "6abea96b5ccf26761d7b5709e0bb07c67f05a8ee80542b0f2455742eb2a35f38"
+},
+{
+"names": [
+"Elliptic.familyRadial"
+],
+"class": "keep",
+"lines": [
+4624,
+4625
+],
+"sha256": "a2b9eba648cb1e7f400aad2c4ef24f79ff23738a592c72dcd11cce1029269775"
+},
+{
+"names": [
+"Elliptic.familyRadial_continuous"
+],
+"class": "keep",
+"lines": [
+4627,
+4630
+],
+"sha256": "38e9563b26d386cd248e2a89e83c2aa19584a1f693fd28e7ef9eb0719eee4338"
+},
+{
+"names": [
+"Elliptic.familyRadial_zero"
+],
+"class": "keep",
+"lines": [
+4632,
+4634
+],
+"sha256": "5e21a8af36b659dc9a6e63600f7bfffeecf37a32997319bcc82e305985c0a0b0"
+},
+{
+"names": [
+"Elliptic.familyRadial_one"
+],
+"class": "keep",
+"lines": [
+4636,
+4638
+],
+"sha256": "0899a680c5e8b2c23bd13b431d211b9c0b4602d0a4c91d13f05080ffd717ead8"
+},
+{
+"names": [
+"Elliptic.familyRadial_fixed"
+],
+"class": "keep",
+"lines": [
+4640,
+4642
+],
+"sha256": "74d2019cb1809d77449bef9b30c21358d34bc6a012c1d93622e6742863031841"
+},
+{
+"names": [
+"Elliptic.familyRadial_equivariant"
+],
+"class": "keep",
+"lines": [
+4644,
+4650
+],
+"sha256": "9eb63f26d3a403f0bb598498be5adc8495a8024ce33354719734166e54a7f9a5"
+},
+{
+"names": [
+"Elliptic.fillingRadial"
+],
+"class": "keep",
+"lines": [
+4652,
+4659
+],
+"sha256": "b1c81e27960d112f79f11082ed4798dfc40a9248925c5b2b439500bca512f9dd"
+},
+{
+"names": [
+"Elliptic.fillingRadial_fillingQuotient"
+],
+"class": "keep",
+"lines": [
+4661,
+4666
+],
+"sha256": "af5155ae77c2659ebe968a0cbe518fb1c01640d1018ae9e508d79d92a9dc270d"
+},
+{
+"names": [
+"Elliptic.fillingRadial_continuous"
+],
+"class": "keep",
+"lines": [
+4668,
+4672
+],
+"sha256": "50a66c727113706a999edd1cdae6ed9dec3aaadc918d0de553faf742c6445629"
+},
+{
+"names": [
+"Elliptic.fillingRadial_zero"
+],
+"class": "keep",
+"lines": [
+4674,
+4678
+],
+"sha256": "bf844d9b8348273237ebb7589e3fc0f3fee4b21182e8ef4146ca524462c6ba53"
+},
+{
+"names": [
+"Elliptic.fillingRadial_one_mem_central"
+],
+"class": "keep",
+"lines": [
+4680,
+4685
+],
+"sha256": "2db231b430a8654403f2b2a13ba33dc1a8b8397b6acc743abf72af774c3dc749"
+},
+{
+"names": [
+"Elliptic.fillingRadial_fixed"
+],
+"class": "keep",
+"lines": [
+4687,
+4693
+],
+"sha256": "6d5c499e1c1a227206d74f404004e3f9065f2eb6f32e6c9c31ed74afff1e4d21"
+},
+{
+"names": [
+"Elliptic.fillingCentralSubtypeInclusion"
+],
+"class": "keep",
+"lines": [
+4695,
+4697
+],
+"sha256": "0a63a61348b296f820bb88ace5faffbe7e8dd0b7a53dd508f12e7186015a9a97"
+},
+{
+"names": [
+"Elliptic.fillingCentralRetraction"
+],
+"class": "keep",
+"lines": [
+4699,
+4702
+],
+"sha256": "3b2862be7f7481b57b99661fefb61b2ba6f5dd00a11b69d69d89f5d5cebea0c8"
+},
+{
+"names": [
+"Elliptic.torusFibreMap"
+],
+"class": "keep",
+"lines": [
+4704,
+4706
+],
+"sha256": "d5f42f8bf229597285fae8197bb20e76731439c96ba5d824dd745160d3c3fbaf"
+},
+{
+"names": [
+"Elliptic.torusFibreMap_holomorphic"
+],
+"class": "keep",
+"lines": [
+4708,
+4713
+],
+"sha256": "aa25adf823c3b6f354858b211ca5d16b3a2c458a3d7674cb35e6b57701e29483"
+},
+{
+"names": [
+"Elliptic.torusFibreMap_continuous"
+],
+"class": "keep",
+"lines": [
+4715,
+4717
+],
+"sha256": "7cee10ee122152f956a35baf736c4a75d6542f292794fd6e5502124fc04c7f56"
+},
+{
+"names": [
+"Elliptic.fillingProjection_torusFibreMap"
+],
+"class": "keep",
+"lines": [
+4719,
+4723
+],
+"sha256": "fb8e62759103107aa2e316e06e1e27ec7ae791bfcc7460855ce75e1b1f4bee0d"
+},
+{
+"names": [
+"Elliptic.range_torusFibreMap"
+],
+"class": "keep",
+"lines": [
+4725,
+4750
+],
+"sha256": "c7a375925a122145d231334e535cb19ad73edf182298be794b7d99941bbe5b74"
+},
+{
+"names": [
+"Elliptic.fillingProjection_fibre_connected"
+],
+"class": "keep",
+"lines": [
+4752,
+4757
+],
+"sha256": "0383cec3f49ed1afd8d41e36d4360afc082e16b3920b0e66581534f20d8bbd4b"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingHomeomorph"
+],
+"class": "keep",
+"lines": [
+4759,
+4762
+],
+"sha256": "07cec9c7d25415cdb01c85a84f24c0c265de4107354aae827bfe930f815f2e2f"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.projection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4764,
+4767
+],
+"sha256": "0a9b75e811ab3e689d6164443e47136f1d0ca6f553937d149ed73de144195c17"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingRadial"
+],
+"class": "keep",
+"lines": [
+4769,
+4772
+],
+"sha256": "886874d815b02f41b0bb48b7b96add6a88f6a9b894391d29bf87e2ed31de53fd"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingRadial_quotient"
+],
+"class": "keep",
+"lines": [
+4774,
+4780
+],
+"sha256": "5202345f8ff1797795c8bd26ace8da038e9583d0d9305a5c764112023adc9827"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingRadial_continuous"
+],
+"class": "keep",
+"lines": [
+4782,
+4785
+],
+"sha256": "67b9984fe5565e2ad61239e4c66b261e7008d90b4fdfeeb5e343c6746747ccdb"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingRadial_zero"
+],
+"class": "keep",
+"lines": [
+4787,
+4791
+],
+"sha256": "3295a9e1f95e18763f3a58712aae45207f4d728cbd4804df3773d982eb079e2e"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingRadial_fixed"
+],
+"class": "keep",
+"lines": [
+4793,
+4797
+],
+"sha256": "3adf75206e1da54ce72dce21bdc98bc299398322ef27b8e79cc1f6519c9bc9f3"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingCentralSubtypeInclusion"
+],
+"class": "keep",
+"lines": [
+4799,
+4802
+],
+"sha256": "190cb1f83b6adcdb0db9437698aeb335e2353749de580f1d18f1afc902809689"
+},
+{
+"names": [
+"Elliptic.Equivariant.Data.fillingCentralRetraction"
+],
+"class": "keep",
+"lines": [
+4804,
+4807
+],
+"sha256": "14e8e2207ae8575acb07eb501e7a4121099568c8c3ee7eda4cf03ba16494d7bc"
+},
+{
+"names": [
+"FibreTopology.restrictPreimageFibreHomeomorph"
+],
+"class": "keep",
+"lines": [
+4809,
+4829
+],
+"sha256": "4590620f6578528fee21ddf312f9d0c72fe93bf04c800ac97a11e2dd6dd6d8e5"
+},
+{
+"names": [
+"FibreTopology.restrictPreimage_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4831,
+4836
+],
+"sha256": "78a34fa490e063a2cf9c828b920da94d61efa1e7167d6becb9496c9b7e1c9610"
+},
+{
+"names": [
+"FibreTopology.preimage_singleton_comp_injective"
+],
+"class": "keep",
+"lines": [
+4838,
+4841
+],
+"sha256": "c24a246147e8d3912a6eb58a495dccd2ef00d51d3197aa584cd8aef8fd27a37a"
+},
+{
+"names": [
+"FibreTopology.fibre_isConnected_comp_injective"
+],
+"class": "keep",
+"lines": [
+4843,
+4847
+],
+"sha256": "c2e50f370a04ebbccc988f6888706473e530b5b1e314442106023aa74a54d31d"
+},
+{
+"names": [
+"FibreTopology.fibre_isConnected_comp_homeomorph"
+],
+"class": "keep",
+"lines": [
+4849,
+4853
+],
+"sha256": "16cfb5712404f477809b026611d004252f4309e308ed082bbe951c5f83aeef00"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialRegularFamilyProjection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4855,
+4879
+],
+"sha256": "49763693915dbecde9f97935fcb45afd33b9e778ce04b0362be4d48d8f9d6b3a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceCoordinate_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4881,
+4900
+],
+"sha256": "70b5fea772ebc056510f70d1ba190249bc18ecc9d6dee468da7064127af14b1e"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialCuspPieceProjection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4902,
+4916
+],
+"sha256": "c273d4d98dd7ee3cbaadb320b87da9ea22d9630917c6d7414f1e4080cd6784b5"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticPieceCoordinate_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4918,
+4943
+],
+"sha256": "ed63340b71211513144530fc19f28bd34abac8a4ec97020109c831bceb517eb3"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.specialEllipticPieceProjection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4945,
+4964
+],
+"sha256": "b0bdd7bcb03cf6a176daefeb874476519d370fb66ccd76c155763c47a176c889"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.localProjection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4966,
+4975
+],
+"sha256": "f01fb4aa86d7f78d3fa91fb44fbe7911abaeb89ab6f9ef5a74e56c956004f9b2"
+},
+{
+"names": [
+"ThreefoldGluing.Data.projection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+4977,
+4984
+],
+"sha256": "def71ea4039abafe4ab9d63c7f6e5d476aad3809677e1c77d941c6309acd4508"
+},
+{
+"names": [
+"ThreefoldGluing.Data.projection_surjective_of_connected_fibres"
+],
+"class": "keep",
+"lines": [
+4986,
+4992
+],
+"sha256": "571c399723274b485dcaf6ed86e1a9a24d86bd85c22f69938ff1ace89cd45863"
+},
+{
+"names": [
+"ThreefoldGluing.Data.connectedSpace"
+],
+"class": "keep",
+"lines": [
+4994,
+5005
+],
+"sha256": "f869f46ca2503af8a5cf38d278243975de155040a73653d6239a8ccaa9666b69"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.gluingData_localProjection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+5007,
+5011
+],
+"sha256": "92dba81b19421a8ed66b7c6e3d2be58780fa5c0fb0219165fb58fa756670c47a"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.projection_fibre_isConnected"
+],
+"class": "keep",
+"lines": [
+5013,
+5017
+],
+"sha256": "64edc315ec1b90273979ad56f02b13c2faf2582ea359c08d5d07c05b579e32b3"
+},
+{
+"names": [
+"SpecialPeriods.Threefold.space_connected"
+],
+"class": "keep",
+"lines": [
+5019,
+5023
+],
+"sha256": "e7efb9aee575a268e7c28c4c4df26acaf6aaaa66ae4f6f3f57dbaa04236735e3"
+}
+]
+}
