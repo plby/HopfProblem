@@ -670,6 +670,35 @@ theorem determinant_period (n r : ℕ) (v : Fin r → (Fin n → ℤ)) (J : Fin 
   ext a b
   simp [Matrix.of_apply, coordMatrix, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
 
+/-! ## Naturality of the marking -/
+
+theorem marking_natural {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ)
+    (x : ExteriorAlgebra ℤ (Fin m → ℤ)) :
+    totalPullback (torusMap L) (marking m x) =
+      marking n (ExteriorAlgebra.map (Matrix.toLin' L.transpose) x) := by
+  have key : (totalPullback (torusMap L)).comp (markingHom m) =
+      (markingHom n).comp (ExteriorAlgebra.map (Matrix.toLin' L.transpose)) := by
+    apply ExteriorAlgebra.hom_ext
+    apply LinearMap.ext
+    intro v
+    simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply, AlgHom.comp_apply,
+      ExteriorAlgebra.map_apply_ι, markingHom_generator, totalPullback_of, Matrix.toLin'_apply]
+    exact congrArg _ (characterClass_natural L v)
+  exact AlgHom.congr_fun key x
+
+theorem gradedMarking_natural {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (r : ℕ)
+    (x : ⋀[ℤ]^r (Fin m → ℤ)) :
+    pullback (torusMap L) r (gradedMarking m r x) =
+      gradedMarking n r (exteriorPower.map r (Matrix.toLin' L.transpose) x) := by
+  have key : (pullback (torusMap L) r).comp (gradedMarkingHom m r) =
+      (gradedMarkingHom n r).comp (exteriorPower.map r (Matrix.toLin' L.transpose)) := by
+    apply exteriorPower.linearMap_ext
+    refine AlternatingMap.ext fun v => ?_
+    simp only [LinearMap.compAlternatingMap_apply, LinearMap.comp_apply, exteriorPower.map_apply_ιMulti]
+    rw [← orderedCup_gradedMarkingHom, ← orderedCup_gradedMarkingHom, orderedCup_natural]
+    rfl
+  exact LinearMap.congr_fun key x
+
 end SingularIntegralCohomology
 
 end

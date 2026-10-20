@@ -180,6 +180,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 15 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR019 / N19 — determinantal periods
+
+- Commit: `21eeba9f`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (1): `SingularIntegralCohomology.determinant_period`.
+- Notes: Pull back along ι_J, then the top-class period of an ordered cup of r characters is an alternating form with value 1 on the standard basis, hence the determinant (P041, AlternatingMap.eq_smul_basis_det). Helper: orderedCup_top_period.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

@@ -23,14 +23,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR016 / N16 positive top cup period — `9deb2a34`
 - TR017 / N17 integral Kronecker matrix — `99b9b642`
 - TR018 / N18 coherent exterior isomorphisms — `15533f5f`
+- TR019 / N19 determinantal periods — `21eeba9f`
 
 ## In progress
 
-- TR019
+- TR020
 
 ## Next
 
-TR020, TR021, TR022, TR023, TR024, TR025
+TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 
