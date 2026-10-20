@@ -96,7 +96,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
-  identity differential is the identity — absent from Lib/Mathlib, likely a return), B364–B381 (N38, N01i–j),
+  identity differential is the identity — absent from Lib/Mathlib, likely a return),
   B414–B429 (N42–N44: pullback of Ext-defined sheaf cohomology along arbitrary continuous maps
   and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
   Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
@@ -107,8 +107,10 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- N42–N44 (B414–B429) if feasible (large: pullback of Ext-defined sheaf cohomology along
-  arbitrary continuous maps); N37a–d, N37f as described above (likely returns).
+- In ledger order among the free nodes: B074–B075 (N07a–b), B086–B087 (N08e–f), B101–B105 (N10f,
+  N10h, N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+  pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
+  (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
@@ -122,4 +124,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Import deviations from the recorded lists (all noted in the receipt): FinitePointQuotients imports
   FiniteQuotientGeometry; FinitePointLattices imports CyclicIntegralAlgebra; FinitePointMappingTori
   imports FinitePointLattices instead of FinitePointCohomology (blocked); OrientedManifold does not yet
-  import CellularCohomology/FreeAction (created by N10h).
+  import CellularCohomology/FreeAction (created by N10h); FinitePointCharts imports FinitePointQuotients,
+  FinitePointManifolds, ChartedSpace/LocallyContractible, Normed/LocallyContractible instead of the
+  blocked FinitePointCohomology; StabilizerNeighborhood imports FreeProduct/Centralizer and
+  SpecialFunctions/Artanh; FinitePointPolyhedron imports only FinitePointLattices (PolytopeRadial does
+  not exist yet).
