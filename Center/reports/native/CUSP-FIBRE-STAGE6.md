@@ -470,3 +470,49 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   verbatim in the file); `#print axioms` of all 41 outputs within
   `[propext, Classical.choice, Quot.sound]` (`boundaryRay`, `boundaryCharacter`: `[propext]`)
   (`scratch/b07.log`).
+- Commits: 90a3a1c5, 80781700.
+
+### B08 — N08, exceptional normal lines, boundary classes and degree (PARTIAL; return recorded)
+
+- File: `Lib/Geometry/Toric/A2/Divisors.lean` (new, legacy header; imports the ledger's module,
+  `Model`, `Surface`, `Mathlib.Geometry.Manifold.VectorBundle.Tangent`,
+  `Mathlib.Analysis.SpecialFunctions.Complex.Circle`), imported from `Lib.lean`.
+- Outputs proved (33 of 55): `boundaryClass`, `intersectionMatrix`, `canonicalClass`,
+  `canonicalClass_square`, `exceptional_normal_transition`, `boundary_intersections`,
+  `normalClutching`, `normalClutching_degree` (by `coordinateH1_matrix_natural`),
+  `canonicalDivisorCycle`, `blowupJacobian`, `infinityJacobian`, `blowup_canonical_transition`,
+  `infinity_canonical_transition`, `NormalFibre`, `normalTangentTopology`, `normalBundleTopology`,
+  the structure `CPLineClutching` with its constructor and five fields, `CPLineClutching.transition`,
+  `unitCircleCoordinates` (`Fin 1 → AddCircle 1 ≃ AddCircle 1 ≃ Circle`), `unitCircleCoordinates_value`,
+  `CPLineClutching.loop` (the normalized inverse transition on the unit circle), `loop_value`,
+  `CPLineClutching.degree`, `CurvesTransverse`, `CanonicalFibre`, `surfaceCharacterDifferential`,
+  `HasCanonicalDivisor`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Divisors` — `Build completed successfully
+  (8756 jobs)`; probe `scratch/probe_N08.lean` re-elaborates the statements of the 33 outputs,
+  `#print axioms` all within `[propext, Classical.choice, Quot.sound]` (`scratch/b08.log`).
+- RETURN to Stage 1–3, node N08, `geometricIntersection_existsUnique` (and with it its
+  consumers in the node: `intersectionForm`, `intersectionForm_geometric`,
+  `intersectionForm_generators`, `intersectionForm_boundary`, `canonicalDivisor_geometric`).
+  The statement is true but not provable from the node's recorded predecessors (N01, N07) and Lib:
+  (1) uniqueness of a bilinear form on `H₂(S;ℤ)` with the geometric properties needs that the four
+  classes `surfaceGenerator` span `H₂(S;ℤ)`, which is the homology computation of N20, a
+  successor of N08; (2) existence needs, for *every* holomorphic embedding `c : ℙ¹ → S`, that the
+  form evaluates `[c]·[c]` to the clutching degree of the normal bundle and counts transverse
+  intersection points — the topological intersection theory of a closed oriented 4-manifold
+  (integral Poincaré duality, Lib's registered placeholder P-1, and the Thom isomorphism of the
+  normal bundle of an embedded surface, i.e. a tubular neighbourhood theorem), none of which is a
+  node of the decomposition or a sentence of the textbook (P010 uses the intersection form as
+  known). Proposed repair (for Stage 1–3): either a node establishing the intersection pairing of
+  `S` with these properties (with N20's spanning statement moved before it), or replacing
+  `GeometricIntersection` by the explicit form `diag(1,-1,-1,-1)` in the coordinates of N20.
+- Deferred, not returned (no obstacle in the statement; size): `normalBundleClutching` (a chart
+  independent choice of normal coordinate along a holomorphic embedding),
+  `normalBundleClutching_independent`, `exceptional_normal_bundle_transition`,
+  `exceptional_normal_bundle_clutching`, `exceptional_normal_bundle_degree`,
+  `line_normal_bundle_degree`, `GeometricIntersection` (its signature names
+  `normalBundleClutching`), `boundary_classes` and `canonicalDivisorCycle_formula` (the relations
+  `C₂ = H − E₁ − E₂`, … in `H₂(S)` need either N20's coordinates or explicit bounding chains),
+  `logarithmicCanonicalForm` (+ `_value`, `_divisor`), `pullbackAffineCanonicalForm` (+ `_value`,
+  `_divisor`, `_class`). None of the N08 outputs is used by name outside N08 except by N20/N21
+  (`canonicalClass`, `canonicalDivisorCycle`, `intersectionForm`, `intersectionMatrix`), so the
+  path to CF2 (N09–N17, N26–N39) is independent of the deferred and returned items.

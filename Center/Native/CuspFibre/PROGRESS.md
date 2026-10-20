@@ -41,6 +41,10 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - N07 `Lib/Geometry/Toric/A2/Surface.lean` (+ helper module `ChartTransition.lean`) — commits
   90a3a1c5 and the one titled 'parametrize the boundary curves and the generic line
   holomorphically'; all 41 outputs.
+- N08 `Lib/Geometry/Toric/A2/Divisors.lean` — PARTIAL, 33 of 55 (commit titled 'record the
+  numerical data of the blown-up plane and line bundle clutchings'); RETURN of
+  `geometricIntersection_existsUnique` and its five consumers to Stage 1–3 (receipt, B08); the
+  normal-bundle clutching block, `boundary_classes` and the canonical forms deferred.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
@@ -87,8 +91,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   `derivedStalkEvaluation_isIso_of_local_lift_kill`; `_closed` by uniqueness.
 
 ## Next (in this order; second seat)
-- N08 (`Lib/Geometry/Toric/A2/Divisors.lean`, 55 outputs), then N09, N10, … in ledger order;
-  N47 (amended, unfenced), N48 and the rest of N32 when reached.
+- The path to CF2 does not use N08 by name: N09 (`Normalization.lean`; the outputs used later are
+  `normalization`, `doubleLocus`, `D`, `doubleSphere`, `tripleP`, `tripleQ`), N10, N11, N12, …,
+  N17, N26–N31, N32 (rest), N33–N36, N38, N39; N47 (amended), N48 when reached.
 
 ## Next (first seat's plan, kept for reference)
 - N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest
