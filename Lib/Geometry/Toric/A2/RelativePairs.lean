@@ -589,4 +589,436 @@ theorem goodPairReducedEquiv_natural {X Y : Type} [TopologicalSpace X] [Topologi
   rw [← LinearMap.comp_apply, ← homologyLinearMap_comp, ← LinearMap.comp_apply,
     ← homologyLinearMap_comp, relativeReducedComparison_natural f A B hA.2.1 hB.2.1 h]
 
+/-! ### Collars -/
+
+section Collars
+
+variable {X : Type} [TopologicalSpace X]
+
+/-- An open neighbourhood `U` of `A` with a deformation `G` of `U` into `A` fixing `A`. -/
+def IsCollar (A U : Set X) (G : unitInterval × U → U) : Prop :=
+  IsOpen U ∧ A ⊆ U ∧ Continuous G ∧ (∀ u, G (1, u) = u) ∧ (∀ u, (G (0, u)).1 ∈ A) ∧
+    ∀ t (u : U), u.1 ∈ A → G (t, u) = u
+
+theorem goodPair_of_collar {A U : Set X} {G : unitInterval × U → U} (hcl : IsClosed A)
+    (hne : A.Nonempty) (hG : IsCollar A U G) : GoodPair A := by
+  obtain ⟨hU, hAU, hc, h1, h0, hfix⟩ := hG
+  refine ⟨hcl, hne, ⟨U, hU⟩, hAU,
+    ⟨fun u => ⟨(G (0, u)).1, h0 u⟩,
+      (continuous_subtype_val.comp (hc.comp (continuous_const.prodMk continuous_id))).subtype_mk _⟩,
+    fun a => Subtype.ext (by
+      show (G (0, ⟨a.1, hAU a.2⟩)).1 = a.1
+      rw [hfix 0 _ a.2]),
+    { toFun := G, continuous_toFun := hc, map_zero_left := fun u => rfl, map_one_left := h1 },
+    fun t a => hfix t ⟨a.1, hAU a.2⟩ a.2⟩
+
+/-- Collars descend along quotient maps whose only identifications lie over `A`. -/
+theorem collar_descend {Z : Type} [TopologicalSpace Z] {π : Z → X} (hπ : IsQuotientMap π)
+    {A : Set X} {B V : Set Z} {G : unitInterval × V → V} (hB : π ⁻¹' A = B) (hG : IsCollar B V G)
+    (hfib : ∀ z z', π z = π z' → z = z' ∨ π z ∈ A) :
+    ∃ (U : Set X) (G' : unitInterval × U → U), IsCollar A U G' := by
+  obtain ⟨hV, hBV, hc, h1, h0, hfix⟩ := hG
+  subst hB
+  have hsat : π ⁻¹' (π '' V) = V := by
+    ext z
+    refine ⟨?_, fun hz => ⟨z, hz, rfl⟩⟩
+    rintro ⟨v, hv, e⟩
+    rcases hfib v z e with rfl | hA
+    · exact hv
+    · exact hBV (show π z ∈ A from e ▸ hA)
+  have hUo : IsOpen (π '' V) := by rw [← hπ.isOpen_preimage, hsat]; exact hV
+  have hsec : ∀ w : π '' V, ∃ v : V, π v.1 = w.1 := fun w => by
+    obtain ⟨v, hv, e⟩ := w.2; exact ⟨⟨v, hv⟩, e⟩
+  have hcomp : ∀ t (v v' : V), π v.1 = π v'.1 → π (G (t, v)).1 = π (G (t, v')).1 := by
+    intro t v v' e
+    rcases hfib v.1 v'.1 e with h | hA
+    · rw [Subtype.ext h]
+    · have hA' : π v'.1 ∈ A := e ▸ hA
+      rw [hfix t v hA, hfix t v' hA']; exact e
+  let G' : unitInterval × π '' V → π '' V :=
+    fun p => ⟨π (G (p.1, (hsec p.2).choose)).1, _, (G _).2, rfl⟩
+  have hmemV : ∀ z : π ⁻¹' (π '' V), z.1 ∈ V := fun z => (Set.ext_iff.mp hsat z.1).mp z.2
+  have hg : ∀ t (v : V), G' (t, ⟨π v.1, v.1, v.2, rfl⟩) = ⟨π (G (t, v)).1, _, (G _).2, rfl⟩ := by
+    intro t v
+    exact Subtype.ext (hcomp t _ _ (hsec ⟨π v.1, v.1, v.2, rfl⟩).choose_spec)
+  refine ⟨π '' V, G', hUo, fun x hx => ?_, ?_, fun w => ?_, fun w => ?_, fun t w hw => ?_⟩
+  · obtain ⟨z, rfl⟩ := hπ.surjective x
+    exact ⟨z, hBV hx, rfl⟩
+  · refine (hπ.restrictPreimage_isOpen hUo).continuous_lift_prod_right ?_
+    have : (fun p : unitInterval × π ⁻¹' (π '' V) =>
+        G' (p.1, (π '' V).restrictPreimage π p.2)) =
+        fun p => ⟨π (G (p.1, ⟨p.2.1, hmemV p.2⟩)).1, _, (G _).2, rfl⟩ := by
+      funext p; exact hg p.1 ⟨p.2.1, hmemV p.2⟩
+    rw [this]
+    refine Continuous.subtype_mk (hπ.continuous.comp (continuous_subtype_val.comp (hc.comp ?_))) _
+    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  · apply Subtype.ext
+    show π (G (1, (hsec w).choose)).1 = w.1
+    rw [h1]; exact (hsec w).choose_spec
+  · show π (G (0, (hsec w).choose)).1 ∈ A
+    exact h0 _
+  · apply Subtype.ext
+    show π (G (t, (hsec w).choose)).1 = w.1
+    have hA : (hsec w).choose.1 ∈ π ⁻¹' A := by
+      show π _ ∈ A; rw [(hsec w).choose_spec]; exact hw
+    rw [hfix t _ hA]; exact (hsec w).choose_spec
+
+/-- Collars along a homeomorphism. -/
+theorem collar_homeomorph {Z : Type} [TopologicalSpace Z] (e : Z ≃ₜ X) {A : Set X} {B V : Set Z}
+    {G : unitInterval × V → V} (hB : e ⁻¹' A = B) (hG : IsCollar B V G) :
+    ∃ (U : Set X) (G' : unitInterval × U → U), IsCollar A U G' :=
+  collar_descend e.isQuotientMap hB hG fun _ _ h => Or.inl (e.injective h)
+
+/-- The product of a collar with a space. -/
+theorem collar_prod (T : Type) [TopologicalSpace T] {A U : Set X} {G : unitInterval × U → U}
+    (hG : IsCollar A U G) :
+    IsCollar (Prod.fst ⁻¹' A : Set (X × T)) (Prod.fst ⁻¹' U)
+      (fun p => ⟨((G (p.1, ⟨p.2.1.1, p.2.2⟩)).1, p.2.1.2), (G _).2⟩) := by
+  obtain ⟨hU, hAU, hc, h1, h0, hfix⟩ := hG
+  refine ⟨hU.preimage continuous_fst, fun x hx => hAU hx, ?_, fun u => ?_, fun u => h0 _,
+    fun t u hu => ?_⟩
+  · refine Continuous.subtype_mk (Continuous.prodMk (continuous_subtype_val.comp (hc.comp ?_))
+      (continuous_snd.comp (continuous_subtype_val.comp continuous_snd))) _
+    exact continuous_fst.prodMk ((continuous_fst.comp (continuous_subtype_val.comp continuous_snd)).subtype_mk _)
+  · apply Subtype.ext
+    show ((G (1, _)).1, u.1.2) = u.1
+    rw [h1]
+  · apply Subtype.ext
+    show ((G (t, _)).1, u.1.2) = u.1
+    rw [hfix t ⟨u.1.1, u.2⟩ hu]
+
+end Collars
+
+/-! ### Quotient pairs of compact Hausdorff spaces -/
+
+section CompactQuotient
+
+variable {X : Type} [TopologicalSpace X]
+
+instance compactSpace_quotientPair [CompactSpace X] (A : Set X) : CompactSpace (QuotientPair A) :=
+  inferInstanceAs (CompactSpace (Quotient _))
+
+theorem separate_quotientPair [NormalSpace X] [T1Space X] {A : Set X} (hA : IsClosed A) {x : X}
+    (hx : x ∉ A) (w : QuotientPair A) (hw : quotientProjection A x ≠ w) :
+    ∃ U V : Set (QuotientPair A), IsOpen U ∧ IsOpen V ∧ quotientProjection A x ∈ U ∧ w ∈ V ∧
+      Disjoint U V := by
+  obtain ⟨y, rfl⟩ := quotientProjection_surjective w
+  have hxy : x ≠ y := fun e => hw (e ▸ rfl)
+  by_cases hy : y ∈ A
+  · obtain ⟨U, V, hU, hV, hxU, hAV, hUV⟩ :=
+      normal_separation isClosed_singleton hA (Set.disjoint_singleton_left.mpr hx)
+    have hUA : Disjoint U A := Set.disjoint_of_subset_right hAV hUV
+    refine ⟨quotientProjection A '' U, quotientProjection A '' V,
+      isOpen_image_quotientProjection (Or.inr hUA) hU, isOpen_image_quotientProjection (Or.inl hAV) hV,
+      ⟨x, hxU rfl, rfl⟩, ⟨y, hAV hy, rfl⟩, ?_⟩
+    rw [Set.disjoint_iff]
+    rintro _ ⟨⟨u, hu, rfl⟩, hv⟩
+    have : u ∈ quotientProjection A ⁻¹' (quotientProjection A '' V) := hv
+    rw [preimage_image_quotientProjection (Or.inl hAV)] at this
+    exact Set.disjoint_left.mp hUV hu this
+  · obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := t2_separation hxy
+    have dU : Disjoint (U ∩ Aᶜ) A := Set.disjoint_left.mpr fun _ h => h.2
+    have dV : Disjoint (V ∩ Aᶜ) A := Set.disjoint_left.mpr fun _ h => h.2
+    refine ⟨quotientProjection A '' (U ∩ Aᶜ), quotientProjection A '' (V ∩ Aᶜ),
+      isOpen_image_quotientProjection (Or.inr dU) (hU.inter hA.isOpen_compl),
+      isOpen_image_quotientProjection (Or.inr dV) (hV.inter hA.isOpen_compl),
+      ⟨x, ⟨hxU, hx⟩, rfl⟩, ⟨y, ⟨hyV, hy⟩, rfl⟩, ?_⟩
+    rw [Set.disjoint_iff]
+    rintro _ ⟨⟨u, hu, rfl⟩, hv⟩
+    have : u ∈ quotientProjection A ⁻¹' (quotientProjection A '' (V ∩ Aᶜ)) := hv
+    rw [preimage_image_quotientProjection (Or.inr dV)] at this
+    exact Set.disjoint_left.mp hUV hu.1 this.1
+
+instance t2Space_quotientPair [NormalSpace X] [T1Space X] {A : Set X} [Fact (IsClosed A)] :
+    T2Space (QuotientPair A) := by
+  refine ⟨fun w w' hne => ?_⟩
+  obtain ⟨x, rfl⟩ := quotientProjection_surjective w
+  obtain ⟨x', rfl⟩ := quotientProjection_surjective w'
+  by_cases hx : x ∈ A
+  · have hx' : x' ∉ A := fun hx' => hne ((quotientProjection_eq_iff x x').mpr (Or.inr ⟨hx, hx'⟩))
+    obtain ⟨U, V, hU, hV, h1, h2, hUV⟩ :=
+      separate_quotientPair (Fact.out : IsClosed A) hx' _ (Ne.symm hne)
+    exact ⟨V, U, hV, hU, h2, h1, hUV.symm⟩
+  · exact separate_quotientPair (Fact.out : IsClosed A) hx _ hne
+
+/-- A surjection of compact Hausdorff spaces that is injective off `A = f⁻¹(B)` induces a
+homeomorphism of the collapses. -/
+def quotientPairHomeo {Y : Type} [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y]
+    [T2Space Y] (f : C(X, Y)) (A : Set X) (B : Set Y) (hB : IsClosed B) (hf : f ⁻¹' B = A)
+    (hsurj : Function.Surjective f) (hinj : ∀ x x', f x = f x' → x = x' ∨ f x ∈ B) :
+    QuotientPair A ≃ₜ QuotientPair B :=
+  haveI : Fact (IsClosed B) := ⟨hB⟩
+  have hmaps : Set.MapsTo f A B := fun x hx => by rw [← hf] at hx; exact hx
+  @Continuous.homeoOfEquivCompactToT2 _ _ _ _ _ _
+    (Equiv.ofBijective (quotientPairMap f A B hmaps)
+      ⟨fun w w' e => by
+        obtain ⟨x, rfl⟩ := quotientProjection_surjective w
+        obtain ⟨x', rfl⟩ := quotientProjection_surjective w'
+        have e' : f x = f x' ∨ f x ∈ B ∧ f x' ∈ B := (quotientProjection_eq_iff (f x) (f x')).mp e
+        apply (quotientProjection_eq_iff x x').mpr
+        have hx : f x ∈ B → x ∈ A := fun h => by rw [← hf]; exact h
+        have hx' : f x' ∈ B → x' ∈ A := fun h => by rw [← hf]; exact h
+        rcases e' with e' | ⟨h1, h2⟩
+        · rcases hinj x x' e' with h | h
+          · exact Or.inl h
+          · exact Or.inr ⟨hx h, hx' (e' ▸ h)⟩
+        · exact Or.inr ⟨hx h1, hx' h2⟩,
+       fun w => by
+        obtain ⟨y, rfl⟩ := quotientProjection_surjective w
+        obtain ⟨x, rfl⟩ := hsurj y
+        exact ⟨quotientProjection A x, rfl⟩⟩)
+    (quotientPairMap f A B hmaps).continuous
+
+theorem quotientPairHomeo_mk {Y : Type} [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y]
+    [T2Space Y] (f : C(X, Y)) (A : Set X) (B : Set Y) (hB : IsClosed B) (hf : f ⁻¹' B = A)
+    (hsurj : Function.Surjective f) (hinj : ∀ x x', f x = f x' → x = x' ∨ f x ∈ B) (x : X) :
+    quotientPairHomeo f A B hB hf hsurj hinj (Quotient.mk _ x) = Quotient.mk _ (f x) := rfl
+
+end CompactQuotient
+
+/-! ### The collars of the polygon, the central fibre and the four-torus -/
+
+section ModelCollars
+
+/-- The gauge-one boundary of the planar hexagon. -/
+def regionBoundary : Set hexagonRegion := {p | hexGauge p.1 = 1}
+
+/-- The radial collar `{gauge > 1/2}` of the planar hexagon. -/
+def regionCollarSet : Set hexagonRegion := {p | 1 / 2 < hexGauge p.1}
+
+theorem mem_hexagonRegion_iff (p : ℝ × ℝ) : p ∈ hexagonRegion ↔ hexGauge p ≤ 1 := by
+  rw [hexagonRegion_eq]; rfl
+
+theorem regionCollar_gauge (t : ℝ) (x : ℝ × ℝ) (ht : t ≤ 1) (hg : 0 < hexGauge x) (ht0 : 0 ≤ t) :
+    hexGauge (((1 - t) / hexGauge x + t) • x) = (1 - t) + t * hexGauge x := by
+  rw [hexGauge_smul (by have := div_nonneg (sub_nonneg.mpr ht) hg.le; linarith)]
+  field_simp
+
+theorem regionCollar_mem (t : unitInterval) (u : regionCollarSet) :
+    ((1 - t.1) / hexGauge u.1.1 + t.1) • u.1.1 ∈ hexagonRegion ∧
+      1 / 2 < hexGauge (((1 - t.1) / hexGauge u.1.1 + t.1) • u.1.1) := by
+  have hg : 1 / 2 < hexGauge u.1.1 := u.2
+  have hg1 : hexGauge u.1.1 ≤ 1 := hexGauge_le_one_of_mem u.1.2
+  have e := regionCollar_gauge t.1 u.1.1 t.2.2 (by linarith) t.2.1
+  have ht0 := t.2.1; have ht1 := t.2.2
+  refine ⟨?_, ?_⟩
+  · exact (mem_hexagonRegion_iff _).mpr (by rw [e]; nlinarith)
+  · rw [e]; nlinarith
+
+/-- The radial deformation of the collar onto the boundary. -/
+def regionCollar (p : unitInterval × regionCollarSet) : regionCollarSet :=
+  ⟨⟨_, (regionCollar_mem p.1 p.2).1⟩, (regionCollar_mem p.1 p.2).2⟩
+
+theorem isCollar_region : IsCollar regionBoundary regionCollarSet regionCollar := by
+  have hpos : ∀ u : regionCollarSet, hexGauge u.1.1 ≠ 0 := fun u => by
+    have : 1 / 2 < hexGauge u.1.1 := u.2; linarith
+  refine ⟨isOpen_lt continuous_const (continuous_hexGauge.comp continuous_subtype_val),
+    fun p hp => show 1 / 2 < hexGauge p.1 by rw [hp]; norm_num, ?_, fun u => ?_, fun u => ?_,
+    fun t u hu => ?_⟩
+  · refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
+    have hx : Continuous fun p : unitInterval × regionCollarSet => p.2.1.1 :=
+      continuous_subtype_val.comp (continuous_subtype_val.comp continuous_snd)
+    have ht : Continuous fun p : unitInterval × regionCollarSet => p.1.1 :=
+      continuous_subtype_val.comp continuous_fst
+    exact (((continuous_const.sub ht).div (continuous_hexGauge.comp hx) fun p => hpos p.2).add ht).smul hx
+  · apply Subtype.ext; apply Subtype.ext
+    show ((1 - (1 : ℝ)) / hexGauge u.1.1 + 1) • u.1.1 = u.1.1
+    simp
+  · show hexGauge (((1 - (0 : ℝ)) / hexGauge u.1.1 + 0) • u.1.1) = 1
+    rw [regionCollar_gauge 0 u.1.1 zero_le_one (by have : 1 / 2 < hexGauge u.1.1 := u.2; linarith) le_rfl]
+    ring
+  · apply Subtype.ext; apply Subtype.ext
+    have hu' : hexGauge u.1.1 = 1 := hu
+    show ((1 - t.1) / hexGauge u.1.1 + t.1) • u.1.1 = u.1.1
+    rw [hu']; simp
+
+theorem preimage_boundaryHex [ModelHypotheses] : hexagonHomeo.symm ⁻¹' boundaryHex = regionBoundary := by
+  ext p
+  show hexagonHomeo.symm p ∈ boundaryHex ↔ hexGauge p.1 = 1
+  rw [mem_boundaryHex_iff_hexGauge, ← hexagonHomeo_apply, Homeomorph.apply_symm_apply]
+
+theorem isClosed_boundaryHex [ModelHypotheses] : IsClosed boundaryHex := by
+  have : boundaryHex = (fun h : Hexagon => hexGauge (hexagonHomeo h).1) ⁻¹' {1} := by
+    ext h; rw [mem_preimage, mem_singleton_iff, hexagonHomeo_apply, mem_boundaryHex_iff_hexGauge]
+  rw [this]
+  exact isClosed_singleton.preimage (continuous_hexGauge.comp (continuous_subtype_val.comp
+    hexagonHomeo.continuous))
+
+theorem boundaryHex_nonempty [ModelHypotheses] : boundaryHex.Nonempty := by
+  have hm : ((1 : ℝ), (0 : ℝ)) ∈ hexagonRegion := by
+    rw [hexagonRegion_eq]; show hexGauge _ ≤ 1; simp [hexGauge]
+  refine ⟨hexagonHomeo.symm ⟨_, hm⟩, ?_⟩
+  have : (⟨_, hm⟩ : hexagonRegion) ∈ hexagonHomeo.symm ⁻¹' boundaryHex := by
+    rw [preimage_boundaryHex]; show hexGauge _ = 1; simp [hexGauge]
+  exact this
+
+theorem exists_collar_hexagon [ModelHypotheses] :
+    ∃ (U : Set Hexagon) (G : unitInterval × U → U), IsCollar boundaryHex U G :=
+  collar_homeomorph hexagonHomeo.symm preimage_boundaryHex isCollar_region
+
+/-- Points of the polygon times the torus with the same image in the central fibre are equal or
+lie over the double locus. -/
+theorem polarQ_fibre [ModelHypotheses] (x x' : Hexagon × Tf) (e : polarQ x = polarQ x') :
+    x = x' ∨ polarQ x ∈ doubleLocus := by
+  obtain ⟨h, y⟩ := x
+  obtain ⟨h', y'⟩ := x'
+  by_cases hb : ∃ k, h.1 ∈ boundaryCurve k
+  · exact Or.inr ((polarQ_mem_doubleLocus_iff h y).mpr hb)
+  left
+  have hnb : ∀ k, h.1 ∉ boundaryCurve k := fun k hk => hb ⟨k, hk⟩
+  obtain ⟨μ, hh', h2, hcase⟩ := polar_fibre h h' y y' e
+  rcases hcase with rfl | ⟨k, -, hk⟩
+  · rw [deck_zero_apply] at hh' h2
+    have hhh : h' = h := Subtype.ext (Subtype.ext hh')
+    subst hhh
+    obtain ⟨σ, xx, hxx, hxs⟩ := h'.2
+    rw [← hxs] at h2
+    have hph := (positive_torusAct_eq hxx hxx h2).2
+    have hst : y - y' ∈ stabilizer h' := mem_stabilizer_of_phase h' _ fun m hm => hph m (by
+      rw [← hxs] at hm; exact hm)
+    rw [stabilizer_eq_bot h' hnb, AddSubgroup.mem_bot, sub_eq_zero] at hst
+    rw [hst]
+  · exact absurd hk (hnb k)
+
+theorem polarQ_preimage_doubleLocus [ModelHypotheses] :
+    polarQ ⁻¹' doubleLocus = {x : Hexagon × Tf | x.1 ∈ boundaryHex} := by
+  ext x; exact polarQ_mem_doubleLocus_iff x.1 x.2
+
+theorem isClosed_doubleLocus [ModelHypotheses] : IsClosed doubleLocus := by
+  rw [← isQuotientMap_polarQ.isCoinducing.isClosed_preimage, polarQ_preimage_doubleLocus]
+  exact isClosed_boundaryHex.preimage continuous_fst
+
+instance compactSpace_W [ModelHypotheses] : CompactSpace W :=
+  polarQ_surjective.compactSpace polarQ.continuous
+
+/-- The polygon times the torus, mapped to the four-torus. -/
+def polygonF [ModelHypotheses] : C(Hexagon × Tf, F) :=
+  (productF : C(TB × Tf, F)).comp ⟨fun x => (baseHexagon x.1, x.2), by fun_prop⟩
+
+theorem collapse_polygonF [ModelHypotheses] (x : Hexagon × Tf) : collapse (polygonF x) = polarQ x :=
+  collapse_polar x.1 x.2
+
+theorem baseHexagon_eq [ModelHypotheses] (h : Hexagon) (y : Tf) :
+    baseHexagon h = baseProjection (polarQ (h, y)) := by
+  rw [baseProjection_polarQ, ← baseProjection_polarQ h 0]
+  show baseProjection (normalization h.1) = baseProjection (normalization (polarSurface (h, 0)))
+  rw [polarSurface_zero]
+
+theorem baseHexagon_surjective [ModelHypotheses] : Function.Surjective baseHexagon := by
+  intro z
+  obtain ⟨⟨h, y⟩, e⟩ := polarQ_surjective (collapse (productF (z, 0)))
+  refine ⟨h, ?_⟩
+  rw [baseHexagon_eq h y, e]
+  exact collapse_strata.2.2.1 z 0
+
+theorem polygonF_surjective [ModelHypotheses] : Function.Surjective polygonF := by
+  intro x
+  obtain ⟨⟨z, y⟩, rfl⟩ := productF.surjective x
+  obtain ⟨h, rfl⟩ := baseHexagon_surjective z
+  exact ⟨(h, y), rfl⟩
+
+theorem isQuotientMap_polygonF [ModelHypotheses] : IsQuotientMap polygonF :=
+  IsClosedMap.isQuotientMap polygonF.continuous.isClosedMap polygonF.continuous polygonF_surjective
+
+theorem collapse_surjective [ModelHypotheses] : Function.Surjective collapse := fun w => by
+  obtain ⟨x, rfl⟩ := polarQ_surjective w
+  exact ⟨polygonF x, collapse_polygonF x⟩
+
+theorem collapse_fibre [ModelHypotheses] (x x' : F) (e : collapse x = collapse x') :
+    x = x' ∨ collapse x ∈ doubleLocus := by
+  by_cases hx : collapse x ∈ doubleLocus
+  · exact Or.inr hx
+  · left
+    have hx' : collapse x' ∉ doubleLocus := e ▸ hx
+    have := (isHomeomorph_iff_continuous_isClosedMap_bijective.mp collapse_strata.2.2.2.2).2.2.1
+      (a₁ := ⟨x, hx⟩) (a₂ := ⟨x', hx'⟩) (Subtype.ext e)
+    exact congrArg Subtype.val this
+
+end ModelCollars
+
+theorem collapse_goodPairs [ModelHypotheses] : GoodPair doubleLocus ∧ GoodPair (collapse ⁻¹' doubleLocus) ∧ GoodPair {x : Hexagon × Tf | x.1 ∈ boundaryHex} := by
+  obtain ⟨U, G, hG⟩ := exists_collar_hexagon
+  have hP := collar_prod Tf hG
+  have hne : ({x : Hexagon × Tf | x.1 ∈ boundaryHex}).Nonempty :=
+    ⟨(boundaryHex_nonempty.some, 0), boundaryHex_nonempty.some_mem⟩
+  have hDne : doubleLocus.Nonempty := by
+    obtain ⟨x, hx⟩ := hne
+    exact ⟨polarQ x, (polarQ_mem_doubleLocus_iff x.1 x.2).mpr hx⟩
+  refine ⟨?_, ?_, goodPair_of_collar (isClosed_boundaryHex.preimage continuous_fst) hne hP⟩
+  · obtain ⟨U', G', hG'⟩ := collar_descend isQuotientMap_polarQ polarQ_preimage_doubleLocus hP
+      polarQ_fibre
+    exact goodPair_of_collar isClosed_doubleLocus hDne hG'
+  · have hB : polygonF ⁻¹' (collapse ⁻¹' doubleLocus) = {x : Hexagon × Tf | x.1 ∈ boundaryHex} := by
+      ext x
+      show collapse (polygonF x) ∈ doubleLocus ↔ _
+      rw [collapse_polygonF]; exact polarQ_mem_doubleLocus_iff x.1 x.2
+    obtain ⟨U', G', hG'⟩ := collar_descend isQuotientMap_polygonF hB hP fun x x' e => by
+      rcases polarQ_fibre x x' (by rw [← collapse_polygonF, ← collapse_polygonF, e]) with h | h
+      · exact Or.inl h
+      · right; show collapse (polygonF x) ∈ doubleLocus; rw [collapse_polygonF]; exact h
+    obtain ⟨w, hw⟩ := hDne
+    obtain ⟨x, rfl⟩ := collapse_surjective w
+    exact goodPair_of_collar (isClosed_doubleLocus.preimage collapse.continuous) ⟨x, hw⟩ hG'
+
+def collapse_quotientHomeo [ModelHypotheses] : QuotientPair (collapse ⁻¹' doubleLocus) ≃ₜ QuotientPair doubleLocus :=
+  quotientPairHomeo collapse _ _ isClosed_doubleLocus rfl collapse_surjective collapse_fibre
+
+theorem collapse_quotientHomeo_mk [ModelHypotheses] (x : F) : collapse_quotientHomeo (Quotient.mk _ x) = Quotient.mk _ (collapse x) := rfl
+
+def polygon_quotientHomeo [ModelHypotheses] : QuotientPair {x : Hexagon × Tf | x.1 ∈ boundaryHex} ≃ₜ QuotientPair doubleLocus :=
+  quotientPairHomeo polarQ _ _ isClosed_doubleLocus polarQ_preimage_doubleLocus polarQ_surjective
+    polarQ_fibre
+
+theorem polygon_quotientHomeo_mk [ModelHypotheses] (h : Hexagon) (y : Tf) :
+  polygon_quotientHomeo (Quotient.mk _ (h,y)) = Quotient.mk _ (normalization (polarSurface (h,y))) := rfl
+
+theorem reducedComplexMap_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) :
+    reducedComplexMap (g.comp f) = reducedComplexMap f ≫ reducedComplexMap g := by
+  rw [← cancel_mono (kernel.ι _), Category.assoc, reducedComplexMap_inclusion,
+    reducedComplexMap_inclusion, reassoc_of% (reducedComplexMap_inclusion f)]
+  exact congrArg _ (singularChainMap_comp f g)
+
+theorem reducedComplexMap_id (X : Type) [TopologicalSpace X] :
+    reducedComplexMap (ContinuousMap.id X) = 𝟙 _ := by
+  rw [← cancel_mono (kernel.ι _), reducedComplexMap_inclusion, singularChainMap_id, Category.comp_id,
+    Category.id_comp]
+
+instance reducedComplexMap_isIso {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) : IsIso (reducedComplexMap (e : C(X, Y))) :=
+  ⟨⟨reducedComplexMap (e.symm : C(Y, X)),
+    by rw [← reducedComplexMap_comp, ← reducedComplexMap_id]; congr 1; ext; simp,
+    by rw [← reducedComplexMap_comp, ← reducedComplexMap_id]; congr 1; ext; simp⟩⟩
+
+theorem RHmap_bijective_of_homeomorph {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : C(X, Y)) (e : X ≃ₜ Y) (he : ∀ x, e x = f x) (n : ℕ) : Function.Bijective (RHmap f n) := by
+  have : f = (e : C(X, Y)) := by ext x; exact (he x).symm
+  subst this
+  exact homologyLinearMap_bijective_of_isIso _ n
+
+theorem collapse_relativeMap_bijective [ModelHypotheses] (n : ℕ) :
+    Function.Bijective (relativeMap collapse (collapse ⁻¹' doubleLocus) doubleLocus
+      (by intro x hx; exact hx) n) := by
+  have hG := collapse_goodPairs
+  have hn := goodPairReducedEquiv_natural collapse _ _ hG.2.1 hG.1 (by intro x hx; exact hx) n
+  have hR : Function.Bijective (RHmap (quotientPairMap collapse (collapse ⁻¹' doubleLocus) doubleLocus
+      (by intro x hx; exact hx)) n) :=
+    RHmap_bijective_of_homeomorph _ collapse_quotientHomeo (fun w => by
+      obtain ⟨x, rfl⟩ := quotientProjection_surjective w
+      exact (collapse_quotientHomeo_mk x).trans (quotientPairMap_mk _ _ _ _ x).symm) n
+  have : (relativeMap collapse (collapse ⁻¹' doubleLocus) doubleLocus (by intro x hx; exact hx) n) =
+      (goodPairReducedEquiv _ hG.1 n).symm ∘ (RHmap (quotientPairMap collapse _ _
+        (by intro x hx; exact hx)) n) ∘ (goodPairReducedEquiv _ hG.2.1 n) := by
+    funext a
+    simp only [Function.comp_apply]
+    rw [← hn, LinearEquiv.symm_apply_apply]
+  rw [this]
+  exact (goodPairReducedEquiv _ hG.1 n).symm.bijective.comp (hR.comp (goodPairReducedEquiv _ _ n).bijective)
+
+def collapseRelativeEquiv [ModelHypotheses] (n : ℕ) : HR (collapse ⁻¹' doubleLocus) n ≃ₗ[ℤ] HR doubleLocus n :=
+  LinearEquiv.ofBijective _ (collapse_relativeMap_bijective n)
+
+theorem collapseRelativeEquiv_map [ModelHypotheses] (n : ℕ) :
+  (collapseRelativeEquiv n).toLinearMap = relativeMap collapse (collapse ⁻¹' doubleLocus) doubleLocus (by intro x hx; exact hx) n := rfl
+
 end Geometry.Toric.A2

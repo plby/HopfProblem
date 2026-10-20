@@ -1190,10 +1190,9 @@ theorem abs_sub_eq_one_iff {a b : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 �
     · left; constructor <;> linarith
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
 
-theorem hexagon_boundary_disc [ModelHypotheses] :
-  ∃ e : Hexagon ≃ₜ Metric.closedBall (0 : ℝ × ℝ) 1, ∀ h, h∈boundaryHex ↔ ‖(e h).1‖=1 := by
-  refine ⟨hexagonHomeo.trans hexagonDiscHomeo, fun h => ?_⟩
-  rw [Homeomorph.trans_apply, norm_hexagonDiscHomeo, hexagonHomeo_apply]
+/-- A positive point lies on the boundary exactly when its hexagon coordinates have gauge one. -/
+theorem mem_boundaryHex_iff_hexGauge [ModelHypotheses] (h : Hexagon) :
+    h ∈ boundaryHex ↔ hexGauge (hexagonCoords h.1) = 1 := by
   show (∃ k, h.1 ∈ boundaryCurve k) ↔ _
   rw [mem_boundary_iff_lam]
   have b := fun i => lam_nonneg i h.1
@@ -1235,5 +1234,11 @@ theorem hexagon_boundary_disc [ModelHypotheses] :
     · exact ⟨1, 2, by decide, h1, h0⟩
     · exact ⟨2, 0, by decide, h0, h1⟩
     · exact ⟨0, 2, by decide, h1, h0⟩
+
+theorem hexagon_boundary_disc [ModelHypotheses] :
+  ∃ e : Hexagon ≃ₜ Metric.closedBall (0 : ℝ × ℝ) 1, ∀ h, h∈boundaryHex ↔ ‖(e h).1‖=1 := by
+  refine ⟨hexagonHomeo.trans hexagonDiscHomeo, fun h => ?_⟩
+  rw [Homeomorph.trans_apply, norm_hexagonDiscHomeo, hexagonHomeo_apply]
+  exact mem_boundaryHex_iff_hexGauge h
 
 end Geometry.Toric.A2
