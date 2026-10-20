@@ -43,6 +43,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B077 (N07e) `20a520f1` — `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean` (UCT sequence,
   `uct_zero`, `evaluation_positive`).
 - B091–B092 (N09f–N09g) `decc6ae7` — FinitePointLattices.lean (`kernel_witness_three/four`).
+- B134 (N16a) `522e1b1f`; B135–B137 (N16b–N16d) `7dc11354` — FinitePointManifolds.lean (averaging
+  projector, fixed/rotating planes, the complex structure `J`, `J² = -1`, `J` commutes with `Aᵢ`).
+- B141 (N17) `71385d7c` — CyclicIntegralAlgebra.lean (module header fixed in `32ded8f7`).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -65,9 +68,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   the identification with the deck group and with `π₁(T/⟨g⟩)`, abelianization, Hurewicz. All
   feasible; N08e–f need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π`.
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
-  Stiefel–Whitney, Steenrod, Wu — large), B134–B137 (N16a–d, linear algebra), B141 (N17,
-  determinant/index identities; `Lib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` has
-  `Matrix.natAbs_det_eq_natCard_quotient_range_toLin'`), B142 (N19a), B183–B204 (N21–N23, group
+  Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
   B328–B331 (N34), B350–B363 (N36–N37), B364–B381 (N38, N01i–j), B382–B399 (N39–N40),
   B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
@@ -77,11 +78,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B141 (N17) `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index,
-  scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line,
-  matrix_range_representation}` in `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`; then
-  B134–B137 (N16a–d) in the files the ledger records; then the N36–N46 region (charts at the cone
-  points, stalks).
+- The N36–N46 region (charts at the cone points, retractions, stalks): B350 (N36a) first, in the
+  destination file its ledger record names; then N37, N38 (+ N01i, N01j), N39–N46.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,

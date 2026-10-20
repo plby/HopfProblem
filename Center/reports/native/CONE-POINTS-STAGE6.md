@@ -56,6 +56,11 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B077 | N07e | `20a520f1` | `SingularCohomologyCoverTransfer.{uctInjection, uct_exact, uct_zero, evaluation_positive}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8802 jobs).` | within bounds |
 | B091 | N09f | `decc6ae7` | `Center.Native.FinitePoint.Lattice.kernel_witness_three` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B092 | N09g | `decc6ae7` | `Center.Native.FinitePoint.Lattice.kernel_witness_four` | same | within bounds |
+| B134 | N16a | `522e1b1f` | `Center.Native.FinitePoint.Manifolds.{averaging, fixedPlane, rotatingPlane, planes_complement, planes_dimension}` | `lake.sh build Center.Native.FinitePointManifolds`: `Build completed successfully (8832 jobs).` | within bounds |
+| B135 | N16b | `7dc11354` | `Center.Native.FinitePoint.Manifolds.{complexStructure, complexStructure_fixed, complexStructure_rotating}` | same | within bounds |
+| B136 | N16c | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_square` | same | within bounds |
+| B137 | N16d | `7dc11354` | `Center.Native.FinitePoint.Manifolds.complexStructure_commute` | same | within bounds |
+| B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
 `generatorMap_iterate_order`, `continuous_generatorMap`, `generator`, `generator_apply`,
@@ -93,6 +98,16 @@ Implementation notes:
   `toMappingTorus`, `ofCylinder`, `ofCylinder_deck`, `ofMappingTorus`, and the section
   `MappingTorus.conj`/`conjugate` (commit `2da4ff53`); in IntegralRing.lean: `torusMap_apply`,
   `torusMap_coe`, `torusMap_add`, `torusMap_sub`, `affineTorusMap_apply`.
+- B019: `CyclicIntegralAlgebra.lean` was first written with the legacy header; the recorded `module`
+  header (`public import`, `@[expose] public section`) is in place since `32ded8f7`.
+- B134–B137: helpers in FinitePointManifolds.lean: `realLin`, `realLin_pow_order`, `order_eq_succ`,
+  `sum_pow_succ`, `realLin_mul_sum`, `realLin_mul_averaging`, `sum_mul_realLin`, `averaging_mul_realLin`,
+  `averaging_mul_realLin_pow`, `averaging_idem`, `mem_fixedPlane_iff`, `fixedPlane_eq_span`,
+  `fixedPlane_generators_linearIndependent`, `rotatingQuarter` (+ `_apply`, `_zero_apply`, `_one_apply`,
+  `_mem`, `_sq_zero`, `_sq_one`), `realLin_mem_rotatingPlane`, `rotatingStructure` (+ `_val`, `_sq`),
+  `fixedStructure` (+ `_zero`, `_one`, `_sq`), `planesEquiv`, `complexStructure_apply_fixed`,
+  `complexStructure_apply_rotating`, `complexStructure_apply`, `rotating_three`, `rotating_four`,
+  `realLin_one_add_injective`.
 - B026: helpers in IntegralRing.lean: `cochainFunctional` (+ `_apply`, `_zero`, `_add`, `_sub`),
   `cochain_ext`, `isClosedFunctional_cochainFunctional`, `cocycleEvaluation` (+ `_cycleClass`,
   `_coboundary`), `evaluation_cocycleClass`. B077: `singularChains_free` instance,
