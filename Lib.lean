@@ -754,6 +754,22 @@ import Lib.Topology.Homotopy.CofinalRetraction
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 import Lib.Geometry.Toric.A2.LocalSystem
 import Lib.Geometry.Toric.A2.Surface
+import Lib.Topology.Covering.FiniteQuotientGeometry
+import Lib.GroupTheory.FreeProduct.Centralizer
+import Lib.RepresentationTheory.CyclicIntegralAlgebra
+import Lib.Topology.MappingTorus.AffineQuotient
+import Lib.AlgebraicTopology.SingularCochains.IntegralRing
+import Lib.AlgebraicTopology.CellularCohomology.Basic
+import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
+import Lib.Topology.Covering.StabilizerNeighborhood
+import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Lib.AlgebraicTopology.CellularCohomology.FreeAction
+import Lib.RepresentationTheory.Homological.CellularResolution
+import Lib.AlgebraicTopology.SingularHomology.Orientation.AllDimensions
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
+import Lib.AlgebraicTopology.CellularCohomology.SubdividedCircle
+import Lib.Geometry.Convex.PolytopeRadial
+import Lib.AlgebraicTopology.CellularCohomology.PolyhedralSubdivision
 
 /-!
 # Reusable V10 Section 6 library
