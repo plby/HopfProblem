@@ -474,6 +474,72 @@ theorem topCup_period (r : ℕ) :
     rw [ih, mul_one]
     exact circleGenerator_period
 
+/-! ## The integral Kronecker matrix -/
+
+/-- Ordered cup products are natural under matrix maps: `f_L^*(α(v₁) ∪ ⋯) = α(Lᵀv₁) ∪ ⋯`. -/
+theorem orderedCup_natural {m n r : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (v : Fin r → (Fin m → ℤ)) :
+    pullback (torusMap L) r (orderedCup m r v) = orderedCup n r (fun j => L.transpose *ᵥ v j) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) r
+  rw [← totalPullback_of, orderedCup_total, orderedCup_total, map_list_prod, List.map_ofFn]
+  refine congrArg List.prod (congrArg List.ofFn (funext fun j => ?_))
+  change totalPullback (torusMap L) (DirectSum.of _ 1 (characterClass m (v j))) = _
+  rw [totalPullback_of, characterClass_natural]
+
+/-- An ordered cup product with a zero factor vanishes. -/
+theorem orderedCup_eq_zero_of_zero {n r : ℕ} (v : Fin r → (Fin n → ℤ)) (j : Fin r) (hj : v j = 0) :
+    orderedCup n r v = 0 := by
+  rw [orderedCup, AlternatingMap.map_coord_zero _ j hj, map_zero]
+
+/-- Two increasing tuples of the same length whose images are nested are equal. -/
+theorem orderEmbedding_eq_of_range_subset {n r : ℕ} {I J : Fin r ↪o Fin n}
+    (h : ∀ j, I j ∈ Set.range J) : I = J := by
+  rw [← OrderEmbedding.range_inj]
+  have hsub : Finset.univ.map I.toEmbedding ⊆ Finset.univ.map J.toEmbedding := by
+    intro x hx
+    obtain ⟨j, -, rfl⟩ := Finset.mem_map.mp hx
+    obtain ⟨k, hk⟩ := h j
+    exact Finset.mem_map.mpr ⟨k, Finset.mem_univ _, hk⟩
+  have heq := Finset.eq_of_subset_of_card_le hsub (by simp)
+  ext x
+  have := congrArg (fun s : Finset (Fin n) => x ∈ s) heq
+  simpa using this
+
+/-- The `0/1` matrix of an increasing tuple. -/
+def coordMatrix {n r : ℕ} (J : Fin r ↪o Fin n) : Matrix (Fin n) (Fin r) ℤ :=
+  fun j a => if j = J a then 1 else 0
+
+theorem coordinateSubtorus_eq {n r : ℕ} (J : Fin r ↪o Fin n) :
+    coordinateSubtorus J = torusMap (coordMatrix J) := rfl
+
+theorem orderedCup_coordinate_period (n r : ℕ) (I J : Fin r ↪o Fin n) :
+    evaluation (torus n) r (orderedCup n r (fun j => Pi.single (I j) 1))
+      (coordinateClass J) = if I = J then 1 else 0 := by
+  rw [coordinateClass]
+  refine (evaluation_natural _ _ _ _).symm.trans ?_
+  rw [coordinateSubtorus_eq, orderedCup_natural]
+  split_ifs with hIJ
+  · subst hIJ
+    have hv : (fun j => (coordMatrix I).transpose *ᵥ (Pi.single (I j) 1 : Fin n → ℤ)) =
+        fun j => Pi.single j 1 := by
+      funext j a
+      simp [coordMatrix, Matrix.mulVec, dotProduct, Pi.single_apply, Matrix.transpose_apply,
+        I.injective.eq_iff, eq_comm]
+    rw [hv]
+    exact topCup_period r
+  · obtain ⟨j, hj⟩ : ∃ j, I j ∉ Set.range J := by
+      by_contra hcon
+      push_neg at hcon
+      exact hIJ (orderEmbedding_eq_of_range_subset hcon)
+    rw [orderedCup_eq_zero_of_zero _ j, map_zero]
+    · rfl
+    funext a
+    simp only [coordMatrix, Matrix.mulVec, dotProduct, Matrix.transpose_apply, Pi.zero_apply]
+    refine Finset.sum_eq_zero fun i _ => ?_
+    by_cases hi : i = I j
+    · subst hi
+      rw [if_neg (fun h => hj ⟨a, h.symm⟩), zero_mul]
+    · rw [Pi.single_eq_of_ne hi, mul_zero]
+
 end SingularIntegralCohomology
 
 end

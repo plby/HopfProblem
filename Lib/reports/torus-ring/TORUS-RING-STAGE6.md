@@ -153,6 +153,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 7 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR016 / N16 — positive top cup period
+
+- Commit: `9deb2a34`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (1): `SingularIntegralCohomology.topCup_period`.
+- Notes: Induction over the splitting S × Tʳ ≅ Tʳ⁺¹: the top class pulls back to pr_S^*e ∪ pr_T^*ω_r and the cup–cross evaluation gives ⟨e,l⟩⟨ω_r,u_r⟩ (P037). Helpers: of_cast_coh, torusSplit, torusSplit_character_zero/_succ, pullback_torusSplit_topCup.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 1 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
