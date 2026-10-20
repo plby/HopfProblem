@@ -26,14 +26,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR019 / N19 determinantal periods — `21eeba9f`
 - TR020 / N20 matrix naturality — `64f3698b`
 - TR021 / N21 affine naturality and intrinsic lattices — `985a1a7c`
+- TR022 / N22 Pontryagin comparison and dimension four — `c8c322ec`
 
 ## In progress
 
-- TR022
+- TR023
 
 ## Next
 
-TR023, TR024, TR025
+TR024, TR025
 
 ## Blocked
 

@@ -207,6 +207,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.LatticeTorus` — `Build completed successfully (8799 jobs).`
 - Axioms (`#print axioms` of every output): all 19 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR022 / N22 — Pontryagin comparison and dimension four
+
+- Commit: `c8c322ec`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (11): `SingularIntegralCohomology.periodProduct`, `SingularIntegralCohomology.periodProduct_zero`, `SingularIntegralCohomology.periodProduct_succ`, `SingularIntegralCohomology.periodProduct_coordinate`, `SingularIntegralCohomology.periodProduct_evaluation`, `SingularIntegralCohomology.wedgeTwo_period`, `SingularIntegralCohomology.wedgeThree_period`, `SingularIntegralCohomology.torusFour_ranks`, `PeriodTorusHigherHomology.productTorusTopClass_succ_product`, `PeriodTorusHigherHomology.coordinateTorusWedgeTwo_apply_ιMulti_periodLoops`, `PeriodTorusHigherHomology.coordinateTorusWedgeThree_apply_ιMulti_periodLoops`.
+- Notes: Body of periodProduct exactly as recorded. The matrix image of the top class is the right-associated Pontryagin product of period-loop classes (top class recursion + naturality of the Pontryagin product for additive maps), and its periods are the determinants of the integer pairings (P045); degree two and three wedges of T^4 are these products; ranks 1,4,6,4,1 (P046). Helpers: colMatrix, periodProduct_eq, pontryagin_product_pointClass_zero.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 11 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
