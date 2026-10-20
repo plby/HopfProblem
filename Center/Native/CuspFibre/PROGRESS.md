@@ -68,6 +68,8 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - N17 `Lib/Geometry/Toric/A2/CentralHomology.lean` — PARTIAL, 5 of 6 (commits 270896ab and the one
   titled 'identify the cohomology of the central fibre'); deferred: `baseClass_coordinates`
   (equivalent to N12's `polygonChain_baseClass`).
+- N18 `Lib/AlgebraicTopology/SingularHomology/ComplexProjectivePlane.lean` — all 14 outputs (commit
+  titled 'compute the homology of the projective plane').
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

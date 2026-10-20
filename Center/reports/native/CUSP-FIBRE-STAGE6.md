@@ -746,3 +746,26 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.CentralHomology` — `Build completed
   successfully (8858 jobs)`; probe of the five outputs within the standard axioms (`scratch/b17.log`).
 
+### B18 — N18, homology of the projective plane (DONE, 14 of 14)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/ComplexProjectivePlane.lean` (new, legacy header;
+  imports the ledger's `CubeChain` and predecessors plus `HopfDegree`, `SphereHomology`,
+  `DoubleHomology`, `ProjectiveLineHomology`), imported from `Lib.lean`.
+- Outputs: all 14, signatures verbatim (the `by sorry` holes of the four data definitions filled).
+  The cube map `cubeProjectivePlane` sends `∂I⁴` onto the line `z₂ = 0` and is injective elsewhere
+  (proportional vectors with positive last coordinate have equal real parts), and is onto (the cube
+  point `(aᵢ/(s + max|aᵢ|) + 1)/2` of `[a : s]`). The radial cube collar `{max|2xᵢ - 1| > 1/2}`
+  descends to collars of the line in `ℙ²` and of the basepoint of `S⁴` (`collar_descend`).
+  Two collapses of the cube boundary have homeomorphic targets (`cubeCollapseHomeo`), which gives
+  `ℙ¹/pt ≅ S²`, `ℙ²/ℙ¹ ≅ S⁴` and `ℙ²/ℙ¹ ≅ OnePoint ℂ²` (through the explicit homeomorphism of the
+  open cube with `ℂ²`; the chart equation holds on the cube point of `(z, 1)`). The collapse
+  `ℙ² → S⁴` induces `H_n(ℙ², ℙ¹) ≅ H_n(S⁴, pt)` (good pairs on both sides); with `ℙ¹ ≅ S²` the
+  pair sequence gives `H_*(ℙ²)` (degree zero: `ℙ²` is path connected). The top class is the
+  preimage of the relative class of the pushed fundamental cube; its image in `H₄(S⁴)` is the cube
+  class of the sphere, which generates (every class is `f_*` of it by the Hurewicz isomorphism and
+  `factor_cubeHomologyClass_cycle`, and `f_*` is a scalar on `ℤ`), so its top-equivalence value is
+  `±1`; the degree-four coordinate is normalized by that unit. Degree two is `lineDegree` through
+  `H₂(ℙ¹) ≅ H₂(ℙ²)`.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.ComplexProjectivePlane` —
+  `Build completed successfully (8848 jobs)`; probe `scratch/probe_N18.lean`, 14 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b18.log`).
