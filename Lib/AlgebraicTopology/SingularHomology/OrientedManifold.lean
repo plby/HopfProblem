@@ -34,6 +34,11 @@ preserving an orientation `o` (`actionOrientation`), the orientation descends to
 natural under the deck transformations; the compatible class near `q x` is a compatible class of
 `X` restricted to a closed neighbourhood of `x` inside a sheet and pushed forward through
 excision.
+
+A closed connected oriented manifold modelled on `Fin n → ℝ` has a fundamental class
+(`fundamentalClass`, `fundamentalClass_local`, `fundamentalClass_unique`; Hatcher, Theorem 3.26),
+in every dimension: Lemma 3.27 holds as soon as the local homology vanishes above `n`
+(`localToGlobal_of_isCompact`), which it does for every `n` (`localVanishing_of_charted`).
 -/
 
 noncomputable section
@@ -631,6 +636,348 @@ theorem quotientOrientation_localOfT1 (hfree : ∀ (g : G) (x : X), g • x=x �
   quotientLocalGenerator_eq G n X hfree o ho x _ rfl
 
 end Quotient
+
+/-! ## The fundamental class of a closed oriented manifold
+
+Lemma 3.27 of Hatcher for a compact `T₂` manifold modelled on `ℝⁿ` holds in every dimension once
+the local homology `H_i(M, M ∖ {x})` vanishes above `n` (`LocalVanishing`); the proof of
+`ManifoldOrientation.LocalToGlobal.of_isCompact` uses nothing else of its hypothesis `2 ≤ n`.  The
+local vanishing holds in every dimension: for `n ≥ 2` it is
+`ManifoldOrientation.localHomologyEuclidean_subsingleton`, for `n = 0` the punctured model space is
+empty, and for `n = 1` the punctured line is the disjoint union of two convex pieces. -/
+
+section FundamentalClass
+
+open ManifoldOrientation
+
+/-- The local homology of `M` vanishes above degree `n`. -/
+def LocalVanishing (M : Type) [TopologicalSpace M] (n : ℕ) : Prop :=
+  ∀ (x : M) (i : ℕ), n < i → Subsingleton (localHomology M x i)
+
+/-- The homology of a space with a clopen subset is that of the two pieces. -/
+theorem homology_subsingleton_of_isClopen {Z : Type} [TopologicalSpace Z] {s : Set Z}
+    (hs : IsClopen s) (k : ℕ) (h₁ : Subsingleton (SingularHomology s k))
+    (h₂ : Subsingleton (SingularHomology (sᶜ : Set Z) k)) : Subsingleton (SingularHomology Z k) := by
+  let e : (s ⊕ (sᶜ : Set Z)) ≃ₜ Z :=
+    (Equiv.Set.sumCompl s).toHomeomorphOfContinuousOpen
+      (continuous_sum_dom.mpr ⟨continuous_subtype_val, continuous_subtype_val⟩)
+      (isOpenMap_sum.mpr ⟨hs.isOpen.isOpenMap_subtype_val, hs.compl.isOpen.isOpenMap_subtype_val⟩)
+  exact ((SingularHomology.homeomorphHomologyEquiv e k).symm.trans
+    (SingularHomology.sumHomologyEquiv s (sᶜ : Set Z) k)).injective.subsingleton
+
+/-- The points of `{y}ᶜ` lying in a set `T` not containing `y` form a copy of `T`. -/
+def complSingletonTraceHomeomorph {E : Type} [TopologicalSpace E] {y : E} {T : Set E} (hT : y ∉ T) :
+    {z : ({y}ᶜ : Set E) | (z : E) ∈ T} ≃ₜ T where
+  toFun z := ⟨z.1.1, z.2⟩
+  invFun w := ⟨⟨w.1, fun h => hT (Set.mem_singleton_iff.mp h ▸ w.2)⟩, w.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+
+/-- A nonempty convex set of a real normed space has no homology in positive degrees. -/
+theorem convex_homology_subsingleton {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {T : Set E}
+    (hT : Convex ℝ T) (hne : T.Nonempty) (k : ℕ) (hk : k ≠ 0) : Subsingleton (SingularHomology T k) :=
+  haveI := hT.contractibleSpace hne
+  SingularHomology.contractible_homology_subsingleton T k hk
+
+/-- The punctured line has no homology in positive degrees. -/
+theorem euclideanOne_punctured_homology_subsingleton (y : EuclideanSpace ℝ (Fin 1)) (k : ℕ)
+    (hk : k ≠ 0) : Subsingleton (SingularHomology ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1))) k) := by
+  let π : EuclideanSpace ℝ (Fin 1) →ₗ[ℝ] ℝ := (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).toLinearMap
+  have hπ : ∀ z : EuclideanSpace ℝ (Fin 1), π z = z 0 := fun _ => rfl
+  have hne : ∀ z : ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1))), (z : EuclideanSpace ℝ (Fin 1)) 0 ≠ y 0 := by
+    intro z h
+    apply z.2
+    rw [Set.mem_singleton_iff]
+    ext i
+    rw [Subsingleton.elim i 0]
+    exact h
+  set T₁ : Set (EuclideanSpace ℝ (Fin 1)) := {z | z 0 < y 0}
+  set T₂ : Set (EuclideanSpace ℝ (Fin 1)) := {z | y 0 < z 0}
+  have hT₁ : Convex ℝ T₁ := (convex_Iio (y 0)).linear_preimage π
+  have hT₂ : Convex ℝ T₂ := (convex_Ioi (y 0)).linear_preimage π
+  have hc : Continuous fun z : ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1))) => (z : EuclideanSpace ℝ (Fin 1)) 0 :=
+    (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).continuous.comp continuous_subtype_val
+  set s : Set ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1))) := {z | (z : EuclideanSpace ℝ (Fin 1)) ∈ T₁}
+  have hsc : (sᶜ : Set ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1)))) = {z : ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1))) | (z : EuclideanSpace ℝ (Fin 1)) ∈ T₂} := by
+    ext z
+    simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_lt, s, T₁, T₂]
+    exact ⟨fun h => lt_of_le_of_ne h (hne z).symm, le_of_lt⟩
+  have hs : IsClopen s := by
+    refine ⟨?_, isOpen_lt hc continuous_const⟩
+    rw [← isOpen_compl_iff, hsc]
+    exact isOpen_lt continuous_const hc
+  have hpt : ∀ a : ℝ, ∃ z : EuclideanSpace ℝ (Fin 1), z 0 = a := fun a => ⟨EuclideanSpace.single 0 a, by simp⟩
+  obtain ⟨z₁, hz₁⟩ := hpt (y 0 - 1)
+  obtain ⟨z₂, hz₂⟩ := hpt (y 0 + 1)
+  have h₁ : Subsingleton (SingularHomology s k) := by
+    have := convex_homology_subsingleton hT₁ ⟨z₁, by simp [T₁, hz₁]⟩ k hk
+    exact (SingularHomology.homeomorphHomologyEquiv
+      (complSingletonTraceHomeomorph (show y ∉ T₁ from fun h => lt_irrefl (y 0) h)) k).injective.subsingleton
+  have h₂ : Subsingleton (SingularHomology (sᶜ : Set ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 1)))) k) := by
+    rw [hsc]
+    have := convex_homology_subsingleton hT₂ ⟨z₂, by simp [T₂, hz₂]⟩ k hk
+    exact (SingularHomology.homeomorphHomologyEquiv
+      (complSingletonTraceHomeomorph (show y ∉ T₂ from fun h => lt_irrefl (y 0) h)) k).injective.subsingleton
+  exact homology_subsingleton_of_isClopen hs k h₁ h₂
+
+/-- The local homology of the model space `ℝⁿ` vanishes above degree `n`. -/
+theorem euclidean_localVanishing (n : ℕ) : LocalVanishing (EuclideanSpace ℝ (Fin n)) n := by
+  intro y i hi
+  rcases n with _ | _ | m
+  · -- the model space is a point and `{y}ᶜ = ∅`
+    have hy : ({y}ᶜ : Set (EuclideanSpace ℝ (Fin 0))) = ∅ := by
+      ext z
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false, iff_false,
+        not_not]
+      exact Subsingleton.elim z y
+    show Subsingleton (RelativeHomology _ ({y}ᶜ) i)
+    rw [hy]
+    have := SingularHomology.contractible_homology_subsingleton (EuclideanSpace ℝ (Fin 0)) i (by omega)
+    exact (relativeHomologyEquivOfEmpty (EuclideanSpace ℝ (Fin 0)) i).symm.injective.subsingleton
+  · obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
+    apply relativeHomology_succ_subsingleton ({y}ᶜ) k
+      (SingularHomology.contractible_homology_subsingleton _ _ (by omega))
+    have := euclideanOne_punctured_homology_subsingleton y k (by omega)
+    intro a b _
+    exact Subsingleton.elim a b
+  · exact localHomologyEuclidean_subsingleton m y i (by omega)
+
+/-- The local homology of a `T₂` manifold modelled on `ℝⁿ` vanishes above degree `n`. -/
+theorem localVanishing_of_charted (n : ℕ) (M : Type) [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] : LocalVanishing M n := by
+  intro x i hi
+  have := euclidean_localVanishing n (chartAt (EuclideanSpace ℝ (Fin n)) x x) i hi
+  exact (localHomologyChartEquiv (n := n) x i).injective.subsingleton
+
+section LocalToGlobal
+
+variable {n : ℕ} {M : Type} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  [T2Space M] {e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
+
+/-- Lemma 3.27 for a chart-convex set, in every dimension. -/
+theorem localToGlobal_of_isChartConvex {Q : Set M} (hQ : IsChartConvex e Q) :
+    LocalToGlobal M n Qᶜ := by
+  rcases Q.eq_empty_or_nonempty with rfl | ⟨x₀, hx₀⟩
+  · exact LocalToGlobal.univ.congr (by simp)
+  · have hball : ∀ i, IsHomologyBall M i Q := hQ.isHomologyBall
+    refine ⟨fun i hi => ?_, fun α hα => ?_, fun s hs => ?_⟩
+    · have := localVanishing_of_charted n M x₀ i hi
+      exact (LinearEquiv.ofBijective _ (hball i x₀ hx₀)).injective.subsingleton
+    · exact (hball n x₀ hx₀).1 (by rw [map_zero]; exact hα x₀ (not_not.mpr hx₀))
+    · obtain ⟨α, hα⟩ := (hball n x₀ hx₀).2 (s x₀)
+      refine ⟨α, fun x hx => ?_⟩
+      exact eqOn_of_agree hQ.meetsBallsInBalls hQ.isPreconnected α hs hx₀ hα x (not_not.mp hx)
+
+/-- Lemma 3.27 for a finite union of chart-convex sets of one chart, in every dimension. -/
+theorem localToGlobal_of_isChartConvex_list (l : List (Set M)) (hl : ∀ Q ∈ l, IsChartConvex e Q) :
+    LocalToGlobal M n (listUnion l)ᶜ :=
+  LocalToGlobal.of_list {Q | IsChartConvex e Q}
+    (fun _ hQ => ⟨hQ.isCompact, localToGlobal_of_isChartConvex hQ⟩)
+    (fun _ hA _ hB => hA.inter hB) l.length l rfl hl
+
+/-- Lemma 3.27 for a compact set inside a chart-convex set, in every dimension. -/
+theorem localToGlobal_of_isCompact_subset {A D : Set M} (hA : IsCompact A)
+    (hD : IsChartConvex e D) (hAD : A ⊆ D) : LocalToGlobal M n Aᶜ := by
+  have hAs : A ⊆ e.source := hAD.trans hD.subset_source
+  refine ⟨fun i hi => ?_, fun α hα => ?_, fun s hs => ?_⟩
+  · refine ⟨fun α β => ?_⟩
+    suffices h : ∀ α : RelativeHomology M Aᶜ i, α = 0 by rw [h α, h β]
+    intro α
+    obtain ⟨c, hc, rfl⟩ := relativeHomologyClass_surjective Aᶜ i α
+    set C := chainSupport (((singularComplex M).d i (i - 1)).hom c) with hCdef
+    have hCA : C ⊆ Aᶜ := chainSupport_subset_of_mem hc
+    have hW : IsOpen Cᶜ := (isCompact_chainSupport _).isClosed.isOpen_compl
+    obtain ⟨l, hl, hAl, hlW⟩ := exists_chartBall_list hA hAs hW (fun a ha h => hCA h ha)
+    have hcK := boundary_mem_supported_compl_of_disjoint c hlW
+    have hK := localToGlobal_of_isChartConvex_list l hl
+    have hK0 : relativeHomologyClass (listUnion l)ᶜ i c hcK = 0 := (hK.vanish i hi).elim _ _
+    rw [← restriction_relativeHomologyClass (Set.compl_subset_compl.mpr hAl) i c hcK, hK0, map_zero]
+  · obtain ⟨c, hc, rfl⟩ := relativeHomologyClass_surjective Aᶜ n α
+    set C := chainSupport (((singularComplex M).d n (n - 1)).hom c) with hCdef
+    have hCA : C ⊆ Aᶜ := chainSupport_subset_of_mem hc
+    have hCclosed : IsClosed C := (isCompact_chainSupport _).isClosed
+    let W : Set M := {y | ∃ (_ : y ∈ e.source)
+      (hyC : ((singularComplex M).d n (n - 1)).hom c ∈ supportedChainSubmodule {y}ᶜ (n - 1)),
+        relativeHomologyClass {y}ᶜ n c hyC = 0}
+    have hWC : W ⊆ Cᶜ := by
+      rintro y ⟨_, hyC, _⟩ hyC'
+      exact chainSupport_subset_of_mem hyC hyC' rfl
+    have hWopen : IsOpen W := by
+      rw [isOpen_iff_mem_nhds]
+      rintro y ⟨hys, hyC, hy0⟩
+      have hyCc : y ∈ Cᶜ := hWC ⟨hys, hyC, hy0⟩
+      obtain ⟨r, _, hrt, hrW, hyr⟩ := exists_chartBall hys
+        (Filter.inter_mem (e.open_source.mem_nhds hys) (hCclosed.isOpen_compl.mem_nhds hyCc))
+      set L := e.symm '' Metric.closedBall (e y) r with hLdef
+      have hL : IsChartConvex e L := isChartConvex_symm_image_closedBall hrt
+      have hLC : L ⊆ Cᶜ := hrW.trans Set.inter_subset_right
+      have hcL := boundary_mem_supported_compl_of_disjoint c hLC
+      have hyL : y ∈ L := interior_subset hyr
+      have hL0 : relativeHomologyClass Lᶜ n c hcL = 0 := by
+        apply (hL.isHomologyBall n y hyL).1
+        rw [map_zero, ← pointRestriction_eq_localRestriction, pointRestriction,
+          restriction_relativeHomologyClass]
+        exact hy0
+      apply Filter.mem_of_superset (isOpen_interior.mem_nhds hyr)
+      intro z hz
+      have hzL : z ∈ L := interior_subset hz
+      refine ⟨hL.subset_source hzL, supportedChainSubmodule_mono
+        (compl_subset_compl_singleton hzL) (n - 1) hcL, ?_⟩
+      rw [← restriction_relativeHomologyClass (compl_subset_compl_singleton hzL) n c hcL, hL0, map_zero]
+    have hAW : A ⊆ W := fun x hx => by
+      refine ⟨hAs hx, supportedChainSubmodule_mono (compl_subset_compl_singleton hx) (n - 1) hc, ?_⟩
+      rw [← restriction_relativeHomologyClass (compl_subset_compl_singleton hx) n c hc]
+      exact hα x (not_not.mpr hx)
+    obtain ⟨l, hl, hAl, hlW⟩ := exists_chartBall_list hA hAs hWopen hAW
+    have hcK := boundary_mem_supported_compl_of_disjoint c (hlW.trans hWC)
+    have hK := localToGlobal_of_isChartConvex_list l hl
+    have hK0 : relativeHomologyClass (listUnion l)ᶜ n c hcK = 0 := by
+      apply hK.unique
+      intro x hx
+      obtain ⟨_, hxC, hx0⟩ := hlW (not_not.mp hx)
+      rw [pointRestriction, restriction_relativeHomologyClass]
+      exact hx0
+    rw [← restriction_relativeHomologyClass (Set.compl_subset_compl.mpr hAl) n c hcK, hK0, map_zero]
+  · obtain ⟨α, hα⟩ := (localToGlobal_of_isChartConvex hD).exists_of_consistent s hs
+    refine ⟨restriction (Set.compl_subset_compl.mpr hAD) n α, fun x hx => ?_⟩
+    rw [pointRestriction_restriction]
+    exact hα x fun h => hx (fun hxA => h (hAD hxA))
+
+/-- **Lemma 3.27** (Hatcher, §3.3) for a compact set of a `T₂` manifold modelled on `ℝⁿ`, in
+every dimension. -/
+theorem localToGlobal_of_isCompact {A : Set M} (hA : IsCompact A) : LocalToGlobal M n Aᶜ := by
+  have hball : ∀ a (_ : a ∈ A), ∃ D : Set M,
+      IsChartConvex (chartAt (EuclideanSpace ℝ (Fin n)) a) D ∧ a ∈ interior D := by
+    intro a _
+    obtain ⟨r, _, hrt, _, har⟩ := exists_chartBall (mem_chart_source (EuclideanSpace ℝ (Fin n)) a)
+      (Filter.univ_mem (f := 𝓝 a))
+    exact ⟨_, isChartConvex_symm_image_closedBall hrt, har⟩
+  choose D hD haD using hball
+  obtain ⟨t, ht⟩ := hA.elim_nhds_subcover' (fun a ha => interior (D a ha))
+    (fun a ha => isOpen_interior.mem_nhds (haD a ha))
+  set l : List (Set M) := t.toList.map fun a => A ∩ D a.1 a.2 with hldef
+  have hl : ∀ B ∈ l, B ∈ ChartCompact M n := by
+    intro B hB
+    obtain ⟨a, _, rfl⟩ := List.mem_map.mp hB
+    exact ⟨hA.inter_right (hD a.1 a.2).isCompact.isClosed, _, _, hD a.1 a.2, Set.inter_subset_right⟩
+  have hAl : listUnion l = A := by
+    apply Set.Subset.antisymm
+    · exact listUnion_subset fun B hB => by
+        obtain ⟨a, _, rfl⟩ := List.mem_map.mp hB
+        exact Set.inter_subset_left
+    · intro a ha
+      obtain ⟨b, hb, hab⟩ := Set.mem_iUnion₂.mp (ht ha)
+      exact subset_listUnion_of_mem (List.mem_map.mpr ⟨b, Finset.mem_toList.mpr hb, rfl⟩)
+        ⟨ha, interior_subset hab⟩
+  have h := LocalToGlobal.of_list (ChartCompact M n)
+    (fun B hB => by
+      obtain ⟨hBc, e, D', hD', hBD⟩ := hB
+      exact ⟨hBc, localToGlobal_of_isCompact_subset hBc hD' hBD⟩)
+    (fun B hB B' hB' => by
+      obtain ⟨hBc, e, D', hD', hBD⟩ := hB
+      exact ⟨hBc.inter_right hB'.1.isClosed, e, D', hD', Set.inter_subset_left.trans hBD⟩)
+    l.length l rfl hl
+  rw [hAl] at h
+  exact h
+
+/-- Lemma 3.27 for `A = M`, in every dimension. -/
+theorem localToGlobal_empty [CompactSpace M] : LocalToGlobal M n (∅ : Set M) :=
+  (localToGlobal_of_isCompact (isCompact_univ : IsCompact (Set.univ : Set M))).congr Set.compl_univ
+
+end LocalToGlobal
+
+/-! ### Transport to the quotient presentation and to Euclidean charts -/
+
+/-- The restriction `H_n(X) → H_n(X, A)`. -/
+def absoluteRestriction (X : TopCat.{0}) (A : Set X) (n : ℕ) : Hom X n →ₗ[ℤ] relativeHomology X A n :=
+  (HomologicalComplex.homologyMap (CategoryTheory.Limits.cokernel.π
+    (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)).map (inclusion X A))) n).hom
+
+/-- In the quotient presentation, the absolute restriction is the restriction from `H_n(X, ∅)`. -/
+theorem relativeHomologyEquiv_absoluteRestriction (X : TopCat.{0}) (A : Set X) (n : ℕ)
+    (z : Hom X n) :
+    relativeHomologyEquiv X A n (absoluteRestriction X A n z) =
+      restriction (Set.empty_subset A) n (relativeHomologyEquivOfEmpty X n z) := by
+  have hl : relativeHomologyEquiv X A n (absoluteRestriction X A n z) =
+      relativeProjectionHomologyMap A n z := by
+    simp only [relativeHomologyEquiv, homologyEquivOfIso_apply, absoluteRestriction]
+    change ((HomologicalComplex.homologyMap (CategoryTheory.Limits.cokernel.π
+      (chainFunctor.map (inclusion X A))) n) ≫
+        HomologicalComplex.homologyMap (relativeChainsIso X A).hom n).hom z = _
+    rw [← HomologicalComplex.homologyMap_comp, π_relativeChainsIso_hom]
+    rfl
+  refine hl.trans ?_
+  have h := LinearMap.congr_fun (relativeHomologyMap_relativeProjectionHomologyMap
+    (ContinuousMap.id X) (Set.mapsTo_empty _ A) n) z
+  simp only [LinearMap.coe_comp, SingularHomology.singularHomologyMap_id] at h
+  rw [restriction_eq _ (Set.mapsTo_empty _ A)]
+  exact h.symm
+
+/-- The Euclidean charts of a manifold modelled on `Fin n → ℝ`. -/
+@[instance_reducible]
+def euclideanChartedSpace (n : ℕ) (M : Type) [TopologicalSpace M] [ChartedSpace (Fin n → ℝ) M] :
+    ChartedSpace (EuclideanSpace ℝ (Fin n)) M :=
+  letI : ChartedSpace (EuclideanSpace ℝ (Fin n)) (Fin n → ℝ) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).symm.toHomeomorph.isOpenEmbedding.singletonChartedSpace
+  ChartedSpace.comp (EuclideanSpace ℝ (Fin n)) (Fin n → ℝ) M
+
+/-- The local generators of an orientation, in the quotient presentation. -/
+def orientationClass {X : TopCat.{0}} {n : ℕ} (o : Orientation X n) (x : X) : localHomology X x n :=
+  relativeHomologyEquiv X ({x}ᶜ) n (o.localGenerator x 1)
+
+theorem isGenerator_orientationClass {X : TopCat.{0}} {n : ℕ} (o : Orientation X n) (x : X) :
+    IsGenerator (orientationClass o x) := by
+  have h := span_singleton_symm_one_eq_top ((o.localGenerator x).trans (relativeHomologyEquiv X ({x}ᶜ) n)).symm
+  rw [LinearEquiv.symm_symm] at h
+  exact h
+
+/-- The local generators of an orientation are locally consistent. -/
+theorem isLocallyConsistent_orientationClass {X : TopCat.{0}} {n : ℕ} [T2Space X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] (o : Orientation X n) :
+    IsLocallyConsistent (orientationClass o) := by
+  intro x
+  obtain ⟨U, hxU, c, hc⟩ := o.compatible x
+  obtain ⟨K, hK, hKU, hxK, hKb⟩ := exists_isHomologyBall (n := n) x (U.isOpen.mem_nhds hxU) n
+  have hUK : (U : Set X)ᶜ ⊆ Kᶜ := Set.compl_subset_compl.mpr hKU
+  refine ⟨K, hK, hKb, hxK, restriction hUK n (relativeHomologyEquiv X _ n c), fun y hy => ?_⟩
+  rw [localRestriction, restriction_restriction, orientationClass, ← hc ⟨y, hKU hy⟩]
+  exact relativeHomologyEquiv_relativeRestriction X _ _ _ n c
+
+/-- **The fundamental class** of a closed connected oriented `n`-manifold (Hatcher, Theorem 3.26):
+the class of `H_n(X; ℤ)` restricting to the local generator at every point. -/
+def fundamentalClass (n : ℕ) (X : TopCat.{0}) [T2Space X] [SecondCountableTopology X]
+    [ChartedSpace (Fin n → ℝ) X] [CompactSpace X] [ConnectedSpace X] (o : Orientation X n) : Hom X n :=
+  letI := euclideanChartedSpace n X
+  (relativeHomologyEquivOfEmpty X n).symm
+    (Classical.choose ((localToGlobal_empty (n := n) (M := X)).exists_of_consistent
+      (orientationClass o) (isLocallyConsistent_orientationClass o)))
+
+theorem fundamentalClass_local (n : ℕ) (X : TopCat.{0}) [T2Space X] [SecondCountableTopology X]
+    [ChartedSpace (Fin n → ℝ) X] [CompactSpace X] [ConnectedSpace X] (o : Orientation X n) (x : X) :
+    absoluteRestriction X ({x}ᶜ) n (fundamentalClass n X o) = o.localGenerator x 1 := by
+  let := euclideanChartedSpace n X
+  apply (relativeHomologyEquiv X ({x}ᶜ) n).injective
+  rw [relativeHomologyEquiv_absoluteRestriction, fundamentalClass, LinearEquiv.apply_symm_apply]
+  exact Classical.choose_spec ((localToGlobal_empty (n := n) (M := X)).exists_of_consistent
+    (orientationClass o) (isLocallyConsistent_orientationClass o)) x (Set.notMem_empty x)
+
+theorem fundamentalClass_unique (n : ℕ) (X : TopCat.{0}) [T2Space X] [SecondCountableTopology X]
+    [ChartedSpace (Fin n → ℝ) X] [CompactSpace X] [ConnectedSpace X] (o : Orientation X n) (z : Hom X n)
+    (hz : ∀ x, absoluteRestriction X ({x}ᶜ) n z = o.localGenerator x 1) :
+    z = fundamentalClass n X o := by
+  let := euclideanChartedSpace n X
+  apply (relativeHomologyEquivOfEmpty X n).injective
+  apply (localToGlobal_empty (n := n) (M := X)).eq_of_pointRestriction_eq
+  intro x hx
+  have h₁ := relativeHomologyEquiv_absoluteRestriction X ({x}ᶜ) n z
+  have h₂ := relativeHomologyEquiv_absoluteRestriction X ({x}ᶜ) n (fundamentalClass n X o)
+  rw [hz x] at h₁
+  rw [fundamentalClass_local] at h₂
+  exact h₁.symm.trans h₂
+
+end FundamentalClass
 
 end OrientedManifoldCohomology
 
