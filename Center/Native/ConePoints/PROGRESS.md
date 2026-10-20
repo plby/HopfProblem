@@ -51,6 +51,9 @@ fields signature / visibility / imports / dependencies / representation / destin
   chart `(U × F)/H ≃ π⁻¹(U/H)`, the central fibre `F/H`).
 - B382–B393 (N39a–N39l) `43442c95` — FiniteQuotientGeometry.lean (equivariant contractions descend
   to the diagonal quotient, shrinking squares).
+- B394, B395, B398 (N40a, N40b, N40e) `d90c3a75`; B399 (N40f) `3d1839c8`; B396 (N40c) `3957d23c`;
+  B397 (N40d) `c74254ef` — FiniteQuotientGeometry.lean (Hausdorff, countable basis, averaged metric,
+  orbit metric, quotient chart, local contractibility of finite orbit quotients). N40 complete.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -79,7 +82,6 @@ fields signature / visibility / imports / dependencies / representation / destin
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return; N37e, N37g
   are explicit formulas for the hyperbolic exponential map, feasible), B364–B381 (N38, N01i–j),
-  B394–B399 (N40),
   B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
@@ -87,9 +89,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B394 (N40a) and the rest of N40 (Hausdorff, second countable, metrizable, locally contractible
-  orbit quotients), then N38 (+ N01i, N01j), N41–N46, in the destination files their ledger records
-  name; N37 as described above.
+- B364 (N38a) and the rest of N38 (+ N01i, N01j), then N41–N46, in the destination files their ledger
+  records name; N37 as described above.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,

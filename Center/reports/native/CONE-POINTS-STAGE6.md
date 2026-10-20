@@ -68,6 +68,10 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B355 | N36f | `3d070a25` | `StabilizerNeighborhood.{fibreHomeomorph, fibreHomeomorph_mk}` | same | within bounds |
 | B356 | N36g | `3d070a25` | `StabilizerNeighborhood.central_square` | same | within bounds |
 | B382–B393 | N39a–N39l | `43442c95` | `EquivariantQuotientGeometry.{retraction, retraction_mk, inclusion, inclusion_mk, interval_quotient_open, quotientHomotopy, quotientHomotopy_mk, quotientHomotopy_zero, quotientHomotopy_one, retraction_inclusion, quotientHomotopy_fixed, quotientInclusion, quotientInclusion_mk, retraction_shrink, inclusion_shrink, homotopy_shrink}` (one commit: twelve one-declaration boundaries) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
+| B394, B395, B398 | N40a, N40b, N40e | `d90c3a75` | `EquivariantQuotientGeometry.{finiteQuotient_t2, quotient_countable_basis, quotientLocalChart}` (one commit: three one-declaration boundaries) | `lake.sh build Lib.Topology.Covering.FiniteQuotientGeometry`: `Build completed successfully (8708 jobs).` | within bounds |
+| B399 | N40f | `3d1839c8` | `EquivariantQuotientGeometry.quotient_locallyContractible` | same | within bounds |
+| B396 | N40c | `3957d23c` | `EquivariantQuotientGeometry.{averagedMetric, averagedMetric_dist, averagedMetric_topology}` | same | within bounds |
+| B397 | N40d | `c74254ef` | `EquivariantQuotientGeometry.{orbitMetric, orbitMetric_dist, orbitMetric_topology}` | same | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -85,7 +89,14 @@ Implementation notes:
 - B012: `relativeChains` is declared `abbrev` (same constant, type and body as the recorded `def`): the
   rewriting of composites through the cokernel projection needs it reducible.
 - B012: `quotientAtlas` carries `@[instance_reducible]` (Lean's lint for class-valued definitions); same
-  signature.
+  signature. Likewise `averagedMetric` (B396) and `orbitMetric` (B397); both are built as
+  `MetricSpace.replaceTopology` of a core metric, so `averagedMetric_topology` and `orbitMetric_topology`
+  hold by `rfl`.
+- B394–B399 helpers (same file): `exists_disjoint_invariant_nhds`; `averagedDist` with `_self`, `_comm`,
+  `_triangle`, `_nonneg`, `_smul`, `_eq_zero`, `_continuous`, `dist_le_averagedDist`, `averagedMetricCore`,
+  `averagedMetricCore_topology`, `averagedMetric_smul`; `orbitDist` with `orbitDist_le`, `exists_orbitDist_eq`,
+  `le_orbitDist`, `_nonneg`, `_self`, `_smul_left`, `_smul_right`, `_comm`, `_triangle`, `_eq_zero`,
+  `_lt_iff`, `orbitQuotientDist`, `orbitQuotientDist_mk`, `orbitMetricCore`, `orbitMetricCore_topology`.
 - B012: `OrientedManifold.lean` does not yet import `Lib.AlgebraicTopology.CellularCohomology.FreeAction`
   (recorded in its final import list; the file is created by N10h/B102). The import will be added
   when that file exists.
