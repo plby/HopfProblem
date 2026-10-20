@@ -268,6 +268,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B191 | N22b | `05606c86` | `CellularResolution.{total, totalCoordinates}` | same | within bounds |
 | B192 | N22c | `05606c86` | `CellularResolution.{component, component_coordinates, total_d}` | same | within bounds |
 | B012 (completion, re-frozen ledger) | N02c | `a341e450` | `OrientedManifoldCohomology.{localCoverMap, quotientOrientation_local}` with the amended `[T2Space _]` signatures (`localCoverMap` is the recorded constructor `localCoverMapOfT1 n p hp x`; `quotientOrientation_local` from `quotientOrientation_localOfT1`; the `…OfT1` declarations stay, the recorded constructor uses `localCoverMapOfT1`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
+| B018a | N03fa | `07ed13ac` (with `1ce8cdb7`, `66ff1075`) | `OrientedManifoldCohomology.{Euclidean4, euclideanCoordinates, euclideanCoordinates_apply, homeomorphLocalMap, coordinateVertex, coordinateFaceVector, coordinateRadialFace, coordinateRadialFace_apply, coordinateSphereCycle, coordinateSphereCycle_closed, coordinateSphereGenerator, coordinateSphereMarking, coordinateSphereMarking_apply, euclideanRadial, euclideanRadial_apply, euclideanPsi, euclideanPsi_apply, euclideanLocalGenerator, euclideanLocalGenerator_normalization}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -350,6 +351,18 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   amended N02c (implemented, `a341e450`); R2 is resolved by the new nodes N03fa–N03fs (B018a–B018s) preceding N03f; R3
   (N04h) remains open. Recomputed closure with `deps2.py N04h` against the new ledger (the script's class table now
   reads the whole file): 260 blocked, 215 free; newly free are exactly N03fa–N03fs and N03f.
+- B018a (N03fa): the generator property of the coordinate cycle `σ` (needed for `coordinateSphereMarking` to be an
+  equivalence) is proved in the new FREE file `Lib/AlgebraicTopology/SingularHomology/Orientation/SimplexGenerator.lean`
+  (`66ff1075`): `SimplexGenerator.span_stdClass` — the standard affine `k`-simplex generates `H_k(ℝᵏ, ℝᵏ ∖ b)` at its
+  barycentre, by induction on `k` (connecting map, radial retraction, restriction to a point of the sphere, the
+  radial chart of the zeroth face hyperplane; in dimension one through path components). This replaces the
+  textbook's appeal to the simplicial–singular comparison (Hatcher 2.27), which is not in Lib. The general
+  local-to-global section of B075 moved verbatim to the new file `Orientation/AllDimensions.lean` (`1ce8cdb7`), with
+  the added `absoluteRestriction_injective_all`. OrientedManifold.lean imports `AllDimensions`, `SimplexGenerator` and
+  the recorded `LinearSphereAction`. Helpers of N03fa: `vertexAffine` (+ `_bary`, `_stdMap_face`, `_ne`),
+  `vertexAffinePunctured`, `sphereFaceMap` (+ `_bijective`), `coordinateSphereCycle_eq`,
+  `coordinateSphereGenerator_eq`, `span_coordinateSphereGenerator`,
+  `toSpanSingleton_coordinateSphereGenerator_bijective`, `coordinatesPunctured`, `euclideanRadial_bijective`.
 
 ## Returns
 

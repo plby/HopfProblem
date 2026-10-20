@@ -88,6 +88,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B183–B188 (N21a–f) `95c32215` — new `Lib/RepresentationTheory/Homological/CellularResolution.lean`.
 - B190–B192 (N22a–c) `05606c86` — CellularResolution.lean (Hom double complex, signed total complex).
 - B012 completion (amended N02c, R1 resolved) `a341e450` — `localCoverMap`, `quotientOrientation_local`.
+- B018a (N03fa) `07ed13ac` — OrientedManifold.lean (coordinate generator of `H₃(S³)`, local generators of `ℝ⁴`), with
+  the new Lib files `Orientation/AllDimensions.lean` (`1ce8cdb7`) and `Orientation/SimplexGenerator.lean` (`66ff1075`).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -115,7 +117,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
+- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a done; next B018b (N03fb, the compatible ball class).
 
 ## Next
 - The re-frozen ledger (SHA-256 `eb598e20…`) adds N03fa–N03fs (B018a–B018s) and unblocks N03f (R2 resolved): next
