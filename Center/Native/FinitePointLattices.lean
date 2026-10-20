@@ -104,6 +104,20 @@ theorem kernel_witness_four (x y z : ℤ) (h : x + y + 2*z = 0) :
     Matrix.one_apply]
   linarith
 
+/-- The cube basis `(e_u - e_w + e_δ, ...)`: the columns are a basis in which `B₁` is the cyclic
+permutation of the coordinates. -/
+def cubeBasisMatrix : Matrix (Fin 3) (Fin 3) ℤ :=
+  !![0,-1,1; 1,0,-1; 0,1,0]
+
+theorem cubeBasisMatrix_det : cubeBasisMatrix.det = 1 := by
+  simp [cubeBasisMatrix, Matrix.det_fin_three]
+
+/-- `B₁` acts on the cube basis as the cyclic permutation `(0 1 2)`. -/
+theorem cubeBasisMatrix_conjugacy : kernelMatrix 0 * cubeBasisMatrix = cubeBasisMatrix * !![0,1,0; 0,0,1; 1,0,0] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [kernelMatrix, cubeBasisMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+
 end Center.Native.FinitePoint.Lattice
 
 end
