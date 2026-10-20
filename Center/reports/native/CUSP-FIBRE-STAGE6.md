@@ -390,20 +390,22 @@ environment triple; the package-checkout guard reported no change.
   `PROGRESS.md`.
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.Surface` — exit 0, 8748 jobs.
 
-## Standard checks (head 72c4e498 and later; re-run after the `Ext.lean` change of 4c5b773d)
+## Standard checks (head b3af228b, the final state of this seat)
 
-- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9774 jobs)`
-  (`scratch/full2.log`); the Center audit rebuilt in it: 443 probes, all within
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9777 jobs)`
+  (`scratch/full3.log` at 40b7fc2d plus the focused build of `Surface.lean`, then re-run at
+  b3af228b: 9777 jobs, nothing to rebuild). Center audit: 443 probes, all within
   `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
-- `build Lib.AxiomAudit Shared.Proof.AxiomAudit`: `Build completed successfully (9495 jobs)`;
-  4432 probes (4413 with axioms, 19 axiom-free), all standard; no `sorryAx` (`scratch/audit_lib2.log`).
-- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9529 jobs)` (`scratch/chain2.log`).
+- `build Lib.AxiomAudit`: `Build completed successfully (9475 jobs)`; 4329 probes (4310 with
+  axioms, 19 axiom-free), all standard (`scratch/audit_lib3.log`). `build Shared.Proof.AxiomAudit`:
+  `Build completed successfully (9120 jobs)`; 125 probes, all standard (`scratch/audit_shared3.log`).
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9532 jobs)`.
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
-- Isolation greps for `Lib/`, `Shared/`, `Center/`: empty. Forbidden-declaration grep over the
-  new or extended modules: empty. `git diff --check`: empty.
+- Isolation greps for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no `Hopf`/`Center`),
+  `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`, `native_decide`,
+  `opaque`) over the new modules: empty. `git diff --check`: empty.
 - `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
-  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`
-  (`scratch/closure2.log`).
-- The modules of d2bd600c, feba71bd, 72c4e498 and 9fc22fe3 were each checked by their focused
-  build and `#print axioms`; the full-build lines above predate them (the coordinator's merge
-  rebuilds everything).
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
