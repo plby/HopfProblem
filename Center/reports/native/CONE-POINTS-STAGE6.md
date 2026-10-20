@@ -257,6 +257,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B103 | N12a | `2bc09fb1` | `SingularCohomologyCoverTransfer.{SimplexLift, simplexLift_card}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8802 jobs).` | within bounds |
 | B104 | N12b | `2bc09fb1` | `SingularCohomologyCoverTransfer.{simplexLift_face, simplexLift_face_val}` | same | within bounds |
 | B105 | N12c | `2bc09fb1` | `SingularCohomologyCoverTransfer.{chainTransfer, chainTransfer_simplex}` | same | within bounds |
+| B119, B125–B131 | N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l | — | returned (R6); N15p additionally needs mod-two Poincaré duality (the mod-two analogue of register P-1) | — | — |
 
 ### Implementation notes (continuation)
 
@@ -394,6 +395,21 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* (Pi D)ᵐᵒᵖ` (Mathlib's
   `IsQuotientCoveringMap.fundamentalGroupEquiv`) with `deckAction D (endpointEquiv D [p]).unop 0 = x`; implemented in
   exactly that form as `endpointEquivOp`, `endpointEquivOp_lift` (commit `8c8a9137`). Consumers: N09d, N13d.
+- **R6 (to Stages 1–3), nodes N15b, N15h, N15i, N15o, N15p, N15j, N15k, N15l (boundaries B119, B125–B131):
+  the characteristic-class part of the manifold route (P015, P015a).** The outputs ask for the genuine universal
+  Stiefel–Whitney classes `universalW r j ∈ H^j(BO(r); ℤ/2)` of the recorded Grassmannian model with classifying maps
+  of vector bundles over paracompact spaces (N15b), the Steenrod squares on mod-two singular cohomology (N15h) with
+  `Sq^k x = x²` (N15i), the mod-two fundamental class (N15o) and mod-two Poincaré duality (N15p), the Wu classes
+  (N15j), the Wu formula `w = Sq(v)` for the tangent bundle (N15k) and `w₂ = v₂` (N15l). None of this exists in Lib or
+  Mathlib: there are no characteristic classes, no cup-`i` products or Steenrod squares, Lib's relative and local
+  homology is integral only (the mod-two fundamental class would need the whole local-to-global machinery with `ℤ/2`
+  coefficients), and Poincaré duality is only the conditional register P-1. The definitions cannot be supplied by
+  placeholders, since N15k/N15l constrain them. The textbook cites these as standard (Milnor–Stasheff, Theorem 11.14,
+  Problem 14-B) and says itself (P047) that the cellular route P020–P031 "avoids duality, intersection forms,
+  transfer, Chern classes, Stiefel–Whitney classes, and the Wu formula". Proposed: drop the manifold-route evenness
+  argument (N15*, N16j–k, and the duality-based nodes N07c, N07f, N10a–e) from the Challenge and take the cellular route
+  for the corresponding conclusions, or open a separate FREE packet "mod-two cohomology operations and Wu's formula"
+  (several seat-weeks). The consumers are N15m, N15n, N16j, N16k.
 
 ## Final check lines
 
