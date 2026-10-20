@@ -742,6 +742,7 @@ import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.ExtTerm
 import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
+import Lib.Geometry.Toric.A2.LocalTopology
 
 /-!
 # Reusable V10 Section 6 library

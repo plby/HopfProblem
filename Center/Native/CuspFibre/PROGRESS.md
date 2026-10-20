@@ -20,11 +20,15 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B04 (N04): `Center/Native/CuspFibre/Geometry.lean` — the native collar is the model sector
   marking composed with the affine isotopy.
 
+- B05 (N05): `Lib/Geometry/Toric/A2/LocalTopology.lean` — the deck action as a covering, normal
+  crossings of the height along `W`, Hausdorff/second-countable/metrizable cap, local
+  contractibility of `W` and the tubes.
+
 ## In progress
-- B05 (N05): normal crossings, countability and metrizability (`Lib/Geometry/Toric/A2/LocalTopology.lean`).
+- B06 (N06): transport the local properties to the native cap.
 
 ## Next
-- B06 … B52 in the ledger's order.
+- B07 … B52 in the ledger's order.
 
 ## Blocked
 - None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.

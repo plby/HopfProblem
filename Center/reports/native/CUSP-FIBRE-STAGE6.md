@@ -70,3 +70,18 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9010 jobs, no
   warnings in the module.
 - Axioms: both outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B05 — N05, normal crossings, countability and metrizability
+
+- File: `Lib/Geometry/Toric/A2/LocalTopology.lean` (new, legacy header), imported from `Lib.lean`.
+- Outputs: the 12 public declarations of N05. The deck action is a Mathlib `MulAction` of
+  `Multiplicative L` on the tube (continuous, cancellative by `free`, properly discontinuous by
+  `proper`); `capMk` is a quotient covering map (`IsQuotientMap.isQuotientCoveringMap_of_properlyDiscontinuousSMul`),
+  hence a local homeomorphism; charts of the cap are the composites with the open chart embeddings
+  of `ModelHypotheses`; `cap_t2` by `capRel = MulAction.orbitRel`; second countability and local
+  compactness of `Y` from the open quotient map of the charts; local contractibility through a
+  general lemma (`exists_contractible_open_nhd`) for subspaces modelled by star-convex sets in a
+  chart.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.LocalTopology` — exit 0, 8746 jobs, no
+  warnings in the module.
+- Axioms: all 12 outputs within `[propext, Classical.choice, Quot.sound]`.
