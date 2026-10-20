@@ -10,6 +10,8 @@ import Lib.Geometry.Toric.A2.Normalization
 import Lib.Geometry.Toric.A2.RelativeBoundary
 import Lib.Geometry.Toric.A2.RelativePairs
 import Lib.Geometry.Toric.A2.Surface
+import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Lib.AlgebraicTopology.SingularCochains.DualEvaluation.CoefficientNormalization
 
 /-!
 # Homology of the central fibre
@@ -202,5 +204,87 @@ theorem fibreHomologyCoordinates_double [ModelHypotheses] (k : Fin 3) :
   show consAddEquiv ((doubleHomologyCoordinates 2) (Hmap (doubleSphere k) 2 projectiveLineClass), 0) = _
   rw [doubleHomologyCoordinates_generators]
   exact consAddEquiv_double k
+
+/-! ### Cohomology -/
+
+section Cohomology
+
+open AlgebraicTopology.SingularCochains AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT
+
+/-- Postcomposition with `ULift ℤ ≃+ ℤ` on additive duals. -/
+def uliftDualIso : moduleDual.{0, 0} Zcoeff ≅ moduleDual.{0, 0} (AddCommGrpCat.of ℤ) :=
+  NatIso.ofComponents (fun M => AddEquiv.toAddCommGrpIso
+    { toFun := fun φ => (AddEquiv.ulift : ULift.{0} ℤ ≃+ ℤ).toAddMonoidHom.comp φ
+      invFun := fun ψ => (AddEquiv.ulift : ULift.{0} ℤ ≃+ ℤ).symm.toAddMonoidHom.comp ψ
+      left_inv := fun φ => AddMonoidHom.ext fun _ => rfl
+      right_inv := fun ψ => AddMonoidHom.ext fun _ => rfl
+      map_add' := fun φ ψ => AddMonoidHom.ext fun _ => rfl })
+    (fun f => by
+      apply AddCommGrpCat.hom_ext
+      apply AddMonoidHom.ext; intro φ
+      apply AddMonoidHom.ext; intro c
+      rfl)
+
+/-- Integral cohomology with `ULift ℤ` and with `ℤ` coefficients agree. -/
+def uliftCohomologyEquiv (X : Type) [TopologicalSpace X] (n : ℕ) :
+    Hco X n ≃+ SingularIntegralCohomology.Coh (TopCat.of X) n :=
+  ((HomologicalComplex.homologyFunctor AddCommGrpCat.{0} (ComplexShape.up ℕ) n).mapIso
+    ((NatIso.mapHomologicalComplex uliftDualIso (ComplexShape.down ℕ).symm).app
+      ((HomologicalComplex.opFunctor (ModuleCat.{0} ℤ) (ComplexShape.down ℕ)).obj
+        (Opposite.op (chains X))))).addCommGroupIsoToAddEquiv
+
+/-- The dual coordinates of a functional on a module with coordinates. -/
+def dualCoords {M : Type*} [AddCommGroup M] [Module ℤ M] {r : ℕ} (φ : M ≃ₗ[ℤ] (Fin r → ℤ)) :
+    (M →ₗ[ℤ] ℤ) ≃+ (Fin r → ℤ) where
+  toFun f i := f (φ.symm (Pi.single i 1))
+  invFun v := (dotProductBilin ℤ ℤ v).comp φ.toLinearMap
+  left_inv f := by
+    apply LinearMap.ext; intro z
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, dotProductBilin_apply_apply, dotProduct]
+    have hz : z = ∑ i, (φ z i) • φ.symm (Pi.single i 1) := by
+      apply φ.injective
+      rw [map_sum]
+      simp only [map_zsmul, LinearEquiv.apply_symm_apply]
+      funext j; simp [Finset.sum_apply, Pi.single_apply]
+    conv_rhs => rw [hz]
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_zsmul, smul_eq_mul, mul_comm]
+  right_inv v := by
+    funext i
+    simp [dotProductBilin_apply_apply, dotProduct, Pi.single_apply]
+  map_add' f g := by funext i; rfl
+
+theorem dualCoords_spec {M : Type*} [AddCommGroup M] [Module ℤ M] {r : ℕ} (φ : M ≃ₗ[ℤ] (Fin r → ℤ))
+    (f : M →ₗ[ℤ] ℤ) (z : M) : f z = dualCoords φ f ⬝ᵥ φ z := by
+  conv_lhs => rw [← (dualCoords φ).symm_apply_apply f]
+  rfl
+
+theorem fibreHomology_projective [ModelHypotheses] (m : ℕ) : Module.Projective ℤ ((chains W).homology m) :=
+  Module.Projective.of_equiv (fibreHomologyCoordinates m).symm
+
+/-- The Kronecker evaluation of `W` in positive degrees, an isomorphism. -/
+def fibreEvaluationEquiv [ModelHypotheses] (m : ℕ) : Hco W (m + 1) ≃+ (H W (m + 1) →ₗ[ℤ] ℤ) :=
+  haveI := fibreHomology_projective m
+  haveI := singularUliftIntCohomologyEvaluation_isIso_of_projective W m
+  (asIso (uliftIntCohomologyEvaluation (chains W) m)).addCommGroupIsoToAddEquiv
+
+/-- Degree zero. -/
+def fibreEvaluationZero [ModelHypotheses] : Hco W 0 ≃+ (H W 0 →ₗ[ℤ] ℤ) :=
+  (uliftCohomologyEquiv W 0).trans
+    (LinearEquiv.ofBijective _ (SingularCohomologyCoverTransfer.uct_zero (TopCat.of W))).toAddEquiv
+
+end Cohomology
+
+def fibreCohomologyCoordinates [ModelHypotheses] (n : ℕ) : Hco W n ≃+ (Fin (fibreRank n) → ℤ) :=
+  match n with
+  | 0 => fibreEvaluationZero.trans (dualCoords (fibreHomologyCoordinates 0))
+  | m + 1 => (fibreEvaluationEquiv m).trans (dualCoords (fibreHomologyCoordinates (m + 1)))
+
+theorem fibreCohomologyCoordinates_evaluation [ModelHypotheses] (a : Hco W 2) (z : H W 2) :
+  (AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.uliftIntCohomologyEvaluation
+    (SingularChains.singularComplex W) 1).hom a z =
+  (fibreCohomologyCoordinates 2 a) ⬝ᵥ (fibreHomologyCoordinates 2 z) :=
+  dualCoords_spec (fibreHomologyCoordinates 2) _ z
 
 end Geometry.Toric.A2

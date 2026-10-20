@@ -65,11 +65,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   `thetaHomologyCoordinates`.
 - N16 `Lib/Geometry/Toric/A2/RelativeBoundary.lean` — all 6 outputs (commits 3df7159a and the one
   titled 'evaluate the relative homology of the central fibre on the polygon').
-- N17 `Lib/Geometry/Toric/A2/CentralHomology.lean` — PARTIAL, 3 of 6 (commit titled 'compute the
-  homology of the central fibre'); deferred: `baseClass_coordinates` (equivalent to N12's
-  `polygonChain_baseClass`), `fibreCohomologyCoordinates` and `fibreCohomologyCoordinates_evaluation`
-  (degree-zero cohomology of a path-connected space and the Lib UCT
-  `singularUliftIntCohomologyEvaluation_isIso_of_projective` in positive degrees).
+- N17 `Lib/Geometry/Toric/A2/CentralHomology.lean` — PARTIAL, 5 of 6 (commits 270896ab and the one
+  titled 'identify the cohomology of the central fibre'); deferred: `baseClass_coordinates`
+  (equivalent to N12's `polygonChain_baseClass`).
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

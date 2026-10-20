@@ -733,3 +733,16 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   successfully (8809 jobs)`; probe `scratch/probe_N17.lean`, 3 `#print axioms` lines within the
   standard axioms (`scratch/b17.log`).
 
+### B17 (continued) — cohomology coordinates (now 5 of 6)
+
+- `fibreCohomologyCoordinates`: in positive degrees the Lib UCT
+  `singularUliftIntCohomologyEvaluation_isIso_of_projective` (the preceding homology is free by
+  `fibreHomologyCoordinates`); in degree zero `ULift ℤ`-cochains are identified with `ℤ`-cochains
+  (`uliftDualIso`, a natural isomorphism of additive duals) and `uct_zero` applies; the dual
+  coordinates of a functional are its values on the coordinate basis (`dualCoords`).
+  `fibreCohomologyCoordinates_evaluation` is `dualCoords_spec`. CentralHomology now imports
+  `CoverTransfer` and `CoefficientNormalization`.
+- Still deferred: `baseClass_coordinates`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CentralHomology` — `Build completed
+  successfully (8858 jobs)`; probe of the five outputs within the standard axioms (`scratch/b17.log`).
+
