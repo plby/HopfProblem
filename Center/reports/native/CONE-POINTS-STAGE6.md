@@ -278,7 +278,7 @@ Implementation notes:
 
 ## Final check lines
 
-Run at head `8481f8ac` (before the docs commit that records them) through the guarded wrapper:
+Run at head `2a9dd34c` (all code commits up to and including `17e29ee4`; later commits touch only the receipt and PROGRESS.md) through the guarded wrapper:
 - `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9761 jobs).`
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9518 jobs).`
   (`Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]`)
