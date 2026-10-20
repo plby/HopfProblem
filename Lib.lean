@@ -756,6 +756,7 @@ import Lib.Geometry.Toric.A2.LocalSystem
 import Lib.Geometry.Toric.A2.Surface
 import Lib.Geometry.Toric.A2.ChartTransition
 import Lib.Geometry.Toric.A2.Divisors
+import Lib.Geometry.Toric.A2.Normalization
 
 /-!
 # Reusable V10 Section 6 library

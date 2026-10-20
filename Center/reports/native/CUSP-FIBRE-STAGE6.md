@@ -516,3 +516,31 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   `_divisor`, `_class`). None of the N08 outputs is used by name outside N08 except by N20/N21
   (`canonicalClass`, `canonicalDivisorCycle`, `intersectionForm`, `intersectionMatrix`), so the
   path to CF2 (N09–N17, N26–N39) is independent of the deferred and returned items.
+
+### B09 — N09, normalization and exact branch identifications (PARTIAL)
+
+- File: `Lib/Geometry/Toric/A2/Normalization.lean` (new, legacy header; the ledger's imports plus
+  `LocalTopology`, `Model`, `Surface`), imported from `Lib.lean`.
+- Outputs proved (27 of 30): `normalization` (`s ↦ capMk s`), `normalization_quotient`,
+  `normalization_fibre` (a preimage of `capMk y` is the translate `deck (-(v₀,v₁)) y` for its
+  vanishing ray `v`, unique by freeness), `normalization_surjective`, `doubleLocus`, `D`,
+  `doubleSphere` (`ν ∘ boundaryParam k`, `k = 0,1,2`), `tripleP`, `tripleQ` (images of the vertices
+  of `up(0,0)` and `down(0,-1)`), `doubleSphere_intersections`, `analyticGerms`, `coordinateGerm`,
+  `crossingIdeal`, `CrossingRing`, `BranchRing`, `branchRingMap`, `branchRingMap_mk`,
+  `normalization_opposite` (the translation by `-n_k` maps the face points of the `k`-th curve
+  literally onto those of the `(k+3)`-th), `normalization_local_branches` (a cap chart shrunk so that
+  the coordinates outside the vanishing set `I` do not vanish; the index of a preimage is locally
+  constant), `doubleSphere_normalization`, `doubleSphere_endpoints`, `surfaceHolomorphicGerms`,
+  `fibreHolomorphicGerms`, `NormalizationGerms`, `normalizationGermMap` (pullback of germs along
+  `ν`, holomorphic by `capCharts_monomial` on the face charts), `normalizationGermMap_value`, the
+  structure `AnalyticNormalizationChart`. The finite statements about the six cones
+  (`cone_not_opposite`, `cone_shift_trivial`, `cone_shift_vertex`, `cone_ray_boundary`) are decided.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Normalization` — `Build completed successfully
+  (8751 jobs)`; probe `scratch/probe_N09.lean` (all 27 statements re-elaborated, `#print axioms`
+  all within `[propext, Classical.choice, Quot.sound]`, `scratch/b09.log`).
+- Deferred, not returned (true statements; they need the algebra of convergent power series, which
+  neither Mathlib nor Lib provides): `branchRing_normalization` (that `ℂ{x}/(xᵢ)` is a normal
+  domain finite over `ℂ{x}/(∏_{i∈I} xᵢ)` and is its normalization), `normalizationAnalyticChart`
+  (the ring isomorphism of holomorphic germs of `W` with `ℂ{x}/(∏ xᵢ)` needs that an analytic germ
+  vanishing on `{∏ xᵢ = 0}` is divisible by `∏ xᵢ`), `normalization_actual_integralClosure`.
+  None of the three is used by name outside N09.

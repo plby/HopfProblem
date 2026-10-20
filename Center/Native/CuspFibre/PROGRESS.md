@@ -45,6 +45,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   numerical data of the blown-up plane and line bundle clutchings'); RETURN of
   `geometricIntersection_existsUnique` and its five consumers to Stage 1–3 (receipt, B08); the
   normal-bundle clutching block, `boundary_classes` and the canonical forms deferred.
+- N09 `Lib/Geometry/Toric/A2/Normalization.lean` — PARTIAL, 27 of 30 (commit titled 'identify the
+  normalization of the central fibre'); deferred: `branchRing_normalization`,
+  `normalizationAnalyticChart`, `normalization_actual_integralClosure` (convergent power series).
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
