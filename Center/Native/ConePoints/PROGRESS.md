@@ -1,55 +1,97 @@
 # Cone-points packet — progress (seat `stage6-cone-points`, branch `seat/stage6-cone-points`)
 
-Base: `center/native@2bef9476`. Receipt: `Center/reports/native/CONE-POINTS-STAGE6.md`.
-Ledger: `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_LEDGER.md` (SHA-256 `f9c19765…`), 456 boundaries
-in the order of its section 3; implement in that order, one boundary at a time.
+Base: `center/native@2bef9476`. Receipt: `Center/reports/native/CONE-POINTS-STAGE6.md` (per-boundary
+table, commits, check lines, returns with reasons, implementation notes).
+Ledger: `~/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_LEDGER.md` (SHA-256 `f9c19765…`), 456
+boundaries in the order of its section 3 (`B001 N01a … B456 N48e`; the boundary list is in section 4
+and in the interface receipt). Read one ChallengeNode record at a time (`### <node id> —` heading;
+fields signature / visibility / imports / dependencies / representation / destination).
 
-## Done
-- B001–B005 (N01a–N01e), `cbaa995a`: `Center/Native/FinitePointQuotients.lean` — the fixed data of the
-  two cone points and their four arithmetic verifications.
-- B006 (N01f), `de4d81f5`: the cyclic action `ρᵢ : ℤ/mᵢ →* Homeo(T⁴)` and the induced continuous
-  `MulAction`.
-- B007–B009 (N01g, N01h, N01k), `6ce448d0`: the orbit space `Space i`, the orbit map, `γ(vᵢ) = σᵢ`.
-- B010 (N02a), `928bbdc4`: `Lib/Topology/Covering/FiniteQuotientGeometry.lean` — a free action of a finite
-  group on a Hausdorff space is a quotient covering with `|G|`-point fibres.
-- B011 (N02b), `78fc26da`: the transported atlas and its smoothness; the unit torus `(ℝ/ℤ)ⁿ` as the
-  quotient of `ℝⁿ` by `ℤⁿ` with its atlas and (analytic) manifold structure;
-  `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` with `SingularIntegralCohomology.torus`.
-- B012 (N02c), `5383de2a`: `Lib/AlgebraicTopology/CellularCohomology/Basic.lean` (relative chains as a
-  cokernel) and `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean` (comparison with the
-  quotient presentation, orientations, the local map of a covering through a sheet, descent of an
-  invariant orientation to the orbit space). Twelve of fourteen outputs; `localCoverMap` and
-  `quotientOrientation_local` returned to Stage 5 (R1 in the receipt: missing `[T2Space _]`), supplied
-  as `localCoverMapOfT1`, `quotientOrientation_localOfT1`.
+## How to resume
+1. `git log --oneline` on this branch: every commit is one green boundary group (focused check passed,
+   axioms within `[propext, Classical.choice, Quot.sound]`).
+2. The next boundary to implement is listed under "Next" below; implement it in the destination file
+   named by its ledger record (files created so far are listed under "Files").
+3. Nodes listed under "Blocked" depend (through "Accepted predecessors" or "Exact earlier typed inputs")
+   on a returned node; `scratch/deps2.py <ids>` in the seat directory `/home/goblin/seats/stage6-cone-points`
+   computes the closure (`python3 deps2.py N03f N04h`).
 
-- B013–B016 (N03a–N03d), `427d3851`: freeness of the actions, the orbit maps are principal
-  `Cᵢ`-coverings with `mᵢ`-point fibres, `Sᵢ` compact and connected.
-- B017 (N03e), `49c7ad34`: `Center/Native/FinitePointManifolds.lean` — `T⁴` and `Sᵢ` as analytic
-  manifolds (atlases transported along the coverings), `Sᵢ` second countable and Hausdorff.
+## Done (boundary, node, commit)
+- B001–B005 (N01a–N01e) `cbaa995a`; B006 (N01f) `de4d81f5`; B007–B009 (N01g, N01h, N01k) `6ce448d0`
+  — `Center/Native/FinitePointQuotients.lean`.
+- B010 (N02a) `928bbdc4`; B011 (N02b) `78fc26da` — `Lib/Topology/Covering/FiniteQuotientGeometry.lean`,
+  `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` (`torus`).
+- B012 (N02c) `5383de2a` — `Lib/AlgebraicTopology/CellularCohomology/Basic.lean`,
+  `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean`; 12 of 14 outputs (return R1 for
+  `localCoverMap`, `quotientOrientation_local`; supplied as `localCoverMapOfT1`, `quotientOrientation_localOfT1`).
+- B013–B016 (N03a–N03d) `427d3851` — FinitePointQuotients.lean.
+- B017 (N03e) `49c7ad34` — `Center/Native/FinitePointManifolds.lean` (import switched in `2d05133e`).
+- B019–B021 (N04a–N04c) `5bce13c2` — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`.
+- B022 (N04d) `432e7022`; B023 (N04e) `e369bc67`; B024–B025 (N04f–N04g) `7b2fdc9c` —
+  `Lib/Topology/MappingTorus/AffineQuotient.lean` (+ `MappingTorus.conjugate`, `2da4ff53`; import
+  switched to CoverTransfer in `50b2c5ff`).
+- B026 (N04h) `aea99fd7` — **partial**: `Coh`, `Hom`, `pullback`, `pushforward`, `evaluation`, `cup`,
+  `Total`, `circle`, `character`, `frontFace`, `backFace`, `cupCochain` in IntegralRing.lean. Not done:
+  `gradedRing`, `gradedRing_mul`, `totalPullback`, `totalPullback_of` (need associativity and unit of
+  the cup product on cohomology — provable at the chain level, not in Lib), `circleGenerator`,
+  `circleGenerator_period` (the generator of `H¹(S¹)` dual to the positive loop, through `uct_zero`/UCT
+  and `coordinateH1`), `cupCycle`, `cupCycle_cochain`, `cup_representative` (relate the categorical
+  `cycles`/`homologyπ` of the cochain complex to `CochainCocycle.cocycleClass` and `cupProduct_cocycleClass`),
+  and `marking`, `marking_generator`, `gradedMarking`, `gradedMarking_product` (return R3).
+- B030–B031 (N05a–N05b) `00eaf6c0` — `Center/Native/FinitePointLattices.lean`.
+- B032–B034 (N05c–N05e) `2b0e5f8e` — `Center/Native/FinitePointMappingTori.lean`.
+- B077 (N07e) `20a520f1` — `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean` (UCT sequence,
+  `uct_zero`, `evaluation_positive`).
+- B091–B092 (N09f–N09g) `decc6ae7` — FinitePointLattices.lean (`kernel_witness_three/four`).
 
-- B019–B021 (N04a–N04c), `5bce13c2`: `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` — the
-  integral splitting `M ≃ ℤ × ker γ` along a primitive character.
-- B022–B025 (N04d–N04g), `432e7022`, `e369bc67`, `7b2fdc9c`: `Lib/Topology/MappingTorus/AffineQuotient.lean`
-  — the torus coordinates of an affine cyclic action, the generator as a shift, the quotient as the
-  mapping torus of the linear part, the unrolling; `MappingTorus.conjugate` (`2da4ff53`).
-- B030–B031 (N05a–N05b), `00eaf6c0`: `Center/Native/FinitePointLattices.lean`.
-- B032–B034 (N05c–N05e), `2b0e5f8e`: `Center/Native/FinitePointMappingTori.lean` — `Sᵢ ≃ M_{Bᵢ}`.
+## Returned (full reasons in the receipt, section "Returns")
+- R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
+- R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`.
+- R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
+
+## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
+- B074 (N07a) cap product on homology with `cap_cup_evaluation`: chain-level `SingularCapProduct.capChain`
+  and the identity `ψ(φ ∩ σ) = (φ ∪ ψ)(σ)` exist in Lib (`CapProduct/Chain.lean`); the descent of the
+  cap to homology classes (Leibniz `boundary_capChain`), the `n - r` convention (zero for `r > n`) and
+  the `cast` are to be written (estimate: several hours).
+- B075 (N07b) fundamental class: transport `ManifoldOrientation.fundamentalClass` (needs `2 ≤ n` and
+  EuclideanSpace charts) through `relativeHomologyEquiv`; dimensions `0`, `1` need separate proofs
+  or a Stage 5 hypothesis `2 ≤ n`.
+- B076 (N07c) Poincaré duality: unconditional statement; Lib has only the conditional
+  `PoincareDuality.IsPoincareDuality` (registered P-1) — likely a return to Stages 1–3.
+- B078–B079 (N07g, N07h), B080 (N07i, finite CW models of compact smooth manifolds: a triangulation
+  theorem, not in Lib — likely a return), B081 (N03g).
+- B082–B090 (N08a–N08i): the presented group `Π` of the affine action, its deck action, normal forms,
+  the identification with the deck group and with `π₁(T/⟨g⟩)`, abelianization, Hurewicz. All
+  feasible; N08e–f need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π`.
+- B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
+  Stiefel–Whitney, Steenrod, Wu — large), B134–B137 (N16a–d, linear algebra), B141 (N17,
+  determinant/index identities; `Lib/LinearAlgebra/FreeModule/Finite/CardQuotient.lean` has
+  `Matrix.natAbs_det_eq_natCard_quotient_range_toLin'`), B142 (N19a), B183–B204 (N21–N23, group
+  cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
+  B328–B331 (N34), B350–B363 (N36–N37), B364–B381 (N38, N01i–j), B382–B399 (N39–N40),
+  B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
+- Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
 ## In progress
-- B074 (N07a): `Lib/...` cap product map (reading).
+- None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B074–B081 (N07a–N07i, N03g), B082–B090 (N08a–N08i), then the rest of the 319 boundaries independent
-  of R2/R3 in ledger order.
+- B141 (N17) `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index,
+  scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line,
+  matrix_range_representation}` in `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`; then
+  B134–B137 (N16a–d) in the files the ledger records; then the N36–N46 region (charts at the cone
+  points, stalks).
 
-## Blocked
-- R1: `localCoverMap`, `quotientOrientation_local` (N02c) await the Stage 5 correction; boundaries whose
-  statements mention them are blocked, boundaries that only use `coverLocalMap`/`localDegreePreserving`
-  are not.
-- R2: N03f (B018, the orientation of `T⁴` and of `Sᵢ`) returned to Stages 1–3 (missing textbook step:
-  the orientation of `T⁴` and its invariance under the determinant-one affine generator); consumers
-  N11a (B155), N16k (B166) and their descendants are blocked.
-- R3: N04h (B026, the cohomology ring of the torus as the exterior algebra, Hatcher 3.16) returned to
-  Stages 1–3: a separate FREE development. Blocked with R2: 137 nodes (B026–B029, B035–B073, N09a–e,
-  N11*, N14*, N16h–k, N18*, N28h–u, N31c,i–k, N32*, N33b–t, N35*, N47*, N48*); the list is in
-  `scratch/deps.py` of the seat directory and in the receipt.
+## Files created by this packet so far
+- `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
+  `FinitePointMappingTori.lean`; `Center/Native/ConePoints/PROGRESS.md`;
+  `Center/reports/native/CONE-POINTS-STAGE6.md`.
+- `Lib/Topology/Covering/FiniteQuotientGeometry.lean`, `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`,
+  `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, `Lib/AlgebraicTopology/CellularCohomology/Basic.lean`,
+  `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean`, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`,
+  `Lib/Topology/MappingTorus/AffineQuotient.lean`.
+- Import deviations from the recorded lists (all noted in the receipt): FinitePointQuotients imports
+  FiniteQuotientGeometry; FinitePointLattices imports CyclicIntegralAlgebra; FinitePointMappingTori
+  imports FinitePointLattices instead of FinitePointCohomology (blocked); OrientedManifold does not yet
+  import CellularCohomology/FreeAction (created by N10h).
