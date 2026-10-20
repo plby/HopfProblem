@@ -112,6 +112,18 @@ def allDegreeNormalization {X Y : TopCat.{0}}
         Functor.isoWhiskerLeft (CategoryTheory.Sheaf.Leray.freeOpenFunctor X).op
           (resolutionHomologyExtIsoAll I n))
 
+/-- The sheaf/singular comparison in every degree: degree zero through the degree-zero
+comparison of the sheafified singular cochains, positive degrees through
+`constantSheafCohomologyIsoSingular`. -/
+def allDegreeComparison (X : TopCat.{0}) [MetrizableSpace X] (hLC : LocallyContractibleSpace X) (n : ℕ) :
+  AddCommGrpCat.of (CategoryTheory.Sheaf.H (TopCat.ConstantSheaf.sheaf X Zcoeff) n) ≅ Hco X n :=
+  match n with
+  | 0 => TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingularZero X Zcoeff hLC
+  | n + 1 => TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular X Zcoeff hLC n
+
+theorem allDegreeComparison_succ (X : TopCat.{0}) [MetrizableSpace X] (hLC : LocallyContractibleSpace X) (n : ℕ) :
+  allDegreeComparison X hLC (n+1) = TopCat.SingularCochainSheaf.constantSheafCohomologyIsoSingular X Zcoeff hLC n := rfl
+
 /-- In positive degree the all-degree identification is the positive-degree one. -/
 theorem resolutionHomologyExtIsoAll_succ {X : TopCat.{0}} {G : TopCat.Sheaf AddCommGrpCat X}
     (I : InjectiveResolution G) (n : ℕ) :

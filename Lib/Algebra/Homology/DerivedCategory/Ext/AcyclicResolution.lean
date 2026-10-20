@@ -7,6 +7,7 @@ SPDX-License-Identifier: Apache-2.0
 module
 
 public import Lib.Algebra.Homology.DerivedCategory.Ext.AcyclicResolutionH1Naturality
+public import Lib.Algebra.Homology.DerivedCategory.Ext.ShortExactDegreeOne
 
 /-!
 # Indexed acyclic resolutions and dimension shifting in every positive degree
@@ -767,6 +768,58 @@ theorem Hom.extIsoHomology_naturality {R S : AcyclicResolution (C := C)}
   have hWindow : q ≫ jS = jR ≫ g :=
     f.evaluatedWindowIso_inv_naturality P n
   exact compThreeNaturality a lS eS jS lR m eR q jR g hLocal hEval hWindow
+
+/-! ## Degree zero -/
+
+/-- The degree-zero cocycles of the evaluated complex are the classes killed by the first
+quotient map `X 0 ⟶ Z 1`: the kernel of `Ext⁰(P, d 0)` is the kernel of `Ext⁰(P, p 0)`. -/
+theorem ker_postcomp_d_zero (P : C) :
+    ((mk₀ (R.d 0)).postcomp P (add_zero 0)).ker =
+      ((mk₀ (R.p 0)).postcomp P (add_zero 0)).ker := by
+  have hmono : Mono (R.i 1) := (R.shortExact 1).mono_f
+  ext x
+  change x.comp (mk₀ (R.d 0)) (add_zero 0) = 0 ↔ x.comp (mk₀ (R.p 0)) (add_zero 0) = 0
+  rw [d, ← mk₀_comp_mk₀, ← comp_assoc_of_third_deg_zero]
+  constructor
+  · intro h
+    apply postcomp_mk₀_injective_of_mono P (R.i 1)
+    change (x.comp (mk₀ (R.p 0)) (add_zero 0)).comp (mk₀ (R.i 1)) (add_zero 0) = _
+    rw [h, (mk₀ (R.i 1)).postcomp P (add_zero 0) |>.map_zero]
+  · intro h
+    change (x.comp (mk₀ (R.p 0)) (add_zero 0)).comp (mk₀ (R.i 1)) (add_zero 0) = 0
+    rw [h, zero_comp]
+
+/-- Degree-zero cocycles of the evaluated complex. -/
+theorem sc_zero_g_eq_zero_iff (P : C) (x : (R.evaluatedComplex P).X 0) :
+    ((R.evaluatedComplex P).sc 0).g x = 0 ↔ x.comp (mk₀ (R.d 0)) (add_zero 0) = 0 := by
+  change (R.evaluatedComplex P).d 0 ((ComplexShape.up ℕ).next 0) x = 0 ↔ _
+  rw [CochainComplex.next, R.evaluatedComplex_d]
+  rfl
+
+/-- The kernel of `Ext⁰(P, d 0)` as the cocycles of the short complex at degree zero. -/
+def kerDZeroEquivCycles (P : C) :
+    ((mk₀ (R.d 0)).postcomp P (add_zero 0)).ker ≃+
+      (((R.evaluatedComplex P).sc 0).g.hom).ker where
+  toFun x := ⟨x.1, (R.sc_zero_g_eq_zero_iff P x.1).mpr x.2⟩
+  invFun y := ⟨y.1, (R.sc_zero_g_eq_zero_iff P y.1).mp y.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_add' _ _ := rfl
+
+/-- The degree-zero comparison: `Ext⁰(P, Z 0)` is the kernel of `Ext⁰(P, X 0) ⟶ Ext⁰(P, X 1)`,
+hence the degree-zero homology of the literal `Ext⁰(P, -)` complex.  No acyclicity is needed. -/
+def extZeroAddEquivHomologyZero (P : C) :
+    Ext P (R.Z 0) 0 ≃+ (R.evaluatedComplex P).homology 0 :=
+  (extZeroEquivKerPostcompG P (R.shortExact 0)).trans
+    ((AddEquiv.addSubgroupCongr (R.ker_postcomp_d_zero P).symm).trans
+      ((R.kerDZeroEquivCycles P).trans
+        (((R.evaluatedComplex P).sc 0).abCyclesIso.symm.addCommGroupIsoToAddEquiv.trans
+          (R.evaluatedComplex P).isoHomologyπ₀.addCommGroupIsoToAddEquiv)))
+
+/-- The degree-zero comparison with the homology of the literal `Ext⁰(P, -)` complex. -/
+def extIsoHomologyZero (P : C) :
+    AddCommGrpCat.of (Ext P (R.Z 0) 0) ≅ (R.evaluatedComplex P).homology 0 :=
+  (R.extZeroAddEquivHomologyZero P).toAddCommGrpIso
 
 end AcyclicResolution
 

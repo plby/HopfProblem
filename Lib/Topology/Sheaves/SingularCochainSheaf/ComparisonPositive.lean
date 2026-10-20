@@ -50,6 +50,32 @@ def constantSheafGlobalIso (hLC : LocallyContractibleSpace X)
     (HomologicalComplex.homologyMapIso
       (resolutionGlobalComplexIso X A hLC) (n + 1))
 
+/-- `H^0(X; A_X)` is the degree-zero homology of the complex of global sections of the sheafified
+singular-cochain complex. -/
+def constantSheafGlobalIsoZero (hLC : LocallyContractibleSpace X) :
+    AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0} (TopCat.ConstantSheaf.sheaf X A) 0) ≅
+      (globalCochainComplex X A).homology 0 :=
+  Iso.trans
+    (TopCat.SheafCohomology.AcyclicResolution.extIsoGlobalHomologyZero (resolution X A hLC))
+    (HomologicalComplex.homologyMapIso (resolutionGlobalComplexIso X A hLC) 0)
+
+/-- On a metrizable space the sheafification unit on singular cochains induces an isomorphism on
+homology in degree zero. -/
+theorem globalCochainComparison_homology_isIso_zero_of_metrizable [MetrizableSpace X] :
+    IsIso (HomologicalComplex.homologyMap (globalCochainComparison X A) 0) := by
+  let _ : MetricSpace X := metrizableSpaceMetric X
+  exact globalCochainComparison_homology_isIso_zero X A (hasSmallChainEquivalences_barycentric X)
+
+/-- `H^0(X; A_X) ≅ H^0_sing(X; A)` for a locally contractible metrizable space `X`. -/
+def constantSheafCohomologyIsoSingularZero (hLC : LocallyContractibleSpace X)
+    [MetrizableSpace X] :
+    AddCommGrpCat.of (CategoryTheory.Sheaf.H.{0} (TopCat.ConstantSheaf.sheaf X A) 0) ≅
+      (AlgebraicTopology.SingularCochains.complex X A).homology 0 := by
+  let _ : IsIso (HomologicalComplex.homologyMap (globalCochainComparison X A) 0) :=
+    globalCochainComparison_homology_isIso_zero_of_metrizable X A
+  exact Iso.trans (constantSheafGlobalIsoZero X A hLC)
+    (asIso (HomologicalComplex.homologyMap (globalCochainComparison X A) 0)).symm
+
 /-- On a metrizable space the sheafification unit on singular cochains induces an isomorphism on
 homology in every positive degree; small chains suffice to compute cohomology
 (Hatcher, Prop. 2.21). -/

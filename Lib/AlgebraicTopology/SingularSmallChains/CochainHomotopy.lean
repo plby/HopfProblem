@@ -96,6 +96,39 @@ theorem smallCochain_boundary_of_restriction_boundary_succ
       (E.homotopyHomInvId.hom (n + 1) n phi) + phi at hh
   rw [hh, add_sub_cancel_left]
 
+/-- Under a literal small-chain homotopy equivalence, every degree-zero small cocycle is the
+exact restriction of a global cocycle. -/
+theorem smallCochain_cocycle_lift_exact_zero
+    {X : Type} [TopologicalSpace X] {I : Type}
+    (A : AddCommGrpCat.{0}) (U : I → Set X)
+    (e : HomotopyEquiv (complex U) (AlgebraicTopology.SingularCochains.chains X))
+    (he : e.hom = inclusion U)
+    (phi : (AlgebraicTopology.SingularCochains.dualComplex A (complex U)).X 0)
+    (hphi : (AlgebraicTopology.SingularCochains.dualComplex A (complex U)).d 0 1 phi = 0) :
+    ∃ psi : (AlgebraicTopology.SingularCochains.complex X A).X 0,
+      (AlgebraicTopology.SingularCochains.complex X A).d 0 1 psi = 0 ∧
+      (cochainRestriction A U).f 0 psi = phi := by
+  let E := cochainRestrictionHomotopyEquiv A U e he
+  refine ⟨E.inv.f 0 phi, ?_, ?_⟩
+  · rw [cochainMap_d E.inv 0 1, hphi, map_zero]
+  · exact CochainComplex.homotopy_on_cocycle_zero E.homotopyInvHomId phi hphi
+
+/-- Under a literal small-chain homotopy equivalence, a global degree-zero cocycle with zero
+small restriction is zero. -/
+theorem smallCochain_eq_zero_of_restriction_zero
+    {X : Type} [TopologicalSpace X] {I : Type}
+    (A : AddCommGrpCat.{0}) (U : I → Set X)
+    (e : HomotopyEquiv (complex U) (AlgebraicTopology.SingularCochains.chains X))
+    (he : e.hom = inclusion U)
+    (phi : (AlgebraicTopology.SingularCochains.complex X A).X 0)
+    (hphi : (AlgebraicTopology.SingularCochains.complex X A).d 0 1 phi = 0)
+    (hr : (cochainRestriction A U).f 0 phi = 0) : phi = 0 := by
+  let E := cochainRestrictionHomotopyEquiv A U e he
+  have hh := CochainComplex.homotopy_on_cocycle_zero E.homotopyHomInvId phi hphi
+  change E.inv.f 0 ((cochainRestriction A U).f 0 phi) = phi at hh
+  rw [hr, map_zero] at hh
+  exact hh.symm
+
 /-- A small-chain homotopy equivalence induces an isomorphism on cohomology in every degree. -/
 theorem cochainRestriction_homologyMap_isIso
     {X : Type} [TopologicalSpace X] {I : Type}

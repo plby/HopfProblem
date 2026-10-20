@@ -103,4 +103,40 @@ theorem isIso_homologyMap_succ_of_cycle_lifts
       obtain ⟨x, hx, hfx⟩ := hlift z ((sc_closed_iff L n z).mp hz)
       exact ⟨x, (sc_closed_iff K n x).mpr hx, hfx⟩)⟩
 
+private theorem sc_closed_iff_zero (K : CochainComplex AddCommGrpCat.{w} ℕ) (x : K.X 0) :
+    (K.sc 0).g x = 0 ↔ K.d 0 1 x = 0 := by
+  change K.d 0 ((ComplexShape.up ℕ).next 0) x = 0 ↔ _
+  rw [CochainComplex.next]
+  rfl
+
+private theorem sc_f_zero (K : CochainComplex AddCommGrpCat.{w} ℕ) : (K.sc 0).f = 0 := by
+  change K.d ((ComplexShape.up ℕ).prev 0) 0 = 0
+  rw [CochainComplex.prev_nat_zero]
+  exact K.shape 0 0 (by simp)
+
+/-- Exact lifts of closed degree-zero cochains and injectivity on degree-zero cocycles make the
+degree-zero homology map an isomorphism. -/
+theorem isIso_homologyMap_zero_of_cycle_lifts
+    {K L : CochainComplex AddCommGrpCat.{w} ℕ} (f : K ⟶ L)
+    (hlift : ∀ (z : L.X 0), L.d 0 1 z = 0 →
+      ∃ x : K.X 0, K.d 0 1 x = 0 ∧ f.f 0 x = z)
+    (hinj : ∀ (x : K.X 0), K.d 0 1 x = 0 → f.f 0 x = 0 → x = 0) :
+    IsIso (HomologicalComplex.homologyMap f 0) := by
+  let φ := (HomologicalComplex.shortComplexFunctor AddCommGrpCat (ComplexShape.up ℕ) 0).map f
+  exact (ConcreteCategory.isIso_iff_bijective _).mpr
+    ⟨shortHomologyMap_injective_of_boundary_detection φ (by
+      intro x hx hb
+      obtain ⟨b, hb⟩ := hb
+      refine ⟨0, ?_⟩
+      rw [map_zero]
+      symm
+      apply hinj x ((sc_closed_iff_zero K x).mp hx)
+      change (L.sc 0).f b = f.f 0 x at hb
+      rw [sc_f_zero L] at hb
+      exact hb.symm.trans (by rfl)),
+    shortHomologyMap_surjective_of_cycle_lifts φ (by
+      intro z hz
+      obtain ⟨x, hx, hfx⟩ := hlift z ((sc_closed_iff_zero L z).mp hz)
+      exact ⟨x, (sc_closed_iff_zero K x).mpr hx, hfx⟩)⟩
+
 end CategoryTheory.HomologicalComplex

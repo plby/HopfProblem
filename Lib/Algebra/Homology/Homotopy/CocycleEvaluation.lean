@@ -52,4 +52,16 @@ theorem homotopy_on_cocycle_succ {K L : CochainComplex AddCommGrpCat.{u} ℕ}
     L.d n (n + 1) (h.hom (n + 1) n x) + g.f (n + 1) x at hx'
   simpa only [hx, map_zero, zero_add] using hx'
 
+/-- Evaluation of a cochain homotopy on a degree-zero cocycle: homotopic maps agree on
+degree-zero cocycles, there being no degree `-1`. -/
+theorem homotopy_on_cocycle_zero {K L : CochainComplex AddCommGrpCat.{u} ℕ}
+    {f g : K ⟶ L} (h : _root_.Homotopy f g) (x : K.X 0) (hx : K.d 0 1 x = 0) :
+    f.f 0 x = g.f 0 x := by
+  have he := h.comm 0
+  rw [dNext_eq h.hom (show (ComplexShape.up ℕ).Rel 0 1 from rfl),
+    prevD_eq_zero h.hom 0 (by simp)] at he
+  have hx' := congrArg (fun k : K.X 0 ⟶ L.X 0 => k x) he
+  change f.f 0 x = h.hom 1 0 (K.d 0 1 x) + 0 + g.f 0 x at hx'
+  simpa only [hx, map_zero, zero_add] using hx'
+
 end CochainComplex
