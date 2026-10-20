@@ -97,6 +97,157 @@ instance spaceSecondCountable (i : Fin 2) : SecondCountableTopology (Space i) :=
 instance spaceT2 (i : Fin 2) : T2Space (Space i) :=
   inferInstance
 
+/-! ## The fixed and rotating planes of the monodromy -/
+
+/-- The real monodromy `Aᵢ ⊗ ℝ` as an endomorphism of `ℝ⁴`. -/
+abbrev realLin (i : Fin 2) : Module.End ℝ (Fin 4 → ℝ) :=
+  Matrix.toLin' ((matrix i).map (Int.castRingHom ℝ))
+
+theorem realLin_pow_order (i : Fin 2) : realLin i ^ order i = 1 := by
+  rw [realLin, ← Matrix.toLin'_pow, ← RingHom.mapMatrix_apply, ← map_pow, matrix_order,
+    map_one, Matrix.toLin'_one]
+  rfl
+
+theorem order_eq_succ (i : Fin 2) : order i = (order i - 1) + 1 :=
+  (Nat.sub_add_cancel (order_pos i)).symm
+
+theorem sum_pow_succ (i : Fin 2) :
+    ∑ x ∈ Finset.range (order i), realLin i ^ (x + 1) =
+      ∑ j ∈ Finset.range (order i), realLin i ^ j := by
+  have h := realLin_pow_order i
+  rw [order_eq_succ i] at h ⊢
+  rw [Finset.sum_range_succ, h, Finset.sum_range_succ' (fun j => realLin i ^ j), pow_zero]
+
+/-- The averaging operator `(1/mᵢ) ∑ⱼ Aᵢʲ`, the projection onto the fixed plane along the rotating
+plane. -/
+def averaging (i : Fin 2) : Module.End ℝ (Fin 4 → ℝ) :=
+  (order i : ℝ)⁻¹ • ∑ j ∈ Finset.range (order i), Matrix.toLin' ((matrix i).map (Int.castRingHom ℝ)) ^ j
+
+theorem realLin_mul_sum (i : Fin 2) :
+    realLin i * ∑ j ∈ Finset.range (order i), realLin i ^ j =
+      ∑ j ∈ Finset.range (order i), realLin i ^ j := by
+  rw [Finset.mul_sum]
+  simp only [← pow_succ']
+  exact sum_pow_succ i
+
+theorem realLin_mul_averaging (i : Fin 2) : realLin i * averaging i = averaging i := by
+  rw [averaging, mul_smul_comm, realLin_mul_sum]
+
+theorem sum_mul_realLin (i : Fin 2) :
+    (∑ j ∈ Finset.range (order i), realLin i ^ j) * realLin i =
+      ∑ j ∈ Finset.range (order i), realLin i ^ j := by
+  rw [Finset.sum_mul]
+  simp only [← pow_succ]
+  exact sum_pow_succ i
+
+theorem averaging_mul_realLin (i : Fin 2) : averaging i * realLin i = averaging i := by
+  rw [averaging, smul_mul_assoc, sum_mul_realLin]
+
+theorem averaging_mul_realLin_pow (i : Fin 2) (j : ℕ) : averaging i * realLin i ^ j = averaging i := by
+  induction j with
+  | zero => rw [pow_zero, mul_one]
+  | succ j ih => rw [pow_succ, ← mul_assoc, ih, averaging_mul_realLin]
+
+theorem averaging_idem (i : Fin 2) : averaging i * averaging i = averaging i := by
+  conv_lhs => rw [show averaging i * averaging i = averaging i *
+    ((order i : ℝ)⁻¹ • ∑ j ∈ Finset.range (order i), realLin i ^ j) from rfl]
+  rw [mul_smul_comm, Finset.mul_sum]
+  simp only [averaging_mul_realLin_pow]
+  rw [Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+    inv_mul_cancel₀ (by exact_mod_cast (order_pos i).ne'), one_smul]
+
+/-- The fixed plane of the monodromy, the image of the averaging operator. -/
+abbrev fixedPlane (i : Fin 2) : Submodule ℝ (Fin 4 → ℝ) :=
+  (averaging i).range
+
+/-- The rotating plane of the monodromy, the kernel of the averaging operator. -/
+abbrev rotatingPlane (i : Fin 2) : Submodule ℝ (Fin 4 → ℝ) :=
+  (averaging i).ker
+
+/-- The fixed plane is the fixed space of the monodromy. -/
+theorem mem_fixedPlane_iff (i : Fin 2) (x : Fin 4 → ℝ) : x ∈ fixedPlane i ↔ realLin i x = x := by
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact LinearMap.congr_fun (realLin_mul_averaging i) y
+  · intro hx
+    refine ⟨x, ?_⟩
+    have hpow : ∀ j : ℕ, (realLin i ^ j) x = x := by
+      intro j
+      induction j with
+      | zero => rfl
+      | succ j ih => rw [pow_succ', Module.End.mul_apply, ih, hx]
+    rw [averaging, LinearMap.smul_apply, LinearMap.sum_apply]
+    simp only [hpow, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul]
+    rw [inv_mul_cancel₀ (by exact_mod_cast (order_pos i).ne'), one_smul]
+
+/-- The fixed and rotating planes are complementary. -/
+theorem planes_complement (i : Fin 2) : IsCompl (fixedPlane i) (rotatingPlane i) := by
+  constructor
+  · rw [Submodule.disjoint_def]
+    rintro x ⟨y, rfl⟩ hx
+    rw [LinearMap.mem_ker] at hx
+    rw [← hx]
+    exact (LinearMap.congr_fun (averaging_idem i) y).symm
+  · rw [codisjoint_iff, eq_top_iff]
+    intro x _
+    rw [Submodule.mem_sup]
+    refine ⟨averaging i x, ⟨x, rfl⟩, x - averaging i x, ?_, add_sub_cancel _ _⟩
+    rw [LinearMap.mem_ker, map_sub, ← Module.End.mul_apply, averaging_idem, sub_self]
+
+/-- The fixed plane as the span of its two generators. -/
+theorem fixedPlane_eq_span (i : Fin 2) :
+    fixedPlane i = Submodule.span ℝ (Set.range ![(fun j => ((sign i * translation i j : ℤ) : ℝ)), ![0, 0, 0, 1]]) := by
+  apply le_antisymm
+  · intro x hx
+    rw [mem_fixedPlane_iff] at hx
+    have h0 := congrFun hx 0
+    have h1 := congrFun hx 1
+    have h2 := congrFun hx 2
+    have h3 := congrFun hx 3
+    have hw : x = x 0 • (fun j => ((sign i * translation i j : ℤ) : ℝ)) + x 3 • ![0, 0, 0, 1] := by
+      fin_cases i <;>
+        simp [realLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+          Matrix.map_apply, matrix, Center.Native.A₁, Center.Native.A₂] at h0 h1 h2 h3 <;>
+        funext j <;> fin_cases j <;>
+        simp [translation, sign, Center.Native.v₁, Center.Native.v₂, Center.Native.ε,
+          Center.Native.ε'] <;>
+        linarith
+    rw [hw]
+    refine Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span ⟨0, rfl⟩))
+      (Submodule.smul_mem _ _ (Submodule.subset_span ⟨1, rfl⟩))
+  · rw [Submodule.span_le]
+    rintro _ ⟨k, rfl⟩
+    rw [SetLike.mem_coe, mem_fixedPlane_iff]
+    fin_cases k <;> fin_cases i <;> funext j <;> fin_cases j <;>
+      simp [realLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+        Matrix.map_apply, matrix, Center.Native.A₁, Center.Native.A₂, translation, sign,
+        Center.Native.v₁, Center.Native.v₂, Center.Native.ε, Center.Native.ε'] <;> norm_num
+
+/-- The two generators of the fixed plane are independent. -/
+theorem fixedPlane_generators_linearIndependent (i : Fin 2) :
+    LinearIndependent ℝ ![(fun j => ((sign i * translation i j : ℤ) : ℝ)), ![0, 0, 0, 1]] := by
+  rw [linearIndependent_fin2]
+  refine ⟨?_, ?_⟩
+  · intro h
+    have := congrFun h 3
+    simp at this
+  · intro a h
+    have := congrFun h 0
+    fin_cases i <;> simp [translation, sign, Center.Native.v₁, Center.Native.v₂, Center.Native.ε,
+      Center.Native.ε'] at this
+
+/-- Both planes are two-dimensional. -/
+theorem planes_dimension (i : Fin 2) :
+    Module.finrank ℝ (fixedPlane i)=2 ∧ Module.finrank ℝ (rotatingPlane i)=2 := by
+  have h1 : Module.finrank ℝ (fixedPlane i) = 2 := by
+    rw [fixedPlane_eq_span, finrank_span_eq_card (fixedPlane_generators_linearIndependent i)]
+    rfl
+  refine ⟨h1, ?_⟩
+  have h := LinearMap.finrank_range_add_finrank_ker (averaging i)
+  rw [Module.finrank_fin_fun] at h
+  change Module.finrank ℝ (fixedPlane i) + Module.finrank ℝ (rotatingPlane i) = 4 at h
+  omega
+
 end Center.Native.FinitePoint.Manifolds
 
 end
