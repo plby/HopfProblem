@@ -272,6 +272,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B018b | N03fb | `498229ae` | `OrientedManifoldCohomology.{euclideanBall, euclideanBallBoundary, euclideanBallBoundary_apply, euclideanBallClass, euclideanBallClass_boundary}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
 | B018c | N03fc | `00682d2a` | `OrientedManifoldCohomology.{euclideanOrientation, euclideanOrientation_local}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
 | B018d | N03fd | `affdb790` | `OrientedManifoldCohomology.euclideanOrientation_translation` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018e, B018f | N03fe, N03ff | `da2501a1` | `OrientedManifoldCohomology.{coveringLocalEquiv, coveringLocalEquiv_sheet, coveringLocalEquiv_naturality}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -368,6 +369,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `toSpanSingleton_coordinateSphereGenerator_bijective`, `coordinatesPunctured`, `euclideanRadial_bijective`.
 - B018b (N03fb): the ball class is the preimage of `∂_*(σ)` under the connecting isomorphism of `(ℝ⁴, ℝ⁴ ∖ U)`; compatibility at `y ∈ U` by naturality of the connecting map and the straight-line homotopy `u ↦ ((1-t)(c-y) + R u)/‖·‖` from the radial projection at `y` composed with the boundary sphere to the identity. Helpers: `mem_euclideanBall`, `ballConnectingEquiv`, `ball_compl_subset`, `ballVector_ne`, `ballVector_continuous`, `ballSphereHomotopy`, `ballSphere_identity`, `ballClass_compatible`.
 - B018c (N03fc): recorded constructor verbatim. B018d (N03fd): helper `euclideanPsi_translation` (`Ψ_{x+a} ∘ τ_a = Ψ_x`, by naturality of the connecting map and the pointwise identity of the radial projections).
+- B018e/B018f (N03fe, N03ff): helpers `sheetLocalMap_naturality` (the sheet local map commutes with `F`, `H` when `p ∘ F = H ∘ p`, using the sheet `F(V)`) and `localCoverMapAt_heq` (the local map does not depend on the name of the target point, as heterogeneous equality); the `cast` is eliminated via `cast_eq_iff_heq`.
 
 ## Returns
 

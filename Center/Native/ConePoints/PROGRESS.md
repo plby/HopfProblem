@@ -92,6 +92,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   the new Lib files `Orientation/AllDimensions.lean` (`1ce8cdb7`) and `Orientation/SimplexGenerator.lean` (`66ff1075`).
 - B018b (N03fb) `498229ae` — OrientedManifold.lean (compatible class on each Euclidean ball, boundary equation).
 - B018c (N03fc) `00682d2a`, B018d (N03fd) `affdb790` — OrientedManifold.lean (orientation of `ℝ⁴`, translation invariance).
+- B018e, B018f (N03fe, N03ff) `da2501a1` — OrientedManifold.lean (local map of a covering, sheet formula, naturality O1).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -119,7 +120,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
-- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a–B018d done; next B018e (N03fe).
+- The R2 packet B018a–B018s, B018 (N03fa–N03fs, N03f): B018a–B018f done; next B018g (N03fg).
 
 ## Next
 - The re-frozen ledger (SHA-256 `eb598e20…`) adds N03fa–N03fs (B018a–B018s) and unblocks N03f (R2 resolved): next
