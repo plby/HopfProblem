@@ -169,6 +169,28 @@ instance cyclicContinuous (i : Fin 2) :
     ContinuousConstSMul (Multiplicative (ZMod (order i))) (Center.Native.Torus 4) :=
   ⟨fun c => show Continuous fun x => (cyclicAction i c) x from (cyclicAction i c).continuous⟩
 
+/-! ## The orbit space -/
+
+/-- The orbit space `Sᵢ = T / ρᵢ(Cᵢ)` with the quotient topology. -/
+abbrev Space (i : Fin 2) : Type :=
+  MulAction.orbitRel.Quotient (Multiplicative (ZMod (order i))) (Center.Native.Torus 4)
+
+/-- The orbit map `πᵢ : T → Sᵢ`, `πᵢ(x) = [x]`, as a continuous map. -/
+def orbitMap (i : Fin 2) : C(Center.Native.Torus 4, Space i) :=
+  ⟨Quotient.mk' (s := MulAction.orbitRel (Multiplicative (ZMod (order i))) (Center.Native.Torus 4)),
+    continuous_quotient_mk'⟩
+
+theorem orbitMap_apply (i : Fin 2) (x : Center.Native.Torus 4) :
+    orbitMap i x =
+      Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) (Center.Native.Torus 4)) x :=
+  rfl
+
+/-- `γ(vᵢ) = σᵢ`. -/
+theorem translation_character (i : Fin 2) : Center.Native.γ (translation i) = sign i := by
+  fin_cases i
+  · simp [translation, sign]
+  · simp [translation, sign]
+
 end Center.Native.FinitePoint
 
 end
