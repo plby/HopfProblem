@@ -375,6 +375,201 @@ theorem torusAction_factor (i : Fin 2) (c : Multiplicative (ZMod (order i))) (x 
   rw [factor_ofAdd_one, cyclicAction_ofAdd_one, ← map_pow, torusAction_gen_pow,
     FinitePoint.generator_pow_apply]
 
+/-! ## Precisely invariant discs -/
+
+/-- Radii `r > 0` of discs about `pᵢ` that are precisely invariant: translates by elements
+outside the stabiliser are disjoint from the disc. -/
+abbrev Radius (i : Fin 2) : Type :=
+  {r : ℝ // 0 < r ∧ ∀ g : Γ, g ∉ MulAction.stabilizer Γ (point i) →
+      Disjoint ((fun z : ℍ => g • z) '' Metric.ball (point i) r) (Metric.ball (point i) r)}
+
+/-- The open disc of radius `r` about `pᵢ`. -/
+def disc (i : Fin 2) (r : Radius i) : Opens ℍ :=
+  ⟨Metric.ball (point i) r.val, Metric.isOpen_ball⟩
+
+theorem mem_disc_iff (i : Fin 2) (r : Radius i) (z : ℍ) :
+    z ∈ disc i r ↔ dist z (point i) < r.val :=
+  Iff.rfl
+
+theorem point_mem_disc (i : Fin 2) (r : Radius i) : point i ∈ disc i r :=
+  Metric.mem_ball_self r.property.1
+
+/-- The image of `pᵢ` in the compactified base. -/
+def basePoint (i : Fin 2) : CompactBase :=
+  (baseMk (point i) : CompactBase)
+
+/-- The image of the disc in the compactified base. -/
+def baseDisc (i : Fin 2) (r : Radius i) : Opens CompactBase :=
+  ⟨(↑) '' (baseMk '' (disc i r : Set ℍ)), isOpen_coe_image_baseMk_image (disc i r).isOpen⟩
+
+theorem mem_baseDisc (i : Fin 2) (r : Radius i) {z : ℍ} (hz : z ∈ disc i r) :
+    (baseMk z : CompactBase) ∈ baseDisc i r :=
+  ⟨baseMk z, ⟨z, hz, rfl⟩, rfl⟩
+
+theorem baseDisc_center (i : Fin 2) (r : Radius i) : basePoint i ∈ baseDisc i r :=
+  mem_baseDisc i r (point_mem_disc i r)
+
+theorem continuous_baseCoe : Continuous fun z : ℍ => (baseMk z : CompactBase) :=
+  OnePoint.continuous_coe.comp continuous_baseMk
+
+theorem radius_cofinal (i : Fin 2) (O : Opens CompactBase) (hp : basePoint i ∈ O) :
+    ∃ r : Radius i, baseDisc i r ≤ O := by
+  let W : Opens ℍ := ⟨(fun z : ℍ => (baseMk z : CompactBase)) ⁻¹' (O : Set CompactBase),
+    O.isOpen.preimage continuous_baseCoe⟩
+  obtain ⟨U, hpU, hUW, hprec⟩ :=
+    StabilizerNeighborhood.preciselyInvariant_exists Γ ℍ (point i) W hp
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp U.isOpen (point i) hpU
+  refine ⟨⟨ε, hε, fun g hg => ?_⟩, ?_⟩
+  · exact (hprec g hg).mono (Set.image_mono hball) hball
+  · rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
+    exact hUW (hball hz)
+
+/-! ## The chart of the total space over a precisely invariant disc -/
+
+theorem factor_smul_mem_disc (i : Fin 2) (r : Radius i) (c : Multiplicative (ZMod (order i)))
+    {z : ℍ} (hz : z ∈ disc i r) : factor i c • z ∈ disc i r := by
+  rw [mem_disc_iff] at hz ⊢
+  have hfix : factor i c • point i = point i := factor_mem_stabilizer i c
+  calc dist (factor i c • z) (point i) = dist (factor i c • z) (factor i c • point i) := by rw [hfix]
+    _ = dist z (point i) := (action_isometry (factor i c)).dist_eq z (point i)
+    _ < r.val := hz
+
+instance discAction (i : Fin 2) (r : Radius i) : MulAction (Multiplicative (ZMod (order i))) (disc i r) where
+  smul c z := ⟨factor i c • z.val, factor_smul_mem_disc i r c z.property⟩
+  one_smul z := Subtype.ext (by
+    show factor i 1 • z.val = z.val
+    rw [map_one, one_smul])
+  mul_smul c d z := Subtype.ext (by
+    show factor i (c * d) • z.val = factor i c • factor i d • z.val
+    rw [map_mul, mul_smul])
+
+theorem discAction_val (i : Fin 2) (r : Radius i) (c : Multiplicative (ZMod (order i))) (z : disc i r) :
+    (c • z : disc i r).val = factor i c • z.val :=
+  rfl
+
+instance discContinuous (i : Fin 2) (r : Radius i) : ContinuousConstSMul (Multiplicative (ZMod (order i))) (disc i r) :=
+  ⟨fun c => continuous_induced_rng.2 ((continuous_const_smul (factor i c)).comp continuous_subtype_val)⟩
+
+abbrev ChartSource (i : Fin 2) (r : Radius i) : Type :=
+  MulAction.orbitRel.Quotient (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)
+
+abbrev Neighborhood (ℓ : ℤ) (i : Fin 2) (r : Radius i) : Type :=
+  toricProjection ℓ ⁻¹' (baseDisc i r : Set CompactBase)
+
+/-- The quotient map of the chart source. -/
+abbrev sourceMk (i : Fin 2) (r : Radius i) : disc i r × Torus 4 → ChartSource i r :=
+  Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4))
+
+/-- Two points of `ℍ × T⁴` with the same image in the closed family differ by an element of `Γ`
+acting diagonally. -/
+theorem exists_of_closedLocalTriv_eq (ℓ : ℤ) (U : Set ℍ) {p q : U × Torus 4}
+    (h : closedLocalTriv ℓ U p = closedLocalTriv ℓ U q) :
+    ∃ g : Γ, g • q.1.1 = p.1.1 ∧ paperData.torusAction g q.2 = p.2 := by
+  obtain ⟨u, s⟩ := p
+  obtain ⟨v, t⟩ := q
+  obtain ⟨x, rfl⟩ := toTorus_surjective s
+  obtain ⟨y, rfl⟩ := toTorus_surjective t
+  have h' : localTriv U (u, toTorus x) = localTriv U (v, toTorus y) :=
+    (toricCuspCap.inclusion_isOpenEmbedding ℓ).injective h
+  rw [localTriv_toTorus, localTriv_toTorus] at h'
+  obtain ⟨e, he⟩ := MulAction.mem_orbit_iff.mp (Quotient.exact h')
+  obtain ⟨g, c, hl⟩ := paperData.deckGroup_le_affineLift e.2
+  rw [LatticeData.deckGroup_smul_def, hl.1] at he
+  refine ⟨g, congrArg Prod.fst he, ?_⟩
+  have h2 : (paperData.linRepReal g).mulVec y + c = x := congrArg Prod.snd he
+  rw [← hl.2, h2]
+
+theorem closedLocalTriv_disc_smul (ℓ : ℤ) (i : Fin 2) (r : Radius i)
+    (c : Multiplicative (ZMod (order i))) (p : disc i r × Torus 4) :
+    closedLocalTriv ℓ (disc i r) (c • p) = closedLocalTriv ℓ (disc i r) p := by
+  rw [closedLocalTriv_eq_fibreAt, closedLocalTriv_eq_fibreAt]
+  change fibreAt ℓ (factor i c • p.1.val) (cyclicAction i c p.2) = fibreAt ℓ p.1.val p.2
+  rw [← torusAction_factor, fibreAt_smul]
+
+/-- The chart map `(D × T⁴)/C → X_ℓ`, `[(z, x)] ↦ [(z, x)]`. -/
+def chartMap (ℓ : ℤ) (i : Fin 2) (r : Radius i) : ChartSource i r → ToricClosed ℓ :=
+  Quotient.lift (closedLocalTriv ℓ (disc i r)) (by
+    intro p q hpq
+    obtain ⟨c, hc⟩ := MulAction.orbitRel_apply.mp hpq
+    rw [← hc, closedLocalTriv_disc_smul])
+
+theorem chartMap_mk (ℓ : ℤ) (i : Fin 2) (r : Radius i) (p : disc i r × Torus 4) :
+    chartMap ℓ i r (sourceMk i r p) = closedLocalTriv ℓ (disc i r) p :=
+  rfl
+
+theorem chartMap_continuous (ℓ : ℤ) (i : Fin 2) (r : Radius i) : Continuous (chartMap ℓ i r) :=
+  continuous_quot_lift _ (continuous_closedLocalTriv ℓ _)
+
+/-- An element moving a point of the disc into the disc fixes `pᵢ`. -/
+theorem mem_stabilizer_of_smul_mem_disc (i : Fin 2) (r : Radius i) {g : Γ} {z : ℍ}
+    (hz : z ∈ disc i r) (hgz : g • z ∈ disc i r) : g ∈ MulAction.stabilizer Γ (point i) := by
+  by_contra hg
+  exact Set.disjoint_left.mp (r.property.2 g hg) ⟨z, hz, rfl⟩ hgz
+
+theorem chartMap_injective (ℓ : ℤ) (i : Fin 2) (r : Radius i) : Function.Injective (chartMap ℓ i r) := by
+  intro a b hab
+  induction a using Quotient.inductionOn' with
+  | h p =>
+  induction b using Quotient.inductionOn' with
+  | h q =>
+  obtain ⟨g, hg1, hg2⟩ := exists_of_closedLocalTriv_eq ℓ _ hab
+  have hgs : g ∈ MulAction.stabilizer Γ (point i) :=
+    mem_stabilizer_of_smul_mem_disc i r q.1.property (hg1 ▸ p.1.property)
+  obtain ⟨c, hc⟩ := factor_surjective_stabilizer i ⟨g, hgs⟩
+  apply Quotient.sound
+  refine MulAction.orbitRel_apply.mpr ⟨c, Prod.ext (Subtype.ext ?_) ?_⟩
+  · change factor i c • q.1.val = p.1.val
+    rw [hc]; exact hg1
+  · change cyclicAction i c q.2 = p.2
+    rw [← torusAction_factor, hc]; exact hg2
+
+theorem chartMap_isOpenMap (ℓ : ℤ) (i : Fin 2) (r : Radius i) : IsOpenMap (chartMap ℓ i r) := by
+  intro W hW
+  have : chartMap ℓ i r '' W = closedLocalTriv ℓ (disc i r) '' (sourceMk i r ⁻¹' W) := by
+    conv_lhs => rw [← Set.image_preimage_eq W (Quotient.mk_surjective (s := MulAction.orbitRel
+      (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)))]
+    rw [← Set.image_comp]
+    rfl
+  rw [this]
+  exact ((toricCuspCap.inclusion_isOpenEmbedding ℓ).isOpenMap.comp
+    (isOpenMap_localTriv _ (disc i r).isOpen)) _ (hW.preimage continuous_quotient_mk')
+
+theorem chartMap_range (ℓ : ℤ) (i : Fin 2) (r : Radius i) :
+    Set.range (chartMap ℓ i r) = toricProjection ℓ ⁻¹' (baseDisc i r : Set CompactBase) := by
+  change Set.range (chartMap ℓ i r) = toricProjection ℓ ⁻¹' ((↑) '' (baseMk '' (disc i r : Set ℍ)))
+  rw [← range_closedLocalTriv]
+  ext w
+  constructor
+  · rintro ⟨a, rfl⟩
+    induction a using Quotient.inductionOn' with
+    | h p => exact ⟨p, rfl⟩
+  · rintro ⟨p, rfl⟩
+    exact ⟨sourceMk i r p, rfl⟩
+
+theorem chartMap_isOpenEmbedding (ℓ : ℤ) (i : Fin 2) (r : Radius i) :
+    Topology.IsOpenEmbedding (chartMap ℓ i r) :=
+  Topology.IsOpenEmbedding.of_continuous_injective_isOpenMap (chartMap_continuous ℓ i r)
+    (chartMap_injective ℓ i r) (chartMap_isOpenMap ℓ i r)
+
+/-- The chart `(D × T⁴)/C ≃ f_ℓ⁻¹(j(D))` of the closed family over a precisely invariant disc. -/
+def chart (ℓ : ℤ) (i : Fin 2) (r : Radius i) : ChartSource i r ≃ₜ Neighborhood ℓ i r :=
+  (chartMap_isOpenEmbedding ℓ i r).toIsEmbedding.toHomeomorph.trans
+    (Homeomorph.setCongr (chartMap_range ℓ i r))
+
+theorem chart_val (ℓ : ℤ) (i : Fin 2) (r : Radius i) (a : ChartSource i r) :
+    (chart ℓ i r a).val = chartMap ℓ i r a :=
+  rfl
+
+theorem chart_mk (ℓ : ℤ) (i : Fin 2) (r : Radius i) (z : disc i r) (x : Torus 4) :
+    (chart ℓ i r (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)) (z,x))).val =
+      Center.Native.fibreAt ℓ z.val x :=
+  closedLocalTriv_eq_fibreAt ℓ (z, x)
+
+theorem chart_projection (ℓ : ℤ) (i : Fin 2) (r : Radius i) (z : disc i r) (x : Torus 4) :
+    toricProjection ℓ (chart ℓ i r (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)) (z,x))).val =
+      (baseMk z.val : CompactBase) :=
+  rfl
+
 end Center.Native.FinitePoint.Charts
 
 end
