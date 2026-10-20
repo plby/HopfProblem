@@ -72,6 +72,24 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation` — `Build completed successfully (8797 jobs).`
 - Axioms (`#print axioms` of every output): all 2 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR007 / N07 — cup-cross evaluation
+
+- Commit: `f70eed3f`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/CapProduct/CrossEvaluation.lean`, `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`, `Lib/AlgebraicTopology/SingularCochains/IntegralRing/GradedCommutativity.lean`.
+- Outputs (2): `SingularIntegralCohomology.cup_cross_cochain`, `SingularIntegralCohomology.cup_cross_evaluation`.
+- Notes: Helper toCochain_cast_cupCochain moved verbatim (with explicit X) from GradedCommutativity.lean into IntegralRing.lean so both files share it. Helpers: simplexMap_eq_affineSimplex, affineSimplex_comp_simplexMap, formalChain_eq_zero_of_support, cupCross_formalSimplex(_eq_zero), cup_cross_simplex.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 2 outputs within [propext, Classical.choice, Quot.sound].
+
+### REUSE-N08 / N08 — positive circle splitting (existing-API reuse, no code)
+
+- Commit: `75930f3b (existing)`.
+- Files: `Lib/AlgebraicTopology/SingularHomology/CirclePaths.lean`.
+- Outputs (9): `SingularHomology.circleBoundaryCoordinates`, `SingularHomology.circleBoundary`, `SingularHomology.circleProductHomologyEquiv`, `SingularHomology.circleProductHomologyZeroEquiv`, `PeriodTorusHigherHomology.positiveCircleCross`, `PeriodTorusHigherHomology.circleBoundaryCoordinates_positiveCircleCross`, `PeriodTorusHigherHomology.circleBoundary_positiveCircleCross`, `PeriodTorusHigherHomology.circleProductHomologyEquiv_positiveCircleCross`, `PeriodTorusHigherHomology.circleProductHomologyEquiv_symm_eq_section_add_cross`.
+- Notes: No declaration added. All 9 recorded explicit type certificates (#check (name : type)) elaborate verbatim against `import Lib.AlgebraicTopology.SingularHomology.CirclePaths` (scratch/n08check.lean, 0 errors).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.CirclePaths` — `(reuse; checked by lake env lean, 0 errors)`
+- Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
