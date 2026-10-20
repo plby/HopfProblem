@@ -242,6 +242,137 @@ theorem unitTorus_contMDiff_of_lift (n : ℕ) (k : ℕ∞ω)
   rw [show f ∘ unitTorusMk n = unitTorusMk n ∘ L from funext h]
   exact ((contMDiff_unitTorusMk n).of_le le_top).comp (contMDiff_iff_contDiff.mpr hL)
 
+/-! ## Equivariant contractions of the base descend to the diagonal quotient -/
+
+section QuotientRetraction
+
+variable (G : Type u) [Group G] {U : Type v} [TopologicalSpace U] [MulAction G U]
+  [ContinuousConstSMul G U] {F : Type w} [TopologicalSpace F] [MulAction G F] [ContinuousConstSMul G F]
+
+/-- The retraction `(U × F)/G → F/G`, `[(u, x)] ↦ [x]`. -/
+def retraction : C((MulAction.orbitRel.Quotient G (U × F)), (MulAction.orbitRel.Quotient G F)) :=
+  ⟨Quotient.lift (fun ux : U × F => Quotient.mk (MulAction.orbitRel G F) ux.2) (by
+      rintro ⟨u, x⟩ ⟨u', x'⟩ ⟨g, hg⟩
+      exact Quotient.sound ⟨g, congrArg Prod.snd hg⟩),
+    continuous_quot_lift _ (continuous_quotient_mk'.comp continuous_snd)⟩
+
+theorem retraction_mk (u : U) (x : F) : retraction G (F := F) (Quotient.mk (MulAction.orbitRel G (U × F)) (u,x)) = Quotient.mk (MulAction.orbitRel G F) x :=
+  rfl
+
+/-- The inclusion `F/G → (U × F)/G`, `[x] ↦ [(p, x)]`, of the fibre over a fixed point `p`. -/
+def inclusion (p : U) (hp : ∀ g : G, g • p = p) : C((MulAction.orbitRel.Quotient G F), (MulAction.orbitRel.Quotient G (U × F))) :=
+  ⟨Quotient.lift (fun x : F => Quotient.mk (MulAction.orbitRel G (U × F)) (p, x)) (by
+      rintro x x' ⟨g, rfl⟩
+      exact Quotient.sound ⟨g, Prod.ext (hp g) rfl⟩),
+    continuous_quot_lift _ (continuous_quotient_mk'.comp (continuous_const.prodMk continuous_id))⟩
+
+theorem inclusion_mk (p : U) (hp : ∀ g : G, g • p = p) (x : F) : inclusion G (F := F) p hp (Quotient.mk (MulAction.orbitRel G F) x) = Quotient.mk (MulAction.orbitRel G (U × F)) (p,x) :=
+  rfl
+
+/-- The product of the interval with the orbit map is an open quotient map. -/
+theorem interval_quotient_open : IsOpenQuotientMap (Prod.map (id : unitInterval → unitInterval)
+    (Quotient.mk (MulAction.orbitRel G (U × F)))) :=
+  IsOpenQuotientMap.id.prodMap (MulAction.isOpenQuotientMap_quotientMk)
+
+/-- An equivariant homotopy of `U` descends to `(U × F)/G`. -/
+def quotientHomotopy (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u)) : C(unitInterval × (MulAction.orbitRel.Quotient G (U × F)), (MulAction.orbitRel.Quotient G (U × F))) :=
+  ⟨(fun tq => Quotient.lift (fun ux : U × F => Quotient.mk (MulAction.orbitRel G (U × F)) (r (tq.1,ux.1),ux.2)) (by
+      intro ux ux' h
+      obtain ⟨g, hg⟩ := h
+      have h1 : g • ux'.1 = ux.1 := congrArg Prod.fst hg
+      have h2 : g • ux'.2 = ux.2 := congrArg Prod.snd hg
+      apply Quotient.sound
+      refine ⟨g, Prod.ext ?_ h2⟩
+      show g • r (tq.1, ux'.1) = r (tq.1, ux.1)
+      rw [← heq, h1]) tq.2), by
+    refine (interval_quotient_open G (F := F)).continuous_comp_iff.mp ?_
+    show Continuous (fun p : unitInterval × (U × F) =>
+      Quotient.mk (MulAction.orbitRel G (U × F)) (r (p.1, p.2.1), p.2.2))
+    exact continuous_quotient_mk'.comp
+      ((r.continuous.comp (continuous_fst.prodMk (continuous_fst.comp continuous_snd))).prodMk
+        (continuous_snd.comp continuous_snd))⟩
+
+theorem quotientHomotopy_mk (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u)) (t : unitInterval) (u : U) (x : F) :
+    quotientHomotopy G (F := F) r heq (t,Quotient.mk (MulAction.orbitRel G (U × F)) (u,x)) = Quotient.mk (MulAction.orbitRel G (U × F)) (r (t,u),x) :=
+  rfl
+
+/-- The descended homotopy starts at the identity. -/
+theorem quotientHomotopy_zero (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u)) (hzero : ∀ u : U, r (0,u) = u)
+    (q : (MulAction.orbitRel.Quotient G (U × F))) : quotientHomotopy G (F := F) r heq (0,q) = q := by
+  induction q using Quotient.inductionOn with
+  | h ux =>
+    obtain ⟨u, x⟩ := ux
+    rw [quotientHomotopy_mk, hzero]
+
+/-- The descended homotopy ends at the retraction onto the central fibre. -/
+theorem quotientHomotopy_one (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u)) (hone : ∀ u : U, r (1,u) = p)
+    (q : (MulAction.orbitRel.Quotient G (U × F))) : quotientHomotopy G (F := F) r heq (1,q) = inclusion G (F := F) p hp (retraction G (F := F) q) := by
+  induction q using Quotient.inductionOn with
+  | h ux =>
+    obtain ⟨u, x⟩ := ux
+    rw [quotientHomotopy_mk, hone, retraction_mk, inclusion_mk]
+
+/-- The retraction is a left inverse of the inclusion. -/
+theorem retraction_inclusion (p : U) (hp : ∀ g : G, g • p = p) : (retraction G (F := F)).comp (inclusion G (F := F) p hp) = ContinuousMap.id (MulAction.orbitRel.Quotient G F) := by
+  ext q
+  induction q using Quotient.inductionOn with
+  | h x => rfl
+
+/-- The descended homotopy fixes the central fibre. -/
+theorem quotientHomotopy_fixed (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u)) (hfix : ∀ t : unitInterval, r (t,p) = p)
+    (t : unitInterval) (x : (MulAction.orbitRel.Quotient G F)) :
+    quotientHomotopy G (F := F) r heq (t,inclusion G (F := F) p hp x) = inclusion G (F := F) p hp x := by
+  induction x using Quotient.inductionOn with
+  | h x => rw [inclusion_mk, quotientHomotopy_mk, hfix]
+
+variable {W : Type v} [TopologicalSpace W] [MulAction G W] [ContinuousConstSMul G W]
+
+/-- An equivariant map `W → U` descends to `(W × F)/G → (U × F)/G`. -/
+def quotientInclusion (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) : C((MulAction.orbitRel.Quotient G (W × F)), (MulAction.orbitRel.Quotient G (U × F))) :=
+  ⟨Quotient.lift (fun wx : W × F => Quotient.mk (MulAction.orbitRel G (U × F)) (e wx.1, wx.2)) (by
+      rintro ⟨w, x⟩ ⟨w', x'⟩ ⟨g, hg⟩
+      have h1 : g • w' = w := congrArg Prod.fst hg
+      have h2 : g • x' = x := congrArg Prod.snd hg
+      apply Quotient.sound
+      exact ⟨g, Prod.ext (by show g • e w' = e w; rw [← he, h1]) h2⟩),
+    continuous_quot_lift _ (continuous_quotient_mk'.comp
+      ((e.continuous.comp continuous_fst).prodMk continuous_snd))⟩
+
+theorem quotientInclusion_mk (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) (w : W) (x : F) :
+    quotientInclusion G (F := F) e he (Quotient.mk (MulAction.orbitRel G (W × F)) (w,x)) = Quotient.mk (MulAction.orbitRel G (U × F)) (e w,x) :=
+  rfl
+
+/-- The retraction is compatible with the shrinking. -/
+theorem retraction_shrink (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) : (retraction G (F := F)).comp (quotientInclusion G (F := F) e he) = retraction G := by
+  ext q
+  induction q using Quotient.inductionOn with
+  | h wx => rfl
+
+/-- The inclusion of the central fibre is compatible with the shrinking. -/
+theorem inclusion_shrink (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) (pW : W) (hpW : ∀ g : G, g • pW = pW)
+    (p : U) (hp : ∀ g : G, g • p = p) (hep : e pW = p) :
+    (quotientInclusion G (F := F) e he).comp (inclusion G (F := F) pW hpW) = inclusion G (F := F) p hp := by
+  ext x
+  induction x using Quotient.inductionOn with
+  | h x =>
+    show Quotient.mk (MulAction.orbitRel G (U × F)) (e pW, x) = Quotient.mk (MulAction.orbitRel G (U × F)) (p, x)
+    rw [hep]
+
+/-- The descended homotopies are natural for the shrinking. -/
+theorem homotopy_shrink (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (rW : C(unitInterval × W, W))
+    (heqW : ∀ (g : G) (t : unitInterval) (w : W), rW (t,g • w) = g • rW (t,w))
+    (hr : ∀ (t : unitInterval) (w : W), r (t,e w) = e (rW (t,w)))
+    (t : unitInterval) (q : (MulAction.orbitRel.Quotient G (W × F))) :
+    quotientHomotopy G (F := F) r heq (t,quotientInclusion G (F := F) e he q) =
+      quotientInclusion G (F := F) e he (quotientHomotopy G (F := F) rW heqW (t,q)) := by
+  induction q using Quotient.inductionOn with
+  | h wx =>
+    obtain ⟨w, x⟩ := wx
+    rw [quotientInclusion_mk, quotientHomotopy_mk, quotientHomotopy_mk, quotientInclusion_mk, hr]
+
+end QuotientRetraction
+
 end EquivariantQuotientGeometry
 
 end
