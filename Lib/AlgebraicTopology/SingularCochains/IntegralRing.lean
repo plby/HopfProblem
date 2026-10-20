@@ -932,4 +932,114 @@ theorem torusEvaluationEquiv_apply (n r : ℕ) (a : Coh (torus n) r) :
 
 end SingularIntegralCohomology
 
+/-! ## The positive circle generator -/
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-- The one-dimensional torus is the circle. -/
+def circleTorusOne : torus 1 ≃ₜ circle where
+  toFun x := x 0
+  invFun x := fun _ => x
+  left_inv x := by ext j; exact congrArg x (Fin.eq_zero j).symm
+  right_inv _ := rfl
+  continuous_toFun := continuous_apply 0
+  continuous_invFun := continuous_pi fun _ => continuous_id
+
+theorem circleTorusOne_positiveLoop :
+    pushforward (TopCat.ofHom ⟨circleTorusOne, circleTorusOne.continuous⟩) 1
+      (PeriodTorusHigherHomology.coordinateH1 1 (fun _ => 1)) =
+      SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop := by
+  have hv : (fun _ : Fin 1 => (1 : ℤ)) = (Pi.single (0 : Fin 1) (1 : ℤ) : Fin 1 → ℤ) := by
+    funext i
+    rw [Fin.eq_zero i, Pi.single_eq_same]
+  rw [hv, PeriodTorusHigherHomology.coordinateH1_single,
+    ← PeriodTorusHigherHomology.coordinateCircleMap_positiveHomology]
+  change SingularMayerVietoris.singularHomologyMap ⟨circleTorusOne, circleTorusOne.continuous⟩ 1
+    (SingularMayerVietoris.singularHomologyMap
+      (PeriodTorusHigherHomology.coordinateCircleMap (Pi.single (0 : Fin 1) (1 : ℤ))) 1
+      (SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop)) = _
+  rw [← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp]
+  have hid : (⟨circleTorusOne, circleTorusOne.continuous⟩ :
+      C(PeriodTorusHigherHomology.ProductTorus 1, AddCircle (1 : ℝ))).comp
+      (PeriodTorusHigherHomology.coordinateCircleMap (Pi.single (0 : Fin 1) (1 : ℤ))) =
+        ContinuousMap.id _ := by
+    ext x
+    change (Pi.single (0 : Fin 1) (1 : ℤ) : Fin 1 → ℤ) 0 • x = x
+    rw [Pi.single_eq_same, one_zsmul]
+  rw [hid, SingularHomology.singularHomologyMap_id]
+  rfl
+
+/-- The positive loop class generates `H₁(S¹)`: it corresponds to `1` under `H₁(S¹) ≅ ℤ`. -/
+theorem circleHomologyOneEquiv_positiveLoop :
+    SingularHomology.circleHomologyOneEquiv
+      (SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop) = 1 := by
+  rw [SingularHomology.circleHomologyOneEquiv_apply,
+    ← PeriodTorusHigherHomology.positiveCircleCross_pointClass,
+    PeriodTorusHigherHomology.circleBoundary_positiveCircleCross]
+  exact SingularHomology.connectedHomologyZeroEquiv_pointClass ()
+
+/-- A functional on `H₁(S¹)` is determined by its value on the positive loop class. -/
+theorem circle_dual_apply (f : Module.Dual ℤ (Hom circle 1)) (z : Hom circle 1) :
+    f z = SingularHomology.circleHomologyOneEquiv z *
+      f (SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop) := by
+  let e := SingularHomology.circleHomologyOneEquiv
+  let g : ℤ →ₗ[ℤ] ℤ := f.comp e.symm.toLinearMap
+  have hg : ∀ k : ℤ, g k = k * g 1 := fun k => by
+    conv_lhs => rw [← mul_one k, ← smul_eq_mul]
+    rw [map_smul, smul_eq_mul]
+  have h1 : e.symm 1 =
+      SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop :=
+    (LinearEquiv.symm_apply_eq e).mpr circleHomologyOneEquiv_positiveLoop.symm
+  have hz : f z = g (e z) := by
+    exact congrArg f (LinearEquiv.symm_apply_apply e z).symm
+  rw [hz, hg]
+  change e z * f (e.symm 1) = _
+  rw [h1]
+
+instance circle_homology_zero_free : Module.Free ℤ (Hom circle 0) :=
+  Module.Free.of_equiv (SingularHomology.connectedHomologyZeroEquiv (AddCircle (1 : ℝ))).symm
+
+instance circle_homology_one_free : Module.Free ℤ (Hom circle 1) :=
+  Module.Free.of_equiv SingularHomology.circleHomologyOneEquiv.symm
+
+/-- The coordinate functional `H₁(S¹) ≅ ℤ`. -/
+def circleH1Functional : Module.Dual ℤ (Hom circle 1) :=
+  SingularHomology.circleHomologyOneEquiv.toLinearMap
+
+/-- The class `e ∈ H¹(S¹)` dual to the positive loop. -/
+def circleGenerator : Coh circle 1 :=
+  (evaluationSuccEquiv circle 0).symm circleH1Functional
+
+theorem circleGenerator_period : evaluation circle 1 circleGenerator
+    (SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop) = 1 := by
+  have h := LinearEquiv.apply_symm_apply (evaluationSuccEquiv circle 0) circleH1Functional
+  exact (LinearMap.congr_fun h _).trans circleHomologyOneEquiv_positiveLoop
+
+theorem circleGenerator_unique (a : Coh circle 1)
+    (ha : evaluation circle 1 a
+      (SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop) = 1) :
+    a = circleGenerator := by
+  apply (evaluationSuccEquiv circle 0).injective
+  apply LinearMap.ext
+  intro z
+  change evaluation circle 1 a z = evaluation circle 1 circleGenerator z
+  rw [circle_dual_apply (evaluation circle 1 a), circle_dual_apply (evaluation circle 1 circleGenerator),
+    ha, circleGenerator_period]
+
+theorem circleCoh_two_subsingleton : Subsingleton (Coh circle 2) := by
+  have : Subsingleton (Hom circle 2) := SingularHomology.circle_homology_subsingleton 0
+  have : Subsingleton (Module.Dual ℤ (Hom circle 2)) := by
+    constructor
+    intro f g
+    apply LinearMap.ext
+    intro z
+    rw [Subsingleton.elim z 0, map_zero, map_zero]
+  exact (evaluationSuccEquiv circle 1).injective.subsingleton
+
+theorem circleGenerator_sq : cup circle 1 1 circleGenerator circleGenerator = 0 :=
+  @Subsingleton.elim _ circleCoh_two_subsingleton _ _
+
+end SingularIntegralCohomology
+
 end

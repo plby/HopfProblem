@@ -99,6 +99,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 14 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR010 / N10 — canonical evaluation isomorphisms
+
+- Commit: `81eaccf0`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (9): `SingularIntegralCohomology.evaluationZeroEquiv`, `SingularIntegralCohomology.evaluationZeroEquiv_apply`, `SingularIntegralCohomology.evaluationSuccEquiv`, `SingularIntegralCohomology.evaluationSuccEquiv_apply`, `SingularIntegralCohomology.torusEvaluationEquiv`, `SingularIntegralCohomology.torusEvaluationEquiv_apply`, `SingularIntegralCohomology.dualEvaluationZero`, `SingularIntegralCohomology.dualEvaluationZero_representative`, `AlgebraicTopology.SingularCochains.DualEvaluation.LocalUCT.cohomologyEvaluationLinear_isIso_of_free_of_projective`.
+- Notes: torusEvaluationEquiv uses the freeness PeriodTorusHigherHomology.productTorus_homology_free of torus homology directly (homology side, already imported by IntegralRing), so IntegralRing does not import the cohomological TorusExterior (which imports IntegralRing). Helpers: zeroCocycle_isClosed, zeroCocycleEvaluation, dualEvaluationZeroHom(_class/_bijective), zeroCycle, evaluation_succ_bijective.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
