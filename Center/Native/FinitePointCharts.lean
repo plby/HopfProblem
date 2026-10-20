@@ -972,6 +972,153 @@ theorem fibre_locallyContractible (ℓ : ℤ) (i : Fin 2) : LocallyContractibleS
 abbrev canonicalFibreHomeo (ℓ : ℤ) (i : Fin 2) : Space i ≃ₜ Fibre ℓ i :=
   fibreHomeo ℓ i
 
+/-! ## The strong deformation retraction of the tube onto the central fibre -/
+
+/-- The elliptic generator of `SL(2, ℝ)` at the point `pᵢ`. -/
+def ell (i : Fin 2) : SL(2, ℝ) := if i = 0 then ell₁ else ell₂
+
+theorem gen_pow_smul (i : Fin 2) (k : ℕ) (z : ℍ) : gen i ^ k • z = ell i ^ k • z := by
+  match i with
+  | 0 => simp only [gen, ell, Fin.isValue, ↓reduceIte]; exact a₁_pow_smul k z
+  | 1 => simp only [gen, ell, Fin.isValue, one_ne_zero, ↓reduceIte]; exact a₂_pow_smul k z
+
+theorem factor_smul_eq (i : Fin 2) (c : Multiplicative (ZMod (order i))) (z : ℍ) :
+    factor i c • z = ell i ^ (c.toAdd.val) • z := by
+  rw [factor_apply, gen_pow_smul]
+
+theorem ell_pow_smul_point (i : Fin 2) (c : Multiplicative (ZMod (order i))) :
+    ell i ^ (c.toAdd.val) • point i = point i := by
+  rw [← factor_smul_eq]
+  exact factor_mem_stabilizer i c
+
+/-- The radial contraction of the disc about `pᵢ`. -/
+def discContraction (i : Fin 2) (r : Radius i) : C(unitInterval × disc i r, disc i r) :=
+  ⟨fun p => ⟨StabilizerNeighborhood.radialContraction (point i) (p.1, p.2.val),
+      StabilizerNeighborhood.radial_shrinks (point i) r.val p.1 p.2.val p.2.property⟩,
+    ((StabilizerNeighborhood.radialContraction (point i)).continuous.comp
+      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _⟩
+
+theorem discContraction_val (i : Fin 2) (r : Radius i) (t : unitInterval) (z : disc i r) :
+    (discContraction i r (t, z)).val = StabilizerNeighborhood.radialContraction (point i) (t, z.val) :=
+  rfl
+
+theorem discContraction_equivariant (i : Fin 2) (r : Radius i) (c : Multiplicative (ZMod (order i)))
+    (t : unitInterval) (z : disc i r) :
+    discContraction i r (t, c • z) = c • discContraction i r (t, z) := by
+  apply Subtype.ext
+  rw [discContraction_val, discAction_val, discAction_val, discContraction_val, factor_smul_eq,
+    factor_smul_eq]
+  exact StabilizerNeighborhood.radialContraction_sl_smul (point i) _ (ell_pow_smul_point i c) t z.val
+
+theorem discContraction_zero (i : Fin 2) (r : Radius i) (z : disc i r) : discContraction i r (0, z) = z :=
+  Subtype.ext (StabilizerNeighborhood.radial_zero (point i) z.val)
+
+/-- The centre of the disc as a point of the disc. -/
+abbrev discCenter (i : Fin 2) (r : Radius i) : disc i r := ⟨point i, point_mem_disc i r⟩
+
+theorem discCenter_fixed (i : Fin 2) (r : Radius i) (c : Multiplicative (ZMod (order i))) :
+    c • discCenter i r = discCenter i r :=
+  Subtype.ext (factor_mem_stabilizer i c)
+
+theorem discContraction_one (i : Fin 2) (r : Radius i) (z : disc i r) :
+    discContraction i r (1, z) = discCenter i r :=
+  Subtype.ext (StabilizerNeighborhood.radial_one (point i) z.val)
+
+theorem discContraction_center (i : Fin 2) (r : Radius i) (t : unitInterval) :
+    discContraction i r (t, discCenter i r) = discCenter i r :=
+  Subtype.ext (StabilizerNeighborhood.radial_center (point i) t)
+
+/-- The descended contraction of the chart source. -/
+def sourceContraction (i : Fin 2) (r : Radius i) : C(unitInterval × ChartSource i r, ChartSource i r) :=
+  EquivariantQuotientGeometry.quotientHomotopy (Multiplicative (ZMod (order i))) (F := Torus 4)
+    (discContraction i r) (discContraction_equivariant i r)
+
+def contraction (ℓ : ℤ) (i : Fin 2) (r : Radius i) : C(unitInterval × Neighborhood ℓ i r, Neighborhood ℓ i r) :=
+  ⟨fun p => chart ℓ i r (sourceContraction i r (p.1, (chart ℓ i r).symm p.2)),
+    (chart ℓ i r).continuous.comp ((sourceContraction i r).continuous.comp
+      (continuous_fst.prodMk ((chart ℓ i r).symm.continuous.comp continuous_snd)))⟩
+
+theorem contraction_apply (ℓ : ℤ) (i : Fin 2) (r : Radius i) (s : unitInterval) (x : Neighborhood ℓ i r) :
+    contraction ℓ i r (s, x) = chart ℓ i r (sourceContraction i r (s, (chart ℓ i r).symm x)) :=
+  rfl
+
+theorem contraction_zero (ℓ : ℤ) (i : Fin 2) (r : Radius i) (x : Neighborhood ℓ i r) : contraction ℓ i r (0,x)=x := by
+  rw [contraction_apply]
+  unfold sourceContraction
+  rw [EquivariantQuotientGeometry.quotientHomotopy_zero _ _ _ (discContraction_zero i r),
+    Homeomorph.apply_symm_apply]
+
+theorem chart_inclusion_val (ℓ : ℤ) (i : Fin 2) (r : Radius i) (q : Space i) :
+    (chart ℓ i r (EquivariantQuotientGeometry.inclusion (Multiplicative (ZMod (order i))) (F := Torus 4)
+      (discCenter i r) (discCenter_fixed i r) q)).val = (fibreHomeo ℓ i q).val := by
+  induction q using Quotient.inductionOn' with
+  | h y =>
+  rw [EquivariantQuotientGeometry.inclusion_mk, chart_mk]
+  exact (fibreHomeo_orbit ℓ i y).symm
+
+theorem contraction_one (ℓ : ℤ) (i : Fin 2) (r : Radius i) (x : Neighborhood ℓ i r) :
+    contraction ℓ i r (1,x)=fibreInclusion ℓ i r (retraction ℓ i r x) := by
+  rw [contraction_apply]
+  unfold sourceContraction
+  rw [EquivariantQuotientGeometry.quotientHomotopy_one _ (discCenter i r) (discCenter_fixed i r) _ _
+    (discContraction_one i r)]
+  apply Subtype.ext
+  rw [chart_inclusion_val]
+  rfl
+
+/-- Every point of the central fibre is the chart image of a central point of the source. -/
+theorem exists_central_of_mem_fibre (ℓ : ℤ) (i : Fin 2) (r : Radius i) (x : Fibre ℓ i) :
+    ∃ y : Torus 4, fibreInclusion ℓ i r x = chart ℓ i r (sourceMk i r (discCenter i r, y)) := by
+  obtain ⟨q, hq⟩ := (fibreHomeo ℓ i).surjective x
+  induction q using Quotient.inductionOn' with
+  | h y =>
+  refine ⟨y, Subtype.ext ?_⟩
+  show x.val = (chart ℓ i r (sourceMk i r (discCenter i r, y))).val
+  rw [chart_mk, ← hq]
+  exact fibreHomeo_orbit ℓ i y
+
+theorem contraction_fixed (ℓ : ℤ) (i : Fin 2) (r : Radius i) (s : unitInterval) (x : Fibre ℓ i) :
+    contraction ℓ i r (s,fibreInclusion ℓ i r x)=fibreInclusion ℓ i r x := by
+  obtain ⟨y, hy⟩ := exists_central_of_mem_fibre ℓ i r x
+  rw [hy, contraction_apply, Homeomorph.symm_apply_apply]
+  unfold sourceContraction
+  rw [EquivariantQuotientGeometry.quotientHomotopy_mk, discContraction_center]
+
+theorem retraction_inclusion (ℓ : ℤ) (i : Fin 2) (r : Radius i) :
+    (retraction ℓ i r).comp (fibreInclusion ℓ i r) = ContinuousMap.id (Fibre ℓ i) := by
+  apply ContinuousMap.ext
+  intro x
+  obtain ⟨y, hy⟩ := exists_central_of_mem_fibre ℓ i r x
+  show retraction ℓ i r (fibreInclusion ℓ i r x) = x
+  rw [hy, retraction_chart]
+  apply Subtype.ext
+  rw [fibreHomeo_orbit]
+  have := congrArg Subtype.val hy
+  rw [chart_mk] at this
+  exact this.symm
+
+theorem contraction_chart (ℓ : ℤ) (i : Fin 2) (r : Radius i) (s : unitInterval) (z : disc i r) (x : Torus 4) :
+    contraction ℓ i r (s,chart ℓ i r (Quotient.mk
+      (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)) (z,x))) =
+    chart ℓ i r (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4))
+      (⟨StabilizerNeighborhood.radialContraction (point i) (s,z.val),
+        StabilizerNeighborhood.radial_shrinks (point i) r.val s z.val z.property⟩,x)) := by
+  rw [contraction_apply, Homeomorph.symm_apply_apply]
+  rfl
+
+theorem contraction_shrink (ℓ : ℤ) (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val)
+    (t : unitInterval) (x : Neighborhood ℓ i s) :
+    contraction ℓ i r (t,shrink ℓ i r s h x) = shrink ℓ i r s h (contraction ℓ i s (t,x)) := by
+  obtain ⟨a, rfl⟩ := (chart ℓ i s).surjective x
+  induction a using Quotient.inductionOn' with
+  | h p =>
+  obtain ⟨z, y⟩ := p
+  have hs : ∀ q : ChartSource i s, shrink ℓ i r s h (chart ℓ i s q) = chart ℓ i r (chartShrink i r s h q) :=
+    fun q => (congrArg (fun f : C(ChartSource i s, Neighborhood ℓ i r) => f q) (shrinking_square ℓ i r s h)).symm
+  show contraction ℓ i r (t, shrink ℓ i r s h (chart ℓ i s (sourceMk i s (z, y)))) =
+    shrink ℓ i r s h (contraction ℓ i s (t, chart ℓ i s (sourceMk i s (z, y))))
+  rw [hs, chartShrink_mk, contraction_chart, contraction_chart, hs, chartShrink_mk]
+
 end Center.Native.FinitePoint.Charts
 
 end
