@@ -26,11 +26,19 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 
 - B06 (N06): `native_local_topology` in `Center/Native/CuspFibre/Geometry.lean`.
 
+- B23 (N23): `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` — compatible retractions
+  of small tubes onto a zero set from local collapses.
+
 ## In progress
-- B07 (N07): six-ray surface and blowup atlas (`Lib/Geometry/Toric/A2/Surface.lean`).
+- B22 (N22): the normal-crossing coordinate collapse (`Lib/Topology/Homotopy/NormalCrossingCollapse.lean`).
 
 ## Next
-- B08 … B52 in the ledger's order.
+- The CF1 chain in dependency order: B24, B25, B41, B43, B40, B42, B44, B45, B46; then B32, B47,
+  B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
+
+## Deferred
+- B07 (N07) is deferred for size (41 outputs: blowup atlas, analytic manifold structures,
+  holomorphic embeddings); no obstacle found. Everything depending on it waits.
 
 ## Blocked
 - None yet. Returns to Stage 5 or Stage 1–3, if any, are listed in the receipt.

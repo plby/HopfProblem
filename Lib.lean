@@ -743,6 +743,7 @@ import Lib.AlgebraicTopology.SingularHomology.FirstHomologyTorsion
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
+import Lib.Topology.Homotopy.LocalCollapse.Retraction
 
 /-!
 # Reusable V10 Section 6 library

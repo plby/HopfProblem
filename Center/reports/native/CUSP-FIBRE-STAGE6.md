@@ -97,3 +97,25 @@ Seat `stage6-cusp-fibre`, worktree `/home/goblin/hopf-stage6-cusp-fibre`, branch
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9011 jobs, no
   warnings in the modules.
 - Axioms: within `[propext, Classical.choice, Quot.sound]`.
+
+### Order of work after B06
+
+B07 (N07, 41 outputs: the blowup atlas of the divisor, analytic manifold structures on `S`,
+`CP 1` and `Cap`, holomorphic embeddings with injective `mfderiv`) is the largest boundary of
+the packet and is deferred, not returned: no mathematical or interface obstacle was found; it
+is a matter of size.  The boundaries independent of N07–N21 — the Clemens retraction and the
+cofinal-neighbourhood chain leading to CF1 (N23, N22, N24, N25, N41, N43, N40, N42, N44, N45,
+N46) and the stalk evaluation (N32, N47, N48) — are taken first, in dependency order; the
+homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session allows.
+
+### B23 — N23, finite composition and compatible small-sublevel retractions
+
+- File: `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean` (new, legacy header), imported
+  from `Lib.lean`.
+- Outputs: the 20 public declarations of N23 (structure `CompatibleRetraction` with its fields and
+  `mk`, `retraction`, `homotopyEquiv`, `inverse_is_inclusion`, `compatibleRetraction_of_local`,
+  `homotopyEquiv_map`, structure `StrongRetraction` with fields). The existence theorem is
+  `LocalCollapse.exists_small_sublevel_localCollapse` with bound `η/2`.
+- Focused check: `lake.sh build Lib.Topology.Homotopy.LocalCollapse.Retraction` — exit 0, 8707
+  jobs, no warnings in the module.
+- Axioms: all 20 outputs within `[propext, Classical.choice, Quot.sound]`.
