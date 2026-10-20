@@ -440,6 +440,51 @@ def quotientLocalChart (G : Type u) [Group G] [Finite G] {E M : Type v} [NormedA
     OpenPartialHomeomorph (MulAction.orbitRel.Quotient G M) E :=
   CoveringQuotient.chart (E := E) (finiteFreeCover G hfree) x
 
+/-- The orbit space of a free action of a finite group on a locally contractible Hausdorff space
+is locally contractible: the projection is a local homeomorphism. -/
+theorem quotient_locallyContractible (G : Type u) [Group G] [Finite G] {M : Type v} [TopologicalSpace M] [T2Space M]
+    (hLC : LocallyContractibleSpace M) [MulAction G M] [ContinuousConstSMul G M]
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :
+    LocallyContractibleSpace (MulAction.orbitRel.Quotient G M) := by
+  intro q U hU
+  obtain ⟨x, rfl⟩ := Quotient.mk_surjective q
+  have hcov := (finiteFreeCover G hfree).isCoveringMap
+  obtain ⟨e, hxe, hπe⟩ := hcov.isLocalHomeomorph x
+  have hW : Quotient.mk (MulAction.orbitRel G M) ⁻¹' U ∩ e.source ∈ 𝓝 x :=
+    Filter.inter_mem (hcov.continuous.continuousAt.preimage_mem_nhds hU)
+      (e.open_source.mem_nhds hxe)
+  obtain ⟨V, hVW, hVx, hnull⟩ := hLC x _ hW
+  have hV'U : Quotient.mk (MulAction.orbitRel G M) '' V ⊆ U := by
+    rintro _ ⟨v, hv, rfl⟩
+    exact (hVW hv).1
+  refine ⟨_, hV'U, hcov.isOpenMap.image_mem_nhds hVx, ?_⟩
+  have hmem : ∀ y : Quotient.mk (MulAction.orbitRel G M) '' V, y.1 ∈ e.target := by
+    rintro ⟨y, v, hv, hvy⟩
+    show y ∈ e.target
+    rw [← hvy, congrFun hπe v]
+    exact e.map_source (hVW hv).2
+  have hsymm : ∀ y : Quotient.mk (MulAction.orbitRel G M) '' V, e.symm y.1 ∈ V := by
+    rintro ⟨y, v, hv, hvy⟩
+    show e.symm y ∈ V
+    rw [← hvy, congrFun hπe v, e.left_inv (hVW hv).2]
+    exact hv
+  let j : C(Quotient.mk (MulAction.orbitRel G M) '' V, V) :=
+    { toFun := fun y => ⟨e.symm y.1, hsymm y⟩
+      continuous_toFun :=
+        (e.continuousOn_symm.comp_continuous continuous_subtype_val hmem).subtype_mk hsymm }
+  let p : C(↥(Quotient.mk (MulAction.orbitRel G M) ⁻¹' U ∩ e.source), U) :=
+    { toFun := fun w => ⟨Quotient.mk (MulAction.orbitRel G M) w.1, w.2.1⟩
+      continuous_toFun := (hcov.continuous.comp continuous_subtype_val).subtype_mk fun w => w.2.1 }
+  have hcomp : p.comp ((ContinuousMap.inclusion hVW).comp j) = ContinuousMap.inclusion hV'U := by
+    apply ContinuousMap.ext
+    intro y
+    apply Subtype.ext
+    show Quotient.mk (MulAction.orbitRel G M) (e.symm y.1) = y.1
+    rw [congrFun hπe (e.symm y.1)]
+    exact e.right_inv (hmem y)
+  rw [← hcomp]
+  exact (hnull.comp_left j).comp_right p
+
 end EquivariantQuotientGeometry
 
 end
