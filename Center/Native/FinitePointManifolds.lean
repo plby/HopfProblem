@@ -248,6 +248,221 @@ theorem planes_dimension (i : Fin 2) :
   change Module.finrank ℝ (fixedPlane i) + Module.finrank ℝ (rotatingPlane i) = 4 at h
   omega
 
+/-! ## The complex structure commuting with the monodromy -/
+
+/-- The quarter turn of the rotating plane: `(2 Aᵢ + 1)/√3` for order three (where `Aᵢ` rotates by a
+third of a turn), `Aᵢ` itself for order four. -/
+def rotatingQuarter (i : Fin 2) : Module.End ℝ (Fin 4 → ℝ) :=
+  if i = 0 then (Real.sqrt 3)⁻¹ • ((2 : ℝ) • realLin i + 1) else realLin i
+
+theorem rotatingQuarter_apply (i : Fin 2) (x : Fin 4 → ℝ) :
+    rotatingQuarter i x = if i=0 then
+      (Real.sqrt 3)⁻¹ • ((2 : ℝ) • ((matrix i).map (Int.castRingHom ℝ)).mulVec x + x)
+    else ((matrix i).map (Int.castRingHom ℝ)).mulVec x := by
+  unfold rotatingQuarter
+  split_ifs <;> simp [realLin, Matrix.toLin'_apply]
+
+theorem realLin_mem_rotatingPlane (i : Fin 2) {x : Fin 4 → ℝ} (hx : x ∈ rotatingPlane i) :
+    realLin i x ∈ rotatingPlane i := by
+  rw [LinearMap.mem_ker] at hx ⊢
+  rw [← Module.End.mul_apply, averaging_mul_realLin, hx]
+
+theorem rotatingQuarter_mem (i : Fin 2) {x : Fin 4 → ℝ} (hx : x ∈ rotatingPlane i) :
+    rotatingQuarter i x ∈ rotatingPlane i := by
+  unfold rotatingQuarter
+  split_ifs
+  · simp only [LinearMap.smul_apply, LinearMap.add_apply, Module.End.one_apply]
+    exact Submodule.smul_mem _ _ (Submodule.add_mem _
+      (Submodule.smul_mem _ _ (realLin_mem_rotatingPlane i hx)) hx)
+  · exact realLin_mem_rotatingPlane i hx
+
+/-- The quarter turn restricted to the rotating plane. -/
+def rotatingStructure (i : Fin 2) : rotatingPlane i →ₗ[ℝ] rotatingPlane i :=
+  (rotatingQuarter i).restrict (fun _ hx => rotatingQuarter_mem i hx)
+
+theorem rotatingStructure_val (i : Fin 2) (x : rotatingPlane i) :
+    (rotatingStructure i x : Fin 4 → ℝ) = rotatingQuarter i x.val :=
+  rfl
+
+/-- The quarter turn of the fixed plane in the basis `b`: `b₀ ↦ b₁ ↦ -b₀`. -/
+def fixedStructure (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    fixedPlane i →ₗ[ℝ] fixedPlane i :=
+  b.constr ℝ ![b 1, -(b 0)]
+
+theorem fixedStructure_zero (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    fixedStructure i b (b 0) = b 1 := by
+  rw [fixedStructure, Module.Basis.constr_basis]; rfl
+
+theorem fixedStructure_one (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    fixedStructure i b (b 1) = -(b 0) := by
+  rw [fixedStructure, Module.Basis.constr_basis]; rfl
+
+/-- The decomposition `ℝ⁴ = fixed plane ⊕ rotating plane`. -/
+abbrev planesEquiv (i : Fin 2) : (fixedPlane i × rotatingPlane i) ≃ₗ[ℝ] (Fin 4 → ℝ) :=
+  Submodule.prodEquivOfIsCompl _ _ (planes_complement i)
+
+/-- The complex structure `J` on `ℝ⁴`: the quarter turn `b₀ ↦ b₁` of the fixed plane in the basis
+`b` and the quarter turn `(2 Aᵢ + 1)/√3`, resp. `Aᵢ`, of the rotating plane. -/
+def complexStructure (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    Module.End ℝ (Fin 4 → ℝ) :=
+  (planesEquiv i).toLinearMap ∘ₗ (LinearMap.prodMap (fixedStructure i b) (rotatingStructure i)) ∘ₗ
+    (planesEquiv i).symm.toLinearMap
+
+theorem complexStructure_apply_fixed (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i))
+    (p : fixedPlane i) : complexStructure i b p.val = (fixedStructure i b p).val := by
+  simp [complexStructure]
+
+theorem complexStructure_apply_rotating (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i))
+    (q : rotatingPlane i) : complexStructure i b q.val = (rotatingStructure i q).val := by
+  simp [complexStructure]
+
+theorem complexStructure_apply (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i))
+    (p : fixedPlane i) (q : rotatingPlane i) :
+    complexStructure i b (p.val + q.val) = (fixedStructure i b p).val + (rotatingStructure i q).val := by
+  rw [map_add, complexStructure_apply_fixed, complexStructure_apply_rotating]
+
+/-- `J` is the quarter turn `b₀ ↦ b₁ ↦ -b₀` on the fixed plane. -/
+theorem complexStructure_fixed (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    complexStructure i b (b 0).val=(b 1).val ∧ complexStructure i b (b 1).val=-(b 0).val := by
+  rw [complexStructure_apply_fixed, complexStructure_apply_fixed, fixedStructure_zero,
+    fixedStructure_one]
+  exact ⟨rfl, rfl⟩
+
+/-- `J` is the quarter turn of the rotating plane. -/
+theorem complexStructure_rotating (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i))
+    (x : rotatingPlane i) :
+    complexStructure i b x.val = if i=0 then
+      (Real.sqrt 3)⁻¹ • ((2 : ℝ) • ((matrix i).map (Int.castRingHom ℝ)).mulVec x.val + x.val)
+    else ((matrix i).map (Int.castRingHom ℝ)).mulVec x.val := by
+  rw [complexStructure_apply_rotating, rotatingStructure_val, rotatingQuarter_apply]
+
+/-- `F² = -1` on the fixed plane. -/
+theorem fixedStructure_sq (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) (p : fixedPlane i) :
+    fixedStructure i b (fixedStructure i b p) = -p := by
+  have h : fixedStructure i b ∘ₗ fixedStructure i b = -LinearMap.id := by
+    apply b.ext
+    intro j
+    fin_cases j
+    · simp [fixedStructure_zero, fixedStructure_one]
+    · simp [fixedStructure_zero, fixedStructure_one]
+  exact LinearMap.congr_fun h p
+
+/-- On the rotating plane of order three, `1 + A + A² = 0`. -/
+theorem rotating_three (x : Fin 4 → ℝ) (hx : x ∈ rotatingPlane 0) :
+    x + realLin 0 x + realLin 0 (realLin 0 x) = 0 := by
+  rw [LinearMap.mem_ker, averaging] at hx
+  have h3 : order 0 = 3 := rfl
+  rw [h3] at hx
+  simp only [LinearMap.smul_apply, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
+    pow_zero, pow_one, pow_two] at hx
+  exact (smul_eq_zero.mp hx).resolve_left (by norm_num)
+
+/-- On the rotating plane of order four, `1 + A + A² + A³ = 0`. -/
+theorem rotating_four (x : Fin 4 → ℝ) (hx : x ∈ rotatingPlane 1) :
+    x + realLin 1 x + realLin 1 (realLin 1 x) + realLin 1 (realLin 1 (realLin 1 x)) = 0 := by
+  rw [LinearMap.mem_ker, averaging] at hx
+  have h4 : order 1 = 4 := rfl
+  rw [h4] at hx
+  simp only [LinearMap.smul_apply, Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
+    pow_zero, pow_succ] at hx
+  exact (smul_eq_zero.mp hx).resolve_left (by norm_num)
+
+/-- `A₂ + 1` is invertible: `det (A₂ + 1) = 8`. -/
+theorem realLin_one_add_injective :
+    Function.Injective ((1 : Module.End ℝ (Fin 4 → ℝ)) + realLin 1) := by
+  intro x y hxy
+  have hM : ((matrix 1 + 1).map (Int.castRingHom ℝ)).det ≠ 0 := by
+    rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
+    have : (matrix 1 + 1).det = 8 := by decide
+    rw [this]
+    norm_num
+  have h : ((matrix 1 + 1).map (Int.castRingHom ℝ)).mulVec (x - y) = 0 := by
+    rw [Matrix.map_add _ (fun _ _ => map_add _ _ _), Matrix.map_one (Int.castRingHom ℝ) (map_zero _) (map_one _),
+      Matrix.add_mulVec, Matrix.one_mulVec]
+    have := sub_eq_zero.mpr hxy
+    rw [← map_sub, LinearMap.add_apply, Module.End.one_apply] at this
+    rw [add_comm]
+    exact this
+  exact sub_eq_zero.mp (Matrix.eq_zero_of_mulVec_eq_zero hM h)
+
+theorem rotatingQuarter_zero_apply (x : Fin 4 → ℝ) :
+    rotatingQuarter 0 x = (Real.sqrt 3)⁻¹ • ((2 : ℝ) • realLin 0 x + x) := by
+  simp [rotatingQuarter]
+
+theorem rotatingQuarter_one_apply (x : Fin 4 → ℝ) : rotatingQuarter 1 x = realLin 1 x := by
+  simp [rotatingQuarter]
+
+/-- `((2A + 1)/√3)² = -1` on the rotating plane of order three. -/
+theorem rotatingQuarter_sq_zero (q : rotatingPlane 0) :
+    rotatingQuarter 0 (rotatingQuarter 0 q.val) = -q.val := by
+  have h := rotating_three q.val q.property
+  have hw : realLin 0 (realLin 0 q.val) = -(q.val + realLin 0 q.val) := by
+    rw [eq_neg_iff_add_eq_zero, add_comm]; exact h
+  set s := (Real.sqrt 3)⁻¹ with hs_def
+  have hs : s * s = 3⁻¹ := by
+    rw [hs_def, ← mul_inv, Real.mul_self_sqrt (by norm_num)]
+  have e1 : rotatingQuarter 0 (rotatingQuarter 0 q.val) =
+      (s * s) • ((4 : ℝ) • realLin 0 (realLin 0 q.val) + (4 : ℝ) • realLin 0 q.val + q.val) := by
+    rw [rotatingQuarter_zero_apply, rotatingQuarter_zero_apply, map_smul, map_add, map_smul]
+    module
+  rw [e1, hs, hw]
+  module
+
+/-- `A² = -1` on the rotating plane of order four. -/
+theorem rotatingQuarter_sq_one (q : rotatingPlane 1) :
+    rotatingQuarter 1 (rotatingQuarter 1 q.val) = -q.val := by
+  have h := rotating_four q.val q.property
+  rw [rotatingQuarter_one_apply, rotatingQuarter_one_apply]
+  apply realLin_one_add_injective
+  rw [LinearMap.add_apply, LinearMap.add_apply, Module.End.one_apply, Module.End.one_apply,
+    map_neg]
+  have h' : realLin 1 (realLin 1 q.val) + realLin 1 (realLin 1 (realLin 1 q.val)) =
+      -(q.val + realLin 1 q.val) := by
+    rw [eq_neg_iff_add_eq_zero, ← h]
+    abel
+  rw [h', neg_add]
+
+/-- `R² = -1` on the rotating plane. -/
+theorem rotatingStructure_sq (i : Fin 2) (q : rotatingPlane i) :
+    rotatingStructure i (rotatingStructure i q) = -q := by
+  apply Subtype.ext
+  rw [rotatingStructure_val, rotatingStructure_val, Submodule.coe_neg]
+  fin_cases i
+  · exact rotatingQuarter_sq_zero q
+  · exact rotatingQuarter_sq_one q
+
+/-- `J² = -1`. -/
+theorem complexStructure_square (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    complexStructure i b ^ 2 = -1 := by
+  apply LinearMap.ext
+  intro x
+  obtain ⟨⟨p, q⟩, rfl⟩ := (planesEquiv i).surjective x
+  rw [Submodule.coe_prodEquivOfIsCompl', pow_two, Module.End.mul_apply, complexStructure_apply,
+    complexStructure_apply, fixedStructure_sq, rotatingStructure_sq, Submodule.coe_neg,
+    Submodule.coe_neg, LinearMap.neg_apply, Module.End.one_apply, neg_add]
+
+/-- `J` commutes with the monodromy. -/
+theorem complexStructure_commute (i : Fin 2) (b : Module.Basis (Fin 2) ℝ (fixedPlane i)) :
+    Commute (complexStructure i b) (Matrix.toLin' ((matrix i).map (Int.castRingHom ℝ))) := by
+  change complexStructure i b * realLin i = realLin i * complexStructure i b
+  apply LinearMap.ext
+  intro x
+  obtain ⟨⟨p, q⟩, rfl⟩ := (planesEquiv i).surjective x
+  rw [Submodule.coe_prodEquivOfIsCompl', Module.End.mul_apply, Module.End.mul_apply]
+  -- `A` fixes the fixed plane and preserves the rotating plane
+  have hp : realLin i p.val = p.val := (mem_fixedPlane_iff i p.val).mp p.property
+  have hAq : realLin i q.val ∈ rotatingPlane i := realLin_mem_rotatingPlane i q.property
+  have hFp : realLin i (fixedStructure i b p).val = (fixedStructure i b p).val :=
+    (mem_fixedPlane_iff i _).mp (fixedStructure i b p).property
+  have hcomm : realLin i (rotatingQuarter i q.val) = rotatingQuarter i (realLin i q.val) := by
+    unfold rotatingQuarter
+    split_ifs
+    · simp only [LinearMap.smul_apply, LinearMap.add_apply, Module.End.one_apply, map_smul, map_add]
+    · rfl
+  simp only
+  rw [map_add, hp, complexStructure_apply i b p ⟨realLin i q.val, hAq⟩, complexStructure_apply,
+    map_add, hFp, rotatingStructure_val, rotatingStructure_val, hcomm]
+
 end Center.Native.FinitePoint.Manifolds
 
 end
