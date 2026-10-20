@@ -765,6 +765,7 @@ import Lib.AlgebraicTopology.SingularHomology.DiscProduct
 import Lib.Geometry.Toric.A2.ProjectiveLineHomology
 import Lib.Geometry.Toric.A2.DoubleHomology
 import Lib.Geometry.Toric.A2.RelativeBoundary
+import Lib.Geometry.Toric.A2.CentralHomology
 
 /-!
 # Reusable V10 Section 6 library

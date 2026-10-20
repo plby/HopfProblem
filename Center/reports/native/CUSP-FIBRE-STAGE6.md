@@ -715,3 +715,21 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   successfully (8808 jobs)`; probe `scratch/probe_N16.lean`, 6 `#print axioms` lines within
   `[propext, Classical.choice, Quot.sound]` (`scratch/b16.log`).
 
+### B17 — N17, homology of the central fibre (PARTIAL, 3 of 6)
+
+- File: `Lib/Geometry/Toric/A2/CentralHomology.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (3): `fibreRank`; `fibreHomologyCoordinates` — with `relativeBoundary_zero` the pair
+  sequence of `(W, D)` is short exact in every degree; degrees 0, 1 come from `D`, degrees 3, 4 from
+  `H_{n-2}(T_f)` (`productTorusHomologyEquiv`), higher degrees vanish; in degree two the class of
+  the polygon times a point (a cycle by `paired_boundary_cancellation`) has base coordinate one and
+  splits the sequence, `H₂(W) ≅ ℤ ⊕ ℤ³` with the base coordinate first;
+  `fibreHomologyCoordinates_double`.
+- Deferred (not returned): `baseClass_coordinates` needs the base-section class
+  `c_*[T_B × 0] = [polygon × pt]`, i.e. `polygonChain_baseClass` (N12); the two cohomology outputs
+  need the degree-zero cohomology of a path-connected space (not in Lib) and the transfer of the
+  degree-two coordinates through the Lib UCT.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CentralHomology` — `Build completed
+  successfully (8809 jobs)`; probe `scratch/probe_N17.lean`, 3 `#print axioms` lines within the
+  standard axioms (`scratch/b17.log`).
+
