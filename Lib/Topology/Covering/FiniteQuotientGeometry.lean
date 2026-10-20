@@ -371,7 +371,95 @@ theorem homotopy_shrink (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g 
     obtain ⟨w, x⟩ := wx
     rw [quotientInclusion_mk, quotientHomotopy_mk, quotientHomotopy_mk, quotientInclusion_mk, hr]
 
+/-! ## Slices of the diagonal quotient -/
+
+/-- The central slice `F/G → (U × F)/G`, `[x] ↦ [(p, x)]`. -/
+abbrev centralSlice (p : U) (hp : ∀ g : G, g • p = p) : C((MulAction.orbitRel.Quotient G F), (MulAction.orbitRel.Quotient G (U × F))) :=
+  inclusion G (F := F) p hp
+
+/-- The slice `F → (U × F)/G`, `x ↦ [(z, x)]`, at a point `z` of the base. -/
+def slice (z : U) : C(F, (MulAction.orbitRel.Quotient G (U × F))) :=
+  ⟨fun x => Quotient.mk (MulAction.orbitRel G (U × F)) (z,x),
+    continuous_quotient_mk'.comp (continuous_const.prodMk continuous_id)⟩
+
+theorem slice_apply (z : U) (x : F) : slice G (F := F) z x = Quotient.mk (MulAction.orbitRel G (U × F)) (z,x) :=
+  rfl
+
+theorem retraction_slice (z : U) (x : F) : retraction G (F := F) (slice G (F := F) z x) = Quotient.mk (MulAction.orbitRel G F) x :=
+  rfl
+
+theorem retraction_centralSlice (p : U) (hp : ∀ g : G, g • p = p) : (retraction G (F := F)).comp (centralSlice G (F := F) p hp) = ContinuousMap.id (MulAction.orbitRel.Quotient G F) :=
+  retraction_inclusion G p hp
+
+/-- The descended contraction as a homotopy from the identity to `j ∘ R`. -/
+def contractionHomotopy (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p) :
+    ContinuousMap.Homotopy (ContinuousMap.id (MulAction.orbitRel.Quotient G (U × F)))
+      ((centralSlice G (F := F) p hp).comp (retraction G (F := F))) where
+  toContinuousMap := quotientHomotopy G (F := F) r heq
+  map_zero_left q := quotientHomotopy_zero G r heq hzero q
+  map_one_left q := quotientHomotopy_one G p hp r heq hone q
+
+/-- `j ∘ R` is homotopic to the identity, by the reversed descended contraction. -/
+def centralSlice_homotopy (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p) :
+    ContinuousMap.Homotopy ((centralSlice G (F := F) p hp).comp (retraction G (F := F))) (ContinuousMap.id (MulAction.orbitRel.Quotient G (U × F))) :=
+  (contractionHomotopy G p hp r heq hzero hone).symm
+
+theorem slice_shrink {W : Type v} [TopologicalSpace W] [MulAction G W] [ContinuousConstSMul G W] (e : C(W,U)) (he : ∀ (g : G) (w : W), e (g • w) = g • e w) (z : W) : (quotientInclusion G (F := F) e he).comp (slice G (F := F) z) = slice G (F := F) (e z) :=
+  rfl
+
 end QuotientRetraction
+
+section SliceCohomology
+
+variable (G : Type) [Group G] {U : Type} [TopologicalSpace U] [MulAction G U] [ContinuousConstSMul G U]
+  {F : Type} [TopologicalSpace F] [MulAction G F] [ContinuousConstSMul G F]
+
+/-- The homotopy equivalence `F/G ≃ (U × F)/G` through the central slice. -/
+def centralSliceHomotopyEquiv (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p) :
+    (MulAction.orbitRel.Quotient G F) ≃ₕ (MulAction.orbitRel.Quotient G (U × F)) where
+  toFun := centralSlice G (F := F) p hp
+  invFun := retraction G (F := F)
+  left_inv := by
+    rw [retraction_centralSlice]
+  right_inv := ⟨centralSlice_homotopy G p hp r heq hzero hone⟩
+
+/-- The cohomology isomorphism of the central slice. -/
+def centralSliceCohomologyIso (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p)
+    (A : AddCommGrpCat.{0}) (n : ℕ) :
+    (SingularCochains.complex (MulAction.orbitRel.Quotient G (U × F)) A).homology n ≅
+      (SingularCochains.complex (MulAction.orbitRel.Quotient G F) A).homology n :=
+  SingularCochains.homotopyEquivCohomologyIso A (centralSliceHomotopyEquiv G p hp r heq hzero hone) n
+
+theorem centralSliceCohomologyIso_hom (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p)
+    (A : AddCommGrpCat.{0}) (n : ℕ) :
+    (centralSliceCohomologyIso G (F := F) p hp r heq hzero hone A n).hom =
+      HomologicalComplex.homologyMap (SingularCochains.pullback A (centralSlice G (F := F) p hp)) n :=
+  rfl
+
+theorem centralSliceCohomologyIso_inv (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p)
+    (A : AddCommGrpCat.{0}) (n : ℕ) :
+    (centralSliceCohomologyIso G (F := F) p hp r heq hzero hone A n).inv =
+      HomologicalComplex.homologyMap (SingularCochains.pullback A (retraction G (F := F))) n :=
+  rfl
+
+theorem slice_cohomology (p : U) (hp : ∀ g : G, g • p = p) (r : C(unitInterval × U, U)) (heq : ∀ (g : G) (t : unitInterval) (u : U), r (t,g • u) = g • r (t,u))
+    (hzero : ∀ u : U, r (0,u) = u) (hone : ∀ u : U, r (1,u) = p)
+    (z : U) (A : AddCommGrpCat.{0}) (n : ℕ) :
+    (centralSliceCohomologyIso G (F := F) p hp r heq hzero hone A n).inv ≫
+      HomologicalComplex.homologyMap (SingularCochains.pullback A (slice G (F := F) z)) n =
+      HomologicalComplex.homologyMap (SingularCochains.pullback A
+        ⟨Quotient.mk (MulAction.orbitRel G F), continuous_quotient_mk'⟩) n := by
+  rw [centralSliceCohomologyIso_inv, ← HomologicalComplex.homologyMap_comp,
+    ← SingularCochains.pullback_comp]
+  rfl
+
+end SliceCohomology
 
 /-! ## Separation and countability of finite orbit quotients -/
 
