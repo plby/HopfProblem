@@ -254,6 +254,9 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B087 | N08f | `8c8a9137` | **returned (R5)**; supplied in corrected form as `AffineCyclicQuotient.{endpointEquivOp, endpointEquivOp_lift}` (`≃* (Pi D)ᵐᵒᵖ`, lift lemma through `.unop`) | same (`8806 jobs`) | within bounds |
 | B101 | N10f | `9208e54d` | `IntegralCellularCohomology.cellularEuler` (recorded constructor) | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.Basic`: `Build completed successfully (8794 jobs).` | within bounds |
 | B102 | N10h | `8801a79d` | `FreeCellularAction.{liftedCW, lifted_cell_count, liftedFinite, lifted_euler}` | `lake.sh build Lib.AlgebraicTopology.CellularCohomology.FreeAction Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
+| B103 | N12a | `2bc09fb1` | `SingularCohomologyCoverTransfer.{SimplexLift, simplexLift_card}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8802 jobs).` | within bounds |
+| B104 | N12b | `2bc09fb1` | `SingularCohomologyCoverTransfer.{simplexLift_face, simplexLift_face_val}` | same | within bounds |
+| B105 | N12c | `2bc09fb1` | `SingularCohomologyCoverTransfer.{chainTransfer, chainTransfer_simplex}` | same | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -305,6 +308,14 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `fiber_finite`, `cellX_finite`, `cellX_eventually_isEmpty`. The structure is built with Mathlib's
   `CWComplex.mkFinite` (lifting criterion for the simply connected disk,
   `IsCoveringMap.existsUnique_continuousMap_lifts`).
+- B103–B105 helpers (CoverTransfer.lean): instances `simplex_simplyConnected`, `simplex_locallyPathConnected`
+  (the standard simplex is convex), `simplexLift_apply`, `simplexLiftEquivFiber` (+ `_apply`; lifts ≃ any fibre,
+  by `IsCoveringMap.existsUnique_continuousMap_lifts`), `simplexLift_finite`, `chainTransferDegree`
+  (+ `_simplex`, `_comm`). `SimplexLift` is the recorded constructor.
+- The ledger file at the recorded path was rewritten at 16:19 by a Stage 5 amendment round (candidate SHA-256
+  `eb598e20…`, R1/R2 amendment, "independent review and a new freeze are still required"); its receipt states
+  that all other 454 old records are byte-identical to the frozen ledger. This seat continues on the frozen
+  records only (B076 onward all byte-identical) and does not touch the candidate N03fa–N03fs.
 
 ## Returns
 

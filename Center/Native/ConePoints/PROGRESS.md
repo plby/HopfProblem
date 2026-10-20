@@ -83,6 +83,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B101 (N10f) `9208e54d` — CellularCohomology/Basic.lean (`cellularEuler`).
 - B102 (N10h) `8801a79d` — new `Lib/AlgebraicTopology/CellularCohomology/FreeAction.lean` (lifted CW structure,
   `χ(X) = m χ(Y)`).
+- B103–B105 (N12a–c) `2bc09fb1` — CoverTransfer.lean (lifts of simplices, face bijection, chain transfer).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -96,7 +97,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   anti-isomorphism; corrected form `≃* (Pi D)ᵐᵒᵖ` implemented as `endpointEquivOp`.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B103–B105 (N12a–c: transfer of singular chains along finite coverings, needs simplex lifting), B119, B125–B131 (N15b, h–l:
+- B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
@@ -112,7 +113,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B103–B105 (N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- In ledger order among the free nodes: B119, B125–B131 (N15), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
