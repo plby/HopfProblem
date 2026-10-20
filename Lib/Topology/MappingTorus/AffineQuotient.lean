@@ -1399,6 +1399,33 @@ theorem deckEquiv_val {n : ℕ} (D : Datum n) (g : Pi D) :
     (deckEquiv D g : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)) = deckAction D g :=
   rfl
 
+/-- The fundamental group of `T/⟨g⟩` is anti-isomorphic to `Π`: with the multiplication of
+`FundamentalGroup` (`γ * γ' = γ'.trans γ`), a loop goes to the element of `Π` carrying `0` to the
+endpoint of its lift at `0`. -/
+def endpointEquivOp {n : ℕ} (D : Datum n) :
+    FundamentalGroup (QuotientSpace D) (universalProjection D 0) ≃* (Pi D)ᵐᵒᵖ :=
+  (isQuotientCoveringMap_universalProjection D).fundamentalGroupEquiv
+    (⟨0, rfl⟩ : universalProjection D ⁻¹' {universalProjection D 0})
+
+theorem endpointEquivOp_lift {n : ℕ} (D : Datum n)
+    (p : Path (universalProjection D 0) (universalProjection D 0))
+    (x : Fin n → ℝ) (q : Path (0 : Fin n → ℝ) x)
+    (hq : ∀ t, universalProjection D (q t) = p t) :
+    deckAction D (endpointEquivOp D (Path.Homotopic.Quotient.mk p)).unop 0 = x := by
+  have hcov := (isQuotientCoveringMap_universalProjection D).isCoveringMap
+  have h := (isQuotientCoveringMap_universalProjection D).unop_fundamentalGroupToMulOpposite_smul
+    (e := (⟨0, rfl⟩ : universalProjection D ⁻¹' {universalProjection D 0}))
+    (γ := Path.Homotopic.Quotient.mk p)
+  rw [smul_eq_deckAction] at h
+  refine h.trans ?_
+  have hlift : (q : C(unitInterval, Fin n → ℝ)) = hcov.liftPath (p : C(unitInterval, _)) 0
+      (by simp) := by
+    rw [hcov.eq_liftPath_iff']
+    exact ⟨funext hq, q.source⟩
+  show hcov.liftPath (p : C(unitInterval, _)) 0 _ 1 = x
+  rw [← hlift]
+  exact q.target
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/
