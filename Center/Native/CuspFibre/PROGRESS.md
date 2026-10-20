@@ -57,6 +57,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   singular cone over the six non-affine edges and its class in `H₂(T_B)`).
 - N13 `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` — all 17 outputs (commit
   titled 'compute the relative homology of the cylinder over a compact space').
+- N14 `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` — PARTIAL, 12 of 15 (commit
+  titled 'compute the relative homology of the square times a compact space'); deferred:
+  `reducedSuspensionEquiv`, `reducedSuspension_natural`, `squareSuspension_reduced_composite`.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

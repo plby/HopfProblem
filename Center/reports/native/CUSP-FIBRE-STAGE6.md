@@ -631,3 +631,29 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   `Build completed successfully (8766 jobs)`; probe `scratch/probe_N13.lean`, 17 `#print axioms`
   lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b13.log`).
 
+### B14 — N14, the square times a compact space (PARTIAL, 12 of 15)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` (new, legacy header; imports the
+  ledger's modules and `CirclePaths`), imported from `Lib.lean`.
+- Outputs (12): `squareRelativeEquiv` is the connecting map of `(I² × T, ∂I² × T)` followed by the
+  perimeter homeomorphism `∂I² ≅ ℝ/ℤ` (perimeter coordinate `(s+t)/4` resp. `1 - (s+t)/4`, an
+  explicit inverse on `[0,1)`) and the second coordinate of Lib's Künneth splitting
+  `circleProductHomologyEquiv`; bijective because the corner `T → I² × T` is a homotopy
+  equivalence through the boundary and the first coordinate is the projection. The generator:
+  `∂(I × (I × a))` is the counterclockwise boundary loop crossed with `a`
+  (`squareProductChain_boundary`), and the loop's perimeter image is homologous to the positive
+  loop (quarter arcs, `pathClass_trans`, simple connectivity of `ℝ`), so `positiveCircleCross` and
+  `circleProductHomologyEquiv_positiveCircleCross` give `a`. `squareRelative_low` and naturality as
+  for N13. `squareBoundary_goodPair` by the radial sup-gauge collar of the square times `T`;
+  `squareSuspensionHomeo` by `quotientPairHomeo` for `((s,t),x) ↦ (s,[(t,x)])`;
+  `squareSuspension_comparison` composes the inverses of the good-pair and homeomorphism maps.
+- Deferred (not returned): `reducedSuspensionEquiv`, `reducedSuspension_natural`,
+  `squareSuspension_reduced_composite`. The first is the reduced suspension isomorphism for an
+  arbitrary compact Hausdorff space with a collared basepoint; the reduced suspension's basepoint
+  neighbourhoods contain neighbourhoods of both ends, so the two-cone Mayer–Vietoris needs the
+  enlarged cones (or the product theorem for the pairs `(I,∂I) × (X,x₀)`). The square route above
+  does not need it; no consumer in the ledger uses the three names (`grep` of the signatures).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.DiscProduct` —
+  `Build completed successfully (8767 jobs)`; probe `scratch/probe_N14.lean`, 12 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b14.log`).
+
