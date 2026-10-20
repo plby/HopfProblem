@@ -494,4 +494,63 @@ theorem cover_square {n : ℕ} (D : Datum n) :
 
 end AffineCyclicQuotient
 
+/-! ## The mapping torus of a conjugate homeomorphism -/
+
+namespace MappingTorus
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The conjugate `e ∘ f ∘ e⁻¹` of a homeomorphism `f` of `X` by `e : X ≃ₜ Y`. -/
+abbrev conj (e : X ≃ₜ Y) (f : X ≃ₜ X) : Y ≃ₜ Y :=
+  e.symm.trans (f.trans e)
+
+theorem conj_apply (e : X ≃ₜ Y) (f : X ≃ₜ X) (y : Y) : conj e f y = e (f (e.symm y)) :=
+  rfl
+
+/-- Conjugation is a group homomorphism of the homeomorphism groups. -/
+def conjHom (e : X ≃ₜ Y) : (X ≃ₜ X) →* (Y ≃ₜ Y) where
+  toFun := conj e
+  map_one' := by ext y; simp
+  map_mul' f g := by ext y; simp [Homeomorph.mul_apply]
+
+theorem conj_zpow (e : X ≃ₜ Y) (f : X ≃ₜ X) (k : ℤ) : conj e f ^ k = conj e (f ^ k) :=
+  (map_zpow (conjHom e) f k).symm
+
+theorem deck_conj (e : X ≃ₜ Y) (f : X ≃ₜ X) (n : ℤ) (p : ℝ × X) :
+    deck (conj e f) n (Prod.map id e p) = Prod.map id e (deck f n p) := by
+  simp only [deck, Prod.map, id, conj_zpow]
+  rw [conj_apply, Homeomorph.symm_apply_apply]
+
+theorem deck_conj_symm (e : X ≃ₜ Y) (f : X ≃ₜ X) (n : ℤ) (q : ℝ × Y) :
+    deck f n (Prod.map id e.symm q) = Prod.map id e.symm (deck (conj e f) n q) := by
+  simp only [deck, Prod.map, id, conj_zpow]
+  rw [conj_apply, Homeomorph.symm_apply_apply]
+
+/-- The mapping torus of `f` is the mapping torus of its conjugate `e ∘ f ∘ e⁻¹`. -/
+def conjugate (e : X ≃ₜ Y) (f : X ≃ₜ X) : Torus f ≃ₜ Torus (conj e f) where
+  toFun := Quotient.map' (Prod.map id e) (by
+    rintro p q ⟨n, rfl⟩
+    exact ⟨n, deck_conj e f n p⟩)
+  invFun := Quotient.map' (Prod.map id e.symm) (by
+    rintro p q ⟨n, rfl⟩
+    exact ⟨n, deck_conj_symm e f n p⟩)
+  left_inv q := by
+    induction q using Quotient.inductionOn' with
+    | h p =>
+      change Quotient.mk'' (Prod.map id e.symm (Prod.map id e p)) = Quotient.mk'' p
+      simp [Prod.map]
+  right_inv q := by
+    induction q using Quotient.inductionOn' with
+    | h p =>
+      change Quotient.mk'' (Prod.map id e (Prod.map id e.symm p)) = Quotient.mk'' p
+      simp [Prod.map]
+  continuous_toFun := (continuous_id.prodMap e.continuous).quotient_map' _
+  continuous_invFun := (continuous_id.prodMap e.symm.continuous).quotient_map' _
+
+theorem conjugate_mk (e : X ≃ₜ Y) (f : X ≃ₜ X) (p : ℝ × X) :
+    conjugate e f (MappingTorus.mk f p) = MappingTorus.mk (conj e f) (p.1, e p.2) :=
+  rfl
+
+end MappingTorus
+
 end
