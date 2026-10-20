@@ -968,6 +968,10 @@ theorem neighborhood_locallyContractible (ℓ : ℤ) (i : Fin 2) (r : Radius i) 
 theorem fibre_locallyContractible (ℓ : ℤ) (i : Fin 2) : LocallyContractibleSpace (Fibre ℓ i) :=
   locallyContractible_of_homeomorph (fibreHomeo ℓ i).symm (space_locallyContractible i)
 
+/-- The fibre homeomorphism `Sᵢ ≃ F_{ℓ,i}` used in cohomology. -/
+abbrev canonicalFibreHomeo (ℓ : ℤ) (i : Fin 2) : Space i ≃ₜ Fibre ℓ i :=
+  fibreHomeo ℓ i
+
 end Center.Native.FinitePoint.Charts
 
 end
