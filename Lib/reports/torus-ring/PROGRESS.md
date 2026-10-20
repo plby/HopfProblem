@@ -25,14 +25,15 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 - TR018 / N18 coherent exterior isomorphisms — `15533f5f`
 - TR019 / N19 determinantal periods — `21eeba9f`
 - TR020 / N20 matrix naturality — `64f3698b`
+- TR021 / N21 affine naturality and intrinsic lattices — `985a1a7c`
 
 ## In progress
 
-- TR021
+- TR022
 
 ## Next
 
-TR022, TR023, TR024, TR025
+TR023, TR024, TR025
 
 ## Blocked
 

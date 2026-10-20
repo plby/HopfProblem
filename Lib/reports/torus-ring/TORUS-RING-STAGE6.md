@@ -198,6 +198,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
 - Axioms (`#print axioms` of every output): all 2 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR021 / N21 — affine naturality and intrinsic lattices
+
+- Commit: `985a1a7c`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, `Lib.lean`.
+- Outputs (19): `SingularIntegralCohomology.marking_affine`, `SingularIntegralCohomology.pullback_affine`, `SingularIntegralCohomology.LatticeReal`, `SingularIntegralCohomology.latticeRealTopology`, `SingularIntegralCohomology.latticeEmbedding`, `SingularIntegralCohomology.latticeTorus`, `SingularIntegralCohomology.latticeCharacter`, `SingularIntegralCohomology.latticeCharacter_tmul`, `SingularIntegralCohomology.latticeTorusMap`, `SingularIntegralCohomology.latticeTorusMap_tmul`, `SingularIntegralCohomology.latticeCoordinates`, `SingularIntegralCohomology.latticeCoordinates_tmul`, `SingularIntegralCohomology.latticeMarking`, `SingularIntegralCohomology.latticeMarking_generator`, `SingularIntegralCohomology.latticeMarking_unique`, `SingularIntegralCohomology.latticeMarking_natural`, `SingularIntegralCohomology.latticeGradedMarking`, `SingularIntegralCohomology.latticeGradedMarking_product`, `SingularIntegralCohomology.latticeGradedMarking_natural`.
+- Notes: New legacy file, imported from Lib.lean. Bodies of LatticeReal, latticeRealTopology, latticeEmbedding, latticeTorus exactly as recorded. Affine maps via the straight-line homotopy (P043). The lattice marking is transported from the coordinate marking through Module.finBasis, its dual coordinates and the coordinate homeomorphism T_Λ ≅ Tⁿ (continuous open bijection); it is characterized by its generator values (latticeMarking_unique), which gives naturality (P044). Helper global instances: latticeReal_isModuleTopology, latticeReal_topologicalAddGroup.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.LatticeTorus` — `Build completed successfully (8799 jobs).`
+- Axioms (`#print axioms` of every output): all 19 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

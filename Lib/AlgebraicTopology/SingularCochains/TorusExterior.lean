@@ -699,6 +699,112 @@ theorem gradedMarking_natural {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (r : 
     rfl
   exact LinearMap.congr_fun key x
 
+/-! ## Pontryagin products of period loops -/
+
+/-- The image of the top class of `Tʳ` under the matrix map with columns `w₀, …, w_{r-1}`. -/
+def periodProduct (n r : ℕ) (w : Fin r → (Fin n → ℤ)) : Hom (torus n) r :=
+  pushforward (torusMap (fun i j => w j i)) r (PeriodTorusHigherHomology.productTorusTopClass r)
+
+/-- The matrix with columns `w₀, …, w_{r-1}`. -/
+def colMatrix {n r : ℕ} (w : Fin r → (Fin n → ℤ)) : Matrix (Fin n) (Fin r) ℤ := fun i j => w j i
+
+theorem periodProduct_eq (n r : ℕ) (w : Fin r → (Fin n → ℤ)) :
+    periodProduct n r w = SingularMayerVietoris.singularHomologyMap
+      (PeriodTorusHigherHomology.torusMatrixMap (colMatrix w)) r
+      (PeriodTorusHigherHomology.productTorusTopClass r) := rfl
+
+theorem periodProduct_zero (n : ℕ) (w : Fin 0 → (Fin n → ℤ)) :
+    periodProduct n 0 w = SingularHomology.pointClass (0 : torus n) := by
+  rw [periodProduct_eq, PeriodTorusHigherHomology.productTorusTopClass_zero]
+  refine (SingularHomology.singularHomologyMap_pointClass _ _).trans ?_
+  congr 1
+
+/-- The Pontryagin product with the class of the origin is the identity on `H₁`. -/
+theorem pontryagin_product_pointClass_zero (G : Type) [TopologicalSpace G] [AddCommGroup G]
+    [IsTopologicalAddGroup G] (a : SingularMayerVietoris.SingularHomology G 1) :
+    PeriodTorusHigherHomologyPontryagin.product G 0 a (SingularHomology.pointClass (0 : G)) = a := by
+  rw [PeriodTorusHigherHomologyPontryagin.product_apply, SingularHomology.crossProductHomology_pointClass_right,
+    ← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp]
+  have h : (PeriodTorusHigherHomologyPontryagin.additionMap G).comp
+      (SingularHomology.crossInsertRight (0 : G)) = ContinuousMap.id _ := by
+    ext x
+    exact add_zero x
+  rw [h, SingularHomology.singularHomologyMap_id]
+  rfl
+
+theorem periodProduct_succ (n r : ℕ) (w : Fin (r+1) → (Fin n → ℤ)) :
+    periodProduct n (r+1) w = PeriodTorusHigherHomologyPontryagin.product (torus n) r
+      (PeriodTorusHigherHomology.coordinateH1 n (w 0)) (periodProduct n r (fun j => w j.succ)) := by
+  rw [periodProduct_eq, PeriodTorusHigherHomology.productTorusTopClass_succ_product,
+    PeriodTorusHigherHomologyPontryagin.product_natural _
+      (PeriodTorusHigherHomology.torusMatrixMap_add (colMatrix w))]
+  congr 1
+  · rw [SingularMayerVietoris.singularHomologyMap_one,
+      PeriodTorusHigherHomology.torusMatrixMap_coordinatePeriodHomology,
+      PeriodTorusHigherHomology.coordinateH1_apply]
+    congr 3
+    funext i
+    simp [colMatrix, Matrix.mulVec, dotProduct, Pi.single_apply]
+  · rw [← LinearMap.comp_apply, ← SingularHomology.singularHomologyMap_comp, periodProduct_eq]
+    congr 2
+    ext x i
+    change ∑ j, colMatrix w i j • (Fin.cons 0 x : Fin (r+1) → AddCircle (1 : ℝ)) j =
+      ∑ j, colMatrix (fun j => w j.succ) i j • x j
+    rw [Fin.sum_univ_succ]
+    simp [colMatrix]
+
+theorem periodProduct_coordinate (n r : ℕ) (J : Fin r ↪o Fin n) :
+    periodProduct n r (fun j => Pi.single (J j) 1) = coordinateClass J := by
+  rw [periodProduct, coordinateClass, coordinateSubtorus]
+  congr 2
+  congr 1
+  funext i j
+  simp [Pi.single_apply]
+
+theorem periodProduct_evaluation (n r : ℕ) (v w : Fin r → (Fin n → ℤ)) :
+    evaluation (torus n) r (gradedMarking n r (exteriorPower.ιMulti ℤ r v)) (periodProduct n r w) =
+      Matrix.det (fun a b => ∑ j, v a j * w b j) := by
+  change evaluation (torus n) r (orderedCup n r v) (pushforward (torusMap (colMatrix w)) r _) = _
+  refine (evaluation_natural _ _ _ _).symm.trans ?_
+  rw [orderedCup_natural, orderedCup_top_period]
+  congr 1
+  ext a b
+  simp only [Matrix.of_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply, colMatrix]
+  exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+
+theorem wedgeTwo_period (v w : Fin 2 → (Fin 4 → ℤ)) :
+    evaluation (torus 4) 2 (gradedMarking 4 2 (exteriorPower.ιMulti ℤ 2 v))
+      (PeriodTorusHigherHomology.coordinateTorusWedgeTwo (exteriorPower.ιMulti ℤ 2 w)) =
+      Matrix.det (fun a b => ∑ j, v a j * w b j) := by
+  have h : PeriodTorusHigherHomology.coordinateTorusWedgeTwo (exteriorPower.ιMulti ℤ 2 w) =
+      periodProduct 4 2 w := by
+    rw [PeriodTorusHigherHomology.coordinateTorusWedgeTwo_apply_ιMulti_periodLoops, periodProduct_succ,
+      periodProduct_succ, periodProduct_zero, pontryagin_product_pointClass_zero,
+      PeriodTorusHigherHomology.coordinateH1_apply, PeriodTorusHigherHomology.coordinateH1_apply]
+    rfl
+  rw [h]
+  exact periodProduct_evaluation 4 2 v w
+
+theorem wedgeThree_period (v w : Fin 3 → (Fin 4 → ℤ)) :
+    evaluation (torus 4) 3 (gradedMarking 4 3 (exteriorPower.ιMulti ℤ 3 v))
+      (PeriodTorusHigherHomology.coordinateTorusWedgeThree (exteriorPower.ιMulti ℤ 3 w)) =
+      Matrix.det (fun a b => ∑ j, v a j * w b j) := by
+  have h : PeriodTorusHigherHomology.coordinateTorusWedgeThree (exteriorPower.ιMulti ℤ 3 w) =
+      periodProduct 4 3 w := by
+    rw [PeriodTorusHigherHomology.coordinateTorusWedgeThree_apply_ιMulti_periodLoops,
+      PeriodTorusHigherHomologyPontryagin.tripleProduct_apply, periodProduct_succ, periodProduct_succ,
+      periodProduct_succ, periodProduct_zero, pontryagin_product_pointClass_zero,
+      PeriodTorusHigherHomology.coordinateH1_apply, PeriodTorusHigherHomology.coordinateH1_apply,
+      PeriodTorusHigherHomology.coordinateH1_apply]
+    rfl
+  rw [h]
+  exact periodProduct_evaluation 4 3 v w
+
+theorem torusFour_ranks :
+    (List.ofFn (fun r : Fin 5 => Module.finrank ℤ (Coh (torus 4) r))) = [1,4,6,4,1] := by
+  simp only [torusCoh_finrank]
+  decide
+
 end SingularIntegralCohomology
 
 end
