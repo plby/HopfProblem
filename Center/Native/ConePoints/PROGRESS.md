@@ -62,7 +62,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B400, B402, B404–B413 (N41a, N41c, N41e–n) `d4360163` — FinitePointCharts.lean (retraction, charts,
   separation, countability, metrizability, local contractibility of the tube and the fibre).
 - B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
-  cohomology isomorphism); B433 (N45d) `db7d9472` — FinitePointCharts.lean.
+  cohomology isomorphism); B361, B363 (N37e, N37g) `a0180db0` — StabilizerNeighborhood.lean
+  (hyperbolic exponential map, radial contraction); B433 (N45d) `db7d9472` — FinitePointCharts.lean.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -87,10 +88,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
-  B328–B331 (N34), B357–B363 (N37: N37a–d need the infinitesimal rigidity of hyperbolic
+  B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
-  identity differential is the identity — absent from Lib/Mathlib, likely a return; N37e, N37g
-  are explicit formulas for the hyperbolic exponential map, feasible), B364–B381 (N38, N01i–j),
+  identity differential is the identity — absent from Lib/Mathlib, likely a return), B364–B381 (N38, N01i–j),
   B401, B403 (N41b, N41d: the strong deformation retraction of the tube, whose signature names
   `StabilizerNeighborhood.radialContraction`/`radial_shrinks` of N37e/N37g — needs N37e–g first),
   B414–B429 (N42–N44: pullback of Ext-defined sheaf cohomology along arbitrary continuous maps
@@ -103,8 +103,9 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- N37e, N37g (hyperbolic exponential and radial contraction, StabilizerNeighborhood.lean), then
-  N41b, N41d; then N42–N44 if feasible; N37a–d, N37f as described above.
+- N41b, N41d (B401, B403: the contraction of the tube; needs the equivariance of the radial
+  contraction under the Möbius stabiliser — for the specific action `baseAction`, not the general
+  N37f); then N42–N44 if feasible; N37a–d, N37f as described above.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
