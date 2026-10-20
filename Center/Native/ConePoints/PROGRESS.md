@@ -92,15 +92,19 @@ fields signature / visibility / imports / dependencies / representation / destin
   identity differential is the identity — absent from Lib/Mathlib, likely a return; N37e, N37g
   are explicit formulas for the hyperbolic exponential map, feasible), B364–B381 (N38, N01i–j),
   B401, B403 (N41b, N41d: the strong deformation retraction of the tube, whose signature names
-  `StabilizerNeighborhood.radialContraction`/`radial_shrinks` of N37e/N37g — needs N37e–g first), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
+  `StabilizerNeighborhood.radialContraction`/`radial_shrinks` of N37e/N37g — needs N37e–g first),
+  B414–B429 (N42–N44: pullback of Ext-defined sheaf cohomology along arbitrary continuous maps
+  and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
+  Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
+  (N45a–c, N45e: depend on N42/N43), B442 (N46h: depends on N43d).
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
 ## In progress
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- N42–N46 (B414–B442) in the destination files their ledger records name; then N37e, N37g and
-  N41b, N41d; N37a–d, N37f as described above.
+- N37e, N37g (hyperbolic exponential and radial contraction, StabilizerNeighborhood.lean), then
+  N41b, N41d; then N42–N44 if feasible; N37a–d, N37f as described above.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
