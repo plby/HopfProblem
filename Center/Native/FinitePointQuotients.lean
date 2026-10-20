@@ -72,6 +72,103 @@ theorem invariant_character (i : Fin 2) (x : Center.Native.Λ) :
   · simpa [matrix] using Center.Native.γ_A₁ x
   · simpa [matrix] using Center.Native.γ_A₂ x
 
+/-! ## The cyclic action -/
+
+/-- `mᵢ > 0`. -/
+theorem order_pos (i : Fin 2) : 0 < order i := by
+  fin_cases i <;> simp [order]
+
+/-- The affine generator `gᵢ : [x] ↦ [Aᵢ x + vᵢ/mᵢ]` as a map of the torus. -/
+def generatorMap (i : Fin 2) : Center.Native.Torus 4 → Center.Native.Torus 4 :=
+  Center.Native.affineCap (matrix i) (translation i) (order i)
+
+/-- The iterate `gᵢᵏ [x] = [Aᵢᵏ x + (k/mᵢ) vᵢ]`. -/
+theorem generatorMap_iterate (i : Fin 2) (k : ℕ) (x : Center.Native.Torus 4) :
+    (generatorMap i)^[k] x =
+      Center.Native.intAct (matrix i ^ k) x +
+        Center.Native.toTorus (fun j => (k : ℝ) * ((translation i j : ℝ) / order i)) :=
+  Center.Native.affineCap_iterate (matrix i) (translation i) (order i)
+    (matrix_translation i) k x
+
+/-- `gᵢ^{mᵢ} = id`: `Aᵢ^{mᵢ} = I` and the translation by `vᵢ` is a lattice translation. -/
+theorem generatorMap_iterate_order (i : Fin 2) (x : Center.Native.Torus 4) :
+    (generatorMap i)^[order i] x = x := by
+  rw [generatorMap_iterate, matrix_order, Center.Native.intAct_one]
+  have h : (fun j => ((order i : ℕ) : ℝ) * ((translation i j : ℝ) / order i)) =
+      fun j => ((translation i j : ℤ) : ℝ) := by
+    funext j
+    have : ((order i : ℕ) : ℝ) ≠ 0 := by exact_mod_cast (order_pos i).ne'
+    field_simp
+  rw [h, Center.Native.toTorus_intCast, add_zero]
+
+theorem continuous_generatorMap (i : Fin 2) : Continuous (generatorMap i) :=
+  Center.Native.continuous_affineCap _ _ _
+
+/-- The affine generator `gᵢ` as a homeomorphism of the torus; its inverse is `gᵢ^{mᵢ - 1}`. -/
+def generator (i : Fin 2) : Center.Native.Torus 4 ≃ₜ Center.Native.Torus 4 where
+  toFun := generatorMap i
+  invFun := (generatorMap i)^[order i - 1]
+  left_inv x := by
+    rw [← Function.iterate_succ_apply (generatorMap i), Nat.succ_eq_add_one,
+      Nat.sub_add_cancel (order_pos i), generatorMap_iterate_order]
+  right_inv x := by
+    rw [← Function.iterate_succ_apply' (generatorMap i), Nat.succ_eq_add_one,
+      Nat.sub_add_cancel (order_pos i), generatorMap_iterate_order]
+  continuous_toFun := continuous_generatorMap i
+  continuous_invFun := (continuous_generatorMap i).iterate _
+
+@[simp] theorem generator_apply (i : Fin 2) (x : Center.Native.Torus 4) :
+    generator i x = generatorMap i x := rfl
+
+/-- Powers of the generator in the homeomorphism group are the iterates. -/
+theorem generator_pow_apply (i : Fin 2) (k : ℕ) (x : Center.Native.Torus 4) :
+    (generator i ^ k) x = (generatorMap i)^[k] x := by
+  induction k generalizing x with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, Homeomorph.mul_apply, Function.iterate_succ_apply, generator_apply, ih]
+
+/-- `gᵢ^{mᵢ} = 1` in the homeomorphism group. -/
+theorem generator_pow_order (i : Fin 2) : generator i ^ order i = 1 := by
+  ext x
+  rw [generator_pow_apply, generatorMap_iterate_order, Homeomorph.one_apply]
+
+/-- The cyclic action `ρᵢ : Cᵢ → Homeo(T)`, `ρᵢ([k]) = gᵢᵏ`, as a group homomorphism from
+`ℤ/mᵢ` (written multiplicatively); it is well defined because `gᵢ^{mᵢ} = 1`. -/
+def cyclicAction (i : Fin 2) :
+    Multiplicative (ZMod (order i)) →* (Center.Native.Torus 4 ≃ₜ Center.Native.Torus 4) :=
+  AddMonoidHom.toMultiplicativeLeft
+    (ZMod.lift (order i)
+      ⟨zmultiplesHom (Additive (Center.Native.Torus 4 ≃ₜ Center.Native.Torus 4))
+        (Additive.ofMul (generator i)), by
+          rw [zmultiplesHom_apply, ← ofMul_zpow, zpow_natCast, generator_pow_order]
+          rfl⟩)
+
+/-- `ρᵢ([k])([x]) = [Aᵢᵏ x + (k/mᵢ) vᵢ]`. -/
+theorem cyclicAction_nat (i : Fin 2) (k : ℕ) (x : Center.Native.Torus 4) :
+    cyclicAction i (Multiplicative.ofAdd (k : ZMod (order i))) x =
+      Center.Native.intAct (matrix i ^ k) x +
+        Center.Native.toTorus (fun j => (k : ℝ) / order i * (translation i j : ℝ)) := by
+  have h : cyclicAction i (Multiplicative.ofAdd (k : ZMod (order i))) = generator i ^ k := by
+    have hk : (k : ZMod (order i)) = ((k : ℤ) : ZMod (order i)) := (Int.cast_natCast k).symm
+    simp only [cyclicAction, AddMonoidHom.toMultiplicativeLeft_apply_apply, toAdd_ofAdd]
+    rw [hk, ZMod.lift_coe, zmultiplesHom_apply, ← ofMul_zpow, zpow_natCast]
+    rfl
+  rw [h, generator_pow_apply, generatorMap_iterate]
+  congr 2
+  funext j
+  ring
+
+/-- The torus as a `Cᵢ`-space through `ρᵢ`. -/
+instance cyclicMulAction (i : Fin 2) :
+    MulAction (Multiplicative (ZMod (order i))) (Center.Native.Torus 4) :=
+  MulAction.compHom (Center.Native.Torus 4) (cyclicAction i)
+
+/-- The action of `Cᵢ` on the torus is by homeomorphisms, hence continuous. -/
+instance cyclicContinuous (i : Fin 2) :
+    ContinuousConstSMul (Multiplicative (ZMod (order i))) (Center.Native.Torus 4) :=
+  ⟨fun c => show Continuous fun x => (cyclicAction i c) x from (cyclicAction i c).continuous⟩
+
 end Center.Native.FinitePoint
 
 end
