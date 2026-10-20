@@ -760,6 +760,7 @@ import Lib.Geometry.Toric.A2.Normalization
 import Lib.Geometry.Toric.A2.PolarSurface
 import Lib.Geometry.Toric.A2.Collapse
 import Lib.Geometry.Toric.A2.RelativePairs
+import Lib.AlgebraicTopology.SingularHomology.RelativeSuspension
 
 /-!
 # Reusable V10 Section 6 library

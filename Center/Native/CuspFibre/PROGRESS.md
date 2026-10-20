@@ -55,6 +55,8 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - N12 `Lib/Geometry/Toric/A2/RelativePairs.lean` — PARTIAL, 36 of 39 (commits 146634d4,
   abd26dc7); deferred: `polygonChain`, `polygonChain_boundary`, `polygonChain_baseClass` (the
   singular cone over the six non-affine edges and its class in `H₂(T_B)`).
+- N13 `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` — all 17 outputs (commit
+  titled 'compute the relative homology of the cylinder over a compact space').
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

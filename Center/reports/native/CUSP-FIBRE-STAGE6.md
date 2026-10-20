@@ -613,3 +613,21 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   successfully (8765 jobs)`; probe `scratch/probe_N12.lean` re-elaborates the 36 statements,
   36 `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b12.log`).
 
+### B13 — N13, the relative suspension of a compact space (COMPLETE)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` (new, legacy header;
+  imports the ledger's modules and `SingularHomology.Sum`), imported from `Lib.lean`.
+- Outputs: all 17. `intervalRelativeEquiv`: the connecting map of `(I × T, ∂I × T)` followed by
+  the component at `1` of `H_n(∂I × T) ≅ H_n(T) × H_n(T)` (`∂I × T ≅ T ⊔ T`, compact to
+  Hausdorff); bijective since the two ends `T → I × T` are homotopic homotopy equivalences (kernel
+  of `H_n(∂I × T) → H_n(I × T)` the antidiagonal, `H_{n+1}(∂I × T) → H_{n+1}(I × T)` onto).
+  Generator from `∂(I × a) = {1} × a - {0} × a` (`crossProductEdge_boundary`,
+  `crossProductZeroLeft_pointChain`) and `connectingMap_cycleClass`; naturality on generators
+  (every relative class is `[I × a]` by injectivity). The collar `[0,1/3) ∪ (2/3,1]` with the
+  clamped squeeze `t ↦ clamp((3 - 2s)(t - 1/2) + 1/2)` gives the good pair; it descends to a
+  collar of the basepoint of the collapse, which is a contractible neighbourhood. The reduced
+  statements follow from `goodPairReducedEquiv` and its naturality.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.RelativeSuspension` —
+  `Build completed successfully (8766 jobs)`; probe `scratch/probe_N13.lean`, 17 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b13.log`).
+
