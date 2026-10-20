@@ -6,6 +6,9 @@ Authors: Fabian Franz
 import Lib.Topology.Covering.StabilizerNeighborhood
 import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
 import Center.Native.FinitePointQuotients
+import Center.Native.FinitePointManifolds
+import Lib.Geometry.Manifold.ChartedSpace.LocallyContractible
+import Lib.Analysis.Normed.LocallyContractible
 import Center.Native.RegularFibre
 import Center.Native.BaseFaithful
 import Center.Native.TorusInvariants
@@ -827,6 +830,143 @@ theorem punctured_regular (i : Fin 2) (r : Radius i) (z : disc i r) (hz : z.val 
     apply hz
     rw [pow_eq_pow_mod j (gen_pow_order i)] at hg
     exact gen_pow_smul_eq_self i _ h0 (Nat.mod_lt _ (order_pos i)) hg
+
+/-! ## The retraction onto the central fibre -/
+
+/-- The retraction `f_ℓ⁻¹(j(D)) → F_{ℓ,i}`, `[(z, x)] ↦ [x]`, through the chart. -/
+def retraction (ℓ : ℤ) (i : Fin 2) (r : Radius i) : C(Neighborhood ℓ i r,Fibre ℓ i) :=
+  (fibreHomeo ℓ i : C(Space i, Fibre ℓ i)).comp
+    ((EquivariantQuotientGeometry.retraction (Multiplicative (ZMod (order i))) (U := disc i r)
+      (F := Torus 4)).comp ((chart ℓ i r).symm : C(Neighborhood ℓ i r, ChartSource i r)))
+
+theorem retraction_chart (ℓ : ℤ) (i : Fin 2) (r : Radius i) (z : disc i r) (x : Torus 4) :
+    retraction ℓ i r (chart ℓ i r (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod (order i))) ((disc i r) × Torus 4)) (z,x))) =
+      fibreHomeo ℓ i (orbitMap i x) := by
+  show fibreHomeo ℓ i (EquivariantQuotientGeometry.retraction _ ((chart ℓ i r).symm (chart ℓ i r _))) = _
+  rw [Homeomorph.symm_apply_apply]
+  rfl
+
+theorem retraction_shrink (ℓ : ℤ) (i : Fin 2) (r s : Radius i) (h : s.val ≤ r.val) :
+    (retraction ℓ i r).comp (shrink ℓ i r s h) = retraction ℓ i s := by
+  apply ContinuousMap.ext
+  intro w
+  obtain ⟨a, rfl⟩ := (chart ℓ i s).surjective w
+  induction a using Quotient.inductionOn' with
+  | h p =>
+  obtain ⟨z, x⟩ := p
+  have hs : shrink ℓ i r s h (chart ℓ i s (sourceMk i s (z, x))) =
+      chart ℓ i r (chartShrink i r s h (sourceMk i s (z, x))) :=
+    (congrArg (fun f : C(ChartSource i s, Neighborhood ℓ i r) => f (sourceMk i s (z, x)))
+      (shrinking_square ℓ i r s h)).symm
+  show retraction ℓ i r (shrink ℓ i r s h (chart ℓ i s (sourceMk i s (z, x)))) = _
+  rw [hs, chartShrink_mk, retraction_chart, retraction_chart]
+
+/-! ## Charts, separation, countability, metrizability, local contractibility -/
+
+/-- The torus `T⁴` with its atlas transported from `ℝ⁴`. -/
+instance torusAtlas' : ChartedSpace (Fin 4 → ℝ) (Torus 4) :=
+  EquivariantQuotientGeometry.unitTorusAtlas 4
+
+/-- `ℝ⁶ ≃ ℂ × ℝ⁴` as real vector spaces. -/
+def modelLinearEquiv : (Fin 6 → ℝ) ≃ₗ[ℝ] ℂ × (Fin 4 → ℝ) :=
+  (LinearEquiv.funCongrLeft ℝ ℝ (finSumFinEquiv (m := 2) (n := 4)) :
+      (Fin (2 + 4) → ℝ) ≃ₗ[ℝ] (Fin 2 ⊕ Fin 4 → ℝ)).trans
+    ((LinearEquiv.sumArrowLequivProdArrow (Fin 2) (Fin 4) ℝ ℝ).trans
+      (LinearEquiv.prodCongr Complex.basisOneI.equivFun.symm (LinearEquiv.refl ℝ (Fin 4 → ℝ))))
+
+/-- `ℝ⁶ ≃ ℂ × ℝ⁴`. -/
+def modelEquiv : (Fin 6 → ℝ) ≃ₜ ModelProd ℂ (Fin 4 → ℝ) :=
+  modelLinearEquiv.toContinuousLinearEquiv.toHomeomorph
+
+instance modelProdAtlas : ChartedSpace (Fin 6 → ℝ) (ModelProd ℂ (Fin 4 → ℝ)) :=
+  modelEquiv.chartedSpace
+
+/-- The product `D × T⁴` is charted on `ℝ⁶`. -/
+instance sourceAtlas (i : Fin 2) (r : Radius i) : ChartedSpace (Fin 6 → ℝ) (disc i r × Torus 4) :=
+  ChartedSpace.comp (Fin 6 → ℝ) (ModelProd ℂ (Fin 4 → ℝ)) (disc i r × Torus 4)
+
+theorem source_free (i : Fin 2) (r : Radius i) (c : Multiplicative (ZMod (order i)))
+    (p : disc i r × Torus 4) (h : c • p = p) : c = 1 :=
+  cyclicAction_free i c p.2 (congrArg Prod.snd h)
+
+/-- The chart source `(D × T⁴)/C` is charted on `ℝ⁶`. -/
+instance chartSourceAtlas (i : Fin 2) (r : Radius i) : ChartedSpace (Fin 6 → ℝ) (ChartSource i r) :=
+  EquivariantQuotientGeometry.quotientAtlas _ (E := Fin 6 → ℝ) (source_free i r)
+
+instance neighborhoodAtlas (ℓ : ℤ) (i : Fin 2) (r : Radius i) : ChartedSpace (Fin 6 → ℝ) (Neighborhood ℓ i r) :=
+  (chart ℓ i r).chartedSpace
+
+instance fibreAtlas (ℓ : ℤ) (i : Fin 2) : ChartedSpace (Fin 4 → ℝ) (Fibre ℓ i) :=
+  (fibreHomeo ℓ i).chartedSpace
+
+instance neighborhood_t2 (ℓ : ℤ) (i : Fin 2) (r : Radius i) : T2Space (Neighborhood ℓ i r) :=
+  inferInstance
+
+instance fibre_t2 (ℓ : ℤ) (i : Fin 2) : T2Space (Fibre ℓ i) :=
+  inferInstance
+
+instance chartSource_secondCountable (i : Fin 2) (r : Radius i) : SecondCountableTopology (ChartSource i r) :=
+  Quotient.secondCountableTopology isOpenMap_quotient_mk'_mul
+
+instance neighborhood_secondCountable (ℓ : ℤ) (i : Fin 2) (r : Radius i) : SecondCountableTopology (Neighborhood ℓ i r) :=
+  (chart ℓ i r).symm.secondCountableTopology
+
+instance fibre_secondCountable (ℓ : ℤ) (i : Fin 2) : SecondCountableTopology (Fibre ℓ i) :=
+  (fibreHomeo ℓ i).symm.secondCountableTopology
+
+/-- A metric inducing the topology makes a space metrizable. -/
+theorem metrizableSpace_of_metricSpace {X : Type*} [t : TopologicalSpace X] (m : MetricSpace X)
+    (hm : m.toUniformSpace.toTopologicalSpace = t) : MetrizableSpace X := by
+  subst hm
+  infer_instance
+
+instance chartSource_metrizable (i : Fin 2) (r : Radius i) : MetrizableSpace (ChartSource i r) :=
+  metrizableSpace_of_metricSpace
+    (EquivariantQuotientGeometry.orbitMetric (Multiplicative (ZMod (order i))) (M := disc i r × Torus 4))
+    (EquivariantQuotientGeometry.orbitMetric_topology _)
+
+instance space_metrizable (i : Fin 2) : MetrizableSpace (Space i) :=
+  metrizableSpace_of_metricSpace
+    (EquivariantQuotientGeometry.orbitMetric (Multiplicative (ZMod (order i))) (M := Torus 4))
+    (EquivariantQuotientGeometry.orbitMetric_topology _)
+
+instance neighborhood_metrizable (ℓ : ℤ) (i : Fin 2) (r : Radius i) : MetrizableSpace (Neighborhood ℓ i r) :=
+  (chart ℓ i r).symm.isEmbedding.metrizableSpace
+
+instance fibre_metrizable (ℓ : ℤ) (i : Fin 2) : MetrizableSpace (Fibre ℓ i) :=
+  (fibreHomeo ℓ i).symm.isEmbedding.metrizableSpace
+
+theorem source_locallyContractible (i : Fin 2) (r : Radius i) :
+    LocallyContractibleSpace (disc i r × Torus 4) := by
+  have := normedSpaceStronglyLocallyContractible (Fin 6 → ℝ)
+  have := chartedSpaceStronglyLocallyContractible (Fin 6 → ℝ) (disc i r × Torus 4)
+  exact StronglyLocallyContractibleSpace.locallyContractible
+
+theorem torus_locallyContractible : LocallyContractibleSpace (Torus 4) := by
+  have := normedSpaceStronglyLocallyContractible (Fin 4 → ℝ)
+  have := chartedSpaceStronglyLocallyContractible (Fin 4 → ℝ) (Torus 4)
+  exact StronglyLocallyContractibleSpace.locallyContractible
+
+theorem chartSource_locallyContractible (i : Fin 2) (r : Radius i) :
+    LocallyContractibleSpace (ChartSource i r) :=
+  EquivariantQuotientGeometry.quotient_locallyContractible _ (source_locallyContractible i r)
+    (source_free i r)
+
+theorem space_locallyContractible (i : Fin 2) : LocallyContractibleSpace (Space i) :=
+  EquivariantQuotientGeometry.quotient_locallyContractible _ torus_locallyContractible
+    (cyclicAction_free i)
+
+/-- Local contractibility is transported along a homeomorphism. -/
+theorem locallyContractible_of_homeomorph {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) (hY : LocallyContractibleSpace Y) : LocallyContractibleSpace X :=
+  LocallyContractibleSpace.of_retract hY (e : C(X, Y)) (e.symm : C(Y, X))
+    (ContinuousMap.ext fun x => e.symm_apply_apply x)
+
+theorem neighborhood_locallyContractible (ℓ : ℤ) (i : Fin 2) (r : Radius i) : LocallyContractibleSpace (Neighborhood ℓ i r) :=
+  locallyContractible_of_homeomorph (chart ℓ i r).symm (chartSource_locallyContractible i r)
+
+theorem fibre_locallyContractible (ℓ : ℤ) (i : Fin 2) : LocallyContractibleSpace (Fibre ℓ i) :=
+  locallyContractible_of_homeomorph (fibreHomeo ℓ i).symm (space_locallyContractible i)
 
 end Center.Native.FinitePoint.Charts
 
