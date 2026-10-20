@@ -84,6 +84,11 @@ def FiniteCWType (M : TopCat.{0}) : Prop :=
   ∃ (X : TopCat.{0}) (_ : T2Space X) (_ : Topology.CWComplex (Set.univ : Set X)),
     Topology.CWComplex.Finite (Set.univ : Set X) ∧ Nonempty (ContinuousMap.HomotopyEquiv X M)
 
+/-- The cellular Euler characteristic `Σⱼ (-1)ʲ |Eⱼ|` of a finite CW complex, `Eⱼ` the set of
+`j`-cells. -/
+def cellularEuler (X : TopCat.{0}) [T2Space X] [Topology.CWComplex (Set.univ : Set X)] [Topology.CWComplex.Finite (Set.univ : Set X)] : ℤ :=
+  ∑ᶠ n : ℕ, (-1 : ℤ)^n * Nat.card (Topology.CWComplex.cell (Set.univ : Set X) n)
+
 end IntegralCellularCohomology
 
 end
