@@ -117,6 +117,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
 - Axioms (`#print axioms` of every output): all 8 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR012 / N12 — character marking
+
+- Commit: `b5f9b660`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`.
+- Outputs (7): `SingularIntegralCohomology.characterClass`, `SingularIntegralCohomology.characterClass_apply`, `SingularIntegralCohomology.characterClass_period`, `SingularIntegralCohomology.characterClassEquiv`, `SingularIntegralCohomology.characterClassEquiv_apply`, `SingularIntegralCohomology.characterClass_natural`, `SingularIntegralCohomology.character`.
+- Notes: Linearity of v ↦ χ_v^* e by periods against coordinate loops and injectivity of degree-one evaluation (P033). Helpers: rowMatrix, character_eq_comp, torusH1 (coordinateH1 typed in Hom (torus n) 1), circleLoop, torusH1_surjective, pushforward_torusMap_torusH1, pushforward_circleTorusOne, pushforward_comp, pushforward_character_torusH1, characterPullback_period, torusCoh_one_ext, characterClass_torusH1, characterClass_bijective.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.TorusExterior` — `Build completed successfully (8798 jobs).`
+- Axioms (`#print axioms` of every output): all 7 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.

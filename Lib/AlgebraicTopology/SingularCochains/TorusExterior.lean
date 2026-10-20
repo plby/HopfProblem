@@ -295,6 +295,31 @@ theorem characterClass_natural {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (v :
     characterClass_torusH1, Matrix.mulVec_transpose]
   exact Matrix.dotProduct_mulVec v L w
 
+/-! ## Squares and anticommutation of characters -/
+
+/-- `α(v) ∪ α(v) = χ_v^*(e ∪ e) = 0` (P034). -/
+theorem characterClass_sq (n : ℕ) (v : Fin n → ℤ) :
+    cup (torus n) 1 1 (characterClass n v) (characterClass n v) = 0 := by
+  rw [characterClass_apply, ← pullback_cup, circleGenerator_sq, map_zero]
+
+/-- Degree-one character classes anticommute, by polarizing the squares. -/
+theorem characterClass_anticomm (n : ℕ) (v w : Fin n → ℤ) :
+    cup (torus n) 1 1 (characterClass n v) (characterClass n w) =
+      -cup (torus n) 1 1 (characterClass n w) (characterClass n v) := by
+  have h := characterClass_sq n (v + w)
+  simp only [map_add, LinearMap.add_apply, characterClass_sq, zero_add, add_zero] at h
+  exact eq_neg_of_add_eq_zero_left ((add_comm _ _).trans h)
+
+theorem characterClass_total_sq (n : ℕ) (v : Fin n → ℤ) :
+    (DirectSum.lof ℤ ℕ (fun r => Coh (torus n) r) 1 (characterClass n v)) *
+      (DirectSum.lof ℤ ℕ (fun r => Coh (torus n) r) 1 (characterClass n v)) = 0 := by
+  change DirectSum.of (fun r => Coh (torus n) r) 1 (characterClass n v) *
+    DirectSum.of (fun r => Coh (torus n) r) 1 (characterClass n v) = 0
+  rw [DirectSum.of_mul_of]
+  change DirectSum.of (fun r => Coh (torus n) r) (1 + 1)
+    (cup (torus n) 1 1 (characterClass n v) (characterClass n v)) = 0
+  rw [characterClass_sq, map_zero]
+
 end SingularIntegralCohomology
 
 end
