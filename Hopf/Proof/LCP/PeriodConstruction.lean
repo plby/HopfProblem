@@ -176,26 +176,6 @@ theorem SpecialPeriods.Triangle.ellipticOrbitCenter_four :
   rfl
 
 
-attribute [local instance] SpecialPeriods.triangleGeometricAction
-    SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
-    SpecialPeriods.triangleGeometricAction_continuous in
-@[simp]
-theorem SpecialPeriods.Triangle.ellipticStabilizerGenerator_val (j : Elliptic.Kind) :
-    (ellipticStabilizerGenerator j : SpecialPeriods.TriangleGroup) = ellipticGenerator j :=
-  rfl
-
-
-attribute [local instance] SpecialPeriods.triangleGeometricAction
-    SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
-    SpecialPeriods.triangleGeometricAction_continuous in
-@[simp]
-theorem SpecialPeriods.Triangle.ellipticNeighborhood_smul_val (j : Elliptic.Kind)
-    (g : ellipticStabilizer j) (z : ellipticNeighborhood j) :
-    letI := ellipticNeighborhoodAction j
-    ((g • z : ellipticNeighborhood j) : ℍ) = (g : SpecialPeriods.TriangleGroup) • (z : ℍ) :=
-  rfl
-
-
 attribute [local instance] SpecialPeriods.triangleOrbitChartedSpace in
 theorem SpecialPeriods.instIsManifold6 : IsManifold 𝓘(ℂ) ω TriangleOrbitSpace :=
   triangleOrbit_isManifold

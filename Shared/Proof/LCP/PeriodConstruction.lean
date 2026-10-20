@@ -5525,6 +5525,13 @@ def SpecialPeriods.Triangle.ellipticStabilizerGenerator (j : Elliptic.Kind) :
     ellipticStabilizer j :=
   ⟨ellipticGenerator j, ellipticGenerator_mem_stabilizer j⟩
 
+attribute [local instance] SpecialPeriods.triangleGeometricAction
+    SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
+    SpecialPeriods.triangleGeometricAction_continuous in
+@[simp]
+theorem SpecialPeriods.Triangle.ellipticStabilizerGenerator_val (j : Elliptic.Kind) :
+    (ellipticStabilizerGenerator j : SpecialPeriods.TriangleGroup) = ellipticGenerator j :=
+  rfl
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction
     SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
@@ -5677,6 +5684,15 @@ def SpecialPeriods.Triangle.ellipticNeighborhoodAction (j : Elliptic.Kind) :
   LocalOrbitQuotient.restrictedAction (ellipticStabilizer j) (ellipticNeighborhood j)
     (ellipticNeighborhood_mapsTo j)
 
+attribute [local instance] SpecialPeriods.triangleGeometricAction
+    SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
+    SpecialPeriods.triangleGeometricAction_continuous in
+@[simp]
+theorem SpecialPeriods.Triangle.ellipticNeighborhood_smul_val (j : Elliptic.Kind)
+    (g : ellipticStabilizer j) (z : ellipticNeighborhood j) :
+    letI := ellipticNeighborhoodAction j
+    ((g • z : ellipticNeighborhood j) : ℍ) = (g : SpecialPeriods.TriangleGroup) • (z : ℍ) :=
+  rfl
 
 attribute [local instance] SpecialPeriods.triangleGeometricAction
     SpecialPeriods.triangleGeometricAction_properlyDiscontinuous
