@@ -69,6 +69,151 @@ theorem finiteFreeCover_degree (G : Type u) [Group G] [Finite G] {M : Type v}
     ((finiteFreeCover G hfree).fiberEquivGroup (x := Quotient.mk (MulAction.orbitRel G M) e)
       ⟨e, rfl⟩)
 
+/-! ## The transported atlas -/
+
+/-- The smooth atlas of the quotient of a manifold by a free action of a finite group: the
+chart at `q x` is `a ∘ (q|U)⁻¹` for a chart `a` at `x` and `U` a neighbourhood with pairwise
+disjoint translates. -/
+@[instance_reducible]
+def quotientAtlas (G : Type u) [Group G] [Finite G] {E M : Type v}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
+    [MulAction G M] [ContinuousConstSMul G M]
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :
+    ChartedSpace E (MulAction.orbitRel.Quotient G M) :=
+  CoveringQuotient.chartedSpace (finiteFreeCover G hfree)
+
+/-- The transported atlas is smooth when the action is by smooth maps. -/
+theorem quotientAtlas_smooth (G : Type u) [Group G] [Finite G] {E M : Type v}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
+    [IsManifold (modelWithCornersSelf ℝ E) ∞ M]
+    [MulAction G M] [ContinuousConstSMul G M]
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1)
+    (hsmooth : ∀ g : G, ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ∞
+      (fun x : M => g • x)) :
+    letI := quotientAtlas G (E := E) hfree
+    IsManifold (modelWithCornersSelf ℝ E) ∞ (MulAction.orbitRel.Quotient G M) :=
+  CoveringQuotient.isManifold (finiteFreeCover G hfree) ∞ hsmooth
+
+/-! ## The unit torus -/
+
+/-- The translation action of `ℤⁿ` (written multiplicatively) on `ℝⁿ`. -/
+@[instance_reducible]
+def latticeTranslation (n : ℕ) : MulAction (Multiplicative (Fin n → ℤ)) (Fin n → ℝ) where
+  smul g x := fun i => ((Multiplicative.toAdd g) i : ℝ) + x i
+  one_smul x := by
+    funext i
+    show (((Multiplicative.toAdd (1 : Multiplicative (Fin n → ℤ))) i : ℤ) : ℝ) + x i = x i
+    rw [toAdd_one, Pi.zero_apply, Int.cast_zero, zero_add]
+  mul_smul g h x := by
+    funext i
+    show (((Multiplicative.toAdd (g * h)) i : ℤ) : ℝ) + x i =
+      ((Multiplicative.toAdd g) i : ℝ) + (((Multiplicative.toAdd h) i : ℝ) + x i)
+    rw [toAdd_mul, Pi.add_apply, Int.cast_add, add_assoc]
+
+attribute [local instance] latticeTranslation
+
+theorem latticeTranslation_smul (n : ℕ) (g : Multiplicative (Fin n → ℤ)) (x : Fin n → ℝ) :
+    g • x = (fun i => ((Multiplicative.toAdd g) i : ℝ)) + x := rfl
+
+/-- The quotient map `ℝⁿ → (ℝ/ℤ)ⁿ`. -/
+def unitTorusMk (n : ℕ) (x : Fin n → ℝ) : Fin n → AddCircle (1 : ℝ) :=
+  fun i => (x i : AddCircle (1 : ℝ))
+
+theorem continuous_unitTorusMk (n : ℕ) : Continuous (unitTorusMk n) :=
+  continuous_pi fun i => continuous_quotient_mk'.comp (continuous_apply i)
+
+theorem isOpenMap_unitTorusMk (n : ℕ) : IsOpenMap (unitTorusMk n) :=
+  IsOpenMap.piMap (fun _ => QuotientAddGroup.isOpenMap_coe)
+    (Filter.Eventually.of_forall fun _ => QuotientAddGroup.mk_surjective)
+
+theorem unitTorusMk_surjective (n : ℕ) : Function.Surjective (unitTorusMk n) := by
+  intro x
+  have : ∀ i, ∃ r : ℝ, (r : AddCircle (1 : ℝ)) = x i := fun i =>
+    QuotientAddGroup.mk_surjective (x i)
+  choose r hr using this
+  exact ⟨r, funext hr⟩
+
+/-- Two reals have the same image in `ℝ/ℤ` exactly when they differ by an integer. -/
+theorem unitCircle_coe_eq_iff (a b : ℝ) :
+    (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, a = (m : ℝ) + b := by
+  rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
+  constructor
+  · rintro ⟨m, hm⟩
+    exact ⟨m, by rw [zsmul_eq_mul, mul_one] at hm; linarith⟩
+  · rintro ⟨m, hm⟩
+    exact ⟨m, by rw [zsmul_eq_mul, mul_one, hm]; ring⟩
+
+/-- Two real vectors have the same image in the torus exactly when they differ by an integer
+vector. -/
+theorem unitTorusMk_eq_iff (n : ℕ) (x y : Fin n → ℝ) :
+    unitTorusMk n x = unitTorusMk n y ↔ ∃ m : Fin n → ℤ, x = (fun i => (m i : ℝ)) + y := by
+  constructor
+  · intro h
+    have : ∀ i, ∃ m : ℤ, x i = (m : ℝ) + y i := fun i =>
+      (unitCircle_coe_eq_iff _ _).mp (congrFun h i)
+    choose m hm using this
+    exact ⟨m, funext fun i => hm i⟩
+  · rintro ⟨m, rfl⟩
+    funext i
+    exact (unitCircle_coe_eq_iff _ _).mpr ⟨m i, rfl⟩
+
+/-- The quotient map `ℝⁿ → (ℝ/ℤ)ⁿ` is a quotient covering map for the translation action of
+`ℤⁿ`: the open cube of side one around a point meets none of its nonzero translates. -/
+theorem unitTorusCover (n : ℕ) :
+    IsQuotientCoveringMap (unitTorusMk n) (Multiplicative (Fin n → ℤ)) where
+  toIsQuotientMap := (isOpenMap_unitTorusMk n).isQuotientMap (continuous_unitTorusMk n)
+    (unitTorusMk_surjective n)
+  continuous_const_smul g := by
+    rw [show (fun x : Fin n → ℝ => g • x) =
+      fun x => (fun i => ((Multiplicative.toAdd g) i : ℝ)) + x from rfl]
+    exact continuous_const.add continuous_id
+  apply_eq_iff_mem_orbit {e₁ e₂} := by
+    rw [unitTorusMk_eq_iff, MulAction.mem_orbit_iff]
+    constructor
+    · rintro ⟨m, hm⟩
+      exact ⟨Multiplicative.ofAdd m, by rw [latticeTranslation_smul, hm]; rfl⟩
+    · rintro ⟨g, hg⟩
+      exact ⟨Multiplicative.toAdd g, by rw [← hg]; rfl⟩
+  disjoint e := by
+    refine ⟨{x | ∀ i, |x i - e i| < 1 / 2}, ?_, ?_⟩
+    · have hopen : IsOpen {x : Fin n → ℝ | ∀ i, |x i - e i| < 1 / 2} := by
+        have : {x : Fin n → ℝ | ∀ i, |x i - e i| < 1 / 2} =
+            ⋂ i, {x : Fin n → ℝ | |x i - e i| < 1 / 2} := by
+          ext x; simp
+        rw [this]
+        exact isOpen_iInter_of_finite fun i =>
+          isOpen_lt (continuous_abs.comp ((continuous_apply i).sub continuous_const))
+            continuous_const
+      exact hopen.mem_nhds fun i => by simp
+    · rintro g ⟨y, ⟨w, hw, rfl⟩, hy⟩
+      have hm : ∀ i, Multiplicative.toAdd g i = 0 := by
+        intro i
+        have h1 := hw i
+        have h2 : |((Multiplicative.toAdd g) i : ℝ) + w i - e i| < 1 / 2 := hy i
+        have h3 : |((Multiplicative.toAdd g) i : ℝ)| < 1 := by
+          calc |((Multiplicative.toAdd g) i : ℝ)|
+              = |(((Multiplicative.toAdd g) i : ℝ) + w i - e i) - (w i - e i)| := by
+                congr 1; ring
+            _ ≤ |((Multiplicative.toAdd g) i : ℝ) + w i - e i| + |w i - e i| := abs_sub _ _
+            _ < 1 / 2 + 1 / 2 := add_lt_add h2 h1
+            _ = 1 := by norm_num
+        exact Int.abs_lt_one_iff.mp (by exact_mod_cast h3)
+      exact Multiplicative.toAdd.injective (funext fun i => by rw [hm i]; rfl)
+
+/-- The atlas of the unit torus `(ℝ/ℤ)ⁿ` transported from `ℝⁿ` along the covering. -/
+instance unitTorusAtlas (n : ℕ) : ChartedSpace (Fin n → ℝ) (Fin n → AddCircle (1 : ℝ)) :=
+  CoveringQuotient.chartedSpace (unitTorusCover n)
+
+/-- The transition maps of the unit torus are translations, so it is an analytic manifold. -/
+instance unitTorusSmooth (n : ℕ) :
+    IsManifold (modelWithCornersSelf ℝ (Fin n → ℝ)) ⊤ (Fin n → AddCircle (1 : ℝ)) :=
+  CoveringQuotient.isManifold (unitTorusCover n) ⊤ fun g => by
+    rw [show (fun x : Fin n → ℝ => g • x) =
+      fun x => (fun i => ((Multiplicative.toAdd g) i : ℝ)) + x from rfl]
+    exact contMDiff_iff_contDiff.mpr (contDiff_const.add contDiff_id)
+
 end EquivariantQuotientGeometry
 
 end
