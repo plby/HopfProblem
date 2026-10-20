@@ -750,6 +750,7 @@ import Lib.Topology.Compactification.OnePoint.EndBasis
 import Lib.Topology.Gluing.CompletePreimage
 import Lib.Topology.Homotopy.CofinalRetraction
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
+import Lib.Geometry.Toric.A2.LocalSystem
 
 /-!
 # Reusable V10 Section 6 library

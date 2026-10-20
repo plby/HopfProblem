@@ -294,3 +294,28 @@ environment triple; the package-checkout guard reported no change.
 - Deferred for size, no obstacle found: B07 (and everything depending on N07: B08–B21, B26–B31,
   B33–B36, B38, B39/CF2, B49–B52); B32 (the all-degree sheaf/singular comparison and the sector
   local system), B47, B48.
+
+### B32 — N32, product comparison gives the punctured local system (PARTIAL, boundary open)
+
+- File: `Lib/Geometry/Toric/A2/LocalSystem.lean` (new, legacy header), imported from `Lib.lean`;
+  green, no `sorry`. Two FREE helpers added elsewhere:
+  `CategoryTheory.InjectiveResolution.extHomologyIso_hom_naturality_left`
+  (`Lib/CategoryTheory/Abelian/Injective/Ext.lean`: the Ext/Hom-complex identification is
+  natural in the fixed source) and, in `Lib/Geometry/Toric/A2/LocalTopology.lean`, the chart
+  lemmas generalized from `ℂ³` to any real normed space with `chartSubsetHomeomorph` and
+  `locallyContractibleSpace_of_charts`.
+- Outputs proved (10 of 16): `resolutionHomologyExtIsoAll` (naturality from the new Ext lemma),
+  `allDegreeNormalization`, `zeroCohomologyValue`, `modelDirectImage`, `sectorFibreHomeo`,
+  `sectorFibreHomeo_val`, `sectorFibre_metric`, `sectorFibre_lc` (the torus is locally
+  contractible through the charts of `AddCircle.isLocalHomeomorph_coe` and
+  `OpenPartialHomeomorph.pi`), `circuitMatrix`; all within `[propext, Classical.choice, Quot.sound]`.
+- Outputs NOT yet proved (6): `allDegreeComparison` (the degree-zero sheaf/singular comparison
+  is not in `Lib`; degrees `n+1` are `constantSheafCohomologyIsoSingular`),
+  `allDegreeComparison_succ`, `allDegreeNormalization_succ` (this one needs the agreement of
+  `InjectiveResolution.extHomologyIso` with `positiveHomologyExtIso` in positive degrees, two
+  independently constructed isomorphisms of `Lib` — provable on cycle classes through
+  `extHomologyIso_hom_extMk` and `positiveHomologyExtIso_hom_cycleClass`, not yet done),
+  `sectorLocalSystemIso`, `sectorStalkEvaluation`, `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap`.
+- Focused check of the partial module: `lake.sh build Lib.Geometry.Toric.A2.LocalSystem` —
+  exit 0, 8850 jobs, no warnings in the module.

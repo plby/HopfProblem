@@ -36,9 +36,23 @@ commit, update this file and the receipt.
 - N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — (commit titled 'fixed lattices of the rank-four shear')
 
 ## In progress
-- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` (FREE; sheaf-theoretic: all-degree
-  comparison of constant-sheaf and singular cohomology, the local system on sectors, the
-  circuit monodromy of stalk evaluations). Nothing written yet; read `### N32` in the ledger.
+- B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean` exists, green, with 10 of the 16 outputs
+  (`resolutionHomologyExtIsoAll`, `allDegreeNormalization`, `zeroCohomologyValue`,
+  `modelDirectImage`, `sectorFibreHomeo`, `sectorFibreHomeo_val`, `sectorFibre_metric`,
+  `sectorFibre_lc`, `circuitMatrix`, plus the helper `torus_locallyContractible`). Missing, in
+  the order to do them: `allDegreeComparison` (needs a degree-zero comparison
+  `H⁰(X; ℤ_X) ≅ H⁰_sing(X; ℤ)` for locally contractible metrizable `X`, to be built from
+  `extFunctorObjIsoDerivedGlobalSections_zero`, the global sections of the constant sheaf and
+  `zeroCochainEvaluate`; degrees `n+1` are `constantSheafCohomologyIsoSingular`),
+  `allDegreeComparison_succ` (rfl once `allDegreeComparison` is defined by cases),
+  `allDegreeNormalization_succ` (needs `(I.extHomologyIso P (n+1)).symm = positiveHomologyExtIso I P n`,
+  provable on cycle classes: `extHomologyIso_hom_extMk`, `positiveHomologyExtIso_hom_cycleClass`,
+  `positiveCycleClass_surjective`; relate `K.homologyπ`/`abCyclesIso` with
+  `homologyIsoSc'`/`shortCycleClass`), then `sectorStalkEvaluation` (a definition, once the
+  previous exist), `sectorLocalSystemIso` (the hard one: `Rⁿq_*ℤ|_O ≅ ℤ_O ⊗ Hⁿ(F)` on a
+  contractible sector through `sectorTrivialization` and the product/fibre-independence
+  modules `Lib/Topology/Sheaves/ConstantProduct*`), `sectorLocalSystemIso_stalk`,
+  `sectorStalkEvaluation_overlap` (circuit monodromy `∧ᵇT₀`).
 
 ## Next (in this order)
 - N47, N48 (stalk evaluation).

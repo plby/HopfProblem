@@ -189,6 +189,51 @@ theorem extHomologyIso_hom_naturality (P : C) {A B : C}
   change x ≫ φ.hom.f q = ψ.f q _
   congr 1
   erw [ShortComplex.abCyclesIso_inv_apply_iCycles]
+
+/-- The identification of Ext with the cohomology of the Hom complex is natural in the fixed
+source: precomposition with `a : P' ⟶ P` on `Ext` corresponds to precomposition on cochains. -/
+theorem extHomologyIso_hom_naturality_left {A : C} (I : InjectiveResolution A) (q : ℕ)
+    {P P' : C} (a : P' ⟶ P) :
+    (I.extHomologyIso P q).hom ≫ HomologicalComplex.homologyMap
+        ((NatTrans.mapHomologicalComplex (preadditiveCoyoneda.map a.op) (.up ℕ)).app I.cocomplex) q =
+      ((extFunctor (C := C) q).map a.op).app A ≫ (I.extHomologyIso P' q).hom := by
+  apply AddCommGrpCat.ext
+  intro α
+  obtain ⟨f, hf, rfl⟩ := I.extMk_surjective α (q + 1) rfl
+  have hcomp : ((extFunctor (C := C) q).map a.op).app A (I.extMk f (q+1) rfl hf) =
+      I.extMk (a ≫ f) (q+1) rfl (by simp [hf]) := by
+    change (Ext.mk₀ a).comp (I.extMk f (q+1) rfl hf) (zero_add q) = _
+    rw [I.mk₀_comp_extMk]
+  show HomologicalComplex.homologyMap
+      ((NatTrans.mapHomologicalComplex (preadditiveCoyoneda.map a.op) (.up ℕ)).app I.cocomplex) q
+      ((I.extHomologyIso P q).hom (I.extMk f (q+1) rfl hf)) =
+    (I.extHomologyIso P' q).hom (((extFunctor (C := C) q).map a.op).app A (I.extMk f (q+1) rfl hf))
+  rw [hcomp, I.extHomologyIso_hom_extMk, I.extHomologyIso_hom_extMk]
+  dsimp only
+  let K := ((preadditiveCoyoneda.obj (op P)).mapHomologicalComplex (.up ℕ)).obj I.cocomplex
+  let K' := ((preadditiveCoyoneda.obj (op P')).mapHomologicalComplex (.up ℕ)).obj I.cocomplex
+  let φ : K ⟶ K' :=
+    (NatTrans.mapHomologicalComplex (preadditiveCoyoneda.map a.op) (.up ℕ)).app I.cocomplex
+  let c : K.cycles q := (K.sc q).abCyclesIso.inv ⟨f, by
+    change f ≫ I.cocomplex.d q ((ComplexShape.up ℕ).next q) = 0
+    rw [CochainComplex.next]
+    exact hf⟩
+  let c' : K'.cycles q := (K'.sc q).abCyclesIso.inv ⟨a ≫ f, by
+    change (a ≫ f) ≫ I.cocomplex.d q ((ComplexShape.up ℕ).next q) = 0
+    rw [CochainComplex.next, Category.assoc, hf, Limits.comp_zero]⟩
+  have hnat := ConcreteCategory.congr_hom (HomologicalComplex.homologyπ_naturality φ q) c
+  simp only [ConcreteCategory.comp_apply] at hnat
+  have hcyc : HomologicalComplex.cyclesMap φ q c = c' := by
+    apply (AddCommGrpCat.mono_iff_injective (K'.iCycles q)).mp inferInstance
+    have h1 := ConcreteCategory.congr_hom (HomologicalComplex.cyclesMap_i φ q) c
+    simp only [ConcreteCategory.comp_apply] at h1
+    rw [h1]
+    have h2 : (K.iCycles q) c = f := (K.sc q).abCyclesIso_inv_apply_iCycles _
+    have h3 : (K'.iCycles q) c' = a ≫ f := (K'.sc q).abCyclesIso_inv_apply_iCycles _
+    rw [h2, h3]
+    rfl
+  exact hnat.trans (congrArg (K'.homologyπ q) hcyc)
+
 end CategoryTheory.InjectiveResolution
 
 namespace CategoryTheory.Abelian
