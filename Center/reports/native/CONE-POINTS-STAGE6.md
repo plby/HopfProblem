@@ -86,6 +86,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B084–B085 | N08c, N08d | `ee6813e7` | `AffineCyclicQuotient.{normalForm_exists, normalForm_unique}` | same | within bounds |
 | B089–B090 | N08h, N08i | `dac88793` | `SingularCohomologyCoverTransfer.{firstHurewicz, firstHurewicz_loop, abelianPi1Map, firstHurewicz_natural}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully` | within bounds |
 | B088 | N08g | `107cacd8` | `AffineCyclicQuotient.{LatticeCokernel, AbelianPresentation, abelianClass, abelianEquiv, abelianEquiv_translate, abelianEquiv_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
+| B111–B112 | N13a, N13b | `682f19b3` | `AffineCyclicQuotient.{characterRestriction, characterRestriction_apply, characterRestriction_range}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully` | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,

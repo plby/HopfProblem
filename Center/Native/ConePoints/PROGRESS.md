@@ -63,7 +63,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   separation, countability, metrizability, local contractibility of the tube and the fibre).
 - B082–B083 (N08a–b) `f5fa6a89`; B084–B085 (N08c–d) `ee6813e7` — AffineQuotient.lean (presented group
   `Π`, deck action on `ℝⁿ`, normal forms); B089–B090 (N08h–i) `dac88793` — CoverTransfer.lean (Hurewicz
-  isomorphism and naturality); B088 (N08g) `107cacd8` — AffineQuotient.lean (abelianization of `Π`).
+  isomorphism and naturality); B111–B112 (N13a–b) `682f19b3` — AffineQuotient.lean (characters of `Π`);
+  B088 (N08g) `107cacd8` — AffineQuotient.lean (abelianization of `Π`).
 - B435–B441 (N46a–N46g) `326c1ef8` — FiniteQuotientGeometry.lean (slices, central-slice homotopy and
   cohomology isomorphism); B361, B363 (N37e, N37g) `a0180db0` — StabilizerNeighborhood.lean
   (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
@@ -89,7 +90,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B086–B087 (N08e–N08f): the identification of `Π` with the deck group and with `π₁(T/⟨g⟩)`
   (need the quotient covering `ℝⁿ → T/⟨g⟩` for the group `Π` through `deckAction`, lifting
   uniqueness, and the description of the fibre over `π(0)` as the `Π`-orbit of `0`).
-- B101–B102 (N10f, N10h), B103–B105 (N12a–c), B111–B112 (N13a–b), B119, B125–B131 (N15b, h–l:
+- B101–B102 (N10f, N10h), B103–B105 (N12a–c: transfer of singular chains along finite coverings, needs simplex lifting), B119, B125–B131 (N15b, h–l:
   Stiefel–Whitney, Steenrod, Wu — large), B142 (N19a), B183–B204 (N21–N23, group
   cohomology resolutions), B205–B219 (N25), B235–B244 (N28a–b, N29a–j), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
