@@ -1,0 +1,53 @@
+{
+"module": "Hopf.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/Analysis/Complex/RiemannMapping/TriangleNormalization.lean",
+"source_sha256": "37485e878c1845e622d4b6194468bd40d9e737df7f5cb31a5be1d795facb32ba",
+"units_kept": 0,
+"units_moved": 4,
+"units": [
+{
+"names": [
+"TriangleRiemannNormalization.normalization_orientation_ne_zero"
+],
+"class": "move",
+"lines": [
+24,
+33
+],
+"sha256": "33788809a4b704600a2efa6c14b024a0c0850d4f78fa0df00aad7f0c6f9a2dd7"
+},
+{
+"names": [
+"RiemannMapping.triangleSideParameter"
+],
+"class": "move",
+"lines": [
+35,
+37
+],
+"sha256": "e8bd89efcf1bbca93fe17c7bd958b84eab3eaa24b42428a57037b422d2e6ea19"
+},
+{
+"names": [
+"RiemannMapping.triangleSideParameter_zero"
+],
+"class": "move",
+"lines": [
+39,
+42
+],
+"sha256": "85455afbc09bbc6c5b209a808fb311579649b45475bf12ab8f3669ed4ecb873d"
+},
+{
+"names": [
+"RiemannMapping.continuousAt_triangleSideParameter_zero"
+],
+"class": "move",
+"lines": [
+44,
+50
+],
+"sha256": "8f5368b12d546b2b71554ce938c752c10a4d5da6f93f83399984252dc754f49d"
+}
+]
+}

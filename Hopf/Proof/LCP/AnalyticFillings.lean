@@ -132,8 +132,8 @@ import Lib.Analysis.Complex.SchwarzReflection
 import Lib.Analysis.Complex.RiemannMapping.ConformalExtension
 import Lib.Analysis.Complex.RiemannMapping.DiscCompactification
 import Lib.Analysis.Complex.RiemannMapping.Existence
-import Hopf.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
-import Hopf.Proof.Analysis.Complex.RiemannMapping.SectorRoots
+import Shared.Proof.Analysis.Complex.RiemannMapping.DiscTriangle
+import Shared.Proof.Analysis.Complex.RiemannMapping.CornerRoots
 import Lib.Analysis.Complex.RiemannMapping.Steps
 import Lib.Geometry.Manifold.Complex.Biholomorph
 import Lib.Topology.Covering.DiagonalQuotient

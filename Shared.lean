@@ -1,6 +1,8 @@
 import Shared.Proof.Algebra.Group.LatticeImageCollapse
 import Shared.Proof.AlgebraicTopology.Hurewicz.DegreeSix
 import Shared.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
+import Shared.Proof.Analysis.Complex.RiemannMapping.CornerRoots
+import Shared.Proof.Analysis.Complex.RiemannMapping.DiscTriangle
 import Shared.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Shared.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
 import Shared.Proof.Data.Int.SignedResidual
