@@ -17,13 +17,32 @@ Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`
   identification `CompactBase ≃ₜ TriangleCompactifiedOrbitSpace` proved by the explicit conjugator
   (closure 39).
 
+- Stage 2 (`f2dbe7d7` … `fbf17585`, docs `d7041733`): the declaration-level closure of the old
+  complex atlas (4,124 declarations of ten `Hopf/Proof` modules) moved verbatim to `Shared/Proof/`
+  (`LatticeMatrices`, `Shortcuts`, `Analysis/Complex/RiemannMapping/{CornerRoots,DiscTriangle}`,
+  `LCP/{LocalModels,EllipticPeriods,PeriodConstruction,AnalyticFillings,GlobalAssembly,CuspSpecialData}`),
+  one commit per module, the kept remainders importing the moved parts; receipts per unit under
+  `Center/reports/native/p11/`.  Closure of the conditional realization: 5,091 → 0 `Hopf.*`.
+- Stage 3 (this commit): `Center/Native/AnalyticRealization.lean` — `closedCenter`, the old threefold
+  `LegacyThreefold` with its complex atlas from `Shared`, the register `ZeroIdentification` (P11a, P11b)
+  and `ZeroIdentification.analyticRealization I : AnalyticRealization closedCenter` stated in `Center/Native/`
+  with 0 `Hopf.*` constants; `mathoverflow_1973_of_identification` in `W4W1/NativeCircuit.lean`; agreement
+  theorems `Center/Native/LatticeAgreement.lean` (the lattice matrices, by `decide`) and
+  `Center/Native/BaseAgreement.lean` (the base identification, moved from `W4W1`).  The `W4W1`
+  identification module is retired (superseded by the `Center` statement).
+
 ## In progress
-- Stage 2: move the definition of the old zero threefold and its complex atlas out of `Hopf/Proof`
-  (verbatim, per commit, smallest closure first).
+- None.
 
 ## Next
-- Stage 3: native twins and agreement theorems; the register P11a/P11b stays unless a piece comes
-  within reach.
+- P11a, P11b (the open center against the old period family plus elliptic fillings; the toric cap
+  against the old analytic cusp filling): several seat-weeks each, see `PLACEHOLDERS.md`.
+- The unconditional inhabitant `legacyAnalyticRealization` (through the six-sphere) still carries the
+  legacy `W1` (9,589 `Hopf.*` constants: `BoundaryTopology`, `IntegralHomology`, `CuspFilling`, the kept
+  parts); it disappears only with P11a/P11b.
+- Native twins inside the moved material (the old triangle group and lattice data are used by the old
+  threefold's definition in `Shared/`, which may not import `Center/`): only agreement theorems, no
+  retirement.
 
 ## Blocked
 - None.

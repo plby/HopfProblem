@@ -90,6 +90,9 @@ import Center.Native.CuspFibre.BranchRows
 import Center.Native.CuspFibre.Divisor
 import Center.Native.CuspFibre.Stalk
 import Center.Native.CuspFibre.Specialization
+import Center.Native.AnalyticRealization
+import Center.Native.LatticeAgreement
+import Center.Native.BaseAgreement
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1089,3 +1092,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.cohomologyTwo_free
 #check @Center.Native.CuspFibre.cohomologyTwo_finrank
 #print axioms Center.Native.CuspFibre.cohomologyTwo_finrank
+
+/-! ## `Center.Native.AnalyticRealization`, `Center.Native.LatticeAgreement`, `Center.Native.BaseAgreement` -/
+
+#check @Center.Native.closedCenter
+#print axioms Center.Native.closedCenter
+#check @Center.Native.legacyThreefold_isManifold
+#print axioms Center.Native.legacyThreefold_isManifold
+#check @Center.Native.ZeroIdentification.homeomorph
+#print axioms Center.Native.ZeroIdentification.homeomorph
+#check @Center.Native.ZeroIdentification.analyticRealization
+#print axioms Center.Native.ZeroIdentification.analyticRealization
+#check @Center.Native.T₁_eq_legacy
+#print axioms Center.Native.T₁_eq_legacy
+#check @Center.Native.A₂_eq_legacy
+#print axioms Center.Native.A₂_eq_legacy
+#check @Center.Native.BaseAgreement.conjugator_mul_ell₁
+#print axioms Center.Native.BaseAgreement.conjugator_mul_ell₁
+#check @Center.Native.BaseAgreement.conjugator_mul_ell₂
+#print axioms Center.Native.BaseAgreement.conjugator_mul_ell₂
+#check @Center.Native.BaseAgreement.conjugatedRep_eq
+#print axioms Center.Native.BaseAgreement.conjugatedRep_eq
+#check @Center.Native.BaseAgreement.baseHomeomorph
+#print axioms Center.Native.BaseAgreement.baseHomeomorph
+#check @Center.Native.BaseAgreement.compactBaseHomeomorph
+#print axioms Center.Native.BaseAgreement.compactBaseHomeomorph
+#check @Center.Native.BaseAgreement.compactBaseHomeomorph_cuspPoint
+#print axioms Center.Native.BaseAgreement.compactBaseHomeomorph_cuspPoint

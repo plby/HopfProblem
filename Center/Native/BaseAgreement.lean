@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 
-import Hopf.Proof.LCP.PeriodConstruction
+import Shared.Proof.LCP.PeriodConstruction
 import Center.Native.ClosedCenterGluing
 
 /-!
@@ -12,7 +12,7 @@ import Center.Native.ClosedCenterGluing
 
 `Center/Native/HyperbolicBase.lean` lets `Γ = ℤ/3 * ℤ/4` act on `ℍ` by the rotations `ell₁`
 (by `2π/3` about `t₁ i`) and `ell₂` (by `π/2` about `i`), with the cusp at `1 + √2`;
-`Hopf/Proof/LCP/PeriodConstruction.lean` lets the same group `SpecialPeriods.TriangleGroup` act by
+`Shared/Proof/LCP/PeriodConstruction.lean` (moved from `Hopf/Proof/LCP/`) lets the same group `SpecialPeriods.TriangleGroup` act by
 `generatorOneSL` (about `e^{2πi/3}`) and `generatorTwoSL` (about `-(2 + √2)/2 + (√2/2) i`), with
 the cusp at `∞`.  The two are conjugate in `SL(2, ℝ)`:
 
@@ -29,7 +29,7 @@ open scoped UpperHalfPlane MatrixGroups
 
 noncomputable section
 
-namespace W4W1.CenterNativeBaseBridge
+namespace Center.Native.BaseAgreement
 
 open Center.Native SpecialPeriods
 
@@ -232,6 +232,6 @@ def compactBaseHomeomorph : CompactBase ≃ₜ TriangleCompactifiedOrbitSpace :=
 theorem compactBaseHomeomorph_coe (b : BaseOrbifold) :
     compactBaseHomeomorph (b : CompactBase) = triangleOpenInclusion (baseHomeomorph b) := rfl
 
-end W4W1.CenterNativeBaseBridge
+end Center.Native.BaseAgreement
 
 end
