@@ -269,6 +269,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B192 | N22c | `05606c86` | `CellularResolution.{component, component_coordinates, total_d}` | same | within bounds |
 | B012 (completion, re-frozen ledger) | N02c | `a341e450` | `OrientedManifoldCohomology.{localCoverMap, quotientOrientation_local}` with the amended `[T2Space _]` signatures (`localCoverMap` is the recorded constructor `localCoverMapOfT1 n p hp x`; `quotientOrientation_local` from `quotientOrientation_localOfT1`; the `…OfT1` declarations stay, the recorded constructor uses `localCoverMapOfT1`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
 | B018a | N03fa | `07ed13ac` (with `1ce8cdb7`, `66ff1075`) | `OrientedManifoldCohomology.{Euclidean4, euclideanCoordinates, euclideanCoordinates_apply, homeomorphLocalMap, coordinateVertex, coordinateFaceVector, coordinateRadialFace, coordinateRadialFace_apply, coordinateSphereCycle, coordinateSphereCycle_closed, coordinateSphereGenerator, coordinateSphereMarking, coordinateSphereMarking_apply, euclideanRadial, euclideanRadial_apply, euclideanPsi, euclideanPsi_apply, euclideanLocalGenerator, euclideanLocalGenerator_normalization}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
+| B018b | N03fb | `498229ae` | `OrientedManifoldCohomology.{euclideanBall, euclideanBallBoundary, euclideanBallBoundary_apply, euclideanBallClass, euclideanBallClass_boundary}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8913 jobs).` | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -363,6 +364,7 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   `vertexAffinePunctured`, `sphereFaceMap` (+ `_bijective`), `coordinateSphereCycle_eq`,
   `coordinateSphereGenerator_eq`, `span_coordinateSphereGenerator`,
   `toSpanSingleton_coordinateSphereGenerator_bijective`, `coordinatesPunctured`, `euclideanRadial_bijective`.
+- B018b (N03fb): the ball class is the preimage of `∂_*(σ)` under the connecting isomorphism of `(ℝ⁴, ℝ⁴ ∖ U)`; compatibility at `y ∈ U` by naturality of the connecting map and the straight-line homotopy `u ↦ ((1-t)(c-y) + R u)/‖·‖` from the radial projection at `y` composed with the boundary sphere to the identity. Helpers: `mem_euclideanBall`, `ballConnectingEquiv`, `ball_compl_subset`, `ballVector_ne`, `ballVector_continuous`, `ballSphereHomotopy`, `ballSphere_identity`, `ballClass_compatible`.
 
 ## Returns
 
