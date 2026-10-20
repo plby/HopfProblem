@@ -7,6 +7,7 @@ import Shared.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Shared.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
 import Shared.Proof.Data.Int.SignedResidual
 import Shared.Proof.LCP.AnalyticFillings
+import Shared.Proof.LCP.CuspSpecialData
 import Shared.Proof.LCP.EllipticPeriods
 import Shared.Proof.LCP.GlobalAssembly
 import Shared.Proof.LCP.LocalModels
