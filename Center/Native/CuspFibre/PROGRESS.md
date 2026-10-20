@@ -32,11 +32,14 @@ unchanged; the registers CF1 and CF2 in `PLACEHOLDERS.md` stay open until N46 an
 - B22 (N22): `Lib/Topology/Homotopy/NormalCrossingCollapse.lean` — the local collapse of a
   normal crossing.
 
+- B24 (N24): `Lib/Geometry/Toric/A2/Retraction.lean` — the Clemens retraction of the cap.
+- B25 (N25): `nativeRetraction` in `Center/Native/CuspFibre/Geometry.lean`.
+
 ## In progress
-- B24 (N24): the Clemens retraction of the standard model (`Lib/Geometry/Toric/A2/Retraction.lean`).
+- B41 (N41): cofinality in a one-point compactification (`Lib/Topology/Compactification/OnePoint/EndBasis.lean`).
 
 ## Next
-- The CF1 chain in dependency order: B24, B25, B41, B43, B40, B42, B44, B45, B46; then B32, B47,
+- The CF1 chain in dependency order: B43, B40, B42, B44, B45, B46; then B32, B47,
   B48; then the deferred B07 and the homology half (B08–B21, B26–B31, B33–B39), then B49–B52.
 
 ## Deferred

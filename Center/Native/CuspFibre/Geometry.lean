@@ -8,6 +8,8 @@ import Center.Native.ToricCap.Collar
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
+import Lib.Geometry.Toric.A2.Retraction
+import Lib.Topology.Homotopy.LocalCollapse.Retraction
 
 /-!
 # The native cusp cap is the standard marked `A₂` model
@@ -26,7 +28,8 @@ The native collar's logarithmic coordinates have real exponent `(−z₁ log r, 
 and angular exponent `2πi y` (`native_log_exponent`), so the native collar is the model's sector
 marking composed with the affine isotopy of `F` (`native_marking`).  The identifications transport
 the metrics and the local contractibility of the model's central fibre and tubes to the native
-ones (`native_local_topology`).
+ones (`native_local_topology`), and the model's Clemens retraction to a compatible retraction of
+the native cap onto its central fibre (`nativeRetraction`).
 -/
 
 set_option autoImplicit false
@@ -362,5 +365,20 @@ theorem native_local_topology :
   exact ⟨e.symm.isEmbedding.metrizableSpace,
     _root_.Geometry.Toric.A2.locallyContractibleSpace_of_homeomorph e
       (_root_.Geometry.Toric.A2.tube_locallyContractible ε)⟩
+
+
+/-! ### The native Clemens retraction -/
+
+def nativeRetraction : _root_.Geometry.Toric.A2.CompatibleRetraction
+  (⟨fun x => ‖_root_.Center.Native.ToricCap.capHeight x‖,_root_.Center.Native.ToricCap.continuous_capHeight.norm⟩ : C(_root_.Center.Native.ToricCap.Cap,ℝ)) :=
+  letI := nativeModelHypotheses
+  _root_.Geometry.Toric.A2.clemensRetraction.transport nativeCapEquiv _ fun p => by
+    show ‖capHeight (nativeCapEquiv p)‖ = ‖_root_.Geometry.Toric.A2.q p‖
+    rw [nativeCapEquiv_q]
+
+theorem nativeRetraction_transport (s : unitInterval) (p : _root_.Geometry.Toric.A2.Cap) :
+  letI := nativeModelHypotheses
+  nativeRetraction.homotopy (s,nativeCapEquiv p) = nativeCapEquiv (_root_.Geometry.Toric.A2.clemensRetraction.homotopy (s,p)) :=
+  _root_.Geometry.Toric.A2.CompatibleRetraction.transport_homotopy _ nativeCapEquiv _ _ s p
 
 end Center.Native.CuspFibre

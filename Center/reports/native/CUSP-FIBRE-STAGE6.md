@@ -135,3 +135,24 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Lib.Topology.Homotopy.NormalCrossingCollapse` — exit 0, 8747
   jobs, no warnings in the module.
 - Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B24 — N24, Clemens retractions of the standard model
+
+- File: `Lib/Geometry/Toric/A2/Retraction.lean` (new, legacy header), imported from `Lib.lean`;
+  one FREE helper added to `Lib/Topology/Homotopy/LocalCollapse/Retraction.lean`
+  (`CompatibleRetraction.transport`, transport of a compatible retraction along a homeomorphism,
+  with `transport_homotopy`).
+- Outputs: `clemensRetraction`, `clemensRetraction_small`, by `compatibleRetraction_of_local`
+  with `a = 1/2` (`ModelHypotheses.compact_inner`) and the local collapses of B22 in the charts
+  of B05.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Retraction` — exit 0, 8750 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
+### B25 — N25, native Clemens retractions
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended).
+- Outputs: `nativeRetraction`, `nativeRetraction_transport`, by transport along `nativeCapEquiv`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
