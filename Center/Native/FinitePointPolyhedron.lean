@@ -296,6 +296,125 @@ theorem face_translation (a : parityLattice) (ha : ∑ j : Fin 3, a.val j ^ 2 = 
     · simp [latticePoint_neg]
     · simp [latticePoint_neg, sub_eq_add_neg]
 
+/-! ## Normalization of vertex sets -/
+
+/-- The representative `ρ(v)` of a doubled vertex modulo `2L`. -/
+def vertexRepresentative (v : Fin 3 → ℤ) : Fin 3 → ℤ :=
+  ![v 0 % 2,v 1 % 2,(v 2 % 2)+((∑ j, v j)-(∑ j, v j % 2)) % 4]
+
+theorem vertexRepresentative_translate (v : Fin 3 → ℤ) (a : parityLattice) :
+    vertexRepresentative (v + 2 • a.val) = vertexRepresentative v := by
+  have ha := (mem_parityLattice_iff _).mp a.property
+  ext j
+  fin_cases j <;> simp [vertexRepresentative, Fin.sum_univ_three] <;> omega
+
+/-- The lexicographic order on doubled vertices. -/
+def lexLE (x y : Fin 3 → ℤ) : Prop :=
+  x=y ∨ ∃ j : Fin 3, (∀ k : Fin 3, k<j → x k=y k) ∧ x j<y j
+
+theorem lexLE_iff (x y : Fin 3 → ℤ) : lexLE x y ↔ toLex x ≤ toLex y := by
+  rw [le_iff_eq_or_lt, toLex_inj]
+  rfl
+
+/-- The lexicographically least vertex of a nonempty vertex set. -/
+def leastVertex (V : Finset (Fin 3 → ℤ)) (hV : V.Nonempty) : Fin 3 → ℤ :=
+  ofLex ((V.image toLex).min' (hV.image _))
+
+theorem leastVertex_spec (V : Finset (Fin 3 → ℤ)) (hV : V.Nonempty) : leastVertex V hV ∈ V ∧ ∀ v ∈ V, lexLE (leastVertex V hV) v := by
+  refine ⟨?_, fun v hv => ?_⟩
+  · obtain ⟨w, hw, hw'⟩ := Finset.mem_image.mp ((V.image toLex).min'_mem (hV.image _))
+    rw [leastVertex, ← hw']
+    exact hw
+  · rw [lexLE_iff, leastVertex, toLex_ofLex]
+    exact Finset.min'_le _ _ (Finset.mem_image_of_mem _ hv)
+
+/-- The normalization of a vertex set: its least vertex is moved to its representative. -/
+def normalize (V : Finset (Fin 3 → ℤ)) : Finset (Fin 3 → ℤ) :=
+  if h : V.Nonempty then V.image (fun x => x-leastVertex V h+vertexRepresentative (leastVertex V h)) else ∅
+
+theorem normalize_formula (V : Finset (Fin 3 → ℤ)) (hV : V.Nonempty) :
+    normalize V = V.image (fun x => x-leastVertex V hV+vertexRepresentative (leastVertex V hV)) := by
+  rw [normalize, dif_pos hV]
+
+theorem toLex_add_monotone (c : Fin 3 → ℤ) :
+    Monotone (fun l : Lex (Fin 3 → ℤ) => toLex (ofLex l + c)) := by
+  intro l m h
+  rcases (le_iff_eq_or_lt.mp h) with h | ⟨j, hj, hlt⟩
+  · rw [h]
+  · refine le_of_lt ⟨j, fun k hk => ?_, ?_⟩
+    · show l k + c k = m k + c k
+      rw [hj k hk]
+    · show l j + c j < m j + c j
+      exact add_lt_add_left hlt _
+
+theorem leastVertex_translate (V : Finset (Fin 3 → ℤ)) (hV : V.Nonempty) (c : Fin 3 → ℤ) :
+    leastVertex (V.image (fun v => v + c)) (hV.image _) = leastVertex V hV + c := by
+  obtain ⟨h1, h2⟩ := leastVertex_spec (V.image (fun v => v + c)) (hV.image _)
+  obtain ⟨g1, g2⟩ := leastVertex_spec V hV
+  have hm : ∀ x y : Fin 3 → ℤ, toLex x ≤ toLex y → toLex (x + c) ≤ toLex (y + c) :=
+    fun x y h => toLex_add_monotone c h
+  apply toLex.injective
+  apply le_antisymm
+  · exact (lexLE_iff _ _).mp (h2 _ (Finset.mem_image_of_mem _ g1))
+  · obtain ⟨w, hw, hw'⟩ := Finset.mem_image.mp h1
+    rw [← hw']
+    exact hm _ _ ((lexLE_iff _ _).mp (g2 w hw))
+
+theorem normalize_translate (V : Finset (Fin 3 → ℤ)) (a : parityLattice) :
+    normalize (V.image (fun v => v+2 • a.val)) = normalize V := by
+  by_cases hV : V.Nonempty
+  · rw [normalize_formula _ (hV.image _), normalize_formula _ hV, leastVertex_translate V hV,
+      vertexRepresentative_translate, Finset.image_image]
+    congr 1
+    funext x
+    simp only [Function.comp_apply]
+    abel
+  · rw [Finset.not_nonempty_iff_eq_empty] at hV
+    subst hV
+    rfl
+
+/-! ## The cell labels -/
+
+/-- The three vertex classes. -/
+def vertexLabels : Fin 3 → (Fin 3 → ℤ) :=
+  ![![0,0,2],![1,1,1],![1,1,3]]
+
+/-- The eight edge classes. -/
+def edgeLabels : Fin 8 → (Fin 2 → (Fin 3 → ℤ)) :=
+  ![![![0,0,2],![1,-1,1]],![![0,0,2],![1,-1,3]],![![0,0,2],![1,1,1]],![![0,0,2],![1,1,3]],![![1,1,1],![2,0,0]],![![1,1,1],![2,2,2]],![![1,1,3],![2,0,4]],![![1,1,3],![2,2,2]]]
+
+/-- The six face classes. -/
+def faceLabels : Fin 6 → Finset (Fin 3 → ℤ) :=
+  ![{![0,0,2],![1,-1,1],![1,-1,3],![2,-2,2]},{![0,0,2],![1,-1,1],![1,1,1],![2,0,0]},{![0,0,2],![1,-1,3],![1,1,3],![2,0,4]},{![0,0,2],![1,1,1],![1,1,3],![2,2,2]},{![1,1,1],![2,0,0],![2,2,2],![3,1,1]},{![1,1,3],![2,0,4],![2,2,2],![3,1,3]}]
+
+/-- The normalized vertex set of the rhombic dodecahedron (doubled coordinates). -/
+def topLabel : Finset (Fin 3 → ℤ) :=
+  {![0,0,2],![4,0,2],![2,2,2],![2,-2,2],![2,0,4],![2,0,0],![1,1,1],![1,1,3],![1,-1,1],![1,-1,3],
+    ![3,1,1],![3,1,3],![3,-1,1],![3,-1,3]}
+
+/-- The orbit labels of the open `k`-cells. -/
+def faceOrbitLabels (k : ℕ) : Finset (Finset (Fin 3 → ℤ)) :=
+  if k = 0 then Finset.univ.image (fun j => {vertexLabels j}) else
+  if k = 1 then Finset.univ.image (fun j => {edgeLabels j 0,edgeLabels j 1}) else
+  if k = 2 then Finset.univ.image faceLabels else
+  if k = 3 then {topLabel} else ∅
+
+theorem orbit_exhaustion :
+    faceOrbitLabels 0 = Finset.univ.image (fun j => {vertexLabels j}) ∧
+    faceOrbitLabels 1 = Finset.univ.image (fun j => {edgeLabels j 0,edgeLabels j 1}) ∧
+    faceOrbitLabels 2 = Finset.univ.image faceLabels ∧ (faceOrbitLabels 3).card=1 := by
+  refine ⟨rfl, rfl, rfl, ?_⟩
+  simp [faceOrbitLabels]
+
+theorem faceOrbitLabels_card (k : ℕ) : (faceOrbitLabels k).card =
+    if k=0 then 3 else if k=1 then 8 else if k=2 then 6 else if k=3 then 1 else 0 := by
+  rcases k with _ | _ | _ | _ | k
+  · decide
+  · decide
+  · decide
+  · decide
+  · simp [faceOrbitLabels]
+
 end Center.Native.FinitePoint.Polyhedron
 
 end
