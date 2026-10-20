@@ -188,6 +188,193 @@ theorem generator_fixed (i : Fin 2) : (if i=0 then a₁ else a₂) • point i =
       have := congrArg Complex.re h
       simp at this
 
+/-! ## The cyclic stabilisers -/
+
+/-- The generator `aᵢ` of the cyclic factor at the point `pᵢ`. -/
+def gen (i : Fin 2) : Γ := if i = 0 then a₁ else a₂
+
+theorem gen_pow_order (i : Fin 2) : gen i ^ order i = 1 := by
+  fin_cases i
+  · simp [gen, order, a₁_pow_three]
+  · simp [gen, order, a₂_pow_four]
+
+theorem gen_smul_point (i : Fin 2) : gen i • point i = point i :=
+  generator_fixed i
+
+/-- The homomorphism `ℤ/mᵢ → Γ`, `1 ↦ aᵢ`. -/
+def factor (i : Fin 2) : Multiplicative (ZMod (order i)) →* Γ :=
+  MonoidHom.ofPowEqOne (order i) (gen i) (gen_pow_order i)
+
+theorem factor_apply (i : Fin 2) (c : Multiplicative (ZMod (order i))) :
+    factor i c = gen i ^ (c.toAdd.val) :=
+  rfl
+
+theorem factor_nat (i : Fin 2) (k : ℕ) :
+    factor i (Multiplicative.ofAdd (k : ZMod (order i))) = (if i=0 then a₁ else a₂)^k := by
+  rw [factor_apply, toAdd_ofAdd, ZMod.val_natCast, ← pow_eq_pow_mod k (gen_pow_order i)]
+  rfl
+
+theorem factor_ofAdd_one (i : Fin 2) : factor i (Multiplicative.ofAdd 1) = gen i := by
+  have h : (1 : ZMod (order i)) = ((1 : ℕ) : ZMod (order i)) := by simp
+  rw [h, factor_nat, pow_one]
+  rfl
+
+theorem factor_mem_stabilizer (i : Fin 2) (c : Multiplicative (ZMod (order i))) :
+    factor i c ∈ MulAction.stabilizer Γ (point i) := by
+  rw [factor_apply]
+  exact pow_mem (MulAction.mem_stabilizer_iff.mpr (gen_smul_point i)) _
+
+/-- The torus action of `aᵢᵏ` moves every point for `0 < k < mᵢ`; hence `aᵢᵏ ≠ 1`. -/
+theorem gen_pow_ne_one (i : Fin 2) (k : ℕ) (hk0 : 0 < k) (hk : k < order i) : gen i ^ k ≠ 1 := by
+  intro h
+  match i with
+  | 0 =>
+    have := paperData.torusAction_a₁_pow_ne k hk0 (by simpa [order] using hk) 0
+    simp only [gen, Fin.isValue, ↓reduceIte] at h
+    rw [h, map_one] at this
+    exact this rfl
+  | 1 =>
+    have := paperData.torusAction_a₂_pow_ne k hk0 (by simpa [order] using hk) 0
+    simp only [gen, Fin.isValue, one_ne_zero, ↓reduceIte] at h
+    rw [h, map_one] at this
+    exact this rfl
+
+theorem c₁_gt_one : 1 < c₁ := by
+  have : (0 : ℝ) < √2 := Real.sqrt_pos.mpr (by norm_num)
+  rw [c₁]; linarith
+
+theorem t₁_sq : Center.Native.t₁ ^ 2 = 3 * c₁ ^ 2 := by
+  rw [t₁_eq, mul_pow, Real.sq_sqrt (by norm_num)]
+
+theorem factor_injective (i : Fin 2) : Function.Injective (factor i) := by
+  rw [← MonoidHom.ker_eq_bot_iff, Subgroup.eq_bot_iff_forall]
+  intro c hc
+  rw [MonoidHom.mem_ker, factor_apply] at hc
+  rcases Nat.eq_zero_or_pos c.toAdd.val with h0 | h0
+  · have : c.toAdd = 0 := (ZMod.val_eq_zero _).mp h0
+    exact toAdd_eq_zero.mp this
+  · exact absurd hc (gen_pow_ne_one i _ h0 (ZMod.val_lt _))
+
+theorem point_zero_mem_closedTile : point 0 ∈ closedTile := by
+  rw [mem_closedTile_iff, point_zero_coe]
+  have hc1 := c₁_gt_one
+  have hc2 : 1 < c₁ ^ 2 := by nlinarith
+  have ht := t₁_sq
+  simp only [Complex.mul_re, Complex.ofReal_re, Complex.I_re, mul_zero, Complex.ofReal_im,
+    Complex.I_im, mul_one, sub_zero, Complex.mul_im, zero_add, r₁_eq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [hc1, hc2, ht]
+
+theorem point_one_mem_closedTile : point 1 ∈ closedTile := by
+  rw [mem_closedTile_iff, point_one_coe]
+  have hc1 := c₁_gt_one
+  have hc2 : 1 < c₁ ^ 2 := by nlinarith
+  simp only [Complex.I_re, Complex.I_im, r₁_eq]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith [hc1, hc2]
+
+theorem gen_pow_inv (i : Fin 2) (j : ℕ) (hj : j ≤ order i) :
+    (gen i ^ j)⁻¹ = gen i ^ (order i - j) := by
+  apply inv_eq_of_mul_eq_one_right
+  rw [← pow_add, Nat.add_sub_cancel' hj, gen_pow_order]
+
+/-- Every element fixing `pᵢ` is a power of `aᵢ`: a neighbourhood of the vertex `pᵢ` of the
+quadrilateral is covered by the translates of the quadrilateral under `⟨aᵢ⟩`. -/
+theorem exists_pow_of_mem_stabilizer (i : Fin 2) {g : Γ} (hg : g ∈ MulAction.stabilizer Γ (point i)) :
+    ∃ j : ℕ, g = gen i ^ j := by
+  have hfix : g • point i = point i := hg
+  have hcover : ∀ᶠ y in 𝓝 (point i), ∃ s : Γ, (∃ j : ℕ, j ≤ order i ∧ s = gen i ^ j) ∧
+      s⁻¹ • y ∈ closedTile := by
+    fin_cases i
+    · have ht := t₁_sq
+      have h1 : Complex.normSq (((point 0 : ℍ) : ℂ) - c₁) = r₁ ^ 2 := by
+        rw [point_zero_coe, normSq_sub_ofReal', r₁_eq]
+        simp only [Complex.mul_re, Complex.ofReal_re, Complex.I_re, mul_zero, Complex.ofReal_im,
+          Complex.I_im, mul_one, sub_zero, Complex.mul_im]
+        nlinarith [ht]
+      have h2 : Complex.normSq (((point 0 : ℍ) : ℂ) + c₁) = r₁ ^ 2 := by
+        rw [point_zero_coe, normSq_add_ofReal', r₁_eq]
+        simp only [Complex.mul_re, Complex.ofReal_re, Complex.I_re, mul_zero, Complex.ofReal_im,
+          Complex.I_im, mul_one, sub_zero, Complex.mul_im]
+        nlinarith [ht]
+      filter_upwards [eventually_cover_vertex_three h1 h2] with y hy
+      rcases hy with hy | hy | hy
+      · exact ⟨1, ⟨0, by simp [order], by simp⟩, by simpa using hy⟩
+      · refine ⟨gen 0 ^ 2, ⟨2, by simp [order], rfl⟩, ?_⟩
+        rw [gen_pow_inv 0 2 (by simp [order])]
+        simpa [order, gen] using hy
+      · refine ⟨gen 0 ^ 1, ⟨1, by simp [order], rfl⟩, ?_⟩
+        rw [gen_pow_inv 0 1 (by simp [order])]
+        simpa [order, gen] using hy
+    · have h1 : Complex.normSq (((point 1 : ℍ) : ℂ) - 1) = 2 := by
+        rw [point_one_coe, normSq_sub_one']; simp; norm_num
+      have h2 : Complex.normSq (((point 1 : ℍ) : ℂ) + 1) = 2 := by
+        rw [point_one_coe, normSq_add_one']; simp; norm_num
+      filter_upwards [eventually_cover_vertex_four h1 h2] with y hy
+      rcases hy with hy | hy | hy | hy
+      · exact ⟨1, ⟨0, by simp [order], by simp⟩, by simpa using hy⟩
+      · refine ⟨gen 1 ^ 3, ⟨3, by simp [order], rfl⟩, ?_⟩
+        rw [gen_pow_inv 1 3 (by simp [order])]
+        simpa [order, gen] using hy
+      · refine ⟨gen 1 ^ 2, ⟨2, by simp [order], rfl⟩, ?_⟩
+        rw [gen_pow_inv 1 2 (by simp [order])]
+        simpa [order, gen] using hy
+      · refine ⟨gen 1 ^ 1, ⟨1, by simp [order], rfl⟩, ?_⟩
+        rw [gen_pow_inv 1 1 (by simp [order])]
+        simpa [order, gen] using hy
+  have hmem : point i ∈ closedTile := by
+    fin_cases i
+    · exact point_zero_mem_closedTile
+    · exact point_one_mem_closedTile
+  obtain ⟨j, hj, hgj⟩ := inv_mem_of_smul_mem_closedTile
+    (P := fun s => ∃ j : ℕ, j ≤ order i ∧ s = gen i ^ j) hcover (hfix ▸ hmem)
+  refine ⟨order i - j, ?_⟩
+  rw [← gen_pow_inv i j hj, ← hgj, inv_inv]
+
+theorem factor_surjective_stabilizer (i : Fin 2) (g : MulAction.stabilizer Γ (point i)) :
+    ∃ c : Multiplicative (ZMod (order i)), factor i c = g := by
+  obtain ⟨j, hj⟩ := exists_pow_of_mem_stabilizer i g.2
+  refine ⟨Multiplicative.ofAdd (j : ZMod (order i)), ?_⟩
+  rw [factor_nat, hj]
+  rfl
+
+/-- The stabiliser of `pᵢ` in `Γ` is the cyclic factor `ℤ/mᵢ`. -/
+def stabilizerEquiv (i : Fin 2) : Multiplicative (ZMod (order i)) ≃* MulAction.stabilizer Γ (point i) :=
+  MulEquiv.ofBijective ((factor i).codRestrict _ (factor_mem_stabilizer i))
+    ⟨fun c d h => factor_injective i (congrArg Subtype.val h),
+     fun g => by
+      obtain ⟨c, hc⟩ := factor_surjective_stabilizer i g
+      exact ⟨c, Subtype.ext hc⟩⟩
+
+theorem stabilizerEquiv_val (i : Fin 2) (c : Multiplicative (ZMod (order i))) :
+    (stabilizerEquiv i c).val = factor i c :=
+  rfl
+
+/-! ## The torus action of the stabilisers -/
+
+theorem cyclicAction_ofAdd_one (i : Fin 2) :
+    cyclicAction i (Multiplicative.ofAdd 1) = FinitePoint.generator i := by
+  have h : (1 : ZMod (order i)) = ((1 : ℤ) : ZMod (order i)) := Int.cast_one.symm
+  simp only [cyclicAction, AddMonoidHom.toMultiplicativeLeft_apply_apply, toAdd_ofAdd]
+  rw [h, ZMod.lift_coe, zmultiplesHom_apply, ← ofMul_zpow, zpow_one]
+  rfl
+
+theorem torusAction_gen_pow (i : Fin 2) (k : ℕ) (x : Torus 4) :
+    paperData.torusAction (gen i ^ k) x = (FinitePoint.generatorMap i)^[k] x := by
+  rw [map_pow]
+  fin_cases i
+  · simp only [gen, Fin.zero_eta, Fin.isValue, ↓reduceIte, LatticeData.torusAction_a₁]
+    rw [LatticeData.capPerm₁_pow_apply]
+    rfl
+  · simp only [gen, Fin.mk_one, Fin.isValue, one_ne_zero, ↓reduceIte, LatticeData.torusAction_a₂]
+    rw [LatticeData.capPerm₂_pow_apply]
+    rfl
+
+theorem torusAction_factor (i : Fin 2) (c : Multiplicative (ZMod (order i))) (x : Torus 4) :
+    paperData.torusAction (factor i c) x = cyclicAction i c x := by
+  rw [Multiplicative.zmod_eq_pow c]
+  simp only [map_pow]
+  rw [factor_ofAdd_one, cyclicAction_ofAdd_one, ← map_pow, torusAction_gen_pow,
+    FinitePoint.generator_pow_apply]
+
 end Center.Native.FinitePoint.Charts
 
 end
