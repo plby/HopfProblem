@@ -392,6 +392,20 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 - B244 (N29j): new file `Lib/Geometry/Convex/PolytopeRadial.lean` with the recorded imports. Recorded constructors for `polytope`, `radius`. `radialHomeomorph` is `z ↦ b + (‖z‖ / γ(L z)) • L z` with `γ = maxⱼ λⱼ/aⱼ` (equal to `b + t r(ω) L ω` on `z = t ω`), inverse `y ↦ (γ(y - b)/‖y - b‖) • L⁻¹(y - b)` through `LinearIsometry.equivRange`; continuity at the centre by the bound `‖h(z) - b‖ ≤ R ‖z‖` from boundedness (no compactness argument). `unitBallHomeomorph` is `x ↦ (‖x‖_∞/‖x‖₂) • x` with inverse `y ↦ (‖y‖₂/‖y‖_∞) • y`. Helpers `gaugeFn`, `le_gaugeFn`, `gaugeFn_smul`, `gaugeFn_zero`, `continuous_gaugeFn`, `gaugeFn_le_one_iff`, `le_mul_gaugeFn`, `mem_polytope_of`, `gaugeFn_pos`, `radialFun`, `radialFun_mem`, `radial_direction_mem`, `continuous_radialFun`, `radialW`, `radialInv`, `L_equivRange_symm`, `norm_equivRange_symm`, `L_radialW`, `norm_radialW`, `continuous_radialW`, `norm_radialInv`, `continuous_radialInv`, `ballFun`, `ballInv` and their norm, continuity and inverse lemmas.
 - B329 (N34b): new file `Lib/AlgebraicTopology/CellularCohomology/PolyhedralSubdivision.lean` with the recorded imports, containing only N34b (its typed inputs are empty; N34a, which would also create the file, is not implemented). `regionCube` is `x ↦ Fin.insertNth v (1 + Σx)⁻¹ (xⱼ / (1 + Σx))` with inverse `xⱼ = λ_{v.succAbove j} / λ_v`; helpers `cubePoint`, `cube_sum_pos`, `cubePoint_mem`, `region_pos`, `cubeCoordinates`, `cubeCoordinates_sum`. N34a (the face-flag triangulation of an arbitrary finite polyhedral CW complex) and N34c, N34d (consuming its `Polyhedral`, `refinedSpace`, `identityHomeo`) are not implemented.
 
+### State at hand-off (continuation)
+
+- Implemented in this continuation after the re-freeze: the whole R2 packet B018a–B018s and B018 (N03fa–N03fs,
+  N03f), B197–B204 (N23a–N23h), B205 and B211–B219 (N25), B238–B244 (N29b–N29g, N29j), B329 (N34b).
+- Free by typed inputs but not implemented (all large): B142 (N19a, cellular chain groups of a general CW complex);
+  B266 (N29h, characteristic maps: frames, centres in the relative interior and H-descriptions of the 18 face-orbit
+  polytopes) and B267 (N29i, the CW structure on `ℝ³/L`); B328, B330, B331 (N34a, the face-flag triangulation of an
+  arbitrary finite polyhedral CW complex, and N34c, N34d which consume its `Polyhedral`/`refinedSpace`); B357–B360,
+  B362 (N37a–N37d, N37f: the derivative of a hyperbolic isometry fixing `p` is a rotation, and rigidity of isometries
+  with identity derivative); B414–B429 (N42–N44, pullback of Ext-defined sheaf cohomology along arbitrary continuous
+  maps) and their consumers B430–B432, B434, B442 (N45a–c, N45e, N46h).
+- Returned: R4 (N07i), R5 (N08f), R6 (N15b, N15h–l, N15o, N15p); R1 and R2 resolved by the re-freeze; R3 (N04h)
+  remains open and blocks 260 nodes. Blocked on register P-1: B076 (N07c). Blocked by R4: B081 (N03g).
+
 ## Returns
 
 - **R1 (to Stage 5), node N02c, outputs `OrientedManifoldCohomology.localCoverMap` and
@@ -496,3 +510,16 @@ Run at head `2a9dd34c` (all code commits up to and including `17e29ee4`; later c
 - Isolation greps on `*.lean` (Lib importing Shared/Hopf/Center/W4W1; Shared importing Hopf/Center; Center
   importing Hopf): all `0`. `Hopf/` untouched. No `sorry`, `axiom`, `opaque`, `native_decide` in the touched files.
 - `git diff --check` clean before every commit.
+
+Continuation, run at head `01c22042` (all code commits of the continuation; the following commit touches only this receipt):
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9777 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9532 jobs).`
+  (`Solution.lean:61:0: 'Mathoverflow1973.mathoverflow_1973' depends on axioms: [propext, Classical.choice, Quot.sound]`)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9755 jobs).`
+- Packet modules outside the default roots (`Center.Native.FinitePoint{Quotients,Manifolds,Lattices,MappingTori,Charts,Polyhedron}`,
+  `Lib.AlgebraicTopology.CellularCohomology.{SubdividedCircle,PolyhedralSubdivision,FreeAction}`,
+  `Lib.RepresentationTheory.Homological.CellularResolution`, `Lib.Topology.MappingTorus.AffineQuotient`,
+  `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`): `Build completed successfully (9195 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps: no `Lib` file imports `Shared`/`Hopf`/`Center`/`W4W1`; `Hopf/` untouched; no `sorry`, `axiom`,
+  `opaque`, `native_decide` in touched `.lean` files.
