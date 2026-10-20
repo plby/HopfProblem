@@ -206,13 +206,41 @@ theorem unitTorusCover (n : ℕ) :
 instance unitTorusAtlas (n : ℕ) : ChartedSpace (Fin n → ℝ) (Fin n → AddCircle (1 : ℝ)) :=
   CoveringQuotient.chartedSpace (unitTorusCover n)
 
+/-- The translations of `ℝⁿ` are analytic. -/
+theorem latticeTranslation_contMDiff (n : ℕ) (g : Multiplicative (Fin n → ℤ)) :
+    ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) (modelWithCornersSelf ℝ (Fin n → ℝ)) ⊤
+      (fun x : Fin n → ℝ => g • x) := by
+  rw [show (fun x : Fin n → ℝ => g • x) =
+    fun x => (fun i => ((Multiplicative.toAdd g) i : ℝ)) + x from rfl]
+  exact contMDiff_iff_contDiff.mpr (contDiff_const.add contDiff_id)
+
 /-- The transition maps of the unit torus are translations, so it is an analytic manifold. -/
 instance unitTorusSmooth (n : ℕ) :
     IsManifold (modelWithCornersSelf ℝ (Fin n → ℝ)) ⊤ (Fin n → AddCircle (1 : ℝ)) :=
-  CoveringQuotient.isManifold (unitTorusCover n) ⊤ fun g => by
-    rw [show (fun x : Fin n → ℝ => g • x) =
-      fun x => (fun i => ((Multiplicative.toAdd g) i : ℝ)) + x from rfl]
-    exact contMDiff_iff_contDiff.mpr (contDiff_const.add contDiff_id)
+  CoveringQuotient.isManifold (unitTorusCover n) ⊤ (latticeTranslation_contMDiff n)
+
+/-- The quotient map `ℝⁿ → (ℝ/ℤ)ⁿ` is analytic. -/
+theorem contMDiff_unitTorusMk (n : ℕ) :
+    ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) (modelWithCornersSelf ℝ (Fin n → ℝ)) ⊤
+      (unitTorusMk n) :=
+  CoveringQuotient.contMDiff_project (unitTorusCover n) ⊤ (latticeTranslation_contMDiff n)
+
+/-- A map out of the unit torus is `C^k` when its lift to `ℝⁿ` is. -/
+theorem unitTorus_contMDiff_of_comp (n : ℕ) {F H N : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
+    (I : ModelWithCorners ℝ F H) (k : ℕ∞ω) {f : (Fin n → AddCircle (1 : ℝ)) → N}
+    (hf : ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) I k (f ∘ unitTorusMk n)) :
+    ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) I k f :=
+  CoveringQuotient.contMDiff_of_comp (unitTorusCover n) I k hf
+
+/-- A self-map of the unit torus covered by a `C^k` map of `ℝⁿ` is `C^k`. -/
+theorem unitTorus_contMDiff_of_lift (n : ℕ) (k : ℕ∞ω)
+    {f : (Fin n → AddCircle (1 : ℝ)) → (Fin n → AddCircle (1 : ℝ))} {L : (Fin n → ℝ) → (Fin n → ℝ)}
+    (hL : ContDiff ℝ k L) (h : ∀ x, f (unitTorusMk n x) = unitTorusMk n (L x)) :
+    ContMDiff (modelWithCornersSelf ℝ (Fin n → ℝ)) (modelWithCornersSelf ℝ (Fin n → ℝ)) k f := by
+  refine unitTorus_contMDiff_of_comp n _ k ?_
+  rw [show f ∘ unitTorusMk n = unitTorusMk n ∘ L from funext h]
+  exact ((contMDiff_unitTorusMk n).of_le le_top).comp (contMDiff_iff_contDiff.mpr hL)
 
 end EquivariantQuotientGeometry
 
