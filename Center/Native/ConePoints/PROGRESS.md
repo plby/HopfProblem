@@ -59,6 +59,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   `Center/Native/FinitePointCharts.lean` (base points, stabilisers, precisely invariant discs, charts,
   central fibres, shrinking); B370 (N38p) `32f2b26c` — `Lib/GroupTheory/FreeProduct/Centralizer.lean` +
   wrapper in StabilizerNeighborhood.lean. N38 complete.
+- B400, B402, B404–B413 (N41a, N41c, N41e–n) `d4360163` — FinitePointCharts.lean (retraction, charts,
+  separation, countability, metrizability, local contractibility of the tube and the fibre).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -87,15 +89,16 @@ fields signature / visibility / imports / dependencies / representation / destin
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
   identity differential is the identity — absent from Lib/Mathlib, likely a return; N37e, N37g
   are explicit formulas for the hyperbolic exponential map, feasible), B364–B381 (N38, N01i–j),
-  B400–B413 (N41), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
+  B401, B403 (N41b, N41d: the strong deformation retraction of the tube, whose signature names
+  `StabilizerNeighborhood.radialContraction`/`radial_shrinks` of N37e/N37g — needs N37e–g first), B414–B429 (N42–N44), B430–B433 (N45a–d), B435–B442 (N46).
 - Everything else (261 nodes by typed inputs) is blocked by R2/R3.
 
 ## In progress
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- B400 (N41a) and the rest of N41–N46, in the destination files their ledger records name; N37 as
-  described above.
+- N42–N46 (B414–B442) in the destination files their ledger records name; then N37e, N37g and
+  N41b, N41d; N37a–d, N37f as described above.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
