@@ -146,6 +146,41 @@ theorem uct_zero (X : TopCat.{0}) : Function.Bijective (evaluation X 0) := by
       show φ c.1 = f (cycleClass _ 0 c)
       rfl
 
+/-! ## The first Hurewicz isomorphism and its naturality -/
+
+/-- The Hurewicz isomorphism `π₁(X)^{ab} ≃ H₁(X; ℤ)`. -/
+def firstHurewicz (X : TopCat.{0}) [PathConnectedSpace X] (x : X) :
+    SingularChains.AbelianPi1 X x ≃ₗ[ℤ] Hom X 1 :=
+  SingularChains.firstHurewiczEquiv x
+
+theorem firstHurewicz_loop (X : TopCat.{0}) [PathConnectedSpace X] (x : X) (p : Path x x) :
+    firstHurewicz X x (SingularChains.loopClass p) = SingularChains.loopHomologyClass p :=
+  SingularChains.firstHurewiczEquiv_loopClass x p
+
+/-- The map on abelianized fundamental groups induced by a continuous map. -/
+def abelianPi1Map {X Y : TopCat.{0}} (f : X ⟶ Y) (x : X) :
+    SingularChains.AbelianPi1 X x →ₗ[ℤ] SingularChains.AbelianPi1 Y (f x) :=
+  (Abelianization.map (FundamentalGroup.map f.hom x)).toAdditive.toIntLinearMap
+
+theorem abelianPi1Map_loopClass {X Y : TopCat.{0}} (f : X ⟶ Y) (x : X) (p : Path x x) :
+    abelianPi1Map f x (SingularChains.loopClass p) = SingularChains.loopClass (p.map f.hom.continuous) :=
+  rfl
+
+theorem pushforward_eq_inducedHomology {X Y : TopCat.{0}} (f : X ⟶ Y) :
+    pushforward f 1 = SingularChains.inducedHomology f.hom :=
+  rfl
+
+theorem firstHurewicz_natural {X Y : TopCat.{0}} [PathConnectedSpace X] [PathConnectedSpace Y]
+    (f : X ⟶ Y) (x : X) :
+    (pushforward f 1).comp (firstHurewicz X x).toLinearMap =
+      (firstHurewicz Y (f x)).toLinearMap.comp (abelianPi1Map f x) := by
+  apply LinearMap.ext
+  intro a
+  obtain ⟨p, rfl⟩ := SingularChains.loopClass_surjective a
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
+    firstHurewicz_loop, abelianPi1Map_loopClass, firstHurewicz_loop]
+  exact SingularChains.inducedHomology_loopHomologyClass f.hom x p
+
 end SingularCohomologyCoverTransfer
 
 end
