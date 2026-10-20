@@ -29,7 +29,7 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 
 ### TR002 / N02 — cup descent and categorical representatives
 
-- Commit: `(this commit)`.
+- Commit: `dd6400c4`.
 - Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
 - Outputs (12): `SingularIntegralCohomology.cupCochain_toCochain`, `SingularIntegralCohomology.cupCycle`, `SingularIntegralCohomology.cupCycle_cochain`, `SingularIntegralCohomology.cup_representative`, `SingularIntegralCohomology.categoricalCocycle`, `SingularIntegralCohomology.categoricalCocycle_val`, `SingularIntegralCohomology.categoricalCocycle_class`, `SingularIntegralCohomology.cup_eq_cupProduct`, `SingularIntegralCohomology.cup`, `SingularIntegralCohomology.frontFace`, `SingularIntegralCohomology.backFace`, `SingularIntegralCohomology.cupCochain`.
 - Notes: Declaration order inside the file: the three categoricalCocycle declarations precede cupCycle, which is built from them. Helpers: ofCochain_cupChain, cupCochain_closed.

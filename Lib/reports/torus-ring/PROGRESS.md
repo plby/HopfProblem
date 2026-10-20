@@ -6,7 +6,7 @@ Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, 
 ## Done
 
 - TR001 / N01 singular objects and evaluation — `0a5eec2f`
-- TR002 / N02 cup descent and categorical representatives — `(this commit)`
+- TR002 / N02 cup descent and categorical representatives — `dd6400c4`
 
 ## In progress
 
