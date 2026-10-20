@@ -310,4 +310,111 @@ theorem pushforward_eq_singularHomologyMap {X Y : TopCat.{0}} (f : X ⟶ Y) (r :
 
 end SingularIntegralCohomology
 
+/-! ## Cup descent and categorical representatives -/
+
+namespace SingularIntegralCohomology
+open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains
+
+/-- A categorical cycle of the cochain complex as a concrete cocycle. -/
+def categoricalCocycle (X : TopCat.{0}) (p : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p) :
+    CochainCocycle.Cocycle (complex X (AddCommGrpCat.of ℤ)) p :=
+  CochainCocycle.mkCocycle _ p ((complex X (AddCommGrpCat.of ℤ)).iCycles p a) (by
+    have h := ConcreteCategory.congr_hom ((complex X (AddCommGrpCat.of ℤ)).iCycles_d p (p+1)) a
+    rw [ConcreteCategory.comp_apply] at h
+    exact h)
+
+theorem categoricalCocycle_val (X : TopCat.{0}) (p : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p) :
+    (categoricalCocycle X p a).val = (complex X (AddCommGrpCat.of ℤ)).iCycles p a := rfl
+
+/-- The class of the concrete cocycle of a categorical cycle is its categorical homology
+class. -/
+theorem categoricalCocycle_class (X : TopCat.{0}) (p : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p) :
+    CochainCocycle.cocycleClass _ p (categoricalCocycle X p a) =
+      (complex X (AddCommGrpCat.of ℤ)).homologyπ p a := by
+  let S := (complex X (AddCommGrpCat.of ℤ)).sc p
+  have hinj : Function.Injective S.iCycles :=
+    (AddCommGrpCat.mono_iff_injective _).mp inferInstance
+  have h : S.abCyclesIso.inv (CochainCocycle.ofCocycle _ p (categoricalCocycle X p a)) = a :=
+    hinj (S.abCyclesIso_inv_apply_iCycles _)
+  change S.homologyπ (S.abCyclesIso.inv (CochainCocycle.ofCocycle _ p (categoricalCocycle X p a))) =
+    S.homologyπ a
+  rw [h]
+
+/-- The cup product of cochains is the cup product of the underlying linear cochains. -/
+theorem cupCochain_toCochain (X : TopCat.{0}) (p q : ℕ)
+    (a : Cochains X (AddCommGrpCat.of ℤ) p)
+    (b : Cochains X (AddCommGrpCat.of ℤ) q) :
+    SingularCapProduct.toCochain (p+q) (cupCochain X p q a b) =
+      SingularCapProduct.cupChain p q (p+q) rfl
+        (SingularCapProduct.toCochain p a) (SingularCapProduct.toCochain q b) := by
+  refine SingularChains.chainMap_ext X (p+q) fun σ => ?_
+  rw [SingularCapProduct.cupChain_simplexChain]
+  exact cochainFromValues_simplex _ _ _ σ
+
+/-- The dual-complex cochain of the linear cup product is the cup product of cochains. -/
+theorem ofCochain_cupChain (X : TopCat.{0}) (p q : ℕ)
+    (a : Cochains X (AddCommGrpCat.of ℤ) p)
+    (b : Cochains X (AddCommGrpCat.of ℤ) q) :
+    SingularCapProduct.ofCochain (p+q) (SingularCapProduct.cupChain p q (p+q) rfl
+        (SingularCapProduct.toCochain p a) (SingularCapProduct.toCochain q b)) =
+      cupCochain X p q a b :=
+  (congrArg (SingularCapProduct.ofCochain (p+q)) (cupCochain_toCochain X p q a b)).symm.trans
+    (SingularCapProduct.ofCochain_toCochain (p+q) (cupCochain X p q a b))
+
+/-- The cup product of two cocycles is a cocycle. -/
+theorem cupCochain_closed (X : TopCat.{0}) (p q : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p)
+    (b : (complex X (AddCommGrpCat.of ℤ)).cycles q) :
+    (complex X (AddCommGrpCat.of ℤ)).d (p+q) (p+q+1)
+      (cupCochain X p q ((complex X (AddCommGrpCat.of ℤ)).iCycles p a)
+        ((complex X (AddCommGrpCat.of ℤ)).iCycles q b)) = 0 := by
+  have h := (SingularCapProduct.cupCocycle p q (p+q) rfl (categoricalCocycle X p a)
+    (categoricalCocycle X q b)).2
+  rw [SingularCapProduct.cupCocycle_val, AddMonoidHom.mem_ker] at h
+  refine (congrArg (fun x => (complex X (AddCommGrpCat.of ℤ)).d (p+q) (p+q+1) x)
+    (ofCochain_cupChain X p q ((complex X (AddCommGrpCat.of ℤ)).iCycles p a)
+      ((complex X (AddCommGrpCat.of ℤ)).iCycles q b))).symm.trans h
+
+/-- The cup product of two categorical cocycles, as a categorical cocycle. -/
+def cupCycle (X : TopCat.{0}) (p q : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p)
+    (b : (complex X (AddCommGrpCat.of ℤ)).cycles q) :
+    (complex X (AddCommGrpCat.of ℤ)).cycles (p+q) :=
+  ((complex X (AddCommGrpCat.of ℤ)).sc (p+q)).abCyclesIso.inv
+    (CochainCocycle.ofCocycle _ (p+q) (CochainCocycle.mkCocycle _ (p+q)
+      (cupCochain X p q ((complex X (AddCommGrpCat.of ℤ)).iCycles p a)
+        ((complex X (AddCommGrpCat.of ℤ)).iCycles q b)) (cupCochain_closed X p q a b)))
+
+theorem cupCycle_cochain (X : TopCat.{0}) (p q : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p)
+    (b : (complex X (AddCommGrpCat.of ℤ)).cycles q) :
+    (complex X (AddCommGrpCat.of ℤ)).iCycles (p+q) (cupCycle X p q a b) =
+      cupCochain X p q ((complex X (AddCommGrpCat.of ℤ)).iCycles p a)
+        ((complex X (AddCommGrpCat.of ℤ)).iCycles q b) :=
+  ((complex X (AddCommGrpCat.of ℤ)).sc (p+q)).abCyclesIso_inv_apply_iCycles _
+
+/-- The cup product of two classes is represented by the cup product of representatives. -/
+theorem cup_representative (X : TopCat.{0}) (p q : ℕ)
+    (a : (complex X (AddCommGrpCat.of ℤ)).cycles p)
+    (b : (complex X (AddCommGrpCat.of ℤ)).cycles q) :
+    cup X p q ((complex X (AddCommGrpCat.of ℤ)).homologyπ p a)
+      ((complex X (AddCommGrpCat.of ℤ)).homologyπ q b) =
+    (complex X (AddCommGrpCat.of ℤ)).homologyπ (p+q) (cupCycle X p q a b) := by
+  rw [← categoricalCocycle_class, ← categoricalCocycle_class, ← categoricalCocycle_class]
+  change SingularCapProduct.cupProduct X p q (p+q) rfl _ _ = _
+  rw [SingularCapProduct.cupProduct_cocycleClass]
+  congr 1
+  apply Subtype.ext
+  rw [SingularCapProduct.cupCocycle_val]
+  exact (ofCochain_cupChain X p q _ _).trans (cupCycle_cochain X p q a b).symm
+
+theorem cup_eq_cupProduct (X : TopCat.{0}) (p q : ℕ) :
+    cup X p q = (addMonoidHomLequivInt ℤ).toLinearMap.comp
+      (SingularCapProduct.cupProduct X p q (p+q) rfl).toIntLinearMap := rfl
+
+end SingularIntegralCohomology
+
 end

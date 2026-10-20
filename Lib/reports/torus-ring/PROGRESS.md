@@ -1,20 +1,20 @@
 # Torus cohomology ring — Stage 6 progress
 
-Seat `stage6-torus-ring` (Claude Opus 5.5). Ledger
-`/home/goblin/s6-notes/S6-W1-W4/LIB_TORUS_COHOMOLOGY_RING_LEDGER.md`, SHA-256
-`f033d07a…7dc2d`; start head `75930f3b`. Receipt: `TORUS-RING-STAGE6.md`.
+Seat `stage6-torus-ring` (Claude Opus 5.5).  Ledger SHA-256 `f033d07a…7dc2d`, start head
+`75930f3b`.  Full receipt: `TORUS-RING-STAGE6.md`.
 
 ## Done
 
-- TR001 / N01 (IntegralRing.lean) — this commit.
+- TR001 / N01 singular objects and evaluation — `0a5eec2f`
+- TR002 / N02 cup descent and categorical representatives — `(this commit)`
 
 ## In progress
 
-- TR002 / N02.
+- TR003
 
 ## Next
 
-TR003 … TR025 in ledger order.
+TR004, TR005, TR006, TR007, REUSE-N08, TR009, TR010, TR011, TR012, TR013, TR014, TR015, TR016, TR017, TR018, TR019, TR020, TR021, TR022, TR023, TR024, TR025
 
 ## Blocked
 

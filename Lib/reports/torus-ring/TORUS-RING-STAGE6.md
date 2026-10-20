@@ -10,21 +10,32 @@ Model: Claude Opus 5.5. Seat `stage6-torus-ring`, branch `seat/stage6-torus-ring
 - Starting HEAD: `git rev-parse HEAD` = `75930f3bca77786819d804379750543b72308c51` (equals the
   recorded head of `center/native`).
 
-Every boundary's signatures are copied verbatim from ledger §2; new declarations are placed in
-a reopened `namespace SingularIntegralCohomology` carrying exactly the recorded
-`open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains` context, legacy
-header, no `public`/`private` modifiers.
+Every boundary's signatures are copied verbatim from ledger §2.  New declarations of a legacy
+file are placed in a reopened `namespace SingularIntegralCohomology` carrying exactly the
+recorded `open _root_.SingularIntegralCohomology AlgebraicTopology.SingularCochains` context:
+legacy header, no `public`/`private` modifiers.  Helper lemmas (named in each entry) expose
+only definitional or coercion steps or standard sublemmas of the cited paragraphs.
 
 ## Boundaries
 
 ### TR001 / N01 — singular objects and evaluation
 
-- File: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean` (extended; added import
-  `Lib.AlgebraicTopology.SingularCochains.Vanishing` for the point computation).
-- Outputs: `evaluation_natural`, `evaluation_eq_localUCT`, `pullback_homotopy`, `pullback_id`,
-  `pullback_comp`, `pointCohSucc_subsingleton`, `pushforward_eq_singularHomologyMap` (proposed);
-  `Coh`, `Hom`, `pullback`, `pushforward`, `evaluation` (reused, unchanged). Helper lemmas:
-  `pullback_cocycleClass`, `pushforward_cycleClass`.
-- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` —
-  `Build completed successfully (8796 jobs).`
-- Axioms: all 12 outputs `[propext, Classical.choice, Quot.sound]`.
+- Commit: `0a5eec2f`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (12): `SingularIntegralCohomology.evaluation_natural`, `SingularIntegralCohomology.evaluation_eq_localUCT`, `SingularIntegralCohomology.pullback_homotopy`, `SingularIntegralCohomology.pullback_id`, `SingularIntegralCohomology.pullback_comp`, `SingularIntegralCohomology.pointCohSucc_subsingleton`, `SingularIntegralCohomology.pushforward_eq_singularHomologyMap`, `SingularIntegralCohomology.Coh`, `SingularIntegralCohomology.Hom`, `SingularIntegralCohomology.pullback`, `SingularIntegralCohomology.pushforward`, `SingularIntegralCohomology.evaluation`.
+- Notes: Added import `Lib.AlgebraicTopology.SingularCochains.Vanishing` (point computation). Helpers: `pullback_cocycleClass`, `pushforward_cycleClass`.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 12 outputs within [propext, Classical.choice, Quot.sound].
+
+### TR002 / N02 — cup descent and categorical representatives
+
+- Commit: `(this commit)`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (12): `SingularIntegralCohomology.cupCochain_toCochain`, `SingularIntegralCohomology.cupCycle`, `SingularIntegralCohomology.cupCycle_cochain`, `SingularIntegralCohomology.cup_representative`, `SingularIntegralCohomology.categoricalCocycle`, `SingularIntegralCohomology.categoricalCocycle_val`, `SingularIntegralCohomology.categoricalCocycle_class`, `SingularIntegralCohomology.cup_eq_cupProduct`, `SingularIntegralCohomology.cup`, `SingularIntegralCohomology.frontFace`, `SingularIntegralCohomology.backFace`, `SingularIntegralCohomology.cupCochain`.
+- Notes: Declaration order inside the file: the three categoricalCocycle declarations precede cupCycle, which is built from them. Helpers: ofCochain_cupChain, cupCochain_closed.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 12 outputs within [propext, Classical.choice, Quot.sound].
+
+## Returns
+
+None.
