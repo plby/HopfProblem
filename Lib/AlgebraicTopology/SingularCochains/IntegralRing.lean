@@ -397,6 +397,66 @@ theorem cap_cup_evaluation (X : TopCat.{0}) (r s : ℕ) (a : Coh X r) (b : Coh X
 
 end Cap
 
+/-! ## Naturality of the evaluation and of the cup product -/
+
+section Naturality
+
+open HomologicalComplex.ChainCycleLift
+
+theorem pullback_cocycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ)
+    (φ : Cocycle (SingularCochains.complex Y intCoeff) n) :
+    pullback f n (cocycleClass _ n φ) =
+      cocycleClass _ n (mapCocycle n (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) φ) :=
+  cohomologyHom_cocycleClass n _ φ
+
+theorem pushforward_cycleClass {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ)
+    (c : Cycle (SingularCochains.chains X) n) :
+    pushforward f n (cycleClass _ n c) =
+      cycleClass _ n (mapCycles (((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
+        (ModuleCat.of ℤ ℤ)).map f) n c) :=
+  homologyMap_cycleClass _ n c
+
+/-- Naturality of the Kronecker evaluation: `⟨f^* a, z⟩ = ⟨a, f_* z⟩`. -/
+theorem evaluation_pullback {X Y : TopCat.{0}} (f : X ⟶ Y) (n : ℕ) (a : Coh Y n) (z : Hom X n) :
+    evaluation X n (pullback f n a) z = evaluation Y n a (pushforward f n z) := by
+  obtain ⟨φ, rfl⟩ := cocycleClass_surjective _ n a
+  obtain ⟨c, rfl⟩ := cycleClass_surjective _ n z
+  rw [pullback_cocycleClass, pushforward_cycleClass, evaluation_cocycleClass, evaluation_cocycleClass,
+    mapCycles_val]
+  rfl
+
+/-- Naturality of the cup product: `f^* a ∪ f^* b = f^* (a ∪ b)`. -/
+theorem cup_pullback {X Y : TopCat.{0}} (f : X ⟶ Y) (r s : ℕ) (a : Coh Y r) (b : Coh Y s) :
+    cup X r s (pullback f r a) (pullback f s b) = pullback f (r + s) (cup Y r s a b) := by
+  obtain ⟨φ, rfl⟩ := cocycleClass_surjective _ r a
+  obtain ⟨ψ, rfl⟩ := cocycleClass_surjective _ s b
+  rw [pullback_cocycleClass, pullback_cocycleClass]
+  have h₁ : cup X r s (cocycleClass _ r (mapCocycle r (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) φ))
+      (cocycleClass _ s (mapCocycle s (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) ψ)) =
+      cocycleClass _ (r + s) (cupCocycle r s (r + s) rfl
+        (mapCocycle r (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) φ)
+        (mapCocycle s (SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom) ψ)) :=
+    cupProduct_cocycleClass r s (r + s) rfl _ _
+  have h₂ : cup Y r s (cocycleClass _ r φ) (cocycleClass _ s ψ) =
+      cocycleClass _ (r + s) (cupCocycle r s (r + s) rfl φ ψ) :=
+    cupProduct_cocycleClass r s (r + s) rfl φ ψ
+  rw [h₁, h₂, pullback_cocycleClass]
+  congr 1
+  apply Subtype.ext
+  apply cochain_ext
+  intro c
+  have hp : ∀ k (χ : (SingularCochains.complex Y intCoeff).X k),
+      toCochain k ((SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom).f k χ) =
+        SingularCapProduct.pullback f.hom k (toCochain k χ) := fun _ _ => LinearMap.ext fun _ => rfl
+  change toCochain (r + s) (ofCochain (r + s) (cupChain r s (r + s) rfl
+      (toCochain r ((SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom).f r φ.1))
+      (toCochain s ((SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom).f s ψ.1)))) c =
+    toCochain (r + s) ((SingularCochains.pullback (AddCommGrpCat.of ℤ) f.hom).f (r + s)
+      (ofCochain (r + s) (cupChain r s (r + s) rfl (toCochain r φ.1) (toCochain s ψ.1)))) c
+  rw [hp, hp, hp, ← pullback_cupChain, toCochain_ofCochain, toCochain_ofCochain]
+
+end Naturality
+
 end SingularIntegralCohomology
 
 end

@@ -1145,6 +1145,22 @@ theorem cover_fundamentalClass (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space
     exact (Nat.card_eq_fintype_card (α := {z : X | p z = y})).symm
   rw [Finset.sum_congr rfl fun x _ => hterm x, Finset.sum_const, Finset.card_univ, hcard]
 
+/-- **The cup pairing of a covering**: for a covering `p : X → Y` of degree `m` preserving the
+local orientations, `⟨p^*a ∪ p^*b, [X]⟩ = m ⟨a ∪ b, [Y]⟩`. -/
+theorem cover_pairing (n : ℕ) (X Y : TopCat.{0}) [T2Space X] [T2Space Y]
+    [SecondCountableTopology X] [SecondCountableTopology Y]
+    [ChartedSpace (Fin n → ℝ) X] [ChartedSpace (Fin n → ℝ) Y]
+    [CompactSpace X] [CompactSpace Y] [ConnectedSpace X] [ConnectedSpace Y]
+    (oX : Orientation X n) (oY : Orientation Y n) (p : X ⟶ Y)
+    (m : ℕ) (hp : IsCoveringMap p) (hm : ∀ y, Nat.card {x : X // p x = y} = m) (ho : localDegreePreserving n X Y oX oY p m hp hm)
+    (r s : ℕ) (hrs : r+s=n) (a : Coh Y r) (b : Coh Y s) :
+    evaluation X n (cast (by rw [hrs]) (cup X r s (pullback p r a) (pullback p s b)))
+      (fundamentalClass n X oX) =
+    m * evaluation Y n (cast (by rw [hrs]) (cup Y r s a b)) (fundamentalClass n Y oY) := by
+  subst hrs
+  simp only [cast_eq]
+  rw [cup_pullback, evaluation_pullback,
+    cover_fundamentalClass (r + s) X Y oX oY p m hp hm ho, map_nsmul, nsmul_eq_mul]
 
 end OrientedManifoldCohomology
 
