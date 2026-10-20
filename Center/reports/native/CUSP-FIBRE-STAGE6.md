@@ -544,3 +544,23 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   (the ring isomorphism of holomorphic germs of `W` with `ℂ{x}/(∏ xᵢ)` needs that an analytic germ
   vanishing on `{∏ xᵢ = 0}` is divisible by `∏ xᵢ`), `normalization_actual_integralClosure`.
   None of the three is used by name outside N09.
+
+### B10 — N10, positive hexagon and polar surface quotient (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/PolarSurface.lean` (new, legacy header; imports the ledger's module,
+  `Divisors`, `Model`, `Surface`, `Normalization`), imported from `Lib.lean`. Helpers added to
+  `Surface.lean`: `isOpenMap_projMk'`, `isOpenQuotientMap_projMk'`, `compactSpace_CP`,
+  `isClosed_blowupThree`, `compactSpace_blowupThree`, `compactSpace_S`.
+- Outputs: all 11. The torus `T_f` acts by `x_k ↦ x_k e(⟨m_k, y⟩)` on the chart of each cone
+  (`torusAct`, well defined since `χ^m ↦ χ^m e(m₀y₀ + m₁y₁)`); `polarSurface (h,y) = y·h`.
+  `polarSurface_surjective` by moduli and arguments in a chart; `polarSurface_eq_iff` by equality of
+  the nonnegative character values and the dual-basis decomposition of a lift of `y - y'`.
+  `hexagon_disc`, `hexagon_boundary_disc`: the planar coordinates
+  `(λ₀ - λ₁, λ₂ - λ₁)`, `λᵢ = |aᵢ|²/(|aᵢ|²+|bᵢ|²)` of the exceptional coordinates `ℓᵢ = [aᵢ : bᵢ]`,
+  are injective on the (compact, closed) positive part by monotonicity against
+  `a₀a₁a₂ = b₀b₁b₂`, onto the planar hexagon `|X|,|Y|,|Y-X| ≤ 1` by an intermediate value argument,
+  and the radial map of the hexagon gauge identifies it with the unit ball of `ℝ × ℝ`; the boundary
+  curves are where two ratios are `0` and `1` (`cone_boundary_iff_lines`, decided).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PolarSurface` — `Build completed
+  successfully (8758 jobs)`; probe `scratch/probe_N10.lean` re-elaborates all statements, 11
+  `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b10.log`).

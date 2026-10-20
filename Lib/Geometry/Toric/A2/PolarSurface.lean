@@ -464,4 +464,776 @@ theorem polarSurface_eq_iff [ModelHypotheses] (h h' : Hexagon) (y y' : Tf) :
     show torusAct y h.1.1 = torusAct y' h.1.1
     conv_lhs => rw [show y = y' + (y - y') by abel, ← torusAct_add, torusAct_stabilizer h _ ht]
 
+/-! ### The positive part is a disc -/
+
+/-- The squared-modulus ratio `|z|²/(|z|² + |w|²)` of a point `[z : w]` of the projective line. -/
+def lineRatio (p : CP 1) : ℝ := ‖p.rep 0‖^2 / (‖p.rep 0‖^2 + ‖p.rep 1‖^2)
+
+theorem sq_add_sq_pos {v : Fin 2 → ℂ} (hv : v ≠ 0) : 0 < ‖v 0‖^2 + ‖v 1‖^2 := by
+  by_contra h
+  push Not at h
+  have h0 : ‖v 0‖ = 0 := by nlinarith [sq_nonneg ‖v 0‖, sq_nonneg ‖v 1‖, norm_nonneg (v 0)]
+  have h1 : ‖v 1‖ = 0 := by nlinarith [sq_nonneg ‖v 0‖, sq_nonneg ‖v 1‖, norm_nonneg (v 1)]
+  apply hv
+  funext j
+  fin_cases j
+  · exact norm_eq_zero.mp h0
+  · exact norm_eq_zero.mp h1
+
+theorem lineRatio_mk {v : Fin 2 → ℂ} (hv : v ≠ 0) :
+    lineRatio (Projectivization.mk ℂ v hv) = ‖v 0‖^2 / (‖v 0‖^2 + ‖v 1‖^2) := by
+  obtain ⟨c, hc, h⟩ := rep_projMk hv
+  unfold lineRatio
+  rw [h]
+  simp only [Pi.smul_apply, smul_eq_mul, norm_mul, mul_pow]
+  rw [← mul_add, mul_div_mul_left _ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hc))]
+
+theorem continuous_lineRatio : Continuous lineRatio := by
+  rw [continuous_CP_iff]
+  have : lineRatio ∘ Projectivization.mk' ℂ = fun v : {v : Fin 2 → ℂ // v ≠ 0} =>
+      ‖v.1 0‖^2 / (‖v.1 0‖^2 + ‖v.1 1‖^2) := by
+    funext v; exact lineRatio_mk v.2
+  rw [this]
+  have h0 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => ‖v.1 0‖^2 :=
+    (continuous_norm.comp ((continuous_apply 0).comp continuous_subtype_val)).pow 2
+  have h1 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => ‖v.1 1‖^2 :=
+    (continuous_norm.comp ((continuous_apply 1).comp continuous_subtype_val)).pow 2
+  exact h0.div (h0.add h1) fun v => (sq_add_sq_pos v.2).ne'
+
+/-- The ratio of the `i`-th exceptional coordinate of a point of the divisor. -/
+def lam (i : Fin 3) (s : S) : ℝ := lineRatio (projCharMap (blowupChar i) (blowupChar_admissible i) s)
+
+theorem continuous_lam [ModelHypotheses] (i : Fin 3) : Continuous (lam i) :=
+  continuous_lineRatio.comp (continuous_projCharMap _)
+
+theorem lam_nonneg (i : Fin 3) (s : S) : 0 ≤ lam i s :=
+  div_nonneg (sq_nonneg _) (add_nonneg (sq_nonneg _) (sq_nonneg _))
+
+theorem lam_le_one (i : Fin 3) (s : S) : lam i s ≤ 1 := by
+  unfold lam lineRatio
+  rw [div_le_one (sq_add_sq_pos (Projectivization.rep_nonzero _))]
+  nlinarith [sq_nonneg ‖(projCharMap (blowupChar i) (blowupChar_admissible i) s).rep 1‖]
+
+/-- Products of three normalized characters with equal total exponent agree. -/
+theorem charValue_mul3_eq (p : Tri × C3) (A B C : Fin 2 → N) {κa κb κc : Fin 2}
+    (ha : IsMinIndex A (zeroRays p) κa) (hb : IsMinIndex B (zeroRays p) κb)
+    (hc : IsMinIndex C (zeroRays p) κc) (h : A 0 + B 0 + C 0 = A 1 + B 1 + C 1) :
+    charValue p (A 0 - A κa) * charValue p (B 0 - B κb) * charValue p (C 0 - C κc) =
+      charValue p (A 1 - A κa) * charValue p (B 1 - B κb) * charValue p (C 1 - C κc) := by
+  have hnn : ∀ (D : Fin 2 → N) (e : Fin 2) {μ : Fin 2}, IsMinIndex D (zeroRays p) μ →
+      ∀ l, p.2 l = 0 → 0 ≤ pair (D e - D μ) (ray p.1 l) := by
+    intro D e μ hμ l hl
+    rw [pair_sub, sub_nonneg]
+    exact hμ _ ⟨l, hl, rfl⟩ e
+  have hsum : ∀ (e f g : Fin 2) l, p.2 l = 0 → 0 ≤ pair ((A e - A κa) + (B f - B κb)) (ray p.1 l) ∧
+      0 ≤ pair (C g - C κc) (ray p.1 l) := by
+    intro e f g l hl
+    rw [pair_add]
+    exact ⟨add_nonneg (hnn A e ha l hl) (hnn B f hb l hl), hnn C g hc l hl⟩
+  rw [← charValue_add p _ _ fun l hl => ⟨hnn A 0 ha l hl, hnn B 0 hb l hl⟩,
+    ← charValue_add p _ _ (hsum 0 0 0),
+    ← charValue_add p _ _ fun l hl => ⟨hnn A 1 ha l hl, hnn B 1 hb l hl⟩,
+    ← charValue_add p _ _ (hsum 1 1 1)]
+  congr 1
+  calc A 0 - A κa + (B 0 - B κb) + (C 0 - C κc) = (A 0 + B 0 + C 0) - A κa - B κb - C κc := by abel
+    _ = (A 1 + B 1 + C 1) - A κa - B κb - C κc := by rw [h]
+    _ = A 1 - A κa + (B 1 - B κb) + (C 1 - C κc) := by abel
+
+/-- At a positive point the three exceptional coordinates have nonnegative real coordinates
+`[aᵢ : bᵢ]` with `a₀a₁a₂ = b₀b₁b₂`. -/
+theorem hexagon_lines (h : Hexagon) : ∃ a b : Fin 3 → ℝ, (∀ i, 0 ≤ a i ∧ 0 ≤ b i ∧ (a i ≠ 0 ∨ b i ≠ 0)) ∧
+    (∀ i, ∃ hv : (![(a i : ℂ), (b i : ℂ)] : Fin 2 → ℂ) ≠ 0,
+      projCharMap (blowupChar i) (blowupChar_admissible i) h.1 = Projectivization.mk ℂ _ hv) ∧
+    a 0 * a 1 * a 2 = b 0 * b 1 * b 2 := by
+  obtain ⟨σ, x, hx, hxs⟩ := h.2
+  have hp : ![0,0,1] ∈ zeroRays (σ, x) := by rw [← zeroRaySet_chart, hxs]; exact h.1.2
+  have hκ := fun i => exists_minIndex (blowupChar_admissible i) (σ, x) hp
+  choose κ hκ using hκ
+  have hreal : ∀ i j, ∃ c : ℝ, 0 ≤ c ∧ projChar (blowupChar i) (κ i) (σ, x) j = c :=
+    fun i j => charValue_nonneg_real hx _
+  choose c hc0 hcv using hreal
+  refine ⟨fun i => c i 0, fun i => c i 1, fun i => ⟨hc0 i 0, hc0 i 1, ?_⟩, fun i => ⟨?_, ?_⟩, ?_⟩
+  · by_contra hcon
+    push Not at hcon
+    have := projChar_ne_zero (blowupChar i) (κ i) (σ, x)
+    apply this
+    funext j
+    rw [hcv i j]
+    fin_cases j
+    · simp [hcon.1]
+    · simp [hcon.2]
+  · intro e
+    have := projChar_ne_zero (blowupChar i) (κ i) (σ, x)
+    apply this
+    funext j
+    rw [hcv i j]
+    fin_cases j
+    · simpa using congrFun e 0
+    · simpa using congrFun e 1
+  · rw [projCharMap_eq _ h.1 (σ, x) hxs (hκ i)]
+    congr 1
+    funext j
+    rw [hcv i j]
+    fin_cases j <;> rfl
+  · have e := charValue_mul3_eq (σ, x) (blowupChar 0) (blowupChar 1) (blowupChar 2) (hκ 0) (hκ 1) (hκ 2)
+      (by simp [blowupChar, blowdownChar])
+    have e' : (projChar (blowupChar 0) (κ 0) (σ,x) 0 * projChar (blowupChar 1) (κ 1) (σ,x) 0 *
+        projChar (blowupChar 2) (κ 2) (σ,x) 0) = projChar (blowupChar 0) (κ 0) (σ,x) 1 *
+        projChar (blowupChar 1) (κ 1) (σ,x) 1 * projChar (blowupChar 2) (κ 2) (σ,x) 1 := e
+    rw [hcv, hcv, hcv, hcv, hcv, hcv] at e'
+    exact_mod_cast e'
+
+theorem lineRatio_real {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hv : (![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) ≠ 0) :
+    lineRatio (Projectivization.mk ℂ _ hv) = a^2 / (a^2 + b^2) := by
+  rw [lineRatio_mk]
+  simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb]
+
+/-- A point of the divisor is determined by its three exceptional coordinates. -/
+theorem eq_of_lines (s s' : S)
+    (h : ∀ i, projCharMap (blowupChar i) (blowupChar_admissible i) s =
+      projCharMap (blowupChar i) (blowupChar_admissible i) s') : s = s' := by
+  have hl : (blowupMap s).1.2 = (blowupMap s').1.2 := funext h
+  set c := blowupRegionIndex (blowupMap s)
+  have hs := mem_blowupRegionIndex (blowupMap s)
+  have hs' : blowupMap s' ∈ blowupRegion c := by
+    intro k; rw [← hl]; exact hs k
+  have e1 := blowupInv_eq_of_mem c _ hs
+  have e2 := blowupInv_eq_of_mem c _ hs'
+  rw [blowupInv_blowupMap] at e1 e2
+  rw [e1, e2]
+  congr 1
+  funext k
+  unfold blowupCoords
+  rw [hl]
+
+/-- Strict monotonicity of the three exceptional ratios against the relation
+`a₀a₁a₂ = b₀b₁b₂`. -/
+theorem lam_shift_false (a b a' b' : Fin 3 → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (ha' : ∀ i, 0 ≤ a' i) (hb' : ∀ i, 0 ≤ b' i)
+    (hab : ∀ i, 0 < a i ^ 2 + b i ^ 2) (hab' : ∀ i, 0 < a' i ^ 2 + b' i ^ 2)
+    (hr : a 0 * a 1 * a 2 = b 0 * b 1 * b 2) (hr' : a' 0 * a' 1 * a' 2 = b' 0 * b' 1 * b' 2)
+    {t : ℝ} (ht : 0 < t)
+    (h : ∀ i, a' i ^ 2 / (a' i ^ 2 + b' i ^ 2) = a i ^ 2 / (a i ^ 2 + b i ^ 2) + t) : False := by
+  have key : ∀ i, a i * b' i < a' i * b i := by
+    intro i
+    have h1 := h i
+    have hlt : a i ^ 2 / (a i ^ 2 + b i ^ 2) < a' i ^ 2 / (a' i ^ 2 + b' i ^ 2) := by linarith
+    rw [div_lt_div_iff₀ (hab i) (hab' i)] at hlt
+    have : (a i * b' i) ^ 2 < (a' i * b i) ^ 2 := by nlinarith
+    exact lt_of_pow_lt_pow_left₀ 2 (mul_nonneg (ha' i) (hb i)) this
+  have h01 := mul_lt_mul'' (key 0) (key 1) (mul_nonneg (ha 0) (hb' 0)) (mul_nonneg (ha 1) (hb' 1))
+  have h012 := mul_lt_mul'' h01 (key 2) (mul_nonneg (mul_nonneg (ha 0) (hb' 0))
+    (mul_nonneg (ha 1) (hb' 1))) (mul_nonneg (ha 2) (hb' 2))
+  have e1 : a 0 * b' 0 * (a 1 * b' 1) * (a 2 * b' 2) = (a 0 * a 1 * a 2) * (b' 0 * b' 1 * b' 2) := by ring
+  have e2 : a' 0 * b 0 * (a' 1 * b 1) * (a' 2 * b 2) = (a' 0 * a' 1 * a' 2) * (b 0 * b 1 * b 2) := by ring
+  rw [e1, e2, hr, hr'] at h012
+  linarith [mul_comm (b 0 * b 1 * b 2) (b' 0 * b' 1 * b' 2)]
+
+/-- The planar coordinates `(λ₀ - λ₁, λ₂ - λ₁)` of a point of the divisor. -/
+def hexagonCoords (s : S) : ℝ × ℝ := (lam 0 s - lam 1 s, lam 2 s - lam 1 s)
+
+theorem hexagonCoords_injective : Function.Injective fun h : Hexagon => hexagonCoords h.1 := by
+  intro h h' e
+  simp only [hexagonCoords, Prod.mk.injEq] at e
+  obtain ⟨a, b, hpos, hmk, hr⟩ := hexagon_lines h
+  obtain ⟨a', b', hpos', hmk', hr'⟩ := hexagon_lines h'
+  have hlam : ∀ i, lam i h.1 = a i ^ 2 / (a i ^ 2 + b i ^ 2) := by
+    intro i; obtain ⟨hv, e⟩ := hmk i; unfold lam; rw [e, lineRatio_real (hpos i).1 (hpos i).2.1]
+  have hlam' : ∀ i, lam i h'.1 = a' i ^ 2 / (a' i ^ 2 + b' i ^ 2) := by
+    intro i; obtain ⟨hv, e⟩ := hmk' i; unfold lam; rw [e, lineRatio_real (hpos' i).1 (hpos' i).2.1]
+  have hab : ∀ i, 0 < a i ^ 2 + b i ^ 2 := by
+    intro i; rcases (hpos i).2.2 with h0 | h0
+    · have := pow_pos (lt_of_le_of_ne (hpos i).1 (Ne.symm h0)) 2; nlinarith [sq_nonneg (b i)]
+    · have := pow_pos (lt_of_le_of_ne (hpos i).2.1 (Ne.symm h0)) 2; nlinarith [sq_nonneg (a i)]
+  have hab' : ∀ i, 0 < a' i ^ 2 + b' i ^ 2 := by
+    intro i; rcases (hpos' i).2.2 with h0 | h0
+    · have := pow_pos (lt_of_le_of_ne (hpos' i).1 (Ne.symm h0)) 2; nlinarith [sq_nonneg (b' i)]
+    · have := pow_pos (lt_of_le_of_ne (hpos' i).2.1 (Ne.symm h0)) 2; nlinarith [sq_nonneg (a' i)]
+  set t := lam 1 h'.1 - lam 1 h.1
+  have hs0 : lam 0 h'.1 = lam 0 h.1 + t := by simp only [t]; linarith [e.1]
+  have hs1 : lam 1 h'.1 = lam 1 h.1 + t := by simp only [t]; ring
+  have hs2 : lam 2 h'.1 = lam 2 h.1 + t := by simp only [t]; linarith [e.2]
+  have hshift : ∀ i, lam i h'.1 = lam i h.1 + t := by
+    intro i; fin_cases i
+    · exact hs0
+    · exact hs1
+    · exact hs2
+  have ht : t = 0 := by
+    rcases lt_trichotomy t 0 with htn | ht0 | htp
+    · exfalso
+      refine lam_shift_false a' b' a b (fun i => (hpos' i).1) (fun i => (hpos' i).2.1)
+        (fun i => (hpos i).1) (fun i => (hpos i).2.1) hab' hab hr' hr (t := -t) (by linarith) ?_
+      intro i; rw [← hlam, ← hlam', hshift]; ring
+    · exact ht0
+    · exfalso
+      refine lam_shift_false a b a' b' (fun i => (hpos i).1) (fun i => (hpos i).2.1)
+        (fun i => (hpos' i).1) (fun i => (hpos' i).2.1) hab hab' hr hr' htp ?_
+      intro i; rw [← hlam, ← hlam', hshift]
+  have hlines : ∀ i, projCharMap (blowupChar i) (blowupChar_admissible i) h.1 =
+      projCharMap (blowupChar i) (blowupChar_admissible i) h'.1 := by
+    intro i
+    obtain ⟨hv, e1⟩ := hmk i
+    obtain ⟨hv', e2⟩ := hmk' i
+    rw [e1, e2, projMk_eq_projMk_iff]
+    have heq : a i ^ 2 / (a i ^ 2 + b i ^ 2) = a' i ^ 2 / (a' i ^ 2 + b' i ^ 2) := by
+      rw [← hlam, ← hlam', hshift, ht, add_zero]
+    rw [div_eq_div_iff (hab i).ne' (hab' i).ne'] at heq
+    have hsq : (a i * b' i) ^ 2 = (a' i * b i) ^ 2 := by nlinarith
+    have hm : a i * b' i = a' i * b i :=
+      (pow_left_inj₀ (mul_nonneg (hpos i).1 (hpos' i).2.1)
+        (mul_nonneg (hpos' i).1 (hpos i).2.1) two_ne_zero).mp hsq
+    have hmc : (a i : ℂ) * (b' i : ℂ) = (a' i : ℂ) * (b i : ℂ) := by exact_mod_cast hm
+    intro j k
+    fin_cases j <;> fin_cases k <;> simp <;> first | linear_combination hmc | linear_combination -hmc
+  exact Subtype.ext (eq_of_lines _ _ hlines)
+
+/-- A face point with nonnegative real coordinates is positive. -/
+theorem facePoint_mem_hexagon (c : Fin 6) (y : C2) (hy : ∀ k, (y k).im = 0 ∧ 0 ≤ (y k).re) :
+    facePoint (chartCone c) (chartPos c) (chartPos_spec c) y ∈ positiveSurface := by
+  refine ⟨chartCone c, Fin.insertNth (chartPos c) 0 y, fun i => ?_, rfl⟩
+  rcases Fin.eq_self_or_eq_succAbove (chartPos c) i with rfl | ⟨j, rfl⟩
+  · simp
+  · simpa using hy j
+
+/-- A point of the divisor all of whose exceptional coordinates are nonnegative real is
+positive. -/
+theorem mem_hexagon_of_lines (s : S) (a b : Fin 3 → ℝ) (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
+    (hv : ∀ i, (![(a i : ℂ), (b i : ℂ)] : Fin 2 → ℂ) ≠ 0)
+    (h : ∀ i, projCharMap (blowupChar i) (blowupChar_admissible i) s = Projectivization.mk ℂ _ (hv i)) :
+    s ∈ positiveSurface := by
+  set c := blowupRegionIndex (blowupMap s)
+  have hs := mem_blowupRegionIndex (blowupMap s)
+  have e := blowupInv_eq_of_mem c _ hs
+  rw [blowupInv_blowupMap] at e
+  rw [e]
+  refine facePoint_mem_hexagon c _ fun k => ?_
+  have hk := hs k
+  have hl : (blowupMap s).1.2 (chartLine c k) = Projectivization.mk ℂ _ (hv (chartLine c k)) :=
+    h (chartLine c k)
+  unfold blowupCoords
+  rw [hl] at hk ⊢
+  rw [mem_lineChart_source, Ne, rep_projMk_eq_zero_iff] at hk
+  rw [lineChart_projMk c _ hk]
+  have hre : ∀ j : Fin 2, ((![(a (chartLine c k) : ℂ), (b (chartLine c k) : ℂ)] : Fin 2 → ℂ) j).im = 0 ∧
+      0 ≤ ((![(a (chartLine c k) : ℂ), (b (chartLine c k) : ℂ)] : Fin 2 → ℂ) j).re := by
+    intro j; fin_cases j <;> simp [ha, hb]
+  set W := (![(a (chartLine c k) : ℂ), (b (chartLine c k) : ℂ)] : Fin 2 → ℂ)
+  have h1 := hre (otherIndex c)
+  have h2 := hre (sideIndex c)
+  have eW1 : W (otherIndex c) = ((W (otherIndex c)).re : ℂ) := Complex.ext rfl (by simp [h1.1])
+  have eW2 : W (sideIndex c) = ((W (sideIndex c)).re : ℂ) := Complex.ext rfl (by simp [h2.1])
+  rw [eW1, eW2, ← Complex.ofReal_div]
+  refine ⟨Complex.ofReal_im _, ?_⟩
+  rw [Complex.ofReal_re]
+  exact div_nonneg h1.2 h2.2
+
+/-- The nonnegative part of the projective line, cut out by `z w̄ ≥ 0`. -/
+def lineCross (p : CP 1) : ℂ := p.rep 0 * (starRingEnd ℂ) (p.rep 1) / ((‖p.rep 0‖^2 + ‖p.rep 1‖^2 : ℝ) : ℂ)
+
+theorem lineCross_mk {v : Fin 2 → ℂ} (hv : v ≠ 0) :
+    lineCross (Projectivization.mk ℂ v hv) = v 0 * (starRingEnd ℂ) (v 1) / ((‖v 0‖^2 + ‖v 1‖^2 : ℝ) : ℂ) := by
+  obtain ⟨c, hc, h⟩ := rep_projMk hv
+  unfold lineCross
+  rw [h]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  rw [norm_mul, norm_mul, mul_pow, mul_pow]
+  have hc2 : ((‖c‖ ^ 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast pow_ne_zero 2 (norm_ne_zero_iff.mpr hc)
+  have hcc : c * (starRingEnd ℂ) c = ((‖c‖^2 : ℝ) : ℂ) := by
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  have e1 : c * v 0 * (starRingEnd ℂ) (c * v 1) = ((‖c‖^2 : ℝ) : ℂ) * (v 0 * (starRingEnd ℂ) (v 1)) := by
+    rw [map_mul, ← hcc]; ring
+  have e2 : ((‖c‖^2 * ‖v 0‖^2 + ‖c‖^2 * ‖v 1‖^2 : ℝ) : ℂ) =
+      ((‖c‖^2 : ℝ) : ℂ) * ((‖v 0‖^2 + ‖v 1‖^2 : ℝ) : ℂ) := by push_cast; ring
+  rw [e1, e2, mul_div_mul_left _ _ hc2]
+
+theorem continuous_lineCross : Continuous lineCross := by
+  rw [continuous_CP_iff]
+  have : lineCross ∘ Projectivization.mk' ℂ = fun v : {v : Fin 2 → ℂ // v ≠ 0} =>
+      v.1 0 * (starRingEnd ℂ) (v.1 1) / ((‖v.1 0‖^2 + ‖v.1 1‖^2 : ℝ) : ℂ) := by
+    funext v; exact lineCross_mk v.2
+  rw [this]
+  have h0 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => ‖v.1 0‖^2 :=
+    (continuous_norm.comp ((continuous_apply 0).comp continuous_subtype_val)).pow 2
+  have h1 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => ‖v.1 1‖^2 :=
+    (continuous_norm.comp ((continuous_apply 1).comp continuous_subtype_val)).pow 2
+  refine Continuous.div ?_ (Complex.continuous_ofReal.comp (h0.add h1)) fun v => ?_
+  · exact ((continuous_apply 0).comp continuous_subtype_val).mul
+      (Complex.continuous_conj.comp ((continuous_apply 1).comp continuous_subtype_val))
+  · exact_mod_cast (sq_add_sq_pos v.2).ne'
+
+/-- A point of the projective line has a nonnegative real representative exactly when
+`z w̄` is nonnegative real. -/
+theorem exists_real_of_lineCross {p : CP 1} (h : (lineCross p).im = 0 ∧ 0 ≤ (lineCross p).re) :
+    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ ∃ hv : (![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) ≠ 0,
+      p = Projectivization.mk ℂ _ hv := by
+  have hv := p.rep_nonzero
+  have hden : 0 < ‖p.rep 0‖^2 + ‖p.rep 1‖^2 := sq_add_sq_pos hv
+  by_cases h1 : p.rep 1 = 0
+  · refine ⟨1, 0, zero_le_one, le_refl 0, by simp, ?_⟩
+    conv_lhs => rw [← projMk_rep p]
+    rw [projMk_eq_projMk_iff]
+    intro i j; fin_cases i <;> fin_cases j <;> simp <;> first | exact h1 | exact h1.symm
+  · -- `p.rep 0 · conj (p.rep 1)` is a nonnegative real
+    have hcr : (p.rep 0 * (starRingEnd ℂ) (p.rep 1)).im = 0 ∧ 0 ≤ (p.rep 0 * (starRingEnd ℂ) (p.rep 1)).re := by
+      have e : p.rep 0 * (starRingEnd ℂ) (p.rep 1) = lineCross p * ((‖p.rep 0‖^2 + ‖p.rep 1‖^2 : ℝ) : ℂ) := by
+        unfold lineCross
+        rw [div_mul_cancel₀]
+        exact_mod_cast hden.ne'
+      rw [e]
+      constructor
+      · rw [Complex.mul_im, Complex.ofReal_im, Complex.ofReal_re, h.1]; ring
+      · rw [Complex.mul_re, Complex.ofReal_im, Complex.ofReal_re, h.1, zero_mul, sub_zero]
+        exact mul_nonneg h.2 hden.le
+    refine ⟨(p.rep 0 * (starRingEnd ℂ) (p.rep 1)).re, ‖p.rep 1‖^2, hcr.2, sq_nonneg _, ?_, ?_⟩
+    · intro e; have := congrFun e 1; simp [h1] at this
+    · conv_lhs => rw [← projMk_rep p]
+      rw [projMk_eq_projMk_iff]
+      have er : ((p.rep 0 * (starRingEnd ℂ) (p.rep 1)).re : ℂ) = p.rep 0 * (starRingEnd ℂ) (p.rep 1) :=
+        Complex.ext rfl (by simp [hcr.1])
+      have en : ((‖p.rep 1‖^2 : ℝ) : ℂ) = p.rep 1 * (starRingEnd ℂ) (p.rep 1) := by
+        rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+      intro i j
+      fin_cases i <;> fin_cases j <;>
+        simp only [Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, er, en,
+          Fin.zero_eta, Fin.mk_one] <;> ring
+
+theorem lineCross_real {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hv : (![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) ≠ 0) :
+    (lineCross (Projectivization.mk ℂ _ hv)).im = 0 ∧ 0 ≤ (lineCross (Projectivization.mk ℂ _ hv)).re := by
+  rw [lineCross_mk]
+  have : (![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) 0 * (starRingEnd ℂ) ((![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) 1) /
+      ((‖(![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) 0‖^2 + ‖(![(a : ℂ), (b : ℂ)] : Fin 2 → ℂ) 1‖^2 : ℝ) : ℂ) =
+      ((a * b / (a^2 + b^2) : ℝ) : ℂ) := by
+    simp [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb]
+  rw [this]
+  exact ⟨Complex.ofReal_im _, by rw [Complex.ofReal_re]; positivity⟩
+
+/-- The positive part is the set of points all of whose exceptional coordinates are nonnegative
+real. -/
+theorem positiveSurface_eq [ModelHypotheses] : positiveSurface = ⋂ i : Fin 3,
+    (fun s => lineCross (projCharMap (blowupChar i) (blowupChar_admissible i) s)) ⁻¹'
+      {z | z.im = 0 ∧ 0 ≤ z.re} := by
+  ext s
+  simp only [mem_iInter, mem_preimage, mem_ofPred_eq]
+  constructor
+  · intro hs i
+    obtain ⟨a, b, hpos, hmk, _⟩ := hexagon_lines ⟨s, hs⟩
+    obtain ⟨hv, e⟩ := hmk i
+    rw [e]
+    exact lineCross_real (hpos i).1 (hpos i).2.1 hv
+  · intro h
+    have := fun i => exists_real_of_lineCross (h i)
+    choose a b ha hb hv e using this
+    exact mem_hexagon_of_lines s a b ha hb hv e
+
+theorem isClosed_positiveSurface [ModelHypotheses] : IsClosed positiveSurface := by
+  rw [positiveSurface_eq]
+  refine isClosed_iInter fun i => IsClosed.preimage ?_ ?_
+  · exact continuous_lineCross.comp (continuous_projCharMap _)
+  · exact (isClosed_eq Complex.continuous_im continuous_const).inter
+      (isClosed_le continuous_const Complex.continuous_re)
+
+instance compactSpace_hexagon [ModelHypotheses] : CompactSpace Hexagon :=
+  isCompact_iff_compactSpace.mp isClosed_positiveSurface.isCompact
+
+/-- Exceptional coordinates `[aᵢ : bᵢ]` with `a₀a₁a₂ = b₀b₁b₂` are those of a point of the
+divisor. -/
+theorem exists_S_of_lines (a b : Fin 3 → ℝ) (hv : ∀ i, (![(a i : ℂ), (b i : ℂ)] : Fin 2 → ℂ) ≠ 0)
+    (hr : a 0 * a 1 * a 2 = b 0 * b 1 * b 2) :
+    ∃ s : S, ∀ i, projCharMap (blowupChar i) (blowupChar_admissible i) s =
+      Projectivization.mk ℂ _ (hv i) := by
+  have hrc : (a 0 : ℂ) * a 1 * a 2 = b 0 * b 1 * b 2 := by exact_mod_cast hr
+  let A : Fin 3 → ℂ := ![a 0 * a 2, a 0 * b 2, b 0 * b 2]
+  let B : Fin 3 → ℂ := ![b 0 * b 1, a 0 * a 1, a 1 * b 0]
+  let C : Fin 3 → ℂ := ![a 2 * b 1, b 1 * b 2, a 1 * a 2]
+  have hab : ∀ i, (a i : ℂ) ≠ 0 ∨ (b i : ℂ) ≠ 0 := by
+    intro i
+    by_contra hc
+    push Not at hc
+    apply hv i
+    funext j; fin_cases j
+    · simpa using hc.1
+    · simpa using hc.2
+  have hex : A ≠ 0 ∨ B ≠ 0 ∨ C ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    obtain ⟨hA, hB, hC⟩ := hc
+    have A0 := congrFun hA 0; have A1 := congrFun hA 1; have A2 := congrFun hA 2
+    have B0 := congrFun hB 0; have B1 := congrFun hB 1; have B2 := congrFun hB 2
+    simp [A, B] at A0 A1 A2 B0 B1 B2
+    have hab' : ∀ i, a i ≠ 0 ∨ b i ≠ 0 := by
+      intro i; rcases hab i with h | h
+      · left; exact_mod_cast h
+      · right; exact_mod_cast h
+    have h0 := hab' 0; have h1 := hab' 1; have h2 := hab' 2
+    tauto
+  have heq : ∀ (V : Fin 3 → ℂ) (hV : V ≠ 0), (∀ i : Fin 3, V (i+1) * (b i : ℂ) = V (i+2) * (a i : ℂ)) →
+      ∃ s : S, ∀ i, projCharMap (blowupChar i) (blowupChar_admissible i) s =
+        Projectivization.mk ℂ _ (hv i) := by
+    intro V hV hVe
+    let bt : BlowupThree := ⟨(Projectivization.mk ℂ V hV, fun i => Projectivization.mk ℂ _ (hv i)), by
+      intro i
+      rw [rep_mul_rep_eq_iff]
+      simpa using hVe i⟩
+    exact ⟨blowupInv bt, fun i => by
+      show (blowupMap (blowupInv bt)).1.2 i = _
+      rw [blowupMap_blowupInv]⟩
+  rcases hex with hA | hB | hC
+  · exact heq A hA fun i => by fin_cases i <;> simp [A] <;> first | linear_combination hrc | linear_combination -hrc | ring
+  · exact heq B hB fun i => by fin_cases i <;> simp [B] <;> first | linear_combination hrc | linear_combination -hrc | ring
+  · exact heq C hC fun i => by fin_cases i <;> simp [C] <;> first | linear_combination hrc | linear_combination -hrc | ring
+
+/-- The planar hexagon `|X|, |Y|, |Y - X| ≤ 1`. -/
+def hexagonRegion : Set (ℝ × ℝ) := {p | |p.1| ≤ 1 ∧ |p.2| ≤ 1 ∧ |p.2 - p.1| ≤ 1}
+
+/-- For a point of the planar hexagon there is a shift `t` balancing the two triple products. -/
+theorem exists_balance (X Y : ℝ) (hX : |X| ≤ 1) (hY : |Y| ≤ 1) (hXY : |Y - X| ≤ 1) :
+    ∃ t, 0 ≤ X + t ∧ X + t ≤ 1 ∧ 0 ≤ t ∧ t ≤ 1 ∧ 0 ≤ Y + t ∧ Y + t ≤ 1 ∧
+      (X + t) * t * (Y + t) = (1 - (X + t)) * (1 - t) * (1 - (Y + t)) := by
+  rw [abs_le] at hX hY hXY
+  set lo := max 0 (max (-X) (-Y))
+  set hi := min 1 (min (1 - X) (1 - Y))
+  have hlohi : lo ≤ hi := by
+    simp only [lo, hi, max_le_iff, le_min_iff]; refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> linarith
+  let φ : ℝ → ℝ := fun t => (X + t) * t * (Y + t) - (1 - (X + t)) * (1 - t) * (1 - (Y + t))
+  have hφ : Continuous φ := by fun_prop
+  have hlo1 : 0 ≤ lo := le_max_left _ _
+  have hlo2 : -X ≤ lo := le_trans (le_max_left _ _) (le_max_right _ _)
+  have hlo3 : -Y ≤ lo := le_trans (le_max_right _ _) (le_max_right _ _)
+  have hhi1 : hi ≤ 1 := min_le_left _ _
+  have hhi2 : hi ≤ 1 - X := le_trans (min_le_right _ _) (min_le_left _ _)
+  have hhi3 : hi ≤ 1 - Y := le_trans (min_le_right _ _) (min_le_right _ _)
+  have hφlo : φ lo ≤ 0 := by
+    have hz : (X + lo) * lo * (Y + lo) = 0 := by
+      rcases max_choice 0 (max (-X) (-Y)) with h | h
+      · rw [show lo = 0 from h]; ring
+      · rcases max_choice (-X) (-Y) with h' | h'
+        · rw [show lo = -X from h.trans h']; ring
+        · rw [show lo = -Y from h.trans h']; ring
+    simp only [φ, hz]
+    have : 0 ≤ (1 - (X + lo)) * (1 - lo) * (1 - (Y + lo)) :=
+      mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+    linarith
+  have hφhi : 0 ≤ φ hi := by
+    have hz : (1 - (X + hi)) * (1 - hi) * (1 - (Y + hi)) = 0 := by
+      rcases min_choice 1 (min (1 - X) (1 - Y)) with h | h
+      · rw [show hi = 1 from h]; ring
+      · rcases min_choice (1 - X) (1 - Y) with h' | h'
+        · rw [show hi = 1 - X from h.trans h']; ring
+        · rw [show hi = 1 - Y from h.trans h']; ring
+    simp only [φ, hz]
+    have : 0 ≤ (X + hi) * hi * (Y + hi) :=
+      mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+    linarith
+  obtain ⟨t, ⟨ht1, ht2⟩, ht⟩ := intermediate_value_Icc hlohi hφ.continuousOn ⟨hφlo, hφhi⟩
+  refine ⟨t, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, ?_⟩
+  have : φ t = 0 := ht
+  simp only [φ] at this
+  linarith
+
+theorem hexagonCoords_mem (h : Hexagon) : hexagonCoords h.1 ∈ hexagonRegion := by
+  have b := fun i => lam_nonneg i h.1
+  have c := fun i => lam_le_one i h.1
+  simp only [hexagonRegion, hexagonCoords, mem_ofPred_eq, abs_le]
+  have := b 0; have := b 1; have := b 2; have := c 0; have := c 1; have := c 2
+  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
+
+theorem hexagonCoords_surjective [ModelHypotheses] (p : ℝ × ℝ) (hp : p ∈ hexagonRegion) :
+    ∃ h : Hexagon, hexagonCoords h.1 = p := by
+  obtain ⟨hX, hY, hXY⟩ := hp
+  obtain ⟨t, h0, h0', h1, h1', h2, h2', hbal⟩ := exists_balance p.1 p.2 hX hY hXY
+  let l : Fin 3 → ℝ := ![p.1 + t, t, p.2 + t]
+  have hl0 : ∀ i, 0 ≤ l i := by intro i; fin_cases i <;> simpa [l]
+  have hl1 : ∀ i, l i ≤ 1 := by intro i; fin_cases i <;> simpa [l]
+  let a : Fin 3 → ℝ := fun i => Real.sqrt (l i)
+  let b : Fin 3 → ℝ := fun i => Real.sqrt (1 - l i)
+  have hab : ∀ i, a i ^ 2 + b i ^ 2 = 1 := by
+    intro i
+    simp only [a, b, Real.sq_sqrt (hl0 i), Real.sq_sqrt (sub_nonneg.mpr (hl1 i))]; ring
+  have hv : ∀ i, (![(a i : ℂ), (b i : ℂ)] : Fin 2 → ℂ) ≠ 0 := by
+    intro i e
+    have e0 : a i = 0 := by simpa using congrFun e 0
+    have e1 : b i = 0 := by simpa using congrFun e 1
+    have := hab i
+    rw [e0, e1] at this
+    norm_num at this
+  have hr : a 0 * a 1 * a 2 = b 0 * b 1 * b 2 := by
+    simp only [a, b]
+    rw [← Real.sqrt_mul (hl0 0), ← Real.sqrt_mul (mul_nonneg (hl0 0) (hl0 1)),
+      ← Real.sqrt_mul (sub_nonneg.mpr (hl1 0)),
+      ← Real.sqrt_mul (mul_nonneg (sub_nonneg.mpr (hl1 0)) (sub_nonneg.mpr (hl1 1)))]
+    congr 1
+    try simpa [l] using hbal
+  obtain ⟨s, hs⟩ := exists_S_of_lines a b hv hr
+  have hsH : s ∈ positiveSurface :=
+    mem_hexagon_of_lines s a b (fun i => Real.sqrt_nonneg _) (fun i => Real.sqrt_nonneg _) hv hs
+  refine ⟨⟨s, hsH⟩, ?_⟩
+  have hlam : ∀ i, lam i s = l i := by
+    intro i
+    unfold lam
+    rw [hs i, lineRatio_real (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), hab i, div_one]
+    exact Real.sq_sqrt (hl0 i)
+  simp only [hexagonCoords, hlam]
+  ext <;> simp [l]
+
+/-- The positive part is homeomorphic to the planar hexagon. -/
+def hexagonHomeo [ModelHypotheses] : Hexagon ≃ₜ hexagonRegion :=
+  @Continuous.homeoOfEquivCompactToT2 _ _ _ _ _ _
+    (Equiv.ofBijective (fun h => ⟨hexagonCoords h.1, hexagonCoords_mem h⟩)
+      ⟨fun h h' e => hexagonCoords_injective (congrArg Subtype.val e),
+       fun p => by
+        obtain ⟨h, hh⟩ := hexagonCoords_surjective p.1 p.2
+        exact ⟨h, Subtype.ext hh⟩⟩)
+    (by
+      refine Continuous.subtype_mk ?_ _
+      exact (((continuous_lam 0).sub (continuous_lam 1)).prodMk
+        ((continuous_lam 2).sub (continuous_lam 1))).comp continuous_subtype_val)
+
+theorem hexagonHomeo_apply [ModelHypotheses] (h : Hexagon) : (hexagonHomeo h).1 = hexagonCoords h.1 := rfl
+
+/-- On a cone containing `(0,0,1)`, a set of vanishing rays contains a boundary ray exactly when two
+of the exceptional coordinates take the values `[0 : 1]` and `[1 : 0]`. -/
+theorem cone_boundary_iff_lines (σ : Tri) (i₀ : Fin 3) (h : ray σ i₀ = ![0,0,1]) :
+    ∀ z : Fin 3 → Bool, z i₀ = true →
+      ((∃ (k : Fin 6) (l : Fin 3), z l = true ∧ ray σ l = bray k) ↔
+        ∃ i j : Fin 3, i ≠ j ∧
+          (∃ l, z l = true ∧ ∃ m, pair (blowupChar i m) (ray σ l) < pair (blowupChar i 0) (ray σ l)) ∧
+          (∃ l, z l = true ∧ ∃ m, pair (blowupChar j m) (ray σ l) < pair (blowupChar j 1) (ray σ l))) := by
+  rcases ray_eq_v0_cases σ i₀ h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+    ⟨rfl, rfl⟩ <;> decide
+
+theorem lam_eq_zero_iff (i : Fin 3) (s : S) :
+    lam i s = 0 ↔ (projCharMap (blowupChar i) (blowupChar_admissible i) s).rep 0 = 0 := by
+  unfold lam lineRatio
+  rw [div_eq_zero_iff, or_iff_left (sq_add_sq_pos (Projectivization.rep_nonzero _)).ne']
+  simp
+
+theorem lam_eq_one_iff (i : Fin 3) (s : S) :
+    lam i s = 1 ↔ (projCharMap (blowupChar i) (blowupChar_admissible i) s).rep 1 = 0 := by
+  unfold lam lineRatio
+  rw [div_eq_one_iff_eq (sq_add_sq_pos (Projectivization.rep_nonzero _)).ne']
+  constructor
+  · intro e; have : ‖(projCharMap (blowupChar i) (blowupChar_admissible i) s).rep 1‖ ^ 2 = 0 := by linarith
+    simpa using this
+  · intro e; simp [e]
+
+/-- A point of the divisor lies on a boundary curve exactly when two exceptional ratios take the
+values `0` and `1`. -/
+theorem mem_boundary_iff_lam (s : S) :
+    (∃ k, s ∈ boundaryCurve k) ↔ ∃ i j : Fin 3, i ≠ j ∧ lam i s = 0 ∧ lam j s = 1 := by
+  set p := Quotient.out s.1
+  have hp : ![0,0,1] ∈ zeroRays p := by rw [zeroRays_out]; exact s.2
+  obtain ⟨i₀, hi0, hi⟩ := hp
+  have key := cone_boundary_iff_lines p.1 i₀ hi (fun l => decide (p.2 l = 0)) (by simpa using hi0)
+  have hZ : ∀ v, v ∈ zeroRaySet s.1 ↔ ∃ l, decide (p.2 l = 0) = true ∧ ray p.1 l = v := by
+    intro v; rw [← zeroRays_out]; simp only [decide_eq_true_eq]; rfl
+  have hnotmin : ∀ (i : Fin 3) (κ : Fin 2), ¬ IsMinIndex (blowupChar i) (zeroRaySet s.1) κ ↔
+      ∃ l, decide (p.2 l = 0) = true ∧ ∃ m, pair (blowupChar i m) (ray p.1 l) <
+        pair (blowupChar i κ) (ray p.1 l) := by
+    intro i κ
+    unfold IsMinIndex
+    push Not
+    constructor
+    · rintro ⟨v, hv, m, hm⟩
+      obtain ⟨l, hl, rfl⟩ := (hZ v).mp hv
+      exact ⟨l, hl, m, hm⟩
+    · rintro ⟨l, hl, m, hm⟩
+      exact ⟨_, (hZ _).mpr ⟨l, hl, rfl⟩, m, hm⟩
+  have hl0 : ∀ i, lam i s = 0 ↔ ∃ l, decide (p.2 l = 0) = true ∧ ∃ m, pair (blowupChar i m) (ray p.1 l) <
+        pair (blowupChar i 0) (ray p.1 l) := by
+    intro i
+    rw [lam_eq_zero_iff, ← hnotmin, ← projCharMap_rep_ne_zero_iff (blowupChar_admissible i), not_not]
+  have hl1 : ∀ i, lam i s = 1 ↔ ∃ l, decide (p.2 l = 0) = true ∧ ∃ m, pair (blowupChar i m) (ray p.1 l) <
+        pair (blowupChar i 1) (ray p.1 l) := by
+    intro i
+    rw [lam_eq_one_iff, ← hnotmin, ← projCharMap_rep_ne_zero_iff (blowupChar_admissible i), not_not]
+  have hbd : (∃ k, s ∈ boundaryCurve k) ↔ ∃ (k : Fin 6) (l : Fin 3), decide (p.2 l = 0) = true ∧
+      ray p.1 l = bray k := by
+    constructor
+    · rintro ⟨k, hk⟩
+      obtain ⟨l, hl, e⟩ := (hZ _).mp hk
+      exact ⟨k, l, hl, e⟩
+    · rintro ⟨k, l, hl, e⟩
+      exact ⟨k, (hZ _).mpr ⟨l, hl, e⟩⟩
+  rw [hbd, key]
+  simp only [hl0, hl1]
+
+/-! ### The planar hexagon is a disc -/
+
+/-- The gauge `max(|X|, |Y|, |Y - X|)` of the planar hexagon. -/
+def hexGauge (p : ℝ × ℝ) : ℝ := max (max |p.1| |p.2|) |p.2 - p.1|
+
+theorem norm_prod_eq (p : ℝ × ℝ) : ‖p‖ = max |p.1| |p.2| := by
+  rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]
+
+theorem norm_le_hexGauge (p : ℝ × ℝ) : ‖p‖ ≤ hexGauge p := by
+  rw [norm_prod_eq]; exact le_max_left _ _
+
+theorem hexGauge_le (p : ℝ × ℝ) : hexGauge p ≤ 2 * ‖p‖ := by
+  rw [norm_prod_eq]
+  unfold hexGauge
+  have h1 := le_max_left |p.1| |p.2|
+  have h2 := le_max_right |p.1| |p.2|
+  have h3 : |p.2 - p.1| ≤ |p.2| + |p.1| := abs_sub _ _
+  have h0 : 0 ≤ max |p.1| |p.2| := le_trans (abs_nonneg _) h1
+  exact max_le (max_le (by linarith) (by linarith)) (by linarith)
+
+theorem hexGauge_smul {c : ℝ} (hc : 0 ≤ c) (p : ℝ × ℝ) : hexGauge (c • p) = c * hexGauge p := by
+  unfold hexGauge
+  simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, ← mul_sub, abs_mul, abs_of_nonneg hc]
+  rw [mul_max_of_nonneg _ _ hc, mul_max_of_nonneg _ _ hc]
+
+theorem continuous_hexGauge : Continuous hexGauge := by unfold hexGauge; fun_prop
+
+theorem hexGauge_pos {p : ℝ × ℝ} (hp : p ≠ 0) : 0 < hexGauge p :=
+  lt_of_lt_of_le (norm_pos_iff.mpr hp) (norm_le_hexGauge p)
+
+/-- The radial map of the planar hexagon onto the square `max(|X|,|Y|) ≤ 1`. -/
+def hexRadial (p : ℝ × ℝ) : ℝ × ℝ := (hexGauge p / ‖p‖) • p
+
+/-- Its inverse. -/
+def hexRadialInv (q : ℝ × ℝ) : ℝ × ℝ := (‖q‖ / hexGauge q) • q
+
+theorem norm_hexRadial (p : ℝ × ℝ) : ‖hexRadial p‖ = hexGauge p := by
+  by_cases hp : p = 0
+  · subst hp; simp [hexRadial, hexGauge]
+  · unfold hexRadial
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg (le_trans (norm_nonneg _)
+      (norm_le_hexGauge p)) (norm_nonneg _)), div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hp)]
+
+theorem hexRadialInv_hexRadial (p : ℝ × ℝ) : hexRadialInv (hexRadial p) = p := by
+  by_cases hp : p = 0
+  · subst hp; simp [hexRadial, hexRadialInv]
+  · have hn := norm_pos_iff.mpr hp
+    have hg := hexGauge_pos hp
+    unfold hexRadialInv
+    rw [norm_hexRadial]
+    unfold hexRadial
+    rw [hexGauge_smul (div_nonneg hg.le hn.le), smul_smul]
+    rw [show hexGauge p / (hexGauge p / ‖p‖ * hexGauge p) * (hexGauge p / ‖p‖) = 1 by
+      field_simp]
+    exact one_smul _ _
+
+theorem hexRadial_hexRadialInv (q : ℝ × ℝ) : hexRadial (hexRadialInv q) = q := by
+  by_cases hq : q = 0
+  · subst hq; simp [hexRadial, hexRadialInv]
+  · have hn := norm_pos_iff.mpr hq
+    have hg := hexGauge_pos hq
+    unfold hexRadial hexRadialInv
+    rw [hexGauge_smul (div_nonneg hn.le hg.le), norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (div_nonneg hn.le hg.le), smul_smul]
+    rw [show ‖q‖ / hexGauge q * hexGauge q / (‖q‖ / hexGauge q * ‖q‖) * (‖q‖ / hexGauge q) = 1 by
+      field_simp]
+    exact one_smul _ _
+
+theorem continuous_hexRadial : Continuous hexRadial := by
+  refine continuous_iff_continuousAt.mpr fun p => ?_
+  by_cases hp : p = 0
+  · subst hp
+    rw [Metric.continuousAt_iff]
+    intro ε hε
+    refine ⟨ε / 2, half_pos hε, fun {x} hx => ?_⟩
+    rw [dist_zero_right] at hx
+    rw [show hexRadial 0 = 0 by simp [hexRadial], dist_zero_right, norm_hexRadial]
+    linarith [hexGauge_le x]
+  · exact (continuous_hexGauge.continuousAt.div continuous_norm.continuousAt
+      (norm_ne_zero_iff.mpr hp)).smul continuousAt_id
+
+theorem hexagonRegion_eq : hexagonRegion = {p | hexGauge p ≤ 1} := by
+  ext p
+  simp only [hexagonRegion, hexGauge, mem_ofPred_eq, max_le_iff]
+  tauto
+
+theorem isCompact_hexagonRegion : IsCompact hexagonRegion := by
+  rw [hexagonRegion_eq]
+  refine Metric.isCompact_of_isClosed_isBounded (isClosed_le continuous_hexGauge continuous_const) ?_
+  refine (Metric.isBounded_closedBall (x := (0 : ℝ × ℝ)) (r := 1)).subset fun p hp => ?_
+  rw [Metric.mem_closedBall, dist_zero_right]
+  exact le_trans (norm_le_hexGauge p) hp
+
+/-- The planar hexagon is homeomorphic to the unit ball of `ℝ × ℝ`, its boundary going to the
+unit sphere. -/
+theorem hexGauge_le_one_of_mem {p : ℝ × ℝ} (hp : p ∈ hexagonRegion) : hexGauge p ≤ 1 := by
+  rw [hexagonRegion_eq] at hp; exact hp
+
+def hexagonDiscEquiv : hexagonRegion ≃ Metric.closedBall (0 : ℝ × ℝ) 1 where
+  toFun p := ⟨hexRadial p.1, by
+    rw [Metric.mem_closedBall, dist_zero_right, norm_hexRadial]
+    exact hexGauge_le_one_of_mem p.2⟩
+  invFun q := ⟨hexRadialInv q.1, by
+    rw [hexagonRegion_eq]
+    show hexGauge (hexRadialInv q.1) ≤ 1
+    have := q.2
+    rw [Metric.mem_closedBall, dist_zero_right] at this
+    rw [← norm_hexRadial, hexRadial_hexRadialInv]; exact this⟩
+  left_inv p := Subtype.ext (hexRadialInv_hexRadial p.1)
+  right_inv q := Subtype.ext (hexRadial_hexRadialInv q.1)
+
+instance compactSpace_hexagonRegion : CompactSpace hexagonRegion :=
+  isCompact_iff_compactSpace.mp isCompact_hexagonRegion
+
+def hexagonDiscHomeo : hexagonRegion ≃ₜ Metric.closedBall (0 : ℝ × ℝ) 1 :=
+  Continuous.homeoOfEquivCompactToT2 (f := hexagonDiscEquiv)
+    ((continuous_hexRadial.comp continuous_subtype_val).subtype_mk _)
+
+theorem norm_hexagonDiscHomeo (p : hexagonRegion) : ‖(hexagonDiscHomeo p).1‖ = hexGauge p.1 :=
+  norm_hexRadial p.1
+
+theorem hexagon_disc [ModelHypotheses] : Nonempty (Hexagon ≃ₜ Metric.closedBall (0 : ℝ × ℝ) 1) :=
+  ⟨hexagonHomeo.trans hexagonDiscHomeo⟩
+
+theorem abs_sub_eq_one_iff {a b : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1) (hb : 0 ≤ b) (hb' : b ≤ 1) :
+    |a - b| = 1 ↔ (a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0) := by
+  constructor
+  · intro h
+    rcases abs_eq (zero_le_one) |>.mp h with h | h
+    · right; constructor <;> linarith
+    · left; constructor <;> linarith
+  · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> norm_num
+
+theorem hexagon_boundary_disc [ModelHypotheses] :
+  ∃ e : Hexagon ≃ₜ Metric.closedBall (0 : ℝ × ℝ) 1, ∀ h, h∈boundaryHex ↔ ‖(e h).1‖=1 := by
+  refine ⟨hexagonHomeo.trans hexagonDiscHomeo, fun h => ?_⟩
+  rw [Homeomorph.trans_apply, norm_hexagonDiscHomeo, hexagonHomeo_apply]
+  show (∃ k, h.1 ∈ boundaryCurve k) ↔ _
+  rw [mem_boundary_iff_lam]
+  have b := fun i => lam_nonneg i h.1
+  have c := fun i => lam_le_one i h.1
+  have hle : hexGauge (hexagonCoords h.1) ≤ 1 := hexGauge_le_one_of_mem (hexagonCoords_mem h)
+  have e01 := abs_sub_eq_one_iff (b 0) (c 0) (b 1) (c 1)
+  have e21 := abs_sub_eq_one_iff (b 2) (c 2) (b 1) (c 1)
+  have e20 := abs_sub_eq_one_iff (b 2) (c 2) (b 0) (c 0)
+  have hg : hexGauge (hexagonCoords h.1) = 1 ↔
+      |lam 0 h.1 - lam 1 h.1| = 1 ∨ |lam 2 h.1 - lam 1 h.1| = 1 ∨ |lam 2 h.1 - lam 0 h.1| = 1 := by
+    have h1 : |lam 0 h.1 - lam 1 h.1| ≤ 1 := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hle
+    have h2 : |lam 2 h.1 - lam 1 h.1| ≤ 1 := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hle
+    have h3 : |lam 2 h.1 - lam 1 h.1 - (lam 0 h.1 - lam 1 h.1)| ≤ 1 := le_trans (le_max_right _ _) hle
+    have h3' : lam 2 h.1 - lam 1 h.1 - (lam 0 h.1 - lam 1 h.1) = lam 2 h.1 - lam 0 h.1 := by ring
+    rw [h3'] at h3
+    unfold hexGauge hexagonCoords
+    simp only
+    rw [h3']
+    constructor
+    · intro e
+      rcases le_total (max |lam 0 h.1 - lam 1 h.1| |lam 2 h.1 - lam 1 h.1|) |lam 2 h.1 - lam 0 h.1| with hm | hm
+      · rw [max_eq_right hm] at e; exact Or.inr (Or.inr e)
+      · rw [max_eq_left hm] at e
+        rcases le_total |lam 0 h.1 - lam 1 h.1| |lam 2 h.1 - lam 1 h.1| with hm' | hm'
+        · rw [max_eq_right hm'] at e; exact Or.inr (Or.inl e)
+        · rw [max_eq_left hm'] at e; exact Or.inl e
+    · rintro (e | e | e)
+      · exact le_antisymm (max_le (max_le h1 h2) h3) (e ▸ le_trans (le_max_left _ _) (le_max_left _ _))
+      · exact le_antisymm (max_le (max_le h1 h2) h3) (e ▸ le_trans (le_max_right _ _) (le_max_left _ _))
+      · exact le_antisymm (max_le (max_le h1 h2) h3) (e ▸ le_max_right _ _)
+  rw [hg, e01, e21, e20]
+  constructor
+  · rintro ⟨i, j, hij, hi, hj⟩
+    fin_cases i <;> fin_cases j <;> simp_all
+  · rintro ((⟨h0, h1⟩ | ⟨h0, h1⟩) | (⟨h0, h1⟩ | ⟨h0, h1⟩) | (⟨h0, h1⟩ | ⟨h0, h1⟩))
+    · exact ⟨0, 1, by decide, h0, h1⟩
+    · exact ⟨1, 0, by decide, h1, h0⟩
+    · exact ⟨2, 1, by decide, h0, h1⟩
+    · exact ⟨1, 2, by decide, h1, h0⟩
+    · exact ⟨2, 0, by decide, h0, h1⟩
+    · exact ⟨0, 2, by decide, h1, h0⟩
+
 end Geometry.Toric.A2
