@@ -72,6 +72,10 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B399 | N40f | `3d1839c8` | `EquivariantQuotientGeometry.quotient_locallyContractible` | same | within bounds |
 | B396 | N40c | `3957d23c` | `EquivariantQuotientGeometry.{averagedMetric, averagedMetric_dist, averagedMetric_topology}` | same | within bounds |
 | B397 | N40d | `c74254ef` | `EquivariantQuotientGeometry.{orbitMetric, orbitMetric_dist, orbitMetric_topology}` | same | within bounds |
+| B364–B369 | N38a, N38d, N38e, N38f, N38n, N38o | `2adf1111` | `Center.Native.FinitePoint.Charts.{point, point_values, action_faithful, action_isometry, action_smooth, action_orientation, closed_projection_square, closed_t2, base_t2, generator_fixed}` (one commit: six short boundaries) | `lake.sh build Center.Native.FinitePointCharts`: `Build completed successfully` | within bounds |
+| B371–B372 | N38b, N38c | `05677093` | `Center.Native.FinitePoint.Charts.{factor, factor_nat, stabilizerEquiv, stabilizerEquiv_val, torusAction_factor}` | same | within bounds |
+| B373–B375 | N38g, N38h, N38i | `19788823` | `Center.Native.FinitePoint.Charts.{Radius, disc, basePoint, baseDisc, baseDisc_center, radius_cofinal, discAction, discAction_val, discContinuous, ChartSource, Neighborhood, chart, chart_mk, chart_projection}` | same | within bounds |
+| B376–B381 | N38j, N01i, N01j, N38k, N38l, N38m | `0a7a3f8c` | `Center.Native.FinitePoint.Charts.{Fibre, centralSubset, centralFibreHomeo, centralFibreHomeo_val, fibreHomeo, fibreHomeo_orbit, fibreInclusion, centralInclusion, centralInclusion_mk, central_square, baseDisc_mono, shrink, chartShrink, shrinking_square, chartShrink_mk, punctured_regular}` | same | within bounds |
 | B141 | N17 | `71385d7c` | `CyclicIntegralAlgebra.{matrix_index, gram_det, mixed_gram_det, scaled_perfect_index, scaled_perfect_mixed_index, pairing_obstructs, odd_square_obstructs, index_two_line, matrix_range_representation}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
@@ -100,6 +104,24 @@ Implementation notes:
 - B012: `OrientedManifold.lean` does not yet import `Lib.AlgebraicTopology.CellularCohomology.FreeAction`
   (recorded in its final import list; the file is created by N10h/B102). The import will be added
   when that file exists.
+- B364: `Center/Native/FinitePointCharts.lean` imports `Center.Native.FinitePointQuotients` in place of the
+  recorded `Center.Native.FinitePointCohomology` (blocked by R2/R3; the file does not exist). The
+  carrier of `baseDisc i r` is `(↑) '' (baseMk '' disc)` (equal to the recorded image of the composite).
+  The chart (N38h) is built directly from `closedLocalTriv` of RegularFibre.lean rather than through
+  `StabilizerNeighborhood.chart`. `action_smooth` uses the real-analytic structure
+  `IsManifold 𝓘(ℝ, ℂ) ω ℍ` declared as an instance in the file (`upperHalfPlane_isManifold_real`).
+  Helpers (same file): `point_zero_coe`, `point_one_coe`, `action_induction`, `contMDiff_real_of_complex`,
+  `sl_smul_eq_gl_smul`, `mfderiv_eq_fderiv_ofComplex`, `det_fderiv_sl_smul`, `det_comp_pos`,
+  `base_locallyCompact`, `gen`, `gen_pow_order`, `gen_smul_point`, `factor_apply`, `factor_ofAdd_one`,
+  `factor_mem_stabilizer`, `gen_pow_ne_one`, `c₁_gt_one`, `t₁_sq`, `factor_injective`,
+  `point_zero_mem_closedTile`, `point_one_mem_closedTile`, `gen_pow_inv`, `exists_pow_of_mem_stabilizer`,
+  `factor_surjective_stabilizer`, `cyclicAction_ofAdd_one`, `torusAction_gen_pow`, `mem_disc_iff`,
+  `point_mem_disc`, `mem_baseDisc`, `continuous_baseCoe`, `factor_smul_mem_disc`, `sourceMk`,
+  `exists_of_closedLocalTriv_eq`, `closedLocalTriv_disc_smul`, `chartMap` (+ `_mk`, `_continuous`,
+  `_injective`, `_isOpenMap`, `_range`, `_isOpenEmbedding`), `mem_stabilizer_of_smul_mem_disc`, `chart_val`,
+  `exists_factor_smul_of_baseMk_eq`, `mem_centralSubset_of_chart_mem`, `chart_centralSubset_mem`,
+  `fibreAt_point_mem_fibre`, `fibreAt_point_cyclicAction`, `fibreMap` (+ `_orbit`, `_continuous`,
+  `_injective`, `_surjective`), `disc_mono`, `gen_pow_smul_eq_self`.
 - B014: `Center/Native/FinitePointQuotients.lean` imports `Lib.Topology.Covering.FiniteQuotientGeometry`
   (not in its recorded import list, but N03b's recorded dependency `finiteFreeCover` lives there; no
   signature or visibility changes, isolation respected).
