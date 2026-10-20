@@ -11,6 +11,7 @@ import Lib.Geometry.Toric.A2.Collapse
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Normalization
 import Lib.Geometry.Toric.A2.PolarSurface
+import Lib.AlgebraicTopology.Hurewicz.PrismOperator.CrossProductPoint
 
 /-!
 # Good pairs and natural relative quotients
@@ -1037,5 +1038,135 @@ def collapseRelativeEquiv [ModelHypotheses] (n : ℕ) : HR (collapse ⁻¹' doub
 
 theorem collapseRelativeEquiv_map [ModelHypotheses] (n : ℕ) :
   (collapseRelativeEquiv n).toLinearMap = relativeMap collapse (collapse ⁻¹' doubleLocus) doubleLocus (by intro x hx; exact hx) n := rfl
+
+/-! ### The polygon chain -/
+
+section PolygonChain
+
+variable [ModelHypotheses]
+
+/-- The unit interval as a path. -/
+def unitPath : Path (0 : unitInterval) 1 where
+  toFun := id
+  continuous_toFun := continuous_id
+  source' := rfl
+  target' := rfl
+
+/-- The centre of the polygon. -/
+def hexCenter : Hexagon :=
+  hexagonHomeo.symm ⟨(0, 0), by rw [mem_hexagonRegion_iff]; simp [hexGauge]⟩
+
+theorem hexScale_mem (s : unitInterval) (h : Hexagon) :
+    (1 - s.1) • (hexagonHomeo h).1 ∈ hexagonRegion := by
+  rw [mem_hexagonRegion_iff, hexGauge_smul (sub_nonneg.mpr s.2.2)]
+  have := hexGauge_le_one_of_mem (hexagonHomeo h).2
+  have := le_trans (norm_nonneg _) (norm_le_hexGauge (hexagonHomeo h).1)
+  nlinarith [s.2.1, s.2.2]
+
+/-- The radial contraction of the polygon onto its centre. -/
+def hexScale : C(unitInterval × Hexagon, Hexagon) :=
+  ⟨fun p => hexagonHomeo.symm ⟨_, hexScale_mem p.1 p.2⟩, by
+    refine hexagonHomeo.symm.continuous.comp (Continuous.subtype_mk ?_ _)
+    exact ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+      (continuous_subtype_val.comp (hexagonHomeo.continuous.comp continuous_snd)))⟩
+
+theorem hexScale_zero : hexScale.comp (SingularHomology.crossInsertLeft 0) = ContinuousMap.id Hexagon := by
+  ext1 h
+  show hexagonHomeo.symm ⟨(1 - (0 : ℝ)) • (hexagonHomeo h).1, _⟩ = h
+  simp only [sub_zero, one_smul, Subtype.coe_eta, Homeomorph.symm_apply_apply]
+
+theorem hexScale_one : hexScale.comp (SingularHomology.crossInsertLeft 1) = ContinuousMap.const Hexagon hexCenter := by
+  ext1 h
+  show hexagonHomeo.symm ⟨(1 - (1 : ℝ)) • (hexagonHomeo h).1, _⟩ = hexCenter
+  simp only [sub_self, zero_smul]
+  rfl
+
+/-- The cone from the centre over the `k`-th edge. -/
+def edgeCone (k : Fin 6) : Chains Hexagon 2 :=
+  inducedChain hexScale 2 (SingularHomology.crossProductEdge unitInterval Hexagon 1
+    (pathChain unitPath) (simplexChain Hexagon 1 (hexagonEdge k)))
+
+/-- The radial segment from a point to the centre. -/
+def hexSegment (h : Hexagon) : Chains Hexagon 1 :=
+  inducedChain (hexScale.comp (SingularHomology.crossInsertRight h)) 1 (pathChain unitPath)
+
+/-- The endpoints of the edges. -/
+def edgeStart (k : Fin 6) : Hexagon := hexagonEdge k (stdSimplex.vertex (S := ℝ) (0 : Fin 2))
+def edgeEnd (k : Fin 6) : Hexagon := hexagonEdge k (stdSimplex.vertex (S := ℝ) (1 : Fin 2))
+
+theorem edge_boundary (k : Fin 6) :
+    ((singularComplex Hexagon).d 1 0).hom (simplexChain Hexagon 1 (hexagonEdge k)) =
+      pointChain (edgeEnd k) - pointChain (edgeStart k) := by
+  show boundaryOne Hexagon _ = _
+  rw [boundaryOne_simplex]
+  congr 1
+  · congr 1; ext1 x; simp [edgeEnd]
+  · congr 1; ext1 x; simp [edgeStart]
+
+theorem edgeCone_boundary (k : Fin 6) :
+    ((singularComplex Hexagon).d 2 1).hom (edgeCone k) =
+      simplexChain Hexagon 1 (ContinuousMap.const _ hexCenter) - simplexChain Hexagon 1 (hexagonEdge k) -
+        (hexSegment (edgeEnd k) - hexSegment (edgeStart k)) := by
+  have hp : boundaryOne unitInterval (pathChain unitPath) = pointChain 1 - pointChain 0 :=
+    boundaryOne_pathChain unitPath
+  rw [edgeCone, ← inducedChain_boundary, SingularHomology.crossProductEdge_boundary 0]
+  have hd : ((singularComplex unitInterval).d 1 0).hom (pathChain unitPath) = pointChain 1 - pointChain 0 := hp
+  rw [hd, edge_boundary]
+  simp only [map_sub, LinearMap.sub_apply, SingularHomology.crossProductZeroLeft_pointChain,
+    Hurewicz.DegreeTwo.crossProductEdge_point_right]
+  have e1 : inducedChain hexScale 1 (inducedChain (SingularHomology.crossInsertLeft 1) (0 + 1)
+      (simplexChain Hexagon 1 (hexagonEdge k))) = simplexChain Hexagon 1 (ContinuousMap.const _ hexCenter) := by
+    show inducedChain hexScale 1 (inducedChain (SingularHomology.crossInsertLeft 1) 1 _) = _
+    rw [← LinearMap.comp_apply, ← inducedChain_comp, hexScale_one, inducedChain_simplex]
+    rfl
+  have e0 : inducedChain hexScale 1 (inducedChain (SingularHomology.crossInsertLeft 0) (0 + 1)
+      (simplexChain Hexagon 1 (hexagonEdge k))) = simplexChain Hexagon 1 (hexagonEdge k) := by
+    show inducedChain hexScale 1 (inducedChain (SingularHomology.crossInsertLeft 0) 1 _) = _
+    rw [← LinearMap.comp_apply, ← inducedChain_comp, hexScale_zero, inducedChain_simplex]
+    rfl
+  have hs : ∀ h : Hexagon, inducedChain hexScale 1 (inducedChain (SingularHomology.crossInsertRight h) 1
+      (pathChain unitPath)) = hexSegment h := fun h => by
+    rw [hexSegment, ← LinearMap.comp_apply, ← inducedChain_comp]
+  rw [e1, e0, hs, hs]
+
+/-- The polygon chain: the signed cones over the six edges. -/
+def polygonChainDef : Chains Hexagon 2 := -∑ k : Fin 6, (-1 : ℤ) ^ (k.1 + 1) • edgeCone k
+
+theorem edgeEnd_eq_vertex (k : Fin 6) : (edgeEnd k).1 = vertexPt (curveSouth k) := by
+  have : (edgeEnd k).1 = (boundaryParam k (projectiveSouth 0)).1 := by
+    show (boundaryParam k _).1 = _
+    congr 2
+  rw [this, boundaryParam_val, curveMap_south, curveSouthPt_zero]
+
+theorem edgeStart_eq_vertex (k : Fin 6) : (edgeStart k).1 = vertexPt (curveNorth k) := by
+  have : (edgeStart k).1 = (boundaryParam k (projectiveNorth 0)).1 := by
+    show (boundaryParam k _).1 = _
+    congr 2
+  rw [this, boundaryParam_val, curveMap_north, curveNorthPt_zero]
+
+theorem edge_vertices :
+    edgeEnd 0 = edgeEnd 1 ∧ edgeStart 1 = edgeStart 2 ∧ edgeEnd 2 = edgeEnd 3 ∧
+      edgeStart 3 = edgeStart 4 ∧ edgeEnd 4 = edgeEnd 5 ∧ edgeStart 5 = edgeStart 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> apply Subtype.ext <;> apply Subtype.ext <;>
+    simp only [edgeEnd_eq_vertex, edgeStart_eq_vertex] <;> rfl
+
+theorem polygonChainDef_boundary :
+    ((singularComplex Hexagon).d 2 1).hom polygonChainDef =
+      ∑ k : Fin 6, (-1 : ℤ) ^ (k.1 + 1) • simplexChain Hexagon 1 (hexagonEdge k) := by
+  obtain ⟨h01, h12, h23, h34, h45, h50⟩ := edge_vertices
+  rw [polygonChainDef, map_neg, map_sum]
+  simp only [map_zsmul, edgeCone_boundary]
+  simp only [Fin.sum_univ_six, Fin.val_zero, Fin.val_one, Fin.val_two]
+  rw [← h01, ← h12, ← h23, ← h34, ← h45, ← h50]
+  norm_num
+  abel
+
+end PolygonChain
+
+def polygonChain [ModelHypotheses] : SingularChains.Chains Hexagon 2 := polygonChainDef
+theorem polygonChain_boundary [ModelHypotheses] :
+  ((SingularChains.singularComplex Hexagon).d 2 1).hom polygonChain =
+    ∑ k : Fin 6, (-1:ℤ)^(k.1+1) • SingularChains.simplexChain Hexagon 1 (hexagonEdge k) :=
+  polygonChainDef_boundary
 
 end Geometry.Toric.A2

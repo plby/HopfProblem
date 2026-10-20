@@ -683,3 +683,16 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   (8807 jobs)`; probe `scratch/probe_N15.lean`, 3 `#print axioms` lines within
   `[propext, Classical.choice, Quot.sound]` (`scratch/b15.log`).
 
+### B12 (continued) — `polygonChain`, `polygonChain_boundary` (now 38 of 39)
+
+- `polygonChain` is `-∑ₖ (-1)^(k+1) [cone from the centre over the k-th edge]`, the cone being the
+  radial contraction of the polygon (in hexagon coordinates) applied to `I × edgeₖ`
+  (`crossProductEdge`). Its boundary: each cone contributes the constant edge at the centre (the
+  signs sum to zero), minus the edge, and the radial segments at the end points; the end points of the
+  edges are the cone vertices `vertexPt (curveSouth k)`, `vertexPt (curveNorth k)`
+  (`curveNorth = ![5,1,1,3,3,5]`, `curveSouth = ![0,0,2,2,4,4]`), so the segments telescope.
+- Still deferred: `polygonChain_baseClass`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.DoubleHomology` (all dependants) — `Build
+  completed successfully (8807 jobs)`; probe of the two outputs within the standard axioms
+  (`scratch/b12b.log`).
+

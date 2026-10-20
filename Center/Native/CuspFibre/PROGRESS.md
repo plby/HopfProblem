@@ -52,9 +52,9 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   titled 'identify the positive part of the divisor with a disc').
 - N11 `Lib/Geometry/Toric/A2/Collapse.lean` — all 12 outputs (commit titled 'construct the
   collapse of the nearby torus onto the central fibre').
-- N12 `Lib/Geometry/Toric/A2/RelativePairs.lean` — PARTIAL, 36 of 39 (commits 146634d4,
-  abd26dc7); deferred: `polygonChain`, `polygonChain_boundary`, `polygonChain_baseClass` (the
-  singular cone over the six non-affine edges and its class in `H₂(T_B)`).
+- N12 `Lib/Geometry/Toric/A2/RelativePairs.lean` — PARTIAL, 38 of 39 (commits 146634d4,
+  abd26dc7, and the one titled 'cone the polygon over its six edges'); deferred:
+  `polygonChain_baseClass` (the class of the polygon in `H₂(T_B)` against `productTorusTopClass 2`).
 - N13 `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` — all 17 outputs (commit
   titled 'compute the relative homology of the cylinder over a compact space').
 - N14 `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` — PARTIAL, 12 of 15 (commit
