@@ -36,6 +36,23 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B016 | N03d | `427d3851` | `Center.Native.FinitePoint.space_connected` | same | within bounds |
 | B017 | N03e | `49c7ad34` | `Center.Native.FinitePoint.Manifolds.{torusAtlas, torusSmooth, spaceAtlas, spaceSmooth, spaceSecondCountable, spaceT2}` | `lake.sh build Center.Native.FinitePointManifolds`: `Build completed successfully (8817 jobs).` | within bounds |
 | B018 | N03f | — | **returned** (R2) | — | — |
+| B019 | N04a | `5bce13c2` | `CyclicIntegralAlgebra.{primitiveCharacterEquiv, primitiveCharacterEquiv_symm}` | `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra`: `Build completed successfully (2404 jobs).` | within bounds |
+| B020 | N04b | `5bce13c2` | `CyclicIntegralAlgebra.primitiveCharacterEquiv_fst` | same | within bounds |
+| B021 | N04c | `5bce13c2` | `CyclicIntegralAlgebra.primitiveCharacterEquiv_snd` | same | within bounds |
+| B022 | N04d | `432e7022` | `AffineCyclicQuotient.{Datum, charge, charge_apply, KernelTorus, splitting, splitting_fst, splitting_snd}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8800 jobs).` | within bounds |
+| B023 | N04e | `e369bc67` | `SingularIntegralCohomology.{torusMap, affineTorusMap}`, `AffineCyclicQuotient.{linearPart, linearPart_apply, generator, generator_apply, splitting_generator}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8800 jobs).` | within bounds |
+| B024 | N04f | `7b2fdc9c` | `AffineCyclicQuotient.{orbitSetoid, QuotientSpace, projection, mappingTorusEquiv}` | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8800 jobs).` | within bounds |
+| B025 | N04g | `7b2fdc9c` | `AffineCyclicQuotient.{unrolling, unrolling_apply, mappingTorusEquiv_projection, cover_square}` | same (one commit with B024: the recorded `mappingTorusEquiv` is built through the unrolling) | within bounds |
+| B026 | N04h | — | **returned** (R3) | — | — |
+| B027 | N04i | — | blocked by R3 | — | — |
+| B028 | N04j | — | blocked by R3 | — | — |
+| B029 | N04k | — | blocked by R3 | — | — |
+| B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
+| B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
+| B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
+| B033 | N05d | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{monodromy, monodromy_apply, quotientEquiv, quotientEquiv_orbit, mappingEquiv}` | same | within bounds |
+| B034 | N05e | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{unrolling, unrolling_real, cover_square}` | same | within bounds |
+| B035–B073 | N05f–N06u | — | blocked by R3 (all consume the marked cohomology of N04h) | — | — |
 
 Representation helpers (not public outputs, same file): `order_pos`, `generatorMap`, `generatorMap_iterate`,
 `generatorMap_iterate_order`, `continuous_generatorMap`, `generator`, `generator_apply`,
@@ -59,11 +76,25 @@ Implementation notes:
 - B014: `Center/Native/FinitePointQuotients.lean` imports `Lib.Topology.Covering.FiniteQuotientGeometry`
   (not in its recorded import list, but N03b's recorded dependency `finiteFreeCover` lives there; no
   signature or visibility changes, isolation respected).
-- B017: `Center/Native/FinitePointManifolds.lean` imports `Center.Native.FinitePointQuotients` in place
-  of the recorded `Center.Native.FinitePointMappingTori` (created by N05c/B032, which imports
-  FinitePointQuotients); switched when that file exists. Helpers: `affineCap_unitTorusMk`,
+- B017: `Center/Native/FinitePointManifolds.lean` imported `Center.Native.FinitePointQuotients` until
+  B032 created the recorded `Center.Native.FinitePointMappingTori` (switched in `2d05133e`). Helpers: `affineCap_unitTorusMk`,
   `contMDiff_affineCap`, `contMDiff_cyclicAction` (Center) and `latticeTranslation_contMDiff`,
   `contMDiff_unitTorusMk`, `unitTorus_contMDiff_of_comp`, `unitTorus_contMDiff_of_lift` (Lib).
+
+- B023: `Lib/Topology/MappingTorus/AffineQuotient.lean` imports `Lib.AlgebraicTopology.SingularCochains.IntegralRing`
+  (for `torusMap`) in place of the recorded `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`, which is
+  created by N07e/B077; to be switched when that file exists (if it imports IntegralRing). Helpers in
+  AffineQuotient.lean: `charge_continuous`, `character_eq_sum`, `charge_smul_vector`, `charge_v_smul`,
+  `charge_torusMap`, `sign_mul_self`, `sign_smul_sign_smul`, `mem_kernelTorus`, `splitting_symm_apply`,
+  `torusMap_mem_ker`, `torusMap_pow_apply`, `torusMap_one_apply`, `charge_torusMap_pow`, `shift`,
+  `linearPart_pow_apply`, `linearPart_zpow_m`, `unrollingReal`, `circleMk`, `unrolling_shift`,
+  `toMappingTorus`, `ofCylinder`, `ofCylinder_deck`, `ofMappingTorus`, and the section
+  `MappingTorus.conj`/`conjugate` (commit `2da4ff53`); in IntegralRing.lean: `torusMap_apply`,
+  `torusMap_coe`, `torusMap_add`, `torusMap_sub`, `affineTorusMap_apply`.
+- B030: `Center/Native/FinitePointLattices.lean` imports `Lib.RepresentationTheory.CyclicIntegralAlgebra`
+  (N05a's recorded dependency `primitiveCharacterEquiv`, absent from the recorded import list).
+- B032: `Center/Native/FinitePointMappingTori.lean` imports `Center.Native.FinitePointLattices` in place of
+  the recorded `Center.Native.FinitePointCohomology` (N05f, blocked by R3).
 
 ## Returns
 
@@ -99,6 +130,22 @@ Implementation notes:
   together). Proposed textbook addition: a paragraph "P003a — the orientation of `T⁴`" deriving (a)–(c),
   with Stage 5 nodes for the Euclidean orientation, its descent along `ℝ⁴ → T⁴`, and the local degree
   of determinant-one affine maps. N03e is implemented; the direct consumers of N03f are N11a and N16k.
+- **R3 (to Stages 1–3), node N04h (`SingularIntegralCohomology.marking`, `gradedMarking`, `gradedRing`, …),
+  boundary B026.** The node asks for the integral cohomology ring of the torus `Tⁿ` for every `n` as a
+  graded ring isomorphic to the exterior algebra `∧*(ℤⁿ)` on the coordinate characters (Hatcher,
+  Theorem 3.16), with the cup product as a `DirectSum.GRing` structure on `⨁ Hʳ(X)` for every space, the
+  marking natural in degree one, and the cochain-level representative of the cup product. The textbook
+  (P005, lines 125–127) gives one paragraph: "One proof uses the product cell structure ... all
+  differentials vanish, the coordinate characters generate, their squares vanish, and interchanging two
+  factors changes the sign". Nothing of this is available: Lib has the homology of `Tⁿ` in degree one
+  (`coordinateH1`) and, for `n = 4`, degrees two and three through the Pontryagin product
+  (`TorusExterior.lean`), the cup product on cohomology (`SingularCapProduct.cupProduct`) with no
+  computation on any space, and no cellular cup product or Künneth theorem. The statement is a standard
+  theorem but a separate development of several seat-weeks (the pairing of cup products with Pontryagin
+  products of coordinate loops, or cellular cup products on the product cell structure, in all degrees,
+  plus associativity/graded commutativity for the ring structure). Proposed: a FREE sub-packet "the
+  cohomology ring of the torus" with its own Stages 1–5; its consumers are N04i–N04k, N05f–N06u, N09a–e,
+  N11*, N14*, N16h–k, N18*, N28*, N31–N35*, N47–N48 (137 nodes with N03f's closure).
 
 ## Final check lines
 
