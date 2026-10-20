@@ -264,6 +264,10 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
 | B186 | N21d | `95c32215` | `CellularResolution.{augmentationScalar, augmentationSection, augmentationSection_rightInverse, augmentedKernel, kernelSection, kernelSection_rightInverse}` | same | within bounds |
 | B187 | N21e | `95c32215` | `CellularResolution.coinduced_acyclic` | same | within bounds |
 | B188 | N21f | `95c32215` | `CellularResolution.{zeroHomology, augmentationHom, augmentationHom_apply}` | same | within bounds |
+| B190 | N22a | `05606c86` | `CellularResolution.{doubleComplex, doubleRow}` | `lake.sh build Lib.RepresentationTheory.Homological.CellularResolution`: `Build completed successfully (8797 jobs).` | within bounds |
+| B191 | N22b | `05606c86` | `CellularResolution.{total, totalCoordinates}` | same | within bounds |
+| B192 | N22c | `05606c86` | `CellularResolution.{component, component_coordinates, total_d}` | same | within bounds |
+| B012 (completion, re-frozen ledger) | N02c | `a341e450` | `OrientedManifoldCohomology.{localCoverMap, quotientOrientation_local}` with the amended `[T2Space _]` signatures (`localCoverMap` is the recorded constructor `localCoverMapOfT1 n p hp x`; `quotientOrientation_local` from `quotientOrientation_localOfT1`; the `…OfT1` declarations stay, the recorded constructor uses `localCoverMapOfT1`) | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8812 jobs).` | within bounds |
 
 ### Implementation notes (continuation)
 
@@ -336,6 +340,16 @@ nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
   (+ `_apply`), `forgotten_dual_exactAt`, `augmentationAdd`, `augmentationHom_d`, `value_mem_invariants`,
   `eq_augmentationHom`, `mem_ker_d_zero`, `cyclesZeroEquiv`. `forgotten`, `augmentationScalar`, `augmentedKernel`
   are the recorded constructors.
+- B190–B192 helpers (CellularResolution.lean, section `Double`): `postcompose`, `componentAux` (+ `_add`,
+  `_smul`, `_totalDiff`, `_zero_eq`), `totalDiff` (+ `_add`, `_smul`, `_totalDiff`), `totalDiffLinear`.
+  `total` is `CochainComplex.of` on `Totⁿ = Π_{p ≤ n} Hom_G(P_p, E^{n-p})`; `totalCoordinates` is the identity.
+- **Re-freeze (coordinator, 2026-10-20 ~16:40):** the amended ledger at the recorded path is frozen again (GO) with
+  SHA-256 `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` at HEAD `75930f3b` (review appended to
+  `CENTER_NATIVE_CONE_POINTS_LEDGER_REVIEW.md`); the previous frozen ledger was
+  `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c`. Verified with `sha256sum`. R1 is resolved by the
+  amended N02c (implemented, `a341e450`); R2 is resolved by the new nodes N03fa–N03fs (B018a–B018s) preceding N03f; R3
+  (N04h) remains open. Recomputed closure with `deps2.py N04h` against the new ledger (the script's class table now
+  reads the whole file): 260 blocked, 215 free; newly free are exactly N03fa–N03fs and N03f.
 
 ## Returns
 

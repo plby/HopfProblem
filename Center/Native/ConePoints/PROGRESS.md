@@ -86,6 +86,8 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B103–B105 (N12a–c) `2bc09fb1` — CoverTransfer.lean (lifts of simplices, face bijection, chain transfer).
 - R6 recorded for N15b, N15h–l, N15o, N15p (characteristic classes, Steenrod squares, Wu formula).
 - B183–B188 (N21a–f) `95c32215` — new `Lib/RepresentationTheory/Homological/CellularResolution.lean`.
+- B190–B192 (N22a–c) `05606c86` — CellularResolution.lean (Hom double complex, signed total complex).
+- B012 completion (amended N02c, R1 resolved) `a341e450` — `localCoverMap`, `quotientOrientation_local`.
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -101,7 +103,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   mod-two duality and Wu formula (manifold route); textbook P047: the cellular route avoids them.
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B190–B204 (N22–N23, group
+- B018a–B018s, B018 (N03fa–N03fs, N03f; unblocked by the re-freeze), B142 (N19a: cellular chain groups of a general CW complex, Hatcher Lemma 2.34 — deferred, large), B197–B204 (N23, group
   cohomology resolutions), B205–B219 (N25), B238–B244 (N29b–g: the Voronoi polyhedron of the parity lattice — Euclidean geometry, large), B266–B267 (N29h–i),
   B328–B331 (N34), B357–B360, B362 (N37a–d, N37f: need the infinitesimal rigidity of hyperbolic
   isometries — the differential of a metric isometry fixing `p` is a rotation, an isometry with
@@ -110,13 +112,14 @@ fields signature / visibility / imports / dependencies / representation / destin
   and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
   Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
   (N45a–c, N45e: depend on N42/N43), B442 (N46h: depends on N43d).
-- Everything else (261 nodes by typed inputs) is blocked by R2/R3.
+- Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
 
 ## In progress
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B190–B219 (N22–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
+- The re-frozen ledger (SHA-256 `eb598e20…`) adds N03fa–N03fs (B018a–B018s) and unblocks N03f (R2 resolved): next
+  after N22 are B018a–B018s and B018, then in ledger order: B197–B219 (N23–N25), B142 (N19a, deferred), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
