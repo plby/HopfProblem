@@ -71,19 +71,16 @@ fields signature / visibility / imports / dependencies / representation / destin
   (hyperbolic exponential map, radial contraction; Möbius equivariance `b1240deb`); B401, B403
   (N41b, N41d) `8a77adaa` — FinitePointCharts.lean (contraction of the tube). N41 complete; B433 (N45d) `db7d9472` — FinitePointCharts.lean.
 
+## Done by the continuation seat `stage6-cone-points-2` (Claude Opus 5.5; branch `seat/stage6-cone-points-2`, base `center/native@75930f3b`)
+- B074 (N07a) `ba123a7a` — IntegralRing.lean (cap product on homology, `cap_cup_evaluation`).
+- B075 (N07b) `a14a1819` — OrientedManifold.lean (fundamental class in every dimension).
+
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
 - R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`.
 - R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
 
 ## Not implemented, not returned (feasible, in ledger order; the next seat can take them)
-- B074 (N07a) cap product on homology with `cap_cup_evaluation`: chain-level `SingularCapProduct.capChain`
-  and the identity `ψ(φ ∩ σ) = (φ ∪ ψ)(σ)` exist in Lib (`CapProduct/Chain.lean`); the descent of the
-  cap to homology classes (Leibniz `boundary_capChain`), the `n - r` convention (zero for `r > n`) and
-  the `cast` are to be written (estimate: several hours).
-- B075 (N07b) fundamental class: transport `ManifoldOrientation.fundamentalClass` (needs `2 ≤ n` and
-  EuclideanSpace charts) through `relativeHomologyEquiv`; dimensions `0`, `1` need separate proofs
-  or a Stage 5 hypothesis `2 ≤ n`.
 - B076 (N07c) Poincaré duality: unconditional statement; Lib has only the conditional
   `PoincareDuality.IsPoincareDuality` (registered P-1) — likely a return to Stages 1–3.
 - B078–B079 (N07g, N07h), B080 (N07i, finite CW models of compact smooth manifolds: a triangulation
@@ -107,7 +104,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - None (no half-written file; the working tree is clean apart from the excluded SEAT.md).
 
 ## Next
-- In ledger order among the free nodes: B074–B075 (N07a–b), B086–B087 (N08e–f), B101–B105 (N10f,
+- In ledger order among the free nodes: B076 (N07c), B078–B081, B086–B087 (N08e–f), B101–B105 (N10f,
   N10h, N12a–c), B142 (N19a), B183–B219 (N21–N25), B238–B244 (N29b–g), then N42–N44 (B414–B429, large:
   pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
   (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).

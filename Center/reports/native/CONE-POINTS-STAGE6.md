@@ -225,6 +225,48 @@ Implementation notes:
 - B032: `Center/Native/FinitePointMappingTori.lean` imports `Center.Native.FinitePointLattices` in place of
   the recorded `Center.Native.FinitePointCohomology` (N05f, blocked by R3).
 
+## Continuation: seat `stage6-cone-points-2`
+
+Model: Claude Opus 5.5 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-2`, branch
+`seat/stage6-cone-points-2`, from `center/native@75930f3b` (the first seat's 117 boundaries merged).
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `75930f3bca77786819d804379750543b72308c51` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `f9c19765d4c2642f000633a5cde74ef82b7553eb909924484d3009b4e838a82c` (the reviewed hash).
+
+Builds through `/home/goblin/seats/stage6-cone-points-2/lake.sh` (cores 16–19, no `-j`) with the git
+environment triple exported; axiom lines from `lake.sh env lean` on a scratch file under
+`/home/goblin/seats/stage6-cone-points-2/scratch/` printing `#print axioms` of every public output.
+Scope: the nodes the first seat listed as "not implemented, not returned", in ledger order; the 261
+nodes of the R2/R3 closure (`deps2.py N03f N04h`) are not touched.
+
+| Boundary | Node | Commit | Public outputs | Focused check | Axioms |
+|---|---|---|---|---|---|
+| B074 | N07a | `ba123a7a` | `SingularIntegralCohomology.{cap, cap_cup_evaluation}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing`: `Build completed successfully (8793 jobs).` | within bounds |
+| B075 | N07b | `a14a1819` | `OrientedManifoldCohomology.{absoluteRestriction, fundamentalClass, fundamentalClass_local, fundamentalClass_unique}` | `lake.sh build Lib.AlgebraicTopology.SingularHomology.OrientedManifold`: `Build completed successfully (8811 jobs).` | within bounds |
+
+### Implementation notes (continuation)
+
+- B074 helpers (IntegralRing.lean): `boundary_capChain_of_cycle`, `boundary_capChain_of_closed`,
+  `boundary_capChain_coboundary`, `capChain_cycle`, `capCycleMap` (+ `_val`),
+  `cycleClass_capCycleMap_boundary`, `capCocycleHom` (+ `_cycleClass`, `_add`, `_coboundary`),
+  `capCohomology` (+ `_cocycleClass`), `cap_of_le`, `cast_capCohomology`. `cap X r n` is
+  `capCohomology X r (n - r) n` for `r ≤ n` and `0` for `r > n`.
+- B075 (OrientedManifold.lean): all dimensions are proved, as the record asks. The proof of
+  `ManifoldOrientation.LocalToGlobal.of_isCompact` (Lib, `2 ≤ n`) uses its hypothesis only for the
+  vanishing of local homology above `n`; the four steps are re-proved here with that vanishing as
+  the input (`localToGlobal_of_isChartConvex`, `_list`, `localToGlobal_of_isCompact_subset`,
+  `localToGlobal_of_isCompact`, `localToGlobal_empty`) — the existing Lib file is unchanged. The
+  vanishing (`LocalVanishing`, `localVanishing_of_charted`, `euclidean_localVanishing`) is the
+  existing `localHomologyEuclidean_subsingleton` for `n ≥ 2`, the empty punctured space for `n = 0`,
+  and for `n = 1` the clopen splitting of the punctured line (`homology_subsingleton_of_isClopen`,
+  `complSingletonTraceHomeomorph`, `convex_homology_subsingleton`,
+  `euclideanOne_punctured_homology_subsingleton`). Other helpers: `relativeHomologyEquiv_absoluteRestriction`,
+  `euclideanChartedSpace` (charts composed with `EuclideanSpace.equiv`), `orientationClass`,
+  `isGenerator_orientationClass`, `isLocallyConsistent_orientationClass`.
+  `absoluteRestriction` is the recorded constructor verbatim.
+
 ## Returns
 
 - **R1 (to Stage 5), node N02c, outputs `OrientedManifoldCohomology.localCoverMap` and
