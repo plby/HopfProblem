@@ -288,12 +288,13 @@ environment triple; the package-checkout guard reported no change.
 
 ## Summary
 
-- Boundaries done (18): B01, B02, B03, B04, B05, B06, B22, B23, B24, B25, B37, B40, B41, B42,
-  B43, B44, B45, B46. CF1 (N46) discharged: `clemensNeighbourhoods ℓ` for every `ℓ`.
-- Returns to Stage 5: none. Returns to Stage 1–3: none.
-- Deferred for size, no obstacle found: B07 (and everything depending on N07: B08–B21, B26–B31,
-  B33–B36, B38, B39/CF2, B49–B52); B32 (the all-degree sheaf/singular comparison and the sector
-  local system), B47, B48.
+- Boundaries done (19): B01, B02, B03, B04, B05, B06, B22, B23, B24, B25, B37, B40, B41, B42,
+  B43, B44, B45, B46, B51. CF1 (N46) discharged: `clemensNeighbourhoods ℓ` for every `ℓ`.
+- Partial: B32 (13/16), B47 (4/10, return proposed), B07 (14/41).
+- Returns to Stage 5: proposed for N47 (missing `[T2Space X] [T1Space Y]`, see the B47 entry).
+  Returns to Stage 1–3: none.
+- Open for size, no obstacle found: the rest of B07 (and everything depending on N07: B08–B21,
+  B26–B31, B33–B36, B38, B39/CF2, B49–B52), the rest of B32 and B47, and B48.
 
 ### B32 — N32, product comparison gives the punctured local system (PARTIAL, boundary open)
 
@@ -377,6 +378,17 @@ environment triple; the package-checkout guard reported no change.
 - Focused check: `lake.sh build Lib.Topology.Sheaves.OpenRestriction.SingletonComplement` —
   exit 0, 2031 jobs; `#print axioms` of all three: `[propext, Classical.choice, Quot.sound]`
   (`scratch/b51.log`).
+
+### B07 — N07, the marked divisor and its fan (PARTIAL, boundary open)
+
+- File: `Lib/Geometry/Toric/A2/Surface.lean` (new, legacy header, the ledger's imports),
+  imported from `Lib.lean`; green.
+- Outputs proved (14 of 41): `CP`, `topologyCP`, `BlowupThree`, `blowupTransition`,
+  `blowupTransitionInv`, `blowupTransition_inverse`, `boundaryRay`, `boundaryCurve`,
+  `surfaceCharacter`, `boundaryCharacter`, `C2`, `projectiveNorth`, `projectiveSouth`,
+  `projectiveNorthSouth`; all standard (`scratch/b07a.log`). The remaining 27 are listed in
+  `PROGRESS.md`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Surface` — exit 0, 8748 jobs.
 
 ## Standard checks (head 72c4e498 and later; re-run after the `Ext.lean` change of 4c5b773d)
 

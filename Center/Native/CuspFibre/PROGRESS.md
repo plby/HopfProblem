@@ -89,9 +89,27 @@ commit, update this file and the receipt.
   then N49–N52.
 
 ## Deferred (not returned)
-- N07 (B07): deferred for size only (41 outputs: blowup atlas of the divisor, analytic
-  manifold structures on `S`, `CP 1`, `Cap`, holomorphic embeddings with injective
-  `mfderiv`). No mathematical or interface obstacle found. All nodes depending on N07 wait.
+- N07 (B07): PARTIAL — `Lib/Geometry/Toric/A2/Surface.lean` (commit titled 'projective spaces,
+  blowup transitions and boundary data of the marked divisor') holds 14 of the 41 outputs:
+  `CP`, `topologyCP`, `BlowupThree`, `blowupTransition`, `blowupTransitionInv`,
+  `blowupTransition_inverse`, `boundaryRay`, `boundaryCurve`, `surfaceCharacter`,
+  `boundaryCharacter`, `C2`, `projectiveNorth`, `projectiveSouth`, `projectiveNorthSouth`.
+  Not yet done (27): `surfaceBlowupHomeo`, `boundaryParam`, `surfaceBlowupHomeo_torus`,
+  `squareProjectiveLine` (needs the nonvanishing of `![…, 1 - max …]` and continuity into the
+  coinduced topology), `projectiveLineClass` (the pushed fundamental square chain is a cycle:
+  the boundary of the square maps to `[1:0]`), `genericLinePoint`, `genericLineBlowup`,
+  `lineParam`, `lineClass`, `boundaryFundamentalClass`, `surfaceGenerator`,
+  `boundaryParam_character`, the six chart/manifold instances (`surfaceComplexCharts`,
+  `surfaceComplexManifold`, `projectiveLineComplexCharts`, `projectiveLineComplexManifold`,
+  `capComplexCharts`, `capComplexManifold`), `surfaceMonomialChart` (+ `_value`, `_atlas`),
+  `projectiveLineCharts_standard`, `boundaryCurveMap`, `HolomorphicEmbedding` (must come after
+  the chart instances: its signature uses them), `boundaryCurve_holomorphic`,
+  `lineParam_holomorphic`, `capCharts_monomial`. No mathematical or interface obstacle found;
+  the remaining outputs are the blowup atlas and the analytic structures. All nodes depending
+  on N07 wait.
+- N26 (B26): not started; 21 outputs (manifold-with-corners structure on the positive part and
+  an inward corner field); its ledger imports `Collapse` and `PolarSurface` do not exist yet
+  (N11, N10), only `Model` does.
 
 ## Returns to Stage 5 / Stage 1–3
 - Proposed (not yet acknowledged): N47, hypothesis conservation (`[T2Space X] [T1Space Y]`
