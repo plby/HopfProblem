@@ -4,6 +4,7 @@ import Shared.Proof.AlgebraicTopology.Hurewicz.SphereGenerator
 import Shared.Proof.Analysis.Complex.RiemannMapping.SectorRoots
 import Shared.Proof.Analysis.Complex.RiemannMapping.TriangleNormalization
 import Shared.Proof.Data.Int.SignedResidual
+import Shared.Proof.LatticeMatrices
 import Shared.Proof.LibShims
 import Shared.Proof.SingularHomology
 import Shared.Proof.SphereTopology

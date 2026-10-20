@@ -112,6 +112,7 @@ import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity
 import Lib.Topology.Homeomorph.DiskCube
+import Shared.Proof.LatticeMatrices
 
 set_option maxSynthPendingDepth 3
 
@@ -259,43 +260,6 @@ theorem TrianglePeriodFamilyHomologyAlgebra.overlapMap_mem_range_iff {H : Type*}
     apply (rowEquiv H).injective
     rw [row_overlapMap_column_symm, rowEquiv_apply, hbc]
 
-def T₁ : LatticeMatrix :=
-  !![1, 0, -6, 2; 0, -1, 1, 1; 0, -1, 0, 1; 0, 0, 0, 1]
-
-def T₂ : LatticeMatrix :=
-  !![1, 6, 0, -3; 0, 0, -1, 1; 0, 1, 0, 0; 0, 0, 0, 1]
-
-def T₀ : LatticeMatrix :=
-  !![1, 0, 0, 1; 0, 1, -1, 0; 0, 0, 1, 0; 0, 0, 0, 1]
-
-def A₁ : LatticeMatrix :=
-  !![1, 0, 0, 0; 6, 0, 1, 0; -6, -1, -1, 0; -2, 1, 0, 1]
-
-def A₂ : LatticeMatrix :=
-  !![1, 0, 0, 0; 0, 0, -1, 0; -6, 1, 0, 0; 3, 0, 1, 1]
-
-def M₀ : LatticeMatrix :=
-  !![1, 0, 0, 0; 0, 1, 0, 0; 0, 1, 1, 0; -1, 0, 0, 1]
-
-def ε : PeriodLattice :=
-  ![1, 2, -4, 0]
-
-def ε' : PeriodLattice :=
-  ![1, 3, -3, 0]
-
-def γ (v : PeriodLattice) : ℤ :=
-  v 0
-
-def B₀ : Matrix (Fin 2) (Fin 2) ℤ :=
-  !![0, 1; -1, 0]
-
-theorem det_T₁ : T₁.det = 1 := by decide
-
-theorem det_T₂ : T₂.det = 1 := by decide
-
-theorem T₁_cube : T₁ ^ 3 = 1 := by decide
-
-theorem T₂_fourth : T₂ ^ 4 = 1 := by decide
 
 theorem A₁_eq_transpose_sq : A₁ = (T₁ ^ 2).transpose := by decide
 
@@ -308,9 +272,6 @@ theorem A₂_fixes_ε' : A₂ *ᵥ ε' = ε' := by decide
 theorem γ_ε' : γ ε' = 1 :=
   rfl
 
-theorem M₀_sub_one_mulVec (v : PeriodLattice) : (M₀ - 1) *ᵥ v = ![0, 0, v 1, -v 0] := by
-  ext i
-  fin_cases i <;> simp [M₀, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Matrix.one_apply]
 
 theorem M₀_sub_one_kernel (v : PeriodLattice) : (M₀ - 1) *ᵥ v = 0 ↔ v 0 = 0 ∧ v 1 = 0 := by
   rw [M₀_sub_one_mulVec]
@@ -335,30 +296,6 @@ theorem M₀_sub_one_range (v : PeriodLattice) : (∃ w : PeriodLattice, (M₀ -
     ext i
     fin_cases i <;> simp [h₀, h₁]
 
-theorem A₁_fixed_iff (v : PeriodLattice) : A₁ *ᵥ v = v ↔ v 1 = 2 * v 0 ∧ v 2 = -4 * v 0 := by
-  constructor
-  · intro h
-    have h₁ := congrFun h 1
-    have h₂ := congrFun h 2
-    have h₃ := congrFun h 3
-    simp [A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₁ h₂ h₃
-    omega
-  · rintro ⟨h₁, h₂⟩
-    ext i
-    fin_cases i <;> simp [A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, h₁, h₂] <;> ring
-
-theorem A₂_fixed_iff (v : PeriodLattice) : A₂ *ᵥ v = v ↔ v 1 = 3 * v 0 ∧ v 2 = -3 * v 0 := by
-  constructor
-  · intro h
-    have h₁ := congrFun h 1
-    have h₂ := congrFun h 2
-    have h₃ := congrFun h 3
-    simp [A₂, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₁ h₂ h₃
-    omega
-  · rintro ⟨h₁, h₂⟩
-    ext i
-    fin_cases i <;> simp [A₂, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, h₁, h₂]
-    ring
 
 abbrev LocalSystemMatrices.Vec (n : ℕ) :=
   Fin n → ℤ
@@ -573,7 +510,6 @@ theorem ThreefoldHomology.SecondSource.cuspCoordinates_fixed (κ₄ : ℤ) (x y 
     M₀ *ᵥ cuspCoordinates κ₄ x y = cuspCoordinates κ₄ x y := by
   ext i
   fin_cases i <;> simp [cuspCoordinates, M₀, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
-
 
 
 end

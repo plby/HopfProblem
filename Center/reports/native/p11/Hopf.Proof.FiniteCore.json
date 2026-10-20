@@ -1,0 +1,856 @@
+{
+"module": "Hopf.Proof.FiniteCore",
+"source": "/home/goblin/hopf-p11/Hopf/Proof/FiniteCore.lean",
+"source_sha256": "6c99acb68d96bd22f591bb2d14341c5b4a66f4553e83315ba2ee480aa3cc3447",
+"units_kept": 60,
+"units_moved": 17,
+"units": [
+{
+"names": [
+"_private.Hopf.Proof.FiniteCore.0.\u00abterm_\u226b\u209a_\u00bb"
+],
+"class": "keep",
+"lines": [
+129,
+129
+],
+"sha256": "8d095093345461faac1e010d0478941ed42e0e575ad161ca2a59316efc9b73f4"
+},
+{
+"names": [
+"_private.Hopf.Proof.FiniteCore.0.\u00abterm_\u2223[_]_\u00bb"
+],
+"class": "keep",
+"lines": [
+131,
+131
+],
+"sha256": "c826f8a48c119eec2c0f69fb208cac85a241ac194402fc2e0571c056e86b7351"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.columnEquiv"
+],
+"class": "keep",
+"lines": [
+133,
+152
+],
+"sha256": "84d32f912f4b9a4a7a6ca0f9d4817525cf288d3908c1ff69f9475a19e12b9943"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.columnEquiv_symm_apply"
+],
+"class": "keep",
+"lines": [
+154,
+157
+],
+"sha256": "b3ae7e2e7af05da15b8af515677ed4d1082aa63879a44d7017616a56f528b173"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.rowEquiv"
+],
+"class": "keep",
+"lines": [
+159,
+178
+],
+"sha256": "ffb3bf21f0203962ef1408928ff52a3eec768f5f4d21cff3f10270f08c8b8651"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.rowEquiv_apply"
+],
+"class": "keep",
+"lines": [
+180,
+183
+],
+"sha256": "5d90e8b12ace24d598716bbb222278ed3217639e3a59506c2d8e0f38382a45b2"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.delta"
+],
+"class": "keep",
+"lines": [
+185,
+194
+],
+"sha256": "a98ac4421a67fbea0025a1ef4f493992bdfbdce3582cd9493961a7e0331d9ea8"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.delta_apply"
+],
+"class": "keep",
+"lines": [
+196,
+199
+],
+"sha256": "f0207f0d0cafeac00812c75b3fb47d2e721dd79bb06749043a285ebe9d858f7d"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.overlapMap"
+],
+"class": "keep",
+"lines": [
+201,
+212
+],
+"sha256": "85ee6ab872c91d46066bc2e1450476add3ad0b862330f07de648fd4437a9b8af"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.overlapMap_apply"
+],
+"class": "keep",
+"lines": [
+214,
+218
+],
+"sha256": "c4c04f059a587bf84abde85ae190e167d58f171cfb648f7183faeb5fcf16d9e3"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.row_overlapMap"
+],
+"class": "keep",
+"lines": [
+220,
+227
+],
+"sha256": "497b6517848a674b3af0644c36502a59c3f509c52549dc2c1e16069e4d414180"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.row_overlapMap_column_symm"
+],
+"class": "keep",
+"lines": [
+229,
+235
+],
+"sha256": "f81c67311f9c7a96eae91bffa9620c0c47fe1b3b113b46ba1ffd1a4fddc97f40"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.overlapMap_eq_zero_iff"
+],
+"class": "keep",
+"lines": [
+237,
+248
+],
+"sha256": "de20160f076548812b5f0247e509876fb943dec65ca7a2c570ba1150db251105"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyAlgebra.overlapMap_mem_range_iff"
+],
+"class": "keep",
+"lines": [
+250,
+260
+],
+"sha256": "367b18b3efc3bd93ad1d65aaca62989f7af05e33d8849277d7776aaec2d8f238"
+},
+{
+"names": [
+"T\u2081"
+],
+"class": "move",
+"lines": [
+262,
+263
+],
+"sha256": "cbd385a3f6bf47b483c36f97a72c58f863e4d8ad923b3f886b1f515bd10c5dff"
+},
+{
+"names": [
+"T\u2082"
+],
+"class": "move",
+"lines": [
+265,
+266
+],
+"sha256": "dc98e7f9660768d2602c27bb61c536c8ffb023590d7a760aa611041205166c23"
+},
+{
+"names": [
+"T\u2080"
+],
+"class": "move",
+"lines": [
+268,
+269
+],
+"sha256": "90a4860ec0a365edd6240f7d9c88fcc0aa8f1208e5451aa84bab50a5a79053a6"
+},
+{
+"names": [
+"A\u2081"
+],
+"class": "move",
+"lines": [
+271,
+272
+],
+"sha256": "b980678219f4bbf64c84425b088b473912231d05cf28bf323135eda62aada824"
+},
+{
+"names": [
+"A\u2082"
+],
+"class": "move",
+"lines": [
+274,
+275
+],
+"sha256": "0fc5689ff481451f3c9bddb54a68192d5c5aefc3bcdb72c5c27d9300b1b50cb4"
+},
+{
+"names": [
+"M\u2080"
+],
+"class": "move",
+"lines": [
+277,
+278
+],
+"sha256": "aaa9e82942386ec67fd7ee15280788c492e78e9af41ea00f0e7cf64411a07045"
+},
+{
+"names": [
+"\u03b5"
+],
+"class": "move",
+"lines": [
+280,
+281
+],
+"sha256": "21682c848da189c63e4d386c69e391e20282a0f7d2d40c3193625502b3746047"
+},
+{
+"names": [
+"\u03b5'"
+],
+"class": "move",
+"lines": [
+283,
+284
+],
+"sha256": "444187a1bf62952c22cb3a86202173e9065d65b2bd658e4343888683de87ffd3"
+},
+{
+"names": [
+"\u03b3"
+],
+"class": "move",
+"lines": [
+286,
+287
+],
+"sha256": "cd9a3e0ae3eaddf5974ba39e6c74d8851c91990b1828c417ecbe03cfb379b2d2"
+},
+{
+"names": [
+"B\u2080"
+],
+"class": "move",
+"lines": [
+289,
+290
+],
+"sha256": "735ce26cfb986fc60fabce2f77a9df0720f555d9acc30f19f675fd073ee90aa5"
+},
+{
+"names": [
+"det_T\u2081"
+],
+"class": "move",
+"lines": [
+292,
+292
+],
+"sha256": "c44fedb86cf24936b3bf4794983a941d9c0f4c8c29d5c3bacc181427678384ca"
+},
+{
+"names": [
+"det_T\u2082"
+],
+"class": "move",
+"lines": [
+294,
+294
+],
+"sha256": "963b75e6ef48d33a4e67806f32a4497d20d280f8f1afd76f6f8fae767b5114e2"
+},
+{
+"names": [
+"T\u2081_cube"
+],
+"class": "move",
+"lines": [
+296,
+296
+],
+"sha256": "42e28b81d13793801c1662aedb2e988e8133aeca6a5ca0cd353f2d21b28e07df"
+},
+{
+"names": [
+"T\u2082_fourth"
+],
+"class": "move",
+"lines": [
+298,
+298
+],
+"sha256": "b3b556b0e7c5c083833d787f4c9f30fce6feb07ed77e45270ad8554b5d5db062"
+},
+{
+"names": [
+"A\u2081_eq_transpose_sq"
+],
+"class": "keep",
+"lines": [
+300,
+300
+],
+"sha256": "a09b3d98993a0072fb0fa452f98d3dffc661a47272b6de6eb1e053b7fc6e2f53"
+},
+{
+"names": [
+"A\u2082_eq_transpose_cube"
+],
+"class": "keep",
+"lines": [
+302,
+302
+],
+"sha256": "c21da2ad5d4cc1821b4b3d72ff12ab4e5a8e1866855e8040e9624a82f500fe5b"
+},
+{
+"names": [
+"A\u2081_fixes_\u03b5"
+],
+"class": "keep",
+"lines": [
+304,
+304
+],
+"sha256": "761f1b88d4bb5e9db3d10f981ce8ba3c17f5be0736ea46d9d9232747ee0ba2bf"
+},
+{
+"names": [
+"A\u2082_fixes_\u03b5'"
+],
+"class": "keep",
+"lines": [
+306,
+306
+],
+"sha256": "fef32f73107bedabb8e024916b5a9c470e22fc98d48c87be39fcdf4ea3a957c6"
+},
+{
+"names": [
+"\u03b3_\u03b5'"
+],
+"class": "keep",
+"lines": [
+308,
+309
+],
+"sha256": "62250c23f7b404f4819ab21cb2bdff7c7697b7ba879c6058bf78aa922fe388d2"
+},
+{
+"names": [
+"M\u2080_sub_one_mulVec"
+],
+"class": "move",
+"lines": [
+311,
+313
+],
+"sha256": "c20a358244fb57798d1637379fa0f8f69423f1553d6bc180679cacd4f2017c0d"
+},
+{
+"names": [
+"M\u2080_sub_one_kernel"
+],
+"class": "keep",
+"lines": [
+315,
+325
+],
+"sha256": "0443c1f37392ec44725ede06b0d8e0278e65c4f633430ea41c7391b8dab38225"
+},
+{
+"names": [
+"M\u2080_sub_one_range"
+],
+"class": "keep",
+"lines": [
+327,
+336
+],
+"sha256": "a2d15a3105b503e6cf4aa5829375a3caa7db55492b281bd0fa4706a228ff092c"
+},
+{
+"names": [
+"A\u2081_fixed_iff"
+],
+"class": "move",
+"lines": [
+338,
+348
+],
+"sha256": "841f7bd070fd7f6ef5f70c36439a3598670e6f97ca4aaab5260a7d2726d066a7"
+},
+{
+"names": [
+"A\u2082_fixed_iff"
+],
+"class": "move",
+"lines": [
+350,
+361
+],
+"sha256": "ac7b6703691df3c033288d61fe029575e24fd853617cf90b795e0f3dfabea284"
+},
+{
+"names": [
+"LocalSystemMatrices.Vec"
+],
+"class": "keep",
+"lines": [
+363,
+364
+],
+"sha256": "118bd077352d0ce70c347806c082ce98960fdcb855246bbc806ce950c4835475"
+},
+{
+"names": [
+"LocalSystemMatrices.lastCoordinate"
+],
+"class": "keep",
+"lines": [
+366,
+367
+],
+"sha256": "489e108ef6254d8e01ca26b16eeb7892a9f4f68fa54a29e2e13203c397d51b92"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareA\u2081"
+],
+"class": "keep",
+"lines": [
+369,
+370
+],
+"sha256": "d78ad30dbf5301f55140906297dc7815dd56a2f4e590faf1ad4cd461f9146441"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareA\u2082"
+],
+"class": "keep",
+"lines": [
+372,
+373
+],
+"sha256": "f7235d415507317873f71268b4a6e1d8e8335484f2707e7e1f635fe96d4e18ec"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareM\u2080"
+],
+"class": "keep",
+"lines": [
+375,
+376
+],
+"sha256": "b471e0f6bf00c9a2dd78f0575ee65999e0a64d6183d22fc39ff29001fcde6f36"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeA\u2081"
+],
+"class": "keep",
+"lines": [
+378,
+379
+],
+"sha256": "8f4b90c66aa5e3dcb70f7d9e27cf7bce4c313e4f59e5a247860c48c746ea0222"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeA\u2082"
+],
+"class": "keep",
+"lines": [
+381,
+382
+],
+"sha256": "f67b91e462c62336f953a02b6ff7d1153ac5f7f88fd0e0f2719d7b4596418fa5"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeM\u2080"
+],
+"class": "keep",
+"lines": [
+384,
+385
+],
+"sha256": "94580938bb9ad219250fdc78695fae84569f3b84a974c94163646aca58841536"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareA\u2081_eq"
+],
+"class": "keep",
+"lines": [
+387,
+394
+],
+"sha256": "1dc89dd1d787e4ec9428d3bd305ac3e0babc1f2a05e3c3e23fed0a8be48b5c96"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareA\u2082_eq"
+],
+"class": "keep",
+"lines": [
+396,
+403
+],
+"sha256": "a2cc0678afb6b13ac12244ee6c040fab76d5fb8596e384024ae917a5e023b442"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.squareM\u2080_eq"
+],
+"class": "keep",
+"lines": [
+405,
+412
+],
+"sha256": "b0ae5c877456ea4ec3b04905cc42e6fef1b2715f296ec5ff3a0d85eb00315cc2"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeA\u2081_eq"
+],
+"class": "keep",
+"lines": [
+414,
+415
+],
+"sha256": "319445ee5e488a7c48c6b22e0717c7673240a8acf797feca8617344ee893fd54"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeA\u2082_eq"
+],
+"class": "keep",
+"lines": [
+417,
+418
+],
+"sha256": "272f835789c4d106da1f16122dd9afeab59f2d4929382125ad5ebc17be6bd340"
+},
+{
+"names": [
+"PeriodTorusHigherHomologyExterior.cubeM\u2080_eq"
+],
+"class": "keep",
+"lines": [
+420,
+421
+],
+"sha256": "08c87e639b831ac9ce6471c4f3daaf90d7ad93284ba132825867ac69d71b01c1"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaOne"
+],
+"class": "keep",
+"lines": [
+423,
+424
+],
+"sha256": "80d46a42a1b0f7590f91afa344792eacf2e5fed5f491698ee28e6c9e7f988601"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaThree"
+],
+"class": "keep",
+"lines": [
+426,
+428
+],
+"sha256": "d0f9e37b3de35b5550d148a959f60bc28497d32209f00873e3cf1cc10273a0dd"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.functionalOdd"
+],
+"class": "keep",
+"lines": [
+430,
+431
+],
+"sha256": "89f1c47f266c9e7317fb2fd32f6b2fc6e70af65b83d55813d735d1748263ac33"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.functionalOdd_surjective"
+],
+"class": "keep",
+"lines": [
+433,
+436
+],
+"sha256": "7ce17f888de6a9c5d396ba5acbcb800c69af16958afcbdd0319115c8506fa611"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaOne_apply"
+],
+"class": "keep",
+"lines": [
+438,
+445
+],
+"sha256": "42239efae173af93a4f0e55528a966d72fc35f4e08966fc3814de9976f11bee5"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaThree_apply"
+],
+"class": "keep",
+"lines": [
+447,
+457
+],
+"sha256": "4037ab57c3410b828fe6b4da096e43beb4c8509dcf5ac6ed15c71bdc781acb4a"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.preimageOne"
+],
+"class": "keep",
+"lines": [
+459,
+460
+],
+"sha256": "5b859d25151fa9c62d446d942eb9224321896ed3065f58d42fe27fa0cf681fbf"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.preimageThree"
+],
+"class": "keep",
+"lines": [
+462,
+463
+],
+"sha256": "e32fdaf85299dd94a92b3bd42b18e77fb323817be59d1cc29df67f1ecf3aeb38"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaOne_preimage"
+],
+"class": "keep",
+"lines": [
+465,
+469
+],
+"sha256": "01e8bfe01491530ad9b7832f71978bcc93a2f765dec398b01b3e3798ee4f99da"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaThree_preimage"
+],
+"class": "keep",
+"lines": [
+471,
+475
+],
+"sha256": "c7d33438957693f13bc76a46472f9e0880e93346985bc3a9977f32cc5ef323c9"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaOne_range"
+],
+"class": "keep",
+"lines": [
+477,
+490
+],
+"sha256": "99147d9f856e1298d6629c882cfe7ec564a57ec9dc0131450b2786316b908e4a"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.deltaThree_range"
+],
+"class": "keep",
+"lines": [
+492,
+505
+],
+"sha256": "5db85a9a77898e3f34c0e670de5c2b96190d9a2a072130508e75d935f50f16cd"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.cokernelOneEquiv"
+],
+"class": "keep",
+"lines": [
+507,
+510
+],
+"sha256": "ac72ce62a33066d2346c311fb51dee6987559c57c4ac7c86856e2cafc5506ba0"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.cokernelThreeEquiv"
+],
+"class": "keep",
+"lines": [
+512,
+515
+],
+"sha256": "67c89c3f3c278c72f1f02762485bd03070d55f4539597f8e2658fd4be41aa74d"
+},
+{
+"names": [
+"TrianglePeriodFamilyHomologyLattice.cokernelThreeEquiv_mk"
+],
+"class": "keep",
+"lines": [
+517,
+521
+],
+"sha256": "d12fa67dc0ec245f5873e73d55d858c723c5fa777c2fb8b4828db0d7502c4627"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.kernel_coordinates"
+],
+"class": "keep",
+"lines": [
+523,
+533
+],
+"sha256": "d6a97cdf37b25725d67cd56e946afecd3b6126b71681c53930ed1ab58451f44e"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.deltaVector"
+],
+"class": "keep",
+"lines": [
+535,
+536
+],
+"sha256": "0436acc9f1f5f3ce116056a1f3f4b8d92d484e48769a95507fe7e16415fc648b"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.threeCoordinates"
+],
+"class": "keep",
+"lines": [
+538,
+539
+],
+"sha256": "69b18feb5e157a53181724075aff281a035ddcd0312b99f3ecf0ff1b9908a440"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.fourCoordinates"
+],
+"class": "keep",
+"lines": [
+541,
+542
+],
+"sha256": "d58d717e2bdde60e8efa88c4f48dcbff7f535b1b330c7bfa0a2e23e9a72e1b55"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.cuspCoordinates"
+],
+"class": "keep",
+"lines": [
+544,
+545
+],
+"sha256": "23602cfc1a6607808b1bb8916defa46952c36efb8265804b58e4ee92aabfb7b3"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.threeWangVector"
+],
+"class": "keep",
+"lines": [
+547,
+548
+],
+"sha256": "9b4a2e7a5f11483c5fabfcd82f3eb9ce9a4aa0fc991272d6aabb6e944a49f62b"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.fourWangVector"
+],
+"class": "keep",
+"lines": [
+550,
+551
+],
+"sha256": "c823bef76043f3817b785556e98ffc483ce4c83837aeb75698093c64a0a2f222"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.threeCoordinates_reconstruct"
+],
+"class": "keep",
+"lines": [
+553,
+560
+],
+"sha256": "56cb555f1ab53d1563face3310d7a48fa19afb366831650bfdf1fee68ee7093c"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.fourCoordinates_reconstruct"
+],
+"class": "keep",
+"lines": [
+562,
+570
+],
+"sha256": "ab27b3f771cdb19962735ae5f681286b42cc43ac1a7c33dc9e1b1f3eb68ff971"
+},
+{
+"names": [
+"ThreefoldHomology.SecondSource.cuspCoordinates_fixed"
+],
+"class": "keep",
+"lines": [
+572,
+575
+],
+"sha256": "d27a0730f71a53db6692a5d698035c54591690cee4e684920ab3dc79bc5b845b"
+}
+]
+}
