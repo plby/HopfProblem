@@ -196,3 +196,16 @@ homology half (N07–N21, N26–N31, N33–N39) afterwards as far as the session
 - Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
   warnings in the module.
 - Axioms: all 3 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### B42 — N42, established native open-gluing hypotheses
+
+- File: `Center/Native/CuspFibre/Geometry.lean` (extended; imports `ToricClosed`,
+  `ToricCap.Projection` added).
+- Outputs: `nativeCuspSet`, `native_gluing_inputs`. The cap inclusion is `Glue.inr`
+  (`Glue.isOpenEmbedding_inr`); an open-centre point over the deep end lies in the deep
+  horoball image (`exists_deck_lift`, `cuspEnd_image_inner`) hence in the overlap
+  (`inclusion_cuspEnd`); the cap projection formula is `capProjection_of_ne`/`_of_eq` with
+  injectivity of the base end.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Geometry` — exit 0, 9015 jobs, no
+  warnings in the module.
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.

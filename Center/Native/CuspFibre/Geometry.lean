@@ -10,6 +10,8 @@ import Center.Native.BaseSphere
 import Center.Native.CompactCore
 import Center.Native.CuspEndProper
 import Center.Native.CuspStabilizer
+import Center.Native.ToricClosed
+import Center.Native.ToricCap.Projection
 import Lib.Geometry.Toric.A2.Model
 import Lib.Geometry.Toric.A2.Marking
 import Lib.Geometry.Toric.A2.LocalTopology
@@ -40,7 +42,10 @@ The base orbifold `ℍ/Γ` is locally compact Hausdorff with the cusp end `baseC
 open embedded cylinder whose deep tails have compact complements and closed closures
 (`native_base_inputs`): the tails are the images of horoballs, the complement of a tail lies
 in the image of the compact core of the quadrilateral, and the saturation of a closed horoball
-is closed.
+is closed.  The closed family `X_ℓ` is the open gluing of the open centre and the toric cap:
+the cap inclusion is an open embedding, every point over the deep cusp set lies in the cap, and
+a cap point lies over the cusp set of depth `ε` exactly when its height has modulus below `ε`
+(`native_gluing_inputs`).
 -/
 
 set_option autoImplicit false
@@ -548,5 +553,91 @@ theorem native_base_inputs :
   have h1 : (x'.2 : ℝ) ≤ (x.2 : ℝ) / 2 := hx'
   rw [hxx'] at h1
   linarith [x.2.2.1]
+
+
+/-! ### The open gluing -/
+
+def nativeCuspSet (ε : ℝ) : Set _root_.Center.Native.CompactBase :=
+  {_root_.Center.Native.cuspPoint} ∪ OnePoint.some '' nativeEnd ε
+
+theorem coe_mem_nativeCuspSet_iff (ε : ℝ) (b : BaseOrbifold) :
+    (b : CompactBase) ∈ nativeCuspSet ε ↔ b ∈ nativeEnd ε := by
+  constructor
+  · rintro (h | ⟨b', hb', hb⟩)
+    · exact absurd (mem_singleton_iff.mp h) (OnePoint.coe_ne_infty b)
+    · rw [OnePoint.coe_injective hb] at hb'
+      exact hb'
+  · intro h
+    exact Or.inr ⟨b, h, rfl⟩
+
+/-- A point of the open centre over the deep end of the base lies in the cusp end of `X°`. -/
+theorem mem_range_cuspEnd_of_baseProjection_mem {ε : ℝ} (hε : 0 < ε ∧ ε ≤ 1/2) (o : OpenCenter)
+    (ho : baseProjection o ∈ nativeEnd ε) : o ∈ Set.range (cuspEnd (1/2) (by norm_num)) := by
+  obtain ⟨p, rfl⟩ := Quotient.mk_surjective o
+  change openCenterMk p ∈ _
+  rw [mem_nativeEnd_iff hε] at ho
+  obtain ⟨z, hz, hzp⟩ := ho
+  have hzp' : baseMk z = baseMk p.1 := hzp
+  obtain ⟨γ, hγ⟩ := MulAction.mem_orbit_iff.mp (Quotient.exact hzp')
+  obtain ⟨e, c, he⟩ := exists_deck_lift γ
+  have hmem : openCenterMk (e • p) ∈ openCenterMk '' {p : Total 4 | p.1 ∈ horoball (2 * (1/2))} := by
+    refine ⟨e • p, ?_, rfl⟩
+    show (e • p).1 ∈ horoball (2 * (1/2))
+    rw [paperData.deckGroup_smul_def, he.1 p]
+    show baseAction γ p.1 ∈ horoball (2 * (1/2))
+    have : baseAction γ p.1 = z := hγ
+    rw [this, mem_horoball_iff]
+    rw [mem_horoball_iff] at hz
+    refine lt_of_le_of_lt ?_ hz
+    rw [show (2 * (1/2) : ℝ) = 1 by norm_num, le_div_iff₀ (by linarith : (0:ℝ) < 2 * ε)]
+    linarith
+  rw [← cuspEnd_image_inner (1/2) (by norm_num)] at hmem
+  have hsm : openCenterMk (e • p) = openCenterMk p := paperData.openCenterMk_smul e p
+  rw [hsm] at hmem
+  exact Set.image_subset_range _ _ hmem
+
+theorem native_gluing_inputs (ℓ : ℤ) :
+  IsOpenEmbedding (_root_.Center.Native.toricCuspCap.capInclusion ℓ) ∧
+  (∀ ε : ℝ, 0<ε → ε<1/2 → ∀ x : _root_.Center.Native.ToricClosed ℓ,
+    _root_.Center.Native.toricProjection ℓ x ∈ nativeCuspSet ε →
+    x∈Set.range (_root_.Center.Native.toricCuspCap.capInclusion ℓ)) ∧
+  (∀ ε : ℝ, 0<ε → ε<1/2 → ∀ p : _root_.Center.Native.ToricCap.Cap,
+    _root_.Center.Native.toricProjection ℓ (_root_.Center.Native.toricCuspCap.capInclusion ℓ p) ∈ nativeCuspSet ε ↔
+    ‖_root_.Center.Native.ToricCap.capHeight p‖<ε) := by
+  refine ⟨Glue.isOpenEmbedding_inr toricCuspCap.cuspEnd_isOpenEmbedding
+    (toricCuspCap.shearedCollar_isOpenEmbedding ℓ), ?_, ?_⟩
+  · intro ε hε hε' x hx
+    rcases Glue.exists_rep x with ⟨o, rfl⟩ | ⟨y, -, rfl⟩
+    · have hx' : baseProjection o ∈ nativeEnd ε := by
+        rw [← coe_mem_nativeCuspSet_iff]
+        exact hx
+      obtain ⟨q, hq⟩ := mem_range_cuspEnd_of_baseProjection_mem ⟨hε, le_of_lt hε'⟩ o hx'
+      refine ⟨toricCuspCap.collar (cuspShear (-ℓ) q.1, q.2), ?_⟩
+      rw [← toricCuspCap.inclusion_cuspEnd ℓ q]
+      show toricCuspCap.inclusion ℓ (cuspEnd (1/2) (by norm_num) q) = _
+      rw [hq]
+      rfl
+    · exact ⟨y, rfl⟩
+  · intro ε hε hε' p
+    show capProjection (1/2) (by norm_num) p ∈ nativeCuspSet ε ↔ ‖capHeight p‖ < ε
+    by_cases h : capHeight p = 0
+    · rw [capProjection_of_eq _ h, h, norm_zero]
+      exact ⟨fun _ => hε, fun _ => Or.inl rfl⟩
+    · rw [capProjection_of_ne _ h, coe_mem_nativeCuspSet_iff]
+      constructor
+      · rintro ⟨x, hx, hxp⟩
+        have hemb := baseCuspEnd_injective (by norm_num : (0:ℝ) < 1/2)
+          (horoballPreciselyInvariant le_rfl)
+        have := hemb hxp
+        rw [← depth_val h]
+        have hx2 : (x.2 : ℝ) < ε := hx
+        have : x.2 = depth p := congrArg Prod.snd this
+        rw [← this]
+        exact hx2
+      · intro hp
+        refine ⟨(angle (capHeight p), depth p), ?_, rfl⟩
+        show (depth p : ℝ) < ε
+        rw [depth_val h]
+        exact hp
 
 end Center.Native.CuspFibre

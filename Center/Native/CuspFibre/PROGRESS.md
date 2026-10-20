@@ -29,20 +29,14 @@ commit, update this file and the receipt.
 - N41 `Lib/Topology/Compactification/OnePoint/EndBasis.lean` — bfa93bb4
 - N43 `Lib/Topology/Gluing/CompletePreimage.lean` — 7f71146d
 - N40 `Center/Native/CuspFibre/Geometry.lean` — f431a421
+- N42 `Center/Native/CuspFibre/Geometry.lean` — 33ea1465
 
 ## In progress
-- B42 (N42): `nativeCuspSet`, `native_gluing_inputs` in `Center/Native/CuspFibre/Geometry.lean`.
-  Nothing written to the file yet. Plan: (a) `Glue.isOpenEmbedding_inr` with
-  `cuspEnd_isOpenEmbedding`/`shearedCollar_isOpenEmbedding`; (b) a point of `X_ℓ` over the
-  deep cusp set is in the cap: by `Glue.exists_rep`, an open-part point `inl o` over
-  `nativeEnd ε` has `o ∈ openCenterMk '' {p | p.1 ∈ horoball (1/(2ε))}` (lift the base element
-  with `exists_deck_lift` in `CompactCore.lean`), hence in the cusp end of depth `< ε ≤ 1/2`,
-  hence in the overlap (`inclusion_cuspEnd`); (c) the cap projection: `capProjection` of
-  `toricCuspDataHalf` (see `Center/Native/ToricCap/Projection.lean`) lands in
-  `nativeCuspSet ε` iff `‖capHeight p‖ < ε`.
+- B44 (N44): literal native preimages for every framing, `Center/Native/CuspFibre/Geometry.lean`.
+  Nothing written yet; read `### N44` in the ledger first.
 
 ## Next (in this order)
-- N44 (CHARGED, `Geometry.lean`), N45 (`Lib/Topology/Homotopy/CofinalRetraction.lean`),
+- N45 (`Lib/Topology/Homotopy/CofinalRetraction.lean`),
   N46 (`Center/Native/CuspFibre/Retraction.lean`, discharges CF1), N32
   (`Lib/Geometry/Toric/A2/LocalSystem.lean`), N47, N48 (stalk evaluation), N37.
 - Then the deferred N07 and the homology half: N08–N21, N26–N31, N33–N36, N38, N39 (CF2),
