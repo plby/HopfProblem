@@ -9,13 +9,21 @@ Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`
   alone); closure 14,697 `Hopf.*` constants (= the legacy `W1`; the complex atlas alone is 5,078).
   P11 row of `PLACEHOLDERS.md` marked inhabited.
 
+- Stage 1 (two commits): `Glue.lift`/`Glue.homeomorphOfLift` in `Lib/Topology/Gluing/OpenEmbedding.lean`;
+  `W4W1/LegacyZeroIdentification.lean` — the register `ZeroIdentification` (P11a: the open center inside
+  the old threefold, P11b: the toric cap inside it, agreeing along the cusp end, covering, meeting only
+  there), `ZeroIdentification.homeomorph`, `analyticRealization I P` (conditional closure 5,091 `Hopf.*`,
+  of which 4,959 is the definition of the old threefold); `W4W1/CenterNativeBaseBridge.lean` — the base
+  identification `CompactBase ≃ₜ TriangleCompactifiedOrbitSpace` proved by the explicit conjugator
+  (closure 39).
+
 ## In progress
-- Stage 1: the direct homeomorphism `P.closed.Space 0 ≃ₜ CenterFamily.CenterSpace 0`, piece by
-  piece, starting with the base identification `CompactBase ≃ₜ TriangleCompactifiedOrbitSpace`.
+- Stage 2: move the definition of the old zero threefold and its complex atlas out of `Hopf/Proof`
+  (verbatim, per commit, smallest closure first).
 
 ## Next
-- Stage 2: move the complex-atlas material the native theorem needs out of `Hopf/Proof` (verbatim,
-  per commit, smallest closure first); stage 3: native twins and agreement theorems.
+- Stage 3: native twins and agreement theorems; the register P11a/P11b stays unless a piece comes
+  within reach.
 
 ## Blocked
 - None.
