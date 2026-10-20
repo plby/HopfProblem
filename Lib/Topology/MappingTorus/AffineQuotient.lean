@@ -979,6 +979,65 @@ theorem abelianEquiv_generator {n : ℕ} (D : Datum n) :
   show Multiplicative.toAdd (toAbelianPresentation D (liftGenerator D)) = _
   rw [toAbelianPresentation_liftGenerator, toAdd_ofAdd]
 
+/-! ### Characters of `Π` -/
+
+/-- The restriction of a character `Π → ℤ` to the lattice of translations. -/
+def characterRestriction {n : ℕ} (D : Datum n) :
+    Additive (Pi D →* Multiplicative ℤ) →+ ((Fin n → ℤ) →ₗ[ℤ] ℤ) where
+  toFun χ :=
+    { toFun := fun lam => Multiplicative.toAdd (Additive.toMul χ (translate D lam))
+      map_add' := fun lam μ => by
+        rw [← translate_mul, map_mul, toAdd_mul]
+      map_smul' := fun c lam => by
+        rw [translate_zpow, map_zpow, toAdd_zpow, smul_eq_mul]
+        rfl }
+  map_zero' := by
+    apply LinearMap.ext
+    intro lam
+    rfl
+  map_add' χ ψ := by
+    apply LinearMap.ext
+    intro lam
+    rfl
+
+theorem characterRestriction_apply {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) (lam : Fin n → ℤ) :
+    characterRestriction D (Additive.ofMul χ) lam = Multiplicative.toAdd (χ (translate D lam)) :=
+  rfl
+
+theorem characterRestriction_range {n : ℕ} (D : Datum n) :
+    Set.range (characterRestriction D) = {ξ | (∀ lam, ξ (D.A.mulVec lam) = ξ lam) ∧ (D.m : ℤ) ∣ ξ D.v} := by
+  ext ξ
+  constructor
+  · rintro ⟨χ, rfl⟩
+    obtain ⟨χ, rfl⟩ := Additive.ofMul.surjective χ
+    refine ⟨fun lam => ?_, ?_⟩
+    · rw [characterRestriction_apply, characterRestriction_apply, ← liftGenerator_conj]
+      simp only [map_mul, map_inv, toAdd_mul, toAdd_inv, add_neg_cancel_comm]
+    · refine ⟨Multiplicative.toAdd (χ (liftGenerator D)), ?_⟩
+      rw [characterRestriction_apply, ← liftGenerator_pow_m, map_pow, toAdd_pow, nsmul_eq_mul]
+  · rintro ⟨hA, c, hc⟩
+    let f : (Fin n → ℤ) ⊕ Unit → Multiplicative ℤ := fun x => match x with
+      | Sum.inl lam => Multiplicative.ofAdd (ξ lam)
+      | Sum.inr _ => Multiplicative.ofAdd c
+    have hf : ∀ r ∈ Relations D, FreeGroup.lift f r = 1 := by
+      rintro r (⟨lam, μ, rfl⟩ | ⟨lam, rfl⟩ | rfl)
+      · rw [map_mul, map_mul, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of,
+          FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, ← ofAdd_add, ← map_add]
+      · rw [map_mul, map_mul, map_mul, map_inv, map_inv, FreeGroup.lift_apply_of,
+          FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, mul_inv_cancel_comm, hA]
+      · rw [map_mul, map_pow, map_inv, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
+        dsimp only [f]
+        rw [mul_inv_eq_one, ← ofAdd_nsmul, hc, nsmul_eq_mul]
+    refine ⟨Additive.ofMul (PresentedGroup.toGroup hf), ?_⟩
+    apply LinearMap.ext
+    intro lam
+    rw [characterRestriction_apply, translate, PresentedGroup.toGroup.of]
+    rfl
+
 end AffineCyclicQuotient
 
 /-! ## The mapping torus of a conjugate homeomorphism -/
