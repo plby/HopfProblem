@@ -54,6 +54,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
 - Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR005 / N05 — tensor diagonal and graded commutativity
+
+- Commit: `8a6111f5`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing/GradedCommutativity.lean`, `Lib.lean`.
+- Outputs (25): `SingularIntegralCohomology.tensorChains`, `SingularIntegralCohomology.tensorDiagonal`, `SingularIntegralCohomology.tensorSwap`, `SingularIntegralCohomology.tensorSwap_tmul`, `SingularIntegralCohomology.tensorDiagonal_natural`, `SingularIntegralCohomology.tensorEvaluate`, `SingularIntegralCohomology.tensorEvaluate_tmul`, `SingularIntegralCohomology.tensorEvaluate_diagonal`, `SingularIntegralCohomology.simplexSpace`, `SingularIntegralCohomology.simplexProjector`, `SingularIntegralCohomology.simplexProjector_zero`, `SingularIntegralCohomology.simplexProjector_succ`, `SingularIntegralCohomology.coneSimplex`, `SingularIntegralCohomology.coneSimplex_apply`, `SingularIntegralCohomology.simplexCone`, `SingularIntegralCohomology.simplexCone_simplex`, `SingularIntegralCohomology.simplexContraction`, `SingularIntegralCohomology.simplexContraction_hom`, `SingularIntegralCohomology.simplexTensorContraction`, `SingularIntegralCohomology.simplexTensorContraction_tmul`, `SingularIntegralCohomology.tensorDiagonalHomotopy`, `SingularIntegralCohomology.tensorDiagonalHomotopy_natural`, `SingularIntegralCohomology.tensorDiagonalHomotopy_zero`, `SingularIntegralCohomology.tensorDiagonalHomotopy_simplex`, `SingularIntegralCohomology.cup_graded_comm`.
+- Notes: New legacy file, imported from Lib.lean (`lake build Lib`: Build completed successfully (9478 jobs)). D is a chain map by testing against all cochain pairs (tensorChains_ext + tensorEval_d + Leibniz). The homotopy is built by recursion over all spaces at once (diagonalHomotopyChain) exactly by the recorded identity-simplex recursion; tensorDiagonalHomotopy.hom n (n+1) = diagonalHomotopyChain n. Main helpers: tensor_d_tmul(_succ_succ/_zero_succ/_succ_zero), pairEval, tensorEval(_tmul/_d), tensorChains_ext, diagonalChain, swapChain, coneCoord/coneValue (cone via quotient map of compact→Hausdorff), coneSimplex_comp_face_*, cone_boundary_*, tensorContractionChain, diagonalHomotopy_identity, graded_comm_classes.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity` — `Build completed successfully (8797 jobs).`
+- Axioms (`#print axioms` of every output): all 25 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
