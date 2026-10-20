@@ -5811,3 +5811,12 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 #check W4W1.NativeFordFold.exists_fold
 #print axioms W4W1.NativeFordFold.exists_fold
+
+#check W4W1.LegacyAnalyticRealization.homeomorph
+#print axioms W4W1.LegacyAnalyticRealization.homeomorph
+
+#check W4W1.LegacyAnalyticRealization.legacyAnalyticRealization
+#print axioms W4W1.LegacyAnalyticRealization.legacyAnalyticRealization
+
+#check W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
+#print axioms W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization

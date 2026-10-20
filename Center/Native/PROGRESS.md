@@ -1,3 +1,27 @@
+# P11 — the analytic realization (seat `p11`, branch `seat/p11`, worktree `/home/goblin/hopf-p11`)
+
+Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`.
+
+## Done
+- Stage 0 (this commit): `W4W1/LegacyAnalyticRealization.lean` — `legacyAnalyticRealization P :
+  AnalyticRealization P.closed` (the old complex atlas transported along `X_0 ≃ₜ S⁶ ≃ₜ CenterSpace 0`),
+  `mathoverflow_1973_of_legacyRealization P` (the theorem of `Challenge.lean` under `Placeholders`
+  alone); closure 14,697 `Hopf.*` constants (= the legacy `W1`; the complex atlas alone is 5,078).
+  P11 row of `PLACEHOLDERS.md` marked inhabited.
+
+## In progress
+- Stage 1: the direct homeomorphism `P.closed.Space 0 ≃ₜ CenterFamily.CenterSpace 0`, piece by
+  piece, starting with the base identification `CompactBase ≃ₜ TriangleCompactifiedOrbitSpace`.
+
+## Next
+- Stage 2: move the complex-atlas material the native theorem needs out of `Hopf/Proof` (verbatim,
+  per commit, smallest closure first); stage 3: native twins and agreement theorems.
+
+## Blocked
+- None.
+
+---
+
 # Documentation corrections — 2026-10-20
 
 ## Done
