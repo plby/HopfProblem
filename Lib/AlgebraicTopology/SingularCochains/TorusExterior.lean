@@ -172,6 +172,129 @@ theorem coordinateHomologyBasis_apply (n r : ℕ) (J : Fin r ↪o Fin n) :
     PeriodTorusHigherHomology.coordinateTorusBasis_apply]
   rfl
 
+/-! ## The character marking in degree one -/
+
+/-- The row matrix of an integer vector. -/
+def rowMatrix {n : ℕ} (v : Fin n → ℤ) : Matrix (Fin 1) (Fin n) ℤ := fun _ j => v j
+
+/-- The character `χ_v` is the matrix map of its row followed by `T¹ ≅ S¹`. -/
+theorem character_eq_comp {n : ℕ} (v : Fin n → ℤ) :
+    character v = torusMap (rowMatrix v) ≫ TopCat.ofHom ⟨circleTorusOne, circleTorusOne.continuous⟩ :=
+  rfl
+
+/-- The coordinate first homology `w ↦ [ℓ_w]` of the torus. -/
+def torusH1 (n : ℕ) : (Fin n → ℤ) →ₗ[ℤ] Hom (torus n) 1 :=
+  PeriodTorusHigherHomology.coordinateH1 n
+
+/-- The positive loop class of the circle. -/
+def circleLoop : Hom circle 1 :=
+  SingularChains.loopHomologyClass PeriodTorusHigherHomology.CirclePaths.positiveLoop
+
+theorem torusH1_surjective (n : ℕ) : Function.Surjective (torusH1 n) :=
+  PeriodTorusHigherHomology.coordinateH1_surjective n
+
+theorem pushforward_torusMap_torusH1 {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (w : Fin n → ℤ) :
+    pushforward (torusMap L) 1 (torusH1 n w) = torusH1 m (L *ᵥ w) :=
+  PeriodTorusHigherHomology.coordinateH1_matrix_natural L w
+
+theorem pushforward_circleTorusOne :
+    pushforward (TopCat.ofHom ⟨circleTorusOne, circleTorusOne.continuous⟩) 1
+      (torusH1 1 (fun _ => 1)) = circleLoop :=
+  circleTorusOne_positiveLoop
+
+/-- Pushforward is functorial. -/
+theorem pushforward_comp {X Y Z : TopCat.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (r : ℕ) :
+    pushforward (f ≫ g) r = (pushforward g r).comp (pushforward f r) :=
+  SingularHomology.singularHomologyMap_comp f.hom g.hom r
+
+/-- Pushforward along the character on the coordinate first homology. -/
+theorem pushforward_character_torusH1 {n : ℕ} (v w : Fin n → ℤ) :
+    pushforward (character v) 1 (torusH1 n w) = (∑ j, v j * w j) • circleLoop := by
+  have hrow : rowMatrix v *ᵥ w = (∑ j, v j * w j) • (fun _ : Fin 1 => (1 : ℤ)) := by
+    funext i
+    simp [rowMatrix, Matrix.mulVec, dotProduct]
+  rw [character_eq_comp, pushforward_comp, LinearMap.comp_apply, pushforward_torusMap_torusH1, hrow,
+    map_zsmul, map_zsmul, pushforward_circleTorusOne]
+
+/-- The period of `χ_v^* e` on the coordinate loop class of `w` is `Σⱼ vⱼ wⱼ`. -/
+theorem characterPullback_period (n : ℕ) (v w : Fin n → ℤ) :
+    evaluation (torus n) 1 (pullback (character v) 1 circleGenerator) (torusH1 n w) =
+      ∑ j, v j * w j := by
+  rw [evaluation_natural, pushforward_character_torusH1, map_zsmul]
+  have h1 : evaluation circle 1 circleGenerator circleLoop = 1 := circleGenerator_period
+  rw [h1, smul_eq_mul, mul_one]
+
+/-- Degree-one classes of the torus are determined by their periods on coordinate loops. -/
+theorem torusCoh_one_ext {n : ℕ} {a b : Coh (torus n) 1}
+    (h : ∀ w, evaluation (torus n) 1 a (torusH1 n w) = evaluation (torus n) 1 b (torusH1 n w)) :
+    a = b := by
+  apply (torusEvaluationEquiv n 1).injective
+  rw [torusEvaluationEquiv_apply, torusEvaluationEquiv_apply]
+  apply LinearMap.ext
+  intro z
+  obtain ⟨w, rfl⟩ := torusH1_surjective n z
+  exact h w
+
+/-- The character marking `α_n(v) = χ_v^* e`, linear in `v` (P033). -/
+def characterClass (n : ℕ) : (Fin n → ℤ) →ₗ[ℤ] Coh (torus n) 1 where
+  toFun v := pullback (character v) 1 circleGenerator
+  map_add' v v' := torusCoh_one_ext fun w => by
+    rw [map_add, LinearMap.add_apply, characterPullback_period, characterPullback_period,
+      characterPullback_period, ← Finset.sum_add_distrib]
+    simp [add_mul]
+  map_smul' k v := torusCoh_one_ext fun w => by
+    rw [RingHom.id_apply, map_smul, LinearMap.smul_apply, characterPullback_period,
+      characterPullback_period, smul_eq_mul, Finset.mul_sum]
+    simp [mul_assoc]
+
+theorem characterClass_apply (n : ℕ) (v : Fin n → ℤ) :
+    characterClass n v = pullback (character v) 1 circleGenerator := rfl
+
+theorem characterClass_torusH1 (n : ℕ) (v w : Fin n → ℤ) :
+    evaluation (torus n) 1 (characterClass n v) (torusH1 n w) = ∑ j, v j * w j :=
+  characterPullback_period n v w
+
+theorem characterClass_period (n : ℕ) (v w : Fin n → ℤ) :
+    evaluation (torus n) 1 (characterClass n v) (PeriodTorusHigherHomology.coordinateH1 n w) =
+      ∑ j, v j * w j :=
+  characterPullback_period n v w
+
+theorem characterClass_bijective (n : ℕ) : Function.Bijective (characterClass n) := by
+  constructor
+  · intro v v' h
+    funext j
+    have := congrArg (fun a => evaluation (torus n) 1 a (torusH1 n (Pi.single j 1))) h
+    simp only [characterClass_torusH1] at this
+    simpa [Pi.single_apply] using this
+  · intro a
+    refine ⟨fun j => evaluation (torus n) 1 a (torusH1 n (Pi.single j 1)), ?_⟩
+    apply torusCoh_one_ext
+    intro w
+    rw [characterClass_torusH1]
+    conv_rhs => rw [pi_eq_sum_univ w, map_sum, map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [map_zsmul, map_zsmul, smul_eq_mul, mul_comm]
+    congr 2
+    congr 1
+    funext i
+    simp [Pi.single_apply, eq_comm]
+
+/-- The character marking is an isomorphism `ℤⁿ ≅ H¹(Tⁿ)`. -/
+def characterClassEquiv (n : ℕ) : (Fin n → ℤ) ≃ₗ[ℤ] Coh (torus n) 1 :=
+  LinearEquiv.ofBijective (characterClass n) (characterClass_bijective n)
+
+theorem characterClassEquiv_apply (n : ℕ) (v : Fin n → ℤ) :
+    characterClassEquiv n v = characterClass n v := rfl
+
+/-- Degree-one naturality: `f_L^* α_m(v) = α_n(Lᵀ v)`. -/
+theorem characterClass_natural {m n : ℕ} (L : Matrix (Fin m) (Fin n) ℤ) (v : Fin m → ℤ) :
+    pullback (torusMap L) 1 (characterClass m v) = characterClass n (L.transpose *ᵥ v) := by
+  apply torusCoh_one_ext
+  intro w
+  rw [evaluation_natural, pushforward_torusMap_torusH1, characterClass_torusH1,
+    characterClass_torusH1, Matrix.mulVec_transpose]
+  exact Matrix.dotProduct_mulVec v L w
+
 end SingularIntegralCohomology
 
 end

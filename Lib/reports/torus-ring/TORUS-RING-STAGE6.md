@@ -108,6 +108,15 @@ only definitional or coercion steps or standard sublemmas of the cited paragraph
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
 - Axioms (`#print axioms` of every output): all 9 outputs within [propext, Classical.choice, Quot.sound].
 
+### TR011 / N11 — positive circle generator
+
+- Commit: `3c6988e0`.
+- Files: `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`.
+- Outputs (8): `SingularIntegralCohomology.circleTorusOne`, `SingularIntegralCohomology.circleTorusOne_positiveLoop`, `SingularIntegralCohomology.circleGenerator`, `SingularIntegralCohomology.circleGenerator_period`, `SingularIntegralCohomology.circleGenerator_unique`, `SingularIntegralCohomology.circleCoh_two_subsingleton`, `SingularIntegralCohomology.circleGenerator_sq`, `SingularIntegralCohomology.circle`.
+- Notes: circleGenerator := (evaluationSuccEquiv circle 0).symm of the coordinate functional H1(S1) ≅ ℤ; the positive loop corresponds to 1 by the circle boundary of the positive cross product (N08 reuse). Helpers: circleHomologyOneEquiv_positiveLoop, circle_dual_apply, circleH1Functional, instances circle_homology_zero_free / circle_homology_one_free.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.IntegralRing` — `Build completed successfully (8796 jobs).`
+- Axioms (`#print axioms` of every output): all 8 outputs within [propext, Classical.choice, Quot.sound].
+
 ## Returns
 
 None.
