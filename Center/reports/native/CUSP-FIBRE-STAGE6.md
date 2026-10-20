@@ -584,3 +584,32 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
 - Focused check: `lake.sh build Lib.Geometry.Toric.A2.Collapse` — `Build completed successfully
   (8759 jobs)`; probe `scratch/probe_N11.lean`, 12 `#print axioms` lines within
   `[propext, Classical.choice, Quot.sound]` (`scratch/b11.log`).
+
+### B12 — N12, good pairs and the relative quotient comparison (PARTIAL, 36 of 39)
+
+- File: `Lib/Geometry/Toric/A2/RelativePairs.lean` (new, legacy header; imports the ledger's
+  modules), imported from `Lib.lean`. `PolarSurface.lean`: `mem_boundaryHex_iff_hexGauge`
+  extracted from the proof of `hexagon_boundary_disc` (statement unchanged).
+- Outputs (36): the relative complex as `coker(C(A) → C(X))`, compared with Lib's
+  `relativeComplex` (`relativeComplexIso`, natural); short exactness; the reduced complex as
+  `ker(C(X) → C(pt))`; collapses `X/A`, `quotientPairMap`, the comparison
+  `c ↦ q_* c - (const)_* c`. `goodPairReducedEquiv` (Hatcher 2.22): the comparison factors as
+  `C(X,A) ≅ C(X,A)_Lib → C(X/A,pt)_Lib ≅ C̃(X/A)` (pointed complex = reduced complex), and the middle
+  map is bijective by the five lemma for `(X,A) → (X,U)`, `(X/A,pt) → (X/A,U/A)` (homotopy
+  equivalences `A ≃ U`, `pt ≃ U/A` from the collar, the latter descended along the quotient),
+  excision to `Aᶜ`, `{pt}ᶜ` and the homeomorphism `Aᶜ ≅ {pt}ᶜ`; naturality on chains.
+  `collapse_goodPairs`: the radial collar `{gauge > 1/2}` of the planar hexagon, `G(t,p) =
+  ((1-t)/g(p) + t) p`, transported to the polygon, times `T_f`, and descended along the polar
+  quotient `H × T_f → W` and along `H × T_f → T_B × T_f ≅ F` (`collar_descend`; the only
+  identifications lie over the boundary, `polarQ_fibre`). `collapse_quotientHomeo`,
+  `polygon_quotientHomeo`: surjections of compact Hausdorff spaces injective off the collapsed
+  closed subset (`quotientPairHomeo`, `t2Space_quotientPair` by normality);
+  `collapseRelativeEquiv` from the two good-pair equivalences and the homeomorphism.
+- Deferred (not returned): `polygonChain`, `polygonChain_boundary`, `polygonChain_baseClass`;
+  the hexagon edges are not affine in any chart, so the chain is the singular cone from the
+  centre, and its class in `H₂(T_B)` has to be compared with `productTorusTopClass 2`.
+  Consumer: N16.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.RelativePairs` — `Build completed
+  successfully (8765 jobs)`; probe `scratch/probe_N12.lean` re-elaborates the 36 statements,
+  36 `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b12.log`).
+
