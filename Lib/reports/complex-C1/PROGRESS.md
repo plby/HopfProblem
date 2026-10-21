@@ -95,8 +95,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `10dbc86e`.
 - C1-N24 — `Center/Native/Complex/FinitePointCharts.lean` (new; registered in `Center.lean`,
   probed in `Center/Proof/AxiomAudit.lean`), outputs `finitePoint_torus_free`,
-  `finitePoint_family_free`. Commit: the `(C1-N24)` commit in the git log (hash recorded at
-  the next boundary).
+  `finitePoint_family_free`. Commit `72486bf0`.
+- C1-N25 — `Center/Native/Complex/FinitePointCharts.lean`, outputs `finiteQuotientAtlas`,
+  `finiteNeighborhoodAtlas`, `finiteFamily_quotient`, `finiteNeighborhood_isManifold`. Commit:
+  the `(C1-N25)` commit in the git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -104,9 +106,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- The remaining CHARGED nodes:
-  N25–N26 appended to `Center/Native/Complex/FinitePointCharts.lean` (sections `N25`, `N26`;
-  probes appended to the `FinitePointCharts` block of `Center/Proof/AxiomAudit.lean`). The supplier
+- The last CHARGED node:
+  N26 appended to `Center/Native/Complex/FinitePointCharts.lean` (section `N26`; probe
+  appended to the `FinitePointCharts` block of `Center/Proof/AxiomAudit.lean`). The supplier
   obligations S19, S21, S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.
   Axiom probes of CHARGED outputs are run through a scratch file
   `/home/goblin/.claude/jobs/06995e68/tmp/c1_axioms_Nxx.lean` with `lake.sh env lean` (the

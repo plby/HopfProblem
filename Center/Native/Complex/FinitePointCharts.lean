@@ -34,6 +34,66 @@ theorem finitePoint_family_free (i : Fin 2) (r : Charts.Radius i)
   fun h => Charts.source_free i r g p h
 end N24
 
+section N25
+open _root_.Center.Native _root_.Center.Native.FinitePoint
+local notation "E₃" => EuclideanSpace ℂ (Fin 3)
+
+/-- The complex structure of the chart source `(D × T⁴)/C`: the covering-quotient structure of
+a complex structure on the total family, for the free cyclic action. -/
+@[instance_reducible]
+def finiteQuotientAtlas (i : Fin 2) (r : Charts.Radius i)
+    (cFam : ChartedSpace E₃ (Charts.disc i r × Torus 4)) :
+    ChartedSpace E₃ (Charts.ChartSource i r) :=
+  letI := cFam
+  CoveringQuotient.chartedSpace (E := E₃)
+    (EquivariantQuotientGeometry.finiteFreeCover (Multiplicative (ZMod (order i)))
+      (Charts.source_free i r))
+
+/-- The complex structure of the native neighbourhood `f_ℓ⁻¹(j(D))`: the quotient structure
+transported along the native chart. -/
+@[instance_reducible]
+def finiteNeighborhoodAtlas (ℓ : ℤ) (i : Fin 2) (r : Charts.Radius i)
+    (cFam : ChartedSpace E₃ (Charts.disc i r × Torus 4)) :
+    ChartedSpace E₃ (Charts.Neighborhood ℓ i r) :=
+  letI := finiteQuotientAtlas i r cFam
+  ManifoldAtlasTransport.chartedSpace (H := E₃) (Charts.chart ℓ i r)
+
+/-- The chart source is a complex manifold with holomorphic local-diffeomorphic quotient map
+when the total family is a complex manifold on which the cyclic action is holomorphic. -/
+theorem finiteFamily_quotient (i : Fin 2) (r : Charts.Radius i)
+    (cFam : ChartedSpace E₃ (Charts.disc i r × Torus 4))
+    (hFam : letI := cFam; IsManifold 𝓘(ℂ, E₃) 1 (Charts.disc i r × Torus 4))
+    (hG : letI := cFam; ∀ g : Multiplicative (ZMod (order i)),
+      ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 (fun p : Charts.disc i r × Torus 4 => g • p)) :
+    letI := cFam
+    letI := finiteQuotientAtlas i r cFam
+    IsManifold 𝓘(ℂ, E₃) 1 (Charts.ChartSource i r) ∧
+      IsLocalDiffeomorph 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 (Charts.sourceMk i r) := by
+  let _ := cFam
+  have _ : IsManifold 𝓘(ℂ, E₃) 1 (Charts.disc i r × Torus 4) := hFam
+  exact ComplexManifold.quotient_isManifold
+    (EquivariantQuotientGeometry.finiteFreeCover (Multiplicative (ZMod (order i)))
+      (Charts.source_free i r)) hG
+
+/-- The native neighbourhood is a complex manifold for the transported structure, and the
+native chart is a biholomorphism onto it. -/
+theorem finiteNeighborhood_isManifold (ℓ : ℤ) (i : Fin 2) (r : Charts.Radius i)
+    (cFam : ChartedSpace E₃ (Charts.disc i r × Torus 4))
+    (hFam : letI := cFam; IsManifold 𝓘(ℂ, E₃) 1 (Charts.disc i r × Torus 4))
+    (hG : letI := cFam; ∀ g : Multiplicative (ZMod (order i)),
+      ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 (fun p : Charts.disc i r × Torus 4 => g • p)) :
+    letI := finiteQuotientAtlas i r cFam
+    letI := finiteNeighborhoodAtlas ℓ i r cFam
+    IsManifold 𝓘(ℂ, E₃) 1 (Charts.Neighborhood ℓ i r) ∧
+      ∃ d : Diffeomorph 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) (Charts.ChartSource i r) (Charts.Neighborhood ℓ i r) 1,
+        d.toHomeomorph = Charts.chart ℓ i r := by
+  let _ := finiteQuotientAtlas i r cFam
+  have _ : IsManifold 𝓘(ℂ, E₃) 1 (Charts.ChartSource i r) :=
+    (finiteFamily_quotient i r cFam hFam hG).1
+  exact ⟨ManifoldAtlasTransport.isManifold 𝓘(ℂ, E₃) 1 (Charts.chart ℓ i r),
+    ComplexManifold.transport_biholomorph (E := E₃) (Charts.chart ℓ i r)⟩
+end N25
+
 end Center.Native.Complex
 
 end

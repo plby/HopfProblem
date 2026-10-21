@@ -1305,3 +1305,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.finitePoint_torus_free
 #check @Center.Native.Complex.finitePoint_family_free
 #print axioms Center.Native.Complex.finitePoint_family_free
+#check @Center.Native.Complex.finiteQuotientAtlas
+#print axioms Center.Native.Complex.finiteQuotientAtlas
+#check @Center.Native.Complex.finiteNeighborhoodAtlas
+#print axioms Center.Native.Complex.finiteNeighborhoodAtlas
+#check @Center.Native.Complex.finiteFamily_quotient
+#print axioms Center.Native.Complex.finiteFamily_quotient
+#check @Center.Native.Complex.finiteNeighborhood_isManifold
+#print axioms Center.Native.Complex.finiteNeighborhood_isManifold

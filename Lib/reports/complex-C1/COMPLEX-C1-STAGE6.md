@@ -382,7 +382,23 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.FinitePointCharts` →
   `Build completed successfully (9195 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N24)`), recorded at the next boundary.
+- commit: `72486bf0`.
+
+### C1-N25 — `Center/Native/Complex/FinitePointCharts.lean`
+
+- outputs: `Center.Native.Complex.finiteQuotientAtlas`, `finiteNeighborhoodAtlas` (bodies as
+  recorded: `CoveringQuotient.chartedSpace` of `finiteFreeCover` with `Charts.source_free`,
+  then `ManifoldAtlasTransport.chartedSpace` along `Charts.chart ℓ i r`),
+  `finiteFamily_quotient` (`quotient_isManifold`, N08, on the finite free cover — P048 applied
+  to the actual family, P056a), `finiteNeighborhood_isManifold`
+  (`ManifoldAtlasTransport.isManifold` and `transport_biholomorph`, N04 — P033/P013 along the
+  native chart). Signatures as recorded. Probes added to `Center/Proof/AxiomAudit.lean`. The
+  supplier obligation S25 (the complex structure on the actual family with holomorphic cyclic
+  action) stays the hypotheses `cFam`, `hFam`, `hG`.
+- focused check: `lake.sh build Center.Native.Complex.FinitePointCharts` →
+  `Build completed successfully (9195 jobs).`
+- axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N25)`), recorded at the next boundary.
 
 ## Returns
 
