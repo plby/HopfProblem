@@ -59,6 +59,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B058–B064 | N06v, N06w, N06x, N06y, N06z, N06aa, N06ab | `695c8d01` | `Center.Native.FinitePoint.Cohomology.{gammaEta_square, gammaEta_q, q_square, gamma_h, gamma_zeta, eta_h, eta_zeta}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
 | B069–B073 | N06q, N06r, N06s, N06t, N06u | `10fb7958` | `Center.Native.FinitePoint.Cohomology.{actionPullback, invariants, invariants_iff, invariantBasis0, invariantBasis0_single, invariantBasis1, invariantBasis1_single, invariantBasis2, invariantBasis2_single, invariantBasis3, invariantBasis3_single, invariantBasis4, invariantBasis4_single}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds (all 13, and the FREE helper `orderedCup_four`) |
 | B093, B094 | N09a, N09b | `2853b1e5` | `Center.Native.FinitePoint.Lattice.{etaLattice, kernel_character_pair, latticeCokernel, latticeCokernel_mk}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
+| B095–B097 | N09c, N09d, N09e | `dc8f3e3c` | `Center.Native.FinitePoint.MappingTori.{abelianCoordinates, abelianCoordinates_class, firstHomologyCoordinates, firstHomologyCoordinates_cover}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8823 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -629,3 +630,19 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   coordinatewise computation for the reverse inclusion; `latticeCokernel` is `Submodule.quotEquivOfEq` composed
   with `LinearMap.quotKerEquivOfSurjective` of `(γ, ηᵢ)` (helpers `etaLattice_apply`, `characterPair_surjective`),
   so `latticeCokernel_mk` is `rfl`.
+- B095–B097: `FinitePointMappingTori.lean` now imports the recorded `Center.Native.FinitePointCohomology` (the
+  earlier deviation to `FinitePointLattices` is resolved) and, beyond the recorded list,
+  `Lib.AlgebraicTopology.SingularCochains.CoverTransfer` (`firstHurewicz`, N08h) and
+  `Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv` (bijectivity of `π₁` of a homotopy equivalence);
+  both deviations recorded here. `abelianCoordinates` is `LinearEquiv.ofBijective` of the lift of
+  `([λ], k) ↦ (σᵢ mᵢ γ(λ) + k, ηᵢ(λ))` to the presentation (helpers `etaLattice_translation`, `range_datum_eq`,
+  `cokernelPair`, `presentationPair`, `span_le_ker_presentationPair`, `presentationCoordinates`,
+  `abelianClass_eq_zero`, `abelianClass_relation`); injectivity by writing `(λ, k)` as a multiple of the relation
+  plus a class in `(Aᵢ - 1)Λ`. `firstHomologyCoordinates` is the inverse Hurewicz isomorphism at the base point
+  `[0]` (`basePoint`, `space_pathConnected`), the homeomorphism `quotientEquiv` on `π₁` (`pi1Equiv`), the
+  anti-isomorphism `endpointEquivOp` (R5) followed by `(MulEquiv.inv' Π).symm` and inversion on the abelianization
+  (`deckAbelianization`, with `deckAbelianization_loop`: the class of a loop goes to the deck element carrying `0`
+  to the endpoint of its lift), the presentation `abelianEquiv` (N08g) and `abelianCoordinates`. The square
+  `firstHomologyCoordinates_cover` is computed on the period loop of `λ`, whose lift is the straight segment
+  (`endpointEquivOp_lift`); the deck element is `t_λ` by the freeness of the deck action, the new FREE helper
+  `AffineCyclicQuotient.deckAction_zero_injective` appended to `Lib/Topology/MappingTorus/AffineQuotient.lean`.

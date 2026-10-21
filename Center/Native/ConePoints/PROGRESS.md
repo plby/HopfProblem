@@ -151,13 +151,16 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B093, B094 (N09a, N09b) `2853b1e5` — FinitePointLattices.lean (`etaLattice`, `ker (γ, ηᵢ) = im (Aᵢ - I)`, the cokernel
   `Λ/(Aᵢ - I)Λ ≃ ℤ²`).
 
+- B095–B097 (N09c–N09e) `dc8f3e3c` — FinitePointMappingTori.lean (`abelianCoordinates`, `firstHomologyCoordinates`,
+  the covering/Hurewicz square); FREE helper `deckAction_zero_injective` in AffineQuotient.lean. The file now
+  imports FinitePointCohomology (recorded), CoverTransfer and FundamentalGroup/HomotopyEquiv (deviations recorded).
+
 ## In progress (third seat)
-- B095–B097 (N09c–N09e): the abelianization coordinates of `Π`, `H₁(Sᵢ) ≃ ℤ²`, the covering/Hurewicz square
-  (FinitePointMappingTori.lean; needs the import of FinitePointCohomology there, which is now possible).
+- nothing in flight.
 
 ## Next
-- In ledger order: N07c (register P-1, blocked), N03g (R4),
-  N09c–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
+- In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
+  N12d–h, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
 - Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
   depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
