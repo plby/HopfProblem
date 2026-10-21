@@ -1399,6 +1399,16 @@ theorem deckEquiv_val {n : ℕ} (D : Datum n) (g : Pi D) :
     (deckEquiv D g : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)) = deckAction D g :=
   rfl
 
+/-- The deck action is free: two elements of `Π` carrying `0` to the same point are equal. -/
+theorem deckAction_zero_injective {n : ℕ} (D : Datum n) {g h : Pi D}
+    (e : deckAction D g 0 = deckAction D h 0) : g = h := by
+  apply (deckHom_bijective D).1
+  apply Subtype.ext
+  apply DFunLike.coe_injective
+  have hcov := (isQuotientCoveringMap_universalProjection D).isCoveringMap
+  exact hcov.eq_of_comp_eq (deckAction D g).continuous (deckAction D h).continuous
+    (funext fun y => (deckAction_mem_deck D g y).trans (deckAction_mem_deck D h y).symm) 0 e
+
 /-- The fundamental group of `T/⟨g⟩` is anti-isomorphic to `Π`: with the multiplication of
 `FundamentalGroup` (`γ * γ' = γ'.trans γ`), a loop goes to the element of `Π` carrying `0` to the
 endpoint of its lift at `0`. -/
