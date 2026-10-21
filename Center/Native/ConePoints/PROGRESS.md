@@ -144,11 +144,15 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B058–B064 (N06v–N06ab) `695c8d01` — FinitePointCohomology.lean (the marked pairing coefficients, by the
   normal form of nested cup products, tactic `cup_normal`).
 
+- B069–B073 (N06q–N06u) `10fb7958` — FinitePointCohomology.lean (the cyclic action on `H*(T⁴)`, its matrices in the
+  coordinate bases, the invariant bases `1`, `(γ, ηᵢ)`, `(γ ∪ ηᵢ, q)`, `(h, ζᵢ)`, `vol`); FREE helper `orderedCup_four`
+  in TorusExterior.lean. Left in flight by the cut-off agent, finished by the continuation (same seat, Claude Fable 5.1).
+
 ## In progress (third seat)
-- B069–B073 (N06q–N06u): the cyclic action on `H*(T⁴)` and its invariant bases.
+- nothing in flight.
 
 ## Next
-- In ledger order: B069–B073 (N06q–N06u, the invariant bases), N07c (register P-1, blocked), N03g (R4),
+- In ledger order: N07c (register P-1, blocked), N03g (R4),
   N09a–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
 - Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
   depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
