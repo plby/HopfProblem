@@ -769,3 +769,26 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
 - Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.ComplexProjectivePlane` —
   `Build completed successfully (8848 jobs)`; probe `scratch/probe_N18.lean`, 14 `#print axioms`
   lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b18.log`).
+
+### B19 — N19, the projective plane minus three coordinate balls (DONE, 10 of 10)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/PuncturedProjectivePlane.lean` (new, legacy header;
+  the ledger's imports plus `ComplexProjectivePlane`), imported from `Lib.lean`.
+- Outputs: all 10, signatures verbatim (`by sorry` holes in `projectiveAffine` filled; `exteriorRadius`
+  is `1/2`). Balls are the polydiscs `‖v_{i+1}‖, ‖v_{i+2}‖ < ‖v_i‖/2`; radius `1/2` makes them
+  disjoint and keeps the generic line `x + y + z = 0` outside. Each closed ball is the image of the
+  four-cube through the radial square-to-disc map `w ↦ (max(|Re w|,|Im w|)/|w|) w` in each complex
+  coordinate. Generic tools: `collar_sum`, `goodPair_of_cell` (a collared compact space mapping
+  homeomorphically onto the complement of a closed set gives a good pair, via `collar_descend` on
+  `Z ⊕ A`), `relativeMap_bijective_of_cell` (relative homeomorphisms between good pairs), and the
+  homology of `Y × Fin 3`. Hence `H_n(ℙ², A) ≅ H_n(three cubes, boundaries)`, computed by the pair
+  sequences (`H₃(∂I⁴) ≅ H₄(I⁴, ∂I⁴) ≅ H₄(S⁴, pt)`): `ℤ³` in degree four, zero otherwise. The
+  coordinates are the restrictions to `(ℙ², ℙ² - Bᵢ)`, normalized by `H₄(ℙ²) ≅ H₄(ℙ², ℙ² - Bᵢ)`
+  (scaling the `i`-th coordinate deforms `ℙ² - Bᵢ` onto the opposite line `≅ ℙ¹`), so the top class
+  maps to `(1,1,1)`; the three cells give a surjection onto `ℤ³`, bijective by the Orzech property.
+  `H₃(A) ≅ ℤ³/ℤ(1,1,1)` by the first isomorphism theorem on the connecting map; the exterior homology
+  is `ℤ, 0, ℤ, ℤ², 0, …` (`ℤ³/ℤ(1,1,1) ≅ ℤ²` by `(a,b,c) ↦ (a-c, b-c)`).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.PuncturedProjectivePlane` —
+  `Build completed successfully (8849 jobs)`; probe `scratch/probe_N19.lean`, 10 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b19.log`).
+
