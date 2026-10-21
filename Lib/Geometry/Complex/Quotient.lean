@@ -18,7 +18,10 @@ are those whose composite with the projection is holomorphic (`holomorphic_quoti
 invariant holomorphic maps descend uniquely (`holomorphic_descent`), continuous lifts of
 holomorphic maps are holomorphic (`holomorphic_lift`), the quotient of an invariant open subset
 carries the restricted structure (`quotient_restriction`), and biholomorphic coverings with the
-same orbits have biholomorphic quotients (`quotient_comparison`).
+same orbits have biholomorphic quotients (`quotient_comparison`). Any continuous open surjection
+with the orbits as fibres is a model of the orbit space (`orbitHomeomorph`); for a free action with
+disjoint sheets it is a quotient covering map (`fixedCarrier_cover`) and its target is a complex
+manifold (`fixedCarrier_holomorphic`).
 -/
 
 open Set Function Filter Manifold Topology
@@ -341,6 +344,94 @@ theorem quotient_comparison {N : Type b} [TopologicalSpace N] [ChartedSpace E N]
   rw [hd₂]
   exact (hd x).symm
 end N09Further
+
+/-! ## Fixed quotient carrier -/
+
+section N10
+variable {M : Type u} [TopologicalSpace M] {Q : Type v} [TopologicalSpace Q]
+  {G : Type w} [Group G] [MulAction G M] [ContinuousConstSMul G M]
+  (p : M → Q) (hp : Continuous p) (ho : IsOpenMap p) (hs : Function.Surjective p)
+  (horbit : ∀ x y : M, p x = p y ↔ ∃ g : G, y = g • x)
+
+/-- The homeomorphism from the orbit space onto a given quotient carrier of the action. -/
+def orbitHomeomorph (p : M → Q) (hp : Continuous p) (ho : IsOpenMap p)
+    (hs : Function.Surjective p) (horbit : ∀ x y : M, p x = p y ↔ ∃ g : G, y = g • x) :
+    MulAction.orbitRel.Quotient G M ≃ₜ Q := by
+  have hwd : ∀ x y : M, MulAction.orbitRel G M x y → p x = p y := by
+    intro x y hxy
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 hxy)
+    exact ((horbit y x).2 ⟨g, hg.symm⟩).symm
+  let f : MulAction.orbitRel.Quotient G M → Q := Quotient.lift p hwd
+  have hinj : Function.Injective f := by
+    rintro ⟨x⟩ ⟨y⟩ hxy
+    obtain ⟨g, hg⟩ := (horbit x y).1 hxy
+    exact Quotient.sound (MulAction.orbitRel_apply.2 (MulAction.mem_orbit_iff.2 ⟨g⁻¹, by
+      rw [hg, inv_smul_smul]⟩))
+  have hsurj : Function.Surjective f := fun y => by
+    obtain ⟨x, rfl⟩ := hs y
+    exact ⟨Quotient.mk _ x, rfl⟩
+  have hcont : Continuous f := continuous_quot_lift _ hp
+  have hopen : IsOpenMap f := by
+    intro U hU
+    have : f '' U = p '' (Quotient.mk (MulAction.orbitRel G M) ⁻¹' U) := by
+      ext y
+      constructor
+      · rintro ⟨z, hz, rfl⟩
+        obtain ⟨x, rfl⟩ := Quotient.exists_rep z
+        exact ⟨x, hz, rfl⟩
+      · rintro ⟨x, hx, rfl⟩
+        exact ⟨Quotient.mk _ x, hx, rfl⟩
+    rw [this]
+    exact ho _ (hU.preimage continuous_quot_mk)
+  exact (Equiv.ofBijective f ⟨hinj, hsurj⟩).toHomeomorphOfContinuousOpen hcont hopen
+
+/-- The orbit homeomorphism on classes. -/
+@[simp]
+theorem orbitHomeomorph_mk (x : M) :
+    orbitHomeomorph p hp ho hs horbit (Quotient.mk (MulAction.orbitRel G M) x) = p x := rfl
+
+include hp ho hs horbit
+
+/-- A continuous open surjection with the orbits as fibres, for a free action with disjoint
+sheets, is a quotient covering map. -/
+theorem fixedCarrier_cover
+    (hdisj : ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∀ g : G, g ≠ 1 → Disjoint ((fun z : M => g • z) '' U) U) :
+    IsQuotientCoveringMap p G where
+  toIsQuotientMap := ho.isQuotientMap hp hs
+  continuous_const_smul g := continuous_const_smul g
+  apply_eq_iff_mem_orbit := by
+    intro e₁ e₂
+    rw [horbit, MulAction.mem_orbit_iff]
+    constructor
+    · rintro ⟨g, hg⟩
+      exact ⟨g⁻¹, by rw [hg, inv_smul_smul]⟩
+    · rintro ⟨g, hg⟩
+      exact ⟨g⁻¹, by rw [← hg, inv_smul_smul]⟩
+  disjoint e := by
+    obtain ⟨U, hU, heU, hdisjU⟩ := hdisj e
+    refine ⟨U, hU.mem_nhds heU, fun g hg => ?_⟩
+    by_contra hne
+    exact (Set.disjoint_iff_inter_eq_empty.1 (hdisjU g hne)).symm ▸ hg |>.ne_empty rfl
+
+/-- The quotient carrier of a free holomorphic action with disjoint sheets is a complex
+manifold on which the projection is a holomorphic local diffeomorphism; it is second countable
+when the covering manifold is. -/
+theorem fixedCarrier_holomorphic
+    {E : Type a} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M] [SecondCountableTopology M] [T2Space Q]
+    (hdisj : ∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∀ g : G, g ≠ 1 → Disjoint ((fun z : M => g • z) '' U) U)
+    (hG : ∀ g : G, ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (fun x : M => g • x)) :
+    let hq := fixedCarrier_cover p hp ho hs horbit hdisj
+    letI := CoveringQuotient.chartedSpace (E := E) hq
+    IsManifold 𝓘(ℂ, E) 1 Q ∧ IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) 1 p ∧
+      SecondCountableTopology Q := by
+  intro hq
+  let _i := CoveringQuotient.chartedSpace (E := E) hq
+  exact ⟨(quotient_isManifold hq hG).1, (quotient_isManifold hq hG).2,
+    hq.toIsQuotientMap.secondCountableTopology ho⟩
+end N10
 
 end ComplexManifold
 

@@ -9477,6 +9477,14 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.quotient_restriction
 #check @ComplexManifold.quotient_comparison
 #print axioms ComplexManifold.quotient_comparison
+#check @ComplexManifold.orbitHomeomorph
+#print axioms ComplexManifold.orbitHomeomorph
+#check @ComplexManifold.orbitHomeomorph_mk
+#print axioms ComplexManifold.orbitHomeomorph_mk
+#check @ComplexManifold.fixedCarrier_cover
+#print axioms ComplexManifold.fixedCarrier_cover
+#check @ComplexManifold.fixedCarrier_holomorphic
+#print axioms ComplexManifold.fixedCarrier_holomorphic
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

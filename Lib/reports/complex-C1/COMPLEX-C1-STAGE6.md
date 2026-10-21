@@ -127,7 +127,15 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   quotient, after which `quotient_restriction` is `quotient_atlas_unique`.
 - focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
 - axioms: all six outputs and the helper `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N09)`).
+- commit: `d0f00609`.
+
+### C1-N10 — `Lib/Geometry/Complex/Quotient.lean`
+
+- outputs: `ComplexManifold.orbitHomeomorph`, `orbitHomeomorph_mk` (`rfl`), `fixedCarrier_cover`,
+  `fixedCarrier_holomorphic` (signatures as recorded).
+- focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
+- axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N10)`).
 
 ## Returns
 
