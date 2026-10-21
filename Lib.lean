@@ -775,6 +775,7 @@ import Lib.Geometry.Toric.A2.MixedCycles
 import Lib.Geometry.Toric.A2.CollapseMatrix
 import Lib.Geometry.Toric.A2.HomologySurjectivity
 import Lib.Geometry.Toric.A2.PositivePart
+import Lib.Geometry.Manifold.Collar.CornerLevel
 
 /-!
 # Reusable V10 Section 6 library
