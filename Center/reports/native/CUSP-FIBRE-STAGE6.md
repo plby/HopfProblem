@@ -926,3 +926,29 @@ were finished to the state recorded here and committed with their boundaries. Tr
   `[propext, Classical.choice, Quot.sound]` (`scratch/b36.log`).
 - Commit: ebf909c3.
 
+### B26 — N26, positive total space and increasing inward field (PARTIAL, 18 of 21)
+
+- File: `Lib/Geometry/Toric/A2/PositivePart.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (18, signatures verbatim): `positiveCap`, `Positive`, `positiveDepth`, `positive_compact`,
+  `QuadrantModel`, the structure `InwardCornerField` with its constructor and thirteen fields.
+  `positive_compact`: a positive point of depth at most `1/2` has, by `compact_representatives`
+  (`ModelHypotheses`), a representative in the unit polydisc of a triangle at the origin; the
+  coordinates of that representative are the dual character monomials of the positive point
+  (`charValue_dualChar`, `chart_eq_chart_iff`), hence real and nonnegative (`charValue_positive`), so
+  the sublevel is a closed subset of the union of the images of the two compact boxes
+  `positiveBox` under `positiveBoxMap (0,0,b)`.
+- Deferred (not returned; size, no obstacle found in the statements): `positiveCharts` (the real
+  octant charts of the six cones as a `ChartedSpace (EuclideanQuadrant 3)` structure), `positive_smooth`
+  (the monomial transitions are smooth on the octants with the vanishing coordinates as unit
+  factors), `positiveInwardField` (the patched field `∑ ∂/∂xᵢ` of P028). They need the real-analytic
+  version of N07's chart transition theorem `chart_eq_chart_dual` on the real octants, Mathlib's
+  `IsManifold` for `modelWithCornersEuclideanQuadrant 3`, and a smooth partition of unity on the
+  boundary neighbourhood; none is used by name before N27's `positive_levelCollar` (which uses
+  `Positive`, `positiveDepth`) and `firstHitCollar_of_inward` (which uses `InwardCornerField`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PositivePart` — `Build completed successfully
+  (8760 jobs)`, no warnings in the module; probe `scratch/probe_N26.lean` (the statements re-elaborated,
+  the verbatim bodies by `rfl`, the structure fields by projection), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b26.log`).
+- Commit: d2bf3adb.
+

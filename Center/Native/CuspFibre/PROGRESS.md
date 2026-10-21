@@ -96,6 +96,10 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
   `collapse_degree_zero`, `collapse_degree_one`, the section `collapseHomologySection` in all
   degrees, `_three`, `_four`, `baseCrossAssembly`, `baseCrossProduct`; deferred:
   `collapseHomologySection_rightInverse`, `baseCrossProduct_relative`.
+- N26 `Lib/Geometry/Toric/A2/PositivePart.lean` — PARTIAL, 18 of 21 (commit d2bf3adb):
+  `positiveCap`, `Positive`, `positiveDepth`, `positive_compact`, `QuadrantModel`, the structure
+  `InwardCornerField`; deferred: `positiveCharts`, `positive_smooth`, `positiveInwardField`
+  (manifold-with-corners atlas of the positive part and the inward field).
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
@@ -167,9 +171,12 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
   then N49–N52.
 
 ## Deferred (not returned)
-- N26 (B26): not started; 21 outputs (manifold-with-corners structure on the positive part and
-  an inward corner field); its ledger imports `Collapse` and `PolarSurface` do not exist yet
-  (N11, N10), only `Model` does.
+- N26 (B26): partial (see above); the manifold-with-corners atlas `positiveCharts`,
+  `positive_smooth` and `positiveInwardField` are open. N27 can be started: `LevelCollar`, the
+  structure `FirstHitCollar` and `positive_levelCollar` only name `Positive`, `positiveDepth`,
+  `QuadrantModel`, `InwardCornerField`; its `firstHitCollar_of_inward` is the flow of an inward
+  field on a manifold with corners (Mathlib's integral curves exist only at interior points, so the
+  field has to be extended across the boundary or the boundary faces handled by hand).
 
 ## Returns to Stage 5 / Stage 1–3
 - Proposed (not yet acknowledged): N47, hypothesis conservation (`[T2Space X] [T1Space Y]`
