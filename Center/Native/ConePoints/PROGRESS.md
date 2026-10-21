@@ -108,6 +108,9 @@ fields signature / visibility / imports / dependencies / representation / destin
   outputs and N04i–N04k under the recorded names (IntegralRing.lean, TorusExterior.lean, LatticeTorus.lean); verified
   by the consumer probe `seats/stage6-cone-points-3/scratch/n04h_check.lean`. R3 is discharged. Consumers import
   `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (deviation recorded in the receipt).
+- B035–B043 (N05f–N05n) `4acbc8a4` — new `Center/Native/FinitePointCohomology.lean` (marked classes of `T⁴`, cup relations).
+- B046–B057 (N06c–N06f, N06h, N06i, N06k–N06p) and the lattice halves of B044, B045 (N06a, N06b: `exteriorOne`,
+  `exteriorTwo`) `257ad956` — FinitePointLattices.lean (exterior action matrices, norms, kernels, images, cokernels).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -136,10 +139,12 @@ fields signature / visibility / imports / dependencies / representation / destin
   file `newly_free.txt`); the third seat works through them in ledger order.
 
 ## In progress (third seat)
-- B035 (N05f): `Center/Native/FinitePointCohomology.lean` (marked cohomology elements of `T⁴`).
+- B044, B045, B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j): the coordinate bases of `H*(T³)` and the matrices
+  of the exterior action, in FinitePointCohomology.lean (helpers `coordinateCohomologyBasis_repr`, `orderedCup_zero`,
+  `orderedCup_two`, `orderedCup_three` appended to Lib TorusExterior.lean).
 
 ## Next
-- In ledger order after N05f: B036–B043 (N05g–N05n), B044ff (N06a–N06u), N07c (register P-1, blocked), N03g (R4),
+- In ledger order: B058–B064 (N06v–N06ab, cup coefficients), B069–B073 (N06q–N06u, the invariant bases), N07c (register P-1, blocked), N03g (R4),
   N09a–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
 - Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
   depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).

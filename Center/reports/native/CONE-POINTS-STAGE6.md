@@ -47,6 +47,12 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B027 | N04i | — | blocked by R3 | — | — |
 | B028 | N04j | — | blocked by R3 | — | — |
 | B029 | N04k | — | blocked by R3 | — | — |
+| B035 | N05f | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{gamma, uClass, wClass, delta, alpha, beta, eta, a, theta, q, h, volume, zeta, t}` (new file `Center/Native/FinitePointCohomology.lean`) | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
+| B036–B043 | N05g–N05n | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{eta_three, eta_four, a_three, a_four, theta_zeta, gamma_a, gamma_theta, t_gamma}` (one commit with B035: eight one-line boundaries) | same | within bounds |
+| B044, B045 (lattice part) | N06a, N06b | `257ad956` | `Center.Native.FinitePoint.Lattice.{exteriorOne, exteriorTwo}` (the cohomology outputs `basisOne`, `basisOne_apply`, `action_one`, `basisTwo`, `basisTwo_apply`, `action_two` follow in the next commit) | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds (`[propext]`) |
+| B046–B049 | N06c–N06f | `257ad956` | `Center.Native.FinitePoint.Lattice.{norm_1_1, norm_1_2, norm_2_1, norm_2_2}` | same | within bounds |
+| B050, B051 | N06h, N06i | `257ad956` | `Center.Native.FinitePoint.Lattice.{etaKernel, kernel_exteriorOne, kernel_exteriorTwo}` | same | within bounds |
+| B052–B057 | N06k, N06l, N06m, N06n, N06o, N06p | `257ad956` | `Center.Native.FinitePoint.Lattice.{range_exteriorOne_1, lambda, range_exteriorTwo_1, range_exteriorOne_2, range_exteriorTwo_2, cokernelOne, cokernelOne_mk, cokernelTwo, cokernelTwo_mk}` | same | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -568,3 +574,17 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   implementation decides it by `FunLike.toDecidableEq`; the two statements differ only by a
   `Subsingleton (Decidable _)` instance and `convert marked_period I J` (or `rw [marked_period]; congr`)
   closes the gap (checked in the probe). Not a material mismatch.
+- B035–B043: `Center/Native/FinitePointCohomology.lean` imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior`
+  in addition to the two recorded imports (the anticommutation and the squares of degree-one classes,
+  `characterClass_sq`, `characterClass_anticomm`, live there). Recorded constructors verbatim for all fourteen
+  N05f outputs. Helpers: `gamma_eq`, `uClass_eq`, `wClass_eq`, `delta_eq` (the four classes are character
+  classes), `cup_gamma_gamma`, `cup_uClass_uClass`, `cup_wClass_wClass`, `cup_delta_delta`, `cup_uClass_gamma`,
+  `cup_wClass_gamma`, `cup_wClass_uClass`, `cup_assoc_cast` (associativity as a heterogeneous equality, without
+  the transport along `p + q + r = p + (q + r)`), `cup_gamma_cup_gamma`. The relations are proved by expanding
+  the cup products bilinearly, rewriting with the anticommutation rules and closing with `module`.
+- B044–B057 (lattice part): recorded constructors verbatim for `exteriorOne`, `exteriorTwo`, `etaKernel`, `lambda`.
+  The norm identities are decided (`decide`); the kernels and images by solving the integer linear systems
+  coordinatewise (`omega`); the cokernels are `Submodule.quotEquivOfEq` composed with
+  `LinearMap.quotKerEquivOfSurjective`, so `cokernelOne_mk`, `cokernelTwo_mk` are `rfl`. Helpers:
+  `lambda_apply`, `range_exteriorOne`, `range_exteriorTwo` (the two images for both cone points at once),
+  `lambda_surjective`.
