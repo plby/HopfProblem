@@ -6,7 +6,7 @@ Authors: Fabian Franz
 import Lib.Topology.MappingTorus.AffineQuotient
 import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
 import Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
-import Center.Native.FinitePointCohomology
+import Center.Native.FinitePointLattices
 
 /-!
 # The two finite cone-point quotients as mapping tori

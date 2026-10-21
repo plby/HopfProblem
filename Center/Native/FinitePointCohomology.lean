@@ -7,6 +7,7 @@ import Lib.AlgebraicTopology.SingularCochains.IntegralRing
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
 import Center.Native.FinitePointLattices
+import Center.Native.FinitePointMappingTori
 
 /-!
 # The marked cohomology of the regular fibre `T⁴`
@@ -1017,5 +1018,125 @@ theorem coverPullback_invariant (i : Fin 2) (r : ℕ) (c : Multiplicative (ZMod 
       TopCat.ofHom (orbitMap i) = TopCat.ofHom (orbitMap i) :=
     TopCat.ext fun y => orbitMap_cyclicAction i c y
   rw [actionPullback, coverPullback, ← LinearMap.comp_apply, ← pullback_comp, h]
+
+/-! ## The image of the pullback in degree one
+
+Through the homeomorphism `Sᵢ ≃ T/⟨gᵢ⟩` the orbit map is the projection of the affine cyclic
+quotient, so the image of `πᵢ^*` on `H¹` consists of the character classes of the lattice
+functionals invariant under `Aᵢ` and divisible by `mᵢ` on `vᵢ`; these are `ℤ (mᵢ γ) ⊕ ℤ ηᵢ`. -/
+
+/-- The orbit map is the projection `T → T/⟨gᵢ⟩` followed by the homeomorphism `T/⟨gᵢ⟩ ≃ Sᵢ`. -/
+theorem orbitMap_eq_projection (i : Fin 2) :
+    TopCat.ofHom (orbitMap i) = TopCat.ofHom (AffineCyclicQuotient.projection (MappingTori.datum i)) ≫
+      TopCat.ofHom ⟨(MappingTori.quotientEquiv i).symm, (MappingTori.quotientEquiv i).symm.continuous⟩ :=
+  TopCat.ext fun y => ((MappingTori.quotientEquiv i).symm_apply_apply (orbitMap i y)).symm
+
+/-- The pullback along the homeomorphism `T/⟨gᵢ⟩ ≃ Sᵢ` is onto. -/
+theorem pullback_quotientEquiv_surjective (i : Fin 2) (r : ℕ) :
+    Function.Surjective (pullback (TopCat.ofHom ⟨(MappingTori.quotientEquiv i).symm,
+      (MappingTori.quotientEquiv i).symm.continuous⟩) r) := by
+  intro y
+  refine ⟨pullback (TopCat.ofHom ⟨MappingTori.quotientEquiv i,
+    (MappingTori.quotientEquiv i).continuous⟩) r y, ?_⟩
+  rw [← LinearMap.comp_apply, ← pullback_comp]
+  have h : TopCat.ofHom ⟨(MappingTori.quotientEquiv i).symm,
+      (MappingTori.quotientEquiv i).symm.continuous⟩ ≫
+      TopCat.ofHom ⟨MappingTori.quotientEquiv i, (MappingTori.quotientEquiv i).continuous⟩ =
+      𝟙 (TopCat.of (AffineCyclicQuotient.QuotientSpace (MappingTori.datum i))) :=
+    TopCat.ext fun z => (MappingTori.quotientEquiv i).apply_symm_apply z
+  rw [h, pullback_id, LinearMap.id_apply]
+
+/-- The image of `πᵢ^*` is the image of the pullback along the projection `T → T/⟨gᵢ⟩`. -/
+theorem range_coverPullback (i : Fin 2) (r : ℕ) :
+    LinearMap.range (coverPullback i r) =
+      LinearMap.range (pullback (TopCat.ofHom (AffineCyclicQuotient.projection (MappingTori.datum i))) r) := by
+  rw [coverPullback, orbitMap_eq_projection, pullback_comp, LinearMap.range_comp,
+    LinearMap.range_eq_top.mpr (pullback_quotientEquiv_surjective i r), Submodule.map_top]
+
+theorem evaluation_gamma_torusH1 (w : Center.Native.Λ) :
+    evaluation (torus 4) 1 gamma (torusH1 4 w) = w 0 := by
+  rw [gamma_eq, characterClass_torusH1]
+  simp [Pi.single_apply]
+
+theorem evaluation_eta_torusH1 (i : Fin 2) (w : Center.Native.Λ) :
+    evaluation (torus 4) 1 (eta i) (torusH1 4 w) = etaLattice i w := by
+  rw [etaLattice_apply]
+  fin_cases i <;> simp [eta, uClass_eq, wClass_eq, delta_eq, characterClass_torusH1, Pi.single_apply]
+
+/-- `ηᵢ` is invariant under `Aᵢ`. -/
+theorem etaLattice_mulVec (i : Fin 2) (x : Center.Native.Λ) :
+    etaLattice i ((matrix i).mulVec x) = etaLattice i x := by
+  have hmem : (matrix i - 1).mulVec x ∈ LinearMap.ker (Center.Native.γ.prod (etaLattice i)) := by
+    rw [kernel_character_pair]
+    exact ⟨x, Matrix.toLin'_apply _ _⟩
+  rw [LinearMap.mem_ker, LinearMap.prod_apply, Prod.mk_eq_zero, Matrix.sub_mulVec,
+    Matrix.one_mulVec] at hmem
+  have h2 : etaLattice i ((matrix i).mulVec x - x) = 0 := hmem.2
+  rw [map_sub, sub_eq_zero] at h2
+  exact h2
+
+/-- The character class of an `Aᵢ`-invariant lattice functional is invariant under `Aᵢ^*`. -/
+theorem characterClass_latticeVector_invariant (i : Fin 2) (ξ : Center.Native.Λ →ₗ[ℤ] ℤ)
+    (hA : ∀ lam, ξ ((matrix i).mulVec lam) = ξ lam) :
+    pullback (torusMap (matrix i)) 1 (characterClass 4 (AffineCyclicQuotient.latticeVector ξ)) =
+      characterClass 4 (AffineCyclicQuotient.latticeVector ξ) := by
+  rw [characterClass_natural]
+  congr 1
+  funext j
+  rw [AffineCyclicQuotient.latticeVector_apply, ← hA, Matrix.mulVec_single_one,
+    ← AffineCyclicQuotient.latticeVector_dot, Matrix.mulVec, dotProduct]
+  exact Finset.sum_congr rfl fun k _ => mul_comm _ _
+
+theorem eta_eq_latticeVector (i : Fin 2) :
+    eta i = characterClass 4 (AffineCyclicQuotient.latticeVector (etaLattice i)) := by
+  rw [characterClass_four]
+  simp only [AffineCyclicQuotient.latticeVector_apply, etaLattice_apply]
+  fin_cases i <;> simp [eta]
+
+/-- **The image of `πᵢ^*` on `H¹`** is `ℤ (mᵢ γ) ⊕ ℤ ηᵢ`. -/
+theorem image_one (i : Fin 2) : LinearMap.range (coverPullback i 1) =
+    Submodule.span ℤ ({(order i : ℤ) • gamma,eta i} : Set (Coh (torus 4) 1)) := by
+  rw [range_coverPullback]
+  apply le_antisymm
+  · intro x hx
+    rw [AffineCyclicQuotient.mem_range_pullback_projection_iff] at hx
+    obtain ⟨ξ, hA, hv, rfl⟩ := hx
+    obtain ⟨a, b, hab⟩ := invariants_one i _ (characterClass_latticeVector_invariant i ξ hA)
+    have hval : ξ (translation i) = a * sign i := by
+      have h := characterClass_torusH1 4 (AffineCyclicQuotient.latticeVector ξ) (translation i)
+      rw [AffineCyclicQuotient.latticeVector_dot, hab, map_add, map_smul, map_smul,
+        LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, evaluation_gamma_torusH1,
+        evaluation_eta_torusH1, MappingTori.etaLattice_translation, smul_eq_mul, smul_eq_mul,
+        mul_zero, add_zero] at h
+      rw [← h]
+      exact congrArg _ (translation_character i)
+    have hdvd : (order i : ℤ) ∣ a := by
+      have h : (order i : ℤ) ∣ a * sign i := hval ▸ hv
+      rcases sign_eq i with hs | hs
+      · rwa [hs, mul_one] at h
+      · rwa [hs, mul_neg_one, Int.dvd_neg] at h
+    obtain ⟨k, hk⟩ := hdvd
+    rw [hab, hk, mul_comm, mul_smul]
+    exact Submodule.add_mem _
+      (Submodule.smul_mem _ k (Submodule.subset_span (Set.mem_insert _ _)))
+      (Submodule.smul_mem _ b (Submodule.subset_span (Set.mem_insert_of_mem _ (Set.mem_singleton _))))
+  · rw [Submodule.span_le]
+    rintro x (rfl | rfl)
+    · rw [SetLike.mem_coe, AffineCyclicQuotient.mem_range_pullback_projection_iff]
+      refine ⟨(order i : ℤ) • Center.Native.γ, fun lam => ?_, ?_, ?_⟩
+      · show (order i : ℤ) • Center.Native.γ ((matrix i).mulVec lam) = _
+        rw [invariant_character]
+        rfl
+      · exact Dvd.intro _ rfl
+      · have h : AffineCyclicQuotient.latticeVector ((order i : ℤ) • Center.Native.γ) =
+            (order i : ℤ) • Pi.single 0 1 := by
+          funext j
+          simp [AffineCyclicQuotient.latticeVector_apply, Center.Native.γ, Pi.single_apply, eq_comm]
+        rw [h, map_smul, gamma_eq]
+    · rw [SetLike.mem_coe, AffineCyclicQuotient.mem_range_pullback_projection_iff]
+      refine ⟨etaLattice i, etaLattice_mulVec i, ?_, eta_eq_latticeVector i⟩
+      show (order i : ℤ) ∣ etaLattice i (translation i)
+      rw [MappingTori.etaLattice_translation]
+      exact dvd_zero _
 
 end Center.Native.FinitePoint.Cohomology

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.RepresentationTheory.CyclicIntegralAlgebra
 import Lib.Topology.MappingTorus.Basic
 import Mathlib.GroupTheory.PresentedGroup
@@ -1588,6 +1589,99 @@ theorem restriction_square {n : ℕ} (D : Datum n) (c : Coh (TopCat.of (Quotient
     (SingularChains.inducedHomology_loopHomologyClass (projection D) 0 pT)
 
 end LatticeCovering
+
+/-! ### The image of `H¹(T/⟨g⟩)` in `H¹(T)`
+
+A degree-one class of the torus is determined by its periods on the coordinate loops, and the
+character of the class on the endpoint class of `a ∈ ℤⁿ` is its period on `ℓ_a`. Hence the pullback
+of a class of `T/⟨g⟩` is the character class of the restriction of its character to the lattice,
+and the image of the pullback consists of the character classes of the lattice functionals that are
+`A`-invariant and divisible by `m` on `v`. -/
+
+/-- The character of a degree-one class of `Tⁿ` on the endpoint class of `a` is its period on the
+coordinate loop `ℓ_a`. -/
+theorem degreeOneCharacter_torusEndpoint (n : ℕ) (x : Coh (torus n) 1) (a : Fin n → ℤ) :
+    Multiplicative.toAdd (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+      (torus n) 0 x) ((torusEndpoint n).symm (Multiplicative.ofAdd a))) =
+      evaluation (torus n) 1 x (torusH1 n a) := by
+  have hT : (torusEndpoint n).symm (Multiplicative.ofAdd a) =
+      FundamentalGroup.fromPath ⟦PeriodTorusHigherHomology.coordinatePeriodLoop n a⟧ :=
+    (MulEquiv.symm_apply_eq (torusEndpoint n)).mpr
+      (torusEndpoint_lift n _ a (Path.segment 0 fun j => (a j : ℝ)) fun t j => by
+        rw [PeriodTorusHigherHomology.coordinatePeriodLoop_apply]
+        simp [Path.segment_apply, AffineMap.lineMap_apply_module]).symm
+  rw [hT]
+  refine (SingularCohomologyCoverTransfer.degreeOneCharacter_loop (torus n) 0 x _).trans ?_
+  exact (congrArg (evaluation (torus n) 1 x)
+    (PeriodTorusHigherHomology.coordinateH1_apply n a)).symm
+
+/-- The coefficient vector of a lattice functional. -/
+def latticeVector {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) : Fin n → ℤ :=
+  fun j => ξ (Pi.single j 1)
+
+theorem latticeVector_apply {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) (j : Fin n) :
+    latticeVector ξ j = ξ (Pi.single j 1) :=
+  rfl
+
+theorem latticeVector_dot {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) (a : Fin n → ℤ) :
+    ∑ j, latticeVector ξ j * a j = ξ a := by
+  rw [LinearMap.pi_apply_eq_sum_univ ξ a]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_eq_mul, mul_comm, latticeVector_apply]
+  congr 2
+  funext k
+  simp [Pi.single_apply, eq_comm]
+
+/-- The pullback of a degree-one class along `T → T/⟨g⟩` is the character class of the restriction
+of its character to the lattice. -/
+theorem pullback_projection_eq {n : ℕ} (D : Datum n) (c : Coh (TopCat.of (QuotientSpace D)) 1) :
+    pullback (TopCat.ofHom (projection D)) 1 c =
+      characterClass n (latticeVector (characterRestriction D (Additive.ofMul (endpointCharacter D
+        (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+          (TopCat.of (QuotientSpace D)) (universalProjection D 0) c)))))) := by
+  apply torusCoh_one_ext
+  intro w
+  rw [characterClass_torusH1, latticeVector_dot, ← restriction_square,
+    degreeOneCharacter_torusEndpoint]
+
+/-- A character of `Π` as a character of `π₁(T/⟨g⟩, [0])`, through the endpoint anti-isomorphism. -/
+def oppositeCharacter {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) :
+    FundamentalGroup (QuotientSpace D) (universalProjection D 0) →* Multiplicative ℤ :=
+  (MulOpposite.opMulEquiv.symm.toMonoidHom.comp (MonoidHom.op χ)).comp (endpointEquivOp D).toMonoidHom
+
+theorem endpointCharacter_oppositeCharacter {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) :
+    endpointCharacter D (oppositeCharacter D χ) = χ := by
+  apply MonoidHom.ext
+  intro g
+  rw [endpointCharacter_apply]
+  show MulOpposite.opMulEquiv.symm (MonoidHom.op χ
+    (endpointEquivOp D ((endpointEquivOp D).symm (MulOpposite.op g)))) = χ g
+  rw [MulEquiv.apply_symm_apply]
+  rfl
+
+/-- **The image of `H¹(T/⟨g⟩)` in `H¹(T)`**: the character classes of the lattice functionals `ξ`
+with `ξ ∘ A = ξ` and `m ∣ ξ(v)`. -/
+theorem mem_range_pullback_projection_iff {n : ℕ} (D : Datum n) (x : Coh (torus n) 1) :
+    x ∈ LinearMap.range (pullback (TopCat.ofHom (projection D)) 1) ↔
+      ∃ ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ, (∀ lam, ξ (D.A.mulVec lam) = ξ lam) ∧ (D.m : ℤ) ∣ ξ D.v ∧
+        x = characterClass n (latticeVector ξ) := by
+  constructor
+  · rintro ⟨c, rfl⟩
+    have hmem : characterRestriction D (Additive.ofMul (endpointCharacter D
+        (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+          (TopCat.of (QuotientSpace D)) (universalProjection D 0) c)))) ∈
+        Set.range (characterRestriction D) := ⟨_, rfl⟩
+    rw [characterRestriction_range] at hmem
+    exact ⟨_, hmem.1, hmem.2, pullback_projection_eq D c⟩
+  · rintro ⟨ξ, hA, hv, rfl⟩
+    have hmem : ξ ∈ Set.range (characterRestriction D) := by
+      rw [characterRestriction_range]
+      exact ⟨hA, hv⟩
+    obtain ⟨χ, hχ⟩ := hmem
+    refine ⟨(SingularCohomologyCoverTransfer.degreeOneCharacter (TopCat.of (QuotientSpace D))
+      (universalProjection D 0)).symm (Additive.ofMul (oppositeCharacter D (Additive.toMul χ))), ?_⟩
+    rw [pullback_projection_eq, AddEquiv.apply_symm_apply, toMul_ofMul,
+      endpointCharacter_oppositeCharacter, ofMul_toMul, hχ]
 
 end AffineCyclicQuotient
 
