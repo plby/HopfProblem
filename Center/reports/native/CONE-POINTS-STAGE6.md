@@ -67,6 +67,9 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B114 | N13d | `9122915c` | `AffineCyclicQuotient.{quotientPathConnected, torusEndpoint, torusEndpoint_lift, restriction_square}` (`restriction_square` stated through `endpointEquivOp`, see the note) | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8809 jobs).` | within bounds (all 4, and the helpers `latticeAddAction`, `isAddQuotientCoveringMap_torus`, `endpointCharacter`) |
 | B116 | N14c | `58003cbe` | `Center.Native.FinitePoint.Cohomology.image_one` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds (and the FREE helpers `mem_range_pullback_projection_iff`, `pullback_projection_eq`, `degreeOneCharacter_torusEndpoint`, `oppositeCharacter`; `range_coverPullback`) |
 | B117 | N14d | `b206cf6b` | `Center.Native.FinitePoint.Cohomology.line_intersection_N14d` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds |
+| B209 (partial) | N24d | `d565dd69` | `CyclicCochainCone.{Complex, extendFunctor, extendComponent, extendNegative, extendHomology}` (the `CellularMappingTorus.*` outputs of N24d are not implemented: they depend on N19/N24c) | `lake.sh build Lib.Algebra.Homology.CyclicCochainCone`: `Build completed successfully (8798 jobs).` | within bounds (`Complex`: `[propext, Quot.sound]`) |
+| B210 (partial) | N24e | `d565dd69` | `CyclicCochainCone.{Cycles, cycleOf, classOf, cone, coneComponent, cone_d}` (the `CellularMappingTorus.{q, q_component}` outputs are not implemented: they depend on N19/N24c) | same | within bounds |
+| B228–B234 | N27a, N27b, N27c, N27d, N27e, N27f, N27g | `d565dd69` | `CyclicCochainCone.{coinvariants, kappa, includedCycle, includedCycle_val, kappa_class, invariants, rho, projectedCycle, projectedCycle_val, rho_class, kappa_injective, cone_exact, rho_surjective, splitting, splitting_apply, splitting_rightInverse, splitEquiv, splitEquiv_apply}` | same | within bounds (all 18) |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -721,3 +724,27 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `vᵢ`), `⊇` by the functionals `mᵢ γ` and `ηᵢ`.
 - B117: by `image_one`; a class `a (mᵢγ) + b ηᵢ` on the line `ℤγ` has `b = 0` by its period on the second coordinate
   loop (`evaluation_gamma_torusH1`, `evaluation_eta_torusH1`: the period of `ηᵢ` there is `2` resp. `1`).
+- B209/B210 (partial), B228–B234: the new FREE file `Lib/Algebra/Homology/CyclicCochainCone.lean` (recorded destination;
+  registered in `Lib.lean`) holds the algebraic outputs of N24d/N24e — the ledger attaches them to the two
+  mapping-torus nodes, but they name nothing topological — and the whole of N27. `Complex`, `Cycles`, `classOf`,
+  `coinvariants`, `invariants` are the recorded constructors verbatim; `cycleOf` is the same cycle with a direct proof.
+  `extendFunctor` is Mathlib's `ComplexShape.embeddingUpNat.extendFunctor` (`extendXIso`, `isZero_extend_X`,
+  `extendHomologyIso`). The cone is defined on pairs, `(a, b) ↦ (d a, (G - 1) a - d b)`, with the `(G - 1) a` term
+  transported along `i = j - 1` by `transport` (`XIsoOfEq`, with `transport_d`, `d_transport`, `transport_f`,
+  `transport_eq_cast`); `cone_d` is the recorded `cast` form. Elementwise interface for ℤ-indexed complexes:
+  `mem_cycles_iff`, `classOf_surjective`, `classOf_eq_zero_iff` (through `shortCycleClass_eq_zero_iff` and
+  `CochainComplex.prev`), `classOf_eq_iff`, `descend`/`descendLift` (descent of a map on cycles killing coboundaries,
+  `descend_classOf`), `mapCycle`, `homologyMap_classOf`; `cone_d_pair`, `cone_cycle_iff`. Then `kappa` (lift of
+  `[b] ↦ [(0, b)]` to the coinvariants: `(0, (G - 1) z) = d (z, 0)`), `rho` (`[(a, b)] ↦ [a]`, invariant since
+  `(G - 1) a = d b`), `kappa_injective` (`(0, z) = d (a', b)` gives `[z] = (G - 1)[a']`), `cone_exact` (a cycle `(a, b)`
+  with `[a] = 0`, `a = d a'`, differs from `(0, b - (G - 1) a')` by `d (-a', 0)`), `rho_surjective` (`(G - 1) z = d b`
+  gives the cycle `(z, b)`), `splitting` (`Finsupp.liftAddHom` of `t ↦ t • [c_j]` after `w.repr`;
+  `splitting_rightInverse` by `linearCombination_repr`), `splitEquiv` (`AddEquiv.ofBijective` of `κ ⊕ s`).
+  The two `Normal` instances are `AddSubgroup.normal_of_isAddCommutative`.
+- N15a, N15c, N15d, N15e, N15f (B118, B120–B123; the classifying space `BU r`, the universal Chern class, classifying
+  maps of complex vector bundles over paracompact spaces, `c₁` of tensor powers, determinants, duals, trivial bundles):
+  **not implemented, no return.** Every consumer of these nodes (N15g, N15m, N15n, N16e–k, N18a–h, N35g–j) is already
+  blocked by the R6 return (`python3 todo.py --blocked N15a` in the seat scratch gives exactly the R6-blocked set plus
+  N15a/c–f themselves); the textbook (P047) carries the parity statement by the cellular route, which avoids them. They
+  are left for the coordinator's decision together with R6; each of them is far larger than one boundary (N15a alone is
+  the classifying-space theory of complex vector bundles).

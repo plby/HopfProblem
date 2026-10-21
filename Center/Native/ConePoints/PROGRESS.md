@@ -177,9 +177,14 @@ fields signature / visibility / imports / dependencies / representation / destin
 
 - B117 (N14d) `b206cf6b` — FinitePointCohomology.lean (`line_intersection_N14d`: `im πᵢ^* ∩ ℤγ = ℤ(mᵢγ)`).
 
+- B209/B210 (partial: the `CyclicCochainCone` outputs of N24d/N24e), B228–B234 (N27a–g) `d565dd69` — new
+  `Lib/Algebra/Homology/CyclicCochainCone.lean` (ℤ-extension, cycles and classes, the cone of `G - 1`, the exact
+  sequence `coker ↪ Hⁿ(cone) ↠ ker` and its splitting), registered in `Lib.lean`.
+- N15a, N15c–f: not implemented, no return — all consumers are already blocked by R6 (receipt note).
+
 ## In progress (third seat)
-- Assessing N15a, N15c–g, N15m–n (classifying spaces and Chern classes; likely beyond a boundary, see the receipt when
-  decided); then N16e–g, N19b–g, … in ledger order.
+- Assessing N37a–d, N37f (hyperbolic rigidity; R7 if confirmed) and N19a (the cellular chain complex, Hatcher 2.34,
+  on which ~140 remaining nodes hang); the `CellularMappingTorus` halves of N24d/N24e wait for N19/N24c.
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
@@ -191,7 +196,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
   `FinitePointMappingTori.lean`, `FinitePointCharts.lean`, `FinitePointPolyhedron.lean`; `Center/Native/ConePoints/PROGRESS.md`;
   `Center/reports/native/CONE-POINTS-STAGE6.md`.
-- `Lib/GroupTheory/FreeProduct/Centralizer.lean`;
+- `Lib/GroupTheory/FreeProduct/Centralizer.lean`; `Lib/Algebra/Homology/CyclicCochainCone.lean` (third seat);
 - `Lib/Topology/Covering/FiniteQuotientGeometry.lean`, `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`,
   `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, `Lib/AlgebraicTopology/CellularCohomology/Basic.lean`,
   `Lib/AlgebraicTopology/SingularHomology/OrientedManifold.lean`, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`,
