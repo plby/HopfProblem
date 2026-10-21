@@ -88,7 +88,7 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `holomorphic_of_chart`. Commit `5db5c701`.
 - C1-N21 — `Center/Native/Complex/ClosedCenter.lean` (new; registered in `Center.lean`, probed
   in `Center/Proof/AxiomAudit.lean`), outputs `closedAtlas`, `closed_isManifold`. Commit
-  `a94ce544`.
+  `d9a1ab32` (amended trailer; supersedes `a94ce544`).
 - C1-N22 — `Center/Native/Complex/ClosedCenter.lean`, outputs `analyticRealization`,
   `analyticRealization_chartedSpace`. Commit `0be32369`.
 - C1-N23 — `Center/Native/Complex/ClosedCenter.lean`, output `projection_holomorphic`. Commit

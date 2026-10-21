@@ -339,7 +339,9 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
   `Build completed successfully (8999 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: `a94ce544`.
+- commit: `d9a1ab32` (the boundary commit was amended once, before any further commit, to
+  correct a typo in its `Claude-Session` trailer; the earlier hash `a94ce544` recorded at
+  the next boundary is superseded).
 
 ### C1-N22 — `Center/Native/Complex/ClosedCenter.lean`
 
@@ -430,6 +432,45 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   occurrences (N04 `transport_refl`, `transport_open`): there no competing local instance is in
   scope, so they are sound.
 
-## Standard checks
+## Standard checks (head `e074d71f`, run sequentially through `lake.sh`, 2026-10-21)
 
-- pending (run before the final message).
+- Ledger hash at the end: `29a4ef999a2f4152e4d1e5486a120680e9ef30ae989135f4d5b7199cdc5f61ce` (unchanged).
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (9843 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0,
+  `Build completed successfully (9585 jobs).`
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` — exit 0,
+  `Build completed successfully (9809 jobs).` No `sorryAx` in the audit logs; every axiom list
+  (7859 lines over both logs; 106 lines for the `ComplexManifold.*` /
+  `Center.Native.Complex.*` declarations) within [propext, Classical.choice, Quot.sound].
+- `python3 scripts/lib_stock_census.py --check` — exit 0, `ratchet PASS: 38 <= baseline 1648`.
+- Native-only closure checks (`lake.sh env lean --run scripts/closure_count.lean`):
+  - `Center.Native.Complex.ClosedCenter Center.Native.Complex.analyticRealization Shared.Proof.LCP`
+    → `closure of Center.Native.Complex.analyticRealization: 53729 constants, 0 from modules
+    with prefix Shared.Proof.LCP`;
+  - the same with prefix `Hopf` → `0 from modules with prefix Hopf`;
+  - `Center.Native.Complex.ClosedCenter Center.Native.Complex.projection_holomorphic Shared.Proof.LCP`
+    → `48008 constants, 0 from modules with prefix Shared.Proof.LCP`;
+  - `Center.Native.Complex.FinitePointCharts Center.Native.Complex.finiteNeighborhood_atlas_unique Shared.Proof.LCP`
+    → `48252 constants, 0 from modules with prefix Shared.Proof.LCP`.
+- Isolation greps (`--include='*.lean'`): `Lib/` imports nothing of Shared/Hopf/Center/W4W1;
+  `Shared/` imports nothing of Hopf/Center; `Center/` imports nothing of Hopf — all empty.
+  The four packet modules under `Center/Native/Complex/` import only
+  `Lib.Geometry.Complex.{Atlas,Quotient,Gluing,FiniteQuotient}`,
+  `Center.Native.{CuspEndFundamentalGroup,Smooth.ToricCap,ClosedCenterData,FinitePointCharts}`
+  and each other (§1 manifest).
+- No `sorry` / `axiom` / `opaque` / `native_decide` in any file of the packet.
+  `Hopf/Proof` and `Shared/Proof` untouched (`git diff e001c3bc..HEAD -- Hopf/Proof Shared/Proof`
+  empty). No registered hypothesis added. The ledger is unchanged.
+- `git diff --check` clean before every commit. Nothing pushed. Scratch files only under
+  `/home/goblin/.claude/jobs/06995e68/tmp/` (axiom probes `c1_axioms_N19…N26.lean`, the
+  check script and its logs).
+
+## Final state
+
+- Branch `seat/stage6-complex-C1`, head `e074d71f` (C1-N26) plus the receipt commit; 26 of 26
+  boundaries committed; one return (N03 `open_restriction_unique`, Stage 5, see Returns); the
+  seven supplier obligations S19, S21, S23B, S23O, S23N, S25, S26 remain hypotheses of the
+  CHARGED nodes exactly as recorded.
+- Agents: Claude Fable 5.1, effort high, for all boundaries (N01–N18 by the first agent of the
+  seat, N19–N26 and the standard checks by a fresh agent resumed from the branch at `fac723ff`).
