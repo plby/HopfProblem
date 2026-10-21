@@ -12,16 +12,18 @@ import Lib.Geometry.Manifold.ChartedSpace.Transport
 /-!
 # The circuit and the six-sphere endpoint for the native center
 
-For the native center of `Center/Native/` under its registered placeholders
-(`Center.Native.Placeholders`, see `Center/Native/PLACEHOLDERS.md`):
+The native center of `Center/Native/` has a family circuit under its homology and Leray-page
+hypotheses, and a six-sphere recognition theorem from its homology alone:
 
 * `native_threeStepCircuit`: the six directed arrows `W4 → W3 → W2 → W1 → W2 → W3 → W4`, with
   world 2 read on the page of `X_ℓ` (`W2 → W3` goes through the transfer conjunct, the paper's
   backward Corollary 4.10); `native_w2_iff`: world 2 holds exactly at `ℓ = 0`;
-* `native_w1_zero`: the native zero center is homeomorphic to the six-sphere;
-* `mathoverflow_1973_of_native`: with the analytic realization of the paper's Interface 2.3
-  as a further hypothesis, the statement of `Challenge.lean`: the six-sphere carries a complex
-  atlas with `C¹` transitions;
+* `native_w1_zero_of_homology`: homology vanishing in degrees two to five gives a
+  homeomorphism from the native zero center to the six-sphere;
+* `mathoverflow_1973_of_native_homology`: with an analytic realization of the zero member,
+  the six-sphere carries a complex atlas with `C¹` transitions;
+* `native_w1_zero` and `mathoverflow_1973_of_native`: the same conclusions under the
+  homology and Leray-page hypotheses;
 * `mathoverflow_1973_of_identification`: the same with the realization supplied by the old
   threefold through an identification of the zero members (`Center/Native/AnalyticRealization.lean`).
 
@@ -49,24 +51,57 @@ theorem native_w2_iff (P : Placeholders) (ℓ : ℤ) :
     W2 (P.closed.Space ℓ) (P.page ℓ) ↔ ℓ = 0 :=
   (nativeCarrier P).w2_iff ℓ
 
-/-- The native zero center is homeomorphic to the six-sphere, under the placeholders. -/
-theorem native_w1_zero (P : Placeholders) : W1 (P.closed.Space 0) :=
-  (nativeCarrier P).w1_zero
+/-- The native closed family as carrier data from homology vanishing in degrees two to five.
+Van Kampen supplies simple connectivity, Hurewicz supplies vanishing in degree one, and the
+fundamental-class theorem supplies `H₆(X_0; ℤ) ≅ ℤ`. -/
+noncomputable def nativeCarrierDataOfHomology (H : closedCenter.HomologyReceipts) :
+    Center.CarrierData where
+  Space := closedCenter.Space
+  Model := closedCenter.Model
+  finrank_model := closedCenter.finrank_model
+  simplyConnected_zero := toric_simplyConnectedSpace_zero
+  ell_eq_zero_of_simplyConnected := toric_ell_eq_zero_of_simplyConnected
+  homology_subsingleton :=
+    (ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
+      toric_ell_eq_zero_of_simplyConnected H).homology_subsingleton
+  homologySixEquiv := Classical.choice closedCenter_homologySix
 
-/-- The statement of `Challenge.lean` for the native center: under the placeholders and the
-analytic realization of the zero member, the standard six-sphere carries a complex atlas modelled
-on `EuclideanSpace ℂ (Fin 3)` with `C¹` transitions. -/
-theorem mathoverflow_1973_of_native (P : Placeholders) (A : AnalyticRealization P.closed) :
+/-- Homology vanishing in degrees two to five makes the simply connected native zero center
+homeomorphic to the six-sphere. -/
+theorem native_w1_zero_of_homology (H : closedCenter.HomologyReceipts) :
+    W1 (closedCenter.Space 0) :=
+  (nativeCarrierDataOfHomology H).w1_zero_of_simplyConnected toric_simplyConnectedSpace_zero
+
+/-- Homology vanishing in degrees two to five and a complex atlas on the native zero center
+give a complex atlas on the standard six-sphere with `C¹` transitions. -/
+theorem mathoverflow_1973_of_native_homology (H : closedCenter.HomologyReceipts)
+    (A : AnalyticRealization closedCenter) :
     ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
       letI := atlas
       IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) := by
-  let h : P.closed.Space 0 ≃ₜ SixSphere := Classical.choice (native_w1_zero P)
+  let h : closedCenter.Space 0 ≃ₜ SixSphere := Classical.choice (native_w1_zero_of_homology H)
   let := A.chartedSpace
   let := A.isManifold
   let := ManifoldAtlasTransport.chartedSpace (H := EuclideanSpace ℂ (Fin 3)) h
   exact ⟨_, ManifoldAtlasTransport.isManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 h⟩
+
+/-- The native zero center is homeomorphic to the six-sphere under the homology and
+Leray-page hypotheses, by its homology vanishing in degrees two to five. -/
+theorem native_w1_zero (P : Placeholders) : W1 (P.closed.Space 0) :=
+  native_w1_zero_of_homology P.homology
+
+/-- Under the homology and Leray-page hypotheses and an analytic realization of the zero
+member, the standard six-sphere carries a complex atlas modelled on
+`EuclideanSpace ℂ (Fin 3)` with `C¹` transitions. -/
+theorem mathoverflow_1973_of_native (P : Placeholders) (A : AnalyticRealization P.closed) :
+    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
+      letI := atlas
+      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) :=
+  mathoverflow_1973_of_native_homology P.homology A
 
 /-- The statement of `Challenge.lean` under the placeholders and an identification of the native
 zero center with the old threefold, whose complex atlas supplies the analytic realization. -/

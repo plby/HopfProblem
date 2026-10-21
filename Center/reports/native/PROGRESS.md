@@ -1,4 +1,19 @@
-# P8: top integral homology
+# Endpoint factoring
+
+Model and effort: codex (xhigh). Base: `ab39a9df` on `seat/endpoint-factor`.
+
+- Done: read the seat rules and V03 proof; baseline `W4W1.NativeCircuit` build passed
+  (9376 jobs). The adapter and bare endpoint use P7, derived P8, and the analytic realization.
+- Done: the edited endpoint source elaborates; isolation and forbidden-term scans pass.
+  Baseline endpoint closure: 109168 constants, 0 from Hopf and Shared.Proof.LCP.
+  All five source axiom probes and exact Challenge-shaped examples pass.
+- Done: focused build passed (9672 jobs), including the compiled W4W1 audit and the
+  five endpoint probes. All 2656 axiom reports are within the allowed three.
+- In progress: after-closure measurements; the green implementation is ready to commit.
+- Next: commit the green implementation, run the standard checks, finish `ENDPOINT-FACTOR.md`.
+- Blocked: nothing.
+
+## P8: top integral homology
 
 Model and effort: codex (xhigh).
 

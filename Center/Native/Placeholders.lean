@@ -25,7 +25,10 @@ transfer (`LowerPage.lean`). At nonzero framing, torsion in `H₁(X_ℓ; ℤ)` g
 of the lower transfer (`NoTransfer.lean`). Thus the lower transfer holds exactly at `ℓ = 0`.
 
 `nativeCarrier` assembles these data into a `Center.FamilyCarrier`, whose pages are those of
-the toric closed family `X_ℓ`.
+the toric closed family `X_ℓ`. The recognition of `X_0` as the six-sphere uses only the homology
+vanishing and the proved simple connectivity and smooth structure. The Leray-page hypotheses
+enter the family circuit and its marked page descriptions. A complex atlas on `X_0` then
+transports to the six-sphere along the recognition homeomorphism.
 -/
 
 noncomputable section
@@ -35,15 +38,17 @@ namespace Center.Native
 /-- Homology and Leray-page hypotheses for the toric closed family
 `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with cusp cap `toricCuspCap`. -/
 structure Placeholders where
-  /-- Homology vanishing in degrees `2` to `5` for the zero member. -/
+  /-- Homology vanishing in degrees `2` to `5` for the zero member. Its top integral homology
+  is isomorphic to `ℤ` by simple connectivity and the fundamental-class theorem. -/
   homology : (toricCuspCap.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     toricSmoothZero).HomologyReceipts
   /-- The left-edge coordinates of the lower page of `X_0`: rank-one coordinates
-  on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`. -/
+  on `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`, used in the family circuit. -/
   sections : ∀ i : Fin 3, toricCuspCap.E₂ 0 0 i.succ ≃ₗ[ℤ] ℤ
   /-- The packaging of the lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` for `ℓ ≠ 0`
-  (rank-one coordinates on the six outer groups, vanishing of the two middle groups). -/
+  (rank-one coordinates on the six outer groups, vanishing of the two middle groups), used
+  in the family circuit. -/
   packagingNonzero : ∀ ℓ, ℓ ≠ 0 → toricCuspCap.Packaging ℓ
 
 namespace Placeholders

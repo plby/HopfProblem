@@ -32,7 +32,8 @@ and the circuit is proved once from the structure.
   `SimplyConnectedSpace (Space ℓ)` for every `ℓ`.
 * `FamilyCarrier`: `CarrierData` with an **`ℓ`-family** of pages and the paper's Corollary 4.10
   as the condition: `lowerTransfer_iff : ∀ ℓ, LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0`
-  (`d₂ = ×p` on the page of `X_ℓ`, invertible iff `p` is a unit).  With it `W2 ℓ := π₁(X_ℓ) = 1 ∧
+  (the first two lower differentials are bijective and the third is nonzero exactly at `ℓ = 0`).
+  With it `W2 ℓ := π₁(X_ℓ) = 1 ∧
   transfer (page ℓ)` is the paper's world 2, `W3 → W2` is the forward Corollary 4.10 and
   `W2 → W3` its converse through the transfer conjunct.
 
@@ -138,8 +139,8 @@ structure Carrier extends CarrierData where
 structure FamilyCarrier extends CarrierData where
   /-- The three-column lower page of `X_ℓ`. -/
   page : ℤ → ThreeColumnPage.Data.{0, v} ℤ
-  /-- Corollary 4.10: the lower differentials of the page of `X_ℓ` are `×p`, bijective exactly
-  when `p` is a unit, i.e. `ℓ = 0`. -/
+  /-- Corollary 4.10: the first two lower differentials of the page of `X_ℓ` are bijective
+  and the third is nonzero exactly when `ℓ = 0`. -/
   lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
 
 namespace Carrier
@@ -183,7 +184,7 @@ def toCarrier : Carrier.{v} where
 abbrev W2 (ℓ : ℤ) : Prop := Center.Native.W2 (C.Space ℓ) (C.page ℓ)
 
 /-- The forward Corollary 4.10: `W3 → W2` on the page of `X_ℓ`.  Unimodularity forces `ℓ = 0`,
-where the zero member is simply connected and the lower differentials are `×(-1)`. -/
+where the zero member is simply connected and the assumed lower-transfer criterion applies. -/
 theorem w3_to_w2 (ℓ : ℤ) : W3 ℓ → C.W2 ℓ := by
   intro h
   obtain rfl : ℓ = 0 := (w3_iff ℓ).mp h

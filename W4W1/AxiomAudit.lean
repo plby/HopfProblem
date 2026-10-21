@@ -5809,3 +5809,14 @@ FirstHurewicz owner and must not be co-imported with that package.
 
 #check Center.Native.mathoverflow_1973_of_identification
 #print axioms Center.Native.mathoverflow_1973_of_identification
+
+#check Center.Native.nativeCarrierDataOfHomology
+#print axioms Center.Native.nativeCarrierDataOfHomology
+#check Center.Native.native_w1_zero_of_homology
+#print axioms Center.Native.native_w1_zero_of_homology
+#check Center.Native.mathoverflow_1973_of_native_homology
+#print axioms Center.Native.mathoverflow_1973_of_native_homology
+#check Center.Native.native_w1_zero
+#print axioms Center.Native.native_w1_zero
+#check Center.Native.mathoverflow_1973_of_native
+#print axioms Center.Native.mathoverflow_1973_of_native
