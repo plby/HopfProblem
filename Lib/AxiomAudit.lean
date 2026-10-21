@@ -9539,6 +9539,26 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.cyclicAction_holomorphic
 
 
+/-! ## `Lib.Geometry.Complex.AffineLattice` -/
+
+#check @ComplexManifold.lattice_extensions
+#print axioms ComplexManifold.lattice_extensions
+#check @ComplexManifold.lattice_extension_identities
+#print axioms ComplexManifold.lattice_extension_identities
+#check @ComplexManifold.affineLatticeHomeomorph
+#print axioms ComplexManifold.affineLatticeHomeomorph
+#check @ComplexManifold.affineLatticeHomeomorph_apply
+#print axioms ComplexManifold.affineLatticeHomeomorph_apply
+#check @ComplexManifold.affineLatticeHomeomorph_symm_apply
+#print axioms ComplexManifold.affineLatticeHomeomorph_symm_apply
+#check @ComplexManifold.affineLattice_iterate
+#print axioms ComplexManifold.affineLattice_iterate
+#check @ComplexManifold.affineLattice_period
+#print axioms ComplexManifold.affineLattice_period
+#check @ComplexManifold.affine_coprime_free
+#print axioms ComplexManifold.affine_coprime_free
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

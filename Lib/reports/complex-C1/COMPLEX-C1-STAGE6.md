@@ -209,7 +209,30 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
 - axioms: all five outputs `[propext, Classical.choice, Quot.sound]`; the helper
   `[propext, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N15)`), recorded at the next boundary.
+- commit: `de6ce877`.
+
+### C1-N16 — `Lib/Geometry/Complex/AffineLattice.lean` (new module)
+
+- outputs: `ComplexManifold.lattice_extensions`, `lattice_extension_identities`,
+  `affineLatticeHomeomorph`, `affineLatticeHomeomorph_apply`, `affineLatticeHomeomorph_symm_apply`
+  (both `@[simp]`, `rfl`), `affineLattice_iterate`, `affineLattice_period`,
+  `affine_coprime_free` (signatures as recorded). Module registered in `Lib.lean`, probes in
+  `Lib/AxiomAudit.lean`. Helpers: `clequiv_ext_of_basis`, `clm_ext_of_basis` (continuous linear
+  maps agreeing on a basis are equal), `constr_lattice_apply` (the real-linear extension
+  `Module.Basis.constr` of a lattice map agrees with it on the lattice, by `Module.Basis.ext` on
+  the lattice basis), `pow_mem_of_mem`, `symm_mem_of_mem` (powers and the inverse of a
+  finite-order automorphism preserving a subgroup preserve it; the inverse is the `(m-1)`-st
+  power). The extension of `A` is `LinearEquiv.ofLinear` of the extensions of `A` and `A⁻¹`,
+  mutually inverse on the basis, made continuous by `LinearEquiv.toContinuousLinearEquiv`; the
+  character extends through `Algebra.linearMap ℤ ℝ`. The affine homeomorphism is `Quotient.lift`
+  with well-definedness by `QuotientAddGroup.eq` and `QuotientAddGroup.leftRel_apply`, continuity
+  by `QuotientAddGroup.isQuotientMap_mk`; the iterate formula is by induction, the period by
+  `QuotientAddGroup.eq` with `-v ∈ Λ`, and the coprimality criterion by applying the character
+  (`χ ((A ^ k) x) = χ x` by induction), clearing the denominator, and
+  `Int.isCoprime_iff_gcd_eq_one`, `IsCoprime.dvd_of_dvd_mul_right`, `Nat.le_of_dvd`.
+- focused check: `lake.sh build Lib.Geometry.Complex.AffineLattice` → `Build completed successfully (8715 jobs).`
+- axioms: all eight outputs and the five helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N16)`), recorded at the next boundary.
 
 ## Returns
 

@@ -65,8 +65,14 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `Lib/AxiomAudit.lean`), output `finite_holomorphic_quotient`. Commit `a049d820`.
 - C1-N15 — `Lib/Geometry/Complex/FiniteQuotient.lean`, outputs `cyclicAction`,
   `cyclicAction_smul`, `cyclicAction_free`, `cyclic_holomorphic_quotient`,
-  `cyclicAction_holomorphic`; helper `iterate_mod_apply`. Commit: the `(C1-N15)` commit in the
-  git log (hash recorded at the next boundary).
+  `cyclicAction_holomorphic`; helper `iterate_mod_apply`. Commit `de6ce877`.
+- C1-N16 — `Lib/Geometry/Complex/AffineLattice.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), outputs `lattice_extensions`, `lattice_extension_identities`,
+  `affineLatticeHomeomorph`, `affineLatticeHomeomorph_apply`,
+  `affineLatticeHomeomorph_symm_apply`, `affineLattice_iterate`, `affineLattice_period`,
+  `affine_coprime_free`; helpers `clequiv_ext_of_basis`, `clm_ext_of_basis`,
+  `constr_lattice_apply`, `pow_mem_of_mem`, `symm_mem_of_mem`. Commit: the `(C1-N16)` commit in
+  the git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -74,13 +80,14 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N16 in the new `Lib/Geometry/Complex/AffineLattice.lean` (imports
-  `Lib.Geometry.Complex.FiniteQuotient`): real-linear extensions along a lattice basis
-  (`Module.Basis.constr`, `LinearEquiv.ofLinear`, `LinearEquiv.toContinuousLinearEquiv`), the
-  affine homeomorphism of `V ⧸ Λ` by `Quotient.lift` with `QuotientAddGroup.eq`, iterates by
-  induction, coprimality by `Int.isCoprime_iff_gcd_eq_one` and `IsCoprime.dvd_of_dvd_mul_right`.
-  Then N17 in `FiniteQuotient.lean`, N18 in `Real.lean`, then the CHARGED nodes N19–N26 in
-  `Center/Native/Complex/`.
+- C1-N17 in `Lib/Geometry/Complex/FiniteQuotient.lean` (`cyclic_base_descent` by
+  `holomorphic_descent` on `(π ·) ^ m`, invariance from the generator equation by induction on
+  the residue value; `base_coordinate_power` by `φ.right_inv`). Then N18 in the new `Real.lean`
+  (plan: a real-field helper "the identity between two structures is `C^∞` when, in the charts
+  at each point, it is `C^∞`" via `contMDiffAt_iff_of_mem_maximalAtlas`; each comparison reads
+  the identity in the two charts at the same point, which share the same sheet / piece inclusion
+  / transport lift, so the transition is a transition of the two structures upstairs), then the
+  CHARGED nodes N19–N26 in `Center/Native/Complex/`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
