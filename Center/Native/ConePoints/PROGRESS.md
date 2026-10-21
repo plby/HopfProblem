@@ -148,12 +148,16 @@ fields signature / visibility / imports / dependencies / representation / destin
   coordinate bases, the invariant bases `1`, `(γ, ηᵢ)`, `(γ ∪ ηᵢ, q)`, `(h, ζᵢ)`, `vol`); FREE helper `orderedCup_four`
   in TorusExterior.lean. Left in flight by the cut-off agent, finished by the continuation (same seat, Claude Fable 5.1).
 
+- B093, B094 (N09a, N09b) `2853b1e5` — FinitePointLattices.lean (`etaLattice`, `ker (γ, ηᵢ) = im (Aᵢ - I)`, the cokernel
+  `Λ/(Aᵢ - I)Λ ≃ ℤ²`).
+
 ## In progress (third seat)
-- nothing in flight.
+- B095–B097 (N09c–N09e): the abelianization coordinates of `Π`, `H₁(Sᵢ) ≃ ℤ²`, the covering/Hurewicz square
+  (FinitePointMappingTori.lean; needs the import of FinitePointCohomology there, which is now possible).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4),
-  N09a–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
+  N09c–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
 - Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
   depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 

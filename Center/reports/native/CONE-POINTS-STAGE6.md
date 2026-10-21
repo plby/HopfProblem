@@ -58,6 +58,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B066, B068 | N06g, N06j | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{kernel_zero, kernel_three}` | same | within bounds |
 | B058–B064 | N06v, N06w, N06x, N06y, N06z, N06aa, N06ab | `695c8d01` | `Center.Native.FinitePoint.Cohomology.{gammaEta_square, gammaEta_q, q_square, gamma_h, gamma_zeta, eta_h, eta_zeta}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
 | B069–B073 | N06q, N06r, N06s, N06t, N06u | `10fb7958` | `Center.Native.FinitePoint.Cohomology.{actionPullback, invariants, invariants_iff, invariantBasis0, invariantBasis0_single, invariantBasis1, invariantBasis1_single, invariantBasis2, invariantBasis2_single, invariantBasis3, invariantBasis3_single, invariantBasis4, invariantBasis4_single}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds (all 13, and the FREE helper `orderedCup_four`) |
+| B093, B094 | N09a, N09b | `2853b1e5` | `Center.Native.FinitePoint.Lattice.{etaLattice, kernel_character_pair, latticeCokernel, latticeCokernel_mk}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -623,3 +624,8 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` in addition (for `pullback_affine`; deviation).
   This boundary was left in flight by the cut-off agent of this seat and finished by its continuation
   (five proof repairs in the independence lemmas and the `*_single` equations; no change of statements).
+- B093, B094: `etaLattice` is the recorded constructor verbatim; `kernel_character_pair` by the explicit integer
+  witnesses `![0, x₃, x₁ + x₃, 0]` (order three) and `![0, -x₁ - x₃, x₃, 0]` (order four) of P010 and a
+  coordinatewise computation for the reverse inclusion; `latticeCokernel` is `Submodule.quotEquivOfEq` composed
+  with `LinearMap.quotKerEquivOfSurjective` of `(γ, ηᵢ)` (helpers `etaLattice_apply`, `characterPair_surjective`),
+  so `latticeCokernel_mk` is `rfl`.
