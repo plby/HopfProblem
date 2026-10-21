@@ -53,6 +53,36 @@ theorem closed_isManifold (cO : ChartedSpace E₃ OpenCenter)
     (toricCuspCap.shearedCollar_isOpenEmbedding 0) hhol).1
 end N21
 
+section N22
+open _root_.Center.Native
+local notation "E₃" => EuclideanSpace ℂ (Fin 3)
+
+/-- The exact native analytic realization: the glued complex structure on the literal zero
+member `closedCenter.Space 0 = X° ∪_{φ₀} N₀`, packaged as the analytic realization of the
+native closed center. -/
+def analyticRealization (cO : ChartedSpace E₃ OpenCenter)
+    (cN : ChartedSpace E₃ toricCuspCap.Cap)
+    (hO : letI := cO; IsManifold 𝓘(ℂ, E₃) 1 OpenCenter)
+    (hN : letI := cN; IsManifold 𝓘(ℂ, E₃) 1 toricCuspCap.Cap)
+    (hhol : letI := cO; letI := cN
+      ComplexManifold.overlapHolomorphic (E := E₃) toricCuspCap.cuspEnd_isOpenEmbedding
+        (toricCuspCap.shearedCollar_isOpenEmbedding 0)) :
+    AnalyticRealization closedCenter where
+  chartedSpace := closedAtlas cO cN
+  isManifold := closed_isManifold cO cN hO hN hhol
+
+/-- The charted space of the native analytic realization is the glued structure. -/
+@[simp]
+theorem analyticRealization_chartedSpace (cO : ChartedSpace E₃ OpenCenter)
+    (cN : ChartedSpace E₃ toricCuspCap.Cap)
+    (hO : letI := cO; IsManifold 𝓘(ℂ, E₃) 1 OpenCenter)
+    (hN : letI := cN; IsManifold 𝓘(ℂ, E₃) 1 toricCuspCap.Cap)
+    (hhol : letI := cO; letI := cN
+      ComplexManifold.overlapHolomorphic (E := E₃) toricCuspCap.cuspEnd_isOpenEmbedding
+        (toricCuspCap.shearedCollar_isOpenEmbedding 0)) :
+    (analyticRealization cO cN hO hN hhol).chartedSpace = closedAtlas cO cN := rfl
+end N22
+
 end Center.Native.Complex
 
 end

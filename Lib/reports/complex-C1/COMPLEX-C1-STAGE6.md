@@ -339,7 +339,20 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
   `Build completed successfully (8999 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N21)`), recorded at the next boundary.
+- commit: `a94ce544`.
+
+### C1-N22 — `Center/Native/Complex/ClosedCenter.lean`
+
+- outputs: `Center.Native.Complex.analyticRealization` (the structure
+  `AnalyticRealization closedCenter` with `chartedSpace := closedAtlas cO cN` and
+  `isManifold := closed_isManifold cO cN hO hN hhol`; the carrier `closedCenter.Space 0` is
+  `ToricClosed 0` by `closedCenter_Space` definitionally, P055b),
+  `Center.Native.Complex.analyticRealization_chartedSpace` (`@[simp]`, `rfl`, as recorded).
+  Probes added to `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
+  `Build completed successfully (8999 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N22)`), recorded at the next boundary.
 
 ## Returns
 

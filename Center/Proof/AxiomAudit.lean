@@ -1291,3 +1291,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.closedAtlas
 #check @Center.Native.Complex.closed_isManifold
 #print axioms Center.Native.Complex.closed_isManifold
+#check @Center.Native.Complex.analyticRealization
+#print axioms Center.Native.Complex.analyticRealization
+#check @Center.Native.Complex.analyticRealization_chartedSpace
+#print axioms Center.Native.Complex.analyticRealization_chartedSpace
