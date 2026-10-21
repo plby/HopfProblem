@@ -160,8 +160,12 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B106–B109 (N12d–N12g) `30585482` — CoverTransfer.lean (the cohomology transfer, the degree and norm identities,
   the torsion kernel).
 
+- B110 (N12h) `8403aa31` — CoverTransfer.lean (rational cohomology, rational pullback and transfer, the invariants,
+  `p^* : Hʳ(Y;ℚ) ≃+ Hʳ(X;ℚ)^G` with `m · inverse = transfer`). The dual-complex helpers of B106–B109 are now stated
+  over an arbitrary coefficient group. Left in flight by the cut-off agent, finished by the continuation (Claude Fable 5.1).
+
 ## In progress (third seat)
-- B110 (N12h, the rational invariant isomorphism) assessed next; then B113 (N13c), B114 (N13d), B116–B117 (N14c–d).
+- B113 (N13c, the degree-one character map `H¹(X) ≃ Hom(π₁(X), ℤ)`) next; then B114 (N13d), B116–B117 (N14c–d).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),

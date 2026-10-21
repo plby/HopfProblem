@@ -62,6 +62,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B095–B097 | N09c, N09d, N09e | `dc8f3e3c` | `Center.Native.FinitePoint.MappingTori.{abelianCoordinates, abelianCoordinates_class, firstHomologyCoordinates, firstHomologyCoordinates_cover}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8823 jobs).` | within bounds |
 | B115 | N14b | `0ead2673` | `Center.Native.FinitePoint.Cohomology.{coverPullback, coverPullback_invariant}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds |
 | B106–B109 | N12d, N12e, N12f, N12g | `30585482` | `SingularCohomologyCoverTransfer.{cohomologyTransfer, transfer_degree, transfer_norm, transfer_kernel_torsion}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
+| B110 | N12h | `8403aa31` | `SingularCohomologyCoverTransfer.{rationalCoh, rationalPullback, rationalTransfer, rationalInvariants, rationalInvariantEquiv, rationalInvariantEquiv_val, rationalInvariantEquiv_inverse}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds (all 7) |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -658,3 +659,20 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `chainTransferDegree_inducedChain`, `chainMap_comp_chainTransfer`, `homologyMap_dualMap_sum_apply`). Helpers:
   `chainMap`, `pullback_eq_homologyMap`, `chainMap_f`, `dualComplexFunctor_additive`, `dualMap_add`, `dualMap_zero`,
   `sum_f_apply`. `transfer_kernel_torsion` is the degree identity applied to a class in the kernel.
+- B110: the four recorded constructors (`rationalCoh`, `rationalPullback`, `rationalTransfer`, `rationalInvariants`)
+  verbatim. The five dual-complex helpers of B106–B109 (`dualComplexFunctor_additive`, `dualMap_add`, `dualMap_zero`,
+  `homologyMap_dualMap_nsmul_apply`, `homologyMap_dualMap_sum_apply`) are now stated over an arbitrary coefficient
+  group `A : AddCommGrpCat` (the integral statements are the instance `A = ℤ`; no consumer changed). The degree and
+  norm identities with rational coefficients (`rationalTransfer_pullback`, `rationalPullback_transfer`) are the
+  same chain-level identities dualized over `ℚ`. Multiplication by a positive integer is bijective on rational
+  cohomology (`rationalCoh_nsmul_surjective`, `rationalCoh_nsmul_eq_zero`, `rationalCoh_zsmul_eq_zero`): a cocycle or
+  a coboundary is divided cochainwise by `m` through `rationalSmul` (scalar multiplication on rational cochains,
+  commuting with `d`: `rationalSmul_d`), and the classes are compared through `cocycleClass_eq_zero_iff_zero` /
+  `cocycleClass_eq_zero_iff_succ`. The pullback lands in the invariants (`rationalPullback_smul_pullback`,
+  `rationalPullback_mem_invariants`, `rationalPullbackInvariants`); it is injective by the degree identity and
+  torsion-freeness, and onto because for an invariant class `x` the norm identity gives `π^* tr x = |G| x`, while
+  `m · tr x = |G| · tr x` forces `m = |G|` whenever `tr x ≠ 0` (`rationalPullbackInvariants_bijective`; the
+  recorded signature carries `m` and `G` independently, so the equality of the degree with the order of the group is
+  derived, not assumed). `rationalInvariantEquiv` is `AddEquiv.ofBijective`, `rationalInvariantEquiv_val` is `rfl`,
+  `rationalInvariantEquiv_inverse` is the degree identity applied to the inverse image. Left in flight by the cut-off
+  agent of this seat (one rewrite step short) and finished by its continuation (Claude Fable 5.1).
