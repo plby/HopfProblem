@@ -77,8 +77,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 - C1-N18 — `Lib/Geometry/Complex/Real.lean` (new; registered in `Lib.lean`, probed in
   `Lib/AxiomAudit.lean`), outputs `induced_real_isManifold`, `real_quotient_comparison`,
   `real_gluing_comparison`, `real_transport_iff`; helpers listed in the receipt. All FREE nodes
-  N01–N18 are done. Commit: the `(C1-N18)` commit in the git log (hash recorded at the next
-  boundary).
+  N01–N18 are done. Commit `fac723ff`.
+- C1-N19 — `Center/Native/Complex/OpenCenter.lean` (new; registered in `Center.lean`, probed in
+  `Center/Proof/AxiomAudit.lean`), outputs `Center.Native.Complex.openAtlas`,
+  `Center.Native.Complex.open_isManifold`. Commit: the `(C1-N19)` commit in the git log (hash
+  recorded at the next boundary).
 
 ## In progress
 
@@ -86,11 +89,17 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- The CHARGED nodes: C1-N19 in the new `Center/Native/Complex/OpenCenter.lean` (imports
-  `Lib.Geometry.Complex.Quotient`, `Center.Native.CuspEndFundamentalGroup`; register in
-  `Center.lean`, probe in `Center/Proof/AxiomAudit.lean`), then N20 `ToricCap.lean`, N21–N23
-  `ClosedCenter.lean`, N24–N26 `FinitePointCharts.lean`. The supplier obligations S19, S21,
-  S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.
+- The remaining CHARGED nodes: N20 `Center/Native/Complex/ToricCap.lean` (imports
+  `Lib.Geometry.Complex.Atlas`, `Lib.Geometry.Complex.Quotient`, `Center.Native.Smooth.ToricCap`),
+  N21–N23 `ClosedCenter.lean` (imports `Lib.Geometry.Complex.Gluing`,
+  `Center.Native.Complex.OpenCenter`, `Center.Native.Complex.ToricCap`,
+  `Center.Native.ClosedCenterData`), N24–N26 `FinitePointCharts.lean` (imports
+  `Lib.Geometry.Complex.FiniteQuotient`, `Center.Native.FinitePointCharts`); each new module
+  registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`. The supplier
+  obligations S19, S21, S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.
+  Axiom probes of CHARGED outputs are run through a scratch file
+  `/home/goblin/.claude/jobs/06995e68/tmp/c1_axioms_Nxx.lean` with `lake.sh env lean` (the
+  full `Center/Proof/AxiomAudit.lean` build is the coordinator's gate).
   Note for whoever continues: `Glue.chartL`/`chartR`/`chartedSpace` need `[Nonempty A] [Nonempty X]
   [Nonempty Y]`; a `let`-bound or binder structure of class type is a local instance, the most
   recent wins, so state facts about `d.symm` of a `Diffeomorph` under `(letI := …; …)`.

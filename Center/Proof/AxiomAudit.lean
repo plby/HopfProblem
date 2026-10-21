@@ -96,6 +96,7 @@ import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
 import Center.Native.TorusCohomologyRing
+import Center.Native.Complex.OpenCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1256,3 +1257,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.paperMarking_a₁
 #check @Center.Native.paperMarking_a₂
 #print axioms Center.Native.paperMarking_a₂
+
+
+/-! ## `Center.Native.Complex.OpenCenter` -/
+
+#check @Center.Native.Complex.openAtlas
+#print axioms Center.Native.Complex.openAtlas
+#check @Center.Native.Complex.open_isManifold
+#print axioms Center.Native.Complex.open_isManifold

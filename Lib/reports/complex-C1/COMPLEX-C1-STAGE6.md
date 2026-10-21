@@ -282,7 +282,24 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   the same underlying homeomorphism give the identity both ways.
 - focused check: `lake.sh build Lib.Geometry.Complex.Real` → `Build completed successfully (8715 jobs).`
 - axioms: all four outputs and the helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N18)`), recorded at the next boundary.
+- commit: `fac723ff`.
+
+### C1-N19 — `Center/Native/Complex/OpenCenter.lean` (new module; first CHARGED node)
+
+- resumed by a fresh agent (Claude Fable 5.1, effort high) from the branch at `fac723ff`; the ledger
+  hash re-verified `29a4ef999a2f4152e4d1e5486a120680e9ef30ae989135f4d5b7199cdc5f61ce`.
+- outputs: `Center.Native.Complex.openAtlas` (body as recorded: the covering-quotient structure
+  `CoveringQuotient.chartedSpace` of `isQuotientCoveringMap_openCenterMk` under `cTotal`),
+  `Center.Native.Complex.open_isManifold` (signature as recorded; the proof is
+  `ComplexManifold.quotient_isManifold` applied to the native quotient covering map and the
+  hypothesis `hG` — P053's direct substitution). Imports `Lib.Geometry.Complex.Quotient`,
+  `Center.Native.CuspEndFundamentalGroup` (§1 manifest). Module registered in `Center.lean`,
+  probes in `Center/Proof/AxiomAudit.lean`. The supplier obligation S19 (the complex atlas on
+  `Total 4` with holomorphic deck action) stays the hypotheses `cTotal`, `hTotal`, `hG`.
+- focused check: `lake.sh build Center.Native.Complex.OpenCenter` →
+  `Build completed successfully (8737 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N19)`), recorded at the next boundary.
 
 ## Returns
 

@@ -99,6 +99,7 @@ import Center.Native.FinitePointMappingTori
 import Center.Native.FinitePointManifolds
 import Center.Native.FinitePointCharts
 import Center.Native.FinitePointPolyhedron
+import Center.Native.Complex.OpenCenter
 
 /-!
 # `Center`: material specific to the center construction
