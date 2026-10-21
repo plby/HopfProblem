@@ -64,6 +64,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B106–B109 | N12d, N12e, N12f, N12g | `30585482` | `SingularCohomologyCoverTransfer.{cohomologyTransfer, transfer_degree, transfer_norm, transfer_kernel_torsion}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B110 | N12h | `8403aa31` | `SingularCohomologyCoverTransfer.{rationalCoh, rationalPullback, rationalTransfer, rationalInvariants, rationalInvariantEquiv, rationalInvariantEquiv_val, rationalInvariantEquiv_inverse}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds (all 7) |
 | B113 | N13c | `93b8255f` | `SingularCohomologyCoverTransfer.{degreeOneCharacter, degreeOneCharacter_loop}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
+| B114 | N13d | `9122915c` | `AffineCyclicQuotient.{quotientPathConnected, torusEndpoint, torusEndpoint_lift, restriction_square}` (`restriction_square` stated through `endpointEquivOp`, see the note) | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8809 jobs).` | within bounds (all 4, and the helpers `latticeAddAction`, `isAddQuotientCoveringMap_torus`, `endpointCharacter`) |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -682,3 +683,15 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `degreeOneCharacter` composes it with the Hurewicz isomorphism `firstHurewicz` (N08h) and the abelianization
   (`classCharacter`: the character `a ↦ ofAdd ⟨c, Hur [a]⟩`; `characterFunctional`: the functional
   `z ↦ (Abelianization.lift φ) (Hur⁻¹ z)`, with `characterFunctional_hurewicz`). The loop equation is `firstHurewicz_loop`.
+- B114: `quotientPathConnected` is the quotient of the path-connected torus. `torusEndpoint` is Mathlib's
+  `IsAddQuotientCoveringMap.fundamentalGroupEquiv` of the covering `ℝⁿ → Tⁿ` by the translation action of `ℤⁿ`
+  (`latticeAddAction`, a section-local instance; `isAddQuotientCoveringMap_torus`: translates of a ball of radius
+  `1/2` meet it only trivially), composed with `opMulEquiv.symm` (the deck group is commutative); `torusEndpoint_lift`
+  by the uniqueness of path lifts, as `endpointEquivOp_lift`. The recorded `restriction_square` names the returned
+  `endpointEquiv` (R5); it is stated with the supplied anti-isomorphism `endpointEquivOp` through
+  `endpointCharacter D χ : Π →* ℤ`, `g ↦ χ (endpointEquivOp⁻¹ (op g))` (a homomorphism because the target is
+  commutative) in place of `χ.comp (endpointEquiv D).symm.toMonoidHom`; the two sides are otherwise verbatim. The
+  square is computed on the loop of `Tⁿ` projecting the straight segment from `0` to `a`: its class is
+  `torusEndpoint⁻¹ (ofAdd a)` (`torusEndpoint_lift`), its image in `T/⟨g⟩` has endpoint `t_a` (`endpointEquivOp_lift`,
+  `deckAction_translate`, `deckAction_zero_injective`), and both characters are evaluations on the loop classes
+  (`degreeOneCharacter_loop`, `evaluation_natural`, `inducedHomology_loopHomologyClass`).

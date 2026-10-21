@@ -167,9 +167,11 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B113 (N13c) `93b8255f` — CoverTransfer.lean (`degreeOneCharacter : H¹(X; ℤ) ≃+ Hom(π₁(X, x), ℤ)` for path-connected
   `X`, through `evaluationSuccEquiv` and the Hurewicz isomorphism; `H₀` of a path-connected space is free).
 
+- B114 (N13d) `9122915c` — AffineQuotient.lean (`π₁(Tⁿ, 0) ≃ ℤⁿ` by the endpoint of the lift, the restriction
+  square `restriction_square` stated through `endpointEquivOp`/`endpointCharacter` since `endpointEquiv` is returned (R5)).
+
 ## In progress (third seat)
-- B114 (N13d, the `H¹` restriction square; its recorded signature names the returned `endpointEquiv` (R5) — stated
-  with `endpointEquivOp` as its consumers do) next; then B116–B117 (N14c–d).
+- B116 (N14c, `image_one`: the image of `πᵢ^*` on `H¹`) next; then B117 (N14d).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
