@@ -36,6 +36,99 @@ commit, update this file and the receipt.
 - N37 `Lib/LinearAlgebra/ExteriorPower/RankFourShear.lean` — 600b1446
 - N51 `Lib/Topology/Sheaves/OpenRestriction/SingletonComplement.lean` — (commit titled 'local sheaf isomorphism for a singleton complement')
 
+Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fibre-2` from
+`center/native @ 75930f3b`; ledger now `0cfc9b00…`, the re-frozen amendment of N47, GO):
+- N07 `Lib/Geometry/Toric/A2/Surface.lean` (+ helper module `ChartTransition.lean`) — commits
+  90a3a1c5 and the one titled 'parametrize the boundary curves and the generic line
+  holomorphically'; all 41 outputs.
+- N08 `Lib/Geometry/Toric/A2/Divisors.lean` — PARTIAL, 33 of 55 (commit titled 'record the
+  numerical data of the blown-up plane and line bundle clutchings'); RETURN of
+  `geometricIntersection_existsUnique` and its five consumers to Stage 1–3 (receipt, B08); the
+  normal-bundle clutching block, `boundary_classes` and the canonical forms deferred.
+- N09 `Lib/Geometry/Toric/A2/Normalization.lean` — PARTIAL, 27 of 30 (commit titled 'identify the
+  normalization of the central fibre'); deferred: `branchRing_normalization`,
+  `normalizationAnalyticChart`, `normalization_actual_integralClosure` (convergent power series).
+- N10 `Lib/Geometry/Toric/A2/PolarSurface.lean` — all 11 outputs (commits 8cfabe7e and the one
+  titled 'identify the positive part of the divisor with a disc').
+- N11 `Lib/Geometry/Toric/A2/Collapse.lean` — all 12 outputs (commit titled 'construct the
+  collapse of the nearby torus onto the central fibre').
+- N12 `Lib/Geometry/Toric/A2/RelativePairs.lean` — PARTIAL, 38 of 39 (commits 146634d4,
+  abd26dc7, and the one titled 'cone the polygon over its six edges'); deferred:
+  `polygonChain_baseClass` (the class of the polygon in `H₂(T_B)` against `productTorusTopClass 2`).
+- N13 `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` — all 17 outputs (commit
+  titled 'compute the relative homology of the cylinder over a compact space').
+- N14 `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` — PARTIAL, 12 of 15 (commit
+  titled 'compute the relative homology of the square times a compact space'); deferred:
+  `reducedSuspensionEquiv`, `reducedSuspension_natural`, `squareSuspension_reduced_composite`.
+- N15 `Lib/Geometry/Toric/A2/DoubleHomology.lean` (+ helper module `ProjectiveLineHomology.lean`) —
+  PARTIAL, 3 of 4 (commit titled 'compute the homology of the double curves'); deferred:
+  `thetaHomologyCoordinates`.
+- N16 `Lib/Geometry/Toric/A2/RelativeBoundary.lean` — all 6 outputs (commits 3df7159a and the one
+  titled 'evaluate the relative homology of the central fibre on the polygon').
+- N17 `Lib/Geometry/Toric/A2/CentralHomology.lean` — PARTIAL, 5 of 6 (commits 270896ab and the one
+  titled 'identify the cohomology of the central fibre'); deferred: `baseClass_coordinates`
+  (equivalent to N12's `polygonChain_baseClass`).
+- N18 `Lib/AlgebraicTopology/SingularHomology/ComplexProjectivePlane.lean` — all 14 outputs (commit
+  titled 'compute the homology of the projective plane').
+- N19 `Lib/AlgebraicTopology/SingularHomology/PuncturedProjectivePlane.lean` — all 10 outputs (commit
+  titled 'compute the homology of the projective plane minus three balls').
+- N20 `Lib/Geometry/Toric/A2/SurfaceHomology.lean` — PARTIAL, 7 of 11 (commit titled 'compute the
+  homology of the blown-up plane'); blocked (not deferred for size): `geometricDivisorClass_existsUnique`,
+  `geometricDivisorClass`, `surfaceDivisorCohomology_geometric`, `canonicalDivisorCohomology_geometric`
+  name N08's `intersectionForm`, which is under the B08 RETURN.
+- N21 `Lib/Geometry/Toric/A2/BranchRows.lean` — PARTIAL, 23 of 36 (commit titled 'prove the exactness
+  of the augmented simplex cochains and record the branch rows'); deferred: the sheaf morphisms
+  `branchSheafDifference`, `branchSheafTriangle` and everything built on them (`branchSheafObject`,
+  `branchSheafDifferential`, `branchSheafComplex`, `branchSheafComplex_stalk`, `branchSheafComplex_exact`,
+  `doubleGlobalCoordinates`, `tripleGlobalCoordinates`, `branchZero_actual`, the two `_value` theorems)
+  and `branchTwo_actual` (needs the classes of the three non-exceptional boundary curves in N20's basis).
+
+Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; trailer
+`Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`):
+- N33 `Lib/Geometry/Toric/A2/GraphWinding.lean` — PARTIAL, 4 of 5 (commit 2266d5fd); deferred:
+  `theta_inclusion_period` (names N15's deferred `thetaHomologyCoordinates`).
+- N34 `Lib/Geometry/Toric/A2/MixedCycles.lean` — PARTIAL, 3 of 4 (commit d62fe5ee);
+  `angular_two_killed` proved by the homotopy `collapse_angularIncl_homotopic` (base point moved
+  to the vertex `vertexPt 5`, torus-fixed); deferred: `mixedCycle_collapse` (the formula (12)).
+- N35 `Lib/Geometry/Toric/A2/CollapseMatrix.lean` — PARTIAL, 4 of 5 (commit 772f2fd7); deferred:
+  `collapseMatrix_formula` (needs `mixedCycle_collapse` and `baseClass_coordinates`).
+- N36 `Lib/Geometry/Toric/A2/HomologySurjectivity.lean` — PARTIAL, 7 of 9 (commit ebf909c3):
+  `collapse_degree_zero`, `collapse_degree_one`, the section `collapseHomologySection` in all
+  degrees, `_three`, `_four`, `baseCrossAssembly`, `baseCrossProduct`; deferred:
+  `collapseHomologySection_rightInverse`, `baseCrossProduct_relative`.
+- N26 `Lib/Geometry/Toric/A2/PositivePart.lean` — PARTIAL, 18 of 21 (commit d2bf3adb):
+  `positiveCap`, `Positive`, `positiveDepth`, `positive_compact`, `QuadrantModel`, the structure
+  `InwardCornerField`; deferred: `positiveCharts`, `positive_smooth`, `positiveInwardField`
+  (manifold-with-corners atlas of the positive part and the inward field).
+- N27 `Lib/Geometry/Manifold/Collar/CornerLevel.lean` — PARTIAL, 17 of 19 (commit 7a0f02a9):
+  `LevelCollar`, the structure `FirstHitCollar`; deferred: `positive_levelCollar`,
+  `firstHitCollar_of_inward` (the boundary-hitting flow of P029).
+- N28 `Lib/Geometry/Toric/A2/PolarFamily.lean` — PARTIAL, 9 of 10 (commit f48d0eff): the structure
+  `PolarFamily`; deferred: `polarFamily` (needs `positive_levelCollar`).
+- N29 `Lib/Geometry/Toric/A2/MarkedHomotopy.lean` — PARTIAL, 1 of 2 (commit ec67b254):
+  `fibreIntoTube`; deferred: `collapse_marking_homotopic` (names `polarFamily.bound`).
+- N30 `Center/Native/CuspFibre/Collapse.lean` — PARTIAL, 4 of 6 (commit 595c0976):
+  `nativeCollapse`, `nativeCollapse_transport`, `nativeMarkingInto`, `nativeMarkingInto_val`;
+  deferred: `native_marked_homotopy`, `native_marked_tube_homotopy` (transport of N29's homotopy).
+- N31 `Lib/Geometry/Toric/A2/Specialization.lean` — PARTIAL, 2 of 4 (commit bbcf4950): `clemensToW`, `clemensToW_endpoint`;
+  deferred: `specialization_eq_collapse` (names `polarFamily.bound`), `collapse_monodromy_fixed`.
+- N38 `Lib/Geometry/Toric/A2/IntegralSpecialization.lean` — PARTIAL, 7 of 12 (commit 69ea9191):
+  `torusHomologyExteriorCoordinates` (+ `_one`, `_two`, `_three`, `_four`), `torusExteriorCoordinates`,
+  `torusExteriorCoordinates_evaluation`; deferred: `torusExteriorCoordinates_zero`,
+  `torusExteriorCoordinates_monodromy`, `specializationIso`, `specializationIso_eq_pullback`,
+  `specialization_dual_matrix`.
+- N39 (CF2): not started; every output needs a deferred predecessor (`nativeDegreeTwoCollapse`
+  needs `collapseMatrix_formula` (N35) for its `collapse_formula` field, `nativeSpecialization`
+  needs `specializationIso` (N38)).
+- Repair 908c7b0b: the B20 helper `shrinkFactor` of `SurfaceHomology.lean` clashed with N22's
+  `shrinkFactor` when all of `Lib` is imported; renamed `collarShrinkFactor` (no statement changed).
+
+Standard checks at 908c7b0b (continuation): `build Lib Shared Center Center.Proof.AxiomAudit W4W1`
+9806 jobs green (Center audit 443 probes standard, no `sorryAx`); `build Solution S6Shortcuts S6
+Challenge` 9560 jobs; `build Lib.AxiomAudit Shared.Proof.AxiomAudit` 9526 jobs, 4438 probes
+standard; census `ratchet PASS: 38 <= baseline 1648`; isolation and forbidden-declaration greps
+empty; closure count `108600 constants, 0 from modules with prefix Hopf`.
+
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
   4c5b773d, d2bd600c, feba71bd, 72c4e498; helpers listed in the receipt). Missing:
@@ -80,7 +173,31 @@ commit, update this file and the receipt.
   `canonicalConstantEvaluation_bijective_of_pullback_isIso` and
   `derivedStalkEvaluation_isIso_of_local_lift_kill`; `_closed` by uniqueness.
 
-## Next (in this order)
+## Next (in this order; second seat)
+- The path to CF2 does not use N08 by name: N09 (`Normalization.lean`; the outputs used later are
+  `normalization`, `doubleLocus`, `D`, `doubleSphere`, `tripleP`, `tripleQ`), N10, N11, N12, …,
+  N17, N26–N31, N32 (rest), N33–N36, N38, N39; N47 (amended), N48 when reached.
+- State after B38: every boundary of the packet except B39, B48, B49, B50, B52 has a green module
+  with its statable outputs; what remains is the deferred content listed per node above and in the
+  receipt. The two chains that lead to CF2 (N39):
+  (i) the collar chain `positiveCharts`/`positive_smooth`/`positiveInwardField` (N26) ⇒
+  `firstHitCollar_of_inward`, `positive_levelCollar` (N27) ⇒ `polarFamily` (N28) ⇒
+  `collapse_marking_homotopic` (N29) ⇒ `native_marked_homotopy`, `native_marked_tube_homotopy`
+  (N30) and `specialization_eq_collapse`, `collapse_monodromy_fixed` (N31);
+  (ii) the degree-two chain `mixedCycle_collapse` (N34) ⇒ `collapseMatrix_formula` (N35) ⇒
+  `nativeDegreeTwoCollapse` (N39), together with `collapseHomologySection_rightInverse` and
+  `baseCrossProduct_relative` (N36), `torusExteriorCoordinates_monodromy`, `_zero` and
+  `specializationIso` (N38) ⇒ `nativeSpecialization` (N39).
+  The sheaf side (rest of N32, N47, N48, N49, N50, N52) is independent of both chains except that
+  N49/N50 name N38's `specializationIso`/`torusExteriorCoordinates` and N31's `clemensToW`
+  (available).
+- The deferred items that block the degree-two computation, in dependency order:
+  `polygonChain_baseClass` (N12) ⇒ `baseClass_coordinates` (N17); `thetaHomologyCoordinates` (N15)
+  ⇒ `theta_inclusion_period` (N33) ⇒ degree one of `collapseHomologySection_rightInverse` (N36);
+  `mixedCycle_collapse` (N34) ⇒ `collapseMatrix_formula` (N35) ⇒ degree two of the same;
+  `baseCrossProduct_relative` (N36) ⇒ degrees three and four.
+
+## Next (first seat's plan, kept for reference)
 - N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest
   of N47 (under the proposed instances), N48, the rest of B32.
 - N26 (`Lib/Geometry/Toric/A2/PositivePart.lean`, 21 outputs, all dependencies available) is the
@@ -89,27 +206,12 @@ commit, update this file and the receipt.
   then N49–N52.
 
 ## Deferred (not returned)
-- N07 (B07): PARTIAL — `Lib/Geometry/Toric/A2/Surface.lean` (commit titled 'projective spaces,
-  blowup transitions and boundary data of the marked divisor') holds 14 of the 41 outputs:
-  `CP`, `topologyCP`, `BlowupThree`, `blowupTransition`, `blowupTransitionInv`,
-  `blowupTransition_inverse`, `boundaryRay`, `boundaryCurve`, `surfaceCharacter`,
-  `boundaryCharacter`, `C2`, `projectiveNorth`, `projectiveSouth`, `projectiveNorthSouth`.
-  Not yet done (27): `surfaceBlowupHomeo`, `boundaryParam`, `surfaceBlowupHomeo_torus`,
-  `squareProjectiveLine` (needs the nonvanishing of `![…, 1 - max …]` and continuity into the
-  coinduced topology), `projectiveLineClass` (the pushed fundamental square chain is a cycle:
-  the boundary of the square maps to `[1:0]`), `genericLinePoint`, `genericLineBlowup`,
-  `lineParam`, `lineClass`, `boundaryFundamentalClass`, `surfaceGenerator`,
-  `boundaryParam_character`, the six chart/manifold instances (`surfaceComplexCharts`,
-  `surfaceComplexManifold`, `projectiveLineComplexCharts`, `projectiveLineComplexManifold`,
-  `capComplexCharts`, `capComplexManifold`), `surfaceMonomialChart` (+ `_value`, `_atlas`),
-  `projectiveLineCharts_standard`, `boundaryCurveMap`, `HolomorphicEmbedding` (must come after
-  the chart instances: its signature uses them), `boundaryCurve_holomorphic`,
-  `lineParam_holomorphic`, `capCharts_monomial`. No mathematical or interface obstacle found;
-  the remaining outputs are the blowup atlas and the analytic structures. All nodes depending
-  on N07 wait.
-- N26 (B26): not started; 21 outputs (manifold-with-corners structure on the positive part and
-  an inward corner field); its ledger imports `Collapse` and `PolarSurface` do not exist yet
-  (N11, N10), only `Model` does.
+- N26 (B26): partial (see above); the manifold-with-corners atlas `positiveCharts`,
+  `positive_smooth` and `positiveInwardField` are open. N27 can be started: `LevelCollar`, the
+  structure `FirstHitCollar` and `positive_levelCollar` only name `Positive`, `positiveDepth`,
+  `QuadrantModel`, `InwardCornerField`; its `firstHitCollar_of_inward` is the flow of an inward
+  field on a manifold with corners (Mathlib's integral curves exist only at interior points, so the
+  field has to be extended across the boundary or the boundary faces handled by hand).
 
 ## Returns to Stage 5 / Stage 1–3
 - Proposed (not yet acknowledged): N47, hypothesis conservation (`[T2Space X] [T1Space Y]`

@@ -409,3 +409,696 @@ environment triple; the package-checkout guard reported no change.
   `opaque`) over the new modules: empty. `git diff --check`: empty.
 - `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
   `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Second seat (`stage6-cusp-fibre-2`)
+
+Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
+`/home/goblin/hopf-stage6-cusp-fibre-2`, branch `seat/stage6-cusp-fibre-2` from `center/native`.
+
+### Preconditions
+
+- `git rev-parse HEAD` before editing: `75930f3bca77786819d804379750543b72308c51` (equals the
+  handoff head).
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_LEDGER.md`:
+  `0cfc9b0061c5b2df6fe747b0d9b0b53a2bd65a9b7eff3c471a53857beea07201`. The manifest names the
+  first frozen hash `74151c7237587528aa633966adfba9e13713596082b989e8f5e07aa6d833b118`; node N47
+  was amended at Stage 5 (its four signatures gained `[T2Space X] [T1Space Y]`, the return
+  proposed by the first seat), everything outside N47 byte-identical. The coordinator reported
+  the independent re-freeze of the amended ledger as GO (hash `0cfc9b00…`, at HEAD 75930f3b,
+  review appended to `CENTER_NATIVE_CUSP_FIBRE_LEDGER_REVIEW.md`); N47, N48 and the remainder
+  of N32 are therefore unfenced and taken in ledger order.
+- `sha256sum CENTER_NATIVE_CUSP_FIBRE_TEXTBOOK.md`:
+  `c773ab0a748adb29fae4aafab3dfe4ed982fadd89db2130e976626509cbac7fb` (equals the handoff hash).
+- Toolchain: Lean v4.33.0 through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh`.
+
+### B07 — N07, six-ray surface and blowup atlas (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/Surface.lean` (legacy header; imports beyond the ledger's:
+  `Lib.Geometry.Toric.A2.ChartTransition`, `Lib.Geometry.Toric.A2.LocalTopology`,
+  `Mathlib.Geometry.Manifold.{IsManifold.Basic, ContMDiff.Atlas, MFDeriv.SpecificFunctions}`).
+  New FREE helper module `Lib/Geometry/Toric/A2/ChartTransition.lean` (imported from `Lib.lean`;
+  no project constants): dual bases of the cones (`dualChar`), the chart transition theorem
+  `chart_eq_chart_dual` (a chart point whose vanishing rays are rays of `τ` lies in `chart τ`,
+  with the dual characters of `τ` as coordinates), analyticity of characters, multiplicativity
+  `charValue_add`, and the normalized character vectors `projChar`.
+- Outputs: all 41 public declarations of N07, the remaining 27 added at this boundary
+  (`surfaceBlowupHomeo`, `boundaryParam`, `surfaceBlowupHomeo_torus`, `squareProjectiveLine`,
+  `projectiveLineClass`, `genericLinePoint`, `genericLineBlowup`, `lineParam`, `lineClass`,
+  `boundaryFundamentalClass`, `surfaceGenerator`, `boundaryParam_character`, the six chart and
+  manifold instances, `surfaceMonomialChart` (+ `_value`, `_atlas`), `projectiveLineCharts_standard`,
+  `boundaryCurveMap`, `HolomorphicEmbedding`, `boundaryCurve_holomorphic`, `lineParam_holomorphic`,
+  `capCharts_monomial`). Choices where the ledger leaves a body open:
+  - `surfaceBlowupHomeo`: the projective character maps `[χ^{(1,1,0)} : χ^{(1,0,0)} : 1]` and
+    `ℓᵢ = [χ^{a_{i+1}} : χ^{a_{i+2}}]`, normalized in each chart at a character minimal on its rays;
+    inverse on the six affine regions `{ℓ_a, ℓ_b in fixed affine charts}` of `Bl₃ℙ²` by the face
+    charts; that a point whose image lies in the `c`-th region lies in the `c`-th face chart is a
+    finite check on rays (`ray_mem_chartCone`, by `decide`).
+  - `surfaceMonomialChart σ i hi`: the inverse of the open embedding
+    `y ↦ chart σ (Fin.insertNth i 0 y)`; the atlas of `S` is the set of these, `chartAt` a chosen one.
+  - `projectiveLineComplexCharts`: the inverses of `projectiveNorth` and `projectiveSouth`.
+  - `capComplexCharts`: the atlas of all open partial homeomorphisms whose inverse is the monomial
+    chart map `capMk ∘ chart σ` on a target inside the tube; transitions are chart transitions
+    after a translation (`analyticAt_capChart_capChartMap`).
+  - `boundaryParam k`: `[z : 1]` and `[1 : w]` go to the two face charts of the cones containing
+    the `k`-th ray; it is a homeomorphism onto the curve (closed embedding of the compact `ℙ¹`).
+  - `squareProjectiveLine` maps the boundary of the square to `[1 : 0]`; the cycle condition is
+    `squareChain_boundary` for the corresponding based square.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Surface` — `Build completed successfully
+  (8750 jobs)`, no warnings in the two modules.
+- Consumer probe `scratch/probe_N07.lean`: every theorem and definition statement of the ledger
+  block re-elaborated verbatim against the declarations (38 statements, the three `abbrev`s are
+  verbatim in the file); `#print axioms` of all 41 outputs within
+  `[propext, Classical.choice, Quot.sound]` (`boundaryRay`, `boundaryCharacter`: `[propext]`)
+  (`scratch/b07.log`).
+- Commits: 90a3a1c5, 80781700.
+
+### B08 — N08, exceptional normal lines, boundary classes and degree (PARTIAL; return recorded)
+
+- File: `Lib/Geometry/Toric/A2/Divisors.lean` (new, legacy header; imports the ledger's module,
+  `Model`, `Surface`, `Mathlib.Geometry.Manifold.VectorBundle.Tangent`,
+  `Mathlib.Analysis.SpecialFunctions.Complex.Circle`), imported from `Lib.lean`.
+- Outputs proved (33 of 55): `boundaryClass`, `intersectionMatrix`, `canonicalClass`,
+  `canonicalClass_square`, `exceptional_normal_transition`, `boundary_intersections`,
+  `normalClutching`, `normalClutching_degree` (by `coordinateH1_matrix_natural`),
+  `canonicalDivisorCycle`, `blowupJacobian`, `infinityJacobian`, `blowup_canonical_transition`,
+  `infinity_canonical_transition`, `NormalFibre`, `normalTangentTopology`, `normalBundleTopology`,
+  the structure `CPLineClutching` with its constructor and five fields, `CPLineClutching.transition`,
+  `unitCircleCoordinates` (`Fin 1 → AddCircle 1 ≃ AddCircle 1 ≃ Circle`), `unitCircleCoordinates_value`,
+  `CPLineClutching.loop` (the normalized inverse transition on the unit circle), `loop_value`,
+  `CPLineClutching.degree`, `CurvesTransverse`, `CanonicalFibre`, `surfaceCharacterDifferential`,
+  `HasCanonicalDivisor`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Divisors` — `Build completed successfully
+  (8756 jobs)`; probe `scratch/probe_N08.lean` re-elaborates the statements of the 33 outputs,
+  `#print axioms` all within `[propext, Classical.choice, Quot.sound]` (`scratch/b08.log`).
+- RETURN to Stage 1–3, node N08, `geometricIntersection_existsUnique` (and with it its
+  consumers in the node: `intersectionForm`, `intersectionForm_geometric`,
+  `intersectionForm_generators`, `intersectionForm_boundary`, `canonicalDivisor_geometric`).
+  The statement is true but not provable from the node's recorded predecessors (N01, N07) and Lib:
+  (1) uniqueness of a bilinear form on `H₂(S;ℤ)` with the geometric properties needs that the four
+  classes `surfaceGenerator` span `H₂(S;ℤ)`, which is the homology computation of N20, a
+  successor of N08; (2) existence needs, for *every* holomorphic embedding `c : ℙ¹ → S`, that the
+  form evaluates `[c]·[c]` to the clutching degree of the normal bundle and counts transverse
+  intersection points — the topological intersection theory of a closed oriented 4-manifold
+  (integral Poincaré duality, Lib's registered placeholder P-1, and the Thom isomorphism of the
+  normal bundle of an embedded surface, i.e. a tubular neighbourhood theorem), none of which is a
+  node of the decomposition or a sentence of the textbook (P010 uses the intersection form as
+  known). Proposed repair (for Stage 1–3): either a node establishing the intersection pairing of
+  `S` with these properties (with N20's spanning statement moved before it), or replacing
+  `GeometricIntersection` by the explicit form `diag(1,-1,-1,-1)` in the coordinates of N20.
+- Deferred, not returned (no obstacle in the statement; size): `normalBundleClutching` (a chart
+  independent choice of normal coordinate along a holomorphic embedding),
+  `normalBundleClutching_independent`, `exceptional_normal_bundle_transition`,
+  `exceptional_normal_bundle_clutching`, `exceptional_normal_bundle_degree`,
+  `line_normal_bundle_degree`, `GeometricIntersection` (its signature names
+  `normalBundleClutching`), `boundary_classes` and `canonicalDivisorCycle_formula` (the relations
+  `C₂ = H − E₁ − E₂`, … in `H₂(S)` need either N20's coordinates or explicit bounding chains),
+  `logarithmicCanonicalForm` (+ `_value`, `_divisor`), `pullbackAffineCanonicalForm` (+ `_value`,
+  `_divisor`, `_class`). None of the N08 outputs is used by name outside N08 except by N20/N21
+  (`canonicalClass`, `canonicalDivisorCycle`, `intersectionForm`, `intersectionMatrix`), so the
+  path to CF2 (N09–N17, N26–N39) is independent of the deferred and returned items.
+
+### B09 — N09, normalization and exact branch identifications (PARTIAL)
+
+- File: `Lib/Geometry/Toric/A2/Normalization.lean` (new, legacy header; the ledger's imports plus
+  `LocalTopology`, `Model`, `Surface`), imported from `Lib.lean`.
+- Outputs proved (27 of 30): `normalization` (`s ↦ capMk s`), `normalization_quotient`,
+  `normalization_fibre` (a preimage of `capMk y` is the translate `deck (-(v₀,v₁)) y` for its
+  vanishing ray `v`, unique by freeness), `normalization_surjective`, `doubleLocus`, `D`,
+  `doubleSphere` (`ν ∘ boundaryParam k`, `k = 0,1,2`), `tripleP`, `tripleQ` (images of the vertices
+  of `up(0,0)` and `down(0,-1)`), `doubleSphere_intersections`, `analyticGerms`, `coordinateGerm`,
+  `crossingIdeal`, `CrossingRing`, `BranchRing`, `branchRingMap`, `branchRingMap_mk`,
+  `normalization_opposite` (the translation by `-n_k` maps the face points of the `k`-th curve
+  literally onto those of the `(k+3)`-th), `normalization_local_branches` (a cap chart shrunk so that
+  the coordinates outside the vanishing set `I` do not vanish; the index of a preimage is locally
+  constant), `doubleSphere_normalization`, `doubleSphere_endpoints`, `surfaceHolomorphicGerms`,
+  `fibreHolomorphicGerms`, `NormalizationGerms`, `normalizationGermMap` (pullback of germs along
+  `ν`, holomorphic by `capCharts_monomial` on the face charts), `normalizationGermMap_value`, the
+  structure `AnalyticNormalizationChart`. The finite statements about the six cones
+  (`cone_not_opposite`, `cone_shift_trivial`, `cone_shift_vertex`, `cone_ray_boundary`) are decided.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Normalization` — `Build completed successfully
+  (8751 jobs)`; probe `scratch/probe_N09.lean` (all 27 statements re-elaborated, `#print axioms`
+  all within `[propext, Classical.choice, Quot.sound]`, `scratch/b09.log`).
+- Deferred, not returned (true statements; they need the algebra of convergent power series, which
+  neither Mathlib nor Lib provides): `branchRing_normalization` (that `ℂ{x}/(xᵢ)` is a normal
+  domain finite over `ℂ{x}/(∏_{i∈I} xᵢ)` and is its normalization), `normalizationAnalyticChart`
+  (the ring isomorphism of holomorphic germs of `W` with `ℂ{x}/(∏ xᵢ)` needs that an analytic germ
+  vanishing on `{∏ xᵢ = 0}` is divisible by `∏ xᵢ`), `normalization_actual_integralClosure`.
+  None of the three is used by name outside N09.
+
+### B10 — N10, positive hexagon and polar surface quotient (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/PolarSurface.lean` (new, legacy header; imports the ledger's module,
+  `Divisors`, `Model`, `Surface`, `Normalization`), imported from `Lib.lean`. Helpers added to
+  `Surface.lean`: `isOpenMap_projMk'`, `isOpenQuotientMap_projMk'`, `compactSpace_CP`,
+  `isClosed_blowupThree`, `compactSpace_blowupThree`, `compactSpace_S`.
+- Outputs: all 11. The torus `T_f` acts by `x_k ↦ x_k e(⟨m_k, y⟩)` on the chart of each cone
+  (`torusAct`, well defined since `χ^m ↦ χ^m e(m₀y₀ + m₁y₁)`); `polarSurface (h,y) = y·h`.
+  `polarSurface_surjective` by moduli and arguments in a chart; `polarSurface_eq_iff` by equality of
+  the nonnegative character values and the dual-basis decomposition of a lift of `y - y'`.
+  `hexagon_disc`, `hexagon_boundary_disc`: the planar coordinates
+  `(λ₀ - λ₁, λ₂ - λ₁)`, `λᵢ = |aᵢ|²/(|aᵢ|²+|bᵢ|²)` of the exceptional coordinates `ℓᵢ = [aᵢ : bᵢ]`,
+  are injective on the (compact, closed) positive part by monotonicity against
+  `a₀a₁a₂ = b₀b₁b₂`, onto the planar hexagon `|X|,|Y|,|Y-X| ≤ 1` by an intermediate value argument,
+  and the radial map of the hexagon gauge identifies it with the unit ball of `ℝ × ℝ`; the boundary
+  curves are where two ratios are `0` and `1` (`cone_boundary_iff_lines`, decided).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PolarSurface` — `Build completed
+  successfully (8758 jobs)`; probe `scratch/probe_N10.lean` re-elaborates all statements, 11
+  `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b10.log`).
+
+### B11 — N11, the standard collapse and theta graph (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/Collapse.lean` (new, legacy header; imports the ledger's module,
+  `Model`, `Normalization`, `PolarSurface`, `Surface`), imported from `Lib.lean`.
+- Outputs: all 12. The planar hexagon tiles the plane under `Λ = G(ℤ²)`,
+  `G(z) = (2z₁ - z₀, z₁ - 2z₀)` (`exists_hexagon_translate`, a floor/triangle argument); two
+  hexagon points differing by a nonzero lattice vector lie on opposite sides paired by one of the six
+  gauge-two vectors (`hexagon_translate_cases`), and the corresponding positive points differ by the
+  translation by the boundary ray (`hexagon_pair`). `collapse(z, y) = ν(y · h)` with `h` the
+  positive point over `G(z̃ - n)` (independent of `n`, continuous by the locally finite closed cover
+  by the cells, descended along `ℝ² × T_f → T_B × T_f`); with `G = T⁻¹ ∘ (-B₀)`, `T` the linear map
+  sending the hexagon sides to the dual-cell sides facing the boundary rays, so that the base point
+  of `collapse(z, y)` is `-B₀ z` as for the marking. `baseProjection` descends
+  `(h, y) ↦ G⁻¹(hexagon coordinates of h)` along the closed quotient map `H × T_f → W`
+  (`polar_fibre`); `baseSection = collapse ∘ baseIncl`; the homeomorphism off the double locus by
+  injectivity (trivial stabilizers off the boundary) and the closed-map criterion.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Collapse` — `Build completed successfully
+  (8759 jobs)`; probe `scratch/probe_N11.lean`, 12 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b11.log`).
+
+### B12 — N12, good pairs and the relative quotient comparison (PARTIAL, 36 of 39)
+
+- File: `Lib/Geometry/Toric/A2/RelativePairs.lean` (new, legacy header; imports the ledger's
+  modules), imported from `Lib.lean`. `PolarSurface.lean`: `mem_boundaryHex_iff_hexGauge`
+  extracted from the proof of `hexagon_boundary_disc` (statement unchanged).
+- Outputs (36): the relative complex as `coker(C(A) → C(X))`, compared with Lib's
+  `relativeComplex` (`relativeComplexIso`, natural); short exactness; the reduced complex as
+  `ker(C(X) → C(pt))`; collapses `X/A`, `quotientPairMap`, the comparison
+  `c ↦ q_* c - (const)_* c`. `goodPairReducedEquiv` (Hatcher 2.22): the comparison factors as
+  `C(X,A) ≅ C(X,A)_Lib → C(X/A,pt)_Lib ≅ C̃(X/A)` (pointed complex = reduced complex), and the middle
+  map is bijective by the five lemma for `(X,A) → (X,U)`, `(X/A,pt) → (X/A,U/A)` (homotopy
+  equivalences `A ≃ U`, `pt ≃ U/A` from the collar, the latter descended along the quotient),
+  excision to `Aᶜ`, `{pt}ᶜ` and the homeomorphism `Aᶜ ≅ {pt}ᶜ`; naturality on chains.
+  `collapse_goodPairs`: the radial collar `{gauge > 1/2}` of the planar hexagon, `G(t,p) =
+  ((1-t)/g(p) + t) p`, transported to the polygon, times `T_f`, and descended along the polar
+  quotient `H × T_f → W` and along `H × T_f → T_B × T_f ≅ F` (`collar_descend`; the only
+  identifications lie over the boundary, `polarQ_fibre`). `collapse_quotientHomeo`,
+  `polygon_quotientHomeo`: surjections of compact Hausdorff spaces injective off the collapsed
+  closed subset (`quotientPairHomeo`, `t2Space_quotientPair` by normality);
+  `collapseRelativeEquiv` from the two good-pair equivalences and the homeomorphism.
+- Deferred (not returned): `polygonChain`, `polygonChain_boundary`, `polygonChain_baseClass`;
+  the hexagon edges are not affine in any chart, so the chain is the singular cone from the
+  centre, and its class in `H₂(T_B)` has to be compared with `productTorusTopClass 2`.
+  Consumer: N16.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.RelativePairs` — `Build completed
+  successfully (8765 jobs)`; probe `scratch/probe_N12.lean` re-elaborates the 36 statements,
+  36 `#print axioms` lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b12.log`).
+
+### B13 — N13, the relative suspension of a compact space (COMPLETE)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/RelativeSuspension.lean` (new, legacy header;
+  imports the ledger's modules and `SingularHomology.Sum`), imported from `Lib.lean`.
+- Outputs: all 17. `intervalRelativeEquiv`: the connecting map of `(I × T, ∂I × T)` followed by
+  the component at `1` of `H_n(∂I × T) ≅ H_n(T) × H_n(T)` (`∂I × T ≅ T ⊔ T`, compact to
+  Hausdorff); bijective since the two ends `T → I × T` are homotopic homotopy equivalences (kernel
+  of `H_n(∂I × T) → H_n(I × T)` the antidiagonal, `H_{n+1}(∂I × T) → H_{n+1}(I × T)` onto).
+  Generator from `∂(I × a) = {1} × a - {0} × a` (`crossProductEdge_boundary`,
+  `crossProductZeroLeft_pointChain`) and `connectingMap_cycleClass`; naturality on generators
+  (every relative class is `[I × a]` by injectivity). The collar `[0,1/3) ∪ (2/3,1]` with the
+  clamped squeeze `t ↦ clamp((3 - 2s)(t - 1/2) + 1/2)` gives the good pair; it descends to a
+  collar of the basepoint of the collapse, which is a contractible neighbourhood. The reduced
+  statements follow from `goodPairReducedEquiv` and its naturality.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.RelativeSuspension` —
+  `Build completed successfully (8766 jobs)`; probe `scratch/probe_N13.lean`, 17 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b13.log`).
+
+### B14 — N14, the square times a compact space (PARTIAL, 12 of 15)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean` (new, legacy header; imports the
+  ledger's modules and `CirclePaths`), imported from `Lib.lean`.
+- Outputs (12): `squareRelativeEquiv` is the connecting map of `(I² × T, ∂I² × T)` followed by the
+  perimeter homeomorphism `∂I² ≅ ℝ/ℤ` (perimeter coordinate `(s+t)/4` resp. `1 - (s+t)/4`, an
+  explicit inverse on `[0,1)`) and the second coordinate of Lib's Künneth splitting
+  `circleProductHomologyEquiv`; bijective because the corner `T → I² × T` is a homotopy
+  equivalence through the boundary and the first coordinate is the projection. The generator:
+  `∂(I × (I × a))` is the counterclockwise boundary loop crossed with `a`
+  (`squareProductChain_boundary`), and the loop's perimeter image is homologous to the positive
+  loop (quarter arcs, `pathClass_trans`, simple connectivity of `ℝ`), so `positiveCircleCross` and
+  `circleProductHomologyEquiv_positiveCircleCross` give `a`. `squareRelative_low` and naturality as
+  for N13. `squareBoundary_goodPair` by the radial sup-gauge collar of the square times `T`;
+  `squareSuspensionHomeo` by `quotientPairHomeo` for `((s,t),x) ↦ (s,[(t,x)])`;
+  `squareSuspension_comparison` composes the inverses of the good-pair and homeomorphism maps.
+- Deferred (not returned): `reducedSuspensionEquiv`, `reducedSuspension_natural`,
+  `squareSuspension_reduced_composite`. The first is the reduced suspension isomorphism for an
+  arbitrary compact Hausdorff space with a collared basepoint; the reduced suspension's basepoint
+  neighbourhoods contain neighbourhoods of both ends, so the two-cone Mayer–Vietoris needs the
+  enlarged cones (or the product theorem for the pairs `(I,∂I) × (X,x₀)`). The square route above
+  does not need it; no consumer in the ledger uses the three names (`grep` of the signatures).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.DiscProduct` —
+  `Build completed successfully (8767 jobs)`; probe `scratch/probe_N14.lean`, 12 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b14.log`).
+
+### B15 — N15, homology of the double curves (PARTIAL, 3 of 4)
+
+- Files: `Lib/Geometry/Toric/A2/DoubleHomology.lean` (new, legacy header; the ledger's imports plus
+  `Coproduct`, `Suspension`, `SphereHomology`, `PathComponents`, `CircleProduct`) and the FREE
+  helper `Lib/Geometry/Toric/A2/ProjectiveLineHomology.lean`; both imported from `Lib.lean`.
+  `RelativePairs.lean` gained `collar_descend_mem` (fibre condition only on the collar) and
+  `contractibleSpace_of_collar`.
+- Helper: `ℙⁿ` is Hausdorff (`projector`, the injective continuous map `[v] ↦ v v*/|v|²`);
+  `lineDegree : H₂(ℙ¹) ≃ ℤ` with `lineDegree projectiveLineClass = 1` — the square map collapses
+  `∂I²` to `[1 : 0]` and is bijective elsewhere (inverse `w ↦ w/(1 + max(|Re w|, |Im w|))`), the square
+  collar descends to a collar of `[1 : 0]`, so `H₂(ℙ¹) ≅ H₂(ℙ¹, [1:0]) ≅ H₂(I², ∂I²) ≅ H₀(pt)` and
+  `squareRelative_generator` evaluates the class.
+- Outputs (3): `D ≅` the bouquet `(Fin 3 × ℙ¹)/(poles)`; Mayer–Vietoris for the complements of the
+  two poles (contractible by the affine scalings; their overlap is `Fin 3 × (ℙ¹ ∖ poles) ≃ₕ` three
+  circles) gives `H₀ = ℤ`, `H₁ ≅ ker(ℤ³ → ℤ) ≅ ℤ²`, `H₂ ≅ ℤ³`, zero above. The degree-two coordinates
+  are the degrees of the retractions `D → ℙ¹` (identity on one sphere, the fold
+  `[z₀ : z₁] ↦ [|z₀| : |z₁|]` on the others), surjective by the sphere classes and hence bijective
+  (surjective endomorphisms of `ℤ³` are injective); `doubleHomologyCoordinates_generators` follows.
+- Deferred (not returned): `thetaHomologyCoordinates`. It needs the identification of `theta =
+  baseProjection '' D` with the theta graph (base points of the boundary curves through the moment
+  coordinate, the side pairings of the hexagon); the consumer N33 uses its edge coordinates, so it
+  must be the Mayer–Vietoris coordinate of the three edges.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.DoubleHomology` — `Build completed successfully
+  (8807 jobs)`; probe `scratch/probe_N15.lean`, 3 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b15.log`).
+
+### B12 (continued) — `polygonChain`, `polygonChain_boundary` (now 38 of 39)
+
+- `polygonChain` is `-∑ₖ (-1)^(k+1) [cone from the centre over the k-th edge]`, the cone being the
+  radial contraction of the polygon (in hexagon coordinates) applied to `I × edgeₖ`
+  (`crossProductEdge`). Its boundary: each cone contributes the constant edge at the centre (the
+  signs sum to zero), minus the edge, and the radial segments at the end points; the end points of the
+  edges are the cone vertices `vertexPt (curveSouth k)`, `vertexPt (curveNorth k)`
+  (`curveNorth = ![5,1,1,3,3,5]`, `curveSouth = ![0,0,2,2,4,4]`), so the segments telescope.
+- Still deferred: `polygonChain_baseClass`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.DoubleHomology` (all dependants) — `Build
+  completed successfully (8807 jobs)`; probe of the two outputs within the standard axioms
+  (`scratch/b12b.log`).
+
+### B16 — N16, vanishing of the relative connecting maps (COMPLETE)
+
+- File: `Lib/Geometry/Toric/A2/RelativeBoundary.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs: all 6. `fibreRelativeCoordinates`: `H_{n+2}(W, D) ≅ H_{n+2}(H × T_f, ∂H × T_f)` (polar
+  quotient; good pairs and `polygon_quotientHomeo`) `≅ H_{n+2}(I² × T_f, ∂I² × T_f)` (the radial
+  homeomorphism of the polygon with the square; `relativeMap_bijective_of_homeomorph`) `≅ H_n(T_f)`
+  (`squareRelativeEquiv`); `fibreRelative_low` likewise. `paired_boundary_cancellation`:
+  `polarQ ∘ (edge_{k+3} × id) = polarQ ∘ (edge_k × id)` (deck pairing, `normalization_polar_deck`)
+  and the signs `(-1)^{k+1}` are opposite. Generator: `squareRelative_of_loop` evaluates the square
+  equivalence on any relative cycle whose boundary is a loop of perimeter class one times `a`; the
+  polygon loop has class one — the six edges lie on the sides `X = -1, Y - X = 1, Y = 1, X = 1,
+  Y - X = -1, Y = -1` (fixed exceptional coordinates), each lifts continuously along one branch of the
+  perimeter coordinate, and the vertex values `1, 7/8, 5/8, 1/2, 3/8, 1/8, 0` telescope to the
+  positive loop. `relativeBoundary_zero`: every class is a generator, whose boundary chain is zero.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.RelativeBoundary` — `Build completed
+  successfully (8808 jobs)`; probe `scratch/probe_N16.lean`, 6 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b16.log`).
+
+### B17 — N17, homology of the central fibre (PARTIAL, 3 of 6)
+
+- File: `Lib/Geometry/Toric/A2/CentralHomology.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (3): `fibreRank`; `fibreHomologyCoordinates` — with `relativeBoundary_zero` the pair
+  sequence of `(W, D)` is short exact in every degree; degrees 0, 1 come from `D`, degrees 3, 4 from
+  `H_{n-2}(T_f)` (`productTorusHomologyEquiv`), higher degrees vanish; in degree two the class of
+  the polygon times a point (a cycle by `paired_boundary_cancellation`) has base coordinate one and
+  splits the sequence, `H₂(W) ≅ ℤ ⊕ ℤ³` with the base coordinate first;
+  `fibreHomologyCoordinates_double`.
+- Deferred (not returned): `baseClass_coordinates` needs the base-section class
+  `c_*[T_B × 0] = [polygon × pt]`, i.e. `polygonChain_baseClass` (N12); the two cohomology outputs
+  need the degree-zero cohomology of a path-connected space (not in Lib) and the transfer of the
+  degree-two coordinates through the Lib UCT.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CentralHomology` — `Build completed
+  successfully (8809 jobs)`; probe `scratch/probe_N17.lean`, 3 `#print axioms` lines within the
+  standard axioms (`scratch/b17.log`).
+
+### B17 (continued) — cohomology coordinates (now 5 of 6)
+
+- `fibreCohomologyCoordinates`: in positive degrees the Lib UCT
+  `singularUliftIntCohomologyEvaluation_isIso_of_projective` (the preceding homology is free by
+  `fibreHomologyCoordinates`); in degree zero `ULift ℤ`-cochains are identified with `ℤ`-cochains
+  (`uliftDualIso`, a natural isomorphism of additive duals) and `uct_zero` applies; the dual
+  coordinates of a functional are its values on the coordinate basis (`dualCoords`).
+  `fibreCohomologyCoordinates_evaluation` is `dualCoords_spec`. CentralHomology now imports
+  `CoverTransfer` and `CoefficientNormalization`.
+- Still deferred: `baseClass_coordinates`.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CentralHomology` — `Build completed
+  successfully (8858 jobs)`; probe of the five outputs within the standard axioms (`scratch/b17.log`).
+
+### B18 — N18, homology of the projective plane (DONE, 14 of 14)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/ComplexProjectivePlane.lean` (new, legacy header;
+  imports the ledger's `CubeChain` and predecessors plus `HopfDegree`, `SphereHomology`,
+  `DoubleHomology`, `ProjectiveLineHomology`), imported from `Lib.lean`.
+- Outputs: all 14, signatures verbatim (the `by sorry` holes of the four data definitions filled).
+  The cube map `cubeProjectivePlane` sends `∂I⁴` onto the line `z₂ = 0` and is injective elsewhere
+  (proportional vectors with positive last coordinate have equal real parts), and is onto (the cube
+  point `(aᵢ/(s + max|aᵢ|) + 1)/2` of `[a : s]`). The radial cube collar `{max|2xᵢ - 1| > 1/2}`
+  descends to collars of the line in `ℙ²` and of the basepoint of `S⁴` (`collar_descend`).
+  Two collapses of the cube boundary have homeomorphic targets (`cubeCollapseHomeo`), which gives
+  `ℙ¹/pt ≅ S²`, `ℙ²/ℙ¹ ≅ S⁴` and `ℙ²/ℙ¹ ≅ OnePoint ℂ²` (through the explicit homeomorphism of the
+  open cube with `ℂ²`; the chart equation holds on the cube point of `(z, 1)`). The collapse
+  `ℙ² → S⁴` induces `H_n(ℙ², ℙ¹) ≅ H_n(S⁴, pt)` (good pairs on both sides); with `ℙ¹ ≅ S²` the
+  pair sequence gives `H_*(ℙ²)` (degree zero: `ℙ²` is path connected). The top class is the
+  preimage of the relative class of the pushed fundamental cube; its image in `H₄(S⁴)` is the cube
+  class of the sphere, which generates (every class is `f_*` of it by the Hurewicz isomorphism and
+  `factor_cubeHomologyClass_cycle`, and `f_*` is a scalar on `ℤ`), so its top-equivalence value is
+  `±1`; the degree-four coordinate is normalized by that unit. Degree two is `lineDegree` through
+  `H₂(ℙ¹) ≅ H₂(ℙ²)`.
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.ComplexProjectivePlane` —
+  `Build completed successfully (8848 jobs)`; probe `scratch/probe_N18.lean`, 14 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b18.log`).
+
+### B19 — N19, the projective plane minus three coordinate balls (DONE, 10 of 10)
+
+- File: `Lib/AlgebraicTopology/SingularHomology/PuncturedProjectivePlane.lean` (new, legacy header;
+  the ledger's imports plus `ComplexProjectivePlane`), imported from `Lib.lean`.
+- Outputs: all 10, signatures verbatim (`by sorry` holes in `projectiveAffine` filled; `exteriorRadius`
+  is `1/2`). Balls are the polydiscs `‖v_{i+1}‖, ‖v_{i+2}‖ < ‖v_i‖/2`; radius `1/2` makes them
+  disjoint and keeps the generic line `x + y + z = 0` outside. Each closed ball is the image of the
+  four-cube through the radial square-to-disc map `w ↦ (max(|Re w|,|Im w|)/|w|) w` in each complex
+  coordinate. Generic tools: `collar_sum`, `goodPair_of_cell` (a collared compact space mapping
+  homeomorphically onto the complement of a closed set gives a good pair, via `collar_descend` on
+  `Z ⊕ A`), `relativeMap_bijective_of_cell` (relative homeomorphisms between good pairs), and the
+  homology of `Y × Fin 3`. Hence `H_n(ℙ², A) ≅ H_n(three cubes, boundaries)`, computed by the pair
+  sequences (`H₃(∂I⁴) ≅ H₄(I⁴, ∂I⁴) ≅ H₄(S⁴, pt)`): `ℤ³` in degree four, zero otherwise. The
+  coordinates are the restrictions to `(ℙ², ℙ² - Bᵢ)`, normalized by `H₄(ℙ²) ≅ H₄(ℙ², ℙ² - Bᵢ)`
+  (scaling the `i`-th coordinate deforms `ℙ² - Bᵢ` onto the opposite line `≅ ℙ¹`), so the top class
+  maps to `(1,1,1)`; the three cells give a surjection onto `ℤ³`, bijective by the Orzech property.
+  `H₃(A) ≅ ℤ³/ℤ(1,1,1)` by the first isomorphism theorem on the connecting map; the exterior homology
+  is `ℤ, 0, ℤ, ℤ², 0, …` (`ℤ³/ℤ(1,1,1) ≅ ℤ²` by `(a,b,c) ↦ (a-c, b-c)`).
+- Focused check: `lake.sh build Lib.AlgebraicTopology.SingularHomology.PuncturedProjectivePlane` —
+  `Build completed successfully (8849 jobs)`; probe `scratch/probe_N19.lean`, 10 `#print axioms`
+  lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b19.log`).
+
+### B20 — N20, homology of the blown-up plane (PARTIAL, 7 of 11; 4 blocked by the B08 return)
+
+- File: `Lib/Geometry/Toric/A2/SurfaceHomology.lean` (new, legacy header; the ledger's imports plus
+  `CentralHomology` for the dual coordinates), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim; `blowdown` keeps its `by fun_prop`, with `continuous_blowupMap`
+  and `continuous_projCharMap` registered locally as `fun_prop` lemmas): `surfaceHomologyCoordinates`,
+  `surfaceCohomologyCoordinates`, `surfaceHomologyCoordinates_generators`, `surfaceDivisorCohomology`,
+  `surfaceDivisorCohomology_intersection`, `blowdown`, `surfaceHomologyCoordinates_top`.
+  The coordinate points have a global collar in `ℙ²`: scale coordinate `k` by
+  `t + (1-t)·clamp(4‖v_k‖/max‖v‖ - 2)` (one on the dominant coordinate, `t` on the others inside the
+  balls of N19); it lifts to the blowup by scaling the exceptional coordinates with matching factors,
+  so `E = blowdown⁻¹(pts)` (the curves `C₂, C₄, C₀` over `e₀, e₁, e₂`, parametrized by `curveMap`
+  and identified by `curveMap_freeLine`) is a good pair and `H_*(S, E) ≅ H_*(ℙ², pts)`. With
+  `E ≅ ℙ¹ × Fin 3` the pair sequence gives `H₄(S) ≅ H₄(ℙ²)` through the blowdown, `H₃ = H₁ = 0`
+  (connecting-map naturality), `H₀(S) ≅ H₀(ℙ²)`, and in degree two the generic line (homotopic to
+  `z₂ = 0` in `ℙ²`, so its blowdown coordinate is one) and the three exceptional classes form a basis
+  in the order of `surfaceGenerator`. Cohomology: UCT (`H₁(S) = 0` is projective), dual coordinates,
+  then the involution `intersectionMatrix`.
+- Blocked, not deferred: `geometricDivisorClass_existsUnique`, `geometricDivisorClass`,
+  `surfaceDivisorCohomology_geometric`, `canonicalDivisorCohomology_geometric` — their statements name
+  `intersectionForm` (N08), which is part of the B08 RETURN to Stage 1–3. Note for that return: with
+  N20 now proved, `surfaceGenerator` is a basis of `H₂(S)`, which settles the spanning half of the
+  B08 obstruction; the explicit-form repair (`diag(1,-1,-1,-1)` in these coordinates) is available.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.SurfaceHomology` — `Build completed
+  successfully (8899 jobs)`; probe `scratch/probe_N20.lean` (7 outputs), `#print axioms` within the
+  standard axioms (`scratch/b20.log`).
+
+### B21 — N21, branch rows (PARTIAL, 23 of 36)
+
+- File: `Lib/Geometry/Toric/A2/BranchRows.lean` (new, legacy header; the ledger's imports plus Lib's
+  `MayerVietoris.FormalChains`), imported from `Lib.lean`.
+- Outputs (23, signatures verbatim with the `by sorry` proof holes filled): `branchZero`, `branchTwo`,
+  `branch_images_primitive` (the quotients embed in `ℤ` by `y₀ - y₁`, resp. in `ℤ²` by
+  `(y₀ + y₁, y₁ + y₂)`), `BranchSimplex`, `BranchCochains`, `branchFace`, `branchDifferential`,
+  `branchAugmentedObject`, `branchAugmentedDifferential`, `branchSimplexComplex` (`d ∘ d = 0`: the
+  coboundary is the alternating face sum on Lib's formal chains, `formalBoundary_boundary`),
+  `branchSimplex_exact` (cone on the first vertex, `formalBoundary_cone`; a tuple starting with the
+  first vertex twice has cancelling boundary), `FibreSheaf`, `doubleToW`, `tripleToW`,
+  `normalizationSheaf`, `doubleSheaf`, `tripleSheaf`, `fibreSheafStalk`, `fibreSheafStalk_additive`,
+  `boundaryCohomologyRestriction`, `constantSectionValue`, `doubleSectionComponent`,
+  `tripleSectionComponent`.
+- Deferred (size, no obstacle found in the statements): `branchSheafDifference`, `branchSheafTriangle`
+  (via `doubleToW k = normalization ∘ C_k = normalization ∘ C_{k+3}` (`doubleSphere`,
+  `normalization_opposite`) and `TopCat.ConstantSheaf.pushforwardHom` under `normalization_*`),
+  `branchSheafObject`, `branchSheafDifferential`, `branchSheafComplex`, `branchSheafComplex_stalk`,
+  `branchSheafComplex_exact`, `doubleGlobalCoordinates`, `tripleGlobalCoordinates`, `branchZero_actual`,
+  `branchSheafDifference_value`, `branchSheafTriangle_value`; and `branchTwo_actual`, which needs the
+  classes of `C₁, C₃, C₅` in N20's basis (`H - E - E`; the B08-deferred `boundary_classes`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.BranchRows` — `Build completed successfully
+  (8901 jobs)`; probe `scratch/probe_N21.lean` (23 outputs; the pattern-matching `branchAugmentedObject`
+  is checked by its two defining equations), `#print axioms` within the standard axioms
+  (`scratch/b21.log`).
+
+### Continuation of the second seat (Claude Fable 5.1, effort: high)
+
+The seat was resumed by a fresh agent (model Claude Fable 5.1, effort high) from the branch at
+85e9d38a (B21 partial). The ledger hash re-verified: `0cfc9b00…` (the re-frozen N47 amendment,
+GO). Three untracked files were in flight at the cut-off: the N33, N34 and N35 modules below; they
+were finished to the state recorded here and committed with their boundaries. Trailer from here on:
+`Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
+
+### B33 — N33, oriented edge displacements and graph winding (PARTIAL, 4 of 5)
+
+- File: `Lib/Geometry/Toric/A2/GraphWinding.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (4, signatures verbatim): `edgeDisplacement`, `thetaCharacter`, `graph_period`,
+  `graph_marking_coefficients` (both by `Fin.sum_univ_three` and `linarith`/`ring`).
+- Deferred (not returned): `theta_inclusion_period`; its statement names `thetaHomologyCoordinates`,
+  the deferred output of N15 (B15).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.GraphWinding` — `Build completed successfully
+  (8861 jobs)`, no warnings in the module; probe `scratch/probe_N33.lean` (4 statements
+  re-elaborated), `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`thetaCharacter`:
+  `[propext]`) (`scratch/b33.log`).
+- Commit: 2266d5fd.
+
+### B34 — N34, the mixed-cycle formula (PARTIAL, 3 of 4)
+
+- File: `Lib/Geometry/Toric/A2/MixedCycles.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (3, signatures verbatim): `mixedCycle`, `doubleClass`, `angular_two_killed`. The last:
+  `collapse ∘ angularIncl` is homotopic to the constant map at `normalization (vertexPt 5)` by the
+  homotopy `(t, y) ↦ collapse (productF (π(t · baseCoord v), y))`, `v` the vertex of the fifth cone
+  as a positive point (`vertexPt_mem_positiveSurface`); at `t = 1` it is `polarQ (v, y) = ν(y·v) = ν(v)`
+  since the vertex is torus-fixed (`torusAct_vertexPt`). Then `singularHomologyMap_comp`,
+  `homotopic_homologyMap` and `singularHomologyMap_const_eq_zero` (degree `2 ≠ 0`).
+- Deferred (not returned; size, no obstacle found in the statement): `mixedCycle_collapse`, the
+  formula `c_*(β ⊗ v) = ∑ θ_k(B₀β) θ_k(v) [D_k]` (P035: replace the base loop by its graph cycle,
+  degree `θ_k(v)` of the angular quotient over the `k`-th edge, computed in `H₂(D, {P,Q})`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.MixedCycles` — `Build completed successfully
+  (8860 jobs)`, no warnings in the module; probe `scratch/probe_N34.lean` (3 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b34.log`).
+- Commit: d62fe5ee.
+
+### B35 — N35, the six-column matrix and integral section (PARTIAL, 4 of 5)
+
+- File: `Lib/Geometry/Toric/A2/CollapseMatrix.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (4, signatures verbatim with the `by sorry` proof holes filled): `collapseMatrix`,
+  `collapseSection`, `collapseMatrix_section`, `mixed_minor`.
+- Deferred (not returned): `collapseMatrix_formula` — needs `mixedCycle_collapse` (N34, deferred),
+  `angular_two_killed` and the base class `baseClass_coordinates` (N17, deferred; equivalent to
+  N12's `polygonChain_baseClass`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CollapseMatrix` — `Build completed successfully
+  (8861 jobs)`, no warnings in the module; probe `scratch/probe_N35.lean` (4 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b35.log`).
+- Commit: 772f2fd7.
+
+### B36 — N36, surjectivity in degrees zero, one, three and four (PARTIAL, 7 of 9)
+
+- File: `Lib/Geometry/Toric/A2/HomologySurjectivity.lean` (new, legacy header; the ledger's imports
+  plus `Mathlib.Analysis.Convex.PathConnected`), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim): `collapse_degree_zero` (`W` is path connected as the image of
+  `Hexagon × T_f`, the hexagon being a closed disc; the collapse preserves the augmentation
+  `connectedHomologyZeroEquiv` on point classes), `collapse_degree_one` (`v = B·(v₀,v₁) + A·(v₂,v₃)`
+  with the inclusion matrices, `coordinateH1_matrix_natural`, `torusMatrixMap B = baseIncl`,
+  `torusMatrixMap A = angularIncl`, and the angular part dies by `collapse_angularIncl_homotopic`
+  (N34) in degree `1`), `baseCrossAssembly`, `baseCrossProduct` (verbatim bodies),
+  `collapseHomologySection` (by degree: the inverse of the degree-zero bijection; `baseIncl_* ∘
+  coordinateH1 ∘ fibreHomologyCoordinates 1`; the explicit section `(y₀,0,-y₁,y₃,y₂-y₁-y₃,0)` in the
+  exterior coordinates (`degreeTwoSectionMatrix`); the base cross products of the relative fibre
+  coordinates in degrees three and four), `collapseHomologySection_three`,
+  `collapseHomologySection_four` (both `rfl`).
+- Deferred (not returned): `collapseHomologySection_rightInverse` (degree one needs the base
+  section to invert `fibreHomologyCoordinates 1`, i.e. the theta-graph coordinates of N15/N33; degree
+  two is N35's `collapseMatrix_formula`; degrees three and four need `baseCrossProduct_relative`) and
+  `baseCrossProduct_relative` (the relative image of `[T_B] × a` under the collapse is the generator
+  `[H, ∂H] × a` of `squareRelativeEquiv`; needs the chain-level comparison of the collapse on the
+  base torus with the polygon cone of N12).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.HomologySurjectivity` — `Build completed
+  successfully (8861 jobs)`, no warnings in the module; probe `scratch/probe_N36.lean` (7
+  statements re-elaborated, the two verbatim bodies by `rfl`), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b36.log`).
+- Commit: ebf909c3.
+
+### B26 — N26, positive total space and increasing inward field (PARTIAL, 18 of 21)
+
+- File: `Lib/Geometry/Toric/A2/PositivePart.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (18, signatures verbatim): `positiveCap`, `Positive`, `positiveDepth`, `positive_compact`,
+  `QuadrantModel`, the structure `InwardCornerField` with its constructor and thirteen fields.
+  `positive_compact`: a positive point of depth at most `1/2` has, by `compact_representatives`
+  (`ModelHypotheses`), a representative in the unit polydisc of a triangle at the origin; the
+  coordinates of that representative are the dual character monomials of the positive point
+  (`charValue_dualChar`, `chart_eq_chart_iff`), hence real and nonnegative (`charValue_positive`), so
+  the sublevel is a closed subset of the union of the images of the two compact boxes
+  `positiveBox` under `positiveBoxMap (0,0,b)`.
+- Deferred (not returned; size, no obstacle found in the statements): `positiveCharts` (the real
+  octant charts of the six cones as a `ChartedSpace (EuclideanQuadrant 3)` structure), `positive_smooth`
+  (the monomial transitions are smooth on the octants with the vanishing coordinates as unit
+  factors), `positiveInwardField` (the patched field `∑ ∂/∂xᵢ` of P028). They need the real-analytic
+  version of N07's chart transition theorem `chart_eq_chart_dual` on the real octants, Mathlib's
+  `IsManifold` for `modelWithCornersEuclideanQuadrant 3`, and a smooth partition of unity on the
+  boundary neighbourhood; none is used by name before N27's `positive_levelCollar` (which uses
+  `Positive`, `positiveDepth`) and `firstHitCollar_of_inward` (which uses `InwardCornerField`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PositivePart` — `Build completed successfully
+  (8760 jobs)`, no warnings in the module; probe `scratch/probe_N26.lean` (the statements re-elaborated,
+  the verbatim bodies by `rfl`, the structure fields by projection), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b26.log`).
+- Commit: d2bf3adb.
+
+### B27 — N27, the level-preserving corner collar (PARTIAL, 17 of 19)
+
+- File: `Lib/Geometry/Manifold/Collar/CornerLevel.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (17, signatures verbatim): `LevelCollar`, the structure `FirstHitCollar` with its
+  constructor and fourteen fields (`set_option linter.unusedVariables false in` on the structure
+  keeps the ledger's binder `hJ` in `curves` verbatim without a warning).
+- Deferred (not returned; size, no obstacle found in the statements): `positive_levelCollar` (the
+  collar (9) of P029 for the positive part; it needs `positiveInwardField` of N26 and
+  `firstHitCollar_of_inward`) and `firstHitCollar_of_inward` (the boundary-hitting argument of P029:
+  Mathlib's `exists_isMIntegralCurveAt_of_contMDiffAt` gives integral curves only at interior
+  points of the model with corners, so the field has to be extended past the coordinate hyperplanes
+  chart by chart as P029 says, with uniqueness on overlaps).
+- Focused check: `lake.sh build Lib.Geometry.Manifold.Collar.CornerLevel` — `Build completed
+  successfully (8761 jobs)`, no warnings in the module; probe `scratch/probe_N27.lean` (the
+  definition by `rfl`, the structure fields by projection), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b27.log`).
+- Commit: 7a0f02a9.
+
+### B28 — N28, polar family over the positive ray (PARTIAL, 9 of 10)
+
+- File: `Lib/Geometry/Toric/A2/PolarFamily.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (9, signatures verbatim): the structure `PolarFamily` with its constructor and seven fields.
+- Deferred (not returned): `polarFamily` — the family `(b, y, r) ↦ h(b,r)·y` of P030 needs the level
+  collar `positive_levelCollar` (N27, deferred) and the stabilizer identification at `r = 0`
+  (`polarSurface_eq_iff`, N10) for the compact-to-Hausdorff bijection argument.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PolarFamily` — `Build completed successfully
+  (8762 jobs)`, no warnings in the module; probe `scratch/probe_N28.lean` (the fields by projection),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b28.log`).
+- Commit: f48d0eff.
+
+### B29 — N29, agreement with the specified model marking (PARTIAL, 1 of 2)
+
+- File: `Lib/Geometry/Toric/A2/MarkedHomotopy.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (1, signature and body verbatim): `fibreIntoTube`.
+- Deferred (not returned): `collapse_marking_homotopic` — its statement names `polarFamily.bound`
+  (N28, deferred); the homotopy is `r ↦ polarFamily.map (x, r)` composed with the translation
+  homotopy of the marking (P030, P031).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.MarkedHomotopy` — `Build completed successfully
+  (8768 jobs)`, no warnings in the module; probe `scratch/probe_N29.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b29.log`).
+- Commit: ec67b254.
+
+### B30 — N30, agreement with the native marking (PARTIAL, 4 of 6)
+
+- File: `Center/Native/CuspFibre/Collapse.lean` (new, legacy header; the ledger's imports),
+  imported from `Center.lean`.
+- Outputs (4, signatures verbatim): `nativeCollapse` (`nativeFibreEquiv ∘ collapse` under
+  `nativeModelHypotheses`), `nativeCollapse_transport` (`rfl`), `nativeMarkingInto` (the native collar
+  `collarTorus x 0 r`, continuous through `ToricCap.collar` on the mapping torus, of height norm `r`
+  by `norm_capHeight_collar`), `nativeMarkingInto_val` (`rfl`).
+- Deferred (not returned): `native_marked_homotopy`, `native_marked_tube_homotopy` — both are the
+  transport of N29's `collapse_marking_homotopic` (deferred) along `nativeCapEquiv` and
+  `native_marking`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Collapse` — `Build completed successfully
+  (9031 jobs)`, no warnings in the module; probe `scratch/probe_N30.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b30.log`).
+- Commit: 595c0976.
+
+### B31 — N31, actual specialization equals invariant collapse pullback (PARTIAL, 2 of 4)
+
+- File: `Lib/Geometry/Toric/A2/Specialization.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (2, signatures verbatim): `clemensToW` (the endpoint `R(1, ·)` of `clemensRetraction`,
+  landing in `W` by `endpoint` and `norm_eq_zero`), `clemensToW_endpoint` (`rfl`).
+- Deferred (not returned): `specialization_eq_collapse` (its statement names `polarFamily.bound`,
+  N28 deferred; the proof is (8) of P031 through N29's `collapse_marking_homotopic` and the
+  retraction homotopy) and `collapse_monodromy_fixed` (P032: the circuit homotopy
+  `marking_circuit_homotopic` (N03) transported through `specialization_eq_collapse`; the collapse
+  alone does not admit a direct monodromy homotopy since the shear `(z,y) ↦ (z, y + (-z₁, z₀))` has
+  no continuous scaling on the torus).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Specialization` — `Build completed successfully
+  (8769 jobs)`, no warnings in the module; probe `scratch/probe_N31.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b31.log`).
+- Commit: bbcf4950.
+
+### B38 — N38, unimodular specialization for the standard model (PARTIAL, 7 of 12)
+
+- File: `Lib/Geometry/Toric/A2/IntegralSpecialization.lean` (new, legacy header; the ledger's
+  imports), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim): `torusHomologyExteriorCoordinates` (degree `0`: the augmentation
+  `connectedHomologyZeroEquiv`; `1`: `(coordinateH1Equiv 4).symm`; `2`, `3`: the exterior
+  coordinates; `4`: `productTorusHomologyEquiv 4 4`), `torusHomologyExteriorCoordinates_one`,
+  `_two`, `_three` (`rfl`), `_four` (`productTorusHomologyEquiv_topClass`), `torusExteriorCoordinates`
+  (the dual coordinates `dualCoords` of the homology coordinates through the UCT evaluation
+  `torusEvaluationEquiv`, `torusEvaluationZero`, as for `fibreCohomologyCoordinates` in N17),
+  `torusExteriorCoordinates_evaluation` (`dualCoords_spec` in each degree).
+- Deferred (not returned): `torusExteriorCoordinates_zero` (the degree-zero coordinate is the
+  evaluation on the point class; relating it to `zeroCohomologyValue` needs the comparison of
+  `uct_zero`'s evaluation with `zeroCochainEvaluate`), `torusExteriorCoordinates_monodromy` (degrees
+  `1`–`3` follow from `coordinateH1_matrix_natural`, `coordinateTorusH2Coordinates_matrix`,
+  `coordinateTorusH3Coordinates_matrix` and `uliftIntCohomologyEvaluation_natural` with
+  `monodromy b = (∧ᵇ M₀⁻¹)ᵀ`; degree `4` needs the determinant action on the top class, degree `0`
+  the naturality of the point value), `specializationIso`, `specializationIso_eq_pullback`,
+  `specialization_dual_matrix` (P039: injectivity with primitive image from the split surjectivity
+  of N36's `collapseHomologySection_rightInverse`, the image in the fixed lattice from N31's
+  `collapse_monodromy_fixed`, equality of ranks from N37; all three predecessors deferred).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.IntegralSpecialization` — `Build completed
+  successfully (8946 jobs)`, no warnings in the module; probe `scratch/probe_N38.lean` (7 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b38.log`).
+- Commit: 69ea9191.
+
+### Repair — duplicate helper name between N20 and N22
+
+- The full `Lib` build (`build Lib Shared Center Center.Proof.AxiomAudit W4W1`) failed at
+  `Lib.lean`: `import Lib.Geometry.Toric.A2.SurfaceHomology failed, environment already contains
+  'Geometry.Toric.A2.shrinkFactor.eq_1' from Lib.Topology.Homotopy.NormalCrossingCollapse`. The
+  B20 module (second seat) had a private-use helper `shrinkFactor` (the collar scaling factor of
+  the coordinate points) with the same name as N22's `shrinkFactor`; the focused checks of B20
+  never imported both. The helper is renamed `collarShrinkFactor` in `SurfaceHomology.lean` (ten
+  occurrences; not a ledger output; no statement changed). A scan of all modules in the namespace
+  `Geometry.Toric.A2` found no other duplicate top-level name.
+
+## Standard checks (continuation of the second seat, head 908c7b0b plus this docs commit)
+
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9806 jobs)`
+  (`scratch/std2.log`, after the `collarShrinkFactor` repair; the first run `scratch/std1.log`
+  failed on the duplicate name recorded above). Center audit: 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9560 jobs)`
+  (`scratch/std3.log`).
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit`: `Build completed successfully (9526 jobs)`;
+  4438 probes, all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`
+  (`scratch/std3.log`). The audit files were not extended by the second seat (its B07–B21 and
+  the continuation's B26–B31, B33–B36, B38 outputs are probed by the per-boundary
+  `scratch/probe_Nxx.lean` files, logs `scratch/bxx.log`).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no `Hopf`/`Center`),
+  `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`, `native_decide`,
+  `opaque`) over `Lib/Geometry/Toric/A2/`, `Lib/Geometry/Manifold/Collar/CornerLevel.lean` and
+  `Center/Native/CuspFibre/`: empty. `git diff --check`: empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Summary (continuation of the second seat)
+
+- Model: Claude Fable 5.1 (effort high), resumed from 85e9d38a.
+- Boundaries with new green commits (all PARTIAL): B33 (4/5, 2266d5fd), B34 (3/4, d62fe5ee),
+  B35 (4/5, 772f2fd7), B36 (7/9, ebf909c3), B26 (18/21, d2bf3adb), B27 (17/19, 7a0f02a9),
+  B28 (9/10, f48d0eff), B29 (1/2, ec67b254), B30 (4/6, 595c0976), B31 (2/4, bbcf4950),
+  B38 (7/12, 69ea9191); repair 908c7b0b (`collarShrinkFactor`).
+- Returns: none new (the B08 return of the second seat stands; N47's amendment is re-frozen, GO).
+- Not started: B39 (CF2; every output needs a deferred predecessor: `collapseMatrix_formula` of
+  N35 and `specializationIso` of N38), B48, B49, B50, B52; the rest of B32 and B47.
+- CF2 remains registered in `Center/Native/CuspFibre/PLACEHOLDERS.md` (N39 not proved).
