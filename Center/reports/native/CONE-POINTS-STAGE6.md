@@ -47,6 +47,29 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B027 | N04i | — | blocked by R3 | — | — |
 | B028 | N04j | — | blocked by R3 | — | — |
 | B029 | N04k | — | blocked by R3 | — | — |
+| B035 | N05f | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{gamma, uClass, wClass, delta, alpha, beta, eta, a, theta, q, h, volume, zeta, t}` (new file `Center/Native/FinitePointCohomology.lean`) | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
+| B036–B043 | N05g–N05n | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{eta_three, eta_four, a_three, a_four, theta_zeta, gamma_a, gamma_theta, t_gamma}` (one commit with B035: eight one-line boundaries) | same | within bounds |
+| B044, B045 (lattice part) | N06a, N06b | `90c77426` | `Center.Native.FinitePoint.Lattice.{exteriorOne, exteriorTwo}` (the cohomology outputs `basisOne`, `basisOne_apply`, `action_one`, `basisTwo`, `basisTwo_apply`, `action_two` follow in the next commit) | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds (`[propext]`) |
+| B046–B049 | N06c–N06f | `90c77426` | `Center.Native.FinitePoint.Lattice.{norm_1_1, norm_1_2, norm_2_1, norm_2_2}` | same | within bounds |
+| B050, B051 | N06h, N06i | `90c77426` | `Center.Native.FinitePoint.Lattice.{etaKernel, kernel_exteriorOne, kernel_exteriorTwo}` | same | within bounds |
+| B052–B057 | N06k, N06l, N06m, N06n, N06o, N06p | `90c77426` | `Center.Native.FinitePoint.Lattice.{range_exteriorOne_1, lambda, range_exteriorTwo_1, range_exteriorOne_2, range_exteriorTwo_2, cokernelOne, cokernelOne_mk, cokernelTwo, cokernelTwo_mk}` | same | within bounds |
+| B044, B045 (cohomology part) | N06a, N06b | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{basisOne, basisOne_apply, action_one, basisTwo, basisTwo_apply, action_two}` | `lake.sh build Center.Native.FinitePointLattices Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
+| B065, B067 | N06ac, N06ad | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{basisZero, basisZero_apply, action_zero, basisThree, basisThree_apply, action_three}` | same | within bounds |
+| B066, B068 | N06g, N06j | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{kernel_zero, kernel_three}` | same | within bounds |
+| B058–B064 | N06v, N06w, N06x, N06y, N06z, N06aa, N06ab | `695c8d01` | `Center.Native.FinitePoint.Cohomology.{gammaEta_square, gammaEta_q, q_square, gamma_h, gamma_zeta, eta_h, eta_zeta}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
+| B069–B073 | N06q, N06r, N06s, N06t, N06u | `10fb7958` | `Center.Native.FinitePoint.Cohomology.{actionPullback, invariants, invariants_iff, invariantBasis0, invariantBasis0_single, invariantBasis1, invariantBasis1_single, invariantBasis2, invariantBasis2_single, invariantBasis3, invariantBasis3_single, invariantBasis4, invariantBasis4_single}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds (all 13, and the FREE helper `orderedCup_four`) |
+| B093, B094 | N09a, N09b | `2853b1e5` | `Center.Native.FinitePoint.Lattice.{etaLattice, kernel_character_pair, latticeCokernel, latticeCokernel_mk}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
+| B095–B097 | N09c, N09d, N09e | `dc8f3e3c` | `Center.Native.FinitePoint.MappingTori.{abelianCoordinates, abelianCoordinates_class, firstHomologyCoordinates, firstHomologyCoordinates_cover}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8823 jobs).` | within bounds |
+| B115 | N14b | `0ead2673` | `Center.Native.FinitePoint.Cohomology.{coverPullback, coverPullback_invariant}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds |
+| B106–B109 | N12d, N12e, N12f, N12g | `30585482` | `SingularCohomologyCoverTransfer.{cohomologyTransfer, transfer_degree, transfer_norm, transfer_kernel_torsion}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
+| B110 | N12h | `8403aa31` | `SingularCohomologyCoverTransfer.{rationalCoh, rationalPullback, rationalTransfer, rationalInvariants, rationalInvariantEquiv, rationalInvariantEquiv_val, rationalInvariantEquiv_inverse}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds (all 7) |
+| B113 | N13c | `93b8255f` | `SingularCohomologyCoverTransfer.{degreeOneCharacter, degreeOneCharacter_loop}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
+| B114 | N13d | `9122915c` | `AffineCyclicQuotient.{quotientPathConnected, torusEndpoint, torusEndpoint_lift, restriction_square}` (`restriction_square` stated through `endpointEquivOp`, see the note) | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8809 jobs).` | within bounds (all 4, and the helpers `latticeAddAction`, `isAddQuotientCoveringMap_torus`, `endpointCharacter`) |
+| B116 | N14c | `58003cbe` | `Center.Native.FinitePoint.Cohomology.image_one` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds (and the FREE helpers `mem_range_pullback_projection_iff`, `pullback_projection_eq`, `degreeOneCharacter_torusEndpoint`, `oppositeCharacter`; `range_coverPullback`) |
+| B117 | N14d | `b206cf6b` | `Center.Native.FinitePoint.Cohomology.line_intersection_N14d` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds |
+| B209 (partial) | N24d | `d565dd69` | `CyclicCochainCone.{Complex, extendFunctor, extendComponent, extendNegative, extendHomology}` (the `CellularMappingTorus.*` outputs of N24d are not implemented: they depend on N19/N24c) | `lake.sh build Lib.Algebra.Homology.CyclicCochainCone`: `Build completed successfully (8798 jobs).` | within bounds (`Complex`: `[propext, Quot.sound]`) |
+| B210 (partial) | N24e | `d565dd69` | `CyclicCochainCone.{Cycles, cycleOf, classOf, cone, coneComponent, cone_d}` (the `CellularMappingTorus.{q, q_component}` outputs are not implemented: they depend on N19/N24c) | same | within bounds |
+| B228–B234 | N27a, N27b, N27c, N27d, N27e, N27f, N27g | `d565dd69` | `CyclicCochainCone.{coinvariants, kappa, includedCycle, includedCycle_val, kappa_class, invariants, rho, projectedCycle, projectedCycle_val, rho_class, kappa_injective, cone_exact, rho_surjective, splitting, splitting_apply, splitting_rightInverse, splitEquiv, splitEquiv_apply}` | same | within bounds (all 18) |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -531,3 +554,236 @@ Root registration, commit `33b4fdcb` ("chore(root): register the cone-points pac
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9548 jobs).`
 - Isolation greps (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center, Center → Hopf, including the root files): all `0`.
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+
+## Continuation: seat `stage6-cone-points-3`
+
+Model: Claude Fable 5.1 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-3`, branch
+`seat/stage6-cone-points-3`, from `center/native@09bb1345` (the torus-ring packet TR001–TR025 merged).
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `09bb1345d1dbdc6b631ebf36414073bb8606a2da` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` (the re-frozen reviewed hash).
+
+Builds through `/home/goblin/seats/stage6-cone-points-3/lake.sh` (cores 8–11, no `-j`) with the git
+environment triple exported; axiom lines from `lake.sh env lean` on scratch files under
+`/home/goblin/seats/stage6-cone-points-3/scratch/` printing `#print axioms` of every public output.
+
+| Boundary | Node | Commit | Public outputs | Focused check | Axioms |
+|---|---|---|---|---|---|
+| B026 (completion, R3 discharged) | N04h | (this receipt's commit; no new code) | `SingularIntegralCohomology.{cupCycle, cupCycle_cochain, cup_representative, gradedRing, gradedRing_mul, totalPullback, totalPullback_of, circleGenerator, circleGenerator_period}` (IntegralRing.lean, TR002/TR004/TR011) and `SingularIntegralCohomology.{marking, marking_generator, gradedMarking, gradedMarking_product}` (TorusExterior.lean, TR018) — the torus-ring packet declared the 13 outputs under exactly the recorded names, in the recorded namespace, with the recorded signatures; nothing is redefined | consumer probe `scratch/n04h_check.lean` (`lake.sh env lean`, exit 0): every one of the 25 N04h outputs elaborates against its recorded type by fully qualified name, importing `TorusExterior` and `LatticeTorus` | within bounds (all 13) |
+| B027 | N04i | (same; no new code) | `SingularIntegralCohomology.marking_natural` (TorusExterior.lean, TR020) | same probe, exit 0 | within bounds |
+| B028 | N04j | (same; no new code) | `SingularIntegralCohomology.marking_affine` (LatticeTorus.lean, TR021) | same probe, exit 0 | within bounds |
+| B029 | N04k | (same; no new code) | `SingularIntegralCohomology.{coordinateSubtorus, coordinateClass, marked_period}` (TorusExterior.lean, TR009/TR018) | same probe, exit 0 | within bounds |
+
+### Implementation notes (third seat)
+
+- B026–B029: destination deviation — the recorded destination of all 25 N04h outputs and of N04i–N04k is
+  `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`; the torus-ring packet placed `marking`,
+  `marking_generator`, `gradedMarking`, `gradedMarking_product`, `marking_natural`, `coordinateSubtorus`,
+  `coordinateClass`, `marked_period` in `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean` and
+  `marking_affine` in `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean` (both import IntegralRing).
+  A consumer of these outputs therefore imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior`
+  (and `LatticeTorus` for `marking_affine`) in addition to the recorded `IntegralRing`; every such
+  import is recorded per boundary below. Names, namespaces, signatures and visibility are the recorded ones.
+- B029: the recorded context declares `Classical.propDecidable` as a local instance, so a consumer that
+  states `marked_period` verbatim sees `if I = J` decided by `Classical.propDecidable`, while the
+  implementation decides it by `FunLike.toDecidableEq`; the two statements differ only by a
+  `Subsingleton (Decidable _)` instance and `convert marked_period I J` (or `rw [marked_period]; congr`)
+  closes the gap (checked in the probe). Not a material mismatch.
+- B035–B043: `Center/Native/FinitePointCohomology.lean` imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior`
+  in addition to the two recorded imports (the anticommutation and the squares of degree-one classes,
+  `characterClass_sq`, `characterClass_anticomm`, live there). Recorded constructors verbatim for all fourteen
+  N05f outputs. Helpers: `gamma_eq`, `uClass_eq`, `wClass_eq`, `delta_eq` (the four classes are character
+  classes), `cup_gamma_gamma`, `cup_uClass_uClass`, `cup_wClass_wClass`, `cup_delta_delta`, `cup_uClass_gamma`,
+  `cup_wClass_gamma`, `cup_wClass_uClass`, `cup_assoc_cast` (associativity as a heterogeneous equality, without
+  the transport along `p + q + r = p + (q + r)`), `cup_gamma_cup_gamma`. The relations are proved by expanding
+  the cup products bilinearly, rewriting with the anticommutation rules and closing with `module`.
+- B044–B057 (lattice part): recorded constructors verbatim for `exteriorOne`, `exteriorTwo`, `etaKernel`, `lambda`.
+  The norm identities are decided (`decide`); the kernels and images by solving the integer linear systems
+  coordinatewise (`omega`); the cokernels are `Submodule.quotEquivOfEq` composed with
+  `LinearMap.quotKerEquivOfSurjective`, so `cokernelOne_mk`, `cokernelTwo_mk` are `rfl`. Helpers:
+  `lambda_apply`, `range_exteriorOne`, `range_exteriorTwo` (the two images for both cone points at once),
+  `lambda_surjective`.
+- B044, B045, B065–B068 (cohomology part): `basisOne` is `Pi.basisFun` transported through `characterClassEquiv 3`;
+  `basisTwo`, `basisZero`, `basisThree` are `coordinateCohomologyBasis 3 r` reindexed through the explicit tuple
+  enumerations `planeIndex` (`{0,1}, {0,2}, {1,2}`, decided by `planeIndex_val`), `pointIndex`, `cubeIndex`
+  (`cubeIndex_val`). The matrices of the pullback are computed as periods: the entry `(I', J)` is the determinant
+  of the minor `Bᵢ(J a, I' b)` (`determinant_period`, `orderedCup_natural`), decided by `decide`; in degree one
+  through `characterClass_natural`. Four FREE helpers appended to `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`:
+  `coordinateCohomologyBasis_repr` (the coordinates in the coordinate basis are the periods on the coordinate
+  sub-torus classes), `orderedCup_zero`, `orderedCup_two`, `orderedCup_three` (short ordered cups as cup products).
+  `kernel_three` is `kernel_zero` (identical statements).
+- B058–B064: every nested cup product of the four coordinate classes is brought to the sorted right-nested
+  normal form by the local tactic `cup_normal` (the associativity instances `cup_assoc_111`, `_112`, `_121`,
+  `_211` from `cup_assoc_cast`, bilinearity, and the anticommutation and square rules `cup_swap_12`,
+  `cup_sq_12`, `cup_swap_13`, `cup_sq_13` instantiated for the ordered pairs of `γ < u < w < δ`:
+  `cup_<y>_<x>`, `cup_<y>_<x>_12`, `cup_<y>_<x>_13`, `cup_<g>_<g>_12`, `cup_<g>_<g>_13`); the remaining
+  coefficient identity is closed by `module`.
+- B069–B073: `actionPullback` and `invariants` are the recorded constructors verbatim. The pullback along
+  `ρᵢ([k])` is the pullback along the linear map `Aᵢᵏ` (`cyclicAction_ofHom`, `pullback_affine`), so
+  `invariants i r` is the fixed module of `pullback (torusMap (matrix i)) r` (`mem_invariants_iff`; `invariants_iff`
+  by `actionPullback_one`, `actionPullback_mul` and induction on the exponent). The matrices of `Aᵢ^*` on the
+  coordinate bases `basisTwo4`, `basisThree4`, `basisFour4`, `basisZero4` of `H*(T⁴)` (reindexed
+  `coordinateCohomologyBasis 4 r`) are the minors of `Aᵢ`, decided through `determinant_period` as for `T³`
+  (`actionTwo4`, `actionThree4`, `actionFour4`, `actionZero4`); the degree-one action through `characterClass_four`
+  (`pullback_gamma`, `pullback_uClass`, `pullback_wClass`, `pullback_delta`). The fixed-point systems are solved
+  by `omega` (`invariants_one`, `invariants_two`, `invariants_three`; degrees 0 and 4 are trivial), the generators
+  are invariant (`*_mem`) and independent (`*_independent`, by coordinates in the coordinate bases), and the
+  recorded equivalences are `pairEquiv` / `singleEquiv` (`LinearEquiv.ofBijective` of the span map). One FREE
+  helper appended to TorusExterior.lean: `orderedCup_four`. The file imports
+  `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` in addition (for `pullback_affine`; deviation).
+  This boundary was left in flight by the cut-off agent of this seat and finished by its continuation
+  (five proof repairs in the independence lemmas and the `*_single` equations; no change of statements).
+- B093, B094: `etaLattice` is the recorded constructor verbatim; `kernel_character_pair` by the explicit integer
+  witnesses `![0, x₃, x₁ + x₃, 0]` (order three) and `![0, -x₁ - x₃, x₃, 0]` (order four) of P010 and a
+  coordinatewise computation for the reverse inclusion; `latticeCokernel` is `Submodule.quotEquivOfEq` composed
+  with `LinearMap.quotKerEquivOfSurjective` of `(γ, ηᵢ)` (helpers `etaLattice_apply`, `characterPair_surjective`),
+  so `latticeCokernel_mk` is `rfl`.
+- B095–B097: `FinitePointMappingTori.lean` now imports the recorded `Center.Native.FinitePointCohomology` (the
+  earlier deviation to `FinitePointLattices` is resolved) and, beyond the recorded list,
+  `Lib.AlgebraicTopology.SingularCochains.CoverTransfer` (`firstHurewicz`, N08h) and
+  `Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv` (bijectivity of `π₁` of a homotopy equivalence);
+  both deviations recorded here. `abelianCoordinates` is `LinearEquiv.ofBijective` of the lift of
+  `([λ], k) ↦ (σᵢ mᵢ γ(λ) + k, ηᵢ(λ))` to the presentation (helpers `etaLattice_translation`, `range_datum_eq`,
+  `cokernelPair`, `presentationPair`, `span_le_ker_presentationPair`, `presentationCoordinates`,
+  `abelianClass_eq_zero`, `abelianClass_relation`); injectivity by writing `(λ, k)` as a multiple of the relation
+  plus a class in `(Aᵢ - 1)Λ`. `firstHomologyCoordinates` is the inverse Hurewicz isomorphism at the base point
+  `[0]` (`basePoint`, `space_pathConnected`), the homeomorphism `quotientEquiv` on `π₁` (`pi1Equiv`), the
+  anti-isomorphism `endpointEquivOp` (R5) followed by `(MulEquiv.inv' Π).symm` and inversion on the abelianization
+  (`deckAbelianization`, with `deckAbelianization_loop`: the class of a loop goes to the deck element carrying `0`
+  to the endpoint of its lift), the presentation `abelianEquiv` (N08g) and `abelianCoordinates`. The square
+  `firstHomologyCoordinates_cover` is computed on the period loop of `λ`, whose lift is the straight segment
+  (`endpointEquivOp_lift`); the deck element is `t_λ` by the freeness of the deck action, the new FREE helper
+  `AffineCyclicQuotient.deckAction_zero_injective` appended to `Lib/Topology/MappingTorus/AffineQuotient.lean`.
+- B115: `coverPullback` is the recorded constructor verbatim; the invariance is `pullback_comp` and the equation
+  `ρᵢ(c) ≫ πᵢ = πᵢ` of continuous maps (`orbitMap_cyclicAction`, `Quotient.sound`).
+- B106–B109: `cohomologyTransfer` is the recorded constructor verbatim. The degree identity is the chain-level
+  identity `p_# ∘ transfer = m` (`inducedChain_chainTransferDegree`: the `m` lifts of a simplex all map back to it),
+  dualized and passed to cohomology (`chainTransfer_comp_chainMap`, `homologyMap_dualMap_nsmul_apply`); the norm
+  identity is the chain-level identity `transfer ∘ p_# = ∑_g g_#` for a principal covering (`liftEquivGroup`: the lifts
+  of `p ∘ σ` are the translates `g • σ`, by the cancellation and transitivity of `IsQuotientCoveringMap`;
+  `chainTransferDegree_inducedChain`, `chainMap_comp_chainTransfer`, `homologyMap_dualMap_sum_apply`). Helpers:
+  `chainMap`, `pullback_eq_homologyMap`, `chainMap_f`, `dualComplexFunctor_additive`, `dualMap_add`, `dualMap_zero`,
+  `sum_f_apply`. `transfer_kernel_torsion` is the degree identity applied to a class in the kernel.
+- B110: the four recorded constructors (`rationalCoh`, `rationalPullback`, `rationalTransfer`, `rationalInvariants`)
+  verbatim. The five dual-complex helpers of B106–B109 (`dualComplexFunctor_additive`, `dualMap_add`, `dualMap_zero`,
+  `homologyMap_dualMap_nsmul_apply`, `homologyMap_dualMap_sum_apply`) are now stated over an arbitrary coefficient
+  group `A : AddCommGrpCat` (the integral statements are the instance `A = ℤ`; no consumer changed). The degree and
+  norm identities with rational coefficients (`rationalTransfer_pullback`, `rationalPullback_transfer`) are the
+  same chain-level identities dualized over `ℚ`. Multiplication by a positive integer is bijective on rational
+  cohomology (`rationalCoh_nsmul_surjective`, `rationalCoh_nsmul_eq_zero`, `rationalCoh_zsmul_eq_zero`): a cocycle or
+  a coboundary is divided cochainwise by `m` through `rationalSmul` (scalar multiplication on rational cochains,
+  commuting with `d`: `rationalSmul_d`), and the classes are compared through `cocycleClass_eq_zero_iff_zero` /
+  `cocycleClass_eq_zero_iff_succ`. The pullback lands in the invariants (`rationalPullback_smul_pullback`,
+  `rationalPullback_mem_invariants`, `rationalPullbackInvariants`); it is injective by the degree identity and
+  torsion-freeness, and onto because for an invariant class `x` the norm identity gives `π^* tr x = |G| x`, while
+  `m · tr x = |G| · tr x` forces `m = |G|` whenever `tr x ≠ 0` (`rationalPullbackInvariants_bijective`; the
+  recorded signature carries `m` and `G` independently, so the equality of the degree with the order of the group is
+  derived, not assumed). `rationalInvariantEquiv` is `AddEquiv.ofBijective`, `rationalInvariantEquiv_val` is `rfl`,
+  `rationalInvariantEquiv_inverse` is the degree identity applied to the inverse image. Left in flight by the cut-off
+  agent of this seat (one rewrite step short) and finished by its continuation (Claude Fable 5.1).
+- B113: `H₀` of a path-connected space is free (instance `connected_homology_zero_free`, from
+  `SingularHomology.connectedHomologyZeroEquiv`), so `evaluationSuccEquiv X 0 : H¹(X) ≃ Hom(H₁(X), ℤ)` applies;
+  `degreeOneCharacter` composes it with the Hurewicz isomorphism `firstHurewicz` (N08h) and the abelianization
+  (`classCharacter`: the character `a ↦ ofAdd ⟨c, Hur [a]⟩`; `characterFunctional`: the functional
+  `z ↦ (Abelianization.lift φ) (Hur⁻¹ z)`, with `characterFunctional_hurewicz`). The loop equation is `firstHurewicz_loop`.
+- B114: `quotientPathConnected` is the quotient of the path-connected torus. `torusEndpoint` is Mathlib's
+  `IsAddQuotientCoveringMap.fundamentalGroupEquiv` of the covering `ℝⁿ → Tⁿ` by the translation action of `ℤⁿ`
+  (`latticeAddAction`, a section-local instance; `isAddQuotientCoveringMap_torus`: translates of a ball of radius
+  `1/2` meet it only trivially), composed with `opMulEquiv.symm` (the deck group is commutative); `torusEndpoint_lift`
+  by the uniqueness of path lifts, as `endpointEquivOp_lift`. The recorded `restriction_square` names the returned
+  `endpointEquiv` (R5); it is stated with the supplied anti-isomorphism `endpointEquivOp` through
+  `endpointCharacter D χ : Π →* ℤ`, `g ↦ χ (endpointEquivOp⁻¹ (op g))` (a homomorphism because the target is
+  commutative) in place of `χ.comp (endpointEquiv D).symm.toMonoidHom`; the two sides are otherwise verbatim. The
+  square is computed on the loop of `Tⁿ` projecting the straight segment from `0` to `a`: its class is
+  `torusEndpoint⁻¹ (ofAdd a)` (`torusEndpoint_lift`), its image in `T/⟨g⟩` has endpoint `t_a` (`endpointEquivOp_lift`,
+  `deckAction_translate`, `deckAction_zero_injective`), and both characters are evaluations on the loop classes
+  (`degreeOneCharacter_loop`, `evaluation_natural`, `inducedHomology_loopHomologyClass`).
+- B116: **dependency deviation (ledger file cycle).** The ledger places `image_one` (N14c) in `FinitePointCohomology.lean`
+  with imports `IntegralRing`, `FinitePointLattices`, but N14c depends on N05c (`datum`, in `FinitePointMappingTori.lean`)
+  and N13d, and the ledger records `FinitePointMappingTori.lean` as importing `FinitePointCohomology.lean` (its nodes
+  N09c–e list N05f among their predecessors). Every Cohomology node depends on N05c through N05f, so the recorded
+  file graph is cyclic. The implemented `FinitePointMappingTori.lean` names nothing of `FinitePointCohomology.lean`;
+  its import is replaced by `Center.Native.FinitePointLattices` (the first seat's original import), and
+  `FinitePointCohomology.lean` now imports `Center.Native.FinitePointMappingTori`. No node signature, name, namespace or
+  visibility changed; both modules and all their importers build. For the coordinator: a ledger amendment of the two
+  import lists would make the record match.
+  `AffineQuotient.lean` additionally imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (for `torusH1`,
+  `characterClass`, `torusCoh_one_ext`; deviation). FREE helpers there: `degreeOneCharacter_torusEndpoint` (the character
+  of a torus class on the endpoint class of `a` is its period on `ℓ_a`: `torusEndpoint_lift` on the segment loop
+  `coordinatePeriodLoop`), `latticeVector` (coefficients of a lattice functional, `latticeVector_dot`),
+  `pullback_projection_eq` (`π^* c` is the character class of the restriction of the character of `c`; by
+  `torusCoh_one_ext` and `restriction_square`), `oppositeCharacter` (a character of `Π` as a character of `π₁(T/⟨g⟩)`,
+  inverse to `endpointCharacter`), `mem_range_pullback_projection_iff` (`x ∈ im π^*` iff `x` is the character class of a
+  lattice functional `ξ` with `ξ ∘ A = ξ` and `m ∣ ξ v`; by `characterRestriction_range` (N13b) and the bijectivity of
+  `degreeOneCharacter`). In Center: `orbitMap_eq_projection` (`πᵢ = projection ≫ quotientEquiv⁻¹`),
+  `pullback_quotientEquiv_surjective`, `range_coverPullback`; the arithmetic `evaluation_gamma_torusH1`,
+  `evaluation_eta_torusH1`, `etaLattice_mulVec` (from `kernel_character_pair`), `characterClass_latticeVector_invariant`,
+  `eta_eq_latticeVector`; then `image_one`: `⊆` by `invariants_one` (N06r) and `mᵢ ∣ ξ(vᵢ) = a σᵢ` (η annihilates
+  `vᵢ`), `⊇` by the functionals `mᵢ γ` and `ηᵢ`.
+- B117: by `image_one`; a class `a (mᵢγ) + b ηᵢ` on the line `ℤγ` has `b = 0` by its period on the second coordinate
+  loop (`evaluation_gamma_torusH1`, `evaluation_eta_torusH1`: the period of `ηᵢ` there is `2` resp. `1`).
+- B209/B210 (partial), B228–B234: the new FREE file `Lib/Algebra/Homology/CyclicCochainCone.lean` (recorded destination;
+  registered in `Lib.lean`) holds the algebraic outputs of N24d/N24e — the ledger attaches them to the two
+  mapping-torus nodes, but they name nothing topological — and the whole of N27. `Complex`, `Cycles`, `classOf`,
+  `coinvariants`, `invariants` are the recorded constructors verbatim; `cycleOf` is the same cycle with a direct proof.
+  `extendFunctor` is Mathlib's `ComplexShape.embeddingUpNat.extendFunctor` (`extendXIso`, `isZero_extend_X`,
+  `extendHomologyIso`). The cone is defined on pairs, `(a, b) ↦ (d a, (G - 1) a - d b)`, with the `(G - 1) a` term
+  transported along `i = j - 1` by `transport` (`XIsoOfEq`, with `transport_d`, `d_transport`, `transport_f`,
+  `transport_eq_cast`); `cone_d` is the recorded `cast` form. Elementwise interface for ℤ-indexed complexes:
+  `mem_cycles_iff`, `classOf_surjective`, `classOf_eq_zero_iff` (through `shortCycleClass_eq_zero_iff` and
+  `CochainComplex.prev`), `classOf_eq_iff`, `descend`/`descendLift` (descent of a map on cycles killing coboundaries,
+  `descend_classOf`), `mapCycle`, `homologyMap_classOf`; `cone_d_pair`, `cone_cycle_iff`. Then `kappa` (lift of
+  `[b] ↦ [(0, b)]` to the coinvariants: `(0, (G - 1) z) = d (z, 0)`), `rho` (`[(a, b)] ↦ [a]`, invariant since
+  `(G - 1) a = d b`), `kappa_injective` (`(0, z) = d (a', b)` gives `[z] = (G - 1)[a']`), `cone_exact` (a cycle `(a, b)`
+  with `[a] = 0`, `a = d a'`, differs from `(0, b - (G - 1) a')` by `d (-a', 0)`), `rho_surjective` (`(G - 1) z = d b`
+  gives the cycle `(z, b)`), `splitting` (`Finsupp.liftAddHom` of `t ↦ t • [c_j]` after `w.repr`;
+  `splitting_rightInverse` by `linearCombination_repr`), `splitEquiv` (`AddEquiv.ofBijective` of `κ ⊕ s`).
+  The two `Normal` instances are `AddSubgroup.normal_of_isAddCommutative`.
+- N15a, N15c, N15d, N15e, N15f (B118, B120–B123; the classifying space `BU r`, the universal Chern class, classifying
+  maps of complex vector bundles over paracompact spaces, `c₁` of tensor powers, determinants, duals, trivial bundles):
+  **not implemented, no return.** Every consumer of these nodes (N15g, N15m, N15n, N16e–k, N18a–h, N35g–j) is already
+  blocked by the R6 return (`python3 todo.py --blocked N15a` in the seat scratch gives exactly the R6-blocked set plus
+  N15a/c–f themselves); the textbook (P047) carries the parity statement by the cellular route, which avoids them. They
+  are left for the coordinator's decision together with R6; each of them is far larger than one boundary (N15a alone is
+  the classifying-space theory of complex vector bundles).
+- N37a–d, N37f (B357–B360, B362; the derivative representation `H →* SO(2)` of a group of smooth hyperbolic isometries
+  fixing `p`, its faithfulness, rotation form, freeness off the centre, equivariance of the radial contraction):
+  **not implemented, no return** — the statements are true. The recorded `derivativeRotation` lands in the *Euclidean*
+  `SO(2)` (matrix in the basis `(1, i)`), which is correct because the hyperbolic metric at `p` is a scalar multiple of
+  the Euclidean one: Mathlib's `UpperHalfPlane.dist_eq` gives, for an isometry `h` fixing `p`, the exact identity
+  `|p - h w|² / im (h w) = |p - w|² / im w`, whose first-order term at `w = p` is `|D_p h v| = |v|`. Faithfulness
+  (N37b) additionally needs that an isometry with identity differential at `p` is the identity, i.e. uniqueness of
+  geodesics in `ℍ` and the naturality `h ∘ exp_p = exp_p ∘ D_p h` of the exponential map of N37e under metric
+  isometries; neither is in Lib or Mathlib. This is the obstacle the second seat recorded; it is a missing FREE
+  library (several boundaries), not a false statement. Their ledger consumers N38b–m, N01i–j and N41a–n were
+  implemented by the first seat without them (B364–B381, B400–B413), so no live consumer remains.
+- N19a (B142) and its closure (173 nodes: N19b–i, N07d, N07f, N10a/b/g/i, N11, N14a, N16h–k, N18, N20, N21g, N22d–g,
+  N24a–c and the topological halves of N24d/e, N26, N28c–w, N30–N33, N35a–f/k–n, N47, N48): **the open gateway of the
+  packet.** N19a is Hatcher, Lemma 2.34: `H_k(Xⁿ, Xⁿ⁻¹)` is free on the `n`-cells for `k = n` and zero otherwise, the
+  generator of a cell being the image of the generator of `H_n(Dⁿ, Sⁿ⁻¹)` under its characteristic map. A route
+  with the tools already in Lib: retract `A := Xⁿ⁻¹ ∪ (open cells minus their centres)` onto `Xⁿ⁻¹` (relative
+  homotopy invariance), excise the closed `Xⁿ⁻¹` from the open `A` (`Relative/Excision.lean` has the open-cover
+  form `excisionEquiv`, with `U = A`, `V = Xⁿ ∖ Xⁿ⁻¹`), decompose the disjoint union of open cells
+  (`SingularHomology/Coproduct.lean`), and compute `H_n(Dⁿ°, Dⁿ° ∖ 0)` by local homology (`Orientation/LocalHomology.lean`,
+  `EuclideanDuality.lean`). It is a multi-week library, far beyond one boundary; nothing else of the remaining packet
+  can proceed without it (the other open items N29h–i, N34a/c/d, N42–N44 are large constructions of the same scale).
+
+### Standard checks of the third seat (Claude Fable 5.1, effort high), run at head `4a354ee9` (the following commit touches only this receipt and PROGRESS.md)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9806 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9554 jobs).`
+  (`warning: Challenge.lean:42:8: declaration uses sorry` is the frozen endpoint statement `mathoverflow_1973`
+  itself, unchanged since `cc698c96`; not touched by this seat.)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9777 jobs).`
+- `lake.sh build Lib` (root, with the new `Lib.Algebra.Homology.CyclicCochainCone` registered): `Build completed successfully (9498 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps on `*.lean` including the root files (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center,
+  Center → Hopf): `0`, `0`, `0`. `git diff --stat 09bb1345 HEAD -- Hopf`: empty. No `sorry`, `axiom`, `opaque`,
+  `native_decide` in the files touched by this seat (`Lib/Algebra/Homology/CyclicCochainCone.lean`,
+  `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`,
+  `Lib/Topology/MappingTorus/AffineQuotient.lean`, `Center/Native/FinitePointCohomology.lean`,
+  `Center/Native/FinitePointLattices.lean`, `Center/Native/FinitePointMappingTori.lean`, `Lib.lean`).
+- Every `#print axioms` line of every public output of this seat is within `[propext, Classical.choice, Quot.sound]`
+  (scratch outputs `ax_n05.out` … `ax_n27.out` in the seat directory).

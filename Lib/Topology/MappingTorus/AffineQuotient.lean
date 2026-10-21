@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.RepresentationTheory.CyclicIntegralAlgebra
 import Lib.Topology.MappingTorus.Basic
 import Mathlib.GroupTheory.PresentedGroup
@@ -1399,6 +1400,16 @@ theorem deckEquiv_val {n : ℕ} (D : Datum n) (g : Pi D) :
     (deckEquiv D g : (Fin n → ℝ) ≃ₜ (Fin n → ℝ)) = deckAction D g :=
   rfl
 
+/-- The deck action is free: two elements of `Π` carrying `0` to the same point are equal. -/
+theorem deckAction_zero_injective {n : ℕ} (D : Datum n) {g h : Pi D}
+    (e : deckAction D g 0 = deckAction D h 0) : g = h := by
+  apply (deckHom_bijective D).1
+  apply Subtype.ext
+  apply DFunLike.coe_injective
+  have hcov := (isQuotientCoveringMap_universalProjection D).isCoveringMap
+  exact hcov.eq_of_comp_eq (deckAction D g).continuous (deckAction D h).continuous
+    (funext fun y => (deckAction_mem_deck D g y).trans (deckAction_mem_deck D h y).symm) 0 e
+
 /-- The fundamental group of `T/⟨g⟩` is anti-isomorphic to `Π`: with the multiplication of
 `FundamentalGroup` (`γ * γ' = γ'.trans γ`), a loop goes to the element of `Π` carrying `0` to the
 endpoint of its lift at `0`. -/
@@ -1425,6 +1436,252 @@ theorem endpointEquivOp_lift {n : ℕ} (D : Datum n)
   show hcov.liftPath (p : C(unitInterval, _)) 0 _ 1 = x
   rw [← hlift]
   exact q.target
+
+section LatticeCovering
+
+/-! ### The restriction square in degree one
+
+The torus `Tⁿ` is the quotient of `ℝⁿ` by the translations of `ℤⁿ`, so `π₁(Tⁿ, 0) ≃ ℤⁿ` by the
+endpoint of the lift at `0`; a degree-one class of `T/⟨g⟩` pulled back to `Tⁿ` restricts, as a
+character, along the translations `t_λ ∈ Π`. -/
+
+/-- `T/⟨g⟩` is path connected. -/
+instance quotientPathConnected {n : ℕ} (D : Datum n) : PathConnectedSpace (QuotientSpace D) :=
+  inferInstance
+
+/-- The translation action of the lattice `ℤⁿ` on `ℝⁿ`. -/
+@[instance_reducible] def latticeAddAction (n : ℕ) : AddAction (Fin n → ℤ) (Fin n → ℝ) where
+  vadd a x := fun j => x j + a j
+  zero_vadd x := by
+    funext j
+    show x j + ((0 : Fin n → ℤ) j : ℝ) = x j
+    simp
+  add_vadd a b x := by
+    funext j
+    show x j + ((a + b) j : ℝ) = (x j + (b j : ℝ)) + (a j : ℝ)
+    rw [Pi.add_apply]
+    push_cast
+    ring
+
+attribute [local instance] latticeAddAction
+
+theorem latticeAddAction_vadd (n : ℕ) (a : Fin n → ℤ) (x : Fin n → ℝ) :
+    a +ᵥ x = fun j => x j + a j :=
+  rfl
+
+/-- `ℝⁿ → Tⁿ` is the quotient covering map of the translation action of `ℤⁿ`. -/
+theorem isAddQuotientCoveringMap_torus (n : ℕ) :
+    IsAddQuotientCoveringMap (fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ))) (Fin n → ℤ) where
+  toIsQuotientMap :=
+    (IsOpenQuotientMap.piMap fun _ => QuotientAddGroup.isOpenQuotientMap_mk).isQuotientMap
+  continuous_const_vadd a := by
+    show Continuous (fun x : Fin n → ℝ => fun j => x j + (a j : ℝ))
+    fun_prop
+  apply_eq_iff_mem_orbit {x y} := by
+    rw [torusCoe_eq_iff, AddAction.mem_orbit_iff]
+    constructor
+    · rintro ⟨lam, hl⟩
+      exact ⟨lam, hl.symm⟩
+    · rintro ⟨lam, hl⟩
+      exact ⟨lam, hl.symm⟩
+  disjoint x := by
+    refine ⟨Metric.ball x (1 / 2), Metric.ball_mem_nhds x (by norm_num),
+      fun a ⟨_, ⟨y, hy, rfl⟩, hay⟩ => ?_⟩
+    have hd : dist (a +ᵥ y) y < 1 := by
+      calc dist (a +ᵥ y) y ≤ dist (a +ᵥ y) x + dist x y := dist_triangle _ _ _
+        _ < 1 / 2 + 1 / 2 := add_lt_add (Metric.mem_ball.mp hay)
+            (by rw [dist_comm]; exact Metric.mem_ball.mp hy)
+        _ = 1 := by norm_num
+    funext j
+    have hj : dist ((a +ᵥ y) j) (y j) < 1 := lt_of_le_of_lt (dist_le_pi_dist _ _ j) hd
+    rw [latticeAddAction_vadd, Real.dist_eq, add_sub_cancel_left] at hj
+    have : |a j| < 1 := by exact_mod_cast hj
+    exact Int.abs_lt_one_iff.mp this
+
+/-- The endpoint of the lift at `0`: `π₁(Tⁿ, 0) ≃ ℤⁿ`. -/
+def torusEndpoint (n : ℕ) : FundamentalGroup (Fin n → AddCircle (1 : ℝ)) 0 ≃* Multiplicative (Fin n → ℤ) :=
+  ((isAddQuotientCoveringMap_torus n).fundamentalGroupEquiv ⟨0, rfl⟩).trans MulOpposite.opMulEquiv.symm
+
+theorem torusEndpoint_lift (n : ℕ) (p : Path (0 : Fin n → AddCircle (1 : ℝ)) 0)
+    (a : Fin n → ℤ) (q : Path (0 : Fin n → ℝ) (fun j => (a j : ℝ)))
+    (hq : ∀ t j, (q t j : AddCircle (1 : ℝ))=p t j) :
+    torusEndpoint n (Path.Homotopic.Quotient.mk p) = Multiplicative.ofAdd a := by
+  have hcov := (isAddQuotientCoveringMap_torus n).isCoveringMap
+  have h := (isAddQuotientCoveringMap_torus n).unop_fundamentalGroupToMulOpposite_smul
+    (e := (⟨0, rfl⟩ : (fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ))) ⁻¹' {0}))
+    (γ := Path.Homotopic.Quotient.mk p)
+  have hlift : (q : C(unitInterval, Fin n → ℝ)) = hcov.liftPath (p : C(unitInterval, _)) 0
+      (p.source.trans rfl) := by
+    rw [hcov.eq_liftPath_iff']
+    exact ⟨funext fun t => funext fun j => hq t j, q.source⟩
+  have hend : (↑(hcov.monodromy (Path.Homotopic.Quotient.mk p)
+      (⟨0, rfl⟩ : (fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ))) ⁻¹' {0})) : Fin n → ℝ) =
+      fun j => (a j : ℝ) := by
+    show hcov.liftPath (p : C(unitInterval, _)) 0 _ 1 = _
+    rw [← hlift]
+    exact q.target
+  change MulOpposite.unop ((isAddQuotientCoveringMap_torus n).fundamentalGroupToMulOpposite _
+    (Path.Homotopic.Quotient.mk p)) = Multiplicative.ofAdd a
+  set g : Multiplicative (Fin n → ℤ) := MulOpposite.unop
+    ((isAddQuotientCoveringMap_torus n).fundamentalGroupToMulOpposite
+      (⟨0, rfl⟩ : (fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ))) ⁻¹' {0})
+      (Path.Homotopic.Quotient.mk p)) with hg
+  apply Multiplicative.toAdd.injective
+  funext j
+  have hj : ((0 : Fin n → ℝ) j + (Multiplicative.toAdd g j : ℝ)) = (a j : ℝ) :=
+    congrFun (h.trans hend) j
+  rw [Pi.zero_apply, zero_add] at hj
+  exact_mod_cast hj
+
+/-- A character of `π₁(T/⟨g⟩, [0])` as a character of `Π`, through the endpoint
+anti-isomorphism (the target is commutative). -/
+def endpointCharacter {n : ℕ} (D : Datum n)
+    (χ : FundamentalGroup (QuotientSpace D) (universalProjection D 0) →* Multiplicative ℤ) :
+    Pi D →* Multiplicative ℤ where
+  toFun g := χ ((endpointEquivOp D).symm (MulOpposite.op g))
+  map_one' := by rw [MulOpposite.op_one, map_one, map_one]
+  map_mul' g h := by rw [MulOpposite.op_mul, map_mul, map_mul, mul_comm]
+
+theorem endpointCharacter_apply {n : ℕ} (D : Datum n)
+    (χ : FundamentalGroup (QuotientSpace D) (universalProjection D 0) →* Multiplicative ℤ) (g : Pi D) :
+    endpointCharacter D χ g = χ ((endpointEquivOp D).symm (MulOpposite.op g)) :=
+  rfl
+
+/-- **The restriction square**: the character of the pullback of `c` to `Tⁿ`, on the lattice,
+is the restriction of the character of `c` along the translations of `Π`. -/
+theorem restriction_square {n : ℕ} (D : Datum n) (c : Coh (TopCat.of (QuotientSpace D)) 1) (a : Fin n → ℤ) :
+    Multiplicative.toAdd (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+      (torus n) 0 (pullback (TopCat.ofHom (projection D)) 1 c)) ((torusEndpoint n).symm (Multiplicative.ofAdd a))) =
+    characterRestriction D (Additive.ofMul (endpointCharacter D (Additive.toMul
+      (SingularCohomologyCoverTransfer.degreeOneCharacter
+        (TopCat.of (QuotientSpace D)) (universalProjection D 0) c)))) a := by
+  set a' : Fin n → ℝ := fun j => (a j : ℝ) with ha'
+  set q : Path (0 : Fin n → ℝ) a' := Path.segment 0 a' with hq
+  have h1 : (fun j => (a' j : AddCircle (1 : ℝ))) = (0 : Fin n → AddCircle (1 : ℝ)) := by
+    funext j
+    rw [Pi.zero_apply, AddCircle.coe_eq_zero_iff]
+    exact ⟨a j, by simp [ha']⟩
+  let pT : Path (0 : Fin n → AddCircle (1 : ℝ)) 0 :=
+    (q.map (by fun_prop : Continuous fun x : Fin n → ℝ => fun j => (x j : AddCircle (1 : ℝ)))).cast
+      rfl h1.symm
+  let pS : Path (universalProjection D 0) (universalProjection D 0) :=
+    (pT.map (projection D).continuous).cast rfl rfl
+  have hT : (torusEndpoint n).symm (Multiplicative.ofAdd a) = FundamentalGroup.fromPath ⟦pT⟧ :=
+    (MulEquiv.symm_apply_eq (torusEndpoint n)).mpr
+      (torusEndpoint_lift n pT a q fun t j => rfl).symm
+  have hg : (endpointEquivOp D (FundamentalGroup.fromPath ⟦pS⟧)).unop = translate D a := by
+    apply deckAction_zero_injective
+    rw [deckAction_translate]
+    refine (endpointEquivOp_lift D pS a' q (fun t => rfl)).trans ?_
+    funext j
+    simp [ha']
+  have hS : (endpointEquivOp D).symm (MulOpposite.op (translate D a)) =
+      FundamentalGroup.fromPath ⟦pS⟧ :=
+    (MulEquiv.symm_apply_eq (endpointEquivOp D)).mpr (by rw [← hg, MulOpposite.op_unop])
+  have eT := SingularCohomologyCoverTransfer.degreeOneCharacter_loop (torus n) 0
+    (pullback (TopCat.ofHom (projection D)) 1 c) pT
+  have eS := SingularCohomologyCoverTransfer.degreeOneCharacter_loop (TopCat.of (QuotientSpace D))
+    (universalProjection D 0) c pS
+  rw [hT, characterRestriction_apply, endpointCharacter_apply, hS]
+  refine eT.trans (Eq.trans (evaluation_natural (TopCat.ofHom (projection D)) 1 c
+    (SingularChains.loopHomologyClass pT)) (Eq.trans ?_ eS.symm))
+  exact congrArg (evaluation (TopCat.of (QuotientSpace D)) 1 c)
+    (SingularChains.inducedHomology_loopHomologyClass (projection D) 0 pT)
+
+end LatticeCovering
+
+/-! ### The image of `H¹(T/⟨g⟩)` in `H¹(T)`
+
+A degree-one class of the torus is determined by its periods on the coordinate loops, and the
+character of the class on the endpoint class of `a ∈ ℤⁿ` is its period on `ℓ_a`. Hence the pullback
+of a class of `T/⟨g⟩` is the character class of the restriction of its character to the lattice,
+and the image of the pullback consists of the character classes of the lattice functionals that are
+`A`-invariant and divisible by `m` on `v`. -/
+
+/-- The character of a degree-one class of `Tⁿ` on the endpoint class of `a` is its period on the
+coordinate loop `ℓ_a`. -/
+theorem degreeOneCharacter_torusEndpoint (n : ℕ) (x : Coh (torus n) 1) (a : Fin n → ℤ) :
+    Multiplicative.toAdd (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+      (torus n) 0 x) ((torusEndpoint n).symm (Multiplicative.ofAdd a))) =
+      evaluation (torus n) 1 x (torusH1 n a) := by
+  have hT : (torusEndpoint n).symm (Multiplicative.ofAdd a) =
+      FundamentalGroup.fromPath ⟦PeriodTorusHigherHomology.coordinatePeriodLoop n a⟧ :=
+    (MulEquiv.symm_apply_eq (torusEndpoint n)).mpr
+      (torusEndpoint_lift n _ a (Path.segment 0 fun j => (a j : ℝ)) fun t j => by
+        rw [PeriodTorusHigherHomology.coordinatePeriodLoop_apply]
+        simp [Path.segment_apply, AffineMap.lineMap_apply_module]).symm
+  rw [hT]
+  refine (SingularCohomologyCoverTransfer.degreeOneCharacter_loop (torus n) 0 x _).trans ?_
+  exact (congrArg (evaluation (torus n) 1 x)
+    (PeriodTorusHigherHomology.coordinateH1_apply n a)).symm
+
+/-- The coefficient vector of a lattice functional. -/
+def latticeVector {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) : Fin n → ℤ :=
+  fun j => ξ (Pi.single j 1)
+
+theorem latticeVector_apply {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) (j : Fin n) :
+    latticeVector ξ j = ξ (Pi.single j 1) :=
+  rfl
+
+theorem latticeVector_dot {n : ℕ} (ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ) (a : Fin n → ℤ) :
+    ∑ j, latticeVector ξ j * a j = ξ a := by
+  rw [LinearMap.pi_apply_eq_sum_univ ξ a]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_eq_mul, mul_comm, latticeVector_apply]
+  congr 2
+  funext k
+  simp [Pi.single_apply, eq_comm]
+
+/-- The pullback of a degree-one class along `T → T/⟨g⟩` is the character class of the restriction
+of its character to the lattice. -/
+theorem pullback_projection_eq {n : ℕ} (D : Datum n) (c : Coh (TopCat.of (QuotientSpace D)) 1) :
+    pullback (TopCat.ofHom (projection D)) 1 c =
+      characterClass n (latticeVector (characterRestriction D (Additive.ofMul (endpointCharacter D
+        (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+          (TopCat.of (QuotientSpace D)) (universalProjection D 0) c)))))) := by
+  apply torusCoh_one_ext
+  intro w
+  rw [characterClass_torusH1, latticeVector_dot, ← restriction_square,
+    degreeOneCharacter_torusEndpoint]
+
+/-- A character of `Π` as a character of `π₁(T/⟨g⟩, [0])`, through the endpoint anti-isomorphism. -/
+def oppositeCharacter {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) :
+    FundamentalGroup (QuotientSpace D) (universalProjection D 0) →* Multiplicative ℤ :=
+  (MulOpposite.opMulEquiv.symm.toMonoidHom.comp (MonoidHom.op χ)).comp (endpointEquivOp D).toMonoidHom
+
+theorem endpointCharacter_oppositeCharacter {n : ℕ} (D : Datum n) (χ : Pi D →* Multiplicative ℤ) :
+    endpointCharacter D (oppositeCharacter D χ) = χ := by
+  apply MonoidHom.ext
+  intro g
+  rw [endpointCharacter_apply]
+  show MulOpposite.opMulEquiv.symm (MonoidHom.op χ
+    (endpointEquivOp D ((endpointEquivOp D).symm (MulOpposite.op g)))) = χ g
+  rw [MulEquiv.apply_symm_apply]
+  rfl
+
+/-- **The image of `H¹(T/⟨g⟩)` in `H¹(T)`**: the character classes of the lattice functionals `ξ`
+with `ξ ∘ A = ξ` and `m ∣ ξ(v)`. -/
+theorem mem_range_pullback_projection_iff {n : ℕ} (D : Datum n) (x : Coh (torus n) 1) :
+    x ∈ LinearMap.range (pullback (TopCat.ofHom (projection D)) 1) ↔
+      ∃ ξ : (Fin n → ℤ) →ₗ[ℤ] ℤ, (∀ lam, ξ (D.A.mulVec lam) = ξ lam) ∧ (D.m : ℤ) ∣ ξ D.v ∧
+        x = characterClass n (latticeVector ξ) := by
+  constructor
+  · rintro ⟨c, rfl⟩
+    have hmem : characterRestriction D (Additive.ofMul (endpointCharacter D
+        (Additive.toMul (SingularCohomologyCoverTransfer.degreeOneCharacter
+          (TopCat.of (QuotientSpace D)) (universalProjection D 0) c)))) ∈
+        Set.range (characterRestriction D) := ⟨_, rfl⟩
+    rw [characterRestriction_range] at hmem
+    exact ⟨_, hmem.1, hmem.2, pullback_projection_eq D c⟩
+  · rintro ⟨ξ, hA, hv, rfl⟩
+    have hmem : ξ ∈ Set.range (characterRestriction D) := by
+      rw [characterRestriction_range]
+      exact ⟨hA, hv⟩
+    obtain ⟨χ, hχ⟩ := hmem
+    refine ⟨(SingularCohomologyCoverTransfer.degreeOneCharacter (TopCat.of (QuotientSpace D))
+      (universalProjection D 0)).symm (Additive.ofMul (oppositeCharacter D (Additive.toMul χ))), ?_⟩
+    rw [pullback_projection_eq, AddEquiv.apply_symm_apply, toMul_ofMul,
+      endpointCharacter_oppositeCharacter, ofMul_toMul, hχ]
 
 end AffineCyclicQuotient
 

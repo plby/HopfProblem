@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Topology.MappingTorus.AffineQuotient
+import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Lib.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 import Center.Native.FinitePointLattices
 
 /-!
@@ -236,6 +238,209 @@ theorem cover_square (i : Fin 2) :
       ((AffineCyclicQuotient.splitting (datum i) x).1,
         (kernelCoordinates i).symm (kernelCoordinates i (AffineCyclicQuotient.splitting (datum i) x).2)))
   rw [Homeomorph.symm_apply_apply]
+
+/-! ## The abelianization of `Πᵢ` in coordinates -/
+
+/-- `ηᵢ(vᵢ) = 0`. -/
+theorem etaLattice_translation (i : Fin 2) : etaLattice i (translation i) = 0 := by
+  rw [etaLattice_apply]
+  fin_cases i <;> simp [translation, Center.Native.v₁, Center.Native.v₂, Center.Native.ε,
+    Center.Native.ε']
+
+/-- The image of `Aᵢ - 1` on the lattice of the datum is the kernel of `(γ, ηᵢ)`. -/
+theorem range_datum_eq (i : Fin 2) :
+    LinearMap.range (Matrix.toLin' (datum i).A - LinearMap.id) =
+      LinearMap.ker (Center.Native.γ.prod (etaLattice i)) := by
+  rw [kernel_character_pair]
+  congr 1
+  rw [map_sub, Matrix.toLin'_one]
+  rfl
+
+/-- `(γ, ηᵢ)` on the lattice cokernel of the datum. -/
+def cokernelPair (i : Fin 2) :
+    AffineCyclicQuotient.LatticeCokernel (datum i) →ₗ[ℤ] (ℤ × ℤ) :=
+  Submodule.liftQ _ (Center.Native.γ.prod (etaLattice i)) (range_datum_eq i).le
+
+/-- `([λ], k) ↦ (σᵢ mᵢ γ(λ) + k, ηᵢ(λ))` on `Λ/(Aᵢ - 1)Λ ⊕ ℤ`. -/
+def presentationPair (i : Fin 2) :
+    (AffineCyclicQuotient.LatticeCokernel (datum i) × ℤ) →ₗ[ℤ] (ℤ × ℤ) :=
+  LinearMap.prod
+    ((sign i * (order i : ℤ)) •
+        (LinearMap.fst ℤ ℤ ℤ).comp ((cokernelPair i).comp (LinearMap.fst ℤ _ ℤ)) +
+      LinearMap.snd ℤ _ ℤ)
+    ((LinearMap.snd ℤ ℤ ℤ).comp ((cokernelPair i).comp (LinearMap.fst ℤ _ ℤ)))
+
+theorem presentationPair_mk (i : Fin 2) (x : Center.Native.Λ) (k : ℤ) :
+    presentationPair i (Submodule.Quotient.mk x, k) =
+      (sign i * order i * Center.Native.γ x + k, etaLattice i x) :=
+  rfl
+
+/-- The relation `([vᵢ], -mᵢ)` is killed by the coordinates: `σᵢ mᵢ σᵢ - mᵢ = 0`, `ηᵢ(vᵢ) = 0`. -/
+theorem span_le_ker_presentationPair (i : Fin 2) :
+    Submodule.span ℤ {((Submodule.mkQ (LinearMap.range (Matrix.toLin' (datum i).A - LinearMap.id)))
+      (datum i).v, -((datum i).m : ℤ))} ≤ LinearMap.ker (presentationPair i) := by
+  rw [Submodule.span_le, Set.singleton_subset_iff, SetLike.mem_coe, LinearMap.mem_ker,
+    Submodule.mkQ_apply]
+  change presentationPair i (Submodule.Quotient.mk (translation i), -(order i : ℤ)) = 0
+  rw [presentationPair_mk, translation_character, etaLattice_translation]
+  rcases sign_eq i with h | h <;> simp [h]
+
+/-- The coordinates `(σᵢ mᵢ γ(λ) + k, ηᵢ(λ))` on the presentation of `Πᵢ^{ab}`. -/
+def presentationCoordinates (i : Fin 2) :
+    AffineCyclicQuotient.AbelianPresentation (datum i) →ₗ[ℤ] (ℤ × ℤ) :=
+  Submodule.liftQ _ (presentationPair i) (span_le_ker_presentationPair i)
+
+theorem presentationCoordinates_class (i : Fin 2) (x : Center.Native.Λ) (k : ℤ) :
+    presentationCoordinates i (AffineCyclicQuotient.abelianClass (datum i) x k) =
+      (sign i * order i * Center.Native.γ x + k, etaLattice i x) :=
+  presentationPair_mk i x k
+
+/-- The class of `(λ, 0)` vanishes when `λ ∈ (Aᵢ - 1)Λ`. -/
+theorem abelianClass_eq_zero (i : Fin 2) (x : Center.Native.Λ)
+    (hx : x ∈ LinearMap.range (Matrix.toLin' (datum i).A - LinearMap.id)) :
+    AffineCyclicQuotient.abelianClass (datum i) x 0 = 0 := by
+  have h0 : (Submodule.mkQ (LinearMap.range (Matrix.toLin' (datum i).A - LinearMap.id))) x = 0 :=
+    (Submodule.Quotient.mk_eq_zero _).mpr hx
+  rw [AffineCyclicQuotient.abelianClass, h0, Prod.mk_zero_zero, map_zero]
+
+/-- The defining relation `([vᵢ], -mᵢ) = 0`. -/
+theorem abelianClass_relation (i : Fin 2) :
+    AffineCyclicQuotient.abelianClass (datum i) (translation i) (-(order i : ℤ)) = 0 := by
+  rw [AffineCyclicQuotient.abelianClass, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+  exact Submodule.mem_span_singleton_self _
+
+theorem presentationCoordinates_bijective (i : Fin 2) :
+    Function.Bijective (presentationCoordinates i) := by
+  constructor
+  · rw [injective_iff_map_eq_zero]
+    intro a ha
+    obtain ⟨⟨c, k⟩, rfl⟩ := Submodule.mkQ_surjective _ a
+    obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ c
+    change presentationCoordinates i (AffineCyclicQuotient.abelianClass (datum i) x k) = 0 at ha
+    rw [presentationCoordinates_class, Prod.mk_eq_zero] at ha
+    obtain ⟨h1, h2⟩ := ha
+    change AffineCyclicQuotient.abelianClass (datum i) x k = 0
+    have hk : k = (sign i * Center.Native.γ x) * -(order i : ℤ) := by linear_combination h1
+    have hmem : x - (sign i * Center.Native.γ x) • translation i ∈
+        LinearMap.range (Matrix.toLin' (datum i).A - LinearMap.id) := by
+      rw [range_datum_eq, LinearMap.mem_ker]
+      change (Center.Native.γ _, etaLattice i _) = 0
+      rw [Prod.mk_eq_zero, map_sub, map_smul, map_sub, map_smul, translation_character,
+        etaLattice_translation, h2]
+      rcases sign_eq i with h | h <;> simp [h]
+    calc AffineCyclicQuotient.abelianClass (datum i) x k
+        = AffineCyclicQuotient.abelianClass (datum i)
+            (x - (sign i * Center.Native.γ x) • translation i) 0 +
+          (sign i * Center.Native.γ x) •
+            AffineCyclicQuotient.abelianClass (datum i) (translation i) (-(order i : ℤ)) := by
+          rw [AffineCyclicQuotient.abelianClass_smul, AffineCyclicQuotient.abelianClass_add,
+            sub_add_cancel, zero_add, hk]
+      _ = 0 := by rw [abelianClass_eq_zero i _ hmem, abelianClass_relation, smul_zero, add_zero]
+  · intro p
+    refine ⟨AffineCyclicQuotient.abelianClass (datum i) ![0, 0, p.2, 0] p.1, ?_⟩
+    rw [presentationCoordinates_class, etaLattice_apply]
+    fin_cases i <;> simp [Center.Native.γ]
+
+/-- `aᵢ : Πᵢ^{ab} ≃ ℤ²`, `[([λ], k)] ↦ (σᵢ mᵢ γ(λ) + k, ηᵢ(λ))`. -/
+def abelianCoordinates (i : Fin 2) :
+    AffineCyclicQuotient.AbelianPresentation (datum i) ≃+ (ℤ × ℤ) :=
+  (LinearEquiv.ofBijective (presentationCoordinates i)
+    (presentationCoordinates_bijective i)).toAddEquiv
+
+theorem abelianCoordinates_class (i : Fin 2) (x : Center.Native.Λ) (k : ℤ) :
+    abelianCoordinates i (AffineCyclicQuotient.abelianClass (datum i) x k) =
+      (sign i * order i * Center.Native.γ x + k, etaLattice i x) :=
+  presentationCoordinates_class i x k
+
+/-! ## The first homology of `Sᵢ` in coordinates -/
+
+/-- `Sᵢ` is path connected. -/
+instance space_pathConnected (i : Fin 2) : PathConnectedSpace (Space i) :=
+  Quotient.mk_surjective.pathConnectedSpace continuous_quotient_mk'
+
+/-- The base point `[0] ∈ Sᵢ`. -/
+def basePoint (i : Fin 2) : Space i := orbitMap i 0
+
+theorem quotientEquiv_basePoint (i : Fin 2) :
+    quotientEquiv i (basePoint i) = AffineCyclicQuotient.universalProjection (datum i) 0 :=
+  rfl
+
+/-- `π₁(Sᵢ, [0]) ≃ π₁(T/⟨gᵢ⟩, [0])` through the homeomorphism `quotientEquiv`. -/
+def pi1Equiv (i : Fin 2) :
+    FundamentalGroup (Space i) (basePoint i) ≃*
+      FundamentalGroup (AffineCyclicQuotient.QuotientSpace (datum i))
+        (AffineCyclicQuotient.universalProjection (datum i) 0) :=
+  MulEquiv.ofBijective (FundamentalGroup.map (quotientEquiv i).toHomotopyEquiv.toFun (basePoint i))
+    (FundamentalGroup.map_bijective_of_homotopyEquiv (quotientEquiv i).toHomotopyEquiv
+      (basePoint i))
+
+/-- `π₁(Sᵢ, [0])^{ab} ≃ Πᵢ^{ab}`: the endpoint of the lift at `0` (an anti-isomorphism onto `Πᵢ`,
+which the abelianization does not see). -/
+def deckAbelianization (i : Fin 2) :
+    Abelianization (FundamentalGroup (Space i) (basePoint i)) ≃*
+      Abelianization (AffineCyclicQuotient.Pi (datum i)) :=
+  (pi1Equiv i).abelianizationCongr.trans
+    ((AffineCyclicQuotient.endpointEquivOp (datum i)).abelianizationCongr.trans
+      ((MulEquiv.inv' (AffineCyclicQuotient.Pi (datum i))).symm.abelianizationCongr.trans
+        (MulEquiv.inv _)))
+
+/-- The class of a loop goes to the element of `Πᵢ` carrying `0` to the endpoint of its lift. -/
+theorem deckAbelianization_loop (i : Fin 2) (q : Path (basePoint i) (basePoint i)) :
+    deckAbelianization i (Abelianization.of (FundamentalGroup.fromPath ⟦q⟧)) =
+      Abelianization.of (AffineCyclicQuotient.endpointEquivOp (datum i)
+        (FundamentalGroup.fromPath ⟦q.map (quotientEquiv i).continuous⟧)).unop := by
+  change (Abelianization.of ((AffineCyclicQuotient.endpointEquivOp (datum i)
+    (FundamentalGroup.fromPath ⟦q.map (quotientEquiv i).continuous⟧)).unop⁻¹))⁻¹ = _
+  rw [map_inv, inv_inv]
+
+/-- `hᵢ : H₁(Sᵢ; ℤ) ≃ ℤ²`: the inverse Hurewicz isomorphism, the endpoint identification of
+`π₁(T/⟨gᵢ⟩)^{ab}` with `Πᵢ^{ab}`, the presentation `b` and the coordinates `aᵢ`. -/
+def firstHomologyCoordinates (i : Fin 2) : Hom (TopCat.of (Space i)) 1 ≃ₗ[ℤ] (ℤ × ℤ) :=
+  (SingularCohomologyCoverTransfer.firstHurewicz (TopCat.of (Space i)) (basePoint i)).symm.trans
+    ((MulEquiv.toAdditive (deckAbelianization i)).trans
+      ((AffineCyclicQuotient.abelianEquiv (datum i)).trans (abelianCoordinates i))).toIntLinearEquiv
+
+/-- The covering/Hurewicz square: the image of `λ ∈ H₁(T) = Λ` in `H₁(Sᵢ)` has coordinates
+`(σᵢ mᵢ γ(λ), ηᵢ(λ))`. -/
+theorem firstHomologyCoordinates_cover (i : Fin 2) (x : Center.Native.Λ) :
+    firstHomologyCoordinates i (pushforward (TopCat.ofHom (orbitMap i)) 1
+      (PeriodTorusHigherHomology.coordinateH1Equiv 4 x)) =
+      (sign i * order i * Center.Native.γ x, etaLattice i x) := by
+  have h1 : PeriodTorusHigherHomology.coordinateH1Equiv 4 x =
+      SingularChains.loopHomologyClass (PeriodTorusHigherHomology.coordinatePeriodLoop 4 x) := by
+    rw [PeriodTorusHigherHomology.coordinateH1Equiv, LinearEquiv.ofBijective_apply,
+      PeriodTorusHigherHomology.coordinateH1_apply]
+  set p := PeriodTorusHigherHomology.coordinatePeriodLoop 4 x with hp
+  set q : Path (basePoint i) (basePoint i) := p.map (orbitMap i).continuous with hq
+  have h2 : pushforward (TopCat.ofHom (orbitMap i)) 1 (SingularChains.loopHomologyClass p) =
+      SingularChains.loopHomologyClass q := by
+    rw [SingularCohomologyCoverTransfer.pushforward_eq_inducedHomology]
+    exact SingularChains.inducedHomology_loopHomologyClass (orbitMap i) 0 p
+  have h3 : (SingularCohomologyCoverTransfer.firstHurewicz (TopCat.of (Space i))
+      (basePoint i)).symm (SingularChains.loopHomologyClass q) = SingularChains.loopClass q := by
+    rw [← SingularCohomologyCoverTransfer.firstHurewicz_loop (TopCat.of (Space i)) (basePoint i) q,
+      LinearEquiv.symm_apply_apply]
+  have hg : (AffineCyclicQuotient.endpointEquivOp (datum i)
+      (FundamentalGroup.fromPath ⟦q.map (quotientEquiv i).continuous⟧)).unop =
+      AffineCyclicQuotient.translate (datum i) x := by
+    apply AffineCyclicQuotient.deckAction_zero_injective
+    rw [AffineCyclicQuotient.deckAction_translate]
+    refine (AffineCyclicQuotient.endpointEquivOp_lift (datum i)
+      (q.map (quotientEquiv i).continuous) (fun j => (x j : ℝ))
+      (Path.segment (0 : Fin 4 → ℝ) (fun j => (x j : ℝ))) (fun t => rfl)).trans ?_
+    funext j
+    simp
+  have h4 : firstHomologyCoordinates i (SingularChains.loopHomologyClass q) =
+      abelianCoordinates i (AffineCyclicQuotient.abelianEquiv (datum i)
+        (MulEquiv.toAdditive (deckAbelianization i)
+          ((SingularCohomologyCoverTransfer.firstHurewicz (TopCat.of (Space i)) (basePoint i)).symm
+            (SingularChains.loopHomologyClass q)))) := rfl
+  rw [h1, h2, h4, h3]
+  change abelianCoordinates i (AffineCyclicQuotient.abelianEquiv (datum i)
+    (Additive.ofMul (deckAbelianization i
+      (Abelianization.of (FundamentalGroup.fromPath ⟦q⟧))))) = _
+  rw [deckAbelianization_loop, hg, AffineCyclicQuotient.abelianEquiv_translate,
+    abelianCoordinates_class, add_zero]
 
 end Center.Native.FinitePoint.MappingTori
 
