@@ -9,8 +9,19 @@ Model and effort: codex (xhigh). Base: `ab39a9df` on `seat/endpoint-factor`.
   All five source axiom probes and exact Challenge-shaped examples pass.
 - Done: focused build passed (9672 jobs), including the compiled W4W1 audit and the
   five endpoint probes. All 2656 axiom reports are within the allowed three.
-- In progress: after-closure measurements; the green implementation is ready to commit.
-- Next: commit the green implementation, run the standard checks, finish `ENDPOINT-FACTOR.md`.
+- Done: implementation committed as `2f94d058b3945b5086bcf4670ff365ea65fad538`.
+- Done: bare endpoint closure is 92841 constants (16327 fewer than 109168);
+  Hopf and Shared.Proof.LCP are both 0. Both guarded runs exited 0.
+- Done: compatibility-wrapper closure is 103200 constants, 0 from Hopf; guarded run exited 0.
+- Done: standard build (9844 jobs), solution chain (9586 jobs), and audits (9810 jobs).
+  The 487 standard-build, 1 solution-chain, and 7414 audit axiom reports are all within
+  `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`.
+- Done: census `ratchet PASS: 38 <= baseline 1648`; isolation greps empty; frozen paths
+  unchanged; all guarded Lake calls exited 0 without shared-package changes.
+- Done: complete results recorded in `ENDPOINT-FACTOR.md`; only this receipt and progress
+  report changed after implementation commit `2f94d058`.
+- In progress: nothing.
+- Next: nothing.
 - Blocked: nothing.
 
 ## P8: top integral homology

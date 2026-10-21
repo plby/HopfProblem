@@ -2,6 +2,7 @@
 
 Model and effort: codex (xhigh). Worktree: `/home/goblin/hopf-endpoint-factor`.
 Branch: `seat/endpoint-factor`. Base: `ab39a9df` (including the P8 derivation).
+Implementation commit: `2f94d058b3945b5086bcf4670ff365ea65fad538`.
 
 ## Inputs and proof
 
@@ -45,12 +46,29 @@ the formula `d₂ = ×p` in prescribed markings remains unproved.
 
 ## Closure measurements
 
-Baseline: **109168 constants, 0 from Hopf, 0 from Shared.Proof.LCP**.
-The after measurements are pending. All measurements use `scripts/closure_count.lean`, importing
-`W4W1.NativeCircuit`, once with prefix `Hopf` and once with `Shared.Proof.LCP`.
-The before measurement is the original `mathoverflow_1973_of_native` at `ab39a9df`.
-The after measurements cover the new bare theorem under both prefixes and the
-compatibility wrapper under `Hopf`.
+All measurements use `scripts/closure_count.lean`, importing `W4W1.NativeCircuit`.
+
+| Revision / root in `Center.Native` | Total constants | `Hopf` | `Shared.Proof.LCP` |
+|---|---:|---:|---:|
+| Before, `ab39a9df`: `mathoverflow_1973_of_native` | 109168 | 0 | 0 |
+| After, `2f94d058`: `mathoverflow_1973_of_native_homology` | 92841 | 0 | 0 |
+
+**Before/after: 109168 → 92841 constants, 16327 fewer; both required prefixes remain 0.**
+These measurements include the merged P8 derivation and supersede V03's older totals
+for this comparison. The compatibility wrapper `mathoverflow_1973_of_native` has
+**103200 constants, 0 from Hopf**. Its unchanged `Placeholders` parameter still contributes
+the page hypotheses' types to that closure, although its proof passes only `P.homology`.
+
+Reproduction (with the guarded environment described below):
+
+```text
+taskset -c 16-19 /home/goblin/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Hopf
+taskset -c 16-19 /home/goblin/seats/endpoint-factor/lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native_homology Shared.Proof.LCP
+```
+
+The before runs use the same commands with root `Center.Native.mathoverflow_1973_of_native`
+at `ab39a9df`. The after wrapper check also uses that root, with prefix `Hopf` (exit 0).
+Both before runs and both new bare-endpoint runs exited 0.
 These are proof-term dependency counts, not module-import counts. The existing module
 still imports the identification route, as required to keep all public statements in place.
 
@@ -72,7 +90,29 @@ with `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`, and
   The focused log has 2656 allowed axiom reports and no `sorryAx`.
 - All five existing `NativeCircuit` theorem statements are unchanged; the edits to
   `Carrier.lean` and `Placeholders.lean` are verified to be comment-only.
-- Standard builds, census, and final closure checks: pending.
+
+| Standard check (through the wrapper above) | Result |
+|---|---|
+| `build Lib Shared Center Center.Proof.AxiomAudit W4W1` | `Build completed successfully (9844 jobs).` |
+| `build Solution S6Shortcuts S6 Challenge` | `Build completed successfully (9586 jobs).` |
+| `build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` | `Build completed successfully (9810 jobs).` |
+| `python3 scripts/lib_stock_census.py --check` | `ratchet PASS: 38 <= baseline 1648` |
+| Isolation greps: Lib → Shared/Hopf/Center/W4W1; Shared → Hopf/Center; Center → Hopf | All empty |
+| Changed Lean source scan | No `axiom`, `sorry`, `opaque`, or `native_decide` stand-ins |
+| Frozen paths and all `Challenge.lean` files | Unchanged |
+| `git diff --check` | Passed |
+
+The standard build printed 487 axiom reports; the solution chain printed one; the four-module
+audit printed 7414. Every report is within `[propext, Classical.choice, Quot.sound]`, and
+none of these logs contains `sorryAx`. All guarded Lake invocations exited 0; no shared-package
+change was reported.
+
+Preserved logs: `baseline-build.log`, `closure-before.log`, `focused.log`, `standard-build.log`,
+`solution-chain.log`, `audits.log`, `census.log`, `isolation.log`, and
+`closure-after-{bare-Hopf,bare-LCP,wrapper-Hopf}.log` in the scratch directory above.
 
 `Challenge.lean`, the C-lane Challenge signatures, `Hopf/`, and `Shared/` are unchanged.
 The work supplies no unconditional native atlas and discharges neither P7 nor P9.
+
+No requested work remains. Nothing was pushed or merged. The pre-existing untracked
+`SEAT.md` is left uncommitted.
