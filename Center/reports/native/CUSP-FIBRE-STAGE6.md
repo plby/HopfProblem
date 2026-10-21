@@ -997,3 +997,36 @@ were finished to the state recorded here and committed with their boundaries. Tr
   `[propext, Classical.choice, Quot.sound]` (`scratch/b29.log`).
 - Commit: ec67b254.
 
+### B30 — N30, agreement with the native marking (PARTIAL, 4 of 6)
+
+- File: `Center/Native/CuspFibre/Collapse.lean` (new, legacy header; the ledger's imports),
+  imported from `Center.lean`.
+- Outputs (4, signatures verbatim): `nativeCollapse` (`nativeFibreEquiv ∘ collapse` under
+  `nativeModelHypotheses`), `nativeCollapse_transport` (`rfl`), `nativeMarkingInto` (the native collar
+  `collarTorus x 0 r`, continuous through `ToricCap.collar` on the mapping torus, of height norm `r`
+  by `norm_capHeight_collar`), `nativeMarkingInto_val` (`rfl`).
+- Deferred (not returned): `native_marked_homotopy`, `native_marked_tube_homotopy` — both are the
+  transport of N29's `collapse_marking_homotopic` (deferred) along `nativeCapEquiv` and
+  `native_marking`.
+- Focused check: `lake.sh build Center.Native.CuspFibre.Collapse` — `Build completed successfully
+  (9031 jobs)`, no warnings in the module; probe `scratch/probe_N30.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b30.log`).
+- Commit: 595c0976.
+
+### B31 — N31, actual specialization equals invariant collapse pullback (PARTIAL, 2 of 4)
+
+- File: `Lib/Geometry/Toric/A2/Specialization.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (2, signatures verbatim): `clemensToW` (the endpoint `R(1, ·)` of `clemensRetraction`,
+  landing in `W` by `endpoint` and `norm_eq_zero`), `clemensToW_endpoint` (`rfl`).
+- Deferred (not returned): `specialization_eq_collapse` (its statement names `polarFamily.bound`,
+  N28 deferred; the proof is (8) of P031 through N29's `collapse_marking_homotopic` and the
+  retraction homotopy) and `collapse_monodromy_fixed` (P032: the circuit homotopy
+  `marking_circuit_homotopic` (N03) transported through `specialization_eq_collapse`; the collapse
+  alone does not admit a direct monodromy homotopy since the shear `(z,y) ↦ (z, y + (-z₁, z₀))` has
+  no continuous scaling on the torus).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.Specialization` — `Build completed successfully
+  (8769 jobs)`, no warnings in the module; probe `scratch/probe_N31.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b31.log`).
+- Commit: bbcf4950.
+

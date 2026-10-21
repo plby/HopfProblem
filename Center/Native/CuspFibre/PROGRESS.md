@@ -107,6 +107,11 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
   `PolarFamily`; deferred: `polarFamily` (needs `positive_levelCollar`).
 - N29 `Lib/Geometry/Toric/A2/MarkedHomotopy.lean` — PARTIAL, 1 of 2 (commit ec67b254):
   `fibreIntoTube`; deferred: `collapse_marking_homotopic` (names `polarFamily.bound`).
+- N30 `Center/Native/CuspFibre/Collapse.lean` — PARTIAL, 4 of 6 (commit 595c0976):
+  `nativeCollapse`, `nativeCollapse_transport`, `nativeMarkingInto`, `nativeMarkingInto_val`;
+  deferred: `native_marked_homotopy`, `native_marked_tube_homotopy` (transport of N29's homotopy).
+- N31 `Lib/Geometry/Toric/A2/Specialization.lean` — PARTIAL, 2 of 4 (commit bbcf4950): `clemensToW`, `clemensToW_endpoint`;
+  deferred: `specialization_eq_collapse` (names `polarFamily.bound`), `collapse_monodromy_fixed`.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
