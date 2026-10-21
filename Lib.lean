@@ -771,6 +771,7 @@ import Lib.AlgebraicTopology.SingularHomology.PuncturedProjectivePlane
 import Lib.Geometry.Toric.A2.SurfaceHomology
 import Lib.Geometry.Toric.A2.BranchRows
 import Lib.Geometry.Toric.A2.GraphWinding
+import Lib.Geometry.Toric.A2.MixedCycles
 
 /-!
 # Reusable V10 Section 6 library
