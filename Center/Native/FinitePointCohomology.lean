@@ -1,0 +1,171 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.AlgebraicTopology.SingularCochains.IntegralRing
+import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Center.Native.FinitePointLattices
+
+/-!
+# The marked cohomology of the regular fibre `T⁴`
+
+The degree-one classes `γ, u, w, δ ∈ H¹(T⁴; ℤ)` dual to the coordinate circles, the classes
+`αᵢ, βᵢ, ηᵢ` adapted to the two finite cone points, their cup products `aᵢ, θᵢ, q, h, vol, ζᵢ`,
+and the relations between them that follow from the anticommutativity and the vanishing squares
+of degree-one classes.
+-/
+
+noncomputable section
+universe u v w
+open CategoryTheory
+attribute [local instance] Classical.propDecidable
+open scoped BigOperators Matrix
+open Center.Native.FinitePoint Center.Native.FinitePoint.Lattice
+open SingularIntegralCohomology
+
+namespace Center.Native.FinitePoint.Cohomology
+
+/-! ## The marked elements -/
+
+/-- The class `γ = χ_{e₀}^* e ∈ H¹(T⁴)` dual to the first coordinate circle. -/
+def gamma : Coh (torus 4) 1 :=
+  pullback (character (Pi.single 0 1)) 1 circleGenerator
+
+/-- The class `u = χ_{e₁}^* e ∈ H¹(T⁴)` dual to the second coordinate circle. -/
+def uClass : Coh (torus 4) 1 :=
+  pullback (character (Pi.single 1 1)) 1 circleGenerator
+
+/-- The class `w = χ_{e₂}^* e ∈ H¹(T⁴)` dual to the third coordinate circle. -/
+def wClass : Coh (torus 4) 1 :=
+  pullback (character (Pi.single 2 1)) 1 circleGenerator
+
+/-- The class `δ = χ_{e₃}^* e ∈ H¹(T⁴)` dual to the fourth coordinate circle. -/
+def delta : Coh (torus 4) 1 :=
+  pullback (character (Pi.single 3 1)) 1 circleGenerator
+
+/-- `α₁ = u - 2γ`, `α₂ = u - 3γ`. -/
+def alpha (i : Fin 2) : Coh (torus 4) 1 :=
+  uClass - (if i = 0 then (2 : ℤ) else 3) • gamma
+
+/-- `β₁ = w + 4γ`, `β₂ = w + 3γ`. -/
+def beta (i : Fin 2) : Coh (torus 4) 1 :=
+  wClass + (if i = 0 then (4 : ℤ) else 3) • gamma
+
+/-- `η₁ = 2u + w + 3δ`, `η₂ = u + w + 2δ`. -/
+def eta (i : Fin 2) : Coh (torus 4) 1 :=
+  if i = 0 then (2 : ℤ) • uClass + wClass + (3 : ℤ) • delta
+  else uClass + wClass + (2 : ℤ) • delta
+
+/-- `aᵢ = αᵢ ∪ βᵢ ∈ H²(T⁴)`. -/
+def a (i : Fin 2) : Coh (torus 4) 2 :=
+  cup (torus 4) 1 1 (alpha i) (beta i)
+
+/-- `θᵢ = aᵢ ∪ δ ∈ H³(T⁴)`. -/
+def theta (i : Fin 2) : Coh (torus 4) 3 :=
+  cup (torus 4) 2 1 (a i) delta
+
+/-- `q = u ∪ w + 6 γ ∪ δ ∈ H²(T⁴)`. -/
+def q : Coh (torus 4) 2 :=
+  cup (torus 4) 1 1 uClass wClass + (6 : ℤ) • cup (torus 4) 1 1 gamma delta
+
+/-- `h = γ ∪ u ∪ w ∈ H³(T⁴)`. -/
+def h : Coh (torus 4) 3 :=
+  cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 uClass wClass)
+
+/-- `vol = h ∪ δ = γ ∪ u ∪ w ∪ δ ∈ H⁴(T⁴)`. -/
+def volume : Coh (torus 4) 4 :=
+  cup (torus 4) 3 1 h delta
+
+/-- `ζᵢ = -(u ∪ w) ∪ δ + cᵢ (γ ∪ w) ∪ δ + dᵢ (γ ∪ u) ∪ δ` with `(c₁, d₁) = (2, 4)`,
+`(c₂, d₂) = (3, 3)`. -/
+def zeta (i : Fin 2) : Coh (torus 4) 3 :=
+  -cup (torus 4) 2 1 (cup (torus 4) 1 1 uClass wClass) delta +
+    (if i = 0 then (2 : ℤ) else 3) • cup (torus 4) 2 1 (cup (torus 4) 1 1 gamma wClass) delta +
+    (if i = 0 then (4 : ℤ) else 3) • cup (torus 4) 2 1 (cup (torus 4) 1 1 gamma uClass) delta
+
+/-- `tᵢ = -σᵢ γ`. -/
+def t (i : Fin 2) : Coh (torus 4) 1 :=
+  (-sign i) • gamma
+
+/-! ## Squares and anticommutation of the coordinate classes -/
+
+theorem gamma_eq : gamma = characterClass 4 (Pi.single 0 1) := rfl
+theorem uClass_eq : uClass = characterClass 4 (Pi.single 1 1) := rfl
+theorem wClass_eq : wClass = characterClass 4 (Pi.single 2 1) := rfl
+theorem delta_eq : delta = characterClass 4 (Pi.single 3 1) := rfl
+
+theorem cup_gamma_gamma : cup (torus 4) 1 1 gamma gamma = 0 := characterClass_sq 4 _
+theorem cup_uClass_uClass : cup (torus 4) 1 1 uClass uClass = 0 := characterClass_sq 4 _
+theorem cup_wClass_wClass : cup (torus 4) 1 1 wClass wClass = 0 := characterClass_sq 4 _
+theorem cup_delta_delta : cup (torus 4) 1 1 delta delta = 0 := characterClass_sq 4 _
+
+theorem cup_uClass_gamma : cup (torus 4) 1 1 uClass gamma = -cup (torus 4) 1 1 gamma uClass :=
+  characterClass_anticomm 4 _ _
+theorem cup_wClass_gamma : cup (torus 4) 1 1 wClass gamma = -cup (torus 4) 1 1 gamma wClass :=
+  characterClass_anticomm 4 _ _
+theorem cup_wClass_uClass : cup (torus 4) 1 1 wClass uClass = -cup (torus 4) 1 1 uClass wClass :=
+  characterClass_anticomm 4 _ _
+
+/-- Associativity of the cup product without the transport along `p + q + r = p + (q + r)`
+(the degrees are concrete numerals). -/
+theorem cup_assoc_cast (X : TopCat.{0}) (p q r : ℕ) (x : Coh X p) (y : Coh X q) (z : Coh X r) :
+    HEq (cup X (p+q) r (cup X p q x y) z) (cup X p (q+r) x (cup X q r y z)) :=
+  (cast_coh_heq X (Nat.add_assoc p q r) _).symm.trans (heq_of_eq (cup_assoc X p q r x y z))
+
+theorem cup_gamma_cup_gamma (x : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 gamma x) = 0 := by
+  have hh := cup_assoc_cast (torus 4) 1 1 1 gamma gamma x
+  rw [cup_gamma_gamma, map_zero, LinearMap.zero_apply] at hh
+  exact (eq_of_heq hh).symm
+
+/-! ## The cup markings -/
+
+/-- `η₁ = 2α₁ + β₁ + 3δ`. -/
+theorem eta_three : eta 0 = (2 : ℤ) • alpha 0 + beta 0 + (3 : ℤ) • delta := by
+  simp only [eta, alpha, beta, if_true]
+  module
+
+/-- `η₂ = α₂ + β₂ + 2δ`. -/
+theorem eta_four : eta 1 = alpha 1 + beta 1 + (2 : ℤ) • delta := by
+  simp only [eta, alpha, beta, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false]
+  module
+
+/-- `a₁ = q - 2 γ ∪ η₁`. -/
+theorem a_three : a 0 = q - (2 : ℤ) • cup (torus 4) 1 1 gamma (eta 0) := by
+  simp only [a, q, alpha, beta, eta, if_true, map_add, map_sub, map_smul,
+    LinearMap.sub_apply, LinearMap.smul_apply, cup_uClass_gamma, cup_gamma_gamma]
+  module
+
+/-- `a₂ = q - 3 γ ∪ η₂`. -/
+theorem a_four : a 1 = q - (3 : ℤ) • cup (torus 4) 1 1 gamma (eta 1) := by
+  simp only [a, q, alpha, beta, eta, Fin.one_eq_zero_iff, OfNat.ofNat_ne_one, if_false, map_add,
+    map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
+    cup_uClass_gamma, cup_gamma_gamma]
+  module
+
+/-- `θᵢ = -ζᵢ`. -/
+theorem theta_zeta (i : Fin 2) : theta i = -zeta i := by
+  simp only [theta, zeta, a, alpha, beta, map_add, map_sub, map_smul, map_neg, LinearMap.add_apply,
+    LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.neg_apply, cup_uClass_gamma,
+    cup_gamma_gamma, map_zero, LinearMap.zero_apply]
+  module
+
+/-- `γ ∪ aᵢ = h`. -/
+theorem gamma_a (i : Fin 2) : cup (torus 4) 1 2 gamma (a i) = h := by
+  simp only [h, a, alpha, beta, map_add, map_sub, map_smul,
+    LinearMap.sub_apply, LinearMap.smul_apply, cup_uClass_gamma, cup_gamma_gamma, map_zero,
+    map_neg, cup_gamma_cup_gamma]
+  module
+
+/-- `γ ∪ θᵢ = vol`. -/
+theorem gamma_theta (i : Fin 2) : cup (torus 4) 1 3 gamma (theta i) = volume := by
+  have hh := cup_assoc_cast (torus 4) 1 2 1 gamma (a i) delta
+  rw [gamma_a] at hh
+  exact (eq_of_heq hh).symm
+
+/-- `tᵢ = -σᵢ γ`. -/
+theorem t_gamma (i : Fin 2) : t i = (-sign i) • gamma :=
+  rfl
+
+end Center.Native.FinitePoint.Cohomology
