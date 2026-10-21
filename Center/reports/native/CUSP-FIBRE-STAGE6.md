@@ -1030,3 +1030,75 @@ were finished to the state recorded here and committed with their boundaries. Tr
   `[propext, Classical.choice, Quot.sound]` (`scratch/b31.log`).
 - Commit: bbcf4950.
 
+### B38 — N38, unimodular specialization for the standard model (PARTIAL, 7 of 12)
+
+- File: `Lib/Geometry/Toric/A2/IntegralSpecialization.lean` (new, legacy header; the ledger's
+  imports), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim): `torusHomologyExteriorCoordinates` (degree `0`: the augmentation
+  `connectedHomologyZeroEquiv`; `1`: `(coordinateH1Equiv 4).symm`; `2`, `3`: the exterior
+  coordinates; `4`: `productTorusHomologyEquiv 4 4`), `torusHomologyExteriorCoordinates_one`,
+  `_two`, `_three` (`rfl`), `_four` (`productTorusHomologyEquiv_topClass`), `torusExteriorCoordinates`
+  (the dual coordinates `dualCoords` of the homology coordinates through the UCT evaluation
+  `torusEvaluationEquiv`, `torusEvaluationZero`, as for `fibreCohomologyCoordinates` in N17),
+  `torusExteriorCoordinates_evaluation` (`dualCoords_spec` in each degree).
+- Deferred (not returned): `torusExteriorCoordinates_zero` (the degree-zero coordinate is the
+  evaluation on the point class; relating it to `zeroCohomologyValue` needs the comparison of
+  `uct_zero`'s evaluation with `zeroCochainEvaluate`), `torusExteriorCoordinates_monodromy` (degrees
+  `1`–`3` follow from `coordinateH1_matrix_natural`, `coordinateTorusH2Coordinates_matrix`,
+  `coordinateTorusH3Coordinates_matrix` and `uliftIntCohomologyEvaluation_natural` with
+  `monodromy b = (∧ᵇ M₀⁻¹)ᵀ`; degree `4` needs the determinant action on the top class, degree `0`
+  the naturality of the point value), `specializationIso`, `specializationIso_eq_pullback`,
+  `specialization_dual_matrix` (P039: injectivity with primitive image from the split surjectivity
+  of N36's `collapseHomologySection_rightInverse`, the image in the fixed lattice from N31's
+  `collapse_monodromy_fixed`, equality of ranks from N37; all three predecessors deferred).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.IntegralSpecialization` — `Build completed
+  successfully (8946 jobs)`, no warnings in the module; probe `scratch/probe_N38.lean` (7 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b38.log`).
+- Commit: 69ea9191.
+
+### Repair — duplicate helper name between N20 and N22
+
+- The full `Lib` build (`build Lib Shared Center Center.Proof.AxiomAudit W4W1`) failed at
+  `Lib.lean`: `import Lib.Geometry.Toric.A2.SurfaceHomology failed, environment already contains
+  'Geometry.Toric.A2.shrinkFactor.eq_1' from Lib.Topology.Homotopy.NormalCrossingCollapse`. The
+  B20 module (second seat) had a private-use helper `shrinkFactor` (the collar scaling factor of
+  the coordinate points) with the same name as N22's `shrinkFactor`; the focused checks of B20
+  never imported both. The helper is renamed `collarShrinkFactor` in `SurfaceHomology.lean` (ten
+  occurrences; not a ledger output; no statement changed). A scan of all modules in the namespace
+  `Geometry.Toric.A2` found no other duplicate top-level name.
+
+## Standard checks (continuation of the second seat, head 908c7b0b plus this docs commit)
+
+All Lake commands through `/home/goblin/seats/stage6-cusp-fibre-2/lake.sh` with the git
+environment triple; the package-checkout guard reported no change.
+
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9806 jobs)`
+  (`scratch/std2.log`, after the `collarShrinkFactor` repair; the first run `scratch/std1.log`
+  failed on the duplicate name recorded above). Center audit: 443 probes, all within
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- `build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9560 jobs)`
+  (`scratch/std3.log`).
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit`: `Build completed successfully (9526 jobs)`;
+  4438 probes, all within `[propext, Classical.choice, Quot.sound]`, no `sorryAx`
+  (`scratch/std3.log`). The audit files were not extended by the second seat (its B07–B21 and
+  the continuation's B26–B31, B33–B36, B38 outputs are probed by the per-boundary
+  `scratch/probe_Nxx.lean` files, logs `scratch/bxx.log`).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps for `Lib/` (no `Hopf`/`Shared`/`Center`/`W4W1`), `Shared/` (no `Hopf`/`Center`),
+  `Center/` (no `Hopf`): empty. Forbidden-declaration grep (`sorry`, `axiom`, `native_decide`,
+  `opaque`) over `Lib/Geometry/Toric/A2/`, `Lib/Geometry/Manifold/Collar/CornerLevel.lean` and
+  `Center/Native/CuspFibre/`: empty. `git diff --check`: empty.
+- `env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Hopf`:
+  `closure of Center.Native.mathoverflow_1973_of_native: 108600 constants, 0 from modules with prefix Hopf`.
+
+## Summary (continuation of the second seat)
+
+- Model: Claude Fable 5.1 (effort high), resumed from 85e9d38a.
+- Boundaries with new green commits (all PARTIAL): B33 (4/5, 2266d5fd), B34 (3/4, d62fe5ee),
+  B35 (4/5, 772f2fd7), B36 (7/9, ebf909c3), B26 (18/21, d2bf3adb), B27 (17/19, 7a0f02a9),
+  B28 (9/10, f48d0eff), B29 (1/2, ec67b254), B30 (4/6, 595c0976), B31 (2/4, bbcf4950),
+  B38 (7/12, 69ea9191); repair 908c7b0b (`collarShrinkFactor`).
+- Returns: none new (the B08 return of the second seat stands; N47's amendment is re-frozen, GO).
+- Not started: B39 (CF2; every output needs a deferred predecessor: `collapseMatrix_formula` of
+  N35 and `specializationIso` of N38), B48, B49, B50, B52; the rest of B32 and B47.
+- CF2 remains registered in `Center/Native/CuspFibre/PLACEHOLDERS.md` (N39 not proved).

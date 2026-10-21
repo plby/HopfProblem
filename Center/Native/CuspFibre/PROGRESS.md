@@ -112,6 +112,22 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
   deferred: `native_marked_homotopy`, `native_marked_tube_homotopy` (transport of N29's homotopy).
 - N31 `Lib/Geometry/Toric/A2/Specialization.lean` — PARTIAL, 2 of 4 (commit bbcf4950): `clemensToW`, `clemensToW_endpoint`;
   deferred: `specialization_eq_collapse` (names `polarFamily.bound`), `collapse_monodromy_fixed`.
+- N38 `Lib/Geometry/Toric/A2/IntegralSpecialization.lean` — PARTIAL, 7 of 12 (commit 69ea9191):
+  `torusHomologyExteriorCoordinates` (+ `_one`, `_two`, `_three`, `_four`), `torusExteriorCoordinates`,
+  `torusExteriorCoordinates_evaluation`; deferred: `torusExteriorCoordinates_zero`,
+  `torusExteriorCoordinates_monodromy`, `specializationIso`, `specializationIso_eq_pullback`,
+  `specialization_dual_matrix`.
+- N39 (CF2): not started; every output needs a deferred predecessor (`nativeDegreeTwoCollapse`
+  needs `collapseMatrix_formula` (N35) for its `collapse_formula` field, `nativeSpecialization`
+  needs `specializationIso` (N38)).
+- Repair 908c7b0b: the B20 helper `shrinkFactor` of `SurfaceHomology.lean` clashed with N22's
+  `shrinkFactor` when all of `Lib` is imported; renamed `collarShrinkFactor` (no statement changed).
+
+Standard checks at 908c7b0b (continuation): `build Lib Shared Center Center.Proof.AxiomAudit W4W1`
+9806 jobs green (Center audit 443 probes standard, no `sorryAx`); `build Solution S6Shortcuts S6
+Challenge` 9560 jobs; `build Lib.AxiomAudit Shared.Proof.AxiomAudit` 9526 jobs, 4438 probes
+standard; census `ratchet PASS: 38 <= baseline 1648`; isolation and forbidden-declaration greps
+empty; closure count `108600 constants, 0 from modules with prefix Hopf`.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
@@ -161,13 +177,20 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
 - The path to CF2 does not use N08 by name: N09 (`Normalization.lean`; the outputs used later are
   `normalization`, `doubleLocus`, `D`, `doubleSphere`, `tripleP`, `tripleQ`), N10, N11, N12, …,
   N17, N26–N31, N32 (rest), N33–N36, N38, N39; N47 (amended), N48 when reached.
-- State after B36: the open boundaries are N26 (`PositivePart.lean`, 21 outputs: manifold with
-  corners on the positive part, the inward corner field), N27 (`Lib/Geometry/Manifold/Collar/
-  CornerLevel.lean`, flows of inward fields), N28 (`PolarFamily.lean`), N29 (`MarkedHomotopy.lean`),
-  N30 (`Center/Native/CuspFibre/Collapse.lean`), N31 (`Specialization.lean`), the rest of N32, N38
-  (`IntegralSpecialization.lean`), N39 (CF2), N47, N48, N49, N50, N52 — in that order as the
-  dependencies allow. N26–N31 are a chain (each needs the previous); N38 needs N31, N32, N36 (the
-  deferred `_rightInverse`), N37; N39 needs N30 and N38.
+- State after B38: every boundary of the packet except B39, B48, B49, B50, B52 has a green module
+  with its statable outputs; what remains is the deferred content listed per node above and in the
+  receipt. The two chains that lead to CF2 (N39):
+  (i) the collar chain `positiveCharts`/`positive_smooth`/`positiveInwardField` (N26) ⇒
+  `firstHitCollar_of_inward`, `positive_levelCollar` (N27) ⇒ `polarFamily` (N28) ⇒
+  `collapse_marking_homotopic` (N29) ⇒ `native_marked_homotopy`, `native_marked_tube_homotopy`
+  (N30) and `specialization_eq_collapse`, `collapse_monodromy_fixed` (N31);
+  (ii) the degree-two chain `mixedCycle_collapse` (N34) ⇒ `collapseMatrix_formula` (N35) ⇒
+  `nativeDegreeTwoCollapse` (N39), together with `collapseHomologySection_rightInverse` and
+  `baseCrossProduct_relative` (N36), `torusExteriorCoordinates_monodromy`, `_zero` and
+  `specializationIso` (N38) ⇒ `nativeSpecialization` (N39).
+  The sheaf side (rest of N32, N47, N48, N49, N50, N52) is independent of both chains except that
+  N49/N50 name N38's `specializationIso`/`torusExteriorCoordinates` and N31's `clemensToW`
+  (available).
 - The deferred items that block the degree-two computation, in dependency order:
   `polygonChain_baseClass` (N12) ⇒ `baseClass_coordinates` (N17); `thetaHomologyCoordinates` (N15)
   ⇒ `theta_inclusion_period` (N33) ⇒ degree one of `collapseHomologySection_rightInverse` (N36);
