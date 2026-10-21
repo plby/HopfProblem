@@ -775,6 +775,7 @@ import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
 import Lib.AlgebraicTopology.CellularCohomology.SubdividedCircle
 import Lib.Geometry.Convex.PolytopeRadial
 import Lib.AlgebraicTopology.CellularCohomology.PolyhedralSubdivision
+import Lib.Algebra.Homology.CyclicCochainCone
 
 /-!
 # Reusable V10 Section 6 library
