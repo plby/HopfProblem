@@ -96,6 +96,10 @@ import Center.Native.BaseAgreement
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
 import Center.Native.TorusCohomologyRing
+import Center.Native.Complex.OpenCenter
+import Center.Native.Complex.ToricCap
+import Center.Native.Complex.ClosedCenter
+import Center.Native.Complex.FinitePointCharts
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1256,3 +1260,58 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.paperMarking_a₁
 #check @Center.Native.paperMarking_a₂
 #print axioms Center.Native.paperMarking_a₂
+
+
+/-! ## `Center.Native.Complex.OpenCenter` -/
+
+#check @Center.Native.Complex.openAtlas
+#print axioms Center.Native.Complex.openAtlas
+#check @Center.Native.Complex.open_isManifold
+#print axioms Center.Native.Complex.open_isManifold
+
+/-! ## `Center.Native.Complex.ToricCap` -/
+
+#check @Center.Native.Complex.toricThreefold_isManifold
+#print axioms Center.Native.Complex.toricThreefold_isManifold
+#check @Center.Native.Complex.toricDeck_holomorphic
+#print axioms Center.Native.Complex.toricDeck_holomorphic
+#check @Center.Native.Complex.toricTube_isManifold
+#print axioms Center.Native.Complex.toricTube_isManifold
+#check @Center.Native.Complex.toricTube_action_holomorphic
+#print axioms Center.Native.Complex.toricTube_action_holomorphic
+#check @Center.Native.Complex.toricCap_isManifold
+#print axioms Center.Native.Complex.toricCap_isManifold
+#check @Center.Native.Complex.capAtlas
+#print axioms Center.Native.Complex.capAtlas
+#check @Center.Native.Complex.cap_isManifold
+#print axioms Center.Native.Complex.cap_isManifold
+
+/-! ## `Center.Native.Complex.ClosedCenter` -/
+
+#check @Center.Native.Complex.closedAtlas
+#print axioms Center.Native.Complex.closedAtlas
+#check @Center.Native.Complex.closed_isManifold
+#print axioms Center.Native.Complex.closed_isManifold
+#check @Center.Native.Complex.analyticRealization
+#print axioms Center.Native.Complex.analyticRealization
+#check @Center.Native.Complex.analyticRealization_chartedSpace
+#print axioms Center.Native.Complex.analyticRealization_chartedSpace
+#check @Center.Native.Complex.projection_holomorphic
+#print axioms Center.Native.Complex.projection_holomorphic
+
+/-! ## `Center.Native.Complex.FinitePointCharts` -/
+
+#check @Center.Native.Complex.finitePoint_torus_free
+#print axioms Center.Native.Complex.finitePoint_torus_free
+#check @Center.Native.Complex.finitePoint_family_free
+#print axioms Center.Native.Complex.finitePoint_family_free
+#check @Center.Native.Complex.finiteQuotientAtlas
+#print axioms Center.Native.Complex.finiteQuotientAtlas
+#check @Center.Native.Complex.finiteNeighborhoodAtlas
+#print axioms Center.Native.Complex.finiteNeighborhoodAtlas
+#check @Center.Native.Complex.finiteFamily_quotient
+#print axioms Center.Native.Complex.finiteFamily_quotient
+#check @Center.Native.Complex.finiteNeighborhood_isManifold
+#print axioms Center.Native.Complex.finiteNeighborhood_isManifold
+#check @Center.Native.Complex.finiteNeighborhood_atlas_unique
+#print axioms Center.Native.Complex.finiteNeighborhood_atlas_unique

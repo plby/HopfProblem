@@ -9371,6 +9371,208 @@ is an evidence command rather than library content.
 #print axioms contDiffAt_zpow_complex
 #check @contDiff_ofReal_comp
 #print axioms contDiff_ofReal_comp
+#check @ComplexManifold.holomorphic_id
+#print axioms ComplexManifold.holomorphic_id
+#check @ComplexManifold.holomorphic_comp
+#print axioms ComplexManifold.holomorphic_comp
+#check @ComplexManifold.holomorphic_local
+#print axioms ComplexManifold.holomorphic_local
+#check @ComplexManifold.contDiffOn_infty_of_one
+#print axioms ComplexManifold.contDiffOn_infty_of_one
+
+
+/-! ## `Lib.Geometry.Complex.Atlas` -/
+
+#check @ComplexManifold.maxAtlas
+#print axioms ComplexManifold.maxAtlas
+#check @ComplexManifold.crossCompatible
+#print axioms ComplexManifold.crossCompatible
+#check @ComplexManifold.maxAtlas_eq_iff
+#print axioms ComplexManifold.maxAtlas_eq_iff
+#check @ComplexManifold.identity_structomorph_iff
+#print axioms ComplexManifold.identity_structomorph_iff
+#check @ComplexManifold.open_inclusion
+#print axioms ComplexManifold.open_inclusion
+#check @ComplexManifold.holomorphic_into_open_iff
+#print axioms ComplexManifold.holomorphic_into_open_iff
+#check @ComplexManifold.holomorphic_on_open_iff
+#print axioms ComplexManifold.holomorphic_on_open_iff
+#check @ComplexManifold.open_restriction_maxAtlas_eq
+#print axioms ComplexManifold.open_restriction_maxAtlas_eq
+#check @ComplexManifold.open_restriction_trans
+#print axioms ComplexManifold.open_restriction_trans
+#check @ComplexManifold.transport_biholomorph
+#print axioms ComplexManifold.transport_biholomorph
+#check @ComplexManifold.transport_comp
+#print axioms ComplexManifold.transport_comp
+#check @ComplexManifold.modelChange
+#print axioms ComplexManifold.modelChange
+#check @ComplexManifold.modelChange_isManifold
+#print axioms ComplexManifold.modelChange_isManifold
+#check @ComplexManifold.modelChange_identity
+#print axioms ComplexManifold.modelChange_identity
+#check @ComplexManifold.modelChange_atlas
+#print axioms ComplexManifold.modelChange_atlas
+#check @ComplexManifold.transport_unique
+#print axioms ComplexManifold.transport_unique
+#check @ComplexManifold.transport_refl
+#print axioms ComplexManifold.transport_refl
+#check @ComplexManifold.transport_open
+#print axioms ComplexManifold.transport_open
+#check @ComplexManifold.modelChange_chartAt
+#print axioms ComplexManifold.modelChange_chartAt
+#check @ComplexManifold.coverAtlas
+#print axioms ComplexManifold.coverAtlas
+#check @ComplexManifold.coverAtlas_isManifold
+#print axioms ComplexManifold.coverAtlas_isManifold
+#check @ComplexManifold.coverAtlas_unique
+#print axioms ComplexManifold.coverAtlas_unique
+#check @ComplexManifold.coverAtlas_secondCountable
+#print axioms ComplexManifold.coverAtlas_secondCountable
+#check @ComplexManifold.holomorphic_iff_on_openCover
+#print axioms ComplexManifold.holomorphic_iff_on_openCover
+#check @ComplexManifold.glue_maps_openCover
+#print axioms ComplexManifold.glue_maps_openCover
+#check @ComplexManifold.compare_presentations
+#print axioms ComplexManifold.compare_presentations
+#check @ComplexManifold.openEmbeddingCoverAtlas
+#print axioms ComplexManifold.openEmbeddingCoverAtlas
+#check @ComplexManifold.openEmbeddingCover_isManifold
+#print axioms ComplexManifold.openEmbeddingCover_isManifold
+
+
+/-! ## `Lib.Topology.Covering.Quotient (complex quotient topology)` -/
+
+#check @ComplexManifold.disjoint_sheets
+#print axioms ComplexManifold.disjoint_sheets
+#check @ComplexManifold.free_proper_cover
+#print axioms ComplexManifold.free_proper_cover
+#check @ComplexManifold.free_proper_quotient_topology
+#print axioms ComplexManifold.free_proper_quotient_topology
+#check @ComplexManifold.lifts_eventuallyEq
+#print axioms ComplexManifold.lifts_eventuallyEq
+#check @ComplexManifold.orbit_lifts_eventually_smul
+#print axioms ComplexManifold.orbit_lifts_eventually_smul
+
+
+/-! ## `Lib.Geometry.Complex.Quotient` -/
+
+#check @ComplexManifold.quotient_isManifold
+#print axioms ComplexManifold.quotient_isManifold
+#check @ComplexManifold.quotient_atlas_unique
+#print axioms ComplexManifold.quotient_atlas_unique
+#check @ComplexManifold.quotientSheet
+#print axioms ComplexManifold.quotientSheet
+#check @ComplexManifold.quotientSheet_representation
+#print axioms ComplexManifold.quotientSheet_representation
+#check @ComplexManifold.holomorphic_quotient_iff
+#print axioms ComplexManifold.holomorphic_quotient_iff
+#check @ComplexManifold.holomorphic_quotient_on_iff
+#print axioms ComplexManifold.holomorphic_quotient_on_iff
+#check @ComplexManifold.holomorphic_lift
+#print axioms ComplexManifold.holomorphic_lift
+#check @ComplexManifold.holomorphic_descent
+#print axioms ComplexManifold.holomorphic_descent
+#check @ComplexManifold.quotient_restriction
+#print axioms ComplexManifold.quotient_restriction
+#check @ComplexManifold.quotient_comparison
+#print axioms ComplexManifold.quotient_comparison
+#check @ComplexManifold.orbitHomeomorph
+#print axioms ComplexManifold.orbitHomeomorph
+#check @ComplexManifold.orbitHomeomorph_mk
+#print axioms ComplexManifold.orbitHomeomorph_mk
+#check @ComplexManifold.fixedCarrier_cover
+#print axioms ComplexManifold.fixedCarrier_cover
+#check @ComplexManifold.fixedCarrier_holomorphic
+#print axioms ComplexManifold.fixedCarrier_holomorphic
+
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding (complex gluing topology)` -/
+
+#check @ComplexManifold.glue_t2_iff_graph_closed
+#print axioms ComplexManifold.glue_t2_iff_graph_closed
+#check @ComplexManifold.glue_separated_iff_graph_closed
+#print axioms ComplexManifold.glue_separated_iff_graph_closed
+#check @ComplexManifold.emptyGlueHomeomorph
+#print axioms ComplexManifold.emptyGlueHomeomorph
+#check @ComplexManifold.emptyGlueHomeomorph_inl
+#print axioms ComplexManifold.emptyGlueHomeomorph_inl
+#check @ComplexManifold.emptyGlueHomeomorph_inr
+#print axioms ComplexManifold.emptyGlueHomeomorph_inr
+
+
+/-! ## `Lib.Geometry.Complex.Gluing` -/
+
+#check @ComplexManifold.glueAtlas
+#print axioms ComplexManifold.glueAtlas
+#check @ComplexManifold.overlapHolomorphic
+#print axioms ComplexManifold.overlapHolomorphic
+#check @ComplexManifold.holomorphic_gluing
+#print axioms ComplexManifold.holomorphic_gluing
+#check @ComplexManifold.overlapHolomorphic_iff
+#print axioms ComplexManifold.overlapHolomorphic_iff
+#check @ComplexManifold.glueAtlas_nonempty
+#print axioms ComplexManifold.glueAtlas_nonempty
+#check @ComplexManifold.holomorphic_glue_iff
+#print axioms ComplexManifold.holomorphic_glue_iff
+#check @ComplexManifold.holomorphic_glue_lift
+#print axioms ComplexManifold.holomorphic_glue_lift
+#check @ComplexManifold.glueDiffeomorph
+#print axioms ComplexManifold.glueDiffeomorph
+#check @ComplexManifold.glueAtlas_unique
+#print axioms ComplexManifold.glueAtlas_unique
+
+
+/-! ## `Lib.Geometry.Complex.FiniteQuotient` -/
+
+#check @ComplexManifold.finite_holomorphic_quotient
+#print axioms ComplexManifold.finite_holomorphic_quotient
+#check @ComplexManifold.cyclicAction
+#print axioms ComplexManifold.cyclicAction
+#check @ComplexManifold.cyclicAction_smul
+#print axioms ComplexManifold.cyclicAction_smul
+#check @ComplexManifold.cyclicAction_free
+#print axioms ComplexManifold.cyclicAction_free
+#check @ComplexManifold.cyclic_holomorphic_quotient
+#print axioms ComplexManifold.cyclic_holomorphic_quotient
+#check @ComplexManifold.cyclicAction_holomorphic
+#print axioms ComplexManifold.cyclicAction_holomorphic
+#check @ComplexManifold.cyclic_base_descent
+#print axioms ComplexManifold.cyclic_base_descent
+#check @ComplexManifold.base_coordinate_power
+#print axioms ComplexManifold.base_coordinate_power
+
+
+/-! ## `Lib.Geometry.Complex.AffineLattice` -/
+
+#check @ComplexManifold.lattice_extensions
+#print axioms ComplexManifold.lattice_extensions
+#check @ComplexManifold.lattice_extension_identities
+#print axioms ComplexManifold.lattice_extension_identities
+#check @ComplexManifold.affineLatticeHomeomorph
+#print axioms ComplexManifold.affineLatticeHomeomorph
+#check @ComplexManifold.affineLatticeHomeomorph_apply
+#print axioms ComplexManifold.affineLatticeHomeomorph_apply
+#check @ComplexManifold.affineLatticeHomeomorph_symm_apply
+#print axioms ComplexManifold.affineLatticeHomeomorph_symm_apply
+#check @ComplexManifold.affineLattice_iterate
+#print axioms ComplexManifold.affineLattice_iterate
+#check @ComplexManifold.affineLattice_period
+#print axioms ComplexManifold.affineLattice_period
+#check @ComplexManifold.affine_coprime_free
+#print axioms ComplexManifold.affine_coprime_free
+
+
+/-! ## `Lib.Geometry.Complex.Real` -/
+
+#check @ComplexManifold.induced_real_isManifold
+#print axioms ComplexManifold.induced_real_isManifold
+#check @ComplexManifold.real_quotient_comparison
+#print axioms ComplexManifold.real_quotient_comparison
+#check @ComplexManifold.real_gluing_comparison
+#print axioms ComplexManifold.real_gluing_comparison
+#check @ComplexManifold.real_transport_iff
+#print axioms ComplexManifold.real_transport_iff
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
