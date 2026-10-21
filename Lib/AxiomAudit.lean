@@ -9371,6 +9371,14 @@ is an evidence command rather than library content.
 #print axioms contDiffAt_zpow_complex
 #check @contDiff_ofReal_comp
 #print axioms contDiff_ofReal_comp
+#check @ComplexManifold.holomorphic_id
+#print axioms ComplexManifold.holomorphic_id
+#check @ComplexManifold.holomorphic_comp
+#print axioms ComplexManifold.holomorphic_comp
+#check @ComplexManifold.holomorphic_local
+#print axioms ComplexManifold.holomorphic_local
+#check @ComplexManifold.contDiffOn_infty_of_one
+#print axioms ComplexManifold.contDiffOn_infty_of_one
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
