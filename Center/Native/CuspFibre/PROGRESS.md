@@ -83,6 +83,20 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   `doubleGlobalCoordinates`, `tripleGlobalCoordinates`, `branchZero_actual`, the two `_value` theorems)
   and `branchTwo_actual` (needs the classes of the three non-exceptional boundary curves in N20's basis).
 
+Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; trailer
+`Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`):
+- N33 `Lib/Geometry/Toric/A2/GraphWinding.lean` — PARTIAL, 4 of 5 (commit 2266d5fd); deferred:
+  `theta_inclusion_period` (names N15's deferred `thetaHomologyCoordinates`).
+- N34 `Lib/Geometry/Toric/A2/MixedCycles.lean` — PARTIAL, 3 of 4 (commit d62fe5ee);
+  `angular_two_killed` proved by the homotopy `collapse_angularIncl_homotopic` (base point moved
+  to the vertex `vertexPt 5`, torus-fixed); deferred: `mixedCycle_collapse` (the formula (12)).
+- N35 `Lib/Geometry/Toric/A2/CollapseMatrix.lean` — PARTIAL, 4 of 5 (commit 772f2fd7); deferred:
+  `collapseMatrix_formula` (needs `mixedCycle_collapse` and `baseClass_coordinates`).
+- N36 `Lib/Geometry/Toric/A2/HomologySurjectivity.lean` — PARTIAL, 7 of 9 (commit ebf909c3):
+  `collapse_degree_zero`, `collapse_degree_one`, the section `collapseHomologySection` in all
+  degrees, `_three`, `_four`, `baseCrossAssembly`, `baseCrossProduct`; deferred:
+  `collapseHomologySection_rightInverse`, `baseCrossProduct_relative`.
+
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
   4c5b773d, d2bd600c, feba71bd, 72c4e498; helpers listed in the receipt). Missing:
@@ -131,6 +145,18 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
 - The path to CF2 does not use N08 by name: N09 (`Normalization.lean`; the outputs used later are
   `normalization`, `doubleLocus`, `D`, `doubleSphere`, `tripleP`, `tripleQ`), N10, N11, N12, …,
   N17, N26–N31, N32 (rest), N33–N36, N38, N39; N47 (amended), N48 when reached.
+- State after B36: the open boundaries are N26 (`PositivePart.lean`, 21 outputs: manifold with
+  corners on the positive part, the inward corner field), N27 (`Lib/Geometry/Manifold/Collar/
+  CornerLevel.lean`, flows of inward fields), N28 (`PolarFamily.lean`), N29 (`MarkedHomotopy.lean`),
+  N30 (`Center/Native/CuspFibre/Collapse.lean`), N31 (`Specialization.lean`), the rest of N32, N38
+  (`IntegralSpecialization.lean`), N39 (CF2), N47, N48, N49, N50, N52 — in that order as the
+  dependencies allow. N26–N31 are a chain (each needs the previous); N38 needs N31, N32, N36 (the
+  deferred `_rightInverse`), N37; N39 needs N30 and N38.
+- The deferred items that block the degree-two computation, in dependency order:
+  `polygonChain_baseClass` (N12) ⇒ `baseClass_coordinates` (N17); `thetaHomologyCoordinates` (N15)
+  ⇒ `theta_inclusion_period` (N33) ⇒ degree one of `collapseHomologySection_rightInverse` (N36);
+  `mixedCycle_collapse` (N34) ⇒ `collapseMatrix_formula` (N35) ⇒ degree two of the same;
+  `baseCrossProduct_relative` (N36) ⇒ degrees three and four.
 
 ## Next (first seat's plan, kept for reference)
 - N47 keystone (`allDegreeComparison_zero_value`) and the degree-zero naturality, then the rest

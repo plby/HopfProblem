@@ -845,3 +845,84 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   is checked by its two defining equations), `#print axioms` within the standard axioms
   (`scratch/b21.log`).
 
+### Continuation of the second seat (Claude Fable 5.1, effort: high)
+
+The seat was resumed by a fresh agent (model Claude Fable 5.1, effort high) from the branch at
+85e9d38a (B21 partial). The ledger hash re-verified: `0cfc9b00…` (the re-frozen N47 amendment,
+GO). Three untracked files were in flight at the cut-off: the N33, N34 and N35 modules below; they
+were finished to the state recorded here and committed with their boundaries. Trailer from here on:
+`Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>`.
+
+### B33 — N33, oriented edge displacements and graph winding (PARTIAL, 4 of 5)
+
+- File: `Lib/Geometry/Toric/A2/GraphWinding.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (4, signatures verbatim): `edgeDisplacement`, `thetaCharacter`, `graph_period`,
+  `graph_marking_coefficients` (both by `Fin.sum_univ_three` and `linarith`/`ring`).
+- Deferred (not returned): `theta_inclusion_period`; its statement names `thetaHomologyCoordinates`,
+  the deferred output of N15 (B15).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.GraphWinding` — `Build completed successfully
+  (8861 jobs)`, no warnings in the module; probe `scratch/probe_N33.lean` (4 statements
+  re-elaborated), `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`thetaCharacter`:
+  `[propext]`) (`scratch/b33.log`).
+- Commit: 2266d5fd.
+
+### B34 — N34, the mixed-cycle formula (PARTIAL, 3 of 4)
+
+- File: `Lib/Geometry/Toric/A2/MixedCycles.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (3, signatures verbatim): `mixedCycle`, `doubleClass`, `angular_two_killed`. The last:
+  `collapse ∘ angularIncl` is homotopic to the constant map at `normalization (vertexPt 5)` by the
+  homotopy `(t, y) ↦ collapse (productF (π(t · baseCoord v), y))`, `v` the vertex of the fifth cone
+  as a positive point (`vertexPt_mem_positiveSurface`); at `t = 1` it is `polarQ (v, y) = ν(y·v) = ν(v)`
+  since the vertex is torus-fixed (`torusAct_vertexPt`). Then `singularHomologyMap_comp`,
+  `homotopic_homologyMap` and `singularHomologyMap_const_eq_zero` (degree `2 ≠ 0`).
+- Deferred (not returned; size, no obstacle found in the statement): `mixedCycle_collapse`, the
+  formula `c_*(β ⊗ v) = ∑ θ_k(B₀β) θ_k(v) [D_k]` (P035: replace the base loop by its graph cycle,
+  degree `θ_k(v)` of the angular quotient over the `k`-th edge, computed in `H₂(D, {P,Q})`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.MixedCycles` — `Build completed successfully
+  (8860 jobs)`, no warnings in the module; probe `scratch/probe_N34.lean` (3 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b34.log`).
+- Commit: d62fe5ee.
+
+### B35 — N35, the six-column matrix and integral section (PARTIAL, 4 of 5)
+
+- File: `Lib/Geometry/Toric/A2/CollapseMatrix.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (4, signatures verbatim with the `by sorry` proof holes filled): `collapseMatrix`,
+  `collapseSection`, `collapseMatrix_section`, `mixed_minor`.
+- Deferred (not returned): `collapseMatrix_formula` — needs `mixedCycle_collapse` (N34, deferred),
+  `angular_two_killed` and the base class `baseClass_coordinates` (N17, deferred; equivalent to
+  N12's `polygonChain_baseClass`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.CollapseMatrix` — `Build completed successfully
+  (8861 jobs)`, no warnings in the module; probe `scratch/probe_N35.lean` (4 statements),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b35.log`).
+- Commit: 772f2fd7.
+
+### B36 — N36, surjectivity in degrees zero, one, three and four (PARTIAL, 7 of 9)
+
+- File: `Lib/Geometry/Toric/A2/HomologySurjectivity.lean` (new, legacy header; the ledger's imports
+  plus `Mathlib.Analysis.Convex.PathConnected`), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim): `collapse_degree_zero` (`W` is path connected as the image of
+  `Hexagon × T_f`, the hexagon being a closed disc; the collapse preserves the augmentation
+  `connectedHomologyZeroEquiv` on point classes), `collapse_degree_one` (`v = B·(v₀,v₁) + A·(v₂,v₃)`
+  with the inclusion matrices, `coordinateH1_matrix_natural`, `torusMatrixMap B = baseIncl`,
+  `torusMatrixMap A = angularIncl`, and the angular part dies by `collapse_angularIncl_homotopic`
+  (N34) in degree `1`), `baseCrossAssembly`, `baseCrossProduct` (verbatim bodies),
+  `collapseHomologySection` (by degree: the inverse of the degree-zero bijection; `baseIncl_* ∘
+  coordinateH1 ∘ fibreHomologyCoordinates 1`; the explicit section `(y₀,0,-y₁,y₃,y₂-y₁-y₃,0)` in the
+  exterior coordinates (`degreeTwoSectionMatrix`); the base cross products of the relative fibre
+  coordinates in degrees three and four), `collapseHomologySection_three`,
+  `collapseHomologySection_four` (both `rfl`).
+- Deferred (not returned): `collapseHomologySection_rightInverse` (degree one needs the base
+  section to invert `fibreHomologyCoordinates 1`, i.e. the theta-graph coordinates of N15/N33; degree
+  two is N35's `collapseMatrix_formula`; degrees three and four need `baseCrossProduct_relative`) and
+  `baseCrossProduct_relative` (the relative image of `[T_B] × a` under the collapse is the generator
+  `[H, ∂H] × a` of `squareRelativeEquiv`; needs the chain-level comparison of the collapse on the
+  base torus with the polygon cone of N12).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.HomologySurjectivity` — `Build completed
+  successfully (8861 jobs)`, no warnings in the module; probe `scratch/probe_N36.lean` (7
+  statements re-elaborated, the two verbatim bodies by `rfl`), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b36.log`).
+- Commit: ebf909c3.
+
