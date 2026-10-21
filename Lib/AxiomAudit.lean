@@ -9575,6 +9575,34 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.real_transport_iff
 
 
+/-! ## `Lib.Geometry.Complex.PeriodBasics` -/
+
+#check @ComplexGeometry.Atlas
+#print axioms ComplexGeometry.Atlas
+#check @ComplexGeometry.Atlas.mk
+#print axioms ComplexGeometry.Atlas.mk
+#check @ComplexGeometry.Atlas.charts
+#print axioms ComplexGeometry.Atlas.charts
+#check @ComplexGeometry.Atlas.manifold
+#print axioms ComplexGeometry.Atlas.manifold
+#check @ComplexGeometry.Hol
+#print axioms ComplexGeometry.Hol
+#check @ComplexGeometry.HolOn
+#print axioms ComplexGeometry.HolOn
+#check @ComplexGeometry.Smooth
+#print axioms ComplexGeometry.Smooth
+#check @ComplexGeometry.Bihol
+#print axioms ComplexGeometry.Bihol
+#check @ComplexGeometry.Submersive
+#print axioms ComplexGeometry.Submersive
+#check @ComplexGeometry.complex_differentiable_iff
+#print axioms ComplexGeometry.complex_differentiable_iff
+#check @ComplexGeometry.continuous_fderiv_of_differentiable
+#print axioms ComplexGeometry.continuous_fderiv_of_differentiable
+#check @ComplexGeometry.holomorphic_real_smooth
+#print axioms ComplexGeometry.holomorphic_real_smooth
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
