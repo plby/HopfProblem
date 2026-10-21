@@ -323,6 +323,200 @@ theorem chainTransfer_simplex {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0
       ∑ᶠ t : SimplexLift p n s, SingularChains.simplexChain X n t.val :=
   chainTransferDegree_simplex p n s
 
+/-! ## The cohomology transfer
+
+The dual of the transfer chain map is the transfer `H^r(X; ℤ) → H^r(Y; ℤ)`; after the pullback it
+is multiplication by the degree, and for a principal `G`-covering the pullback after the transfer
+is the norm `∑_g g^*` (Hatcher, §3.G). -/
+
+/-- The dual cohomology transfer `H^r(X; ℤ) → H^r(Y; ℤ)` of a finite covering. -/
+def cohomologyTransfer {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) :
+    Coh X r →ₗ[ℤ] Coh Y r :=
+  (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ)
+    (chainTransfer p m hm hp hdegree)) r).hom.toIntLinearMap
+
+/-- The chain map of a continuous map on the integral singular chain complexes. -/
+abbrev chainMap {X Y : TopCat.{0}} (p : X ⟶ Y) :
+    SingularCochains.chains X ⟶ SingularCochains.chains Y :=
+  ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj (ModuleCat.of ℤ ℤ)).map p
+
+theorem pullback_eq_homologyMap {X Y : TopCat.{0}} (p : X ⟶ Y) (r : ℕ) :
+    pullback p r = (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ)
+      (chainMap p)) r).hom.toIntLinearMap :=
+  rfl
+
+theorem chainMap_f {X Y : TopCat.{0}} (p : X ⟶ Y) (n : ℕ) :
+    ((chainMap p).f n).hom = SingularChains.inducedChain p.hom n :=
+  rfl
+
+instance dualComplexFunctor_additive :
+    (SingularCochains.dualComplexFunctor.{0, 0} (AddCommGrpCat.of ℤ)).Additive :=
+  inferInstanceAs ((HomologicalComplex.opFunctor (ModuleCat.{0} ℤ) (ComplexShape.down ℕ) ⋙
+    (SingularCochains.moduleDual.{0, 0} (AddCommGrpCat.of ℤ)).mapHomologicalComplex
+      (ComplexShape.down ℕ).symm).Additive)
+
+theorem dualMap_add {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f g : K ⟶ L) :
+    SingularCochains.dualMap (AddCommGrpCat.of ℤ) (f + g) =
+      SingularCochains.dualMap (AddCommGrpCat.of ℤ) f +
+        SingularCochains.dualMap (AddCommGrpCat.of ℤ) g := by
+  unfold SingularCochains.dualMap
+  rw [op_add]
+  exact (SingularCochains.dualComplexFunctor (AddCommGrpCat.of ℤ)).map_add
+
+theorem dualMap_zero {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} :
+    SingularCochains.dualMap (AddCommGrpCat.of ℤ) (0 : K ⟶ L) = 0 := by
+  unfold SingularCochains.dualMap
+  have h : (0 : K ⟶ L).op = 0 := rfl
+  rw [h]
+  exact (SingularCochains.dualComplexFunctor (AddCommGrpCat.of ℤ)).map_zero _ _
+
+theorem homologyMap_dualMap_nsmul_apply {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : K ⟶ L)
+    (k r : ℕ) (x : (SingularCochains.dualComplex (AddCommGrpCat.of ℤ) L).homology r) :
+    (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (k • f)) r).hom x =
+      k • (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) f) r).hom x := by
+  induction k with
+  | zero =>
+    rw [zero_nsmul, dualMap_zero, HomologicalComplex.homologyMap_zero, AddCommGrpCat.hom_zero,
+      zero_nsmul]
+    rfl
+  | succ k ih =>
+    rw [succ_nsmul, dualMap_add, HomologicalComplex.homologyMap_add, AddCommGrpCat.hom_add,
+      AddMonoidHom.add_apply, ih, succ_nsmul]
+
+theorem homologyMap_dualMap_sum_apply {ι : Type} (s : Finset ι)
+    {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : ι → (K ⟶ L)) (r : ℕ)
+    (x : (SingularCochains.dualComplex (AddCommGrpCat.of ℤ) L).homology r) :
+    (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (∑ i ∈ s, f i)) r).hom x =
+      ∑ i ∈ s, (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (f i)) r).hom x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    rw [Finset.sum_empty, Finset.sum_empty, dualMap_zero, HomologicalComplex.homologyMap_zero,
+      AddCommGrpCat.hom_zero]
+    rfl
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, dualMap_add, HomologicalComplex.homologyMap_add,
+      AddCommGrpCat.hom_add, AddMonoidHom.add_apply, ih]
+
+theorem sum_f_apply {ι : Type} (s : Finset ι) {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ}
+    (φ : ι → (K ⟶ L)) (n : ℕ) : (∑ i ∈ s, φ i).f n = ∑ i ∈ s, (φ i).f n := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => rw [Finset.sum_empty, Finset.sum_empty, HomologicalComplex.zero_f_apply]
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, HomologicalComplex.add_f_apply, ih]
+
+/-- The chain map of `p` after the transfer is multiplication by the degree. -/
+theorem inducedChain_chainTransferDegree {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ) :
+    (SingularChains.inducedChain p.hom n).comp (chainTransferDegree p n) = m • LinearMap.id := by
+  apply SingularChains.chainMap_ext Y n
+  intro s
+  have := simplexLift_finite p m hm hp hdegree n s
+  have := Fintype.ofFinite (SimplexLift p n s)
+  rw [LinearMap.comp_apply, chainTransferDegree_simplex, finsum_eq_sum_of_fintype, map_sum]
+  simp_rw [SingularChains.inducedChain_simplex]
+  rw [Finset.sum_congr rfl (fun t _ => show SingularChains.simplexChain Y n (p.hom.comp t.1) =
+      SingularChains.simplexChain Y n s by rw [t.2]),
+    Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card,
+    simplexLift_card p m hm hp hdegree n s, LinearMap.smul_apply, LinearMap.id_apply]
+
+/-- The transfer followed by the chain map of `p` is multiplication by the degree. -/
+theorem chainTransfer_comp_chainMap {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) :
+    chainTransfer p m hm hp hdegree ≫ chainMap p = m • 𝟙 (SingularCochains.chains Y) := by
+  ext n : 2
+  rw [HomologicalComplex.comp_f, HomologicalComplex.nsmul_f_apply, HomologicalComplex.id_f,
+    ModuleCat.hom_comp, ModuleCat.hom_nsmul, ModuleCat.hom_id, chainMap_f]
+  exact inducedChain_chainTransferDegree p m hm hp hdegree n
+
+/-- The transfer after the pullback is multiplication by the degree. -/
+theorem transfer_degree {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) :
+    (cohomologyTransfer p m hm hp hdegree r).comp (pullback p r) = m • LinearMap.id := by
+  apply LinearMap.ext
+  intro x
+  rw [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, pullback_eq_homologyMap,
+    cohomologyTransfer]
+  change (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (chainMap p)) r ≫
+    HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ)
+      (chainTransfer p m hm hp hdegree)) r).hom x = _
+  rw [← HomologicalComplex.homologyMap_comp, ← SingularCochains.dualMap_comp,
+    chainTransfer_comp_chainMap, homologyMap_dualMap_nsmul_apply, SingularCochains.dualMap_id,
+    HomologicalComplex.homologyMap_id]
+  rfl
+
+/-- For a principal `G`-covering the lifts of `p ∘ σ` are the translates `g • σ`. -/
+def liftEquivGroup {X Y : TopCat.{0}} (p : X ⟶ Y) (hp : IsCoveringMap p) (G : Type) [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G) (n : ℕ)
+    (t : SingularChains.SingularSimplex X n) : G ≃ SimplexLift p n (p.hom.comp t) :=
+  Equiv.ofBijective (fun g => ⟨(⟨fun x => g • x, continuous_const_smul g⟩ : C(X, X)).comp t,
+      ContinuousMap.ext fun _ => hprincipal.map_smul g⟩) (by
+    have := hprincipal.isCancelSMul
+    constructor
+    · intro g g' h
+      have hv := congrArg (fun u : SimplexLift p n (p.hom.comp t) => u.1 (stdSimplex.vertex 0)) h
+      exact IsCancelSMul.right_cancel g g' _ hv
+    · intro u
+      obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp
+        (hprincipal.apply_eq_iff_mem_orbit.mp (simplexLift_apply u (stdSimplex.vertex 0)))
+      refine ⟨g, ?_⟩
+      apply (simplexLiftEquivFiber p hp n (p.hom.comp t) (stdSimplex.vertex 0)).injective
+      exact Subtype.ext hg)
+
+/-- The transfer after the chain map of a principal covering is the sum of the translations. -/
+theorem chainTransferDegree_inducedChain {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (n : ℕ)
+    (G : Type) [Group G] [Fintype G] [MulAction G X] [ContinuousConstSMul G X]
+    (hprincipal : IsQuotientCoveringMap p G) :
+    (chainTransferDegree p n).comp (SingularChains.inducedChain p.hom n) =
+      ∑ g : G, SingularChains.inducedChain
+        (⟨fun x : X => g • x, continuous_const_smul g⟩ : C(X, X)) n := by
+  apply SingularChains.chainMap_ext X n
+  intro t
+  have := simplexLift_finite p m hm hp hdegree n (p.hom.comp t)
+  have := Fintype.ofFinite (SimplexLift p n (p.hom.comp t))
+  rw [LinearMap.comp_apply, SingularChains.inducedChain_simplex, chainTransferDegree_simplex,
+    finsum_eq_sum_of_fintype, LinearMap.sum_apply]
+  simp_rw [SingularChains.inducedChain_simplex]
+  exact (Fintype.sum_equiv (liftEquivGroup p hp G hprincipal n t) _ _ fun _ => rfl).symm
+
+/-- The chain map of a principal covering followed by the transfer is the sum of the
+translations, as chain maps. -/
+theorem chainMap_comp_chainTransfer {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m)
+    (G : Type) [Group G] [Fintype G] [MulAction G X] [ContinuousConstSMul G X]
+    (hprincipal : IsQuotientCoveringMap p G) :
+    chainMap p ≫ chainTransfer p m hm hp hdegree =
+      ∑ g : G, chainMap (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) := by
+  ext n : 2
+  rw [HomologicalComplex.comp_f, sum_f_apply, ModuleCat.hom_comp, ModuleCat.hom_sum]
+  exact chainTransferDegree_inducedChain p m hm hp hdegree n G hprincipal
+
+/-- The pullback after the transfer of a principal `G`-covering is the norm `∑_g g^*`. -/
+theorem transfer_norm {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) (G : Type) [Group G] [Fintype G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G) :
+    (pullback p r).comp (cohomologyTransfer p m hm hp hdegree r) =
+      ∑ g : G, pullback (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r := by
+  apply LinearMap.ext
+  intro x
+  rw [LinearMap.comp_apply, LinearMap.sum_apply, pullback_eq_homologyMap, cohomologyTransfer]
+  change (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ)
+      (chainTransfer p m hm hp hdegree)) r ≫
+    HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (chainMap p)) r).hom x = _
+  rw [← HomologicalComplex.homologyMap_comp, ← SingularCochains.dualMap_comp,
+    chainMap_comp_chainTransfer p m hm hp hdegree G hprincipal, homologyMap_dualMap_sum_apply]
+  rfl
+
+/-- The kernel of the pullback along a covering of degree `m` is `m`-torsion. -/
+theorem transfer_kernel_torsion {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) (x : Coh Y r) (hx : pullback p r x = 0) : m • x = 0 := by
+  have h := LinearMap.congr_fun (transfer_degree p m hm hp hdegree r) x
+  rw [LinearMap.comp_apply, hx, map_zero, LinearMap.smul_apply, LinearMap.id_apply] at h
+  exact h.symm
+
 end SingularCohomologyCoverTransfer
 
 end
