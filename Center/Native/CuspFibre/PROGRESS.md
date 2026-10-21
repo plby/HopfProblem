@@ -76,6 +76,12 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   homology of the blown-up plane'); blocked (not deferred for size): `geometricDivisorClass_existsUnique`,
   `geometricDivisorClass`, `surfaceDivisorCohomology_geometric`, `canonicalDivisorCohomology_geometric`
   name N08's `intersectionForm`, which is under the B08 RETURN.
+- N21 `Lib/Geometry/Toric/A2/BranchRows.lean` — PARTIAL, 23 of 36 (commit titled 'prove the exactness
+  of the augmented simplex cochains and record the branch rows'); deferred: the sheaf morphisms
+  `branchSheafDifference`, `branchSheafTriangle` and everything built on them (`branchSheafObject`,
+  `branchSheafDifferential`, `branchSheafComplex`, `branchSheafComplex_stalk`, `branchSheafComplex_exact`,
+  `doubleGlobalCoordinates`, `tripleGlobalCoordinates`, `branchZero_actual`, the two `_value` theorems)
+  and `branchTwo_actual` (needs the classes of the three non-exceptional boundary curves in N20's basis).
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits

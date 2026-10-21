@@ -819,3 +819,29 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   successfully (8899 jobs)`; probe `scratch/probe_N20.lean` (7 outputs), `#print axioms` within the
   standard axioms (`scratch/b20.log`).
 
+### B21 — N21, branch rows (PARTIAL, 23 of 36)
+
+- File: `Lib/Geometry/Toric/A2/BranchRows.lean` (new, legacy header; the ledger's imports plus Lib's
+  `MayerVietoris.FormalChains`), imported from `Lib.lean`.
+- Outputs (23, signatures verbatim with the `by sorry` proof holes filled): `branchZero`, `branchTwo`,
+  `branch_images_primitive` (the quotients embed in `ℤ` by `y₀ - y₁`, resp. in `ℤ²` by
+  `(y₀ + y₁, y₁ + y₂)`), `BranchSimplex`, `BranchCochains`, `branchFace`, `branchDifferential`,
+  `branchAugmentedObject`, `branchAugmentedDifferential`, `branchSimplexComplex` (`d ∘ d = 0`: the
+  coboundary is the alternating face sum on Lib's formal chains, `formalBoundary_boundary`),
+  `branchSimplex_exact` (cone on the first vertex, `formalBoundary_cone`; a tuple starting with the
+  first vertex twice has cancelling boundary), `FibreSheaf`, `doubleToW`, `tripleToW`,
+  `normalizationSheaf`, `doubleSheaf`, `tripleSheaf`, `fibreSheafStalk`, `fibreSheafStalk_additive`,
+  `boundaryCohomologyRestriction`, `constantSectionValue`, `doubleSectionComponent`,
+  `tripleSectionComponent`.
+- Deferred (size, no obstacle found in the statements): `branchSheafDifference`, `branchSheafTriangle`
+  (via `doubleToW k = normalization ∘ C_k = normalization ∘ C_{k+3}` (`doubleSphere`,
+  `normalization_opposite`) and `TopCat.ConstantSheaf.pushforwardHom` under `normalization_*`),
+  `branchSheafObject`, `branchSheafDifferential`, `branchSheafComplex`, `branchSheafComplex_stalk`,
+  `branchSheafComplex_exact`, `doubleGlobalCoordinates`, `tripleGlobalCoordinates`, `branchZero_actual`,
+  `branchSheafDifference_value`, `branchSheafTriangle_value`; and `branchTwo_actual`, which needs the
+  classes of `C₁, C₃, C₅` in N20's basis (`H - E - E`; the B08-deferred `boundary_classes`).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.BranchRows` — `Build completed successfully
+  (8901 jobs)`; probe `scratch/probe_N21.lean` (23 outputs; the pattern-matching `branchAugmentedObject`
+  is checked by its two defining equations), `#print axioms` within the standard axioms
+  (`scratch/b21.log`).
+

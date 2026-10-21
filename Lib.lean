@@ -769,6 +769,7 @@ import Lib.Geometry.Toric.A2.CentralHomology
 import Lib.AlgebraicTopology.SingularHomology.ComplexProjectivePlane
 import Lib.AlgebraicTopology.SingularHomology.PuncturedProjectivePlane
 import Lib.Geometry.Toric.A2.SurfaceHomology
+import Lib.Geometry.Toric.A2.BranchRows
 
 /-!
 # Reusable V10 Section 6 library
