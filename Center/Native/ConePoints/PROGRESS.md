@@ -175,8 +175,11 @@ fields signature / visibility / imports / dependencies / representation / destin
   FinitePointMappingTori imports FinitePointLattices (not FinitePointCohomology); FinitePointCohomology imports
   FinitePointMappingTori; AffineQuotient imports TorusExterior.
 
+- B117 (N14d) `b206cf6b` — FinitePointCohomology.lean (`line_intersection_N14d`: `im πᵢ^* ∩ ℤγ = ℤ(mᵢγ)`).
+
 ## In progress (third seat)
-- B117 (N14d, `line_intersection_N14d`) in flight (draft green in scratch `t14d.lean`); then N15a, N15c–g, N15m–n, N16e–g, … in ledger order.
+- Assessing N15a, N15c–g, N15m–n (classifying spaces and Chern classes; likely beyond a boundary, see the receipt when
+  decided); then N16e–g, N19b–g, … in ledger order.
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),

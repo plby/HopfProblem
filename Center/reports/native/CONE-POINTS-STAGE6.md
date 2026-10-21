@@ -66,6 +66,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B113 | N13c | `93b8255f` | `SingularCohomologyCoverTransfer.{degreeOneCharacter, degreeOneCharacter_loop}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B114 | N13d | `9122915c` | `AffineCyclicQuotient.{quotientPathConnected, torusEndpoint, torusEndpoint_lift, restriction_square}` (`restriction_square` stated through `endpointEquivOp`, see the note) | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8809 jobs).` | within bounds (all 4, and the helpers `latticeAddAction`, `isAddQuotientCoveringMap_torus`, `endpointCharacter`) |
 | B116 | N14c | `58003cbe` | `Center.Native.FinitePoint.Cohomology.image_one` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds (and the FREE helpers `mem_range_pullback_projection_iff`, `pullback_projection_eq`, `degreeOneCharacter_torusEndpoint`, `oppositeCharacter`; `range_coverPullback`) |
+| B117 | N14d | `b206cf6b` | `Center.Native.FinitePoint.Cohomology.line_intersection_N14d` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -718,3 +719,5 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `evaluation_eta_torusH1`, `etaLattice_mulVec` (from `kernel_character_pair`), `characterClass_latticeVector_invariant`,
   `eta_eq_latticeVector`; then `image_one`: `⊆` by `invariants_one` (N06r) and `mᵢ ∣ ξ(vᵢ) = a σᵢ` (η annihilates
   `vᵢ`), `⊇` by the functionals `mᵢ γ` and `ηᵢ`.
+- B117: by `image_one`; a class `a (mᵢγ) + b ηᵢ` on the line `ℤγ` has `b = 0` by its period on the second coordinate
+  loop (`evaluation_gamma_torusH1`, `evaluation_eta_torusH1`: the period of `ηᵢ` there is `2` resp. `1`).
