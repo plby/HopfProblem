@@ -6,7 +6,7 @@ Authors: Fabian Franz
 
 import Shared.Proof.LCP.GlobalAssembly
 import Lib.Geometry.Manifold.ChartedSpace.Transport
-import Center.Native.Placeholders
+import Center.Native.ClosedCenterData
 
 /-!
 # The analytic realization of the native zero center from the old threefold
@@ -32,17 +32,6 @@ open scoped Manifold ContDiff
 noncomputable section
 
 namespace Center.Native
-
-/-- The closed toric family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with the smooth structure of its zero
-member; no hypothesis enters. -/
-def closedCenter : ClosedCenter :=
-  toricCuspCap.toClosedCenter
-    (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
-    toricSmoothZero
-
-theorem Placeholders.closed_eq (P : Placeholders) : P.closed = closedCenter := rfl
-
-@[simp] theorem closedCenter_Space (ℓ : ℤ) : closedCenter.Space ℓ = toricCuspCap.Glued ℓ := rfl
 
 /-! ### The old threefold and its complex atlas -/
 

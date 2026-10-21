@@ -88,6 +88,7 @@ import Center.Native.CuspFibre.Stalk
 import Center.Native.CuspFibre.Specialization
 import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
+import Center.Native.ClosedCenterData
 import Center.Native.AnalyticRealization
 import Center.Native.LatticeAgreement
 import Center.Native.BaseAgreement
