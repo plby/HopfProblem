@@ -29,6 +29,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `modelChange`, `modelChange_isManifold`, `modelChange_identity`, `modelChange_atlas`,
   `transport_unique`, `transport_refl`, `transport_open`, `modelChange_chartAt`; helpers
   `lift_homeomorph_apply`, `contMDiff_of_chartRep_eventuallyEq_id`, `contMDiff_id_of_diffeomorphs`.
+  Commit `c02a1936`.
+- C1-N05 — `Lib/Geometry/Complex/Atlas.lean`, outputs `coverAtlas`, `coverAtlas_isManifold`,
+  `coverAtlas_unique`, `coverAtlas_secondCountable`, `holomorphic_iff_on_openCover`,
+  `glue_maps_openCover`, `compare_presentations`, `openEmbeddingCoverAtlas`,
+  `openEmbeddingCover_isManifold`; helper `contMDiffAt_of_comp_isLocalDiffeomorphAt`.
   Commit: see receipt.
 
 ## In progress
@@ -37,8 +42,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N05 (`Lib/Geometry/Complex/Atlas.lean`): open-cover construction and comparison. Note for
-  whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
+- C1-N06, C1-N07 (`Lib/Topology/Covering/Quotient.lean`, existing legacy file; append a
+  `namespace ComplexManifold` section). Then C1-N08–N10 in the new `Lib/Geometry/Complex/Quotient.lean`.
+  Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
 

@@ -74,7 +74,19 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   two structures receiving diffeomorphisms from one manifold with the same underlying map).
 - focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
 - axioms: all ten outputs and the helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N04)`).
+- commit: `c02a1936`.
+
+### C1-N05 — `Lib/Geometry/Complex/Atlas.lean`
+
+- outputs: `ComplexManifold.coverAtlas`, `coverAtlas_isManifold`, `coverAtlas_unique`,
+  `coverAtlas_secondCountable`, `holomorphic_iff_on_openCover`, `glue_maps_openCover`,
+  `compare_presentations`, `openEmbeddingCoverAtlas`, `openEmbeddingCover_isManifold`
+  (signatures and the two definition bodies as recorded). Helper:
+  `contMDiffAt_of_comp_isLocalDiffeomorphAt` (a map out of the target of a local diffeomorphism is
+  `C^n` where its composite with the local diffeomorphism is).
+- focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
+- axioms: all nine outputs and the helper `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N05)`).
 
 ## Returns
 
