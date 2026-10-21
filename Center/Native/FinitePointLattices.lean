@@ -316,6 +316,60 @@ theorem cokernelTwo_mk (i : Fin 2) (x : Fin 3 → ℤ) :
     cokernelTwo i (Submodule.Quotient.mk x) = lambda i x :=
   rfl
 
+/-! ## The cokernel of `Aᵢ - I` on the lattice -/
+
+/-- The functional `ηᵢ` on the homology lattice: `η₁ = 2u + w + 3δ`, `η₂ = u + w + 2δ`. -/
+def etaLattice (i : Fin 2) : Center.Native.Λ →ₗ[ℤ] ℤ :=
+  if i = 0 then 2 • LinearMap.proj 1 + LinearMap.proj 2 + 3 • LinearMap.proj 3
+  else (LinearMap.proj 1 : Center.Native.Λ →ₗ[ℤ] ℤ) + LinearMap.proj 2 + 2 • LinearMap.proj 3
+
+theorem etaLattice_apply (i : Fin 2) (x : Center.Native.Λ) :
+    etaLattice i x = if i = 0 then 2 * x 1 + x 2 + 3 * x 3 else x 1 + x 2 + 2 * x 3 := by
+  fin_cases i <;> simp [etaLattice]
+
+/-- The kernel of `(γ, ηᵢ) : Λ → ℤ²` is the image of `Aᵢ - I`. -/
+theorem kernel_character_pair (i : Fin 2) :
+    LinearMap.ker (Center.Native.γ.prod (etaLattice i)) =
+      LinearMap.range (Matrix.toLin' (matrix i - 1)) := by
+  ext x
+  rw [LinearMap.mem_ker, LinearMap.mem_range]
+  change (Center.Native.γ x, etaLattice i x) = 0 ↔ _
+  rw [Prod.mk_eq_zero, etaLattice_apply]
+  constructor
+  · rintro ⟨h0, h1⟩
+    simp only [Center.Native.γ, LinearMap.proj_apply] at h0
+    fin_cases i
+    · simp only [Fin.zero_eta, Fin.isValue, if_true] at h1
+      refine ⟨![0, x 3, x 1 + x 3, 0], ?_⟩
+      ext j
+      fin_cases j <;> simp [matrix, Center.Native.A₁, Matrix.toLin'_apply] <;> omega
+    · simp only [Fin.mk_one, Fin.isValue, one_ne_zero, if_false] at h1
+      refine ⟨![0, -x 1 - x 3, x 3, 0], ?_⟩
+      ext j
+      fin_cases j <;> simp [matrix, Center.Native.A₂, Matrix.toLin'_apply] <;> omega
+  · rintro ⟨y, rfl⟩
+    fin_cases i <;> simp [matrix, Center.Native.A₁, Center.Native.A₂, Center.Native.γ,
+      Matrix.toLin'_apply, Matrix.vecHead, Matrix.vecTail] <;> ring
+
+/-- `(γ, ηᵢ) : Λ → ℤ²` is onto. -/
+theorem characterPair_surjective (i : Fin 2) :
+    Function.Surjective (Center.Native.γ.prod (etaLattice i)) := fun p =>
+  ⟨![p.1, 0, p.2, 0], by
+    change (Center.Native.γ _, etaLattice i _) = p
+    rw [etaLattice_apply]
+    fin_cases i <;> simp [Center.Native.γ]⟩
+
+/-- `Λ/(Aᵢ - I)Λ ≃ ℤ²` by `[λ] ↦ (γ(λ), ηᵢ(λ))`. -/
+def latticeCokernel (i : Fin 2) :
+    (Center.Native.Λ ⧸ LinearMap.range (Matrix.toLin' (matrix i - 1))) ≃ₗ[ℤ] (ℤ × ℤ) :=
+  (Submodule.quotEquivOfEq _ _ (kernel_character_pair i).symm).trans
+    ((Center.Native.γ.prod (etaLattice i)).quotKerEquivOfSurjective
+      (characterPair_surjective i))
+
+theorem latticeCokernel_mk (i : Fin 2) (x : Center.Native.Λ) :
+    latticeCokernel i (Submodule.Quotient.mk x) = (Center.Native.γ x, etaLattice i x) :=
+  rfl
+
 end Center.Native.FinitePoint.Lattice
 
 end
