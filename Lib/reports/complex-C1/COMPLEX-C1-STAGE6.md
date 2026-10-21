@@ -96,7 +96,15 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `Lib/AxiomAudit.lean`.
 - focused check: `lake.sh build Lib.Topology.Covering.Quotient` → `Build completed successfully (8706 jobs).`
 - axioms: all three outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N06)`).
+- commit: `6f92d278`.
+
+### C1-N07 — `Lib/Topology/Covering/Quotient.lean`
+
+- outputs: `ComplexManifold.lifts_eventuallyEq`, `ComplexManifold.orbit_lifts_eventually_smul`
+  (signatures as recorded). Probes added to `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Topology.Covering.Quotient` → `Build completed successfully (8706 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N07)`).
 
 ## Returns
 

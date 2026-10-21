@@ -36,7 +36,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `openEmbeddingCover_isManifold`; helper `contMDiffAt_of_comp_isLocalDiffeomorphAt`.
   Commit `13645ba8`.
 - C1-N06 — `Lib/Topology/Covering/Quotient.lean` (appended `namespace ComplexManifold`), outputs
-  `disjoint_sheets`, `free_proper_cover`, `free_proper_quotient_topology`. Commit: see receipt.
+  `disjoint_sheets`, `free_proper_cover`, `free_proper_quotient_topology`. Commit `6f92d278`.
+- C1-N07 — `Lib/Topology/Covering/Quotient.lean`, outputs `lifts_eventuallyEq`,
+  `orbit_lifts_eventually_smul`. Commit: see receipt.
 
 ## In progress
 
@@ -44,8 +46,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N07 (`Lib/Topology/Covering/Quotient.lean`, same appended namespace; draft compiled in
-  `seats/stage6-complex-C1/scratch/N06Draft.lean`). Then C1-N08–N10 in the new `Lib/Geometry/Complex/Quotient.lean`.
+- C1-N08–N10 in the new `Lib/Geometry/Complex/Quotient.lean` (imports `Lib.Geometry.Complex.Atlas`,
+  `Lib.Topology.Covering.Quotient`, `Lib.Topology.Covering.InvariantSubset`). Plan: `quotientSheet`
+  is `(CoveringQuotient.localInverse hq x).symm` as a `PartialDiffeomorph` (the order-1 twin of
+  `CoveringQuotient.project_isLocalDiffeomorph`); `quotient_restriction` through
+  `quotient_atlas_unique` and a helper restricting a local diffeomorphism to open subsets.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.

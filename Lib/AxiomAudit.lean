@@ -9449,6 +9449,10 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.free_proper_cover
 #check @ComplexManifold.free_proper_quotient_topology
 #print axioms ComplexManifold.free_proper_quotient_topology
+#check @ComplexManifold.lifts_eventuallyEq
+#print axioms ComplexManifold.lifts_eventuallyEq
+#check @ComplexManifold.orbit_lifts_eventually_smul
+#print axioms ComplexManifold.orbit_lifts_eventually_smul
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

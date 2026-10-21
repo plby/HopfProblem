@@ -612,4 +612,35 @@ theorem free_proper_quotient_topology [SecondCountableTopology M]
 
 end N06
 
+/-! ## Local comparison of lifts -/
+
+section N07
+variable {M : Type u} [TopologicalSpace M] {Q : Type v} [TopologicalSpace Q]
+  {Z : Type w} [TopologicalSpace Z] {G : Type a} [Group G] [MulAction G M]
+
+/-- Two continuous lifts through a local homeomorphism which agree at a point and whose
+projections agree near it agree near it. -/
+theorem lifts_eventuallyEq {q : M → Q} (hq : IsLocalHomeomorph q)
+    {f g : Z → M} {z : Z} (hf : ContinuousAt f z) (hg : ContinuousAt g z)
+    (hz : f z = g z) (he : ∀ᶠ w in 𝓝 z, q (f w) = q (g w)) :
+    f =ᶠ[𝓝 z] g :=
+  eventuallyEq_of_localHomeomorph_comp_eq hq hf hg hz he
+
+/-- Two continuous lifts through a quotient covering map with the same projection differ near
+any point by a single deck transformation. -/
+theorem orbit_lifts_eventually_smul {q : M → Q}
+    (hq : IsQuotientCoveringMap q G) {f g : Z → M} {z : Z}
+    (hf : ContinuousAt f z) (hg : ContinuousAt g z)
+    (he : ∀ w, q (f w) = q (g w)) :
+    ∃ a : G, g =ᶠ[𝓝 z] fun w => a • f w := by
+  obtain ⟨a, ha⟩ := MulAction.mem_orbit_iff.1 (hq.apply_eq_iff_mem_orbit.1 (he z).symm)
+  have : ContinuousConstSMul G M := hq.toContinuousConstSMul
+  refine ⟨a, lifts_eventuallyEq hq.isCoveringMap.isLocalHomeomorph hg
+    ((continuous_const_smul a).continuousAt.comp hf) ha.symm ?_⟩
+  exact Filter.Eventually.of_forall fun w => by
+    show q (g w) = q (a • f w)
+    rw [hq.map_smul, he w]
+
+end N07
+
 end ComplexManifold
