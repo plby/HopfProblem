@@ -47,7 +47,12 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `quotient_restriction`, `quotient_comparison`; helper `IsLocalDiffeomorph.restrictOpens`.
   Commit `d0f00609`.
 - C1-N10 — `Lib/Geometry/Complex/Quotient.lean`, outputs `orbitHomeomorph`, `orbitHomeomorph_mk`,
-  `fixedCarrier_cover`, `fixedCarrier_holomorphic`. Commit: see receipt.
+  `fixedCarrier_cover`, `fixedCarrier_holomorphic`. Commit `cdf0d9bb`.
+- C1-N11 — `Lib/Topology/Gluing/OpenEmbedding.lean` (appended `namespace ComplexManifold`),
+  outputs `glue_t2_iff_graph_closed`, `glue_separated_iff_graph_closed`, `emptyGlueHomeomorph`,
+  `emptyGlueHomeomorph_inl`, `emptyGlueHomeomorph_inr`; helpers `glue_inl_eq_inr_iff`,
+  `glue_graph_eq`, `glue_separated_of_graph_closed`, `glue_graph_closed_of_separated`.
+  Commit: see receipt.
 
 ## In progress
 
@@ -55,9 +60,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N11 in `Lib/Topology/Gluing/OpenEmbedding.lean` (append a `noncomputable section` and
-  `namespace ComplexManifold`; the file's imports are a short explicit list, not `Mathlib`), then
-  C1-N12/N13 in the new `Lib/Geometry/Complex/Gluing.lean`.
+- C1-N12/N13 in the new `Lib/Geometry/Complex/Gluing.lean` (imports `Lib.Geometry.Complex.Atlas`,
+  `Lib.Geometry.Manifold.Gluing.OpenEmbedding`). Plan: `overlapHolomorphic_iff` by
+  `holomorphic_into_open_iff` and `holomorphic_on_open_iff`; `holomorphic_gluing` by
+  `Glue.isManifold` in the nonempty case and by transport from `X ⊕ Y` in the empty case; N13
+  through a helper "`φ` is a local diffeomorphism at `ψ x` when `φ ∘ ψ` and `ψ` are at `x`".
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.

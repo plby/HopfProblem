@@ -9487,6 +9487,20 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.fixedCarrier_holomorphic
 
 
+/-! ## `Lib.Topology.Gluing.OpenEmbedding (complex gluing topology)` -/
+
+#check @ComplexManifold.glue_t2_iff_graph_closed
+#print axioms ComplexManifold.glue_t2_iff_graph_closed
+#check @ComplexManifold.glue_separated_iff_graph_closed
+#print axioms ComplexManifold.glue_separated_iff_graph_closed
+#check @ComplexManifold.emptyGlueHomeomorph
+#print axioms ComplexManifold.emptyGlueHomeomorph
+#check @ComplexManifold.emptyGlueHomeomorph_inl
+#print axioms ComplexManifold.emptyGlueHomeomorph_inl
+#check @ComplexManifold.emptyGlueHomeomorph_inr
+#print axioms ComplexManifold.emptyGlueHomeomorph_inr
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

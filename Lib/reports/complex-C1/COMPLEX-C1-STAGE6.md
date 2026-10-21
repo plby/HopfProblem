@@ -135,7 +135,18 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `fixedCarrier_holomorphic` (signatures as recorded).
 - focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
 - axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N10)`).
+- commit: `cdf0d9bb`.
+
+### C1-N11 — `Lib/Topology/Gluing/OpenEmbedding.lean`
+
+- outputs: `ComplexManifold.glue_t2_iff_graph_closed`, `glue_separated_iff_graph_closed`,
+  `emptyGlueHomeomorph`, `emptyGlueHomeomorph_inl`, `emptyGlueHomeomorph_inr` (signatures as
+  recorded; the two value equations are `rfl`). Helpers: `glue_inl_eq_inr_iff`, `glue_graph_eq`
+  (the graph is the preimage of the diagonal), `glue_separated_of_graph_closed`,
+  `glue_graph_closed_of_separated`.
+- focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding` (see below).
+- axioms: all five outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N11)`).
 
 ## Returns
 

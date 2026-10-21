@@ -420,3 +420,129 @@ noncomputable def homeomorphOfLift [CompactSpace (Glue e f)] [T2Space Z] (g : X 
 end Lift
 
 end Glue
+
+noncomputable section
+universe u v w
+
+namespace ComplexManifold
+
+/-! ## Binary gluing topology -/
+
+section N11
+set_option linter.unusedSectionVars false
+variable {A : Type u} [TopologicalSpace A] {X : Type v} [TopologicalSpace X]
+  {Y : Type w} [TopologicalSpace Y] {e : A → X} {f : A → Y}
+
+/-- A point of `X` and a point of `Y` are identified in the glued space exactly when they come
+from a common point of the overlap. -/
+theorem glue_inl_eq_inr_iff (he : Function.Injective e) (hf : Function.Injective f)
+    (x : X) (y : Y) :
+    Glue.inl e f x = Glue.inr e f y ↔ ∃ a, e a = x ∧ f a = y := by
+  rw [Glue.inl, Glue.inr, Glue.mk_eq_mk_iff he hf]
+  constructor
+  · rintro (h | ⟨q, hq₁, hq₂⟩ | ⟨q, hq₁, hq₂⟩)
+    · exact absurd h Sum.inl_ne_inr
+    · exact ⟨q, (Sum.inl.inj hq₁).symm, (Sum.inr.inj hq₂).symm⟩
+    · exact absurd hq₁ Sum.inr_ne_inl
+  · rintro ⟨a, rfl, rfl⟩
+    exact Or.inr (Or.inl ⟨a, rfl, rfl⟩)
+
+/-- The graph of the identification is the preimage of the diagonal of the glued space under
+the two inclusions. -/
+theorem glue_graph_eq (he : Function.Injective e) (hf : Function.Injective f) :
+    range (fun a : A => (e a, f a)) =
+      (fun p : X × Y => (Glue.inl e f p.1, Glue.inr e f p.2)) ⁻¹' Set.diagonal (Glue e f) := by
+  ext ⟨x, y⟩
+  simp only [mem_range, mem_preimage, Set.mem_diagonal_iff, Prod.mk.injEq,
+    glue_inl_eq_inr_iff he hf]
+
+/-- A closed graph gives the separation condition. -/
+theorem glue_separated_of_graph_closed
+    (hcl : IsClosed (range fun a : A => (e a, f a))) : Glue.Separated e f := by
+  intro x hx y hy
+  have hxy : (x, y) ∈ (range fun a : A => (e a, f a))ᶜ := by
+    rintro ⟨a, ha⟩
+    exact hx ⟨a, (Prod.mk.inj ha).1⟩
+  obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := isOpen_prod_iff.1 hcl.isOpen_compl x y hxy
+  exact ⟨U, hU, hxU, V, hV, hyV, fun q hqU hqV => hUV ⟨hqU, hqV⟩ ⟨q, rfl⟩⟩
+
+/-- The separation condition gives a closed graph when both pieces are Hausdorff. -/
+theorem glue_graph_closed_of_separated [T2Space X] [T2Space Y]
+    (he : IsOpenEmbedding e) (hf : IsOpenEmbedding f) (hsep : Glue.Separated e f) :
+    IsClosed (range fun a : A => (e a, f a)) := by
+  rw [← isOpen_compl_iff, isOpen_prod_iff]
+  intro x y hxy
+  by_cases hx : x ∈ range e
+  · obtain ⟨a, rfl⟩ := hx
+    have hya : y ≠ f a := fun h => hxy ⟨a, by rw [h]⟩
+    obtain ⟨V₁, V₂, hV₁, hV₂, hyV₁, haV₂, hV⟩ := t2_separation hya
+    refine ⟨e '' (f ⁻¹' V₂), V₁, he.isOpenMap _ (hV₂.preimage hf.continuous), hV₁,
+      ⟨a, haV₂, rfl⟩, hyV₁, ?_⟩
+    rintro ⟨x', y'⟩ ⟨⟨q, hq, rfl⟩, hy'⟩ ⟨b, hb⟩
+    obtain ⟨h1, h2⟩ := Prod.mk.inj hb
+    refine Set.disjoint_left.1 hV hy' ?_
+    rw [← h2, he.injective h1]
+    exact hq
+  · by_cases hy : y ∈ range f
+    · obtain ⟨b, rfl⟩ := hy
+      have hxb : x ≠ e b := fun h => hxy ⟨b, by rw [h]⟩
+      obtain ⟨U₁, U₂, hU₁, hU₂, hxU₁, hbU₂, hU⟩ := t2_separation hxb
+      refine ⟨U₁, f '' (e ⁻¹' U₂), hU₁, hf.isOpenMap _ (hU₂.preimage he.continuous), hxU₁,
+        ⟨b, hbU₂, rfl⟩, ?_⟩
+      rintro ⟨x', y'⟩ ⟨hx', ⟨q, hq, rfl⟩⟩ ⟨c, hc⟩
+      obtain ⟨h1, h2⟩ := Prod.mk.inj hc
+      refine Set.disjoint_left.1 hU hx' ?_
+      rw [← h1, hf.injective h2]
+      exact hq
+    · obtain ⟨U, hU, hxU, V, hV, hyV, hUV⟩ := hsep x hx y hy
+      refine ⟨U, V, hU, hV, hxU, hyV, ?_⟩
+      rintro ⟨x', y'⟩ ⟨hx', hy'⟩ ⟨q, hq⟩
+      obtain ⟨h1, h2⟩ := Prod.mk.inj hq
+      exact hUV q (h1 ▸ hx') (h2 ▸ hy')
+
+/-- The glued space of two Hausdorff spaces along open embeddings is Hausdorff exactly when
+the graph of the identification is closed. -/
+theorem glue_t2_iff_graph_closed [T2Space X] [T2Space Y]
+    (he : IsOpenEmbedding e) (hf : IsOpenEmbedding f) :
+    T2Space (Glue e f) ↔ IsClosed (Set.range (fun a : A => (e a, f a))) := by
+  constructor
+  · intro _
+    rw [glue_graph_eq he.injective hf.injective]
+    exact isClosed_diagonal.preimage
+      (((Glue.continuous_inl e f).comp continuous_fst).prodMk
+        ((Glue.continuous_inr e f).comp continuous_snd))
+  · intro h
+    exact Glue.t2Space he hf (glue_separated_of_graph_closed h)
+
+/-- The separation condition of the gluing lemma is the closedness of the graph of the
+identification. -/
+theorem glue_separated_iff_graph_closed [T2Space X] [T2Space Y]
+    (he : IsOpenEmbedding e) (hf : IsOpenEmbedding f) :
+    Glue.Separated e f ↔ IsClosed (Set.range (fun a : A => (e a, f a))) :=
+  ⟨glue_graph_closed_of_separated he hf, glue_separated_of_graph_closed⟩
+
+/-- Gluing along an empty overlap is the disjoint union. -/
+def emptyGlueHomeomorph [IsEmpty A] : Glue e f ≃ₜ X ⊕ Y where
+  toFun := Glue.lift Sum.inl Sum.inr fun q => isEmptyElim q
+  invFun := Glue.mk e f
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk a => cases a <;> rfl
+  right_inv s := by cases s <;> rfl
+  continuous_toFun := Glue.continuous_lift _ _ _ continuous_inl continuous_inr
+  continuous_invFun := Glue.continuous_mk e f
+
+/-- The empty-overlap homeomorphism on the first piece. -/
+@[simp]
+theorem emptyGlueHomeomorph_inl [IsEmpty A] (x : X) :
+    emptyGlueHomeomorph (e := e) (f := f) (Glue.inl e f x) = Sum.inl x := rfl
+
+/-- The empty-overlap homeomorphism on the second piece. -/
+@[simp]
+theorem emptyGlueHomeomorph_inr [IsEmpty A] (y : Y) :
+    emptyGlueHomeomorph (e := e) (f := f) (Glue.inr e f y) = Sum.inr y := rfl
+end N11
+
+end ComplexManifold
+
+end
