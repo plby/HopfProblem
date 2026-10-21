@@ -85,8 +85,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `Center/Proof/AxiomAudit.lean`), outputs `toricThreefold_isManifold`, `toricDeck_holomorphic`,
   `toricTube_isManifold`, `toricTube_action_holomorphic`, `toricCap_isManifold`, `capAtlas`,
   `cap_isManifold`; helpers `toricChart_holomorphic`, `toricCoordChart_holomorphicOn`,
-  `holomorphic_of_chart`. Commit: the `(C1-N20)` commit in the git log (hash recorded at the
-  next boundary).
+  `holomorphic_of_chart`. Commit `5db5c701`.
+- C1-N21 — `Center/Native/Complex/ClosedCenter.lean` (new; registered in `Center.lean`, probed
+  in `Center/Proof/AxiomAudit.lean`), outputs `closedAtlas`, `closed_isManifold`. Commit: the
+  `(C1-N21)` commit in the git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -95,9 +97,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 ## Next
 
 - The remaining CHARGED nodes:
-  N21–N23 `ClosedCenter.lean` (imports `Lib.Geometry.Complex.Gluing`,
-  `Center.Native.Complex.OpenCenter`, `Center.Native.Complex.ToricCap`,
-  `Center.Native.ClosedCenterData`), N24–N26 `FinitePointCharts.lean` (imports
+  N22–N23 appended to `Center/Native/Complex/ClosedCenter.lean` (sections `N22`, `N23`;
+  probes appended to the `ClosedCenter` block of `Center/Proof/AxiomAudit.lean`),
+  N24–N26 `FinitePointCharts.lean` (imports
   `Lib.Geometry.Complex.FiniteQuotient`, `Center.Native.FinitePointCharts`); each new module
   registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`. The supplier
   obligations S19, S21, S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.

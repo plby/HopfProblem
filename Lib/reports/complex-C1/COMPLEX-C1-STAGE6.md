@@ -323,7 +323,23 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.ToricCap` →
   `Build completed successfully (8748 jobs).`
 - axioms: all seven outputs and the three helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N20)`), recorded at the next boundary.
+- commit: `5db5c701`.
+
+### C1-N21 — `Center/Native/Complex/ClosedCenter.lean` (new module)
+
+- outputs: `Center.Native.Complex.closedAtlas` (body as recorded: `glueAtlas` on
+  `toricCuspCap.cuspEnd_isOpenEmbedding` and `toricCuspCap.shearedCollar_isOpenEmbedding 0`
+  under `cO`, `cN`), `Center.Native.Complex.closed_isManifold` (signature as recorded; the proof
+  is the first component of `holomorphic_gluing` (N12), P055–P055a). Imports
+  `Lib.Geometry.Complex.Gluing`, `Center.Native.Complex.OpenCenter`,
+  `Center.Native.Complex.ToricCap`, `Center.Native.ClosedCenterData` (§1 manifest). Module
+  registered in `Center.lean`, probes in `Center/Proof/AxiomAudit.lean`. The supplier
+  obligation S21 (complex structures on the two pieces with a biholomorphic overlap
+  identification) stays the hypotheses `cO`, `cN`, `hO`, `hN`, `hhol`.
+- focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
+  `Build completed successfully (8999 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N21)`), recorded at the next boundary.
 
 ## Returns
 
