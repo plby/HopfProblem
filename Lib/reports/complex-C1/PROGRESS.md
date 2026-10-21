@@ -16,7 +16,15 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `contDiffOn_infty_of_one`; audit probes added in `Lib/AxiomAudit.lean`. Commit `fb5f5453`.
 - C1-N02 — `Lib/Geometry/Complex/Atlas.lean` (new; registered in `Lib.lean`, probed in
   `Lib/AxiomAudit.lean`), outputs `ComplexManifold.maxAtlas`, `crossCompatible`,
-  `maxAtlas_eq_iff`, `identity_structomorph_iff`. Commit: see receipt.
+  `maxAtlas_eq_iff`, `identity_structomorph_iff`. Commit `f118ddf1`.
+- C1-N03 — `Lib/Geometry/Complex/Atlas.lean`, outputs `open_inclusion`,
+  `holomorphic_into_open_iff`, `holomorphic_on_open_iff`, `open_restriction_trans`; general
+  helpers `mem_contDiffGroupoid_iff`, `contDiffOn_chartRep`, `contMDiffAt_of_chartRep`,
+  `contMDiffAt_of_isLocalDiffeomorphAt_comp`, `contMDiff_of_isLocalDiffeomorph_comp`,
+  `maxAtlas_eq_of_contMDiff_id`. RETURN (Stage 5, N03): the recorded `open_restriction_unique`
+  is vacuous (its `inferInstance` elaborates to the binder `c`); the intended statement is proved
+  as `open_restriction_maxAtlas_eq` (opens instance written explicitly) and the ledger name is
+  left free for the corrected signature. Commit: see receipt.
 
 ## In progress
 
@@ -24,11 +32,14 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N03 (`Lib/Geometry/Complex/Atlas.lean`): open restriction; plan: general helpers
-  (chart representation of a `ContMDiff` map in maximal-atlas charts, `ContMDiff` from chart
-  representations, maps into the source of a local diffeomorphism, equal maximal atlases from an
-  identity diffeomorphism) placed before `section N03`.
+- C1-N04 (`Lib/Geometry/Complex/Atlas.lean`): transport and model change. Plan: `transport_biholomorph`
+  by `contMDiffAt_of_chartRep` (the transported chart at `h x` is `(chartAt E x).lift_openEmbedding`,
+  so the chart representation of `h` and of `h.symm` is the identity on the chart target);
+  the maximal-atlas equations by `maxAtlas_eq_of_contMDiff_id` with identities written as
+  composites of the diffeomorphisms.
 
 ## Blocked
 
-- none
+- `ComplexManifold.open_restriction_unique` (N03): returned to Stage 5 (signature defect, see
+  receipt); not implemented. Nothing downstream can use the tautology; downstream uses of the
+  intended fact go through `open_restriction_maxAtlas_eq`.

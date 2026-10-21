@@ -42,11 +42,42 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   recorded; legacy header). Module registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
 - focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
 - axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N02)`).
+- commit: `f118ddf1`.
+
+### C1-N03 — `Lib/Geometry/Complex/Atlas.lean`
+
+- outputs implemented: `ComplexManifold.open_inclusion`, `ComplexManifold.holomorphic_into_open_iff`,
+  `ComplexManifold.holomorphic_on_open_iff`, `ComplexManifold.open_restriction_trans` (signatures as
+  recorded). Output returned: `ComplexManifold.open_restriction_unique` (see Returns). The intended
+  content of the returned output is proved as `ComplexManifold.open_restriction_maxAtlas_eq`
+  (same hypotheses, right-hand side `maxAtlas … (TopologicalSpace.Opens.instChartedSpace U)`),
+  offered for the corrected signature; it is not a ledger output.
+- general helpers (Lean details of the textbook's "read in charts" steps, placed before
+  `section N03`): `mem_contDiffGroupoid_iff` (membership in `contDiffGroupoid n 𝓘(ℂ, E)`),
+  `contDiffOn_chartRep` (the chart representation of a `C^n` map in maximal-atlas charts is
+  `C^n`), `contMDiffAt_of_chartRep` (converse in the preferred charts),
+  `contMDiffAt_of_isLocalDiffeomorphAt_comp` / `contMDiff_of_isLocalDiffeomorph_comp` (a map
+  into the source of a local diffeomorphism is `C^n` when its composite is),
+  `maxAtlas_eq_of_contMDiff_id` (equal maximal atlases when the identity is `C^n` both ways).
+- focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
+- axioms: all implemented outputs and helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N03)`).
 
 ## Returns
 
-- none so far.
+- **N03 → Stage 5** (type mismatch), output `ComplexManifold.open_restriction_unique`. In the
+  recorded signature the explicit binder `(c : ChartedSpace E U)` is a local instance, so the
+  right-hand side `(inferInstance : ChartedSpace E U)` elaborates to `c` itself (checked:
+  `example (U) (c : ChartedSpace E U) : (inferInstance : ChartedSpace E U) = c := rfl` succeeds,
+  `… = TopologicalSpace.Opens.instChartedSpace U := rfl` fails). The recorded statement is therefore
+  `maxAtlas G c = maxAtlas G c`, which does not express P012. Not implemented under the ledger
+  name. Suggested correction: replace the right-hand side by
+  `ComplexManifold.maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E)) (TopologicalSpace.Opens.instChartedSpace U)`;
+  the proof is `open_restriction_maxAtlas_eq` in the committed file. The other four N03 outputs
+  are implemented and green; no later node can depend mathematically on the tautology, so the
+  later boundaries proceed. The same `inferInstance` pattern was checked for the other ledger
+  occurrences (N04 `transport_refl`, `transport_open`): there no competing local instance is in
+  scope, so they are sound.
 
 ## Standard checks
 
