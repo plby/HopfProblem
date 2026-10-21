@@ -770,6 +770,82 @@ theorem rationalInvariantEquiv_inverse {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ
   rw [rationalInvariantEquiv_val] at h
   rw [← h, rationalTransfer_pullback]
 
+/-! ## Degree-one classes as characters of the fundamental group
+
+For a path-connected space `H₀(X)` is free, so the Kronecker evaluation identifies `H¹(X; ℤ)` with
+`Hom(H₁(X), ℤ)` (`evaluationSuccEquiv`), and the Hurewicz isomorphism identifies the latter with the
+characters of `π₁(X, x)`. -/
+
+/-- The zeroth homology of a path-connected space is free (it is `ℤ`). -/
+instance connected_homology_zero_free (X : TopCat.{0}) [PathConnectedSpace X] :
+    Module.Free ℤ (Hom X 0) :=
+  Module.Free.of_equiv (SingularHomology.connectedHomologyZeroEquiv X).symm
+
+/-- The character of `π₁(X, x)` attached to a degree-one class, `[l] ↦ ⟨c, Hur [l]⟩`. -/
+def classCharacter (X : TopCat.{0}) [PathConnectedSpace X] (x : X) (c : Coh X 1) :
+    FundamentalGroup X x →* Multiplicative ℤ :=
+  (AddMonoidHom.toMultiplicativeRight
+    ((evaluation X 1 c).comp (firstHurewicz X x).toLinearMap).toAddMonoidHom).comp Abelianization.of
+
+theorem classCharacter_apply (X : TopCat.{0}) [PathConnectedSpace X] (x : X) (c : Coh X 1)
+    (a : FundamentalGroup X x) :
+    classCharacter X x c a =
+      Multiplicative.ofAdd (evaluation X 1 c (firstHurewicz X x (Additive.ofMul (Abelianization.of a)))) :=
+  rfl
+
+/-- The functional on `H₁(X)` attached to a character of `π₁(X, x)`, through the Hurewicz
+isomorphism. -/
+def characterFunctional (X : TopCat.{0}) [PathConnectedSpace X] (x : X)
+    (φ : FundamentalGroup X x →* Multiplicative ℤ) : Hom X 1 →ₗ[ℤ] ℤ :=
+  (Abelianization.lift φ).toAdditiveLeft.toIntLinearMap.comp (firstHurewicz X x).symm.toLinearMap
+
+theorem characterFunctional_hurewicz (X : TopCat.{0}) [PathConnectedSpace X] (x : X)
+    (φ : FundamentalGroup X x →* Multiplicative ℤ) (a : FundamentalGroup X x) :
+    characterFunctional X x φ (firstHurewicz X x (Additive.ofMul (Abelianization.of a))) =
+      Multiplicative.toAdd (φ a) := by
+  unfold characterFunctional
+  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  change Multiplicative.toAdd (Abelianization.lift φ (Abelianization.of a)) = _
+  rw [Abelianization.lift_apply_of]
+
+/-- **Degree-one classes are characters of the fundamental group**:
+`H¹(X; ℤ) ≃ Hom(π₁(X, x), ℤ)` for a path-connected space, `c ↦ ([l] ↦ ⟨c, Hur [l]⟩)`. -/
+def degreeOneCharacter (X : TopCat.{0}) [PathConnectedSpace X] (x : X) :
+    Coh X 1 ≃+ Additive (FundamentalGroup X x →* Multiplicative ℤ) where
+  toFun c := Additive.ofMul (classCharacter X x c)
+  invFun φ := (evaluationSuccEquiv X 0).symm (characterFunctional X x (Additive.toMul φ))
+  left_inv c := by
+    show (evaluationSuccEquiv X 0).symm
+      (characterFunctional X x (Additive.toMul (Additive.ofMul (classCharacter X x c)))) = c
+    rw [toMul_ofMul, LinearEquiv.symm_apply_eq, evaluationSuccEquiv_apply]
+    apply LinearMap.ext
+    intro z
+    obtain ⟨a, rfl⟩ := (firstHurewicz X x).surjective z
+    obtain ⟨p, rfl⟩ := SingularChains.loopClass_surjective a
+    exact characterFunctional_hurewicz X x (classCharacter X x c) _
+  right_inv φ := by
+    apply Additive.toMul.injective
+    rw [toMul_ofMul]
+    apply MonoidHom.ext
+    intro a
+    rw [classCharacter_apply, ← evaluationSuccEquiv_apply, LinearEquiv.apply_symm_apply,
+      characterFunctional_hurewicz, ofAdd_toAdd]
+  map_add' c d := by
+    rw [← ofMul_mul]
+    congr 1
+    apply MonoidHom.ext
+    intro a
+    rw [MonoidHom.mul_apply, classCharacter_apply, classCharacter_apply, classCharacter_apply,
+      map_add, LinearMap.add_apply, ofAdd_add]
+
+theorem degreeOneCharacter_loop (X : TopCat.{0}) [PathConnectedSpace X] (x : X)
+    (c : Coh X 1) (p : Path x x) :
+    Multiplicative.toAdd (Additive.toMul (degreeOneCharacter X x c) ⟦p⟧) =
+      evaluation X 1 c (SingularChains.loopHomologyClass p) := by
+  change Multiplicative.toAdd (Multiplicative.ofAdd (evaluation X 1 c
+    (firstHurewicz X x (SingularChains.loopClass p)))) = _
+  rw [toAdd_ofAdd, firstHurewicz_loop]
+
 end SingularCohomologyCoverTransfer
 
 end
