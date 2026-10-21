@@ -49,10 +49,13 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B029 | N04k | — | blocked by R3 | — | — |
 | B035 | N05f | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{gamma, uClass, wClass, delta, alpha, beta, eta, a, theta, q, h, volume, zeta, t}` (new file `Center/Native/FinitePointCohomology.lean`) | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
 | B036–B043 | N05g–N05n | `4acbc8a4` | `Center.Native.FinitePoint.Cohomology.{eta_three, eta_four, a_three, a_four, theta_zeta, gamma_a, gamma_theta, t_gamma}` (one commit with B035: eight one-line boundaries) | same | within bounds |
-| B044, B045 (lattice part) | N06a, N06b | `257ad956` | `Center.Native.FinitePoint.Lattice.{exteriorOne, exteriorTwo}` (the cohomology outputs `basisOne`, `basisOne_apply`, `action_one`, `basisTwo`, `basisTwo_apply`, `action_two` follow in the next commit) | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds (`[propext]`) |
-| B046–B049 | N06c–N06f | `257ad956` | `Center.Native.FinitePoint.Lattice.{norm_1_1, norm_1_2, norm_2_1, norm_2_2}` | same | within bounds |
-| B050, B051 | N06h, N06i | `257ad956` | `Center.Native.FinitePoint.Lattice.{etaKernel, kernel_exteriorOne, kernel_exteriorTwo}` | same | within bounds |
-| B052–B057 | N06k, N06l, N06m, N06n, N06o, N06p | `257ad956` | `Center.Native.FinitePoint.Lattice.{range_exteriorOne_1, lambda, range_exteriorTwo_1, range_exteriorOne_2, range_exteriorTwo_2, cokernelOne, cokernelOne_mk, cokernelTwo, cokernelTwo_mk}` | same | within bounds |
+| B044, B045 (lattice part) | N06a, N06b | `90c77426` | `Center.Native.FinitePoint.Lattice.{exteriorOne, exteriorTwo}` (the cohomology outputs `basisOne`, `basisOne_apply`, `action_one`, `basisTwo`, `basisTwo_apply`, `action_two` follow in the next commit) | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds (`[propext]`) |
+| B046–B049 | N06c–N06f | `90c77426` | `Center.Native.FinitePoint.Lattice.{norm_1_1, norm_1_2, norm_2_1, norm_2_2}` | same | within bounds |
+| B050, B051 | N06h, N06i | `90c77426` | `Center.Native.FinitePoint.Lattice.{etaKernel, kernel_exteriorOne, kernel_exteriorTwo}` | same | within bounds |
+| B052–B057 | N06k, N06l, N06m, N06n, N06o, N06p | `90c77426` | `Center.Native.FinitePoint.Lattice.{range_exteriorOne_1, lambda, range_exteriorTwo_1, range_exteriorOne_2, range_exteriorTwo_2, cokernelOne, cokernelOne_mk, cokernelTwo, cokernelTwo_mk}` | same | within bounds |
+| B044, B045 (cohomology part) | N06a, N06b | `N06BASES` | `Center.Native.FinitePoint.Cohomology.{basisOne, basisOne_apply, action_one, basisTwo, basisTwo_apply, action_two}` | `lake.sh build Center.Native.FinitePointLattices Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
+| B065, B067 | N06ac, N06ad | `N06BASES` | `Center.Native.FinitePoint.Cohomology.{basisZero, basisZero_apply, action_zero, basisThree, basisThree_apply, action_three}` | same | within bounds |
+| B066, B068 | N06g, N06j | `N06BASES` | `Center.Native.FinitePoint.Cohomology.{kernel_zero, kernel_three}` | same | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -588,3 +591,12 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `LinearMap.quotKerEquivOfSurjective`, so `cokernelOne_mk`, `cokernelTwo_mk` are `rfl`. Helpers:
   `lambda_apply`, `range_exteriorOne`, `range_exteriorTwo` (the two images for both cone points at once),
   `lambda_surjective`.
+- B044, B045, B065–B068 (cohomology part): `basisOne` is `Pi.basisFun` transported through `characterClassEquiv 3`;
+  `basisTwo`, `basisZero`, `basisThree` are `coordinateCohomologyBasis 3 r` reindexed through the explicit tuple
+  enumerations `planeIndex` (`{0,1}, {0,2}, {1,2}`, decided by `planeIndex_val`), `pointIndex`, `cubeIndex`
+  (`cubeIndex_val`). The matrices of the pullback are computed as periods: the entry `(I', J)` is the determinant
+  of the minor `Bᵢ(J a, I' b)` (`determinant_period`, `orderedCup_natural`), decided by `decide`; in degree one
+  through `characterClass_natural`. Four FREE helpers appended to `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`:
+  `coordinateCohomologyBasis_repr` (the coordinates in the coordinate basis are the periods on the coordinate
+  sub-torus classes), `orderedCup_zero`, `orderedCup_two`, `orderedCup_three` (short ordered cups as cup products).
+  `kernel_three` is `kernel_zero` (identical statements).

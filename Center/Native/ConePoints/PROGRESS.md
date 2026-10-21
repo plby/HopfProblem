@@ -110,7 +110,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (deviation recorded in the receipt).
 - B035–B043 (N05f–N05n) `4acbc8a4` — new `Center/Native/FinitePointCohomology.lean` (marked classes of `T⁴`, cup relations).
 - B046–B057 (N06c–N06f, N06h, N06i, N06k–N06p) and the lattice halves of B044, B045 (N06a, N06b: `exteriorOne`,
-  `exteriorTwo`) `257ad956` — FinitePointLattices.lean (exterior action matrices, norms, kernels, images, cokernels).
+  `exteriorTwo`) `90c77426` — FinitePointLattices.lean (exterior action matrices, norms, kernels, images, cokernels).
 
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
@@ -138,10 +138,11 @@ fields signature / visibility / imports / dependencies / representation / destin
 - The 260 nodes formerly blocked by R3 are open since the third seat (list: `python3 deps2.py N04h` in the seat scratch,
   file `newly_free.txt`); the third seat works through them in ledger order.
 
+- B044, B045 (cohomology halves), B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j) `N06BASES` — FinitePointCohomology.lean
+  (coordinate bases of `H*(T³)`, matrices of the exterior action); four FREE helpers appended to Lib TorusExterior.lean.
+
 ## In progress (third seat)
-- B044, B045, B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j): the coordinate bases of `H*(T³)` and the matrices
-  of the exterior action, in FinitePointCohomology.lean (helpers `coordinateCohomologyBasis_repr`, `orderedCup_zero`,
-  `orderedCup_two`, `orderedCup_three` appended to Lib TorusExterior.lean).
+- B058–B064 (N06v–N06ab): the cup coefficients, by normalizing nested cup products of `γ, u, w, δ`.
 
 ## Next
 - In ledger order: B058–B064 (N06v–N06ab, cup coefficients), B069–B073 (N06q–N06u, the invariant bases), N07c (register P-1, blocked), N03g (R4),

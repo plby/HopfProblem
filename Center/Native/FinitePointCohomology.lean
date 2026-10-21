@@ -168,4 +168,120 @@ theorem gamma_theta (i : Fin 2) : cup (torus 4) 1 3 gamma (theta i) = volume := 
 theorem t_gamma (i : Fin 2) : t i = (-sign i) • gamma :=
   rfl
 
+/-! ## The coordinate bases of `H*(T³)` and the exterior action of `Bᵢ` -/
+
+/-- The basis `(u, w, δ)` of `H¹(T³)` dual to the coordinate circles. -/
+def basisOne : Module.Basis (Fin 3) ℤ (Coh (torus 3) 1) :=
+  (Pi.basisFun ℤ (Fin 3)).map (characterClassEquiv 3)
+
+theorem basisOne_apply (j : Fin 3) :
+    basisOne j = pullback (character (Pi.single j 1)) 1 circleGenerator := by
+  rw [basisOne, Module.Basis.map_apply, Pi.basisFun_apply, characterClassEquiv_apply,
+    characterClass_apply]
+
+/-- `Bᵢᵀ` is the matrix of the pullback along `Bᵢ` on `H¹(T³)`. -/
+theorem action_one (i : Fin 2) :
+    LinearMap.toMatrix basisOne basisOne (pullback (torusMap (kernelMatrix i)) 1) = exteriorOne i := by
+  ext i' j
+  rw [LinearMap.toMatrix_apply, basisOne, Module.Basis.map_apply, Module.Basis.map_repr,
+    LinearEquiv.trans_apply, Pi.basisFun_apply, Pi.basisFun_repr, characterClassEquiv_apply,
+    characterClass_natural, ← characterClassEquiv_apply, LinearEquiv.symm_apply_apply]
+  fin_cases i <;> fin_cases i' <;> fin_cases j <;>
+    simp [kernelMatrix, exteriorOne, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+
+/-- The three coordinate planes of `T³` in the order `{0,1}, {0,2}, {1,2}`. -/
+def planeIndex : Fin 3 ≃ (Fin 2 ↪o Fin 3) :=
+  (Fin.revPerm : Equiv.Perm (Fin 3)).trans (coordinateIndexEquiv 3 2)
+
+theorem planeIndex_val : ∀ (k : Fin 3) (a : Fin 2),
+    planeIndex k a = ![![0, 1], ![0, 2], ![1, 2]] k a := by
+  decide
+
+/-- The basis `(u ∪ w, u ∪ δ, w ∪ δ)` of `H²(T³)`. -/
+def basisTwo : Module.Basis (Fin 3) ℤ (Coh (torus 3) 2) :=
+  (coordinateCohomologyBasis 3 2).reindex planeIndex.symm
+
+theorem basisTwo_apply (j : Fin 3) : basisTwo j =
+    ![cup (torus 3) 1 1 (basisOne 0) (basisOne 1),
+      cup (torus 3) 1 1 (basisOne 0) (basisOne 2),
+      cup (torus 3) 1 1 (basisOne 1) (basisOne 2)] j := by
+  rw [basisTwo, Module.Basis.reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_apply,
+    orderedCup_two]
+  fin_cases j <;> simp [planeIndex_val, basisOne_apply, characterClass_apply]
+
+/-- `∧²Bᵢᵀ` is the matrix of the pullback along `Bᵢ` on `H²(T³)`: its entries are the `2 × 2`
+minors, the periods of the pulled-back coordinate planes. -/
+theorem action_two (i : Fin 2) :
+    LinearMap.toMatrix basisTwo basisTwo (pullback (torusMap (kernelMatrix i)) 2) = exteriorTwo i := by
+  ext i' j
+  rw [LinearMap.toMatrix_apply, basisTwo, Module.Basis.reindex_apply, Module.Basis.repr_reindex_apply,
+    Equiv.symm_symm, coordinateCohomologyBasis_repr, coordinateCohomologyBasis_apply,
+    orderedCup_natural]
+  change evaluation (torus 3) 2 (gradedMarking 3 2 (exteriorPower.ιMulti ℤ 2 _)) _ = _
+  rw [determinant_period]
+  fin_cases i <;> fin_cases i' <;> fin_cases j <;> decide
+
+/-- The unique empty coordinate tuple. -/
+def pointIndex : Fin 1 ≃ (Fin 0 ↪o Fin 3) := coordinateIndexEquiv 3 0
+
+/-- The basis `(1)` of `H⁰(T³)`. -/
+def basisZero : Module.Basis (Fin 1) ℤ (Coh (torus 3) 0) :=
+  (coordinateCohomologyBasis 3 0).reindex pointIndex.symm
+
+theorem basisZero_apply (j : Fin 1) : basisZero j = GradedMonoid.GOne.one := by
+  rw [basisZero, Module.Basis.reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_apply,
+    orderedCup_zero]
+  rfl
+
+/-- `Bᵢ` acts trivially on `H⁰(T³)`. -/
+theorem action_zero (i : Fin 2) :
+    LinearMap.toMatrix basisZero basisZero (pullback (torusMap (kernelMatrix i)) 0) = 1 := by
+  ext i' j
+  rw [LinearMap.toMatrix_apply, basisZero, Module.Basis.reindex_apply,
+    Module.Basis.repr_reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_repr,
+    coordinateCohomologyBasis_apply, orderedCup_natural]
+  change evaluation (torus 3) 0 (gradedMarking 3 0 (exteriorPower.ιMulti ℤ 0 _)) _ = _
+  rw [determinant_period]
+  fin_cases i <;> fin_cases i' <;> fin_cases j <;> decide
+
+/-- The unique full coordinate tuple. -/
+def cubeIndex : Fin 1 ≃ (Fin 3 ↪o Fin 3) := coordinateIndexEquiv 3 3
+
+theorem cubeIndex_val : ∀ (k : Fin 1) (a : Fin 3), cubeIndex k a = a := by
+  decide
+
+/-- The basis `(u ∪ w ∪ δ)` of `H³(T³)`. -/
+def basisThree : Module.Basis (Fin 1) ℤ (Coh (torus 3) 3) :=
+  (coordinateCohomologyBasis 3 3).reindex cubeIndex.symm
+
+theorem basisThree_apply (j : Fin 1) :
+    basisThree j = cup (torus 3) 2 1 (basisTwo 0) (basisOne 2) := by
+  rw [basisThree, Module.Basis.reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_apply,
+    orderedCup_three, basisTwo_apply]
+  simp [cubeIndex_val, basisOne_apply, characterClass_apply]
+
+/-- `Bᵢ` acts trivially on `H³(T³)`: `det Bᵢ = 1`. -/
+theorem action_three (i : Fin 2) :
+    LinearMap.toMatrix basisThree basisThree (pullback (torusMap (kernelMatrix i)) 3) = 1 := by
+  ext i' j
+  rw [LinearMap.toMatrix_apply, basisThree, Module.Basis.reindex_apply,
+    Module.Basis.repr_reindex_apply, Equiv.symm_symm, coordinateCohomologyBasis_repr,
+    coordinateCohomologyBasis_apply, orderedCup_natural]
+  change evaluation (torus 3) 3 (gradedMarking 3 3 (exteriorPower.ιMulti ℤ 3 _)) _ = _
+  rw [determinant_period]
+  fin_cases i <;> fin_cases i' <;> fin_cases j <;> decide
+
+/-- The invariants of the trivial action on `H⁰(T³) ≅ ℤ` are everything. -/
+theorem kernel_zero : LinearMap.ker (Matrix.toLin' ((1 : Matrix (Fin 1) (Fin 1) ℤ) - 1)) =
+    Submodule.span ℤ ({![1]} : Set (Fin 1 → ℤ)) := by
+  ext x
+  rw [LinearMap.mem_ker, Submodule.mem_span_singleton, sub_self, map_zero, LinearMap.zero_apply]
+  refine ⟨fun _ => ⟨x 0, ?_⟩, fun _ => rfl⟩
+  ext j; fin_cases j; simp
+
+/-- The invariants of the trivial action on `H³(T³) ≅ ℤ` are everything. -/
+theorem kernel_three : LinearMap.ker (Matrix.toLin' ((1 : Matrix (Fin 1) (Fin 1) ℤ) - 1)) =
+    Submodule.span ℤ ({![1]} : Set (Fin 1 → ℤ)) :=
+  kernel_zero
+
 end Center.Native.FinitePoint.Cohomology

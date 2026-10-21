@@ -805,6 +805,45 @@ theorem torusFour_ranks :
   simp only [torusCoh_finrank]
   decide
 
+/-! ## Evaluation coordinates and short ordered cups -/
+
+/-- The coordinates of a class in the coordinate cohomology basis are its periods on the coordinate
+sub-torus classes. -/
+theorem coordinateCohomologyBasis_repr (n r : ℕ) (x : Coh (torus n) r) (I : Fin r ↪o Fin n) :
+    (coordinateCohomologyBasis n r).repr x I = evaluation (torus n) r x (coordinateClass I) := by
+  rw [coordinateCohomologyBasis, Module.Basis.map_repr, LinearEquiv.trans_apply,
+    Module.Basis.dualBasis_repr, LinearEquiv.symm_symm, torusEvaluationEquiv_apply,
+    coordinateHomologyBasis_apply]
+
+/-- The empty ordered cup is the unit class. -/
+theorem orderedCup_zero (n : ℕ) (v : Fin 0 → (Fin n → ℤ)) :
+    orderedCup n 0 v = unitClass (torus n) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 0
+  rw [orderedCup_total]
+  simp only [List.ofFn_zero, List.prod_nil]
+  rfl
+
+/-- The ordered cup of two characters is their cup product. -/
+theorem orderedCup_two (n : ℕ) (v : Fin 2 → (Fin n → ℤ)) :
+    orderedCup n 2 v = cup (torus n) 1 1 (characterClass n (v 0)) (characterClass n (v 1)) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 2
+  rw [orderedCup_total]
+  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one,
+    Fin.succ_zero_eq_one]
+  rw [DirectSum.of_mul_of]
+  rfl
+
+/-- The ordered cup of three characters is their left-associated cup product. -/
+theorem orderedCup_three (n : ℕ) (v : Fin 3 → (Fin n → ℤ)) :
+    orderedCup n 3 v = cup (torus n) 2 1 (cup (torus n) 1 1 (characterClass n (v 0))
+      (characterClass n (v 1))) (characterClass n (v 2)) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 3
+  rw [orderedCup_total]
+  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one,
+    Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+  rw [← mul_assoc, DirectSum.of_mul_of, DirectSum.of_mul_of]
+  rfl
+
 end SingularIntegralCohomology
 
 end
