@@ -141,7 +141,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B044, B045 (cohomology halves), B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j) `73793fa1` — FinitePointCohomology.lean
   (coordinate bases of `H*(T³)`, matrices of the exterior action); four FREE helpers appended to Lib TorusExterior.lean.
 
-- B058–B064 (N06v–N06ab) `N06COEFF` — FinitePointCohomology.lean (the marked pairing coefficients, by the
+- B058–B064 (N06v–N06ab) `695c8d01` — FinitePointCohomology.lean (the marked pairing coefficients, by the
   normal form of nested cup products, tactic `cup_normal`).
 
 ## In progress (third seat)
