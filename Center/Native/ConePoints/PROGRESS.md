@@ -138,7 +138,7 @@ fields signature / visibility / imports / dependencies / representation / destin
 - The 260 nodes formerly blocked by R3 are open since the third seat (list: `python3 deps2.py N04h` in the seat scratch,
   file `newly_free.txt`); the third seat works through them in ledger order.
 
-- B044, B045 (cohomology halves), B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j) `N06BASES` — FinitePointCohomology.lean
+- B044, B045 (cohomology halves), B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j) `73793fa1` — FinitePointCohomology.lean
   (coordinate bases of `H*(T³)`, matrices of the exterior action); four FREE helpers appended to Lib TorusExterior.lean.
 
 ## In progress (third seat)
