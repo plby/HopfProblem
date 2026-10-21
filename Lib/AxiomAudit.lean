@@ -9381,6 +9381,18 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.contDiffOn_infty_of_one
 
 
+/-! ## `Lib.Geometry.Complex.Atlas` -/
+
+#check @ComplexManifold.maxAtlas
+#print axioms ComplexManifold.maxAtlas
+#check @ComplexManifold.crossCompatible
+#print axioms ComplexManifold.crossCompatible
+#check @ComplexManifold.maxAtlas_eq_iff
+#print axioms ComplexManifold.maxAtlas_eq_iff
+#check @ComplexManifold.identity_structomorph_iff
+#print axioms ComplexManifold.identity_structomorph_iff
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

@@ -13,7 +13,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 - C1-N01 — `Lib/Analysis/Calculus/ContDiff/ComplexBasic.lean`, outputs
   `ComplexManifold.holomorphic_id`, `holomorphic_comp`, `holomorphic_local`,
-  `contDiffOn_infty_of_one`; audit probes added in `Lib/AxiomAudit.lean`. Commit: see receipt.
+  `contDiffOn_infty_of_one`; audit probes added in `Lib/AxiomAudit.lean`. Commit `fb5f5453`.
+- C1-N02 — `Lib/Geometry/Complex/Atlas.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), outputs `ComplexManifold.maxAtlas`, `crossCompatible`,
+  `maxAtlas_eq_iff`, `identity_structomorph_iff`. Commit: see receipt.
 
 ## In progress
 
@@ -21,8 +24,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N02 (`Lib/Geometry/Complex/Atlas.lean`, new file; register in `Lib.lean` and
-  `Lib/AxiomAudit.lean`).
+- C1-N03 (`Lib/Geometry/Complex/Atlas.lean`): open restriction; plan: general helpers
+  (chart representation of a `ContMDiff` map in maximal-atlas charts, `ContMDiff` from chart
+  representations, maps into the source of a local diffeomorphism, equal maximal atlases from an
+  identity diffeomorphism) placed before `section N03`.
 
 ## Blocked
 

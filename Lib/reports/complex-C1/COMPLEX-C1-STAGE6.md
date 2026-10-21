@@ -33,7 +33,16 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `ContDiffOn ℂ ∞ f s` is exactly the recorded statement. Suggested Stage-1 addendum to P004: the
   sentence "equivalently, the derivative form of the one-variable formula shows that every
   directional derivative of a `C^1` map is again `C^1`, and induction gives all orders".
-- commit: recorded in the git log of the branch (`feat(Lib): …` for C1-N01).
+- commit: `fb5f5453`.
+
+### C1-N02 — `Lib/Geometry/Complex/Atlas.lean` (new module)
+
+- outputs: `ComplexManifold.maxAtlas`, `ComplexManifold.crossCompatible`,
+  `ComplexManifold.maxAtlas_eq_iff`, `ComplexManifold.identity_structomorph_iff` (signatures as
+  recorded; legacy header). Module registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
+- axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N02)`).
 
 ## Returns
 
