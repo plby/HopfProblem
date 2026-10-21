@@ -844,6 +844,18 @@ theorem orderedCup_three (n : ℕ) (v : Fin 3 → (Fin n → ℤ)) :
   rw [← mul_assoc, DirectSum.of_mul_of, DirectSum.of_mul_of]
   rfl
 
+/-- The ordered cup of four characters is their left-associated cup product. -/
+theorem orderedCup_four (n : ℕ) (v : Fin 4 → (Fin n → ℤ)) :
+    orderedCup n 4 v = cup (torus n) 3 1 (cup (torus n) 2 1 (cup (torus n) 1 1
+      (characterClass n (v 0)) (characterClass n (v 1))) (characterClass n (v 2)))
+      (characterClass n (v 3)) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 4
+  rw [orderedCup_total]
+  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one,
+    Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+  rw [← mul_assoc, ← mul_assoc, DirectSum.of_mul_of, DirectSum.of_mul_of, DirectSum.of_mul_of]
+  rfl
+
 end SingularIntegralCohomology
 
 end
