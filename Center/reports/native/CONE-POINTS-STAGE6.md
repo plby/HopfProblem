@@ -60,6 +60,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B069–B073 | N06q, N06r, N06s, N06t, N06u | `10fb7958` | `Center.Native.FinitePoint.Cohomology.{actionPullback, invariants, invariants_iff, invariantBasis0, invariantBasis0_single, invariantBasis1, invariantBasis1_single, invariantBasis2, invariantBasis2_single, invariantBasis3, invariantBasis3_single, invariantBasis4, invariantBasis4_single}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds (all 13, and the FREE helper `orderedCup_four`) |
 | B093, B094 | N09a, N09b | `2853b1e5` | `Center.Native.FinitePoint.Lattice.{etaLattice, kernel_character_pair, latticeCokernel, latticeCokernel_mk}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B095–B097 | N09c, N09d, N09e | `dc8f3e3c` | `Center.Native.FinitePoint.MappingTori.{abelianCoordinates, abelianCoordinates_class, firstHomologyCoordinates, firstHomologyCoordinates_cover}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8823 jobs).` | within bounds |
+| B115 | N14b | `0ead2673` | `Center.Native.FinitePoint.Cohomology.{coverPullback, coverPullback_invariant}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -646,3 +647,5 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `firstHomologyCoordinates_cover` is computed on the period loop of `λ`, whose lift is the straight segment
   (`endpointEquivOp_lift`); the deck element is `t_λ` by the freeness of the deck action, the new FREE helper
   `AffineCyclicQuotient.deckAction_zero_injective` appended to `Lib/Topology/MappingTorus/AffineQuotient.lean`.
+- B115: `coverPullback` is the recorded constructor verbatim; the invariance is `pullback_comp` and the equation
+  `ρᵢ(c) ≫ πᵢ = πᵢ` of continuous maps (`orbitMap_cyclicAction`, `Quotient.sound`).

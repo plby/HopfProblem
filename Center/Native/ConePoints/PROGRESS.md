@@ -155,8 +155,10 @@ fields signature / visibility / imports / dependencies / representation / destin
   the covering/Hurewicz square); FREE helper `deckAction_zero_injective` in AffineQuotient.lean. The file now
   imports FinitePointCohomology (recorded), CoverTransfer and FundamentalGroup/HomotopyEquiv (deviations recorded).
 
+- B115 (N14b) `0ead2673` — FinitePointCohomology.lean (`coverPullback`, invariance under the cyclic action).
+
 ## In progress (third seat)
-- nothing in flight.
+- B106–B110 (N12d–N12h): the cohomology transfer of a finite covering (CoverTransfer.lean).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
