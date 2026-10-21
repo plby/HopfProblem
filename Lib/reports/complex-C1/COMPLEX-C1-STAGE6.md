@@ -144,9 +144,28 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   recorded; the two value equations are `rfl`). Helpers: `glue_inl_eq_inr_iff`, `glue_graph_eq`
   (the graph is the preimage of the diagonal), `glue_separated_of_graph_closed`,
   `glue_graph_closed_of_separated`.
-- focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding` (see below).
+- focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding` → `Build completed successfully (8706 jobs).`
 - axioms: all five outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N11)`).
+- commit: `07bccd5c`.
+
+### C1-N12 — `Lib/Geometry/Complex/Gluing.lean` (new module)
+
+- outputs: `ComplexManifold.glueAtlas`, `ComplexManifold.overlapHolomorphic`,
+  `ComplexManifold.holomorphic_gluing`, `ComplexManifold.overlapHolomorphic_iff`,
+  `ComplexManifold.glueAtlas_nonempty` (signatures and the two definition bodies as recorded;
+  `glueAtlas_nonempty` by the recorded `simp only [glueAtlas, dif_pos …]`). Module registered in
+  `Lib.lean`, probes in `Lib/AxiomAudit.lean`. Helpers: `glue_inl_isLocalDiffeomorph`,
+  `glue_inr_isLocalDiffeomorph` (for the structure with the charts of both pieces, the inclusion of
+  a piece is a holomorphic local diffeomorphism: its chart representation in the piece's chart and
+  the glued chart is the identity, P040), `sum_inl_isLocalDiffeomorph`, `sum_inr_isLocalDiffeomorph`
+  (the sum injections for the disjoint-union structure). The empty case of `holomorphic_gluing`
+  composes these with the transported biholomorphism `transport_biholomorph` along
+  `emptyGlueHomeomorph`; `overlapHolomorphic_iff` is `holomorphic_into_open_iff` and
+  `holomorphic_on_open_iff` applied to the two coordinate descriptions of the overlap
+  homeomorphism (`Glue.transitionLR_apply`, `Glue.transitionRL_apply`).
+- focused check: `lake.sh build Lib.Geometry.Complex.Gluing` → `Build completed successfully (8711 jobs).`
+- axioms: all five outputs and the four helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N12)`), recorded at the next boundary.
 
 ## Returns
 

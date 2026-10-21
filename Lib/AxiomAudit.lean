@@ -9501,6 +9501,20 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.emptyGlueHomeomorph_inr
 
 
+/-! ## `Lib.Geometry.Complex.Gluing` -/
+
+#check @ComplexManifold.glueAtlas
+#print axioms ComplexManifold.glueAtlas
+#check @ComplexManifold.overlapHolomorphic
+#print axioms ComplexManifold.overlapHolomorphic
+#check @ComplexManifold.holomorphic_gluing
+#print axioms ComplexManifold.holomorphic_gluing
+#check @ComplexManifold.overlapHolomorphic_iff
+#print axioms ComplexManifold.overlapHolomorphic_iff
+#check @ComplexManifold.glueAtlas_nonempty
+#print axioms ComplexManifold.glueAtlas_nonempty
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

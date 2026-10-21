@@ -52,7 +52,12 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   outputs `glue_t2_iff_graph_closed`, `glue_separated_iff_graph_closed`, `emptyGlueHomeomorph`,
   `emptyGlueHomeomorph_inl`, `emptyGlueHomeomorph_inr`; helpers `glue_inl_eq_inr_iff`,
   `glue_graph_eq`, `glue_separated_of_graph_closed`, `glue_graph_closed_of_separated`.
-  Commit: see receipt.
+  Commit `07bccd5c`.
+- C1-N12 — `Lib/Geometry/Complex/Gluing.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), outputs `glueAtlas`, `overlapHolomorphic`, `holomorphic_gluing`,
+  `overlapHolomorphic_iff`, `glueAtlas_nonempty`; helpers `glue_inl_isLocalDiffeomorph`,
+  `glue_inr_isLocalDiffeomorph`, `sum_inl_isLocalDiffeomorph`, `sum_inr_isLocalDiffeomorph`.
+  Commit: the `(C1-N12)` commit in the git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -60,14 +65,15 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N12/N13 in the new `Lib/Geometry/Complex/Gluing.lean` (imports `Lib.Geometry.Complex.Atlas`,
-  `Lib.Geometry.Manifold.Gluing.OpenEmbedding`). Plan: `overlapHolomorphic_iff` by
-  `holomorphic_into_open_iff` and `holomorphic_on_open_iff`; `holomorphic_gluing` by
-  `Glue.isManifold` in the nonempty case and by transport from `X ⊕ Y` in the empty case; N13
-  through a helper "`φ` is a local diffeomorphism at `ψ x` when `φ ∘ ψ` and `ψ` are at `x`".
+- C1-N13 in `Lib/Geometry/Complex/Gluing.lean`: a full draft (compiled green except for the N12
+  fix already applied) is in `/home/goblin/seats/stage6-complex-C1/scratch/N12Draft.lean`,
+  section `N13` plus the helper `isLocalDiffeomorphAt_of_comp` ("`φ` is a local diffeomorphism at
+  `ψ x` when `φ ∘ ψ` and `ψ` are at `x`"). Then N14/N15/N17 in the new
+  `Lib/Geometry/Complex/FiniteQuotient.lean`, N16 in `AffineLattice.lean`, N18 in `Real.lean`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
+  `IsLocalDiffeomorphAt.comp` takes the explicit model `K` and target `P` before the two proofs.
 
 ## Blocked
 
