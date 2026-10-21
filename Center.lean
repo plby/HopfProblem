@@ -100,6 +100,7 @@ import Center.Native.FinitePointManifolds
 import Center.Native.FinitePointCharts
 import Center.Native.FinitePointPolyhedron
 import Center.Native.Complex.OpenCenter
+import Center.Native.Complex.ToricCap
 
 /-!
 # `Center`: material specific to the center construction

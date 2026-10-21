@@ -80,8 +80,13 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   N01–N18 are done. Commit `fac723ff`.
 - C1-N19 — `Center/Native/Complex/OpenCenter.lean` (new; registered in `Center.lean`, probed in
   `Center/Proof/AxiomAudit.lean`), outputs `Center.Native.Complex.openAtlas`,
-  `Center.Native.Complex.open_isManifold`. Commit: the `(C1-N19)` commit in the git log (hash
-  recorded at the next boundary).
+  `Center.Native.Complex.open_isManifold`. Commit `3ff9b792`.
+- C1-N20 — `Center/Native/Complex/ToricCap.lean` (new; registered in `Center.lean`, probed in
+  `Center/Proof/AxiomAudit.lean`), outputs `toricThreefold_isManifold`, `toricDeck_holomorphic`,
+  `toricTube_isManifold`, `toricTube_action_holomorphic`, `toricCap_isManifold`, `capAtlas`,
+  `cap_isManifold`; helpers `toricChart_holomorphic`, `toricCoordChart_holomorphicOn`,
+  `holomorphic_of_chart`. Commit: the `(C1-N20)` commit in the git log (hash recorded at the
+  next boundary).
 
 ## In progress
 
@@ -89,8 +94,7 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- The remaining CHARGED nodes: N20 `Center/Native/Complex/ToricCap.lean` (imports
-  `Lib.Geometry.Complex.Atlas`, `Lib.Geometry.Complex.Quotient`, `Center.Native.Smooth.ToricCap`),
+- The remaining CHARGED nodes:
   N21–N23 `ClosedCenter.lean` (imports `Lib.Geometry.Complex.Gluing`,
   `Center.Native.Complex.OpenCenter`, `Center.Native.Complex.ToricCap`,
   `Center.Native.ClosedCenterData`), N24–N26 `FinitePointCharts.lean` (imports

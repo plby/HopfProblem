@@ -97,6 +97,7 @@ import Center.Native.CuspFibre.Geometry
 import Center.Native.CuspFibre.Retraction
 import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
+import Center.Native.Complex.ToricCap
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1265,3 +1266,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.openAtlas
 #check @Center.Native.Complex.open_isManifold
 #print axioms Center.Native.Complex.open_isManifold
+
+/-! ## `Center.Native.Complex.ToricCap` -/
+
+#check @Center.Native.Complex.toricThreefold_isManifold
+#print axioms Center.Native.Complex.toricThreefold_isManifold
+#check @Center.Native.Complex.toricDeck_holomorphic
+#print axioms Center.Native.Complex.toricDeck_holomorphic
+#check @Center.Native.Complex.toricTube_isManifold
+#print axioms Center.Native.Complex.toricTube_isManifold
+#check @Center.Native.Complex.toricTube_action_holomorphic
+#print axioms Center.Native.Complex.toricTube_action_holomorphic
+#check @Center.Native.Complex.toricCap_isManifold
+#print axioms Center.Native.Complex.toricCap_isManifold
+#check @Center.Native.Complex.capAtlas
+#print axioms Center.Native.Complex.capAtlas
+#check @Center.Native.Complex.cap_isManifold
+#print axioms Center.Native.Complex.cap_isManifold

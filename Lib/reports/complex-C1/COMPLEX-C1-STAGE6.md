@@ -299,7 +299,31 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.OpenCenter` →
   `Build completed successfully (8737 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N19)`), recorded at the next boundary.
+- commit: `3ff9b792`.
+
+### C1-N20 — `Center/Native/Complex/ToricCap.lean` (new module)
+
+- outputs: `Center.Native.Complex.toricThreefold_isManifold`, `toricDeck_holomorphic`,
+  `toricTube_isManifold`, `toricTube_action_holomorphic`, `toricCap_isManifold`, `capAtlas`
+  (body as recorded: `modelChange` along `(EuclideanSpace.equiv (Fin 3) ℂ).symm`),
+  `cap_isManifold` (signatures as recorded). Imports `Lib.Geometry.Complex.Atlas`,
+  `Lib.Geometry.Complex.Quotient`, `Center.Native.Smooth.ToricCap` (§1 manifest). Module
+  registered in `Center.lean`, probes in `Center/Proof/AxiomAudit.lean`.
+- helpers (the complex twins of the real chart lemmas of `Center/Native/Smooth/ToricCap.lean`):
+  `toricChart_holomorphic` (the chart maps `ℂ³ → Y` are holomorphic: inverses of maximal-atlas
+  charts), `toricCoordChart_holomorphicOn` (the coordinate charts are holomorphic on their
+  sources), `holomorphic_of_chart` (a map out of `Y` is holomorphic when it is in every chart).
+- proofs (P054): `toricThreefold_isManifold` by `isManifold_of_contDiffOn` on the monomial
+  transitions `contDiffOn_transition` (holomorphic of all orders, lowered to order one) read
+  through `transition_source` and `coordChart_chart_of_mem`; `toricDeck_holomorphic` since the
+  deck translations are the identity in charts (`deckAct_chart`); `toricTube_isManifold` is the
+  open-subset instance; `toricTube_action_holomorphic` by `holomorphic_into_open_iff` (N03);
+  `toricCap_isManifold` is `quotient_isManifold` (N08) on `isQuotientCoveringMap_capMk`;
+  `cap_isManifold` is `modelChange_isManifold` (N04).
+- focused check: `lake.sh build Center.Native.Complex.ToricCap` →
+  `Build completed successfully (8748 jobs).`
+- axioms: all seven outputs and the three helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N20)`), recorded at the next boundary.
 
 ## Returns
 
