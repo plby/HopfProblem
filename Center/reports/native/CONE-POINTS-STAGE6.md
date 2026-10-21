@@ -61,6 +61,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B093, B094 | N09a, N09b | `2853b1e5` | `Center.Native.FinitePoint.Lattice.{etaLattice, kernel_character_pair, latticeCokernel, latticeCokernel_mk}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B095–B097 | N09c, N09d, N09e | `dc8f3e3c` | `Center.Native.FinitePoint.MappingTori.{abelianCoordinates, abelianCoordinates_class, firstHomologyCoordinates, firstHomologyCoordinates_cover}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8823 jobs).` | within bounds |
 | B115 | N14b | `0ead2673` | `Center.Native.FinitePoint.Cohomology.{coverPullback, coverPullback_invariant}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds |
+| B106–B109 | N12d, N12e, N12f, N12g | `30585482` | `SingularCohomologyCoverTransfer.{cohomologyTransfer, transfer_degree, transfer_norm, transfer_kernel_torsion}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -649,3 +650,11 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `AffineCyclicQuotient.deckAction_zero_injective` appended to `Lib/Topology/MappingTorus/AffineQuotient.lean`.
 - B115: `coverPullback` is the recorded constructor verbatim; the invariance is `pullback_comp` and the equation
   `ρᵢ(c) ≫ πᵢ = πᵢ` of continuous maps (`orbitMap_cyclicAction`, `Quotient.sound`).
+- B106–B109: `cohomologyTransfer` is the recorded constructor verbatim. The degree identity is the chain-level
+  identity `p_# ∘ transfer = m` (`inducedChain_chainTransferDegree`: the `m` lifts of a simplex all map back to it),
+  dualized and passed to cohomology (`chainTransfer_comp_chainMap`, `homologyMap_dualMap_nsmul_apply`); the norm
+  identity is the chain-level identity `transfer ∘ p_# = ∑_g g_#` for a principal covering (`liftEquivGroup`: the lifts
+  of `p ∘ σ` are the translates `g • σ`, by the cancellation and transitivity of `IsQuotientCoveringMap`;
+  `chainTransferDegree_inducedChain`, `chainMap_comp_chainTransfer`, `homologyMap_dualMap_sum_apply`). Helpers:
+  `chainMap`, `pullback_eq_homologyMap`, `chainMap_f`, `dualComplexFunctor_additive`, `dualMap_add`, `dualMap_zero`,
+  `sum_f_apply`. `transfer_kernel_torsion` is the degree identity applied to a class in the kernel.

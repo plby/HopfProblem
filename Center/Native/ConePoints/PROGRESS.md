@@ -157,8 +157,11 @@ fields signature / visibility / imports / dependencies / representation / destin
 
 - B115 (N14b) `0ead2673` — FinitePointCohomology.lean (`coverPullback`, invariance under the cyclic action).
 
+- B106–B109 (N12d–N12g) `30585482` — CoverTransfer.lean (the cohomology transfer, the degree and norm identities,
+  the torsion kernel).
+
 ## In progress (third seat)
-- B106–B110 (N12d–N12h): the cohomology transfer of a finite covering (CoverTransfer.lean).
+- B110 (N12h, the rational invariant isomorphism) assessed next; then B113 (N13c), B114 (N13d), B116–B117 (N14c–d).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
