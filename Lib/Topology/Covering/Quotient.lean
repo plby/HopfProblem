@@ -565,3 +565,51 @@ theorem CoveringOrthant.localChart_coordinate_identity {G M Q H : Type*} [Group 
   have hze := localChart_target_subset hq e a hz
   rw [localChart_symm_apply, he (e.symm z) (e.map_target hze), e.right_inv hze]
 
+
+
+universe u v w a
+
+namespace ComplexManifold
+
+/-! ## Quotient topology of a free properly discontinuous action -/
+
+section N06
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [LocallyCompactSpace M]
+  {G : Type v} [Group G] [MulAction G M] [ContinuousConstSMul G M]
+  [ProperlyDiscontinuousSMul G M]
+
+/-- The orbit projection of a free properly discontinuous action on a locally compact Hausdorff
+space is a quotient covering map. -/
+theorem free_proper_cover
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :
+    IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G M)) G := by
+  have : IsCancelSMul G M := isCancelSMul_iff_eq_one_of_smul_eq.2 hfree
+  exact isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul
+
+/-- Every point of a free properly discontinuous action has an open neighbourhood disjoint
+from all its translates by nontrivial group elements. -/
+theorem disjoint_sheets
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) (x : M) :
+    ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
+      ∀ g : G, g ≠ 1 → Disjoint ((fun y : M => g • y) '' U) U := by
+  obtain ⟨U, hU, hdisj⟩ := (free_proper_cover hfree).disjoint x
+  refine ⟨interior U, isOpen_interior, mem_interior_iff_mem_nhds.2 hU, fun g hg => ?_⟩
+  rw [Set.disjoint_iff_inter_eq_empty]
+  by_contra hne
+  exact hg (hdisj g ((Set.nonempty_iff_ne_empty.2 hne).mono
+    (Set.inter_subset_inter (Set.image_mono interior_subset) interior_subset)))
+
+set_option linter.unusedVariables false in
+/-- The orbit space of a free properly discontinuous action on a second-countable locally
+compact Hausdorff space is Hausdorff and second countable. -/
+theorem free_proper_quotient_topology [SecondCountableTopology M]
+    (hfree : ∀ (g : G) (x : M), g • x = x → g = 1) :
+    T2Space (MulAction.orbitRel.Quotient G M) ∧
+    SecondCountableTopology (MulAction.orbitRel.Quotient G M) := by
+  refine ⟨inferInstance, ?_⟩
+  exact (MulAction.isOpenQuotientMap_quotientMk (Γ := G) (T := M)).isQuotientMap.secondCountableTopology
+    (MulAction.isOpenQuotientMap_quotientMk (Γ := G) (T := M)).isOpenMap
+
+end N06
+
+end ComplexManifold

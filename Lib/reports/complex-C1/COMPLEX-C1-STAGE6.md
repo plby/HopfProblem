@@ -86,7 +86,17 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `C^n` where its composite with the local diffeomorphism is).
 - focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
 - axioms: all nine outputs and the helper `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N05)`).
+- commit: `13645ba8`.
+
+### C1-N06 — `Lib/Topology/Covering/Quotient.lean`
+
+- outputs: `ComplexManifold.disjoint_sheets`, `ComplexManifold.free_proper_cover`,
+  `ComplexManifold.free_proper_quotient_topology` (signatures as recorded; appended in a
+  `namespace ComplexManifold` block at the end of the existing legacy file). Probes added to
+  `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Topology.Covering.Quotient` → `Build completed successfully (8706 jobs).`
+- axioms: all three outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N06)`).
 
 ## Returns
 

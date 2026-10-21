@@ -9441,6 +9441,16 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.openEmbeddingCover_isManifold
 
 
+/-! ## `Lib.Topology.Covering.Quotient (complex quotient topology)` -/
+
+#check @ComplexManifold.disjoint_sheets
+#print axioms ComplexManifold.disjoint_sheets
+#check @ComplexManifold.free_proper_cover
+#print axioms ComplexManifold.free_proper_cover
+#check @ComplexManifold.free_proper_quotient_topology
+#print axioms ComplexManifold.free_proper_quotient_topology
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
