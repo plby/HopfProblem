@@ -350,31 +350,31 @@ theorem chainMap_f {X Y : TopCat.{0}} (p : X ⟶ Y) (n : ℕ) :
     ((chainMap p).f n).hom = SingularChains.inducedChain p.hom n :=
   rfl
 
-instance dualComplexFunctor_additive :
-    (SingularCochains.dualComplexFunctor.{0, 0} (AddCommGrpCat.of ℤ)).Additive :=
+instance dualComplexFunctor_additive (A : AddCommGrpCat.{0}) :
+    (SingularCochains.dualComplexFunctor.{0, 0} A).Additive :=
   inferInstanceAs ((HomologicalComplex.opFunctor (ModuleCat.{0} ℤ) (ComplexShape.down ℕ) ⋙
-    (SingularCochains.moduleDual.{0, 0} (AddCommGrpCat.of ℤ)).mapHomologicalComplex
+    (SingularCochains.moduleDual.{0, 0} A).mapHomologicalComplex
       (ComplexShape.down ℕ).symm).Additive)
 
-theorem dualMap_add {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f g : K ⟶ L) :
-    SingularCochains.dualMap (AddCommGrpCat.of ℤ) (f + g) =
-      SingularCochains.dualMap (AddCommGrpCat.of ℤ) f +
-        SingularCochains.dualMap (AddCommGrpCat.of ℤ) g := by
+theorem dualMap_add {A : AddCommGrpCat.{0}} {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f g : K ⟶ L) :
+    SingularCochains.dualMap A (f + g) =
+      SingularCochains.dualMap A f + SingularCochains.dualMap A g := by
   unfold SingularCochains.dualMap
   rw [op_add]
-  exact (SingularCochains.dualComplexFunctor (AddCommGrpCat.of ℤ)).map_add
+  exact (SingularCochains.dualComplexFunctor A).map_add
 
-theorem dualMap_zero {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} :
-    SingularCochains.dualMap (AddCommGrpCat.of ℤ) (0 : K ⟶ L) = 0 := by
+theorem dualMap_zero {A : AddCommGrpCat.{0}} {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} :
+    SingularCochains.dualMap A (0 : K ⟶ L) = 0 := by
   unfold SingularCochains.dualMap
   have h : (0 : K ⟶ L).op = 0 := rfl
   rw [h]
-  exact (SingularCochains.dualComplexFunctor (AddCommGrpCat.of ℤ)).map_zero _ _
+  exact (SingularCochains.dualComplexFunctor A).map_zero _ _
 
-theorem homologyMap_dualMap_nsmul_apply {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : K ⟶ L)
-    (k r : ℕ) (x : (SingularCochains.dualComplex (AddCommGrpCat.of ℤ) L).homology r) :
-    (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (k • f)) r).hom x =
-      k • (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) f) r).hom x := by
+theorem homologyMap_dualMap_nsmul_apply {A : AddCommGrpCat.{0}}
+    {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : K ⟶ L)
+    (k r : ℕ) (x : (SingularCochains.dualComplex A L).homology r) :
+    (HomologicalComplex.homologyMap (SingularCochains.dualMap A (k • f)) r).hom x =
+      k • (HomologicalComplex.homologyMap (SingularCochains.dualMap A f) r).hom x := by
   induction k with
   | zero =>
     rw [zero_nsmul, dualMap_zero, HomologicalComplex.homologyMap_zero, AddCommGrpCat.hom_zero,
@@ -384,11 +384,11 @@ theorem homologyMap_dualMap_nsmul_apply {K L : ChainComplex (ModuleCat.{0} ℤ) 
     rw [succ_nsmul, dualMap_add, HomologicalComplex.homologyMap_add, AddCommGrpCat.hom_add,
       AddMonoidHom.add_apply, ih, succ_nsmul]
 
-theorem homologyMap_dualMap_sum_apply {ι : Type} (s : Finset ι)
+theorem homologyMap_dualMap_sum_apply {A : AddCommGrpCat.{0}} {ι : Type} (s : Finset ι)
     {K L : ChainComplex (ModuleCat.{0} ℤ) ℕ} (f : ι → (K ⟶ L)) (r : ℕ)
-    (x : (SingularCochains.dualComplex (AddCommGrpCat.of ℤ) L).homology r) :
-    (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (∑ i ∈ s, f i)) r).hom x =
-      ∑ i ∈ s, (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℤ) (f i)) r).hom x := by
+    (x : (SingularCochains.dualComplex A L).homology r) :
+    (HomologicalComplex.homologyMap (SingularCochains.dualMap A (∑ i ∈ s, f i)) r).hom x =
+      ∑ i ∈ s, (HomologicalComplex.homologyMap (SingularCochains.dualMap A (f i)) r).hom x := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -516,6 +516,259 @@ theorem transfer_kernel_torsion {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm :
   have h := LinearMap.congr_fun (transfer_degree p m hm hp hdegree r) x
   rw [LinearMap.comp_apply, hx, map_zero, LinearMap.smul_apply, LinearMap.id_apply] at h
   exact h.symm
+
+/-! ## Rational coefficients and the invariants of a principal covering
+
+With rational coefficients multiplication by a positive integer is bijective on cohomology, so the
+degree identity makes the pullback along a principal `G`-covering an isomorphism onto the
+invariants, with inverse `(1/m) ∘ transfer`. -/
+
+/-- Singular cohomology with rational coefficients. -/
+abbrev rationalCoh (X : TopCat.{0}) (r : ℕ) : Type :=
+  (SingularCochains.complex X (AddCommGrpCat.of ℚ)).homology r
+
+/-- The pullback on rational cohomology. -/
+def rationalPullback {X Y : TopCat.{0}} (p : X ⟶ Y) (r : ℕ) : rationalCoh Y r →+ rationalCoh X r :=
+  (HomologicalComplex.homologyMap (SingularCochains.pullback (AddCommGrpCat.of ℚ) p.hom) r).hom
+
+/-- The transfer on rational cohomology. -/
+def rationalTransfer {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) : rationalCoh X r →+ rationalCoh Y r :=
+  (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℚ) (chainTransfer p m hm hp hdegree)) r).hom
+
+theorem rationalPullback_eq {X Y : TopCat.{0}} (p : X ⟶ Y) (r : ℕ) :
+    rationalPullback p r = (HomologicalComplex.homologyMap (SingularCochains.dualMap
+      (AddCommGrpCat.of ℚ) (chainMap p)) r).hom :=
+  rfl
+
+/-- The rational transfer after the pullback is multiplication by the degree. -/
+theorem rationalTransfer_pullback {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ)
+    (x : rationalCoh Y r) :
+    rationalTransfer p m hm hp hdegree r (rationalPullback p r x) = m • x := by
+  rw [rationalPullback_eq, rationalTransfer]
+  change (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℚ) (chainMap p)) r ≫
+    HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℚ)
+      (chainTransfer p m hm hp hdegree)) r).hom x = _
+  rw [← HomologicalComplex.homologyMap_comp, ← SingularCochains.dualMap_comp,
+    chainTransfer_comp_chainMap, homologyMap_dualMap_nsmul_apply, SingularCochains.dualMap_id,
+    HomologicalComplex.homologyMap_id]
+  rfl
+
+/-- The rational pullback after the transfer of a principal covering is the norm. -/
+theorem rationalPullback_transfer {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ)
+    (G : Type) [Group G] [Fintype G] [MulAction G X] [ContinuousConstSMul G X]
+    (hprincipal : IsQuotientCoveringMap p G) (x : rationalCoh X r) :
+    rationalPullback p r (rationalTransfer p m hm hp hdegree r x) =
+      ∑ g : G, rationalPullback (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r x := by
+  rw [rationalPullback_eq, rationalTransfer]
+  change (HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℚ)
+      (chainTransfer p m hm hp hdegree)) r ≫
+    HomologicalComplex.homologyMap (SingularCochains.dualMap (AddCommGrpCat.of ℚ) (chainMap p)) r).hom x = _
+  rw [← HomologicalComplex.homologyMap_comp, ← SingularCochains.dualMap_comp,
+    chainMap_comp_chainTransfer p m hm hp hdegree G hprincipal, homologyMap_dualMap_sum_apply]
+  rfl
+
+/-- Scalar multiplication by a rational number on rational cochains. -/
+def rationalSmul (X : TopCat.{0}) (q : ℕ) (c : ℚ)
+    (φ : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q) :
+    (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q :=
+  show (SingularCochains.chains X).X q →+ ℚ from
+    { toFun := fun x => c * DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ)
+        (SingularCochains.chains X) q φ x
+      map_zero' := by rw [map_zero, mul_zero]
+      map_add' := fun x y => by rw [map_add, mul_add] }
+
+theorem rationalSmul_apply (X : TopCat.{0}) (q : ℕ) (c : ℚ)
+    (φ : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q) (x : (SingularCochains.chains X).X q) :
+    DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q
+      (rationalSmul X q c φ) x =
+      c * DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q φ x :=
+  rfl
+
+theorem rational_cochain_ext (X : TopCat.{0}) (q : ℕ)
+    {φ ψ : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q}
+    (h : ∀ x, DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q φ x =
+      DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q ψ x) : φ = ψ :=
+  AddMonoidHom.ext h
+
+theorem rational_cochainAddHom_nsmul (X : TopCat.{0}) (q : ℕ) (m : ℕ)
+    (φ : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q) (x : (SingularCochains.chains X).X q) :
+    DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q (m • φ) x =
+      m • DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) q φ x := by
+  induction m with
+  | zero => rw [zero_nsmul, zero_nsmul]; rfl
+  | succ k ih => rw [succ_nsmul, succ_nsmul, ← ih]; rfl
+
+theorem rationalSmul_d (X : TopCat.{0}) (q : ℕ) (c : ℚ)
+    (φ : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).X q) :
+    (SingularCochains.complex X (AddCommGrpCat.of ℚ)).d q (q + 1) (rationalSmul X q c φ) =
+      rationalSmul X (q + 1) c ((SingularCochains.complex X (AddCommGrpCat.of ℚ)).d q (q + 1) φ) :=
+  AddMonoidHom.ext fun _ => rfl
+
+/-- Multiplication by a positive integer is onto on rational cohomology. -/
+theorem rationalCoh_nsmul_surjective (X : TopCat.{0}) (r : ℕ) (m : ℕ) (hm : 0 < m)
+    (w : rationalCoh X r) : ∃ y : rationalCoh X r, m • y = w := by
+  obtain ⟨z, rfl⟩ := CochainCocycle.cocycleClass_surjective _ r w
+  have hz : (SingularCochains.complex X (AddCommGrpCat.of ℚ)).d r (r + 1)
+      (rationalSmul X r (m : ℚ)⁻¹ z.1) = 0 := by
+    rw [rationalSmul_d, z.2]
+    exact rational_cochain_ext X (r + 1) fun x => by
+      rw [rationalSmul_apply]
+      exact mul_zero _
+  refine ⟨CochainCocycle.cocycleClass _ r ⟨rationalSmul X r (m : ℚ)⁻¹ z.1, hz⟩, ?_⟩
+  rw [← map_nsmul]
+  congr 1
+  apply Subtype.ext
+  change m • rationalSmul X r (m : ℚ)⁻¹ z.1 = z.1
+  apply rational_cochain_ext
+  intro x
+  rw [rational_cochainAddHom_nsmul, rationalSmul_apply, nsmul_eq_mul,
+    mul_inv_cancel_left₀ (Nat.cast_ne_zero.mpr hm.ne')]
+
+/-- Rational cohomology is torsion-free. -/
+theorem rationalCoh_nsmul_eq_zero (X : TopCat.{0}) (r : ℕ) (m : ℕ) (hm : 0 < m)
+    (y : rationalCoh X r) (hy : m • y = 0) : y = 0 := by
+  obtain ⟨z, rfl⟩ := CochainCocycle.cocycleClass_surjective _ r y
+  rw [← map_nsmul] at hy
+  cases r with
+  | zero =>
+    rw [CochainCocycle.cocycleClass_eq_zero_iff_zero] at hy ⊢
+    apply rational_cochain_ext
+    intro x
+    have h := congrArg (fun φ => DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ)
+      (SingularCochains.chains X) 0 φ x) hy
+    change DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) 0
+      (m • z.1) x = 0 at h
+    rw [rational_cochainAddHom_nsmul, nsmul_eq_mul] at h
+    exact (mul_eq_zero.mp h).resolve_left (Nat.cast_ne_zero.mpr hm.ne')
+  | succ q =>
+    rw [CochainCocycle.cocycleClass_eq_zero_iff_succ] at hy ⊢
+    obtain ⟨b, hb⟩ := hy
+    refine ⟨rationalSmul X q (m : ℚ)⁻¹ b, ?_⟩
+    rw [rationalSmul_d, hb]
+    apply rational_cochain_ext
+    intro x
+    change DualEvaluation.cochainAddHom (AddCommGrpCat.of ℚ) (SingularCochains.chains X) (q + 1)
+      (rationalSmul X (q + 1) (m : ℚ)⁻¹ (m • z.1)) x = _
+    rw [rationalSmul_apply, rational_cochainAddHom_nsmul, nsmul_eq_mul,
+      inv_mul_cancel_left₀ (Nat.cast_ne_zero.mpr hm.ne')]
+
+theorem rationalCoh_zsmul_eq_zero (X : TopCat.{0}) (r : ℕ) (k : ℤ) (hk : k ≠ 0)
+    (y : rationalCoh X r) (hy : k • y = 0) : y = 0 := by
+  rcases Int.natAbs_eq k with h | h
+  · rw [h, natCast_zsmul] at hy
+    exact rationalCoh_nsmul_eq_zero X r _ (Int.natAbs_pos.mpr hk) y hy
+  · rw [h, neg_zsmul, neg_eq_zero, natCast_zsmul] at hy
+    exact rationalCoh_nsmul_eq_zero X r _ (Int.natAbs_pos.mpr hk) y hy
+
+/-- The invariants of a group action on rational cohomology. -/
+def rationalInvariants (X : TopCat.{0}) (r : ℕ) (G : Type) [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] : AddSubgroup (rationalCoh X r) where
+  carrier := {x | ∀ g : G, rationalPullback (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r x = x}
+  zero_mem' := fun _ => map_zero _
+  add_mem' := fun {a b} ha hb g => by rw [map_add, ha g, hb g]
+  neg_mem' := fun {a} ha g => by rw [map_neg, ha g]
+
+theorem mem_rationalInvariants {X : TopCat.{0}} {r : ℕ} {G : Type} [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] (x : rationalCoh X r) :
+    x ∈ rationalInvariants X r G ↔
+      ∀ g : G, rationalPullback (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r x = x :=
+  Iff.rfl
+
+/-- The pullback along a principal covering is invariant. -/
+theorem rationalPullback_smul_pullback {X Y : TopCat.{0}} (p : X ⟶ Y) (G : Type) [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G) (g : G)
+    (r : ℕ) (x : rationalCoh Y r) :
+    rationalPullback (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r
+      (rationalPullback p r x) = rationalPullback p r x := by
+  have h : p.hom.comp (⟨fun x : X => g • x, continuous_const_smul g⟩ : C(X, X)) = p.hom :=
+    ContinuousMap.ext fun _ => hprincipal.map_smul g
+  change (HomologicalComplex.homologyMap (SingularCochains.pullback (AddCommGrpCat.of ℚ) p.hom) r ≫
+    HomologicalComplex.homologyMap (SingularCochains.pullback (AddCommGrpCat.of ℚ)
+      (⟨fun x : X => g • x, continuous_const_smul g⟩ : C(X, X))) r).hom x = _
+  rw [← HomologicalComplex.homologyMap_comp, ← SingularCochains.pullback_comp, h]
+  rfl
+
+theorem rationalPullback_mem_invariants {X Y : TopCat.{0}} (p : X ⟶ Y) (r : ℕ) (G : Type) [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G)
+    (x : rationalCoh Y r) : rationalPullback p r x ∈ rationalInvariants X r G :=
+  fun g => rationalPullback_smul_pullback p G hprincipal g r x
+
+/-- The pullback as a map into the invariants. -/
+def rationalPullbackInvariants {X Y : TopCat.{0}} (p : X ⟶ Y) (r : ℕ) (G : Type) [Group G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G) :
+    rationalCoh Y r →+ rationalInvariants X r G :=
+  (rationalPullback p r).codRestrict _ (rationalPullback_mem_invariants p r G hprincipal)
+
+theorem rationalPullbackInvariants_bijective {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ)
+    (G : Type) [Group G] [Fintype G] [MulAction G X] [ContinuousConstSMul G X]
+    (hprincipal : IsQuotientCoveringMap p G) :
+    Function.Bijective (rationalPullbackInvariants p r G hprincipal) := by
+  constructor
+  · intro x y hxy
+    have h := congrArg (fun u : rationalInvariants X r G =>
+      rationalTransfer p m hm hp hdegree r u.1) hxy
+    simp only [rationalPullbackInvariants, AddMonoidHom.codRestrict_apply,
+      rationalTransfer_pullback] at h
+    have h2 : m • (x - y) = 0 := by rw [nsmul_sub, h, sub_self]
+    exact sub_eq_zero.mp (rationalCoh_nsmul_eq_zero Y r m hm _ h2)
+  · intro x
+    have hsum : rationalPullback p r (rationalTransfer p m hm hp hdegree r x.1) =
+        Fintype.card G • x.1 := by
+      rw [rationalPullback_transfer p m hm hp hdegree r G hprincipal,
+        Finset.sum_congr rfl (fun g _ => x.2 g), Finset.sum_const, Finset.card_univ]
+    have hmG : m • rationalTransfer p m hm hp hdegree r x.1 =
+        Fintype.card G • rationalTransfer p m hm hp hdegree r x.1 := by
+      rw [← rationalTransfer_pullback p m hm hp hdegree r
+        (rationalTransfer p m hm hp hdegree r x.1), hsum, map_nsmul]
+    by_cases hT : rationalTransfer p m hm hp hdegree r x.1 = 0
+    · refine ⟨0, Subtype.ext ?_⟩
+      rw [hT, map_zero] at hsum
+      have h0 : x.1 = 0 := rationalCoh_nsmul_eq_zero X r _ Fintype.card_pos x.1 hsum.symm
+      rw [h0]
+      exact map_zero _
+    · have hm' : m = Fintype.card G := by
+        by_contra hne
+        refine hT (rationalCoh_zsmul_eq_zero Y r ((m : ℤ) - Fintype.card G)
+          (sub_ne_zero.mpr (by exact_mod_cast hne)) _ ?_)
+        rw [sub_zsmul, natCast_zsmul, natCast_zsmul, hmG, add_neg_cancel]
+      obtain ⟨y, hy⟩ := rationalCoh_nsmul_surjective Y r m hm
+        (rationalTransfer p m hm hp hdegree r x.1)
+      refine ⟨y, Subtype.ext ?_⟩
+      change rationalPullback p r y = x.1
+      have h1 : m • rationalPullback p r y = m • x.1 := by rw [← map_nsmul, hy, hsum, hm']
+      have h2 : m • (rationalPullback p r y - x.1) = 0 := by rw [nsmul_sub, h1, sub_self]
+      exact sub_eq_zero.mp (rationalCoh_nsmul_eq_zero X r m hm _ h2)
+
+/-- **Rational invariants of a principal covering**: the pullback identifies the rational
+cohomology of the base with the invariants of the rational cohomology of the total space. -/
+def rationalInvariantEquiv {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) (G : Type) [Group G] [Fintype G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G) :
+    rationalCoh Y r ≃+ rationalInvariants X r G :=
+  AddEquiv.ofBijective (rationalPullbackInvariants p r G hprincipal)
+    (rationalPullbackInvariants_bijective p m hm hp hdegree r G hprincipal)
+
+theorem rationalInvariantEquiv_val {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) (G : Type) [Group G] [Fintype G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G)
+    (x : rationalCoh Y r) :
+    ((rationalInvariantEquiv p m hm hp hdegree r G hprincipal x) : rationalCoh X r) = rationalPullback p r x :=
+  rfl
+
+theorem rationalInvariantEquiv_inverse {X Y : TopCat.{0}} (p : X ⟶ Y) (m : ℕ) (hm : 0 < m)
+    (hp : IsCoveringMap p) (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m) (r : ℕ) (G : Type) [Group G] [Fintype G]
+    [MulAction G X] [ContinuousConstSMul G X] (hprincipal : IsQuotientCoveringMap p G)
+    (x : rationalInvariants X r G) :
+    m • (rationalInvariantEquiv p m hm hp hdegree r G hprincipal).symm x =
+      rationalTransfer p m hm hp hdegree r x.val := by
+  have h := congrArg Subtype.val
+    ((rationalInvariantEquiv p m hm hp hdegree r G hprincipal).apply_symm_apply x)
+  rw [rationalInvariantEquiv_val] at h
+  rw [← h, rationalTransfer_pullback]
 
 end SingularCohomologyCoverTransfer
 
