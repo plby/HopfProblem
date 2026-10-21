@@ -31,4 +31,9 @@ theorem Placeholders.closed_eq (P : Placeholders) : P.closed = closedCenter := r
 
 @[simp] theorem closedCenter_Space (ℓ : ℤ) : closedCenter.Space ℓ = toricCuspCap.Glued ℓ := rfl
 
+/-- The toric zero member has top integral homology isomorphic to `ℤ`. -/
+theorem closedCenter_homologySix :
+    Nonempty (SingularMayerVietoris.SingularHomology (closedCenter.Space 0) 6 ≃ₗ[ℤ] ℤ) :=
+  closedCenter.homologySix_of_simplyConnectedSpace toric_simplyConnectedSpace_zero
+
 end Center.Native

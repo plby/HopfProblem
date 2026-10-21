@@ -9,9 +9,13 @@ import Center.Native.NoTransfer
 /-!
 # Hypotheses for the native center and its carrier
 
-`Placeholders` bundles the homology conditions on the toric zero member, rank-one coordinates
-on the three left-edge groups `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`, and a packaging of the
-lower Leray page at each nonzero framing.
+`Placeholders` bundles homology vanishing in degrees `2` to `5` on the toric zero member,
+rank-one coordinates on the three left-edge groups `H⁰(B, Rᵇ f_* ℤ)` for `b = 1, 2, 3`,
+and a packaging of the lower Leray page at each nonzero framing.
+
+The toric zero member is simply connected. Its top integral homology is isomorphic to `ℤ`
+by `ClosedCenter.homologySix_of_simplyConnectedSpace`, using the fundamental-class theorem
+for closed simply connected manifolds.
 
 At zero framing, the homology conditions and the smooth manifold structure give vanishing
 constant-sheaf cohomology in degrees `1` to `4` (`ZeroCohomology.lean`). Together with the
@@ -31,7 +35,7 @@ namespace Center.Native
 /-- Homology and Leray-page hypotheses for the toric closed family
 `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` with cusp cap `toricCuspCap`. -/
 structure Placeholders where
-  /-- The homology conclusions for the zero member. -/
+  /-- Homology vanishing in degrees `2` to `5` for the zero member. -/
   homology : (toricCuspCap.toClosedCenter
     (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness)
     toricSmoothZero).HomologyReceipts
@@ -64,7 +68,8 @@ def closed (P : Placeholders) : ClosedCenter :=
 /-- The fundamental-group and homology properties of the closed family:
 `π₁(X_0) = 1` and `π₁(X_ℓ) = 1 → ℓ = 0` are **theorems**
 (van Kampen with the cap's Lemma 2.6, `Center/Native/ClosedCenterFundamentalGroup.lean`); the
-homology conditions are supplied by `homology`. -/
+homology vanishing in degrees `2` to `5` is supplied by `homology`. Vanishing in degree `1`
+follows by Hurewicz, and `H₆(X_0; ℤ) ≅ ℤ` follows by the fundamental-class theorem. -/
 theorem receipts (P : Placeholders) : P.closed.Receipts :=
   ClosedCenter.Receipts.of_homology P.closed (CuspData.simplyConnectedSpace_zero toricCusp)
     (CuspData.ell_eq_zero_of_simplyConnected toricCusp) P.homology

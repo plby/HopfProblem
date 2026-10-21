@@ -748,6 +748,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Placeholders.receipts
 #check @Center.Native.ClosedCenter.Receipts.of_homology
 #print axioms Center.Native.ClosedCenter.Receipts.of_homology
+#check @Center.Native.ClosedCenter.homologySix_of_simplyConnectedSpace
+#print axioms Center.Native.ClosedCenter.homologySix_of_simplyConnectedSpace
+#check @Center.Native.ClosedCenter.HomologyReceipts
+#print axioms Center.Native.ClosedCenter.HomologyReceipts
+#check @Center.Native.ClosedCenter.HomologyReceipts.mk
+#print axioms Center.Native.ClosedCenter.HomologyReceipts.mk
+#check @Center.Native.ClosedCenter.HomologyReceipts.homology_subsingleton
+#print axioms Center.Native.ClosedCenter.HomologyReceipts.homology_subsingleton
+#check @Center.Native.ClosedCenter.HomologyReceipts.homologySix
+#print axioms Center.Native.ClosedCenter.HomologyReceipts.homologySix
 
 /-! ## `Center.Native.CapFundamentalGroup` -/
 
@@ -1100,6 +1110,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.closedCenter
 #print axioms Center.Native.closedCenter
+#check @Center.Native.closedCenter_homologySix
+#print axioms Center.Native.closedCenter_homologySix
 #check @Center.Native.legacyThreefold_isManifold
 #print axioms Center.Native.legacyThreefold_isManifold
 #check @Center.Native.ZeroIdentification.homeomorph
