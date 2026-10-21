@@ -1295,3 +1295,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.analyticRealization
 #check @Center.Native.Complex.analyticRealization_chartedSpace
 #print axioms Center.Native.Complex.analyticRealization_chartedSpace
+#check @Center.Native.Complex.projection_holomorphic
+#print axioms Center.Native.Complex.projection_holomorphic

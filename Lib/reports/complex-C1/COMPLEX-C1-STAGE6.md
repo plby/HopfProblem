@@ -352,7 +352,23 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
   `Build completed successfully (8999 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N22)`), recorded at the next boundary.
+- commit: `0be32369`.
+
+### C1-N23 — `Center/Native/Complex/ClosedCenter.lean`
+
+- output: `Center.Native.Complex.projection_holomorphic` (signature as recorded). Proof
+  (P055c–P055d, the recorded representation): `holomorphic_glue_lift` (N13) glues the base
+  projection of `X°` and the cap projection along `heq` to a holomorphic map on the zero gluing,
+  and this glued map is `toricProjection 0` pointwise by `Glue.exists_rep` with the two
+  restriction equations `projection_inclusion`, `projection_capInclusion`. The supplier
+  obligations S23B (`cB`, `hB`), S23O (`hpO`), S23N (`hpN`) and the overlap equation `heq` stay
+  hypotheses. Probe added to `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.Complex.ClosedCenter` →
+  `Build completed successfully (8999 jobs).`
+- axioms: the output `[propext, Classical.choice, Quot.sound]`.
+- native-only closure (see Standard checks for the final lines): run at this boundary for
+  `projection_holomorphic`, `analyticRealization`, `closed_isManifold`.
+- commit: see the git log (`… (C1-N23)`), recorded at the next boundary.
 
 ## Returns
 

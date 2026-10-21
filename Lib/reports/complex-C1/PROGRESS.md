@@ -90,8 +90,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   in `Center/Proof/AxiomAudit.lean`), outputs `closedAtlas`, `closed_isManifold`. Commit
   `a94ce544`.
 - C1-N22 — `Center/Native/Complex/ClosedCenter.lean`, outputs `analyticRealization`,
-  `analyticRealization_chartedSpace`. Commit: the `(C1-N22)` commit in the git log (hash
-  recorded at the next boundary).
+  `analyticRealization_chartedSpace`. Commit `0be32369`.
+- C1-N23 — `Center/Native/Complex/ClosedCenter.lean`, output `projection_holomorphic`. Commit:
+  the `(C1-N23)` commit in the git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -100,8 +101,6 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 ## Next
 
 - The remaining CHARGED nodes:
-  N23 appended to `Center/Native/Complex/ClosedCenter.lean` (section `N23`; probe appended to
-  the `ClosedCenter` block of `Center/Proof/AxiomAudit.lean`),
   N24–N26 `FinitePointCharts.lean` (imports
   `Lib.Geometry.Complex.FiniteQuotient`, `Center.Native.FinitePointCharts`); each new module
   registered in `Center.lean` and probed in `Center/Proof/AxiomAudit.lean`. The supplier

@@ -83,6 +83,47 @@ theorem analyticRealization_chartedSpace (cO : ChartedSpace E₃ OpenCenter)
     (analyticRealization cO cN hO hN hhol).chartedSpace = closedAtlas cO cN := rfl
 end N22
 
+section N23
+open _root_.Center.Native
+local notation "E₃" => EuclideanSpace ℂ (Fin 3)
+
+/-- The projection `X₀ → ℍ/Γ ∪ {cusp}` of the zero member is holomorphic for the glued
+structure when its two restrictions — the base projection on `X°` and the cap projection on
+`N₀` — are holomorphic and agree on the cusp end. -/
+theorem projection_holomorphic (cO : ChartedSpace E₃ OpenCenter)
+    (cN : ChartedSpace E₃ toricCuspCap.Cap) (cB : ChartedSpace ℂ CompactBase)
+    (hO : letI := cO; IsManifold 𝓘(ℂ, E₃) 1 OpenCenter)
+    (hN : letI := cN; IsManifold 𝓘(ℂ, E₃) 1 toricCuspCap.Cap)
+    (hB : letI := cB; IsManifold 𝓘(ℂ, ℂ) 1 CompactBase)
+    (hhol : letI := cO; letI := cN
+      ComplexManifold.overlapHolomorphic (E := E₃) toricCuspCap.cuspEnd_isOpenEmbedding
+        (toricCuspCap.shearedCollar_isOpenEmbedding 0))
+    (hpO : letI := cO; letI := cB
+      ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, ℂ) 1 (fun x : OpenCenter => (baseProjection x : CompactBase)))
+    (hpN : letI := cN; letI := cB
+      ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, ℂ) 1 toricCuspCap.capProjection)
+    (heq : ∀ a, (baseProjection (toricCuspCap.cuspEnd a) : CompactBase) =
+      toricCuspCap.capProjection (toricCuspCap.shearedCollar 0 a)) :
+    letI := closedAtlas cO cN
+    letI := cB
+    ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, ℂ) 1 (toricProjection 0) := by
+  let _ := cO
+  let _ := cN
+  let _ := cB
+  have _ : IsManifold 𝓘(ℂ, E₃) 1 OpenCenter := hO
+  have _ : IsManifold 𝓘(ℂ, E₃) 1 toricCuspCap.Cap := hN
+  have _ : IsManifold 𝓘(ℂ, ℂ) 1 CompactBase := hB
+  let _ := closedAtlas cO cN
+  have hlift := ComplexManifold.holomorphic_glue_lift toricCuspCap.cuspEnd_isOpenEmbedding
+    (toricCuspCap.shearedCollar_isOpenEmbedding 0) hhol
+    (fun x : OpenCenter => (baseProjection x : CompactBase)) toricCuspCap.capProjection heq
+    hpO hpN
+  refine hlift.congr fun z => ?_
+  rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+  · exact toricCuspCap.projection_inclusion 0 x
+  · exact toricCuspCap.projection_capInclusion 0 y
+end N23
+
 end Center.Native.Complex
 
 end
