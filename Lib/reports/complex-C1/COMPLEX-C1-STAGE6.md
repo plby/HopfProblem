@@ -115,7 +115,19 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
 - focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
 - axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N08)`).
+- commit: `c71a4aa8`.
+
+### C1-N09 — `Lib/Geometry/Complex/Quotient.lean`
+
+- outputs: `ComplexManifold.holomorphic_quotient_iff`, `holomorphic_quotient_on_iff`,
+  `holomorphic_lift`, `holomorphic_descent`, `quotient_restriction`, `quotient_comparison`
+  (signatures as recorded). Helper: `ComplexManifold.IsLocalDiffeomorph.restrictOpens` (a
+  holomorphic local diffeomorphism restricts between open subsets), used to see that the
+  restricted projection is a holomorphic local diffeomorphism for the restricted structure of the
+  quotient, after which `quotient_restriction` is `quotient_atlas_unique`.
+- focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
+- axioms: all six outputs and the helper `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N09)`).
 
 ## Returns
 

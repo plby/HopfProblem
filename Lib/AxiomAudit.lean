@@ -9465,6 +9465,18 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.quotientSheet
 #check @ComplexManifold.quotientSheet_representation
 #print axioms ComplexManifold.quotientSheet_representation
+#check @ComplexManifold.holomorphic_quotient_iff
+#print axioms ComplexManifold.holomorphic_quotient_iff
+#check @ComplexManifold.holomorphic_quotient_on_iff
+#print axioms ComplexManifold.holomorphic_quotient_on_iff
+#check @ComplexManifold.holomorphic_lift
+#print axioms ComplexManifold.holomorphic_lift
+#check @ComplexManifold.holomorphic_descent
+#print axioms ComplexManifold.holomorphic_descent
+#check @ComplexManifold.quotient_restriction
+#print axioms ComplexManifold.quotient_restriction
+#check @ComplexManifold.quotient_comparison
+#print axioms ComplexManifold.quotient_comparison
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

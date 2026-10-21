@@ -41,6 +41,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `orbit_lifts_eventually_smul`. Commit `e43478e7`.
 - C1-N08 — `Lib/Geometry/Complex/Quotient.lean` (new; registered in `Lib.lean`, probed), outputs
   `quotient_isManifold`, `quotient_atlas_unique`, `quotientSheet`, `quotientSheet_representation`.
+  Commit `c71a4aa8`.
+- C1-N09 — `Lib/Geometry/Complex/Quotient.lean`, outputs `holomorphic_quotient_iff`,
+  `holomorphic_quotient_on_iff`, `holomorphic_lift`, `holomorphic_descent`,
+  `quotient_restriction`, `quotient_comparison`; helper `IsLocalDiffeomorph.restrictOpens`.
   Commit: see receipt.
 
 ## In progress
@@ -49,9 +53,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N09, C1-N10 in `Lib/Geometry/Complex/Quotient.lean`; the whole file is drafted and compiles
-  in `seats/stage6-complex-C1/scratch/N08Draft.lean` (sections `RestrictOpens`, `N09`,
-  `N09Further`, `N10` remain to be installed, one commit per node).
+- C1-N10 in `Lib/Geometry/Complex/Quotient.lean` (drafted in `scratch/N08Draft.lean`, section
+  `N10`); then C1-N11 in `Lib/Topology/Gluing/OpenEmbedding.lean` and C1-N12/N13 in the new
+  `Lib/Geometry/Complex/Gluing.lean`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
