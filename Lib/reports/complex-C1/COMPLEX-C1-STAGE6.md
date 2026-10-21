@@ -192,7 +192,24 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `finiteFreeCover_degree`.
 - focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
 - axioms: the output `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N14)`), recorded at the next boundary.
+- commit: `a049d820`.
+
+### C1-N15 — `Lib/Geometry/Complex/FiniteQuotient.lean`
+
+- outputs: `ComplexManifold.cyclicAction`, `cyclicAction_smul` (`@[simp]`), `cyclicAction_free`,
+  `cyclic_holomorphic_quotient`, `cyclicAction_holomorphic` (signatures as recorded; the action
+  of a residue is the iterate of order its value). Helper: `iterate_mod_apply` (the iterates of a
+  map of period `m` depend only on the exponent modulo `m`, by `Nat.mod_add_div`,
+  `Function.iterate_add_apply`, `Function.iterate_mul`, `Function.iterate_fixed`), which gives
+  the action axioms through `ZMod.val_add` and the value equation through `ZMod.val_natCast`.
+  Freeness: a residue with a fixed point has value `0` by the hypothesis on the iterates of
+  order `0 < k < m` (`ZMod.val_lt`, `ZMod.val_eq_zero`). The quotient statement is
+  `finite_holomorphic_quotient` with `Nat.card_zmod` through `Multiplicative.toAdd`; holomorphy
+  of the action is `ContMDiff.iterate`.
+- focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
+- axioms: all five outputs `[propext, Classical.choice, Quot.sound]`; the helper
+  `[propext, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N15)`), recorded at the next boundary.
 
 ## Returns
 

@@ -9527,6 +9527,16 @@ is an evidence command rather than library content.
 
 #check @ComplexManifold.finite_holomorphic_quotient
 #print axioms ComplexManifold.finite_holomorphic_quotient
+#check @ComplexManifold.cyclicAction
+#print axioms ComplexManifold.cyclicAction
+#check @ComplexManifold.cyclicAction_smul
+#print axioms ComplexManifold.cyclicAction_smul
+#check @ComplexManifold.cyclicAction_free
+#print axioms ComplexManifold.cyclicAction_free
+#check @ComplexManifold.cyclic_holomorphic_quotient
+#print axioms ComplexManifold.cyclic_holomorphic_quotient
+#check @ComplexManifold.cyclicAction_holomorphic
+#print axioms ComplexManifold.cyclicAction_holomorphic
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

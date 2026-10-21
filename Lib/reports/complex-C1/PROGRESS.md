@@ -62,8 +62,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `holomorphic_glue_lift`, `glueDiffeomorph`, `glueAtlas_unique`; helper
   `isLocalDiffeomorphAt_of_comp`. Commit `f4a518c4`.
 - C1-N14 — `Lib/Geometry/Complex/FiniteQuotient.lean` (new; registered in `Lib.lean`, probed in
-  `Lib/AxiomAudit.lean`), output `finite_holomorphic_quotient`. Commit: the `(C1-N14)` commit in
-  the git log (hash recorded at the next boundary).
+  `Lib/AxiomAudit.lean`), output `finite_holomorphic_quotient`. Commit `a049d820`.
+- C1-N15 — `Lib/Geometry/Complex/FiniteQuotient.lean`, outputs `cyclicAction`,
+  `cyclicAction_smul`, `cyclicAction_free`, `cyclic_holomorphic_quotient`,
+  `cyclicAction_holomorphic`; helper `iterate_mod_apply`. Commit: the `(C1-N15)` commit in the
+  git log (hash recorded at the next boundary).
 
 ## In progress
 
@@ -71,9 +74,13 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N15 in `Lib/Geometry/Complex/FiniteQuotient.lean` (the cyclic action of a periodic
-  biholomorphism); then N16 in `AffineLattice.lean`, N17 in `FiniteQuotient.lean`, N18 in
-  `Real.lean`, then the CHARGED nodes N19–N26 in `Center/Native/Complex/`.
+- C1-N16 in the new `Lib/Geometry/Complex/AffineLattice.lean` (imports
+  `Lib.Geometry.Complex.FiniteQuotient`): real-linear extensions along a lattice basis
+  (`Module.Basis.constr`, `LinearEquiv.ofLinear`, `LinearEquiv.toContinuousLinearEquiv`), the
+  affine homeomorphism of `V ⧸ Λ` by `Quotient.lift` with `QuotientAddGroup.eq`, iterates by
+  induction, coprimality by `Int.isCoprime_iff_gcd_eq_one` and `IsCoprime.dvd_of_dvd_mul_right`.
+  Then N17 in `FiniteQuotient.lean`, N18 in `Real.lean`, then the CHARGED nodes N19–N26 in
+  `Center/Native/Complex/`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
