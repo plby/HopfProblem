@@ -9537,6 +9537,10 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.cyclic_holomorphic_quotient
 #check @ComplexManifold.cyclicAction_holomorphic
 #print axioms ComplexManifold.cyclicAction_holomorphic
+#check @ComplexManifold.cyclic_base_descent
+#print axioms ComplexManifold.cyclic_base_descent
+#check @ComplexManifold.base_coordinate_power
+#print axioms ComplexManifold.base_coordinate_power
 
 
 /-! ## `Lib.Geometry.Complex.AffineLattice` -/

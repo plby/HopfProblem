@@ -232,7 +232,19 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `Int.isCoprime_iff_gcd_eq_one`, `IsCoprime.dvd_of_dvd_mul_right`, `Nat.le_of_dvd`.
 - focused check: `lake.sh build Lib.Geometry.Complex.AffineLattice` → `Build completed successfully (8715 jobs).`
 - axioms: all eight outputs and the five helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N16)`), recorded at the next boundary.
+- commit: `452e1483`.
+
+### C1-N17 — `Lib/Geometry/Complex/FiniteQuotient.lean`
+
+- outputs: `ComplexManifold.cyclic_base_descent`, `ComplexManifold.base_coordinate_power`
+  (signatures as recorded). Probes added to `Lib/AxiomAudit.lean`. The descent is
+  `holomorphic_descent` applied to `(π ·) ^ m` (`ContMDiff.pow`): the generator's `k`-th power
+  scales `π` by `ζ ^ k` (induction with `mul_smul`), every residue is a power of the generator
+  (`ofAdd_nsmul`, `ZMod.natCast_zmod_val`), and `ζ ^ m = 1` (`IsPrimitiveRoot.pow_eq_one`)
+  makes the `m`-th power invariant. The coordinate formula is `φ.right_inv`.
+- focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N17)`), recorded at the next boundary.
 
 ## Returns
 

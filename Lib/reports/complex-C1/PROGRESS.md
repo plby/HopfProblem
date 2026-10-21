@@ -71,8 +71,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `affineLatticeHomeomorph`, `affineLatticeHomeomorph_apply`,
   `affineLatticeHomeomorph_symm_apply`, `affineLattice_iterate`, `affineLattice_period`,
   `affine_coprime_free`; helpers `clequiv_ext_of_basis`, `clm_ext_of_basis`,
-  `constr_lattice_apply`, `pow_mem_of_mem`, `symm_mem_of_mem`. Commit: the `(C1-N16)` commit in
-  the git log (hash recorded at the next boundary).
+  `constr_lattice_apply`, `pow_mem_of_mem`, `symm_mem_of_mem`. Commit `452e1483`.
+- C1-N17 — `Lib/Geometry/Complex/FiniteQuotient.lean`, outputs `cyclic_base_descent`,
+  `base_coordinate_power`. Commit: the `(C1-N17)` commit in the git log (hash recorded at the
+  next boundary).
 
 ## In progress
 
@@ -80,14 +82,19 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N17 in `Lib/Geometry/Complex/FiniteQuotient.lean` (`cyclic_base_descent` by
-  `holomorphic_descent` on `(π ·) ^ m`, invariance from the generator equation by induction on
-  the residue value; `base_coordinate_power` by `φ.right_inv`). Then N18 in the new `Real.lean`
-  (plan: a real-field helper "the identity between two structures is `C^∞` when, in the charts
-  at each point, it is `C^∞`" via `contMDiffAt_iff_of_mem_maximalAtlas`; each comparison reads
-  the identity in the two charts at the same point, which share the same sheet / piece inclusion
-  / transport lift, so the transition is a transition of the two structures upstairs), then the
-  CHARGED nodes N19–N26 in `Center/Native/Complex/`.
+- C1-N18 in the new `Lib/Geometry/Complex/Real.lean` (imports `Lib.Geometry.Complex.Quotient`,
+  `Lib.Geometry.Complex.Gluing`). Plan: real-field twins of the `Atlas.lean` chart-representation
+  helpers (groupoid membership, chart representation, `contMDiffAt_of_chartRep`,
+  `maxAtlas_eq_of_contMDiff_id`) plus "max atlases equal ⇒ identity smooth" and a
+  change-of-structure composition helper with explicit instances; the pointwise transfer
+  `ContMDiffAt ℂ 1 → ContMDiffAt ℝ ∞` by `contDiffOn_infty_of_one` and
+  `ContDiffOn.restrict_scalars` on an open neighbourhood; then `induced_real_isManifold` by
+  `isManifold_of_contDiffOn`; `real_quotient_comparison` by `CoveringQuotient.contMDiff_project`
+  / `contMDiff_of_comp` for the identity both ways; `real_gluing_comparison` by cases on
+  `Nonempty A` (nonempty: identity in the charts `chartL`/`chartR`, whose transition is the
+  transition upstairs; empty: through the real transport diffeomorphism and the disjoint union);
+  `real_transport_iff` by the real transport diffeomorphism. Then the CHARGED nodes N19–N26 in
+  `Center/Native/Complex/`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.

@@ -139,6 +139,56 @@ theorem cyclicAction_holomorphic (m : ℕ) [NeZero m]
   exact a.contMDiff.iterate _
 end N15Action
 
+/-! ## Elliptic base and total quotient -/
+
+section N17
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type v} [TopologicalSpace M] [T2Space M] [ChartedSpace E M]
+  [IsManifold 𝓘(ℂ, E) 1 M]
+
+/-- A holomorphic function multiplied by a primitive `m`-th root of unity under the generator of
+a cyclic action has an invariant `m`-th power, which descends uniquely to a holomorphic function
+on the quotient. -/
+theorem cyclic_base_descent (m : ℕ) [NeZero m]
+    [MulAction (Multiplicative (ZMod m)) M] [ContinuousConstSMul (Multiplicative (ZMod m)) M]
+    (hfree : ∀ (g : Multiplicative (ZMod m)) (x : M), g • x = x → g = 1)
+    (hG : ∀ g : Multiplicative (ZMod m), ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 (fun x : M => g • x))
+    (π : M → ℂ) (hπ : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 π)
+    (ζ : ℂ) (hζ : IsPrimitiveRoot ζ m)
+    (heq : ∀ x, π ((Multiplicative.ofAdd (1 : ZMod m)) • x) = ζ * π x) :
+    let hq := EquivariantQuotientGeometry.finiteFreeCover (Multiplicative (ZMod m)) hfree
+    letI := CoveringQuotient.chartedSpace (E := E) hq
+    ∃! F : MulAction.orbitRel.Quotient (Multiplicative (ZMod m)) M → ℂ,
+      ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, ℂ) 1 F ∧
+      ∀ x, F (Quotient.mk (MulAction.orbitRel (Multiplicative (ZMod m)) M) x) = (π x)^m := by
+  intro hq
+  -- the generator's powers scale `π` by the powers of `ζ`
+  have hgen : ∀ (k : ℕ) (x : M),
+      π ((Multiplicative.ofAdd (1 : ZMod m)) ^ k • x) = ζ ^ k * π x := by
+    intro k
+    induction k with
+    | zero => intro x; rw [pow_zero, one_smul, pow_zero, one_mul]
+    | succ k ih => intro x; rw [pow_succ', mul_smul, heq, ih, pow_succ', mul_assoc]
+  have hinv : ∀ (g : Multiplicative (ZMod m)) (x : M), (π (g • x)) ^ m = (π x) ^ m := by
+    intro g x
+    have hg : g = (Multiplicative.ofAdd (1 : ZMod m)) ^ (Multiplicative.toAdd g).val := by
+      rw [← ofAdd_nsmul, nsmul_eq_mul, mul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
+    rw [hg, hgen, mul_pow, ← pow_mul, mul_comm (Multiplicative.toAdd g).val m, pow_mul,
+      hζ.pow_eq_one, one_pow, one_mul]
+  exact holomorphic_descent hq hG (fun x => (π x) ^ m) (hπ.pow m) hinv
+
+/-- When the function is a coordinate at a point and the descended function is its `m`-th power,
+the descended function in the corresponding coordinates is the `m`-th power of that
+coordinate. -/
+theorem base_coordinate_power {n : ℕ} {Q : Type w} [TopologicalSpace Q]
+    (q : M → Q) (F : Q → ℂ) (π : M → ℂ) (m : ℕ)
+    (hF : ∀ x, F (q x) = (π x)^m)
+    (φ : OpenPartialHomeomorph M (Fin n → ℂ)) (j : Fin n)
+    (hπ : ∀ x ∈ φ.source, π x = φ x j) (z : Fin n → ℂ) (hz : z ∈ φ.target) :
+    F (q (φ.symm z)) = (z j)^m := by
+  rw [hF, hπ _ (φ.map_target hz), φ.right_inv hz]
+end N17
+
 end ComplexManifold
 
 end
