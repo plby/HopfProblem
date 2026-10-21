@@ -769,3 +769,21 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   (`SingularHomology/Coproduct.lean`), and compute `H_n(Dⁿ°, Dⁿ° ∖ 0)` by local homology (`Orientation/LocalHomology.lean`,
   `EuclideanDuality.lean`). It is a multi-week library, far beyond one boundary; nothing else of the remaining packet
   can proceed without it (the other open items N29h–i, N34a/c/d, N42–N44 are large constructions of the same scale).
+
+### Standard checks of the third seat (Claude Fable 5.1, effort high), run at head `4a354ee9` (the following commit touches only this receipt and PROGRESS.md)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`: `Build completed successfully (9806 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9554 jobs).`
+  (`warning: Challenge.lean:42:8: declaration uses sorry` is the frozen endpoint statement `mathoverflow_1973`
+  itself, unchanged since `cc698c96`; not touched by this seat.)
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`: `Build completed successfully (9777 jobs).`
+- `lake.sh build Lib` (root, with the new `Lib.Algebra.Homology.CyclicCochainCone` registered): `Build completed successfully (9498 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+- Isolation greps on `*.lean` including the root files (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center,
+  Center → Hopf): `0`, `0`, `0`. `git diff --stat 09bb1345 HEAD -- Hopf`: empty. No `sorry`, `axiom`, `opaque`,
+  `native_decide` in the files touched by this seat (`Lib/Algebra/Homology/CyclicCochainCone.lean`,
+  `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`,
+  `Lib/Topology/MappingTorus/AffineQuotient.lean`, `Center/Native/FinitePointCohomology.lean`,
+  `Center/Native/FinitePointLattices.lean`, `Center/Native/FinitePointMappingTori.lean`, `Lib.lean`).
+- Every `#print axioms` line of every public output of this seat is within `[propext, Classical.choice, Quot.sound]`
+  (scratch outputs `ax_n05.out` … `ax_n27.out` in the seat directory).

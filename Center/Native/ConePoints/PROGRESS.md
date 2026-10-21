@@ -186,7 +186,7 @@ fields signature / visibility / imports / dependencies / representation / destin
   and the naturality of the exponential map under isometries; their consumers N38/N41 are already implemented).
 
 ## In progress (third seat)
-- Nothing in flight. The standard checks were run at the head recorded in the receipt.
+- Nothing in flight. The standard checks were run at `4a354ee9` (receipt, last section); the third seat stopped there.
 
 ## Next
 - **N19a (B142) is the gateway**: 173 remaining nodes (N19b–i, N20, N21g, N22d–g, N24, N26, N28c–w, N30–N33, N35,
