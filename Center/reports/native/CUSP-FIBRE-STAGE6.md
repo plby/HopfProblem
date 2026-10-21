@@ -792,3 +792,30 @@ Seat `stage6-cusp-fibre-2`, model Claude Opus 5.5 (effort: high), worktree
   `Build completed successfully (8849 jobs)`; probe `scratch/probe_N19.lean`, 10 `#print axioms`
   lines within `[propext, Classical.choice, Quot.sound]` (`scratch/b19.log`).
 
+### B20 — N20, homology of the blown-up plane (PARTIAL, 7 of 11; 4 blocked by the B08 return)
+
+- File: `Lib/Geometry/Toric/A2/SurfaceHomology.lean` (new, legacy header; the ledger's imports plus
+  `CentralHomology` for the dual coordinates), imported from `Lib.lean`.
+- Outputs (7, signatures verbatim; `blowdown` keeps its `by fun_prop`, with `continuous_blowupMap`
+  and `continuous_projCharMap` registered locally as `fun_prop` lemmas): `surfaceHomologyCoordinates`,
+  `surfaceCohomologyCoordinates`, `surfaceHomologyCoordinates_generators`, `surfaceDivisorCohomology`,
+  `surfaceDivisorCohomology_intersection`, `blowdown`, `surfaceHomologyCoordinates_top`.
+  The coordinate points have a global collar in `ℙ²`: scale coordinate `k` by
+  `t + (1-t)·clamp(4‖v_k‖/max‖v‖ - 2)` (one on the dominant coordinate, `t` on the others inside the
+  balls of N19); it lifts to the blowup by scaling the exceptional coordinates with matching factors,
+  so `E = blowdown⁻¹(pts)` (the curves `C₂, C₄, C₀` over `e₀, e₁, e₂`, parametrized by `curveMap`
+  and identified by `curveMap_freeLine`) is a good pair and `H_*(S, E) ≅ H_*(ℙ², pts)`. With
+  `E ≅ ℙ¹ × Fin 3` the pair sequence gives `H₄(S) ≅ H₄(ℙ²)` through the blowdown, `H₃ = H₁ = 0`
+  (connecting-map naturality), `H₀(S) ≅ H₀(ℙ²)`, and in degree two the generic line (homotopic to
+  `z₂ = 0` in `ℙ²`, so its blowdown coordinate is one) and the three exceptional classes form a basis
+  in the order of `surfaceGenerator`. Cohomology: UCT (`H₁(S) = 0` is projective), dual coordinates,
+  then the involution `intersectionMatrix`.
+- Blocked, not deferred: `geometricDivisorClass_existsUnique`, `geometricDivisorClass`,
+  `surfaceDivisorCohomology_geometric`, `canonicalDivisorCohomology_geometric` — their statements name
+  `intersectionForm` (N08), which is part of the B08 RETURN to Stage 1–3. Note for that return: with
+  N20 now proved, `surfaceGenerator` is a basis of `H₂(S)`, which settles the spanning half of the
+  B08 obstruction; the explicit-form repair (`diag(1,-1,-1,-1)` in these coordinates) is available.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.SurfaceHomology` — `Build completed
+  successfully (8899 jobs)`; probe `scratch/probe_N20.lean` (7 outputs), `#print axioms` within the
+  standard axioms (`scratch/b20.log`).
+

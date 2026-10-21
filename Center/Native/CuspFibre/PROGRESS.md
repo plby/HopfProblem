@@ -72,6 +72,10 @@ Second seat (`stage6-cusp-fibre-2`, Claude Opus 5.5, branch `seat/stage6-cusp-fi
   titled 'compute the homology of the projective plane').
 - N19 `Lib/AlgebraicTopology/SingularHomology/PuncturedProjectivePlane.lean` — all 10 outputs (commit
   titled 'compute the homology of the projective plane minus three balls').
+- N20 `Lib/Geometry/Toric/A2/SurfaceHomology.lean` — PARTIAL, 7 of 11 (commit titled 'compute the
+  homology of the blown-up plane'); blocked (not deferred for size): `geometricDivisorClass_existsUnique`,
+  `geometricDivisorClass`, `surfaceDivisorCohomology_geometric`, `canonicalDivisorCohomology_geometric`
+  name N08's `intersectionForm`, which is under the B08 RETURN.
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
