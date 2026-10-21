@@ -778,6 +778,7 @@ import Lib.Geometry.Toric.A2.PositivePart
 import Lib.Geometry.Manifold.Collar.CornerLevel
 import Lib.Geometry.Toric.A2.PolarFamily
 import Lib.Geometry.Toric.A2.MarkedHomotopy
+import Lib.Geometry.Toric.A2.Specialization
 
 /-!
 # Reusable V10 Section 6 library
