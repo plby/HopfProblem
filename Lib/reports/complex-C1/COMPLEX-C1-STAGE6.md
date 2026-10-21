@@ -368,7 +368,21 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - axioms: the output `[propext, Classical.choice, Quot.sound]`.
 - native-only closure (see Standard checks for the final lines): run at this boundary for
   `projection_holomorphic`, `analyticRealization`, `closed_isManifold`.
-- commit: see the git log (`… (C1-N23)`), recorded at the next boundary.
+- commit: `10dbc86e`.
+
+### C1-N24 — `Center/Native/Complex/FinitePointCharts.lean` (new module)
+
+- outputs: `Center.Native.Complex.finitePoint_torus_free`,
+  `Center.Native.Complex.finitePoint_family_free` (signatures as recorded). Both are the
+  existing green native freeness facts under the actual `MulAction` instances
+  (`FinitePoint.cyclicAction_free`, `FinitePoint.Charts.source_free`), as §1 records (N24
+  reuses the proved native freeness; P056). Imports `Lib.Geometry.Complex.FiniteQuotient`,
+  `Center.Native.FinitePointCharts` (§1 manifest). Module registered in `Center.lean`, probes in
+  `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.Complex.FinitePointCharts` →
+  `Build completed successfully (9195 jobs).`
+- axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N24)`), recorded at the next boundary.
 
 ## Returns
 

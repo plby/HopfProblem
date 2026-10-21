@@ -99,6 +99,7 @@ import Center.Native.TorusCohomologyRing
 import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
+import Center.Native.Complex.FinitePointCharts
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1297,3 +1298,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.analyticRealization_chartedSpace
 #check @Center.Native.Complex.projection_holomorphic
 #print axioms Center.Native.Complex.projection_holomorphic
+
+/-! ## `Center.Native.Complex.FinitePointCharts` -/
+
+#check @Center.Native.Complex.finitePoint_torus_free
+#print axioms Center.Native.Complex.finitePoint_torus_free
+#check @Center.Native.Complex.finitePoint_family_free
+#print axioms Center.Native.Complex.finitePoint_family_free
