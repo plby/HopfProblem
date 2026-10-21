@@ -174,6 +174,7 @@ import Lib.Geometry.Manifold.SmoothApproximation
 import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 import Lib.Geometry.Complex.Atlas
+import Lib.Geometry.Complex.Quotient
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover

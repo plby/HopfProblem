@@ -104,7 +104,18 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   (signatures as recorded). Probes added to `Lib/AxiomAudit.lean`.
 - focused check: `lake.sh build Lib.Topology.Covering.Quotient` → `Build completed successfully (8706 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N07)`).
+- commit: `e43478e7`.
+
+### C1-N08 — `Lib/Geometry/Complex/Quotient.lean` (new module)
+
+- outputs: `ComplexManifold.quotient_isManifold`, `ComplexManifold.quotient_atlas_unique`,
+  `ComplexManifold.quotientSheet`, `ComplexManifold.quotientSheet_representation` (signatures
+  as recorded, including the repeated `[IsManifold 𝓘(ℂ, E) 1 M]` binder of `quotientSheet`, whose
+  overlapping-instance lint is silenced locally; the representation equation is `rfl`). Module
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Geometry.Complex.Quotient` → `Build completed successfully (8711 jobs).`
+- axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N08)`).
 
 ## Returns
 

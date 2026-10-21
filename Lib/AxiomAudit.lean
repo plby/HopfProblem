@@ -9455,6 +9455,18 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.orbit_lifts_eventually_smul
 
 
+/-! ## `Lib.Geometry.Complex.Quotient` -/
+
+#check @ComplexManifold.quotient_isManifold
+#print axioms ComplexManifold.quotient_isManifold
+#check @ComplexManifold.quotient_atlas_unique
+#print axioms ComplexManifold.quotient_atlas_unique
+#check @ComplexManifold.quotientSheet
+#print axioms ComplexManifold.quotientSheet
+#check @ComplexManifold.quotientSheet_representation
+#print axioms ComplexManifold.quotientSheet_representation
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
