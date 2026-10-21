@@ -1313,3 +1313,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.finiteFamily_quotient
 #check @Center.Native.Complex.finiteNeighborhood_isManifold
 #print axioms Center.Native.Complex.finiteNeighborhood_isManifold
+#check @Center.Native.Complex.finiteNeighborhood_atlas_unique
+#print axioms Center.Native.Complex.finiteNeighborhood_atlas_unique

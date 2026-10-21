@@ -398,7 +398,21 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
 - focused check: `lake.sh build Center.Native.Complex.FinitePointCharts` →
   `Build completed successfully (9195 jobs).`
 - axioms: all four outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`… (C1-N25)`), recorded at the next boundary.
+- commit: `901d7cd7`.
+
+### C1-N26 — `Center/Native/Complex/FinitePointCharts.lean`
+
+- output: `Center.Native.Complex.finiteNeighborhood_atlas_unique` (signature as recorded).
+  Proof (P056b): the comparison map `chart ∘ sourceMk` is a holomorphic local diffeomorphism
+  into the transported structure (the quotient map, N25, composed with the biholomorphic
+  chart, `IsLocalDiffeomorphAt.comp`) and surjective; with the hypothesis `hlocal` that it is
+  one into the prescribed structure, `quotient_atlas_unique` (N08; P028 and P009) gives equality
+  of the maximal atlases. The supplier obligation S26 stays the hypothesis `hlocal`. Probe added
+  to `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.Complex.FinitePointCharts` →
+  `Build completed successfully (9195 jobs).`
+- axioms: the output `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`… (C1-N26)`), recorded in the final-state line below.
 
 ## Returns
 

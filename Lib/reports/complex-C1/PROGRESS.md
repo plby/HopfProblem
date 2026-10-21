@@ -97,8 +97,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   probed in `Center/Proof/AxiomAudit.lean`), outputs `finitePoint_torus_free`,
   `finitePoint_family_free`. Commit `72486bf0`.
 - C1-N25 — `Center/Native/Complex/FinitePointCharts.lean`, outputs `finiteQuotientAtlas`,
-  `finiteNeighborhoodAtlas`, `finiteFamily_quotient`, `finiteNeighborhood_isManifold`. Commit:
-  the `(C1-N25)` commit in the git log (hash recorded at the next boundary).
+  `finiteNeighborhoodAtlas`, `finiteFamily_quotient`, `finiteNeighborhood_isManifold`. Commit
+  `901d7cd7`.
+- C1-N26 — `Center/Native/Complex/FinitePointCharts.lean`, output
+  `finiteNeighborhood_atlas_unique`. All boundaries C1-N01 … C1-N26 are done. Commit: the
+  `(C1-N26)` commit in the git log.
 
 ## In progress
 
@@ -106,10 +109,9 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- The last CHARGED node:
-  N26 appended to `Center/Native/Complex/FinitePointCharts.lean` (section `N26`; probe
-  appended to the `FinitePointCharts` block of `Center/Proof/AxiomAudit.lean`). The supplier
-  obligations S19, S21, S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.
+- Nothing of the ledger remains. The supplier obligations S19, S21, S23B, S23O, S23N, S25,
+  S26 stay hypotheses exactly as recorded (they belong to lanes C2–C6). The standard checks
+  are recorded in the receipt (§Standard checks).
   Axiom probes of CHARGED outputs are run through a scratch file
   `/home/goblin/.claude/jobs/06995e68/tmp/c1_axioms_Nxx.lean` with `lake.sh env lean` (the
   full `Center/Proof/AxiomAudit.lean` build is the coordinator's gate).

@@ -94,6 +94,51 @@ theorem finiteNeighborhood_isManifold (ℓ : ℤ) (i : Fin 2) (r : Charts.Radius
     ComplexManifold.transport_biholomorph (E := E₃) (Charts.chart ℓ i r)⟩
 end N25
 
+section N26
+open _root_.Center.Native _root_.Center.Native.FinitePoint
+local notation "E₃" => EuclideanSpace ℂ (Fin 3)
+
+/-- A prescribed complex structure on the native neighbourhood for which the composite of the
+orbit map with the native chart is a holomorphic local diffeomorphism has the maximal atlas of
+the transported structure. -/
+theorem finiteNeighborhood_atlas_unique (ℓ : ℤ) (i : Fin 2) (r : Charts.Radius i)
+    (cFam : ChartedSpace E₃ (Charts.disc i r × Torus 4))
+    (hFam : letI := cFam; IsManifold 𝓘(ℂ, E₃) 1 (Charts.disc i r × Torus 4))
+    (hG : letI := cFam; ∀ g : Multiplicative (ZMod (order i)),
+      ContMDiff 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1 (fun p : Charts.disc i r × Torus 4 => g • p))
+    (cGiven : ChartedSpace E₃ (Charts.Neighborhood ℓ i r))
+    (hGiven : letI := cGiven; IsManifold 𝓘(ℂ, E₃) 1 (Charts.Neighborhood ℓ i r))
+    (hlocal : letI := cFam; letI := cGiven
+      IsLocalDiffeomorph 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1
+        (fun p : Charts.disc i r × Torus 4 => Charts.chart ℓ i r (Charts.sourceMk i r p))) :
+    ComplexManifold.maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E₃)) (finiteNeighborhoodAtlas ℓ i r cFam) =
+      ComplexManifold.maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E₃)) cGiven := by
+  let _ := cFam
+  have _ : IsManifold 𝓘(ℂ, E₃) 1 (Charts.disc i r × Torus 4) := hFam
+  obtain ⟨-, hmk⟩ := finiteFamily_quotient i r cFam hFam hG
+  obtain ⟨hN, d, hd⟩ := finiteNeighborhood_isManifold ℓ i r cFam hFam hG
+  have hsurj : Function.Surjective
+      (fun p : Charts.disc i r × Torus 4 => Charts.chart ℓ i r (Charts.sourceMk i r p)) :=
+    (Charts.chart ℓ i r).surjective.comp Quotient.mk_surjective
+  have hd' : ∀ a, d a = Charts.chart ℓ i r a := fun a =>
+    congrArg (fun φ : Charts.ChartSource i r ≃ₜ Charts.Neighborhood ℓ i r => φ a) hd
+  have hfun : (fun p : Charts.disc i r × Torus 4 => Charts.chart ℓ i r (Charts.sourceMk i r p)) =
+      d ∘ Charts.sourceMk i r := by
+    funext p
+    exact (hd' _).symm
+  have h₁ : letI := finiteNeighborhoodAtlas ℓ i r cFam
+      IsLocalDiffeomorph 𝓘(ℂ, E₃) 𝓘(ℂ, E₃) 1
+        (fun p : Charts.disc i r × Torus 4 => Charts.chart ℓ i r (Charts.sourceMk i r p)) := by
+    let _ := finiteQuotientAtlas i r cFam
+    let _ := finiteNeighborhoodAtlas ℓ i r cFam
+    rw [hfun]
+    intro p
+    exact IsLocalDiffeomorphAt.comp (K := 𝓘(ℂ, E₃)) (P := Charts.Neighborhood ℓ i r) (hmk p)
+      (d.isLocalDiffeomorph _)
+  exact ComplexManifold.quotient_atlas_unique (finiteNeighborhoodAtlas ℓ i r cFam) cGiven hsurj
+    h₁ hlocal hN hGiven
+end N26
+
 end Center.Native.Complex
 
 end
