@@ -244,7 +244,45 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   makes the `m`-th power invariant. The coordinate formula is `φ.right_inv`.
 - focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
 - axioms: both outputs `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N17)`), recorded at the next boundary.
+- commit: `88a00f20`.
+
+### C1-N18 — `Lib/Geometry/Complex/Real.lean` (new module)
+
+- outputs: `ComplexManifold.induced_real_isManifold`, `real_quotient_comparison`,
+  `real_gluing_comparison`, `real_transport_iff` (signatures as recorded). Module registered in
+  `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- helpers (the real-field twins of the `Atlas.lean` chart helpers, and the comparison tools):
+  `real_mem_contDiffGroupoid_iff`, `real_contDiffOn_chartRep`, `real_contMDiffAt_of_chartRep`,
+  `real_contMDiff_of_chartRep_eventuallyEq_id`, `real_transport_diffeomorph` (a homeomorphism
+  onto the transported real structure is a real diffeomorphism), `real_contMDiff_comp`,
+  `real_contMDiffAt_comp`, `real_contMDiff_change`, `real_contMDiffAt_change` (composition and
+  change of structure through `C^n` identities, with the structures named explicitly),
+  `real_maxAtlas_eq_of_contMDiff_id`, `real_contDiffAt_chartAt_of_maxAtlas_eq`,
+  `real_contMDiffAt_id_of_chartAt`, `real_contMDiff_id_of_maxAtlas_eq` (equal maximal atlases
+  ⇔ `C^n` identity both ways), `contMDiffAt_real_of_holomorphic`,
+  `contMDiff_real_of_holomorphic` (P004 pointwise: the chart representation of a holomorphic map
+  is `C^1` over `ℂ` on a neighbourhood, hence `C^∞` by `contDiffOn_infty_of_one` and real `C^∞`
+  by `ContDiffOn.restrict_scalars`), `glue_chartAt_inl`, `glue_chartAt_inr` (the chart of the
+  glued structure at a point of a piece is that piece's chart).
+- proofs (P051–P052): `induced_real_isManifold` by `isManifold_of_contDiffOn` on the promoted,
+  scalar-restricted transitions. `real_quotient_comparison`: the two quotient structures are
+  real manifolds (the complex one by promotion, the real one by `CoveringQuotient.isManifold`
+  with the action real smooth through the identities), and the identity of the quotient is real
+  smooth in both directions because its lift through the projection is
+  (`CoveringQuotient.contMDiff_project`, `CoveringQuotient.contMDiff_of_comp`); then
+  `real_maxAtlas_eq_of_contMDiff_id`. `real_gluing_comparison`: for a nonempty overlap the
+  identity is read in the charts `chartL`/`chartR` at the same point, whose transition is the
+  transition of the two structures of that piece (the sheet is the same inclusion); the real
+  gluing is a manifold by `Glue.isManifold` with the transitions transferred through the
+  identities; for an empty overlap both structures are transports of the disjoint unions along
+  the empty gluing, the identity of the disjoint union is `ContMDiff.sumElim` of the two
+  identities, and the glued identity is conjugate by the real transport diffeomorphisms.
+  `real_transport_iff`: the real transport diffeomorphism composed with the identity between
+  the transported and the prescribed structure, and conversely two real diffeomorphisms with
+  the same underlying homeomorphism give the identity both ways.
+- focused check: `lake.sh build Lib.Geometry.Complex.Real` → `Build completed successfully (8715 jobs).`
+- axioms: all four outputs and the helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N18)`), recorded at the next boundary.
 
 ## Returns
 

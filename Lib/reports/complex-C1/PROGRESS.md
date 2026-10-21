@@ -73,8 +73,12 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `affine_coprime_free`; helpers `clequiv_ext_of_basis`, `clm_ext_of_basis`,
   `constr_lattice_apply`, `pow_mem_of_mem`, `symm_mem_of_mem`. Commit `452e1483`.
 - C1-N17 — `Lib/Geometry/Complex/FiniteQuotient.lean`, outputs `cyclic_base_descent`,
-  `base_coordinate_power`. Commit: the `(C1-N17)` commit in the git log (hash recorded at the
-  next boundary).
+  `base_coordinate_power`. Commit `88a00f20`.
+- C1-N18 — `Lib/Geometry/Complex/Real.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), outputs `induced_real_isManifold`, `real_quotient_comparison`,
+  `real_gluing_comparison`, `real_transport_iff`; helpers listed in the receipt. All FREE nodes
+  N01–N18 are done. Commit: the `(C1-N18)` commit in the git log (hash recorded at the next
+  boundary).
 
 ## In progress
 
@@ -82,19 +86,14 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N18 in the new `Lib/Geometry/Complex/Real.lean` (imports `Lib.Geometry.Complex.Quotient`,
-  `Lib.Geometry.Complex.Gluing`). Plan: real-field twins of the `Atlas.lean` chart-representation
-  helpers (groupoid membership, chart representation, `contMDiffAt_of_chartRep`,
-  `maxAtlas_eq_of_contMDiff_id`) plus "max atlases equal ⇒ identity smooth" and a
-  change-of-structure composition helper with explicit instances; the pointwise transfer
-  `ContMDiffAt ℂ 1 → ContMDiffAt ℝ ∞` by `contDiffOn_infty_of_one` and
-  `ContDiffOn.restrict_scalars` on an open neighbourhood; then `induced_real_isManifold` by
-  `isManifold_of_contDiffOn`; `real_quotient_comparison` by `CoveringQuotient.contMDiff_project`
-  / `contMDiff_of_comp` for the identity both ways; `real_gluing_comparison` by cases on
-  `Nonempty A` (nonempty: identity in the charts `chartL`/`chartR`, whose transition is the
-  transition upstairs; empty: through the real transport diffeomorphism and the disjoint union);
-  `real_transport_iff` by the real transport diffeomorphism. Then the CHARGED nodes N19–N26 in
-  `Center/Native/Complex/`.
+- The CHARGED nodes: C1-N19 in the new `Center/Native/Complex/OpenCenter.lean` (imports
+  `Lib.Geometry.Complex.Quotient`, `Center.Native.CuspEndFundamentalGroup`; register in
+  `Center.lean`, probe in `Center/Proof/AxiomAudit.lean`), then N20 `ToricCap.lean`, N21–N23
+  `ClosedCenter.lean`, N24–N26 `FinitePointCharts.lean`. The supplier obligations S19, S21,
+  S23B, S23O, S23N, S25, S26 stay hypotheses exactly as recorded.
+  Note for whoever continues: `Glue.chartL`/`chartR`/`chartedSpace` need `[Nonempty A] [Nonempty X]
+  [Nonempty Y]`; a `let`-bound or binder structure of class type is a local instance, the most
+  recent wins, so state facts about `d.symm` of a `Diffeomorph` under `(letI := …; …)`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.

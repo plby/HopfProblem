@@ -9563,6 +9563,18 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.affine_coprime_free
 
 
+/-! ## `Lib.Geometry.Complex.Real` -/
+
+#check @ComplexManifold.induced_real_isManifold
+#print axioms ComplexManifold.induced_real_isManifold
+#check @ComplexManifold.real_quotient_comparison
+#print axioms ComplexManifold.real_quotient_comparison
+#check @ComplexManifold.real_gluing_comparison
+#print axioms ComplexManifold.real_gluing_comparison
+#check @ComplexManifold.real_transport_iff
+#print axioms ComplexManifold.real_transport_iff
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
