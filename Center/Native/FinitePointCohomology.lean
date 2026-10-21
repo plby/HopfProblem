@@ -998,4 +998,24 @@ theorem invariantBasis4_single (i : Fin 2) (j : Fin 1) :
     ((invariantBasis4 i (Pi.single j 1)) : Coh (torus 4) 4) = ![volume] j :=
   singleEquiv_single _ _ _ _ _ _ j
 
+/-! ## The pullback along the orbit map -/
+
+/-- The pullback along the orbit map `πᵢ : T → Sᵢ`. -/
+def coverPullback (i : Fin 2) (r : ℕ) : Coh (TopCat.of (Space i)) r →ₗ[ℤ] Coh (torus 4) r :=
+  pullback (TopCat.ofHom (orbitMap i)) r
+
+/-- The orbit map is constant on the orbits of the cyclic action. -/
+theorem orbitMap_cyclicAction (i : Fin 2) (c : Multiplicative (ZMod (order i)))
+    (x : Center.Native.Torus 4) : orbitMap i (cyclicAction i c x) = orbitMap i x :=
+  Quotient.sound ⟨c, rfl⟩
+
+/-- The image of the pullback along the orbit map is invariant under the cyclic action. -/
+theorem coverPullback_invariant (i : Fin 2) (r : ℕ) (c : Multiplicative (ZMod (order i)))
+    (x : Coh (TopCat.of (Space i)) r) :
+    actionPullback i r c (coverPullback i r x) = coverPullback i r x := by
+  have h : TopCat.ofHom (⟨cyclicAction i c, (cyclicAction i c).continuous⟩ : C(torus 4, torus 4)) ≫
+      TopCat.ofHom (orbitMap i) = TopCat.ofHom (orbitMap i) :=
+    TopCat.ext fun y => orbitMap_cyclicAction i c y
+  rw [actionPullback, coverPullback, ← LinearMap.comp_apply, ← pullback_comp, h]
+
 end Center.Native.FinitePoint.Cohomology
