@@ -773,6 +773,7 @@ import Lib.Geometry.Toric.A2.BranchRows
 import Lib.Geometry.Toric.A2.GraphWinding
 import Lib.Geometry.Toric.A2.MixedCycles
 import Lib.Geometry.Toric.A2.CollapseMatrix
+import Lib.Geometry.Toric.A2.HomologySurjectivity
 
 /-!
 # Reusable V10 Section 6 library
