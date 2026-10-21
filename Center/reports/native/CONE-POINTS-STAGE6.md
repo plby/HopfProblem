@@ -531,3 +531,40 @@ Root registration, commit `33b4fdcb` ("chore(root): register the cone-points pac
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9548 jobs).`
 - Isolation greps (Lib → Shared/Hopf/Center/W4W1, Shared → Hopf/Center, Center → Hopf, including the root files): all `0`.
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`
+
+## Continuation: seat `stage6-cone-points-3`
+
+Model: Claude Fable 5.1 (effort high). Worktree `/home/goblin/hopf-stage6-cone-points-3`, branch
+`seat/stage6-cone-points-3`, from `center/native@09bb1345` (the torus-ring packet TR001–TR025 merged).
+
+Verified before editing:
+
+- `git rev-parse HEAD` = `09bb1345d1dbdc6b631ebf36414073bb8606a2da` (the recorded branch head).
+- `sha256sum CENTER_NATIVE_CONE_POINTS_LEDGER.md` = `eb598e20b4c227db19e556c7077b90561cde2325acc641d8755006957438f5be` (the re-frozen reviewed hash).
+
+Builds through `/home/goblin/seats/stage6-cone-points-3/lake.sh` (cores 8–11, no `-j`) with the git
+environment triple exported; axiom lines from `lake.sh env lean` on scratch files under
+`/home/goblin/seats/stage6-cone-points-3/scratch/` printing `#print axioms` of every public output.
+
+| Boundary | Node | Commit | Public outputs | Focused check | Axioms |
+|---|---|---|---|---|---|
+| B026 (completion, R3 discharged) | N04h | (this receipt's commit; no new code) | `SingularIntegralCohomology.{cupCycle, cupCycle_cochain, cup_representative, gradedRing, gradedRing_mul, totalPullback, totalPullback_of, circleGenerator, circleGenerator_period}` (IntegralRing.lean, TR002/TR004/TR011) and `SingularIntegralCohomology.{marking, marking_generator, gradedMarking, gradedMarking_product}` (TorusExterior.lean, TR018) — the torus-ring packet declared the 13 outputs under exactly the recorded names, in the recorded namespace, with the recorded signatures; nothing is redefined | consumer probe `scratch/n04h_check.lean` (`lake.sh env lean`, exit 0): every one of the 25 N04h outputs elaborates against its recorded type by fully qualified name, importing `TorusExterior` and `LatticeTorus` | within bounds (all 13) |
+| B027 | N04i | (same; no new code) | `SingularIntegralCohomology.marking_natural` (TorusExterior.lean, TR020) | same probe, exit 0 | within bounds |
+| B028 | N04j | (same; no new code) | `SingularIntegralCohomology.marking_affine` (LatticeTorus.lean, TR021) | same probe, exit 0 | within bounds |
+| B029 | N04k | (same; no new code) | `SingularIntegralCohomology.{coordinateSubtorus, coordinateClass, marked_period}` (TorusExterior.lean, TR009/TR018) | same probe, exit 0 | within bounds |
+
+### Implementation notes (third seat)
+
+- B026–B029: destination deviation — the recorded destination of all 25 N04h outputs and of N04i–N04k is
+  `Lib/AlgebraicTopology/SingularCochains/IntegralRing.lean`; the torus-ring packet placed `marking`,
+  `marking_generator`, `gradedMarking`, `gradedMarking_product`, `marking_natural`, `coordinateSubtorus`,
+  `coordinateClass`, `marked_period` in `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean` and
+  `marking_affine` in `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean` (both import IntegralRing).
+  A consumer of these outputs therefore imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior`
+  (and `LatticeTorus` for `marking_affine`) in addition to the recorded `IntegralRing`; every such
+  import is recorded per boundary below. Names, namespaces, signatures and visibility are the recorded ones.
+- B029: the recorded context declares `Classical.propDecidable` as a local instance, so a consumer that
+  states `marked_period` verbatim sees `if I = J` decided by `Classical.propDecidable`, while the
+  implementation decides it by `FunLike.toDecidableEq`; the two statements differ only by a
+  `Subsingleton (Decidable _)` instance and `convert marked_period I J` (or `rw [marked_period]; congr`)
+  closes the gap (checked in the probe). Not a material mismatch.

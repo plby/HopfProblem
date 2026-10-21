@@ -103,10 +103,17 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B244 (N29j) `d2d86144` — new `Lib/Geometry/Convex/PolytopeRadial.lean` (radial homeomorphism of bounded polytopes, unit-ball homeomorphism).
 - B329 (N34b) `5b08fb37` — new `Lib/AlgebraicTopology/CellularCohomology/PolyhedralSubdivision.lean` (distinguished-vertex regions as cubes).
 
+## Done by the continuation seat `stage6-cone-points-3` (Claude Fable 5.1; branch `seat/stage6-cone-points-3`, base `center/native@09bb1345`, torus-ring packet merged)
+- B026 completion, B027, B028, B029 (N04h, N04i, N04j, N04k) — no new code: the torus-ring packet supplies all 25 N04h
+  outputs and N04i–N04k under the recorded names (IntegralRing.lean, TorusExterior.lean, LatticeTorus.lean); verified
+  by the consumer probe `seats/stage6-cone-points-3/scratch/n04h_check.lean`. R3 is discharged. Consumers import
+  `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (deviation recorded in the receipt).
+
 ## Returned (full reasons in the receipt, section "Returns")
 - R1 (Stage 5): N02c `localCoverMap`, `quotientOrientation_local` — missing `[T2Space X] [T2Space Y]`.
 - R2 (Stages 1–3): N03f (B018) — the orientation of `T⁴` and its invariance under `gᵢ`; resolved by the re-freeze (N03fa–N03fs), implemented.
-- R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16).
+- R3 (Stages 1–3): N04h (B026) marking part — the cohomology ring of the torus (Hatcher 3.16); **discharged** by the
+  FREE torus-ring packet (`Lib/reports/torus-ring/TORUS-RING-STAGE6.md`), verified by the third seat.
 - R4 (Stages 1–3 or Stage 5 re-typing): N07i `smooth_finiteCWType` — classical finite CW structure needs
   cellular approximation / triangulation; Lib has the Morse cell construction `FiniteCells.Built`.
 - Blocked on register P-1 (not returned): B076 (N07c, unconditional Poincaré duality).
@@ -125,15 +132,17 @@ fields signature / visibility / imports / dependencies / representation / destin
   and the derived stalk comparison in `Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` —
   Lib has the finite-closed case only (`ConstantCohomologyPullback.lean`); large), B430–B432, B434
   (N45a–c, N45e: depend on N42/N43), B442 (N46h: depends on N43d).
-- Everything else (260 nodes by typed inputs, `deps2.py N04h` on the re-frozen ledger) is blocked by R3.
+- The 260 nodes formerly blocked by R3 are open since the third seat (list: `python3 deps2.py N04h` in the seat scratch,
+  file `newly_free.txt`); the third seat works through them in ledger order.
 
-## In progress
-- None. Remaining free nodes are listed above; all are large (see the receipt).
+## In progress (third seat)
+- B035 (N05f): `Center/Native/FinitePointCohomology.lean` (marked cohomology elements of `T⁴`).
 
 ## Next
-- In ledger order: B142 (N19a, deferred), N29h, N29i, then N42–N44 (B414–B429, large:
-  pullback of Ext-defined sheaf cohomology along arbitrary continuous maps) and what depends on them
-  (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
+- In ledger order after N05f: B036–B043 (N05g–N05n), B044ff (N06a–N06u), N07c (register P-1, blocked), N03g (R4),
+  N09a–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
+- Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
+  depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
