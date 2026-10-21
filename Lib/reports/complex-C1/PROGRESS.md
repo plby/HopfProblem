@@ -57,7 +57,11 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `Lib/AxiomAudit.lean`), outputs `glueAtlas`, `overlapHolomorphic`, `holomorphic_gluing`,
   `overlapHolomorphic_iff`, `glueAtlas_nonempty`; helpers `glue_inl_isLocalDiffeomorph`,
   `glue_inr_isLocalDiffeomorph`, `sum_inl_isLocalDiffeomorph`, `sum_inr_isLocalDiffeomorph`.
-  Commit: the `(C1-N12)` commit in the git log (hash recorded at the next boundary).
+  Commit `612081d1`.
+- C1-N13 — `Lib/Geometry/Complex/Gluing.lean`, outputs `holomorphic_glue_iff`,
+  `holomorphic_glue_lift`, `glueDiffeomorph`, `glueAtlas_unique`; helper
+  `isLocalDiffeomorphAt_of_comp`. Commit: the `(C1-N13)` commit in the git log (hash recorded at
+  the next boundary).
 
 ## In progress
 
@@ -65,11 +69,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N13 in `Lib/Geometry/Complex/Gluing.lean`: a full draft (compiled green except for the N12
-  fix already applied) is in `/home/goblin/seats/stage6-complex-C1/scratch/N12Draft.lean`,
-  section `N13` plus the helper `isLocalDiffeomorphAt_of_comp` ("`φ` is a local diffeomorphism at
-  `ψ x` when `φ ∘ ψ` and `ψ` are at `x`"). Then N14/N15/N17 in the new
-  `Lib/Geometry/Complex/FiniteQuotient.lean`, N16 in `AffineLattice.lean`, N18 in `Real.lean`.
+- C1-N14 in the new `Lib/Geometry/Complex/FiniteQuotient.lean` (imports
+  `Lib.Geometry.Complex.Quotient`, `Lib.Topology.Covering.FiniteQuotientGeometry`); then N15 and
+  N17 there, N16 in `AffineLattice.lean`, N18 in `Real.lean`, then the CHARGED nodes N19–N26 in
+  `Center/Native/Complex/`.
   Note for whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
   (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
   `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.

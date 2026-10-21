@@ -165,7 +165,23 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   homeomorphism (`Glue.transitionLR_apply`, `Glue.transitionRL_apply`).
 - focused check: `lake.sh build Lib.Geometry.Complex.Gluing` → `Build completed successfully (8711 jobs).`
 - axioms: all five outputs and the four helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N12)`), recorded at the next boundary.
+- commit: `612081d1`.
+
+### C1-N13 — `Lib/Geometry/Complex/Gluing.lean`
+
+- outputs: `ComplexManifold.holomorphic_glue_iff`, `ComplexManifold.holomorphic_glue_lift`,
+  `ComplexManifold.glueDiffeomorph`, `ComplexManifold.glueAtlas_unique` (signatures as recorded,
+  including the repeated manifold binders of `glueDiffeomorph`, whose overlapping-instance lint is
+  silenced locally; the value equation of `glueDiffeomorph` is `rfl`). Helper:
+  `isLocalDiffeomorphAt_of_comp` (if `φ ∘ ψ` and `ψ` are local diffeomorphisms at `x`, then `φ`
+  is one at `ψ x`: the local inverse of `ψ` composed with the local diffeomorphism of `φ ∘ ψ`),
+  by which the glued map of two local-diffeomorphic presentations is a local diffeomorphism on
+  each piece (P044); bijectivity by `Glue.lift_injective`, `Glue.lift_surjective`.
+  `glueAtlas_unique` is `maxAtlas_eq_of_contMDiff_id` after reading the identity through the
+  inclusions on each piece (`Glue.exists_rep`).
+- focused check: `lake.sh build Lib.Geometry.Complex.Gluing` → `Build completed successfully (8711 jobs).`
+- axioms: all four outputs and the helper `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N13)`), recorded at the next boundary.
 
 ## Returns
 

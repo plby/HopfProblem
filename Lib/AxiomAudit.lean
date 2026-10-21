@@ -9513,6 +9513,14 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.overlapHolomorphic_iff
 #check @ComplexManifold.glueAtlas_nonempty
 #print axioms ComplexManifold.glueAtlas_nonempty
+#check @ComplexManifold.holomorphic_glue_iff
+#print axioms ComplexManifold.holomorphic_glue_iff
+#check @ComplexManifold.holomorphic_glue_lift
+#print axioms ComplexManifold.holomorphic_glue_lift
+#check @ComplexManifold.glueDiffeomorph
+#print axioms ComplexManifold.glueDiffeomorph
+#check @ComplexManifold.glueAtlas_unique
+#print axioms ComplexManifold.glueAtlas_unique
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
