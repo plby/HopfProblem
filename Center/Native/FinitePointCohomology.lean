@@ -1139,4 +1139,25 @@ theorem image_one (i : Fin 2) : LinearMap.range (coverPullback i 1) =
       rw [MappingTori.etaLattice_translation]
       exact dvd_zero _
 
+/-- **The image of `πᵢ^*` meets the line `ℤ γ` in `ℤ (mᵢ γ)`.** -/
+theorem line_intersection_N14d (i : Fin 2) :
+    LinearMap.range (coverPullback i 1) ⊓ Submodule.span ℤ ({gamma} : Set (Coh (torus 4) 1)) =
+      Submodule.span ℤ ({(order i : ℤ) • gamma} : Set (Coh (torus 4) 1)) := by
+  rw [image_one]
+  apply le_antisymm
+  · intro x hx
+    rw [Submodule.mem_inf, Submodule.mem_span_pair, Submodule.mem_span_singleton] at hx
+    obtain ⟨⟨a, b, rfl⟩, k, hk⟩ := hx
+    have h := congrArg (fun y => evaluation (torus 4) 1 y (torusH1 4 (Pi.single 1 1))) hk
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
+      evaluation_gamma_torusH1, evaluation_eta_torusH1, etaLattice_apply, Pi.single_apply,
+      smul_eq_mul] at h
+    have hb : b = 0 := by
+      fin_cases i <;> simp at h <;> omega
+    rw [hb, zero_smul, add_zero]
+    exact Submodule.smul_mem _ a (Submodule.mem_span_singleton_self _)
+  · rw [Submodule.span_singleton_le_iff_mem, Submodule.mem_inf]
+    exact ⟨Submodule.subset_span (Set.mem_insert _ _),
+      Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)⟩
+
 end Center.Native.FinitePoint.Cohomology
