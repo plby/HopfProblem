@@ -176,6 +176,7 @@ import Lib.Geometry.Manifold.ChartedSpace.Transport
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing
+import Lib.Geometry.Complex.FiniteQuotient
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover

@@ -9523,6 +9523,12 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.glueAtlas_unique
 
 
+/-! ## `Lib.Geometry.Complex.FiniteQuotient` -/
+
+#check @ComplexManifold.finite_holomorphic_quotient
+#print axioms ComplexManifold.finite_holomorphic_quotient
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

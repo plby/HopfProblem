@@ -181,7 +181,18 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   inclusions on each piece (`Glue.exists_rep`).
 - focused check: `lake.sh build Lib.Geometry.Complex.Gluing` → `Build completed successfully (8711 jobs).`
 - axioms: all four outputs and the helper `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N13)`), recorded at the next boundary.
+- commit: `f4a518c4`.
+
+### C1-N14 — `Lib/Geometry/Complex/FiniteQuotient.lean` (new module)
+
+- outputs: `ComplexManifold.finite_holomorphic_quotient` (signature as recorded). Module registered
+  in `Lib.lean`, probe in `Lib/AxiomAudit.lean`. Proof: `quotient_isManifold` on
+  `EquivariantQuotientGeometry.finiteFreeCover`, `finiteQuotient_t2`, second countability by
+  `quotient_countable_basis` applied to `TopologicalSpace.exists_countable_basis`, and
+  `finiteFreeCover_degree`.
+- focused check: `lake.sh build Lib.Geometry.Complex.FiniteQuotient` → `Build completed successfully (8714 jobs).`
+- axioms: the output `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N14)`), recorded at the next boundary.
 
 ## Returns
 
