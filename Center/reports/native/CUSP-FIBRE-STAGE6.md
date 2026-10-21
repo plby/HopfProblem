@@ -952,3 +952,48 @@ were finished to the state recorded here and committed with their boundaries. Tr
   `[propext, Classical.choice, Quot.sound]` (`scratch/b26.log`).
 - Commit: d2bf3adb.
 
+### B27 — N27, the level-preserving corner collar (PARTIAL, 17 of 19)
+
+- File: `Lib/Geometry/Manifold/Collar/CornerLevel.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (17, signatures verbatim): `LevelCollar`, the structure `FirstHitCollar` with its
+  constructor and fourteen fields (`set_option linter.unusedVariables false in` on the structure
+  keeps the ledger's binder `hJ` in `curves` verbatim without a warning).
+- Deferred (not returned; size, no obstacle found in the statements): `positive_levelCollar` (the
+  collar (9) of P029 for the positive part; it needs `positiveInwardField` of N26 and
+  `firstHitCollar_of_inward`) and `firstHitCollar_of_inward` (the boundary-hitting argument of P029:
+  Mathlib's `exists_isMIntegralCurveAt_of_contMDiffAt` gives integral curves only at interior
+  points of the model with corners, so the field has to be extended past the coordinate hyperplanes
+  chart by chart as P029 says, with uniqueness on overlaps).
+- Focused check: `lake.sh build Lib.Geometry.Manifold.Collar.CornerLevel` — `Build completed
+  successfully (8761 jobs)`, no warnings in the module; probe `scratch/probe_N27.lean` (the
+  definition by `rfl`, the structure fields by projection), `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b27.log`).
+- Commit: 7a0f02a9.
+
+### B28 — N28, polar family over the positive ray (PARTIAL, 9 of 10)
+
+- File: `Lib/Geometry/Toric/A2/PolarFamily.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (9, signatures verbatim): the structure `PolarFamily` with its constructor and seven fields.
+- Deferred (not returned): `polarFamily` — the family `(b, y, r) ↦ h(b,r)·y` of P030 needs the level
+  collar `positive_levelCollar` (N27, deferred) and the stabilizer identification at `r = 0`
+  (`polarSurface_eq_iff`, N10) for the compact-to-Hausdorff bijection argument.
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.PolarFamily` — `Build completed successfully
+  (8762 jobs)`, no warnings in the module; probe `scratch/probe_N28.lean` (the fields by projection),
+  `#print axioms` within `[propext, Classical.choice, Quot.sound]` (`scratch/b28.log`).
+- Commit: f48d0eff.
+
+### B29 — N29, agreement with the specified model marking (PARTIAL, 1 of 2)
+
+- File: `Lib/Geometry/Toric/A2/MarkedHomotopy.lean` (new, legacy header; the ledger's imports),
+  imported from `Lib.lean`.
+- Outputs (1, signature and body verbatim): `fibreIntoTube`.
+- Deferred (not returned): `collapse_marking_homotopic` — its statement names `polarFamily.bound`
+  (N28, deferred); the homotopy is `r ↦ polarFamily.map (x, r)` composed with the translation
+  homotopy of the marking (P030, P031).
+- Focused check: `lake.sh build Lib.Geometry.Toric.A2.MarkedHomotopy` — `Build completed successfully
+  (8768 jobs)`, no warnings in the module; probe `scratch/probe_N29.lean`, `#print axioms` within
+  `[propext, Classical.choice, Quot.sound]` (`scratch/b29.log`).
+- Commit: ec67b254.
+

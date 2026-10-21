@@ -100,6 +100,13 @@ Continuation of the second seat (fresh agent, Claude Fable 5.1, from 85e9d38a; t
   `positiveCap`, `Positive`, `positiveDepth`, `positive_compact`, `QuadrantModel`, the structure
   `InwardCornerField`; deferred: `positiveCharts`, `positive_smooth`, `positiveInwardField`
   (manifold-with-corners atlas of the positive part and the inward field).
+- N27 `Lib/Geometry/Manifold/Collar/CornerLevel.lean` — PARTIAL, 17 of 19 (commit 7a0f02a9):
+  `LevelCollar`, the structure `FirstHitCollar`; deferred: `positive_levelCollar`,
+  `firstHitCollar_of_inward` (the boundary-hitting flow of P029).
+- N28 `Lib/Geometry/Toric/A2/PolarFamily.lean` — PARTIAL, 9 of 10 (commit f48d0eff): the structure
+  `PolarFamily`; deferred: `polarFamily` (needs `positive_levelCollar`).
+- N29 `Lib/Geometry/Toric/A2/MarkedHomotopy.lean` — PARTIAL, 1 of 2 (commit ec67b254):
+  `fibreIntoTube`; deferred: `collapse_marking_homotopic` (names `polarFamily.bound`).
 
 ## In progress
 - B32 (N32): `Lib/Geometry/Toric/A2/LocalSystem.lean`, green, 13 of 16 outputs (commits
