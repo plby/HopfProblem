@@ -141,11 +141,14 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B044, B045 (cohomology halves), B065–B068 (N06a, N06b, N06ac, N06g, N06ad, N06j) `73793fa1` — FinitePointCohomology.lean
   (coordinate bases of `H*(T³)`, matrices of the exterior action); four FREE helpers appended to Lib TorusExterior.lean.
 
+- B058–B064 (N06v–N06ab) `N06COEFF` — FinitePointCohomology.lean (the marked pairing coefficients, by the
+  normal form of nested cup products, tactic `cup_normal`).
+
 ## In progress (third seat)
-- B058–B064 (N06v–N06ab): the cup coefficients, by normalizing nested cup products of `γ, u, w, δ`.
+- B069–B073 (N06q–N06u): the cyclic action on `H*(T⁴)` and its invariant bases.
 
 ## Next
-- In ledger order: B058–B064 (N06v–N06ab, cup coefficients), B069–B073 (N06q–N06u, the invariant bases), N07c (register P-1, blocked), N03g (R4),
+- In ledger order: B069–B073 (N06q–N06u, the invariant bases), N07c (register P-1, blocked), N03g (R4),
   N09a–N09e, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
 - Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
   depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).

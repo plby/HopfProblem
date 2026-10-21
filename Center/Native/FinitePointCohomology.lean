@@ -284,4 +284,163 @@ theorem kernel_three : LinearMap.ker (Matrix.toLin' ((1 : Matrix (Fin 1) (Fin 1)
     Submodule.span ℤ ({![1]} : Set (Fin 1 → ℤ)) :=
   kernel_zero
 
+/-! ## Normal forms of nested cup products of the coordinate classes -/
+
+section Normalization
+
+variable (X : TopCat.{0})
+
+theorem cup_assoc_111 (x y z : Coh X 1) :
+    cup X 2 1 (cup X 1 1 x y) z = cup X 1 2 x (cup X 1 1 y z) :=
+  eq_of_heq (cup_assoc_cast X 1 1 1 x y z)
+
+theorem cup_assoc_112 (x y : Coh X 1) (z : Coh X 2) :
+    cup X 2 2 (cup X 1 1 x y) z = cup X 1 3 x (cup X 1 2 y z) :=
+  eq_of_heq (cup_assoc_cast X 1 1 2 x y z)
+
+theorem cup_assoc_121 (x : Coh X 1) (y : Coh X 2) (z : Coh X 1) :
+    cup X 3 1 (cup X 1 2 x y) z = cup X 1 3 x (cup X 2 1 y z) :=
+  eq_of_heq (cup_assoc_cast X 1 2 1 x y z)
+
+theorem cup_assoc_211 (x : Coh X 2) (y z : Coh X 1) :
+    cup X 3 1 (cup X 2 1 x y) z = cup X 2 2 x (cup X 1 1 y z) :=
+  eq_of_heq (cup_assoc_cast X 2 1 1 x y z)
+
+/-- Two anticommuting degree-one classes anticommute in front of a third. -/
+theorem cup_swap_12 {x y : Coh X 1} (hxy : cup X 1 1 y x = -cup X 1 1 x y) (z : Coh X 1) :
+    cup X 1 2 y (cup X 1 1 x z) = -cup X 1 2 x (cup X 1 1 y z) := by
+  rw [← cup_assoc_111, hxy, map_neg, LinearMap.neg_apply, cup_assoc_111]
+
+theorem cup_sq_12 {x : Coh X 1} (hx : cup X 1 1 x x = 0) (z : Coh X 1) :
+    cup X 1 2 x (cup X 1 1 x z) = 0 := by
+  rw [← cup_assoc_111, hx, map_zero, LinearMap.zero_apply]
+
+theorem cup_swap_13 {x y : Coh X 1} (hxy : cup X 1 1 y x = -cup X 1 1 x y) (z : Coh X 2) :
+    cup X 1 3 y (cup X 1 2 x z) = -cup X 1 3 x (cup X 1 2 y z) := by
+  rw [← cup_assoc_112, hxy, map_neg, LinearMap.neg_apply, cup_assoc_112]
+
+theorem cup_sq_13 {x : Coh X 1} (hx : cup X 1 1 x x = 0) (z : Coh X 2) :
+    cup X 1 3 x (cup X 1 2 x z) = 0 := by
+  rw [← cup_assoc_112, hx, map_zero, LinearMap.zero_apply]
+
+end Normalization
+
+theorem cup_delta_gamma : cup (torus 4) 1 1 delta gamma = -cup (torus 4) 1 1 gamma delta :=
+  characterClass_anticomm 4 _ _
+theorem cup_delta_uClass : cup (torus 4) 1 1 delta uClass = -cup (torus 4) 1 1 uClass delta :=
+  characterClass_anticomm 4 _ _
+theorem cup_delta_wClass : cup (torus 4) 1 1 delta wClass = -cup (torus 4) 1 1 wClass delta :=
+  characterClass_anticomm 4 _ _
+theorem cup_uClass_gamma_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 uClass (cup (torus 4) 1 1 gamma z) = -cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 uClass z) :=
+  cup_swap_12 _ cup_uClass_gamma z
+theorem cup_uClass_gamma_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 uClass (cup (torus 4) 1 2 gamma z) = -cup (torus 4) 1 3 gamma (cup (torus 4) 1 2 uClass z) :=
+  cup_swap_13 _ cup_uClass_gamma z
+theorem cup_wClass_gamma_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 wClass (cup (torus 4) 1 1 gamma z) = -cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 wClass z) :=
+  cup_swap_12 _ cup_wClass_gamma z
+theorem cup_wClass_gamma_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 wClass (cup (torus 4) 1 2 gamma z) = -cup (torus 4) 1 3 gamma (cup (torus 4) 1 2 wClass z) :=
+  cup_swap_13 _ cup_wClass_gamma z
+theorem cup_wClass_uClass_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 wClass (cup (torus 4) 1 1 uClass z) = -cup (torus 4) 1 2 uClass (cup (torus 4) 1 1 wClass z) :=
+  cup_swap_12 _ cup_wClass_uClass z
+theorem cup_wClass_uClass_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 wClass (cup (torus 4) 1 2 uClass z) = -cup (torus 4) 1 3 uClass (cup (torus 4) 1 2 wClass z) :=
+  cup_swap_13 _ cup_wClass_uClass z
+theorem cup_delta_gamma_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 delta (cup (torus 4) 1 1 gamma z) = -cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 delta z) :=
+  cup_swap_12 _ cup_delta_gamma z
+theorem cup_delta_gamma_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 delta (cup (torus 4) 1 2 gamma z) = -cup (torus 4) 1 3 gamma (cup (torus 4) 1 2 delta z) :=
+  cup_swap_13 _ cup_delta_gamma z
+theorem cup_delta_uClass_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 delta (cup (torus 4) 1 1 uClass z) = -cup (torus 4) 1 2 uClass (cup (torus 4) 1 1 delta z) :=
+  cup_swap_12 _ cup_delta_uClass z
+theorem cup_delta_uClass_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 delta (cup (torus 4) 1 2 uClass z) = -cup (torus 4) 1 3 uClass (cup (torus 4) 1 2 delta z) :=
+  cup_swap_13 _ cup_delta_uClass z
+theorem cup_delta_wClass_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 delta (cup (torus 4) 1 1 wClass z) = -cup (torus 4) 1 2 wClass (cup (torus 4) 1 1 delta z) :=
+  cup_swap_12 _ cup_delta_wClass z
+theorem cup_delta_wClass_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 delta (cup (torus 4) 1 2 wClass z) = -cup (torus 4) 1 3 wClass (cup (torus 4) 1 2 delta z) :=
+  cup_swap_13 _ cup_delta_wClass z
+theorem cup_gamma_gamma_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 gamma (cup (torus 4) 1 1 gamma z) = 0 :=
+  cup_sq_12 _ cup_gamma_gamma z
+theorem cup_gamma_gamma_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 gamma (cup (torus 4) 1 2 gamma z) = 0 :=
+  cup_sq_13 _ cup_gamma_gamma z
+theorem cup_uClass_uClass_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 uClass (cup (torus 4) 1 1 uClass z) = 0 :=
+  cup_sq_12 _ cup_uClass_uClass z
+theorem cup_uClass_uClass_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 uClass (cup (torus 4) 1 2 uClass z) = 0 :=
+  cup_sq_13 _ cup_uClass_uClass z
+theorem cup_wClass_wClass_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 wClass (cup (torus 4) 1 1 wClass z) = 0 :=
+  cup_sq_12 _ cup_wClass_wClass z
+theorem cup_wClass_wClass_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 wClass (cup (torus 4) 1 2 wClass z) = 0 :=
+  cup_sq_13 _ cup_wClass_wClass z
+theorem cup_delta_delta_12 (z : Coh (torus 4) 1) :
+    cup (torus 4) 1 2 delta (cup (torus 4) 1 1 delta z) = 0 :=
+  cup_sq_12 _ cup_delta_delta z
+theorem cup_delta_delta_13 (z : Coh (torus 4) 2) :
+    cup (torus 4) 1 3 delta (cup (torus 4) 1 2 delta z) = 0 :=
+  cup_sq_13 _ cup_delta_delta z
+
+/-- The rewriting rules bringing a nested cup product of the coordinate classes to the sorted
+right-nested normal form. -/
+syntax "cup_normal" : tactic
+macro_rules
+  | `(tactic| cup_normal) => `(tactic| simp only [cup_assoc_111, cup_assoc_112, cup_assoc_121,
+      cup_assoc_211, map_add, map_sub, map_neg, map_smul, map_zero, LinearMap.add_apply,
+      LinearMap.sub_apply, LinearMap.neg_apply, LinearMap.smul_apply, LinearMap.zero_apply,
+      smul_neg, neg_neg, smul_zero, neg_zero, cup_uClass_gamma, cup_wClass_gamma, cup_wClass_uClass, cup_delta_gamma, cup_delta_uClass, cup_delta_wClass, cup_gamma_gamma, cup_uClass_uClass, cup_wClass_wClass, cup_delta_delta, cup_uClass_gamma_12, cup_wClass_gamma_12, cup_wClass_uClass_12, cup_delta_gamma_12, cup_delta_uClass_12, cup_delta_wClass_12, cup_gamma_gamma_12, cup_uClass_uClass_12, cup_wClass_wClass_12, cup_delta_delta_12, cup_uClass_gamma_13, cup_wClass_gamma_13, cup_wClass_uClass_13, cup_delta_gamma_13, cup_delta_uClass_13, cup_delta_wClass_13, cup_gamma_gamma_13, cup_uClass_uClass_13, cup_wClass_wClass_13, cup_delta_delta_13])
+
+/-! ## The marked pairing coefficients -/
+
+/-- `(γ ∪ ηᵢ)² = 0`. -/
+theorem gammaEta_square (i : Fin 2) :
+    cup (torus 4) 2 2 (cup (torus 4) 1 1 gamma (eta i)) (cup (torus 4) 1 1 gamma (eta i)) = 0 := by
+  fin_cases i <;> simp only [eta, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, one_ne_zero,
+    if_false] <;> cup_normal <;> module
+
+/-- `(γ ∪ ηᵢ) ∪ q = 3 vol` resp. `2 vol`. -/
+theorem gammaEta_q (i : Fin 2) :
+    cup (torus 4) 2 2 (cup (torus 4) 1 1 gamma (eta i)) q =
+      (if i = 0 then (3 : ℤ) else 2) • volume := by
+  fin_cases i <;> simp only [eta, q, volume, h, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true,
+    one_ne_zero, if_false] <;> cup_normal <;> module
+
+/-- `q ∪ q = 12 vol`. -/
+theorem q_square : cup (torus 4) 2 2 q q = (12 : ℤ) • volume := by
+  simp only [q, volume, h]
+  cup_normal
+  module
+
+/-- `γ ∪ h = 0`. -/
+theorem gamma_h : cup (torus 4) 1 3 gamma h = 0 := by
+  simp only [h]
+  cup_normal
+
+/-- `γ ∪ ζᵢ = -vol`. -/
+theorem gamma_zeta (i : Fin 2) : cup (torus 4) 1 3 gamma (zeta i) = -volume := by
+  fin_cases i <;> simp only [zeta, volume, h, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true,
+    one_ne_zero, if_false] <;> cup_normal <;> module
+
+/-- `ηᵢ ∪ h = -3 vol` resp. `-2 vol`. -/
+theorem eta_h (i : Fin 2) :
+    cup (torus 4) 1 3 (eta i) h = -(if i = 0 then (3 : ℤ) else 2) • volume := by
+  fin_cases i <;> simp only [eta, volume, h, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true,
+    one_ne_zero, if_false] <;> cup_normal <;> module
+
+/-- `ηᵢ ∪ ζᵢ = 0`. -/
+theorem eta_zeta (i : Fin 2) : cup (torus 4) 1 3 (eta i) (zeta i) = 0 := by
+  fin_cases i <;> simp only [eta, zeta, Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true,
+    one_ne_zero, if_false] <;> cup_normal <;> module
+
 end Center.Native.FinitePoint.Cohomology

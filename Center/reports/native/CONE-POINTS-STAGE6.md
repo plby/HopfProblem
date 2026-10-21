@@ -56,6 +56,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B044, B045 (cohomology part) | N06a, N06b | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{basisOne, basisOne_apply, action_one, basisTwo, basisTwo_apply, action_two}` | `lake.sh build Center.Native.FinitePointLattices Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
 | B065, B067 | N06ac, N06ad | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{basisZero, basisZero_apply, action_zero, basisThree, basisThree_apply, action_three}` | same | within bounds |
 | B066, B068 | N06g, N06j | `73793fa1` | `Center.Native.FinitePoint.Cohomology.{kernel_zero, kernel_three}` | same | within bounds |
+| B058–B064 | N06v, N06w, N06x, N06y, N06z, N06aa, N06ab | `N06COEFF` | `Center.Native.FinitePoint.Cohomology.{gammaEta_square, gammaEta_q, q_square, gamma_h, gamma_zeta, eta_h, eta_zeta}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8809 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -600,3 +601,9 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `coordinateCohomologyBasis_repr` (the coordinates in the coordinate basis are the periods on the coordinate
   sub-torus classes), `orderedCup_zero`, `orderedCup_two`, `orderedCup_three` (short ordered cups as cup products).
   `kernel_three` is `kernel_zero` (identical statements).
+- B058–B064: every nested cup product of the four coordinate classes is brought to the sorted right-nested
+  normal form by the local tactic `cup_normal` (the associativity instances `cup_assoc_111`, `_112`, `_121`,
+  `_211` from `cup_assoc_cast`, bilinearity, and the anticommutation and square rules `cup_swap_12`,
+  `cup_sq_12`, `cup_swap_13`, `cup_sq_13` instantiated for the ordered pairs of `γ < u < w < δ`:
+  `cup_<y>_<x>`, `cup_<y>_<x>_12`, `cup_<y>_<x>_13`, `cup_<g>_<g>_12`, `cup_<g>_<g>_13`); the remaining
+  coefficient identity is closed by `module`.
