@@ -61,7 +61,20 @@ Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-complex-C1/la
   `maxAtlas_eq_of_contMDiff_id` (equal maximal atlases when the identity is `C^n` both ways).
 - focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
 - axioms: all implemented outputs and helpers `[propext, Classical.choice, Quot.sound]`.
-- commit: see the git log (`feat(Lib): … (C1-N03)`).
+- commit: `099cf3fc`.
+
+### C1-N04 — `Lib/Geometry/Complex/Atlas.lean`
+
+- outputs: `ComplexManifold.transport_biholomorph`, `transport_comp`, `modelChange`,
+  `modelChange_isManifold`, `modelChange_identity`, `modelChange_atlas`, `transport_unique`,
+  `transport_refl`, `transport_open`, `modelChange_chartAt` (signatures as recorded; the two
+  constructor equations are `rfl`). Helpers: `lift_homeomorph_apply` (value of a chart lifted along
+  a homeomorphism), `contMDiff_of_chartRep_eventuallyEq_id` (a map whose chart representation is
+  eventually the identity is `C^n`), `contMDiff_id_of_diffeomorphs` (the identity is `C^n` between
+  two structures receiving diffeomorphisms from one manifold with the same underlying map).
+- focused check: `lake.sh build Lib.Geometry.Complex.Atlas` → `Build completed successfully (8708 jobs).`
+- axioms: all ten outputs and the helpers `[propext, Classical.choice, Quot.sound]`.
+- commit: see the git log (`feat(Lib): … (C1-N04)`).
 
 ## Returns
 

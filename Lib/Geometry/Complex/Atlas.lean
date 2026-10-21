@@ -18,7 +18,11 @@ are mutually holomorphic (`maxAtlas_eq_iff`), equivalently when the identity is 
 inclusion is a holomorphic local diffeomorphism (`open_inclusion`), maps into them are
 holomorphic exactly when their composites with the inclusion are (`holomorphic_into_open_iff`),
 and the restricted structure is the only one for which the inclusion is a holomorphic local
-diffeomorphism (`open_restriction_maxAtlas_eq`).
+diffeomorphism (`open_restriction_maxAtlas_eq`). A homeomorphism transports a complex structure
+and is then a biholomorphism (`transport_biholomorph`); transport is functorial
+(`transport_comp`, `transport_refl`), unique (`transport_unique`) and compatible with open
+restriction (`transport_open`); a continuous linear equivalence of models changes the model
+(`modelChange`) without changing the complex structure (`modelChange_identity`).
 -/
 
 open Set Function Filter Manifold Topology
@@ -339,6 +343,280 @@ theorem open_restriction_trans (U V : TopologicalSpace.Opens M) (hVU : V ≤ U) 
     exact contMDiff_subtype_val.comp contMDiff_subtype_val
 
 end N03Transitive
+
+section ChartRepId
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type w} [TopologicalSpace M] [ChartedSpace E M]
+  {N : Type a} [TopologicalSpace N] [ChartedSpace E N] {n : ℕ∞ω}
+
+/-- The chart lifted along a homeomorphism, evaluated at a point. -/
+theorem lift_homeomorph_apply {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] [Nonempty Z] (e : OpenPartialHomeomorph X Z) (h : X ≃ₜ Y) (y : Y) :
+    e.lift_openEmbedding h.isOpenEmbedding y = e (h.symm y) := by
+  conv_lhs => rw [← h.apply_symm_apply y]
+  exact OpenPartialHomeomorph.lift_openEmbedding_apply e h.isOpenEmbedding
+
+/-- A continuous map whose representation in the preferred charts is, near the image of every
+point, the identity of the model space is `C^n`. -/
+theorem contMDiff_of_chartRep_eventuallyEq_id {f : M → N} (hf : Continuous f)
+    (h : ∀ x, (chartAt E (f x) ∘ f ∘ (chartAt E x).symm) =ᶠ[𝓝 (chartAt E x x)] id) :
+    ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) n f :=
+  fun x => contMDiffAt_of_chartRep hf.continuousAt (contDiffAt_id.congr_of_eventuallyEq (h x))
+
+end ChartRepId
+
+/-! ## Transport and model change -/
+
+section N04
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  {M : Type w} [TopologicalSpace M] [ChartedSpace E M]
+  {N : Type a} [TopologicalSpace N]
+
+/-- A homeomorphism onto a space carrying the transported complex structure is a
+biholomorphism. -/
+theorem transport_biholomorph [IsManifold 𝓘(ℂ, E) 1 M] (h : M ≃ₜ N) :
+    letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+    ∃ e : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) M N 1, e.toHomeomorph = h := by
+  let _i := ManifoldAtlasTransport.chartedSpace (H := E) h
+  refine ⟨{ h.toEquiv with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }, rfl⟩
+  · refine contMDiff_of_chartRep_eventuallyEq_id h.continuous fun x => ?_
+    filter_upwards [(chartAt E x).open_target.mem_nhds (mem_chart_target E x)] with z hz
+    show (chartAt E (h.symm (h x))).lift_openEmbedding h.isOpenEmbedding
+      (h ((chartAt E x).symm z)) = z
+    rw [lift_homeomorph_apply, Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply,
+      (chartAt E x).right_inv hz]
+  · refine contMDiff_of_chartRep_eventuallyEq_id h.symm.continuous fun y => ?_
+    have hpt : chartAt E y y = chartAt E (h.symm y) (h.symm y) :=
+      lift_homeomorph_apply (chartAt E (h.symm y)) h y
+    rw [hpt]
+    filter_upwards [(chartAt E (h.symm y)).open_target.mem_nhds
+      (mem_chart_target E (h.symm y))] with z hz
+    show chartAt E (h.symm y) (h.symm (h ((chartAt E (h.symm y)).symm z))) = z
+    rw [Homeomorph.symm_apply_apply, (chartAt E (h.symm y)).right_inv hz]
+
+/-- Transporting twice is transporting along the composite. -/
+theorem transport_comp {P : Type b} [TopologicalSpace P]
+    [IsManifold 𝓘(ℂ, E) 1 M] (h : M ≃ₜ N) (k : N ≃ₜ P) :
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E))
+      (letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+       ManifoldAtlasTransport.chartedSpace (H := E) k) =
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E))
+      (ManifoldAtlasTransport.chartedSpace (H := E) (h.trans k)) := by
+  let cN := ManifoldAtlasTransport.chartedSpace (H := E) h
+  have : IsManifold 𝓘(ℂ, E) 1 N := ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 h
+  let c₁ := ManifoldAtlasTransport.chartedSpace (H := E) k
+  let c₂ := ManifoldAtlasTransport.chartedSpace (H := E) (h.trans k)
+  -- the preferred charts of both structures at `y`, evaluated at `y`
+  have hpt₁ : ∀ y : P, @chartAt E _ P _ c₁ y y = chartAt E (h.symm (k.symm y)) (h.symm (k.symm y)) := by
+    intro y
+    show ((chartAt E (h.symm (k.symm y))).lift_openEmbedding h.isOpenEmbedding).lift_openEmbedding
+      k.isOpenEmbedding y = _
+    rw [lift_homeomorph_apply, lift_homeomorph_apply]
+  have hpt₂ : ∀ y : P, @chartAt E _ P _ c₂ y y = chartAt E (h.symm (k.symm y)) (h.symm (k.symm y)) := by
+    intro y
+    show (chartAt E ((h.trans k).symm y)).lift_openEmbedding (h.trans k).isOpenEmbedding y = _
+    rw [lift_homeomorph_apply]
+    rfl
+  refine maxAtlas_eq_of_contMDiff_id c₁ c₂ (ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 k)
+    (ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 (h.trans k)) ?_ ?_
+  · refine @contMDiff_of_chartRep_eventuallyEq_id E _ _ P _ c₁ P _ c₂ 1 id continuous_id
+      fun y => ?_
+    rw [hpt₁]
+    filter_upwards [(chartAt E (h.symm (k.symm y))).open_target.mem_nhds
+      (mem_chart_target E (h.symm (k.symm y)))] with z hz
+    show (chartAt E ((h.trans k).symm y)).lift_openEmbedding (h.trans k).isOpenEmbedding
+      (k (h ((chartAt E (h.symm (k.symm y))).symm z))) = z
+    rw [lift_homeomorph_apply]
+    show chartAt E (h.symm (k.symm y)) (h.symm (k.symm (k (h ((chartAt E (h.symm (k.symm y))).symm z))))) = z
+    rw [Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply,
+      (chartAt E (h.symm (k.symm y))).right_inv hz]
+  · refine @contMDiff_of_chartRep_eventuallyEq_id E _ _ P _ c₂ P _ c₁ 1 id continuous_id
+      fun y => ?_
+    rw [hpt₂]
+    filter_upwards [(chartAt E (h.symm (k.symm y))).open_target.mem_nhds
+      (mem_chart_target E (h.symm (k.symm y)))] with z hz
+    show ((chartAt E (h.symm (k.symm y))).lift_openEmbedding h.isOpenEmbedding).lift_openEmbedding
+      k.isOpenEmbedding ((h.trans k) ((chartAt E ((h.trans k).symm y)).symm z)) = z
+    rw [lift_homeomorph_apply, lift_homeomorph_apply]
+    show chartAt E (h.symm (k.symm y))
+      (h.symm (k.symm (k (h ((chartAt E (h.symm (k.symm y))).symm z))))) = z
+    rw [Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply,
+      (chartAt E (h.symm (k.symm y))).right_inv hz]
+
+/-- The complex structure obtained by changing the model along a continuous linear
+equivalence `L : E ≃L[ℂ] F`: every chart is composed with `L`. -/
+@[instance_reducible]
+def modelChange (L : E ≃L[ℂ] F) : ChartedSpace F M where
+  atlas := (fun e : OpenPartialHomeomorph M E => e.trans L.toHomeomorph.toOpenPartialHomeomorph) ''
+    atlas E M
+  chartAt x := (chartAt E x).trans L.toHomeomorph.toOpenPartialHomeomorph
+  mem_chart_source x := by simp [mem_chart_source]
+  chart_mem_atlas x := ⟨chartAt E x, chart_mem_atlas E x, rfl⟩
+
+/-- Changing the model preserves the manifold property. -/
+theorem modelChange_isManifold [IsManifold 𝓘(ℂ, E) 1 M] (L : E ≃L[ℂ] F) :
+    letI := modelChange (M := M) L
+    IsManifold 𝓘(ℂ, F) 1 M := by
+  let _i := modelChange (M := M) L
+  refine isManifold_of_contDiffOn 𝓘(ℂ, F) 1 M ?_
+  rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
+  have hc : ContDiffOn ℂ 1 (e' ∘ e.symm) (e.target ∩ e.symm ⁻¹' e'.source) := by
+    have := (mem_contDiffGroupoid_iff.1 ((contDiffGroupoid 1 𝓘(ℂ, E)).compatible he he')).1
+    simpa [OpenPartialHomeomorph.coe_trans, OpenPartialHomeomorph.trans_source] using this
+  simp only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id,
+    Function.id_comp, range_id, preimage_id, inter_univ]
+  have key : ContDiffOn ℂ 1 (L ∘ (e' ∘ e.symm) ∘ L.symm)
+      (L.symm ⁻¹' (e.target ∩ e.symm ⁻¹' e'.source)) :=
+    L.contDiff.comp_contDiffOn (hc.comp L.symm.contDiff.contDiffOn (mapsTo_preimage _ _))
+  refine key.congr_mono (fun z _ => rfl) ?_
+  intro z hz
+  simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
+    mem_inter_iff, mem_preimage,
+    Homeomorph.toOpenPartialHomeomorph_source, Homeomorph.toOpenPartialHomeomorph_target,
+    mem_univ, true_and, and_true, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+    OpenPartialHomeomorph.coe_trans, Function.comp_apply] at hz
+  exact hz
+
+/-- Changing the model is a biholomorphism on points. -/
+theorem modelChange_identity [IsManifold 𝓘(ℂ, E) 1 M] (L : E ≃L[ℂ] F) :
+    letI := modelChange (M := M) L
+    ∃ e : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, F) M M 1, e.toHomeomorph = Homeomorph.refl M := by
+  let c := modelChange (M := M) L
+  refine ⟨{ Equiv.refl M with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }, rfl⟩
+  · refine fun x => @contMDiffAt_of_chartRep E _ _ F _ _ M _ _ M _ c 1 id x continuousAt_id ?_
+    refine L.contDiff.contDiffAt.congr_of_eventuallyEq ?_
+    filter_upwards [(chartAt E x).open_target.mem_nhds (mem_chart_target E x)] with z hz
+    show L (chartAt E x ((chartAt E x).symm z)) = L z
+    rw [(chartAt E x).right_inv hz]
+  · refine fun x => @contMDiffAt_of_chartRep F _ _ E _ _ M _ c M _ _ 1 id x continuousAt_id ?_
+    refine L.symm.contDiff.contDiffAt.congr_of_eventuallyEq ?_
+    have h1 : ContinuousAt L.symm (L (chartAt E x x)) := L.symm.continuous.continuousAt
+    have h2 : L.symm (L (chartAt E x x)) ∈ (chartAt E x).target := by
+      rw [L.symm_apply_apply]; exact mem_chart_target E x
+    filter_upwards [h1.preimage_mem_nhds ((chartAt E x).open_target.mem_nhds h2)] with z hz
+    show chartAt E x ((chartAt E x).symm (L.symm z)) = L.symm z
+    exact (chartAt E x).right_inv hz
+
+/-- The atlas of the model change. -/
+@[simp]
+theorem modelChange_atlas (L : E ≃L[ℂ] F) :
+    (modelChange (M := M) L).atlas =
+    (fun e : OpenPartialHomeomorph M E => e.trans L.toHomeomorph.toOpenPartialHomeomorph) ''
+      atlas E M := rfl
+end N04
+
+section IdentityFromDiffeomorphs
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type v} [TopologicalSpace M] [ChartedSpace E M]
+  {N : Type w} [TopologicalSpace N] {n : ℕ∞ω}
+
+/-- If two complex structures on `N` receive diffeomorphisms from the same manifold `M` with the
+same underlying map, the identity of `N` is `C^n` from the first structure to the second. -/
+theorem contMDiff_id_of_diffeomorphs (c₁ c₂ : ChartedSpace E N)
+    (d₁ : @Diffeomorph ℂ _ E _ _ E _ _ E _ E _ 𝓘(ℂ, E) 𝓘(ℂ, E) M _ _ N _ c₁ n)
+    (d₂ : @Diffeomorph ℂ _ E _ _ E _ _ E _ E _ 𝓘(ℂ, E) 𝓘(ℂ, E) M _ _ N _ c₂ n)
+    (hd : ∀ x, d₁ x = d₂ x) :
+    @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) N _ c₁ E _ _ E _ 𝓘(ℂ, E) N _ c₂ n id := by
+  have h₁ : @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) N _ c₁ E _ _ E _ 𝓘(ℂ, E) M _ _ n
+      (@Diffeomorph.symm ℂ _ E _ _ E _ _ E _ E _ 𝓘(ℂ, E) 𝓘(ℂ, E) M _ _ N _ c₁ n d₁) := by
+    let _i := c₁
+    exact d₁.symm.contMDiff
+  have h₂ : @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) M _ _ E _ _ E _ 𝓘(ℂ, E) N _ c₂ n d₂ := d₂.contMDiff
+  have h₃ := @ContMDiff.comp ℂ _ E _ _ E _ 𝓘(ℂ, E) N _ E _ _ E _ 𝓘(ℂ, E) M _ E _ _ E _ 𝓘(ℂ, E) N _
+    c₁ _ c₂ _ n _ h₂ h₁
+  refine @ContMDiff.congr ℂ _ E _ _ E _ 𝓘(ℂ, E) N _ c₁ E _ _ E _ 𝓘(ℂ, E) N _ c₂ _ id n h₃
+    fun y => ?_
+  let _i := c₁
+  show y = d₂ (d₁.symm y)
+  rw [← hd]
+  exact (d₁.apply_symm_apply y).symm
+
+end IdentityFromDiffeomorphs
+
+section N04Coherence
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) 1 M]
+  {N : Type w} [TopologicalSpace N]
+
+/-- A complex structure on `N` for which a homeomorphism `h : M ≃ₜ N` is a biholomorphism has
+the maximal atlas of the structure transported along `h`. -/
+theorem transport_unique (h : M ≃ₜ N) (c : ChartedSpace E N)
+    (hc : letI := c; IsManifold 𝓘(ℂ, E) 1 N)
+    (hd : letI := c; ∃ d : Diffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) M N 1, d.toHomeomorph = h) :
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E)) c =
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E)) (ManifoldAtlasTransport.chartedSpace (H := E) h) := by
+  obtain ⟨d, hd⟩ := hd
+  obtain ⟨e, he⟩ := transport_biholomorph (E := E) h
+  have hde : ∀ x, d x = e x := fun x => congrArg (fun φ : M ≃ₜ N => φ x) (hd.trans he.symm)
+  exact maxAtlas_eq_of_contMDiff_id c _ hc (ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 h)
+    (contMDiff_id_of_diffeomorphs c _ d e hde)
+    (contMDiff_id_of_diffeomorphs _ c e d fun x => (hde x).symm)
+
+/-- Transport along the identity gives back the original structure. -/
+theorem transport_refl :
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E))
+      (ManifoldAtlasTransport.chartedSpace (H := E) (Homeomorph.refl M)) =
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E)) (inferInstance : ChartedSpace E M) := by
+  obtain ⟨e, he⟩ := transport_biholomorph (E := E) (Homeomorph.refl M)
+  have hex : ∀ x, e x = Diffeomorph.refl 𝓘(ℂ, E) M 1 x := fun x =>
+    congrArg (fun φ : M ≃ₜ M => φ x) he
+  exact maxAtlas_eq_of_contMDiff_id _ _ (ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 _)
+    inferInstance (contMDiff_id_of_diffeomorphs _ _ e (Diffeomorph.refl 𝓘(ℂ, E) M 1) hex)
+    (contMDiff_id_of_diffeomorphs _ _ (Diffeomorph.refl 𝓘(ℂ, E) M 1) e fun x => (hex x).symm)
+
+/-- Transport commutes with open restriction. -/
+theorem transport_open (h : M ≃ₜ N) (V : TopologicalSpace.Opens N) :
+    let U : TopologicalSpace.Opens M := ⟨h ⁻¹' (V : Set N), V.isOpen.preimage h.continuous⟩
+    let hU : U ≃ₜ V := h.subtype (fun _ => Iff.rfl)
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E))
+      (ManifoldAtlasTransport.chartedSpace (H := E) hU) =
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ, E))
+      (letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+       inferInstance : ChartedSpace E V) := by
+  intro U hU
+  let cN := ManifoldAtlasTransport.chartedSpace (H := E) h
+  have : IsManifold 𝓘(ℂ, E) 1 N := ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 h
+  obtain ⟨eN, heN⟩ := transport_biholomorph (E := E) h
+  have heN : ∀ x, eN x = h x := fun x => congrArg (fun φ : M ≃ₜ N => φ x) heN
+  -- `hU` as a biholomorphism onto the open subset `V` of `N`
+  let dV : @Diffeomorph ℂ _ E _ _ E _ _ E _ E _ 𝓘(ℂ, E) 𝓘(ℂ, E) U _ _ V _
+      (TopologicalSpace.Opens.instChartedSpace V) 1 :=
+    { hU.toEquiv with
+      contMDiff_toFun := by
+        rw [holomorphic_into_open_iff]
+        refine (eN.contMDiff.comp contMDiff_subtype_val).congr fun u => ?_
+        show ((hU u : V) : N) = eN (u : M)
+        rw [heN]
+        rfl
+      contMDiff_invFun := by
+        rw [holomorphic_into_open_iff]
+        refine (eN.symm.contMDiff.comp contMDiff_subtype_val).congr fun v => ?_
+        show ((hU.symm v : U) : M) = eN.symm (v : N)
+        rw [show eN.symm (v : N) = h.symm v from
+          congrArg (fun φ : M ≃ₜ N => φ.symm v) ‹eN.toHomeomorph = h›]
+        rfl }
+  let cV := ManifoldAtlasTransport.chartedSpace (H := E) hU
+  obtain ⟨eV, heV⟩ := transport_biholomorph (E := E) hU
+  have hev : ∀ u, eV u = dV u := fun u => congrArg (fun φ : U ≃ₜ V => φ u) heV
+  exact maxAtlas_eq_of_contMDiff_id cV (TopologicalSpace.Opens.instChartedSpace V)
+    (ManifoldAtlasTransport.isManifold 𝓘(ℂ, E) 1 hU) inferInstance
+    (contMDiff_id_of_diffeomorphs cV _ eV dV hev)
+    (contMDiff_id_of_diffeomorphs _ cV dV eV fun u => (hev u).symm)
+end N04Coherence
+
+section N04ChartEquation
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  {M : Type w} [TopologicalSpace M] [ChartedSpace E M]
+
+/-- The preferred chart of the model change. -/
+@[simp]
+theorem modelChange_chartAt (L : E ≃L[ℂ] F) (x : M) :
+    (modelChange (M := M) L).chartAt x =
+      (chartAt E x).trans L.toHomeomorph.toOpenPartialHomeomorph := rfl
+end N04ChartEquation
+
 
 
 end ComplexManifold

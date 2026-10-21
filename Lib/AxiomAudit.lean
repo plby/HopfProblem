@@ -9401,6 +9401,26 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.open_restriction_maxAtlas_eq
 #check @ComplexManifold.open_restriction_trans
 #print axioms ComplexManifold.open_restriction_trans
+#check @ComplexManifold.transport_biholomorph
+#print axioms ComplexManifold.transport_biholomorph
+#check @ComplexManifold.transport_comp
+#print axioms ComplexManifold.transport_comp
+#check @ComplexManifold.modelChange
+#print axioms ComplexManifold.modelChange
+#check @ComplexManifold.modelChange_isManifold
+#print axioms ComplexManifold.modelChange_isManifold
+#check @ComplexManifold.modelChange_identity
+#print axioms ComplexManifold.modelChange_identity
+#check @ComplexManifold.modelChange_atlas
+#print axioms ComplexManifold.modelChange_atlas
+#check @ComplexManifold.transport_unique
+#print axioms ComplexManifold.transport_unique
+#check @ComplexManifold.transport_refl
+#print axioms ComplexManifold.transport_refl
+#check @ComplexManifold.transport_open
+#print axioms ComplexManifold.transport_open
+#check @ComplexManifold.modelChange_chartAt
+#print axioms ComplexManifold.modelChange_chartAt
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

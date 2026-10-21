@@ -24,7 +24,12 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
   `maxAtlas_eq_of_contMDiff_id`. RETURN (Stage 5, N03): the recorded `open_restriction_unique`
   is vacuous (its `inferInstance` elaborates to the binder `c`); the intended statement is proved
   as `open_restriction_maxAtlas_eq` (opens instance written explicitly) and the ledger name is
-  left free for the corrected signature. Commit: see receipt.
+  left free for the corrected signature. Commit `099cf3fc`.
+- C1-N04 — `Lib/Geometry/Complex/Atlas.lean`, outputs `transport_biholomorph`, `transport_comp`,
+  `modelChange`, `modelChange_isManifold`, `modelChange_identity`, `modelChange_atlas`,
+  `transport_unique`, `transport_refl`, `transport_open`, `modelChange_chartAt`; helpers
+  `lift_homeomorph_apply`, `contMDiff_of_chartRep_eventuallyEq_id`, `contMDiff_id_of_diffeomorphs`.
+  Commit: see receipt.
 
 ## In progress
 
@@ -32,11 +37,10 @@ through `/home/goblin/seats/stage6-complex-C1/lake.sh` with the git env triple e
 
 ## Next
 
-- C1-N04 (`Lib/Geometry/Complex/Atlas.lean`): transport and model change. Plan: `transport_biholomorph`
-  by `contMDiffAt_of_chartRep` (the transported chart at `h x` is `(chartAt E x).lift_openEmbedding`,
-  so the chart representation of `h` and of `h.symm` is the identity on the chart target);
-  the maximal-atlas equations by `maxAtlas_eq_of_contMDiff_id` with identities written as
-  composites of the diffeomorphisms.
+- C1-N05 (`Lib/Geometry/Complex/Atlas.lean`): open-cover construction and comparison. Note for
+  whoever continues: with two charted-space structures on one type in scope, dot-notation lemmas
+  (`.contMDiff`, `.comp`, `.congr`) synthesize the most recent local instance; use
+  `contMDiff_id_of_diffeomorphs` / fully explicit `@` applications in that situation.
 
 ## Blocked
 
