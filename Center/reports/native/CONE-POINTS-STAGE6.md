@@ -748,3 +748,24 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   N15a/c–f themselves); the textbook (P047) carries the parity statement by the cellular route, which avoids them. They
   are left for the coordinator's decision together with R6; each of them is far larger than one boundary (N15a alone is
   the classifying-space theory of complex vector bundles).
+- N37a–d, N37f (B357–B360, B362; the derivative representation `H →* SO(2)` of a group of smooth hyperbolic isometries
+  fixing `p`, its faithfulness, rotation form, freeness off the centre, equivariance of the radial contraction):
+  **not implemented, no return** — the statements are true. The recorded `derivativeRotation` lands in the *Euclidean*
+  `SO(2)` (matrix in the basis `(1, i)`), which is correct because the hyperbolic metric at `p` is a scalar multiple of
+  the Euclidean one: Mathlib's `UpperHalfPlane.dist_eq` gives, for an isometry `h` fixing `p`, the exact identity
+  `|p - h w|² / im (h w) = |p - w|² / im w`, whose first-order term at `w = p` is `|D_p h v| = |v|`. Faithfulness
+  (N37b) additionally needs that an isometry with identity differential at `p` is the identity, i.e. uniqueness of
+  geodesics in `ℍ` and the naturality `h ∘ exp_p = exp_p ∘ D_p h` of the exponential map of N37e under metric
+  isometries; neither is in Lib or Mathlib. This is the obstacle the second seat recorded; it is a missing FREE
+  library (several boundaries), not a false statement. Their ledger consumers N38b–m, N01i–j and N41a–n were
+  implemented by the first seat without them (B364–B381, B400–B413), so no live consumer remains.
+- N19a (B142) and its closure (173 nodes: N19b–i, N07d, N07f, N10a/b/g/i, N11, N14a, N16h–k, N18, N20, N21g, N22d–g,
+  N24a–c and the topological halves of N24d/e, N26, N28c–w, N30–N33, N35a–f/k–n, N47, N48): **the open gateway of the
+  packet.** N19a is Hatcher, Lemma 2.34: `H_k(Xⁿ, Xⁿ⁻¹)` is free on the `n`-cells for `k = n` and zero otherwise, the
+  generator of a cell being the image of the generator of `H_n(Dⁿ, Sⁿ⁻¹)` under its characteristic map. A route
+  with the tools already in Lib: retract `A := Xⁿ⁻¹ ∪ (open cells minus their centres)` onto `Xⁿ⁻¹` (relative
+  homotopy invariance), excise the closed `Xⁿ⁻¹` from the open `A` (`Relative/Excision.lean` has the open-cover
+  form `excisionEquiv`, with `U = A`, `V = Xⁿ ∖ Xⁿ⁻¹`), decompose the disjoint union of open cells
+  (`SingularHomology/Coproduct.lean`), and compute `H_n(Dⁿ°, Dⁿ° ∖ 0)` by local homology (`Orientation/LocalHomology.lean`,
+  `EuclideanDuality.lean`). It is a multi-week library, far beyond one boundary; nothing else of the remaining packet
+  can proceed without it (the other open items N29h–i, N34a/c/d, N42–N44 are large constructions of the same scale).

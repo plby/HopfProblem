@@ -182,15 +182,23 @@ fields signature / visibility / imports / dependencies / representation / destin
   sequence `coker ↪ Hⁿ(cone) ↠ ker` and its splitting), registered in `Lib.lean`.
 - N15a, N15c–f: not implemented, no return — all consumers are already blocked by R6 (receipt note).
 
+- N37a–d, N37f: not implemented, no return (true statements; the missing FREE library is geodesic uniqueness in `ℍ`
+  and the naturality of the exponential map under isometries; their consumers N38/N41 are already implemented).
+
 ## In progress (third seat)
-- Assessing N37a–d, N37f (hyperbolic rigidity; R7 if confirmed) and N19a (the cellular chain complex, Hatcher 2.34,
-  on which ~140 remaining nodes hang); the `CellularMappingTorus` halves of N24d/N24e wait for N19/N24c.
+- Nothing in flight. The standard checks were run at the head recorded in the receipt.
 
 ## Next
-- In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
-  N12d–h, N10c–e, N12d–h, N13c–d, N14b–d, N15a/c–g/m–n, N16e–g, N19b–g, …, N47, N48.
-- Then the remaining free nodes of the second seat's list: B142 (N19a), N29h, N29i, N42–N44 (B414–B429) and what
-  depends on them (N45a–c, N45e, N46h); N37a–d, N37f and N07c, N07i as described above (likely returns).
+- **N19a (B142) is the gateway**: 173 remaining nodes (N19b–i, N20, N21g, N22d–g, N24, N26, N28c–w, N30–N33, N35,
+  N47, N48, …) depend on the cellular chain complex of a CW complex (Hatcher 2.34). The receipt sketches a route with
+  the Lib tools (relative homotopy invariance, closed excision from `excisionEquiv`, `Coproduct.lean`, local homology).
+  Plan it as its own packet; it is a multi-week library.
+- Independent large items: N29h, N29i (CW structure of `ℝ³/L` from the Voronoi tiling), N34a/c/d (face-flag
+  triangulation), N42–N44 (sheaf-cohomology pullback along arbitrary continuous maps; N45a–c/e, N46h follow).
+- Blocked/deferred, not returned: N07c (P-1), N03g (R4 consumer), N07i (R4), N15a/c–f and the R6 chain (manifold
+  route; textbook P047 avoids it), N37a–d/f (see above).
+- The `CellularMappingTorus` halves of N24d/N24e (`mappingTorusT2`, `mappingTorusCW`, `E`, `G`, `G_hom`, `qComponent`,
+  `q`, `q_component`) wait for N19d and N24c.
 
 ## Files created by this packet so far
 - `Center/Native/FinitePointQuotients.lean`, `FinitePointManifolds.lean`, `FinitePointLattices.lean`,
