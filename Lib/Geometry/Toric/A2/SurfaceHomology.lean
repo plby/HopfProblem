@@ -77,10 +77,10 @@ theorem cutoff_one : cutoff 1 = 1 := by unfold cutoff; norm_num
 theorem continuous_cutoff : Continuous cutoff := by unfold cutoff; fun_prop
 
 /-- The scaling factor `t + (1 - t) cutoff(ratio)`. -/
-def shrinkFactor (t : ℝ) (v : Fin 3 → ℂ) (k : Fin 3) : ℝ := t + (1 - t) * cutoff (ratio k v)
+def collarShrinkFactor (t : ℝ) (v : Fin 3 → ℂ) (k : Fin 3) : ℝ := t + (1 - t) * cutoff (ratio k v)
 
 /-- The shrunk vector. -/
-def shrinkVec (t : ℝ) (v : Fin 3 → ℂ) : Fin 3 → ℂ := fun k => (shrinkFactor t v k : ℂ) * v k
+def shrinkVec (t : ℝ) (v : Fin 3 → ℂ) : Fin 3 → ℂ := fun k => (collarShrinkFactor t v k : ℂ) * v k
 
 theorem exists_max (v : Fin 3 → ℂ) : ∃ k, ‖v k‖ = maxNorm v := by
   unfold maxNorm
@@ -101,13 +101,13 @@ theorem shrinkVec_ne_zero (t : unitInterval) {v : Fin 3 → ℂ} (hv : v ≠ 0) 
   simp only [shrinkVec, Pi.zero_apply, mul_eq_zero, Complex.ofReal_eq_zero] at this
   have hr : ratio k v = 1 := by rw [ratio, hk, div_self (maxNorm_pos hv).ne']
   rcases this with h1 | h1
-  · rw [shrinkFactor, hr, cutoff_one] at h1; linarith
+  · rw [collarShrinkFactor, hr, cutoff_one] at h1; linarith
   · exact (maxNorm_pos hv).ne' (hk ▸ norm_eq_zero.mpr h1)
 
 theorem shrinkVec_smul (t : ℝ) (c : ℂ) (hc : c ≠ 0) (v : Fin 3 → ℂ) :
     shrinkVec t (c • v) = c • shrinkVec t v := by
   funext k
-  simp only [shrinkVec, shrinkFactor, ratio_smul k c hc, Pi.smul_apply, smul_eq_mul]
+  simp only [shrinkVec, collarShrinkFactor, ratio_smul k c hc, Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- Shrinking the non-dominant coordinates. -/
@@ -130,7 +130,7 @@ theorem continuous_shrinkVec : Continuous fun p : unitInterval × {v : Fin 3 →
   have hr : Continuous fun p : unitInterval × {v : Fin 3 → ℂ // v ≠ 0} => ratio k p.2.1 :=
     (continuous_norm.comp ((continuous_apply k).comp (continuous_subtype_val.comp continuous_snd))).div hm
       fun p => (maxNorm_pos p.2.2).ne'
-  have hf : Continuous fun p : unitInterval × {v : Fin 3 → ℂ // v ≠ 0} => shrinkFactor p.1 p.2.1 k :=
+  have hf : Continuous fun p : unitInterval × {v : Fin 3 → ℂ // v ≠ 0} => collarShrinkFactor p.1 p.2.1 k :=
     (continuous_subtype_val.comp continuous_fst).add
       ((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).mul (continuous_cutoff.comp hr))
   exact (Complex.continuous_ofReal.comp hf).mul ((continuous_apply k).comp (continuous_subtype_val.comp continuous_snd))
@@ -166,11 +166,11 @@ theorem shrinkVec_inBall {i : Fin 3} {v : Fin 3 → ℂ} (hv : v ≠ 0) (h : InB
   obtain ⟨h0, h1, h2⟩ := ratio_of_inBall hv h
   funext k
   by_cases hk : k = i
-  · subst hk; simp [shrinkVec, shrinkFactor, h0, cutoff_one]
+  · subst hk; simp [shrinkVec, collarShrinkFactor, h0, cutoff_one]
   · have hk' : k = i + 1 ∨ k = i + 2 := by fin_cases i <;> fin_cases k <;> simp_all
     rcases hk' with rfl | rfl
-    · simp [shrinkVec, shrinkFactor, cutoff_of_le h1, hk]
-    · simp [shrinkVec, shrinkFactor, cutoff_of_le h2, hk]
+    · simp [shrinkVec, collarShrinkFactor, cutoff_of_le h1, hk]
+    · simp [shrinkVec, collarShrinkFactor, cutoff_of_le h2, hk]
 
 theorem inBall_shrinkVec {i : Fin 3} {v : Fin 3 → ℂ} (hv : v ≠ 0) (h : InBall i v) (t : unitInterval) :
     InBall i (shrinkVec t v) := by
@@ -225,7 +225,7 @@ theorem isCollar_points : IsCollar coordPts ballUnion pointsCollar := by
     rw [shrink]
     conv_rhs => rw [← projMk_rep u.1]
     congr 1
-    funext k; simp [shrinkVec, shrinkFactor]
+    funext k; simp [shrinkVec, collarShrinkFactor]
   · obtain ⟨i, hi⟩ := (mem_ballUnion u.1).mp u.2
     refine ⟨i, ?_⟩
     show coordPt i = shrink (0, u.1)
@@ -449,7 +449,7 @@ theorem shrink_one (p : CP 2) : shrink (1, p) = p := by
   rw [shrink]
   conv_rhs => rw [← projMk_rep p]
   congr 1
-  funext k; simp [shrinkVec, shrinkFactor]
+  funext k; simp [shrinkVec, collarShrinkFactor]
 
 theorem shrink_zero_mem (p : CP 2) (hp : p ∈ ballUnion) : shrink (0, p) ∈ coordPts :=
   (isCollar_points.2.2.2.2.1 ⟨p, hp⟩ : _)
