@@ -65,6 +65,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B110 | N12h | `8403aa31` | `SingularCohomologyCoverTransfer.{rationalCoh, rationalPullback, rationalTransfer, rationalInvariants, rationalInvariantEquiv, rationalInvariantEquiv_val, rationalInvariantEquiv_inverse}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds (all 7) |
 | B113 | N13c | `93b8255f` | `SingularCohomologyCoverTransfer.{degreeOneCharacter, degreeOneCharacter_loop}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B114 | N13d | `9122915c` | `AffineCyclicQuotient.{quotientPathConnected, torusEndpoint, torusEndpoint_lift, restriction_square}` (`restriction_square` stated through `endpointEquivOp`, see the note) | `lake.sh build Lib.Topology.MappingTorus.AffineQuotient`: `Build completed successfully (8809 jobs).` | within bounds (all 4, and the helpers `latticeAddAction`, `isAddQuotientCoveringMap_torus`, `endpointCharacter`) |
+| B116 | N14c | `58003cbe` | `Center.Native.FinitePoint.Cohomology.image_one` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8823 jobs).` | within bounds (and the FREE helpers `mem_range_pullback_projection_iff`, `pullback_projection_eq`, `degreeOneCharacter_torusEndpoint`, `oppositeCharacter`; `range_coverPullback`) |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -695,3 +696,25 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   `torusEndpoint⁻¹ (ofAdd a)` (`torusEndpoint_lift`), its image in `T/⟨g⟩` has endpoint `t_a` (`endpointEquivOp_lift`,
   `deckAction_translate`, `deckAction_zero_injective`), and both characters are evaluations on the loop classes
   (`degreeOneCharacter_loop`, `evaluation_natural`, `inducedHomology_loopHomologyClass`).
+- B116: **dependency deviation (ledger file cycle).** The ledger places `image_one` (N14c) in `FinitePointCohomology.lean`
+  with imports `IntegralRing`, `FinitePointLattices`, but N14c depends on N05c (`datum`, in `FinitePointMappingTori.lean`)
+  and N13d, and the ledger records `FinitePointMappingTori.lean` as importing `FinitePointCohomology.lean` (its nodes
+  N09c–e list N05f among their predecessors). Every Cohomology node depends on N05c through N05f, so the recorded
+  file graph is cyclic. The implemented `FinitePointMappingTori.lean` names nothing of `FinitePointCohomology.lean`;
+  its import is replaced by `Center.Native.FinitePointLattices` (the first seat's original import), and
+  `FinitePointCohomology.lean` now imports `Center.Native.FinitePointMappingTori`. No node signature, name, namespace or
+  visibility changed; both modules and all their importers build. For the coordinator: a ledger amendment of the two
+  import lists would make the record match.
+  `AffineQuotient.lean` additionally imports `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (for `torusH1`,
+  `characterClass`, `torusCoh_one_ext`; deviation). FREE helpers there: `degreeOneCharacter_torusEndpoint` (the character
+  of a torus class on the endpoint class of `a` is its period on `ℓ_a`: `torusEndpoint_lift` on the segment loop
+  `coordinatePeriodLoop`), `latticeVector` (coefficients of a lattice functional, `latticeVector_dot`),
+  `pullback_projection_eq` (`π^* c` is the character class of the restriction of the character of `c`; by
+  `torusCoh_one_ext` and `restriction_square`), `oppositeCharacter` (a character of `Π` as a character of `π₁(T/⟨g⟩)`,
+  inverse to `endpointCharacter`), `mem_range_pullback_projection_iff` (`x ∈ im π^*` iff `x` is the character class of a
+  lattice functional `ξ` with `ξ ∘ A = ξ` and `m ∣ ξ v`; by `characterRestriction_range` (N13b) and the bijectivity of
+  `degreeOneCharacter`). In Center: `orbitMap_eq_projection` (`πᵢ = projection ≫ quotientEquiv⁻¹`),
+  `pullback_quotientEquiv_surjective`, `range_coverPullback`; the arithmetic `evaluation_gamma_torusH1`,
+  `evaluation_eta_torusH1`, `etaLattice_mulVec` (from `kernel_character_pair`), `characterClass_latticeVector_invariant`,
+  `eta_eq_latticeVector`; then `image_one`: `⊆` by `invariants_one` (N06r) and `mᵢ ∣ ξ(vᵢ) = a σᵢ` (η annihilates
+  `vᵢ`), `⊇` by the functionals `mᵢ γ` and `ηᵢ`.

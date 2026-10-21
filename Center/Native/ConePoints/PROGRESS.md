@@ -170,8 +170,13 @@ fields signature / visibility / imports / dependencies / representation / destin
 - B114 (N13d) `9122915c` — AffineQuotient.lean (`π₁(Tⁿ, 0) ≃ ℤⁿ` by the endpoint of the lift, the restriction
   square `restriction_square` stated through `endpointEquivOp`/`endpointCharacter` since `endpointEquiv` is returned (R5)).
 
+- B116 (N14c) `58003cbe` — FinitePointCohomology.lean (`image_one`: `im πᵢ^* = ℤ(mᵢγ) ⊕ ℤηᵢ` on `H¹`); FREE dictionary
+  in AffineQuotient.lean (`mem_range_pullback_projection_iff`). **Import changes** (ledger file cycle, see the receipt):
+  FinitePointMappingTori imports FinitePointLattices (not FinitePointCohomology); FinitePointCohomology imports
+  FinitePointMappingTori; AffineQuotient imports TorusExterior.
+
 ## In progress (third seat)
-- B116 (N14c, `image_one`: the image of `πᵢ^*` on `H¹`) next; then B117 (N14d).
+- B117 (N14d, `line_intersection_N14d`) in flight (draft green in scratch `t14d.lean`); then N15a, N15c–g, N15m–n, N16e–g, … in ledger order.
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),
@@ -190,7 +195,8 @@ fields signature / visibility / imports / dependencies / representation / destin
   `Lib/Topology/MappingTorus/AffineQuotient.lean`.
 - Import deviations from the recorded lists (all noted in the receipt): FinitePointQuotients imports
   FiniteQuotientGeometry; FinitePointLattices imports CyclicIntegralAlgebra; FinitePointMappingTori
-  imports FinitePointLattices instead of FinitePointCohomology (blocked); OrientedManifold does not yet
+  imports FinitePointLattices instead of FinitePointCohomology (the recorded file graph is cyclic; FinitePointCohomology
+  imports FinitePointMappingTori since B116); OrientedManifold does not yet
   import CellularCohomology/FreeAction (created by N10h); FinitePointCharts imports FinitePointQuotients,
   FinitePointManifolds, ChartedSpace/LocallyContractible, Normed/LocallyContractible instead of the
   blocked FinitePointCohomology; StabilizerNeighborhood imports FreeProduct/Centralizer and
