@@ -164,8 +164,12 @@ fields signature / visibility / imports / dependencies / representation / destin
   `p^* : Hʳ(Y;ℚ) ≃+ Hʳ(X;ℚ)^G` with `m · inverse = transfer`). The dual-complex helpers of B106–B109 are now stated
   over an arbitrary coefficient group. Left in flight by the cut-off agent, finished by the continuation (Claude Fable 5.1).
 
+- B113 (N13c) `93b8255f` — CoverTransfer.lean (`degreeOneCharacter : H¹(X; ℤ) ≃+ Hom(π₁(X, x), ℤ)` for path-connected
+  `X`, through `evaluationSuccEquiv` and the Hurewicz isomorphism; `H₀` of a path-connected space is free).
+
 ## In progress (third seat)
-- B113 (N13c, the degree-one character map `H¹(X) ≃ Hom(π₁(X), ℤ)`) next; then B114 (N13d), B116–B117 (N14c–d).
+- B114 (N13d, the `H¹` restriction square; its recorded signature names the returned `endpointEquiv` (R5) — stated
+  with `endpointEquivOp` as its consumers do) next; then B116–B117 (N14c–d).
 
 ## Next
 - In ledger order: N07c (register P-1, blocked), N03g (R4), N10c–e (blocked by N07c),

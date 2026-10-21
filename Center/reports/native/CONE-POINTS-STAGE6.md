@@ -63,6 +63,7 @@ produced by `lake.sh env lean` on a scratch file printing `#print axioms` of eve
 | B115 | N14b | `0ead2673` | `Center.Native.FinitePoint.Cohomology.{coverPullback, coverPullback_invariant}` | `lake.sh build Center.Native.FinitePointCohomology`: `Build completed successfully (8810 jobs).` | within bounds |
 | B106–B109 | N12d, N12e, N12f, N12g | `30585482` | `SingularCohomologyCoverTransfer.{cohomologyTransfer, transfer_degree, transfer_norm, transfer_kernel_torsion}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B110 | N12h | `8403aa31` | `SingularCohomologyCoverTransfer.{rationalCoh, rationalPullback, rationalTransfer, rationalInvariants, rationalInvariantEquiv, rationalInvariantEquiv_val, rationalInvariantEquiv_inverse}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds (all 7) |
+| B113 | N13c | `93b8255f` | `SingularCohomologyCoverTransfer.{degreeOneCharacter, degreeOneCharacter_loop}` | `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer`: `Build completed successfully (8805 jobs).` | within bounds |
 | B030 | N05a | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{coordinateMatrix, coordinateEquiv, coordinateEquiv_apply}` | `lake.sh build Center.Native.FinitePointLattices`: `Build completed successfully (8716 jobs).` | within bounds |
 | B031 | N05b | `00eaf6c0` | `Center.Native.FinitePoint.Lattice.{kernelMatrix, kernelMatrix_restriction}` | same | within bounds |
 | B032 | N05c | `2b0e5f8e` | `Center.Native.FinitePoint.MappingTori.{datum, kernelCoordinates, kernelCoordinates_apply, splitting, splitting_coordinates}` | `lake.sh build Center.Native.FinitePointMappingTori`: `Build completed successfully (8809 jobs).` | within bounds |
@@ -676,3 +677,8 @@ environment triple exported; axiom lines from `lake.sh env lean` on scratch file
   derived, not assumed). `rationalInvariantEquiv` is `AddEquiv.ofBijective`, `rationalInvariantEquiv_val` is `rfl`,
   `rationalInvariantEquiv_inverse` is the degree identity applied to the inverse image. Left in flight by the cut-off
   agent of this seat (one rewrite step short) and finished by its continuation (Claude Fable 5.1).
+- B113: `H₀` of a path-connected space is free (instance `connected_homology_zero_free`, from
+  `SingularHomology.connectedHomologyZeroEquiv`), so `evaluationSuccEquiv X 0 : H¹(X) ≃ Hom(H₁(X), ℤ)` applies;
+  `degreeOneCharacter` composes it with the Hurewicz isomorphism `firstHurewicz` (N08h) and the abelianization
+  (`classCharacter`: the character `a ↦ ofAdd ⟨c, Hur [a]⟩`; `characterFunctional`: the functional
+  `z ↦ (Abelianization.lift φ) (Hur⁻¹ z)`, with `characterFunctional_hurewicz`). The loop equation is `firstHurewicz_loop`.
