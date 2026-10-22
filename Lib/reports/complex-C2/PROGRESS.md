@@ -307,13 +307,36 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully.` Axioms: all 7 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N18)`.
 
+- C2-N19 — `Lib/Geometry/Complex/AffineTorsor.lean` (new; imports `TorusQuotient`,
+  `DiagonalQuotient`; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`), the 26
+  recorded outputs. Construction notes: coverings `base_isQuotientCoveringMap`,
+  `total_isQuotientCoveringMap` (free and proper from the base; `V ⧸ Λ` Hausdorff and locally
+  compact through `torus_t2_locallyCompact`); `baseQuotientAtlas`/`affineQuotientAtlas` are
+  `quotientAtlas`; `proper_affine_descent`: holomorphy and submersion from N14
+  `free_base_projection_descent` (its `p` is identified with `affineProjection`), properness by
+  `DiagonalQuotient.proper_of_localTrivializations` with the slice trivializations
+  (`exists_slice`, `affine_slice_aux`, `slice_isOpenEmbedding`). Fibre products:
+  `pairTorusAction D₁ D₂` on `B × (T × T)`, holomorphic for `torusPairAtlas` through the doubled
+  family (`pair_covariant`, `pair_affineSectionOn`, `pairTorusAction_holomorphic`),
+  `pairOrbit_homeomorph` (orbit space of the doubled family ≅ fibre product; inverse continuous
+  through slices), `pairsAtlas` = transport of `pairQuotientAtlas`; `torsorPairsAtlas`,
+  `linearPairsAtlas` are `pairsAtlas`; `torsorAction` = `pairSum ∘ Φ⁻¹`. Fibres:
+  `fibreHomeo`, `descendedHomeo`, `descendedFibreAtlas` = transport of the fibre torus over
+  `y.out`; `descended_fibre` through `fibre_affine_hol` (the linear part read in the preferred
+  frames is complex linear, `fibreLinear`). Other helpers: `affineAction_snd_one/_mul`,
+  `affineProjection_continuous`, `affine_continuousConstSMul`, `affine_fibre_homeomorph`,
+  `affineOrbitMk_inj`, `affineOrbit_rep`, `holComp`, `frameAt_fibreJ`.
+  Focused check `lake.sh build Lib.Geometry.Complex.AffineTorsor` →
+  `Build completed successfully (8725 jobs).` Axioms: all 26 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N19)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N19 — ledger record at line 1814.
+- C2-N20 — ledger record at line 1986.
 
 ## Blocked
 

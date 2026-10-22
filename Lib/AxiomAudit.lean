@@ -10023,6 +10023,62 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.ramification_derivative
 
 
+/-! ## `Lib.Geometry.Complex.AffineTorsor` -/
+#check @ComplexGeometry.linearTorusData
+#print axioms ComplexGeometry.linearTorusData
+#check @ComplexGeometry.linearTorusData_components
+#print axioms ComplexGeometry.linearTorusData_components
+#check @ComplexGeometry.AffineOrbit
+#print axioms ComplexGeometry.AffineOrbit
+#check @ComplexGeometry.affineOrbitTopology
+#print axioms ComplexGeometry.affineOrbitTopology
+#check @ComplexGeometry.affineOrbitMk
+#print axioms ComplexGeometry.affineOrbitMk
+#check @ComplexGeometry.affineProjection
+#print axioms ComplexGeometry.affineProjection
+#check @ComplexGeometry.affineProjection_mk
+#print axioms ComplexGeometry.affineProjection_mk
+#check @ComplexGeometry.affine_total_free_proper
+#print axioms ComplexGeometry.affine_total_free_proper
+#check @ComplexGeometry.baseQuotientAtlas
+#print axioms ComplexGeometry.baseQuotientAtlas
+#check @ComplexGeometry.affineQuotientAtlas
+#print axioms ComplexGeometry.affineQuotientAtlas
+#check @ComplexGeometry.proper_affine_descent
+#print axioms ComplexGeometry.proper_affine_descent
+#check @ComplexGeometry.TorsorPairs
+#print axioms ComplexGeometry.TorsorPairs
+#check @ComplexGeometry.torsorPairsTopology
+#print axioms ComplexGeometry.torsorPairsTopology
+#check @ComplexGeometry.torsorPairsAtlas
+#print axioms ComplexGeometry.torsorPairsAtlas
+#check @ComplexGeometry.torsorAction
+#print axioms ComplexGeometry.torsorAction
+#check @ComplexGeometry.torsorAction_mk
+#print axioms ComplexGeometry.torsorAction_mk
+#check @ComplexGeometry.torsorAction_holomorphic
+#print axioms ComplexGeometry.torsorAction_holomorphic
+#check @ComplexGeometry.torsor_simply_transitive
+#print axioms ComplexGeometry.torsor_simply_transitive
+#check @ComplexGeometry.affine_slice
+#print axioms ComplexGeometry.affine_slice
+#check @ComplexGeometry.descendedFibreAtlas
+#print axioms ComplexGeometry.descendedFibreAtlas
+#check @ComplexGeometry.descended_fibre
+#print axioms ComplexGeometry.descended_fibre
+#check @ComplexGeometry.LinearPairs
+#print axioms ComplexGeometry.LinearPairs
+#check @ComplexGeometry.linearPairsTopology
+#print axioms ComplexGeometry.linearPairsTopology
+#check @ComplexGeometry.linearPairsAtlas
+#print axioms ComplexGeometry.linearPairsAtlas
+#check @ComplexGeometry.linear_family_operations
+#print axioms ComplexGeometry.linear_family_operations
+#check @ComplexGeometry.linear_fibre_group
+#print axioms ComplexGeometry.linear_fibre_group
+
+
+
 
 
 

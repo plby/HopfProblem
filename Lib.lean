@@ -195,6 +195,7 @@ import Lib.Geometry.Complex.TorusQuotient
 import Lib.Geometry.Complex.Surface.RotationChart
 import Lib.Geometry.Complex.Surface.Quotient
 import Lib.Geometry.Complex.Surface.PeriodProjection
+import Lib.Geometry.Complex.AffineTorsor
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
