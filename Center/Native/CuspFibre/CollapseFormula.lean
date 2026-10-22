@@ -26,7 +26,7 @@ set_option autoImplicit false
 open Set Topology CategoryTheory CategoryTheory.Limits
 open scoped BigOperators Matrix ContinuousMap
 
-/-! ## S3 N17 — the collapse formula hypothesis and its reductions -/
+/-! ## The collapse formula hypothesis and its reductions -/
 
 namespace Geometry.Toric.A2
 open _root_.Geometry.Toric.A2
