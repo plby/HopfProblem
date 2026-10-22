@@ -11859,3 +11859,16 @@ is an evidence command rather than library content.
 
 #check @IsCoveringMap.liftHomotopy_equivariant
 #print axioms IsCoveringMap.liftHomotopy_equivariant
+
+/-! ## `Lib.Topology.Homotopy.LatticeInterpolation` (S3-N05) -/
+
+#check @ContinuousMap.equivariantDescend
+#print axioms ContinuousMap.equivariantDescend
+#check @ContinuousMap.equivariantDescend_mk
+#print axioms ContinuousMap.equivariantDescend_mk
+#check @ContinuousMap.equalDisplacementHomotopy
+#print axioms ContinuousMap.equalDisplacementHomotopy
+#check @ContinuousMap.equalDisplacementHomotopy_mk
+#print axioms ContinuousMap.equalDisplacementHomotopy_mk
+#check @ContinuousMap.equalDisplacementHomotopic_prod
+#print axioms ContinuousMap.equalDisplacementHomotopic_prod

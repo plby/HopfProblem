@@ -22,15 +22,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP01 | N01 | `24703b93` | `AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy` exists at HEAD with the recorded type (reuse-only; no code change) |
 | IP02 | N02 | `e5903d18` | new FREE module `Lib/Topology/Homotopy/InwardPush.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `Corner` … `exists_supported_push`; chart pullback of the radially cut-off diagonal translation, identity off the compact preimage of the `b`-ball |
 | IP03 | N03 | `00e4cfba` | same file: `composeAt`, `finite_push` (list induction; a point outside `J` is fixed until one push moves it in), `compact_boundary_push` (finite subcover of `Jᶜ` by the N02 neighbourhoods), `collared_boundary_push` (tube lemma on the compact `B` for the collar level) |
-| IP04 | N04 | (this commit) | `IsCoveringMap.liftHomotopy_equivariant` appended to the existing `Lib/Topology/Homotopy/EquivariantCoveringLift.lean` (added `public import Mathlib.Topology.Homotopy.Lifting`); `(d δ)⁻¹ • L(s, δ•a)` is a lift of `K` from `f`, so equals `L` by `eq_liftHomotopy_iff` |
+| IP04 | N04 | `3031e5c0` | `IsCoveringMap.liftHomotopy_equivariant` appended to the existing `Lib/Topology/Homotopy/EquivariantCoveringLift.lean` (added `public import Mathlib.Topology.Homotopy.Lifting`); `(d δ)⁻¹ • L(s, δ•a)` is a lift of `K` from `f`, so equals `L` by `eq_liftHomotopy_iff` |
+| IP05 | N05 | (this commit) | new FREE module `Lib/Topology/Homotopy/LatticeInterpolation.lean` (registered, probed): `equivariantDescend` (quotient lift), `equalDisplacementHomotopy` (descended straight-line homotopy; continuity through the open quotient map `id × mk`), `_mk` lemmas by `rfl`, `equalDisplacementHomotopic_prod` |
 
 ## In progress
 
-N05 (`Lib/Topology/Homotopy/LatticeInterpolation.lean`).
+N06 (`Center/Native/CuspFibre/PositiveGeometry.lean`).
 
 ## Next
 
-N06 … N25 in ledger order.
+N07 … N25 in ledger order.
 
 ## Blocked
 
