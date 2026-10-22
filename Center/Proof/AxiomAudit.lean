@@ -111,6 +111,7 @@ import Center.Native.CuspFibre.CollapseSeparation
 import Center.Native.CuspFibre.CollapseEdges
 import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
+import Center.Native.CuspFibre.PolygonClass
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1802,3 +1803,23 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
 #check @Geometry.Toric.A2.angularIncl_topClass_coordinates
 #print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
+
+/-! ## `Center.Native.CuspFibre.PolygonClass` -/
+#check @Geometry.Toric.A2.hexagonIntoPlane
+#print axioms Geometry.Toric.A2.hexagonIntoPlane
+#check @Geometry.Toric.A2.polygonChain_plane_boundary
+#print axioms Geometry.Toric.A2.polygonChain_plane_boundary
+#check @Geometry.Toric.A2.polygonChain_positive_local
+#print axioms Geometry.Toric.A2.polygonChain_positive_local
+#check @Geometry.Toric.A2.polygonChain_base_cycle
+#print axioms Geometry.Toric.A2.polygonChain_base_cycle
+#check @Geometry.Toric.A2.polygonChain_base_local
+#print axioms Geometry.Toric.A2.polygonChain_base_local
+#check @Geometry.Toric.A2.polygonChain_baseClass
+#print axioms Geometry.Toric.A2.polygonChain_baseClass
+#check @Geometry.Toric.A2.baseSection_baseHexagon
+#print axioms Geometry.Toric.A2.baseSection_baseHexagon
+#check @Geometry.Toric.A2.baseSection_topClass_eq_polygonClass
+#print axioms Geometry.Toric.A2.baseSection_topClass_eq_polygonClass
+#check @Geometry.Toric.A2.baseClass_coordinates
+#print axioms Geometry.Toric.A2.baseClass_coordinates

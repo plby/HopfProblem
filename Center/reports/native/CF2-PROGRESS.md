@@ -22,35 +22,16 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-09 | N09 | `e5591856` | `Center/Native/CuspFibre/CollapsePeriods.lean`; 9 outputs, types match |
 | CF2-10 | N10 | `3028f310` | `Center/Native/CuspFibre/MixedCollapse.lean`; 12 outputs, types match; `projectiveLineClass_eq_positiveClass` is `rfl` as recorded |
 | CF2-11 | N11 | `269c7ed4` | `Lib/AlgebraicTopology/SingularHomology/OrientedPolygon.lean`; 21 outputs, types match; extra import `Lib.AlgebraicTopology.Hurewicz.PrismOperator.TwoTriangles` (FREE Lib) |
+| CF2-12 | N12 | (this commit) | `Center/Native/CuspFibre/PolygonClass.lean`; 9 outputs, types match; extra import `Center.Native.CuspFibre.Geometry`: the recorded `hexagonIntoPlane` carries no `[ModelHypotheses]`, its continuity uses the theorem `nativeModelHypotheses`; local orientation by the fan of the hexagon compared at `(2/3, 1/3)` with the sheared standard simplex and moved to `0`; base local class by the helper `torusLocal_of_lift` (the excision/sheet step of N11 for a lift to the plane) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-12 (N12).
+CF2-14 (N14).
 
 ## Next
 
-N12, N14, N15 in this order.
-
-## Plan for N12 (not yet started in Lean)
-
-* `hexagonIntoPlane` continuity: `continuous_lam` (as in `continuous_baseCoord`, N08).
-* `polygonChain_plane_boundary`: `polygonChain_boundary` (A2) + `edge_side` (sides avoid 0).
-* `polygonChain_positive_local` (the orientation computation): (L1) for `κ ∈ H₂(ℝ², Σ)` the
-  restrictions to `(ℝ², ℝ² ∖ y)`, `y ∉ Σ`, agree with `planeLocalClass y` along paths in
-  `ℝ² ∖ Σ` (radial homotopy argument of N11 `boundaryDirection_homotopic`, generalized);
-  (L2) two chains whose boundaries differ by the boundary of a chain supported in `Σ` have the
-  same relative class at `y ∉ Σ` (`H₂(ℝ²) = 0`); compare at a point `y₁ = L(bary)` inside the
-  cone over side 3 (right side, `det (1,0),(1,1) = 1 > 0`) with the affine triangle
-  `(0, (1,0), (1,1))`, then move to `0` with (L1).  The boundary of the polygon chain runs
-  counterclockwise (sign pattern `(-1)^(k+1)`, checked against the N08 table).
-* `polygonChain_base_local`: baseHexagon = π ∘ G⁻¹ ∘ hexagonIntoPlane, G⁻¹ linear with det 1/3;
-  excision/sheet argument as in N11 `productTorusTopClass_local` (unique preimage of `π 0` in the
-  hexagon: `two_le_hexGauge_hexInt`).
-* `polygonChain_baseClass`: `torus_local_injective` + `productTorusTopClass_local 0`.
-* `baseSection_baseHexagon`: `baseIncl_eq`, `collapse_polar`.
-* `baseSection_topClass_eq_polygonClass`, `baseClass_coordinates`: `polygonCycle`,
-  `crossProductTriangle_point_right`, `fibreHomologyCoordinates`.
+N14, N15 in this order.
 
 ## Tooling (scratch, not committed)
 
