@@ -448,13 +448,23 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   [propext, Classical.choice, Quot.sound]. Closure of `closedRealization`: 53580 constants,
   0 from `Shared.Proof.LCP`, 0 from `Hopf`. Commit: see git log `(C2-N29)`.
 
+- C2-N30 — `Lib/Geometry/Complex/DiscreteFamily.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 6 recorded outputs, with the recorded imports only:
+  `discreteTranslation` / `discrete_isQuotientCoveringMap` (Mathlib
+  `AddSubgroup.isAddQuotientCoveringMap_of_comm`, fibre product as in N08) give
+  `discreteAtlas` = `quotientAtlas` of the period structure. Separation from an open ball around
+  `0`; finiteness from closed discrete ∩ compact; properness through the compact difference set
+  `snd L - snd K`. Focused check `lake.sh build Lib.Geometry.Complex.DiscreteFamily` green;
+  axioms of all 6 within [propext, Classical.choice, Quot.sound]. Commit: see git log
+  `(C2-N30)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N30 — ledger record at line 2842.
+- Standard checks, closure checks, receipt.
 
 ## Blocked
 

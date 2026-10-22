@@ -9819,6 +9819,22 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.period_choice_independent
 
 
+/-! ## `Lib.Geometry.Complex.DiscreteFamily` -/
+#check @ComplexGeometry.discrete_uniform_separation
+#print axioms ComplexGeometry.discrete_uniform_separation
+#check @ComplexGeometry.discrete_compact_intersection
+#print axioms ComplexGeometry.discrete_compact_intersection
+#check @ComplexGeometry.discrete_translation_proper
+#print axioms ComplexGeometry.discrete_translation_proper
+#check @ComplexGeometry.discreteAtlas
+#print axioms ComplexGeometry.discreteAtlas
+#check @ComplexGeometry.discrete_projection
+#print axioms ComplexGeometry.discrete_projection
+#check @ComplexGeometry.compact_preimage_essential
+#print axioms ComplexGeometry.compact_preimage_essential
+
+
+
 
 
 /-! ## `Lib.Geometry.Complex.PeriodFamily` -/
