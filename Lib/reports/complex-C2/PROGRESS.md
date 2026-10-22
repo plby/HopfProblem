@@ -273,13 +273,32 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully.` Axioms: all 26 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N16)`.
 
+- C2-N17 — `Lib/Geometry/Complex/Surface/Quotient.lean` (new; registered in `Lib.lean`, probed
+  in `Lib/AxiomAudit.lean`), the 9 recorded outputs. Construction: `localEmbed` (the local orbit
+  space of a rotation disc → `S / G`, an open embedding), `surfaceOrbitChart` = inverse of that
+  embedding ≫ `rotationQuotient` ≫ inclusion of the disc; charts of `surfaceQuotientAtlas` are
+  all orbit charts, the preferred one at `x` is that of `rotationChartAt x` (a rotation chart at
+  `x.out` adapted to `centeredChart`, the preferred chart translated to vanish there). Transitions
+  (`orbitChart_trans_contDiffOn`): away from the centre through `local_root_branch`, at the centre
+  by `powerSeries_descent` (well defined `H w = f(root w)`, holomorphic off `0` through a local
+  root branch, continuous at `0`, removable singularity). Helpers: `holomorphic_local_inverse`
+  (one-variable inverse function theorem with holomorphic inverse), `local_root_branch`,
+  `surface_contMDiffAt_of_chartRep`, `surface_chartRep_of_contMDiffAt` (local copies under new
+  names, since `PeriodFamily` is not in the import frontier), `localEmbed`
+  (+ `_isOpenEmbedding`, `_range`), `localQuotient_nonempty`, `surfaceOrbitChart_apply`,
+  `surfaceOrbitChart_symm_pow`, `surfaceOrbitChart_target_pow`, `mem_saturation_iff`,
+  `orbitChart_comp_differentiableAt`, `centeredChart` (+ `_spec`), `rotationChartAt`.
+  Focused check `lake.sh build Lib.Geometry.Complex.Surface.Quotient` →
+  `Build completed successfully.` Axioms: all 9 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N17)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N17 — ledger record at line 1624.
+- C2-N18 — ledger record at line 1722.
 
 ## Blocked
 

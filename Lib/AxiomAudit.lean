@@ -9985,6 +9985,28 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.rotationQuotient_mk
 
 
+/-! ## `Lib.Geometry.Complex.Surface.Quotient` -/
+#check @ComplexGeometry.surfaceOrbitChart
+#print axioms ComplexGeometry.surfaceOrbitChart
+#check @ComplexGeometry.surfaceOrbitChart_source
+#print axioms ComplexGeometry.surfaceOrbitChart_source
+#check @ComplexGeometry.saturated_coordinate
+#print axioms ComplexGeometry.saturated_coordinate
+#check @ComplexGeometry.surfaceQuotientAtlas
+#print axioms ComplexGeometry.surfaceQuotientAtlas
+#check @ComplexGeometry.surface_quotient_holomorphic
+#print axioms ComplexGeometry.surface_quotient_holomorphic
+#check @ComplexGeometry.surface_invariant_descent
+#print axioms ComplexGeometry.surface_invariant_descent
+#check @ComplexGeometry.powerSeries_descent
+#print axioms ComplexGeometry.powerSeries_descent
+#check @ComplexGeometry.surfaceOrbitChart_holomorphic
+#print axioms ComplexGeometry.surfaceOrbitChart_holomorphic
+#check @ComplexGeometry.surfaceQuotientAtlas_unique
+#print axioms ComplexGeometry.surfaceQuotientAtlas_unique
+
+
+
 
 /-! ## `Lib.Topology.Covering.DiagonalQuotient` -/
 #check @ComplexGeometry.transporter_preimage
