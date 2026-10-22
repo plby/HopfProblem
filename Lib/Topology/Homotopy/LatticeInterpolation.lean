@@ -119,12 +119,7 @@ theorem equalDisplacementHomotopic_prod (k : ℕ)
     ((equivariantDescend Λ L hΛ hL d f₀ h₀).prodMap
         (ContinuousMap.id (Fin k → AddCircle (1:ℝ)))).Homotopic
       ((equivariantDescend Λ L hΛ hL d f₁ h₁).prodMap
-        (ContinuousMap.id (Fin k → AddCircle (1:ℝ)))) := by
-  let H := equalDisplacementHomotopy Λ L hΛ hL d f₀ f₁ h₀ h₁
-  exact ⟨{ toFun := fun st => (H (st.1, st.2.1), st.2.2)
-           continuous_toFun := (H.continuous.comp (continuous_fst.prodMk
-             (continuous_fst.comp continuous_snd))).prodMk (continuous_snd.comp continuous_snd)
-           map_zero_left := fun x => by simp [H]; rfl
-           map_one_left := fun x => by simp [H]; rfl }⟩
+        (ContinuousMap.id (Fin k → AddCircle (1:ℝ)))) :=
+  ⟨(equalDisplacementHomotopy Λ L hΛ hL d f₀ f₁ h₀ h₁).prodMap (ContinuousMap.Homotopy.refl _)⟩
 
 end ContinuousMap

@@ -76,7 +76,7 @@ this table and the committed state.
 | F8 CollapseFormula.lean section header without seat/node label | done | `/-! ## The collapse formula hypothesis and its reductions -/` |
 | F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | done | docstring of `collapse_pullback_two_range` |
 | F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | done | `unusedVariables` on `equivariantDescend` only (`hΛ`, `hL`); `unusedSectionVars` on the three theorems (the section's `FiniteDimensional` instances); the other declarations need no option |
-| F6 `equalDisplacementHomotopic_prod` via Mathlib `Homotopy.prodMap` | pending | |
+| F6 `equalDisplacementHomotopic_prod` via Mathlib `Homotopy.prodMap` | done | `⟨(equalDisplacementHomotopy …).prodMap (ContinuousMap.Homotopy.refl _)⟩` |
 | F9 delete private `composeAt_nil`; audit probes for `BoundaryChart.{n,k,k_pos,k_le,chart}` and the three reuse-only N21 names | pending | |
 | F11 IntegralSpecialization.lean: use `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` (`.symm`); Lib home if cheap | pending | |
 | F4 copied code: `q_positive`, `nonneg_of_capMk_eq` → Lib PositivePart lemmas; `clemensToW_fibreIntoTube` → Lib Retraction lemma; Center InwardPush.lean:185–189 → `coverDeck` | pending | |
