@@ -116,6 +116,7 @@ import Center.Native.CuspFibre.LowDegrees
 import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
+import Center.Native.CuspFibre.CupSections
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1887,3 +1888,21 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.cupDC_pullback
 #check @Geometry.Toric.A2.higher_pullback_bijective
 #print axioms Geometry.Toric.A2.higher_pullback_bijective
+
+/-! ## `Center.Native.CuspFibre.CupSections` -/
+#check @Geometry.Toric.A2.cupHomologySectionThree
+#print axioms Geometry.Toric.A2.cupHomologySectionThree
+#check @Geometry.Toric.A2.cupHomologySectionThree_apply
+#print axioms Geometry.Toric.A2.cupHomologySectionThree_apply
+#check @Geometry.Toric.A2.cupHomologySectionFour
+#print axioms Geometry.Toric.A2.cupHomologySectionFour
+#check @Geometry.Toric.A2.cupHomologySectionFour_apply
+#print axioms Geometry.Toric.A2.cupHomologySectionFour_apply
+#check @Geometry.Toric.A2.cupHomologySectionThree_rightInverse
+#print axioms Geometry.Toric.A2.cupHomologySectionThree_rightInverse
+#check @Geometry.Toric.A2.cupHomologySectionFour_rightInverse
+#print axioms Geometry.Toric.A2.cupHomologySectionFour_rightInverse
+#check @Geometry.Toric.A2.cupHomologyThree_basis
+#print axioms Geometry.Toric.A2.cupHomologyThree_basis
+#check @Geometry.Toric.A2.cupHomologyFour_basis
+#print axioms Geometry.Toric.A2.cupHomologyFour_basis
