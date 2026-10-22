@@ -75,7 +75,7 @@ this table and the committed state.
 | F3 receipt: N07 homeomorphism is Lib's, `hexagon_balance_unique` unconsumed; HEAD `#check` certificates for the eleven consumed landed helpers | done | receipt "N07 realization" item and "Type certificates" subsection (verbatim `lake.sh env lean` output) |
 | F8 CollapseFormula.lean section header without seat/node label | done | `/-! ## The collapse formula hypothesis and its reductions -/` |
 | F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | done | docstring of `collapse_pullback_two_range` |
-| F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | pending | |
+| F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | done | `unusedVariables` on `equivariantDescend` only (`hΛ`, `hL`); `unusedSectionVars` on the three theorems (the section's `FiniteDimensional` instances); the other declarations need no option |
 | F6 `equalDisplacementHomotopic_prod` via Mathlib `Homotopy.prodMap` | pending | |
 | F9 delete private `composeAt_nil`; audit probes for `BoundaryChart.{n,k,k_pos,k_le,chart}` and the three reuse-only N21 names | pending | |
 | F11 IntegralSpecialization.lean: use `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` (`.symm`); Lib home if cheap | pending | |

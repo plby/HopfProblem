@@ -35,9 +35,7 @@ variable {E : Type u} {F : Type v}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-
+set_option linter.unusedVariables false in
 /-- A continuous map with lattice displacement `d` induces a continuous map of the tori. -/
 def equivariantDescend (Λ : AddSubgroup E) (L : AddSubgroup F)
     [DiscreteTopology Λ] [DiscreteTopology L]
@@ -52,6 +50,7 @@ def equivariantDescend (Λ : AddSubgroup E) (L : AddSubgroup F)
   continuous_toFun :=
     (QuotientAddGroup.continuous_mk.comp f.continuous).quotient_lift _
 
+set_option linter.unusedSectionVars false in
 theorem equivariantDescend_mk (Λ : AddSubgroup E) (L : AddSubgroup F)
     [DiscreteTopology Λ] [DiscreteTopology L]
     (hΛ : Submodule.span ℝ (Λ : Set E)=⊤) (hL : Submodule.span ℝ (L : Set F)=⊤) (d : Λ →+ L)
@@ -97,6 +96,7 @@ def equalDisplacementHomotopy (Λ : AddSubgroup E) (L : AddSubgroup F)
       induction q using QuotientAddGroup.induction_on with
       | H x => simp [G, g, equivariantDescend_mk] }
 
+set_option linter.unusedSectionVars false in
 theorem equalDisplacementHomotopy_mk (Λ : AddSubgroup E) (L : AddSubgroup F)
     [DiscreteTopology Λ] [DiscreteTopology L]
     (hΛ : Submodule.span ℝ (Λ : Set E)=⊤) (hL : Submodule.span ℝ (L : Set F)=⊤) (d : Λ →+ L)
@@ -107,6 +107,7 @@ theorem equalDisplacementHomotopy_mk (Λ : AddSubgroup E) (L : AddSubgroup F)
       QuotientAddGroup.mk ((1-(s:ℝ)) • f₀ x+(s:ℝ) • f₁ x) :=
   rfl
 
+set_option linter.unusedSectionVars false in
 /-- The product of the descended maps with the identity of a standard torus are homotopic. -/
 theorem equalDisplacementHomotopic_prod (k : ℕ)
     (Λ : AddSubgroup E) (L : AddSubgroup F)
