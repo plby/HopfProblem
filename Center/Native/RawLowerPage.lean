@@ -71,6 +71,21 @@ theorem native_singularCohomology_subsingleton (H : closedCenter.HomologyReceipt
   (ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
     toric_ell_eq_zero_of_simplyConnected H).singularCohomology_subsingleton n h1 (by omega)
 
+/-! ## Topology of the zero member -/
+
+open TopologicalSpace in
+/-- The zero member is locally contractible: it is a smooth manifold. -/
+theorem native_locallyContractibleSpace_zero : LocallyContractibleSpace (ToricClosed 0) :=
+  closedCenter.locallyContractibleSpace_zero
+
+open TopologicalSpace in
+/-- The zero member is metrizable: it is compact Hausdorff and second countable. -/
+theorem native_metrizableSpace_zero : MetrizableSpace (ToricClosed 0) := by
+  have : T2Space (ToricClosed 0) := closedCenter.t2Space 0
+  have : NormalSpace (ToricClosed 0) := NormalSpace.of_compactSpace_r1Space
+  have : T4Space (ToricClosed 0) := ⟨⟩
+  exact metrizableSpace_of_t3_secondCountable (ToricClosed 0)
+
 end Center.Native
 
 end
