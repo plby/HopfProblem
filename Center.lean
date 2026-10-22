@@ -112,6 +112,7 @@ import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.CollapseCoordinates
 import Center.Native.CuspFibre.CollapseSeparation
 import Center.Native.CuspFibre.CollapseEdges
+import Center.Native.CuspFibre.CollapsePeriods
 
 /-!
 # `Center`: material specific to the center construction

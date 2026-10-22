@@ -109,6 +109,7 @@ import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.CollapseCoordinates
 import Center.Native.CuspFibre.CollapseSeparation
 import Center.Native.CuspFibre.CollapseEdges
+import Center.Native.CuspFibre.CollapsePeriods
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1754,3 +1755,23 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.collapseGraphEdge
 #check @Geometry.Toric.A2.collapseGraph_isFiniteGraph
 #print axioms Geometry.Toric.A2.collapseGraph_isFiniteGraph
+
+/-! ## `Center.Native.CuspFibre.CollapsePeriods` -/
+#check @Geometry.Toric.A2.collapseBaseChain
+#print axioms Geometry.Toric.A2.collapseBaseChain
+#check @Geometry.Toric.A2.collapseBaseChain_cycle
+#print axioms Geometry.Toric.A2.collapseBaseChain_cycle
+#check @Geometry.Toric.A2.collapseBaseChain_class
+#print axioms Geometry.Toric.A2.collapseBaseChain_class
+#check @Geometry.Toric.A2.collapseBaseChain_character
+#print axioms Geometry.Toric.A2.collapseBaseChain_character
+#check @Geometry.Toric.A2.collapseBaseEdge_g
+#print axioms Geometry.Toric.A2.collapseBaseEdge_g
+#check @Geometry.Toric.A2.collapseBaseEdge_u
+#print axioms Geometry.Toric.A2.collapseBaseEdge_u
+#check @Geometry.Toric.A2.collapseGraphChain
+#print axioms Geometry.Toric.A2.collapseGraphChain
+#check @Geometry.Toric.A2.collapseGraphChain_cycle
+#print axioms Geometry.Toric.A2.collapseGraphChain_cycle
+#check @Geometry.Toric.A2.collapseGraphChain_class
+#print axioms Geometry.Toric.A2.collapseGraphChain_class
