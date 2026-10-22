@@ -7,7 +7,9 @@ worktree `/home/goblin/hopf-stage6-simplify-S3`, base `center/native` @
 Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md`, SHA-256
 `2f85396484c1c0549420e6b41b40c9bddc9f91852718472a56bdc9674b32a70d` (verified at the start of each
 session). N01–N05 were done by the previous agent (head `94d40b6a` when this session started);
-N06–N25 by this session.
+N06–N25 by this session. The review fixes of 2026-10-23 (section "Review fixes" of
+`SIMPLIFY-S3-PROGRESS.md`, after the independent review
+`/home/goblin/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md`) are by Claude Fable 5.1 (effort: high).
 
 Lake only through `/home/goblin/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`, git
 safe-directory triple); the shared package checkout was never changed (the wrapper never exited 99).
@@ -84,6 +86,87 @@ None. No Stage-5 return, no Stage-1–3 return, no supplier wait.
 - **N25 shared path.** The CF2 seat's brief also lists `Center/Native/CuspFibre/IntegralSpecialization.lean`
   among its destinations; this seat's file is self-contained under `namespace Geometry.Toric.A2` and
   `namespace Center.Native.CuspFibre`.
+- **N17 import.** `Center/Native/CuspFibre/CollapseFormula.lean` imports
+  `Lib.Geometry.Toric.A2.GraphWinding` (not in the recorded N17 import list) for `thetaCharacter`, used
+  in the statement-side coordinates of the mixed/base reduction.
+- **Unused hypotheses (beyond N13, N19 above; all kept verbatim in the signatures, unused-variable
+  linter silenced per declaration).** N03 `collared_boundary_push` does not use `hBclosed : IsClosed B`
+  or `hcollar : IsOpenEmbedding h` (the tube lemma on the compact `B` suffices). N04
+  `liftHomotopy_equivariant` does not use `hΔ` (continuity of the Δ-action; the uniqueness lemma
+  `IsCoveringMap.eq_liftHomotopy_iff` needs only the continuity of the candidate lift). N05: none of the
+  five declarations uses `hΛ`, `hL` (span = ⊤), `[DiscreteTopology Λ]`, `[DiscreteTopology L]` or the
+  section's `[FiniteDimensional ℝ E]`, `[FiniteDimensional ℝ F]`: descent and the straight-line homotopy
+  only need `QuotientAddGroup` and the open quotient map, so the statements hold for arbitrary additive
+  subgroups (the ledger §1 retains both span hypotheses deliberately). N06 `positive_boundary_charts`
+  does not use `hp : positiveDepth p = 0` (every positive point has a corner chart). Each proof proves
+  the recorded statement without the hypothesis; the recorded theorems are weaker than what was proved,
+  never stronger, and every hypothesis set is satisfiable. Dropping them is a Stage-5 amendment, not
+  this seat's.
+- **Route changes (the recorded dependency edge is not realized; the conclusion is proved by an honest
+  alternative).** N09 `boundaryCell_cover` uses Lib's floor/triangle case analysis `hexLin_sub_int_mem`
+  rather than P054c's Q-minimization. N10 `boundaryLift` pastes the cells by `LocallyFinite.continuous`
+  with the overlap agreement taken directly from N08 `hexInv_deck` at `n := m − n`; N09
+  `boundaryCell_overlap` is not on the proof path. N12 `collapse_marking_homotopic` does not use N05
+  `equalDisplacementHomotopic_prod` (the product homotopy is formed in place). N22
+  `higher_pullback_bijective` does not use N21 `orderedCup_evaluation_coordinates` (coordinates come
+  from `wedgeTwo_period`/`wedgeThree_period`/`orderedCup_top_period`) nor N19 (see above). N23 does not
+  use N20 `unit_pairing_dual_basis` (only `unit_pairing_section`).
+- **N07 realization.** The N07 homeomorphism is Lib's: `inwardHexagonHomeo := hexagonHomeo`, with
+  `inwardLambda ≡ lam`, `inwardHexagonRegion ≡ hexagonRegion`, `inwardHexagonCoordinates ≡ hexagonCoords`
+  and `inwardHexagonInverse ≡ hexInv` definitionally (the same formulas on the ordered line coordinates
+  of `surfaceBlowupHomeo`); bijectivity and the compact-to-T2 argument come from Lib's
+  `hexagonCoords_injective`/`hexagonCoords_surjective`. The N07 theorem `hexagon_balance_unique` (the
+  textbook's strict-monotonicity + IVT uniqueness of P054a) is a correct re-proof consumed by nothing in
+  the tree. Likewise `inwardSidePair ≡ sidePair`, `inwardHexLinear ≡ hexLin`, `inwardOnSide ≡ onSide`,
+  `boundaryCell n = (fun z => (z, 0)) ⁻¹' collapseCell n`.
+
+### Type certificates of the consumed landed helpers (ruling (f))
+
+Verbatim `#check` output at the current head (`lake.sh env lean` on a scratch file importing
+`Lib.Geometry.Toric.A2.{LocalTopology, PolarSurface, Collapse, Model, CentralHomology}`):
+
+```text
+@Geometry.Toric.A2.isQuotientCoveringMap_capMk : ∀ [Geometry.Toric.A2.ModelHypotheses],
+  IsQuotientCoveringMap (⇑Geometry.Toric.A2.capMk) Geometry.Toric.A2.DeckGroup
+@Geometry.Toric.A2.hexagonHomeo : [Geometry.Toric.A2.ModelHypotheses] →
+  ↑Geometry.Toric.A2.Hexagon ≃ₜ ↑Geometry.Toric.A2.hexagonRegion
+Geometry.Toric.A2.lam : Fin 3 → Geometry.Toric.A2.S → ℝ
+Geometry.Toric.A2.hexagon_pair : ∀ (h h' : ↑Geometry.Toric.A2.Hexagon) {n : Fin 2 → ℤ},
+  n ≠ 0 →
+    Geometry.Toric.A2.hexagonCoords ↑h' = Geometry.Toric.A2.hexagonCoords ↑h + Geometry.Toric.A2.hexInt n →
+      ∃ k,
+        n = Geometry.Toric.A2.sidePair k ∧
+          ↑h ∈ Geometry.Toric.A2.boundaryCurve k ∧ ↑↑h' = (Geometry.Toric.A2.deck (Geometry.Toric.A2.oppShift k)) ↑↑h
+Geometry.Toric.A2.collapseCell : (Fin 2 → ℤ) → Set ((Fin 2 → ℝ) × Geometry.Toric.A2.Tf)
+@Geometry.Toric.A2.hexagon_translate_cases : ∀ {P : ℝ × ℝ} {n : Fin 2 → ℤ},
+  Geometry.Toric.A2.hexGauge P ≤ 1 →
+    Geometry.Toric.A2.hexGauge (P + Geometry.Toric.A2.hexInt n) ≤ 1 →
+      n ≠ 0 → ∃ k, n = Geometry.Toric.A2.sidePair k ∧ Geometry.Toric.A2.onSide k P
+Geometry.Toric.A2.torusAct : Geometry.Toric.A2.Tf → Geometry.Toric.A2.Y → Geometry.Toric.A2.Y
+Geometry.Toric.A2.deck_torusAct : ∀ (μ : Geometry.Toric.A2.L) (y : Geometry.Toric.A2.Tf) (p : Geometry.Toric.A2.Y),
+  (Geometry.Toric.A2.deck μ) (Geometry.Toric.A2.torusAct y p) =
+    Geometry.Toric.A2.torusAct y ((Geometry.Toric.A2.deck μ) p)
+Geometry.Toric.A2.deck_torusPoint : ∀ (μ : Geometry.Toric.A2.L) (u : Geometry.Toric.A2.C3)
+  (hu : ∀ (i : Fin 3), u i ≠ 0),
+  (Geometry.Toric.A2.deck μ) (Geometry.Toric.A2.torusPoint u hu) =
+    Geometry.Toric.A2.torusPoint ![u 0 * u 2 ^ μ 0, u 1 * u 2 ^ μ 1, u 2] ⋯
+@Geometry.Toric.A2.polarSurface : [Geometry.Toric.A2.ModelHypotheses] →
+  C(↑Geometry.Toric.A2.Hexagon × Geometry.Toric.A2.Tf, Geometry.Toric.A2.S)
+@Geometry.Toric.A2.polygonClass : [Geometry.Toric.A2.ModelHypotheses] → ↑(Geometry.Toric.A2.H Geometry.Toric.A2.W 2)
+```
+
+## For the ledger
+
+Matters that belong to a Stage-5 amendment, not to this packet (recorded here only): the dead
+hypotheses listed under "Unused hypotheses" above (N03, N04, N05, N06, N13, N19); recorded outputs with
+no consumer in the tree (N19 both lemmas, N20 `unit_pairing_dual_basis`, N21
+`orderedCup_evaluation_coordinates`, N03 `collared_boundary_push`, N05 `equalDisplacementHomotopic_prod`,
+N07 `hexagon_balance_unique`, N09 `boundaryCell_overlap` — candidates for the Unused tree or for a
+ledger amendment); and recorded imports that no declaration uses (`Center.Native.CuspFibre.BoundaryLift`
+and `PositiveGeometry` in LowDegrees.lean, `PositiveGeometry` in CollapseFormula.lean,
+`Lib.LinearAlgebra.FreeModule.SplitSurjection` in DegreeTwoSpecialization.lean,
+`Lib.RingTheory.GradedAlgebra.Surjectivity` in CupSpecialization.lean), kept because the ledger records
+them.
 
 ## Final checks (run at head `3206c8fd` plus this receipt)
 

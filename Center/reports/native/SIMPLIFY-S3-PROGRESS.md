@@ -71,8 +71,8 @@ this table and the committed state.
 
 | Finding | Status | Note |
 |---|---|---|
-| F1 receipt deviations (extra import N17; unused hypotheses N03/N04/N05/N06; route changes N09/N10/N12/N22/N23) | pending | receipt text only; dead hypotheses stay in the signatures (Stage-5 matter) |
-| F3 receipt: N07 homeomorphism is Lib's, `hexagon_balance_unique` unconsumed; HEAD `#check` certificates for the eleven consumed landed helpers | pending | receipt text only |
+| F1 receipt deviations (extra import N17; unused hypotheses N03/N04/N05/N06; route changes N09/N10/N12/N22/N23) | done | receipt "Deviations" section; dead hypotheses stay in the signatures (Stage-5 matter) |
+| F3 receipt: N07 homeomorphism is Lib's, `hexagon_balance_unique` unconsumed; HEAD `#check` certificates for the eleven consumed landed helpers | done | receipt "N07 realization" item and "Type certificates" subsection (verbatim `lake.sh env lean` output) |
 | F8 CollapseFormula.lean section header without seat/node label | pending | |
 | F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | pending | |
 | F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | pending | |
@@ -83,4 +83,4 @@ this table and the committed state.
 | F2 generic helpers: one copy of the `Hpull` lemmas next to `Hpull`; generic lemmas to Lib; Mathlib names for `det_two`/`det_three`/`convex_mem`/`toCircle_coe`/`log_ne_zero_of_mem` | pending | one Lib file at a time, affected modules built after each move |
 | F14 minor items (`d * 1`, unused `open scoped`, redundant `open _root_…`, `composeAt_cons` visibility) | pending | |
 | F7 drop the three unused `public import`s (record in receipt) | pending | |
-| F10, F13 | ledger matters | noted in the receipt's "For the ledger" paragraph only |
+| F10, F13 | done (ledger matters) | noted in the receipt's "For the ledger" paragraph only |
