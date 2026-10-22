@@ -11846,3 +11846,11 @@ is an evidence command rather than library content.
 #print axioms Topology.InwardPush.BoundaryChart.interior_iff
 #check @Topology.InwardPush.exists_supported_push
 #print axioms Topology.InwardPush.exists_supported_push
+#check @Topology.InwardPush.composeAt
+#print axioms Topology.InwardPush.composeAt
+#check @Topology.InwardPush.finite_push
+#print axioms Topology.InwardPush.finite_push
+#check @Topology.InwardPush.compact_boundary_push
+#print axioms Topology.InwardPush.compact_boundary_push
+#check @Topology.InwardPush.collared_boundary_push
+#print axioms Topology.InwardPush.collared_boundary_push

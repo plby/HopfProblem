@@ -350,4 +350,204 @@ theorem exists_supported_push {P : Type u} [TopologicalSpace P] [T2Space P]
     rw [hψ_chart s x hxs]
     rfl
 
+/-- The pointwise composite at time `s` of a finite list of homotopies, applied in list order. -/
+def composeAt {P : Type u} [TopologicalSpace P] (ψ : List C(unitInterval × P,P))
+    (s : unitInterval) (x : P) : P := ψ.foldl (fun y f => f (s,y)) x
+
+section Compose
+
+variable {P : Type u} [TopologicalSpace P]
+
+private lemma composeAt_nil (s : unitInterval) (x : P) : composeAt [] s x = x := rfl
+
+private lemma composeAt_cons (f : C(unitInterval × P, P)) (L : List C(unitInterval × P, P))
+    (s : unitInterval) (x : P) : composeAt (f :: L) s x = composeAt L s (f (s, x)) := rfl
+
+private lemma continuous_composeAt (L : List C(unitInterval × P, P)) :
+    Continuous fun sx : unitInterval × P => composeAt L sx.1 sx.2 := by
+  induction L with
+  | nil => exact continuous_snd
+  | cons f L ih =>
+    simp only [composeAt_cons]
+    exact ih.comp (continuous_fst.prodMk f.continuous)
+
+private lemma composeAt_eq_self (L : List C(unitInterval × P, P)) (s : unitInterval) (x : P)
+    (h : ∀ f ∈ L, f (s, x) = x) : composeAt L s x = x := by
+  induction L with
+  | nil => rfl
+  | cons f L ih =>
+    rw [composeAt_cons, h f List.mem_cons_self]
+    exact ih fun g hg => h g (List.mem_cons_of_mem _ hg)
+
+private lemma composeAt_mapsTo (L : List C(unitInterval × P, P)) (s : unitInterval) (S : Set P)
+    (h : ∀ f ∈ L, Set.MapsTo (fun x => f (s, x)) S S) : Set.MapsTo (composeAt L s) S S := by
+  induction L with
+  | nil => exact fun x hx => hx
+  | cons f L ih =>
+    intro x hx
+    rw [composeAt_cons]
+    exact ih (fun g hg => h g (List.mem_cons_of_mem _ hg)) (h f List.mem_cons_self hx)
+
+/-- A point outside `J` stays put under every homotopy until one of them moves it into `J`;
+afterwards it stays in `J`. -/
+private lemma composeAt_mem (J : Set P) (L : List C(unitInterval × P, P)) (s : unitInterval)
+    (x : P)
+    (hJ : ∀ f ∈ L, Set.MapsTo (fun x => f (s, x)) J J)
+    (hboundary : ∀ f ∈ L, f (s, x) ∉ J → f (s, x) = x) :
+    ∀ y, (y ∈ J ∨ (y = x ∧ ∃ f ∈ L, f (s, x) ∈ J)) → composeAt L s y ∈ J := by
+  induction L with
+  | nil =>
+    rintro y (hy | ⟨-, f, hf, -⟩)
+    · exact hy
+    · simp at hf
+  | cons g L ih =>
+    have hJ' : ∀ f ∈ L, Set.MapsTo (fun x => f (s, x)) J J :=
+      fun f hf => hJ f (List.mem_cons_of_mem _ hf)
+    have hb' : ∀ f ∈ L, f (s, x) ∉ J → f (s, x) = x :=
+      fun f hf => hboundary f (List.mem_cons_of_mem _ hf)
+    rintro y (hy | ⟨rfl, f, hf, hfJ⟩)
+    · rw [composeAt_cons]
+      exact ih hJ' hb' _ (Or.inl (hJ g List.mem_cons_self hy))
+    · rw [composeAt_cons]
+      by_cases hg : g (s, y) ∈ J
+      · exact ih hJ' hb' _ (Or.inl hg)
+      · have hgy : g (s, y) = y := hboundary g List.mem_cons_self hg
+        rw [hgy]
+        rcases List.mem_cons.1 hf with rfl | hfL
+        · exact absurd hfJ hg
+        · exact ih hJ' hb' _ (Or.inr ⟨rfl, f, hfL, hfJ⟩)
+
+end Compose
+
+/-- **Finite composition of supported pushes.** The composite of finitely many homotopies of the
+identity, each fixing the complement of `V`, preserving `V` and `J`, and fixing a point outside
+`J` whose image is outside `J`, is a homotopy of the identity with the same properties; if every
+point outside `J` is moved into `J` by one of them at every positive time, then so is it by the
+composite, and it lands in `V ∩ J`. -/
+theorem finite_push {P : Type u} [TopologicalSpace P] (J V : Set P)
+    (ψ : List C(unitInterval × P,P))
+    (hstart : ∀ f ∈ ψ, ∀ x, f (0,x)=x)
+    (hfix : ∀ f ∈ ψ, ∀ (s : unitInterval) x, x ∉ V → f (s,x)=x)
+    (hV : ∀ f ∈ ψ, ∀ (s : unitInterval), Set.MapsTo (fun x => f (s,x)) V V)
+    (hJ : ∀ f ∈ ψ, ∀ (s : unitInterval), Set.MapsTo (fun x => f (s,x)) J J)
+    (hboundary : ∀ f ∈ ψ, ∀ (s : unitInterval) x, 0 < (s : ℝ) → x ∉ J → f (s,x) ∉ J →
+      f (s,x)=x)
+    (hcover : ∀ x ∉ J, ∃ f ∈ ψ, ∀ (s : unitInterval), 0 < (s : ℝ) → f (s,x) ∈ J) :
+    Continuous (fun sx : unitInterval × P => composeAt ψ sx.1 sx.2) ∧
+    (∀ x, composeAt ψ 0 x=x) ∧
+    (∀ (s : unitInterval) x, x ∉ V → composeAt ψ s x=x) ∧
+    (∀ (s : unitInterval), Set.MapsTo (composeAt ψ s) V V) ∧
+    (∀ (s : unitInterval), Set.MapsTo (composeAt ψ s) J J) ∧
+    (∀ (s : unitInterval), 0 < (s : ℝ) → Set.MapsTo (composeAt ψ s) Jᶜ (V ∩ J)) := by
+  have hfixV : ∀ (s : unitInterval) x, x ∉ V → composeAt ψ s x = x :=
+    fun s x hx => composeAt_eq_self ψ s x fun f hf => hfix f hf s x hx
+  refine ⟨continuous_composeAt ψ, fun x => composeAt_eq_self ψ 0 x fun f hf => hstart f hf x,
+    hfixV, fun s => composeAt_mapsTo ψ s V fun f hf => hV f hf s,
+    fun s => composeAt_mapsTo ψ s J fun f hf => hJ f hf s, ?_⟩
+  intro s hs x hx
+  have hxJ : x ∉ J := hx
+  have hmem : composeAt ψ s x ∈ J := by
+    obtain ⟨f, hf, hfJ⟩ := hcover x hxJ
+    exact composeAt_mem J ψ s x (fun f hf => hJ f hf s)
+      (fun f hf => hboundary f hf s x hs hxJ) x (Or.inr ⟨rfl, f, hf, hfJ s hs⟩)
+  refine ⟨?_, hmem⟩
+  by_cases hxV : x ∈ V
+  · exact composeAt_mapsTo ψ s V (fun f hf => hV f hf s) hxV
+  · rw [hfixV s x hxV] at hmem
+    exact absurd hmem hxJ
+
+/-- **Pushing a compact corner boundary into the interior.** If the complement of `J` is compact
+and every point outside `J` lies in a corner chart, then for every open `V ⊇ Jᶜ` there is a
+homotopy of the identity fixing the complement of `V`, preserving `V` and `J`, which at every
+positive time moves `Jᶜ` into `V ∩ J`. -/
+theorem compact_boundary_push {P : Type u} [TopologicalSpace P] [T2Space P]
+    (J : Set P) (hB : IsCompact Jᶜ)
+    (charts : ∀ p ∉ J, ∃ e : BoundaryChart P J, p ∈ e.chart.source)
+    (V : Set P) (hV : IsOpen V) (hBV : Jᶜ ⊆ V) :
+    ∃ H : C(unitInterval × P,P), (∀ x, H (0,x)=x) ∧
+      (∀ (s : unitInterval) x, x ∉ V → H (s,x)=x) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => H (s,x)) V V) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => H (s,x)) J J) ∧
+      (∀ (s : unitInterval), 0 < (s : ℝ) → Set.MapsTo (fun x => H (s,x)) Jᶜ (V ∩ J)) := by
+  classical
+  have hloc : ∀ p : {p : P // p ∉ J}, ∃ (U : Set P) (ψ : C(unitInterval × P, P)),
+      IsOpen U ∧ p.1 ∈ U ∧ (∀ x, ψ (0, x) = x) ∧
+      (∀ (s : unitInterval) x, x ∉ V → ψ (s, x) = x) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => ψ (s, x)) V V) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => ψ (s, x)) J J) ∧
+      (∀ (s : unitInterval) x, 0 < (s : ℝ) → x ∉ J → ψ (s, x) ∉ J → ψ (s, x) = x) ∧
+      (∀ (s : unitInterval), 0 < (s : ℝ) → Set.MapsTo (fun x => ψ (s, x)) U J) := by
+    rintro ⟨p, hp⟩
+    obtain ⟨e, he⟩ := charts p hp
+    obtain ⟨U, K, ψ, a, b, c, d, hUo, hpU, -, -, hKsub, -, -, -, -, -, -, h0, hK, hVV, hJJ, -,
+      hUJ, hbd, -⟩ := exists_supported_push J V e p he hV (hBV hp)
+    exact ⟨U, ψ, hUo, hpU, h0, fun s x hx => hK s x fun hk => hx (hKsub hk).2, hVV, hJJ, hbd,
+      hUJ⟩
+  choose U ψ hUo hpU h0 hfix hVV hJJ hbd hUJ using hloc
+  obtain ⟨t, ht⟩ := hB.elim_finite_subcover U hUo
+    (fun x hx => Set.mem_iUnion.2 ⟨⟨x, hx⟩, hpU _⟩)
+  set L := t.toList.map ψ with hL
+  have hmem : ∀ f ∈ L, ∃ i, f = ψ i := by
+    intro f hf
+    obtain ⟨i, -, rfl⟩ := List.mem_map.1 hf
+    exact ⟨i, rfl⟩
+  obtain ⟨hc, hz, hf, hv, hj, hin⟩ := finite_push J V L
+    (fun f hf => by obtain ⟨i, rfl⟩ := hmem f hf; exact h0 i)
+    (fun f hf => by obtain ⟨i, rfl⟩ := hmem f hf; exact hfix i)
+    (fun f hf => by obtain ⟨i, rfl⟩ := hmem f hf; exact hVV i)
+    (fun f hf => by obtain ⟨i, rfl⟩ := hmem f hf; exact hJJ i)
+    (fun f hf => by obtain ⟨i, rfl⟩ := hmem f hf; exact hbd i)
+    (by
+      intro x hx
+      obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.1 (ht hx)
+      exact ⟨ψ i, List.mem_map.2 ⟨i, Finset.mem_toList.2 hi, rfl⟩,
+        fun s hs => hUJ i s hs hxi⟩)
+  exact ⟨⟨fun sx => composeAt L sx.1 sx.2, hc⟩, hz, hf, hv, hj, hin⟩
+
+set_option linter.unusedVariables false in
+/-- **Pushing along a collar.** Let `B` be compact and closed and let `h` be an open collar of `B`
+whose positive levels lie in `J`.  For every open `V ⊇ B` there is a level `0 < d < a` such that
+the collar flow `H (s, b) = h (b, s d)` starts at the inclusion and at every positive time lies in
+`V ∩ J`. -/
+theorem collared_boundary_push {P : Type u} [TopologicalSpace P] (B J : Set P)
+    (hB : IsCompact B) (hBclosed : IsClosed B) (a : ℝ) (ha : 0<a)
+    (h : C(B × Set.Ico (0:ℝ) a,P)) (hcollar : IsOpenEmbedding h)
+    (hzero : ∀ b : B, h (b,⟨0,le_rfl,ha⟩)=b.val)
+    (hpositive : ∀ b t, 0<t.val → h (b,t)∈J)
+    (V : Set P) (hV : IsOpen V) (hBV : B⊆V) :
+    ∃ (d : ℝ) (hd : 0<d ∧ d<a) (H : C(unitInterval × B,P)),
+      (∀ (s : unitInterval) b, H (s,b)=h (b,⟨(s:ℝ)*d,mul_nonneg s.2.1 hd.1.le,
+        lt_of_le_of_lt (mul_le_of_le_one_left hd.1.le s.2.2) hd.2⟩)) ∧
+      (∀ b, H (0,b)=b.val) ∧
+      (∀ (s : unitInterval) b, 0<(s:ℝ) → H (s,b)∈V∩J) := by
+  have : CompactSpace B := isCompact_iff_compactSpace.1 hB
+  let z : Set.Ico (0:ℝ) a := ⟨0, le_rfl, ha⟩
+  have hev : ∀ᶠ t in 𝓝 z, ∀ b ∈ (Set.univ : Set B), h (b, t) ∈ V := by
+    refine isCompact_univ.eventually_forall_of_forall_eventually fun b _ => ?_
+    have hcont : Continuous fun w : Set.Ico (0:ℝ) a × B => h (w.2, w.1) :=
+      h.continuous.comp continuous_swap
+    have hbV : h (b, z) ∈ V := by rw [hzero]; exact hBV b.2
+    exact hcont.continuousAt.preimage_mem_nhds (hV.mem_nhds hbV)
+  obtain ⟨ε, hε, hεV⟩ := Metric.eventually_nhds_iff.1 hev
+  set d : ℝ := min (ε / 2) (a / 2) with hd_def
+  have hd0 : 0 < d := lt_min (half_pos hε) (half_pos ha)
+  have hda : d < a := lt_of_le_of_lt (min_le_right _ _) (half_lt_self ha)
+  have hdε : d < ε := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hε)
+  let lev : unitInterval → Set.Ico (0:ℝ) a := fun s =>
+    ⟨(s:ℝ) * d, mul_nonneg s.2.1 hd0.le, lt_of_le_of_lt (mul_le_of_le_one_left hd0.le s.2.2) hda⟩
+  have hlev : Continuous lev := (continuous_subtype_val.mul continuous_const).subtype_mk _
+  refine ⟨d, ⟨hd0, hda⟩, ⟨fun sb => h (sb.2, lev sb.1),
+    h.continuous.comp (continuous_snd.prodMk (hlev.comp continuous_fst))⟩, fun s b => rfl, ?_, ?_⟩
+  · intro b
+    change h (b, lev 0) = b.val
+    have : lev 0 = z := Subtype.ext (zero_mul d)
+    rw [this, hzero]
+  · intro s b hs
+    change h (b, lev s) ∈ V ∩ J
+    refine ⟨hεV ?_ b (Set.mem_univ b), hpositive b (lev s) (mul_pos hs hd0)⟩
+    rw [Subtype.dist_eq, Real.dist_eq]
+    change |(s:ℝ) * d - 0| < ε
+    rw [sub_zero, abs_of_nonneg (mul_nonneg s.2.1 hd0.le)]
+    exact lt_of_le_of_lt (mul_le_of_le_one_left hd0.le s.2.2) hdε
+
 end Topology.InwardPush

@@ -11,22 +11,25 @@ Resume aid: the per-node signatures (Lean text with `sorry` placeholders) are th
 `recreate.py` in `/home/goblin/seats/freeze-simplify-S3/scratch/rereview-frozen-only-20261022/`
 extracts them into `nodes.json`. Header used for module FREE files: the ledger header minus
 `open CategoryTheory` where no category theory is imported (the namespace does not exist there).
+Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs (all within
+`[propext, Classical.choice, Quot.sound]`), registration in `Lib.lean`/`Center.lean` and probes in
+`Lib/AxiomAudit.lean`/`Center/Proof/AxiomAudit.lean`.
 
 ## Done
 
 | Boundary | Node | Commit | Note |
 |---|---|---|---|
-| IP01 | N01 | `24703b93` | `AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy` exists at HEAD with the recorded type (reuse-only; no code change); axioms `[propext, Classical.choice, Quot.sound]` |
-
-| IP02 | N02 | (this commit) | new FREE module `Lib/Topology/Homotopy/InwardPush.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `Corner`, `strictInterior`, `radialCutoff`, `cornerVector`, `radialPush`, `BoundaryChart`, `exists_supported_push`; chart-pullback of the radially cut-off diagonal translation, glued with the identity off the compact preimage of the `b`-ball |
+| IP01 | N01 | `24703b93` | `AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy` exists at HEAD with the recorded type (reuse-only; no code change) |
+| IP02 | N02 | `e5903d18` | new FREE module `Lib/Topology/Homotopy/InwardPush.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `Corner` … `exists_supported_push`; chart pullback of the radially cut-off diagonal translation, identity off the compact preimage of the `b`-ball |
+| IP03 | N03 | (this commit) | same file: `composeAt`, `finite_push` (list induction; a point outside `J` is fixed until one push moves it in), `compact_boundary_push` (finite subcover of `Jᶜ` by the N02 neighbourhoods), `collared_boundary_push` (tube lemma on the compact `B` for the collar level) |
 
 ## In progress
 
-N03 (same file).
+N04 (`Lib/Topology/Homotopy/EquivariantCoveringLift.lean`).
 
 ## Next
 
-N04 … N25 in ledger order.
+N05 … N25 in ledger order.
 
 ## Blocked
 
