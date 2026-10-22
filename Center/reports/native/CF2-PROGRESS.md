@@ -19,16 +19,17 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-06 | N06 | `2c2ea0a8` | `Lib/AlgebraicTopology/SingularHomology/GraphCylinder.lean` (legacy); 4 outputs, types match the ledger; extra import `Relative.Support`; `mixed_cycle` does not use `hgraph`, `hvertex`, `hsphere`, `hdistinct` (frozen statement kept; `linter.unusedVariables` silenced for it) |
 | CF2-07 | N07 | `2b4a4bca` | `Center/Native/CuspFibre/CollapseSeparation.lean`; 7 outputs, types match; helper `pair_discrete` |
 | CF2-08 | N08 | `157825a5` | `Center/Native/CuspFibre/CollapseEdges.lean`; 18 outputs, types match; helpers for the side ratio, the torus action on the first three boundary curves and edge injectivity |
-| CF2-09 | N09 | see `git log` (feat(Center): periods of the theta graph) | `Center/Native/CuspFibre/CollapsePeriods.lean`; 9 outputs, types match |
+| CF2-09 | N09 | `e5591856` | `Center/Native/CuspFibre/CollapsePeriods.lean`; 9 outputs, types match |
+| CF2-10 | N10 | see `git log` (feat(Center): the mixed collapse) | `Center/Native/CuspFibre/MixedCollapse.lean`; 12 outputs, types match; `projectiveLineClass_eq_positiveClass` is `rfl` as recorded |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-10 (N10).
+CF2-11 (N11).
 
 ## Next
 
- N10, N11, N12, N14, N15 in this order.
+N11, N12, N14, N15 in this order.
 
 ## Tooling (scratch, not committed)
 

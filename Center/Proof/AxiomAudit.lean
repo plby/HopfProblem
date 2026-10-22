@@ -110,6 +110,7 @@ import Center.Native.CuspFibre.CollapseCoordinates
 import Center.Native.CuspFibre.CollapseSeparation
 import Center.Native.CuspFibre.CollapseEdges
 import Center.Native.CuspFibre.CollapsePeriods
+import Center.Native.CuspFibre.MixedCollapse
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1775,3 +1776,29 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.collapseGraphChain_cycle
 #check @Geometry.Toric.A2.collapseGraphChain_class
 #print axioms Geometry.Toric.A2.collapseGraphChain_class
+
+/-! ## `Center.Native.CuspFibre.MixedCollapse` -/
+#check @Geometry.Toric.A2.projectiveLineClass_eq_positiveClass
+#print axioms Geometry.Toric.A2.projectiveLineClass_eq_positiveClass
+#check @Geometry.Toric.A2.doubleClass_eq_sphere
+#print axioms Geometry.Toric.A2.doubleClass_eq_sphere
+#check @Geometry.Toric.A2.collapseStrip
+#print axioms Geometry.Toric.A2.collapseStrip
+#check @Geometry.Toric.A2.collapseStrip_boundary
+#print axioms Geometry.Toric.A2.collapseStrip_boundary
+#check @Geometry.Toric.A2.collapseStrip_relative
+#print axioms Geometry.Toric.A2.collapseStrip_relative
+#check @Geometry.Toric.A2.productF_crossProduct_mixedCycle
+#print axioms Geometry.Toric.A2.productF_crossProduct_mixedCycle
+#check @Geometry.Toric.A2.collapseGraphCollapse
+#print axioms Geometry.Toric.A2.collapseGraphCollapse
+#check @Geometry.Toric.A2.collapseGraphCollapse_vertex
+#print axioms Geometry.Toric.A2.collapseGraphCollapse_vertex
+#check @Geometry.Toric.A2.collapseGraphCollapse_edge
+#print axioms Geometry.Toric.A2.collapseGraphCollapse_edge
+#check @Geometry.Toric.A2.mixedCycle_collapse
+#print axioms Geometry.Toric.A2.mixedCycle_collapse
+#check @Geometry.Toric.A2.baseIncl_topClass_coordinates
+#print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
+#check @Geometry.Toric.A2.angularIncl_topClass_coordinates
+#print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
