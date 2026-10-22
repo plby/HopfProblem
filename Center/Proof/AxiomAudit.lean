@@ -1339,3 +1339,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.native_homology_subsingleton
 #check @Center.Native.native_homologyZero_projective
 #print axioms Center.Native.native_homologyZero_projective
+#check @Center.Native.native_singularCohomology_subsingleton
+#print axioms Center.Native.native_singularCohomology_subsingleton

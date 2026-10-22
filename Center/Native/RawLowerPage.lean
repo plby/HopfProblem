@@ -62,6 +62,15 @@ theorem native_homologyZero_projective :
     Module.Free.of_equiv native_homologyZeroEquiv.symm
   Module.Projective.of_free
 
+/-- Under homology vanishing in degrees two to five, the integral singular cohomology of the
+zero member vanishes in degrees one to three (universal coefficients). -/
+theorem native_singularCohomology_subsingleton (H : closedCenter.HomologyReceipts)
+    (n : ℕ) (h1 : 1 ≤ n) (h3 : n ≤ 3) :
+    Subsingleton ((AlgebraicTopology.SingularCochains.complex (ToricClosed 0)
+      (AddCommGrpCat.of (ULift.{0} ℤ))).homology n) :=
+  (ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
+    toric_ell_eq_zero_of_simplyConnected H).singularCohomology_subsingleton n h1 (by omega)
+
 end Center.Native
 
 end
