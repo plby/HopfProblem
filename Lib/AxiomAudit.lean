@@ -11825,3 +11825,24 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.image_vertical
 #check @MappingTorusCohomology.unrolling_injective
 #print axioms MappingTorusCohomology.unrolling_injective
+
+/-! ## `Lib.Topology.Homotopy.InwardPush` (S3-N02, S3-N03) -/
+
+#check @Topology.InwardPush.Corner
+#print axioms Topology.InwardPush.Corner
+#check @Topology.InwardPush.strictInterior
+#print axioms Topology.InwardPush.strictInterior
+#check @Topology.InwardPush.radialCutoff
+#print axioms Topology.InwardPush.radialCutoff
+#check @Topology.InwardPush.cornerVector
+#print axioms Topology.InwardPush.cornerVector
+#check @Topology.InwardPush.radialPush
+#print axioms Topology.InwardPush.radialPush
+#check @Topology.InwardPush.BoundaryChart
+#print axioms Topology.InwardPush.BoundaryChart
+#check @Topology.InwardPush.BoundaryChart.mk
+#print axioms Topology.InwardPush.BoundaryChart.mk
+#check @Topology.InwardPush.BoundaryChart.interior_iff
+#print axioms Topology.InwardPush.BoundaryChart.interior_iff
+#check @Topology.InwardPush.exists_supported_push
+#print axioms Topology.InwardPush.exists_supported_push

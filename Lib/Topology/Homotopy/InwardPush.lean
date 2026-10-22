@@ -1,0 +1,353 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.UrysohnsLemma
+
+/-!
+# Pushing a corner boundary into the interior
+
+A *corner chart* of a space `P` relative to a subset `J` (the "interior") is an open partial
+homeomorphism onto an open subset of the corner `{x : ℝⁿ | x₀, …, x_{k-1} ≥ 0}` with `k ≥ 1`,
+under which `J` corresponds to the points with all first `k` coordinates strictly positive.
+
+* `exists_supported_push`: near a point of a chart domain there is a homotopy of the identity,
+  supported in a compact subset of the chart domain inside a prescribed open set, which in chart
+  coordinates translates along the diagonal vector `(1,…,1,0,…,0)` by a radially cut-off amount.
+  It preserves `J`, moves a neighbourhood of the point into `J` at every positive time, and a
+  point outside `J` which stays outside `J` is not moved.
+* `finite_push`: the pointwise composite of finitely many such homotopies.
+* `compact_boundary_push`: if the complement of `J` is compact and covered by corner charts,
+  there is a homotopy of the identity, supported in a given open neighbourhood of `Jᶜ`, which at
+  every positive time moves `Jᶜ` into `J`.
+* `collared_boundary_push`: the same conclusion along an open collar of a compact closed set.
+-/
+
+@[expose] public noncomputable section
+
+set_option autoImplicit false
+
+open Set Topology
+open scoped BigOperators Matrix ContinuousMap
+
+namespace Topology.InwardPush
+universe u
+
+/-- The corner `{x : ℝⁿ | xᵢ ≥ 0 for i < k}`. -/
+abbrev Corner (n k : ℕ) := {x : Fin n → ℝ // ∀ i, i.val < k → 0 ≤ x i}
+
+/-- A point of the corner whose first `k` coordinates are strictly positive. -/
+def strictInterior {n k : ℕ} (x : Corner n k) : Prop := ∀ i, i.val < k → 0 < x.val i
+
+/-- The radial cutoff equal to `1` on the ball of radius `a` about `xp` and to `0` outside the
+ball of radius `b`, linear in the distance in between. -/
+def radialCutoff {n : ℕ} (a b : ℝ) (xp x : Fin n → ℝ) : ℝ :=
+  max 0 (min 1 ((b - ‖x - xp‖) / (b - a)))
+
+/-- The diagonal vector `(1,…,1,0,…,0)` with `k` ones. -/
+def cornerVector (n k : ℕ) : Fin n → ℝ := fun i => if i.val < k then 1 else 0
+
+/-- The radially cut-off translation by `s d` along the diagonal vector. -/
+def radialPush {n : ℕ} (k : ℕ) (a b d : ℝ) (xp x : Fin n → ℝ) (s : unitInterval) : Fin n → ℝ :=
+  x + ((s : ℝ) * d * radialCutoff a b xp x) • cornerVector n k
+
+/-- A corner chart of `P` relative to `J`: an open partial homeomorphism to the corner of
+`ℝⁿ` with `0 < k ≤ n` corner coordinates under which `J` is the strict interior. -/
+structure BoundaryChart (P : Type u) [TopologicalSpace P] (J : Set P) where
+  n : ℕ
+  k : ℕ
+  k_pos : 0 < k
+  k_le : k ≤ n
+  chart : OpenPartialHomeomorph P (Corner n k)
+  interior_iff : ∀ x ∈ chart.source, x ∈ J ↔ strictInterior (chart x)
+
+section Push
+
+variable {n k : ℕ}
+
+private lemma radialCutoff_nonneg (a b : ℝ) (xp x : Fin n → ℝ) : 0 ≤ radialCutoff a b xp x :=
+  le_max_left _ _
+
+private lemma radialCutoff_le_one (a b : ℝ) (xp x : Fin n → ℝ) : radialCutoff a b xp x ≤ 1 :=
+  max_le zero_le_one (min_le_left _ _)
+
+private lemma radialCutoff_eq_zero {a b : ℝ} (hab : a < b) {xp x : Fin n → ℝ}
+    (hx : b ≤ ‖x - xp‖) : radialCutoff a b xp x = 0 := by
+  have : (b - ‖x - xp‖) / (b - a) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+  exact max_eq_left (le_trans (min_le_right _ _) this)
+
+private lemma radialCutoff_eq_one {a b : ℝ} (hab : a < b) {xp x : Fin n → ℝ}
+    (hx : ‖x - xp‖ < a) : radialCutoff a b xp x = 1 := by
+  have : 1 ≤ (b - ‖x - xp‖) / (b - a) := by
+    rw [le_div_iff₀ (by linarith)]; linarith
+  rw [radialCutoff, min_eq_left this, max_eq_right zero_le_one]
+
+private lemma cornerVector_nonneg (i : Fin n) : 0 ≤ cornerVector n k i := by
+  unfold cornerVector; split_ifs <;> norm_num
+
+private lemma norm_cornerVector_le : ‖cornerVector n k‖ ≤ 1 :=
+  (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => by
+    unfold cornerVector; split_ifs <;> simp
+
+private lemma continuous_radialPush (a b d : ℝ) (xp : Fin n → ℝ) :
+    Continuous fun sx : unitInterval × (Fin n → ℝ) => radialPush k a b d xp sx.2 sx.1 := by
+  unfold radialPush radialCutoff
+  fun_prop
+
+private lemma radialPush_mem (a b d : ℝ) (hd : 0 ≤ d) (xp : Fin n → ℝ) (x : Corner n k)
+    (s : unitInterval) : ∀ i, i.val < k → 0 ≤ radialPush k a b d xp x.val s i := by
+  intro i hi
+  simp only [radialPush, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  exact add_nonneg (x.2 i hi) (mul_nonneg (mul_nonneg (mul_nonneg s.2.1 hd)
+    (radialCutoff_nonneg a b xp x.val)) (cornerVector_nonneg i))
+
+/-- The radial push as a self-map of the corner. -/
+private def pushC (a b d : ℝ) (hd : 0 ≤ d) (xp : Fin n → ℝ) (s : unitInterval) (x : Corner n k) :
+    Corner n k :=
+  ⟨radialPush k a b d xp x.val s, radialPush_mem a b d hd xp x s⟩
+
+private lemma continuous_pushC (a b d : ℝ) (hd : 0 ≤ d) (xp : Fin n → ℝ) :
+    Continuous fun sx : unitInterval × Corner n k => pushC a b d hd xp sx.1 sx.2 :=
+  ((continuous_radialPush (k := k) a b d xp).comp
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).subtype_mk _
+
+private lemma pushC_eq_self {a b d : ℝ} (hab : a < b) (hd : 0 ≤ d) {xp : Fin n → ℝ}
+    {s : unitInterval} {x : Corner n k} (hx : b ≤ ‖x.val - xp‖) :
+    pushC a b d hd xp s x = x := by
+  apply Subtype.ext
+  simp [pushC, radialPush, radialCutoff_eq_zero hab hx]
+
+/-- The radial push either fixes a point or lands within distance `c` of the centre. -/
+private lemma pushC_cases {a b c d : ℝ} (hab : a < b) (hd : 0 ≤ d) (hc : d * 1 < c - b)
+    {xp : Fin n → ℝ} (s : unitInterval) (x : Corner n k) :
+    pushC a b d hd xp s x = x ∨ ‖(pushC a b d hd xp s x).val - xp‖ ≤ c := by
+  by_cases hx : b ≤ ‖x.val - xp‖
+  · exact Or.inl (pushC_eq_self hab hd hx)
+  · right
+    push Not at hx
+    have hcoef : |(s : ℝ) * d * radialCutoff a b xp x.val| ≤ d := by
+      rw [abs_of_nonneg (mul_nonneg (mul_nonneg s.2.1 hd) (radialCutoff_nonneg _ _ _ _))]
+      calc (s : ℝ) * d * radialCutoff a b xp x.val ≤ 1 * d * 1 :=
+            mul_le_mul (mul_le_mul_of_nonneg_right s.2.2 hd) (radialCutoff_le_one _ _ _ _)
+              (radialCutoff_nonneg _ _ _ _) (by positivity)
+        _ = d := by ring
+    calc ‖(pushC a b d hd xp s x).val - xp‖
+        = ‖(x.val - xp) + ((s : ℝ) * d * radialCutoff a b xp x.val) • cornerVector n k‖ := by
+          simp only [pushC, radialPush]; congr 1; abel
+      _ ≤ ‖x.val - xp‖ + |(s : ℝ) * d * radialCutoff a b xp x.val| * ‖cornerVector n k‖ := by
+          refine (norm_add_le _ _).trans ?_
+          rw [norm_smul, Real.norm_eq_abs]
+      _ ≤ b + d * 1 := by
+          gcongr
+          exact norm_cornerVector_le
+      _ ≤ c := by linarith
+
+end Push
+
+/-- **Supported push in a corner chart.** Near a point `p` of the domain of a corner chart and
+inside an open set `V ∋ p`, there is a homotopy `ψ` of the identity, supported in a compact set
+`K ⊆ e.chart.source ∩ V`, which in chart coordinates is the radially cut-off translation along
+the diagonal vector.  It preserves `V`, `J` and the chart domain, moves the neighbourhood `U` of
+`p` into `J` at every positive time, and a point outside `J` whose image is outside `J` is fixed.
+-/
+theorem exists_supported_push {P : Type u} [TopologicalSpace P] [T2Space P]
+    (J V : Set P) (e : BoundaryChart P J) (p : P) (hp : p ∈ e.chart.source)
+    (hV : IsOpen V) (hpV : p ∈ V) :
+    ∃ (U : Set P) (K : Set P) (ψ : C(unitInterval × P,P)) (a b c d : ℝ),
+      IsOpen U ∧ p ∈ U ∧ U ⊆ e.chart.source ∩ V ∧ IsCompact K ∧ K ⊆ e.chart.source ∩ V ∧
+      0 < a ∧ a < b ∧ b < c ∧ 0 < d ∧ d * ‖cornerVector e.n e.k‖ < c - b ∧
+      (∀ x : Corner e.n e.k, ‖x.val - (e.chart p).val‖ ≤ c → x ∈ e.chart.target) ∧
+      (∀ x, ψ (0,x) = x) ∧
+      (∀ (s : unitInterval) x, x ∉ K → ψ (s,x) = x) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => ψ (s,x)) V V) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => ψ (s,x)) J J) ∧
+      (∀ (s : unitInterval), Set.MapsTo (fun x => ψ (s,x)) e.chart.source e.chart.source) ∧
+      (∀ (s : unitInterval), 0 < (s : ℝ) → Set.MapsTo (fun x => ψ (s,x)) U J) ∧
+      (∀ (s : unitInterval) x, 0 < (s : ℝ) → x ∉ J → ψ (s,x) ∉ J → ψ (s,x) = x) ∧
+      (∀ (s : unitInterval) x, x ∈ e.chart.source →
+        (e.chart (ψ (s,x))).val = radialPush e.k a b d (e.chart p).val (e.chart x).val s) := by
+  classical
+  set φ := e.chart with hφ
+  set xp : Fin e.n → ℝ := (φ p).val with hxp
+  -- the open set of chart points whose preimage lies in `V`
+  set W : Set (Corner e.n e.k) := φ.target ∩ φ.symm ⁻¹' V with hW
+  have hWo : IsOpen W := φ.isOpen_inter_preimage_symm hV
+  have hpW : φ p ∈ W := ⟨φ.map_source hp, by simpa [φ.left_inv hp] using hpV⟩
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hWo (φ p) hpW
+  set c : ℝ := ε / 2
+  have hc : 0 < c := half_pos hε
+  have hcW : ∀ x : Corner e.n e.k, ‖x.val - xp‖ ≤ c → x ∈ W := by
+    intro x hx
+    apply hball
+    rw [Metric.mem_ball, Subtype.dist_eq, dist_eq_norm]
+    exact lt_of_le_of_lt hx (half_lt_self hε)
+  set a : ℝ := c / 4
+  set b : ℝ := c / 2
+  set d : ℝ := c / 4
+  have ha : 0 < a := by positivity
+  have hab : a < b := by simp only [a, b]; linarith
+  have hbc : b < c := by simp only [b]; linarith
+  have hd : 0 < d := by positivity
+  have hdc : d * 1 < c - b := by simp only [d, b]; linarith
+  have hdc' : d * ‖cornerVector e.n e.k‖ < c - b :=
+    lt_of_le_of_lt (mul_le_mul_of_nonneg_left norm_cornerVector_le hd.le) hdc
+  -- the push in chart coordinates
+  let push : unitInterval → Corner e.n e.k → Corner e.n e.k := pushC a b d hd.le xp
+  have hpush_target : ∀ s, ∀ y ∈ φ.target, push s y ∈ φ.target := by
+    intro s y hy
+    rcases pushC_cases (k := e.k) (xp := xp) hab hd.le hdc s y with h | h
+    · have h' : push s y = y := h
+      rw [h']; exact hy
+    · exact (hcW _ h).1
+  have hpush_V : ∀ s, ∀ x ∈ φ.source, φ.symm (push s (φ x)) = x ∨
+      φ.symm (push s (φ x)) ∈ V := by
+    intro s x hx
+    rcases pushC_cases (k := e.k) (xp := xp) hab hd.le hdc s (φ x) with h | h
+    · left; simp only [push, h, φ.left_inv hx]
+    · exact Or.inr (hcW _ h).2
+  -- the closed ball of radius `b` in the corner, and its preimage `K`
+  set Sb : Set (Corner e.n e.k) := {y | ‖y.val - xp‖ ≤ b} with hSb
+  have hSbW : Sb ⊆ W := fun y hy => hcW y (le_trans hy hbc.le)
+  have hCorner : IsClosed {x : Fin e.n → ℝ | ∀ i, i.val < e.k → 0 ≤ x i} := by
+    simp only [Set.ofPred_forall]
+    exact isClosed_iInter fun i => isClosed_iInter fun _ =>
+      isClosed_le continuous_const (continuous_apply i)
+  have hSbc : IsCompact Sb := by
+    have : Sb = Subtype.val ⁻¹' Metric.closedBall xp b := by
+      ext y; simp [Sb, Metric.mem_closedBall, dist_eq_norm]
+    rw [this]
+    exact hCorner.isClosedEmbedding_subtypeVal.isCompact_preimage (isCompact_closedBall xp b)
+  set K : Set P := φ.symm '' Sb with hK
+  have hKc : IsCompact K :=
+    hSbc.image_of_continuousOn (φ.continuousOn_symm.mono fun y hy => (hSbW hy).1)
+  have hKsub : K ⊆ φ.source ∩ V := by
+    rintro _ ⟨y, hy, rfl⟩
+    exact ⟨φ.map_target (hSbW hy).1, (hSbW hy).2⟩
+  have hKclosed : IsClosed K := hKc.isClosed
+  -- the homotopy
+  let ψf : unitInterval × P → P := fun sx =>
+    if sx.2 ∈ φ.source then φ.symm (push sx.1 (φ sx.2)) else sx.2
+  have hψ_out : ∀ s x, x ∉ K → ψf (s, x) = x := by
+    intro s x hx
+    simp only [ψf]
+    split_ifs with hxs
+    · have : b ≤ ‖(φ x).val - xp‖ := by
+        by_contra hlt
+        exact hx ⟨φ x, le_of_lt (not_le.1 hlt), φ.left_inv hxs⟩
+      simp only [push, pushC_eq_self hab hd.le this, φ.left_inv hxs]
+    · rfl
+  have hψ_src : ∀ s x, x ∈ φ.source → ψf (s, x) = φ.symm (push s (φ x)) := by
+    intro s x hx; simp [ψf, hx]
+  have hψ_cont : Continuous ψf := by
+    refine continuous_iff_continuousAt.2 fun ⟨s, x⟩ => ?_
+    by_cases hxs : x ∈ φ.source
+    · have hev : ψf =ᶠ[𝓝 (s, x)] fun sx => φ.symm (push sx.1 (φ sx.2)) := by
+        filter_upwards [(φ.open_source.preimage continuous_snd).mem_nhds hxs] with sx hsx
+        exact hψ_src sx.1 sx.2 hsx
+      refine ContinuousAt.congr ?_ hev.symm
+      show ContinuousAt (φ.symm ∘ fun sx : unitInterval × P => push sx.1 (φ sx.2)) (s, x)
+      refine ContinuousAt.comp (x := (s, x)) (f := fun sx : unitInterval × P => push sx.1 (φ sx.2))
+        (φ.continuousAt_symm (hpush_target s _ (φ.map_source hxs))) ?_
+      exact (continuous_pushC (k := e.k) a b d hd.le xp).continuousAt.comp
+        (continuousAt_fst.prodMk ((φ.continuousAt hxs).comp continuousAt_snd))
+    · have hxK : x ∉ K := fun h => hxs (hKsub h).1
+      have hev : ψf =ᶠ[𝓝 (s, x)] Prod.snd := by
+        filter_upwards [(hKclosed.isOpen_compl.preimage continuous_snd).mem_nhds hxK] with sx hsx
+        exact hψ_out sx.1 sx.2 hsx
+      exact continuous_snd.continuousAt.congr hev.symm
+  let ψ : C(unitInterval × P, P) := ⟨ψf, hψ_cont⟩
+  have hψ_chart : ∀ s x, x ∈ φ.source → φ (ψ (s, x)) = push s (φ x) := by
+    intro s x hx
+    change φ (ψf (s, x)) = _
+    rw [hψ_src s x hx, φ.right_inv (hpush_target s _ (φ.map_source hx))]
+  have hψ_source : ∀ s x, x ∈ φ.source → ψ (s, x) ∈ φ.source := by
+    intro s x hx
+    change ψf (s, x) ∈ _
+    rw [hψ_src s x hx]
+    exact φ.map_target (hpush_target s _ (φ.map_source hx))
+  -- interior is preserved and entered when the cutoff is positive
+  have hpush_int : ∀ (s : unitInterval) (y : Corner e.n e.k), 0 < (s : ℝ) →
+      0 < radialCutoff a b xp y.val → strictInterior (push s y) := by
+    intro s y hs hcut i hi
+    simp only [push, pushC, radialPush, Pi.add_apply, Pi.smul_apply, smul_eq_mul, cornerVector,
+      if_pos hi, mul_one]
+    exact add_pos_of_nonneg_of_pos (y.2 i hi) (mul_pos (mul_pos hs hd) hcut)
+  have hpush_int' : ∀ (s : unitInterval) (y : Corner e.n e.k), strictInterior y →
+      strictInterior (push s y) := by
+    intro s y hy i hi
+    simp only [push, pushC, radialPush, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    exact add_pos_of_pos_of_nonneg (hy i hi) (mul_nonneg (mul_nonneg (mul_nonneg s.2.1 hd.le)
+      (radialCutoff_nonneg a b xp y.val)) (cornerVector_nonneg i))
+  set U : Set P := φ.source ∩ φ ⁻¹' {y | ‖y.val - xp‖ < a} with hU
+  refine ⟨U, K, ψ, a, b, c, d, ?_, ?_, ?_, hKc, hKsub, ha, hab, hbc, hd, hdc', ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_, ?_, ?_⟩
+  · exact φ.isOpen_inter_preimage (isOpen_lt (continuous_norm.comp
+      (continuous_subtype_val.sub continuous_const)) continuous_const)
+  · exact ⟨hp, by simp [xp, ha]⟩
+  · rintro x ⟨hxs, hxa⟩
+    refine ⟨hxs, ?_⟩
+    have := (hcW (φ x) (le_of_lt (lt_trans hxa (lt_trans hab hbc)))).2
+    simpa [φ.left_inv hxs] using this
+  · exact fun x hx => (hcW x hx).1
+  · intro x
+    change ψf (0, x) = x
+    simp only [ψf]
+    split_ifs with hxs
+    · have : push 0 (φ x) = φ x := Subtype.ext (by simp [push, pushC, radialPush])
+      rw [this, φ.left_inv hxs]
+    · rfl
+  · exact fun s x hx => hψ_out s x hx
+  · intro s x hx
+    by_cases hxs : x ∈ φ.source
+    · change ψf (s, x) ∈ V
+      rw [hψ_src s x hxs]
+      rcases hpush_V s x hxs with h | h
+      · rw [h]; exact hx
+      · exact h
+    · change ψf (s, x) ∈ V
+      simpa [ψf, hxs] using hx
+  · intro s x hx
+    by_cases hxs : x ∈ φ.source
+    · show ψ (s, x) ∈ J
+      rw [e.interior_iff _ (hψ_source s x hxs)]
+      change strictInterior (φ (ψ (s, x)))
+      rw [hψ_chart s x hxs]
+      exact hpush_int' s _ ((e.interior_iff x hxs).1 hx)
+    · change ψf (s, x) ∈ J
+      simpa [ψf, hxs] using hx
+  · exact fun s x hx => hψ_source s x hx
+  · intro s hs x ⟨hxs, hxa⟩
+    show ψ (s, x) ∈ J
+    rw [e.interior_iff _ (hψ_source s x hxs)]
+    change strictInterior (φ (ψ (s, x)))
+    rw [hψ_chart s x hxs]
+    apply hpush_int s _ hs
+    rw [radialCutoff_eq_one hab hxa]; exact one_pos
+  · intro s x hs hxJ hψJ
+    by_cases hxs : x ∈ φ.source
+    · have hcut : radialCutoff a b xp (φ x).val = 0 := by
+        by_contra hne
+        apply hψJ
+        rw [e.interior_iff _ (hψ_source s x hxs)]
+        change strictInterior (φ (ψ (s, x)))
+        rw [hψ_chart s x hxs]
+        exact hpush_int s _ hs (lt_of_le_of_ne (radialCutoff_nonneg _ _ _ _) (Ne.symm hne))
+      change ψf (s, x) = x
+      rw [hψ_src s x hxs]
+      have : push s (φ x) = φ x := Subtype.ext (by simp [push, pushC, radialPush, hcut])
+      rw [this, φ.left_inv hxs]
+    · change ψf (s, x) = x
+      simp [ψf, hxs]
+  · intro s x hxs
+    rw [hψ_chart s x hxs]
+    rfl
+
+end Topology.InwardPush

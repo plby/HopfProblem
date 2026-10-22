@@ -16,15 +16,17 @@ extracts them into `nodes.json`. Header used for module FREE files: the ledger h
 
 | Boundary | Node | Commit | Note |
 |---|---|---|---|
-| IP01 | N01 | (this commit) | `AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy` exists at HEAD with the recorded type (reuse-only; no code change); axioms `[propext, Classical.choice, Quot.sound]` |
+| IP01 | N01 | `24703b93` | `AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy` exists at HEAD with the recorded type (reuse-only; no code change); axioms `[propext, Classical.choice, Quot.sound]` |
+
+| IP02 | N02 | (this commit) | new FREE module `Lib/Topology/Homotopy/InwardPush.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `Corner`, `strictInterior`, `radialCutoff`, `cornerVector`, `radialPush`, `BoundaryChart`, `exists_supported_push`; chart-pullback of the radially cut-off diagonal translation, glued with the identity off the compact preimage of the `b`-ball |
 
 ## In progress
 
-N02 (`Lib/Topology/Homotopy/InwardPush.lean`).
+N03 (same file).
 
 ## Next
 
-N03 … N25 in ledger order.
+N04 … N25 in ledger order.
 
 ## Blocked
 

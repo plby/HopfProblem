@@ -564,6 +564,7 @@ import Lib.Topology.Covering.QuotientConnectedness
 import Lib.Topology.Covering.Naturality
 import Lib.Topology.Homotopy.QuotientCoveringSpace
 import Lib.Topology.Homotopy.EquivariantCoveringLift
+import Lib.Topology.Homotopy.InwardPush
 import Lib.Topology.Homotopy.LocallyContractible
 import Lib.Topology.Homotopy.OpenNullhomotopy
 import Lib.Topology.Homotopy.PuncturedCyclicCover
