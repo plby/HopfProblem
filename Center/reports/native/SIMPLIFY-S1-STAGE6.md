@@ -289,3 +289,82 @@ All through `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env tri
 - closure (`lake env lean --run scripts/closure_count.lean Center.Native.FinitePointWang <c> <prefix>`):
   for `c` = `Center.Native.FinitePoint.Cohomology.common_lines` (46157 constants),
   `index_N18_2` (50823), `image_2` (50645): 0 from `Shared.Proof.LCP` and 0 from `Hopf`.
+
+## Review fixes (2026-10-22)
+
+Review: `/home/goblin/s6-notes/review/stage6-simplify-S1-FABLE-REVIEW.md` (verdict MERGEABLE WITH
+FIXES). Findings 1, 2, 3, 5, 6 addressed; 4 and 7–10 need no change in Lean. Model: Claude
+Opus 5.5 (fix agent, finishing an interrupted predecessor's uncommitted edits). Commit `dfaaef5d`
+(code) plus the commit carrying this section.
+
+- **Finding 1 (consumer edges).**
+  - N09 → N07/N02 realized: `unrolling_pullback_injective`
+    (`Center/Native/FinitePointWang.lean:332`) now consumes
+    `CyclicIntegralAlgebra.normOnCoinvariants_injective` and `normOnCoinvariants_mk` (hence
+    `normOnCoinvariants`, `normOnCoinvariants_quotient`, `positive_nsmul_injective`) through the
+    automorphism `monodromyEquiv` (`:203`) with `monodromyEquiv_pow` (`:208`); the inline copies
+    `mk_pow_apply`, `mk_powerNorm` are deleted.
+  - N11 → N07 `remove_offset` realized: the shared lemma `offset_of_dvd` (`:1036`) transports the
+    image to `ℤ × ℤ` by `(a, b) ↦ (a xh, b g)` and applies `CyclicIntegralAlgebra.remove_offset`;
+    `offset_two` (`:1086`) and `offset_three` (`:1114`) supply only the divisibility
+    `dᵢ eᵢ ∣ dᵢ b` from the restriction (helpers `e_pos`, `etaFibre_smul_injective`,
+    `aFibre_smul_injective`, `:1019–1028`). The inline `hce`/`mul_right_cancel₀` cancellations are gone.
+  - **Not realized** (no genuine simplification available without touching frozen statements):
+    N10 → N06: `planeKernel` (`:491`) is still built from the explicit left inverse; the N06
+    outputs `primitiveKernelHomeomorph`, `primitiveKernelHomeomorph_val`, `kernelAutomorphism`,
+    `kernelAutomorphism_val`, `kernelAutomorphism_det`, `primitiveKernel_invariant` remain
+    unconsumed. N11 → N07 (W13): `imageIndexEquiv`, `imageIndexEquiv_vertical`,
+    `norm_multiple_in_range`, `freeExtensionEquiv_left`, `freeExtensionEquiv_right` remain
+    unconsumed (`remove_offset` already does the work of W13 for the two offsets). These eleven
+    outputs are for the coordinator: either retire them from the ledger (review §6 proposals 1/2)
+    or route them in a later seat.
+- **Finding 2 (root namespace / FREE placement).** No declaration of
+  `FinitePointWang.lean` is in the root namespace any more. Moved verbatim to FREE modules (names
+  unchanged, now namespaced, probed in `Lib/AxiomAudit.lean:10923–10956`):
+  `basis_conj`, `basis_conj_sub`, `invariantsEquiv`, `coinvariantsEquiv`, `mem_ker_sub_iff`
+  (`Lib/RepresentationTheory/CyclicIntegralAlgebra.lean:587`, section `Matrices`); `pair_coords`,
+  `index_pair`, `index_single`, `line_pair`, `span_pair_eq` (same file `:647`, section `Indices`);
+  `torusMap_comp_apply`, `character_torusMap`, `orderedCup_one`, `orderedCup_one_single`,
+  `orderedCup_two_single` (`Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean:261–305`,
+  namespace `SingularIntegralCohomology`); `cupProduct_one_right`
+  (`Lib/Topology/MappingTorus/UnrollingCohomology.lean:1129`, namespace `MappingTorusCohomology`).
+  Still in the CHARGED file but namespaced in `Center.Native.FinitePoint.Wang`: `refl_pow`,
+  `characterClass_one_smul_injective`, `topCup_two_smul_injective` (small, left in place).
+- **Finding 3.** `git diff --check 62194e21 HEAD` → clean (no output).
+- **Finding 5.** Deleted: `RelativeCup.lean` `liftedCochain_neg`, `relativeCup_apply`;
+  `RelativeCohomology.lean` `endpointsHomeomorph_inl/_inr`; `UnrollingCohomology.lean`
+  `circleLift_coe`; `FinitePointWang.lean` `torus_coh_subsingleton` (its two users call
+  `torusCoh_subsingleton 3 r` directly). None of them had a user or a ledger record.
+- **Finding 6.** Module docstring of `FinitePointWang.lean:11–33` extended by one paragraph each
+  for ranks/injectivity, invariant subtori, product images, marked images, indices/common lines.
+
+Signature preservation: a textual comparison of every declaration in the seven touched files
+(HEAD `143ba199` vs the fix) reports 0 changed signatures; the removed/added names are exactly the
+helpers above, none of which occurs in the ledger (grep of the ledger, 0 hits each). Ledger
+SHA-256 re-verified `dda517b6…efd5`.
+
+Checks at `dfaaef5d` (all through `lake.sh`, git env triple exported, `taskset -c 12-15`):
+
+- focused: `lake.sh build` of the five touched Lib modules → `Build completed successfully (8806 jobs).`;
+  `lake.sh build Center.Native.FinitePointWang …ImageCohomology …RestrictionCohomology …Cohomology`
+  → `Build completed successfully (8830 jobs).`
+- recorded types: the per-node probes (`example : <recorded type> := @name`, recorded bodies by
+  `rfl`) re-run by `lake.sh env lean`: N01 13, N03 36, N04 20, N05 27, N06 8, N07 21, N08 21,
+  N09 18, N10 37, N11 10, N12 6, N13 19, N17 4 — all exit 0, 0 errors.
+- `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9857 jobs).`
+- `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9594 jobs).`
+- `lake build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit -v` →
+  `Build completed successfully (9838 jobs).`; axiom lines (wrapped lines joined, counted per
+  printed declaration): `Lib/AxiomAudit` 4724, `Shared/Proof/AxiomAudit` 125, `S6/AxiomAudit` 35,
+  `W4W1/AxiomAudit` 2657, `Center/Proof/AxiomAudit` 622; 0 outside
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`, 0 errors.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: 0 `.lean` files under `Lib/` import `Shared|Hopf|Center|W4W1|S6`; 0 under `Shared/`
+  import `Hopf|Center`; 0 under `Center/` import `Hopf`; the touched Lib modules name no
+  `Center.|Hopf.|Shared.|W4W1.|S6.` constant; no `sorry|axiom|opaque|native_decide|admit` in any
+  file touched since `62194e21`.
+- `git diff --check 62194e21 HEAD` → clean.
+- closure (`lake env lean --run scripts/closure_count.lean Center.Native.FinitePointWang <c> <prefix>`):
+  `common_lines` 46157 constants, `index_N18_2` 50828, `image_2` 50676,
+  `coverPullback_injective_manifold` 50626 — each 0 from `Shared.Proof.LCP`, `Hopf`,
+  `Shared.Proof`, `W4W1`.

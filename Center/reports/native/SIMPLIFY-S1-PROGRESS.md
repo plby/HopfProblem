@@ -53,6 +53,12 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 
 - N17 (W17): reuse-only, the four `SingularCohomologyCoverTransfer` declarations checked; no commit.
 
+- Review fixes (2026-10-22, review `stage6-simplify-S1-FABLE-REVIEW.md`, findings 1, 2, 3, 5, 6):
+  commit `dfaaef5d` (code) and the receipt commit; details in the receipt section "Review fixes".
+  Unrealized consumer edges (N06 six outputs; N07 `imageIndexEquiv`, `imageIndexEquiv_vertical`,
+  `norm_multiple_in_range`, `freeExtensionEquiv_left/_right`) are recorded there for the
+  coordinator.
+
 ## Next
 
 N14, N15, N16, N18, N19 once the cone-point supplier implementations (N42a–j, N43a–e, N44, N46h:
