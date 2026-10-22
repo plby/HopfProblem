@@ -20,8 +20,11 @@ Base: `8fff3645`. Receipt: `ENDPOINT-NATIVE-HOME.md`.
   103200 constants, zero from `Shared.Proof.LCP` and zero from `Hopf`. Both endpoint
   axiom probes report exactly `[propext, Classical.choice, Quot.sound]`; all final
   guarded checks exited 0.
-- In progress: recording the checked implementation and receipt.
-- Next: record the implementation commit hash and complete `ENDPOINT-NATIVE-HOME.md`.
+- Done: implementation committed as `7e795ec2db7482ab9d011b5e52265b62e4e956ed`.
+- Done: complete commands and results recorded in `ENDPOINT-NATIVE-HOME.md`. Only the
+  receipt and this progress report changed after the implementation commit.
+- In progress: nothing.
+- Next: nothing in this change; Stage-5 packet recertification belongs to its owner.
 - Blocked: nothing.
 
 # Endpoint factoring
