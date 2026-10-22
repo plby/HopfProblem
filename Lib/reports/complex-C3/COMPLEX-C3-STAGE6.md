@@ -79,8 +79,11 @@ the actual declarations before any future consumption; all five are identical (d
 
 ## Verification
 
-All four independent focused checks and separate importing axiom probes pass. Final standard
-gates are running; the charged closure probes are blocked as recorded below.
+All four independent boundaries are complete: 41 public outputs, four green boundary commits,
+all focused checks and importing axiom probes passed. All 41 public types match the frozen
+consumer types. The comprehensive build, chain and audits passed; exact lines appear below.
+No Stage-5 or Stage-1–3 returns were necessary. The other 44 boundaries are blocked by C2,
+directly or through C3 predecessors, as recorded above. The charged closure gate remains blocked.
 
 ## C3-N10 — Cyclic descent
 
@@ -133,9 +136,45 @@ gates are running; the charged closure probes are blocked as recorded below.
 
 - Destination: `Lib/Topology/MappingTorus/TranslationDefect.lean`; exact recorded legacy header,
   namespace, scoped opens and `Lib.Topology.MappingTorus.Basic` import.
-- Outputs: all 34 names in ledger §3, from `ComplexGeometry.latticeLinearHomeomorph` through
-  `ComplexGeometry.TranslationLift.projects`, including all six constructors/projections of the
-  translation-section and lift structures.
+- Outputs: the following 34 names, all in namespace `ComplexGeometry`, exactly as ledger §3:
+
+  ```text
+  latticeLinearHomeomorph
+  latticeLinearHomeomorph_mk
+  affineLatticeHomeomorph
+  AffineMappingTorus
+  affineMappingTorusTopology
+  affineMappingTorusMk
+  affineMappingTorusMk_shift
+  TranslationSection
+  TranslationLift
+  translationLift_exists
+  latticeDifference
+  TranslationCoinvariants
+  translationDefect
+  translationDefect_constant
+  translationDefect_change_lift
+  translationClass
+  translationClass_of_lift
+  translationHomeomorph
+  translationHomeomorph_mk
+  TranslationIsotopy
+  zeroTranslation
+  translationClass_isotopy_iff
+  translationClass_zero_iff
+  translationClass_surjective
+  translation_isotopy_explicit
+  translation_family_lift
+  translation_family_zero_iff
+  translation_family_isotopy
+  TranslationSection.mk
+  TranslationSection.value
+  TranslationSection.covariance
+  TranslationLift.mk
+  TranslationLift.value
+  TranslationLift.projects
+  ```
+
 - Proof: P056's discrete-lattice covering lifts the real line and the two parameter strips.
   Connectedness makes the lattice defect and the difference of lifts constant. Passing to
   coinvariants makes the class independent of the lift. Linear interpolation classifies translation
@@ -199,3 +238,43 @@ uncaught exception: object file '/home/goblin/hopf-stage6-complex-C3/.lake/build
 No charged C3 output exists: N27 and its prerequisite boundaries wait on C2. No zero native closure
 count is claimed. The exact required closure gate remains for the resumed native construction.
 This is a supplier wait, not an implemented-boundary failure or a return to Stage 5.
+
+## Final standard checks
+
+All commands used `taskset -c 16-19`, `/home/goblin/seats/stage6-complex-C3/lake.sh`, and
+`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`.
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (9852 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0,
+  `Build completed successfully (9591 jobs).`
+  The existing sanctioned warning at `Challenge.lean:42:8` remains; that file is unchanged.
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` — exit 0,
+  `Build completed successfully (9835 jobs).`
+- The standard and audit logs contain 7,968 axiom lists and 33 axiom-free lines. Every list is
+  within `[propext, Classical.choice, Quot.sound]`; neither log contains `sorryAx`. The chain's
+  one axiom list is also within the permitted three and its log contains no `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check` — exit 0,
+  `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps: no forbidden imports from `Lib/`, `Shared/`, or `Center/`.
+- `git diff --check`: clean. No changes under `Shared/Proof` or `Hopf/Proof`; `Challenge.lean`
+  is unchanged. No new `sorry`, `axiom`, `opaque`, `native_decide`, or registered hypothesis.
+- Ledger and textbook hashes rechecked after implementation: unchanged from the frozen hashes above.
+- No shared-package guard failure, push, or merge. `SEAT.md` remains untracked and uncommitted.
+- Native-only closure: both exact required commands exited 1 because the C2-dependent destination
+  module is absent; the full error is recorded in the charged-closure section. No zero count claimed.
+
+Logs and status files are in `/home/goblin/seats/stage6-complex-C3/scratch/`:
+`standard.{log,status}`, `chain.{log,status}`, `audits.{log,status}`,
+`closure-LCP.{log,status}`, and `closure-Hopf.{log,status}`. Per-boundary probes are
+`N10Axioms`, `N24Axioms`, `N25Axioms`, and `N42Axioms` in the same directory.
+
+## Resume point
+
+Stop at the supplier boundary. The coordinator must integrate C2; this seat has not merged it.
+A fresh implementation seat should begin at C3-N01, checking its landed C2 supplier signatures,
+and proceed in ledger order while continuing independent available boundaries. N02, N07, N32 and
+N36 are the other root waits. Preserve the four completed boundaries and their exact public types.
+After constructing the charged outputs, rerun the two native-only closure commands above and the
+standard gates. The 48-node packet is not complete: 4 FREE boundaries are complete, and the
+remaining 21 FREE and 23 CHARGED boundaries wait on suppliers. Model: GPT-6 (Codex), effort xhigh.

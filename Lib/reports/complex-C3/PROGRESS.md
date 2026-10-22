@@ -22,18 +22,24 @@ consumer log, and all 34 axiom probes are within the permitted three.
 
 ## In progress
 
-The final standard build, chain, and audits are running under the guarded wrapper.
-Log/status files: `/home/goblin/seats/stage6-complex-C3/scratch/{standard,chain,audits}.{log,status}`.
-All four focused builds, all 41 public axiom probes, all 41 frozen public-type comparisons,
-and all five C1 exact type/binder/universe comparisons pass. The stock census and isolation greps pass.
+None: all four supplier-independent boundaries are complete; stop at the C2 supplier boundary.
+Final standard build: exit 0, `Build completed successfully (9852 jobs).`
+Chain: exit 0, `Build completed successfully (9591 jobs).`
+Audits: exit 0, `Build completed successfully (9835 jobs).`
+All 41 public axiom probes, all 41 frozen public-type comparisons, and all five C1 exact
+comparisons pass. All standard/chain/audit axiom lists are within the permitted three, with no
+`sorryAx`. Census: `ratchet PASS: 38 <= baseline 1648`; isolation greps and `git diff --check` pass.
 Both required charged closure probes exit 1 because the C2-dependent `Center.Native.Complex.PeriodPlane`
-module does not exist. No zero charged closure count is claimed.
+module does not exist. No zero charged closure count is claimed. No Stage-5 or Stage-1–3 returns.
+Log/status files: `/home/goblin/seats/stage6-complex-C3/scratch/{standard,chain,audits}.{log,status}`.
 
 ## Next
 
-All four independent boundaries are complete. C2 must be integrated by the coordinator before
-resuming N01, N02, N07, N32 or N36; do not create supplier declarations or merge another branch.
-Run the standard gates and report missing charged-output closure probes explicitly.
+The coordinator must integrate C2. A fresh seat should resume at N01, recheck the landed supplier
+signatures, and proceed in frozen ledger order. N02, N07, N32 and N36 are the other root waits.
+Do not create supplier declarations or merge another branch. Preserve the four completed boundaries.
+After the charged outputs exist, run both required native-only closure probes and the standard gates.
+The packet remains incomplete: 4 FREE boundaries complete; 21 FREE and 23 CHARGED supplier-blocked.
 
 ## Blocked
 
