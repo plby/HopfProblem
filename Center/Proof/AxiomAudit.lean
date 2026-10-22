@@ -1726,3 +1726,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.capAngularAction_height
 #check @Geometry.Toric.A2.capAngularAction_central
 #print axioms Geometry.Toric.A2.capAngularAction_central
+#check @Geometry.Toric.A2.inwardLambda
+#print axioms Geometry.Toric.A2.inwardLambda
+#check @Geometry.Toric.A2.inwardHexagonRegion
+#print axioms Geometry.Toric.A2.inwardHexagonRegion
+#check @Geometry.Toric.A2.inwardHexagonCoordinates
+#print axioms Geometry.Toric.A2.inwardHexagonCoordinates
+#check @Geometry.Toric.A2.inwardHexagonHomeo
+#print axioms Geometry.Toric.A2.inwardHexagonHomeo
+#check @Geometry.Toric.A2.inwardHexagonInverse
+#print axioms Geometry.Toric.A2.inwardHexagonInverse
+#check @Geometry.Toric.A2.normalized_hexagon_coordinates
+#print axioms Geometry.Toric.A2.normalized_hexagon_coordinates
+#check @Geometry.Toric.A2.normalized_hexagon_inverse
+#print axioms Geometry.Toric.A2.normalized_hexagon_inverse
+#check @Geometry.Toric.A2.hexagon_balance_unique
+#print axioms Geometry.Toric.A2.hexagon_balance_unique

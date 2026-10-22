@@ -3,7 +3,9 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
+import Lib.Geometry.Toric.A2.Collapse
 import Lib.Geometry.Toric.A2.LocalTopology
+import Lib.Geometry.Toric.A2.PolarSurface
 import Lib.Geometry.Toric.A2.PositivePart
 import Lib.Topology.Homotopy.InwardPush
 
@@ -333,5 +335,92 @@ divisor. -/
 theorem capAngularAction_central [ModelHypotheses] (y : Tf) (h : Hexagon) :
     capAngularAction (y,(normalization h.val).val)=(normalization (polarSurface (h,y))).val :=
   rfl
+
+/-! ### The normalized planar hexagon -/
+
+/-- The ratio `λᵢ = |aᵢ|²/(|aᵢ|²+|bᵢ|²)` of the `i`-th ordered projective-line coordinate
+`[aᵢ:bᵢ]` of the three-point blowup presentation. -/
+def inwardLambda [ModelHypotheses] (i : Fin 3) (s : S) : ℝ :=
+  let p := (surfaceBlowupHomeo s).val.2 i
+  ‖p.rep 0‖^2 / (‖p.rep 0‖^2 + ‖p.rep 1‖^2)
+
+/-- The planar hexagon `|X| ≤ 1, |Y| ≤ 1, |Y - X| ≤ 1`. -/
+def inwardHexagonRegion : Set (ℝ × ℝ) :=
+  {P | |P.1|≤1 ∧ |P.2|≤1 ∧ |P.2-P.1|≤1}
+
+/-- The planar coordinates `X = λ₀ - λ₁`, `Y = λ₂ - λ₁` of a point of the divisor. -/
+def inwardHexagonCoordinates [ModelHypotheses] (s : S) : ℝ × ℝ :=
+  (inwardLambda 0 s-inwardLambda 1 s,inwardLambda 2 s-inwardLambda 1 s)
+
+/-- The normalized homeomorphism of the positive part of the divisor with the planar hexagon. -/
+def inwardHexagonHomeo [ModelHypotheses] : Hexagon ≃ₜ inwardHexagonRegion := hexagonHomeo
+
+/-- The point of the positive part of the divisor with given planar coordinates. -/
+def inwardHexagonInverse [ModelHypotheses] (P : inwardHexagonRegion) : Hexagon :=
+  inwardHexagonHomeo.symm P
+
+/-- The normalized homeomorphism is given by the planar coordinates. -/
+theorem normalized_hexagon_coordinates [ModelHypotheses] (h : Hexagon) :
+    (inwardHexagonHomeo h).val=(inwardLambda 0 h.val-inwardLambda 1 h.val,inwardLambda 2 h.val-inwardLambda 1 h.val) :=
+  rfl
+
+/-- The inverse of the normalized homeomorphism has the prescribed planar coordinates. -/
+theorem normalized_hexagon_inverse [ModelHypotheses] (P : inwardHexagonRegion) :
+    inwardHexagonCoordinates (inwardHexagonHomeo.symm P).val=P.val ∧ inwardHexagonHomeo.symm P=inwardHexagonInverse P :=
+  ⟨(normalized_hexagon_coordinates _).symm.trans
+    (congrArg Subtype.val (inwardHexagonHomeo.apply_symm_apply P)), rfl⟩
+
+/-- For a point of the planar hexagon there is exactly one shift `t` in the allowed interval
+balancing the triple product of `(X+t, t, Y+t)` against that of the complements. -/
+theorem hexagon_balance_unique (P : inwardHexagonRegion) :
+    ∃! t : ℝ, max 0 (max (-P.val.1) (-P.val.2))≤t ∧
+      t≤ min 1 (min (1-P.val.1) (1-P.val.2)) ∧
+      (P.val.1+t)*t*(P.val.2+t)=(1-P.val.1-t)*(1-t)*(1-P.val.2-t) := by
+  obtain ⟨hX, hY, hXY⟩ := P.2
+  obtain ⟨t, h0, h0', h1, h1', h2, h2', hbal⟩ := exists_balance P.val.1 P.val.2 hX hY hXY
+  refine ⟨t, ⟨max_le h1 (max_le (by linarith) (by linarith)),
+    le_min h1' (le_min (by linarith) (by linarith)), by rw [hbal]; ring⟩, ?_⟩
+  -- the difference of the two triple products is strictly increasing on the allowed interval
+  have key : ∀ a b : ℝ, max 0 (max (-P.val.1) (-P.val.2)) ≤ a →
+      b ≤ min 1 (min (1-P.val.1) (1-P.val.2)) → a < b →
+      (P.val.1+a)*a*(P.val.2+a) - (1-P.val.1-a)*(1-a)*(1-P.val.2-a) <
+        (P.val.1+b)*b*(P.val.2+b) - (1-P.val.1-b)*(1-b)*(1-P.val.2-b) := by
+    intro a b ha hb hab
+    have ha1 : 0 ≤ a := le_trans (le_max_left _ _) ha
+    have ha2 : 0 ≤ P.val.1 + a := by
+      have := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) ha; linarith
+    have ha3 : 0 ≤ P.val.2 + a := by
+      have := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) ha; linarith
+    have hb1 : 0 ≤ 1 - b := by have := le_trans hb (min_le_left _ _); linarith
+    have hb2 : 0 ≤ 1 - P.val.1 - b := by
+      have := le_trans hb (le_trans (min_le_right _ _) (min_le_left _ _)); linarith
+    have hb3 : 0 ≤ 1 - P.val.2 - b := by
+      have := le_trans hb (le_trans (min_le_right _ _) (min_le_right _ _)); linarith
+    set d := b - a with hd
+    have hd0 : 0 < d := by linarith
+    have e1 : (P.val.1+b)*b*(P.val.2+b) = (P.val.1+a)*a*(P.val.2+a) +
+        d*((P.val.1+a)*a + a*(P.val.2+a) + (P.val.1+a)*(P.val.2+a)) +
+        d^2*((P.val.1+a) + a + (P.val.2+a)) + d^3 := by rw [hd]; ring
+    have e2 : (1-P.val.1-a)*(1-a)*(1-P.val.2-a) = (1-P.val.1-b)*(1-b)*(1-P.val.2-b) +
+        d*((1-P.val.1-b)*(1-b) + (1-b)*(1-P.val.2-b) + (1-P.val.1-b)*(1-P.val.2-b)) +
+        d^2*((1-P.val.1-b) + (1-b) + (1-P.val.2-b)) + d^3 := by rw [hd]; ring
+    rw [e1, e2]
+    have : 0 ≤ d*((P.val.1+a)*a + a*(P.val.2+a) + (P.val.1+a)*(P.val.2+a)) +
+        d^2*((P.val.1+a) + a + (P.val.2+a)) := by positivity
+    have : 0 ≤ d*((1-P.val.1-b)*(1-b) + (1-b)*(1-P.val.2-b) + (1-P.val.1-b)*(1-P.val.2-b)) +
+        d^2*((1-P.val.1-b) + (1-b) + (1-P.val.2-b)) := by positivity
+    have : 0 < d^3 := by positivity
+    linarith
+  have ht : max 0 (max (-P.val.1) (-P.val.2)) ≤ t :=
+    max_le h1 (max_le (by linarith) (by linarith))
+  have ht' : t ≤ min 1 (min (1-P.val.1) (1-P.val.2)) :=
+    le_min h1' (le_min (by linarith) (by linarith))
+  have hbal' : (P.val.1+t)*t*(P.val.2+t) - (1-P.val.1-t)*(1-t)*(1-P.val.2-t) = 0 := by
+    rw [hbal]; ring
+  rintro u ⟨hu, hu', hubal⟩
+  rcases lt_trichotomy u t with h | h | h
+  · have := key u t hu ht' h; linarith
+  · exact h
+  · have := key t u ht hu' h; linarith
 
 end Geometry.Toric.A2
