@@ -9,6 +9,7 @@ public import Lib.LinearAlgebra.FreeModule.Finite.CardQuotient
 public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
 public import Mathlib.GroupTheory.Coprod.Basic
+public import Mathlib.Algebra.Module.Projective
 
 /-!
 # Integral linear algebra of a cyclic action
@@ -304,6 +305,13 @@ theorem norm_matrix {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
       ∑ j ∈ Finset.range (Fintype.card G), (LinearMap.toMatrix b b (A.ρ g)) ^ j := by
   rw [norm_generator_powers A g hg, map_sum]
   exact Finset.sum_congr rfl fun j _ => toMatrix_pow b _ j
+
+/-! ## Positive multiples in a torsion-free group -/
+
+/-- Multiplication by a positive integer `m` is injective on a torsion-free abelian group. -/
+theorem positive_nsmul_injective {Q : Type u} [AddCommGroup Q] [IsAddTorsionFree Q]
+    (m : ℕ) (hm : 0 < m) : Function.Injective (fun q : Q => m • q) :=
+  IsAddTorsionFree.nsmul_right_injective (Nat.pos_iff_ne_zero.mp hm)
 
 end CyclicIntegralAlgebra
 
