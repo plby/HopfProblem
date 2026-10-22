@@ -1591,3 +1591,42 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Cohomology.image_3
 #check @Center.Native.FinitePoint.Cohomology.image_4
 #print axioms Center.Native.FinitePoint.Cohomology.image_4
+
+/-! ## `Center.Native.FinitePointWang` (N13) -/
+
+#check @Center.Native.FinitePoint.Cohomology.imageInvariants
+#print axioms Center.Native.FinitePoint.Cohomology.imageInvariants
+#check @Center.Native.FinitePoint.Cohomology.common_lines
+#print axioms Center.Native.FinitePoint.Cohomology.common_lines
+#check @Center.Native.FinitePoint.Cohomology.index_N18_1
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_1
+#check @Center.Native.FinitePoint.Cohomology.index_N18_2
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_2
+#check @Center.Native.FinitePoint.Cohomology.index_N18_3
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_3
+#check @Center.Native.FinitePoint.Cohomology.index_N18_4
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_4
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18e
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18e
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18f
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18f
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18g
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18g
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18h
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18h
+#check @Center.Native.FinitePoint.Cohomology.index_N35_1
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_1
+#check @Center.Native.FinitePoint.Cohomology.index_N35_2
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_2
+#check @Center.Native.FinitePoint.Cohomology.index_N35_3
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_3
+#check @Center.Native.FinitePoint.Cohomology.index_N35_4
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_4
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35k
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35k
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35l
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35l
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35m
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35m
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35n
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35n

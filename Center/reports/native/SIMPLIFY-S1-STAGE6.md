@@ -230,6 +230,22 @@ no error.
 - axioms: all 6 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N12)`.
 
+### S1-N13 — `Center/Native/FinitePointWang.lean`
+
+- outputs (18, signatures and the representation body of `imageInvariants` as recorded):
+  `Center.Native.FinitePoint.Cohomology.imageInvariants`, `common_lines`, `index_N18_1`–`index_N18_4`,
+  `line_intersection_N18e`–`line_intersection_N18h`, `index_N35_1`–`index_N35_4`,
+  `line_intersection_N35k`–`line_intersection_N35n` (the N35 names restate the N18 results).
+- textbook correspondence (P072–P074): the common lines are computed in the coordinate bases from
+  the two invariance conditions (`common_line_one`–`common_line_four`); the indices come from the
+  invariant bases `invariantBasis1`–`invariantBasis4` and the N12 spans, the image being
+  `⟨k w₁, s w₁ + w₂⟩` with `(k, s) = (mᵢ, 0)`, `(1, 0)`/`(2, -3)`, `(eᵢ, 0)`, so the quotient is
+  `ℤ/k` through `(a, b) ↦ a - s b` (`index_pair`, `index_single`); the line intersections follow
+  from independence (`line_pair`).
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N13)`.
+
 ## Returns and supplier waits
 
 - none so far.

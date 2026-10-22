@@ -1496,3 +1496,354 @@ theorem image_4 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
   rw [mul_comm, ← smul_smul, Submodule.span_singleton_smul_eq hu]
 
 end Center.Native.FinitePoint.Cohomology
+
+/-! ### Invariant bases, indices and common lines -/
+
+namespace Center.Native.FinitePoint.Wang
+
+theorem pair_coords {V : Type} [AddCommGroup V] {p : Submodule ℤ V}
+    (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p) (y : Fin 2 → ℤ) :
+    ((e y : p) : V) = y 0 • ((e (Pi.single 0 1) : p) : V) + y 1 • ((e (Pi.single 1 1) : p) : V) := by
+  have hy : y = y 0 • Pi.single 0 1 + y 1 • Pi.single 1 1 := by
+    ext j; fin_cases j <;> simp
+  conv_lhs => rw [hy]
+  rw [map_add, map_smul, map_smul]
+  rfl
+
+/-- If `w₁, w₂` is a basis of `p`, the span of `k w₁` and `s w₁ + w₂` has index `k` in `p`. -/
+theorem index_pair {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p)
+    (w₁ w₂ : V) (he₁ : ((e (Pi.single 0 1) : p) : V) = w₁)
+    (he₂ : ((e (Pi.single 1 1) : p) : V) = w₂) (k : ℕ) (s : ℤ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}) :
+    Nat.card (p ⧸ T.comap p.subtype) = k := by
+  subst hT
+  have hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0 := by
+    intro a b hab
+    have h0 : e ![a, b] = 0 := by
+      apply Subtype.ext
+      rw [pair_coords, he₁, he₂]
+      simpa using hab
+    have h' := congrFun (e.map_eq_zero_iff.mp h0)
+    exact ⟨by simpa using h' 0, by simpa using h' 1⟩
+  let g : (Fin 2 → ℤ) →ₗ[ℤ] ZMod k :=
+    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ (LinearMap.proj 0 - s • LinearMap.proj 1)
+  have hg : ∀ y, g y = ((y 0 - s * y 1 : ℤ) : ZMod k) := fun y => by simp [g]
+  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
+  have hf : Function.Surjective f := by
+    intro z
+    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
+    refine ⟨e (Pi.single 0 c), ?_⟩
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    simp
+  have hker : LinearMap.ker f =
+      (Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}).comap p.subtype := by
+    ext x
+    obtain ⟨y, rfl⟩ := e.surjective x
+    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, pair_coords, he₁, he₂,
+      Submodule.mem_span_pair]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+    constructor
+    · rintro ⟨t, ht⟩
+      refine ⟨t, y 1, ?_⟩
+      have hy : y 0 = k * t + s * y 1 := by linarith
+      rw [hy]
+      module
+    · rintro ⟨c, d, hcd⟩
+      have hz : (c * k + d * s - y 0) • w₁ + (d - y 1) • w₂ =
+          (c • (k : ℤ) • w₁ + d • (s • w₁ + w₂)) - (y 0 • w₁ + y 1 • w₂) := by module
+      rw [hcd, sub_self] at hz
+      have h := hind _ _ hz
+      exact ⟨c, by linear_combination -h.1 + s * h.2⟩
+  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
+
+/-- If `w` is a basis of `p`, the span of `k w` has index `k` in `p`. -/
+theorem index_single {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 1 → ℤ) ≃ₗ[ℤ] p)
+    (w : V) (he : ((e (Pi.single 0 1) : p) : V) = w) (k : ℕ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {(k : ℤ) • w}) :
+    Nat.card (p ⧸ T.comap p.subtype) = k := by
+  subst hT
+  have hco : ∀ y : Fin 1 → ℤ, ((e y : p) : V) = y 0 • w := by
+    intro y
+    have hy : y = y 0 • Pi.single 0 1 := by
+      ext j; fin_cases j; simp
+    conv_lhs => rw [hy]
+    rw [map_smul, ← he]
+    rfl
+  have hind : ∀ a : ℤ, a • w = 0 → a = 0 := by
+    intro a ha
+    have h0 : e ![a] = 0 := by
+      apply Subtype.ext
+      rw [hco]
+      simpa using ha
+    simpa using congrFun (e.map_eq_zero_iff.mp h0) 0
+  let g : (Fin 1 → ℤ) →ₗ[ℤ] ZMod k :=
+    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ LinearMap.proj 0
+  have hg : ∀ y, g y = ((y 0 : ℤ) : ZMod k) := fun y => by simp [g]
+  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
+  have hf : Function.Surjective f := by
+    intro z
+    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
+    refine ⟨e (Pi.single 0 c), ?_⟩
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    simp
+  have hker : LinearMap.ker f = (Submodule.span ℤ {(k : ℤ) • w}).comap p.subtype := by
+    ext x
+    obtain ⟨y, rfl⟩ := e.surjective x
+    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, hco,
+      Submodule.mem_span_singleton]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+    constructor
+    · rintro ⟨t, ht⟩
+      exact ⟨t, by rw [ht, smul_smul, mul_comm]⟩
+    · rintro ⟨c, hc⟩
+      have hz : (c * k - y 0) • w = c • (k : ℤ) • w - y 0 • w := by module
+      rw [hc, sub_self] at hz
+      exact ⟨c, by linarith [hind _ hz]⟩
+  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
+
+/-- With `w₁, w₂` independent, `⟨k w₁, s w₁ + w₂⟩ ∩ ℤ w₁ = ℤ k w₁`. -/
+theorem line_pair {V : Type} [AddCommGroup V] (w₁ w₂ : V)
+    (hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0) (k s : ℤ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {k • w₁, s • w₁ + w₂}) :
+    T ⊓ Submodule.span ℤ {w₁} = Submodule.span ℤ {k • w₁} := by
+  subst hT
+  apply le_antisymm
+  · rintro x ⟨hx₁, hx₂⟩
+    obtain ⟨c, d, rfl⟩ := Submodule.mem_span_pair.mp hx₁
+    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hx₂
+    have hz : (c * k + d * s - t) • w₁ + d • w₂ =
+        (c • k • w₁ + d • (s • w₁ + w₂)) - t • w₁ := by module
+    rw [← ht, sub_self] at hz
+    have h := (hind _ _ hz).2
+    subst h
+    rw [zero_smul, add_zero]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨Submodule.subset_span (by simp), Submodule.mem_span_singleton.mpr ⟨k, rfl⟩⟩
+
+end Center.Native.FinitePoint.Wang
+
+namespace Center.Native.FinitePoint.Cohomology
+
+open Center.Native.FinitePoint.Wang
+
+def imageInvariants (i : Fin 2) (r : ℕ) : Submodule ℤ (_root_.Center.Native.FinitePoint.Cohomology.invariants i r) :=
+    (LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i r)).comap (_root_.Center.Native.FinitePoint.Cohomology.invariants i r).subtype
+
+theorem common_line_one : invariants 0 1 ⊓ invariants 1 1 = Submodule.span ℤ {gamma} := by
+  apply le_antisymm
+  · rintro x ⟨h0, h1⟩
+    rw [SetLike.mem_coe, mem_invariants_iff] at h0 h1
+    obtain ⟨v, rfl⟩ := (characterClassEquiv 4).surjective x
+    rw [characterClassEquiv_apply, characterClass_natural] at h0 h1
+    have hv0 := (characterClassEquiv 4).injective h0
+    have hv1 := (characterClassEquiv 4).injective h1
+    have a0 := congrFun hv0 0
+    have a1 := congrFun hv0 1
+    have a2 := congrFun hv0 2
+    have a3 := congrFun hv0 3
+    have b0 := congrFun hv1 0
+    have b1 := congrFun hv1 1
+    have b2 := congrFun hv1 2
+    have b3 := congrFun hv1 3
+    simp [matrix, Center.Native.A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at a0 a1 a2 a3
+    simp [matrix, Center.Native.A₂, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at b0 b1 b2 b3
+    refine Submodule.mem_span_singleton.mpr ⟨v 0, ?_⟩
+    rw [gamma_eq, characterClassEquiv_apply, ← map_zsmul]
+    congr 1
+    ext j
+    fin_cases j <;> simp <;> omega
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨gamma_mem 0, gamma_mem 1⟩
+
+theorem common_line_two : invariants 0 2 ⊓ invariants 1 2 = Submodule.span ℤ {q} := by
+  apply le_antisymm
+  · rintro x ⟨h0, h1⟩
+    rw [SetLike.mem_coe, mem_invariants_iff] at h0 h1
+    have hM0 := LinearMap.toMatrix_mulVec_repr basisTwo4 basisTwo4
+      (pullback (torusMap (matrix 0)) 2) x
+    have hM1 := LinearMap.toMatrix_mulVec_repr basisTwo4 basisTwo4
+      (pullback (torusMap (matrix 1)) 2) x
+    rw [h0, actionTwo4] at hM0
+    rw [h1, actionTwo4] at hM1
+    have hsum := basisTwo4.sum_repr x
+    set c : Fin 6 → ℤ := ⇑(basisTwo4.repr x) with hc
+    clear_value c
+    have a0 := congrFun hM0 0
+    have a1 := congrFun hM0 1
+    have a2 := congrFun hM0 2
+    have a3 := congrFun hM0 3
+    have a4 := congrFun hM0 4
+    have a5 := congrFun hM0 5
+    have b3 := congrFun hM1 3
+    have b5 := congrFun hM1 5
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at a0 a1 a2 a3 a4 a5 b3 b5
+    refine Submodule.mem_span_singleton.mpr ⟨c 2, ?_⟩
+    rw [← hsum]
+    simp only [Fin.sum_univ_six]
+    rw [show c 0 = 0 by omega, show c 1 = 0 by omega, show c 3 = 6 * c 2 by omega,
+      show c 4 = 0 by omega, show c 5 = 0 by omega, q_basisTwo4]
+    module
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨q_mem 0, q_mem 1⟩
+
+theorem common_line_three : invariants 0 3 ⊓ invariants 1 3 = Submodule.span ℤ {h} := by
+  apply le_antisymm
+  · rintro x ⟨h0, h1⟩
+    rw [SetLike.mem_coe, mem_invariants_iff] at h0 h1
+    have hM0 := LinearMap.toMatrix_mulVec_repr basisThree4 basisThree4
+      (pullback (torusMap (matrix 0)) 3) x
+    have hM1 := LinearMap.toMatrix_mulVec_repr basisThree4 basisThree4
+      (pullback (torusMap (matrix 1)) 3) x
+    rw [h0, actionThree4] at hM0
+    rw [h1, actionThree4] at hM1
+    have hsum := basisThree4.sum_repr x
+    set c : Fin 4 → ℤ := ⇑(basisThree4.repr x) with hc
+    clear_value c
+    have a0 := congrFun hM0 0
+    have a1 := congrFun hM0 1
+    have a2 := congrFun hM0 2
+    have a3 := congrFun hM0 3
+    have b0 := congrFun hM1 0
+    have b1 := congrFun hM1 1
+    have b2 := congrFun hM1 2
+    have b3 := congrFun hM1 3
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at a0 a1 a2 a3 b0 b1 b2 b3
+    refine Submodule.mem_span_singleton.mpr ⟨c 3, ?_⟩
+    rw [← hsum]
+    simp only [Fin.sum_univ_four]
+    rw [show c 0 = 0 by omega, show c 1 = 0 by omega, show c 2 = 0 by omega, h_basisThree4]
+    module
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨h_mem 0, h_mem 1⟩
+
+theorem common_line_four : invariants 0 4 ⊓ invariants 1 4 = Submodule.span ℤ {volume} := by
+  apply le_antisymm
+  · rintro x -
+    obtain ⟨a, rfl⟩ := exists_smul_volume x
+    exact Submodule.mem_span_singleton.mpr ⟨a, rfl⟩
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨volume_mem 0, volume_mem 1⟩
+
+theorem common_lines :
+    _root_.Center.Native.FinitePoint.Cohomology.invariants 0 1 ⊓ _root_.Center.Native.FinitePoint.Cohomology.invariants 1 1 = Submodule.span ℤ {_root_.Center.Native.FinitePoint.Cohomology.gamma} ∧
+    _root_.Center.Native.FinitePoint.Cohomology.invariants 0 2 ⊓ _root_.Center.Native.FinitePoint.Cohomology.invariants 1 2 = Submodule.span ℤ {_root_.Center.Native.FinitePoint.Cohomology.q} ∧
+    _root_.Center.Native.FinitePoint.Cohomology.invariants 0 3 ⊓ _root_.Center.Native.FinitePoint.Cohomology.invariants 1 3 = Submodule.span ℤ {_root_.Center.Native.FinitePoint.Cohomology.h} ∧
+    _root_.Center.Native.FinitePoint.Cohomology.invariants 0 4 ⊓ _root_.Center.Native.FinitePoint.Cohomology.invariants 1 4 = Submodule.span ℤ {_root_.Center.Native.FinitePoint.Cohomology.volume} :=
+  ⟨common_line_one, common_line_two, common_line_three, common_line_four⟩
+
+theorem index_N18_1 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 1) ⧸ imageInvariants i 1) = order i := by
+  rw [imageInvariants, image_1]
+  exact index_pair _ (invariantBasis1 i) gamma (eta i) (invariantBasis1_single i 0)
+    (invariantBasis1_single i 1) (order i) 0 _ (by simp)
+
+theorem index_N18_2 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 2) ⧸ imageInvariants i 2) = (if i = 0 then 1 else 2) := by
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · rw [if_pos rfl, imageInvariants, image_2]
+    refine index_pair _ (invariantBasis2 0) (cup (torus 4) 1 1 gamma (eta 0)) q
+      (by rw [invariantBasis2_single]; rfl) (by rw [invariantBasis2_single]; rfl) 1 0 _ ?_
+    rw [if_pos rfl, if_pos rfl]
+    apply span_pair_eq
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+  · have h10 : (1 : Fin 2) ≠ 0 := by decide
+    rw [if_neg h10, imageInvariants, image_2]
+    refine index_pair _ (invariantBasis2 1) (cup (torus 4) 1 1 gamma (eta 1)) q
+      (by rw [invariantBasis2_single]; rfl) (by rw [invariantBasis2_single]; rfl) 2 (-3) _ ?_
+    rw [if_neg h10, if_neg h10]
+    apply span_pair_eq
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+
+theorem index_N18_3 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 3) ⧸ imageInvariants i 3) = (if i = 0 then 1 else 2) := by
+  rw [imageInvariants, image_3]
+  refine index_pair _ (invariantBasis3 i) h (zeta i) (invariantBasis3_single i 0)
+    (invariantBasis3_single i 1) _ 0 _ ?_
+  rw [zero_smul, zero_add]
+  congr 3
+  split_ifs <;> rfl
+
+theorem index_N18_4 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 4) ⧸ imageInvariants i 4) = order i := by
+  rw [imageInvariants, image_4]
+  exact index_single _ (invariantBasis4 i) volume (invariantBasis4_single i 0) (order i) _ rfl
+
+theorem line_intersection_N18e (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 1) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) =
+      Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) := by
+  rw [image_1]
+  exact line_pair gamma (eta i) (gamma_eta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
+
+theorem line_intersection_N18f (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 2) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.q} : Set (Coh (torus 4) 2)) =
+      Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.q} : Set (Coh (torus 4) 2)) := by
+  have hind : ∀ a b : ℤ, a • q + b • cup (torus 4) 1 1 gamma (eta i) = 0 → a = 0 ∧ b = 0 :=
+    fun a b hab => (gammaEta_q_independent i b a ((add_comm _ _).trans hab)).symm
+  rw [image_2]
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · refine line_pair q _ hind 1 0 _ ?_
+    rw [if_pos rfl, if_pos rfl]
+    apply span_pair_eq
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+  · have h10 : (1 : Fin 2) ≠ 0 := by decide
+    refine line_pair q _ hind 2 (-1) _ ?_
+    rw [if_neg h10, if_neg h10]
+    apply span_pair_eq
+    · exact ⟨1, 2, by module⟩
+    · exact ⟨-1, -3, by module⟩
+    · exact ⟨3, 2, by module⟩
+    · exact ⟨-1, -1, by module⟩
+
+theorem line_intersection_N18g (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 3) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) =
+      Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) := by
+  rw [image_3]
+  exact line_pair h (zeta i) (h_zeta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
+
+theorem line_intersection_N18h (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 4) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) =
+      Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) := by
+  rw [image_4, inf_eq_left, Submodule.span_le, Set.singleton_subset_iff]
+  exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+
+theorem index_N35_1 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 1) ⧸ imageInvariants i 1) = order i :=
+  index_N18_1 i
+
+theorem index_N35_2 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 2) ⧸ imageInvariants i 2) = (if i = 0 then 1 else 2) :=
+  index_N18_2 i
+
+theorem index_N35_3 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 3) ⧸ imageInvariants i 3) = (if i = 0 then 1 else 2) :=
+  index_N18_3 i
+
+theorem index_N35_4 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 4) ⧸ imageInvariants i 4) = order i :=
+  index_N18_4 i
+
+theorem line_intersection_N35k (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 1) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) =
+      Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) :=
+  line_intersection_N18e i
+
+theorem line_intersection_N35l (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 2) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.q} : Set (Coh (torus 4) 2)) =
+      Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.q} : Set (Coh (torus 4) 2)) :=
+  line_intersection_N18f i
+
+theorem line_intersection_N35m (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 3) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) =
+      Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) :=
+  line_intersection_N18g i
+
+theorem line_intersection_N35n (i : Fin 2) :
+    LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 4) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) =
+      Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) :=
+  line_intersection_N18h i
+
+end Center.Native.FinitePoint.Cohomology
