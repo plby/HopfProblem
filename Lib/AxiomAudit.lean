@@ -10813,3 +10813,261 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.TranslationLift.value
 #check @ComplexGeometry.TranslationLift.projects
 #print axioms ComplexGeometry.TranslationLift.projects
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N02) -/
+
+#check @CyclicIntegralAlgebra.positive_nsmul_injective
+#print axioms CyclicIntegralAlgebra.positive_nsmul_injective
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.RelativeCup` (N03) -/
+
+#check @RelativeSingularCohomology.relativeCupCocycle
+#print axioms RelativeSingularCohomology.relativeCupCocycle
+#check @RelativeSingularCohomology.relativeCupCocycle_lift
+#print axioms RelativeSingularCohomology.relativeCupCocycle_lift
+#check @RelativeSingularCohomology.relativeCup
+#print axioms RelativeSingularCohomology.relativeCup
+#check @RelativeSingularCohomology.relativeCup_class
+#print axioms RelativeSingularCohomology.relativeCup_class
+#check @RelativeSingularCohomology.relativeCup_natural
+#print axioms RelativeSingularCohomology.relativeCup_natural
+#check @RelativeSingularCohomology.relativeCup_forget
+#print axioms RelativeSingularCohomology.relativeCup_forget
+#check @RelativeSingularCohomology.relativePullback_homotopy
+#print axioms RelativeSingularCohomology.relativePullback_homotopy
+
+/-! ## `Lib.Topology.MappingTorus.RelativeCohomology` (N03) -/
+
+#check @MappingTorusCohomology.cylinder
+#print axioms MappingTorusCohomology.cylinder
+#check @MappingTorusCohomology.endpoints
+#print axioms MappingTorusCohomology.endpoints
+#check @MappingTorusCohomology.endpoint
+#print axioms MappingTorusCohomology.endpoint
+#check @MappingTorusCohomology.endpoint_val
+#print axioms MappingTorusCohomology.endpoint_val
+#check @MappingTorusCohomology.endpointsEquiv
+#print axioms MappingTorusCohomology.endpointsEquiv
+#check @MappingTorusCohomology.endpointsEquiv_apply
+#print axioms MappingTorusCohomology.endpointsEquiv_apply
+#check @MappingTorusCohomology.suspension
+#print axioms MappingTorusCohomology.suspension
+#check @MappingTorusCohomology.suspension_apply
+#print axioms MappingTorusCohomology.suspension_apply
+#check @MappingTorusCohomology.connecting_endpoints
+#print axioms MappingTorusCohomology.connecting_endpoints
+#check @MappingTorusCohomology.cylinder_zero
+#print axioms MappingTorusCohomology.cylinder_zero
+#check @MappingTorusCohomology.cylinderUnit
+#print axioms MappingTorusCohomology.cylinderUnit
+#check @MappingTorusCohomology.suspension_cup
+#print axioms MappingTorusCohomology.suspension_cup
+#check @MappingTorusCohomology.cylinderMap
+#print axioms MappingTorusCohomology.cylinderMap
+#check @MappingTorusCohomology.cylinderMap_endpoints
+#print axioms MappingTorusCohomology.cylinderMap_endpoints
+#check @MappingTorusCohomology.suspension_natural
+#print axioms MappingTorusCohomology.suspension_natural
+#check @MappingTorusCohomology.fibre
+#print axioms MappingTorusCohomology.fibre
+#check @MappingTorusCohomology.cut
+#print axioms MappingTorusCohomology.cut
+#check @MappingTorusCohomology.cut_apply
+#print axioms MappingTorusCohomology.cut_apply
+#check @MappingTorusCohomology.cut_endpoints
+#print axioms MappingTorusCohomology.cut_endpoints
+#check @MappingTorusCohomology.cut_bijective
+#print axioms MappingTorusCohomology.cut_bijective
+#check @MappingTorusCohomology.cutEquiv
+#print axioms MappingTorusCohomology.cutEquiv
+#check @MappingTorusCohomology.mappingTorus_relative_zero
+#print axioms MappingTorusCohomology.mappingTorus_relative_zero
+#check @MappingTorusCohomology.fibreHomeomorph
+#print axioms MappingTorusCohomology.fibreHomeomorph
+#check @MappingTorusCohomology.fibreHomeomorph_val
+#print axioms MappingTorusCohomology.fibreHomeomorph_val
+
+/-! ## `Lib.Topology.MappingTorus.Cohomology` (N04) -/
+
+#check @MappingTorusCohomology.difference
+#print axioms MappingTorusCohomology.difference
+#check @MappingTorusCohomology.cut_connecting
+#print axioms MappingTorusCohomology.cut_connecting
+#check @MappingTorusCohomology.invariants
+#print axioms MappingTorusCohomology.invariants
+#check @MappingTorusCohomology.coinvariants
+#print axioms MappingTorusCohomology.coinvariants
+#check @MappingTorusCohomology.restriction
+#print axioms MappingTorusCohomology.restriction
+#check @MappingTorusCohomology.connecting
+#print axioms MappingTorusCohomology.connecting
+#check @MappingTorusCohomology.wang_exact
+#print axioms MappingTorusCohomology.wang_exact
+#check @MappingTorusCohomology.restriction_zero_injective
+#print axioms MappingTorusCohomology.restriction_zero_injective
+#check @MappingTorusCohomology.coinvariantInclusion
+#print axioms MappingTorusCohomology.coinvariantInclusion
+#check @MappingTorusCohomology.invariantRestriction
+#print axioms MappingTorusCohomology.invariantRestriction
+#check @MappingTorusCohomology.wang_shortExact
+#print axioms MappingTorusCohomology.wang_shortExact
+#check @MappingTorusCohomology.map
+#print axioms MappingTorusCohomology.map
+#check @MappingTorusCohomology.map_mk
+#print axioms MappingTorusCohomology.map_mk
+#check @MappingTorusCohomology.connecting_natural
+#print axioms MappingTorusCohomology.connecting_natural
+#check @MappingTorusCohomology.restriction_natural
+#print axioms MappingTorusCohomology.restriction_natural
+
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N05) -/
+
+#check @CyclicIntegralAlgebra.powerNorm
+#print axioms CyclicIntegralAlgebra.powerNorm
+
+/-! ## `Lib.Topology.MappingTorus.UnrollingCohomology` (N05) -/
+
+#check @MappingTorusCohomology.circleProduct
+#print axioms MappingTorusCohomology.circleProduct
+#check @MappingTorusCohomology.timeClass
+#print axioms MappingTorusCohomology.timeClass
+#check @MappingTorusCohomology.vertical
+#print axioms MappingTorusCohomology.vertical
+#check @MappingTorusCohomology.vertical_apply
+#print axioms MappingTorusCohomology.vertical_apply
+#check @MappingTorusCohomology.productEquiv
+#print axioms MappingTorusCohomology.productEquiv
+#check @MappingTorusCohomology.productEquiv_symm
+#print axioms MappingTorusCohomology.productEquiv_symm
+#check @MappingTorusCohomology.unrolling
+#print axioms MappingTorusCohomology.unrolling
+#check @MappingTorusCohomology.unrolling_real
+#print axioms MappingTorusCohomology.unrolling_real
+#check @MappingTorusCohomology.norm
+#print axioms MappingTorusCohomology.norm
+#check @MappingTorusCohomology.cuts
+#print axioms MappingTorusCohomology.cuts
+#check @MappingTorusCohomology.strip
+#print axioms MappingTorusCohomology.strip
+#check @MappingTorusCohomology.strip_apply
+#print axioms MappingTorusCohomology.strip_apply
+#check @MappingTorusCohomology.strip_endpoints
+#print axioms MappingTorusCohomology.strip_endpoints
+#check @MappingTorusCohomology.stripsEquiv
+#print axioms MappingTorusCohomology.stripsEquiv
+#check @MappingTorusCohomology.stripsEquiv_apply
+#print axioms MappingTorusCohomology.stripsEquiv_apply
+#check @MappingTorusCohomology.strips_forget
+#print axioms MappingTorusCohomology.strips_forget
+#check @MappingTorusCohomology.unrolling_cuts
+#print axioms MappingTorusCohomology.unrolling_cuts
+#check @MappingTorusCohomology.unrolling_strips
+#print axioms MappingTorusCohomology.unrolling_strips
+#check @MappingTorusCohomology.unrolling_connecting
+#print axioms MappingTorusCohomology.unrolling_connecting
+#check @MappingTorusCohomology.zeroSection
+#print axioms MappingTorusCohomology.zeroSection
+#check @MappingTorusCohomology.unrolling_restriction
+#print axioms MappingTorusCohomology.unrolling_restriction
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` (N06) -/
+
+#check @SingularIntegralCohomology.primitiveKernelHomeomorph
+#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph
+#check @SingularIntegralCohomology.primitiveKernelHomeomorph_val
+#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph_val
+#check @SingularIntegralCohomology.kernelAutomorphism
+#print axioms SingularIntegralCohomology.kernelAutomorphism
+#check @SingularIntegralCohomology.kernelAutomorphism_val
+#print axioms SingularIntegralCohomology.kernelAutomorphism_val
+#check @SingularIntegralCohomology.kernelAutomorphism_det
+#print axioms SingularIntegralCohomology.kernelAutomorphism_det
+#check @SingularIntegralCohomology.primitiveKernel_invariant
+#print axioms SingularIntegralCohomology.primitiveKernel_invariant
+
+/-! ## `Lib.Topology.MappingTorus.RestrictionCohomology` (N06) -/
+
+#check @MappingTorusCohomology.unrolling_natural
+#print axioms MappingTorusCohomology.unrolling_natural
+#check @MappingTorusCohomology.top_unrolling
+#print axioms MappingTorusCohomology.top_unrolling
+
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N07) -/
+
+#check @CyclicIntegralAlgebra.normOnCoinvariants
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants
+#check @CyclicIntegralAlgebra.normOnCoinvariants_mk
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_mk
+#check @CyclicIntegralAlgebra.normOnCoinvariants_quotient
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_quotient
+#check @CyclicIntegralAlgebra.normOnCoinvariants_injective
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_injective
+#check @CyclicIntegralAlgebra.norm_multiple_in_range
+#print axioms CyclicIntegralAlgebra.norm_multiple_in_range
+#check @CyclicIntegralAlgebra.freeExtensionEquiv
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv
+#check @CyclicIntegralAlgebra.freeExtensionEquiv_left
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_left
+#check @CyclicIntegralAlgebra.freeExtensionEquiv_right
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_right
+#check @CyclicIntegralAlgebra.imageIndexEquiv
+#print axioms CyclicIntegralAlgebra.imageIndexEquiv
+#check @CyclicIntegralAlgebra.imageIndexEquiv_vertical
+#print axioms CyclicIntegralAlgebra.imageIndexEquiv_vertical
+#check @CyclicIntegralAlgebra.remove_offset
+#print axioms CyclicIntegralAlgebra.remove_offset
+
+/-! ## Matrices, indices, coordinate tori and the cup unit -/
+
+#check @CyclicIntegralAlgebra.basis_conj
+#print axioms CyclicIntegralAlgebra.basis_conj
+#check @CyclicIntegralAlgebra.basis_conj_sub
+#print axioms CyclicIntegralAlgebra.basis_conj_sub
+#check @CyclicIntegralAlgebra.invariantsEquiv
+#print axioms CyclicIntegralAlgebra.invariantsEquiv
+#check @CyclicIntegralAlgebra.coinvariantsEquiv
+#print axioms CyclicIntegralAlgebra.coinvariantsEquiv
+#check @CyclicIntegralAlgebra.mem_ker_sub_iff
+#print axioms CyclicIntegralAlgebra.mem_ker_sub_iff
+#check @CyclicIntegralAlgebra.pair_coords
+#print axioms CyclicIntegralAlgebra.pair_coords
+#check @CyclicIntegralAlgebra.index_pair
+#print axioms CyclicIntegralAlgebra.index_pair
+#check @CyclicIntegralAlgebra.index_single
+#print axioms CyclicIntegralAlgebra.index_single
+#check @CyclicIntegralAlgebra.line_pair
+#print axioms CyclicIntegralAlgebra.line_pair
+#check @CyclicIntegralAlgebra.span_pair_eq
+#print axioms CyclicIntegralAlgebra.span_pair_eq
+#check @SingularIntegralCohomology.torusMap_comp_apply
+#print axioms SingularIntegralCohomology.torusMap_comp_apply
+#check @SingularIntegralCohomology.character_torusMap
+#print axioms SingularIntegralCohomology.character_torusMap
+#check @SingularIntegralCohomology.orderedCup_one
+#print axioms SingularIntegralCohomology.orderedCup_one
+#check @SingularIntegralCohomology.orderedCup_one_single
+#print axioms SingularIntegralCohomology.orderedCup_one_single
+#check @SingularIntegralCohomology.orderedCup_two_single
+#print axioms SingularIntegralCohomology.orderedCup_two_single
+#check @MappingTorusCohomology.cupProduct_one_right
+#print axioms MappingTorusCohomology.cupProduct_one_right
+
+/-! ## `Lib.Topology.MappingTorus.ImageCohomology` (N07) -/
+
+#check @MappingTorusCohomology.productImage
+#print axioms MappingTorusCohomology.productImage
+#check @MappingTorusCohomology.deckSource
+#print axioms MappingTorusCohomology.deckSource
+#check @MappingTorusCohomology.deckSource_apply
+#print axioms MappingTorusCohomology.deckSource_apply
+#check @MappingTorusCohomology.unrolling_deckSource
+#print axioms MappingTorusCohomology.unrolling_deckSource
+#check @MappingTorusCohomology.productEquiv_deckSource
+#print axioms MappingTorusCohomology.productEquiv_deckSource
+#check @MappingTorusCohomology.image_invariants
+#print axioms MappingTorusCohomology.image_invariants
+#check @MappingTorusCohomology.image_horizontal
+#print axioms MappingTorusCohomology.image_horizontal
+#check @MappingTorusCohomology.image_vertical
+#print axioms MappingTorusCohomology.image_vertical
+#check @MappingTorusCohomology.unrolling_injective
+#print axioms MappingTorusCohomology.unrolling_injective

@@ -1,0 +1,370 @@
+# S1 — Stage 6 receipt: cone points by the Wang sequence
+
+Model: Claude Opus 5.5 (effort high) for N03 onward; N01–N02 by the previous agent of this seat.
+Worktree `/home/goblin/hopf-stage6-simplify-S1`, branch `seat/stage6-simplify-S1`.
+
+Verified before editing (fresh agent, 2026-10-22): `git rev-parse HEAD` = `00b537d5`
+(`00b537d56bab96b9e4296dd2797f50a108b97484`, the N02 commit), `git merge-base HEAD center/native`
+= `62194e219deeffad10e0cfeda9fb4e58e48cec73` (the brief's base head); `sha256sum` of the ledger
+`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md` =
+`dda517b6876f5913f017cebe318b71362b81b9b71142c8a0cdcd9a90fbe6efd5` (the reviewed hash).
+Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-simplify-S1/lake.sh` only.
+
+Signature conformance: for every boundary a scratch probe states each recorded signature as
+`example : ∀ <recorded binders>, <recorded type> := @<name>` in the recorded namespace and shared
+declaration context, plus `rfl` checks of every recorded representation body; it elaborates with
+no error.
+
+## Boundaries
+
+### S1-N01 — retained quotient, splitting and covering square
+
+- reuse-only boundary, no commit; 13 retained declarations checked against the recorded types.
+- focused check: `lake.sh build Center.Native.FinitePointQuotients Center.Native.FinitePointMappingTori`
+  → `Build completed successfully (8821 jobs).`
+- axioms: within `[propext, Classical.choice, Quot.sound]`.
+
+### S1-N02 — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`
+
+- output: `CyclicIntegralAlgebra.positive_nsmul_injective`.
+- commit: `00b537d5`. Audit probe added to `Lib/AxiomAudit.lean` with the N03 commit.
+
+### S1-N03 — `Lib/AlgebraicTopology/SingularCochains/RelativeCup.lean`, `Lib/Topology/MappingTorus/RelativeCohomology.lean` (new modules)
+
+- outputs (31, signatures as recorded, legacy headers): `RelativeSingularCohomology.relativeCupCocycle`,
+  `relativeCupCocycle_lift`, `relativeCup`, `relativeCup_class`, `relativeCup_natural`,
+  `relativeCup_forget`, `relativePullback_homotopy`; `MappingTorusCohomology.cylinder`, `endpoints`,
+  `endpoint`, `endpoint_val`, `endpointsEquiv`, `endpointsEquiv_apply`, `suspension`,
+  `suspension_apply`, `connecting_endpoints`, `cylinder_zero`, `cylinderUnit`, `suspension_cup`,
+  `cylinderMap`, `cylinderMap_endpoints`, `suspension_natural`, `fibre`, `cut`, `cut_apply`,
+  `cut_endpoints`, `cut_bijective`, `cutEquiv`, `mappingTorus_relative_zero`, `fibreHomeomorph`,
+  `fibreHomeomorph_val`.
+- textbook correspondence (P052–P054): the relative cup is the cochain-level cup of a cochain
+  vanishing on `A` with an absolute cochain (front faces of simplices in `A` lie in `A`), descended
+  by the Leibniz formula (P052, Hatcher Lemma 3.6). Homotopy invariance for pairs (P052) is
+  proved through the cylinder: both maps factor through `[0,1] × X`, the projection induces an
+  isomorphism on relative cohomology by the five lemma (`quasiIso_τ₁` on the dual pair sequences),
+  so the two end inclusions agree. P053: the cohomology of `{0,1} × X` is a product
+  (`sum_cohomology_bijective`, from the chain isomorphism of a binary sum), restriction is the
+  diagonal, and exactness gives `S_X` and `H^0(D,E) = 0`; `S_X(v) = ε ∪ pr₂^* v` is the cochain
+  argument of P053 (`pairCoconnecting_cupProduct`: `∂(y ∪ w|_A) = ∂y ∪ w`, via the connecting
+  homomorphism on representatives, `connectingHom_cocycleClass`). P054: the collar `V f` of the
+  fibre retracts onto it (chart `chartV`), the end collars `{t ≠ 1/2}` retract onto the ends
+  (`endpointsCollarEquiv`), excision removes `F` and `E`, and the interiors are homeomorphic by
+  the restriction of `c` (`interiorHomeomorph`); every map is a restriction of `c`.
+- helpers (Lean details, no new mathematics): relative cochains as cochains vanishing on `A`
+  (`relativeCochainOf`, `relativeCochain_ext`), functoriality of relative cohomology
+  (`relativeCohomologyMap_congr/_comp/_id`), the five lemma (`relativeCohomologyMap_bijective`),
+  homotopy equivalences give cochain quasi-isomorphisms, the identity forgetful functor of abelian
+  groups used locally to read `δ` on elements, cup naturality and unit for `cupProduct`.
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.RelativeCup Lib.Topology.MappingTorus.RelativeCohomology`
+  → `Build completed successfully (8799 jobs).`
+- axioms: all 31 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N03)`.
+
+### S1-N04 — `Lib/Topology/MappingTorus/Cohomology.lean` (new module)
+
+- outputs (15, signatures and representation bodies as recorded, legacy header):
+  `MappingTorusCohomology.difference`, `cut_connecting`, `invariants`, `coinvariants`,
+  `restriction`, `connecting`, `wang_exact`, `restriction_zero_injective`, `coinvariantInclusion`,
+  `invariantRestriction`, `wang_shortExact`, `map`, `map_mk`, `connecting_natural`,
+  `restriction_natural`.
+- textbook correspondence (P055): `cut_connecting` is `c^* ∂ v = S_X(f^* v - v)` (naturality of the
+  pair connecting map, the endpoint map `(x ↦ x, x ↦ f x)` of the cut, and `∂(a, b) = S_X(b - a)`);
+  `wang_exact` is the pair sequence of `(M_f, F)` transported through `cutEquiv`, `S_X` and
+  `F ≅ X`; `wang_shortExact` is (W7); naturality from `map ∘ c = c ∘ (id × h)`,
+  `suspension_natural` and the naturality of the pair projection.
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Topology.MappingTorus.Cohomology` → `Build completed successfully (8800 jobs).`
+- axioms: all 15 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N04)`.
+
+### S1-N05 — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`, `Lib/Topology/MappingTorus/UnrollingCohomology.lean` (new module)
+
+- outputs (22, signatures and representation bodies as recorded): `CyclicIntegralAlgebra.powerNorm`
+  (module file, public section); `MappingTorusCohomology.circleProduct`, `timeClass`, `vertical`,
+  `vertical_apply`, `productEquiv`, `productEquiv_symm`, `unrolling`, `unrolling_real`, `norm`,
+  `cuts`, `strip`, `strip_apply`, `strip_endpoints`, `stripsEquiv`, `stripsEquiv_apply`,
+  `strips_forget`, `unrolling_cuts`, `unrolling_strips`, `unrolling_connecting`, `zeroSection`,
+  `unrolling_restriction` (legacy header).
+- textbook correspondence (P056–P057): the strip coordinates (P057, "the proof of P054 with the
+  finitely many cuts") are obtained by identifying `(𝕋 × X, E_m)` with the pair (mapping torus,
+  fibre) of the cyclic shift of `Fin m × X` (`shiftTorusHomeomorph`; its cut is P054) and the
+  cohomology of a finite disjoint union (`finProd_cohomology_bijective`); the relative class with
+  coordinates `(v_j)` is `∑ ε_j ∪ pr^* v_j` (`stripsEquiv_symm_eq`); `forget ε_j = t`
+  (`stripClass_forget`) is P057's evaluation argument: for `X` a point the absolute image of `ε_j`
+  evaluates to `1` on the positive loop, which is the sum of the `m` positively parametrized arcs
+  modulo boundaries, and `ε_j` has relative value `δ_jk` on arc `k` (`cylinderUnit_unitPath`:
+  `ε` evaluates to `1 - 0` on the interval); general `X` by naturality. `unrolling_strips` is
+  `[j + s, x] = [s, f^j x]` with P053's naturality. P056's splitting (`productEquiv`) is the Wang
+  sequence of `f = 1` (`M_1 ≅ 𝕋 × X` by the unrolling with `m = 1`, `J = t ∪ pr^*`), split by the
+  projection.
+- declaration order: `productEquiv` and `productEquiv_symm` are placed after `unrolling_restriction`
+  (their proof uses the unrolling with `m = 1`); every other output follows the recorded order.
+  Signatures, namespaces and the legacy header are unchanged.
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra Lib.Topology.MappingTorus.UnrollingCohomology`
+  → `Build completed successfully (8803 jobs).`
+- axioms: all 22 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N05)`.
+
+### S1-N06 — `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, `Lib/Topology/MappingTorus/RestrictionCohomology.lean` (new module)
+
+- outputs (8, signatures as recorded): `SingularIntegralCohomology.primitiveKernelHomeomorph`,
+  `primitiveKernelHomeomorph_val`, `kernelAutomorphism`, `kernelAutomorphism_val`,
+  `kernelAutomorphism_det`, `primitiveKernel_invariant` (existing legacy file, recorded import
+  `Lib.RepresentationTheory.CyclicIntegralAlgebra` added); `MappingTorusCohomology.unrolling_natural`,
+  `top_unrolling` (new legacy module).
+- textbook correspondence: P061 (the inverse of the kernel torus is the torus map of
+  `x ↦ x - χ(x) v`; on the character kernel `χ_ℝ(y) ∈ ℤ` so the correction is a lattice vector;
+  determinant via `LinearMap.det_eq_det_mul_det` with the identity on `L / ker χ ≅ ℤ`), P058
+  (`unrolling_natural` on representatives), P061a (`H^{k+1}(T^k) = 0`, `H^k(T^k) = ℤ ω`,
+  `g^* ω = det B · ω = ω`, the Wang sequence and `unrolling_connecting`).
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.LatticeTorus Lib.Topology.MappingTorus.RestrictionCohomology`
+  → `Build completed successfully (8807 jobs).`
+- axioms: six outputs `[propext, Classical.choice, Quot.sound]`, `kernelAutomorphism` and
+  `kernelAutomorphism_val` `[propext, Quot.sound]` (within the allowed set).
+- commit: see git log `(S1-N06)`.
+
+### S1-N07 — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`, `Lib/Topology/MappingTorus/ImageCohomology.lean` (new module)
+
+- outputs (20, signatures and the `productImage` body as recorded): `CyclicIntegralAlgebra.normOnCoinvariants`,
+  `normOnCoinvariants_mk`, `normOnCoinvariants_quotient`, `normOnCoinvariants_injective`,
+  `norm_multiple_in_range`, `freeExtensionEquiv`, `freeExtensionEquiv_left`,
+  `freeExtensionEquiv_right`, `imageIndexEquiv`, `imageIndexEquiv_vertical`, `remove_offset`
+  (module file); `MappingTorusCohomology.productImage`, `deckSource`, `deckSource_apply`,
+  `unrolling_deckSource`, `productEquiv_deckSource`, `image_invariants`, `image_horizontal`,
+  `image_vertical`, `unrolling_injective` (new legacy module).
+- textbook correspondence: P059 (`(C - 1)N = N(C - 1) = C^m - 1 = 0`, `[N v] = m[v]`, cancellation
+  of `m`, `N x = m x` on invariants; the free extension splits by a section of `r`, which exists
+  because a free module is projective), P060 (`p D = p`, translation homotopic to the identity so
+  `D^*` acts by `f^* ⊕ f^*`; the horizontal projection is the restriction to the fibre; the
+  vertical intersection and injectivity via (W7) and (W9); (W13) as `imageIndexEquiv`), P062
+  (`remove_offset`).
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra Lib.Topology.MappingTorus.ImageCohomology`
+  → `Build completed successfully (8804 jobs).`
+- axioms: all 20 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N07)`.
+
+### S1-N08 — `Center/Native/FinitePointWang.lean` (new), retained `FinitePointCohomology.lean`, `FinitePointLattices.lean`
+
+- new outputs (signatures as recorded, legacy header, `open Center.Native Center.Native.FinitePoint`):
+  `Center.Native.FinitePoint.Wang.monodromy_period`, `norm_z`, `norm_minus_alpha_z`.
+- retained outputs (unchanged, types checked against the record): `Cohomology.action_one`,
+  `action_two`, `action_zero`, `action_three`; `Lattice.exteriorOne`, `exteriorTwo`,
+  `kernel_exteriorOne`, `kernel_exteriorTwo`, `range_exteriorOne`, `range_exteriorTwo`,
+  `cokernelOne`, `cokernelOne_mk`, `cokernelTwo`, `cokernelTwo_mk`, `norm_1_1`, `norm_1_2`,
+  `norm_2_1`, `norm_2_2`.
+- textbook correspondence (P063–P065): `Bᵢ^{mᵢ} = 1` (`monodromy_apply`), the exterior actions
+  are `Bᵢᵀ` and `∧²Bᵢᵀ` in the coordinate bases, and the signed norms are the recorded norm
+  matrices applied to `z = e_2` and `-α ∪ z = -(u ∪ δ)`.
+- `Center/Native/FinitePointWang.lean` registered in `Center.lean`; probes in `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.FinitePointWang Center.Native.FinitePointCohomology Center.Native.FinitePointLattices`
+  → `Build completed successfully (8830 jobs).`
+- axioms: 19 outputs `[propext, Classical.choice, Quot.sound]`, `exteriorOne`, `exteriorTwo`
+  `[propext, Quot.sound]`.
+- commit: see git log `(S1-N08)`.
+
+### S1-N09 — `Center/Native/FinitePointWang.lean`
+
+- outputs (18, signatures as recorded): `Center.Native.FinitePoint.Wang.unrolling_eq_wang`;
+  `Center.Native.FinitePoint.Cohomology.cohomology_finite_wang`, `cohomology_free_N11`,
+  `cohomology_rank_N11_0` … `_4`, `cohomology_vanishing_N11`, `coverPullback_injective_manifold`,
+  `cohomology_free_N32`, `cohomology_rank_N32_0` … `_4`, `cohomology_vanishing_N32`,
+  `coverPullback_injective_cellular` (the N32 forms are the N11 statements, proved by them).
+- textbook correspondence (P066): (W7) for `Bᵢ` with the free invariants and coinvariants of
+  ranks `1, 1, 1, 1, 0, …` (read off the retained kernel/cokernel data through the coordinate bases,
+  `invariantsEquiv`/`coinvariantsEquiv`); the free extensions split (P059) and give the ranks
+  `1, 2, 2, 2, 1, 0`; the coinvariants are torsion-free, so the norm kernel lies in `(f^* - 1)H`
+  and P060 (`unrolling_injective`, degree zero by the fibre restriction) makes `pᵢ^*` injective;
+  transport through `mappingEquiv` and the covering square.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N09)`.
+
+### S1-N10 — `Center/Native/FinitePointWang.lean`
+
+- outputs (24, signatures and representation bodies as recorded): `Center.Native.FinitePoint.Wang.k`,
+  `d`, `e`, `order_eq_de`, `alphaFibre`, `betaFibre`, `zFibre`, `etaFibre`, `aFibre`, `thetaFibre`,
+  `axis`, `axis_fixed`, `axis_restrictions`, `planeMatrix`, `plane`, `planeKernel`,
+  `planeKernel_val`, `planeAction`, `planeMonodromy`, `planeMonodromy_apply`, `plane_intertwines`,
+  `plane_period`, `plane_det`, `plane_restrictions`.
+- textbook correspondence (P067): `Z₀` is fixed by both matrices with restrictions `0` and `dᵢ z`;
+  `Zᵢ = ker ηᵢ` has the kernel basis (W21) (`ηᵢ` has coefficient `1` at `β`, inverse
+  coordinates `(x₀, -x₂)`), the restricted monodromy is `planeAction` (`P A = B P`, period `mᵢ`,
+  determinant `1`), and the restrictions of `α, β, z, a, θ` are the recorded classes.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 24 outputs within `[propext, Classical.choice, Quot.sound]` (`k`, `d`, `e`:
+  `[propext]`; `planeMatrix`, `planeAction`: `[propext, Quot.sound]`).
+- commit: see git log `(S1-N10)`.
+
+### S1-N11 — `Center/Native/FinitePointWang.lean`
+
+- outputs (8, signatures and representation bodies as recorded): `Center.Native.FinitePoint.Wang.product`,
+  `horizontal`, `cover`, `product_image_zero`, `product_image_one`, `product_image_two`,
+  `product_image_three`, `product_image_four`.
+- textbook correspondence (P068–P070): the images are determined by the invariants, the norm
+  images (W9)/(W19) (`range_unrolling_eq_span`) and one horizontal class without offset in each
+  degree: degree one by the descended character `[s, y] ↦ ηᵢ(y)` (`etaBar`), degrees two and three
+  by restriction to `𝕋 × Z₀` resp. `𝕋 × Zᵢ` (`restrict_mem_range`, (W11)) whose unrolling images
+  are `mᵢ ℤ t z` resp. `mᵢ ℤ t r s` (`top_unrolling`, (W14)), so `mᵢ = dᵢ eᵢ ∣ dᵢ k` gives `eᵢ ∣ k`
+  (the argument of P062); degree four directly by `top_unrolling` on `T³`; degree zero by the unit.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 8 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N11)`.
+
+### S1-N12 — `Center/Native/FinitePointWang.lean`
+
+- outputs (6, signatures as recorded): `Center.Native.FinitePoint.Wang.splitting_marking`,
+  `Center.Native.FinitePoint.Cohomology.image_0`, `image_1`, `image_2`, `image_3`, `image_4`.
+- textbook correspondence (P071): the splitting homeomorphism `T⁴ ≅ 𝕋 × T³` pulls `t` back to
+  `-σᵢ γ` and the fibre classes `pr^* α, pr^* β, pr^* z, pr^* a, pr^* θ` back to the marked
+  classes (`splitting_marking`); the cover square identifies `range (coverPullback i r)` with the
+  pullback of the product image (`range_coverPullback_splitting`), and the five spans of N11 are
+  carried to the recorded spans by `a_three`/`a_four`, `gamma_a`, `theta_zeta`, `gamma_theta`
+  (unit changes of generators, `σᵢ = ±1`).
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 6 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N12)`.
+
+### S1-N13 — `Center/Native/FinitePointWang.lean`
+
+- outputs (18, signatures and the representation body of `imageInvariants` as recorded):
+  `Center.Native.FinitePoint.Cohomology.imageInvariants`, `common_lines`, `index_N18_1`–`index_N18_4`,
+  `line_intersection_N18e`–`line_intersection_N18h`, `index_N35_1`–`index_N35_4`,
+  `line_intersection_N35k`–`line_intersection_N35n` (the N35 names restate the N18 results).
+- textbook correspondence (P072–P074): the common lines are computed in the coordinate bases from
+  the two invariance conditions (`common_line_one`–`common_line_four`); the indices come from the
+  invariant bases `invariantBasis1`–`invariantBasis4` and the N12 spans, the image being
+  `⟨k w₁, s w₁ + w₂⟩` with `(k, s) = (mᵢ, 0)`, `(1, 0)`/`(2, -3)`, `(eᵢ, 0)`, so the quotient is
+  `ℤ/k` through `(a, b) ↦ a - s b` (`index_pair`, `index_single`); the line intersections follow
+  from independence (`line_pair`).
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N13)`.
+
+### S1-N17 — `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean` (reuse only)
+
+- outputs (4, existing declarations reused unchanged): `SingularCohomologyCoverTransfer.uctInjection`,
+  `uct_exact`, `uct_zero`, `evaluation_positive`; each checked against its recorded full type, the
+  module header (legacy, four recorded imports) unchanged.
+- focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer` → `Build completed successfully (8805 jobs).`
+- axioms: all 4 `[propext, Classical.choice, Quot.sound]`.
+- commit: none (reuse-only boundary W17).
+
+## Returns and supplier waits
+
+Returns to Stage 5 or Stages 1–3: none.
+
+The frozen external suppliers (`Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean`, 37
+declarations, and `EquivariantSliceComparison.centralSheafIso`, `centralSheafIso_hom`,
+`sheaf_slice_comparison`) do not exist at this HEAD (the file is absent; no declaration of either
+namespace is present). Hence, per the supplier ruling, these boundaries are not implemented:
+
+- N14 (W14): waiting on supplier Stage 6 (cone-points N42f, N42h, N43c, N43e).
+- N15 (W15): waiting on supplier Stage 6 (cone-points N42h, N43c).
+- N16 (W16): waiting on supplier Stage 6 (cone-points N42h, N43c), through its predecessor N15.
+- N18 (W18): waiting on supplier Stage 6 (cone-points N42h, N43c), through its predecessor N15.
+- N19 (W19): waiting on supplier Stage 6 (cone-points N42a–N42j, N43a–N43e, N44, N46h), directly
+  and through N16, N18.
+
+## Final checks (at the N13 commit plus this receipt)
+
+All through `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+
+- `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9857 jobs).`
+- `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9594 jobs).`
+- axiom audits (`lake env lean` on each audit file, wrapped lists joined), every list within
+  `[propext, Classical.choice, Quot.sound]`, no errors:
+  `Lib.AxiomAudit` 4693 lists (4541 full, 135 `[propext, Quot.sound]`, 16 `[propext]`, 1 `[Quot.sound]`);
+  `Shared.Proof.AxiomAudit` 125; `S6.AxiomAudit` 33; `W4W1.AxiomAudit` 2645 (one
+  `[propext, Classical.choice]`); `Center.Proof.AxiomAudit` 622.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: no `.lean` file under `Lib/` imports `Shared`, `Hopf`, `Center` or `W4W1`; the eight
+  touched FREE modules name no `Center.`/`Hopf.`/`Shared.`/`W4W1.`/`S6.` constant; no
+  `sorry`/`axiom`/`opaque`/`native_decide` in any touched file.
+- closure (`lake env lean --run scripts/closure_count.lean Center.Native.FinitePointWang <c> <prefix>`):
+  for `c` = `Center.Native.FinitePoint.Cohomology.common_lines` (46157 constants),
+  `index_N18_2` (50823), `image_2` (50645): 0 from `Shared.Proof.LCP` and 0 from `Hopf`.
+
+## Review fixes (2026-10-22)
+
+Review: `/home/goblin/s6-notes/review/stage6-simplify-S1-FABLE-REVIEW.md` (verdict MERGEABLE WITH
+FIXES). Findings 1, 2, 3, 5, 6 addressed; 4 and 7–10 need no change in Lean. Model: Claude
+Opus 5.5 (fix agent, finishing an interrupted predecessor's uncommitted edits). Commit `dfaaef5d`
+(code) plus the commit carrying this section.
+
+- **Finding 1 (consumer edges).**
+  - N09 → N07/N02 realized: `unrolling_pullback_injective`
+    (`Center/Native/FinitePointWang.lean:332`) now consumes
+    `CyclicIntegralAlgebra.normOnCoinvariants_injective` and `normOnCoinvariants_mk` (hence
+    `normOnCoinvariants`, `normOnCoinvariants_quotient`, `positive_nsmul_injective`) through the
+    automorphism `monodromyEquiv` (`:203`) with `monodromyEquiv_pow` (`:208`); the inline copies
+    `mk_pow_apply`, `mk_powerNorm` are deleted.
+  - N11 → N07 `remove_offset` realized: the shared lemma `offset_of_dvd` (`:1036`) transports the
+    image to `ℤ × ℤ` by `(a, b) ↦ (a xh, b g)` and applies `CyclicIntegralAlgebra.remove_offset`;
+    `offset_two` (`:1086`) and `offset_three` (`:1114`) supply only the divisibility
+    `dᵢ eᵢ ∣ dᵢ b` from the restriction (helpers `e_pos`, `etaFibre_smul_injective`,
+    `aFibre_smul_injective`, `:1019–1028`). The inline `hce`/`mul_right_cancel₀` cancellations are gone.
+  - **Not realized** (no genuine simplification available without touching frozen statements):
+    N10 → N06: `planeKernel` (`:491`) is still built from the explicit left inverse; the N06
+    outputs `primitiveKernelHomeomorph`, `primitiveKernelHomeomorph_val`, `kernelAutomorphism`,
+    `kernelAutomorphism_val`, `kernelAutomorphism_det`, `primitiveKernel_invariant` remain
+    unconsumed. N11 → N07 (W13): `imageIndexEquiv`, `imageIndexEquiv_vertical`,
+    `norm_multiple_in_range`, `freeExtensionEquiv_left`, `freeExtensionEquiv_right` remain
+    unconsumed (`remove_offset` already does the work of W13 for the two offsets). These eleven
+    outputs are for the coordinator: either retire them from the ledger (review §6 proposals 1/2)
+    or route them in a later seat.
+- **Finding 2 (root namespace / FREE placement).** No declaration of
+  `FinitePointWang.lean` is in the root namespace any more. Moved verbatim to FREE modules (names
+  unchanged, now namespaced, probed in `Lib/AxiomAudit.lean:10923–10956`):
+  `basis_conj`, `basis_conj_sub`, `invariantsEquiv`, `coinvariantsEquiv`, `mem_ker_sub_iff`
+  (`Lib/RepresentationTheory/CyclicIntegralAlgebra.lean:587`, section `Matrices`); `pair_coords`,
+  `index_pair`, `index_single`, `line_pair`, `span_pair_eq` (same file `:647`, section `Indices`);
+  `torusMap_comp_apply`, `character_torusMap`, `orderedCup_one`, `orderedCup_one_single`,
+  `orderedCup_two_single` (`Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean:261–305`,
+  namespace `SingularIntegralCohomology`); `cupProduct_one_right`
+  (`Lib/Topology/MappingTorus/UnrollingCohomology.lean:1129`, namespace `MappingTorusCohomology`).
+  Still in the CHARGED file but namespaced in `Center.Native.FinitePoint.Wang`: `refl_pow`,
+  `characterClass_one_smul_injective`, `topCup_two_smul_injective` (small, left in place).
+- **Finding 3.** `git diff --check 62194e21 HEAD` → clean (no output).
+- **Finding 5.** Deleted: `RelativeCup.lean` `liftedCochain_neg`, `relativeCup_apply`;
+  `RelativeCohomology.lean` `endpointsHomeomorph_inl/_inr`; `UnrollingCohomology.lean`
+  `circleLift_coe`; `FinitePointWang.lean` `torus_coh_subsingleton` (its two users call
+  `torusCoh_subsingleton 3 r` directly). None of them had a user or a ledger record.
+- **Finding 6.** Module docstring of `FinitePointWang.lean:11–33` extended by one paragraph each
+  for ranks/injectivity, invariant subtori, product images, marked images, indices/common lines.
+
+Signature preservation: a textual comparison of every declaration in the seven touched files
+(HEAD `143ba199` vs the fix) reports 0 changed signatures; the removed/added names are exactly the
+helpers above, none of which occurs in the ledger (grep of the ledger, 0 hits each). Ledger
+SHA-256 re-verified `dda517b6…efd5`.
+
+Checks at `dfaaef5d` (all through `lake.sh`, git env triple exported, `taskset -c 12-15`):
+
+- focused: `lake.sh build` of the five touched Lib modules → `Build completed successfully (8806 jobs).`;
+  `lake.sh build Center.Native.FinitePointWang …ImageCohomology …RestrictionCohomology …Cohomology`
+  → `Build completed successfully (8830 jobs).`
+- recorded types: the per-node probes (`example : <recorded type> := @name`, recorded bodies by
+  `rfl`) re-run by `lake.sh env lean`: N01 13, N03 36, N04 20, N05 27, N06 8, N07 21, N08 21,
+  N09 18, N10 37, N11 10, N12 6, N13 19, N17 4 — all exit 0, 0 errors.
+- `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9857 jobs).`
+- `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9594 jobs).`
+- `lake build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit -v` →
+  `Build completed successfully (9838 jobs).`; axiom lines (wrapped lines joined, counted per
+  printed declaration): `Lib/AxiomAudit` 4724, `Shared/Proof/AxiomAudit` 125, `S6/AxiomAudit` 35,
+  `W4W1/AxiomAudit` 2657, `Center/Proof/AxiomAudit` 622; 0 outside
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`, 0 errors.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: 0 `.lean` files under `Lib/` import `Shared|Hopf|Center|W4W1|S6`; 0 under `Shared/`
+  import `Hopf|Center`; 0 under `Center/` import `Hopf`; the touched Lib modules name no
+  `Center.|Hopf.|Shared.|W4W1.|S6.` constant; no `sorry|axiom|opaque|native_decide|admit` in any
+  file touched since `62194e21`.
+- `git diff --check 62194e21 HEAD` → clean.
+- closure (`lake env lean --run scripts/closure_count.lean Center.Native.FinitePointWang <c> <prefix>`):
+  `common_lines` 46157 constants, `index_N18_2` 50828, `image_2` 50676,
+  `coverPullback_injective_manifold` 50626 — each 0 from `Shared.Proof.LCP`, `Hopf`,
+  `Shared.Proof`, `W4W1`.

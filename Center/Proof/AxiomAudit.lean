@@ -102,6 +102,7 @@ import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
+import Center.Native.FinitePointWang
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1415,3 +1416,217 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.pageTwo_zeroThree_equiv_globalSections
 #check @Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
 #print axioms Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
+
+/-! ## `Center.Native.FinitePointWang` (N08) -/
+
+#check @Center.Native.FinitePoint.Wang.monodromy_period
+#print axioms Center.Native.FinitePoint.Wang.monodromy_period
+#check @Center.Native.FinitePoint.Wang.norm_z
+#print axioms Center.Native.FinitePoint.Wang.norm_z
+#check @Center.Native.FinitePoint.Wang.norm_minus_alpha_z
+#print axioms Center.Native.FinitePoint.Wang.norm_minus_alpha_z
+
+/-! ## `Center.Native.FinitePointCohomology` (N08) -/
+
+#check @Center.Native.FinitePoint.Cohomology.action_one
+#print axioms Center.Native.FinitePoint.Cohomology.action_one
+#check @Center.Native.FinitePoint.Cohomology.action_two
+#print axioms Center.Native.FinitePoint.Cohomology.action_two
+#check @Center.Native.FinitePoint.Cohomology.action_zero
+#print axioms Center.Native.FinitePoint.Cohomology.action_zero
+#check @Center.Native.FinitePoint.Cohomology.action_three
+#print axioms Center.Native.FinitePoint.Cohomology.action_three
+
+/-! ## `Center.Native.FinitePointLattices` (N08) -/
+
+#check @Center.Native.FinitePoint.Lattice.exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.exteriorOne
+#check @Center.Native.FinitePoint.Lattice.exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.kernel_exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.kernel_exteriorOne
+#check @Center.Native.FinitePoint.Lattice.kernel_exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.kernel_exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.range_exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.range_exteriorOne
+#check @Center.Native.FinitePoint.Lattice.range_exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.range_exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.cokernelOne
+#print axioms Center.Native.FinitePoint.Lattice.cokernelOne
+#check @Center.Native.FinitePoint.Lattice.cokernelOne_mk
+#print axioms Center.Native.FinitePoint.Lattice.cokernelOne_mk
+#check @Center.Native.FinitePoint.Lattice.cokernelTwo
+#print axioms Center.Native.FinitePoint.Lattice.cokernelTwo
+#check @Center.Native.FinitePoint.Lattice.cokernelTwo_mk
+#print axioms Center.Native.FinitePoint.Lattice.cokernelTwo_mk
+#check @Center.Native.FinitePoint.Lattice.norm_1_1
+#print axioms Center.Native.FinitePoint.Lattice.norm_1_1
+#check @Center.Native.FinitePoint.Lattice.norm_1_2
+#print axioms Center.Native.FinitePoint.Lattice.norm_1_2
+#check @Center.Native.FinitePoint.Lattice.norm_2_1
+#print axioms Center.Native.FinitePoint.Lattice.norm_2_1
+#check @Center.Native.FinitePoint.Lattice.norm_2_2
+#print axioms Center.Native.FinitePoint.Lattice.norm_2_2
+
+/-! ## `Center.Native.FinitePointWang` (N09) -/
+
+#check @Center.Native.FinitePoint.Wang.unrolling_eq_wang
+#print axioms Center.Native.FinitePoint.Wang.unrolling_eq_wang
+#check @Center.Native.FinitePoint.Cohomology.cohomology_finite_wang
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_finite_wang
+#check @Center.Native.FinitePoint.Cohomology.cohomology_free_N11
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_free_N11
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_0
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_0
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_1
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_1
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_2
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_2
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_3
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_3
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_4
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_4
+#check @Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N11
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N11
+#check @Center.Native.FinitePoint.Cohomology.coverPullback_injective_manifold
+#print axioms Center.Native.FinitePoint.Cohomology.coverPullback_injective_manifold
+#check @Center.Native.FinitePoint.Cohomology.cohomology_free_N32
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_free_N32
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_0
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_0
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_1
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_1
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_2
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_2
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_3
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_3
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_4
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_4
+#check @Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N32
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N32
+#check @Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular
+#print axioms Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular
+
+/-! ## `Center.Native.FinitePointWang` (N10) -/
+
+#check @Center.Native.FinitePoint.Wang.k
+#print axioms Center.Native.FinitePoint.Wang.k
+#check @Center.Native.FinitePoint.Wang.d
+#print axioms Center.Native.FinitePoint.Wang.d
+#check @Center.Native.FinitePoint.Wang.e
+#print axioms Center.Native.FinitePoint.Wang.e
+#check @Center.Native.FinitePoint.Wang.order_eq_de
+#print axioms Center.Native.FinitePoint.Wang.order_eq_de
+#check @Center.Native.FinitePoint.Wang.alphaFibre
+#print axioms Center.Native.FinitePoint.Wang.alphaFibre
+#check @Center.Native.FinitePoint.Wang.betaFibre
+#print axioms Center.Native.FinitePoint.Wang.betaFibre
+#check @Center.Native.FinitePoint.Wang.zFibre
+#print axioms Center.Native.FinitePoint.Wang.zFibre
+#check @Center.Native.FinitePoint.Wang.etaFibre
+#print axioms Center.Native.FinitePoint.Wang.etaFibre
+#check @Center.Native.FinitePoint.Wang.aFibre
+#print axioms Center.Native.FinitePoint.Wang.aFibre
+#check @Center.Native.FinitePoint.Wang.thetaFibre
+#print axioms Center.Native.FinitePoint.Wang.thetaFibre
+#check @Center.Native.FinitePoint.Wang.axis
+#print axioms Center.Native.FinitePoint.Wang.axis
+#check @Center.Native.FinitePoint.Wang.axis_fixed
+#print axioms Center.Native.FinitePoint.Wang.axis_fixed
+#check @Center.Native.FinitePoint.Wang.axis_restrictions
+#print axioms Center.Native.FinitePoint.Wang.axis_restrictions
+#check @Center.Native.FinitePoint.Wang.planeMatrix
+#print axioms Center.Native.FinitePoint.Wang.planeMatrix
+#check @Center.Native.FinitePoint.Wang.plane
+#print axioms Center.Native.FinitePoint.Wang.plane
+#check @Center.Native.FinitePoint.Wang.planeKernel
+#print axioms Center.Native.FinitePoint.Wang.planeKernel
+#check @Center.Native.FinitePoint.Wang.planeKernel_val
+#print axioms Center.Native.FinitePoint.Wang.planeKernel_val
+#check @Center.Native.FinitePoint.Wang.planeAction
+#print axioms Center.Native.FinitePoint.Wang.planeAction
+#check @Center.Native.FinitePoint.Wang.planeMonodromy
+#print axioms Center.Native.FinitePoint.Wang.planeMonodromy
+#check @Center.Native.FinitePoint.Wang.planeMonodromy_apply
+#print axioms Center.Native.FinitePoint.Wang.planeMonodromy_apply
+#check @Center.Native.FinitePoint.Wang.plane_intertwines
+#print axioms Center.Native.FinitePoint.Wang.plane_intertwines
+#check @Center.Native.FinitePoint.Wang.plane_period
+#print axioms Center.Native.FinitePoint.Wang.plane_period
+#check @Center.Native.FinitePoint.Wang.plane_det
+#print axioms Center.Native.FinitePoint.Wang.plane_det
+#check @Center.Native.FinitePoint.Wang.plane_restrictions
+#print axioms Center.Native.FinitePoint.Wang.plane_restrictions
+
+/-! ## `Center.Native.FinitePointWang` (N11) -/
+
+#check @Center.Native.FinitePoint.Wang.product
+#print axioms Center.Native.FinitePoint.Wang.product
+#check @Center.Native.FinitePoint.Wang.horizontal
+#print axioms Center.Native.FinitePoint.Wang.horizontal
+#check @Center.Native.FinitePoint.Wang.cover
+#print axioms Center.Native.FinitePoint.Wang.cover
+#check @Center.Native.FinitePoint.Wang.product_image_zero
+#print axioms Center.Native.FinitePoint.Wang.product_image_zero
+#check @Center.Native.FinitePoint.Wang.product_image_one
+#print axioms Center.Native.FinitePoint.Wang.product_image_one
+#check @Center.Native.FinitePoint.Wang.product_image_two
+#print axioms Center.Native.FinitePoint.Wang.product_image_two
+#check @Center.Native.FinitePoint.Wang.product_image_three
+#print axioms Center.Native.FinitePoint.Wang.product_image_three
+#check @Center.Native.FinitePoint.Wang.product_image_four
+#print axioms Center.Native.FinitePoint.Wang.product_image_four
+
+/-! ## `Center.Native.FinitePointWang` (N12) -/
+
+#check @Center.Native.FinitePoint.Wang.splitting_marking
+#print axioms Center.Native.FinitePoint.Wang.splitting_marking
+#check @Center.Native.FinitePoint.Cohomology.image_0
+#print axioms Center.Native.FinitePoint.Cohomology.image_0
+#check @Center.Native.FinitePoint.Cohomology.image_1
+#print axioms Center.Native.FinitePoint.Cohomology.image_1
+#check @Center.Native.FinitePoint.Cohomology.image_2
+#print axioms Center.Native.FinitePoint.Cohomology.image_2
+#check @Center.Native.FinitePoint.Cohomology.image_3
+#print axioms Center.Native.FinitePoint.Cohomology.image_3
+#check @Center.Native.FinitePoint.Cohomology.image_4
+#print axioms Center.Native.FinitePoint.Cohomology.image_4
+
+/-! ## `Center.Native.FinitePointWang` (N13) -/
+
+#check @Center.Native.FinitePoint.Cohomology.imageInvariants
+#print axioms Center.Native.FinitePoint.Cohomology.imageInvariants
+#check @Center.Native.FinitePoint.Cohomology.common_lines
+#print axioms Center.Native.FinitePoint.Cohomology.common_lines
+#check @Center.Native.FinitePoint.Cohomology.index_N18_1
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_1
+#check @Center.Native.FinitePoint.Cohomology.index_N18_2
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_2
+#check @Center.Native.FinitePoint.Cohomology.index_N18_3
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_3
+#check @Center.Native.FinitePoint.Cohomology.index_N18_4
+#print axioms Center.Native.FinitePoint.Cohomology.index_N18_4
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18e
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18e
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18f
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18f
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18g
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18g
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N18h
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N18h
+#check @Center.Native.FinitePoint.Cohomology.index_N35_1
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_1
+#check @Center.Native.FinitePoint.Cohomology.index_N35_2
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_2
+#check @Center.Native.FinitePoint.Cohomology.index_N35_3
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_3
+#check @Center.Native.FinitePoint.Cohomology.index_N35_4
+#print axioms Center.Native.FinitePoint.Cohomology.index_N35_4
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35k
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35k
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35l
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35l
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35m
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35m
+#check @Center.Native.FinitePoint.Cohomology.line_intersection_N35n
+#print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35n

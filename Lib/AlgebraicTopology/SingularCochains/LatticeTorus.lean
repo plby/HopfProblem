@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Lib.RepresentationTheory.CyclicIntegralAlgebra
 
 /-!
 # Affine torus maps and intrinsic lattice tori
@@ -12,6 +13,10 @@ Affine maps `x ↦ Lx + [a]` of tori are homotopic to their linear parts, so the
 is natural for them as well.  For a finite free lattice `Λ` the torus `T_Λ = (ℝ ⊗ Λ)/Λ` carries
 the intrinsic marking `Λ*(Hom(Λ, ℤ)) ≅ H*(T_Λ; ℤ)` by the characters `χ_ξ`, contravariant in
 lattice maps through the dual map.
+
+For a surjective character `χ : L → ℤ` the torus of `ker χ` is the kernel of the circle character
+of `χ` (split `L = ker χ ⊕ ℤ v` with `χ v = 1`), and an automorphism `B` with `χ B = χ`
+restricts to `ker χ` with the same determinant.
 -/
 
 noncomputable section
@@ -251,6 +256,54 @@ theorem latticeCoordinates_apply (x : latticeTorus Λ) :
 
 end Coordinates
 
+/-! ## Matrix maps and characters of the coordinate torus -/
+
+section CoordinateTorus
+
+/-- Matrix maps of coordinate tori compose by the matrix product. -/
+theorem torusMap_comp_apply {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (B : Matrix (Fin n) (Fin r) ℤ)
+    (x : Fin r → AddCircle (1 : ℝ)) : torusMap A (torusMap B x) = torusMap (A * B) x := by
+  change PeriodTorusHigherHomology.torusMatrixMap A (PeriodTorusHigherHomology.torusMatrixMap B x) =
+    PeriodTorusHigherHomology.torusMatrixMap (A * B) x
+  rw [PeriodTorusHigherHomology.torusMatrixMap_mul]
+  rfl
+
+/-- The character `v` after the matrix map `L` is the character `Lᵀ v`. -/
+theorem character_torusMap {n : ℕ} (v : Fin n → ℤ) (L : Matrix (Fin n) (Fin n) ℤ)
+    (x : Fin n → AddCircle (1 : ℝ)) :
+    character v (torusMap L x) = character (L.transpose *ᵥ v) x := by
+  change ∑ j, v j • (∑ l, L j l • x l) = ∑ l, (L.transpose *ᵥ v) l • x l
+  simp only [Finset.smul_sum, smul_smul, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Finset.sum_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_comm]
+
+/-- The ordered cup product of one character class is that class. -/
+theorem orderedCup_one (n : ℕ) (v : Fin 1 → (Fin n → ℤ)) :
+    orderedCup n 1 v = characterClass n (v 0) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 1
+  rw [orderedCup_total]
+  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
+
+/-- The top class of the circle is the class of the coordinate character. -/
+theorem orderedCup_one_single :
+    orderedCup 1 1 (fun j => Pi.single j 1) = characterClass 1 ![1] := by
+  rw [orderedCup_one]
+  congr 1
+  decide
+
+/-- The top class of `T²` is the cup product of the two coordinate classes. -/
+theorem orderedCup_two_single :
+    orderedCup 2 2 (fun j => Pi.single j 1) =
+      cup (torus 2) 1 1 (characterClass 2 ![1,0]) (characterClass 2 ![0,1]) := by
+  rw [orderedCup_two]
+  have h0 : (Pi.single 0 1 : Fin 2 → ℤ) = ![1,0] := by decide
+  have h1 : (Pi.single 1 1 : Fin 2 → ℤ) = ![0,1] := by decide
+  rw [h0, h1]
+
+end CoordinateTorus
+
 theorem latticeCoordinates_tmul {Λ : Type} [AddCommGroup Λ] {n : ℕ}
     (b : Module.Basis (Fin n) ℤ Λ) (r : ℝ) (l : Λ) (j : Fin n) :
     latticeCoordinates b (QuotientAddGroup.mk (r ⊗ₜ[ℤ] l)) j =
@@ -454,6 +507,154 @@ theorem latticeGradedMarking_natural {Λ Λ' : Type} [AddCommGroup Λ] [AddCommG
     refine congrArg List.ofFn (funext fun j => ?_)
     exact ExteriorAlgebra.map_apply_ι _ _
   exact LinearMap.congr_fun key x
+
+/-! ## Primitive kernel tori -/
+
+section PrimitiveKernel
+
+variable {L : Type} [AddCommGroup L]
+
+theorem latticeTorusMap_comp_apply {Λ Λ' Λ'' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    [AddCommGroup Λ''] (f : Λ →ₗ[ℤ] Λ') (g : Λ' →ₗ[ℤ] Λ'') (x : latticeTorus Λ) :
+    latticeTorusMap g (latticeTorusMap f x) = latticeTorusMap (g ∘ₗ f) x := by
+  obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+  change QuotientAddGroup.mk ((g.baseChange ℝ) ((f.baseChange ℝ) y)) =
+    QuotientAddGroup.mk ((g ∘ₗ f).baseChange ℝ y)
+  rw [LinearMap.baseChange_comp]
+  rfl
+
+theorem latticeTorusMap_id_apply {Λ : Type} [AddCommGroup Λ] (x : latticeTorus Λ) :
+    latticeTorusMap (LinearMap.id : Λ →ₗ[ℤ] Λ) x = x := by
+  obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+  change QuotientAddGroup.mk ((LinearMap.id.baseChange ℝ) y) = _
+  rw [LinearMap.baseChange_id]
+  rfl
+
+theorem latticeCharacter_latticeTorusMap {Λ Λ' : Type} [AddCommGroup Λ] [AddCommGroup Λ']
+    (f : Λ →ₗ[ℤ] Λ') (ξ : Module.Dual ℤ Λ') (x : latticeTorus Λ) :
+    latticeCharacter ξ (latticeTorusMap f x) = latticeCharacter (ξ ∘ₗ f) x := by
+  have h := congrArg (fun F : latticeTorus Λ ⟶ circle => F x) (latticeTorusMap_character f ξ)
+  exact h
+
+/-- The projection `x ↦ x - χ(x) v` onto `ker χ` for `χ v = 1`. -/
+def kernelProjection (χ : L →ₗ[ℤ] ℤ) (v : L) (hv : χ v = 1) : L →ₗ[ℤ] LinearMap.ker χ :=
+  LinearMap.codRestrict (LinearMap.ker χ) (LinearMap.id - (LinearMap.toSpanSingleton ℤ L v) ∘ₗ χ)
+    (fun x => by
+      rw [LinearMap.mem_ker, LinearMap.sub_apply, map_sub, LinearMap.comp_apply,
+        LinearMap.toSpanSingleton_apply, map_zsmul, hv, LinearMap.id_apply, smul_eq_mul, mul_one,
+        sub_self])
+
+theorem kernelProjection_subtype (χ : L →ₗ[ℤ] ℤ) (v : L) (hv : χ v = 1) :
+    kernelProjection χ v hv ∘ₗ (LinearMap.ker χ).subtype = LinearMap.id := by
+  ext ⟨x, hx⟩
+  rw [LinearMap.mem_ker] at hx
+  simp [kernelProjection, hx]
+
+theorem baseChange_kernelProjection (χ : L →ₗ[ℤ] ℤ) (v : L) (hv : χ v = 1) (y : LatticeReal L) :
+    ((LinearMap.ker χ).subtype ∘ₗ kernelProjection χ v hv).baseChange ℝ y =
+      y - (latticeFunctional χ y) • ((1 : ℝ) ⊗ₜ[ℤ] v) := by
+  induction y using TensorProduct.induction_on with
+  | zero => simp
+  | tmul r l =>
+    rw [LinearMap.baseChange_tmul, latticeFunctional_tmul]
+    simp only [kernelProjection, LinearMap.comp_apply, Submodule.subtype_apply,
+      LinearMap.codRestrict_apply, LinearMap.sub_apply, LinearMap.id_apply,
+      LinearMap.toSpanSingleton_apply, TensorProduct.tmul_sub, TensorProduct.tmul_smul,
+      TensorProduct.smul_tmul']
+    congr 1
+    rw [smul_eq_mul, mul_one, zsmul_eq_mul, mul_comm]
+  | add y y' hy hy' => rw [map_add, hy, hy', map_add, add_smul]; abel
+
+/-- The torus of `ker χ` is the kernel of the circle character of a surjective `χ`. -/
+def primitiveKernelHomeomorph {L : Type} [AddCommGroup L] [Module.Free ℤ L] [Module.Finite ℤ L]
+    (χ : L →ₗ[ℤ] ℤ) (hχ : Function.Surjective χ) :
+    latticeTorus (LinearMap.ker χ) ≃ₜ {x : latticeTorus L | latticeCharacter χ x = 0} where
+  toFun x := ⟨latticeTorusMap (LinearMap.ker χ).subtype x, by
+    change latticeCharacter χ (latticeTorusMap (LinearMap.ker χ).subtype x) = 0
+    rw [latticeCharacter_latticeTorusMap]
+    have h0 : χ ∘ₗ (LinearMap.ker χ).subtype = 0 := by
+      ext ⟨y, hy⟩
+      exact hy
+    rw [h0]
+    obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective x
+    change (((latticeFunctional 0 y : ℝ)) : AddCircle (1 : ℝ)) = 0
+    simp [latticeFunctional]⟩
+  invFun z := latticeTorusMap (kernelProjection χ (Classical.choose (hχ 1))
+    (Classical.choose_spec (hχ 1))) z.1
+  left_inv x := by
+    simp only
+    rw [latticeTorusMap_comp_apply, kernelProjection_subtype, latticeTorusMap_id_apply]
+  right_inv := by
+    rintro ⟨z, hz⟩
+    apply Subtype.ext
+    simp only
+    rw [latticeTorusMap_comp_apply]
+    obtain ⟨y, rfl⟩ := QuotientAddGroup.mk_surjective z
+    change latticeCharacter χ (QuotientAddGroup.mk y) = 0 at hz
+    change (((latticeFunctional χ y : ℝ)) : AddCircle (1 : ℝ)) = 0 at hz
+    obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hz
+    change QuotientAddGroup.mk (((LinearMap.ker χ).subtype ∘ₗ kernelProjection χ _ _).baseChange ℝ y) =
+      QuotientAddGroup.mk y
+    rw [baseChange_kernelProjection, ← hn, QuotientAddGroup.eq_iff_sub_mem, sub_sub_cancel_left]
+    refine ⟨-(n • Classical.choose (hχ 1)), ?_⟩
+    change (1 : ℝ) ⊗ₜ[ℤ] (-(n • Classical.choose (hχ 1))) =
+      -((n • (1 : ℝ)) • ((1 : ℝ) ⊗ₜ[ℤ] Classical.choose (hχ 1)))
+    rw [TensorProduct.tmul_neg, TensorProduct.tmul_smul, TensorProduct.smul_tmul',
+      TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+  continuous_toFun := (latticeTorusMap (LinearMap.ker χ).subtype).hom.continuous.subtype_mk _
+  continuous_invFun := (latticeTorusMap _).hom.continuous.comp continuous_subtype_val
+
+theorem primitiveKernelHomeomorph_val {L : Type} [AddCommGroup L] [Module.Free ℤ L] [Module.Finite ℤ L]
+    (χ : L →ₗ[ℤ] ℤ) (hχ : Function.Surjective χ) (x : latticeTorus (LinearMap.ker χ)) :
+    (primitiveKernelHomeomorph χ hχ x).val = latticeTorusMap (LinearMap.ker χ).subtype x :=
+  rfl
+
+theorem mem_ker_of_comp_eq (χ : L →ₗ[ℤ] ℤ) (B : L →ₗ[ℤ] L) (hB : χ.comp B = χ) (x : L)
+    (hx : x ∈ LinearMap.ker χ) : B x ∈ LinearMap.ker χ := by
+  rw [LinearMap.mem_ker] at hx ⊢
+  rw [← LinearMap.comp_apply, hB, hx]
+
+/-- The restriction to `ker χ` of an automorphism `B` with `χ B = χ`. -/
+def kernelAutomorphism {L : Type} [AddCommGroup L] (χ : L →ₗ[ℤ] ℤ)
+    (B : L ≃ₗ[ℤ] L) (hB : χ.comp B.toLinearMap = χ) : LinearMap.ker χ ≃ₗ[ℤ] LinearMap.ker χ :=
+  have hB' : χ.comp B.symm.toLinearMap = χ := by
+    ext x
+    have := LinearMap.congr_fun hB (B.symm x)
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    exact this.symm
+  LinearEquiv.ofLinearMap (B.toLinearMap.restrict (mem_ker_of_comp_eq χ _ hB))
+    (B.symm.toLinearMap.restrict (mem_ker_of_comp_eq χ _ hB'))
+    (by ext x; simp) (by ext x; simp)
+
+theorem kernelAutomorphism_val {L : Type} [AddCommGroup L] (χ : L →ₗ[ℤ] ℤ)
+    (B : L ≃ₗ[ℤ] L) (hB : χ.comp B.toLinearMap = χ) (x : LinearMap.ker χ) :
+    (kernelAutomorphism χ B hB x).val = B x.val :=
+  rfl
+
+theorem kernelAutomorphism_det {L : Type} [AddCommGroup L] [Module.Free ℤ L] [Module.Finite ℤ L]
+    (χ : L →ₗ[ℤ] ℤ) (hχ : Function.Surjective χ) (B : L ≃ₗ[ℤ] L) (hB : χ.comp B.toLinearMap = χ) :
+    LinearMap.det (kernelAutomorphism χ B hB).toLinearMap = LinearMap.det B.toLinearMap := by
+  have : Module.Free ℤ (L ⧸ LinearMap.ker χ) :=
+    Module.Free.of_equiv (χ.quotKerEquivOfSurjective hχ).symm
+  have hle : LinearMap.ker χ ≤ (LinearMap.ker χ).comap B.toLinearMap :=
+    fun x hx => mem_ker_of_comp_eq χ _ hB x hx
+  rw [LinearMap.det_eq_det_mul_det (LinearMap.ker χ) B.toLinearMap hle]
+  have hQ : (LinearMap.ker χ).mapQ (LinearMap.ker χ) B.toLinearMap hle = LinearMap.id := by
+    ext x
+    simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.mkQ_apply, Submodule.mapQ_apply,
+      LinearMap.id_comp]
+    apply (Submodule.Quotient.eq _).mpr
+    rw [LinearMap.mem_ker, map_sub, ← LinearMap.comp_apply, hB, sub_self]
+  rw [hQ, LinearMap.det_id, mul_one]
+  rfl
+
+theorem primitiveKernel_invariant {L : Type} [AddCommGroup L] (χ : L →ₗ[ℤ] ℤ)
+    (B : L ≃ₗ[ℤ] L) (hB : χ.comp B.toLinearMap = χ) (x : latticeTorus L)
+    (hx : latticeCharacter χ x = 0) : latticeCharacter χ (latticeTorusMap B.toLinearMap x) = 0 := by
+  rw [latticeCharacter_latticeTorusMap, hB, hx]
+
+end PrimitiveKernel
 
 end SingularIntegralCohomology
 

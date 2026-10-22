@@ -1,0 +1,78 @@
+# S1 — Stage 6 progress (cone points by the Wang sequence)
+
+Branch `seat/stage6-simplify-S1` from `center/native @ 62194e21`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_CONE_POINTS_WANG_LEDGER.md`, SHA-256
+`dda517b6876f5913f017cebe318b71362b81b9b71142c8a0cdcd9a90fbe6efd5` (verified). Brief
+`/home/goblin/seats/stage6-simplify-S1/SEAT.md`. Lake only through
+`/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
+
+## Done
+
+- N01 (W01): reuse-only boundary, no commit (retained declarations checked against the recorded
+  types; focused check green).
+- N02 (W02): `CyclicIntegralAlgebra.positive_nsmul_injective`. Commit `00b537d5`.
+- N03 (W03): new modules `Lib/AlgebraicTopology/SingularCochains/RelativeCup.lean` (relative cup
+  product, naturality, forgetting, homotopy invariance of relative cohomology via the cylinder and
+  the five lemma) and `Lib/Topology/MappingTorus/RelativeCohomology.lean` (cohomology of a binary
+  sum, the ends of the cylinder, the suspension isomorphism, `ε ∪ pr₂^*`, naturality, the
+  connecting homomorphism on representatives, the collar retraction, excision of the fibre and
+  `cut_bijective`). Both registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`. Commit: see
+  git log `(S1-N03)`.
+
+- N04 (W04): new module `Lib/Topology/MappingTorus/Cohomology.lean` (the cohomological Wang
+  sequence and its naturality). Commit: see git log `(S1-N04)`.
+
+- N05 (W05): `CyclicIntegralAlgebra.powerNorm` and new module
+  `Lib/Topology/MappingTorus/UnrollingCohomology.lean` (strips, unrolling, product splitting).
+  Commit: see git log `(S1-N05)`.
+
+- N06 (W06): primitive kernel tori in `LatticeTorus.lean`, new module
+  `Lib/Topology/MappingTorus/RestrictionCohomology.lean`. Commit: see git log `(S1-N06)`.
+
+- N07 (W07): norm/extension/image algebra in `CyclicIntegralAlgebra.lean`, new module
+  `Lib/Topology/MappingTorus/ImageCohomology.lean`. Commit: see git log `(S1-N07)`.
+
+- N08 (W08): new CHARGED module `Center/Native/FinitePointWang.lean` (monodromy period, signed
+  norms); retained exterior data checked. Commit: see git log `(S1-N08)`.
+
+- N09 (W09): cohomology of the quotients, ranks, injectivity of the cover pullback, in
+  `Center/Native/FinitePointWang.lean`. Commit: see git log `(S1-N09)`.
+
+- N10 (W10): the two invariant subtori, in `Center/Native/FinitePointWang.lean`. Commit: see git
+  log `(S1-N10)`.
+
+- N11 (W11): the product-coordinate images, in `Center/Native/FinitePointWang.lean`. Commit: see
+  git log `(S1-N11)`.
+
+- N12 (W12): marked images and signed transport, in `Center/Native/FinitePointWang.lean`. Commit:
+  see git log `(S1-N12)`.
+
+- N13 (W13): invariant bases, indices and common lines, in `Center/Native/FinitePointWang.lean`.
+  Commit: see git log `(S1-N13)`.
+
+- N17 (W17): reuse-only, the four `SingularCohomologyCoverTransfer` declarations checked; no commit.
+
+- Review fixes (2026-10-22, review `stage6-simplify-S1-FABLE-REVIEW.md`, findings 1, 2, 3, 5, 6):
+  commit `dfaaef5d` (code) and the receipt commit; details in the receipt section "Review fixes".
+  Unrealized consumer edges (N06 six outputs; N07 `imageIndexEquiv`, `imageIndexEquiv_vertical`,
+  `norm_multiple_in_range`, `freeExtensionEquiv_left/_right`) are recorded there for the
+  coordinator.
+
+## Next
+
+N14, N15, N16, N18, N19 once the cone-point supplier implementations (N42a–j, N43a–e, N44, N46h:
+`Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` and the three
+`EquivariantSliceComparison` declarations) are present at HEAD; nothing else remains.
+
+Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
+<node> <imports>` turns the ledger's signature blocks into `example : ∀ binders, type := @name`
+checks (and `rfl` checks of recorded bodies); `mkax.py <node>` lists the outputs with their
+files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
+
+## Blocked
+
+- N14: waiting on supplier Stage 6 (cone-points N42f, N42h, N43c, N43e).
+- N15: waiting on supplier Stage 6 (cone-points N42h, N43c).
+- N16, N18: waiting on supplier Stage 6 (cone-points N42h, N43c), through N15.
+- N19: waiting on supplier Stage 6 (cone-points N42a–N42j, N43a–N43e, N44, N46h).
