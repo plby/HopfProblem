@@ -9753,6 +9753,30 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.normalized_marking_periodChart
 
 
+/-! ## `Lib.Geometry.Complex.PeriodFamily` -/
+#check @ComplexGeometry.vectorAtlas
+#print axioms ComplexGeometry.vectorAtlas
+#check @ComplexGeometry.fibreAtlas
+#print axioms ComplexGeometry.fibreAtlas
+#check @ComplexGeometry.fibreJ
+#print axioms ComplexGeometry.fibreJ
+#check @ComplexGeometry.vectorAtlas_chart
+#print axioms ComplexGeometry.vectorAtlas_chart
+#check @ComplexGeometry.vectorAtlas_real_compatible
+#print axioms ComplexGeometry.vectorAtlas_real_compatible
+#check @ComplexGeometry.vector_projection
+#print axioms ComplexGeometry.vector_projection
+#check @ComplexGeometry.vector_sections_fibres
+#print axioms ComplexGeometry.vector_sections_fibres
+#check @ComplexGeometry.split_derivative
+#print axioms ComplexGeometry.split_derivative
+#check @ComplexGeometry.vectorAtlas_unique
+#print axioms ComplexGeometry.vectorAtlas_unique
+#check @ComplexGeometry.fibreJ_smooth
+#print axioms ComplexGeometry.fibreJ_smooth
+
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul

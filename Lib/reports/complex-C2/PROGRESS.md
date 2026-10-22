@@ -92,9 +92,33 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8710 jobs).` Axioms: all 19 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N04)`.
 
+- C2-N05 — `Lib/Geometry/Complex/PeriodFamily.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 10 recorded outputs (`vectorAtlas`, `fibreAtlas`, `fibreJ`,
+  `vectorAtlas_chart`, `vectorAtlas_real_compatible`, `vector_projection`,
+  `vector_sections_fibres`, `split_derivative`, `vectorAtlas_unique`, `fibreJ_smooth`).
+  Helpers: `contMDiffAt_hol_of_chartRep`, `contDiffOn_hol_chartRep`,
+  `contDiffAt_chartRep_of_contMDiffAt_hol`, `contDiffAt_chartRep_of_contMDiffAt_real`,
+  `differentiableAt_complex_of_I`, `fderiv_split_apply` (partial derivatives: holomorphic in the
+  base variable and, through `χ : V ≅ F` sending `J` to `i`, in the fibre variable ⇒ the real
+  derivative intertwines `(i, J)` with `i`), `contDiffOn_trans_of_split` (two charts read
+  through one real chart, both intertwining the same `S` with `i`, have holomorphic
+  transition; complex `C^1` from complex-linear real `C^1` derivative via the
+  `restrictScalars` isometry), `periodChart_trans_contDiffOn`, `vectorCharts`,
+  `vectorCharts_isManifold`, `fibreChart` (+ `_source/_apply/_symm_apply`),
+  `QuotientFrame.matrix_embed_fibreJ`, `periodChart_mem_maximalAtlas`, `baseChartAt_holOn`,
+  `atlas_real_isManifold`, `realProductCharts_isManifold`, `real_chartRep_contDiffAt`,
+  `chart_split_intertwine`, `hol_id_of_split`. Uniqueness is symmetric: `hol_id_of_split`
+  applied to `(c, vectorAtlas P)` and `(vectorAtlas P, c)`; the projection hypothesis `hp` of
+  `vectorAtlas_unique` is not needed. The C1 modules `Atlas`/`Real` are not imported (the
+  recorded import frontier is `PeriodChart` only); the two chart-representation lemmas needed
+  are re-proved locally.
+  Focused check `lake.sh build Lib.Geometry.Complex.PeriodFamily` →
+  `Build completed successfully (8711 jobs).` Axioms: all 10 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N05)`.
+
 ## In progress
 
-- C2-N05 — `Lib/Geometry/Complex/PeriodFamily.lean` (ledger record at line 639).
+- none
 
 ## Next
 
