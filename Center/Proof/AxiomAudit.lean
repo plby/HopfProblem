@@ -1403,3 +1403,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CharacterSection.pullback_transfer_regularFibreClass
 #check @Center.Native.CharacterSection.nearbyStalkUnit_finiteLift
 #print axioms Center.Native.CharacterSection.nearbyStalkUnit_finiteLift
+#check @Center.Native.CharacterSection.finiteLift_three
+#print axioms Center.Native.CharacterSection.finiteLift_three

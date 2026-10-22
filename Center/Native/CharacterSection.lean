@@ -281,6 +281,12 @@ theorem nearbyStalkUnit_finiteLift (i : Fin 2) (F : FiniteComparison i) :
   rw [F.square, map_nsmul, AddSubgroup.coe_nsmul, F.section_eq, finiteLift,
     AddEquiv.apply_symm_apply, pullback_transfer_regularFibreClass i F]
 
+/-- The lift at the order-three point: `u_{z₁}(a₁) = 3 s̄_{z₁}`. -/
+theorem finiteLift_three (F : FiniteComparison 0) :
+    nearbyStalkUnit regularOpen (DirectImage 0 2) (finiteValue 0) (finiteLift 0 F) =
+      3 • nearbyGerm (finiteValue 0) :=
+  nearbyStalkUnit_finiteLift 0 F
+
 end CharacterSection
 
 end Center.Native
