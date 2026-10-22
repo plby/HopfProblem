@@ -15,7 +15,16 @@ not retire (it retires only `FamilyCarrier.lowerTransfer_iff` / `w3_of_lowerTran
 ## Done
 
 - N01 (B01): `Center.Native.p_ne_zero` added to `Center/Native/EulerClass.lean`; the other four
-  outputs exist unchanged. Commit: see git log `(S2-N01)`.
+  outputs exist unchanged. Commit `aced87b9`.
+- N02 (B02): new FREE module `Lib/AlgebraicTopology/FundamentalGroup/CyclicQuotient.lean`,
+  registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`. Commit: git log `(S2-N02)`.
+- N03 (B03): `Center.Native.toric_simplyConnected_iff` in `Center/Native/ToricClosed.lean`.
+  Commit: git log `(S2-N03)`.
+- N04 (B04): `Center.Native.native_w1_iff_of_homology` in `W4W1/NativeCircuit.lean`;
+  `Center.CarrierData.w1_of_simplyConnected` exists unchanged. Commit: git log `(S2-N04)`.
+- N05 (B04): `Center.CarrierData.circuit_of_zero_condition`,
+  `Center.CarrierData.simplyConnected_and_iff_zero` in `W4W1/CarrierCircuit.lean`.
+  Commit: git log `(S2-N05)`.
 
 ## In progress
 
@@ -23,8 +32,11 @@ not retire (it retires only `FamilyCarrier.lowerTransfer_iff` / `w3_of_lowerTran
 
 ## Next
 
-- N02 (B02): new FREE module `Lib/AlgebraicTopology/FundamentalGroup/CyclicQuotient.lean`,
-  register in `Lib.lean`, probe in `Lib/AxiomAudit.lean`.
+- N06 (B05): new module `Center/Native/RawLowerPage.lean` (imports
+  `Center.Native.ClosedCenterData`, `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`),
+  register in `Center.lean`, probe in `Center/Proof/AxiomAudit.lean`; then N07, N08 in the same
+  file; N09, N11 (N10 is reuse only), N12 (`RawW2` there, the two circuit theorems in
+  `W4W1/NativeCircuit.lean`, which then imports `Center.Native.RawLowerPage`), N13.
 
 ## Blocked / returns / supplier waits
 
