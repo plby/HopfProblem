@@ -11842,6 +11842,16 @@ is an evidence command rather than library content.
 #print axioms Topology.InwardPush.BoundaryChart
 #check @Topology.InwardPush.BoundaryChart.mk
 #print axioms Topology.InwardPush.BoundaryChart.mk
+#check @Topology.InwardPush.BoundaryChart.n
+#print axioms Topology.InwardPush.BoundaryChart.n
+#check @Topology.InwardPush.BoundaryChart.k
+#print axioms Topology.InwardPush.BoundaryChart.k
+#check @Topology.InwardPush.BoundaryChart.k_pos
+#print axioms Topology.InwardPush.BoundaryChart.k_pos
+#check @Topology.InwardPush.BoundaryChart.k_le
+#print axioms Topology.InwardPush.BoundaryChart.k_le
+#check @Topology.InwardPush.BoundaryChart.chart
+#print axioms Topology.InwardPush.BoundaryChart.chart
 #check @Topology.InwardPush.BoundaryChart.interior_iff
 #print axioms Topology.InwardPush.BoundaryChart.interior_iff
 #check @Topology.InwardPush.exists_supported_push
@@ -11898,3 +11908,9 @@ is an evidence command rather than library content.
 
 #check @SingularIntegralCohomology.orderedCup_evaluation_coordinates
 #print axioms SingularIntegralCohomology.orderedCup_evaluation_coordinates
+#check @SingularIntegralCohomology.coefficientCochainEquiv_cupCochain
+#print axioms SingularIntegralCohomology.coefficientCochainEquiv_cupCochain
+#check @SingularIntegralCohomology.coefficientPullback_cup
+#print axioms SingularIntegralCohomology.coefficientPullback_cup
+#check @SingularIntegralCohomology.orderedCup_top_period
+#print axioms SingularIntegralCohomology.orderedCup_top_period

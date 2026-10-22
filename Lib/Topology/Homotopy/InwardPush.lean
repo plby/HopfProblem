@@ -358,8 +358,6 @@ section Compose
 
 variable {P : Type u} [TopologicalSpace P]
 
-private lemma composeAt_nil (s : unitInterval) (x : P) : composeAt [] s x = x := rfl
-
 private lemma composeAt_cons (f : C(unitInterval × P, P)) (L : List C(unitInterval × P, P))
     (s : unitInterval) (x : P) : composeAt (f :: L) s x = composeAt L s (f (s, x)) := rfl
 
