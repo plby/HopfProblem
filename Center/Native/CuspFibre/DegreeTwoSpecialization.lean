@@ -102,8 +102,8 @@ private theorem pullback_inverse [ModelHypotheses] (hCF2 : CollapseFormula) (x :
   funext i
   fin_cases i <;> simp [h5, h4]
 
-/-- Under the collapse formula the pullback is injective in degree two, with image the
-monodromy invariants. -/
+/-- Under the collapse formula the pullback is injective in degree two and onto the monodromy
+invariants. -/
 theorem collapse_pullback_two_range [ModelHypotheses] (hCF2 : CollapseFormula) :
     Function.Injective (Hpull collapse 2) ∧
     (∀ x : Invariants 2, ∃ a : Hco W 2, torusExteriorCoordinates 2 (Hpull collapse 2 a)=x.val) := by

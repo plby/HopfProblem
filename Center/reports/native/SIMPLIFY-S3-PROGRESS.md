@@ -74,7 +74,7 @@ this table and the committed state.
 | F1 receipt deviations (extra import N17; unused hypotheses N03/N04/N05/N06; route changes N09/N10/N12/N22/N23) | done | receipt "Deviations" section; dead hypotheses stay in the signatures (Stage-5 matter) |
 | F3 receipt: N07 homeomorphism is Lib's, `hexagon_balance_unique` unconsumed; HEAD `#check` certificates for the eleven consumed landed helpers | done | receipt "N07 realization" item and "Type certificates" subsection (verbatim `lake.sh env lean` output) |
 | F8 CollapseFormula.lean section header without seat/node label | done | `/-! ## The collapse formula hypothesis and its reductions -/` |
-| F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | pending | |
+| F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | done | docstring of `collapse_pullback_two_range` |
 | F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | pending | |
 | F6 `equalDisplacementHomotopic_prod` via Mathlib `Homotopy.prodMap` | pending | |
 | F9 delete private `composeAt_nil`; audit probes for `BoundaryChart.{n,k,k_pos,k_le,chart}` and the three reuse-only N21 names | pending | |
