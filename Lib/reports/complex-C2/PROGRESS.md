@@ -124,13 +124,29 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8711 jobs).` Axioms: all 3 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N06)`.
 
+- C2-N07 — `Lib/Geometry/Complex/PeriodQuotient.lean` (new; imports `PeriodBasics` and the C1
+  module `Lib.Geometry.Complex.Quotient` as recorded; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 6 recorded outputs (`quotientAtlas`, `quotientAtlas_charts` (rfl),
+  `quotient_locally_biholomorphic`, `quotient_hol_iff`, `quotientAtlas_unique`,
+  `free_quotient_topology`). Suppliers used: `ComplexManifold.quotient_isManifold`,
+  `ComplexManifold.holomorphic_quotient_iff`, `CoveringQuotient.contMDiff_project`,
+  `CoveringQuotient.localInverse_holomorphic`, `CoveringQuotient.project_localInverse`,
+  `isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul`,
+  `MulAction.isOpenQuotientMap_quotientMk`. Helper: `holAt_of_eventuallyEq_comp` (composition
+  and local congruence of holomorphic maps for explicitly named charted spaces — use it when
+  two structures with the same model live on one type). `quotientAtlas_unique`: the second
+  direction is `quotient_hol_iff` applied to `id`; the first is `id = q ∘ L_x` near `q x`.
+  Focused check `lake.sh build Lib.Geometry.Complex.PeriodQuotient` →
+  `Build completed successfully (8713 jobs).` Axioms: all 6 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N07)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N07 — ledger record at line 798.
+- C2-N08 — ledger record at line 871.
 
 ## Blocked
 

@@ -9782,6 +9782,22 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.constant_section_coordinates
 
 
+/-! ## `Lib.Geometry.Complex.PeriodQuotient` -/
+#check @ComplexGeometry.quotientAtlas
+#print axioms ComplexGeometry.quotientAtlas
+#check @ComplexGeometry.quotientAtlas_charts
+#print axioms ComplexGeometry.quotientAtlas_charts
+#check @ComplexGeometry.quotient_locally_biholomorphic
+#print axioms ComplexGeometry.quotient_locally_biholomorphic
+#check @ComplexGeometry.quotient_hol_iff
+#print axioms ComplexGeometry.quotient_hol_iff
+#check @ComplexGeometry.quotientAtlas_unique
+#print axioms ComplexGeometry.quotientAtlas_unique
+#check @ComplexGeometry.free_quotient_topology
+#print axioms ComplexGeometry.free_quotient_topology
+
+
+
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
