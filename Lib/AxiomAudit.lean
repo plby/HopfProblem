@@ -9603,6 +9603,60 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.holomorphic_real_smooth
 
 
+/-! ## `Lib.Geometry.Complex.PeriodPlane` -/
+
+#check @ComplexGeometry.RealForm
+#print axioms ComplexGeometry.RealForm
+#check @ComplexGeometry.RealForm.mk
+#print axioms ComplexGeometry.RealForm.mk
+#check @ComplexGeometry.RealForm.embed
+#print axioms ComplexGeometry.RealForm.embed
+#check @ComplexGeometry.RealForm.re
+#print axioms ComplexGeometry.RealForm.re
+#check @ComplexGeometry.RealForm.im
+#print axioms ComplexGeometry.RealForm.im
+#check @ComplexGeometry.RealForm.re_embed
+#print axioms ComplexGeometry.RealForm.re_embed
+#check @ComplexGeometry.RealForm.im_embed
+#print axioms ComplexGeometry.RealForm.im_embed
+#check @ComplexGeometry.RealForm.re_I_embed
+#print axioms ComplexGeometry.RealForm.re_I_embed
+#check @ComplexGeometry.RealForm.im_I_embed
+#print axioms ComplexGeometry.RealForm.im_I_embed
+#check @ComplexGeometry.RealForm.decompose
+#print axioms ComplexGeometry.RealForm.decompose
+#check @ComplexGeometry.conjugate
+#print axioms ComplexGeometry.conjugate
+#check @ComplexGeometry.mem_conjugate
+#print axioms ComplexGeometry.mem_conjugate
+#check @ComplexGeometry.ComplexStructure
+#print axioms ComplexGeometry.ComplexStructure
+#check @ComplexGeometry.negativePlane
+#print axioms ComplexGeometry.negativePlane
+#check @ComplexGeometry.mem_negativePlane
+#print axioms ComplexGeometry.mem_negativePlane
+#check @ComplexGeometry.planeComplexStructureEquiv
+#print axioms ComplexGeometry.planeComplexStructureEquiv
+#check @ComplexGeometry.negativePlane_equiv
+#print axioms ComplexGeometry.negativePlane_equiv
+#check @ComplexGeometry.realQuotientEquiv
+#print axioms ComplexGeometry.realQuotientEquiv
+#check @ComplexGeometry.realQuotientEquiv_apply
+#print axioms ComplexGeometry.realQuotientEquiv_apply
+#check @ComplexGeometry.quotient_intertwines
+#print axioms ComplexGeometry.quotient_intertwines
+#check @ComplexGeometry.plane_half_dimension
+#print axioms ComplexGeometry.plane_half_dimension
+#check @ComplexGeometry.graphPlane
+#print axioms ComplexGeometry.graphPlane
+#check @ComplexGeometry.graphPlane_mem
+#print axioms ComplexGeometry.graphPlane_mem
+#check @ComplexGeometry.graphPlane_unique
+#print axioms ComplexGeometry.graphPlane_unique
+#check @ComplexGeometry.period_graph_open
+#print axioms ComplexGeometry.period_graph_open
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
