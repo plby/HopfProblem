@@ -108,6 +108,7 @@ import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.CollapseCoordinates
 import Center.Native.CuspFibre.CollapseSeparation
+import Center.Native.CuspFibre.CollapseEdges
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1715,3 +1716,41 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.doubleSphere_inclusion_embedding
 #check @Geometry.Toric.A2.doubleSphere_inclusion_poles_ne
 #print axioms Geometry.Toric.A2.doubleSphere_inclusion_poles_ne
+
+/-! ## `Center.Native.CuspFibre.CollapseEdges` -/
+#check @Geometry.Toric.A2.collapseCharacterRow
+#print axioms Geometry.Toric.A2.collapseCharacterRow
+#check @Geometry.Toric.A2.collapseCharacter
+#print axioms Geometry.Toric.A2.collapseCharacter
+#check @Geometry.Toric.A2.collapseCharacter_row
+#print axioms Geometry.Toric.A2.collapseCharacter_row
+#check @Geometry.Toric.A2.collapseSide
+#print axioms Geometry.Toric.A2.collapseSide
+#check @Geometry.Toric.A2.collapseBaseEdge
+#print axioms Geometry.Toric.A2.collapseBaseEdge
+#check @Geometry.Toric.A2.collapseBaseLift
+#print axioms Geometry.Toric.A2.collapseBaseLift
+#check @Geometry.Toric.A2.collapseSide_coordinates
+#print axioms Geometry.Toric.A2.collapseSide_coordinates
+#check @Geometry.Toric.A2.collapseBaseLift_projection
+#print axioms Geometry.Toric.A2.collapseBaseLift_projection
+#check @Geometry.Toric.A2.collapseBaseLift_zero
+#print axioms Geometry.Toric.A2.collapseBaseLift_zero
+#check @Geometry.Toric.A2.collapseBaseLift_one
+#print axioms Geometry.Toric.A2.collapseBaseLift_one
+#check @Geometry.Toric.A2.collapseBaseEdge_endpoints
+#print axioms Geometry.Toric.A2.collapseBaseEdge_endpoints
+#check @Geometry.Toric.A2.collapseBaseLift_marking
+#print axioms Geometry.Toric.A2.collapseBaseLift_marking
+#check @Geometry.Toric.A2.collapse_edge_character
+#print axioms Geometry.Toric.A2.collapse_edge_character
+#check @Geometry.Toric.A2.collapse_edge_loop
+#print axioms Geometry.Toric.A2.collapse_edge_loop
+#check @Geometry.Toric.A2.collapseGraph
+#print axioms Geometry.Toric.A2.collapseGraph
+#check @Geometry.Toric.A2.collapseGraphVertex
+#print axioms Geometry.Toric.A2.collapseGraphVertex
+#check @Geometry.Toric.A2.collapseGraphEdge
+#print axioms Geometry.Toric.A2.collapseGraphEdge
+#check @Geometry.Toric.A2.collapseGraph_isFiniteGraph
+#print axioms Geometry.Toric.A2.collapseGraph_isFiniteGraph

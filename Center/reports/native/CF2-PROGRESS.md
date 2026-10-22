@@ -17,16 +17,17 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-04 | N04 | `999546d3` | `Lib/AlgebraicTopology/SingularHomology/Relative/Disconnected.lean` (module) |
 | CF2-05 | N05 | `f95529cb` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` (legacy); 30 outputs, types compared with the ledger block (all match); extra import `Lib.AlgebraicTopology.SingularHomology.Relative.Support` (FREE Lib, relative-cycle classes) |
 | CF2-06 | N06 | `2c2ea0a8` | `Lib/AlgebraicTopology/SingularHomology/GraphCylinder.lean` (legacy); 4 outputs, types match the ledger; extra import `Relative.Support`; `mixed_cycle` does not use `hgraph`, `hvertex`, `hsphere`, `hdistinct` (frozen statement kept; `linter.unusedVariables` silenced for it) |
-| CF2-07 | N07 | see `git log` (feat(Center): separation of the double locus) | `Center/Native/CuspFibre/CollapseSeparation.lean`; 7 outputs, types match; helper `pair_discrete` |
+| CF2-07 | N07 | `2b4a4bca` | `Center/Native/CuspFibre/CollapseSeparation.lean`; 7 outputs, types match; helper `pair_discrete` |
+| CF2-08 | N08 | see `git log` (feat(Center): the edges of the theta graph) | `Center/Native/CuspFibre/CollapseEdges.lean`; 18 outputs, types match; helpers for the side ratio, the torus action on the first three boundary curves and edge injectivity |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-08 (N08).
+CF2-09 (N09).
 
 ## Next
 
- N08, N09, N10, N11, N12, N14, N15 in this order.
+N09, N10, N11, N12, N14, N15 in this order.
 
 ## Tooling (scratch, not committed)
 
