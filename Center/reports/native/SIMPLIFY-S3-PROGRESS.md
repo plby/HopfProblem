@@ -31,15 +31,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP10 | N10 | `b01fc317` | new CHARGED file `Center/Native/CuspFibre/BoundaryLift.lean` (registered, probed): lift pasted over the N09 cells (`LocallyFinite.continuous`), agreement by `hexInv_deck`; `positiveBoundaryParam` = `homeoOfEquivCompactToT2` of `z ↦ collapse(productF(z,0))` (injective by `collapse_strata`, surjective through `fibrePoint` and `collapse_polar`) |
 | IP11 | N11 | `33de841f` | new CHARGED file `Center/Native/CuspFibre/PositiveLogarithms.lean` (registered, probed): torus coordinates of positive points are real positive (`charValue_positive`); chart descended along the covering restricted to the interior (quotient map by `IsCoveringMap.isQuotientMap`) and its inverse along `ℝ² × (0,ε) → T_L × (0,ε)` with `IsQuotientMap.lift` |
 | IP12 | N12 | `c7f65353` | new CHARGED file `Center/Native/CuspFibre/InwardPush.lean` (registered, probed): push from N03 `compact_boundary_push` on `Positive` with `V = {depth < ε}`; lift by `liftHomotopy` from `boundaryLift`, displacement by N04 (local `MulAction`s of `Multiplicative L`); straight line by N05 on `ℝ² ⧸ ℤ²` (ZSpan of `Pi.basisFun`) transported to `T_B`; three homotopies chained on `T_B × T_L` and transported by `productF` |
-| IP13 | N13 | (this commit) | existing file `Center/Native/CuspFibre/Collapse.lean` (append-only; added import of `Center.Native.CuspFibre.InwardPush`): N12 transported by `nativeCapEquiv`; model marking = native collar at angle 0 via `native_marking`, `isotopy 0 = 0`, `collarTorus_toTorus`; full-cap version uses the tube of radius `(r+1)/2` (the bound hypothesis is not needed) |
+| IP13 | N13 | `6db0bce7` | existing file `Center/Native/CuspFibre/Collapse.lean` (append-only; added import of `Center.Native.CuspFibre.InwardPush`): N12 transported by `nativeCapEquiv`; model marking = native collar at angle 0 via `native_marking`, `isotopy 0 = 0`, `collarTorus_toTorus`; full-cap version uses the tube of radius `(r+1)/2` (the bound hypothesis is not needed) |
+| IP14 | N14 | (this commit) | new CHARGED file `Center/Native/CuspFibre/InwardSpecialization.lean` (registered, probed): `R_ε ∘ i_ε = id` by `fixes`; N12 composed with `R_ε`; N01 `homologyMap_eq_of_homotopy` and `pullback_comp`; monodromy from `marking_circuit_homotopic` at `ε = bound`, `r = bound/2` |
 
 ## In progress
 
-N14 (`Center/Native/CuspFibre/InwardSpecialization.lean`).
+N15 (`Lib/LinearAlgebra/FreeModule/SplitSurjection.lean`, FREE).
 
 ## Next
 
-N15 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+N16 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 

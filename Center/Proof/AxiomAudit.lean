@@ -111,6 +111,7 @@ import Center.Native.CuspFibre.BoundaryLift
 import Center.Native.CuspFibre.PositiveLogarithms
 import Center.Native.CuspFibre.InwardPush
 import Center.Native.CuspFibre.Collapse
+import Center.Native.CuspFibre.InwardSpecialization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1814,3 +1815,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.native_marked_homotopy
 #check @Center.Native.CuspFibre.native_marked_tube_homotopy
 #print axioms Center.Native.CuspFibre.native_marked_tube_homotopy
+
+/-! ## `Center.Native.CuspFibre.InwardSpecialization` -/
+#check @Geometry.Toric.A2.specialization_eq_collapse
+#print axioms Geometry.Toric.A2.specialization_eq_collapse
+#check @Geometry.Toric.A2.specialization_shrink
+#print axioms Geometry.Toric.A2.specialization_shrink
+#check @Geometry.Toric.A2.collapse_monodromy_fixed
+#print axioms Geometry.Toric.A2.collapse_monodromy_fixed
