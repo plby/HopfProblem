@@ -173,6 +173,8 @@ import Lib.Geometry.Manifold.Morse.Existence.RegularLocus
 import Lib.Geometry.Manifold.SmoothApproximation
 import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.ChartedSpace.Transport
+import Lib.Geometry.Complex.Cusp.Minimum
+import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing
@@ -187,6 +189,7 @@ import Lib.AlgebraicTopology.FundamentalGroup.CyclicQuotient
 import Lib.Topology.Homotopy.HandleRetraction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.Topology.Homotopy.ConvexContraction
+import Lib.Topology.MappingTorus.TranslationDefect
 import Lib.Topology.MappingTorus.Basic
 import Lib.Geometry.Manifold.Morse.SublevelSets
 import Lib.Geometry.Manifold.Morse.Index

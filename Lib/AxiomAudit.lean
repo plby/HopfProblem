@@ -10716,3 +10716,100 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.exists_nonzero_multiple_extension
 #check @SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
 #print axioms SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+
+
+/-! ## Cyclic holomorphic descent -/
+
+#check @ComplexGeometry.cyclic_character_descent
+#print axioms ComplexGeometry.cyclic_character_descent
+#check @ComplexGeometry.cyclicLineNorm
+#print axioms ComplexGeometry.cyclicLineNorm
+#check @ComplexGeometry.cyclic_line_eigenframe
+#print axioms ComplexGeometry.cyclic_line_eigenframe
+#check @ComplexGeometry.cyclicAffineMap
+#print axioms ComplexGeometry.cyclicAffineMap
+#check @ComplexGeometry.cyclic_affine_invariant_section
+#print axioms ComplexGeometry.cyclic_affine_invariant_section
+
+/-! ## Imaginary parts of quadratic quotients -/
+
+#check @ComplexGeometry.imaginary_square_div
+#print axioms ComplexGeometry.imaginary_square_div
+
+
+/-! ## Minima on punctured compact spaces -/
+
+#check @ComplexGeometry.minimum_of_divergence
+#print axioms ComplexGeometry.minimum_of_divergence
+
+
+/-! ## Integral defects of mapping-torus translations -/
+
+#check @ComplexGeometry.latticeLinearHomeomorph
+#print axioms ComplexGeometry.latticeLinearHomeomorph
+#check @ComplexGeometry.latticeLinearHomeomorph_mk
+#print axioms ComplexGeometry.latticeLinearHomeomorph_mk
+#check @ComplexGeometry.affineLatticeHomeomorph
+#print axioms ComplexGeometry.affineLatticeHomeomorph
+#check @ComplexGeometry.AffineMappingTorus
+#print axioms ComplexGeometry.AffineMappingTorus
+#check @ComplexGeometry.affineMappingTorusTopology
+#print axioms ComplexGeometry.affineMappingTorusTopology
+#check @ComplexGeometry.affineMappingTorusMk
+#print axioms ComplexGeometry.affineMappingTorusMk
+#check @ComplexGeometry.affineMappingTorusMk_shift
+#print axioms ComplexGeometry.affineMappingTorusMk_shift
+#check @ComplexGeometry.TranslationSection
+#print axioms ComplexGeometry.TranslationSection
+#check @ComplexGeometry.TranslationLift
+#print axioms ComplexGeometry.TranslationLift
+#check @ComplexGeometry.translationLift_exists
+#print axioms ComplexGeometry.translationLift_exists
+#check @ComplexGeometry.latticeDifference
+#print axioms ComplexGeometry.latticeDifference
+#check @ComplexGeometry.TranslationCoinvariants
+#print axioms ComplexGeometry.TranslationCoinvariants
+#check @ComplexGeometry.translationDefect
+#print axioms ComplexGeometry.translationDefect
+#check @ComplexGeometry.translationDefect_constant
+#print axioms ComplexGeometry.translationDefect_constant
+#check @ComplexGeometry.translationDefect_change_lift
+#print axioms ComplexGeometry.translationDefect_change_lift
+#check @ComplexGeometry.translationClass
+#print axioms ComplexGeometry.translationClass
+#check @ComplexGeometry.translationClass_of_lift
+#print axioms ComplexGeometry.translationClass_of_lift
+#check @ComplexGeometry.translationHomeomorph
+#print axioms ComplexGeometry.translationHomeomorph
+#check @ComplexGeometry.translationHomeomorph_mk
+#print axioms ComplexGeometry.translationHomeomorph_mk
+#check @ComplexGeometry.TranslationIsotopy
+#print axioms ComplexGeometry.TranslationIsotopy
+#check @ComplexGeometry.zeroTranslation
+#print axioms ComplexGeometry.zeroTranslation
+#check @ComplexGeometry.translationClass_isotopy_iff
+#print axioms ComplexGeometry.translationClass_isotopy_iff
+#check @ComplexGeometry.translationClass_zero_iff
+#print axioms ComplexGeometry.translationClass_zero_iff
+#check @ComplexGeometry.translationClass_surjective
+#print axioms ComplexGeometry.translationClass_surjective
+#check @ComplexGeometry.translation_isotopy_explicit
+#print axioms ComplexGeometry.translation_isotopy_explicit
+#check @ComplexGeometry.translation_family_lift
+#print axioms ComplexGeometry.translation_family_lift
+#check @ComplexGeometry.translation_family_zero_iff
+#print axioms ComplexGeometry.translation_family_zero_iff
+#check @ComplexGeometry.translation_family_isotopy
+#print axioms ComplexGeometry.translation_family_isotopy
+#check @ComplexGeometry.TranslationSection.mk
+#print axioms ComplexGeometry.TranslationSection.mk
+#check @ComplexGeometry.TranslationSection.value
+#print axioms ComplexGeometry.TranslationSection.value
+#check @ComplexGeometry.TranslationSection.covariance
+#print axioms ComplexGeometry.TranslationSection.covariance
+#check @ComplexGeometry.TranslationLift.mk
+#print axioms ComplexGeometry.TranslationLift.mk
+#check @ComplexGeometry.TranslationLift.value
+#print axioms ComplexGeometry.TranslationLift.value
+#check @ComplexGeometry.TranslationLift.projects
+#print axioms ComplexGeometry.TranslationLift.projects
