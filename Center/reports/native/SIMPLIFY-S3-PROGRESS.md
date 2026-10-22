@@ -43,15 +43,15 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP22 | N22 | `edf6c561` | new CHARGED file `Center/Native/CuspFibre/CupSpecialization.lean` (registered, probed): exterior coordinates of ordered character products from `wedgeTwo_period`/`wedgeThree_period`/`orderedCup_top_period` (via `torusExteriorCoordinates_evaluation` and `coefficientNormalization_evaluation`); cup naturality `coefficientPullback_cup`; `cup (orderedCup v) (orderedCup w) = orderedCup (Fin.append v w)` in the total ring; bijectivity onto invariants by N15 on a two- resp. one-coordinate projection (`mem_invariants_three`). N19 is not used (N15 suffices) |
 | IP23 | N23 | `ab0511bf` | new CHARGED file `Center/Native/CuspFibre/CupSections.lean` (registered, probed): definitions verbatim from the record; unit pairings from N22's pullbacks through `coefficientEquiv_pullback`/`coefficientNormalization_evaluation`/`torusExteriorCoordinates_evaluation`; sections and bases from N20 `unit_pairing_section` (ranks from `fibreHomologyCoordinates 3/4`); `zsmul` vs module smul bridged by `int_smul_eq_zsmul` |
 | IP24 | N24 | `5ad7a32d` | same file `CupSections.lean` (added the recorded imports `CollapseMatrix`, `HomologySurjectivity`): degree 1 by `baseSection = collapse ∘ baseIncl` and N16; degree 2 by CF2 and `collapseMatrix_section`; degrees 3/4 by N23 |
-| IP25 | N25 | (this commit) | new CHARGED file `Center/Native/CuspFibre/IntegralSpecialization.lean` (registered, probed): degree-zero values via cocycle representatives (`zeroCochainEvaluate_pullback`, `evaluation_cocycleClass` on point classes); monodromy by evaluation naturality and `coordinateH1_matrix_natural`/`coordinateTorusH2/H3Coordinates_matrix`, top degree by `MappingTorusCohomology.pullback_topClass` (added import `Lib.Topology.MappingTorus.RestrictionCohomology`); specialization iso from N16/N18/N22 plus new degree-0/1 bijectivity; native part by `nativeFibreEquiv` and the model/native monodromy equality (`T0 = T₀`) |
+| IP25 | N25 | `3206c8fd` | new CHARGED file `Center/Native/CuspFibre/IntegralSpecialization.lean` (registered, probed): degree-zero values via cocycle representatives (`zeroCochainEvaluate_pullback`, `evaluation_cocycleClass` on point classes); monodromy by evaluation naturality and `coordinateH1_matrix_natural`/`coordinateTorusH2/H3Coordinates_matrix`, top degree by `MappingTorusCohomology.pullback_topClass` (added import `Lib.Topology.MappingTorus.RestrictionCohomology`); specialization iso from N16/N18/N22 plus new degree-0/1 bijectivity; native part by `nativeFibreEquiv` and the model/native monodromy equality (`T0 = T₀`) |
 
 ## In progress
 
-(all boundaries done; final checks and receipt)
+None: all 25 boundaries done; final checks run and recorded in `SIMPLIFY-S3-STAGE6.md`.
 
 ## Next
 
-(none after N25). Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+Nothing left for this seat (coordinator: merge). Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 
