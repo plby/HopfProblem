@@ -50,8 +50,8 @@ C1 exact checks will precede any consumption; no C1 declaration has yet been con
 | C3-N21 | Blocked by C3 N09, N17, N18, N19, N20, N07, N11, N15. |
 | C3-N22 | Blocked by C3 N11, N18, N21, N07. |
 | C3-N23 | Blocked by C3 N10, N11, N13, N17, N22, N07, N15, N18. |
-| C3-N24 | Complete; commit introducing `ComplexGeometry.imaginary_square_div`. |
-| C3-N25 | Available; not yet implemented. |
+| C3-N24 | Complete; commit `b6f35046`. |
+| C3-N25 | Complete; commit introducing `Cusp/Minimum.lean`. |
 | C3-N26 | Blocked by C3 N13, N17, N22, N23, N24, N25, N07, N15. |
 | C3-N27 | Blocked by C3 N01, N13, N17, N22, N23, N26, N12, N14, N16. |
 | C3-N28 | Blocked by C3 N04, N05, N06, N14, N15, N27, N07, N17, N26. |
@@ -109,4 +109,20 @@ Pending focused checks, axiom checks and final standard gates.
   `Build completed successfully (8707 jobs).` Existing file warnings are unchanged.
 - Separate importing axiom probe: exit 0;
   `'ComplexGeometry.imaginary_square_div' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- Commit: `b6f35046`.
+
+## C3-N25 — Compact minimum and constant shift
+
+- Destination: `Lib/Geometry/Complex/Cusp/Minimum.lean`; exact recorded import and narrow legacy context.
+- Output: `ComplexGeometry.minimum_of_divergence`, with the recorded signature.
+- Proof: choose a point outside D and use its value as the divergence threshold. The resulting
+  neighborhood already excludes that point by strict inequality. Its compact complement has a
+  minimum by the extreme-value theorem, and every point in the neighborhood has a larger value.
+  Evaluating a constant shift at the minimum gives the exact positivity criterion in P030a.
+- `hD` and `hDn` are redundant for this proof; their recorded binders remain unchanged.
+- Registered in `Lib.lean`; public output probed in `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Minimum` — exit 0,
+  `Build completed successfully (1865 jobs).`
+- Separate importing axiom probe: exit 0;
+  `'ComplexGeometry.minimum_of_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - Commit: this boundary's commit; concrete hash recorded in the next receipt update.

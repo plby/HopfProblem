@@ -10,8 +10,11 @@ Full receipt: `COMPLEX-C3-STAGE6.md` beside this file.
 C3-N10 — all five outputs; commit `41b9cdea`.
 Focused build: `Build completed successfully (8706 jobs).`
 
-C3-N24 — `ComplexGeometry.imaginary_square_div`; commit adding that declaration.
+C3-N24 — `ComplexGeometry.imaginary_square_div`; commit `b6f35046`.
 Focused build: `Build completed successfully (8707 jobs).` Axioms within the permitted three.
+
+C3-N25 — `ComplexGeometry.minimum_of_divergence`; commit introducing `Cusp/Minimum.lean`.
+Focused build: `Build completed successfully (1865 jobs).` Axioms within the permitted three.
 
 ## In progress
 
@@ -20,7 +23,7 @@ None. N10 passed the separate importing axiom probe: all five outputs within
 
 ## Next
 
-Next independent boundary: N25, then N42. Commit each complete,
+Next independent boundary: N42. Commit each complete,
 focused-build/axiom-green boundary immediately. Register new modules and audit all public names.
 Run the standard gates and report missing charged-output closure probes explicitly.
 

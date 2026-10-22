@@ -10735,3 +10735,9 @@ is an evidence command rather than library content.
 
 #check @ComplexGeometry.imaginary_square_div
 #print axioms ComplexGeometry.imaginary_square_div
+
+
+/-! ## Minima on punctured compact spaces -/
+
+#check @ComplexGeometry.minimum_of_divergence
+#print axioms ComplexGeometry.minimum_of_divergence
