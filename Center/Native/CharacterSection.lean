@@ -364,6 +364,22 @@ theorem exists_globalSection_of_localLifts
   refine ⟨σ, ?_, hne⟩
   rw [hσ, hprod]
 
+/-! ## The literal page term `E₂^{0,3}` and the global sections -/
+
+/-- `E₂^{0,3}(0) ≅ H⁰(B, R³f_*ℤ) ≅ Γ(B, R³f_*ℤ)`: the literal page term of the zero member is
+the group of global sections of `R³f_*ℤ`. -/
+def _root_.Center.Native.pageTwo_zeroThree_equiv_globalSections :
+    toricCuspCap.PageTwoTerm 0 0 3 ≃+ (DirectImage 0 2).presheaf.obj (op ⊤) :=
+  (toricCuspCap.pageTwoTermEquivLeray 0 0 3).toAddEquiv.trans
+    (TopCat.SheafH1.h0GlobalIso (DirectImage 0 2)).addCommGroupIsoToAddEquiv
+
+/-- A nonzero global section of `R³f_*ℤ` makes the literal page term `E₂^{0,3}(0)` nontrivial. -/
+theorem _root_.Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
+    (σ : (DirectImage 0 2).presheaf.obj (op ⊤)) (hσ : σ ≠ 0) :
+    Nontrivial (toricCuspCap.PageTwoTerm 0 0 3) :=
+  ⟨⟨pageTwo_zeroThree_equiv_globalSections.symm σ, 0, fun h =>
+    hσ (by simpa using congrArg pageTwo_zeroThree_equiv_globalSections h)⟩⟩
+
 end CharacterSection
 
 end Center.Native
