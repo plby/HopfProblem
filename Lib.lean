@@ -183,6 +183,7 @@ import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroupoid.SimplyConnectedSphere
+import Lib.AlgebraicTopology.FundamentalGroup.CyclicQuotient
 import Lib.Topology.Homotopy.HandleRetraction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.Topology.Homotopy.ConvexContraction

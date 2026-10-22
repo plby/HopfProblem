@@ -10688,3 +10688,8 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.coefficientTotalEquiv_natural
 #check SingularIntegralCohomology.liftedTotalPullback_eq
 #print axioms SingularIntegralCohomology.liftedTotalPullback_eq
+
+/-! ## `Lib.AlgebraicTopology.FundamentalGroup.CyclicQuotient` -/
+
+#check @FundamentalGroup.modulus_eq_one_of_simplyConnected_surjective
+#print axioms FundamentalGroup.modulus_eq_one_of_simplyConnected_surjective
