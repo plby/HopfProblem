@@ -9865,6 +9865,26 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affineSection_frame_independent
 
 
+/-! ## `Lib.Geometry.Complex.AffineDifferential` -/
+#check @ComplexGeometry.pullback_split_formula
+#print axioms ComplexGeometry.pullback_split_formula
+#check @ComplexGeometry.pullback_split_iff
+#print axioms ComplexGeometry.pullback_split_iff
+#check @ComplexGeometry.affineTranslation
+#print axioms ComplexGeometry.affineTranslation
+#check @ComplexGeometry.affineTranslation_apply_symm
+#print axioms ComplexGeometry.affineTranslation_apply_symm
+#check @ComplexGeometry.affineTranslation_differentials
+#print axioms ComplexGeometry.affineTranslation_differentials
+#check @ComplexGeometry.translatedTensor
+#print axioms ComplexGeometry.translatedTensor
+#check @ComplexGeometry.translatedTensor_formula
+#print axioms ComplexGeometry.translatedTensor_formula
+#check @ComplexGeometry.translatedTensor_split_iff
+#print axioms ComplexGeometry.translatedTensor_split_iff
+
+
+
 /-! ## `Lib.Geometry.Complex.AffineMap` -/
 #check @ComplexGeometry.affine_hol_iff
 #print axioms ComplexGeometry.affine_hol_iff

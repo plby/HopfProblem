@@ -189,6 +189,7 @@ import Lib.Geometry.Complex.TorusFamily
 import Lib.Geometry.Complex.Examples.Shear
 import Lib.Geometry.Complex.LinearCovariance
 import Lib.Geometry.Complex.AffineSection
+import Lib.Geometry.Complex.AffineDifferential
 import Lib.Geometry.Complex.AffineMap
 import Lib.Geometry.Complex.AffineAction
 import Lib.Geometry.Complex.BaseChange

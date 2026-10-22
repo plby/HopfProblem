@@ -387,13 +387,23 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   Lib.Geometry.Complex.FlatBundle` green; axioms of all 20 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N23)`.
 
+- C2-N24 — `Lib/Geometry/Complex/AffineDifferential.lean` (new; registered in `Lib.lean`, probed
+  in `Lib/AxiomAudit.lean`), the 8 recorded outputs. `affineTranslation_differentials` by
+  Mathlib `hasMFDerivAt_fst/snd`, `HasMFDerivAt.add/sub/prodMk` in the product model (after
+  `modelWithCornersSelf_prod`; the instance mismatch `ModelProd` vs `E × V` is closed by `exact`
+  through definitional unfolding, not `rw`). `translatedTensor_split_iff` via
+  `translatedTensor_formula` and `affineSection_iff_differential` with `h = id` (named
+  `E V W F` arguments because of the recorded `include`). Helper `smooth_continuous`. Focused
+  check `lake.sh build Lib.Geometry.Complex.AffineDifferential` green; axioms of all 8 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N24)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N24 — ledger record at line 2368.
+- C2-N25 — ledger record at line 2466.
 
 ## Blocked
 
