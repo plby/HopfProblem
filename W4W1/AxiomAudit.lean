@@ -5821,3 +5821,18 @@ FirstHurewicz owner and must not be co-imported with that package.
 -- The old-threefold identification applied to the native endpoint.
 #check Center.Native.mathoverflow_1973_of_identification
 #print axioms Center.Native.mathoverflow_1973_of_identification
+
+-- The native member is a six-sphere exactly at zero framing; the carrier circuit through simple
+-- connectivity; the raw circuit of the native family and its supplier from the local lifts.
+#check @Center.Native.native_w1_iff_of_homology
+#print axioms Center.Native.native_w1_iff_of_homology
+#check @Center.CarrierData.circuit_of_zero_condition
+#print axioms Center.CarrierData.circuit_of_zero_condition
+#check @Center.CarrierData.simplyConnected_and_iff_zero
+#print axioms Center.CarrierData.simplyConnected_and_iff_zero
+#check @Center.Native.native_raw_threeStepCircuit
+#print axioms Center.Native.native_raw_threeStepCircuit
+#check @Center.Native.native_raw_w2_iff
+#print axioms Center.Native.native_raw_w2_iff
+#check @Center.Native.native_raw_threeStepCircuit_of_localLifts
+#print axioms Center.Native.native_raw_threeStepCircuit_of_localLifts

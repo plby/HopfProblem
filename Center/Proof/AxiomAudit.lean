@@ -100,6 +100,8 @@ import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
+import Center.Native.RawLowerPage
+import Center.Native.CharacterSection
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -256,8 +258,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Carrier
 #check @Center.FamilyCarrier
 #print axioms Center.FamilyCarrier
-#check @Center.FamilyCarrier.w3_of_lowerTransfer
-#print axioms Center.FamilyCarrier.w3_of_lowerTransfer
+#check @Center.FamilyCarrier.lowerTransferAtZero
+#print axioms Center.FamilyCarrier.lowerTransferAtZero
 #check @Center.FamilyCarrier.w3_to_w2
 #print axioms Center.FamilyCarrier.w3_to_w2
 #check @Center.FamilyCarrier.w1_to_w2
@@ -1327,3 +1329,89 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.finiteNeighborhood_isManifold
 #check @Center.Native.Complex.finiteNeighborhood_atlas_unique
 #print axioms Center.Native.Complex.finiteNeighborhood_atlas_unique
+
+/-! ## `Center.Native.RawLowerPage` -/
+
+#check @Center.Native.native_singularChains_free
+#print axioms Center.Native.native_singularChains_free
+#check @Center.Native.native_homologyZeroEquiv
+#print axioms Center.Native.native_homologyZeroEquiv
+#check @Center.Native.native_homology_subsingleton
+#print axioms Center.Native.native_homology_subsingleton
+#check @Center.Native.native_homologyZero_projective
+#print axioms Center.Native.native_homologyZero_projective
+#check @Center.Native.native_singularCohomology_subsingleton
+#print axioms Center.Native.native_singularCohomology_subsingleton
+#check @Center.Native.native_locallyContractibleSpace_zero
+#print axioms Center.Native.native_locallyContractibleSpace_zero
+#check @Center.Native.native_metrizableSpace_zero
+#print axioms Center.Native.native_metrizableSpace_zero
+#check @Center.Native.native_total_subsingleton
+#print axioms Center.Native.native_total_subsingleton
+#check @Center.Native.CuspCapData.RawLowerTransfer
+#print axioms Center.Native.CuspCapData.RawLowerTransfer
+#check @Center.Native.CuspCapData.rawLowerTransfer_of_total_vanishing
+#print axioms Center.Native.CuspCapData.rawLowerTransfer_of_total_vanishing
+#check @Center.Native.native_rawLowerTransfer_zero
+#print axioms Center.Native.native_rawLowerTransfer_zero
+#check @Center.Native.CuspCapData.RawW2
+#print axioms Center.Native.CuspCapData.RawW2
+#check @Center.Native.CuspCapData.rawLowerTransfer_iff_packaging
+#print axioms Center.Native.CuspCapData.rawLowerTransfer_iff_packaging
+#check @Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
+#print axioms Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
+
+/-! ## `Center.Native.CharacterSection` -/
+
+#check @Center.Native.CharacterSection.regularSection
+#print axioms Center.Native.CharacterSection.regularSection
+#check @Center.Native.CharacterSection.regularSection_infiniteOrder
+#print axioms Center.Native.CharacterSection.regularSection_infiniteOrder
+#check @Center.Native.CharacterSection.regularSection_invariantCoordinate
+#print axioms Center.Native.CharacterSection.regularSection_invariantCoordinate
+#check @Center.Native.CharacterSection.regularSectionOnOpen
+#print axioms Center.Native.CharacterSection.regularSectionOnOpen
+#check @Center.Native.CharacterSection.nearbySection
+#print axioms Center.Native.CharacterSection.nearbySection
+#check @Center.Native.CharacterSection.nearbyGerm
+#print axioms Center.Native.CharacterSection.nearbyGerm
+#check @Center.Native.CharacterSection.regularFibreClass
+#print axioms Center.Native.CharacterSection.regularFibreClass
+#check @Center.Native.CharacterSection.finiteValue
+#print axioms Center.Native.CharacterSection.finiteValue
+#check @Center.Native.CharacterSection.exceptionalValues
+#print axioms Center.Native.CharacterSection.exceptionalValues
+#check @Center.Native.CharacterSection.card_stabilizer_point
+#print axioms Center.Native.CharacterSection.card_stabilizer_point
+#check @Center.Native.CharacterSection.baseMk_point_ne
+#print axioms Center.Native.CharacterSection.baseMk_point_ne
+#check @Center.Native.CharacterSection.notMem_regularLocus_iff
+#print axioms Center.Native.CharacterSection.notMem_regularLocus_iff
+#check @Center.Native.CharacterSection.coe_baseMk_mem_regularOpen_iff
+#print axioms Center.Native.CharacterSection.coe_baseMk_mem_regularOpen_iff
+#check @Center.Native.CharacterSection.exceptionalValues_distinct
+#print axioms Center.Native.CharacterSection.exceptionalValues_distinct
+#check @Center.Native.CharacterSection.regularOpen_complement
+#print axioms Center.Native.CharacterSection.regularOpen_complement
+#check @Center.Native.CharacterSection.finiteInvariantClasses
+#print axioms Center.Native.CharacterSection.finiteInvariantClasses
+#check @Center.Native.CharacterSection.FiniteComparison
+#print axioms Center.Native.CharacterSection.FiniteComparison
+#check @Center.Native.CharacterSection.finiteLift
+#print axioms Center.Native.CharacterSection.finiteLift
+#check @Center.Native.CharacterSection.pullback_transfer_regularFibreClass
+#print axioms Center.Native.CharacterSection.pullback_transfer_regularFibreClass
+#check @Center.Native.CharacterSection.nearbyStalkUnit_finiteLift
+#print axioms Center.Native.CharacterSection.nearbyStalkUnit_finiteLift
+#check @Center.Native.CharacterSection.finiteLift_three
+#print axioms Center.Native.CharacterSection.finiteLift_three
+#check @Center.Native.CharacterSection.finiteLift_four
+#print axioms Center.Native.CharacterSection.finiteLift_four
+#check @Center.Native.CharacterSection.CuspLift
+#print axioms Center.Native.CharacterSection.CuspLift
+#check @Center.Native.CharacterSection.exists_globalSection_of_localLifts
+#print axioms Center.Native.CharacterSection.exists_globalSection_of_localLifts
+#check @Center.Native.pageTwo_zeroThree_equiv_globalSections
+#print axioms Center.Native.pageTwo_zeroThree_equiv_globalSections
+#check @Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
+#print axioms Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection

@@ -30,12 +30,13 @@ and the circuit is proved once from the structure.
   paper's Lemma 4.11 in the form the circuit uses).  This is the form inherited from `W4W1`, whose
   page is the Leray page of the zero member only; `W2 (Space ℓ) page` is then propositionally
   `SimplyConnectedSpace (Space ℓ)` for every `ℓ`.
-* `FamilyCarrier`: `CarrierData` with an **`ℓ`-family** of pages and the paper's Corollary 4.10
-  as the condition: `lowerTransfer_iff : ∀ ℓ, LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0`
-  (the first two lower differentials are bijective and the third is nonzero exactly at `ℓ = 0`).
-  With it `W2 ℓ := π₁(X_ℓ) = 1 ∧
-  transfer (page ℓ)` is the paper's world 2, `W3 → W2` is the forward Corollary 4.10 and
-  `W2 → W3` its converse through the transfer conjunct.
+* `FamilyCarrier`: `CarrierData` with an **`ℓ`-family** of pages and the lower transfer on the
+  page of the zero member as the condition:
+  `lowerTransferAtZero : LowerDifferentialsBijectiveAndNeZero (page 0)` (the first two lower
+  differentials of the page of `X_0` are bijective and the third is nonzero, the forward
+  Corollary 4.10 at `ℓ = 0`). With it `W2 ℓ := π₁(X_ℓ) = 1 ∧ transfer (page ℓ)` is the paper's
+  world 2, `W3 → W2` is the forward Corollary 4.10 at zero, and `W2 → W3` goes through the
+  residual character applied to the simple-connectivity conjunct.
 
 The four worlds are restated here on the native arithmetic data of `Center.Native.EulerClass`
 (`W4`, `W3`) and on an arbitrary carrier and page (`W2`, `W1`), exactly as in
@@ -139,9 +140,9 @@ structure Carrier extends CarrierData where
 structure FamilyCarrier extends CarrierData where
   /-- The three-column lower page of `X_ℓ`. -/
   page : ℤ → ThreeColumnPage.Data.{0, v} ℤ
-  /-- Corollary 4.10: the first two lower differentials of the page of `X_ℓ` are bijective
-  and the third is nonzero exactly when `ℓ = 0`. -/
-  lowerTransfer_iff : ∀ ℓ, ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page ℓ) ↔ ℓ = 0
+  /-- The forward Corollary 4.10 at zero framing: the first two lower differentials of the page
+  of `X_0` are bijective and the third is nonzero. -/
+  lowerTransferAtZero : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (page 0)
 
 namespace Carrier
 
@@ -172,7 +173,7 @@ variable (C : FamilyCarrier.{v})
 
 /-- The page of the zero member satisfies the lower transfer. -/
 theorem lowerTransfer_zero : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (C.page 0) :=
-  (C.lowerTransfer_iff 0).mpr rfl
+  C.lowerTransferAtZero
 
 /-- Forgetting the family: the carrier with the page of the zero member. -/
 def toCarrier : Carrier.{v} where
@@ -184,21 +185,16 @@ def toCarrier : Carrier.{v} where
 abbrev W2 (ℓ : ℤ) : Prop := Center.Native.W2 (C.Space ℓ) (C.page ℓ)
 
 /-- The forward Corollary 4.10: `W3 → W2` on the page of `X_ℓ`.  Unimodularity forces `ℓ = 0`,
-where the zero member is simply connected and the assumed lower-transfer criterion applies. -/
+where the zero member is simply connected and the lower transfer at zero applies. -/
 theorem w3_to_w2 (ℓ : ℤ) : W3 ℓ → C.W2 ℓ := by
   intro h
   obtain rfl : ℓ = 0 := (w3_iff ℓ).mp h
   exact ⟨C.simplyConnected_zero, C.lowerTransfer_zero⟩
 
-/-- The converse Corollary 4.10: the **transfer conjunct** of `W2` forces `|p| = 1`, hence
-`W3`.  (Simple connectivity would do as well, through the residual character; the paper's
-backward step 2 is this one.) -/
-theorem w3_of_lowerTransfer (ℓ : ℤ)
-    (h : ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (C.page ℓ)) : W3 ℓ :=
-  (w3_iff ℓ).mpr ((C.lowerTransfer_iff ℓ).mp h)
-
+/-- The converse Corollary 4.10 through the residual character: the simple-connectivity
+conjunct of `W2` forces `ℓ = 0`, where the matrix is unimodular (the paper's backward step 2). -/
 theorem w2_to_w3 (ℓ : ℤ) : C.W2 ℓ → W3 ℓ :=
-  fun h => C.w3_of_lowerTransfer ℓ h.2
+  fun h => (w3_iff ℓ).mpr (C.ell_eq_zero_of_simplyConnected ℓ h.1)
 
 /-- `W1 → W2`: the homeomorphism gives `π₁ = 1`, the residual character gives `ℓ = 0`, and the
 page of the zero member has the transfer. -/

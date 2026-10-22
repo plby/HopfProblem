@@ -846,6 +846,23 @@ theorem degreeOneCharacter_loop (X : TopCat.{0}) [PathConnectedSpace X] (x : X)
     (firstHurewicz X x (SingularChains.loopClass p)))) = _
   rw [toAdd_ofAdd, firstHurewicz_loop]
 
+/-- For a principal quotient covering of degree `m` by a group `G` of order `m`, the pullback of
+the transfer of a `G`-invariant class is `m` times the class: `π^* tr(c) = ∑_{g ∈ G} g^* c = m c`. -/
+theorem pullback_transfer_of_invariant {X Y : TopCat.{0}}
+    (p : X ⟶ Y) (m : ℕ) (hm : 0 < m) (hp : IsCoveringMap p)
+    (hdegree : ∀ y : Y, Nat.card {x : X // p x = y} = m)
+    (r : ℕ) (G : Type) [Group G] [Fintype G]
+    [MulAction G X] [ContinuousConstSMul G X]
+    (hprincipal : IsQuotientCoveringMap p G) (hcard : Fintype.card G = m)
+    (c : Coh X r)
+    (hc : ∀ g : G, SingularIntegralCohomology.pullback
+      (TopCat.ofHom ⟨fun x : X => g • x, continuous_const_smul g⟩) r c = c) :
+    SingularIntegralCohomology.pullback p r
+      (SingularCohomologyCoverTransfer.cohomologyTransfer p m hm hp hdegree r c) = m • c := by
+  have h := LinearMap.congr_fun (transfer_norm p m hm hp hdegree r G hprincipal) c
+  rw [LinearMap.comp_apply, LinearMap.sum_apply] at h
+  rw [h, Finset.sum_congr rfl (fun g _ => hc g), Finset.sum_const, Finset.card_univ, hcard]
+
 end SingularCohomologyCoverTransfer
 
 end

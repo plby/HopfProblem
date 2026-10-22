@@ -10688,3 +10688,31 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.coefficientTotalEquiv_natural
 #check SingularIntegralCohomology.liftedTotalPullback_eq
 #print axioms SingularIntegralCohomology.liftedTotalPullback_eq
+
+/-! ## `Lib.AlgebraicTopology.FundamentalGroup.CyclicQuotient` -/
+
+#check @FundamentalGroup.modulus_eq_one_of_simplyConnected_surjective
+#print axioms FundamentalGroup.modulus_eq_one_of_simplyConnected_surjective
+
+/-! ## `Lib.Topology.Sheaves.FiniteComplementExtension` -/
+
+#check @TopCat.Presheaf.lanUnit_app_comp_pullbackObjObjOfImageOpen_hom
+#print axioms TopCat.Presheaf.lanUnit_app_comp_pullbackObjObjOfImageOpen_hom
+#check @TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_eq
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_eq
+#check @TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom
+#check @TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_naturality
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_naturality
+#check @TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_map
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_map
+#check @TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit_app_comp_nearbyExtensionObjIso_hom
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyRestrictionUnit_app_comp_nearbyExtensionObjIso_hom
+#check @TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app
+#print axioms TopCat.Sheaf.OpenRestriction.nearbyExtensionObjIso_hom_nearbyRestrictionUnit_app
+#check @TopCat.Sheaf.OpenRestriction.restrict_restrict
+#print axioms TopCat.Sheaf.OpenRestriction.restrict_restrict
+#check @TopCat.Sheaf.exists_nonzero_multiple_extension
+#print axioms TopCat.Sheaf.exists_nonzero_multiple_extension
+#check @SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+#print axioms SingularCohomologyCoverTransfer.pullback_transfer_of_invariant

@@ -98,6 +98,35 @@ theorem w1_of_simplyConnected (ℓ : ℤ) (hsc : SimplyConnectedSpace (C.Space �
   obtain rfl : ℓ = 0 := C.ell_eq_zero_of_simplyConnected ℓ hsc
   exact C.w1_zero_of_simplyConnected hsc
 
+/-- The six arrows of the circuit for an arbitrary carrier, with world 2 read as simple
+connectivity of `X_ℓ` together with any condition `Q ℓ` that holds at zero framing: `W3 → W2`
+through the zero member, `W2 → W1` through the recognition theorem, `W1 → W2` and `W2 → W3`
+through the residual character (`π₁(X_ℓ) = 1 → ℓ = 0`). -/
+theorem circuit_of_zero_condition (Q : ℤ → Prop) (hQ : Q 0) (ℓ : ℤ) :
+    (W4 ℓ → W3 ℓ) ∧
+    (W3 ℓ → SimplyConnectedSpace (C.Space ℓ) ∧ Q ℓ) ∧
+    ((SimplyConnectedSpace (C.Space ℓ) ∧ Q ℓ) → W1 (C.Space ℓ)) ∧
+    (W1 (C.Space ℓ) → SimplyConnectedSpace (C.Space ℓ) ∧ Q ℓ) ∧
+    ((SimplyConnectedSpace (C.Space ℓ) ∧ Q ℓ) → W3 ℓ) ∧
+    (W3 ℓ → W4 ℓ) := by
+  refine ⟨w4_to_w3 ℓ, ?_, fun h => C.w1_of_simplyConnected ℓ h.1, ?_, ?_, w3_to_w4 ℓ⟩
+  · intro h
+    obtain rfl : ℓ = 0 := (w3_iff ℓ).mp h
+    exact ⟨C.simplyConnected_zero, hQ⟩
+  · intro h
+    have hsc := simplyConnectedSpace_of_w1 h
+    obtain rfl : ℓ = 0 := C.ell_eq_zero_of_simplyConnected ℓ hsc
+    exact ⟨hsc, hQ⟩
+  · intro h
+    exact (w3_iff ℓ).mpr (C.ell_eq_zero_of_simplyConnected ℓ h.1)
+
+/-- Simple connectivity of `X_ℓ` together with a condition holding at zero framing is
+equivalent to `ℓ = 0`. -/
+theorem simplyConnected_and_iff_zero (Q : ℤ → Prop) (hQ : Q 0) (ℓ : ℤ) :
+    (SimplyConnectedSpace (C.Space ℓ) ∧ Q ℓ) ↔ ℓ = 0 :=
+  ⟨fun h => C.ell_eq_zero_of_simplyConnected ℓ h.1,
+    fun h => by subst h; exact ⟨C.simplyConnected_zero, hQ⟩⟩
+
 end Center.CarrierData
 
 namespace Center.Carrier
@@ -149,9 +178,9 @@ theorem threeStepCircuit (ℓ : ℤ) :
 theorem w1_zero : W1 (C.Space 0) :=
   (C.threeStepCircuit 0).2.2.1 ((C.threeStepCircuit 0).2.1 (w4_to_w3 0 ((w4_iff 0).mpr rfl)))
 
-/-- World 2 holds exactly for the source framing: for `ℓ ≠ 0` the page of `X_ℓ` fails the
-transfer (and `X_ℓ` is not simply connected). -/
+/-- World 2 holds exactly for the source framing: for `ℓ ≠ 0` the member `X_ℓ` is not simply
+connected (the residual character). -/
 theorem w2_iff (ℓ : ℤ) : C.W2 ℓ ↔ ℓ = 0 :=
-  ⟨fun h => (C.lowerTransfer_iff ℓ).mp h.2, fun h => C.w3_to_w2 ℓ ((w3_iff ℓ).mpr h)⟩
+  ⟨fun h => C.ell_eq_zero_of_simplyConnected ℓ h.1, fun h => C.w3_to_w2 ℓ ((w3_iff ℓ).mpr h)⟩
 
 end Center.FamilyCarrier

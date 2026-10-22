@@ -130,12 +130,16 @@ def nativeCarrierData (P : Placeholders) : Center.CarrierData where
   homology_subsingleton := P.receipts.homology_subsingleton
   homologySixEquiv := Classical.choice P.receipts.homologySix
 
-/-- The native center as a carrier with its `ℓ`-family of pages,
-under the homology and Leray-page hypotheses. -/
+/-- The native center as a carrier with its `ℓ`-family of pages, under the homology and
+Leray-page hypotheses; the lower transfer on the page of the zero member is derived from the
+inputs at `ℓ = 0`. -/
 def nativeCarrier (P : Placeholders) : Center.FamilyCarrier where
   toCarrierData := nativeCarrierData P
   page := P.page
-  lowerTransfer_iff := P.lowerTransfer_iff
+  lowerTransferAtZero := by
+    change ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero (P.packaging 0).page
+    rw [P.packaging_zero]
+    exact P.zeroInputs.lowerTransfer
 
 @[simp] theorem nativeCarrier_Space (P : Placeholders) (ℓ : ℤ) :
     (nativeCarrier P).Space ℓ = P.closed.Space ℓ := rfl
