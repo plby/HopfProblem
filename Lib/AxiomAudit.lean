@@ -11872,3 +11872,10 @@ is an evidence command rather than library content.
 #print axioms ContinuousMap.equalDisplacementHomotopy_mk
 #check @ContinuousMap.equalDisplacementHomotopic_prod
 #print axioms ContinuousMap.equalDisplacementHomotopic_prod
+
+/-! ## `Lib.LinearAlgebra.FreeModule.SplitSurjection` (S3-N15) -/
+
+#check @LinearMap.bijective_of_surjective_of_equal_free_rank
+#print axioms LinearMap.bijective_of_surjective_of_equal_free_rank
+#check @LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
+#print axioms LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
