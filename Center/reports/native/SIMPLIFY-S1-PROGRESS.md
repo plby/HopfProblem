@@ -30,10 +30,13 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 - N06 (W06): primitive kernel tori in `LatticeTorus.lean`, new module
   `Lib/Topology/MappingTorus/RestrictionCohomology.lean`. Commit: see git log `(S1-N06)`.
 
+- N07 (W07): norm/extension/image algebra in `CyclicIntegralAlgebra.lean`, new module
+  `Lib/Topology/MappingTorus/ImageCohomology.lean`. Commit: see git log `(S1-N07)`.
+
 ## Next
 
-N07 (W07, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` and new
-`Lib/Topology/MappingTorus/ImageCohomology.lean`), then N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N08 (W08, CHARGED: `Center/Native/FinitePointWang.lean` (new), `FinitePointCohomology.lean`,
+`FinitePointLattices.lean`), then N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py

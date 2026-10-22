@@ -128,6 +128,27 @@ no error.
   `kernelAutomorphism_val` `[propext, Quot.sound]` (within the allowed set).
 - commit: see git log `(S1-N06)`.
 
+### S1-N07 — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`, `Lib/Topology/MappingTorus/ImageCohomology.lean` (new module)
+
+- outputs (20, signatures and the `productImage` body as recorded): `CyclicIntegralAlgebra.normOnCoinvariants`,
+  `normOnCoinvariants_mk`, `normOnCoinvariants_quotient`, `normOnCoinvariants_injective`,
+  `norm_multiple_in_range`, `freeExtensionEquiv`, `freeExtensionEquiv_left`,
+  `freeExtensionEquiv_right`, `imageIndexEquiv`, `imageIndexEquiv_vertical`, `remove_offset`
+  (module file); `MappingTorusCohomology.productImage`, `deckSource`, `deckSource_apply`,
+  `unrolling_deckSource`, `productEquiv_deckSource`, `image_invariants`, `image_horizontal`,
+  `image_vertical`, `unrolling_injective` (new legacy module).
+- textbook correspondence: P059 (`(C - 1)N = N(C - 1) = C^m - 1 = 0`, `[N v] = m[v]`, cancellation
+  of `m`, `N x = m x` on invariants; the free extension splits by a section of `r`, which exists
+  because a free module is projective), P060 (`p D = p`, translation homotopic to the identity so
+  `D^*` acts by `f^* ⊕ f^*`; the horizontal projection is the restriction to the fibre; the
+  vertical intersection and injectivity via (W7) and (W9); (W13) as `imageIndexEquiv`), P062
+  (`remove_offset`).
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra Lib.Topology.MappingTorus.ImageCohomology`
+  → `Build completed successfully (8804 jobs).`
+- axioms: all 20 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N07)`.
+
 ## Returns and supplier waits
 
 - none so far.

@@ -319,6 +319,270 @@ theorem positive_nsmul_injective {Q : Type u} [AddCommGroup Q] [IsAddTorsionFree
 def powerNorm {A : Type u} [AddCommGroup A] (C : A →ₗ[ℤ] A) (m : ℕ) : A →ₗ[ℤ] A :=
     ∑ j ∈ Finset.range m, C^j
 
+/-! ## Norm on coinvariants -/
+
+section Norm
+
+variable {A : Type u} [AddCommGroup A]
+
+theorem powerNorm_mul_sub (C : A →ₗ[ℤ] A) (m : ℕ) :
+    powerNorm C m * (C - 1) = C ^ m - 1 := by
+  induction m with
+  | zero => simp [powerNorm]
+  | succ m ih =>
+    rw [powerNorm, Finset.sum_range_succ, add_mul, ← powerNorm, ih, pow_succ, mul_sub, mul_one,
+      ← pow_succ]
+    abel
+
+theorem sub_mul_powerNorm (C : A →ₗ[ℤ] A) (m : ℕ) :
+    (C - 1) * powerNorm C m = C ^ m - 1 := by
+  induction m with
+  | zero => simp [powerNorm]
+  | succ m ih =>
+    rw [powerNorm, Finset.sum_range_succ, mul_add, ← powerNorm, ih, pow_succ', sub_mul, one_mul]
+    abel
+
+theorem pow_toLinearMap (C : A ≃ₗ[ℤ] A) (m : ℕ) : C.toLinearMap ^ m = (C ^ m).toLinearMap := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [pow_succ, ih, pow_succ]
+    rfl
+
+theorem powerNorm_sub_eq_zero (C : A ≃ₗ[ℤ] A) (m : ℕ) (hC : C ^ m = 1) (a : A) :
+    powerNorm C.toLinearMap m ((C.toLinearMap - LinearMap.id : A →ₗ[ℤ] A) a) = 0 := by
+  have h := LinearMap.congr_fun (powerNorm_mul_sub C.toLinearMap m) a
+  rw [pow_toLinearMap, hC] at h
+  exact h.trans (by simp)
+
+theorem sub_powerNorm_eq_zero (C : A ≃ₗ[ℤ] A) (m : ℕ) (hC : C ^ m = 1) (a : A) :
+    (C.toLinearMap - LinearMap.id : A →ₗ[ℤ] A) (powerNorm C.toLinearMap m a) = 0 := by
+  have h := LinearMap.congr_fun (sub_mul_powerNorm C.toLinearMap m) a
+  rw [pow_toLinearMap, hC] at h
+  exact h.trans (by simp)
+
+set_option linter.unusedVariables false in
+/-- The norm `N̄ : A/(C - 1)A → ker(C - 1)` of an automorphism with `C^m = 1`. -/
+def normOnCoinvariants {A : Type u} [AddCommGroup A] (C : A ≃ₗ[ℤ] A)
+    (m : ℕ) (hm : 0 < m) (hC : C^m=1) :
+    (A ⧸ LinearMap.range (C.toLinearMap - LinearMap.id)) →ₗ[ℤ] LinearMap.ker (C.toLinearMap - LinearMap.id) :=
+  (LinearMap.range (C.toLinearMap - LinearMap.id)).liftQ
+    ((powerNorm C.toLinearMap m).codRestrict _ (fun a => sub_powerNorm_eq_zero C m hC a))
+    (by
+      rintro _ ⟨a, rfl⟩
+      rw [LinearMap.mem_ker]
+      exact Subtype.ext (powerNorm_sub_eq_zero C m hC a))
+
+theorem normOnCoinvariants_mk {A : Type u} [AddCommGroup A] (C : A ≃ₗ[ℤ] A)
+    (m : ℕ) (hm : 0 < m) (hC : C^m=1) (a : A) :
+    (normOnCoinvariants C m hm hC (Submodule.Quotient.mk a)).val = powerNorm C.toLinearMap m a :=
+  rfl
+
+theorem pow_mk_eq (C : A ≃ₗ[ℤ] A) (j : ℕ) (a : A) :
+    (Submodule.Quotient.mk ((C.toLinearMap ^ j) a) :
+      A ⧸ LinearMap.range (C.toLinearMap - LinearMap.id)) = Submodule.Quotient.mk a := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    rw [← ih, pow_succ', Module.End.mul_apply, Submodule.Quotient.eq]
+    exact ⟨(C.toLinearMap ^ j) a, rfl⟩
+
+theorem normOnCoinvariants_quotient {A : Type u} [AddCommGroup A] (C : A ≃ₗ[ℤ] A)
+    (m : ℕ) (hm : 0 < m) (hC : C^m=1) (q : A ⧸ LinearMap.range (C.toLinearMap - LinearMap.id)) :
+    Submodule.Quotient.mk (normOnCoinvariants C m hm hC q).val = m • q := by
+  induction q using Submodule.Quotient.induction_on with
+  | H a =>
+    rw [normOnCoinvariants_mk, powerNorm, LinearMap.sum_apply]
+    change Submodule.mkQ _ (∑ j ∈ Finset.range m, (C.toLinearMap ^ j) a) = _
+    rw [map_sum]
+    simp_rw [Submodule.mkQ_apply, pow_mk_eq]
+    rw [Finset.sum_const, Finset.card_range]
+
+theorem normOnCoinvariants_injective {A : Type u} [AddCommGroup A] (C : A ≃ₗ[ℤ] A)
+    [IsAddTorsionFree (A ⧸ LinearMap.range (C.toLinearMap - LinearMap.id))]
+    (m : ℕ) (hm : 0 < m) (hC : C^m=1) : Function.Injective (normOnCoinvariants C m hm hC) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  intro q hq
+  have h := normOnCoinvariants_quotient C m hm hC q
+  rw [hq] at h
+  apply positive_nsmul_injective m hm
+  change m • q = m • 0
+  rw [← h, smul_zero]
+  rfl
+
+theorem norm_multiple_in_range {A : Type u} [AddCommGroup A] (C : A ≃ₗ[ℤ] A)
+    (m : ℕ) (hm : 0 < m) (hC : C^m=1) (x : LinearMap.ker (C.toLinearMap - LinearMap.id)) :
+    m • x ∈ LinearMap.range (normOnCoinvariants C m hm hC) := by
+  refine ⟨Submodule.Quotient.mk x.1, Subtype.ext ?_⟩
+  rw [normOnCoinvariants_mk, powerNorm, LinearMap.sum_apply]
+  have hx : C x.1 = x.1 := by
+    have := x.2
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero] at this
+    exact this
+  have hpow : ∀ j : ℕ, (C.toLinearMap ^ j) x.1 = x.1 := by
+    intro j
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [pow_succ', Module.End.mul_apply, ih]; exact hx
+  simp_rw [hpow]
+  rw [Finset.sum_const, Finset.card_range]
+  rfl
+
+end Norm
+
+/-! ## Extensions by a free group -/
+
+section Extension
+
+theorem ofInjective_symm_apply' {Q H : Type u} [AddCommGroup Q] [AddCommGroup H] (j : Q →ₗ[ℤ] H)
+    (hj : Function.Injective j) (y : LinearMap.range j) :
+    j ((LinearEquiv.ofInjective j hj).symm y) = y.val := by
+  have h := LinearEquiv.apply_symm_apply (LinearEquiv.ofInjective j hj) y
+  exact congrArg Subtype.val h
+
+/-- A short exact sequence `0 → Q → H → K → 0` with `K` free splits: `H ≅ Q × K`. -/
+def freeExtensionEquiv {Q H K : Type u} [AddCommGroup Q] [AddCommGroup H] [AddCommGroup K]
+    [Module.Free ℤ K] (j : Q →ₗ[ℤ] H) (r : H →ₗ[ℤ] K)
+    (hj : Function.Injective j) (he : LinearMap.range j = LinearMap.ker r) (hr : Function.Surjective r) :
+    H ≃ₗ[ℤ] (Q × K) :=
+  let s := Classical.choose (r.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hr))
+  have hs : ∀ k, r (s k) = k := fun k => LinearMap.congr_fun
+    (Classical.choose_spec (r.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hr))) k
+  have hmem : ∀ x : H, (LinearMap.id - s ∘ₗ r : H →ₗ[ℤ] H) x ∈ LinearMap.range j := fun x => by
+    rw [he, LinearMap.mem_ker, LinearMap.sub_apply, map_sub, LinearMap.comp_apply, hs,
+      LinearMap.id_apply, sub_self]
+  have hrj : ∀ q, r (j q) = 0 := fun q => by
+    have : j q ∈ LinearMap.ker r := he ▸ LinearMap.mem_range_self j q
+    exact this
+  LinearEquiv.ofLinearMap
+    (LinearMap.prod ((LinearEquiv.ofInjective j hj).symm.toLinearMap ∘ₗ
+      (LinearMap.codRestrict (LinearMap.range j) (LinearMap.id - s ∘ₗ r) hmem)) r)
+    (LinearMap.coprod j s)
+    (by
+      apply LinearMap.ext
+      rintro ⟨q, k⟩
+      apply Prod.ext
+      · apply hj
+        change j ((LinearEquiv.ofInjective j hj).symm _) = j q
+        rw [ofInjective_symm_apply']
+        change j q + s k - s (r (j q + s k)) = j q
+        rw [map_add, hrj, hs, zero_add, add_sub_cancel_right]
+      · change r (j q + s k) = k
+        rw [map_add, hrj, hs, zero_add])
+    (by
+      apply LinearMap.ext
+      intro x
+      change j ((LinearEquiv.ofInjective j hj).symm _) + s (r x) = x
+      rw [ofInjective_symm_apply']
+      change x - s (r x) + s (r x) = x
+      rw [sub_add_cancel])
+
+theorem freeExtensionEquiv_left {Q H K : Type u} [AddCommGroup Q] [AddCommGroup H] [AddCommGroup K]
+    [Module.Free ℤ K] (j : Q →ₗ[ℤ] H) (r : H →ₗ[ℤ] K)
+    (hj : Function.Injective j) (he : LinearMap.range j = LinearMap.ker r) (hr : Function.Surjective r) (q : Q) :
+    freeExtensionEquiv j r hj he hr (j q) = (q,0) := by
+  apply (freeExtensionEquiv j r hj he hr).symm.injective
+  rw [LinearEquiv.symm_apply_apply]
+  change j q = j q + _
+  simp
+
+theorem freeExtensionEquiv_right {Q H K : Type u} [AddCommGroup Q] [AddCommGroup H] [AddCommGroup K]
+    [Module.Free ℤ K] (j : Q →ₗ[ℤ] H) (r : H →ₗ[ℤ] K)
+    (hj : Function.Injective j) (he : LinearMap.range j = LinearMap.ker r) (hr : Function.Surjective r) (x : H) :
+    (freeExtensionEquiv j r hj he hr x).2 = r x :=
+  rfl
+
+end Extension
+
+/-! ## The image quotient -/
+
+section ImageQuotient
+
+variable {U V : Type u} [AddCommGroup U] [AddCommGroup V]
+
+theorem inr_quotient_bijective (I : Submodule ℤ (U × V)) (hs : I.map (LinearMap.fst ℤ U V) = ⊤) :
+    Function.Bijective ((I.comap (LinearMap.inr ℤ U V)).mapQ I (LinearMap.inr ℤ U V) le_rfl) := by
+  constructor
+  · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro q hq
+    induction q using Submodule.Quotient.induction_on with
+    | H v =>
+      rw [Submodule.mapQ_apply, Submodule.Quotient.mk_eq_zero] at hq
+      exact (Submodule.Quotient.mk_eq_zero _).mpr hq
+  · intro q
+    induction q using Submodule.Quotient.induction_on with
+    | H p =>
+      have hu : p.1 ∈ I.map (LinearMap.fst ℤ U V) := by rw [hs]; trivial
+      obtain ⟨z, hz, hzu⟩ := hu
+      refine ⟨Submodule.Quotient.mk (p.2 - z.2), ?_⟩
+      rw [Submodule.mapQ_apply, Submodule.Quotient.eq]
+      have : LinearMap.inr ℤ U V (p.2 - z.2) - p = -z := by
+        simp only [LinearMap.fst_apply] at hzu
+        ext
+        · simp [hzu]
+        · simp
+      rw [this]
+      exact I.neg_mem hz
+
+/-- `(U × V)/I ≅ V/(I ∩ V)` when `I` projects onto `U`. -/
+def imageIndexEquiv {U V : Type u} [AddCommGroup U] [AddCommGroup V]
+    (I : Submodule ℤ (U × V)) (hs : I.map (LinearMap.fst ℤ U V) = ⊤) :
+    ((U × V) ⧸ I) ≃ₗ[ℤ] (V ⧸ I.comap (LinearMap.inr ℤ U V)) :=
+  (LinearEquiv.ofBijective _ (inr_quotient_bijective I hs)).symm
+
+theorem imageIndexEquiv_vertical {U V : Type u} [AddCommGroup U] [AddCommGroup V]
+    (I : Submodule ℤ (U × V)) (hs : I.map (LinearMap.fst ℤ U V) = ⊤) (v : V) :
+    imageIndexEquiv I hs (Submodule.Quotient.mk (0,v)) = Submodule.Quotient.mk v := by
+  rw [imageIndexEquiv, LinearEquiv.symm_apply_eq, LinearEquiv.ofBijective_apply, Submodule.mapQ_apply]
+  rfl
+
+end ImageQuotient
+
+/-! ## Removing an offset -/
+
+set_option linter.unusedVariables false in
+theorem remove_offset (I : Submodule ℤ (ℤ × ℤ)) (d e : ℤ) (hd : 0 < d) (he : 0 < e)
+    (hs : I.map (LinearMap.fst ℤ ℤ ℤ) = ⊤)
+    (hv : ∀ k : ℤ, (0,k) ∈ I ↔ e ∣ k)
+    (ρ : (ℤ × ℤ) →ₗ[ℤ] ℤ) (hx : ρ (1,0)=0) (hy : ρ (0,1)=d)
+    (hρ : ∀ z ∈ I, d*e ∣ ρ z) : I = Submodule.span ℤ {(1,0),(0,e)} := by
+  have hρz : ∀ z : ℤ × ℤ, ρ z = z.2 * d := by
+    intro z
+    have hz : z = z.1 • ((1 : ℤ), (0 : ℤ)) + z.2 • ((0 : ℤ), (1 : ℤ)) := by ext <;> simp
+    rw [hz, map_add, map_zsmul, map_zsmul, hx, hy]
+    simp
+  have h1 : ((1 : ℤ), (0 : ℤ)) ∈ I := by
+    have hu : (1 : ℤ) ∈ I.map (LinearMap.fst ℤ ℤ ℤ) := by rw [hs]; trivial
+    obtain ⟨z, hz, hz1⟩ := hu
+    simp only [LinearMap.fst_apply] at hz1
+    have hdiv := hρ z hz
+    rw [hρz] at hdiv
+    have hek : e ∣ z.2 := (mul_dvd_mul_iff_left hd.ne').mp (by rwa [mul_comm z.2 d] at hdiv)
+    have h0 : ((0 : ℤ), z.2) ∈ I := (hv z.2).mpr hek
+    have : ((1 : ℤ), (0 : ℤ)) = z - (0, z.2) := by ext <;> simp [hz1]
+    rw [this]
+    exact I.sub_mem hz h0
+  have h2 : ((0 : ℤ), e) ∈ I := (hv e).mpr dvd_rfl
+  apply le_antisymm
+  · intro z hz
+    have h0 : ((0 : ℤ), z.2) ∈ I := by
+      have : ((0 : ℤ), z.2) = z - z.1 • ((1 : ℤ), (0 : ℤ)) := by ext <;> simp
+      rw [this]
+      exact I.sub_mem hz (I.smul_mem _ h1)
+    obtain ⟨c, hc⟩ := (hv z.2).mp h0
+    have : z = z.1 • ((1 : ℤ), (0 : ℤ)) + c • ((0 : ℤ), e) := by
+      ext
+      · simp
+      · simp [hc, mul_comm]
+    rw [this]
+    exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
+      (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
+  · rw [Submodule.span_le]
+    rintro _ (rfl | rfl)
+    · exact h1
+    · exact h2
+
+
 end CyclicIntegralAlgebra
 
 end

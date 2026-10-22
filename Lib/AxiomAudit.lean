@@ -10894,3 +10894,49 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.unrolling_natural
 #check @MappingTorusCohomology.top_unrolling
 #print axioms MappingTorusCohomology.top_unrolling
+
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N07) -/
+
+#check @CyclicIntegralAlgebra.normOnCoinvariants
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants
+#check @CyclicIntegralAlgebra.normOnCoinvariants_mk
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_mk
+#check @CyclicIntegralAlgebra.normOnCoinvariants_quotient
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_quotient
+#check @CyclicIntegralAlgebra.normOnCoinvariants_injective
+#print axioms CyclicIntegralAlgebra.normOnCoinvariants_injective
+#check @CyclicIntegralAlgebra.norm_multiple_in_range
+#print axioms CyclicIntegralAlgebra.norm_multiple_in_range
+#check @CyclicIntegralAlgebra.freeExtensionEquiv
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv
+#check @CyclicIntegralAlgebra.freeExtensionEquiv_left
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_left
+#check @CyclicIntegralAlgebra.freeExtensionEquiv_right
+#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_right
+#check @CyclicIntegralAlgebra.imageIndexEquiv
+#print axioms CyclicIntegralAlgebra.imageIndexEquiv
+#check @CyclicIntegralAlgebra.imageIndexEquiv_vertical
+#print axioms CyclicIntegralAlgebra.imageIndexEquiv_vertical
+#check @CyclicIntegralAlgebra.remove_offset
+#print axioms CyclicIntegralAlgebra.remove_offset
+
+/-! ## `Lib.Topology.MappingTorus.ImageCohomology` (N07) -/
+
+#check @MappingTorusCohomology.productImage
+#print axioms MappingTorusCohomology.productImage
+#check @MappingTorusCohomology.deckSource
+#print axioms MappingTorusCohomology.deckSource
+#check @MappingTorusCohomology.deckSource_apply
+#print axioms MappingTorusCohomology.deckSource_apply
+#check @MappingTorusCohomology.unrolling_deckSource
+#print axioms MappingTorusCohomology.unrolling_deckSource
+#check @MappingTorusCohomology.productEquiv_deckSource
+#print axioms MappingTorusCohomology.productEquiv_deckSource
+#check @MappingTorusCohomology.image_invariants
+#print axioms MappingTorusCohomology.image_invariants
+#check @MappingTorusCohomology.image_horizontal
+#print axioms MappingTorusCohomology.image_horizontal
+#check @MappingTorusCohomology.image_vertical
+#print axioms MappingTorusCohomology.image_vertical
+#check @MappingTorusCohomology.unrolling_injective
+#print axioms MappingTorusCohomology.unrolling_injective
