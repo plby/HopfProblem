@@ -11,6 +11,8 @@ import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.LowDegrees
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
+import Lib.Geometry.Toric.A2.CollapseMatrix
+import Lib.Geometry.Toric.A2.HomologySurjectivity
 
 /-!
 # Homology sections of the collapse represented by coordinate subtori
@@ -260,5 +262,65 @@ theorem cupHomologyFour_basis [ModelHypotheses] (hCF2 : CollapseFormula) :
     exact (int_smul_eq_zsmul _ _ _).symm
   rw [hfun]
   exact b.equivFun.symm.bijective.comp (Equiv.funUnique (Fin 1) ℤ).symm.bijective
+
+/-! ### The all-degree section -/
+
+/-- The homology section of the collapse in all degrees: the inverse in degree zero, the base
+section in degree one, the collapse section matrix in degree two and the coordinate-subtorus
+sections in degrees three and four. -/
+def cupCollapseHomologySection [ModelHypotheses] (b : Fin 5) : H W b.val →ₗ[ℤ] H F b.val :=
+  match b with
+  | ⟨0,_⟩ => (LinearEquiv.ofBijective (Hmap collapse 0) collapse_degree_zero).symm.toLinearMap
+  | ⟨1,_⟩ => (Hmap baseIncl 1).comp (Hmap baseProjection 1)
+  | ⟨2,_⟩ => PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm.toLinearMap.comp
+      (collapseSection.comp (fibreHomologyCoordinates 2).toLinearMap)
+  | ⟨3,_⟩ => cupHomologySectionThree
+  | ⟨4,_⟩ => cupHomologySectionFour
+  | ⟨n+5,h⟩ => absurd h (by omega)
+
+/-- The section in degree zero. -/
+theorem cupCollapseHomologySection_zero [ModelHypotheses] :
+    cupCollapseHomologySection 0=(LinearEquiv.ofBijective (Hmap collapse 0) collapse_degree_zero).symm.toLinearMap :=
+  rfl
+
+/-- The section in degree one. -/
+theorem cupCollapseHomologySection_one [ModelHypotheses] :
+    cupCollapseHomologySection 1=(Hmap baseIncl 1).comp (Hmap baseProjection 1) :=
+  rfl
+
+/-- The section in degree two. -/
+theorem cupCollapseHomologySection_two [ModelHypotheses] (x : H W 2) :
+    cupCollapseHomologySection 2 x=PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm
+      (collapseSection (fibreHomologyCoordinates 2 x)) :=
+  rfl
+
+/-- The section in degree three. -/
+theorem cupCollapseHomologySection_three [ModelHypotheses] : cupCollapseHomologySection 3=cupHomologySectionThree :=
+  rfl
+
+/-- The section in degree four. -/
+theorem cupCollapseHomologySection_four [ModelHypotheses] : cupCollapseHomologySection 4=cupHomologySectionFour :=
+  rfl
+
+/-- Under the collapse formula the section is a right inverse of the collapse in every degree. -/
+theorem cupCollapseHomologySection_rightInverse [ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) :
+    (Hmap collapse b.val).comp (cupCollapseHomologySection b)=LinearMap.id := by
+  fin_cases b
+  · apply LinearMap.ext
+    intro x
+    exact (LinearEquiv.ofBijective (Hmap collapse 0) collapse_degree_zero).apply_symm_apply x
+  · show (Hmap collapse 1).comp ((Hmap baseIncl 1).comp (Hmap baseProjection 1)) = LinearMap.id
+    rw [← LinearMap.comp_assoc, ← SingularHomology.singularHomologyMap_comp]
+    exact baseSection_baseProjection_one
+  · apply LinearMap.ext
+    intro x
+    apply (fibreHomologyCoordinates 2).injective
+    show fibreHomologyCoordinates 2 (Hmap collapse 2
+      (PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm
+        (collapseSection (fibreHomologyCoordinates 2 x)))) = fibreHomologyCoordinates 2 x
+    rw [hCF2, LinearEquiv.apply_symm_apply]
+    exact LinearMap.congr_fun collapseMatrix_section (fibreHomologyCoordinates 2 x)
+  · exact cupHomologySectionThree_rightInverse hCF2
+  · exact cupHomologySectionFour_rightInverse hCF2
 
 end Geometry.Toric.A2

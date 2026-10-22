@@ -41,15 +41,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP20 | N20 | `1da392fd` | new FREE legacy file `Lib/AlgebraicTopology/SingularCochains/IntegralRing/UnitPairing.lean` (registered, probed): evaluation `e` and `t = f_* ∘ linearCombination q` with `e t = 1` by `evaluation_natural`, `t e = 1` by N15; basis `Pi.basisFun.map e.symm`; the signature's `•` on `Hom` is `zsmul` while `Fintype.linearCombination` uses the `ModuleCat` smul, bridged by `int_smul_eq_zsmul` |
 | IP21 | N21 | `179bcf74` | existing FREE file `Lib/AlgebraicTopology/SingularCochains/TorusExterior.lean`: appended `orderedCup_evaluation_coordinates` (from `coordinateCohomologyBasis_apply` and `Basis.repr_self`); the other thirteen outputs are reuse-only at their existing homes (all present at HEAD: seven in `IntegralRing/CoefficientComparison.lean`, six in `TorusExterior.lean`) |
 | IP22 | N22 | `edf6c561` | new CHARGED file `Center/Native/CuspFibre/CupSpecialization.lean` (registered, probed): exterior coordinates of ordered character products from `wedgeTwo_period`/`wedgeThree_period`/`orderedCup_top_period` (via `torusExteriorCoordinates_evaluation` and `coefficientNormalization_evaluation`); cup naturality `coefficientPullback_cup`; `cup (orderedCup v) (orderedCup w) = orderedCup (Fin.append v w)` in the total ring; bijectivity onto invariants by N15 on a two- resp. one-coordinate projection (`mem_invariants_three`). N19 is not used (N15 suffices) |
-| IP23 | N23 | (this commit) | new CHARGED file `Center/Native/CuspFibre/CupSections.lean` (registered, probed): definitions verbatim from the record; unit pairings from N22's pullbacks through `coefficientEquiv_pullback`/`coefficientNormalization_evaluation`/`torusExteriorCoordinates_evaluation`; sections and bases from N20 `unit_pairing_section` (ranks from `fibreHomologyCoordinates 3/4`); `zsmul` vs module smul bridged by `int_smul_eq_zsmul` |
+| IP23 | N23 | `ab0511bf` | new CHARGED file `Center/Native/CuspFibre/CupSections.lean` (registered, probed): definitions verbatim from the record; unit pairings from N22's pullbacks through `coefficientEquiv_pullback`/`coefficientNormalization_evaluation`/`torusExteriorCoordinates_evaluation`; sections and bases from N20 `unit_pairing_section` (ranks from `fibreHomologyCoordinates 3/4`); `zsmul` vs module smul bridged by `int_smul_eq_zsmul` |
+| IP24 | N24 | (this commit) | same file `CupSections.lean` (added the recorded imports `CollapseMatrix`, `HomologySurjectivity`): degree 1 by `baseSection = collapse ∘ baseIncl` and N16; degree 2 by CF2 and `collapseMatrix_section`; degrees 3/4 by N23 |
 
 ## In progress
 
-N24 (same file `CupSections.lean`).
+N25 (`Center/Native/CuspFibre/IntegralSpecialization.lean`).
 
 ## Next
 
-N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+(none after N25). Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 

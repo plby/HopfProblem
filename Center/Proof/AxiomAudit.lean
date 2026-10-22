@@ -1906,3 +1906,17 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.cupHomologyThree_basis
 #check @Geometry.Toric.A2.cupHomologyFour_basis
 #print axioms Geometry.Toric.A2.cupHomologyFour_basis
+#check @Geometry.Toric.A2.cupCollapseHomologySection
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection
+#check @Geometry.Toric.A2.cupCollapseHomologySection_zero
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_zero
+#check @Geometry.Toric.A2.cupCollapseHomologySection_one
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_one
+#check @Geometry.Toric.A2.cupCollapseHomologySection_two
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_two
+#check @Geometry.Toric.A2.cupCollapseHomologySection_three
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_three
+#check @Geometry.Toric.A2.cupCollapseHomologySection_four
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_four
+#check @Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
