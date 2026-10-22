@@ -10789,3 +10789,36 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.fibreHomeomorph
 #check @MappingTorusCohomology.fibreHomeomorph_val
 #print axioms MappingTorusCohomology.fibreHomeomorph_val
+
+/-! ## `Lib.Topology.MappingTorus.Cohomology` (N04) -/
+
+#check @MappingTorusCohomology.difference
+#print axioms MappingTorusCohomology.difference
+#check @MappingTorusCohomology.cut_connecting
+#print axioms MappingTorusCohomology.cut_connecting
+#check @MappingTorusCohomology.invariants
+#print axioms MappingTorusCohomology.invariants
+#check @MappingTorusCohomology.coinvariants
+#print axioms MappingTorusCohomology.coinvariants
+#check @MappingTorusCohomology.restriction
+#print axioms MappingTorusCohomology.restriction
+#check @MappingTorusCohomology.connecting
+#print axioms MappingTorusCohomology.connecting
+#check @MappingTorusCohomology.wang_exact
+#print axioms MappingTorusCohomology.wang_exact
+#check @MappingTorusCohomology.restriction_zero_injective
+#print axioms MappingTorusCohomology.restriction_zero_injective
+#check @MappingTorusCohomology.coinvariantInclusion
+#print axioms MappingTorusCohomology.coinvariantInclusion
+#check @MappingTorusCohomology.invariantRestriction
+#print axioms MappingTorusCohomology.invariantRestriction
+#check @MappingTorusCohomology.wang_shortExact
+#print axioms MappingTorusCohomology.wang_shortExact
+#check @MappingTorusCohomology.map
+#print axioms MappingTorusCohomology.map
+#check @MappingTorusCohomology.map_mk
+#print axioms MappingTorusCohomology.map_mk
+#check @MappingTorusCohomology.connecting_natural
+#print axioms MappingTorusCohomology.connecting_natural
+#check @MappingTorusCohomology.restriction_natural
+#print axioms MappingTorusCohomology.restriction_natural

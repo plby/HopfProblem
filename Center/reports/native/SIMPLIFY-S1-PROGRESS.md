@@ -20,10 +20,13 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
   `cut_bijective`). Both registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`. Commit: see
   git log `(S1-N03)`.
 
+- N04 (W04): new module `Lib/Topology/MappingTorus/Cohomology.lean` (the cohomological Wang
+  sequence and its naturality). Commit: see git log `(S1-N04)`.
+
 ## Next
 
-N04 (W04, `Lib/Topology/MappingTorus/Cohomology.lean`, the cohomological Wang sequence), then
-N05, N06, N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N05 (W05, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` and new
+`Lib/Topology/MappingTorus/UnrollingCohomology.lean`), then N06, N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py

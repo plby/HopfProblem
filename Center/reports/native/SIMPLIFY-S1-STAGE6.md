@@ -63,6 +63,23 @@ no error.
 - axioms: all 31 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N03)`.
 
+### S1-N04 — `Lib/Topology/MappingTorus/Cohomology.lean` (new module)
+
+- outputs (15, signatures and representation bodies as recorded, legacy header):
+  `MappingTorusCohomology.difference`, `cut_connecting`, `invariants`, `coinvariants`,
+  `restriction`, `connecting`, `wang_exact`, `restriction_zero_injective`, `coinvariantInclusion`,
+  `invariantRestriction`, `wang_shortExact`, `map`, `map_mk`, `connecting_natural`,
+  `restriction_natural`.
+- textbook correspondence (P055): `cut_connecting` is `c^* ∂ v = S_X(f^* v - v)` (naturality of the
+  pair connecting map, the endpoint map `(x ↦ x, x ↦ f x)` of the cut, and `∂(a, b) = S_X(b - a)`);
+  `wang_exact` is the pair sequence of `(M_f, F)` transported through `cutEquiv`, `S_X` and
+  `F ≅ X`; `wang_shortExact` is (W7); naturality from `map ∘ c = c ∘ (id × h)`,
+  `suspension_natural` and the naturality of the pair projection.
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.Topology.MappingTorus.Cohomology` → `Build completed successfully (8800 jobs).`
+- axioms: all 15 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N04)`.
+
 ## Returns and supplier waits
 
 - none so far.
