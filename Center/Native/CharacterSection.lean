@@ -301,6 +301,69 @@ def CuspLift : Prop :=
   ∃ m₀ : ℕ, 0 < m₀ ∧ ∃ a₀ : (DirectImage 0 2).presheaf.stalk cuspPoint,
     nearbyStalkUnit regularOpen (DirectImage 0 2) cuspPoint a₀ = m₀ • nearbyGerm cuspPoint
 
+/-- With the two finite comparisons and a cusp lift of `m₀ s̄_{z₀}`, the multiple `12 m₀ s` of the
+regular section is the restriction of a nonzero global section of `R³f_*ℤ`: the extension across
+the three exceptional values with multipliers `m₀, 3, 4`. -/
+theorem exists_globalSection_of_localLifts
+    (F₃ : FiniteComparison 0) (F₄ : FiniteComparison 1)
+    (m₀ : ℕ) (hm₀ : 0 < m₀) (a₀ : (DirectImage 0 2).presheaf.stalk cuspPoint)
+    (ha₀ : nearbyStalkUnit regularOpen (DirectImage 0 2) cuspPoint a₀ =
+      m₀ • nearbyGerm cuspPoint) :
+    ∃ σ : (DirectImage 0 2).presheaf.obj (op ⊤),
+      (DirectImage 0 2).presheaf.map (homOfLE le_top).op σ =
+        (12 * m₀) • regularSectionOnOpen ∧ σ ≠ 0 := by
+  obtain ⟨hc0, hc1, h01⟩ := exceptionalValues_distinct
+  let m : CompactBase → ℕ := fun z =>
+    if z = cuspPoint then m₀ else if z = finiteValue 0 then 3 else 4
+  have hprod : ∏ z ∈ exceptionalValues, m z = 12 * m₀ := by
+    rw [exceptionalValues, Finset.prod_insert (by simp [hc0, hc1]),
+      Finset.prod_insert (by simp [h01]), Finset.prod_singleton]
+    simp only [m, if_pos rfl, if_neg (Ne.symm hc0), if_neg (Ne.symm hc1), if_neg (Ne.symm h01),
+      if_true]
+    omega
+  have hs : ∀ n : ℕ, 0 < n → n • regularSectionOnOpen ≠ 0 := by
+    intro n hn h
+    apply regularSection_infiniteOrder n hn
+    have hinj : Function.Injective ((DirectImage 0 2).presheaf.map
+        (eqToHom (Opens.isOpenEmbedding_obj_top regularOpen).symm).op) :=
+      (ConcreteCategory.bijective_of_isIso _).1
+    apply hinj
+    refine (map_nsmul (ConcreteCategory.hom ((DirectImage 0 2).presheaf.map
+      (eqToHom (Opens.isOpenEmbedding_obj_top regularOpen).symm).op)) n regularSection).trans ?_
+    exact h.trans (map_zero _).symm
+  have ht : (nearbyExtensionObjIso regularOpen (DirectImage 0 2) ⊤).hom nearbySection =
+      (DirectImage 0 2).presheaf.map (homOfLE inf_le_right).op regularSectionOnOpen := by
+    have h := ConcreteCategory.congr_hom
+      (nearbyExtensionObjIso regularOpen (DirectImage 0 2) ⊤).inv_hom_id
+      ((DirectImage 0 2).presheaf.map (homOfLE inf_le_right).op regularSectionOnOpen)
+    simp only [ConcreteCategory.comp_apply, ConcreteCategory.id_apply] at h
+    exact h
+  have hm : ∀ z ∈ exceptionalValues, 0 < m z := by
+    intro z _
+    simp only [m]
+    split_ifs <;> omega
+  have hlift : ∀ z ∈ exceptionalValues, ∃ a : (DirectImage 0 2).presheaf.stalk z,
+      nearbyStalkUnit regularOpen (DirectImage 0 2) z a = m z •
+        ((nearbyExtension regularOpen).obj (DirectImage 0 2)).presheaf.germ ⊤ z (by trivial)
+          nearbySection := by
+    intro z hz
+    simp only [exceptionalValues, Finset.mem_insert, Finset.mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl
+    · refine ⟨a₀, ?_⟩
+      simp only [m, if_pos rfl]
+      exact ha₀
+    · refine ⟨finiteLift 0 F₃, ?_⟩
+      simp only [m, if_neg (Ne.symm hc0)]
+      exact finiteLift_three F₃
+    · refine ⟨finiteLift 1 F₄, ?_⟩
+      simp only [m, if_neg (Ne.symm hc1), if_neg (Ne.symm h01)]
+      exact finiteLift_four F₄
+  obtain ⟨-, σ, hσ, hne⟩ := TopCat.Sheaf.exists_nonzero_multiple_extension exceptionalValues
+    regularOpen regularOpen_complement (DirectImage 0 2) regularSectionOnOpen hs nearbySection ht
+    m hm hlift
+  refine ⟨σ, ?_, hne⟩
+  rw [hσ, hprod]
+
 end CharacterSection
 
 end Center.Native

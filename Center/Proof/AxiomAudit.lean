@@ -1409,3 +1409,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CharacterSection.finiteLift_four
 #check @Center.Native.CharacterSection.CuspLift
 #print axioms Center.Native.CharacterSection.CuspLift
+#check @Center.Native.CharacterSection.exists_globalSection_of_localLifts
+#print axioms Center.Native.CharacterSection.exists_globalSection_of_localLifts
