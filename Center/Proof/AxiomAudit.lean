@@ -1750,3 +1750,17 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.side_coordinate_triples
 #check @Geometry.Toric.A2.hexInv_deck
 #print axioms Geometry.Toric.A2.hexInv_deck
+#check @Geometry.Toric.A2.inwardHexLinear
+#print axioms Geometry.Toric.A2.inwardHexLinear
+#check @Geometry.Toric.A2.inwardOnSide
+#print axioms Geometry.Toric.A2.inwardOnSide
+#check @Geometry.Toric.A2.boundaryCell
+#print axioms Geometry.Toric.A2.boundaryCell
+#check @Geometry.Toric.A2.boundaryCell_cover
+#print axioms Geometry.Toric.A2.boundaryCell_cover
+#check @Geometry.Toric.A2.boundaryCell_closed
+#print axioms Geometry.Toric.A2.boundaryCell_closed
+#check @Geometry.Toric.A2.boundaryCell_locallyFinite
+#print axioms Geometry.Toric.A2.boundaryCell_locallyFinite
+#check @Geometry.Toric.A2.boundaryCell_overlap
+#print axioms Geometry.Toric.A2.boundaryCell_overlap

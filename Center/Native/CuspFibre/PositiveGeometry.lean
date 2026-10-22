@@ -476,4 +476,48 @@ theorem hexInv_deck [ModelHypotheses] (P Q : inwardHexagonRegion) (n : L)
   rw [hk]
   exact congrArg (fun μ => deck μ (inwardHexagonInverse P).val.val) (oppShift_eq_neg_B0_sidePair k)
 
+/-! ### The cells of the base plane -/
+
+/-- The base-coordinate map `G(z₀,z₁) = (2z₁ - z₀, z₁ - 2z₀)`. -/
+def inwardHexLinear (z : Fin 2 → ℝ) : ℝ × ℝ := (2*z 1-z 0,z 1-2*z 0)
+
+/-- The side of the planar hexagon facing the `k`-th boundary ray. -/
+def inwardOnSide (k : Fin 6) (P : ℝ × ℝ) : Prop :=
+  ![P.1 = -1,P.2-P.1 = 1,P.2 = 1,P.1 = 1,P.2-P.1 = -1,P.2 = -1] k
+
+/-- The translate `n + G⁻¹(H)` of the hexagonal cell of the base plane. -/
+def boundaryCell (n : L) : Set (Fin 2 → ℝ) :=
+  {z | inwardHexLinear (z-fun i => (n i:ℝ))∈inwardHexagonRegion}
+
+/-- The translated cells cover the base plane. -/
+theorem boundaryCell_cover (z : Fin 2 → ℝ) : ∃ n, z∈boundaryCell n :=
+  hexLin_sub_int_mem z
+
+/-- The translated cells are closed. -/
+theorem boundaryCell_closed (n : L) : IsClosed (boundaryCell n) :=
+  (isClosed_collapseCell n).preimage (continuous_id.prodMk continuous_const : Continuous
+    fun z : Fin 2 → ℝ => (z, (0 : Tf)))
+
+/-- The translated cells form a locally finite family. -/
+theorem boundaryCell_locallyFinite : LocallyFinite boundaryCell := by
+  have : boundaryCell = fun n => (fun z : Fin 2 → ℝ => (z, (0 : Tf))) ⁻¹' collapseCell n := by
+    funext n; ext z; rfl
+  rw [this]
+  exact locallyFinite_collapseCell.preimage_continuous (continuous_id.prodMk continuous_const)
+
+/-- Two translated cells meet only along opposite sides, paired by one of the six side vectors. -/
+theorem boundaryCell_overlap (z : Fin 2 → ℝ) (n m : L)
+    (hn : z∈boundaryCell n) (hm : z∈boundaryCell m) :
+    n=m ∨ ∃ k : Fin 6, n-m=inwardSidePair k ∧ inwardOnSide k (inwardHexLinear (z-fun i => (n i:ℝ))) := by
+  by_cases h : n = m
+  · exact Or.inl h
+  refine Or.inr ?_
+  have e : hexLin (z - fun i => (m i : ℝ)) = hexLin (z - fun i => (n i : ℝ)) + hexInt (n - m) := by
+    ext <;> simp [hexLin, hexInt] <;> ring
+  have hP := hexGauge_le_one_of_mem hn
+  have hP' := hexGauge_le_one_of_mem hm
+  change hexGauge (hexLin (z - fun i => (m i : ℝ))) ≤ 1 at hP'
+  rw [e] at hP'
+  exact hexagon_translate_cases hP hP' (sub_ne_zero.mpr h)
+
 end Geometry.Toric.A2
