@@ -11893,3 +11893,8 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.unit_pairing_section
 #check @SingularIntegralCohomology.unit_pairing_dual_basis
 #print axioms SingularIntegralCohomology.unit_pairing_dual_basis
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (S3-N21) -/
+
+#check @SingularIntegralCohomology.orderedCup_evaluation_coordinates
+#print axioms SingularIntegralCohomology.orderedCup_evaluation_coordinates
