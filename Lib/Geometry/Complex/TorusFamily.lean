@@ -34,56 +34,6 @@ variable {B : Type uB} [TopologicalSpace B]
 variable {Y : Type uV} [AddCommGroup Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
 variable {X : Type uW} [TopologicalSpace X]
 
-/-- Translation of the second factor of `B × Y` by the elements of a subgroup `H` of `Y`, as an
-action of `Multiplicative H`. -/
-@[instance_reducible]
-def fibreTranslation (H : AddSubgroup Y) : MulAction (Multiplicative H) (B × Y) where
-  smul g p := (p.1, p.2 + ((Multiplicative.toAdd g : H) : Y))
-  one_smul p := by
-    show (p.1, p.2 + ((Multiplicative.toAdd (1 : Multiplicative H) : H) : Y)) = p
-    simp
-  mul_smul g h p := by
-    show (p.1, p.2 + ((Multiplicative.toAdd (g * h) : H) : Y)) =
-      (p.1, (p.2 + ((Multiplicative.toAdd h : H) : Y)) + ((Multiplicative.toAdd g : H) : Y))
-    simp only [toAdd_mul, AddSubgroup.coe_add]
-    rw [add_assoc, add_comm ((Multiplicative.toAdd g : H) : Y)]
-
-/-- A quotient covering of `Y` by translations of a subgroup induces the quotient covering of
-`B × Y` by the translations of the second factor. -/
-theorem fibre_isQuotientCoveringMap (H : AddSubgroup Y) {f : Y → X}
-    (hf : IsAddQuotientCoveringMap f H) :
-    letI := fibreTranslation (B := B) H
-    IsQuotientCoveringMap (fun p : B × Y => (p.1, f p.2)) (Multiplicative H) := by
-  letI := fibreTranslation (B := B) H
-  have hopen : IsOpenQuotientMap f :=
-    ⟨hf.surjective, hf.continuous, hf.isCoveringMap.isLocalHomeomorph.isOpenMap⟩
-  have hvadd : ∀ (g : H) (y : Y), g +ᵥ y = (g : Y) + y := fun _ _ => rfl
-  refine
-    { toIsQuotientMap := (IsOpenQuotientMap.id.prodMap hopen).isQuotientMap
-      continuous_const_smul := fun g =>
-        continuous_fst.prodMk (continuous_snd.add continuous_const)
-      apply_eq_iff_mem_orbit := ?_
-      disjoint := ?_ }
-  · intro e₁ e₂
-    constructor
-    · intro h
-      have h₁ : e₁.1 = e₂.1 := (Prod.ext_iff.1 h).1
-      obtain ⟨g, hg⟩ := hf.apply_eq_iff_mem_orbit.1 (Prod.ext_iff.1 h).2
-      have hg : g +ᵥ e₂.2 = e₁.2 := hg
-      refine ⟨Multiplicative.ofAdd g, ?_⟩
-      show (e₂.1, e₂.2 + ((Multiplicative.toAdd (Multiplicative.ofAdd g) : H) : Y)) = e₁
-      rw [toAdd_ofAdd, add_comm, ← hvadd, hg, ← h₁]
-    · rintro ⟨g, rfl⟩
-      show (e₂.1, f (e₂.2 + ((Multiplicative.toAdd g : H) : Y))) = (e₂.1, f e₂.2)
-      rw [add_comm, ← hvadd, hf.map_vadd]
-  · intro e
-    obtain ⟨U, hU, hdisj⟩ := hf.disjoint e.2
-    refine ⟨univ ×ˢ U, prod_mem_nhds Filter.univ_mem hU, ?_⟩
-    rintro g ⟨_, ⟨x, hx, rfl⟩, hgx⟩
-    have h := hdisj (Multiplicative.toAdd g)
-      ⟨x.2 + ((Multiplicative.toAdd g : H) : Y), ⟨x.2, hx.2, by show _ +ᵥ x.2 = _; rw [hvadd, add_comm]⟩, hgx.2⟩
-    exact toAdd_eq_zero.1 h
-
 /-- The product of two quotient coverings by translations is the quotient covering by the
 translations of the product subgroup. -/
 theorem prodMap_isAddQuotientCoveringMap {Y₂ : Type uE} [AddCommGroup Y₂] [TopologicalSpace Y₂]
@@ -191,14 +141,6 @@ def quotientHomeomorph (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) :
   continuous_invFun := by
     refine (Submodule.isQuotientMap_mkQ _).continuous_iff.2 ?_
     exact (Submodule.continuous_mkQ Λ).comp χ.symm.continuous
-
-theorem quotientHomeomorph_mk (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) (x : V) :
-    quotientHomeomorph χ Λ (Λ.mkQ x) =
-      (Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap)).mkQ (χ x) := rfl
-
-theorem quotientHomeomorph_symm_mk (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) (w : F) :
-    (quotientHomeomorph χ Λ).symm
-      ((Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap)).mkQ w) = Λ.mkQ (χ.symm w) := rfl
 
 theorem quotientHomeomorph_add (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) (x y : V ⧸ Λ) :
     quotientHomeomorph χ Λ (x + y) = quotientHomeomorph χ Λ x + quotientHomeomorph χ Λ y :=

@@ -65,61 +65,12 @@ theorem gamma_holomorphic (g : Γ) :
   rw [hfun]
   exact UpperHalfPlane.contMDiff_smul (by simp)
 
-/-- Changing the model preserves holomorphy of self-maps. -/
-theorem hol_modelChange {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X]
-    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] {M : Type u} [TopologicalSpace M]
-    (c : Atlas X M) (L : X ≃L[ℂ] Y) :
-    Hol c.charts (letI := c.charts; ComplexManifold.modelChange (M := M) L) id ∧
-    Hol (letI := c.charts; ComplexManifold.modelChange (M := M) L) c.charts id := by
-  let _c := c.charts
-  have _cj := c.manifold
-  obtain ⟨e, he⟩ := ComplexManifold.modelChange_identity (M := M) L
-  let _m := ComplexManifold.modelChange (M := M) (E := X) L
-  have hfun : ∀ x, e x = x := fun x => by
-    rw [← Diffeomorph.coe_toHomeomorph, he]
-    rfl
-  have hfun' : ∀ x, e.symm x = x := fun x => by
-    rw [← Diffeomorph.coe_toHomeomorph_symm, he]
-    rfl
-  refine ⟨?_, ?_⟩
-  · show ContMDiff 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 id
-    exact e.contMDiff.congr fun x => (hfun x).symm
-  · show ContMDiff 𝓘(ℂ, Y) 𝓘(ℂ, X) 1 id
-    exact e.symm.contMDiff.congr fun x => (hfun' x).symm
-
 /-- The period structure of `ℍ × ℝ⁴` modelled on `ℂ³`. -/
 def periodTotalAtlas (P : PeriodInput) : Atlas (EuclideanSpace ℂ (Fin 3)) (Total 4) :=
   letI := (vectorAtlas P.periods).charts
   haveI := (vectorAtlas P.periods).manifold
   { charts := ComplexManifold.modelChange (M := Total 4) tripleModelEquiv
     manifold := ComplexManifold.modelChange_isManifold tripleModelEquiv }
-
-
-/-- A holomorphic map is real smooth at a point. -/
-theorem hol_real_at {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
-    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [FiniteDimensional ℂ Y]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace X M]
-    {N : Type v} [TopologicalSpace N] [ChartedSpace Y N]
-    {f : M → N} {x : M} (hf : ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x) :
-    ContMDiffAt 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ f x := by
-  have h1 : ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x) :=
-    contDiffAt_chartRep_of_contMDiffAt_hol hf
-  obtain ⟨u, hu, hu'⟩ := h1.contDiffOn le_rfl (by simp)
-  obtain ⟨v, hvu, hv, hxv⟩ := mem_nhds_iff.1 hu
-  have h2 : ContDiffOn ℂ ∞ (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) v :=
-    ComplexManifold.contDiffOn_infty_of_one hv (hu'.mono hvu)
-  exact contMDiffAt_real_of_chartRep hf.continuousAt
-    ((h2.restrict_scalars ℝ).contDiffAt (hv.mem_nhds hxv))
-
-/-- A holomorphic map is real smooth. -/
-theorem hol_real {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
-    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [FiniteDimensional ℂ Y]
-    {M : Type u} [TopologicalSpace M] {N : Type v} [TopologicalSpace N]
-    (cM : ChartedSpace X M) (cN : ChartedSpace Y N) {f : M → N} (hf : Hol cM cN f) :
-    Smooth cM cN f := by
-  let _m := cM
-  let _n := cN
-  exact fun x => hol_real_at (hf x)
 
 /-- The real product structure and the native chart of `ℍ × ℝ⁴` are smoothly compatible. -/
 theorem realProduct_total_compatible :

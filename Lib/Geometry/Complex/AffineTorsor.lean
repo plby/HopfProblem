@@ -1004,12 +1004,6 @@ def fibreLinear (g : G) (b : B) : F →L[ℂ] F :=
     rw [RealForm.smul_eq_re_add_im c w, map_add, map_smul, map_smul, hI,
       RealForm.smul_eq_re_add_im c (L w)]⟩, L.continuous⟩
 
-omit [T2Space B] [SecondCountableTopology B] [ContinuousConstSMul G B] [DiscreteTopology Λ]
-  [IsZLattice ℝ Λ] in
-theorem fibreLinear_apply (g : G) (b : B) (w : F) :
-    fibreLinear P D g b w = frameRealEquiv P (frameAt P (g • b)) (g • b) (mem_frameAt_domain P (g • b))
-      (D.linear g ((frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)).symm w)) := rfl
-
 /-- An affine map of fibre tori induced by affine torus data is holomorphic. -/
 theorem fibre_affine_hol (g : G) (b : B) (s : V ⧸ Λ) :
     Hol (fibreTorusAtlas P Λ b).charts (fibreTorusAtlas P Λ (g • b)).charts

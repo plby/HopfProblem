@@ -103,6 +103,36 @@ end
 
 section
 
+/-- A holomorphic map is real smooth at a point. -/
+theorem hol_real_at {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [FiniteDimensional ℂ Y]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace X M]
+    {N : Type v} [TopologicalSpace N] [ChartedSpace Y N]
+    {f : M → N} {x : M} (hf : ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x) :
+    ContMDiffAt 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ f x := by
+  have h1 : ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x) :=
+    contDiffAt_chartRep_of_contMDiffAt_hol hf
+  obtain ⟨u, hu, hu'⟩ := h1.contDiffOn le_rfl (by simp)
+  obtain ⟨v, hvu, hv, hxv⟩ := mem_nhds_iff.1 hu
+  have h2 : ContDiffOn ℂ ∞ (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) v :=
+    ComplexManifold.contDiffOn_infty_of_one hv (hu'.mono hvu)
+  exact contMDiffAt_real_of_chartRep hf.continuousAt
+    ((h2.restrict_scalars ℝ).contDiffAt (hv.mem_nhds hxv))
+
+/-- A holomorphic map is real smooth. -/
+theorem hol_real {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [FiniteDimensional ℂ Y]
+    {M : Type u} [TopologicalSpace M] {N : Type v} [TopologicalSpace N]
+    (cM : ChartedSpace X M) (cN : ChartedSpace Y N) {f : M → N} (hf : Hol cM cN f) :
+    Smooth cM cN f := by
+  let _m := cM
+  let _n := cN
+  exact fun x => hol_real_at (hf x)
+
+end
+
+section
+
 variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
 variable {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
@@ -336,11 +366,6 @@ def fibreChart (b : B) : OpenPartialHomeomorph V F :=
 
 /-- The fibre chart is defined on all of `V`. -/
 theorem fibreChart_source (b : B) : (fibreChart P b).source = univ := rfl
-
-/-- The fibre chart is the quotient frame at `b` on the real form. -/
-theorem fibreChart_apply (b : B) (x : V) :
-    fibreChart P b x = (frameAt P b).matrix b (R.embed x) :=
-  frameRealEquiv_apply P (frameAt P b) b (mem_frameAt_domain P b) x
 
 /-- The inverse of the fibre chart is the inverse real isomorphism. -/
 theorem fibreChart_symm_apply (b : B) (w : F) :

@@ -9,12 +9,12 @@ import Lib.Geometry.Manifold.ChartedSpace.Transport
 /-!
 # The conjugate shear
 
-The complex structure on `ℂ × ℂ` transported along the real-linear homeomorphism
-`(z, w) ↦ (z, w + z̄)` (`shearAtlas`) has holomorphic projection to the first factor,
-holomorphic fibre inclusions and holomorphic fibre translations, but its constant section
-`z ↦ (z, 0)` is not holomorphic (`shearAtlas_counterexample`): the uniqueness of the period
-structure needs the holomorphy of the constant sections. In standard coordinates its complex
-structure is `(v₁, v₂) ↦ (i v₁, i v₂ + 2 i v̄₁)`.
+The complex structure on `ℂ × ℂ` pulled back by the real-linear homeomorphism
+`F : (z, w) ↦ (z, w + z̄)` (`shearAtlas`, whose chart is `F`) has holomorphic projection to the
+first factor, holomorphic fibre inclusions and holomorphic fibre translations, but its constant
+section `z ↦ (z, 0)` is not holomorphic (`shearAtlas_counterexample`): the uniqueness of the
+period structure needs the holomorphy of the constant sections. In standard coordinates its
+complex structure is `DF⁻¹ ∘ i ∘ DF : (v₁, v₂) ↦ (i v₁, i v₂ + 2 i v̄₁)`.
 -/
 
 noncomputable section
@@ -93,12 +93,13 @@ def conjugateShear : (ℂ × ℂ) ≃ₜ (ℂ × ℂ) where
 
 theorem conjugateShear_apply (z w : ℂ) : conjugateShear (z,w) = (z,w+conj z) := rfl
 
-/-- The complex structure on `ℂ × ℂ` transported along the conjugate shear. -/
+/-- The complex structure on `ℂ × ℂ` pulled back by the conjugate shear: its chart is the
+conjugate shear itself (the structure transported along its inverse). -/
 def shearAtlas : Atlas (ℂ × ℂ) (ℂ × ℂ) where
   charts := @ManifoldAtlasTransport.chartedSpace (ℂ × ℂ) (ℂ × ℂ) (ℂ × ℂ) _ _ _ _
-    (chartedSpaceSelf (ℂ × ℂ)) conjugateShear
+    (chartedSpaceSelf (ℂ × ℂ)) conjugateShear.symm
   manifold := @ManifoldAtlasTransport.isManifold (ℂ × ℂ) (ℂ × ℂ) (ℂ × ℂ) _ _ _ _
-    (chartedSpaceSelf (ℂ × ℂ)) ℂ (ℂ × ℂ) _ _ _ 𝓘(ℂ, ℂ × ℂ) 1 conjugateShear inferInstance
+    (chartedSpaceSelf (ℂ × ℂ)) ℂ (ℂ × ℂ) _ _ _ 𝓘(ℂ, ℂ × ℂ) 1 conjugateShear.symm inferInstance
 
 /-- Complex conjugation is not complex-differentiable. -/
 theorem not_differentiableAt_conj (z : ℂ) : ¬ DifferentiableAt ℂ (fun z : ℂ => conj z) z := by
@@ -129,54 +130,53 @@ theorem shearAtlas_counterexample :
         (Complex.I • fderiv ℝ conjugateShear p v) =
       (Complex.I*v.1,Complex.I*v.2+2*Complex.I*conj v.1)) := by
   have hT := @transport_hol (ℂ × ℂ) _ _ (ℂ × ℂ) _ (chartedSpaceSelf (ℂ × ℂ)) (ℂ × ℂ) _
-    conjugateShear
-  have hDf : Hol (chartedSpaceSelf (ℂ × ℂ)) shearAtlas.charts conjugateShear := hT.1
-  have hDs : Hol shearAtlas.charts (chartedSpaceSelf (ℂ × ℂ)) conjugateShear.symm := hT.2
+    conjugateShear.symm
+  have hDf : Hol shearAtlas.charts (chartedSpaceSelf (ℂ × ℂ)) conjugateShear := hT.2
+  have hDs : Hol (chartedSpaceSelf (ℂ × ℂ)) shearAtlas.charts conjugateShear.symm := hT.1
   have std : ∀ {f : ℂ × ℂ → ℂ × ℂ}, ContDiff ℂ 1 f →
       Hol (chartedSpaceSelf (ℂ × ℂ)) (chartedSpaceSelf (ℂ × ℂ)) f :=
     fun hf => hf.contMDiff
   refine ⟨?_, fun z => ?_, fun t => ?_, fun h => ?_, fun p v => ?_⟩
   · have h₁ : Hol (chartedSpaceSelf (ℂ × ℂ)) (inferInstance : ChartedSpace ℂ ℂ) Prod.fst :=
       (contDiff_fst : ContDiff ℂ 1 (Prod.fst : ℂ × ℂ → ℂ)).contMDiff
-    have h₂ := hol_comp_explicit _ _ _ h₁ hDs
-    have hfun : (Prod.fst : ℂ × ℂ → ℂ) = Prod.fst ∘ conjugateShear.symm := by
+    have h₂ := hol_comp_explicit _ _ _ h₁ hDf
+    have hfun : (Prod.fst : ℂ × ℂ → ℂ) = Prod.fst ∘ conjugateShear := by
       funext p
       rfl
     rw [hfun]
     exact h₂
   · have h₁ : Hol (inferInstance : ChartedSpace ℂ ℂ) (chartedSpaceSelf (ℂ × ℂ))
-        (fun w : ℂ => (z, w - conj z)) :=
-      (contDiff_const.prodMk (contDiff_id.sub contDiff_const)).contMDiff
-    have h₂ := hol_comp_explicit _ _ _ hDf h₁
-    have hfun : (fun w : ℂ => (z, w)) = conjugateShear ∘ (fun w : ℂ => (z, w - conj z)) := by
+        (fun w : ℂ => (z, w + conj z)) :=
+      (contDiff_const.prodMk (contDiff_id.add contDiff_const)).contMDiff
+    have h₂ := hol_comp_explicit _ _ _ hDs h₁
+    have hfun : (fun w : ℂ => (z, w)) = conjugateShear.symm ∘ (fun w : ℂ => (z, w + conj z)) := by
       funext w
-      show (z, w) = (z, w - conj z + conj z)
-      rw [sub_add_cancel]
+      show (z, w) = (z, w + conj z - conj z)
+      rw [add_sub_cancel_right]
     rw [hfun]
     exact h₂
-  · have h₁ := hol_comp_explicit _ _ _ hDf (hol_comp_explicit _ _ _
+  · have h₁ := hol_comp_explicit _ _ _ hDs (hol_comp_explicit _ _ _
       (std (contDiff_fst.prodMk (contDiff_snd.add contDiff_const) :
-        ContDiff ℂ 1 (fun p : ℂ × ℂ => (p.1, p.2 + t)))) hDs)
+        ContDiff ℂ 1 (fun p : ℂ × ℂ => (p.1, p.2 + t)))) hDf)
     have hfun : (fun p : ℂ × ℂ => (p.1, p.2 + t)) =
-        conjugateShear ∘ (fun p : ℂ × ℂ => (p.1, p.2 + t)) ∘ conjugateShear.symm := by
+        conjugateShear.symm ∘ (fun p : ℂ × ℂ => (p.1, p.2 + t)) ∘ conjugateShear := by
       funext p
-      show (p.1, p.2 + t) = (p.1, p.2 - conj p.1 + t + conj p.1)
+      show (p.1, p.2 + t) = (p.1, p.2 + conj p.1 + t - conj p.1)
       congr 1
       ring
     rw [hfun]
     exact h₁
-  · have h₁ := hol_comp_explicit _ _ _ hDs h
+  · have h₁ := hol_comp_explicit _ _ _ hDf h
     let _c := chartedSpaceSelf (ℂ × ℂ)
-    have h₂ : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) 1 (conjugateShear.symm ∘ fun z : ℂ => (z, (0 : ℂ))) := h₁
-    have h₃ : ContDiff ℂ 1 (conjugateShear.symm ∘ fun z : ℂ => (z, (0 : ℂ))) := contMDiff_iff_contDiff.1 h₂
-    have h₄ : (conjugateShear.symm ∘ fun z : ℂ => (z, (0 : ℂ))) = fun z => (z, -conj z) := by
+    have h₂ : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ × ℂ) 1 (conjugateShear ∘ fun z : ℂ => (z, (0 : ℂ))) := h₁
+    have h₃ : ContDiff ℂ 1 (conjugateShear ∘ fun z : ℂ => (z, (0 : ℂ))) := contMDiff_iff_contDiff.1 h₂
+    have h₄ : (conjugateShear ∘ fun z : ℂ => (z, (0 : ℂ))) = fun z => (z, conj z) := by
       funext z
-      show (z, 0 - conj z) = (z, -conj z)
-      rw [zero_sub]
+      show (z, 0 + conj z) = (z, conj z)
+      rw [zero_add]
     rw [h₄] at h₃
-    have h₅ : DifferentiableAt ℂ (fun z : ℂ => -(-conj z)) 0 :=
-      ((contDiff_snd.comp h₃).differentiable one_ne_zero 0).neg
-    simp only [neg_neg] at h₅
+    have h₅ : DifferentiableAt ℂ (fun z : ℂ => conj z) 0 :=
+      (contDiff_snd.comp h₃).differentiable one_ne_zero 0
     exact not_differentiableAt_conj 0 h₅
   · let Sℝ : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) := (ContinuousLinearMap.fst ℝ ℂ ℂ).prod
       (ContinuousLinearMap.snd ℝ ℂ ℂ +

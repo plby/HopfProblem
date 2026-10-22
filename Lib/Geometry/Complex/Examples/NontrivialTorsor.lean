@@ -138,11 +138,6 @@ theorem squareAffineAction_apply (g : Multiplicative (ℤ × ℤ)) (z w : ℂ) :
 
 attribute [local instance] squareAffineAction
 
-/-- The action on points of `ℂ × (ℂ ⧸ Λ)`. -/
-theorem square_smul_def (g : Multiplicative (ℤ × ℤ)) (y : ℂ × (ℂ ⧸ squareLattice)) :
-    g • y = (y.1 + squareShift g,
-      y.2 + squareLattice.mkQ (((Multiplicative.toAdd g).2 : ℂ) / 2)) := rfl
-
 /-- The quotient of `ℂ × (ℂ ⧸ Λ)` by the action of `ℤ²`. -/
 def SquareAffineQuotient : Type :=
   letI := squareAffineAction
@@ -207,7 +202,7 @@ theorem square_smul_hol (g : Multiplicative (ℤ × ℤ)) :
 def squareExampleAtlas : Atlas (ℂ × ℂ) SquareAffineQuotient :=
   quotientAtlas squareTotalAtlas square_isQuotientCoveringMap square_smul_hol
 
-/-- The lattice vectors project to zero in the torus. -/
+/-- The shift `m + i n` of `(m, n) ∈ ℤ²` lies in the square lattice. -/
 theorem squareShift_mem (g : Multiplicative (ℤ × ℤ)) : squareShift g ∈ squareLattice :=
   lattice_vector_mem _ _
 

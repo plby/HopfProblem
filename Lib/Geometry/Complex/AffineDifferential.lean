@@ -61,13 +61,14 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteD
 variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
 include fdE fdV fdW fdF
 
-omit fdW fdF in
+omit fdE fdV fdW fdF in
 /-- A real smooth map into a vector space is continuous. -/
 theorem smooth_continuous (t : B → V)
     (ht : Smooth a.charts (inferInstance : ChartedSpace V V) t) : Continuous t := by
   let _i := a.charts
   exact ContMDiff.continuous (ht : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V) ∞ t)
 
+omit fdE fdV fdW fdF in
 /-- The fibrewise translation `(b, x) ↦ (b, x + t b)` by a real smooth map. -/
 def affineTranslation (t : B → V)
     (ht : Smooth a.charts (inferInstance : ChartedSpace V V) t) : (B × V) ≃ₜ (B × V) where

@@ -124,9 +124,6 @@ def restrictEmbed (R : RealForm V W) : (W →L[ℂ] F) →L[ℝ] (V →L[ℝ] F)
 theorem restrictEmbed_apply (S : W →L[ℂ] F) :
     restrictEmbed (F := F) R S = (S.restrictScalars ℝ).comp R.embed := rfl
 
-theorem frameRealMap_eq (Q : QuotientFrame P) (b : B) :
-    frameRealMap P Q b = restrictEmbed R (Q.matrix b) := rfl
-
 def periodChart (Q : QuotientFrame P) (e : OpenPartialHomeomorph B E)
     (he : e.source ⊆ Q.domain) [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : OpenPartialHomeomorph (B × V) (E × F) where
   toFun p := (e p.1, Q.matrix p.1 (R.embed p.2))

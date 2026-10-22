@@ -16,7 +16,9 @@ inverses are holomorphic (`quotient_locally_biholomorphic`), a map out of the qu
 holomorphic exactly when its composite with the projection is (`quotient_hol_iff`), and these
 properties characterize the structure (`quotientAtlas_unique`). The orbit projection of a free
 properly discontinuous action on a second-countable locally compact Hausdorff space is such a
-covering, with Hausdorff second-countable quotient (`free_quotient_topology`).
+covering, with Hausdorff second-countable quotient (`free_quotient_topology`). A quotient
+covering of `Y` by the translations of a subgroup `H` induces the quotient covering of `B × Y` by
+the translations of the second factor (`fibreTranslation`, `fibre_isQuotientCoveringMap`).
 -/
 
 noncomputable section
@@ -46,6 +48,32 @@ theorem holAt_of_eventuallyEq_comp (cX : ChartedSpace E₁ X) (cY : ChartedSpace
   let _y := cY
   let _z := cZ
   exact (hg.comp x hf).congr_of_eventuallyEq hh
+
+end
+
+section
+
+/-- Changing the model preserves holomorphy of self-maps. -/
+theorem hol_modelChange {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X]
+    {Y : Type uV} [NormedAddCommGroup Y] [NormedSpace ℂ Y] {M : Type u} [TopologicalSpace M]
+    (c : Atlas X M) (L : X ≃L[ℂ] Y) :
+    Hol c.charts (letI := c.charts; ComplexManifold.modelChange (M := M) L) id ∧
+    Hol (letI := c.charts; ComplexManifold.modelChange (M := M) L) c.charts id := by
+  let _c := c.charts
+  have _cj := c.manifold
+  obtain ⟨e, he⟩ := ComplexManifold.modelChange_identity (M := M) L
+  let _m := ComplexManifold.modelChange (M := M) (E := X) L
+  have hfun : ∀ x, e x = x := fun x => by
+    rw [← Diffeomorph.coe_toHomeomorph, he]
+    rfl
+  have hfun' : ∀ x, e.symm x = x := fun x => by
+    rw [← Diffeomorph.coe_toHomeomorph_symm, he]
+    rfl
+  refine ⟨?_, ?_⟩
+  · show ContMDiff 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 id
+    exact e.contMDiff.congr fun x => (hfun x).symm
+  · show ContMDiff 𝓘(ℂ, Y) 𝓘(ℂ, X) 1 id
+    exact e.symm.contMDiff.congr fun x => (hfun' x).symm
 
 end
 
@@ -113,6 +141,63 @@ theorem quotientAtlas_unique (b : Atlas E Q)
     (hpq _) hL ?_
   filter_upwards [(CoveringQuotient.localInverse hq x).open_source.mem_nhds hx] with y hy
   exact (CoveringQuotient.project_localInverse hq x hy).symm
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {Y : Type uV} [AddCommGroup Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
+variable {X : Type uW} [TopologicalSpace X]
+
+/-- Translation of the second factor of `B × Y` by the elements of a subgroup `H` of `Y`, as an
+action of `Multiplicative H`. -/
+@[instance_reducible]
+def fibreTranslation (H : AddSubgroup Y) : MulAction (Multiplicative H) (B × Y) where
+  smul g p := (p.1, p.2 + ((Multiplicative.toAdd g : H) : Y))
+  one_smul p := by
+    show (p.1, p.2 + ((Multiplicative.toAdd (1 : Multiplicative H) : H) : Y)) = p
+    simp
+  mul_smul g h p := by
+    show (p.1, p.2 + ((Multiplicative.toAdd (g * h) : H) : Y)) =
+      (p.1, (p.2 + ((Multiplicative.toAdd h : H) : Y)) + ((Multiplicative.toAdd g : H) : Y))
+    simp only [toAdd_mul, AddSubgroup.coe_add]
+    rw [add_assoc, add_comm ((Multiplicative.toAdd g : H) : Y)]
+
+/-- A quotient covering of `Y` by translations of a subgroup induces the quotient covering of
+`B × Y` by the translations of the second factor. -/
+theorem fibre_isQuotientCoveringMap (H : AddSubgroup Y) {f : Y → X}
+    (hf : IsAddQuotientCoveringMap f H) :
+    letI := fibreTranslation (B := B) H
+    IsQuotientCoveringMap (fun p : B × Y => (p.1, f p.2)) (Multiplicative H) := by
+  letI := fibreTranslation (B := B) H
+  have hopen : IsOpenQuotientMap f :=
+    ⟨hf.surjective, hf.continuous, hf.isCoveringMap.isLocalHomeomorph.isOpenMap⟩
+  have hvadd : ∀ (g : H) (y : Y), g +ᵥ y = (g : Y) + y := fun _ _ => rfl
+  refine
+    { toIsQuotientMap := (IsOpenQuotientMap.id.prodMap hopen).isQuotientMap
+      continuous_const_smul := fun g =>
+        continuous_fst.prodMk (continuous_snd.add continuous_const)
+      apply_eq_iff_mem_orbit := ?_
+      disjoint := ?_ }
+  · intro e₁ e₂
+    constructor
+    · intro h
+      have h₁ : e₁.1 = e₂.1 := (Prod.ext_iff.1 h).1
+      obtain ⟨g, hg⟩ := hf.apply_eq_iff_mem_orbit.1 (Prod.ext_iff.1 h).2
+      have hg : g +ᵥ e₂.2 = e₁.2 := hg
+      refine ⟨Multiplicative.ofAdd g, ?_⟩
+      show (e₂.1, e₂.2 + ((Multiplicative.toAdd (Multiplicative.ofAdd g) : H) : Y)) = e₁
+      rw [toAdd_ofAdd, add_comm, ← hvadd, hg, ← h₁]
+    · rintro ⟨g, rfl⟩
+      show (e₂.1, f (e₂.2 + ((Multiplicative.toAdd g : H) : Y))) = (e₂.1, f e₂.2)
+      rw [add_comm, ← hvadd, hf.map_vadd]
+  · intro e
+    obtain ⟨U, hU, hdisj⟩ := hf.disjoint e.2
+    refine ⟨univ ×ˢ U, prod_mem_nhds Filter.univ_mem hU, ?_⟩
+    rintro g ⟨_, ⟨x, hx, rfl⟩, hgx⟩
+    have h := hdisj (Multiplicative.toAdd g)
+      ⟨x.2 + ((Multiplicative.toAdd g : H) : Y), ⟨x.2, hx.2, by show _ +ᵥ x.2 = _; rw [hvadd, add_comm]⟩, hgx.2⟩
+    exact toAdd_eq_zero.1 h
 
 end
 

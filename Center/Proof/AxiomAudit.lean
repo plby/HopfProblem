@@ -1391,6 +1391,3 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.AttachingInput.backward
 #check @Center.Native.Complex.closedRealization
 #print axioms Center.Native.Complex.closedRealization
-
-
-

@@ -73,64 +73,6 @@ theorem discrete_translation_proper {B : Type uB} [TopologicalSpace B]
 end
 
 section
-variable {B : Type uB} [TopologicalSpace B]
-variable {V : Type uV} [NormedAddCommGroup V]
-
-/-- Translation of the second factor of `B × V` by the elements of a subgroup `D`. -/
-@[instance_reducible]
-def discreteTranslation (D : AddSubgroup V) : MulAction (Multiplicative D) (B × V) where
-  smul g p := (p.1, p.2 + ((Multiplicative.toAdd g : D) : V))
-  one_smul p := by
-    show (p.1, p.2 + ((Multiplicative.toAdd (1 : Multiplicative D) : D) : V)) = p
-    simp
-  mul_smul g h p := by
-    show (p.1, p.2 + ((Multiplicative.toAdd (g * h) : D) : V)) =
-      (p.1, (p.2 + ((Multiplicative.toAdd h : D) : V)) + ((Multiplicative.toAdd g : D) : V))
-    simp only [toAdd_mul, AddSubgroup.coe_add]
-    rw [add_assoc, add_comm ((Multiplicative.toAdd g : D) : V)]
-
-/-- The quotient covering `B × V → B × (V ⧸ D)` of a discrete subgroup. -/
-theorem discrete_isQuotientCoveringMap (D : AddSubgroup V) [DiscreteTopology D] :
-    letI := discreteTranslation (B := B) D
-    IsQuotientCoveringMap (fun p : B × V => (p.1, D.toIntSubmodule.mkQ p.2))
-      (Multiplicative D) := by
-  letI := discreteTranslation (B := B) D
-  have hf : IsAddQuotientCoveringMap (D.toIntSubmodule.mkQ : V → V ⧸ D.toIntSubmodule) D :=
-    AddSubgroup.isAddQuotientCoveringMap_of_comm D DiscreteTopology.isDiscrete
-  have hopen : IsOpenQuotientMap (D.toIntSubmodule.mkQ : V → V ⧸ D.toIntSubmodule) :=
-    ⟨hf.surjective, hf.continuous, hf.isCoveringMap.isLocalHomeomorph.isOpenMap⟩
-  have hvadd : ∀ (g : D) (y : V), g +ᵥ y = (g : V) + y := fun _ _ => rfl
-  refine
-    { toIsQuotientMap := (IsOpenQuotientMap.id.prodMap hopen).isQuotientMap
-      continuous_const_smul := fun g =>
-        continuous_fst.prodMk (continuous_snd.add continuous_const)
-      apply_eq_iff_mem_orbit := ?_
-      disjoint := ?_ }
-  · intro e₁ e₂
-    constructor
-    · intro h
-      have h₁ : e₁.1 = e₂.1 := (Prod.ext_iff.1 h).1
-      obtain ⟨g, hg⟩ := hf.apply_eq_iff_mem_orbit.1 (Prod.ext_iff.1 h).2
-      have hg : g +ᵥ e₂.2 = e₁.2 := hg
-      refine ⟨Multiplicative.ofAdd g, ?_⟩
-      show (e₂.1, e₂.2 + ((Multiplicative.toAdd (Multiplicative.ofAdd g) : D) : V)) = e₁
-      rw [toAdd_ofAdd, add_comm, ← hvadd, hg, ← h₁]
-    · rintro ⟨g, rfl⟩
-      show (e₂.1, D.toIntSubmodule.mkQ (e₂.2 + ((Multiplicative.toAdd g : D) : V))) =
-        (e₂.1, D.toIntSubmodule.mkQ e₂.2)
-      rw [add_comm, ← hvadd, hf.map_vadd]
-  · intro e
-    obtain ⟨U, hU, hdisj⟩ := hf.disjoint e.2
-    refine ⟨univ ×ˢ U, prod_mem_nhds Filter.univ_mem hU, ?_⟩
-    rintro g ⟨_, ⟨x, hx, rfl⟩, hgx⟩
-    have h := hdisj (Multiplicative.toAdd g)
-      ⟨x.2 + ((Multiplicative.toAdd g : D) : V),
-        ⟨x.2, hx.2, by show _ +ᵥ x.2 = _; rw [hvadd, add_comm]⟩, hgx.2⟩
-    exact toAdd_eq_zero.1 h
-
-end
-
-section
 variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
@@ -145,19 +87,25 @@ the translations of `D`. -/
 def discreteAtlas (P : HolomorphicPeriodFamily F a R) (D : AddSubgroup V) [DiscreteTopology D]
     [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W]
     [FiniteDimensional ℂ F] : Atlas (E × F) (B × (V ⧸ D.toIntSubmodule)) :=
-  letI := discreteTranslation (B := B) D
-  quotientAtlas (vectorAtlas P) (discrete_isQuotientCoveringMap D)
+  letI := fibreTranslation (B := B) D
+  quotientAtlas (vectorAtlas P) (fibre_isQuotientCoveringMap D
+    (AddSubgroup.isAddQuotientCoveringMap_of_comm D DiscreteTopology.isDiscrete :
+      IsAddQuotientCoveringMap (D.toIntSubmodule.mkQ : V → V ⧸ D.toIntSubmodule) D))
     fun g => (constant_translation P _).1
 
 theorem discrete_projection :
     Hol (discreteAtlas P D).charts a.charts Prod.fst ∧
     Hol (vectorAtlas P).charts (discreteAtlas P D).charts
       (fun p : B × V => (p.1,D.toIntSubmodule.mkQ p.2)) := by
-  letI := discreteTranslation (B := B) D
-  refine ⟨(quotient_hol_iff (vectorAtlas P) (discrete_isQuotientCoveringMap D)
+  letI := fibreTranslation (B := B) D
+  refine ⟨(quotient_hol_iff (vectorAtlas P) (fibre_isQuotientCoveringMap D
+    (AddSubgroup.isAddQuotientCoveringMap_of_comm D DiscreteTopology.isDiscrete :
+      IsAddQuotientCoveringMap (D.toIntSubmodule.mkQ : V → V ⧸ D.toIntSubmodule) D))
     (fun g => (constant_translation P _).1) a Prod.fst).2 (vector_projection P).1, ?_⟩
-  exact (quotient_locally_biholomorphic (vectorAtlas P)
-    (discrete_isQuotientCoveringMap D) fun g => (constant_translation P _).1).1
+  exact (quotient_locally_biholomorphic (vectorAtlas P) (fibre_isQuotientCoveringMap D
+    (AddSubgroup.isAddQuotientCoveringMap_of_comm D DiscreteTopology.isDiscrete :
+      IsAddQuotientCoveringMap (D.toIntSubmodule.mkQ : V → V ⧸ D.toIntSubmodule) D))
+    fun g => (constant_translation P _).1).1
 
 end
 
