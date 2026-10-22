@@ -73,6 +73,14 @@ theorem native_w1_zero_of_homology (H : closedCenter.HomologyReceipts) :
     W1 (closedCenter.Space 0) :=
   (nativeCarrierDataOfHomology H).w1_zero_of_simplyConnected toric_simplyConnectedSpace_zero
 
+/-- Under homology vanishing in degrees two to five, a member of the native family is
+homeomorphic to the six-sphere exactly when it is the zero member: a homeomorphism gives simple
+connectivity, which forces zero framing. -/
+theorem native_w1_iff_of_homology (H : closedCenter.HomologyReceipts) (ℓ : ℤ) :
+    W1 (ToricClosed ℓ) ↔ ℓ = 0 :=
+  ⟨fun h => toric_ell_eq_zero_of_simplyConnected ℓ (simplyConnectedSpace_of_w1 h),
+    fun h => by subst h; exact native_w1_zero_of_homology H⟩
+
 /-- Homology vanishing in degrees two to five and a complex atlas on the native zero center
 give a complex atlas on the standard six-sphere with `C¹` transitions. -/
 theorem mathoverflow_1973_of_native_homology (H : closedCenter.HomologyReceipts)
