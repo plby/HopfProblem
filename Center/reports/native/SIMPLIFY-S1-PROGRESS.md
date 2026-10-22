@@ -5,27 +5,31 @@ Branch `seat/stage6-simplify-S1` from `center/native @ 62194e21`. Ledger
 `dda517b6876f5913f017cebe318b71362b81b9b71142c8a0cdcd9a90fbe6efd5` (verified). Brief
 `/home/goblin/seats/stage6-simplify-S1/SEAT.md`. Lake only through
 `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 
 ## Done
 
-- N01 (W01): reuse-only boundary, no commit. All 13 retained declarations checked against the
-  recorded types (probe `s1_probe_N01.lean` in the scratch directory), focused check
-  `lake.sh build Center.Native.FinitePointQuotients Center.Native.FinitePointMappingTori` →
-  `Build completed successfully (8821 jobs).`, axioms within [propext, Classical.choice, Quot.sound].
-- N02 (W02): `CyclicIntegralAlgebra.positive_nsmul_injective` in
-  `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` (import
-  `Mathlib.Algebra.Module.Projective` added per the recorded import list). Commit: see git log
-  `(S1-N02)`.
-
-## In progress
-
-- N03 (W03): new modules `Lib/AlgebraicTopology/SingularCochains/RelativeCup.lean` and
-  `Lib/Topology/MappingTorus/RelativeCohomology.lean`.
+- N01 (W01): reuse-only boundary, no commit (retained declarations checked against the recorded
+  types; focused check green).
+- N02 (W02): `CyclicIntegralAlgebra.positive_nsmul_injective`. Commit `00b537d5`.
+- N03 (W03): new modules `Lib/AlgebraicTopology/SingularCochains/RelativeCup.lean` (relative cup
+  product, naturality, forgetting, homotopy invariance of relative cohomology via the cylinder and
+  the five lemma) and `Lib/Topology/MappingTorus/RelativeCohomology.lean` (cohomology of a binary
+  sum, the ends of the cylinder, the suspension isomorphism, `ε ∪ pr₂^*`, naturality, the
+  connecting homomorphism on representatives, the collar retraction, excision of the fibre and
+  `cut_bijective`). Both registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`. Commit: see
+  git log `(S1-N03)`.
 
 ## Next
 
-N03, N04, N05, N06, N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if
-their frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
+N04 (W04, `Lib/Topology/MappingTorus/Cohomology.lean`, the cohomological Wang sequence), then
+N05, N06, N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
+
+Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
+<node> <imports>` turns the ledger's signature blocks into `example : ∀ binders, type := @name`
+checks (and `rfl` checks of recorded bodies); `mkax.py <node>` lists the outputs with their
+files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
 
 ## Blocked
 

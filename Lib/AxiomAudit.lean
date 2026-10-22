@@ -10716,3 +10716,76 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.exists_nonzero_multiple_extension
 #check @SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
 #print axioms SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N02) -/
+
+#check @CyclicIntegralAlgebra.positive_nsmul_injective
+#print axioms CyclicIntegralAlgebra.positive_nsmul_injective
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.RelativeCup` (N03) -/
+
+#check @RelativeSingularCohomology.relativeCupCocycle
+#print axioms RelativeSingularCohomology.relativeCupCocycle
+#check @RelativeSingularCohomology.relativeCupCocycle_lift
+#print axioms RelativeSingularCohomology.relativeCupCocycle_lift
+#check @RelativeSingularCohomology.relativeCup
+#print axioms RelativeSingularCohomology.relativeCup
+#check @RelativeSingularCohomology.relativeCup_class
+#print axioms RelativeSingularCohomology.relativeCup_class
+#check @RelativeSingularCohomology.relativeCup_natural
+#print axioms RelativeSingularCohomology.relativeCup_natural
+#check @RelativeSingularCohomology.relativeCup_forget
+#print axioms RelativeSingularCohomology.relativeCup_forget
+#check @RelativeSingularCohomology.relativePullback_homotopy
+#print axioms RelativeSingularCohomology.relativePullback_homotopy
+
+/-! ## `Lib.Topology.MappingTorus.RelativeCohomology` (N03) -/
+
+#check @MappingTorusCohomology.cylinder
+#print axioms MappingTorusCohomology.cylinder
+#check @MappingTorusCohomology.endpoints
+#print axioms MappingTorusCohomology.endpoints
+#check @MappingTorusCohomology.endpoint
+#print axioms MappingTorusCohomology.endpoint
+#check @MappingTorusCohomology.endpoint_val
+#print axioms MappingTorusCohomology.endpoint_val
+#check @MappingTorusCohomology.endpointsEquiv
+#print axioms MappingTorusCohomology.endpointsEquiv
+#check @MappingTorusCohomology.endpointsEquiv_apply
+#print axioms MappingTorusCohomology.endpointsEquiv_apply
+#check @MappingTorusCohomology.suspension
+#print axioms MappingTorusCohomology.suspension
+#check @MappingTorusCohomology.suspension_apply
+#print axioms MappingTorusCohomology.suspension_apply
+#check @MappingTorusCohomology.connecting_endpoints
+#print axioms MappingTorusCohomology.connecting_endpoints
+#check @MappingTorusCohomology.cylinder_zero
+#print axioms MappingTorusCohomology.cylinder_zero
+#check @MappingTorusCohomology.cylinderUnit
+#print axioms MappingTorusCohomology.cylinderUnit
+#check @MappingTorusCohomology.suspension_cup
+#print axioms MappingTorusCohomology.suspension_cup
+#check @MappingTorusCohomology.cylinderMap
+#print axioms MappingTorusCohomology.cylinderMap
+#check @MappingTorusCohomology.cylinderMap_endpoints
+#print axioms MappingTorusCohomology.cylinderMap_endpoints
+#check @MappingTorusCohomology.suspension_natural
+#print axioms MappingTorusCohomology.suspension_natural
+#check @MappingTorusCohomology.fibre
+#print axioms MappingTorusCohomology.fibre
+#check @MappingTorusCohomology.cut
+#print axioms MappingTorusCohomology.cut
+#check @MappingTorusCohomology.cut_apply
+#print axioms MappingTorusCohomology.cut_apply
+#check @MappingTorusCohomology.cut_endpoints
+#print axioms MappingTorusCohomology.cut_endpoints
+#check @MappingTorusCohomology.cut_bijective
+#print axioms MappingTorusCohomology.cut_bijective
+#check @MappingTorusCohomology.cutEquiv
+#print axioms MappingTorusCohomology.cutEquiv
+#check @MappingTorusCohomology.mappingTorus_relative_zero
+#print axioms MappingTorusCohomology.mappingTorus_relative_zero
+#check @MappingTorusCohomology.fibreHomeomorph
+#print axioms MappingTorusCohomology.fibreHomeomorph
+#check @MappingTorusCohomology.fibreHomeomorph_val
+#print axioms MappingTorusCohomology.fibreHomeomorph_val

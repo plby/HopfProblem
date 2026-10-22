@@ -810,6 +810,8 @@ import Lib.Geometry.Toric.A2.MarkedHomotopy
 import Lib.Geometry.Toric.A2.Specialization
 import Lib.Geometry.Toric.A2.IntegralSpecialization
 import Lib.Algebra.Homology.CyclicCochainCone
+import Lib.AlgebraicTopology.SingularCochains.RelativeCup
+import Lib.Topology.MappingTorus.RelativeCohomology
 
 /-!
 # Reusable V10 Section 6 library
