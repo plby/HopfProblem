@@ -172,13 +172,27 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8713 jobs).` Axioms: all 4 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N09)`.
 
+- C2-N10 — `Lib/Geometry/Complex/LinearCovariance.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 5 recorded outputs (`complexify`, `complexify_apply`,
+  `Covariant`, `linear_covariance`, `covariance_iff_intertwines`). Helpers: `complexify_embed`,
+  `re_complexify`, `im_complexify`. Note for consumers: because of the recorded
+  `include fdE fdV fdW fdF`, the theorems of this section (`complexify_apply` and the helpers)
+  carry the unused types `E`, `F` with their finite-dimensionality instances as implicit
+  arguments; use them as `complexify_apply (E := E) (F := F)` (or with all explicit arguments)
+  in rewrites, otherwise the instance problem is stuck. `complexify` itself does not carry them.
+  `linear_covariance`: `C b = L'_{h b} ∘ complexify A ∘ σ_b` for a chosen right inverse `σ_b` of
+  `L_b`; locally `σ_z` may be replaced by `ι (L_z ι)⁻¹`, which is holomorphic.
+  Focused check `lake.sh build Lib.Geometry.Complex.LinearCovariance` →
+  `Build completed successfully (8713 jobs).` Axioms: all 5 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N10)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N10 — ledger record at line 1027.
+- C2-N11 — ledger record at line 1097.
 
 ## Blocked
 

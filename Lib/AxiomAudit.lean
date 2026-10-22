@@ -9839,6 +9839,20 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.shearAtlas_counterexample
 
 
+/-! ## `Lib.Geometry.Complex.LinearCovariance` -/
+#check @ComplexGeometry.complexify
+#print axioms ComplexGeometry.complexify
+#check @ComplexGeometry.complexify_apply
+#print axioms ComplexGeometry.complexify_apply
+#check @ComplexGeometry.Covariant
+#print axioms ComplexGeometry.Covariant
+#check @ComplexGeometry.linear_covariance
+#print axioms ComplexGeometry.linear_covariance
+#check @ComplexGeometry.covariance_iff_intertwines
+#print axioms ComplexGeometry.covariance_iff_intertwines
+
+
+
 
 
 

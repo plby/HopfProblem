@@ -187,6 +187,7 @@ import Lib.Geometry.Complex.PeriodFamily
 import Lib.Geometry.Complex.PeriodQuotient
 import Lib.Geometry.Complex.TorusFamily
 import Lib.Geometry.Complex.Examples.Shear
+import Lib.Geometry.Complex.LinearCovariance
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
