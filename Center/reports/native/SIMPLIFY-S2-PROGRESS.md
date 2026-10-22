@@ -51,19 +51,19 @@ not retire (it retires only `FamilyCarrier.lowerTransfer_iff` / `w3_of_lowerTran
 - N25 (B14): `Center.FamilyCarrier` carries `lowerTransferAtZero` instead of
   `lowerTransfer_iff`; `w3_of_lowerTransfer` retired; `w2_to_w3`, `w2_iff` through the residual
   character; `nativeCarrier` derives the zero-page transfer; register
-  `Center/Native/PLACEHOLDERS.md` records (S), (F), (C). Commit: git log `(S2-N25)`.
+  `Center/Native/PLACEHOLDERS.md` records (S), (F), (C); `Center/Proof/AxiomAudit.lean` probes
+  `lowerTransferAtZero` in place of the retired `w3_of_lowerTransfer`. Commit `0ece24d7`.
+- Standard checks, audits, census, isolation greps and both closure counts (0 from
+  `Shared.Proof.LCP`, 0 from `Hopf`) green at `0ece24d7`; receipt
+  `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
 
 ## In progress
 
-- none (all 25 boundaries committed).
+- none.
 
 ## Next
 
-- Final: standard checks (`lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`, the
-  chain, the audits, `python3 scripts/lib_stock_census.py --check`, isolation greps), the two
-  closure counts (`scripts/closure_count.lean W4W1.NativeCircuit
-  Center.Native.mathoverflow_1973_of_native` with prefixes `Shared.Proof.LCP` and `Hopf`), the
-  receipt `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
+- nothing: the packet is complete; the coordinator runs the comprehensive gate once.
 
 ## Blocked / returns / supplier waits
 
