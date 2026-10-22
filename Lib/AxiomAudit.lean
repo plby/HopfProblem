@@ -9865,6 +9865,18 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affineSection_frame_independent
 
 
+/-! ## `Lib.Geometry.Complex.AffineMap` -/
+#check @ComplexGeometry.affine_hol_iff
+#print axioms ComplexGeometry.affine_hol_iff
+#check @ComplexGeometry.affine_biholomorphic
+#print axioms ComplexGeometry.affine_biholomorphic
+#check @ComplexGeometry.affine_torus_holomorphic
+#print axioms ComplexGeometry.affine_torus_holomorphic
+#check @ComplexGeometry.affine_torus_biholomorphic
+#print axioms ComplexGeometry.affine_torus_biholomorphic
+
+
+
 
 
 

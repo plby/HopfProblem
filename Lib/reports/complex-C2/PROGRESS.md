@@ -200,13 +200,29 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8713 jobs).` Axioms: all 5 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N11)`.
 
+- C2-N12 — `Lib/Geometry/Complex/AffineMap.lean` (new; imports `TorusFamily`,
+  `LinearCovariance`, `AffineSection`; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 4 recorded outputs (`affine_hol_iff`, `affine_biholomorphic`,
+  `affine_torus_holomorphic`, `affine_torus_biholomorphic`). Helpers: `covariant_symm`,
+  `affineSection_symm` (translation part `-A⁻¹ t h⁻¹` of the inverse), `torusAffine`
+  (+ `_mk`, `_hol`: the descended map `(b, ξ) ↦ (h b, Ā ξ + [t b])` with `Ā = Λ.mapQ Λ' A`).
+  `affine_hol_iff`: in period charts the map is `(z, w) ↦ (h z, C(z) w + L'(t)(z))` with `C` of
+  `linear_covariance`; conversely `b ↦ (h b, t b)` is holomorphic and its period chart
+  coordinate in any frame (`periodChart` over a restricted chart, in the maximal atlas) is the
+  frame coordinate of `t`. Note for consumers: the recorded `include fdE fdV fdW fdF` makes the
+  N11 theorems carry the unused `V W F`; call e.g. `affineSection_smooth (V := V) (W := W)
+  (F := F) P' …`.
+  Focused check `lake.sh build Lib.Geometry.Complex.AffineMap` →
+  `Build completed successfully (8720 jobs).` Axioms: all 4 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N12)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N12 — ledger record at line 1181.
+- C2-N13 — ledger record at line 1269.
 
 ## Blocked
 
