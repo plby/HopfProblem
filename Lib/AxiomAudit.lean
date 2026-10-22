@@ -11895,3 +11895,13 @@ is an evidence command rather than library content.
 #print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo
 #check @SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk
 #print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.GraphCylinder` -/
+#check @SingularHomology.GraphCylinder.IsFiniteGraph
+#print axioms SingularHomology.GraphCylinder.IsFiniteGraph
+#check @SingularHomology.GraphCylinder.mixed_cycle
+#print axioms SingularHomology.GraphCylinder.mixed_cycle
+#check @SingularHomology.GraphCylinder.replace_base_cycle
+#print axioms SingularHomology.GraphCylinder.replace_base_cycle
+#check @SingularHomology.GraphCylinder.loop_class_of_lift
+#print axioms SingularHomology.GraphCylinder.loop_class_of_lift

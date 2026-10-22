@@ -15,16 +15,17 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-02 | N02 | — (retained) | as above |
 | CF2-03 | N03 | `d9df05ba` | `Center/Native/CuspFibre/CollapseCoordinates.lean` |
 | CF2-04 | N04 | `999546d3` | `Lib/AlgebraicTopology/SingularHomology/Relative/Disconnected.lean` (module) |
-| CF2-05 | N05 | see `git log` (feat(Lib): the projective line as a collapsed cylinder) | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` (legacy); 30 outputs, types compared with the ledger block (all match); extra import `Lib.AlgebraicTopology.SingularHomology.Relative.Support` (FREE Lib, relative-cycle classes) |
+| CF2-05 | N05 | `f95529cb` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` (legacy); 30 outputs, types compared with the ledger block (all match); extra import `Lib.AlgebraicTopology.SingularHomology.Relative.Support` (FREE Lib, relative-cycle classes) |
+| CF2-06 | N06 | see `git log` (feat(Lib): graph cylinders) | `Lib/AlgebraicTopology/SingularHomology/GraphCylinder.lean` (legacy); 4 outputs, types match the ledger; extra import `Relative.Support`; `mixed_cycle` does not use `hgraph`, `hvertex`, `hsphere`, `hdistinct` (frozen statement kept; `linter.unusedVariables` silenced for it) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-06 (N06).
+CF2-07 (N07).
 
 ## Next
 
-N06, N07, N08, N09, N10, N11, N12, N14, N15 in this order.
+N07, N08, N09, N10, N11, N12, N14, N15 in this order.
 
 ## Tooling (scratch, not committed)
 
