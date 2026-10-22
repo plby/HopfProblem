@@ -408,14 +408,35 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   Lib.Geometry.Complex.PeriodPlane.Alternating` green; axioms of all 18 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N25)`.
 
+- C2-N26 (partial; `matrix_input_equivalence` RETURNED to Stage 5, see Blocked) —
+  `Lib/Geometry/Complex/MatrixInput.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), 12 of the 13 recorded outputs: the structure with constructor and
+  fields, `ofQuotientMatrices` (planes are the kernels; transversality `ker_transverse`, rank
+  `ker_finrank`, local frames `kernel_localFrame` = the frame construction of
+  `kernel_holomorphic` on an open set), `ofQuotientMatrices_kernel`,
+  `period_choice_independent` (`vectorAtlas_unique` with the fibre identity holomorphic,
+  `fibreAtlas_id_hol`). Focused check `lake.sh build Lib.Geometry.Complex.MatrixInput` green;
+  axioms of the 12 within [propext, Classical.choice, Quot.sound]. Commit: see git log
+  `(C2-N26)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N26 — ledger record at line 2594.
+- C2-N27 — ledger record at line 2664.
 
 ## Blocked
 
-- none
+- RETURN Stage 5 — C2-N26 `ComplexGeometry.matrix_input_equivalence`. As recorded,
+  `∃ D : QuotientMatrixInput (F := F) a R, …` leaves the universe of `QuotientMatrixInput.Index`
+  unconstrained; Lean generalizes it to a fresh universe parameter `u_1`, so the elaborated
+  statement asserts matrix input indexed in every universe, including universes below that of
+  `B`. The frame construction gives an index in `Type uB` (`ULift B`); a cover of an arbitrary
+  base (only `[TopologicalSpace B]` in this section) by frame domains indexed in a smaller
+  universe is not available. Proposed fix: write the existential as
+  `∃ D : QuotientMatrixInput.{uB} (F := F) a R` (or `.{max u uB}`), after which the proof is
+  the quotient frames `frameAt P b` indexed by `ULift B` (domains, matrices, `Q.kernel`,
+  `frameRealEquiv` bijectivity). The other 12 outputs of N26 are committed; no recorded
+  consumer uses `matrix_input_equivalence`.

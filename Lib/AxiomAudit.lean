@@ -9792,6 +9792,34 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.normalized_period_indefinite
 
 
+/-! ## `Lib.Geometry.Complex.MatrixInput` -/
+#check @ComplexGeometry.QuotientMatrixInput
+#print axioms ComplexGeometry.QuotientMatrixInput
+#check @ComplexGeometry.QuotientMatrixInput.mk
+#print axioms ComplexGeometry.QuotientMatrixInput.mk
+#check @ComplexGeometry.QuotientMatrixInput.Index
+#print axioms ComplexGeometry.QuotientMatrixInput.Index
+#check @ComplexGeometry.QuotientMatrixInput.domain
+#print axioms ComplexGeometry.QuotientMatrixInput.domain
+#check @ComplexGeometry.QuotientMatrixInput.cover
+#print axioms ComplexGeometry.QuotientMatrixInput.cover
+#check @ComplexGeometry.QuotientMatrixInput.matrix
+#print axioms ComplexGeometry.QuotientMatrixInput.matrix
+#check @ComplexGeometry.QuotientMatrixInput.holomorphic
+#print axioms ComplexGeometry.QuotientMatrixInput.holomorphic
+#check @ComplexGeometry.QuotientMatrixInput.real_bijective
+#print axioms ComplexGeometry.QuotientMatrixInput.real_bijective
+#check @ComplexGeometry.QuotientMatrixInput.same_kernel
+#print axioms ComplexGeometry.QuotientMatrixInput.same_kernel
+#check @ComplexGeometry.ofQuotientMatrices
+#print axioms ComplexGeometry.ofQuotientMatrices
+#check @ComplexGeometry.ofQuotientMatrices_kernel
+#print axioms ComplexGeometry.ofQuotientMatrices_kernel
+#check @ComplexGeometry.period_choice_independent
+#print axioms ComplexGeometry.period_choice_independent
+
+
+
 
 /-! ## `Lib.Geometry.Complex.PeriodFamily` -/
 #check @ComplexGeometry.vectorAtlas
