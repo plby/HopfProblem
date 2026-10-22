@@ -24,6 +24,10 @@ for which the projection, the fibre inclusions and the constant sections are hol
 period structure: in a chart of such a structure and a period chart, the real derivative of the
 transition is complex linear, because both charts send the split structure to multiplication
 by `i`.
+
+Translations `(b, y) ↦ (b, y + x)` by constant vectors are holomorphic (`constant_translation`):
+in a period chart they are `(z, w) ↦ (z, w + L_{ζ⁻¹ z} x)`, and the coordinate of a constant
+vector is holomorphic (`constant_section_coordinates`).
 -/
 
 noncomputable section
@@ -842,6 +846,93 @@ theorem fibreJ_smooth : Smooth a.charts
       refine (hinv.clm_comp (hT.const_smul Complex.I)).congr fun z hz => ?_
       exact hloc _ hz.2
     exact hrep.contDiffAt (hU.mem_nhds hmem)
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+include fdE fdV fdW fdF
+
+/-- Read through the preferred base chart, the coordinate of a constant vector in the preferred
+frame is holomorphic. -/
+theorem frameAt_constant_contDiffOn (b₀ : B) (x : V) :
+    ContDiffOn ℂ 1 (fun z => (frameAt P b₀).matrix ((baseChartAt P b₀).symm z) (R.embed x))
+      (baseChartAt P b₀).target := by
+  let _i := a.charts
+  have _j := a.manifold
+  have h : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 ((frameAt P b₀).matrix ∘ (baseChartAt P b₀).symm)
+      (baseChartAt P b₀).target :=
+    ((frameAt P b₀).holomorphic : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 _ _).comp
+      (contMDiffOn_symm_of_mem_maximalAtlas (baseChartAt_mem_maximalAtlas P b₀))
+      fun z hz => baseChartAt_source_subset P b₀ ((baseChartAt P b₀).map_target hz)
+  exact (contMDiffOn_iff_contDiffOn.1 h).clm_apply contDiffOn_const
+
+/-- Translation by a constant vector of `V` is holomorphic for the period structure. -/
+theorem translation_hol (x : V) :
+    Hol (vectorAtlas P).charts (vectorAtlas P).charts (fun p : B × V => (p.1, p.2 + x)) := by
+  let _c := (vectorAtlas P).charts
+  intro p
+  refine contMDiffAt_hol_of_chartRep (continuousAt_fst.prodMk (continuousAt_snd.add continuousAt_const)) ?_
+  set e := baseChartAt P p.1
+  set Q := frameAt P p.1
+  have hU : IsOpen (e.target ×ˢ (univ : Set F)) := e.open_target.prod isOpen_univ
+  have hmem : chartAt (E × F) p p ∈ e.target ×ˢ (univ : Set F) :=
+    ⟨e.map_source (mem_baseChartAt_source P p.1), trivial⟩
+  have hg := frameAt_constant_contDiffOn P p.1 x
+  have hrep : ContDiffAt ℂ 1 (fun q : E × F => (q.1, q.2 + Q.matrix (e.symm q.1) (R.embed x)))
+      (chartAt (E × F) p p) :=
+    contDiffAt_fst.prodMk (contDiffAt_snd.add
+      ((hg.contDiffAt (e.open_target.mem_nhds hmem.1)).comp _ contDiffAt_fst))
+  refine hrep.congr_of_eventuallyEq ?_
+  filter_upwards [hU.mem_nhds hmem] with q hq
+  have hq₁ : q.1 ∈ e.target := hq.1
+  have hb : e.symm q.1 ∈ Q.domain := baseChartAt_source_subset P p.1 (e.map_target hq₁)
+  show periodChart P Q e (baseChartAt_source_subset P p.1)
+      (((periodChart P Q e (baseChartAt_source_subset P p.1)).symm q).1,
+        ((periodChart P Q e (baseChartAt_source_subset P p.1)).symm q).2 + x) = _
+  rw [show q = (q.1, q.2) from rfl, periodChart_symm_apply P Q e _ q.1 hq₁ q.2, periodChart_apply,
+    e.right_inv hq₁, map_add, map_add, ← frameRealEquiv_apply P Q _ hb,
+    ContinuousLinearEquiv.apply_symm_apply]
+
+/-- Translations `(b, y) ↦ (b, y ± x)` by a constant vector are holomorphic for the period
+structure. -/
+theorem constant_translation (x : V) :
+    Hol (vectorAtlas P).charts (vectorAtlas P).charts (fun p : B × V => (p.1,p.2+x)) ∧
+    Hol (vectorAtlas P).charts (vectorAtlas P).charts (fun p : B × V => (p.1,p.2-x)) := by
+  refine ⟨translation_hol P x, ?_⟩
+  have h := translation_hol P (-x)
+  simpa only [← sub_eq_add_neg] using h
+
+/-- The coordinate of a sum of vectors of `V` in a quotient frame is the sum of the
+coordinates. -/
+theorem constant_translation_coordinates (Q : QuotientFrame P) (b : B) (x t : V) :
+    Q.matrix b (R.embed (x+t)) = Q.matrix b (R.embed x) + Q.matrix b (R.embed t) := by
+  rw [map_add, map_add]
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+include fdE fdV fdW fdF
+
+/-- The coordinate of a constant vector of `V` in a quotient frame is holomorphic on the domain
+of the frame. -/
+theorem constant_section_coordinates (Q : QuotientFrame P) (x : V) :
+    HolOn a.charts (inferInstance : ChartedSpace F F)
+      (fun b => Q.matrix b (R.embed x)) Q.domain := by
+  let _i := a.charts
+  exact (Q.holomorphic : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 Q.matrix Q.domain).clm_apply
+    contMDiffOn_const
 
 end
 

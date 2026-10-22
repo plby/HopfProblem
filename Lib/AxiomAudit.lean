@@ -9774,6 +9774,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.vectorAtlas_unique
 #check @ComplexGeometry.fibreJ_smooth
 #print axioms ComplexGeometry.fibreJ_smooth
+#check @ComplexGeometry.constant_translation
+#print axioms ComplexGeometry.constant_translation
+#check @ComplexGeometry.constant_translation_coordinates
+#print axioms ComplexGeometry.constant_translation_coordinates
+#check @ComplexGeometry.constant_section_coordinates
+#print axioms ComplexGeometry.constant_section_coordinates
 
 
 

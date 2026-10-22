@@ -116,13 +116,21 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8711 jobs).` Axioms: all 10 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N05)`.
 
+- C2-N06 — `Lib/Geometry/Complex/PeriodFamily.lean` (same file), the 3 recorded outputs
+  (`constant_translation`, `constant_translation_coordinates`, `constant_section_coordinates`).
+  Helpers: `frameAt_constant_contDiffOn`, `translation_hol` (in a period chart the translation
+  is `(z, w) ↦ (z, w + L_{ζ⁻¹ z} x)`; the minus case is translation by `-x`).
+  Focused check `lake.sh build Lib.Geometry.Complex.PeriodFamily` →
+  `Build completed successfully (8711 jobs).` Axioms: all 3 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N06)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N06 — `Lib/Geometry/Complex/PeriodFamily.lean` (same file; ledger record at line 733).
+- C2-N07 — ledger record at line 798.
 
 ## Blocked
 
