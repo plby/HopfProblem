@@ -227,3 +227,82 @@ all within the allowed set. N26: 12 of 13 recorded outputs (see Returns).
 - `lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.AttachingInput Center.Native.Complex.closedRealization Shared.Proof.LCP`
   → `closure of Center.Native.Complex.closedRealization: 53580 constants, 0 from modules with prefix Shared.Proof.LCP`
 - same with prefix `Hopf` → `… 53580 constants, 0 from modules with prefix Hopf`
+
+## Review fixes (2026-10-22)
+
+Model: Claude Opus 5.5 (fresh fix agent). Review:
+`/home/goblin/s6-notes/review/stage6-complex-C2-FABLE-REVIEW.md` (final, 24 findings), verdict
+MERGEABLE WITH FIXES; §5 lists 1, 3, 4, 5, 7, 9, 10 (the three FREE helpers out of the CHARGED
+file), 23 as required before merge. Base for `git diff --check`: `8fff3645`. Ledger unchanged
+(SHA-256 `c3d07f34…b8604` re-verified); no recorded signature, destination, visibility or import
+line changed. Lean commit: `53466a45`.
+
+- Finding 1 (N09). `shearAtlas` (Lib/Geometry/Complex/Examples/Shear.lean:98) is the transport
+  along `conjugateShear.symm`, so its chart is `conjugateShear` = P019's `F`. In
+  `shearAtlas_counterexample` (:123) `hDf : Hol shearAtlas self conjugateShear` and
+  `hDs : Hol self shearAtlas conjugateShear.symm` (:134–135) swapped roles; clauses (1)–(4) are
+  proved through `F` resp. `F⁻¹` with the `conj` signs flipped (fibre inclusion via
+  `w ↦ (z, w + z̄)`, translation as `F⁻¹ ∘ τ_t ∘ F`, the constant section gives `z ↦ (z, z̄)`).
+  Clause (5) unchanged; it now describes this structure. Module docstring corrected (:12–17).
+  Recorded types of `conjugateShear`, `conjugateShear_apply`, `shearAtlas`,
+  `shearAtlas_counterexample` unchanged (probe diff empty).
+- Finding 3. No Lean change: `orbitProjection_mk`, `orbit_fibre_homeomorph`
+  (Lib/Geometry/Complex/Surface/PeriodProjection.lean) and `base_coordinate_change`
+  (Lib/Geometry/Complex/BaseChange.lean) keep the more general statements; filed as a Stage-5
+  return (drop the unused binders from the three records).
+- Finding 4 (N24). `omit fdE fdV fdW fdF in` on `smooth_continuous` (AffineDifferential.lean:64)
+  and `affineTranslation` (:71). Elaborated types now equal the ledger's sorry-bodied block
+  (checked by elaborating the ledger N24 block against `Lib.Geometry.Complex.AffineSection`):
+  `affineTranslation` without `[FiniteDimensional ℂ E] [FiniteDimensional ℝ V]`,
+  `translatedTensor` without `[FiniteDimensional ℂ E]`. These two are the only changes in the
+  probe diff.
+- Finding 5 (N08/N30). `fibreTranslation` and `fibre_isQuotientCoveringMap` moved verbatim from
+  TorusFamily.lean to Lib/Geometry/Complex/PeriodQuotient.lean:155/:168 (imported by
+  TorusFamily and DiscreteFamily; no import line changed). `discreteTranslation` /
+  `discrete_isQuotientCoveringMap` deleted (not recorded N30 outputs); `discreteAtlas` (:87) and
+  `discrete_projection` (:96) of DiscreteFamily.lean use `fibreTranslation D` and
+  `fibre_isQuotientCoveringMap D (AddSubgroup.isAddQuotientCoveringMap_of_comm D …)`. Types of all
+  six N30 outputs unchanged.
+- Finding 7. Deleted: `fibreChart_apply` (PeriodFamily.lean), `frameRealMap_eq`
+  (PeriodChart.lean), `quotientHomeomorph_mk`, `quotientHomeomorph_symm_mk` (TorusFamily.lean),
+  `fibreLinear_apply` (AffineTorsor.lean), `square_smul_def` (Examples/NontrivialTorsor.lean). None
+  was probed or referenced.
+- Finding 9. Trailing blank lines removed from Center/Proof/AxiomAudit.lean;
+  `git diff --check 8fff3645 HEAD` → no output.
+- Finding 10 (the §5 part). `hol_modelChange` → Lib/Geometry/Complex/PeriodQuotient.lean:57 (first
+  C2 file importing both `PeriodBasics` and C1's `Atlas`/`modelChange`); `hol_real_at`,
+  `hol_real` → Lib/Geometry/Complex/PeriodFamily.lean:107/:123 (next to
+  `contDiffAt_chartRep_of_contMDiffAt_hol`). Statements and proofs verbatim; full names now
+  `ComplexGeometry.*` instead of `Center.Native.Complex.*` (they were not probed); call sites in
+  Center/Native/Complex/PeriodFamily.lean resolve through `open ComplexGeometry`. The CHARGED file
+  only lost content. Not done: the other general helpers of finding 10 (FlatBundle's submersion
+  lemmas and `bundle_isProperMap`, AffineTorsor's `torus_t2_locallyCompact`/`slice_*`/`holComp`,
+  PeriodProjection's `transition_differentiableAt`/`not_isSubmersionAt_of_hasFDerivAt_zero`):
+  §5 does not require them; moving them to Lib/Geometry/Manifold or Lib/Topology would add import
+  lines to the recorded N18/N19/N23 destinations, and the submersion lemmas use the N03 helper
+  `mem_maximalAtlas_of_contMDiffOn`, so they belong with finding 6's import amendment.
+- Finding 23. Docstring of `squareShift_mem` (Examples/NontrivialTorsor.lean:205) now states
+  lattice membership; `square_smul_def` deleted (finding 7).
+
+Stage-5 returns filed with the merge (no Lean change here): findings 2, 3, 6, 8, 12, 13, 15, 18,
+19, 20, 22, and the N09 clause-(5) anchoring (state clause (5) through the atlas, e.g. `mfderiv` of
+`id` between `shearAtlas` and the product structure). Findings 11, 21 are post-merge cleanup.
+
+Verification. Every name probed in Lib/AxiomAudit.lean and Center/Proof/AxiomAudit.lean for this
+packet (325 + 26 `#check @…` with `pp.universes`/`pp.piBinderTypes`) elaborated before and after
+the fixes; the outputs differ only in the two N24 definitions above.
+
+Standard checks on `53466a45`:
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9873 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9611 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` →
+  `Build completed successfully (9836 jobs).`; every `#print axioms` line within
+  `[propext, Classical.choice, Quot.sound]`, 0 `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: `Lib/` importing Shared/Hopf/Center/W4W1: 0 files; `Shared/` importing
+  Hopf/Center: 0; `Center/` importing Hopf: 0. No `sorry`/`axiom`/`opaque`/`native_decide` in
+  the changed files.
+- closure: `closure of Center.Native.Complex.closedRealization: 53580 constants, 0 from modules with prefix Shared.Proof.LCP`;
+  same with prefix `Hopf` → `… 53580 constants, 0 from modules with prefix Hopf`.

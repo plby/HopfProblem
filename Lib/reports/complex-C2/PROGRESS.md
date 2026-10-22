@@ -462,10 +462,17 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
 
 - none
 
+- Review fixes (2026-10-22), commit `53466a45`: findings 1 (N09 `shearAtlas` chart is the
+  conjugate shear), 4 (N24 `omit`s), 5 (fibre translations shared through `PeriodQuotient`),
+  7 (six dead helpers), 9 (`git diff --check`), 10 (`hol_modelChange`, `hol_real_at`, `hol_real`
+  moved to Lib), 23 (`squareShift_mem` docstring); finding 3 filed as a Stage-5 return. Details,
+  the Stage-5 returns and the check lines: receipt section "Review fixes (2026-10-22)".
+
 ## Next
 
-- Packet complete (N01–N30; N26 `matrix_input_equivalence` returned to Stage 5). Receipt:
-  `COMPLEX-C2-STAGE6.md`. Coordinator: review and merge; Stage 5 fixes the N26 universe.
+- Packet complete (N01–N30; N26 `matrix_input_equivalence` returned to Stage 5), review fixes
+  applied. Receipt: `COMPLEX-C2-STAGE6.md`. Coordinator: merge; Stage 5 takes the N26 universe
+  and the returns listed in the receipt.
 
 ## Blocked
 
