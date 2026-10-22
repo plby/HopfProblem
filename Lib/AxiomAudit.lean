@@ -9923,6 +9923,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torus_local_lift
 
 
+/-! ## `Lib.Geometry.Complex.TorusQuotient` -/
+#check @ComplexGeometry.total_projection_descent
+#print axioms ComplexGeometry.total_projection_descent
+#check @ComplexGeometry.free_base_projection_descent
+#print axioms ComplexGeometry.free_base_projection_descent
+
+
+
 
 
 

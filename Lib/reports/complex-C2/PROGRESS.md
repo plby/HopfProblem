@@ -230,13 +230,27 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8722 jobs).` Axioms: all 22 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N13)`.
 
+- C2-N14 — `Lib/Geometry/Complex/TorusQuotient.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 2 recorded outputs (`total_projection_descent`,
+  `free_base_projection_descent`). Helpers: `affineTorusAction_fst` (rfl), `descent_formula`
+  (`f (rep (q y)).1 = f y.1` for invariant `f`). The descended map is
+  `p x = f (representative x).1`; holomorphy by `quotient_hol_iff`. The submersion is proved in
+  charts: the domain chart is the quotient chart at `x` restricted to the open set where the
+  base coordinate lies in the sheet of `r` at `b₁ = (rep (rep x)).1`, the codomain chart is
+  `localInverse hr b₁ ≫ chartAt b₁` (in the maximal atlas by holomorphy both ways). The fibre
+  homeomorphism `ξ ↦ q (b, ξ)` is bijective by freeness of the base action; its inverse is
+  continuous through the local inverse of `q`.
+  Focused check `lake.sh build Lib.Geometry.Complex.TorusQuotient` →
+  `Build completed successfully (8723 jobs).` Axioms: both within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N14)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N14 — ledger record at line 1406.
+- C2-N15 — ledger record at line 1480.
 
 ## Blocked
 
