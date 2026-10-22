@@ -10730,3 +10730,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.cyclicAffineMap
 #check @ComplexGeometry.cyclic_affine_invariant_section
 #print axioms ComplexGeometry.cyclic_affine_invariant_section
+
+/-! ## Imaginary parts of quadratic quotients -/
+
+#check @ComplexGeometry.imaginary_square_div
+#print axioms ComplexGeometry.imaginary_square_div

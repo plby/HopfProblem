@@ -946,3 +946,21 @@ theorem RiemannSphere.closedDiscHalfPlaneHomeomorph_inverse_receipt
     fun w hw => ⟨hRstrict w hw, hRreal w hw⟩,
     hopen.1.image_eq, hopen.2.image_eq, hcircle.1.image_eq, hcircle.2.image_eq,
     hpreU, hpreS, hpreV, hpreA, hCM, hCR, hCMsub, hCRsub, hH, hHs⟩
+
+noncomputable section
+set_option autoImplicit false
+namespace ComplexGeometry
+
+/-- The imaginary part of a quadratic quotient completes a square with either sign of the denominator. -/
+theorem imaginary_square_div (t u : ℂ) (ht : t.im ≠ 0) :
+    (u ^ 2 / t).im + ((u / t).im) ^ 2 / (t.im / Complex.normSq t) =
+      u.im ^ 2 / t.im := by
+  have ht0 : t ≠ 0 := by intro h; exact ht (by simp [h])
+  have hnorm : Complex.normSq t ≠ 0 := mt Complex.normSq_eq_zero.mp ht0
+  simp only [Complex.div_im, pow_two, Complex.mul_im, Complex.mul_re]
+  field_simp
+  simp only [Complex.normSq_apply]
+  ring
+
+end ComplexGeometry
+end

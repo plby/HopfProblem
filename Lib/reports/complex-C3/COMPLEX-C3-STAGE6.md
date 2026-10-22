@@ -36,7 +36,7 @@ C1 exact checks will precede any consumption; no C1 declaration has yet been con
 | C3-N07 | waiting on supplier Stage 6 (C2 N01); missing `Lib.Geometry.Complex.PeriodBasics`. |
 | C3-N08 | Blocked by C3 N07. |
 | C3-N09 | Blocked by C3 N08, N07. |
-| C3-N10 | Complete; commit: the commit introducing `CyclicDescent.lean` (hash recorded at the next boundary). |
+| C3-N10 | Complete; commit: `41b9cdea`. |
 | C3-N11 | Blocked by C3 N07. |
 | C3-N12 | Blocked by C3 N01. |
 | C3-N13 | Blocked by C3 N12, N01. |
@@ -50,7 +50,7 @@ C1 exact checks will precede any consumption; no C1 declaration has yet been con
 | C3-N21 | Blocked by C3 N09, N17, N18, N19, N20, N07, N11, N15. |
 | C3-N22 | Blocked by C3 N11, N18, N21, N07. |
 | C3-N23 | Blocked by C3 N10, N11, N13, N17, N22, N07, N15, N18. |
-| C3-N24 | Available; not yet implemented. |
+| C3-N24 | Complete; commit introducing `ComplexGeometry.imaginary_square_div`. |
 | C3-N25 | Available; not yet implemented. |
 | C3-N26 | Blocked by C3 N13, N17, N22, N23, N24, N25, N07, N15. |
 | C3-N27 | Blocked by C3 N01, N13, N17, N22, N23, N26, N12, N14, N16. |
@@ -97,4 +97,16 @@ Pending focused checks, axiom checks and final standard gates.
   its public signature is retained, producing an unused-variable warning.
 - Axiom check: separate importing `N10Axioms.lean`, exit 0; all five outputs depend only on
   `[propext, Classical.choice, Quot.sound]`.
+- Commit: `41b9cdea`.
+
+## C3-N24 — Imaginary identity
+
+- Destination: existing `Lib/Analysis/Complex/Mobius.lean`; exact narrow legacy declaration context.
+- Output: `ComplexGeometry.imaginary_square_div`, with the recorded signature.
+- Proof: P029's expansion after clearing the nonzero imaginary-part and norm-square denominators.
+- Existing module registration retained; public output added to `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Analysis.Complex.Mobius` — exit 0,
+  `Build completed successfully (8707 jobs).` Existing file warnings are unchanged.
+- Separate importing axiom probe: exit 0;
+  `'ComplexGeometry.imaginary_square_div' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - Commit: this boundary's commit; concrete hash recorded in the next receipt update.
