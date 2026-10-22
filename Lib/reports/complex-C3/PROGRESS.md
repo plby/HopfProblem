@@ -16,14 +16,18 @@ Focused build: `Build completed successfully (8707 jobs).` Axioms within the per
 C3-N25 — `ComplexGeometry.minimum_of_divergence`; commit `4b4117e0`.
 Focused build: `Build completed successfully (1865 jobs).` Axioms within the permitted three.
 
-C3-N42 — all 34 outputs; commit introducing `TranslationDefect.lean`.
+C3-N42 — all 34 outputs; commit `ddc83f30`.
 Focused build: `Build completed successfully (8733 jobs).` All 34 signatures match the frozen
 consumer log, and all 34 axiom probes are within the permitted three.
 
 ## In progress
 
-Final standard gates. N10 passed the separate importing axiom probe: all five outputs within
-`[propext, Classical.choice, Quot.sound]`.
+The final standard build, chain, and audits are running under the guarded wrapper.
+Log/status files: `/home/goblin/seats/stage6-complex-C3/scratch/{standard,chain,audits}.{log,status}`.
+All four focused builds, all 41 public axiom probes, all 41 frozen public-type comparisons,
+and all five C1 exact type/binder/universe comparisons pass. The stock census and isolation greps pass.
+Both required charged closure probes exit 1 because the C2-dependent `Center.Native.Complex.PeriodPlane`
+module does not exist. No zero charged closure count is claimed.
 
 ## Next
 
@@ -33,47 +37,47 @@ Run the standard gates and report missing charged-output closure probes explicit
 
 ## Blocked
 
-- C3-N01: waiting on supplier Stage 6 (C2 N26; also N01–N05, N25); missing `Lib.Geometry.Complex.MatrixInput`.
-- C3-N02: waiting on supplier Stage 6 (C2 N01); missing `Lib.Geometry.Complex.PeriodBasics`.
-- C3-N03: Blocked by C3 N02.
-- C3-N04: Blocked by C3 N01, N02.
-- C3-N05: Blocked by C3 N01, N02, N04.
-- C3-N06: Blocked by C3 N05, N02.
-- C3-N07: waiting on supplier Stage 6 (C2 N01); missing `Lib.Geometry.Complex.PeriodBasics`.
-- C3-N08: Blocked by C3 N07.
-- C3-N09: Blocked by C3 N08, N07.
-- C3-N11: Blocked by C3 N07.
-- C3-N12: Blocked by C3 N01.
-- C3-N13: Blocked by C3 N12, N01.
-- C3-N14: Blocked by C3 N13, N02, N05, N06, N07.
-- C3-N15: Blocked by C3 N14, N07.
-- C3-N16: Blocked by C3 N07, N08.
-- C3-N17: Blocked by C3 N07, N08, N13, N15, N16, N14.
-- C3-N18: Blocked by C3 N10, N13, N17, N07, N11, N14, N15.
-- C3-N19: Blocked by C3 N09, N07, N11.
-- C3-N20: Blocked by C3 N07, N11.
-- C3-N21: Blocked by C3 N09, N17, N18, N19, N20, N07, N11, N15.
-- C3-N22: Blocked by C3 N11, N18, N21, N07.
-- C3-N23: Blocked by C3 N10, N11, N13, N17, N22, N07, N15, N18.
-- C3-N26: Blocked by C3 N13, N17, N22, N23, N24, N25, N07, N15.
-- C3-N27: Blocked by C3 N01, N13, N17, N22, N23, N26, N12, N14, N16.
-- C3-N28: Blocked by C3 N04, N05, N06, N14, N15, N27, N07, N17, N26.
-- C3-N29: Blocked by C3 N17, N22, N23, N26, N13, N18.
-- C3-N30: Blocked by C3 N13, N17, N22, N23, N26, N27, N15.
-- C3-N31: Blocked by C3 N01, N03, N07.
-- C3-N32: waiting on supplier Stage 6 (C2 N01); missing `Lib.Geometry.Complex.PeriodBasics`.
-- C3-N33: Blocked by C3 N13, N30, N32, N15.
-- C3-N34: Blocked by C3 N01, N32.
-- C3-N35: Blocked by C3 N15, N30, N31, N33, N34, N13, N26, N27.
-- C3-N36: waiting on supplier Stage 6 (C2 N01); missing `Lib.Geometry.Complex.PeriodBasics`.
-- C3-N37: Blocked by C3 N34, N36, N07.
-- C3-N38: Blocked by C3 N35, N36, N37, N26, N34.
-- C3-N39: Blocked by C3 N01, N02, N31, N07, N34.
-- C3-N40: Blocked by C3 N27, N28, N35, N38, N39, N01, N12, N13, N14, N15, N26, N30.
-- C3-N41: Blocked by C3 N13, N30, N35, N38, N07, N15, N17, N22, N26, N33.
-- C3-N43: Blocked by C3 N01, N32, N42.
-- C3-N44: Blocked by C3 N13, N30, N32, N33.
-- C3-N45: Blocked by C3 N01, N15, N30, N33, N34, N38, N43, N44, N26, N28, N35.
-- C3-N46: Blocked by C3 N13, N42, N43, N44, N45, N14, N26, N30, N33.
-- C3-N47: Blocked by C3 N35, N38, N40, N44, N45, N46, N13, N14, N15, N26, N27, N30, N33, N34, N39, N42.
-- C3-N48: Blocked by C3 N45, N46, N47, N07, N14, N26, N34, N35, N36, N37, N38, N42.
+- C3-N01: waiting on supplier Stage 6 (C2 N01, N02, N03, N04, N05, N25, N26).
+- C3-N02: waiting on supplier Stage 6 (C2 N01).
+- C3-N03: waiting on supplier Stage 6 (C2 N01, N07). Blocked C3 predecessors: N02.
+- C3-N04: waiting on supplier Stage 6 (C2 N01, N02, N03, N05, N10, N11). Blocked C3 predecessors: N01, N02.
+- C3-N05: waiting on supplier Stage 6 (C2 N01, N02, N03, N04, N05, N07, N10). Blocked C3 predecessors: N01, N02, N04.
+- C3-N06: waiting on supplier Stage 6 (C2 N01, N02, N03, N08, N10). Blocked C3 predecessors: N05, N02.
+- C3-N07: waiting on supplier Stage 6 (C2 N01).
+- C3-N08: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N07.
+- C3-N09: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N08, N07.
+- C3-N11: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N07.
+- C3-N12: waiting on supplier Stage 6 (C2 N02, N25). Blocked C3 predecessors: N01.
+- C3-N13: waiting on supplier Stage 6 (C2 N02, N27). Blocked C3 predecessors: N12, N01.
+- C3-N14: waiting on supplier Stage 6 (C2 N27). Blocked C3 predecessors: N13, N02, N05, N06, N07.
+- C3-N15: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N14, N07.
+- C3-N16: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N07, N08.
+- C3-N17: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N07, N08, N13, N15, N16, N14.
+- C3-N18: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N13, N17, N07, N11, N14, N15.
+- C3-N19: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N09, N07, N11.
+- C3-N20: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N07, N11.
+- C3-N21: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N09, N17, N18, N19, N20, N07, N11, N15.
+- C3-N22: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N11, N18, N21, N07.
+- C3-N23: waiting on supplier Stage 6 (C2 N01, N27). Blocked C3 predecessors: N11, N13, N17, N22, N07, N15, N18.
+- C3-N26: Blocked C3 predecessors: N13, N17, N22, N23, N07, N15.
+- C3-N27: waiting on supplier Stage 6 (C2 N01, N02, N03, N10, N26, N27). Blocked C3 predecessors: N01, N13, N17, N22, N23, N26, N12, N14, N16.
+- C3-N28: waiting on supplier Stage 6 (C2 N01, N05, N27, N28). Blocked C3 predecessors: N04, N05, N06, N14, N15, N27, N07, N17, N26.
+- C3-N29: Blocked C3 predecessors: N17, N22, N23, N26, N13, N18.
+- C3-N30: Blocked C3 predecessors: N13, N17, N22, N23, N26, N27, N15.
+- C3-N31: waiting on supplier Stage 6 (C2 N01, N25). Blocked C3 predecessors: N01, N03, N07.
+- C3-N32: waiting on supplier Stage 6 (C2 N01).
+- C3-N33: waiting on supplier Stage 6 (C2 N02, N27). Blocked C3 predecessors: N13, N30, N32, N15.
+- C3-N34: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N01, N32.
+- C3-N35: waiting on supplier Stage 6 (C2 N01, N02, N03, N27). Blocked C3 predecessors: N15, N30, N31, N33, N34, N13, N26, N27.
+- C3-N36: waiting on supplier Stage 6 (C2 N01).
+- C3-N37: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N34, N36, N07.
+- C3-N38: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N35, N36, N37, N26, N34.
+- C3-N39: waiting on supplier Stage 6 (C2 N01, N02, N03, N10, N25). Blocked C3 predecessors: N01, N02, N31, N07, N34.
+- C3-N40: waiting on supplier Stage 6 (C2 N01, N03, N27, N28). Blocked C3 predecessors: N27, N28, N35, N38, N39, N01, N12, N13, N14, N15, N26, N30.
+- C3-N41: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N13, N30, N35, N38, N07, N15, N17, N22, N26, N33.
+- C3-N43: waiting on supplier Stage 6 (C2 N02, N10). Blocked C3 predecessors: N01, N32.
+- C3-N44: waiting on supplier Stage 6 (C2 N02, N27). Blocked C3 predecessors: N13, N30, N32, N33.
+- C3-N45: waiting on supplier Stage 6 (C2 N01, N02, N27). Blocked C3 predecessors: N01, N15, N30, N33, N34, N38, N43, N44, N26, N28, N35.
+- C3-N46: Blocked C3 predecessors: N13, N43, N44, N45, N14, N26, N30, N33.
+- C3-N47: waiting on supplier Stage 6 (C2 N02, N03, N27). Blocked C3 predecessors: N35, N38, N40, N44, N45, N46, N13, N14, N15, N26, N27, N30, N33, N34, N39.
+- C3-N48: waiting on supplier Stage 6 (C2 N01). Blocked C3 predecessors: N45, N46, N47, N07, N14, N26, N34, N35, N36, N37, N38.
