@@ -101,6 +101,7 @@ import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
+import Center.Native.CharacterSection
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1359,3 +1360,36 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspCapData.rawLowerTransfer_iff_packaging
 #check @Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
 #print axioms Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
+
+/-! ## `Center.Native.CharacterSection` -/
+
+#check @Center.Native.CharacterSection.regularSection
+#print axioms Center.Native.CharacterSection.regularSection
+#check @Center.Native.CharacterSection.regularSection_infiniteOrder
+#print axioms Center.Native.CharacterSection.regularSection_infiniteOrder
+#check @Center.Native.CharacterSection.regularSection_invariantCoordinate
+#print axioms Center.Native.CharacterSection.regularSection_invariantCoordinate
+#check @Center.Native.CharacterSection.regularSectionOnOpen
+#print axioms Center.Native.CharacterSection.regularSectionOnOpen
+#check @Center.Native.CharacterSection.nearbySection
+#print axioms Center.Native.CharacterSection.nearbySection
+#check @Center.Native.CharacterSection.nearbyGerm
+#print axioms Center.Native.CharacterSection.nearbyGerm
+#check @Center.Native.CharacterSection.regularFibreClass
+#print axioms Center.Native.CharacterSection.regularFibreClass
+#check @Center.Native.CharacterSection.finiteValue
+#print axioms Center.Native.CharacterSection.finiteValue
+#check @Center.Native.CharacterSection.exceptionalValues
+#print axioms Center.Native.CharacterSection.exceptionalValues
+#check @Center.Native.CharacterSection.card_stabilizer_point
+#print axioms Center.Native.CharacterSection.card_stabilizer_point
+#check @Center.Native.CharacterSection.baseMk_point_ne
+#print axioms Center.Native.CharacterSection.baseMk_point_ne
+#check @Center.Native.CharacterSection.notMem_regularLocus_iff
+#print axioms Center.Native.CharacterSection.notMem_regularLocus_iff
+#check @Center.Native.CharacterSection.coe_baseMk_mem_regularOpen_iff
+#print axioms Center.Native.CharacterSection.coe_baseMk_mem_regularOpen_iff
+#check @Center.Native.CharacterSection.exceptionalValues_distinct
+#print axioms Center.Native.CharacterSection.exceptionalValues_distinct
+#check @Center.Native.CharacterSection.regularOpen_complement
+#print axioms Center.Native.CharacterSection.regularOpen_complement
