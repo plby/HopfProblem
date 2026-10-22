@@ -112,6 +112,7 @@ import Center.Native.CuspFibre.CollapseEdges
 import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass
+import Center.Native.CuspFibre.CollapseFormula
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1823,3 +1824,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.baseSection_topClass_eq_polygonClass
 #check @Geometry.Toric.A2.baseClass_coordinates
 #print axioms Geometry.Toric.A2.baseClass_coordinates
+
+/-! ## `Center.Native.CuspFibre.CollapseFormula` -/
+#check @Geometry.Toric.A2.collapseMatrix_formula
+#print axioms Geometry.Toric.A2.collapseMatrix_formula
