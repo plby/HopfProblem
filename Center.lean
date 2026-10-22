@@ -104,6 +104,7 @@ import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.Complex.PeriodInput
+import Center.Native.Complex.PeriodFamily
 
 /-!
 # `Center`: material specific to the center construction

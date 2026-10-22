@@ -427,13 +427,25 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   axioms of all 12 within [propext, Classical.choice, Quot.sound]. Commit: see git log
   `(C2-N27)`.
 
+- C2-N28 — `Center/Native/Complex/PeriodFamily.lean` (new, CHARGED; registered in
+  `Center.lean`, imported and probed in `Center/Proof/AxiomAudit.lean`), the 7 recorded outputs.
+  `deck_holomorphic` by `affine_contMDiffAt` (deck elements are affine lifts with constant
+  translation; `gamma_holomorphic` via Mathlib `UpperHalfPlane.contMDiff_smul`).
+  `periodOpenAtlas` = `quotientAtlas` of the period structure modelled on `ℂ³` through
+  `tripleModelEquiv` (C1 `modelChange`, `hol_modelChange`). `open_real_compatible` by
+  `CoveringQuotient.contMDiff_of_comp` both ways over the chain
+  `ℂ³-model ↔ period ↔ real product ↔ native totalChart` (`vectorAtlas_real_compatible`,
+  `realProduct_total_compatible`, `hol_real`). `coarseBaseAtlas` = `surfaceQuotientAtlas`
+  (N17). Focused check `lake.sh build Center.Native.Complex.PeriodFamily` green; axioms of all 7
+  within [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N28)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N28 — ledger record at line 2729.
+- C2-N29 — ledger record at line 2786.
 
 ## Blocked
 

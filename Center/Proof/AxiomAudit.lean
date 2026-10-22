@@ -101,6 +101,7 @@ import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.Complex.PeriodInput
+import Center.Native.Complex.PeriodFamily
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1355,4 +1356,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.closedCarrier_eq
 #check @Center.Native.Complex.analyticRealizationOfAtlas
 #print axioms Center.Native.Complex.analyticRealizationOfAtlas
+
+
+/-! ## `Center.Native.Complex.PeriodFamily` -/
+#check @Center.Native.Complex.periodOpenAtlas
+#print axioms Center.Native.Complex.periodOpenAtlas
+#check @Center.Native.Complex.deck_holomorphic
+#print axioms Center.Native.Complex.deck_holomorphic
+#check @Center.Native.Complex.openCenterMk_holomorphic
+#print axioms Center.Native.Complex.openCenterMk_holomorphic
+#check @Center.Native.Complex.open_real_compatible
+#print axioms Center.Native.Complex.open_real_compatible
+#check @Center.Native.Complex.coarseBaseAtlas
+#print axioms Center.Native.Complex.coarseBaseAtlas
+#check @Center.Native.Complex.baseMk_holomorphic
+#print axioms Center.Native.Complex.baseMk_holomorphic
+#check @Center.Native.Complex.open_projection_holomorphic
+#print axioms Center.Native.Complex.open_projection_holomorphic
+
 
