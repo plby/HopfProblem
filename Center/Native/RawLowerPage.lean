@@ -155,6 +155,16 @@ theorem native_rawLowerTransfer_zero (H : closedCenter.HomologyReceipts)
     toricCuspCap.RawLowerTransfer 0 :=
   toricCuspCap.rawLowerTransfer_of_total_vanishing 0 (native_total_subsingleton H) h03
 
+namespace CuspCapData
+
+variable (D : CuspCapData) (ℓ : ℤ)
+
+/-- Raw world 2 for `X_ℓ`: simple connectivity and the raw lower transfer. -/
+def RawW2 : Prop :=
+  SimplyConnectedSpace (D.Glued ℓ) ∧ D.RawLowerTransfer ℓ
+
+end CuspCapData
+
 end Center.Native
 
 end

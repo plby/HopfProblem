@@ -7,6 +7,7 @@ Authors: Fabian Franz
 import W4W1.CarrierCircuit
 import Center.Native.Placeholders
 import Center.Native.ClosedCenterData
+import Center.Native.RawLowerPage
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 
 /-!
@@ -80,6 +81,25 @@ theorem native_w1_iff_of_homology (H : closedCenter.HomologyReceipts) (ℓ : ℤ
     W1 (ToricClosed ℓ) ↔ ℓ = 0 :=
   ⟨fun h => toric_ell_eq_zero_of_simplyConnected ℓ (simplyConnectedSpace_of_w1 h),
     fun h => by subst h; exact native_w1_zero_of_homology H⟩
+
+/-- The six arrows of the raw circuit for the native family, under homology vanishing in
+degrees two to five and a nontrivial `E₂^{0,3}`: world 2 is simple connectivity together with
+the raw lower transfer, which holds at zero framing. -/
+theorem native_raw_threeStepCircuit (H : closedCenter.HomologyReceipts)
+    (h03 : Nontrivial (toricCuspCap.PageTwoTerm 0 0 3)) (ℓ : ℤ) :
+    (W4 ℓ → W3 ℓ) ∧ (W3 ℓ → CuspCapData.RawW2 toricCuspCap ℓ) ∧
+    (CuspCapData.RawW2 toricCuspCap ℓ → W1 (ToricClosed ℓ)) ∧
+    (W1 (ToricClosed ℓ) → CuspCapData.RawW2 toricCuspCap ℓ) ∧
+    (CuspCapData.RawW2 toricCuspCap ℓ → W3 ℓ) ∧ (W3 ℓ → W4 ℓ) :=
+  (nativeCarrierDataOfHomology H).circuit_of_zero_condition toricCuspCap.RawLowerTransfer
+    (native_rawLowerTransfer_zero H h03) ℓ
+
+/-- Raw world 2 of the native family holds exactly at zero framing. -/
+theorem native_raw_w2_iff (H : closedCenter.HomologyReceipts)
+    (h03 : Nontrivial (toricCuspCap.PageTwoTerm 0 0 3)) (ℓ : ℤ) :
+    CuspCapData.RawW2 toricCuspCap ℓ ↔ ℓ = 0 :=
+  (nativeCarrierDataOfHomology H).simplyConnected_and_iff_zero toricCuspCap.RawLowerTransfer
+    (native_rawLowerTransfer_zero H h03) ℓ
 
 /-- Homology vanishing in degrees two to five and a complex atlas on the native zero center
 give a complex atlas on the standard six-sphere with `C¹` transitions. -/
