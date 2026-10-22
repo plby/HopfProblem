@@ -464,7 +464,8 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
 
 ## Next
 
-- Standard checks, closure checks, receipt.
+- Packet complete (N01–N30; N26 `matrix_input_equivalence` returned to Stage 5). Receipt:
+  `COMPLEX-C2-STAGE6.md`. Coordinator: review and merge; Stage 5 fixes the N26 universe.
 
 ## Blocked
 
