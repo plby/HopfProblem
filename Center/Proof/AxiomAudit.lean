@@ -1467,3 +1467,42 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Lattice.norm_2_1
 #check @Center.Native.FinitePoint.Lattice.norm_2_2
 #print axioms Center.Native.FinitePoint.Lattice.norm_2_2
+
+/-! ## `Center.Native.FinitePointWang` (N09) -/
+
+#check @Center.Native.FinitePoint.Wang.unrolling_eq_wang
+#print axioms Center.Native.FinitePoint.Wang.unrolling_eq_wang
+#check @Center.Native.FinitePoint.Cohomology.cohomology_finite_wang
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_finite_wang
+#check @Center.Native.FinitePoint.Cohomology.cohomology_free_N11
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_free_N11
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_0
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_0
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_1
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_1
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_2
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_2
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_3
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_3
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_4
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N11_4
+#check @Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N11
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N11
+#check @Center.Native.FinitePoint.Cohomology.coverPullback_injective_manifold
+#print axioms Center.Native.FinitePoint.Cohomology.coverPullback_injective_manifold
+#check @Center.Native.FinitePoint.Cohomology.cohomology_free_N32
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_free_N32
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_0
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_0
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_1
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_1
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_2
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_2
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_3
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_3
+#check @Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_4
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_rank_N32_4
+#check @Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N32
+#print axioms Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N32
+#check @Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular
+#print axioms Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular

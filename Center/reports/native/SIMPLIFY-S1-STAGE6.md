@@ -168,6 +168,23 @@ no error.
   `[propext, Quot.sound]`.
 - commit: see git log `(S1-N08)`.
 
+### S1-N09 — `Center/Native/FinitePointWang.lean`
+
+- outputs (18, signatures as recorded): `Center.Native.FinitePoint.Wang.unrolling_eq_wang`;
+  `Center.Native.FinitePoint.Cohomology.cohomology_finite_wang`, `cohomology_free_N11`,
+  `cohomology_rank_N11_0` … `_4`, `cohomology_vanishing_N11`, `coverPullback_injective_manifold`,
+  `cohomology_free_N32`, `cohomology_rank_N32_0` … `_4`, `cohomology_vanishing_N32`,
+  `coverPullback_injective_cellular` (the N32 forms are the N11 statements, proved by them).
+- textbook correspondence (P066): (W7) for `Bᵢ` with the free invariants and coinvariants of
+  ranks `1, 1, 1, 1, 0, …` (read off the retained kernel/cokernel data through the coordinate bases,
+  `invariantsEquiv`/`coinvariantsEquiv`); the free extensions split (P059) and give the ranks
+  `1, 2, 2, 2, 1, 0`; the coinvariants are torsion-free, so the norm kernel lies in `(f^* - 1)H`
+  and P060 (`unrolling_injective`, degree zero by the fibre restriction) makes `pᵢ^*` injective;
+  transport through `mappingEquiv` and the covering square.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N09)`.
+
 ## Returns and supplier waits
 
 - none so far.
