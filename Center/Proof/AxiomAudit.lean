@@ -108,6 +108,7 @@ import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.PositiveGeometry
 import Center.Native.CuspFibre.BoundaryLift
+import Center.Native.CuspFibre.PositiveLogarithms
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1781,3 +1782,23 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.boundaryParam_lift
 #check @Geometry.Toric.A2.collapseProd_boundaryParam
 #print axioms Geometry.Toric.A2.collapseProd_boundaryParam
+
+/-! ## `Center.Native.CuspFibre.PositiveLogarithms` -/
+#check @Geometry.Toric.A2.PositiveInteriorTube
+#print axioms Geometry.Toric.A2.PositiveInteriorTube
+#check @Geometry.Toric.A2.positiveExpCover
+#print axioms Geometry.Toric.A2.positiveExpCover
+#check @Geometry.Toric.A2.positiveExpCover_value
+#print axioms Geometry.Toric.A2.positiveExpCover_value
+#check @Geometry.Toric.A2.positiveLogLift
+#print axioms Geometry.Toric.A2.positiveLogLift
+#check @Geometry.Toric.A2.positiveLogLift_deck
+#print axioms Geometry.Toric.A2.positiveLogLift_deck
+#check @Geometry.Toric.A2.positiveLogChart
+#print axioms Geometry.Toric.A2.positiveLogChart
+#check @Geometry.Toric.A2.positiveLogChart_height
+#print axioms Geometry.Toric.A2.positiveLogChart_height
+#check @Geometry.Toric.A2.positiveLogChart_lift
+#print axioms Geometry.Toric.A2.positiveLogChart_lift
+#check @Geometry.Toric.A2.positiveLogChart_inverse
+#print axioms Geometry.Toric.A2.positiveLogChart_inverse
