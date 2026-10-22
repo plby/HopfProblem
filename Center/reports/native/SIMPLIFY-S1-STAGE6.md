@@ -149,6 +149,25 @@ no error.
 - axioms: all 20 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N07)`.
 
+### S1-N08 — `Center/Native/FinitePointWang.lean` (new), retained `FinitePointCohomology.lean`, `FinitePointLattices.lean`
+
+- new outputs (signatures as recorded, legacy header, `open Center.Native Center.Native.FinitePoint`):
+  `Center.Native.FinitePoint.Wang.monodromy_period`, `norm_z`, `norm_minus_alpha_z`.
+- retained outputs (unchanged, types checked against the record): `Cohomology.action_one`,
+  `action_two`, `action_zero`, `action_three`; `Lattice.exteriorOne`, `exteriorTwo`,
+  `kernel_exteriorOne`, `kernel_exteriorTwo`, `range_exteriorOne`, `range_exteriorTwo`,
+  `cokernelOne`, `cokernelOne_mk`, `cokernelTwo`, `cokernelTwo_mk`, `norm_1_1`, `norm_1_2`,
+  `norm_2_1`, `norm_2_2`.
+- textbook correspondence (P063–P065): `Bᵢ^{mᵢ} = 1` (`monodromy_apply`), the exterior actions
+  are `Bᵢᵀ` and `∧²Bᵢᵀ` in the coordinate bases, and the signed norms are the recorded norm
+  matrices applied to `z = e_2` and `-α ∪ z = -(u ∪ δ)`.
+- `Center/Native/FinitePointWang.lean` registered in `Center.lean`; probes in `Center/Proof/AxiomAudit.lean`.
+- focused check: `lake.sh build Center.Native.FinitePointWang Center.Native.FinitePointCohomology Center.Native.FinitePointLattices`
+  → `Build completed successfully (8830 jobs).`
+- axioms: 19 outputs `[propext, Classical.choice, Quot.sound]`, `exteriorOne`, `exteriorTwo`
+  `[propext, Quot.sound]`.
+- commit: see git log `(S1-N08)`.
+
 ## Returns and supplier waits
 
 - none so far.

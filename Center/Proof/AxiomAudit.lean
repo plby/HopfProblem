@@ -102,6 +102,7 @@ import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
+import Center.Native.FinitePointWang
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1415,3 +1416,54 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.pageTwo_zeroThree_equiv_globalSections
 #check @Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
 #print axioms Center.Native.pageTwo_zeroThree_nontrivial_of_globalSection
+
+/-! ## `Center.Native.FinitePointWang` (N08) -/
+
+#check @Center.Native.FinitePoint.Wang.monodromy_period
+#print axioms Center.Native.FinitePoint.Wang.monodromy_period
+#check @Center.Native.FinitePoint.Wang.norm_z
+#print axioms Center.Native.FinitePoint.Wang.norm_z
+#check @Center.Native.FinitePoint.Wang.norm_minus_alpha_z
+#print axioms Center.Native.FinitePoint.Wang.norm_minus_alpha_z
+
+/-! ## `Center.Native.FinitePointCohomology` (N08) -/
+
+#check @Center.Native.FinitePoint.Cohomology.action_one
+#print axioms Center.Native.FinitePoint.Cohomology.action_one
+#check @Center.Native.FinitePoint.Cohomology.action_two
+#print axioms Center.Native.FinitePoint.Cohomology.action_two
+#check @Center.Native.FinitePoint.Cohomology.action_zero
+#print axioms Center.Native.FinitePoint.Cohomology.action_zero
+#check @Center.Native.FinitePoint.Cohomology.action_three
+#print axioms Center.Native.FinitePoint.Cohomology.action_three
+
+/-! ## `Center.Native.FinitePointLattices` (N08) -/
+
+#check @Center.Native.FinitePoint.Lattice.exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.exteriorOne
+#check @Center.Native.FinitePoint.Lattice.exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.kernel_exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.kernel_exteriorOne
+#check @Center.Native.FinitePoint.Lattice.kernel_exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.kernel_exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.range_exteriorOne
+#print axioms Center.Native.FinitePoint.Lattice.range_exteriorOne
+#check @Center.Native.FinitePoint.Lattice.range_exteriorTwo
+#print axioms Center.Native.FinitePoint.Lattice.range_exteriorTwo
+#check @Center.Native.FinitePoint.Lattice.cokernelOne
+#print axioms Center.Native.FinitePoint.Lattice.cokernelOne
+#check @Center.Native.FinitePoint.Lattice.cokernelOne_mk
+#print axioms Center.Native.FinitePoint.Lattice.cokernelOne_mk
+#check @Center.Native.FinitePoint.Lattice.cokernelTwo
+#print axioms Center.Native.FinitePoint.Lattice.cokernelTwo
+#check @Center.Native.FinitePoint.Lattice.cokernelTwo_mk
+#print axioms Center.Native.FinitePoint.Lattice.cokernelTwo_mk
+#check @Center.Native.FinitePoint.Lattice.norm_1_1
+#print axioms Center.Native.FinitePoint.Lattice.norm_1_1
+#check @Center.Native.FinitePoint.Lattice.norm_1_2
+#print axioms Center.Native.FinitePoint.Lattice.norm_1_2
+#check @Center.Native.FinitePoint.Lattice.norm_2_1
+#print axioms Center.Native.FinitePoint.Lattice.norm_2_1
+#check @Center.Native.FinitePoint.Lattice.norm_2_2
+#print axioms Center.Native.FinitePoint.Lattice.norm_2_2
