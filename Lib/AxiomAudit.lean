@@ -9876,6 +9876,54 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affine_torus_biholomorphic
 
 
+/-! ## `Lib.Geometry.Complex.AffineAction` -/
+#check @ComplexGeometry.latticeLinearMap
+#print axioms ComplexGeometry.latticeLinearMap
+#check @ComplexGeometry.latticeLinearMap_mk
+#print axioms ComplexGeometry.latticeLinearMap_mk
+#check @ComplexGeometry.AffineSectionOn
+#print axioms ComplexGeometry.AffineSectionOn
+#check @ComplexGeometry.AffineTorusData
+#print axioms ComplexGeometry.AffineTorusData
+#check @ComplexGeometry.AffineTorusData.mk
+#print axioms ComplexGeometry.AffineTorusData.mk
+#check @ComplexGeometry.AffineTorusData.linear
+#print axioms ComplexGeometry.AffineTorusData.linear
+#check @ComplexGeometry.AffineTorusData.linear_one
+#print axioms ComplexGeometry.AffineTorusData.linear_one
+#check @ComplexGeometry.AffineTorusData.linear_mul
+#print axioms ComplexGeometry.AffineTorusData.linear_mul
+#check @ComplexGeometry.AffineTorusData.lattice
+#print axioms ComplexGeometry.AffineTorusData.lattice
+#check @ComplexGeometry.AffineTorusData.shift
+#print axioms ComplexGeometry.AffineTorusData.shift
+#check @ComplexGeometry.AffineTorusData.shift_one
+#print axioms ComplexGeometry.AffineTorusData.shift_one
+#check @ComplexGeometry.AffineTorusData.shift_mul
+#print axioms ComplexGeometry.AffineTorusData.shift_mul
+#check @ComplexGeometry.AffineTorusData.base_hol
+#print axioms ComplexGeometry.AffineTorusData.base_hol
+#check @ComplexGeometry.AffineTorusData.covariance
+#print axioms ComplexGeometry.AffineTorusData.covariance
+#check @ComplexGeometry.AffineTorusData.local_lifts
+#print axioms ComplexGeometry.AffineTorusData.local_lifts
+#check @ComplexGeometry.affineTorusAction
+#print axioms ComplexGeometry.affineTorusAction
+#check @ComplexGeometry.affineTorusAction_apply
+#print axioms ComplexGeometry.affineTorusAction_apply
+#check @ComplexGeometry.affineTorusAction_holomorphic
+#print axioms ComplexGeometry.affineTorusAction_holomorphic
+#check @ComplexGeometry.affine_lift_independent
+#print axioms ComplexGeometry.affine_lift_independent
+#check @ComplexGeometry.affine_vector_action
+#print axioms ComplexGeometry.affine_vector_action
+#check @ComplexGeometry.affine_coordinate_cocycle
+#print axioms ComplexGeometry.affine_coordinate_cocycle
+#check @ComplexGeometry.torus_local_lift
+#print axioms ComplexGeometry.torus_local_lift
+
+
+
 
 
 

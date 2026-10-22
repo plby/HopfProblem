@@ -216,13 +216,27 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8720 jobs).` Axioms: all 4 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N12)`.
 
+- C2-N13 — `Lib/Geometry/Complex/AffineAction.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 22 recorded outputs (`latticeLinearMap` (+ `_mk`, rfl),
+  `AffineSectionOn`, `AffineTorusData` with constructor and fields, `affineTorusAction`
+  (+ `_apply` rfl, `_holomorphic`), `affine_lift_independent`, `affine_vector_action`,
+  `affine_coordinate_cocycle`, `torus_local_lift`). Helpers: `continuousAt_of_frame`,
+  `affine_contMDiffAt` (the local form of `affine_hol_iff` ⇐ over an open set `U` on which
+  the frame coordinates of `t` are holomorphic). `affineTorusAction_holomorphic` uses
+  `ComplexManifold.holomorphic_quotient_on_iff` over `U × (V ⧸ Λ)` with a local lift from
+  `local_lifts`; `affine_lift_independent`: the difference of two lifts is locally constant in
+  the discrete `Λ`.
+  Focused check `lake.sh build Lib.Geometry.Complex.AffineAction` →
+  `Build completed successfully (8722 jobs).` Axioms: all 22 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N13)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N13 — ledger record at line 1269.
+- C2-N14 — ledger record at line 1406.
 
 ## Blocked
 
