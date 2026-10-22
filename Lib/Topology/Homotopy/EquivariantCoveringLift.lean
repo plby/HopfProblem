@@ -6,6 +6,7 @@ Authors: Fabian Franz
 module
 
 public import Lib.Topology.Homotopy.QuotientCoveringSpace
+public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # Equivariance of maps between principal covering spaces
@@ -18,6 +19,9 @@ transformations at one point therefore makes the map equivariant globally.
 Existence and uniqueness of a based lift from a simply connected, locally path-connected source
 are already supplied by `IsCoveringMap.existsUnique_continuousMap_lifts` in Mathlib.  The results
 below are the complementary deck-equivariance step.
+
+`IsCoveringMap.liftHomotopy_equivariant`: the lift of an invariant homotopy starting at an
+equivariant map is equivariant at every time, by uniqueness of homotopy lifting.
 
 ## References
 
@@ -77,3 +81,40 @@ theorem lift_equivariant_of_eq_at
   hp.lift_eq_smul_of_eq_at hq r F hF rho g e₀ e (h₀ g)
 
 end IsQuotientCoveringMap
+
+namespace IsCoveringMap
+universe u v w g h
+
+set_option linter.unusedVariables false in
+/-- **Equivariance of lifted homotopies.** Let `p : E → X` be a covering map on which `Γ` acts by
+deck transformations, `Δ` act on `A`, and `d : Δ →* Γ`.  If `f : A → E` is `d`-equivariant and
+the homotopy `K` of `p ∘ f` is `Δ`-invariant, then its lift starting at `f` is `d`-equivariant at
+every time: both sides are lifts of `K` starting at `f (δ • a) = d δ • f a`. -/
+theorem liftHomotopy_equivariant {E : Type u} {X : Type v} {A : Type w}
+    [TopologicalSpace E] [TopologicalSpace X] [TopologicalSpace A]
+    {Γ : Type g} {Δ : Type h} [Group Γ] [Group Δ]
+    [MulAction Γ E] [MulAction Δ A]
+    (hΓ : ∀ γ : Γ, Continuous (fun e : E => γ • e))
+    (hΔ : ∀ δ : Δ, Continuous (fun a : A => δ • a))
+    {p : E → X} (cov : IsCoveringMap p)
+    (deck : ∀ (γ : Γ) (e : E), p (γ • e)=p e) (d : Δ →* Γ)
+    (f : C(A,E)) (hf : ∀ (δ : Δ) (a : A), f (δ • a)=d δ • f a)
+    (K : C(unitInterval × A,X)) (hzero : ∀ a, K (0,a)=p (f a))
+    (hK : ∀ (s : unitInterval) (δ : Δ) (a : A), K (s,δ • a)=K (s,a)) (s : unitInterval)
+    (δ : Δ) (a : A) :
+    cov.liftHomotopy K f hzero (s,δ • a) = d δ • cov.liftHomotopy K f hzero (s,a) := by
+  set L := cov.liftHomotopy K f hzero
+  let H' : unitInterval × A → E := fun sa => (d δ)⁻¹ • L (sa.1, δ • sa.2)
+  have hH' : H' = L := by
+    refine (cov.eq_liftHomotopy_iff hzero H').2 ⟨fun a => ?_, ?_, fun a => ?_⟩
+    · exact (hΓ (d δ)⁻¹).comp (L.continuous.comp
+        (continuous_id.prodMk (continuous_const (y := δ • a))))
+    · funext sa
+      simp only [Function.comp_apply, H', deck]
+      rw [← Function.comp_apply (f := p), cov.liftHomotopy_lifts, hK]
+    · simp only [H', L, cov.liftHomotopy_zero, hf, inv_smul_smul]
+  have := congrFun hH' (s, a)
+  simp only [H'] at this
+  rw [← this, smul_inv_smul]
+
+end IsCoveringMap

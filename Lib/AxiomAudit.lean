@@ -11854,3 +11854,8 @@ is an evidence command rather than library content.
 #print axioms Topology.InwardPush.compact_boundary_push
 #check @Topology.InwardPush.collared_boundary_push
 #print axioms Topology.InwardPush.collared_boundary_push
+
+/-! ## `Lib.Topology.Homotopy.EquivariantCoveringLift` (S3-N04) -/
+
+#check @IsCoveringMap.liftHomotopy_equivariant
+#print axioms IsCoveringMap.liftHomotopy_equivariant
