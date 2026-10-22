@@ -56,3 +56,31 @@ Nothing left for this seat (coordinator: merge). Probe helper used: a scratch fi
 ## Blocked
 
 None.
+
+## Review fixes (2026-10-23)
+
+Fix agent: Claude Fable 5.1 (effort: high), fresh seat on the same branch, brief
+`/home/goblin/seats/briefs/fix-stage6-simplify-S3.md`; findings from
+`/home/goblin/s6-notes/review/stage6-simplify-S3-FABLE-REVIEW.md` §3c, §3d, §4 (verdict MERGEABLE WITH
+FIXES). Binding: no recorded signature changes (public names and statements of all 153 recorded outputs
+byte-identical); no `sorry`/`axiom`/`opaque`/`native_decide`; nothing under `Shared/Proof`, `Hopf/Proof`;
+S3's content in `CollapseFormula.lean` and `IntegralSpecialization.lean` stays in delimited `/-! ## … -/`
+sections with unchanged public names (the CF2 seat concatenates into those files). Order of work:
+F1+F3, F8, F12, F5, F6, F9, F11, F4, F2, F14, F7. One commit per finding; a fresh agent resumes from
+this table and the committed state.
+
+| Finding | Status | Note |
+|---|---|---|
+| F1 receipt deviations (extra import N17; unused hypotheses N03/N04/N05/N06; route changes N09/N10/N12/N22/N23) | pending | receipt text only; dead hypotheses stay in the signatures (Stage-5 matter) |
+| F3 receipt: N07 homeomorphism is Lib's, `hexagon_balance_unique` unconsumed; HEAD `#check` certificates for the eleven consumed landed helpers | pending | receipt text only |
+| F8 CollapseFormula.lean section header without seat/node label | pending | |
+| F12 DegreeTwoSpecialization.lean docstring "onto the monodromy invariants" | pending | |
+| F5 LatticeInterpolation.lean: file-wide linter options → `set_option … in` per declaration | pending | |
+| F6 `equalDisplacementHomotopic_prod` via Mathlib `Homotopy.prodMap` | pending | |
+| F9 delete private `composeAt_nil`; audit probes for `BoundaryChart.{n,k,k_pos,k_le,chart}` and the three reuse-only N21 names | pending | |
+| F11 IntegralSpecialization.lean: use `Center.Native.exteriorSquare_transpose`/`exteriorCube_transpose` (`.symm`); Lib home if cheap | pending | |
+| F4 copied code: `q_positive`, `nonneg_of_capMk_eq` → Lib PositivePart lemmas; `clemensToW_fibreIntoTube` → Lib Retraction lemma; Center InwardPush.lean:185–189 → `coverDeck` | pending | |
+| F2 generic helpers: one copy of the `Hpull` lemmas next to `Hpull`; generic lemmas to Lib; Mathlib names for `det_two`/`det_three`/`convex_mem`/`toCircle_coe`/`log_ne_zero_of_mem` | pending | one Lib file at a time, affected modules built after each move |
+| F14 minor items (`d * 1`, unused `open scoped`, redundant `open _root_…`, `composeAt_cons` visibility) | pending | |
+| F7 drop the three unused `public import`s (record in receipt) | pending | |
+| F10, F13 | ledger matters | noted in the receipt's "For the ledger" paragraph only |
