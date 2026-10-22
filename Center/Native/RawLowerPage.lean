@@ -1,0 +1,67 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.AlgebraicTopology.SingularCochains.CoverTransfer
+import Center.Native.ClosedCenterData
+
+/-!
+# The raw lower page of the native zero member
+
+The lower Leray page of `projection ℓ : X_ℓ → ℍ/Γ ∪ {cusp}` read on its literal page-two
+groups and differentials, without coordinates: the **raw lower transfer** `RawLowerTransfer D ℓ`
+asks that the first two lower differentials `d₂ : E₂^{0,1} → E₂^{2,0}`,
+`d₂ : E₂^{0,2} → E₂^{2,1}` be bijective and the third `d₂ : E₂^{0,3} → E₂^{2,2}` be nonzero.
+
+For the zero member, the homology hypotheses give the vanishing of the singular cohomology
+`Hⁿ(X_0; ℤ)` for `1 ≤ n ≤ 3` (universal coefficients from free chains, `H₀ = ℤ`, and
+`H_k = 0` for `0 < k < 6`), hence of the constant-sheaf cohomology (the zero member is a
+locally contractible metrizable manifold) and of the total groups of the Leray abutment in
+those degrees. The abutment then forces the first two lower differentials to be isomorphisms
+and the third to be injective; with a nontrivial `E₂^{0,3}` the third is nonzero. The raw
+transfer is the lower-transfer condition of any packaging of the page
+(`rawLowerTransfer_iff_packaging`), and a rank-one coordinate on `H⁰(B, R³f_*ℤ)` makes
+`E₂^{0,3}` nontrivial.
+-/
+
+noncomputable section
+
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
+open AlgebraicTopology.SingularCochains
+
+attribute [local instance] HasDerivedCategory.standard
+
+namespace Center.Native
+
+/-! ## Singular homology and cohomology of the zero member -/
+
+/-- The singular chain groups of the native zero member are free. -/
+theorem native_singularChains_free (k : ℕ) :
+    Module.Free ℤ ((AlgebraicTopology.SingularCochains.chains (ToricClosed 0)).X k) :=
+  SingularCohomologyCoverTransfer.singularChains_free (TopCat.of (ToricClosed 0)) k
+
+/-- `H₀(X_0; ℤ) ≅ ℤ`: the zero member is path connected, being simply connected. -/
+def native_homologyZeroEquiv :
+    (AlgebraicTopology.SingularCochains.chains (ToricClosed 0)).homology 0 ≃ₗ[ℤ] ℤ :=
+  letI := toric_simplyConnectedSpace_zero
+  SingularHomology.connectedHomologyZeroEquiv (ToricClosed 0)
+
+/-- Under homology vanishing in degrees two to five, `H_k(X_0; ℤ) = 0` for `0 < k < 6`
+(degree one by Hurewicz). -/
+theorem native_homology_subsingleton (H : closedCenter.HomologyReceipts)
+    (k : ℕ) (hk : 0 < k) (hk6 : k < 6) :
+    Subsingleton (SingularMayerVietoris.SingularHomology (ToricClosed 0) k) :=
+  (ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
+    toric_ell_eq_zero_of_simplyConnected H).homology_subsingleton k hk hk6
+
+/-- `H₀(X_0; ℤ)` is projective, being free of rank one. -/
+theorem native_homologyZero_projective :
+    Module.Projective ℤ ((AlgebraicTopology.SingularCochains.chains (ToricClosed 0)).homology 0) :=
+  letI : Module.Free ℤ ((chains (ToricClosed 0)).homology 0) :=
+    Module.Free.of_equiv native_homologyZeroEquiv.symm
+  Module.Projective.of_free
+
+end Center.Native
+
+end

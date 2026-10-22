@@ -100,6 +100,7 @@ import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
+import Center.Native.RawLowerPage
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1327,3 +1328,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.finiteNeighborhood_isManifold
 #check @Center.Native.Complex.finiteNeighborhood_atlas_unique
 #print axioms Center.Native.Complex.finiteNeighborhood_atlas_unique
+
+/-! ## `Center.Native.RawLowerPage` -/
+
+#check @Center.Native.native_singularChains_free
+#print axioms Center.Native.native_singularChains_free
+#check @Center.Native.native_homologyZeroEquiv
+#print axioms Center.Native.native_homologyZeroEquiv
+#check @Center.Native.native_homology_subsingleton
+#print axioms Center.Native.native_homology_subsingleton
+#check @Center.Native.native_homologyZero_projective
+#print axioms Center.Native.native_homologyZero_projective
