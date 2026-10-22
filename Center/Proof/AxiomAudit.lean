@@ -1393,3 +1393,13 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CharacterSection.exceptionalValues_distinct
 #check @Center.Native.CharacterSection.regularOpen_complement
 #print axioms Center.Native.CharacterSection.regularOpen_complement
+#check @Center.Native.CharacterSection.finiteInvariantClasses
+#print axioms Center.Native.CharacterSection.finiteInvariantClasses
+#check @Center.Native.CharacterSection.FiniteComparison
+#print axioms Center.Native.CharacterSection.FiniteComparison
+#check @Center.Native.CharacterSection.finiteLift
+#print axioms Center.Native.CharacterSection.finiteLift
+#check @Center.Native.CharacterSection.pullback_transfer_regularFibreClass
+#print axioms Center.Native.CharacterSection.pullback_transfer_regularFibreClass
+#check @Center.Native.CharacterSection.nearbyStalkUnit_finiteLift
+#print axioms Center.Native.CharacterSection.nearbyStalkUnit_finiteLift

@@ -221,6 +221,66 @@ theorem regularOpen_complement :
       · exact h0 (congrArg (fun b : BaseOrbifold => (b : CompactBase)) hi)
       · exact h1 (congrArg (fun b : BaseOrbifold => (b : CompactBase)) hi)
 
+/-! ## The finite-point comparisons -/
+
+/-- The classes of `H³(T⁴; ℤ)` invariant under the cyclic group `C_{mᵢ}` of the native principal
+quotient `πᵢ : T⁴ → Sᵢ`. -/
+def finiteInvariantClasses (i : Fin 2) : AddSubgroup (Coh (TopCat.of (Torus 4)) 3) :=
+  ⨅ c : Multiplicative (ZMod (FinitePoint.order i)),
+    ((SingularIntegralCohomology.pullback
+      (TopCat.ofHom ⟨fun x : Torus 4 => c • x, continuous_const_smul c⟩) 3 -
+        LinearMap.id).toAddMonoidHom).ker
+
+/-- The local comparison data at the finite singular value `zᵢ`: `αᵢ : F_{zᵢ} ≅ H³(Sᵢ; ℤ)`,
+`βᵢ` from the nearby germs to the `C_{mᵢ}`-invariant classes, the square `ιᵢ βᵢ u_{zᵢ} = πᵢ^* αᵢ`
+for the restriction unit `u_{zᵢ}`, the germ equation `ιᵢ βᵢ s̄_{zᵢ} = g`, and the invariance of
+`g` under `C_{mᵢ}`. -/
+structure FiniteComparison (i : Fin 2) where
+  alpha : (DirectImage 0 2).presheaf.stalk (finiteValue i) ≃+
+    Coh (TopCat.of (FinitePoint.Space i)) 3
+  beta : nearbySectionsStalk regularOpen (DirectImage 0 2) (finiteValue i) ≃+
+    finiteInvariantClasses i
+  square : ∀ a : (DirectImage 0 2).presheaf.stalk (finiteValue i),
+    (beta (nearbyStalkUnit regularOpen (DirectImage 0 2) (finiteValue i) a)).val =
+      SingularIntegralCohomology.pullback (TopCat.ofHom (FinitePoint.orbitMap i)) 3 (alpha a)
+  section_eq : (beta (nearbyGerm (finiteValue i))).val = regularFibreClass
+  action_invariant : ∀ c : Multiplicative (ZMod (FinitePoint.order i)),
+    SingularIntegralCohomology.pullback
+      (TopCat.ofHom ⟨fun x : Torus 4 => c • x, continuous_const_smul c⟩) 3
+        regularFibreClass = regularFibreClass
+
+/-- The lift `aᵢ = αᵢ⁻¹(trᵢ(g))` of the stalk at `zᵢ`: the inverse image under `αᵢ` of the transfer
+of the fibre class along `πᵢ`. -/
+def finiteLift (i : Fin 2) (F : FiniteComparison i) :
+    (DirectImage 0 2).presheaf.stalk (finiteValue i) :=
+  F.alpha.symm (SingularCohomologyCoverTransfer.cohomologyTransfer
+    (TopCat.ofHom (FinitePoint.orbitMap i)) (FinitePoint.order i) (FinitePoint.order_pos i)
+    (FinitePoint.orbitMap_cover i).isCoveringMap (FinitePoint.orbitMap_degree i) 3
+    regularFibreClass)
+
+/-- `πᵢ^* trᵢ(g) = mᵢ g`: the fibre class is invariant under `C_{mᵢ}`. -/
+theorem pullback_transfer_regularFibreClass (i : Fin 2) (F : FiniteComparison i) :
+    SingularIntegralCohomology.pullback (TopCat.ofHom (FinitePoint.orbitMap i)) 3
+      (SingularCohomologyCoverTransfer.cohomologyTransfer
+        (TopCat.ofHom (FinitePoint.orbitMap i)) (FinitePoint.order i) (FinitePoint.order_pos i)
+        (FinitePoint.orbitMap_cover i).isCoveringMap (FinitePoint.orbitMap_degree i) 3
+        regularFibreClass) = FinitePoint.order i • regularFibreClass :=
+  SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+    (TopCat.ofHom (FinitePoint.orbitMap i)) (FinitePoint.order i) (FinitePoint.order_pos i)
+    (FinitePoint.orbitMap_cover i).isCoveringMap (FinitePoint.orbitMap_degree i) 3
+    (Multiplicative (ZMod (FinitePoint.order i))) (FinitePoint.orbitMap_cover i)
+    (by rw [Fintype.card_multiplicative, ZMod.card]) regularFibreClass F.action_invariant
+
+/-- The unit carries the lift at `zᵢ` to `mᵢ` times the germ of the regular section: through the
+injective comparison `ιᵢ βᵢ`, both sides are `πᵢ^* trᵢ(g) = mᵢ g`. -/
+theorem nearbyStalkUnit_finiteLift (i : Fin 2) (F : FiniteComparison i) :
+    nearbyStalkUnit regularOpen (DirectImage 0 2) (finiteValue i) (finiteLift i F) =
+      FinitePoint.order i • nearbyGerm (finiteValue i) := by
+  apply F.beta.injective
+  apply Subtype.ext
+  rw [F.square, map_nsmul, AddSubgroup.coe_nsmul, F.section_eq, finiteLift,
+    AddEquiv.apply_symm_apply, pullback_transfer_regularFibreClass i F]
+
 end CharacterSection
 
 end Center.Native
