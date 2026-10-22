@@ -600,6 +600,7 @@ import Lib.Topology.Sheaves.FiniteSupport.SkyscraperReconstruction
 import Lib.Topology.Sheaves.FiniteSupport.SkyscraperSupport
 import Lib.Topology.Sheaves.OpenRestriction
 import Lib.Topology.Sheaves.OpenRestriction.StalkUnit
+import Lib.Topology.Sheaves.FiniteComplementExtension
 import Lib.Topology.Sheaves.OpenRestriction.NearbyEvaluationCompatibility
 import Lib.Topology.Sheaves.OpenRestrictionStalk
 import Lib.Topology.Sheaves.OpenRestriction.NearbyRestrictionGerm

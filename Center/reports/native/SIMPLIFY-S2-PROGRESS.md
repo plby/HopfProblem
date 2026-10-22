@@ -26,17 +26,31 @@ not retire (it retires only `FamilyCarrier.lowerTransfer_iff` / `w3_of_lowerTran
   `Center.CarrierData.simplyConnected_and_iff_zero` in `W4W1/CarrierCircuit.lean`.
   Commit: git log `(S2-N05)`.
 
+- N06–N09, N11–N13 (B05–B07): new module `Center/Native/RawLowerPage.lean` (registered in
+  `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`), the raw circuit theorems
+  `native_raw_threeStepCircuit`, `native_raw_w2_iff` in `W4W1/NativeCircuit.lean` (which now
+  imports the new module). Commits `96bec312` (N06), `215b0e0c` (N07), `bc65fad4` (N08),
+  `2cd9f91c` (N09), `2fbf68ca` (N11), `ea002dc5` (N12), `622db0a0` (N13).
+- N10 (B06): reuse only — the four `NatLowerEdge` theorems exist and are already probed in
+  `Lib/AxiomAudit.lean`; nothing to commit.
+- N14 (B07): the three endpoint theorems exist unchanged in `W4W1/NativeCircuit.lean`; nothing
+  to commit (axioms verified).
+
 ## In progress
 
-- none
+- N15 (B08): new FREE module `Lib/Topology/Sheaves/FiniteComplementExtension.lean` (helpers on
+  `nearbyExtensionObjIso` / the unit on sections, then the extension theorem); register in
+  `Lib.lean`, probe in `Lib/AxiomAudit.lean`.
 
 ## Next
 
-- N06 (B05): new module `Center/Native/RawLowerPage.lean` (imports
-  `Center.Native.ClosedCenterData`, `Lib.AlgebraicTopology.SingularCochains.CoverTransfer`),
-  register in `Center.lean`, probe in `Center/Proof/AxiomAudit.lean`; then N07, N08 in the same
-  file; N09, N11 (N10 is reuse only), N12 (`RawW2` there, the two circuit theorems in
-  `W4W1/NativeCircuit.lean`, which then imports `Center.Native.RawLowerPage`), N13.
+- N16 (B09): new module `Center/Native/CharacterSection.lean`; then N17 (`CoverTransfer.lean`
+  wrapper), N18–N23 in `CharacterSection.lean`, N24 in `W4W1/NativeCircuit.lean`, N25 (the
+  carrier amendment: `Center/Native/Carrier.lean`, `Placeholders.lean`, `W4W1/CarrierCircuit.lean`,
+  `Center/Native/PLACEHOLDERS.md`).
+- Before finishing: add `W4W1/AxiomAudit.lean` probes for the W4W1-destined outputs
+  (N04, N05, N12, N24, N25), run the standard checks and the two closure counts, write
+  `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
 
 ## Blocked / returns / supplier waits
 
