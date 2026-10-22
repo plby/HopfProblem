@@ -185,6 +185,22 @@ no error.
 - axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N09)`.
 
+### S1-N10 — `Center/Native/FinitePointWang.lean`
+
+- outputs (24, signatures and representation bodies as recorded): `Center.Native.FinitePoint.Wang.k`,
+  `d`, `e`, `order_eq_de`, `alphaFibre`, `betaFibre`, `zFibre`, `etaFibre`, `aFibre`, `thetaFibre`,
+  `axis`, `axis_fixed`, `axis_restrictions`, `planeMatrix`, `plane`, `planeKernel`,
+  `planeKernel_val`, `planeAction`, `planeMonodromy`, `planeMonodromy_apply`, `plane_intertwines`,
+  `plane_period`, `plane_det`, `plane_restrictions`.
+- textbook correspondence (P067): `Z₀` is fixed by both matrices with restrictions `0` and `dᵢ z`;
+  `Zᵢ = ker ηᵢ` has the kernel basis (W21) (`ηᵢ` has coefficient `1` at `β`, inverse
+  coordinates `(x₀, -x₂)`), the restricted monodromy is `planeAction` (`P A = B P`, period `mᵢ`,
+  determinant `1`), and the restrictions of `α, β, z, a, θ` are the recorded classes.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 24 outputs within `[propext, Classical.choice, Quot.sound]` (`k`, `d`, `e`:
+  `[propext]`; `planeMatrix`, `planeAction`: `[propext, Quot.sound]`).
+- commit: see git log `(S1-N10)`.
+
 ## Returns and supplier waits
 
 - none so far.

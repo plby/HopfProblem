@@ -1506,3 +1506,54 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Cohomology.cohomology_vanishing_N32
 #check @Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular
 #print axioms Center.Native.FinitePoint.Cohomology.coverPullback_injective_cellular
+
+/-! ## `Center.Native.FinitePointWang` (N10) -/
+
+#check @Center.Native.FinitePoint.Wang.k
+#print axioms Center.Native.FinitePoint.Wang.k
+#check @Center.Native.FinitePoint.Wang.d
+#print axioms Center.Native.FinitePoint.Wang.d
+#check @Center.Native.FinitePoint.Wang.e
+#print axioms Center.Native.FinitePoint.Wang.e
+#check @Center.Native.FinitePoint.Wang.order_eq_de
+#print axioms Center.Native.FinitePoint.Wang.order_eq_de
+#check @Center.Native.FinitePoint.Wang.alphaFibre
+#print axioms Center.Native.FinitePoint.Wang.alphaFibre
+#check @Center.Native.FinitePoint.Wang.betaFibre
+#print axioms Center.Native.FinitePoint.Wang.betaFibre
+#check @Center.Native.FinitePoint.Wang.zFibre
+#print axioms Center.Native.FinitePoint.Wang.zFibre
+#check @Center.Native.FinitePoint.Wang.etaFibre
+#print axioms Center.Native.FinitePoint.Wang.etaFibre
+#check @Center.Native.FinitePoint.Wang.aFibre
+#print axioms Center.Native.FinitePoint.Wang.aFibre
+#check @Center.Native.FinitePoint.Wang.thetaFibre
+#print axioms Center.Native.FinitePoint.Wang.thetaFibre
+#check @Center.Native.FinitePoint.Wang.axis
+#print axioms Center.Native.FinitePoint.Wang.axis
+#check @Center.Native.FinitePoint.Wang.axis_fixed
+#print axioms Center.Native.FinitePoint.Wang.axis_fixed
+#check @Center.Native.FinitePoint.Wang.axis_restrictions
+#print axioms Center.Native.FinitePoint.Wang.axis_restrictions
+#check @Center.Native.FinitePoint.Wang.planeMatrix
+#print axioms Center.Native.FinitePoint.Wang.planeMatrix
+#check @Center.Native.FinitePoint.Wang.plane
+#print axioms Center.Native.FinitePoint.Wang.plane
+#check @Center.Native.FinitePoint.Wang.planeKernel
+#print axioms Center.Native.FinitePoint.Wang.planeKernel
+#check @Center.Native.FinitePoint.Wang.planeKernel_val
+#print axioms Center.Native.FinitePoint.Wang.planeKernel_val
+#check @Center.Native.FinitePoint.Wang.planeAction
+#print axioms Center.Native.FinitePoint.Wang.planeAction
+#check @Center.Native.FinitePoint.Wang.planeMonodromy
+#print axioms Center.Native.FinitePoint.Wang.planeMonodromy
+#check @Center.Native.FinitePoint.Wang.planeMonodromy_apply
+#print axioms Center.Native.FinitePoint.Wang.planeMonodromy_apply
+#check @Center.Native.FinitePoint.Wang.plane_intertwines
+#print axioms Center.Native.FinitePoint.Wang.plane_intertwines
+#check @Center.Native.FinitePoint.Wang.plane_period
+#print axioms Center.Native.FinitePoint.Wang.plane_period
+#check @Center.Native.FinitePoint.Wang.plane_det
+#print axioms Center.Native.FinitePoint.Wang.plane_det
+#check @Center.Native.FinitePoint.Wang.plane_restrictions
+#print axioms Center.Native.FinitePoint.Wang.plane_restrictions

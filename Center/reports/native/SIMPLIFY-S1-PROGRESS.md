@@ -39,9 +39,12 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 - N09 (W09): cohomology of the quotients, ranks, injectivity of the cover pullback, in
   `Center/Native/FinitePointWang.lean`. Commit: see git log `(S1-N09)`.
 
+- N10 (W10): the two invariant subtori, in `Center/Native/FinitePointWang.lean`. Commit: see git
+  log `(S1-N10)`.
+
 ## Next
 
-N10 (W10, `Center/Native/FinitePointWang.lean`), then N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N11 (W11, `Center/Native/FinitePointWang.lean`), then N12, N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py

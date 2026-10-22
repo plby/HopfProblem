@@ -431,3 +431,203 @@ theorem coverPullback_injective_cellular (i : Fin 2) (r : ℕ) : Function.Inject
   coverPullback_injective_manifold i r
 
 end Center.Native.FinitePoint.Cohomology
+
+/-! ## The two invariant subtori -/
+
+namespace Center.Native.FinitePoint.Wang
+
+/-- The coefficient `kᵢ` of `α` in `ηᵢ`. -/
+def k (i : Fin 2) : ℤ := if i = 0 then 2 else 1
+
+/-- The coefficient `dᵢ` of `z` in `ηᵢ`. -/
+def d (i : Fin 2) : ℤ := if i = 0 then 3 else 2
+
+/-- The index `eᵢ = mᵢ / dᵢ`. -/
+def e (i : Fin 2) : ℤ := if i = 0 then 1 else 2
+
+theorem order_eq_de (i : Fin 2) : (order i : ℤ) = d i * e i := by
+  fin_cases i <;> decide
+
+/-- `α`. -/
+def alphaFibre : Coh (torus 3) 1 := characterClass 3 ![1,0,0]
+
+/-- `β`. -/
+def betaFibre : Coh (torus 3) 1 := characterClass 3 ![0,1,0]
+
+/-- `z`. -/
+def zFibre : Coh (torus 3) 1 := characterClass 3 ![0,0,1]
+
+/-- `ηᵢ`. -/
+def etaFibre (i : Fin 2) : Coh (torus 3) 1 := characterClass 3 (Lattice.etaKernel i)
+
+/-- `a = α ∪ β`. -/
+def aFibre : Coh (torus 3) 2 := cup (torus 3) 1 1 alphaFibre betaFibre
+
+/-- `θ = a ∪ z`. -/
+def thetaFibre : Coh (torus 3) 3 := cup (torus 3) 2 1 aFibre zFibre
+
+/-- The axis `Z₀ = {(0, 0, z)}`. -/
+def axis : torus 1 ⟶ torus 3 := torusMap !![0;0;1]
+
+theorem torusMap_comp_apply {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (B : Matrix (Fin n) (Fin r) ℤ)
+    (x : Fin r → AddCircle (1 : ℝ)) : torusMap A (torusMap B x) = torusMap (A * B) x := by
+  change PeriodTorusHigherHomology.torusMatrixMap A (PeriodTorusHigherHomology.torusMatrixMap B x) =
+    PeriodTorusHigherHomology.torusMatrixMap (A * B) x
+  rw [PeriodTorusHigherHomology.torusMatrixMap_mul]
+  rfl
+
+theorem axis_fixed (i : Fin 2) (x : torus 1) : MappingTori.monodromy i (axis x) = axis x := by
+  rw [MappingTori.monodromy_apply]
+  change torusMap (Lattice.kernelMatrix i) (torusMap !![0;0;1] x) = torusMap !![0;0;1] x
+  rw [torusMap_comp_apply]
+  have hM : Lattice.kernelMatrix i * (!![0;0;1] : Matrix (Fin 3) (Fin 1) ℤ) = !![0;0;1] := by
+    fin_cases i <;> decide
+  rw [hM]
+
+theorem axis_restrictions (i : Fin 2) : pullback axis 2 aFibre = 0 ∧
+    pullback axis 1 (etaFibre i) = d i • characterClass 1 ![1] := by
+  refine ⟨@Subsingleton.elim _ (torusCoh_subsingleton 1 2 (by norm_num)) _ _, ?_⟩
+  rw [etaFibre, axis, characterClass_natural, ← map_zsmul]
+  congr 1
+  fin_cases i <;> decide
+
+/-- The columns `bᵢ = (1, -kᵢ, 0)`, `cᵢ = (0, dᵢ, -1)` of the kernel lattice of `ηᵢ`. -/
+def planeMatrix (i : Fin 2) : Matrix (Fin 3) (Fin 2) ℤ :=
+    !![1,0; -(k i),d i; 0,-1]
+
+/-- The subtorus `Zᵢ = ker ηᵢ`, parametrized by `bᵢ, cᵢ`. -/
+def plane (i : Fin 2) : torus 2 ⟶ torus 3 := torusMap (planeMatrix i)
+
+theorem plane_apply (i : Fin 2) (x : torus 2) :
+    plane i x = ![x 0, -(k i) • x 0 + d i • x 1, -x 1] := by
+  funext j
+  change ∑ l, planeMatrix i j l • x l = _
+  fin_cases j <;> simp [planeMatrix, Fin.sum_univ_succ]
+
+theorem character_eta_apply (i : Fin 2) (x : torus 3) :
+    character (Lattice.etaKernel i) x = d i • x 2 + k i • x 0 + x 1 := by
+  change ∑ j, Lattice.etaKernel i j • x j = _
+  fin_cases i <;> simp [Lattice.etaKernel, d, k, Fin.sum_univ_succ] <;> abel
+
+/-- The coordinates `x ↦ (x₀, -x₂)` on the plane. -/
+def planeCoordinates : Matrix (Fin 2) (Fin 3) ℤ := !![1,0,0; 0,0,-1]
+
+theorem plane_character (i : Fin 2) (x : torus 2) :
+    character (Lattice.etaKernel i) (plane i x) = 0 := by
+  rw [character_eta_apply, plane_apply]
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.tail_cons, Matrix.head_cons, neg_smul, smul_neg]
+  abel
+
+/-- The plane is the kernel of `ηᵢ`. -/
+def planeKernel (i : Fin 2) : torus 2 ≃ₜ {x : torus 3 | character (Lattice.etaKernel i) x = 0} where
+  toFun x := ⟨plane i x, plane_character i x⟩
+  invFun x := torusMap planeCoordinates x.1
+  left_inv x := by
+    change torusMap planeCoordinates (torusMap (planeMatrix i) x) = x
+    rw [torusMap_comp_apply]
+    have : planeCoordinates * planeMatrix i = 1 := by fin_cases i <;> decide
+    rw [this, AffineCyclicQuotient.torusMap_one_apply]
+  right_inv := by
+    rintro ⟨x, hx⟩
+    apply Subtype.ext
+    change character (Lattice.etaKernel i) x = 0 at hx
+    rw [character_eta_apply] at hx
+    have h1 : x 1 = -(d i • x 2 + k i • x 0) := eq_neg_of_add_eq_zero_right hx
+    change plane i (torusMap planeCoordinates x) = x
+    rw [plane_apply]
+    have hy : torusMap planeCoordinates x = ![x 0, -x 2] := by
+      funext j
+      change ∑ l, planeCoordinates j l • x l = _
+      fin_cases j <;> simp [planeCoordinates, Fin.sum_univ_succ]
+    rw [hy]
+    funext j
+    fin_cases j
+    · rfl
+    · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, smul_neg, neg_smul]
+      change -(k i • x 0) + -(d i • x 2) = x 1
+      rw [h1]
+      abel
+    · simp
+  continuous_toFun := ((plane i).hom.continuous).subtype_mk _
+  continuous_invFun := (torusMap planeCoordinates).hom.continuous.comp continuous_subtype_val
+
+theorem planeKernel_val (i : Fin 2) (x : torus 2) : (planeKernel i x).val = plane i x :=
+  rfl
+
+/-- The action `Bᵢ|_{Zᵢ}` in the basis `bᵢ, cᵢ`. -/
+def planeAction (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
+    if i = 0 then !![-2,3;-1,1] else !![1,-2;1,-1]
+
+/-- The inverse of `planeAction`. -/
+def planeActionInv (i : Fin 2) : Matrix (Fin 2) (Fin 2) ℤ :=
+    if i = 0 then !![1,-3;1,-2] else !![-1,2;-1,1]
+
+/-- The monodromy of the plane. -/
+def planeMonodromy (i : Fin 2) : torus 2 ≃ₜ torus 2 where
+  toFun := torusMap (planeAction i)
+  invFun := torusMap (planeActionInv i)
+  left_inv x := by
+    rw [torusMap_comp_apply]
+    have : planeActionInv i * planeAction i = 1 := by fin_cases i <;> decide
+    rw [this, AffineCyclicQuotient.torusMap_one_apply]
+  right_inv x := by
+    rw [torusMap_comp_apply]
+    have : planeAction i * planeActionInv i = 1 := by fin_cases i <;> decide
+    rw [this, AffineCyclicQuotient.torusMap_one_apply]
+  continuous_toFun := (torusMap (planeAction i)).hom.continuous
+  continuous_invFun := (torusMap (planeActionInv i)).hom.continuous
+
+theorem planeMonodromy_apply (i : Fin 2) (x : torus 2) : planeMonodromy i x = torusMap (planeAction i) x :=
+  rfl
+
+theorem plane_intertwines (i : Fin 2) (x : torus 2) :
+    plane i (planeMonodromy i x) = MappingTori.monodromy i (plane i x) := by
+  rw [MappingTori.monodromy_apply, planeMonodromy_apply]
+  change torusMap (planeMatrix i) (torusMap (planeAction i) x) =
+    torusMap (Lattice.kernelMatrix i) (torusMap (planeMatrix i) x)
+  rw [torusMap_comp_apply, torusMap_comp_apply]
+  have hM : planeMatrix i * planeAction i = Lattice.kernelMatrix i * planeMatrix i := by
+    fin_cases i <;> decide
+  rw [hM]
+
+theorem planeMonodromy_pow_apply (i : Fin 2) (n : ℕ) (x : torus 2) :
+    (planeMonodromy i ^ n) x = torusMap (planeAction i ^ n) x := by
+  induction n generalizing x with
+  | zero => rw [pow_zero, pow_zero, Homeomorph.one_apply, AffineCyclicQuotient.torusMap_one_apply]
+  | succ n ih =>
+    rw [pow_succ', Homeomorph.mul_apply, ih, planeMonodromy_apply, torusMap_comp_apply, ← pow_succ']
+
+theorem plane_period (i : Fin 2) : planeMonodromy i ^ order i = 1 := by
+  ext x
+  rw [planeMonodromy_pow_apply]
+  have : planeAction i ^ order i = 1 := by fin_cases i <;> decide
+  rw [this, AffineCyclicQuotient.torusMap_one_apply, Homeomorph.one_apply]
+
+theorem plane_det (i : Fin 2) : (planeAction i).det = 1 := by
+  fin_cases i <;> decide
+
+theorem plane_restrictions (i : Fin 2) :
+    pullback (plane i) 1 alphaFibre = characterClass 2 ![1,0] ∧
+    pullback (plane i) 1 betaFibre = -(k i) • characterClass 2 ![1,0] + d i • characterClass 2 ![0,1] ∧
+    pullback (plane i) 1 zFibre = -characterClass 2 ![0,1] ∧
+    pullback (plane i) 2 aFibre = d i • cup (torus 2) 1 1 (characterClass 2 ![1,0]) (characterClass 2 ![0,1]) ∧
+    pullback (plane i) 3 thetaFibre = 0 := by
+  have hα : pullback (plane i) 1 alphaFibre = characterClass 2 ![1,0] := by
+    rw [alphaFibre, plane, characterClass_natural]
+    congr 1
+    fin_cases i <;> decide
+  have hβ : pullback (plane i) 1 betaFibre =
+      -(k i) • characterClass 2 ![1,0] + d i • characterClass 2 ![0,1] := by
+    rw [betaFibre, plane, characterClass_natural, ← map_zsmul, ← map_zsmul, ← map_add]
+    congr 1
+    fin_cases i <;> decide
+  refine ⟨hα, hβ, ?_, ?_, @Subsingleton.elim _ (torusCoh_subsingleton 2 3 (by norm_num)) _ _⟩
+  · rw [zFibre, plane, characterClass_natural, ← map_neg]
+    congr 1
+    fin_cases i <;> decide
+  · rw [aFibre]
+    refine (pullback_cup (plane i) 1 1 alphaFibre betaFibre).trans ?_
+    rw [hα, hβ, map_add, map_zsmul, map_zsmul, characterClass_sq, smul_zero, zero_add]
+
+end Center.Native.FinitePoint.Wang
