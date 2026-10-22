@@ -116,6 +116,7 @@ import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass
 import Center.Native.CuspFibre.CollapseFormula
+import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
 # `Center`: material specific to the center construction

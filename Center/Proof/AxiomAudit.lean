@@ -113,6 +113,7 @@ import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass
 import Center.Native.CuspFibre.CollapseFormula
+import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1828,3 +1829,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.CuspFibre.CollapseFormula` -/
 #check @Geometry.Toric.A2.collapseMatrix_formula
 #print axioms Geometry.Toric.A2.collapseMatrix_formula
+
+/-! ## `Center.Native.CuspFibre.IntegralSpecialization` -/
+#check @Center.Native.CuspFibre.nativeCollapseCoordinates
+#print axioms Center.Native.CuspFibre.nativeCollapseCoordinates
+#check @Center.Native.CuspFibre.nativeFirstHomology_projective
+#print axioms Center.Native.CuspFibre.nativeFirstHomology_projective
+#check @Center.Native.CuspFibre.nativeCollapse_formula
+#print axioms Center.Native.CuspFibre.nativeCollapse_formula
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_map
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_map
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
+#check @Center.Native.CuspFibre.collapseMatrix_eq_native
+#print axioms Center.Native.CuspFibre.collapseMatrix_eq_native
