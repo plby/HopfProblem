@@ -74,11 +74,6 @@ def circleLift (g : ℝ → X → Z) (hg : ∀ (t : ℝ) (x : X) (k : ℤ), g (t
     change g a p.2 = g b p.2
     rw [hb, hg])
 
-omit [TopologicalSpace X] [TopologicalSpace Z] in
-theorem circleLift_coe (g : ℝ → X → Z) (hg : ∀ (t : ℝ) (x : X) (k : ℤ), g (t + k) x = g t x)
-    (t : ℝ) (x : X) : circleLift g hg ((t : MappingTorus.Circle), x) = g t x :=
-  rfl
-
 theorem continuous_circleLift (g : ℝ → X → Z) (hg : ∀ (t : ℝ) (x : X) (k : ℤ), g (t + k) x = g t x)
     (hc : Continuous fun q : ℝ × X => g q.1 q.2) : Continuous (circleLift g hg) := by
   rw [← ((QuotientAddGroup.isOpenQuotientMap_mk (N := AddSubgroup.zmultiples (1 : ℝ))).prodMap
@@ -1129,5 +1124,25 @@ theorem productEquiv_symm (X : Type) [TopologicalSpace X] (n : ℕ)
     (productEquiv X n).symm (a,b) = pullback (TopCat.ofHom ContinuousMap.snd) (n+1) a + vertical X n b := by
   rw [productEquiv, LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply, LinearMap.coprod_apply]
 
-end MappingTorusCohomology
+open CochainCocycle SingularCapProduct in
+/-- The unit class is a right unit for the cup product. -/
+theorem cupProduct_one_right {P : Type} [TopologicalSpace P] (q : ℕ) (h : q + 0 = q)
+    (v : Coh (TopCat.of P) q) :
+    cupProduct P q 0 q h v (GradedMonoid.GOne.one : Coh (TopCat.of P) 0) = v := by
+  obtain ⟨v, rfl⟩ := cocycleClass_surjective _ q v
+  change cupProduct P q 0 q h _ (unitClass (TopCat.of P)) = _
+  rw [unitClass_representative]
+  erw [cupProduct_cocycleClass]
+  congr 1
+  apply Subtype.ext
+  apply toCochain_injective
+  rw [cupCocycle_val, toCochain_ofCochain]
+  apply SingularChains.chainMap_ext
+  intro σ
+  rw [cupChain_simplexChain, SingularCapProduct.frontFace_top, ContinuousMap.comp_id]
+  have h1 : toCochain 0 (mkCocycle _ 0 (unitCochain (TopCat.of P)) (unitCochain_closed _)).1
+      (SingularChains.simplexChain P 0 (σ.comp (SingularCapProduct.backFace q 0 q h))) = 1 :=
+    unitCochain_simplex (TopCat.of P) _
+  rw [h1, mul_one]
 
+end MappingTorusCohomology

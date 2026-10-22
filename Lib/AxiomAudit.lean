@@ -10920,6 +10920,41 @@ is an evidence command rather than library content.
 #check @CyclicIntegralAlgebra.remove_offset
 #print axioms CyclicIntegralAlgebra.remove_offset
 
+/-! ## Matrices, indices, coordinate tori and the cup unit -/
+
+#check @CyclicIntegralAlgebra.basis_conj
+#print axioms CyclicIntegralAlgebra.basis_conj
+#check @CyclicIntegralAlgebra.basis_conj_sub
+#print axioms CyclicIntegralAlgebra.basis_conj_sub
+#check @CyclicIntegralAlgebra.invariantsEquiv
+#print axioms CyclicIntegralAlgebra.invariantsEquiv
+#check @CyclicIntegralAlgebra.coinvariantsEquiv
+#print axioms CyclicIntegralAlgebra.coinvariantsEquiv
+#check @CyclicIntegralAlgebra.mem_ker_sub_iff
+#print axioms CyclicIntegralAlgebra.mem_ker_sub_iff
+#check @CyclicIntegralAlgebra.pair_coords
+#print axioms CyclicIntegralAlgebra.pair_coords
+#check @CyclicIntegralAlgebra.index_pair
+#print axioms CyclicIntegralAlgebra.index_pair
+#check @CyclicIntegralAlgebra.index_single
+#print axioms CyclicIntegralAlgebra.index_single
+#check @CyclicIntegralAlgebra.line_pair
+#print axioms CyclicIntegralAlgebra.line_pair
+#check @CyclicIntegralAlgebra.span_pair_eq
+#print axioms CyclicIntegralAlgebra.span_pair_eq
+#check @SingularIntegralCohomology.torusMap_comp_apply
+#print axioms SingularIntegralCohomology.torusMap_comp_apply
+#check @SingularIntegralCohomology.character_torusMap
+#print axioms SingularIntegralCohomology.character_torusMap
+#check @SingularIntegralCohomology.orderedCup_one
+#print axioms SingularIntegralCohomology.orderedCup_one
+#check @SingularIntegralCohomology.orderedCup_one_single
+#print axioms SingularIntegralCohomology.orderedCup_one_single
+#check @SingularIntegralCohomology.orderedCup_two_single
+#print axioms SingularIntegralCohomology.orderedCup_two_single
+#check @MappingTorusCohomology.cupProduct_one_right
+#print axioms MappingTorusCohomology.cupProduct_one_right
+
 /-! ## `Lib.Topology.MappingTorus.ImageCohomology` (N07) -/
 
 #check @MappingTorusCohomology.productImage

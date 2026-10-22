@@ -14,6 +14,22 @@ import Lib.Topology.MappingTorus.ImageCohomology
 The native monodromies `Bᵢ` of the mapping tori `Sᵢ = M_{Bᵢ}` have periods `mᵢ = 3, 4`; their
 exterior actions on `H^*(T³)` and the signed norms `N = 1 + Bᵢ^* + ⋯` of the classes `z` and
 `-α ∪ z` are computed in the coordinate bases.
+
+* Ranks and injectivity: the invariants and coinvariants of `Bᵢ^*` are free of rank `1` in
+  degrees `≤ 3`, so the Wang sequence splits and `H^*(Sᵢ)` is free of ranks `1, 2, 2, 2, 1, 0`;
+  the coinvariants are torsion-free, so the norm on coinvariants is injective and the pullback
+  along the unrolling `pᵢ : 𝕋 × T³ → M_{Bᵢ}` is injective in every degree.
+* Invariant subtori: the axis `Z₀ = {(0, 0, z)}` is fixed by `Bᵢ`, and the kernel torus
+  `Zᵢ = ker ηᵢ` carries the restricted monodromy of period `mᵢ` and determinant `1`; the
+  restrictions of `α, β, z, a, θ` to both are computed.
+* Product images: the image of `pᵢ^*` in `H^*(T³) ⊕ t H^{*-1}(T³)` is spanned by an invariant
+  horizontal class and the norm image; the offsets of `ηᵢ`, `a`, `θ` are removed by the descended
+  character, by restriction to `𝕋 × Z₀` and to `𝕋 × Zᵢ` with `mᵢ = dᵢ eᵢ ∣ dᵢ k`.
+* Marked images: the splitting `T⁴ ≅ 𝕋 × T³` carries the product images to spans of the marked
+  classes `γ, ηᵢ, q, h, ζᵢ` and the volume class.
+* Indices and common lines: the images have indices `mᵢ, eᵢ, eᵢ, mᵢ` in the invariants, the
+  common invariant lines of the two quotients are `ℤγ, ℤq, ℤh, ℤ vol`, and the images meet them
+  in `ℤ mᵢ γ, ℤ eᵢ q, ℤ eᵢ h, ℤ mᵢ vol`.
 -/
 
 noncomputable section
@@ -116,54 +132,7 @@ theorem norm_minus_alpha_z (i : Fin 2) :
     rw [Lattice.norm_2_2]
     fin_cases k <;> simp [Matrix.mulVec, dotProduct, Finsupp.single_apply]
 
-end Center.Native.FinitePoint.Wang
-
 /-! ## The cohomology of the quotients -/
-
-section LinearAlgebra
-
-variable {V : Type} [AddCommGroup V]
-
-theorem basis_conj {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V) :
-    b.equivFun.toLinearMap ∘ₗ φ ∘ₗ b.equivFun.symm.toLinearMap =
-      Matrix.toLin' (LinearMap.toMatrix b b φ) := by
-  apply (Pi.basisFun ℤ (Fin k)).ext
-  intro j
-  funext i
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, Pi.basisFun_apply,
-    Matrix.toLin'_apply, Module.Basis.equivFun_symm_apply, Pi.single_apply, ite_smul, one_smul,
-    zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true, Module.Basis.equivFun_apply]
-  rw [Matrix.mulVec_single_one]
-  exact (LinearMap.toMatrix_apply b b φ i j).symm
-
-theorem basis_conj_sub {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
-    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
-    Matrix.toLin' (M - 1) =
-      b.equivFun.toLinearMap ∘ₗ (φ - LinearMap.id) ∘ₗ b.equivFun.symm.toLinearMap := by
-  rw [map_sub, Matrix.toLin'_one, ← hM, ← basis_conj, LinearMap.sub_comp, LinearMap.comp_sub]
-  congr 1
-  ext x
-  simp
-
-/-- The invariants of `φ` are the kernel of `M - 1` for the matrix `M` of `φ`. -/
-noncomputable def invariantsEquiv {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
-    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
-    LinearMap.ker (φ - LinearMap.id) ≃ₗ[ℤ] LinearMap.ker (Matrix.toLin' (M - 1)) :=
-  LinearEquiv.ofSubmodules b.equivFun _ _ (by
-    rw [basis_conj_sub b φ M hM, LinearEquiv.ker_comp, LinearMap.ker_comp,
-      Submodule.comap_equiv_eq_map_symm, LinearEquiv.symm_symm])
-
-/-- The coinvariants of `φ` are the cokernel of `M - 1`. -/
-noncomputable def coinvariantsEquiv {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
-    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
-    (V ⧸ LinearMap.range (φ - LinearMap.id)) ≃ₗ[ℤ]
-      ((Fin k → ℤ) ⧸ LinearMap.range (Matrix.toLin' (M - 1))) :=
-  Submodule.Quotient.equiv _ _ b.equivFun (by
-    rw [basis_conj_sub b φ M hM, LinearMap.range_comp, LinearEquiv.range_comp])
-
-end LinearAlgebra
-
-namespace Center.Native.FinitePoint.Wang
 
 /-- The native unrolling is the unrolling of the Wang sequence. -/
 theorem unrolling_eq_wang (i : Fin 2) : MappingTori.unrolling i =
@@ -197,10 +166,10 @@ theorem invariants_coinvariants_int (i : Fin 2) (r : ℕ) (hr : r ≤ 3) :
     intro k b M hM v hv hker eQ
     refine ⟨⟨?_⟩, ⟨?_⟩⟩
     · exact (LinearEquiv.ofEq _ _ (by rw [MappingTorusCohomology.invariants, difference_monodromy])).trans
-        ((invariantsEquiv b _ M hM).trans ((LinearEquiv.ofEq _ _ hker).trans
+        ((CyclicIntegralAlgebra.invariantsEquiv b _ M hM).trans ((LinearEquiv.ofEq _ _ hker).trans
           (LinearEquiv.toSpanNonzeroSingleton ℤ (Fin k → ℤ) v hv).symm))
     · exact (Submodule.quotEquivOfEq _ _ (by rw [difference_monodromy])).trans
-        ((coinvariantsEquiv b _ M hM).trans eQ)
+        ((CyclicIntegralAlgebra.coinvariantsEquiv b _ M hM).trans eQ)
   have hQ1 : ((Fin 1 → ℤ) ⧸ LinearMap.range (Matrix.toLin' ((1 : Matrix (Fin 1) (Fin 1) ℤ) - 1))) ≃ₗ[ℤ] ℤ :=
     (Submodule.quotEquivOfEqBot _ (by rw [sub_self, map_zero, LinearMap.range_zero])).trans
       (LinearEquiv.funUnique (Fin 1) ℤ ℤ)
@@ -214,38 +183,36 @@ theorem invariants_coinvariants_int (i : Fin 2) (r : ℕ) (hr : r ≤ 3) :
   · exact hK 1 Cohomology.basisThree 1 (Cohomology.action_three i) ![1] (by decide)
       Cohomology.kernel_three hQ1
 
-theorem torus_coh_subsingleton (r : ℕ) (hr : 4 ≤ r) :
-    Subsingleton (Coh (TopCat.of (Center.Native.Torus 3)) r) :=
-  torusCoh_subsingleton 3 r (by omega)
-
 theorem invariants_subsingleton (i : Fin 2) (r : ℕ) (hr : 4 ≤ r) :
     Subsingleton (MappingTorusCohomology.invariants (MappingTori.monodromy i) r) := by
-  have := torus_coh_subsingleton r hr
+  have := torusCoh_subsingleton 3 r (by omega)
   infer_instance
 
 theorem coinvariants_subsingleton (i : Fin 2) (r : ℕ) (hr : 4 ≤ r) :
     Subsingleton (MappingTorusCohomology.coinvariants (MappingTori.monodromy i) r) := by
-  have := torus_coh_subsingleton r hr
+  have := torusCoh_subsingleton 3 r (by omega)
   infer_instance
 
-theorem mk_pow_apply {V : Type} [AddCommGroup V] (C : V →ₗ[ℤ] V) (j : ℕ) (v : V) :
-    (Submodule.Quotient.mk ((C ^ j) v) : V ⧸ LinearMap.range (C - LinearMap.id)) =
-      Submodule.Quotient.mk v := by
-  induction j with
-  | zero => rfl
-  | succ j ih =>
-    rw [← ih, pow_succ', Module.End.mul_apply, Submodule.Quotient.eq]
-    exact ⟨(C ^ j) v, rfl⟩
+/-- The monodromy pullback on `H^r(T³)`. -/
+abbrev monodromyPullback (i : Fin 2) (r : ℕ) : Coh (TopCat.of (Center.Native.Torus 3)) r →ₗ[ℤ]
+    Coh (TopCat.of (Center.Native.Torus 3)) r :=
+  pullback (TopCat.ofHom ((MappingTori.monodromy i : Center.Native.Torus 3 ≃ₜ Center.Native.Torus 3) :
+    C(Center.Native.Torus 3, Center.Native.Torus 3))) r
 
-/-- `[N v] = m [v]` in the coinvariants. -/
-theorem mk_powerNorm {V : Type} [AddCommGroup V] (C : V →ₗ[ℤ] V) (m : ℕ) (v : V) :
-    (Submodule.Quotient.mk (CyclicIntegralAlgebra.powerNorm C m v) :
-      V ⧸ LinearMap.range (C - LinearMap.id)) = (m : ℤ) • Submodule.Quotient.mk v := by
-  rw [CyclicIntegralAlgebra.powerNorm, LinearMap.sum_apply]
-  change Submodule.mkQ _ (∑ j ∈ Finset.range m, (C ^ j) v) = _
-  rw [map_sum]
-  simp_rw [Submodule.mkQ_apply, mk_pow_apply]
-  rw [Finset.sum_const, Finset.card_range, natCast_zsmul]
+/-- The monodromy pullback on `H^r(T³)` as an automorphism. -/
+def monodromyEquiv (i : Fin 2) (r : ℕ) :
+    Coh (TopCat.of (Center.Native.Torus 3)) r ≃ₗ[ℤ] Coh (TopCat.of (Center.Native.Torus 3)) r :=
+  LinearEquiv.ofBijective _
+    (MappingTorusCohomology.pullback_homeomorph_bijective (MappingTori.monodromy i) r)
+
+theorem monodromyEquiv_pow (i : Fin 2) (r : ℕ) : monodromyEquiv i r ^ order i = 1 := by
+  apply LinearEquiv.toLinearMap_injective
+  rw [← CyclicIntegralAlgebra.pow_toLinearMap]
+  change (pullback (TopCat.ofHom ((MappingTori.monodromy i : Center.Native.Torus 3 ≃ₜ _) :
+    C(Center.Native.Torus 3, Center.Native.Torus 3))) r) ^ order i = LinearMap.id
+  rw [← MappingTorusCohomology.pullback_pow, monodromy_period, ← pow_zero (MappingTori.monodromy i),
+    MappingTorusCohomology.pullback_pow, pow_zero]
+  rfl
 
 /-- The rank `1` in degrees `≤ 3` and `0` above. -/
 def rankZ (r : ℕ) : ℕ := if r ≤ 3 then 1 else 0
@@ -372,21 +339,29 @@ theorem unrolling_pullback_injective (i : Fin 2) (r : ℕ) :
     rw [← MappingTorusCohomology.unrolling_restriction _ (order i) (order_pos i) (monodromy_period i),
       LinearMap.comp_apply, LinearMap.comp_apply, h]
   | succ n =>
+    have hP : (monodromyEquiv i n).toLinearMap = monodromyPullback i n :=
+      LinearMap.ext fun x => LinearEquiv.ofBijective_apply _ x
+    have hD : (monodromyEquiv i n).toLinearMap - LinearMap.id =
+        MappingTorusCohomology.difference (MappingTori.monodromy i) n := by
+      rw [hP]
+      rfl
+    have hT : IsAddTorsionFree (MappingTorusCohomology.coinvariants (MappingTori.monodromy i) n) :=
+      ⟨fun k hk x y hxy => sub_eq_zero.mp (coinvariants_torsionFree i n k (by exact_mod_cast hk)
+        (x - y) (by rw [smul_sub, natCast_zsmul, natCast_zsmul]; exact sub_eq_zero.mpr hxy))⟩
+    have : IsAddTorsionFree (Coh (TopCat.of (Center.Native.Torus 3)) n ⧸
+        LinearMap.range ((monodromyEquiv i n).toLinearMap - LinearMap.id)) := by
+      rw [hD]
+      exact hT
     apply MappingTorusCohomology.unrolling_injective
     intro v hv
-    rw [LinearMap.mem_ker] at hv
-    have hq : (order i : ℤ) • (Submodule.Quotient.mk v :
-        MappingTorusCohomology.coinvariants (MappingTori.monodromy i) n) = 0 := by
-      have h := mk_powerNorm (pullback (TopCat.ofHom ((MappingTori.monodromy i :
-        Center.Native.Torus 3 ≃ₜ Center.Native.Torus 3) : C(Center.Native.Torus 3, Center.Native.Torus 3))) n)
-        (order i) v
-      have hv' : CyclicIntegralAlgebra.powerNorm (pullback (TopCat.ofHom ((MappingTori.monodromy i :
-          Center.Native.Torus 3 ≃ₜ Center.Native.Torus 3) : C(Center.Native.Torus 3, Center.Native.Torus 3))) n)
-          (order i) v = 0 := hv
-      rw [hv', Submodule.Quotient.mk_zero] at h
-      exact h.symm
-    have h0 := coinvariants_torsionFree i n (order i) (by exact_mod_cast (order_pos i).ne') _ hq
-    exact (Submodule.Quotient.mk_eq_zero _).mp h0
+    have h0 : CyclicIntegralAlgebra.normOnCoinvariants (monodromyEquiv i n) (order i) (order_pos i)
+        (monodromyEquiv_pow i n) (Submodule.Quotient.mk v) = 0 := by
+      apply Subtype.ext
+      rw [CyclicIntegralAlgebra.normOnCoinvariants_mk, hP]
+      exact LinearMap.mem_ker.mp hv
+    rw [← hD]
+    exact (Submodule.Quotient.mk_eq_zero _).mp
+      (CyclicIntegralAlgebra.normOnCoinvariants_injective _ _ _ _ (h0.trans (map_zero _).symm))
 
 theorem coverPullback_injective_manifold (i : Fin 2) (r : ℕ) : Function.Injective (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i r) := by
   have hsq : ∀ y, coverPullback i r (pullback (TopCat.ofHom ((MappingTori.mappingEquiv i :
@@ -468,13 +443,6 @@ def thetaFibre : Coh (torus 3) 3 := cup (torus 3) 2 1 aFibre zFibre
 
 /-- The axis `Z₀ = {(0, 0, z)}`. -/
 def axis : torus 1 ⟶ torus 3 := torusMap !![0;0;1]
-
-theorem torusMap_comp_apply {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (B : Matrix (Fin n) (Fin r) ℤ)
-    (x : Fin r → AddCircle (1 : ℝ)) : torusMap A (torusMap B x) = torusMap (A * B) x := by
-  change PeriodTorusHigherHomology.torusMatrixMap A (PeriodTorusHigherHomology.torusMatrixMap B x) =
-    PeriodTorusHigherHomology.torusMatrixMap (A * B) x
-  rw [PeriodTorusHigherHomology.torusMatrixMap_mul]
-  rfl
 
 theorem axis_fixed (i : Fin 2) (x : torus 1) : MappingTori.monodromy i (axis x) = axis x := by
   rw [MappingTori.monodromy_apply]
@@ -661,18 +629,6 @@ theorem basisOne_equivFun_characterClass (v : Fin 3 → ℤ) :
 theorem characterClass_surjective_three (x : Coh (torus 3) 1) : ∃ v, x = characterClass 3 v :=
   ⟨(characterClassEquiv 3).symm x, by rw [← characterClassEquiv_apply, LinearEquiv.apply_symm_apply]⟩
 
-theorem mem_ker_sub_iff {V : Type} [AddCommGroup V] {k : ℕ} (b : Module.Basis (Fin k) ℤ V)
-    (φ : V →ₗ[ℤ] V) (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) (x : V) :
-    (φ - LinearMap.id : V →ₗ[ℤ] V) x = 0 ↔ Matrix.toLin' (M - 1) (b.equivFun x) = 0 := by
-  rw [basis_conj_sub b φ M hM]
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-    LinearEquiv.symm_apply_apply]
-  constructor
-  · intro h
-    rw [h, map_zero]
-  · intro h
-    exact b.equivFun.injective (h.trans (map_zero _).symm)
-
 theorem mem_invariants_iff (i : Fin 2) (r : ℕ) (x : Coh (torus 3) r) :
     x ∈ MappingTorusCohomology.invariants (MappingTori.monodromy i) r ↔
       (pullback (torusMap (Lattice.kernelMatrix i)) r - LinearMap.id : Coh (torus 3) r →ₗ[ℤ] Coh (torus 3) r) x = 0 := by
@@ -721,15 +677,9 @@ theorem norm_trivial (i : Fin 2) (r : ℕ) (hr : r = 0 ∨ r = 3) (x : Coh (toru
   simp_rw [hid]
   rw [Finset.sum_const, Finset.card_range, natCast_zsmul]
 
-/-- The monodromy pullback on `H^r(T³)`. -/
-abbrev monodromyPullback (i : Fin 2) (r : ℕ) : Coh (TopCat.of (Center.Native.Torus 3)) r →ₗ[ℤ]
-    Coh (TopCat.of (Center.Native.Torus 3)) r :=
-  pullback (TopCat.ofHom ((MappingTori.monodromy i : Center.Native.Torus 3 ≃ₜ Center.Native.Torus 3) :
-    C(Center.Native.Torus 3, Center.Native.Torus 3))) r
-
 theorem mem_invariants_one (i : Fin 2) (x : Coh (torus 3) 1) :
     x ∈ MappingTorusCohomology.invariants (MappingTori.monodromy i) 1 ↔ ∃ c : ℤ, x = c • etaFibre i := by
-  rw [mem_invariants_iff, mem_ker_sub_iff Cohomology.basisOne _ _ (Cohomology.action_one i),
+  rw [mem_invariants_iff, CyclicIntegralAlgebra.mem_ker_sub_iff Cohomology.basisOne _ _ (Cohomology.action_one i),
     ← LinearMap.mem_ker, Lattice.kernel_exteriorOne, Submodule.mem_span_singleton]
   obtain ⟨v, rfl⟩ := characterClass_surjective_three x
   rw [basisOne_equivFun_characterClass]
@@ -743,7 +693,7 @@ theorem mem_invariants_one (i : Fin 2) (x : Coh (torus 3) 1) :
 
 theorem mem_invariants_two (i : Fin 2) (x : Coh (torus 3) 2) :
     x ∈ MappingTorusCohomology.invariants (MappingTori.monodromy i) 2 ↔ ∃ c : ℤ, x = c • aFibre := by
-  rw [mem_invariants_iff, mem_ker_sub_iff Cohomology.basisTwo _ _ (Cohomology.action_two i),
+  rw [mem_invariants_iff, CyclicIntegralAlgebra.mem_ker_sub_iff Cohomology.basisTwo _ _ (Cohomology.action_two i),
     ← LinearMap.mem_ker, Lattice.kernel_exteriorTwo, Submodule.mem_span_singleton, aFibre_eq]
   have hb : Cohomology.basisTwo.equivFun (Cohomology.basisTwo 0) = ![1,0,0] := by
     funext j
@@ -912,27 +862,6 @@ theorem range_unrolling_eq_span (i : Fin 2) (n : ℕ) (xh : Coh (TopCat.of (Cent
 
 /-! ### Degree one: the descended character -/
 
-open CochainCocycle SingularCapProduct in
-/-- The unit class is a right unit for the cup product. -/
-theorem cupProduct_one_right {P : Type} [TopologicalSpace P] (q : ℕ) (h : q + 0 = q)
-    (v : Coh (TopCat.of P) q) :
-    cupProduct P q 0 q h v (GradedMonoid.GOne.one : Coh (TopCat.of P) 0) = v := by
-  obtain ⟨v, rfl⟩ := cocycleClass_surjective _ q v
-  change cupProduct P q 0 q h _ (unitClass (TopCat.of P)) = _
-  rw [unitClass_representative]
-  erw [cupProduct_cocycleClass]
-  congr 1
-  apply Subtype.ext
-  apply MappingTorusCohomology.toCochain_injective
-  rw [cupCocycle_val, toCochain_ofCochain]
-  apply SingularChains.chainMap_ext
-  intro σ
-  rw [cupChain_simplexChain, SingularCapProduct.frontFace_top, ContinuousMap.comp_id]
-  have h1 : toCochain 0 (mkCocycle _ 0 (unitCochain (TopCat.of P)) (unitCochain_closed _)).1
-      (SingularChains.simplexChain P 0 (σ.comp (SingularCapProduct.backFace q 0 q h))) = 1 :=
-    unitCochain_simplex (TopCat.of P) _
-  rw [h1, mul_one]
-
 theorem vertical_zero_one (c : ℤ) :
     MappingTorusCohomology.vertical (Center.Native.Torus 3) 0
       (c • (GradedMonoid.GOne.one : Coh (TopCat.of (Center.Native.Torus 3)) 0)) =
@@ -942,17 +871,7 @@ theorem vertical_zero_one (c : ℤ) :
   have h1 : pullback (TopCat.ofHom (ContinuousMap.snd : C(MappingTorus.Circle × Center.Native.Torus 3,
       Center.Native.Torus 3))) 0 (GradedMonoid.GOne.one : Coh (TopCat.of (Center.Native.Torus 3)) 0) =
       GradedMonoid.GOne.one := pullback_unitClass _
-  rw [h1, cupProduct_one_right]
-
-theorem character_torusMap {n : ℕ} (v : Fin n → ℤ) (L : Matrix (Fin n) (Fin n) ℤ)
-    (x : Fin n → AddCircle (1 : ℝ)) :
-    character v (torusMap L x) = character (L.transpose *ᵥ v) x := by
-  change ∑ j, v j • (∑ l, L j l • x l) = ∑ l, (L.transpose *ᵥ v) l • x l
-  simp only [Finset.smul_sum, smul_smul, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
-    Finset.sum_smul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => ?_
-  rw [mul_comm]
+  rw [h1, MappingTorusCohomology.cupProduct_one_right]
 
 theorem character_monodromy (i : Fin 2) (y : Center.Native.Torus 3) :
     character (Lattice.etaKernel i) (MappingTori.monodromy i y) = character (Lattice.etaKernel i) y := by
@@ -1049,26 +968,6 @@ theorem restrict_mem_range (i : Fin 2) (f' : Y ≃ₜ Y) (h : C(Y, Center.Native
 
 end Restriction
 
-theorem orderedCup_one (n : ℕ) (v : Fin 1 → (Fin n → ℤ)) :
-    orderedCup n 1 v = characterClass n (v 0) := by
-  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 1
-  rw [orderedCup_total]
-  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
-
-theorem orderedCup_one_single :
-    orderedCup 1 1 (fun j => Pi.single j 1) = characterClass 1 ![1] := by
-  rw [orderedCup_one]
-  congr 1
-  decide
-
-theorem orderedCup_two_single :
-    orderedCup 2 2 (fun j => Pi.single j 1) =
-      cup (torus 2) 1 1 (characterClass 2 ![1,0]) (characterClass 2 ![0,1]) := by
-  rw [orderedCup_two]
-  have h0 : (Pi.single 0 1 : Fin 2 → ℤ) = ![1,0] := by decide
-  have h1 : (Pi.single 1 1 : Fin 2 → ℤ) = ![0,1] := by decide
-  rw [h0, h1]
-
 theorem orderedCup_three_single :
     orderedCup 3 3 (fun j => Pi.single j 1) = thetaFibre := by
   rw [orderedCup_three, thetaFibre, aFibre, alphaFibre, betaFibre, zFibre]
@@ -1117,41 +1016,95 @@ theorem topCup_two_smul_injective (a b : ℤ)
 
 theorem d_pos (i : Fin 2) : 0 < d i := by fin_cases i <;> decide
 
+theorem e_pos (i : Fin 2) : 0 < e i := by fin_cases i <;> decide
+
+theorem etaFibre_smul_injective (i : Fin 2) (a b : ℤ) (h : a • etaFibre i = b • etaFibre i) :
+    a = b := by
+  rw [etaFibre, ← map_zsmul, ← map_zsmul, ← characterClassEquiv_apply,
+    ← characterClassEquiv_apply] at h
+  have := congrFun ((characterClassEquiv 3).injective h) 1
+  fin_cases i <;> simpa [Lattice.etaKernel] using this
+
+theorem aFibre_smul_injective (a b : ℤ) (h : a • aFibre = b • aFibre) : a = b := by
+  have := congrFun (congrArg Cohomology.basisTwo.equivFun h) 0
+  rw [equivFun_aFibre, equivFun_aFibre] at this
+  simpa using this
+
+open MappingTorusCohomology in
+/-- The offset of an invariant horizontal generator `xh` vanishes when the image meets the
+vertical line `ℤ g` in `ℤ eᵢ g` and every `(a xh, b g)` in the image has `dᵢ eᵢ ∣ dᵢ b`. -/
+theorem offset_of_dvd (i : Fin 2) (n : ℕ) (xh : Coh (TopCat.of (Center.Native.Torus 3)) (n + 1))
+    (g : Coh (TopCat.of (Center.Native.Torus 3)) n)
+    (hxh : xh ∈ invariants (MappingTori.monodromy i) (n + 1))
+    (hK : ∀ x, x ∈ invariants (MappingTori.monodromy i) n → ∃ c : ℤ, x = c • g)
+    (hg : ∀ a b : ℤ, a • g = b • g → a = b)
+    (hV : ∀ w, w ∈ LinearMap.range (MappingTorusCohomology.norm (monodromyPullback i n) (order i)) ↔
+      ∃ c : ℤ, w = c • (e i • g))
+    (hρ : ∀ a b : ℤ, (a • xh, b • g) ∈ productImage (MappingTori.monodromy i) (order i) (order_pos i)
+      (monodromy_period i) n → d i * e i ∣ d i * b) :
+    (xh, 0) ∈ productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) n := by
+  let L : (ℤ × ℤ) →ₗ[ℤ] Coh (TopCat.of (Center.Native.Torus 3)) (n + 1) ×
+      Coh (TopCat.of (Center.Native.Torus 3)) n :=
+    (LinearMap.toSpanSingleton ℤ _ xh ∘ₗ LinearMap.fst ℤ ℤ ℤ).prod
+      (LinearMap.toSpanSingleton ℤ _ g ∘ₗ LinearMap.snd ℤ ℤ ℤ)
+  have hL : ∀ a b : ℤ, L (a, b) = (a • xh, b • g) := fun _ _ => rfl
+  have hI := CyclicIntegralAlgebra.remove_offset
+    ((productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) n).comap L)
+    (d i) (e i) (d_pos i) (e_pos i) ?_ ?_ (d i • LinearMap.snd ℤ ℤ ℤ) (by simp) (by simp) ?_
+  · have h10 : ((1 : ℤ), (0 : ℤ)) ∈ (productImage (MappingTori.monodromy i) (order i) (order_pos i)
+        (monodromy_period i) n).comap L := by
+      rw [hI]
+      exact Submodule.subset_span (by simp)
+    rw [Submodule.mem_comap, hL, one_smul, zero_smul] at h10
+    exact h10
+  · rw [eq_top_iff]
+    rintro x -
+    rw [← image_horizontal (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) n]
+      at hxh
+    obtain ⟨q, hq, hq1⟩ := hxh
+    obtain ⟨c, hc⟩ := hK _ (image_invariants _ _ _ _ n hq).2
+    refine ⟨(x, x * c), ?_, rfl⟩
+    rw [SetLike.mem_coe, Submodule.mem_comap, hL]
+    convert Submodule.smul_mem _ x hq using 1
+    ext
+    · change x • xh = x • q.1
+      rw [← hq1]
+      rfl
+    · change (x * c) • g = x • q.2
+      rw [hc, mul_smul]
+  · intro k
+    rw [Submodule.mem_comap, hL, zero_smul]
+    refine (image_vertical _ _ _ _ n _).trans ((hV _).trans ⟨?_, ?_⟩)
+    · rintro ⟨c, hc⟩
+      exact ⟨c, by rw [hg _ _ (hc.trans (smul_smul _ _ _)), mul_comm]⟩
+    · rintro ⟨c, rfl⟩
+      exact ⟨c, by rw [smul_smul, mul_comm]⟩
+  · rintro ⟨a, b⟩ hz
+    exact hρ a b hz
+
 open MappingTorusCohomology in
 theorem offset_two (i : Fin 2) :
     (aFibre, 0) ∈ productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 1 := by
-  have ha : aFibre ∈ invariants (MappingTori.monodromy i) 2 :=
-    (mem_invariants_two i _).mpr ⟨1, (one_smul _ _).symm⟩
-  rw [← image_horizontal (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 1] at ha
-  obtain ⟨q, hq, hq1⟩ := ha
-  obtain ⟨c, hc⟩ := (mem_invariants_one i q.2).mp
-    (image_invariants _ _ _ _ 1 hq).2
-  obtain ⟨z, hz⟩ := lift_decomposition i 1 q hq
+  refine offset_of_dvd i 1 aFibre (etaFibre i)
+    ((mem_invariants_two i _).mpr ⟨1, (one_smul _ _).symm⟩)
+    (fun x hx => (mem_invariants_one i x).mp hx) (etaFibre_smul_injective i) (range_norm_one i)
+    fun a b hab => ?_
+  obtain ⟨z, hz⟩ := lift_decomposition i 1 _ hab
+  dsimp only at hz
   have hJ := restrict_mem_range i (Homeomorph.refl (torus 1)) axis.hom
     (fun y => (axis_fixed i y).symm) (refl_pow _ _) 2 z
-  have hq1' : q.1 = aFibre := hq1
-  rw [hz, map_add, pullback_prodMap_snd, pullback_prodMap_vertical, TopCat.ofHom_hom, hq1', hc,
-    (axis_restrictions i).1, map_zero, zero_add, map_zsmul, (axis_restrictions i).2,
+  rw [hz, map_add, pullback_prodMap_snd, pullback_prodMap_vertical, TopCat.ofHom_hom, map_zsmul,
+    (axis_restrictions i).1, smul_zero, map_zero, zero_add, map_zsmul, (axis_restrictions i).2,
     top_unrolling 1 one_pos 1 (Homeomorph.refl _)
       (fun x => (AffineCyclicQuotient.torusMap_one_apply x).symm) Matrix.det_one (order i)
       (order_pos i) (refl_pow _ _), Submodule.mem_span_singleton, orderedCup_one_single] at hJ
   obtain ⟨k', hk'⟩ := hJ
   rw [← map_zsmul, ← map_zsmul, smul_smul, smul_smul] at hk'
-  have hkc : k' * (order i : ℤ) = c * d i :=
+  have hkc : k' * (order i : ℤ) = b * d i :=
     characterClass_one_smul_injective _ _ (vertical_injective 1 hk')
-  have hce : c = k' * e i := by
-    rw [order_eq_de] at hkc
-    have hd := (d_pos i).ne'
-    have : (k' * e i) * d i = c * d i := by rw [← hkc]; ring
-    exact (mul_right_cancel₀ hd this).symm
-  have hv : ((0 : Coh (TopCat.of (Center.Native.Torus 3)) 2), c • etaFibre i) ∈
-      productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 1 :=
-    (image_vertical _ _ _ _ 1 _).mpr ((range_norm_one i _).mpr ⟨k', by rw [hce, mul_smul]⟩)
-  have := Submodule.sub_mem _ hq hv
-  convert this using 1
-  ext
-  · simp [hq1']
-  · simp [hc]
+  refine ⟨k', ?_⟩
+  rw [order_eq_de] at hkc
+  linarith
 
 theorem theta_invariant (i : Fin 2) :
     thetaFibre ∈ MappingTorusCohomology.invariants (MappingTori.monodromy i) 3 := by
@@ -1160,36 +1113,26 @@ theorem theta_invariant (i : Fin 2) :
 open MappingTorusCohomology in
 theorem offset_three (i : Fin 2) :
     (thetaFibre, 0) ∈ productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 2 := by
-  have ha := theta_invariant i
-  rw [← image_horizontal (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 2] at ha
-  obtain ⟨q, hq, hq1⟩ := ha
-  obtain ⟨c, hc⟩ := (mem_invariants_two i q.2).mp (image_invariants _ _ _ _ 2 hq).2
-  obtain ⟨z, hz⟩ := lift_decomposition i 2 q hq
+  refine offset_of_dvd i 2 thetaFibre aFibre (theta_invariant i)
+    (fun x hx => (mem_invariants_two i x).mp hx) aFibre_smul_injective (range_norm_two i)
+    fun a b hab => ?_
+  obtain ⟨z, hz⟩ := lift_decomposition i 2 _ hab
+  dsimp only at hz
   have hJ := restrict_mem_range i (planeMonodromy i) (plane i).hom
     (fun y => plane_intertwines i y) (plane_period i) 3 z
-  have hq1' : q.1 = thetaFibre := hq1
-  rw [hz, map_add, pullback_prodMap_snd, pullback_prodMap_vertical, TopCat.ofHom_hom, hq1', hc,
-    (plane_restrictions i).2.2.2.2, map_zero, zero_add, map_zsmul, (plane_restrictions i).2.2.2.1,
+  rw [hz, map_add, pullback_prodMap_snd, pullback_prodMap_vertical, TopCat.ofHom_hom, map_zsmul,
+    (plane_restrictions i).2.2.2.2, smul_zero, map_zero, zero_add, map_zsmul,
+    (plane_restrictions i).2.2.2.1,
     top_unrolling 2 (by norm_num) (planeAction i) (planeMonodromy i) (planeMonodromy_apply i)
       (plane_det i) (order i) (order_pos i) (plane_period i), Submodule.mem_span_singleton,
     orderedCup_two_single] at hJ
   obtain ⟨k', hk'⟩ := hJ
   rw [← map_zsmul, ← map_zsmul, smul_smul, smul_smul] at hk'
-  have hkc : k' * (order i : ℤ) = c * d i :=
+  have hkc : k' * (order i : ℤ) = b * d i :=
     topCup_two_smul_injective _ _ (vertical_injective 2 hk')
-  have hce : c = k' * e i := by
-    rw [order_eq_de] at hkc
-    have hd := (d_pos i).ne'
-    have : (k' * e i) * d i = c * d i := by rw [← hkc]; ring
-    exact (mul_right_cancel₀ hd this).symm
-  have hv : ((0 : Coh (TopCat.of (Center.Native.Torus 3)) 3), c • aFibre) ∈
-      productImage (MappingTori.monodromy i) (order i) (order_pos i) (monodromy_period i) 2 :=
-    (image_vertical _ _ _ _ 2 _).mpr ((range_norm_two i _).mpr ⟨k', by rw [hce, mul_smul]⟩)
-  have := Submodule.sub_mem _ hq hv
-  convert this using 1
-  ext
-  · simp [hq1']
-  · simp [hc]
+  refine ⟨k', ?_⟩
+  rw [order_eq_de] at hkc
+  linarith
 
 /-! ### The images -/
 
@@ -1399,20 +1342,6 @@ theorem splitting_vertical (i : Fin 2) (n : ℕ) (v : Coh (torus 3) n) :
   rw [splitting_time, splitting_horizontal, map_zsmul]
   rfl
 
-theorem span_pair_eq {M : Type} [AddCommGroup M] {a b a' b' : M}
-    (h1 : ∃ c d : ℤ, c • a' + d • b' = a) (h2 : ∃ c d : ℤ, c • a' + d • b' = b)
-    (h3 : ∃ c d : ℤ, c • a + d • b = a') (h4 : ∃ c d : ℤ, c • a + d • b = b') :
-    Submodule.span ℤ {a, b} = Submodule.span ℤ {a', b'} := by
-  apply le_antisymm
-  · rw [Submodule.span_le]
-    rintro _ (rfl | rfl)
-    · exact Submodule.mem_span_pair.mpr h1
-    · exact Submodule.mem_span_pair.mpr h2
-  · rw [Submodule.span_le]
-    rintro _ (rfl | rfl)
-    · exact Submodule.mem_span_pair.mpr h3
-    · exact Submodule.mem_span_pair.mpr h4
-
 end Center.Native.FinitePoint.Wang
 
 namespace Center.Native.FinitePoint.Cohomology
@@ -1429,7 +1358,7 @@ theorem image_1 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
     Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.gamma,_root_.Center.Native.FinitePoint.Cohomology.eta i} : Set (Coh (torus 4) 1)) := by
   rw [range_coverPullback_splitting, product_image_one, Submodule.map_span, Set.image_pair, map_zsmul,
     (splitting_marking i).1, (splitting_marking i).2.1, smul_smul]
-  apply span_pair_eq
+  apply CyclicIntegralAlgebra.span_pair_eq
   · exact ⟨-(sign i), 0, by rw [smul_smul, zero_smul, add_zero]; ring_nf⟩
   · exact ⟨0, 1, by simp⟩
   · exact ⟨-(sign i), 0, by
@@ -1455,7 +1384,7 @@ theorem image_2 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
   · have hs : sign 0 = 1 := rfl
     have he : e 0 = 1 := rfl
     rw [if_pos rfl, if_pos rfl, a_three, hs, he]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨-2, 1, by module⟩
     · exact ⟨-1, 0, by module⟩
     · exact ⟨0, -1, by module⟩
@@ -1464,7 +1393,7 @@ theorem image_2 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
     have he : e 1 = 2 := rfl
     have h10 : (1 : Fin 2) ≠ 0 := by decide
     rw [if_neg h10, if_neg h10, a_four, hs, he]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨0, 1, by module⟩
     · exact ⟨1, 0, by module⟩
     · exact ⟨0, 1, by module⟩
@@ -1478,7 +1407,7 @@ theorem image_3 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
     have := (splitting_marking i).2.2.1
     rwa [splitting_horizontal] at this
   rw [ha, ← cup_eq_cupProduct', gamma_a, theta_zeta]
-  apply span_pair_eq
+  apply CyclicIntegralAlgebra.span_pair_eq
   · exact ⟨0, -1, by simp⟩
   · exact ⟨-(sign i), 0, by fin_cases i <;> simp [sign, e]⟩
   · exact ⟨0, -(sign i), by fin_cases i <;> simp [sign, e]⟩
@@ -1498,132 +1427,6 @@ theorem image_4 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.
 end Center.Native.FinitePoint.Cohomology
 
 /-! ### Invariant bases, indices and common lines -/
-
-namespace Center.Native.FinitePoint.Wang
-
-theorem pair_coords {V : Type} [AddCommGroup V] {p : Submodule ℤ V}
-    (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p) (y : Fin 2 → ℤ) :
-    ((e y : p) : V) = y 0 • ((e (Pi.single 0 1) : p) : V) + y 1 • ((e (Pi.single 1 1) : p) : V) := by
-  have hy : y = y 0 • Pi.single 0 1 + y 1 • Pi.single 1 1 := by
-    ext j; fin_cases j <;> simp
-  conv_lhs => rw [hy]
-  rw [map_add, map_smul, map_smul]
-  rfl
-
-/-- If `w₁, w₂` is a basis of `p`, the span of `k w₁` and `s w₁ + w₂` has index `k` in `p`. -/
-theorem index_pair {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p)
-    (w₁ w₂ : V) (he₁ : ((e (Pi.single 0 1) : p) : V) = w₁)
-    (he₂ : ((e (Pi.single 1 1) : p) : V) = w₂) (k : ℕ) (s : ℤ) (T : Submodule ℤ V)
-    (hT : T = Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}) :
-    Nat.card (p ⧸ T.comap p.subtype) = k := by
-  subst hT
-  have hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0 := by
-    intro a b hab
-    have h0 : e ![a, b] = 0 := by
-      apply Subtype.ext
-      rw [pair_coords, he₁, he₂]
-      simpa using hab
-    have h' := congrFun (e.map_eq_zero_iff.mp h0)
-    exact ⟨by simpa using h' 0, by simpa using h' 1⟩
-  let g : (Fin 2 → ℤ) →ₗ[ℤ] ZMod k :=
-    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ (LinearMap.proj 0 - s • LinearMap.proj 1)
-  have hg : ∀ y, g y = ((y 0 - s * y 1 : ℤ) : ZMod k) := fun y => by simp [g]
-  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
-  have hf : Function.Surjective f := by
-    intro z
-    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
-    refine ⟨e (Pi.single 0 c), ?_⟩
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
-    simp
-  have hker : LinearMap.ker f =
-      (Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}).comap p.subtype := by
-    ext x
-    obtain ⟨y, rfl⟩ := e.surjective x
-    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, pair_coords, he₁, he₂,
-      Submodule.mem_span_pair]
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-    constructor
-    · rintro ⟨t, ht⟩
-      refine ⟨t, y 1, ?_⟩
-      have hy : y 0 = k * t + s * y 1 := by linarith
-      rw [hy]
-      module
-    · rintro ⟨c, d, hcd⟩
-      have hz : (c * k + d * s - y 0) • w₁ + (d - y 1) • w₂ =
-          (c • (k : ℤ) • w₁ + d • (s • w₁ + w₂)) - (y 0 • w₁ + y 1 • w₂) := by module
-      rw [hcd, sub_self] at hz
-      have h := hind _ _ hz
-      exact ⟨c, by linear_combination -h.1 + s * h.2⟩
-  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
-
-/-- If `w` is a basis of `p`, the span of `k w` has index `k` in `p`. -/
-theorem index_single {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 1 → ℤ) ≃ₗ[ℤ] p)
-    (w : V) (he : ((e (Pi.single 0 1) : p) : V) = w) (k : ℕ) (T : Submodule ℤ V)
-    (hT : T = Submodule.span ℤ {(k : ℤ) • w}) :
-    Nat.card (p ⧸ T.comap p.subtype) = k := by
-  subst hT
-  have hco : ∀ y : Fin 1 → ℤ, ((e y : p) : V) = y 0 • w := by
-    intro y
-    have hy : y = y 0 • Pi.single 0 1 := by
-      ext j; fin_cases j; simp
-    conv_lhs => rw [hy]
-    rw [map_smul, ← he]
-    rfl
-  have hind : ∀ a : ℤ, a • w = 0 → a = 0 := by
-    intro a ha
-    have h0 : e ![a] = 0 := by
-      apply Subtype.ext
-      rw [hco]
-      simpa using ha
-    simpa using congrFun (e.map_eq_zero_iff.mp h0) 0
-  let g : (Fin 1 → ℤ) →ₗ[ℤ] ZMod k :=
-    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ LinearMap.proj 0
-  have hg : ∀ y, g y = ((y 0 : ℤ) : ZMod k) := fun y => by simp [g]
-  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
-  have hf : Function.Surjective f := by
-    intro z
-    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
-    refine ⟨e (Pi.single 0 c), ?_⟩
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
-    simp
-  have hker : LinearMap.ker f = (Submodule.span ℤ {(k : ℤ) • w}).comap p.subtype := by
-    ext x
-    obtain ⟨y, rfl⟩ := e.surjective x
-    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, hco,
-      Submodule.mem_span_singleton]
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-    constructor
-    · rintro ⟨t, ht⟩
-      exact ⟨t, by rw [ht, smul_smul, mul_comm]⟩
-    · rintro ⟨c, hc⟩
-      have hz : (c * k - y 0) • w = c • (k : ℤ) • w - y 0 • w := by module
-      rw [hc, sub_self] at hz
-      exact ⟨c, by linarith [hind _ hz]⟩
-  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
-
-/-- With `w₁, w₂` independent, `⟨k w₁, s w₁ + w₂⟩ ∩ ℤ w₁ = ℤ k w₁`. -/
-theorem line_pair {V : Type} [AddCommGroup V] (w₁ w₂ : V)
-    (hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0) (k s : ℤ) (T : Submodule ℤ V)
-    (hT : T = Submodule.span ℤ {k • w₁, s • w₁ + w₂}) :
-    T ⊓ Submodule.span ℤ {w₁} = Submodule.span ℤ {k • w₁} := by
-  subst hT
-  apply le_antisymm
-  · rintro x ⟨hx₁, hx₂⟩
-    obtain ⟨c, d, rfl⟩ := Submodule.mem_span_pair.mp hx₁
-    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hx₂
-    have hz : (c * k + d * s - t) • w₁ + d • w₂ =
-        (c • k • w₁ + d • (s • w₁ + w₂)) - t • w₁ := by module
-    rw [← ht, sub_self] at hz
-    have h := (hind _ _ hz).2
-    subst h
-    rw [zero_smul, add_zero]
-    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
-  · rw [Submodule.span_le, Set.singleton_subset_iff]
-    exact ⟨Submodule.subset_span (by simp), Submodule.mem_span_singleton.mpr ⟨k, rfl⟩⟩
-
-end Center.Native.FinitePoint.Wang
 
 namespace Center.Native.FinitePoint.Cohomology
 
@@ -1736,26 +1539,26 @@ theorem common_lines :
 
 theorem index_N18_1 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 1) ⧸ imageInvariants i 1) = order i := by
   rw [imageInvariants, image_1]
-  exact index_pair _ (invariantBasis1 i) gamma (eta i) (invariantBasis1_single i 0)
+  exact CyclicIntegralAlgebra.index_pair _ (invariantBasis1 i) gamma (eta i) (invariantBasis1_single i 0)
     (invariantBasis1_single i 1) (order i) 0 _ (by simp)
 
 theorem index_N18_2 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 2) ⧸ imageInvariants i 2) = (if i = 0 then 1 else 2) := by
   obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
   · rw [if_pos rfl, imageInvariants, image_2]
-    refine index_pair _ (invariantBasis2 0) (cup (torus 4) 1 1 gamma (eta 0)) q
+    refine CyclicIntegralAlgebra.index_pair _ (invariantBasis2 0) (cup (torus 4) 1 1 gamma (eta 0)) q
       (by rw [invariantBasis2_single]; rfl) (by rw [invariantBasis2_single]; rfl) 1 0 _ ?_
     rw [if_pos rfl, if_pos rfl]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨1, 0, by module⟩
     · exact ⟨0, 1, by module⟩
     · exact ⟨1, 0, by module⟩
     · exact ⟨0, 1, by module⟩
   · have h10 : (1 : Fin 2) ≠ 0 := by decide
     rw [if_neg h10, imageInvariants, image_2]
-    refine index_pair _ (invariantBasis2 1) (cup (torus 4) 1 1 gamma (eta 1)) q
+    refine CyclicIntegralAlgebra.index_pair _ (invariantBasis2 1) (cup (torus 4) 1 1 gamma (eta 1)) q
       (by rw [invariantBasis2_single]; rfl) (by rw [invariantBasis2_single]; rfl) 2 (-3) _ ?_
     rw [if_neg h10, if_neg h10]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨1, 0, by module⟩
     · exact ⟨0, 1, by module⟩
     · exact ⟨1, 0, by module⟩
@@ -1763,7 +1566,7 @@ theorem index_N18_2 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Co
 
 theorem index_N18_3 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 3) ⧸ imageInvariants i 3) = (if i = 0 then 1 else 2) := by
   rw [imageInvariants, image_3]
-  refine index_pair _ (invariantBasis3 i) h (zeta i) (invariantBasis3_single i 0)
+  refine CyclicIntegralAlgebra.index_pair _ (invariantBasis3 i) h (zeta i) (invariantBasis3_single i 0)
     (invariantBasis3_single i 1) _ 0 _ ?_
   rw [zero_smul, zero_add]
   congr 3
@@ -1771,13 +1574,13 @@ theorem index_N18_3 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Co
 
 theorem index_N18_4 (i : Fin 2) : Nat.card ((_root_.Center.Native.FinitePoint.Cohomology.invariants i 4) ⧸ imageInvariants i 4) = order i := by
   rw [imageInvariants, image_4]
-  exact index_single _ (invariantBasis4 i) volume (invariantBasis4_single i 0) (order i) _ rfl
+  exact CyclicIntegralAlgebra.index_single _ (invariantBasis4 i) volume (invariantBasis4_single i 0) (order i) _ rfl
 
 theorem line_intersection_N18e (i : Fin 2) :
     LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 1) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) =
       Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.gamma} : Set (Coh (torus 4) 1)) := by
   rw [image_1]
-  exact line_pair gamma (eta i) (gamma_eta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
+  exact CyclicIntegralAlgebra.line_pair gamma (eta i) (gamma_eta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
 
 theorem line_intersection_N18f (i : Fin 2) :
     LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 2) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.q} : Set (Coh (torus 4) 2)) =
@@ -1786,17 +1589,17 @@ theorem line_intersection_N18f (i : Fin 2) :
     fun a b hab => (gammaEta_q_independent i b a ((add_comm _ _).trans hab)).symm
   rw [image_2]
   obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
-  · refine line_pair q _ hind 1 0 _ ?_
+  · refine CyclicIntegralAlgebra.line_pair q _ hind 1 0 _ ?_
     rw [if_pos rfl, if_pos rfl]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨0, 1, by module⟩
     · exact ⟨1, 0, by module⟩
     · exact ⟨0, 1, by module⟩
     · exact ⟨1, 0, by module⟩
   · have h10 : (1 : Fin 2) ≠ 0 := by decide
-    refine line_pair q _ hind 2 (-1) _ ?_
+    refine CyclicIntegralAlgebra.line_pair q _ hind 2 (-1) _ ?_
     rw [if_neg h10, if_neg h10]
-    apply span_pair_eq
+    apply CyclicIntegralAlgebra.span_pair_eq
     · exact ⟨1, 2, by module⟩
     · exact ⟨-1, -3, by module⟩
     · exact ⟨3, 2, by module⟩
@@ -1806,7 +1609,7 @@ theorem line_intersection_N18g (i : Fin 2) :
     LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 3) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) =
       Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.h} : Set (Coh (torus 4) 3)) := by
   rw [image_3]
-  exact line_pair h (zeta i) (h_zeta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
+  exact CyclicIntegralAlgebra.line_pair h (zeta i) (h_zeta_independent i) _ 0 _ (by rw [zero_smul, zero_add])
 
 theorem line_intersection_N18h (i : Fin 2) :
     LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 4) ⊓ Submodule.span ℤ ({_root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) =

@@ -74,10 +74,6 @@ theorem liftedCochain_eq_zero_iff (A : Set X) (k : ℕ) (ψ : (relativeCochains 
   · rintro rfl
     exact liftedCochain_zero A k
 
-theorem liftedCochain_neg (A : Set X) (k : ℕ) (ψ : (relativeCochains X A).X k) :
-    liftedCochain A k (-ψ) = -liftedCochain A k ψ :=
-  LinearMap.ext fun _ => rfl
-
 theorem liftedCochain_sub (A : Set X) (k : ℕ) (ψ ψ' : (relativeCochains X A).X k) :
     liftedCochain A k (ψ - ψ') = liftedCochain A k ψ - liftedCochain A k ψ' :=
   LinearMap.ext fun _ => rfl
@@ -290,9 +286,6 @@ def relativeCup {X : Type} [TopologicalSpace X] (A : Set X) (p q r : ℕ) (h : p
     ext b
     simp only [map_zsmul, AddMonoidHom.coe_toIntLinearMap, LinearMap.smul_apply,
       AddMonoidHom.coe_smul, Pi.smul_apply, RingHom.id_apply]
-
-theorem relativeCup_apply (A : Set X) (p q r : ℕ) (h : p + q = r) (a : RelativeCohomology X A p)
-    (b : Coh (TopCat.of X) q) : relativeCup A p q r h a b = relativeCupHom A p q r h a b := rfl
 
 theorem relativeCup_class {X : Type} [TopologicalSpace X] (A : Set X) (p q r : ℕ) (h : p+q=r)
     (a : CochainCocycle.Cocycle (relativeCochains X A) p)

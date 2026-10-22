@@ -582,6 +582,209 @@ theorem remove_offset (I : Submodule ℤ (ℤ × ℤ)) (d e : ℤ) (hd : 0 < d) 
     · exact h1
     · exact h2
 
+/-! ## Invariants and coinvariants in a basis -/
+
+section Matrices
+
+variable {V : Type} [AddCommGroup V]
+
+/-- Conjugating an endomorphism by the coordinates of a basis gives its matrix. -/
+theorem basis_conj {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V) :
+    b.equivFun.toLinearMap ∘ₗ φ ∘ₗ b.equivFun.symm.toLinearMap =
+      Matrix.toLin' (LinearMap.toMatrix b b φ) := by
+  apply (Pi.basisFun ℤ (Fin k)).ext
+  intro j
+  funext i
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, Pi.basisFun_apply,
+    Matrix.toLin'_apply, Module.Basis.equivFun_symm_apply, Pi.single_apply, ite_smul, one_smul,
+    zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true, Module.Basis.equivFun_apply]
+  rw [Matrix.mulVec_single_one]
+  exact (LinearMap.toMatrix_apply b b φ i j).symm
+
+/-- In coordinates, `φ - 1` is `M - 1` for the matrix `M` of `φ`. -/
+theorem basis_conj_sub {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
+    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
+    Matrix.toLin' (M - 1) =
+      b.equivFun.toLinearMap ∘ₗ (φ - LinearMap.id) ∘ₗ b.equivFun.symm.toLinearMap := by
+  rw [map_sub, Matrix.toLin'_one, ← hM, ← basis_conj, LinearMap.sub_comp, LinearMap.comp_sub]
+  congr 1
+  ext x
+  simp
+
+/-- The invariants of `φ` are the kernel of `M - 1` for the matrix `M` of `φ`. -/
+noncomputable def invariantsEquiv {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
+    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
+    LinearMap.ker (φ - LinearMap.id) ≃ₗ[ℤ] LinearMap.ker (Matrix.toLin' (M - 1)) :=
+  LinearEquiv.ofSubmodules b.equivFun _ _ (by
+    rw [basis_conj_sub b φ M hM, LinearEquiv.ker_comp, LinearMap.ker_comp,
+      Submodule.comap_equiv_eq_map_symm, LinearEquiv.symm_symm])
+
+/-- The coinvariants of `φ` are the cokernel of `M - 1`. -/
+noncomputable def coinvariantsEquiv {k : ℕ} (b : Module.Basis (Fin k) ℤ V) (φ : V →ₗ[ℤ] V)
+    (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) :
+    (V ⧸ LinearMap.range (φ - LinearMap.id)) ≃ₗ[ℤ]
+      ((Fin k → ℤ) ⧸ LinearMap.range (Matrix.toLin' (M - 1))) :=
+  Submodule.Quotient.equiv _ _ b.equivFun (by
+    rw [basis_conj_sub b φ M hM, LinearMap.range_comp, LinearEquiv.range_comp])
+
+/-- `x` is fixed by `φ` iff its coordinates lie in the kernel of `M - 1`. -/
+theorem mem_ker_sub_iff {k : ℕ} (b : Module.Basis (Fin k) ℤ V)
+    (φ : V →ₗ[ℤ] V) (M : Matrix (Fin k) (Fin k) ℤ) (hM : LinearMap.toMatrix b b φ = M) (x : V) :
+    (φ - LinearMap.id : V →ₗ[ℤ] V) x = 0 ↔ Matrix.toLin' (M - 1) (b.equivFun x) = 0 := by
+  rw [basis_conj_sub b φ M hM]
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    LinearEquiv.symm_apply_apply]
+  constructor
+  · intro h
+    rw [h, map_zero]
+  · intro h
+    exact b.equivFun.injective (h.trans (map_zero _).symm)
+
+end Matrices
+
+/-! ## Indices of sublattices of rank one and two -/
+
+section Indices
+
+/-- The coordinates of `e y` in the images of the standard basis vectors. -/
+theorem pair_coords {V : Type} [AddCommGroup V] {p : Submodule ℤ V}
+    (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p) (y : Fin 2 → ℤ) :
+    ((e y : p) : V) = y 0 • ((e (Pi.single 0 1) : p) : V) + y 1 • ((e (Pi.single 1 1) : p) : V) := by
+  have hy : y = y 0 • Pi.single 0 1 + y 1 • Pi.single 1 1 := by
+    ext j; fin_cases j <;> simp
+  conv_lhs => rw [hy]
+  rw [map_add, map_smul, map_smul]
+  rfl
+
+/-- If `w₁, w₂` is a basis of `p`, the span of `k w₁` and `s w₁ + w₂` has index `k` in `p`. -/
+theorem index_pair {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 2 → ℤ) ≃ₗ[ℤ] p)
+    (w₁ w₂ : V) (he₁ : ((e (Pi.single 0 1) : p) : V) = w₁)
+    (he₂ : ((e (Pi.single 1 1) : p) : V) = w₂) (k : ℕ) (s : ℤ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}) :
+    Nat.card (p ⧸ T.comap p.subtype) = k := by
+  subst hT
+  have hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0 := by
+    intro a b hab
+    have h0 : e ![a, b] = 0 := by
+      apply Subtype.ext
+      rw [pair_coords, he₁, he₂]
+      simpa using hab
+    have h' := congrFun (e.map_eq_zero_iff.mp h0)
+    exact ⟨by simpa using h' 0, by simpa using h' 1⟩
+  let g : (Fin 2 → ℤ) →ₗ[ℤ] ZMod k :=
+    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ (LinearMap.proj 0 - s • LinearMap.proj 1)
+  have hg : ∀ y, g y = ((y 0 - s * y 1 : ℤ) : ZMod k) := fun y => by simp [g]
+  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
+  have hf : Function.Surjective f := by
+    intro z
+    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
+    refine ⟨e (Pi.single 0 c), ?_⟩
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    simp
+  have hker : LinearMap.ker f =
+      (Submodule.span ℤ {(k : ℤ) • w₁, s • w₁ + w₂}).comap p.subtype := by
+    ext x
+    obtain ⟨y, rfl⟩ := e.surjective x
+    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, pair_coords, he₁, he₂,
+      Submodule.mem_span_pair]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+    constructor
+    · rintro ⟨t, ht⟩
+      refine ⟨t, y 1, ?_⟩
+      have hy : y 0 = k * t + s * y 1 := by linarith
+      rw [hy]
+      module
+    · rintro ⟨c, d, hcd⟩
+      have hz : (c * k + d * s - y 0) • w₁ + (d - y 1) • w₂ =
+          (c • (k : ℤ) • w₁ + d • (s • w₁ + w₂)) - (y 0 • w₁ + y 1 • w₂) := by module
+      rw [hcd, sub_self] at hz
+      have h := hind _ _ hz
+      exact ⟨c, by linear_combination -h.1 + s * h.2⟩
+  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
+
+/-- If `w` is a basis of `p`, the span of `k w` has index `k` in `p`. -/
+theorem index_single {V : Type} [AddCommGroup V] (p : Submodule ℤ V) (e : (Fin 1 → ℤ) ≃ₗ[ℤ] p)
+    (w : V) (he : ((e (Pi.single 0 1) : p) : V) = w) (k : ℕ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {(k : ℤ) • w}) :
+    Nat.card (p ⧸ T.comap p.subtype) = k := by
+  subst hT
+  have hco : ∀ y : Fin 1 → ℤ, ((e y : p) : V) = y 0 • w := by
+    intro y
+    have hy : y = y 0 • Pi.single 0 1 := by
+      ext j; fin_cases j; simp
+    conv_lhs => rw [hy]
+    rw [map_smul, ← he]
+    rfl
+  have hind : ∀ a : ℤ, a • w = 0 → a = 0 := by
+    intro a ha
+    have h0 : e ![a] = 0 := by
+      apply Subtype.ext
+      rw [hco]
+      simpa using ha
+    simpa using congrFun (e.map_eq_zero_iff.mp h0) 0
+  let g : (Fin 1 → ℤ) →ₗ[ℤ] ZMod k :=
+    (Int.castAddHom (ZMod k)).toIntLinearMap ∘ₗ LinearMap.proj 0
+  have hg : ∀ y, g y = ((y 0 : ℤ) : ZMod k) := fun y => by simp [g]
+  let f : p →ₗ[ℤ] ZMod k := g ∘ₗ e.symm.toLinearMap
+  have hf : Function.Surjective f := by
+    intro z
+    obtain ⟨c, rfl⟩ := ZMod.intCast_surjective z
+    refine ⟨e (Pi.single 0 c), ?_⟩
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    simp
+  have hker : LinearMap.ker f = (Submodule.span ℤ {(k : ℤ) • w}).comap p.subtype := by
+    ext x
+    obtain ⟨y, rfl⟩ := e.surjective x
+    rw [LinearMap.mem_ker, Submodule.mem_comap, Submodule.subtype_apply, hco,
+      Submodule.mem_span_singleton]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply, hg]
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+    constructor
+    · rintro ⟨t, ht⟩
+      exact ⟨t, by rw [ht, smul_smul, mul_comm]⟩
+    · rintro ⟨c, hc⟩
+      have hz : (c * k - y 0) • w = c • (k : ℤ) • w - y 0 • w := by module
+      rw [hc, sub_self] at hz
+      exact ⟨c, by linarith [hind _ hz]⟩
+  rw [← hker, Nat.card_congr (f.quotKerEquivOfSurjective hf).toEquiv, Nat.card_zmod]
+
+/-- With `w₁, w₂` independent, `⟨k w₁, s w₁ + w₂⟩ ∩ ℤ w₁ = ℤ k w₁`. -/
+theorem line_pair {V : Type} [AddCommGroup V] (w₁ w₂ : V)
+    (hind : ∀ a b : ℤ, a • w₁ + b • w₂ = 0 → a = 0 ∧ b = 0) (k s : ℤ) (T : Submodule ℤ V)
+    (hT : T = Submodule.span ℤ {k • w₁, s • w₁ + w₂}) :
+    T ⊓ Submodule.span ℤ {w₁} = Submodule.span ℤ {k • w₁} := by
+  subst hT
+  apply le_antisymm
+  · rintro x ⟨hx₁, hx₂⟩
+    obtain ⟨c, d, rfl⟩ := Submodule.mem_span_pair.mp hx₁
+    obtain ⟨t, ht⟩ := Submodule.mem_span_singleton.mp hx₂
+    have hz : (c * k + d * s - t) • w₁ + d • w₂ =
+        (c • k • w₁ + d • (s • w₁ + w₂)) - t • w₁ := by module
+    rw [← ht, sub_self] at hz
+    have h := (hind _ _ hz).2
+    subst h
+    rw [zero_smul, add_zero]
+    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
+  · rw [Submodule.span_le, Set.singleton_subset_iff]
+    exact ⟨Submodule.subset_span (by simp), Submodule.mem_span_singleton.mpr ⟨k, rfl⟩⟩
+
+/-- Two pairs span the same subgroup when each vector is a combination of the other pair. -/
+theorem span_pair_eq {M : Type} [AddCommGroup M] {a b a' b' : M}
+    (h1 : ∃ c d : ℤ, c • a' + d • b' = a) (h2 : ∃ c d : ℤ, c • a' + d • b' = b)
+    (h3 : ∃ c d : ℤ, c • a + d • b = a') (h4 : ∃ c d : ℤ, c • a + d • b = b') :
+    Submodule.span ℤ {a, b} = Submodule.span ℤ {a', b'} := by
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro _ (rfl | rfl)
+    · exact Submodule.mem_span_pair.mpr h1
+    · exact Submodule.mem_span_pair.mpr h2
+  · rw [Submodule.span_le]
+    rintro _ (rfl | rfl)
+    · exact Submodule.mem_span_pair.mpr h3
+    · exact Submodule.mem_span_pair.mpr h4
+
+end Indices
 
 end CyclicIntegralAlgebra
 

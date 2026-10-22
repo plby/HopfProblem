@@ -256,6 +256,54 @@ theorem latticeCoordinates_apply (x : latticeTorus Λ) :
 
 end Coordinates
 
+/-! ## Matrix maps and characters of the coordinate torus -/
+
+section CoordinateTorus
+
+/-- Matrix maps of coordinate tori compose by the matrix product. -/
+theorem torusMap_comp_apply {m n r : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (B : Matrix (Fin n) (Fin r) ℤ)
+    (x : Fin r → AddCircle (1 : ℝ)) : torusMap A (torusMap B x) = torusMap (A * B) x := by
+  change PeriodTorusHigherHomology.torusMatrixMap A (PeriodTorusHigherHomology.torusMatrixMap B x) =
+    PeriodTorusHigherHomology.torusMatrixMap (A * B) x
+  rw [PeriodTorusHigherHomology.torusMatrixMap_mul]
+  rfl
+
+/-- The character `v` after the matrix map `L` is the character `Lᵀ v`. -/
+theorem character_torusMap {n : ℕ} (v : Fin n → ℤ) (L : Matrix (Fin n) (Fin n) ℤ)
+    (x : Fin n → AddCircle (1 : ℝ)) :
+    character v (torusMap L x) = character (L.transpose *ᵥ v) x := by
+  change ∑ j, v j • (∑ l, L j l • x l) = ∑ l, (L.transpose *ᵥ v) l • x l
+  simp only [Finset.smul_sum, smul_smul, Matrix.mulVec, dotProduct, Matrix.transpose_apply,
+    Finset.sum_smul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [mul_comm]
+
+/-- The ordered cup product of one character class is that class. -/
+theorem orderedCup_one (n : ℕ) (v : Fin 1 → (Fin n → ℤ)) :
+    orderedCup n 1 v = characterClass n (v 0) := by
+  apply DirectSum.of_injective (β := fun k => Coh (torus n) k) 1
+  rw [orderedCup_total]
+  simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
+
+/-- The top class of the circle is the class of the coordinate character. -/
+theorem orderedCup_one_single :
+    orderedCup 1 1 (fun j => Pi.single j 1) = characterClass 1 ![1] := by
+  rw [orderedCup_one]
+  congr 1
+  decide
+
+/-- The top class of `T²` is the cup product of the two coordinate classes. -/
+theorem orderedCup_two_single :
+    orderedCup 2 2 (fun j => Pi.single j 1) =
+      cup (torus 2) 1 1 (characterClass 2 ![1,0]) (characterClass 2 ![0,1]) := by
+  rw [orderedCup_two]
+  have h0 : (Pi.single 0 1 : Fin 2 → ℤ) = ![1,0] := by decide
+  have h1 : (Pi.single 1 1 : Fin 2 → ℤ) = ![0,1] := by decide
+  rw [h0, h1]
+
+end CoordinateTorus
+
 theorem latticeCoordinates_tmul {Λ : Type} [AddCommGroup Λ] {n : ℕ}
     (b : Module.Basis (Fin n) ℤ Λ) (r : ℝ) (l : Λ) (j : Fin n) :
     latticeCoordinates b (QuotientAddGroup.mk (r ⊗ₜ[ℤ] l)) j =

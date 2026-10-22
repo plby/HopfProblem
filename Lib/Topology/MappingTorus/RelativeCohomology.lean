@@ -251,12 +251,6 @@ def endpointsHomeomorph (X : Type) [TopologicalSpace X] : X ⊕ X ≃ₜ endpoin
     · exact continuous_inl.comp (continuous_snd.comp continuous_subtype_val)
     · exact continuous_inr.comp (continuous_snd.comp continuous_subtype_val)
 
-theorem endpointsHomeomorph_inl (X : Type) [TopologicalSpace X] (x : X) :
-    endpointsHomeomorph X (Sum.inl x) = endpoint X 0 x := rfl
-
-theorem endpointsHomeomorph_inr (X : Type) [TopologicalSpace X] (x : X) :
-    endpointsHomeomorph X (Sum.inr x) = endpoint X 1 x := rfl
-
 /-- Pullback along a homeomorphism is bijective on cohomology. -/
 theorem pullback_homeomorph_bijective {P Q : Type} [TopologicalSpace P] [TopologicalSpace Q]
     (e : P ≃ₜ Q) (n : ℕ) :
