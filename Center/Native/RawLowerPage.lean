@@ -165,6 +165,22 @@ def RawW2 : Prop :=
 
 end CuspCapData
 
+namespace CuspCapData
+
+variable (D : CuspCapData) (ℓ : ℤ)
+
+/-- The raw lower transfer is the lower-transfer condition on the page of any packaging. -/
+theorem rawLowerTransfer_iff_packaging (K : D.Packaging ℓ) :
+    D.RawLowerTransfer ℓ ↔ ThreeColumnPage.LowerDifferentialsBijectiveAndNeZero K.page :=
+  Iff.rfl
+
+/-- A rank-one coordinate on `H⁰(B, R³f_*ℤ)` makes the literal `E₂^{0,3}` nontrivial. -/
+theorem pageTwo_zeroThree_nontrivial_of_sections (s : D.E₂ ℓ 0 3 ≃ₗ[ℤ] ℤ) :
+    Nontrivial (D.PageTwoTerm ℓ 0 3) :=
+  ((D.pageTwoTermEquivLeray ℓ 0 3).trans s).toEquiv.nontrivial
+
+end CuspCapData
+
 end Center.Native
 
 end

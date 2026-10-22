@@ -1355,3 +1355,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.native_rawLowerTransfer_zero
 #check @Center.Native.CuspCapData.RawW2
 #print axioms Center.Native.CuspCapData.RawW2
+#check @Center.Native.CuspCapData.rawLowerTransfer_iff_packaging
+#print axioms Center.Native.CuspCapData.rawLowerTransfer_iff_packaging
+#check @Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
+#print axioms Center.Native.CuspCapData.pageTwo_zeroThree_nontrivial_of_sections
