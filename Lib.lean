@@ -181,6 +181,7 @@ import Lib.Geometry.Complex.AffineLattice
 import Lib.Geometry.Complex.Real
 import Lib.Geometry.Complex.PeriodBasics
 import Lib.Geometry.Complex.PeriodPlane
+import Lib.Geometry.Complex.PeriodFrame
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover

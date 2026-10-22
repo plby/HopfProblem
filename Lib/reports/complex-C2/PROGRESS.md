@@ -44,13 +44,37 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8708 jobs).` Axioms: all 25 within
   [propext, Classical.choice, Quot.sound]. Commit `d9be6461`.
 
+- C2-N03 — `Lib/Geometry/Complex/PeriodFrame.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 25 recorded outputs (`HolomorphicPeriodFamily` and `QuotientFrame`
+  with their fields, `quotientFrame_exists`, `frameChange`, `frameChange_apply`,
+  `frameChange_holomorphic`, `frameChange_cocycle`, `quotientBundleRel`, `QuotientBundle`,
+  `quotientBundleAtlas`, `quotientBundleChart`, `quotientBundleChart_mk`,
+  `quotientBundleChart_holomorphic`, `kernel_holomorphic`). Helpers: `ringInverse_comp_apply`,
+  `comp_ringInverse_apply`, `holOn_ringInverse` (holomorphy of `Ring.inverse` of a holomorphic
+  family of units), `continuousOn_ringInverse`, `HolomorphicPeriodFamily.finrank_eq`
+  (`dim W = 2 dim F`), `mem_contDiffGroupoid_iff_contDiffOn`, `mem_maximalAtlas_of_contMDiffOn`,
+  `QuotientBundle.base` (+ `base_mk`, `continuous_base`), `QuotientFrame.matrix_eq_of_sub_mem`,
+  `QuotientFrame.sub_mem_of_matrix_eq`, `QuotientFrame.mem_domain_of_subset`, `frameAt`,
+  `baseChartAt` (+ membership lemmas), `quotientBundleCharts`, `quotientBundleChart_trans`,
+  `quotientBundleBundle_isManifold`. Construction notes: `quotientFrame_exists` takes a left
+  inverse `π` of the local frame at the centre, normalizes the frame to `N_z = M_z (π M_z)⁻¹` on
+  the open set where `π M_z` is a unit, and reads `w ↦ w − N_z (π w)` through a linear
+  isomorphism `ker π ≃ F`; `frameChange` is `L'_b ∘ (L_b)^{-1}` through `W ⧸ P_b`; the chart of
+  the quotient bundle sends `[b, w] ↦ (ζ b, L_b w)` with inverse through `Function.surjInv`,
+  continuity of the inverse by local holomorphic right inverses `ι (L_z ι)⁻¹`. In the file
+  `quotientBundleChart` is defined before `quotientBundleAtlas` (the atlas is built from the
+  charts); the ledger lists them the other way round; names and signatures as recorded.
+  Focused check `lake.sh build Lib.Geometry.Complex.PeriodFrame` →
+  `Build completed successfully (8709 jobs).` Axioms: all 25 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N03)`.
+
 ## In progress
 
-- C2-N03 — `Lib/Geometry/Complex/PeriodFrame.lean` (ledger record at line 321).
+- C2-N04 — `Lib/Geometry/Complex/PeriodChart.lean` (ledger record at line 458).
 
 ## Next
 
-- C2-N04 — `Lib/Geometry/Complex/PeriodChart.lean` (ledger record at line 458).
+- C2-N05 — `Lib/Geometry/Complex/PeriodFamily.lean` (ledger record at line 639).
 
 ## Blocked
 

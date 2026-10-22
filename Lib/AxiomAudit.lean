@@ -9657,6 +9657,60 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.period_graph_open
 
 
+/-! ## `Lib.Geometry.Complex.PeriodFrame` -/
+
+#check @ComplexGeometry.HolomorphicPeriodFamily
+#print axioms ComplexGeometry.HolomorphicPeriodFamily
+#check @ComplexGeometry.HolomorphicPeriodFamily.mk
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.mk
+#check @ComplexGeometry.HolomorphicPeriodFamily.plane
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.plane
+#check @ComplexGeometry.HolomorphicPeriodFamily.transverse
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.transverse
+#check @ComplexGeometry.HolomorphicPeriodFamily.rank
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.rank
+#check @ComplexGeometry.HolomorphicPeriodFamily.localFrame
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.localFrame
+#check @ComplexGeometry.QuotientFrame
+#print axioms ComplexGeometry.QuotientFrame
+#check @ComplexGeometry.QuotientFrame.mk
+#print axioms ComplexGeometry.QuotientFrame.mk
+#check @ComplexGeometry.QuotientFrame.domain
+#print axioms ComplexGeometry.QuotientFrame.domain
+#check @ComplexGeometry.QuotientFrame.matrix
+#print axioms ComplexGeometry.QuotientFrame.matrix
+#check @ComplexGeometry.QuotientFrame.holomorphic
+#print axioms ComplexGeometry.QuotientFrame.holomorphic
+#check @ComplexGeometry.QuotientFrame.surjective
+#print axioms ComplexGeometry.QuotientFrame.surjective
+#check @ComplexGeometry.QuotientFrame.kernel
+#print axioms ComplexGeometry.QuotientFrame.kernel
+#check @ComplexGeometry.quotientFrame_exists
+#print axioms ComplexGeometry.quotientFrame_exists
+#check @ComplexGeometry.frameChange
+#print axioms ComplexGeometry.frameChange
+#check @ComplexGeometry.frameChange_apply
+#print axioms ComplexGeometry.frameChange_apply
+#check @ComplexGeometry.frameChange_holomorphic
+#print axioms ComplexGeometry.frameChange_holomorphic
+#check @ComplexGeometry.frameChange_cocycle
+#print axioms ComplexGeometry.frameChange_cocycle
+#check @ComplexGeometry.quotientBundleRel
+#print axioms ComplexGeometry.quotientBundleRel
+#check @ComplexGeometry.QuotientBundle
+#print axioms ComplexGeometry.QuotientBundle
+#check @ComplexGeometry.quotientBundleAtlas
+#print axioms ComplexGeometry.quotientBundleAtlas
+#check @ComplexGeometry.quotientBundleChart
+#print axioms ComplexGeometry.quotientBundleChart
+#check @ComplexGeometry.quotientBundleChart_mk
+#print axioms ComplexGeometry.quotientBundleChart_mk
+#check @ComplexGeometry.quotientBundleChart_holomorphic
+#print axioms ComplexGeometry.quotientBundleChart_holomorphic
+#check @ComplexGeometry.kernel_holomorphic
+#print axioms ComplexGeometry.kernel_holomorphic
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
