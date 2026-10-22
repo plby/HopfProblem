@@ -109,6 +109,7 @@ import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.PositiveGeometry
 import Center.Native.CuspFibre.BoundaryLift
 import Center.Native.CuspFibre.PositiveLogarithms
+import Center.Native.CuspFibre.InwardPush
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1802,3 +1803,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.positiveLogChart_lift
 #check @Geometry.Toric.A2.positiveLogChart_inverse
 #print axioms Geometry.Toric.A2.positiveLogChart_inverse
+
+/-! ## `Center.Native.CuspFibre.InwardPush` -/
+#check @Geometry.Toric.A2.collapse_marking_homotopic
+#print axioms Geometry.Toric.A2.collapse_marking_homotopic

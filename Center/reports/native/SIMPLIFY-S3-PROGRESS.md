@@ -29,15 +29,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP08 | N08 | `1818cc67` | same file: side triples from `curveMap_fixed_lines`/`lam_of_rep_zero`; `hexInv_deck` from `hexagon_pair` (n ≠ 0) and the identity (n = 0) |
 | IP09 | N09 | `722f2332` | same file: cells are the slices `z ↦ (z,0)` of the existing `collapseCell` (closed, locally finite by preimage); cover from `hexLin_sub_int_mem`; overlaps from `hexagon_translate_cases` |
 | IP10 | N10 | `b01fc317` | new CHARGED file `Center/Native/CuspFibre/BoundaryLift.lean` (registered, probed): lift pasted over the N09 cells (`LocallyFinite.continuous`), agreement by `hexInv_deck`; `positiveBoundaryParam` = `homeoOfEquivCompactToT2` of `z ↦ collapse(productF(z,0))` (injective by `collapse_strata`, surjective through `fibrePoint` and `collapse_polar`) |
-| IP11 | N11 | (this commit) | new CHARGED file `Center/Native/CuspFibre/PositiveLogarithms.lean` (registered, probed): torus coordinates of positive points are real positive (`charValue_positive`); chart descended along the covering restricted to the interior (quotient map by `IsCoveringMap.isQuotientMap`) and its inverse along `ℝ² × (0,ε) → T_L × (0,ε)` with `IsQuotientMap.lift` |
+| IP11 | N11 | `33de841f` | new CHARGED file `Center/Native/CuspFibre/PositiveLogarithms.lean` (registered, probed): torus coordinates of positive points are real positive (`charValue_positive`); chart descended along the covering restricted to the interior (quotient map by `IsCoveringMap.isQuotientMap`) and its inverse along `ℝ² × (0,ε) → T_L × (0,ε)` with `IsQuotientMap.lift` |
+| IP12 | N12 | (this commit) | new CHARGED file `Center/Native/CuspFibre/InwardPush.lean` (registered, probed): push from N03 `compact_boundary_push` on `Positive` with `V = {depth < ε}`; lift by `liftHomotopy` from `boundaryLift`, displacement by N04 (local `MulAction`s of `Multiplicative L`); straight line by N05 on `ℝ² ⧸ ℤ²` (ZSpan of `Pi.basisFun`) transported to `T_B`; three homotopies chained on `T_B × T_L` and transported by `productF` |
 
 ## In progress
 
-N12 (`Center/Native/CuspFibre/InwardPush.lean`).
+N13 (`Center/Native/CuspFibre/Collapse.lean`, existing file).
 
 ## Next
 
-N13 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+N14 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 
