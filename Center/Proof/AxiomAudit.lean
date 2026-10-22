@@ -100,6 +100,7 @@ import Center.Native.Complex.OpenCenter
 import Center.Native.Complex.ToricCap
 import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
+import Center.Native.Complex.PeriodInput
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1327,3 +1328,31 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.finiteNeighborhood_isManifold
 #check @Center.Native.Complex.finiteNeighborhood_atlas_unique
 #print axioms Center.Native.Complex.finiteNeighborhood_atlas_unique
+
+
+/-! ## `Center.Native.Complex.PeriodInput` -/
+#check @Center.Native.Complex.baseAtlas
+#print axioms Center.Native.Complex.baseAtlas
+#check @Center.Native.Complex.realForm
+#print axioms Center.Native.Complex.realForm
+#check @Center.Native.Complex.realForm_coordinates
+#print axioms Center.Native.Complex.realForm_coordinates
+#check @Center.Native.Complex.monodromy
+#print axioms Center.Native.Complex.monodromy
+#check @Center.Native.Complex.monodromy_apply
+#print axioms Center.Native.Complex.monodromy_apply
+#check @Center.Native.Complex.PeriodInput
+#print axioms Center.Native.Complex.PeriodInput
+#check @Center.Native.Complex.PeriodInput.mk
+#print axioms Center.Native.Complex.PeriodInput.mk
+#check @Center.Native.Complex.PeriodInput.periods
+#print axioms Center.Native.Complex.PeriodInput.periods
+#check @Center.Native.Complex.PeriodInput.covariance
+#print axioms Center.Native.Complex.PeriodInput.covariance
+#check @Center.Native.Complex.ClosedTarget
+#print axioms Center.Native.Complex.ClosedTarget
+#check @Center.Native.Complex.closedCarrier_eq
+#print axioms Center.Native.Complex.closedCarrier_eq
+#check @Center.Native.Complex.analyticRealizationOfAtlas
+#print axioms Center.Native.Complex.analyticRealizationOfAtlas
+

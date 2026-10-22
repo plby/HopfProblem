@@ -419,13 +419,21 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   axioms of the 12 within [propext, Classical.choice, Quot.sound]. Commit: see git log
   `(C2-N26)`.
 
+- C2-N27 — `Center/Native/Complex/PeriodInput.lean` (new, CHARGED; registered in `Center.lean`,
+  imported and probed in `Center/Proof/AxiomAudit.lean`), the 12 recorded outputs. `realForm`
+  from the coordinate maps `piOfRealCLM/piReCLM/piImCLM` of N25; `monodromy` is
+  `Matrix.mulVecLin (paperData.linRepReal g)`; `PeriodInput` is the recorded supplier record (no
+  instance asserted). Focused check `lake.sh build Center.Native.Complex.PeriodInput` green;
+  axioms of all 12 within [propext, Classical.choice, Quot.sound]. Commit: see git log
+  `(C2-N27)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N27 — ledger record at line 2664.
+- C2-N28 — ledger record at line 2729.
 
 ## Blocked
 
