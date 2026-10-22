@@ -25,7 +25,7 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-12 | N12 | `b75bb65e` | `Center/Native/CuspFibre/PolygonClass.lean`; 9 outputs, types match; extra import `Center.Native.CuspFibre.Geometry`: the recorded `hexagonIntoPlane` carries no `[ModelHypotheses]`, its continuity uses the theorem `nativeModelHypotheses`; local orientation by the fan of the hexagon compared at `(2/3, 1/3)` with the sheared standard simplex and moved to `0`; base local class by the helper `torusLocal_of_lift` (the excision/sheet step of N11 for a lift to the plane) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 | CF2-14 | N14 | `3a6c866f` | `Center/Native/CuspFibre/CollapseFormula.lean` (new; N14 content under the section comment `CF2 N14 — the collapse matrix formula`, self-contained imports); 1 output, type matches; helper `torusH2_decomposition` (the six coordinate classes) |
-| CF2-15 | N15 | (this commit) | `Center/Native/CuspFibre/IntegralSpecialization.lean` (new); 7 outputs, types match; `nativeDegreeTwoCollapse_map` and `collapseMatrix_eq_native` are `rfl` as recorded |
+| CF2-15 | N15 | `a7622efe` | `Center/Native/CuspFibre/IntegralSpecialization.lean` (new); 7 outputs, types match; `nativeDegreeTwoCollapse_map` and `collapseMatrix_eq_native` are `rfl` as recorded |
 
 ## In progress
 
