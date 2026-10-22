@@ -1576,3 +1576,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Wang.product_image_three
 #check @Center.Native.FinitePoint.Wang.product_image_four
 #print axioms Center.Native.FinitePoint.Wang.product_image_four
+
+/-! ## `Center.Native.FinitePointWang` (N12) -/
+
+#check @Center.Native.FinitePoint.Wang.splitting_marking
+#print axioms Center.Native.FinitePoint.Wang.splitting_marking
+#check @Center.Native.FinitePoint.Cohomology.image_0
+#print axioms Center.Native.FinitePoint.Cohomology.image_0
+#check @Center.Native.FinitePoint.Cohomology.image_1
+#print axioms Center.Native.FinitePoint.Cohomology.image_1
+#check @Center.Native.FinitePoint.Cohomology.image_2
+#print axioms Center.Native.FinitePoint.Cohomology.image_2
+#check @Center.Native.FinitePoint.Cohomology.image_3
+#print axioms Center.Native.FinitePoint.Cohomology.image_3
+#check @Center.Native.FinitePoint.Cohomology.image_4
+#print axioms Center.Native.FinitePoint.Cohomology.image_4

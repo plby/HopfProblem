@@ -216,6 +216,20 @@ no error.
 - axioms: all 8 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N11)`.
 
+### S1-N12 — `Center/Native/FinitePointWang.lean`
+
+- outputs (6, signatures as recorded): `Center.Native.FinitePoint.Wang.splitting_marking`,
+  `Center.Native.FinitePoint.Cohomology.image_0`, `image_1`, `image_2`, `image_3`, `image_4`.
+- textbook correspondence (P071): the splitting homeomorphism `T⁴ ≅ 𝕋 × T³` pulls `t` back to
+  `-σᵢ γ` and the fibre classes `pr^* α, pr^* β, pr^* z, pr^* a, pr^* θ` back to the marked
+  classes (`splitting_marking`); the cover square identifies `range (coverPullback i r)` with the
+  pullback of the product image (`range_coverPullback_splitting`), and the five spans of N11 are
+  carried to the recorded spans by `a_three`/`a_four`, `gamma_a`, `theta_zeta`, `gamma_theta`
+  (unit changes of generators, `σᵢ = ±1`).
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 6 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N12)`.
+
 ## Returns and supplier waits
 
 - none so far.

@@ -1258,3 +1258,241 @@ theorem product_image_four (i : Fin 2) : LinearMap.range (cover i 4) =
     (order_pos i) (monodromy_period i), orderedCup_three_single]
 
 end Center.Native.FinitePoint.Wang
+
+/-! ## The native marked images -/
+
+namespace Center.Native.FinitePoint.Wang
+
+/-- The rows `1, 2, 3` of the coordinate matrix: the fibre coordinates of the splitting. -/
+def fibreRows (i : Fin 2) : Matrix (Fin 3) (Fin 4) ℤ := fun j k => Lattice.coordinateMatrix i j.succ k
+
+theorem splitting_snd (i : Fin 2) :
+    TopCat.ofHom ((MappingTori.splitting i : Center.Native.Torus 4 ≃ₜ _) :
+      C(Center.Native.Torus 4, MappingTorus.Circle × Center.Native.Torus 3)) ≫
+      TopCat.ofHom (ContinuousMap.snd : C(MappingTorus.Circle × Center.Native.Torus 3,
+        Center.Native.Torus 3)) = torusMap (fibreRows i) := by
+  apply TopCat.ext
+  intro x
+  change (MappingTori.splitting i x).2 = torusMap (fibreRows i) x
+  rw [MappingTori.splitting_coordinates]
+  rfl
+
+theorem splitting_fst (i : Fin 2) :
+    TopCat.ofHom ((MappingTori.splitting i : Center.Native.Torus 4 ≃ₜ _) :
+      C(Center.Native.Torus 4, MappingTorus.Circle × Center.Native.Torus 3)) ≫
+      TopCat.ofHom (ContinuousMap.fst : C(MappingTorus.Circle × Center.Native.Torus 3,
+        MappingTorus.Circle)) = character (fun k => -Lattice.coordinateMatrix i 0 k) := by
+  apply TopCat.ext
+  intro x
+  change (MappingTori.splitting i x).1 = ∑ k, (-Lattice.coordinateMatrix i 0 k) • x k
+  rw [MappingTori.splitting_coordinates]
+  simp only [neg_smul, Finset.sum_neg_distrib]
+
+theorem splitting_horizontal (i : Fin 2) (r : ℕ) (x : Coh (torus 3) r) :
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) r (horizontal r x) =
+      pullback (torusMap (fibreRows i)) r x := by
+  rw [horizontal, ← LinearMap.comp_apply, ← SingularIntegralCohomology.pullback_comp]
+  congr 2
+  exact splitting_snd i
+
+theorem gamma_eq_cc : Cohomology.gamma = characterClass 4 ![1,0,0,0] := by
+  rw [Cohomology.gamma_eq]
+  congr 1
+  decide
+
+theorem splitting_time (i : Fin 2) :
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 1
+      (MappingTorusCohomology.timeClass (torus 3)) = -(sign i) • Cohomology.gamma := by
+  rw [MappingTorusCohomology.timeClass, ← LinearMap.comp_apply,
+    ← SingularIntegralCohomology.pullback_comp]
+  rw [show TopCat.ofHom (MappingTori.splitting i : C(torus 4,product)) ≫
+    TopCat.ofHom (ContinuousMap.fst : C(MappingTorus.Circle × ↑(torus 3), MappingTorus.Circle)) =
+      character (fun k => -Lattice.coordinateMatrix i 0 k) from splitting_fst i,
+    ← characterClass_apply, gamma_eq_cc, ← map_zsmul]
+  congr 1
+  fin_cases i <;> decide
+
+theorem fibre_characterClass (i : Fin 2) (v : Fin 3 → ℤ) :
+    pullback (torusMap (fibreRows i)) 1 (characterClass 3 v) =
+      characterClass 4 ((fibreRows i).transpose *ᵥ v) :=
+  characterClass_natural _ _
+
+theorem cc4_combination (c : Fin 4 → ℤ) :
+    characterClass 4 c = c 0 • Cohomology.gamma + c 1 • Cohomology.uClass +
+      c 2 • Cohomology.wClass + c 3 • Cohomology.delta := by
+  rw [Cohomology.gamma_eq, Cohomology.uClass_eq, Cohomology.wClass_eq, Cohomology.delta_eq,
+    ← map_zsmul, ← map_zsmul, ← map_zsmul, ← map_zsmul, ← map_add, ← map_add, ← map_add]
+  congr 1
+  funext k
+  fin_cases k <;> simp
+
+theorem splitting_marking (i : Fin 2) :
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 1
+      (MappingTorusCohomology.timeClass (torus 3)) = -(sign i) • Cohomology.gamma ∧
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 1 (horizontal 1 (etaFibre i)) = Cohomology.eta i ∧
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 2 (horizontal 2 aFibre) = Cohomology.a i ∧
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 3 (horizontal 3 thetaFibre) = Cohomology.theta i := by
+  have hα : pullback (torusMap (fibreRows i)) 1 alphaFibre = Cohomology.alpha i := by
+    rw [alphaFibre, fibre_characterClass, cc4_combination, Cohomology.alpha]
+    fin_cases i <;> simp [fibreRows, Lattice.coordinateMatrix, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ] <;> module
+  have hβ : pullback (torusMap (fibreRows i)) 1 betaFibre = Cohomology.beta i := by
+    rw [betaFibre, fibre_characterClass, cc4_combination, Cohomology.beta]
+    fin_cases i <;> simp [fibreRows, Lattice.coordinateMatrix, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ] <;> module
+  have hz : pullback (torusMap (fibreRows i)) 1 zFibre = Cohomology.delta := by
+    rw [zFibre, fibre_characterClass, cc4_combination]
+    fin_cases i <;> simp [fibreRows, Lattice.coordinateMatrix, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ]
+  have ha : pullback (torusMap (fibreRows i)) 2 aFibre = Cohomology.a i := by
+    rw [aFibre]
+    refine (pullback_cup (torusMap (fibreRows i)) 1 1 alphaFibre betaFibre).trans ?_
+    rw [hα, hβ]
+    rfl
+  refine ⟨splitting_time i, ?_, ?_, ?_⟩
+  · rw [splitting_horizontal, etaFibre, fibre_characterClass, cc4_combination, Cohomology.eta]
+    fin_cases i <;> simp [fibreRows, Lattice.coordinateMatrix, Lattice.etaKernel, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_succ]
+  · rw [splitting_horizontal, ha]
+  · rw [splitting_horizontal, thetaFibre]
+    refine (pullback_cup (torusMap (fibreRows i)) 2 1 aFibre zFibre).trans ?_
+    rw [ha, hz]
+    rfl
+
+end Center.Native.FinitePoint.Wang
+
+namespace Center.Native.FinitePoint.Wang
+
+theorem coverPullback_mappingEquiv (i : Fin 2) (r : ℕ)
+    (y : Coh (TopCat.of (MappingTorus.Torus (MappingTori.monodromy i))) r) :
+    Cohomology.coverPullback i r (pullback (TopCat.ofHom ((MappingTori.mappingEquiv i :
+      Space i ≃ₜ _) : C(Space i, _))) r y) =
+      pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) r (cover i r y) := by
+  rw [Cohomology.coverPullback, cover, ← LinearMap.comp_apply, ← SingularIntegralCohomology.pullback_comp,
+    ← LinearMap.comp_apply, ← SingularIntegralCohomology.pullback_comp]
+  congr 2
+  exact congrArg TopCat.ofHom (MappingTori.cover_square i)
+
+theorem range_coverPullback_splitting (i : Fin 2) (r : ℕ) :
+    LinearMap.range (Cohomology.coverPullback i r) =
+      (LinearMap.range (cover i r)).map
+        (pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) r) := by
+  apply le_antisymm
+  · rintro _ ⟨x, rfl⟩
+    obtain ⟨y, rfl⟩ :=
+      (MappingTorusCohomology.pullback_homeomorph_bijective (MappingTori.mappingEquiv i) r).2 x
+    rw [coverPullback_mappingEquiv]
+    exact ⟨_, ⟨y, rfl⟩, rfl⟩
+  · rintro _ ⟨_, ⟨y, rfl⟩, rfl⟩
+    exact ⟨_, coverPullback_mappingEquiv i r y⟩
+
+theorem splitting_vertical (i : Fin 2) (n : ℕ) (v : Coh (torus 3) n) :
+    pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) (n + 1)
+      (MappingTorusCohomology.vertical (torus 3) n v) =
+      (-(sign i)) • SingularCapProduct.cupProduct (Center.Native.Torus 4) 1 n (n + 1)
+        (Nat.add_comm 1 n) Cohomology.gamma (pullback (torusMap (fibreRows i)) n v) := by
+  rw [MappingTorusCohomology.vertical_apply, MappingTorusCohomology.pullback_cupProduct]
+  change SingularCapProduct.cupProduct (Center.Native.Torus 4) 1 n (n + 1) (Nat.add_comm 1 n)
+      (pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) 1
+        (MappingTorusCohomology.timeClass (torus 3)))
+      (pullback (TopCat.ofHom (MappingTori.splitting i : C(torus 4,product))) n (horizontal n v)) = _
+  rw [splitting_time, splitting_horizontal, map_zsmul]
+  rfl
+
+theorem span_pair_eq {M : Type} [AddCommGroup M] {a b a' b' : M}
+    (h1 : ∃ c d : ℤ, c • a' + d • b' = a) (h2 : ∃ c d : ℤ, c • a' + d • b' = b)
+    (h3 : ∃ c d : ℤ, c • a + d • b = a') (h4 : ∃ c d : ℤ, c • a + d • b = b') :
+    Submodule.span ℤ {a, b} = Submodule.span ℤ {a', b'} := by
+  apply le_antisymm
+  · rw [Submodule.span_le]
+    rintro _ (rfl | rfl)
+    · exact Submodule.mem_span_pair.mpr h1
+    · exact Submodule.mem_span_pair.mpr h2
+  · rw [Submodule.span_le]
+    rintro _ (rfl | rfl)
+    · exact Submodule.mem_span_pair.mpr h3
+    · exact Submodule.mem_span_pair.mpr h4
+
+end Center.Native.FinitePoint.Wang
+
+namespace Center.Native.FinitePoint.Cohomology
+
+open Center.Native.FinitePoint.Wang
+
+theorem image_0 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 0) =
+    Submodule.span ℤ ({GradedMonoid.GOne.one} : Set (Coh (torus 4) 0)) := by
+  rw [range_coverPullback_splitting, product_image_zero, Submodule.map_span, Set.image_singleton]
+  congr 2
+  exact pullback_unitClass _
+
+theorem image_1 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 1) =
+    Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.gamma,_root_.Center.Native.FinitePoint.Cohomology.eta i} : Set (Coh (torus 4) 1)) := by
+  rw [range_coverPullback_splitting, product_image_one, Submodule.map_span, Set.image_pair, map_zsmul,
+    (splitting_marking i).1, (splitting_marking i).2.1, smul_smul]
+  apply span_pair_eq
+  · exact ⟨-(sign i), 0, by rw [smul_smul, zero_smul, add_zero]; ring_nf⟩
+  · exact ⟨0, 1, by simp⟩
+  · exact ⟨-(sign i), 0, by
+      rw [smul_smul, zero_smul, add_zero]
+      congr 1
+      fin_cases i <;> decide⟩
+  · exact ⟨0, 1, by simp⟩
+
+theorem cup_eq_cupProduct' (p q : ℕ) (x : Coh (torus 4) p) (y : Coh (torus 4) q) :
+    cup (torus 4) p q x y = SingularCapProduct.cupProduct (Center.Native.Torus 4) p q (p + q) rfl x y :=
+  rfl
+
+theorem image_2 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 2) =
+    Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • cup (torus 4) 1 1 _root_.Center.Native.FinitePoint.Cohomology.gamma (_root_.Center.Native.FinitePoint.Cohomology.eta i),
+        if i = 0 then _root_.Center.Native.FinitePoint.Cohomology.q else _root_.Center.Native.FinitePoint.Cohomology.q - (3 : ℤ) • cup (torus 4) 1 1 _root_.Center.Native.FinitePoint.Cohomology.gamma (_root_.Center.Native.FinitePoint.Cohomology.eta i)} : Set (Coh (torus 4) 2)) := by
+  rw [range_coverPullback_splitting, product_image_two, Submodule.map_span, Set.image_pair, map_zsmul,
+    (splitting_marking i).2.2.1, splitting_vertical]
+  have hη : pullback (torusMap (fibreRows i)) 1 (etaFibre i) = eta i := by
+    have := (splitting_marking i).2.1
+    rwa [splitting_horizontal] at this
+  rw [hη, ← cup_eq_cupProduct']
+  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+  · have hs : sign 0 = 1 := rfl
+    have he : e 0 = 1 := rfl
+    rw [if_pos rfl, if_pos rfl, a_three, hs, he]
+    apply span_pair_eq
+    · exact ⟨-2, 1, by module⟩
+    · exact ⟨-1, 0, by module⟩
+    · exact ⟨0, -1, by module⟩
+    · exact ⟨1, -2, by module⟩
+  · have hs : sign 1 = -1 := rfl
+    have he : e 1 = 2 := rfl
+    have h10 : (1 : Fin 2) ≠ 0 := by decide
+    rw [if_neg h10, if_neg h10, a_four, hs, he]
+    apply span_pair_eq
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+    · exact ⟨0, 1, by module⟩
+    · exact ⟨1, 0, by module⟩
+
+theorem image_3 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 3) =
+    Submodule.span ℤ ({(if i = 0 then (1 : ℤ) else 2) • _root_.Center.Native.FinitePoint.Cohomology.h,_root_.Center.Native.FinitePoint.Cohomology.zeta i} : Set (Coh (torus 4) 3)) := by
+  rw [range_coverPullback_splitting, product_image_three, Submodule.map_span, Set.image_pair, map_zsmul,
+    (splitting_marking i).2.2.2, splitting_vertical]
+  have ha : pullback (torusMap (fibreRows i)) 2 aFibre = a i := by
+    have := (splitting_marking i).2.2.1
+    rwa [splitting_horizontal] at this
+  rw [ha, ← cup_eq_cupProduct', gamma_a, theta_zeta]
+  apply span_pair_eq
+  · exact ⟨0, -1, by simp⟩
+  · exact ⟨-(sign i), 0, by fin_cases i <;> simp [sign, e]⟩
+  · exact ⟨0, -(sign i), by fin_cases i <;> simp [sign, e]⟩
+  · exact ⟨-1, 0, by simp⟩
+
+theorem image_4 (i : Fin 2) : LinearMap.range (_root_.Center.Native.FinitePoint.Cohomology.coverPullback i 4) =
+    Submodule.span ℤ ({(order i : ℤ) • _root_.Center.Native.FinitePoint.Cohomology.volume} : Set (Coh (torus 4) 4)) := by
+  rw [range_coverPullback_splitting, product_image_four, Submodule.map_span, Set.image_singleton, map_zsmul,
+    splitting_vertical]
+  have hθ : pullback (torusMap (fibreRows i)) 3 thetaFibre = theta i := by
+    have := (splitting_marking i).2.2.2
+    rwa [splitting_horizontal] at this
+  rw [hθ, ← cup_eq_cupProduct', gamma_theta, smul_smul]
+  have hu : IsUnit (-(sign i)) := by fin_cases i <;> decide
+  rw [mul_comm, ← smul_smul, Submodule.span_singleton_smul_eq hu]
+
+end Center.Native.FinitePoint.Cohomology
