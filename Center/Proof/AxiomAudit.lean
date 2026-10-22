@@ -1347,3 +1347,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.native_metrizableSpace_zero
 #check @Center.Native.native_total_subsingleton
 #print axioms Center.Native.native_total_subsingleton
+#check @Center.Native.CuspCapData.RawLowerTransfer
+#print axioms Center.Native.CuspCapData.RawLowerTransfer
+#check @Center.Native.CuspCapData.rawLowerTransfer_of_total_vanishing
+#print axioms Center.Native.CuspCapData.rawLowerTransfer_of_total_vanishing
+#check @Center.Native.native_rawLowerTransfer_zero
+#print axioms Center.Native.native_rawLowerTransfer_zero

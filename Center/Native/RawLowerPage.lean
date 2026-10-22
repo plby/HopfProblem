@@ -97,6 +97,64 @@ theorem native_total_subsingleton (H : closedCenter.HomologyReceipts)
     ((ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
       toric_ell_eq_zero_of_simplyConnected H).sheafCohomology_subsingleton n h1 (by omega))
 
+namespace CuspCapData
+
+variable (D : CuspCapData) (ℓ : ℤ)
+
+/-! ## The raw lower transfer -/
+
+/-- The raw lower transfer on the literal lower page of `X_ℓ`: the first two lower
+differentials are bijective and the third is nonzero. -/
+def RawLowerTransfer : Prop :=
+  Function.Bijective (D.lowerD₂ ℓ 0) ∧
+  Function.Bijective (D.lowerD₂ ℓ 1) ∧ D.lowerD₂ ℓ 2 ≠ 0
+
+/-- Vanishing of the total groups in degrees one to three forces the first two lower
+differentials to be isomorphisms and the third to be injective, by first-quadrant
+stabilisation and the vanishing of the base columns `a ≥ 3`; a nontrivial `E₂^{0,3}` then
+makes the third nonzero. -/
+theorem rawLowerTransfer_of_total_vanishing
+    (hTotal : ∀ n : ℕ, 1 ≤ n → n ≤ 3 → Subsingleton (D.Total ℓ n))
+    (h03 : Nontrivial (D.PageTwoTerm ℓ 0 3)) : D.RawLowerTransfer ℓ := by
+  have hbottom : IsIso (((D.spectralSequence ℓ).page 2).d (0, 1) (2, 0)) := by
+    have hmono : Mono (((D.spectralSequence ℓ).page 2).d (0, 1) (2, 0)) :=
+      CategoryTheory.SpectralSequence.NatLowerEdge.mono_d₂_zeroOne_twoZero_of_isZero_pageFour
+        (D.spectralSequence ℓ)
+        (D.page_isZero_of_total ℓ 4 (by omega) 0 1 (by omega) (hTotal 1 le_rfl (by omega)))
+    have hepi : Epi (((D.spectralSequence ℓ).page 2).d (0, 1) (2, 0)) :=
+      CategoryTheory.SpectralSequence.NatLowerEdge.epi_d₂_zeroOne_twoZero_of_isZero_pageFour
+        (D.spectralSequence ℓ)
+        (D.page_isZero_of_total ℓ 4 (by omega) 2 0 (by omega) (hTotal 2 (by omega) (by omega)))
+    exact isIso_of_mono_of_epi _
+  have hsecond : IsIso (((D.spectralSequence ℓ).page 2).d (0, 2) (2, 1)) :=
+    CategoryTheory.SpectralSequence.NatLowerEdge.isIso_d₂_zeroTwo_twoOne_of_isZero_pageFour
+      (D.spectralSequence ℓ)
+      (D.pageTwo_isZero_of_three_le ℓ 3 0 (by omega))
+      (D.pageTwo_isZero_of_three_le ℓ 4 0 (by omega))
+      (D.page_isZero_of_total ℓ 4 (by omega) 0 2 (by omega) (hTotal 2 (by omega) (by omega)))
+      (D.page_isZero_of_total ℓ 4 (by omega) 2 1 (by omega) (hTotal 3 (by omega) (by omega)))
+  have hthird : Mono (((D.spectralSequence ℓ).page 2).d (0, 3) (2, 2)) :=
+    CategoryTheory.SpectralSequence.NatLowerEdge.mono_d₂_zeroThree_twoTwo_of_isZero_pageFive
+      (D.spectralSequence ℓ)
+      (D.pageTwo_isZero_of_three_le ℓ 3 1 (by omega))
+      (D.pageTwo_isZero_of_three_le ℓ 4 0 (by omega))
+      (D.page_isZero_of_total ℓ 5 (by omega) 0 3 (by omega) (hTotal 3 (by omega) (by omega)))
+  refine ⟨(ConcreteCategory.isIso_iff_bijective _).mp hbottom,
+    (ConcreteCategory.isIso_iff_bijective _).mp hsecond, ?_⟩
+  have hinj : Function.Injective (D.lowerD₂ ℓ 2) :=
+    (AddCommGrpCat.mono_iff_injective _).mp hthird
+  have : Nontrivial (D.PageTwoTerm ℓ 0 (Fin.succ 2)) := h03
+  exact LinearMap.ne_zero_of_injective hinj
+
+end CuspCapData
+
+/-- Under homology vanishing in degrees two to five and a nontrivial `E₂^{0,3}`, the native
+zero member has the raw lower transfer. -/
+theorem native_rawLowerTransfer_zero (H : closedCenter.HomologyReceipts)
+    (h03 : Nontrivial (toricCuspCap.PageTwoTerm 0 0 3)) :
+    toricCuspCap.RawLowerTransfer 0 :=
+  toricCuspCap.rawLowerTransfer_of_total_vanishing 0 (native_total_subsingleton H) h03
+
 end Center.Native
 
 end
