@@ -27,15 +27,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP06 | N06 | `40279640` | new CHARGED legacy file `Center/Native/CuspFibre/PositiveGeometry.lean` (registered in `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`): covering by `restrictPreimage` of `isQuotientCoveringMap_capMk`; corner charts `n = k = 3` from the real parts of a local chart `capMk ∘ chart σ`; angular action = existing `torusAct` (formula identified by `inwardAngularChart_eq`), descended through `continuous_lift_prod_right` |
 | IP07 | N07 | `2a329ffc` | same file: `inwardLambda` is definitionally the existing `lam` (blowupMap components), so `inwardHexagonHomeo := hexagonHomeo` (region equal by definition); `hexagon_balance_unique` from `exists_balance` plus strict monotonicity of the difference of the triple products |
 | IP08 | N08 | `1818cc67` | same file: side triples from `curveMap_fixed_lines`/`lam_of_rep_zero`; `hexInv_deck` from `hexagon_pair` (n ≠ 0) and the identity (n = 0) |
-| IP09 | N09 | (this commit) | same file: cells are the slices `z ↦ (z,0)` of the existing `collapseCell` (closed, locally finite by preimage); cover from `hexLin_sub_int_mem`; overlaps from `hexagon_translate_cases` |
+| IP09 | N09 | `722f2332` | same file: cells are the slices `z ↦ (z,0)` of the existing `collapseCell` (closed, locally finite by preimage); cover from `hexLin_sub_int_mem`; overlaps from `hexagon_translate_cases` |
+| IP10 | N10 | (this commit) | new CHARGED file `Center/Native/CuspFibre/BoundaryLift.lean` (registered, probed): lift pasted over the N09 cells (`LocallyFinite.continuous`), agreement by `hexInv_deck`; `positiveBoundaryParam` = `homeoOfEquivCompactToT2` of `z ↦ collapse(productF(z,0))` (injective by `collapse_strata`, surjective through `fibrePoint` and `collapse_polar`) |
 
 ## In progress
 
-N10 (`Center/Native/CuspFibre/BoundaryLift.lean`).
+N11 (`Center/Native/CuspFibre/PositiveLogarithms.lean`).
 
 ## Next
 
-N11 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+N12 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 

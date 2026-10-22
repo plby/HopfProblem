@@ -107,6 +107,7 @@ import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.PositiveGeometry
+import Center.Native.CuspFibre.BoundaryLift
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1764,3 +1765,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.boundaryCell_locallyFinite
 #check @Geometry.Toric.A2.boundaryCell_overlap
 #print axioms Geometry.Toric.A2.boundaryCell_overlap
+
+/-! ## `Center.Native.CuspFibre.BoundaryLift` -/
+#check @Geometry.Toric.A2.boundaryLift
+#print axioms Geometry.Toric.A2.boundaryLift
+#check @Geometry.Toric.A2.boundaryLift_cell
+#print axioms Geometry.Toric.A2.boundaryLift_cell
+#check @Geometry.Toric.A2.boundaryLift_deck
+#print axioms Geometry.Toric.A2.boundaryLift_deck
+#check @Geometry.Toric.A2.boundaryLift_height
+#print axioms Geometry.Toric.A2.boundaryLift_height
+#check @Geometry.Toric.A2.positiveBoundaryParam
+#print axioms Geometry.Toric.A2.positiveBoundaryParam
+#check @Geometry.Toric.A2.boundaryParam_lift
+#print axioms Geometry.Toric.A2.boundaryParam_lift
+#check @Geometry.Toric.A2.collapseProd_boundaryParam
+#print axioms Geometry.Toric.A2.collapseProd_boundaryParam

@@ -110,6 +110,7 @@ import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.PositiveGeometry
+import Center.Native.CuspFibre.BoundaryLift
 
 /-!
 # `Center`: material specific to the center construction
