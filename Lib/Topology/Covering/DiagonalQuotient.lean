@@ -960,3 +960,60 @@ theorem DiagonalQuotient.fibreFundamentalGroupHom_baseChange {G B F : Type*} [Gr
       fibreFundamentalGroupHom (G := G) b₁ c v :=
   fundamentalGroup_basepointChange_of_homotopy _ _ (fibreBasepointHomotopy (G := G) (F := F) p) c
     v
+
+/-! ### Proper discontinuity through a compact-preimage surjection -/
+
+universe u v w
+
+namespace ComplexGeometry
+
+section
+variable {G : Type u} [Group G] {X : Type v} [TopologicalSpace X]
+variable {Y : Type w} [TopologicalSpace Y] [MulAction G X] [MulAction G Y]
+
+/-- For an equivariant surjection, the elements moving `K` to meet `L` are those moving the
+preimage of `K` to meet the preimage of `L`. -/
+theorem transporter_preimage (p : X → Y) (hp : Function.Surjective p)
+    (he : ∀ (g : G) (x : X), p (g • x) = g • p x) (K L : Set Y) :
+    {g : G | ((fun y => g • y) '' K ∩ L).Nonempty} =
+      {g : G | ((fun x => g • x) '' (p ⁻¹' K) ∩ (p ⁻¹' L)).Nonempty} := by
+  ext g
+  constructor
+  · rintro ⟨_, ⟨y, hy, rfl⟩, hgy⟩
+    obtain ⟨x, rfl⟩ := hp y
+    exact ⟨g • x, ⟨x, hy, rfl⟩, show p (g • x) ∈ L by rw [he]; exact hgy⟩
+  · rintro ⟨_, ⟨x, hx, rfl⟩, hgx⟩
+    refine ⟨g • p x, ⟨p x, hx, rfl⟩, ?_⟩
+    rw [← he]
+    exact hgx
+
+/-- An action is properly discontinuous when it is the image of a properly discontinuous action
+under a continuous equivariant surjection with compact preimages of compact sets. -/
+theorem properlyDiscontinuous_of_compact_preimage [ContinuousConstSMul G X]
+    [ContinuousConstSMul G Y] [ProperlyDiscontinuousSMul G X]
+    (p : X → Y) (hc : Continuous p) (hp : Function.Surjective p)
+    (he : ∀ (g : G) (x : X), p (g • x) = g • p x)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K)) :
+    ProperlyDiscontinuousSMul G Y := by
+  refine ⟨fun {K L} hK hL => ?_⟩
+  rw [transporter_preimage p hp he K L]
+  exact ProperlyDiscontinuousSMul.finite_disjoint_inter_image (hk K hK) (hk L hL)
+
+/-- The stabilizers of a properly discontinuous action are finite. -/
+theorem finite_stabilizers [ProperlyDiscontinuousSMul G Y] (y : Y) :
+    (MulAction.stabilizer G y : Set G).Finite :=
+  ProperlyDiscontinuousSMul.finite_stabilizer (Γ := G) y
+
+/-- The orbit space of a properly discontinuous action on a second-countable locally compact
+Hausdorff space is Hausdorff and second countable. -/
+theorem quotient_separation [ContinuousConstSMul G Y] [ProperlyDiscontinuousSMul G Y]
+    [T2Space Y] [LocallyCompactSpace Y] [SecondCountableTopology Y] :
+    T2Space (MulAction.orbitRel.Quotient G Y) ∧
+    SecondCountableTopology (MulAction.orbitRel.Quotient G Y) :=
+  ⟨t2Space_of_properlyDiscontinuousSMul_of_t2Space,
+    (MulAction.isOpenQuotientMap_quotientMk (Γ := G) (T := Y)).isQuotientMap.secondCountableTopology
+      (MulAction.isOpenQuotientMap_quotientMk (Γ := G) (T := Y)).isOpenMap⟩
+
+end
+
+end ComplexGeometry

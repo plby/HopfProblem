@@ -244,13 +244,22 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8723 jobs).` Axioms: both within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N14)`.
 
+- C2-N15 — `Lib/Topology/Covering/DiagonalQuotient.lean` (existing legacy file importing
+  `Mathlib`; a new section in `namespace ComplexGeometry` appended at the end with
+  `universe u v w`; already registered in `Lib.lean`; new probe block in `Lib/AxiomAudit.lean`),
+  the 4 recorded outputs (`transporter_preimage`, `properlyDiscontinuous_of_compact_preimage`,
+  `finite_stabilizers`, `quotient_separation`).
+  Focused check `lake.sh build Lib.Topology.Covering.DiagonalQuotient` →
+  `Build completed successfully (8706 jobs).` Axioms: all 4 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N15)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N15 — ledger record at line 1480.
+- C2-N16 — ledger record at line 1539.
 
 ## Blocked
 

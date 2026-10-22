@@ -9930,6 +9930,18 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.free_base_projection_descent
 
 
+/-! ## `Lib.Topology.Covering.DiagonalQuotient` -/
+#check @ComplexGeometry.transporter_preimage
+#print axioms ComplexGeometry.transporter_preimage
+#check @ComplexGeometry.properlyDiscontinuous_of_compact_preimage
+#print axioms ComplexGeometry.properlyDiscontinuous_of_compact_preimage
+#check @ComplexGeometry.finite_stabilizers
+#print axioms ComplexGeometry.finite_stabilizers
+#check @ComplexGeometry.quotient_separation
+#print axioms ComplexGeometry.quotient_separation
+
+
+
 
 
 
