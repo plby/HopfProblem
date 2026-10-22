@@ -10714,3 +10714,5 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.OpenRestriction.restrict_restrict
 #check @TopCat.Sheaf.exists_nonzero_multiple_extension
 #print axioms TopCat.Sheaf.exists_nonzero_multiple_extension
+#check @SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+#print axioms SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
