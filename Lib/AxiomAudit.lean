@@ -11879,3 +11879,10 @@ is an evidence command rather than library content.
 #print axioms LinearMap.bijective_of_surjective_of_equal_free_rank
 #check @LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
 #print axioms LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
+
+/-! ## `Lib.RingTheory.GradedAlgebra.Surjectivity` (S3-N19) -/
+
+#check @GradedAlgebra.homogeneous_surjective_of_monomial_span
+#print axioms GradedAlgebra.homogeneous_surjective_of_monomial_span
+#check @GradedAlgebra.homogeneous_bijective_of_surjective
+#print axioms GradedAlgebra.homogeneous_bijective_of_surjective

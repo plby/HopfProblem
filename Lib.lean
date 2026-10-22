@@ -373,6 +373,7 @@ import Lib.LinearAlgebra.CyclicAverage
 import Lib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Lib.LinearAlgebra.FreeModule.RankTwoCokernel
 import Lib.LinearAlgebra.FreeModule.SplitSurjection
+import Lib.RingTheory.GradedAlgebra.Surjectivity
 import Lib.LinearAlgebra.SquareZero
 import Lib.LinearAlgebra.ExteriorPower.MinorCoordinates
 import Lib.GroupTheory.SplitExtension

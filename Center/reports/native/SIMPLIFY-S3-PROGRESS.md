@@ -36,15 +36,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP15 | N15 | `b6c2a05e` | new FREE module `Lib/LinearAlgebra/FreeModule/SplitSurjection.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `OrzechProperty.bijective_of_surjective_of_finrank_le`; added Mathlib imports `Mathlib.Algebra.EuclideanDomain.Int` and `Mathlib.RingTheory.PrincipalIdealDomain` beyond the recorded two, solely to supply the instance `IsNoetherianRing ℤ` (hence `OrzechProperty ℤ`); no signature change |
 | IP16 | N16 | `704d9f9d` | new CHARGED file `Center/Native/CuspFibre/LowDegrees.lean` (registered, probed): N15 on `Hmap baseProjection 1` (ranks from `fibreHomologyCoordinates 1` and `coordinateH1Equiv 2`); `p ∘ c = torusMap !![1,0,0,0;0,1,0,0]` from `collapse_strata`; coefficient naturality `coefficientEquiv_pullback`; basis via `s^* p^* = 1` and N15 on `Hco` (ranks from `fibreCohomologyCoordinates 1`, `characterClassEquiv 2`); `collapse_degree_zero/one` reused at their homes |
 | IP17 | N17 | `8774bdd3` | new CHARGED file `Center/Native/CuspFibre/CollapseFormula.lean` (registered, probed); my content sits under the section comment `S3 N17 — the collapse formula hypothesis and its reductions` (the CF2 seat adds its own delimited section at merge). `CollapseFormula` is only DEFINED (a Prop), never asserted/registered/inhabited. Column reduction by `LinearMap.pi_ext'`; mixed/base reduction from `inwardPolygonClass = polygonClass` (definitional), `fibreHomologyCoordinates_double`-style coordinates, `angular_two_killed` through `torusMatrixMap diag(0,0,1,1)` and `coordinateTorusH2Coordinates_matrix` |
-| IP18 | N18 | (this commit) | new CHARGED file `Center/Native/CuspFibre/DegreeTwoSpecialization.lean` (registered, probed): every theorem takes `hCF2 : CollapseFormula` as an explicit hypothesis; evaluation naturality via `uliftIntCohomologyEvaluation_natural` (pattern of `Center/Native/CuspFibre/Specialization.lean`), `torusExteriorCoordinates_evaluation`, `fibreCohomologyCoordinates_evaluation`; `invariant_degree_two` for the range |
+| IP18 | N18 | `369483d3` | new CHARGED file `Center/Native/CuspFibre/DegreeTwoSpecialization.lean` (registered, probed): every theorem takes `hCF2 : CollapseFormula` as an explicit hypothesis; evaluation naturality via `uliftIntCohomologyEvaluation_natural` (pattern of `Center/Native/CuspFibre/Specialization.lean`), `torusExteriorCoordinates_evaluation`, `fibreCohomologyCoordinates_evaluation`; `invariant_degree_two` for the range |
+| IP19 | N19 | (this commit) | new FREE module `Lib/RingTheory/GradedAlgebra/Surjectivity.lean` (registered, probed): list induction with `SetLike.GradedOne.one_mem`/`GradedMul.mul_mem`, `Submodule.span_induction`; the bijection through `AddMonoidHom.toIntLinearMap` (the signature's `Module.Free ℤ P` instances use `AddCommGroup.toIntModule`) and N15. The hypotheses `hf`, `h𝒥`, `himage` of the recorded signature are not needed by the proof (kept verbatim; `linter.unusedVariables` silenced for that declaration) |
 
 ## In progress
 
-N19 (`Lib/RingTheory/GradedAlgebra/Surjectivity.lean`, FREE).
+N20 (`Lib/AlgebraicTopology/SingularCochains/IntegralRing/UnitPairing.lean`, FREE).
 
 ## Next
 
-N20 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+N21 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 
