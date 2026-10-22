@@ -26,8 +26,8 @@ Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`
 - Stage 3 (this commit): `Center/Native/AnalyticRealization.lean` — `closedCenter`, the old threefold
   `LegacyThreefold` with its complex atlas from `Shared`, the register `ZeroIdentification` (P11a, P11b)
   and `ZeroIdentification.analyticRealization I : AnalyticRealization closedCenter` stated in `Center/Native/`
-  with 0 `Hopf.*` constants; `mathoverflow_1973_of_identification` in `W4W1/NativeCircuit.lean`; agreement
-  theorems `Center/Native/LatticeAgreement.lean` (the lattice matrices, by `decide`) and
+  with 0 `Hopf.*` constants; `mathoverflow_1973_of_identification` now in
+  `W4W1/LegacyIdentificationEndpoint.lean`; agreement theorems `Center/Native/LatticeAgreement.lean` (the lattice matrices, by `decide`) and
   `Center/Native/BaseAgreement.lean` (the base identification, moved from `W4W1`).  The `W4W1`
   identification module is retired (superseded by the `Center` statement).
 
@@ -57,7 +57,8 @@ Base: `center/native@1892542b`.  Receipt: `Center/reports/native/P11-RECEIPT.md`
 `Build completed successfully (9716 jobs)`, 6,886 probes, all within the three axioms, no `sorryAx`;
 `closure_count Center.Native.AnalyticRealization Center.Native.ZeroIdentification.analyticRealization Hopf`
 → `93801 constants, 0 from modules with prefix Hopf`;
-`closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_identification Hopf` → `131913 constants, 0`;
+Historical `closure_count W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_identification Hopf`
+→ `131913 constants, 0` (the theorem now imports through `W4W1.LegacyIdentificationEndpoint`);
 `scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`; isolation greps empty.
 
 ---

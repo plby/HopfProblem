@@ -5807,9 +5807,6 @@ FirstHurewicz owner and must not be co-imported with that package.
 #check W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
 #print axioms W4W1.LegacyAnalyticRealization.mathoverflow_1973_of_legacyRealization
 
-#check Center.Native.mathoverflow_1973_of_identification
-#print axioms Center.Native.mathoverflow_1973_of_identification
-
 #check Center.Native.nativeCarrierDataOfHomology
 #print axioms Center.Native.nativeCarrierDataOfHomology
 #check Center.Native.native_w1_zero_of_homology
@@ -5820,3 +5817,7 @@ FirstHurewicz owner and must not be co-imported with that package.
 #print axioms Center.Native.native_w1_zero
 #check Center.Native.mathoverflow_1973_of_native
 #print axioms Center.Native.mathoverflow_1973_of_native
+
+-- The old-threefold identification applied to the native endpoint.
+#check Center.Native.mathoverflow_1973_of_identification
+#print axioms Center.Native.mathoverflow_1973_of_identification
