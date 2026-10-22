@@ -186,13 +186,27 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8713 jobs).` Axioms: all 5 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N10)`.
 
+- C2-N11 — `Lib/Geometry/Complex/AffineSection.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 5 recorded outputs (`HolomorphicAffineSection`,
+  `affineSection_constant`, `affineSection_smooth`, `affineSection_iff_differential`,
+  `affineSection_frame_independent`). Helpers: `contDiffOn_complex_of_real` (real `C^1` with
+  `i`-linear derivative on an open set ⇒ complex `C^1`), `real_chartRep_of_smooth`,
+  `mfderiv_eq_chartRep` (the real `mfderiv` of a smooth map into a vector space is the `fderiv`
+  of its preferred-chart representation), `fderiv_frame_apply` (derivative of
+  `z ↦ M z (embed (T z))`), `frame_comp_contDiffOn`, `chart_preimage_isOpen`,
+  `chartRep_split_change` (`J`-linearity of the differential passes between preferred charts
+  through the holomorphic transition).
+  Focused check `lake.sh build Lib.Geometry.Complex.AffineSection` →
+  `Build completed successfully (8713 jobs).` Axioms: all 5 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N11)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N11 — ledger record at line 1097.
+- C2-N12 — ledger record at line 1181.
 
 ## Blocked
 

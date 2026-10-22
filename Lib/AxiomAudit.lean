@@ -9852,6 +9852,20 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.covariance_iff_intertwines
 
 
+/-! ## `Lib.Geometry.Complex.AffineSection` -/
+#check @ComplexGeometry.HolomorphicAffineSection
+#print axioms ComplexGeometry.HolomorphicAffineSection
+#check @ComplexGeometry.affineSection_constant
+#print axioms ComplexGeometry.affineSection_constant
+#check @ComplexGeometry.affineSection_smooth
+#print axioms ComplexGeometry.affineSection_smooth
+#check @ComplexGeometry.affineSection_iff_differential
+#print axioms ComplexGeometry.affineSection_iff_differential
+#check @ComplexGeometry.affineSection_frame_independent
+#print axioms ComplexGeometry.affineSection_frame_independent
+
+
+
 
 
 
