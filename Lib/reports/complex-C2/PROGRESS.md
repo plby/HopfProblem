@@ -160,13 +160,25 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8718 jobs).` Axioms: all 14 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N08)`.
 
+- C2-N09 — `Lib/Geometry/Complex/Examples/Shear.lean` (new; imports `PeriodFamily` and
+  `Lib.Geometry.Manifold.ChartedSpace.Transport` as recorded; registered in `Lib.lean`, probed
+  in `Lib/AxiomAudit.lean`), the 4 recorded outputs (`conjugateShear`, `conjugateShear_apply`,
+  `shearAtlas` = transport of the standard structure along the shear, `shearAtlas_counterexample`).
+  Helpers: `hol_comp_explicit` (composition for explicitly named structures),
+  `lift_openEmbedding_homeomorph_apply`, `transport_hol` (local copy of the transport
+  biholomorphy, since the C1 `Atlas` module is not in the recorded import frontier),
+  `not_differentiableAt_conj`.
+  Focused check `lake.sh build Lib.Geometry.Complex.Examples.Shear` →
+  `Build completed successfully (8713 jobs).` Axioms: all 4 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N09)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N09 — ledger record at line 974.
+- C2-N10 — ledger record at line 1027.
 
 ## Blocked
 

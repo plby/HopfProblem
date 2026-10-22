@@ -9828,6 +9828,18 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.fibre_uniformization
 
 
+/-! ## `Lib.Geometry.Complex.Examples.Shear` -/
+#check @ComplexGeometry.conjugateShear
+#print axioms ComplexGeometry.conjugateShear
+#check @ComplexGeometry.conjugateShear_apply
+#print axioms ComplexGeometry.conjugateShear_apply
+#check @ComplexGeometry.shearAtlas
+#print axioms ComplexGeometry.shearAtlas
+#check @ComplexGeometry.shearAtlas_counterexample
+#print axioms ComplexGeometry.shearAtlas_counterexample
+
+
+
 
 
 
