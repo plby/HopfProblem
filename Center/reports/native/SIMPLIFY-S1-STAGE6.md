@@ -246,6 +246,46 @@ no error.
 - axioms: all 18 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N13)`.
 
+### S1-N17 — `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean` (reuse only)
+
+- outputs (4, existing declarations reused unchanged): `SingularCohomologyCoverTransfer.uctInjection`,
+  `uct_exact`, `uct_zero`, `evaluation_positive`; each checked against its recorded full type, the
+  module header (legacy, four recorded imports) unchanged.
+- focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.CoverTransfer` → `Build completed successfully (8805 jobs).`
+- axioms: all 4 `[propext, Classical.choice, Quot.sound]`.
+- commit: none (reuse-only boundary W17).
+
 ## Returns and supplier waits
 
-- none so far.
+Returns to Stage 5 or Stages 1–3: none.
+
+The frozen external suppliers (`Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean`, 37
+declarations, and `EquivariantSliceComparison.centralSheafIso`, `centralSheafIso_hom`,
+`sheaf_slice_comparison`) do not exist at this HEAD (the file is absent; no declaration of either
+namespace is present). Hence, per the supplier ruling, these boundaries are not implemented:
+
+- N14 (W14): waiting on supplier Stage 6 (cone-points N42f, N42h, N43c, N43e).
+- N15 (W15): waiting on supplier Stage 6 (cone-points N42h, N43c).
+- N16 (W16): waiting on supplier Stage 6 (cone-points N42h, N43c), through its predecessor N15.
+- N18 (W18): waiting on supplier Stage 6 (cone-points N42h, N43c), through its predecessor N15.
+- N19 (W19): waiting on supplier Stage 6 (cone-points N42a–N42j, N43a–N43e, N44, N46h), directly
+  and through N16, N18.
+
+## Final checks (at the N13 commit plus this receipt)
+
+All through `/home/goblin/seats/stage6-simplify-S1/lake.sh` with the git env triple exported.
+
+- `lake build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9857 jobs).`
+- `lake build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9594 jobs).`
+- axiom audits (`lake env lean` on each audit file, wrapped lists joined), every list within
+  `[propext, Classical.choice, Quot.sound]`, no errors:
+  `Lib.AxiomAudit` 4693 lists (4541 full, 135 `[propext, Quot.sound]`, 16 `[propext]`, 1 `[Quot.sound]`);
+  `Shared.Proof.AxiomAudit` 125; `S6.AxiomAudit` 33; `W4W1.AxiomAudit` 2645 (one
+  `[propext, Classical.choice]`); `Center.Proof.AxiomAudit` 622.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: no `.lean` file under `Lib/` imports `Shared`, `Hopf`, `Center` or `W4W1`; the eight
+  touched FREE modules name no `Center.`/`Hopf.`/`Shared.`/`W4W1.`/`S6.` constant; no
+  `sorry`/`axiom`/`opaque`/`native_decide` in any touched file.
+- closure (`lake env lean --run scripts/closure_count.lean Center.Native.FinitePointWang <c> <prefix>`):
+  for `c` = `Center.Native.FinitePoint.Cohomology.common_lines` (46157 constants),
+  `index_N18_2` (50823), `image_2` (50645): 0 from `Shared.Proof.LCP` and 0 from `Hopf`.

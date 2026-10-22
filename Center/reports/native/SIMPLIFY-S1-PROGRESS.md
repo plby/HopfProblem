@@ -51,10 +51,13 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 - N13 (W13): invariant bases, indices and common lines, in `Center/Native/FinitePointWang.lean`.
   Commit: see git log `(S1-N13)`.
 
+- N17 (W17): reuse-only, the four `SingularCohomologyCoverTransfer` declarations checked; no commit.
+
 ## Next
 
-N17 (W17, FREE, `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`); then N14, N15, N16, N18, N19 only if their
-frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
+N14, N15, N16, N18, N19 once the cone-point supplier implementations (N42a–j, N43a–e, N44, N46h:
+`Lib/Topology/Sheaves/ConstantCohomologyNaturality.lean` and the three
+`EquivariantSliceComparison` declarations) are present at HEAD; nothing else remains.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
 <node> <imports>` turns the ledger's signature blocks into `example : ∀ binders, type := @name`
@@ -63,4 +66,7 @@ files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
 
 ## Blocked
 
-- none yet.
+- N14: waiting on supplier Stage 6 (cone-points N42f, N42h, N43c, N43e).
+- N15: waiting on supplier Stage 6 (cone-points N42h, N43c).
+- N16, N18: waiting on supplier Stage 6 (cone-points N42h, N43c), through N15.
+- N19: waiting on supplier Stage 6 (cone-points N42a–N42j, N43a–N43e, N44, N46h).
