@@ -110,6 +110,7 @@ import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.CollapseCoordinates
+import Center.Native.CuspFibre.CollapseSeparation
 
 /-!
 # `Center`: material specific to the center construction

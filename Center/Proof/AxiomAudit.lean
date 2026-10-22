@@ -107,6 +107,7 @@ import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
 import Center.Native.CuspFibre.CollapseCoordinates
+import Center.Native.CuspFibre.CollapseSeparation
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1698,3 +1699,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.CuspFibre.CollapseCoordinates` -/
 #check @Geometry.Toric.A2.baseHexagon_eq_coordinateProjection
 #print axioms Geometry.Toric.A2.baseHexagon_eq_coordinateProjection
+
+/-! ## `Center.Native.CuspFibre.CollapseSeparation` -/
+#check @Geometry.Toric.A2.doubleLocus_t2
+#print axioms Geometry.Toric.A2.doubleLocus_t2
+#check @Geometry.Toric.A2.doubleSphere_range_t2
+#print axioms Geometry.Toric.A2.doubleSphere_range_t2
+#check @Geometry.Toric.A2.doubleEndpoints_discrete
+#print axioms Geometry.Toric.A2.doubleEndpoints_discrete
+#check @Geometry.Toric.A2.fibreEndpoints_discrete
+#print axioms Geometry.Toric.A2.fibreEndpoints_discrete
+#check @Geometry.Toric.A2.sphereEndpoints_discrete
+#print axioms Geometry.Toric.A2.sphereEndpoints_discrete
+#check @Geometry.Toric.A2.doubleSphere_inclusion_embedding
+#print axioms Geometry.Toric.A2.doubleSphere_inclusion_embedding
+#check @Geometry.Toric.A2.doubleSphere_inclusion_poles_ne
+#print axioms Geometry.Toric.A2.doubleSphere_inclusion_poles_ne
