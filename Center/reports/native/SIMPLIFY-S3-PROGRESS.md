@@ -34,15 +34,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP13 | N13 | `6db0bce7` | existing file `Center/Native/CuspFibre/Collapse.lean` (append-only; added import of `Center.Native.CuspFibre.InwardPush`): N12 transported by `nativeCapEquiv`; model marking = native collar at angle 0 via `native_marking`, `isotopy 0 = 0`, `collarTorus_toTorus`; full-cap version uses the tube of radius `(r+1)/2` (the bound hypothesis is not needed) |
 | IP14 | N14 | `588a25cf` | new CHARGED file `Center/Native/CuspFibre/InwardSpecialization.lean` (registered, probed): `R_ε ∘ i_ε = id` by `fixes`; N12 composed with `R_ε`; N01 `homologyMap_eq_of_homotopy` and `pullback_comp`; monodromy from `marking_circuit_homotopic` at `ε = bound`, `r = bound/2` |
 | IP15 | N15 | `b6c2a05e` | new FREE module `Lib/LinearAlgebra/FreeModule/SplitSurjection.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `OrzechProperty.bijective_of_surjective_of_finrank_le`; added Mathlib imports `Mathlib.Algebra.EuclideanDomain.Int` and `Mathlib.RingTheory.PrincipalIdealDomain` beyond the recorded two, solely to supply the instance `IsNoetherianRing ℤ` (hence `OrzechProperty ℤ`); no signature change |
-| IP16 | N16 | (this commit) | new CHARGED file `Center/Native/CuspFibre/LowDegrees.lean` (registered, probed): N15 on `Hmap baseProjection 1` (ranks from `fibreHomologyCoordinates 1` and `coordinateH1Equiv 2`); `p ∘ c = torusMap !![1,0,0,0;0,1,0,0]` from `collapse_strata`; coefficient naturality `coefficientEquiv_pullback`; basis via `s^* p^* = 1` and N15 on `Hco` (ranks from `fibreCohomologyCoordinates 1`, `characterClassEquiv 2`); `collapse_degree_zero/one` reused at their homes |
+| IP16 | N16 | `704d9f9d` | new CHARGED file `Center/Native/CuspFibre/LowDegrees.lean` (registered, probed): N15 on `Hmap baseProjection 1` (ranks from `fibreHomologyCoordinates 1` and `coordinateH1Equiv 2`); `p ∘ c = torusMap !![1,0,0,0;0,1,0,0]` from `collapse_strata`; coefficient naturality `coefficientEquiv_pullback`; basis via `s^* p^* = 1` and N15 on `Hco` (ranks from `fibreCohomologyCoordinates 1`, `characterClassEquiv 2`); `collapse_degree_zero/one` reused at their homes |
+| IP17 | N17 | (this commit) | new CHARGED file `Center/Native/CuspFibre/CollapseFormula.lean` (registered, probed); my content sits under the section comment `S3 N17 — the collapse formula hypothesis and its reductions` (the CF2 seat adds its own delimited section at merge). `CollapseFormula` is only DEFINED (a Prop), never asserted/registered/inhabited. Column reduction by `LinearMap.pi_ext'`; mixed/base reduction from `inwardPolygonClass = polygonClass` (definitional), `fibreHomologyCoordinates_double`-style coordinates, `angular_two_killed` through `torusMatrixMap diag(0,0,1,1)` and `coordinateTorusH2Coordinates_matrix` |
 
 ## In progress
 
-N17 (`Center/Native/CuspFibre/CollapseFormula.lean`; CF2 hypothesis; shared file with the CF2 seat).
+N18 (`Center/Native/CuspFibre/DegreeTwoSpecialization.lean`).
 
 ## Next
 
-N18 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
+N19 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 
