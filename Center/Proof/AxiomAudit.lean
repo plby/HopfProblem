@@ -112,6 +112,7 @@ import Center.Native.CuspFibre.PositiveLogarithms
 import Center.Native.CuspFibre.InwardPush
 import Center.Native.CuspFibre.Collapse
 import Center.Native.CuspFibre.InwardSpecialization
+import Center.Native.CuspFibre.LowDegrees
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1823,3 +1824,21 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.specialization_shrink
 #check @Geometry.Toric.A2.collapse_monodromy_fixed
 #print axioms Geometry.Toric.A2.collapse_monodromy_fixed
+
+/-! ## `Center.Native.CuspFibre.LowDegrees` -/
+#check @Geometry.Toric.A2.baseCohomologyA
+#print axioms Geometry.Toric.A2.baseCohomologyA
+#check @Geometry.Toric.A2.baseCohomologyB
+#print axioms Geometry.Toric.A2.baseCohomologyB
+#check @Geometry.Toric.A2.baseProjection_homology_one_bijective
+#print axioms Geometry.Toric.A2.baseProjection_homology_one_bijective
+#check @Geometry.Toric.A2.baseSection_baseProjection_one
+#print axioms Geometry.Toric.A2.baseSection_baseProjection_one
+#check @Geometry.Toric.A2.baseProjection_collapse
+#print axioms Geometry.Toric.A2.baseProjection_collapse
+#check @Geometry.Toric.A2.baseCohomologyA_pullback
+#print axioms Geometry.Toric.A2.baseCohomologyA_pullback
+#check @Geometry.Toric.A2.baseCohomologyB_pullback
+#print axioms Geometry.Toric.A2.baseCohomologyB_pullback
+#check @Geometry.Toric.A2.baseCohomology_basis
+#print axioms Geometry.Toric.A2.baseCohomology_basis

@@ -114,6 +114,7 @@ import Center.Native.CuspFibre.BoundaryLift
 import Center.Native.CuspFibre.PositiveLogarithms
 import Center.Native.CuspFibre.InwardPush
 import Center.Native.CuspFibre.InwardSpecialization
+import Center.Native.CuspFibre.LowDegrees
 
 /-!
 # `Center`: material specific to the center construction
