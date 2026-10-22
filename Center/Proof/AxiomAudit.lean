@@ -1742,3 +1742,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.normalized_hexagon_inverse
 #check @Geometry.Toric.A2.hexagon_balance_unique
 #print axioms Geometry.Toric.A2.hexagon_balance_unique
+#check @Geometry.Toric.A2.inwardSidePair
+#print axioms Geometry.Toric.A2.inwardSidePair
+#check @Geometry.Toric.A2.oppShift_eq_neg_B0_sidePair
+#print axioms Geometry.Toric.A2.oppShift_eq_neg_B0_sidePair
+#check @Geometry.Toric.A2.side_coordinate_triples
+#print axioms Geometry.Toric.A2.side_coordinate_triples
+#check @Geometry.Toric.A2.hexInv_deck
+#print axioms Geometry.Toric.A2.hexInv_deck

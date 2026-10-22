@@ -423,4 +423,57 @@ theorem hexagon_balance_unique (P : inwardHexagonRegion) :
   · exact h
   · have := key t u ht hu' h; linarith
 
+/-! ### Opposite sides of the planar hexagon -/
+
+/-- The six opposite-side translation vectors `n_k` of the base plane. -/
+def inwardSidePair : Fin 6 → L :=
+  ![![0,1],![1,1],![1,0],![0,-1],![-1,-1],![-1,0]]
+
+/-- The deck translation of the `k`-th opposite-side pair is `-B₀ n_k = -r_k`. -/
+theorem oppShift_eq_neg_B0_sidePair (k : Fin 6) :
+    ![-boundaryRay k 0,-boundaryRay k 1]=-(B0 *ᵥ inwardSidePair k) := by
+  ext i
+  fin_cases k <;> fin_cases i <;> simp [boundaryRay, B0, inwardSidePair]
+
+/-- Along the `k`-th boundary curve two of the three line ratios are fixed at `0` and `1`, and the
+third is the free parameter. -/
+theorem side_coordinate_triples [ModelHypotheses] (k : Fin 6) (p : CP 1) :
+    (fun i => inwardLambda i ((boundaryParam k p).val))=
+      let t := inwardLambda ((![2,1,0,2,1,0] : Fin 6 → Fin 3) k) ((boundaryParam k p).val)
+      (![![0,1,t],![0,t,1],![t,0,1],![1,0,t],![1,t,0],![t,1,0]] : Fin 6 → Fin 3 → ℝ) k := by
+  have hA := curveMap_fixed_lines k p
+  have l1 := lam_of_rep_zero _ _ _ hA.1
+  have l2 := lam_of_rep_zero _ _ _ hA.2
+  change (fun i => lam i (curveMap k p)) =
+    (![![0,1,lam (freeLine k) (curveMap k p)],![0,lam (freeLine k) (curveMap k p),1],
+      ![lam (freeLine k) (curveMap k p),0,1],![1,0,lam (freeLine k) (curveMap k p)],
+      ![1,lam (freeLine k) (curveMap k p),0],![lam (freeLine k) (curveMap k p),1,0]] :
+        Fin 6 → Fin 3 → ℝ) k
+  funext i
+  fin_cases k <;> simp [fixA, fixB, idxA, idxB, freeLine] at l1 l2 ⊢ <;> fin_cases i <;>
+    simp [l1, l2]
+
+/-- Points of the planar hexagon differing by the image `G(n)` of a lattice vector are identified
+by the deck translation `-B₀ n` in the toric covering space. -/
+theorem hexInv_deck [ModelHypotheses] (P Q : inwardHexagonRegion) (n : L)
+    (h : Q.val=P.val+(2*(n 1:ℝ)-(n 0:ℝ),(n 1:ℝ)-2*(n 0:ℝ))) :
+    (inwardHexagonInverse Q).val.val=deck (-(B0 *ᵥ n)) (inwardHexagonInverse P).val.val := by
+  by_cases hn : n = 0
+  · subst hn
+    have hPQ : Q = P := Subtype.ext (by rw [h]; simp)
+    rw [hPQ]
+    simp [deck_zero_apply]
+  have hP := (normalized_hexagon_inverse P).1
+  have hQ := (normalized_hexagon_inverse Q).1
+  rw [(normalized_hexagon_inverse P).2] at hP
+  rw [(normalized_hexagon_inverse Q).2] at hQ
+  have e : hexagonCoords (inwardHexagonInverse Q).1 =
+      hexagonCoords (inwardHexagonInverse P).1 + hexInt n := by
+    change inwardHexagonCoordinates _ = inwardHexagonCoordinates _ + _
+    rw [hP, hQ, h]
+    rfl
+  obtain ⟨k, rfl, -, hk⟩ := hexagon_pair _ _ hn e
+  rw [hk]
+  exact congrArg (fun μ => deck μ (inwardHexagonInverse P).val.val) (oppShift_eq_neg_B0_sidePair k)
+
 end Geometry.Toric.A2
