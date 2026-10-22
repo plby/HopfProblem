@@ -287,6 +287,12 @@ theorem finiteLift_three (F : FiniteComparison 0) :
       3 • nearbyGerm (finiteValue 0) :=
   nearbyStalkUnit_finiteLift 0 F
 
+/-- The lift at the order-four point: `u_{z₂}(a₂) = 4 s̄_{z₂}`. -/
+theorem finiteLift_four (F : FiniteComparison 1) :
+    nearbyStalkUnit regularOpen (DirectImage 0 2) (finiteValue 1) (finiteLift 1 F) =
+      4 • nearbyGerm (finiteValue 1) :=
+  nearbyStalkUnit_finiteLift 1 F
+
 end CharacterSection
 
 end Center.Native
