@@ -845,6 +845,7 @@ import Lib.Topology.MappingTorus.UnrollingCohomology
 import Lib.Topology.MappingTorus.RestrictionCohomology
 import Lib.Topology.MappingTorus.ImageCohomology
 import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
+import Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 
 /-!
 # Reusable V10 Section 6 library

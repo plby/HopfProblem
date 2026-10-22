@@ -11833,3 +11833,65 @@ is an evidence command rather than library content.
 #print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_apply
 #check @RelativeSingularHomology.absoluteRelativeTwoEquiv_natural
 #print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_natural
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder` -/
+#check @SingularHomology.ProjectiveLineCylinder.Line
+#print axioms SingularHomology.ProjectiveLineCylinder.Line
+#check @SingularHomology.ProjectiveLineCylinder.lineTopology
+#print axioms SingularHomology.ProjectiveLineCylinder.lineTopology
+#check @SingularHomology.ProjectiveLineCylinder.Circle
+#print axioms SingularHomology.ProjectiveLineCylinder.Circle
+#check @SingularHomology.ProjectiveLineCylinder.zeroPole
+#print axioms SingularHomology.ProjectiveLineCylinder.zeroPole
+#check @SingularHomology.ProjectiveLineCylinder.infinityPole
+#print axioms SingularHomology.ProjectiveLineCylinder.infinityPole
+#check @SingularHomology.ProjectiveLineCylinder.poles
+#print axioms SingularHomology.ProjectiveLineCylinder.poles
+#check @SingularHomology.ProjectiveLineCylinder.cylinderBoundary
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderBoundary
+#check @SingularHomology.ProjectiveLineCylinder.polarVector
+#print axioms SingularHomology.ProjectiveLineCylinder.polarVector
+#check @SingularHomology.ProjectiveLineCylinder.polarVector_ne_zero
+#print axioms SingularHomology.ProjectiveLineCylinder.polarVector_ne_zero
+#check @SingularHomology.ProjectiveLineCylinder.polarMap
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_boundary
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_boundary
+#check @SingularHomology.ProjectiveLineCylinder.squareVector
+#print axioms SingularHomology.ProjectiveLineCylinder.squareVector
+#check @SingularHomology.ProjectiveLineCylinder.squareVector_ne_zero
+#print axioms SingularHomology.ProjectiveLineCylinder.squareVector_ne_zero
+#check @SingularHomology.ProjectiveLineCylinder.squareMap
+#print axioms SingularHomology.ProjectiveLineCylinder.squareMap
+#check @SingularHomology.ProjectiveLineCylinder.squareMap_cycle
+#print axioms SingularHomology.ProjectiveLineCylinder.squareMap_cycle
+#check @SingularHomology.ProjectiveLineCylinder.positiveClass
+#print axioms SingularHomology.ProjectiveLineCylinder.positiveClass
+#check @SingularHomology.ProjectiveLineCylinder.intervalPath
+#print axioms SingularHomology.ProjectiveLineCylinder.intervalPath
+#check @SingularHomology.ProjectiveLineCylinder.cylinderChain
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderChain
+#check @SingularHomology.ProjectiveLineCylinder.cylinderChain_relative_cycle
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderChain_relative_cycle
+#check @SingularHomology.ProjectiveLineCylinder.cylinderClass
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderClass
+#check @SingularHomology.ProjectiveLineCylinder.cylinderClass_generates
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderClass_generates
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_degree
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_degree
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter_loop
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter_loop
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter_primitive_kernel
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter_primitive_kernel
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_one_eq_iff
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_one_eq_iff
+#check @SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo
+#print axioms SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo
+#check @SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo_mk
+#print axioms SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo_mk
+#check @SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo
+#print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo
+#check @SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk
+#print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk

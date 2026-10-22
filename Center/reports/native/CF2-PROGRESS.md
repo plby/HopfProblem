@@ -14,16 +14,24 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-01 | N01 | — (retained) | recorded names elaborate with recorded types (imports of the record) |
 | CF2-02 | N02 | — (retained) | as above |
 | CF2-03 | N03 | `d9df05ba` | `Center/Native/CuspFibre/CollapseCoordinates.lean` |
-| CF2-04 | N04 | see `git log` | `Lib/AlgebraicTopology/SingularHomology/Relative/Disconnected.lean` (module) |
+| CF2-04 | N04 | `999546d3` | `Lib/AlgebraicTopology/SingularHomology/Relative/Disconnected.lean` (module) |
+| CF2-05 | N05 | see `git log` (feat(Lib): the projective line as a collapsed cylinder) | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` (legacy); 30 outputs, types compared with the ledger block (all match); extra import `Lib.AlgebraicTopology.SingularHomology.Relative.Support` (FREE Lib, relative-cycle classes) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-05 (N05).
+CF2-06 (N06).
 
 ## Next
 
-N05, N06, N07, N08, N09, N10, N11, N12, N14, N15 in this order.
+N06, N07, N08, N09, N10, N11, N12, N14, N15 in this order.
+
+## Tooling (scratch, not committed)
+
+`/home/goblin/.claude/jobs/06995e68/tmp/cf2/`: `parse.py` (ledger records → `Nxx.json`,
+`Nxx.sig.lean`), `cmp.py NODE MODULE…` (elaborates the ledger block in namespace
+`CF2InterfaceCheck` and compares every output's `#check` type with the real declaration),
+`ax.sh MODULE NAMES…` (`#print axioms`), `lk.sh` (the seat wrapper with env and taskset).
 
 ## Blocked
 
