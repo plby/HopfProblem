@@ -143,15 +143,17 @@ private theorem pushLift_proj [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) (s : u
     (z : Fin 2 → ℝ) : positiveCoverProjection (pushLift ε hε (s,z)) = pushK ε hε (s,z) :=
   congrFun (positiveCoverProjection_isCoveringMap.liftHomotopy_lifts _ _ (pushK_zero ε hε)) (s,z)
 
+/-- The deck translations of the tube do not change the class in the cap. -/
+private theorem capMk_smul (g : Multiplicative L) (p : Tube) : capMk (g • p) = capMk p := by
+  rw [capMk_eq_capMk_iff]
+  exact ⟨-g.toAdd, by rw [deckGroup_smul_def, deckTube_val, deck_deck, neg_add_cancel,
+    deck_zero_apply]⟩
+
 /-- The deck translations of the positive part of the tube. -/
 private def coverDeck (g : Multiplicative L) (p : PositiveCover) : PositiveCover :=
   ⟨g • p.val, by
-    have : capMk (g • p.val) = capMk p.val := by
-      rw [capMk_eq_capMk_iff]
-      exact ⟨-g.toAdd, by rw [deckGroup_smul_def, deckTube_val, deck_deck, neg_add_cancel,
-        deck_zero_apply]⟩
     show capMk (g • p.val) ∈ positiveCap
-    rw [this]; exact p.2⟩
+    rw [capMk_smul]; exact p.2⟩
 
 /-- The lift of the push has displacement `-B₀β` at every time. -/
 private theorem pushLift_deck [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) (s : unitInterval)
@@ -182,11 +184,7 @@ private theorem pushLift_deck [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) (s : u
     (fun g => Continuous.subtype_mk ((continuous_deckTube g.toAdd).comp continuous_subtype_val) _)
     (fun g => continuous_id.add continuous_const)
     positiveCoverProjection_isCoveringMap
-    (fun g p => Subtype.ext (by
-      show capMk (g • p.val) = capMk p.val
-      rw [capMk_eq_capMk_iff]
-      exact ⟨-g.toAdd, by rw [deckGroup_smul_def, deckTube_val, deck_deck, neg_add_cancel,
-        deck_zero_apply]⟩))
+    (fun g p => Subtype.ext (capMk_smul g p.val))
     d boundaryLift
     (fun g z => Subtype.ext (Subtype.ext (boundaryLift_deck z g.toAdd)))
     (pushK ε hε) (pushK_zero ε hε)
