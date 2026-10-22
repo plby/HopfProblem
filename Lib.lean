@@ -197,6 +197,7 @@ import Lib.Geometry.Complex.Surface.Quotient
 import Lib.Geometry.Complex.Surface.PeriodProjection
 import Lib.Geometry.Complex.AffineTorsor
 import Lib.Geometry.Complex.TorsorSection
+import Lib.Geometry.Complex.Examples.NontrivialTorsor
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover

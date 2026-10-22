@@ -10097,6 +10097,38 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.section_group_operations
 
 
+/-! ## `Lib.Geometry.Complex.Examples.NontrivialTorsor` -/
+#check @ComplexGeometry.squareLattice
+#print axioms ComplexGeometry.squareLattice
+#check @ComplexGeometry.squareLattice_discrete
+#print axioms ComplexGeometry.squareLattice_discrete
+#check @ComplexGeometry.squareLattice_full
+#print axioms ComplexGeometry.squareLattice_full
+#check @ComplexGeometry.squareTorusAtlas
+#print axioms ComplexGeometry.squareTorusAtlas
+#check @ComplexGeometry.squareTotalAtlas
+#print axioms ComplexGeometry.squareTotalAtlas
+#check @ComplexGeometry.squareAffineAction
+#print axioms ComplexGeometry.squareAffineAction
+#check @ComplexGeometry.squareAffineAction_apply
+#print axioms ComplexGeometry.squareAffineAction_apply
+#check @ComplexGeometry.SquareAffineQuotient
+#print axioms ComplexGeometry.SquareAffineQuotient
+#check @ComplexGeometry.squareAffineQuotientTopology
+#print axioms ComplexGeometry.squareAffineQuotientTopology
+#check @ComplexGeometry.squareExampleAtlas
+#print axioms ComplexGeometry.squareExampleAtlas
+#check @ComplexGeometry.squareExampleProjection
+#print axioms ComplexGeometry.squareExampleProjection
+#check @ComplexGeometry.squareExampleProjection_mk
+#print axioms ComplexGeometry.squareExampleProjection_mk
+#check @ComplexGeometry.squareExample_properties
+#print axioms ComplexGeometry.squareExample_properties
+#check @ComplexGeometry.no_entire_affine_lift
+#print axioms ComplexGeometry.no_entire_affine_lift
+
+
+
 
 
 

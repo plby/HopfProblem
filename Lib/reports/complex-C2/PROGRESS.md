@@ -345,13 +345,27 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully.` Axioms: all 8 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N20)`.
 
+- C2-N21 — `Lib/Geometry/Complex/Examples/NontrivialTorsor.lean` (new; registered in `Lib.lean`,
+  probed in `Lib/AxiomAudit.lean`), the 14 recorded outputs. Discreteness and fullness via
+  `squareLattice = span ℤ (range Complex.basisOneI)` (Mathlib `ZSpan` instances). The quotient
+  covering is built directly (`square_isQuotientCoveringMap`, the disjointness neighbourhood is a
+  ball of radius 1/4 times the torus). Properness: the quotient is the image of a compact set
+  (`exists_square_reduction`), the torus is Hausdorff. Submersion: restricted quotient chart and
+  the local inverse of `mkQ` at the base coordinate (`mkQ_localInverse_mem_maximalAtlas`).
+  No section: lift `s ∘ mkQ` through the covering (`existsUnique_continuousMap_lifts`), the base
+  coordinate differs from `z` by a constant lattice vector (`lattice_valued_const`), the fibre
+  coordinate lifts to an entire function (`torus_lift_differentiable`) contradicting
+  `no_entire_affine_lift_aux` (Liouville on `f'`, then parity of real parts). Focused check
+  `lake.sh build Lib.Geometry.Complex.Examples.NontrivialTorsor` green; axioms of all 14 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N21)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N21 — ledger record at line 2090.
+- C2-N22 — ledger record at line 2163.
 
 ## Blocked
 
