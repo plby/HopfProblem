@@ -11905,3 +11905,47 @@ is an evidence command rather than library content.
 #print axioms SingularHomology.GraphCylinder.replace_base_cycle
 #check @SingularHomology.GraphCylinder.loop_class_of_lift
 #print axioms SingularHomology.GraphCylinder.loop_class_of_lift
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon` -/
+#check @SingularHomology.OrientedPolygon.Plane
+#print axioms SingularHomology.OrientedPolygon.Plane
+#check @SingularHomology.OrientedPolygon.translatePlane
+#print axioms SingularHomology.OrientedPolygon.translatePlane
+#check @SingularHomology.OrientedPolygon.translatePlane_punctured
+#print axioms SingularHomology.OrientedPolygon.translatePlane_punctured
+#check @SingularHomology.OrientedPolygon.planeLocalClass
+#print axioms SingularHomology.OrientedPolygon.planeLocalClass
+#check @SingularHomology.OrientedPolygon.affinePlane
+#print axioms SingularHomology.OrientedPolygon.affinePlane
+#check @SingularHomology.OrientedPolygon.affinePlane_punctured
+#print axioms SingularHomology.OrientedPolygon.affinePlane_punctured
+#check @SingularHomology.OrientedPolygon.planeLocalClass_affine
+#print axioms SingularHomology.OrientedPolygon.planeLocalClass_affine
+#check @SingularHomology.OrientedPolygon.Square
+#print axioms SingularHomology.OrientedPolygon.Square
+#check @SingularHomology.OrientedPolygon.squareBoundary
+#print axioms SingularHomology.OrientedPolygon.squareBoundary
+#check @SingularHomology.OrientedPolygon.squareChain_boundary_supported
+#print axioms SingularHomology.OrientedPolygon.squareChain_boundary_supported
+#check @SingularHomology.OrientedPolygon.positiveSquareClass
+#print axioms SingularHomology.OrientedPolygon.positiveSquareClass
+#check @SingularHomology.OrientedPolygon.polygon_relative_class
+#print axioms SingularHomology.OrientedPolygon.polygon_relative_class
+#check @SingularHomology.OrientedPolygon.squareIntoPlane
+#print axioms SingularHomology.OrientedPolygon.squareIntoPlane
+#check @SingularHomology.OrientedPolygon.square_boundary_avoids
+#print axioms SingularHomology.OrientedPolygon.square_boundary_avoids
+#check @SingularHomology.OrientedPolygon.positiveSquareClass_local
+#print axioms SingularHomology.OrientedPolygon.positiveSquareClass_local
+#check @SingularHomology.OrientedPolygon.planeTorusProjection
+#print axioms SingularHomology.OrientedPolygon.planeTorusProjection
+#check @SingularHomology.OrientedPolygon.planeTorusProjection_cover
+#print axioms SingularHomology.OrientedPolygon.planeTorusProjection_cover
+#check @SingularHomology.OrientedPolygon.torusLocalClass
+#print axioms SingularHomology.OrientedPolygon.torusLocalClass
+#check @SingularHomology.OrientedPolygon.productTorusTopClass_local
+#print axioms SingularHomology.OrientedPolygon.productTorusTopClass_local
+#check @SingularHomology.OrientedPolygon.torus_local_injective
+#print axioms SingularHomology.OrientedPolygon.torus_local_injective
+#check @SingularHomology.OrientedPolygon.polygon_quotient_class
+#print axioms SingularHomology.OrientedPolygon.polygon_quotient_class

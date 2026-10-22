@@ -20,16 +20,17 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 | CF2-07 | N07 | `2b4a4bca` | `Center/Native/CuspFibre/CollapseSeparation.lean`; 7 outputs, types match; helper `pair_discrete` |
 | CF2-08 | N08 | `157825a5` | `Center/Native/CuspFibre/CollapseEdges.lean`; 18 outputs, types match; helpers for the side ratio, the torus action on the first three boundary curves and edge injectivity |
 | CF2-09 | N09 | `e5591856` | `Center/Native/CuspFibre/CollapsePeriods.lean`; 9 outputs, types match |
-| CF2-10 | N10 | see `git log` (feat(Center): the mixed collapse) | `Center/Native/CuspFibre/MixedCollapse.lean`; 12 outputs, types match; `projectiveLineClass_eq_positiveClass` is `rfl` as recorded |
+| CF2-10 | N10 | `3028f310` | `Center/Native/CuspFibre/MixedCollapse.lean`; 12 outputs, types match; `projectiveLineClass_eq_positiveClass` is `rfl` as recorded |
+| CF2-11 | N11 | see `git log` (feat(Lib): oriented polygons and local classes) | `Lib/AlgebraicTopology/SingularHomology/OrientedPolygon.lean`; 21 outputs, types match; extra import `Lib.AlgebraicTopology.Hurewicz.PrismOperator.TwoTriangles` (FREE Lib) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-11 (N11).
+CF2-12 (N12).
 
 ## Next
 
-N11, N12, N14, N15 in this order.
+N12, N14, N15 in this order.
 
 ## Tooling (scratch, not committed)
 
