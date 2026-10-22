@@ -183,6 +183,7 @@ import Lib.Geometry.Complex.PeriodBasics
 import Lib.Geometry.Complex.PeriodPlane
 import Lib.Geometry.Complex.PeriodFrame
 import Lib.Geometry.Complex.PeriodChart
+import Lib.Geometry.Complex.PeriodPlane.Alternating
 import Lib.Geometry.Complex.PeriodFamily
 import Lib.Geometry.Complex.PeriodQuotient
 import Lib.Geometry.Complex.TorusFamily

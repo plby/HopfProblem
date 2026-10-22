@@ -397,13 +397,24 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   check `lake.sh build Lib.Geometry.Complex.AffineDifferential` green; axioms of all 8 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N24)`.
 
+- C2-N25 — `Lib/Geometry/Complex/PeriodPlane/Alternating.lean` (new; registered in `Lib.lean`,
+  probed in `Lib/AxiomAudit.lean`), the 18 recorded outputs. `alternating_compatibility`: the
+  bilinear form `Ω ∘ (J × J) - Ω` vanishes on the real form hence everywhere
+  (`bilin_eq_zero_of_embed`), and `Ω` commutes with conjugation (`bilin_conjMap`).
+  `HasInertia` calculus: `hasInertia_congr/comp/prod` with `finAppendEquiv`.
+  `normalizedPlane_transverse` by `Submodule.isCompl_iff_disjoint` (both planes have dimension
+  `n`, the conjugate plane is the kernel for `conj Z`); `normalized_J_coordinates` by injectivity
+  of normalized coordinates (`normalizedCoordinate_injective`). Focused check `lake.sh build
+  Lib.Geometry.Complex.PeriodPlane.Alternating` green; axioms of all 18 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N25)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N25 — ledger record at line 2466.
+- C2-N26 — ledger record at line 2594.
 
 ## Blocked
 

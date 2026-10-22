@@ -9753,6 +9753,46 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.normalized_marking_periodChart
 
 
+/-! ## `Lib.Geometry.Complex.PeriodPlane.Alternating` -/
+#check @ComplexGeometry.alternating_compatibility
+#print axioms ComplexGeometry.alternating_compatibility
+#check @ComplexGeometry.HasInertia
+#print axioms ComplexGeometry.HasInertia
+#check @ComplexGeometry.period_form_inertia
+#print axioms ComplexGeometry.period_form_inertia
+#check @ComplexGeometry.indefinite_rank_four
+#print axioms ComplexGeometry.indefinite_rank_four
+#check @ComplexGeometry.normalized_J_formula
+#print axioms ComplexGeometry.normalized_J_formula
+#check @ComplexGeometry.normalizedRealForm
+#print axioms ComplexGeometry.normalizedRealForm
+#check @ComplexGeometry.normalizedRealForm_coordinates
+#print axioms ComplexGeometry.normalizedRealForm_coordinates
+#check @ComplexGeometry.normalizedQuotient
+#print axioms ComplexGeometry.normalizedQuotient
+#check @ComplexGeometry.normalizedQuotient_apply
+#print axioms ComplexGeometry.normalizedQuotient_apply
+#check @ComplexGeometry.normalizedPlane
+#print axioms ComplexGeometry.normalizedPlane
+#check @ComplexGeometry.normalizedPlane_transverse
+#print axioms ComplexGeometry.normalizedPlane_transverse
+#check @ComplexGeometry.normalizedPlaneJ
+#print axioms ComplexGeometry.normalizedPlaneJ
+#check @ComplexGeometry.normalized_J_intertwines
+#print axioms ComplexGeometry.normalized_J_intertwines
+#check @ComplexGeometry.normalized_J_coordinates
+#print axioms ComplexGeometry.normalized_J_coordinates
+#check @ComplexGeometry.normalizedSymplectic
+#print axioms ComplexGeometry.normalizedSymplectic
+#check @ComplexGeometry.normalized_period_form
+#print axioms ComplexGeometry.normalized_period_form
+#check @ComplexGeometry.normalized_period_inertia
+#print axioms ComplexGeometry.normalized_period_inertia
+#check @ComplexGeometry.normalized_period_indefinite
+#print axioms ComplexGeometry.normalized_period_indefinite
+
+
+
 /-! ## `Lib.Geometry.Complex.PeriodFamily` -/
 #check @ComplexGeometry.vectorAtlas
 #print axioms ComplexGeometry.vectorAtlas
