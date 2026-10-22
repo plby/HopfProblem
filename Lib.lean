@@ -192,6 +192,7 @@ import Lib.Geometry.Complex.AffineSection
 import Lib.Geometry.Complex.AffineMap
 import Lib.Geometry.Complex.AffineAction
 import Lib.Geometry.Complex.TorusQuotient
+import Lib.Geometry.Complex.Surface.RotationChart
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover

@@ -253,13 +253,33 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8706 jobs).` Axioms: all 4 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N15)`.
 
+- C2-N16 — `Lib/Geometry/Complex/Surface/RotationChart.lean` (new; imports `PeriodBasics`,
+  `Lib.Topology.Covering.DiagonalQuotient`, `Lib.Topology.Covering.StabilizerNeighborhood` (the
+  GO-frozen cone-points supplier N36a/N36b: `preciselyInvariant_exists`, `symmetrize`);
+  registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`), the 26 recorded outputs
+  (`localOrbitRel`, `RotationChart` with constructor and 21 fields, `rotationChart_exists`,
+  `rotationQuotient`, `rotationQuotient_mk` (rfl)). Construction: the derivative character
+  `χ(h) = (u ∘ h ∘ u⁻¹)'(0)` (multiplicative by the chain rule on the precisely invariant stable
+  neighbourhood `N`), the average `φ = |H|⁻¹ Σ χ(h)⁻¹ u ∘ h` (equivariant by reindexing,
+  derivative 1 at `s`), the inverse function theorem
+  (`HasStrictFDerivAt.toOpenPartialHomeomorph`) restricted to where `φ ∘ u⁻¹` has nonzero
+  derivative (holomorphic inverse by `OpenPartialHomeomorph.hasDerivAt_symm` and
+  `DifferentiableOn.contDiffOn`), then restriction to `W ∩ φ⁻¹(ball ρ)` with
+  `W = ⋂_h h⁻¹(source)` stable and `ball ρ ⊆ φ(W)`; the image of `χ` is `rootsOfUnity n` by
+  cardinality (`Complex.card_rootsOfUnity`). Helpers: `rotationPower`,
+  `rotationPower_respects`; `rotationQuotient` is open by the open mapping theorem for
+  `z ↦ z ^ n`.
+  Focused check `lake.sh build Lib.Geometry.Complex.Surface.RotationChart` →
+  `Build completed successfully.` Axioms: all 26 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N16)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N16 — ledger record at line 1539.
+- C2-N17 — ledger record at line 1624.
 
 ## Blocked
 

@@ -9930,6 +9930,62 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.free_base_projection_descent
 
 
+/-! ## `Lib.Geometry.Complex.Surface.RotationChart` -/
+#check @ComplexGeometry.localOrbitRel
+#print axioms ComplexGeometry.localOrbitRel
+#check @ComplexGeometry.RotationChart
+#print axioms ComplexGeometry.RotationChart
+#check @ComplexGeometry.RotationChart.mk
+#print axioms ComplexGeometry.RotationChart.mk
+#check @ComplexGeometry.RotationChart.coordinate
+#print axioms ComplexGeometry.RotationChart.coordinate
+#check @ComplexGeometry.RotationChart.center
+#print axioms ComplexGeometry.RotationChart.center
+#check @ComplexGeometry.RotationChart.value_center
+#print axioms ComplexGeometry.RotationChart.value_center
+#check @ComplexGeometry.RotationChart.radius
+#print axioms ComplexGeometry.RotationChart.radius
+#check @ComplexGeometry.RotationChart.radius_pos
+#print axioms ComplexGeometry.RotationChart.radius_pos
+#check @ComplexGeometry.RotationChart.target
+#print axioms ComplexGeometry.RotationChart.target
+#check @ComplexGeometry.RotationChart.source_in_chart
+#print axioms ComplexGeometry.RotationChart.source_in_chart
+#check @ComplexGeometry.RotationChart.invariant
+#print axioms ComplexGeometry.RotationChart.invariant
+#check @ComplexGeometry.RotationChart.precise
+#print axioms ComplexGeometry.RotationChart.precise
+#check @ComplexGeometry.RotationChart.holomorphic
+#print axioms ComplexGeometry.RotationChart.holomorphic
+#check @ComplexGeometry.RotationChart.inverse_holomorphic
+#print axioms ComplexGeometry.RotationChart.inverse_holomorphic
+#check @ComplexGeometry.RotationChart.normalized
+#print axioms ComplexGeometry.RotationChart.normalized
+#check @ComplexGeometry.RotationChart.character
+#print axioms ComplexGeometry.RotationChart.character
+#check @ComplexGeometry.RotationChart.character_deriv
+#print axioms ComplexGeometry.RotationChart.character_deriv
+#check @ComplexGeometry.RotationChart.equivariant
+#print axioms ComplexGeometry.RotationChart.equivariant
+#check @ComplexGeometry.RotationChart.order
+#print axioms ComplexGeometry.RotationChart.order
+#check @ComplexGeometry.RotationChart.order_pos
+#print axioms ComplexGeometry.RotationChart.order_pos
+#check @ComplexGeometry.RotationChart.effective_image
+#print axioms ComplexGeometry.RotationChart.effective_image
+#check @ComplexGeometry.RotationChart.finite_stabilizer
+#print axioms ComplexGeometry.RotationChart.finite_stabilizer
+#check @ComplexGeometry.RotationChart.average
+#print axioms ComplexGeometry.RotationChart.average
+#check @ComplexGeometry.rotationChart_exists
+#print axioms ComplexGeometry.rotationChart_exists
+#check @ComplexGeometry.rotationQuotient
+#print axioms ComplexGeometry.rotationQuotient
+#check @ComplexGeometry.rotationQuotient_mk
+#print axioms ComplexGeometry.rotationQuotient_mk
+
+
+
 /-! ## `Lib.Topology.Covering.DiagonalQuotient` -/
 #check @ComplexGeometry.transporter_preimage
 #print axioms ComplexGeometry.transporter_preimage
