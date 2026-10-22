@@ -9797,6 +9797,38 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.free_quotient_topology
 
 
+/-! ## `Lib.Geometry.Complex.TorusFamily` -/
+#check @ComplexGeometry.torusAtlas
+#print axioms ComplexGeometry.torusAtlas
+#check @ComplexGeometry.torusPairAtlas
+#print axioms ComplexGeometry.torusPairAtlas
+#check @ComplexGeometry.fibreTorusAtlas
+#print axioms ComplexGeometry.fibreTorusAtlas
+#check @ComplexGeometry.torus_cover_holomorphic
+#print axioms ComplexGeometry.torus_cover_holomorphic
+#check @ComplexGeometry.torus_projection
+#print axioms ComplexGeometry.torus_projection
+#check @ComplexGeometry.torus_fibres
+#print axioms ComplexGeometry.torus_fibres
+#check @ComplexGeometry.torus_operations
+#print axioms ComplexGeometry.torus_operations
+#check @ComplexGeometry.lattice_chart_transition
+#print axioms ComplexGeometry.lattice_chart_transition
+#check @ComplexGeometry.latticeOrbitRel
+#print axioms ComplexGeometry.latticeOrbitRel
+#check @ComplexGeometry.latticeOrbitHomeomorph
+#print axioms ComplexGeometry.latticeOrbitHomeomorph
+#check @ComplexGeometry.latticeOrbitHomeomorph_mk
+#print axioms ComplexGeometry.latticeOrbitHomeomorph_mk
+#check @ComplexGeometry.frameLattice
+#print axioms ComplexGeometry.frameLattice
+#check @ComplexGeometry.frameLattice_discrete
+#print axioms ComplexGeometry.frameLattice_discrete
+#check @ComplexGeometry.fibre_uniformization
+#print axioms ComplexGeometry.fibre_uniformization
+
+
+
 
 
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/

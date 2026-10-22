@@ -140,13 +140,33 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8713 jobs).` Axioms: all 6 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N07)`.
 
+- C2-N08 — `Lib/Geometry/Complex/TorusFamily.lean` (new; imports `PeriodFamily`,
+  `PeriodQuotient`; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`), the 14 recorded
+  outputs. Construction: `torusAtlas := quotientAtlas (vectorAtlas P)` for the action
+  `fibreTranslation Λ` of `Multiplicative Λ` on `B × V` by `(b, v) ↦ (b, v + ℓ)` (holomorphic by
+  `constant_translation`), covering `lattice_isQuotientCoveringMap`; `torusPairAtlas` is the same
+  for the doubled family `HolomorphicPeriodFamily.pair` (real form `RealForm.pair`,
+  planes `P_b × P_b`) and `Λ × Λ`; `fibreTorusAtlas P Λ b` is the structure of `F ⧸ L_b Λ`
+  (`DiscreteQuotient.chartedSpace`) transported along `quotientHomeomorph` of the preferred
+  frame `frameAt P b`. Helpers: `fibreTranslation`, `fibre_isQuotientCoveringMap`,
+  `prodMap_isAddQuotientCoveringMap`, `mkQ_isAddQuotientCoveringMap`,
+  `lattice_isQuotientCoveringMap`, `latticePair_isQuotientCoveringMap`, `map_discreteTopology`,
+  `quotientHomeomorph` (+ `_mk/_symm_mk/_add/_neg`), `RealForm.pair`, `conjugate_pair`,
+  `holOn_prodMap`, `pair_localFrame`, `HolomorphicPeriodFamily.pair`, `QuotientFrame.pair`,
+  `contMDiffAt_hol_of_charts`, `negation_hol`, `sum_hol` (in the diagonal frame `Q.pair` the sum
+  reads `(z, (w₁, w₂)) ↦ (z, w₁ + w₂)`), `lattice_compactSpace`. The submersion in
+  `torus_projection` is proved with the quotient charts directly (`mk_of_charts`).
+  Focused check `lake.sh build Lib.Geometry.Complex.TorusFamily` →
+  `Build completed successfully (8718 jobs).` Axioms: all 14 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N08)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N08 — ledger record at line 871.
+- C2-N09 — ledger record at line 974.
 
 ## Blocked
 

@@ -185,6 +185,7 @@ import Lib.Geometry.Complex.PeriodFrame
 import Lib.Geometry.Complex.PeriodChart
 import Lib.Geometry.Complex.PeriodFamily
 import Lib.Geometry.Complex.PeriodQuotient
+import Lib.Geometry.Complex.TorusFamily
 import Lib.Topology.Homotopy.CylinderHEP
 import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
 import Lib.AlgebraicTopology.FundamentalGroup.TwoSimplyConnectedCover
