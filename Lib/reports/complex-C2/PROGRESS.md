@@ -439,13 +439,22 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   (N17). Focused check `lake.sh build Center.Native.Complex.PeriodFamily` green; axioms of all 7
   within [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N28)`.
 
+- C2-N29 — `Center/Native/Complex/AttachingInput.lean` (new, CHARGED; registered in
+  `Center.lean`, imported and probed in `Center/Proof/AxiomAudit.lean`), the 7 recorded outputs.
+  `closedRealization` is `Glue.chartedSpace` / `Glue.isManifold` of
+  `Lib.Geometry.Manifold.Gluing.OpenEmbedding` with the two recorded transition hypotheses
+  (nonemptiness of `MappingTorus × Collar` from an explicit point). Focused check `lake.sh
+  build Center.Native.Complex.AttachingInput` green; axioms of all 7 within
+  [propext, Classical.choice, Quot.sound]. Closure of `closedRealization`: 53580 constants,
+  0 from `Shared.Proof.LCP`, 0 from `Hopf`. Commit: see git log `(C2-N29)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N29 — ledger record at line 2786.
+- C2-N30 — ledger record at line 2842.
 
 ## Blocked
 

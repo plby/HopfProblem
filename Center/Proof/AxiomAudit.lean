@@ -102,6 +102,7 @@ import Center.Native.Complex.ClosedCenter
 import Center.Native.Complex.FinitePointCharts
 import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
+import Center.Native.Complex.AttachingInput
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1373,5 +1374,23 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.baseMk_holomorphic
 #check @Center.Native.Complex.open_projection_holomorphic
 #print axioms Center.Native.Complex.open_projection_holomorphic
+
+
+/-! ## `Center.Native.Complex.AttachingInput` -/
+#check @Center.Native.Complex.AttachingInput
+#print axioms Center.Native.Complex.AttachingInput
+#check @Center.Native.Complex.AttachingInput.mk
+#print axioms Center.Native.Complex.AttachingInput.mk
+#check @Center.Native.Complex.AttachingInput.openPart
+#print axioms Center.Native.Complex.AttachingInput.openPart
+#check @Center.Native.Complex.AttachingInput.cap
+#print axioms Center.Native.Complex.AttachingInput.cap
+#check @Center.Native.Complex.AttachingInput.forward
+#print axioms Center.Native.Complex.AttachingInput.forward
+#check @Center.Native.Complex.AttachingInput.backward
+#print axioms Center.Native.Complex.AttachingInput.backward
+#check @Center.Native.Complex.closedRealization
+#print axioms Center.Native.Complex.closedRealization
+
 
 
