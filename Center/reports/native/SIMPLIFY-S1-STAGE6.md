@@ -109,6 +109,25 @@ no error.
 - axioms: all 22 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N05)`.
 
+### S1-N06 — `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, `Lib/Topology/MappingTorus/RestrictionCohomology.lean` (new module)
+
+- outputs (8, signatures as recorded): `SingularIntegralCohomology.primitiveKernelHomeomorph`,
+  `primitiveKernelHomeomorph_val`, `kernelAutomorphism`, `kernelAutomorphism_val`,
+  `kernelAutomorphism_det`, `primitiveKernel_invariant` (existing legacy file, recorded import
+  `Lib.RepresentationTheory.CyclicIntegralAlgebra` added); `MappingTorusCohomology.unrolling_natural`,
+  `top_unrolling` (new legacy module).
+- textbook correspondence: P061 (the inverse of the kernel torus is the torus map of
+  `x ↦ x - χ(x) v`; on the character kernel `χ_ℝ(y) ∈ ℤ` so the correction is a lattice vector;
+  determinant via `LinearMap.det_eq_det_mul_det` with the identity on `L / ker χ ≅ ℤ`), P058
+  (`unrolling_natural` on representatives), P061a (`H^{k+1}(T^k) = 0`, `H^k(T^k) = ℤ ω`,
+  `g^* ω = det B · ω = ω`, the Wang sequence and `unrolling_connecting`).
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.AlgebraicTopology.SingularCochains.LatticeTorus Lib.Topology.MappingTorus.RestrictionCohomology`
+  → `Build completed successfully (8807 jobs).`
+- axioms: six outputs `[propext, Classical.choice, Quot.sound]`, `kernelAutomorphism` and
+  `kernelAutomorphism_val` `[propext, Quot.sound]` (within the allowed set).
+- commit: see git log `(S1-N06)`.
+
 ## Returns and supplier waits
 
 - none so far.

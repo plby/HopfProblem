@@ -27,10 +27,13 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
   `Lib/Topology/MappingTorus/UnrollingCohomology.lean` (strips, unrolling, product splitting).
   Commit: see git log `(S1-N05)`.
 
+- N06 (W06): primitive kernel tori in `LatticeTorus.lean`, new module
+  `Lib/Topology/MappingTorus/RestrictionCohomology.lean`. Commit: see git log `(S1-N06)`.
+
 ## Next
 
-N06 (W06, `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean` and new
-`Lib/Topology/MappingTorus/RestrictionCohomology.lean`), then N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N07 (W07, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` and new
+`Lib/Topology/MappingTorus/ImageCohomology.lean`), then N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
