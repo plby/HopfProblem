@@ -293,6 +293,14 @@ theorem finiteLift_four (F : FiniteComparison 1) :
       4 • nearbyGerm (finiteValue 1) :=
   nearbyStalkUnit_finiteLift 1 F
 
+/-! ## The cusp lift and the global section -/
+
+/-- The cusp lift: a positive multiple `m₀ s̄_{z₀}` of the germ of the regular section at the cusp
+lifts along the unit to the stalk `F_{z₀}`. -/
+def CuspLift : Prop :=
+  ∃ m₀ : ℕ, 0 < m₀ ∧ ∃ a₀ : (DirectImage 0 2).presheaf.stalk cuspPoint,
+    nearbyStalkUnit regularOpen (DirectImage 0 2) cuspPoint a₀ = m₀ • nearbyGerm cuspPoint
+
 end CharacterSection
 
 end Center.Native

@@ -1407,3 +1407,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CharacterSection.finiteLift_three
 #check @Center.Native.CharacterSection.finiteLift_four
 #print axioms Center.Native.CharacterSection.finiteLift_four
+#check @Center.Native.CharacterSection.CuspLift
+#print axioms Center.Native.CharacterSection.CuspLift
