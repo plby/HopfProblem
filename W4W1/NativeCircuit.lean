@@ -8,6 +8,7 @@ import W4W1.CarrierCircuit
 import Center.Native.Placeholders
 import Center.Native.ClosedCenterData
 import Center.Native.RawLowerPage
+import Center.Native.CharacterSection
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 
 /-!
@@ -100,6 +101,19 @@ theorem native_raw_w2_iff (H : closedCenter.HomologyReceipts)
     CuspCapData.RawW2 toricCuspCap ℓ ↔ ℓ = 0 :=
   (nativeCarrierDataOfHomology H).simplyConnected_and_iff_zero toricCuspCap.RawLowerTransfer
     (native_rawLowerTransfer_zero H h03) ℓ
+
+/-- The raw circuit of the native family from the local lifts: the two finite-point comparisons
+and the cusp lift give a nonzero global section of `R³f_*ℤ`, hence a nontrivial `E₂^{0,3}`. -/
+theorem native_raw_threeStepCircuit_of_localLifts
+    (H : closedCenter.HomologyReceipts) (F₃ : CharacterSection.FiniteComparison 0)
+    (F₄ : CharacterSection.FiniteComparison 1) (C : CharacterSection.CuspLift) (ℓ : ℤ) :
+    (W4 ℓ → W3 ℓ) ∧ (W3 ℓ → CuspCapData.RawW2 toricCuspCap ℓ) ∧
+    (CuspCapData.RawW2 toricCuspCap ℓ → W1 (ToricClosed ℓ)) ∧
+    (W1 (ToricClosed ℓ) → CuspCapData.RawW2 toricCuspCap ℓ) ∧
+    (CuspCapData.RawW2 toricCuspCap ℓ → W3 ℓ) ∧ (W3 ℓ → W4 ℓ) := by
+  obtain ⟨m₀, hm₀, a₀, ha₀⟩ := C
+  obtain ⟨σ, -, hσ⟩ := CharacterSection.exists_globalSection_of_localLifts F₃ F₄ m₀ hm₀ a₀ ha₀
+  exact native_raw_threeStepCircuit H (pageTwo_zeroThree_nontrivial_of_globalSection σ hσ) ℓ
 
 /-- Homology vanishing in degrees two to five and a complex atlas on the native zero center
 give a complex atlas on the standard six-sphere with `C¹` transitions. -/
