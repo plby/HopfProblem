@@ -10078,6 +10078,26 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.linear_fibre_group
 
 
+/-! ## `Lib.Geometry.Complex.TorsorSection` -/
+#check @ComplexGeometry.EquivariantSection
+#print axioms ComplexGeometry.EquivariantSection
+#check @ComplexGeometry.section_comparison
+#print axioms ComplexGeometry.section_comparison
+#check @ComplexGeometry.equivariantSection_iff_section
+#print axioms ComplexGeometry.equivariantSection_iff_section
+#check @ComplexGeometry.zero_is_equivariantSection
+#print axioms ComplexGeometry.zero_is_equivariantSection
+#check @ComplexGeometry.AffineSelfPairs
+#print axioms ComplexGeometry.AffineSelfPairs
+#check @ComplexGeometry.affineSelfPairsTopology
+#print axioms ComplexGeometry.affineSelfPairsTopology
+#check @ComplexGeometry.affineSelfPairsAtlas
+#print axioms ComplexGeometry.affineSelfPairsAtlas
+#check @ComplexGeometry.section_group_operations
+#print axioms ComplexGeometry.section_group_operations
+
+
+
 
 
 

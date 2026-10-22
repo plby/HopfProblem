@@ -330,13 +330,28 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8725 jobs).` Axioms: all 26 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N19)`.
 
+- C2-N20 — `Lib/Geometry/Complex/TorsorSection.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 8 recorded outputs. Helpers: `section_local_lift` (a holomorphic
+  section of the torus family lifts locally, through a local inverse of the covering, to a
+  holomorphic affine section), `section_translation_hol` (translation by a holomorphic section
+  is holomorphic: `affine_contMDiffAt` with linear part `id` locally, then quotient descent),
+  `neg_section_hol`, `descended_translation_hol`. `section_comparison`: `x ↦ x - σ b` and its
+  inverse descend; `equivariantSection_iff_section` (⇐): the fibre coordinate of the section
+  over `b`, continuous through a slice, holomorphic through a local inverse
+  (`ComplexManifold.lifts_eventuallyEq`). `affineSelfPairsAtlas = pairsAtlas P D D`;
+  `section_group_operations` from the descended translations, the fibrewise sum and
+  `pairOrbitHomeomorph`.
+  Focused check `lake.sh build Lib.Geometry.Complex.TorsorSection` →
+  `Build completed successfully.` Axioms: all 8 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N20)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N20 — ledger record at line 1986.
+- C2-N21 — ledger record at line 2090.
 
 ## Blocked
 
