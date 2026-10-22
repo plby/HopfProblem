@@ -11825,3 +11825,11 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.image_vertical
 #check @MappingTorusCohomology.unrolling_injective
 #print axioms MappingTorusCohomology.unrolling_injective
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected` -/
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv_apply
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_apply
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv_natural
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_natural

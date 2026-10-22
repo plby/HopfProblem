@@ -13,16 +13,17 @@ The ChallengeNode records parse from ledger §2 (`### N..` + fenced JSON); signa
 |---|---|---|---|
 | CF2-01 | N01 | — (retained) | recorded names elaborate with recorded types (imports of the record) |
 | CF2-02 | N02 | — (retained) | as above |
-| CF2-03 | N03 | see `git log` | `Center/Native/CuspFibre/CollapseCoordinates.lean` |
+| CF2-03 | N03 | `d9df05ba` | `Center/Native/CuspFibre/CollapseCoordinates.lean` |
+| CF2-04 | N04 | see `git log` | `Lib/AlgebraicTopology/SingularHomology/Relative/Disconnected.lean` (module) |
 | CF2-13 | N13 | — (retained) | recorded names elaborate with recorded types |
 
 ## In progress
 
-CF2-04 (N04).
+CF2-05 (N05).
 
 ## Next
 
-N04, N05, N06, N07, N08, N09, N10, N11, N12, N14, N15 in this order.
+N05, N06, N07, N08, N09, N10, N11, N12, N14, N15 in this order.
 
 ## Blocked
 
