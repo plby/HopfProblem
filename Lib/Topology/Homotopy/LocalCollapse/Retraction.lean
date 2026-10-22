@@ -60,6 +60,18 @@ def CompatibleRetraction.inclusion {X : Type} [TopologicalSpace X] {ρ : C(X,ℝ
     rw [w.2]
     exact hε.1⟩, continuous_subtype_val.subtype_mk _⟩
 
+/-- The retraction fixes the points of the zero set. -/
+theorem CompatibleRetraction.retraction_of_zero {X : Type} [TopologicalSpace X] {ρ : C(X,ℝ)}
+    (R : CompatibleRetraction ρ) (ε : ℝ) (hε : 0 < ε ∧ ε ≤ R.bound) (x : {x : X // ρ x<ε})
+    (hx : ρ x.1 = 0) : (R.retraction ε hε x).1 = x.1 :=
+  R.fixes 1 x.1 hx
+
+/-- The retraction composed with the inclusion of the zero set is the identity. -/
+theorem CompatibleRetraction.retraction_comp_inclusion {X : Type} [TopologicalSpace X]
+    {ρ : C(X,ℝ)} (R : CompatibleRetraction ρ) (ε : ℝ) (hε : 0 < ε ∧ ε ≤ R.bound) :
+    (R.retraction ε hε).comp (R.inclusion ε hε) = ContinuousMap.id _ :=
+  ContinuousMap.ext fun w => Subtype.ext (R.retraction_of_zero ε hε _ w.2)
+
 /-- The homotopy of the tube from the identity to the retraction, through the tube. -/
 def CompatibleRetraction.tubeHomotopy {X : Type} [TopologicalSpace X] {ρ : C(X,ℝ)}
     (R : CompatibleRetraction ρ) (ε : ℝ) (hε : 0 < ε ∧ ε ≤ R.bound) :
@@ -87,10 +99,7 @@ def CompatibleRetraction.homotopyEquiv {X : Type} [TopologicalSpace X] {ρ : C(X
   toFun := R.retraction ε hε
   invFun := R.inclusion ε hε
   left_inv := ⟨R.tubeHomotopy ε hε⟩
-  right_inv := by
-    have h : (R.retraction ε hε).comp (R.inclusion ε hε) = ContinuousMap.id _ :=
-      ContinuousMap.ext fun w => Subtype.ext (R.fixes 1 w.1 w.2)
-    rw [h]
+  right_inv := by rw [R.retraction_comp_inclusion ε hε]
 
 theorem CompatibleRetraction.inverse_is_inclusion {X : Type} [TopologicalSpace X] {ρ : C(X,ℝ)}
   (R : CompatibleRetraction ρ) (ε : ℝ) (hε : 0 < ε ∧ ε ≤ R.bound) (w : {x : X // ρ x=0}) :

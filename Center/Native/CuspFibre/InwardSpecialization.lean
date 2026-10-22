@@ -43,13 +43,11 @@ private theorem hpull_homotopic {X Y : Type} [TopologicalSpace X] [TopologicalSp
 /-- The Clemens retraction fixes the central fibre. -/
 private theorem clemensToW_fibreIntoTube [ModelHypotheses] (ε : ℝ)
     (hε : 0<ε ∧ ε≤clemensRetraction.bound) :
-    (clemensToW ε hε).comp (fibreIntoTube ε hε.1) = ContinuousMap.id W := by
-  ext1 w
-  apply Subtype.ext
-  show clemensRetraction.homotopy (1, w.1) = w.1
-  exact clemensRetraction.fixes 1 w.1 (by
-    show ‖q w.1‖ = 0
-    rw [w.2, norm_zero])
+    (clemensToW ε hε).comp (fibreIntoTube ε hε.1) = ContinuousMap.id W :=
+  ContinuousMap.ext fun w => Subtype.ext
+    (clemensRetraction.retraction_of_zero ε hε (fibreIntoTube ε hε.1 w) (by
+      show ‖q w.1‖ = 0
+      rw [w.2, norm_zero]))
 
 /-- The specialization `j_r^* R_ε^*` is the pullback along the collapse. -/
 theorem specialization_eq_collapse [ModelHypotheses] (ε r : ℝ)
