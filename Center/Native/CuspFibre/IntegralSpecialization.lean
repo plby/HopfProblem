@@ -150,20 +150,6 @@ private theorem dot_mulVec_single {k : ℕ} (v : Fin k → ℤ) (M : Matrix (Fin
   rw [Matrix.mulVec_single_one, Matrix.mulVec, dotProduct_comm]
   rfl
 
-private theorem exteriorSquare_transpose (B : Matrix (Fin 4) (Fin 4) ℤ) :
-    LocalSystemMatrices.exteriorSquare Bᵀ = (LocalSystemMatrices.exteriorSquare B)ᵀ := by
-  ext i j
-  simp only [LocalSystemMatrices.exteriorSquare, Matrix.transpose_apply]
-  rw [← Matrix.det_transpose]
-  rfl
-
-private theorem exteriorCube_transpose (B : Matrix (Fin 4) (Fin 4) ℤ) :
-    LocalSystemMatrices.exteriorCube Bᵀ = (LocalSystemMatrices.exteriorCube B)ᵀ := by
-  ext i j
-  simp only [LocalSystemMatrices.exteriorCube, Matrix.transpose_apply]
-  rw [← Matrix.det_transpose]
-  rfl
-
 private theorem det_M0inv : M0inv.det = 1 := by
   simp [M0inv, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
 
@@ -201,7 +187,7 @@ theorem torusExteriorCoordinates_monodromy (b : Fin 5) (a : Hco F b.val) :
         (Hmap (PeriodTorusHigherHomology.torusMatrixMap M0inv) 2
           (PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm (Pi.single i 1))) = _
       rw [PeriodTorusHigherHomology.coordinateTorusH2Coordinates_matrix, LinearEquiv.apply_symm_apply]
-    rw [h, dot_mulVec_single, ← exteriorSquare_transpose]
+    rw [h, dot_mulVec_single, Center.Native.exteriorSquare_transpose]
     rfl
   · funext i
     refine (pullback_coordinate 2 (PeriodTorusHigherHomology.torusMatrixMap M0inv) a i).trans ?_
@@ -213,7 +199,7 @@ theorem torusExteriorCoordinates_monodromy (b : Fin 5) (a : Hco F b.val) :
         (Hmap (PeriodTorusHigherHomology.torusMatrixMap M0inv) 3
           (PeriodTorusHigherHomology.coordinateTorusH3Coordinates.symm (Pi.single i 1))) = _
       rw [PeriodTorusHigherHomology.coordinateTorusH3Coordinates_matrix, LinearEquiv.apply_symm_apply]
-    rw [h, dot_mulVec_single, ← exteriorCube_transpose]
+    rw [h, dot_mulVec_single, Center.Native.exteriorCube_transpose]
     rfl
   · have hfix : Hpull (PeriodTorusHigherHomology.torusMatrixMap M0inv) 4 a = a := by
       apply (coefficientNormalization (TopCat.of F) 4).injective
