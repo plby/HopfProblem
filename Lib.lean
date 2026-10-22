@@ -192,6 +192,7 @@ import Lib.Geometry.Complex.AffineSection
 import Lib.Geometry.Complex.AffineMap
 import Lib.Geometry.Complex.AffineAction
 import Lib.Geometry.Complex.BaseChange
+import Lib.Geometry.Complex.FlatBundle
 import Lib.Geometry.Complex.TorusQuotient
 import Lib.Geometry.Complex.Surface.RotationChart
 import Lib.Geometry.Complex.Surface.Quotient

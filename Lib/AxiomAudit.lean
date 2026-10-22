@@ -9948,6 +9948,50 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torus_restriction
 
 
+/-! ## `Lib.Geometry.Complex.FlatBundle` -/
+#check @ComplexGeometry.MarkedAffineTorusBundle
+#print axioms ComplexGeometry.MarkedAffineTorusBundle
+#check @ComplexGeometry.MarkedAffineTorusBundle.mk
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.mk
+#check @ComplexGeometry.MarkedAffineTorusBundle.Index
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.Index
+#check @ComplexGeometry.MarkedAffineTorusBundle.domain
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.domain
+#check @ComplexGeometry.MarkedAffineTorusBundle.cover
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.cover
+#check @ComplexGeometry.MarkedAffineTorusBundle.periods
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.periods
+#check @ComplexGeometry.MarkedAffineTorusBundle.chart
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.chart
+#check @ComplexGeometry.MarkedAffineTorusBundle.chart_base
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.chart_base
+#check @ComplexGeometry.MarkedAffineTorusBundle.transition
+#print axioms ComplexGeometry.MarkedAffineTorusBundle.transition
+#check @ComplexGeometry.affine_bundle_complex
+#print axioms ComplexGeometry.affine_bundle_complex
+#check @ComplexGeometry.MarkedFlatVectorBundle
+#print axioms ComplexGeometry.MarkedFlatVectorBundle
+#check @ComplexGeometry.MarkedFlatVectorBundle.mk
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.mk
+#check @ComplexGeometry.MarkedFlatVectorBundle.Index
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.Index
+#check @ComplexGeometry.MarkedFlatVectorBundle.domain
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.domain
+#check @ComplexGeometry.MarkedFlatVectorBundle.cover
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.cover
+#check @ComplexGeometry.MarkedFlatVectorBundle.periods
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.periods
+#check @ComplexGeometry.MarkedFlatVectorBundle.chart
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.chart
+#check @ComplexGeometry.MarkedFlatVectorBundle.chart_base
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.chart_base
+#check @ComplexGeometry.MarkedFlatVectorBundle.transition
+#print axioms ComplexGeometry.MarkedFlatVectorBundle.transition
+#check @ComplexGeometry.flat_vector_bundle_complex
+#print axioms ComplexGeometry.flat_vector_bundle_complex
+
+
+
 
 /-! ## `Lib.Geometry.Complex.TorusQuotient` -/
 #check @ComplexGeometry.total_projection_descent

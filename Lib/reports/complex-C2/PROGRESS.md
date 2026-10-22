@@ -372,13 +372,28 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   axioms of all 11 within [propext, Classical.choice, Quot.sound]. Commit: see git log
   `(C2-N22)`.
 
+- C2-N23 — `Lib/Geometry/Complex/FlatBundle.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 20 recorded outputs (two structures with constructors and fields,
+  `affine_bundle_complex`, `flat_vector_bundle_complex`). Generic layer: submersions under
+  partial diffeomorphisms (`isSubmersionAt_comp_partialDiffeomorph`,
+  `isSubmersionAt_partialDiffeomorph_comp`), fixed complement in finite dimension
+  (`isSubmersionAtOfComplement_of_isSubmersionAt`), `glue_pieces` (C1
+  `openEmbeddingCoverAtlas` / `openEmbeddingCover_isManifold`, transitions holomorphic at each
+  point), `bundle_projection`, `bundle_isProperMap` (Mathlib `IsOpenCover`
+  closed-map locality). Transitions: `torus_transition_hol` / `vector_transition_hol` — over the
+  transition set `O` the restricted families (`subOpens`, `nested_*_hol`) are related by
+  `affine_contMDiffAt`, frame coordinates bridged by `pullback_frame_coord_hol`, read through
+  `torus_restriction` / `vector_restriction`. Focused check `lake.sh build
+  Lib.Geometry.Complex.FlatBundle` green; axioms of all 20 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N23)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N23 — ledger record at line 2271.
+- C2-N24 — ledger record at line 2368.
 
 ## Blocked
 
