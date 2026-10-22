@@ -292,13 +292,28 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully.` Axioms: all 9 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N17)`.
 
+- C2-N18 — `Lib/Geometry/Complex/Surface/PeriodProjection.lean` (new; imports `TorusQuotient`,
+  `Surface.Quotient`; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`), the 7 recorded
+  outputs. Helpers: `transition_differentiableAt`, `not_isSubmersionAt_of_hasFDerivAt_zero`
+  (a map whose chart representation has vanishing derivative is not a submersion: the
+  submersion charts factor the representation as transition ∘ projection ∘ transition, whose
+  derivative is surjective — Mathlib's `IsSubmersionAt` has no differential API yet),
+  `torusProductAtlas` (`ℂ × (ℂ ⧸ Λ)` with the product structure), `involution_hol`. The
+  example: the action of `Multiplicative (ZMod 2)` by `(z, w) ↦ (-z, w + t)`, free since
+  `t ∉ Λ`; `X` = orbit space, `c = quotientAtlas`, `p [z, w] = z²`; in the quotient chart at
+  `q (0,0)` the representation of `p` is `w ↦ w.1²`.
+  `orbit_fibre_homeomorph`: continuous bijection from a compact space to a Hausdorff space.
+  Focused check `lake.sh build Lib.Geometry.Complex.Surface.PeriodProjection` →
+  `Build completed successfully.` Axioms: all 7 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N18)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N18 — ledger record at line 1722.
+- C2-N19 — ledger record at line 1814.
 
 ## Blocked
 

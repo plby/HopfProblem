@@ -10006,6 +10006,24 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.surfaceQuotientAtlas_unique
 
 
+/-! ## `Lib.Geometry.Complex.Surface.PeriodProjection` -/
+#check @ComplexGeometry.coarse_projection
+#print axioms ComplexGeometry.coarse_projection
+#check @ComplexGeometry.cyclic_translation_ramification
+#print axioms ComplexGeometry.cyclic_translation_ramification
+#check @ComplexGeometry.orbitProjection
+#print axioms ComplexGeometry.orbitProjection
+#check @ComplexGeometry.orbitProjection_mk
+#print axioms ComplexGeometry.orbitProjection_mk
+#check @ComplexGeometry.fibreOrbitRel
+#print axioms ComplexGeometry.fibreOrbitRel
+#check @ComplexGeometry.orbit_fibre_homeomorph
+#print axioms ComplexGeometry.orbit_fibre_homeomorph
+#check @ComplexGeometry.ramification_derivative
+#print axioms ComplexGeometry.ramification_derivative
+
+
+
 
 
 /-! ## `Lib.Topology.Covering.DiagonalQuotient` -/
