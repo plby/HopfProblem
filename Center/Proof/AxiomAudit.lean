@@ -106,6 +106,7 @@ import Center.Native.FinitePointWang
 import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
+import Center.Native.CuspFibre.CollapseCoordinates
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1693,3 +1694,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.AttachingInput.backward
 #check @Center.Native.Complex.closedRealization
 #print axioms Center.Native.Complex.closedRealization
+
+/-! ## `Center.Native.CuspFibre.CollapseCoordinates` -/
+#check @Geometry.Toric.A2.baseHexagon_eq_coordinateProjection
+#print axioms Geometry.Toric.A2.baseHexagon_eq_coordinateProjection
