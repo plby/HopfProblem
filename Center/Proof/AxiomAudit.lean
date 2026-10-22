@@ -115,6 +115,7 @@ import Center.Native.CuspFibre.InwardSpecialization
 import Center.Native.CuspFibre.LowDegrees
 import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.DegreeTwoSpecialization
+import Center.Native.CuspFibre.CupSpecialization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1870,3 +1871,19 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.degreeTwoClassC_pullback
 #check @Geometry.Toric.A2.degreeTwoClassD_pullback
 #print axioms Geometry.Toric.A2.degreeTwoClassD_pullback
+
+/-! ## `Center.Native.CuspFibre.CupSpecialization` -/
+#check @Geometry.Toric.A2.cupAC
+#print axioms Geometry.Toric.A2.cupAC
+#check @Geometry.Toric.A2.cupBD
+#print axioms Geometry.Toric.A2.cupBD
+#check @Geometry.Toric.A2.cupDC
+#print axioms Geometry.Toric.A2.cupDC
+#check @Geometry.Toric.A2.cupAC_pullback
+#print axioms Geometry.Toric.A2.cupAC_pullback
+#check @Geometry.Toric.A2.cupBD_pullback
+#print axioms Geometry.Toric.A2.cupBD_pullback
+#check @Geometry.Toric.A2.cupDC_pullback
+#print axioms Geometry.Toric.A2.cupDC_pullback
+#check @Geometry.Toric.A2.higher_pullback_bijective
+#print axioms Geometry.Toric.A2.higher_pullback_bijective
