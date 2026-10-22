@@ -10716,3 +10716,17 @@ is an evidence command rather than library content.
 #print axioms TopCat.Sheaf.exists_nonzero_multiple_extension
 #check @SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
 #print axioms SingularCohomologyCoverTransfer.pullback_transfer_of_invariant
+
+
+/-! ## Cyclic holomorphic descent -/
+
+#check @ComplexGeometry.cyclic_character_descent
+#print axioms ComplexGeometry.cyclic_character_descent
+#check @ComplexGeometry.cyclicLineNorm
+#print axioms ComplexGeometry.cyclicLineNorm
+#check @ComplexGeometry.cyclic_line_eigenframe
+#print axioms ComplexGeometry.cyclic_line_eigenframe
+#check @ComplexGeometry.cyclicAffineMap
+#print axioms ComplexGeometry.cyclicAffineMap
+#check @ComplexGeometry.cyclic_affine_invariant_section
+#print axioms ComplexGeometry.cyclic_affine_invariant_section
