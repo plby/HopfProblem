@@ -119,6 +119,7 @@ import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
+import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
 # `Center`: material specific to the center construction

@@ -117,6 +117,7 @@ import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
+import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1920,3 +1921,27 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.cupCollapseHomologySection_four
 #check @Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
 #print axioms Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
+
+/-! ## `Center.Native.CuspFibre.IntegralSpecialization` -/
+#check @Geometry.Toric.A2.torusExteriorCoordinates_zero
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_zero
+#check @Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#check @Geometry.Toric.A2.specializationIso
+#print axioms Geometry.Toric.A2.specializationIso
+#check @Geometry.Toric.A2.specializationIso_eq_pullback
+#print axioms Geometry.Toric.A2.specializationIso_eq_pullback
+#check @Geometry.Toric.A2.specialization_dual_matrix
+#print axioms Geometry.Toric.A2.specialization_dual_matrix
+#check @Center.Native.CuspFibre.NativeCollapseFormula
+#print axioms Center.Native.CuspFibre.NativeCollapseFormula
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_map
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_map
+#check @Center.Native.CuspFibre.nativeSpecialization
+#print axioms Center.Native.CuspFibre.nativeSpecialization
+#check @Center.Native.CuspFibre.nativeSpecialization_pullback
+#print axioms Center.Native.CuspFibre.nativeSpecialization_pullback
+#check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
+#print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
