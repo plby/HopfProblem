@@ -23,15 +23,16 @@ Each boundary: focused `lake.sh build <module>`, `#print axioms` of its outputs 
 | IP02 | N02 | `e5903d18` | new FREE module `Lib/Topology/Homotopy/InwardPush.lean` (registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): `Corner` … `exists_supported_push`; chart pullback of the radially cut-off diagonal translation, identity off the compact preimage of the `b`-ball |
 | IP03 | N03 | `00e4cfba` | same file: `composeAt`, `finite_push` (list induction; a point outside `J` is fixed until one push moves it in), `compact_boundary_push` (finite subcover of `Jᶜ` by the N02 neighbourhoods), `collared_boundary_push` (tube lemma on the compact `B` for the collar level) |
 | IP04 | N04 | `3031e5c0` | `IsCoveringMap.liftHomotopy_equivariant` appended to the existing `Lib/Topology/Homotopy/EquivariantCoveringLift.lean` (added `public import Mathlib.Topology.Homotopy.Lifting`); `(d δ)⁻¹ • L(s, δ•a)` is a lift of `K` from `f`, so equals `L` by `eq_liftHomotopy_iff` |
-| IP05 | N05 | (this commit) | new FREE module `Lib/Topology/Homotopy/LatticeInterpolation.lean` (registered, probed): `equivariantDescend` (quotient lift), `equalDisplacementHomotopy` (descended straight-line homotopy; continuity through the open quotient map `id × mk`), `_mk` lemmas by `rfl`, `equalDisplacementHomotopic_prod` |
+| IP05 | N05 | `94d40b6a` | new FREE module `Lib/Topology/Homotopy/LatticeInterpolation.lean` (registered, probed): `equivariantDescend` (quotient lift), `equalDisplacementHomotopy` (descended straight-line homotopy; continuity through the open quotient map `id × mk`), `_mk` lemmas by `rfl`, `equalDisplacementHomotopic_prod` |
+| IP06 | N06 | (this commit) | new CHARGED legacy file `Center/Native/CuspFibre/PositiveGeometry.lean` (registered in `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`): covering by `restrictPreimage` of `isQuotientCoveringMap_capMk`; corner charts `n = k = 3` from the real parts of a local chart `capMk ∘ chart σ`; angular action = existing `torusAct` (formula identified by `inwardAngularChart_eq`), descended through `continuous_lift_prod_right` |
 
 ## In progress
 
-N06 (`Center/Native/CuspFibre/PositiveGeometry.lean`).
+N07 (same file `PositiveGeometry.lean`).
 
 ## Next
 
-N07 … N25 in ledger order.
+N08 … N25 in ledger order. Probe helper used: a scratch file importing the module with `#print axioms` lines, run by `lake.sh env lean`.
 
 ## Blocked
 

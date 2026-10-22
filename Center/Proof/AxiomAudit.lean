@@ -106,6 +106,7 @@ import Center.Native.FinitePointWang
 import Center.Native.Complex.PeriodInput
 import Center.Native.Complex.PeriodFamily
 import Center.Native.Complex.AttachingInput
+import Center.Native.CuspFibre.PositiveGeometry
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1693,3 +1694,35 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.AttachingInput.backward
 #check @Center.Native.Complex.closedRealization
 #print axioms Center.Native.Complex.closedRealization
+
+/-! ## `Center.Native.CuspFibre.PositiveGeometry` -/
+#check @Geometry.Toric.A2.inwardAngularChart
+#print axioms Geometry.Toric.A2.inwardAngularChart
+#check @Geometry.Toric.A2.positiveInterior
+#print axioms Geometry.Toric.A2.positiveInterior
+#check @Geometry.Toric.A2.PositiveCover
+#print axioms Geometry.Toric.A2.PositiveCover
+#check @Geometry.Toric.A2.positiveCoverProjection
+#print axioms Geometry.Toric.A2.positiveCoverProjection
+#check @Geometry.Toric.A2.positiveCoverProjection_isCoveringMap
+#print axioms Geometry.Toric.A2.positiveCoverProjection_isCoveringMap
+#check @Geometry.Toric.A2.positiveCover_iff_chart
+#print axioms Geometry.Toric.A2.positiveCover_iff_chart
+#check @Geometry.Toric.A2.positiveDepth_nonnegative
+#print axioms Geometry.Toric.A2.positiveDepth_nonnegative
+#check @Geometry.Toric.A2.positiveDepth_norm
+#print axioms Geometry.Toric.A2.positiveDepth_norm
+#check @Geometry.Toric.A2.positive_boundary_compact
+#print axioms Geometry.Toric.A2.positive_boundary_compact
+#check @Geometry.Toric.A2.positive_boundary_charts
+#print axioms Geometry.Toric.A2.positive_boundary_charts
+#check @Geometry.Toric.A2.inwardAngularChart_height
+#print axioms Geometry.Toric.A2.inwardAngularChart_height
+#check @Geometry.Toric.A2.capAngularAction
+#print axioms Geometry.Toric.A2.capAngularAction
+#check @Geometry.Toric.A2.capAngularAction_mk
+#print axioms Geometry.Toric.A2.capAngularAction_mk
+#check @Geometry.Toric.A2.capAngularAction_height
+#print axioms Geometry.Toric.A2.capAngularAction_height
+#check @Geometry.Toric.A2.capAngularAction_central
+#print axioms Geometry.Toric.A2.capAngularAction_central
