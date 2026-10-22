@@ -734,6 +734,7 @@ import Lib.AlgebraicTopology.SingularCochains.CapProduct.Relative
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
+import Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus

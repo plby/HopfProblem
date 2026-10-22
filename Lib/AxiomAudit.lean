@@ -11886,3 +11886,10 @@ is an evidence command rather than library content.
 #print axioms GradedAlgebra.homogeneous_surjective_of_monomial_span
 #check @GradedAlgebra.homogeneous_bijective_of_surjective
 #print axioms GradedAlgebra.homogeneous_bijective_of_surjective
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing` (S3-N20) -/
+
+#check @SingularIntegralCohomology.unit_pairing_section
+#print axioms SingularIntegralCohomology.unit_pairing_section
+#check @SingularIntegralCohomology.unit_pairing_dual_basis
+#print axioms SingularIntegralCohomology.unit_pairing_dual_basis
