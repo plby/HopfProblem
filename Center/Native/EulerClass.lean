@@ -72,6 +72,10 @@ theorem p_isUnit_iff (ℓ₀ : ℤ) : IsUnit (p ℓ₀) ↔ ℓ₀ = 0 := by
 
 @[simp] theorem p_zero : p 0 = -1 := by simp [p_eq]
 
+/-- The charge `p = 12 ℓ₀ - 1` is never zero: it is odd. -/
+theorem p_ne_zero (ℓ₀ : ℤ) : p ℓ₀ ≠ 0 := by
+  rw [p_eq]; omega
+
 /-- `R` is unimodular exactly for the source framing. -/
 theorem R_isUnit_iff (ℓ₀ : ℤ) : IsUnit (R ℓ₀) ↔ ℓ₀ = 0 := by
   rw [Matrix.isUnit_iff_isUnit_det, det_R, IsUnit.neg_iff, p_isUnit_iff]
