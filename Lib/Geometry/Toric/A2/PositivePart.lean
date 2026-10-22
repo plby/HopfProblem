@@ -92,6 +92,41 @@ theorem continuous_positiveBoxMap [ModelHypotheses] (σ : Tri) : Continuous (pos
   Continuous.subtype_mk (capMk.continuous.comp (Continuous.subtype_mk
     ((ModelHypotheses.charts σ).continuous.comp continuous_subtype_val) _)) _
 
+/-- The height of a positive point is real and nonnegative. -/
+theorem q_positive (p : Positive) : (q p.1).im = 0 ∧ 0 ≤ (q p.1).re := by
+  obtain ⟨σ, x', h, hpos, hp1⟩ := p.2
+  rw [← hp1, q_capMk, height_chart]
+  have hx' : ∀ i, x' i = ((x' i).re : ℂ) := fun i => Complex.ext (by simp) (by simp [(hpos i).1])
+  have : ∏ i, x' i = ((∏ i, (x' i).re : ℝ) : ℂ) := by
+    rw [Complex.ofReal_prod]
+    exact Finset.prod_congr rfl fun i _ => hx' i
+  rw [this]
+  exact ⟨Complex.ofReal_im _, by
+    rw [Complex.ofReal_re]; exact Finset.prod_nonneg fun i _ => (hpos i).2⟩
+
+/-- A chart point with the same class in the cap as a nonnegative real chart point is itself
+nonnegative real. -/
+theorem nonneg_of_capMk_eq {σ τ : Tri} {w x : C3} (hw : ‖height (chart σ w)‖ < 1)
+    (hx : ‖height (chart τ x)‖ < 1) (hxpos : ∀ i, (x i).im = 0 ∧ 0 ≤ (x i).re)
+    (h : capMk ⟨chart τ x, hx⟩ = capMk ⟨chart σ w, hw⟩) :
+    ∀ i, (w i).im = 0 ∧ 0 ≤ (w i).re := by
+  obtain ⟨μ, hμ⟩ := exists_deck_of_capMk_eq hw hx h
+  have hinv := (chart_eq_chart_iff _ _ _ _).mp hμ
+  have hC : charValue (shift μ σ, w) = charValue (τ, x) := congrArg Prod.snd hinv
+  intro i
+  have hdual : charValue (σ, w) (dualChar σ i) = w i := charValue_dualChar σ w i
+  rw [← hdual]
+  -- the character values of `w` are those of the shifted point
+  have : charValue (σ, w) (dualChar σ i) =
+      charValue (shift μ σ, w) (dualChar σ i - (dualChar σ i 0 * μ 0 + dualChar σ i 1 * μ 1) •
+        ![0,0,1]) := by
+    rw [charValue_shift]
+    congr 1
+    ext j
+    fin_cases j <;> simp [translateChar]; ring
+  rw [this, hC]
+  exact charValue_positive hxpos _
+
 theorem positive_compact [ModelHypotheses] : IsCompact {p : Positive | positiveDepth p≤1/2} := by
   have hK : IsCompact (⋃ b : Bool, positiveBoxMap (0,0,b) '' Set.univ) :=
     isCompact_iUnion fun b =>
@@ -99,23 +134,11 @@ theorem positive_compact [ModelHypotheses] : IsCompact {p : Positive | positiveD
   refine hK.of_isClosed_subset (isClosed_le positiveDepth.continuous continuous_const) ?_
   intro p hp
   obtain ⟨σ, x', h, hpos, hp1⟩ := p.2
-  have hq : (q p.1).im = 0 ∧ 0 ≤ (q p.1).re := by
-    rw [← hp1, q_capMk, height_chart]
-    have hx' : ∀ i, x' i = ((x' i).re : ℂ) := fun i => Complex.ext (by simp) (by simp [(hpos i).1])
-    have : ∏ i, x' i = ((∏ i, (x' i).re : ℝ) : ℂ) := by
-      rw [Complex.ofReal_prod]
-      exact Finset.prod_congr rfl fun i _ => hx' i
-    rw [this]
-    exact ⟨Complex.ofReal_im _, by rw [Complex.ofReal_re]; exact Finset.prod_nonneg fun i _ => (hpos i).2⟩
   have hnorm : ‖q p.1‖ ≤ 1/2 := by
-    rw [norm_eq_re_of_nonneg hq]; exact hp
+    rw [norm_eq_re_of_nonneg (q_positive p)]; exact hp
   obtain ⟨b, x, hy, hx1, hcap⟩ := ModelHypotheses.compact_representatives p.1 hnorm
-  obtain ⟨μ, hμ⟩ := exists_deck_of_capMk_eq h hy (hcap.trans hp1.symm)
-  have hinv := (chart_eq_chart_iff _ _ _ _).mp hμ
-  have hC : charValue (shift μ σ, x') = charValue ((0,0,b), x) := congrArg Prod.snd hinv
-  have hxpos : ∀ i, (x i).im = 0 ∧ 0 ≤ (x i).re := fun i => by
-    rw [← charValue_dualChar (0,0,b) x i, ← hC]
-    exact charValue_positive hpos _
+  have hxpos : ∀ i, (x i).im = 0 ∧ 0 ≤ (x i).re :=
+    nonneg_of_capMk_eq hy h hpos (hp1.trans hcap.symm)
   have hxbox : x ∈ positiveBox := by
     refine ⟨Set.mem_iInter.mpr fun i => ⟨(hxpos i).1, (hxpos i).2, hx1 i⟩, ?_⟩
     show ‖∏ i, x i‖ ≤ 1/2

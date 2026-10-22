@@ -57,29 +57,6 @@ theorem positiveCoverProjection_isCoveringMap [ModelHypotheses] :
     IsCoveringMap positiveCoverProjection :=
   isQuotientCoveringMap_capMk.isCoveringMap.restrictPreimage positiveCap
 
-/-- A chart point with the same class in the cap as a nonnegative real chart point is itself
-nonnegative real. -/
-private theorem nonneg_of_capMk_eq {σ τ : Tri} {w x : C3} (hw : ‖height (chart σ w)‖ < 1)
-    (hx : ‖height (chart τ x)‖ < 1) (hxpos : ∀ i, (x i).im = 0 ∧ 0 ≤ (x i).re)
-    (h : capMk ⟨chart τ x, hx⟩ = capMk ⟨chart σ w, hw⟩) :
-    ∀ i, (w i).im = 0 ∧ 0 ≤ (w i).re := by
-  obtain ⟨μ, hμ⟩ := exists_deck_of_capMk_eq hw hx h
-  have hinv := (chart_eq_chart_iff _ _ _ _).mp hμ
-  have hC : charValue (shift μ σ, w) = charValue (τ, x) := congrArg Prod.snd hinv
-  intro i
-  have hdual : charValue (σ, w) (dualChar σ i) = w i := charValue_dualChar σ w i
-  rw [← hdual]
-  -- the character values of `w` are those of the shifted point
-  have : charValue (σ, w) (dualChar σ i) =
-      charValue (shift μ σ, w) (dualChar σ i - (dualChar σ i 0 * μ 0 + dualChar σ i 1 * μ 1) •
-        ![0,0,1]) := by
-    rw [charValue_shift]
-    congr 1
-    ext j
-    fin_cases j <;> simp [translateChar]; ring
-  rw [this, hC]
-  exact charValue_positive hxpos _
-
 /-- A point of the tube has positive class exactly when it is a chart point with nonnegative real
 coordinates. -/
 theorem positiveCover_iff_chart (p : Tube) : capMk p∈positiveCap ↔
@@ -93,18 +70,6 @@ theorem positiveCover_iff_chart (p : Tube) : capMk p∈positiveCap ↔
   · rintro ⟨σ, x, hpos, hp⟩
     have hx : ‖height (chart σ x)‖ < 1 := hp ▸ p.2
     exact ⟨σ, x, hx, hpos, by congr 1; exact Subtype.ext hp.symm⟩
-
-/-- The height of a positive point is real and nonnegative. -/
-private theorem q_positive (p : Positive) : (q p.val).im = 0 ∧ 0 ≤ (q p.val).re := by
-  obtain ⟨σ, x', h, hpos, hp1⟩ := p.2
-  rw [← hp1, q_capMk, height_chart]
-  have hx' : ∀ i, x' i = ((x' i).re : ℂ) := fun i => Complex.ext (by simp) (by simp [(hpos i).1])
-  have : ∏ i, x' i = ((∏ i, (x' i).re : ℝ) : ℂ) := by
-    rw [Complex.ofReal_prod]
-    exact Finset.prod_congr rfl fun i _ => hx' i
-  rw [this]
-  exact ⟨Complex.ofReal_im _, by
-    rw [Complex.ofReal_re]; exact Finset.prod_nonneg fun i _ => (hpos i).2⟩
 
 /-- The depth of a positive point is nonnegative. -/
 theorem positiveDepth_nonnegative (p : Positive) : 0≤positiveDepth p := (q_positive p).2
