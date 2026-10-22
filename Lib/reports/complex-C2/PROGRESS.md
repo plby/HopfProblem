@@ -68,13 +68,37 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `Build completed successfully (8709 jobs).` Axioms: all 25 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N03)`.
 
+- C2-N04 — `Lib/Geometry/Complex/PeriodChart.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 19 recorded outputs (`realProductCharts`, `frameRealEquiv`,
+  `frameRealEquiv_apply`, `periodChart`, `periodChart_source_target`, `periodChart_apply`,
+  `periodChart_symm_apply`, `periodChart_real_smooth`, `normalized_inverse`,
+  `normalized_inverse_left`, `normalized_marking_change`, `normalized_frame_exists`,
+  `periodChart_transition`, `normalizedCoordinate`, `normalizedMarkingMatrix`,
+  `normalizedPeriodChange`, `normalized_marking_coordinates`, `normalized_marking_frameChange`,
+  `normalized_marking_periodChart`). Helpers: `contDiffOn_real_of_contMDiffOn`,
+  `contMDiffAt_real_of_chartRep`, `frameRealMap` (`x ↦ L_b (embed x)` as a real CLM, with
+  `coe_frameRealEquiv`, `inverse_frameRealMap`), `restrictEmbed` (the continuous linear
+  operation `S ↦ S|_V`), `periodChart_symm_trans` (the transition computation without the
+  `T2Space`/`SecondCountableTopology` instances of the ledger's section, used by
+  `periodChart_transition` and `normalized_marking_periodChart`), `re_mulVec_ofReal`,
+  `im_mulVec_ofReal`, `ofReal_mulVec`, `ofReal_vec_add`. Construction notes: the inverse of
+  `periodChart` is `(z, w) ↦ (ζ⁻¹ z, (frameRealMap (ζ⁻¹ z)).inverse w)` with
+  `ContinuousLinearMap.inverse`, so its real smoothness is `contDiffAt_map_inverse`; real
+  smoothness is proved pointwise through the chart representation (`contMDiffAt_iff`), no
+  `IsManifold` instance on `B × V` is needed; `normalized_frame_exists` normalizes a quotient
+  frame by `G_b = L₀_b ∘ E₀` (`E₀` the complex extension of the `e_i`), takes `f_i = J e_i`,
+  and derives `det Im Z ≠ 0` from injectivity of `L_b|_V`.
+  Focused check `lake.sh build Lib.Geometry.Complex.PeriodChart` →
+  `Build completed successfully (8710 jobs).` Axioms: all 19 within
+  [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N04)`.
+
 ## In progress
 
-- C2-N04 — `Lib/Geometry/Complex/PeriodChart.lean` (ledger record at line 458).
+- C2-N05 — `Lib/Geometry/Complex/PeriodFamily.lean` (ledger record at line 639).
 
 ## Next
 
-- C2-N05 — `Lib/Geometry/Complex/PeriodFamily.lean` (ledger record at line 639).
+- C2-N06 — `Lib/Geometry/Complex/PeriodFamily.lean` (same file; ledger record at line 733).
 
 ## Blocked
 

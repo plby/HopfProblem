@@ -9711,6 +9711,48 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.kernel_holomorphic
 
 
+/-! ## `Lib.Geometry.Complex.PeriodChart` -/
+
+#check @ComplexGeometry.realProductCharts
+#print axioms ComplexGeometry.realProductCharts
+#check @ComplexGeometry.frameRealEquiv
+#print axioms ComplexGeometry.frameRealEquiv
+#check @ComplexGeometry.frameRealEquiv_apply
+#print axioms ComplexGeometry.frameRealEquiv_apply
+#check @ComplexGeometry.periodChart
+#print axioms ComplexGeometry.periodChart
+#check @ComplexGeometry.periodChart_source_target
+#print axioms ComplexGeometry.periodChart_source_target
+#check @ComplexGeometry.periodChart_apply
+#print axioms ComplexGeometry.periodChart_apply
+#check @ComplexGeometry.periodChart_symm_apply
+#print axioms ComplexGeometry.periodChart_symm_apply
+#check @ComplexGeometry.periodChart_real_smooth
+#print axioms ComplexGeometry.periodChart_real_smooth
+#check @ComplexGeometry.normalized_inverse
+#print axioms ComplexGeometry.normalized_inverse
+#check @ComplexGeometry.normalized_inverse_left
+#print axioms ComplexGeometry.normalized_inverse_left
+#check @ComplexGeometry.normalized_marking_change
+#print axioms ComplexGeometry.normalized_marking_change
+#check @ComplexGeometry.normalized_frame_exists
+#print axioms ComplexGeometry.normalized_frame_exists
+#check @ComplexGeometry.periodChart_transition
+#print axioms ComplexGeometry.periodChart_transition
+#check @ComplexGeometry.normalizedCoordinate
+#print axioms ComplexGeometry.normalizedCoordinate
+#check @ComplexGeometry.normalizedMarkingMatrix
+#print axioms ComplexGeometry.normalizedMarkingMatrix
+#check @ComplexGeometry.normalizedPeriodChange
+#print axioms ComplexGeometry.normalizedPeriodChange
+#check @ComplexGeometry.normalized_marking_coordinates
+#print axioms ComplexGeometry.normalized_marking_coordinates
+#check @ComplexGeometry.normalized_marking_frameChange
+#print axioms ComplexGeometry.normalized_marking_frameChange
+#check @ComplexGeometry.normalized_marking_periodChart
+#print axioms ComplexGeometry.normalized_marking_periodChart
+
+
 /-! ## `Lib.Geometry.Hyperbolic.MobiusSmooth` -/
 
 #check @UpperHalfPlane.coe_sl_smul
