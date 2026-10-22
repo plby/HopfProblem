@@ -103,6 +103,9 @@ import Center.Native.Complex.FinitePointCharts
 import Center.Native.RawLowerPage
 import Center.Native.CharacterSection
 import Center.Native.FinitePointWang
+import Center.Native.Complex.PeriodInput
+import Center.Native.Complex.PeriodFamily
+import Center.Native.Complex.AttachingInput
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -1630,3 +1633,63 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35m
 #check @Center.Native.FinitePoint.Cohomology.line_intersection_N35n
 #print axioms Center.Native.FinitePoint.Cohomology.line_intersection_N35n
+
+/-! ## `Center.Native.Complex.PeriodInput` -/
+#check @Center.Native.Complex.baseAtlas
+#print axioms Center.Native.Complex.baseAtlas
+#check @Center.Native.Complex.realForm
+#print axioms Center.Native.Complex.realForm
+#check @Center.Native.Complex.realForm_coordinates
+#print axioms Center.Native.Complex.realForm_coordinates
+#check @Center.Native.Complex.monodromy
+#print axioms Center.Native.Complex.monodromy
+#check @Center.Native.Complex.monodromy_apply
+#print axioms Center.Native.Complex.monodromy_apply
+#check @Center.Native.Complex.PeriodInput
+#print axioms Center.Native.Complex.PeriodInput
+#check @Center.Native.Complex.PeriodInput.mk
+#print axioms Center.Native.Complex.PeriodInput.mk
+#check @Center.Native.Complex.PeriodInput.periods
+#print axioms Center.Native.Complex.PeriodInput.periods
+#check @Center.Native.Complex.PeriodInput.covariance
+#print axioms Center.Native.Complex.PeriodInput.covariance
+#check @Center.Native.Complex.ClosedTarget
+#print axioms Center.Native.Complex.ClosedTarget
+#check @Center.Native.Complex.closedCarrier_eq
+#print axioms Center.Native.Complex.closedCarrier_eq
+#check @Center.Native.Complex.analyticRealizationOfAtlas
+#print axioms Center.Native.Complex.analyticRealizationOfAtlas
+
+
+/-! ## `Center.Native.Complex.PeriodFamily` -/
+#check @Center.Native.Complex.periodOpenAtlas
+#print axioms Center.Native.Complex.periodOpenAtlas
+#check @Center.Native.Complex.deck_holomorphic
+#print axioms Center.Native.Complex.deck_holomorphic
+#check @Center.Native.Complex.openCenterMk_holomorphic
+#print axioms Center.Native.Complex.openCenterMk_holomorphic
+#check @Center.Native.Complex.open_real_compatible
+#print axioms Center.Native.Complex.open_real_compatible
+#check @Center.Native.Complex.coarseBaseAtlas
+#print axioms Center.Native.Complex.coarseBaseAtlas
+#check @Center.Native.Complex.baseMk_holomorphic
+#print axioms Center.Native.Complex.baseMk_holomorphic
+#check @Center.Native.Complex.open_projection_holomorphic
+#print axioms Center.Native.Complex.open_projection_holomorphic
+
+
+/-! ## `Center.Native.Complex.AttachingInput` -/
+#check @Center.Native.Complex.AttachingInput
+#print axioms Center.Native.Complex.AttachingInput
+#check @Center.Native.Complex.AttachingInput.mk
+#print axioms Center.Native.Complex.AttachingInput.mk
+#check @Center.Native.Complex.AttachingInput.openPart
+#print axioms Center.Native.Complex.AttachingInput.openPart
+#check @Center.Native.Complex.AttachingInput.cap
+#print axioms Center.Native.Complex.AttachingInput.cap
+#check @Center.Native.Complex.AttachingInput.forward
+#print axioms Center.Native.Complex.AttachingInput.forward
+#check @Center.Native.Complex.AttachingInput.backward
+#print axioms Center.Native.Complex.AttachingInput.backward
+#check @Center.Native.Complex.closedRealization
+#print axioms Center.Native.Complex.closedRealization
