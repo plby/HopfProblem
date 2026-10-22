@@ -9923,6 +9923,32 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torus_local_lift
 
 
+/-! ## `Lib.Geometry.Complex.BaseChange` -/
+#check @ComplexGeometry.restrictedAtlas
+#print axioms ComplexGeometry.restrictedAtlas
+#check @ComplexGeometry.restriction_holomorphic
+#print axioms ComplexGeometry.restriction_holomorphic
+#check @ComplexGeometry.pullbackFamily
+#print axioms ComplexGeometry.pullbackFamily
+#check @ComplexGeometry.pullbackFamily_plane
+#print axioms ComplexGeometry.pullbackFamily_plane
+#check @ComplexGeometry.PullbackTorus
+#print axioms ComplexGeometry.PullbackTorus
+#check @ComplexGeometry.pullbackTorusTopology
+#print axioms ComplexGeometry.pullbackTorusTopology
+#check @ComplexGeometry.pullbackTotalAtlas
+#print axioms ComplexGeometry.pullbackTotalAtlas
+#check @ComplexGeometry.torus_base_change
+#print axioms ComplexGeometry.torus_base_change
+#check @ComplexGeometry.vector_base_change
+#print axioms ComplexGeometry.vector_base_change
+#check @ComplexGeometry.base_coordinate_change
+#print axioms ComplexGeometry.base_coordinate_change
+#check @ComplexGeometry.torus_restriction
+#print axioms ComplexGeometry.torus_restriction
+
+
+
 /-! ## `Lib.Geometry.Complex.TorusQuotient` -/
 #check @ComplexGeometry.total_projection_descent
 #print axioms ComplexGeometry.total_projection_descent

@@ -359,13 +359,26 @@ probed in `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`).
   `lake.sh build Lib.Geometry.Complex.Examples.NontrivialTorsor` green; axioms of all 14 within
   [propext, Classical.choice, Quot.sound]. Commit: see git log `(C2-N21)`.
 
+- C2-N22 — `Lib/Geometry/Complex/BaseChange.lean` (new; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`), the 11 recorded outputs. `restrictedAtlas` is Mathlib's open-subset
+  charted space; `pullbackFamily` composes local frames with `f`; `pullbackTotalAtlas` is
+  transported along `pullbackTorusHomeomorph`, so `torus_base_change` is
+  `transport_biholomorph`. `vector_base_change` is `affine_contMDiffAt` with linear part `id`
+  (covariant by `R.decompose`) and zero translation. `torus_restriction`: forward through
+  `quotient_hol_iff` and `hol_restricted_iff` (Mathlib `liftPropWithinAt_subtypeVal_comp_iff`);
+  inverse through a local inverse of the lattice cover and `restrict_vector_hol` (period charts
+  over a base chart restricted to `U` with the restricted frame `restrictFrame`: the map is the
+  identity in charts). Focused check `lake.sh build Lib.Geometry.Complex.BaseChange` green;
+  axioms of all 11 within [propext, Classical.choice, Quot.sound]. Commit: see git log
+  `(C2-N22)`.
+
 ## In progress
 
 - none
 
 ## Next
 
-- C2-N22 — ledger record at line 2163.
+- C2-N23 — ledger record at line 2271.
 
 ## Blocked
 
