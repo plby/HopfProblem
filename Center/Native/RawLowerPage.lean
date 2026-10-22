@@ -86,6 +86,17 @@ theorem native_metrizableSpace_zero : MetrizableSpace (ToricClosed 0) := by
   have : T4Space (ToricClosed 0) := ⟨⟩
   exact metrizableSpace_of_t3_secondCountable (ToricClosed 0)
 
+/-! ## The abutment of the zero member -/
+
+/-- Under homology vanishing in degrees two to five, the total groups of the Leray abutment of
+`projection 0` vanish in degrees one to three. -/
+theorem native_total_subsingleton (H : closedCenter.HomologyReceipts)
+    (n : ℕ) (h1 : 1 ≤ n) (h3 : n ≤ 3) :
+    Subsingleton (toricCuspCap.Total 0 n) :=
+  (toricCuspCap.totalCohomologyEquiv 0 n).subsingleton_congr.mpr
+    ((ClosedCenter.Receipts.of_homology closedCenter toric_simplyConnectedSpace_zero
+      toric_ell_eq_zero_of_simplyConnected H).sheafCohomology_subsingleton n h1 (by omega))
+
 end Center.Native
 
 end

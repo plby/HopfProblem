@@ -1345,3 +1345,5 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.native_locallyContractibleSpace_zero
 #check @Center.Native.native_metrizableSpace_zero
 #print axioms Center.Native.native_metrizableSpace_zero
+#check @Center.Native.native_total_subsingleton
+#print axioms Center.Native.native_total_subsingleton
