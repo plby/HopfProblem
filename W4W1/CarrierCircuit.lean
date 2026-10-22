@@ -178,9 +178,9 @@ theorem threeStepCircuit (ℓ : ℤ) :
 theorem w1_zero : W1 (C.Space 0) :=
   (C.threeStepCircuit 0).2.2.1 ((C.threeStepCircuit 0).2.1 (w4_to_w3 0 ((w4_iff 0).mpr rfl)))
 
-/-- World 2 holds exactly for the source framing: for `ℓ ≠ 0` the page of `X_ℓ` fails the
-transfer (and `X_ℓ` is not simply connected). -/
+/-- World 2 holds exactly for the source framing: for `ℓ ≠ 0` the member `X_ℓ` is not simply
+connected (the residual character). -/
 theorem w2_iff (ℓ : ℤ) : C.W2 ℓ ↔ ℓ = 0 :=
-  ⟨fun h => (C.lowerTransfer_iff ℓ).mp h.2, fun h => C.w3_to_w2 ℓ ((w3_iff ℓ).mpr h)⟩
+  ⟨fun h => C.ell_eq_zero_of_simplyConnected ℓ h.1, fun h => C.w3_to_w2 ℓ ((w3_iff ℓ).mpr h)⟩
 
 end Center.FamilyCarrier

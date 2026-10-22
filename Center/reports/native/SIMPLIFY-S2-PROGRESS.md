@@ -36,21 +36,34 @@ not retire (it retires only `FamilyCarrier.lowerTransfer_iff` / `w3_of_lowerTran
 - N14 (B07): the three endpoint theorems exist unchanged in `W4W1/NativeCircuit.lean`; nothing
   to commit (axioms verified).
 
+- N15 (B08): new FREE module `Lib/Topology/Sheaves/FiniteComplementExtension.lean` (the
+  extension theorem and its helpers on `nearbyExtensionObjIso` / the unit on sections),
+  registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`. Commit `c1b491f2`.
+- N16, N18–N23 (B09, B11, B12): new module `Center/Native/CharacterSection.lean` (registered in
+  `Center.lean`, probed in `Center/Proof/AxiomAudit.lean`). Commits `b0bdcf6f` (N16),
+  `0b4d6917` (N18), `aea5a4ed` (N19), `26e52514` (N20), `7f481f24` (N21), `c8353127` (N22),
+  `be444d38` (N23).
+- N17 (B10): `SingularCohomologyCoverTransfer.pullback_transfer_of_invariant` in
+  `Lib/AlgebraicTopology/SingularCochains/CoverTransfer.lean`, probed. Commit `a1e48a61`.
+- N24 (B13): `Center.Native.native_raw_threeStepCircuit_of_localLifts` in
+  `W4W1/NativeCircuit.lean` (imports `Center.Native.CharacterSection`); probes for the
+  W4W1-destined outputs of the packet in `W4W1/AxiomAudit.lean`. Commit `cf319f6b`.
+- N25 (B14): `Center.FamilyCarrier` carries `lowerTransferAtZero` instead of
+  `lowerTransfer_iff`; `w3_of_lowerTransfer` retired; `w2_to_w3`, `w2_iff` through the residual
+  character; `nativeCarrier` derives the zero-page transfer; register
+  `Center/Native/PLACEHOLDERS.md` records (S), (F), (C). Commit: git log `(S2-N25)`.
+
 ## In progress
 
-- N15 (B08): new FREE module `Lib/Topology/Sheaves/FiniteComplementExtension.lean` (helpers on
-  `nearbyExtensionObjIso` / the unit on sections, then the extension theorem); register in
-  `Lib.lean`, probe in `Lib/AxiomAudit.lean`.
+- none (all 25 boundaries committed).
 
 ## Next
 
-- N16 (B09): new module `Center/Native/CharacterSection.lean`; then N17 (`CoverTransfer.lean`
-  wrapper), N18–N23 in `CharacterSection.lean`, N24 in `W4W1/NativeCircuit.lean`, N25 (the
-  carrier amendment: `Center/Native/Carrier.lean`, `Placeholders.lean`, `W4W1/CarrierCircuit.lean`,
-  `Center/Native/PLACEHOLDERS.md`).
-- Before finishing: add `W4W1/AxiomAudit.lean` probes for the W4W1-destined outputs
-  (N04, N05, N12, N24, N25), run the standard checks and the two closure counts, write
-  `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
+- Final: standard checks (`lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1`, the
+  chain, the audits, `python3 scripts/lib_stock_census.py --check`, isolation greps), the two
+  closure counts (`scripts/closure_count.lean W4W1.NativeCircuit
+  Center.Native.mathoverflow_1973_of_native` with prefixes `Shared.Proof.LCP` and `Hopf`), the
+  receipt `Center/reports/native/SIMPLIFY-S2-STAGE6.md`.
 
 ## Blocked / returns / supplier waits
 

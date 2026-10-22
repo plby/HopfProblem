@@ -258,8 +258,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Carrier
 #check @Center.FamilyCarrier
 #print axioms Center.FamilyCarrier
-#check @Center.FamilyCarrier.w3_of_lowerTransfer
-#print axioms Center.FamilyCarrier.w3_of_lowerTransfer
+#check @Center.FamilyCarrier.lowerTransferAtZero
+#print axioms Center.FamilyCarrier.lowerTransferAtZero
 #check @Center.FamilyCarrier.w3_to_w2
 #print axioms Center.FamilyCarrier.w3_to_w2
 #check @Center.FamilyCarrier.w1_to_w2
