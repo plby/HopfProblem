@@ -71,6 +71,12 @@ theorem toric_ell_eq_zero_of_simplyConnected (ℓ : ℤ) (h : SimplyConnectedSpa
     ℓ = 0 :=
   CuspData.ell_eq_zero_of_simplyConnected toricCusp ℓ h
 
+/-- A member of the toric family is simply connected exactly when it is the zero member. -/
+theorem toric_simplyConnected_iff (ℓ : ℤ) :
+    SimplyConnectedSpace (ToricClosed ℓ) ↔ ℓ = 0 :=
+  ⟨toric_ell_eq_zero_of_simplyConnected ℓ, fun h => by
+    subst h; exact toric_simplyConnectedSpace_zero⟩
+
 end Center.Native
 
 end
