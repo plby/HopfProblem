@@ -813,6 +813,7 @@ import Lib.Algebra.Homology.CyclicCochainCone
 import Lib.AlgebraicTopology.SingularCochains.RelativeCup
 import Lib.Topology.MappingTorus.RelativeCohomology
 import Lib.Topology.MappingTorus.Cohomology
+import Lib.Topology.MappingTorus.UnrollingCohomology
 
 /-!
 # Reusable V10 Section 6 library

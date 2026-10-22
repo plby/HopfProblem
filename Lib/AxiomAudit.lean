@@ -10822,3 +10822,53 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.connecting_natural
 #check @MappingTorusCohomology.restriction_natural
 #print axioms MappingTorusCohomology.restriction_natural
+
+/-! ## `Lib.RepresentationTheory.CyclicIntegralAlgebra` (N05) -/
+
+#check @CyclicIntegralAlgebra.powerNorm
+#print axioms CyclicIntegralAlgebra.powerNorm
+
+/-! ## `Lib.Topology.MappingTorus.UnrollingCohomology` (N05) -/
+
+#check @MappingTorusCohomology.circleProduct
+#print axioms MappingTorusCohomology.circleProduct
+#check @MappingTorusCohomology.timeClass
+#print axioms MappingTorusCohomology.timeClass
+#check @MappingTorusCohomology.vertical
+#print axioms MappingTorusCohomology.vertical
+#check @MappingTorusCohomology.vertical_apply
+#print axioms MappingTorusCohomology.vertical_apply
+#check @MappingTorusCohomology.productEquiv
+#print axioms MappingTorusCohomology.productEquiv
+#check @MappingTorusCohomology.productEquiv_symm
+#print axioms MappingTorusCohomology.productEquiv_symm
+#check @MappingTorusCohomology.unrolling
+#print axioms MappingTorusCohomology.unrolling
+#check @MappingTorusCohomology.unrolling_real
+#print axioms MappingTorusCohomology.unrolling_real
+#check @MappingTorusCohomology.norm
+#print axioms MappingTorusCohomology.norm
+#check @MappingTorusCohomology.cuts
+#print axioms MappingTorusCohomology.cuts
+#check @MappingTorusCohomology.strip
+#print axioms MappingTorusCohomology.strip
+#check @MappingTorusCohomology.strip_apply
+#print axioms MappingTorusCohomology.strip_apply
+#check @MappingTorusCohomology.strip_endpoints
+#print axioms MappingTorusCohomology.strip_endpoints
+#check @MappingTorusCohomology.stripsEquiv
+#print axioms MappingTorusCohomology.stripsEquiv
+#check @MappingTorusCohomology.stripsEquiv_apply
+#print axioms MappingTorusCohomology.stripsEquiv_apply
+#check @MappingTorusCohomology.strips_forget
+#print axioms MappingTorusCohomology.strips_forget
+#check @MappingTorusCohomology.unrolling_cuts
+#print axioms MappingTorusCohomology.unrolling_cuts
+#check @MappingTorusCohomology.unrolling_strips
+#print axioms MappingTorusCohomology.unrolling_strips
+#check @MappingTorusCohomology.unrolling_connecting
+#print axioms MappingTorusCohomology.unrolling_connecting
+#check @MappingTorusCohomology.zeroSection
+#print axioms MappingTorusCohomology.zeroSection
+#check @MappingTorusCohomology.unrolling_restriction
+#print axioms MappingTorusCohomology.unrolling_restriction

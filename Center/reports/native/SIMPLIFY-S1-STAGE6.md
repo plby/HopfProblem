@@ -80,6 +80,35 @@ no error.
 - axioms: all 15 outputs `[propext, Classical.choice, Quot.sound]`.
 - commit: see git log `(S1-N04)`.
 
+### S1-N05 — `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`, `Lib/Topology/MappingTorus/UnrollingCohomology.lean` (new module)
+
+- outputs (22, signatures and representation bodies as recorded): `CyclicIntegralAlgebra.powerNorm`
+  (module file, public section); `MappingTorusCohomology.circleProduct`, `timeClass`, `vertical`,
+  `vertical_apply`, `productEquiv`, `productEquiv_symm`, `unrolling`, `unrolling_real`, `norm`,
+  `cuts`, `strip`, `strip_apply`, `strip_endpoints`, `stripsEquiv`, `stripsEquiv_apply`,
+  `strips_forget`, `unrolling_cuts`, `unrolling_strips`, `unrolling_connecting`, `zeroSection`,
+  `unrolling_restriction` (legacy header).
+- textbook correspondence (P056–P057): the strip coordinates (P057, "the proof of P054 with the
+  finitely many cuts") are obtained by identifying `(𝕋 × X, E_m)` with the pair (mapping torus,
+  fibre) of the cyclic shift of `Fin m × X` (`shiftTorusHomeomorph`; its cut is P054) and the
+  cohomology of a finite disjoint union (`finProd_cohomology_bijective`); the relative class with
+  coordinates `(v_j)` is `∑ ε_j ∪ pr^* v_j` (`stripsEquiv_symm_eq`); `forget ε_j = t`
+  (`stripClass_forget`) is P057's evaluation argument: for `X` a point the absolute image of `ε_j`
+  evaluates to `1` on the positive loop, which is the sum of the `m` positively parametrized arcs
+  modulo boundaries, and `ε_j` has relative value `δ_jk` on arc `k` (`cylinderUnit_unitPath`:
+  `ε` evaluates to `1 - 0` on the interval); general `X` by naturality. `unrolling_strips` is
+  `[j + s, x] = [s, f^j x]` with P053's naturality. P056's splitting (`productEquiv`) is the Wang
+  sequence of `f = 1` (`M_1 ≅ 𝕋 × X` by the unrolling with `m = 1`, `J = t ∪ pr^*`), split by the
+  projection.
+- declaration order: `productEquiv` and `productEquiv_symm` are placed after `unrolling_restriction`
+  (their proof uses the unrolling with `m = 1`); every other output follows the recorded order.
+  Signatures, namespaces and the legacy header are unchanged.
+- registered in `Lib.lean`; probes in `Lib/AxiomAudit.lean`.
+- focused check: `lake.sh build Lib.RepresentationTheory.CyclicIntegralAlgebra Lib.Topology.MappingTorus.UnrollingCohomology`
+  → `Build completed successfully (8803 jobs).`
+- axioms: all 22 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N05)`.
+
 ## Returns and supplier waits
 
 - none so far.

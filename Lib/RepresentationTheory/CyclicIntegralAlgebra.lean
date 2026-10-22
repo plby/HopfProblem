@@ -313,6 +313,12 @@ theorem positive_nsmul_injective {Q : Type u} [AddCommGroup Q] [IsAddTorsionFree
     (m : ℕ) (hm : 0 < m) : Function.Injective (fun q : Q => m • q) :=
   IsAddTorsionFree.nsmul_right_injective (Nat.pos_iff_ne_zero.mp hm)
 
+/-! ## The power norm -/
+
+/-- The norm `1 + C + ⋯ + C^{m-1}` of an endomorphism `C`. -/
+def powerNorm {A : Type u} [AddCommGroup A] (C : A →ₗ[ℤ] A) (m : ℕ) : A →ₗ[ℤ] A :=
+    ∑ j ∈ Finset.range m, C^j
+
 end CyclicIntegralAlgebra
 
 end

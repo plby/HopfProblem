@@ -23,10 +23,14 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 - N04 (W04): new module `Lib/Topology/MappingTorus/Cohomology.lean` (the cohomological Wang
   sequence and its naturality). Commit: see git log `(S1-N04)`.
 
+- N05 (W05): `CyclicIntegralAlgebra.powerNorm` and new module
+  `Lib/Topology/MappingTorus/UnrollingCohomology.lean` (strips, unrolling, product splitting).
+  Commit: see git log `(S1-N05)`.
+
 ## Next
 
-N05 (W05, `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean` and new
-`Lib/Topology/MappingTorus/UnrollingCohomology.lean`), then N06, N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N06 (W06, `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean` and new
+`Lib/Topology/MappingTorus/RestrictionCohomology.lean`), then N07, N08, N09, N10, N11, N12, N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
