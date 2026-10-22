@@ -51,7 +51,7 @@ C1 exact checks will precede any consumption; no C1 declaration has yet been con
 | C3-N22 | Blocked by C3 N11, N18, N21, N07. |
 | C3-N23 | Blocked by C3 N10, N11, N13, N17, N22, N07, N15, N18. |
 | C3-N24 | Complete; commit `b6f35046`. |
-| C3-N25 | Complete; commit introducing `Cusp/Minimum.lean`. |
+| C3-N25 | Complete; commit `4b4117e0`. |
 | C3-N26 | Blocked by C3 N13, N17, N22, N23, N24, N25, N07, N15. |
 | C3-N27 | Blocked by C3 N01, N13, N17, N22, N23, N26, N12, N14, N16. |
 | C3-N28 | Blocked by C3 N04, N05, N06, N14, N15, N27, N07, N17, N26. |
@@ -68,7 +68,7 @@ C1 exact checks will precede any consumption; no C1 declaration has yet been con
 | C3-N39 | Blocked by C3 N01, N02, N31, N07, N34. |
 | C3-N40 | Blocked by C3 N27, N28, N35, N38, N39, N01, N12, N13, N14, N15, N26, N30. |
 | C3-N41 | Blocked by C3 N13, N30, N35, N38, N07, N15, N17, N22, N26, N33. |
-| C3-N42 | Available; not yet implemented. |
+| C3-N42 | Complete; commit introducing `TranslationDefect.lean`. |
 | C3-N43 | Blocked by C3 N01, N32, N42. |
 | C3-N44 | Blocked by C3 N13, N30, N32, N33. |
 | C3-N45 | Blocked by C3 N01, N15, N30, N33, N34, N38, N43, N44, N26, N28, N35. |
@@ -125,4 +125,31 @@ Pending focused checks, axiom checks and final standard gates.
   `Build completed successfully (1865 jobs).`
 - Separate importing axiom probe: exit 0;
   `'ComplexGeometry.minimum_of_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]`.
-- Commit: this boundary's commit; concrete hash recorded in the next receipt update.
+- Commit: `4b4117e0`.
+
+## C3-N42 — Integral translation defect
+
+- Destination: `Lib/Topology/MappingTorus/TranslationDefect.lean`; exact recorded legacy header,
+  namespace, scoped opens and `Lib.Topology.MappingTorus.Basic` import.
+- Outputs: all 34 names in ledger §3, from `ComplexGeometry.latticeLinearHomeomorph` through
+  `ComplexGeometry.TranslationLift.projects`, including all five constructors/projections of the
+  translation-section and lift structures.
+- Proof: P056's discrete-lattice covering lifts the real line and the two parameter strips.
+  Connectedness makes the lattice defect and the difference of lifts constant. Passing to
+  coinvariants makes the class independent of the lift. Linear interpolation classifies translation
+  isotopies; extending the straight segment by affine monodromy realizes every class. Scaling an
+  exactly covariant lift gives the explicit homeomorphisms and subtraction inverses. The open
+  mapping-torus quotient proves their joint continuity, including the radius parameter.
+- Helpers expose these covering, interpolation, quotient and continuity calculations; no new
+  mathematical premise or registered hypothesis.
+- Registered in `Lib.lean`; all 34 public outputs probed in `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` — exit 0,
+  `Build completed successfully (8733 jobs).`
+- Separate importing axiom probe: exit 0; 34/34 axiom lines within
+  `[propext, Classical.choice, Quot.sound]`.
+- Exact consumer comparison: 34/34 pretty-printed types match the frozen Stage-5 all-boundaries
+  consumer log after whitespace normalization. In particular the finite-dimensionality and lattice
+  instances on theorems are preserved, while the general definitions retain their recorded types.
+  The probe is `scratch/N42Axioms.lean` under the seat directory. Unused-instance warnings retain the
+  frozen theorem context; the explicit-family theorem also retains its unused `hab` argument.
+- Commit: this boundary's commit; concrete hash recorded in the final receipt update.

@@ -13,18 +13,22 @@ Focused build: `Build completed successfully (8706 jobs).`
 C3-N24 — `ComplexGeometry.imaginary_square_div`; commit `b6f35046`.
 Focused build: `Build completed successfully (8707 jobs).` Axioms within the permitted three.
 
-C3-N25 — `ComplexGeometry.minimum_of_divergence`; commit introducing `Cusp/Minimum.lean`.
+C3-N25 — `ComplexGeometry.minimum_of_divergence`; commit `4b4117e0`.
 Focused build: `Build completed successfully (1865 jobs).` Axioms within the permitted three.
+
+C3-N42 — all 34 outputs; commit introducing `TranslationDefect.lean`.
+Focused build: `Build completed successfully (8733 jobs).` All 34 signatures match the frozen
+consumer log, and all 34 axiom probes are within the permitted three.
 
 ## In progress
 
-None. N10 passed the separate importing axiom probe: all five outputs within
+Final standard gates. N10 passed the separate importing axiom probe: all five outputs within
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Next
 
-Next independent boundary: N42. Commit each complete,
-focused-build/axiom-green boundary immediately. Register new modules and audit all public names.
+All four independent boundaries are complete. C2 must be integrated by the coordinator before
+resuming N01, N02, N07, N32 or N36; do not create supplier declarations or merge another branch.
 Run the standard gates and report missing charged-output closure probes explicitly.
 
 ## Blocked

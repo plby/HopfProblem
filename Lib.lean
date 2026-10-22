@@ -189,6 +189,7 @@ import Lib.AlgebraicTopology.FundamentalGroup.CyclicQuotient
 import Lib.Topology.Homotopy.HandleRetraction
 import Lib.Topology.Homotopy.LoopSubdivision
 import Lib.Topology.Homotopy.ConvexContraction
+import Lib.Topology.MappingTorus.TranslationDefect
 import Lib.Topology.MappingTorus.Basic
 import Lib.Geometry.Manifold.Morse.SublevelSets
 import Lib.Geometry.Manifold.Morse.Index
