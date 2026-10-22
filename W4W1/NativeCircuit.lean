@@ -6,7 +6,7 @@ Authors: Fabian Franz
 
 import W4W1.CarrierCircuit
 import Center.Native.Placeholders
-import Center.Native.AnalyticRealization
+import Center.Native.ClosedCenterData
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 
 /-!
@@ -24,11 +24,12 @@ hypotheses, and a six-sphere recognition theorem from its homology alone:
   the six-sphere carries a complex atlas with `C¹` transitions;
 * `native_w1_zero` and `mathoverflow_1973_of_native`: the same conclusions under the
   homology and Leray-page hypotheses;
-* `mathoverflow_1973_of_identification`: the same with the realization supplied by the old
-  threefold through an identification of the zero members (`Center/Native/AnalyticRealization.lean`).
+* `mathoverflow_1973_of_identification` in `W4W1/LegacyIdentificationEndpoint.lean`: the same
+  with the realization supplied by the old threefold through an identification of the zero members.
 
-Nothing from `Hopf/` enters the closure (the six-dimensional recognition used by `W2 → W1` is
-`Shared/Proof/Recognition/SixSphere.lean`).
+The six-dimensional recognition used by `W2 → W1` is
+`Shared/Proof/Recognition/SixSphere.lean`. The imports contain neither `Shared.Proof.LCP` nor
+`Hopf.Proof`.
 -/
 
 open scoped Manifold ContDiff
@@ -102,15 +103,5 @@ theorem mathoverflow_1973_of_native (P : Placeholders) (A : AnalyticRealization 
       IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
         (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) :=
   mathoverflow_1973_of_native_homology P.homology A
-
-/-- The statement of `Challenge.lean` under the placeholders and an identification of the native
-zero center with the old threefold, whose complex atlas supplies the analytic realization. -/
-theorem mathoverflow_1973_of_identification (P : Placeholders) (I : ZeroIdentification) :
-    ∃ atlas : ChartedSpace (EuclideanSpace ℂ (Fin 3))
-        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1),
-      letI := atlas
-      IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
-        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1) :=
-  mathoverflow_1973_of_native P I.analyticRealization
 
 end Center.Native

@@ -1,3 +1,32 @@
+# Native endpoint imports — 2026-10-22
+
+Model and effort: codex (xhigh). Branch: `seat/endpoint-native-home`.
+Base: `8fff3645`. Receipt: `ENDPOINT-NATIVE-HOME.md`.
+
+- Done: read the collaboration protocol, seat rules, endpoint, and existing audits.
+- Done: replaced the legacy import with `Center.Native.ClosedCenterData`; moved only
+  `mathoverflow_1973_of_identification`, including its docstring, to
+  `W4W1.LegacyIdentificationEndpoint`, preserving its namespace, signature, and proof.
+  Registered the new module and retained both audit probes; updated the location prose.
+- Done: focused build passed (9752 jobs); all 3126 axiom reports are within
+  `[propext, Classical.choice, Quot.sound]`, with no `sorryAx`.
+- Done: the compiled transitive import closure contains 11143 modules, with zero
+  `Shared.Proof.LCP` and zero `Hopf.Proof` modules. Verbatim source comparisons,
+  isolation greps, frozen-path checks, and the stock census (`38 <= 1648`) pass.
+- Done: standard build (9845 jobs), solution chain (9586 jobs), and audits (9811 jobs)
+  passed. Their 487, 1, and 7383 axiom reports respectively are within the allowed three,
+  with no `sorryAx`; each wrapper exited 0 without shared-package changes.
+- Done: proof-term closure of `mathoverflow_1973_of_native` is unchanged at
+  103200 constants, zero from `Shared.Proof.LCP` and zero from `Hopf`. Both endpoint
+  axiom probes report exactly `[propext, Classical.choice, Quot.sound]`; all final
+  guarded checks exited 0.
+- Done: implementation committed as `7e795ec2db7482ab9d011b5e52265b62e4e956ed`.
+- Done: complete commands and results recorded in `ENDPOINT-NATIVE-HOME.md`. Only the
+  receipt and this progress report changed after the implementation commit.
+- In progress: nothing.
+- Next: nothing in this change; Stage-5 packet recertification belongs to its owner.
+- Blocked: nothing.
+
 # Endpoint factoring
 
 Model and effort: codex (xhigh). Base: `ab39a9df` on `seat/endpoint-factor`.

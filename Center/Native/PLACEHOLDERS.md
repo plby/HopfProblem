@@ -8,6 +8,10 @@ The family circuit `native_threeStepCircuit`, its world-2 characterization `nati
 and the packaged/marked page exports still use P9 through `Placeholders`. The existing
 `native_w1_zero` and `mathoverflow_1973_of_native` retain their `Placeholders` signatures as
 corollaries using only `P.homology` (and the supplied realization for the atlas).
+Their module `W4W1/NativeCircuit.lean` imports the native data through
+`Center.Native.ClosedCenterData`. The stronger old-threefold identification route
+`mathoverflow_1973_of_identification` lives in `W4W1/LegacyIdentificationEndpoint.lean`,
+which additionally imports `Center.Native.AnalyticRealization`.
 No `sorry`, `axiom` or `opaque` stands in anywhere; the placeholders are visible in the
 statements. The spaces themselves are **built**: the closed
 family `X_ℓ = X° ∪_{φ₀ ∘ s_ℓ} N₀` (`Center.Native.ToricClosed ℓ`) is the gluing of the open
