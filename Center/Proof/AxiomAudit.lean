@@ -1557,3 +1557,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.FinitePoint.Wang.plane_det
 #check @Center.Native.FinitePoint.Wang.plane_restrictions
 #print axioms Center.Native.FinitePoint.Wang.plane_restrictions
+
+/-! ## `Center.Native.FinitePointWang` (N11) -/
+
+#check @Center.Native.FinitePoint.Wang.product
+#print axioms Center.Native.FinitePoint.Wang.product
+#check @Center.Native.FinitePoint.Wang.horizontal
+#print axioms Center.Native.FinitePoint.Wang.horizontal
+#check @Center.Native.FinitePoint.Wang.cover
+#print axioms Center.Native.FinitePoint.Wang.cover
+#check @Center.Native.FinitePoint.Wang.product_image_zero
+#print axioms Center.Native.FinitePoint.Wang.product_image_zero
+#check @Center.Native.FinitePoint.Wang.product_image_one
+#print axioms Center.Native.FinitePoint.Wang.product_image_one
+#check @Center.Native.FinitePoint.Wang.product_image_two
+#print axioms Center.Native.FinitePoint.Wang.product_image_two
+#check @Center.Native.FinitePoint.Wang.product_image_three
+#print axioms Center.Native.FinitePoint.Wang.product_image_three
+#check @Center.Native.FinitePoint.Wang.product_image_four
+#print axioms Center.Native.FinitePoint.Wang.product_image_four

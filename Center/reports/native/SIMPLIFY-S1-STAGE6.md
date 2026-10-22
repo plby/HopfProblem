@@ -201,6 +201,21 @@ no error.
   `[propext]`; `planeMatrix`, `planeAction`: `[propext, Quot.sound]`).
 - commit: see git log `(S1-N10)`.
 
+### S1-N11 — `Center/Native/FinitePointWang.lean`
+
+- outputs (8, signatures and representation bodies as recorded): `Center.Native.FinitePoint.Wang.product`,
+  `horizontal`, `cover`, `product_image_zero`, `product_image_one`, `product_image_two`,
+  `product_image_three`, `product_image_four`.
+- textbook correspondence (P068–P070): the images are determined by the invariants, the norm
+  images (W9)/(W19) (`range_unrolling_eq_span`) and one horizontal class without offset in each
+  degree: degree one by the descended character `[s, y] ↦ ηᵢ(y)` (`etaBar`), degrees two and three
+  by restriction to `𝕋 × Z₀` resp. `𝕋 × Zᵢ` (`restrict_mem_range`, (W11)) whose unrolling images
+  are `mᵢ ℤ t z` resp. `mᵢ ℤ t r s` (`top_unrolling`, (W14)), so `mᵢ = dᵢ eᵢ ∣ dᵢ k` gives `eᵢ ∣ k`
+  (the argument of P062); degree four directly by `top_unrolling` on `T³`; degree zero by the unit.
+- focused check: `lake.sh build Center.Native.FinitePointWang` → `Build completed successfully (8830 jobs).`
+- axioms: all 8 outputs `[propext, Classical.choice, Quot.sound]`.
+- commit: see git log `(S1-N11)`.
+
 ## Returns and supplier waits
 
 - none so far.

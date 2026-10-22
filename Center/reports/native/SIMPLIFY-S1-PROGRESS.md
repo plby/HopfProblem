@@ -42,9 +42,12 @@ Receipt (kept current): `Center/reports/native/SIMPLIFY-S1-STAGE6.md`.
 - N10 (W10): the two invariant subtori, in `Center/Native/FinitePointWang.lean`. Commit: see git
   log `(S1-N10)`.
 
+- N11 (W11): the product-coordinate images, in `Center/Native/FinitePointWang.lean`. Commit: see
+  git log `(S1-N11)`.
+
 ## Next
 
-N11 (W11, `Center/Native/FinitePointWang.lean`), then N12, N13, N17; then N14, N15, N16, N18, N19 only if their
+N12 (W12, `Center/Native/FinitePointWang.lean`), then N13, N17; then N14, N15, N16, N18, N19 only if their
 frozen external suppliers (the forty cone-point declarations named in SEAT.md) exist at HEAD.
 
 Signature probe tooling (scratch, not committed): `/home/goblin/.claude/jobs/06995e68/tmp/mkprobe.py
