@@ -740,3 +740,9 @@ amendment candidate of P018a).
 - GroupImage.lean `pow_mod_of_pow_eq_one` = Mathlib `pow_eq_pow_mod` (reversed): deleted
   (branch-only helper, replaced by the Mathlib original); `cyclicHom` rewrites with
   `← pow_eq_pow_mod _ hg`; probe lines removed.
+- Integral.lean, proof of `summand_free_finite_torsionFree` (the hand-rolled pull-back of
+  torsion-freeness along the injective map into coordinates): `Function.Injective.noZeroSMulDivisors`
+  needs `NoZeroSMulDivisors R` on the target (`ι →₀ R` or `ι → R`), which no module of the frozen
+  Integral import profile provides (Mathlib now carries `Module.IsTorsionFree` there;
+  `NoZeroSMulDivisors` is deprecated in its favour).  The five-line coordinate computation is
+  replaced by Mathlib's `smul_eq_zero_iff_right` on the torsion-free target (two lines).

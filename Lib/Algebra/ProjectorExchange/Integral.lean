@@ -41,10 +41,7 @@ theorem summand_free_finite_torsionFree {R : Type u} [CommRing R] [IsDomain R]
     (Module.Free.chooseBasis R E).repr.injective.comp
       (q.injective_subtype.comp (Submodule.quotientEquivOfIsCompl p q h).injective)
   refine noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr x hx => hφ ?_
-  ext i
-  have := congrArg (fun y => y i) (map_smul φ r x)
-  simp only [hx, map_zero, Finsupp.coe_zero, Pi.zero_apply, Finsupp.smul_apply, smul_eq_mul] at this
-  simpa [hr] using this.symm
+  rw [map_zero, ← smul_eq_zero_iff_right hr, ← map_smul, hx, map_zero]
 
 /-- On a quotient of an integral module, the additive integer multiplication is the module scalar
 multiplication. -/
