@@ -759,4 +759,118 @@ theorem primitive_kernel_completion {E : Type v} [AddCommGroup E] [Module ℤ E]
   · intro e he
     exact kernel_basis_completion b _ hNN hN0 e he
 
+/-- If the square-zero element of a triangle has matrix `!![0, c; 0, 0]` and `J` has trace-zero
+matrix `!![a, b'; d, -a]`, then the trace `-1` of `G` forces `c d = 1`, and `N (J b₀) = b₀`. -/
+theorem triangle_integral_coefficients {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (t : Triangle (Module.End ℤ E)) (b : Basis (Fin 2) ℤ E) (a b' c d : ℤ)
+    (hn : LinearMap.toMatrix b b (triangleNilpotent t) = !![0,c;0,0])
+    (hJ : LinearMap.toMatrix b b t.J = !![a,b';d,-a]) :
+    c * d = 1 ∧ ((c = 1 ∧ d = 1) ∨ (c = -1 ∧ d = -1)) ∧
+    triangleNilpotent t (t.J (b 0)) = b 0 := by
+  have hG : LinearMap.toMatrix b b t.G = !![-a - c * d, -b' + c * a; -d, a] := by
+    rw [← toMatrixRingHom_apply, Triangle.G_eq, map_mul, map_neg, map_add, map_one,
+      toMatrixRingHom_apply, toMatrixRingHom_apply, hn, hJ]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+    ring
+  have htr := (triangle_rational_invariants t b).2.2.2.2.2.2.2.2.1
+  simp only [rationalMatrix, hG, Matrix.trace_fin_two] at htr
+  simp at htr
+  have hcd : c * d = 1 := by
+    have h2 : -a - c * d + a = -1 := by exact_mod_cast htr
+    linarith
+  refine ⟨hcd, Int.mul_eq_one_iff_eq_one_or_neg_one.mp hcd, ?_⟩
+  have hNJ : LinearMap.toMatrix b b (triangleNilpotent t * t.J) = !![c * d, -c * a; 0, 0] := by
+    rw [LinearMap.toMatrix_mul, hn, hJ]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+  rw [← Module.End.mul_apply]
+  refine b.ext_elem fun i => ?_
+  have := LinearMap.toMatrix_apply b b (triangleNilpotent t * t.J) i 0
+  rw [hNJ] at this
+  rw [← this, Basis.repr_self]
+  fin_cases i <;> simp [hcd]
+
+/-- Over a principal ideal domain a submodule of rank one of a free module of finite rank is
+spanned by one vector. -/
+theorem exists_span_singleton_eq {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    {E : Type v} [AddCommGroup E] [Module R E] [Module.Free R E] [Module.Finite R E]
+    (p : Submodule R E) (h : Module.finrank R p = 1) : ∃ e : E, Submodule.span R {e} = p := by
+  obtain ⟨n, ⟨kb⟩⟩ := Submodule.nonempty_basis_of_pid (Module.Free.chooseBasis R E) p
+  have hn : n = 1 := by rw [← h, Module.finrank_eq_card_basis kb, Fintype.card_fin]
+  subst hn
+  refine ⟨kb 0, le_antisymm ((Submodule.span_singleton_le_iff_mem _ _).mpr (kb 0).2) ?_⟩
+  intro x hx
+  have := congrArg Subtype.val (kb.sum_repr ⟨x, hx⟩)
+  rw [Fin.sum_univ_one, Submodule.coe_smul] at this
+  exact Submodule.mem_span_singleton.mpr ⟨_, this⟩
+
+/-- Two vectors forming a basis span complementary lines. -/
+theorem isCompl_span_basis_fin_two {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E]
+    [Module R E] (B : Basis (Fin 2) R E) :
+    IsCompl (Submodule.span R {B 0}) (Submodule.span R {B 1}) := by
+  have hst : IsCompl ({0} : Set (Fin 2)) {1} := by
+    rw [show ({1} : Set (Fin 2)) = {0}ᶜ by ext i; fin_cases i <;> simp]
+    exact isCompl_compl
+  have := B.linearIndependent.isCompl_span_image B.span_eq hst
+  simpa [Set.image_singleton] using this
+
+/-- Every triangle on a lattice of rank two is framed: the range of its square-zero element is its
+kernel, a primitive line on which `N J` is the identity. -/
+theorem automaticPrimitiveSplitting {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (h : Module.finrank ℤ E = 2) :
+    Framed t ∧ LinearMap.range (triangleNilpotent t) = LinearMap.ker (triangleNilpotent t) ∧
+    (∀ e ∈ LinearMap.range (triangleNilpotent t), triangleNilpotent t (t.J e) = e) := by
+  let b := Module.finBasisOfFinrankEq ℤ E h
+  have hN0 := (triangle_rational_invariants t b).1
+  have hNN := triangleNilpotent_mul_self t
+  obtain ⟨-, kZ, hle⟩ := square_zero_rank_two h _ hNN hN0
+  obtain ⟨e, he⟩ := exists_span_singleton_eq _ kZ
+  obtain ⟨b', c, hb0, -, hM⟩ := kernel_basis_completion b _ hNN hN0 e he
+  set M := LinearMap.toMatrix b' b' t.J
+  have htr := (triangle_rational_invariants t b').2.2.2.2.2.2.1
+  simp only [rationalMatrix, Matrix.trace_fin_two, Matrix.map_apply, eq_intCast] at htr
+  have htr' : M 0 0 + M 1 1 = 0 := by exact_mod_cast htr
+  have hJ : M = !![M 0 0, M 0 1; M 1 0, -M 0 0] := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+    linarith
+  obtain ⟨hcd, hpm, hNJ⟩ := triangle_integral_coefficients t b' _ _ c _ hM hJ
+  rw [hb0] at hNJ
+  have hrk : LinearMap.range (triangleNilpotent t) = LinearMap.ker (triangleNilpotent t) := by
+    refine le_antisymm hle ?_
+    rw [← he, Submodule.span_singleton_le_iff_mem]
+    exact ⟨_, hNJ⟩
+  have hfix : ∀ e' ∈ LinearMap.range (triangleNilpotent t), triangleNilpotent t (t.J e') = e' := by
+    intro e' he'
+    rw [hrk, ← he, Submodule.mem_span_singleton] at he'
+    obtain ⟨m, rfl⟩ := he'
+    rw [LinearMap.map_smul, LinearMap.map_smul, hNJ]
+  refine ⟨⟨?_, ?_, ?_⟩, hrk, hfix⟩
+  · rw [hrk]; exact (primitive_kernel_completion t h).2.2.2.1
+  · rw [hrk]; exact primitive_ker _
+  · -- the basis `e, J e`
+    have hd : IsUnit (M 1 0) := by
+      rcases hpm with ⟨-, hd⟩ | ⟨-, hd⟩ <;> rw [hd]
+      · exact isUnit_one
+      · exact isUnit_one.neg
+    let V : Matrix (Fin 2) (Fin 2) ℤ := !![1, M 0 0; 0, M 1 0]
+    have hV : IsUnit V.det := by
+      rw [Matrix.det_fin_two_of, one_mul, mul_zero, sub_zero]; exact hd
+    let B := b'.map (Matrix.toLinearEquiv b' V hV)
+    have hB : ∀ j i, b'.repr (B j) i = V i j := fun j i => by
+      simp [B, Matrix.toLinearEquiv_apply, Matrix.toLin_self, Fin.sum_univ_two,
+        Finsupp.single_apply]
+      fin_cases i <;> simp
+    have hB0 : B 0 = e := by
+      rw [← hb0]
+      refine b'.ext_elem fun i => ?_
+      rw [hB, Basis.repr_self]
+      fin_cases i <;> simp [V]
+    have hB1 : B 1 = t.J e := by
+      rw [← hb0]
+      refine b'.ext_elem fun i => ?_
+      rw [hB, ← LinearMap.toMatrix_apply]
+      fin_cases i <;> simp [V, M]
+    rw [hrk, ← he, Submodule.map_span, Set.image_singleton, ← hB1, ← hB0]
+    exact isCompl_span_basis_fin_two B
+
 end ProjectorExchange

@@ -444,3 +444,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N20 matched (whitespace normalised)
 - axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B21 (N21) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B21 commit (`feat(Lib): every triangle on a rank-two lattice is framed`)
+- outputs (2): `triangle_integral_coefficients`, `automaticPrimitiveSplitting`
+- helpers (public, mathematics-only Lean details): `exists_span_singleton_eq`, `isCompl_span_basis_fin_two`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N21 matched (whitespace normalised)
+- axioms (outputs and helpers): 4 names; 0 none, 4 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

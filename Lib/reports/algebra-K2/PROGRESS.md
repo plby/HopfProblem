@@ -32,10 +32,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B18 | N18 | B18 commit (`feat(Lib): recovering a projector–exchange pair from a framed triangle`) |
 | B19 | N19 | B19 commit (`feat(Lib): rational invariants of a triangle on a rank-two lattice`) |
 | B20 | N20 | B20 commit (`feat(Lib): the primitive kernel of a triangle and basis completion`) |
+| B21 | N21 | B21 commit (`feat(Lib): every triangle on a rank-two lattice is framed`) |
 
 ## Next
 
-B21 (N21): `triangle_integral_coefficients`, `automaticPrimitiveSplitting`, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
+B22 (N22): `triangleEquiv` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
 
 ## Blocked / returns
 

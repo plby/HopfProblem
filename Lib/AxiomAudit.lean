@@ -12576,3 +12576,11 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.rationalMatrix_injective
 #check @ProjectorExchange.kernel_basis_completion
 #print axioms ProjectorExchange.kernel_basis_completion
+#check @ProjectorExchange.triangle_integral_coefficients
+#print axioms ProjectorExchange.triangle_integral_coefficients
+#check @ProjectorExchange.automaticPrimitiveSplitting
+#print axioms ProjectorExchange.automaticPrimitiveSplitting
+#check @ProjectorExchange.exists_span_singleton_eq
+#print axioms ProjectorExchange.exists_span_singleton_eq
+#check @ProjectorExchange.isCompl_span_basis_fin_two
+#print axioms ProjectorExchange.isCompl_span_basis_fin_two
