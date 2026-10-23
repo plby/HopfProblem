@@ -271,7 +271,7 @@ theorem negation_hol :
     Hol (vectorAtlas P).charts (vectorAtlas P).charts (fun p : B × V => (p.1, -p.2)) := by
   let _c := (vectorAtlas P).charts
   intro p
-  refine contMDiffAt_hol_of_chartRep (continuousAt_fst.prodMk continuousAt_snd.neg) ?_
+  refine ComplexManifold.contMDiffAt_of_chartRep (continuousAt_fst.prodMk continuousAt_snd.neg) ?_
   set e := baseChartAt P p.1
   set Q := frameAt P p.1
   have hU : IsOpen (e.target ×ˢ (univ : Set F)) := e.open_target.prod isOpen_univ

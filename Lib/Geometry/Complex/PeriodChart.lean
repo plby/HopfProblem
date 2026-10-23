@@ -48,26 +48,6 @@ theorem contDiffOn_real_of_contMDiffOn {s : Set E} (hs : IsOpen s) {f : E → F}
 end
 
 section
-
-variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
-variable {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-variable {M : Type w} [TopologicalSpace M] [ChartedSpace X M]
-variable {N : Type uB} [TopologicalSpace N] [ChartedSpace Y N]
-
-/-- A map which is continuous at `x` and whose representation in the preferred charts is real
-smooth at the image of `x` is real smooth at `x`. -/
-theorem contMDiffAt_real_of_chartRep {f : M → N} {x : M} (hc : ContinuousAt f x)
-    (h : ContDiffAt ℝ ∞ (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x)) :
-    ContMDiffAt 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ f x := by
-  rw [contMDiffAt_iff]
-  refine ⟨hc, ?_⟩
-  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
-
-end
-
-section
 variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
@@ -221,7 +201,7 @@ theorem periodChart_real_smooth (Q : QuotientFrame P) (e : OpenPartialHomeomorph
   refine ⟨?_, ?_⟩
   · intro p hp
     have hb : p.1 ∈ e.source := hp.1
-    refine (contMDiffAt_real_of_chartRep ?_ ?_).contMDiffWithinAt
+    refine (ComplexManifold.real_contMDiffAt_of_chartRep ?_ ?_).contMDiffWithinAt
     · exact (periodChart P Q e he).continuousOn.continuousAt
         ((periodChart P Q e he).open_source.mem_nhds hp)
     · have hrep : (chartAt (E × F) (periodChart P Q e he p) ∘ periodChart P Q e he ∘
@@ -258,7 +238,7 @@ theorem periodChart_real_smooth (Q : QuotientFrame P) (e : OpenPartialHomeomorph
   · intro q hq
     have hz : q.1 ∈ e.target := hq.1
     have hb : e.symm q.1 ∈ Q.domain := QuotientFrame.mem_domain_of_subset he (e.map_target hz)
-    refine (contMDiffAt_real_of_chartRep ?_ ?_).contMDiffWithinAt
+    refine (ComplexManifold.real_contMDiffAt_of_chartRep ?_ ?_).contMDiffWithinAt
     · exact (periodChart P Q e he).symm.continuousOn.continuousAt
         ((periodChart P Q e he).open_target.mem_nhds hq)
     · have hrep : (chartAt (E × V) ((periodChart P Q e he).symm q) ∘ (periodChart P Q e he).symm ∘

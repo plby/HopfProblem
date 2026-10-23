@@ -3,7 +3,8 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
-import Lib.Analysis.Calculus.ContDiff.ComplexBasic
+import Lib.Geometry.Complex.Atlas
+import Lib.Geometry.Complex.Real
 
 /-!
 # Complex atlases as data, and two facts of complex calculus
@@ -16,9 +17,11 @@ with the two charted-space structures installed.
 
 Two facts of complex calculus are recorded: a real-differentiable map is complex-differentiable
 exactly when its real derivative is complex linear (`complex_differentiable_iff`), and in finite
-dimension a complex-differentiable map is real smooth (`holomorphic_real_smooth`): its derivative
-is a circle integral of the map along complex lines, hence continuous, so the map is complex
-`C^1` and therefore complex `C^∞`.
+dimension a complex `C^1` map is real smooth (`holomorphic_real_smooth`), since it is complex
+`C^∞`. Two common helpers follow: the representation of a holomorphic map in the preferred charts
+is holomorphic (`contDiffAt_chartRep_of_contMDiffAt_hol`), and a holomorphic function of one
+variable with nonzero derivative restricts to a chart with holomorphic inverse
+(`holomorphic_inverse_chart`, the inverse function theorem).
 -/
 
 noncomputable section
@@ -90,49 +93,60 @@ theorem complex_differentiable_iff {E : Type uE} [NormedAddCommGroup E]
       ∃ A : E →L[ℂ] F, A.restrictScalars ℝ = fderiv ℝ f x :=
   differentiableAt_iff_restrictScalars ℝ hf
 
-/-- The derivative of a complex-differentiable map between finite-dimensional spaces is
-continuous: in every direction it is a circle integral of the map along a complex line. -/
-theorem continuous_fderiv_of_differentiable {E : Type uE} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] [FiniteDimensional ℂ E]
-    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
-    {f : E → F} (hf : Differentiable ℂ f) : Continuous (fderiv ℂ f) := by
-  rw [continuous_clm_apply]
-  intro v
-  have key : (fun x => fderiv ℂ f x v) = fun x =>
-      (2 * Real.pi * Complex.I)⁻¹ •
-        ∮ t in C(0, 1), (1 / (t - 0) ^ 2) • f (x + t • v) := by
-    funext x
-    exact ComplexManifold.fderiv_apply_eq_circleIntegral isOpen_univ hf.differentiableOn
-      one_pos fun _ _ => mem_univ _
-  rw [key]
-  refine continuous_const.smul ?_
-  show Continuous fun x => ∫ θ in (0 : ℝ)..2 * Real.pi, deriv (circleMap 0 1) θ •
-    ((1 / (circleMap 0 1 θ - 0) ^ 2) • f (x + circleMap 0 1 θ • v))
-  refine intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-    (f := fun x θ => deriv (circleMap 0 1) θ •
-      ((1 / (circleMap 0 1 θ - 0) ^ 2) • f (x + circleMap 0 1 θ • v))) ?_ 0 (2 * Real.pi)
-  have hdc : Continuous (deriv (circleMap (0 : ℂ) 1)) := by
-    show Continuous fun θ => deriv (circleMap (0 : ℂ) 1) θ
-    simp only [deriv_circleMap]
-    exact (continuous_circleMap 0 1).mul continuous_const
-  have hk : Continuous fun θ => (1 / (circleMap (0 : ℂ) 1 θ - 0) ^ 2 : ℂ) := by
-    refine Continuous.div continuous_const (by fun_prop) fun θ => ?_
-    simp only [sub_zero]
-    exact pow_ne_zero _ (circleMap_ne_center one_ne_zero)
-  refine (hdc.comp continuous_snd).smul ((hk.comp continuous_snd).smul ?_)
-  exact hf.continuous.comp (by fun_prop)
-
-/-- A complex-differentiable map between finite-dimensional spaces is real smooth. -/
+/-- A complex `C^1` map between finite-dimensional spaces is real smooth. -/
 theorem holomorphic_real_smooth {E : Type uE} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [FiniteDimensional ℂ E]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
-    {f : E → F} (hf : Differentiable ℂ f) : ContDiff ℝ ∞ f := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
-  have h1 : ContDiff ℂ 1 f :=
-    contDiff_one_iff_fderiv.2 ⟨hf, continuous_fderiv_of_differentiable hf⟩
+    {f : E → F} (hf : ContDiff ℂ 1 f) : ContDiff ℝ ∞ f := by
   have hinf : ContDiff ℂ ∞ f :=
-    contDiffOn_univ.1 (ComplexManifold.contDiffOn_infty_of_one isOpen_univ h1.contDiffOn)
+    contDiffOn_univ.1 (ComplexManifold.contDiffOn_infty_of_one isOpen_univ hf.contDiffOn)
   exact hinf.restrict_scalars ℝ
+
+end
+
+section
+
+variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
+variable {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
+variable {M : Type w} [TopologicalSpace M] [ChartedSpace X M]
+variable {N : Type uB} [TopologicalSpace N] [ChartedSpace Y N]
+
+/-- The representation of a holomorphic map in the preferred charts is holomorphic. -/
+theorem contDiffAt_chartRep_of_contMDiffAt_hol {f : M → N} {x : M}
+    (hf : ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x) :
+    ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x) := by
+  have h := (contMDiffAt_iff.1 hf).2
+  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
+    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
+    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
+
+end
+
+section
+
+/-- The holomorphic inverse function theorem in one variable: a holomorphic map with nonzero
+derivative restricts to a chart around the point with holomorphic inverse. -/
+theorem holomorphic_inverse_chart {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
+    (hf : ContDiffOn ℂ 1 f D) {z₀ : ℂ} (hz₀ : z₀ ∈ D) (hd : deriv f z₀ ≠ 0) :
+    ∃ ψ : OpenPartialHomeomorph ℂ ℂ, (⇑ψ = f) ∧ z₀ ∈ ψ.source ∧ ψ.source ⊆ D ∧
+      ContDiffOn ℂ 1 ψ.symm ψ.target := by
+  have hstrict : HasStrictDerivAt f (deriv f z₀) z₀ :=
+    (hf.contDiffAt (hD.mem_nhds hz₀)).hasStrictDerivAt one_ne_zero
+  let D' : Set ℂ := D ∩ deriv f ⁻¹' {0}ᶜ
+  have hD' : IsOpen D' :=
+    (hf.continuousOn_deriv_of_isOpen hD le_rfl).isOpen_inter_preimage hD
+      isClosed_singleton.isOpen_compl
+  let ψ₁ := (hstrict.hasStrictFDerivAt_equiv hd).toOpenPartialHomeomorph f
+  let ψ := ψ₁.restrOpen D' hD'
+  refine ⟨ψ, rfl, ⟨(hstrict.hasStrictFDerivAt_equiv hd).mem_toOpenPartialHomeomorph_source,
+    hz₀, hd⟩, fun z hz => hz.2.1, ?_⟩
+  have hdiff : DifferentiableOn ℂ ψ.symm ψ.target := fun w hw => by
+    have hx := ψ.map_target hw
+    have hne : deriv f (ψ.symm w) ≠ 0 := hx.2.2
+    have hder : HasDerivAt ψ (deriv f (ψ.symm w)) (ψ.symm w) :=
+      ((hf.contDiffAt (hD.mem_nhds hx.2.1)).differentiableAt one_ne_zero).hasDerivAt
+    exact (ψ.hasDerivAt_symm hw hne hder).differentiableAt.differentiableWithinAt
+  exact hdiff.contDiffOn ψ.open_target
 
 end
 

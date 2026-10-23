@@ -95,7 +95,7 @@ theorem affine_hol_iff (h : B → B') (hh : Hol a.charts a'.charts h)
   · intro ht p
     have htc : Continuous t :=
       (affineSection_smooth (V := V) (W := W) (F := F) P' h hh t ht : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V') ∞ t).continuous
-    refine contMDiffAt_hol_of_chartRep ((hh'.continuous.comp continuous_fst).prodMk
+    refine ComplexManifold.contMDiffAt_of_chartRep ((hh'.continuous.comp continuous_fst).prodMk
       ((A.continuous.comp continuous_snd).add (htc.comp continuous_fst))).continuousAt ?_
     set Q := frameAt P p.1
     set e := baseChartAt P p.1
@@ -114,7 +114,7 @@ theorem affine_hol_iff (h : B → B') (hh : Hol a.charts a'.charts h)
       (contMDiffOn_symm_of_mem_maximalAtlas (baseChartAt_mem_maximalAtlas P p.1)).mono
         inter_subset_left
     have hH : ContDiffOn ℂ 1 (e' ∘ h ∘ e.symm) S :=
-      contDiffOn_hol_chartRep hh' (baseChartAt_mem_maximalAtlas P p.1)
+      ComplexManifold.contDiffOn_chartRep hh' (baseChartAt_mem_maximalAtlas P p.1)
         (baseChartAt_mem_maximalAtlas P' (h p.1))
     have hCe : ContDiffOn ℂ 1 (C ∘ e.symm) S :=
       contMDiffOn_iff_contDiffOn.1 (hC'.comp hes hSsub)

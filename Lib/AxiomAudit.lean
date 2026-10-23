@@ -9597,10 +9597,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Submersive
 #check @ComplexGeometry.complex_differentiable_iff
 #print axioms ComplexGeometry.complex_differentiable_iff
-#check @ComplexGeometry.continuous_fderiv_of_differentiable
-#print axioms ComplexGeometry.continuous_fderiv_of_differentiable
 #check @ComplexGeometry.holomorphic_real_smooth
 #print axioms ComplexGeometry.holomorphic_real_smooth
+#check @ComplexGeometry.contDiffAt_chartRep_of_contMDiffAt_hol
+#print axioms ComplexGeometry.contDiffAt_chartRep_of_contMDiffAt_hol
+#check @ComplexGeometry.holomorphic_inverse_chart
+#print axioms ComplexGeometry.holomorphic_inverse_chart
 
 
 /-! ## `Lib.Geometry.Complex.PeriodPlane` -/

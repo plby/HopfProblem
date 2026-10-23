@@ -253,8 +253,8 @@ theorem fibreAtlas_id_hol (P P' : HolomorphicPeriodFamily F a R) (b : B)
   have hc : ContDiffOn ℂ 1 L univ := contDiffOn_complex_of_real isOpen_univ
     L.contDiff.contDiffOn (fun x _ w => by rw [L.fderiv]; exact hLI w)
   intro x
-  refine @contMDiffAt_hol_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts V _
-    (fibreAtlas P' b).charts id x continuousAt_id ?_
+  refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts V _
+    (fibreAtlas P' b).charts 1 id x continuousAt_id ?_
   have heq : ((@chartAt F _ V _ (fibreAtlas P' b).charts (id x)) ∘ id ∘
       (@chartAt F _ V _ (fibreAtlas P b).charts x).symm) = L := by
     funext w

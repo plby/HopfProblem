@@ -322,13 +322,6 @@ variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [ChartedSpace E B]
   [IsManifold 𝓘(ℂ, E) 1 B]
 
-/-- Membership in the holomorphic groupoid of a model space. -/
-theorem mem_contDiffGroupoid_iff_contDiffOn {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
-    {e : OpenPartialHomeomorph X X} :
-    e ∈ contDiffGroupoid 1 𝓘(ℂ, X) ↔ ContDiffOn ℂ 1 e e.source ∧ ContDiffOn ℂ 1 e.symm e.target := by
-  rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
-  simp [contDiffPregroupoid]
-
 /-- A chart which is holomorphic both ways belongs to the maximal holomorphic atlas. -/
 theorem mem_maximalAtlas_of_contMDiffOn {e : OpenPartialHomeomorph B E}
     (h₁ : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, E) 1 e e.source)
@@ -340,7 +333,7 @@ theorem mem_maximalAtlas_of_contMDiffOn {e : OpenPartialHomeomorph B E}
   have h₁' := contMDiffOn_of_mem_maximalAtlas he'm
   have h₂' := contMDiffOn_symm_of_mem_maximalAtlas he'm
   constructor
-  · refine mem_contDiffGroupoid_iff_contDiffOn.2 ⟨?_, ?_⟩
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2 ⟨?_, ?_⟩
     · rw [← contMDiffOn_iff_contDiffOn, OpenPartialHomeomorph.trans_source,
         OpenPartialHomeomorph.symm_source]
       exact h₁'.comp (h₂.mono inter_subset_left) inter_subset_right
@@ -348,7 +341,7 @@ theorem mem_maximalAtlas_of_contMDiffOn {e : OpenPartialHomeomorph B E}
         OpenPartialHomeomorph.symm_symm, ← contMDiffOn_iff_contDiffOn,
         OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
       exact h₁.comp (h₂'.mono inter_subset_left) inter_subset_right
-  · refine mem_contDiffGroupoid_iff_contDiffOn.2 ⟨?_, ?_⟩
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2 ⟨?_, ?_⟩
     · rw [← contMDiffOn_iff_contDiffOn, OpenPartialHomeomorph.trans_source,
         OpenPartialHomeomorph.symm_source]
       exact h₁.comp (h₂'.mono inter_subset_left) inter_subset_right
@@ -615,7 +608,7 @@ theorem quotientBundleChart_trans (Q Q' : QuotientFrame P) (e e' : OpenPartialHo
   have hbase : ContDiffOn ℂ 1 (fun x : E × F => e' (e.symm x.1))
       ((quotientBundleChart P Q e he).symm.trans (quotientBundleChart P Q' e' he')).source := by
     have h₁ : ContDiffOn ℂ 1 (e.symm.trans e') (e.symm.trans e').source :=
-      (mem_contDiffGroupoid_iff_contDiffOn.1
+      (ComplexManifold.mem_contDiffGroupoid_iff.1
         ((contDiffGroupoid 1 𝓘(ℂ, E)).compatible_of_mem_maximalAtlas hm hm')).1
     refine h₁.comp contDiffOn_fst fun x hx => ?_
     rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
@@ -676,12 +669,12 @@ theorem quotientBundleChart_holomorphic (Q : QuotientFrame P) (e : OpenPartialHo
       IsManifold.maximalAtlas 𝓘(ℂ, E × F) 1 (QuotientBundle P) := by
     rintro c' ⟨Q', e', he', hm', rfl⟩
     constructor
-    · refine mem_contDiffGroupoid_iff_contDiffOn.2
+    · refine ComplexManifold.mem_contDiffGroupoid_iff.2
         ⟨quotientBundleChart_trans P Q Q' e e' he he' hm hm', ?_⟩
       rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.symm_symm]
       exact quotientBundleChart_trans P Q' Q e' e he' he hm' hm
-    · refine mem_contDiffGroupoid_iff_contDiffOn.2
+    · refine ComplexManifold.mem_contDiffGroupoid_iff.2
         ⟨quotientBundleChart_trans P Q' Q e' e he' he hm' hm, ?_⟩
       rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
         OpenPartialHomeomorph.symm_symm]
