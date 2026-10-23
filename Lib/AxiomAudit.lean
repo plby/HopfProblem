@@ -12587,3 +12587,68 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.affine_diagonal_free
 #check @MarkedLatticeExtension.deck_torsion_free
 #print axioms MarkedLatticeExtension.deck_torsion_free
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Quotients` (marked lattice extensions, B07) -/
+
+#check @MarkedLatticeExtension.torusMap
+#print axioms MarkedLatticeExtension.torusMap
+#check @MarkedLatticeExtension.torusCharacter
+#print axioms MarkedLatticeExtension.torusCharacter
+#check @MarkedLatticeExtension.torusMap_mk
+#print axioms MarkedLatticeExtension.torusMap_mk
+#check @MarkedLatticeExtension.torusCharacter_mk
+#print axioms MarkedLatticeExtension.torusCharacter_mk
+#check @MarkedLatticeExtension.torusExactSequence
+#print axioms MarkedLatticeExtension.torusExactSequence
+#check @MarkedLatticeExtension.torusProductHomeomorph
+#print axioms MarkedLatticeExtension.torusProductHomeomorph
+#check @MarkedLatticeExtension.torusProductHomeomorph_mk
+#print axioms MarkedLatticeExtension.torusProductHomeomorph_mk
+#check @MarkedLatticeExtension.torusQuotientHomeomorph
+#print axioms MarkedLatticeExtension.torusQuotientHomeomorph
+#check @MarkedLatticeExtension.torus_topology
+#print axioms MarkedLatticeExtension.torus_topology
+#check @MarkedLatticeExtension.torusCharacter_continuous
+#print axioms MarkedLatticeExtension.torusCharacter_continuous
+#check @MarkedLatticeExtension.torusQuotientHomeomorph_mk
+#print axioms MarkedLatticeExtension.torusQuotientHomeomorph_mk
+#check @MarkedLatticeExtension.torus_splitting_shear
+#print axioms MarkedLatticeExtension.torus_splitting_shear
+#check @MarkedLatticeExtension.affine_circle_action
+#print axioms MarkedLatticeExtension.affine_circle_action
+#check @MarkedLatticeExtension.torus_character_fibres
+#print axioms MarkedLatticeExtension.torus_character_fibres
+#check @MarkedLatticeExtension.nonprimitive_kernel_components
+#print axioms MarkedLatticeExtension.nonprimitive_kernel_components
+#check @MarkedLatticeExtension.quotientSequence
+#print axioms MarkedLatticeExtension.quotientSequence
+#check @MarkedLatticeExtension.quotientSplitEquiv
+#print axioms MarkedLatticeExtension.quotientSplitEquiv
+#check @MarkedLatticeExtension.quotientSequence_formulas
+#print axioms MarkedLatticeExtension.quotientSequence_formulas
+#check @MarkedLatticeExtension.quotientMarkedExtension
+#print axioms MarkedLatticeExtension.quotientMarkedExtension
+#check @MarkedLatticeExtension.quotient_gauge
+#print axioms MarkedLatticeExtension.quotient_gauge
+#check @MarkedLatticeExtension.quotientModuleAction
+#print axioms MarkedLatticeExtension.quotientModuleAction
+#check @MarkedLatticeExtension.quotientModuleAction_mk
+#print axioms MarkedLatticeExtension.quotientModuleAction_mk
+#check @MarkedLatticeExtension.quotientMarkedExtension_formulas
+#print axioms MarkedLatticeExtension.quotientMarkedExtension_formulas
+#check @MarkedLatticeExtension.characterKernelTranslations
+#print axioms MarkedLatticeExtension.characterKernelTranslations
+#check @MarkedLatticeExtension.characterKernelTranslations_normal
+#print axioms MarkedLatticeExtension.characterKernelTranslations_normal
+#check @MarkedLatticeExtension.centralDeckExtension
+#print axioms MarkedLatticeExtension.centralDeckExtension
+#check @MarkedLatticeExtension.centralRelators
+#print axioms MarkedLatticeExtension.centralRelators
+#check @MarkedLatticeExtension.centralPresentation
+#print axioms MarkedLatticeExtension.centralPresentation
+#check @MarkedLatticeExtension.centralDeck_central
+#print axioms MarkedLatticeExtension.centralDeck_central
+#check @MarkedLatticeExtension.centralPresentation_generators
+#print axioms MarkedLatticeExtension.centralPresentation_generators
+#check @MarkedLatticeExtension.characterKernelTranslations_mem
+#print axioms MarkedLatticeExtension.characterKernelTranslations_mem

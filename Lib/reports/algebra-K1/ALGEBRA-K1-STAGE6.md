@@ -153,4 +153,37 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.GroupTheory.AffineLatticeExtension.Classification` → `Build completed successfully (2628 jobs).`
 - axioms: 35 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B06 commit (hash recorded in the next boundary's entry).
+- commit: `ce746688`.
+
+### B07 — N26–N29, `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean`
+
+- header legacy (ordinary `import` of the three recorded modules, `noncomputable section`);
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as recorded (`torusExactSequence` `inl := torusMap E.inl`,
+  `rightHom := torusCharacter E.rightHom`). `torusProductHomeomorph` is
+  `([y],[r]) ↦ torusMap E.inl [y] + [r s]` with inverse `(torusMap p, torusCharacter E.rightHom)`
+  for the retraction `p` of `splitEquiv`; the exact sequence and the quotient homeomorphism are
+  read off from it along a chosen vector of charge one. `torus_topology` uses the coordinates of
+  a chosen basis (compact image of the unit cube; closed lattice). `nonprimitive_kernel_components`
+  identifies the components of `ker(dγ)` with the fibres of `γ` (cosets of the connected
+  `ker γ`), indexed by `Fin d`. `centralPresentation` is `MulEquiv.ofBijective` of
+  `PresentedGroup.toGroup`, injective by the central cyclic subgroup argument.
+- the frozen signature of `characterKernelTranslations` carries an unused `hinv` (linter warning,
+  kept verbatim).
+- public helpers (Lean details): `realMap_latticeInclusion`, `realMap_comp_apply`,
+  `realMap_id_apply`, `realMap_continuous`, `torusMk_continuous`, `realCharacter_continuous`,
+  `realCharacter_realMap`, `realCharacter_zero`, `realCharacter_latticeInclusion`,
+  `addCircle_one_t2Space`, the instances `realSpace_isTopologicalAddGroup`,
+  `realSpace_connectedSpace`, `torusMap_continuous`, `torusCharacter_continuous'`, `circleLift`
+  (+`_mk`, `_continuous`), `splitRetraction` (+`_spec`, `_inl`, `_self`),
+  `realMap_splitRetraction`, `torusProductHomeomorph_zero`,
+  `torusCharacter_torusProductHomeomorph`, `torusProductHomeomorph_symm_snd`, `chargeOne`
+  (+`_spec`), `torusMap_inl_eq`, `realCharacter_zsmul`, `torusCharacter_natSmul`,
+  `realCharacter_realMap_ker`, `torusCharacter_ker_connected`, `quotientAddAction`,
+  `mk_translation_eq`, `characterOne` (+`_spec`), `centralCharge_mk`, `centralGenerators`
+  (+`_relators`).
+- outputs: the 31 names of ledger §3 B07, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Quotients` → `Build completed successfully (2649 jobs).`
+- axioms: 31 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B07 commit (hash recorded in the next boundary's entry).
