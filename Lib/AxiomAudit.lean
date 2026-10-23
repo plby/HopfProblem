@@ -12056,3 +12056,99 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.productF_crossProduct
 #check @Geometry.Toric.A2.coordinates_product11
 #print axioms Geometry.Toric.A2.coordinates_product11
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, moved from CF2 N12 (review fix F6) -/
+
+#check @SingularHomology.OrientedPolygon.planeHomology_two_subsingleton
+#print axioms SingularHomology.OrientedPolygon.planeHomology_two_subsingleton
+#check @SingularHomology.OrientedPolygon.planeRelativeClass_eq
+#print axioms SingularHomology.OrientedPolygon.planeRelativeClass_eq
+#check @SingularHomology.OrientedPolygon.directionFrom
+#print axioms SingularHomology.OrientedPolygon.directionFrom
+#check @SingularHomology.OrientedPolygon.radial_pairConnecting_restriction
+#print axioms SingularHomology.OrientedPolygon.radial_pairConnecting_restriction
+#check @SingularHomology.OrientedPolygon.planeRelativeClass_move
+#print axioms SingularHomology.OrientedPolygon.planeRelativeClass_move
+#check @SingularHomology.OrientedPolygon.segSimplex
+#print axioms SingularHomology.OrientedPolygon.segSimplex
+#check @SingularHomology.OrientedPolygon.fanSimplex
+#print axioms SingularHomology.OrientedPolygon.fanSimplex
+#check @SingularHomology.OrientedPolygon.simplex_one_zero
+#print axioms SingularHomology.OrientedPolygon.simplex_one_zero
+#check @SingularHomology.OrientedPolygon.fanSimplex_boundary
+#print axioms SingularHomology.OrientedPolygon.fanSimplex_boundary
+#check @SingularHomology.OrientedPolygon.inducedChain_punctured_mem
+#print axioms SingularHomology.OrientedPolygon.inducedChain_punctured_mem
+#check @SingularHomology.OrientedPolygon.torusLocal_of_lift
+#print axioms SingularHomology.OrientedPolygon.torusLocal_of_lift
+
+/-! ## `Lib.Geometry.Toric.A2.PlanarHexagon` (CF2 review fix F6) -/
+
+#check @Geometry.Toric.A2.planePoint
+#print axioms Geometry.Toric.A2.planePoint
+#check @Geometry.Toric.A2.planePoint_zero
+#print axioms Geometry.Toric.A2.planePoint_zero
+#check @Geometry.Toric.A2.planePoint_one
+#print axioms Geometry.Toric.A2.planePoint_one
+#check @Geometry.Toric.A2.planePoint_add
+#print axioms Geometry.Toric.A2.planePoint_add
+#check @Geometry.Toric.A2.planePoint_smul
+#print axioms Geometry.Toric.A2.planePoint_smul
+#check @Geometry.Toric.A2.sideStart
+#print axioms Geometry.Toric.A2.sideStart
+#check @Geometry.Toric.A2.sideEnd
+#print axioms Geometry.Toric.A2.sideEnd
+#check @Geometry.Toric.A2.sideLine_ne_zero
+#print axioms Geometry.Toric.A2.sideLine_ne_zero
+#check @Geometry.Toric.A2.sideLine
+#print axioms Geometry.Toric.A2.sideLine
+#check @Geometry.Toric.A2.ratioPath
+#print axioms Geometry.Toric.A2.ratioPath
+#check @Geometry.Toric.A2.unitSegment
+#print axioms Geometry.Toric.A2.unitSegment
+#check @Geometry.Toric.A2.sideTau
+#print axioms Geometry.Toric.A2.sideTau
+#check @Geometry.Toric.A2.sideLin
+#print axioms Geometry.Toric.A2.sideLin
+#check @Geometry.Toric.A2.inducedChain_sideLin
+#print axioms Geometry.Toric.A2.inducedChain_sideLin
+#check @Geometry.Toric.A2.sideTau_sideLin_class
+#print axioms Geometry.Toric.A2.sideTau_sideLin_class
+#check @Geometry.Toric.A2.fanTriangle
+#print axioms Geometry.Toric.A2.fanTriangle
+#check @Geometry.Toric.A2.hexagonFan
+#print axioms Geometry.Toric.A2.hexagonFan
+#check @Geometry.Toric.A2.hexagonFan_boundary
+#print axioms Geometry.Toric.A2.hexagonFan_boundary
+#check @Geometry.Toric.A2.hexagonFan_boundary_eq
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_eq
+#check @Geometry.Toric.A2.hexagonFan_boundary_mem
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_mem
+#check @Geometry.Toric.A2.segSimplex_apply
+#print axioms Geometry.Toric.A2.segSimplex_apply
+#check @Geometry.Toric.A2.hexagonBoundary
+#print axioms Geometry.Toric.A2.hexagonBoundary
+#check @Geometry.Toric.A2.hexagonFan_boundary_hexagonBoundary
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_hexagonBoundary
+#check @Geometry.Toric.A2.shrinkPath
+#print axioms Geometry.Toric.A2.shrinkPath
+#check @Geometry.Toric.A2.shrinkPath_avoids
+#print axioms Geometry.Toric.A2.shrinkPath_avoids
+#check @Geometry.Toric.A2.fanTriangle_avoids
+#print axioms Geometry.Toric.A2.fanTriangle_avoids
+#check @Geometry.Toric.A2.fanTriangle_three
+#print axioms Geometry.Toric.A2.fanTriangle_three
+#check @Geometry.Toric.A2.hexagonFan_local_shearPoint
+#print axioms Geometry.Toric.A2.hexagonFan_local_shearPoint
+#check @Geometry.Toric.A2.hexagonFan_local
+#print axioms Geometry.Toric.A2.hexagonFan_local
+#check @Geometry.Toric.A2.baseLinear
+#print axioms Geometry.Toric.A2.baseLinear
+#check @Geometry.Toric.A2.baseLinear_apply_zero
+#print axioms Geometry.Toric.A2.baseLinear_apply_zero
+#check @Geometry.Toric.A2.baseLinear_apply_one
+#print axioms Geometry.Toric.A2.baseLinear_apply_one
+#check @Geometry.Toric.A2.baseLinear_det
+#print axioms Geometry.Toric.A2.baseLinear_det
+#check @Geometry.Toric.A2.onSide_ne_zero
+#print axioms Geometry.Toric.A2.onSide_ne_zero

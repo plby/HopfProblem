@@ -1,4 +1,5 @@
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
+import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 
 /-!
@@ -21,6 +22,8 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
   that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
   CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
+* `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
+  (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 -/

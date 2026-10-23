@@ -327,3 +327,31 @@ ledger §3.
   `baseIncl_topClass_coordinates`, `angularIncl_topClass_coordinates`. For the same reason the N14
   helper `torusH2_decomposition` (`CollapseFormula.lean`) stays: it uses the two recorded
   `…_topClass_coordinates`. `lake.sh build Lib Center` green.
+- **F6 (+ F5 rest), `PolygonClass.lean` (N12).** Moved verbatim:
+  - to `Lib/AlgebraicTopology/SingularHomology/OrientedPolygon.lean` (N11's file, namespace
+    `SingularHomology.OrientedPolygon`, new last section): `planeHomology_two_subsingleton`,
+    `planeRelativeClass_eq`, `directionFrom`, `radial_pairConnecting_restriction`,
+    `planeRelativeClass_move`, `segSimplex`, `fanSimplex`, `simplex_one_zero`, `fanSimplex_boundary`,
+    `inducedChain_punctured_mem`, `torusLocal_of_lift` (PolygonClass opens that namespace, so the
+    consumers are unchanged; `simplex_one_zero` here rather than in `SimplexGenerator.lean` to avoid
+    a deep rebuild for a two-line lemma);
+  - to the new Lib file `Lib/Geometry/Toric/A2/PlanarHexagon.lean` (namespace `Geometry.Toric.A2`,
+    names unchanged; imports `…SingularHomology.OrientedPolygon`, `Lib.Geometry.Toric.A2.PolarSurface`,
+    `Lib.Geometry.Toric.A2.Collapse`; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`): the
+    planar hexagon — `planePoint` (+ `_zero/_one/_add/_smul`), `sideStart`, `sideEnd`,
+    `sideLine_ne_zero`, `sideLine`, `ratioPath`, `unitSegment`, `sideTau`, `sideLin`,
+    `inducedChain_sideLin`, `sideTau_sideLin_class`, `fanTriangle`, `hexagonFan` (+ `_boundary`,
+    `_boundary_eq`, `_boundary_mem`), `segSimplex_apply`, `hexagonBoundary`,
+    `hexagonFan_boundary_hexagonBoundary`, `shrinkPath(_avoids)`, `fanTriangle_avoids`,
+    `fanTriangle_three`, `hexagonFan_local_shearPoint`, `hexagonFan_local`, `baseLinear`
+    (+ `_apply_zero/_apply_one/_det`), `onSide_ne_zero`;
+  - the dead helper `stdSimplexHomeomorphUnitInterval_coe` to
+    `Unused/Center/Native/CuspFibre/PolygonClass.lean` (imports Lib only).
+  PolygonClass keeps the recorded block and the CHARGED helpers (`hexagonIntoPlane_apply`,
+  `hexagonEdge_eq_collapseSide`, `hexagonIntoPlane_edge`, `inducedChain_sideTau`,
+  `polygonChain_plane_boundary_eq`, `baseHexagon_edge_opposite`, `hexagonToBase*`, `hexCentre*`,
+  `polygonChain_boundary_centre`). F5 items not done: `baseLinear` is not re-defined from
+  `hexLinInv` (different types — a `Plane ≃L[ℝ] Plane` against a map of `ℝ × ℝ`; their agreement is
+  `hexagonToBase_apply`); the recorded `productTorusTopClass_local` keeps its own proof (not
+  re-derived from `torusLocal_of_lift`); `injOn_halfBox` keeps its proof. `lake.sh build Lib Center
+  Unused` green.

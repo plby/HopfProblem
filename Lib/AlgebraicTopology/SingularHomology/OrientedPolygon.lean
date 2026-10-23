@@ -753,4 +753,214 @@ theorem polygon_quotient_class {K M : Type} [TopologicalSpace K] [TopologicalSpa
   rfl
 
 
+/-! ### Moving local classes of plane chains; affine simplices -/
+
+theorem planeHomology_two_subsingleton : Subsingleton (SingularHomology Plane 2) :=
+  _root_.SingularHomology.contractible_homology_subsingleton _ 2 (by norm_num)
+
+/-- Two chains whose difference is a boundary up to a chain missing `y` have the same class at
+`y`. -/
+theorem planeRelativeClass_eq (y : Plane) (c c' w : Chains Plane 2)
+    (hc : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule ({y}ᶜ) (2 - 1))
+    (hc' : ((singularComplex Plane).d 2 (2 - 1)).hom c' ∈ supportedChainSubmodule ({y}ᶜ) (2 - 1))
+    (hw : w ∈ supportedChainSubmodule ({y}ᶜ) 2)
+    (hcyc : ((singularComplex Plane).d 2 1).hom (c - c' - w) = 0) :
+    relativeHomologyClass ({y}ᶜ) 2 c hc = relativeHomologyClass ({y}ᶜ) 2 c' hc' := by
+  have hz : ModuleHomology.cycleClass (singularComplex Plane) 2
+      (ModuleHomology.mkCycle _ 2 (c - c' - w) hcyc) = 0 :=
+    @Subsingleton.elim _ planeHomology_two_subsingleton _ _
+  obtain ⟨u, hu⟩ := (ModuleHomology.cycleClass_eq_zero_iff _ 2 _).mp hz
+  have hcc : ((singularComplex Plane).d 2 (2 - 1)).hom (c - c') ∈
+      supportedChainSubmodule ({y}ᶜ) (2 - 1) := by
+    rw [map_sub]; exact Submodule.sub_mem _ hc hc'
+  have hsub : relativeHomologyClass ({y}ᶜ) 2 c hc - relativeHomologyClass ({y}ᶜ) 2 c' hc' =
+      relativeHomologyClass ({y}ᶜ) 2 (c - c') hcc := by
+    unfold relativeHomologyClass
+    rw [← map_sub]
+    congr 1
+  rw [← sub_eq_zero, hsub, relativeHomologyClass_eq_zero_iff]
+  refine ⟨u, ?_⟩
+  change ((singularComplex Plane).d 3 2).hom u - (c - c') ∈ _
+  rw [hu]
+  change c - c' - w - (c - c') ∈ _
+  rw [show c - c' - w - (c - c') = -w by abel]
+  exact Submodule.neg_mem _ hw
+
+/-- The radial direction from `y ∉ Sb` of the points of `Sb`. -/
+def directionFrom (Sb : Set Plane) {y : Plane} (hy : y ∉ Sb) :
+    C(Sb, SphereHomology.UnitSphere 1) :=
+  (_root_.SimplexGenerator.radial 1 y).comp
+    (pairRestrict (ContinuousMap.id Plane) (show Set.MapsTo (ContinuousMap.id Plane) Sb ({y}ᶜ) from
+      fun _ hs h => hy (Set.mem_singleton_iff.mp h ▸ hs)))
+
+theorem radial_pairConnecting_restriction (c : Chains Plane 2) (Sb : Set Plane)
+    (hcSb : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule Sb (2 - 1))
+    {y : Plane} (hy : y ∉ Sb)
+    (hc : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule ({y}ᶜ) (2 - 1)) :
+    singularHomologyMap (_root_.SimplexGenerator.radial 1 y) 1
+        (pairConnecting Plane ({y}ᶜ) 1 (relativeHomologyClass ({y}ᶜ) 2 c hc)) =
+      singularHomologyMap (directionFrom Sb hy) 1
+        (pairConnecting Plane Sb 1 (relativeHomologyClass Sb 2 c hcSb)) := by
+  have hmaps : Set.MapsTo (ContinuousMap.id Plane) Sb ({y}ᶜ) :=
+    fun _ hs h => hy (Set.mem_singleton_iff.mp h ▸ hs)
+  have hrel : relativeHomologyClass ({y}ᶜ) 2 c hc =
+      relativeHomologyMap (ContinuousMap.id Plane) hmaps 2 (relativeHomologyClass Sb 2 c hcSb) := by
+    rw [relativeHomologyMap_relativeHomologyClass]
+    congr 1
+    rw [SingularChains.inducedChain_id]
+    rfl
+  have hnat := LinearMap.congr_fun (pairConnecting_naturality (ContinuousMap.id Plane) hmaps 1)
+    (relativeHomologyClass Sb 2 c hcSb)
+  simp only [LinearMap.comp_apply] at hnat
+  rw [hrel, ← hnat, directionFrom, _root_.SingularHomology.singularHomologyMap_comp]
+  rfl
+
+/-- The local class of a plane chain at a point moves along paths avoiding the support of its
+boundary. -/
+theorem planeRelativeClass_move (c : Chains Plane 2) (Sb : Set Plane)
+    (hcSb : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule Sb (2 - 1))
+    {y₀ y₁ : Plane} (γ : Path y₀ y₁) (hγ : ∀ t, γ t ∉ Sb)
+    (hc₀ : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule ({y₀}ᶜ) (2 - 1))
+    (hc₁ : ((singularComplex Plane).d 2 (2 - 1)).hom c ∈ supportedChainSubmodule ({y₁}ᶜ) (2 - 1))
+    (h₀ : relativeHomologyClass ({y₀}ᶜ) 2 c hc₀ = planeLocalClass y₀) :
+    relativeHomologyClass ({y₁}ᶜ) 2 c hc₁ = planeLocalClass y₁ := by
+  have hy₀ : y₀ ∉ Sb := γ.source ▸ hγ 0
+  have hy₁ : y₁ ∉ Sb := γ.target ▸ hγ 1
+  have hne : ∀ (t : unitInterval) (s : Sb), (s : Plane) - γ t ≠ 0 := fun t s h =>
+    hγ t (sub_eq_zero.mp h ▸ s.2)
+  have hhom : (directionFrom Sb hy₀).Homotopic (directionFrom Sb hy₁) := by
+    refine ⟨{ toFun := fun q => ⟨‖(q.2 : Plane) - γ q.1‖⁻¹ • ((q.2 : Plane) - γ q.1), by
+        rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+          inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hne q.1 q.2))]⟩
+              continuous_toFun := ?_
+              map_zero_left := fun s => ?_
+              map_one_left := fun s => ?_ }⟩
+    · refine Continuous.subtype_mk ?_ _
+      have hc : Continuous fun q : unitInterval × Sb => (q.2 : Plane) - γ q.1 :=
+        (continuous_subtype_val.comp continuous_snd).sub (γ.continuous.comp continuous_fst)
+      exact (hc.norm.inv₀ fun q => norm_ne_zero_iff.mpr (hne q.1 q.2)).smul hc
+    · apply Subtype.ext
+      simp [directionFrom, _root_.SimplexGenerator.radial_apply]
+    · apply Subtype.ext
+      simp [directionFrom, _root_.SimplexGenerator.radial_apply]
+  apply pairConnecting_injective ({y₁}ᶜ : Set Plane) 1 planeHomology_two_subsingleton
+  apply (_root_.SimplexGenerator.radial_bijective 0 y₁ 1).injective
+  change singularHomologyMap (_root_.SimplexGenerator.radial 1 y₁) 1 _ =
+    singularHomologyMap (_root_.SimplexGenerator.radial 1 y₁) 1 _
+  rw [radial_pairConnecting_restriction c Sb hcSb hy₁ hc₁,
+    ← _root_.SingularHomology.homotopic_homologyMap hhom,
+    ← radial_pairConnecting_restriction c Sb hcSb hy₀ hc₀, h₀,
+    SingularHomology.OrientedPolygon.radial_pairConnecting_planeLocalClass,
+    SingularHomology.OrientedPolygon.radial_pairConnecting_planeLocalClass]
+
+/-- The affine `1`-simplex from `A` to `B`. -/
+def segSimplex (A B : Plane) : C(SingularChains.Simplex 1, Plane) :=
+  ⟨fun s => (s 0 : ℝ) • A + (s 1 : ℝ) • B,
+    (((continuous_apply 0).comp continuous_subtype_val).smul continuous_const).add
+      (((continuous_apply 1).comp continuous_subtype_val).smul continuous_const)⟩
+
+/-- The affine triangle with vertices `0`, `A`, `B`. -/
+def fanSimplex (A B : Plane) : C(SingularChains.Simplex 2, Plane) :=
+  ⟨fun s => (s 1 : ℝ) • A + (s 2 : ℝ) • B,
+    (((continuous_apply 1).comp continuous_subtype_val).smul continuous_const).add
+      (((continuous_apply 2).comp continuous_subtype_val).smul continuous_const)⟩
+
+theorem simplex_one_zero (s : SingularChains.Simplex 1) : (s 0 : ℝ) = 1 - s 1 := by
+  have h := stdSimplex.sum_eq_one s
+  rw [Fin.sum_univ_two] at h
+  linarith
+
+theorem fanSimplex_boundary (A B : Plane) :
+    ((singularComplex Plane).d 2 1).hom (simplexChain Plane 2 (fanSimplex A B)) =
+      simplexChain Plane 1 (segSimplex A B) - simplexChain Plane 1 (segSimplex 0 B) +
+        simplexChain Plane 1 (segSimplex 0 A) := by
+  rw [boundary_simplex, Fin.sum_univ_three]
+  have h0 : (fanSimplex A B).comp (simplexFace 1 0) = segSimplex A B := by
+    ext1 s
+    change (simplexFace 1 0 s 1 : ℝ) • A + (simplexFace 1 0 s 2 : ℝ) • B = (s 0 : ℝ) • A + (s 1 : ℝ) • B
+    rw [show (1 : Fin 3) = (0 : Fin 3).succAbove 0 from rfl,
+      show (2 : Fin 3) = (0 : Fin 3).succAbove 1 from rfl,
+      simplexFace_apply_succAbove, simplexFace_apply_succAbove]
+  have h1 : (fanSimplex A B).comp (simplexFace 1 1) = segSimplex 0 B := by
+    ext1 s
+    change (simplexFace 1 1 s 1 : ℝ) • A + (simplexFace 1 1 s 2 : ℝ) • B = (s 0 : ℝ) • 0 + (s 1 : ℝ) • B
+    rw [simplexFace_apply_self, show (2 : Fin 3) = (1 : Fin 3).succAbove 1 from rfl,
+      simplexFace_apply_succAbove]
+    simp
+  have h2 : (fanSimplex A B).comp (simplexFace 1 2) = segSimplex 0 A := by
+    ext1 s
+    change (simplexFace 1 2 s 1 : ℝ) • A + (simplexFace 1 2 s 2 : ℝ) • B = (s 0 : ℝ) • 0 + (s 1 : ℝ) • A
+    rw [simplexFace_apply_self, show (1 : Fin 3) = (2 : Fin 3).succAbove 1 from rfl,
+      simplexFace_apply_succAbove]
+    simp
+  rw [h0, h1, h2]
+  simp [sub_eq_add_neg]
+
+theorem inducedChain_punctured_mem (n : ℕ) (c : Chains ({(0 : Plane)}ᶜ : Set Plane) n) :
+    inducedChain (subtypeInclusion ({(0 : Plane)}ᶜ : Set Plane)) n c ∈
+      supportedChainSubmodule ({(0 : Plane)}ᶜ) n := by
+  refine inducedChain_mem_supported_of_mapsTo _ (A := Set.univ) (fun x _ => x.2) n c ?_
+  rw [supportedChainSubmodule_univ]
+  trivial
+
+/-- The local class of the torus is detected by a lift to the plane near the point. -/
+theorem torusLocal_of_lift {K : Type} [TopologicalSpace K] [T1Space K] (F : C(K, Plane)) (k : K)
+    (x : Plane) (hx : F k = x) {O : Set K} (hO : IsOpen O) (hk : k ∈ O)
+    (hFO : ∀ p ∈ O, F p ∈ halfBox x)
+    (hunique : ∀ p, planeTorusProjection (F p) = planeTorusProjection x → p = k)
+    (a : RelativeHomology K ({k}ᶜ) 2) (hF : Set.MapsTo F ({k}ᶜ) ({x}ᶜ))
+    (hQ : Set.MapsTo (planeTorusProjection.comp F) ({k}ᶜ) ({planeTorusProjection x}ᶜ))
+    (ha : relativeHomologyMap F hF 2 a = planeLocalClass x) :
+    relativeHomologyMap (planeTorusProjection.comp F) hQ 2 a = torusLocalClass x := by
+  subst hx
+  obtain ⟨a', ha'⟩ := (OrientedManifoldCohomology.sheetInclusionMap_bijective hO
+    (⟨k, hk⟩ : O) 2).2 a
+  let f : C(O, halfBox (F k)) :=
+    ⟨fun p => ⟨F p.1, hFO p.1 p.2⟩, (F.continuous.comp continuous_subtype_val).subtype_mk _⟩
+  have hf : Set.MapsTo f ({⟨k, hk⟩}ᶜ) ({⟨F k, mem_halfBox (F k)⟩}ᶜ) := by
+    intro p hp h
+    apply hp
+    rw [Set.mem_singleton_iff] at h ⊢
+    have h' : F p.1 = F k := congrArg Subtype.val h
+    exact Subtype.ext (hunique p.1 (by rw [h']))
+  have hF' : OrientedManifoldCohomology.sheetInclusionMap (halfBox (F k)) ⟨F k, mem_halfBox (F k)⟩ 2
+      (relativeHomologyMap f hf 2 a') = relativeHomologyMap F hF 2 a := by
+    rw [← ha']
+    have hc1 : Set.MapsTo ((subtypeInclusion (halfBox (F k))).comp f)
+        ({⟨k, hk⟩}ᶜ) ({F k}ᶜ) :=
+      (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _).comp hf
+    have hc2 : Set.MapsTo (F.comp (subtypeInclusion O)) ({⟨k, hk⟩}ᶜ) ({F k}ᶜ) :=
+      hF.comp (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _)
+    rw [relativeHomologyMap_comp_apply f (subtypeInclusion _) hf
+        (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _) hc1,
+      relativeHomologyMap_comp_apply (subtypeInclusion _) F
+        (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _) hF hc2]
+    exact LinearMap.congr_fun (relativeHomologyMap_congr (by ext1 p; rfl) hc1 hc2 2) a'
+  have hQ' : relativeHomologyMap
+      (OrientedManifoldCohomology.sheetMap planeTorusProjection (halfBox (F k)))
+      (OrientedManifoldCohomology.sheetMap_mapsTo planeTorusProjection (injOn_halfBox (F k))
+        ⟨F k, mem_halfBox (F k)⟩ rfl) 2 (relativeHomologyMap f hf 2 a') =
+        relativeHomologyMap (planeTorusProjection.comp F) hQ 2 a := by
+    rw [← ha']
+    have hc1 : Set.MapsTo
+        ((OrientedManifoldCohomology.sheetMap planeTorusProjection (halfBox (F k))).comp f)
+        ({⟨k, hk⟩}ᶜ) ({planeTorusProjection (F k)}ᶜ) :=
+      (OrientedManifoldCohomology.sheetMap_mapsTo planeTorusProjection (injOn_halfBox (F k))
+        ⟨F k, mem_halfBox (F k)⟩ rfl).comp hf
+    have hc2 : Set.MapsTo ((planeTorusProjection.comp F).comp (subtypeInclusion O))
+        ({⟨k, hk⟩}ᶜ) ({planeTorusProjection (F k)}ᶜ) :=
+      hQ.comp (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _)
+    rw [relativeHomologyMap_comp_apply f _ hf _ hc1,
+      relativeHomologyMap_comp_apply (subtypeInclusion _) (planeTorusProjection.comp F)
+        (ManifoldOrientation.mapsTo_subtypeInclusion_compl_singleton _) hQ hc2]
+    exact LinearMap.congr_fun (relativeHomologyMap_congr (by ext1 p; rfl) hc1 hc2 2) a'
+  have ht : torusLocalClass (F k) = OrientedManifoldCohomology.sheetLocalMap planeTorusProjection
+      (isOpen_halfBox (F k)) (injOn_halfBox (F k)) ⟨F k, mem_halfBox (F k)⟩ rfl 2
+        (planeLocalClass (F k)) := by
+    rw [torusLocalClass, OrientedManifoldCohomology.coveringLocalEquiv_sheet 2
+      (TopCat.ofHom planeTorusProjection) planeTorusProjection_cover (F k) (isOpen_halfBox (F k))
+      (injOn_halfBox (F k)) (mem_halfBox (F k)), LinearEquiv.apply_symm_apply]
+    exact LinearEquiv.apply_symm_apply _ _
+  rw [ht, ← ha, ← hF', OrientedManifoldCohomology.sheetLocalMap_sheetInclusionMap, hQ']
+
 end SingularHomology.OrientedPolygon
