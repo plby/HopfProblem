@@ -34,14 +34,13 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N06: `ebf09986`, 27 outputs. Focused build: `Build completed successfully (8748 jobs).` All 27 types match; all axioms permitted.
 
+- C3-N49: `N49_BOUNDARY_COMMIT`, 48 outputs. Focused build: `Build completed successfully (8718 jobs).` All 48 types match the amended consumer; all axioms permitted. The two primitive finite-corner sectors are proved.
+
 ## In progress
 
-N03 and N06 are complete against the amended ledger. Fifteen boundaries are now complete.
-N49 is in progress. `N49-PREFIX.md` beside this file preserves the checked
-proof prefix: centered coordinates, reflection normal forms, connectedness,
-exact order, and local open-wedge equality. All 83 prefix declarations have
-permitted axioms. Next: closed wedge, polar form, dihedral angle bound, then
-the two final primitive-sector conclusions. N49 is not a completed boundary.
+N03, N06, and N49 are complete against the amended ledger. Sixteen boundaries
+are now complete. N49's complete proof is in `TriangleGeometry.lean`;
+`N49-PREFIX.md` is a historical checkpoint. No new return is established.
 
 The comprehensive standard, chain, and audit builds pass after correcting this
 seat's two root import positions. Existing GraphAlgebra charged-target closures
@@ -49,7 +48,7 @@ are zero for Shared.Proof.LCP and Hopf. See the receipt for the exact lines.
 
 ## Next
 
-C3-N49, then N07 and the remaining boundaries in ledger order, skipping the
+C3-N07 and the remaining boundaries in ledger order, skipping the
 thirteen previously completed nodes above. Check every definition's explicit binders.
 
 ## Blocked

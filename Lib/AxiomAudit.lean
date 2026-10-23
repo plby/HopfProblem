@@ -12734,3 +12734,102 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.ExactLatticeExtension.translation_linear
 #check @ComplexGeometry.ExactLatticeExtension.translation_shift
 #print axioms ComplexGeometry.ExactLatticeExtension.translation_shift
+
+/-! ## Primitive sectors of a reflected geodesic triangle -/
+
+#check @ComplexGeometry.upperAtlas
+#print axioms ComplexGeometry.upperAtlas
+#check @ComplexGeometry.triangleOrbit
+#print axioms ComplexGeometry.triangleOrbit
+#check @ComplexGeometry.CompactifiedTriangleQuotient
+#print axioms ComplexGeometry.CompactifiedTriangleQuotient
+#check @ComplexGeometry.ReflectedTriangle
+#print axioms ComplexGeometry.ReflectedTriangle
+#check @ComplexGeometry.ReflectedTriangle.mk
+#print axioms ComplexGeometry.ReflectedTriangle.mk
+#check @ComplexGeometry.ReflectedTriangle.orders
+#print axioms ComplexGeometry.ReflectedTriangle.orders
+#check @ComplexGeometry.ReflectedTriangle.chamber
+#print axioms ComplexGeometry.ReflectedTriangle.chamber
+#check @ComplexGeometry.ReflectedTriangle.nonempty
+#print axioms ComplexGeometry.ReflectedTriangle.nonempty
+#check @ComplexGeometry.ReflectedTriangle.reflection
+#print axioms ComplexGeometry.ReflectedTriangle.reflection
+#check @ComplexGeometry.ReflectedTriangle.involution
+#print axioms ComplexGeometry.ReflectedTriangle.involution
+#check @ComplexGeometry.ReflectedTriangle.antiMobius
+#print axioms ComplexGeometry.ReflectedTriangle.antiMobius
+#check @ComplexGeometry.ReflectedTriangle.compactTriangle
+#print axioms ComplexGeometry.ReflectedTriangle.compactTriangle
+#check @ComplexGeometry.ReflectedTriangle.interior
+#print axioms ComplexGeometry.ReflectedTriangle.interior
+#check @ComplexGeometry.ReflectedTriangle.edge_boundary
+#print axioms ComplexGeometry.ReflectedTriangle.edge_boundary
+#check @ComplexGeometry.ReflectedTriangle.p₁
+#print axioms ComplexGeometry.ReflectedTriangle.p₁
+#check @ComplexGeometry.ReflectedTriangle.p₂
+#print axioms ComplexGeometry.ReflectedTriangle.p₂
+#check @ComplexGeometry.ReflectedTriangle.distinct
+#print axioms ComplexGeometry.ReflectedTriangle.distinct
+#check @ComplexGeometry.ReflectedTriangle.first_vertex
+#print axioms ComplexGeometry.ReflectedTriangle.first_vertex
+#check @ComplexGeometry.ReflectedTriangle.second_vertex
+#print axioms ComplexGeometry.ReflectedTriangle.second_vertex
+#check @ComplexGeometry.ReflectedTriangle.no_third_finite_vertex
+#print axioms ComplexGeometry.ReflectedTriangle.no_third_finite_vertex
+#check @ComplexGeometry.ReflectedTriangle.g₁
+#print axioms ComplexGeometry.ReflectedTriangle.g₁
+#check @ComplexGeometry.ReflectedTriangle.g₂
+#print axioms ComplexGeometry.ReflectedTriangle.g₂
+#check @ComplexGeometry.ReflectedTriangle.generators
+#print axioms ComplexGeometry.ReflectedTriangle.generators
+#check @ComplexGeometry.ReflectedTriangle.first_product
+#print axioms ComplexGeometry.ReflectedTriangle.first_product
+#check @ComplexGeometry.ReflectedTriangle.second_product
+#print axioms ComplexGeometry.ReflectedTriangle.second_product
+#check @ComplexGeometry.ReflectedTriangle.first_order
+#print axioms ComplexGeometry.ReflectedTriangle.first_order
+#check @ComplexGeometry.ReflectedTriangle.second_order
+#print axioms ComplexGeometry.ReflectedTriangle.second_order
+#check @ComplexGeometry.ReflectedTriangle.faithful
+#print axioms ComplexGeometry.ReflectedTriangle.faithful
+#check @ComplexGeometry.ReflectedTriangle.proper
+#print axioms ComplexGeometry.ReflectedTriangle.proper
+#check @ComplexGeometry.ReflectedTriangle.holomorphic
+#print axioms ComplexGeometry.ReflectedTriangle.holomorphic
+#check @ComplexGeometry.ReflectedTriangle.cover
+#print axioms ComplexGeometry.ReflectedTriangle.cover
+#check @ComplexGeometry.ReflectedTriangle.same_triangle
+#print axioms ComplexGeometry.ReflectedTriangle.same_triangle
+#check @ComplexGeometry.ReflectedTriangle.across_triangles
+#print axioms ComplexGeometry.ReflectedTriangle.across_triangles
+#check @ComplexGeometry.ReflectedTriangle.first_stabilizer
+#print axioms ComplexGeometry.ReflectedTriangle.first_stabilizer
+#check @ComplexGeometry.ReflectedTriangle.second_stabilizer
+#print axioms ComplexGeometry.ReflectedTriangle.second_stabilizer
+#check @ComplexGeometry.ReflectedTriangle.other_stabilizers
+#print axioms ComplexGeometry.ReflectedTriangle.other_stabilizers
+#check @ComplexGeometry.ReflectedTriangle.cusp
+#print axioms ComplexGeometry.ReflectedTriangle.cusp
+#check @ComplexGeometry.ReflectedTriangle.cusp_holomorphic
+#print axioms ComplexGeometry.ReflectedTriangle.cusp_holomorphic
+#check @ComplexGeometry.ReflectedTriangle.cusp_shift
+#print axioms ComplexGeometry.ReflectedTriangle.cusp_shift
+#check @ComplexGeometry.ReflectedTriangle.height
+#print axioms ComplexGeometry.ReflectedTriangle.height
+#check @ComplexGeometry.ReflectedTriangle.height_positive
+#print axioms ComplexGeometry.ReflectedTriangle.height_positive
+#check @ComplexGeometry.ReflectedTriangle.precisely_invariant
+#print axioms ComplexGeometry.ReflectedTriangle.precisely_invariant
+#check @ComplexGeometry.ReflectedTriangle.strip_left
+#print axioms ComplexGeometry.ReflectedTriangle.strip_left
+#check @ComplexGeometry.ReflectedTriangle.strip
+#print axioms ComplexGeometry.ReflectedTriangle.strip
+#check @ComplexGeometry.triangleCornerCoordinate
+#print axioms ComplexGeometry.triangleCornerCoordinate
+#check @ComplexGeometry.TriangleCornerSector
+#print axioms ComplexGeometry.TriangleCornerSector
+#check @ComplexGeometry.triangle_chamber_avoids_reflections
+#print axioms ComplexGeometry.triangle_chamber_avoids_reflections
+#check @ComplexGeometry.triangle_primitive_sectors
+#print axioms ComplexGeometry.triangle_primitive_sectors

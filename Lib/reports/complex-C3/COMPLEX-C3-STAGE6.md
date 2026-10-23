@@ -3227,3 +3227,122 @@ and the local open-wedge equality. The 83 declarations in the prefix axiom
 probe have only permitted axioms; source and probe exited 0. This does not
 claim the absent `triangle_primitive_sectors` output or a completed boundary.
 The next proof steps are the closed wedge, polar form, and dihedral angle bound.
+
+
+## Actual supplier signatures — N49, resumed seat
+
+`scratch/N49Suppliers.lean` imports the two exact production dependencies and
+checks the four quoted supplier names. It exited 0 against this seat's HEAD
+before the boundary used them. Verbatim current-HEAD types:
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+```
+
+## C3-N49 — Primitive sectors of a reflected triangle
+
+- Commit: N49_BOUNDARY_COMMIT.
+- Destination: `Lib/Analysis/Complex/RiemannMapping/TriangleGeometry.lean`;
+  exact legacy imports, namespaces, and public signatures.
+- P009a is implemented completely. The explicit centered coordinate is a disc
+  homeomorphism; real negative-determinant anti-Möbius formulas fixing the
+  center become unit conjugate-linear maps. The compact-disc interior makes
+  the chamber connected, and the cross-chamber condition excludes all walls.
+  The two incident reflection lines bound a convex local wedge; its relative
+  boundary is empty away from the walls, so it is filled by the chamber.
+  Shrinking excludes the nonincident wall. Limits give the closed wedge,
+  and polar coordinates give its open and closed angular descriptions.
+  Faithfulness transfers exact group order to coordinate rotations.
+  All `2*k` rotational and reflected arcs are disjoint by the recorded
+  same-chamber and cross-chamber conditions; their Haar lengths sum to at
+  most `2*pi`. The product-order lower bound then forces `alpha = pi/k`.
+  Both finite-corner conclusions are proved without any new hypothesis.
+- All 48 public outputs:
+
+```text
+ComplexGeometry.upperAtlas
+ComplexGeometry.triangleOrbit
+ComplexGeometry.CompactifiedTriangleQuotient
+ComplexGeometry.ReflectedTriangle
+ComplexGeometry.ReflectedTriangle.mk
+ComplexGeometry.ReflectedTriangle.orders
+ComplexGeometry.ReflectedTriangle.chamber
+ComplexGeometry.ReflectedTriangle.nonempty
+ComplexGeometry.ReflectedTriangle.reflection
+ComplexGeometry.ReflectedTriangle.involution
+ComplexGeometry.ReflectedTriangle.antiMobius
+ComplexGeometry.ReflectedTriangle.compactTriangle
+ComplexGeometry.ReflectedTriangle.interior
+ComplexGeometry.ReflectedTriangle.edge_boundary
+ComplexGeometry.ReflectedTriangle.p₁
+ComplexGeometry.ReflectedTriangle.p₂
+ComplexGeometry.ReflectedTriangle.distinct
+ComplexGeometry.ReflectedTriangle.first_vertex
+ComplexGeometry.ReflectedTriangle.second_vertex
+ComplexGeometry.ReflectedTriangle.no_third_finite_vertex
+ComplexGeometry.ReflectedTriangle.g₁
+ComplexGeometry.ReflectedTriangle.g₂
+ComplexGeometry.ReflectedTriangle.generators
+ComplexGeometry.ReflectedTriangle.first_product
+ComplexGeometry.ReflectedTriangle.second_product
+ComplexGeometry.ReflectedTriangle.first_order
+ComplexGeometry.ReflectedTriangle.second_order
+ComplexGeometry.ReflectedTriangle.faithful
+ComplexGeometry.ReflectedTriangle.proper
+ComplexGeometry.ReflectedTriangle.holomorphic
+ComplexGeometry.ReflectedTriangle.cover
+ComplexGeometry.ReflectedTriangle.same_triangle
+ComplexGeometry.ReflectedTriangle.across_triangles
+ComplexGeometry.ReflectedTriangle.first_stabilizer
+ComplexGeometry.ReflectedTriangle.second_stabilizer
+ComplexGeometry.ReflectedTriangle.other_stabilizers
+ComplexGeometry.ReflectedTriangle.cusp
+ComplexGeometry.ReflectedTriangle.cusp_holomorphic
+ComplexGeometry.ReflectedTriangle.cusp_shift
+ComplexGeometry.ReflectedTriangle.height
+ComplexGeometry.ReflectedTriangle.height_positive
+ComplexGeometry.ReflectedTriangle.precisely_invariant
+ComplexGeometry.ReflectedTriangle.strip_left
+ComplexGeometry.ReflectedTriangle.strip
+ComplexGeometry.triangleCornerCoordinate
+ComplexGeometry.TriangleCornerSector
+ComplexGeometry.triangle_chamber_avoids_reflections
+ComplexGeometry.triangle_primitive_sectors
+```
+
+- Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleGeometry` — exit 0, `Build completed successfully (8718 jobs).`
+- Separate importing consumer `scratch/N49Axioms.lean` — exit 0.
+- Public-type comparison against the frozen amended consumer:
+  `N49 type comparison: 48 match; 0 mismatches`.
+- Definition binders and the reflected-triangle prelude compared textually
+  with the frozen N49 record. No change to its fields or visibility.
+- Axiom check: all 48 outputs have axiom sets contained in
+  `[propext, Classical.choice, Quot.sound]`; no additional axiom.
+- Registered in `Lib.lean`; all 48 public outputs appended to `Lib/AxiomAudit.lean`.
+- `git diff --check`: exit 0. No forbidden stand-in or new registered hypothesis.
+- The earlier prefix checkpoint `33775508` and `N49-PREFIX.md` are historical;
+  the complete proof now lives in the production destination.
+- No new return. Next boundary: C3-N07, consuming the two primitive sectors.
