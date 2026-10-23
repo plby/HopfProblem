@@ -124,3 +124,15 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 ## Blocked
 
 none.
+
+## Integration review fixes (2026-10-23, fix seat, Claude Opus 5.5, effort low)
+
+Brief `/home/goblin/seats/briefs/fix-integrate-stage6-cf2.md`; review
+`/home/goblin/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 are not this
+seat's). Start head `1b412a69`. One commit per item.
+
+| Item | Status | Commit | Notes |
+|---|---|---|---|
+| 1 F1: four dead private PLC helpers → `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` | pending | | `circleToTorusOne`, `torusOneToCircle`, `circleSupNorm`, `boundaryCircleHomeo` lose `private` |
+| 2 F2: restore the declarations deleted since `1c42e9df` into `Unused/` (coordinator ruling) | pending | | review list plus own name-set diff: also `coordinateProjection_eq_iff` (CollapseEdges), `projection_trans` (CollapsePeriods) |
+| 3 receipt + `Unused/README.md` F7 wording | pending | | |
