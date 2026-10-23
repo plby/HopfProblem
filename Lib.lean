@@ -860,6 +860,7 @@ import Lib.Algebra.ProjectorExchange.Basic
 import Lib.Algebra.ProjectorExchange.UniversalAlgebra
 import Lib.Algebra.ProjectorExchange.Integral
 import Lib.Algebra.ProjectorExchange.Triangle
+import Lib.Algebra.ProjectorExchange.Inverse
 
 /-!
 # Reusable V10 Section 6 library

@@ -27,10 +27,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B13 | N13 | B13 commit (`feat(Lib): integer powers of the peripheral unipotent`) |
 | B14 | N14 | B14 commit (`feat(Lib): exact finite orders of the triangle operators in rank two`) |
 | B15 | N15 | B15 commit (`feat(Lib): infinite peripheral order and the framed nilpotent`) |
+| B16 | N16 | B16 commit (`feat(Lib): triangles and framed triangles`) |
 
 ## Next
 
-B16 (N16): create `Lib/Algebra/ProjectorExchange/Inverse.lean` (NEWMOD=1) with `Triangle`, `triangleNilpotent`, `Framed`, `triangleGUnit`, `triangleJUnit`.
+B17 (N17): `framedBasis` and the recovery-sign theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
 
 ## Blocked / returns
 

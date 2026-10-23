@@ -395,3 +395,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N15 matched (whitespace normalised)
 - axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B16 (N16) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B16 commit (`feat(Lib): triangles and framed triangles`)
+- outputs (11): `Triangle`, `triangleNilpotent`, `Framed`, `triangleGUnit`, `triangleJUnit`, `Triangle.mk`, `Triangle.G`, `Triangle.J`, `Triangle.G_cube`, `Triangle.J_sq`, `Triangle.nilpotent_sq`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N16 matched (whitespace normalised)
+- axioms (outputs and helpers): 11 names; 0 none, 11 within `[propext, Classical.choice, Quot.sound]`
+- module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`

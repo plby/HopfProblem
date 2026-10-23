@@ -12467,3 +12467,28 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.triangleFour_apply_of_mem
 #check @ProjectorExchange.coreNilpotent_range_ker
 #print axioms ProjectorExchange.coreNilpotent_range_ker
+
+/-! ## `Lib.Algebra.ProjectorExchange.Inverse` -/
+
+#check @ProjectorExchange.Triangle
+#print axioms ProjectorExchange.Triangle
+#check @ProjectorExchange.triangleNilpotent
+#print axioms ProjectorExchange.triangleNilpotent
+#check @ProjectorExchange.Framed
+#print axioms ProjectorExchange.Framed
+#check @ProjectorExchange.triangleGUnit
+#print axioms ProjectorExchange.triangleGUnit
+#check @ProjectorExchange.triangleJUnit
+#print axioms ProjectorExchange.triangleJUnit
+#check @ProjectorExchange.Triangle.mk
+#print axioms ProjectorExchange.Triangle.mk
+#check @ProjectorExchange.Triangle.G
+#print axioms ProjectorExchange.Triangle.G
+#check @ProjectorExchange.Triangle.J
+#print axioms ProjectorExchange.Triangle.J
+#check @ProjectorExchange.Triangle.G_cube
+#print axioms ProjectorExchange.Triangle.G_cube
+#check @ProjectorExchange.Triangle.J_sq
+#print axioms ProjectorExchange.Triangle.J_sq
+#check @ProjectorExchange.Triangle.nilpotent_sq
+#print axioms ProjectorExchange.Triangle.nilpotent_sq
