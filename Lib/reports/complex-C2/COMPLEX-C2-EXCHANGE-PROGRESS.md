@@ -137,6 +137,8 @@ one commit per item, in this order:
 2. Finding 2 — stale phrase in the `vectorAtlas_unique` docstring — done (now "with holomorphic fibre
    inclusions and constant sections"; `lake.sh build Lib.Geometry.Complex.PeriodFamily` green)
 3. Finding 7 — archived declaration names in the Unused Shear header — done (`lake.sh build Unused` green)
-4. Finding 3 — archived `shearAtlas_counterexample` text made verbatim to 991a9365 — pending
+4. Finding 3 — archived `shearAtlas_counterexample` text made verbatim to 991a9365 — done (comment-text block,
+   not compiled; now byte-identical to `991a9365:Lib/Geometry/Complex/Examples/Shear.lean` lines
+   121–196, i.e. the `transport_hol` proof; `lake.sh build Unused` green)
 5. Finding 5 — receipt archive table: old `torus_base_change` text redundant — pending
 6. Receipt "Review fixes" paragraph; this section marked complete — pending

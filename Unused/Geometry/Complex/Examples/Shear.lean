@@ -88,18 +88,10 @@ theorem shearAtlas_counterexample :
       fderiv ℝ conjugateShear.symm (conjugateShear p)
         (Complex.I • fderiv ℝ conjugateShear p v) =
       (Complex.I*v.1,Complex.I*v.2+2*Complex.I*conj v.1)) := by
-  obtain ⟨⟨eT, hto, hinv⟩, heT⟩ :=
-    ComplexManifold.transport_biholomorph (E := ℂ × ℂ) (M := ℂ × ℂ) conjugateShear.symm
-  have hfun : (eT : ℂ × ℂ → ℂ × ℂ) = conjugateShear.symm :=
-    congrArg (fun e : (ℂ × ℂ) ≃ₜ (ℂ × ℂ) => (e : ℂ × ℂ → ℂ × ℂ)) heT
-  have hfun' : (eT.symm : ℂ × ℂ → ℂ × ℂ) = conjugateShear :=
-    congrArg (fun e : (ℂ × ℂ) ≃ₜ (ℂ × ℂ) => (e.symm : ℂ × ℂ → ℂ × ℂ)) heT
-  have hDs : Hol (chartedSpaceSelf (ℂ × ℂ)) shearAtlas.charts conjugateShear.symm := by
-    have h : Hol (chartedSpaceSelf (ℂ × ℂ)) shearAtlas.charts eT := hto
-    rwa [hfun] at h
-  have hDf : Hol shearAtlas.charts (chartedSpaceSelf (ℂ × ℂ)) conjugateShear := by
-    have h : Hol shearAtlas.charts (chartedSpaceSelf (ℂ × ℂ)) eT.symm := hinv
-    rwa [hfun'] at h
+  have hT := @transport_hol (ℂ × ℂ) _ _ (ℂ × ℂ) _ (chartedSpaceSelf (ℂ × ℂ)) (ℂ × ℂ) _
+    conjugateShear.symm
+  have hDf : Hol shearAtlas.charts (chartedSpaceSelf (ℂ × ℂ)) conjugateShear := hT.2
+  have hDs : Hol (chartedSpaceSelf (ℂ × ℂ)) shearAtlas.charts conjugateShear.symm := hT.1
   have std : ∀ {f : ℂ × ℂ → ℂ × ℂ}, ContDiff ℂ 1 f →
       Hol (chartedSpaceSelf (ℂ × ℂ)) (chartedSpaceSelf (ℂ × ℂ)) f :=
     fun hf => hf.contMDiff
