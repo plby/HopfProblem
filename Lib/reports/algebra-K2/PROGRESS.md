@@ -59,3 +59,19 @@ receipt).
 ## Blocked / returns
 
 None.
+
+## Review fixes (2026-10-23)
+
+Fix seat (Claude Opus 5.5) for the zero-context review
+`/home/goblin/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES), brief
+`/home/goblin/seats/briefs/fix-stage6-algebra-K2.md`.  One commit per finding; review §6 is not in
+scope (owner decision pending).  Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-K2/`.
+
+| Item | Finding | Status | Commit |
+|---|---|---|---|
+| 1 | F2 — drop `set_option linter.unusedVariables false` on `intertwiner_eq_zsmul` | pending | |
+| 2 | F3 — `ringHomPair`/`mapPair`, `toLinRingHom`, `toMatrixRingHom` defined once | pending | |
+| 3 | F4 — Mathlib originals for `finrank_map_equiv`, `noZeroSMulDivisors`, `zsmul_linearMap_apply`, `pow_mod_of_pow_eq_one` | pending | |
+| 4 | F5 — proof-device helpers `private` | pending | |
+| 5 | F6 — public `orientationSign_reversePair` | pending | |
+| 6 | F1/F7/F8 — receipt notes (permutation witness, diamond recipe, de-facto outputs) | pending | |
