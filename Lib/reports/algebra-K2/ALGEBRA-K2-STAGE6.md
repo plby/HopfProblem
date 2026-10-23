@@ -503,3 +503,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N26 matched (whitespace normalised)
 - axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B27 (N27) — `Lib/Algebra/ProjectorExchange/GroupImage.lean`
+
+- commit: B27 commit (`feat(Lib): the triangle representation of the free product of orders three and four`)
+- outputs (11): `CyclicFactors`, `CoreGroup`, `generatorThree`, `generatorFour`, `peripheralWord`, `triangleRepresentation`, `triangleRepresentation_generators`, `triangleRepresentation_unique`, `triangleRepresentation_orders_det`, `coreGroupEquivCoprod`, `coreGroupEquivCoprod_generators`
+- helpers (public, mathematics-only Lean details): `pow_mod_of_pow_eq_one`, `cyclicHom`, `cyclicHom_generator`, `cyclic_hom_ext`, `threeUnit_pow`, `fourUnit_pow`, `triangleFactorHom`, `coreGroup_hom_ext`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.GroupImage` — exit 0, `Build completed successfully (1908 jobs).`
+- signatures: ledger §2 records of N27 matched (whitespace normalised)
+- axioms (outputs and helpers): 19 names; 1 none, 18 within `[propext, Classical.choice, Quot.sound]`
+- module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`

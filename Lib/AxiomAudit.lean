@@ -12655,3 +12655,44 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.ringHomPair
 #check @ProjectorExchange.toLinRingHom
 #print axioms ProjectorExchange.toLinRingHom
+
+/-! ## `Lib.Algebra.ProjectorExchange.GroupImage` -/
+
+#check @ProjectorExchange.CyclicFactors
+#print axioms ProjectorExchange.CyclicFactors
+#check @ProjectorExchange.CoreGroup
+#print axioms ProjectorExchange.CoreGroup
+#check @ProjectorExchange.generatorThree
+#print axioms ProjectorExchange.generatorThree
+#check @ProjectorExchange.generatorFour
+#print axioms ProjectorExchange.generatorFour
+#check @ProjectorExchange.peripheralWord
+#print axioms ProjectorExchange.peripheralWord
+#check @ProjectorExchange.triangleRepresentation
+#print axioms ProjectorExchange.triangleRepresentation
+#check @ProjectorExchange.triangleRepresentation_generators
+#print axioms ProjectorExchange.triangleRepresentation_generators
+#check @ProjectorExchange.triangleRepresentation_unique
+#print axioms ProjectorExchange.triangleRepresentation_unique
+#check @ProjectorExchange.triangleRepresentation_orders_det
+#print axioms ProjectorExchange.triangleRepresentation_orders_det
+#check @ProjectorExchange.coreGroupEquivCoprod
+#print axioms ProjectorExchange.coreGroupEquivCoprod
+#check @ProjectorExchange.coreGroupEquivCoprod_generators
+#print axioms ProjectorExchange.coreGroupEquivCoprod_generators
+#check @ProjectorExchange.pow_mod_of_pow_eq_one
+#print axioms ProjectorExchange.pow_mod_of_pow_eq_one
+#check @ProjectorExchange.cyclicHom
+#print axioms ProjectorExchange.cyclicHom
+#check @ProjectorExchange.cyclicHom_generator
+#print axioms ProjectorExchange.cyclicHom_generator
+#check @ProjectorExchange.cyclic_hom_ext
+#print axioms ProjectorExchange.cyclic_hom_ext
+#check @ProjectorExchange.threeUnit_pow
+#print axioms ProjectorExchange.threeUnit_pow
+#check @ProjectorExchange.fourUnit_pow
+#print axioms ProjectorExchange.fourUnit_pow
+#check @ProjectorExchange.triangleFactorHom
+#print axioms ProjectorExchange.triangleFactorHom
+#check @ProjectorExchange.coreGroup_hom_ext
+#print axioms ProjectorExchange.coreGroup_hom_ext

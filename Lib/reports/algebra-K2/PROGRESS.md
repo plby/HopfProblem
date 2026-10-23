@@ -38,10 +38,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B24 | N24 | B24 commit (`feat(Lib): intertwiners of projector–exchange pairs in rank two`) |
 | B25 | N25 | B25 commit (`feat(Lib): orientation signs and oriented conjugacy of pairs`) |
 | B26 | N26 | B26 commit (`feat(Lib): both orientation classes of pairs occur`) |
+| B27 | N27 | B27 commit (`feat(Lib): the triangle representation of the free product of orders three and four`) |
 
 ## Next
 
-B27 (N27): create `Lib/Algebra/ProjectorExchange/GroupImage.lean` (NEWMOD=1) with `CyclicFactors`, `CoreGroup` and the representation.
+B28 (N28): `coordinateRepresentation` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/GroupImage.lean`.
 
 ## Blocked / returns
 
