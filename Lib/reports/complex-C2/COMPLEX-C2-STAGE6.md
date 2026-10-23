@@ -393,7 +393,9 @@ Examples/Shear.lean:35, `transport_hol` :44, `holomorphic_local_inverse` Surface
 
 As verbatim source text (they use the old `localFrame` field or reuse a live name; ledger §3
 allows non-compiling archive text): `quotientFrame_exists` PeriodFrame.lean:94, `pair_localFrame`
-TorusFamily.lean:79, old `torus_base_change` BaseChange.lean:51 (3 declarations). Replaced proof
+TorusFamily.lean:79, old `torus_base_change` BaseChange.lean:51 (3 declarations; the old
+`torus_base_change` text is redundant: its statement and proof live on verbatim as
+`pullbackTorus_biholomorphic`, `Lib/Geometry/Complex/BaseChange.lean:192` — the archive is kept). Replaced proof
 and representation blocks kept as text: old `HolomorphicPeriodFamily` structure, old `frameAt`,
 old `kernel_holomorphic` (PeriodFrame), old `normalized_frame_exists` (PeriodChart), old
 `ofQuotientMatrices` (MatrixInput), old `pair` (TorusFamily), old `pullbackFamily` field
