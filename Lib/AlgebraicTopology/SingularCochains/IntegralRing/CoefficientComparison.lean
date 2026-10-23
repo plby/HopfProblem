@@ -412,6 +412,30 @@ def totalCoefficientNormalization (X : TopCat.{0}) : LiftedTotal X ≃ₐ[ℤ] T
 def liftedPullback {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ) : LiftedCoh Y r →ₗ[ℤ] LiftedCoh X r :=
   coefficientPullback f r
 
+/-- The pullback commutes with the normalization of the coefficients. -/
+theorem coefficientNormalization_liftedPullback {X Y : TopCat.{0}} (f : X ⟶ Y) (r : ℕ)
+    (a : Coh Y r) :
+    liftedPullback f r ((coefficientNormalization Y r).symm a) =
+      (coefficientNormalization X r).symm (pullback f r a) := by
+  apply (coefficientNormalization X r).injective
+  rw [LinearEquiv.apply_symm_apply]
+  have := coefficientEquiv_pullback ULift.ringEquiv f r ((coefficientNormalization Y r).symm a)
+  rw [show coefficientEquiv ULift.ringEquiv Y r ((coefficientNormalization Y r).symm a) = a from
+    (coefficientNormalization Y r).apply_symm_apply a] at this
+  exact this
+
+/-- The normalized cup product of normalized integral classes. -/
+theorem coefficientCup_normalization (X : TopCat.{0}) (p q : ℕ) (x : Coh X p) (y : Coh X q) :
+    coefficientCup ULift.ringEquiv X p q ((coefficientNormalization X p).symm x)
+      ((coefficientNormalization X q).symm y) =
+      (coefficientNormalization X (p+q)).symm (cup X p q x y) := by
+  unfold coefficientCup
+  rw [show coefficientEquiv ULift.ringEquiv X p ((coefficientNormalization X p).symm x) = x from
+      (coefficientNormalization X p).apply_symm_apply x,
+    show coefficientEquiv ULift.ringEquiv X q ((coefficientNormalization X q).symm y) = y from
+      (coefficientNormalization X q).apply_symm_apply y]
+  rfl
+
 theorem coefficientNormalization_evaluation (X : TopCat.{0}) (k : ℕ)
     (a : LiftedCoh X (k+1)) (z : Hom X (k+1)) :
     evaluation X (k+1) (coefficientNormalization X (k+1) a) z =

@@ -11825,3 +11825,92 @@ is an evidence command rather than library content.
 #print axioms MappingTorusCohomology.image_vertical
 #check @MappingTorusCohomology.unrolling_injective
 #print axioms MappingTorusCohomology.unrolling_injective
+
+/-! ## `Lib.Topology.Homotopy.InwardPush` (S3-N02, S3-N03) -/
+
+#check @Topology.InwardPush.Corner
+#print axioms Topology.InwardPush.Corner
+#check @Topology.InwardPush.strictInterior
+#print axioms Topology.InwardPush.strictInterior
+#check @Topology.InwardPush.radialCutoff
+#print axioms Topology.InwardPush.radialCutoff
+#check @Topology.InwardPush.cornerVector
+#print axioms Topology.InwardPush.cornerVector
+#check @Topology.InwardPush.radialPush
+#print axioms Topology.InwardPush.radialPush
+#check @Topology.InwardPush.BoundaryChart
+#print axioms Topology.InwardPush.BoundaryChart
+#check @Topology.InwardPush.BoundaryChart.mk
+#print axioms Topology.InwardPush.BoundaryChart.mk
+#check @Topology.InwardPush.BoundaryChart.n
+#print axioms Topology.InwardPush.BoundaryChart.n
+#check @Topology.InwardPush.BoundaryChart.k
+#print axioms Topology.InwardPush.BoundaryChart.k
+#check @Topology.InwardPush.BoundaryChart.k_pos
+#print axioms Topology.InwardPush.BoundaryChart.k_pos
+#check @Topology.InwardPush.BoundaryChart.k_le
+#print axioms Topology.InwardPush.BoundaryChart.k_le
+#check @Topology.InwardPush.BoundaryChart.chart
+#print axioms Topology.InwardPush.BoundaryChart.chart
+#check @Topology.InwardPush.BoundaryChart.interior_iff
+#print axioms Topology.InwardPush.BoundaryChart.interior_iff
+#check @Topology.InwardPush.exists_supported_push
+#print axioms Topology.InwardPush.exists_supported_push
+#check @Topology.InwardPush.composeAt
+#print axioms Topology.InwardPush.composeAt
+#check @Topology.InwardPush.finite_push
+#print axioms Topology.InwardPush.finite_push
+#check @Topology.InwardPush.compact_boundary_push
+#print axioms Topology.InwardPush.compact_boundary_push
+#check @Topology.InwardPush.collared_boundary_push
+#print axioms Topology.InwardPush.collared_boundary_push
+
+/-! ## `Lib.Topology.Homotopy.EquivariantCoveringLift` (S3-N04) -/
+
+#check @IsCoveringMap.liftHomotopy_equivariant
+#print axioms IsCoveringMap.liftHomotopy_equivariant
+
+/-! ## `Lib.Topology.Homotopy.LatticeInterpolation` (S3-N05) -/
+
+#check @ContinuousMap.equivariantDescend
+#print axioms ContinuousMap.equivariantDescend
+#check @ContinuousMap.equivariantDescend_mk
+#print axioms ContinuousMap.equivariantDescend_mk
+#check @ContinuousMap.equalDisplacementHomotopy
+#print axioms ContinuousMap.equalDisplacementHomotopy
+#check @ContinuousMap.equalDisplacementHomotopy_mk
+#print axioms ContinuousMap.equalDisplacementHomotopy_mk
+#check @ContinuousMap.equalDisplacementHomotopic_prod
+#print axioms ContinuousMap.equalDisplacementHomotopic_prod
+
+/-! ## `Lib.LinearAlgebra.FreeModule.SplitSurjection` (S3-N15) -/
+
+#check @LinearMap.bijective_of_surjective_of_equal_free_rank
+#print axioms LinearMap.bijective_of_surjective_of_equal_free_rank
+#check @LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
+#print axioms LinearMap.leftInverse_of_rightInverse_of_equal_free_rank
+
+/-! ## `Lib.RingTheory.GradedAlgebra.Surjectivity` (S3-N19) -/
+
+#check @GradedAlgebra.homogeneous_surjective_of_monomial_span
+#print axioms GradedAlgebra.homogeneous_surjective_of_monomial_span
+#check @GradedAlgebra.homogeneous_bijective_of_surjective
+#print axioms GradedAlgebra.homogeneous_bijective_of_surjective
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing` (S3-N20) -/
+
+#check @SingularIntegralCohomology.unit_pairing_section
+#print axioms SingularIntegralCohomology.unit_pairing_section
+#check @SingularIntegralCohomology.unit_pairing_dual_basis
+#print axioms SingularIntegralCohomology.unit_pairing_dual_basis
+
+/-! ## `Lib.AlgebraicTopology.SingularCochains.TorusExterior` (S3-N21) -/
+
+#check @SingularIntegralCohomology.orderedCup_evaluation_coordinates
+#print axioms SingularIntegralCohomology.orderedCup_evaluation_coordinates
+#check @SingularIntegralCohomology.coefficientCochainEquiv_cupCochain
+#print axioms SingularIntegralCohomology.coefficientCochainEquiv_cupCochain
+#check @SingularIntegralCohomology.coefficientPullback_cup
+#print axioms SingularIntegralCohomology.coefficientPullback_cup
+#check @SingularIntegralCohomology.orderedCup_top_period
+#print axioms SingularIntegralCohomology.orderedCup_top_period

@@ -372,6 +372,8 @@ import Lib.GroupTheory.GeneratingSet
 import Lib.LinearAlgebra.CyclicAverage
 import Lib.LinearAlgebra.FreeModule.Finite.CardQuotient
 import Lib.LinearAlgebra.FreeModule.RankTwoCokernel
+import Lib.LinearAlgebra.FreeModule.SplitSurjection
+import Lib.RingTheory.GradedAlgebra.Surjectivity
 import Lib.LinearAlgebra.SquareZero
 import Lib.LinearAlgebra.ExteriorPower.MinorCoordinates
 import Lib.GroupTheory.SplitExtension
@@ -564,6 +566,8 @@ import Lib.Topology.Covering.QuotientConnectedness
 import Lib.Topology.Covering.Naturality
 import Lib.Topology.Homotopy.QuotientCoveringSpace
 import Lib.Topology.Homotopy.EquivariantCoveringLift
+import Lib.Topology.Homotopy.InwardPush
+import Lib.Topology.Homotopy.LatticeInterpolation
 import Lib.Topology.Homotopy.LocallyContractible
 import Lib.Topology.Homotopy.OpenNullhomotopy
 import Lib.Topology.Homotopy.PuncturedCyclicCover
@@ -730,6 +734,7 @@ import Lib.AlgebraicTopology.SingularCochains.CapProduct.Relative
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.Cup
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.GradedCommutativity
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
+import Lib.AlgebraicTopology.SingularCochains.IntegralRing.UnitPairing
 import Lib.AlgebraicTopology.SingularCochains.CapProduct.CrossEvaluation
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.AlgebraicTopology.SingularCochains.LatticeTorus
