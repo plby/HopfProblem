@@ -150,14 +150,14 @@ private theorem squareMap_apply (x : Fin 2 → unitInterval) :
 
 
 /-- Two nonzero vectors of `ℂ²` span the same line exactly when their minor vanishes. -/
-private theorem mk_eq_mk_iff_minor {v w : Fin 2 → ℂ} (hv : v ≠ 0) (hw : w ≠ 0) :
+theorem mk_eq_mk_iff_minor {v w : Fin 2 → ℂ} (hv : v ≠ 0) (hw : w ≠ 0) :
     (Projectivization.mk ℂ v hv : Line) = Projectivization.mk ℂ w hw ↔ v 0 * w 1 = v 1 * w 0 := by
   rw [_root_.Geometry.Toric.A2.projMk_eq_projMk_iff (n := 1)]
   refine ⟨fun h => h 0 1, fun h i j => ?_⟩
   fin_cases i <;> fin_cases j <;> simp [h]
 
 /-- The square map sends the boundary of the square to `[1 : 0]`. -/
-private theorem squareMap_boundary (x : Fin 2 → unitInterval) (hx : x ∈ Cube.boundary (Fin 2)) :
+theorem squareMap_boundary (x : Fin 2 → unitInterval) (hx : x ∈ Cube.boundary (Fin 2)) :
     squareMap x = infinityPole :=
   _root_.Geometry.Toric.A2.squareProjectiveLine_boundary x hx
 

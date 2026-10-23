@@ -1,4 +1,9 @@
+import Unused.AlgebraicTopology.SingularCochains.RelativeCup
+import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
+import Unused.Center.Native.CuspFibre.CollapseEdges
+import Unused.Center.Native.CuspFibre.CollapsePeriods
+import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
@@ -21,8 +26,17 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 ## Modules
 
 * `Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`: the dead lemmas of
-  `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder` (receipt
+  `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`, and its declarations deleted
+  after the CF2 packet, restored (receipt
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
+* `Unused.AlgebraicTopology.SingularCochains.RelativeCup`: a deleted duplicate instance of
+  `Lib.AlgebraicTopology.SingularCochains.RelativeCup`, restored (receipt
+  `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
+* `Unused.AlgebraicTopology.SingularHomology.OrientedPolygon`: a deleted duplicate instance of
+  `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, restored (same receipt).
+* `Unused.Center.Native.CuspFibre.CollapseEdges`, `Unused.Center.Native.CuspFibre.CollapsePeriods`,
+  `Unused.Center.Native.CuspFibre.CollapseSeparation`: deleted helpers of the CF2 collapse files,
+  restored (same receipt).
 * `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
   that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
   CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
