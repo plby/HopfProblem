@@ -2055,8 +2055,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.specializationIso_eq_pullback
 #check @Geometry.Toric.A2.specialization_dual_matrix
 #print axioms Geometry.Toric.A2.specialization_dual_matrix
-#check @Center.Native.CuspFibre.NativeCollapseFormula
-#print axioms Center.Native.CuspFibre.NativeCollapseFormula
 #check @Center.Native.CuspFibre.nativeDegreeTwoCollapse
 #print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse
 #check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_map

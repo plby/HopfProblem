@@ -65,7 +65,8 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   "Cleanup moves (2026-10-23)").
 * `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
   that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
-  CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
+  CF2 declarations of the same names, and that hypothesis `NativeCollapseFormula` (receipt
+  `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of

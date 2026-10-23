@@ -386,9 +386,6 @@ end Geometry.Toric.A2
 namespace Center.Native.CuspFibre
 open _root_.Center.Native.CuspFibre
 
-/-- The collapse formula for the model of the native central fibre. -/
-abbrev NativeCollapseFormula : Prop := letI := nativeModelHypotheses; Geometry.Toric.A2.CollapseFormula
-
 private theorem monodromy_eq (b : Fin 5) :
     (Geometry.Toric.A2.monodromy b : Matrix (Fin (exteriorRank b)) (Fin (exteriorRank b)) ℤ) =
       monodromy b := by
