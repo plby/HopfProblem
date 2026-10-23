@@ -2286,7 +2286,7 @@ ComplexGeometry.Atlas : (E : Type u_2) →
 
 ## C3-N36 — countable smooth fans
 
-Commit: this boundary commit (SHA recorded in the following progress update).
+Commit: `f97ff1cb`.
 
 All 46 frozen outputs are implemented:
 
@@ -2437,6 +2437,191 @@ ComplexGeometry.Atlas : (E : Type u_2) →
 @ComplexManifold.open_inclusion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
   {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
   (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 Subtype.val
+```
+
+</details>
+
+## C3-N43 — real-period inverse scope return
+
+**Stage 5 RETURN: C3-N43**, at `ComplexGeometry.realPeriodEquiv`, before the dependent real-section definitions. The frozen definition elaborates without any finite-dimensionality binder, while `realPeriodEquiv_apply` has all three finite-dimensionality binders. The finite-dimensional inverse construction checks, but its public type necessarily includes `[FiniteDimensional ℝ V]`; that is a material change to the frozen definition and propagates to `holomorphicRealSection` and `realGaugeDelta`. The statement has not been strengthened locally.
+
+Verbatim certified frozen types (the recertification namespace prefix removed):
+
+```text
+ComplexGeometry.realPeriodEquiv.{uV, uW, uF} {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (R : ComplexGeometry.RealForm V W) (L : W →L[ℂ] F) (hL : Function.Bijective (⇑L ∘ ⇑R.embed)) : V ≃L[ℝ] F
+ComplexGeometry.realPeriodEquiv_apply.{uV, uW, uF} {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W] {F : Type uF}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F] (R : ComplexGeometry.RealForm V W)
+  (L : W →L[ℂ] F) (hL : Function.Bijective (⇑L ∘ ⇑R.embed)) (v : V) :
+  (ComplexGeometry.realPeriodEquiv R L hL) v = L (R.embed v)
+```
+
+The checked candidate construction and its actual type make the extra binder explicit; this candidate was not registered or landed:
+
+```lean
+def realPeriodEquiv (R : ComplexGeometry.RealForm V W) (L : W →L[ℂ] F)
+    (hL : Function.Bijective (L ∘ R.embed)) : V ≃L[ℝ] F :=
+  (LinearEquiv.ofBijective ((L.restrictScalars ℝ).comp R.embed).toLinearMap hL).toContinuousLinearEquiv
+```
+
+```text
+@N43Candidate.realPeriodEquiv : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      [FiniteDimensional ℝ V] →
+        {W : Type u_2} →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : NormedSpace ℂ W] →
+              {F : Type u_3} →
+                [inst_5 : NormedAddCommGroup F] →
+                  [inst_6 : NormedSpace ℂ F] →
+                    (R : ComplexGeometry.RealForm V W) →
+                      (L : W →L[ℂ] F) → Function.Bijective (⇑L ∘ ⇑R.embed) → V ≃L[ℝ] F
+'N43Candidate.realPeriodEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+If the unrestricted frozen definition is intended, return the mathematical statement to **Stages 1–3** as well. A continuous real-linear bijection need not have continuous inverse. Concretely, take an infinite-dimensional complex Banach space `F` and a discontinuous complex-linear functional `φ`. Give its underlying vector space the stronger norm `‖x‖ + |φ x|`, obtaining a normed complex space `V₀`, and take `V` to be its underlying real normed space. The identity `V → F` is continuous and bijective, but `V` is incomplete: choose `xₙ → 0` in `F` with `φ(xₙ)=1`; this sequence is Cauchy in the stronger norm and cannot converge there. There is therefore no continuous real-linear equivalence of `V` with the complete space `F`, even one unrelated to this identity. Let `W = V₀ × conjugate(V₀)` with the standard real form `v ↦ (v, conjugate v)` and let `L` project to the first coordinate followed by the bounded identity into `F`. This supplies exactly the unrestricted `RealForm` and bijectivity inputs of the frozen definition while its conclusion remains impossible.
+
+Stage 5 must bind the intended finite-dimensional context explicitly in the definition and dependent definitions, and re-certify the consumers. C3-N45 and C3-N46 additionally depend on this return; both were already blocked by earlier returns. No further independent boundary remains. No production `RealGauge.lean` is retained and no N43 module or audit registration is added.
+
+The independent first theorem `real_affine_gauge_sections` was checked with the exact frozen type, exit 0, and axioms `[propext, Classical.choice, Quot.sound]`. It is preserved below for recovery after the boundary is repaired, without splitting the frozen commit boundary.
+
+<details>
+<summary>Checked independent affine-section proof</summary>
+
+```lean
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.Geometry.Complex.PeriodPlane.Graph
+import Lib.Geometry.Complex.Cusp.AffineGauge
+import Lib.Topology.MappingTorus.TranslationDefect
+
+/-! # Real sections of an affine period gauge -/
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace ComplexGeometry
+universe u v w
+section
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+variable {J : Type w} [TopologicalSpace J]
+theorem real_affine_gauge_sections (M : E ≃L[ℝ] E) (d : E)
+    (P : ℝ → J → E ≃L[ℝ] F) (k : ℝ → E) (A : ℝ → J → F)
+    (hP : ∀ θ r x, P (θ+1) r (M x) = P θ r x)
+    (hk : ∀ θ, k (θ+1) = M (k θ) + d)
+    (hA : ∀ θ r, A (θ+1) r = A θ r + P (θ+1) r d)
+    (hPc : Continuous (fun p : ℝ × J => (P p.1 p.2).toContinuousLinearMap))
+    (hAc : Continuous (fun p : ℝ × J => A p.1 p.2)) (hkc : Continuous k) :
+    (∀ θ r, (P (θ+1) r).symm (A (θ+1) r) = M ((P θ r).symm (A θ r)) + d) ∧
+    (∀ θ r, ((P (θ+1) r).symm (A (θ+1) r) - k (θ+1)) -
+      M ((P θ r).symm (A θ r) - k θ) = 0) ∧
+    Continuous (fun p : ℝ × J => (P p.1 p.2).symm (A p.1 p.2) - k p.1) := by
+  have hsection (θ : ℝ) (r : J) :
+      (P (θ+1) r).symm (A (θ+1) r) = M ((P θ r).symm (A θ r)) + d := by
+    apply (P (θ+1) r).injective
+    rw [map_add,ContinuousLinearEquiv.apply_symm_apply,hP,ContinuousLinearEquiv.apply_symm_apply,hA]
+  refine ⟨hsection,?_,?_⟩
+  · intro θ r
+    rw [hsection,hk,map_sub]
+    abel
+  · letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have hi : Continuous (fun p : ℝ × J => (P p.1 p.2).symm.toContinuousLinearMap) := by
+      apply continuous_iff_continuousAt.mpr
+      intro p
+      have hinv : ContinuousAt
+          (ContinuousLinearMap.inverse : (E →L[ℝ] F) → (F →L[ℝ] E))
+          (P p.1 p.2).toContinuousLinearMap :=
+        (contDiffAt_map_inverse (𝕜 := ℝ) (n := 1) (P p.1 p.2)).continuousAt
+      have hh : ContinuousAt (fun q : ℝ × J =>
+          ContinuousLinearMap.inverse (P q.1 q.2).toContinuousLinearMap) p :=
+        hinv.comp (f := fun q : ℝ × J => (P q.1 q.2).toContinuousLinearMap) hPc.continuousAt
+      simpa only [ContinuousLinearMap.inverse_equiv] using hh
+    exact (hi.clm_apply hAc).sub (hkc.comp continuous_fst)
+end
+end ComplexGeometry
+
+end
+```
+
+</details>
+
+### Actual supplier signatures — N43 extension
+
+The actual suppliers, including `RealForm`, `RealForm.embed`, and `complexify`, resolve at HEAD through the frozen imports. The mismatch is in N43's own definition scope, not its supplier. This probe exited 0.
+
+<details>
+<summary>Verbatim current-HEAD supplier types</summary>
+
+```text
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.complexify : {V : Type u_2} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup V'] →
+                [inst_5 : NormedSpace ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup W'] →
+                      [inst_7 : NormedSpace ℂ W'] →
+                        ComplexGeometry.RealForm V W → ComplexGeometry.RealForm V' W' → (V →L[ℝ] V') → W →L[ℂ] W'
+@ComplexGeometry.complexify_embed : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
+@ComplexGeometry.complexify_apply : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (w : W), (ComplexGeometry.complexify R R' A) w = R'.embed (A (R.re w)) + Complex.I • R'.embed (A (R.im w))
+@ComplexGeometry.RealForm.decompose : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (w : W), self.embed (self.re w) + Complex.I • self.embed (self.im w) = w
+@ComplexGeometry.RealForm.re_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.re (self.embed v) = v
+@ComplexGeometry.RealForm.im_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.im (self.embed v) = 0
+@ComplexGeometry.affineCuspPolynomial : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → E → ℂ → E
+@ComplexGeometry.affineCuspPolynomial_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (s : ℂ),
+      ComplexGeometry.affineCuspPolynomial N d (s + 1) =
+        ComplexGeometry.affineCuspPolynomial N d s + N (ComplexGeometry.affineCuspPolynomial N d s) + d
+@ComplexGeometry.affineCuspPolynomial_holomorphic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] (N : E →L[ℂ] E) (d : E), Differentiable ℂ (ComplexGeometry.affineCuspPolynomial N d)
+@ComplexGeometry.affineCuspGauge_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (P : ℂ → E →L[ℂ] F),
+      (∀ (s : ℂ) (x : E), (P (s + 1)) (x + N x) = (P s) x) →
+        ∀ (s : ℂ) (x : E),
+          (P (s + 1)) (x + N x + d) - (P (s + 1)) (ComplexGeometry.affineCuspPolynomial N d (s + 1)) =
+            (P s) x - (P s) (ComplexGeometry.affineCuspPolynomial N d s)
 ```
 
 </details>
