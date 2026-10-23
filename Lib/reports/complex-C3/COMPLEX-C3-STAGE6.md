@@ -2443,6 +2443,8 @@ ComplexGeometry.Atlas : (E : Type u_2) →
 
 ## C3-N43 — real-period inverse scope return
 
+Return receipt commit: `a273fe0a`.
+
 **Stage 5 RETURN: C3-N43**, at `ComplexGeometry.realPeriodEquiv`, before the dependent real-section definitions. The frozen definition elaborates without any finite-dimensionality binder, while `realPeriodEquiv_apply` has all three finite-dimensionality binders. The finite-dimensional inverse construction checks, but its public type necessarily includes `[FiniteDimensional ℝ V]`; that is a material change to the frozen definition and propagates to `holomorphicRealSection` and `realGaugeDelta`. The statement has not been strengthened locally.
 
 Verbatim certified frozen types (the recertification namespace prefix removed):
@@ -2625,3 +2627,67 @@ ComplexGeometry.RealForm : (V : Type u_1) →
 ```
 
 </details>
+
+## Final resumed checks — 2026-10-23
+
+Model: GPT-6 (Codex), effort **xhigh**. All 48 nodes are accounted for: 13 complete (four preserved and nine resumed), four direct returns, and 31 dependent blocked nodes. No independent unfinished boundary remains.
+
+| Completed node | Commit | Public outputs |
+| --- | --- | ---: |
+| C3-N01 | `cd3cdeaf` | 30 |
+| C3-N02 | `76f1c5f9` | 14 |
+| C3-N04 | `d1c12ef1` | 5 |
+| C3-N05 | `6a8c79a3` | 8 |
+| C3-N10 (preserved) | `41b9cdea` | 5 |
+| C3-N12 | `e4a31758` | 21 |
+| C3-N13 | `359b53f3` | 30 |
+| C3-N24 (preserved) | `b6f35046` | 1 |
+| C3-N25 (preserved) | `4b4117e0` | 1 |
+| C3-N32 | `738041c1` | 21 |
+| C3-N34 | `23ccb1b9` | 39 |
+| C3-N36 | `f97ff1cb` | 46 |
+| C3-N42 (preserved) | `ddc83f30` | 34 |
+
+Direct return receipts: C3-N03 `11e9e78d` (Stage 5), C3-N06 `6900128d` (Stage 5), C3-N07 `1333535a` (Stages 1–3 source decomposition), C3-N43 `a273fe0a` (Stage 5). The type returns also describe mathematical obstructions if their unrestricted definitions were intended. The exact blocked-node list is in `PROGRESS.md`.
+
+The first comprehensive build exposed a missing direct `Center.Native.Complex.GraphAlgebra` import in `Center/Proof/AxiomAudit.lean`. That audit imports its modules individually, so the root `Center.lean` registration alone did not expose N13 there. The import was added without changing any proof or public type, and the complete main gate was rerun successfully.
+
+All Lake commands below used the guarded seat wrapper and the required environment:
+
+```text
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9913 jobs).
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9635 jobs).
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9879 jobs).
+
+python3 scripts/lib_stock_census.py --check
+stock declarations under Hopf/: 38
+ratchet PASS: 38 <= baseline 1648
+
+Lib import isolation: PASS (0 matches)
+Shared import isolation: PASS (0 matches)
+Center import isolation: PASS (0 matches)
+```
+
+The isolation checks range over `*.lean` source files. The audit logs contain 8,128 permitted axiom lists for the library/shared/S6/W4W1 gate and 786 permitted lists for the final Center audit run; zero lists contain an axiom outside `[propext, Classical.choice, Quot.sound]`. All 214 resumed public outputs separately matched the amended importing consumer. The chain reports only the sanctioned pre-existing `Challenge.lean` placeholder warning; that file is unchanged.
+
+### Native-only closure
+
+The completed CHARGED output is `Center.Native.Complex.native_hermitian_signature` in `Center.Native.Complex.GraphAlgebra`. Its actual dependency closure was checked twice:
+
+```text
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Shared.Proof.LCP
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Hopf
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
+```
+
+The requested full `Center.Native.Complex.PeriodPlane` / `constructedPeriodInput` closure cannot be run: that module and output are absent because the construction is blocked by the recorded returns (in particular N06 through N14/N17/N26/N27). No unknown constant was supplied to the closure script, and no zero count is claimed for the unimplemented period plane.
+
+The coordinator must repair and re-freeze the returned interfaces/source decomposition before a fresh implementation seat resumes them. The checked prefixes in this receipt survive independently of scratch files. The ledger, supplier files, registered hypotheses, frozen proof trees and other lanes are unchanged. No push or merge was performed.
