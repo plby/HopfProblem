@@ -86,8 +86,12 @@ theorem commute_pair_eq_zsmul {E : Type v} [AddCommGroup E] [Module ℤ E]
   rw [map_zsmul, LinearMap.toMatrix_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp <;> linarith
 
-/-- An integer multiple of an integral linear map is applied pointwise. -/
-theorem zsmul_linearMap_apply {M : Type v} {N : Type w} [AddCommGroup M] [Module ℤ M]
+/-- An integer multiple of an integral linear map is applied pointwise.  This is
+`LinearMap.smul_apply` for the additive-group integer multiplication `ZSMul.toSMul` on
+`M →ₗ[ℤ] N`, which is what `k • f` elaborates to here (the module scalar multiplication on the
+linear maps is a different, propositionally equal instance, so the Mathlib lemma does not
+rewrite). -/
+private theorem zsmul_linearMap_apply {M : Type v} {N : Type w} [AddCommGroup M] [Module ℤ M]
     [AddCommGroup N] [Module ℤ N] (k : ℤ) (f : M →ₗ[ℤ] N) (x : M) : (k • f) x = k • f x := rfl
 
 /-- Integer multiples of a nonzero vector of a free integral module are distinct. -/

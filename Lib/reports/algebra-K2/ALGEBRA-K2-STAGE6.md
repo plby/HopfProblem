@@ -728,3 +728,12 @@ amendment candidate of P018a).
   (replaced by `pair_relations_of_injective`/`mapPair`), `toLinRingHom` (replaced by
   `toMatrixRingHom` + `pair_relations_of_injective`).  Their four probe lines in
   `Lib/AxiomAudit.lean` (added on this branch) are removed with them.
+
+### F4 — Mathlib originals
+
+- Conjugacy.lean `zsmul_linearMap_apply`: NOT replaceable.  In the recorded context
+  `[AddCommGroup M] [Module ℤ M]`, `k • f` for `f : M →ₗ[ℤ] N` elaborates with the group integer
+  multiplication `ZSMul.toSMul` of the linear maps, not `LinearMap.instSMul`, so
+  `LinearMap.smul_apply` does not rewrite (tried: `exact?` and `simp` fail; replacing it in the
+  five uses breaks them).  Kept as a `private` theorem whose docstring names the Mathlib twin; its
+  probe lines in `Lib/AxiomAudit.lean` are removed (a private name cannot be probed from there).
