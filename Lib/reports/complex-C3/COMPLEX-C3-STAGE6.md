@@ -887,7 +887,7 @@ ComplexGeometry.originalGraphCoordinate_smooth
 
 ## C3-N02 — Holomorphic action hypotheses
 
-- Commit: this boundary commit; the SHA is recorded in the following progress update.
+- Commit: `76f1c5f9`.
 - Destination: `Lib/Geometry/Complex/Affine/ConstantAction.lean`, with the recorded import and declaration context.
 - All 14 public outputs:
 
@@ -915,3 +915,131 @@ ComplexGeometry.ConstantAffineAction.base_holomorphic
 - Importing probe `N02Axioms.lean` — exit 0; all 14 axiom reports are within `[propext, Classical.choice, Quot.sound]`.
 - Exact public types: 14/14 match the amended importing-consumer transcript; 0 mismatches.
 - The recorded class-valued action definition retains its semireducibility warning. No return or new hypothesis.
+
+## C3-N03 — RETURN: separation assumptions of the associated atlas
+
+**Stage 5 return, C3-N03**, at `ComplexGeometry.flatAssociatedAtlas`; no boundary commit or public output is claimed. The frozen definition's elaborated type omits `[T2Space B]`, `[LocallyCompactSpace B]`, `[SecondCountableTopology B]`, `[ContinuousConstSMul G B]` and the finite-dimensionality instances that surround it in the section. Only its two explicit action hypotheses survive. This is visible in the amended importing-consumer transcript (`C3_Recert.log`, lines 1285–1289):
+
+```lean
+ComplexGeometry.flatAssociatedAtlas.{uB, uE, uW, uG}
+    {B : Type uB} [TopologicalSpace B] {E : Type uE}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    {a : ComplexGeometry.Atlas E B} {G : Type uG} [Group G] [MulAction G B]
+    (D : ComplexGeometry.FlatLinearData a W G)
+    [IsCancelSMul G B] [ProperlyDiscontinuousSMul G B] :
+    ComplexGeometry.Atlas (E × W) (ComplexGeometry.FlatAssociated D)
+```
+
+The recorded supplier `free_quotient_topology` requires the separation and local-compactness assumptions. An implementation using it captures additional binders and does not inhabit the frozen public type. `flatLocalChart` has the same binder omission (consumer lines 1326–1330). The earlier N01 coordinate construction could be made independent of its omitted finite-dimensionality premise; the separation issue here cannot be resolved by that coordinate argument.
+
+**Mathematical escalation to Stage 1–3 if the unrestricted atlas type is intended:** a non-Hausdorff complex surface obtained by doubling the origin of ℂ² admits the free holomorphic involution that interchanges the two origins and sends each nonzero vector to its negative. The finite group satisfies the compact-transporter condition. With zero fibre, its associated quotient is ℂ²/{±1}, whose cone point is not a real four-manifold (its link is ℝP³, with nonzero torsion local homology). Hence a general atlas of the displayed model cannot be inferred without a separation condition. This is a mathematical obstruction, not a Lean proof of the counterexample. P004a/P005 expressly work with Hausdorff manifolds. Stage 5 must preserve those assumptions in the actual constructor type before Stage 6 resumes this boundary.
+
+No replacement signature, assumption, or partial public module is committed. The attempted elementary action/quotient prefix is preserved only as `scratch/N03-partial.lean`; it is not registered or a completed boundary. The frozen ledger and all suppliers are unchanged.
+
+N03 supplier probe: `scratch/N03Suppliers.lean` — exit 0. All quoted names resolve, including the unchanged C2 N07 quotient contract. The current-HEAD signatures are:
+
+<details><summary>N03 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexGeometry.free_quotient_topology : ∀ {G : Type u_1} [inst : Group G] {M : Type u_2} [inst_1 : TopologicalSpace M]
+  [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M] [inst_5 : MulAction G M] [ContinuousConstSMul G M]
+  [IsCancelSMul G M] [ProperlyDiscontinuousSMul G M],
+  IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G M)) G ∧
+    T2Space (MulAction.orbitRel.Quotient G M) ∧ SecondCountableTopology (MulAction.orbitRel.Quotient G M)
+@ComplexGeometry.quotient_hol_iff : ∀ {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) {F : Type u_6}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℂ F] {Y : Type u_4} [inst_8 : TopologicalSpace Y]
+  (b : ComplexGeometry.Atlas F Y) (f : Q → Y),
+  ComplexGeometry.Hol (ComplexGeometry.quotientAtlas a hq hG).charts b.charts f ↔
+    ComplexGeometry.Hol a.charts b.charts (f ∘ q)
+@ComplexGeometry.quotient_locally_biholomorphic : ∀ {E : Type u_4} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q]
+  {G : Type u_3} [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.quotientAtlas a hq hG).charts q ∧
+    ∀ (x : M),
+      ComplexGeometry.HolOn (ComplexGeometry.quotientAtlas a hq hG).charts a.charts
+        (↑(CoveringQuotient.localInverse hq x)) (CoveringQuotient.localInverse hq x).source
+@ComplexGeometry.quotientAtlas_charts : ∀ {E : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  (ComplexGeometry.quotientAtlas a hq hG).charts = CoveringQuotient.chartedSpace hq
+@ComplexManifold.holomorphic_lift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {Q : Type u_4} [inst_7 : TopologicalSpace Q]
+  {G : Type u_5} [inst_8 : Group G] [inst_9 : MulAction G M] {Z : Type u_6} [inst_10 : TopologicalSpace Z]
+  [inst_11 : ChartedSpace F Z] {q : M → Q} (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (f : Z → M),
+      Continuous f →
+        ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (q ∘ f) →
+          ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f
+@ComplexManifold.holomorphic_descent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {Q : Type u_4} [inst_7 : TopologicalSpace Q]
+  {G : Type u_5} [inst_8 : Group G] [inst_9 : MulAction G M] {Z : Type u_6} [inst_10 : TopologicalSpace Z]
+  [inst_11 : ChartedSpace F Z] {q : M → Q} (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (f : M → Z),
+      ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f →
+        (∀ (g : G) (x : M), f (g • x) = f x) →
+          ∃! Φ, ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 Φ ∧ ∀ (x : M), Φ (q x) = f x
+@eventuallyEq_of_localHomeomorph_comp_eq : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {q : X → Y},
+  IsLocalHomeomorph q →
+    ∀ {f g : Z → X} {z : Z},
+      ContinuousAt f z → ContinuousAt g z → f z = g z → (∀ᶠ (w : Z) in nhds z, q (f w) = q (g w)) → f =ᶠ[nhds z] g
+@CoveringQuotient.project_localInverse : ∀ {M : Type u_1} {Q : Type u_2} {G : Type u_3} [inst : TopologicalSpace M]
+  [inst_1 : TopologicalSpace Q] [inst_2 : Group G] [inst_3 : MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+  (x : M) {y : Q}, y ∈ (CoveringQuotient.localInverse hq x).source → q (↑(CoveringQuotient.localInverse hq x) y) = y
+@CoveringQuotient.localInverse_symm : ∀ {M : Type u_1} {Q : Type u_2} {G : Type u_3} [inst : TopologicalSpace M]
+  [inst_1 : TopologicalSpace Q] [inst_2 : Group G] [inst_3 : MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+  (x : M), ↑(CoveringQuotient.localInverse hq x).symm = q
+```
+
+</details>
+
+Dependent boundaries stopped by this return: C3-N31, C3-N35, C3-N38, C3-N39, C3-N40, C3-N41, C3-N45, C3-N46, C3-N47, C3-N48. Continue at independent C3-N04.
