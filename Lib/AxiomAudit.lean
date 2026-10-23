@@ -12211,3 +12211,26 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
 #check @Geometry.Toric.A2.angularIncl_topClass_coordinates
 #print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
+
+/-! ## `Lib.Algebra.ProjectorExchange.Basic` -/
+
+#check @ProjectorExchange.Pair
+#print axioms ProjectorExchange.Pair
+#check @ProjectorExchange.complement
+#print axioms ProjectorExchange.complement
+#check @ProjectorExchange.Primitive
+#print axioms ProjectorExchange.Primitive
+#check @ProjectorExchange.IntegralOrientation
+#print axioms ProjectorExchange.IntegralOrientation
+#check @ProjectorExchange.Pair.mk
+#print axioms ProjectorExchange.Pair.mk
+#check @ProjectorExchange.Pair.P
+#print axioms ProjectorExchange.Pair.P
+#check @ProjectorExchange.Pair.F
+#print axioms ProjectorExchange.Pair.F
+#check @ProjectorExchange.Pair.P_sq
+#print axioms ProjectorExchange.Pair.P_sq
+#check @ProjectorExchange.Pair.F_sq
+#print axioms ProjectorExchange.Pair.F_sq
+#check @ProjectorExchange.Pair.exchange
+#print axioms ProjectorExchange.Pair.exchange

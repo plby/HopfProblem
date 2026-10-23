@@ -1,0 +1,258 @@
+# Projector–exchange core (K2): Stage-6 receipt
+
+Model: Claude Opus 5.5 (claude-opus-5-5), reasoning effort as configured by the seat (high).
+
+## Contract
+
+- Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md`, SHA-256 verified
+  before editing: `16f34c35d58f0f896d0c82b554a4273187fd9c2277403e01646967993dfad931` (equals the
+  reviewed hash).
+- Branch `seat/stage6-algebra-K2`, starting HEAD verified before editing:
+  `304a1391c1f813eb9ed630699f5f8b620fae007e` (center/native).
+- Active packet N01–N37 (FREE), boundaries B01–B36.  N38–N46 are out of scope (K4) and are not
+  implemented; `Center/Native/Algebra/ProjectorExchangeCore.lean` is not created.
+- Signature check: every ledger §2 signature of an implemented node is matched, whitespace
+  normalised, as the prefix of the implemented declaration (script run per boundary).
+- Axiom check: `#print axioms` of every public output of the boundary, each within
+  `[propext, Classical.choice, Quot.sound]`; the probes are appended to `Lib/AxiomAudit.lean`.
+
+## Actual supplier signatures
+
+All suppliers are Mathlib declarations.  `lake-manifest.json` and `lean-toolchain` are unchanged
+between the frozen HEAD `e001c3bc` and this HEAD `304a1391`, so the pinned Mathlib is the same.
+The `#check` of every external API named in the ledger's dependencies (the 108 names of the
+ledger's aggregate check) was run against this HEAD with the 23-module import union: exit 0, no
+error; the output follows verbatim.
+
+```text
+AlgHom.range.{u, v, w} {R : Type u} {A : Type v} {B : Type w} [CommSemiring R] [Semiring A] [Algebra R A] [Semiring B]
+  [Algebra R B] (φ : A →ₐ[R] B) : Subalgebra R B
+Algebra.adjoin.{u, v} (R : Type u) {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (s : Set A) : Subalgebra R A
+Algebra.adjoin_le.{uR, uA} {R : Type uR} {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A}
+  {S : Subalgebra R A} (H : s ⊆ ↑S) : Algebra.adjoin R s ≤ S
+Equiv.apply_symm_apply.{u, v} {α : Sort u} {β : Sort v} (e : α ≃ β) (x : β) : e (e.symm x) = x
+Equiv.mk.{u_1, u_2} {α : Sort u_1} {β : Sort u_2} (toFun : α → β) (invFun : β → α)
+  (left_inv : Function.LeftInverse invFun toFun := by intro;
+    first
+    | rfl
+    | ext <;> rfl)
+  (right_inv : Function.RightInverse invFun toFun := by intro;
+    first
+    | rfl
+    | ext <;> rfl) :
+  α ≃ β
+Equiv.symm_apply_apply.{u, v} {α : Sort u} {β : Sort v} (e : α ≃ β) (x : α) : e.symm (e x) = x
+FreeAlgebra.lift.{u_1, u_2, u_3} (R : Type u_1) {X : Type u_2} [CommSemiring R] {A : Type u_3} [Semiring A]
+  [Algebra R A] : (X → A) ≃ (FreeAlgebra R X →ₐ[R] A)
+FreeAlgebra.lift_ι_apply.{u_1, u_2, u_3} {R : Type u_1} {X : Type u_2} [CommSemiring R] {A : Type u_3} [Semiring A]
+  [Algebra R A] (f : X → A) (x : X) : ((FreeAlgebra.lift R) f) (FreeAlgebra.ι R x) = f x
+Ideal.Quotient.mk.{u} {R : Type u} [Ring R] (I : Ideal R) [I.IsTwoSided] : R →+* R ⧸ I
+Int.gcd_eq_gcd_ab (x y : ℤ) : ↑(x.gcd y) = x * x.gcdA y + y * x.gcdB y
+Int.isUnit_iff {u : ℤ} : IsUnit u ↔ u = 1 ∨ u = -1
+Int.mul_eq_one_iff_eq_one_or_neg_one {u v : ℤ} : u * v = 1 ↔ u = 1 ∧ v = 1 ∨ u = -1 ∧ v = -1
+Int.units_eq_one_or (u : ℤˣ) : u = 1 ∨ u = -1
+LinearEquiv.conj.{u_12, u_13, u_20, u_21} {R₁' : Type u_12} {R₂' : Type u_13} {M₁' : Type u_20} {M₂' : Type u_21}
+  [CommSemiring R₁'] [CommSemiring R₂'] [AddCommMonoid M₁'] [AddCommMonoid M₂'] [Module R₁' M₁'] [Module R₂' M₂']
+  {σ₁'₂' : R₁' →+* R₂'} {σ₂'₁' : R₂' →+* R₁'} [RingHomInvPair σ₁'₂' σ₂'₁'] [RingHomInvPair σ₂'₁' σ₁'₂']
+  (e : M₁' ≃ₛₗ[σ₁'₂'] M₂') : End R₁' M₁' ≃ₛₗ[σ₁'₂'] End R₂' M₂'
+LinearEquiv.finrank_eq.{u, v, w} {R : Type u} {M : Type v} {N : Type w} [Semiring R] [AddCommMonoid M] [Module R M]
+  [AddCommMonoid N] [Module R N] (f : M ≃ₗ[R] N) : finrank R M = finrank R N
+LinearEquiv.prodComm.{u_3, u_4, u_5} (R : Type u_3) (M : Type u_4) (N : Type u_5) [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid N] [Module R M] [Module R N] : (M × N) ≃ₗ[R] N × M
+LinearEquiv.symm_apply_apply.{u_1, u_6, u_7, u_9} {R : Type u_1} {S : Type u_6} {M : Type u_7} {M₂ : Type u_9}
+  [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid M₂] {module_M : Module R M} {module_S_M₂ : Module S M₂}
+  {σ : R →+* S} {σ' : S →+* R} {re₁ : RingHomInvPair σ σ'} {re₂ : RingHomInvPair σ' σ} (e : M ≃ₛₗ[σ] M₂) (b : M) :
+  e.symm (e b) = b
+LinearEquiv.toLinearMap.{u_14, u_15, u_16, u_17} {R : Type u_14} {S : Type u_15} [Semiring R] [Semiring S] {σ : R →+* S}
+  {σ' : S →+* R} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ] {M : Type u_16} {M₂ : Type u_17} [AddCommMonoid M]
+  [AddCommMonoid M₂] [Module R M] [Module S M₂] (self : M ≃ₛₗ[σ] M₂) : M →ₛₗ[σ] M₂
+LinearMap.IsIdempotentElem.ker_eq_range_one_sub.{u_5, u_7} {S : Type u_5} [Semiring S] {E : Type u_7} [AddCommGroup E]
+  [Module S E] {p : E →ₗ[S] E} (hp : IsIdempotentElem p) : p.ker = (1 - p).range
+LinearMap.IsIdempotentElem.range_eq_ker_one_sub.{u_5, u_7} {S : Type u_5} [Semiring S] {E : Type u_7} [AddCommGroup E]
+  [Module S E] {p : E →ₗ[S] E} (hp : IsIdempotentElem p) : p.range = (1 - p).ker
+LinearMap.baseChange.{u_1, u_2, u_4, u_5} {R : Type u_1} (A : Type u_2) {M : Type u_4} {N : Type u_5} [CommSemiring R]
+  [Semiring A] [Algebra R A] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N] (f : M →ₗ[R] N) :
+  TensorProduct R A M →ₗ[A] TensorProduct R A N
+LinearMap.baseChange_mul.{u_1, u_2, u_4} {R : Type u_1} {A : Type u_2} {M : Type u_4} [CommSemiring R] [Semiring A]
+  [Algebra R A] [AddCommMonoid M] [Module R M] (f g : End R M) :
+  LinearMap.baseChange A (f * g) = LinearMap.baseChange A f * LinearMap.baseChange A g
+LinearMap.baseChange_one.{u_1, u_2, u_4} (R : Type u_1) {A : Type u_2} (M : Type u_4) [CommSemiring R] [Semiring A]
+  [Algebra R A] [AddCommMonoid M] [Module R M] : LinearMap.baseChange A 1 = 1
+LinearMap.baseChange_tmul.{u_1, u_2, u_4, u_5} {R : Type u_1} {A : Type u_2} {M : Type u_4} {N : Type u_5}
+  [CommSemiring R] [Semiring A] [Algebra R A] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
+  (f : M →ₗ[R] N) (a : A) (x : M) : (LinearMap.baseChange A f) (a ⊗ₜ[R] x) = a ⊗ₜ[R] f x
+LinearMap.det_toMatrix.{u_2, u_4, u_5} {M : Type u_2} [AddCommGroup M] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  {A : Type u_5} [CommRing A] [Module A M] (b : Basis ι A M) (f : M →ₗ[A] M) :
+  ((LinearMap.toMatrix b b) f).det = LinearMap.det f
+LinearMap.ext.{u_1, u_5, u_8, u_11} {R : Type u_1} {S : Type u_5} {M : Type u_8} {M₃ : Type u_11} [Semiring R]
+  [Semiring S] [AddCommMonoid M] [AddCommMonoid M₃] [Module R M] [Module S M₃] {σ : R →+* S} {f g : M →ₛₗ[σ] M₃}
+  (h : ∀ (x : M), f x = g x) : f = g
+LinearMap.ker.{u_1, u_2, u_5, u_7} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_7} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} (f : M →ₛₗ[τ₁₂] M₂) :
+  Submodule R M
+LinearMap.prodMap.{u, v, w, y, z} {R : Type u} {M : Type v} {M₂ : Type w} {M₃ : Type y} {M₄ : Type z} [Semiring R]
+  [AddCommMonoid M] [AddCommMonoid M₂] [AddCommMonoid M₃] [AddCommMonoid M₄] [Module R M] [Module R M₂] [Module R M₃]
+  [Module R M₄] (f : M →ₗ[R] M₃) (g : M₂ →ₗ[R] M₄) : M × M₂ →ₗ[R] M₃ × M₄
+LinearMap.range.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}
+  [RingHomSurjective τ₁₂] (f : M →ₛₗ[τ₁₂] M₂) : Submodule R₂ M₂
+LinearMap.toMatrixAlgEquiv.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {n : Type u_4} [Fintype n] [DecidableEq n]
+  {M₁ : Type u_5} [AddCommMonoid M₁] [Module R M₁] (v₁ : Basis n R M₁) : (M₁ →ₗ[R] M₁) ≃ₐ[R] Matrix n n R
+Matrix.aeval_self_charpoly.{u_1, u_4} {R : Type u_1} [CommRing R] {n : Type u_4} [DecidableEq n] [Fintype n]
+  (M : Matrix n n R) : (Polynomial.aeval M) M.charpoly = 0
+Matrix.charpoly.{u_1, u_4} {R : Type u_1} [CommRing R] {n : Type u_4} [DecidableEq n] [Fintype n] (M : Matrix n n R) :
+  Polynomial R
+Matrix.det_fin_two.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) : A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0
+Matrix.det_neg.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (A : Matrix n n R) :
+  (-A).det = (-1) ^ Fintype.card n * A.det
+Matrix.minpoly_dvd_charpoly.{v, u_1} {n : Type v} [DecidableEq n] [Fintype n] {K : Type u_1} [Field K]
+  (M : Matrix n n K) : minpoly K M ∣ M.charpoly
+Matrix.mulVec.{v, u_2, u_3} {m : Type u_2} {n : Type u_3} {α : Type v} [NonUnitalNonAssocSemiring α] [Fintype n]
+  (M : Matrix m n α) (v : n → α) : m → α
+Matrix.mul_fin_two.{u} {α : Type u} [AddCommMonoid α] [Mul α] (a₁₁ a₁₂ a₂₁ a₂₂ b₁₁ b₁₂ b₂₁ b₂₂ : α) :
+  !![a₁₁, a₁₂; a₂₁, a₂₂] * !![b₁₁, b₁₂; b₂₁, b₂₂] =
+    !![a₁₁ * b₁₁ + a₁₂ * b₂₁, a₁₁ * b₁₂ + a₁₂ * b₂₂; a₂₁ * b₁₁ + a₂₂ * b₂₁, a₂₁ * b₁₂ + a₂₂ * b₂₂]
+Matrix.single.{u_2, u_3, u_7} {m : Type u_2} {n : Type u_3} {α : Type u_7} [DecidableEq m] [DecidableEq n] [Zero α]
+  (i : m) (j : n) (a : α) : Matrix m n α
+Matrix.single_mul_single_same.{u_1, u_2, u_3, u_7} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type u_7}
+  [DecidableEq l] [DecidableEq m] [DecidableEq n] [Fintype m] [NonUnitalNonAssocSemiring α] (c : α) (i : l) (j : m)
+  (k : n) (d : α) : Matrix.single i j c * Matrix.single j k d = Matrix.single i k (c * d)
+Matrix.toLin'.{u_1, u_4, u_5} {R : Type u_1} [CommSemiring R] {m : Type u_4} {n : Type u_5} [DecidableEq n]
+  [Fintype n] : Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R
+Matrix.trace.{u_3, u_6} {n : Type u_3} {R : Type u_6} [Fintype n] [AddCommMonoid R] (A : Matrix n n R) : R
+ModularGroup.S : Matrix.SpecialLinearGroup (Fin 2) ℤ
+ModularGroup.T : Matrix.SpecialLinearGroup (Fin 2) ℤ
+ModularGroup.coe_S : ↑ModularGroup.S = !![0, -1; 1, 0]
+ModularGroup.coe_T : ↑ModularGroup.T = !![1, 1; 0, 1]
+Module.Basis.baseChange.{u_1, u_3, u_5, u_7} {R : Type u_1} {M : Type u_3} {ι : Type u_5} [CommSemiring R]
+  [AddCommMonoid M] [Module R M] (S : Type u_7) [Semiring S] [Algebra R S] (b : Basis ι R M) :
+  Basis ι S (TensorProduct R S M)
+Module.Basis.baseChange_repr_tmul.{u_1, u_3, u_5, u_7} {R : Type u_1} {M : Type u_3} {ι : Type u_5} [CommSemiring R]
+  [AddCommMonoid M] [Module R M] (S : Type u_7) [Semiring S] [Algebra R S] (b : Basis ι R M) (x : S) (y : M) (i : ι) :
+  ((Basis.baseChange S b).repr (x ⊗ₜ[R] y)) i = (b.repr y) i • x
+Module.Basis.equiv.{u_2, u_7, u_10, u_11, u_12} {ι' : Type u_2} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10}
+  {R : Type u_11} {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Basis ι R M) [Module R M']
+  (b' : Basis ι' R M') (e : ι ≃ ι') : M ≃ₗ[R] M'
+Module.Basis.equiv_apply.{u_2, u_7, u_10, u_11, u_12} {ι' : Type u_2} {M' : Type u_7} [AddCommMonoid M'] {ι : Type u_10}
+  {R : Type u_11} {M : Type u_12} [Semiring R] [AddCommMonoid M] [Module R M] (b : Basis ι R M) [Module R M'] (i : ι)
+  (b' : Basis ι' R M') (e : ι ≃ ι') : (b.equiv b' e) (b i) = b' (e i)
+Module.Basis.ext.{u_10, u_11, u_12, u_13, u_14} {ι : Type u_10} {R : Type u_11} {M : Type u_12} [Semiring R]
+  [AddCommMonoid M] [Module R M] (b : Basis ι R M) {R₁ : Type u_13} [Semiring R₁] {σ : R →+* R₁} {M₁ : Type u_14}
+  [AddCommMonoid M₁] [Module R₁ M₁] {f₁ f₂ : M →ₛₗ[σ] M₁} (h : ∀ (i : ι), f₁ (b i) = f₂ (b i)) : f₁ = f₂
+Module.Basis.exteriorPower.{u_1, u_3, u_5} {R : Type u_1} {M : Type u_3} (n : ℕ) [CommRing R] [AddCommGroup M]
+  [Module R M] {I : Type u_5} [LinearOrder I] (b : Basis I R M) : Basis (↑(Set.powersetCard I n)) R ↥(⋀[R]^n M)
+Module.Basis.linearIndependent.{u_1, u_3, u_5} {ι : Type u_1} {R : Type u_3} {M : Type u_5} [Semiring R]
+  [AddCommMonoid M] [Module R M] (b : Basis ι R M) : LinearIndependent R ⇑b
+Module.Basis.ne_zero.{u_1, u_3, u_5} {ι : Type u_1} {R : Type u_3} {M : Type u_5} [Semiring R] [AddCommMonoid M]
+  [Module R M] (b : Basis ι R M) [Nontrivial R] (i : ι) : b i ≠ 0
+Module.End.baseChangeHom.{u_1, u_2, u_4} (R : Type u_1) (A : Type u_2) (M : Type u_4) [CommSemiring R] [Semiring A]
+  [Algebra R A] [AddCommMonoid M] [Module R M] : End R M →ₐ[R] End A (TensorProduct R A M)
+Module.End.mul_apply.{u_1, u_4} {R : Type u_1} {M : Type u_4} [Semiring R] [AddCommMonoid M] [Module R M]
+  (f g : End R M) (x : M) : (f * g) x = f (g x)
+Module.annihilator.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : Ideal R
+Module.annihilator_eq_bot.{u_4, u_5} {R : Type u_4} {M : Type u_5} [Ring R] [AddCommGroup M] [Module R M] :
+  annihilator R M = ⊥ ↔ FaithfulSMul R M
+Module.finBasis.{u, v} (R : Type u) (M : Type v) [Semiring R] [AddCommMonoid M] [Module R M] [Free R M]
+  [StrongRankCondition R] [Module.Finite R M] : Basis (Fin (finrank R M)) R M
+Module.finrank.{u_1, u_2} (R : Type u_1) (M : Type u_2) [Semiring R] [AddCommMonoid M] [Module R M] : ℕ
+Module.finrank_baseChange.{u, u', v'} {R : Type u} {S : Type u'} {M' : Type v'} [Semiring R] [CommSemiring S]
+  [AddCommMonoid M'] [StrongRankCondition R] [StrongRankCondition S] [Module S M'] [Free S M'] [Algebra S R] :
+  finrank R (TensorProduct S R M') = finrank S M'
+Module.finrank_prod.{u, v, v'} {R : Type u} {M : Type v} {M' : Type v'} [Semiring R] [AddCommMonoid M]
+  [AddCommMonoid M'] [Module R M] [Module R M'] [StrongRankCondition R] [Free R M] [Free R M'] [Module.Finite R M]
+  [Module.Finite R M'] : finrank R (M × M') = finrank R M + finrank R M'
+Module.finrank_self.{u} (R : Type u) [Semiring R] [StrongRankCondition R] : finrank R R = 1
+Module.mem_annihilator.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {r : R} :
+  r ∈ annihilator R M ↔ ∀ (m : M), r • m = 0
+Monoid.Coprod.hom_ext.{u_1, u_2, u_5} {M : Type u_1} {N : Type u_2} {P : Type u_5} [MulOneClass M] [MulOneClass N]
+  [MulOneClass P] {f g : Monoid.Coprod M N →* P} (h₁ : f.comp Monoid.Coprod.inl = g.comp Monoid.Coprod.inl)
+  (h₂ : f.comp Monoid.Coprod.inr = g.comp Monoid.Coprod.inr) : f = g
+Monoid.Coprod.inl.{u_1, u_2} {M : Type u_1} {N : Type u_2} [MulOneClass M] [MulOneClass N] : M →* Monoid.Coprod M N
+Monoid.Coprod.inr.{u_1, u_2} {M : Type u_1} {N : Type u_2} [MulOneClass M] [MulOneClass N] : N →* Monoid.Coprod M N
+Monoid.Coprod.lift.{u_1, u_2, u_3} {M : Type u_1} {N : Type u_2} {P : Type u_3} [MulOneClass M] [MulOneClass N]
+  [Monoid P] (f : M →* P) (g : N →* P) : Monoid.Coprod M N →* P
+Monoid.CoprodI.NeWord.append.{u_1, u_2} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {i j k l : ι}
+  (_w₁ : Monoid.CoprodI.NeWord M i j) (_hne : j ≠ k) (_w₂ : Monoid.CoprodI.NeWord M k l) : Monoid.CoprodI.NeWord M i l
+Monoid.CoprodI.NeWord.prod.{u_1, u_2} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {i j : ι}
+  (w : Monoid.CoprodI.NeWord M i j) : Monoid.CoprodI M
+Monoid.CoprodI.NeWord.singleton.{u_1, u_2} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {i : ι}
+  (x : M i) : x ≠ 1 → Monoid.CoprodI.NeWord M i i
+Monoid.CoprodI.NeWord.toList_ne_nil.{u_1, u_2} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {i j : ι}
+  (w : Monoid.CoprodI.NeWord M i j) : w.toList ≠ []
+Monoid.CoprodI.Word.equiv.{u_1, u_2} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] [DecidableEq ι]
+  [(i : ι) → DecidableEq (M i)] : Monoid.CoprodI M ≃ Monoid.CoprodI.Word M
+Monoid.CoprodI.ext_hom.{u_1, u_2, u_3} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {N : Type u_3}
+  [Monoid N] (f g : Monoid.CoprodI M →* N) (h : ∀ (i : ι), f.comp Monoid.CoprodI.of = g.comp Monoid.CoprodI.of) : f = g
+Monoid.CoprodI.lift.{u_1, u_2, u_3} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {N : Type u_3}
+  [Monoid N] : ((i : ι) → M i →* N) ≃ (Monoid.CoprodI M →* N)
+Monoid.CoprodI.lift_of.{u_1, u_2, u_4} {ι : Type u_1} {M : ι → Type u_2} [(i : ι) → Monoid (M i)] {N : Type u_4}
+  [Monoid N] (fi : (i : ι) → M i →* N) {i : ι} (m : M i) : (Monoid.CoprodI.lift fi) (Monoid.CoprodI.of m) = (fi i) m
+Real.sq_sqrt {x : ℝ} (h : 0 ≤ x) : √x ^ 2 = x
+RingCon.mk'.{u_1} {R : Type u_1} [NonAssocSemiring R] (c : RingCon R) : R →+* c.Quotient
+RingQuot.liftAlgHom.{u_1, u_2, u_3} (S : Type u_1) [CommSemiring S] {A : Type u_2} [Semiring A] [Algebra S A]
+  {B : Type u_3} [Semiring B] [Algebra S B] {s : A → A → Prop} :
+  { f // ∀ ⦃x y : A⦄, s x y → f x = f y } ≃ (RingQuot s →ₐ[S] B)
+RingQuot.mkAlgHom.{u_1, u_2} (S : Type u_1) [CommSemiring S] {A : Type u_2} [Semiring A] [Algebra S A]
+  (s : A → A → Prop) : A →ₐ[S] RingQuot s
+SpecialLinearGroup.SL2Z_generators : Subgroup.closure {ModularGroup.S, ModularGroup.T} = ⊤
+Subalgebra.centralizer.{u, v} (R : Type u) {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] (s : Set A) :
+  Subalgebra R A
+Subalgebra.mem_centralizer_iff.{u, v} (R : Type u) {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A}
+  {z : A} : z ∈ Subalgebra.centralizer R s ↔ ∀ g ∈ s, g * z = z * g
+Submodule.basisOfPid.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  [IsPrincipalIdealRing R] [IsDomain R] {ι : Type u_4} [Finite ι] (b : Basis ι R M) (N : Submodule R M) :
+  (n : ℕ) × Basis (Fin n) R ↥N
+Submodule.ker_projection.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (hpq : IsCompl p q) : (p.projection q hpq).ker = q
+Submodule.map.{u_1, u_3, u_5, u_7} {R : Type u_1} {R₂ : Type u_3} {M : Type u_5} {M₂ : Type u_7} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  [RingHomSurjective σ₁₂] (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) : Submodule R₂ M₂
+Submodule.nonempty_basis_of_pid.{u_2, u_3, u_4} {R : Type u_2} [CommRing R] {M : Type u_3} [AddCommGroup M] [Module R M]
+  [IsPrincipalIdealRing R] [IsDomain R] {ι : Type u_4} [Finite ι] (b : Basis ι R M) (N : Submodule R M) :
+  ∃ n, Nonempty (Basis (Fin n) R ↥N)
+Submodule.prodEquivOfIsCompl.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  (p q : Submodule R E) (h : IsCompl p q) : (↥p × ↥q) ≃ₗ[R] E
+Submodule.projection.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  (p q : Submodule R E) (hpq : IsCompl p q) : E →ₗ[R] E
+Submodule.quotientEquivOfIsCompl.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  (p q : Submodule R E) (h : IsCompl p q) : (E ⧸ p) ≃ₗ[R] ↥q
+Submodule.range_projection.{u_1, u_2} {R : Type u_1} [Ring R] {E : Type u_2} [AddCommGroup E] [Module R E]
+  {p q : Submodule R E} (hpq : IsCompl p q) : (p.projection q hpq).range = p
+TwoSidedIdeal.span.{u_1} {R : Type u_1} [NonUnitalNonAssocRing R] (s : Set R) : TwoSidedIdeal R
+Units.inv.{u} {α : Type u} [Monoid α] (self : αˣ) : α
+Units.inv_val.{u} {α : Type u} [Monoid α] (self : αˣ) : self.inv * ↑self = 1
+Units.mk.{u} {α : Type u} [Monoid α] (val inv : α) (val_inv : val * inv = 1) (inv_val : inv * val = 1) : αˣ
+Units.val.{u} {α : Type u} [Monoid α] (self : αˣ) : α
+Units.val_inv.{u} {α : Type u} [Monoid α] (self : αˣ) : ↑self * self.inv = 1
+Units.val_pow_eq_pow_val.{u} {α : Type u} [Monoid α] (a : αˣ) (n : ℕ) : ↑(a ^ n) = ↑a ^ n
+ZMod : ℕ → Type
+ZMod.intCast_zmod_eq_zero_iff_dvd (a : ℤ) (b : ℕ) : ↑a = 0 ↔ ↑b ∣ a
+ZMod.lift.{u_2} (n : ℕ) {A : Type u_2} [AddGroup A] : { f // f ↑n = 0 } ≃ (ZMod n →+ A)
+exteriorPower.map.{u, u_1, u_2} {R : Type u} [CommRing R] (n : ℕ) {M : Type u_1} {N : Type u_2} [AddCommGroup M]
+  [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) : ↥(⋀[R]^n M) →ₗ[R] ↥(⋀[R]^n N)
+exteriorPower.map_apply_ιMulti.{u, u_1, u_2} {R : Type u} [CommRing R] {n : ℕ} {M : Type u_1} {N : Type u_2}
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) (m : Fin n → M) :
+  (exteriorPower.map n f) ((exteriorPower.ιMulti R n) m) = (exteriorPower.ιMulti R n) (⇑f ∘ m)
+exteriorPower.ιMulti.{u, u_1} (R : Type u) [CommRing R] (n : ℕ) {M : Type u_1} [AddCommGroup M] [Module R M] :
+  M [⋀^Fin n]→ₗ[R] ↥(⋀[R]^n M)
+orderOf_eq_of_pow_and_pow_div_prime.{u_1} {G : Type u_1} [Monoid G] {x : G} {n : ℕ} (hn : 0 < n) (hx : x ^ n = 1)
+  (hd : ∀ (p : ℕ), Nat.Prime p → p ∣ n → x ^ (n / p) ≠ 1) : orderOf x = n
+orderOf_eq_zero_iff'.{u_1} {G : Type u_1} [Monoid G] {x : G} : orderOf x = 0 ↔ ∀ (n : ℕ), 0 < n → x ^ n ≠ 1
+smul_eq_zero.{u_1, u_3} {R : Type u_1} {M : Type u_3} [Semiring R] [AddCommMonoid M] [Module R M] {r : R} {m : M}
+  [IsTorsionFree R M] [IsCancelMulZero R] : r • m = 0 ↔ r = 0 ∨ m = 0
+zpow_natCast.{u_1} {G : Type u_1} [DivInvMonoid G] (a : G) (n : ℕ) : a ^ ↑n = a ^ n
+zpow_neg.{u_1} {α : Type u_1} [DivisionMonoid α] (a : α) (n : ℤ) : a ^ (-n) = (a ^ n)⁻¹
+```
+
+No supplier type differs from the frozen record; no Stage-5 return arises from the suppliers.
+
+## Boundaries
+
+### B01 (N01) — `Lib/Algebra/ProjectorExchange/Basic.lean`
+
+- commit: B01 commit (`feat(Lib): projector–exchange pairs`)
+- outputs: `Pair`, `complement`, `Primitive`, `IntegralOrientation`, `Pair.mk`, `Pair.P`, `Pair.F`,
+  `Pair.P_sq`, `Pair.F_sq`, `Pair.exchange` (10)
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Basic` — exit 0, `Build completed successfully (1844 jobs).`
+- axioms: 10 names; 8 none, 2 `[propext, Classical.choice, Quot.sound]`
+- module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`

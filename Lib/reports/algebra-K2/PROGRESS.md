@@ -1,0 +1,23 @@
+# K2 Stage 6 progress (projector–exchange core, N01–N37)
+
+Resume from this file and `ALGEBRA-K2-STAGE6.md`.  Contract: ledger
+`/home/goblin/s6-notes/S6-W1-W4/LIB_PROJECTOR_EXCHANGE_CORE_LEDGER.md` (SHA-256 16f34c35…), §2
+records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) of every node are in
+`/home/goblin/seats/align-algebra-K2/scratch/revision-probes/ProjectorExchange_<File>_InterfaceCheck.lean`
+(production profile, identical signatures); the per-boundary helpers used by this seat are in
+`/home/goblin/.claude/jobs/06995e68/tmp/algebra-K2/` (`sigcheck.py N..`, `axcheck.sh Module names..`,
+`audit_append.sh [-h Module] names..`).
+
+## Done
+
+| Boundary | Nodes | Commit |
+|---|---|---|
+| B01 | N01 | B01 commit |
+
+## Next
+
+B02 (N02) in `Lib/Algebra/ProjectorExchange/Basic.lean`.
+
+## Blocked / returns
+
+None.
