@@ -10054,6 +10054,16 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.pullbackTotalAtlas
 #check @ComplexGeometry.torus_base_change
 #print axioms ComplexGeometry.torus_base_change
+#check @ComplexGeometry.pullbackTorusHomeomorph_mk
+#print axioms ComplexGeometry.pullbackTorusHomeomorph_mk
+#check @ComplexGeometry.pullbackTorus_biholomorphic
+#print axioms ComplexGeometry.pullbackTorus_biholomorphic
+#check @ComplexGeometry.pullbackTotal_fst_hol
+#print axioms ComplexGeometry.pullbackTotal_fst_hol
+#check @ComplexGeometry.pullbackTotal_snd_hol
+#print axioms ComplexGeometry.pullbackTotal_snd_hol
+#check @ComplexGeometry.pullbackTotal_chart
+#print axioms ComplexGeometry.pullbackTotal_chart
 #check @ComplexGeometry.vector_base_change
 #print axioms ComplexGeometry.vector_base_change
 #check @ComplexGeometry.base_coordinate_change
@@ -10236,6 +10246,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torsorPairsTopology
 #check @ComplexGeometry.torsorPairsAtlas
 #print axioms ComplexGeometry.torsorPairsAtlas
+#check @ComplexGeometry.pairsAtlas_fst_hol
+#print axioms ComplexGeometry.pairsAtlas_fst_hol
+#check @ComplexGeometry.pairsAtlas_snd_hol
+#print axioms ComplexGeometry.pairsAtlas_snd_hol
 #check @ComplexGeometry.torsorAction
 #print axioms ComplexGeometry.torsorAction
 #check @ComplexGeometry.torsorAction_mk
@@ -10248,6 +10262,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affine_slice
 #check @ComplexGeometry.descendedFibreAtlas
 #print axioms ComplexGeometry.descendedFibreAtlas
+#check @ComplexGeometry.descendedFibre_inclusion_hol
+#print axioms ComplexGeometry.descendedFibre_inclusion_hol
 #check @ComplexGeometry.descended_fibre
 #print axioms ComplexGeometry.descended_fibre
 #check @ComplexGeometry.LinearPairs
@@ -10277,6 +10293,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affineSelfPairsTopology
 #check @ComplexGeometry.affineSelfPairsAtlas
 #print axioms ComplexGeometry.affineSelfPairsAtlas
+#check @ComplexGeometry.affineSelfPairs_fst_hol
+#print axioms ComplexGeometry.affineSelfPairs_fst_hol
+#check @ComplexGeometry.affineSelfPairs_snd_hol
+#print axioms ComplexGeometry.affineSelfPairs_snd_hol
 #check @ComplexGeometry.section_group_operations
 #print axioms ComplexGeometry.section_group_operations
 

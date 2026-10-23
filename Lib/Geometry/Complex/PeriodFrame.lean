@@ -135,7 +135,13 @@ variable (P : HolomorphicPeriodFamily F a R)
 
 /-- A quotient frame around a point of the base, chosen from the local quotient matrices of
 the family. -/
-def frameAt (b : B) : QuotientFrame P where
+def frameAt {B : Type uB} [TopologicalSpace B]
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R) (b : B) :
+    QuotientFrame P where
   domain := Classical.choose (P.localQuotient b)
   matrix := Classical.choose (Classical.choose_spec (P.localQuotient b)).2
   holomorphic := (Classical.choose_spec (Classical.choose_spec (P.localQuotient b)).2).1

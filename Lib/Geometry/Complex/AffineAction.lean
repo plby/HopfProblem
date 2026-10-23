@@ -145,7 +145,7 @@ theorem affine_contMDiffAt (h : B → B') (hh : Hol a.charts a'.charts h)
   refine Prod.ext rfl ?_
   show Q'.matrix (h (e.symm q.1)) (R'.embed (A ((frameRealEquiv P Q (e.symm q.1) hb).symm q.2) +
     t (e.symm q.1))) = C (e.symm q.1) q.2 + Q'.matrix (h (e.symm q.1)) (R'.embed (t (e.symm q.1)))
-  rw [map_add, map_add, ← complexify_embed (E := E) (F := F) (R := R) (R' := R') A,
+  rw [map_add, map_add, ← complexify_embed (R := R) (R' := R') A,
     hCeq _ (hSsub q.1 hq.1), ← frameRealEquiv_apply P Q _ hb,
     ContinuousLinearEquiv.apply_symm_apply]
 

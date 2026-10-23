@@ -17,6 +17,9 @@ base with the torus (`affine_slice`). The same data with zero shifts (`linearTor
 family of complex Lie groups (`linear_family_operations`, `linear_fibre_group`) acting simply
 transitively and holomorphically on the fibres of `AffineOrbit P D` (`torsorAction`,
 `torsor_simply_transitive`): the descended family is a torsor under the descended group family.
+The two projections of a fibre product of descended families are holomorphic
+(`pairsAtlas_fst_hol`, `pairsAtlas_snd_hol`), and so is the inclusion of a fibre with its
+transported structure (`descendedFibre_inclusion_hol`).
 -/
 
 noncomputable section
@@ -785,6 +788,136 @@ theorem pairOrbitHomeomorph_symm_hol (D₁ D₂ : AffineTorusData P (G := G) Λ)
   rw [hfun]
   exact e.symm.contMDiff
 
+/-- The fst projection of the fibre product of two orbit spaces is holomorphic: it lifts to
+the projection `(b, (x, y)) ↦ (b, x)` of the doubled torus family,
+an affine map with constant section. -/
+theorem pairsAtlas_fst_hol (D₁ D₂ : AffineTorusData P (G := G) Λ) :
+    Hol (pairsAtlas P D₁ D₂).charts (affineQuotientAtlas P D₁).charts (fun p => p.val.1) := by
+  -- the projection of the doubled period structure
+  have hid : Hol a.charts a.charts (id : B → B) := by
+    let _i := a.charts
+    exact contMDiff_id
+  have hcov : Covariant P.pair P id (ContinuousLinearMap.fst ℝ V V) := by
+    rintro b w ⟨u, hu, rfl⟩
+    have hu' : u.1 ∈ P.plane b := hu.1
+    show complexify R.pair R (ContinuousLinearMap.fst ℝ V V) u ∈ P.plane b
+    rw [complexify_apply]
+    exact (R.decompose u.1).symm ▸ hu'
+  have hv : Hol (vectorAtlas P.pair).charts (vectorAtlas P).charts
+      (fun p : B × (V × V) => (p.1, p.2.1)) := by
+    have h := (affine_hol_iff P.pair P id hid (ContinuousLinearMap.fst ℝ V V) hcov (fun _ => 0)).2
+      (affineSection_constant (V := V) (W := W) (F := F) P id hid 0)
+    simpa using h
+  -- descended to the torus families
+  have ht : Hol (torusPairAtlas P Λ).charts (torusAtlas P Λ).charts
+      (fun p : B × ((V ⧸ Λ) × (V ⧸ Λ)) => (p.1, p.2.1)) := by
+    letI := fibreTranslation (B := B) (Λ.toAddSubgroup.prod Λ.toAddSubgroup)
+    refine (quotient_hol_iff (vectorAtlas P.pair) (latticePair_isQuotientCoveringMap Λ)
+      (fun g => (constant_translation P.pair _).1) (torusAtlas P Λ) _).2 ?_
+    have hcv := torus_cover_holomorphic P Λ
+    let _c₂ := (vectorAtlas P.pair).charts
+    let _c := (vectorAtlas P).charts
+    let _t := (torusAtlas P Λ).charts
+    have h : ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1
+        ((fun p : B × V => (p.1, Λ.mkQ p.2)) ∘ (fun p : B × (V × V) => (p.1, p.2.1))) :=
+      hcv.comp hv
+    exact h
+  -- descended to the orbit spaces
+  have hq : Hol (torusAtlas P Λ).charts (affineQuotientAtlas P D₁).charts
+      (fun y : B × (V ⧸ Λ) => affineOrbitMk P D₁ y.1 y.2) :=
+    (letI := affineTorusAction P D₁; (quotient_locally_biholomorphic (torusAtlas P Λ)
+      (total_isQuotientCoveringMap P D₁) (affineTorusAction_holomorphic P D₁)).1)
+  have hg : Hol (pairQuotientAtlas P D₁ D₂).charts (affineQuotientAtlas P D₁).charts
+      (fun z => (pairOrbitHomeomorph P D₁ D₂ z).val.1) := by
+    letI := pairTorusAction P D₁ D₂
+    refine (quotient_hol_iff (torusPairAtlas P Λ) (pair_isQuotientCoveringMap P D₁ D₂)
+      (pairTorusAction_holomorphic P D₁ D₂) (affineQuotientAtlas P D₁) _).2 ?_
+    let _t₂ := (torusPairAtlas P Λ).charts
+    let _t := (torusAtlas P Λ).charts
+    let _o := (affineQuotientAtlas P D₁).charts
+    have h : ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1
+        ((fun y : B × (V ⧸ Λ) => affineOrbitMk P D₁ y.1 y.2) ∘
+          (fun p : B × ((V ⧸ Λ) × (V ⧸ Λ)) => (p.1, p.2.1))) :=
+      ContMDiff.comp (I' := 𝓘(ℂ, E × F)) hq ht
+    show ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1 _
+    convert h using 1
+    funext y
+    exact congrArg Prod.fst (pairOrbitHomeomorph_mk P D₁ D₂ y.1 y.2.1 y.2.2)
+  have h₁ := pairOrbitHomeomorph_symm_hol P D₁ D₂
+  let _p := (pairsAtlas P D₁ D₂).charts
+  let _q := (pairQuotientAtlas P D₁ D₂).charts
+  let _o := (affineQuotientAtlas P D₁).charts
+  have h := ContMDiff.comp (I' := 𝓘(ℂ, E × (F × F))) hg h₁
+  show ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1 _
+  convert h using 1
+  funext p
+  simp only [Function.comp_apply, Homeomorph.apply_symm_apply]
+
+/-- The snd projection of the fibre product of two orbit spaces is holomorphic: it lifts to
+the projection `(b, (x, y)) ↦ (b, y)` of the doubled torus family, an affine map with constant
+section. -/
+theorem pairsAtlas_snd_hol (D₁ D₂ : AffineTorusData P (G := G) Λ) :
+    Hol (pairsAtlas P D₁ D₂).charts (affineQuotientAtlas P D₂).charts (fun p => p.val.2) := by
+  -- the projection of the doubled period structure
+  have hid : Hol a.charts a.charts (id : B → B) := by
+    let _i := a.charts
+    exact contMDiff_id
+  have hcov : Covariant P.pair P id (ContinuousLinearMap.snd ℝ V V) := by
+    rintro b w ⟨u, hu, rfl⟩
+    have hu' : u.2 ∈ P.plane b := hu.2
+    show complexify R.pair R (ContinuousLinearMap.snd ℝ V V) u ∈ P.plane b
+    rw [complexify_apply]
+    exact (R.decompose u.2).symm ▸ hu'
+  have hv : Hol (vectorAtlas P.pair).charts (vectorAtlas P).charts
+      (fun p : B × (V × V) => (p.1, p.2.2)) := by
+    have h := (affine_hol_iff P.pair P id hid (ContinuousLinearMap.snd ℝ V V) hcov (fun _ => 0)).2
+      (affineSection_constant (V := V) (W := W) (F := F) P id hid 0)
+    simpa using h
+  -- descended to the torus families
+  have ht : Hol (torusPairAtlas P Λ).charts (torusAtlas P Λ).charts
+      (fun p : B × ((V ⧸ Λ) × (V ⧸ Λ)) => (p.1, p.2.2)) := by
+    letI := fibreTranslation (B := B) (Λ.toAddSubgroup.prod Λ.toAddSubgroup)
+    refine (quotient_hol_iff (vectorAtlas P.pair) (latticePair_isQuotientCoveringMap Λ)
+      (fun g => (constant_translation P.pair _).1) (torusAtlas P Λ) _).2 ?_
+    have hcv := torus_cover_holomorphic P Λ
+    let _c₂ := (vectorAtlas P.pair).charts
+    let _c := (vectorAtlas P).charts
+    let _t := (torusAtlas P Λ).charts
+    have h : ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1
+        ((fun p : B × V => (p.1, Λ.mkQ p.2)) ∘ (fun p : B × (V × V) => (p.1, p.2.2))) :=
+      hcv.comp hv
+    exact h
+  -- descended to the orbit spaces
+  have hq : Hol (torusAtlas P Λ).charts (affineQuotientAtlas P D₂).charts
+      (fun y : B × (V ⧸ Λ) => affineOrbitMk P D₂ y.1 y.2) :=
+    (letI := affineTorusAction P D₂; (quotient_locally_biholomorphic (torusAtlas P Λ)
+      (total_isQuotientCoveringMap P D₂) (affineTorusAction_holomorphic P D₂)).1)
+  have hg : Hol (pairQuotientAtlas P D₁ D₂).charts (affineQuotientAtlas P D₂).charts
+      (fun z => (pairOrbitHomeomorph P D₁ D₂ z).val.2) := by
+    letI := pairTorusAction P D₁ D₂
+    refine (quotient_hol_iff (torusPairAtlas P Λ) (pair_isQuotientCoveringMap P D₁ D₂)
+      (pairTorusAction_holomorphic P D₁ D₂) (affineQuotientAtlas P D₂) _).2 ?_
+    let _t₂ := (torusPairAtlas P Λ).charts
+    let _t := (torusAtlas P Λ).charts
+    let _o := (affineQuotientAtlas P D₂).charts
+    have h : ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1
+        ((fun y : B × (V ⧸ Λ) => affineOrbitMk P D₂ y.1 y.2) ∘
+          (fun p : B × ((V ⧸ Λ) × (V ⧸ Λ)) => (p.1, p.2.2))) :=
+      ContMDiff.comp (I' := 𝓘(ℂ, E × F)) hq ht
+    show ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1 _
+    convert h using 1
+    funext y
+    exact congrArg Prod.snd (pairOrbitHomeomorph_mk P D₁ D₂ y.1 y.2.1 y.2.2)
+  have h₁ := pairOrbitHomeomorph_symm_hol P D₁ D₂
+  let _p := (pairsAtlas P D₁ D₂).charts
+  let _q := (pairQuotientAtlas P D₁ D₂).charts
+  let _o := (affineQuotientAtlas P D₂).charts
+  have h := ContMDiff.comp (I' := 𝓘(ℂ, E × (F × F))) hg h₁
+  show ContMDiff 𝓘(ℂ, E × (F × F)) 𝓘(ℂ, E × F) 1 _
+  convert h using 1
+  funext p
+  simp only [Function.comp_apply, Homeomorph.apply_symm_apply]
+
 omit [IsCancelSMul G B] [ProperlyDiscontinuousSMul G B] in
 /-- Two points of the orbit space over the same base point agree exactly when their fibre
 coordinates agree. -/
@@ -1108,6 +1241,23 @@ theorem descendedHomeo_bihol (y : MulAction.orbitRel.Quotient G B) :
   have h₂ : ((descendedHomeo P D y).symm : _ → _) = e.symm := by
     funext x; rw [← Diffeomorph.coe_toHomeomorph_symm, he]
   exact ⟨h₁ ▸ e.contMDiff, h₂ ▸ e.symm.contMDiff⟩
+
+/-- The fibre of the descended family is holomorphically included in the descended family: through
+the fibre identification it is the fibre inclusion of the torus family followed by the orbit
+map. -/
+theorem descendedFibre_inclusion_hol (y : MulAction.orbitRel.Quotient G B) :
+    Hol (descendedFibreAtlas P D y).charts (affineQuotientAtlas P D).charts Subtype.val := by
+  have h₁ := (descendedHomeo_bihol P D y).2
+  have h₂ := (torus_fibres P Λ y.out).2.2.2
+  have hq : Hol (torusAtlas P Λ).charts (affineQuotientAtlas P D).charts
+      (fun z : B × (V ⧸ Λ) => affineOrbitMk P D z.1 z.2) :=
+    (letI := affineTorusAction P D; (quotient_locally_biholomorphic (torusAtlas P Λ)
+      (total_isQuotientCoveringMap P D) (affineTorusAction_holomorphic P D)).1)
+  have h := holComp _ _ _ hq (holComp _ _ _ h₂ h₁)
+  convert h using 1
+  funext x
+  simp only [Function.comp_apply]
+  rw [← descendedHomeo_apply, Homeomorph.apply_symm_apply]
 
 /-- The fibre of the descended family over the orbit of `b` is biholomorphic to the fibre torus
 over `b`. -/

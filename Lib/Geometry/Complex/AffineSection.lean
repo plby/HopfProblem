@@ -394,7 +394,7 @@ theorem affineSection_iff_differential (h : B → B') (hh : Hol a.charts a'.char
 end
 
 section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]

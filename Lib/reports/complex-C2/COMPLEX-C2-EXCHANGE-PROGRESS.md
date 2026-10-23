@@ -88,19 +88,44 @@ ledger §3 allows archive text that does not compile).
   `fibre_affine_hol` (Unused AffineTorsor). Checks: C2 closure + ClosedCenter `EXIT 0`;
   `Unused Lib.AxiomAudit Center.Proof.AxiomAudit` `EXIT 0`.
 
+- Boundary D (binder cleanup, anchored geometry) — commit: see `git log` "(C2 exchange D)".
+  Interface corrections found by the §2 check: `frameAt` and `HolomorphicPeriodFamily.pair`
+  restated with their recorded explicit binders (all four finite-dimensionality instances; a
+  definition does not pick up `include`d variables). Separation binders removed from the
+  sections of `periodChart_transition`/`normalized_frame_exists`, `fibreJ_smooth`,
+  `constant_section_coordinates`, `affineSection_frame_independent`, `pullbackFamily(_plane)`,
+  the fibre-product section (also `[IsZLattice ℝ Λ]`); `ContinuousConstSMul` premises removed
+  from `properlyDiscontinuous_of_compact_preimage`; `omit fdE fdF` on the four complexify
+  lemmas and `omit fdW fdF` on the two affineTranslation lemmas (call sites without
+  `(E := E) (F := F)` / `(W := W) (F := F)`). Shear clause (5) now uses `mfderiv id` between
+  the standard and shear structures (proof: both differentials are the constant real-linear
+  maps `S`, `T`, via `unfold mfderiv` and `simp only [mdifferentiableAt_iff]`, then the old
+  computation). New: `pairsAtlas_fst_hol`, `pairsAtlas_snd_hol` (affine_hol_iff with the
+  projection and the zero section, descended twice), `descendedFibre_inclusion_hol`,
+  `affineSelfPairs_fst_hol`, `affineSelfPairs_snd_hol`, `pullbackTorusHomeomorph_mk`,
+  `pullbackTorus_biholomorphic` (the old `torus_base_change` statement and proof),
+  new `torus_base_change` (descent of `vector_base_change`, now placed before it),
+  `pullbackTotal_fst_hol`, `pullbackTotal_snd_hol`, `pullbackTotal_chart` (chart
+  `h⁻¹ ≫ l ≫ periodChart` of the pulled-back frame; maximal-atlas membership by
+  `mem_maximalAtlas_of_contMDiffOn`). Archived as text: old `torus_base_change`
+  (Unused BaseChange), old `shearAtlas_counterexample` (Unused Examples/Shear).
+  Checks: C2 closure + ClosedCenter `EXIT 0`; `Unused Lib.AxiomAudit Center.Proof.AxiomAudit`
+  `EXIT 0`; §2 interface check: all D items match (only E items and the harness artifact
+  `base_coordinate_change` left — its production type equals the recorded `∀`-type; the
+  harness adds the section's included instances to a `∀`-form statement).
+
 ## Next
 
-- Boundary D (binder cleanup, anchored geometry): ledger §5 D and the N04/N05/N06/N09/N10/N11/
-  N15/N16–N20/N22/N24 records (`grep -n '^### N'` in the ledger). Items: T2/SC removals
-  (periodChart_transition, normalized_frame_exists, fibreJ_smooth, constant_section_coordinates,
-  affineSection_frame_independent), complexify_* phantom E/F, properlyDiscontinuous_of_compact_
-  preimage ContinuousConstSMul, affineTranslation_* phantom W/F, shear clause (5) via mfderiv id,
-  N19 pairsAtlas_fst/snd_hol + descendedFibre_inclusion_hol, N20 affineSelfPairs_fst/snd_hol,
-  N22 torus_base_change (archive old) + pullbackTotal_fst/snd_hol, pullbackTorusHomeomorph_mk,
-  pullbackTotal_chart, pullbackTorus_biholomorphic.
-- E: Alternating (N25) + native closure + final checks/receipt. For the §4 re-run, plan: generate
-  a scratch check file from the ledger §2 signature blocks (each `by sorry` replaced by a proof
-  that applies the production constant), compile through `lake.sh env lean`, then delete.
+- Boundary E: N25 (`Lib/Geometry/Complex/PeriodPlane/Alternating.lean`): remove the five
+  premise groups (alternating_compatibility hω; period_form_inertia hX hY; normalized_J_formula
+  hY hdet; normalized_period_form / normalized_period_inertia hYsym), add
+  `normalizedSymplecticForm`, `normalizedComplexSymplecticForm`, their `_apply` rfl lemmas,
+  `normalizedComplexSymplecticForm_real`, `normalizedPlane_isotropic`,
+  `normalizedSymplectic_J_invariant` (ledger N25 record). Then native closure, final checks,
+  receipt section in `COMPLEX-C2-STAGE6.md`.
+- Interface-check harness: `scratch/iface/gen.py header.lean C2IfaceCheck.lean [names…]`,
+  run with `lake.sh env lean scratch/iface/C2IfaceCheck.lean`; errors `MISMATCH`/`UNIVERSE-COUNT`
+  list deviations; extra names print both types.
 
 ## RETURNs
 

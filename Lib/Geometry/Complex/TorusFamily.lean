@@ -169,7 +169,13 @@ theorem holOn_prodMap {X₁ : Type u} [NormedAddCommGroup X₁] [NormedSpace ℂ
     (hM'.prodMk_space hM')
 
 /-- The doubled period family `b ↦ P_b × P_b` in `W × W`. -/
-def HolomorphicPeriodFamily.pair : HolomorphicPeriodFamily (F × F) a R.pair where
+def HolomorphicPeriodFamily.pair {B : Type uB} [TopologicalSpace B]
+    {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+    {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+    {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R) :
+    HolomorphicPeriodFamily (F × F) a R.pair where
   plane b := (P.plane b).prod (P.plane b)
   transverse b := by
     rw [conjugate_pair]

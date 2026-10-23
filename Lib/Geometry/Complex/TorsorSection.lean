@@ -128,7 +128,7 @@ theorem section_translation_hol (τ : B → V ⧸ Λ)
   have hcovid : Covariant P P (fun b => b) (ContinuousLinearMap.id ℝ V) := by
     rintro b _ ⟨w, hw, rfl⟩
     have : complexify R R (ContinuousLinearMap.id ℝ V) w = w := by
-      rw [complexify_apply (E := E) (F := F)]
+      rw [complexify_apply]
       exact R.decompose w
     show complexify R R (ContinuousLinearMap.id ℝ V) w ∈ P.plane b
     rw [this]
@@ -455,6 +455,16 @@ def affineSelfPairsAtlas (D : AffineTorusData P (G := G) Λ)
     [FiniteDimensional ℂ F] [IsCancelSMul G B] [ProperlyDiscontinuousSMul G B] :
     Atlas (E × (F × F)) (AffineSelfPairs P D) :=
   pairsAtlas P D D
+
+/-- The first projection of the fibre square of the descended affine family is holomorphic. -/
+theorem affineSelfPairs_fst_hol :
+    Hol (affineSelfPairsAtlas P D).charts (affineQuotientAtlas P D).charts (fun p => p.val.1) :=
+  pairsAtlas_fst_hol P D D
+
+/-- The second projection of the fibre square of the descended affine family is holomorphic. -/
+theorem affineSelfPairs_snd_hol :
+    Hol (affineSelfPairsAtlas P D).charts (affineQuotientAtlas P D).charts (fun p => p.val.2) :=
+  pairsAtlas_snd_hol P D D
 
 /-- With an equivariant section `σ` the descended affine family carries holomorphic group
 operations with zero `σ`. -/

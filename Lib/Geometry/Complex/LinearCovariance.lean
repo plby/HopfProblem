@@ -53,6 +53,7 @@ def complexify (R : RealForm V W) (R' : RealForm V' W') (A : V →L[ℝ] V') : W
     rw [RealForm.smul_eq_re_add_im c w, map_add, map_smul, map_smul, hI,
       RealForm.smul_eq_re_add_im c (D w)]⟩, D.continuous⟩
 
+omit fdE fdF in
 theorem complexify_apply (A : V →L[ℝ] V') (w : W) :
     complexify R R' A w = R'.embed (A (R.re w)) + Complex.I • R'.embed (A (R.im w)) := rfl
 
@@ -61,9 +62,10 @@ theorem complexify_apply (A : V →L[ℝ] V') (w : W) :
 def Covariant (h : B → B') (A : V →L[ℝ] V') : Prop :=
   ∀ b, (P.plane b).map (complexify R R' A).toLinearMap ≤ P'.plane (h b)
 
+omit fdE fdF in
 theorem complexify_embed (A : V →L[ℝ] V') (v : V) :
     complexify R R' A (R.embed v) = R'.embed (A v) := by
-  rw [complexify_apply (E := E) (F := F), R.re_embed, R.im_embed, map_zero, map_zero, smul_zero, add_zero]
+  rw [complexify_apply, R.re_embed, R.im_embed, map_zero, map_zero, smul_zero, add_zero]
 
 /-- Through quotient frames a covariant map is a holomorphic family of complex-linear maps. -/
 theorem linear_covariance (h : B → B') (hh : Hol a.charts a'.charts h)
@@ -154,13 +156,15 @@ theorem linear_covariance (h : B → B') (hh : Hol a.charts a'.charts h)
       Q'.matrix (h b) (complexify R R' A (σ b (Q.matrix b w)))
     rw [hdesc b hb (σ b) (hσ b hb.1)]
 
+omit fdE fdF in
 theorem re_complexify (A : V →L[ℝ] V') (w : W) :
     R'.re (complexify R R' A w) = A (R.re w) := by
-  rw [complexify_apply (E := E) (F := F), map_add, R'.re_embed, R'.re_I_embed, add_zero]
+  rw [complexify_apply, map_add, R'.re_embed, R'.re_I_embed, add_zero]
 
+omit fdE fdF in
 theorem im_complexify (A : V →L[ℝ] V') (w : W) :
     R'.im (complexify R R' A w) = A (R.im w) := by
-  rw [complexify_apply (E := E) (F := F), map_add, R'.im_embed, R'.im_I_embed, zero_add]
+  rw [complexify_apply, map_add, R'.im_embed, R'.im_I_embed, zero_add]
 
 /-- For a real isomorphism, covariance is the intertwining of the fibre complex structures. -/
 theorem covariance_iff_intertwines (h : B → B') (A : V ≃L[ℝ] V') :
@@ -176,10 +180,10 @@ theorem covariance_iff_intertwines (h : B → B') (A : V ≃L[ℝ] V') :
   have hconj : ∀ w, R'.conjMap (complexify R R' A' w) = complexify R R' A' (R.conjMap w) := by
     intro w
     refine R'.eq_of_re_im ?_ ?_
-    · rw [RealForm.re_conjMap, re_complexify (E := E) (F := F),
-        re_complexify (E := E) (F := F), RealForm.re_conjMap]
-    · rw [RealForm.im_conjMap, im_complexify (E := E) (F := F),
-        im_complexify (E := E) (F := F), RealForm.im_conjMap, map_neg]
+    · rw [RealForm.re_conjMap, re_complexify,
+        re_complexify, RealForm.re_conjMap]
+    · rw [RealForm.im_conjMap, im_complexify,
+        im_complexify, RealForm.im_conjMap, map_neg]
   constructor
   · intro hA b x
     obtain ⟨p, hp, q, hq, hpq⟩ := exists_add_of_isCompl (P.transverse b) (R.embed x)
@@ -189,11 +193,11 @@ theorem covariance_iff_intertwines (h : B → B') (A : V ≃L[ℝ] V') :
       exact hA b (Submodule.mem_map_of_mem hq)
     have h₁ : R'.embed (A' (fibreJ P b x)) =
         -Complex.I • complexify R R' A' p + Complex.I • complexify R R' A' q := by
-      rw [← complexify_embed (E := E) (F := F) (R := R) (R' := R') A' (fibreJ P b x), hJ, hpq, map_add, planeJ_apply_of_mem_left R hp,
+      rw [← complexify_embed (R := R) (R' := R') A' (fibreJ P b x), hJ, hpq, map_add, planeJ_apply_of_mem_left R hp,
         planeJ_apply_of_mem_right R hq, map_add, map_smul, map_smul]
     have h₂ : R'.embed (fibreJ P' (h b) (A' x)) =
         -Complex.I • complexify R R' A' p + Complex.I • complexify R R' A' q := by
-      rw [hJ', ← complexify_embed (E := E) (F := F) (R := R) (R' := R') A' x, hpq, map_add, map_add,
+      rw [hJ', ← complexify_embed (R := R) (R' := R') A' x, hpq, map_add, map_add,
         planeJ_apply_of_mem_left R' hp', planeJ_apply_of_mem_right R' hq']
     rw [← hA', ← hA', ← R'.re_embed (A' (fibreJ P b x)), h₁, ← h₂, R'.re_embed]
   · intro hA b
@@ -207,8 +211,8 @@ theorem covariance_iff_intertwines (h : B → B') (A : V ≃L[ℝ] V') :
     show R'.extend (fibreJ P' (h b)) (complexify R R' A' w) = _
     have hcomm : R'.extend (fibreJ P' (h b)) (complexify R R' A' w) =
         complexify R R' A' (R.extend (fibreJ P b) w) := by
-      rw [RealForm.extend_apply, complexify_apply (E := E) (F := F) A' (R.extend _ w),
-        re_complexify (E := E) (F := F), im_complexify (E := E) (F := F), R.re_extend,
+      rw [RealForm.extend_apply, complexify_apply A' (R.extend _ w),
+        re_complexify, im_complexify, R.re_extend,
         R.im_extend, hA', hA', hA', hA', hA, hA]
     rw [hcomm, hw', map_smul]
     rfl

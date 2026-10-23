@@ -13,7 +13,8 @@ The complex structure on `ℂ × ℂ` pulled back by the real-linear homeomorphi
 `F : (z, w) ↦ (z, w + z̄)` (`shearAtlas`, whose chart is `F`) has holomorphic projection to the
 first factor, holomorphic fibre inclusions and holomorphic fibre translations, but its constant
 section `z ↦ (z, 0)` is not holomorphic (`shearAtlas_counterexample`): the uniqueness of the
-period structure needs the holomorphy of the constant sections. In standard coordinates its
+period structure needs the holomorphy of the constant sections. Read through the real
+differentials of the identity between the standard structure and the shear structure, its
 complex structure is `DF⁻¹ ∘ i ∘ DF : (v₁, v₂) ↦ (i v₁, i v₂ + 2 i v̄₁)`.
 -/
 
@@ -91,8 +92,15 @@ theorem shearAtlas_counterexample :
     (∀ t : ℂ, Hol shearAtlas.charts shearAtlas.charts (fun p : ℂ × ℂ => (p.1,p.2+t))) ∧
     ¬ Hol (inferInstance : ChartedSpace ℂ ℂ) shearAtlas.charts (fun z => (z,0)) ∧
     (∀ p v : ℂ × ℂ,
-      fderiv ℝ conjugateShear.symm (conjugateShear p)
-        (Complex.I • fderiv ℝ conjugateShear p v) =
+      let A : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
+        @mfderiv ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+          (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ))
+          (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) _ shearAtlas.charts id p
+      let B : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) :=
+        @mfderiv ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+          (ℂ × ℂ) _ shearAtlas.charts (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+          (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ)) id p
+      B (Complex.I • A v) =
       (Complex.I*v.1,Complex.I*v.2+2*Complex.I*conj v.1)) := by
   obtain ⟨⟨eT, hto, hinv⟩, heT⟩ :=
     ComplexManifold.transport_biholomorph (E := ℂ × ℂ) (M := ℂ × ℂ) conjugateShear.symm
@@ -151,21 +159,59 @@ theorem shearAtlas_counterexample :
     have h₅ : DifferentiableAt ℂ (fun z : ℂ => conj z) 0 :=
       (contDiff_snd.comp h₃).differentiable one_ne_zero 0
     exact not_differentiableAt_conj 0 h₅
-  · let Sℝ : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) := (ContinuousLinearMap.fst ℝ ℂ ℂ).prod
+  · intro A B
+    let Sℝ : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) := (ContinuousLinearMap.fst ℝ ℂ ℂ).prod
       (ContinuousLinearMap.snd ℝ ℂ ℂ +
         Complex.conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ ℂ ℂ))
     let Tℝ : (ℂ × ℂ) →L[ℝ] (ℂ × ℂ) := (ContinuousLinearMap.fst ℝ ℂ ℂ).prod
       (ContinuousLinearMap.snd ℝ ℂ ℂ -
         Complex.conjCLE.toContinuousLinearMap.comp (ContinuousLinearMap.fst ℝ ℂ ℂ))
-    have hS : (conjugateShear : ℂ × ℂ → ℂ × ℂ) = Sℝ := rfl
-    have hT : (conjugateShear.symm : ℂ × ℂ → ℂ × ℂ) = Tℝ := rfl
-    rw [hS, hT, Sℝ.fderiv, Tℝ.fderiv]
+    -- the chart of the shear structure is the conjugate shear
+    have hchart : ∀ x y : ℂ × ℂ,
+        @chartAt (ℂ × ℂ) _ (ℂ × ℂ) _ shearAtlas.charts x y = conjugateShear y :=
+      fun x y => ComplexManifold.lift_homeomorph_apply _ _ y
+    have hA : A = Sℝ := by
+      have hd : @MDifferentiableAt ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ))
+            (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) _ shearAtlas.charts id p := by
+        simp only [mdifferentiableAt_iff]
+        refine ⟨continuous_id.continuousAt, ?_⟩
+        refine Sℝ.differentiableAt.differentiableWithinAt.congr (fun z _ => ?_) ?_
+        · simp only [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm,
+            modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_apply, id_eq]
+          exact hchart _ _
+        · simp only [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm,
+            modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_apply, id_eq]
+          exact hchart _ _
+      show @mfderiv ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ))
+            (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) _ shearAtlas.charts id p = Sℝ
+      unfold mfderiv
+      simp only [hd, modelWithCornersSelf_coe, range_id, fderivWithin_univ]
+      refine (Sℝ.hasFDerivAt.congr_of_eventuallyEq (Filter.Eventually.of_forall fun z => ?_)).fderiv
+      simp only [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm,
+            modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_apply, id_eq]
+      exact hchart _ _
+    have hB : B = Tℝ := by
+      have hd : @MDifferentiableAt ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ shearAtlas.charts (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ)) id p := by
+        simp only [mdifferentiableAt_iff]
+        refine ⟨continuous_id.continuousAt, ?_⟩
+        exact Tℝ.differentiableAt.differentiableWithinAt
+      show @mfderiv ℝ _ (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ shearAtlas.charts (ℂ × ℂ) _ _ (ℂ × ℂ) _ 𝓘(ℝ, ℂ × ℂ)
+            (ℂ × ℂ) _ (inferInstance : ChartedSpace (ℂ × ℂ) (ℂ × ℂ)) id p = Tℝ
+      unfold mfderiv
+      simp only [hd, modelWithCornersSelf_coe, range_id, fderivWithin_univ]
+      exact Tℝ.fderiv
+    rw [hA, hB]
     refine Prod.ext ?_ ?_
     · simp [Sℝ, Tℝ]
     · simp only [Sℝ, Tℝ, ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst',
         ContinuousLinearMap.coe_snd', ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
         ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply,
-        Prod.smul_fst, Prod.smul_snd, Prod.smul_mk, smul_eq_mul, map_mul, Complex.conj_I]
+        Prod.smul_mk, smul_eq_mul, map_mul, Complex.conj_I]
       ring
 
 end

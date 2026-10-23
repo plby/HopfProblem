@@ -145,7 +145,7 @@ theorem affine_hol_iff (h : B → B') (hh : Hol a.charts a'.charts h)
     refine Prod.ext rfl ?_
     show Q'.matrix (h (e.symm q.1)) (R'.embed (A ((frameRealEquiv P Q (e.symm q.1) hb).symm q.2) +
       t (e.symm q.1))) = C (e.symm q.1) q.2 + Q'.matrix (h (e.symm q.1)) (R'.embed (t (e.symm q.1)))
-    rw [map_add, map_add, ← complexify_embed (E := E) (F := F) (R := R) (R' := R') A,
+    rw [map_add, map_add, ← complexify_embed (R := R) (R' := R') A,
       hCeq _ (hSsub q.1 hq.1), ← frameRealEquiv_apply P Q _ hb,
       ContinuousLinearEquiv.apply_symm_apply]
 
@@ -211,7 +211,7 @@ theorem affineSection_symm (h : B ≃ₜ B') (hh : Bihol a.charts a'.charts h) (
     -(C b' (Q'.matrix (h (h.symm b')) (R'.embed (t (h.symm b')))))
   rw [Homeomorph.apply_symm_apply, ← hCeq b' hb'.2, map_neg, map_neg,
     show A.symm (t (h.symm b')) = A.symm.toContinuousLinearMap (t (h.symm b')) from rfl,
-    ← complexify_embed (E := E') (F := F') (R := R') (R' := R)]
+    ← complexify_embed (R := R') (R' := R)]
 
 /-- An affine map with covariant linear isomorphism and holomorphic translation part over a
 biholomorphism of bases is a biholomorphism, with explicit inverse. -/
