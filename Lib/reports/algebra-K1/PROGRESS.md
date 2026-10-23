@@ -18,10 +18,10 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B11 (N42–N43) `Center/Native/Algebra/MarkedExtension.lean` — `825cced0`.
 - B12 (N44–N45) `Center/Native/Algebra/AffineDeckComparison.lean` — `f7b5af3a`.
 - B13 (N46) `Center/Native/Algebra/ExteriorForm.lean` — `f5cb6715`.
-- B14 (N47) `Center/Native/Algebra/SquareZeroQuotient.lean` — the commit that adds this line.
+- B14 (N47) `Center/Native/Algebra/SquareZeroQuotient.lean` — `824ab09e`.
 
 ## Next
-- none — all fourteen boundaries done; remaining: the comprehensive gate (coordinator).
+- none: all fourteen boundaries done; final standard checks and closure counts recorded in the receipt. Remaining: the coordinator's comprehensive gate and merge.
 
 ## Blocked / returns
 - none.

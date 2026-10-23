@@ -331,4 +331,39 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Center.Native.Algebra.SquareZeroQuotient` → `Build completed successfully (8732 jobs).`
 - axioms: 8 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B14 commit (hash recorded in the next boundary's entry).
+- commit: `824ab09e`.
+
+## Returns and supplier waits
+
+None. All 47 nodes (329 outputs) were implemented with the recorded signatures; no node was
+returned to Stage 5 or Stage 1–3, and no supplier wait arose.
+
+Notes: the helper `torusMap` of B06 was renamed `torusEquivMap` before the B07 commit (B06 commit
+amended), since `torusMap` is a recorded output of N26. Frozen signatures with unused hypotheses
+give unused-variable linter warnings (listed per boundary); they are kept verbatim.
+
+## Final standard checks (head `824ab09e`)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9931 jobs).`;
+  853 `#print axioms` lists in the log, none outside `[propext, Classical.choice, Quot.sound]`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9644 jobs).`
+  (only the sanctioned `sorry` warning of `Challenge.lean:42`).
+- `lake.sh env lean Lib/AxiomAudit.lean` → exit 0; 5525 axiom lists, none outside the three; 0 errors.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps over `*.lean`: `Lib` imports of `Shared|Hopf|Center|W4W1`: 0; `Shared` imports of
+  `Hopf|Center`: 0; `Center` imports of `Hopf`: 0; no `sorry`/`axiom`/`opaque`/`native_decide` in the
+  new files; the new `Lib` files name no project constant.
+
+## Closure lines
+
+- `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP` → 103200 constants, 0 from `Shared.Proof.LCP`.
+- same with prefix `Hopf` → 0.
+- `Center.Native.Algebra.AffineDeckComparison Center.Native.Algebra.nativeSplitOrbitHomeomorph` → 41307 constants, 0 from `Shared.Proof.LCP`, 0 from `Hopf`.
+- `Center.Native.Algebra.ExteriorForm Center.Native.Algebra.native_exterior_comparisons` → 19598, 0 / 0.
+- `Center.Native.Algebra.SquareZeroQuotient Center.Native.Algebra.native_squareZero_character_exact` → 15326, 0 / 0.
+- `Center.Native.Algebra.MarkedExtension Center.Native.Algebra.native_normalized_view` → 9043, 0 / 0.
+
+## For the owner
+
+Nothing in the packet required a change of convention; the native values (`η(a₁) = (0,6,-6,-2)`,
+`η(a₂) = (0,0,-6,3)`, `Q₀(γ,δ) = 1`, `Q_Λ = -6 Q₀⁻¹`, `B₀` as the cusp exchange) are proved as frozen.
