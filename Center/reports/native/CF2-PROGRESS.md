@@ -64,6 +64,37 @@ report files), whose only importers are `CollapseFormula.lean` and `IntegralSpec
 both rebuilt green. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/` (`lk.sh`,
 `probe1.lean`, `probe2.lean`).
 
+## Integration with center/native (2026-10-23, integration seat, Claude Opus 5.5)
+
+Brief: `/home/goblin/seats/briefs/integrate-stage6-cf2.md` (steps 1 merge, 2 F1, 3 remaining
+review fixes, 4 Finish checks). Paused on the owner's instruction before any step was committed.
+
+State at the pause: head `1f464476` before this note (unchanged code); ledger sha256 re-verified
+(`5ae7d714…51e03b`); center/native is at `991a9365`, merge base `05eeac1d`. A trial
+`git merge --no-commit --no-ff center/native` was started and then **aborted** (`git merge --abort`);
+nothing of it is in the tree. Its findings, for the next agent:
+
+- Conflicts: `Center.lean`, `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean` (content;
+  append-only on both sides) and `Center/Native/CuspFibre/CollapseFormula.lean`,
+  `Center/Native/CuspFibre/IntegralSpecialization.lean` (add/add). `Lib.lean` merges cleanly.
+- The three append-only files resolve by "ours, then theirs minus non-blank lines already in ours"
+  (this drops the duplicate `import Center.Native.CuspFibre.CollapseFormula` and the duplicate
+  `nativeDegreeTwoCollapse_coordinates` audit lines); the scratch script
+  `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/union.py FILE…` does exactly that and was checked:
+  no markers left, no duplicate `import` lines. In `Center/Proof/AxiomAudit.lean` S3's side also
+  imports `Center.Native.CuspFibre.Collapse`; keep it.
+- In `Center/Proof/AxiomAudit.lean` the S3 side probes `NativeCollapseFormula`,
+  `nativeSpecialization`, `nativeSpecialization_pullback` next to the shared
+  `nativeDegreeTwoCollapse(_map,_coordinates)` lines; after F1 those three shared names refer to
+  CF2's unconditional declarations; S3's `hCF2` versions move verbatim to `Unused/` (renamed only as
+  the `Unused/` convention after the merge requires; audit them the way `Unused` is audited).
+- The add/add files were not yet opened; F1 not started; no build run.
+
+Precise next action: step 1 again — `git merge --no-commit --no-ff center/native`, run `union.py`
+on the three append-only files, hand-concatenate the two add/add files (S3 sections first, then
+CF2's; union of imports; one header), then F1 (step 2) in the same commit, build `Center`, commit
+"merge + F1", update this file. Steps 3 and 4 as the brief lists them.
+
 ## Tooling (scratch, not committed)
 
 `/home/goblin/.claude/jobs/06995e68/tmp/cf2/`: `parse.py` (ledger records → `Nxx.json`,
