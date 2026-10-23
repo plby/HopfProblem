@@ -404,3 +404,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N16 matched (whitespace normalised)
 - axioms (outputs and helpers): 11 names; 0 none, 11 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B17 (N17) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B17 commit (`feat(Lib): the framed basis of a triangle and the recovery sign`)
+- outputs (5): `framedBasis`, `framedBasis_apply`, `recovery_sign`, `inverse_sign_calculation`, `framed_coefficient_unit`
+- helpers (public, mathematics-only Lean details): `complementBasisOf`, `complementBasisOf_apply`, `Triangle.J_injective`, `triangleNilpotent_apply_apply`, `Triangle.G_eq`, `framedBasis_matrices`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N17 matched (whitespace normalised)
+- axioms (outputs and helpers): 11 names; 0 none, 11 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

@@ -28,10 +28,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B14 | N14 | B14 commit (`feat(Lib): exact finite orders of the triangle operators in rank two`) |
 | B15 | N15 | B15 commit (`feat(Lib): infinite peripheral order and the framed nilpotent`) |
 | B16 | N16 | B16 commit (`feat(Lib): triangles and framed triangles`) |
+| B17 | N17 | B17 commit (`feat(Lib): the framed basis of a triangle and the recovery sign`) |
 
 ## Next
 
-B17 (N17): `framedBasis` and the recovery-sign theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
+B18 (N18): `framedRecovery` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
 
 ## Blocked / returns
 

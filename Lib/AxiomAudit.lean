@@ -12492,3 +12492,25 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Triangle.J_sq
 #check @ProjectorExchange.Triangle.nilpotent_sq
 #print axioms ProjectorExchange.Triangle.nilpotent_sq
+#check @ProjectorExchange.framedBasis
+#print axioms ProjectorExchange.framedBasis
+#check @ProjectorExchange.framedBasis_apply
+#print axioms ProjectorExchange.framedBasis_apply
+#check @ProjectorExchange.recovery_sign
+#print axioms ProjectorExchange.recovery_sign
+#check @ProjectorExchange.inverse_sign_calculation
+#print axioms ProjectorExchange.inverse_sign_calculation
+#check @ProjectorExchange.framed_coefficient_unit
+#print axioms ProjectorExchange.framed_coefficient_unit
+#check @ProjectorExchange.complementBasisOf
+#print axioms ProjectorExchange.complementBasisOf
+#check @ProjectorExchange.complementBasisOf_apply
+#print axioms ProjectorExchange.complementBasisOf_apply
+#check @ProjectorExchange.Triangle.J_injective
+#print axioms ProjectorExchange.Triangle.J_injective
+#check @ProjectorExchange.triangleNilpotent_apply_apply
+#print axioms ProjectorExchange.triangleNilpotent_apply_apply
+#check @ProjectorExchange.Triangle.G_eq
+#print axioms ProjectorExchange.Triangle.G_eq
+#check @ProjectorExchange.framedBasis_matrices
+#print axioms ProjectorExchange.framedBasis_matrices
