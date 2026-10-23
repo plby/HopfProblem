@@ -410,7 +410,7 @@ every ledger §2 signature block, imports exactly the §4 union, each declared n
 and instance blocks are not redeclared), then a meta command compares the type of each
 `X_c2check` with the production `X` by `isDefEq` after positional universe instantiation.
 Command: `lake.sh env lean scratch/iface/C2IfaceCheck.lean` (source SHA-256 `3c687ddf…`).
-Result: 280 declarations compared; 279 equal; the one report, `base_coordinate_change`
+Result: 279 declarations compared; 278 equal; the one report, `base_coordinate_change`
 (UNIVERSE-COUNT), is a harness artefact (its record is a `∀`-type placed in a section with
 `include`d instances); checked separately as `example : <recorded ∀-type> :=
 @ComplexGeometry.base_coordinate_change` (BCC.lean, `84a7670e…`) → exit 0. The N03 representation

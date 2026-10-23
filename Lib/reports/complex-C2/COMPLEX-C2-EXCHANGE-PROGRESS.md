@@ -115,7 +115,7 @@ ledger §3 allows archive text that does not compile).
   harness adds the section's included instances to a `∀`-form statement).
 
 - Boundary E (alternating bridge, native closure, final checks) — commit `3d89cc88` plus the
-  receipt commit. Interface re-run: 279/280 equal, the 280th (`base_coordinate_change`) a
+  receipt commit. Interface re-run: 278/279 equal, the 279th (`base_coordinate_change`) a
   harness artefact checked separately. All standing checks green; receipt section
   "Exchange 2026-10-23" in `COMPLEX-C2-STAGE6.md`.
 
