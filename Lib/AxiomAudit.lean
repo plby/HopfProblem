@@ -11978,3 +11978,66 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.coefficientPullback_cup
 #check @SingularIntegralCohomology.orderedCup_top_period
 #print axioms SingularIntegralCohomology.orderedCup_top_period
+
+/-! ## Graph period coordinates -/
+
+#check @ComplexGeometry.realGraphPeriod
+#print axioms ComplexGeometry.realGraphPeriod
+#check @ComplexGeometry.realGraphInverse
+#print axioms ComplexGeometry.realGraphInverse
+#check @ComplexGeometry.realGraphPeriod_bijective_iff
+#print axioms ComplexGeometry.realGraphPeriod_bijective_iff
+#check @ComplexGeometry.realGraphInverse_left
+#print axioms ComplexGeometry.realGraphInverse_left
+#check @ComplexGeometry.realGraphInverse_right
+#print axioms ComplexGeometry.realGraphInverse_right
+#check @ComplexGeometry.GraphReal
+#print axioms ComplexGeometry.GraphReal
+#check @ComplexGeometry.GraphComplex
+#print axioms ComplexGeometry.GraphComplex
+#check @ComplexGeometry.graphBlockExchange
+#print axioms ComplexGeometry.graphBlockExchange
+#check @ComplexGeometry.graphQuotient
+#print axioms ComplexGeometry.graphQuotient
+#check @ComplexGeometry.originalGraphPlane
+#print axioms ComplexGeometry.originalGraphPlane
+#check @ComplexGeometry.graphQuotient_apply
+#print axioms ComplexGeometry.graphQuotient_apply
+#check @ComplexGeometry.originalGraphPlane_exchange
+#print axioms ComplexGeometry.originalGraphPlane_exchange
+#check @ComplexGeometry.originalGraphPlane_mem
+#print axioms ComplexGeometry.originalGraphPlane_mem
+#check @ComplexGeometry.originalGraphPlane_conjugate
+#print axioms ComplexGeometry.originalGraphPlane_conjugate
+#check @ComplexGeometry.originalGraphPlane_transverse_iff
+#print axioms ComplexGeometry.originalGraphPlane_transverse_iff
+#check @ComplexGeometry.graphQuotient_real
+#print axioms ComplexGeometry.graphQuotient_real
+#check @ComplexGeometry.originalGraphFrame
+#print axioms ComplexGeometry.originalGraphFrame
+#check @ComplexGeometry.originalGraphFrame_apply
+#print axioms ComplexGeometry.originalGraphFrame_apply
+#check @ComplexGeometry.originalGraphMatrixInput
+#print axioms ComplexGeometry.originalGraphMatrixInput
+#check @ComplexGeometry.originalGraphFamily
+#print axioms ComplexGeometry.originalGraphFamily
+#check @ComplexGeometry.originalGraphFamily_plane
+#print axioms ComplexGeometry.originalGraphFamily_plane
+#check @ComplexGeometry.originalGraphQuotientFrame
+#print axioms ComplexGeometry.originalGraphQuotientFrame
+#check @ComplexGeometry.originalGraphFamily_frame
+#print axioms ComplexGeometry.originalGraphFamily_frame
+#check @ComplexGeometry.originalGraphAtlas
+#print axioms ComplexGeometry.originalGraphAtlas
+#check @ComplexGeometry.originalGraphAtlas_compatible
+#print axioms ComplexGeometry.originalGraphAtlas_compatible
+#check @ComplexGeometry.originalGraphAtlas_sections
+#print axioms ComplexGeometry.originalGraphAtlas_sections
+#check @ComplexGeometry.originalGraphCoordinate
+#print axioms ComplexGeometry.originalGraphCoordinate
+#check @ComplexGeometry.originalGraphProductCharts
+#print axioms ComplexGeometry.originalGraphProductCharts
+#check @ComplexGeometry.originalGraphCoordinate_biholomorphic
+#print axioms ComplexGeometry.originalGraphCoordinate_biholomorphic
+#check @ComplexGeometry.originalGraphCoordinate_smooth
+#print axioms ComplexGeometry.originalGraphCoordinate_smooth

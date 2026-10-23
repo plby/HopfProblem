@@ -850,6 +850,8 @@ import Lib.Topology.MappingTorus.UnrollingCohomology
 import Lib.Topology.MappingTorus.RestrictionCohomology
 import Lib.Topology.MappingTorus.ImageCohomology
 
+import Lib.Geometry.Complex.PeriodPlane.Graph
+
 /-!
 # Reusable V10 Section 6 library
 
