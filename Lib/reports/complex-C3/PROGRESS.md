@@ -37,9 +37,11 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 ## In progress
 
 N03 and N06 are complete against the amended ledger. Fifteen boundaries are now complete.
-N49 is in progress: the chamber avoids the reflection loci; the centered disc
-coordinate, its inverse homeomorphism, and chamber connectedness are proved in
-a draft. The primitive-sector conclusion remains.
+N49 is in progress. `N49-PREFIX.md` beside this file preserves the checked
+proof prefix: centered coordinates, reflection normal forms, connectedness,
+exact order, and local open-wedge equality. All 83 prefix declarations have
+permitted axioms. Next: closed wedge, polar form, dihedral angle bound, then
+the two final primitive-sector conclusions. N49 is not a completed boundary.
 
 The comprehensive standard, chain, and audit builds pass after correcting this
 seat's two root import positions. Existing GraphAlgebra charged-target closures

@@ -3215,3 +3215,15 @@ checks remain due when its boundary is implemented. Logs are in this seat's
 `scratch/Final-*.log`; `scratch/Final-status.txt` records five exit-zero statuses.
 
 C3-N49 is in progress. No new Stage-5 or Stage-1–3 return is established.
+
+
+## C3-N49 — local wedge prefix checkpoint
+
+N49 remains in progress, with no new return. The checked prefix is preserved
+verbatim in `N49-PREFIX.md` beside this receipt, so it is recoverable from the
+branch alone. It proves the centered disc homeomorphism, reflection normal
+forms, chamber connectedness, preservation of exact order, wall separation,
+and the local open-wedge equality. The 83 declarations in the prefix axiom
+probe have only permitted axioms; source and probe exited 0. This does not
+claim the absent `triangle_primitive_sectors` output or a completed boundary.
+The next proof steps are the closed wedge, polar form, and dihedral angle bound.
