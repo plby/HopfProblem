@@ -132,7 +132,8 @@ None.
 Fixes from the independent review `exchange-complex-C2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES),
 one commit per item, in this order:
 
-1. Finding 1 — AxiomAudit probes for ten Lib §2 outputs — pending
+1. Finding 1 — AxiomAudit probes for ten Lib §2 outputs — done (`lake.sh build Lib.AxiomAudit` EXIT 0;
+   nine `[propext, Classical.choice, Quot.sound]`, `fibreTranslation` `[propext, Quot.sound]`)
 2. Finding 2 — stale phrase in the `vectorAtlas_unique` docstring — pending
 3. Finding 7 — archived declaration names in the Unused Shear header — pending
 4. Finding 3 — archived `shearAtlas_counterexample` text made verbatim to 991a9365 — pending

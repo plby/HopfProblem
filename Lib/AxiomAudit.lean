@@ -9829,6 +9829,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.ofQuotientMatrices
 #check @ComplexGeometry.ofQuotientMatrices_kernel
 #print axioms ComplexGeometry.ofQuotientMatrices_kernel
+#check @ComplexGeometry.fibreAtlas_id_hol
+#print axioms ComplexGeometry.fibreAtlas_id_hol
 #check @ComplexGeometry.period_choice_independent
 #print axioms ComplexGeometry.period_choice_independent
 
@@ -9891,11 +9893,17 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.quotient_hol_iff
 #check @ComplexGeometry.quotientAtlas_unique
 #print axioms ComplexGeometry.quotientAtlas_unique
+#check @ComplexGeometry.fibreTranslation
+#print axioms ComplexGeometry.fibreTranslation
+#check @ComplexGeometry.fibre_isQuotientCoveringMap
+#print axioms ComplexGeometry.fibre_isQuotientCoveringMap
 #check @ComplexGeometry.free_quotient_topology
 #print axioms ComplexGeometry.free_quotient_topology
 
 
 /-! ## `Lib.Geometry.Complex.TorusFamily` -/
+#check @ComplexGeometry.RealForm.pair
+#print axioms ComplexGeometry.RealForm.pair
 #check @ComplexGeometry.torusAtlas
 #print axioms ComplexGeometry.torusAtlas
 #check @ComplexGeometry.torusPairAtlas
@@ -9954,8 +9962,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.complexify_apply
 #check @ComplexGeometry.Covariant
 #print axioms ComplexGeometry.Covariant
+#check @ComplexGeometry.complexify_embed
+#print axioms ComplexGeometry.complexify_embed
 #check @ComplexGeometry.linear_covariance
 #print axioms ComplexGeometry.linear_covariance
+#check @ComplexGeometry.re_complexify
+#print axioms ComplexGeometry.re_complexify
+#check @ComplexGeometry.im_complexify
+#print axioms ComplexGeometry.im_complexify
 #check @ComplexGeometry.covariance_iff_intertwines
 #print axioms ComplexGeometry.covariance_iff_intertwines
 
@@ -9998,6 +10012,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.affine_hol_iff
 #check @ComplexGeometry.affine_biholomorphic
 #print axioms ComplexGeometry.affine_biholomorphic
+#check @ComplexGeometry.torusAffine_hol
+#print axioms ComplexGeometry.torusAffine_hol
 #check @ComplexGeometry.affine_torus_holomorphic
 #print axioms ComplexGeometry.affine_torus_holomorphic
 #check @ComplexGeometry.affine_torus_biholomorphic
@@ -10064,6 +10080,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.PullbackTorus
 #check @ComplexGeometry.pullbackTorusTopology
 #print axioms ComplexGeometry.pullbackTorusTopology
+#check @ComplexGeometry.pullbackTorusHomeomorph
+#print axioms ComplexGeometry.pullbackTorusHomeomorph
 #check @ComplexGeometry.pullbackTotalAtlas
 #print axioms ComplexGeometry.pullbackTotalAtlas
 #check @ComplexGeometry.torus_base_change
@@ -10260,6 +10278,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torsorPairsTopology
 #check @ComplexGeometry.torsorPairsAtlas
 #print axioms ComplexGeometry.torsorPairsAtlas
+#check @ComplexGeometry.pairsAtlas
+#print axioms ComplexGeometry.pairsAtlas
 #check @ComplexGeometry.pairsAtlas_fst_hol
 #print axioms ComplexGeometry.pairsAtlas_fst_hol
 #check @ComplexGeometry.pairsAtlas_snd_hol
