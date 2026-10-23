@@ -265,3 +265,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N02 matched (whitespace normalised)
 - axioms: 2 names; 0 none, 2 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B03 (N03) — `Lib/Algebra/ProjectorExchange/Basic.lean`
+
+- commit: B03 commit (`feat(Lib): the exchange isomorphism of a projector–exchange pair`)
+- outputs (8): `exchangeEquiv`, `exchangeEquiv_apply`, `exchangeEquiv_symm_apply`, `exchange_coordinates`, `standardPair`, `standardPair_apply`, `P_apply_of_mem`, `P_F_apply_of_mem`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Basic` — exit 0, `Build completed successfully (1844 jobs).`
+- signatures: ledger §2 records of N03 matched (whitespace normalised)
+- axioms: 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
+- note: helpers `ProjectorExchange.P_apply_of_mem`, `ProjectorExchange.P_F_apply_of_mem` (P fixes its range; P ∘ F kills it), axioms within the standard three

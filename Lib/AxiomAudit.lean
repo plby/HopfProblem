@@ -12238,3 +12238,19 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.complement_identities
 #check @ProjectorExchange.complement_range_ker
 #print axioms ProjectorExchange.complement_range_ker
+#check @ProjectorExchange.exchangeEquiv
+#print axioms ProjectorExchange.exchangeEquiv
+#check @ProjectorExchange.exchangeEquiv_apply
+#print axioms ProjectorExchange.exchangeEquiv_apply
+#check @ProjectorExchange.exchangeEquiv_symm_apply
+#print axioms ProjectorExchange.exchangeEquiv_symm_apply
+#check @ProjectorExchange.exchange_coordinates
+#print axioms ProjectorExchange.exchange_coordinates
+#check @ProjectorExchange.standardPair
+#print axioms ProjectorExchange.standardPair
+#check @ProjectorExchange.standardPair_apply
+#print axioms ProjectorExchange.standardPair_apply
+#check @ProjectorExchange.P_apply_of_mem
+#print axioms ProjectorExchange.P_apply_of_mem
+#check @ProjectorExchange.P_F_apply_of_mem
+#print axioms ProjectorExchange.P_F_apply_of_mem

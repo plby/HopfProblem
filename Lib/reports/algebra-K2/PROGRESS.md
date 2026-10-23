@@ -14,10 +14,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 |---|---|---|
 | B01 | N01 | B01 commit |
 | B02 | N02 | B02 commit (`feat(Lib): complementary idempotents of a projector–exchange pair`) |
+| B03 | N03 | B03 commit (`feat(Lib): the exchange isomorphism of a projector–exchange pair`) |
 
 ## Next
 
-B03 (N03) in `Lib/Algebra/ProjectorExchange/Basic.lean`.
+B04 (N04) in `Lib/Algebra/ProjectorExchange/Basic.lean`.
 
 ## Blocked / returns
 
