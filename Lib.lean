@@ -856,6 +856,14 @@ import Lib.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Lib.Topology.Homotopy.UnitIntervalContractible
 import Lib.Geometry.Toric.A2.MixedCycleCoordinates
 import Lib.Geometry.Toric.A2.PlanarHexagon
+import Lib.Algebra.ProjectorExchange.Basic
+import Lib.Algebra.ProjectorExchange.UniversalAlgebra
+import Lib.Algebra.ProjectorExchange.Integral
+import Lib.Algebra.ProjectorExchange.Triangle
+import Lib.Algebra.ProjectorExchange.Inverse
+import Lib.Algebra.ProjectorExchange.Conjugacy
+import Lib.Algebra.ProjectorExchange.GroupImage
+import Lib.Algebra.ProjectorExchange.Obstruction
 
 import Lib.Geometry.Complex.PeriodPlane.Graph
 import Lib.Geometry.Complex.Affine.ConstantAction

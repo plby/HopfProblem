@@ -12602,3 +12602,547 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.SmoothFan.faces
 #check @ComplexGeometry.SmoothFan.intersections
 #print axioms ComplexGeometry.SmoothFan.intersections
+
+/-! ## `Lib.Algebra.ProjectorExchange.Basic` -/
+
+#check @ProjectorExchange.Pair
+#print axioms ProjectorExchange.Pair
+#check @ProjectorExchange.complement
+#print axioms ProjectorExchange.complement
+#check @ProjectorExchange.Primitive
+#print axioms ProjectorExchange.Primitive
+#check @ProjectorExchange.IntegralOrientation
+#print axioms ProjectorExchange.IntegralOrientation
+#check @ProjectorExchange.Pair.mk
+#print axioms ProjectorExchange.Pair.mk
+#check @ProjectorExchange.Pair.P
+#print axioms ProjectorExchange.Pair.P
+#check @ProjectorExchange.Pair.F
+#print axioms ProjectorExchange.Pair.F
+#check @ProjectorExchange.Pair.P_sq
+#print axioms ProjectorExchange.Pair.P_sq
+#check @ProjectorExchange.Pair.F_sq
+#print axioms ProjectorExchange.Pair.F_sq
+#check @ProjectorExchange.Pair.exchange
+#print axioms ProjectorExchange.Pair.exchange
+#check @ProjectorExchange.complement_identities
+#print axioms ProjectorExchange.complement_identities
+#check @ProjectorExchange.complement_range_ker
+#print axioms ProjectorExchange.complement_range_ker
+#check @ProjectorExchange.exchangeEquiv
+#print axioms ProjectorExchange.exchangeEquiv
+#check @ProjectorExchange.exchangeEquiv_apply
+#print axioms ProjectorExchange.exchangeEquiv_apply
+#check @ProjectorExchange.exchangeEquiv_symm_apply
+#print axioms ProjectorExchange.exchangeEquiv_symm_apply
+#check @ProjectorExchange.exchange_coordinates
+#print axioms ProjectorExchange.exchange_coordinates
+#check @ProjectorExchange.standardPair
+#print axioms ProjectorExchange.standardPair
+#check @ProjectorExchange.standardPair_apply
+#print axioms ProjectorExchange.standardPair_apply
+#check @ProjectorExchange.P_apply_of_mem
+#print axioms ProjectorExchange.P_apply_of_mem
+#check @ProjectorExchange.P_F_apply_of_mem
+#print axioms ProjectorExchange.P_F_apply_of_mem
+#check @ProjectorExchange.Intertwines
+#print axioms ProjectorExchange.Intertwines
+#check @ProjectorExchange.diagonalIntertwiner
+#print axioms ProjectorExchange.diagonalIntertwiner
+#check @ProjectorExchange.intertwinerEquiv
+#print axioms ProjectorExchange.intertwinerEquiv
+#check @ProjectorExchange.intertwinerEquiv_symm_apply
+#print axioms ProjectorExchange.intertwinerEquiv_symm_apply
+#check @ProjectorExchange.diagonalIntertwiner_id
+#print axioms ProjectorExchange.diagonalIntertwiner_id
+#check @ProjectorExchange.diagonalIntertwiner_comp
+#print axioms ProjectorExchange.diagonalIntertwiner_comp
+#check @ProjectorExchange.commutant
+#print axioms ProjectorExchange.commutant
+#check @ProjectorExchange.commutantEquiv
+#print axioms ProjectorExchange.commutantEquiv
+#check @ProjectorExchange.commutantEquiv_symm_apply
+#print axioms ProjectorExchange.commutantEquiv_symm_apply
+#check @ProjectorExchange.commutantUnitsEquiv
+#print axioms ProjectorExchange.commutantUnitsEquiv
+#check @ProjectorExchange.commutantUnitsEquiv_apply
+#print axioms ProjectorExchange.commutantUnitsEquiv_apply
+#check @ProjectorExchange.diagonalIntertwiner_exchange
+#print axioms ProjectorExchange.diagonalIntertwiner_exchange
+#check @ProjectorExchange.diagonalIntertwiner_intertwines
+#print axioms ProjectorExchange.diagonalIntertwiner_intertwines
+#check @ProjectorExchange.Intertwines.mapsTo
+#print axioms ProjectorExchange.Intertwines.mapsTo
+#check @ProjectorExchange.Intertwines.eq_diagonal
+#print axioms ProjectorExchange.Intertwines.eq_diagonal
+#check @ProjectorExchange.diagonalIntertwiner_restrict
+#print axioms ProjectorExchange.diagonalIntertwiner_restrict
+#check @ProjectorExchange.mem_commutant_iff
+#print axioms ProjectorExchange.mem_commutant_iff
+
+/-! ## `Lib.Algebra.ProjectorExchange.UniversalAlgebra` -/
+
+#check @ProjectorExchange.matrixUnits
+#print axioms ProjectorExchange.matrixUnits
+#check @ProjectorExchange.matrixUnits_mul
+#print axioms ProjectorExchange.matrixUnits_mul
+#check @ProjectorExchange.matrixUnits_sum
+#print axioms ProjectorExchange.matrixUnits_sum
+#check @ProjectorExchange.Pair.P_mul_P
+#print axioms ProjectorExchange.Pair.P_mul_P
+#check @ProjectorExchange.Pair.F_mul_F
+#print axioms ProjectorExchange.Pair.F_mul_F
+#check @ProjectorExchange.Pair.P_mul_F_mul_P
+#print axioms ProjectorExchange.Pair.P_mul_F_mul_P
+#check @ProjectorExchange.projectorMatrix
+#print axioms ProjectorExchange.projectorMatrix
+#check @ProjectorExchange.exchangeMatrix
+#print axioms ProjectorExchange.exchangeMatrix
+#check @ProjectorExchange.presentationRel
+#print axioms ProjectorExchange.presentationRel
+#check @ProjectorExchange.Universal
+#print axioms ProjectorExchange.Universal
+#check @ProjectorExchange.presentationIdeal
+#print axioms ProjectorExchange.presentationIdeal
+#check @ProjectorExchange.presentationQuotientEquiv
+#print axioms ProjectorExchange.presentationQuotientEquiv
+#check @ProjectorExchange.presentationQuotientEquiv_mk
+#print axioms ProjectorExchange.presentationQuotientEquiv_mk
+#check @ProjectorExchange.universalEquivMatrix
+#print axioms ProjectorExchange.universalEquivMatrix
+#check @ProjectorExchange.universalEquivMatrix_generators
+#print axioms ProjectorExchange.universalEquivMatrix_generators
+#check @ProjectorExchange.evaluation
+#print axioms ProjectorExchange.evaluation
+#check @ProjectorExchange.evaluation_apply
+#print axioms ProjectorExchange.evaluation_apply
+#check @ProjectorExchange.evaluation_unique
+#print axioms ProjectorExchange.evaluation_unique
+#check @ProjectorExchange.evaluation_generators
+#print axioms ProjectorExchange.evaluation_generators
+#check @ProjectorExchange.universalEquivMatrix_unique
+#print axioms ProjectorExchange.universalEquivMatrix_unique
+#check @ProjectorExchange.presentationRel_sub_mem
+#print axioms ProjectorExchange.presentationRel_sub_mem
+#check @ProjectorExchange.mkRingHom_eq_zero_of_mem
+#print axioms ProjectorExchange.mkRingHom_eq_zero_of_mem
+#check @ProjectorExchange.matrixPair
+#print axioms ProjectorExchange.matrixPair
+#check @ProjectorExchange.matrixUnits_matrixPair
+#print axioms ProjectorExchange.matrixUnits_matrixPair
+#check @ProjectorExchange.universalPair
+#print axioms ProjectorExchange.universalPair
+#check @ProjectorExchange.eq_evaluation
+#print axioms ProjectorExchange.eq_evaluation
+#check @ProjectorExchange.representation
+#print axioms ProjectorExchange.representation
+#check @ProjectorExchange.representation_range
+#print axioms ProjectorExchange.representation_range
+#check @ProjectorExchange.representation_coordinates
+#print axioms ProjectorExchange.representation_coordinates
+#check @ProjectorExchange.representation_kernel
+#print axioms ProjectorExchange.representation_kernel
+#check @ProjectorExchange.representedAlgebraEquiv
+#print axioms ProjectorExchange.representedAlgebraEquiv
+#check @ProjectorExchange.representedAlgebraEquiv_apply
+#print axioms ProjectorExchange.representedAlgebraEquiv_apply
+#check @ProjectorExchange.annihilator_eq
+#print axioms ProjectorExchange.annihilator_eq
+#check @ProjectorExchange.representation_injective_iff
+#print axioms ProjectorExchange.representation_injective_iff
+#check @ProjectorExchange.modTwoRepresentedAlgebraEquiv
+#print axioms ProjectorExchange.modTwoRepresentedAlgebraEquiv
+#check @ProjectorExchange.entryReduction
+#print axioms ProjectorExchange.entryReduction
+#check @ProjectorExchange.entryReduction_surjective
+#print axioms ProjectorExchange.entryReduction_surjective
+#check @ProjectorExchange.ker_representation_eq
+#print axioms ProjectorExchange.ker_representation_eq
+
+/-! ## `Lib.Algebra.ProjectorExchange.Integral` -/
+
+#check @ProjectorExchange.integral_summands
+#print axioms ProjectorExchange.integral_summands
+#check @ProjectorExchange.summand_free_finite_torsionFree
+#print axioms ProjectorExchange.summand_free_finite_torsionFree
+#check @ProjectorExchange.zsmul_eq_quotient_smul
+#print axioms ProjectorExchange.zsmul_eq_quotient_smul
+#check @ProjectorExchange.summand_free_finite_primitive
+#print axioms ProjectorExchange.summand_free_finite_primitive
+#check @ProjectorExchange.finrank_eq_two_mul_finrank_range
+#print axioms ProjectorExchange.finrank_eq_two_mul_finrank_range
+#check @ProjectorExchange.exchangeBasis
+#print axioms ProjectorExchange.exchangeBasis
+#check @ProjectorExchange.exchangeBasis_apply
+#print axioms ProjectorExchange.exchangeBasis_apply
+#check @ProjectorExchange.exchangeBasis_matrices
+#print axioms ProjectorExchange.exchangeBasis_matrices
+#check @ProjectorExchange.exists_range_basis
+#print axioms ProjectorExchange.exists_range_basis
+#check @ProjectorExchange.exchangeBasis_eq_or_neg
+#print axioms ProjectorExchange.exchangeBasis_eq_or_neg
+#check @ProjectorExchange.submoduleBasis
+#print axioms ProjectorExchange.submoduleBasis
+#check @ProjectorExchange.submoduleBasis_apply
+#print axioms ProjectorExchange.submoduleBasis_apply
+#check @ProjectorExchange.exchangeBasisOf
+#print axioms ProjectorExchange.exchangeBasisOf
+#check @ProjectorExchange.exchangeBasisOf_apply
+#print axioms ProjectorExchange.exchangeBasisOf_apply
+#check @ProjectorExchange.exchangeBasis_action
+#print axioms ProjectorExchange.exchangeBasis_action
+#check @ProjectorExchange.span_basis_eq_range
+#print axioms ProjectorExchange.span_basis_eq_range
+#check @ProjectorExchange.basis_fin_one_eq_or_neg
+#print axioms ProjectorExchange.basis_fin_one_eq_or_neg
+
+/-! ## `Lib.Algebra.ProjectorExchange.Triangle` -/
+
+#check @ProjectorExchange.coreNilpotent
+#print axioms ProjectorExchange.coreNilpotent
+#check @ProjectorExchange.triangleFour
+#print axioms ProjectorExchange.triangleFour
+#check @ProjectorExchange.triangleThree
+#print axioms ProjectorExchange.triangleThree
+#check @ProjectorExchange.peripheralEnd
+#print axioms ProjectorExchange.peripheralEnd
+#check @ProjectorExchange.coreNilpotent_eq
+#print axioms ProjectorExchange.coreNilpotent_eq
+#check @ProjectorExchange.triangle_coordinates
+#print axioms ProjectorExchange.triangle_coordinates
+#check @ProjectorExchange.F_F_apply
+#print axioms ProjectorExchange.F_F_apply
+#check @ProjectorExchange.triangle_identities
+#print axioms ProjectorExchange.triangle_identities
+#check @ProjectorExchange.threeUnit
+#print axioms ProjectorExchange.threeUnit
+#check @ProjectorExchange.fourUnit
+#print axioms ProjectorExchange.fourUnit
+#check @ProjectorExchange.peripheralUnit
+#print axioms ProjectorExchange.peripheralUnit
+#check @ProjectorExchange.triangle_unit_values
+#print axioms ProjectorExchange.triangle_unit_values
+#check @ProjectorExchange.triangle_square_coordinates
+#print axioms ProjectorExchange.triangle_square_coordinates
+#check @ProjectorExchange.triangle_products_coordinates
+#print axioms ProjectorExchange.triangle_products_coordinates
+#check @ProjectorExchange.matrixPair_triangle_identities
+#print axioms ProjectorExchange.matrixPair_triangle_identities
+#check @ProjectorExchange.map_triangle
+#print axioms ProjectorExchange.map_triangle
+#check @ProjectorExchange.peripheral_zpow
+#print axioms ProjectorExchange.peripheral_zpow
+#check @ProjectorExchange.exact_finite_orders
+#print axioms ProjectorExchange.exact_finite_orders
+#check @ProjectorExchange.triangle_matrices
+#print axioms ProjectorExchange.triangle_matrices
+#check @ProjectorExchange.matrixPair_triangle_matrices
+#print axioms ProjectorExchange.matrixPair_triangle_matrices
+#check @ProjectorExchange.peripheral_infinite_order
+#print axioms ProjectorExchange.peripheral_infinite_order
+#check @ProjectorExchange.peripheral_basis_powers
+#print axioms ProjectorExchange.peripheral_basis_powers
+#check @ProjectorExchange.framed_nilpotent
+#print axioms ProjectorExchange.framed_nilpotent
+#check @ProjectorExchange.triangleFour_apply_of_mem
+#print axioms ProjectorExchange.triangleFour_apply_of_mem
+#check @ProjectorExchange.coreNilpotent_range_ker
+#print axioms ProjectorExchange.coreNilpotent_range_ker
+
+/-! ## `Lib.Algebra.ProjectorExchange.Inverse` -/
+
+#check @ProjectorExchange.Triangle
+#print axioms ProjectorExchange.Triangle
+#check @ProjectorExchange.triangleNilpotent
+#print axioms ProjectorExchange.triangleNilpotent
+#check @ProjectorExchange.Framed
+#print axioms ProjectorExchange.Framed
+#check @ProjectorExchange.triangleGUnit
+#print axioms ProjectorExchange.triangleGUnit
+#check @ProjectorExchange.triangleJUnit
+#print axioms ProjectorExchange.triangleJUnit
+#check @ProjectorExchange.Triangle.mk
+#print axioms ProjectorExchange.Triangle.mk
+#check @ProjectorExchange.Triangle.G
+#print axioms ProjectorExchange.Triangle.G
+#check @ProjectorExchange.Triangle.J
+#print axioms ProjectorExchange.Triangle.J
+#check @ProjectorExchange.Triangle.G_cube
+#print axioms ProjectorExchange.Triangle.G_cube
+#check @ProjectorExchange.Triangle.J_sq
+#print axioms ProjectorExchange.Triangle.J_sq
+#check @ProjectorExchange.Triangle.nilpotent_sq
+#print axioms ProjectorExchange.Triangle.nilpotent_sq
+#check @ProjectorExchange.framedBasis
+#print axioms ProjectorExchange.framedBasis
+#check @ProjectorExchange.framedBasis_apply
+#print axioms ProjectorExchange.framedBasis_apply
+#check @ProjectorExchange.recovery_sign
+#print axioms ProjectorExchange.recovery_sign
+#check @ProjectorExchange.inverse_sign_calculation
+#print axioms ProjectorExchange.inverse_sign_calculation
+#check @ProjectorExchange.framed_coefficient_unit
+#print axioms ProjectorExchange.framed_coefficient_unit
+#check @ProjectorExchange.complementBasisOf
+#print axioms ProjectorExchange.complementBasisOf
+#check @ProjectorExchange.complementBasisOf_apply
+#print axioms ProjectorExchange.complementBasisOf_apply
+#check @ProjectorExchange.Triangle.J_injective
+#print axioms ProjectorExchange.Triangle.J_injective
+#check @ProjectorExchange.triangleNilpotent_apply_apply
+#print axioms ProjectorExchange.triangleNilpotent_apply_apply
+#check @ProjectorExchange.Triangle.G_eq
+#print axioms ProjectorExchange.Triangle.G_eq
+#check @ProjectorExchange.framedBasis_matrices
+#print axioms ProjectorExchange.framedBasis_matrices
+#check @ProjectorExchange.framedRecovery
+#print axioms ProjectorExchange.framedRecovery
+#check @ProjectorExchange.framedRecovery_spec
+#print axioms ProjectorExchange.framedRecovery_spec
+#check @ProjectorExchange.recover_forward
+#print axioms ProjectorExchange.recover_forward
+#check @ProjectorExchange.recovery_intertwines
+#print axioms ProjectorExchange.recovery_intertwines
+#check @ProjectorExchange.framed_range_basis
+#print axioms ProjectorExchange.framed_range_basis
+#check @ProjectorExchange.toMatrixRingHom
+#print axioms ProjectorExchange.toMatrixRingHom
+#check @ProjectorExchange.toMatrixRingHom_apply
+#print axioms ProjectorExchange.toMatrixRingHom_apply
+#check @ProjectorExchange.toMatrixRingHom_injective
+#print axioms ProjectorExchange.toMatrixRingHom_injective
+#check @ProjectorExchange.pair_relations_of_injective
+#print axioms ProjectorExchange.pair_relations_of_injective
+#check @ProjectorExchange.framed_recovery_matrices
+#print axioms ProjectorExchange.framed_recovery_matrices
+#check @ProjectorExchange.Pair.eq_of_P_F
+#print axioms ProjectorExchange.Pair.eq_of_P_F
+#check @ProjectorExchange.rationalMatrix
+#print axioms ProjectorExchange.rationalMatrix
+#check @ProjectorExchange.rationalMatrix_baseChange
+#print axioms ProjectorExchange.rationalMatrix_baseChange
+#check @ProjectorExchange.triangle_rational_invariants
+#print axioms ProjectorExchange.triangle_rational_invariants
+#check @ProjectorExchange.rational_quadratics_irreducible
+#print axioms ProjectorExchange.rational_quadratics_irreducible
+#check @ProjectorExchange.rationalMatrixRingHom
+#print axioms ProjectorExchange.rationalMatrixRingHom
+#check @ProjectorExchange.rationalMatrixRingHom_apply
+#print axioms ProjectorExchange.rationalMatrixRingHom_apply
+#check @ProjectorExchange.irreducible_of_natDegree_eq_two
+#print axioms ProjectorExchange.irreducible_of_natDegree_eq_two
+#check @ProjectorExchange.fin_two_cayley_hamilton
+#print axioms ProjectorExchange.fin_two_cayley_hamilton
+#check @ProjectorExchange.fin_two_sq_neg_one
+#print axioms ProjectorExchange.fin_two_sq_neg_one
+#check @ProjectorExchange.fin_two_cube_one
+#print axioms ProjectorExchange.fin_two_cube_one
+#check @ProjectorExchange.fin_two_triangle
+#print axioms ProjectorExchange.fin_two_triangle
+#check @ProjectorExchange.primitive_kernel_completion
+#print axioms ProjectorExchange.primitive_kernel_completion
+#check @ProjectorExchange.square_zero_rank_two
+#print axioms ProjectorExchange.square_zero_rank_two
+#check @ProjectorExchange.noZeroSMulDivisors_of_injective
+#print axioms ProjectorExchange.noZeroSMulDivisors_of_injective
+#check @ProjectorExchange.noZeroSMulDivisors_quotient_ker
+#print axioms ProjectorExchange.noZeroSMulDivisors_quotient_ker
+#check @ProjectorExchange.primitive_ker
+#print axioms ProjectorExchange.primitive_ker
+#check @ProjectorExchange.triangleNilpotent_mul_self
+#print axioms ProjectorExchange.triangleNilpotent_mul_self
+#check @ProjectorExchange.rationalMatrix_injective
+#print axioms ProjectorExchange.rationalMatrix_injective
+#check @ProjectorExchange.kernel_basis_completion
+#print axioms ProjectorExchange.kernel_basis_completion
+#check @ProjectorExchange.triangle_integral_coefficients
+#print axioms ProjectorExchange.triangle_integral_coefficients
+#check @ProjectorExchange.automaticPrimitiveSplitting
+#print axioms ProjectorExchange.automaticPrimitiveSplitting
+#check @ProjectorExchange.exists_span_singleton_eq
+#print axioms ProjectorExchange.exists_span_singleton_eq
+#check @ProjectorExchange.isCompl_span_basis_fin_two
+#print axioms ProjectorExchange.isCompl_span_basis_fin_two
+#check @ProjectorExchange.triangleEquiv
+#print axioms ProjectorExchange.triangleEquiv
+#check @ProjectorExchange.triangleEquiv_formulas
+#print axioms ProjectorExchange.triangleEquiv_formulas
+#check @ProjectorExchange.triangleEquiv_intertwines
+#print axioms ProjectorExchange.triangleEquiv_intertwines
+#check @ProjectorExchange.triangle_exact_orders
+#print axioms ProjectorExchange.triangle_exact_orders
+#check @ProjectorExchange.pairTriangle
+#print axioms ProjectorExchange.pairTriangle
+#check @ProjectorExchange.Triangle.eq_of_G_J
+#print axioms ProjectorExchange.Triangle.eq_of_G_J
+#check @ProjectorExchange.Intertwines.triangle
+#print axioms ProjectorExchange.Intertwines.triangle
+
+/-! ## `Lib.Algebra.ProjectorExchange.Conjugacy` -/
+
+#check @ProjectorExchange.intertwiningIso
+#print axioms ProjectorExchange.intertwiningIso
+#check @ProjectorExchange.intertwiningIso_spec
+#print axioms ProjectorExchange.intertwiningIso_spec
+#check @ProjectorExchange.exists_intertwiningIso
+#print axioms ProjectorExchange.exists_intertwiningIso
+#check @ProjectorExchange.intertwiner_eq_zsmul
+#print axioms ProjectorExchange.intertwiner_eq_zsmul
+#check @ProjectorExchange.zsmul_intertwiner_bijective_iff
+#print axioms ProjectorExchange.zsmul_intertwiner_bijective_iff
+#check @ProjectorExchange.intertwiningIso_eq_pm
+#print axioms ProjectorExchange.intertwiningIso_eq_pm
+#check @ProjectorExchange.commute_pair_eq_zsmul
+#print axioms ProjectorExchange.commute_pair_eq_zsmul
+#check @ProjectorExchange.zsmul_left_injective_of_free
+#print axioms ProjectorExchange.zsmul_left_injective_of_free
+#check @ProjectorExchange.basisVolume
+#print axioms ProjectorExchange.basisVolume
+#check @ProjectorExchange.orientationSign
+#print axioms ProjectorExchange.orientationSign
+#check @ProjectorExchange.PreservesOrientation
+#print axioms ProjectorExchange.PreservesOrientation
+#check @ProjectorExchange.orientationSign_independent
+#print axioms ProjectorExchange.orientationSign_independent
+#check @ProjectorExchange.oriented_conjugacy
+#print axioms ProjectorExchange.oriented_conjugacy
+#check @ProjectorExchange.neg_intertwiner_det
+#print axioms ProjectorExchange.neg_intertwiner_det
+#check @ProjectorExchange.ιMulti_neg_neg
+#print axioms ProjectorExchange.ιMulti_neg_neg
+#check @ProjectorExchange.ιMulti_snd_neg
+#print axioms ProjectorExchange.ιMulti_snd_neg
+#check @ProjectorExchange.exists_eq_zsmul_basisVolume
+#print axioms ProjectorExchange.exists_eq_zsmul_basisVolume
+#check @ProjectorExchange.orientation_repr_basisVolume
+#print axioms ProjectorExchange.orientation_repr_basisVolume
+#check @ProjectorExchange.basisVolume_exchangeBasis
+#print axioms ProjectorExchange.basisVolume_exchangeBasis
+#check @ProjectorExchange.map_basisVolume
+#print axioms ProjectorExchange.map_basisVolume
+#check @ProjectorExchange.coordinatePair
+#print axioms ProjectorExchange.coordinatePair
+#check @ProjectorExchange.reversePair
+#print axioms ProjectorExchange.reversePair
+#check @ProjectorExchange.orientation_reversal_matrices
+#print axioms ProjectorExchange.orientation_reversal_matrices
+#check @ProjectorExchange.both_orientation_signs
+#print axioms ProjectorExchange.both_orientation_signs
+
+/-! ## `Lib.Algebra.ProjectorExchange.GroupImage` -/
+
+#check @ProjectorExchange.CyclicFactors
+#print axioms ProjectorExchange.CyclicFactors
+#check @ProjectorExchange.CoreGroup
+#print axioms ProjectorExchange.CoreGroup
+#check @ProjectorExchange.generatorThree
+#print axioms ProjectorExchange.generatorThree
+#check @ProjectorExchange.generatorFour
+#print axioms ProjectorExchange.generatorFour
+#check @ProjectorExchange.peripheralWord
+#print axioms ProjectorExchange.peripheralWord
+#check @ProjectorExchange.triangleRepresentation
+#print axioms ProjectorExchange.triangleRepresentation
+#check @ProjectorExchange.triangleRepresentation_generators
+#print axioms ProjectorExchange.triangleRepresentation_generators
+#check @ProjectorExchange.triangleRepresentation_unique
+#print axioms ProjectorExchange.triangleRepresentation_unique
+#check @ProjectorExchange.triangleRepresentation_orders_det
+#print axioms ProjectorExchange.triangleRepresentation_orders_det
+#check @ProjectorExchange.coreGroupEquivCoprod
+#print axioms ProjectorExchange.coreGroupEquivCoprod
+#check @ProjectorExchange.coreGroupEquivCoprod_generators
+#print axioms ProjectorExchange.coreGroupEquivCoprod_generators
+#check @ProjectorExchange.cyclicHom
+#print axioms ProjectorExchange.cyclicHom
+#check @ProjectorExchange.cyclicHom_generator
+#print axioms ProjectorExchange.cyclicHom_generator
+#check @ProjectorExchange.cyclic_hom_ext
+#print axioms ProjectorExchange.cyclic_hom_ext
+#check @ProjectorExchange.threeUnit_pow
+#print axioms ProjectorExchange.threeUnit_pow
+#check @ProjectorExchange.fourUnit_pow
+#print axioms ProjectorExchange.fourUnit_pow
+#check @ProjectorExchange.triangleFactorHom
+#print axioms ProjectorExchange.triangleFactorHom
+#check @ProjectorExchange.coreGroup_hom_ext
+#print axioms ProjectorExchange.coreGroup_hom_ext
+#check @ProjectorExchange.coordinateRepresentation
+#print axioms ProjectorExchange.coordinateRepresentation
+#check @ProjectorExchange.coordinateRepresentation_apply
+#print axioms ProjectorExchange.coordinateRepresentation_apply
+#check @ProjectorExchange.coordinateRepresentation_generators
+#print axioms ProjectorExchange.coordinateRepresentation_generators
+#check @ProjectorExchange.range_eq_specialLinear
+#print axioms ProjectorExchange.range_eq_specialLinear
+#check @ProjectorExchange.triangleRepresentation_det
+#print axioms ProjectorExchange.triangleRepresentation_det
+#check @ProjectorExchange.killedWord
+#print axioms ProjectorExchange.killedWord
+#check @ProjectorExchange.killedWord_ne_one
+#print axioms ProjectorExchange.killedWord_ne_one
+#check @ProjectorExchange.killedWord_mem_kernel
+#print axioms ProjectorExchange.killedWord_mem_kernel
+
+/-! ## `Lib.Algebra.ProjectorExchange.Obstruction` -/
+
+#check @ProjectorExchange.nilpotent_range_ker
+#print axioms ProjectorExchange.nilpotent_range_ker
+#check @ProjectorExchange.nilpotentRestrictionEquiv
+#print axioms ProjectorExchange.nilpotentRestrictionEquiv
+#check @ProjectorExchange.nilpotentRestrictionEquiv_apply
+#print axioms ProjectorExchange.nilpotentRestrictionEquiv_apply
+#check @ProjectorExchange.rank_obstruction
+#print axioms ProjectorExchange.rank_obstruction
+#check @ProjectorExchange.rank_two_nilpotent_not_rank_one
+#print axioms ProjectorExchange.rank_two_nilpotent_not_rank_one
+#check @ProjectorExchange.mapPair
+#print axioms ProjectorExchange.mapPair
+#check @ProjectorExchange.exchange_square
+#print axioms ProjectorExchange.exchange_square
+#check @ProjectorExchange.mapPair_four
+#print axioms ProjectorExchange.mapPair_four
+#check @ProjectorExchange.conjugatePair
+#print axioms ProjectorExchange.conjugatePair
+#check @ProjectorExchange.baseChangePair
+#print axioms ProjectorExchange.baseChangePair
+#check @ProjectorExchange.conjugatePair_four
+#print axioms ProjectorExchange.conjugatePair_four
+#check @ProjectorExchange.baseChangePair_four
+#print axioms ProjectorExchange.baseChangePair_four
+#check @ProjectorExchange.conjRingHom
+#print axioms ProjectorExchange.conjRingHom
+#check @ProjectorExchange.not_conjugate_of_two_smul_ne_zero
+#print axioms ProjectorExchange.not_conjugate_of_two_smul_ne_zero
+#check @ProjectorExchange.eigenvector_obstruction
+#print axioms ProjectorExchange.eigenvector_obstruction
+#check @ProjectorExchange.two_smul_ne_zero_of_injective
+#print axioms ProjectorExchange.two_smul_ne_zero_of_injective
+#check @ProjectorExchange.two_smul_ne_zero_of_torsionFree
+#print axioms ProjectorExchange.two_smul_ne_zero_of_torsionFree
+#check @ProjectorExchange.two_smul_ne_zero_of_field
+#print axioms ProjectorExchange.two_smul_ne_zero_of_field
+#check @ProjectorExchange.lattice_baseChange_injective
+#print axioms ProjectorExchange.lattice_baseChange_injective
+#check @ProjectorExchange.scalarExtension_obstruction
+#print axioms ProjectorExchange.scalarExtension_obstruction
+#check @ProjectorExchange.rank_four_example
+#print axioms ProjectorExchange.rank_four_example
+#check @ProjectorExchange.enlargedFour
+#print axioms ProjectorExchange.enlargedFour
+#check @ProjectorExchange.trivial_summand_obstruction
+#print axioms ProjectorExchange.trivial_summand_obstruction
+#check @ProjectorExchange.characteristic_two_squares
+#print axioms ProjectorExchange.characteristic_two_squares
+#check @ProjectorExchange.zmod_two_neg_eq
+#print axioms ProjectorExchange.zmod_two_neg_eq
+#check @ProjectorExchange.orderOnlyG
+#print axioms ProjectorExchange.orderOnlyG
+#check @ProjectorExchange.orderOnlyJ
+#print axioms ProjectorExchange.orderOnlyJ
+#check @ProjectorExchange.local_orders_counterexample
+#print axioms ProjectorExchange.local_orders_counterexample
+#check @ProjectorExchange.counterexample_eigenvalues
+#print axioms ProjectorExchange.counterexample_eigenvalues
+#check @ProjectorExchange.orientationSign_reversePair
+#print axioms ProjectorExchange.orientationSign_reversePair
