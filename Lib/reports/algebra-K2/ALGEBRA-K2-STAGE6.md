@@ -602,3 +602,93 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
 - note: N37 is the export manifest: no declaration of its own; every public output of N01–N36 is in the modules above
+
+## Commits
+
+The boundary sections above name each commit by its subject; the hashes on branch
+`seat/stage6-algebra-K2` (base `304a1391`) are:
+
+| Boundary | Nodes | Commit | Subject |
+|---|---|---|---|
+| B01 | N01 | `eafe3c53` | feat(Lib): projector–exchange pairs |
+| B02 | N02 | `49881c7c` | feat(Lib): complementary idempotents of a projector–exchange pair |
+| B03 | N03 | `1f7d5ca1` | feat(Lib): the exchange isomorphism of a projector–exchange pair |
+| B04 | N04 | `afb1ecbf` | feat(Lib): intertwiners and the commutant of a projector–exchange pair |
+| B05 | N05 | `fc6d2719` | feat(Lib): matrix units of a projector–exchange pair |
+| B06 | N06 | `a934a20d` | feat(Lib): the universal algebra of a projector–exchange pair is M₂(R) |
+| B07 | N07 | `7df8fc14` | feat(Lib): the matrix representation of a projector–exchange pair |
+| B08 | N08 | `24366c5e` | feat(Lib): kernel and image of the matrix representation of a pair |
+| B09 | N09 | `ffaf1843` | feat(Lib): integral summands of a projector–exchange pair |
+| B10 | N10 | `a696d1b4` | feat(Lib): the rank-two integral exchange basis |
+| B11 | N11 | `39fdafc2` | feat(Lib): triangle operators of a projector–exchange pair |
+| B12 | N12 | `79d758d8` | feat(Lib): polynomial identities and units of the triangle operators |
+| B13 | N13 | `780a799f` | feat(Lib): integer powers of the peripheral unipotent |
+| B14 | N14 | `7861dc23` | feat(Lib): exact finite orders of the triangle operators in rank two |
+| B15 | N15 | `dc7d4b57` | feat(Lib): infinite peripheral order and the framed nilpotent |
+| B16 | N16 | `d82c63bd` | feat(Lib): triangles and framed triangles |
+| B17 | N17 | `42528447` | feat(Lib): the framed basis of a triangle and the recovery sign |
+| B18 | N18 | `bd5cbb30` | feat(Lib): recovering a projector–exchange pair from a framed triangle |
+| B19 | N19 | `d16724c7` | feat(Lib): rational invariants of a triangle on a rank-two lattice |
+| B20 | N20 | `d2e8ecdf` | feat(Lib): the primitive kernel of a triangle and basis completion |
+| B21 | N21 | `48f2d355` | feat(Lib): every triangle on a rank-two lattice is framed |
+| B22 | N22 | `5a48f585` | feat(Lib): the natural correspondence between pairs and triangles in rank two |
+| B23 | N23 | `756bdcc4` | feat(Lib): integral conjugacy of projector–exchange pairs |
+| B24 | N24 | `4bb2649d` | feat(Lib): intertwiners of projector–exchange pairs in rank two |
+| B25 | N25 | `887104f4` | feat(Lib): orientation signs and oriented conjugacy of pairs |
+| B26 | N26 | `d8a241d0` | feat(Lib): both orientation classes of pairs occur |
+| B27 | N27 | `dc891563` | feat(Lib): the triangle representation of the free product of orders three and four |
+| B28 | N28 | `035338c9` | feat(Lib): the triangle representation has image SL₂(ℤ) |
+| B29 | N29 | `f676f2fb` | feat(Lib): a nontrivial word in the kernel of every triangle representation |
+| B30 | N30 | `b7e68717` | feat(Lib): rank restrictions for the nilpotent of a pair |
+| B31 | N31 | `d227401e` | feat(Lib): the universal square of the exchange element |
+| B32 | N32 | `a6021c9a` | feat(Lib): exclusion of conjugates by a vector with 2 v ≠ 0 |
+| B33 | N33 | `a55611e4` | feat(Lib): eigenvector obstruction and scalar extension |
+| B34 | N34 | `44cd2705` | feat(Lib): even-rank examples and the trivial-summand obstruction |
+| B35 | N35 | `e5affa97` | feat(Lib): the characteristic-two collapse of the triangle orders |
+| B36 | N36, N37 | `a496bfd1` | feat(Lib): local orders do not force the triangle relations |
+
+## Returns and supplier waits
+
+None.  No node was returned to Stage 5 or to Stages 1–3, and no supplier wait occurred: all 37
+active nodes N01–N37 (36 boundaries, 172 public outputs) are implemented with their recorded
+signatures.  N38–N46 (K4) were not touched and `Center/Native/Algebra/ProjectorExchangeCore.lean`
+was not created.
+
+## Final checks (head of the boundary commits, `a496bfd1`)
+
+- `sigcheck.py all` (every §2 signature of N01–N36, whitespace normalised, as the prefix of the
+  implemented declaration; representation blocks compared) → `mismatches: 0`.
+- manifest: `#check @` of all 172 public outputs of the §3 table with
+  `import Lib.Algebra.ProjectorExchange.Obstruction` → exit 0, no error.
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9925 jobs).`
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9642 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `lake.sh env lean Lib/AxiomAudit.lean` → exit 0; `#print axioms` lines: 3700 ×
+  `[propext, Classical.choice, Quot.sound]`, 155 × `[propext, Quot.sound]`, 40 × `[propext]`,
+  1 × `[Quot.sound]`, 38 × no axioms, 0 `sorryAx`.  Every probe of this packet is within
+  `[propext, Classical.choice, Quot.sound]`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps (`.lean` files): `Lib/` importing Shared/Hopf/Center/W4W1: none; `Shared/`
+  importing Hopf/Center: none; `Center/` importing Hopf: none.  The eight new files import only
+  `Lib.Algebra.ProjectorExchange.*` and Mathlib and name no project constant; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`admit` in them.
+- `git diff --check 304a1391 HEAD` → no output.
+
+## Native-only closure
+
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP`
+  → `closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP`
+- same with prefix `Hopf` → `closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf`
+
+## For the owner
+
+The frozen integral signatures elaborate `Module ℤ ↥(submodule)` and `SMul ℤ (E ⧸ L)` with the
+canonical integer structure of the additive group (`AddCommGroup.toIntModule`, `ZSMul.toSMul`),
+not the submodule/quotient structures; e.g. `Basis (Fin 1) ℤ (LinearMap.range s.P)`, `Primitive`
+and `IntegralOrientation` are stated for that structure.  This is not a mismatch (the two
+structures are equal, `Module ℤ` being a subsingleton) and needed no return; the proofs bridge it
+with `submoduleBasis`, `zsmul_eq_quotient_smul` and `convert`.  Downstream consumers (K4's
+N38–N46) meet the same diamond and can reuse these bridges.
+
+Model: Claude Opus 5.5 (claude-opus-5-5); B01–B08 by the first seat, B09–B36 by a fresh seat
+continuing from `PROGRESS.md` (reasoning effort as configured by the seat).
