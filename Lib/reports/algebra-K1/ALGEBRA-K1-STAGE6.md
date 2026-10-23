@@ -58,4 +58,19 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Gauge` → `Build completed successfully (2412 jobs).`
 - axioms: 30 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B02 commit (hash recorded in the next boundary's entry).
+- commit: `9919fc8a`.
+
+### B03 — N09–N12, `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean`
+
+- header `module` / `public import` / `@[expose] public noncomputable section`; registered in
+  `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as recorded (`cocycles` carrier, `unmarkedPresentation`, `signPresentation`,
+  `signWrongPresentation`). `automorphismParameters` sends an automorphism to the shift of
+  `presentationIsoOfMarkedIso` (so that `automorphismParameters_action` reads `gaugeMap t`).
+- public helpers: `stabilizerPresentationIso` (the presentation automorphism of a stabilizer
+  shift) and `shift_mem_markedStabilizer`.
+- outputs: the 27 names of ledger §3 B03, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Normalization` → `Build completed successfully (2413 jobs).`
+- axioms: 27 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B03 commit (hash recorded in the next boundary's entry).

@@ -12321,3 +12321,60 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.reconstructionFunctor_map
 #check @MarkedLatticeExtension.restrict_reconstruct_data
 #print axioms MarkedLatticeExtension.restrict_reconstruct_data
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Normalization` (marked lattice extensions, B03) -/
+
+#check @MarkedLatticeExtension.cocycles
+#print axioms MarkedLatticeExtension.cocycles
+#check @MarkedLatticeExtension.coboundary
+#print axioms MarkedLatticeExtension.coboundary
+#check @MarkedLatticeExtension.H1
+#print axioms MarkedLatticeExtension.H1
+#check @MarkedLatticeExtension.markedStabilizer
+#print axioms MarkedLatticeExtension.markedStabilizer
+#check @MarkedLatticeExtension.automorphismParameters
+#print axioms MarkedLatticeExtension.automorphismParameters
+#check @MarkedLatticeExtension.equivariant_splitting_iff
+#print axioms MarkedLatticeExtension.equivariant_splitting_iff
+#check @MarkedLatticeExtension.raw_mark_counterexample
+#print axioms MarkedLatticeExtension.raw_mark_counterexample
+#check @MarkedLatticeExtension.unmarkedPresentation
+#print axioms MarkedLatticeExtension.unmarkedPresentation
+#check @MarkedLatticeExtension.undecorated_classification
+#print axioms MarkedLatticeExtension.undecorated_classification
+#check @MarkedLatticeExtension.automorphismParameters_action
+#print axioms MarkedLatticeExtension.automorphismParameters_action
+#check @MarkedLatticeExtension.cocycles_mem
+#print axioms MarkedLatticeExtension.cocycles_mem
+#check @MarkedLatticeExtension.coboundary_apply
+#print axioms MarkedLatticeExtension.coboundary_apply
+#check @MarkedLatticeExtension.markedStabilizer_mem
+#print axioms MarkedLatticeExtension.markedStabilizer_mem
+#check @MarkedLatticeExtension.signAction
+#print axioms MarkedLatticeExtension.signAction
+#check @MarkedLatticeExtension.signAction_generator
+#print axioms MarkedLatticeExtension.signAction_generator
+#check @MarkedLatticeExtension.signPresentation
+#print axioms MarkedLatticeExtension.signPresentation
+#check @MarkedLatticeExtension.signWrongPresentation
+#print axioms MarkedLatticeExtension.signWrongPresentation
+#check @MarkedLatticeExtension.sign_marked_counterexample
+#print axioms MarkedLatticeExtension.sign_marked_counterexample
+#check @MarkedLatticeExtension.fixed_mark_iff
+#print axioms MarkedLatticeExtension.fixed_mark_iff
+#check @MarkedLatticeExtension.cocycle_pow
+#print axioms MarkedLatticeExtension.cocycle_pow
+#check @MarkedLatticeExtension.cocycle_norm_eq_zero
+#print axioms MarkedLatticeExtension.cocycle_norm_eq_zero
+#check @MarkedLatticeExtension.fixed_mark_gauge
+#print axioms MarkedLatticeExtension.fixed_mark_gauge
+#check @MarkedLatticeExtension.unit_mark_normalization
+#print axioms MarkedLatticeExtension.unit_mark_normalization
+#check @MarkedLatticeExtension.unit_mark_rigidity
+#print axioms MarkedLatticeExtension.unit_mark_rigidity
+#check @MarkedLatticeExtension.signed_character_unique
+#print axioms MarkedLatticeExtension.signed_character_unique
+#check @MarkedLatticeExtension.character_counterexamples
+#print axioms MarkedLatticeExtension.character_counterexamples
+#check @MarkedLatticeExtension.primitive_invariant_characters
+#print axioms MarkedLatticeExtension.primitive_invariant_characters
