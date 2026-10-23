@@ -523,3 +523,145 @@ Coordinator ruling for F2, verbatim:
   jobs).`; `#print axioms` of all 27 archived declarations `[propext, Classical.choice,
   Quot.sound]`; `grep -rln '^import Unused'` → `Unused.lean` only; `git diff --check 991a9365 HEAD`
   clean.
+
+## Cleanup moves (2026-10-23)
+
+Stage-6 seat, Claude Opus 5.5 (`claude-opus-5-5`), effort high; brief
+`/home/goblin/seats/briefs/move-inward-push-cf2.md`; spec: the frozen 2026-10-23 amendments of the
+S3 ledger `CENTER_NATIVE_CUSP_INWARD_PUSH_LEDGER.md` (SHA-256 `8b19f4ee…a929`) and the CF2 ledger
+`CENTER_NATIVE_CF2_COLLAPSE_FORMULA_LEDGER.md` (SHA-256 `7805b51e…83ea`), both re-verified at start
+and end, and the amendment receipt `/home/goblin/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md`.
+Branch `seat/move-inward-push-cf2` from center/native `2943a052`. Commits: progress `97eb9531`,
+imports `c64f49f1`, N08 `ccc927a6`, N10 `2eec1497`, Unused CollapseFormula `e72b47c3`, Unused
+NativeCollapseFormula `00e2bf7f`, this receipt the next commit. Every moved declaration is
+byte-identical (statement, proof, docstring, attributes, visibility); a multiset check of the
+removed against the added `.lean` lines of `git diff 2943a052 HEAD` leaves only the dropped imports,
+the module docstrings and section headings rewritten to the new contents, and the `#check` lines of
+the four retired probes (Unused keeps in-file `#print axioms` only).
+
+### 1. Dropped imports (S3 N16, N17, N18, N22)
+
+| Module | Removed import |
+|---|---|
+| `Center/Native/CuspFibre/LowDegrees.lean` | `Center.Native.CuspFibre.BoundaryLift`, `Center.Native.CuspFibre.PositiveGeometry` |
+| `Center/Native/CuspFibre/CollapseFormula.lean` | `Center.Native.CuspFibre.BoundaryLift` |
+| `Center/Native/CuspFibre/DegreeTwoSpecialization.lean` | `Lib.LinearAlgebra.FreeModule.SplitSurjection` |
+| `Center/Native/CuspFibre/CupSpecialization.lean` | `Lib.RingTheory.GradedAlgebra.Surjectivity` |
+
+Five lines (the brief says four; it lists five, as the receipt's table). The four modules, `Center`,
+`Center.Proof.AxiomAudit` and `W4W1` build.
+
+### 2. Destination moves (CF2 N08, N10) — the ledger's "Pending Stage-6 move" is done
+
+| Declaration (`Geometry.Toric.A2.`) | Old (at `2943a052`) | New |
+|---|---|---|
+| `collapseCharacterRow` | `Center/Native/CuspFibre/CollapseEdges.lean:37` | `Lib/Geometry/Toric/A2/GraphWinding.lean:52` |
+| `collapseCharacter` | `CollapseEdges.lean:40` | `GraphWinding.lean:55` |
+| `collapseCharacter_row` | `CollapseEdges.lean:42` | `GraphWinding.lean:57` |
+| `projectiveLineClass_eq_positiveClass` | `Center/Native/CuspFibre/MixedCollapse.lean:42` | `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean:116` |
+| `productF_crossProduct_mixedCycle` | `MixedCollapse.lean:81` | `MixedCycleCoordinates.lean:118` |
+| `baseIncl_topClass_coordinates` | `MixedCollapse.lean:166` | `MixedCycleCoordinates.lean:133` |
+| `angularIncl_topClass_coordinates` | `MixedCollapse.lean:187` | `MixedCycleCoordinates.lean:154` |
+
+- No proof body uses a Center-only helper; no helper moved. Each destination gets one Lib import,
+  `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder` (for `torusCharacter`,
+  resp. `positiveClass`), and the moved block sits in a section opening
+  `SingularHomology.ProjectiveLineCylinder`, as at the source. Cycle check: neither
+  `ProjectiveLineCylinder` nor anything it imports imports `GraphWinding` or
+  `MixedCycleCoordinates`; `MixedCycleCoordinates` already imports `MixedCycles`, `Surface` and
+  `GraphWinding` transitively. The Lib destinations import nothing of Shared/Hopf/Center/W4W1; the
+  Center sources already imported them (`CollapseEdges` → `GraphWinding`, `MixedCollapse` →
+  `MixedCycleCoordinates`). Consumers (`CollapseEdges`, `MixedCollapse`, `CollapseFormula`)
+  unchanged.
+- Module docstrings of `GraphWinding`, `MixedCycleCoordinates` and `MixedCollapse` name the moved
+  results.
+- Probes: the 7 `#check`/`#print axioms` pairs moved from `Center/Proof/AxiomAudit.lean` to two new
+  sections at the end of `Lib/AxiomAudit.lean` ("… (CF2 N08)", "… (CF2 N10)").
+
+### 3. S3 RETIRED-candidates → Unused
+
+Consumer grep re-run before each move (`rg -w --glob '*.lean'` over `Lib Center Shared W4W1 S6
+Unused Hopf` and the root files; also repo-wide): outside `Center/Native/CuspFibre/CollapseFormula.lean`
+the only hits were the audit probes, and for `NativeCollapseFormula` the three `OfCollapseFormula`
+archives in `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` and the probe. The
+component is closed; every candidate moved.
+
+| Declaration | Old (at `2943a052`) | New |
+|---|---|---|
+| `Geometry.Toric.A2.inwardPolygonClass` | `Center/Native/CuspFibre/CollapseFormula.lean:40` | `Unused/Center/Native/CuspFibre/CollapseFormula.lean:32` |
+| `Geometry.Toric.A2.collapseFormula_iff_columns` | `CollapseFormula.lean:53` | `Unused/…/CollapseFormula.lean:39` |
+| private `fibreHomologyCoordinates_polygon` | `:71` | `:57` |
+| private `fibreHomologyCoordinates_sum_double` | `:86` | `:72` |
+| private `angularProjection` | `:95` | `:81` |
+| private `angularDiagonal` | `:97` | `:83` |
+| private `torusMatrixMap_angularDiagonal` | `:99` | `:85` |
+| private `collapse_angular_column` | `:105` | `:91` |
+| private `mixedCycle_single` | `:128` | `:114` |
+| `Geometry.Toric.A2.collapseFormula_iff_mixed_base` | `:138` | `:124` |
+| `Center.Native.CuspFibre.NativeCollapseFormula` | `Center/Native/CuspFibre/IntegralSpecialization.lean:390` | `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean:32` |
+
+- `Geometry.Toric.A2.CollapseFormula` stays in `Center/Native/CuspFibre/CollapseFormula.lean`
+  (CF2 N14 proves it); that file's module docstring and first heading now describe only the
+  hypothesis.
+- The new module `Unused/Center/Native/CuspFibre/CollapseFormula.lean` imports only
+  `Center.Native.CuspFibre.CollapseFormula` (the module the declarations came from) and repeats the
+  source's `open`s; the private helpers stay private. `NativeCollapseFormula` sits in the existing
+  `Unused/…/IntegralSpecialization.lean` above the three declarations that consume it. Both modules
+  are registered/described in `Unused.lean`.
+- Probes: the 4 pairs leave `Center/Proof/AxiomAudit.lean`; in-file `#print axioms` lines for the
+  three public names of the new module and for `NativeCollapseFormula`.
+
+### Environment diff (tasks 2 and 3)
+
+Probe (scratch `Probe.lean`/`ProbeU.lean`): for each moved name, the defining module, privacy,
+`collectAxioms`, the pretty-printed type and its expression hash, importing the Center source
+modules (and, for the second file, the two Unused modules). Before = `2943a052` + step 1; after =
+`00e2bf7f`. Without the Unused imports, all 11 retired names are ABSENT; `CollapseFormula` is
+unchanged in `Center.Native.CuspFibre.CollapseFormula`. With them:
+
+```text
+collapseCharacterRow                   CollapseEdges -> Lib…GraphWinding          axioms [propext] same, type same
+collapseCharacter                      CollapseEdges -> Lib…GraphWinding          std3 same, type same
+collapseCharacter_row                  CollapseEdges -> Lib…GraphWinding          std3 same, type same
+projectiveLineClass_eq_positiveClass   MixedCollapse -> Lib…MixedCycleCoordinates std3 same, type same
+productF_crossProduct_mixedCycle       MixedCollapse -> Lib…MixedCycleCoordinates std3 same, type same
+baseIncl_topClass_coordinates          MixedCollapse -> Lib…MixedCycleCoordinates std3 same, type same
+angularIncl_topClass_coordinates       MixedCollapse -> Lib…MixedCycleCoordinates std3 same, type same
+inwardPolygonClass                     CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+collapseFormula_iff_columns            CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+collapseFormula_iff_mixed_base         CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+fibreHomologyCoordinates_polygon (p)   CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+fibreHomologyCoordinates_sum_double (p) CollapseFormula -> Unused…CollapseFormula std3 same, type same
+angularProjection (p)                  CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+angularDiagonal (p)                    CollapseFormula -> Unused…CollapseFormula  [propext, Quot.sound] same, type same
+torusMatrixMap_angularDiagonal (p)     CollapseFormula -> Unused…CollapseFormula  std3 same, type text same*
+collapse_angular_column (p)            CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+mixedCycle_single (p)                  CollapseFormula -> Unused…CollapseFormula  std3 same, type same
+NativeCollapseFormula                  IntegralSpecialization -> Unused…IntegralSpecialization std3 same, type same
+```
+
+std3 = `[propext, Classical.choice, Quot.sound]`; (p) = private before and after. `*` the expression
+hash differs only because the type names the private constants `angularDiagonal`,
+`angularProjection`, whose internal names carry the module name; the printed type is identical.
+
+### Standard checks (after `00e2bf7f`, sequential through `lake.sh`)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (9917 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0, `Build completed successfully (9634 jobs).`;
+  only `sorry` warning `Challenge.lean:42:8`; `Mathoverflow1973.mathoverflow_1973` depends on
+  `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+  Center.Proof.AxiomAudit Unused` — exit 0, `Build completed successfully (9945 jobs).`; 8950 axiom
+  reports + 35 axiom-free, union `{propext, Classical.choice, Quot.sound}`, no `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (`^import`, `.lean`): Lib → Shared/Hopf/Center/W4W1: 0; Shared → Hopf/Center: 0;
+  Center → Hopf: 0; nothing outside `Unused` imports `Unused`.
+- Closure lines (`lake.sh env lean --run scripts/closure_count.lean …`):
+  - `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 from
+    `Shared.Proof.LCP`, 0 from `Hopf`;
+  - `Center.Native.CuspFibre.IntegralSpecialization Center.Native.CuspFibre.nativeSpecialization`:
+    65317 constants, 0 / 0.
+- No `sorry`/`axiom`/`opaque`/`native_decide` added; `Hopf/`, `Shared/Proof/`, `Challenge.lean`
+  untouched; `git diff --check 2943a052 HEAD` clean; both ledger hashes unchanged at end.
+- Nothing pushed or merged; `SEAT.md` uncommitted. Not moved: nothing.
