@@ -46,7 +46,7 @@ One commit per finding; scratch under `/home/goblin/.claude/jobs/06995e68/tmp/fi
 | Finding | Status | Commit | Notes |
 |---|---|---|---|
 | F2 — duplicate `baseMatrix`/`angularMatrix` in MixedCollapse.lean | done | (this commit) | deleted; import `Lib.Geometry.Toric.A2.HomologySurjectivity` |
-| F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | pending | — | receipt only; frozen statement kept; feeders kept |
+| F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | done | (this commit) | receipt only; frozen statement kept; feeders kept |
 | F5 — duplicates of Lib/Mathlib lemmas | pending | — | one commit per file |
 | F4 — N05 over the landed ℙ¹ | pending | — | `abbrev`/one-line theorems; names and statements stay |
 | F6 — FREE declarations in CHARGED files → Lib | pending | — | targets as the review names |

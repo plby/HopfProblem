@@ -134,6 +134,29 @@ owner.
   local `baseIncl_eq_torusMatrixMap` / `angularIncl_eq_torusMatrixMap`. No file outside
   `MixedCollapse.lean` referred to the local copies (grep over `Lib/`, `Center/` and the S3
   worktree). `lake.sh build Center.Native.CuspFibre.IntegralSpecialization`: green.
+- **F3 (recorded; Stage-5 amendment candidate, no change here).** N06 `mixed_cycle`
+  (`Lib/AlgebraicTopology/SingularHomology/GraphCylinder.lean`) is proved from strictly fewer
+  hypotheses than its frozen statement carries. Used by the proof: `ha` (the base chain is a
+  cycle), `hstrip` (the edge formula `f (edge e t, y) = sphere e (polarMap 1 (t, θ_e y))`, which
+  yields the equality of maps `f ∘ (edge e × id) = sphere e ∘ polarMap (θ_e v)` through
+  `torusCharacter_loop` and `polarMap_eq_comp`), `hzero`/`hinfty` (the poles of every `sphere e`
+  lie in `V`, so each pushed cylinder is a relative cycle mod `V`), `[DiscreteTopology V]` (only
+  to supply `TotallyDisconnectedSpace V` to N04 `absoluteRelativeTwoEquiv`), and `polarMap_degree`
+  through `sphere_cylinder_class`. Inert: `hgraph : IsFiniteGraph …`, `hvertex`, `hsphere`
+  (embedding), `hdistinct`, `[Finite V]`, and the vertex indexing `vertex : Fin n → Γ`,
+  `source`, `target` (edges may be `Path (src e) (tgt e)` for arbitrary `src tgt : E → Γ`). The
+  review's sub-reviewer re-elaborated the proof with all of these deleted: no errors, no
+  warnings; the `set_option linter.unusedVariables false in` before the theorem is the symptom.
+  The frozen statement is kept here unchanged (it is true; it is weaker than what is proved).
+  Proposed amendment of textbook P017 and of ledger N06: "Γ any space, V totally disconnected,
+  `f = S_e ∘ Φ₁ ∘ (id × θ_e)` on each edge × T, poles of `S_e` in V"; then `IsFiniteGraph` and the
+  `set_option` go.
+  - *For the ledger.* Recorded outputs that exist only to feed the inert hypotheses (kept, as
+    ledger outputs): N07 `doubleSphere_inclusion_embedding`, `doubleSphere_inclusion_poles_ne`
+    (`CollapseSeparation.lean`); N08 `collapseBaseLift_formula`, `coordinateProjection_eq_iff`,
+    `collapseBaseEdge_eq`, `collapseGraph_vertices_ne`, `collapseGraph_isFiniteGraph`
+    (`CollapseEdges.lean`); N10 `collapseGraphCollapse_vertex` (`MixedCollapse.lean`); the Lib
+    predicate `IsFiniteGraph` (N06). They become `Unused/` candidates once the amendment lands.
 
 ## Final state
 
