@@ -851,6 +851,7 @@ import Lib.Topology.MappingTorus.RestrictionCohomology
 import Lib.Topology.MappingTorus.ImageCohomology
 
 import Lib.Geometry.Complex.PeriodPlane.Graph
+import Lib.Geometry.Complex.Affine.ConstantAction
 
 /-!
 # Reusable V10 Section 6 library

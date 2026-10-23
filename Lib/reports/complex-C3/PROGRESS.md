@@ -12,16 +12,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-2/scratch/`.
 - C3-N24: `b6f35046`, one output; preserved.
 - C3-N25: `4b4117e0`, one output; preserved.
 - C3-N42: `ddc83f30`, 34 outputs; preserved.
-- C3-N01: this commit, 30 outputs. Focused build: `Build completed successfully (8744 jobs).` Separate importing probe: all public types match the amended consumer and all axioms are permitted.
+- C3-N01: `cd3cdeaf`, 30 outputs. Focused build: `Build completed successfully (8744 jobs).` Separate importing probe: all public types match the amended consumer and all axioms are permitted.
+
+- C3-N02: this commit, 14 outputs. Focused build: `Build completed successfully (8717 jobs).` All 14 importing types match; all axioms permitted.
 
 ## In progress
 
-N01 is complete; resume immediately at N02. C1 and amended C2 are landed.
+N01 and N02 are complete; resume immediately at N03. C1 and amended C2 are landed.
 No supplier is redeclared. The N01 supplier transcript, including current-HEAD helpers, is certified in the receipt.
 
 ## Next
 
-Implement C3-N02 and continue the ledger order, skipping N10/N24/N25/N42.
+Implement C3-N03 and continue the ledger order, skipping N10/N24/N25/N42.
 Before new supplier consumption, extend the actual-signature certificate.
 Register each module and all public axiom probes append-only; commit each green boundary.
 Run the standard, chain, audit, census, isolation and charged closure gates after the packet.

@@ -12041,3 +12041,34 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.originalGraphCoordinate_biholomorphic
 #check @ComplexGeometry.originalGraphCoordinate_smooth
 #print axioms ComplexGeometry.originalGraphCoordinate_smooth
+
+/-! ## Constant affine actions -/
+
+#check @ComplexGeometry.ConstantAffineAction
+#print axioms ComplexGeometry.ConstantAffineAction
+#check @ComplexGeometry.ConstantAffineAction.action
+#print axioms ComplexGeometry.ConstantAffineAction.action
+#check @ComplexGeometry.ConstantAffineAction.shift_one
+#print axioms ComplexGeometry.ConstantAffineAction.shift_one
+#check @ComplexGeometry.ConstantAffineAction.shift_inv
+#print axioms ComplexGeometry.ConstantAffineAction.shift_inv
+#check @ComplexGeometry.ConstantAffineAction.baseHomeomorph
+#print axioms ComplexGeometry.ConstantAffineAction.baseHomeomorph
+#check @ComplexGeometry.ConstantAffineAction.base_biholomorphic
+#print axioms ComplexGeometry.ConstantAffineAction.base_biholomorphic
+#check @ComplexGeometry.ConstantAffineAction.action_apply
+#print axioms ComplexGeometry.ConstantAffineAction.action_apply
+#check @ComplexGeometry.CompactTransporterFinite
+#print axioms ComplexGeometry.CompactTransporterFinite
+#check @ComplexGeometry.compactTransporterFinite_iff
+#print axioms ComplexGeometry.compactTransporterFinite_iff
+#check @ComplexGeometry.ConstantAffineAction.mk
+#print axioms ComplexGeometry.ConstantAffineAction.mk
+#check @ComplexGeometry.ConstantAffineAction.linear
+#print axioms ComplexGeometry.ConstantAffineAction.linear
+#check @ComplexGeometry.ConstantAffineAction.shift
+#print axioms ComplexGeometry.ConstantAffineAction.shift
+#check @ComplexGeometry.ConstantAffineAction.shift_mul
+#print axioms ComplexGeometry.ConstantAffineAction.shift_mul
+#check @ComplexGeometry.ConstantAffineAction.base_holomorphic
+#print axioms ComplexGeometry.ConstantAffineAction.base_holomorphic

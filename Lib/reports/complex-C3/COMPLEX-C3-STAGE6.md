@@ -839,7 +839,7 @@ ComplexGeometry.normalizedRealForm_conjMap : ∀ (n : ℕ) (w : Prod.{0, 0} (Fin
 
 ## C3-N01 — Real period graphs
 
-- Commit: this boundary commit; the SHA is recorded in the following progress update.
+- Commit: `cd3cdeaf`.
 - Destination: `Lib/Geometry/Complex/PeriodPlane/Graph.lean`, with the recorded ordinary import, namespace, scoped opens and noncomputable context.
 - All 30 ledger outputs are implemented:
 
@@ -884,3 +884,34 @@ ComplexGeometry.originalGraphCoordinate_smooth
 - Exact public types: 30/30 match the amended `C3_Recert.log` importing-consumer transcript after namespace-prefix removal and whitespace normalization; 0 mismatches.
 - The recorded class-valued `originalGraphProductCharts` definition produces the expected semireducibility warning; no visibility or reducibility annotation was changed.
 - No return, new premise, or supplier edit.
+
+## C3-N02 — Holomorphic action hypotheses
+
+- Commit: this boundary commit; the SHA is recorded in the following progress update.
+- Destination: `Lib/Geometry/Complex/Affine/ConstantAction.lean`, with the recorded import and declaration context.
+- All 14 public outputs:
+
+```text
+ComplexGeometry.ConstantAffineAction
+ComplexGeometry.ConstantAffineAction.action
+ComplexGeometry.ConstantAffineAction.shift_one
+ComplexGeometry.ConstantAffineAction.shift_inv
+ComplexGeometry.ConstantAffineAction.baseHomeomorph
+ComplexGeometry.ConstantAffineAction.base_biholomorphic
+ComplexGeometry.ConstantAffineAction.action_apply
+ComplexGeometry.CompactTransporterFinite
+ComplexGeometry.compactTransporterFinite_iff
+ComplexGeometry.ConstantAffineAction.mk
+ComplexGeometry.ConstantAffineAction.linear
+ComplexGeometry.ConstantAffineAction.shift
+ComplexGeometry.ConstantAffineAction.shift_mul
+ComplexGeometry.ConstantAffineAction.base_holomorphic
+```
+
+- P004a: the affine cocycle yields the identity and composition laws and the inverse shift formula. The base maps and their inverses are holomorphic. The compact-transporter condition is exactly Mathlib's properly discontinuous action predicate.
+- All four quoted C2 supplier signatures were certified in N01; no additional project helper is used.
+- Registered in `Lib.lean`; every public output is probed in `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Affine.ConstantAction` — exit 0, `Build completed successfully (8717 jobs).`
+- Importing probe `N02Axioms.lean` — exit 0; all 14 axiom reports are within `[propext, Classical.choice, Quot.sound]`.
+- Exact public types: 14/14 match the amended importing-consumer transcript; 0 mismatches.
+- The recorded class-valued action definition retains its semireducibility warning. No return or new hypothesis.
