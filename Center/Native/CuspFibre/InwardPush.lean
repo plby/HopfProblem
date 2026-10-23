@@ -361,7 +361,8 @@ private def angularPoint [ModelHypotheses] (ε : ℝ) (hε : 0<ε ∧ ε<1) :
       (continuous_subtype_val.comp (continuous_subtype_val.comp
         ((positiveLogChart ε hε).symm.continuous.comp continuous_fst))))) _⟩
 
-private theorem toCircle_coe (a : ℝ) :
+/-- The phase of a real number, with the exponent in the normal form `2πa·i`. -/
+private theorem toCircle_coe_exp (a : ℝ) :
     (AddCircle.toCircle (a : AddCircle (1:ℝ)) : ℂ) = Complex.exp (2 * Real.pi * a * Complex.I) := by
   rw [AddCircle.toCircle_apply_mk, Circle.coe_exp]
   congr 1
@@ -408,8 +409,8 @@ private theorem angularPoint_rot [ModelHypotheses] (ε r : ℝ) (h : 0<r ∧ r<�
   show chart (0,0,true) _ = chart (0,0,true) (torusCoordinates _)
   congr 1
   funext k
-  fin_cases k <;> simp [inwardAngularChart, torusCoordinates, rotC, rotHom, toCircle_coe]
-  · rw [← AddCircle.coe_neg, ← AddCircle.coe_sub, toCircle_coe, Complex.exp_add, Complex.exp_add]
+  fin_cases k <;> simp [inwardAngularChart, torusCoordinates, rotC, rotHom, toCircle_coe_exp]
+  · rw [← AddCircle.coe_neg, ← AddCircle.coe_sub, toCircle_coe_exp, Complex.exp_add, Complex.exp_add]
     have : Complex.exp (2 * Real.pi * ((-y 0 - y 1 : ℝ) : ℂ) * Complex.I) =
         (Complex.exp (2 * Real.pi * (y 0 : ℂ) * Complex.I) *
           Complex.exp (2 * Real.pi * (y 1 : ℂ) * Complex.I))⁻¹ := by
@@ -442,20 +443,6 @@ private theorem pushedPoint_lift [ModelHypotheses] (ε : ℝ) (hε : 0<ε ∧ ε
     Subtype.ext (pushLift_proj ε hε.1 1 z).symm
   rw [this, positiveLogChart_lift]
   rfl
-
-private theorem convex_mem (a r ε : ℝ) (ha : 0 < a ∧ a < ε) (hr : 0 < r ∧ r < ε)
-    (s : unitInterval) : 0 < (1-(s:ℝ))*a + (s:ℝ)*r ∧ (1-(s:ℝ))*a + (s:ℝ)*r < ε := by
-  have h1 : 0 ≤ (s:ℝ) := s.2.1
-  have h2 : 0 ≤ 1 - (s:ℝ) := sub_nonneg.mpr s.2.2
-  have e1 := mul_le_mul_of_nonneg_left (min_le_left a r) h2
-  have e2 := mul_le_mul_of_nonneg_left (min_le_right a r) h1
-  have e3 := mul_le_mul_of_nonneg_left (le_max_left a r) h2
-  have e4 := mul_le_mul_of_nonneg_left (le_max_right a r) h1
-  have hm : 0 < min a r := lt_min ha.1 hr.1
-  have hM : max a r < ε := max_lt ha.2 hr.2
-  have q1 : (1-(s:ℝ))*min a r + (s:ℝ)*min a r = min a r := by ring
-  have q2 : (1-(s:ℝ))*max a r + (s:ℝ)*max a r = max a r := by ring
-  constructor <;> linarith
 
 /-- **The marked homotopy in every tube.** For `0 < r < ε < 1` the collapse onto the central
 fibre, included in the tube `{|t| < ε}`, is homotopic in the tube to the marking `j_r`. -/
@@ -506,8 +493,8 @@ theorem collapse_marking_homotopic [ModelHypotheses] (ε r : ℝ)
     toFun := fun sx => angularPoint ε hε
       (((positiveLogChart ε hε (pushedPoint ε hε0 sx.2.1)).1,
         ⟨(1-(sx.1:ℝ))*(positiveLogChart ε hε (pushedPoint ε hε0 sx.2.1)).2.val + (sx.1:ℝ)*r,
-          convex_mem _ r ε (positiveLogChart ε hε (pushedPoint ε hε0 sx.2.1)).2.2 ⟨h.1, h.2.1⟩
-            sx.1⟩), sx.2.2)
+          convex_Ioo (0:ℝ) ε (positiveLogChart ε hε (pushedPoint ε hε0 sx.2.1)).2.2 ⟨h.1, h.2.1⟩
+            (sub_nonneg.mpr sx.1.2.2) sx.1.2.1 (sub_add_cancel 1 (sx.1:ℝ))⟩), sx.2.2)
     continuous_toFun := by
       refine (angularPoint ε hε).continuous.comp (Continuous.prodMk (Continuous.prodMk
         (continuous_fst.comp (hcl.comp (continuous_fst.comp continuous_snd)))
