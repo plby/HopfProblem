@@ -12753,3 +12753,5 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.local_orders_counterexample
 #check @ProjectorExchange.counterexample_eigenvalues
 #print axioms ProjectorExchange.counterexample_eigenvalues
+#check @ProjectorExchange.orientationSign_reversePair
+#print axioms ProjectorExchange.orientationSign_reversePair

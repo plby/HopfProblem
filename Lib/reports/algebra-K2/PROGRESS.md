@@ -72,6 +72,6 @@ scope (owner decision pending).  Scratch `/home/goblin/.claude/jobs/06995e68/tmp
 | 1 | F2 — drop `set_option linter.unusedVariables false` on `intertwiner_eq_zsmul` | done | `6082b6c5` |
 | 2 | F3 — `ringHomPair`/`mapPair`, `toLinRingHom`, `toMatrixRingHom` defined once | done | `6ffab404` |
 | 3 | F4 — Mathlib originals for `finrank_map_equiv`, `noZeroSMulDivisors`, `zsmul_linearMap_apply`, `pow_mod_of_pow_eq_one` | done (`zsmul_linearMap_apply` diamond-forced → private; `irreducible_of_natDegree_eq_two` profile-forced, kept) | `7e6ab585` `08c0f987` `53ec9e90` `ab24f97b` `2b6a2af3` |
-| 4 | F5 — proof-device helpers `private` | done | this commit (see log) |
-| 5 | F6 — public `orientationSign_reversePair` | pending | |
+| 4 | F5 — proof-device helpers `private` | done | `520d92da` |
+| 5 | F6 — public `orientationSign_reversePair` | done | this commit (see log) |
 | 6 | F1/F7/F8 — receipt notes (permutation witness, diamond recipe, de-facto outputs) | pending | |

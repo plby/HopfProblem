@@ -867,3 +867,19 @@ public:
 | `entryReduction` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |
 | `entryReduction_surjective` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |
 | `ker_representation_eq` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |
+
+### F6 — `orientationSign_reversePair`
+
+New public helper in Conjugacy.lean (where `reversePair` lives), the P020 mechanism formerly
+proved as a local `have` inside `both_orientation_signs`:
+
+```lean
+theorem orientationSign_reversePair {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (o : IntegralOrientation E) (s : Pair (Module.End ℤ E))
+    (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    orientationSign o (reversePair s) b = -orientationSign o s b
+```
+
+`both_orientation_signs` now uses it; probe appended to `Lib/AxiomAudit.lean`; axioms
+`[propext, Classical.choice, Quot.sound]`.  For the K4 ledger: this is the statement to quote for
+"conjugation by `D` flips `ε`".

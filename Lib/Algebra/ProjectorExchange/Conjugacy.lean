@@ -386,6 +386,19 @@ def reversePair {B : Type u} [Ring B] (s : Pair B) : Pair B where
   F_sq := by rw [neg_sq, s.F_sq]
   exchange := by rw [neg_mul, neg_mul_neg, s.exchange]
 
+/-- Negating the exchange involution negates the orientation sign. -/
+theorem orientationSign_reversePair {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (o : IntegralOrientation E) (s : Pair (Module.End ℤ E))
+    (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    orientationSign o (reversePair s) b = -orientationSign o s b := by
+  have hv : basisVolume (exchangeBasis (reversePair s) b) = -basisVolume (exchangeBasis s b) := by
+    obtain ⟨r0, r1⟩ := exchangeBasis_apply (reversePair s) b
+    obtain ⟨e0, e1⟩ := exchangeBasis_apply s b
+    simp only [basisVolume, r0, r1, e0, e1]
+    change exteriorPower.ιMulti ℤ 2 ![(b 0 : E), (-s.F) (b 0)] = _
+    rw [LinearMap.neg_apply, ιMulti_snd_neg]
+  simp only [orientationSign, hv, map_neg, Finsupp.coe_neg, Pi.neg_apply]
+
 set_option linter.unusedSimpArgs false in
 /-- Conjugation by `!![1, 0; 0, -1]` fixes the projector and negates the exchange matrix. -/
 theorem orientation_reversal_matrices :
@@ -414,14 +427,7 @@ theorem both_orientation_signs {E : Type v} [AddCommGroup E] [Module ℤ E]
     (LinearMap.toMatrix_toLin B B (projectorMatrix ℤ)) (LinearMap.toMatrix_toLin B B (exchangeMatrix ℤ))
   let s : Pair (Module.End ℤ E) := ⟨_, _, hr.1, hr.2.1, hr.2.2⟩
   obtain ⟨b⟩ := exists_range_basis s h
-  have hrev : orientationSign o (reversePair s) b = -orientationSign o s b := by
-    have hv : basisVolume (exchangeBasis (reversePair s) b) = -basisVolume (exchangeBasis s b) := by
-      obtain ⟨r0, r1⟩ := exchangeBasis_apply (reversePair s) b
-      obtain ⟨e0, e1⟩ := exchangeBasis_apply s b
-      simp only [basisVolume, r0, r1, e0, e1]
-      change exteriorPower.ιMulti ℤ 2 ![(b 0 : E), (-s.F) (b 0)] = _
-      rw [LinearMap.neg_apply, ιMulti_snd_neg]
-    simp only [orientationSign, hv, map_neg, Finsupp.coe_neg, Pi.neg_apply]
+  have hrev := orientationSign_reversePair o s b
   rcases (orientationSign_independent o s b b).2 with h1 | h1
   · exact ⟨⟨s, b, h1⟩, ⟨reversePair s, b, by rw [hrev, h1]⟩⟩
   · exact ⟨⟨reversePair s, b, by rw [hrev, h1, neg_neg]⟩, ⟨s, b, h1⟩⟩
