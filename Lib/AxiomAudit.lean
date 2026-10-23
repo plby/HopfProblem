@@ -12353,3 +12353,9 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.universalPair
 #check @ProjectorExchange.eq_evaluation
 #print axioms ProjectorExchange.eq_evaluation
+#check @ProjectorExchange.representation
+#print axioms ProjectorExchange.representation
+#check @ProjectorExchange.representation_range
+#print axioms ProjectorExchange.representation_range
+#check @ProjectorExchange.representation_coordinates
+#print axioms ProjectorExchange.representation_coordinates

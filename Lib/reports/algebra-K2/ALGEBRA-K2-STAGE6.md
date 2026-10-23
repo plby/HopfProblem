@@ -305,3 +305,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N06 matched (whitespace normalised)
 - axioms (outputs and helpers): 20 names; 0 none, 20 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B07 (N07) — `Lib/Algebra/ProjectorExchange/UniversalAlgebra.lean`
+
+- commit: B07 commit (`feat(Lib): the matrix representation of a projector–exchange pair`)
+- outputs (3): `representation`, `representation_range`, `representation_coordinates`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.UniversalAlgebra` — exit 0, `Build completed successfully (1876 jobs).`
+- signatures: ledger §2 records of N07 matched (whitespace normalised)
+- axioms (outputs and helpers): 3 names; 0 none, 3 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
