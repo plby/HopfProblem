@@ -155,6 +155,30 @@ Geometry.Toric.A2.deck_torusPoint : ∀ (μ : Geometry.Toric.A2.L) (u : Geometry
 @Geometry.Toric.A2.polygonClass : [Geometry.Toric.A2.ModelHypotheses] → ↑(Geometry.Toric.A2.H Geometry.Toric.A2.W 2)
 ```
 
+## Review fixes (2026-10-23, Claude Fable 5.1)
+
+Per-finding state: the "Review fixes" table of `SIMPLIFY-S3-PROGRESS.md`. Done: F1, F3, F4, F5,
+F6, F8, F9, F11, F12, F2 (except the project-specific rotation helpers, which stay in Center);
+F10/F13 noted above; not done: F7, F14. No recorded signature changed; every commit was made after
+a green focused build of the touched modules. New Lib declarations (all FREE, importing nothing of
+Shared/Hopf/Center/W4W1): `Geometry.Toric.A2.{q_positive, nonneg_of_capMk_eq}` (PositivePart),
+`CompatibleRetraction.{retraction_of_zero, retraction_comp_inclusion}` (LocalCollapse/Retraction),
+`AddMonoidHom.injective_of_surjective_coords` (FreeModule/SplitSurjection),
+`Topology.InwardPush.{cornerPart, continuous_cornerPart, cornerPoint, continuous_cornerPoint,
+cornerPoint_nonneg, cornerPart_cornerPoint, cornerPoint_cornerPart}` (Homotopy/InwardPush),
+`Geometry.Toric.A2.{expVector, expVector_pos, expVector_complex, torusCoordinate_two_eq_height}`
+(Marking), `Geometry.Toric.A2.{Hpull_comp, Hpull_homotopic, homeomorphPullbackEquiv}` (Model),
+`SingularIntegralCohomology.{coefficientNormalization_liftedPullback, coefficientCup_normalization}`
+(IntegralRing/CoefficientComparison), `PeriodTorusHigherHomology.{integerLattice, mem_integerLattice,
+span_integerLattice, isOpenQuotientMap_coordinateProjection, isQuotientMap_coordinateProjection,
+coordinateProjection_add_intCast, isQuotientMap_integerLatticeMk, latticeToTorus_factors,
+latticeToTorus, latticeToTorus_mk, isQuotientMap_coordinateProjectionMap, torusToLattice_factors,
+torusToLattice, torusToLattice_mk}` (SingularHomology/TorusCoordinates). New Lib import: `public
+import Mathlib.Analysis.Complex.Basic` in `Lib/Topology/Homotopy/InwardPush.lean` (for the corner
+points of `ℂⁿ`). Deleted: the private `composeAt_nil` (Lib InwardPush) and every private Center
+copy the review listed, except `toCircle_coe` (kept as `toCircle_coe_exp`: a `ring`-normalized
+composite of `AddCircle.toCircle_apply_mk` and `Circle.coe_exp`, consumed in that normal form).
+
 ## For the ledger
 
 Matters that belong to a Stage-5 amendment, not to this packet (recorded here only): the dead
