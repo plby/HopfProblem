@@ -125,6 +125,7 @@ import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Algebra.MarkedExtension
+import Center.Native.Algebra.AffineDeckComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2103,3 +2104,32 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.native_normalized_view
 #check @Center.Native.Algebra.native_gauge_comparison
 #print axioms Center.Native.Algebra.native_gauge_comparison
+
+/-! ## `Center.Native.Algebra.AffineDeckComparison` (marked lattice extensions, B12) -/
+
+#check @Center.Native.Algebra.nativeBasePerm
+#print axioms Center.Native.Algebra.nativeBasePerm
+#check @Center.Native.Algebra.nativeBasePerm_apply
+#print axioms Center.Native.Algebra.nativeBasePerm_apply
+#check @Center.Native.Algebra.nativeDeckEquiv
+#print axioms Center.Native.Algebra.nativeDeckEquiv
+#check @Center.Native.Algebra.nativeDeckProjection
+#print axioms Center.Native.Algebra.nativeDeckProjection
+#check @Center.Native.Algebra.native_deck_comparisons
+#print axioms Center.Native.Algebra.native_deck_comparisons
+#check @Center.Native.Algebra.nativeProductHomeomorph
+#print axioms Center.Native.Algebra.nativeProductHomeomorph
+#check @Center.Native.Algebra.nativeOrbitHomeomorph
+#print axioms Center.Native.Algebra.nativeOrbitHomeomorph
+#check @Center.Native.Algebra.nativeOrbitHomeomorph_mk
+#print axioms Center.Native.Algebra.nativeOrbitHomeomorph_mk
+#check @Center.Native.Algebra.nativeSplitAffineData
+#print axioms Center.Native.Algebra.nativeSplitAffineData
+#check @Center.Native.Algebra.nativeSplitAffineIso
+#print axioms Center.Native.Algebra.nativeSplitAffineIso
+#check @Center.Native.Algebra.nativeSplitOrbitHomeomorph
+#print axioms Center.Native.Algebra.nativeSplitOrbitHomeomorph
+#check @Center.Native.Algebra.nativeSplitOrbitHomeomorph_mk
+#print axioms Center.Native.Algebra.nativeSplitOrbitHomeomorph_mk
+#check @Center.Native.Algebra.native_split_gauge_quotient
+#print axioms Center.Native.Algebra.native_split_gauge_quotient

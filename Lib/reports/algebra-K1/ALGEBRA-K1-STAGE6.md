@@ -274,4 +274,27 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Center.Native.Algebra.MarkedExtension` → `Build completed successfully (8726 jobs).`
 - axioms: 16 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B11 commit (hash recorded in the next boundary's entry).
+- commit: `825cced0`.
+
+### B12 — N44–N45, `Center/Native/Algebra/AffineDeckComparison.lean`
+
+- header legacy (ordinary `import` of the four recorded modules, `noncomputable section`);
+  registered in `Center.lean`, probes (and the import) in `Center/Proof/AxiomAudit.lean`.
+- constructor data as recorded (`nativeProductHomeomorph`; `nativeSplitAffineData` `order`, `linear`,
+  `vector`; `nativeSplitAffineIso` `lattice`, `order_eq`). `nativeDeckEquiv` realizes a deck element
+  as `baseAction × affineHomeo` on `ℍ × ℝ⁴` (`nativeRealize`), injective by faithfulness of the base
+  action, with range the deck group `⟨Λ, ã₁, ã₂⟩` (normal form and `Subgroup.closure_le`); then
+  `MonoidHom.ofInjective` and `MulEquiv.subgroupCongr`. `nativeOrbitHomeomorph` is `Quotient.map'`
+  of `nativeProductHomeomorph`, equivariant by the deck comparison; the split version composes
+  `equivariantOrbitHomeomorph` of `deckMap (nativeSplitAffineIso)` with it.
+- public helpers (Lean details): `homeomorphToPerm`, `nativeCFPEquiv` (+`_apply`, `_gen_zero`,
+  `_gen_one`; the free product of `nativeAffineData` with its order kept syntactic, so that
+  rewriting is type-correct), `nativeMatrix`, `nativeRealEquiv_realAction`, `nativeRealizeHomeo`
+  (+`_apply`), `nativeRealize` (+`_translation`, `_finiteLift_zero`, `_finiteLift_one`,
+  `_injective`, `_range`), `nativeRealEquiv_affineShift`, `coe_nativeDeckEquiv`,
+  `nativeProduct_equivariant`.
+- outputs: the 13 names of ledger §3 B12, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Center.Native.Algebra.AffineDeckComparison` → `Build completed successfully (8739 jobs).`
+- axioms: 13 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B12 commit (hash recorded in the next boundary's entry).
