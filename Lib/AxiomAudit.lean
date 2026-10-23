@@ -12313,3 +12313,43 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Pair.P_mul_F_mul_P
 #check @ProjectorExchange.Pair.P_mul_F_mul_P_mul
 #print axioms ProjectorExchange.Pair.P_mul_F_mul_P_mul
+#check @ProjectorExchange.projectorMatrix
+#print axioms ProjectorExchange.projectorMatrix
+#check @ProjectorExchange.exchangeMatrix
+#print axioms ProjectorExchange.exchangeMatrix
+#check @ProjectorExchange.presentationRel
+#print axioms ProjectorExchange.presentationRel
+#check @ProjectorExchange.Universal
+#print axioms ProjectorExchange.Universal
+#check @ProjectorExchange.presentationIdeal
+#print axioms ProjectorExchange.presentationIdeal
+#check @ProjectorExchange.presentationQuotientEquiv
+#print axioms ProjectorExchange.presentationQuotientEquiv
+#check @ProjectorExchange.presentationQuotientEquiv_mk
+#print axioms ProjectorExchange.presentationQuotientEquiv_mk
+#check @ProjectorExchange.universalEquivMatrix
+#print axioms ProjectorExchange.universalEquivMatrix
+#check @ProjectorExchange.universalEquivMatrix_generators
+#print axioms ProjectorExchange.universalEquivMatrix_generators
+#check @ProjectorExchange.evaluation
+#print axioms ProjectorExchange.evaluation
+#check @ProjectorExchange.evaluation_apply
+#print axioms ProjectorExchange.evaluation_apply
+#check @ProjectorExchange.evaluation_unique
+#print axioms ProjectorExchange.evaluation_unique
+#check @ProjectorExchange.evaluation_generators
+#print axioms ProjectorExchange.evaluation_generators
+#check @ProjectorExchange.universalEquivMatrix_unique
+#print axioms ProjectorExchange.universalEquivMatrix_unique
+#check @ProjectorExchange.presentationRel_sub_mem
+#print axioms ProjectorExchange.presentationRel_sub_mem
+#check @ProjectorExchange.mkRingHom_eq_zero_of_mem
+#print axioms ProjectorExchange.mkRingHom_eq_zero_of_mem
+#check @ProjectorExchange.matrixPair
+#print axioms ProjectorExchange.matrixPair
+#check @ProjectorExchange.matrixUnits_matrixPair
+#print axioms ProjectorExchange.matrixUnits_matrixPair
+#check @ProjectorExchange.universalPair
+#print axioms ProjectorExchange.universalPair
+#check @ProjectorExchange.eq_evaluation
+#print axioms ProjectorExchange.eq_evaluation
