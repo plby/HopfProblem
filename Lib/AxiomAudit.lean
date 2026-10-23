@@ -12833,3 +12833,60 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.triangle_chamber_avoids_reflections
 #check @ComplexGeometry.triangle_primitive_sectors
 #print axioms ComplexGeometry.triangle_primitive_sectors
+
+/-! ## `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` -/
+
+#check @ComplexGeometry.complexCharts
+#print axioms ComplexGeometry.complexCharts
+#check @ComplexGeometry.CenteredCurveChart
+#print axioms ComplexGeometry.CenteredCurveChart
+#check @ComplexGeometry.curveLocalFunction
+#print axioms ComplexGeometry.curveLocalFunction
+#check @ComplexGeometry.curveMeromorphicOrder
+#print axioms ComplexGeometry.curveMeromorphicOrder
+#check @ComplexGeometry.CurveMeromorphic
+#print axioms ComplexGeometry.CurveMeromorphic
+#check @ComplexGeometry.curveMultiplicity
+#print axioms ComplexGeometry.curveMultiplicity
+#check @ComplexGeometry.centeredCurveChart_exists
+#print axioms ComplexGeometry.centeredCurveChart_exists
+#check @ComplexGeometry.curveMeromorphicOrder_chart
+#print axioms ComplexGeometry.curveMeromorphicOrder_chart
+#check @ComplexGeometry.triangleCompactAtlas
+#print axioms ComplexGeometry.triangleCompactAtlas
+#check @ComplexGeometry.triangleSphereCoordinate
+#print axioms ComplexGeometry.triangleSphereCoordinate
+#check @ComplexGeometry.triangleCoordinate
+#print axioms ComplexGeometry.triangleCoordinate
+#check @ComplexGeometry.triangleCuspExponential
+#print axioms ComplexGeometry.triangleCuspExponential
+#check @ComplexGeometry.triangleSphereCoordinate_biholomorphic
+#print axioms ComplexGeometry.triangleSphereCoordinate_biholomorphic
+#check @ComplexGeometry.triangleSphereCoordinate_unique
+#print axioms ComplexGeometry.triangleSphereCoordinate_unique
+#check @ComplexGeometry.triangleCoordinate_holomorphic
+#print axioms ComplexGeometry.triangleCoordinate_holomorphic
+#check @ComplexGeometry.triangleCoordinate_orbits
+#print axioms ComplexGeometry.triangleCoordinate_orbits
+#check @ComplexGeometry.triangleCoordinate_orders
+#print axioms ComplexGeometry.triangleCoordinate_orders
+#check @ComplexGeometry.triangleCoordinate_primitive_pole
+#print axioms ComplexGeometry.triangleCoordinate_primitive_pole
+#check @ComplexGeometry.CenteredCurveChart.mk
+#print axioms ComplexGeometry.CenteredCurveChart.mk
+#check @ComplexGeometry.CenteredCurveChart.chart
+#print axioms ComplexGeometry.CenteredCurveChart.chart
+#check @ComplexGeometry.CenteredCurveChart.mem_source
+#print axioms ComplexGeometry.CenteredCurveChart.mem_source
+#check @ComplexGeometry.CenteredCurveChart.center
+#print axioms ComplexGeometry.CenteredCurveChart.center
+#check @ComplexGeometry.CenteredCurveChart.radius
+#print axioms ComplexGeometry.CenteredCurveChart.radius
+#check @ComplexGeometry.CenteredCurveChart.positive
+#print axioms ComplexGeometry.CenteredCurveChart.positive
+#check @ComplexGeometry.CenteredCurveChart.target
+#print axioms ComplexGeometry.CenteredCurveChart.target
+#check @ComplexGeometry.CenteredCurveChart.holomorphic
+#print axioms ComplexGeometry.CenteredCurveChart.holomorphic
+#check @ComplexGeometry.CenteredCurveChart.inverse_holomorphic
+#print axioms ComplexGeometry.CenteredCurveChart.inverse_holomorphic

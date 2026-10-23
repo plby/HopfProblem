@@ -1,7 +1,8 @@
 # Checked triangle quotient proof prefix
 
-C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
-mathematical or interface return is established for N07.
+C3-N07 is now complete in `TriangleQuotient.lean`. This is the historical
+208-declaration checkpoint preceding its final uniqueness proof. C3-N49 is
+complete at `8655965f`. No mathematical or interface return was needed.
 
 This archive contains 208 checked declarations through
 `triangleCoordinate_primitive_pole`. It constructs the normalized sphere

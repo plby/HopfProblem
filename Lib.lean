@@ -869,6 +869,7 @@ import Lib.Geometry.Complex.Toric.CountableFan
 import Lib.Geometry.Complex.FlatSections
 import Lib.Geometry.Complex.FibreQuotient
 import Lib.Analysis.Complex.RiemannMapping.TriangleGeometry
+import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
 
 /-!
 # Reusable V10 Section 6 library

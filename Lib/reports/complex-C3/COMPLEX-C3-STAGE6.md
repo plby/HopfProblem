@@ -3835,3 +3835,68 @@ Source and axiom probe: exit 0; 208 axiom sets; zero outside
 `7cee7bd9786f396dbaa3b73c2d07dc603b04b06866263c21eae4cd2b4b3a3806`. Only `triangleSphereCoordinate_unique` remains before
 N07's focused build, importing signature comparison, registration and commit.
 No return or registered hypothesis. Prior checkpoint: `a9e3e0c6`.
+
+## C3-N07 — marked triangle quotient
+
+Commit: the boundary commit adding `TriangleQuotient.lean`; its hash is recorded
+in the following receipt update. Model: GPT-6 Codex; effort: xhigh.
+
+All 27 frozen outputs are implemented in the recorded legacy namespace and
+visibility context. The closed-chamber Riemann map extends through the primitive
+finite power charts and logarithmic cusp chart. Its normalized double gives
+the plane orbit homeomorphism, and one-point compactification gives the sphere
+coordinate. The transported sphere atlas makes this coordinate biholomorphic.
+Analytic power-chart orders give the two marked multiplicities; the group and
+reflection identities prove that every other orbit is unramified. Reciprocal
+normalization gives a simple zero in the primitive cusp exponential, and the
+identity theorem extends its unit expansion across the whole high cusp.
+Three-point uniqueness follows by applying Liouville's theorem to the divided
+difference of an entire finite coordinate and its reciprocal conjugate.
+
+Outputs:
+- `ComplexGeometry.complexCharts`.
+- `ComplexGeometry.CenteredCurveChart`.
+- `ComplexGeometry.curveLocalFunction`.
+- `ComplexGeometry.curveMeromorphicOrder`.
+- `ComplexGeometry.CurveMeromorphic`.
+- `ComplexGeometry.curveMultiplicity`.
+- `ComplexGeometry.centeredCurveChart_exists`.
+- `ComplexGeometry.curveMeromorphicOrder_chart`.
+- `ComplexGeometry.triangleCompactAtlas`.
+- `ComplexGeometry.triangleSphereCoordinate`.
+- `ComplexGeometry.triangleCoordinate`.
+- `ComplexGeometry.triangleCuspExponential`.
+- `ComplexGeometry.triangleSphereCoordinate_biholomorphic`.
+- `ComplexGeometry.triangleSphereCoordinate_unique`.
+- `ComplexGeometry.triangleCoordinate_holomorphic`.
+- `ComplexGeometry.triangleCoordinate_orbits`.
+- `ComplexGeometry.triangleCoordinate_orders`.
+- `ComplexGeometry.triangleCoordinate_primitive_pole`.
+- `ComplexGeometry.CenteredCurveChart.mk`.
+- `ComplexGeometry.CenteredCurveChart.chart`.
+- `ComplexGeometry.CenteredCurveChart.mem_source`.
+- `ComplexGeometry.CenteredCurveChart.center`.
+- `ComplexGeometry.CenteredCurveChart.radius`.
+- `ComplexGeometry.CenteredCurveChart.positive`.
+- `ComplexGeometry.CenteredCurveChart.target`.
+- `ComplexGeometry.CenteredCurveChart.holomorphic`.
+- `ComplexGeometry.CenteredCurveChart.inverse_holomorphic`.
+
+Focused check:
+`taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-3/lake.sh build Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`
+→ `Build completed successfully (8730 jobs).`
+
+Importing signature probe: exit 0; `N07 type comparison: 27 match; 0 mismatches`.
+The definition binders and fixed representation bodies were also compared with
+the record text. In particular, the atlas, sphere coordinate, finite coordinate,
+and cusp exponential retain the recorded group, action, and reflected-triangle
+parameters. No new registered hypothesis or mathematical/API return.
+
+Axiom probes: all 27 frozen outputs and all 213 declarations (including the
+supporting lemmas) have axiom sets contained in
+`[propext, Classical.choice, Quot.sound]`; zero disallowed axioms. The module is
+registered in `Lib.lean`, and its 27 frozen outputs are appended to
+`Lib/AxiomAudit.lean`. The earlier `N07-PREFIX.md` is a historical archive;
+`TriangleQuotient.lean` is now the complete implementation.
+
+Registration check: `lake.sh build Lib.AxiomAudit` → `Build completed successfully (9590 jobs).`
