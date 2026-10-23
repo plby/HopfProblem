@@ -857,6 +857,15 @@ import Lib.Topology.Homotopy.UnitIntervalContractible
 import Lib.Geometry.Toric.A2.MixedCycleCoordinates
 import Lib.Geometry.Toric.A2.PlanarHexagon
 
+import Lib.Geometry.Complex.PeriodPlane.Graph
+import Lib.Geometry.Complex.Affine.ConstantAction
+import Lib.Geometry.Complex.Affine.PeriodMap
+import Lib.Geometry.Complex.Affine.Quotient
+import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
+import Lib.Geometry.Complex.Cusp.AffineGauge
+import Lib.Geometry.Complex.Cusp.ExponentialQuotient
+import Lib.Geometry.Complex.Toric.CountableFan
+
 /-!
 # Reusable V10 Section 6 library
 

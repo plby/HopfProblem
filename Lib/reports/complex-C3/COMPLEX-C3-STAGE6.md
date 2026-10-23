@@ -278,3 +278,2416 @@ N36 are the other root waits. Preserve the four completed boundaries and their e
 After constructing the charged outputs, rerun the two native-only closure commands above and the
 standard gates. The 48-node packet is not complete: 4 FREE boundaries are complete, and the
 remaining 21 FREE and 23 CHARGED boundaries wait on suppliers. Model: GPT-6 (Codex), effort xhigh.
+
+## Resumed 2026-10-23
+
+Model: GPT-6 (Codex); effort: xhigh. Author: Fabian Franz.
+Worktree `/home/goblin/hopf-stage6-complex-C3-2`, branch `seat/stage6-complex-C3-2`.
+
+Verified before editing:
+
+- Starting HEAD: `8dbf00f97fb613faf3acdc4f0b6e4803f994a62a`, matching `8dbf00f9`.
+- Amended ledger SHA-256: `54388c318711a2c0fccf001b5cb37e18fafd0369616fd243699654d639603267`, matching the independent re-freeze.
+- Initial status: only untracked `SEAT.md`, which is excluded from every commit.
+- Read the collaboration protocol, exact handoff, Stage 6, Stage 7, SEAT.md and coordinator rulings (a)/(f).
+- The standing seat rule selects `/home/goblin/seats/stage6-complex-C3-2/scratch/` for scratch.
+- The four earlier boundary sections and commits above are retained. Their supplier-wait status is historical; C2 is now landed.
+- Every Lake invocation uses the guarded wrapper, required Git environment triple and `taskset -c 16-19`.
+
+### Actual supplier signatures
+
+N01: all 22 quoted supplier names resolve at HEAD. The amended contracts agree with the landed C2 exchange; its exact 279-output comparison is recorded in the C2 receipt, section “Exchange 2026-10-23”. The actual importing probe is `scratch/N01Suppliers.lean` (exit 0). It also certifies the additional landed helpers used for coordinate calculations, quotient-frame charts, and real smoothness under ruling (f). The following is its verbatim current-HEAD type transcript. No supplier is redeclared.
+
+<details><summary>N01 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Bihol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → Homeomorph.{u_1, u_2} X Y → Prop
+@ComplexGeometry.Hol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Set.{u_1} X → Prop
+@ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      (F : Type u_5) →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [NormedSpace.{0, u_5} ℂ F] →
+                            ComplexGeometry.Atlas.{u_1, u_2} E B →
+                              ComplexGeometry.RealForm.{u_3, u_4} V W → Type (max u_1 u_4)
+@ComplexGeometry.HolomorphicPeriodFamily.plane.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  B → Submodule.{0, u_4} ℂ W
+@ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  Type (max (max u_1 u_5) u_4)
+@ComplexGeometry.QuotientFrame.mk.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R} →
+                                  (domain : TopologicalSpace.Opens.{u_1} B) →
+                                    (matrix : B → ContinuousLinearMap.{0, 0, u_4, u_5} (RingHom.id.{0} ℂ) W F) →
+                                      ComplexGeometry.HolOn.{u_1, max u_5 u_4, u_2, max u_5 u_4}
+                                          (ComplexGeometry.Atlas.charts.{u_1, u_2} a)
+                                          inferInstance.{max (u_5 + 1) (u_4 + 1)} matrix ↑domain →
+                                        (∀ (b : B),
+                                            Membership.mem.{u_1, u_1} domain b →
+                                              Function.Surjective.{u_4 + 1, u_5 + 1} ⇑(matrix b)) →
+                                          (∀ (b : B),
+                                              Membership.mem.{u_1, u_1} domain b →
+                                                Eq.{u_4 + 1} (LinearMap.ker.{0, 0, u_4, u_5} ↑(matrix b))
+                                                  (ComplexGeometry.HolomorphicPeriodFamily.plane.{u_1, u_2, u_3, u_4,
+                                                      u_5}
+                                                    P b)) →
+                                            ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P
+@ComplexGeometry.QuotientMatrixInput.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_2} →
+  [inst : TopologicalSpace.{u_2} B] →
+    {E : Type u_3} →
+      [inst_1 : NormedAddCommGroup.{u_3} E] →
+        [inst_2 : NormedSpace.{0, u_3} ℂ E] →
+          {V : Type u_4} →
+            [inst_3 : NormedAddCommGroup.{u_4} V] →
+              [inst_4 : NormedSpace.{0, u_4} ℝ V] →
+                {W : Type u_5} →
+                  [inst_5 : NormedAddCommGroup.{u_5} W] →
+                    [inst_6 : NormedSpace.{0, u_5} ℂ W] →
+                      {F : Type u_6} →
+                        [inst_7 : NormedAddCommGroup.{u_6} F] →
+                          [NormedSpace.{0, u_6} ℂ F] →
+                            ComplexGeometry.Atlas.{u_2, u_3} E B →
+                              ComplexGeometry.RealForm.{u_4, u_5} V W → Type (max (max (max (u_1 + 1) u_2) u_6) u_5)
+@ComplexGeometry.QuotientMatrixInput.mk.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_2} →
+  [inst : TopologicalSpace.{u_2} B] →
+    {E : Type u_3} →
+      [inst_1 : NormedAddCommGroup.{u_3} E] →
+        [inst_2 : NormedSpace.{0, u_3} ℂ E] →
+          {V : Type u_4} →
+            [inst_3 : NormedAddCommGroup.{u_4} V] →
+              [inst_4 : NormedSpace.{0, u_4} ℝ V] →
+                {W : Type u_5} →
+                  [inst_5 : NormedAddCommGroup.{u_5} W] →
+                    [inst_6 : NormedSpace.{0, u_5} ℂ W] →
+                      {F : Type u_6} →
+                        [inst_7 : NormedAddCommGroup.{u_6} F] →
+                          [inst_8 : NormedSpace.{0, u_6} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_2, u_3} E B} →
+                              {R : ComplexGeometry.RealForm.{u_4, u_5} V W} →
+                                (Index : Type u_1) →
+                                  (domain : Index → TopologicalSpace.Opens.{u_2} B) →
+                                    (∀ (b : B), ∃ i, Membership.mem.{u_2, u_2} (domain i) b) →
+                                      (matrix :
+                                          Index → B → ContinuousLinearMap.{0, 0, u_5, u_6} (RingHom.id.{0} ℂ) W F) →
+                                        (∀ (i : Index),
+                                            ComplexGeometry.HolOn.{u_2, max u_6 u_5, u_3, max u_6 u_5}
+                                              (ComplexGeometry.Atlas.charts.{u_2, u_3} a)
+                                              inferInstance.{max (u_6 + 1) (u_5 + 1)} (matrix i) ↑(domain i)) →
+                                          (∀ (i : Index) (b : B),
+                                              Membership.mem.{u_2, u_2} (domain i) b →
+                                                Function.Bijective.{u_4 + 1, u_6 + 1} fun v =>
+                                                  (matrix i b) ((ComplexGeometry.RealForm.embed.{u_4, u_5} R) v)) →
+                                            (∀ (i j : Index) (b : B),
+                                                Membership.mem.{u_2, u_2} (domain i) b →
+                                                  Membership.mem.{u_2, u_2} (domain j) b →
+                                                    Eq.{u_5 + 1} (LinearMap.ker.{0, 0, u_5, u_6} ↑(matrix i b))
+                                                      (LinearMap.ker.{0, 0, u_5, u_6} ↑(matrix j b))) →
+                                              ComplexGeometry.QuotientMatrixInput.{u_1, u_2, u_3, u_4, u_5, u_6} a R
+@ComplexGeometry.RealForm.embed.{u_1,
+    u_2} : {V : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} V] →
+    [inst_1 : NormedSpace.{0, u_1} ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup.{u_2} W] →
+          [inst_3 : NormedSpace.{0, u_2} ℂ W] →
+            ComplexGeometry.RealForm.{u_1, u_2} V W → ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W
+@ComplexGeometry.Smooth.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℝ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℝ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.conjugate.{u_1,
+    u_2} : {V : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} V] →
+    [inst_1 : NormedSpace.{0, u_1} ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup.{u_2} W] →
+          [inst_3 : NormedSpace.{0, u_2} ℂ W] →
+            ComplexGeometry.RealForm.{u_1, u_2} V W → Submodule.{0, u_2} ℂ W → Submodule.{0, u_2} ℂ W
+ComplexGeometry.normalizedCoordinate : (n : ℕ) →
+  Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ → Prod.{0, 0} (Fin n → ℝ) (Fin n → ℝ) → Fin n → ℂ
+ComplexGeometry.normalizedPlane : (n : ℕ) →
+  Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ → Submodule.{0, 0} ℂ (Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ))
+ComplexGeometry.normalizedQuotient : (n : ℕ) →
+  Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ →
+    ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℂ) (Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ)) (Fin n → ℂ)
+ComplexGeometry.normalizedRealForm : (n : ℕ) →
+  ComplexGeometry.RealForm.{0, 0} (Prod.{0, 0} (Fin n → ℝ) (Fin n → ℝ)) (Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ))
+@ComplexGeometry.ofQuotientMatrices.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            (a : ComplexGeometry.Atlas.{u_1, u_2} E B) →
+                              (R : ComplexGeometry.RealForm.{u_3, u_4} V W) →
+                                ComplexGeometry.QuotientMatrixInput.{u_6, u_1, u_2, u_3, u_4, u_5} a R →
+                                  [FiniteDimensional.{0, u_2} ℂ E] →
+                                    [FiniteDimensional.{0, u_3} ℝ V] →
+                                      [FiniteDimensional.{0, u_4} ℂ W] →
+                                        [FiniteDimensional.{0, u_5} ℂ F] →
+                                          ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R
+@ComplexGeometry.realProductCharts.{u_1, u_2,
+    u_3} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              ComplexGeometry.Atlas.{u_1, u_2} E B →
+                ChartedSpace.{max u_3 u_2, max u_3 u_1} (Prod.{u_2, u_3} E V) (Prod.{u_1, u_3} B V)
+@ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  [FiniteDimensional.{0, u_2} ℂ E] →
+                                    [FiniteDimensional.{0, u_3} ℝ V] →
+                                      [FiniteDimensional.{0, u_4} ℂ W] →
+                                        [FiniteDimensional.{0, u_5} ℂ F] →
+                                          ComplexGeometry.Atlas.{max u_3 u_1, max u_5 u_2} (Prod.{u_2, u_5} E F)
+                                            (Prod.{u_1, u_3} B V)
+ComplexGeometry.normalizedCoordinate_re_im : ∀ (n : ℕ) (Z : Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ)
+  (u : Prod.{0, 0} (Fin n → ℝ) (Fin n → ℝ)) (i : Fin n),
+  Eq.{1} (ComplexGeometry.normalizedCoordinate n Z u i).re
+      (HAdd.hAdd.{0, 0, 0} u.1 (Matrix.mulVec.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} Z Complex.re) u.2) i) ∧
+    Eq.{1} (ComplexGeometry.normalizedCoordinate n Z u i).im
+      (Matrix.mulVec.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} Z Complex.im) u.2 i)
+ComplexGeometry.normalizedCoordinate_injective : ∀ (n : ℕ) (Z : Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ),
+  IsUnit.{0} (Matrix.det.{0, 0} (Matrix.map.{0, 0, 0, 0} Z Complex.im)) →
+    Function.Injective.{1, 1} (ComplexGeometry.normalizedCoordinate n Z)
+ComplexGeometry.normalizedQuotient_apply : ∀ (n : ℕ) (Z : Matrix.{0, 0, 0} (Fin n) (Fin n) ℂ)
+  (w : Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ)),
+  Eq.{1} ((ComplexGeometry.normalizedQuotient n Z) w) (HAdd.hAdd.{0, 0, 0} w.1 (Matrix.mulVec.{0, 0, 0} Z w.2))
+ComplexGeometry.normalizedRealForm_coordinates : ∀ (n : ℕ) (u : Prod.{0, 0} (Fin n → ℝ) (Fin n → ℝ))
+  (w : Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ)),
+  Eq.{1} ((ComplexGeometry.RealForm.embed.{0, 0} (ComplexGeometry.normalizedRealForm n)) u)
+      (Prod.mk.{0, 0} (fun i => ↑(u.1 i)) fun i => ↑(u.2 i)) ∧
+    Eq.{1} ((ComplexGeometry.RealForm.re.{0, 0} (ComplexGeometry.normalizedRealForm n)) w)
+        (Prod.mk.{0, 0} (fun i => (w.1 i).re) fun i => (w.2 i).re) ∧
+      Eq.{1} ((ComplexGeometry.RealForm.im.{0, 0} (ComplexGeometry.normalizedRealForm n)) w)
+        (Prod.mk.{0, 0} (fun i => (w.1 i).im) fun i => (w.2 i).im)
+ComplexGeometry.normalizedRealForm_conjMap : ∀ (n : ℕ) (w : Prod.{0, 0} (Fin n → ℂ) (Fin n → ℂ)),
+  Eq.{1} ((ComplexGeometry.RealForm.conjMap.{0, 0} (ComplexGeometry.normalizedRealForm n)) w)
+    (Prod.mk.{0, 0} (fun i => (starRingEnd.{0} ℂ) (w.1 i)) fun i => (starRingEnd.{0} ℂ) (w.2 i))
+@ComplexGeometry.ofQuotientMatrices_kernel.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] (a : ComplexGeometry.Atlas.{u_1, u_2} E B)
+  (R : ComplexGeometry.RealForm.{u_3, u_4} V W)
+  (D : ComplexGeometry.QuotientMatrixInput.{u_6, u_1, u_2, u_3, u_4, u_5} a R)
+  (i : ComplexGeometry.QuotientMatrixInput.Index.{u_6, u_1, u_2, u_3, u_4, u_5} D) (b : B),
+  Membership.mem.{u_1, u_1} (ComplexGeometry.QuotientMatrixInput.domain.{u_6, u_1, u_2, u_3, u_4, u_5} D i) b →
+    Eq.{u_4 + 1}
+      (ComplexGeometry.HolomorphicPeriodFamily.plane.{u_1, u_2, u_3, u_4, u_5}
+        (ComplexGeometry.ofQuotientMatrices.{u_1, u_2, u_3, u_4, u_5, u_6} a R D) b)
+      (LinearMap.ker.{0, 0, u_4, u_5}
+        ↑(ComplexGeometry.QuotientMatrixInput.matrix.{u_6, u_1, u_2, u_3, u_4, u_5} D i b))
+@ComplexGeometry.real_bijective_kernel_period.{u_1, u_2,
+    u_3} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V]
+  [FiniteDimensional.{0, u_1} ℝ V] {W : Type u_2} [inst_3 : NormedAddCommGroup.{u_2} W]
+  [inst_4 : NormedSpace.{0, u_2} ℂ W] [FiniteDimensional.{0, u_2} ℂ W] {F : Type u_3}
+  [inst_6 : NormedAddCommGroup.{u_3} F] [inst_7 : NormedSpace.{0, u_3} ℂ F] [FiniteDimensional.{0, u_3} ℂ F]
+  (R : ComplexGeometry.RealForm.{u_1, u_2} V W) (L : ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) W F),
+  (Function.Bijective.{u_1 + 1, u_3 + 1} fun v => L ((ComplexGeometry.RealForm.embed.{u_1, u_2} R) v)) →
+    Function.Surjective.{u_2 + 1, u_3 + 1} ⇑L ∧
+      IsCompl.{u_2} (LinearMap.ker.{0, 0, u_2, u_3} ↑L)
+          (ComplexGeometry.conjugate.{u_1, u_2} R (LinearMap.ker.{0, 0, u_2, u_3} ↑L)) ∧
+        Eq.{1} (Module.finrank.{0, u_2} ℂ ↥(LinearMap.ker.{0, 0, u_2, u_3} ↑L)) (Module.finrank.{0, u_3} ℂ F)
+@ComplexGeometry.vectorAtlas_real_compatible.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] {a : ComplexGeometry.Atlas.{u_1, u_2} E B}
+  {R : ComplexGeometry.RealForm.{u_3, u_4} V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R),
+  ComplexGeometry.Smooth.{max u_1 u_3, max u_1 u_3, max u_2 u_5, max u_2 u_3}
+      (ComplexGeometry.Atlas.charts.{max u_1 u_3, max u_2 u_5}
+        (ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4, u_5} P))
+      (ComplexGeometry.realProductCharts.{u_1, u_2, u_3} a) id.{max (u_1 + 1) (u_3 + 1)} ∧
+    ComplexGeometry.Smooth.{max u_1 u_3, max u_1 u_3, max u_2 u_3, max u_2 u_5}
+      (ComplexGeometry.realProductCharts.{u_1, u_2, u_3} a)
+      (ComplexGeometry.Atlas.charts.{max u_1 u_3, max u_2 u_5}
+        (ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4, u_5} P))
+      id.{max (u_1 + 1) (u_3 + 1)}
+@ComplexGeometry.vector_sections_fibres.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] {a : ComplexGeometry.Atlas.{u_1, u_2} E B}
+  {R : ComplexGeometry.RealForm.{u_3, u_4} V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R),
+  (∀ (x : V),
+      ComplexGeometry.Hol.{u_1, max u_1 u_3, u_2, max u_2 u_5} (ComplexGeometry.Atlas.charts.{u_1, u_2} a)
+        (ComplexGeometry.Atlas.charts.{max u_1 u_3, max u_2 u_5}
+          (ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4, u_5} P))
+        fun b => Prod.mk.{u_1, u_3} b x) ∧
+    ∀ (b : B),
+      ComplexGeometry.Hol.{u_3, max u_1 u_3, u_5, max u_2 u_5}
+        (ComplexGeometry.Atlas.charts.{u_3, u_5} (ComplexGeometry.fibreAtlas.{u_1, u_2, u_3, u_4, u_5} P b))
+        (ComplexGeometry.Atlas.charts.{max u_1 u_3, max u_2 u_5}
+          (ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4, u_5} P))
+        fun x => Prod.mk.{u_1, u_3} b x
+@ComplexGeometry.mem_conjugate_iff.{u_1,
+    u_2} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V] {W : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} W] [inst_3 : NormedSpace.{0, u_2} ℂ W]
+  (R : ComplexGeometry.RealForm.{u_1, u_2} V W) (P : Submodule.{0, u_2} ℂ W) (w : W),
+  Membership.mem.{u_2, u_2} (ComplexGeometry.conjugate.{u_1, u_2} R P) w ↔
+    Membership.mem.{u_2, u_2} P ((ComplexGeometry.RealForm.conjMap.{u_1, u_2} R) w)
+@ComplexGeometry.RealForm.conjMap_embed.{u_1,
+    u_2} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V] {W : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} W] [inst_3 : NormedSpace.{0, u_2} ℂ W]
+  (R : ComplexGeometry.RealForm.{u_1, u_2} V W) (v : V),
+  Eq.{u_2 + 1} ((ComplexGeometry.RealForm.conjMap.{u_1, u_2} R) ((ComplexGeometry.RealForm.embed.{u_1, u_2} R) v))
+    ((ComplexGeometry.RealForm.embed.{u_1, u_2} R) v)
+@ComplexGeometry.RealForm.re_embed.{u_1,
+    u_2} : ∀ {V : Type u_1} [inst : NormedAddCommGroup.{u_1} V] [inst_1 : NormedSpace.{0, u_1} ℝ V] {W : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} W] [inst_3 : NormedSpace.{0, u_2} ℂ W]
+  (self : ComplexGeometry.RealForm.{u_1, u_2} V W) (v : V),
+  Eq.{u_1 + 1} ((ComplexGeometry.RealForm.re.{u_1, u_2} self) ((ComplexGeometry.RealForm.embed.{u_1, u_2} self) v)) v
+@ComplexGeometry.frameRealEquiv.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P) →
+                                    (b : B) →
+                                      Membership.mem.{u_1, u_1}
+                                          (ComplexGeometry.QuotientFrame.domain.{u_1, u_2, u_3, u_4, u_5} Q) b →
+                                        [FiniteDimensional.{0, u_2} ℂ E] →
+                                          [FiniteDimensional.{0, u_3} ℝ V] →
+                                            [FiniteDimensional.{0, u_4} ℂ W] →
+                                              [FiniteDimensional.{0, u_5} ℂ F] →
+                                                ContinuousLinearEquiv.{0, 0, u_3, u_5} (RingHom.id.{0} ℝ) V F
+@ComplexGeometry.frameRealEquiv_apply.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] {a : ComplexGeometry.Atlas.{u_1, u_2} E B}
+  {R : ComplexGeometry.RealForm.{u_3, u_4} V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R)
+  (Q : ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P) (b : B)
+  (hb : Membership.mem.{u_1, u_1} (ComplexGeometry.QuotientFrame.domain.{u_1, u_2, u_3, u_4, u_5} Q) b) (x : V),
+  Eq.{u_5 + 1} ((ComplexGeometry.frameRealEquiv.{u_1, u_2, u_3, u_4, u_5} P Q b hb) x)
+    ((ComplexGeometry.QuotientFrame.matrix.{u_1, u_2, u_3, u_4, u_5} Q b)
+      ((ComplexGeometry.RealForm.embed.{u_3, u_4} R) x))
+@ComplexGeometry.restrictEmbed.{u_1, u_2,
+    u_3} : {V : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} V] →
+    [inst_1 : NormedSpace.{0, u_1} ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup.{u_2} W] →
+          [inst_3 : NormedSpace.{0, u_2} ℂ W] →
+            {F : Type u_3} →
+              [inst_4 : NormedAddCommGroup.{u_3} F] →
+                [inst_5 : NormedSpace.{0, u_3} ℂ F] →
+                  ComplexGeometry.RealForm.{u_1, u_2} V W →
+                    ContinuousLinearMap.{0, 0, max u_3 u_2, max u_3 u_1} (RingHom.id.{0} ℝ)
+                      (ContinuousLinearMap.{0, 0, u_2, u_3} (RingHom.id.{0} ℂ) W F)
+                      (ContinuousLinearMap.{0, 0, u_1, u_3} (RingHom.id.{0} ℝ) V F)
+@ComplexGeometry.periodChart.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P) →
+                                    (e : OpenPartialHomeomorph.{u_1, u_2} B E) →
+                                      PartialEquiv.source.{u_1, u_2}
+                                            (PartialHomeomorph.toPartialEquiv.{u_1, u_2}
+                                              (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, u_2} e)) ⊆
+                                          ↑(ComplexGeometry.QuotientFrame.domain.{u_1, u_2, u_3, u_4, u_5} Q) →
+                                        [FiniteDimensional.{0, u_2} ℂ E] →
+                                          [FiniteDimensional.{0, u_3} ℝ V] →
+                                            [FiniteDimensional.{0, u_4} ℂ W] →
+                                              [FiniteDimensional.{0, u_5} ℂ F] →
+                                                OpenPartialHomeomorph.{max u_3 u_1, max u_5 u_2} (Prod.{u_1, u_3} B V)
+                                                  (Prod.{u_2, u_5} E F)
+@ComplexGeometry.frameRealMap.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R) →
+                                  ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P →
+                                    B → ContinuousLinearMap.{0, 0, u_3, u_5} (RingHom.id.{0} ℝ) V F
+@ComplexGeometry.inverse_frameRealMap.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] {a : ComplexGeometry.Atlas.{u_1, u_2} E B}
+  {R : ComplexGeometry.RealForm.{u_3, u_4} V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R)
+  (Q : ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P) (b : B)
+  (hb : Membership.mem.{u_1, u_1} (ComplexGeometry.QuotientFrame.domain.{u_1, u_2, u_3, u_4, u_5} Q) b),
+  Eq.{max (u_5 + 1) (u_3 + 1)}
+    (ContinuousLinearMap.inverse.{0, u_3, u_5} (ComplexGeometry.frameRealMap.{u_1, u_2, u_3, u_4, u_5} P Q b))
+    ↑(ContinuousLinearEquiv.symm.{0, 0, u_3, u_5} (ComplexGeometry.frameRealEquiv.{u_1, u_2, u_3, u_4, u_5} P Q b hb))
+@ComplexGeometry.periodChart_mem_maximalAtlas.{u_1, u_2, u_3, u_4,
+    u_5} : ∀ {B : Type u_1} [inst : TopologicalSpace.{u_1} B] {E : Type u_2} [inst_1 : NormedAddCommGroup.{u_2} E]
+  [inst_2 : NormedSpace.{0, u_2} ℂ E] [fdE : FiniteDimensional.{0, u_2} ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup.{u_3} V] [inst_4 : NormedSpace.{0, u_3} ℝ V] [fdV : FiniteDimensional.{0, u_3} ℝ V]
+  {W : Type u_4} [inst_5 : NormedAddCommGroup.{u_4} W] [inst_6 : NormedSpace.{0, u_4} ℂ W]
+  [fdW : FiniteDimensional.{0, u_4} ℂ W] {F : Type u_5} [inst_7 : NormedAddCommGroup.{u_5} F]
+  [inst_8 : NormedSpace.{0, u_5} ℂ F] [fdF : FiniteDimensional.{0, u_5} ℂ F] {a : ComplexGeometry.Atlas.{u_1, u_2} E B}
+  {R : ComplexGeometry.RealForm.{u_3, u_4} V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R)
+  (Q : ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P) (e : OpenPartialHomeomorph.{u_1, u_2} B E)
+  (he :
+    PartialEquiv.source.{u_1, u_2}
+        (PartialHomeomorph.toPartialEquiv.{u_1, u_2} (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, u_2} e)) ⊆
+      ↑(ComplexGeometry.QuotientFrame.domain.{u_1, u_2, u_3, u_4, u_5} Q)),
+  Membership.mem.{max u_1 u_2, max u_1 u_2}
+      (IsManifold.maximalAtlas.{0, u_2, u_2, u_1} (modelWithCornersSelf.{0, u_2} ℂ E) 1 B) e →
+    Membership.mem.{max (max (max u_5 u_3) u_2) u_1, max (max (max u_1 u_2) u_5) u_3}
+      (IsManifold.maximalAtlas.{0, max u_2 u_5, max u_2 u_5, max u_3 u_1}
+        (modelWithCornersSelf.{0, max u_5 u_2} ℂ (Prod.{u_2, u_5} E F)) 1 (Prod.{u_1, u_3} B V))
+      (ComplexGeometry.periodChart.{u_1, u_2, u_3, u_4, u_5} P Q e he)
+@ComplexGeometry.hol_real.{u_1, u_2, u_3,
+    u_4} : ∀ {X : Type u_3} [inst : NormedAddCommGroup.{u_3} X] [inst_1 : NormedSpace.{0, u_3} ℂ X]
+  [FiniteDimensional.{0, u_3} ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup.{u_4} Y]
+  [inst_4 : NormedSpace.{0, u_4} ℂ Y] [FiniteDimensional.{0, u_4} ℂ Y] {M : Type u_1}
+  [inst_6 : TopologicalSpace.{u_1} M] {N : Type u_2} [inst_7 : TopologicalSpace.{u_2} N]
+  (cM : ChartedSpace.{u_3, u_1} X M) (cN : ChartedSpace.{u_4, u_2} Y N) {f : M → N},
+  ComplexGeometry.Hol.{u_1, u_2, u_3, u_4} cM cN f → ComplexGeometry.Smooth.{u_1, u_2, u_3, u_4} cM cN f
+```
+
+</details>
+
+## C3-N01 — Real period graphs
+
+- Commit: `cd3cdeaf`.
+- Destination: `Lib/Geometry/Complex/PeriodPlane/Graph.lean`, with the recorded ordinary import, namespace, scoped opens and noncomputable context.
+- All 30 ledger outputs are implemented:
+
+```text
+ComplexGeometry.realGraphPeriod
+ComplexGeometry.realGraphInverse
+ComplexGeometry.realGraphPeriod_bijective_iff
+ComplexGeometry.realGraphInverse_left
+ComplexGeometry.realGraphInverse_right
+ComplexGeometry.GraphReal
+ComplexGeometry.GraphComplex
+ComplexGeometry.graphBlockExchange
+ComplexGeometry.graphQuotient
+ComplexGeometry.originalGraphPlane
+ComplexGeometry.graphQuotient_apply
+ComplexGeometry.originalGraphPlane_exchange
+ComplexGeometry.originalGraphPlane_mem
+ComplexGeometry.originalGraphPlane_conjugate
+ComplexGeometry.originalGraphPlane_transverse_iff
+ComplexGeometry.graphQuotient_real
+ComplexGeometry.originalGraphFrame
+ComplexGeometry.originalGraphFrame_apply
+ComplexGeometry.originalGraphMatrixInput
+ComplexGeometry.originalGraphFamily
+ComplexGeometry.originalGraphFamily_plane
+ComplexGeometry.originalGraphQuotientFrame
+ComplexGeometry.originalGraphFamily_frame
+ComplexGeometry.originalGraphAtlas
+ComplexGeometry.originalGraphAtlas_compatible
+ComplexGeometry.originalGraphAtlas_sections
+ComplexGeometry.originalGraphCoordinate
+ComplexGeometry.originalGraphProductCharts
+ComplexGeometry.originalGraphCoordinate_biholomorphic
+ComplexGeometry.originalGraphCoordinate_smooth
+```
+
+- P003–P004: the real/imaginary coordinate equations give the inverse and determinant criterion. The block exchange identifies the graph kernel; conjugation and real transversality give the complement criterion. Holomorphic quotient matrices construct the family, and their graph frames identify its planes. Period charts give the global biholomorphism and real smooth compatibility.
+- The coordinate homeomorphism and matrix-input definition retain exactly the recorded binders, without an extra finite-dimensionality assumption on the base model. The linear-map and continuity helpers expose these coordinate calculations.
+- Registered append-only in `Lib.lean`; all 30 public outputs probed in `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.PeriodPlane.Graph` — exit 0, `Build completed successfully (8744 jobs).`
+- Importing probe `N01Axioms.lean` — exit 0; all 30 axiom reports are within `[propext, Classical.choice, Quot.sound]`.
+- Exact public types: 30/30 match the amended `C3_Recert.log` importing-consumer transcript after namespace-prefix removal and whitespace normalization; 0 mismatches.
+- The recorded class-valued `originalGraphProductCharts` definition produces the expected semireducibility warning; no visibility or reducibility annotation was changed.
+- No return, new premise, or supplier edit.
+
+## C3-N02 — Holomorphic action hypotheses
+
+- Commit: `76f1c5f9`.
+- Destination: `Lib/Geometry/Complex/Affine/ConstantAction.lean`, with the recorded import and declaration context.
+- All 14 public outputs:
+
+```text
+ComplexGeometry.ConstantAffineAction
+ComplexGeometry.ConstantAffineAction.action
+ComplexGeometry.ConstantAffineAction.shift_one
+ComplexGeometry.ConstantAffineAction.shift_inv
+ComplexGeometry.ConstantAffineAction.baseHomeomorph
+ComplexGeometry.ConstantAffineAction.base_biholomorphic
+ComplexGeometry.ConstantAffineAction.action_apply
+ComplexGeometry.CompactTransporterFinite
+ComplexGeometry.compactTransporterFinite_iff
+ComplexGeometry.ConstantAffineAction.mk
+ComplexGeometry.ConstantAffineAction.linear
+ComplexGeometry.ConstantAffineAction.shift
+ComplexGeometry.ConstantAffineAction.shift_mul
+ComplexGeometry.ConstantAffineAction.base_holomorphic
+```
+
+- P004a: the affine cocycle yields the identity and composition laws and the inverse shift formula. The base maps and their inverses are holomorphic. The compact-transporter condition is exactly Mathlib's properly discontinuous action predicate.
+- All four quoted C2 supplier signatures were certified in N01; no additional project helper is used.
+- Registered in `Lib.lean`; every public output is probed in `Lib/AxiomAudit.lean`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Affine.ConstantAction` — exit 0, `Build completed successfully (8717 jobs).`
+- Importing probe `N02Axioms.lean` — exit 0; all 14 axiom reports are within `[propext, Classical.choice, Quot.sound]`.
+- Exact public types: 14/14 match the amended importing-consumer transcript; 0 mismatches.
+- The recorded class-valued action definition retains its semireducibility warning. No return or new hypothesis.
+
+## C3-N03 — RETURN: separation assumptions of the associated atlas
+
+**Stage 5 return, C3-N03**, at `ComplexGeometry.flatAssociatedAtlas`; no boundary commit or public output is claimed. The frozen definition's elaborated type omits `[T2Space B]`, `[LocallyCompactSpace B]`, `[SecondCountableTopology B]`, `[ContinuousConstSMul G B]` and the finite-dimensionality instances that surround it in the section. Only its two explicit action hypotheses survive. This is visible in the amended importing-consumer transcript (`C3_Recert.log`, lines 1285–1289):
+
+```lean
+ComplexGeometry.flatAssociatedAtlas.{uB, uE, uW, uG}
+    {B : Type uB} [TopologicalSpace B] {E : Type uE}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W]
+    {a : ComplexGeometry.Atlas E B} {G : Type uG} [Group G] [MulAction G B]
+    (D : ComplexGeometry.FlatLinearData a W G)
+    [IsCancelSMul G B] [ProperlyDiscontinuousSMul G B] :
+    ComplexGeometry.Atlas (E × W) (ComplexGeometry.FlatAssociated D)
+```
+
+The recorded supplier `free_quotient_topology` requires the separation and local-compactness assumptions. An implementation using it captures additional binders and does not inhabit the frozen public type. `flatLocalChart` has the same binder omission (consumer lines 1326–1330). The earlier N01 coordinate construction could be made independent of its omitted finite-dimensionality premise; the separation issue here cannot be resolved by that coordinate argument.
+
+**Mathematical escalation to Stage 1–3 if the unrestricted atlas type is intended:** a non-Hausdorff complex surface obtained by doubling the origin of ℂ² admits the free holomorphic involution that interchanges the two origins and sends each nonzero vector to its negative. The finite group satisfies the compact-transporter condition. With zero fibre, its associated quotient is ℂ²/{±1}, whose cone point is not a real four-manifold (its link is ℝP³, with nonzero torsion local homology). Hence a general atlas of the displayed model cannot be inferred without a separation condition. This is a mathematical obstruction, not a Lean proof of the counterexample. P004a/P005 expressly work with Hausdorff manifolds. Stage 5 must preserve those assumptions in the actual constructor type before Stage 6 resumes this boundary.
+
+No replacement signature, assumption, or partial public module is committed. The attempted elementary action/quotient prefix is preserved only as `scratch/N03-partial.lean`; it is not registered or a completed boundary. The frozen ledger and all suppliers are unchanged.
+
+N03 supplier probe: `scratch/N03Suppliers.lean` — exit 0. All quoted names resolve, including the unchanged C2 N07 quotient contract. The current-HEAD signatures are:
+
+<details><summary>N03 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexGeometry.free_quotient_topology : ∀ {G : Type u_1} [inst : Group G] {M : Type u_2} [inst_1 : TopologicalSpace M]
+  [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M] [inst_5 : MulAction G M] [ContinuousConstSMul G M]
+  [IsCancelSMul G M] [ProperlyDiscontinuousSMul G M],
+  IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G M)) G ∧
+    T2Space (MulAction.orbitRel.Quotient G M) ∧ SecondCountableTopology (MulAction.orbitRel.Quotient G M)
+@ComplexGeometry.quotient_hol_iff : ∀ {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) {F : Type u_6}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℂ F] {Y : Type u_4} [inst_8 : TopologicalSpace Y]
+  (b : ComplexGeometry.Atlas F Y) (f : Q → Y),
+  ComplexGeometry.Hol (ComplexGeometry.quotientAtlas a hq hG).charts b.charts f ↔
+    ComplexGeometry.Hol a.charts b.charts (f ∘ q)
+@ComplexGeometry.quotient_locally_biholomorphic : ∀ {E : Type u_4} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q]
+  {G : Type u_3} [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.quotientAtlas a hq hG).charts q ∧
+    ∀ (x : M),
+      ComplexGeometry.HolOn (ComplexGeometry.quotientAtlas a hq hG).charts a.charts
+        (↑(CoveringQuotient.localInverse hq x)) (CoveringQuotient.localInverse hq x).source
+@ComplexGeometry.quotientAtlas_charts : ∀ {E : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  (ComplexGeometry.quotientAtlas a hq hG).charts = CoveringQuotient.chartedSpace hq
+@ComplexManifold.holomorphic_lift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {Q : Type u_4} [inst_7 : TopologicalSpace Q]
+  {G : Type u_5} [inst_8 : Group G] [inst_9 : MulAction G M] {Z : Type u_6} [inst_10 : TopologicalSpace Z]
+  [inst_11 : ChartedSpace F Z] {q : M → Q} (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (f : Z → M),
+      Continuous f →
+        ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (q ∘ f) →
+          ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f
+@ComplexManifold.holomorphic_descent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {Q : Type u_4} [inst_7 : TopologicalSpace Q]
+  {G : Type u_5} [inst_8 : Group G] [inst_9 : MulAction G M] {Z : Type u_6} [inst_10 : TopologicalSpace Z]
+  [inst_11 : ChartedSpace F Z] {q : M → Q} (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (f : M → Z),
+      ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f →
+        (∀ (g : G) (x : M), f (g • x) = f x) →
+          ∃! Φ, ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 Φ ∧ ∀ (x : M), Φ (q x) = f x
+@eventuallyEq_of_localHomeomorph_comp_eq : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {q : X → Y},
+  IsLocalHomeomorph q →
+    ∀ {f g : Z → X} {z : Z},
+      ContinuousAt f z → ContinuousAt g z → f z = g z → (∀ᶠ (w : Z) in nhds z, q (f w) = q (g w)) → f =ᶠ[nhds z] g
+@CoveringQuotient.project_localInverse : ∀ {M : Type u_1} {Q : Type u_2} {G : Type u_3} [inst : TopologicalSpace M]
+  [inst_1 : TopologicalSpace Q] [inst_2 : Group G] [inst_3 : MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+  (x : M) {y : Q}, y ∈ (CoveringQuotient.localInverse hq x).source → q (↑(CoveringQuotient.localInverse hq x) y) = y
+@CoveringQuotient.localInverse_symm : ∀ {M : Type u_1} {Q : Type u_2} {G : Type u_3} [inst : TopologicalSpace M]
+  [inst_1 : TopologicalSpace Q] [inst_2 : Group G] [inst_3 : MulAction G M] {q : M → Q} (hq : IsQuotientCoveringMap q G)
+  (x : M), ↑(CoveringQuotient.localInverse hq x).symm = q
+```
+
+</details>
+
+Dependent boundaries stopped by this return: C3-N31, C3-N35, C3-N38, C3-N39, C3-N40, C3-N41, C3-N45, C3-N46, C3-N47, C3-N48. Continue at independent C3-N04.
+
+## C3-N04 — Affine holomorphy
+
+- Commit: `d1c12ef1`.
+- Destination: `Lib/Geometry/Complex/Affine/PeriodMap.lean`, exact ordinary imports and declaration context.
+- All five public outputs:
+
+```text
+ComplexGeometry.constantAffineHomeomorph
+ComplexGeometry.constantAffine_constant_section
+ComplexGeometry.constantAffine_biholomorphic
+ComplexGeometry.constantAffine_holomorphic
+ComplexGeometry.constantAffine_frame_equation
+```
+
+- P006: the affine homeomorphism has the specified inverse. Constant real shifts give holomorphic affine sections. C2's affine biholomorphism theorem supplies holomorphy, and its covariance equation gives the frame matrices. Their conjugation by the real period isomorphisms proves bijectivity; linearity supplies the translation term.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Affine.PeriodMap` — exit 0, `Build completed successfully (8746 jobs).`
+- Separate importing probe `N04Axioms.lean` — exit 0; 5/5 public types match the amended consumer and every axiom report is within `[propext, Classical.choice, Quot.sound]`.
+- Registered append-only in `Lib.lean` and `Lib/AxiomAudit.lean`. No new hypothesis or return.
+- Actual supplier probe `N04Suppliers.lean` — exit 0; the quoted covariance and affine-section contracts and the landed affine-biholomorphism/frame helpers resolve with these current-HEAD types:
+
+<details><summary>N04 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Covariant : {B : Type u_4} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_6} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_7} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_8} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {B' : Type u_1} →
+                              [inst_9 : TopologicalSpace B'] →
+                                {E' : Type u_2} →
+                                  [inst_10 : NormedAddCommGroup E'] →
+                                    [inst_11 : NormedSpace ℂ E'] →
+                                      {V' : Type u_3} →
+                                        [inst_12 : NormedAddCommGroup V'] →
+                                          [inst_13 : NormedSpace ℝ V'] →
+                                            {W' : Type u_7} →
+                                              [inst_14 : NormedAddCommGroup W'] →
+                                                [inst_15 : NormedSpace ℂ W'] →
+                                                  {F' : Type u_8} →
+                                                    [inst_16 : NormedAddCommGroup F'] →
+                                                      [inst_17 : NormedSpace ℂ F'] →
+                                                        {a : ComplexGeometry.Atlas E B} →
+                                                          {a' : ComplexGeometry.Atlas E' B'} →
+                                                            {R : ComplexGeometry.RealForm V W} →
+                                                              {R' : ComplexGeometry.RealForm V' W'} →
+                                                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                                                  ComplexGeometry.HolomorphicPeriodFamily F' a' R' →
+                                                                    (B → B') → (V →L[ℝ] V') → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexGeometry.HolomorphicAffineSection : {B : Type u_4} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {B' : Type u_1} →
+            [inst_3 : TopologicalSpace B'] →
+              {E' : Type u_2} →
+                [inst_4 : NormedAddCommGroup E'] →
+                  [inst_5 : NormedSpace ℂ E'] →
+                    {V' : Type u_3} →
+                      [inst_6 : NormedAddCommGroup V'] →
+                        [inst_7 : NormedSpace ℝ V'] →
+                          {W' : Type u_6} →
+                            [inst_8 : NormedAddCommGroup W'] →
+                              [inst_9 : NormedSpace ℂ W'] →
+                                {F' : Type u_7} →
+                                  [inst_10 : NormedAddCommGroup F'] →
+                                    [inst_11 : NormedSpace ℂ F'] →
+                                      {a : ComplexGeometry.Atlas E B} →
+                                        {a' : ComplexGeometry.Atlas E' B'} →
+                                          {R' : ComplexGeometry.RealForm V' W'} →
+                                            ComplexGeometry.HolomorphicPeriodFamily F' a' R' →
+                                              (B → B') → (B → V') → Prop
+@ComplexGeometry.HolomorphicPeriodFamily : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      (F : Type u_5) →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [NormedSpace ℂ F] →
+                            ComplexGeometry.Atlas E B → ComplexGeometry.RealForm V W → Type (max u_1 u_4)
+@ComplexGeometry.QuotientFrame : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R → Type (max (max u_1 u_5) u_4)
+@ComplexGeometry.QuotientFrame.domain : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily F a R} →
+                                  ComplexGeometry.QuotientFrame P → TopologicalSpace.Opens B
+@ComplexGeometry.QuotientFrame.matrix : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily F a R} →
+                                  ComplexGeometry.QuotientFrame P → B → W →L[ℂ] F
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.complexify : {V : Type u_2} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup V'] →
+                [inst_5 : NormedSpace ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup W'] →
+                      [inst_7 : NormedSpace ℂ W'] →
+                        ComplexGeometry.RealForm V W → ComplexGeometry.RealForm V' W' → (V →L[ℝ] V') → W →L[ℂ] W'
+@ComplexGeometry.vectorAtlas : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                  [FiniteDimensional ℂ E] →
+                                    [FiniteDimensional ℝ V] →
+                                      [FiniteDimensional ℂ W] →
+                                        [FiniteDimensional ℂ F] → ComplexGeometry.Atlas (E × F) (B × V)
+@ComplexGeometry.affineSection_constant : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R' : ComplexGeometry.RealForm V' W'} (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R') (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h → ∀ (t : V'), ComplexGeometry.HolomorphicAffineSection P' h fun x => t
+@ComplexGeometry.affine_biholomorphic : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [inst_12 : FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [inst_15 : FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [inst_18 : FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [inst_21 : FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B ≃ₜ B'),
+  ComplexGeometry.Bihol a.charts a'.charts h →
+    ∀ (A : V ≃L[ℝ] V'),
+      ComplexGeometry.Covariant P P' ⇑h ↑A →
+        ∀ (t : B → V'), ComplexGeometry.HolomorphicAffineSection P' (⇑h) t → ∃ f, ComplexGeometry.Bihol ⋯ ⋯ f ∧ ⋯ ∧ ⋯
+@ComplexGeometry.linear_covariance : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h →
+    ∀ (A : V →L[ℝ] V'),
+      ComplexGeometry.Covariant P P' h A →
+        ∀ (Q : ComplexGeometry.QuotientFrame P) (Q' : ComplexGeometry.QuotientFrame P'),
+          ∃ C, ComplexGeometry.HolOn a.charts ⋯ C ⋯ ∧ ∀ (b : B), ⋯
+@ComplexGeometry.complexify_embed : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
+@ComplexGeometry.frameRealEquiv : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (b : B) →
+                                      b ∈ Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] → [FiniteDimensional ℂ F] → V ≃L[ℝ] F
+@ComplexGeometry.frameRealEquiv_apply : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain) (x : V),
+  (ComplexGeometry.frameRealEquiv P Q b hb) x = (Q.matrix b) (R.embed x)
+@ComplexGeometry.affine_hol_iff : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [inst_12 : FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [inst_15 : FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [inst_18 : FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [inst_21 : FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h →
+    ∀ (A : V →L[ℝ] V'),
+      ComplexGeometry.Covariant P P' h A →
+        ∀ (t : B → V'),
+          (ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P).charts (ComplexGeometry.vectorAtlas P').charts fun p =>
+              (h p.1, ⋯)) ↔
+            ComplexGeometry.HolomorphicAffineSection P' h t
+```
+
+</details>
+
+## C3-N05 — Quotient atlas
+
+- Commit: `6a8c79a3`.
+- Destination: `Lib/Geometry/Complex/Affine/Quotient.lean`, exact import and declaration context.
+- All eight public outputs:
+
+```text
+ComplexGeometry.ConstantAffineQuotient
+ComplexGeometry.constantAffineQuotientTopology
+ComplexGeometry.constantAffineMk
+ComplexGeometry.constantAffineQuotient_topology
+ComplexGeometry.constantAffineQuotientAtlas
+ComplexGeometry.constantAffineQuotientAtlas_projection
+ComplexGeometry.constantAffineQuotientAtlas_smooth
+ComplexGeometry.constantAffineQuotientAtlas_descent
+```
+
+- P007: the affine homeomorphisms supply continuity of the total action. The free, properly discontinuous quotient is Hausdorff and second countable, and C2 constructs its complex atlas. Real smooth compatibility descends from the vector atlas and the prescribed local diffeomorphism. Invariant holomorphic maps descend uniquely.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Affine.Quotient` — exit 0, `Build completed successfully (8747 jobs).`
+- Importing probe `N05Axioms.lean` — exit 0; 8/8 public types match the amended consumer and every axiom report is within `[propext, Classical.choice, Quot.sound]`.
+- Registered append-only in `Lib.lean` and `Lib/AxiomAudit.lean`. The topology theorem retains the recorded, unused finite-dimensionality instance on E.
+- Actual supplier probe `N05Suppliers.lean` — exit 0. Quoted suppliers and landed smooth-composition/descent helpers have these verbatim current-HEAD types:
+
+<details><summary>N05 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Covariant : {B : Type u_4} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_6} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_7} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_8} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {B' : Type u_1} →
+                              [inst_9 : TopologicalSpace B'] →
+                                {E' : Type u_2} →
+                                  [inst_10 : NormedAddCommGroup E'] →
+                                    [inst_11 : NormedSpace ℂ E'] →
+                                      {V' : Type u_3} →
+                                        [inst_12 : NormedAddCommGroup V'] →
+                                          [inst_13 : NormedSpace ℝ V'] →
+                                            {W' : Type u_7} →
+                                              [inst_14 : NormedAddCommGroup W'] →
+                                                [inst_15 : NormedSpace ℂ W'] →
+                                                  {F' : Type u_8} →
+                                                    [inst_16 : NormedAddCommGroup F'] →
+                                                      [inst_17 : NormedSpace ℂ F'] →
+                                                        {a : ComplexGeometry.Atlas E B} →
+                                                          {a' : ComplexGeometry.Atlas E' B'} →
+                                                            {R : ComplexGeometry.RealForm V W} →
+                                                              {R' : ComplexGeometry.RealForm V' W'} →
+                                                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                                                  ComplexGeometry.HolomorphicPeriodFamily F' a' R' →
+                                                                    (B → B') → (V →L[ℝ] V') → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolomorphicPeriodFamily : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      (F : Type u_5) →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [NormedSpace ℂ F] →
+                            ComplexGeometry.Atlas E B → ComplexGeometry.RealForm V W → Type (max u_1 u_4)
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.Smooth : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℝ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℝ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexGeometry.realProductCharts : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} → [inst_3 : NormedAddCommGroup V] → ComplexGeometry.Atlas E B → ChartedSpace (E × V) (B × V)
+@ComplexGeometry.vectorAtlas : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                  [FiniteDimensional ℂ E] →
+                                    [FiniteDimensional ℝ V] →
+                                      [FiniteDimensional ℂ W] →
+                                        [FiniteDimensional ℂ F] → ComplexGeometry.Atlas (E × F) (B × V)
+@ComplexGeometry.vector_projection : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P).charts a.charts Prod.fst ∧
+    ComplexGeometry.Submersive (ComplexGeometry.vectorAtlas P).charts a.charts Prod.fst
+@ComplexGeometry.free_quotient_topology : ∀ {G : Type u_1} [inst : Group G] {M : Type u_2} [inst_1 : TopologicalSpace M]
+  [T2Space M] [LocallyCompactSpace M] [SecondCountableTopology M] [inst_5 : MulAction G M] [ContinuousConstSMul G M]
+  [IsCancelSMul G M] [ProperlyDiscontinuousSMul G M],
+  IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G M)) G ∧
+    T2Space (MulAction.orbitRel.Quotient G M) ∧ SecondCountableTopology (MulAction.orbitRel.Quotient G M)
+@ComplexGeometry.quotient_locally_biholomorphic : ∀ {E : Type u_4} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q]
+  {G : Type u_3} [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.quotientAtlas a hq hG).charts q ∧
+    ∀ (x : M),
+      ComplexGeometry.HolOn (ComplexGeometry.quotientAtlas a hq hG).charts a.charts
+        (↑(CoveringQuotient.localInverse hq x)) (CoveringQuotient.localInverse hq x).source
+@ComplexGeometry.vectorAtlas_real_compatible : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R),
+  ComplexGeometry.Smooth (ComplexGeometry.vectorAtlas P).charts (ComplexGeometry.realProductCharts a) id ∧
+    ComplexGeometry.Smooth (ComplexGeometry.realProductCharts a) (ComplexGeometry.vectorAtlas P).charts id
+@ComplexGeometry.hol_real : ∀ {X : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  [FiniteDimensional ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℂ Y]
+  [FiniteDimensional ℂ Y] {M : Type u_1} [inst_6 : TopologicalSpace M] {N : Type u_2} [inst_7 : TopologicalSpace N]
+  (cM : ChartedSpace X M) (cN : ChartedSpace Y N) {f : M → N},
+  ComplexGeometry.Hol cM cN f → ComplexGeometry.Smooth cM cN f
+@ComplexManifold.real_contMDiff_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {D : Type u_3}
+  [inst_4 : NormedAddCommGroup D] [inst_5 : NormedSpace ℝ D] {M : Type u_4} [inst_6 : TopologicalSpace M] {N : Type u_5}
+  [inst_7 : TopologicalSpace N] {P : Type u_6} [inst_8 : TopologicalSpace P] {n : WithTop ℕ∞} (cM : ChartedSpace E M)
+  (cN : ChartedSpace F N) (cP : ChartedSpace D P) {g : N → P} {f : M → N},
+  ContMDiff (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ D) n g →
+    ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) n f →
+      ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ D) n (g ∘ f)
+@ComplexManifold.real_contMDiffAt_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {D : Type u_3}
+  [inst_4 : NormedAddCommGroup D] [inst_5 : NormedSpace ℝ D] {M : Type u_4} [inst_6 : TopologicalSpace M] {N : Type u_5}
+  [inst_7 : TopologicalSpace N] {P : Type u_6} [inst_8 : TopologicalSpace P] {n : WithTop ℕ∞} (cM : ChartedSpace E M)
+  (cN : ChartedSpace F N) (cP : ChartedSpace D P) {g : N → P} {f : M → N} {x : M},
+  ContMDiffAt (modelWithCornersSelf ℝ F) (modelWithCornersSelf ℝ D) n g (f x) →
+    ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F) n f x →
+      ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ D) n (g ∘ f) x
+@ComplexManifold.induced_real_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [inst_2 : NormedSpace ℝ E] [IsScalarTower ℝ ℂ E] [FiniteDimensional ℂ E] {M : Type u_2} [inst_5 : TopologicalSpace M]
+  [inst_6 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M], IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M
+@CoveringQuotient.contMDiff_of_comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} {M : Type u_3}
+  {Q : Type u_4} {G : Type u_5} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace E M] [inst_5 : TopologicalSpace Q] [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) {F : Type u_6} {H : Type u_7} {N : Type u_8} [inst_8 : NormedAddCommGroup F]
+  [inst_9 : NormedSpace 𝕜 F] [inst_10 : TopologicalSpace H] [inst_11 : TopologicalSpace N] [inst_12 : ChartedSpace H N]
+  (I : ModelWithCorners 𝕜 F H) (n : WithTop ℕ∞) [IsManifold (modelWithCornersSelf 𝕜 E) n M] {f : Q → N},
+  ContMDiff (modelWithCornersSelf 𝕜 E) I n (f ∘ q) → ContMDiff (modelWithCornersSelf 𝕜 E) I n f
+@ComplexManifold.holomorphic_descent : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {Q : Type u_4} [inst_7 : TopologicalSpace Q]
+  {G : Type u_5} [inst_8 : Group G] [inst_9 : MulAction G M] {Z : Type u_6} [inst_10 : TopologicalSpace Z]
+  [inst_11 : ChartedSpace F Z] {q : M → Q} (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    ∀ (f : M → Z),
+      ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f →
+        (∀ (g : G) (x : M), f (g • x) = f x) →
+          ∃! Φ, ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 Φ ∧ ∀ (x : M), Φ (q x) = f x
+```
+
+</details>
+
+## C3-N06 — RETURN: full lattice in the fibre homeomorphism
+
+**Stage 5 return, C3-N06**, at `ComplexGeometry.extensionFibreHomeomorph`. The frozen importing-consumer type (`C3_Recert.log`, lines 1645–1651) is:
+
+```lean
+ComplexGeometry.extensionFibreHomeomorph.{uB, uE, uV, uG, uT}
+    {B : Type uB} [TopologicalSpace B] {E : Type uE}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {a : ComplexGeometry.Atlas E B} {G : Type uG} [Group G] [MulAction G B]
+    {T : Type uT} [Group T] [MulAction T B]
+    (D : ComplexGeometry.ConstantAffineAction a V T) (Λ : Submodule ℤ V)
+    (K : ComplexGeometry.ExactLatticeExtension D Λ)
+    (totalFree : letI := D.action; IsCancelSMul T (B × V))
+    (totalProper : letI := D.action; ProperlyDiscontinuousSMul T (B × V)) (b : B) :
+    ComplexGeometry.ResidualLatticeFibre D Λ K b ≃ₜ ComplexGeometry.ExtensionFibre D Λ K b
+```
+
+In particular `[DiscreteTopology Λ]` and `[IsZLattice ℝ Λ]` disappear from the constructor, as do the base separation and local-compactness assumptions. The following `_mk` theorem retains them. P007a explicitly assumes a full lattice; a proof using its compact quotient cannot inhabit this more general constructor type.
+
+**Stage 1–3 obstruction if the unrestricted constructor is intended:** take T=G=ℤ, B=ℂ, V=ℝ and Λ=0, with project the identity and the trivial translation subgroup. Fix irrational α; let n act by `(z,x) ↦ (exp(2πiαn) z, x+n)`. This is a constant affine action, free and properly discontinuous on the total space, and its action on B is faithful, so the exact-kernel conditions hold. At b=1 the residual stabilizer is trivial, hence the residual fibre is ℝ. The actual fibre in the total quotient is an irrational winding subgroup of a two-torus with its subspace topology: it is dense, proper, and not locally compact. It therefore is not homeomorphic to ℝ. This mathematical counterexample is recorded as an obstruction, not as a Lean-certified countermodel. Restoring the full-lattice assumptions belongs to Stage 5 (and the general statement to Stage 1–3 if retained).
+
+No production file or partial public declaration is written for N06. No supplier is changed or consumed by a proof at this boundary. Continue at N07 and every other boundary independent of the returns.
+
+
+## C3-N07 — RETURN: primitive corner sectors in the source correspondence
+
+**Stages 1–3 source-decomposition return, C3-N07**, before `triangleCompactAtlas` and `triangleSphereCoordinate`. This is not a claim that the frozen theorem is false. P010 begins with a geodesic triangle of angles π/m, π/n, 0, and invokes the m-th and n-th power coordinates to straighten its corners. The actual input `ReflectedTriangle` instead supplies anti-Möbius involutions, their product orders, a topological closed-disc chamber, and orbit tiling conditions. There is no corner-angle or local-sector field.
+
+The missing bridge is: from these exact fields, prove that near `p₁` the chamber is a *primitive* sector of angle π/m in a Möbius coordinate centered at `p₁`, and similarly near `p₂` with π/n, with the adjoining reflection loci mapping to the bounding rays. This is needed before applying P009 to the power coordinate. Product order alone is insufficient: reflections bounding angle 2π/5 have product of order 5, but taking the fifth power does not straighten that sector to a half-disc. The orbit non-overlap conditions should rule out nonprimitive sectors; that implication and the selection of the chamber side need a mathematical proof from the recorded fields. P010 assumes the resulting angle data at its start and does not supply this bridge.
+
+The binding Stage-6 rule in `lean-protocol.md` says: “When Lean reveals a genuinely missing mathematical step, stop. Add that step first to the textbook proof, place it in the correspondence table, and only then formalize it.” The frozen textbook/ledger cannot be edited by this seat. Return this specific bridge to Stages 1–3, followed by Stage-5 correspondence review; no extra geometric hypothesis or alternate triangle representation has been introduced here. The existing conformal-extension suppliers remain available and are not claimed missing.
+
+The two preliminary local-curve lemmas were proved separately: `centeredCurveChart_exists` by translating and restricting a preferred chart, and `curveMeromorphicOrder_chart` by a holomorphic transition with nonzero derivative. The scratch prefix compiles with exit 0; both axiom probes are exactly `[propext, Classical.choice, Quot.sound]`. These are **not a completed N07 boundary** and have not been registered as production declarations. The green prefix is retained below for recovery from this branch alone; scratch originals are `N07Prefix.lean` and `N07Prefix.log` in the seat scratch directory.
+
+<details>
+<summary>Checked local-curve prefix; not a production boundary</summary>
+
+```lean
+import Lib.Geometry.Complex.PeriodBasics
+import Lib.Analysis.Complex.RiemannMapping.Existence
+import Lib.Analysis.Complex.RiemannMapping.ConformalExtension
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace ComplexGeometry
+universe uX uY
+abbrev complexCharts : ChartedSpace ℂ ℂ := inferInstance
+section
+variable {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+structure CenteredCurveChart (x : X) where
+  chart : OpenPartialHomeomorph X ℂ
+  mem_source : x ∈ chart.source
+  center : chart x = 0
+  radius : ℝ
+  positive : 0 < radius
+  target : chart.target = Metric.ball 0 radius
+  holomorphic : HolOn a.charts complexCharts chart chart.source
+  inverse_holomorphic : HolOn complexCharts a.charts chart.symm chart.target
+def curveLocalFunction (f : X → ℂ) (x : X) : ℂ → ℂ :=
+  let := a.charts
+  f ∘ (chartAt ℂ x).symm
+def curveMeromorphicOrder (f : X → ℂ) (x : X) : WithTop ℤ :=
+  let := a.charts
+  meromorphicOrderAt (curveLocalFunction a f x) (chartAt ℂ x x)
+def CurveMeromorphic (f : X → ℂ) : Prop :=
+  let := a.charts
+  ∀ x, MeromorphicNFAt (curveLocalFunction a f x) (chartAt ℂ x x)
+def curveMultiplicity {Y : Type uY} [TopologicalSpace Y] (b : Atlas ℂ Y)
+    (f : X → Y) (x : X) : ℕ∞ :=
+  let := a.charts
+  letI := b.charts
+  analyticOrderAt (fun z => chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)) -
+    chartAt ℂ (f x) (f x)) (chartAt ℂ x x)
+theorem centeredCurveChart_exists (x : X) : Nonempty (CenteredCurveChart a x) := by
+  let := a.charts
+  let := a.manifold
+  let e := chartAt ℂ x
+  let c := e.trans (Homeomorph.addRight (-(e x))).toOpenPartialHomeomorph
+  have hx : x ∈ c.source := ⟨mem_chart_source ℂ x, trivial⟩
+  have hc : c x = 0 := add_neg_cancel _
+  have h0 : (0 : ℂ) ∈ c.target := hc ▸ c.map_source hx
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 c.open_target 0 h0
+  let d := (c.symm.restrOpen (Metric.ball 0 r) Metric.isOpen_ball).symm
+  have hm := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 𝓘(ℂ, ℂ)) x
+  refine ⟨{ chart := d
+            mem_source := ?_
+            center := hc
+            radius := r
+            positive := hr
+            target := ?_
+            holomorphic := ?_
+            inverse_holomorphic := ?_ }⟩
+  · exact ⟨hx, hc ▸ Metric.mem_ball_self hr⟩
+  · exact Set.inter_eq_right.mpr hball
+  · change ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun p => e p + -(e x)) _
+    exact (contDiff_id.add contDiff_const).contMDiff.comp_contMDiffOn
+      ((contMDiffOn_of_mem_maximalAtlas hm).mono fun p hp => hp.1.1)
+  · change ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun z => e.symm (z + -(-(e x)))) _
+    exact (contMDiffOn_symm_of_mem_maximalAtlas hm).comp
+      (contDiff_id.add contDiff_const).contMDiff.contMDiffOn fun z hz => hz.1.2
+
+theorem curveMeromorphicOrder_chart (f : X → ℂ) (hf : CurveMeromorphic a f)
+    (x : X) (c : CenteredCurveChart a x) :
+    curveMeromorphicOrder a f x = meromorphicOrderAt (f ∘ c.chart.symm) 0 := by
+  let := a.charts
+  let := a.manifold
+  let e := chartAt ℂ x
+  let t := c.chart.symm.trans e
+  have hx : x ∈ e.source := mem_chart_source ℂ x
+  have h0 : (0 : ℂ) ∈ c.chart.target := c.center ▸ c.chart.map_source c.mem_source
+  have hs : c.chart.symm 0 = x := by
+    rw [← c.center, c.chart.left_inv c.mem_source]
+  have ht : (0 : ℂ) ∈ t.source := ⟨h0, by
+    change c.chart.symm 0 ∈ e.source
+    rw [hs]
+    exact hx⟩
+  have ht0 : t 0 = e x := congrArg e hs
+  have hm := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 𝓘(ℂ, ℂ)) x
+  have hhol : ContDiffOn ℂ 1 t t.source := by
+    apply contMDiffOn_iff_contDiffOn.mp
+    exact (contMDiffOn_of_mem_maximalAtlas hm).comp
+      ((c.inverse_holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).mono
+        fun z hz => hz.1) fun z hz => hz.2
+  have hinv : ContDiffOn ℂ 1 t.symm t.target := by
+    apply contMDiffOn_iff_contDiffOn.mp
+    exact (c.holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).comp
+      ((contMDiffOn_symm_of_mem_maximalAtlas hm).mono fun z hz => hz.1)
+      fun z hz => hz.2
+  have hta : AnalyticAt ℂ t 0 :=
+    (hhol.differentiableOn one_ne_zero).analyticAt (t.open_source.mem_nhds ht)
+  have hts : DifferentiableAt ℂ t.symm (t 0) :=
+    ((hinv.differentiableOn one_ne_zero) _ (t.map_source ht)).differentiableAt
+      (t.open_target.mem_nhds (t.map_source ht))
+  have hprod : deriv t.symm (t 0) * deriv t 0 = 1 := by
+    have hid := hts.hasDerivAt.comp 0 hta.differentiableAt.hasDerivAt
+    have heq : t.symm ∘ t =ᶠ[𝓝 (0 : ℂ)] id := by
+      filter_upwards [t.open_source.mem_nhds ht] with z hz
+      exact t.left_inv hz
+    exact (hid.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_id 0)
+  have hd : deriv t 0 ≠ 0 := by
+    intro h
+    simpa [h] using hprod
+  have hcomp : (curveLocalFunction a f x) ∘ t =ᶠ[𝓝 (0 : ℂ)] f ∘ c.chart.symm := by
+    filter_upwards [t.open_source.mem_nhds ht] with z hz
+    exact congrArg f (e.left_inv hz.2)
+  have hord := meromorphicOrderAt_comp_of_deriv_ne_zero
+    (f := curveLocalFunction a f x) hta hd
+  rw [ht0] at hord
+  exact hord.symm.trans (meromorphicOrderAt_congr (hcomp.filter_mono nhdsWithin_le_nhds))
+end
+end ComplexGeometry
+end
+#print axioms ComplexGeometry.centeredCurveChart_exists
+#print axioms ComplexGeometry.curveMeromorphicOrder_chart
+```
+
+</details>
+
+
+## C3-N12 — Symplectic graph and Hermitian signature
+
+Commit: `e4a31758`.
+
+Implemented `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean`: graph pairings and Lagrangianity, transport through a real-compatible symplectic basis, conjugate transversality, the Hermitian matrix, and its inertia. The inertia proof complexifies the real diagonalizing coordinate isomorphism; the diagonal value is the sum of its real and imaginary quadratic values. All statements translate P016a.
+
+Public outputs (21, including record projections):
+
+- `ComplexGeometry.standardSymplectic`
+- `ComplexGeometry.symplecticGraphColumn`
+- `ComplexGeometry.symplecticGraph_pairing`
+- `ComplexGeometry.symplecticGraph_isotropic_iff`
+- `ComplexGeometry.symplecticGraph_hermitian`
+- `ComplexGeometry.HasHermitianInertia`
+- `ComplexGeometry.SymplecticBasisData`
+- `ComplexGeometry.symplecticBasisGraph`
+- `ComplexGeometry.symplecticBasisGraphFrame`
+- `ComplexGeometry.symplecticBasisGraphFrame_apply`
+- `ComplexGeometry.symplecticBasisGraph_lagrangian_iff`
+- `ComplexGeometry.symplecticBasisGraph_transverse_iff`
+- `ComplexGeometry.symplecticBasisHermitian`
+- `ComplexGeometry.symplecticBasisHermitian_matrix`
+- `ComplexGeometry.symplecticBasisHermitian_inertia`
+- `ComplexGeometry.SymplecticBasisData.mk`
+- `ComplexGeometry.SymplecticBasisData.realBasis`
+- `ComplexGeometry.SymplecticBasisData.complexBasis`
+- `ComplexGeometry.SymplecticBasisData.real_compatible`
+- `ComplexGeometry.SymplecticBasisData.form`
+- `ComplexGeometry.SymplecticBasisData.form_coordinates`
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` — `Build completed successfully (8745 jobs).`
+
+Separate importing probe: `N12Axioms.lean`, exit 0. `N12 type comparison: 21 match; 0 mismatches`. Every public output's axiom list is a subset of `[propext, Classical.choice, Quot.sound]`; no additional axioms. Some recorded finite-dimensional theorem binders are unused; retained to preserve the frozen types. Module registration and all 21 output probes were appended to `Lib.lean` / `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N12 extension
+
+Checked against landed HEAD, exit 0. `finAppendEquiv` and the real-form conjugation helpers are legitimate current-HEAD inputs under ruling (f); their full types are certified here. No supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+@ComplexGeometry.HasInertia : {V : Type u_1} → [inst : AddCommGroup V] → [Module ℝ V] → (V → ℝ) → ℕ → ℕ → Prop
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.RealForm.re : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.im : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.decompose : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (w : W), self.embed (self.re w) + Complex.I • self.embed (self.im w) = w
+@ComplexGeometry.RealForm.conjMap : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] W
+@ComplexGeometry.RealForm.conjMap_apply : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (w : W),
+  R.conjMap w = R.embed (R.re w) - Complex.I • R.embed (R.im w)
+@ComplexGeometry.RealForm.conjMap_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (v : V),
+  R.conjMap (R.embed v) = R.embed v
+@ComplexGeometry.RealForm.conjMap_I_smul : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (w : W),
+  R.conjMap (Complex.I • w) = -Complex.I • R.conjMap w
+@ComplexGeometry.conjugate : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → Submodule ℂ W → Submodule ℂ W
+@ComplexGeometry.mem_conjugate_iff : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W)
+  (P : Submodule ℂ W) (w : W), w ∈ ComplexGeometry.conjugate R P ↔ R.conjMap w ∈ P
+ComplexGeometry.normalizedRealForm : (n : ℕ) →
+  ComplexGeometry.RealForm ((Fin n → ℝ) × (Fin n → ℝ)) ((Fin n → ℂ) × (Fin n → ℂ))
+ComplexGeometry.normalizedRealForm_conjMap : ∀ (n : ℕ) (w : (Fin n → ℂ) × (Fin n → ℂ)),
+  (ComplexGeometry.normalizedRealForm n).conjMap w =
+    (fun i => (starRingEnd ℂ) (w.1 i), fun i => (starRingEnd ℂ) (w.2 i))
+@ComplexGeometry.originalGraphPlane : {r : ℕ} → Matrix (Fin r) (Fin r) ℂ → Submodule ℂ (ComplexGeometry.GraphComplex r)
+@ComplexGeometry.originalGraphPlane_mem : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : ComplexGeometry.GraphComplex r),
+  v ∈ ComplexGeometry.originalGraphPlane Z ↔ v.2 = -Z.mulVec v.1
+@ComplexGeometry.originalGraphFrame : {r : ℕ} →
+  Matrix (Fin r) (Fin r) ℂ → (Fin r → ℂ) →L[ℂ] ComplexGeometry.GraphComplex r
+@ComplexGeometry.originalGraphFrame_apply : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : Fin r → ℂ),
+  (ComplexGeometry.originalGraphFrame Z) v = (v, -Z.mulVec v)
+@ComplexGeometry.originalGraphPlane_transverse_iff : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ),
+  IsCompl (ComplexGeometry.originalGraphPlane Z)
+      (ComplexGeometry.conjugate (ComplexGeometry.normalizedRealForm r) (ComplexGeometry.originalGraphPlane Z)) ↔
+    IsUnit (Z.map Complex.im).det
+@Submodule.orderIsoMapComap : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                [inst_4 : Module R M] →
+                  [inst_5 : Module R₂ M₂] →
+                    {σ₁₂ : R →+* R₂} →
+                      [RingHomSurjective σ₁₂] →
+                        {σ₂₁ : R₂ →+* R} →
+                          [inst_7 : RingHomInvPair σ₁₂ σ₂₁] →
+                            [inst_8 : RingHomInvPair σ₂₁ σ₁₂] → (M ≃ₛₗ[σ₁₂] M₂) → Submodule R M ≃o Submodule R₂ M₂
+@OrderIso.isCompl_iff : ∀ {α : Type u_1} {β : Type u_2} [inst : Lattice α] [inst_1 : Lattice β]
+  [inst_2 : BoundedOrder α] [inst_3 : BoundedOrder β] (f : α ≃o β) {x y : α}, IsCompl x y ↔ IsCompl (f x) (f y)
+@LinearEquiv.submoduleMap : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                {module_M : Module R M} →
+                  {module_M₂ : Module R₂ M₂} →
+                    {σ₁₂ : R →+* R₂} →
+                      {σ₂₁ : R₂ →+* R} →
+                        {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} →
+                          {re₂₁ : RingHomInvPair σ₂₁ σ₁₂} →
+                            (e : M ≃ₛₗ[σ₁₂] M₂) → (p : Submodule R M) → ↥p ≃ₛₗ[σ₁₂] ↥(Submodule.map (↑e) p)
+@LinearEquiv.finrank_eq : ∀ {R : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [inst_3 : AddCommMonoid N] [inst_4 : Module R N] (f : M ≃ₗ[R] N),
+  Module.finrank R M = Module.finrank R N
+ComplexGeometry.finAppendEquiv : (a b : ℕ) → ((Fin a → ℝ) × (Fin b → ℝ)) ≃ₗ[ℝ] Fin (a + b) → ℝ
+```
+
+</details>
+
+
+## C3-N13 — Native graph algebra
+
+Commit: `359b53f3`.
+
+Implemented `Center/Native/Complex/GraphAlgebra.lean`: native period matrices and covariance, the primitive integral nilpotent image/kernel, literal affine shifts, the graph frame, native symplectic basis, ordered real determinant, Hermitian signature `(1,1)`, and the transformation product/orders. The real signature is proved by completing the square, then applying N12's complexification of inertia. No old analytic declaration is used.
+
+Public outputs (30):
+
+- `Center.Native.Complex.periodMatrix`
+- `Center.Native.Complex.graphMatrix`
+- `Center.Native.Complex.discriminant`
+- `Center.Native.Complex.firstTransform`
+- `Center.Native.Complex.secondTransform`
+- `Center.Native.Complex.nativeForm`
+- `Center.Native.Complex.nativeForm_invariant`
+- `Center.Native.Complex.graph_determinant`
+- `Center.Native.Complex.graph_nondegenerate`
+- `Center.Native.Complex.first_covariance`
+- `Center.Native.Complex.second_covariance`
+- `Center.Native.Complex.nativeNilpotent`
+- `Center.Native.Complex.nativeLastPlane`
+- `Center.Native.Complex.nativeNilpotent_exact`
+- `Center.Native.Complex.nativeLastPlane_primitive`
+- `Center.Native.Complex.native_affine_shifts`
+- `Center.Native.Complex.nativePeriodMap`
+- `Center.Native.Complex.nativePeriodMap_apply`
+- `Center.Native.Complex.nativeGraphPlane`
+- `Center.Native.Complex.nativeGraphFrame`
+- `Center.Native.Complex.nativeGraphFrame_apply`
+- `Center.Native.Complex.nativeSymplecticBasis`
+- `Center.Native.Complex.nativeSymplecticBasis_coordinates`
+- `Center.Native.Complex.nativeSymmetricPeriod`
+- `Center.Native.Complex.nativeSymplectic_graph`
+- `Center.Native.Complex.nativeOrderedRealPeriodMatrix`
+- `Center.Native.Complex.native_real_determinant`
+- `Center.Native.Complex.native_hermitian_signature`
+- `Center.Native.Complex.native_transform_product`
+- `Center.Native.Complex.native_transform_orders`
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Center.Native.Complex.GraphAlgebra` — `Build completed successfully (9041 jobs).`
+
+Separate importing probe: `N13Axioms.lean`, exit 0. `N13 type comparison: 30 match; 0 mismatches` (the recertification namespace `C3Recert.Native` is normalized to `Center.Native.Complex`). All 30 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. The module and all probes were appended to `Center.lean` / `Center/Proof/AxiomAudit.lean`.
+
+### Actual supplier signatures — N13 extension
+
+The quoted real form and the native lattice/current-HEAD helpers are checked verbatim below, exit 0, under ruling (f). No supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+Center.Native.Complex.realForm : ComplexGeometry.RealForm (Center.Native.E 4) (Fin 4 → ℂ)
+Center.Native.Complex.realForm_coordinates : ∀ (x : Center.Native.E 4) (w : Fin 4 → ℂ) (i : Fin 4),
+  Center.Native.Complex.realForm.embed x i = ↑(x i) ∧
+    Center.Native.Complex.realForm.re w i = (w i).re ∧ Center.Native.Complex.realForm.im w i = (w i).im
+@ComplexGeometry.conjugate : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → Submodule ℂ W → Submodule ℂ W
+ComplexGeometry.normalizedRealForm_coordinates : ∀ (n : ℕ) (u : (Fin n → ℝ) × (Fin n → ℝ))
+  (w : (Fin n → ℂ) × (Fin n → ℂ)),
+  (ComplexGeometry.normalizedRealForm n).embed u = (fun i => ↑(u.1 i), fun i => ↑(u.2 i)) ∧
+    (ComplexGeometry.normalizedRealForm n).re w = (fun i => (w.1 i).re, fun i => (w.2 i).re) ∧
+      (ComplexGeometry.normalizedRealForm n).im w = (fun i => (w.1 i).im, fun i => (w.2 i).im)
+Center.Native.A₁ : Center.Native.M4
+Center.Native.A₂ : Center.Native.M4
+Center.Native.M₀ : Center.Native.M4
+Center.Native.M₀_sub_one_mulVec : ∀ (x : Center.Native.Λ), Matrix.mulVec (Center.Native.M₀ - 1) x = ![0, 0, x 1, -x 0]
+Center.Native.paperData : Center.Native.LatticeData 4
+@Center.Native.realMat : {n : ℕ} → Matrix (Fin n) (Fin n) ℤ → Matrix (Fin n) (Fin n) ℝ
+@Center.Native.LatticeData.shift₁ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.shift₂ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.cuspShift : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.productShift : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+Center.Native.paperData_linRepReal_a₀ : Center.Native.paperData.linRepReal Center.Native.a₀ = Center.Native.M₀ℝ
+Center.Native.M₀ℝ : Matrix (Fin 4) (Fin 4) ℝ
+@Center.Native.realVec : {n : ℕ} → (Fin n → ℤ) → Center.Native.E n
+Center.Native.v₁ : Center.Native.Λ
+Center.Native.v₂ : Center.Native.Λ
+Center.Native.paperData_A₁ : Center.Native.paperData.A₁ = Center.Native.A₁
+Center.Native.paperData_v₁ : Center.Native.paperData.v₁ = Center.Native.v₁
+Center.Native.paperData_v₂ : Center.Native.paperData.v₂ = Center.Native.v₂
+Center.Native.ε : Center.Native.Λ
+Center.Native.ε' : Center.Native.Λ
+ComplexGeometry.piOfRealCLM : (n : ℕ) → (Fin n → ℝ) →L[ℝ] Fin n → ℂ
+ComplexGeometry.piReCLM : (n : ℕ) → (Fin n → ℂ) →L[ℝ] Fin n → ℝ
+ComplexGeometry.piImCLM : (n : ℕ) → (Fin n → ℂ) →L[ℝ] Fin n → ℝ
+```
+
+</details>
+
+## C3-N32 — affine cusp gauge
+
+Commit: `738041c1`.
+
+All 21 frozen outputs are implemented:
+
+- `ComplexGeometry.affineCuspPolynomial`
+- `ComplexGeometry.affineCuspPolynomial_shift`
+- `ComplexGeometry.affineCuspPolynomial_holomorphic`
+- `ComplexGeometry.affineCuspGauge_holomorphic`
+- `ComplexGeometry.affineCuspGauge_shift`
+- `ComplexGeometry.logStripOpen`
+- `ComplexGeometry.LogStrip`
+- `ComplexGeometry.logarithmicTranslation`
+- `ComplexGeometry.logProductAtlas`
+- `ComplexGeometry.logarithmicTranslation_biholomorphic`
+- `ComplexGeometry.gaugeOrbitRel`
+- `ComplexGeometry.GaugeOrbit`
+- `ComplexGeometry.gaugeOrbitTopology`
+- `ComplexGeometry.gaugeOrbitMk`
+- `ComplexGeometry.gaugeOrbitAtlas`
+- `ComplexGeometry.gaugeOrbitMk_localBiholomorphic`
+- `ComplexGeometry.logarithmicTranslationQuotient`
+- `ComplexGeometry.logarithmicTranslationQuotient_mk`
+- `ComplexGeometry.logarithmicTranslationQuotient_biholomorphic`
+- `ComplexGeometry.logarithmicTranslation_lattice_unchanged`
+- `ComplexGeometry.affineCuspGauge_peripheral`
+
+The polynomial identity, strip translation and integer cocycle quotient are constructed with their frozen representatives. A real-width neighbourhood proves the integer action is a covering. The descended translation is biholomorphic for its induced quotient atlases, and the peripheral affine term cancels exactly. Complex differentiability on the strip gives continuous first derivatives even for an incomplete normed fibre, by embedding it into its completion. No completeness hypothesis was added.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.AffineGauge` — `Build completed successfully (8718 jobs).`
+
+Separate importing probe: `N32Axioms.lean`, exit 0. `N32 type comparison: 21 match; 0 mismatches`. All 21 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N32 extension
+
+The quoted suppliers and the current-HEAD quotient helpers are checked verbatim below, exit 0. The additional `PeriodQuotient` import uses landed inputs under ruling (f); no supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Atlas.mk : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace X] →
+          (charts : ChartedSpace E X) → IsManifold (modelWithCornersSelf ℂ E) 1 X → ComplexGeometry.Atlas E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexGeometry.quotient_locally_biholomorphic : ∀ {E : Type u_4} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q]
+  {G : Type u_3} [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.quotientAtlas a hq hG).charts q ∧
+    ∀ (x : M),
+      ComplexGeometry.HolOn (ComplexGeometry.quotientAtlas a hq hG).charts a.charts
+        (↑(CoveringQuotient.localInverse hq x)) (CoveringQuotient.localInverse hq x).source
+@ComplexGeometry.quotient_hol_iff : ∀ {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) {F : Type u_6}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℂ F] {Y : Type u_4} [inst_8 : TopologicalSpace Y]
+  (b : ComplexGeometry.Atlas F Y) (f : Q → Y),
+  ComplexGeometry.Hol (ComplexGeometry.quotientAtlas a hq hG).charts b.charts f ↔
+    ComplexGeometry.Hol a.charts b.charts (f ∘ q)
+@ComplexManifold.quotient_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  {Q : Type u_3} [inst_5 : TopologicalSpace Q] {G : Type u_4} [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q
+@UniformSpace.Completion.toComplL : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    [inst : Semiring 𝕜] →
+      [inst_1 : SeminormedAddCommGroup E] →
+        [inst_2 : Module 𝕜 E] → [inst_3 : UniformContinuousConstSMul 𝕜 E] → E →L[𝕜] UniformSpace.Completion E
+UniformSpace.Completion.isUniformInducing_coe : ∀ (α : Type u_1) [inst : UniformSpace α],
+  IsUniformInducing UniformSpace.Completion.coe'
+@Topology.IsInducing.continuousOn_iff : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] [inst_2 : TopologicalSpace γ] {f : α → β} {g : β → γ},
+  Topology.IsInducing g → ∀ {s : Set α}, ContinuousOn f s ↔ ContinuousOn (g ∘ f) s
+@HasFDerivAt.comp_hasDerivWithinAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {E : Type u_3} [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {s : Set 𝕜} {l : F → E} {l' : F →L[𝕜] E},
+  HasFDerivAt l l' (f x) → HasDerivWithinAt f f' s x → HasDerivWithinAt (l ∘ f) (l' f') s x
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ContMDiffOn.comp_contMDiff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] {E' : Type u_5}
+  [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_7 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_8 : TopologicalSpace M'] {E'' : Type u_8}
+  [inst_9 : NormedAddCommGroup E''] [inst_10 : NormedSpace 𝕜 E''] {H'' : Type u_9} [inst_11 : TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [inst_12 : TopologicalSpace M''] [inst_13 : ChartedSpace H M]
+  [inst_14 : ChartedSpace H' M'] [inst_15 : ChartedSpace H'' M''] {f : M → M'} {n : WithTop ℕ∞} {t : Set M'}
+  {g : M' → M''}, ContMDiffOn I' I'' n g t → ContMDiff I I' n f → (∀ (x : M), f x ∈ t) → ContMDiff I I'' n (g ∘ f)
+```
+
+</details>
+
+## C3-N34 — multiplicative period quotient
+
+Commit: `23ccb1b9`.
+
+All 39 frozen outputs are implemented:
+
+- `ComplexGeometry.CuspPeriodData`
+- `ComplexGeometry.cuspHeight`
+- `ComplexGeometry.cuspGraphMatrix`
+- `ComplexGeometry.cuspUnit`
+- `ComplexGeometry.toricOpenSet`
+- `ComplexGeometry.ToricOpen`
+- `ComplexGeometry.cuspToricAction`
+- `ComplexGeometry.CuspToricQuotient`
+- `ComplexGeometry.cuspToricQuotientTopology`
+- `ComplexGeometry.cuspToricMk`
+- `ComplexGeometry.cuspLogRelation`
+- `ComplexGeometry.CuspLogQuotient`
+- `ComplexGeometry.cuspLogQuotientTopology`
+- `ComplexGeometry.cuspLogMk`
+- `ComplexGeometry.cuspLogAtlas`
+- `ComplexGeometry.cuspToricAtlas`
+- `ComplexGeometry.cuspLogMk_localBiholomorphic`
+- `ComplexGeometry.cuspToricMk_localBiholomorphic`
+- `ComplexGeometry.cuspExponentiation`
+- `ComplexGeometry.cuspExpPoint`
+- `ComplexGeometry.cuspExponentiation_mk`
+- `ComplexGeometry.cuspExponentiation_biholomorphic`
+- `ComplexGeometry.cuspExponentiation_log_inverse`
+- `ComplexGeometry.cusp_lattice_relabelling`
+- `ComplexGeometry.cuspUnit_holomorphic_cocycle`
+- `ComplexGeometry.realMatrixOperator`
+- `ComplexGeometry.realMatrixOperator_apply`
+- `ComplexGeometry.cusp_correction_small`
+- `ComplexGeometry.cusp_logarithmic_displacement`
+- `ComplexGeometry.cusp_logarithmic_lower_bound`
+- `ComplexGeometry.CuspPeriodData.mk`
+- `ComplexGeometry.CuspPeriodData.radius`
+- `ComplexGeometry.CuspPeriodData.positive`
+- `ComplexGeometry.CuspPeriodData.less_one`
+- `ComplexGeometry.CuspPeriodData.monodromy`
+- `ComplexGeometry.CuspPeriodData.unimodular`
+- `ComplexGeometry.CuspPeriodData.correction`
+- `ComplexGeometry.CuspPeriodData.holomorphic`
+- `ComplexGeometry.CuspPeriodData.nondegenerate`
+
+Exponentiation identifies the literal logarithmic equivalence relation with the toric orbit relation; openness and surjectivity give the recorded quotient homeomorphism. Inverse displacement matrices conjugate the toric action in real logarithmic coordinates to integer translations, proving the covering property throughout the recorded punctured disc. The toric quotient atlas and the transported logarithmic atlas have both required local-biholomorphism links. The logarithmic link uses the explicit invertible derivative of the product exponential, with its factor order retained. The exact cocycle, relabelling, displacement, correction smallness and operator-norm lower bound are proved.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.ExponentialQuotient` — `Build completed successfully (8746 jobs).`
+
+Separate importing probe: `N34Axioms.lean`, exit 0. `N34 type comparison: 39 match; 0 mismatches`. All 39 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N34 extension
+
+The quoted suppliers and additional landed chart/quotient helpers are certified at current HEAD below, exit 0, under ruling (f). All are available through the recorded imports. No supplier was changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexManifold.quotient_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  {Q : Type u_3} [inst_5 : TopologicalSpace Q] {G : Type u_4} [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ComplexManifold.holomorphic_on_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : M → N),
+  ContMDiffOn (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f ↑U ↔
+    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 fun x => f ↑x
+@ComplexManifold.open_inclusion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 Subtype.val
+@ComplexManifold.transport_biholomorph : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] {N : Type u_3} [inst_4 : TopologicalSpace N]
+  [IsManifold (modelWithCornersSelf ℂ E) 1 M] (h : M ≃ₜ N), ∃ e, e.toHomeomorph = h
+@ManifoldAtlasTransport.chartedSpace : {H : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [inst : TopologicalSpace H] →
+        [Nonempty H] →
+          [inst_2 : TopologicalSpace M] → [inst_3 : TopologicalSpace N] → [ChartedSpace H M] → M ≃ₜ N → ChartedSpace H N
+@ManifoldAtlasTransport.isManifold : ∀ {H : Type u_1} {M : Type u_2} {N : Type u_3} [inst : TopologicalSpace H]
+  [inst_1 : Nonempty H] [inst_2 : TopologicalSpace M] [inst_3 : TopologicalSpace N] [inst_4 : ChartedSpace H M]
+  {𝕜 : Type u_4} {E : Type u_5} [inst_5 : NontriviallyNormedField 𝕜] [inst_6 : NormedAddCommGroup E]
+  [inst_7 : NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H) (n : WithTop ℕ∞) (h : M ≃ₜ N) [IsManifold I n M],
+  IsManifold I n N
+@ComplexManifold.modelChange : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {F : Type u_2} →
+        [inst_2 : NormedAddCommGroup F] →
+          [inst_3 : NormedSpace ℂ F] →
+            {M : Type u_3} → [inst_4 : TopologicalSpace M] → [ChartedSpace E M] → (E ≃L[ℂ] F) → ChartedSpace F M
+@ComplexManifold.modelChange_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] (L : E ≃L[ℂ] F),
+  IsManifold (modelWithCornersSelf ℂ F) 1 M
+@ComplexGeometry.hol_modelChange : ∀ {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  {Y : Type u_3} [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℂ Y] {M : Type u_1} [inst_4 : TopologicalSpace M]
+  (c : ComplexGeometry.Atlas X M) (L : X ≃L[ℂ] Y),
+  ComplexGeometry.Hol c.charts (ComplexManifold.modelChange L) id ∧
+    ComplexGeometry.Hol (ComplexManifold.modelChange L) c.charts id
+@ComplexGeometry.holAt_of_eventuallyEq_comp : ∀ {E₁ : Type u_4} [inst : NormedAddCommGroup E₁]
+  [inst_1 : NormedSpace ℂ E₁] {E₂ : Type u_5} [inst_2 : NormedAddCommGroup E₂] [inst_3 : NormedSpace ℂ E₂]
+  {E₃ : Type u_6} [inst_4 : NormedAddCommGroup E₃] [inst_5 : NormedSpace ℂ E₃] {X : Type u_1}
+  [inst_6 : TopologicalSpace X] {Y : Type u_2} [inst_7 : TopologicalSpace Y] {Z : Type u_3}
+  [inst_8 : TopologicalSpace Z] (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) (cZ : ChartedSpace E₃ Z) {g : Y → Z}
+  {f : X → Y} {h : X → Z} {x : X},
+  ContMDiffAt (modelWithCornersSelf ℂ E₂) (modelWithCornersSelf ℂ E₃) 1 g (f x) →
+    ContMDiffAt (modelWithCornersSelf ℂ E₁) (modelWithCornersSelf ℂ E₂) 1 f x →
+      h =ᶠ[nhds x] g ∘ f → ContMDiffAt (modelWithCornersSelf ℂ E₁) (modelWithCornersSelf ℂ E₃) 1 h x
+```
+
+</details>
+
+## C3-N36 — countable smooth fans
+
+Commit: `f97ff1cb`.
+
+All 46 frozen outputs are implemented:
+
+- `ComplexGeometry.SmoothCone`
+- `ComplexGeometry.SmoothCone.realCone`
+- `ComplexGeometry.SmoothCone.characterMonoid`
+- `ComplexGeometry.SmoothCone.characterPoint`
+- `ComplexGeometry.SmoothCone.characterPointTopology`
+- `ComplexGeometry.SmoothCone.smoothChartOpen`
+- `ComplexGeometry.SmoothCone.characterCoordinate`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_apply`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse`
+- `ComplexGeometry.SmoothCone.atlas`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic`
+- `ComplexGeometry.SmoothCone.IsFace`
+- `ComplexGeometry.SmoothCone.faceEmbedding`
+- `ComplexGeometry.SmoothCone.faceEmbedding_character`
+- `ComplexGeometry.SmoothCone.faceEmbedding_holomorphic`
+- `ComplexGeometry.SmoothFan`
+- `ComplexGeometry.fanGluingRelation`
+- `ComplexGeometry.ToricFanSpace`
+- `ComplexGeometry.toricFanTopology`
+- `ComplexGeometry.toricChartMap`
+- `ComplexGeometry.toricFanAtlas`
+- `ComplexGeometry.toricChartMap_open`
+- `ComplexGeometry.toricChartMap_covered`
+- `ComplexGeometry.toricChartMap_overlap`
+- `ComplexGeometry.IsSubfan`
+- `ComplexGeometry.restrictFan`
+- `ComplexGeometry.restrictFan_cone`
+- `ComplexGeometry.subfanEmbedding`
+- `ComplexGeometry.subfanEmbedding_chart`
+- `ComplexGeometry.subfanEmbedding_open`
+- `ComplexGeometry.finiteFan_hausdorff`
+- `ComplexGeometry.toricFan_finite_pair`
+- `ComplexGeometry.toricFan_hausdorff_secondCountable`
+- `ComplexGeometry.SmoothCone.faceEmbedding_comp`
+- `ComplexGeometry.toricChartPartialHomeomorph`
+- `ComplexGeometry.toricChartPartialHomeomorph_spec`
+- `ComplexGeometry.SmoothCone.mk`
+- `ComplexGeometry.SmoothCone.basis`
+- `ComplexGeometry.SmoothCone.dimension`
+- `ComplexGeometry.SmoothCone.dimension_le`
+- `ComplexGeometry.SmoothFan.mk`
+- `ComplexGeometry.SmoothFan.cone`
+- `ComplexGeometry.SmoothFan.injective`
+- `ComplexGeometry.SmoothFan.faces`
+- `ComplexGeometry.SmoothFan.intersections`
+
+The affine character spaces are identified with their literal smooth coordinate domains. Restriction along a face is proved to be localization at a complementary character, giving a holomorphic open embedding and a holomorphic inverse on the principal open set. The recorded relation is an equivalence relation, its quotient charts are open, and their common-face transitions define the complex atlas. Subfan maps use the same character representatives. A face is determined by its generating rays, so each pair of points lies in the required finite subfan.
+
+For finite-fan separation, the proof implements the integral separating character used in Fulton's §1.4 closed-diagonal argument (the separation lemma and character-monoid sum from §1.2): exterior rays modulo the common-face span are strictly separated, rational approximation and a common denominator give an integral character, and the common-face character monoid is the sum of the two chart monoids. Character evaluation then proves that the joint restriction has closed image. Finite-subfan openness supplies Hausdorffness in the countable case; the countable chart cover supplies second countability. No extra hypothesis or supplier change is used.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Toric.CountableFan` — `Build completed successfully (8717 jobs).`
+
+Separate importing probe: `N36Axioms.lean`, exit 0. `N36 type comparison: 46 match; 0 mismatches`. All 46 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N36 extension
+
+The quoted suppliers and additional landed chart helpers are certified below at current HEAD, exit 0, under ruling (f). They are available through the recorded import.
+
+<details>
+<summary>Verbatim current-HEAD supplier types</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexManifold.transport_biholomorph : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] {N : Type u_3} [inst_4 : TopologicalSpace N]
+  [IsManifold (modelWithCornersSelf ℂ E) 1 M] (h : M ≃ₜ N), ∃ e, e.toHomeomorph = h
+@ManifoldAtlasTransport.chartedSpace : {H : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [inst : TopologicalSpace H] →
+        [Nonempty H] →
+          [inst_2 : TopologicalSpace M] → [inst_3 : TopologicalSpace N] → [ChartedSpace H M] → M ≃ₜ N → ChartedSpace H N
+@ManifoldAtlasTransport.isManifold : ∀ {H : Type u_1} {M : Type u_2} {N : Type u_3} [inst : TopologicalSpace H]
+  [inst_1 : Nonempty H] [inst_2 : TopologicalSpace M] [inst_3 : TopologicalSpace N] [inst_4 : ChartedSpace H M]
+  {𝕜 : Type u_4} {E : Type u_5} [inst_5 : NontriviallyNormedField 𝕜] [inst_6 : NormedAddCommGroup E]
+  [inst_7 : NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H) (n : WithTop ℕ∞) (h : M ≃ₜ N) [IsManifold I n M],
+  IsManifold I n N
+@ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace E M] {N : Type u_4} [inst_6 : TopologicalSpace N]
+  [inst_7 : ChartedSpace F N] {n : WithTop ℕ∞} {D : Type u_5} [inst_8 : NormedAddCommGroup D] [inst_9 : NormedSpace ℂ D]
+  {X : Type u_6} [inst_10 : TopologicalSpace X] [inst_11 : ChartedSpace D X] {φ : M → N} {g : N → X} {x : M},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) n φ x →
+    ContMDiffAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ D) n (g ∘ φ) x →
+      ContMDiffAt (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ D) n g (φ x)
+@ComplexManifold.coverAtlas : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    {X : Type u_2} →
+      [inst_1 : TopologicalSpace X] →
+        {ι : Type u_3} → (c : ι → OpenPartialHomeomorph X E) → (∀ (x : X), ∃ i, x ∈ (c i).source) → ChartedSpace E X
+@ComplexManifold.coverAtlas_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] {ι : Type u_3} (c : ι → OpenPartialHomeomorph X E)
+  (hcov : ∀ (x : X), ∃ i, x ∈ (c i).source),
+  (∀ (i j : ι), ContDiffOn ℂ 1 (↑((c i).symm.trans (c j))) ((c i).symm.trans (c j)).source) →
+    IsManifold (modelWithCornersSelf ℂ E) 1 X
+@ComplexManifold.coverAtlas_secondCountable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℂ E]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] {ι : Type u_3} [Countable ι] [SecondCountableTopology E]
+  (c : ι → OpenPartialHomeomorph X E), (∀ (x : X), ∃ i, x ∈ (c i).source) → SecondCountableTopology X
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ComplexManifold.holomorphic_on_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : M → N),
+  ContMDiffOn (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f ↑U ↔
+    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 fun x => f ↑x
+@ComplexManifold.open_inclusion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 Subtype.val
+```
+
+</details>
+
+## C3-N43 — real-period inverse scope return
+
+Return receipt commit: `a273fe0a`.
+
+**Stage 5 RETURN: C3-N43**, at `ComplexGeometry.realPeriodEquiv`, before the dependent real-section definitions. The frozen definition elaborates without any finite-dimensionality binder, while `realPeriodEquiv_apply` has all three finite-dimensionality binders. The finite-dimensional inverse construction checks, but its public type necessarily includes `[FiniteDimensional ℝ V]`; that is a material change to the frozen definition and propagates to `holomorphicRealSection` and `realGaugeDelta`. The statement has not been strengthened locally.
+
+Verbatim certified frozen types (the recertification namespace prefix removed):
+
+```text
+ComplexGeometry.realPeriodEquiv.{uV, uW, uF} {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (R : ComplexGeometry.RealForm V W) (L : W →L[ℂ] F) (hL : Function.Bijective (⇑L ∘ ⇑R.embed)) : V ≃L[ℝ] F
+ComplexGeometry.realPeriodEquiv_apply.{uV, uW, uF} {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W] {F : Type uF}
+  [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F] (R : ComplexGeometry.RealForm V W)
+  (L : W →L[ℂ] F) (hL : Function.Bijective (⇑L ∘ ⇑R.embed)) (v : V) :
+  (ComplexGeometry.realPeriodEquiv R L hL) v = L (R.embed v)
+```
+
+The checked candidate construction and its actual type make the extra binder explicit; this candidate was not registered or landed:
+
+```lean
+def realPeriodEquiv (R : ComplexGeometry.RealForm V W) (L : W →L[ℂ] F)
+    (hL : Function.Bijective (L ∘ R.embed)) : V ≃L[ℝ] F :=
+  (LinearEquiv.ofBijective ((L.restrictScalars ℝ).comp R.embed).toLinearMap hL).toContinuousLinearEquiv
+```
+
+```text
+@N43Candidate.realPeriodEquiv : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      [FiniteDimensional ℝ V] →
+        {W : Type u_2} →
+          [inst_3 : NormedAddCommGroup W] →
+            [inst_4 : NormedSpace ℂ W] →
+              {F : Type u_3} →
+                [inst_5 : NormedAddCommGroup F] →
+                  [inst_6 : NormedSpace ℂ F] →
+                    (R : ComplexGeometry.RealForm V W) →
+                      (L : W →L[ℂ] F) → Function.Bijective (⇑L ∘ ⇑R.embed) → V ≃L[ℝ] F
+'N43Candidate.realPeriodEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+If the unrestricted frozen definition is intended, return the mathematical statement to **Stages 1–3** as well. A continuous real-linear bijection need not have continuous inverse. Concretely, take an infinite-dimensional complex Banach space `F` and a discontinuous complex-linear functional `φ`. Give its underlying vector space the stronger norm `‖x‖ + |φ x|`, obtaining a normed complex space `V₀`, and take `V` to be its underlying real normed space. The identity `V → F` is continuous and bijective, but `V` is incomplete: choose `xₙ → 0` in `F` with `φ(xₙ)=1`; this sequence is Cauchy in the stronger norm and cannot converge there. There is therefore no continuous real-linear equivalence of `V` with the complete space `F`, even one unrelated to this identity. Let `W = V₀ × conjugate(V₀)` with the standard real form `v ↦ (v, conjugate v)` and let `L` project to the first coordinate followed by the bounded identity into `F`. This supplies exactly the unrestricted `RealForm` and bijectivity inputs of the frozen definition while its conclusion remains impossible.
+
+Stage 5 must bind the intended finite-dimensional context explicitly in the definition and dependent definitions, and re-certify the consumers. C3-N45 and C3-N46 additionally depend on this return; both were already blocked by earlier returns. No further independent boundary remains. No production `RealGauge.lean` is retained and no N43 module or audit registration is added.
+
+The independent first theorem `real_affine_gauge_sections` was checked with the exact frozen type, exit 0, and axioms `[propext, Classical.choice, Quot.sound]`. It is preserved below for recovery after the boundary is repaired, without splitting the frozen commit boundary.
+
+<details>
+<summary>Checked independent affine-section proof</summary>
+
+```lean
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.Geometry.Complex.PeriodPlane.Graph
+import Lib.Geometry.Complex.Cusp.AffineGauge
+import Lib.Topology.MappingTorus.TranslationDefect
+
+/-! # Real sections of an affine period gauge -/
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace ComplexGeometry
+universe u v w
+section
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+variable {J : Type w} [TopologicalSpace J]
+theorem real_affine_gauge_sections (M : E ≃L[ℝ] E) (d : E)
+    (P : ℝ → J → E ≃L[ℝ] F) (k : ℝ → E) (A : ℝ → J → F)
+    (hP : ∀ θ r x, P (θ+1) r (M x) = P θ r x)
+    (hk : ∀ θ, k (θ+1) = M (k θ) + d)
+    (hA : ∀ θ r, A (θ+1) r = A θ r + P (θ+1) r d)
+    (hPc : Continuous (fun p : ℝ × J => (P p.1 p.2).toContinuousLinearMap))
+    (hAc : Continuous (fun p : ℝ × J => A p.1 p.2)) (hkc : Continuous k) :
+    (∀ θ r, (P (θ+1) r).symm (A (θ+1) r) = M ((P θ r).symm (A θ r)) + d) ∧
+    (∀ θ r, ((P (θ+1) r).symm (A (θ+1) r) - k (θ+1)) -
+      M ((P θ r).symm (A θ r) - k θ) = 0) ∧
+    Continuous (fun p : ℝ × J => (P p.1 p.2).symm (A p.1 p.2) - k p.1) := by
+  have hsection (θ : ℝ) (r : J) :
+      (P (θ+1) r).symm (A (θ+1) r) = M ((P θ r).symm (A θ r)) + d := by
+    apply (P (θ+1) r).injective
+    rw [map_add,ContinuousLinearEquiv.apply_symm_apply,hP,ContinuousLinearEquiv.apply_symm_apply,hA]
+  refine ⟨hsection,?_,?_⟩
+  · intro θ r
+    rw [hsection,hk,map_sub]
+    abel
+  · letI : CompleteSpace E := FiniteDimensional.complete ℝ E
+    have hi : Continuous (fun p : ℝ × J => (P p.1 p.2).symm.toContinuousLinearMap) := by
+      apply continuous_iff_continuousAt.mpr
+      intro p
+      have hinv : ContinuousAt
+          (ContinuousLinearMap.inverse : (E →L[ℝ] F) → (F →L[ℝ] E))
+          (P p.1 p.2).toContinuousLinearMap :=
+        (contDiffAt_map_inverse (𝕜 := ℝ) (n := 1) (P p.1 p.2)).continuousAt
+      have hh : ContinuousAt (fun q : ℝ × J =>
+          ContinuousLinearMap.inverse (P q.1 q.2).toContinuousLinearMap) p :=
+        hinv.comp (f := fun q : ℝ × J => (P q.1 q.2).toContinuousLinearMap) hPc.continuousAt
+      simpa only [ContinuousLinearMap.inverse_equiv] using hh
+    exact (hi.clm_apply hAc).sub (hkc.comp continuous_fst)
+end
+end ComplexGeometry
+
+end
+```
+
+</details>
+
+### Actual supplier signatures — N43 extension
+
+The actual suppliers, including `RealForm`, `RealForm.embed`, and `complexify`, resolve at HEAD through the frozen imports. The mismatch is in N43's own definition scope, not its supplier. This probe exited 0.
+
+<details>
+<summary>Verbatim current-HEAD supplier types</summary>
+
+```text
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.complexify : {V : Type u_2} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup V'] →
+                [inst_5 : NormedSpace ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup W'] →
+                      [inst_7 : NormedSpace ℂ W'] →
+                        ComplexGeometry.RealForm V W → ComplexGeometry.RealForm V' W' → (V →L[ℝ] V') → W →L[ℂ] W'
+@ComplexGeometry.complexify_embed : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
+@ComplexGeometry.complexify_apply : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (w : W), (ComplexGeometry.complexify R R' A) w = R'.embed (A (R.re w)) + Complex.I • R'.embed (A (R.im w))
+@ComplexGeometry.RealForm.decompose : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (w : W), self.embed (self.re w) + Complex.I • self.embed (self.im w) = w
+@ComplexGeometry.RealForm.re_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.re (self.embed v) = v
+@ComplexGeometry.RealForm.im_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.im (self.embed v) = 0
+@ComplexGeometry.affineCuspPolynomial : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → E → ℂ → E
+@ComplexGeometry.affineCuspPolynomial_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (s : ℂ),
+      ComplexGeometry.affineCuspPolynomial N d (s + 1) =
+        ComplexGeometry.affineCuspPolynomial N d s + N (ComplexGeometry.affineCuspPolynomial N d s) + d
+@ComplexGeometry.affineCuspPolynomial_holomorphic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] (N : E →L[ℂ] E) (d : E), Differentiable ℂ (ComplexGeometry.affineCuspPolynomial N d)
+@ComplexGeometry.affineCuspGauge_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (P : ℂ → E →L[ℂ] F),
+      (∀ (s : ℂ) (x : E), (P (s + 1)) (x + N x) = (P s) x) →
+        ∀ (s : ℂ) (x : E),
+          (P (s + 1)) (x + N x + d) - (P (s + 1)) (ComplexGeometry.affineCuspPolynomial N d (s + 1)) =
+            (P s) x - (P s) (ComplexGeometry.affineCuspPolynomial N d s)
+```
+
+</details>
+
+## Final resumed checks — 2026-10-23
+
+Model: GPT-6 (Codex), effort **xhigh**. All 48 nodes are accounted for: 13 complete (four preserved and nine resumed), four direct returns, and 31 dependent blocked nodes. No independent unfinished boundary remains.
+
+| Completed node | Commit | Public outputs |
+| --- | --- | ---: |
+| C3-N01 | `cd3cdeaf` | 30 |
+| C3-N02 | `76f1c5f9` | 14 |
+| C3-N04 | `d1c12ef1` | 5 |
+| C3-N05 | `6a8c79a3` | 8 |
+| C3-N10 (preserved) | `41b9cdea` | 5 |
+| C3-N12 | `e4a31758` | 21 |
+| C3-N13 | `359b53f3` | 30 |
+| C3-N24 (preserved) | `b6f35046` | 1 |
+| C3-N25 (preserved) | `4b4117e0` | 1 |
+| C3-N32 | `738041c1` | 21 |
+| C3-N34 | `23ccb1b9` | 39 |
+| C3-N36 | `f97ff1cb` | 46 |
+| C3-N42 (preserved) | `ddc83f30` | 34 |
+
+Direct return receipts: C3-N03 `11e9e78d` (Stage 5), C3-N06 `6900128d` (Stage 5), C3-N07 `1333535a` (Stages 1–3 source decomposition), C3-N43 `a273fe0a` (Stage 5). The type returns also describe mathematical obstructions if their unrestricted definitions were intended. The exact blocked-node list is in `PROGRESS.md`.
+
+The first comprehensive build exposed a missing direct `Center.Native.Complex.GraphAlgebra` import in `Center/Proof/AxiomAudit.lean`. That audit imports its modules individually, so the root `Center.lean` registration alone did not expose N13 there. The import was added without changing any proof or public type, and the complete main gate was rerun successfully.
+
+All Lake commands below used the guarded seat wrapper and the required environment:
+
+```text
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9913 jobs).
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9635 jobs).
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9879 jobs).
+
+python3 scripts/lib_stock_census.py --check
+stock declarations under Hopf/: 38
+ratchet PASS: 38 <= baseline 1648
+
+Lib import isolation: PASS (0 matches)
+Shared import isolation: PASS (0 matches)
+Center import isolation: PASS (0 matches)
+```
+
+The isolation checks range over `*.lean` source files. The audit logs contain 8,128 permitted axiom lists for the library/shared/S6/W4W1 gate and 786 permitted lists for the final Center audit run; zero lists contain an axiom outside `[propext, Classical.choice, Quot.sound]`. All 214 resumed public outputs separately matched the amended importing consumer. The chain reports only the sanctioned pre-existing `Challenge.lean` placeholder warning; that file is unchanged.
+
+### Native-only closure
+
+The completed CHARGED output is `Center.Native.Complex.native_hermitian_signature` in `Center.Native.Complex.GraphAlgebra`. Its actual dependency closure was checked twice:
+
+```text
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Shared.Proof.LCP
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
+
+taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Hopf
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
+```
+
+The requested full `Center.Native.Complex.PeriodPlane` / `constructedPeriodInput` closure cannot be run: that module and output are absent because the construction is blocked by the recorded returns (in particular N06 through N14/N17/N26/N27). No unknown constant was supplied to the closure script, and no zero count is claimed for the unimplemented period plane.
+
+The coordinator must repair and re-freeze the returned interfaces/source decomposition before a fresh implementation seat resumes them. The checked prefixes in this receipt survive independently of scratch files. The ledger, supplier files, registered hypotheses, frozen proof trees and other lanes are unchanged. No push or merge was performed.

@@ -12211,3 +12211,394 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
 #check @Geometry.Toric.A2.angularIncl_topClass_coordinates
 #print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
+/-! ## Graph period coordinates -/
+
+#check @ComplexGeometry.realGraphPeriod
+#print axioms ComplexGeometry.realGraphPeriod
+#check @ComplexGeometry.realGraphInverse
+#print axioms ComplexGeometry.realGraphInverse
+#check @ComplexGeometry.realGraphPeriod_bijective_iff
+#print axioms ComplexGeometry.realGraphPeriod_bijective_iff
+#check @ComplexGeometry.realGraphInverse_left
+#print axioms ComplexGeometry.realGraphInverse_left
+#check @ComplexGeometry.realGraphInverse_right
+#print axioms ComplexGeometry.realGraphInverse_right
+#check @ComplexGeometry.GraphReal
+#print axioms ComplexGeometry.GraphReal
+#check @ComplexGeometry.GraphComplex
+#print axioms ComplexGeometry.GraphComplex
+#check @ComplexGeometry.graphBlockExchange
+#print axioms ComplexGeometry.graphBlockExchange
+#check @ComplexGeometry.graphQuotient
+#print axioms ComplexGeometry.graphQuotient
+#check @ComplexGeometry.originalGraphPlane
+#print axioms ComplexGeometry.originalGraphPlane
+#check @ComplexGeometry.graphQuotient_apply
+#print axioms ComplexGeometry.graphQuotient_apply
+#check @ComplexGeometry.originalGraphPlane_exchange
+#print axioms ComplexGeometry.originalGraphPlane_exchange
+#check @ComplexGeometry.originalGraphPlane_mem
+#print axioms ComplexGeometry.originalGraphPlane_mem
+#check @ComplexGeometry.originalGraphPlane_conjugate
+#print axioms ComplexGeometry.originalGraphPlane_conjugate
+#check @ComplexGeometry.originalGraphPlane_transverse_iff
+#print axioms ComplexGeometry.originalGraphPlane_transverse_iff
+#check @ComplexGeometry.graphQuotient_real
+#print axioms ComplexGeometry.graphQuotient_real
+#check @ComplexGeometry.originalGraphFrame
+#print axioms ComplexGeometry.originalGraphFrame
+#check @ComplexGeometry.originalGraphFrame_apply
+#print axioms ComplexGeometry.originalGraphFrame_apply
+#check @ComplexGeometry.originalGraphMatrixInput
+#print axioms ComplexGeometry.originalGraphMatrixInput
+#check @ComplexGeometry.originalGraphFamily
+#print axioms ComplexGeometry.originalGraphFamily
+#check @ComplexGeometry.originalGraphFamily_plane
+#print axioms ComplexGeometry.originalGraphFamily_plane
+#check @ComplexGeometry.originalGraphQuotientFrame
+#print axioms ComplexGeometry.originalGraphQuotientFrame
+#check @ComplexGeometry.originalGraphFamily_frame
+#print axioms ComplexGeometry.originalGraphFamily_frame
+#check @ComplexGeometry.originalGraphAtlas
+#print axioms ComplexGeometry.originalGraphAtlas
+#check @ComplexGeometry.originalGraphAtlas_compatible
+#print axioms ComplexGeometry.originalGraphAtlas_compatible
+#check @ComplexGeometry.originalGraphAtlas_sections
+#print axioms ComplexGeometry.originalGraphAtlas_sections
+#check @ComplexGeometry.originalGraphCoordinate
+#print axioms ComplexGeometry.originalGraphCoordinate
+#check @ComplexGeometry.originalGraphProductCharts
+#print axioms ComplexGeometry.originalGraphProductCharts
+#check @ComplexGeometry.originalGraphCoordinate_biholomorphic
+#print axioms ComplexGeometry.originalGraphCoordinate_biholomorphic
+#check @ComplexGeometry.originalGraphCoordinate_smooth
+#print axioms ComplexGeometry.originalGraphCoordinate_smooth
+
+/-! ## Constant affine actions -/
+
+#check @ComplexGeometry.ConstantAffineAction
+#print axioms ComplexGeometry.ConstantAffineAction
+#check @ComplexGeometry.ConstantAffineAction.action
+#print axioms ComplexGeometry.ConstantAffineAction.action
+#check @ComplexGeometry.ConstantAffineAction.shift_one
+#print axioms ComplexGeometry.ConstantAffineAction.shift_one
+#check @ComplexGeometry.ConstantAffineAction.shift_inv
+#print axioms ComplexGeometry.ConstantAffineAction.shift_inv
+#check @ComplexGeometry.ConstantAffineAction.baseHomeomorph
+#print axioms ComplexGeometry.ConstantAffineAction.baseHomeomorph
+#check @ComplexGeometry.ConstantAffineAction.base_biholomorphic
+#print axioms ComplexGeometry.ConstantAffineAction.base_biholomorphic
+#check @ComplexGeometry.ConstantAffineAction.action_apply
+#print axioms ComplexGeometry.ConstantAffineAction.action_apply
+#check @ComplexGeometry.CompactTransporterFinite
+#print axioms ComplexGeometry.CompactTransporterFinite
+#check @ComplexGeometry.compactTransporterFinite_iff
+#print axioms ComplexGeometry.compactTransporterFinite_iff
+#check @ComplexGeometry.ConstantAffineAction.mk
+#print axioms ComplexGeometry.ConstantAffineAction.mk
+#check @ComplexGeometry.ConstantAffineAction.linear
+#print axioms ComplexGeometry.ConstantAffineAction.linear
+#check @ComplexGeometry.ConstantAffineAction.shift
+#print axioms ComplexGeometry.ConstantAffineAction.shift
+#check @ComplexGeometry.ConstantAffineAction.shift_mul
+#print axioms ComplexGeometry.ConstantAffineAction.shift_mul
+#check @ComplexGeometry.ConstantAffineAction.base_holomorphic
+#print axioms ComplexGeometry.ConstantAffineAction.base_holomorphic
+
+/-! ## `Lib.Geometry.Complex.Affine.PeriodMap` -/
+
+#check @ComplexGeometry.constantAffineHomeomorph
+#print axioms ComplexGeometry.constantAffineHomeomorph
+#check @ComplexGeometry.constantAffine_constant_section
+#print axioms ComplexGeometry.constantAffine_constant_section
+#check @ComplexGeometry.constantAffine_biholomorphic
+#print axioms ComplexGeometry.constantAffine_biholomorphic
+#check @ComplexGeometry.constantAffine_holomorphic
+#print axioms ComplexGeometry.constantAffine_holomorphic
+#check @ComplexGeometry.constantAffine_frame_equation
+#print axioms ComplexGeometry.constantAffine_frame_equation
+
+/-! ## `Lib.Geometry.Complex.Affine.Quotient` -/
+
+#check @ComplexGeometry.ConstantAffineQuotient
+#print axioms ComplexGeometry.ConstantAffineQuotient
+#check @ComplexGeometry.constantAffineQuotientTopology
+#print axioms ComplexGeometry.constantAffineQuotientTopology
+#check @ComplexGeometry.constantAffineMk
+#print axioms ComplexGeometry.constantAffineMk
+#check @ComplexGeometry.constantAffineQuotient_topology
+#print axioms ComplexGeometry.constantAffineQuotient_topology
+#check @ComplexGeometry.constantAffineQuotientAtlas
+#print axioms ComplexGeometry.constantAffineQuotientAtlas
+#check @ComplexGeometry.constantAffineQuotientAtlas_projection
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_projection
+#check @ComplexGeometry.constantAffineQuotientAtlas_smooth
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_smooth
+#check @ComplexGeometry.constantAffineQuotientAtlas_descent
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_descent
+
+/-! ## `Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` -/
+
+#check @ComplexGeometry.standardSymplectic
+#print axioms ComplexGeometry.standardSymplectic
+#check @ComplexGeometry.symplecticGraphColumn
+#print axioms ComplexGeometry.symplecticGraphColumn
+#check @ComplexGeometry.symplecticGraph_pairing
+#print axioms ComplexGeometry.symplecticGraph_pairing
+#check @ComplexGeometry.symplecticGraph_isotropic_iff
+#print axioms ComplexGeometry.symplecticGraph_isotropic_iff
+#check @ComplexGeometry.symplecticGraph_hermitian
+#print axioms ComplexGeometry.symplecticGraph_hermitian
+#check @ComplexGeometry.HasHermitianInertia
+#print axioms ComplexGeometry.HasHermitianInertia
+#check @ComplexGeometry.SymplecticBasisData
+#print axioms ComplexGeometry.SymplecticBasisData
+#check @ComplexGeometry.symplecticBasisGraph
+#print axioms ComplexGeometry.symplecticBasisGraph
+#check @ComplexGeometry.symplecticBasisGraphFrame
+#print axioms ComplexGeometry.symplecticBasisGraphFrame
+#check @ComplexGeometry.symplecticBasisGraphFrame_apply
+#print axioms ComplexGeometry.symplecticBasisGraphFrame_apply
+#check @ComplexGeometry.symplecticBasisGraph_lagrangian_iff
+#print axioms ComplexGeometry.symplecticBasisGraph_lagrangian_iff
+#check @ComplexGeometry.symplecticBasisGraph_transverse_iff
+#print axioms ComplexGeometry.symplecticBasisGraph_transverse_iff
+#check @ComplexGeometry.symplecticBasisHermitian
+#print axioms ComplexGeometry.symplecticBasisHermitian
+#check @ComplexGeometry.symplecticBasisHermitian_matrix
+#print axioms ComplexGeometry.symplecticBasisHermitian_matrix
+#check @ComplexGeometry.symplecticBasisHermitian_inertia
+#print axioms ComplexGeometry.symplecticBasisHermitian_inertia
+#check @ComplexGeometry.SymplecticBasisData.mk
+#print axioms ComplexGeometry.SymplecticBasisData.mk
+#check @ComplexGeometry.SymplecticBasisData.realBasis
+#print axioms ComplexGeometry.SymplecticBasisData.realBasis
+#check @ComplexGeometry.SymplecticBasisData.complexBasis
+#print axioms ComplexGeometry.SymplecticBasisData.complexBasis
+#check @ComplexGeometry.SymplecticBasisData.real_compatible
+#print axioms ComplexGeometry.SymplecticBasisData.real_compatible
+#check @ComplexGeometry.SymplecticBasisData.form
+#print axioms ComplexGeometry.SymplecticBasisData.form
+#check @ComplexGeometry.SymplecticBasisData.form_coordinates
+#print axioms ComplexGeometry.SymplecticBasisData.form_coordinates
+
+/-! ## `Lib.Geometry.Complex.Cusp.AffineGauge` -/
+
+#check @ComplexGeometry.affineCuspPolynomial
+#print axioms ComplexGeometry.affineCuspPolynomial
+#check @ComplexGeometry.affineCuspPolynomial_shift
+#print axioms ComplexGeometry.affineCuspPolynomial_shift
+#check @ComplexGeometry.affineCuspPolynomial_holomorphic
+#print axioms ComplexGeometry.affineCuspPolynomial_holomorphic
+#check @ComplexGeometry.affineCuspGauge_holomorphic
+#print axioms ComplexGeometry.affineCuspGauge_holomorphic
+#check @ComplexGeometry.affineCuspGauge_shift
+#print axioms ComplexGeometry.affineCuspGauge_shift
+#check @ComplexGeometry.logStripOpen
+#print axioms ComplexGeometry.logStripOpen
+#check @ComplexGeometry.LogStrip
+#print axioms ComplexGeometry.LogStrip
+#check @ComplexGeometry.logarithmicTranslation
+#print axioms ComplexGeometry.logarithmicTranslation
+#check @ComplexGeometry.logProductAtlas
+#print axioms ComplexGeometry.logProductAtlas
+#check @ComplexGeometry.logarithmicTranslation_biholomorphic
+#print axioms ComplexGeometry.logarithmicTranslation_biholomorphic
+#check @ComplexGeometry.gaugeOrbitRel
+#print axioms ComplexGeometry.gaugeOrbitRel
+#check @ComplexGeometry.GaugeOrbit
+#print axioms ComplexGeometry.GaugeOrbit
+#check @ComplexGeometry.gaugeOrbitTopology
+#print axioms ComplexGeometry.gaugeOrbitTopology
+#check @ComplexGeometry.gaugeOrbitMk
+#print axioms ComplexGeometry.gaugeOrbitMk
+#check @ComplexGeometry.gaugeOrbitAtlas
+#print axioms ComplexGeometry.gaugeOrbitAtlas
+#check @ComplexGeometry.gaugeOrbitMk_localBiholomorphic
+#print axioms ComplexGeometry.gaugeOrbitMk_localBiholomorphic
+#check @ComplexGeometry.logarithmicTranslationQuotient
+#print axioms ComplexGeometry.logarithmicTranslationQuotient
+#check @ComplexGeometry.logarithmicTranslationQuotient_mk
+#print axioms ComplexGeometry.logarithmicTranslationQuotient_mk
+#check @ComplexGeometry.logarithmicTranslationQuotient_biholomorphic
+#print axioms ComplexGeometry.logarithmicTranslationQuotient_biholomorphic
+#check @ComplexGeometry.logarithmicTranslation_lattice_unchanged
+#print axioms ComplexGeometry.logarithmicTranslation_lattice_unchanged
+#check @ComplexGeometry.affineCuspGauge_peripheral
+#print axioms ComplexGeometry.affineCuspGauge_peripheral
+
+/-! ## `Lib.Geometry.Complex.Cusp.ExponentialQuotient` -/
+
+#check @ComplexGeometry.CuspPeriodData
+#print axioms ComplexGeometry.CuspPeriodData
+#check @ComplexGeometry.cuspHeight
+#print axioms ComplexGeometry.cuspHeight
+#check @ComplexGeometry.cuspGraphMatrix
+#print axioms ComplexGeometry.cuspGraphMatrix
+#check @ComplexGeometry.cuspUnit
+#print axioms ComplexGeometry.cuspUnit
+#check @ComplexGeometry.toricOpenSet
+#print axioms ComplexGeometry.toricOpenSet
+#check @ComplexGeometry.ToricOpen
+#print axioms ComplexGeometry.ToricOpen
+#check @ComplexGeometry.cuspToricAction
+#print axioms ComplexGeometry.cuspToricAction
+#check @ComplexGeometry.CuspToricQuotient
+#print axioms ComplexGeometry.CuspToricQuotient
+#check @ComplexGeometry.cuspToricQuotientTopology
+#print axioms ComplexGeometry.cuspToricQuotientTopology
+#check @ComplexGeometry.cuspToricMk
+#print axioms ComplexGeometry.cuspToricMk
+#check @ComplexGeometry.cuspLogRelation
+#print axioms ComplexGeometry.cuspLogRelation
+#check @ComplexGeometry.CuspLogQuotient
+#print axioms ComplexGeometry.CuspLogQuotient
+#check @ComplexGeometry.cuspLogQuotientTopology
+#print axioms ComplexGeometry.cuspLogQuotientTopology
+#check @ComplexGeometry.cuspLogMk
+#print axioms ComplexGeometry.cuspLogMk
+#check @ComplexGeometry.cuspLogAtlas
+#print axioms ComplexGeometry.cuspLogAtlas
+#check @ComplexGeometry.cuspToricAtlas
+#print axioms ComplexGeometry.cuspToricAtlas
+#check @ComplexGeometry.cuspLogMk_localBiholomorphic
+#print axioms ComplexGeometry.cuspLogMk_localBiholomorphic
+#check @ComplexGeometry.cuspToricMk_localBiholomorphic
+#print axioms ComplexGeometry.cuspToricMk_localBiholomorphic
+#check @ComplexGeometry.cuspExponentiation
+#print axioms ComplexGeometry.cuspExponentiation
+#check @ComplexGeometry.cuspExpPoint
+#print axioms ComplexGeometry.cuspExpPoint
+#check @ComplexGeometry.cuspExponentiation_mk
+#print axioms ComplexGeometry.cuspExponentiation_mk
+#check @ComplexGeometry.cuspExponentiation_biholomorphic
+#print axioms ComplexGeometry.cuspExponentiation_biholomorphic
+#check @ComplexGeometry.cuspExponentiation_log_inverse
+#print axioms ComplexGeometry.cuspExponentiation_log_inverse
+#check @ComplexGeometry.cusp_lattice_relabelling
+#print axioms ComplexGeometry.cusp_lattice_relabelling
+#check @ComplexGeometry.cuspUnit_holomorphic_cocycle
+#print axioms ComplexGeometry.cuspUnit_holomorphic_cocycle
+#check @ComplexGeometry.realMatrixOperator
+#print axioms ComplexGeometry.realMatrixOperator
+#check @ComplexGeometry.realMatrixOperator_apply
+#print axioms ComplexGeometry.realMatrixOperator_apply
+#check @ComplexGeometry.cusp_correction_small
+#print axioms ComplexGeometry.cusp_correction_small
+#check @ComplexGeometry.cusp_logarithmic_displacement
+#print axioms ComplexGeometry.cusp_logarithmic_displacement
+#check @ComplexGeometry.cusp_logarithmic_lower_bound
+#print axioms ComplexGeometry.cusp_logarithmic_lower_bound
+#check @ComplexGeometry.CuspPeriodData.mk
+#print axioms ComplexGeometry.CuspPeriodData.mk
+#check @ComplexGeometry.CuspPeriodData.radius
+#print axioms ComplexGeometry.CuspPeriodData.radius
+#check @ComplexGeometry.CuspPeriodData.positive
+#print axioms ComplexGeometry.CuspPeriodData.positive
+#check @ComplexGeometry.CuspPeriodData.less_one
+#print axioms ComplexGeometry.CuspPeriodData.less_one
+#check @ComplexGeometry.CuspPeriodData.monodromy
+#print axioms ComplexGeometry.CuspPeriodData.monodromy
+#check @ComplexGeometry.CuspPeriodData.unimodular
+#print axioms ComplexGeometry.CuspPeriodData.unimodular
+#check @ComplexGeometry.CuspPeriodData.correction
+#print axioms ComplexGeometry.CuspPeriodData.correction
+#check @ComplexGeometry.CuspPeriodData.holomorphic
+#print axioms ComplexGeometry.CuspPeriodData.holomorphic
+#check @ComplexGeometry.CuspPeriodData.nondegenerate
+#print axioms ComplexGeometry.CuspPeriodData.nondegenerate
+
+/-! ## `Lib.Geometry.Complex.Toric.CountableFan` -/
+
+#check @ComplexGeometry.SmoothCone
+#print axioms ComplexGeometry.SmoothCone
+#check @ComplexGeometry.SmoothCone.realCone
+#print axioms ComplexGeometry.SmoothCone.realCone
+#check @ComplexGeometry.SmoothCone.characterMonoid
+#print axioms ComplexGeometry.SmoothCone.characterMonoid
+#check @ComplexGeometry.SmoothCone.characterPoint
+#print axioms ComplexGeometry.SmoothCone.characterPoint
+#check @ComplexGeometry.SmoothCone.characterPointTopology
+#print axioms ComplexGeometry.SmoothCone.characterPointTopology
+#check @ComplexGeometry.SmoothCone.smoothChartOpen
+#print axioms ComplexGeometry.SmoothCone.smoothChartOpen
+#check @ComplexGeometry.SmoothCone.characterCoordinate
+#print axioms ComplexGeometry.SmoothCone.characterCoordinate
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_apply
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_apply
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse
+#check @ComplexGeometry.SmoothCone.atlas
+#print axioms ComplexGeometry.SmoothCone.atlas
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic
+#check @ComplexGeometry.SmoothCone.IsFace
+#print axioms ComplexGeometry.SmoothCone.IsFace
+#check @ComplexGeometry.SmoothCone.faceEmbedding
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding
+#check @ComplexGeometry.SmoothCone.faceEmbedding_character
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_character
+#check @ComplexGeometry.SmoothCone.faceEmbedding_holomorphic
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_holomorphic
+#check @ComplexGeometry.SmoothFan
+#print axioms ComplexGeometry.SmoothFan
+#check @ComplexGeometry.fanGluingRelation
+#print axioms ComplexGeometry.fanGluingRelation
+#check @ComplexGeometry.ToricFanSpace
+#print axioms ComplexGeometry.ToricFanSpace
+#check @ComplexGeometry.toricFanTopology
+#print axioms ComplexGeometry.toricFanTopology
+#check @ComplexGeometry.toricChartMap
+#print axioms ComplexGeometry.toricChartMap
+#check @ComplexGeometry.toricFanAtlas
+#print axioms ComplexGeometry.toricFanAtlas
+#check @ComplexGeometry.toricChartMap_open
+#print axioms ComplexGeometry.toricChartMap_open
+#check @ComplexGeometry.toricChartMap_covered
+#print axioms ComplexGeometry.toricChartMap_covered
+#check @ComplexGeometry.toricChartMap_overlap
+#print axioms ComplexGeometry.toricChartMap_overlap
+#check @ComplexGeometry.IsSubfan
+#print axioms ComplexGeometry.IsSubfan
+#check @ComplexGeometry.restrictFan
+#print axioms ComplexGeometry.restrictFan
+#check @ComplexGeometry.restrictFan_cone
+#print axioms ComplexGeometry.restrictFan_cone
+#check @ComplexGeometry.subfanEmbedding
+#print axioms ComplexGeometry.subfanEmbedding
+#check @ComplexGeometry.subfanEmbedding_chart
+#print axioms ComplexGeometry.subfanEmbedding_chart
+#check @ComplexGeometry.subfanEmbedding_open
+#print axioms ComplexGeometry.subfanEmbedding_open
+#check @ComplexGeometry.finiteFan_hausdorff
+#print axioms ComplexGeometry.finiteFan_hausdorff
+#check @ComplexGeometry.toricFan_finite_pair
+#print axioms ComplexGeometry.toricFan_finite_pair
+#check @ComplexGeometry.toricFan_hausdorff_secondCountable
+#print axioms ComplexGeometry.toricFan_hausdorff_secondCountable
+#check @ComplexGeometry.SmoothCone.faceEmbedding_comp
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_comp
+#check @ComplexGeometry.toricChartPartialHomeomorph
+#print axioms ComplexGeometry.toricChartPartialHomeomorph
+#check @ComplexGeometry.toricChartPartialHomeomorph_spec
+#print axioms ComplexGeometry.toricChartPartialHomeomorph_spec
+#check @ComplexGeometry.SmoothCone.mk
+#print axioms ComplexGeometry.SmoothCone.mk
+#check @ComplexGeometry.SmoothCone.basis
+#print axioms ComplexGeometry.SmoothCone.basis
+#check @ComplexGeometry.SmoothCone.dimension
+#print axioms ComplexGeometry.SmoothCone.dimension
+#check @ComplexGeometry.SmoothCone.dimension_le
+#print axioms ComplexGeometry.SmoothCone.dimension_le
+#check @ComplexGeometry.SmoothFan.mk
+#print axioms ComplexGeometry.SmoothFan.mk
+#check @ComplexGeometry.SmoothFan.cone
+#print axioms ComplexGeometry.SmoothFan.cone
+#check @ComplexGeometry.SmoothFan.injective
+#print axioms ComplexGeometry.SmoothFan.injective
+#check @ComplexGeometry.SmoothFan.faces
+#print axioms ComplexGeometry.SmoothFan.faces
+#check @ComplexGeometry.SmoothFan.intersections
+#print axioms ComplexGeometry.SmoothFan.intersections
