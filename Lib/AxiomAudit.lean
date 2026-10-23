@@ -12584,3 +12584,17 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.exists_span_singleton_eq
 #check @ProjectorExchange.isCompl_span_basis_fin_two
 #print axioms ProjectorExchange.isCompl_span_basis_fin_two
+#check @ProjectorExchange.triangleEquiv
+#print axioms ProjectorExchange.triangleEquiv
+#check @ProjectorExchange.triangleEquiv_formulas
+#print axioms ProjectorExchange.triangleEquiv_formulas
+#check @ProjectorExchange.triangleEquiv_intertwines
+#print axioms ProjectorExchange.triangleEquiv_intertwines
+#check @ProjectorExchange.triangle_exact_orders
+#print axioms ProjectorExchange.triangle_exact_orders
+#check @ProjectorExchange.pairTriangle
+#print axioms ProjectorExchange.pairTriangle
+#check @ProjectorExchange.Triangle.eq_of_G_J
+#print axioms ProjectorExchange.Triangle.eq_of_G_J
+#check @ProjectorExchange.Intertwines.triangle
+#print axioms ProjectorExchange.Intertwines.triangle

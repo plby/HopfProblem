@@ -454,3 +454,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N21 matched (whitespace normalised)
 - axioms (outputs and helpers): 4 names; 0 none, 4 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B22 (N22) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B22 commit (`feat(Lib): the natural correspondence between pairs and triangles in rank two`)
+- outputs (4): `triangleEquiv`, `triangleEquiv_formulas`, `triangleEquiv_intertwines`, `triangle_exact_orders`
+- helpers (public, mathematics-only Lean details): `pairTriangle`, `Triangle.eq_of_G_J`, `Intertwines.triangle`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N22 matched (whitespace normalised)
+- axioms (outputs and helpers): 7 names; 0 none, 7 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

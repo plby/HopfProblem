@@ -33,10 +33,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B19 | N19 | B19 commit (`feat(Lib): rational invariants of a triangle on a rank-two lattice`) |
 | B20 | N20 | B20 commit (`feat(Lib): the primitive kernel of a triangle and basis completion`) |
 | B21 | N21 | B21 commit (`feat(Lib): every triangle on a rank-two lattice is framed`) |
+| B22 | N22 | B22 commit (`feat(Lib): the natural correspondence between pairs and triangles in rank two`) |
 
 ## Next
 
-B22 (N22): `triangleEquiv` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
+B23 (N23): create `Lib/Algebra/ProjectorExchange/Conjugacy.lean` (NEWMOD=1) with `intertwiningIso` and two theorems.
 
 ## Blocked / returns
 

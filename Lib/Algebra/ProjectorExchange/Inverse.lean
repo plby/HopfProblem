@@ -873,4 +873,86 @@ theorem automaticPrimitiveSplitting {E : Type v} [AddCommGroup E] [Module ℤ E]
     rw [hrk, ← he, Submodule.map_span, Set.image_singleton, ← hB1, ← hB0]
     exact isCompl_span_basis_fin_two B
 
+/-- The triangle operators of a pair form a triangle. -/
+def pairTriangle {B : Type u} [Ring B] (s : Pair B) : Triangle B where
+  G := triangleThree s
+  J := triangleFour s
+  G_cube := (triangle_identities s).2.2.2.1
+  J_sq := (triangle_identities s).2.1
+  nilpotent_sq := by
+    rw [(triangle_identities s).2.2.2.2.1, add_sub_cancel_left, (triangle_identities s).1]
+
+/-- Two triangles with the same elements are equal. -/
+theorem Triangle.eq_of_G_J {B : Type u} [Ring B] {t t' : Triangle B} (hG : t.G = t'.G)
+    (hJ : t.J = t'.J) : t = t' := by
+  cases t; cases t'; cases hG; cases hJ; rfl
+
+/-- On a lattice of rank two, projector–exchange pairs correspond to triangles. -/
+def triangleEquiv {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (h : Module.finrank ℤ E = 2) :
+    Pair (Module.End ℤ E) ≃ Triangle (Module.End ℤ E) where
+  toFun := pairTriangle
+  invFun t := framedRecovery t (automaticPrimitiveSplitting t h).1
+  left_inv s := ((framedRecovery_spec (pairTriangle s) _).2.2.2.2.2 s rfl rfl).symm
+  right_inv t := Triangle.eq_of_G_J (framedRecovery_spec t _).1 (framedRecovery_spec t _).2.1
+
+/-- The correspondence sends a pair to its triangle operators and a triangle to the recovered
+pair. -/
+theorem triangleEquiv_formulas {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (h : Module.finrank ℤ E = 2)
+    (s : Pair (Module.End ℤ E)) (t : Triangle (Module.End ℤ E)) :
+    (triangleEquiv h s).G = triangleThree s ∧ (triangleEquiv h s).J = triangleFour s ∧
+    ((triangleEquiv h).symm t).P = triangleNilpotent t * t.J ∧
+    ((triangleEquiv h).symm t).F = t.J * (2 * (triangleNilpotent t * t.J) - 1) :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- A linear map intertwining two pairs intertwines their triangle operators. -/
+theorem Intertwines.triangle {E : Type v} {E' : Type w} [AddCommGroup E] [Module ℤ E]
+    [AddCommGroup E'] [Module ℤ E'] {s : Pair (Module.End ℤ E)} {s' : Pair (Module.End ℤ E')}
+    {h : E →ₗ[ℤ] E'} (hi : Intertwines s s' h) :
+    h.comp (triangleThree s) = (triangleThree s').comp h ∧
+    h.comp (triangleFour s) = (triangleFour s').comp h := by
+  have hP : ∀ x, h (s.P x) = s'.P (h x) := fun x => LinearMap.congr_fun hi.1 x
+  have hF : ∀ x, h (s.F x) = s'.F (h x) := fun x => LinearMap.congr_fun hi.2 x
+  constructor <;> refine LinearMap.ext fun x => ?_ <;>
+    simp [triangleThree, triangleFour, Module.End.mul_apply, two_mul, hP, hF]
+
+/-- A linear map intertwines two pairs exactly when it intertwines their triangles. -/
+theorem triangleEquiv_intertwines {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [Module.Free ℤ E] [Module.Finite ℤ E]
+    [AddCommGroup E'] [Module ℤ E'] [Module.Free ℤ E'] [Module.Finite ℤ E']
+    (hE : Module.finrank ℤ E = 2) (hE' : Module.finrank ℤ E' = 2)
+    (s : Pair (Module.End ℤ E)) (s' : Pair (Module.End ℤ E')) (h : E →ₗ[ℤ] E') :
+    Intertwines s s' h ↔
+      h.comp (triangleEquiv hE s).G = (triangleEquiv hE' s').G.comp h ∧
+      h.comp (triangleEquiv hE s).J = (triangleEquiv hE' s').J.comp h := by
+  refine ⟨fun hi => hi.triangle, fun ⟨hG, hJ⟩ => ?_⟩
+  have := recovery_intertwines (triangleEquiv hE s) (triangleEquiv hE' s')
+    (automaticPrimitiveSplitting _ hE).1 (automaticPrimitiveSplitting _ hE').1 h hG hJ
+  rwa [show framedRecovery (triangleEquiv hE s) _ = s from (triangleEquiv hE).symm_apply_apply s,
+    show framedRecovery (triangleEquiv hE' s') _ = s' from
+      (triangleEquiv hE').symm_apply_apply s'] at this
+
+/-- On a lattice of rank two the elements of a triangle have orders three and four, and their
+product has infinite order. -/
+theorem triangle_exact_orders {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (h : Module.finrank ℤ E = 2) :
+    orderOf (triangleGUnit t) = 3 ∧ orderOf (triangleJUnit t) = 4 ∧
+    orderOf ((triangleGUnit t * triangleJUnit t)⁻¹) = 0 := by
+  set s := (triangleEquiv h).symm t
+  have hs : triangleEquiv h s = t := (triangleEquiv h).apply_symm_apply t
+  have hG : triangleThree s = t.G := by rw [← hs]; rfl
+  have hJ : triangleFour s = t.J := by rw [← hs]; rfl
+  have e3 : triangleGUnit t = threeUnit s := Units.ext hG.symm
+  have e4 : triangleJUnit t = fourUnit s := Units.ext hJ.symm
+  have eU : (triangleGUnit t * triangleJUnit t)⁻¹ = peripheralUnit s := by
+    rw [inv_eq_iff_eq_inv]
+    refine Units.ext ?_
+    change t.G * t.J = 1 + coreNilpotent s
+    rw [← hG, ← hJ, (triangle_identities s).2.2.2.2.1]
+  obtain ⟨o3, o4, -⟩ := exact_finite_orders s h
+  rw [eU, e3, e4]
+  exact ⟨o3, o4, peripheral_infinite_order s h⟩
+
 end ProjectorExchange
