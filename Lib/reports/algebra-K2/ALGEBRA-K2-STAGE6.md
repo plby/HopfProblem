@@ -346,3 +346,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - axioms (outputs and helpers): 12 names; 0 none, 12 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
 - note: a basis of the range of `P` in the signatures is for the canonical ℤ-module of the additive group; `submoduleBasis` re-reads it for the submodule structure before the exchange isomorphism is applied
+
+### B11 (N11) — `Lib/Algebra/ProjectorExchange/Triangle.lean`
+
+- commit: B11 commit (`feat(Lib): triangle operators of a projector–exchange pair`)
+- outputs (6): `coreNilpotent`, `triangleFour`, `triangleThree`, `peripheralEnd`, `coreNilpotent_eq`, `triangle_coordinates`
+- helpers (public, mathematics-only Lean details): `F_F_apply`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Triangle` — exit 0, `Build completed successfully (1902 jobs).`
+- signatures: ledger §2 records of N11 matched (whitespace normalised)
+- axioms (outputs and helpers): 7 names; 2 none, 5 within `[propext, Classical.choice, Quot.sound]`
+- module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`

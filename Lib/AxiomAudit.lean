@@ -12414,3 +12414,20 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.span_basis_eq_range
 #check @ProjectorExchange.basis_fin_one_eq_or_neg
 #print axioms ProjectorExchange.basis_fin_one_eq_or_neg
+
+/-! ## `Lib.Algebra.ProjectorExchange.Triangle` -/
+
+#check @ProjectorExchange.coreNilpotent
+#print axioms ProjectorExchange.coreNilpotent
+#check @ProjectorExchange.triangleFour
+#print axioms ProjectorExchange.triangleFour
+#check @ProjectorExchange.triangleThree
+#print axioms ProjectorExchange.triangleThree
+#check @ProjectorExchange.peripheralEnd
+#print axioms ProjectorExchange.peripheralEnd
+#check @ProjectorExchange.coreNilpotent_eq
+#print axioms ProjectorExchange.coreNilpotent_eq
+#check @ProjectorExchange.triangle_coordinates
+#print axioms ProjectorExchange.triangle_coordinates
+#check @ProjectorExchange.F_F_apply
+#print axioms ProjectorExchange.F_F_apply
