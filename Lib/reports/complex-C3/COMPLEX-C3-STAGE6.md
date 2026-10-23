@@ -1043,3 +1043,337 @@ ComplexGeometry.Atlas : (E : Type u_2) →
 </details>
 
 Dependent boundaries stopped by this return: C3-N31, C3-N35, C3-N38, C3-N39, C3-N40, C3-N41, C3-N45, C3-N46, C3-N47, C3-N48. Continue at independent C3-N04.
+
+## C3-N04 — Affine holomorphy
+
+- Commit: this boundary commit; the SHA is recorded in the following progress update.
+- Destination: `Lib/Geometry/Complex/Affine/PeriodMap.lean`, exact ordinary imports and declaration context.
+- All five public outputs:
+
+```text
+ComplexGeometry.constantAffineHomeomorph
+ComplexGeometry.constantAffine_constant_section
+ComplexGeometry.constantAffine_biholomorphic
+ComplexGeometry.constantAffine_holomorphic
+ComplexGeometry.constantAffine_frame_equation
+```
+
+- P006: the affine homeomorphism has the specified inverse. Constant real shifts give holomorphic affine sections. C2's affine biholomorphism theorem supplies holomorphy, and its covariance equation gives the frame matrices. Their conjugation by the real period isomorphisms proves bijectivity; linearity supplies the translation term.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Affine.PeriodMap` — exit 0, `Build completed successfully (8746 jobs).`
+- Separate importing probe `N04Axioms.lean` — exit 0; 5/5 public types match the amended consumer and every axiom report is within `[propext, Classical.choice, Quot.sound]`.
+- Registered append-only in `Lib.lean` and `Lib/AxiomAudit.lean`. No new hypothesis or return.
+- Actual supplier probe `N04Suppliers.lean` — exit 0; the quoted covariance and affine-section contracts and the landed affine-biholomorphism/frame helpers resolve with these current-HEAD types:
+
+<details><summary>N04 actual supplier signatures</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Covariant : {B : Type u_4} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_6} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_7} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_8} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {B' : Type u_1} →
+                              [inst_9 : TopologicalSpace B'] →
+                                {E' : Type u_2} →
+                                  [inst_10 : NormedAddCommGroup E'] →
+                                    [inst_11 : NormedSpace ℂ E'] →
+                                      {V' : Type u_3} →
+                                        [inst_12 : NormedAddCommGroup V'] →
+                                          [inst_13 : NormedSpace ℝ V'] →
+                                            {W' : Type u_7} →
+                                              [inst_14 : NormedAddCommGroup W'] →
+                                                [inst_15 : NormedSpace ℂ W'] →
+                                                  {F' : Type u_8} →
+                                                    [inst_16 : NormedAddCommGroup F'] →
+                                                      [inst_17 : NormedSpace ℂ F'] →
+                                                        {a : ComplexGeometry.Atlas E B} →
+                                                          {a' : ComplexGeometry.Atlas E' B'} →
+                                                            {R : ComplexGeometry.RealForm V W} →
+                                                              {R' : ComplexGeometry.RealForm V' W'} →
+                                                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                                                  ComplexGeometry.HolomorphicPeriodFamily F' a' R' →
+                                                                    (B → B') → (V →L[ℝ] V') → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexGeometry.HolomorphicAffineSection : {B : Type u_4} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {B' : Type u_1} →
+            [inst_3 : TopologicalSpace B'] →
+              {E' : Type u_2} →
+                [inst_4 : NormedAddCommGroup E'] →
+                  [inst_5 : NormedSpace ℂ E'] →
+                    {V' : Type u_3} →
+                      [inst_6 : NormedAddCommGroup V'] →
+                        [inst_7 : NormedSpace ℝ V'] →
+                          {W' : Type u_6} →
+                            [inst_8 : NormedAddCommGroup W'] →
+                              [inst_9 : NormedSpace ℂ W'] →
+                                {F' : Type u_7} →
+                                  [inst_10 : NormedAddCommGroup F'] →
+                                    [inst_11 : NormedSpace ℂ F'] →
+                                      {a : ComplexGeometry.Atlas E B} →
+                                        {a' : ComplexGeometry.Atlas E' B'} →
+                                          {R' : ComplexGeometry.RealForm V' W'} →
+                                            ComplexGeometry.HolomorphicPeriodFamily F' a' R' →
+                                              (B → B') → (B → V') → Prop
+@ComplexGeometry.HolomorphicPeriodFamily : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      (F : Type u_5) →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [NormedSpace ℂ F] →
+                            ComplexGeometry.Atlas E B → ComplexGeometry.RealForm V W → Type (max u_1 u_4)
+@ComplexGeometry.QuotientFrame : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R → Type (max (max u_1 u_5) u_4)
+@ComplexGeometry.QuotientFrame.domain : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily F a R} →
+                                  ComplexGeometry.QuotientFrame P → TopologicalSpace.Opens B
+@ComplexGeometry.QuotientFrame.matrix : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily F a R} →
+                                  ComplexGeometry.QuotientFrame P → B → W →L[ℂ] F
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.complexify : {V : Type u_2} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup V'] →
+                [inst_5 : NormedSpace ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup W'] →
+                      [inst_7 : NormedSpace ℂ W'] →
+                        ComplexGeometry.RealForm V W → ComplexGeometry.RealForm V' W' → (V →L[ℝ] V') → W →L[ℂ] W'
+@ComplexGeometry.vectorAtlas : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily F a R →
+                                  [FiniteDimensional ℂ E] →
+                                    [FiniteDimensional ℝ V] →
+                                      [FiniteDimensional ℂ W] →
+                                        [FiniteDimensional ℂ F] → ComplexGeometry.Atlas (E × F) (B × V)
+@ComplexGeometry.affineSection_constant : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R' : ComplexGeometry.RealForm V' W'} (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R') (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h → ∀ (t : V'), ComplexGeometry.HolomorphicAffineSection P' h fun x => t
+@ComplexGeometry.affine_biholomorphic : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [inst_12 : FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [inst_15 : FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [inst_18 : FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [inst_21 : FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B ≃ₜ B'),
+  ComplexGeometry.Bihol a.charts a'.charts h →
+    ∀ (A : V ≃L[ℝ] V'),
+      ComplexGeometry.Covariant P P' ⇑h ↑A →
+        ∀ (t : B → V'), ComplexGeometry.HolomorphicAffineSection P' (⇑h) t → ∃ f, ComplexGeometry.Bihol ⋯ ⋯ f ∧ ⋯ ∧ ⋯
+@ComplexGeometry.linear_covariance : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h →
+    ∀ (A : V →L[ℝ] V'),
+      ComplexGeometry.Covariant P P' h A →
+        ∀ (Q : ComplexGeometry.QuotientFrame P) (Q' : ComplexGeometry.QuotientFrame P'),
+          ∃ C, ComplexGeometry.HolOn a.charts ⋯ C ⋯ ∧ ∀ (b : B), ⋯
+@ComplexGeometry.complexify_embed : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
+@ComplexGeometry.frameRealEquiv : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (b : B) →
+                                      b ∈ Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] → [FiniteDimensional ℂ F] → V ≃L[ℝ] F
+@ComplexGeometry.frameRealEquiv_apply : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain) (x : V),
+  (ComplexGeometry.frameRealEquiv P Q b hb) x = (Q.matrix b) (R.embed x)
+@ComplexGeometry.affine_hol_iff : ∀ {B : Type u_4} [inst : TopologicalSpace B] {E : Type u_5}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_6}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_7}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_8}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F] {B' : Type u_1}
+  [inst_9 : TopologicalSpace B'] {E' : Type u_2} [inst_10 : NormedAddCommGroup E'] [inst_11 : NormedSpace ℂ E']
+  [inst_12 : FiniteDimensional ℂ E'] {V' : Type u_3} [inst_13 : NormedAddCommGroup V'] [inst_14 : NormedSpace ℝ V']
+  [inst_15 : FiniteDimensional ℝ V'] {W' : Type u_7} [inst_16 : NormedAddCommGroup W'] [inst_17 : NormedSpace ℂ W']
+  [inst_18 : FiniteDimensional ℂ W'] {F' : Type u_8} [inst_19 : NormedAddCommGroup F'] [inst_20 : NormedSpace ℂ F']
+  [inst_21 : FiniteDimensional ℂ F'] {a : ComplexGeometry.Atlas E B} {a' : ComplexGeometry.Atlas E' B'}
+  {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'}
+  (P : ComplexGeometry.HolomorphicPeriodFamily F a R) (P' : ComplexGeometry.HolomorphicPeriodFamily F' a' R')
+  (h : B → B'),
+  ComplexGeometry.Hol a.charts a'.charts h →
+    ∀ (A : V →L[ℝ] V'),
+      ComplexGeometry.Covariant P P' h A →
+        ∀ (t : B → V'),
+          (ComplexGeometry.Hol (ComplexGeometry.vectorAtlas P).charts (ComplexGeometry.vectorAtlas P').charts fun p =>
+              (h p.1, ⋯)) ↔
+            ComplexGeometry.HolomorphicAffineSection P' h t
+```
+
+</details>

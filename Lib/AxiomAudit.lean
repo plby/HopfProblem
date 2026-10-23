@@ -12072,3 +12072,16 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.ConstantAffineAction.shift_mul
 #check @ComplexGeometry.ConstantAffineAction.base_holomorphic
 #print axioms ComplexGeometry.ConstantAffineAction.base_holomorphic
+
+/-! ## `Lib.Geometry.Complex.Affine.PeriodMap` -/
+
+#check @ComplexGeometry.constantAffineHomeomorph
+#print axioms ComplexGeometry.constantAffineHomeomorph
+#check @ComplexGeometry.constantAffine_constant_section
+#print axioms ComplexGeometry.constantAffine_constant_section
+#check @ComplexGeometry.constantAffine_biholomorphic
+#print axioms ComplexGeometry.constantAffine_biholomorphic
+#check @ComplexGeometry.constantAffine_holomorphic
+#print axioms ComplexGeometry.constantAffine_holomorphic
+#check @ComplexGeometry.constantAffine_frame_equation
+#print axioms ComplexGeometry.constantAffine_frame_equation
