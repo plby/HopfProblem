@@ -12413,3 +12413,104 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.representation_word
 #check @MarkedLatticeExtension.reducedWord_product
 #print axioms MarkedLatticeExtension.reducedWord_product
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.Basic` (marked lattice extensions, B05) -/
+
+#check @MarkedLatticeExtension.RealSpace
+#print axioms MarkedLatticeExtension.RealSpace
+#check @MarkedLatticeExtension.realSpaceTopology
+#print axioms MarkedLatticeExtension.realSpaceTopology
+#check @MarkedLatticeExtension.latticeInclusion
+#print axioms MarkedLatticeExtension.latticeInclusion
+#check @MarkedLatticeExtension.realMap
+#print axioms MarkedLatticeExtension.realMap
+#check @MarkedLatticeExtension.realEquiv
+#print axioms MarkedLatticeExtension.realEquiv
+#check @MarkedLatticeExtension.LatticeTorus
+#print axioms MarkedLatticeExtension.LatticeTorus
+#check @MarkedLatticeExtension.torusMk
+#print axioms MarkedLatticeExtension.torusMk
+#check @MarkedLatticeExtension.FiniteAffineData
+#print axioms MarkedLatticeExtension.FiniteAffineData
+#check @MarkedLatticeExtension.latticeAction
+#print axioms MarkedLatticeExtension.latticeAction
+#check @MarkedLatticeExtension.realAction
+#print axioms MarkedLatticeExtension.realAction
+#check @MarkedLatticeExtension.torusLinearAction
+#print axioms MarkedLatticeExtension.torusLinearAction
+#check @MarkedLatticeExtension.affineTorusAction
+#print axioms MarkedLatticeExtension.affineTorusAction
+#check @MarkedLatticeExtension.affineCocycle
+#print axioms MarkedLatticeExtension.affineCocycle
+#check @MarkedLatticeExtension.affineShift
+#print axioms MarkedLatticeExtension.affineShift
+#check @MarkedLatticeExtension.affine_action_formulas
+#print axioms MarkedLatticeExtension.affine_action_formulas
+#check @MarkedLatticeExtension.finite_affine_iterate
+#print axioms MarkedLatticeExtension.finite_affine_iterate
+#check @MarkedLatticeExtension.latticeInclusion_injective
+#print axioms MarkedLatticeExtension.latticeInclusion_injective
+#check @MarkedLatticeExtension.realMap_tmul
+#print axioms MarkedLatticeExtension.realMap_tmul
+#check @MarkedLatticeExtension.realEquiv_tmul
+#print axioms MarkedLatticeExtension.realEquiv_tmul
+#check @MarkedLatticeExtension.affineShift_def
+#print axioms MarkedLatticeExtension.affineShift_def
+#check @MarkedLatticeExtension.Deck
+#print axioms MarkedLatticeExtension.Deck
+#check @MarkedLatticeExtension.deckGroup
+#print axioms MarkedLatticeExtension.deckGroup
+#check @MarkedLatticeExtension.deckProjection
+#print axioms MarkedLatticeExtension.deckProjection
+#check @MarkedLatticeExtension.translation
+#print axioms MarkedLatticeExtension.translation
+#check @MarkedLatticeExtension.finiteLift
+#print axioms MarkedLatticeExtension.finiteLift
+#check @MarkedLatticeExtension.deckExtension
+#print axioms MarkedLatticeExtension.deckExtension
+#check @MarkedLatticeExtension.deck_coordinate_laws
+#print axioms MarkedLatticeExtension.deck_coordinate_laws
+#check @MarkedLatticeExtension.deck_conjugation
+#print axioms MarkedLatticeExtension.deck_conjugation
+#check @MarkedLatticeExtension.finiteLift_coordinates
+#print axioms MarkedLatticeExtension.finiteLift_coordinates
+#check @MarkedLatticeExtension.translation_coordinates
+#print axioms MarkedLatticeExtension.translation_coordinates
+#check @MarkedLatticeExtension.deckProjection_apply
+#print axioms MarkedLatticeExtension.deckProjection_apply
+#check @MarkedLatticeExtension.deckExtension_maps
+#print axioms MarkedLatticeExtension.deckExtension_maps
+#check @MarkedLatticeExtension.deckRelators
+#print axioms MarkedLatticeExtension.deckRelators
+#check @MarkedLatticeExtension.deckPresentation
+#print axioms MarkedLatticeExtension.deckPresentation
+#check @MarkedLatticeExtension.deckPresentation_generators
+#print axioms MarkedLatticeExtension.deckPresentation_generators
+#check @MarkedLatticeExtension.deck_power
+#print axioms MarkedLatticeExtension.deck_power
+#check @MarkedLatticeExtension.liftedReducedWord
+#print axioms MarkedLatticeExtension.liftedReducedWord
+#check @MarkedLatticeExtension.deck_normal_form
+#print axioms MarkedLatticeExtension.deck_normal_form
+#check @MarkedLatticeExtension.basisTranslationWord
+#print axioms MarkedLatticeExtension.basisTranslationWord
+#check @MarkedLatticeExtension.finiteDeckRelators
+#print axioms MarkedLatticeExtension.finiteDeckRelators
+#check @MarkedLatticeExtension.finiteDeckPresentation
+#print axioms MarkedLatticeExtension.finiteDeckPresentation
+#check @MarkedLatticeExtension.finiteDeckPresentation_generators
+#print axioms MarkedLatticeExtension.finiteDeckPresentation_generators
+#check @MarkedLatticeExtension.deckRealization
+#print axioms MarkedLatticeExtension.deckRealization
+#check @MarkedLatticeExtension.deckRealization_apply
+#print axioms MarkedLatticeExtension.deckRealization_apply
+#check @MarkedLatticeExtension.deckRealization_faithful
+#print axioms MarkedLatticeExtension.deckRealization_faithful
+#check @MarkedLatticeExtension.deckRealization_range
+#print axioms MarkedLatticeExtension.deckRealization_range
+#check @MarkedLatticeExtension.fibre_only_counterexample
+#print axioms MarkedLatticeExtension.fibre_only_counterexample
+#check @MarkedLatticeExtension.norm_change
+#print axioms MarkedLatticeExtension.norm_change
+#check @MarkedLatticeExtension.finite_lift_change
+#print axioms MarkedLatticeExtension.finite_lift_change

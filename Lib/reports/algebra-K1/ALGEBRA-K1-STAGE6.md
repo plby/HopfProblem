@@ -87,4 +87,41 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.RepresentationTheory.CyclicFreeProduct` → `Build completed successfully (2416 jobs).`
 - axioms: 16 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B04 commit (hash recorded in the next boundary's entry).
+- commit: `9b6de8e6`.
+
+### B05 — N16–N20, `Lib/GroupTheory/AffineLatticeExtension/Basic.lean`
+
+- header `module` / `public import` / `@[expose] public noncomputable section` (the recorded seven imports
+  exactly); registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as recorded (`deckProjection` `toFun x := x.base`; `deckExtension`
+  `inl := translation D`, `rightHom := deckProjection D`). `latticeAction` and `affineTorusAction`
+  are `Monoid.CoprodI.lift` of `cyclicLift`; `torusLinearAction` is the induced torus automorphism
+  (`QuotientAddGroup.congr` of `realEquiv`) composed with `latticeAction`. `deckPresentation` is
+  `MulEquiv.ofBijective` of `PresentedGroup.toGroup` (injective because the translations form a
+  normal subgroup whose quotient receives the free product); `finiteDeckPresentation` composes
+  `deckPresentation` with an explicit isomorphism of the two presented groups.
+  `deckRealization` is `MulAction.toPermHom` of the action `(g,c)·(h,x) = (gh, A_g x + c)`.
+- `affineShift` is placed before `affineTorusAction`, and `deck_power`, `liftedReducedWord`,
+  `deck_normal_form` before `deckPresentation` (which use them); otherwise record order.
+- public helpers (Lean details): `realEquiv_apply_tmul`, `realEquiv_latticeInclusion`,
+  `realEquiv_mul_apply`, `realEquiv_one_apply`, `range_map_realEquiv`, `torusAut`, `torusAut_mk`,
+  `torusMk_surjective`, `torusAutHom`, `realMap_apply_tmul`, `latticeInclusion_apply`,
+  `torusMk_latticeInclusion`, `of_eq_cyclicGenerator_pow`, `cyclicFreeProduct_induction`,
+  `affineGenerator` (+`_apply`, `_pow_mk`, `_pow_order`), `realEquiv_affineShift`,
+  `latticeAction_generator`, `affineTorusAction_generator`, `torusLinearAction_mk`,
+  `affineTorusAction_apply`, `affineCocycle_mul`, `affineCocycle_one`, `affineCocycle_inv`,
+  `deck_ext`, `realAction_mul_apply`, `realAction_one_apply`, `realAction_latticeInclusion`,
+  `realAction_generator`, `finiteLift_pow`, `liftedReducedWord_base`, `deck_translation_of_base`,
+  `deck_normal_form_exists`, `deckGenerators`, `deckGenerators_relators`, `deckLift`,
+  `presentedTranslation`, `presented_conjugation`, `presented_power`, the instance
+  `presentedTranslation_range_normal`, `presentedBase`, `presentedBase_comp`,
+  `deckLift_translation`, `deckLift_injective`, `deckLift_surjective`,
+  `hom_basisTranslationWord`, `ofFn_hom_zpow`, `ofFn_zpow_add`, `ofFn_zpow_single`,
+  `finite_relator_one`, `finite_commute`, `finite_conjugation`, `finite_power`,
+  `finiteTranslation` (+`_apply`, `_conjugation`), `presented_basisTranslation`, `finiteToDeck`,
+  `deckToFinite`, `finiteDeckEquiv`, `deckMulAction`.
+- outputs: the 49 names of ledger §3 B05, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.GroupTheory.AffineLatticeExtension.Basic` → `Build completed successfully (2626 jobs).`
+- axioms: 49 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B05 commit (hash recorded in the next boundary's entry).

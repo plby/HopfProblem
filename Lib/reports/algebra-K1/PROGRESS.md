@@ -8,10 +8,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B01 (N01–N05) `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` — `9e341e40`.
 - B02 (N06–N08) `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean` — `9919fc8a`.
 - B03 (N09–N12) `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean` — `ef90736c`.
-- B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean` — the commit that adds this line.
+- B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean` — `9b6de8e6`.
+- B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean` — the commit that adds this line.
 
 ## Next
-- B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean`.
+- B06 (N21–N25) `Lib/GroupTheory/AffineLatticeExtension/Classification.lean`.
 
 ## Blocked / returns
 - none.
@@ -22,3 +23,6 @@ universe and variable lines per node), supply proofs, register the module in `Li
 (resp. `Center.lean`), append `#check @`/`#print axioms` probes of the §3 output list to
 `Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`), `lake.sh build <module>`,
 `#print axioms` of all outputs, commit, update this file and the receipt.
+Scratch tools (not committed) in `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
+(extracted signatures), `out_Bxx.txt` (§3 output lists), `check_sig.py Nxx,… file` (containment
+check), `register.py Bxx module lib|center`, `axcheck.sh Bxx`, `finish.py`, `commit.sh`.

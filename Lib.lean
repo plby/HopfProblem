@@ -860,6 +860,7 @@ import Lib.Algebra.MarkedLatticeExtensions.Basic
 import Lib.Algebra.MarkedLatticeExtensions.Gauge
 import Lib.Algebra.MarkedLatticeExtensions.Normalization
 import Lib.RepresentationTheory.CyclicFreeProduct
+import Lib.GroupTheory.AffineLatticeExtension.Basic
 
 /-!
 # Reusable V10 Section 6 library
