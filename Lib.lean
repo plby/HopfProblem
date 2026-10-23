@@ -855,6 +855,7 @@ import Lib.Geometry.Complex.Affine.ConstantAction
 import Lib.Geometry.Complex.Affine.PeriodMap
 import Lib.Geometry.Complex.Affine.Quotient
 import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
+import Lib.Geometry.Complex.Cusp.AffineGauge
 
 /-!
 # Reusable V10 Section 6 library

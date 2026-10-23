@@ -12149,3 +12149,48 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.SymplecticBasisData.form
 #check @ComplexGeometry.SymplecticBasisData.form_coordinates
 #print axioms ComplexGeometry.SymplecticBasisData.form_coordinates
+
+/-! ## `Lib.Geometry.Complex.Cusp.AffineGauge` -/
+
+#check @ComplexGeometry.affineCuspPolynomial
+#print axioms ComplexGeometry.affineCuspPolynomial
+#check @ComplexGeometry.affineCuspPolynomial_shift
+#print axioms ComplexGeometry.affineCuspPolynomial_shift
+#check @ComplexGeometry.affineCuspPolynomial_holomorphic
+#print axioms ComplexGeometry.affineCuspPolynomial_holomorphic
+#check @ComplexGeometry.affineCuspGauge_holomorphic
+#print axioms ComplexGeometry.affineCuspGauge_holomorphic
+#check @ComplexGeometry.affineCuspGauge_shift
+#print axioms ComplexGeometry.affineCuspGauge_shift
+#check @ComplexGeometry.logStripOpen
+#print axioms ComplexGeometry.logStripOpen
+#check @ComplexGeometry.LogStrip
+#print axioms ComplexGeometry.LogStrip
+#check @ComplexGeometry.logarithmicTranslation
+#print axioms ComplexGeometry.logarithmicTranslation
+#check @ComplexGeometry.logProductAtlas
+#print axioms ComplexGeometry.logProductAtlas
+#check @ComplexGeometry.logarithmicTranslation_biholomorphic
+#print axioms ComplexGeometry.logarithmicTranslation_biholomorphic
+#check @ComplexGeometry.gaugeOrbitRel
+#print axioms ComplexGeometry.gaugeOrbitRel
+#check @ComplexGeometry.GaugeOrbit
+#print axioms ComplexGeometry.GaugeOrbit
+#check @ComplexGeometry.gaugeOrbitTopology
+#print axioms ComplexGeometry.gaugeOrbitTopology
+#check @ComplexGeometry.gaugeOrbitMk
+#print axioms ComplexGeometry.gaugeOrbitMk
+#check @ComplexGeometry.gaugeOrbitAtlas
+#print axioms ComplexGeometry.gaugeOrbitAtlas
+#check @ComplexGeometry.gaugeOrbitMk_localBiholomorphic
+#print axioms ComplexGeometry.gaugeOrbitMk_localBiholomorphic
+#check @ComplexGeometry.logarithmicTranslationQuotient
+#print axioms ComplexGeometry.logarithmicTranslationQuotient
+#check @ComplexGeometry.logarithmicTranslationQuotient_mk
+#print axioms ComplexGeometry.logarithmicTranslationQuotient_mk
+#check @ComplexGeometry.logarithmicTranslationQuotient_biholomorphic
+#print axioms ComplexGeometry.logarithmicTranslationQuotient_biholomorphic
+#check @ComplexGeometry.logarithmicTranslation_lattice_unchanged
+#print axioms ComplexGeometry.logarithmicTranslation_lattice_unchanged
+#check @ComplexGeometry.affineCuspGauge_peripheral
+#print axioms ComplexGeometry.affineCuspGauge_peripheral

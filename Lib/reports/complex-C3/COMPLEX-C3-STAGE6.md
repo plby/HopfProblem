@@ -1996,3 +1996,136 @@ ComplexGeometry.piImCLM : (n : ℕ) → (Fin n → ℂ) →L[ℝ] Fin n → ℝ
 ```
 
 </details>
+
+## C3-N32 — affine cusp gauge
+
+Commit: this boundary commit (SHA recorded in the following progress update).
+
+All 21 frozen outputs are implemented:
+
+- `ComplexGeometry.affineCuspPolynomial`
+- `ComplexGeometry.affineCuspPolynomial_shift`
+- `ComplexGeometry.affineCuspPolynomial_holomorphic`
+- `ComplexGeometry.affineCuspGauge_holomorphic`
+- `ComplexGeometry.affineCuspGauge_shift`
+- `ComplexGeometry.logStripOpen`
+- `ComplexGeometry.LogStrip`
+- `ComplexGeometry.logarithmicTranslation`
+- `ComplexGeometry.logProductAtlas`
+- `ComplexGeometry.logarithmicTranslation_biholomorphic`
+- `ComplexGeometry.gaugeOrbitRel`
+- `ComplexGeometry.GaugeOrbit`
+- `ComplexGeometry.gaugeOrbitTopology`
+- `ComplexGeometry.gaugeOrbitMk`
+- `ComplexGeometry.gaugeOrbitAtlas`
+- `ComplexGeometry.gaugeOrbitMk_localBiholomorphic`
+- `ComplexGeometry.logarithmicTranslationQuotient`
+- `ComplexGeometry.logarithmicTranslationQuotient_mk`
+- `ComplexGeometry.logarithmicTranslationQuotient_biholomorphic`
+- `ComplexGeometry.logarithmicTranslation_lattice_unchanged`
+- `ComplexGeometry.affineCuspGauge_peripheral`
+
+The polynomial identity, strip translation and integer cocycle quotient are constructed with their frozen representatives. A real-width neighbourhood proves the integer action is a covering. The descended translation is biholomorphic for its induced quotient atlases, and the peripheral affine term cancels exactly. Complex differentiability on the strip gives continuous first derivatives even for an incomplete normed fibre, by embedding it into its completion. No completeness hypothesis was added.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Cusp.AffineGauge` — `Build completed successfully (8718 jobs).`
+
+Separate importing probe: `N32Axioms.lean`, exit 0. `N32 type comparison: 21 match; 0 mismatches`. All 21 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N32 extension
+
+The quoted suppliers and the current-HEAD quotient helpers are checked verbatim below, exit 0. The additional `PeriodQuotient` import uses landed inputs under ruling (f); no supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Atlas.mk : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace X] →
+          (charts : ChartedSpace E X) → IsManifold (modelWithCornersSelf ℂ E) 1 X → ComplexGeometry.Atlas E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.quotientAtlas : {E : Type u_4} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {M : Type u_1} →
+        [inst_2 : TopologicalSpace M] →
+          {Q : Type u_2} →
+            [inst_3 : TopologicalSpace Q] →
+              {G : Type u_3} →
+                [inst_4 : Group G] →
+                  [inst_5 : MulAction G M] →
+                    {q : M → Q} →
+                      (a : ComplexGeometry.Atlas E M) →
+                        IsQuotientCoveringMap q G →
+                          (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) → ComplexGeometry.Atlas E Q
+@ComplexGeometry.quotient_locally_biholomorphic : ∀ {E : Type u_4} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q]
+  {G : Type u_3} [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.quotientAtlas a hq hG).charts q ∧
+    ∀ (x : M),
+      ComplexGeometry.HolOn (ComplexGeometry.quotientAtlas a hq hG).charts a.charts
+        (↑(CoveringQuotient.localInverse hq x)) (CoveringQuotient.localInverse hq x).source
+@ComplexGeometry.quotient_hol_iff : ∀ {E : Type u_5} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_1} [inst_2 : TopologicalSpace M] {Q : Type u_2} [inst_3 : TopologicalSpace Q] {G : Type u_3}
+  [inst_4 : Group G] [inst_5 : MulAction G M] (a : ComplexGeometry.Atlas E M) {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun x => g • x) {F : Type u_6}
+  [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℂ F] {Y : Type u_4} [inst_8 : TopologicalSpace Y]
+  (b : ComplexGeometry.Atlas F Y) (f : Q → Y),
+  ComplexGeometry.Hol (ComplexGeometry.quotientAtlas a hq hG).charts b.charts f ↔
+    ComplexGeometry.Hol a.charts b.charts (f ∘ q)
+@ComplexManifold.quotient_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  {Q : Type u_3} [inst_5 : TopologicalSpace Q] {G : Type u_4} [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x => g • x) →
+    IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q
+@UniformSpace.Completion.toComplL : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    [inst : Semiring 𝕜] →
+      [inst_1 : SeminormedAddCommGroup E] →
+        [inst_2 : Module 𝕜 E] → [inst_3 : UniformContinuousConstSMul 𝕜 E] → E →L[𝕜] UniformSpace.Completion E
+UniformSpace.Completion.isUniformInducing_coe : ∀ (α : Type u_1) [inst : UniformSpace α],
+  IsUniformInducing UniformSpace.Completion.coe'
+@Topology.IsInducing.continuousOn_iff : ∀ {α : Type u_1} {β : Type u_2} {γ : Type u_3} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] [inst_2 : TopologicalSpace γ] {f : α → β} {g : β → γ},
+  Topology.IsInducing g → ∀ {s : Set α}, ContinuousOn f s ↔ ContinuousOn (g ∘ f) s
+@HasFDerivAt.comp_hasDerivWithinAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {E : Type u_3} [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace 𝕜 E] {f : 𝕜 → F} {f' : F} (x : 𝕜) {s : Set 𝕜} {l : F → E} {l' : F →L[𝕜] E},
+  HasFDerivAt l l' (f x) → HasDerivWithinAt f f' s x → HasDerivWithinAt (l ∘ f) (l' f') s x
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ContMDiffOn.comp_contMDiff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] {E' : Type u_5}
+  [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_7 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_8 : TopologicalSpace M'] {E'' : Type u_8}
+  [inst_9 : NormedAddCommGroup E''] [inst_10 : NormedSpace 𝕜 E''] {H'' : Type u_9} [inst_11 : TopologicalSpace H'']
+  {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [inst_12 : TopologicalSpace M''] [inst_13 : ChartedSpace H M]
+  [inst_14 : ChartedSpace H' M'] [inst_15 : ChartedSpace H'' M''] {f : M → M'} {n : WithTop ℕ∞} {t : Set M'}
+  {g : M' → M''}, ContMDiffOn I' I'' n g t → ContMDiff I I' n f → (∀ (x : M), f x ∈ t) → ContMDiff I I'' n (g ∘ f)
+```
+
+</details>
