@@ -883,3 +883,65 @@ theorem orientationSign_reversePair {E : Type v} [AddCommGroup E] [Module ℤ E]
 `both_orientation_signs` now uses it; probe appended to `Lib/AxiomAudit.lean`; axioms
 `[propext, Classical.choice, Quot.sound]`.  For the K4 ledger: this is the statement to quote for
 "conjugation by `D` flips `ε`".
+
+### F1 — deviation: the permutation witness for `killedWord_ne_one` (N29)
+
+Deviation from the recorded route.  Ledger N29 cites T P021 (lines 459–486) and the reduced-word
+model of the free product (`Monoid.CoprodI.Word.equiv`, `NeWord.toList_ne_nil`,
+`NeWord.singleton`, `NeWord.append`, `NeWord.prod`).  The implementation (B29, `f676f2fb`) proves
+`killedWord ≠ 1` differently: the homomorphism `CoreGroup → Equiv.Perm (Fin 4)` built from
+`cyclicHom` with `a ↦ swap 0 1 * swap 1 2 = (0 1 2)` and `b ↦ swap 0 1 * swap 1 2 * swap 2 3 =
+(0 1 2 3)` (well defined since their cube and fourth power are `1`, by `decide`) sends
+`[a, b²]` to a nonidentity permutation (`decide`); a homomorphic image different from `1` forces
+`killedWord ≠ 1`.  The statement is the recorded one; only the proof route differs, and the
+helpers (`permThree`, `permFour`, `permThree_pow`, `permFour_pow`, `permRepresentation`) are now
+`private` (F5).
+
+For the ledger: textbook amendment candidate for P021 (replacing the reduced-word paragraph,
+T lines 477–481) — "It is nontrivial because the homomorphism `C₃ ∗ C₄ → S₄`, `a ↦ (0 1 2)`,
+`b ↦ (0 1 2 3)`, sends it to a nonidentity permutation."  The N29 `dependencies` would then read
+`Equiv.Perm`, `Equiv.swap`, `Monoid.CoprodI.lift` instead of the five `NeWord`/`Word` APIs.
+
+### F7 — the integer-module diamond: bridge recipe for K4
+
+In the recorded binder context `[AddCommGroup E] [Module ℤ E]`, the frozen statements elaborate
+the integer structure of submodules and quotients through the additive group:
+`Module ℤ ↥(LinearMap.range s.P)` is `AddCommGroup.toIntModule ↥(range s.P)` (not
+`Submodule.module (range s.P)`), and `SMul ℤ (E ⧸ L)` in `Primitive L =
+NoZeroSMulDivisors ℤ (E ⧸ L)` is `ZSMul.toSMul` (not `Submodule.Quotient.instSMul L`).  The two
+structures are equal (`Module ℤ M` is a subsingleton), so every recorded statement is the
+textbook statement.  Recipe for consumers (K4 N38–N46) who hold the other structure:
+
+- a basis or `Module.Free/Finite`/`finrank` fact for `Submodule.module`: `convert c using 2;
+  exact Subsingleton.elim _ _` (used in this packet, e.g. `rank_two_nilpotent_not_rank_one` with
+  `LinearEquiv.finrank_map_eq`);
+- `Primitive` against `Submodule.Quotient.instSMul`: rewrite with `zsmul_eq_quotient_smul p :
+  (ZSMul.toSMul : SMul ℤ (E ⧸ p)) = Submodule.Quotient.instSMul p` (Integral.lean), e.g.
+  `convert h using 2; exact (zsmul_eq_quotient_smul _).symm`;
+- bases: `submoduleBasis p b` turns an `AddCommGroup.toIntModule` basis into a `Submodule.module`
+  basis (`Basis.map` along `(AddEquiv.refl p).toIntLinearEquiv`); the reverse bridge (a
+  `Submodule.module` basis, e.g. from `Submodule.nonempty_basis_of_pid`, as a basis for the
+  recorded structure) is the same two-line `Basis.map` with `modM`/`modM₂` exchanged.  It is not
+  added here (receipt-only item); K4 may add it next to `submoduleBasis` if it needs it.
+- Instance names to expect in `pp.explicit` output: `AddCommGroup.toIntModule`,
+  `Submodule.module`, `ZSMul.toSMul`, `SubNegMonoid.toZSMul`, `Submodule.Quotient.instSMul`,
+  `Submodule.Quotient.module`.  The same diamond explains why `zsmul_linearMap_apply` (F4) cannot
+  be replaced by `LinearMap.smul_apply`.
+
+### F8 — de-facto outputs behind N12/N14
+
+`triangle_identities` (N12) and `triangle_matrices` (N14) are proved by transport from the
+standard matrix pair through P007: `evaluation`, `evaluation_generators` (recorded outputs of
+N07), `map_triangle`, `matrixPair_triangle_identities`, `matrixPair_triangle_matrices` (helpers,
+Triangle.lean) and `matrixPair` (UniversalAlgebra.lean, helper; consumed by Triangle, Inverse,
+Conjugacy).  For the ledger: N12/N14 `dependencies` should list `evaluation`,
+`evaluation_generators`, `matrixPair`, `map_triangle`; `matrixPair` is a de-facto output (not in
+the 172-name N37 manifest) and belongs in the K4 handover as a helper.
+
+### Deletions (branch-only helpers, coordinator ruling)
+
+`ringHomPair`, `toLinRingHom` (F3), `pow_mod_of_pow_eq_one`, `finrank_map_equiv` (F4).  None of
+them ever landed in center/native; each is replaced by a Mathlib original or an existing packet
+declaration, and their probe lines are removed from `Lib/AxiomAudit.lean` together with those of
+the privatised names (F4/F5).  Moved within the packet: `toMatrixRingHom`,
+`toMatrixRingHom_apply`, `toMatrixRingHom_injective` (Inverse.lean → Triangle.lean, unchanged).
