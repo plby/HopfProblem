@@ -68,15 +68,39 @@ ledger §3 allows archive text that does not compile).
   Checks: C2 closure `EXIT 0`; `Unused Lib.AxiomAudit Center.Native.Complex.ClosedCenter
   Center.Proof.AxiomAudit` `EXIT 0`, axiom lines within [propext, Classical.choice, Quot.sound].
 
+- Boundary C (literal fibre quotient) — commit: see `git log` "(C2 exchange C)".
+  `fibre_translation_holomorphic`, literal `fibreTorusAtlas` (quotientAtlas of `fibreAtlas P b`
+  under `Λ`-translations, ledger body), `fibreTorusAtlas_quotient` (rfl),
+  `fibreTorus_cover_holomorphic`, `HolomorphicPeriodFamily.pair_plane` (rfl). Torus section
+  (`torusAtlas` … `lattice_chart_transition`) and `frameLattice`/`frameLattice_discrete` lost
+  `[T2Space B] [SecondCountableTopology B] [IsZLattice ℝ Λ]`; `torus_projection`,
+  `torus_fibres`, `fibre_uniformization` keep their full signatures. `fibre_uniformization`
+  reproved by covering descent (quotient equivalence of `χ = L_b`, lifts `χ`, `χ⁻¹`
+  holomorphic in the fibre chart via the frame change); `torus_fibres`: inclusion by
+  `quotient_hol_iff`, group laws through the uniformization at `frameAt P b` (so the
+  uniformization section now precedes `torus_projection`; recorded proof-route note: the
+  decomposition suggests the product covering for the sum — the uniformization route uses
+  only N08 outputs). `fibre_affine_hol` reproved by descent (`fibreLinear` + constant in the
+  fibre charts). `torusAffine_hol`, `affine_torus_holomorphic`, `affine_torus_biholomorphic`
+  lost base separation and `IsZLattice` binders. Archived compiling: `map_discreteTopology`,
+  `quotientHomeomorph`, `_add`, `_neg` (Unused TorusFamily); as text: old `fibreTorusAtlas`,
+  old proofs of `torus_fibres`, `fibre_uniformization` (Unused TorusFamily),
+  `fibre_affine_hol` (Unused AffineTorsor). Checks: C2 closure + ClosedCenter `EXIT 0`;
+  `Unused Lib.AxiomAudit Center.Proof.AxiomAudit` `EXIT 0`.
+
 ## Next
 
-- Boundary C (literal fibre quotient and generic affine descent): ledger §5 C, decomposition
-  §3.2, ledger N07/N08/N12/N19/N30 records. Archive `map_discreteTopology`,
-  `quotientHomeomorph`, `_add`, `_neg` after their transport consumers are replaced; old
-  `fibreTorusAtlas` definition and old proofs of `torus_fibres`, `fibre_uniformization`,
-  `fibre_affine_hol` as text.
-- Then D (binder cleanup, shear clause (5), anchored projections, `torus_base_change`),
-  E (alternating bridge, native closure, final checks and receipt).
+- Boundary D (binder cleanup, anchored geometry): ledger §5 D and the N04/N05/N06/N09/N10/N11/
+  N15/N16–N20/N22/N24 records (`grep -n '^### N'` in the ledger). Items: T2/SC removals
+  (periodChart_transition, normalized_frame_exists, fibreJ_smooth, constant_section_coordinates,
+  affineSection_frame_independent), complexify_* phantom E/F, properlyDiscontinuous_of_compact_
+  preimage ContinuousConstSMul, affineTranslation_* phantom W/F, shear clause (5) via mfderiv id,
+  N19 pairsAtlas_fst/snd_hol + descendedFibre_inclusion_hol, N20 affineSelfPairs_fst/snd_hol,
+  N22 torus_base_change (archive old) + pullbackTotal_fst/snd_hol, pullbackTorusHomeomorph_mk,
+  pullbackTotal_chart, pullbackTorus_biholomorphic.
+- E: Alternating (N25) + native closure + final checks/receipt. For the §4 re-run, plan: generate
+  a scratch check file from the ledger §2 signature blocks (each `by sorry` replaced by a proof
+  that applies the production constant), compile through `lake.sh env lean`, then delete.
 
 ## RETURNs
 

@@ -9,14 +9,17 @@ import Lib.Geometry.Complex.PeriodQuotient
 /-!
 # The holomorphic torus family
 
-For a lattice `Λ ⊂ V` the translations of `B × V` by `Λ` are holomorphic for the period structure,
-so the quotient `B × (V ⧸ Λ)` is a complex manifold (`torusAtlas`) for which the covering
-`(b, v) ↦ (b, [v])` is holomorphic (`torus_cover_holomorphic`). The projection to `B` is a proper
-holomorphic submersion (`torus_projection`); its fibres are compact connected complex Lie groups,
-each biholomorphic to `F ⧸ L_b Λ` through a quotient frame (`torus_fibres`,
-`fibre_uniformization`); the zero section, the inverse and the fibrewise sum are holomorphic
-(`torus_operations`). Across a change of quotient frame the lattice translations read as the
-frame change plus the coordinate of the lattice vector (`lattice_chart_transition`).
+For a discrete subgroup `Λ ⊂ V` the translations of `B × V` by `Λ` are holomorphic for the period
+structure, so the quotient `B × (V ⧸ Λ)` is a complex manifold (`torusAtlas`) for which the
+covering `(b, v) ↦ (b, [v])` is holomorphic (`torus_cover_holomorphic`); the zero section, the
+inverse and the fibrewise sum are holomorphic (`torus_operations`). The fibre torus over `b` is the
+quotient of the fibre `V` by the translations of `Λ` (`fibreTorusAtlas`, `fibreTorusAtlas_quotient`),
+which are holomorphic (`fibre_translation_holomorphic`). Every quotient frame identifies it
+biholomorphically with `F ⧸ L_b Λ` (`fibre_uniformization`). For a lattice the projection to `B`
+is a proper holomorphic submersion (`torus_projection`) whose fibres are compact connected complex
+Lie groups, holomorphically embedded (`torus_fibres`). Across a change of quotient frame the
+lattice translations read as the frame change plus the coordinate of the lattice vector
+(`lattice_chart_transition`).
 -/
 
 noncomputable section
@@ -117,38 +120,6 @@ theorem latticePair_isQuotientCoveringMap (Λ : Submodule ℤ V) [DiscreteTopolo
   fibre_isQuotientCoveringMap (f := Prod.map Λ.mkQ Λ.mkQ) _
     (prodMap_isAddQuotientCoveringMap _ _ (mkQ_isAddQuotientCoveringMap Λ)
       (mkQ_isAddQuotientCoveringMap Λ))
-
-/-- The image of a discrete subgroup under a real-linear isomorphism is discrete. -/
-theorem map_discreteTopology (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) [DiscreteTopology Λ] :
-    DiscreteTopology (Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap)) := by
-  refine DiscreteTopology.of_continuous_injective
-    (f := fun k : Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap) =>
-      (⟨χ.symm k, ?_⟩ : Λ)) ?_ ?_
-  · obtain ⟨l, hl, hk⟩ := k.2
-    rw [← hk]
-    simpa using hl
-  · exact (χ.symm.continuous.comp continuous_subtype_val).subtype_mk _
-  · intro k k' h
-    exact Subtype.ext (χ.symm.injective (congrArg Subtype.val h))
-
-/-- The homeomorphism `V ⧸ Λ ≅ F ⧸ χ Λ` induced by a real-linear isomorphism `χ`. -/
-def quotientHomeomorph (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) :
-    (V ⧸ Λ) ≃ₜ (F ⧸ Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap)) where
-  toEquiv := (Submodule.Quotient.equiv Λ _ (χ.toLinearEquiv.restrictScalars ℤ) rfl).toEquiv
-  continuous_toFun := by
-    refine (Submodule.isQuotientMap_mkQ Λ).continuous_iff.2 ?_
-    exact (Submodule.continuous_mkQ _).comp χ.continuous
-  continuous_invFun := by
-    refine (Submodule.isQuotientMap_mkQ _).continuous_iff.2 ?_
-    exact (Submodule.continuous_mkQ Λ).comp χ.symm.continuous
-
-theorem quotientHomeomorph_add (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) (x y : V ⧸ Λ) :
-    quotientHomeomorph χ Λ (x + y) = quotientHomeomorph χ Λ x + quotientHomeomorph χ Λ y :=
-  map_add (Submodule.Quotient.equiv Λ _ (χ.toLinearEquiv.restrictScalars ℤ) rfl) x y
-
-theorem quotientHomeomorph_neg (χ : V ≃L[ℝ] F) (Λ : Submodule ℤ V) (x : V ⧸ Λ) :
-    quotientHomeomorph χ Λ (-x) = -quotientHomeomorph χ Λ x :=
-  map_neg (Submodule.Quotient.equiv Λ _ (χ.toLinearEquiv.restrictScalars ℤ) rfl) x
 
 end
 
@@ -339,19 +310,19 @@ end
 /-! ### The torus family -/
 
 section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
 variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
 variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
-variable (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+variable (Λ : Submodule ℤ V) [DiscreteTopology Λ]
 include fdE fdV fdW fdF
 
 /-- The complex structure on `B × (V ⧸ Λ)`: the quotient of the period structure on `B × V` by
 the translations of `Λ`. -/
 def torusAtlas (P : HolomorphicPeriodFamily F a R) (Λ : Submodule ℤ V)
-    [DiscreteTopology Λ] [IsZLattice ℝ Λ] [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas (E × F) (B × (V ⧸ Λ)) :=
+    [DiscreteTopology Λ] [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas (E × F) (B × (V ⧸ Λ)) :=
   letI := fibreTranslation (B := B) Λ.toAddSubgroup
   quotientAtlas (vectorAtlas P) (lattice_isQuotientCoveringMap Λ)
     fun g => (constant_translation P _).1
@@ -359,19 +330,50 @@ def torusAtlas (P : HolomorphicPeriodFamily F a R) (Λ : Submodule ℤ V)
 /-- The complex structure on the fibre square `B × ((V ⧸ Λ) × (V ⧸ Λ))`: the quotient of the
 doubled period structure by the translations of `Λ × Λ`. -/
 def torusPairAtlas (P : HolomorphicPeriodFamily F a R) (Λ : Submodule ℤ V)
-    [DiscreteTopology Λ] [IsZLattice ℝ Λ] [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas (E × (F × F)) (B × ((V ⧸ Λ) × (V ⧸ Λ))) :=
+    [DiscreteTopology Λ] [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas (E × (F × F)) (B × ((V ⧸ Λ) × (V ⧸ Λ))) :=
   letI := fibreTranslation (B := B) (Λ.toAddSubgroup.prod Λ.toAddSubgroup)
   quotientAtlas (vectorAtlas P.pair) (latticePair_isQuotientCoveringMap Λ)
     fun g => (constant_translation P.pair _).1
 
-/-- The complex structure on the fibre `V ⧸ Λ` over `b`, transported from `F ⧸ L_b Λ` along the
-real isomorphism `L_b : V ≅ F` of the preferred quotient frame. -/
+/-- Translations of the fibre `V` over `b` are holomorphic for its complex structure: in the
+fibre chart they are translations of `F`. -/
+theorem fibre_translation_holomorphic (b : B) (t : V) :
+    Hol (fibreAtlas P b).charts (fibreAtlas P b).charts (fun x => t + x) := by
+  let χ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
+  intro x
+  refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts V _
+    (fibreAtlas P b).charts 1 (fun x => t + x) x (continuous_const.add continuous_id).continuousAt ?_
+  have heq : ((@chartAt F _ V _ (fibreAtlas P b).charts (t + x)) ∘ (fun x => t + x) ∘
+      (@chartAt F _ V _ (fibreAtlas P b).charts x).symm) = fun w => χ t + w := by
+    funext w
+    show χ (t + χ.symm w) = χ t + w
+    rw [map_add, ContinuousLinearEquiv.apply_symm_apply]
+  rw [heq]
+  exact (contDiff_const.add contDiff_id).contDiffAt
+
+/-- The complex structure on the fibre torus `V ⧸ Λ` over `b`: the quotient of the fibre `V` by
+the translations of `Λ`. -/
 def fibreTorusAtlas (P : HolomorphicPeriodFamily F a R) (Λ : Submodule ℤ V)
-    [DiscreteTopology Λ] [IsZLattice ℝ Λ] (b : B) [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas F (V ⧸ Λ) :=
-  haveI := map_discreteTopology (frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)) Λ
-  { charts := ManifoldAtlasTransport.chartedSpace (H := F)
-      (quotientHomeomorph (frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)) Λ).symm
-    manifold := ManifoldAtlasTransport.isManifold 𝓘(ℂ, F) 1 _ }
+    [DiscreteTopology Λ] (b : B) [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] : Atlas F (V ⧸ Λ) :=
+  quotientAtlas (fibreAtlas P b)
+    (IsAddQuotientCoveringMap.toMultiplicative (Λ.mkQ : V → V ⧸ Λ) Λ.toAddSubgroup (mkQ_isAddQuotientCoveringMap Λ))
+    (fun g : Multiplicative Λ.toAddSubgroup => fibre_translation_holomorphic P b (Multiplicative.toAdd g).val)
+
+/-- The charts of the fibre torus are the covering-quotient charts of the fibre. -/
+theorem fibreTorusAtlas_quotient (b : B) :
+    (fibreTorusAtlas P Λ b).charts =
+      (letI := (fibreAtlas P b).charts
+       CoveringQuotient.chartedSpace (E := F)
+         (IsAddQuotientCoveringMap.toMultiplicative (Λ.mkQ : V → V ⧸ Λ) Λ.toAddSubgroup (mkQ_isAddQuotientCoveringMap Λ))) := rfl
+
+/-- The quotient map of the fibre onto the fibre torus is holomorphic. -/
+theorem fibreTorus_cover_holomorphic (b : B) :
+    Hol (fibreAtlas P b).charts (fibreTorusAtlas P Λ b).charts (Λ.mkQ : V → V ⧸ Λ) :=
+  (quotient_locally_biholomorphic (fibreAtlas P b)
+    (IsAddQuotientCoveringMap.toMultiplicative (Λ.mkQ : V → V ⧸ Λ) Λ.toAddSubgroup
+      (mkQ_isAddQuotientCoveringMap Λ))
+    (fun g : Multiplicative Λ.toAddSubgroup =>
+      fibre_translation_holomorphic P b (Multiplicative.toAdd g).val)).1
 
 /-- The covering `(b, v) ↦ (b, [v])` is holomorphic. -/
 theorem torus_cover_holomorphic : Hol (vectorAtlas P).charts (torusAtlas P Λ).charts
@@ -454,6 +456,196 @@ theorem lattice_compactSpace (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLa
 end
 
 section
+
+/-- Two points of `B × V` are related when they lie over the same base point and differ by an
+element of `Λ`. -/
+def latticeOrbitRel {B : Type uB} {V : Type uV} [AddCommGroup V]
+    (Λ : Submodule ℤ V) : Setoid (B × V) where
+  r p q := p.1 = q.1 ∧ p.2-q.2 ∈ Λ
+  iseqv := by
+    refine ⟨fun p => ⟨rfl, by rw [sub_self]; exact Λ.zero_mem⟩, fun h => ⟨h.1.symm, ?_⟩,
+      fun h h' => ⟨h.1.trans h'.1, ?_⟩⟩
+    · rw [← neg_sub]; exact Λ.neg_mem h.2
+    · rw [← sub_add_sub_cancel]; exact Λ.add_mem h.2 h'.2
+
+/-- The quotient of `B × V` by fibrewise translations of `Λ` is `B × (V ⧸ Λ)`. -/
+def latticeOrbitHomeomorph {B : Type uB} [TopologicalSpace B]
+    {V : Type uV} [NormedAddCommGroup V] (Λ : Submodule ℤ V) :
+    Quotient (latticeOrbitRel (B := B) Λ) ≃ₜ (B × (V ⧸ Λ)) where
+  toFun := Quotient.lift (fun p : B × V => (p.1, Λ.mkQ p.2))
+    fun p q h => Prod.ext h.1 ((Submodule.Quotient.eq Λ).2 h.2)
+  invFun y := Quotient.mk _ (y.1, Function.surjInv (Submodule.mkQ_surjective Λ) y.2)
+  left_inv := by
+    intro x
+    induction x using Quotient.inductionOn with
+    | h p =>
+      refine Quotient.sound ⟨rfl, (Submodule.Quotient.eq Λ).1 ?_⟩
+      exact Function.surjInv_eq (Submodule.mkQ_surjective Λ) (Λ.mkQ p.2)
+  right_inv := by
+    intro y
+    exact Prod.ext rfl (Function.surjInv_eq (Submodule.mkQ_surjective Λ) y.2)
+  continuous_toFun := Continuous.quotient_lift
+    (continuous_fst.prodMk ((Submodule.continuous_mkQ Λ).comp continuous_snd)) _
+  continuous_invFun := by
+    refine (IsOpenQuotientMap.id.prodMap (Submodule.isOpenQuotientMap_mkQ Λ)).isQuotientMap.continuous_iff.2 ?_
+    have h : (fun y : B × (V ⧸ Λ) =>
+        (Quotient.mk _ (y.1, Function.surjInv (Submodule.mkQ_surjective Λ) y.2) :
+          Quotient (latticeOrbitRel (B := B) Λ))) ∘ Prod.map id Λ.mkQ =
+        Quotient.mk _ := by
+      funext p
+      refine Quotient.sound ⟨rfl, (Submodule.Quotient.eq Λ).1 ?_⟩
+      exact Function.surjInv_eq (Submodule.mkQ_surjective Λ) (Λ.mkQ p.2)
+    rw [h]
+    exact continuous_quotient_mk'
+
+theorem latticeOrbitHomeomorph_mk {B : Type uB} [TopologicalSpace B]
+    {V : Type uV} [NormedAddCommGroup V] (Λ : Submodule ℤ V) (b : B) (v : V) :
+    latticeOrbitHomeomorph Λ (Quotient.mk _ (b,v)) = (b,Λ.mkQ v) := rfl
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+include fdE fdV fdW fdF
+variable (Λ : Submodule ℤ V) [DiscreteTopology Λ]
+
+/-- The lattice `L_b Λ ⊂ F` of a quotient frame at a point. -/
+def frameLattice (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) : Submodule ℤ F :=
+  Λ.map ((frameRealEquiv P Q b hb).toLinearEquiv.restrictScalars ℤ).toLinearMap
+
+/-- The lattice of a quotient frame is discrete: it is the image of `Λ` under a real-linear
+homeomorphism. -/
+theorem frameLattice_discrete (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) :
+    DiscreteTopology (frameLattice P Λ Q b hb) := by
+  refine DiscreteTopology.of_continuous_injective
+    (f := fun k : frameLattice P Λ Q b hb => (⟨(frameRealEquiv P Q b hb).symm k, ?_⟩ : Λ)) ?_ ?_
+  · obtain ⟨l, hl, hk⟩ := k.2
+    rw [← hk]
+    simpa using hl
+  · exact ((frameRealEquiv P Q b hb).symm.continuous.comp continuous_subtype_val).subtype_mk _
+  · intro k k' h
+    exact Subtype.ext ((frameRealEquiv P Q b hb).symm.injective (congrArg Subtype.val h))
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W}
+
+/-- The planes of the doubled family are the squares of the planes. -/
+theorem HolomorphicPeriodFamily.pair_plane (P : HolomorphicPeriodFamily F a R) (b : B) :
+    P.pair.plane b = (P.plane b).prod (P.plane b) := rfl
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+variable (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+include fdE fdV fdW fdF
+
+/-- Every quotient frame identifies the fibre torus biholomorphically with `F ⧸ L_b Λ`: the
+real isomorphism `χ = L_b` descends to the quotients, and it and its inverse are holomorphic
+because their lifts `χ` and `χ⁻¹` are (in the fibre chart `χ` reads as a frame change). -/
+theorem fibre_uniformization (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) :
+    letI := frameLattice_discrete P Λ Q b hb
+    ∃ e : (V ⧸ Λ) ≃ₜ (F ⧸ frameLattice P Λ Q b hb),
+      Bihol (fibreTorusAtlas P Λ b).charts (DiscreteQuotient.chartedSpace (frameLattice P Λ Q b hb)) e ∧
+      ∀ x, e (Λ.mkQ x) = (frameLattice P Λ Q b hb).mkQ (Q.matrix b (R.embed x)) := by
+  letI := frameLattice_discrete P Λ Q b hb
+  let χ₀ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
+  let χ := frameRealEquiv P Q b hb
+  let K := frameLattice P Λ Q b hb
+  -- the quotient equivalence induced by `χ`
+  let ε : (V ⧸ Λ) ≃ₗ[ℤ] (F ⧸ K) :=
+    Submodule.Quotient.equiv Λ K (χ.toLinearEquiv.restrictScalars ℤ) rfl
+  let e : (V ⧸ Λ) ≃ₜ (F ⧸ K) :=
+    { toEquiv := ε.toEquiv
+      continuous_toFun := by
+        refine (Submodule.isQuotientMap_mkQ Λ).continuous_iff.2 ?_
+        exact (Submodule.continuous_mkQ K).comp χ.continuous
+      continuous_invFun := by
+        refine (Submodule.isQuotientMap_mkQ K).continuous_iff.2 ?_
+        exact (Submodule.continuous_mkQ Λ).comp χ.symm.continuous }
+  have he : ∀ x, e (Λ.mkQ x) = K.mkQ (χ x) := fun x => rfl
+  have hes : ∀ w, e.symm (K.mkQ w) = Λ.mkQ (χ.symm w) := fun w => by
+    rw [Homeomorph.symm_apply_eq, he, ContinuousLinearEquiv.apply_symm_apply]
+  -- in the fibre chart `χ₀`, the map `χ` is the frame change
+  let C := frameChange P (frameAt P b) Q b ⟨mem_frameAt_domain P b, hb⟩
+  have hC : ∀ w, χ (χ₀.symm w) = C w := by
+    intro w
+    have h₁ := χ₀.apply_symm_apply w
+    have h₂ : χ₀ (χ₀.symm w) = (frameAt P b).matrix b (R.embed (χ₀.symm w)) :=
+      frameRealEquiv_apply P (frameAt P b) b (mem_frameAt_domain P b) _
+    have h₃ : χ (χ₀.symm w) = Q.matrix b (R.embed (χ₀.symm w)) :=
+      frameRealEquiv_apply P Q b hb _
+    rw [h₃, ← frameChange_apply P (frameAt P b) Q b ⟨mem_frameAt_domain P b, hb⟩, ← h₂, h₁]
+  have hCs : ∀ w, χ₀ (χ.symm w) = C.symm w := by
+    intro w
+    rw [ContinuousLinearEquiv.eq_symm_apply, ← hC, ContinuousLinearEquiv.symm_apply_apply,
+      ContinuousLinearEquiv.apply_symm_apply]
+  have hχ : Hol (fibreAtlas P b).charts (chartedSpaceSelf F) χ := by
+    intro x
+    refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts F _
+      (chartedSpaceSelf F) 1 χ x χ.continuous.continuousAt ?_
+    have heq : ((@chartAt F _ F _ (chartedSpaceSelf F) (χ x)) ∘ χ ∘
+        (@chartAt F _ V _ (fibreAtlas P b).charts x).symm) = C := by
+      funext w
+      exact hC w
+    rw [heq]
+    exact C.contDiff.contDiffAt
+  have hχs : Hol (chartedSpaceSelf F) (fibreAtlas P b).charts χ.symm := by
+    intro y
+    refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ F _ (chartedSpaceSelf F) V _
+      (fibreAtlas P b).charts 1 χ.symm y χ.symm.continuous.continuousAt ?_
+    have heq : ((@chartAt F _ V _ (fibreAtlas P b).charts (χ.symm y)) ∘ χ.symm ∘
+        (@chartAt F _ F _ (chartedSpaceSelf F) y).symm) = C.symm := by
+      funext w
+      exact hCs w
+    rw [heq]
+    exact C.symm.contDiff.contDiffAt
+  have hq := IsAddQuotientCoveringMap.toMultiplicative (Λ.mkQ : V → V ⧸ Λ) Λ.toAddSubgroup
+    (mkQ_isAddQuotientCoveringMap Λ)
+  have hG := fun g : Multiplicative Λ.toAddSubgroup =>
+    fibre_translation_holomorphic P b (Multiplicative.toAdd g).val
+  let dq : Atlas F (F ⧸ K) := ⟨DiscreteQuotient.chartedSpace K, inferInstance⟩
+  refine ⟨e, ⟨?_, ?_⟩, fun x => ?_⟩
+  · refine (quotient_hol_iff (fibreAtlas P b) hq hG dq e).2 ?_
+    let _f := (fibreAtlas P b).charts
+    have h₁ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (K.mkQ ∘ χ) :=
+      (DiscreteQuotient.contMDiff_mkQ K 1).comp (hχ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 χ)
+    show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (e ∘ Λ.mkQ)
+    convert h₁ using 1
+    funext x
+    exact he x
+  · let _t := (fibreTorusAtlas P Λ b).charts
+    refine DiscreteQuotient.contMDiff_of_comp_mkQ K 𝓘(ℂ, F) 1 ?_
+    have h₁ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 ((Λ.mkQ : V → V ⧸ Λ) ∘ χ.symm) := by
+      let _f := (fibreAtlas P b).charts
+      exact (fibreTorus_cover_holomorphic P Λ b : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 _).comp
+        (hχs : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 χ.symm)
+    convert h₁ using 1
+    funext w
+    exact hes w
+  · show K.mkQ (χ x) = _
+    rw [frameRealEquiv_apply]
+
+end
+
+section
 variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
@@ -518,207 +710,57 @@ theorem torus_projection : Hol (torusAtlas P Λ).charts a.charts Prod.fst ∧
       exact (chartAt E r.1).right_inv hz₁.1
 
 /-- The fibres of the torus family are compact connected complex Lie groups, holomorphically
-embedded. -/
+embedded: the inclusion lifts to the holomorphic fibre inclusion of the vector family, and the
+group operations correspond to those of `F ⧸ L_b Λ` under the uniformization. -/
 theorem torus_fibres (b : B) : CompactSpace (V ⧸ Λ) ∧ ConnectedSpace (V ⧸ Λ) ∧
     (letI := (fibreTorusAtlas P Λ b).charts; LieAddGroup 𝓘(ℂ, F) 1 (V ⧸ Λ)) ∧
     Hol (fibreTorusAtlas P Λ b).charts (torusAtlas P Λ).charts (fun x => (b,x)) := by
-  let χ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
-  let K := Λ.map ((χ.toLinearEquiv.restrictScalars ℤ).toLinearMap)
-  haveI : DiscreteTopology K := map_discreteTopology χ Λ
-  let h : (F ⧸ K) ≃ₜ (V ⧸ Λ) := (quotientHomeomorph χ Λ).symm
-  have hcharts : (fibreTorusAtlas P Λ b).charts =
-      ManifoldAtlasTransport.chartedSpace (H := F) h := rfl
-  let _f := (fibreTorusAtlas P Λ b).charts
-  have _jf := (fibreTorusAtlas P Λ b).manifold
-  obtain ⟨D, hD⟩ := ComplexManifold.transport_biholomorph (E := F) (M := F ⧸ K) h
-  have hDs : ∀ x, D.symm x = quotientHomeomorph χ Λ x := fun x => by
-    rw [← Diffeomorph.coe_toHomeomorph_symm, hD]
-    rfl
-  have hDa : ∀ x, D x = h x := fun x => by
-    rw [← Diffeomorph.coe_toHomeomorph, hD]
+  have hq := IsAddQuotientCoveringMap.toMultiplicative (Λ.mkQ : V → V ⧸ Λ) Λ.toAddSubgroup
+    (mkQ_isAddQuotientCoveringMap Λ)
+  have hG := fun g : Multiplicative Λ.toAddSubgroup =>
+    fibre_translation_holomorphic P b (Multiplicative.toAdd g).val
   refine ⟨lattice_compactSpace Λ,
     (Submodule.mkQ_surjective Λ).connectedSpace (Submodule.continuous_mkQ Λ), ?_, ?_⟩
-  · refine { _jf with contMDiff_add := ?_, contMDiff_neg := ?_ }
-    · have hadd : (fun p : (V ⧸ Λ) × (V ⧸ Λ) => p.1 + p.2) =
-          D ∘ (fun p : (F ⧸ K) × (F ⧸ K) => p.1 + p.2) ∘ Prod.map D.symm D.symm := by
+  · haveI := frameLattice_discrete P Λ (frameAt P b) b (mem_frameAt_domain P b)
+    obtain ⟨e, ⟨he₁, he₂⟩, hmk⟩ :=
+      fibre_uniformization P Λ (frameAt P b) b (mem_frameAt_domain P b)
+    let K := frameLattice P Λ (frameAt P b) b (mem_frameAt_domain P b)
+    have hadd : ∀ x y, e (x + y) = e x + e y := by
+      intro x y
+      obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective Λ x
+      obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective Λ y
+      rw [← map_add, hmk, hmk, hmk, map_add, map_add, map_add]
+    have hneg : ∀ x, e (-x) = -e x := by
+      intro x
+      obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective Λ x
+      rw [← map_neg, hmk, hmk, map_neg, map_neg, map_neg]
+    let _f := (fibreTorusAtlas P Λ b).charts
+    have _jf := (fibreTorusAtlas P Λ b).manifold
+    have he : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 e := he₁
+    have hes : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 e.symm := he₂
+    refine { _jf with contMDiff_add := ?_, contMDiff_neg := ?_ }
+    · have hfun : (fun p : (V ⧸ Λ) × (V ⧸ Λ) => p.1 + p.2) =
+          e.symm ∘ (fun p : (F ⧸ K) × (F ⧸ K) => p.1 + p.2) ∘ Prod.map e e := by
         funext p
-        show p.1 + p.2 = D (D.symm p.1 + D.symm p.2)
-        rw [hDs, hDs, ← quotientHomeomorph_add, hDa]
-        exact ((quotientHomeomorph χ Λ).symm_apply_apply _).symm
-      rw [hadd]
-      exact D.contMDiff.comp (contMDiff_add (𝓘(ℂ, F)) 1 |>.comp
-        (D.symm.contMDiff.prodMap D.symm.contMDiff))
-    · have hneg : (fun x : V ⧸ Λ => -x) = D ∘ (fun x : F ⧸ K => -x) ∘ D.symm := by
+        show p.1 + p.2 = e.symm (e p.1 + e p.2)
+        rw [← hadd, Homeomorph.symm_apply_apply]
+      rw [hfun]
+      exact hes.comp ((contMDiff_add 𝓘(ℂ, F) 1).comp (he.prodMap he))
+    · have hfun : (fun x : V ⧸ Λ => -x) = e.symm ∘ (fun x : F ⧸ K => -x) ∘ e := by
         funext x
-        show -x = D (-D.symm x)
-        rw [hDs, ← quotientHomeomorph_neg, hDa]
-        exact ((quotientHomeomorph χ Λ).symm_apply_apply _).symm
-      rw [hneg]
-      exact D.contMDiff.comp ((contMDiff_neg (𝓘(ℂ, F)) 1).comp D.symm.contMDiff)
-  · have hcov := torus_cover_holomorphic P Λ
+        show -x = e.symm (-e x)
+        rw [← hneg, Homeomorph.symm_apply_apply]
+      rw [hfun]
+      exact hes.comp ((contMDiff_neg 𝓘(ℂ, F) 1).comp he)
+  · refine (quotient_hol_iff (fibreAtlas P b) hq hG (torusAtlas P Λ) _).2 ?_
+    have hcov := torus_cover_holomorphic P Λ
     have hι := (vector_sections_fibres P).2 b
     let _c := (vectorAtlas P).charts
     let _t := (torusAtlas P Λ).charts
     let _fa := (fibreAtlas P b).charts
-    have _jfa := (fibreAtlas P b).manifold
-    have hχ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (chartAt F (0 : V)).symm := by
-      have h₀ := contMDiffOn_symm_of_mem_maximalAtlas
-        (StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 𝓘(ℂ, F)) (0 : V))
-      exact contMDiffOn_univ.1 h₀
-    have hlift : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E × F) 1
-        ((fun p : B × V => (p.1, Λ.mkQ p.2)) ∘ (fun x : V => (b, x)) ∘ (chartAt F (0 : V)).symm) :=
-      hcov.comp (hι.comp hχ)
-    have hD' : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E × F) 1 ((fun x : V ⧸ Λ => (b, x)) ∘ D) := by
-      refine DiscreteQuotient.contMDiff_of_comp_mkQ K 𝓘(ℂ, E × F) 1 ?_
-      convert hlift using 1
-      funext w
-      simp only [Function.comp_apply, hDa]
-      rfl
-    have hfin := hD'.comp D.symm.contMDiff
-    show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E × F) 1 (fun x : V ⧸ Λ => (b, x))
-    convert hfin using 1
-    funext x
-    simp only [Function.comp_apply, Diffeomorph.apply_symm_apply]
-
-end
-
-section
-
-/-- Two points of `B × V` are related when they lie over the same base point and differ by an
-element of `Λ`. -/
-def latticeOrbitRel {B : Type uB} {V : Type uV} [AddCommGroup V]
-    (Λ : Submodule ℤ V) : Setoid (B × V) where
-  r p q := p.1 = q.1 ∧ p.2-q.2 ∈ Λ
-  iseqv := by
-    refine ⟨fun p => ⟨rfl, by rw [sub_self]; exact Λ.zero_mem⟩, fun h => ⟨h.1.symm, ?_⟩,
-      fun h h' => ⟨h.1.trans h'.1, ?_⟩⟩
-    · rw [← neg_sub]; exact Λ.neg_mem h.2
-    · rw [← sub_add_sub_cancel]; exact Λ.add_mem h.2 h'.2
-
-/-- The quotient of `B × V` by fibrewise translations of `Λ` is `B × (V ⧸ Λ)`. -/
-def latticeOrbitHomeomorph {B : Type uB} [TopologicalSpace B]
-    {V : Type uV} [NormedAddCommGroup V] (Λ : Submodule ℤ V) :
-    Quotient (latticeOrbitRel (B := B) Λ) ≃ₜ (B × (V ⧸ Λ)) where
-  toFun := Quotient.lift (fun p : B × V => (p.1, Λ.mkQ p.2))
-    fun p q h => Prod.ext h.1 ((Submodule.Quotient.eq Λ).2 h.2)
-  invFun y := Quotient.mk _ (y.1, Function.surjInv (Submodule.mkQ_surjective Λ) y.2)
-  left_inv := by
-    intro x
-    induction x using Quotient.inductionOn with
-    | h p =>
-      refine Quotient.sound ⟨rfl, (Submodule.Quotient.eq Λ).1 ?_⟩
-      exact Function.surjInv_eq (Submodule.mkQ_surjective Λ) (Λ.mkQ p.2)
-  right_inv := by
-    intro y
-    exact Prod.ext rfl (Function.surjInv_eq (Submodule.mkQ_surjective Λ) y.2)
-  continuous_toFun := Continuous.quotient_lift
-    (continuous_fst.prodMk ((Submodule.continuous_mkQ Λ).comp continuous_snd)) _
-  continuous_invFun := by
-    refine (IsOpenQuotientMap.id.prodMap (Submodule.isOpenQuotientMap_mkQ Λ)).isQuotientMap.continuous_iff.2 ?_
-    have h : (fun y : B × (V ⧸ Λ) =>
-        (Quotient.mk _ (y.1, Function.surjInv (Submodule.mkQ_surjective Λ) y.2) :
-          Quotient (latticeOrbitRel (B := B) Λ))) ∘ Prod.map id Λ.mkQ =
-        Quotient.mk _ := by
-      funext p
-      refine Quotient.sound ⟨rfl, (Submodule.Quotient.eq Λ).1 ?_⟩
-      exact Function.surjInv_eq (Submodule.mkQ_surjective Λ) (Λ.mkQ p.2)
-    rw [h]
-    exact continuous_quotient_mk'
-
-theorem latticeOrbitHomeomorph_mk {B : Type uB} [TopologicalSpace B]
-    {V : Type uV} [NormedAddCommGroup V] (Λ : Submodule ℤ V) (b : B) (v : V) :
-    latticeOrbitHomeomorph Λ (Quotient.mk _ (b,v)) = (b,Λ.mkQ v) := rfl
-
-end
-
-section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
-variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
-variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
-variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
-variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
-variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
-include fdE fdV fdW fdF
-variable (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
-
-/-- The lattice `L_b Λ ⊂ F` of a quotient frame at a point. -/
-def frameLattice (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) : Submodule ℤ F :=
-  Λ.map ((frameRealEquiv P Q b hb).toLinearEquiv.restrictScalars ℤ).toLinearMap
-
-/-- The lattice of a quotient frame is discrete. -/
-theorem frameLattice_discrete (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) :
-    DiscreteTopology (frameLattice P Λ Q b hb) :=
-  map_discreteTopology (frameRealEquiv P Q b hb) Λ
-
-/-- Every quotient frame identifies the fibre torus biholomorphically with `F ⧸ L_b Λ`. -/
-theorem fibre_uniformization (Q : QuotientFrame P) (b : B) (hb : b ∈ Q.domain) :
-    letI := frameLattice_discrete P Λ Q b hb
-    ∃ e : (V ⧸ Λ) ≃ₜ (F ⧸ frameLattice P Λ Q b hb),
-      Bihol (fibreTorusAtlas P Λ b).charts (DiscreteQuotient.chartedSpace (frameLattice P Λ Q b hb)) e ∧
-      ∀ x, e (Λ.mkQ x) = (frameLattice P Λ Q b hb).mkQ (Q.matrix b (R.embed x)) := by
-  letI := frameLattice_discrete P Λ Q b hb
-  let χ₀ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
-  let χ := frameRealEquiv P Q b hb
-  let K₀ := Λ.map ((χ₀.toLinearEquiv.restrictScalars ℤ).toLinearMap)
-  let K := frameLattice P Λ Q b hb
-  haveI : DiscreteTopology K₀ := map_discreteTopology χ₀ Λ
-  let h₀ : (F ⧸ K₀) ≃ₜ (V ⧸ Λ) := (quotientHomeomorph χ₀ Λ).symm
-  let e : (V ⧸ Λ) ≃ₜ (F ⧸ K) := quotientHomeomorph χ Λ
-  let _f := (fibreTorusAtlas P Λ b).charts
-  obtain ⟨D, hD⟩ := ComplexManifold.transport_biholomorph (E := F) (M := F ⧸ K₀) h₀
-  have hDa : ∀ x, D x = h₀ x := fun x => by rw [← Diffeomorph.coe_toHomeomorph, hD]
-  have hDs : ∀ x, D.symm x = quotientHomeomorph χ₀ Λ x := fun x => by
-    rw [← Diffeomorph.coe_toHomeomorph_symm, hD]
-    rfl
-  let C := frameChange P (frameAt P b) Q b ⟨mem_frameAt_domain P b, hb⟩
-  have hC : ∀ w, χ (χ₀.symm w) = C w := by
-    intro w
-    have h₁ := χ₀.apply_symm_apply w
-    have h₂ : χ₀ (χ₀.symm w) = (frameAt P b).matrix b (R.embed (χ₀.symm w)) :=
-      frameRealEquiv_apply P (frameAt P b) b (mem_frameAt_domain P b) _
-    have h₃ : χ (χ₀.symm w) = Q.matrix b (R.embed (χ₀.symm w)) :=
-      frameRealEquiv_apply P Q b hb _
-    rw [h₃, ← frameChange_apply P (frameAt P b) Q b ⟨mem_frameAt_domain P b, hb⟩, ← h₂, h₁]
-  have hCs : ∀ w, χ₀ (χ.symm w) = C.symm w := by
-    intro w
-    rw [ContinuousLinearEquiv.eq_symm_apply, ← hC, ContinuousLinearEquiv.symm_apply_apply,
-      ContinuousLinearEquiv.apply_symm_apply]
-  refine ⟨e, ⟨?_, ?_⟩, fun x => ?_⟩
-  · have h₁ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (e ∘ D) := by
-      refine DiscreteQuotient.contMDiff_of_comp_mkQ K₀ 𝓘(ℂ, F) 1 ?_
-      have h₂ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (K.mkQ ∘ C) :=
-        (DiscreteQuotient.contMDiff_mkQ K 1).comp C.contDiff.contMDiff
-      convert h₂ using 1
-      funext w
-      simp only [Function.comp_apply, hDa]
-      show K.mkQ (χ (χ₀.symm w)) = K.mkQ (C w)
-      rw [hC]
-    have h₃ := h₁.comp D.symm.contMDiff
-    have hfun : (e : V ⧸ Λ → F ⧸ K) = (e ∘ D) ∘ D.symm := by
-      funext x
-      simp only [Function.comp_apply, Diffeomorph.apply_symm_apply]
-    show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 e
-    rw [hfun]
-    exact h₃
-  · have h₁ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (D.symm ∘ e.symm) := by
-      refine DiscreteQuotient.contMDiff_of_comp_mkQ K 𝓘(ℂ, F) 1 ?_
-      have h₂ : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 (K₀.mkQ ∘ C.symm) :=
-        (DiscreteQuotient.contMDiff_mkQ K₀ 1).comp C.symm.contDiff.contMDiff
-      convert h₂ using 1
-      funext w
-      simp only [Function.comp_apply, hDs]
-      show K₀.mkQ (χ₀ (χ.symm w)) = K₀.mkQ (C.symm w)
-      rw [hCs]
-    have h₃ := D.contMDiff.comp h₁
-    have hfun : (e.symm : F ⧸ K → V ⧸ Λ) = D ∘ (D.symm ∘ e.symm) := by
-      funext x
-      simp only [Function.comp_apply, Diffeomorph.apply_symm_apply]
-    show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, F) 1 e.symm
-    rw [hfun]
-    exact h₃
-  · show K.mkQ (χ x) = _
-    rw [frameRealEquiv_apply]
-
+    have h : ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E × F) 1
+        ((fun p : B × V => (p.1, Λ.mkQ p.2)) ∘ (fun x : V => (b, x))) := hcov.comp hι
+    exact h
 end
 
 end ComplexGeometry

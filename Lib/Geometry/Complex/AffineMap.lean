@@ -281,10 +281,9 @@ theorem torusAffine_mk (Λ : Submodule ℤ V) (Λ' : Submodule ℤ V') (h : B �
   simp only [torusAffine, map_add]
   rfl
 
-theorem torusAffine_hol [T2Space B] [SecondCountableTopology B]
-    [T2Space B'] [SecondCountableTopology B']
-    (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
-    (Λ' : Submodule ℤ V') [DiscreteTopology Λ'] [IsZLattice ℝ Λ']
+theorem torusAffine_hol
+    (Λ : Submodule ℤ V) [DiscreteTopology Λ]
+    (Λ' : Submodule ℤ V') [DiscreteTopology Λ']
     (h : B → B') (hh : Hol a.charts a'.charts h) (A : V →L[ℝ] V')
     (hA : Covariant P P' h A) (hΛ : ∀ x ∈ Λ, A x ∈ Λ')
     (t : B → V') (ht : HolomorphicAffineSection (a := a) P' h t) :
@@ -308,10 +307,9 @@ theorem torusAffine_hol [T2Space B] [SecondCountableTopology B]
 
 /-- An affine map whose linear part preserves lattices descends to a holomorphic map of torus
 families. -/
-theorem affine_torus_holomorphic [T2Space B] [SecondCountableTopology B]
-    [T2Space B'] [SecondCountableTopology B']
-    (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
-    (Λ' : Submodule ℤ V') [DiscreteTopology Λ'] [IsZLattice ℝ Λ']
+theorem affine_torus_holomorphic
+    (Λ : Submodule ℤ V) [DiscreteTopology Λ]
+    (Λ' : Submodule ℤ V') [DiscreteTopology Λ']
     (h : B → B') (hh : Hol a.charts a'.charts h) (A : V →L[ℝ] V')
     (hA : Covariant P P' h A) (hΛ : ∀ x ∈ Λ, A x ∈ Λ')
     (t : B → V') (ht : HolomorphicAffineSection (a := a) P' h t) :
@@ -323,10 +321,9 @@ theorem affine_torus_holomorphic [T2Space B] [SecondCountableTopology B]
 
 /-- An affine biholomorphism whose linear part identifies the lattices descends to a
 biholomorphism of torus families, with explicit inverse. -/
-theorem affine_torus_biholomorphic [T2Space B] [SecondCountableTopology B]
-    [T2Space B'] [SecondCountableTopology B']
-    (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
-    (Λ' : Submodule ℤ V') [DiscreteTopology Λ'] [IsZLattice ℝ Λ']
+theorem affine_torus_biholomorphic
+    (Λ : Submodule ℤ V) [DiscreteTopology Λ]
+    (Λ' : Submodule ℤ V') [DiscreteTopology Λ']
     (h : B ≃ₜ B') (hh : Bihol a.charts a'.charts h) (A : V ≃L[ℝ] V')
     (hA : Covariant P P' h A.toContinuousLinearMap)
     (hΛ : ∀ x, x ∈ Λ ↔ A x ∈ Λ')

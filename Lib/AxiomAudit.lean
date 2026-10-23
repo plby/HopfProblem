@@ -9888,6 +9888,16 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.torusPairAtlas
 #check @ComplexGeometry.fibreTorusAtlas
 #print axioms ComplexGeometry.fibreTorusAtlas
+#check @ComplexGeometry.fibre_translation_holomorphic
+#print axioms ComplexGeometry.fibre_translation_holomorphic
+#check @ComplexGeometry.fibreTorusAtlas_quotient
+#print axioms ComplexGeometry.fibreTorusAtlas_quotient
+#check @ComplexGeometry.fibreTorus_cover_holomorphic
+#print axioms ComplexGeometry.fibreTorus_cover_holomorphic
+#check @ComplexGeometry.HolomorphicPeriodFamily.pair
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.pair
+#check @ComplexGeometry.HolomorphicPeriodFamily.pair_plane
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.pair_plane
 #check @ComplexGeometry.torus_cover_holomorphic
 #print axioms ComplexGeometry.torus_cover_holomorphic
 #check @ComplexGeometry.torus_projection
