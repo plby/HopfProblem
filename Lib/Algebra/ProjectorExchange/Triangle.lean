@@ -192,4 +192,24 @@ theorem triangle_products_coordinates {R : Type u} [CommRing R] {E : Type v}
     exact congrArg _ (Prod.ext (by dsimp only; abel) (by dsimp only; abel))
   · rw [Module.End.mul_apply, (triangle_coordinates s a b).2.1, (triangle_coordinates s _ _).1]
 
+/-- The integer powers of the unipotent `1 - P F` are `1 - k P F`. -/
+theorem peripheral_zpow {B : Type u} [Ring B] (s : Pair B) (k : ℤ) :
+    ((peripheralUnit s ^ k : Bˣ) : B) = 1 - k • coreNilpotent s := by
+  have hNN : coreNilpotent s * coreNilpotent s = 0 := by
+    rw [← pow_two, (triangle_identities s).1]
+  induction k using Int.induction_on with
+  | zero => simp
+  | succ k ih =>
+    rw [zpow_add_one, Units.val_mul, ih,
+      show ((peripheralUnit s : Bˣ) : B) = 1 - coreNilpotent s from rfl]
+    simp only [sub_mul, mul_sub, one_mul, mul_one, smul_mul_assoc, hNN, smul_zero, sub_zero,
+      add_smul, one_smul]
+    abel
+  | pred k ih =>
+    rw [zpow_sub_one, Units.val_mul, ih,
+      show (((peripheralUnit s)⁻¹ : Bˣ) : B) = 1 + coreNilpotent s from rfl]
+    simp only [sub_mul, mul_add, one_mul, mul_one, smul_mul_assoc, hNN, smul_zero,
+      sub_smul, one_smul]
+    abel
+
 end ProjectorExchange

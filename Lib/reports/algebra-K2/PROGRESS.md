@@ -24,10 +24,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B10 | N10 | B10 commit (`feat(Lib): the rank-two integral exchange basis`) |
 | B11 | N11 | B11 commit (`feat(Lib): triangle operators of a projector–exchange pair`) |
 | B12 | N12 | B12 commit (`feat(Lib): polynomial identities and units of the triangle operators`) |
+| B13 | N13 | B13 commit (`feat(Lib): integer powers of the peripheral unipotent`) |
 
 ## Next
 
-B13 (N13): `peripheral_zpow`, appended to `Lib/Algebra/ProjectorExchange/Triangle.lean`.
+B14 (N14): `exact_finite_orders`, `triangle_matrices`, appended to `Lib/Algebra/ProjectorExchange/Triangle.lean`.
 
 ## Blocked / returns
 

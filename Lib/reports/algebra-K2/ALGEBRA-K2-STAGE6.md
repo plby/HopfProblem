@@ -366,3 +366,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N12 matched (whitespace normalised)
 - axioms (outputs and helpers): 9 names; 0 none, 9 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B13 (N13) — `Lib/Algebra/ProjectorExchange/Triangle.lean`
+
+- commit: B13 commit (`feat(Lib): integer powers of the peripheral unipotent`)
+- outputs (1): `peripheral_zpow`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Triangle` — exit 0, `Build completed successfully (1902 jobs).`
+- signatures: ledger §2 records of N13 matched (whitespace normalised)
+- axioms (outputs and helpers): 1 names; 0 none, 1 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

@@ -12449,3 +12449,5 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.matrixPair_triangle_identities
 #check @ProjectorExchange.map_triangle
 #print axioms ProjectorExchange.map_triangle
+#check @ProjectorExchange.peripheral_zpow
+#print axioms ProjectorExchange.peripheral_zpow
