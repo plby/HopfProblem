@@ -275,3 +275,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - axioms: 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
 - note: helpers `ProjectorExchange.P_apply_of_mem`, `ProjectorExchange.P_F_apply_of_mem` (P fixes its range; P ∘ F kills it), axioms within the standard three
+
+### B04 (N04) — `Lib/Algebra/ProjectorExchange/Basic.lean`
+
+- commit: B04 commit (`feat(Lib): intertwiners and the commutant of a projector–exchange pair`)
+- outputs (11): `Intertwines`, `diagonalIntertwiner`, `intertwinerEquiv`, `intertwinerEquiv_symm_apply`, `diagonalIntertwiner_id`, `diagonalIntertwiner_comp`, `commutant`, `commutantEquiv`, `commutantEquiv_symm_apply`, `commutantUnitsEquiv`, `commutantUnitsEquiv_apply`
+- helpers (public, mathematics-only Lean details): `diagonalIntertwiner_exchange`, `diagonalIntertwiner_intertwines`, `Intertwines.mapsTo`, `Intertwines.eq_diagonal`, `diagonalIntertwiner_restrict`, `mem_commutant_iff`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Basic` — exit 0, `Build completed successfully (1844 jobs).`
+- signatures: ledger §2 records of N04 matched (whitespace normalised)
+- axioms (outputs and helpers): 17 names; 0 none, 17 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

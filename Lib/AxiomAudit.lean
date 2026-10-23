@@ -12254,3 +12254,37 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.P_apply_of_mem
 #check @ProjectorExchange.P_F_apply_of_mem
 #print axioms ProjectorExchange.P_F_apply_of_mem
+#check @ProjectorExchange.Intertwines
+#print axioms ProjectorExchange.Intertwines
+#check @ProjectorExchange.diagonalIntertwiner
+#print axioms ProjectorExchange.diagonalIntertwiner
+#check @ProjectorExchange.intertwinerEquiv
+#print axioms ProjectorExchange.intertwinerEquiv
+#check @ProjectorExchange.intertwinerEquiv_symm_apply
+#print axioms ProjectorExchange.intertwinerEquiv_symm_apply
+#check @ProjectorExchange.diagonalIntertwiner_id
+#print axioms ProjectorExchange.diagonalIntertwiner_id
+#check @ProjectorExchange.diagonalIntertwiner_comp
+#print axioms ProjectorExchange.diagonalIntertwiner_comp
+#check @ProjectorExchange.commutant
+#print axioms ProjectorExchange.commutant
+#check @ProjectorExchange.commutantEquiv
+#print axioms ProjectorExchange.commutantEquiv
+#check @ProjectorExchange.commutantEquiv_symm_apply
+#print axioms ProjectorExchange.commutantEquiv_symm_apply
+#check @ProjectorExchange.commutantUnitsEquiv
+#print axioms ProjectorExchange.commutantUnitsEquiv
+#check @ProjectorExchange.commutantUnitsEquiv_apply
+#print axioms ProjectorExchange.commutantUnitsEquiv_apply
+#check @ProjectorExchange.diagonalIntertwiner_exchange
+#print axioms ProjectorExchange.diagonalIntertwiner_exchange
+#check @ProjectorExchange.diagonalIntertwiner_intertwines
+#print axioms ProjectorExchange.diagonalIntertwiner_intertwines
+#check @ProjectorExchange.Intertwines.mapsTo
+#print axioms ProjectorExchange.Intertwines.mapsTo
+#check @ProjectorExchange.Intertwines.eq_diagonal
+#print axioms ProjectorExchange.Intertwines.eq_diagonal
+#check @ProjectorExchange.diagonalIntertwiner_restrict
+#print axioms ProjectorExchange.diagonalIntertwiner_restrict
+#check @ProjectorExchange.mem_commutant_iff
+#print axioms ProjectorExchange.mem_commutant_iff

@@ -169,4 +169,150 @@ theorem standardPair_apply (R : Type u) [CommRing R] (W : Type v)
     [AddCommGroup W] [Module R W] (a b : W) :
     (standardPair R W).P (a,b) = (a,0) ∧ (standardPair R W).F (a,b) = (b,a) := by exact ⟨rfl, rfl⟩
 
+/-- A linear map intertwines two pairs when it carries `P` to `P'` and `F` to `F'`. -/
+def Intertwines {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (s : Pair (Module.End R E)) (t : Pair (Module.End R E')) (h : E →ₗ[R] E') : Prop :=
+  h.comp s.P = t.P.comp h ∧ h.comp s.F = t.F.comp h
+
+/-- The diagonal map `a ⊕ a` between two pairs, read in exchange coordinates. -/
+def diagonalIntertwiner {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (s : Pair (Module.End R E)) (t : Pair (Module.End R E'))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P) : E →ₗ[R] E' :=
+  (exchangeEquiv t).toLinearMap.comp ((a.prodMap a).comp (exchangeEquiv s).symm.toLinearMap)
+
+section Intertwiners
+
+variable {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+  [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+
+/-- The diagonal map acts as `a` on both exchange coordinates. -/
+theorem diagonalIntertwiner_exchange (s : Pair (Module.End R E)) (t : Pair (Module.End R E'))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P) (u v : LinearMap.range s.P) :
+    diagonalIntertwiner s t a (exchangeEquiv s (u, v)) = exchangeEquiv t (a u, a v) := by
+  simp [diagonalIntertwiner]
+
+/-- The diagonal map intertwines the two pairs. -/
+theorem diagonalIntertwiner_intertwines (s : Pair (Module.End R E)) (t : Pair (Module.End R E'))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P) :
+    Intertwines s t (diagonalIntertwiner s t a) := by
+  constructor <;>
+  · refine LinearMap.ext fun x => ?_
+    obtain ⟨⟨u, v⟩, rfl⟩ := (exchangeEquiv s).surjective x
+    simp only [LinearMap.comp_apply, (exchange_coordinates s u v).1,
+      (exchange_coordinates s u v).2.1, diagonalIntertwiner_exchange,
+      (exchange_coordinates t (a u) (a v)).1, (exchange_coordinates t (a u) (a v)).2.1, map_zero]
+
+/-- An intertwiner carries the range of `P` into the range of `P'`. -/
+theorem Intertwines.mapsTo {s : Pair (Module.End R E)} {t : Pair (Module.End R E')}
+    {h : E →ₗ[R] E'} (hh : Intertwines s t h) :
+    ∀ x ∈ LinearMap.range s.P, h x ∈ LinearMap.range t.P := by
+  rintro _ ⟨y, rfl⟩
+  exact ⟨h y, (LinearMap.congr_fun hh.1 y).symm⟩
+
+/-- An intertwiner is the diagonal map of its restriction to the range of `P`. -/
+theorem Intertwines.eq_diagonal {s : Pair (Module.End R E)} {t : Pair (Module.End R E')}
+    {h : E →ₗ[R] E'} (hh : Intertwines s t h) :
+    diagonalIntertwiner s t (h.restrict hh.mapsTo) = h := by
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨⟨u, v⟩, rfl⟩ := (exchangeEquiv s).surjective x
+  rw [diagonalIntertwiner_exchange, exchangeEquiv_apply, exchangeEquiv_apply, map_add,
+    LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply,
+    ← LinearMap.comp_apply h s.F, hh.2, LinearMap.comp_apply]
+
+/-- The restriction of the diagonal map to the range of `P` is the given map. -/
+theorem diagonalIntertwiner_restrict (s : Pair (Module.End R E)) (t : Pair (Module.End R E'))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P) :
+    (diagonalIntertwiner s t a).restrict (diagonalIntertwiner_intertwines s t a).mapsTo = a := by
+  refine LinearMap.ext fun u => Subtype.ext ?_
+  have hu : exchangeEquiv s (u, 0) = (u : E) := by simp [exchangeEquiv_apply]
+  rw [LinearMap.coe_restrict_apply, ← hu, diagonalIntertwiner_exchange, map_zero,
+    exchangeEquiv_apply]
+  simp
+
+end Intertwiners
+
+/-- Intertwiners of two pairs correspond to linear maps between the ranges of the idempotents. -/
+def intertwinerEquiv {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (s : Pair (Module.End R E)) (t : Pair (Module.End R E')) :
+    {h : E →ₗ[R] E' // Intertwines s t h} ≃
+      (LinearMap.range s.P →ₗ[R] LinearMap.range t.P) where
+  toFun h := h.1.restrict h.2.mapsTo
+  invFun a := ⟨diagonalIntertwiner s t a, diagonalIntertwiner_intertwines s t a⟩
+  left_inv h := Subtype.ext h.2.eq_diagonal
+  right_inv a := diagonalIntertwiner_restrict s t a
+
+theorem intertwinerEquiv_symm_apply {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (s : Pair (Module.End R E)) (t : Pair (Module.End R E'))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P) :
+    ((intertwinerEquiv s t).symm a).val = diagonalIntertwiner s t a := rfl
+
+theorem diagonalIntertwiner_id {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    diagonalIntertwiner s s LinearMap.id = LinearMap.id := by
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨⟨u, v⟩, rfl⟩ := (exchangeEquiv s).surjective x
+  rw [diagonalIntertwiner_exchange]
+  rfl
+
+theorem diagonalIntertwiner_comp {R : Type u} [CommRing R]
+    {E : Type v} {E' : Type w} {E'' : Type x}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    [AddCommGroup E''] [Module R E'']
+    (s : Pair (Module.End R E)) (t : Pair (Module.End R E')) (q : Pair (Module.End R E''))
+    (a : LinearMap.range s.P →ₗ[R] LinearMap.range t.P)
+    (b : LinearMap.range t.P →ₗ[R] LinearMap.range q.P) :
+    diagonalIntertwiner s q (b.comp a) = (diagonalIntertwiner t q b).comp (diagonalIntertwiner s t a) := by
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨⟨u, v⟩, rfl⟩ := (exchangeEquiv s).surjective x
+  rw [LinearMap.comp_apply, diagonalIntertwiner_exchange, diagonalIntertwiner_exchange,
+    diagonalIntertwiner_exchange]
+  rfl
+
+/-- The commutant of a pair: the endomorphisms commuting with `P` and `F`. -/
+def commutant {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) : Subalgebra R (Module.End R E) :=
+  Subalgebra.centralizer R ({s.P, s.F} : Set (Module.End R E))
+
+/-- An endomorphism lies in the commutant exactly when it intertwines the pair with itself. -/
+theorem mem_commutant_iff {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) (h : Module.End R E) :
+    h ∈ commutant s ↔ Intertwines s s h := by
+  rw [commutant, Subalgebra.mem_centralizer_iff]
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, Intertwines,
+    ← Module.End.mul_eq_comp]
+  exact ⟨fun h' => ⟨h'.1.symm, h'.2.symm⟩, fun h' => ⟨h'.1.symm, h'.2.symm⟩⟩
+
+/-- The commutant of a pair is the endomorphism algebra of the range of `P`. -/
+def commutantEquiv {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    commutant s ≃ₐ[R] Module.End R (LinearMap.range s.P) where
+  toFun h := intertwinerEquiv s s ⟨h.1, (mem_commutant_iff s h.1).1 h.2⟩
+  invFun a := ⟨diagonalIntertwiner s s a,
+    (mem_commutant_iff s _).2 (diagonalIntertwiner_intertwines s s a)⟩
+  left_inv h := Subtype.ext ((mem_commutant_iff s h.1).1 h.2).eq_diagonal
+  right_inv a := diagonalIntertwiner_restrict s s a
+  map_mul' _ _ := rfl
+  map_add' _ _ := rfl
+  commutes' _ := rfl
+
+theorem commutantEquiv_symm_apply {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E))
+    (a : Module.End R (LinearMap.range s.P)) :
+    ((commutantEquiv s).symm a).val = diagonalIntertwiner s s a := rfl
+
+/-- The units of the commutant are the linear automorphisms of the range of `P`. -/
+def commutantUnitsEquiv {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    (commutant s)ˣ ≃* (LinearMap.range s.P ≃ₗ[R] LinearMap.range s.P) :=
+  (Units.mapEquiv (commutantEquiv s).toRingEquiv.toMulEquiv).trans
+    (LinearMap.GeneralLinearGroup.generalLinearEquiv R (LinearMap.range s.P))
+
+theorem commutantUnitsEquiv_apply {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) (a : (commutant s)ˣ) :
+    (commutantUnitsEquiv s a).toLinearMap = commutantEquiv s (a : commutant s) := rfl
+
 end ProjectorExchange
