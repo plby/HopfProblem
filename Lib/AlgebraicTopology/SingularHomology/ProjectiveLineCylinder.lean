@@ -234,25 +234,17 @@ def circleClass : SingularHomology Circle 1 :=
   loopHomologyClass _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop
 
 /-- The circle as the one-dimensional product torus. -/
-private def circleToTorusOne : C(Circle, _root_.PeriodTorusHigherHomology.ProductTorus 1) :=
+def circleToTorusOne : C(Circle, _root_.PeriodTorusHigherHomology.ProductTorus 1) :=
   _root_.PeriodTorusHigherHomology.coordinateCircleMap (fun _ => 1)
 
 /-- The coordinate of the one-dimensional product torus. -/
-private def torusOneToCircle : C(_root_.PeriodTorusHigherHomology.ProductTorus 1, Circle) :=
+def torusOneToCircle : C(_root_.PeriodTorusHigherHomology.ProductTorus 1, Circle) :=
   ⟨fun y => y 0, continuous_apply 0⟩
 
 private theorem torusOneToCircle_comp_circleToTorusOne :
     torusOneToCircle.comp circleToTorusOne = ContinuousMap.id Circle := by
   ext s
   change (1 : ℤ) • s = s
-  rw [one_zsmul]
-
-private theorem circleToTorusOne_comp_torusOneToCircle :
-    circleToTorusOne.comp torusOneToCircle =
-      ContinuousMap.id (_root_.PeriodTorusHigherHomology.ProductTorus 1) := by
-  ext y i
-  rw [Fin.eq_zero i]
-  change (1 : ℤ) • y 0 = y 0
   rw [one_zsmul]
 
 /-- The coordinate circle map of `(v₀)` is the image of `[S¹]` under `coordinateH1`. -/
@@ -444,7 +436,7 @@ theorem cylinderClass_generates : Submodule.span ℤ {cylinderClass} = ⊤ := by
 /-! ### The radial chart of the square -/
 
 /-- The sup norm `max (|Re e(s)|, |Im e(s)|)` of the point `e(s)` of the unit circle. -/
-private def circleSupNorm (s : Circle) : ℝ :=
+def circleSupNorm (s : Circle) : ℝ :=
   max |(AddCircle.toCircle s : ℂ).re| |(AddCircle.toCircle s : ℂ).im|
 
 private theorem continuous_circleSupNorm : Continuous circleSupNorm := by
@@ -464,12 +456,6 @@ private theorem circleSupNorm_pos (s : Circle) : 0 < circleSupNorm s := by
   have hi : (AddCircle.toCircle s : ℂ).im = 0 := abs_nonpos_iff.mp h2
   rw [hr, hi] at hn
   norm_num at hn
-
-private theorem circleSupNorm_le_one (s : Circle) : circleSupNorm s ≤ 1 := by
-  have hn : Complex.normSq (AddCircle.toCircle s : ℂ) = 1 := by
-    rw [Complex.normSq_eq_norm_sq, Circle.norm_coe, one_pow]
-  rw [Complex.normSq_apply] at hn
-  refine max_le ?_ ?_ <;> rw [abs_le] <;> constructor <;> nlinarith
 
 /-- The positive denominator `1 - t + t ‖e(s)‖_∞`. -/
 private def radialDenom (p : unitInterval × Circle) : ℝ := 1 - (p.1 : ℝ) + p.1 * circleSupNorm p.2
@@ -617,7 +603,7 @@ private theorem radialPoint_one_mem_boundary (s : Circle) : radialPoint (1, s) �
     · left; apply Subtype.ext; rw [h0, h']; norm_num
 
 /-- The radial projection `S¹ → ∂I²`. -/
-private def boundaryCircleMap : C(Circle, Cube.boundary (Fin 2)) :=
+def boundaryCircleMap : C(Circle, Cube.boundary (Fin 2)) :=
   ⟨fun s => ⟨radialPoint (1, s), radialPoint_one_mem_boundary s⟩,
     (radialPoint.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
 
@@ -692,12 +678,10 @@ private theorem boundaryCircleMap_surjective : Function.Surjective boundaryCircl
     rw [h1]; simp [w₁]
 
 /-- The radial projection `S¹ ≅ ∂I²`. -/
-private def boundaryCircleHomeo : Circle ≃ₜ Cube.boundary (Fin 2) :=
+def boundaryCircleHomeo : Circle ≃ₜ Cube.boundary (Fin 2) :=
   boundaryCircleMap.continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective boundaryCircleMap
       ⟨boundaryCircleMap_injective, boundaryCircleMap_surjective⟩)
-
-private theorem boundaryCircleHomeo_apply (s : Circle) : boundaryCircleHomeo s = boundaryCircleMap s := rfl
 
 /-! ### Lifts of the four sides of the square -/
 
@@ -1254,15 +1238,6 @@ theorem polarMap_one_eq_iff (p q : unitInterval × Circle) :
     · rw [show ((⟨t, ht⟩ : unitInterval), s) = (1, s) from Prod.ext h0 rfl,
         show ((⟨u, hu⟩ : unitInterval), r) = (1, r) from Prod.ext h1 rfl,
         polarMap_one_left, polarMap_one_left]
-
-private theorem toCircle_surjective : Function.Surjective (AddCircle.toCircle : Circle → _root_.Circle) := by
-  intro z
-  refine ⟨((z : ℂ).arg / (2 * Real.pi) : ℝ), ?_⟩
-  rw [AddCircle.toCircle_apply_mk]
-  have : 2 * Real.pi / 1 * ((z : ℂ).arg / (2 * Real.pi)) = (z : ℂ).arg := by
-    field_simp
-  rw [this]
-  exact Circle.exp_arg z
 
 private theorem polarMap_one_surjective : Function.Surjective (polarMap 1) := by
   intro x

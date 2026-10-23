@@ -1,3 +1,4 @@
+import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
@@ -19,6 +20,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 
 ## Modules
 
+* `Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`: the dead lemmas of
+  `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder` (receipt
+  `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
 * `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
   that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
   CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
