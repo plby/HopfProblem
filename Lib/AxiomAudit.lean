@@ -12788,3 +12788,20 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.scaledInverseDualForm_apply
 #check @MarkedLatticeExtension.scaledInverseDualForm_contragredient
 #print axioms MarkedLatticeExtension.scaledInverseDualForm_contragredient
+
+/-! ## `Lib.RepresentationTheory.MarkedExtensionCohomology` (marked lattice extensions, B10) -/
+
+#check @MarkedLatticeExtension.repAut
+#print axioms MarkedLatticeExtension.repAut
+#check @MarkedLatticeExtension.repAut_apply
+#print axioms MarkedLatticeExtension.repAut_apply
+#check @MarkedLatticeExtension.cocycleDictionary
+#print axioms MarkedLatticeExtension.cocycleDictionary
+#check @MarkedLatticeExtension.cocycleDictionary_apply
+#print axioms MarkedLatticeExtension.cocycleDictionary_apply
+#check @MarkedLatticeExtension.cohomologyDictionary
+#print axioms MarkedLatticeExtension.cohomologyDictionary
+#check @MarkedLatticeExtension.cohomologyDictionary_mk
+#print axioms MarkedLatticeExtension.cohomologyDictionary_mk
+#check @MarkedLatticeExtension.mathlibH1_quotient
+#print axioms MarkedLatticeExtension.mathlibH1_quotient

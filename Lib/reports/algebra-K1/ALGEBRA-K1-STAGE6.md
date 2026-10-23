@@ -240,4 +240,20 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.LinearAlgebra.ExteriorPower.VolumeDuality` → `Build completed successfully (1871 jobs).`
 - axioms: 28 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B09 commit (hash recorded in the next boundary's entry).
+- commit: `8002b0e2`.
+
+### B10 — N41, `Lib/RepresentationTheory/MarkedExtensionCohomology.lean`
+
+- header `module` / `public import` (the two recorded imports) / `@[expose] public noncomputable section`;
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- `repAut` is `AddEquiv.toIntLinearEquiv` of `A.ρ g` with inverse `A.ρ g⁻¹` (the module instance
+  of the representation is passed explicitly, since instance search on `ULift ℤ`-modules finds
+  `ULift.module` first); `cocycleDictionary` keeps the function and swaps the two sides of the
+  cocycle identity; `cohomologyDictionary` is `quotientKerEquivOfSurjective` of the class map
+  `H1π ∘ cocycleDictionary` after identifying its kernel with the coboundaries.
+- public helpers (Lean details): `mem_coboundaries₁_iff'`, `cocycleClass` (+`_surjective`, `_ker`).
+- outputs: the 7 names of ledger §3 B10, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.RepresentationTheory.MarkedExtensionCohomology` → `Build completed successfully (2414 jobs).`
+- axioms: 7 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B10 commit (hash recorded in the next boundary's entry).
