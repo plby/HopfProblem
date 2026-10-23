@@ -12191,3 +12191,12 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.baseLinear_det
 #check @Geometry.Toric.A2.onSide_ne_zero
 #print axioms Geometry.Toric.A2.onSide_ne_zero
+
+/-! ## `Lib.Geometry.Toric.A2.GraphWinding`, moved from `Center.Native.CuspFibre.CollapseEdges` (CF2 N08) -/
+
+#check @Geometry.Toric.A2.collapseCharacterRow
+#print axioms Geometry.Toric.A2.collapseCharacterRow
+#check @Geometry.Toric.A2.collapseCharacter
+#print axioms Geometry.Toric.A2.collapseCharacter
+#check @Geometry.Toric.A2.collapseCharacter_row
+#print axioms Geometry.Toric.A2.collapseCharacter_row

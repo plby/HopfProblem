@@ -1733,12 +1733,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.doubleSphere_inclusion_poles_ne
 
 /-! ## `Center.Native.CuspFibre.CollapseEdges` -/
-#check @Geometry.Toric.A2.collapseCharacterRow
-#print axioms Geometry.Toric.A2.collapseCharacterRow
-#check @Geometry.Toric.A2.collapseCharacter
-#print axioms Geometry.Toric.A2.collapseCharacter
-#check @Geometry.Toric.A2.collapseCharacter_row
-#print axioms Geometry.Toric.A2.collapseCharacter_row
 #check @Geometry.Toric.A2.collapseSide
 #print axioms Geometry.Toric.A2.collapseSide
 #check @Geometry.Toric.A2.collapseBaseEdge
