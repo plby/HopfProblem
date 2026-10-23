@@ -36,10 +36,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B22 | N22 | B22 commit (`feat(Lib): the natural correspondence between pairs and triangles in rank two`) |
 | B23 | N23 | B23 commit (`feat(Lib): integral conjugacy of projector–exchange pairs`) |
 | B24 | N24 | B24 commit (`feat(Lib): intertwiners of projector–exchange pairs in rank two`) |
+| B25 | N25 | B25 commit (`feat(Lib): orientation signs and oriented conjugacy of pairs`) |
 
 ## Next
 
-B25 (N25): `basisVolume`, `orientationSign`, `PreservesOrientation` and three theorems, appended to `Lib/Algebra/ProjectorExchange/Conjugacy.lean`.
+B26 (N26): `coordinatePair`, `reversePair`, `orientation_reversal_matrices`, `both_orientation_signs`, appended to `Lib/Algebra/ProjectorExchange/Conjugacy.lean`.
 
 ## Blocked / returns
 

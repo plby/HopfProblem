@@ -12619,3 +12619,27 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.zsmul_linearMap_apply
 #check @ProjectorExchange.zsmul_left_injective_of_free
 #print axioms ProjectorExchange.zsmul_left_injective_of_free
+#check @ProjectorExchange.basisVolume
+#print axioms ProjectorExchange.basisVolume
+#check @ProjectorExchange.orientationSign
+#print axioms ProjectorExchange.orientationSign
+#check @ProjectorExchange.PreservesOrientation
+#print axioms ProjectorExchange.PreservesOrientation
+#check @ProjectorExchange.orientationSign_independent
+#print axioms ProjectorExchange.orientationSign_independent
+#check @ProjectorExchange.oriented_conjugacy
+#print axioms ProjectorExchange.oriented_conjugacy
+#check @ProjectorExchange.neg_intertwiner_det
+#print axioms ProjectorExchange.neg_intertwiner_det
+#check @ProjectorExchange.ιMulti_neg_neg
+#print axioms ProjectorExchange.ιMulti_neg_neg
+#check @ProjectorExchange.ιMulti_snd_neg
+#print axioms ProjectorExchange.ιMulti_snd_neg
+#check @ProjectorExchange.exists_eq_zsmul_basisVolume
+#print axioms ProjectorExchange.exists_eq_zsmul_basisVolume
+#check @ProjectorExchange.orientation_repr_basisVolume
+#print axioms ProjectorExchange.orientation_repr_basisVolume
+#check @ProjectorExchange.basisVolume_exchangeBasis
+#print axioms ProjectorExchange.basisVolume_exchangeBasis
+#check @ProjectorExchange.map_basisVolume
+#print axioms ProjectorExchange.map_basisVolume

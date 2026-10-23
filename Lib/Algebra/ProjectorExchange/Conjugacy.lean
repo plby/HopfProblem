@@ -193,4 +193,175 @@ theorem intertwiningIso_eq_pm {E : Type v} {E' : Type w}
       rw [hf]
       constructor <;> refine LinearMap.ext fun x => ?_ <;> simp [hP, hF]
 
+/-- The volume `b₀ ∧ b₁` of a basis of a lattice of rank two. -/
+def basisVolume {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) : ⋀[ℤ]^2 E := exteriorPower.ιMulti ℤ 2 ![b 0,b 1]
+
+/-- The exterior square of a pair of negated vectors. -/
+theorem ιMulti_neg_neg {E : Type v} [AddCommGroup E] [Module ℤ E] (x y : E) :
+    exteriorPower.ιMulti ℤ 2 ![-x, -y] = exteriorPower.ιMulti ℤ 2 ![x, y] := by
+  have h1 : ![-x, -y] = Function.update ![x, -y] 0 (-x) := by
+    funext i; fin_cases i <;> rfl
+  have h2 : ![x, -y] = Function.update ![x, y] 1 (-y) := by
+    funext i; fin_cases i <;> rfl
+  have h3 : Function.update ![x, -y] 0 x = ![x, -y] := by funext i; fin_cases i <;> rfl
+  have h4 : Function.update ![x, y] 1 y = ![x, y] := by funext i; fin_cases i <;> rfl
+  rw [h1, AlternatingMap.map_update_neg, h3, h2, AlternatingMap.map_update_neg, h4, neg_neg]
+
+/-- The exterior square with a negated second vector. -/
+theorem ιMulti_snd_neg {E : Type v} [AddCommGroup E] [Module ℤ E] (x y : E) :
+    exteriorPower.ιMulti ℤ 2 ![x, -y] = -exteriorPower.ιMulti ℤ 2 ![x, y] := by
+  have h2 : ![x, -y] = Function.update ![x, y] 1 (-y) := by
+    funext i; fin_cases i <;> rfl
+  have h4 : Function.update ![x, y] 1 y = ![x, y] := by funext i; fin_cases i <;> rfl
+  rw [h2, AlternatingMap.map_update_neg, h4]
+
+/-- Every vector of the exterior square of a lattice of rank two is an integer multiple of the
+volume of a basis. -/
+theorem exists_eq_zsmul_basisVolume {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (B : Basis (Fin 2) ℤ E) (z : ⋀[ℤ]^2 E) : ∃ w : ℤ, z = w • basisVolume B := by
+  have hs := exteriorPower.ιMulti_family_span_of_span (R := ℤ) (n := 2) B.span_eq
+  have hz : z ∈ Submodule.span ℤ (Set.range (exteriorPower.ιMulti_family ℤ 2 ⇑B)) :=
+    hs ▸ Submodule.mem_top
+  have hfam : ∀ S, exteriorPower.ιMulti_family ℤ 2 B S = basisVolume B := fun S => by
+    simp only [exteriorPower.ιMulti_family, basisVolume]
+    congr 1
+    set f := Set.powersetCard.ofFinEmbEquiv.symm S
+    have hv : (f 0 : ℕ) < f 1 := f.strictMono (by decide)
+    have h1 := (f 1).isLt
+    have e0 : f 0 = 0 := Fin.ext (by simp; omega)
+    have e1 : f 1 = 1 := Fin.ext (by simp; omega)
+    funext i; fin_cases i <;> simp [e0, e1]
+  induction hz using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨S, rfl⟩ := hx
+    exact ⟨1, by rw [hfam, one_zsmul]⟩
+  | zero => exact ⟨0, by rw [zero_zsmul]⟩
+  | add x y _ _ hx hy =>
+    obtain ⟨a, rfl⟩ := hx
+    obtain ⟨c, rfl⟩ := hy
+    exact ⟨a + c, by rw [add_zsmul]⟩
+  | smul r x _ hx =>
+    obtain ⟨a, rfl⟩ := hx
+    refine ⟨r * a, ?_⟩
+    rw [mul_zsmul]
+
+/-- The coordinate of a basis volume in an orientation is a unit. -/
+theorem orientation_repr_basisVolume {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (o : IntegralOrientation E) (B : Basis (Fin 2) ℤ E) :
+    basisVolume B = o.repr (basisVolume B) 0 • o 0 ∧
+    (o.repr (basisVolume B) 0 = 1 ∨ o.repr (basisVolume B) 0 = -1) := by
+  have hv : basisVolume B = o.repr (basisVolume B) 0 • o 0 := by
+    have := o.sum_repr (basisVolume B)
+    rw [Fin.sum_univ_one] at this
+    exact this.symm
+  refine ⟨hv, ?_⟩
+  obtain ⟨w, hw⟩ := exists_eq_zsmul_basisVolume B (o 0)
+  have h := congrArg (fun y => o.repr y 0) hw
+  rw [hv, ← mul_zsmul] at h
+  simp only [map_zsmul, Basis.repr_self] at h
+  simp at h
+  exact Int.eq_one_or_neg_one_of_mul_eq_one' h.symm |>.elim (fun h => Or.inl h.2) (fun h => Or.inr h.2)
+
+/-- The sign of a pair relative to an orientation: the coordinate of the volume of an exchange
+basis. -/
+def orientationSign {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (o : IntegralOrientation E) (s : Pair (Module.End ℤ E))
+    (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) : ℤ := o.repr (basisVolume (exchangeBasis s b)) 0
+
+/-- A linear isomorphism preserves two orientations when its exterior square carries one to the
+other. -/
+def PreservesOrientation {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [AddCommGroup E'] [Module ℤ E']
+    (o : IntegralOrientation E) (o' : IntegralOrientation E') (h : E ≃ₗ[ℤ] E') : Prop :=
+  exteriorPower.map 2 h.toLinearMap (o 0) = o' 0
+
+/-- The volume of an exchange basis does not depend on the generator. -/
+theorem basisVolume_exchangeBasis {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b c : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    basisVolume (exchangeBasis s c) = basisVolume (exchangeBasis s b) := by
+  rcases exchangeBasis_eq_or_neg s b c with h | h
+  · simp only [basisVolume, h]
+  · simp only [basisVolume, h, ιMulti_neg_neg]
+
+/-- The orientation sign does not depend on the generator and is `±1`. -/
+theorem orientationSign_independent {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (o : IntegralOrientation E) (s : Pair (Module.End ℤ E))
+    (b c : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    orientationSign o s b = orientationSign o s c ∧
+    (orientationSign o s b = 1 ∨ orientationSign o s b = -1) :=
+  ⟨by simp only [orientationSign, basisVolume_exchangeBasis s b c],
+    (orientation_repr_basisVolume o _).2⟩
+
+/-- A linear map carries the volume of a basis to the volume of the image vectors. -/
+theorem map_basisVolume {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [AddCommGroup E'] [Module ℤ E']
+    (B : Basis (Fin 2) ℤ E) (B' : Basis (Fin 2) ℤ E') (h : E →ₗ[ℤ] E')
+    (h0 : h (B 0) = B' 0) (h1 : h (B 1) = B' 1) :
+    exteriorPower.map 2 h (basisVolume B) = basisVolume B' := by
+  rw [basisVolume, exteriorPower.map_apply_ιMulti, basisVolume]
+  congr 1
+  funext i; fin_cases i <;> simp [h0, h1]
+
+/-- Two pairs on oriented lattices are conjugate by an orientation-preserving isomorphism exactly
+when their orientation signs agree. -/
+theorem oriented_conjugacy {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [AddCommGroup E'] [Module ℤ E']
+    (o : IntegralOrientation E) (o' : IntegralOrientation E')
+    (s : Pair (Module.End ℤ E)) (t : Pair (Module.End ℤ E'))
+    (b : Basis (Fin 1) ℤ (LinearMap.range s.P))
+    (c : Basis (Fin 1) ℤ (LinearMap.range t.P)) :
+    (∃ h : E ≃ₗ[ℤ] E', Intertwines s t h.toLinearMap ∧ PreservesOrientation o o' h) ↔
+      orientationSign o s b = orientationSign o' t c := by
+  set eb := exchangeBasis s b
+  set ec := exchangeBasis t c
+  have := Module.Free.of_basis eb
+  have := Module.Finite.of_basis eb
+  have := Module.Free.of_basis ec
+  have := Module.Finite.of_basis ec
+  have hE : Module.finrank ℤ E = 2 := by rw [Module.finrank_eq_card_basis eb, Fintype.card_fin]
+  have hE' : Module.finrank ℤ E' = 2 := by rw [Module.finrank_eq_card_basis ec, Fintype.card_fin]
+  obtain ⟨hvs, σs⟩ := orientation_repr_basisVolume o eb
+  obtain ⟨hvt, σt⟩ := orientation_repr_basisVolume o' ec
+  set a := o.repr (basisVolume eb) 0
+  set a' := o'.repr (basisVolume ec) 0
+  have ha : a * a = 1 := by rcases σs with h | h <;> rw [h] <;> norm_num
+  have ho : o 0 = a • basisVolume eb := by rw [hvs, ← mul_zsmul, ha, one_zsmul]
+  set h0 := intertwiningIso s t b c
+  have hb : ∀ i, h0 (eb i) = ec i := fun i => by simp [h0, intertwiningIso, Basis.equiv_apply, eb, ec]
+  have key : ∀ g : E →ₗ[ℤ] E', (g = h0.toLinearMap ∨ g = -h0.toLinearMap) →
+      exteriorPower.map 2 g (o 0) = (a * a') • o' 0 := by
+    rintro g (rfl | rfl)
+    · rw [ho, map_zsmul, map_basisVolume eb ec _ (hb 0) (hb 1), hvt, ← mul_zsmul]
+    · rw [ho, map_zsmul, map_basisVolume eb (ec.map (LinearEquiv.neg ℤ)) _
+        (by simp [hb]) (by simp [hb])]
+      have : basisVolume (ec.map (LinearEquiv.neg ℤ)) = basisVolume ec := by
+        simp [basisVolume, ιMulti_neg_neg]
+      rw [this, hvt, ← mul_zsmul]
+  have hsign : ∀ g : E →ₗ[ℤ] E', (g = h0.toLinearMap ∨ g = -h0.toLinearMap) →
+      (exteriorPower.map 2 g (o 0) = o' 0 ↔ a = a') := by
+    intro g hg
+    rw [key g hg]
+    constructor
+    · intro h1
+      have := congrArg (fun y => o'.repr y 0) h1
+      simp only [map_zsmul, Basis.repr_self] at this
+      simp at this
+      rcases σs with h | h <;> rcases σt with h' | h' <;> rw [h, h'] at this ⊢ <;> omega
+    · intro h1
+      rw [← h1, ha, one_zsmul]
+  constructor
+  · rintro ⟨h, hi, hpres⟩
+    have hpm := (intertwiningIso_eq_pm s t hE hE' h0 (intertwiningIso_spec s t b c).1 h).mp hi
+    exact (hsign _ hpm).mp hpres
+  · intro hab
+    exact ⟨h0, (intertwiningIso_spec s t b c).1, (hsign _ (Or.inl rfl)).mpr hab⟩
+
+/-- Negation does not change the determinant of a two-by-two matrix of a linear map. -/
+theorem neg_intertwiner_det {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [AddCommGroup E'] [Module ℤ E']
+    (b : Basis (Fin 2) ℤ E) (c : Basis (Fin 2) ℤ E') (h : E →ₗ[ℤ] E') :
+    (LinearMap.toMatrix b c (-h)).det = (LinearMap.toMatrix b c h).det := by
+  rw [map_neg, Matrix.det_neg]; simp
+
 end ProjectorExchange
