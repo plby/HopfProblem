@@ -27,6 +27,10 @@ namespace Geometry.Toric.A2
 
 def edgeDisplacement : Fin 3 → Fin 2 → ℚ := ![![1/3,-2/3],![1/3,1/3],![-2/3,1/3]]
 def thetaCharacter (k : Fin 3) (v : L) : ℤ := (![v 1,-v 0-v 1,v 0] : Fin 3 → ℤ) k
+/-- The three characters `θ_k` sum to zero. -/
+theorem sum_thetaCharacter (w : L) : ∑ k : Fin 3, thetaCharacter k w = 0 := by
+  rw [Fin.sum_univ_three]
+  simp [thetaCharacter]
 theorem graph_period (a : Fin 3 → ℤ) (ha : a 0+a 1+a 2=0) :
   (∑ k, (a k : ℚ) • edgeDisplacement k) = ![-(a 2:ℚ),-(a 0:ℚ)] := by
   have ha' : (a 0 : ℚ) + a 1 + a 2 = 0 := by exact_mod_cast ha

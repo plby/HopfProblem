@@ -310,3 +310,8 @@ ledger §3.
   `collapseCharacter_row` (recorded file), and `torusPhase_boundaryCharacter`,
   `torusAct_curveMap_sidePoint` (they name the recorded `collapseCharacter`). `lake.sh build Lib
   Center` green.
+- **F6, `CollapsePeriods.lean` (N09).** `sum_thetaCharacter` moved verbatim to
+  `Lib/Geometry/Toric/A2/GraphWinding.lean` (beside `thetaCharacter`, same name); `projection_trans`
+  moved to `Lib/AlgebraicTopology/SingularHomology/TorusCoordinates.lean` as
+  `PeriodTorusHigherHomology.coordinateProjection_trans`, generalised from `TB`/`Fin 2` to
+  `ProductTorus n`. No new imports. `lake.sh build Lib Center` green.

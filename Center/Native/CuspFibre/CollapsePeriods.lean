@@ -80,14 +80,6 @@ theorem liftPath_projection [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
     _root_.PeriodTorusHigherHomology.coordinateProjection 2 (liftPath k t) = basePath' k t :=
   collapseBaseLift_projection k t
 
-theorem projection_trans {a b c : Fin 2 → ℝ} {A B C : TB} (p : Path a b) (q : Path b c)
-    (P : Path A B) (Q : Path B C)
-    (hp : ∀ t, _root_.PeriodTorusHigherHomology.coordinateProjection 2 (p t) = P t)
-    (hq : ∀ t, _root_.PeriodTorusHigherHomology.coordinateProjection 2 (q t) = Q t) (t : unitInterval) :
-    _root_.PeriodTorusHigherHomology.coordinateProjection 2 ((p.trans q) t) = (P.trans Q) t := by
-  rw [Path.trans_apply, Path.trans_apply]
-  split_ifs <;> simp [hp, hq]
-
 /-- The class of a difference of two edges is the displacement of a lift of the loop. -/
 theorem edgeDifference_class [ModelHypotheses] (j k : Fin 3) (v : Fin 2 → ℤ)
     (Λ : C(unitInterval, Fin 2 → ℝ))
@@ -129,7 +121,7 @@ theorem collapseBaseEdge_g [ModelHypotheses] : ∃ h,
   let Λ := (liftPath 1).trans ((liftPath 0).symm.cast e1 rfl)
   refine ⟨edgeDifference_cycle 1 0, edgeDifference_class 1 0 ![1,0] Λ.toContinuousMap ?_ ?_ _⟩
   · intro t
-    refine projection_trans _ _ _ _ (liftPath_projection 1) (fun t => ?_) t
+    refine _root_.PeriodTorusHigherHomology.coordinateProjection_trans _ _ _ _ (liftPath_projection 1) (fun t => ?_) t
     exact liftPath_projection 0 _
   · change Λ 1 - Λ 0 = _
     rw [Λ.target, Λ.source, collapseBaseLift_zero, collapseBaseLift_zero]
@@ -148,7 +140,7 @@ theorem collapseBaseEdge_u [ModelHypotheses] : ∃ h,
   let Λ := (liftPath 2).trans (((liftPath 1).map tr.continuous).symm.cast e1 rfl)
   refine ⟨edgeDifference_cycle 2 1, edgeDifference_class 2 1 ![0,1] Λ.toContinuousMap ?_ ?_ _⟩
   · intro t
-    refine projection_trans _ _ _ _ (liftPath_projection 2) (fun t => ?_) t
+    refine _root_.PeriodTorusHigherHomology.coordinateProjection_trans _ _ _ _ (liftPath_projection 2) (fun t => ?_) t
     change _root_.PeriodTorusHigherHomology.coordinateProjection 2 (collapseBaseLift 1 _ + c) = _
     rw [show c = fun i => (((![0, 1] : Fin 2 → ℤ) i : ℤ) : ℝ) by
       funext i; fin_cases i <;> simp [c], coordinateProjection_add_int]
@@ -186,10 +178,6 @@ theorem collapseBaseChain_class [ModelHypotheses] (β : L) :
   congr 1
   funext i
   fin_cases i <;> simp
-
-theorem sum_thetaCharacter (w : L) : ∑ k : Fin 3, thetaCharacter k w = 0 := by
-  rw [Fin.sum_univ_three]
-  simp [thetaCharacter]
 
 def collapseGraphChain [ModelHypotheses] (β : L) : Chains collapseGraph 1 :=
   ∑ k : Fin 3, thetaCharacter k (B0 *ᵥ β) • pathChain (collapseGraphEdge k)

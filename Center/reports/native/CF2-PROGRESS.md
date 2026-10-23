@@ -101,7 +101,8 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 | 3 · F5 contractibility instances | done | `74fbafa1` | new `Lib/Topology/Homotopy/UnitIntervalContractible.lean`; Lib + CF2 chain green |
 | 3 · F5 `singularHomologyMap_comp_apply` → HomotopyInvariance | done | `806acc34` | full Lib + Center green |
 | 3 · F4 N05 over landed ℙ¹ | done | `3cdf0607` | Lib + Center green |
-| 3 · F6 CollapseEdges → PolarSurface, TorusCoordinates | done | (this commit) | Lib + Center green; next F6 CollapsePeriods, MixedCollapse (new Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean: MixedCycles is imported by HomologySurjectivity), PolygonClass |
+| 3 · F6 CollapseEdges → PolarSurface, TorusCoordinates | done | `1c225ead` | Lib + Center green; next F6 CollapsePeriods, MixedCollapse (new Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean: MixedCycles is imported by HomologySurjectivity), PolygonClass |
+| 3 · F6 CollapsePeriods → GraphWinding, TorusCoordinates | done | (this commit) | Lib + Center green |
 | 4 Finish checks | pending | — | as the brief lists |
 
 ## Tooling (scratch, not committed)

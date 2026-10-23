@@ -81,6 +81,16 @@ theorem PeriodTorusHigherHomology.coordinateProjection_eq_iff {n : ℕ} (a b : F
       ∃ v : Fin n → ℤ, a - b = fun i => (v i : ℝ) := by
   rw [← sub_eq_zero, ← map_sub, PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff]
 
+/-- Concatenation of lifts: if `p` and `q` lift `P` and `Q` along `ℝⁿ → (S¹)^n`, then `p · q`
+lifts `P · Q`. -/
+theorem PeriodTorusHigherHomology.coordinateProjection_trans {n : ℕ} {a b c : Fin n → ℝ}
+    {A B C : ProductTorus n} (p : Path a b) (q : Path b c) (P : Path A B) (Q : Path B C)
+    (hp : ∀ t, coordinateProjection n (p t) = P t) (hq : ∀ t, coordinateProjection n (q t) = Q t)
+    (t : unitInterval) :
+    coordinateProjection n ((p.trans q) t) = (P.trans Q) t := by
+  rw [Path.trans_apply, Path.trans_apply]
+  split_ifs <;> simp [hp, hq]
+
 /-- The covering projection `ℝⁿ → (S¹)^n` is surjective. -/
 theorem PeriodTorusHigherHomology.coordinateProjection_surjective (n : ℕ) :
     Function.Surjective (coordinateProjection n) := by
