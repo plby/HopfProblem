@@ -16,16 +16,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-2/scratch/`.
 
 - C3-N02: `76f1c5f9`, 14 outputs. Focused build: `Build completed successfully (8717 jobs).` All 14 importing types match; all axioms permitted.
 
-- C3-N04: this commit, five outputs. Focused build: `Build completed successfully (8746 jobs).` All five types match; all axioms permitted.
+- C3-N04: `d1c12ef1`, five outputs. Focused build: `Build completed successfully (8746 jobs).` All five types match; all axioms permitted.
+
+- C3-N05: this commit, eight outputs. Focused build: `Build completed successfully (8747 jobs).` All eight types match; all axioms permitted.
 
 ## In progress
 
-N01 and N02 are complete. N03 is returned at its frozen atlas constructor; continue at N05. C1 and amended C2 are landed.
+N01 and N02 are complete. N03 is returned at its frozen atlas constructor; continue at N06. C1 and amended C2 are landed.
 No supplier is redeclared. The N01 supplier transcript, including current-HEAD helpers, is certified in the receipt.
 
 ## Next
 
-Implement C3-N05 and continue the ledger order, skipping N10/N24/N25/N42.
+Implement C3-N06 and continue the ledger order, skipping N10/N24/N25/N42.
 Before new supplier consumption, extend the actual-signature certificate.
 Register each module and all public axiom probes append-only; commit each green boundary.
 Run the standard, chain, audit, census, isolation and charged closure gates after the packet.

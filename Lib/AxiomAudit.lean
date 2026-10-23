@@ -12085,3 +12085,22 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.constantAffine_holomorphic
 #check @ComplexGeometry.constantAffine_frame_equation
 #print axioms ComplexGeometry.constantAffine_frame_equation
+
+/-! ## `Lib.Geometry.Complex.Affine.Quotient` -/
+
+#check @ComplexGeometry.ConstantAffineQuotient
+#print axioms ComplexGeometry.ConstantAffineQuotient
+#check @ComplexGeometry.constantAffineQuotientTopology
+#print axioms ComplexGeometry.constantAffineQuotientTopology
+#check @ComplexGeometry.constantAffineMk
+#print axioms ComplexGeometry.constantAffineMk
+#check @ComplexGeometry.constantAffineQuotient_topology
+#print axioms ComplexGeometry.constantAffineQuotient_topology
+#check @ComplexGeometry.constantAffineQuotientAtlas
+#print axioms ComplexGeometry.constantAffineQuotientAtlas
+#check @ComplexGeometry.constantAffineQuotientAtlas_projection
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_projection
+#check @ComplexGeometry.constantAffineQuotientAtlas_smooth
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_smooth
+#check @ComplexGeometry.constantAffineQuotientAtlas_descent
+#print axioms ComplexGeometry.constantAffineQuotientAtlas_descent
