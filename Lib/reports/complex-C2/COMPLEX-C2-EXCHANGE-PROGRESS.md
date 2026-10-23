@@ -134,7 +134,8 @@ one commit per item, in this order:
 
 1. Finding 1 — AxiomAudit probes for ten Lib §2 outputs — done (`lake.sh build Lib.AxiomAudit` EXIT 0;
    nine `[propext, Classical.choice, Quot.sound]`, `fibreTranslation` `[propext, Quot.sound]`)
-2. Finding 2 — stale phrase in the `vectorAtlas_unique` docstring — pending
+2. Finding 2 — stale phrase in the `vectorAtlas_unique` docstring — done (now "with holomorphic fibre
+   inclusions and constant sections"; `lake.sh build Lib.Geometry.Complex.PeriodFamily` green)
 3. Finding 7 — archived declaration names in the Unused Shear header — pending
 4. Finding 3 — archived `shearAtlas_counterexample` text made verbatim to 991a9365 — pending
 5. Finding 5 — receipt archive table: old `torus_base_change` text redundant — pending

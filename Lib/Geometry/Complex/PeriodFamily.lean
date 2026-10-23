@@ -722,7 +722,7 @@ theorem hol_id_of_split (c₁ c₂ : Atlas (E × F) (B × V))
   exact @ComplexManifold.contMDiffAt_of_chartRep (E × F) _ _ (E × F) _ _ (B × V) _ c₁.charts
     (B × V) _ c₂.charts 1 id p₀ continuousAt_id (h.contDiffAt (hO.mem_nhds hmem))
 
-/-- A complex structure on `B × V` compatible with the real product structure, with holomorphic projection, fibre inclusions and constant sections, is the period structure. -/
+/-- A complex structure on `B × V` compatible with the real product structure, with holomorphic fibre inclusions and constant sections, is the period structure. -/
 theorem vectorAtlas_unique (c : Atlas (E × F) (B × V))
     (hs : Smooth c.charts (realProductCharts (V := V) a) id ∧
       Smooth (realProductCharts (V := V) a) c.charts id)
