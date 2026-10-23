@@ -49,4 +49,34 @@ abbrev Primitive {E : Type v} [AddCommGroup E] [Module ℤ E]
 abbrev IntegralOrientation (E : Type v) [AddCommGroup E] [Module ℤ E] : Type v :=
   Basis (Fin 1) ℤ (⋀[ℤ]^2 E)
 
+/-- The complementary idempotent of a projector–exchange pair is an idempotent orthogonal to `P`,
+and the exchange involution conjugates either idempotent into the other. -/
+theorem complement_identities {B : Type u} [Ring B] (s : Pair B) :
+    (complement s) ^ 2 = (complement s) ∧ s.P * (complement s) = 0 ∧
+    (complement s) * s.P = 0 ∧ s.P + (complement s) = 1 ∧
+    s.F * s.P = (complement s) * s.F ∧ s.P * s.F = s.F * (complement s) ∧
+    s.F * (complement s) * s.F = s.P := by
+  have hP : s.P * s.P = s.P := by rw [← pow_two]; exact s.P_sq
+  have hF : s.F * s.F = 1 := by rw [← pow_two]; exact s.F_sq
+  have hx := s.exchange
+  unfold complement
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [pow_two, sub_mul, one_mul, mul_sub, mul_one, hP, sub_self, sub_zero]
+  · rw [mul_sub, mul_one, hP, sub_self]
+  · rw [sub_mul, one_mul, hP, sub_self]
+  · rw [add_sub_cancel]
+  · rw [← hx, mul_assoc, hF, mul_one]
+  · rw [← hx, ← mul_assoc, ← mul_assoc, hF, one_mul]
+  · rw [← hx, ← mul_assoc, ← mul_assoc, hF, one_mul, mul_assoc, hF, mul_one]
+
+/-- The range of each idempotent of a pair of endomorphisms is the kernel of the other. -/
+theorem complement_range_ker {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    LinearMap.range (complement s) = LinearMap.ker s.P ∧
+    LinearMap.range s.P = LinearMap.ker (complement s) := by
+  have hP : IsIdempotentElem s.P := by
+    unfold IsIdempotentElem; rw [← pow_two]; exact s.P_sq
+  exact ⟨(LinearMap.IsIdempotentElem.ker_eq_range_one_sub hP).symm,
+    LinearMap.IsIdempotentElem.range_eq_ker_one_sub hP⟩
+
 end ProjectorExchange

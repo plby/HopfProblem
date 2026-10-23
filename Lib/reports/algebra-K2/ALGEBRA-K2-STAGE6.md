@@ -256,3 +256,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Basic` — exit 0, `Build completed successfully (1844 jobs).`
 - axioms: 10 names; 8 none, 2 `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B02 (N02) — `Lib/Algebra/ProjectorExchange/Basic.lean`
+
+- commit: B02 commit (`feat(Lib): complementary idempotents of a projector–exchange pair`)
+- outputs (2): `complement_identities`, `complement_range_ker`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Basic` — exit 0, `Build completed successfully (1844 jobs).`
+- signatures: ledger §2 records of N02 matched (whitespace normalised)
+- axioms: 2 names; 0 none, 2 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

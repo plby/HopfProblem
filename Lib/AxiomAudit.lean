@@ -12234,3 +12234,7 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Pair.F_sq
 #check @ProjectorExchange.Pair.exchange
 #print axioms ProjectorExchange.Pair.exchange
+#check @ProjectorExchange.complement_identities
+#print axioms ProjectorExchange.complement_identities
+#check @ProjectorExchange.complement_range_ker
+#print axioms ProjectorExchange.complement_range_ker
