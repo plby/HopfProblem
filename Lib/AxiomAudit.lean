@@ -12598,3 +12598,12 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Triangle.eq_of_G_J
 #check @ProjectorExchange.Intertwines.triangle
 #print axioms ProjectorExchange.Intertwines.triangle
+
+/-! ## `Lib.Algebra.ProjectorExchange.Conjugacy` -/
+
+#check @ProjectorExchange.intertwiningIso
+#print axioms ProjectorExchange.intertwiningIso
+#check @ProjectorExchange.intertwiningIso_spec
+#print axioms ProjectorExchange.intertwiningIso_spec
+#check @ProjectorExchange.exists_intertwiningIso
+#print axioms ProjectorExchange.exists_intertwiningIso

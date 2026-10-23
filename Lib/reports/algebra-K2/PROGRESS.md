@@ -34,10 +34,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B20 | N20 | B20 commit (`feat(Lib): the primitive kernel of a triangle and basis completion`) |
 | B21 | N21 | B21 commit (`feat(Lib): every triangle on a rank-two lattice is framed`) |
 | B22 | N22 | B22 commit (`feat(Lib): the natural correspondence between pairs and triangles in rank two`) |
+| B23 | N23 | B23 commit (`feat(Lib): integral conjugacy of projector–exchange pairs`) |
 
 ## Next
 
-B23 (N23): create `Lib/Algebra/ProjectorExchange/Conjugacy.lean` (NEWMOD=1) with `intertwiningIso` and two theorems.
+B24 (N24): `intertwiner_eq_zsmul`, `zsmul_intertwiner_bijective_iff`, `intertwiningIso_eq_pm`, appended to `Lib/Algebra/ProjectorExchange/Conjugacy.lean`.
 
 ## Blocked / returns
 
