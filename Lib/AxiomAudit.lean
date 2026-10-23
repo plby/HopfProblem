@@ -12514,3 +12514,76 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.norm_change
 #check @MarkedLatticeExtension.finite_lift_change
 #print axioms MarkedLatticeExtension.finite_lift_change
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.Classification` (marked lattice extensions, B06) -/
+
+#check @MarkedLatticeExtension.FixedActionExtension
+#print axioms MarkedLatticeExtension.FixedActionExtension
+#check @MarkedLatticeExtension.fixedExtensionSetoid
+#print axioms MarkedLatticeExtension.fixedExtensionSetoid
+#check @MarkedLatticeExtension.fixedSubgroup
+#print axioms MarkedLatticeExtension.fixedSubgroup
+#check @MarkedLatticeExtension.normToFixed
+#print axioms MarkedLatticeExtension.normToFixed
+#check @MarkedLatticeExtension.extensionClassEquiv
+#print axioms MarkedLatticeExtension.extensionClassEquiv
+#check @MarkedLatticeExtension.extension_equiv_iff
+#print axioms MarkedLatticeExtension.extension_equiv_iff
+#check @MarkedLatticeExtension.normalized_shift_counterexample
+#print axioms MarkedLatticeExtension.normalized_shift_counterexample
+#check @MarkedLatticeExtension.normToFixed_value
+#print axioms MarkedLatticeExtension.normToFixed_value
+#check @MarkedLatticeExtension.extension_power_invariant
+#print axioms MarkedLatticeExtension.extension_power_invariant
+#check @MarkedLatticeExtension.extensionClassEquiv_power
+#print axioms MarkedLatticeExtension.extensionClassEquiv_power
+#check @MarkedLatticeExtension.fixedSubgroup_mem
+#print axioms MarkedLatticeExtension.fixedSubgroup_mem
+#check @MarkedLatticeExtension.fixedExtensionSetoid_rel
+#print axioms MarkedLatticeExtension.fixedExtensionSetoid_rel
+#check @MarkedLatticeExtension.AffineDataIso
+#print axioms MarkedLatticeExtension.AffineDataIso
+#check @MarkedLatticeExtension.deckMap
+#print axioms MarkedLatticeExtension.deckMap
+#check @MarkedLatticeExtension.deckMap_coordinates
+#print axioms MarkedLatticeExtension.deckMap_coordinates
+#check @MarkedLatticeExtension.realHomeomorph
+#print axioms MarkedLatticeExtension.realHomeomorph
+#check @MarkedLatticeExtension.orbitRelation
+#print axioms MarkedLatticeExtension.orbitRelation
+#check @MarkedLatticeExtension.equivariantOrbitHomeomorph
+#print axioms MarkedLatticeExtension.equivariantOrbitHomeomorph
+#check @MarkedLatticeExtension.equivariantOrbitHomeomorph_mk
+#print axioms MarkedLatticeExtension.equivariantOrbitHomeomorph_mk
+#check @MarkedLatticeExtension.AffineDataIso.refl
+#print axioms MarkedLatticeExtension.AffineDataIso.refl
+#check @MarkedLatticeExtension.AffineDataIso.trans
+#print axioms MarkedLatticeExtension.AffineDataIso.trans
+#check @MarkedLatticeExtension.deckMap_coherence
+#print axioms MarkedLatticeExtension.deckMap_coherence
+#check @MarkedLatticeExtension.realHomeomorph_apply
+#print axioms MarkedLatticeExtension.realHomeomorph_apply
+#check @MarkedLatticeExtension.deckMap_product_equivariant
+#print axioms MarkedLatticeExtension.deckMap_product_equivariant
+#check @MarkedLatticeExtension.orbitRelation_rel
+#print axioms MarkedLatticeExtension.orbitRelation_rel
+#check @MarkedLatticeExtension.deckMap_base
+#print axioms MarkedLatticeExtension.deckMap_base
+#check @MarkedLatticeExtension.realCharacter
+#print axioms MarkedLatticeExtension.realCharacter
+#check @MarkedLatticeExtension.deckCharge
+#print axioms MarkedLatticeExtension.deckCharge
+#check @MarkedLatticeExtension.peripheral_shift
+#print axioms MarkedLatticeExtension.peripheral_shift
+#check @MarkedLatticeExtension.deckCharge_values
+#print axioms MarkedLatticeExtension.deckCharge_values
+#check @MarkedLatticeExtension.deckCharge_integral
+#print axioms MarkedLatticeExtension.deckCharge_integral
+#check @MarkedLatticeExtension.realCharacter_tmul
+#print axioms MarkedLatticeExtension.realCharacter_tmul
+#check @MarkedLatticeExtension.affine_coprime_free
+#print axioms MarkedLatticeExtension.affine_coprime_free
+#check @MarkedLatticeExtension.affine_diagonal_free
+#print axioms MarkedLatticeExtension.affine_diagonal_free
+#check @MarkedLatticeExtension.deck_torsion_free
+#print axioms MarkedLatticeExtension.deck_torsion_free

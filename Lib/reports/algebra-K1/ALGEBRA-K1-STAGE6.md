@@ -124,4 +124,33 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.GroupTheory.AffineLatticeExtension.Basic` → `Build completed successfully (2626 jobs).`
 - axioms: 49 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B05 commit (hash recorded in the next boundary's entry).
+- commit: `58e0500d`.
+
+### B06 — N21–N25, `Lib/GroupTheory/AffineLatticeExtension/Classification.lean`
+
+- header legacy (ordinary `import` of the two recorded modules, `noncomputable section`);
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as recorded (`fixedExtensionSetoid` `r E E' := Nonempty (E.extension.Equiv E'.extension)`,
+  `fixedSubgroup` `carrier := {k | A k = k}`, `orbitRelation` `r x y := ∃ g, rho g x = y`,
+  `AffineDataIso.refl`/`.trans` lattice and order fields as recorded; `deckCharge`
+  `toFun x := Multiplicative.ofAdd (realCharacter gamma x.shift)`).
+  `extensionClassEquiv` sends a class to the classes of the power vectors of chosen lifts; its
+  inverse is the deck-group extension of chosen representatives. Injectivity rests on the fact
+  that every extension with lifts `r_i`, `r_i^{m_i} = t_{v_i}`, is presented by the deck
+  relations of `(m, R(a_i), v)` (`extensionLift_bijective`). `deckMap` transports the base along
+  `order_eq` (`cyclicCongr`) and the shift by `realEquiv`.
+- public helpers (Lean details): `norm_fixed`, `fixedExtension_ker`, `fixedExtension_conj`,
+  `fixedExtension_lift_change`, `extensionData` (reducible), `extensionLift` (+`_inl`, `_inr`,
+  `_bijective`), `cyclicFreeProduct_closure`, `extension_equiv_of_vectors`, `chosenLift`
+  (+`_spec`), `chosenVector` (+`_spec`), `extensionClass` (+`_eq`), `deckFixedExtension`,
+  `cyclicCongr` (+`_generator`, `_heq`, `_symm_apply`, `_trans_apply`), `AffineDataIso.symm`,
+  `realEquiv_trans_apply`, `realEquiv_refl_apply`, `realEquiv_symm_apply_apply`,
+  `AffineDataIso.latticeAction_comm`, `.realAction_comm`, `.affineShift_comm`,
+  `.affineCocycle_comm`, `torusEquivMap` (+`_mk`), `affineCocycle_generator`, `deckMapFun`, the
+  instances `realSpace_isModuleTopology`, `realSpace_continuousAdd`, `realCharacter_realEquiv`,
+  `gamma_pow_invariant`, `gamma_latticeAction`, `deckCharge_apply`, `nsmul_eq_zero_of_free`.
+- outputs: the 35 names of ledger §3 B06, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.GroupTheory.AffineLatticeExtension.Classification` → `Build completed successfully (2628 jobs).`
+- axioms: 35 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B06 commit (hash recorded in the next boundary's entry).
