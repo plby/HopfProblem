@@ -20,14 +20,17 @@ structure `(i, J_b)` with multiplication by `i` (`split_derivative`), and `b ↦
 smooth (`fibreJ_smooth`).
 
 Uniqueness (`vectorAtlas_unique`): a complex structure compatible with the real product structure
-for which the projection, the fibre inclusions and the constant sections are holomorphic is the
-period structure: in a chart of such a structure and a period chart, the real derivative of the
+for which the fibre inclusions and the constant sections are holomorphic is the period
+structure: in a chart of such a structure and a period chart, the real derivative of the
 transition is complex linear, because both charts send the split structure to multiplication
 by `i`.
 
 Translations `(b, y) ↦ (b, y + x)` by constant vectors are holomorphic (`constant_translation`):
 in a period chart they are `(z, w) ↦ (z, w + L_{ζ⁻¹ z} x)`, and the coordinate of a constant
 vector is holomorphic (`constant_section_coordinates`).
+
+The fibre complex structure depends only on the plane (`fibreAtlas_id_hol`), hence the complex
+structure of the vector family depends only on the planes (`period_choice_independent`).
 -/
 
 noncomputable section
@@ -723,11 +726,9 @@ theorem hol_id_of_split (c₁ c₂ : Atlas (E × F) (B × V))
 theorem vectorAtlas_unique (c : Atlas (E × F) (B × V))
     (hs : Smooth c.charts (realProductCharts (V := V) a) id ∧
       Smooth (realProductCharts (V := V) a) c.charts id)
-    (hp : Hol c.charts a.charts Prod.fst)
     (hf : ∀ b, Hol (fibreAtlas P b).charts c.charts (fun x => (b,x)))
     (hc : ∀ x, Hol a.charts c.charts (fun b => (b,x))) :
     Hol c.charts (vectorAtlas P).charts id ∧ Hol (vectorAtlas P).charts c.charts id := by
-  have _ := hp
   exact ⟨hol_id_of_split P c (vectorAtlas P) hs (vectorAtlas_real_compatible P) hf hc
       (vector_sections_fibres P).2 (vector_sections_fibres P).1,
     hol_id_of_split P (vectorAtlas P) c (vectorAtlas_real_compatible P) hs
@@ -901,6 +902,77 @@ theorem constant_section_coordinates (Q : QuotientFrame P) (x : V) :
   let _i := a.charts
   exact (Q.holomorphic : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 Q.matrix Q.domain).clm_apply
     contMDiffOn_const
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable (a : Atlas E B) (R : RealForm V W)
+include fdE fdV fdW fdF
+
+/-- The fibre complex structure depends only on the plane. -/
+theorem fibreAtlas_id_hol (P P' : HolomorphicPeriodFamily F a R) (b : B)
+    (h : P.plane b = P'.plane b) : Hol (fibreAtlas P b).charts (fibreAtlas P' b).charts id := by
+  have : CompleteSpace F := FiniteDimensional.complete ℂ F
+  let φ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
+  let φ' := frameRealEquiv P' (frameAt P' b) b (mem_frameAt_domain P' b)
+  let L : F →L[ℝ] F := φ'.toContinuousLinearMap.comp φ.symm.toContinuousLinearMap
+  have hJ : fibreJ P b = fibreJ P' b := by
+    have hsub : (⟨P.plane b, P.transverse b⟩ : {Q : Submodule ℂ W // IsCompl Q (conjugate R Q)}) =
+        ⟨P'.plane b, P'.transverse b⟩ := Subtype.ext h
+    unfold fibreJ
+    rw [hsub]
+  have hLI : ∀ w, L (Complex.I • w) = Complex.I • L w := by
+    intro w
+    obtain ⟨v, rfl⟩ := φ.surjective w
+    have h1 : Complex.I • φ v = φ (fibreJ P b v) := by
+      rw [frameRealEquiv_apply, frameRealEquiv_apply,
+        QuotientFrame.matrix_embed_fibreJ _ (mem_frameAt_domain P b)]
+    show φ' (φ.symm (Complex.I • φ v)) = Complex.I • φ' (φ.symm (φ v))
+    rw [h1, φ.symm_apply_apply, φ.symm_apply_apply, hJ, frameRealEquiv_apply,
+      frameRealEquiv_apply, QuotientFrame.matrix_embed_fibreJ _ (mem_frameAt_domain P' b)]
+  have hc : ContDiffOn ℂ 1 L univ := by
+    have hd : Differentiable ℂ (L : F → F) := fun x =>
+      differentiableAt_complex_of_I L.differentiableAt fun w => by
+        rw [L.fderiv]
+        exact hLI w
+    have hconst : ∀ x, fderiv ℂ (L : F → F) x = fderiv ℂ (L : F → F) 0 := fun x => by
+      ext w
+      have h1 := congrArg (fun T : F →L[ℝ] F => T w) ((hd x).fderiv_restrictScalars ℝ)
+      have h2 := congrArg (fun T : F →L[ℝ] F => T w) ((hd 0).fderiv_restrictScalars ℝ)
+      simp only [ContinuousLinearMap.coe_restrictScalars', L.fderiv] at h1 h2
+      exact h1.symm.trans h2
+    have hcont : Continuous (fderiv ℂ (L : F → F)) := by
+      rw [show fderiv ℂ (L : F → F) = fun _ => fderiv ℂ (L : F → F) 0 from funext hconst]
+      exact continuous_const
+    exact (contDiff_one_iff_fderiv.2 ⟨hd, hcont⟩).contDiffOn
+  intro x
+  refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts V _
+    (fibreAtlas P' b).charts 1 id x continuousAt_id ?_
+  have heq : ((@chartAt F _ V _ (fibreAtlas P' b).charts (id x)) ∘ id ∘
+      (@chartAt F _ V _ (fibreAtlas P b).charts x).symm) = L := by
+    funext w
+    rfl
+  rw [heq]
+  exact hc.contDiffAt Filter.univ_mem
+
+/-- The complex structure of the vector family depends only on the planes. -/
+theorem period_choice_independent (P P' : HolomorphicPeriodFamily F a R)
+    (h : ∀ b, P.plane b = P'.plane b) :
+    Hol (vectorAtlas P).charts (vectorAtlas P').charts id ∧
+    Hol (vectorAtlas P').charts (vectorAtlas P).charts id := by
+  have hf : ∀ b, Hol (fibreAtlas P b).charts (vectorAtlas P').charts (fun x => (b,x)) := fun b =>
+    @ContMDiff.comp ℂ _ F _ _ F _ 𝓘(ℂ, F) V _ F _ _ F _ 𝓘(ℂ, F) V _ (E × F) _ _ (E × F) _
+      𝓘(ℂ, E × F) (B × V) _ (fibreAtlas P b).charts (fibreAtlas P' b).charts
+      (vectorAtlas P').charts id 1 (fun x => (b, x)) ((vector_sections_fibres P').2 b)
+      (fibreAtlas_id_hol a R P P' b (h b))
+  obtain ⟨h1, h2⟩ := vectorAtlas_unique P (vectorAtlas P') (vectorAtlas_real_compatible P')
+    hf (vector_sections_fibres P').1
+  exact ⟨h2, h1⟩
 
 end
 

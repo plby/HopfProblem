@@ -354,7 +354,8 @@ theorem normalized_frame_exists (b₀ : B) :
   let _i := a.charts
   have _j := a.manifold
   have hcF : CompleteSpace F := FiniteDimensional.complete ℂ F
-  obtain ⟨Q, hb₀Q, -⟩ := quotientFrame_exists P b₀
+  obtain ⟨Q, hb₀Q⟩ : ∃ Q : QuotientFrame P, b₀ ∈ Q.domain :=
+    ⟨frameAt P b₀, mem_frameAt_domain P b₀⟩
   have hQh : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 Q.matrix Q.domain := Q.holomorphic
   -- complex coordinates on `F` and the frame read in them
   have hn : Module.finrank ℂ F = Module.finrank ℂ (Fin n → ℂ) := by rw [Module.finrank_fin_fun]

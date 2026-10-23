@@ -46,21 +46,37 @@ ledger §3 allows archive text that does not compile).
   Checks: C2 closure `EXIT 0`; `Unused Lib.AxiomAudit` `EXIT 0`, all new/archived axiom lines
   within [propext, Classical.choice, Quot.sound].
 
+- Boundary B (quotient primitive) — commit: see `git log` "(C2 exchange B)".
+  `real_bijective_kernel_period` (PeriodPlane; proof = old `ker_transverse` + `ker_finrank`);
+  `HolomorphicPeriodFamily.localFrame` → `localQuotient`; `frameAt`/`mem_frameAt_domain`
+  chosen directly from `localQuotient` (moved before `frameChange`); new
+  `injective_frame_localQuotient` (old `quotientFrame_exists` construction, `hd` instead of
+  `P.finrank_eq`); `kernel_holomorphic` with `U = ⊤`; `QuotientMatrixInput`,
+  `ofQuotientMatrices`, `ofQuotientMatrices_kernel` moved to PeriodFrame (new body via
+  `real_bijective_kernel_period`); `fibreAtlas_id_hol`, `period_choice_independent` moved to
+  PeriodFamily (explicit `a R` kept; `holComp`/`contDiffOn_complex_of_real` replaced by an
+  explicit `@ContMDiff.comp` and a constant-derivative argument, since those helpers live in
+  later files); `vectorAtlas_unique` lost `hp`; `normalized_frame_exists` takes
+  `frameAt P b₀`; `pair` (rank by the injective doubled subtype map, quotient by
+  `L × L`); `pullbackFamily` composes quotient matrices. MatrixInput is now an import facade.
+  Archived compiling: `graphPlane`, `graphPlane_mem`, `graphPlane_unique`, `period_graph_open`
+  (Unused PeriodPlane), `HolomorphicPeriodFamily.finrank_eq` (Unused PeriodFrame),
+  `ker_transverse`, `ker_finrank`, `kernel_localFrame` (Unused MatrixInput). Archived as text
+  (use the old field): `quotientFrame_exists`, `pair_localFrame`, old structure, old
+  `frameAt`, old bodies of `kernel_holomorphic`, `normalized_frame_exists`,
+  `ofQuotientMatrices`, `pair`, `pullbackFamily`.
+  Checks: C2 closure `EXIT 0`; `Unused Lib.AxiomAudit Center.Native.Complex.ClosedCenter
+  Center.Proof.AxiomAudit` `EXIT 0`, axiom lines within [propext, Classical.choice, Quot.sound].
+
 ## Next
 
-- Boundary B (quotient primitive). Plan notes:
-  * `real_bijective_kernel_period` in PeriodPlane (P036 pointwise algebra; old `ker_transverse`
-    / `ker_finrank` in MatrixInput contain the mathematics).
-  * `HolomorphicPeriodFamily.localFrame` → `localQuotient` (ledger N03 signature).
-  * `injective_frame_localQuotient`: the old `quotientFrame_exists` proof (PeriodFrame) is the
-    construction, with `hd` replacing `P.finrank_eq`, kernel = range M z.
-  * `frameAt`/`mem_frameAt_domain` direct from localQuotient; `kernel_holomorphic` with U = B;
-    `pair`, `pullbackFamily`; move `QuotientMatrixInput`/`ofQuotientMatrices(_kernel)` to
-    PeriodFrame, `fibreAtlas_id_hol`/`period_choice_independent` to PeriodFamily;
-    `normalized_frame_exists` uses `frameAt P b₀`; `vectorAtlas_unique` loses `hp`.
-  * Archive: graphPlane ×4, finrank_eq, quotientFrame_exists, kernel_localFrame, ker_transverse,
-    ker_finrank, pair_localFrame; old bodies of kernel_holomorphic, normalized_frame_exists,
-    pullbackFamily, ofQuotientMatrices as text.
+- Boundary C (literal fibre quotient and generic affine descent): ledger §5 C, decomposition
+  §3.2, ledger N07/N08/N12/N19/N30 records. Archive `map_discreteTopology`,
+  `quotientHomeomorph`, `_add`, `_neg` after their transport consumers are replaced; old
+  `fibreTorusAtlas` definition and old proofs of `torus_fibres`, `fibre_uniformization`,
+  `fibre_affine_hol` as text.
+- Then D (binder cleanup, shear clause (5), anchored projections, `torus_base_change`),
+  E (alternating bridge, native closure, final checks and receipt).
 
 ## RETURNs
 

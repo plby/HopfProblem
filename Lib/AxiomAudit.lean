@@ -9649,14 +9649,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.quotient_intertwines
 #check @ComplexGeometry.plane_half_dimension
 #print axioms ComplexGeometry.plane_half_dimension
-#check @ComplexGeometry.graphPlane
-#print axioms ComplexGeometry.graphPlane
-#check @ComplexGeometry.graphPlane_mem
-#print axioms ComplexGeometry.graphPlane_mem
-#check @ComplexGeometry.graphPlane_unique
-#print axioms ComplexGeometry.graphPlane_unique
-#check @ComplexGeometry.period_graph_open
-#print axioms ComplexGeometry.period_graph_open
+#check @ComplexGeometry.real_bijective_kernel_period
+#print axioms ComplexGeometry.real_bijective_kernel_period
 
 
 /-! ## `Lib.Geometry.Complex.PeriodFrame` -/
@@ -9671,8 +9665,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.HolomorphicPeriodFamily.transverse
 #check @ComplexGeometry.HolomorphicPeriodFamily.rank
 #print axioms ComplexGeometry.HolomorphicPeriodFamily.rank
-#check @ComplexGeometry.HolomorphicPeriodFamily.localFrame
-#print axioms ComplexGeometry.HolomorphicPeriodFamily.localFrame
+#check @ComplexGeometry.HolomorphicPeriodFamily.localQuotient
+#print axioms ComplexGeometry.HolomorphicPeriodFamily.localQuotient
 #check @ComplexGeometry.QuotientFrame
 #print axioms ComplexGeometry.QuotientFrame
 #check @ComplexGeometry.QuotientFrame.mk
@@ -9687,8 +9681,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.QuotientFrame.surjective
 #check @ComplexGeometry.QuotientFrame.kernel
 #print axioms ComplexGeometry.QuotientFrame.kernel
-#check @ComplexGeometry.quotientFrame_exists
-#print axioms ComplexGeometry.quotientFrame_exists
+#check @ComplexGeometry.frameAt
+#print axioms ComplexGeometry.frameAt
+#check @ComplexGeometry.mem_frameAt_domain
+#print axioms ComplexGeometry.mem_frameAt_domain
+#check @ComplexGeometry.injective_frame_localQuotient
+#print axioms ComplexGeometry.injective_frame_localQuotient
 #check @ComplexGeometry.frameChange
 #print axioms ComplexGeometry.frameChange
 #check @ComplexGeometry.frameChange_apply

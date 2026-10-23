@@ -197,16 +197,6 @@ theorem holOn_prodMap {X₁ : Type u} [NormedAddCommGroup X₁] [NormedSpace ℂ
   exact (ContinuousLinearMap.prodMapL ℂ X₁ X₂ X₁ X₂).contDiff.contMDiff.comp_contMDiffOn
     (hM'.prodMk_space hM')
 
-theorem pair_localFrame (b : B) : ∃ U : TopologicalSpace.Opens B, b ∈ U ∧
-    ∃ M : B → (F × F →L[ℂ] W × W),
-      HolOn a.charts (inferInstance : ChartedSpace (F × F →L[ℂ] W × W) (F × F →L[ℂ] W × W)) M U ∧
-      ∀ z ∈ U, Function.Injective (M z) ∧
-        (M z).toLinearMap.range = (P.plane z).prod (P.plane z) := by
-  obtain ⟨U, hbU, M, hM, hMU⟩ := P.localFrame b
-  refine ⟨U, hbU, fun z => (M z).prodMap (M z), holOn_prodMap hM, fun z hz => ?_⟩
-  refine ⟨(hMU z hz).1.prodMap (hMU z hz).1, ?_⟩
-  rw [ContinuousLinearMap.coe_prodMap, LinearMap.range_prodMap, (hMU z hz).2]
-
 /-- The doubled period family `b ↦ P_b × P_b` in `W × W`. -/
 def HolomorphicPeriodFamily.pair : HolomorphicPeriodFamily (F × F) a R.pair where
   plane b := (P.plane b).prod (P.plane b)
@@ -216,9 +206,19 @@ def HolomorphicPeriodFamily.pair : HolomorphicPeriodFamily (F × F) a R.pair whe
     · rw [Submodule.prod_inf_prod, (P.transverse b).inf_eq_bot, Submodule.prod_bot]
     · rw [Submodule.prod_sup_prod, (P.transverse b).sup_eq_top, Submodule.prod_top]
   rank b := by
-    obtain ⟨U, hbU, M, -, hMU⟩ := pair_localFrame P b
-    rw [← (hMU b hbU).2, LinearMap.finrank_range_of_inj (hMU b hbU).1]
-  localFrame := pair_localFrame P
+    have hι : Function.Injective ((P.plane b).subtype.prodMap (P.plane b).subtype) := by
+      rw [LinearMap.coe_prodMap]
+      exact (P.plane b).injective_subtype.prodMap (P.plane b).injective_subtype
+    have hr : LinearMap.range ((P.plane b).subtype.prodMap (P.plane b).subtype) =
+        (P.plane b).prod (P.plane b) := by
+      rw [LinearMap.range_prodMap, Submodule.range_subtype]
+    rw [← hr, LinearMap.finrank_range_of_inj hι, Module.finrank_prod, Module.finrank_prod,
+      P.rank b]
+  localQuotient b := by
+    obtain ⟨U, hbU, L, hL, hLU⟩ := P.localQuotient b
+    refine ⟨U, hbU, fun z => (L z).prodMap (L z), holOn_prodMap hL, fun z hz =>
+      ⟨(hLU z hz).1.prodMap (hLU z hz).1, ?_⟩⟩
+    rw [ContinuousLinearMap.coe_prodMap, LinearMap.ker_prodMap, (hLU z hz).2]
 
 /-- The diagonal quotient frame `L_b × L_b` of the doubled family. -/
 def QuotientFrame.pair (Q : QuotientFrame P) : QuotientFrame P.pair where

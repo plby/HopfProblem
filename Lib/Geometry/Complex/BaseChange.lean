@@ -88,15 +88,15 @@ def pullbackFamily (P : HolomorphicPeriodFamily F a R) (a' : Atlas E' B') (f : B
   plane b := P.plane (f b)
   transverse b := P.transverse (f b)
   rank b := P.rank (f b)
-  localFrame b := by
-    obtain ⟨U, hbU, M, hM, hMr⟩ := P.localFrame (f b)
-    refine ⟨⟨f ⁻¹' U, U.isOpen.preimage (hol_continuous a'.charts a.charts hf)⟩, hbU, M ∘ f, ?_,
-      fun z hz => hMr (f z) hz⟩
+  localQuotient b := by
+    obtain ⟨U, hbU, L, hL, hLr⟩ := P.localQuotient (f b)
+    refine ⟨⟨f ⁻¹' U, U.isOpen.preimage (hol_continuous a'.charts a.charts hf)⟩, hbU, L ∘ f, ?_,
+      fun z hz => hLr (f z) hz⟩
     letI := a.charts
     letI := a'.charts
-    have hM' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M U := hM
+    have hL' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 L U := hL
     have hf' : ContMDiff 𝓘(ℂ, E') 𝓘(ℂ, E) 1 f := hf
-    exact hM'.comp hf'.contMDiffOn fun z hz => hz
+    exact hL'.comp hf'.contMDiffOn fun z hz => hz
 
 theorem pullbackFamily_plane (b : B') : (pullbackFamily P a' f hf).plane b = P.plane (f b) := rfl
 

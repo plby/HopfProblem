@@ -9,11 +9,13 @@ import Lib.Geometry.Complex.PeriodPlane
 # Holomorphic quotient matrices and frame changes
 
 A holomorphic period family over a complex manifold `B` (`HolomorphicPeriodFamily F a R`) is a
-family of period planes `P_b ⊂ W` of constant rank `dim F` which locally are the images of
-holomorphic injective frames `F → W`. A quotient frame (`QuotientFrame`) is a holomorphic family
-of surjections `L_b : W → F` with kernel `P_b` on an open set; near every point one exists, with
-a right inverse (`quotientFrame_exists`): normalize the local frame by a fixed left inverse
-`π` of the frame at the centre and take `w ↦ w − N_b(π w)`, read through a complement of `ker π`.
+family of period planes `P_b ⊂ W` of constant rank `dim F` which locally are the kernels of
+holomorphic families of surjections `W → F` (the local quotient matrices). A quotient frame
+(`QuotientFrame`) is such a family on an open set; `frameAt P b` is one around `b`. A
+holomorphic family of injective frames `F → W` with `dim W = 2 dim F` gives local quotient
+matrices with kernel its image (`injective_frame_localQuotient`): normalize the frame by a fixed
+left inverse `π` of the frame at the centre and take `w ↦ w − N_b(π w)`, read through the kernel
+of `π`.
 
 Two quotient frames differ on their common domain by a unique invertible endomorphism of `F`
 (`frameChange`, `frameChange_apply`), which varies holomorphically (`frameChange_holomorphic`:
@@ -21,10 +23,11 @@ locally it is `L'_b ∘ ι ∘ (L_b ∘ ι)⁻¹` for a fixed right inverse `ι`
 identity (`frameChange_cocycle`). The quotient bundle `⨆_b W ⧸ P_b` (`QuotientBundle`) carries the
 complex structure glued from the charts `[b, w] ↦ (ζ b, L_b w)` (`quotientBundleAtlas`,
 `quotientBundleChart`); any such chart for a holomorphic base chart is holomorphic
-(`quotientBundleChart_holomorphic`). Conversely a holomorphic family of surjections with
-transverse kernels of half dimension has holomorphically varying kernel
-(`kernel_holomorphic`): the kernel of `L_b` is the image of `(1 − ι_b L_b) ∘ j` for a frame `j`
-of the kernel at the centre and the local right inverses `ι_b = ι (L_b ι)⁻¹`.
+(`quotientBundleChart_holomorphic`). A holomorphic family of surjections with transverse kernels
+of half dimension is itself a quotient matrix of the family of its kernels
+(`kernel_holomorphic`). Local holomorphic families of maps `W → F`, bijective on the real form
+and with equal kernels on overlaps, define the family of their kernels
+(`QuotientMatrixInput`, `ofQuotientMatrices`, `ofQuotientMatrices_kernel`).
 -/
 
 noncomputable section
@@ -85,16 +88,16 @@ variable (F : Type uF) [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteD
 variable (a : Atlas E B) (R : RealForm V W)
 include fdE fdV fdW fdF
 
-/-- A holomorphic family of period planes of rank `dim F` over `B`: locally the images of
-holomorphic injective frames `F → W`. -/
+/-- A holomorphic family of period planes of rank `dim F` over `B`: locally the kernels of
+holomorphic families of surjections `W → F`. -/
 structure HolomorphicPeriodFamily where
   plane : B → Submodule ℂ W
   transverse : ∀ b, IsCompl (plane b) (conjugate R (plane b))
   rank : ∀ b, Module.finrank ℂ (plane b) = Module.finrank ℂ F
-  localFrame : ∀ b : B, ∃ U : TopologicalSpace.Opens B, b ∈ U ∧
-    ∃ M : B → (F →L[ℂ] W),
-      HolOn a.charts (inferInstance : ChartedSpace (F →L[ℂ] W) (F →L[ℂ] W)) M U ∧
-      ∀ z ∈ U, Function.Injective (M z) ∧ (M z).toLinearMap.range = plane z
+  localQuotient : ∀ b : B, ∃ U : TopologicalSpace.Opens B, b ∈ U ∧
+    ∃ L : B → (W →L[ℂ] F),
+      HolOn a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F)) L U ∧
+      ∀ z ∈ U, Function.Surjective (L z) ∧ (L z).toLinearMap.ker = plane z
 
 end
 
@@ -130,77 +133,85 @@ include fdE fdV fdW fdF
 variable {F a R}
 variable (P : HolomorphicPeriodFamily F a R)
 
-/-- The ambient space of a period family has twice the dimension of the fibre model. -/
-theorem HolomorphicPeriodFamily.finrank_eq (P : HolomorphicPeriodFamily F a R) (b : B) :
-    Module.finrank ℂ W = 2 * Module.finrank ℂ F := by
-  have h₁ := Submodule.finrank_sup_add_finrank_inf_eq (P.plane b) (conjugate R (P.plane b))
-  rw [(P.transverse b).sup_eq_top, (P.transverse b).inf_eq_bot, finrank_top, finrank_bot,
-    add_zero] at h₁
-  have h₂ := plane_half_dimension R (P.plane b) (P.transverse b)
-  have h₃ := plane_half_dimension R (conjugate R (P.plane b))
-    (by rw [conjugate_conjugate]; exact (P.transverse b).symm)
-  rw [P.rank b] at h₂
-  rw [h₁, P.rank b]
-  omega
+/-- A quotient frame around a point of the base, chosen from the local quotient matrices of
+the family. -/
+def frameAt (b : B) : QuotientFrame P where
+  domain := Classical.choose (P.localQuotient b)
+  matrix := Classical.choose (Classical.choose_spec (P.localQuotient b)).2
+  holomorphic := (Classical.choose_spec (Classical.choose_spec (P.localQuotient b)).2).1
+  surjective z hz := ((Classical.choose_spec (Classical.choose_spec (P.localQuotient b)).2).2 z hz).1
+  kernel z hz := ((Classical.choose_spec (Classical.choose_spec (P.localQuotient b)).2).2 z hz).2
 
-theorem quotientFrame_exists (b : B) :
-    ∃ Q : QuotientFrame P, b ∈ Q.domain ∧ ∃ s : F →L[ℂ] W,
-      ∀ z ∈ Q.domain, (Q.matrix z).comp s = ContinuousLinearMap.id ℂ F := by
+theorem mem_frameAt_domain (b : B) : b ∈ (frameAt P b).domain :=
+  (Classical.choose_spec (P.localQuotient b)).1
+
+/-- A holomorphic family of injective frames `M_z : F → W` with `dim W = 2 dim F` has, near each
+point `b₀`, a holomorphic family of surjections `L_z : W → F` with kernel the image of `M_z`:
+for a left inverse `π` of `M_{b₀}`, `L_z` is `w ↦ w − M_z (π M_z)⁻¹ π w`, read in the kernel of
+`π`, which has the dimension of `F`. -/
+theorem injective_frame_localQuotient (D : TopologicalSpace.Opens B)
+    (M : B → (F →L[ℂ] W))
+    (hM : HolOn a.charts (inferInstance : ChartedSpace (F →L[ℂ] W) (F →L[ℂ] W)) M D)
+    (hi : ∀ z ∈ D, Function.Injective (M z))
+    (hd : Module.finrank ℂ W = 2 * Module.finrank ℂ F) (b₀ : B) (hb₀ : b₀ ∈ D) :
+    ∃ U : TopologicalSpace.Opens B, b₀ ∈ U ∧ (U : Set B) ⊆ D ∧
+      ∃ L : B → (W →L[ℂ] F),
+        HolOn a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F)) L U ∧
+        ∀ z ∈ U, Function.Surjective (L z) ∧ (L z).toLinearMap.ker = (M z).toLinearMap.range := by
   have : CompleteSpace F := FiniteDimensional.complete ℂ F
-  obtain ⟨U, hbU, M, hM, hMU⟩ := P.localFrame b
   let _i := a.charts
-  have hM' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M U := hM
-  -- a left inverse `π` of the frame at `b`
-  obtain ⟨π₀, hπ₀⟩ := LinearMap.exists_leftInverse_of_injective (M b).toLinearMap
-    (LinearMap.ker_eq_bot.2 (hMU b hbU).1)
+  have hM' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M D := hM
+  -- a left inverse `π` of the frame at `b₀`
+  obtain ⟨π₀, hπ₀⟩ := LinearMap.exists_leftInverse_of_injective (M b₀).toLinearMap
+    (LinearMap.ker_eq_bot.2 (hi b₀ hb₀))
   let π : W →L[ℂ] F := LinearMap.toContinuousLinearMap π₀
-  have hπ : ∀ f, π (M b f) = f := fun f => LinearMap.congr_fun hπ₀ f
+  have hπ : ∀ f, π (M b₀ f) = f := fun f => LinearMap.congr_fun hπ₀ f
   -- the kernel of `π` is a complement of the plane at `b`, identified with `F`
-  have hπs : Function.Surjective π := fun f => ⟨M b f, hπ f⟩
+  have hπs : Function.Surjective π := fun f => ⟨M b₀ f, hπ f⟩
   have hK : Module.finrank ℂ (LinearMap.ker π.toLinearMap) = Module.finrank ℂ F := by
     have h₁ := LinearMap.finrank_range_add_finrank_ker (π : W →ₗ[ℂ] F)
-    rw [LinearMap.range_eq_top.2 hπs, finrank_top, P.finrank_eq b] at h₁
+    rw [LinearMap.range_eq_top.2 hπs, finrank_top, hd] at h₁
     omega
   let φ : LinearMap.ker π.toLinearMap ≃ₗ[ℂ] F :=
     LinearEquiv.ofFinrankEq (R := ℂ) (LinearMap.ker π.toLinearMap) F hK
   let Φ : W →L[ℂ] F := LinearMap.toContinuousLinearMap
     (φ.toLinearMap ∘ₗ LinearMap.codRestrict (LinearMap.ker π.toLinearMap)
-      (LinearMap.id - (M b).toLinearMap ∘ₗ π.toLinearMap)
+      (LinearMap.id - (M b₀).toLinearMap ∘ₗ π.toLinearMap)
       (fun w => by simp [LinearMap.mem_ker, hπ]))
   have hΦk : ∀ k : LinearMap.ker π.toLinearMap, Φ k = φ k := by
     intro k
     have hk : π k = 0 := LinearMap.mem_ker.1 k.2
     show φ (LinearMap.codRestrict (LinearMap.ker π.toLinearMap)
-      ((LinearMap.id : W →ₗ[ℂ] W) - (M b).toLinearMap ∘ₗ π.toLinearMap) _ k) = φ k
+      ((LinearMap.id : W →ₗ[ℂ] W) - (M b₀).toLinearMap ∘ₗ π.toLinearMap) _ k) = φ k
     congr 1
     ext
     simp [hk]
   -- the normalized frame, the quotient matrix and its domain
   let N : B → (F →L[ℂ] W) := fun z => (M z).comp (Ring.inverse (π.comp (M z)))
   let L : B → (W →L[ℂ] F) := fun z => Φ.comp (ContinuousLinearMap.id ℂ W - (N z).comp π)
-  let D : Set B := (U : Set B) ∩ {z | IsUnit (π.comp (M z))}
-  have hD : IsOpen D :=
+  let D' : Set B := (D : Set B) ∩ {z | IsUnit (π.comp (M z))}
+  have hD' : IsOpen D' :=
     ContinuousOn.isOpen_inter_preimage (f := fun z => π.comp (M z))
-      (t := {T : F →L[ℂ] F | IsUnit T}) (continuousOn_const.clm_comp hM'.continuousOn) U.2
+      (t := {T : F →L[ℂ] F | IsUnit T}) (continuousOn_const.clm_comp hM'.continuousOn) D.2
       Units.isOpen
-  have hbD : b ∈ D := by
-    refine ⟨hbU, ?_⟩
-    show IsUnit (π.comp (M b))
-    rw [show π.comp (M b) = 1 from ContinuousLinearMap.ext hπ]
+  have hbD : b₀ ∈ D' := by
+    refine ⟨hb₀, ?_⟩
+    show IsUnit (π.comp (M b₀))
+    rw [show π.comp (M b₀) = 1 from ContinuousLinearMap.ext hπ]
     exact isUnit_one
-  have hπN : ∀ z ∈ D, ∀ f, π (N z f) = f := fun z hz f => by
+  have hπN : ∀ z ∈ D', ∀ f, π (N z f) = f := fun z hz f => by
     show π ((M z) (Ring.inverse (π ∘SL M z) f)) = f
     rw [← ContinuousLinearMap.comp_apply π (M z), comp_ringInverse_apply hz.2]
-  have hker_mem : ∀ z ∈ D, ∀ w, w - N z (π w) ∈ LinearMap.ker π.toLinearMap := fun z hz w => by
+  have hker_mem : ∀ z ∈ D', ∀ w, w - N z (π w) ∈ LinearMap.ker π.toLinearMap := fun z hz w => by
     rw [LinearMap.mem_ker, map_sub]
     show π w - π (N z (π w)) = 0
     rw [hπN z hz, sub_self]
-  have hL_eq : ∀ z (hz : z ∈ D), ∀ w, L z w = φ ⟨w - N z (π w), hker_mem z hz w⟩ :=
+  have hL_eq : ∀ z (hz : z ∈ D'), ∀ w, L z w = φ ⟨w - N z (π w), hker_mem z hz w⟩ :=
     fun z hz w => hΦk ⟨_, hker_mem z hz w⟩
-  have hL_zero : ∀ z ∈ D, ∀ w, L z w = 0 ↔ w = N z (π w) := fun z hz w => by
+  have hL_zero : ∀ z ∈ D', ∀ w, L z w = 0 ↔ w = N z (π w) := fun z hz w => by
     rw [hL_eq z hz, map_eq_zero_iff φ φ.injective, Submodule.mk_eq_zero, sub_eq_zero]
-  have hplane : ∀ z ∈ D, ∀ w, w ∈ P.plane z ↔ w = N z (π w) := fun z hz w => by
-    rw [← (hMU z hz.1).2, LinearMap.mem_range]
+  have hplane : ∀ z ∈ D', ∀ w, w ∈ (M z).toLinearMap.range ↔ w = N z (π w) := fun z hz w => by
+    rw [LinearMap.mem_range]
     constructor
     · rintro ⟨f, rfl⟩
       show M z f = M z (Ring.inverse (π ∘SL M z) (π (M z f)))
@@ -211,7 +222,7 @@ theorem quotientFrame_exists (b : B) :
   let s : F →L[ℂ] W :=
     LinearMap.toContinuousLinearMap ((LinearMap.ker π.toLinearMap).subtype ∘ₗ φ.symm.toLinearMap)
   have hs_mem : ∀ f, π (s f) = 0 := fun f => LinearMap.mem_ker.1 (φ.symm f).2
-  have hLs : ∀ z ∈ D, ∀ f, L z (s f) = f := fun z hz f => by
+  have hLs : ∀ z ∈ D', ∀ f, L z (s f) = f := fun z hz f => by
     rw [hL_eq z hz]
     have h : (⟨s f - N z (π (s f)), hker_mem z hz (s f)⟩ : LinearMap.ker π.toLinearMap) = φ.symm f := by
       ext
@@ -219,16 +230,16 @@ theorem quotientFrame_exists (b : B) :
       rfl
     rw [h, LinearEquiv.apply_symm_apply]
   -- holomorphy of the quotient matrix
-  have hL : HolOn a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F)) L D := by
-    have hM'' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M D := hM'.mono inter_subset_left
+  have hL : HolOn a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F)) L D' := by
+    have hM'' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M D' := hM'.mono inter_subset_left
     have hinv : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] F) 1
-        (fun z => Ring.inverse (π.comp (M z))) D :=
-      holOn_ringInverse a hD (contMDiffOn_const.clm_comp hM'') (fun z hz => hz.2)
-    show ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 L D
+        (fun z => Ring.inverse (π.comp (M z))) D' :=
+      holOn_ringInverse a hD' (contMDiffOn_const.clm_comp hM'') (fun z hz => hz.2)
+    show ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 L D'
     exact contMDiffOn_const.clm_comp
       (contMDiffOn_const.sub ((hM''.clm_comp hinv).clm_comp contMDiffOn_const))
-  refine ⟨⟨⟨D, hD⟩, L, hL, fun z hz f => ⟨s f, hLs z hz f⟩, fun z hz => ?_⟩, hbD, s,
-    fun z hz => ContinuousLinearMap.ext (hLs z hz)⟩
+  refine ⟨⟨D', hD'⟩, hbD, fun z hz => hz.1, L, hL, fun z hz =>
+    ⟨fun f => ⟨s f, hLs z hz f⟩, ?_⟩⟩
   ext w
   rw [LinearMap.mem_ker, hplane z hz]
   exact hL_zero z hz w
@@ -547,12 +558,6 @@ theorem quotientBundleChart_mk (Q : QuotientFrame P) (e : OpenPartialHomeomorph 
   show (e b, if b ∈ Q.domain then Q.matrix b w else 0) = (e b, Q.matrix b w)
   rw [if_pos (QuotientFrame.mem_domain_of_subset he hb)]
 
-/-- A quotient frame around a point of the base. -/
-def frameAt (b : B) : QuotientFrame P := Classical.choose (quotientFrame_exists P b)
-
-theorem mem_frameAt_domain (b : B) : b ∈ (frameAt P b).domain :=
-  (Classical.choose_spec (quotientFrame_exists P b)).1
-
 /-- The base chart at a point, restricted to the domain of the frame there. -/
 def baseChartAt (b : B) : OpenPartialHomeomorph B E :=
   letI := a.charts; (chartAt E b).restr (frameAt P b).domain
@@ -681,13 +686,15 @@ theorem quotientBundleChart_holomorphic (Q : QuotientFrame P) (e : OpenPartialHo
       exact quotientBundleChart_trans P Q Q' e e' he he' hm hm'
   exact ⟨contMDiffOn_of_mem_maximalAtlas hmem, contMDiffOn_symm_of_mem_maximalAtlas hmem⟩
 
+/-- A holomorphic family of surjections `W → F` with transverse kernels, and `dim W = 2 dim F`,
+is a holomorphic period family with these kernels: the family itself is a global quotient
+matrix, and rank-nullity gives the rank. -/
 theorem kernel_holomorphic (L : B → (W →L[ℂ] F))
     (hL : Hol a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F)) L)
     (hs : ∀ b, Function.Surjective (L b))
     (ht : ∀ b, IsCompl (L b).toLinearMap.ker (conjugate R (L b).toLinearMap.ker))
     (hd : Module.finrank ℂ W = 2 * Module.finrank ℂ F) :
     ∃ P : HolomorphicPeriodFamily F a R, ∀ b, P.plane b = (L b).toLinearMap.ker := by
-  have : CompleteSpace F := FiniteDimensional.complete ℂ F
   let _i := a.charts
   have hL' : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 L := hL
   have hrank : ∀ b, Module.finrank ℂ (LinearMap.ker (L b).toLinearMap) = Module.finrank ℂ F := by
@@ -695,70 +702,54 @@ theorem kernel_holomorphic (L : B → (W →L[ℂ] F))
     have h₁ := LinearMap.finrank_range_add_finrank_ker (L b).toLinearMap
     rw [LinearMap.range_eq_top.2 (hs b), finrank_top, hd] at h₁
     omega
-  refine ⟨⟨fun b => (L b).toLinearMap.ker, ht, hrank, fun b₀ => ?_⟩, fun b => rfl⟩
-  -- a right inverse `ι` of `L b₀` and a frame `j` of its kernel
-  obtain ⟨ι₀, hι₀⟩ := LinearMap.exists_rightInverse_of_surjective (L b₀).toLinearMap
-    (LinearMap.range_eq_top.2 (hs b₀))
-  let ι : F →L[ℂ] W := LinearMap.toContinuousLinearMap ι₀
-  have hι : ∀ f, L b₀ (ι f) = f := fun f => LinearMap.congr_fun hι₀ f
-  let φ : F ≃ₗ[ℂ] LinearMap.ker (L b₀).toLinearMap :=
-    LinearEquiv.ofFinrankEq (R := ℂ) F (LinearMap.ker (L b₀).toLinearMap) (hrank b₀).symm
-  let j : F →L[ℂ] W :=
-    LinearMap.toContinuousLinearMap ((LinearMap.ker (L b₀).toLinearMap).subtype ∘ₗ φ.toLinearMap)
-  have hj_mem : ∀ f, L b₀ (j f) = 0 := fun f => LinearMap.mem_ker.1 (φ f).2
-  have hj_inj : Function.Injective j := fun f f' h => φ.injective (Subtype.ext h)
-  have hj_range : ∀ w, L b₀ w = 0 → ∃ f, j f = w := fun w hw =>
-    ⟨φ.symm ⟨w, LinearMap.mem_ker.2 hw⟩, by
-      show ((φ (φ.symm ⟨w, LinearMap.mem_ker.2 hw⟩)) : W) = w
-      rw [LinearEquiv.apply_symm_apply]⟩
-  -- the open set where `L_z ∘ ι` stays invertible, and the frame of the kernels there
-  let U : Set B := {z | IsUnit ((L z).comp ι)}
-  have hU : IsOpen U := by
-    have h : Continuous fun z => (L z).comp ι := hL'.continuous.clm_comp continuous_const
-    exact h.isOpen_preimage _ Units.isOpen
-  have hb₀U : b₀ ∈ U := by
-    show IsUnit ((L b₀).comp ι)
-    rw [show (L b₀).comp ι = 1 from ContinuousLinearMap.ext hι]
-    exact isUnit_one
-  let M : B → (F →L[ℂ] W) := fun z =>
-    (ContinuousLinearMap.id ℂ W - ι.comp ((Ring.inverse ((L z).comp ι)).comp (L z))).comp j
-  have hM : ∀ z f, M z f = j f - ι (Ring.inverse ((L z).comp ι) (L z (j f))) := fun z f => rfl
-  refine ⟨⟨U, hU⟩, hb₀U, M, ?_, fun z hz => ⟨?_, ?_⟩⟩
-  · have hinv : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] F) 1
-        (fun z => Ring.inverse ((L z).comp ι)) U :=
-      holOn_ringInverse a hU (hL'.contMDiffOn.clm_comp contMDiffOn_const) fun z hz => hz
-    show ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F →L[ℂ] W) 1 M U
-    exact (contMDiffOn_const.sub ((contMDiffOn_const (c := ι)).clm_comp
-      (hinv.clm_comp hL'.contMDiffOn))).clm_comp contMDiffOn_const
-  · intro f f' hff'
-    have hz' : IsUnit ((L z).comp ι) := hz
-    have h₁ : j f - j f' = ι (Ring.inverse ((L z).comp ι) (L z (j f)) -
-        Ring.inverse ((L z).comp ι) (L z (j f'))) := by
-      rw [map_sub]
-      have h := hff'
-      rw [hM, hM, sub_eq_sub_iff_sub_eq_sub] at h
-      exact h
-    have h₂ : L b₀ (j f - j f') = 0 := by rw [map_sub, hj_mem, hj_mem, sub_self]
-    rw [h₁, hι] at h₂
-    have h₃ : j f = j f' := by rw [← sub_eq_zero, h₁, h₂, map_zero]
-    exact hj_inj h₃
-  · have hz' : IsUnit ((L z).comp ι) := hz
-    ext w
-    rw [LinearMap.mem_range, LinearMap.mem_ker]
-    constructor
-    · rintro ⟨f, rfl⟩
-      show L z (j f - ι (Ring.inverse ((L z).comp ι) (L z (j f)))) = 0
-      rw [map_sub, ← ContinuousLinearMap.comp_apply (L z) ι, comp_ringInverse_apply hz', sub_self]
-    · intro hw
-      have hw' : L z w = 0 := hw
-      obtain ⟨f, hf⟩ := hj_range (w - ι (L b₀ w)) (by rw [map_sub, hι, sub_self])
-      refine ⟨f, ?_⟩
-      show j f - ι (Ring.inverse ((L z).comp ι) (L z (j f))) = w
-      rw [hf]
-      have h : Ring.inverse ((L z).comp ι) (L z (w - ι (L b₀ w))) = -(L b₀ w) := by
-        rw [map_sub, hw', zero_sub, map_neg, ← ContinuousLinearMap.comp_apply (L z) ι,
-          ringInverse_comp_apply hz']
-      rw [h, map_neg, sub_neg_eq_add, sub_add_cancel]
+  refine ⟨⟨fun b => (L b).toLinearMap.ker, ht, hrank, fun b => ⟨⊤, trivial, L, ?_,
+    fun z _ => ⟨hs z, rfl⟩⟩⟩, fun b => rfl⟩
+  show ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 L _
+  exact hL'.contMDiffOn
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable (a : Atlas E B) (R : RealForm V W)
+include fdE fdV fdW fdF
+
+/-- Local holomorphic families of complex-linear maps `W → F`, bijective on the real form, with
+the same kernels on overlaps. -/
+structure QuotientMatrixInput where
+  Index : Type u
+  domain : Index → TopologicalSpace.Opens B
+  cover : ∀ b, ∃ i, b ∈ domain i
+  matrix : Index → B → (W →L[ℂ] F)
+  holomorphic : ∀ i, HolOn a.charts (inferInstance : ChartedSpace (W →L[ℂ] F) (W →L[ℂ] F))
+    (matrix i) (domain i)
+  real_bijective : ∀ i b, b ∈ domain i → Function.Bijective (fun v : V => matrix i b (R.embed v))
+  same_kernel : ∀ i j b, b ∈ domain i → b ∈ domain j →
+    (matrix i b).toLinearMap.ker = (matrix j b).toLinearMap.ker
+
+/-- The holomorphic period family whose planes are the kernels of matrix input. -/
+def ofQuotientMatrices (D : QuotientMatrixInput (F := F) a R)
+    [FiniteDimensional ℂ E] [FiniteDimensional ℝ V] [FiniteDimensional ℂ W]
+    [FiniteDimensional ℂ F] : HolomorphicPeriodFamily F a R where
+  plane b := (D.matrix (D.cover b).choose b).toLinearMap.ker
+  transverse b :=
+    (real_bijective_kernel_period R _ (D.real_bijective _ b (D.cover b).choose_spec)).2.1
+  rank b := (real_bijective_kernel_period R _ (D.real_bijective _ b (D.cover b).choose_spec)).2.2
+  localQuotient b := by
+    let i := (D.cover b).choose
+    have hb : b ∈ D.domain i := (D.cover b).choose_spec
+    refine ⟨D.domain i, hb, D.matrix i, D.holomorphic i, fun z hz =>
+      ⟨(real_bijective_kernel_period R _ (D.real_bijective i z hz)).1, ?_⟩⟩
+    exact D.same_kernel _ _ z hz (D.cover z).choose_spec
+
+theorem ofQuotientMatrices_kernel (D : QuotientMatrixInput (F := F) a R) (i : D.Index)
+    (b : B) (hb : b ∈ D.domain i) :
+    (ofQuotientMatrices a R D).plane b = (D.matrix i b).toLinearMap.ker :=
+  D.same_kernel _ _ b (D.cover b).choose_spec hb
 
 end
 
