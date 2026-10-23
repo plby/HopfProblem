@@ -3,33 +3,22 @@
 C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
 mathematical or interface return is established for N07.
 
-The code below implements the local-curve lemmas and P010 through a continuous
-bijective parametrization of the finite orbit quotient by the complex plane.
-It contains the chamber Riemann map, corner and side root charts, conformal
-extensions, finite inverse boundary limits, cusp-height escape in the given
-compactification, the closed-disc homeomorphism, three-point normalization to
-a half-plane, reflection normalization of the group, and the doubled orbit map.
-The final theorem is `trianglePlaneOrbit_equiv`.
+This archive contains 193 checked declarations through
+`triangleCoordinate_vertex_orders`. It constructs the closed-disc Riemann map,
+the normalized doubled orbit coordinate, its global holomorphic lift, the plane
+homeomorphism, the compactified sphere coordinate, and the transported atlas.
+The frozen biholomorphicity, normalization, holomorphicity, and orbit-separation
+outputs are proved. The marked multiplicities are exactly m and n.
 
-The source check and its 150-declaration axiom probe exited 0 through the guarded
-wrapper on cores 16–19. All axiom sets are contained in
-`[propext, Classical.choice, Quot.sound]`. This is not a completed N07 focused
-check. The continuous bijection's inverse has not yet been proved continuous or
-holomorphic; no final quotient atlas or sphere coordinate has been declared.
+The source and 193-declaration axiom probe exited 0 through the guarded wrapper
+on cores 16–19. All axiom sets are contained in
+`[propext, Classical.choice, Quot.sound]`. This is a prefix, not a completed N07
+focused check. The frozen uniqueness output, multiplicity one away from the
+marked orbits, and primitive cusp-pole expansion remain. No registered
+hypothesis was added. Do not register this module as a completed boundary yet.
 
 Restore the code block to `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`.
-Next: use the finite power half-charts and reflected formulas to prove local
-analyticity of the plane coordinate and continuity of its inverse. Then build
-the exact frozen compact quotient atlas and normalized sphere coordinate, and
-prove local orders, uniqueness, and the primitive cusp pole. The code follows
-the P010 normalization and doubling construction; it does not yet complete N07.
-
-The additional `DiscCompactification` import supplies a landed C1 inverse-limit
-helper certified under coordinator ruling (f); all supplier certificates are
-in the main receipt. No supplier source or frozen public type was changed.
-
-Source SHA-256: `085ded873540abfab554ffb87a75b170a0bfec7ef41d4994e7d3ab69399fc99f`.
-Model: GPT-6 (Codex), effort xhigh.
+Source SHA-256: `d1dd1a9cb9457005ec5b35ac51647ad7dc8e72af4fefaa20dc66b46245e75211`.
 
 ```lean
 /-
@@ -1866,6 +1855,682 @@ theorem trianglePlaneOrbit_equiv (q : MulAction.orbitRel.Quotient G UpperHalfPla
     trianglePlaneOrbit T (trianglePlaneEquiv T q) = q :=
   (Equiv.ofBijective (trianglePlaneOrbit T)
     ⟨trianglePlaneOrbit_injective T,trianglePlaneOrbit_surjective T⟩).apply_symm_apply q
+
+/-- Equal powers of a centered rotation coordinate give equal group orbits. -/
+theorem triangle_power_eq_orbit (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u‖ = 1)
+    (g : G) (k : ℕ) (hk : 0 < k) (horder : orderOf q = k)
+    (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
+      q * triangleCornerCoordinate p u z) (z w : UpperHalfPlane)
+    (he : triangleCornerCoordinate p u z ^ k = triangleCornerCoordinate p u w ^ k) :
+    triangleOrbit G z = triangleOrbit G w := by
+  letI : NeZero k := ⟨hk.ne'⟩
+  have hi := triangleCornerCoordinate_injective p
+    (norm_ne_zero_iff.mp (by rw [hu]; norm_num))
+  by_cases hw : triangleCornerCoordinate p u w = 0
+  · have hz : triangleCornerCoordinate p u z = 0 := by
+      apply (pow_eq_zero_iff hk.ne').mp
+      rw [he,hw,zero_pow hk.ne']
+    exact congrArg (triangleOrbit G) (hi (hz.trans hw.symm))
+  · have hp : IsPrimitiveRoot q k := IsPrimitiveRoot.iff_orderOf.mpr horder
+    obtain ⟨i,_,hpow⟩ := hp.eq_pow_of_pow_eq_one (ξ := triangleCornerCoordinate p u z /
+      triangleCornerCoordinate p u w) (by rw [div_pow,he,div_self (pow_ne_zero _ hw)])
+    apply Quotient.sound
+    refine ⟨g^i,hi ?_⟩
+    rw [triangle_rotation_powers p u q g hg,hpow,div_mul_cancel₀ _ hw]
+
+/-- The product of two incident reflections identifies equal powers of the centered corner coordinate. -/
+theorem triangle_vertex_power_eq_orbit (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (i j : Fin 3) (hi : T.reflection i p = p) (hj : T.reflection j p = p)
+    (g : G) (hg : ∀ z, g • z = T.reflection i (T.reflection j z))
+    (k : ℕ) (hk : 0 < k) (horder : orderOf g = k) (z w : UpperHalfPlane)
+    (he : triangleCornerCoordinate p u z ^ k = triangleCornerCoordinate p u w ^ k) :
+    triangleOrbit G z = triangleOrbit G w := by
+  obtain ⟨a,_,ha⟩ := triangle_reflection_rotated_coordinate T i p hi hu
+  obtain ⟨b,_,hb⟩ := triangle_reflection_rotated_coordinate T j p hj hu
+  have hrot (z : UpperHalfPlane) : triangleCornerCoordinate p u (g • z) =
+      (a*conj b)*triangleCornerCoordinate p u z := by
+    rw [hg,ha,hb,map_mul,Complex.conj_conj,mul_assoc]
+  exact triangle_power_eq_orbit p hu g k hk
+    ((triangle_rotation_order T p hu g hrot).trans horder) hrot z w he
+
+/-- A reflection whose local fixed diameter is real is conjugation in the centered coordinate. -/
+theorem triangle_reflection_of_real_diameter (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (i : Fin 3) (hi : T.reflection i p = p) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+    (hr : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (T.reflection i z = z ↔ (triangleCornerCoordinate p u z).im = 0)) :
+    ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (T.reflection i z) =
+      conj (triangleCornerCoordinate p u z) := by
+  obtain ⟨v,_,hv⟩ := triangle_reflection_rotated_coordinate T i p hi hu
+  have ht : 0 < ε/2 := by linarith
+  have htε : ε/2 < ε := by linarith
+  have hn : ‖conj u * (ε/2 : ℝ)‖ = ε/2 := by
+    rw [norm_mul,Complex.norm_conj,hu,one_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ht]
+  have hsmall : ‖conj u * (ε/2 : ℝ)‖ < 1 := by rw [hn]; linarith
+  let z : UpperHalfPlane := ⟨triangleDiscInverse p (conj u * (ε/2 : ℝ)),
+    triangleDiscInverse_im_pos p hsmall⟩
+  have hz : triangleCornerCoordinate p u z = (ε/2 : ℝ) := by
+    rw [triangleCornerCoordinate_factor p z u,triangleCoordinate_discInverse p hsmall,
+      ← mul_assoc,triangle_unit_mul_conj hu,one_mul]
+  have hnorm : ‖triangleCornerCoordinate p u z‖ < ε := by
+    rw [hz,Complex.norm_real,Real.norm_eq_abs,abs_of_pos ht]
+    exact htε
+  have hfix := (hr z hnorm).mpr (by rw [hz,Complex.ofReal_im])
+  have he := hv z
+  rw [hfix,hz,Complex.conj_ofReal] at he
+  have hv1 : v = 1 := by
+    apply mul_right_cancel₀ (Complex.ofReal_ne_zero.mpr ht.ne')
+    simpa only [one_mul] using he.symm
+  intro w
+  simpa only [hv1,one_mul] using hv w
+
+/-- Any side reflection has the same effect on orbit classes as the middle reflection. -/
+theorem triangleOrbit_side_reflection (i : Fin 3) (z : UpperHalfPlane) :
+    triangleOrbit G (T.reflection i z) = triangleOrbit G (T.reflection 1 z) := by
+  fin_cases i
+  · apply Quotient.sound
+    refine ⟨T.g₁,?_⟩
+    change T.g₁ • T.reflection 1 z = T.reflection 0 z
+    rw [T.first_product,T.involution]
+  · rfl
+  · apply Eq.symm
+    apply Quotient.sound
+    refine ⟨T.g₂,?_⟩
+    change T.g₂ • T.reflection 2 z = T.reflection 1 z
+    rw [T.second_product,T.involution]
+
+/-- A primitive corner sector has a real reflecting diameter and a power coordinate separating the finite rotation orbits. -/
+theorem triangle_sector_power_data (p : UpperHalfPlane) (k : ℕ) (hk : 0 < k)
+    (i j : Fin 3) (hi : T.reflection i p = p) (hj : T.reflection j p = p)
+    (g : G) (hg : ∀ z, g • z = T.reflection i (T.reflection j z)) (horder : orderOf g = k)
+    (hs : TriangleCornerSector T.chamber T.reflection p k i j) :
+    ∃ u : ℂ, ∃ ε : ℝ, ∃ a : Fin 3, ‖u‖ = 1 ∧ 0 < ε ∧ ε < 1 ∧
+      (∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+        (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+          triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ))) ∧
+      (∀ z : UpperHalfPlane, triangleCornerCoordinate p u (T.reflection a z) =
+        conj (triangleCornerCoordinate p u z)) ∧
+      ∀ z w : UpperHalfPlane, triangleCornerCoordinate p u z ^ k = triangleCornerCoordinate p u w ^ k →
+        triangleOrbit G z = triangleOrbit G w := by
+  obtain ⟨u,ε,hu,hε,hε1,hop,_,haxes⟩ := hs
+  have hrefl : ∃ a : Fin 3, ∀ z : UpperHalfPlane,
+      triangleCornerCoordinate p u (T.reflection a z) = conj (triangleCornerCoordinate p u z) := by
+    rcases haxes with ha | ha
+    · exact ⟨i,triangle_reflection_of_real_diameter T p hu i hi hε hε1
+        (fun z hz => (ha z hz).1)⟩
+    · exact ⟨j,triangle_reflection_of_real_diameter T p hu j hj hε hε1
+        (fun z hz => (ha z hz).1)⟩
+  obtain ⟨a,ha⟩ := hrefl
+  exact ⟨u,ε,a,hu,hε,hε1,hop,ha,triangle_vertex_power_eq_orbit T p hu i j hi hj g hg k hk horder⟩
+
+/-- Every finite boundary point has a primitive power chart whose real reflection agrees with the doubled orbit identification. -/
+theorem triangle_boundary_power_data (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ∃ k : ℕ, 0 < k ∧ (p = T.p₁ → k = m) ∧ (p = T.p₂ → k = n) ∧
+      (p ≠ T.p₁ → p ≠ T.p₂ → k = 1) ∧
+      ∃ u : ℂ, ∃ ε : ℝ, ∃ a : Fin 3, ‖u‖ = 1 ∧ 0 < ε ∧ ε < 1 ∧
+        (∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+          (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+            triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ))) ∧
+        (∀ z : UpperHalfPlane, triangleCornerCoordinate p u (T.reflection a z) =
+          conj (triangleCornerCoordinate p u z)) ∧
+        ∀ z w : UpperHalfPlane, triangleCornerCoordinate p u z ^ k = triangleCornerCoordinate p u w ^ k →
+          triangleOrbit G z = triangleOrbit G w := by
+  have hv := triangle_vertex_properties T
+  by_cases h₁ : p = T.p₁
+  · subst p
+    have hm : 0 < m := by have := T.orders.1; omega
+    refine ⟨m,hm,fun _ => rfl,fun h => (T.distinct h).elim,fun h => (h rfl).elim,?_⟩
+    exact triangle_sector_power_data T T.p₁ m hm 0 1 hv.1.2.1 hv.1.2.2 T.g₁
+      T.first_product T.first_order (triangle_primitive_sectors T).1
+  by_cases h₂ : p = T.p₂
+  · subst p
+    have hn : 0 < n := by have := T.orders.2.1; omega
+    refine ⟨n,hn,fun h => (h₁ h).elim,fun _ => rfl,fun _ h => (h rfl).elim,?_⟩
+    exact triangle_sector_power_data T T.p₂ n hn 1 2 hv.2.2.1 hv.2.2.2 T.g₂
+      T.second_product T.second_order (triangle_primitive_sectors T).2
+  obtain ⟨a,ha,ho⟩ := triangle_boundary_unique_reflection T p hp h₁ h₂
+  obtain ⟨u,ε,hu,hε,hε1,hlocal,hreal⟩ := triangle_side_halfDisc T p a (frontier_subset_closure hp) ha ho
+  refine ⟨1,by norm_num,fun h => (h₁ h).elim,fun h => (h₂ h).elim,fun _ _ => rfl,
+    u,ε,a,hu,hε,hε1,?_,triangle_reflection_of_real_diameter T p hu a ha hε hε1
+      (fun z _ => hreal z),?_⟩
+  · intro z hz
+    rw [hlocal z hz,triangle_upperHalf_polar]
+    simp only [Nat.cast_one,div_one]
+    constructor
+    · rintro ⟨t,θ,ht,hθ,hθπ,he⟩
+      have htε : t < ε := by rw [he,triangle_polar_norm ht.le] at hz; exact hz
+      exact ⟨t,θ,ht,htε,hθ,hθπ,he⟩
+    · rintro ⟨t,θ,ht,_,hθ,hθπ,he⟩
+      exact ⟨t,θ,ht,hθ,hθπ,he⟩
+  · intro z w he
+    simp only [pow_one] at he
+    exact congrArg (triangleOrbit G) (triangleCornerCoordinate_injective p
+      (norm_ne_zero_iff.mp (by rw [hu]; norm_num)) he)
+
+/-- The set-theoretic plane coordinate lifted to the upper half-plane. -/
+def trianglePlaneLift (z : UpperHalfPlane) : ℂ := trianglePlaneEquiv T (triangleOrbit G z)
+
+/-- On the closed chamber the lifted plane coordinate is the normalized disc coordinate. -/
+theorem trianglePlaneLift_chamber (p : closure (T.chamber : Set UpperHalfPlane)) :
+    trianglePlaneLift T p.val = (triangleHalfPlaneHomeomorph T p).val := by
+  rw [trianglePlaneLift,← trianglePlaneOrbit_chamber T p,trianglePlaneEquiv_apply]
+
+/-- Conjugating a doubled chamber value reflects its orbit representative. -/
+theorem trianglePlaneOrbit_conj (w : ℂ) (z : UpperHalfPlane)
+    (he : trianglePlaneOrbit T w = triangleOrbit G z) :
+    trianglePlaneOrbit T (conj w) = triangleOrbit G (T.reflection 1 z) := by
+  obtain ⟨p,rfl | rfl⟩ := triangleHalfPlane_representation T w
+  · rw [trianglePlaneOrbit_chamber] at he
+    rw [trianglePlaneOrbit_reflected]
+    exact (triangleOrbit_reflection_iff T p.val z).mpr he
+  · rw [trianglePlaneOrbit_reflected] at he
+    rw [Complex.conj_conj,trianglePlaneOrbit_chamber]
+    have h := (triangleOrbit_reflection_iff T (T.reflection 1 p.val) z).mpr he
+    simpa only [T.involution] using h
+
+/-- Every side reflection conjugates the lifted plane coordinate. -/
+theorem trianglePlaneLift_reflection (i : Fin 3) (z : UpperHalfPlane) :
+    trianglePlaneLift T (T.reflection i z) = conj (trianglePlaneLift T z) := by
+  apply trianglePlaneOrbit_injective T
+  rw [trianglePlaneLift,trianglePlaneOrbit_equiv,triangleOrbit_side_reflection T i z]
+  exact (trianglePlaneOrbit_conj T (trianglePlaneLift T z) z
+    (trianglePlaneOrbit_equiv T (triangleOrbit G z))).symm
+
+/-- The lifted plane coordinate is invariant under the acting group. -/
+theorem trianglePlaneLift_smul (g : G) (z : UpperHalfPlane) : trianglePlaneLift T (g • z) = trianglePlaneLift T z := by
+  rw [trianglePlaneLift,triangleOrbit_smul]
+  rfl
+
+/-- The conformal power half-chart agrees with the continuous chamber map on its closed upper half. -/
+theorem triangleCornerInverse_closed_value (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    {δ r : ℝ} (hsmall : ∀ q ∈ Metric.ball (0 : ℂ) δ, ‖triangleCornerRoot k q‖ < ε)
+    {H : ℂ → ℂ} (hH : AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r))
+    (he : Set.EqOn H (triangleRiemannMap T ∘ triangleCornerInverse p u k)
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im})) {q : ℂ}
+    (hqδ : q ∈ Metric.ball (0 : ℂ) δ) (hqr : q ∈ Metric.ball (0 : ℂ) r) (hqi : 0 ≤ q.im) :
+    ∃ hz : UpperHalfPlane.ofComplex (triangleCornerInverse p u k q) ∈ closure (T.chamber : Set UpperHalfPlane),
+      triangleFiniteRiemannMap T ⟨UpperHalfPlane.ofComplex (triangleCornerInverse p u k q),hz⟩ = H q := by
+  let S : Set ℂ := (Metric.ball (0 : ℂ) δ ∩ Metric.ball (0 : ℂ) r) ∩ {w : ℂ | 0 < w.im}
+  have hqS : q ∈ closure S :=
+    (Metric.isOpen_ball.inter Metric.isOpen_ball).inter_closure
+      ⟨⟨hqδ,hqr⟩,by simpa only [Complex.closure_setOfPred_lt_im,Set.mem_setOf_eq] using hqi⟩
+  haveI : Filter.NeBot (𝓝[S] q) := mem_closure_iff_nhdsWithin_neBot.mp hqS
+  let φ : ℂ → UpperHalfPlane := fun w => UpperHalfPlane.ofComplex (triangleCornerInverse p u k w)
+  have hqpos := triangleCornerInverse_im_pos p hu k (lt_trans (hsmall q hqδ) hε1)
+  have hcont : ContinuousAt UpperHalfPlane.ofComplex (triangleCornerInverse p u k q) := by
+    apply UpperHalfPlane.ofComplex.continuousAt
+    exact ⟨⟨triangleCornerInverse p u k q,hqpos⟩,Set.mem_univ _,rfl⟩
+  have hφ : Tendsto φ (𝓝[S] q) (𝓝 (φ q)) := hcont.tendsto.comp
+    ((triangleCornerInverse_continuousWithinAt p hu k hk hqi
+      (lt_trans (hsmall q hqδ) hε1)).mono fun w (hw : w ∈ S) =>
+        show 0 ≤ w.im from hw.2.le)
+  have hmem (w : ℂ) (hw : w ∈ S) : φ w ∈ T.chamber := by
+    obtain ⟨z,hz,he⟩ := triangleCornerInverse_mem_domain T p hu k hk hε1 hsector hw.2
+      (hsmall w hw.1.1)
+    change UpperHalfPlane.ofComplex (triangleCornerInverse p u k w) ∈ T.chamber
+    rw [← he,UpperHalfPlane.ofComplex_apply]
+    exact hz
+  have hevent : ∀ᶠ w in 𝓝[S] q, φ w ∈ T.chamber := by
+    filter_upwards [self_mem_nhdsWithin] with w hw
+    exact hmem w hw
+  have hcl : φ q ∈ closure (T.chamber : Set UpperHalfPlane) :=
+    mem_closure_of_tendsto hφ hevent
+  refine ⟨hcl,?_⟩
+  obtain ⟨b,hb⟩ := triangleRiemannMap_closure_limit T (φ q) hcl
+  rw [triangleFiniteRiemannMap_eq_of_tendsto T _ hb]
+  have hφC : Tendsto φ (𝓝[S] q) (𝓝[T.chamber] φ q) :=
+    tendsto_nhdsWithin_iff.mpr ⟨hφ,hevent⟩
+  have hf := hb.comp hφC
+  have heq : (fun w : ℂ => triangleRiemannMap T (φ w : ℂ)) =ᶠ[𝓝[S] q] H := by
+    filter_upwards [self_mem_nhdsWithin] with w hw
+    have hip := triangleCornerInverse_im_pos p hu k (lt_trans (hsmall w hw.1.1) hε1)
+    change triangleRiemannMap T (UpperHalfPlane.ofComplex (triangleCornerInverse p u k w) : ℂ) = H w
+    rw [UpperHalfPlane.ofComplex_apply_of_im_pos hip]
+    exact (he ⟨hw.1.2,hw.2⟩).symm
+  exact tendsto_nhds_unique (hf.congr' heq) ((hH q hqr).continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
+
+/-- Taking the principal root of a kth power preserves its norm. -/
+theorem triangleCornerRoot_norm_power (k : ℕ) (hk : 0 < k) (w : ℂ) :
+    ‖triangleCornerRoot k (w^k)‖ = ‖w‖ := by
+  have h := congrArg norm (triangleCornerRoot_pow k hk.ne' (w^k))
+  rw [norm_pow,norm_pow] at h
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) hk.ne').mp h
+
+/-- The inverse corner coordinate computes the principal root when viewed in the upper half-plane. -/
+theorem triangleCornerInverse_ofComplex_coordinate (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) {q : ℂ} (hq : ‖triangleCornerRoot k q‖ < 1) :
+    triangleCornerCoordinate p u (UpperHalfPlane.ofComplex (triangleCornerInverse p u k q)) =
+      triangleCornerRoot k q := by
+  rw [UpperHalfPlane.ofComplex_apply_of_im_pos (triangleCornerInverse_im_pos p hu k hq)]
+  exact triangleCornerInverse_coordinate p hu k hq
+
+/-- Three-point normalization is analytic away from the ideal marked value. -/
+theorem triangleDiscNormalization_analyticAt {v : ℂ} (hv : v ≠ triangleDiscCusp T) :
+    AnalyticAt ℂ (triangleDiscNormalization T) v := by
+  have hba := sub_ne_zero.mpr (triangleDisc_marks T).2.2.2.1.symm
+  exact ((analyticAt_id.sub analyticAt_const).mul analyticAt_const).div
+    ((analyticAt_id.sub analyticAt_const).mul analyticAt_const) (mul_ne_zero (sub_ne_zero.mpr hv) hba)
+
+/-- Cross ratios with three unit-circle marks intertwine circle reflection and conjugation. -/
+theorem triangle_unit_crossRatio_reflection {a b c v : ℂ}
+    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1)
+    (hab : a ≠ b) (hv : v ≠ 0) (hvc : v ≠ c) :
+    RiemannSphere.MobiusCircle.crossRatio a b c ((conj v)⁻¹) =
+      conj (RiemannSphere.MobiusCircle.crossRatio a b c v) := by
+  have ha0 : a ≠ 0 := norm_ne_zero_iff.mp (by rw [ha]; norm_num)
+  have hb0 : b ≠ 0 := norm_ne_zero_iff.mp (by rw [hb]; norm_num)
+  have hc0 : c ≠ 0 := norm_ne_zero_iff.mp (by rw [hc]; norm_num)
+  have hw0 : conj v ≠ 0 := map_ne_zero (starRingEnd ℂ) |>.mpr hv
+  have hwc : conj v ≠ c⁻¹ := by
+    rw [Complex.inv_eq_conj hc]
+    exact (starRingEnd ℂ).injective.ne hvc
+  have hwci : (conj v)⁻¹ ≠ c := by
+    intro h
+    apply hwc
+    simpa only [inv_inv] using congrArg Inv.inv h
+  have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hwc' : conj v - c⁻¹ ≠ 0 := sub_ne_zero.mpr hwc
+  have hwci' : (conj v)⁻¹-c ≠ 0 := sub_ne_zero.mpr hwci
+  have hbia : b⁻¹-a⁻¹ ≠ 0 := sub_ne_zero.mpr (inv_injective.ne hab.symm)
+  simp only [RiemannSphere.MobiusCircle.crossRatio,map_div₀,map_mul,map_sub,
+    ← Complex.inv_eq_conj ha,← Complex.inv_eq_conj hb,← Complex.inv_eq_conj hc]
+  apply (div_eq_div_iff (mul_ne_zero hwci' hba) (mul_ne_zero hwc' hbia)).mpr
+  field_simp
+  <;> ring
+
+/-- The disc normalization intertwines circle reflection and conjugation. -/
+theorem triangleDiscNormalization_reflection {v : ℂ} (hv : v ≠ 0)
+    (hvc : v ≠ triangleDiscCusp T) :
+    triangleDiscNormalization T ((conj v)⁻¹) = conj (triangleDiscNormalization T v) := by
+  obtain ⟨ha,hb,hc,hab,_,_⟩ := triangleDisc_marks T
+  exact triangle_unit_crossRatio_reflection ha hb hc hab hv hvc
+
+/-- The doubled orbit coordinate is the analytic reflection of its power half-chart. -/
+theorem trianglePlaneLift_power_formula (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    (a : Fin 3) (hrefl : ∀ z : UpperHalfPlane,
+      triangleCornerCoordinate p u (T.reflection a z) = conj (triangleCornerCoordinate p u z))
+    (horbit : ∀ z w : UpperHalfPlane, triangleCornerCoordinate p u z ^ k =
+      triangleCornerCoordinate p u w ^ k → triangleOrbit G z = triangleOrbit G w)
+    {δ r : ℝ} (hsmall : ∀ q ∈ Metric.ball (0 : ℂ) δ, ‖triangleCornerRoot k q‖ < ε)
+    {H : ℂ → ℂ} (hH : AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r))
+    (he : Set.EqOn H (triangleRiemannMap T ∘ triangleCornerInverse p u k)
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}))
+    (hl : Set.EqOn H (fun z => (conj (triangleRiemannMap T (triangleCornerInverse p u k (conj z))))⁻¹)
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | z.im < 0}))
+    (z : UpperHalfPlane) (hqδ : triangleCornerCoordinate p u z ^ k ∈ Metric.ball (0 : ℂ) δ)
+    (hqr : triangleCornerCoordinate p u z ^ k ∈ Metric.ball (0 : ℂ) r)
+    (hH0 : H (conj (triangleCornerCoordinate p u z ^ k)) ≠ 0) :
+    trianglePlaneLift T z = triangleDiscNormalization T (H (triangleCornerCoordinate p u z ^ k)) := by
+  let q := triangleCornerCoordinate p u z ^ k
+  have hclosed (v : ℂ) (hvδ : v ∈ Metric.ball (0 : ℂ) δ)
+      (hvr : v ∈ Metric.ball (0 : ℂ) r) (hvi : 0 ≤ v.im) :=
+    triangleCornerInverse_closed_value T p hu k hk hε1 hsector hsmall hH he hvδ hvr hvi
+  have hroot (v : ℂ) (hvδ : v ∈ Metric.ball (0 : ℂ) δ) :
+      triangleCornerCoordinate p u (UpperHalfPlane.ofComplex (triangleCornerInverse p u k v)) ^ k = v := by
+    rw [triangleCornerInverse_ofComplex_coordinate p hu k (lt_trans (hsmall v hvδ) hε1),
+      triangleCornerRoot_pow k hk.ne']
+  by_cases hqi : 0 ≤ q.im
+  · obtain ⟨hw,hval⟩ := hclosed q hqδ hqr hqi
+    have horb := horbit z (UpperHalfPlane.ofComplex (triangleCornerInverse p u k q))
+      (hroot q hqδ).symm
+    change trianglePlaneEquiv T (triangleOrbit G z) = _
+    rw [horb]
+    change trianglePlaneLift T (UpperHalfPlane.ofComplex (triangleCornerInverse p u k q)) = _
+    rw [trianglePlaneLift_chamber T ⟨_,hw⟩,triangleHalfPlaneHomeomorph_apply,hval]
+  · have hqi' : q.im < 0 := lt_of_not_ge hqi
+    have hcδ : conj q ∈ Metric.ball (0 : ℂ) δ := by
+      simpa only [Metric.mem_ball,dist_zero_right,Complex.norm_conj] using hqδ
+    have hcr : conj q ∈ Metric.ball (0 : ℂ) r := by
+      simpa only [Metric.mem_ball,dist_zero_right,Complex.norm_conj] using hqr
+    have hci : 0 < (conj q).im := by simpa only [Complex.conj_im] using neg_pos.mpr hqi'
+    obtain ⟨hw,hval⟩ := hclosed (conj q) hcδ hcr hci.le
+    let w := UpperHalfPlane.ofComplex (triangleCornerInverse p u k (conj q))
+    have horb : triangleOrbit G z = triangleOrbit G (T.reflection a w) := by
+      apply horbit
+      rw [hrefl,← map_pow,hroot (conj q) hcδ,Complex.conj_conj]
+    have hvc : H (conj q) ≠ triangleDiscCusp T := by
+      rw [← hval]
+      exact (triangleClosedRiemannMap_cusp_ne_finite T w hw).symm
+    have heq : H q = (conj (H (conj q)))⁻¹ := by
+      rw [hl ⟨hqr,hqi'⟩,he ⟨hcr,hci⟩]
+      rfl
+    change trianglePlaneEquiv T (triangleOrbit G z) = _
+    rw [horb]
+    change trianglePlaneLift T (T.reflection a w) = _
+    rw [trianglePlaneLift_reflection,trianglePlaneLift_chamber T ⟨w,hw⟩,
+      triangleHalfPlaneHomeomorph_apply,hval,heq,triangleDiscNormalization_reflection T hH0 hvc]
+
+/-- The centered fractional-linear coordinate is holomorphic on the upper half-plane. -/
+theorem triangleCornerCoordinate_mdifferentiable (p : UpperHalfPlane) (u : ℂ) :
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (triangleCornerCoordinate p u) := by
+  intro z
+  rw [UpperHalfPlane.mdifferentiableAt_iff]
+  have hd : DifferentiableAt ℂ (fun w : ℂ => u * (w-p) / (w-conj (p : ℂ))) (z : ℂ) :=
+    ((differentiableAt_const u).mul (differentiableAt_id.sub_const _)).div
+      (differentiableAt_id.sub_const _) (triangleCornerCoordinate_denominator_ne p z)
+  apply hd.congr_of_eventuallyEq
+  have hev : ∀ᶠ w : ℂ in 𝓝 (z : ℂ), 0 < w.im :=
+    (isOpen_lt continuous_const Complex.continuous_im).mem_nhds z.im_pos
+  filter_upwards [hev] with w hw
+  simp only [Function.comp_def,triangleCornerCoordinate,UpperHalfPlane.ofComplex_apply_of_im_pos hw]
+
+
+/-- The disc normalization has nonzero derivative away from its pole. -/
+theorem triangleDiscNormalization_deriv_ne_zero {v : ℂ} (hv : v ≠ triangleDiscCusp T) :
+    deriv (triangleDiscNormalization T) v ≠ 0 := by
+  let a := triangleDiscFirst T
+  let b := triangleDiscSecond T
+  let c := triangleDiscCusp T
+  obtain ⟨_,_,_,hab,hac,hbc⟩ := triangleDisc_marks T
+  have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hvc : v-c ≠ 0 := sub_ne_zero.mpr hv
+  have hd := (((hasDerivAt_id v).sub_const a).mul_const (b-c)).div
+    (((hasDerivAt_id v).sub_const c).mul_const (b-a)) (mul_ne_zero hvc hba)
+  change deriv ((fun y : ℂ => (id y-a)*(b-c)) / (fun y : ℂ => (id y-c)*(b-a))) v ≠ 0
+  rw [hd.deriv]
+  apply div_ne_zero
+  · have hn := mul_ne_zero (mul_ne_zero (sub_ne_zero.mpr hbc) hba) (sub_ne_zero.mpr hac)
+    convert hn using 1 <;> ring
+  · exact pow_ne_zero _ (mul_ne_zero hvc hba)
+
+/-- Near a finite boundary point the orbit coordinate is a primitive power followed by a conformal germ. -/
+theorem trianglePlaneLift_boundary_germ (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ∃ k : ℕ, 0 < k ∧ (p = T.p₁ → k = m) ∧ (p = T.p₂ → k = n) ∧
+      (p ≠ T.p₁ → p ≠ T.p₂ → k = 1) ∧
+      ∃ u : ℂ, ‖u‖ = 1 ∧ ∃ A : ℂ → ℂ, AnalyticAt ℂ A 0 ∧ deriv A 0 ≠ 0 ∧
+      trianglePlaneLift T =ᶠ[𝓝 p] fun z => A (triangleCornerCoordinate p u z ^ k) := by
+  obtain ⟨k,hk,h₁,h₂,hother,u,ε,a,hu,hε,hε1,hsector,hrefl,horbit⟩ :=
+    triangle_boundary_power_data T p hp
+  obtain ⟨r,hr,H,hH,he,hl,hnorm,hderiv,hderivne,_⟩ :=
+    triangleCorner_conformal_extension T p hu k hk hε hε1 hsector
+  obtain ⟨δ,hδ,hsmall⟩ := triangleCornerRoot_small k hk hε
+  have hzero : triangleFiniteRiemannMap T ⟨p,frontier_subset_closure hp⟩ = H 0 :=
+    triangleFiniteRiemannMap_eq_of_tendsto T _
+      (triangleCorner_riemannMap_tendsto T p hu k hk hε hsector hr hH he)
+  have hHc : H 0 ≠ triangleDiscCusp T := by
+    rw [← hzero]
+    exact (triangleClosedRiemannMap_cusp_ne_finite T p (frontier_subset_closure hp)).symm
+  have hnorm0 : ‖H 0‖ = 1 := by simpa using hnorm 0 (Metric.mem_ball_self hr)
+  have hHz : H 0 ≠ 0 := norm_ne_zero_iff.mp (by rw [hnorm0]; norm_num)
+  have hA := (triangleDiscNormalization_analyticAt T hHc).comp (hH 0 (Metric.mem_ball_self hr))
+  have hAd := ((triangleDiscNormalization_analyticAt T hHc).differentiableAt.hasDerivAt).comp 0
+    hderiv.hasDerivAt
+  refine ⟨k,hk,h₁,h₂,hother,u,hu,triangleDiscNormalization T ∘ H,hA,?_,?_⟩
+  · rw [hAd.deriv]
+    exact mul_ne_zero (triangleDiscNormalization_deriv_ne_zero T hHc) hderivne
+  · have hw : Tendsto (fun z : UpperHalfPlane => triangleCornerCoordinate p u z ^ k)
+        (𝓝 p) (𝓝 (0 : ℂ)) := by
+      have hc : Continuous (fun z : UpperHalfPlane => triangleCornerCoordinate p u z ^ k) :=
+        (triangleCornerCoordinate_continuous p u).pow k
+      simpa only [triangleCornerCoordinate_center,zero_pow hk.ne'] using hc.continuousAt.tendsto (x := p)
+    have hc : Tendsto (fun z : UpperHalfPlane => conj (triangleCornerCoordinate p u z ^ k))
+        (𝓝 p) (𝓝 (0 : ℂ)) := by simpa only [map_zero,Function.comp_def] using Complex.continuous_conj.continuousAt.tendsto.comp hw
+    have hnonzero : ∀ᶠ z in 𝓝 p, H (conj (triangleCornerCoordinate p u z ^ k)) ≠ 0 :=
+      (((hH 0 (Metric.mem_ball_self hr)).continuousAt.tendsto.comp hc).eventually (isOpen_ne.mem_nhds hHz))
+    filter_upwards [hw.eventually (Metric.ball_mem_nhds (0 : ℂ) hδ),
+      hw.eventually (Metric.ball_mem_nhds (0 : ℂ) hr),hnonzero] with z hzδ hzr hnz
+    exact trianglePlaneLift_power_formula T p hu k hk hε1 hsector a hrefl horbit hsmall hH he hl z hzδ hzr hnz
+
+/-- The orbit coordinate is holomorphic at each finite boundary point of the chamber. -/
+theorem trianglePlaneLift_mdifferentiableAt_boundary (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) p := by
+  obtain ⟨k,hk,_,_,_,u,_,A,hA,_,heq⟩ := trianglePlaneLift_boundary_germ T p hp
+  have hAp : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) A (triangleCornerCoordinate p u p ^ k) := by
+    rw [triangleCornerCoordinate_center,zero_pow hk.ne']
+    exact hA.differentiableAt.mdifferentiableAt
+  exact (hAp.comp p ((triangleCornerCoordinate_mdifferentiable p u p).pow k)).congr_of_eventuallyEq heq
+
+
+/-- The lifted orbit coordinate is holomorphic in the open chamber. -/
+theorem trianglePlaneLift_mdifferentiableAt_interior (p : UpperHalfPlane) (hp : p ∈ T.chamber) :
+    MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) p := by
+  have hpc : (p : ℂ) ∈ triangleDomain T := ⟨p,hp,rfl⟩
+  have hf := ((triangleRiemannMap_spec T).1 p hpc).differentiableAt ((triangleDomain T).isOpen.mem_nhds hpc)
+  have hfc : triangleRiemannMap T p ≠ triangleDiscCusp T := by
+    rw [← triangleFiniteRiemannMap_eq T p hp]
+    exact (triangleClosedRiemannMap_cusp_ne_finite T p (subset_closure hp)).symm
+  have hd := ((triangleDiscNormalization_analyticAt T hfc).differentiableAt.comp (p : ℂ) hf).mdifferentiableAt.comp p
+    (UpperHalfPlane.mdifferentiable_coe p)
+  apply hd.congr_of_eventuallyEq
+  filter_upwards [T.chamber.isOpen.mem_nhds hp] with z hz
+  rw [trianglePlaneLift_chamber T ⟨z,subset_closure hz⟩,triangleHalfPlaneHomeomorph_apply,
+    triangleFiniteRiemannMap_eq T z hz]
+  rfl
+
+/-- The lifted orbit coordinate is holomorphic on the finite closed chamber. -/
+theorem trianglePlaneLift_mdifferentiableAt_closure (p : UpperHalfPlane)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) :
+    MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) p := by
+  by_cases hi : p ∈ T.chamber
+  · exact trianglePlaneLift_mdifferentiableAt_interior T p hi
+  · exact trianglePlaneLift_mdifferentiableAt_boundary T p (T.chamber.isOpen.frontier_eq ▸ ⟨hp,hi⟩)
+
+/-- Complex conjugation turns each real fractional-linear reflection into a holomorphic map. -/
+theorem triangleReflection_conjugate_mdifferentiable (i : Fin 3) :
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : UpperHalfPlane => conj (T.reflection i z : ℂ)) := by
+  obtain ⟨a,b,c,d,hdet,hr⟩ := T.antiMobius i
+  have hden (z : UpperHalfPlane) : (c : ℂ) * (z : ℂ) + d ≠ 0 := by
+    intro h
+    have him := congrArg Complex.im h
+    have hre := congrArg Complex.re h
+    simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+      zero_mul,add_zero,Complex.zero_im] at him
+    have hz : 0 < (z : ℂ).im := z.im_pos
+    have hc : c = 0 := by nlinarith
+    simp only [hc,Complex.ofReal_zero,zero_mul,zero_add,Complex.ofReal_re,Complex.zero_re] at hre
+    subst c
+    subst d
+    norm_num at hdet
+  have he : (fun z : UpperHalfPlane => conj (T.reflection i z : ℂ)) =
+      fun z : UpperHalfPlane => ((a : ℂ)*(z : ℂ)+b)/((c : ℂ)*(z : ℂ)+d) := by
+    funext z
+    rw [hr]
+    simp only [map_div₀,map_add,map_mul,Complex.conj_ofReal,Complex.conj_conj]
+  rw [he]
+  intro p
+  exact (((mdifferentiableAt_const.mul (UpperHalfPlane.mdifferentiable_coe p)).add mdifferentiableAt_const).div
+    ((mdifferentiableAt_const.mul (UpperHalfPlane.mdifferentiable_coe p)).add mdifferentiableAt_const) (hden p))
+
+/-- Holomorphicity of the orbit coordinate transfers across a reflecting side. -/
+theorem trianglePlaneLift_mdifferentiableAt_of_reflection (i : Fin 3) (p : UpperHalfPlane)
+    (hp : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) (T.reflection i p)) :
+    MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) p := by
+  have hd := (UpperHalfPlane.mdifferentiableAt_iff.mp hp).conj_conj
+  have hc := hd.mdifferentiableAt.comp p (triangleReflection_conjugate_mdifferentiable T i p)
+  convert hc using 1
+  funext z
+  simp only [Function.comp_def,Complex.conj_conj,UpperHalfPlane.ofComplex_apply,
+    trianglePlaneLift_reflection]
+
+/-- The lifted orbit coordinate is complex differentiable throughout the upper half-plane. -/
+theorem trianglePlaneLift_mdifferentiable : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (trianglePlaneLift T) := by
+  intro z
+  obtain ⟨g,hg | hg⟩ := T.cover z
+  · have hp := trianglePlaneLift_mdifferentiableAt_closure T (g • z) hg
+    have hgd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun w : UpperHalfPlane => g • w) :=
+      (T.holomorphic g).mdifferentiable one_ne_zero
+    have hd := hp.comp z (hgd z)
+    convert hd using 1
+    funext w
+    exact (trianglePlaneLift_smul T g w).symm
+  · have hp := trianglePlaneLift_mdifferentiableAt_closure T (T.reflection 1 (g • z)) hg
+    have hr := trianglePlaneLift_mdifferentiableAt_of_reflection T 1 (g • z) hp
+    have hgd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun w : UpperHalfPlane => g • w) :=
+      (T.holomorphic g).mdifferentiable one_ne_zero
+    have hd := hr.comp z (hgd z)
+    convert hd using 1
+    funext w
+    exact (trianglePlaneLift_smul T g w).symm
+
+/-- The lifted orbit coordinate is holomorphic throughout the upper half-plane. -/
+theorem trianglePlaneLift_holomorphic : Hol upperAtlas.charts complexCharts (trianglePlaneLift T) := by
+  have hd := UpperHalfPlane.mdifferentiable_iff.mp (trianglePlaneLift_mdifferentiable T)
+  have hc : ContDiffOn ℂ 1 (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) {z : ℂ | 0 < z.im} :=
+    hd.contDiffOn UpperHalfPlane.isOpen_upperHalfPlaneSet
+  intro p
+  exact UpperHalfPlane.contMDiffAt_iff.mpr (hc.contDiffAt (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos))
+
+
+/-- The normalized plane equivalence is continuous for the orbit quotient topology. -/
+theorem trianglePlaneEquiv_continuous : Continuous (trianglePlaneEquiv T) := by
+  apply isQuotientMap_quotient_mk'.continuous_iff.mpr
+  exact (trianglePlaneLift_mdifferentiable T).continuous
+
+/-- The normalized finite orbit space is homeomorphic to the complex plane. -/
+def trianglePlaneHomeomorph : MulAction.orbitRel.Quotient G UpperHalfPlane ≃ₜ ℂ where
+  toEquiv := trianglePlaneEquiv T
+  continuous_toFun := trianglePlaneEquiv_continuous T
+  continuous_invFun := trianglePlaneOrbit_continuous T
+
+/-- The normalized sphere coordinate on the compactified triangle quotient. -/
+def triangleSphereCoordinate (T : ReflectedTriangle G m n) :
+    CompactifiedTriangleQuotient G ≃ₜ RiemannSphere :=
+  (trianglePlaneHomeomorph T).onePointCongr
+
+/-- The complex atlas defined by the normalized sphere coordinate. -/
+def triangleCompactAtlas (T : ReflectedTriangle G m n) : Atlas ℂ (CompactifiedTriangleQuotient G) where
+  charts := ManifoldAtlasTransport.chartedSpace (H := ℂ) (triangleSphereCoordinate T).symm
+  manifold := ManifoldAtlasTransport.isManifold 𝓘(ℂ) 1 (triangleSphereCoordinate T).symm
+
+/-- The normalized finite coordinate of a triangle orbit. -/
+def triangleCoordinate (T : ReflectedTriangle G m n) (z : UpperHalfPlane) : ℂ :=
+  (triangleSphereCoordinate T (triangleOrbit G z)).elim 0 id
+
+/-- The primitive exponential coordinate at the ideal vertex. -/
+def triangleCuspExponential (z : UpperHalfPlane) : ℂ :=
+  Complex.exp (2*Real.pi*Complex.I*(T.cusp z : ℂ))
+
+/-- The finite normalized coordinate agrees with the lifted plane coordinate. -/
+theorem triangleCoordinate_eq : triangleCoordinate T = trianglePlaneLift T := by
+  funext z
+  rfl
+
+/-- The normalized sphere coordinate is biholomorphic and sends the three marked vertices to zero, one, and infinity. -/
+theorem triangleSphereCoordinate_biholomorphic :
+    Bihol (triangleCompactAtlas T).charts (inferInstance : ChartedSpace ℂ RiemannSphere)
+      (triangleSphereCoordinate T) ∧
+    triangleSphereCoordinate T (triangleOrbit G T.p₁) = (0:ℂ) ∧
+    triangleSphereCoordinate T (triangleOrbit G T.p₂) = (1:ℂ) ∧
+    triangleSphereCoordinate T OnePoint.infty = OnePoint.infty := by
+  refine ⟨?_,?_,?_,rfl⟩
+  · change Bihol (ManifoldAtlasTransport.chartedSpace (H := ℂ) (triangleSphereCoordinate T).symm)
+      RiemannSphere.chartedSpace (triangleSphereCoordinate T)
+    letI := ManifoldAtlasTransport.chartedSpace (H := ℂ) (triangleSphereCoordinate T).symm
+    obtain ⟨e,he⟩ := ComplexManifold.transport_biholomorph (E := ℂ) (triangleSphereCoordinate T).symm
+    exact ⟨by simpa only [Hol,← Diffeomorph.coe_toHomeomorph_symm,he,Homeomorph.symm_symm]
+        using e.symm.contMDiff,
+      by simpa only [Hol,← Diffeomorph.coe_toHomeomorph,he] using e.contMDiff⟩
+  · change (trianglePlaneLift T T.p₁ : OnePoint ℂ) = (0 : ℂ)
+    rw [trianglePlaneLift_chamber T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩,
+      triangleHalfPlaneHomeomorph_first]
+  · change (trianglePlaneLift T T.p₂ : OnePoint ℂ) = (1 : ℂ)
+    rw [trianglePlaneLift_chamber T ⟨T.p₂,(triangle_vertex_properties T).2.1⟩,
+      triangleHalfPlaneHomeomorph_second]
+
+/-- The normalized finite coordinate is holomorphic. -/
+theorem triangleCoordinate_holomorphic : Hol upperAtlas.charts complexCharts (triangleCoordinate T) := by
+  rw [triangleCoordinate_eq]
+  exact trianglePlaneLift_holomorphic T
+
+/-- The finite coordinate separates precisely the acting-group orbits. -/
+theorem triangleCoordinate_orbits (z w : UpperHalfPlane) :
+    triangleCoordinate T z = triangleCoordinate T w ↔ triangleOrbit G z = triangleOrbit G w := by
+  rw [triangleCoordinate_eq]
+  exact (trianglePlaneEquiv T).injective.eq_iff
+
+
+/-- In the standard upper-half-plane chart, multiplicity is the analytic order in the ambient complex coordinate. -/
+theorem triangleMultiplicity_upper (f : UpperHalfPlane → ℂ) (p : UpperHalfPlane) :
+    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ f p =
+      analyticOrderAt (fun w : ℂ => f (UpperHalfPlane.ofComplex w) - f p) (p : ℂ) := by
+  rfl
+
+/-- The ambient centered fractional-linear function is analytic and unramified at its center. -/
+theorem triangleCorner_complex_germ (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1) :
+    AnalyticAt ℂ (fun w : ℂ => u*(w-p)/(w-conj (p : ℂ))) (p : ℂ) ∧
+      deriv (fun w : ℂ => u*(w-p)/(w-conj (p : ℂ))) (p : ℂ) ≠ 0 := by
+  have hden := triangleCornerCoordinate_denominator_ne p p
+  refine ⟨(analyticAt_const.mul (analyticAt_id.sub analyticAt_const)).div
+    (analyticAt_id.sub analyticAt_const) hden,?_⟩
+  have hd := (((hasDerivAt_id (p : ℂ)).sub_const (p : ℂ)).const_mul u).div
+    ((hasDerivAt_id (p : ℂ)).sub_const (conj (p : ℂ))) hden
+  have he : deriv (fun w : ℂ => u*(w-p)/(w-conj (p : ℂ))) (p : ℂ) =
+      u/((p : ℂ)-conj (p : ℂ)) := by
+    calc
+      _ = (u*1*((p : ℂ)-conj (p : ℂ))-u*((p : ℂ)-p)*1)/((p : ℂ)-conj (p : ℂ))^2 := hd.deriv
+      _ = _ := by field_simp; ring
+  rw [he]
+  exact div_ne_zero (norm_ne_zero_iff.mp (by rw [hu]; norm_num)) hden
+
+/-- A primitive power between two conformal germs has its exponent as analytic multiplicity. -/
+theorem triangle_power_germ_order {p : ℂ} {g A : ℂ → ℂ} (hg : AnalyticAt ℂ g p)
+    (hg0 : g p = 0) (hgd : deriv g p ≠ 0) (hA : AnalyticAt ℂ A 0) (hAd : deriv A 0 ≠ 0)
+    (k : ℕ) (hk : 0 < k) :
+    analyticOrderAt (fun w => A (g w ^ k) - A 0) p = k := by
+  have hAk : AnalyticAt ℂ (fun w => A w - A 0) (g p ^ k) := by
+    rw [hg0,zero_pow hk.ne']
+    exact hA.sub analyticAt_const
+  have horder := hAk.analyticOrderAt_comp (g := fun w => g w ^ k) (z₀ := p) (hg.pow k)
+  have hgorder := hg.analyticOrderAt_eq_one_of_zero_deriv_ne_zero hg0 hgd
+  have hAorder := hA.analyticOrderAt_sub_eq_one_of_deriv_ne_zero hAd
+  have hporder : analyticOrderAt (fun w => g w ^ k) p = k := by
+    change analyticOrderAt (g ^ k) p = k
+    rw [analyticOrderAt_pow hg,hgorder]
+    simp
+  simpa only [Function.comp_def,hg0,zero_pow hk.ne',sub_zero,hAorder,one_mul,hporder] using horder
+
+/-- Multiplicity in a primitive finite-boundary chart equals the primitive sector order. -/
+theorem trianglePlaneLift_boundary_multiplicity (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ∃ k : ℕ, (p = T.p₁ → k = m) ∧ (p = T.p₂ → k = n) ∧
+      (p ≠ T.p₁ → p ≠ T.p₂ → k = 1) ∧
+      curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (trianglePlaneLift T) p = k := by
+  obtain ⟨k,hk,h₁,h₂,ho,u,hu,A,hA,hAd,heq⟩ := trianglePlaneLift_boundary_germ T p hp
+  refine ⟨k,h₁,h₂,ho,?_⟩
+  rw [triangleMultiplicity_upper]
+  have hval : trianglePlaneLift T p = A 0 := by
+    simpa only [triangleCornerCoordinate_center,zero_pow hk.ne'] using heq.self_of_nhds
+  have hc : Tendsto UpperHalfPlane.ofComplex (𝓝 (p : ℂ)) (𝓝 p) := by
+    simpa only [UpperHalfPlane.ofComplex_apply] using
+      (UpperHalfPlane.contMDiffAt_ofComplex (n := 1) p.im_pos).continuousAt.tendsto
+  have he := heq.comp_tendsto hc
+  let g : ℂ → ℂ := fun w => u*(w-p)/(w-conj (p : ℂ))
+  have hlocal : (fun w : ℂ => trianglePlaneLift T (UpperHalfPlane.ofComplex w) - trianglePlaneLift T p)
+      =ᶠ[𝓝 (p : ℂ)] fun w => A (g w ^ k) - A 0 := by
+    filter_upwards [he,UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos] with w hw hwi
+    dsimp only [Function.comp_def] at hw
+    rw [hw,hval]
+    simp only [triangleCornerCoordinate,UpperHalfPlane.ofComplex_apply_of_im_pos hwi,g]
+  rw [analyticOrderAt_congr hlocal]
+  obtain ⟨hg,hgd⟩ := triangleCorner_complex_germ p hu
+  exact triangle_power_germ_order hg (by simp [g]) hgd hA hAd k hk
+
+/-- The two finite marked vertices have precisely their prescribed multiplicities. -/
+theorem triangleCoordinate_vertex_orders :
+    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) T.p₁ = m ∧
+    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) T.p₂ = n := by
+  have hv := triangle_vertex_properties T
+  have h₁ : T.p₁ ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+    rw [T.edge_boundary]
+    exact ⟨hv.1.1,0,hv.1.2.1⟩
+  have h₂ : T.p₂ ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+    rw [T.edge_boundary]
+    exact ⟨hv.2.1,1,hv.2.2.1⟩
+  obtain ⟨k,hk,_,_,he⟩ := trianglePlaneLift_boundary_multiplicity T T.p₁ h₁
+  obtain ⟨l,_,hl,_,hf⟩ := trianglePlaneLift_boundary_multiplicity T T.p₂ h₂
+  rw [triangleCoordinate_eq]
+  exact ⟨he.trans (congrArg (Nat.cast : ℕ → ℕ∞) (hk rfl)),hf.trans (congrArg (Nat.cast : ℕ → ℕ∞) (hl rfl))⟩
+
 end
 end ComplexGeometry
 end

@@ -3714,3 +3714,73 @@ continuity and holomorphicity of the inverse coordinate, the final atlas and
 sphere coordinate, local orders, uniqueness, and primitive cusp pole remain.
 No new return or registered hypothesis. The closed-disc checkpoint is
 `f51ec671`; this archive supersedes it.
+
+## Actual supplier signatures — finite power charts
+
+The additional N49 helper inputs below were checked against landed HEAD before
+use (`N07SuppliersLocal.log`, exit 0). They implement the frozen primitive-sector
+construction; no supplier declaration or frozen signature was changed.
+
+<details><summary>Verbatim current-HEAD types</summary>
+
+```text
+ComplexGeometry.triangleCornerCoordinate_injective : ∀ (p : UpperHalfPlane) {u : ℂ},
+  u ≠ 0 → Function.Injective (ComplexGeometry.triangleCornerCoordinate p u)
+ComplexGeometry.triangleCornerCoordinate_norm_lt : ∀ (p z : UpperHalfPlane) {u : ℂ},
+  ‖u‖ = 1 → ‖ComplexGeometry.triangleCornerCoordinate p u z‖ < 1
+ComplexGeometry.triangleCornerCoordinate_center : ∀ (p : UpperHalfPlane) (u : ℂ),
+  ComplexGeometry.triangleCornerCoordinate p u p = 0
+@ComplexGeometry.triangle_rotation_powers : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  (p : UpperHalfPlane) (u q : ℂ) (g : G),
+  (∀ (z : UpperHalfPlane),
+      ComplexGeometry.triangleCornerCoordinate p u (g • z) = q * ComplexGeometry.triangleCornerCoordinate p u z) →
+    ∀ (l : ℕ) (z : UpperHalfPlane),
+      ComplexGeometry.triangleCornerCoordinate p u (g ^ l • z) = q ^ l * ComplexGeometry.triangleCornerCoordinate p u z
+@ComplexGeometry.triangle_rotation_order : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (p : UpperHalfPlane) {u q : ℂ},
+  ‖u‖ = 1 →
+    ∀ (g : G),
+      (∀ (z : UpperHalfPlane),
+          ComplexGeometry.triangleCornerCoordinate p u (g • z) = q * ComplexGeometry.triangleCornerCoordinate p u z) →
+        orderOf q = orderOf g
+@ComplexGeometry.triangle_reflection_rotated_coordinate : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (i : Fin 3)
+  (p : UpperHalfPlane),
+  (T.reflection i) p = p →
+    ∀ {u : ℂ},
+      ‖u‖ = 1 →
+        ∃ v,
+          ‖v‖ = 1 ∧
+            ∀ (z : UpperHalfPlane),
+              ComplexGeometry.triangleCornerCoordinate p u ((T.reflection i) z) =
+                v * (starRingEnd ℂ) (ComplexGeometry.triangleCornerCoordinate p u z)
+ComplexGeometry.triangleCornerCoordinate_mul : ∀ (p z : UpperHalfPlane) (u v : ℂ),
+  ComplexGeometry.triangleCornerCoordinate p (v * u) z = v * ComplexGeometry.triangleCornerCoordinate p u z
+ComplexGeometry.triangleCoordinate_discInverse : ∀ (p : UpperHalfPlane) {w : ℂ} (hw : ‖w‖ < 1),
+  ComplexGeometry.triangleCornerCoordinate p 1 { coe := ComplexGeometry.triangleDiscInverse p w, coe_im_pos := ⋯ } = w
+ComplexGeometry.triangleDiscInverse_coordinate : ∀ (p z : UpperHalfPlane),
+  ComplexGeometry.triangleDiscInverse p (ComplexGeometry.triangleCornerCoordinate p 1 z) = ↑z
+@ComplexGeometry.triangleOrbit_smul : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane] (g : G)
+  (z : UpperHalfPlane), ComplexGeometry.triangleOrbit G (g • z) = ComplexGeometry.triangleOrbit G z
+```
+
+</details>
+
+## C3-N07 — holomorphic sphere coordinate and marked orders checkpoint
+
+`N07-PREFIX.md` now preserves 193 checked declarations through
+`triangleCoordinate_vertex_orders`. A primitive power chart agrees with the
+analytic reflection of the chamber Riemann map on both sides of the real axis.
+This proves holomorphicity at finite chamber-boundary points. Reflection and
+the group action transfer it to the full upper half-plane. The normalized
+finite orbit equivalence is therefore a homeomorphism. Its one-point extension
+is the frozen sphere coordinate; transporting the standard sphere atlas gives
+the frozen compact atlas and biholomorphicity output. Normalization,
+holomorphicity, orbit separation, and the two marked multiplicities are proved.
+
+Source and axiom probe: exit 0; 193 axiom sets; zero outside
+`[propext, Classical.choice, Quot.sound]`. The source hash is
+`d1dd1a9cb9457005ec5b35ac51647ad7dc8e72af4fefaa20dc66b46245e75211`. The full N07 boundary is not yet complete: uniqueness,
+multiplicity one on the other orbits, and the primitive cusp-pole expansion
+remain. No return or registered hypothesis. The prior normalized doubled-map
+checkpoint is `b06529d9`.
