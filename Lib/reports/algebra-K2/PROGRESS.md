@@ -30,10 +30,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B16 | N16 | B16 commit (`feat(Lib): triangles and framed triangles`) |
 | B17 | N17 | B17 commit (`feat(Lib): the framed basis of a triangle and the recovery sign`) |
 | B18 | N18 | B18 commit (`feat(Lib): recovering a projector–exchange pair from a framed triangle`) |
+| B19 | N19 | B19 commit (`feat(Lib): rational invariants of a triangle on a rank-two lattice`) |
 
 ## Next
 
-B19 (N19): `rationalMatrix` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
+B20 (N20): `primitive_kernel_completion`, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
 
 ## Blocked / returns
 

@@ -12536,3 +12536,27 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.framed_recovery_matrices
 #check @ProjectorExchange.Pair.eq_of_P_F
 #print axioms ProjectorExchange.Pair.eq_of_P_F
+#check @ProjectorExchange.rationalMatrix
+#print axioms ProjectorExchange.rationalMatrix
+#check @ProjectorExchange.rationalMatrix_baseChange
+#print axioms ProjectorExchange.rationalMatrix_baseChange
+#check @ProjectorExchange.triangle_rational_invariants
+#print axioms ProjectorExchange.triangle_rational_invariants
+#check @ProjectorExchange.rational_quadratics_irreducible
+#print axioms ProjectorExchange.rational_quadratics_irreducible
+#check @ProjectorExchange.rationalMatrixRingHom
+#print axioms ProjectorExchange.rationalMatrixRingHom
+#check @ProjectorExchange.rationalMatrixRingHom_apply
+#print axioms ProjectorExchange.rationalMatrixRingHom_apply
+#check @ProjectorExchange.irreducible_of_natDegree_eq_two
+#print axioms ProjectorExchange.irreducible_of_natDegree_eq_two
+#check @ProjectorExchange.fin_two_cayley_hamilton
+#print axioms ProjectorExchange.fin_two_cayley_hamilton
+#check @ProjectorExchange.fin_two_scalar_entry
+#print axioms ProjectorExchange.fin_two_scalar_entry
+#check @ProjectorExchange.fin_two_sq_neg_one
+#print axioms ProjectorExchange.fin_two_sq_neg_one
+#check @ProjectorExchange.fin_two_cube_one
+#print axioms ProjectorExchange.fin_two_cube_one
+#check @ProjectorExchange.fin_two_triangle
+#print axioms ProjectorExchange.fin_two_triangle

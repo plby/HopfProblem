@@ -370,4 +370,202 @@ theorem recovery_intertwines {E : Type v} {E' : Type w}
       t'.J ((2 * (framedRecovery t' ht').P - 1) (h x))
     simp [two_mul, hJ', hP']
 
+section RationalInvariants
+
+open Polynomial
+
+/-- The matrix of a lattice endomorphism in a basis, read over `ℚ`. -/
+def rationalMatrix {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) (f : Module.End ℤ E) : Matrix (Fin 2) (Fin 2) ℚ :=
+  (LinearMap.toMatrix b b f).map (Int.castRingHom ℚ)
+
+/-- The rational matrix of an endomorphism, as a ring map. -/
+def rationalMatrixRingHom {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) : Module.End ℤ E →+* Matrix (Fin 2) (Fin 2) ℚ :=
+  (Int.castRingHom ℚ).mapMatrix.comp (toMatrixRingHom b)
+
+/-- The rational matrix ring map is the rational matrix. -/
+theorem rationalMatrixRingHom_apply {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) (f : Module.End ℤ E) :
+    rationalMatrixRingHom b f = rationalMatrix b f := rfl
+
+/-- The rational matrix is the matrix of the base change to `ℚ` in the base-changed basis. -/
+theorem rationalMatrix_baseChange {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) (f : Module.End ℤ E) :
+    rationalMatrix b f = LinearMap.toMatrix (b.baseChange ℚ) (b.baseChange ℚ) (f.baseChange ℚ) := by
+  ext i j
+  simp [rationalMatrix, LinearMap.toMatrix_apply, Basis.baseChange_apply,
+    LinearMap.baseChange_tmul, Basis.baseChange_repr_tmul]
+
+/-- A polynomial of degree two over a field without roots is irreducible. -/
+theorem irreducible_of_natDegree_eq_two {K : Type u} [Field K] {p : K[X]}
+    (hd : p.natDegree = 2) (hr : ∀ x, ¬ p.IsRoot x) : Irreducible p := by
+  have hp0 : p ≠ 0 := by rintro rfl; simp at hd
+  refine ⟨fun hu => ?_, fun a c hac => ?_⟩
+  · have := natDegree_eq_zero_of_isUnit hu
+    omega
+  · have ha0 : a ≠ 0 := by rintro rfl; simp at hac; exact hp0 hac
+    have hc0 : c ≠ 0 := by rintro rfl; simp at hac; exact hp0 hac
+    have hsum : a.natDegree + c.natDegree = 2 := by
+      rw [← natDegree_mul ha0 hc0, ← hac, hd]
+    have unit_of : ∀ q : K[X], q ≠ 0 → q.natDegree = 0 → IsUnit q := fun q hq h0 => by
+      rw [isUnit_iff_degree_eq_zero, degree_eq_natDegree hq, h0]; rfl
+    have root_of : ∀ q : K[X], q ∣ p → q.natDegree = 1 → False := fun q hq h1 => by
+      have hq0 : q ≠ 0 := by rintro rfl; rw [zero_dvd_iff] at hq; exact hp0 hq
+      obtain ⟨z, hz⟩ := exists_root_of_degree_eq_one
+        (by rw [degree_eq_natDegree hq0, h1]; rfl)
+      exact hr z (by obtain ⟨r, hr'⟩ := hq; rw [hr', IsRoot, eval_mul, hz, zero_mul])
+    rcases Nat.lt_or_ge a.natDegree 1 with h | h
+    · exact Or.inl (unit_of a ha0 (by omega))
+    · rcases Nat.lt_or_ge a.natDegree 2 with h' | h'
+      · exact (root_of a ⟨c, hac⟩ (by omega)).elim
+      · exact Or.inr (unit_of c hc0 (by omega))
+
+/-- `X ^ 2 + 1` and `X ^ 2 + X + 1` are irreducible over `ℚ`. -/
+theorem rational_quadratics_irreducible :
+    Irreducible (Polynomial.X ^ 2 + 1 : Polynomial ℚ) ∧
+    Irreducible (Polynomial.X ^ 2 + Polynomial.X + 1 : Polynomial ℚ) := by
+  constructor
+  · refine irreducible_of_natDegree_eq_two (by compute_degree!) fun x hx => ?_
+    simp only [IsRoot, eval_add, eval_pow, eval_X, eval_one] at hx
+    nlinarith [sq_nonneg x]
+  · refine irreducible_of_natDegree_eq_two (by compute_degree!) fun x hx => ?_
+    simp only [IsRoot, eval_add, eval_pow, eval_X, eval_one] at hx
+    nlinarith [sq_nonneg (x + 1 / 2)]
+
+/-- The Cayley–Hamilton relation of a rational two-by-two matrix. -/
+theorem fin_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) ℚ) :
+    M ^ 2 = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+  have h := Matrix.aeval_self_charpoly M
+  rw [Matrix.charpoly_fin_two] at h
+  simp only [map_add, map_sub, map_pow, aeval_X, map_mul, aeval_C,
+    Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul] at h
+  rw [← sub_eq_zero, ← h]
+  abel
+
+/-- A rational matrix which is a scalar times the identity. -/
+theorem fin_two_scalar_entry (μ : ℚ) (c : ℚ) (h : c • (1 : Matrix (Fin 2) (Fin 2) ℚ) = μ • 1) :
+    c = μ := by
+  simpa using congrFun (congrFun h 0) 0
+
+/-- A rational two-by-two matrix of square `-1` has trace `0` and determinant `1`. -/
+theorem fin_two_sq_neg_one (A : Matrix (Fin 2) (Fin 2) ℚ) (hA : A ^ 2 = -1) :
+    A.trace = 0 ∧ A.det = 1 := by
+  have hdet : A.det ^ 2 = 1 := by
+    rw [← Matrix.det_pow, hA, Matrix.det_neg, Matrix.det_one]; norm_num
+  have ch := fin_two_cayley_hamilton A
+  rw [hA] at ch
+  have key : A.trace • A = (A.det - 1) • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+    rw [sub_eq_iff_eq_add.mp ch.symm, sub_smul, one_smul]; abel
+  have ht : A.trace = 0 := by
+    by_contra ht
+    have hA' : A = (A.trace⁻¹ * (A.det - 1)) • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+      rw [mul_smul, ← key, smul_smul, inv_mul_cancel₀ ht, one_smul]
+    set μ := A.trace⁻¹ * (A.det - 1)
+    have hμ : (μ • (1 : Matrix (Fin 2) (Fin 2) ℚ)) ^ 2 = μ ^ 2 • 1 := by
+      rw [smul_pow, one_pow]
+    rw [← hA', hA] at hμ
+    have := fin_two_scalar_entry _ _ ((neg_one_smul ℚ _).trans hμ).symm
+    nlinarith [sq_nonneg μ]
+  refine ⟨ht, ?_⟩
+  rw [ht, zero_smul] at key
+  have := fin_two_scalar_entry 0 _ (key.symm.trans (zero_smul ℚ _).symm)
+  linarith
+
+/-- A rational two-by-two matrix of cube `1` other than `1` has trace `-1` and determinant `1`. -/
+theorem fin_two_cube_one (B : Matrix (Fin 2) (Fin 2) ℚ) (hB : B ^ 3 = 1) (hB1 : B ≠ 1) :
+    B.trace = -1 ∧ B.det = 1 := by
+  have hdet : B.det = 1 := by
+    have h3 : B.det ^ 3 = 1 := by rw [← Matrix.det_pow, hB, Matrix.det_one]
+    nlinarith [sq_nonneg (B.det + 1 / 2), sq_nonneg (B.det - 1)]
+  refine ⟨?_, hdet⟩
+  have ch := fin_two_cayley_hamilton B
+  rw [hdet, one_smul] at ch
+  set t := B.trace
+  have h3 : B ^ 3 = (t ^ 2 - 1) • B - t • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+    have e : B ^ 3 = B * B ^ 2 := by rw [pow_succ']
+    rw [e, ch, mul_sub, mul_one, mul_smul_comm, ← pow_two, ch, smul_sub, smul_smul,
+      sub_smul, one_smul, pow_two]
+    abel
+  rw [hB] at h3
+  have key : (t ^ 2 - 1) • B = (1 + t) • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+    rw [add_smul, one_smul]; exact sub_eq_iff_eq_add.mp h3.symm
+  by_cases ht : t ^ 2 - 1 = 0
+  · rw [ht, zero_smul] at key
+    have := fin_two_scalar_entry 0 _ (key.symm.trans (zero_smul ℚ _).symm)
+    linarith
+  · exfalso
+    have hB' : B = ((t ^ 2 - 1)⁻¹ * (1 + t)) • (1 : Matrix (Fin 2) (Fin 2) ℚ) := by
+      rw [mul_smul, ← key, smul_smul, inv_mul_cancel₀ ht, one_smul]
+    set μ := (t ^ 2 - 1)⁻¹ * (1 + t)
+    have hμ : (μ • (1 : Matrix (Fin 2) (Fin 2) ℚ)) ^ 3 = μ ^ 3 • 1 := by
+      rw [smul_pow, one_pow]
+    rw [← hB', hB] at hμ
+    have hμ' := fin_two_scalar_entry _ _ ((one_smul ℚ _).trans hμ).symm
+    have : μ = 1 := by nlinarith [sq_nonneg (μ + 1 / 2), sq_nonneg (μ - 1)]
+    exact hB1 (by rw [hB', this, one_smul])
+
+/-- Rational two-by-two matrices `A`, `B` with `A ^ 2 = -1`, `B ^ 3 = 1` and `(B A - 1) ^ 2 = 0`:
+`B ≠ 1`, `B A ≠ 1`, `A` has trace `0` and determinant `1`, `B` has trace `-1` and determinant `1`. -/
+theorem fin_two_triangle (A B : Matrix (Fin 2) (Fin 2) ℚ) (hA : A ^ 2 = -1) (hB : B ^ 3 = 1)
+    (hN : (B * A - 1) ^ 2 = 0) :
+    B ≠ 1 ∧ B * A ≠ 1 ∧ A.trace = 0 ∧ A.det = 1 ∧ B.trace = -1 ∧ B.det = 1 := by
+  obtain ⟨trA, detA⟩ := fin_two_sq_neg_one A hA
+  have hB1 : B ≠ 1 := by
+    intro h1
+    rw [h1, one_mul] at hN
+    have e : (A - 1) ^ 2 = -((2 : ℚ) • A) := by
+      rw [pow_two, sub_mul, mul_sub, mul_sub, mul_one, one_mul, one_mul, ← pow_two, hA, two_smul]
+      abel
+    rw [e, neg_eq_zero, smul_eq_zero] at hN
+    rcases hN with h2 | h0
+    · norm_num at h2
+    · rw [h0] at hA
+      have := congrFun (congrFun hA 0) 0
+      simp at this
+  obtain ⟨trB, detB⟩ := fin_two_cube_one B hB hB1
+  refine ⟨hB1, fun h1 => ?_, trA, detA, trB, detB⟩
+  have hAA : A * -A = 1 := by rw [mul_neg, ← pow_two, hA, neg_neg]
+  have hBA : B = -A := by
+    calc B = B * (A * -A) := by rw [hAA, mul_one]
+      _ = -A := by rw [← mul_assoc, h1, one_mul]
+  rw [hBA, Matrix.trace_neg, trA] at trB
+  norm_num at trB
+
+/-- The rational invariants of a triangle on a lattice of rank two: `N ≠ 0`, `G ≠ 1`, and `J`, `G`
+have the characteristic and minimal polynomials `X ^ 2 + 1` and `X ^ 2 + X + 1`. -/
+theorem triangle_rational_invariants {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (t : Triangle (Module.End ℤ E)) (b : Basis (Fin 2) ℤ E) :
+    triangleNilpotent t ≠ 0 ∧ t.G ≠ 1 ∧
+    (rationalMatrix b t.J).charpoly = Polynomial.X ^ 2 + 1 ∧
+    (rationalMatrix b t.G).charpoly = Polynomial.X ^ 2 + Polynomial.X + 1 ∧
+    minpoly ℚ (rationalMatrix b t.J) = Polynomial.X ^ 2 + 1 ∧
+    minpoly ℚ (rationalMatrix b t.G) = Polynomial.X ^ 2 + Polynomial.X + 1 ∧
+    (rationalMatrix b t.J).trace = 0 ∧ (rationalMatrix b t.J).det = 1 ∧
+    (rationalMatrix b t.G).trace = -1 ∧ (rationalMatrix b t.G).det = 1 := by
+  have hA : rationalMatrix b t.J ^ 2 = -1 := by
+    rw [← rationalMatrixRingHom_apply, ← map_pow, t.J_sq, map_neg, map_one]
+  have hB : rationalMatrix b t.G ^ 3 = 1 := by
+    rw [← rationalMatrixRingHom_apply, ← map_pow, t.G_cube, map_one]
+  have hN : (rationalMatrix b t.G * rationalMatrix b t.J - 1) ^ 2 = 0 := by
+    rw [← rationalMatrixRingHom_apply, ← rationalMatrixRingHom_apply, ← map_mul,
+      ← map_one (rationalMatrixRingHom b), ← map_sub, ← map_pow, t.nilpotent_sq, map_zero]
+  obtain ⟨hB1, hBA, trA, detA, trB, detB⟩ := fin_two_triangle _ _ hA hB hN
+  have chA : (rationalMatrix b t.J).charpoly = Polynomial.X ^ 2 + 1 := by
+    rw [Matrix.charpoly_fin_two, trA, detA]; simp
+  have chB : (rationalMatrix b t.G).charpoly = Polynomial.X ^ 2 + Polynomial.X + 1 := by
+    rw [Matrix.charpoly_fin_two, trB, detB]; simp
+  obtain ⟨irrA, irrB⟩ := rational_quadratics_irreducible
+  refine ⟨fun h0 => hBA ?_, fun h1 => hB1 ?_, chA, chB, ?_, ?_, trA, detA, trB, detB⟩
+  · have : t.G * t.J = 1 := by
+      rw [triangleNilpotent, sub_eq_zero] at h0; exact h0
+    rw [← rationalMatrixRingHom_apply, ← rationalMatrixRingHom_apply, ← map_mul, this, map_one]
+  · rw [← rationalMatrixRingHom_apply, h1, map_one]
+  · refine (minpoly.eq_of_irreducible_of_monic irrA ?_ (by monicity!)).symm
+    rw [← chA]; exact Matrix.aeval_self_charpoly _
+  · refine (minpoly.eq_of_irreducible_of_monic irrB ?_ (by monicity!)).symm
+    rw [← chB]; exact Matrix.aeval_self_charpoly _
+
+end RationalInvariants
+
 end ProjectorExchange

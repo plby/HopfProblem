@@ -424,3 +424,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N18 matched (whitespace normalised)
 - axioms (outputs and helpers): 11 names; 1 none, 10 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B19 (N19) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B19 commit (`feat(Lib): rational invariants of a triangle on a rank-two lattice`)
+- outputs (4): `rationalMatrix`, `rationalMatrix_baseChange`, `triangle_rational_invariants`, `rational_quadratics_irreducible`
+- helpers (public, mathematics-only Lean details): `rationalMatrixRingHom`, `rationalMatrixRingHom_apply`, `irreducible_of_natDegree_eq_two`, `fin_two_cayley_hamilton`, `fin_two_scalar_entry`, `fin_two_sq_neg_one`, `fin_two_cube_one`, `fin_two_triangle`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N19 matched (whitespace normalised)
+- axioms (outputs and helpers): 12 names; 0 none, 12 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
