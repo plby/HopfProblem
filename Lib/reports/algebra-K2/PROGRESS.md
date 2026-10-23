@@ -74,6 +74,6 @@ scope (owner decision pending).  Scratch `/home/goblin/.claude/jobs/06995e68/tmp
 | 3 | F4 — Mathlib originals for `finrank_map_equiv`, `noZeroSMulDivisors`, `zsmul_linearMap_apply`, `pow_mod_of_pow_eq_one` | done (`zsmul_linearMap_apply` diamond-forced → private; `irreducible_of_natDegree_eq_two` profile-forced, kept) | `7e6ab585` `08c0f987` `53ec9e90` `ab24f97b` `2b6a2af3` |
 | 4 | F5 — proof-device helpers `private` | done | `520d92da` |
 | 5 | F6 — public `orientationSign_reversePair` | done | `6621a58d` |
-| 6 | F1/F7/F8 — receipt notes (permutation witness, diamond recipe, de-facto outputs) | done | this commit (see log) |
+| 6 | F1/F7/F8 — receipt notes (permutation witness, diamond recipe, de-facto outputs) | done | `670223f4` |
 
 Review fixes: complete (final checks in the receipt, section "Review fixes — final checks").

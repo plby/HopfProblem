@@ -945,3 +945,25 @@ them ever landed in center/native; each is replaced by a Mathlib original or an 
 declaration, and their probe lines are removed from `Lib/AxiomAudit.lean` together with those of
 the privatised names (F4/F5).  Moved within the packet: `toMatrixRingHom`,
 `toMatrixRingHom_apply`, `toMatrixRingHom_injective` (Inverse.lean → Triangle.lean, unchanged).
+
+### Review fixes — final checks (head `670223f4`)
+
+- `lake.sh build Lib` → `Build completed successfully (9586 jobs).`; every touched module
+  (`Lib.Algebra.ProjectorExchange.{Integral,Triangle,Inverse,Conjugacy,GroupImage,Obstruction}`)
+  built green after its commit; the only packet warning is the intended F2 `hE'` linter warning.
+- `lake.sh env lean Lib/AxiomAudit.lean` → exit 0, 0 errors, 0 `sorryAx`; 3687 ×
+  `[propext, Classical.choice, Quot.sound]`, 154 × `[propext, Quot.sound]`, 38 × `[propext]`,
+  1 × `[Quot.sound]`, 34 × no axioms (20 fewer `#print axioms` lines than before: 21 removed
+  probes of deleted/privatised helpers, 1 added for `orientationSign_reversePair`).
+- `#print axioms` of the 172 recorded outputs and `orientationSign_reversePair` → 173 names,
+  all within `[propext, Classical.choice, Quot.sound]` (11 with no axioms).
+- `sigcheck.py all` (ledger §2 signatures against the sources) → `mismatches: 0`.
+- closure: `… W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP` →
+  `103200 constants, 0 from modules with prefix Shared.Proof.LCP`; prefix `Hopf` → `103200
+  constants, 0`.
+- isolation greps (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf):
+  empty; no `sorry`/`axiom`/`opaque`/`native_decide`/`admit` in the packet files;
+  `git diff --stat 304a1391 HEAD -- Center Shared Hopf W4W1` empty.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- `git diff --check 304a1391 HEAD` → clean; ledger SHA-256 re-verified
+  `16f34c35d58f0f896d0c82b554a4273187fd9c2277403e01646967993dfad931`.
