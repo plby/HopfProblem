@@ -208,4 +208,36 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.LinearAlgebra.SquareZero.Quotient` → `Build completed successfully (2651 jobs).`
 - axioms: 37 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B08 commit (hash recorded in the next boundary's entry).
+- commit: `dbffef43`.
+
+### B09 — N35–N40, `Lib/LinearAlgebra/ExteriorPower/VolumeDuality.lean`
+
+- header `module` / `public import` (the recorded six imports) / `@[expose] public noncomputable section`;
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`. The recorded node context opens
+  nothing, so the file has no `open` lines.
+- `exteriorForm` is `alternatingMapLinearEquiv.symm` composed with the pairing
+  `q ↦ (w ↦ ω-coordinate of w ∧ q)`; `exteriorFormEquiv` is `LinearEquiv.ofBijective` of it, the
+  pairing being bijective because on the bases `b.exteriorPower` it sends `e_S` to a unit multiple
+  (shuffle sign times the `ω`-coordinate of the top basis vector) of the dual of the complementary
+  pair. The top exterior power is identified with `R` by the determinant of the basis
+  (`volumeEquiv`), giving `⋀ᵈ F = det F` (`map_top_eq_det_smul`). `volumeBasisFour` is the image
+  of `Basis.singleton` under `volumeEquiv.symm`; `negVolume` is `omega.map (LinearEquiv.neg R)`;
+  `scaledInverse` chooses the integral entries; `scaledInverseDualForm` is the alternating form of
+  the bilinear form `∑ φ(bᵢ) Sᵢⱼ ψ(bⱼ)`.
+- frozen signatures with unused hypotheses (`hM` of `exteriorForm`, `negVolume`; `hdiag`, `hdet`
+  of `scaledInverse_alternating`) give linter warnings, kept verbatim.
+- public helpers (Lean details): `exteriorPower_mul_mem`, `topMul`, `coe_topMul`, `coe_ιMulti_two`,
+  `basis_fin_one_smul`, `basis_fin_one_coord_smul`, `exteriorForm_apply`, `volumeFunctional`
+  (+`_ιMulti`), `topIndex` (+`_unique`), `eq_smul_topVector`, `volume_repr`, `volumeEquiv`,
+  `map_top_eq_det_smul`, `coe_exteriorPower_map`, `volumePairing`, `exteriorForm_eq_pairing`,
+  `pairCompl` (+`_disjoint`), `pairSign`, `eq_pairCompl_of_disjoint`, `topMul_basis_of_ne`,
+  `topMul_basis_compl`, `volumePairing_basis`, `isUnit_coord_top`, `volumePairing_bijective`,
+  `exteriorAlgebra_map_ι_ι_mul`, `volumeBasisFour_coord`, `det_fin_four`, `det_basis_four`,
+  `topMul_ιMulti_two`, `wedge_ιMulti_two`, `neg_nonsing_inv`, `alternatingMatrix_transpose`,
+  `alternatingMatrix_diag`, `alternatingOfBilin`, `dualBilin` (+`_apply`, `_self`),
+  `alternatingBilin` (+`_apply`), `alternating_expand`.
+- outputs: the 28 names of ledger §3 B09, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.LinearAlgebra.ExteriorPower.VolumeDuality` → `Build completed successfully (1871 jobs).`
+- axioms: 28 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B09 commit (hash recorded in the next boundary's entry).

@@ -864,6 +864,7 @@ import Lib.GroupTheory.AffineLatticeExtension.Basic
 import Lib.GroupTheory.AffineLatticeExtension.Classification
 import Lib.Algebra.MarkedLatticeExtensions.Quotients
 import Lib.LinearAlgebra.SquareZero.Quotient
+import Lib.LinearAlgebra.ExteriorPower.VolumeDuality
 
 /-!
 # Reusable V10 Section 6 library

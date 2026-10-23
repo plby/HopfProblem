@@ -12729,3 +12729,62 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.squareZeroCharacterInclusion_mk
 #check @MarkedLatticeExtension.squareZero_character_equivariant
 #print axioms MarkedLatticeExtension.squareZero_character_equivariant
+
+/-! ## `Lib.LinearAlgebra.ExteriorPower.VolumeDuality` (marked lattice extensions, B09) -/
+
+#check @MarkedLatticeExtension.exteriorForm
+#print axioms MarkedLatticeExtension.exteriorForm
+#check @MarkedLatticeExtension.exteriorForm_spec
+#print axioms MarkedLatticeExtension.exteriorForm_spec
+#check @MarkedLatticeExtension.exteriorForm_unique
+#print axioms MarkedLatticeExtension.exteriorForm_unique
+#check @MarkedLatticeExtension.exteriorForm_alternating
+#print axioms MarkedLatticeExtension.exteriorForm_alternating
+#check @MarkedLatticeExtension.exteriorFormEquiv
+#print axioms MarkedLatticeExtension.exteriorFormEquiv
+#check @MarkedLatticeExtension.exteriorFormEquiv_toLinearMap
+#print axioms MarkedLatticeExtension.exteriorFormEquiv_toLinearMap
+#check @MarkedLatticeExtension.exteriorForm_naturality
+#print axioms MarkedLatticeExtension.exteriorForm_naturality
+#check @MarkedLatticeExtension.exteriorForm_determinant
+#print axioms MarkedLatticeExtension.exteriorForm_determinant
+#check @MarkedLatticeExtension.exteriorForm_invariant_iff
+#print axioms MarkedLatticeExtension.exteriorForm_invariant_iff
+#check @MarkedLatticeExtension.volumeBasisFour
+#print axioms MarkedLatticeExtension.volumeBasisFour
+#check @MarkedLatticeExtension.volumeBasisFour_value
+#print axioms MarkedLatticeExtension.volumeBasisFour_value
+#check @MarkedLatticeExtension.bivectorFour
+#print axioms MarkedLatticeExtension.bivectorFour
+#check @MarkedLatticeExtension.complementaryMatrix
+#print axioms MarkedLatticeExtension.complementaryMatrix
+#check @MarkedLatticeExtension.pfaffianFour
+#print axioms MarkedLatticeExtension.pfaffianFour
+#check @MarkedLatticeExtension.exteriorForm_coordinates_four
+#print axioms MarkedLatticeExtension.exteriorForm_coordinates_four
+#check @MarkedLatticeExtension.two_block_determinant
+#print axioms MarkedLatticeExtension.two_block_determinant
+#check @MarkedLatticeExtension.negVolume
+#print axioms MarkedLatticeExtension.negVolume
+#check @MarkedLatticeExtension.negVolume_value
+#print axioms MarkedLatticeExtension.negVolume_value
+#check @MarkedLatticeExtension.exteriorForm_signs
+#print axioms MarkedLatticeExtension.exteriorForm_signs
+#check @MarkedLatticeExtension.exterior_generator_sign
+#print axioms MarkedLatticeExtension.exterior_generator_sign
+#check @MarkedLatticeExtension.scaledInverse
+#print axioms MarkedLatticeExtension.scaledInverse
+#check @MarkedLatticeExtension.scaledInverse_spec
+#print axioms MarkedLatticeExtension.scaledInverse_spec
+#check @MarkedLatticeExtension.scaledInverse_alternating
+#print axioms MarkedLatticeExtension.scaledInverse_alternating
+#check @MarkedLatticeExtension.scaledInverse_invariant
+#print axioms MarkedLatticeExtension.scaledInverse_invariant
+#check @MarkedLatticeExtension.alternatingMatrix
+#print axioms MarkedLatticeExtension.alternatingMatrix
+#check @MarkedLatticeExtension.scaledInverseDualForm
+#print axioms MarkedLatticeExtension.scaledInverseDualForm
+#check @MarkedLatticeExtension.scaledInverseDualForm_apply
+#print axioms MarkedLatticeExtension.scaledInverseDualForm_apply
+#check @MarkedLatticeExtension.scaledInverseDualForm_contragredient
+#print axioms MarkedLatticeExtension.scaledInverseDualForm_contragredient

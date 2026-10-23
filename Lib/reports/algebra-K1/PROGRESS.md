@@ -12,10 +12,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean` — `58e0500d`.
 - B06 (N21–N25) `Lib/GroupTheory/AffineLatticeExtension/Classification.lean` — `ce746688`.
 - B07 (N26–N29) `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` — `43ba6075`.
-- B08 (N30–N34) `Lib/LinearAlgebra/SquareZero/Quotient.lean` — the commit that adds this line.
+- B08 (N30–N34) `Lib/LinearAlgebra/SquareZero/Quotient.lean` — `dbffef43`.
+- B09 (N35–N40) `Lib/LinearAlgebra/ExteriorPower/VolumeDuality.lean` — the commit that adds this line.
 
 ## Next
-- B09 (N35–N40) — see ledger §3 for the destination file.
+- B10 (N41) — see ledger §3 for the destination file.
 
 ## Blocked / returns
 - none.
