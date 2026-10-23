@@ -377,6 +377,7 @@ ledger §3.
   | `planeTorusProjection_apply`, `planeLocalClass_affine_eq`, `halfBox` | OrientedPolygon (N11) | used by N12 `PolygonClass` |
   | the declarations moved to Lib in F5/F6 (`UnitIntervalContractible`, `singularHomologyMap_comp_apply`, the PolarSurface side section, `coordinateProjection_eq_iff`, `coordinateProjection_trans`, `sum_thetaCharacter`, `MixedCycleCoordinates`, the OrientedPolygon section "Moving local classes of plane chains; affine simplices", `PlanarHexagon`) | Lib | library API: the point of F6 is to export them |
   | instances (`lineTopology` is recorded) | — | not touched |
+  | `circleToTorusOne`, `torusOneToCircle`, `circleSupNorm`, `boundaryCircleMap`, `boundaryCircleHomeo`, `mk_eq_mk_iff_minor`, `squareMap_boundary` | ProjectiveLineCylinder (N05) | public again in the integration review fixes (2026-10-23, below): named by the declarations archived in `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean`, which a legacy file cannot reach through `import all`; `circleToTorusOne_comp_torusOneToCircle`, `circleSupNorm_le_one`, `boundaryCircleHomeo_apply`, `toCircle_surjective` of the list above moved there |
 - **F10.** `instance poles_totallyDisconnectedSpace : TotallyDisconnectedSpace poles` after the
   recorded `poles` (N05); `#synth TotallyDisconnectedSpace ↥poles` now succeeds, so
   `absoluteRelativeTwoEquiv poles` applies off the shelf. `lake.sh build Lib Center` green.
@@ -438,3 +439,87 @@ ledger §3.
   `Hopf/Proof`, `Shared/Proof`, `Challenge.lean` untouched since `1c42e9df`; `git diff --check` clean.
 - Agent: Claude Opus 5.5 (`claude-opus-5-5`), effort high. Nothing pushed or merged into
   center/native; `SEAT.md` uncommitted.
+
+### Integration review fixes (2026-10-23)
+
+Fix seat, Claude Opus 5.5 (`claude-opus-5-5`), effort low; brief
+`/home/goblin/seats/briefs/fix-integrate-stage6-cf2.md`; review
+`/home/goblin/s6-notes/review/integrate-stage6-cf2-FABLE-REVIEW.md` §6 F1, F2 (F3–F9 and §7 go to the
+owner/ledger, not done here). Commits: progress section `be58616d`, F1 `27cebc56`, F2 `307bf1d3`,
+this receipt the next commit.
+
+Coordinator ruling for F2, verbatim:
+
+> The Unused rule is read strictly: EVERY declaration that existed at `1c42e9df` in the packet's files and
+> has no copy at head — the review's F2 list: the eight-declaration Hausdorff section (`hermitianCoordinates`,
+> `hermitianCoordinates_smul`, `normSq_add_pos`, `lineCoordinates`, `lineCoordinates_mk`,
+> `continuous_lineCoordinates`, `lineCoordinates_injective`, `t2Space_line`), `continuous_squareVector`,
+> `squareGenLoop`, `squareMap_chain_eq_squareChain`, and the exact duplicates `continuous_mk`,
+> `abs_two_mul_sub_one`, `pair_discrete`, `contractibleSpace_unitInterval`, `contractibleSpace_square`,
+> `unitInterval_contractibleSpace`, `pairConnecting_relativeHomologyClass'`, `relativeHomologyClass_congr'`,
+> `singularHomologyMap_comp_apply'` — is restored VERBATIM (statement, proof, docstring, attributes; at most a
+> visibility modifier or an enclosing namespace to avoid a clash) into the `Unused/` tree. Nothing proved is
+> deleted, duplicates included; whether exact duplicates may later be dropped is the owner's decision, not
+> this seat's. Take each text from `git show 1c42e9df:<file>` (re-check with the review's §6 F2 list and your
+> own name-set diff of `1c42e9df` against head that nothing is missed).
+
+- **F1.** The four dead private helpers of `ProjectiveLineCylinder.lean` moved to the new
+  `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` (legacy file,
+  `import Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`, in-file `#print axioms`,
+  registered in `Unused.lean`), with their visibility at `1c42e9df` (public). The private
+  definitions they name lose `private`: `circleToTorusOne`, `torusOneToCircle`, `circleSupNorm`,
+  `boundaryCircleHomeo`, and also `boundaryCircleMap` (named in the statement of
+  `boundaryCircleHomeo_apply`; not in the brief's list). See the F7 table above.
+- **F2.** Name-set diff (declaration name plus the first line of its signature) of the packet's
+  `.lean` files at `1c42e9df`, and of every file changed in `991a9365..HEAD`, against the whole tree
+  at head: the review's 21 names plus two more deleted in F6 without a verbatim copy —
+  `Geometry.Toric.A2.coordinateProjection_eq_iff` (`CollapseEdges`, the `n = 2` case of the landed
+  `PeriodTorusHigherHomology.coordinateProjection_eq_iff`) and `Geometry.Toric.A2.projection_trans`
+  (`CollapsePeriods`). The other hits of the diff are S3 consumers whose `hCF2` binder was
+  discharged in step 1+2 under the same name (statement changes recorded there, not deletions).
+  All 23 are restored from `git show 1c42e9df:<file>` byte-for-byte, in an `Unused/` file mirroring
+  the source path, in the source namespace with the source `open`s; no name clashed, so no
+  sub-namespace was needed. The text compiles unchanged against head; two private helpers of
+  `ProjectiveLineCylinder.lean` that it names lose `private`: `mk_eq_mk_iff_minor` (named by
+  `lineCoordinates_injective`) and `squareMap_boundary` (named by `squareGenLoop`). The
+  `Unused/Center/…` modules import their source Center module, as the rule allows.
+
+  Archive table (all 27 declarations of this fix; origin line at `1c42e9df`):
+
+  | Declaration | Origin | Unused file:line | Item |
+  |---|---|---|---|
+  | `circleToTorusOne_comp_torusOneToCircle` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:324` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:38` | F1 |
+  | `circleSupNorm_le_one` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:555` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:46` | F1 |
+  | `boundaryCircleHomeo_apply` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:787` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:52` | F1 |
+  | `toCircle_surjective` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1506` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:54` | F1 |
+  | `continuous_mk` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:90` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:66` | F2, exact duplicate of a landed declaration |
+  | `continuous_squareVector` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:151` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:71` | F2 |
+  | `squareGenLoop` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:219` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:80` | F2 |
+  | `squareMap_chain_eq_squareChain` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:222` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:83` | F2 |
+  | `singularHomologyMap_comp_apply'` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:300` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:91` | F2, exact duplicate of a landed declaration |
+  | `contractibleSpace_unitInterval` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:380` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:97` | F2, exact duplicate of a landed declaration |
+  | `pairConnecting_relativeHomologyClass'` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:391` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:101` | F2, exact duplicate of a landed declaration |
+  | `abs_two_mul_sub_one` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:862` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:110` | F2, exact duplicate of a landed declaration |
+  | `contractibleSpace_square` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1071` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:113` | F2, exact duplicate of a landed declaration |
+  | `relativeHomologyClass_congr'` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1098` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:127` | F2, exact duplicate of a landed declaration |
+  | `hermitianCoordinates` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1329` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:137` | F2, Hausdorff section |
+  | `normSq_add_pos` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1333` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:141` | F2, Hausdorff section |
+  | `hermitianCoordinates_smul` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1347` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:155` | F2, Hausdorff section |
+  | `lineCoordinates` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1363` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:171` | F2, Hausdorff section |
+  | `lineCoordinates_mk` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1368` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:176` | F2, Hausdorff section |
+  | `continuous_lineCoordinates` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1371` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:179` | F2, Hausdorff section |
+  | `lineCoordinates_injective` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1388` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:196` | F2, Hausdorff section |
+  | `t2Space_line` | `Lib/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:1459` | `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean:267` | F2, Hausdorff section |
+  | `contractibleSpace_square` | `Lib/AlgebraicTopology/SingularHomology/OrientedPolygon.lean:159` | `Unused/AlgebraicTopology/SingularHomology/OrientedPolygon.lean:25` | F2, exact duplicate of a landed declaration |
+  | `unitInterval_contractibleSpace` | `Lib/AlgebraicTopology/SingularCochains/RelativeCup.lean:412` | `Unused/AlgebraicTopology/SingularCochains/RelativeCup.lean:24` | F2, exact duplicate of a landed declaration |
+  | `pair_discrete` | `Center/Native/CuspFibre/CollapseSeparation.lean:33` | `Unused/Center/Native/CuspFibre/CollapseSeparation.lean:25` | F2, exact duplicate of a landed declaration |
+  | `coordinateProjection_eq_iff` | `Center/Native/CuspFibre/CollapseEdges.lean:281` | `Unused/Center/Native/CuspFibre/CollapseEdges.lean:26` | F2, own name-set diff |
+  | `projection_trans` | `Center/Native/CuspFibre/CollapsePeriods.lean:83` | `Unused/Center/Native/CuspFibre/CollapsePeriods.lean:24` | F2, own name-set diff |
+
+- `Unused/README.md`: the nonexistent `lake build Unused.AxiomAudit` replaced by "in-file
+  `#print axioms` lines" (review F7).
+- Checks: `lake.sh build Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder Unused` green
+  after each item; `lake.sh build Lib Center Unused` — exit 0, `Build completed successfully (9737
+  jobs).`; `#print axioms` of all 27 archived declarations `[propext, Classical.choice,
+  Quot.sound]`; `grep -rln '^import Unused'` → `Unused.lean` only; `git diff --check 991a9365 HEAD`
+  clean.

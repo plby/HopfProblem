@@ -135,4 +135,6 @@ seat's). Start head `1b412a69`. One commit per item.
 |---|---|---|---|
 | 1 F1: four dead private PLC helpers → `Unused/AlgebraicTopology/SingularHomology/ProjectiveLineCylinder.lean` | done | (this commit) | `circleToTorusOne`, `torusOneToCircle`, `circleSupNorm`, `boundaryCircleHomeo` and also `boundaryCircleMap` (named by `boundaryCircleHomeo_apply`) lose `private`; PLC + `Unused` green |
 | 2 F2: restore the declarations deleted since `1c42e9df` into `Unused/` (coordinator ruling) | done | (this commit) | 23 declarations: review list (21) plus own name-set diff `coordinateProjection_eq_iff` (CollapseEdges), `projection_trans` (CollapsePeriods); all compile verbatim, no sub-namespace needed; `mk_eq_mk_iff_minor`, `squareMap_boundary` of PLC lose `private`; PLC + `Unused` green, axioms standard |
-| 3 receipt + `Unused/README.md` F7 wording | pending | | |
+| 3 receipt + `Unused/README.md` F7 wording | done | (this commit) | `CF2-STAGE6.md` "Integration review fixes (2026-10-23)"; `lake.sh build Lib Center Unused` green |
+
+Integration review fixes: complete.
