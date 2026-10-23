@@ -41,10 +41,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B27 | N27 | B27 commit (`feat(Lib): the triangle representation of the free product of orders three and four`) |
 | B28 | N28 | B28 commit (`feat(Lib): the triangle representation has image SL₂(ℤ)`) |
 | B29 | N29 | B29 commit (`feat(Lib): a nontrivial word in the kernel of every triangle representation`) |
+| B30 | N30 | B30 commit (`feat(Lib): rank restrictions for the nilpotent of a pair`) |
 
 ## Next
 
-B30 (N30): create `Lib/Algebra/ProjectorExchange/Obstruction.lean` (NEWMOD=1) with `nilpotent_range_ker`, `nilpotentRestrictionEquiv` and the rank obstructions.
+B31 (N31): `mapPair`, `exchange_square` and the conjugate and base-change pairs, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
 
 ## Blocked / returns
 

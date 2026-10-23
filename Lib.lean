@@ -863,6 +863,7 @@ import Lib.Algebra.ProjectorExchange.Triangle
 import Lib.Algebra.ProjectorExchange.Inverse
 import Lib.Algebra.ProjectorExchange.Conjugacy
 import Lib.Algebra.ProjectorExchange.GroupImage
+import Lib.Algebra.ProjectorExchange.Obstruction
 
 /-!
 # Reusable V10 Section 6 library

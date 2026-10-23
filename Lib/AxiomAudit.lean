@@ -12722,3 +12722,18 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.permFour_pow
 #check @ProjectorExchange.permRepresentation
 #print axioms ProjectorExchange.permRepresentation
+
+/-! ## `Lib.Algebra.ProjectorExchange.Obstruction` -/
+
+#check @ProjectorExchange.nilpotent_range_ker
+#print axioms ProjectorExchange.nilpotent_range_ker
+#check @ProjectorExchange.nilpotentRestrictionEquiv
+#print axioms ProjectorExchange.nilpotentRestrictionEquiv
+#check @ProjectorExchange.nilpotentRestrictionEquiv_apply
+#print axioms ProjectorExchange.nilpotentRestrictionEquiv_apply
+#check @ProjectorExchange.rank_obstruction
+#print axioms ProjectorExchange.rank_obstruction
+#check @ProjectorExchange.rank_two_nilpotent_not_rank_one
+#print axioms ProjectorExchange.rank_two_nilpotent_not_rank_one
+#check @ProjectorExchange.finrank_map_equiv
+#print axioms ProjectorExchange.finrank_map_equiv
