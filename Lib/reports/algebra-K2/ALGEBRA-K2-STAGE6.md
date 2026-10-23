@@ -692,3 +692,20 @@ N38–N46) meet the same diamond and can reuse these bridges.
 
 Model: Claude Opus 5.5 (claude-opus-5-5); B01–B08 by the first seat, B09–B36 by a fresh seat
 continuing from `PROGRESS.md` (reasoning effort as configured by the seat).
+
+## Review fixes (2026-10-23)
+
+Fixes of the findings F1–F8 of the zero-context review
+`/home/goblin/s6-notes/review/stage6-algebra-K2-FABLE-REVIEW.md` (verdict MERGEABLE WITH FIXES),
+by a fresh fix seat (Claude Opus 5.5).  No recorded signature changed; review §6 is not acted on.
+
+### F2 — unused hypotheses of `intertwiner_eq_zsmul` (N24)
+
+The `set_option linter.unusedVariables false in` before `intertwiner_eq_zsmul` is removed; the
+recorded statement is unchanged, so the build now shows the linter warning
+`Conjugacy.lean: Variable name hE' is not explicitly referenced` on purpose (the warning is the
+record).  The proof uses only `[Module.Free ℤ E']` (through `zsmul_left_injective_of_free`).
+
+For the ledger: N24 `intertwiner_eq_zsmul` does not use `hE' : Module.finrank ℤ E' = 2` nor
+`[Module.Finite ℤ E']`; the K4 ledger may quote the theorem without both hypotheses (Stage 1–3
+amendment candidate of P018a).

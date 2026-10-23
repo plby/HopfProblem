@@ -102,7 +102,6 @@ theorem zsmul_left_injective_of_free {M : Type v} [AddCommGroup M] [Module ℤ M
   simp only [map_zsmul] at this
   simpa [hi] using this
 
-set_option linter.unusedVariables false in
 /-- The intertwiners between two pairs on lattices of rank two are the integer multiples of one
 intertwining isomorphism. -/
 theorem intertwiner_eq_zsmul {E : Type v} {E' : Type w}
