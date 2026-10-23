@@ -12755,3 +12755,15 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.conjRingHom
 #check @ProjectorExchange.not_conjugate_of_two_smul_ne_zero
 #print axioms ProjectorExchange.not_conjugate_of_two_smul_ne_zero
+#check @ProjectorExchange.eigenvector_obstruction
+#print axioms ProjectorExchange.eigenvector_obstruction
+#check @ProjectorExchange.two_smul_ne_zero_of_injective
+#print axioms ProjectorExchange.two_smul_ne_zero_of_injective
+#check @ProjectorExchange.two_smul_ne_zero_of_torsionFree
+#print axioms ProjectorExchange.two_smul_ne_zero_of_torsionFree
+#check @ProjectorExchange.two_smul_ne_zero_of_field
+#print axioms ProjectorExchange.two_smul_ne_zero_of_field
+#check @ProjectorExchange.lattice_baseChange_injective
+#print axioms ProjectorExchange.lattice_baseChange_injective
+#check @ProjectorExchange.scalarExtension_obstruction
+#print axioms ProjectorExchange.scalarExtension_obstruction

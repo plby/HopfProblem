@@ -204,4 +204,59 @@ theorem not_conjugate_of_two_smul_ne_zero {R : Type u} [CommRing R] {E : Type v}
   nth_rewrite 1 [← hv]
   exact neg_add_cancel v
 
+/-- An operator with an eigenvector of eigenvalue `±1` on which `2` acts injectively is not
+conjugate to the element of square `-1` of a pair. -/
+theorem eigenvector_obstruction {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (A : Module.End R E) (v : E)
+    (hv : A v = v ∨ A v = -v) (h2 : (2 : ℤ) • v ≠ 0) :
+    ¬ ∃ (s : Pair (Module.End R E)) (h : E ≃ₗ[R] E),
+      A = h.toLinearMap * triangleFour s * h.symm.toLinearMap := by
+  refine not_conjugate_of_two_smul_ne_zero A v ?_ h2
+  rw [pow_two, Module.End.mul_apply]
+  rcases hv with hv | hv <;> simp [hv]
+
+/-- If doubling is injective, nonzero vectors have nonzero doubles. -/
+theorem two_smul_ne_zero_of_injective {E : Type v} [AddCommGroup E]
+    (h2 : Function.Injective (fun x : E => (2 : ℤ) • x)) (v : E) (hv : v ≠ 0) :
+    (2 : ℤ) • v ≠ 0 := fun h0 => hv (h2 (h0.trans (smul_zero 2).symm))
+
+/-- In a torsion-free group nonzero vectors have nonzero doubles. -/
+theorem two_smul_ne_zero_of_torsionFree {E : Type v} [AddCommGroup E]
+    [NoZeroSMulDivisors ℤ E] (v : E) (hv : v ≠ 0) : (2 : ℤ) • v ≠ 0 :=
+  smul_ne_zero two_ne_zero hv
+
+/-- Over a field of characteristic other than two nonzero vectors have nonzero doubles. -/
+theorem two_smul_ne_zero_of_field {k : Type u} [Field k] {E : Type v}
+    [AddCommGroup E] [Module k E] (h2 : (2 : k) ≠ 0) (v : E) (hv : v ≠ 0) :
+    (2 : ℤ) • v ≠ 0 := by
+  rw [← Int.cast_smul_eq_zsmul k]
+  exact smul_ne_zero (by exact_mod_cast h2) hv
+
+/-- A lattice embeds in its extension of scalars to a field of characteristic zero. -/
+theorem lattice_baseChange_injective {k : Type u} [Field k] [CharZero k]
+    {E : Type v} [AddCommGroup E] [Module ℤ E] [Module.Free ℤ E] [Module.Finite ℤ E] :
+    Function.Injective (fun x : E => (1 : k) ⊗ₜ[ℤ] x) := by
+  intro x y hxy
+  let b := Module.Free.chooseBasis ℤ E
+  refine b.repr.injective (Finsupp.ext fun i => ?_)
+  have := congrArg (fun z => (b.baseChange k).repr z i) hxy
+  simp only [Basis.baseChange_repr_tmul] at this
+  simpa using this
+
+/-- An integral operator with a nonzero eigenvector of eigenvalue `±1` does not become conjugate to
+the element of square `-1` of a pair after extension of scalars to a field of characteristic
+zero. -/
+theorem scalarExtension_obstruction {k : Type u} [Field k] [CharZero k]
+    {E : Type v} [AddCommGroup E] [Module ℤ E] [Module.Free ℤ E] [Module.Finite ℤ E]
+    (A : Module.End ℤ E) (v : E) (hv : v ≠ 0) (hA : A v = v ∨ A v = -v) :
+    ¬ ∃ (s : Pair (Module.End k (k ⊗[ℤ] E))) (h : (k ⊗[ℤ] E) ≃ₗ[k] (k ⊗[ℤ] E)),
+      A.baseChange k = h.toLinearMap * triangleFour s * h.symm.toLinearMap := by
+  have hv' : (1 : k) ⊗ₜ[ℤ] v ≠ 0 := fun h0 => hv (lattice_baseChange_injective (k := k)
+    (h0.trans (TensorProduct.tmul_zero E (1 : k)).symm))
+  refine eigenvector_obstruction (A.baseChange k) ((1 : k) ⊗ₜ[ℤ] v) ?_
+    (two_smul_ne_zero_of_field (k := k) two_ne_zero _ hv')
+  rcases hA with h | h
+  · left; rw [LinearMap.baseChange_tmul, h]
+  · right; rw [LinearMap.baseChange_tmul, h, TensorProduct.tmul_neg]
+
 end ProjectorExchange

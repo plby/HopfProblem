@@ -562,3 +562,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N32 matched (whitespace normalised)
 - axioms (outputs and helpers): 1 names; 0 none, 1 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B33 (N33) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B33 commit (`feat(Lib): eigenvector obstruction and scalar extension`)
+- outputs (6): `eigenvector_obstruction`, `two_smul_ne_zero_of_injective`, `two_smul_ne_zero_of_torsionFree`, `two_smul_ne_zero_of_field`, `lattice_baseChange_injective`, `scalarExtension_obstruction`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N33 matched (whitespace normalised)
+- axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
