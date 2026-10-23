@@ -76,3 +76,24 @@ files; `addaudit.py <node> Lib/AxiomAudit.lean` appends the audit probes.
 - N15: waiting on supplier Stage 6 (cone-points N42h, N43c).
 - N16, N18: waiting on supplier Stage 6 (cone-points N42h, N43c), through N15.
 - N19: waiting on supplier Stage 6 (cone-points N42a–N42j, N43a–N43e, N44, N46h).
+
+## B1 move (2026-10-23)
+
+Branch `seat/move-simplify-S1-retire` from `center/native @ 792736b3`; brief
+`/home/goblin/seats/briefs/move-simplify-S1-retire.md`; spec: the Stage-6 instruction table of
+`/home/goblin/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`; amended ledger SHA-256
+`6080464c…823a0b` (verified at start). Lake only through
+`/home/goblin/seats/move-simplify-S1-retire/lake.sh`; scratch `/home/goblin/.claude/jobs/06995e68/tmp/move-S1/`
+(environment-diff probes `envdiff-*.lean` and their outputs there). Receipt: section
+"B1 move (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`.
+
+Steps (status, commit):
+
+1. LatticeTorus six → `Unused/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, audit lines
+   moved, registered in `Unused.lean`: done (commit `46629e3f`; `lake.sh build Lib Center Lib.AxiomAudit Unused` green, 9751 jobs).
+2. CyclicIntegralAlgebra five → `Unused/RepresentationTheory/CyclicIntegralAlgebra.lean`, audit
+   lines moved, registered in `Unused.lean`: done (`ffb0fa1a`; `lake.sh build Lib Center Lib.AxiomAudit Unused` green,
+   9752 jobs).
+3. Environment diff after, final checks, receipt commit: done (receipt section "B1 move
+   (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`, commit "docs(Center): receipt of the B1 move"). Nothing
+   left of the B1 move.

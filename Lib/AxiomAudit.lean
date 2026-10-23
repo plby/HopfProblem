@@ -11787,21 +11787,6 @@ is an evidence command rather than library content.
 #check @MappingTorusCohomology.unrolling_restriction
 #print axioms MappingTorusCohomology.unrolling_restriction
 
-/-! ## `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` (N06) -/
-
-#check @SingularIntegralCohomology.primitiveKernelHomeomorph
-#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph
-#check @SingularIntegralCohomology.primitiveKernelHomeomorph_val
-#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph_val
-#check @SingularIntegralCohomology.kernelAutomorphism
-#print axioms SingularIntegralCohomology.kernelAutomorphism
-#check @SingularIntegralCohomology.kernelAutomorphism_val
-#print axioms SingularIntegralCohomology.kernelAutomorphism_val
-#check @SingularIntegralCohomology.kernelAutomorphism_det
-#print axioms SingularIntegralCohomology.kernelAutomorphism_det
-#check @SingularIntegralCohomology.primitiveKernel_invariant
-#print axioms SingularIntegralCohomology.primitiveKernel_invariant
-
 /-! ## `Lib.Topology.MappingTorus.RestrictionCohomology` (N06) -/
 
 #check @MappingTorusCohomology.unrolling_natural
@@ -11819,18 +11804,8 @@ is an evidence command rather than library content.
 #print axioms CyclicIntegralAlgebra.normOnCoinvariants_quotient
 #check @CyclicIntegralAlgebra.normOnCoinvariants_injective
 #print axioms CyclicIntegralAlgebra.normOnCoinvariants_injective
-#check @CyclicIntegralAlgebra.norm_multiple_in_range
-#print axioms CyclicIntegralAlgebra.norm_multiple_in_range
 #check @CyclicIntegralAlgebra.freeExtensionEquiv
 #print axioms CyclicIntegralAlgebra.freeExtensionEquiv
-#check @CyclicIntegralAlgebra.freeExtensionEquiv_left
-#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_left
-#check @CyclicIntegralAlgebra.freeExtensionEquiv_right
-#print axioms CyclicIntegralAlgebra.freeExtensionEquiv_right
-#check @CyclicIntegralAlgebra.imageIndexEquiv
-#print axioms CyclicIntegralAlgebra.imageIndexEquiv
-#check @CyclicIntegralAlgebra.imageIndexEquiv_vertical
-#print axioms CyclicIntegralAlgebra.imageIndexEquiv_vertical
 #check @CyclicIntegralAlgebra.remove_offset
 #print axioms CyclicIntegralAlgebra.remove_offset
 
