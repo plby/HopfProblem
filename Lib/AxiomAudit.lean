@@ -12652,3 +12652,80 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.centralPresentation_generators
 #check @MarkedLatticeExtension.characterKernelTranslations_mem
 #print axioms MarkedLatticeExtension.characterKernelTranslations_mem
+
+/-! ## `Lib.LinearAlgebra.SquareZero.Quotient` (marked lattice extensions, B08) -/
+
+#check @MarkedLatticeExtension.squareZeroDesc
+#print axioms MarkedLatticeExtension.squareZeroDesc
+#check @MarkedLatticeExtension.squareZeroKernelInclusion
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion
+#check @MarkedLatticeExtension.squareZeroDesc_mk
+#print axioms MarkedLatticeExtension.squareZeroDesc_mk
+#check @MarkedLatticeExtension.squareZero_exact
+#print axioms MarkedLatticeExtension.squareZero_exact
+#check @MarkedLatticeExtension.squareZeroEquiv
+#print axioms MarkedLatticeExtension.squareZeroEquiv
+#check @MarkedLatticeExtension.squareZeroEquiv_toLinearMap
+#print axioms MarkedLatticeExtension.squareZeroEquiv_toLinearMap
+#check @MarkedLatticeExtension.squareZeroKernelInclusion_mk
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion_mk
+#check @MarkedLatticeExtension.squareZeroImageMap
+#print axioms MarkedLatticeExtension.squareZeroImageMap
+#check @MarkedLatticeExtension.squareZeroQuotientMap
+#print axioms MarkedLatticeExtension.squareZeroQuotientMap
+#check @MarkedLatticeExtension.squareZero_naturality
+#print axioms MarkedLatticeExtension.squareZero_naturality
+#check @MarkedLatticeExtension.squareZero_factorization
+#print axioms MarkedLatticeExtension.squareZero_factorization
+#check @MarkedLatticeExtension.squareZeroKernelMap
+#print axioms MarkedLatticeExtension.squareZeroKernelMap
+#check @MarkedLatticeExtension.squareZeroKernelMap_apply
+#print axioms MarkedLatticeExtension.squareZeroKernelMap_apply
+#check @MarkedLatticeExtension.squareZero_maps_comp
+#print axioms MarkedLatticeExtension.squareZero_maps_comp
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_mk
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_mk
+#check @MarkedLatticeExtension.squareZeroKernelInclusion_naturality
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion_naturality
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_id
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_id
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_comp
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_comp
+#check @MarkedLatticeExtension.squareZero_maps_id
+#print axioms MarkedLatticeExtension.squareZero_maps_id
+#check @MarkedLatticeExtension.squareZeroImageEquiv
+#print axioms MarkedLatticeExtension.squareZeroImageEquiv
+#check @MarkedLatticeExtension.squareZeroQuotientEquiv
+#print axioms MarkedLatticeExtension.squareZeroQuotientEquiv
+#check @MarkedLatticeExtension.squareZeroKernelEquiv
+#print axioms MarkedLatticeExtension.squareZeroKernelEquiv
+#check @MarkedLatticeExtension.squareZeroKernelQuotientEquiv
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientEquiv
+#check @MarkedLatticeExtension.squareZero_equivs_toLinearMap
+#print axioms MarkedLatticeExtension.squareZero_equivs_toLinearMap
+#check @MarkedLatticeExtension.Saturated
+#print axioms MarkedLatticeExtension.Saturated
+#check @MarkedLatticeExtension.squareZero_integral_criterion
+#print axioms MarkedLatticeExtension.squareZero_integral_criterion
+#check @MarkedLatticeExtension.squareZeroBlockEquiv
+#print axioms MarkedLatticeExtension.squareZeroBlockEquiv
+#check @MarkedLatticeExtension.squareZero_block
+#print axioms MarkedLatticeExtension.squareZero_block
+#check @MarkedLatticeExtension.doubledSquareZero
+#print axioms MarkedLatticeExtension.doubledSquareZero
+#check @MarkedLatticeExtension.doubledSquareZero_counterexample
+#print axioms MarkedLatticeExtension.doubledSquareZero_counterexample
+#check @MarkedLatticeExtension.squareZeroBlockEquiv_apply
+#print axioms MarkedLatticeExtension.squareZeroBlockEquiv_apply
+#check @MarkedLatticeExtension.squareZeroCharacter
+#print axioms MarkedLatticeExtension.squareZeroCharacter
+#check @MarkedLatticeExtension.squareZeroCharacterInclusion
+#print axioms MarkedLatticeExtension.squareZeroCharacterInclusion
+#check @MarkedLatticeExtension.squareZero_character_exact
+#print axioms MarkedLatticeExtension.squareZero_character_exact
+#check @MarkedLatticeExtension.squareZeroCharacterInclusion_mk
+#print axioms MarkedLatticeExtension.squareZeroCharacterInclusion_mk
+#check @MarkedLatticeExtension.squareZero_character_equivariant
+#print axioms MarkedLatticeExtension.squareZero_character_equivariant

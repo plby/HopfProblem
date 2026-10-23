@@ -186,4 +186,26 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Quotients` → `Build completed successfully (2649 jobs).`
 - axioms: 31 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B07 commit (hash recorded in the next boundary's entry).
+- commit: `43ba6075`.
+
+### B08 — N30–N34, `Lib/LinearAlgebra/SquareZero/Quotient.lean`
+
+- header legacy (ordinary `import` of the two recorded modules, `noncomputable section`);
+  registered in `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as recorded (`doubledSquareZero` `toFun x := (0,2*x.1)`). `squareZeroDesc` is
+  `liftQ` of `D.rangeRestrict`; the kernel/quotient/image maps are `mapQ`/`codRestrict` of `F`;
+  the equivalences are `LinearEquiv.ofLinearMap` of the maps of `F` and `F.symm`.
+  `squareZero_integral_criterion` follows the textbook: rank-nullity via
+  `Submodule.finrank_quotient_add_finrank`, finiteness of `ker D / im D` from equal ranks
+  (`Submodule.finiteQuotient_iff`), and saturation; freeness of the quotient from
+  `Module.free_iff_isTorsionFree`. `squareZeroBlockEquiv` is `LinearEquiv.ofBijective` of
+  `(x, y) ↦ ∑ xᵢ liftsᵢ + ∑ yᵢ blᵢ`.
+- frozen signatures with unused hypotheses (`hD` of `squareZeroKernelInclusion`, the equivalences
+  and the kernel-quotient maps; `h` of `squareZeroCharacterInclusion`) give linter warnings, kept
+  verbatim.
+- public helpers (Lean details): `squareZero_apply_apply`, `squareZero_symm_comm`.
+- outputs: the 37 names of ledger §3 B08, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.LinearAlgebra.SquareZero.Quotient` → `Build completed successfully (2651 jobs).`
+- axioms: 37 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B08 commit (hash recorded in the next boundary's entry).

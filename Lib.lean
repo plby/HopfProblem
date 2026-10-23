@@ -863,6 +863,7 @@ import Lib.RepresentationTheory.CyclicFreeProduct
 import Lib.GroupTheory.AffineLatticeExtension.Basic
 import Lib.GroupTheory.AffineLatticeExtension.Classification
 import Lib.Algebra.MarkedLatticeExtensions.Quotients
+import Lib.LinearAlgebra.SquareZero.Quotient
 
 /-!
 # Reusable V10 Section 6 library

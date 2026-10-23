@@ -11,10 +11,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean` — `9b6de8e6`.
 - B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean` — `58e0500d`.
 - B06 (N21–N25) `Lib/GroupTheory/AffineLatticeExtension/Classification.lean` — `ce746688`.
-- B07 (N26–N29) `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` — the commit that adds this line.
+- B07 (N26–N29) `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` — `43ba6075`.
+- B08 (N30–N34) `Lib/LinearAlgebra/SquareZero/Quotient.lean` — the commit that adds this line.
 
 ## Next
-- B08 (N30–N34) — see ledger §3 for the destination file.
+- B09 (N35–N40) — see ledger §3 for the destination file.
 
 ## Blocked / returns
 - none.
