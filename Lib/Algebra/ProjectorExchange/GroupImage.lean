@@ -234,4 +234,53 @@ theorem range_eq_specialLinear {E : Type v} [AddCommGroup E] [Module ℤ E]
     · exact ⟨_, hT⟩
   exact ⟨MonoidHom.range_eq_top.mp hr, hr⟩
 
+/-- The commutator of the generator of order three with the square of the generator of order
+four. -/
+def killedWord : CoreGroup := generatorThree * generatorFour ^ 2 * generatorThree⁻¹ * (generatorFour ^ 2)⁻¹
+
+/-- A three-cycle of `Fin 4`. -/
+def permThree : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2
+
+/-- A four-cycle of `Fin 4`. -/
+def permFour : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
+
+/-- The three-cycle has cube one. -/
+theorem permThree_pow : permThree ^ 3 = 1 := by decide
+
+/-- The four-cycle has fourth power one. -/
+theorem permFour_pow : permFour ^ 4 = 1 := by decide
+
+/-- A permutation representation of the core group by a three-cycle and a four-cycle. -/
+def permRepresentation : CoreGroup →* Equiv.Perm (Fin 4) :=
+  Monoid.CoprodI.lift fun i => match i with
+    | true => cyclicHom 3 permThree permThree_pow
+    | false => cyclicHom 4 permFour permFour_pow
+
+/-- The commutator word is nontrivial: it acts nontrivially on four points. -/
+theorem killedWord_ne_one : killedWord ≠ 1 := by
+  intro h
+  have h1 := congrArg permRepresentation h
+  have g3 : permRepresentation generatorThree = permThree := by
+    rw [permRepresentation, generatorThree, Monoid.CoprodI.lift_of]
+    exact cyclicHom_generator 3 _ permThree_pow (by norm_num)
+  have g4 : permRepresentation generatorFour = permFour := by
+    rw [permRepresentation, generatorFour, Monoid.CoprodI.lift_of]
+    exact cyclicHom_generator 4 _ permFour_pow (by norm_num)
+  rw [killedWord, map_mul, map_mul, map_mul, map_inv, map_inv, map_pow, g3, g4, map_one] at h1
+  revert h1
+  decide
+
+/-- The commutator word acts trivially in every triangle representation, since the square of the
+element of order four is the central `-1`; so the representation is not faithful. -/
+theorem killedWord_mem_kernel {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    triangleRepresentation s killedWord = 1 ∧ ¬ Function.Injective (triangleRepresentation s) := by
+  obtain ⟨g3, g4, -⟩ := triangleRepresentation_generators s
+  have hsq : fourUnit s ^ 2 = -1 := Units.ext (by
+    rw [Units.val_pow_eq_pow_val]; exact (triangle_identities s).2.1)
+  have hk : triangleRepresentation s killedWord = 1 := by
+    rw [killedWord, map_mul, map_mul, map_mul, map_inv, map_inv, map_pow, g3, g4, hsq]
+    simp
+  refine ⟨hk, fun hinj => killedWord_ne_one (hinj (hk.trans (map_one _).symm))⟩
+
 end ProjectorExchange

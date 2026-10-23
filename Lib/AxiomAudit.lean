@@ -12706,3 +12706,19 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.range_eq_specialLinear
 #check @ProjectorExchange.triangleRepresentation_det
 #print axioms ProjectorExchange.triangleRepresentation_det
+#check @ProjectorExchange.killedWord
+#print axioms ProjectorExchange.killedWord
+#check @ProjectorExchange.killedWord_ne_one
+#print axioms ProjectorExchange.killedWord_ne_one
+#check @ProjectorExchange.killedWord_mem_kernel
+#print axioms ProjectorExchange.killedWord_mem_kernel
+#check @ProjectorExchange.permThree
+#print axioms ProjectorExchange.permThree
+#check @ProjectorExchange.permFour
+#print axioms ProjectorExchange.permFour
+#check @ProjectorExchange.permThree_pow
+#print axioms ProjectorExchange.permThree_pow
+#check @ProjectorExchange.permFour_pow
+#print axioms ProjectorExchange.permFour_pow
+#check @ProjectorExchange.permRepresentation
+#print axioms ProjectorExchange.permRepresentation

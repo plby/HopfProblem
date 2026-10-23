@@ -523,3 +523,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N28 matched (whitespace normalised)
 - axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B29 (N29) — `Lib/Algebra/ProjectorExchange/GroupImage.lean`
+
+- commit: B29 commit (`feat(Lib): a nontrivial word in the kernel of every triangle representation`)
+- outputs (3): `killedWord`, `killedWord_ne_one`, `killedWord_mem_kernel`
+- helpers (public, mathematics-only Lean details): `permThree`, `permFour`, `permThree_pow`, `permFour_pow`, `permRepresentation`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.GroupImage` — exit 0, `Build completed successfully (1908 jobs).`
+- signatures: ledger §2 records of N29 matched (whitespace normalised)
+- axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

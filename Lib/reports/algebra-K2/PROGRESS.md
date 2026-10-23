@@ -40,10 +40,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B26 | N26 | B26 commit (`feat(Lib): both orientation classes of pairs occur`) |
 | B27 | N27 | B27 commit (`feat(Lib): the triangle representation of the free product of orders three and four`) |
 | B28 | N28 | B28 commit (`feat(Lib): the triangle representation has image SL₂(ℤ)`) |
+| B29 | N29 | B29 commit (`feat(Lib): a nontrivial word in the kernel of every triangle representation`) |
 
 ## Next
 
-B29 (N29): `killedWord`, `killedWord_ne_one`, `killedWord_mem_kernel`, appended to `Lib/Algebra/ProjectorExchange/GroupImage.lean`.
+B30 (N30): create `Lib/Algebra/ProjectorExchange/Obstruction.lean` (NEWMOD=1) with `nilpotent_range_ker`, `nilpotentRestrictionEquiv` and the rank obstructions.
 
 ## Blocked / returns
 
