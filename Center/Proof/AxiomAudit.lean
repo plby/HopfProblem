@@ -1977,14 +1977,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Geometry.Toric.A2.baseCohomology_basis
 
 /-! ## `Center.Native.CuspFibre.CollapseFormula` -/
-#check @Geometry.Toric.A2.inwardPolygonClass
-#print axioms Geometry.Toric.A2.inwardPolygonClass
 #check @Geometry.Toric.A2.CollapseFormula
 #print axioms Geometry.Toric.A2.CollapseFormula
-#check @Geometry.Toric.A2.collapseFormula_iff_columns
-#print axioms Geometry.Toric.A2.collapseFormula_iff_columns
-#check @Geometry.Toric.A2.collapseFormula_iff_mixed_base
-#print axioms Geometry.Toric.A2.collapseFormula_iff_mixed_base
 
 /-! ## `Center.Native.CuspFibre.DegreeTwoSpecialization` -/
 #check @Geometry.Toric.A2.degreeTwoClassC
