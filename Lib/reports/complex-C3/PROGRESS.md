@@ -34,16 +34,20 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N06: `ebf09986`, 27 outputs. Focused build: `Build completed successfully (8748 jobs).` All 27 types match; all axioms permitted.
 
-- C3-N49: `N49_BOUNDARY_COMMIT`, 48 outputs. Focused build: `Build completed successfully (8718 jobs).` All 48 types match the amended consumer; all axioms permitted. The two primitive finite-corner sectors are proved.
+- C3-N49: `8655965f`, 48 outputs. Focused build: `Build completed successfully (8718 jobs).` All 48 types match the amended consumer; all axioms permitted. The two primitive finite-corner sectors are proved.
 
 ## In progress
 
 N03, N06, and N49 are complete against the amended ledger. Sixteen boundaries
 are now complete. N49's complete proof is in `TriangleGeometry.lean`;
 `N49-PREFIX.md` is a historical checkpoint. No new return is established.
+N07 is in progress: `N07-PREFIX.md` preserves the checked local-curve lemmas,
+chamber disc homeomorphism, simply connected proper planar chamber, Riemann
+map and its disc homeomorphism (28 permitted-axiom declarations). Next are
+the analytic boundary extensions and doubling from P010.
 
-The comprehensive standard, chain, and audit builds pass after correcting this
-seat's two root import positions. Existing GraphAlgebra charged-target closures
+The comprehensive standard, chain, and audit builds pass with N49 registered
+(9929 / 9645 / 9889 jobs). Existing GraphAlgebra charged-target closures
 are zero for Shared.Proof.LCP and Hopf. See the receipt for the exact lines.
 
 ## Next

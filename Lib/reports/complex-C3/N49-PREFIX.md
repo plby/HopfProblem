@@ -1,6 +1,6 @@
 # Checked local reflected-triangle proof prefix
 
-Historical checkpoint: C3-N49 was subsequently completed in N49_BOUNDARY_COMMIT.
+Historical checkpoint: C3-N49 was subsequently completed in 8655965f.
 The full proof is now in `Lib/Analysis/Complex/RiemannMapping/TriangleGeometry.lean`.
 
 At this checkpoint C3-N49 was **unfinished**. This is a durable proof prefix for the next seat,

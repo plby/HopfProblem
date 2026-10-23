@@ -3264,7 +3264,7 @@ ComplexGeometry.Atlas : (E : Type u_2) →
 
 ## C3-N49 — Primitive sectors of a reflected triangle
 
-- Commit: N49_BOUNDARY_COMMIT.
+- Commit: 8655965f.
 - Destination: `Lib/Analysis/Complex/RiemannMapping/TriangleGeometry.lean`;
   exact legacy imports, namespaces, and public signatures.
 - P009a is implemented completely. The explicit centered coordinate is a disc
@@ -3346,3 +3346,160 @@ ComplexGeometry.triangle_primitive_sectors
 - The earlier prefix checkpoint `33775508` and `N49-PREFIX.md` are historical;
   the complete proof now lives in the production destination.
 - No new return. Next boundary: C3-N07, consuming the two primitive sectors.
+
+
+## Actual supplier signatures — N07, resumed seat
+
+The N07 supplier probes import exactly the record's four production modules.
+`scratch/N07Suppliers.lean` and `scratch/N07SuppliersMore.lean` both exited 0
+before the corresponding supplier declarations were consumed. The latter
+also certifies the current-HEAD N49 helper types used for the explicit corner
+coordinates, under the landed-HEAD-input ruling. Verbatim current-HEAD types:
+
+<details>
+<summary>N07 supplier signature probes</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Atlas.mk : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace X] →
+          (charts : ChartedSpace E X) → IsManifold (modelWithCornersSelf ℂ E) 1 X → ComplexGeometry.Atlas E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@RiemannMapping.exists_bijOn_unitBall_deriv_ne_zero_map_eq_zero : ∀ {U : Set ℂ},
+  IsOpen U →
+    IsSimplyConnected U →
+      U ≠ Set.univ →
+        ∀ {x₀ : ℂ},
+          x₀ ∈ U → ∃ f, DifferentiableOn ℂ f U ∧ Set.BijOn f U (Metric.ball 0 1) ∧ (∀ z ∈ U, deriv f z ≠ 0) ∧ f x₀ = 0
+RiemannMapping.riemannMap : (U : TopologicalSpace.Opens ℂ) → IsSimplyConnected ↑U → ↑U ≠ Set.univ → ↥U → ℂ → ℂ
+RiemannMapping.riemannMap_spec : ∀ (U : TopologicalSpace.Opens ℂ) (hUc : IsSimplyConnected ↑U) (hU : ↑U ≠ Set.univ)
+  (x₀ : ↥U),
+  DifferentiableOn ℂ (RiemannMapping.riemannMap U hUc hU x₀) ↑U ∧
+    Set.BijOn (RiemannMapping.riemannMap U hUc hU x₀) ↑U ↑RiemannMapping.unitDisc ∧
+      (∀ z ∈ U, deriv (RiemannMapping.riemannMap U hUc hU x₀) z ≠ 0) ∧ RiemannMapping.riemannMap U hUc hU x₀ ↑x₀ = 0
+@RiemannBoundary.exists_conformal_extension_discHomeomorph_in_half_chart : ∀ {D U : Set ℂ}
+  (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) {f φ : ℂ → ℂ},
+  (∀ (z : ↑D), f ↑z = ↑(e z)) →
+    IsOpen U →
+      DifferentiableOn ℂ f D →
+        DifferentiableOn ℂ φ (U ∩ {z | 0 < z.im}) →
+          ContinuousOn φ (U ∩ {z | 0 ≤ z.im}) →
+            Set.MapsTo φ (U ∩ {z | 0 < z.im}) D →
+              (∀ (t : ℝ), ↑t ∈ U → φ ↑t ∉ D) →
+                ∀ {x : ℝ},
+                  ↑x ∈ U →
+                    ∃ r > 0,
+                      ∃ H,
+                        AnalyticOnNhd ℂ H (Metric.ball (↑x) r) ∧
+                          Set.EqOn H (f ∘ φ) (Metric.ball (↑x) r ∩ {z | 0 < z.im}) ∧
+                            Set.EqOn H (fun z => ((starRingEnd ℂ) (f (φ ((starRingEnd ℂ) z))))⁻¹)
+                                (Metric.ball (↑x) r ∩ {z | z.im < 0}) ∧
+                              (∀ (t : ℝ), ↑t ∈ Metric.ball (↑x) r → ‖H ↑t‖ = 1) ∧
+                                HasStrictDerivAt H (deriv H ↑x) ↑x ∧
+                                  deriv H ↑x ≠ 0 ∧ ∀ᶠ (z : ℂ) in nhds ↑x, ‖H z‖ < 1 ↔ 0 < z.im
+@RiemannBoundary.exists_conformal_extension_discHomeomorph_at_ideal_vertex : ∀ {D : Set ℂ}
+  (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) {f : ℂ → ℂ},
+  (∀ (z : ↑D), f ↑z = ↑(e z)) →
+    DifferentiableOn ℂ f D →
+      ∀ (a B : ℝ) {c : ℝ},
+        0 < c →
+          (∀ (z : ℂ), a < z.re → z.re < a + c * Real.pi → B < z.im → z ∈ D) →
+            (∀ (z : ℂ), B < z.im → z.re = a ∨ z.re = a + c * Real.pi → z ∉ D) →
+              ∃ r > 0,
+                ∃ H,
+                  AnalyticOnNhd ℂ H (Metric.ball 0 r) ∧
+                    Set.EqOn H (f ∘ RiemannBoundary.logHalfStrip a c) (Metric.ball 0 r ∩ {z | 0 < z.im}) ∧
+                      Set.EqOn H
+                          (fun z => ((starRingEnd ℂ) (f (RiemannBoundary.logHalfStrip a c ((starRingEnd ℂ) z))))⁻¹)
+                          (Metric.ball 0 r ∩ {z | z.im < 0}) ∧
+                        (∀ (t : ℝ), ↑t ∈ Metric.ball 0 r → ‖H ↑t‖ = 1) ∧
+                          HasStrictDerivAt H (deriv H 0) 0 ∧ deriv H 0 ≠ 0 ∧ ∀ᶠ (z : ℂ) in nhds 0, ‖H z‖ < 1 ↔ 0 < z.im
+@RiemannBoundary.continuousWithinAt_log_closedUpper : ∀ {q : ℂ}, q ≠ 0 → ContinuousWithinAt Complex.log {z | 0 ≤ z.im} q
+ComplexGeometry.triangleDiscInverse : UpperHalfPlane → ℂ → ℂ
+ComplexGeometry.triangleDiscInverse_im_pos : ∀ (p : UpperHalfPlane) {w : ℂ},
+  ‖w‖ < 1 → 0 < (ComplexGeometry.triangleDiscInverse p w).im
+ComplexGeometry.triangleCoordinate_discInverse : ∀ (p : UpperHalfPlane) {w : ℂ} (hw : ‖w‖ < 1),
+  ComplexGeometry.triangleCornerCoordinate p 1 { coe := ComplexGeometry.triangleDiscInverse p w, coe_im_pos := ⋯ } = w
+@ComplexGeometry.triangle_unit_mul_conj : ∀ {u : ℂ}, ‖u‖ = 1 → u * (starRingEnd ℂ) u = 1
+@ComplexGeometry.triangle_polar_norm : ∀ {t : ℝ}, 0 ≤ t → ∀ (θ : ℝ), ‖↑t * Complex.exp (Complex.I * ↑θ)‖ = t
+ComplexGeometry.triangle_polar_im : ∀ (t θ : ℝ), (↑t * Complex.exp (Complex.I * ↑θ)).im = t * Real.sin θ
+@ComplexGeometry.triangle_primitive_sectors : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ComplexGeometry.TriangleCornerSector T.chamber T.reflection T.p₁ m 0 1 ∧
+    ComplexGeometry.TriangleCornerSector T.chamber T.reflection T.p₂ n 1 2
+```
+
+</details>
+
+## C3-N07 — Riemann-map prefix checkpoint
+
+N07 is in progress with no new return. `N07-PREFIX.md` preserves the checked
+source in the branch: the two preliminary local-curve lemmas, the chamber disc
+homeomorphism, simple connectivity and properness of the planar chamber, the
+chosen Riemann map with its nonzero derivative, and its disc homeomorphism.
+Source and the 28-declaration axiom probe exited 0, with only permitted axioms.
+These are the beginning of P010, not a completed public N07 boundary. The
+compact boundary extension, doubling, normalization, local orders and primitive
+cusp pole remain. No partial production module is registered or committed.
+
+## Standard-gate checkpoint after N49, 2026-10-23
+
+All five wrapper commands exited 0 after N49 was registered:
+
+```text
+build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9929 jobs).
+build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9645 jobs).
+build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9889 jobs).
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
+```
+
+The closure commands still target `Center.Native.Complex.GraphAlgebra` and
+`Center.Native.Complex.native_hermitian_signature`, the completed charged target
+available at this point. The final PeriodPlane target remains unconstructed
+and its specific closure checks remain due. This is not a claim that the
+entire packet is complete.
+
+Audit log analysis: 8,346 axiom lists in the audit build, 837 in the standard
+build; zero outside `[propext, Classical.choice, Quot.sound]`. Census:
+`stock declarations under Hopf/: 38`; `ratchet PASS: 38 <= baseline 1648`.
+Import-isolation scans under Lib, Shared and Center: zero prohibited imports.
+`git diff --check`: exit 0. No package changes, push or merge.
