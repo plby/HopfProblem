@@ -7,7 +7,6 @@ import Lib.Geometry.Toric.A2.CentralHomology
 import Lib.Geometry.Toric.A2.CollapseMatrix
 import Lib.Geometry.Toric.A2.MixedCycles
 import Lib.Geometry.Toric.A2.GraphWinding
-import Center.Native.CuspFibre.BoundaryLift
 import Center.Native.CuspFibre.LowDegrees
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass

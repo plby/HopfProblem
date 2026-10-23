@@ -8,7 +8,6 @@ import Lib.Geometry.Toric.A2.IntegralSpecialization
 import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.LowDegrees
-import Lib.LinearAlgebra.FreeModule.SplitSurjection
 
 /-!
 # The degree-two pullback along the collapse
