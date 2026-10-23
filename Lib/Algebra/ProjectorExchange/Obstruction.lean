@@ -314,4 +314,23 @@ theorem trivial_summand_obstruction {W : Type v} [AddCommGroup W] [Module ℤ W]
         exact this
       exact absurd (zsmul_left_injective_of_free hw h2) (by norm_num)
 
+/-- Over `ZMod 2` every endomorphism equals its negative. -/
+theorem zmod_two_neg_eq {M : Type v} [AddCommGroup M] [Module (ZMod 2) M] (f : Module.End (ZMod 2) M) :
+    -f = f := by
+  refine LinearMap.ext fun x => ?_
+  rw [LinearMap.neg_apply, neg_eq_iff_add_eq_zero, ← two_smul (ZMod 2), show (2 : ZMod 2) = 0 from rfl,
+    zero_smul]
+
+/-- In characteristic two the element of square `-1` and the unipotent `1 - P F` both square to
+one, so the orders four and infinity drop to two. -/
+theorem characteristic_two_squares :
+    triangleFour (standardPair (ZMod 2) (ZMod 2)) ^ 2 = 1 ∧
+    peripheralUnit (standardPair (ZMod 2) (ZMod 2)) ^ 2 = 1 := by
+  refine ⟨by rw [(triangle_identities _).2.1, zmod_two_neg_eq], Units.ext ?_⟩
+  have h := peripheral_zpow (standardPair (ZMod 2) (ZMod 2)) 2
+  rw [zpow_ofNat] at h
+  rw [h, two_zsmul, ← sub_sub, Units.val_one]
+  nth_rewrite 2 [← zmod_two_neg_eq (coreNilpotent _)]
+  rw [sub_neg_eq_add, sub_add_cancel]
+
 end ProjectorExchange

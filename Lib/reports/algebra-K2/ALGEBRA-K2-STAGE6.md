@@ -581,3 +581,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N34 matched (whitespace normalised)
 - axioms (outputs and helpers): 4 names; 0 none, 4 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B35 (N35) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B35 commit (`feat(Lib): the characteristic-two collapse of the triangle orders`)
+- outputs (1): `characteristic_two_squares`
+- helpers (public, mathematics-only Lean details): `zmod_two_neg_eq`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N35 matched (whitespace normalised)
+- axioms (outputs and helpers): 2 names; 0 none, 2 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

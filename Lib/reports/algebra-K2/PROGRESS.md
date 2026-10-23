@@ -46,10 +46,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B32 | N32 | B32 commit (`feat(Lib): exclusion of conjugates by a vector with 2 v ≠ 0`) |
 | B33 | N33 | B33 commit (`feat(Lib): eigenvector obstruction and scalar extension`) |
 | B34 | N34 | B34 commit (`feat(Lib): even-rank examples and the trivial-summand obstruction`) |
+| B35 | N35 | B35 commit (`feat(Lib): the characteristic-two collapse of the triangle orders`) |
 
 ## Next
 
-B35 (N35): `characteristic_two_squares`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
+B36 (N36, N37): `orderOnlyG`, `orderOnlyJ`, `local_orders_counterexample`, `counterexample_eigenvalues`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`; N37 is the manifest (no declaration).
 
 ## Blocked / returns
 

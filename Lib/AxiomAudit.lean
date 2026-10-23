@@ -12775,3 +12775,7 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.trivial_summand_obstruction
 #check @ProjectorExchange.enlargedFour_sq_apply
 #print axioms ProjectorExchange.enlargedFour_sq_apply
+#check @ProjectorExchange.characteristic_two_squares
+#print axioms ProjectorExchange.characteristic_two_squares
+#check @ProjectorExchange.zmod_two_neg_eq
+#print axioms ProjectorExchange.zmod_two_neg_eq
