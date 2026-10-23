@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Toric.A2.MixedCycles
+import Lib.Geometry.Toric.A2.HomologySurjectivity
 import Lib.AlgebraicTopology.SingularHomology.TorusExterior
 import Center.Native.CuspFibre.CollapseCoordinates
 import Center.Native.CuspFibre.CollapseEdges
@@ -100,22 +101,6 @@ theorem coordinates_product11_basis (k : Fin 6) :
   · simp [h]
   · simp [h, Ne.symm h]
 
-/-- The base factor `T_B → F`, `z ↦ (z, 0)`, as a lattice matrix map. -/
-def baseMatrix : Matrix (Fin 4) (Fin 2) ℤ := !![1,0;0,1;0,0;0,0]
-
-/-- The angular factor `T_f → F`, `y ↦ (0, y)`, as a lattice matrix map. -/
-def angularMatrix : Matrix (Fin 4) (Fin 2) ℤ := !![0,0;0,0;1,0;0,1]
-
-theorem baseIncl_eq_torusMatrixMap :
-    baseIncl = _root_.PeriodTorusHigherHomology.torusMatrixMap baseMatrix := by
-  ext z i
-  fin_cases i <;> simp [baseIncl, baseMatrix, Fin.sum_univ_two]
-
-theorem angularIncl_eq_torusMatrixMap :
-    angularIncl = _root_.PeriodTorusHigherHomology.torusMatrixMap angularMatrix := by
-  ext z i
-  fin_cases i <;> simp [angularIncl, angularMatrix, Fin.sum_univ_two]
-
 theorem productF_eq_addition :
     (productF : C(TB × Tf, F)) =
       (_root_.PeriodTorusHigherHomologyPontryagin.additionMap F).comp (baseIncl.prodMap angularIncl) := by
@@ -158,7 +143,7 @@ theorem productF_crossProduct (β v : L) :
   change _root_.SingularHomology.crossProductHomology F F 1
     (singularHomologyMap baseIncl 1 (_root_.PeriodTorusHigherHomology.coordinateH1 2 β))
     (singularHomologyMap angularIncl 1 (_root_.PeriodTorusHigherHomology.coordinateH1 2 v)) = _
-  rw [baseIncl_eq_torusMatrixMap, angularIncl_eq_torusMatrixMap,
+  rw [← torusMatrixMap_baseMatrix, ← torusMatrixMap_angularMatrix,
     singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
 
 /-- The Pontryagin product of two period classes, in exterior coordinates: the minors of the pair
@@ -283,7 +268,7 @@ theorem baseIncl_topClass_coordinates :
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 0 1))
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 1 1)))) = _
   rw [_root_.PeriodTorusHigherHomologyPontryagin.product_natural baseIncl
-    (by rw [baseIncl_eq_torusMatrixMap]; exact torusMatrixMap_add _), baseIncl_eq_torusMatrixMap,
+    (by rw [← torusMatrixMap_baseMatrix]; exact torusMatrixMap_add _), ← torusMatrixMap_baseMatrix,
     singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
   have h := coordinates_product11_basis 0
   have e0 : baseMatrix *ᵥ Pi.single 0 1 = (Pi.single 0 1 : Fin 4 → ℤ) := by
@@ -304,7 +289,7 @@ theorem angularIncl_topClass_coordinates :
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 0 1))
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 1 1)))) = _
   rw [_root_.PeriodTorusHigherHomologyPontryagin.product_natural angularIncl
-    (by rw [angularIncl_eq_torusMatrixMap]; exact torusMatrixMap_add _), angularIncl_eq_torusMatrixMap,
+    (by rw [← torusMatrixMap_angularMatrix]; exact torusMatrixMap_add _), ← torusMatrixMap_angularMatrix,
     singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
   have h := coordinates_product11_basis 5
   have e0 : angularMatrix *ᵥ Pi.single 0 1 = (Pi.single 2 1 : Fin 4 → ℤ) := by

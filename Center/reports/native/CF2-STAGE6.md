@@ -120,6 +120,21 @@ None. No node returned to Stage 5 or Stages 1–3, and no supplier wait.
   (`git diff 05eeac1d..HEAD --stat -- Hopf/Proof Shared/Proof Challenge.lean` empty);
   `git diff --check` clean.
 
+## Review fixes (2026-10-23, Claude Fable 5.1, effort high)
+
+Findings of `/home/goblin/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES). No recorded signature changed. F1 (three clashes with S3 in
+`IntegralSpecialization.lean`) is left to integration as the review prescribes; §6 awaits the
+owner.
+
+- **F2 (done).** `Center/Native/CuspFibre/MixedCollapse.lean` no longer re-declares
+  `Geometry.Toric.A2.baseMatrix` / `angularMatrix`; it imports
+  `Lib.Geometry.Toric.A2.HomologySurjectivity` (extra import, recorded here) and rewrites with the
+  landed `torusMatrixMap_baseMatrix` / `torusMatrixMap_angularMatrix` in place of the deleted
+  local `baseIncl_eq_torusMatrixMap` / `angularIncl_eq_torusMatrixMap`. No file outside
+  `MixedCollapse.lean` referred to the local copies (grep over `Lib/`, `Center/` and the S3
+  worktree). `lake.sh build Center.Native.CuspFibre.IntegralSpecialization`: green.
+
 ## Final state
 
 - **Branch head:** `seat/stage6-cf2-collapse-formula`, head after the receipt commit.

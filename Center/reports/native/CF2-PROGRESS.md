@@ -35,6 +35,27 @@ Final checks and the receipt `CF2-STAGE6.md`.
 
 none after the receipt.
 
+## Review fixes (2026-10-23, fix seat, Claude Fable 5.1)
+
+Task list from the independent review
+`/home/goblin/s6-notes/review/stage6-cf2-collapse-formula-FABLE-REVIEW.md` (verdict MERGEABLE
+WITH FIXES). F1 (the three declaration clashes with S3) and §6 are NOT this seat's task: F1 is
+resolved at integration, §6 awaits the owner. The 122 recorded signatures stay byte-identical.
+One commit per finding; scratch under `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/`.
+
+| Finding | Status | Commit | Notes |
+|---|---|---|---|
+| F2 — duplicate `baseMatrix`/`angularMatrix` in MixedCollapse.lean | done | (this commit) | deleted; import `Lib.Geometry.Toric.A2.HomologySurjectivity` |
+| F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | pending | — | receipt only; frozen statement kept; feeders kept |
+| F5 — duplicates of Lib/Mathlib lemmas | pending | — | one commit per file |
+| F4 — N05 over the landed ℙ¹ | pending | — | `abbrev`/one-line theorems; names and statements stay |
+| F6 — FREE declarations in CHARGED files → Lib | pending | — | targets as the review names |
+| F7 — unrecorded public surface: `private` or receipt table | pending | — | grep across this worktree and the S3 worktree |
+| F10 — `TotallyDisconnectedSpace ↥poles` instance | pending | — | |
+| F12 — vacuous `∃ h` over Props | pending | — | |
+| F13 — `squareBoundary` name clash | pending | — | check whether recorded |
+| F8/F9/F11 — receipt notes | pending | — | |
+
 ## Tooling (scratch, not committed)
 
 `/home/goblin/.claude/jobs/06995e68/tmp/cf2/`: `parse.py` (ledger records → `Nxx.json`,
