@@ -7,6 +7,7 @@ import Lib.AlgebraicTopology.SingularHomology.OrientedManifold
 import Lib.AlgebraicTopology.SingularHomology.TorusExterior
 import Lib.AlgebraicTopology.Hurewicz.PrismOperator.HurewiczMap
 import Lib.AlgebraicTopology.Hurewicz.PrismOperator.TwoTriangles
+import Lib.Topology.Homotopy.UnitIntervalContractible
 
 /-!
 # Oriented polygons and local classes
@@ -156,18 +157,6 @@ theorem squareChain_boundary_supported :
   · exact ⟨0, Or.inl (by simp; rfl)⟩
   · exact ⟨1, Or.inr (by simp; rfl)⟩
   · exact ⟨1, Or.inl (by simp; rfl)⟩
-instance contractibleSpace_square : ContractibleSpace Square := by
-  rw [contractible_iff_id_nullhomotopic]
-  refine ⟨fun _ => ⟨1 / 2, by norm_num, by norm_num⟩, ⟨?_⟩⟩
-  refine
-    { toFun := fun p i => ⟨(1 - p.1.1) * (p.2 i).1 + p.1.1 * (1 / 2), ?_⟩
-      continuous_toFun := by
-        refine continuous_pi fun i => Continuous.subtype_mk ?_ _
-        fun_prop
-      map_zero_left := fun x => by funext i; apply Subtype.ext; simp
-      map_one_left := fun x => by funext i; apply Subtype.ext; simp }
-  have h1 := p.1.2.1; have h2 := p.1.2.2; have h3 := (p.2 i).2.1; have h4 := (p.2 i).2.2
-  constructor <;> nlinarith
 
 def positiveSquareClass : RelativeHomology Square squareBoundary 2 :=
   relativeHomologyClass squareBoundary 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain

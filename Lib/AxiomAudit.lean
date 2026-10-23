@@ -11949,6 +11949,7 @@ is an evidence command rather than library content.
 #print axioms SingularHomology.OrientedPolygon.torus_local_injective
 #check @SingularHomology.OrientedPolygon.polygon_quotient_class
 #print axioms SingularHomology.OrientedPolygon.polygon_quotient_class
+
 /-! ## `Lib.Topology.Homotopy.InwardPush` (S3-N02, S3-N03) -/
 
 #check @Topology.InwardPush.Corner
@@ -12037,3 +12038,10 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.coefficientPullback_cup
 #check @SingularIntegralCohomology.orderedCup_top_period
 #print axioms SingularIntegralCohomology.orderedCup_top_period
+
+/-! ## `Lib.Topology.Homotopy.UnitIntervalContractible` (CF2 review fix F5) -/
+
+#check @unitInterval.contractibleSpace
+#print axioms unitInterval.contractibleSpace
+#check @unitInterval.pi_contractibleSpace
+#print axioms unitInterval.pi_contractibleSpace

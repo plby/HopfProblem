@@ -270,3 +270,10 @@ ledger §3.
   originals to `Relative/Support.lean`): that would rename two stock Lib declarations used by other
   lanes and add a `public import` of `CircleProduct` to a widely imported `module` file; the
   direct import removes the duplicates without either.
+- **F5, contractibility instances.** New FREE module `Lib/Topology/Homotopy/UnitIntervalContractible.lean`
+  (`module`, imports only Mathlib; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`) with
+  `unitInterval.contractibleSpace` and `unitInterval.pi_contractibleSpace (ι)`. Deleted copies:
+  `ProjectiveLineCylinder.contractibleSpace_unitInterval`, `ProjectiveLineCylinder.contractibleSpace_square`,
+  `OrientedPolygon.contractibleSpace_square`, and the stock `unitInterval_contractibleSpace` of
+  `SingularCochains/RelativeCup.lean`; the three files import the new module. No instance was used
+  by name. (The merged audit files also get the missing blank line before S3's first section.)

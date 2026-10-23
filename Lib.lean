@@ -853,6 +853,7 @@ import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
 import Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Lib.AlgebraicTopology.SingularHomology.GraphCylinder
 import Lib.AlgebraicTopology.SingularHomology.OrientedPolygon
+import Lib.Topology.Homotopy.UnitIntervalContractible
 
 /-!
 # Reusable V10 Section 6 library

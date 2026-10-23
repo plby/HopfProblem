@@ -1847,6 +1847,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.nativeFirstHomology_projective
 #check @Center.Native.CuspFibre.nativeCollapse_formula
 #print axioms Center.Native.CuspFibre.nativeCollapse_formula
+
 /-! ## `Center.Native.CuspFibre.PositiveGeometry` -/
 #check @Geometry.Toric.A2.inwardAngularChart
 #print axioms Geometry.Toric.A2.inwardAngularChart

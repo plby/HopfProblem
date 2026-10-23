@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing
+import Lib.Topology.Homotopy.UnitIntervalContractible
 
 /-!
 # The relative cup product and homotopy invariance of relative cohomology
@@ -408,9 +409,6 @@ theorem dualMap_quasiIso_of_eq_homotopyEquiv (f : C(X, Y)) (e : X ≃ₕ Y) (hf 
   exact dualMap_quasiIso_of_homotopyEquiv e
 
 /-! ### Homotopy invariance -/
-
-instance unitInterval_contractibleSpace : ContractibleSpace unitInterval :=
-  (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
 
 /-- The end inclusion `x ↦ (t, x)` of the cylinder. -/
 def cylinderEnd (t : unitInterval) : C(X, unitInterval × X) :=

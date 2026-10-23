@@ -9,6 +9,7 @@ import Lib.AlgebraicTopology.SingularHomology.Relative.Functoriality
 import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
 import Lib.AlgebraicTopology.SingularHomology.Relative.Support
 import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
+import Lib.Topology.Homotopy.UnitIntervalContractible
 
 /-!
 # The projective line as a collapsed cylinder
@@ -377,9 +378,6 @@ theorem circleMul_circleClass (n : ℤ) :
   rfl
 
 /-! ### The relative homology of the cylinder -/
-
-instance contractibleSpace_unitInterval : ContractibleSpace unitInterval :=
-  (convex_Icc (0 : ℝ) 1).contractibleSpace ⟨0, by simp⟩
 
 theorem cylinder_homology_two_subsingleton :
     Subsingleton (SingularHomology (unitInterval × Circle) 2) := by
@@ -1058,19 +1056,6 @@ theorem sideChain_class :
     circlePath_trans, circlePath_trans, circlePath_trans, circlePath_symm, circlePath_symm,
     pathClass_trans, pathClass_trans, pathClass_trans, pathClass_symm, pathClass_symm]
   abel
-
-instance contractibleSpace_square : ContractibleSpace (Fin 2 → unitInterval) := by
-  rw [contractible_iff_id_nullhomotopic]
-  refine ⟨fun _ => ⟨1 / 2, by norm_num, by norm_num⟩, ⟨?_⟩⟩
-  refine
-    { toFun := fun p i => ⟨(1 - p.1.1) * (p.2 i).1 + p.1.1 * (1 / 2), ?_⟩
-      continuous_toFun := by
-        refine continuous_pi fun i => Continuous.subtype_mk ?_ _
-        fun_prop
-      map_zero_left := fun x => by funext i; apply Subtype.ext; simp
-      map_one_left := fun x => by funext i; apply Subtype.ext; simp }
-  have h1 := p.1.2.1; have h2 := p.1.2.2; have h3 := (p.2 i).2.1; have h4 := (p.2 i).2.2
-  constructor <;> nlinarith
 
 /-- The centre of the square. -/
 def squareCentre : Fin 2 → unitInterval := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
