@@ -424,7 +424,7 @@ theorem fin_two_cayley_hamilton (M : Matrix (Fin 2) (Fin 2) ℚ) :
   abel
 
 /-- A rational matrix which is a scalar times the identity. -/
-theorem fin_two_scalar_entry (μ : ℚ) (c : ℚ) (h : c • (1 : Matrix (Fin 2) (Fin 2) ℚ) = μ • 1) :
+private theorem fin_two_scalar_entry (μ : ℚ) (c : ℚ) (h : c • (1 : Matrix (Fin 2) (Fin 2) ℚ) = μ • 1) :
     c = μ := by
   simpa using congrFun (congrFun h 0) 0
 

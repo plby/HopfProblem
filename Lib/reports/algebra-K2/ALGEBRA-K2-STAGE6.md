@@ -756,3 +756,114 @@ amendment candidate of P018a).
   (branch-only helper, replaced by the Mathlib original); the one use in
   `rank_two_nilpotent_not_rank_one` bridges the integer-module diamond of the submodules with
   `convert … using 2 <;> exact Subsingleton.elim _ _` (the F7 recipe); probe lines removed.
+
+### F5 — proof devices made `private`
+
+Made `private` (proof devices used only in their own file, not in the review's reusable list):
+`orderOnlyG_cube`, `orderOnlyJ_sq`, `pos_matrix_pow`, `counterexample_eigenvector`,
+`enlargedFour_sq_apply` (Obstruction.lean); `fin_two_scalar_entry` (Inverse.lean);
+`Pair.P_mul_P_mul`, `Pair.F_mul_F_mul`, `Pair.F_mul_P_mul_F`, `Pair.F_mul_P_mul_F_mul`,
+`Pair.P_mul_F_mul_P_mul` (UniversalAlgebra.lean, the word lemmas of `matrixUnits_mul`);
+`permThree`, `permFour`, `permThree_pow`, `permFour_pow`, `permRepresentation`
+(GroupImage.lean, the permutation witness of F1); and, under F4, `zsmul_linearMap_apply`
+(Conjugacy.lean).  `Pair.P_mul_P`, `Pair.F_mul_F`, `Pair.P_mul_F_mul_P` stay public: other packet
+files use them.  The probe lines of the privatised names are removed from `Lib/AxiomAudit.lean`
+(a private name cannot be probed there); their axioms are covered by the probes of the public
+outputs whose proofs use them.
+
+Note for the coordinator: the ledger's per-node `visibility` fields say "no private
+declarations"; this is read as a statement about the recorded outputs (all 172 stay public with
+byte-identical statements), as the brief and review F5 direct.
+
+Helper table — the public helpers that remain (beyond the 172 outputs), with the reason each stays
+public:
+
+| Helper | File | Reason |
+|---|---|---|
+| `P_apply_of_mem` | Basic.lean | consumed by Integral.lean, Obstruction.lean, Triangle.lean |
+| `P_F_apply_of_mem` | Basic.lean | consumed by Integral.lean, Triangle.lean |
+| `diagonalIntertwiner_exchange` | Basic.lean | API of the recorded `diagonalIntertwiner` (N04) |
+| `diagonalIntertwiner_intertwines` | Basic.lean | API of the recorded `diagonalIntertwiner` (N04) |
+| `Intertwines.mapsTo` | Basic.lean | API of the recorded `Intertwines` (N04) |
+| `Intertwines.eq_diagonal` | Basic.lean | API of the recorded `Intertwines` (N04) |
+| `diagonalIntertwiner_restrict` | Basic.lean | API of the recorded `diagonalIntertwiner` (N04) |
+| `mem_commutant_iff` | Basic.lean | membership lemma of the recorded `commutant` (N04) |
+| `commute_pair_eq_zsmul` | Conjugacy.lean | P018a for endomorphisms; general statement a consumer may quote |
+| `zsmul_left_injective_of_free` | Conjugacy.lean | consumed by Obstruction.lean |
+| `ιMulti_neg_neg` | Conjugacy.lean | reusable (review F5 list) |
+| `ιMulti_snd_neg` | Conjugacy.lean | exterior-square sign rule, companion of `ιMulti_neg_neg`; carries the P020 sign flip |
+| `exists_eq_zsmul_basisVolume` | Conjugacy.lean | reusable (review F5 list) |
+| `orientation_repr_basisVolume` | Conjugacy.lean | reusable (review F5 list) |
+| `basisVolume_exchangeBasis` | Conjugacy.lean | generator independence of the recorded `basisVolume` of an exchange basis (P019) |
+| `map_basisVolume` | Conjugacy.lean | reusable (review F5 list) |
+| `cyclicHom` | GroupImage.lean | reusable (review F5 list) |
+| `cyclicHom_generator` | GroupImage.lean | API of the reusable `cyclicHom` |
+| `cyclic_hom_ext` | GroupImage.lean | reusable (review F5 list) |
+| `threeUnit_pow` | GroupImage.lean | API of the recorded unit `threeUnit` (N12) |
+| `fourUnit_pow` | GroupImage.lean | API of the recorded unit `fourUnit` (N12) |
+| `triangleFactorHom` | GroupImage.lean | occurs in the exposed body of the recorded `triangleRepresentation` |
+| `coreGroup_hom_ext` | GroupImage.lean | reusable (review F5 list) |
+| `triangleRepresentation_det` | GroupImage.lean | determinant-one statement of the recorded `triangleRepresentation` (P021) |
+| `summand_free_finite_torsionFree` | Integral.lean | reusable (review F5 list) |
+| `zsmul_eq_quotient_smul` | Integral.lean | reusable (review F5 list); consumed by Inverse.lean |
+| `summand_free_finite_primitive` | Integral.lean | consumed by Inverse.lean |
+| `finrank_eq_two_mul_finrank_range` | Integral.lean | reusable (review F5 list) |
+| `submoduleBasis` | Integral.lean | reusable (review F5 list); consumed by Inverse.lean |
+| `submoduleBasis_apply` | Integral.lean | `rfl` API of the public `submoduleBasis` (review F6: keep) |
+| `exchangeBasisOf` | Integral.lean | reusable (review F5 list) |
+| `exchangeBasisOf_apply` | Integral.lean | API of the reusable `exchangeBasisOf` |
+| `exchangeBasis_action` | Integral.lean | consumed by Conjugacy.lean |
+| `span_basis_eq_range` | Integral.lean | consumed by Triangle.lean |
+| `basis_fin_one_eq_or_neg` | Integral.lean | reusable (review F5 list) |
+| `complementBasisOf` | Inverse.lean | reusable (review F5 list) |
+| `complementBasisOf_apply` | Inverse.lean | API of the reusable `complementBasisOf` |
+| `Triangle.J_injective` | Inverse.lean | API of the recorded structure `Triangle` |
+| `triangleNilpotent_apply_apply` | Inverse.lean | API of the recorded `triangleNilpotent` |
+| `Triangle.G_eq` | Inverse.lean | API of the recorded structure `Triangle` (`G = (1 + N)(-J)`) |
+| `framedBasis_matrices` | Inverse.lean | the textbook display (20) for the recorded `framedBasis` |
+| `framed_range_basis` | Inverse.lean | referenced in the exposed body of the recorded `framedRecovery` |
+| `pair_relations_of_injective` | Inverse.lean | reusable (review F5 list); consumed by Conjugacy.lean |
+| `framed_recovery_matrices` | Inverse.lean | referenced in the exposed body of the recorded `framedRecovery` |
+| `Pair.eq_of_P_F` | Inverse.lean | extensionality of the recorded structure `Pair` |
+| `rationalMatrixRingHom` | Inverse.lean | ring-map form of the recorded `rationalMatrix` |
+| `rationalMatrixRingHom_apply` | Inverse.lean | API of `rationalMatrixRingHom` |
+| `irreducible_of_natDegree_eq_two` | Inverse.lean | profile-forced twin of a Mathlib lemma (F4); general |
+| `fin_two_cayley_hamilton` | Inverse.lean | general 2×2 matrix fact (P016) |
+| `fin_two_sq_neg_one` | Inverse.lean | general 2×2 matrix fact (P016) |
+| `fin_two_cube_one` | Inverse.lean | general 2×2 matrix fact (P016) |
+| `fin_two_triangle` | Inverse.lean | the matrix statement of P016 |
+| `square_zero_rank_two` | Inverse.lean | reusable (review F5 list) |
+| `noZeroSMulDivisors_of_injective` | Inverse.lean | general torsion-freeness fact |
+| `noZeroSMulDivisors_quotient_ker` | Inverse.lean | general torsion-freeness fact |
+| `primitive_ker` | Inverse.lean | reusable (review F5 list) |
+| `triangleNilpotent_mul_self` | Inverse.lean | API of the recorded `triangleNilpotent` |
+| `rationalMatrix_injective` | Inverse.lean | API of the recorded `rationalMatrix` |
+| `kernel_basis_completion` | Inverse.lean | reusable (review F5 list) |
+| `exists_span_singleton_eq` | Inverse.lean | reusable (review F5 list) |
+| `isCompl_span_basis_fin_two` | Inverse.lean | reusable (review F5 list) |
+| `pairTriangle` | Inverse.lean | the `toFun` of the recorded `triangleEquiv` (exposed body) |
+| `Triangle.eq_of_G_J` | Inverse.lean | extensionality of the recorded structure `Triangle` |
+| `Intertwines.triangle` | Inverse.lean | consumed by GroupImage.lean, Obstruction.lean, Triangle.lean |
+| `conjRingHom` | Obstruction.lean | reusable (review F5 list) |
+| `zmod_two_neg_eq` | Obstruction.lean | general characteristic-two fact (P026) |
+| `F_F_apply` | Triangle.lean | consumed by Obstruction.lean |
+| `matrixPair_triangle_identities` | Triangle.lean | N12 identities for the standard matrix pair, the transport source (F8) |
+| `map_triangle` | Triangle.lean | consumed by Inverse.lean |
+| `matrixPair_triangle_matrices` | Triangle.lean | consumed by Inverse.lean |
+| `toMatrixRingHom` | Triangle.lean | consumed by Conjugacy.lean, Inverse.lean |
+| `toMatrixRingHom_apply` | Triangle.lean | consumed by Conjugacy.lean, Inverse.lean |
+| `toMatrixRingHom_injective` | Triangle.lean | consumed by Conjugacy.lean, Inverse.lean |
+| `triangleFour_apply_of_mem` | Triangle.lean | API of the recorded `triangleFour` |
+| `coreNilpotent_range_ker` | Triangle.lean | consumed by Obstruction.lean |
+| `Pair.P_mul_P` | UniversalAlgebra.lean | consumed by Obstruction.lean, Inverse.lean |
+| `Pair.F_mul_F` | UniversalAlgebra.lean | consumed by Obstruction.lean |
+| `Pair.P_mul_F_mul_P` | UniversalAlgebra.lean | consumed by Triangle.lean |
+| `presentationRel_sub_mem` | UniversalAlgebra.lean | API of the recorded `presentationRel`/`presentationIdeal` (N06) |
+| `mkRingHom_eq_zero_of_mem` | UniversalAlgebra.lean | API of the recorded `presentationIdeal` (N06) |
+| `matrixPair` | UniversalAlgebra.lean | consumed by Conjugacy.lean, Inverse.lean, Triangle.lean |
+| `matrixUnits_matrixPair` | UniversalAlgebra.lean | the recorded `matrixUnits` of the standard matrix pair |
+| `universalPair` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `universalEquivMatrix` |
+| `eq_evaluation` | UniversalAlgebra.lean | uniqueness of evaluation (P007: an algebra map out of M₂(R) is fixed by p and f) |
+| `entryReduction` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |
+| `entryReduction_surjective` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |
+| `ker_representation_eq` | UniversalAlgebra.lean | occurs in the exposed body of the recorded `representedAlgebraEquiv` |

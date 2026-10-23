@@ -12301,18 +12301,8 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Pair.P_mul_P
 #check @ProjectorExchange.Pair.F_mul_F
 #print axioms ProjectorExchange.Pair.F_mul_F
-#check @ProjectorExchange.Pair.P_mul_P_mul
-#print axioms ProjectorExchange.Pair.P_mul_P_mul
-#check @ProjectorExchange.Pair.F_mul_F_mul
-#print axioms ProjectorExchange.Pair.F_mul_F_mul
-#check @ProjectorExchange.Pair.F_mul_P_mul_F
-#print axioms ProjectorExchange.Pair.F_mul_P_mul_F
-#check @ProjectorExchange.Pair.F_mul_P_mul_F_mul
-#print axioms ProjectorExchange.Pair.F_mul_P_mul_F_mul
 #check @ProjectorExchange.Pair.P_mul_F_mul_P
 #print axioms ProjectorExchange.Pair.P_mul_F_mul_P
-#check @ProjectorExchange.Pair.P_mul_F_mul_P_mul
-#print axioms ProjectorExchange.Pair.P_mul_F_mul_P_mul
 #check @ProjectorExchange.projectorMatrix
 #print axioms ProjectorExchange.projectorMatrix
 #check @ProjectorExchange.exchangeMatrix
@@ -12552,8 +12542,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.irreducible_of_natDegree_eq_two
 #check @ProjectorExchange.fin_two_cayley_hamilton
 #print axioms ProjectorExchange.fin_two_cayley_hamilton
-#check @ProjectorExchange.fin_two_scalar_entry
-#print axioms ProjectorExchange.fin_two_scalar_entry
 #check @ProjectorExchange.fin_two_sq_neg_one
 #print axioms ProjectorExchange.fin_two_sq_neg_one
 #check @ProjectorExchange.fin_two_cube_one
@@ -12704,16 +12692,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.killedWord_ne_one
 #check @ProjectorExchange.killedWord_mem_kernel
 #print axioms ProjectorExchange.killedWord_mem_kernel
-#check @ProjectorExchange.permThree
-#print axioms ProjectorExchange.permThree
-#check @ProjectorExchange.permFour
-#print axioms ProjectorExchange.permFour
-#check @ProjectorExchange.permThree_pow
-#print axioms ProjectorExchange.permThree_pow
-#check @ProjectorExchange.permFour_pow
-#print axioms ProjectorExchange.permFour_pow
-#check @ProjectorExchange.permRepresentation
-#print axioms ProjectorExchange.permRepresentation
 
 /-! ## `Lib.Algebra.ProjectorExchange.Obstruction` -/
 
@@ -12763,8 +12741,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.enlargedFour
 #check @ProjectorExchange.trivial_summand_obstruction
 #print axioms ProjectorExchange.trivial_summand_obstruction
-#check @ProjectorExchange.enlargedFour_sq_apply
-#print axioms ProjectorExchange.enlargedFour_sq_apply
 #check @ProjectorExchange.characteristic_two_squares
 #print axioms ProjectorExchange.characteristic_two_squares
 #check @ProjectorExchange.zmod_two_neg_eq
@@ -12777,11 +12753,3 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.local_orders_counterexample
 #check @ProjectorExchange.counterexample_eigenvalues
 #print axioms ProjectorExchange.counterexample_eigenvalues
-#check @ProjectorExchange.orderOnlyG_cube
-#print axioms ProjectorExchange.orderOnlyG_cube
-#check @ProjectorExchange.orderOnlyJ_sq
-#print axioms ProjectorExchange.orderOnlyJ_sq
-#check @ProjectorExchange.pos_matrix_pow
-#print axioms ProjectorExchange.pos_matrix_pow
-#check @ProjectorExchange.counterexample_eigenvector
-#print axioms ProjectorExchange.counterexample_eigenvector

@@ -46,23 +46,23 @@ theorem Pair.P_mul_P : s.P * s.P = s.P := by rw [← pow_two, s.P_sq]
 
 theorem Pair.F_mul_F : s.F * s.F = 1 := by rw [← pow_two, s.F_sq]
 
-theorem Pair.P_mul_P_mul (z : B) : s.P * (s.P * z) = s.P * z := by
+private theorem Pair.P_mul_P_mul (z : B) : s.P * (s.P * z) = s.P * z := by
   rw [← mul_assoc, s.P_mul_P]
 
-theorem Pair.F_mul_F_mul (z : B) : s.F * (s.F * z) = z := by
+private theorem Pair.F_mul_F_mul (z : B) : s.F * (s.F * z) = z := by
   rw [← mul_assoc, s.F_mul_F, one_mul]
 
-theorem Pair.F_mul_P_mul_F : s.F * (s.P * s.F) = 1 - s.P := by
+private theorem Pair.F_mul_P_mul_F : s.F * (s.P * s.F) = 1 - s.P := by
   rw [← mul_assoc, s.exchange]
 
-theorem Pair.F_mul_P_mul_F_mul (z : B) : s.F * (s.P * (s.F * z)) = z - s.P * z := by
+private theorem Pair.F_mul_P_mul_F_mul (z : B) : s.F * (s.P * (s.F * z)) = z - s.P * z := by
   rw [← mul_assoc, ← mul_assoc, s.exchange, sub_mul, one_mul]
 
 theorem Pair.P_mul_F_mul_P : s.P * (s.F * s.P) = 0 := by
   rw [← mul_assoc, (complement_identities s).2.2.2.2.2.1, mul_assoc,
     (complement_identities s).2.2.1, mul_zero]
 
-theorem Pair.P_mul_F_mul_P_mul (z : B) : s.P * (s.F * (s.P * z)) = 0 := by
+private theorem Pair.P_mul_F_mul_P_mul (z : B) : s.P * (s.F * (s.P * z)) = 0 := by
   rw [← mul_assoc, ← mul_assoc, mul_assoc s.P s.F, s.P_mul_F_mul_P, zero_mul]
 
 end Words

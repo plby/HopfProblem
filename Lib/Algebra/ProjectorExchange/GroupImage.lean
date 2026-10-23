@@ -234,19 +234,19 @@ four. -/
 def killedWord : CoreGroup := generatorThree * generatorFour ^ 2 * generatorThree⁻¹ * (generatorFour ^ 2)⁻¹
 
 /-- A three-cycle of `Fin 4`. -/
-def permThree : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2
+private def permThree : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2
 
 /-- A four-cycle of `Fin 4`. -/
-def permFour : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
+private def permFour : Equiv.Perm (Fin 4) := Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
 
 /-- The three-cycle has cube one. -/
-theorem permThree_pow : permThree ^ 3 = 1 := by decide
+private theorem permThree_pow : permThree ^ 3 = 1 := by decide
 
 /-- The four-cycle has fourth power one. -/
-theorem permFour_pow : permFour ^ 4 = 1 := by decide
+private theorem permFour_pow : permFour ^ 4 = 1 := by decide
 
 /-- A permutation representation of the core group by a three-cycle and a four-cycle. -/
-def permRepresentation : CoreGroup →* Equiv.Perm (Fin 4) :=
+private def permRepresentation : CoreGroup →* Equiv.Perm (Fin 4) :=
   Monoid.CoprodI.lift fun i => match i with
     | true => cyclicHom 3 permThree permThree_pow
     | false => cyclicHom 4 permFour permFour_pow

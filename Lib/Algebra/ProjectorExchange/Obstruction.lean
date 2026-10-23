@@ -263,7 +263,7 @@ def enlargedFour (W : Type v) [AddCommGroup W] [Module ℤ W] :
   (triangleFour (standardPair ℤ ℤ)).prodMap (LinearMap.id : W →ₗ[ℤ] W)
 
 /-- The square of the enlarged element negates the first factor and fixes the second. -/
-theorem enlargedFour_sq_apply (W : Type v) [AddCommGroup W] [Module ℤ W] (a : ℤ × ℤ) (w : W) :
+private theorem enlargedFour_sq_apply (W : Type v) [AddCommGroup W] [Module ℤ W] (a : ℤ × ℤ) (w : W) :
     (enlargedFour W ^ 2) (a, w) = (-a, w) := by
   have h44 : ∀ y, triangleFour (standardPair ℤ ℤ) (triangleFour (standardPair ℤ ℤ) y) = -y :=
     fun y => by
@@ -322,7 +322,7 @@ theorem characteristic_two_squares :
   rw [sub_neg_eq_add, sub_add_cancel]
 
 /-- The matrix `!![1, -3; 1, -2]` has cube one. -/
-theorem orderOnlyG_cube : (!![1,-3;1,-2] : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = 1 := by
+private theorem orderOnlyG_cube : (!![1,-3;1,-2] : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- An integral matrix of order three. -/
@@ -333,7 +333,7 @@ def orderOnlyG : (Matrix (Fin 2) (Fin 2) ℤ)ˣ where
   inv_val := by rw [← pow_succ, orderOnlyG_cube]
 
 /-- The rotation matrix `!![0, -1; 1, 0]` has square `-1`. -/
-theorem orderOnlyJ_sq : (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = -1 := by
+private theorem orderOnlyJ_sq : (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = -1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
 
 /-- The integral rotation of order four. -/
@@ -345,7 +345,7 @@ def orderOnlyJ : (Matrix (Fin 2) (Fin 2) ℤ)ˣ where
 
 /-- The powers of a matrix with nonnegative entries and positive off-diagonal corner keep these
 properties. -/
-theorem pos_matrix_pow (n : ℕ) :
+private theorem pos_matrix_pow (n : ℕ) :
     let N : Matrix (Fin 2) (Fin 2) ℤ := !![3,1;2,1]
     0 ≤ (N ^ (n + 1)) 0 0 ∧ 1 ≤ (N ^ (n + 1)) 0 1 ∧ 0 ≤ (N ^ (n + 1)) 1 0 ∧
       0 ≤ (N ^ (n + 1)) 1 1 := by
@@ -412,7 +412,7 @@ theorem local_orders_counterexample :
     simp at this
 
 /-- A real eigenvector of `!![-3, -1; -2, -1]` for a root of `λ ^ 2 + 4 λ + 1`. -/
-theorem counterexample_eigenvector (l : ℝ) (hl : l ^ 2 + 4 * l + 1 = 0) :
+private theorem counterexample_eigenvector (l : ℝ) (hl : l ^ 2 + 4 * l + 1 = 0) :
     ∃ v : Fin 2 → ℝ, v ≠ 0 ∧ (!![-3,-1;-2,-1] : Matrix (Fin 2) (Fin 2) ℝ).mulVec v = l • v := by
   refine ⟨![1, -3 - l], fun h => by simpa using congrFun h 0, ?_⟩
   funext i; fin_cases i
