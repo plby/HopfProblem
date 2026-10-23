@@ -127,6 +127,7 @@ import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.AffineDeckComparison
 import Center.Native.Algebra.ExteriorForm
+import Center.Native.Algebra.SquareZeroQuotient
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2157,3 +2158,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.native_bivector_coordinates
 #check @Center.Native.Algebra.native_exterior_action_coordinates
 #print axioms Center.Native.Algebra.native_exterior_action_coordinates
+
+/-! ## `Center.Native.Algebra.SquareZeroQuotient` (marked lattice extensions, B14) -/
+
+#check @Center.Native.Algebra.nativeNLambda
+#print axioms Center.Native.Algebra.nativeNLambda
+#check @Center.Native.Algebra.native_squareZero_facts
+#print axioms Center.Native.Algebra.native_squareZero_facts
+#check @Center.Native.Algebra.nativeSquareZeroEquiv
+#print axioms Center.Native.Algebra.nativeSquareZeroEquiv
+#check @Center.Native.Algebra.nativeQuotientCoordinates
+#print axioms Center.Native.Algebra.nativeQuotientCoordinates
+#check @Center.Native.Algebra.nativeImageCoordinates
+#print axioms Center.Native.Algebra.nativeImageCoordinates
+#check @Center.Native.Algebra.native_squareZero_coordinates
+#print axioms Center.Native.Algebra.native_squareZero_coordinates
+#check @Center.Native.Algebra.nativeSquareZeroCharacter
+#print axioms Center.Native.Algebra.nativeSquareZeroCharacter
+#check @Center.Native.Algebra.native_squareZero_character_exact
+#print axioms Center.Native.Algebra.native_squareZero_character_exact

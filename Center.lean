@@ -129,6 +129,7 @@ import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.AffineDeckComparison
 import Center.Native.Algebra.ExteriorForm
+import Center.Native.Algebra.SquareZeroQuotient
 
 /-!
 # `Center`: material specific to the center construction

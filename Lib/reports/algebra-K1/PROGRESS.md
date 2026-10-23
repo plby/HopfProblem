@@ -17,10 +17,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B10 (N41) `Lib/RepresentationTheory/MarkedExtensionCohomology.lean` — `11e8090f`.
 - B11 (N42–N43) `Center/Native/Algebra/MarkedExtension.lean` — `825cced0`.
 - B12 (N44–N45) `Center/Native/Algebra/AffineDeckComparison.lean` — `f7b5af3a`.
-- B13 (N46) `Center/Native/Algebra/ExteriorForm.lean` — the commit that adds this line.
+- B13 (N46) `Center/Native/Algebra/ExteriorForm.lean` — `f5cb6715`.
+- B14 (N47) `Center/Native/Algebra/SquareZeroQuotient.lean` — the commit that adds this line.
 
 ## Next
-- B14 (N47) — see ledger §3 for the destination file.
+- none — all fourteen boundaries done; remaining: the comprehensive gate (coordinator).
 
 ## Blocked / returns
 - none.

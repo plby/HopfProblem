@@ -316,4 +316,19 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Center.Native.Algebra.ExteriorForm` → `Build completed successfully (8732 jobs).`
 - axioms: 10 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B13 commit (hash recorded in the next boundary's entry).
+- commit: `f5cb6715`.
+
+### B14 — N47, `Center/Native/Algebra/SquareZeroQuotient.lean`
+
+- header legacy (ordinary `import` of the two recorded modules, `noncomputable section`);
+  registered in `Center.lean`, probes (and the import) in `Center/Proof/AxiomAudit.lean`.
+- `nativeQuotientCoordinates` is `quotKerEquivOfSurjective` of `x ↦ (x₀, x₁)` after identifying
+  `im N` with its kernel; `nativeImageCoordinates` is `y ↦ (y₂, y₃)` with inverse
+  `(a, b) ↦ (0, 0, a, b)`; the exchange matrix is checked entrywise from `N(x) = (0, 0, x₁, -x₀)`.
+- public helpers (Lean details): `nativeNLambda_apply`, `mem_range_nativeNLambda`,
+  `firstCoordinates` (+`_surjective`), `range_nativeNLambda_eq_ker`.
+- outputs: the 8 names of ledger §3 B14, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Center.Native.Algebra.SquareZeroQuotient` → `Build completed successfully (8732 jobs).`
+- axioms: 8 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B14 commit (hash recorded in the next boundary's entry).
