@@ -114,19 +114,15 @@ ledger §3 allows archive text that does not compile).
   `base_coordinate_change` left — its production type equals the recorded `∀`-type; the
   harness adds the section's included instances to a `∀`-form statement).
 
+- Boundary E (alternating bridge, native closure, final checks) — commit `3d89cc88` plus the
+  receipt commit. Interface re-run: 279/280 equal, the 280th (`base_coordinate_change`) a
+  harness artefact checked separately. All standing checks green; receipt section
+  "Exchange 2026-10-23" in `COMPLEX-C2-STAGE6.md`.
+
 ## Next
 
-- Boundary E: N25 (`Lib/Geometry/Complex/PeriodPlane/Alternating.lean`): remove the five
-  premise groups (alternating_compatibility hω; period_form_inertia hX hY; normalized_J_formula
-  hY hdet; normalized_period_form / normalized_period_inertia hYsym), add
-  `normalizedSymplecticForm`, `normalizedComplexSymplecticForm`, their `_apply` rfl lemmas,
-  `normalizedComplexSymplecticForm_real`, `normalizedPlane_isotropic`,
-  `normalizedSymplectic_J_invariant` (ledger N25 record). Then native closure, final checks,
-  receipt section in `COMPLEX-C2-STAGE6.md`.
-- Interface-check harness: `scratch/iface/gen.py header.lean C2IfaceCheck.lean [names…]`,
-  run with `lake.sh env lean scratch/iface/C2IfaceCheck.lean`; errors `MISMATCH`/`UNIVERSE-COUNT`
-  list deviations; extra names print both types.
+Nothing: all five boundaries done. Coordinator merge and the C3–C6 supplier refresh remain.
 
 ## RETURNs
 
-None so far.
+None.
