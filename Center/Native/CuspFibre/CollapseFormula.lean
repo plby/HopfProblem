@@ -181,7 +181,7 @@ namespace Geometry.Toric.A2
 open _root_.Geometry.Toric.A2
 
 /-- The six coordinate classes of `H₂(F)`: the base and angular tori and the four mixed cycles. -/
-theorem torusH2_decomposition (a : H F 2) :
+private theorem torusH2_decomposition (a : H F 2) :
     a = (_root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates a 0) •
           Hmap baseIncl 2 (_root_.PeriodTorusHigherHomology.productTorusTopClass 2) +
         (_root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates a 5) •

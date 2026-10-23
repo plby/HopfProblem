@@ -59,10 +59,10 @@ theorem affinePlane_punctured (A : Plane ≃L[ℝ] Plane) (b x : Plane) :
   rw [Set.mem_singleton_iff] at h ⊢
   exact A.injective (add_right_cancel h)
 /-- The linear map `A` centred at the barycentre: `y ↦ A (y - b) + b`. -/
-def linearAt (A : Plane ≃L[ℝ] Plane) : C(Plane, Plane) :=
+private def linearAt (A : Plane ≃L[ℝ] Plane) : C(Plane, Plane) :=
   ⟨fun y => A (y - _root_.SimplexGenerator.bary 2) + _root_.SimplexGenerator.bary 2, by fun_prop⟩
 
-theorem linearAt_punctured (A : Plane ≃L[ℝ] Plane) :
+private theorem linearAt_punctured (A : Plane ≃L[ℝ] Plane) :
     Set.MapsTo (linearAt A) ({_root_.SimplexGenerator.bary 2}ᶜ) ({_root_.SimplexGenerator.bary 2}ᶜ) := by
   intro y hy h
   apply hy
@@ -73,7 +73,7 @@ theorem linearAt_punctured (A : Plane ≃L[ℝ] Plane) :
   exact sub_eq_zero.mp (A.injective this)
 
 /-- A linear map of positive determinant, centred at the barycentre, fixes the local class. -/
-theorem linearAt_stdClass (A : Plane ≃L[ℝ] Plane) (hA : 0 < A.toLinearEquiv.toLinearMap.det) :
+private theorem linearAt_stdClass (A : Plane ≃L[ℝ] Plane) (hA : 0 < A.toLinearEquiv.toLinearMap.det) :
     relativeHomologyMap (linearAt A) (linearAt_punctured A) 2 (_root_.SimplexGenerator.stdClass 1) =
       _root_.SimplexGenerator.stdClass 1 := by
   apply pairConnecting_injective ({_root_.SimplexGenerator.bary 2}ᶜ : Set Plane) 1
@@ -222,7 +222,7 @@ theorem shearPoint_one : shearPoint 1 = 1 / 3 := by
   rw [add_zero, shearPlane_apply_one, _root_.SimplexGenerator.bary_apply]
   norm_num
 
-theorem shearPoint_interior : ∀ i, 0 < shearPoint i ∧ shearPoint i < 1 := by
+private theorem shearPoint_interior : ∀ i, 0 < shearPoint i ∧ shearPoint i < 1 := by
   intro i
   fin_cases i
   · simp only [Fin.zero_eta, shearPoint_zero]; norm_num
@@ -237,10 +237,10 @@ theorem planeLocalClass_bary :
   rw [planeLocalClass, relativeHomologyMap_congr h _ (mapsTo_contId _), relativeHomologyMap_id]
   rfl
 
-theorem sqIntoPlane_apply (t : Square) (i : Fin 2) : squareIntoPlane t i = t i := rfl
+private theorem sqIntoPlane_apply (t : Square) (i : Fin 2) : squareIntoPlane t i = t i := rfl
 
 /-- At `(2/3, 1/3)` the square has the local class: there it is the sheared standard simplex. -/
-theorem positiveSquareClass_local_shearPoint :
+private theorem positiveSquareClass_local_shearPoint :
     relativeHomologyMap squareIntoPlane (square_boundary_avoids shearPoint_interior) 2
       positiveSquareClass = planeLocalClass shearPoint := by
   rw [positiveSquareClass, relativeHomologyMap_relativeHomologyClass,
@@ -303,11 +303,11 @@ theorem positiveSquareClass_local_shearPoint :
     norm_num at h1
 
 /-- The radial direction of a point of `∂I²` seen from an interior point. -/
-def boundaryDirection {x : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) :
+private def boundaryDirection {x : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) :
     C(squareBoundary, SphereHomology.UnitSphere 1) :=
   (_root_.SimplexGenerator.radial 1 x).comp (pairRestrict squareIntoPlane (square_boundary_avoids hx))
 
-theorem interior_segment {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) (hy : ∀ i, 0 < y i ∧ y i < 1)
+private theorem interior_segment {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) (hy : ∀ i, 0 < y i ∧ y i < 1)
     (t : unitInterval) : ∀ i, 0 < ((1 - (t : ℝ)) • x + (t : ℝ) • y) i ∧
       ((1 - (t : ℝ)) • x + (t : ℝ) • y) i < 1 := by
   intro i
@@ -325,7 +325,7 @@ theorem interior_segment {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) (hy : �
     constructor <;> nlinarith
 
 /-- The radial directions from two interior points are homotopic on `∂I²`. -/
-theorem boundaryDirection_homotopic {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1)
+private theorem boundaryDirection_homotopic {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1)
     (hy : ∀ i, 0 < y i ∧ y i < 1) :
     (boundaryDirection hx).Homotopic (boundaryDirection hy) := by
   have hne : ∀ (t : unitInterval) (p : squareBoundary),
@@ -350,7 +350,7 @@ theorem boundaryDirection_homotopic {x y : Plane} (hx : ∀ i, 0 < x i ∧ x i <
   · apply Subtype.ext
     simp [boundaryDirection, _root_.SimplexGenerator.radial_apply]
 
-theorem radial_pairConnecting_square {x : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) :
+private theorem radial_pairConnecting_square {x : Plane} (hx : ∀ i, 0 < x i ∧ x i < 1) :
     singularHomologyMap (_root_.SimplexGenerator.radial 1 x) 1
         (pairConnecting Plane ({x}ᶜ) 1
           (relativeHomologyMap squareIntoPlane (square_boundary_avoids hx) 2 positiveSquareClass)) =
@@ -362,7 +362,7 @@ theorem radial_pairConnecting_square {x : Plane} (hx : ∀ i, 0 < x i ∧ x i < 
   rw [← hnat, boundaryDirection, _root_.SingularHomology.singularHomologyMap_comp]
   rfl
 
-theorem radial_pairConnecting_planeLocalClass (x : Plane) :
+private theorem radial_pairConnecting_planeLocalClass (x : Plane) :
     singularHomologyMap (_root_.SimplexGenerator.radial 1 x) 1
         (pairConnecting Plane ({x}ᶜ) 1 (planeLocalClass x)) =
       singularHomologyMap (_root_.SimplexGenerator.radial 1 (_root_.SimplexGenerator.bary 2)) 1
@@ -420,7 +420,7 @@ theorem planeTorusProjection_apply (y : Plane) :
   rfl
 
 /-- The square of the torus is the Pontryagin product chain of the two coordinate loops. -/
-theorem squareTorus_chain :
+private theorem squareTorus_chain :
     inducedChain (planeTorusProjection.comp squareIntoPlane) 2
         _root_.Hurewicz.DegreeTwo.fundamentalSquareChain =
       inducedChain (_root_.PeriodTorusHigherHomologyPontryagin.additionMap
@@ -443,7 +443,7 @@ theorem squareTorus_chain :
       _root_.PeriodTorusHigherHomologyPontryagin.additionMap,
       _root_.PeriodTorusHigherHomology.coordinatePeriodLoop_apply]
 
-theorem squareTorus_cycle :
+private theorem squareTorus_cycle :
     ((singularComplex (_root_.PeriodTorusHigherHomology.ProductTorus 2)).d 2 (2 - 1)).hom
       (inducedChain (planeTorusProjection.comp squareIntoPlane) 2
         _root_.Hurewicz.DegreeTwo.fundamentalSquareChain) = 0 := by
@@ -454,7 +454,7 @@ theorem squareTorus_cycle :
     map_zero]
 
 /-- The top class of the torus is the class of the square `I² → ℝ² → ℝ²/ℤ²`. -/
-theorem productTorusTopClass_eq_square :
+private theorem productTorusTopClass_eq_square :
     _root_.PeriodTorusHigherHomology.productTorusTopClass 2 =
       ModuleHomology.cycleClass (singularComplex (_root_.PeriodTorusHigherHomology.ProductTorus 2)) 2
         (ModuleHomology.mkCycle _ 2 (inducedChain (planeTorusProjection.comp squareIntoPlane) 2
@@ -484,39 +484,39 @@ theorem planeLocalClass_affine_eq (A : Plane ≃L[ℝ] Plane)
   exact planeLocalClass_affine A hA b x
 
 /-- The centre of the square. -/
-def squareCentre : Square := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
+private def squareCentre : Square := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
 
-theorem squareCentre_interior : ∀ i, 0 < squareIntoPlane squareCentre i ∧ squareIntoPlane squareCentre i < 1 := by
+private theorem squareCentre_interior : ∀ i, 0 < squareIntoPlane squareCentre i ∧ squareIntoPlane squareCentre i < 1 := by
   intro i
   change (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1
   norm_num
 
 /-- The open square. -/
-def openSquare : Set Square := {p | ∀ i, 0 < (p i : ℝ) ∧ (p i : ℝ) < 1}
+private def openSquare : Set Square := {p | ∀ i, 0 < (p i : ℝ) ∧ (p i : ℝ) < 1}
 
-theorem isOpen_openSquare : IsOpen openSquare := by
+private theorem isOpen_openSquare : IsOpen openSquare := by
   have : openSquare = ⋂ i : Fin 2, (fun p : Square => (p i : ℝ)) ⁻¹' Set.Ioo 0 1 := by
     ext p; simp [openSquare, Set.mem_iInter]
   rw [this]
   exact isOpen_iInter_of_finite fun i =>
     isOpen_Ioo.preimage (continuous_subtype_val.comp (continuous_apply i))
 
-theorem squareCentre_mem : squareCentre ∈ openSquare := fun _ => by
+private theorem squareCentre_mem : squareCentre ∈ openSquare := fun _ => by
   change (0 : ℝ) < 1 / 2 ∧ (1 / 2 : ℝ) < 1
   norm_num
 
 /-- The open box of half-width `1/2` around `x`, a sheet of the covering. -/
 def halfBox (x : Plane) : Set Plane := {y | ∀ i, |y i - x i| < 1 / 2}
 
-theorem isOpen_halfBox (x : Plane) : IsOpen (halfBox x) := by
+private theorem isOpen_halfBox (x : Plane) : IsOpen (halfBox x) := by
   have : halfBox x = ⋂ i : Fin 2, (fun y : Plane => |y i - x i|) ⁻¹' Set.Iio (1 / 2) := by
     ext y; simp [halfBox, Set.mem_iInter]
   rw [this]
   exact isOpen_iInter_of_finite fun i => isOpen_Iio.preimage (by fun_prop)
 
-theorem mem_halfBox (x : Plane) : x ∈ halfBox x := fun i => by simp
+private theorem mem_halfBox (x : Plane) : x ∈ halfBox x := fun i => by simp
 
-theorem injOn_halfBox (x : Plane) : Set.InjOn planeTorusProjection (halfBox x) := by
+private theorem injOn_halfBox (x : Plane) : Set.InjOn planeTorusProjection (halfBox x) := by
   intro y hy z hz h
   rw [planeTorusProjection_apply, planeTorusProjection_apply, ← sub_eq_zero, ← map_sub,
     _root_.PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff] at h

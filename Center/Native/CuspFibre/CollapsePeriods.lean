@@ -32,7 +32,7 @@ def collapseBaseChain [ModelHypotheses] (β : L) : Chains TB 1 :=
   (β 1) • simplexChain TB 1 (collapseBaseEdge 2)
 
 /-- The `k`-th edge of the theta graph as a path of the base torus. -/
-def basePath [ModelHypotheses] (k : Fin 3) :
+private def basePath [ModelHypotheses] (k : Fin 3) :
     Path (collapseBaseEdge k (stdSimplexHomeomorphUnitInterval.symm 0))
       (collapseBaseEdge k (stdSimplexHomeomorphUnitInterval.symm 1)) where
   toFun t := collapseBaseEdge k (stdSimplexHomeomorphUnitInterval.symm t)
@@ -40,7 +40,7 @@ def basePath [ModelHypotheses] (k : Fin 3) :
   source' := rfl
   target' := rfl
 
-theorem simplexChain_collapseBaseEdge [ModelHypotheses] (k : Fin 3) :
+private theorem simplexChain_collapseBaseEdge [ModelHypotheses] (k : Fin 3) :
     simplexChain TB 1 (collapseBaseEdge k) = pathChain (basePath k) := by
   rw [pathChain]
   congr 1
@@ -48,12 +48,12 @@ theorem simplexChain_collapseBaseEdge [ModelHypotheses] (k : Fin 3) :
   exact congrArg (collapseBaseEdge k) (stdSimplexHomeomorphUnitInterval.symm_apply_apply x).symm
 
 /-- The `k`-th edge, reparametrized to start and end at the vertices of the edge `0`. -/
-def basePath' [ModelHypotheses] (k : Fin 3) :
+private def basePath' [ModelHypotheses] (k : Fin 3) :
     Path (collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 0))
       (collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 1)) :=
   (basePath k).cast (collapseBaseEdge_endpoints k).1.symm (collapseBaseEdge_endpoints k).2.symm
 
-theorem boundary_simplexChain_collapseBaseEdge [ModelHypotheses] (k : Fin 3) :
+private theorem boundary_simplexChain_collapseBaseEdge [ModelHypotheses] (k : Fin 3) :
     ((singularComplex TB).d 1 0).hom (simplexChain TB 1 (collapseBaseEdge k)) =
       pointChain (collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 1)) -
         pointChain (collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 0)) := by
@@ -70,18 +70,18 @@ theorem collapseBaseChain_cycle [ModelHypotheses] (β : L) :
 /-! ### The two basic loops -/
 
 /-- The lift of the `k`-th edge as a path of `ℝ²`. -/
-def liftPath [ModelHypotheses] (k : Fin 3) : Path (collapseBaseLift k 0) (collapseBaseLift k 1) where
+private def liftPath [ModelHypotheses] (k : Fin 3) : Path (collapseBaseLift k 0) (collapseBaseLift k 1) where
   toFun := collapseBaseLift k
   continuous_toFun := (collapseBaseLift k).continuous
   source' := rfl
   target' := rfl
 
-theorem liftPath_projection [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
+private theorem liftPath_projection [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
     _root_.PeriodTorusHigherHomology.coordinateProjection 2 (liftPath k t) = basePath' k t :=
   collapseBaseLift_projection k t
 
 /-- The class of a difference of two edges is the displacement of a lift of the loop. -/
-theorem edgeDifference_class [ModelHypotheses] (j k : Fin 3) (v : Fin 2 → ℤ)
+private theorem edgeDifference_class [ModelHypotheses] (j k : Fin 3) (v : Fin 2 → ℤ)
     (Λ : C(unitInterval, Fin 2 → ℝ))
     (hl : ∀ t, _root_.PeriodTorusHigherHomology.coordinateProjection 2 (Λ t) =
       ((basePath' j).trans (basePath' k).symm) t)
@@ -105,7 +105,7 @@ theorem edgeDifference_class [ModelHypotheses] (j k : Fin 3) (v : Fin 2 → ℤ)
     simplexChain_collapseBaseEdge, sub_eq_add_neg]
   rfl
 
-theorem edgeDifference_cycle [ModelHypotheses] (j k : Fin 3) :
+private theorem edgeDifference_cycle [ModelHypotheses] (j k : Fin 3) :
     ((singularComplex TB).d 1 (1 - 1)).hom
       (simplexChain TB 1 (collapseBaseEdge j) - simplexChain TB 1 (collapseBaseEdge k)) = 0 := by
   change ((singularComplex TB).d 1 0).hom _ = 0
@@ -192,7 +192,7 @@ theorem collapseGraphChain_cycle [ModelHypotheses] (β : L) :
   rw [Fin.sum_univ_three] at h
   rw [Fin.sum_univ_three, ← add_zsmul, ← add_zsmul, h, zero_zsmul]
 
-theorem pathChain_collapseGraphEdge [ModelHypotheses] (k : Fin 3) :
+private theorem pathChain_collapseGraphEdge [ModelHypotheses] (k : Fin 3) :
     pathChain ((collapseGraphEdge k).map (inclusion collapseGraph).continuous) =
       simplexChain TB 1 (collapseBaseEdge k) := by
   rw [pathChain]

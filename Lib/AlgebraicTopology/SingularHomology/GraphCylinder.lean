@@ -50,7 +50,7 @@ def IsFiniteGraph {E Γ : Type} [Fintype E] [TopologicalSpace Γ]
   (∀ (e : E) (t : unitInterval) (j : Fin n), t ≠ 0 → t ≠ 1 → edge e t ≠ vertex j)
 
 /-- The class of a sum of relative cycles is the sum of their classes. -/
-theorem relativeHomologyClass_sum {X E : Type} [TopologicalSpace X] [Fintype E] (A : Set X)
+private theorem relativeHomologyClass_sum {X E : Type} [TopologicalSpace X] [Fintype E] (A : Set X)
     (n : ℕ) (a : E → ℤ) (c : E → Chains X n)
     (hc : ∀ e, ((singularComplex X).d n (n - 1)).hom (c e) ∈
       supportedChainSubmodule A (n - 1))
@@ -73,19 +73,19 @@ theorem relativeHomologyClass_sum {X E : Type} [TopologicalSpace X] [Fintype E] 
   simp only [map_zsmul]
 
 /-- The chain of a path is the pushforward of the chain of the interval. -/
-theorem pathChain_eq_inducedChain {Γ : Type} [TopologicalSpace Γ] {x y : Γ} (p : Path x y) :
+private theorem pathChain_eq_inducedChain {Γ : Type} [TopologicalSpace Γ] {x y : Γ} (p : Path x y) :
     pathChain p = inducedChain p.toContinuousMap 1 (pathChain intervalPath) := by
   have h : intervalPath = Path.id := Path.ext rfl
   rw [h, ← _root_.Hurewicz.DegreeTwo.intervalChain, _root_.Hurewicz.DegreeTwo.induced_intervalChain]
 
-theorem relativeHomologyClass_eq_of_eq {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ)
+private theorem relativeHomologyClass_eq_of_eq {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ)
     {c c' : Chains X n} (h : c = c') (hc) (hc') :
     _root_.RelativeSingularHomology.relativeHomologyClass A n c hc =
       _root_.RelativeSingularHomology.relativeHomologyClass A n c' hc' := by
   subst h; rfl
 
 /-- On an edge, the graph cylinder chain is the pushforward of the cylinder chain. -/
-theorem crossProductEdge_pathChain {Γ Y : Type} [TopologicalSpace Γ] [TopologicalSpace Y]
+private theorem crossProductEdge_pathChain {Γ Y : Type} [TopologicalSpace Γ] [TopologicalSpace Y]
     {x y : Γ} (p : Path x y) (b : Chains Y 1) :
     _root_.SingularHomology.crossProductEdge Γ Y 1 (pathChain p) b =
       inducedChain (p.toContinuousMap.prodMap (ContinuousMap.id Y)) 2
@@ -95,7 +95,7 @@ theorem crossProductEdge_pathChain {Γ Y : Type} [TopologicalSpace Γ] [Topologi
   rfl
 
 /-- A collapsed cylinder in `X` with poles in `V` has class `k j(S_*[ℙ¹])`. -/
-theorem sphere_cylinder_class {X : Type} [TopologicalSpace X] (V : Set X) (sphere : C(Line, X))
+private theorem sphere_cylinder_class {X : Type} [TopologicalSpace X] (V : Set X) (sphere : C(Line, X))
     (hmaps : Set.MapsTo sphere poles V) (k : ℤ)
     (h : ((singularComplex X).d 2 (2 - 1)).hom (inducedChain (sphere.comp (polarMap k)) 2 cylinderChain) ∈
       supportedChainSubmodule V (2 - 1)) :

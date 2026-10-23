@@ -46,23 +46,23 @@ def hexagonIntoPlane : C(Hexagon,Plane) :=
 
 /-! ### The sides of the hexagon in the plane -/
 
-theorem hexagonIntoPlane_apply (h : Hexagon) : hexagonIntoPlane h = planePoint (hexagonCoords h.1) := by
+private theorem hexagonIntoPlane_apply (h : Hexagon) : hexagonIntoPlane h = planePoint (hexagonCoords h.1) := by
   ext i; fin_cases i <;> rfl
 
-theorem hexagonEdge_eq_collapseSide [ModelHypotheses] (k : Fin 6) (s : SingularChains.Simplex 1) :
+private theorem hexagonEdge_eq_collapseSide [ModelHypotheses] (k : Fin 6) (s : SingularChains.Simplex 1) :
     hexagonEdge k s = collapseSide k (stdSimplexHomeomorphUnitInterval s) := by
   change hexagonEdge k s = hexagonEdge k (stdSimplexHomeomorphUnitInterval.symm
     (stdSimplexHomeomorphUnitInterval s))
   rw [Homeomorph.symm_apply_apply]
 
-theorem hexagonIntoPlane_edge [ModelHypotheses] (k : Fin 6) (s : SingularChains.Simplex 1) :
+private theorem hexagonIntoPlane_edge [ModelHypotheses] (k : Fin 6) (s : SingularChains.Simplex 1) :
     hexagonIntoPlane (hexagonEdge k s) = planePoint (sideStart k +
       sideRatio (stdSimplexHomeomorphUnitInterval s) • (sideEnd k - sideStart k)) := by
   rw [hexagonIntoPlane_apply, hexagonEdge_eq_collapseSide, collapseSide_coordinates]
   congr 1
   fin_cases k <;> ext <;> simp [sideStart, sideEnd, sideRatio] <;> ring
 
-theorem inducedChain_sideTau [ModelHypotheses] (k : Fin 6) :
+private theorem inducedChain_sideTau [ModelHypotheses] (k : Fin 6) :
     inducedChain (subtypeInclusion ({(0 : Plane)}ᶜ : Set Plane)) 1 (pathChain (sideTau k)) =
       simplexChain Plane 1 (hexagonIntoPlane.comp (hexagonEdge k)) := by
   rw [SingularChains.inducedChain_pathChain, pathChain]
@@ -73,7 +73,7 @@ theorem inducedChain_sideTau [ModelHypotheses] (k : Fin 6) :
 
 /-! ### The polygon chain in the plane and the fan of the hexagon -/
 
-theorem polygonChain_plane_boundary_eq [ModelHypotheses] :
+private theorem polygonChain_plane_boundary_eq [ModelHypotheses] :
     ((singularComplex Plane).d 2 1).hom (inducedChain hexagonIntoPlane 2 polygonChain) =
       inducedChain (subtypeInclusion ({(0 : Plane)}ᶜ : Set Plane)) 1
         (∑ k : Fin 6, (-1 : ℤ) ^ (k.1 + 1) • pathChain (sideTau k)) := by
@@ -108,7 +108,7 @@ theorem polygonChain_positive_local [ModelHypotheses] :
 
 /-! ### The base map of the polygon -/
 
-theorem baseHexagon_edge_opposite [ModelHypotheses] (k : Fin 6) :
+private theorem baseHexagon_edge_opposite [ModelHypotheses] (k : Fin 6) :
     baseHexagon.comp (hexagonEdge (k + 3)) = baseHexagon.comp (hexagonEdge k) := by
   ext1 t
   have h := DFunLike.congr_fun (polarQ_edge_opposite k) (t, 0)
@@ -120,9 +120,9 @@ theorem baseHexagon_edge_opposite [ModelHypotheses] (k : Fin 6) :
   exact congrArg baseProjection h
 
 /-- The polygon in the linear coordinates of the base. -/
-def hexagonToBase : C(Hexagon, Plane) := (affinePlane baseLinear 0).comp hexagonIntoPlane
+private def hexagonToBase : C(Hexagon, Plane) := (affinePlane baseLinear 0).comp hexagonIntoPlane
 
-theorem hexagonToBase_apply (h : Hexagon) (i : Fin 2) :
+private theorem hexagonToBase_apply (h : Hexagon) (i : Fin 2) :
     hexagonToBase h i = hexLinInv (hexagonCoords h.1) i := by
   change (baseLinear (hexagonIntoPlane h) + 0) i = _
   rw [add_zero, hexagonIntoPlane_apply]
@@ -130,7 +130,7 @@ theorem hexagonToBase_apply (h : Hexagon) (i : Fin 2) :
   · exact baseLinear_apply_zero _
   · exact baseLinear_apply_one _
 
-theorem baseHexagon_eq_comp [ModelHypotheses] :
+private theorem baseHexagon_eq_comp [ModelHypotheses] :
     baseHexagon = planeTorusProjection.comp hexagonToBase := by
   ext1 h
   rw [baseHexagon_eq_coordinateProjection]
@@ -141,21 +141,21 @@ theorem baseHexagon_eq_comp [ModelHypotheses] :
   rfl
 
 /-- The centre of the polygon. -/
-def hexCentre [ModelHypotheses] : Hexagon := hexInv ⟨(0, 0), by simp [hexagonRegion]⟩
+private def hexCentre [ModelHypotheses] : Hexagon := hexInv ⟨(0, 0), by simp [hexagonRegion]⟩
 
-theorem hexagonCoords_hexCentre [ModelHypotheses] : hexagonCoords hexCentre.1 = (0, 0) :=
+private theorem hexagonCoords_hexCentre [ModelHypotheses] : hexagonCoords hexCentre.1 = (0, 0) :=
   hexagonCoords_hexInv _
 
-theorem eq_hexCentre [ModelHypotheses] {h : Hexagon} (hh : hexagonCoords h.1 = (0, 0)) :
+private theorem eq_hexCentre [ModelHypotheses] {h : Hexagon} (hh : hexagonCoords h.1 = (0, 0)) :
     h = hexCentre :=
   hexagonCoords_injective (hh.trans hexagonCoords_hexCentre.symm)
 
-theorem hexagonToBase_hexCentre [ModelHypotheses] : hexagonToBase hexCentre = 0 := by
+private theorem hexagonToBase_hexCentre [ModelHypotheses] : hexagonToBase hexCentre = 0 := by
   ext i
   rw [hexagonToBase_apply, hexagonCoords_hexCentre]
   fin_cases i <;> simp [hexLinInv]
 
-theorem hexagonToBase_unique [ModelHypotheses] (h : Hexagon)
+private theorem hexagonToBase_unique [ModelHypotheses] (h : Hexagon)
     (hh : planeTorusProjection (hexagonToBase h) = planeTorusProjection 0) : h = hexCentre := by
   rw [planeTorusProjection_apply, planeTorusProjection_apply, ← sub_eq_zero, ← map_sub,
     _root_.PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff] at hh
@@ -176,7 +176,7 @@ theorem hexagonToBase_unique [ModelHypotheses] (h : Hexagon)
     rw [hP'] at h1
     linarith
 
-theorem polygonChain_boundary_centre [ModelHypotheses] :
+private theorem polygonChain_boundary_centre [ModelHypotheses] :
     ((singularComplex Hexagon).d 2 (2 - 1)).hom polygonChain ∈
       supportedChainSubmodule ({hexCentre}ᶜ) (2 - 1) := by
   change ((singularComplex Hexagon).d 2 1).hom polygonChain ∈ supportedChainSubmodule _ 1

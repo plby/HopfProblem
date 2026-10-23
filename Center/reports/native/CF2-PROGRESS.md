@@ -104,7 +104,8 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 | 3 · F6 CollapseEdges → PolarSurface, TorusCoordinates | done | `1c225ead` | Lib + Center green; next F6 CollapsePeriods, MixedCollapse (new Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean: MixedCycles is imported by HomologySurjectivity), PolygonClass |
 | 3 · F6 CollapsePeriods → GraphWinding, TorusCoordinates | done | `4625efe0` | Lib + Center green |
 | 3 · F6 MixedCollapse → new MixedCycleCoordinates.lean | done | `04f3f39c` | Lib + Center green |
-| 3 · F6 PolygonClass → OrientedPolygon, new PlanarHexagon.lean, Unused | done | (this commit) | Lib + Center + Unused green; next F7, F10, F12, F13, F8/F9/F11 |
+| 3 · F6 PolygonClass → OrientedPolygon, new PlanarHexagon.lean, Unused | done | `22412bb0` | Lib + Center + Unused green |
+| 3 · F7 unconsumed helpers private (157) | done | (this commit) | Lib + Center green; next F10, F12, F13, F8/F9/F11 |
 | 4 Finish checks | pending | — | as the brief lists |
 
 ## Tooling (scratch, not committed)

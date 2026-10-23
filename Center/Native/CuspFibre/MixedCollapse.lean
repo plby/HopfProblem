@@ -52,7 +52,7 @@ theorem doubleClass_eq_sphere [ModelHypotheses] (k : Fin 3) :
 def collapseStrip [ModelHypotheses] (k : Fin 3) (v : L) : C(unitInterval × AddCircle (1 : ℝ),D) :=
   (doubleSphere k).comp (polarMap (thetaCharacter k v))
 
-theorem doubleSphere_poles [ModelHypotheses] (k : Fin 3) :
+private theorem doubleSphere_poles [ModelHypotheses] (k : Fin 3) :
     Set.MapsTo (doubleSphere k) poles ({tripleP,tripleQ} : Set D) := by
   rintro p (hp | hp)
   · rw [hp]; exact Or.inl (doubleSphere_endpoints k).1

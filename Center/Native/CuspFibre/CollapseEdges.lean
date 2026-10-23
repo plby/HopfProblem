@@ -51,7 +51,7 @@ def collapseSide [ModelHypotheses] (k : Fin 6) : C(unitInterval,Hexagon) :=
 def collapseBaseEdge [ModelHypotheses] (k : Fin 3) : C(SingularChains.Simplex 1,TB) :=
   baseHexagon.comp (hexagonEdge (Fin.castLE (by decide : 3 ≤ 6) k))
 
-theorem continuous_baseCoord [ModelHypotheses] : Continuous fun h : Hexagon => baseCoord h :=
+private theorem continuous_baseCoord [ModelHypotheses] : Continuous fun h : Hexagon => baseCoord h :=
   continuous_hexLinInv'.comp ((((continuous_lam 0).sub (continuous_lam 1)).prodMk
     ((continuous_lam 2).sub (continuous_lam 1))).comp continuous_subtype_val)
 
@@ -62,7 +62,7 @@ def collapseBaseLift [ModelHypotheses] (k : Fin 3) : C(unitInterval,Fin 2 → �
       have h := continuous_baseCoord.comp (collapseSide (Fin.castLE (by decide : 3 ≤ 6) k)).continuous
       exact h⟩
 
-theorem collapseSide_val [ModelHypotheses] (k : Fin 6) (t : unitInterval) :
+private theorem collapseSide_val [ModelHypotheses] (k : Fin 6) (t : unitInterval) :
     (collapseSide k t).1 = curveMap k (sidePoint t) := by
   show (boundaryParam k _).1 = _
   rw [boundaryParam_val]
@@ -91,7 +91,7 @@ theorem collapseBaseLift_projection [ModelHypotheses] (k : Fin 3) (t : unitInter
     collapseBaseEdge k (stdSimplexHomeomorphUnitInterval.symm t) :=
   (baseHexagon_eq_coordinateProjection _).symm
 
-theorem collapseBaseLift_apply [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
+private theorem collapseBaseLift_apply [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
     collapseBaseLift k t = hexLinInv (hexagonCoords (collapseSide (Fin.castLE (by decide : 3 ≤ 6) k) t).1) :=
   rfl
 
@@ -134,7 +134,7 @@ theorem collapseBaseLift_marking [ModelHypotheses] (k : Fin 3) :
 
 /-! ### The torus action on the first three boundary curves -/
 
-theorem torusPhase_boundaryCharacter (k : Fin 3) (y : Tf) :
+private theorem torusPhase_boundaryCharacter (k : Fin 3) (y : Tf) :
     torusPhase y (boundaryCharacter (Fin.castAdd 3 k)) =
       (AddCircle.toCircle (collapseCharacter k y) : ℂ) := by
   fin_cases k <;>
@@ -142,7 +142,7 @@ theorem torusPhase_boundaryCharacter (k : Fin 3) (y : Tf) :
       Fin.sum_univ_two]
 
 /-- The torus moves the point `[t : 1 - t]` of `C_k` to `[t e(θ_k(y)) : 1 - t]`. -/
-theorem torusAct_curveMap_sidePoint (k : Fin 3) (t : unitInterval) (y : Tf) :
+private theorem torusAct_curveMap_sidePoint (k : Fin 3) (t : unitInterval) (y : Tf) :
     torusAct y (curveMap (Fin.castAdd 3 k) (sidePoint t)).1 =
       (curveMap (Fin.castAdd 3 k) (polarMap 1 (t, collapseCharacter k y))).1 := by
   by_cases ht : (t : ℝ) = 1
@@ -192,7 +192,7 @@ theorem collapse_edge_loop [ModelHypotheses] (k : Fin 3) (t : unitInterval)
 
 /-! ### The theta graph -/
 
-theorem collapseBaseLift_formula [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
+private theorem collapseBaseLift_formula [ModelHypotheses] (k : Fin 3) (t : unitInterval) :
     collapseBaseLift k t =
       (![![(1 - 2 * sideRatio t) / 3, (-1 - sideRatio t) / 3],
         ![(sideRatio t - 2) / 3, (-sideRatio t - 1) / 3],
@@ -202,7 +202,7 @@ theorem collapseBaseLift_formula [ModelHypotheses] (k : Fin 3) (t : unitInterval
   fin_cases k <;> fin_cases i <;> simp [hexLinInv, sideRatio] <;> ring
 
 /-- An open edge point of the theta graph lies on exactly one edge, with one parameter. -/
-theorem collapseBaseEdge_eq [ModelHypotheses] (k k' : Fin 3) (s t : unitInterval)
+private theorem collapseBaseEdge_eq [ModelHypotheses] (k k' : Fin 3) (s t : unitInterval)
     (hs0 : s ≠ 0) (hs1 : s ≠ 1)
     (h : collapseBaseEdge k (stdSimplexHomeomorphUnitInterval.symm s) =
       collapseBaseEdge k' (stdSimplexHomeomorphUnitInterval.symm t)) : k = k' ∧ s = t := by
@@ -295,7 +295,7 @@ def collapseGraphEdge [ModelHypotheses] (k : Fin 3) :
   source' := Subtype.ext (collapseBaseEdge_endpoints k).1
   target' := Subtype.ext (collapseBaseEdge_endpoints k).2
 
-theorem collapseGraph_vertices_ne [ModelHypotheses] :
+private theorem collapseGraph_vertices_ne [ModelHypotheses] :
     collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 0) ≠
       collapseBaseEdge 0 (stdSimplexHomeomorphUnitInterval.symm 1) := by
   intro h

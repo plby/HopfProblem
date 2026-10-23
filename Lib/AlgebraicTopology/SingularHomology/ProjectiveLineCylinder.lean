@@ -89,7 +89,7 @@ theorem polarVector_ne_zero (n : ℤ) (p : unitInterval × Circle) : polarVector
   simp only [Complex.ofReal_one, one_mul] at h0
   exact Circle.coe_ne_zero _ h0
 
-theorem continuous_polarVector (n : ℤ) : Continuous (polarVector n) := by
+private theorem continuous_polarVector (n : ℤ) : Continuous (polarVector n) := by
   refine continuous_pi fun i => ?_
   fin_cases i
   · simp only [polarVector, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
@@ -140,19 +140,19 @@ theorem squareVector_ne_zero (x : Fin 2 → unitInterval) : squareVector x ≠ 0
 def squareMap : C((Fin 2 → unitInterval),Line) :=
   _root_.Geometry.Toric.A2.squareProjectiveLine
 
-theorem squareMap_apply (x : Fin 2 → unitInterval) :
+private theorem squareMap_apply (x : Fin 2 → unitInterval) :
     squareMap x = Projectivization.mk ℂ (squareVector x) (squareVector_ne_zero x) := rfl
 
 
 /-- Two nonzero vectors of `ℂ²` span the same line exactly when their minor vanishes. -/
-theorem mk_eq_mk_iff_minor {v w : Fin 2 → ℂ} (hv : v ≠ 0) (hw : w ≠ 0) :
+private theorem mk_eq_mk_iff_minor {v w : Fin 2 → ℂ} (hv : v ≠ 0) (hw : w ≠ 0) :
     (Projectivization.mk ℂ v hv : Line) = Projectivization.mk ℂ w hw ↔ v 0 * w 1 = v 1 * w 0 := by
   rw [_root_.Geometry.Toric.A2.projMk_eq_projMk_iff (n := 1)]
   refine ⟨fun h => h 0 1, fun h i j => ?_⟩
   fin_cases i <;> fin_cases j <;> simp [h]
 
 /-- The square map sends the boundary of the square to `[1 : 0]`. -/
-theorem squareMap_boundary (x : Fin 2 → unitInterval) (hx : x ∈ Cube.boundary (Fin 2)) :
+private theorem squareMap_boundary (x : Fin 2 → unitInterval) (hx : x ∈ Cube.boundary (Fin 2)) :
     squareMap x = infinityPole :=
   _root_.Geometry.Toric.A2.squareProjectiveLine_boundary x hx
 
@@ -174,7 +174,7 @@ def cylinderChain : Chains (unitInterval × Circle) 2 :=
     (pathChain _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop)
 
 /-- A pushforward along a map with range in `B` is supported in `B`. -/
-theorem inducedChain_mem_supported_of_range {X Y : Type} [TopologicalSpace X]
+private theorem inducedChain_mem_supported_of_range {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] (f : C(X, Y)) {B : Set Y} (h : ∀ x, f x ∈ B) (n : ℕ) (c : Chains X n) :
     inducedChain f n c ∈ supportedChainSubmodule B n := by
   have hmaps : Set.MapsTo f (Set.univ : Set X) B := fun x _ => h x
@@ -183,7 +183,7 @@ theorem inducedChain_mem_supported_of_range {X Y : Type} [TopologicalSpace X]
   trivial
 
 /-- The boundary of the cylinder chain: the top circle minus the bottom circle. -/
-theorem cylinderChain_boundary :
+private theorem cylinderChain_boundary :
     ((singularComplex (unitInterval × Circle)).d 2 1).hom cylinderChain =
       inducedChain (_root_.SingularHomology.crossInsertLeft (1 : unitInterval)) 1
           (pathChain _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop) -
@@ -229,20 +229,20 @@ def circleClass : SingularHomology Circle 1 :=
   loopHomologyClass _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop
 
 /-- The circle as the one-dimensional product torus. -/
-def circleToTorusOne : C(Circle, _root_.PeriodTorusHigherHomology.ProductTorus 1) :=
+private def circleToTorusOne : C(Circle, _root_.PeriodTorusHigherHomology.ProductTorus 1) :=
   _root_.PeriodTorusHigherHomology.coordinateCircleMap (fun _ => 1)
 
 /-- The coordinate of the one-dimensional product torus. -/
-def torusOneToCircle : C(_root_.PeriodTorusHigherHomology.ProductTorus 1, Circle) :=
+private def torusOneToCircle : C(_root_.PeriodTorusHigherHomology.ProductTorus 1, Circle) :=
   ⟨fun y => y 0, continuous_apply 0⟩
 
-theorem torusOneToCircle_comp_circleToTorusOne :
+private theorem torusOneToCircle_comp_circleToTorusOne :
     torusOneToCircle.comp circleToTorusOne = ContinuousMap.id Circle := by
   ext s
   change (1 : ℤ) • s = s
   rw [one_zsmul]
 
-theorem circleToTorusOne_comp_torusOneToCircle :
+private theorem circleToTorusOne_comp_torusOneToCircle :
     circleToTorusOne.comp torusOneToCircle =
       ContinuousMap.id (_root_.PeriodTorusHigherHomology.ProductTorus 1) := by
   ext y i
@@ -251,14 +251,14 @@ theorem circleToTorusOne_comp_torusOneToCircle :
   rw [one_zsmul]
 
 /-- The coordinate circle map of `(v₀)` is the image of `[S¹]` under `coordinateH1`. -/
-theorem coordinateCircleMap_circleClass (v : Fin 1 → ℤ) :
+private theorem coordinateCircleMap_circleClass (v : Fin 1 → ℤ) :
     singularHomologyMap (_root_.PeriodTorusHigherHomology.coordinateCircleMap v) 1 circleClass =
       _root_.PeriodTorusHigherHomology.coordinateH1 1 v := by
   rw [_root_.PeriodTorusHigherHomology.coordinateH1_apply]
   exact _root_.PeriodTorusHigherHomology.coordinateCircleMap_positiveHomology v
 
 /-- Every class of `H₁(S¹)` is an integral multiple of `[S¹]`. -/
-theorem circle_homology_one_eq_smul (y : SingularHomology Circle 1) :
+private theorem circle_homology_one_eq_smul (y : SingularHomology Circle 1) :
     ∃ k : ℤ, y = k • circleClass := by
   obtain ⟨w, hw⟩ := (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 1).surjective
     (singularHomologyMap circleToTorusOne 1 y)
@@ -279,10 +279,10 @@ theorem circle_homology_one_eq_smul (y : SingularHomology Circle 1) :
   exact h2
 
 /-- Multiplication by `n` on the circle. -/
-def circleMul (n : ℤ) : C(Circle, Circle) := ⟨fun s => n • s, continuous_id.zsmul n⟩
+private def circleMul (n : ℤ) : C(Circle, Circle) := ⟨fun s => n • s, continuous_id.zsmul n⟩
 
 /-- Multiplication by `n` has degree `n`. -/
-theorem circleMul_circleClass (n : ℤ) :
+private theorem circleMul_circleClass (n : ℤ) :
     singularHomologyMap (circleMul n) 1 circleClass = n • circleClass := by
   have hmul : circleMul n = torusOneToCircle.comp
       (_root_.PeriodTorusHigherHomology.coordinateCircleMap (fun _ => n)) := by
@@ -298,7 +298,7 @@ theorem circleMul_circleClass (n : ℤ) :
 
 /-! ### The relative homology of the cylinder -/
 
-theorem cylinder_homology_two_subsingleton :
+private theorem cylinder_homology_two_subsingleton :
     Subsingleton (SingularHomology (unitInterval × Circle) 2) := by
   have := _root_.SingularHomology.circle_homology_subsingleton 0
   exact (_root_.SingularHomology.homotopyEquivHomologyEquiv
@@ -306,11 +306,11 @@ theorem cylinder_homology_two_subsingleton :
       2).injective.subsingleton
 
 /-- The bottom circle `{0} × S¹` of the cylinder. -/
-def bottomCircle : C(Circle, cylinderBoundary) :=
+private def bottomCircle : C(Circle, cylinderBoundary) :=
   ⟨fun s => ⟨((0 : unitInterval), s), Or.inl rfl⟩, by fun_prop⟩
 
 /-- The top circle `{1} × S¹` of the cylinder. -/
-def topCircle : C(Circle, cylinderBoundary) :=
+private def topCircle : C(Circle, cylinderBoundary) :=
   ⟨fun s => ⟨((1 : unitInterval), s), Or.inr rfl⟩, by fun_prop⟩
 
 theorem cylinderClass_eq :
@@ -318,7 +318,7 @@ theorem cylinderClass_eq :
   rfl
 
 /-- The class of the difference of two loops pushed into a space. -/
-theorem cycleClass_loop_sub {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+private theorem cycleClass_loop_sub {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f g : C(X, Y)) {x : X} (p : Path x x) (z : ModuleHomology.Cycle (singularComplex Y) 1)
     (hz : z.1 = inducedChain f 1 (pathChain p) - inducedChain g 1 (pathChain p)) :
     ModuleHomology.cycleClass (singularComplex Y) 1 z =
@@ -335,7 +335,7 @@ theorem cycleClass_loop_sub {X Y : Type} [TopologicalSpace X] [TopologicalSpace 
   rfl
 
 /-- The boundary of the cylinder class: the top circle minus the bottom circle. -/
-theorem pairConnecting_cylinderClass :
+private theorem pairConnecting_cylinderClass :
     pairConnecting (unitInterval × Circle) cylinderBoundary 1 cylinderClass =
       singularHomologyMap topCircle 1 circleClass - singularHomologyMap bottomCircle 1 circleClass := by
   let L := _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop
@@ -354,7 +354,7 @@ theorem pairConnecting_cylinderClass :
     rfl
 
 /-- Every class of `H₁(∂I × S¹)` is a sum of classes of the two circles. -/
-theorem cylinderBoundary_homology_decompose (y : SingularHomology cylinderBoundary 1) :
+private theorem cylinderBoundary_homology_decompose (y : SingularHomology cylinderBoundary 1) :
     ∃ a b : SingularHomology Circle 1,
       y = singularHomologyMap bottomCircle 1 a + singularHomologyMap topCircle 1 b := by
   let E : C(Circle ⊕ Circle, cylinderBoundary) :=
@@ -439,15 +439,15 @@ theorem cylinderClass_generates : Submodule.span ℤ {cylinderClass} = ⊤ := by
 /-! ### The radial chart of the square -/
 
 /-- The sup norm `max (|Re e(s)|, |Im e(s)|)` of the point `e(s)` of the unit circle. -/
-def circleSupNorm (s : Circle) : ℝ :=
+private def circleSupNorm (s : Circle) : ℝ :=
   max |(AddCircle.toCircle s : ℂ).re| |(AddCircle.toCircle s : ℂ).im|
 
-theorem continuous_circleSupNorm : Continuous circleSupNorm := by
+private theorem continuous_circleSupNorm : Continuous circleSupNorm := by
   have h : Continuous fun s : Circle => (AddCircle.toCircle s : ℂ) :=
     continuous_subtype_val.comp AddCircle.continuous_toCircle
   exact (Complex.continuous_re.comp h).abs.max (Complex.continuous_im.comp h).abs
 
-theorem circleSupNorm_pos (s : Circle) : 0 < circleSupNorm s := by
+private theorem circleSupNorm_pos (s : Circle) : 0 < circleSupNorm s := by
   have hn : Complex.normSq (AddCircle.toCircle s : ℂ) = 1 := by
     rw [Complex.normSq_eq_norm_sq, Circle.norm_coe, one_pow]
   rw [Complex.normSq_apply] at hn
@@ -460,16 +460,16 @@ theorem circleSupNorm_pos (s : Circle) : 0 < circleSupNorm s := by
   rw [hr, hi] at hn
   norm_num at hn
 
-theorem circleSupNorm_le_one (s : Circle) : circleSupNorm s ≤ 1 := by
+private theorem circleSupNorm_le_one (s : Circle) : circleSupNorm s ≤ 1 := by
   have hn : Complex.normSq (AddCircle.toCircle s : ℂ) = 1 := by
     rw [Complex.normSq_eq_norm_sq, Circle.norm_coe, one_pow]
   rw [Complex.normSq_apply] at hn
   refine max_le ?_ ?_ <;> rw [abs_le] <;> constructor <;> nlinarith
 
 /-- The positive denominator `1 - t + t ‖e(s)‖_∞`. -/
-def radialDenom (p : unitInterval × Circle) : ℝ := 1 - (p.1 : ℝ) + p.1 * circleSupNorm p.2
+private def radialDenom (p : unitInterval × Circle) : ℝ := 1 - (p.1 : ℝ) + p.1 * circleSupNorm p.2
 
-theorem radialDenom_pos (p : unitInterval × Circle) : 0 < radialDenom p := by
+private theorem radialDenom_pos (p : unitInterval × Circle) : 0 < radialDenom p := by
   have ht0 := p.1.2.1
   have ht1 := p.1.2.2
   have hm := circleSupNorm_pos p.2
@@ -479,18 +479,18 @@ theorem radialDenom_pos (p : unitInterval × Circle) : 0 < radialDenom p := by
   · nlinarith
 
 /-- The radius `t / (1 - t + t ‖e(s)‖_∞)` of the radial chart. -/
-def radialRadius (p : unitInterval × Circle) : ℝ := p.1 / radialDenom p
+private def radialRadius (p : unitInterval × Circle) : ℝ := p.1 / radialDenom p
 
-theorem radialRadius_nonneg (p : unitInterval × Circle) : 0 ≤ radialRadius p :=
+private theorem radialRadius_nonneg (p : unitInterval × Circle) : 0 ≤ radialRadius p :=
   div_nonneg p.1.2.1 (radialDenom_pos p).le
 
-theorem radialRadius_mul_le (p : unitInterval × Circle) : radialRadius p * circleSupNorm p.2 ≤ 1 := by
+private theorem radialRadius_mul_le (p : unitInterval × Circle) : radialRadius p * circleSupNorm p.2 ≤ 1 := by
   unfold radialRadius
   rw [div_mul_eq_mul_div, div_le_one (radialDenom_pos p)]
   unfold radialDenom
   linarith [p.1.2.2]
 
-theorem continuous_radialRadius : Continuous radialRadius := by
+private theorem continuous_radialRadius : Continuous radialRadius := by
   refine Continuous.div (continuous_subtype_val.comp continuous_fst) ?_ fun p =>
     (radialDenom_pos p).ne'
   have h1 : Continuous fun p : unitInterval × Circle => ((p.1 : unitInterval) : ℝ) :=
@@ -499,7 +499,7 @@ theorem continuous_radialRadius : Continuous radialRadius := by
     continuous_circleSupNorm.comp continuous_snd
   exact (continuous_const.sub h1).add (h1.mul h2)
 
-theorem radial_coordinate_mem (p : unitInterval × Circle) {x : ℝ}
+private theorem radial_coordinate_mem (p : unitInterval × Circle) {x : ℝ}
     (hx : |x| ≤ circleSupNorm p.2) : (1 + radialRadius p * x) / 2 ∈ Set.Icc (0 : ℝ) 1 := by
   have hb := radialRadius_mul_le p
   have hr := radialRadius_nonneg p
@@ -510,7 +510,7 @@ theorem radial_coordinate_mem (p : unitInterval × Circle) {x : ℝ}
   constructor <;> linarith [h1.1, h1.2]
 
 /-- The radial chart `I × S¹ → I²`: the point `c + ρ e(s) / 2`, `c` the centre. -/
-def radialPoint : C(unitInterval × Circle, Fin 2 → unitInterval) :=
+private def radialPoint : C(unitInterval × Circle, Fin 2 → unitInterval) :=
   ⟨fun p => ![⟨(1 + radialRadius p * (AddCircle.toCircle p.2 : ℂ).re) / 2,
       radial_coordinate_mem p (le_max_left _ _)⟩,
     ⟨(1 + radialRadius p * (AddCircle.toCircle p.2 : ℂ).im) / 2,
@@ -526,16 +526,16 @@ def radialPoint : C(unitInterval × Circle, Fin 2 → unitInterval) :=
       exact (continuous_const.add (continuous_radialRadius.mul
         (Complex.continuous_im.comp h))).div_const _⟩
 
-theorem radialPoint_zero (p : unitInterval × Circle) :
+private theorem radialPoint_zero (p : unitInterval × Circle) :
     ((radialPoint p 0 : unitInterval) : ℝ) = (1 + radialRadius p * (AddCircle.toCircle p.2 : ℂ).re) / 2 :=
   rfl
 
-theorem radialPoint_one (p : unitInterval × Circle) :
+private theorem radialPoint_one (p : unitInterval × Circle) :
     ((radialPoint p 1 : unitInterval) : ℝ) = (1 + radialRadius p * (AddCircle.toCircle p.2 : ℂ).im) / 2 :=
   rfl
 
 /-- The radial chart followed by the square map is the polar map. -/
-theorem squareMap_comp_radialPoint : squareMap.comp radialPoint = polarMap 1 := by
+private theorem squareMap_comp_radialPoint : squareMap.comp radialPoint = polarMap 1 := by
   ext1 p
   rw [ContinuousMap.comp_apply, squareMap_apply, polarMap_apply, mk_eq_mk_iff_minor]
   simp only [squareVector, polarVector, one_zsmul, Matrix.cons_val_zero, Matrix.cons_val_one]
@@ -566,16 +566,16 @@ theorem squareMap_comp_radialPoint : squareMap.comp radialPoint = polarMap 1 := 
 
 /-! ### The boundary of the square as a circle -/
 
-theorem toCircle_re (x : ℝ) :
+private theorem toCircle_re (x : ℝ) :
     (AddCircle.toCircle (x : Circle) : ℂ).re = Real.cos (2 * Real.pi * x) := by
   rw [AddCircle.toCircle_apply_mk, Circle.coe_exp, Complex.exp_ofReal_mul_I_re, div_one]
 
-theorem toCircle_im (x : ℝ) :
+private theorem toCircle_im (x : ℝ) :
     (AddCircle.toCircle (x : Circle) : ℂ).im = Real.sin (2 * Real.pi * x) := by
   rw [AddCircle.toCircle_apply_mk, Circle.coe_exp, Complex.exp_ofReal_mul_I_im, div_one]
 
 /-- On the outer circle the radial chart is the radial projection onto `∂I²`. -/
-theorem radialPoint_one_of (s : Circle) (l w₀ w₁ : ℝ) (hl : 0 < l)
+private theorem radialPoint_one_of (s : Circle) (l w₀ w₁ : ℝ) (hl : 0 < l)
     (hre : (AddCircle.toCircle s : ℂ).re = l * w₀) (him : (AddCircle.toCircle s : ℂ).im = l * w₁)
     (hw : max |w₀| |w₁| = 1) :
     ((radialPoint (1, s) 0 : unitInterval) : ℝ) = (1 + w₀) / 2 ∧
@@ -590,7 +590,7 @@ theorem radialPoint_one_of (s : Circle) (l w₀ w₁ : ℝ) (hl : 0 < l)
   rw [radialPoint_zero, radialPoint_one, hρ, hre, him]
   constructor <;> field_simp
 
-theorem radialPoint_one_mem_boundary (s : Circle) : radialPoint (1, s) ∈ Cube.boundary (Fin 2) := by
+private theorem radialPoint_one_mem_boundary (s : Circle) : radialPoint (1, s) ∈ Cube.boundary (Fin 2) := by
   have hm := circleSupNorm_pos s
   set re := (AddCircle.toCircle s : ℂ).re
   set im := (AddCircle.toCircle s : ℂ).im
@@ -612,11 +612,11 @@ theorem radialPoint_one_mem_boundary (s : Circle) : radialPoint (1, s) ∈ Cube.
     · left; apply Subtype.ext; rw [h0, h']; norm_num
 
 /-- The radial projection `S¹ → ∂I²`. -/
-def boundaryCircleMap : C(Circle, Cube.boundary (Fin 2)) :=
+private def boundaryCircleMap : C(Circle, Cube.boundary (Fin 2)) :=
   ⟨fun s => ⟨radialPoint (1, s), radialPoint_one_mem_boundary s⟩,
     (radialPoint.continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
 
-theorem boundaryCircleMap_injective : Function.Injective boundaryCircleMap := by
+private theorem boundaryCircleMap_injective : Function.Injective boundaryCircleMap := by
   intro s r h
   have h' := congrArg Subtype.val h
   have e0 := congrArg (fun x : Fin 2 → unitInterval => ((x 0 : unitInterval) : ℝ)) h'
@@ -647,7 +647,7 @@ theorem boundaryCircleMap_injective : Function.Injective boundaryCircleMap := by
     mul_right_cancel₀ (by exact_mod_cast hs.ne') hc
   exact AddCircle.injective_toCircle (T := (1 : ℝ)) one_ne_zero (Circle.ext hsr)
 
-theorem boundaryCircleMap_surjective : Function.Surjective boundaryCircleMap := by
+private theorem boundaryCircleMap_surjective : Function.Surjective boundaryCircleMap := by
   rintro ⟨x, i, hi⟩
   have hle : ∀ t : unitInterval, |2 * (t : ℝ) - 1| ≤ 1 := fun t => by
     rw [abs_le]; constructor <;> linarith [t.2.1, t.2.2]
@@ -687,88 +687,88 @@ theorem boundaryCircleMap_surjective : Function.Surjective boundaryCircleMap := 
     rw [h1]; simp [w₁]
 
 /-- The radial projection `S¹ ≅ ∂I²`. -/
-def boundaryCircleHomeo : Circle ≃ₜ Cube.boundary (Fin 2) :=
+private def boundaryCircleHomeo : Circle ≃ₜ Cube.boundary (Fin 2) :=
   boundaryCircleMap.continuous.homeoOfEquivCompactToT2
     (f := Equiv.ofBijective boundaryCircleMap
       ⟨boundaryCircleMap_injective, boundaryCircleMap_surjective⟩)
 
-theorem boundaryCircleHomeo_apply (s : Circle) : boundaryCircleHomeo s = boundaryCircleMap s := rfl
+private theorem boundaryCircleHomeo_apply (s : Circle) : boundaryCircleHomeo s = boundaryCircleMap s := rfl
 
 /-! ### Lifts of the four sides of the square -/
 
 /-- The covering map `ℝ → ℝ/ℤ`. -/
-def realToCircle : C(ℝ, Circle) := ⟨fun x => (x : Circle), AddCircle.continuous_mk' (1 : ℝ)⟩
+private def realToCircle : C(ℝ, Circle) := ⟨fun x => (x : Circle), AddCircle.continuous_mk' (1 : ℝ)⟩
 
 /-- A path of real numbers, seen in the circle. -/
-def circlePath {a b : ℝ} (γ : Path a b) : Path (a : Circle) (b : Circle) :=
+private def circlePath {a b : ℝ} (γ : Path a b) : Path (a : Circle) (b : Circle) :=
   γ.map realToCircle.continuous
 
-theorem circlePath_trans {a b c : ℝ} (γ : Path a b) (γ' : Path b c) :
+private theorem circlePath_trans {a b c : ℝ} (γ : Path a b) (γ' : Path b c) :
     circlePath (γ.trans γ') = (circlePath γ).trans (circlePath γ') :=
   Path.map_trans γ γ' realToCircle.continuous
 
-theorem circlePath_symm {a b : ℝ} (γ : Path a b) : circlePath γ.symm = (circlePath γ).symm :=
+private theorem circlePath_symm {a b : ℝ} (γ : Path a b) : circlePath γ.symm = (circlePath γ).symm :=
   (Path.map_symm γ realToCircle.continuous).symm
 
 /-- The class of a circle path depends only on the end points of its lift. -/
-theorem pathClass_circlePath {a b : ℝ} (γ γ' : Path a b) :
+private theorem pathClass_circlePath {a b : ℝ} (γ γ' : Path a b) :
     pathClass (circlePath γ) = pathClass (circlePath γ') :=
   pathClass_homotopic ((SimplyConnectedSpace.paths_homotopic γ γ').map realToCircle)
 
 /-- The angle `arctan (2u - 1) / 2π` of the side of the square at parameter `u`. -/
-def edgeAngle (u : unitInterval) : ℝ := Real.arctan (2 * (u : ℝ) - 1) / (2 * Real.pi)
+private def edgeAngle (u : unitInterval) : ℝ := Real.arctan (2 * (u : ℝ) - 1) / (2 * Real.pi)
 
-theorem continuous_edgeAngle : Continuous edgeAngle := by
+private theorem continuous_edgeAngle : Continuous edgeAngle := by
   unfold edgeAngle
   have : Continuous fun u : unitInterval => 2 * (u : ℝ) - 1 := by fun_prop
   exact (Real.continuous_arctan.comp this).div_const _
 
-theorem edgeAngle_zero : edgeAngle 0 = -1 / 8 := by
+private theorem edgeAngle_zero : edgeAngle 0 = -1 / 8 := by
   rw [edgeAngle]
   norm_num [Real.arctan_neg, Real.arctan_one]
   field_simp
   ring
 
-theorem edgeAngle_one : edgeAngle 1 = 1 / 8 := by
+private theorem edgeAngle_one : edgeAngle 1 = 1 / 8 := by
   rw [edgeAngle]
   norm_num [Real.arctan_one]
   field_simp
   ring
 
 /-- The lift of the bottom side `u ↦ (u, 0)`. -/
-def bottomLift : Path (-3 / 8 : ℝ) (-1 / 8) where
+private def bottomLift : Path (-3 / 8 : ℝ) (-1 / 8) where
   toFun u := edgeAngle u - 1 / 4
   continuous_toFun := continuous_edgeAngle.sub continuous_const
   source' := by simp only [edgeAngle_zero]; norm_num
   target' := by simp only [edgeAngle_one]; norm_num
 
 /-- The lift of the right side `u ↦ (1, u)`. -/
-def rightLift : Path (-1 / 8 : ℝ) (1 / 8) where
+private def rightLift : Path (-1 / 8 : ℝ) (1 / 8) where
   toFun u := edgeAngle u
   continuous_toFun := continuous_edgeAngle
   source' := edgeAngle_zero
   target' := edgeAngle_one
 
 /-- The lift of the top side `u ↦ (u, 1)`. -/
-def topLift : Path (3 / 8 : ℝ) (1 / 8) where
+private def topLift : Path (3 / 8 : ℝ) (1 / 8) where
   toFun u := 1 / 4 - edgeAngle u
   continuous_toFun := continuous_const.sub continuous_edgeAngle
   source' := by simp only [edgeAngle_zero]; norm_num
   target' := by simp only [edgeAngle_one]; norm_num
 
 /-- The lift of the left side `u ↦ (0, u)`. -/
-def leftLift : Path (5 / 8 : ℝ) (3 / 8) where
+private def leftLift : Path (5 / 8 : ℝ) (3 / 8) where
   toFun u := 1 / 2 - edgeAngle u
   continuous_toFun := continuous_const.sub continuous_edgeAngle
   source' := by simp only [edgeAngle_zero]; norm_num
   target' := by simp only [edgeAngle_one]; norm_num
 
-theorem two_pi_mul_edgeAngle (u : unitInterval) :
+private theorem two_pi_mul_edgeAngle (u : unitInterval) :
     2 * Real.pi * edgeAngle u = Real.arctan (2 * (u : ℝ) - 1) := by
   rw [edgeAngle]; field_simp
 
 /-- The radial projection of a lifted side, coordinatewise. -/
-theorem radialPoint_lift (x : ℝ) (u : unitInterval) (w₀ w₁ : ℝ)
+private theorem radialPoint_lift (x : ℝ) (u : unitInterval) (w₀ w₁ : ℝ)
     (hc : Real.cos (2 * Real.pi * x) = w₀ / √(1 + (2 * (u : ℝ) - 1) ^ 2))
     (hs : Real.sin (2 * Real.pi * x) = w₁ / √(1 + (2 * (u : ℝ) - 1) ^ 2))
     (hw : max |w₀| |w₁| = 1) :
@@ -779,19 +779,19 @@ theorem radialPoint_lift (x : ℝ) (u : unitInterval) (w₀ w₁ : ℝ)
   · rw [toCircle_re, hc]; ring
   · rw [toCircle_im, hs]; ring
 
-theorem max_abs_one_left (a : ℝ) (ha : |a| ≤ 1) : max |(1 : ℝ)| |a| = 1 := by
+private theorem max_abs_one_left (a : ℝ) (ha : |a| ≤ 1) : max |(1 : ℝ)| |a| = 1 := by
   rw [abs_one]; exact max_eq_left ha
 
-theorem max_abs_neg_one_left (a : ℝ) (ha : |a| ≤ 1) : max |(-1 : ℝ)| |a| = 1 := by
+private theorem max_abs_neg_one_left (a : ℝ) (ha : |a| ≤ 1) : max |(-1 : ℝ)| |a| = 1 := by
   rw [abs_neg, abs_one]; exact max_eq_left ha
 
-theorem max_abs_one_right (a : ℝ) (ha : |a| ≤ 1) : max |a| |(1 : ℝ)| = 1 := by
+private theorem max_abs_one_right (a : ℝ) (ha : |a| ≤ 1) : max |a| |(1 : ℝ)| = 1 := by
   rw [abs_one]; exact max_eq_right ha
 
-theorem max_abs_neg_one_right (a : ℝ) (ha : |a| ≤ 1) : max |a| |(-1 : ℝ)| = 1 := by
+private theorem max_abs_neg_one_right (a : ℝ) (ha : |a| ≤ 1) : max |a| |(-1 : ℝ)| = 1 := by
   rw [abs_neg, abs_one]; exact max_eq_right ha
 
-theorem eq_squareCoordinates_of (x : Fin 2 → unitInterval) (a b : unitInterval)
+private theorem eq_squareCoordinates_of (x : Fin 2 → unitInterval) (a b : unitInterval)
     (h0 : ((x 0 : unitInterval) : ℝ) = a) (h1 : ((x 1 : unitInterval) : ℝ) = b) :
     x = _root_.Hurewicz.DegreeTwo.squareCoordinates (a, b) := by
   funext i
@@ -802,7 +802,7 @@ theorem eq_squareCoordinates_of (x : Fin 2 → unitInterval) (a b : unitInterval
   · exact h1.trans
       (congrArg Subtype.val (_root_.Hurewicz.DegreeTwo.squareCoordinates_one (a, b))).symm
 
-theorem radialPoint_bottomLift (u : unitInterval) :
+private theorem radialPoint_bottomLift (u : unitInterval) :
     radialPoint (1, ((bottomLift u : ℝ) : Circle)) =
       _root_.Hurewicz.DegreeTwo.squareCoordinates (u, 0) := by
   have h2 : 2 * Real.pi * bottomLift u = Real.arctan (2 * (u : ℝ) - 1) - Real.pi / 2 := by
@@ -814,7 +814,7 @@ theorem radialPoint_bottomLift (u : unitInterval) :
     (max_abs_neg_one_right _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ u 0 (by rw [h0]; ring) (by rw [h1]; simp)
 
-theorem radialPoint_rightLift (u : unitInterval) :
+private theorem radialPoint_rightLift (u : unitInterval) :
     radialPoint (1, ((rightLift u : ℝ) : Circle)) =
       _root_.Hurewicz.DegreeTwo.squareCoordinates (1, u) := by
   have h2 : 2 * Real.pi * rightLift u = Real.arctan (2 * (u : ℝ) - 1) :=
@@ -825,7 +825,7 @@ theorem radialPoint_rightLift (u : unitInterval) :
     (max_abs_one_left _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ 1 u (by rw [h0]; simp) (by rw [h1]; ring)
 
-theorem radialPoint_topLift (u : unitInterval) :
+private theorem radialPoint_topLift (u : unitInterval) :
     radialPoint (1, ((topLift u : ℝ) : Circle)) =
       _root_.Hurewicz.DegreeTwo.squareCoordinates (u, 1) := by
   have h2 : 2 * Real.pi * topLift u = Real.pi / 2 - Real.arctan (2 * (u : ℝ) - 1) := by
@@ -837,7 +837,7 @@ theorem radialPoint_topLift (u : unitInterval) :
     (max_abs_one_right _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ u 1 (by rw [h0]; ring) (by rw [h1]; simp)
 
-theorem radialPoint_leftLift (u : unitInterval) :
+private theorem radialPoint_leftLift (u : unitInterval) :
     radialPoint (1, ((leftLift u : ℝ) : Circle)) =
       _root_.Hurewicz.DegreeTwo.squareCoordinates (0, u) := by
   have h2 : 2 * Real.pi * leftLift u = Real.pi - Real.arctan (2 * (u : ℝ) - 1) := by
@@ -852,12 +852,12 @@ theorem radialPoint_leftLift (u : unitInterval) :
 /-! ### The boundary loop of the square -/
 
 /-- A lifted path, projected radially onto `∂I²`. -/
-def sidePath {a b : ℝ} (γ : Path a b) :
+private def sidePath {a b : ℝ} (γ : Path a b) :
     Path (boundaryCircleMap (a : Circle)) (boundaryCircleMap (b : Circle)) :=
   (circlePath γ).map boundaryCircleMap.continuous
 
 /-- The pushforward of a side into the square is the corresponding edge of `∂I²`. -/
-theorem inducedChain_sidePath {a b : ℝ} (γ : Path a b) (g : C(unitInterval, unitInterval × unitInterval))
+private theorem inducedChain_sidePath {a b : ℝ} (γ : Path a b) (g : C(unitInterval, unitInterval × unitInterval))
     (h : ∀ u, radialPoint (1, ((γ u : ℝ) : Circle)) = _root_.Hurewicz.DegreeTwo.squareCoordinates (g u)) :
     inducedChain (subtypeInclusion (Cube.boundary (Fin 2))) 1 (pathChain (sidePath γ)) =
       inducedChain (_root_.Hurewicz.DegreeTwo.squareCoordinates.comp g) 1
@@ -868,15 +868,15 @@ theorem inducedChain_sidePath {a b : ℝ} (γ : Path a b) (g : C(unitInterval, u
   exact h u
 
 /-- The boundary loop of the square: the radial projection of the positive loop. -/
-def boundaryLoop : Path (boundaryCircleMap 0) (boundaryCircleMap 0) :=
+private def boundaryLoop : Path (boundaryCircleMap 0) (boundaryCircleMap 0) :=
   _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop.map boundaryCircleMap.continuous
 
 /-- The four sides of the square, as a chain of `∂I²`. -/
-def sideChain : Chains (Cube.boundary (Fin 2)) 1 :=
+private def sideChain : Chains (Cube.boundary (Fin 2)) 1 :=
   pathChain (sidePath rightLift) - pathChain (sidePath leftLift) -
     (pathChain (sidePath topLift) - pathChain (sidePath bottomLift))
 
-theorem inducedChain_sideChain :
+private theorem inducedChain_sideChain :
     inducedChain (subtypeInclusion (Cube.boundary (Fin 2))) 1 sideChain =
       ((singularComplex (Fin 2 → unitInterval)).d 2 1).hom
         _root_.Hurewicz.DegreeTwo.fundamentalSquareChain := by
@@ -891,7 +891,7 @@ theorem inducedChain_sideChain :
       radialPoint_bottomLift]
   simp only [SingularChains.inducedChain_comp, LinearMap.comp_apply]
 
-theorem sideChain_cycle :
+private theorem sideChain_cycle :
     ((singularComplex (Cube.boundary (Fin 2))).d 1 (1 - 1)).hom sideChain = 0 := by
   apply SingularMayerVietoris.subtypeInclusion_chain_injective (Cube.boundary (Fin 2)) 0
   rw [map_zero]
@@ -901,13 +901,13 @@ theorem sideChain_cycle :
     ((singularComplex (Fin 2 → unitInterval)).d_comp_d 2 1 0)
 
 /-- The radial coordinate `∂I² → S¹`. -/
-def boundaryAngle : C(Cube.boundary (Fin 2), Circle) :=
+private def boundaryAngle : C(Cube.boundary (Fin 2), Circle) :=
   ⟨boundaryCircleHomeo.symm, boundaryCircleHomeo.symm.continuous⟩
 
-theorem boundaryAngle_boundaryCircleMap (s : Circle) : boundaryAngle (boundaryCircleMap s) = s :=
+private theorem boundaryAngle_boundaryCircleMap (s : Circle) : boundaryAngle (boundaryCircleMap s) = s :=
   boundaryCircleHomeo.symm_apply_apply s
 
-theorem boundaryAngle_sidePath {a b : ℝ} (γ : Path a b) :
+private theorem boundaryAngle_sidePath {a b : ℝ} (γ : Path a b) :
     (sidePath γ).map boundaryAngle.continuous =
       (circlePath γ).cast (boundaryAngle_boundaryCircleMap _)
         (boundaryAngle_boundaryCircleMap _) := by
@@ -915,13 +915,13 @@ theorem boundaryAngle_sidePath {a b : ℝ} (γ : Path a b) :
   exact boundaryAngle_boundaryCircleMap _
 
 /-- The straight lift `u ↦ -3/8 + u` of the boundary loop. -/
-def turnLift : Path (-3 / 8 : ℝ) (5 / 8) where
+private def turnLift : Path (-3 / 8 : ℝ) (5 / 8) where
   toFun u := -3 / 8 + u
   continuous_toFun := by fun_prop
   source' := by simp
   target' := by norm_num
 
-theorem pathClass_turn :
+private theorem pathClass_turn :
     pathClass (circlePath turnLift) =
       pathClass _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop := by
   have h1 : ((-3 / 8 : ℝ) : Circle) =
@@ -942,7 +942,7 @@ theorem pathClass_turn :
     homologyToChainClass_loopHomologyClass]
 
 /-- The four sides and the boundary loop have the same class in `H₁(∂I²)`. -/
-theorem sideChain_class :
+private theorem sideChain_class :
     ModuleHomology.cycleClass (singularComplex (Cube.boundary (Fin 2))) 1
       (ModuleHomology.mkCycle _ 1 sideChain sideChain_cycle) = loopHomologyClass boundaryLoop := by
   apply (_root_.SingularHomology.homeomorphHomologyEquiv boundaryCircleHomeo.symm 1).injective
@@ -974,9 +974,9 @@ theorem sideChain_class :
   abel
 
 /-- The centre of the square. -/
-def squareCentre : Fin 2 → unitInterval := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
+private def squareCentre : Fin 2 → unitInterval := fun _ => ⟨1 / 2, by norm_num, by norm_num⟩
 
-theorem radialPoint_zero_left (s : Circle) : radialPoint (0, s) = squareCentre := by
+private theorem radialPoint_zero_left (s : Circle) : radialPoint (0, s) = squareCentre := by
   have hρ : radialRadius (0, s) = 0 := by simp [radialRadius]
   funext i
   apply Subtype.ext
@@ -987,10 +987,10 @@ theorem radialPoint_zero_left (s : Circle) : radialPoint (0, s) = squareCentre :
     rw [radialPoint_one, hρ]; norm_num
 
 /-- The radial chart of the cylinder chain, capped by the constant triangle at the centre. -/
-def cappedCylinderChain : Chains (Fin 2 → unitInterval) 2 :=
+private def cappedCylinderChain : Chains (Fin 2 → unitInterval) 2 :=
   inducedChain radialPoint 2 cylinderChain + constantTriangleChain squareCentre
 
-theorem cappedCylinderChain_boundary :
+private theorem cappedCylinderChain_boundary :
     ((singularComplex (Fin 2 → unitInterval)).d 2 1).hom cappedCylinderChain =
       inducedChain (subtypeInclusion (Cube.boundary (Fin 2))) 1 (pathChain boundaryLoop) := by
   rw [cappedCylinderChain, map_add, ← SingularChains.inducedChain_boundary, cylinderChain_boundary]
@@ -1007,13 +1007,13 @@ theorem cappedCylinderChain_boundary :
   rw [pathChain_refl, sub_add_cancel]
   rfl
 
-theorem cappedCylinderChain_boundary_mem :
+private theorem cappedCylinderChain_boundary_mem :
     ((singularComplex (Fin 2 → unitInterval)).d 2 1).hom cappedCylinderChain ∈
       supportedChainSubmodule (Cube.boundary (Fin 2)) 1 := by
   rw [cappedCylinderChain_boundary]
   exact subtypeInclusion_chain_mem _ 1 _
 
-theorem fundamentalSquareChain_boundary_mem :
+private theorem fundamentalSquareChain_boundary_mem :
     ((singularComplex (Fin 2 → unitInterval)).d 2 1).hom
         _root_.Hurewicz.DegreeTwo.fundamentalSquareChain ∈
       supportedChainSubmodule (Cube.boundary (Fin 2)) 1 := by
@@ -1021,7 +1021,7 @@ theorem fundamentalSquareChain_boundary_mem :
   exact subtypeInclusion_chain_mem _ 1 _
 
 /-- The capped radial cylinder and the square have the same class in `H₂(I², ∂I²)`. -/
-theorem cappedCylinder_eq_square :
+private theorem cappedCylinder_eq_square :
     relativeHomologyClass (Cube.boundary (Fin 2)) 2 cappedCylinderChain
         cappedCylinderChain_boundary_mem =
       relativeHomologyClass (Cube.boundary (Fin 2)) 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain
@@ -1038,7 +1038,7 @@ theorem cappedCylinder_eq_square :
   rfl
 
 /-- `(Φ₁)_* κ = j[ℙ¹]`. -/
-theorem polarMap_one_degree :
+private theorem polarMap_one_degree :
     relativeHomologyMap (polarMap 1) (polarMap_boundary 1) 2 cylinderClass =
       relativeProjectionHomologyMap poles 2 positiveClass := by
   have hk : Set.MapsTo radialPoint cylinderBoundary (squareMap ⁻¹' poles) := fun p hp => by
@@ -1085,10 +1085,10 @@ theorem polarMap_one_degree :
   rfl
 
 /-- The map `(t, s) ↦ (t, ns)` of the cylinder. -/
-def cylinderMul (n : ℤ) : C(unitInterval × Circle, unitInterval × Circle) :=
+private def cylinderMul (n : ℤ) : C(unitInterval × Circle, unitInterval × Circle) :=
   (ContinuousMap.id unitInterval).prodMap (circleMul n)
 
-theorem cylinderMul_boundary (n : ℤ) : Set.MapsTo (cylinderMul n) cylinderBoundary cylinderBoundary :=
+private theorem cylinderMul_boundary (n : ℤ) : Set.MapsTo (cylinderMul n) cylinderBoundary cylinderBoundary :=
   fun _ hp => hp
 
 theorem polarMap_eq_comp (n : ℤ) : polarMap n = (polarMap 1).comp (cylinderMul n) := by
@@ -1100,7 +1100,7 @@ theorem polarMap_eq_comp (n : ℤ) : polarMap n = (polarMap 1).comp (cylinderMul
   rfl
 
 /-- `(t, s) ↦ (t, ns)` multiplies the cylinder class by `n`. -/
-theorem cylinderMul_cylinderClass (n : ℤ) :
+private theorem cylinderMul_cylinderClass (n : ℤ) :
     relativeHomologyMap (cylinderMul n) (cylinderMul_boundary n) 2 cylinderClass = n • cylinderClass := by
   apply pairConnecting_injective cylinderBoundary 1 cylinder_homology_two_subsingleton
   have hnat := LinearMap.congr_fun
@@ -1144,7 +1144,7 @@ theorem torusCharacter_loop (m : ℕ) (a v : Fin m → ℤ) (s : Circle) :
   rw [_root_.PeriodTorusHigherHomology.coordinateCircleMap_apply, mul_smul]
 
 /-- The character on the image of a real vector. -/
-theorem torusCharacter_coordinateProjection (m : ℕ) (a : Fin m → ℤ) (x : Fin m → ℝ) :
+private theorem torusCharacter_coordinateProjection (m : ℕ) (a : Fin m → ℤ) (x : Fin m → ℝ) :
     torusCharacter m a (_root_.PeriodTorusHigherHomology.coordinateProjection m x) =
       ((∑ i, (a i : ℝ) * x i : ℝ) : Circle) := by
   rw [torusCharacter_apply]
@@ -1250,7 +1250,7 @@ theorem polarMap_one_eq_iff (p q : unitInterval × Circle) :
         show ((⟨u, hu⟩ : unitInterval), r) = (1, r) from Prod.ext h1 rfl,
         polarMap_one_left, polarMap_one_left]
 
-theorem toCircle_surjective : Function.Surjective (AddCircle.toCircle : Circle → _root_.Circle) := by
+private theorem toCircle_surjective : Function.Surjective (AddCircle.toCircle : Circle → _root_.Circle) := by
   intro z
   refine ⟨((z : ℂ).arg / (2 * Real.pi) : ℝ), ?_⟩
   rw [AddCircle.toCircle_apply_mk]
@@ -1259,7 +1259,7 @@ theorem toCircle_surjective : Function.Surjective (AddCircle.toCircle : Circle �
   rw [this]
   exact Circle.exp_arg z
 
-theorem polarMap_one_surjective : Function.Surjective (polarMap 1) := by
+private theorem polarMap_one_surjective : Function.Surjective (polarMap 1) := by
   intro x
   induction x using Projectivization.ind with | h v hv => ?_
   by_cases hv1 : v 1 = 0
@@ -1296,7 +1296,7 @@ theorem polarMap_one_surjective : Function.Surjective (polarMap 1) := by
     field_simp
     ring
 
-theorem isQuotientMap_polarMap_one : IsQuotientMap (polarMap 1) :=
+private theorem isQuotientMap_polarMap_one : IsQuotientMap (polarMap 1) :=
   IsClosedMap.isQuotientMap (polarMap 1).continuous.isClosedMap (polarMap 1).continuous
     polarMap_one_surjective
 
@@ -1307,7 +1307,7 @@ def twoPoleQuotientHomeo : Quotient (Setoid.ker (polarMap 1)) ≃ₜ Line :=
 theorem twoPoleQuotientHomeo_mk (p : unitInterval × Circle) :
     twoPoleQuotientHomeo (Quotient.mk (Setoid.ker (polarMap 1)) p) = polarMap 1 p := rfl
 
-theorem torusCharacter_surjective (m : ℕ) (a : Fin m → ℤ)
+private theorem torusCharacter_surjective (m : ℕ) (a : Fin m → ℤ)
     (ha : ∃ v : Fin m → ℤ, ∑ i, a i * v i = 1) : Function.Surjective (torusCharacter m a) := by
   obtain ⟨v, hv⟩ := ha
   intro s
