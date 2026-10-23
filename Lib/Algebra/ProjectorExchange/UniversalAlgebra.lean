@@ -337,4 +337,142 @@ theorem representation_coordinates {R : Type u} [CommRing R] {E : Type v}
     ZeroMemClass.coe_zero, map_zero, add_zero]
   module
 
+/-- A matrix acts by zero exactly when its entries annihilate the range of `P`. -/
+theorem representation_kernel {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E))
+    (A : Matrix (Fin 2) (Fin 2) R) :
+    representation s A = 0 ↔ ∀ i j, A i j ∈ Module.annihilator R (LinearMap.range s.P) := by
+  constructor
+  · intro h i j
+    rw [Module.mem_annihilator]
+    intro a
+    have h1 := representation_coordinates s A a 0
+    have h2 := representation_coordinates s A 0 a
+    rw [h, LinearMap.zero_apply, eq_comm, LinearEquiv.map_eq_zero_iff] at h1 h2
+    simp only [smul_zero, add_zero, zero_add, Prod.mk_eq_zero] at h1 h2
+    fin_cases i <;> fin_cases j
+    · exact h1.1
+    · exact h2.1
+    · exact h1.2
+    · exact h2.2
+  · intro h
+    refine LinearMap.ext fun x => ?_
+    obtain ⟨⟨a, b⟩, rfl⟩ := (exchangeEquiv s).surjective x
+    have h' : ∀ i j (c : LinearMap.range s.P), A i j • c = 0 := fun i j c =>
+      (Module.mem_annihilator.1 (h i j)) c
+    rw [representation_coordinates, LinearMap.zero_apply, h', h', h', h', add_zero,
+      LinearEquiv.map_eq_zero_iff]
+    rfl
+
+section Represented
+
+variable {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E] [Module R E]
+
+/-- Reduction of the entries modulo the annihilator of the range of `P`. -/
+def entryReduction (s : Pair (Module.End R E)) :
+    Matrix (Fin 2) (Fin 2) R →ₐ[R]
+      Matrix (Fin 2) (Fin 2) (R ⧸ Module.annihilator R (LinearMap.range s.P)) :=
+  (Ideal.Quotient.mkₐ R (Module.annihilator R (LinearMap.range s.P))).mapMatrix
+
+theorem entryReduction_surjective (s : Pair (Module.End R E)) :
+    Function.Surjective (entryReduction s) := fun B =>
+  ⟨fun i j => (Ideal.Quotient.mk_surjective (B i j)).choose, by
+    ext i j
+    exact (Ideal.Quotient.mk_surjective (B i j)).choose_spec⟩
+
+theorem ker_representation_eq (s : Pair (Module.End R E)) :
+    RingHom.ker (representation s) = RingHom.ker (entryReduction s) := by
+  ext A
+  rw [RingHom.mem_ker, RingHom.mem_ker, representation_kernel]
+  simp only [entryReduction, AlgHom.mapMatrix_apply, ← Matrix.ext_iff, Matrix.map_apply,
+    Matrix.zero_apply, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+
+end Represented
+
+/-- The image of the representation is `M₂(R / Ann)`, `Ann` the annihilator of the range of `P`. -/
+def representedAlgebraEquiv {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    (representation s).range ≃ₐ[R]
+      Matrix (Fin 2) (Fin 2) (R ⧸ Module.annihilator R (LinearMap.range s.P)) :=
+  (Ideal.quotientKerEquivRange (representation s)).symm.trans
+    ((Ideal.quotientEquivAlgOfEq R (ker_representation_eq s)).trans
+      (Ideal.quotientKerAlgEquivOfSurjective (entryReduction_surjective s)))
+
+theorem representedAlgebraEquiv_apply {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E))
+    (A : Matrix (Fin 2) (Fin 2) R) :
+    representedAlgebraEquiv s ⟨representation s A, ⟨A, rfl⟩⟩ =
+      A.map (Ideal.Quotient.mk (Module.annihilator R (LinearMap.range s.P))) := by
+  have h : (Ideal.quotientKerEquivRange (representation s)).symm ⟨representation s A, ⟨A, rfl⟩⟩ =
+      Ideal.Quotient.mk _ A :=
+    (AlgEquiv.symm_apply_eq _).2 (Subtype.ext rfl)
+  rw [representedAlgebraEquiv, AlgEquiv.trans_apply, h, AlgEquiv.trans_apply]
+  rfl
+
+/-- The annihilator of the module equals the annihilator of the range of `P`. -/
+theorem annihilator_eq {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    Module.annihilator R E = Module.annihilator R (LinearMap.range s.P) := by
+  ext r
+  simp only [Module.mem_annihilator]
+  constructor
+  · intro h a
+    exact Subtype.ext (h a)
+  · intro h x
+    obtain ⟨⟨a, b⟩, rfl⟩ := (exchangeEquiv s).surjective x
+    rw [← map_smul, Prod.smul_mk, h, h, Prod.mk_zero_zero, map_zero]
+
+/-- The representation is faithful exactly when the module (equivalently the range of `P`) is a
+faithful `R`-module. -/
+theorem representation_injective_iff {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    (Function.Injective (representation s) ↔ FaithfulSMul R E) ∧
+    (Function.Injective (representation s) ↔ FaithfulSMul R (LinearMap.range s.P)) := by
+  have key : Function.Injective (representation s) ↔
+      Module.annihilator R (LinearMap.range s.P) = ⊥ := by
+    rw [injective_iff_map_eq_zero]
+    constructor
+    · intro h
+      refine (Submodule.eq_bot_iff _).2 fun r hr => ?_
+      have h0 : representation s (Matrix.diagonal fun _ => r) = 0 := by
+        rw [representation_kernel]
+        intro i j
+        by_cases hij : i = j
+        · subst hij; simpa using hr
+        · simp [Matrix.diagonal_apply_ne _ hij]
+      simpa using congr_fun (congr_fun (h _ h0) 0) 0
+    · intro h A hA
+      ext i j
+      have := (representation_kernel s A).1 hA i j
+      rw [h, Ideal.mem_bot] at this
+      exact this
+  have hE : FaithfulSMul R E ↔ Module.annihilator R (LinearMap.range s.P) = ⊥ := by
+    rw [← annihilator_eq, Module.annihilator_eq_bot]
+  exact ⟨key.trans hE.symm, key.trans Module.annihilator_eq_bot⟩
+
+/-- Over the integers the standard pair on `ZMod 2` represents the matrix algebra over `ZMod 2`. -/
+def modTwoRepresentedAlgebraEquiv :
+    (representation (standardPair ℤ (ZMod 2))).range ≃ₐ[ℤ] Matrix (Fin 2) (Fin 2) (ZMod 2) :=
+  have hker : Module.annihilator ℤ (LinearMap.range (standardPair ℤ (ZMod 2)).P) =
+      RingHom.ker (Int.castRingHom (ZMod 2)).toIntAlgHom := by
+    ext r
+    rw [Module.mem_annihilator, RingHom.mem_ker]
+    constructor
+    · intro h
+      have := congrArg
+        (fun x : LinearMap.range (standardPair ℤ (ZMod 2)).P => (x : ZMod 2 × ZMod 2).1)
+        (h ⟨((1 : ZMod 2), (0 : ZMod 2)), ⟨((1 : ZMod 2), (0 : ZMod 2)), rfl⟩⟩)
+      simpa using this
+    · rintro h ⟨x, ⟨⟨a, b⟩, rfl⟩⟩
+      have hr : (r : ZMod 2) = 0 := by simpa using h
+      refine Subtype.ext ?_
+      show r • ((standardPair ℤ (ZMod 2)).P (a, b)) = 0
+      rw [(standardPair_apply ℤ (ZMod 2) a b).1, Prod.smul_mk, smul_zero, zsmul_eq_mul, hr,
+        zero_mul]
+      rfl
+  (representedAlgebraEquiv (standardPair ℤ (ZMod 2))).trans
+    ((Ideal.quotientEquivAlgOfEq ℤ hker).trans
+      (Ideal.quotientKerAlgEquivOfSurjective (f := (Int.castRingHom (ZMod 2)).toIntAlgHom)
+        ZMod.intCast_surjective)).mapMatrix
+
 end ProjectorExchange

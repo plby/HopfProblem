@@ -12359,3 +12359,21 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.representation_range
 #check @ProjectorExchange.representation_coordinates
 #print axioms ProjectorExchange.representation_coordinates
+#check @ProjectorExchange.representation_kernel
+#print axioms ProjectorExchange.representation_kernel
+#check @ProjectorExchange.representedAlgebraEquiv
+#print axioms ProjectorExchange.representedAlgebraEquiv
+#check @ProjectorExchange.representedAlgebraEquiv_apply
+#print axioms ProjectorExchange.representedAlgebraEquiv_apply
+#check @ProjectorExchange.annihilator_eq
+#print axioms ProjectorExchange.annihilator_eq
+#check @ProjectorExchange.representation_injective_iff
+#print axioms ProjectorExchange.representation_injective_iff
+#check @ProjectorExchange.modTwoRepresentedAlgebraEquiv
+#print axioms ProjectorExchange.modTwoRepresentedAlgebraEquiv
+#check @ProjectorExchange.entryReduction
+#print axioms ProjectorExchange.entryReduction
+#check @ProjectorExchange.entryReduction_surjective
+#print axioms ProjectorExchange.entryReduction_surjective
+#check @ProjectorExchange.ker_representation_eq
+#print axioms ProjectorExchange.ker_representation_eq

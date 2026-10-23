@@ -314,3 +314,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N07 matched (whitespace normalised)
 - axioms (outputs and helpers): 3 names; 0 none, 3 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B08 (N08) — `Lib/Algebra/ProjectorExchange/UniversalAlgebra.lean`
+
+- commit: B08 commit (`feat(Lib): kernel and image of the matrix representation of a pair`)
+- outputs (6): `representation_kernel`, `representedAlgebraEquiv`, `representedAlgebraEquiv_apply`, `annihilator_eq`, `representation_injective_iff`, `modTwoRepresentedAlgebraEquiv`
+- helpers (public, mathematics-only Lean details): `entryReduction`, `entryReduction_surjective`, `ker_representation_eq`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.UniversalAlgebra` — exit 0, `Build completed successfully (1876 jobs).`
+- signatures: ledger §2 records of N08 matched (whitespace normalised)
+- axioms (outputs and helpers): 9 names; 0 none, 9 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
