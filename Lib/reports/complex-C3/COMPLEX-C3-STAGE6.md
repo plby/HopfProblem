@@ -1621,3 +1621,140 @@ In particular `[DiscreteTopology Λ]` and `[IsZLattice ℝ Λ]` disappear from t
 **Stage 1–3 obstruction if the unrestricted constructor is intended:** take T=G=ℤ, B=ℂ, V=ℝ and Λ=0, with project the identity and the trivial translation subgroup. Fix irrational α; let n act by `(z,x) ↦ (exp(2πiαn) z, x+n)`. This is a constant affine action, free and properly discontinuous on the total space, and its action on B is faithful, so the exact-kernel conditions hold. At b=1 the residual stabilizer is trivial, hence the residual fibre is ℝ. The actual fibre in the total quotient is an irrational winding subgroup of a two-torus with its subspace topology: it is dense, proper, and not locally compact. It therefore is not homeomorphic to ℝ. This mathematical counterexample is recorded as an obstruction, not as a Lean-certified countermodel. Restoring the full-lattice assumptions belongs to Stage 5 (and the general statement to Stage 1–3 if retained).
 
 No production file or partial public declaration is written for N06. No supplier is changed or consumed by a proof at this boundary. Continue at N07 and every other boundary independent of the returns.
+
+
+## C3-N07 — RETURN: primitive corner sectors in the source correspondence
+
+**Stages 1–3 source-decomposition return, C3-N07**, before `triangleCompactAtlas` and `triangleSphereCoordinate`. This is not a claim that the frozen theorem is false. P010 begins with a geodesic triangle of angles π/m, π/n, 0, and invokes the m-th and n-th power coordinates to straighten its corners. The actual input `ReflectedTriangle` instead supplies anti-Möbius involutions, their product orders, a topological closed-disc chamber, and orbit tiling conditions. There is no corner-angle or local-sector field.
+
+The missing bridge is: from these exact fields, prove that near `p₁` the chamber is a *primitive* sector of angle π/m in a Möbius coordinate centered at `p₁`, and similarly near `p₂` with π/n, with the adjoining reflection loci mapping to the bounding rays. This is needed before applying P009 to the power coordinate. Product order alone is insufficient: reflections bounding angle 2π/5 have product of order 5, but taking the fifth power does not straighten that sector to a half-disc. The orbit non-overlap conditions should rule out nonprimitive sectors; that implication and the selection of the chamber side need a mathematical proof from the recorded fields. P010 assumes the resulting angle data at its start and does not supply this bridge.
+
+The binding Stage-6 rule in `lean-protocol.md` says: “When Lean reveals a genuinely missing mathematical step, stop. Add that step first to the textbook proof, place it in the correspondence table, and only then formalize it.” The frozen textbook/ledger cannot be edited by this seat. Return this specific bridge to Stages 1–3, followed by Stage-5 correspondence review; no extra geometric hypothesis or alternate triangle representation has been introduced here. The existing conformal-extension suppliers remain available and are not claimed missing.
+
+The two preliminary local-curve lemmas were proved separately: `centeredCurveChart_exists` by translating and restricting a preferred chart, and `curveMeromorphicOrder_chart` by a holomorphic transition with nonzero derivative. The scratch prefix compiles with exit 0; both axiom probes are exactly `[propext, Classical.choice, Quot.sound]`. These are **not a completed N07 boundary** and have not been registered as production declarations. The green prefix is retained below for recovery from this branch alone; scratch originals are `N07Prefix.lean` and `N07Prefix.log` in the seat scratch directory.
+
+<details>
+<summary>Checked local-curve prefix; not a production boundary</summary>
+
+```lean
+import Lib.Geometry.Complex.PeriodBasics
+import Lib.Analysis.Complex.RiemannMapping.Existence
+import Lib.Analysis.Complex.RiemannMapping.ConformalExtension
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace ComplexGeometry
+universe uX uY
+abbrev complexCharts : ChartedSpace ℂ ℂ := inferInstance
+section
+variable {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+structure CenteredCurveChart (x : X) where
+  chart : OpenPartialHomeomorph X ℂ
+  mem_source : x ∈ chart.source
+  center : chart x = 0
+  radius : ℝ
+  positive : 0 < radius
+  target : chart.target = Metric.ball 0 radius
+  holomorphic : HolOn a.charts complexCharts chart chart.source
+  inverse_holomorphic : HolOn complexCharts a.charts chart.symm chart.target
+def curveLocalFunction (f : X → ℂ) (x : X) : ℂ → ℂ :=
+  let := a.charts
+  f ∘ (chartAt ℂ x).symm
+def curveMeromorphicOrder (f : X → ℂ) (x : X) : WithTop ℤ :=
+  let := a.charts
+  meromorphicOrderAt (curveLocalFunction a f x) (chartAt ℂ x x)
+def CurveMeromorphic (f : X → ℂ) : Prop :=
+  let := a.charts
+  ∀ x, MeromorphicNFAt (curveLocalFunction a f x) (chartAt ℂ x x)
+def curveMultiplicity {Y : Type uY} [TopologicalSpace Y] (b : Atlas ℂ Y)
+    (f : X → Y) (x : X) : ℕ∞ :=
+  let := a.charts
+  letI := b.charts
+  analyticOrderAt (fun z => chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)) -
+    chartAt ℂ (f x) (f x)) (chartAt ℂ x x)
+theorem centeredCurveChart_exists (x : X) : Nonempty (CenteredCurveChart a x) := by
+  let := a.charts
+  let := a.manifold
+  let e := chartAt ℂ x
+  let c := e.trans (Homeomorph.addRight (-(e x))).toOpenPartialHomeomorph
+  have hx : x ∈ c.source := ⟨mem_chart_source ℂ x, trivial⟩
+  have hc : c x = 0 := add_neg_cancel _
+  have h0 : (0 : ℂ) ∈ c.target := hc ▸ c.map_source hx
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 c.open_target 0 h0
+  let d := (c.symm.restrOpen (Metric.ball 0 r) Metric.isOpen_ball).symm
+  have hm := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 𝓘(ℂ, ℂ)) x
+  refine ⟨{ chart := d
+            mem_source := ?_
+            center := hc
+            radius := r
+            positive := hr
+            target := ?_
+            holomorphic := ?_
+            inverse_holomorphic := ?_ }⟩
+  · exact ⟨hx, hc ▸ Metric.mem_ball_self hr⟩
+  · exact Set.inter_eq_right.mpr hball
+  · change ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun p => e p + -(e x)) _
+    exact (contDiff_id.add contDiff_const).contMDiff.comp_contMDiffOn
+      ((contMDiffOn_of_mem_maximalAtlas hm).mono fun p hp => hp.1.1)
+  · change ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun z => e.symm (z + -(-(e x)))) _
+    exact (contMDiffOn_symm_of_mem_maximalAtlas hm).comp
+      (contDiff_id.add contDiff_const).contMDiff.contMDiffOn fun z hz => hz.1.2
+
+theorem curveMeromorphicOrder_chart (f : X → ℂ) (hf : CurveMeromorphic a f)
+    (x : X) (c : CenteredCurveChart a x) :
+    curveMeromorphicOrder a f x = meromorphicOrderAt (f ∘ c.chart.symm) 0 := by
+  let := a.charts
+  let := a.manifold
+  let e := chartAt ℂ x
+  let t := c.chart.symm.trans e
+  have hx : x ∈ e.source := mem_chart_source ℂ x
+  have h0 : (0 : ℂ) ∈ c.chart.target := c.center ▸ c.chart.map_source c.mem_source
+  have hs : c.chart.symm 0 = x := by
+    rw [← c.center, c.chart.left_inv c.mem_source]
+  have ht : (0 : ℂ) ∈ t.source := ⟨h0, by
+    change c.chart.symm 0 ∈ e.source
+    rw [hs]
+    exact hx⟩
+  have ht0 : t 0 = e x := congrArg e hs
+  have hm := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 𝓘(ℂ, ℂ)) x
+  have hhol : ContDiffOn ℂ 1 t t.source := by
+    apply contMDiffOn_iff_contDiffOn.mp
+    exact (contMDiffOn_of_mem_maximalAtlas hm).comp
+      ((c.inverse_holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).mono
+        fun z hz => hz.1) fun z hz => hz.2
+  have hinv : ContDiffOn ℂ 1 t.symm t.target := by
+    apply contMDiffOn_iff_contDiffOn.mp
+    exact (c.holomorphic : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).comp
+      ((contMDiffOn_symm_of_mem_maximalAtlas hm).mono fun z hz => hz.1)
+      fun z hz => hz.2
+  have hta : AnalyticAt ℂ t 0 :=
+    (hhol.differentiableOn one_ne_zero).analyticAt (t.open_source.mem_nhds ht)
+  have hts : DifferentiableAt ℂ t.symm (t 0) :=
+    ((hinv.differentiableOn one_ne_zero) _ (t.map_source ht)).differentiableAt
+      (t.open_target.mem_nhds (t.map_source ht))
+  have hprod : deriv t.symm (t 0) * deriv t 0 = 1 := by
+    have hid := hts.hasDerivAt.comp 0 hta.differentiableAt.hasDerivAt
+    have heq : t.symm ∘ t =ᶠ[𝓝 (0 : ℂ)] id := by
+      filter_upwards [t.open_source.mem_nhds ht] with z hz
+      exact t.left_inv hz
+    exact (hid.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_id 0)
+  have hd : deriv t 0 ≠ 0 := by
+    intro h
+    simpa [h] using hprod
+  have hcomp : (curveLocalFunction a f x) ∘ t =ᶠ[𝓝 (0 : ℂ)] f ∘ c.chart.symm := by
+    filter_upwards [t.open_source.mem_nhds ht] with z hz
+    exact congrArg f (e.left_inv hz.2)
+  have hord := meromorphicOrderAt_comp_of_deriv_ne_zero
+    (f := curveLocalFunction a f x) hta hd
+  rw [ht0] at hord
+  exact hord.symm.trans (meromorphicOrderAt_congr (hcomp.filter_mono nhdsWithin_le_nhds))
+end
+end ComplexGeometry
+end
+#print axioms ComplexGeometry.centeredCurveChart_exists
+#print axioms ComplexGeometry.curveMeromorphicOrder_chart
+```
+
+</details>
