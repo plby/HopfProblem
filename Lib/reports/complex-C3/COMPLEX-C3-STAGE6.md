@@ -3838,8 +3838,7 @@ No return or registered hypothesis. Prior checkpoint: `a9e3e0c6`.
 
 ## C3-N07 — marked triangle quotient
 
-Commit: the boundary commit adding `TriangleQuotient.lean`; its hash is recorded
-in the following receipt update. Model: GPT-6 Codex; effort: xhigh.
+Commit: `dee35a33`. Model: GPT-6 Codex; effort: xhigh.
 
 All 27 frozen outputs are implemented in the recorded legacy namespace and
 visibility context. The closed-chamber Riemann map extends through the primitive

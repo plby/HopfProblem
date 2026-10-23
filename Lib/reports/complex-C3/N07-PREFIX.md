@@ -1,6 +1,6 @@
 # Checked triangle quotient proof prefix
 
-C3-N07 is now complete in `TriangleQuotient.lean`. This is the historical
+C3-N07 is complete at `dee35a33` in `TriangleQuotient.lean`. This is the historical
 208-declaration checkpoint preceding its final uniqueness proof. C3-N49 is
 complete at `8655965f`. No mathematical or interface return was needed.
 

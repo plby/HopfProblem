@@ -36,7 +36,7 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N49: `8655965f`, 48 outputs. Focused build: `Build completed successfully (8718 jobs).` All 48 types match the amended consumer; all axioms permitted. The two primitive finite-corner sectors are proved.
 
-- C3-N07: boundary commit adding `TriangleQuotient.lean` (hash recorded immediately afterward), 27 outputs. Focused build: `Build completed successfully (8730 jobs).` All 27 public types match; all 213 declaration axiom sets are permitted.
+- C3-N07: `dee35a33`, 27 outputs. Focused build: `Build completed successfully (8730 jobs).` All 27 public types match; all 213 declaration axiom sets are permitted.
 
 ## In progress
 
