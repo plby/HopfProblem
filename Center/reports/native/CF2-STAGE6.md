@@ -157,6 +157,12 @@ owner.
     `collapseBaseEdge_eq`, `collapseGraph_vertices_ne`, `collapseGraph_isFiniteGraph`
     (`CollapseEdges.lean`); N10 `collapseGraphCollapse_vertex` (`MixedCollapse.lean`); the Lib
     predicate `IsFiniteGraph` (N06). They become `Unused/` candidates once the amendment lands.
+- **F5 (duplicates of Lib/Mathlib lemmas), one commit per file.**
+  - `MixedCollapse.lean`: the local `torusMatrixMap_add` is deleted in favour of
+    `PeriodTorusHigherHomology.torusMatrixMap_add` (`Torus.lean`); the alias
+    `singularHomologyMap_torusMatrixMap_coordinateH1` is deleted, its rewrite sites use
+    `singularHomologyMap_one` followed by `PeriodTorusHigherHomology.coordinateH1_matrix_natural`
+    (the original is stated with `inducedHomology`).
 
 ## Final state
 

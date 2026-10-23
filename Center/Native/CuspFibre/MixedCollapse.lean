@@ -108,21 +108,6 @@ theorem productF_eq_addition :
   fin_cases i <;> simp [productF_apply, baseIncl, angularIncl,
     _root_.PeriodTorusHigherHomologyPontryagin.additionMap]
 
-theorem torusMatrixMap_add {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ)
-    (x y : _root_.PeriodTorusHigherHomology.ProductTorus n) :
-    _root_.PeriodTorusHigherHomology.torusMatrixMap A (x + y) =
-      _root_.PeriodTorusHigherHomology.torusMatrixMap A x +
-        _root_.PeriodTorusHigherHomology.torusMatrixMap A y := by
-  ext i
-  simp [Finset.sum_add_distrib, smul_add]
-
-theorem singularHomologyMap_torusMatrixMap_coordinateH1 {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℤ)
-    (v : Fin n → ℤ) :
-    singularHomologyMap (_root_.PeriodTorusHigherHomology.torusMatrixMap A) 1
-        (_root_.PeriodTorusHigherHomology.coordinateH1 n v) =
-      _root_.PeriodTorusHigherHomology.coordinateH1 m (A *ᵥ v) :=
-  _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural A v
-
 /-- The cross product `β × v` is the Pontryagin product of the base and angular period classes. -/
 theorem productF_crossProduct (β v : L) :
     Hmap (productF : C(TB × Tf,F)) 2
@@ -143,8 +128,8 @@ theorem productF_crossProduct (β v : L) :
   change _root_.SingularHomology.crossProductHomology F F 1
     (singularHomologyMap baseIncl 1 (_root_.PeriodTorusHigherHomology.coordinateH1 2 β))
     (singularHomologyMap angularIncl 1 (_root_.PeriodTorusHigherHomology.coordinateH1 2 v)) = _
-  rw [← torusMatrixMap_baseMatrix, ← torusMatrixMap_angularMatrix,
-    singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
+  rw [← torusMatrixMap_baseMatrix, ← torusMatrixMap_angularMatrix, singularHomologyMap_one,
+    _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural, _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural]
 
 /-- The Pontryagin product of two period classes, in exterior coordinates: the minors of the pair
 for the pair of coordinate indices `(0, 2)`. -/
@@ -166,9 +151,9 @@ theorem coordinates_product11 (a b : Fin 4 → ℤ) :
       (_root_.PeriodTorusHigherHomology.coordinateH1 4 (Pi.single 0 1))
       (_root_.PeriodTorusHigherHomology.coordinateH1 4 (Pi.single 2 1))) = _ at hbasis
   conv_lhs => rw [← ha, ← hb]
-  rw [← singularHomologyMap_torusMatrixMap_coordinateH1,
-    ← singularHomologyMap_torusMatrixMap_coordinateH1,
-    ← _root_.PeriodTorusHigherHomologyPontryagin.product_natural _ (torusMatrixMap_add M),
+  rw [← _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural, ← _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural, ← singularHomologyMap_one,
+    ← _root_.PeriodTorusHigherHomologyPontryagin.product_natural _
+      (_root_.PeriodTorusHigherHomology.torusMatrixMap_add M),
     _root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates_matrix]
   rw [hbasis]
 
@@ -268,8 +253,8 @@ theorem baseIncl_topClass_coordinates :
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 0 1))
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 1 1)))) = _
   rw [_root_.PeriodTorusHigherHomologyPontryagin.product_natural baseIncl
-    (by rw [← torusMatrixMap_baseMatrix]; exact torusMatrixMap_add _), ← torusMatrixMap_baseMatrix,
-    singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
+    (by rw [← torusMatrixMap_baseMatrix]; exact _root_.PeriodTorusHigherHomology.torusMatrixMap_add _),
+    ← torusMatrixMap_baseMatrix, singularHomologyMap_one, _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural, _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural]
   have h := coordinates_product11_basis 0
   have e0 : baseMatrix *ᵥ Pi.single 0 1 = (Pi.single 0 1 : Fin 4 → ℤ) := by
     funext i; fin_cases i <;> simp [baseMatrix]
@@ -289,8 +274,8 @@ theorem angularIncl_topClass_coordinates :
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 0 1))
       (_root_.PeriodTorusHigherHomology.coordinateH1 2 (Pi.single 1 1)))) = _
   rw [_root_.PeriodTorusHigherHomologyPontryagin.product_natural angularIncl
-    (by rw [← torusMatrixMap_angularMatrix]; exact torusMatrixMap_add _), ← torusMatrixMap_angularMatrix,
-    singularHomologyMap_torusMatrixMap_coordinateH1, singularHomologyMap_torusMatrixMap_coordinateH1]
+    (by rw [← torusMatrixMap_angularMatrix]; exact _root_.PeriodTorusHigherHomology.torusMatrixMap_add _),
+    ← torusMatrixMap_angularMatrix, singularHomologyMap_one, _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural, _root_.PeriodTorusHigherHomology.coordinateH1_matrix_natural]
   have h := coordinates_product11_basis 5
   have e0 : angularMatrix *ᵥ Pi.single 0 1 = (Pi.single 2 1 : Fin 4 → ℤ) := by
     funext i; fin_cases i <;> simp [angularMatrix]
