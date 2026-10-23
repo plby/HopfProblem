@@ -170,18 +170,6 @@ private theorem hpull_cup [ModelHypotheses] (p q : ℕ) (a : Hco W p) (b : Hco W
       coefficientCup ULift.ringEquiv (TopCat.of F) p q (Hpull collapse p a) (Hpull collapse q b) :=
   coefficientPullback_cup ULift.ringEquiv (TopCat.ofHom collapse) p q a b
 
-/-- The normalized cup product of normalized integral classes. -/
-private theorem coefficientCup_normalization (X : TopCat.{0}) (p q : ℕ) (x : Coh X p) (y : Coh X q) :
-    coefficientCup ULift.ringEquiv X p q ((coefficientNormalization X p).symm x)
-      ((coefficientNormalization X q).symm y) =
-      (coefficientNormalization X (p+q)).symm (cup X p q x y) := by
-  unfold coefficientCup
-  rw [show coefficientEquiv ULift.ringEquiv X p ((coefficientNormalization X p).symm x) = x from
-      (coefficientNormalization X p).apply_symm_apply x,
-    show coefficientEquiv ULift.ringEquiv X q ((coefficientNormalization X q).symm y) = y from
-      (coefficientNormalization X q).apply_symm_apply y]
-  rfl
-
 private theorem hpull_A [ModelHypotheses] : Hpull collapse 1 baseCohomologyA =
     (coefficientNormalization (TopCat.of F) 1).symm (orderedCup 4 1 ![![1,0,0,0]]) := by
   rw [baseCohomologyA_pullback, characterClass_eq_orderedCup]

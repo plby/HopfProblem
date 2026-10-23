@@ -91,27 +91,13 @@ theorem baseProjection_collapse [ModelHypotheses] (x : F) : baseProjection (coll
 
 /-! ### Cohomology in degree one -/
 
-/-- Pullback in cohomology is contravariantly functorial. -/
-private theorem hpull_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X,Y)) (g : C(Y,Z)) (n : ℕ) :
-    Hpull (g.comp f) n = (Hpull f n).comp (Hpull g n) := by
-  unfold Hpull
-  rw [AlgebraicTopology.SingularCochains.pullback_comp, HomologicalComplex.homologyMap_comp]
-  rfl
-
-/-- The pullback commutes with the normalization of the coefficients. -/
+/-- The pullback commutes with the normalization of the coefficients: `Hpull f r` is the lifted
+pullback along `f`. -/
 private theorem hpull_normalization {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X,Y)) (r : ℕ) (a : Coh (TopCat.of Y) r) :
     Hpull f r ((coefficientNormalization (TopCat.of Y) r).symm a) =
-      (coefficientNormalization (TopCat.of X) r).symm (pullback (TopCat.ofHom f) r a) := by
-  apply (coefficientNormalization (TopCat.of X) r).injective
-  rw [LinearEquiv.apply_symm_apply]
-  have := coefficientEquiv_pullback ULift.ringEquiv (TopCat.ofHom f) r
-    ((coefficientNormalization (TopCat.of Y) r).symm a)
-  rw [show coefficientEquiv ULift.ringEquiv (TopCat.of Y) r
-      ((coefficientNormalization (TopCat.of Y) r).symm a) = a from
-    (coefficientNormalization (TopCat.of Y) r).apply_symm_apply a] at this
-  exact this
+      (coefficientNormalization (TopCat.of X) r).symm (pullback (TopCat.ofHom f) r a) :=
+  coefficientNormalization_liftedPullback (TopCat.ofHom f) r a
 
 /-- The projection of the nearby torus onto the base coordinates. -/
 private def baseMatrixT : Matrix (Fin 2) (Fin 4) ℤ := !![1,0,0,0;0,1,0,0]
@@ -129,7 +115,7 @@ private theorem collapse_pullback_base [ModelHypotheses] (v : Fin 2 → ℤ) :
     Hpull collapse 1 (Hpull baseProjection 1
       ((coefficientNormalization (TopCat.of TB) 1).symm (characterClass 2 v))) =
       (coefficientNormalization (TopCat.of F) 1).symm (characterClass 4 (baseMatrixT.transpose *ᵥ v)) := by
-  rw [← AddMonoidHom.comp_apply, ← hpull_comp, baseProjection_comp_collapse, hpull_normalization]
+  rw [← AddMonoidHom.comp_apply, ← Hpull_comp, baseProjection_comp_collapse, hpull_normalization]
   congr 1
   exact characterClass_natural baseMatrixT v
 
@@ -154,7 +140,7 @@ theorem baseCohomology_basis [ModelHypotheses] :
   have hsp : sB.comp pB = LinearMap.id := by
     ext a
     show (Hpull baseSection 1) (Hpull baseProjection 1 a) = a
-    rw [← AddMonoidHom.comp_apply, ← hpull_comp, baseProjection_comp_baseSection]
+    rw [← AddMonoidHom.comp_apply, ← Hpull_comp, baseProjection_comp_baseSection]
     unfold Hpull
     rw [AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
     rfl
