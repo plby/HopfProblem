@@ -45,16 +45,24 @@ One commit per finding; scratch under `/home/goblin/.claude/jobs/06995e68/tmp/fi
 
 | Finding | Status | Commit | Notes |
 |---|---|---|---|
-| F2 — duplicate `baseMatrix`/`angularMatrix` in MixedCollapse.lean | done | (this commit) | deleted; import `Lib.Geometry.Toric.A2.HomologySurjectivity` |
-| F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | done | (this commit) | receipt only; frozen statement kept; feeders kept |
-| F5 — duplicates of Lib/Mathlib lemmas | in progress | MixedCollapse done (this commit) | one commit per file; next CollapseSeparation `pair_discrete`, then the SimplexGenerator copies (→ Relative/Support.lean), contractibility instances, `singularHomologyMap_comp_apply'` (→ HomotopyInvariance, last: full rebuild), `baseLinear` and `torusLocal_of_lift` with F6 |
-| F4 — N05 over the landed ℙ¹ | pending | — | `abbrev`/one-line theorems; names and statements stay |
+| F2 — duplicate `baseMatrix`/`angularMatrix` in MixedCollapse.lean | done | `6af43fb8` | deleted; import `Lib.Geometry.Toric.A2.HomologySurjectivity` |
+| F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | done | `b0d4c45c` | receipt only; frozen statement kept; feeders kept |
+| F5 — duplicates of Lib/Mathlib lemmas | partly done | `6b0eddb7` (MixedCollapse: `torusMatrixMap_add`, the `coordinateH1_matrix_natural` alias) | remaining, one commit per file: CollapseSeparation `pair_discrete` (→ `inferInstance` via Mathlib `Finite.instDiscreteTopology`); the two SimplexGenerator copies in ProjectiveLineCylinder (plan: move `SimplexGenerator.relativeHomologyClass_congr` and `pairConnecting_relativeHomologyClass` to `Relative/Support.lean`, which must gain `public import Lib.AlgebraicTopology.SingularHomology.CircleProduct` for `connectingMap_cycleClass`; consumers: SimplexGenerator 5, OrientedPolygon 2, PolygonClass 3, PLC 6); contractibility instances (no Mathlib instance for `unitInterval` or for Pi types; plan: one `ContractibleSpace unitInterval` and one `ContractibleSpace (ι → unitInterval)` in HomotopyInvariance.lean, delete PLC's, OrientedPolygon's and RelativeCup's `unitInterval_contractibleSpace`); `singularHomologyMap_comp_apply'` → HomotopyInvariance.lean beside `singularHomologyMap_comp` (deep edit: full Lib rebuild, do last); `baseLinear` from `hexLin`/`hexLinInv` and `torusLocal_of_lift` → OrientedPolygon together with F6 |
+| F4 — N05 over the landed ℙ¹ | pending | — | plan: PLC imports `Lib.Geometry.Toric.A2.ProjectiveLineHomology` directly (no cycle; names of the 44 certified inputs unchanged); recorded defs become `abbrev`/one-liners, duplicated proof text deleted |
 | F6 — FREE declarations in CHARGED files → Lib | pending | — | targets as the review names |
 | F7 — unrecorded public surface: `private` or receipt table | pending | — | grep across this worktree and the S3 worktree |
 | F10 — `TotallyDisconnectedSpace ↥poles` instance | pending | — | |
 | F12 — vacuous `∃ h` over Props | pending | — | |
 | F13 — `squareBoundary` name clash | pending | — | check whether recorded |
 | F8/F9/F11 — receipt notes | pending | — | |
+
+Stopped 2026-10-23 on the owner's instruction after `6b0eddb7`; no uncommitted edits. Builds at the
+stop: `lake.sh build Center.Native.CuspFibre.IntegralSpecialization` green (9235 jobs). The full
+Finish checks (`lake.sh build Center`, closure line, `#print axioms` of the 122 outputs) were not
+re-run after the three fix commits; the changes are confined to `MixedCollapse.lean` (plus the two
+report files), whose only importers are `CollapseFormula.lean` and `IntegralSpecialization.lean`,
+both rebuilt green. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/` (`lk.sh`,
+`probe1.lean`, `probe2.lean`).
 
 ## Tooling (scratch, not committed)
 
