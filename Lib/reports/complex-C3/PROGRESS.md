@@ -38,17 +38,15 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N07: `dee35a33`, 27 outputs. Focused build: `Build completed successfully (8730 jobs).` All 27 public types match; all 213 declaration axiom sets are permitted.
 
+- C3-N08: boundary commit containing this entry, 37 outputs. Focused build: `Build completed successfully (8731 jobs).` All 37 frozen types match; all 95 declaration axiom sets are permitted. Completed covering, atlas, regular fibres, and unique based lift.
+
 ## In progress
 
-N03, N06, N49, and N07 are complete against the amended ledger. Seventeen
-boundaries are now complete. N49 and N07 have complete production proofs;
-their prefix reports are historical checkpoints. No new return is established.
+N03, N06, N49, N07, and N08 are complete against the amended ledger.
+Eighteen boundaries are complete. All prefix reports are historical checkpoints;
+the production files contain the complete proofs. No new return is established.
 
-N08 is in progress. `N08-PREFIX.md` preserves 65 checked declarations, including
-35 of 37 frozen outputs. The regular-fibre bijection and distinct-branch theorem
-now match the exact frozen context. Analytic local roots and holomorphic
-inverses are checked. All 65 axiom sets are permitted. Uniform branch families,
-the covering/atlas, and the global based lift remain. No new return.
+Next is N09. Its record has been read; implementation has not started.
 
 The comprehensive standard, chain, and audit builds previously passed with
 N49 registered (9929 / 9645 / 9889 jobs); a refresh is due before the final
@@ -57,7 +55,7 @@ zero for Shared.Proof.LCP and Hopf. The final PeriodPlane target is not built ye
 
 ## Next
 
-C3-N08 and the remaining boundaries in ledger order, skipping the
+C3-N09 and the remaining boundaries in ledger order, skipping the
 thirteen previously completed nodes above. Check every definition's explicit binders.
 
 ## Blocked

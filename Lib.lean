@@ -870,6 +870,7 @@ import Lib.Geometry.Complex.FlatSections
 import Lib.Geometry.Complex.FibreQuotient
 import Lib.Analysis.Complex.RiemannMapping.TriangleGeometry
 import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Lib.Geometry.Complex.Surface.BranchedCover
 
 /-!
 # Reusable V10 Section 6 library

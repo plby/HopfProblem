@@ -3939,3 +3939,77 @@ Source SHA-256: `bf478a0e7042970dfdefcb7313089f7ad956da8b1bbfb9a9e60639023434bef
 
 The unbranched covering/atlas and global based lift remain. No new return or
 registered hypothesis; N08 is not registered as a completed module.
+
+## C3-N08 — completed pullback covering, 2026-10-24
+
+Commit: the boundary commit containing this section; hash resolved in the next report update.
+Model: GPT-6 (Codex), effort xhigh.
+
+`Lib/Geometry/Complex/Surface/BranchedCover.lean` implements the exact germ
+completion. Its projection is a surjective covering and the completion is
+Hausdorff. Its complex atlas makes projection and evaluation holomorphic.
+Evaluation identifies each regular germ fibre with the original fibre, while
+keeping distinct ramified branches separate. Covering-space lifting gives the
+unique holomorphic lift with a prescribed regular initial value.
+
+P011–P011a are implemented by a common analytic logarithm of the unit factor,
+power roots for all sheet exponents on one disc, their classification by roots
+of unity, and the generated topology of represented lift germs. The proof does
+not assume finite degree. The atlas uses the previously certified current-HEAD
+`ComplexManifold.coverAtlas` and `ComplexManifold.coverAtlas_isManifold` types
+in the Actual supplier signatures section; their supplier files are unchanged.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Surface.BranchedCover` →
+`Build completed successfully (8731 jobs).`
+Importing signature probe: `N08 type comparison: 37 match; 0 mismatches`.
+Axiom probe: all 95 declarations checked; 95 axiom sets, zero outside
+`[propext, Classical.choice, Quot.sound]`.
+The frozen definition binders and later included hypotheses were checked
+against the consumer. No new registered hypothesis, return, or supplier edit.
+Module registration and 37 audit probes were appended to `Lib.lean` and
+`Lib/AxiomAudit.lean` respectively. `N08-PREFIX.md` is historical.
+
+Exact public outputs:
+
+```text
+ComplexGeometry.BranchDisc
+ComplexGeometry.CurveBranchedCover
+ComplexGeometry.LiftGerm
+ComplexGeometry.CompletedPullback
+ComplexGeometry.completedPullbackProjection
+ComplexGeometry.completedPullbackEvaluation
+ComplexGeometry.completedPullbackTopology
+ComplexGeometry.completedPullbackEvaluation_germ
+ComplexGeometry.BranchDisc.mk
+ComplexGeometry.BranchDisc.target
+ComplexGeometry.BranchDisc.Index
+ComplexGeometry.BranchDisc.sheet
+ComplexGeometry.BranchDisc.exponent
+ComplexGeometry.BranchDisc.positive
+ComplexGeometry.BranchDisc.radius
+ComplexGeometry.BranchDisc.radius_positive
+ComplexGeometry.BranchDisc.radius_power
+ComplexGeometry.BranchDisc.sheet_target
+ComplexGeometry.BranchDisc.disjoint
+ComplexGeometry.BranchDisc.covered
+ComplexGeometry.BranchDisc.mapsTo
+ComplexGeometry.BranchDisc.holomorphic
+ComplexGeometry.BranchDisc.inverse_holomorphic
+ComplexGeometry.BranchDisc.power
+ComplexGeometry.CurveBranchedCover.mk
+ComplexGeometry.CurveBranchedCover.map
+ComplexGeometry.CurveBranchedCover.holomorphic
+ComplexGeometry.CurveBranchedCover.surjective
+ComplexGeometry.CurveBranchedCover.branchValues
+ComplexGeometry.CurveBranchedCover.closed
+ComplexGeometry.CurveBranchedCover.discrete
+ComplexGeometry.CurveBranchedCover.covering
+ComplexGeometry.CurveBranchedCover.branchDisc
+ComplexGeometry.completedPullback_regular_fibre
+ComplexGeometry.completedPullback_distinct_branches
+ComplexGeometry.completedPullback_unbranched
+ComplexGeometry.branchedCover_unique_based_lift
+```
+
+Next boundary: C3-N09, meromorphic roots. Eighteen of 49 nodes are complete;
+31 remain. No new return is established against the amended ledger.

@@ -1,5 +1,9 @@
 # Checked completed-pullback proof prefix
 
+Historical checkpoint: C3-N08 is now complete in `BranchedCover.lean`.
+The original checkpoint below is retained as implementation history and is
+not the current implementation.
+
 C3-N08 remains unfinished. C3-N07 is complete at `dee35a33`. No mathematical
 or interface return is established for N08.
 

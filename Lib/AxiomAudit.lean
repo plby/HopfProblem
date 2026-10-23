@@ -12890,3 +12890,42 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CenteredCurveChart.holomorphic
 #check @ComplexGeometry.CenteredCurveChart.inverse_holomorphic
 #print axioms ComplexGeometry.CenteredCurveChart.inverse_holomorphic
+
+
+#print axioms ComplexGeometry.BranchDisc
+#print axioms ComplexGeometry.CurveBranchedCover
+#print axioms ComplexGeometry.LiftGerm
+#print axioms ComplexGeometry.CompletedPullback
+#print axioms ComplexGeometry.completedPullbackProjection
+#print axioms ComplexGeometry.completedPullbackEvaluation
+#print axioms ComplexGeometry.completedPullbackTopology
+#print axioms ComplexGeometry.completedPullbackEvaluation_germ
+#print axioms ComplexGeometry.BranchDisc.mk
+#print axioms ComplexGeometry.BranchDisc.target
+#print axioms ComplexGeometry.BranchDisc.Index
+#print axioms ComplexGeometry.BranchDisc.sheet
+#print axioms ComplexGeometry.BranchDisc.exponent
+#print axioms ComplexGeometry.BranchDisc.positive
+#print axioms ComplexGeometry.BranchDisc.radius
+#print axioms ComplexGeometry.BranchDisc.radius_positive
+#print axioms ComplexGeometry.BranchDisc.radius_power
+#print axioms ComplexGeometry.BranchDisc.sheet_target
+#print axioms ComplexGeometry.BranchDisc.disjoint
+#print axioms ComplexGeometry.BranchDisc.covered
+#print axioms ComplexGeometry.BranchDisc.mapsTo
+#print axioms ComplexGeometry.BranchDisc.holomorphic
+#print axioms ComplexGeometry.BranchDisc.inverse_holomorphic
+#print axioms ComplexGeometry.BranchDisc.power
+#print axioms ComplexGeometry.CurveBranchedCover.mk
+#print axioms ComplexGeometry.CurveBranchedCover.map
+#print axioms ComplexGeometry.CurveBranchedCover.holomorphic
+#print axioms ComplexGeometry.CurveBranchedCover.surjective
+#print axioms ComplexGeometry.CurveBranchedCover.branchValues
+#print axioms ComplexGeometry.CurveBranchedCover.closed
+#print axioms ComplexGeometry.CurveBranchedCover.discrete
+#print axioms ComplexGeometry.CurveBranchedCover.covering
+#print axioms ComplexGeometry.CurveBranchedCover.branchDisc
+#print axioms ComplexGeometry.completedPullback_regular_fibre
+#print axioms ComplexGeometry.completedPullback_distinct_branches
+#print axioms ComplexGeometry.completedPullback_unbranched
+#print axioms ComplexGeometry.branchedCover_unique_based_lift
