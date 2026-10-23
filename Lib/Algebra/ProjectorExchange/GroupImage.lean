@@ -43,11 +43,6 @@ def generatorFour : CoreGroup := Monoid.CoprodI.of (i := false) (Multiplicative.
 /-- The inverse of the product of the two generators. -/
 def peripheralWord : CoreGroup := (generatorThree * generatorFour)⁻¹
 
-/-- A power of an element of order dividing `n` is determined by the exponent modulo `n`. -/
-theorem pow_mod_of_pow_eq_one {G : Type u} [Monoid G] {n : ℕ} {g : G} (hg : g ^ n = 1) (m : ℕ) :
-    g ^ (m % n) = g ^ m := by
-  conv_rhs => rw [← Nat.div_add_mod m n, pow_add, pow_mul, hg, one_pow, one_mul]
-
 /-- The homomorphism from the cyclic group of order `n` sending the generator to an element `g`
 with `g ^ n = 1`. -/
 def cyclicHom {G : Type u} [Monoid G] (n : ℕ) [NeZero n] (g : G) (hg : g ^ n = 1) :
@@ -55,7 +50,7 @@ def cyclicHom {G : Type u} [Monoid G] (n : ℕ) [NeZero n] (g : G) (hg : g ^ n =
   toFun x := g ^ (Multiplicative.toAdd x).val
   map_one' := by simp
   map_mul' x y := by
-    simp only [toAdd_mul, ZMod.val_add, pow_mod_of_pow_eq_one hg, pow_add]
+    simp only [toAdd_mul, ZMod.val_add, ← pow_eq_pow_mod _ hg, pow_add]
 
 /-- The cyclic homomorphism sends the generator to `g`. -/
 theorem cyclicHom_generator {G : Type u} [Monoid G] (n : ℕ) [NeZero n] (g : G) (hg : g ^ n = 1)

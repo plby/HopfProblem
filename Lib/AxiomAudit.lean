@@ -12674,8 +12674,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.coreGroupEquivCoprod
 #check @ProjectorExchange.coreGroupEquivCoprod_generators
 #print axioms ProjectorExchange.coreGroupEquivCoprod_generators
-#check @ProjectorExchange.pow_mod_of_pow_eq_one
-#print axioms ProjectorExchange.pow_mod_of_pow_eq_one
 #check @ProjectorExchange.cyclicHom
 #print axioms ProjectorExchange.cyclicHom
 #check @ProjectorExchange.cyclicHom_generator

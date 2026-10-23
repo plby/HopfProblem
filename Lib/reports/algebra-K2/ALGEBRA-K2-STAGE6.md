@@ -737,3 +737,6 @@ amendment candidate of P018a).
   `LinearMap.smul_apply` does not rewrite (tried: `exact?` and `simp` fail; replacing it in the
   five uses breaks them).  Kept as a `private` theorem whose docstring names the Mathlib twin; its
   probe lines in `Lib/AxiomAudit.lean` are removed (a private name cannot be probed from there).
+- GroupImage.lean `pow_mod_of_pow_eq_one` = Mathlib `pow_eq_pow_mod` (reversed): deleted
+  (branch-only helper, replaced by the Mathlib original); `cyclicHom` rewrites with
+  `← pow_eq_pow_mod _ hg`; probe lines removed.
