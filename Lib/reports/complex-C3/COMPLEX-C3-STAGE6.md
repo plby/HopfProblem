@@ -3899,3 +3899,25 @@ registered in `Lib.lean`, and its 27 frozen outputs are appended to
 `TriangleQuotient.lean` is now the complete implementation.
 
 Registration check: `lake.sh build Lib.AxiomAudit` → `Build completed successfully (9590 jobs).`
+
+## C3-N08 — lift-germ topology checkpoint
+
+`N08-PREFIX.md` preserves 48 checked declarations. The recorded `BranchDisc`,
+`CurveBranchedCover`, `LiftGerm`, `CompletedPullback`, projection, evaluation,
+and generated topology are implemented. Evaluation is the value of the
+neighbourhood germ. A fixed local holomorphic lift defines an open basic set,
+and projection identifies that set homeomorphically with its open base domain.
+Projection is continuous, open, and a local homeomorphism; evaluation is
+continuous and lies over the base map.
+
+Source and axiom probe: exit 0; 48 axiom sets, zero outside
+`[propext, Classical.choice, Quot.sound]`. The 33 implemented frozen outputs
+match the unchanged N08 records in
+`/home/goblin/seats/refreeze-complex-C3-C6/scratch/C3_Refreeze_Consumer.log`
+after removal of the probe namespace: `N08Partial type comparison: 33 match;
+0 mismatches`. The amendment-only consumer does not contain N08; that absence
+is not a signature mismatch. Source SHA-256: `6ba0baa04f7724d7aa3bbb18801e3ad71219ffb6942e7946d396be5881b66e55`.
+
+The four later frozen theorem outputs remain, together with their analytic
+local splitting construction and atlas. No new return or registered
+hypothesis. This prefix is not registered as a completed module.
