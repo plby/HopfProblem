@@ -12679,3 +12679,58 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.FlatLinearData.linear
 #check @ComplexGeometry.FlatLinearData.base_holomorphic
 #print axioms ComplexGeometry.FlatLinearData.base_holomorphic
+
+#check @ComplexGeometry.ExactLatticeExtension
+#print axioms ComplexGeometry.ExactLatticeExtension
+#check @ComplexGeometry.extension_lattice_invariant
+#print axioms ComplexGeometry.extension_lattice_invariant
+#check @ComplexGeometry.extensionProjection
+#print axioms ComplexGeometry.extensionProjection
+#check @ComplexGeometry.extensionProjection_mk
+#print axioms ComplexGeometry.extensionProjection_mk
+#check @ComplexGeometry.residualLatticeAction
+#print axioms ComplexGeometry.residualLatticeAction
+#check @ComplexGeometry.residualLatticeAction_apply
+#print axioms ComplexGeometry.residualLatticeAction_apply
+#check @ComplexGeometry.ResidualLatticeFibre
+#print axioms ComplexGeometry.ResidualLatticeFibre
+#check @ComplexGeometry.residualLatticeFibreTopology
+#print axioms ComplexGeometry.residualLatticeFibreTopology
+#check @ComplexGeometry.residualLatticeMk
+#print axioms ComplexGeometry.residualLatticeMk
+#check @ComplexGeometry.ExtensionFibre
+#print axioms ComplexGeometry.ExtensionFibre
+#check @ComplexGeometry.extensionFibreTopology
+#print axioms ComplexGeometry.extensionFibreTopology
+#check @ComplexGeometry.residualLatticeAction_free
+#print axioms ComplexGeometry.residualLatticeAction_free
+#check @ComplexGeometry.extensionFibreHomeomorph
+#print axioms ComplexGeometry.extensionFibreHomeomorph
+#check @ComplexGeometry.extensionFibreHomeomorph_mk
+#print axioms ComplexGeometry.extensionFibreHomeomorph_mk
+#check @ComplexGeometry.residualLatticeAction_holomorphic
+#print axioms ComplexGeometry.residualLatticeAction_holomorphic
+#check @ComplexGeometry.extensionFibre_complex
+#print axioms ComplexGeometry.extensionFibre_complex
+#check @ComplexGeometry.extensionFibre_no_stabilizer
+#print axioms ComplexGeometry.extensionFibre_no_stabilizer
+#check @ComplexGeometry.ExactLatticeExtension.mk
+#print axioms ComplexGeometry.ExactLatticeExtension.mk
+#check @ComplexGeometry.ExactLatticeExtension.project
+#print axioms ComplexGeometry.ExactLatticeExtension.project
+#check @ComplexGeometry.ExactLatticeExtension.surjective
+#print axioms ComplexGeometry.ExactLatticeExtension.surjective
+#check @ComplexGeometry.ExactLatticeExtension.translations
+#print axioms ComplexGeometry.ExactLatticeExtension.translations
+#check @ComplexGeometry.ExactLatticeExtension.injective
+#print axioms ComplexGeometry.ExactLatticeExtension.injective
+#check @ComplexGeometry.ExactLatticeExtension.kernel
+#print axioms ComplexGeometry.ExactLatticeExtension.kernel
+#check @ComplexGeometry.ExactLatticeExtension.base
+#print axioms ComplexGeometry.ExactLatticeExtension.base
+#check @ComplexGeometry.ExactLatticeExtension.base_kernel
+#print axioms ComplexGeometry.ExactLatticeExtension.base_kernel
+#check @ComplexGeometry.ExactLatticeExtension.translation_linear
+#print axioms ComplexGeometry.ExactLatticeExtension.translation_linear
+#check @ComplexGeometry.ExactLatticeExtension.translation_shift
+#print axioms ComplexGeometry.ExactLatticeExtension.translation_shift

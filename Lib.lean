@@ -878,3 +878,5 @@ which still lack a Lean proof are documented as gaps rather than represented by 
 -/
 
 import Lib.Geometry.Complex.FlatSections
+
+import Lib.Geometry.Complex.FibreQuotient

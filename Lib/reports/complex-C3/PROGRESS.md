@@ -30,15 +30,17 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N36: `f97ff1cb`, 46 outputs. Focused build: `Build completed successfully (8717 jobs).` All 46 importing types match; all axioms permitted.
 
-- C3-N03: `N03_BOUNDARY_COMMIT` (the boundary commit containing this entry), 38 outputs. Focused build: `Build completed successfully (8719 jobs).` All 38 public types match; all axioms permitted.
+- C3-N03: `42e91a02`, 38 outputs. Focused build: `Build completed successfully (8719 jobs).` All 38 public types match; all axioms permitted.
+
+- C3-N06: `N06_BOUNDARY_COMMIT` (the boundary commit containing this entry), 27 outputs. Focused build: `Build completed successfully (8748 jobs).` All 27 types match; all axioms permitted.
 
 ## In progress
 
-N03 is complete against the amended ledger. Fourteen boundaries are now complete.
+N03 and N06 are complete against the amended ledger. Fifteen boundaries are now complete.
 
 ## Next
 
-C3-N06, then N49, N07 and the remaining boundaries in ledger order, skipping the
+C3-N49, then N07 and the remaining boundaries in ledger order, skipping the
 thirteen previously completed nodes above. Check every definition's explicit binders.
 
 ## Blocked
