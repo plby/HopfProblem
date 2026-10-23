@@ -126,6 +126,7 @@ import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.AffineDeckComparison
+import Center.Native.Algebra.ExteriorForm
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2133,3 +2134,26 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.nativeSplitOrbitHomeomorph_mk
 #check @Center.Native.Algebra.native_split_gauge_quotient
 #print axioms Center.Native.Algebra.native_split_gauge_quotient
+
+/-! ## `Center.Native.Algebra.ExteriorForm` (marked lattice extensions, B13) -/
+
+#check @Center.Native.Algebra.nativeCohomologyAction
+#print axioms Center.Native.Algebra.nativeCohomologyAction
+#check @Center.Native.Algebra.nativeBivector
+#print axioms Center.Native.Algebra.nativeBivector
+#check @Center.Native.Algebra.nativeVolume
+#print axioms Center.Native.Algebra.nativeVolume
+#check @Center.Native.Algebra.nativeQ0
+#print axioms Center.Native.Algebra.nativeQ0
+#check @Center.Native.Algebra.nativeQLambda
+#print axioms Center.Native.Algebra.nativeQLambda
+#check @Center.Native.Algebra.native_exterior_comparisons
+#print axioms Center.Native.Algebra.native_exterior_comparisons
+#check @Center.Native.Algebra.nativePairIndexEquiv
+#print axioms Center.Native.Algebra.nativePairIndexEquiv
+#check @Center.Native.Algebra.nativePairIndexEquiv_val
+#print axioms Center.Native.Algebra.nativePairIndexEquiv_val
+#check @Center.Native.Algebra.native_bivector_coordinates
+#print axioms Center.Native.Algebra.native_bivector_coordinates
+#check @Center.Native.Algebra.native_exterior_action_coordinates
+#print axioms Center.Native.Algebra.native_exterior_action_coordinates

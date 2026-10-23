@@ -297,4 +297,23 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Center.Native.Algebra.AffineDeckComparison` → `Build completed successfully (8739 jobs).`
 - axioms: 13 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B12 commit (hash recorded in the next boundary's entry).
+- commit: `f7b5af3a`.
+
+### B13 — N46, `Center/Native/Algebra/ExteriorForm.lean`
+
+- header legacy (ordinary `import` of the three recorded modules, `noncomputable section`);
+  registered in `Center.lean`, probes (and the import) in `Center/Proof/AxiomAudit.lean`.
+- `nativeCohomologyAction` is built like `nativeAction` from `cohomologyRep`; `nativePairIndexEquiv`
+  is `ofFinEmbEquiv` of the increasing enumerations of `pairIndex` (bijective by injectivity and
+  `Set.powersetCard.card`). The bivector coordinates and the `wedge2` action come from
+  `finCoordinates_map` (matrix of minors); invariance of the bivector, of the volume
+  (`det = 1`), of `Q₀` and of `Q_Λ` is proved on `a₁, a₂` (integer matrix identities by `decide`)
+  and propagated by `gamma_induction`; `Q_Λ = -6 Q₀⁻¹` from an explicit right inverse over `ℚ`.
+- public helpers (Lean details): `nativeCohomologyAction_apply`, `_toLinearMap`, `nativeQ0_eq`,
+  `gamma_induction`, `pairEmb` (+`_injective`), `pairIndex_injective`, `nativePairIndexEquiv_emb`,
+  `finBasis_pair`, `nativeBivector_eq`, `nativeBivector_fixed`.
+- outputs: the 10 names of ledger §3 B13, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Center.Native.Algebra.ExteriorForm` → `Build completed successfully (8732 jobs).`
+- axioms: 10 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B13 commit (hash recorded in the next boundary's entry).
