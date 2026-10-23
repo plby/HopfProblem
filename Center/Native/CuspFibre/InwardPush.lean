@@ -218,24 +218,15 @@ private theorem liftF_add [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) (z : Fin 2
 /-! ### Straight-line interpolation on the base torus -/
 
 /-- The integral lattice `ℤ² ⊂ ℝ²`. -/
-private abbrev planeLattice : AddSubgroup (Fin 2 → ℝ) :=
-  (Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin 2)))).toAddSubgroup
+private abbrev planeLattice : AddSubgroup (Fin 2 → ℝ) := PeriodTorusHigherHomology.integerLattice 2
 
 private theorem mem_planeLattice (z : Fin 2 → ℝ) :
-    z ∈ planeLattice ↔ ∃ β : L, z = fun i => (β i : ℝ) := by
-  show z ∈ Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin 2))) ↔ _
-  rw [Module.Basis.mem_span_iff_repr_mem]
-  simp only [Pi.basisFun_repr, Set.mem_range, algebraMap_int_eq, eq_intCast]
-  constructor
-  · intro h
-    choose β hβ using h
-    exact ⟨β, funext fun i => (hβ i).symm⟩
-  · rintro ⟨β, rfl⟩ i
-    exact ⟨β i, rfl⟩
+    z ∈ planeLattice ↔ ∃ β : L, z = fun i => (β i : ℝ) :=
+  PeriodTorusHigherHomology.mem_integerLattice 2 z
 
 private theorem span_planeLattice :
     Submodule.span ℝ (planeLattice : Set (Fin 2 → ℝ)) = ⊤ :=
-  ZSpan.span_top (Pi.basisFun ℝ (Fin 2))
+  PeriodTorusHigherHomology.span_integerLattice 2
 
 /-- The rotation `z ↦ (-z₁, z₀)`, that is `z ↦ -B₀z`. -/
 private def rotHom : (Fin 2 → ℝ) →+ (Fin 2 → ℝ) where
@@ -277,77 +268,26 @@ private theorem rotC_lattice (x : Fin 2 → ℝ) (l : planeLattice) :
     rotC (x + l.val) = rotC x + (rotLattice l).val :=
   map_add rotHom x l.val
 
-private theorem isQuotientMap_latticeMk :
-    IsQuotientMap (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
-      C((Fin 2 → ℝ), (Fin 2 → ℝ) ⧸ planeLattice)) :=
-  (QuotientAddGroup.isOpenQuotientMap_mk).isQuotientMap
-
-private theorem latticeToTorus_factors :
-    Function.FactorsThrough (⟨PeriodTorusHigherHomology.coordinateProjection 2,
-      PeriodTorusHigherHomology.coordinateProjection_continuous 2⟩ : C((Fin 2 → ℝ), Tf))
-      (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
-        C((Fin 2 → ℝ), (Fin 2 → ℝ) ⧸ planeLattice)) := by
-  intro a b hab
-  have hab' : -a + b ∈ planeLattice := QuotientAddGroup.eq.mp hab
-  obtain ⟨β, hβ⟩ := (mem_planeLattice _).mp hab'
-  have : b = a + fun i => (β i : ℝ) := by rw [← hβ]; abel
-  show PeriodTorusHigherHomology.coordinateProjection 2 a =
-    PeriodTorusHigherHomology.coordinateProjection 2 b
-  rw [this, coordinateProjection_add_int]
-
-/-- The quotient of the plane by the integral lattice, mapped to the standard torus. -/
-private def latticeToTorus : C((Fin 2 → ℝ) ⧸ planeLattice, Tf) :=
-  isQuotientMap_latticeMk.lift _ latticeToTorus_factors
-
-private theorem latticeToTorus_mk (z : Fin 2 → ℝ) :
-    latticeToTorus (QuotientAddGroup.mk z) = PeriodTorusHigherHomology.coordinateProjection 2 z :=
-  DFunLike.congr_fun (isQuotientMap_latticeMk.lift_comp _ latticeToTorus_factors) z
-
-private theorem isQuotientMap_baseTorus :
-    IsQuotientMap (⟨PeriodTorusHigherHomology.coordinateProjection 2,
-      PeriodTorusHigherHomology.coordinateProjection_continuous 2⟩ : C((Fin 2 → ℝ), TB)) :=
-  (show IsOpenQuotientMap (PeriodTorusHigherHomology.coordinateProjection 2) from
-    ⟨PeriodTorusHigherHomology.coordinateProjection_surjective 2,
-      PeriodTorusHigherHomology.coordinateProjection_continuous 2,
-      IsOpenMap.piMap (fun _ => QuotientAddGroup.isOpenMap_coe)
-        (Filter.Eventually.of_forall fun _ => QuotientAddGroup.mk_surjective)⟩).isQuotientMap
-
-private theorem torusToLattice_factors :
-    Function.FactorsThrough (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
-        C((Fin 2 → ℝ), (Fin 2 → ℝ) ⧸ planeLattice))
-      (⟨PeriodTorusHigherHomology.coordinateProjection 2,
-        PeriodTorusHigherHomology.coordinateProjection_continuous 2⟩ : C((Fin 2 → ℝ), TB)) := by
-  intro a b hab
-  have hab' : PeriodTorusHigherHomology.coordinateProjection 2 (-a + b) = 0 := by
-    have : PeriodTorusHigherHomology.coordinateProjection 2 a =
-        PeriodTorusHigherHomology.coordinateProjection 2 b := hab
-    rw [map_add, map_neg, this, neg_add_cancel]
-  obtain ⟨β, hβ⟩ := (PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff 2 _).mp hab'
-  exact QuotientAddGroup.eq.mpr ((mem_planeLattice _).mpr ⟨β, hβ⟩)
-
-/-- The standard torus, mapped to the quotient of the plane by the integral lattice. -/
-private def torusToLattice : C(TB, (Fin 2 → ℝ) ⧸ planeLattice) :=
-  isQuotientMap_baseTorus.lift _ torusToLattice_factors
-
-private theorem torusToLattice_mk (z : Fin 2 → ℝ) :
-    torusToLattice (PeriodTorusHigherHomology.coordinateProjection 2 z) = QuotientAddGroup.mk z :=
-  DFunLike.congr_fun (isQuotientMap_baseTorus.lift_comp _ torusToLattice_factors) z
-
 /-- The straight-line homotopy from the logarithmic lift `f̃` to `z ↦ -B₀z`, on the base torus. -/
 private def interpolation [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) : C(unitInterval × TB, Tf) :=
-  latticeToTorus.comp ((ContinuousMap.equalDisplacementHomotopy planeLattice planeLattice
-    span_planeLattice span_planeLattice rotLattice (liftF ε hε) rotC (liftF_lattice ε hε)
-    rotC_lattice).toContinuousMap.comp ((ContinuousMap.id unitInterval).prodMap torusToLattice))
+  (PeriodTorusHigherHomology.latticeToTorus 2).comp
+    ((ContinuousMap.equalDisplacementHomotopy planeLattice planeLattice
+      span_planeLattice span_planeLattice rotLattice (liftF ε hε) rotC (liftF_lattice ε hε)
+      rotC_lattice).toContinuousMap.comp
+        ((ContinuousMap.id unitInterval).prodMap (PeriodTorusHigherHomology.torusToLattice 2)))
 
 private theorem interpolation_apply [ModelHypotheses] (ε : ℝ) (hε : 0 < ε) (s : unitInterval)
     (z : Fin 2 → ℝ) :
     interpolation ε hε (s, PeriodTorusHigherHomology.coordinateProjection 2 z) =
       PeriodTorusHigherHomology.coordinateProjection 2
         ((1-(s:ℝ)) • liftF ε hε z + (s:ℝ) • rotC z) := by
-  show latticeToTorus (ContinuousMap.equalDisplacementHomotopy planeLattice planeLattice
-    span_planeLattice span_planeLattice rotLattice (liftF ε hε) rotC (liftF_lattice ε hε)
-    rotC_lattice (s, torusToLattice (PeriodTorusHigherHomology.coordinateProjection 2 z))) = _
-  rw [torusToLattice_mk, ContinuousMap.equalDisplacementHomotopy_mk, latticeToTorus_mk]
+  show PeriodTorusHigherHomology.latticeToTorus 2
+    (ContinuousMap.equalDisplacementHomotopy planeLattice planeLattice
+      span_planeLattice span_planeLattice rotLattice (liftF ε hε) rotC (liftF_lattice ε hε)
+      rotC_lattice (s, PeriodTorusHigherHomology.torusToLattice 2
+        (PeriodTorusHigherHomology.coordinateProjection 2 z))) = _
+  rw [PeriodTorusHigherHomology.torusToLattice_mk, ContinuousMap.equalDisplacementHomotopy_mk,
+    PeriodTorusHigherHomology.latticeToTorus_mk]
 
 /-! ### The marking in logarithmic coordinates -/
 

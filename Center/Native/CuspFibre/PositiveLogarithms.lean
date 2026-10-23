@@ -214,13 +214,9 @@ private theorem logLiftMap_factors [ModelHypotheses] (ε : ℝ) :
 /-- The quotient map `ℝ² × (0, ε) → T_L × (0, ε)`. -/
 private theorem isQuotientMap_logBase (ε : ℝ) :
     IsQuotientMap (Prod.map (PeriodTorusHigherHomology.coordinateProjection 2)
-      (id : Set.Ioo (0:ℝ) ε → Set.Ioo (0:ℝ) ε)) := by
-  have h2 : IsOpenQuotientMap (PeriodTorusHigherHomology.coordinateProjection 2) :=
-    ⟨PeriodTorusHigherHomology.coordinateProjection_surjective 2,
-      PeriodTorusHigherHomology.coordinateProjection_continuous 2,
-      IsOpenMap.piMap (fun _ => QuotientAddGroup.isOpenMap_coe)
-        (Filter.Eventually.of_forall fun _ => QuotientAddGroup.mk_surjective)⟩
-  exact (h2.prodMap IsOpenQuotientMap.id).isQuotientMap
+      (id : Set.Ioo (0:ℝ) ε → Set.Ioo (0:ℝ) ε)) :=
+  ((PeriodTorusHigherHomology.isOpenQuotientMap_coordinateProjection 2).prodMap
+    IsOpenQuotientMap.id).isQuotientMap
 
 private theorem depth_positiveExpCover [ModelHypotheses] (ε : ℝ) (hε : 0<ε ∧ ε<1)
     (z : Fin 2 → ℝ) (t : Set.Ioo (0:ℝ) ε) :

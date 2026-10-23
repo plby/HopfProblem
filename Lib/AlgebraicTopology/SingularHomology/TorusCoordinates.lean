@@ -84,6 +84,98 @@ theorem PeriodTorusHigherHomology.coordinateProjection_surjective (n : ℕ) :
   choose x hx using h
   exact ⟨x, funext hx⟩
 
+/-- The covering projection `ℝⁿ → (S¹)^n` is an open quotient map. -/
+theorem PeriodTorusHigherHomology.isOpenQuotientMap_coordinateProjection (n : ℕ) :
+    IsOpenQuotientMap (coordinateProjection n) :=
+  ⟨coordinateProjection_surjective n, coordinateProjection_continuous n,
+    IsOpenMap.piMap (fun _ => QuotientAddGroup.isOpenMap_coe)
+      (Filter.Eventually.of_forall fun _ => QuotientAddGroup.mk_surjective)⟩
+
+/-- The covering projection `ℝⁿ → (S¹)^n` is a quotient map. -/
+theorem PeriodTorusHigherHomology.isQuotientMap_coordinateProjection (n : ℕ) :
+    IsQuotientMap (coordinateProjection n) :=
+  (isOpenQuotientMap_coordinateProjection n).isQuotientMap
+
+/-- Translation by an integer vector does not change the projection to `(S¹)^n`. -/
+theorem PeriodTorusHigherHomology.coordinateProjection_add_intCast (n : ℕ) (z : Fin n → ℝ)
+    (v : Fin n → ℤ) : coordinateProjection n (z + fun i => (v i : ℝ)) = coordinateProjection n z := by
+  rw [map_add, (coordinateProjection_eq_zero_iff n _).mpr ⟨v, rfl⟩, add_zero]
+
+/-! ### The integer lattice and the quotient `ℝⁿ ⧸ ℤⁿ` -/
+
+/-- The integer lattice `ℤⁿ ⊂ ℝⁿ`: the `ℤ`-span of the standard basis. -/
+abbrev PeriodTorusHigherHomology.integerLattice (n : ℕ) : AddSubgroup (Fin n → ℝ) :=
+  (Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin n)))).toAddSubgroup
+
+theorem PeriodTorusHigherHomology.mem_integerLattice (n : ℕ) (z : Fin n → ℝ) :
+    z ∈ integerLattice n ↔ ∃ v : Fin n → ℤ, z = fun i => (v i : ℝ) := by
+  show z ∈ Submodule.span ℤ (Set.range (Pi.basisFun ℝ (Fin n))) ↔ _
+  rw [Module.Basis.mem_span_iff_repr_mem]
+  simp only [Pi.basisFun_repr, Set.mem_range, algebraMap_int_eq, eq_intCast]
+  constructor
+  · intro h
+    choose v hv using h
+    exact ⟨v, funext fun i => (hv i).symm⟩
+  · rintro ⟨v, rfl⟩ i
+    exact ⟨v i, rfl⟩
+
+theorem PeriodTorusHigherHomology.span_integerLattice (n : ℕ) :
+    Submodule.span ℝ (integerLattice n : Set (Fin n → ℝ)) = ⊤ :=
+  ZSpan.span_top (Pi.basisFun ℝ (Fin n))
+
+theorem PeriodTorusHigherHomology.isQuotientMap_integerLatticeMk (n : ℕ) :
+    IsQuotientMap (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
+      C((Fin n → ℝ), (Fin n → ℝ) ⧸ integerLattice n)) :=
+  (QuotientAddGroup.isOpenQuotientMap_mk).isQuotientMap
+
+theorem PeriodTorusHigherHomology.latticeToTorus_factors (n : ℕ) :
+    Function.FactorsThrough (⟨coordinateProjection n, coordinateProjection_continuous n⟩ :
+        C((Fin n → ℝ), ProductTorus n))
+      (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
+        C((Fin n → ℝ), (Fin n → ℝ) ⧸ integerLattice n)) := by
+  intro a b hab
+  have hab' : -a + b ∈ integerLattice n := QuotientAddGroup.eq.mp hab
+  obtain ⟨v, hv⟩ := (mem_integerLattice n _).mp hab'
+  have : b = a + fun i => (v i : ℝ) := by rw [← hv]; abel
+  show coordinateProjection n a = coordinateProjection n b
+  rw [this, coordinateProjection_add_intCast]
+
+/-- The quotient of `ℝⁿ` by the integer lattice, mapped to the torus `(S¹)^n`. -/
+def PeriodTorusHigherHomology.latticeToTorus (n : ℕ) :
+    C((Fin n → ℝ) ⧸ integerLattice n, ProductTorus n) :=
+  (isQuotientMap_integerLatticeMk n).lift _ (latticeToTorus_factors n)
+
+theorem PeriodTorusHigherHomology.latticeToTorus_mk (n : ℕ) (z : Fin n → ℝ) :
+    latticeToTorus n (QuotientAddGroup.mk z) = coordinateProjection n z :=
+  DFunLike.congr_fun ((isQuotientMap_integerLatticeMk n).lift_comp _ (latticeToTorus_factors n)) z
+
+theorem PeriodTorusHigherHomology.isQuotientMap_coordinateProjectionMap (n : ℕ) :
+    IsQuotientMap (⟨coordinateProjection n, coordinateProjection_continuous n⟩ :
+      C((Fin n → ℝ), ProductTorus n)) :=
+  isQuotientMap_coordinateProjection n
+
+theorem PeriodTorusHigherHomology.torusToLattice_factors (n : ℕ) :
+    Function.FactorsThrough (⟨QuotientAddGroup.mk, QuotientAddGroup.continuous_mk⟩ :
+        C((Fin n → ℝ), (Fin n → ℝ) ⧸ integerLattice n))
+      (⟨coordinateProjection n, coordinateProjection_continuous n⟩ :
+        C((Fin n → ℝ), ProductTorus n)) := by
+  intro a b hab
+  have hab' : coordinateProjection n (-a + b) = 0 := by
+    have : coordinateProjection n a = coordinateProjection n b := hab
+    rw [map_add, map_neg, this, neg_add_cancel]
+  obtain ⟨v, hv⟩ := (coordinateProjection_eq_zero_iff n _).mp hab'
+  exact QuotientAddGroup.eq.mpr ((mem_integerLattice n _).mpr ⟨v, hv⟩)
+
+/-- The torus `(S¹)^n`, mapped to the quotient of `ℝⁿ` by the integer lattice. -/
+def PeriodTorusHigherHomology.torusToLattice (n : ℕ) :
+    C(ProductTorus n, (Fin n → ℝ) ⧸ integerLattice n) :=
+  (isQuotientMap_coordinateProjectionMap n).lift _ (torusToLattice_factors n)
+
+theorem PeriodTorusHigherHomology.torusToLattice_mk (n : ℕ) (z : Fin n → ℝ) :
+    torusToLattice n (coordinateProjection n z) = QuotientAddGroup.mk z :=
+  DFunLike.congr_fun ((isQuotientMap_coordinateProjectionMap n).lift_comp _
+    (torusToLattice_factors n)) z
+
 /-- The loop at the origin of `(S¹)^n` obtained by projecting the straight segment from `0`
 to an integer vector `v`.  In coordinates it is `t ↦ (t · vᵢ mod 1)ᵢ`
 (`coordinatePeriodLoop_apply`). -/
