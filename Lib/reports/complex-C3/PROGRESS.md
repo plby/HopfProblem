@@ -41,13 +41,13 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 N03, N06, and N49 are complete against the amended ledger. Sixteen boundaries
 are now complete. N49's complete proof is in `TriangleGeometry.lean`;
 `N49-PREFIX.md` is a historical checkpoint. No new return is established.
-N07 is in progress: `N07-PREFIX.md` preserves 193 checked declarations through
-`triangleCoordinate_vertex_orders`. The normalized sphere coordinate and
-transported atlas, global holomorphicity, orbit separation, and the exact marked
-multiplicities m and n are proved. Source and all 193 axiom sets pass. The frozen
-uniqueness output, multiplicity one away from the marked orbits, and primitive
-cusp-pole expansion remain. Earlier report checkpoints are `e38f27bd` (finite
-boundary), `f51ec671` (closed disc), and `b06529d9` (doubled orbit map).
+N07 is in progress: `N07-PREFIX.md` preserves 208 checked declarations through
+`triangleCoordinate_primitive_pole`. All frozen outputs except normalized
+sphere-coordinate uniqueness are proved, including the complete multiplicity
+theorem and primitive cusp-pole expansion. Source and all 208 axiom sets pass.
+The uniqueness proof is next. Earlier report checkpoints include `b06529d9`
+(doubled orbit map) and `a9e3e0c6` (holomorphic sphere coordinate and marked
+orders).
 
 The comprehensive standard, chain, and audit builds pass with N49 registered
 (9929 / 9645 / 9889 jobs). Existing GraphAlgebra charged-target closures

@@ -3784,3 +3784,54 @@ Source and axiom probe: exit 0; 193 axiom sets; zero outside
 multiplicity one on the other orbits, and the primitive cusp-pole expansion
 remain. No return or registered hypothesis. The prior normalized doubled-map
 checkpoint is `b06529d9`.
+
+## Actual supplier signatures — sphere rigidity
+
+The following landed C1 sphere-chart and reciprocal-map declarations were
+checked before use (`N07SuppliersSphere.log`, exit 0, importing the existing
+`Lib.Analysis.Complex.Mobius`). These inputs are certified under ruling (f).
+
+<details><summary>Verbatim current-HEAD types</summary>
+
+```text
+@TwoAffineCharts.parametrization : {Y : Type u_1} →
+  [inst : TopologicalSpace Y] → [T2Space Y] → TwoAffineCharts Y → Bool → OpenPartialHomeomorph ℂ Y
+@TwoAffineCharts.parametrization_target : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [inst_1 : T2Space Y]
+  (A : TwoAffineCharts Y) (b : Bool), (A.parametrization b).target = Set.range (A.affineMap b)
+@TwoAffineCharts.parametrization_symm_apply : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [inst_1 : T2Space Y]
+  (A : TwoAffineCharts Y) (b : Bool) (z : ℂ), ↑(A.parametrization b).symm (A.affineMap b z) = z
+@TwoAffineCharts.affineMap : {Y : Type u_1} → [inst : TopologicalSpace Y] → TwoAffineCharts Y → Bool → ℂ → Y
+@TwoAffineCharts.affineMap_holomorphic : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [inst_1 : T2Space Y]
+  (A : TwoAffineCharts Y) (b : Bool), ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ⊤ (A.affineMap b)
+RiemannSphere.standardCharts : TwoAffineCharts RiemannSphere
+@RiemannSphere.infinityParametrization_of_ne : ∀ {z : ℂ}, z ≠ 0 → RiemannSphere.infinityParametrization z = ↑z⁻¹
+RiemannSphere.infinityParametrization_zero : RiemannSphere.infinityParametrization 0 = OnePoint.infty
+RiemannSphere.reciprocalBiholomorph : RiemannSphere.Biholomorph
+RiemannSphere.reciprocalBiholomorph_apply : ∀ (p : RiemannSphere), RiemannSphere.reciprocalBiholomorph p = p.reciprocal
+RiemannSphere.reciprocal : RiemannSphere → RiemannSphere
+RiemannSphere.reciprocal_coe : ∀ (z : ℂ), RiemannSphere.reciprocal ↑z = RiemannSphere.infinityParametrization z
+RiemannSphere.reciprocal_infinityParametrization : ∀ (z : ℂ), (RiemannSphere.infinityParametrization z).reciprocal = ↑z
+RiemannSphere.reciprocal_involutive : Function.Involutive RiemannSphere.reciprocal
+RiemannSphere.reciprocal_holomorphic : ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ⊤
+  RiemannSphere.reciprocal
+```
+
+</details>
+
+## C3-N07 — complete multiplicities and primitive cusp pole checkpoint
+
+The archive in `N07-PREFIX.md` is checked through
+`triangleCoordinate_primitive_pole` (208 declarations). Nonzero derivatives
+transfer through the holomorphic group action and conjugated reflections, so
+the multiplicity is one outside the two marked orbits. At the cusp, reciprocal
+three-point normalization has a simple zero. Composing it with the conformal
+half-strip extension and the unit phase converting to the prescribed primitive
+exponential gives an analytic simple zero. Its analytic unit factorization
+holds in the high chamber. The identity theorem on the connected high
+half-plane extends the product identity to all sufficiently high cusp points.
+
+Source and axiom probe: exit 0; 208 axiom sets; zero outside
+`[propext, Classical.choice, Quot.sound]`. Source SHA-256:
+`7cee7bd9786f396dbaa3b73c2d07dc603b04b06866263c21eae4cd2b4b3a3806`. Only `triangleSphereCoordinate_unique` remains before
+N07's focused build, importing signature comparison, registration and commit.
+No return or registered hypothesis. Prior checkpoint: `a9e3e0c6`.

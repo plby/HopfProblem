@@ -3,22 +3,23 @@
 C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
 mathematical or interface return is established for N07.
 
-This archive contains 193 checked declarations through
-`triangleCoordinate_vertex_orders`. It constructs the closed-disc Riemann map,
-the normalized doubled orbit coordinate, its global holomorphic lift, the plane
-homeomorphism, the compactified sphere coordinate, and the transported atlas.
-The frozen biholomorphicity, normalization, holomorphicity, and orbit-separation
-outputs are proved. The marked multiplicities are exactly m and n.
+This archive contains 208 checked declarations through
+`triangleCoordinate_primitive_pole`. It constructs the normalized sphere
+coordinate and transported atlas, proves global holomorphicity and orbit
+separation, and proves the full multiplicity theorem (m, n, and one elsewhere).
+The reciprocal cusp coordinate factors as the primitive exponential times an
+analytic unit. An identity theorem extends the high-chamber formula to the
+entire high cusp. Only the frozen normalized-coordinate uniqueness output
+remains.
 
-The source and 193-declaration axiom probe exited 0 through the guarded wrapper
+The source and 208-declaration axiom probe exited 0 through the guarded wrapper
 on cores 16–19. All axiom sets are contained in
 `[propext, Classical.choice, Quot.sound]`. This is a prefix, not a completed N07
-focused check. The frozen uniqueness output, multiplicity one away from the
-marked orbits, and primitive cusp-pole expansion remain. No registered
-hypothesis was added. Do not register this module as a completed boundary yet.
+focused check. No registered hypothesis was added. Do not register this module
+as a completed boundary yet.
 
 Restore the code block to `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`.
-Source SHA-256: `d1dd1a9cb9457005ec5b35ac51647ad7dc8e72af4fefaa20dc66b46245e75211`.
+Source SHA-256: `7cee7bd9786f396dbaa3b73c2d07dc603b04b06866263c21eae4cd2b4b3a3806`.
 
 ```lean
 /-
@@ -2530,6 +2531,407 @@ theorem triangleCoordinate_vertex_orders :
   obtain ⟨l,_,hl,_,hf⟩ := trianglePlaneLift_boundary_multiplicity T T.p₂ h₂
   rw [triangleCoordinate_eq]
   exact ⟨he.trans (congrArg (Nat.cast : ℕ → ℕ∞) (hk rfl)),hf.trans (congrArg (Nat.cast : ℕ → ℕ∞) (hl rfl))⟩
+
+
+/-- A complex germ representing an upper-half-plane function computes its ambient derivative. -/
+theorem triangle_upper_deriv_eq_of_eventuallyEq (f : UpperHalfPlane → ℂ) (p : UpperHalfPlane)
+    (K : ℂ → ℂ) (he : f =ᶠ[𝓝 p] fun z => K (z : ℂ)) :
+    deriv (f ∘ UpperHalfPlane.ofComplex) (p : ℂ) = deriv K (p : ℂ) := by
+  have hc : Tendsto UpperHalfPlane.ofComplex (𝓝 (p : ℂ)) (𝓝 p) := by
+    simpa only [UpperHalfPlane.ofComplex_apply] using
+      (UpperHalfPlane.contMDiffAt_ofComplex (n := 1) p.im_pos).continuousAt.tendsto
+  apply Filter.EventuallyEq.deriv_eq
+  filter_upwards [he.comp_tendsto hc,UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos] with w hw hwi
+  simpa only [Function.comp_def,UpperHalfPlane.ofComplex_apply_of_im_pos hwi] using hw
+
+/-- The orbit coordinate has nonzero derivative on the closed chamber away from its two finite vertices. -/
+theorem trianglePlaneLift_deriv_ne_zero_closure (p : UpperHalfPlane)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) (h₁ : p ≠ T.p₁) (h₂ : p ≠ T.p₂) :
+    deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (p : ℂ) ≠ 0 := by
+  by_cases hi : p ∈ T.chamber
+  · have hpc : (p : ℂ) ∈ triangleDomain T := ⟨p,hi,rfl⟩
+    have hf := ((triangleRiemannMap_spec T).1 p hpc).differentiableAt ((triangleDomain T).isOpen.mem_nhds hpc)
+    have hfc : triangleRiemannMap T p ≠ triangleDiscCusp T := by
+      rw [← triangleFiniteRiemannMap_eq T p hi]
+      exact (triangleClosedRiemannMap_cusp_ne_finite T p hp).symm
+    have hd := (triangleDiscNormalization_analyticAt T hfc).differentiableAt.hasDerivAt.comp (p : ℂ) hf.hasDerivAt
+    have he : trianglePlaneLift T =ᶠ[𝓝 p] fun z =>
+        (triangleDiscNormalization T ∘ triangleRiemannMap T) (z : ℂ) := by
+      filter_upwards [T.chamber.isOpen.mem_nhds hi] with z hz
+      rw [trianglePlaneLift_chamber T ⟨z,subset_closure hz⟩,triangleHalfPlaneHomeomorph_apply,
+        triangleFiniteRiemannMap_eq T z hz]
+      rfl
+    rw [triangle_upper_deriv_eq_of_eventuallyEq _ _ _ he,hd.deriv]
+    exact mul_ne_zero (triangleDiscNormalization_deriv_ne_zero T hfc) ((triangleRiemannMap_spec T).2.2.1 p hpc)
+  · obtain ⟨k,_,_,_,ho,u,hu,A,hA,hAd,he⟩ :=
+      trianglePlaneLift_boundary_germ T p (T.chamber.isOpen.frontier_eq ▸ ⟨hp,hi⟩)
+    have hk : k = 1 := ho h₁ h₂
+    subst k
+    simp only [pow_one] at he
+    let g : ℂ → ℂ := fun w => u*(w-p)/(w-conj (p : ℂ))
+    have hg0 : g p = 0 := by simp [g]
+    obtain ⟨hg,hgd⟩ := triangleCorner_complex_germ p hu
+    have hAp : AnalyticAt ℂ A (g p) := hg0 ▸ hA
+    have hd := hAp.differentiableAt.hasDerivAt.comp (p : ℂ) hg.differentiableAt.hasDerivAt
+    rw [triangle_upper_deriv_eq_of_eventuallyEq _ _ (A ∘ g) he,hd.deriv,hg0]
+    exact mul_ne_zero hAd hgd
+
+/-- The conjugated reflection has nonzero complex derivative in every upper-half-plane chart. -/
+theorem triangleReflection_conjugate_deriv_ne_zero (i : Fin 3) (p : UpperHalfPlane) :
+    deriv ((fun z : UpperHalfPlane => conj (T.reflection i z : ℂ)) ∘ UpperHalfPlane.ofComplex) (p : ℂ) ≠ 0 := by
+  let R : ℂ → ℂ := (fun z : UpperHalfPlane => conj (T.reflection i z : ℂ)) ∘ UpperHalfPlane.ofComplex
+  have hd : DifferentiableAt ℂ R (p : ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp
+    (triangleReflection_conjugate_mdifferentiable T i p)
+  have hb : DifferentiableAt ℂ R (T.reflection i p : ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp
+    (triangleReflection_conjugate_mdifferentiable T i (T.reflection i p))
+  have hpR : R p = conj (T.reflection i p : ℂ) := by simp only [R,Function.comp_def,UpperHalfPlane.ofComplex_apply]
+  have hback : HasDerivAt (conj ∘ R ∘ conj) (conj (deriv R (T.reflection i p : ℂ))) (R p) := by
+    rw [hpR]
+    exact hb.hasDerivAt.conj_conj
+  have hcomp := hback.comp (p : ℂ) hd.hasDerivAt
+  have hid : (conj ∘ R ∘ conj) ∘ R =ᶠ[𝓝 (p : ℂ)] id := by
+    filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos] with w hw
+    simp only [R,Function.comp_def,Complex.conj_conj,UpperHalfPlane.ofComplex_apply,
+      T.involution,UpperHalfPlane.ofComplex_apply_of_im_pos hw,id_eq]
+  have he := (hcomp.congr_of_eventuallyEq hid.symm).unique (hasDerivAt_id (p : ℂ))
+  intro hz
+  change deriv R (p : ℂ) = 0 at hz
+  simp only [hz,mul_zero] at he
+  exact zero_ne_one he
+
+/-- Nonvanishing of the orbit-coordinate derivative transfers across reflection. -/
+theorem trianglePlaneLift_deriv_ne_zero_of_reflection (i : Fin 3) (p : UpperHalfPlane)
+    (hp : deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (T.reflection i p : ℂ) ≠ 0) :
+    deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (p : ℂ) ≠ 0 := by
+  let F : ℂ → ℂ := trianglePlaneLift T ∘ UpperHalfPlane.ofComplex
+  let R : ℂ → ℂ := (fun z : UpperHalfPlane => conj (T.reflection i z : ℂ)) ∘ UpperHalfPlane.ofComplex
+  have hf : DifferentiableAt ℂ F (T.reflection i p : ℂ) :=
+    UpperHalfPlane.mdifferentiableAt_iff.mp (trianglePlaneLift_mdifferentiable T (T.reflection i p))
+  have hr : DifferentiableAt ℂ R (p : ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp
+    (triangleReflection_conjugate_mdifferentiable T i p)
+  have hpR : R p = conj (T.reflection i p : ℂ) := by simp only [R,Function.comp_def,UpperHalfPlane.ofComplex_apply]
+  have hback : HasDerivAt (conj ∘ F ∘ conj) (conj (deriv F (T.reflection i p : ℂ))) (R p) := by
+    rw [hpR]
+    exact hf.hasDerivAt.conj_conj
+  have hd := hback.comp (p : ℂ) hr.hasDerivAt
+  have heq : F =ᶠ[𝓝 (p : ℂ)] (conj ∘ F ∘ conj) ∘ R := by
+    filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos] with w hw
+    simp only [R,F,Function.comp_def,Complex.conj_conj,UpperHalfPlane.ofComplex_apply,
+      trianglePlaneLift_reflection]
+  rw [(hd.congr_of_eventuallyEq heq).deriv]
+  exact mul_ne_zero ((map_ne_zero (starRingEnd ℂ)).mpr hp)
+    (triangleReflection_conjugate_deriv_ne_zero T i p)
+
+
+/-- The complex coordinate expression of each acting-group element has nonzero derivative. -/
+theorem triangleAction_deriv_ne_zero (T : ReflectedTriangle G m n) (g : G) (p : UpperHalfPlane) :
+    deriv (fun w : ℂ => ((g • UpperHalfPlane.ofComplex w : UpperHalfPlane) : ℂ)) (p : ℂ) ≠ 0 := by
+  let A (a : G) : ℂ → ℂ := fun w => ((a • UpperHalfPlane.ofComplex w : UpperHalfPlane) : ℂ)
+  have hdiff (a : G) (z : UpperHalfPlane) : DifferentiableAt ℂ (A a) (z : ℂ) := by
+    have ha : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun w : UpperHalfPlane => a • w) :=
+      (T.holomorphic a).mdifferentiable one_ne_zero
+    exact UpperHalfPlane.mdifferentiableAt_iff.mp ((UpperHalfPlane.mdifferentiable_coe (a • z)).comp z (ha z))
+  have hpA : A g p = ((g • p : UpperHalfPlane) : ℂ) := by simp only [A,UpperHalfPlane.ofComplex_apply]
+  have hb : HasDerivAt (A g⁻¹) (deriv (A g⁻¹) ((g • p : UpperHalfPlane) : ℂ)) (A g p) := by
+    rw [hpA]
+    exact (hdiff g⁻¹ (g • p)).hasDerivAt
+  have hd := hb.comp (p : ℂ) (hdiff g p).hasDerivAt
+  have heq : A g⁻¹ ∘ A g =ᶠ[𝓝 (p : ℂ)] id := by
+    filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos] with w hw
+    simp only [A,Function.comp_def,UpperHalfPlane.ofComplex_apply,inv_smul_smul,
+      UpperHalfPlane.ofComplex_apply_of_im_pos hw,id_eq]
+  have he := (hd.congr_of_eventuallyEq heq.symm).unique (hasDerivAt_id (p : ℂ))
+  intro hz
+  change deriv (A g) (p : ℂ) = 0 at hz
+  simp only [hz,mul_zero] at he
+  exact zero_ne_one he
+
+/-- Nonvanishing of the orbit-coordinate derivative transfers under the acting group. -/
+theorem trianglePlaneLift_deriv_ne_zero_of_smul (g : G) (p : UpperHalfPlane)
+    (hp : deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) ((g • p : UpperHalfPlane) : ℂ) ≠ 0) :
+    deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (p : ℂ) ≠ 0 := by
+  let F : ℂ → ℂ := trianglePlaneLift T ∘ UpperHalfPlane.ofComplex
+  let A : ℂ → ℂ := fun w => ((g • UpperHalfPlane.ofComplex w : UpperHalfPlane) : ℂ)
+  have hf : DifferentiableAt ℂ F ((g • p : UpperHalfPlane) : ℂ) :=
+    UpperHalfPlane.mdifferentiableAt_iff.mp (trianglePlaneLift_mdifferentiable T (g • p))
+  have ha : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun w : UpperHalfPlane => g • w) :=
+    (T.holomorphic g).mdifferentiable one_ne_zero
+  have hA : DifferentiableAt ℂ A (p : ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp
+    ((UpperHalfPlane.mdifferentiable_coe (g • p)).comp p (ha p))
+  have hpA : A p = ((g • p : UpperHalfPlane) : ℂ) := by simp only [A,UpperHalfPlane.ofComplex_apply]
+  have hfA : HasDerivAt F (deriv F ((g • p : UpperHalfPlane) : ℂ)) (A p) := by
+    rw [hpA]
+    exact hf.hasDerivAt
+  have hd := hfA.comp (p : ℂ) hA.hasDerivAt
+  have heq : F =ᶠ[𝓝 (p : ℂ)] F ∘ A := by
+    exact Filter.Eventually.of_forall fun w => by
+      simp only [F,A,Function.comp_def,UpperHalfPlane.ofComplex_apply,trianglePlaneLift_smul]
+  rw [(hd.congr_of_eventuallyEq heq).deriv]
+  exact mul_ne_zero hp (triangleAction_deriv_ne_zero T g p)
+
+/-- The lifted plane coordinate has its prescribed values at the finite marked vertices. -/
+theorem trianglePlaneLift_vertex_values : trianglePlaneLift T T.p₁ = 0 ∧ trianglePlaneLift T T.p₂ = 1 := by
+  constructor
+  · rw [trianglePlaneLift_chamber T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩,
+      triangleHalfPlaneHomeomorph_first]
+  · rw [trianglePlaneLift_chamber T ⟨T.p₂,(triangle_vertex_properties T).2.1⟩,
+      triangleHalfPlaneHomeomorph_second]
+
+/-- The lifted orbit coordinate is unramified outside the two marked finite orbits. -/
+theorem trianglePlaneLift_deriv_ne_zero (p : UpperHalfPlane)
+    (h₀ : trianglePlaneLift T p ≠ 0) (h₁ : trianglePlaneLift T p ≠ 1) :
+    deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (p : ℂ) ≠ 0 := by
+  have hregular (z : UpperHalfPlane) (hz : z ∈ closure (T.chamber : Set UpperHalfPlane))
+      (hz₀ : trianglePlaneLift T z ≠ 0) (hz₁ : trianglePlaneLift T z ≠ 1) :
+      deriv (trianglePlaneLift T ∘ UpperHalfPlane.ofComplex) (z : ℂ) ≠ 0 := by
+    apply trianglePlaneLift_deriv_ne_zero_closure T z hz
+    · intro he
+      exact hz₀ (he ▸ (trianglePlaneLift_vertex_values T).1)
+    · intro he
+      exact hz₁ (he ▸ (trianglePlaneLift_vertex_values T).2)
+  obtain ⟨g,hg | hg⟩ := T.cover p
+  · apply trianglePlaneLift_deriv_ne_zero_of_smul T g p
+    apply hregular (g • p) hg
+    · simpa only [trianglePlaneLift_smul] using h₀
+    · simpa only [trianglePlaneLift_smul] using h₁
+  · apply trianglePlaneLift_deriv_ne_zero_of_smul T g p
+    apply trianglePlaneLift_deriv_ne_zero_of_reflection T 1 (g • p)
+    apply hregular (T.reflection 1 (g • p)) hg
+    · rw [trianglePlaneLift_reflection,trianglePlaneLift_smul]
+      exact (map_ne_zero (starRingEnd ℂ)).mpr h₀
+    · rw [trianglePlaneLift_reflection,trianglePlaneLift_smul]
+      intro he
+      apply h₁
+      simpa only [map_one,Complex.conj_conj] using congrArg (starRingEnd ℂ) he
+
+/-- The finite normalized coordinate has precisely the two marked ramification orders. -/
+theorem triangleCoordinate_orders :
+    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) T.p₁ = m ∧
+    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) T.p₂ = n ∧
+    ∀ z, triangleCoordinate T z ≠ 0 → triangleCoordinate T z ≠ 1 →
+      curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) z = 1 := by
+  refine ⟨(triangleCoordinate_vertex_orders T).1,(triangleCoordinate_vertex_orders T).2,?_⟩
+  intro p h₀ h₁
+  rw [triangleCoordinate_eq] at h₀ h₁ ⊢
+  rw [triangleMultiplicity_upper]
+  have hA := (UpperHalfPlane.mdifferentiable_iff.mp (trianglePlaneLift_mdifferentiable T)).analyticAt
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos)
+  simpa only [Function.comp_def,UpperHalfPlane.ofComplex_apply] using
+    hA.analyticOrderAt_sub_eq_one_of_deriv_ne_zero (trianglePlaneLift_deriv_ne_zero T p h₀ h₁)
+
+
+/-- Reciprocal three-point normalization has a simple zero at the ideal marked disc value. -/
+theorem triangleDiscNormalization_reciprocal_germ :
+    AnalyticAt ℂ (fun v => (triangleDiscNormalization T v)⁻¹) (triangleDiscCusp T) ∧
+    (triangleDiscNormalization T (triangleDiscCusp T))⁻¹ = 0 ∧
+    deriv (fun v => (triangleDiscNormalization T v)⁻¹) (triangleDiscCusp T) ≠ 0 := by
+  let a := triangleDiscFirst T
+  let b := triangleDiscSecond T
+  let c := triangleDiscCusp T
+  obtain ⟨_,_,_,hab,hac,hbc⟩ := triangleDisc_marks T
+  have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hca : c-a ≠ 0 := sub_ne_zero.mpr hac.symm
+  have hbc : b-c ≠ 0 := sub_ne_zero.mpr hbc
+  have he : (fun v => (triangleDiscNormalization T v)⁻¹) =
+      fun v : ℂ => (v-c)*(b-a)/((v-a)*(b-c)) := by
+    funext v
+    simp only [triangleDiscNormalization,RiemannSphere.MobiusCircle.crossRatio,inv_div,a,b,c]
+  rw [he]
+  refine ⟨((analyticAt_id.sub analyticAt_const).mul analyticAt_const).div
+    ((analyticAt_id.sub analyticAt_const).mul analyticAt_const) (mul_ne_zero hca hbc),by simp [triangleDiscNormalization,RiemannSphere.MobiusCircle.crossRatio],?_⟩
+  have hd := (((hasDerivAt_id c).sub_const c).mul_const (b-a)).div
+    (((hasDerivAt_id c).sub_const a).mul_const (b-c)) (mul_ne_zero hca hbc)
+  change deriv ((fun v : ℂ => (id v-c)*(b-a)) / (fun v : ℂ => (id v-a)*(b-c))) c ≠ 0
+  rw [hd.deriv]
+  simp only [id_eq,one_mul,sub_self,zero_mul,sub_zero]
+  exact div_ne_zero (mul_ne_zero hba (mul_ne_zero hca hbc)) (pow_ne_zero _ (mul_ne_zero hca hbc))
+
+/-- An analytic simple zero factors as the coordinate times an analytic nonvanishing unit on a small disc. -/
+theorem triangle_simple_zero_factor {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hf0 : f 0 = 0)
+    (hfd : deriv f 0 ≠ 0) :
+    ∃ ε > 0, ∃ u : ℂ → ℂ, AnalyticOnNhd ℂ u (Metric.ball (0 : ℂ) ε) ∧
+      (∀ q ∈ Metric.ball (0 : ℂ) ε, u q ≠ 0) ∧
+      ∀ q ∈ Metric.ball (0 : ℂ) ε, f q = q * u q := by
+  have ho : analyticOrderAt f 0 = (1 : ℕ) := hf.analyticOrderAt_eq_one_of_zero_deriv_ne_zero hf0 hfd
+  obtain ⟨u,hu,hu0,he⟩ := hf.analyticOrderAt_eq_natCast.mp ho
+  have hn : ∀ᶠ q in 𝓝 (0 : ℂ), u q ≠ 0 := hu.continuousAt.tendsto.eventually (isOpen_ne.mem_nhds hu0)
+  obtain ⟨ε,hε,hsub⟩ := Metric.mem_nhds_iff.mp (hu.eventually_analyticAt.and (hn.and he))
+  refine ⟨ε,hε,u,fun q hq => (hsub hq).1,fun q hq => (hsub hq).2.1,?_⟩
+  intro q hq
+  simpa only [sub_zero,pow_one,smul_eq_mul] using (hsub hq).2.2
+
+/-- A unit rotation converts the primitive exponential to the half-strip exponential. -/
+theorem triangleCusp_phase :
+    ∃ α : ℂ, ‖α‖ = 1 ∧ ∀ z : ℂ,
+      RiemannBoundary.halfStripExp T.strip_left (1/(2*Real.pi)) z = α * Complex.exp (2*Real.pi*Complex.I*z) := by
+  refine ⟨Complex.exp (-(2*Real.pi*Complex.I*(T.strip_left : ℂ))),?_,?_⟩
+  · simp [Complex.norm_exp]
+  · intro z
+    rw [RiemannBoundary.halfStripExp,← Complex.exp_add]
+    congr 1
+    push_cast
+    field_simp
+    ring
+
+/-- The primitive exponential becomes uniformly small sufficiently high in the cusp. -/
+theorem triangleCusp_exponential_small {ε : ℝ} (hε : 0 < ε) :
+    ∃ Y : ℝ, T.height ≤ Y ∧ ∀ z : UpperHalfPlane, Y < (T.cusp z : ℂ).im →
+      ‖triangleCuspExponential T z‖ < ε := by
+  let Y := max T.height (-(Real.log ε)/(2*Real.pi))
+  refine ⟨Y,le_max_left _ _,?_⟩
+  intro z hz
+  have hY : -(Real.log ε) ≤ Y*(2*Real.pi) := (div_le_iff₀ Real.two_pi_pos).mp (le_max_right _ _)
+  have hnorm : ‖triangleCuspExponential T z‖ = Real.exp (-(2*Real.pi)*(T.cusp z : ℂ).im) := by
+    rw [triangleCuspExponential,Complex.norm_exp]
+    congr 1
+    simp only [Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+      Complex.I_re,Complex.I_im,mul_zero,zero_mul,zero_sub,mul_one,add_zero,zero_add]
+    norm_num
+  rw [hnorm,← Real.lt_log_iff_exp_lt hε]
+  nlinarith [mul_lt_mul_of_pos_right hz Real.two_pi_pos]
+
+/-- The reciprocal coordinate has a primitive analytic unit expansion on a high part of the open chamber. -/
+theorem triangleCoordinate_chamber_cusp_unit : ∃ ε Y : ℝ, 0 < ε ∧ T.height ≤ Y ∧
+    ∃ u : ℂ → ℂ, AnalyticOnNhd ℂ u (Metric.ball (0 : ℂ) ε) ∧
+      (∀ q ∈ Metric.ball (0 : ℂ) ε, u q ≠ 0) ∧
+      (∀ z, Y < (T.cusp z : ℂ).im → ‖triangleCuspExponential T z‖ < ε) ∧
+      ∀ z ∈ T.chamber, Y < (T.cusp z : ℂ).im →
+        triangleCoordinate T z * (triangleCuspExponential T z * u (triangleCuspExponential T z)) = 1 := by
+  obtain ⟨r,hr,H,hH,he,_,_,hd,hdne,_⟩ := triangleCusp_conformal_extension T
+  have hH0 : H 0 = triangleDiscCusp T :=
+    (triangleClosedRiemannMap_eq_of_tendsto T (triangleClosedCusp T)
+      (triangleCusp_riemannMap_tendsto T hr hH he)).symm
+  obtain ⟨α,hα,hphase⟩ := triangleCusp_phase T
+  have hα0 : α ≠ 0 := norm_ne_zero_iff.mp (by rw [hα]; norm_num)
+  let A : ℂ → ℂ := fun q => (triangleDiscNormalization T (H (α*q)))⁻¹
+  have hHα : AnalyticAt ℂ (fun q => H (α*q)) 0 := by
+    have hH' : AnalyticAt ℂ H (α*(0 : ℂ)) := by
+      simpa only [mul_zero] using hH 0 (Metric.mem_ball_self hr)
+    exact hH'.comp (f := fun q : ℂ => α*q) (analyticAt_const.mul analyticAt_id)
+  have hK := triangleDiscNormalization_reciprocal_germ T
+  have hA : AnalyticAt ℂ A 0 := by
+    have hK' : AnalyticAt ℂ (fun v => (triangleDiscNormalization T v)⁻¹) (H (α*0)) := by
+      simpa only [mul_zero,hH0] using hK.1
+    exact hK'.comp (f := fun q : ℂ => H (α*q)) hHα
+  have hA0 : A 0 = 0 := by simpa only [A,mul_zero,hH0] using hK.2.1
+  have hHd : HasDerivAt (fun q => H (α*q)) (deriv H 0 * α) 0 := by
+    have hd0 : HasDerivAt H (deriv H 0) (α*(0 : ℂ)) := by
+      simpa only [mul_zero] using hd.hasDerivAt
+    simpa only [Function.comp_def,mul_one] using hd0.comp (h := fun q : ℂ => α*q) (0 : ℂ)
+      ((hasDerivAt_id (0 : ℂ)).const_mul α)
+  have hKd : HasDerivAt (fun v => (triangleDiscNormalization T v)⁻¹)
+      (deriv (fun v => (triangleDiscNormalization T v)⁻¹) (triangleDiscCusp T)) (H (α*0)) := by
+    simpa only [mul_zero,hH0] using hK.1.differentiableAt.hasDerivAt
+  have hAd : deriv A 0 ≠ 0 := by
+    change deriv ((fun v => (triangleDiscNormalization T v)⁻¹) ∘ (fun q => H (α*q))) 0 ≠ 0
+    rw [(hKd.comp 0 hHd).deriv]
+    exact mul_ne_zero hK.2.2 (mul_ne_zero hdne hα0)
+  obtain ⟨δ,hδ,u,hu,hun,heq⟩ := triangle_simple_zero_factor hA hA0 hAd
+  let ε := min δ r
+  have hε : 0 < ε := lt_min hδ hr
+  obtain ⟨Y,hY,hsmall⟩ := triangleCusp_exponential_small T hε
+  refine ⟨ε,Y,hε,hY,u,hu.mono (Metric.ball_subset_ball (min_le_left _ _)),
+    fun q hq => hun q (Metric.ball_subset_ball (min_le_left _ _) hq),hsmall,?_⟩
+  intro z hz hzy
+  have hqε : triangleCuspExponential T z ∈ Metric.ball (0 : ℂ) ε := by
+    simpa only [Metric.mem_ball,dist_zero_right] using hsmall z hzy
+  have hqδ := Metric.ball_subset_ball (min_le_left δ r) hqε
+  have hq := heq (triangleCuspExponential T z) hqδ
+  have hheight : T.height < (T.cusp z : ℂ).im := lt_of_le_of_lt hY hzy
+  have hstrip := (T.strip z hheight).mp hz
+  have hc : 0 < 1/(2*Real.pi) := by positivity
+  have hwidth : (1/(2*Real.pi))*Real.pi = 1/2 := by field_simp
+  have hs : (T.cusp z : ℂ).re ∈ Set.Ioo T.strip_left (T.strip_left+(1/(2*Real.pi))*Real.pi) := by
+    simpa only [hwidth,Set.mem_Ioo] using hstrip
+  have hαq : α*triangleCuspExponential T z ∈ Metric.ball (0 : ℂ) r := by
+    simp only [Metric.mem_ball,dist_zero_right,norm_mul,hα,one_mul]
+    exact lt_of_lt_of_le (hsmall z hzy) (min_le_right _ _)
+  have hphasez : RiemannBoundary.halfStripExp T.strip_left (1/(2*Real.pi)) (T.cusp z : ℂ) =
+      α*triangleCuspExponential T z := hphase _
+  have hpos : 0 < (α*triangleCuspExponential T z).im := by
+    rw [← hphasez]
+    exact RiemannBoundary.halfStripExp_im_pos T.strip_left hc hs
+  have hval := he ⟨hαq,hpos⟩
+  change H (α*triangleCuspExponential T z) = triangleCuspRiemannMap T
+    (RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi)) (α*triangleCuspExponential T z)) at hval
+  have hlog : RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi))
+      (α*triangleCuspExponential T z) = (T.cusp z : ℂ) := by
+    rw [← hphasez,RiemannBoundary.logHalfStrip_halfStripExp T.strip_left hc hs]
+  rw [hlog] at hval
+  simp only [triangleCuspRiemannMap,UpperHalfPlane.ofComplex_apply,T.cusp.symm_apply_apply] at hval
+  have hcoord : triangleCoordinate T z = triangleDiscNormalization T (triangleRiemannMap T z) := by
+    rw [triangleCoordinate_eq,trianglePlaneLift_chamber T ⟨z,subset_closure hz⟩,
+      triangleHalfPlaneHomeomorph_apply,triangleFiniteRiemannMap_eq T z hz]
+  have hinv : (triangleCoordinate T z)⁻¹ = triangleCuspExponential T z * u (triangleCuspExponential T z) := by
+    simpa only [A,hval,← hcoord] using hq
+  have hn : triangleCuspExponential T z * u (triangleCuspExponential T z) ≠ 0 :=
+    mul_ne_zero (Complex.exp_ne_zero _) (hun _ hqδ)
+  have hfn : triangleCoordinate T z ≠ 0 := by
+    intro hzero
+    rw [hzero,inv_zero] at hinv
+    exact hn hinv.symm
+  rw [← hinv,mul_inv_cancel₀ hfn]
+
+
+/-- The reciprocal normalized coordinate has a primitive simple-pole expansion on the entire high cusp. -/
+theorem triangleCoordinate_primitive_pole : ∃ ε Y : ℝ, 0 < ε ∧ T.height ≤ Y ∧
+    ∃ u : ℂ → ℂ, AnalyticOnNhd ℂ u (Metric.ball 0 ε) ∧ u 0 ≠ 0 ∧
+      ∀ z, Y < (T.cusp z : ℂ).im → ‖triangleCuspExponential T z‖ < ε ∧
+        (triangleCoordinate T z)⁻¹ = triangleCuspExponential T z * u (triangleCuspExponential T z) := by
+  obtain ⟨ε,Y,hε,hY,u,hu,hun,hsmall,he⟩ := triangleCoordinate_chamber_cusp_unit T
+  have hY0 : 0 < Y := lt_of_lt_of_le T.height_positive hY
+  let q : ℂ → ℂ := fun w => Complex.exp (2*Real.pi*Complex.I*w)
+  let f : ℂ → ℂ := fun w => triangleCoordinate T (T.cusp.symm (UpperHalfPlane.ofComplex w))
+  let P : ℂ → ℂ := fun w => f w * (q w * u (q w))
+  let U : Set ℂ := {w | Y < w.im}
+  have hcoords (w : ℂ) (hw : w ∈ U) :
+      (T.cusp (T.cusp.symm (UpperHalfPlane.ofComplex w)) : ℂ) = w := by
+    rw [T.cusp.apply_symm_apply,UpperHalfPlane.ofComplex_apply_of_im_pos (lt_trans hY0 hw)]
+  have hqsmall (w : ℂ) (hw : w ∈ U) : q w ∈ Metric.ball (0 : ℂ) ε := by
+    have hz : Y < (T.cusp (T.cusp.symm (UpperHalfPlane.ofComplex w)) : ℂ).im := by rw [hcoords w hw]; exact hw
+    have hn := hsmall (T.cusp.symm (UpperHalfPlane.ofComplex w)) hz
+    simpa only [triangleCuspExponential,hcoords w hw,Metric.mem_ball,dist_zero_right,q] using hn
+  have hhol : Hol upperAtlas.charts complexCharts (fun z : UpperHalfPlane => triangleCoordinate T (T.cusp.symm z)) :=
+    (triangleCoordinate_holomorphic T).comp T.cusp_holomorphic.2
+  have hdiff : DifferentiableOn ℂ f {w : ℂ | 0 < w.im} :=
+    UpperHalfPlane.mdifferentiable_iff.mp (hhol.mdifferentiable one_ne_zero)
+  have hP : AnalyticOnNhd ℂ P U := by
+    intro w hw
+    have hfa : AnalyticAt ℂ f w := hdiff.analyticAt
+      (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds (lt_trans hY0 hw))
+    have hqa : AnalyticAt ℂ q w := by dsimp only [q]; fun_prop
+    exact hfa.mul (hqa.mul ((hu (q w) (hqsmall w hw)).comp hqa))
+  let w₀ : ℂ := (T.strip_left+1/4 : ℝ) + (Y+1 : ℝ)*Complex.I
+  have hw₀im : w₀.im = Y+1 := by simp [w₀]
+  have hw₀re : w₀.re = T.strip_left+1/4 := by simp [w₀]
+  have hw₀ : w₀ ∈ U := by change Y < w₀.im; rw [hw₀im]; linarith
+  have hleft : T.strip_left < w₀.re := by rw [hw₀re]; linarith
+  have hright : w₀.re < T.strip_left+1/2 := by rw [hw₀re]; linarith
+  have hevent : P =ᶠ[𝓝 w₀] fun _ => (1 : ℂ) := by
+    filter_upwards [(isOpen_lt continuous_const Complex.continuous_im).mem_nhds hw₀,
+      (isOpen_lt continuous_const Complex.continuous_re).mem_nhds hleft,
+      (isOpen_lt Complex.continuous_re continuous_const).mem_nhds hright] with w hw hl hr
+    let z := T.cusp.symm (UpperHalfPlane.ofComplex w)
+    have hz : Y < (T.cusp z : ℂ).im := by rw [hcoords w hw]; exact hw
+    have hch : z ∈ T.chamber := (T.strip z (lt_of_le_of_lt hY hz)).mpr (by
+      rw [hcoords w hw]; exact ⟨hl,hr⟩)
+    have hv := he z hch hz
+    simpa only [P,f,q,z,triangleCuspExponential,hcoords w hw] using hv
+  have hall : Set.EqOn P (fun _ => (1 : ℂ)) U := hP.eqOn_of_preconnected_of_eventuallyEq
+    analyticOnNhd_const (convex_halfSpace_im_gt Y).isPreconnected hw₀ hevent
+  refine ⟨ε,Y,hε,hY,u,hu,hun 0 (Metric.mem_ball_self hε),?_⟩
+  intro z hz
+  refine ⟨hsmall z hz,?_⟩
+  have hprod := hall hz
+  have hprod' : triangleCoordinate T z * (triangleCuspExponential T z * u (triangleCuspExponential T z)) = 1 := by
+    simpa only [P,f,q,UpperHalfPlane.ofComplex_apply,T.cusp.symm_apply_apply,triangleCuspExponential] using hprod
+  have hf0 : triangleCoordinate T z ≠ 0 := by
+    intro hzero
+    rw [hzero,zero_mul] at hprod'
+    exact zero_ne_one hprod'
+  apply mul_left_cancel₀ hf0
+  rw [mul_inv_cancel₀ hf0]
+  exact hprod'.symm
 
 end
 end ComplexGeometry
