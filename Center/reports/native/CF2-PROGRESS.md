@@ -98,7 +98,8 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 | 3 review fixes | in progress | see below | pending list above, in order F5 rest, F4, F6, F7, F10, F12, F13, F8/F9/F11 |
 | 3 · F5 CollapseSeparation `pair_discrete` | done | `17fc535b` | `inferInstance` |
 | 3 · F5 PLC relative-class copies | done | `5bf22b3b` | PLC imports SimplexGenerator, copies deleted |
-| 3 · F5 contractibility instances | done | (this commit) | new `Lib/Topology/Homotopy/UnitIntervalContractible.lean`; Lib + CF2 chain green |
+| 3 · F5 contractibility instances | done | `74fbafa1` | new `Lib/Topology/Homotopy/UnitIntervalContractible.lean`; Lib + CF2 chain green |
+| 3 · F5 `singularHomologyMap_comp_apply` → HomotopyInvariance | done | (this commit) | full Lib + Center green |
 | 4 Finish checks | pending | — | as the brief lists |
 
 ## Tooling (scratch, not committed)

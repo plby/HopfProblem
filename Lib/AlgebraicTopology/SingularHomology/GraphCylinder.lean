@@ -155,7 +155,7 @@ theorem mixed_cycle {E Γ X : Type} [Fintype E] [TopologicalSpace Γ] [Topologic
         (_root_.PeriodTorusHigherHomology.coordinateH1Equiv m v)) =
       singularHomologyMap F 2 (_root_.SingularHomology.crossProductHomology Γ ProjectiveLineCylinder.Circle 1
         (ModuleHomology.cycleClass _ 1 zΓ) circleClass) := by
-    rw [hv, ← singularHomologyMap_comp_apply']
+    rw [hv, singularHomologyMap_comp_apply]
     congr 1
     have hn := _root_.SingularHomology.crossProductHomology_natural (ContinuousMap.id Γ) g 1
       (ModuleHomology.cycleClass _ 1 zΓ) circleClass
@@ -226,7 +226,7 @@ theorem replace_base_cycle {Γ B T X : Type} [TopologicalSpace Γ] [TopologicalS
     singularHomologyMap c 2 (_root_.SingularHomology.crossProductHomology B T 1 β v) =
       singularHomologyMap (c.comp (i.prodMap (ContinuousMap.id T))) 2
         (_root_.SingularHomology.crossProductHomology Γ T 1 a v) := by
-  rw [← hβ, ← singularHomologyMap_comp_apply']
+  rw [← hβ, singularHomologyMap_comp_apply]
   congr 1
   have hn := _root_.SingularHomology.crossProductHomology_natural i (ContinuousMap.id T) 1 a v
   have hid : (HomologicalComplex.homologyMap (singularChainMap (ContinuousMap.id T)) 1).hom v = v := by

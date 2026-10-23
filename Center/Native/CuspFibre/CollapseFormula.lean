@@ -205,7 +205,7 @@ theorem collapseMatrix_formula [ModelHypotheses] (a : H F 2) :
     collapseMatrix (_root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates a) := by
   have hb : Hmap collapse 2 (Hmap baseIncl 2 (_root_.PeriodTorusHigherHomology.productTorusTopClass 2)) =
       Hmap baseSection 2 (_root_.PeriodTorusHigherHomology.productTorusTopClass 2) :=
-    _root_.SingularHomology.ProjectiveLineCylinder.singularHomologyMap_comp_apply' _ _ 2 _
+    (_root_.SingularHomology.singularHomologyMap_comp_apply _ _ 2 _).symm
   have hang : Hmap collapse 2
       (Hmap angularIncl 2 (_root_.PeriodTorusHigherHomology.productTorusTopClass 2)) = 0 :=
     LinearMap.congr_fun angular_two_killed _

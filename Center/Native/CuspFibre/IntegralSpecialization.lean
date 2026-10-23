@@ -461,7 +461,7 @@ theorem nativeCollapse_formula (a : _root_.SingularMayerVietoris.SingularHomolog
       _root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2
         (_root_.Geometry.Toric.A2.Hmap _root_.Geometry.Toric.A2.collapse 2 a) := by
     rw [_root_.SingularHomology.homeomorphHomologyEquiv_apply]
-    exact (_root_.SingularHomology.ProjectiveLineCylinder.singularHomologyMap_comp_apply' _ _ 2 a).symm
+    exact _root_.SingularHomology.singularHomologyMap_comp_apply _ _ 2 a
   change _root_.Geometry.Toric.A2.fibreHomologyCoordinates 2
     ((_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm
       (_root_.SingularMayerVietoris.singularHomologyMap nativeCollapse 2 a)) = _

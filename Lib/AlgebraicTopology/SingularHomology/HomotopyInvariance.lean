@@ -87,6 +87,16 @@ theorem SingularHomology.singularHomologyMap_comp {X Y Z : Type} [TopologicalSpa
       (TopCat.ofHom f) (TopCat.ofHom g)
   exact congrArg ModuleCat.Hom.hom h
 
+/-- Functoriality of singular homology, applied to a class. -/
+theorem SingularHomology.singularHomologyMap_comp_apply {X Y Z : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (n : ℕ)
+    (x : SingularMayerVietoris.SingularHomology X n) :
+    SingularMayerVietoris.singularHomologyMap (g.comp f) n x =
+      SingularMayerVietoris.singularHomologyMap g n
+        (SingularMayerVietoris.singularHomologyMap f n x) := by
+  rw [SingularHomology.singularHomologyMap_comp]
+  rfl
+
 /-- A homotopy between two continuous maps induces a chain homotopy between the two singular
 chain maps.  This repackages Mathlib's
 `TopCat.Homotopy.singularChainComplexFunctorObjMap` for the singular chain complex of

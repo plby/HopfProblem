@@ -119,7 +119,7 @@ theorem productF_crossProduct (β v : L) :
         (_root_.PeriodTorusHigherHomology.coordinateH1 4 (angularMatrix *ᵥ v)) := by
   rw [productF_eq_addition]
   change singularHomologyMap _ 2 _ = singularHomologyMap _ 2 _
-  rw [← singularHomologyMap_comp_apply']
+  rw [_root_.SingularHomology.singularHomologyMap_comp_apply]
   congr 1
   have hn := _root_.SingularHomology.crossProductHomology_natural baseIncl angularIncl 1
     (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 2 β)
@@ -238,9 +238,9 @@ theorem mixedCycle_collapse [ModelHypotheses] (β v : L) :
         (collapseGraphChain β) (collapseGraphChain_cycle β)))
     (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 2 β)
     (_root_.PeriodTorusHigherHomology.coordinateH1Equiv 2 v) (collapseGraphChain_class β)
-  rw [← productF_crossProduct_mixedCycle, singularHomologyMap_comp_apply', hbase]
+  rw [← productF_crossProduct_mixedCycle, ← _root_.SingularHomology.singularHomologyMap_comp_apply, hbase]
   refine hmix.trans (Finset.sum_congr rfl fun k _ => ?_)
-  rw [collapseCharacter_row, doubleClass_eq_sphere, ← singularHomologyMap_comp_apply']
+  rw [collapseCharacter_row, doubleClass_eq_sphere, _root_.SingularHomology.singularHomologyMap_comp_apply]
 
 theorem baseIncl_topClass_coordinates :
   _root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates

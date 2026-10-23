@@ -277,3 +277,10 @@ ledger §3.
   `OrientedPolygon.contractibleSpace_square`, and the stock `unitInterval_contractibleSpace` of
   `SingularCochains/RelativeCup.lean`; the three files import the new module. No instance was used
   by name. (The merged audit files also get the missing blank line before S3's first section.)
+- **F5, `singularHomologyMap_comp_apply'`.** The general functoriality lemma parked in the
+  projective-line file (`SingularHomology.ProjectiveLineCylinder.singularHomologyMap_comp_apply'`,
+  `g (f x) = (g ∘ f) x`) is deleted; `SingularHomology.singularHomologyMap_comp_apply`
+  (`(g ∘ f) x = g (f x)`, the Mathlib orientation) now sits beside `singularHomologyMap_comp` in
+  `Lib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean`. The rewrite sites in
+  ProjectiveLineCylinder, GraphCylinder, MixedCollapse, CollapseFormula (CF2 N14) and
+  IntegralSpecialization (CF2 N15) are flipped accordingly. `lake.sh build Lib Center` green.

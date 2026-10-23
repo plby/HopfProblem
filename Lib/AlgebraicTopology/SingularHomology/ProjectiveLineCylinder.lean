@@ -299,12 +299,6 @@ def cylinderClass : RelativeHomology (unitInterval × Circle) cylinderBoundary 2
 
 /-! ### The first homology of the circle -/
 
-theorem singularHomologyMap_comp_apply' {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X, Y)) (g : C(Y, Z)) (n : ℕ) (x : SingularHomology X n) :
-    singularHomologyMap g n (singularHomologyMap f n x) = singularHomologyMap (g.comp f) n x := by
-  rw [_root_.SingularHomology.singularHomologyMap_comp]
-  rfl
-
 /-- The generator `[S¹] ∈ H₁(S¹)`: the class of the positive loop. -/
 def circleClass : SingularHomology Circle 1 :=
   loopHomologyClass _root_.PeriodTorusHigherHomology.CirclePaths.positiveLoop
@@ -495,14 +489,14 @@ theorem cylinderClass_generates : Submodule.span ℤ {cylinderClass} = ⊤ := by
       (subspaceHomologyMap cylinderBoundary 1 (singularHomologyMap bottomCircle 1 a)) = a := by
     change singularHomologyMap ContinuousMap.snd 1 (singularHomologyMap (subtypeInclusion _) 1
       (singularHomologyMap bottomCircle 1 a)) = a
-    rw [singularHomologyMap_comp_apply', singularHomologyMap_comp_apply', hsb,
+    rw [← singularHomologyMap_comp_apply, ← singularHomologyMap_comp_apply, hsb,
       _root_.SingularHomology.singularHomologyMap_id]
     rfl
   have e2 : singularHomologyMap (ContinuousMap.snd : C(unitInterval × Circle, Circle)) 1
       (subspaceHomologyMap cylinderBoundary 1 (singularHomologyMap topCircle 1 b)) = b := by
     change singularHomologyMap ContinuousMap.snd 1 (singularHomologyMap (subtypeInclusion _) 1
       (singularHomologyMap topCircle 1 b)) = b
-    rw [singularHomologyMap_comp_apply', singularHomologyMap_comp_apply', hst,
+    rw [← singularHomologyMap_comp_apply, ← singularHomologyMap_comp_apply, hst,
       _root_.SingularHomology.singularHomologyMap_id]
     rfl
   rw [e1, e2] at hproj
@@ -1189,15 +1183,15 @@ theorem cylinderMul_cylinderClass (n : ℤ) :
   have hnat := LinearMap.congr_fun
     (pairConnecting_naturality (cylinderMul n) (cylinderMul_boundary n) 1) cylinderClass
   simp only [LinearMap.comp_apply] at hnat
-  rw [← hnat, map_zsmul, pairConnecting_cylinderClass, map_sub, singularHomologyMap_comp_apply',
-    singularHomologyMap_comp_apply']
+  rw [← hnat, map_zsmul, pairConnecting_cylinderClass, map_sub, ← singularHomologyMap_comp_apply,
+    ← singularHomologyMap_comp_apply]
   have ht : (pairRestrict (cylinderMul n) (cylinderMul_boundary n)).comp topCircle =
       topCircle.comp (circleMul n) := by
     ext1 s; rfl
   have hb : (pairRestrict (cylinderMul n) (cylinderMul_boundary n)).comp bottomCircle =
       bottomCircle.comp (circleMul n) := by
     ext1 s; rfl
-  rw [ht, hb, ← singularHomologyMap_comp_apply', ← singularHomologyMap_comp_apply',
+  rw [ht, hb, singularHomologyMap_comp_apply, singularHomologyMap_comp_apply,
     circleMul_circleClass, map_zsmul, map_zsmul, zsmul_sub]
 
 theorem polarMap_degree (n : ℤ) :
