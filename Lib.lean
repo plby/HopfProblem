@@ -854,6 +854,7 @@ import Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Lib.AlgebraicTopology.SingularHomology.GraphCylinder
 import Lib.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Lib.Topology.Homotopy.UnitIntervalContractible
+import Lib.Geometry.Toric.A2.MixedCycleCoordinates
 
 /-!
 # Reusable V10 Section 6 library

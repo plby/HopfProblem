@@ -12045,3 +12045,14 @@ is an evidence command rather than library content.
 #print axioms unitInterval.contractibleSpace
 #check @unitInterval.pi_contractibleSpace
 #print axioms unitInterval.pi_contractibleSpace
+
+/-! ## `Lib.Geometry.Toric.A2.MixedCycleCoordinates` (CF2 review fix F6) -/
+
+#check @Geometry.Toric.A2.coordinates_product11_basis
+#print axioms Geometry.Toric.A2.coordinates_product11_basis
+#check @Geometry.Toric.A2.productF_eq_addition
+#print axioms Geometry.Toric.A2.productF_eq_addition
+#check @Geometry.Toric.A2.productF_crossProduct
+#print axioms Geometry.Toric.A2.productF_crossProduct
+#check @Geometry.Toric.A2.coordinates_product11
+#print axioms Geometry.Toric.A2.coordinates_product11

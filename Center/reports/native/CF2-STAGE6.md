@@ -315,3 +315,15 @@ ledger §3.
   moved to `Lib/AlgebraicTopology/SingularHomology/TorusCoordinates.lean` as
   `PeriodTorusHigherHomology.coordinateProjection_trans`, generalised from `TB`/`Fin 2` to
   `ProductTorus n`. No new imports. `lake.sh build Lib Center` green.
+- **F6, `MixedCollapse.lean` (N10).** The FREE source-coordinate lemmas `coordinates_product11_basis`,
+  `productF_eq_addition`, `productF_crossProduct`, `coordinates_product11` moved verbatim (names
+  unchanged) to the new Lib file `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean` (imports
+  `Lib.Geometry.Toric.A2.HomologySurjectivity`, `Lib.AlgebraicTopology.SingularHomology.TorusExterior`,
+  `Lib.AlgebraicTopology.SingularHomology.CrossProduct.Naturality`; registered in `Lib.lean`, probed
+  in `Lib/AxiomAudit.lean`); `MixedCollapse.lean` imports it. Not `MixedCycles.lean` as the review
+  suggests: `HomologySurjectivity` (home of `baseMatrix`) imports `MixedCycles`, so that would be an
+  import cycle. Kept in the CHARGED file (recorded outputs, recorded file):
+  `projectiveLineClass_eq_positiveClass`, `productF_crossProduct_mixedCycle`,
+  `baseIncl_topClass_coordinates`, `angularIncl_topClass_coordinates`. For the same reason the N14
+  helper `torusH2_decomposition` (`CollapseFormula.lean`) stays: it uses the two recorded
+  `…_topClass_coordinates`. `lake.sh build Lib Center` green.
