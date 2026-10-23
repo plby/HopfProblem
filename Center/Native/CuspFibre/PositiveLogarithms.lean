@@ -28,20 +28,6 @@ abbrev PositiveInteriorTube (ε : ℝ) := {p : Positive // 0<positiveDepth p ∧
 
 /-! ### The exponential points -/
 
-/-- The real coordinates `(e^{(log t) z₀}, e^{(log t) z₁}, t)`. -/
-private def expVector (z : Fin 2 → ℝ) (t : ℝ) : Fin 3 → ℝ :=
-  ![Real.exp (Real.log t * z 0), Real.exp (Real.log t * z 1), t]
-
-private theorem expVector_pos (z : Fin 2 → ℝ) {t : ℝ} (ht : 0 < t) (k : Fin 3) :
-    0 < expVector z t k := by
-  fin_cases k <;> simp [expVector, Real.exp_pos, ht]
-
-private theorem expVector_complex (z : Fin 2 → ℝ) (t : ℝ) :
-    (![Complex.exp ((Real.log t)*z 0), Complex.exp ((Real.log t)*z 1),(t:ℂ)] : C3) =
-      fun k => ((expVector z t k : ℝ) : ℂ) := by
-  funext k
-  fin_cases k <;> simp [expVector, Complex.ofReal_exp]
-
 /-- The torus coordinates of a torus point with real positive coordinates are real
 nonnegative. -/
 private theorem torusCoordinates_real (v : Fin 3 → ℝ) (hv : ∀ k, 0 < v k) (i : Fin 3) :
@@ -100,11 +86,6 @@ height. -/
 private theorem depth_projection (p : PositiveCover) :
     positiveDepth (positiveCoverProjection p) = (height p.val.val).re := rfl
 
-/-- The last torus coordinate is the height. -/
-private theorem torusCoordinate_two' (y : Y) : torusCoordinate y 2 = height y := by
-  rw [← chart_out y, torusCoordinate_chart, height_chart, prod_eq_charValue]
-  rfl
-
 /-- A positive point of the tube of positive depth has real height and real positive torus
 coordinates. -/
 private theorem positive_coordinates (p : PositiveCover)
@@ -151,7 +132,7 @@ theorem positiveLogLift_deck [ModelHypotheses] (p p' : PositiveCover)
       torusCoordinate p.val.val 2 ^ μ 1, torusCoordinate p.val.val 2] := by
     rw [h, hU, deck_torusPoint, torusCoordinate_torusPoint, torusCoordinate_torusPoint]
   set t := positiveDepth (positiveCoverProjection p) with ht
-  have ht2 : torusCoordinate p.val.val 2 = (t : ℂ) := by rw [torusCoordinate_two', hheight]
+  have ht2 : torusCoordinate p.val.val 2 = (t : ℂ) := by rw [torusCoordinate_two_eq_height, hheight]
   have hlog : Real.log t ≠ 0 := log_depth_ne_zero p hp
   funext i
   simp only [positiveLogLift, Pi.add_apply]
@@ -291,15 +272,12 @@ private theorem positiveExpCover_add [ModelHypotheses] (ε : ℝ) (hε : 0<ε �
     rw [mul_add, Real.exp_add, hexp, Complex.ofReal_mul, Complex.ofReal_zpow]
   · rfl
 
-private theorem log_ne_zero_of_mem (ε : ℝ) (hε : 0<ε ∧ ε<1) (t : Set.Ioo (0:ℝ) ε) :
-    Real.log t.val ≠ 0 :=
-  (Real.log_neg t.2.1 (t.2.2.trans hε.2)).ne
-
 /-- The logarithmic lift of the exponential point is the given point of the plane. -/
 private theorem positiveLogLift_positiveExpCover [ModelHypotheses] (ε : ℝ) (hε : 0<ε ∧ ε<1)
     (z : Fin 2 → ℝ) (t : Set.Ioo (0:ℝ) ε) :
     positiveLogLift (positiveExpCover ε hε z t) = z := by
-  have hlog := log_ne_zero_of_mem ε hε t
+  have hlog : Real.log t.val ≠ 0 :=
+    Real.log_ne_zero_of_pos_of_ne_one t.2.1 (t.2.2.trans hε.2).ne
   have hc : torusCoordinate (positiveExpCover ε hε z t).val.val =
       fun k => ((expVector z t.val k : ℝ) : ℂ) := by
     show torusCoordinate (expPoint z t.val t.2.1) = _
@@ -337,7 +315,7 @@ private theorem positiveExpCover_positiveLogLift [ModelHypotheses] (ε : ℝ) (h
   · exact hexp 0
   · exact hexp 1
   · show ((d : ℝ) : ℂ) = torusCoordinate p.1.val.val 2
-    rw [torusCoordinate_two', hheight]
+    rw [torusCoordinate_two_eq_height, hheight]
 
 /-- The projection of the positive part of the tube over the interior. -/
 private def restrictC (ε : ℝ) :

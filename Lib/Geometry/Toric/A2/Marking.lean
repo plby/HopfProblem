@@ -113,6 +113,22 @@ theorem continuous_sectorMark_uncurry [ModelHypotheses] {X : Type} [TopologicalS
   exact continuous_sectorMarkLift (hr.comp continuous_fst) _ (hs.comp continuous_fst)
     continuous_snd
 
+/-! ### Exponential coordinates -/
+
+/-- The real coordinates `(e^{(log t) z₀}, e^{(log t) z₁}, t)`. -/
+def expVector (z : Fin 2 → ℝ) (t : ℝ) : Fin 3 → ℝ :=
+  ![Real.exp (Real.log t * z 0), Real.exp (Real.log t * z 1), t]
+
+theorem expVector_pos (z : Fin 2 → ℝ) {t : ℝ} (ht : 0 < t) (k : Fin 3) :
+    0 < expVector z t k := by
+  fin_cases k <;> simp [expVector, Real.exp_pos, ht]
+
+theorem expVector_complex (z : Fin 2 → ℝ) (t : ℝ) :
+    (![Complex.exp ((Real.log t)*z 0), Complex.exp ((Real.log t)*z 1),(t:ℂ)] : C3) =
+      fun k => ((expVector z t k : ℝ) : ℂ) := by
+  funext k
+  fin_cases k <;> simp [expVector, Complex.ofReal_exp]
+
 /-! ### Torus coordinates of a point of the dense torus -/
 
 /-- The torus coordinates `u_k = χ^{e_k}` of a point of `Y`. -/
@@ -123,6 +139,14 @@ def torusCoordinate (y : Y) : C3 := fun k =>
 /-- The torus coordinates of a chart point are its character values at the basis characters. -/
 theorem torusCoordinate_chart (σ : Tri) (x : C3) (k : Fin 3) :
     torusCoordinate (chart σ x) k = charValue (σ, x) (Pi.single k 1) := rfl
+
+/-- The last torus coordinate is the height. -/
+theorem torusCoordinate_two_eq_height (y : Y) : torusCoordinate y 2 = height y := by
+  induction y using Quotient.inductionOn with
+  | h p =>
+    show charValue p (Pi.single 2 1) = ∏ i, p.2 i
+    rw [prod_eq_charValue]
+    rfl
 
 /-- The pairing with a basis character is a coordinate. -/
 theorem pair_single (k : Fin 3) (v : N) : pair (Pi.single k 1) v = v k := by
