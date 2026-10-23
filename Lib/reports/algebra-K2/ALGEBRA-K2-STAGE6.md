@@ -493,3 +493,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N25 matched (whitespace normalised)
 - axioms (outputs and helpers): 12 names; 0 none, 12 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B26 (N26) — `Lib/Algebra/ProjectorExchange/Conjugacy.lean`
+
+- commit: B26 commit (`feat(Lib): both orientation classes of pairs occur`)
+- outputs (4): `coordinatePair`, `reversePair`, `orientation_reversal_matrices`, `both_orientation_signs`
+- helpers (public, mathematics-only Lean details): `ringHomPair`, `toLinRingHom`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Conjugacy` — exit 0, `Build completed successfully (1983 jobs).`
+- signatures: ledger §2 records of N26 matched (whitespace normalised)
+- axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

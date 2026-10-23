@@ -364,4 +364,78 @@ theorem neg_intertwiner_det {E : Type v} {E' : Type w}
     (LinearMap.toMatrix b c (-h)).det = (LinearMap.toMatrix b c h).det := by
   rw [map_neg, Matrix.det_neg]; simp
 
+/-- The image of a pair under a ring map. -/
+def ringHomPair {B : Type u} [Ring B] {C : Type v} [Ring C] (f : B →+* C) (s : Pair B) : Pair C where
+  P := f s.P
+  F := f s.F
+  P_sq := by rw [← map_pow, s.P_sq]
+  F_sq := by rw [← map_pow, s.F_sq, map_one]
+  exchange := by rw [← map_mul, ← map_mul, s.exchange, map_sub, map_one]
+
+/-- The standard pair of coordinate endomorphisms of `R²`. -/
+def coordinatePair (R : Type u) [CommRing R] : Pair (Module.End R (Fin 2 → R)) where
+  P := Matrix.toLin' (projectorMatrix R)
+  F := Matrix.toLin' (exchangeMatrix R)
+  P_sq := (ringHomPair (Matrix.toLinAlgEquiv' (R := R) (n := Fin 2)).toRingEquiv.toRingHom
+    (matrixPair R)).P_sq
+  F_sq := (ringHomPair (Matrix.toLinAlgEquiv' (R := R) (n := Fin 2)).toRingEquiv.toRingHom
+    (matrixPair R)).F_sq
+  exchange := (ringHomPair (Matrix.toLinAlgEquiv' (R := R) (n := Fin 2)).toRingEquiv.toRingHom
+    (matrixPair R)).exchange
+
+/-- The pair with the exchange involution negated. -/
+def reversePair {B : Type u} [Ring B] (s : Pair B) : Pair B where
+  P := s.P
+  F := -s.F
+  P_sq := s.P_sq
+  F_sq := by rw [neg_sq, s.F_sq]
+  exchange := by rw [neg_mul, neg_mul_neg, s.exchange]
+
+set_option linter.unusedSimpArgs false in
+/-- Conjugation by `!![1, 0; 0, -1]` fixes the projector and negates the exchange matrix. -/
+theorem orientation_reversal_matrices :
+    let D : Matrix (Fin 2) (Fin 2) ℤ := !![1,0;0,-1]
+    D.det = -1 ∧ D * projectorMatrix ℤ * D = projectorMatrix ℤ ∧
+    D * exchangeMatrix ℤ * D = -exchangeMatrix ℤ ∧
+    D * !![0,1;0,0] * D = -!![0,1;0,0] ∧
+    D * !![0,-1;1,0] * D = -!![0,-1;1,0] ∧
+    D * !![-1,1;-1,0] * D = !![-1,-1;1,0] ∧
+    D * !![1,-1;0,1] * D = !![1,1;0,1] := by
+  intro D
+  refine ⟨by simp [D, Matrix.det_fin_two_of], ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [D, Matrix.mul_apply, Fin.sum_univ_two, projectorMatrix, exchangeMatrix])
+
+/-- The matrices of endomorphisms in a basis, as a ring map into endomorphisms. -/
+def toLinRingHom {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
+    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
+    Matrix ι ι R →+* Module.End R E where
+  toFun := Matrix.toLin b b
+  map_one' := Matrix.toLin_one b
+  map_mul' M N := Matrix.toLin_mul b b b M N
+  map_zero' := map_zero _
+  map_add' := map_add _
+
+/-- Every lattice of rank two carries orientation signs of both kinds. -/
+theorem both_orientation_signs {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (h : Module.finrank ℤ E = 2)
+    (o : IntegralOrientation E) :
+    (∃ (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)),
+      orientationSign o s b = 1) ∧
+    (∃ (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)),
+      orientationSign o s b = -1) := by
+  let s := ringHomPair (toLinRingHom (Module.finBasisOfFinrankEq ℤ E h)) (matrixPair ℤ)
+  obtain ⟨b⟩ := exists_range_basis s h
+  have hrev : orientationSign o (reversePair s) b = -orientationSign o s b := by
+    have hv : basisVolume (exchangeBasis (reversePair s) b) = -basisVolume (exchangeBasis s b) := by
+      obtain ⟨r0, r1⟩ := exchangeBasis_apply (reversePair s) b
+      obtain ⟨e0, e1⟩ := exchangeBasis_apply s b
+      simp only [basisVolume, r0, r1, e0, e1]
+      change exteriorPower.ιMulti ℤ 2 ![(b 0 : E), (-s.F) (b 0)] = _
+      rw [LinearMap.neg_apply, ιMulti_snd_neg]
+    simp only [orientationSign, hv, map_neg, Finsupp.coe_neg, Pi.neg_apply]
+  rcases (orientationSign_independent o s b b).2 with h1 | h1
+  · exact ⟨⟨s, b, h1⟩, ⟨reversePair s, b, by rw [hrev, h1]⟩⟩
+  · exact ⟨⟨reversePair s, b, by rw [hrev, h1, neg_neg]⟩, ⟨s, b, h1⟩⟩
+
 end ProjectorExchange

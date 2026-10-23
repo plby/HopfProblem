@@ -12643,3 +12643,15 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.basisVolume_exchangeBasis
 #check @ProjectorExchange.map_basisVolume
 #print axioms ProjectorExchange.map_basisVolume
+#check @ProjectorExchange.coordinatePair
+#print axioms ProjectorExchange.coordinatePair
+#check @ProjectorExchange.reversePair
+#print axioms ProjectorExchange.reversePair
+#check @ProjectorExchange.orientation_reversal_matrices
+#print axioms ProjectorExchange.orientation_reversal_matrices
+#check @ProjectorExchange.both_orientation_signs
+#print axioms ProjectorExchange.both_orientation_signs
+#check @ProjectorExchange.ringHomPair
+#print axioms ProjectorExchange.ringHomPair
+#check @ProjectorExchange.toLinRingHom
+#print axioms ProjectorExchange.toLinRingHom

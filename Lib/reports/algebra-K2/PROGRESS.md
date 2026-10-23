@@ -37,10 +37,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B23 | N23 | B23 commit (`feat(Lib): integral conjugacy of projector–exchange pairs`) |
 | B24 | N24 | B24 commit (`feat(Lib): intertwiners of projector–exchange pairs in rank two`) |
 | B25 | N25 | B25 commit (`feat(Lib): orientation signs and oriented conjugacy of pairs`) |
+| B26 | N26 | B26 commit (`feat(Lib): both orientation classes of pairs occur`) |
 
 ## Next
 
-B26 (N26): `coordinatePair`, `reversePair`, `orientation_reversal_matrices`, `both_orientation_signs`, appended to `Lib/Algebra/ProjectorExchange/Conjugacy.lean`.
+B27 (N27): create `Lib/Algebra/ProjectorExchange/GroupImage.lean` (NEWMOD=1) with `CyclicFactors`, `CoreGroup` and the representation.
 
 ## Blocked / returns
 
