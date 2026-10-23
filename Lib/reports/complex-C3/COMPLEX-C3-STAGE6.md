@@ -3128,7 +3128,7 @@ ComplexGeometry.RealForm : (V : Type u_1) →
 
 ## C3-N06 — Exact-kernel fibre description, amended implementation
 
-- Commit: N06_BOUNDARY_COMMIT (the boundary commit containing this section).
+- Commit: ebf09986.
 - Destination: `Lib/Geometry/Complex/FibreQuotient.lean`; exact legacy import and visibility.
 - The earlier N06 return is resolved by the amendment. Conjugating translations proves lattice
   invariance; equality of lifts modulo the exact kernel defines the residual action. The actual
@@ -3173,3 +3173,45 @@ ComplexGeometry.ExactLatticeExtension.translation_shift
 - Axiom check: all 27 outputs have axiom sets contained in `[propext, Classical.choice, Quot.sound]`; no additional axiom.
 - Registered in `Lib.lean`; all 27 outputs appended to `Lib/AxiomAudit.lean`.
 - `git diff --check`: exit 0. No forbidden stand-ins or new hypotheses.
+
+
+## Standard-gate checkpoint after N03 and N06, 2026-10-23
+
+The first comprehensive build detected that this seat's two `Lib.lean` imports
+had been appended after its module documentation. They are now in the existing
+import block. No pre-existing import or supplier declaration changed. All gates
+below were rerun after this correction through the guarded wrapper, with the
+required Git environment and `taskset -c 16-19`.
+
+```text
+build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9928 jobs).  [exit 0]
+build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9644 jobs).  [exit 0]
+build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9888 jobs).  [exit 0]
+python3 scripts/lib_stock_census.py --check
+stock declarations under Hopf/: 38
+ratchet PASS: 38 <= baseline 1648
+```
+
+The comprehensive audit logs contain no axiom outside
+`[propext, Classical.choice, Quot.sound]` (8,298 axiom lists in the audit
+build; 837 in the standard build). Import-isolation checks: zero prohibited
+imports under Lib, Shared, and Center. `git diff --check`: exit 0.
+
+The completed charged target available at this point is the existing
+`Center.Native.Complex.native_hermitian_signature` in
+`Center.Native.Complex.GraphAlgebra`. Its closure checks are:
+
+```text
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
+```
+
+Both commands exited 0. These certify that completed target only. The
+requested final PeriodPlane target has not been constructed yet; its closure
+checks remain due when its boundary is implemented. Logs are in this seat's
+`scratch/Final-*.log`; `scratch/Final-status.txt` records five exit-zero statuses.
+
+C3-N49 is in progress. No new Stage-5 or Stage-1–3 return is established.

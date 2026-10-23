@@ -32,11 +32,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N03: `42e91a02`, 38 outputs. Focused build: `Build completed successfully (8719 jobs).` All 38 public types match; all axioms permitted.
 
-- C3-N06: `N06_BOUNDARY_COMMIT` (the boundary commit containing this entry), 27 outputs. Focused build: `Build completed successfully (8748 jobs).` All 27 types match; all axioms permitted.
+- C3-N06: `ebf09986`, 27 outputs. Focused build: `Build completed successfully (8748 jobs).` All 27 types match; all axioms permitted.
 
 ## In progress
 
 N03 and N06 are complete against the amended ledger. Fifteen boundaries are now complete.
+N49 is in progress: the chamber avoids the reflection loci; the centered disc
+coordinate, its inverse homeomorphism, and chamber connectedness are proved in
+a draft. The primitive-sector conclusion remains.
+
+The comprehensive standard, chain, and audit builds pass after correcting this
+seat's two root import positions. Existing GraphAlgebra charged-target closures
+are zero for Shared.Proof.LCP and Hopf. See the receipt for the exact lines.
 
 ## Next
 
