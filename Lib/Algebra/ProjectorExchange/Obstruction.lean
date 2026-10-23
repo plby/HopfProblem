@@ -81,20 +81,6 @@ theorem rank_obstruction {E : Type v} [AddCommGroup E] [Module ℤ E]
   refine ⟨⟨_, hrk.trans (two_mul _)⟩, by rw [hr], by rw [hr]; exact hprim,
     fun h1 => by rw [hrk, h1], fun r hr' => by omega⟩
 
-/-- Conjugate submodules under a linear automorphism have the same rank. -/
-theorem finrank_map_equiv {E : Type v} [AddCommGroup E] [Module ℤ E] (h : E ≃ₗ[ℤ] E)
-    (p : Submodule ℤ E) :
-    Module.finrank ℤ (p.map h.toLinearMap) = Module.finrank ℤ p := by
-  let e : p ≃+ p.map h.toLinearMap :=
-    { toFun := fun x => ⟨h x, Submodule.mem_map_of_mem x.2⟩
-      invFun := fun y => ⟨h.symm y, by
-        obtain ⟨x, hx, hxy⟩ := y.2
-        rw [← hxy]; simpa using hx⟩
-      left_inv := fun x => Subtype.ext (h.symm_apply_apply (x : E))
-      right_inv := fun y => Subtype.ext (h.apply_symm_apply (y : E))
-      map_add' := fun x y => Subtype.ext (map_add h (x : E) y) }
-  exact e.toIntLinearEquiv.finrank_eq.symm
-
 /-- An endomorphism with range of rank two is not conjugate, up to sign, to the nilpotent of a
 pair whose idempotent has rank one. -/
 theorem rank_two_nilpotent_not_rank_one {E : Type v} [AddCommGroup E] [Module ℤ E]
@@ -110,7 +96,9 @@ theorem rank_two_nilpotent_not_rank_one {E : Type v} [AddCommGroup E] [Module �
       (LinearEquiv.range h.symm), LinearMap.range_comp, (nilpotent_range_ker s).1]
   have hrk : Module.finrank ℤ
       (LinearMap.range (h.toLinearMap * coreNilpotent s * h.symm.toLinearMap)) = 1 := by
-    rw [hrange, finrank_map_equiv, hs]
+    rw [hrange, ← hs]
+    convert LinearEquiv.finrank_map_eq h (LinearMap.range s.P) using 2 <;>
+      exact Subsingleton.elim _ _
   constructor
   · rintro rfl; omega
   · rintro rfl; rw [LinearMap.range_neg] at hA; omega

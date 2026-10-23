@@ -12727,8 +12727,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.rank_obstruction
 #check @ProjectorExchange.rank_two_nilpotent_not_rank_one
 #print axioms ProjectorExchange.rank_two_nilpotent_not_rank_one
-#check @ProjectorExchange.finrank_map_equiv
-#print axioms ProjectorExchange.finrank_map_equiv
 #check @ProjectorExchange.mapPair
 #print axioms ProjectorExchange.mapPair
 #check @ProjectorExchange.exchange_square

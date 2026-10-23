@@ -752,3 +752,7 @@ amendment candidate of P018a).
 - Inverse.lean `irreducible_of_natDegree_eq_two`: profile-forced duplicate of Mathlib
   `Polynomial.irreducible_iff_roots_eq_zero_of_degree_le_three`
   (`Mathlib/Algebra/Polynomial/SpecificDegree.lean`, outside the frozen N19 import profile); kept.
+- Obstruction.lean `finrank_map_equiv` = Mathlib `LinearEquiv.finrank_map_eq`: deleted
+  (branch-only helper, replaced by the Mathlib original); the one use in
+  `rank_two_nilpotent_not_rank_one` bridges the integer-module diamond of the submodules with
+  `convert … using 2 <;> exact Subsingleton.elim _ _` (the F7 recipe); probe lines removed.
