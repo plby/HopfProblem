@@ -11787,21 +11787,6 @@ is an evidence command rather than library content.
 #check @MappingTorusCohomology.unrolling_restriction
 #print axioms MappingTorusCohomology.unrolling_restriction
 
-/-! ## `Lib.AlgebraicTopology.SingularCochains.LatticeTorus` (N06) -/
-
-#check @SingularIntegralCohomology.primitiveKernelHomeomorph
-#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph
-#check @SingularIntegralCohomology.primitiveKernelHomeomorph_val
-#print axioms SingularIntegralCohomology.primitiveKernelHomeomorph_val
-#check @SingularIntegralCohomology.kernelAutomorphism
-#print axioms SingularIntegralCohomology.kernelAutomorphism
-#check @SingularIntegralCohomology.kernelAutomorphism_val
-#print axioms SingularIntegralCohomology.kernelAutomorphism_val
-#check @SingularIntegralCohomology.kernelAutomorphism_det
-#print axioms SingularIntegralCohomology.kernelAutomorphism_det
-#check @SingularIntegralCohomology.primitiveKernel_invariant
-#print axioms SingularIntegralCohomology.primitiveKernel_invariant
-
 /-! ## `Lib.Topology.MappingTorus.RestrictionCohomology` (N06) -/
 
 #check @MappingTorusCohomology.unrolling_natural

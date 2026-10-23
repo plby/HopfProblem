@@ -10,6 +10,7 @@ import Unused.Geometry.Complex.PeriodFamily
 import Unused.Geometry.Complex.Examples.Shear
 import Unused.Geometry.Complex.Surface.RotationChart
 import Unused.Geometry.Complex.Surface.Quotient
+import Unused.AlgebraicTopology.SingularCochains.LatticeTorus
 import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
@@ -41,6 +42,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`, and its declarations deleted
   after the CF2 packet, restored (receipt
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
+* `Unused.AlgebraicTopology.SingularCochains.LatticeTorus`: the primitive kernel tori of
+  `Lib.AlgebraicTopology.SingularCochains.LatticeTorus`, retired from the cone-point packet
+  (receipt `Center/reports/native/SIMPLIFY-S1-STAGE6.md`, "B1 move (2026-10-23)").
 * `Unused.AlgebraicTopology.SingularCochains.RelativeCup`: a deleted duplicate instance of
   `Lib.AlgebraicTopology.SingularCochains.RelativeCup`, restored (receipt
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
