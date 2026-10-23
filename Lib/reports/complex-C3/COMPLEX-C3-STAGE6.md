@@ -2132,7 +2132,7 @@ UniformSpace.Completion.isUniformInducing_coe : ∀ (α : Type u_1) [inst : Unif
 
 ## C3-N34 — multiplicative period quotient
 
-Commit: this boundary commit (SHA recorded in the following progress update).
+Commit: `23ccb1b9`.
 
 All 39 frozen outputs are implemented:
 
@@ -2280,6 +2280,163 @@ ComplexGeometry.Atlas : (E : Type u_2) →
   ContMDiffAt (modelWithCornersSelf ℂ E₂) (modelWithCornersSelf ℂ E₃) 1 g (f x) →
     ContMDiffAt (modelWithCornersSelf ℂ E₁) (modelWithCornersSelf ℂ E₂) 1 f x →
       h =ᶠ[nhds x] g ∘ f → ContMDiffAt (modelWithCornersSelf ℂ E₁) (modelWithCornersSelf ℂ E₃) 1 h x
+```
+
+</details>
+
+## C3-N36 — countable smooth fans
+
+Commit: this boundary commit (SHA recorded in the following progress update).
+
+All 46 frozen outputs are implemented:
+
+- `ComplexGeometry.SmoothCone`
+- `ComplexGeometry.SmoothCone.realCone`
+- `ComplexGeometry.SmoothCone.characterMonoid`
+- `ComplexGeometry.SmoothCone.characterPoint`
+- `ComplexGeometry.SmoothCone.characterPointTopology`
+- `ComplexGeometry.SmoothCone.smoothChartOpen`
+- `ComplexGeometry.SmoothCone.characterCoordinate`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_apply`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse`
+- `ComplexGeometry.SmoothCone.atlas`
+- `ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic`
+- `ComplexGeometry.SmoothCone.IsFace`
+- `ComplexGeometry.SmoothCone.faceEmbedding`
+- `ComplexGeometry.SmoothCone.faceEmbedding_character`
+- `ComplexGeometry.SmoothCone.faceEmbedding_holomorphic`
+- `ComplexGeometry.SmoothFan`
+- `ComplexGeometry.fanGluingRelation`
+- `ComplexGeometry.ToricFanSpace`
+- `ComplexGeometry.toricFanTopology`
+- `ComplexGeometry.toricChartMap`
+- `ComplexGeometry.toricFanAtlas`
+- `ComplexGeometry.toricChartMap_open`
+- `ComplexGeometry.toricChartMap_covered`
+- `ComplexGeometry.toricChartMap_overlap`
+- `ComplexGeometry.IsSubfan`
+- `ComplexGeometry.restrictFan`
+- `ComplexGeometry.restrictFan_cone`
+- `ComplexGeometry.subfanEmbedding`
+- `ComplexGeometry.subfanEmbedding_chart`
+- `ComplexGeometry.subfanEmbedding_open`
+- `ComplexGeometry.finiteFan_hausdorff`
+- `ComplexGeometry.toricFan_finite_pair`
+- `ComplexGeometry.toricFan_hausdorff_secondCountable`
+- `ComplexGeometry.SmoothCone.faceEmbedding_comp`
+- `ComplexGeometry.toricChartPartialHomeomorph`
+- `ComplexGeometry.toricChartPartialHomeomorph_spec`
+- `ComplexGeometry.SmoothCone.mk`
+- `ComplexGeometry.SmoothCone.basis`
+- `ComplexGeometry.SmoothCone.dimension`
+- `ComplexGeometry.SmoothCone.dimension_le`
+- `ComplexGeometry.SmoothFan.mk`
+- `ComplexGeometry.SmoothFan.cone`
+- `ComplexGeometry.SmoothFan.injective`
+- `ComplexGeometry.SmoothFan.faces`
+- `ComplexGeometry.SmoothFan.intersections`
+
+The affine character spaces are identified with their literal smooth coordinate domains. Restriction along a face is proved to be localization at a complementary character, giving a holomorphic open embedding and a holomorphic inverse on the principal open set. The recorded relation is an equivalence relation, its quotient charts are open, and their common-face transitions define the complex atlas. Subfan maps use the same character representatives. A face is determined by its generating rays, so each pair of points lies in the required finite subfan.
+
+For finite-fan separation, the proof implements the integral separating character used in Fulton's §1.4 closed-diagonal argument (the separation lemma and character-monoid sum from §1.2): exterior rays modulo the common-face span are strictly separated, rational approximation and a common denominator give an integral character, and the common-face character monoid is the sum of the two chart monoids. Character evaluation then proves that the joint restriction has closed image. Finite-subfan openness supplies Hausdorffness in the countable case; the countable chart cover supplies second countability. No extra hypothesis or supplier change is used.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.Toric.CountableFan` — `Build completed successfully (8717 jobs).`
+
+Separate importing probe: `N36Axioms.lean`, exit 0. `N36 type comparison: 46 match; 0 mismatches`. All 46 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N36 extension
+
+The quoted suppliers and additional landed chart helpers are certified below at current HEAD, exit 0, under ruling (f). They are available through the recorded import.
+
+<details>
+<summary>Verbatim current-HEAD supplier types</summary>
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+@ComplexManifold.transport_biholomorph : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] {N : Type u_3} [inst_4 : TopologicalSpace N]
+  [IsManifold (modelWithCornersSelf ℂ E) 1 M] (h : M ≃ₜ N), ∃ e, e.toHomeomorph = h
+@ManifoldAtlasTransport.chartedSpace : {H : Type u_1} →
+  {M : Type u_2} →
+    {N : Type u_3} →
+      [inst : TopologicalSpace H] →
+        [Nonempty H] →
+          [inst_2 : TopologicalSpace M] → [inst_3 : TopologicalSpace N] → [ChartedSpace H M] → M ≃ₜ N → ChartedSpace H N
+@ManifoldAtlasTransport.isManifold : ∀ {H : Type u_1} {M : Type u_2} {N : Type u_3} [inst : TopologicalSpace H]
+  [inst_1 : Nonempty H] [inst_2 : TopologicalSpace M] [inst_3 : TopologicalSpace N] [inst_4 : ChartedSpace H M]
+  {𝕜 : Type u_4} {E : Type u_5} [inst_5 : NontriviallyNormedField 𝕜] [inst_6 : NormedAddCommGroup E]
+  [inst_7 : NormedSpace 𝕜 E] (I : ModelWithCorners 𝕜 E H) (n : WithTop ℕ∞) (h : M ≃ₜ N) [IsManifold I n M],
+  IsManifold I n N
+@ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace E M] {N : Type u_4} [inst_6 : TopologicalSpace N]
+  [inst_7 : ChartedSpace F N] {n : WithTop ℕ∞} {D : Type u_5} [inst_8 : NormedAddCommGroup D] [inst_9 : NormedSpace ℂ D]
+  {X : Type u_6} [inst_10 : TopologicalSpace X] [inst_11 : ChartedSpace D X] {φ : M → N} {g : N → X} {x : M},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) n φ x →
+    ContMDiffAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ D) n (g ∘ φ) x →
+      ContMDiffAt (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ D) n g (φ x)
+@ComplexManifold.coverAtlas : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    {X : Type u_2} →
+      [inst_1 : TopologicalSpace X] →
+        {ι : Type u_3} → (c : ι → OpenPartialHomeomorph X E) → (∀ (x : X), ∃ i, x ∈ (c i).source) → ChartedSpace E X
+@ComplexManifold.coverAtlas_isManifold : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] {ι : Type u_3} (c : ι → OpenPartialHomeomorph X E)
+  (hcov : ∀ (x : X), ∃ i, x ∈ (c i).source),
+  (∀ (i j : ι), ContDiffOn ℂ 1 (↑((c i).symm.trans (c j))) ((c i).symm.trans (c j)).source) →
+    IsManifold (modelWithCornersSelf ℂ E) 1 X
+@ComplexManifold.coverAtlas_secondCountable : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [NormedSpace ℂ E]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] {ι : Type u_3} [Countable ι] [SecondCountableTopology E]
+  (c : ι → OpenPartialHomeomorph X E), (∀ (x : X), ∃ i, x ∈ (c i).source) → SecondCountableTopology X
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ComplexManifold.holomorphic_on_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : M → N),
+  ContMDiffOn (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f ↑U ↔
+    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 fun x => f ↑x
+@ComplexManifold.open_inclusion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 Subtype.val
 ```
 
 </details>

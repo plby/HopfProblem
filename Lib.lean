@@ -857,6 +857,7 @@ import Lib.Geometry.Complex.Affine.Quotient
 import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
 import Lib.Geometry.Complex.Cusp.AffineGauge
 import Lib.Geometry.Complex.Cusp.ExponentialQuotient
+import Lib.Geometry.Complex.Toric.CountableFan
 
 /-!
 # Reusable V10 Section 6 library

@@ -12275,3 +12275,98 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspPeriodData.holomorphic
 #check @ComplexGeometry.CuspPeriodData.nondegenerate
 #print axioms ComplexGeometry.CuspPeriodData.nondegenerate
+
+/-! ## `Lib.Geometry.Complex.Toric.CountableFan` -/
+
+#check @ComplexGeometry.SmoothCone
+#print axioms ComplexGeometry.SmoothCone
+#check @ComplexGeometry.SmoothCone.realCone
+#print axioms ComplexGeometry.SmoothCone.realCone
+#check @ComplexGeometry.SmoothCone.characterMonoid
+#print axioms ComplexGeometry.SmoothCone.characterMonoid
+#check @ComplexGeometry.SmoothCone.characterPoint
+#print axioms ComplexGeometry.SmoothCone.characterPoint
+#check @ComplexGeometry.SmoothCone.characterPointTopology
+#print axioms ComplexGeometry.SmoothCone.characterPointTopology
+#check @ComplexGeometry.SmoothCone.smoothChartOpen
+#print axioms ComplexGeometry.SmoothCone.smoothChartOpen
+#check @ComplexGeometry.SmoothCone.characterCoordinate
+#print axioms ComplexGeometry.SmoothCone.characterCoordinate
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_apply
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_apply
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_inverse
+#check @ComplexGeometry.SmoothCone.atlas
+#print axioms ComplexGeometry.SmoothCone.atlas
+#check @ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic
+#print axioms ComplexGeometry.SmoothCone.coordinateHomeomorph_biholomorphic
+#check @ComplexGeometry.SmoothCone.IsFace
+#print axioms ComplexGeometry.SmoothCone.IsFace
+#check @ComplexGeometry.SmoothCone.faceEmbedding
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding
+#check @ComplexGeometry.SmoothCone.faceEmbedding_character
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_character
+#check @ComplexGeometry.SmoothCone.faceEmbedding_holomorphic
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_holomorphic
+#check @ComplexGeometry.SmoothFan
+#print axioms ComplexGeometry.SmoothFan
+#check @ComplexGeometry.fanGluingRelation
+#print axioms ComplexGeometry.fanGluingRelation
+#check @ComplexGeometry.ToricFanSpace
+#print axioms ComplexGeometry.ToricFanSpace
+#check @ComplexGeometry.toricFanTopology
+#print axioms ComplexGeometry.toricFanTopology
+#check @ComplexGeometry.toricChartMap
+#print axioms ComplexGeometry.toricChartMap
+#check @ComplexGeometry.toricFanAtlas
+#print axioms ComplexGeometry.toricFanAtlas
+#check @ComplexGeometry.toricChartMap_open
+#print axioms ComplexGeometry.toricChartMap_open
+#check @ComplexGeometry.toricChartMap_covered
+#print axioms ComplexGeometry.toricChartMap_covered
+#check @ComplexGeometry.toricChartMap_overlap
+#print axioms ComplexGeometry.toricChartMap_overlap
+#check @ComplexGeometry.IsSubfan
+#print axioms ComplexGeometry.IsSubfan
+#check @ComplexGeometry.restrictFan
+#print axioms ComplexGeometry.restrictFan
+#check @ComplexGeometry.restrictFan_cone
+#print axioms ComplexGeometry.restrictFan_cone
+#check @ComplexGeometry.subfanEmbedding
+#print axioms ComplexGeometry.subfanEmbedding
+#check @ComplexGeometry.subfanEmbedding_chart
+#print axioms ComplexGeometry.subfanEmbedding_chart
+#check @ComplexGeometry.subfanEmbedding_open
+#print axioms ComplexGeometry.subfanEmbedding_open
+#check @ComplexGeometry.finiteFan_hausdorff
+#print axioms ComplexGeometry.finiteFan_hausdorff
+#check @ComplexGeometry.toricFan_finite_pair
+#print axioms ComplexGeometry.toricFan_finite_pair
+#check @ComplexGeometry.toricFan_hausdorff_secondCountable
+#print axioms ComplexGeometry.toricFan_hausdorff_secondCountable
+#check @ComplexGeometry.SmoothCone.faceEmbedding_comp
+#print axioms ComplexGeometry.SmoothCone.faceEmbedding_comp
+#check @ComplexGeometry.toricChartPartialHomeomorph
+#print axioms ComplexGeometry.toricChartPartialHomeomorph
+#check @ComplexGeometry.toricChartPartialHomeomorph_spec
+#print axioms ComplexGeometry.toricChartPartialHomeomorph_spec
+#check @ComplexGeometry.SmoothCone.mk
+#print axioms ComplexGeometry.SmoothCone.mk
+#check @ComplexGeometry.SmoothCone.basis
+#print axioms ComplexGeometry.SmoothCone.basis
+#check @ComplexGeometry.SmoothCone.dimension
+#print axioms ComplexGeometry.SmoothCone.dimension
+#check @ComplexGeometry.SmoothCone.dimension_le
+#print axioms ComplexGeometry.SmoothCone.dimension_le
+#check @ComplexGeometry.SmoothFan.mk
+#print axioms ComplexGeometry.SmoothFan.mk
+#check @ComplexGeometry.SmoothFan.cone
+#print axioms ComplexGeometry.SmoothFan.cone
+#check @ComplexGeometry.SmoothFan.injective
+#print axioms ComplexGeometry.SmoothFan.injective
+#check @ComplexGeometry.SmoothFan.faces
+#print axioms ComplexGeometry.SmoothFan.faces
+#check @ComplexGeometry.SmoothFan.intersections
+#print axioms ComplexGeometry.SmoothFan.intersections
