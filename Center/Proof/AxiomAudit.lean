@@ -113,6 +113,16 @@ import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass
 import Center.Native.CuspFibre.CollapseFormula
+import Center.Native.CuspFibre.PositiveGeometry
+import Center.Native.CuspFibre.BoundaryLift
+import Center.Native.CuspFibre.PositiveLogarithms
+import Center.Native.CuspFibre.InwardPush
+import Center.Native.CuspFibre.Collapse
+import Center.Native.CuspFibre.InwardSpecialization
+import Center.Native.CuspFibre.LowDegrees
+import Center.Native.CuspFibre.DegreeTwoSpecialization
+import Center.Native.CuspFibre.CupSpecialization
+import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
@@ -1837,6 +1847,235 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.nativeFirstHomology_projective
 #check @Center.Native.CuspFibre.nativeCollapse_formula
 #print axioms Center.Native.CuspFibre.nativeCollapse_formula
+/-! ## `Center.Native.CuspFibre.PositiveGeometry` -/
+#check @Geometry.Toric.A2.inwardAngularChart
+#print axioms Geometry.Toric.A2.inwardAngularChart
+#check @Geometry.Toric.A2.positiveInterior
+#print axioms Geometry.Toric.A2.positiveInterior
+#check @Geometry.Toric.A2.PositiveCover
+#print axioms Geometry.Toric.A2.PositiveCover
+#check @Geometry.Toric.A2.positiveCoverProjection
+#print axioms Geometry.Toric.A2.positiveCoverProjection
+#check @Geometry.Toric.A2.positiveCoverProjection_isCoveringMap
+#print axioms Geometry.Toric.A2.positiveCoverProjection_isCoveringMap
+#check @Geometry.Toric.A2.positiveCover_iff_chart
+#print axioms Geometry.Toric.A2.positiveCover_iff_chart
+#check @Geometry.Toric.A2.positiveDepth_nonnegative
+#print axioms Geometry.Toric.A2.positiveDepth_nonnegative
+#check @Geometry.Toric.A2.positiveDepth_norm
+#print axioms Geometry.Toric.A2.positiveDepth_norm
+#check @Geometry.Toric.A2.positive_boundary_compact
+#print axioms Geometry.Toric.A2.positive_boundary_compact
+#check @Geometry.Toric.A2.positive_boundary_charts
+#print axioms Geometry.Toric.A2.positive_boundary_charts
+#check @Geometry.Toric.A2.inwardAngularChart_height
+#print axioms Geometry.Toric.A2.inwardAngularChart_height
+#check @Geometry.Toric.A2.capAngularAction
+#print axioms Geometry.Toric.A2.capAngularAction
+#check @Geometry.Toric.A2.capAngularAction_mk
+#print axioms Geometry.Toric.A2.capAngularAction_mk
+#check @Geometry.Toric.A2.capAngularAction_height
+#print axioms Geometry.Toric.A2.capAngularAction_height
+#check @Geometry.Toric.A2.capAngularAction_central
+#print axioms Geometry.Toric.A2.capAngularAction_central
+#check @Geometry.Toric.A2.inwardLambda
+#print axioms Geometry.Toric.A2.inwardLambda
+#check @Geometry.Toric.A2.inwardHexagonRegion
+#print axioms Geometry.Toric.A2.inwardHexagonRegion
+#check @Geometry.Toric.A2.inwardHexagonCoordinates
+#print axioms Geometry.Toric.A2.inwardHexagonCoordinates
+#check @Geometry.Toric.A2.inwardHexagonHomeo
+#print axioms Geometry.Toric.A2.inwardHexagonHomeo
+#check @Geometry.Toric.A2.inwardHexagonInverse
+#print axioms Geometry.Toric.A2.inwardHexagonInverse
+#check @Geometry.Toric.A2.normalized_hexagon_coordinates
+#print axioms Geometry.Toric.A2.normalized_hexagon_coordinates
+#check @Geometry.Toric.A2.normalized_hexagon_inverse
+#print axioms Geometry.Toric.A2.normalized_hexagon_inverse
+#check @Geometry.Toric.A2.hexagon_balance_unique
+#print axioms Geometry.Toric.A2.hexagon_balance_unique
+#check @Geometry.Toric.A2.inwardSidePair
+#print axioms Geometry.Toric.A2.inwardSidePair
+#check @Geometry.Toric.A2.oppShift_eq_neg_B0_sidePair
+#print axioms Geometry.Toric.A2.oppShift_eq_neg_B0_sidePair
+#check @Geometry.Toric.A2.side_coordinate_triples
+#print axioms Geometry.Toric.A2.side_coordinate_triples
+#check @Geometry.Toric.A2.hexInv_deck
+#print axioms Geometry.Toric.A2.hexInv_deck
+#check @Geometry.Toric.A2.inwardHexLinear
+#print axioms Geometry.Toric.A2.inwardHexLinear
+#check @Geometry.Toric.A2.inwardOnSide
+#print axioms Geometry.Toric.A2.inwardOnSide
+#check @Geometry.Toric.A2.boundaryCell
+#print axioms Geometry.Toric.A2.boundaryCell
+#check @Geometry.Toric.A2.boundaryCell_cover
+#print axioms Geometry.Toric.A2.boundaryCell_cover
+#check @Geometry.Toric.A2.boundaryCell_closed
+#print axioms Geometry.Toric.A2.boundaryCell_closed
+#check @Geometry.Toric.A2.boundaryCell_locallyFinite
+#print axioms Geometry.Toric.A2.boundaryCell_locallyFinite
+#check @Geometry.Toric.A2.boundaryCell_overlap
+#print axioms Geometry.Toric.A2.boundaryCell_overlap
+
+/-! ## `Center.Native.CuspFibre.BoundaryLift` -/
+#check @Geometry.Toric.A2.boundaryLift
+#print axioms Geometry.Toric.A2.boundaryLift
+#check @Geometry.Toric.A2.boundaryLift_cell
+#print axioms Geometry.Toric.A2.boundaryLift_cell
+#check @Geometry.Toric.A2.boundaryLift_deck
+#print axioms Geometry.Toric.A2.boundaryLift_deck
+#check @Geometry.Toric.A2.boundaryLift_height
+#print axioms Geometry.Toric.A2.boundaryLift_height
+#check @Geometry.Toric.A2.positiveBoundaryParam
+#print axioms Geometry.Toric.A2.positiveBoundaryParam
+#check @Geometry.Toric.A2.boundaryParam_lift
+#print axioms Geometry.Toric.A2.boundaryParam_lift
+#check @Geometry.Toric.A2.collapseProd_boundaryParam
+#print axioms Geometry.Toric.A2.collapseProd_boundaryParam
+
+/-! ## `Center.Native.CuspFibre.PositiveLogarithms` -/
+#check @Geometry.Toric.A2.PositiveInteriorTube
+#print axioms Geometry.Toric.A2.PositiveInteriorTube
+#check @Geometry.Toric.A2.positiveExpCover
+#print axioms Geometry.Toric.A2.positiveExpCover
+#check @Geometry.Toric.A2.positiveExpCover_value
+#print axioms Geometry.Toric.A2.positiveExpCover_value
+#check @Geometry.Toric.A2.positiveLogLift
+#print axioms Geometry.Toric.A2.positiveLogLift
+#check @Geometry.Toric.A2.positiveLogLift_deck
+#print axioms Geometry.Toric.A2.positiveLogLift_deck
+#check @Geometry.Toric.A2.positiveLogChart
+#print axioms Geometry.Toric.A2.positiveLogChart
+#check @Geometry.Toric.A2.positiveLogChart_height
+#print axioms Geometry.Toric.A2.positiveLogChart_height
+#check @Geometry.Toric.A2.positiveLogChart_lift
+#print axioms Geometry.Toric.A2.positiveLogChart_lift
+#check @Geometry.Toric.A2.positiveLogChart_inverse
+#print axioms Geometry.Toric.A2.positiveLogChart_inverse
+
+/-! ## `Center.Native.CuspFibre.InwardPush` -/
+#check @Geometry.Toric.A2.collapse_marking_homotopic
+#print axioms Geometry.Toric.A2.collapse_marking_homotopic
+
+/-! ## `Center.Native.CuspFibre.Collapse` -/
+#check @Center.Native.CuspFibre.native_marked_homotopy
+#print axioms Center.Native.CuspFibre.native_marked_homotopy
+#check @Center.Native.CuspFibre.native_marked_tube_homotopy
+#print axioms Center.Native.CuspFibre.native_marked_tube_homotopy
+
+/-! ## `Center.Native.CuspFibre.InwardSpecialization` -/
+#check @Geometry.Toric.A2.specialization_eq_collapse
+#print axioms Geometry.Toric.A2.specialization_eq_collapse
+#check @Geometry.Toric.A2.specialization_shrink
+#print axioms Geometry.Toric.A2.specialization_shrink
+#check @Geometry.Toric.A2.collapse_monodromy_fixed
+#print axioms Geometry.Toric.A2.collapse_monodromy_fixed
+
+/-! ## `Center.Native.CuspFibre.LowDegrees` -/
+#check @Geometry.Toric.A2.baseCohomologyA
+#print axioms Geometry.Toric.A2.baseCohomologyA
+#check @Geometry.Toric.A2.baseCohomologyB
+#print axioms Geometry.Toric.A2.baseCohomologyB
+#check @Geometry.Toric.A2.baseProjection_homology_one_bijective
+#print axioms Geometry.Toric.A2.baseProjection_homology_one_bijective
+#check @Geometry.Toric.A2.baseSection_baseProjection_one
+#print axioms Geometry.Toric.A2.baseSection_baseProjection_one
+#check @Geometry.Toric.A2.baseProjection_collapse
+#print axioms Geometry.Toric.A2.baseProjection_collapse
+#check @Geometry.Toric.A2.baseCohomologyA_pullback
+#print axioms Geometry.Toric.A2.baseCohomologyA_pullback
+#check @Geometry.Toric.A2.baseCohomologyB_pullback
+#print axioms Geometry.Toric.A2.baseCohomologyB_pullback
+#check @Geometry.Toric.A2.baseCohomology_basis
+#print axioms Geometry.Toric.A2.baseCohomology_basis
+
+/-! ## `Center.Native.CuspFibre.CollapseFormula` -/
+#check @Geometry.Toric.A2.inwardPolygonClass
+#print axioms Geometry.Toric.A2.inwardPolygonClass
+#check @Geometry.Toric.A2.CollapseFormula
+#print axioms Geometry.Toric.A2.CollapseFormula
+#check @Geometry.Toric.A2.collapseFormula_iff_columns
+#print axioms Geometry.Toric.A2.collapseFormula_iff_columns
+#check @Geometry.Toric.A2.collapseFormula_iff_mixed_base
+#print axioms Geometry.Toric.A2.collapseFormula_iff_mixed_base
+
+/-! ## `Center.Native.CuspFibre.DegreeTwoSpecialization` -/
+#check @Geometry.Toric.A2.degreeTwoClassC
+#print axioms Geometry.Toric.A2.degreeTwoClassC
+#check @Geometry.Toric.A2.degreeTwoClassD
+#print axioms Geometry.Toric.A2.degreeTwoClassD
+#check @Geometry.Toric.A2.collapse_pullback_two
+#print axioms Geometry.Toric.A2.collapse_pullback_two
+#check @Geometry.Toric.A2.collapse_pullback_two_range
+#print axioms Geometry.Toric.A2.collapse_pullback_two_range
+#check @Geometry.Toric.A2.collapse_pullback_two_inverse
+#print axioms Geometry.Toric.A2.collapse_pullback_two_inverse
+#check @Geometry.Toric.A2.degreeTwoClassC_pullback
+#print axioms Geometry.Toric.A2.degreeTwoClassC_pullback
+#check @Geometry.Toric.A2.degreeTwoClassD_pullback
+#print axioms Geometry.Toric.A2.degreeTwoClassD_pullback
+
+/-! ## `Center.Native.CuspFibre.CupSpecialization` -/
+#check @Geometry.Toric.A2.cupAC
+#print axioms Geometry.Toric.A2.cupAC
+#check @Geometry.Toric.A2.cupBD
+#print axioms Geometry.Toric.A2.cupBD
+#check @Geometry.Toric.A2.cupDC
+#print axioms Geometry.Toric.A2.cupDC
+#check @Geometry.Toric.A2.cupAC_pullback
+#print axioms Geometry.Toric.A2.cupAC_pullback
+#check @Geometry.Toric.A2.cupBD_pullback
+#print axioms Geometry.Toric.A2.cupBD_pullback
+#check @Geometry.Toric.A2.cupDC_pullback
+#print axioms Geometry.Toric.A2.cupDC_pullback
+#check @Geometry.Toric.A2.higher_pullback_bijective
+#print axioms Geometry.Toric.A2.higher_pullback_bijective
+
+/-! ## `Center.Native.CuspFibre.CupSections` -/
+#check @Geometry.Toric.A2.cupHomologySectionThree
+#print axioms Geometry.Toric.A2.cupHomologySectionThree
+#check @Geometry.Toric.A2.cupHomologySectionThree_apply
+#print axioms Geometry.Toric.A2.cupHomologySectionThree_apply
+#check @Geometry.Toric.A2.cupHomologySectionFour
+#print axioms Geometry.Toric.A2.cupHomologySectionFour
+#check @Geometry.Toric.A2.cupHomologySectionFour_apply
+#print axioms Geometry.Toric.A2.cupHomologySectionFour_apply
+#check @Geometry.Toric.A2.cupHomologySectionThree_rightInverse
+#print axioms Geometry.Toric.A2.cupHomologySectionThree_rightInverse
+#check @Geometry.Toric.A2.cupHomologySectionFour_rightInverse
+#print axioms Geometry.Toric.A2.cupHomologySectionFour_rightInverse
+#check @Geometry.Toric.A2.cupHomologyThree_basis
+#print axioms Geometry.Toric.A2.cupHomologyThree_basis
+#check @Geometry.Toric.A2.cupHomologyFour_basis
+#print axioms Geometry.Toric.A2.cupHomologyFour_basis
+#check @Geometry.Toric.A2.cupCollapseHomologySection
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection
+#check @Geometry.Toric.A2.cupCollapseHomologySection_zero
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_zero
+#check @Geometry.Toric.A2.cupCollapseHomologySection_one
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_one
+#check @Geometry.Toric.A2.cupCollapseHomologySection_two
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_two
+#check @Geometry.Toric.A2.cupCollapseHomologySection_three
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_three
+#check @Geometry.Toric.A2.cupCollapseHomologySection_four
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_four
+#check @Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
+#print axioms Geometry.Toric.A2.cupCollapseHomologySection_rightInverse
+
+/-! ## `Center.Native.CuspFibre.IntegralSpecialization` -/
+#check @Geometry.Toric.A2.torusExteriorCoordinates_zero
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_zero
+#check @Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#print axioms Geometry.Toric.A2.torusExteriorCoordinates_monodromy
+#check @Geometry.Toric.A2.specializationIso
+#print axioms Geometry.Toric.A2.specializationIso
+#check @Geometry.Toric.A2.specializationIso_eq_pullback
+#print axioms Geometry.Toric.A2.specializationIso_eq_pullback
+#check @Geometry.Toric.A2.specialization_dual_matrix
+#print axioms Geometry.Toric.A2.specialization_dual_matrix
+#check @Center.Native.CuspFibre.NativeCollapseFormula
+#print axioms Center.Native.CuspFibre.NativeCollapseFormula
 #check @Center.Native.CuspFibre.nativeDegreeTwoCollapse
 #print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse
 #check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_map
@@ -1845,3 +2084,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
 #check @Center.Native.CuspFibre.collapseMatrix_eq_native
 #print axioms Center.Native.CuspFibre.collapseMatrix_eq_native
+#check @Center.Native.CuspFibre.nativeSpecialization
+#print axioms Center.Native.CuspFibre.nativeSpecialization
+#check @Center.Native.CuspFibre.nativeSpecialization_pullback
+#print axioms Center.Native.CuspFibre.nativeSpecialization_pullback

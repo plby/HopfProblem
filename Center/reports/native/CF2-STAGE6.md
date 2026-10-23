@@ -175,3 +175,80 @@ owner.
   - scratch files live only under `/home/goblin/.claude/jobs/06995e68/tmp/cf2/`.
 - **Agent:** Claude Opus 5.5, effort high (N12–N15 and the final checks in this run; N05–N11 in
   the preceding context of the same seat).
+
+## Integration and review fixes (2026-10-23, integration seat, Claude Opus 5.5, effort high)
+
+Brief `/home/goblin/seats/briefs/integrate-stage6-cf2.md`. Ledger sha256 re-verified
+(`5ae7d714…51e03b`).
+
+### Step 1 + 2: merge of center/native `991a9365` and F1 (one combined commit)
+
+Merge (not rebase) of `center/native` @ `991a9365` (the S3 inward-push packet with its review fixes)
+into the packet head `1c42e9df`; merge base `05eeac1d`. The merge and F1 are one commit because the
+merged tree does not compile without F1 (S3's and CF2's `nativeDegreeTwoCollapse`,
+`nativeDegreeTwoCollapse_map`, `nativeDegreeTwoCollapse_coordinates` clash).
+
+- `Center.lean`, `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean`: append-only on both sides;
+  resolved as "ours, then theirs without the non-blank lines already in ours" (drops the duplicate
+  `import Center.Native.CuspFibre.CollapseFormula` and the duplicate audit lines of the three
+  shared names). `Lib.lean` merged cleanly.
+- `Center/Native/CuspFibre/CollapseFormula.lean` (add/add): one header, union of imports, S3's N17
+  section `## The collapse formula hypothesis and its reductions` first, then CF2's section
+  `## CF2 N14 — the collapse matrix formula`; the module docstring describes both.
+- `Center/Native/CuspFibre/IntegralSpecialization.lean` (add/add): one header, union of imports,
+  S3's section `## The integral specialization` first, then CF2's section
+  `## CF2 N15 — the native degree-two collapse`.
+- **F1.** CF2's three unconditional declarations are kept. S3's three `hCF2` versions are moved
+  verbatim to `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` (registered in
+  `Unused.lean`; `#print axioms` at the end of the file, as `Unused` does); the only change is the
+  enclosing namespace `Center.Native.CuspFibre.OfCollapseFormula`, forced by the unconditional
+  declarations of the same names. The `Unused` rules (`Unused.lean`, `Unused/README.md`) now allow a
+  module of `Unused` to import the `Center` module its declarations came from.
+  Archive list: `Center.Native.CuspFibre.OfCollapseFormula.nativeDegreeTwoCollapse`,
+  `….nativeDegreeTwoCollapse_map`, `….nativeDegreeTwoCollapse_coordinates` (axioms: propext,
+  Classical.choice, Quot.sound).
+- **Discharge of `hCF2`.** Every S3 consumer that took `hCF2 : CollapseFormula` (or
+  `NativeCollapseFormula`) only passed it on; the binder is dropped and the formula is supplied by
+  CF2's `Geometry.Toric.A2.collapseMatrix_formula`, which inhabits the literal definition of
+  `CollapseFormula` (used directly at the two `rw` sites: `DegreeTwoSpecialization`
+  `collapse_pullback_coordinate`, `CupSections` `cupCollapseHomologySection_rightInverse`; the native
+  ones get it through `letI := nativeModelHypotheses` already in their bodies). Names are kept.
+  This seat implements the CF2 ledger §1 "Exact amended consumer inputs" (Inward N17, N18, N22–N25,
+  Cusp N39) ahead of the Astra ledger amendment of the S3 ledger. `Geometry.Toric.A2.CollapseFormula`
+  and `Center.Native.CuspFibre.NativeCollapseFormula` stay as definitions (the latter is used by the
+  `Unused` versions); docstrings saying "under/assume the collapse formula" now say "by".
+
+Discharged hypotheses (public declarations; in each, old = new with the binder):
+
+| Declaration | old | new |
+|---|---|---|
+| `Geometry.Toric.A2.collapse_pullback_two` | `[ModelHypotheses] (hCF2 : CollapseFormula) (a : Hco W 2) : …` | `[ModelHypotheses] (a : Hco W 2) : …` |
+| `Geometry.Toric.A2.collapse_pullback_two_range` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.collapse_pullback_two_inverse` | `[ModelHypotheses] (hCF2 : CollapseFormula) (x : Invariants 2) : …` | `[ModelHypotheses] (x : Invariants 2) : …` |
+| `Geometry.Toric.A2.degreeTwoClassC_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.degreeTwoClassD_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupAC_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupBD_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupDC_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.higher_pullback_bijective` | `[ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) (hb : b=3 ∨ b=4) : …` | `[ModelHypotheses] (b : Fin 5) (hb : b=3 ∨ b=4) : …` |
+| `Geometry.Toric.A2.cupHomologySectionThree_rightInverse` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupHomologySectionFour_rightInverse` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupHomologyThree_basis` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupHomologyFour_basis` | `[ModelHypotheses] (hCF2 : CollapseFormula) : …` | `[ModelHypotheses] : …` |
+| `Geometry.Toric.A2.cupCollapseHomologySection_rightInverse` | `[ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) : …` | `[ModelHypotheses] (b : Fin 5) : …` |
+| `Geometry.Toric.A2.specializationIso` | `[ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) : Hco W b.val ≃+ Invariants b` | `[ModelHypotheses] (b : Fin 5) : Hco W b.val ≃+ Invariants b` |
+| `Geometry.Toric.A2.specializationIso_eq_pullback` | `[ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) (a : Hco W b.val) : (specializationIso hCF2 b a).val = …` | `[ModelHypotheses] (b : Fin 5) (a : Hco W b.val) : (specializationIso b a).val = …` |
+| `Geometry.Toric.A2.specialization_dual_matrix` | `[ModelHypotheses] (hCF2 : CollapseFormula) (a : Hco W 2) : (specializationIso hCF2 2 a).val = …` | `[ModelHypotheses] (a : Hco W 2) : (specializationIso 2 a).val = …` |
+| `Center.Native.CuspFibre.nativeSpecialization` | `(hCF2 : NativeCollapseFormula) (b : Fin 5) : Cohomology b.val ≃+ Invariants b` | `(b : Fin 5) : Cohomology b.val ≃+ Invariants b` |
+| `Center.Native.CuspFibre.nativeSpecialization_pullback` | `(hCF2 : NativeCollapseFormula) (b : Fin 5) (a : Cohomology b.val) : (nativeSpecialization hCF2 b a).val = …` | `(b : Fin 5) (a : Cohomology b.val) : (nativeSpecialization b a).val = …` |
+
+Private helpers with the same binder dropped: `collapse_pullback_coordinate`, `pullback_formula`,
+`pullback_inverse` (DegreeTwoSpecialization); `hpull_C`, `hpull_D` (CupSpecialization);
+`pairing_three`, `pairing_four`, `section_three`, `section_four` (CupSections);
+`specialization_bijective` (IntegralSpecialization). The rest of each statement (`…`) is unchanged
+byte for byte.
+
+Build: `lake.sh build Center.Native.CuspFibre.IntegralSpecialization
+Unused.Center.Native.CuspFibre.IntegralSpecialization` green (9267 jobs); `lake.sh build Center
+Center.Proof.AxiomAudit` green (9562 jobs), every probe within [propext, Classical.choice,
+Quot.sound], no `sorryAx`.

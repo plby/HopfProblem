@@ -90,10 +90,13 @@ nothing of it is in the tree. Its findings, for the next agent:
   the `Unused/` convention after the merge requires; audit them the way `Unused` is audited).
 - The add/add files were not yet opened; F1 not started; no build run.
 
-Precise next action: step 1 again — `git merge --no-commit --no-ff center/native`, run `union.py`
-on the three append-only files, hand-concatenate the two add/add files (S3 sections first, then
-CF2's; union of imports; one header), then F1 (step 2) in the same commit, build `Center`, commit
-"merge + F1", update this file. Steps 3 and 4 as the brief lists them.
+Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
+
+| Step | Status | Commit | Notes |
+|---|---|---|---|
+| 1+2 merge `991a9365` + F1 | done | the merge commit "merge center/native + F1" | add/add files concatenated (S3 sections first); S3's three `hCF2` versions → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` (namespace `…OfCollapseFormula`); `hCF2` discharged in 19 public + 10 private S3 consumers (table in `CF2-STAGE6.md` "Integration and review fixes"); `Center` + `Center.Proof.AxiomAudit` green |
+| 3 review fixes | next | — | pending list above, in order F5 rest, F4, F6, F7, F10, F12, F13, F8/F9/F11 |
+| 4 Finish checks | pending | — | as the brief lists |
 
 ## Tooling (scratch, not committed)
 

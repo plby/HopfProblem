@@ -1,3 +1,4 @@
+import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 
 /-!
@@ -10,12 +11,16 @@ environment diff of the move shows module moves only.  The tree is neither for M
 anything else; it just exists.
 
 Rules: a module of `Unused` may import `Lib` (also with `import all` of a `Lib` module, to reach
-the private helpers of the declarations it received); nothing imports `Unused` — not `Lib`, not
+the private helpers of the declarations it received) and, for declarations moved out of `Center`,
+the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 `Hopf`, not a root file.  It is not a default target; the check chain builds it explicitly with
 `lake build Unused`.
 
 ## Modules
 
+* `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
+  that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
+  CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 -/

@@ -856,6 +856,13 @@ theorem orderedCup_four (n : ℕ) (v : Fin 4 → (Fin n → ℤ)) :
   rw [← mul_assoc, ← mul_assoc, DirectSum.of_mul_of, DirectSum.of_mul_of, DirectSum.of_mul_of]
   rfl
 
+/-- The ordered cup product of coordinate characters is the corresponding coordinate cohomology
+class. -/
+theorem orderedCup_evaluation_coordinates (n r : ℕ) (I : Fin r ↪o Fin n) :
+    (coordinateCohomologyBasis n r).repr (orderedCup n r (fun j => Pi.single (I j) 1))=
+      Finsupp.single I 1 := by
+  rw [← coordinateCohomologyBasis_apply, Module.Basis.repr_self]
+
 end SingularIntegralCohomology
 
 end

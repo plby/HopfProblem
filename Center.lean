@@ -116,6 +116,15 @@ import Center.Native.CuspFibre.CollapsePeriods
 import Center.Native.CuspFibre.MixedCollapse
 import Center.Native.CuspFibre.PolygonClass
 import Center.Native.CuspFibre.CollapseFormula
+import Center.Native.CuspFibre.PositiveGeometry
+import Center.Native.CuspFibre.BoundaryLift
+import Center.Native.CuspFibre.PositiveLogarithms
+import Center.Native.CuspFibre.InwardPush
+import Center.Native.CuspFibre.InwardSpecialization
+import Center.Native.CuspFibre.LowDegrees
+import Center.Native.CuspFibre.DegreeTwoSpecialization
+import Center.Native.CuspFibre.CupSpecialization
+import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 
 /-!
