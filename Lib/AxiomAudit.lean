@@ -12651,10 +12651,6 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.orientation_reversal_matrices
 #check @ProjectorExchange.both_orientation_signs
 #print axioms ProjectorExchange.both_orientation_signs
-#check @ProjectorExchange.ringHomPair
-#print axioms ProjectorExchange.ringHomPair
-#check @ProjectorExchange.toLinRingHom
-#print axioms ProjectorExchange.toLinRingHom
 
 /-! ## `Lib.Algebra.ProjectorExchange.GroupImage` -/
 

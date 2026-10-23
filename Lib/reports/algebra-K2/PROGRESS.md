@@ -69,8 +69,8 @@ scope (owner decision pending).  Scratch `/home/goblin/.claude/jobs/06995e68/tmp
 
 | Item | Finding | Status | Commit |
 |---|---|---|---|
-| 1 | F2 — drop `set_option linter.unusedVariables false` on `intertwiner_eq_zsmul` | pending | |
-| 2 | F3 — `ringHomPair`/`mapPair`, `toLinRingHom`, `toMatrixRingHom` defined once | pending | |
+| 1 | F2 — drop `set_option linter.unusedVariables false` on `intertwiner_eq_zsmul` | done | `6082b6c5` |
+| 2 | F3 — `ringHomPair`/`mapPair`, `toLinRingHom`, `toMatrixRingHom` defined once | done | this commit (see log) |
 | 3 | F4 — Mathlib originals for `finrank_map_equiv`, `noZeroSMulDivisors`, `zsmul_linearMap_apply`, `pow_mod_of_pow_eq_one` | pending | |
 | 4 | F5 — proof-device helpers `private` | pending | |
 | 5 | F6 — public `orientationSign_reversePair` | pending | |

@@ -709,3 +709,22 @@ record).  The proof uses only `[Module.Free ℤ E']` (through `zsmul_left_inject
 For the ledger: N24 `intertwiner_eq_zsmul` does not use `hE' : Module.finrank ℤ E' = 2` nor
 `[Module.Finite ℤ E']`; the K4 ledger may quote the theorem without both hypotheses (Stage 1–3
 amendment candidate of P018a).
+
+### F3 — one pair-transport helper, one matrix ring map
+
+- `ringHomPair` (Conjugacy.lean) duplicated the recorded output `mapPair` (N31), whose recorded
+  destination `Obstruction.lean` imports `Conjugacy.lean`, so Conjugacy cannot use it.  Instead of
+  an alias, the two uses in Conjugacy (`coordinatePair`'s relation fields and the pair `s` in
+  `both_orientation_signs`) are restated through the earlier helper `pair_relations_of_injective`
+  (Inverse.lean) along the injective matrix ring map `toMatrixRingHom`; the representation data
+  `P := Matrix.toLin' (projectorMatrix R)`, `F := Matrix.toLin' (exchangeMatrix R)` is unchanged.
+  `mapPair` is now the only pair-transport construction.
+- `toLinRingHom` (Conjugacy.lean, the matrix-to-endomorphism ring map, i.e.
+  `(Matrix.toLinAlgEquiv b).toRingEquiv.toRingHom`) is no longer needed and is deleted.
+- `toMatrixRingHom`, `toMatrixRingHom_apply`, `toMatrixRingHom_injective` move unchanged from
+  Inverse.lean to Triangle.lean before `triangle_matrices`, which used to rebuild the same ring
+  map inline and now uses the helper.
+- Deleted (branch-only helpers, never landed in center/native; coordinator ruling): `ringHomPair`
+  (replaced by `pair_relations_of_injective`/`mapPair`), `toLinRingHom` (replaced by
+  `toMatrixRingHom` + `pair_relations_of_injective`).  Their four probe lines in
+  `Lib/AxiomAudit.lean` (added on this branch) are removed with them.

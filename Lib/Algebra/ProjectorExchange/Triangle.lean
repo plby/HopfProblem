@@ -225,6 +225,26 @@ theorem matrixPair_triangle_matrices :
         projectorMatrix, exchangeMatrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply,
         Matrix.one_apply])
 
+/-- The matrix of an endomorphism in a basis, as a ring map. -/
+def toMatrixRingHom {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
+    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
+    Module.End R E →+* Matrix ι ι R where
+  toFun := LinearMap.toMatrix b b
+  map_one' := LinearMap.toMatrix_one _
+  map_mul' := LinearMap.toMatrix_mul _
+  map_zero' := map_zero _
+  map_add' := map_add _
+
+/-- The matrix ring map is the matrix of an endomorphism. -/
+theorem toMatrixRingHom_apply {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
+    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) (f : Module.End R E) :
+    toMatrixRingHom b f = LinearMap.toMatrix b b f := rfl
+
+/-- The matrix ring map is injective. -/
+theorem toMatrixRingHom_injective {R : Type u} [CommRing R] {ι : Type w} [Fintype ι]
+    [DecidableEq ι] {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
+    Function.Injective (toMatrixRingHom b) := (LinearMap.toMatrix b b).injective
+
 /-- The matrices of the triangle operators in an exchange basis. -/
 theorem triangle_matrices {E : Type v} [AddCommGroup E] [Module ℤ E]
     (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
@@ -232,12 +252,7 @@ theorem triangle_matrices {E : Type v} [AddCommGroup E] [Module ℤ E]
     LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (triangleThree s) = !![-1,1;-1,0] ∧
     LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (triangleFour s) = !![0,-1;1,0] ∧
     LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (peripheralEnd s) = !![1,-1;0,1] := by
-  let f : Module.End ℤ E →+* Matrix (Fin 2) (Fin 2) ℤ :=
-    { toFun := LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b)
-      map_one' := LinearMap.toMatrix_one _
-      map_mul' := LinearMap.toMatrix_mul _
-      map_zero' := map_zero _
-      map_add' := map_add _ }
+  let f := toMatrixRingHom (exchangeBasis s b)
   have hf : ∀ g : Module.End ℤ E,
       LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) g = f g := fun g => rfl
   obtain ⟨hP, hF, -⟩ := exchangeBasis_matrices s b

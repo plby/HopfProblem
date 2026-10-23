@@ -215,26 +215,6 @@ theorem framed_range_basis {E : Type v} [AddCommGroup E] [Module ℤ E]
   obtain ⟨h1, h2, -⟩ := summand_free_finite_primitive _ _ ht.2.2
   exact ⟨Module.finBasisOfFinrankEq ℤ _ ht.1⟩
 
-/-- The matrix of an endomorphism in a basis, as a ring map. -/
-def toMatrixRingHom {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
-    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
-    Module.End R E →+* Matrix ι ι R where
-  toFun := LinearMap.toMatrix b b
-  map_one' := LinearMap.toMatrix_one _
-  map_mul' := LinearMap.toMatrix_mul _
-  map_zero' := map_zero _
-  map_add' := map_add _
-
-/-- The matrix ring map is the matrix of an endomorphism. -/
-theorem toMatrixRingHom_apply {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
-    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) (f : Module.End R E) :
-    toMatrixRingHom b f = LinearMap.toMatrix b b f := rfl
-
-/-- The matrix ring map is injective. -/
-theorem toMatrixRingHom_injective {R : Type u} [CommRing R] {ι : Type w} [Fintype ι]
-    [DecidableEq ι] {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
-    Function.Injective (toMatrixRingHom b) := (LinearMap.toMatrix b b).injective
-
 /-- Elements carried by an injective ring map to a pair form a pair. -/
 theorem pair_relations_of_injective {B : Type u} [Ring B] {C : Type v} [Ring C] (f : B →+* C)
     (hf : Function.Injective f) (t : Pair C) (a c : B) (ha : f a = t.P) (hc : f c = t.F) :
