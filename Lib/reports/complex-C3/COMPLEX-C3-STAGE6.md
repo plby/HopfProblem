@@ -1762,7 +1762,7 @@ end
 
 ## C3-N12 — Symplectic graph and Hermitian signature
 
-Commit: this boundary commit; its SHA is recorded in the next progress update.
+Commit: `e4a31758`.
 
 Implemented `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean`: graph pairings and Lagrangianity, transport through a real-compatible symplectic basis, conjugate transversality, the Hermitian matrix, and its inertia. The inertia proof complexifies the real diagonalizing coordinate isomorphism; the diagonal value is the sum of its real and imaginary quadratic values. All statements translate P016a.
 
@@ -1899,6 +1899,100 @@ ComplexGeometry.normalizedRealForm_conjMap : ∀ (n : ℕ) (w : (Fin n → ℂ) 
   [inst_2 : Module R M] [inst_3 : AddCommMonoid N] [inst_4 : Module R N] (f : M ≃ₗ[R] N),
   Module.finrank R M = Module.finrank R N
 ComplexGeometry.finAppendEquiv : (a b : ℕ) → ((Fin a → ℝ) × (Fin b → ℝ)) ≃ₗ[ℝ] Fin (a + b) → ℝ
+```
+
+</details>
+
+
+## C3-N13 — Native graph algebra
+
+Commit: this boundary commit; its SHA is recorded in the next progress update.
+
+Implemented `Center/Native/Complex/GraphAlgebra.lean`: native period matrices and covariance, the primitive integral nilpotent image/kernel, literal affine shifts, the graph frame, native symplectic basis, ordered real determinant, Hermitian signature `(1,1)`, and the transformation product/orders. The real signature is proved by completing the square, then applying N12's complexification of inertia. No old analytic declaration is used.
+
+Public outputs (30):
+
+- `Center.Native.Complex.periodMatrix`
+- `Center.Native.Complex.graphMatrix`
+- `Center.Native.Complex.discriminant`
+- `Center.Native.Complex.firstTransform`
+- `Center.Native.Complex.secondTransform`
+- `Center.Native.Complex.nativeForm`
+- `Center.Native.Complex.nativeForm_invariant`
+- `Center.Native.Complex.graph_determinant`
+- `Center.Native.Complex.graph_nondegenerate`
+- `Center.Native.Complex.first_covariance`
+- `Center.Native.Complex.second_covariance`
+- `Center.Native.Complex.nativeNilpotent`
+- `Center.Native.Complex.nativeLastPlane`
+- `Center.Native.Complex.nativeNilpotent_exact`
+- `Center.Native.Complex.nativeLastPlane_primitive`
+- `Center.Native.Complex.native_affine_shifts`
+- `Center.Native.Complex.nativePeriodMap`
+- `Center.Native.Complex.nativePeriodMap_apply`
+- `Center.Native.Complex.nativeGraphPlane`
+- `Center.Native.Complex.nativeGraphFrame`
+- `Center.Native.Complex.nativeGraphFrame_apply`
+- `Center.Native.Complex.nativeSymplecticBasis`
+- `Center.Native.Complex.nativeSymplecticBasis_coordinates`
+- `Center.Native.Complex.nativeSymmetricPeriod`
+- `Center.Native.Complex.nativeSymplectic_graph`
+- `Center.Native.Complex.nativeOrderedRealPeriodMatrix`
+- `Center.Native.Complex.native_real_determinant`
+- `Center.Native.Complex.native_hermitian_signature`
+- `Center.Native.Complex.native_transform_product`
+- `Center.Native.Complex.native_transform_orders`
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Center.Native.Complex.GraphAlgebra` — `Build completed successfully (9041 jobs).`
+
+Separate importing probe: `N13Axioms.lean`, exit 0. `N13 type comparison: 30 match; 0 mismatches` (the recertification namespace `C3Recert.Native` is normalized to `Center.Native.Complex`). All 30 public output axiom lists are subsets of `[propext, Classical.choice, Quot.sound]`. The module and all probes were appended to `Center.lean` / `Center/Proof/AxiomAudit.lean`.
+
+### Actual supplier signatures — N13 extension
+
+The quoted real form and the native lattice/current-HEAD helpers are checked verbatim below, exit 0, under ruling (f). No supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+Center.Native.Complex.realForm : ComplexGeometry.RealForm (Center.Native.E 4) (Fin 4 → ℂ)
+Center.Native.Complex.realForm_coordinates : ∀ (x : Center.Native.E 4) (w : Fin 4 → ℂ) (i : Fin 4),
+  Center.Native.Complex.realForm.embed x i = ↑(x i) ∧
+    Center.Native.Complex.realForm.re w i = (w i).re ∧ Center.Native.Complex.realForm.im w i = (w i).im
+@ComplexGeometry.conjugate : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → Submodule ℂ W → Submodule ℂ W
+ComplexGeometry.normalizedRealForm_coordinates : ∀ (n : ℕ) (u : (Fin n → ℝ) × (Fin n → ℝ))
+  (w : (Fin n → ℂ) × (Fin n → ℂ)),
+  (ComplexGeometry.normalizedRealForm n).embed u = (fun i => ↑(u.1 i), fun i => ↑(u.2 i)) ∧
+    (ComplexGeometry.normalizedRealForm n).re w = (fun i => (w.1 i).re, fun i => (w.2 i).re) ∧
+      (ComplexGeometry.normalizedRealForm n).im w = (fun i => (w.1 i).im, fun i => (w.2 i).im)
+Center.Native.A₁ : Center.Native.M4
+Center.Native.A₂ : Center.Native.M4
+Center.Native.M₀ : Center.Native.M4
+Center.Native.M₀_sub_one_mulVec : ∀ (x : Center.Native.Λ), Matrix.mulVec (Center.Native.M₀ - 1) x = ![0, 0, x 1, -x 0]
+Center.Native.paperData : Center.Native.LatticeData 4
+@Center.Native.realMat : {n : ℕ} → Matrix (Fin n) (Fin n) ℤ → Matrix (Fin n) (Fin n) ℝ
+@Center.Native.LatticeData.shift₁ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.shift₂ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.cuspShift : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.productShift : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+Center.Native.paperData_linRepReal_a₀ : Center.Native.paperData.linRepReal Center.Native.a₀ = Center.Native.M₀ℝ
+Center.Native.M₀ℝ : Matrix (Fin 4) (Fin 4) ℝ
+@Center.Native.realVec : {n : ℕ} → (Fin n → ℤ) → Center.Native.E n
+Center.Native.v₁ : Center.Native.Λ
+Center.Native.v₂ : Center.Native.Λ
+Center.Native.paperData_A₁ : Center.Native.paperData.A₁ = Center.Native.A₁
+Center.Native.paperData_v₁ : Center.Native.paperData.v₁ = Center.Native.v₁
+Center.Native.paperData_v₂ : Center.Native.paperData.v₂ = Center.Native.v₂
+Center.Native.ε : Center.Native.Λ
+Center.Native.ε' : Center.Native.Λ
+ComplexGeometry.piOfRealCLM : (n : ℕ) → (Fin n → ℝ) →L[ℝ] Fin n → ℂ
+ComplexGeometry.piReCLM : (n : ℕ) → (Fin n → ℂ) →L[ℝ] Fin n → ℝ
+ComplexGeometry.piImCLM : (n : ℕ) → (Fin n → ℂ) →L[ℝ] Fin n → ℝ
 ```
 
 </details>

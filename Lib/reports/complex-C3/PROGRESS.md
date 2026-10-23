@@ -20,16 +20,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-2/scratch/`.
 
 - C3-N05: `6a8c79a3`, eight outputs. Focused build: `Build completed successfully (8747 jobs).` All eight types match; all axioms permitted.
 
-- C3-N12: this boundary commit (SHA in the following update), 21 outputs. Focused build: `Build completed successfully (8745 jobs).` All 21 importing types match; all axioms permitted.
+- C3-N12: `e4a31758`, 21 outputs. Focused build: `Build completed successfully (8745 jobs).` All 21 importing types match; all axioms permitted.
+
+- C3-N13: this boundary commit (SHA in the following update), 30 outputs. Focused build: `Build completed successfully (9041 jobs).` All 30 importing types match; all axioms permitted.
 
 ## In progress
 
-N01, N02, N04 and N05 are complete. N03/N06 have type returns; N07 has a source-decomposition return. Continue at independent N13. C1 and amended C2 are landed.
+N01, N02, N04 and N05 are complete. N03/N06 have type returns; N07 has a source-decomposition return. Continue at independent N32. C1 and amended C2 are landed.
 No supplier is redeclared. The N01 supplier transcript, including current-HEAD helpers, is certified in the receipt.
 
 ## Next
 
-Implement C3-N13 and continue the ledger order, skipping completed and return-dependent nodes.
+Implement C3-N32 and continue the ledger order, skipping completed and return-dependent nodes.
 Before new supplier consumption, extend the actual-signature certificate.
 Register each module and all public axiom probes append-only; commit each green boundary.
 Run the standard, chain, audit, census, isolation and charged closure gates after the packet.
@@ -42,5 +44,5 @@ Definitions must retain the frozen binders: proof dependencies can otherwise int
 - C3-N06: Stage 5 return at `extensionFibreHomeomorph` (lost full-lattice and topology binders); Stage 1–3 irrational-winding obstruction if unrestricted generality was intended. No production file written.
 - C3-N07: Stages 1–3 return for the primitive-sector bridge from the recorded reflection/tiling fields to the angle hypotheses assumed by P010. No claim of falsity; no production module. Two local-curve lemmas are checked and retained in the receipt.
 - Dependents blocked by these returns: C3-N08, C3-N09, C3-N11, C3-N14, C3-N15, C3-N16, C3-N17, C3-N18, C3-N19, C3-N20, C3-N21, C3-N22, C3-N23, C3-N26, C3-N27, C3-N28, C3-N29, C3-N30, C3-N31, C3-N33, C3-N35, C3-N37, C3-N38, C3-N39, C3-N40, C3-N41, C3-N44, C3-N45, C3-N46, C3-N47, C3-N48.
-- Independent unfinished boundaries: C3-N13, C3-N32, C3-N34, C3-N36, C3-N43.
+- Independent unfinished boundaries: C3-N32, C3-N34, C3-N36, C3-N43.
 - The charged closure target is blocked by N06 through N14/N17/N26/N27.

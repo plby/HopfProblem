@@ -1945,3 +1945,66 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.nativeSpecialization_pullback
 #check @Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
 #print axioms Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates
+
+/-! ## `Center.Native.Complex.GraphAlgebra` -/
+
+#check @Center.Native.Complex.periodMatrix
+#print axioms Center.Native.Complex.periodMatrix
+#check @Center.Native.Complex.graphMatrix
+#print axioms Center.Native.Complex.graphMatrix
+#check @Center.Native.Complex.discriminant
+#print axioms Center.Native.Complex.discriminant
+#check @Center.Native.Complex.firstTransform
+#print axioms Center.Native.Complex.firstTransform
+#check @Center.Native.Complex.secondTransform
+#print axioms Center.Native.Complex.secondTransform
+#check @Center.Native.Complex.nativeForm
+#print axioms Center.Native.Complex.nativeForm
+#check @Center.Native.Complex.nativeForm_invariant
+#print axioms Center.Native.Complex.nativeForm_invariant
+#check @Center.Native.Complex.graph_determinant
+#print axioms Center.Native.Complex.graph_determinant
+#check @Center.Native.Complex.graph_nondegenerate
+#print axioms Center.Native.Complex.graph_nondegenerate
+#check @Center.Native.Complex.first_covariance
+#print axioms Center.Native.Complex.first_covariance
+#check @Center.Native.Complex.second_covariance
+#print axioms Center.Native.Complex.second_covariance
+#check @Center.Native.Complex.nativeNilpotent
+#print axioms Center.Native.Complex.nativeNilpotent
+#check @Center.Native.Complex.nativeLastPlane
+#print axioms Center.Native.Complex.nativeLastPlane
+#check @Center.Native.Complex.nativeNilpotent_exact
+#print axioms Center.Native.Complex.nativeNilpotent_exact
+#check @Center.Native.Complex.nativeLastPlane_primitive
+#print axioms Center.Native.Complex.nativeLastPlane_primitive
+#check @Center.Native.Complex.native_affine_shifts
+#print axioms Center.Native.Complex.native_affine_shifts
+#check @Center.Native.Complex.nativePeriodMap
+#print axioms Center.Native.Complex.nativePeriodMap
+#check @Center.Native.Complex.nativePeriodMap_apply
+#print axioms Center.Native.Complex.nativePeriodMap_apply
+#check @Center.Native.Complex.nativeGraphPlane
+#print axioms Center.Native.Complex.nativeGraphPlane
+#check @Center.Native.Complex.nativeGraphFrame
+#print axioms Center.Native.Complex.nativeGraphFrame
+#check @Center.Native.Complex.nativeGraphFrame_apply
+#print axioms Center.Native.Complex.nativeGraphFrame_apply
+#check @Center.Native.Complex.nativeSymplecticBasis
+#print axioms Center.Native.Complex.nativeSymplecticBasis
+#check @Center.Native.Complex.nativeSymplecticBasis_coordinates
+#print axioms Center.Native.Complex.nativeSymplecticBasis_coordinates
+#check @Center.Native.Complex.nativeSymmetricPeriod
+#print axioms Center.Native.Complex.nativeSymmetricPeriod
+#check @Center.Native.Complex.nativeSymplectic_graph
+#print axioms Center.Native.Complex.nativeSymplectic_graph
+#check @Center.Native.Complex.nativeOrderedRealPeriodMatrix
+#print axioms Center.Native.Complex.nativeOrderedRealPeriodMatrix
+#check @Center.Native.Complex.native_real_determinant
+#print axioms Center.Native.Complex.native_real_determinant
+#check @Center.Native.Complex.native_hermitian_signature
+#print axioms Center.Native.Complex.native_hermitian_signature
+#check @Center.Native.Complex.native_transform_product
+#print axioms Center.Native.Complex.native_transform_product
+#check @Center.Native.Complex.native_transform_orders
+#print axioms Center.Native.Complex.native_transform_orders
