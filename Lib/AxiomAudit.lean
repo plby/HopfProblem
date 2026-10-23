@@ -12779,3 +12779,19 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.characteristic_two_squares
 #check @ProjectorExchange.zmod_two_neg_eq
 #print axioms ProjectorExchange.zmod_two_neg_eq
+#check @ProjectorExchange.orderOnlyG
+#print axioms ProjectorExchange.orderOnlyG
+#check @ProjectorExchange.orderOnlyJ
+#print axioms ProjectorExchange.orderOnlyJ
+#check @ProjectorExchange.local_orders_counterexample
+#print axioms ProjectorExchange.local_orders_counterexample
+#check @ProjectorExchange.counterexample_eigenvalues
+#print axioms ProjectorExchange.counterexample_eigenvalues
+#check @ProjectorExchange.orderOnlyG_cube
+#print axioms ProjectorExchange.orderOnlyG_cube
+#check @ProjectorExchange.orderOnlyJ_sq
+#print axioms ProjectorExchange.orderOnlyJ_sq
+#check @ProjectorExchange.pos_matrix_pow
+#print axioms ProjectorExchange.pos_matrix_pow
+#check @ProjectorExchange.counterexample_eigenvector
+#print axioms ProjectorExchange.counterexample_eigenvector

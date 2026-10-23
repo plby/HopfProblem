@@ -47,10 +47,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B33 | N33 | B33 commit (`feat(Lib): eigenvector obstruction and scalar extension`) |
 | B34 | N34 | B34 commit (`feat(Lib): even-rank examples and the trivial-summand obstruction`) |
 | B35 | N35 | B35 commit (`feat(Lib): the characteristic-two collapse of the triangle orders`) |
+| B36 | N36 N37 | B36 commit (`feat(Lib): local orders do not force the triangle relations`) |
 
 ## Next
 
-B36 (N36, N37): `orderOnlyG`, `orderOnlyJ`, `local_orders_counterexample`, `counterexample_eigenvalues`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`; N37 is the manifest (no declaration).
+Packet complete: run the final standard checks and closure counts, then hand back.
 
 ## Blocked / returns
 

@@ -591,3 +591,14 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N35 matched (whitespace normalised)
 - axioms (outputs and helpers): 2 names; 0 none, 2 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B36 (N36 N37) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B36 commit (`feat(Lib): local orders do not force the triangle relations`)
+- outputs (4): `orderOnlyG`, `orderOnlyJ`, `local_orders_counterexample`, `counterexample_eigenvalues`
+- helpers (public, mathematics-only Lean details): `orderOnlyG_cube`, `orderOnlyJ_sq`, `pos_matrix_pow`, `counterexample_eigenvector`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N36 N37 matched (whitespace normalised)
+- axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
+- note: N37 is the export manifest: no declaration of its own; every public output of N01–N36 is in the modules above

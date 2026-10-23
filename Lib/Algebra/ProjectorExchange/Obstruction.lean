@@ -333,4 +333,116 @@ theorem characteristic_two_squares :
   nth_rewrite 2 [← zmod_two_neg_eq (coreNilpotent _)]
   rw [sub_neg_eq_add, sub_add_cancel]
 
+/-- The matrix `!![1, -3; 1, -2]` has cube one. -/
+theorem orderOnlyG_cube : (!![1,-3;1,-2] : Matrix (Fin 2) (Fin 2) ℤ) ^ 3 = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- An integral matrix of order three. -/
+def orderOnlyG : (Matrix (Fin 2) (Fin 2) ℤ)ˣ where
+  val := !![1,-3;1,-2]
+  inv := (!![1,-3;1,-2] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2
+  val_inv := by rw [← pow_succ', orderOnlyG_cube]
+  inv_val := by rw [← pow_succ, orderOnlyG_cube]
+
+/-- The rotation matrix `!![0, -1; 1, 0]` has square `-1`. -/
+theorem orderOnlyJ_sq : (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = -1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The integral rotation of order four. -/
+def orderOnlyJ : (Matrix (Fin 2) (Fin 2) ℤ)ˣ where
+  val := !![0,-1;1,0]
+  inv := -!![0,-1;1,0]
+  val_inv := by rw [mul_neg, ← pow_two, orderOnlyJ_sq, neg_neg]
+  inv_val := by rw [neg_mul, ← pow_two, orderOnlyJ_sq, neg_neg]
+
+/-- The powers of a matrix with nonnegative entries and positive off-diagonal corner keep these
+properties. -/
+theorem pos_matrix_pow (n : ℕ) :
+    let N : Matrix (Fin 2) (Fin 2) ℤ := !![3,1;2,1]
+    0 ≤ (N ^ (n + 1)) 0 0 ∧ 1 ≤ (N ^ (n + 1)) 0 1 ∧ 0 ≤ (N ^ (n + 1)) 1 0 ∧
+      0 ≤ (N ^ (n + 1)) 1 1 := by
+  intro N
+  induction n with
+  | zero => simp [N]
+  | succ n ih =>
+    obtain ⟨h1, h2, h3, h4⟩ := ih
+    rw [pow_succ]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two, N]
+    simp only [N] at h1 h2 h3 h4
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> omega
+
+/-- Elements of orders three and four with product of infinite order need not form a triangle:
+here `G J - 1` does not square to zero. -/
+theorem local_orders_counterexample :
+    orderOf orderOnlyG = 3 ∧ orderOf orderOnlyJ = 4 ∧ orderOf ((orderOnlyG * orderOnlyJ)⁻¹) = 0 ∧
+    ((orderOnlyG * orderOnlyJ : (Matrix (Fin 2) (Fin 2) ℤ)ˣ) : Matrix (Fin 2) (Fin 2) ℤ) = !![-3,-1;-2,-1] ∧
+    (((orderOnlyG * orderOnlyJ : (Matrix (Fin 2) (Fin 2) ℤ)ˣ) : Matrix (Fin 2) (Fin 2) ℤ) - 1) ^ 2 = !![18,6;12,6] ∧
+    (!![18,6;12,6] : Matrix (Fin 2) (Fin 2) ℤ) ≠ 0 := by
+  have hGJ : ((orderOnlyG * orderOnlyJ : (Matrix (Fin 2) (Fin 2) ℤ)ˣ) : Matrix (Fin 2) (Fin 2) ℤ) =
+      !![-3,-1;-2,-1] := by
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [orderOnlyG, orderOnlyJ, Matrix.mul_apply, Fin.sum_univ_two]
+  refine ⟨?_, ?_, ?_, hGJ, ?_, ?_⟩
+  · refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) (Units.ext ?_) ?_
+    · rw [Units.val_pow_eq_pow_val, Units.val_one]; exact orderOnlyG_cube
+    · intro p hp hpd
+      have : p = 3 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hpd
+      subst this
+      intro h1
+      rw [show 3 / 3 = 1 from rfl, pow_one] at h1
+      have := congrArg (fun u : (Matrix (Fin 2) (Fin 2) ℤ)ˣ => (u : Matrix (Fin 2) (Fin 2) ℤ) 0 1) h1
+      simp [orderOnlyG] at this
+  · refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) (Units.ext ?_) ?_
+    · rw [Units.val_pow_eq_pow_val, show (4 : ℕ) = 2 * 2 from rfl, pow_mul]
+      simp [orderOnlyJ, orderOnlyJ_sq]
+    · intro p hp hpd
+      have : p = 2 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp
+        (Nat.Prime.dvd_of_dvd_pow hp (show p ∣ 2 ^ 2 from hpd))
+      subst this
+      intro h1
+      have h2 := congrArg Units.val h1
+      rw [Units.val_pow_eq_pow_val, show 4 / 2 = 2 from rfl] at h2
+      change (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℤ) ^ 2 = 1 at h2
+      rw [orderOnlyJ_sq] at h2
+      have := congrFun (congrFun h2 0) 0
+      simp at this
+  · rw [orderOf_inv, orderOf_eq_zero_iff']
+    intro n hn h1
+    have h2 := congrArg Units.val h1
+    rw [Units.val_pow_eq_pow_val, hGJ, Units.val_one] at h2
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    have hneg : (!![-3,-1;-2,-1] : Matrix (Fin 2) (Fin 2) ℤ) = -!![3,1;2,1] := by
+      ext i j; fin_cases i <;> fin_cases j <;> rfl
+    rw [hneg, neg_pow] at h2
+    obtain ⟨-, h01, -, -⟩ := pos_matrix_pow m
+    have := congrFun (congrFun h2 0) 1
+    rcases neg_one_pow_eq_or (Matrix (Fin 2) (Fin 2) ℤ) (m + 1) with h | h <;>
+      rw [h] at this <;> simp at this <;> omega
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [hGJ, pow_two, Matrix.mul_apply, Fin.sum_univ_two]
+  · intro h
+    have := congrFun (congrFun h 0) 0
+    simp at this
+
+/-- A real eigenvector of `!![-3, -1; -2, -1]` for a root of `λ ^ 2 + 4 λ + 1`. -/
+theorem counterexample_eigenvector (l : ℝ) (hl : l ^ 2 + 4 * l + 1 = 0) :
+    ∃ v : Fin 2 → ℝ, v ≠ 0 ∧ (!![-3,-1;-2,-1] : Matrix (Fin 2) (Fin 2) ℝ).mulVec v = l • v := by
+  refine ⟨![1, -3 - l], fun h => by simpa using congrFun h 0, ?_⟩
+  funext i; fin_cases i
+  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; nlinarith
+
+/-- The product `G J` of the counterexample is hyperbolic, with real eigenvalues `-2 ± √3`. -/
+theorem counterexample_eigenvalues :
+    let A : Matrix (Fin 2) (Fin 2) ℝ := !![-3,-1;-2,-1]
+    (∃ v : Fin 2 → ℝ, v ≠ 0 ∧ A.mulVec v = (-2 + Real.sqrt 3) • v) ∧
+    (∃ v : Fin 2 → ℝ, v ≠ 0 ∧ A.mulVec v = (-2 - Real.sqrt 3) • v) ∧
+    1 < |(-2 - Real.sqrt 3 : ℝ)| := by
+  intro A
+  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have h0 : 0 ≤ Real.sqrt 3 := Real.sqrt_nonneg 3
+  refine ⟨counterexample_eigenvector _ (by nlinarith), counterexample_eigenvector _ (by nlinarith),
+    ?_⟩
+  rw [abs_of_neg (by linarith)]
+  linarith
+
 end ProjectorExchange
