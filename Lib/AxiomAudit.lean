@@ -12514,3 +12514,25 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.Triangle.G_eq
 #check @ProjectorExchange.framedBasis_matrices
 #print axioms ProjectorExchange.framedBasis_matrices
+#check @ProjectorExchange.framedRecovery
+#print axioms ProjectorExchange.framedRecovery
+#check @ProjectorExchange.framedRecovery_spec
+#print axioms ProjectorExchange.framedRecovery_spec
+#check @ProjectorExchange.recover_forward
+#print axioms ProjectorExchange.recover_forward
+#check @ProjectorExchange.recovery_intertwines
+#print axioms ProjectorExchange.recovery_intertwines
+#check @ProjectorExchange.framed_range_basis
+#print axioms ProjectorExchange.framed_range_basis
+#check @ProjectorExchange.toMatrixRingHom
+#print axioms ProjectorExchange.toMatrixRingHom
+#check @ProjectorExchange.toMatrixRingHom_apply
+#print axioms ProjectorExchange.toMatrixRingHom_apply
+#check @ProjectorExchange.toMatrixRingHom_injective
+#print axioms ProjectorExchange.toMatrixRingHom_injective
+#check @ProjectorExchange.pair_relations_of_injective
+#print axioms ProjectorExchange.pair_relations_of_injective
+#check @ProjectorExchange.framed_recovery_matrices
+#print axioms ProjectorExchange.framed_recovery_matrices
+#check @ProjectorExchange.Pair.eq_of_P_F
+#print axioms ProjectorExchange.Pair.eq_of_P_F

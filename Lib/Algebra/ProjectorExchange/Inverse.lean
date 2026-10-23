@@ -208,4 +208,166 @@ theorem recovery_sign {E : Type v} [AddCommGroup E] [Module ℤ E]
   rw [one_smul] at hc
   exact ⟨hc, by rw [map_neg, map_neg, hc], mG, mJ, mN⟩
 
+/-- The range of the square-zero element of a framed triangle has a basis of one vector. -/
+theorem framed_range_basis {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E)) (ht : Framed t) :
+    Nonempty (Basis (Fin 1) ℤ (LinearMap.range (triangleNilpotent t))) := by
+  obtain ⟨h1, h2, -⟩ := summand_free_finite_primitive _ _ ht.2.2
+  exact ⟨Module.finBasisOfFinrankEq ℤ _ ht.1⟩
+
+/-- The matrix of an endomorphism in a basis, as a ring map. -/
+def toMatrixRingHom {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
+    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
+    Module.End R E →+* Matrix ι ι R where
+  toFun := LinearMap.toMatrix b b
+  map_one' := LinearMap.toMatrix_one _
+  map_mul' := LinearMap.toMatrix_mul _
+  map_zero' := map_zero _
+  map_add' := map_add _
+
+/-- The matrix ring map is the matrix of an endomorphism. -/
+theorem toMatrixRingHom_apply {R : Type u} [CommRing R] {ι : Type w} [Fintype ι] [DecidableEq ι]
+    {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) (f : Module.End R E) :
+    toMatrixRingHom b f = LinearMap.toMatrix b b f := rfl
+
+/-- The matrix ring map is injective. -/
+theorem toMatrixRingHom_injective {R : Type u} [CommRing R] {ι : Type w} [Fintype ι]
+    [DecidableEq ι] {E : Type v} [AddCommGroup E] [Module R E] (b : Basis ι R E) :
+    Function.Injective (toMatrixRingHom b) := (LinearMap.toMatrix b b).injective
+
+/-- Elements carried by an injective ring map to a pair form a pair. -/
+theorem pair_relations_of_injective {B : Type u} [Ring B] {C : Type v} [Ring C] (f : B →+* C)
+    (hf : Function.Injective f) (t : Pair C) (a c : B) (ha : f a = t.P) (hc : f c = t.F) :
+    a ^ 2 = a ∧ c ^ 2 = 1 ∧ c * a * c = 1 - a := by
+  refine ⟨hf ?_, hf ?_, hf ?_⟩
+  · rw [map_pow, ha, t.P_sq]
+  · rw [map_pow, hc, t.F_sq, map_one]
+  · rw [map_mul, map_mul, ha, hc, t.exchange, map_sub, map_one, ha]
+
+/-- In the framed basis, `N J` and `J (2 N J - 1)` are the standard projector and exchange
+matrices. -/
+theorem framed_recovery_matrices {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (ht : Framed t) (b : Basis (Fin 1) ℤ (LinearMap.range (triangleNilpotent t))) :
+    toMatrixRingHom (framedBasis t ht b) (triangleNilpotent t * t.J) = (matrixPair ℤ).P ∧
+    toMatrixRingHom (framedBasis t ht b) (t.J * (2 * (triangleNilpotent t * t.J) - 1)) =
+      (matrixPair ℤ).F := by
+  obtain ⟨-, -, -, mJ, mN⟩ := recovery_sign t ht b
+  have hP : toMatrixRingHom (framedBasis t ht b) (triangleNilpotent t * t.J) =
+      (matrixPair ℤ).P := by
+    rw [map_mul, toMatrixRingHom_apply, toMatrixRingHom_apply, mN, mJ]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [Matrix.mul_apply, Fin.sum_univ_two, matrixPair, projectorMatrix]
+  refine ⟨hP, ?_⟩
+  rw [map_mul, map_sub, map_mul, map_ofNat, hP, map_one, toMatrixRingHom_apply, mJ]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [Matrix.mul_apply, Fin.sum_univ_two, matrixPair, projectorMatrix, exchangeMatrix,
+      Matrix.sub_apply, Matrix.one_apply, two_mul]
+
+/-- The projector–exchange pair recovered from a framed triangle: `P = N J` and
+`F = J (2 N J - 1)` for the square-zero element `N = G J - 1`. -/
+def framedRecovery {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (ht : Framed t) : Pair (Module.End ℤ E) where
+  P := triangleNilpotent t * t.J
+  F := t.J * (2 * (triangleNilpotent t * t.J) - 1)
+  P_sq := (pair_relations_of_injective _ (toMatrixRingHom_injective _) _ _ _
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).1
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).2).1
+  F_sq := (pair_relations_of_injective _ (toMatrixRingHom_injective _) _ _ _
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).1
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).2).2.1
+  exchange := (pair_relations_of_injective _ (toMatrixRingHom_injective _) _ _ _
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).1
+    (framed_recovery_matrices t ht (framed_range_basis t ht).some).2).2.2
+
+/-- A pair is recovered from its triangle operators: `P = (T₃ T₄ - 1) T₄` and
+`F = T₄ (2 P - 1)`. -/
+theorem recover_forward {B : Type u} [Ring B] (s : Pair B) :
+    (triangleThree s * triangleFour s - 1) * triangleFour s = s.P ∧
+    triangleFour s * (2 * ((triangleThree s * triangleFour s - 1) * triangleFour s) - 1) = s.F := by
+  obtain ⟨-, -, -, -, h5, h6, -⟩ := triangle_identities s
+  have hP : (triangleThree s * triangleFour s - 1) * triangleFour s = s.P := by
+    rw [h5, add_sub_cancel_left, h6]
+  refine ⟨hP, ?_⟩
+  rw [hP, triangleFour, mul_assoc]
+  have : (2 * s.P - 1) * (2 * s.P - 1) = 1 := by
+    simp only [sub_mul, mul_sub, two_mul, add_mul, mul_add, Pair.P_mul_P, mul_one, one_mul]
+    abel
+  rw [this, mul_one]
+
+/-- Two pairs with the same idempotent and involution are equal. -/
+theorem Pair.eq_of_P_F {B : Type u} [Ring B] {s s' : Pair B} (hP : s.P = s'.P) (hF : s.F = s'.F) :
+    s = s' := by
+  cases s; cases s'; cases hP; cases hF; rfl
+
+/-- The pair recovered from a framed triangle has that triangle as its triangle operators, its
+idempotent is the projection onto the range of `N` along its image under `J`, and it is the only
+pair with these triangle operators. -/
+theorem framedRecovery_spec {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (ht : Framed t) :
+    triangleThree (framedRecovery t ht) = t.G ∧ triangleFour (framedRecovery t ht) = t.J ∧
+    coreNilpotent (framedRecovery t ht) = triangleNilpotent t ∧
+    (framedRecovery t ht).P =
+      (LinearMap.range (triangleNilpotent t)).projection
+        ((LinearMap.range (triangleNilpotent t)).map t.J) ht.2.2 ∧
+    (peripheralUnit (framedRecovery t ht) : Module.End ℤ E) = 1 - triangleNilpotent t ∧
+    (∀ s : Pair (Module.End ℤ E), triangleThree s = t.G → triangleFour s = t.J →
+      s = framedRecovery t ht) := by
+  obtain ⟨b⟩ := framed_range_basis t ht
+  obtain ⟨hNJ, -, mG, mJ, mN⟩ := recovery_sign t ht b
+  obtain ⟨hP, hF⟩ := framed_recovery_matrices t ht b
+  obtain ⟨m1, m2, m3, m4⟩ := matrixPair_triangle_matrices
+  obtain ⟨hN, h4, h3, hU⟩ := map_triangle (toMatrixRingHom (framedBasis t ht b)) (framedRecovery t ht)
+    (matrixPair ℤ) hP hF
+  have inj := toMatrixRingHom_injective (framedBasis t ht b)
+  have e3 : triangleThree (framedRecovery t ht) = t.G :=
+    inj (by rw [h3, m2, toMatrixRingHom_apply, mG])
+  have e4 : triangleFour (framedRecovery t ht) = t.J :=
+    inj (by rw [h4, m3, toMatrixRingHom_apply, mJ])
+  have eN : coreNilpotent (framedRecovery t ht) = triangleNilpotent t :=
+    inj (by rw [hN, m1, toMatrixRingHom_apply, mN])
+  refine ⟨e3, e4, eN, ?_, ?_, ?_⟩
+  · obtain ⟨b0, b1⟩ := framedBasis_apply t ht b
+    refine (framedBasis t ht b).ext (Fin.forall_fin_two.mpr ⟨?_, ?_⟩)
+    · change triangleNilpotent t (t.J (framedBasis t ht b 0)) = _
+      rw [b0, hNJ, Submodule.projection_apply_of_mem_left _ (b 0).2]
+    · change triangleNilpotent t (t.J (framedBasis t ht b 1)) = _
+      have hmem : t.J (b 0 : E) ∈ (LinearMap.range (triangleNilpotent t)).map t.J :=
+        Submodule.mem_map_of_mem (b 0).2
+      rw [b1, Submodule.projection_apply_of_mem_right _ hmem, ← Module.End.mul_apply t.J,
+        ← pow_two, t.J_sq, LinearMap.neg_apply, Module.End.one_apply, map_neg]
+      obtain ⟨y, hy⟩ := (b 0).2
+      rw [← hy, triangleNilpotent_apply_apply, neg_zero]
+  · change peripheralEnd (framedRecovery t ht) = _
+    rw [peripheralEnd, eN]
+  · intro s hs3 hs4
+    obtain ⟨r1, r2⟩ := recover_forward s
+    refine Pair.eq_of_P_F ?_ ?_
+    · rw [← r1, hs3, hs4]; rfl
+    · rw [← r2, hs3, hs4]; rfl
+
+/-- A linear map intertwining two framed triangles intertwines the recovered pairs. -/
+theorem recovery_intertwines {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module ℤ E] [Module.Free ℤ E] [Module.Finite ℤ E]
+    [AddCommGroup E'] [Module ℤ E'] [Module.Free ℤ E'] [Module.Finite ℤ E']
+    (t : Triangle (Module.End ℤ E)) (t' : Triangle (Module.End ℤ E'))
+    (ht : Framed t) (ht' : Framed t') (h : E →ₗ[ℤ] E')
+    (hG : h.comp t.G = t'.G.comp h) (hJ : h.comp t.J = t'.J.comp h) :
+    Intertwines (framedRecovery t ht) (framedRecovery t' ht') h := by
+  have hG' : ∀ x, h (t.G x) = t'.G (h x) := fun x => LinearMap.congr_fun hG x
+  have hJ' : ∀ x, h (t.J x) = t'.J (h x) := fun x => LinearMap.congr_fun hJ x
+  have hN' : ∀ x, h (triangleNilpotent t x) = triangleNilpotent t' (h x) := fun x => by
+    simp [triangleNilpotent, Module.End.mul_apply, hG', hJ']
+  have hP' : ∀ x, h ((framedRecovery t ht).P x) = (framedRecovery t' ht').P (h x) := fun x => by
+    change h (triangleNilpotent t (t.J x)) = triangleNilpotent t' (t'.J (h x))
+    rw [hN', hJ']
+  constructor
+  · exact LinearMap.ext hP'
+  · refine LinearMap.ext fun x => ?_
+    change h (t.J ((2 * (framedRecovery t ht).P - 1) x)) =
+      t'.J ((2 * (framedRecovery t' ht').P - 1) (h x))
+    simp [two_mul, hJ', hP']
+
 end ProjectorExchange

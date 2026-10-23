@@ -29,10 +29,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B15 | N15 | B15 commit (`feat(Lib): infinite peripheral order and the framed nilpotent`) |
 | B16 | N16 | B16 commit (`feat(Lib): triangles and framed triangles`) |
 | B17 | N17 | B17 commit (`feat(Lib): the framed basis of a triangle and the recovery sign`) |
+| B18 | N18 | B18 commit (`feat(Lib): recovering a projector–exchange pair from a framed triangle`) |
 
 ## Next
 
-B18 (N18): `framedRecovery` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
+B19 (N19): `rationalMatrix` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/Inverse.lean`.
 
 ## Blocked / returns
 

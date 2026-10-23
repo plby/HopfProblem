@@ -414,3 +414,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N17 matched (whitespace normalised)
 - axioms (outputs and helpers): 11 names; 0 none, 11 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B18 (N18) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B18 commit (`feat(Lib): recovering a projector–exchange pair from a framed triangle`)
+- outputs (4): `framedRecovery`, `framedRecovery_spec`, `recover_forward`, `recovery_intertwines`
+- helpers (public, mathematics-only Lean details): `framed_range_basis`, `toMatrixRingHom`, `toMatrixRingHom_apply`, `toMatrixRingHom_injective`, `pair_relations_of_injective`, `framed_recovery_matrices`, `Pair.eq_of_P_F`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N18 matched (whitespace normalised)
+- axioms (outputs and helpers): 11 names; 1 none, 10 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
