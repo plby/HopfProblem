@@ -153,8 +153,8 @@ Branch `seat/move-inward-push-cf2`, start head `2943a052`. Frozen ledger hashes 
 |---|---|---|---|
 | 0 progress section | done | `97eb9531` | |
 | 1 dropped S3 imports (5 lines in 4 files) | done | `c64f49f1` | the four modules, `Center`, `Center.Proof.AxiomAudit`, `W4W1` green |
-| 2a CF2 N08 → `Lib/Geometry/Toric/A2/GraphWinding.lean` | done | (this commit) | 3 decls + 3 probe pairs; GraphWinding gains `import …SingularHomology.ProjectiveLineCylinder` (for `torusCharacter`); Lib, Center, both audits, W4W1, Unused green; env diff: module only |
-| 2b CF2 N10 → `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean` | next | | |
+| 2a CF2 N08 → `Lib/Geometry/Toric/A2/GraphWinding.lean` | done | `ccc927a6` | 3 decls + 3 probe pairs; GraphWinding gains `import …SingularHomology.ProjectiveLineCylinder` (for `torusCharacter`); Lib, Center, both audits, W4W1, Unused green; env diff: module only |
+| 2b CF2 N10 → `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean` | done | (this commit) | 4 decls + 4 probe pairs; MixedCycleCoordinates gains `import …SingularHomology.ProjectiveLineCylinder` (for `positiveClass`); module docs of both files name the moved results; Lib, Center, both audits, W4W1, Unused green; env diff: module only. CF2 "Pending Stage-6 move" (N08, N10) done |
 | 3a S3 RETIRED-candidates → `Unused/Center/Native/CuspFibre/CollapseFormula.lean` | next | | |
 | 3b `NativeCollapseFormula` → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` | next | | |
 | 4 receipt + finish checks | next | | |

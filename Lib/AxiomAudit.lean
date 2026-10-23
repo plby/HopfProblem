@@ -12200,3 +12200,14 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.collapseCharacter
 #check @Geometry.Toric.A2.collapseCharacter_row
 #print axioms Geometry.Toric.A2.collapseCharacter_row
+
+/-! ## `Lib.Geometry.Toric.A2.MixedCycleCoordinates`, moved from `Center.Native.CuspFibre.MixedCollapse` (CF2 N10) -/
+
+#check @Geometry.Toric.A2.projectiveLineClass_eq_positiveClass
+#print axioms Geometry.Toric.A2.projectiveLineClass_eq_positiveClass
+#check @Geometry.Toric.A2.productF_crossProduct_mixedCycle
+#print axioms Geometry.Toric.A2.productF_crossProduct_mixedCycle
+#check @Geometry.Toric.A2.baseIncl_topClass_coordinates
+#print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
+#check @Geometry.Toric.A2.angularIncl_topClass_coordinates
+#print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
