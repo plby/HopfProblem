@@ -12431,3 +12431,21 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.triangle_coordinates
 #check @ProjectorExchange.F_F_apply
 #print axioms ProjectorExchange.F_F_apply
+#check @ProjectorExchange.triangle_identities
+#print axioms ProjectorExchange.triangle_identities
+#check @ProjectorExchange.threeUnit
+#print axioms ProjectorExchange.threeUnit
+#check @ProjectorExchange.fourUnit
+#print axioms ProjectorExchange.fourUnit
+#check @ProjectorExchange.peripheralUnit
+#print axioms ProjectorExchange.peripheralUnit
+#check @ProjectorExchange.triangle_unit_values
+#print axioms ProjectorExchange.triangle_unit_values
+#check @ProjectorExchange.triangle_square_coordinates
+#print axioms ProjectorExchange.triangle_square_coordinates
+#check @ProjectorExchange.triangle_products_coordinates
+#print axioms ProjectorExchange.triangle_products_coordinates
+#check @ProjectorExchange.matrixPair_triangle_identities
+#print axioms ProjectorExchange.matrixPair_triangle_identities
+#check @ProjectorExchange.map_triangle
+#print axioms ProjectorExchange.map_triangle

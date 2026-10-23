@@ -356,3 +356,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N11 matched (whitespace normalised)
 - axioms (outputs and helpers): 7 names; 2 none, 5 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B12 (N12) — `Lib/Algebra/ProjectorExchange/Triangle.lean`
+
+- commit: B12 commit (`feat(Lib): polynomial identities and units of the triangle operators`)
+- outputs (7): `triangle_identities`, `threeUnit`, `fourUnit`, `peripheralUnit`, `triangle_unit_values`, `triangle_square_coordinates`, `triangle_products_coordinates`
+- helpers (public, mathematics-only Lean details): `matrixPair_triangle_identities`, `map_triangle`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Triangle` — exit 0, `Build completed successfully (1902 jobs).`
+- signatures: ledger §2 records of N12 matched (whitespace normalised)
+- axioms (outputs and helpers): 9 names; 0 none, 9 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
