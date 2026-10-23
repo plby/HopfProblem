@@ -3503,3 +3503,128 @@ build; zero outside `[propext, Classical.choice, Quot.sound]`. Census:
 `stock declarations under Hopf/: 38`; `ratchet PASS: 38 <= baseline 1648`.
 Import-isolation scans under Lib, Shared and Center: zero prohibited imports.
 `git diff --check`: exit 0. No package changes, push or merge.
+
+## C3-N07 — finite-boundary extension checkpoint
+
+The durable `N07-PREFIX.md` now contains the root-chart and boundary work
+following the earlier Riemann-map prefix. All finite boundary points have
+primitive power half-charts (degrees m, n, or 1), the C1 conformal-extension
+theorem applies, and the resulting limits give a continuous map of the finite
+closed chamber to the closed disc. The logarithmic cusp extension is also
+proved. This translates P009–P010; it introduces no new hypothesis.
+
+Source check and the 75-declaration axiom probe: exit 0. All 75 axiom sets lie
+in `[propext, Classical.choice, Quot.sound]`. No completed N07 boundary is
+claimed. The cusp limit in the given compactification, inverse boundary limits,
+doubling, normalization, orders, and primitive pole remain. No new return.
+
+### Additional actual supplier signatures for N07
+
+`N07SuppliersExtra.lean`: exit 0, checked against landed HEAD. The additional
+C1 compactification helpers are certified inputs under coordinator ruling (f).
+No C1/C2 source was changed.
+
+<details>
+<summary>Verbatim current-HEAD type certificate</summary>
+
+```text
+ComplexGeometry.triangleCornerCoordinate_factor : ∀ (p z : UpperHalfPlane) (u : ℂ),
+  ComplexGeometry.triangleCornerCoordinate p u z = u * ComplexGeometry.triangleCornerCoordinate p 1 z
+ComplexGeometry.triangleDiscInverse_coordinate : ∀ (p z : UpperHalfPlane),
+  ComplexGeometry.triangleDiscInverse p (ComplexGeometry.triangleCornerCoordinate p 1 z) = ↑z
+ComplexGeometry.triangleCornerCoordinate_continuous : ∀ (p : UpperHalfPlane) (u : ℂ),
+  Continuous (ComplexGeometry.triangleCornerCoordinate p u)
+@ComplexGeometry.triangle_reflection_positive_coordinate : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (i : Fin 3)
+  (p : UpperHalfPlane),
+  (T.reflection i) p = p →
+    ∃ u,
+      ‖u‖ = 1 ∧
+        (∀ (z : UpperHalfPlane),
+            ComplexGeometry.triangleCornerCoordinate p u ((T.reflection i) z) =
+              (starRingEnd ℂ) (ComplexGeometry.triangleCornerCoordinate p u z)) ∧
+          ∀ z ∈ T.chamber, 0 < (ComplexGeometry.triangleCornerCoordinate p u z).im
+@ComplexGeometry.triangle_reflection_avoiding_disc : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (i : Fin 3)
+  (p : UpperHalfPlane),
+  (T.reflection i) p ≠ p →
+    ∀ {u : ℂ},
+      ‖u‖ = 1 →
+        ∃ ε,
+          0 < ε ∧
+            ε < 1 ∧
+              ∀ (z : UpperHalfPlane), ‖ComplexGeometry.triangleCornerCoordinate p u z‖ < ε → (T.reflection i) z ≠ z
+@ComplexGeometry.triangle_reflection_fixed_iff_real : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (i : Fin 3)
+  (p : UpperHalfPlane) {u : ℂ},
+  ‖u‖ = 1 →
+    (∀ (z : UpperHalfPlane),
+        ComplexGeometry.triangleCornerCoordinate p u ((T.reflection i) z) =
+          (starRingEnd ℂ) (ComplexGeometry.triangleCornerCoordinate p u z)) →
+      ∀ (z : UpperHalfPlane), (T.reflection i) z = z ↔ (ComplexGeometry.triangleCornerCoordinate p u z).im = 0
+ComplexGeometry.triangle_wedge_preconnected : ∀ (p : UpperHalfPlane) {u : ℂ},
+  ‖u‖ = 1 →
+    ∀ (v : ℂ) {ε : ℝ},
+      ε < 1 →
+        IsPreconnected
+          {z |
+            ‖ComplexGeometry.triangleCornerCoordinate p u z‖ < ε ∧
+              0 < (ComplexGeometry.triangleCornerCoordinate p u z).im ∧
+                ((starRingEnd ℂ) v * ComplexGeometry.triangleCornerCoordinate p u z).im < 0}
+@ComplexGeometry.triangle_chamber_contains_connected : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n)
+  (S : Set UpperHalfPlane),
+  IsPreconnected S → (S ∩ ↑T.chamber).Nonempty → (∀ z ∈ S, ∀ (i : Fin 3), (T.reflection i) z ≠ z) → S ⊆ ↑T.chamber
+@RiemannBoundary.discHomeomorphInverse : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {D : Set X} → ↑D ≃ₜ ↑(Metric.ball 0 1) → ℂ → X
+@RiemannBoundary.discHomeomorphInverse_of_mem : ∀ {X : Type u_1} [inst : TopologicalSpace X] {D : Set X}
+  (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) {z : ℂ} (hz : z ∈ Metric.ball 0 1),
+  RiemannBoundary.discHomeomorphInverse e z = ↑(e.symm ⟨z, hz⟩)
+@RiemannBoundary.tendsto_discHomeomorphInverse_of_boundary_chart : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {D : Set X} (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) {f : X → ℂ},
+  (∀ (z : ↑D), f ↑z = ↑(e z)) →
+    ∀ {φ : ℂ → X} {H : ℂ → ℂ} {d : ℂ},
+      ContinuousAt φ 0 →
+        HasStrictDerivAt H d 0 →
+          d ≠ 0 →
+            (∀ᶠ (z : ℂ) in nhds 0, ‖H z‖ < 1 → φ z ∈ D ∧ f (φ z) = H z) →
+              Filter.Tendsto (RiemannBoundary.discHomeomorphInverse e) (nhdsWithin (H 0) (Metric.ball 0 1)) (nhds (φ 0))
+@RiemannBoundary.unitCircle_mem_closure_unitBall : ∀ {w : ℂ}, ‖w‖ = 1 → w ∈ closure (Metric.ball 0 1)
+@RiemannBoundary.boundary_points_eq_of_equal_disc_values : ∀ {X : Type u_1} [inst : TopologicalSpace X] {D : Set X}
+  [T2Space X] (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) {f : X → ℂ},
+  (∀ (z : ↑D), f ↑z = ↑(e z)) →
+    ∀ {φ ψ : ℂ → X} {F G : ℂ → ℂ} {dF dG : ℂ},
+      ContinuousAt φ 0 →
+        ContinuousAt ψ 0 →
+          HasStrictDerivAt F dF 0 →
+            dF ≠ 0 →
+              HasStrictDerivAt G dG 0 →
+                dG ≠ 0 →
+                  (∀ᶠ (z : ℂ) in nhds 0, ‖F z‖ < 1 → φ z ∈ D ∧ f (φ z) = F z) →
+                    (∀ᶠ (z : ℂ) in nhds 0, ‖G z‖ < 1 → ψ z ∈ D ∧ f (ψ z) = G z) → ‖F 0‖ = 1 → F 0 = G 0 → φ 0 = ψ 0
+@RiemannBoundary.DiscBoundaryLimits : {X : Type u_1} →
+  [inst : TopologicalSpace X] → {D : Set X} → ↑D ≃ₜ ↑(Metric.ball 0 1) → Prop
+@RiemannBoundary.closedDiscHomeomorph : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {D : Set X} →
+      [T2Space X] →
+        [CompactSpace X] →
+          Dense D →
+            (e : ↑D ≃ₜ ↑(Metric.ball 0 1)) → RiemannBoundary.DiscBoundaryLimits e → X ≃ₜ ↑(Metric.closedBall 0 1)
+@RiemannBoundary.closedDiscHomeomorph_coe : ∀ {X : Type u_1} [inst : TopologicalSpace X] {D : Set X}
+  [inst_1 : T2Space X] [inst_2 : CompactSpace X] (hD : Dense D) (e : ↑D ≃ₜ ↑(Metric.ball 0 1))
+  (hb : RiemannBoundary.DiscBoundaryLimits e) (z : ↑D), ↑((RiemannBoundary.closedDiscHomeomorph hD e hb) ↑z) = ↑(e z)
+RiemannBoundary.halfStripExp : ℝ → ℝ → ℂ → ℂ
+RiemannBoundary.logHalfStrip_halfStripExp : ∀ (a : ℝ) {c : ℝ},
+  0 < c →
+    ∀ {z : ℂ},
+      z.re ∈ Set.Ioo a (a + c * Real.pi) → RiemannBoundary.logHalfStrip a c (RiemannBoundary.halfStripExp a c z) = z
+RiemannBoundary.norm_halfStripExp : ∀ (a c : ℝ) (z : ℂ), ‖RiemannBoundary.halfStripExp a c z‖ = Real.exp (-z.im / c)
+RiemannBoundary.halfStripExp_im_pos : ∀ (a : ℝ) {c : ℝ},
+  0 < c → ∀ {z : ℂ}, z.re ∈ Set.Ioo a (a + c * Real.pi) → 0 < (RiemannBoundary.halfStripExp a c z).im
+RiemannBoundary.onePointLogHalfStrip : ℝ → ℝ → ℂ → OnePoint ℂ
+RiemannBoundary.continuousAt_onePointLogHalfStrip_zero : ∀ (a : ℝ) {c : ℝ},
+  0 < c → ContinuousAt (RiemannBoundary.onePointLogHalfStrip a c) 0
+```
+
+</details>

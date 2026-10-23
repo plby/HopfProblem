@@ -1,27 +1,30 @@
 # Checked triangle quotient proof prefix
 
-C3-N07 remains unfinished. C3-N49 is now complete at `8655965f`; its primitive
-sector conclusions are production inputs. No current mathematical or interface
-return is established for N07.
+C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
+mathematical or interface return is established for N07.
 
-The code below extends the previous seat's local-curve prefix by constructing
-the chamber homeomorphism to the open disc, its planar domain, simple
-connectivity, properness, the chosen Riemann map and its analytic specification,
-and the Riemann-map homeomorphism. These implement the start of P010.
+The code below implements the local-curve lemmas and the following parts of
+P010: the chamber disc map; principal-root corner coordinates; conformal
+extensions at the two finite vertices, ordinary sides, and the logarithmic
+cusp; all finite boundary limits; and the continuous extension to the finite
+closure, with values in the closed disc and boundary values on the circle.
 
-Both the source and its 28-declaration axiom probe exited 0 through this seat's
-guarded wrapper on cores 16–19. Every axiom set is contained in
-`[propext, Classical.choice, Quot.sound]`. This is not a complete N07 focused
-check. The final compact quotient atlas, normalized sphere coordinate, branch
-orders, uniqueness, and primitive cusp pole are not yet declared.
+The source check and its 75-declaration axiom probe exited 0 through the guarded
+wrapper on cores 16–19. All axiom sets are contained in
+`[propext, Classical.choice, Quot.sound]`. This is not a completed N07 focused
+check. The compact quotient atlas, normalized sphere coordinate, local orders,
+uniqueness, and primitive cusp pole are not yet declared.
 
 Restore the code block to `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`.
-Next: construct the finite-corner root charts from N49's sectors, use the C1
-conformal-extension theorems at the sides, finite vertices and cusp, then carry
-out P010's compact boundary extension and doubling. Preserve all frozen N07
-signatures. The current supplier types are in the main receipt.
+Next: prove the cusp limit for the given one-point compactification, obtain
+inverse boundary limits, and complete P010's compactification and doubling.
+The landed `RiemannBoundary` compactification and inverse-limit helpers have
+been checked and their verbatim types are in the main receipt under the
+coordinator's ruling (f). They are available from
+`Lib.Analysis.Complex.RiemannMapping.DiscCompactification`; that import is not
+yet used by this prefix. Preserve the frozen N07 public signatures.
 
-Source SHA-256: `32cb78230016af0719d4ba2c712f0cc1a3b64ff39d823796a7d71f5c4fe08310`.
+Source SHA-256: `bfddd15e08dba876a89e8d4cc0d0d1b310c4a447d33712ec763fb565d2cb5777`.
 Model: GPT-6 (Codex), effort xhigh.
 
 ```lean
@@ -269,6 +272,616 @@ def triangleRiemannHomeomorph :
 /-- The disc homeomorphism agrees with the chosen Riemann map. -/
 theorem triangleRiemannHomeomorph_apply (z : triangleDomain T) :
     (triangleRiemannHomeomorph T z).val = triangleRiemannMap T z.val := rfl
+
+/-- The principal root used to straighten a finite upper-half-plane corner. -/
+def triangleCornerRoot (k : ℕ) (q : ℂ) : ℂ := q ^ ((k : ℂ)⁻¹)
+
+/-- Raising the principal root to its positive integral degree recovers the input. -/
+theorem triangleCornerRoot_pow (k : ℕ) (hk : k ≠ 0) (q : ℂ) :
+    triangleCornerRoot k q ^ k = q := Complex.cpow_nat_inv_pow q hk
+
+/-- The principal root of zero vanishes at positive degree. -/
+theorem triangleCornerRoot_zero (k : ℕ) (hk : k ≠ 0) : triangleCornerRoot k 0 = 0 := by
+  simp [triangleCornerRoot,Complex.zero_cpow,inv_ne_zero,Nat.cast_ne_zero.mpr hk]
+
+/-- The principal root is continuous at zero for positive degree. -/
+theorem triangleCornerRoot_continuousAt_zero (k : ℕ) (hk : 0 < k) :
+    ContinuousAt (triangleCornerRoot k) 0 := by
+  apply Complex.continuousAt_cpow_const_of_re_pos (Or.inl (by simp))
+  have hkr : 0 < (k : ℝ) := by exact_mod_cast hk
+  simpa only [← Complex.ofReal_natCast,← Complex.ofReal_inv,Complex.ofReal_re] using inv_pos.mpr hkr
+
+/-- Away from zero the principal root has radius exp(log(norm(q))/k) and angle arg(q)/k. -/
+theorem triangleCornerRoot_polar (k : ℕ) {q : ℂ} (hq : q ≠ 0) :
+    triangleCornerRoot k q =
+      (Real.exp (Real.log ‖q‖ / k) : ℂ) * Complex.exp (Complex.I * (q.arg / k : ℝ)) := by
+  rw [triangleCornerRoot,Complex.cpow_def_of_ne_zero hq]
+  rw [Complex.ofReal_exp,← Complex.exp_add]
+  congr 1
+  apply Complex.ext
+  · simp [Complex.mul_re,Complex.log_re,div_eq_mul_inv,← Complex.ofReal_natCast,← Complex.ofReal_inv]
+  · simp [Complex.mul_im,Complex.log_im,div_eq_mul_inv,← Complex.ofReal_natCast,← Complex.ofReal_inv]
+
+/-- The principal root is holomorphic in the open upper half-plane. -/
+theorem triangleCornerRoot_differentiableOn (k : ℕ) :
+    DifferentiableOn ℂ (triangleCornerRoot k) {q : ℂ | 0 < q.im} := by
+  apply differentiableOn_id.cpow_const
+  intro q hq
+  exact Or.inr (ne_of_gt hq)
+
+/-- The principal root is continuous on the closed upper half-plane for positive degree. -/
+theorem triangleCornerRoot_continuousOn (k : ℕ) (hk : 0 < k) :
+    ContinuousOn (triangleCornerRoot k) {q : ℂ | 0 ≤ q.im} := by
+  intro q hq
+  by_cases hq0 : q = 0
+  · subst q
+    exact (triangleCornerRoot_continuousAt_zero k hk).continuousWithinAt
+  · have he : triangleCornerRoot k =ᶠ[𝓝 q] fun w => Complex.exp (Complex.log w * (k : ℂ)⁻¹) := by
+      filter_upwards [eventually_ne_nhds hq0] with w hw
+      exact Complex.cpow_def_of_ne_zero hw _
+    exact ((RiemannBoundary.continuousWithinAt_log_closedUpper hq0).mul_const _).cexp.congr_of_eventuallyEq
+      (he.filter_mono nhdsWithin_le_nhds) (Complex.cpow_def_of_ne_zero hq0 _)
+
+/-- Principal roots of sufficiently small inputs have arbitrarily small norm. -/
+theorem triangleCornerRoot_small (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε : 0 < ε) :
+    ∃ δ > 0, ∀ q ∈ Metric.ball (0 : ℂ) δ, ‖triangleCornerRoot k q‖ < ε := by
+  have hcont := (triangleCornerRoot_continuousAt_zero k hk).norm
+  have he : ‖triangleCornerRoot k 0‖ < ε := by
+    simpa only [triangleCornerRoot_zero k hk.ne',norm_zero] using hε
+  exact Metric.mem_nhds_iff.mp (hcont.eventually (gt_mem_nhds he))
+
+/-- A polar point strictly inside a sector of angle pi/k has its kth power in the upper half-plane. -/
+theorem triangle_sector_power_im_pos (k : ℕ) (hk : 0 < k) {t θ : ℝ}
+    (ht : 0 < t) (hθ : 0 < θ) (hθk : θ < Real.pi / k) :
+    0 < (((t : ℂ) * Complex.exp (Complex.I * θ))^k).im := by
+  have hkr : 0 < (k : ℝ) := by exact_mod_cast hk
+  have he : ((t : ℂ) * Complex.exp (Complex.I * θ))^k =
+      (t^k : ℝ) * Complex.exp (Complex.I * ((k : ℝ)*θ : ℝ)) := by
+    rw [mul_pow,← Complex.exp_nat_mul]
+    push_cast
+    congr 1
+    congr 1
+    ring
+  rw [he,triangle_polar_im]
+  apply mul_pos (pow_pos ht k)
+  apply Real.sin_pos_of_pos_of_lt_pi (mul_pos hkr hθ)
+  have h := (lt_div_iff₀ hkr).mp hθk
+  nlinarith
+
+/-- The inverse of a centered coordinate followed by the principal root. -/
+def triangleCornerInverse (p : UpperHalfPlane) (u : ℂ) (k : ℕ) (q : ℂ) : ℂ :=
+  triangleDiscInverse p (conj u * triangleCornerRoot k q)
+
+/-- The root corner coordinate sends zero to its finite vertex. -/
+theorem triangleCornerInverse_zero (p : UpperHalfPlane) (u : ℂ) (k : ℕ) (hk : k ≠ 0) :
+    triangleCornerInverse p u k 0 = p := by
+  simp [triangleCornerInverse,triangleCornerRoot_zero k hk,triangleDiscInverse]
+
+/-- Small root coordinates lie in the upper half-plane after the inverse Möbius map. -/
+theorem triangleCornerInverse_im_pos (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) {q : ℂ} (hq : ‖triangleCornerRoot k q‖ < 1) :
+    0 < (triangleCornerInverse p u k q).im := by
+  apply triangleDiscInverse_im_pos p
+  simpa only [norm_mul,Complex.norm_conj,hu,one_mul] using hq
+
+/-- The centered coordinate of a point in a root corner chart equals its principal root. -/
+theorem triangleCornerInverse_coordinate (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) {q : ℂ} (hq : ‖triangleCornerRoot k q‖ < 1) :
+    triangleCornerCoordinate p u ⟨triangleCornerInverse p u k q,triangleCornerInverse_im_pos p hu k hq⟩ =
+      triangleCornerRoot k q := by
+  have hqu : ‖conj u * triangleCornerRoot k q‖ < 1 := by
+    simpa only [norm_mul,Complex.norm_conj,hu,one_mul] using hq
+  have he := triangleCoordinate_discInverse p hqu
+  rw [triangleCornerCoordinate_factor]
+  change u * triangleCornerCoordinate p 1 ⟨triangleDiscInverse p (conj u * triangleCornerRoot k q),
+    triangleDiscInverse_im_pos p hqu⟩ = triangleCornerRoot k q
+  rw [he,← mul_assoc,triangle_unit_mul_conj hu,one_mul]
+
+/-- The denominator of a root corner chart is nonzero whenever its root lies in the unit disc. -/
+theorem triangleCornerInverse_denominator_ne {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) {q : ℂ} (hq : ‖triangleCornerRoot k q‖ < 1) :
+    1 - conj u * triangleCornerRoot k q ≠ 0 := by
+  intro h
+  have hn := congrArg norm (sub_eq_zero.mp h)
+  simp only [norm_one,norm_mul,Complex.norm_conj,hu,one_mul] at hn
+  linarith
+
+/-- A root corner chart is holomorphic at points of the open upper half-plane where its root is small. -/
+theorem triangleCornerInverse_differentiableAt (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) {q : ℂ} (hqi : 0 < q.im) (hq : ‖triangleCornerRoot k q‖ < 1) :
+    DifferentiableAt ℂ (triangleCornerInverse p u k) q := by
+  have hd := ((triangleCornerRoot_differentiableOn k) q hqi).differentiableAt
+    ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds hqi)
+  have hg := (differentiableAt_const (conj u)).mul hd
+  exact ((differentiableAt_const (p : ℂ)).sub (hg.mul_const (conj (p : ℂ)))).div
+    ((differentiableAt_const (1 : ℂ)).sub hg) (triangleCornerInverse_denominator_ne hu k hq)
+
+/-- A root corner chart is continuous from the closed upper half-plane where its root is small. -/
+theorem triangleCornerInverse_continuousWithinAt (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {q : ℂ} (hqi : 0 ≤ q.im) (hq : ‖triangleCornerRoot k q‖ < 1) :
+    ContinuousWithinAt (triangleCornerInverse p u k) {q : ℂ | 0 ≤ q.im} q := by
+  have hc := (triangleCornerRoot_continuousOn k hk) q hqi
+  exact (continuousWithinAt_const.sub ((continuousWithinAt_const.mul hc).mul_const _)).div
+    (continuousWithinAt_const.sub (continuousWithinAt_const.mul hc))
+    (triangleCornerInverse_denominator_ne hu k hq)
+
+/-- The positive half of a small root chart maps into a primitive corner sector. -/
+theorem triangleCornerInverse_mem_domain (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    {q : ℂ} (hqi : 0 < q.im) (hq : ‖triangleCornerRoot k q‖ < ε) :
+    triangleCornerInverse p u k q ∈ triangleDomain T := by
+  have hkR : 0 < (k : ℝ) := by exact_mod_cast hk
+  have hq0 : q ≠ 0 := by intro h; simp [h] at hqi
+  have harg : 0 < q.arg := by
+    have hle := Complex.arg_nonneg_iff.mpr hqi.le
+    have hne : q.arg ≠ 0 := fun h => hqi.ne' (Complex.arg_eq_zero_iff.mp h).2
+    exact lt_of_le_of_ne hle hne.symm
+  have hargπ : q.arg < Real.pi := Complex.arg_lt_pi_iff.mpr (Or.inr hqi.ne')
+  let z : UpperHalfPlane := ⟨triangleCornerInverse p u k q,
+    triangleCornerInverse_im_pos p hu k (lt_trans hq hε1)⟩
+  have he : triangleCornerCoordinate p u z = triangleCornerRoot k q :=
+    triangleCornerInverse_coordinate p hu k (lt_trans hq hε1)
+  refine ⟨z,?_,rfl⟩
+  apply (hsector z (he.symm ▸ hq)).mpr
+  have hp := triangleCornerRoot_polar k hq0
+  refine ⟨Real.exp (Real.log ‖q‖ / k),q.arg/k,Real.exp_pos _,?_,
+    div_pos harg hkR,(div_lt_div_iff_of_pos_right hkR).mpr hargπ,he.trans hp⟩
+  rw [hp,triangle_polar_norm (Real.exp_pos _).le] at hq
+  exact hq
+
+/-- The real diameter of a small root chart lies outside the open chamber. -/
+theorem triangleCornerInverse_real_notMem (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    (x : ℝ) (hx : ‖triangleCornerRoot k (x : ℂ)‖ < ε) :
+    triangleCornerInverse p u k (x : ℂ) ∉ triangleDomain T := by
+  rintro ⟨z,hz,he⟩
+  let z' : UpperHalfPlane := ⟨triangleCornerInverse p u k (x : ℂ),
+    triangleCornerInverse_im_pos p hu k (lt_trans hx hε1)⟩
+  have hzz : z = z' := UpperHalfPlane.coe_injective he
+  have hcoord : triangleCornerCoordinate p u z = triangleCornerRoot k (x : ℂ) := by
+    rw [hzz]
+    exact triangleCornerInverse_coordinate p hu k (lt_trans hx hε1)
+  obtain ⟨t,θ,ht,_,hθ,hθk,hpolar⟩ := (hsector z (hcoord.symm ▸ hx)).mp hz
+  have hpos := triangle_sector_power_im_pos k hk ht hθ hθk
+  rw [← hpolar,hcoord,triangleCornerRoot_pow k hk.ne',Complex.ofReal_im] at hpos
+  exact lt_irrefl 0 hpos
+
+/-- The chamber Riemann map extends conformally in the root coordinate of a primitive finite corner. -/
+theorem triangleCorner_conformal_extension (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ))) :
+    ∃ r > 0, ∃ H : ℂ → ℂ,
+      AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r) ∧
+      Set.EqOn H (triangleRiemannMap T ∘ triangleCornerInverse p u k)
+        (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}) ∧
+      Set.EqOn H (fun z => (conj (triangleRiemannMap T (triangleCornerInverse p u k (conj z))))⁻¹)
+        (Metric.ball (0 : ℂ) r ∩ {z : ℂ | z.im < 0}) ∧
+      (∀ t : ℝ, (t : ℂ) ∈ Metric.ball (0 : ℂ) r → ‖H (t : ℂ)‖ = 1) ∧
+      HasStrictDerivAt H (deriv H 0) 0 ∧ deriv H 0 ≠ 0 ∧
+      ∀ᶠ z in 𝓝 (0 : ℂ), ‖H z‖ < 1 ↔ 0 < z.im := by
+  obtain ⟨δ,hδ,hsmall⟩ := triangleCornerRoot_small k hk hε
+  apply RiemannBoundary.exists_conformal_extension_discHomeomorph_in_half_chart
+    (triangleRiemannHomeomorph T) (fun z => (triangleRiemannHomeomorph_apply T z).symm)
+    (U := Metric.ball (0 : ℂ) δ) Metric.isOpen_ball (triangleRiemannMap_spec T).1
+  · intro q hq
+    exact (triangleCornerInverse_differentiableAt p hu k hq.2
+      (lt_trans (hsmall q hq.1) hε1)).differentiableWithinAt
+  · intro q hq
+    exact (triangleCornerInverse_continuousWithinAt p hu k hk hq.2
+      (lt_trans (hsmall q hq.1) hε1)).mono Set.inter_subset_right
+  · intro q hq
+    exact triangleCornerInverse_mem_domain T p hu k hk hε1 hsector hq.2 (hsmall q hq.1)
+  · intro t ht
+    exact triangleCornerInverse_real_notMem T p hu k hk hε1 hsector t (hsmall (t : ℂ) ht)
+  · exact Metric.mem_ball_self hδ
+
+/-- The principal root inverts the kth power on a primitive open sector. -/
+theorem triangleCornerRoot_polar_power (k : ℕ) (hk : 0 < k) {t θ : ℝ}
+    (ht : 0 < t) (hθ : 0 < θ) (hθk : θ < Real.pi / k) :
+    triangleCornerRoot k (((t : ℂ) * Complex.exp (Complex.I * θ))^k) =
+      (t : ℂ) * Complex.exp (Complex.I * θ) := by
+  have hkR : (1 : ℝ) ≤ k := by exact_mod_cast (show 1 ≤ k by omega)
+  have hθπ : θ < Real.pi := lt_of_lt_of_le hθk (div_le_self Real.pi_pos.le hkR)
+  have harg : (((t : ℂ) * Complex.exp (Complex.I * θ))).arg = θ := by
+    rw [mul_comm Complex.I,Complex.exp_mul_I]
+    exact Complex.arg_mul_cos_add_sin_mul_I ht ⟨by linarith [Real.pi_pos],hθπ.le⟩
+  apply Complex.pow_cpow_nat_inv hk.ne'
+  · rw [harg]
+    have hpi : 0 < Real.pi / (k : ℝ) := div_pos Real.pi_pos (by exact_mod_cast hk)
+    linarith
+  · rw [harg]
+    exact hθk.le
+
+/-- The inverse root chart recovers a chamber point from its powered centered coordinate. -/
+theorem triangleCornerInverse_power (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {z : UpperHalfPlane}
+    (hpolar : ∃ t θ : ℝ, 0 < t ∧ 0 < θ ∧ θ < Real.pi/k ∧
+      triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)) :
+    triangleCornerInverse p u k (triangleCornerCoordinate p u z ^ k) = z := by
+  obtain ⟨t,θ,ht,hθ,hθk,he⟩ := hpolar
+  have hroot : triangleCornerRoot k (triangleCornerCoordinate p u z ^ k) =
+      triangleCornerCoordinate p u z := by
+    rw [he,triangleCornerRoot_polar_power k hk ht hθ hθk]
+  rw [triangleCornerInverse,hroot,triangleCornerCoordinate_factor,← mul_assoc,
+    mul_comm (conj u) u,triangle_unit_mul_conj hu,one_mul,triangleDiscInverse_coordinate]
+
+/-- A conformal extension in the powered corner coordinate gives a unique boundary limit of the chamber Riemann map. -/
+theorem triangleCorner_riemannMap_tendsto (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε : 0 < ε)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    {r : ℝ} (hr : 0 < r) {H : ℂ → ℂ}
+    (hH : AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r))
+    (he : Set.EqOn H (triangleRiemannMap T ∘ triangleCornerInverse p u k)
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im})) :
+    Tendsto (fun z : UpperHalfPlane => triangleRiemannMap T z) (𝓝[T.chamber] p) (𝓝 (H 0)) := by
+  have hw : Tendsto (fun z : UpperHalfPlane => triangleCornerCoordinate p u z ^ k)
+      (𝓝 p) (𝓝 (0 : ℂ)) := by
+    have hc : Continuous (fun z : UpperHalfPlane => triangleCornerCoordinate p u z ^ k) :=
+      (triangleCornerCoordinate_continuous p u).pow k
+    simpa only [triangleCornerCoordinate_center,zero_pow hk.ne'] using hc.continuousAt.tendsto (x := p)
+  have hsmall : ∀ᶠ z in 𝓝 p, ‖triangleCornerCoordinate p u z‖ < ε := by
+    have h := (triangleCornerCoordinate_continuous p u).norm.continuousAt.tendsto (x := p)
+    exact h.eventually (gt_mem_nhds (by
+      simpa only [triangleCornerCoordinate_center,norm_zero] using hε))
+  have hnear : ∀ᶠ z in 𝓝 p, triangleCornerCoordinate p u z ^ k ∈ Metric.ball (0 : ℂ) r :=
+    hw.eventually (Metric.ball_mem_nhds (0 : ℂ) hr)
+  have heq : (fun z : UpperHalfPlane => triangleRiemannMap T z) =ᶠ[𝓝[T.chamber] p]
+      fun z => H (triangleCornerCoordinate p u z ^ k) := by
+    filter_upwards [self_mem_nhdsWithin,hsmall.filter_mono nhdsWithin_le_nhds,
+      hnear.filter_mono nhdsWithin_le_nhds] with z hz hsmall hnear
+    obtain ⟨t,θ,ht,_,hθ,hθk,hpolar⟩ := (hsector z hsmall).mp hz
+    have hpos : 0 < (triangleCornerCoordinate p u z ^ k).im := by
+      rw [hpolar]
+      exact triangle_sector_power_im_pos k hk ht hθ hθk
+    have h := he ⟨hnear,hpos⟩
+    change H (triangleCornerCoordinate p u z ^ k) =
+      triangleRiemannMap T (triangleCornerInverse p u k (triangleCornerCoordinate p u z ^ k)) at h
+    rw [triangleCornerInverse_power p hu k hk ⟨t,θ,ht,hθ,hθk,hpolar⟩] at h
+    exact h.symm
+  exact ((hH 0 (Metric.mem_ball_self hr)).continuousAt.tendsto.comp
+    (hw.mono_left nhdsWithin_le_nhds)).congr' heq.symm
+
+/-- The planar chamber in the chosen cusp coordinate. -/
+def triangleCuspDomain : TopologicalSpace.Opens ℂ :=
+  ⟨((↑) : UpperHalfPlane → ℂ) '' (T.cusp '' (T.chamber : Set UpperHalfPlane)),
+    UpperHalfPlane.isOpenEmbedding_coe.isOpenMap _ (T.cusp.isOpenMap _ T.chamber.isOpen)⟩
+
+/-- A point lies in the cusp domain exactly when its inverse cusp coordinate lies in the chamber. -/
+theorem triangleCuspDomain_mem_iff (z : UpperHalfPlane) :
+    (z : ℂ) ∈ triangleCuspDomain T ↔ T.cusp.symm z ∈ T.chamber := by
+  constructor
+  · rintro ⟨w,⟨v,hv,rfl⟩,he⟩
+    have h := UpperHalfPlane.coe_injective he
+    rw [← h,T.cusp.symm_apply_apply]
+    exact hv
+  · intro h
+    exact ⟨z,⟨T.cusp.symm z,h,T.cusp.apply_symm_apply z⟩,rfl⟩
+
+/-- The cusp domain is carried homeomorphically back to the planar chamber. -/
+def triangleCuspDomainHomeomorph : (triangleCuspDomain T : Set ℂ) ≃ₜ (triangleDomain T : Set ℂ) :=
+  (UpperHalfPlane.isEmbedding_coe.homeomorphImage (T.cusp '' (T.chamber : Set UpperHalfPlane))).symm.trans
+    ((T.cusp.image (T.chamber : Set UpperHalfPlane)).symm.trans
+      (UpperHalfPlane.isEmbedding_coe.homeomorphImage (T.chamber : Set UpperHalfPlane)))
+
+/-- The cusp-domain homeomorphism is the inverse cusp transformation. -/
+theorem triangleCuspDomainHomeomorph_apply (z : triangleCuspDomain T) :
+    (triangleCuspDomainHomeomorph T z).val = (T.cusp.symm (UpperHalfPlane.ofComplex z.val) : ℂ) := by
+  rcases z with ⟨z,⟨w,⟨v,hv,rfl⟩,rfl⟩⟩
+  let e₁ := T.cusp.image (T.chamber : Set UpperHalfPlane)
+  let e₂ := UpperHalfPlane.isEmbedding_coe.homeomorphImage (T.cusp '' (T.chamber : Set UpperHalfPlane))
+  change ((UpperHalfPlane.isEmbedding_coe.homeomorphImage (T.chamber : Set UpperHalfPlane))
+    (e₁.symm (e₂.symm (e₂ (e₁ ⟨v,hv⟩))))).val =
+      (T.cusp.symm (UpperHalfPlane.ofComplex (T.cusp v : ℂ)) : ℂ)
+  rw [e₂.symm_apply_apply,e₁.symm_apply_apply]
+  change (v : ℂ) = (T.cusp.symm (UpperHalfPlane.ofComplex (T.cusp v : ℂ)) : ℂ)
+  rw [UpperHalfPlane.ofComplex_apply,T.cusp.symm_apply_apply]
+
+/-- The chamber Riemann map written in the cusp coordinate. -/
+def triangleCuspRiemannMap (z : ℂ) : ℂ :=
+  triangleRiemannMap T (T.cusp.symm (UpperHalfPlane.ofComplex z) : ℂ)
+
+/-- The cusp-coordinate Riemann map restricts to a homeomorphism onto the disc. -/
+def triangleCuspRiemannHomeomorph :
+    (triangleCuspDomain T : Set ℂ) ≃ₜ Metric.ball (0 : ℂ) 1 :=
+  (triangleCuspDomainHomeomorph T).trans (triangleRiemannHomeomorph T)
+
+/-- The cusp-coordinate disc homeomorphism agrees with its complex function. -/
+theorem triangleCuspRiemannHomeomorph_apply (z : triangleCuspDomain T) :
+    (triangleCuspRiemannHomeomorph T z).val = triangleCuspRiemannMap T z.val := by
+  change (triangleRiemannHomeomorph T (triangleCuspDomainHomeomorph T z)).val = _
+  rw [triangleRiemannHomeomorph_apply,triangleCuspDomainHomeomorph_apply]
+  rfl
+
+/-- The cusp-coordinate Riemann map is holomorphic on its planar domain. -/
+theorem triangleCuspRiemannMap_differentiableOn :
+    DifferentiableOn ℂ (triangleCuspRiemannMap T) (triangleCuspDomain T : Set ℂ) := by
+  intro z hz
+  obtain ⟨w,⟨v,hv,rfl⟩,rfl⟩ := hz
+  have hf : ContDiffAt ℂ 1 (triangleRiemannMap T) (v : ℂ) :=
+    ((triangleRiemannMap_spec T).1.contDiffOn (triangleDomain T).isOpen).contDiffAt
+      ((triangleDomain T).isOpen.mem_nhds ⟨v,hv,rfl⟩)
+  have hback : ContMDiffAt 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1
+      (fun z : ℂ => (T.cusp.symm (UpperHalfPlane.ofComplex z) : ℂ)) (T.cusp v : ℂ) := by
+    exact (UpperHalfPlane.contMDiff_coe _).comp _
+      ((T.cusp_holomorphic.2 _).comp _ (UpperHalfPlane.contMDiffAt_ofComplex (T.cusp v).im_pos))
+  have he : (T.cusp.symm (UpperHalfPlane.ofComplex (T.cusp v : ℂ)) : ℂ) = v := by
+    rw [UpperHalfPlane.ofComplex_apply,T.cusp.symm_apply_apply]
+  have hf' : ContDiffAt ℂ 1 (triangleRiemannMap T)
+      (T.cusp.symm (UpperHalfPlane.ofComplex (T.cusp v : ℂ)) : ℂ) := he.symm ▸ hf
+  have hcomp := hf'.comp (T.cusp v : ℂ) (contMDiffAt_iff_contDiffAt.mp hback)
+  exact hcomp.differentiableAt one_ne_zero |>.differentiableWithinAt
+
+/-- Above the prescribed height, the cusp domain is exactly the prescribed open half-strip. -/
+theorem triangleCuspDomain_strip (z : ℂ) (hz : T.height < z.im) :
+    z ∈ triangleCuspDomain T ↔ T.strip_left < z.re ∧ z.re < T.strip_left + 1/2 := by
+  let w : UpperHalfPlane := ⟨z,lt_trans T.height_positive hz⟩
+  have hheight : T.height < (T.cusp (T.cusp.symm w) : ℂ).im := by
+    simpa only [T.cusp.apply_symm_apply] using hz
+  have h := T.strip (T.cusp.symm w) hheight
+  rw [T.cusp.apply_symm_apply] at h
+  exact (triangleCuspDomain_mem_iff T w).trans h
+
+/-- The chamber Riemann map extends conformally in the primitive cusp half-strip coordinate. -/
+theorem triangleCusp_conformal_extension :
+    ∃ r > 0, ∃ H : ℂ → ℂ,
+      AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r) ∧
+      Set.EqOn H (triangleCuspRiemannMap T ∘ RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi)))
+        (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}) ∧
+      Set.EqOn H (fun z => (conj (triangleCuspRiemannMap T
+        (RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi)) (conj z))))⁻¹)
+        (Metric.ball (0 : ℂ) r ∩ {z : ℂ | z.im < 0}) ∧
+      (∀ t : ℝ, (t : ℂ) ∈ Metric.ball (0 : ℂ) r → ‖H (t : ℂ)‖ = 1) ∧
+      HasStrictDerivAt H (deriv H 0) 0 ∧ deriv H 0 ≠ 0 ∧
+      ∀ᶠ z in 𝓝 (0 : ℂ), ‖H z‖ < 1 ↔ 0 < z.im := by
+  have hc : 0 < 1/(2*Real.pi) := one_div_pos.mpr Real.two_pi_pos
+  have hwidth : (1/(2*Real.pi))*Real.pi = 1/2 := by
+    field_simp
+  apply RiemannBoundary.exists_conformal_extension_discHomeomorph_at_ideal_vertex
+    (triangleCuspRiemannHomeomorph T) (fun z => (triangleCuspRiemannHomeomorph_apply T z).symm)
+    (triangleCuspRiemannMap_differentiableOn T) T.strip_left T.height hc
+  · intro z hl hr hh
+    apply (triangleCuspDomain_strip T z hh).mpr
+    rw [hwidth] at hr
+    exact ⟨hl,hr⟩
+  · intro z hh hedge hz
+    have hs := (triangleCuspDomain_strip T z hh).mp hz
+    rw [hwidth] at hedge
+    rcases hedge with h | h <;> linarith
+
+/-- A point with exactly one incident reflection has a local half-disc chamber coordinate. -/
+theorem triangle_side_halfDisc (p : UpperHalfPlane) (a : Fin 3)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) (ha : T.reflection a p = p)
+    (ho : ∀ i : Fin 3, i ≠ a → T.reflection i p ≠ p) :
+    ∃ u : ℂ, ∃ ε : ℝ, ‖u‖ = 1 ∧ 0 < ε ∧ ε < 1 ∧
+      (∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+        (z ∈ T.chamber ↔ 0 < (triangleCornerCoordinate p u z).im)) ∧
+      ∀ z : UpperHalfPlane, T.reflection a z = z ↔ (triangleCornerCoordinate p u z).im = 0 := by
+  obtain ⟨u,hu,hr,hC⟩ := triangle_reflection_positive_coordinate T a p ha
+  have hex (i : Fin 3) : ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ∀ z : UpperHalfPlane,
+      ‖triangleCornerCoordinate p u z‖ < ε → i ≠ a → T.reflection i z ≠ z := by
+    by_cases hi : i = a
+    · exact ⟨1/2,by norm_num,by norm_num,fun _ _ h => (h hi).elim⟩
+    · obtain ⟨ε,hε,hε1,havoid⟩ := triangle_reflection_avoiding_disc T i p (ho i hi) hu
+      exact ⟨ε,hε,hε1,fun z hz _ => havoid z hz⟩
+  choose e he he1 havoid using hex
+  let ε := min (e 0) (min (e 1) (e 2))
+  have hε : 0 < ε := lt_min (he 0) (lt_min (he 1) (he 2))
+  have hε1 : ε < 1 := lt_of_le_of_lt (min_le_left _ _) (he1 0)
+  have hεi (i : Fin 3) : ε ≤ e i := by
+    fin_cases i
+    · exact min_le_left _ _
+    · exact (min_le_right _ _).trans (min_le_left _ _)
+    · exact (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨u,ε,hu,hε,hε1,?_,triangle_reflection_fixed_iff_real T a p hu hr⟩
+  let S : Set UpperHalfPlane := {z | ‖triangleCornerCoordinate p u z‖ < ε ∧
+    0 < (triangleCornerCoordinate p u z).im}
+  have hS : IsPreconnected S := by
+    simpa [S] using triangle_wedge_preconnected p hu (-1) hε1
+  have hmeet : (S ∩ (T.chamber : Set UpperHalfPlane)).Nonempty := by
+    have hopen : IsOpen {z : UpperHalfPlane | ‖triangleCornerCoordinate p u z‖ < ε} :=
+      isOpen_lt (triangleCornerCoordinate_continuous p u).norm continuous_const
+    have hpc : p ∈ {z : UpperHalfPlane | ‖triangleCornerCoordinate p u z‖ < ε} := by
+      simpa only [Set.mem_setOf_eq,triangleCornerCoordinate_center,norm_zero] using hε
+    obtain ⟨z,hz,hzc⟩ := mem_closure_iff.mp hp _ hopen hpc
+    exact ⟨z,⟨hz,hC z hzc⟩,hzc⟩
+  have hsub : S ⊆ (T.chamber : Set UpperHalfPlane) := by
+    apply triangle_chamber_contains_connected T S hS hmeet
+    intro z hz i hi
+    by_cases hia : i = a
+    · subst i
+      exact hz.2.ne' ((triangle_reflection_fixed_iff_real T a p hu hr z).mp hi)
+    · exact havoid i z (lt_of_lt_of_le hz.1 (hεi i)) hia hi
+  intro z hz
+  exact ⟨fun hc => hC z hc,fun hi => hsub ⟨hz,hi⟩⟩
+
+/-- The upper half-plane has positive polar radius and angle strictly between zero and pi. -/
+theorem triangle_upperHalf_polar (w : ℂ) :
+    0 < w.im ↔ ∃ t θ : ℝ, 0 < t ∧ 0 < θ ∧ θ < Real.pi ∧
+      w = (t : ℂ) * Complex.exp (Complex.I * θ) := by
+  constructor
+  · intro hw
+    have hθ : 0 < w.arg := by
+      have hle := Complex.arg_nonneg_iff.mpr hw.le
+      have hne : w.arg ≠ 0 := fun h => hw.ne' (Complex.arg_eq_zero_iff.mp h).2
+      exact lt_of_le_of_ne hle hne.symm
+    have hw0 : w ≠ 0 := by intro h; simp [h] at hw
+    refine ⟨‖w‖,w.arg,norm_pos_iff.mpr hw0,hθ,Complex.arg_lt_pi_iff.mpr (Or.inr hw.ne'),?_⟩
+    simpa only [mul_comm Complex.I] using (Complex.norm_mul_exp_arg_mul_I w).symm
+  · rintro ⟨t,θ,ht,hθ,hθπ,rfl⟩
+    rw [triangle_polar_im]
+    exact mul_pos ht (Real.sin_pos_of_pos_of_lt_pi hθ hθπ)
+
+/-- An ordinary side point has the same polar half-chart description with degree one. -/
+theorem triangle_side_sector (p : UpperHalfPlane) (a : Fin 3)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) (ha : T.reflection a p = p)
+    (ho : ∀ i : Fin 3, i ≠ a → T.reflection i p ≠ p) :
+    ∃ u : ℂ, ∃ ε : ℝ, ‖u‖ = 1 ∧ 0 < ε ∧ ε < 1 ∧
+      ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+        (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/1 ∧
+          triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)) := by
+  obtain ⟨u,ε,hu,hε,hε1,hlocal,_⟩ := triangle_side_halfDisc T p a hp ha ho
+  refine ⟨u,ε,hu,hε,hε1,?_⟩
+  intro z hz
+  rw [hlocal z hz,triangle_upperHalf_polar,div_one]
+  constructor
+  · rintro ⟨t,θ,ht,hθ,hθπ,he⟩
+    have htε : t < ε := by rw [he,triangle_polar_norm ht.le] at hz; exact hz
+    exact ⟨t,θ,ht,htε,hθ,hθπ,he⟩
+  · rintro ⟨t,θ,ht,_,hθ,hθπ,he⟩
+    exact ⟨t,θ,ht,hθ,hθπ,he⟩
+
+/-- Away from the two finite vertices a boundary point lies on precisely one reflection locus. -/
+theorem triangle_boundary_unique_reflection (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane))
+    (h₁ : p ≠ T.p₁) (h₂ : p ≠ T.p₂) :
+    ∃ a : Fin 3, T.reflection a p = p ∧ ∀ i : Fin 3, i ≠ a → T.reflection i p ≠ p := by
+  have hpc := frontier_subset_closure hp
+  have h01 : ¬ (T.reflection 0 p = p ∧ T.reflection 1 p = p) := by
+    intro h
+    have hm : p ∈ {z ∈ closure (T.chamber : Set UpperHalfPlane) |
+        T.reflection 0 z = z ∧ T.reflection 1 z = z} := ⟨hpc,h⟩
+    rw [T.first_vertex] at hm
+    exact h₁ hm
+  have h12 : ¬ (T.reflection 1 p = p ∧ T.reflection 2 p = p) := by
+    intro h
+    have hm : p ∈ {z ∈ closure (T.chamber : Set UpperHalfPlane) |
+        T.reflection 1 z = z ∧ T.reflection 2 z = z} := ⟨hpc,h⟩
+    rw [T.second_vertex] at hm
+    exact h₂ hm
+  have h02 : ¬ (T.reflection 0 p = p ∧ T.reflection 2 p = p) :=
+    fun h => T.no_third_finite_vertex ⟨p,hpc,h⟩
+  rw [T.edge_boundary] at hp
+  obtain ⟨a,ha⟩ := hp.2
+  refine ⟨a,ha,?_⟩
+  intro i hi he
+  fin_cases a <;> fin_cases i <;> simp_all
+
+/-- Every finite boundary point has a primitive power half-chart. -/
+theorem triangle_boundary_sector (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ∃ k : ℕ, 0 < k ∧ (p = T.p₁ → k = m) ∧ (p = T.p₂ → k = n) ∧
+      (p ≠ T.p₁ → p ≠ T.p₂ → k = 1) ∧
+      ∃ u : ℂ, ∃ ε : ℝ, ‖u‖ = 1 ∧ 0 < ε ∧ ε < 1 ∧
+        ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+          (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+            triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)) := by
+  by_cases h₁ : p = T.p₁
+  · subst p
+    obtain ⟨u,ε,hu,hε,hε1,hsector,_⟩ := (triangle_primitive_sectors T).1
+    exact ⟨m,by have := T.orders.1; omega,fun _ => rfl,
+      fun h => (T.distinct h).elim,fun h => (h rfl).elim,u,ε,hu,hε,hε1,hsector⟩
+  by_cases h₂ : p = T.p₂
+  · subst p
+    obtain ⟨u,ε,hu,hε,hε1,hsector,_⟩ := (triangle_primitive_sectors T).2
+    exact ⟨n,by have := T.orders.2.1; omega,fun h => (h₁ h).elim,
+      fun _ => rfl,fun _ h => (h rfl).elim,u,ε,hu,hε,hε1,hsector⟩
+  obtain ⟨a,ha,ho⟩ := triangle_boundary_unique_reflection T p hp h₁ h₂
+  obtain ⟨u,ε,hu,hε,hε1,hsector⟩ := triangle_side_sector T p a (frontier_subset_closure hp) ha ho
+  exact ⟨1,by norm_num,fun h => (h₁ h).elim,fun h => (h₂ h).elim,
+    fun _ _ => rfl,u,ε,hu,hε,hε1,by simpa only [Nat.cast_one] using hsector⟩
+
+/-- The chamber Riemann map has a unit-circle limit at every finite boundary point. -/
+theorem triangleRiemannMap_boundary_limit (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ∃ b : ℂ, ‖b‖ = 1 ∧
+      Tendsto (fun z : UpperHalfPlane => triangleRiemannMap T z) (𝓝[T.chamber] p) (𝓝 b) := by
+  obtain ⟨k,hk,_,_,_,u,ε,hu,hε,hε1,hsector⟩ := triangle_boundary_sector T p hp
+  obtain ⟨r,hr,H,hH,he,_,hreal,_⟩ :=
+    triangleCorner_conformal_extension T p hu k hk hε hε1 hsector
+  refine ⟨H 0,?_,triangleCorner_riemannMap_tendsto T p hu k hk hε hsector hr hH he⟩
+  exact hreal 0 (Metric.mem_ball_self hr)
+
+/-- The chamber Riemann map has a limit at every point of its finite closure. -/
+theorem triangleRiemannMap_closure_limit (p : UpperHalfPlane)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) :
+    ∃ b : ℂ, Tendsto (fun z : UpperHalfPlane => triangleRiemannMap T z)
+      (𝓝[T.chamber] p) (𝓝 b) := by
+  by_cases hc : p ∈ T.chamber
+  · refine ⟨triangleRiemannMap T p,?_⟩
+    have hf := (((triangleRiemannMap_spec T).1 p ⟨p,hc,rfl⟩).differentiableAt
+      ((triangleDomain T).isOpen.mem_nhds ⟨p,hc,rfl⟩)).continuousAt
+    exact (hf.tendsto.comp UpperHalfPlane.continuous_coe.continuousAt.tendsto).mono_left
+      nhdsWithin_le_nhds
+  · obtain ⟨b,_,hb⟩ := triangleRiemannMap_boundary_limit T p
+      (T.chamber.isOpen.frontier_eq ▸ ⟨hp,hc⟩)
+    exact ⟨b,hb⟩
+
+/-- The chamber is densely embedded in its closure in the upper half-plane. -/
+theorem triangleChamber_denseInducing :
+    IsDenseInducing (Set.inclusion (s := (T.chamber : Set UpperHalfPlane)) subset_closure) :=
+  ⟨(Topology.IsEmbedding.subtypeVal.codRestrict _ _).isInducing,
+    (denseRange_inclusion_iff subset_closure).mpr subset_rfl⟩
+
+/-- Every point of the finite closure admits a limit along the dense chamber inclusion. -/
+theorem triangleRiemannMap_dense_limit (p : closure (T.chamber : Set UpperHalfPlane)) :
+    ∃ b : ℂ, Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+      (Filter.comap (Set.inclusion subset_closure) (𝓝 p)) (𝓝 b) := by
+  obtain ⟨b,hb⟩ := triangleRiemannMap_closure_limit T p.val p.property
+  refine ⟨b,?_⟩
+  rw [nhds_subtype_eq_comap,Filter.comap_comap]
+  change Tendsto ((fun z : UpperHalfPlane => triangleRiemannMap T z) ∘ Subtype.val)
+    (Filter.comap ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane) (𝓝 p.val)) (𝓝 b)
+  apply hb.comp
+  change Filter.map ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane)
+    (Filter.comap ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane) (𝓝 p.val)) ≤
+      𝓝[T.chamber] p.val
+  rw [Filter.map_comap_setCoe_val]
+  exact le_rfl
+
+/-- The continuous extension of the chamber disc map to the finite sides and vertices. -/
+def triangleFiniteRiemannMap : closure (T.chamber : Set UpperHalfPlane) → ℂ :=
+  (triangleChamber_denseInducing T).extend
+    (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+
+/-- The finite-boundary extension is continuous. -/
+theorem triangleFiniteRiemannMap_continuous : Continuous (triangleFiniteRiemannMap T) :=
+  (triangleChamber_denseInducing T).continuous_extend (triangleRiemannMap_dense_limit T)
+
+/-- The finite-boundary extension agrees with the Riemann map in the chamber. -/
+theorem triangleFiniteRiemannMap_eq (z : UpperHalfPlane) (hz : z ∈ T.chamber) :
+    triangleFiniteRiemannMap T ⟨z,subset_closure hz⟩ = triangleRiemannMap T z :=
+  (triangleChamber_denseInducing T).extend_eq' (triangleRiemannMap_dense_limit T) ⟨z,hz⟩
+
+/-- Boundary limits identify the value of the finite-boundary extension. -/
+theorem triangleFiniteRiemannMap_eq_of_tendsto (p : closure (T.chamber : Set UpperHalfPlane))
+    {b : ℂ} (hb : Tendsto (fun z : UpperHalfPlane => triangleRiemannMap T z)
+      (𝓝[T.chamber] p.val) (𝓝 b)) : triangleFiniteRiemannMap T p = b := by
+  apply (triangleChamber_denseInducing T).extend_eq_of_tendsto
+  rw [nhds_subtype_eq_comap,Filter.comap_comap]
+  apply hb.comp
+  change Filter.map ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane)
+    (Filter.comap ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane) (𝓝 p.val)) ≤
+      𝓝[T.chamber] p.val
+  rw [Filter.map_comap_setCoe_val]
+  exact le_rfl
+
+/-- Finite boundary points map to the unit circle. -/
+theorem triangleFiniteRiemannMap_norm_boundary (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    ‖triangleFiniteRiemannMap T ⟨p,frontier_subset_closure hp⟩‖ = 1 := by
+  obtain ⟨b,hb,hlim⟩ := triangleRiemannMap_boundary_limit T p hp
+  rw [triangleFiniteRiemannMap_eq_of_tendsto T _ hlim,hb]
+
+/-- The finite-boundary extension takes the closure to the closed unit disc. -/
+theorem triangleFiniteRiemannMap_norm_le (p : closure (T.chamber : Set UpperHalfPlane)) :
+    ‖triangleFiniteRiemannMap T p‖ ≤ 1 := by
+  by_cases hp : p.val ∈ T.chamber
+  · rw [triangleFiniteRiemannMap_eq T p.val hp]
+    have h := (triangleRiemannMap_spec T).2.1.mapsTo ⟨p.val,hp,rfl⟩
+    exact (by simpa only [Metric.mem_ball,dist_zero_right] using h :
+      ‖triangleRiemannMap T p.val‖ < 1).le
+  · exact (triangleFiniteRiemannMap_norm_boundary T p.val
+      (T.chamber.isOpen.frontier_eq ▸ ⟨p.property,hp⟩)).le
 end
 end ComplexGeometry
 end
