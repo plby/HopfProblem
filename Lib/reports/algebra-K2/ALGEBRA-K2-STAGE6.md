@@ -385,3 +385,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N14 matched (whitespace normalised)
 - axioms (outputs and helpers): 3 names; 0 none, 3 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B15 (N15) — `Lib/Algebra/ProjectorExchange/Triangle.lean`
+
+- commit: B15 commit (`feat(Lib): infinite peripheral order and the framed nilpotent`)
+- outputs (3): `peripheral_infinite_order`, `peripheral_basis_powers`, `framed_nilpotent`
+- helpers (public, mathematics-only Lean details): `triangleFour_apply_of_mem`, `coreNilpotent_range_ker`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Triangle` — exit 0, `Build completed successfully (1902 jobs).`
+- signatures: ledger §2 records of N15 matched (whitespace normalised)
+- axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

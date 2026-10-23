@@ -295,4 +295,98 @@ theorem exact_finite_orders {E : Type v} [AddCommGroup E] [Module ℤ E]
   · rw [← LinearMap.det_toMatrix e, m4, Matrix.det_fin_two_of]; norm_num
   · rw [← LinearMap.det_toMatrix e, mU, Matrix.det_fin_two_of]; norm_num
 
+/-- On the range of `P` the element `F (2 P - 1)` acts as `F`. -/
+theorem triangleFour_apply_of_mem {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E]
+    [Module R E] (s : Pair (Module.End R E)) {x : E} (hx : x ∈ LinearMap.range s.P) :
+    triangleFour s x = s.F x := by
+  simp only [triangleFour, Module.End.mul_apply, LinearMap.sub_apply, two_mul,
+    LinearMap.add_apply, Module.End.one_apply, P_apply_of_mem s hx, add_sub_cancel_right]
+
+/-- The range and the kernel of the nilpotent `P F` are the range of `P`. -/
+theorem coreNilpotent_range_ker {R : Type u} [CommRing R] {E : Type v} [AddCommGroup E]
+    [Module R E] (s : Pair (Module.End R E)) :
+    LinearMap.range (coreNilpotent s) = LinearMap.range s.P ∧
+    LinearMap.ker (coreNilpotent s) = LinearMap.range s.P := by
+  constructor
+  · refine le_antisymm ?_ ?_
+    · rintro _ ⟨x, rfl⟩
+      exact ⟨s.F x, rfl⟩
+    · intro y hy
+      refine ⟨s.F y, ?_⟩
+      change s.P (s.F (s.F y)) = y
+      rw [F_F_apply, P_apply_of_mem s hy]
+  · refine le_antisymm ?_ ?_
+    · intro x hx
+      have hx' : coreNilpotent s x = 0 := hx
+      have hdec := (exchangeEquiv s).apply_symm_apply x
+      set ab := (exchangeEquiv s).symm x
+      rw [← hdec, (triangle_coordinates s ab.1 ab.2).1] at hx'
+      have hb : (ab.2 : E) = 0 := by simpa [exchangeEquiv_apply] using hx'
+      rw [← hdec, exchangeEquiv_apply, hb, map_zero, add_zero]
+      exact ab.1.2
+    · intro x hx
+      exact P_F_apply_of_mem s hx
+
+/-- The powers of `1 - P F` move `F b` by multiples of the generator `b` of the range of `P`,
+nontrivially for positive exponents. -/
+theorem peripheral_basis_powers {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P))
+    (k : ℕ) (hk : 0 < k) :
+    ((peripheralUnit s ^ k : (Module.End ℤ E)ˣ) : Module.End ℤ E) (s.F (b 0)) =
+      s.F (b 0) - k • (b 0 : E) ∧
+    s.F (b 0) - k • (b 0 : E) ≠ s.F (b 0) := by
+  constructor
+  · have h := peripheral_zpow s k
+    rw [zpow_natCast] at h
+    rw [h, LinearMap.sub_apply, Module.End.one_apply, natCast_zsmul]
+    have hN : coreNilpotent s (s.F (b 0)) = b 0 := by
+      change s.P (s.F (s.F (b 0))) = _
+      rw [F_F_apply, P_apply_of_mem s (b 0).2]
+    simp [hN]
+  · intro h
+    have h0 : k • (b 0 : E) = 0 := by
+      have := sub_eq_self.mp h
+      exact this
+    have := congrArg (fun y => (exchangeBasis s b).repr y 0) h0
+    simp only [map_nsmul, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    rw [← (exchangeBasis_apply s b).1, Basis.repr_self] at this
+    simp at this
+    omega
+
+/-- In rank two the unipotent `1 - P F` has infinite order. -/
+theorem peripheral_infinite_order {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (s : Pair (Module.End ℤ E))
+    (h : Module.finrank ℤ E = 2) : orderOf (peripheralUnit s) = 0 := by
+  obtain ⟨b⟩ := exists_range_basis s h
+  refine orderOf_eq_zero_iff'.mpr fun n hn h1 => ?_
+  obtain ⟨h2, h3⟩ := peripheral_basis_powers s b n hn
+  rw [h1, Units.val_one, Module.End.one_apply] at h2
+  exact h3 h2.symm
+
+/-- The range and the kernel of `P F` are spanned by the generator of the range of `P`; the range
+and its image under `F (2 P - 1)` are complementary, and `P F` returns `F (2 P - 1) b` to `b`. -/
+theorem framed_nilpotent {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    LinearMap.range (coreNilpotent s) = Submodule.span ℤ {(b 0 : E)} ∧
+    LinearMap.ker (coreNilpotent s) = Submodule.span ℤ {(b 0 : E)} ∧
+    IsCompl (LinearMap.range (coreNilpotent s))
+      ((LinearMap.range (coreNilpotent s)).map (triangleFour s)) ∧
+    coreNilpotent s (triangleFour s (b 0)) = (b 0 : E) := by
+  obtain ⟨hr, hk⟩ := coreNilpotent_range_ker s
+  have hspan := span_basis_eq_range s b
+  have hmap : (LinearMap.range s.P).map (triangleFour s) = (LinearMap.range s.P).map s.F := by
+    ext y
+    simp only [Submodule.mem_map]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, (triangleFour_apply_of_mem s hx).symm⟩
+    · rintro ⟨x, hx, rfl⟩
+      exact ⟨x, hx, triangleFour_apply_of_mem s hx⟩
+  refine ⟨hr.trans hspan.symm, hk.trans hspan.symm, ?_, ?_⟩
+  · rw [hr, hmap]
+    exact (exchange_coordinates s 0 0).2.2.1
+  · rw [triangleFour_apply_of_mem s (b 0).2]
+    change s.P (s.F (s.F (b 0))) = _
+    rw [F_F_apply, P_apply_of_mem s (b 0).2]
+
 end ProjectorExchange

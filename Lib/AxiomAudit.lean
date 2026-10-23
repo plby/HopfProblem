@@ -12457,3 +12457,13 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.triangle_matrices
 #check @ProjectorExchange.matrixPair_triangle_matrices
 #print axioms ProjectorExchange.matrixPair_triangle_matrices
+#check @ProjectorExchange.peripheral_infinite_order
+#print axioms ProjectorExchange.peripheral_infinite_order
+#check @ProjectorExchange.peripheral_basis_powers
+#print axioms ProjectorExchange.peripheral_basis_powers
+#check @ProjectorExchange.framed_nilpotent
+#print axioms ProjectorExchange.framed_nilpotent
+#check @ProjectorExchange.triangleFour_apply_of_mem
+#print axioms ProjectorExchange.triangleFour_apply_of_mem
+#check @ProjectorExchange.coreNilpotent_range_ker
+#print axioms ProjectorExchange.coreNilpotent_range_ker
