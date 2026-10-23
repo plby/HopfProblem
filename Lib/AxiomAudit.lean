@@ -12104,3 +12104,48 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.constantAffineQuotientAtlas_smooth
 #check @ComplexGeometry.constantAffineQuotientAtlas_descent
 #print axioms ComplexGeometry.constantAffineQuotientAtlas_descent
+
+/-! ## `Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` -/
+
+#check @ComplexGeometry.standardSymplectic
+#print axioms ComplexGeometry.standardSymplectic
+#check @ComplexGeometry.symplecticGraphColumn
+#print axioms ComplexGeometry.symplecticGraphColumn
+#check @ComplexGeometry.symplecticGraph_pairing
+#print axioms ComplexGeometry.symplecticGraph_pairing
+#check @ComplexGeometry.symplecticGraph_isotropic_iff
+#print axioms ComplexGeometry.symplecticGraph_isotropic_iff
+#check @ComplexGeometry.symplecticGraph_hermitian
+#print axioms ComplexGeometry.symplecticGraph_hermitian
+#check @ComplexGeometry.HasHermitianInertia
+#print axioms ComplexGeometry.HasHermitianInertia
+#check @ComplexGeometry.SymplecticBasisData
+#print axioms ComplexGeometry.SymplecticBasisData
+#check @ComplexGeometry.symplecticBasisGraph
+#print axioms ComplexGeometry.symplecticBasisGraph
+#check @ComplexGeometry.symplecticBasisGraphFrame
+#print axioms ComplexGeometry.symplecticBasisGraphFrame
+#check @ComplexGeometry.symplecticBasisGraphFrame_apply
+#print axioms ComplexGeometry.symplecticBasisGraphFrame_apply
+#check @ComplexGeometry.symplecticBasisGraph_lagrangian_iff
+#print axioms ComplexGeometry.symplecticBasisGraph_lagrangian_iff
+#check @ComplexGeometry.symplecticBasisGraph_transverse_iff
+#print axioms ComplexGeometry.symplecticBasisGraph_transverse_iff
+#check @ComplexGeometry.symplecticBasisHermitian
+#print axioms ComplexGeometry.symplecticBasisHermitian
+#check @ComplexGeometry.symplecticBasisHermitian_matrix
+#print axioms ComplexGeometry.symplecticBasisHermitian_matrix
+#check @ComplexGeometry.symplecticBasisHermitian_inertia
+#print axioms ComplexGeometry.symplecticBasisHermitian_inertia
+#check @ComplexGeometry.SymplecticBasisData.mk
+#print axioms ComplexGeometry.SymplecticBasisData.mk
+#check @ComplexGeometry.SymplecticBasisData.realBasis
+#print axioms ComplexGeometry.SymplecticBasisData.realBasis
+#check @ComplexGeometry.SymplecticBasisData.complexBasis
+#print axioms ComplexGeometry.SymplecticBasisData.complexBasis
+#check @ComplexGeometry.SymplecticBasisData.real_compatible
+#print axioms ComplexGeometry.SymplecticBasisData.real_compatible
+#check @ComplexGeometry.SymplecticBasisData.form
+#print axioms ComplexGeometry.SymplecticBasisData.form
+#check @ComplexGeometry.SymplecticBasisData.form_coordinates
+#print axioms ComplexGeometry.SymplecticBasisData.form_coordinates

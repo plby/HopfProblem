@@ -1758,3 +1758,147 @@ end
 ```
 
 </details>
+
+
+## C3-N12 — Symplectic graph and Hermitian signature
+
+Commit: this boundary commit; its SHA is recorded in the next progress update.
+
+Implemented `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean`: graph pairings and Lagrangianity, transport through a real-compatible symplectic basis, conjugate transversality, the Hermitian matrix, and its inertia. The inertia proof complexifies the real diagonalizing coordinate isomorphism; the diagonal value is the sum of its real and imaginary quadratic values. All statements translate P016a.
+
+Public outputs (21, including record projections):
+
+- `ComplexGeometry.standardSymplectic`
+- `ComplexGeometry.symplecticGraphColumn`
+- `ComplexGeometry.symplecticGraph_pairing`
+- `ComplexGeometry.symplecticGraph_isotropic_iff`
+- `ComplexGeometry.symplecticGraph_hermitian`
+- `ComplexGeometry.HasHermitianInertia`
+- `ComplexGeometry.SymplecticBasisData`
+- `ComplexGeometry.symplecticBasisGraph`
+- `ComplexGeometry.symplecticBasisGraphFrame`
+- `ComplexGeometry.symplecticBasisGraphFrame_apply`
+- `ComplexGeometry.symplecticBasisGraph_lagrangian_iff`
+- `ComplexGeometry.symplecticBasisGraph_transverse_iff`
+- `ComplexGeometry.symplecticBasisHermitian`
+- `ComplexGeometry.symplecticBasisHermitian_matrix`
+- `ComplexGeometry.symplecticBasisHermitian_inertia`
+- `ComplexGeometry.SymplecticBasisData.mk`
+- `ComplexGeometry.SymplecticBasisData.realBasis`
+- `ComplexGeometry.SymplecticBasisData.complexBasis`
+- `ComplexGeometry.SymplecticBasisData.real_compatible`
+- `ComplexGeometry.SymplecticBasisData.form`
+- `ComplexGeometry.SymplecticBasisData.form_coordinates`
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-2/lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` — `Build completed successfully (8745 jobs).`
+
+Separate importing probe: `N12Axioms.lean`, exit 0. `N12 type comparison: 21 match; 0 mismatches`. Every public output's axiom list is a subset of `[propext, Classical.choice, Quot.sound]`; no additional axioms. Some recorded finite-dimensional theorem binders are unused; retained to preserve the frozen types. Module registration and all 21 output probes were appended to `Lib.lean` / `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N12 extension
+
+Checked against landed HEAD, exit 0. `finAppendEquiv` and the real-form conjugation helpers are legitimate current-HEAD inputs under ruling (f); their full types are certified here. No supplier file changed.
+
+<details>
+<summary>Verbatim current-HEAD type transcript</summary>
+
+```text
+@ComplexGeometry.HasInertia : {V : Type u_1} → [inst : AddCommGroup V] → [Module ℝ V] → (V → ℝ) → ℕ → ℕ → Prop
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.RealForm.re : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.im : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.decompose : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (w : W), self.embed (self.re w) + Complex.I • self.embed (self.im w) = w
+@ComplexGeometry.RealForm.conjMap : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] W
+@ComplexGeometry.RealForm.conjMap_apply : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (w : W),
+  R.conjMap w = R.embed (R.re w) - Complex.I • R.embed (R.im w)
+@ComplexGeometry.RealForm.conjMap_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (v : V),
+  R.conjMap (R.embed v) = R.embed v
+@ComplexGeometry.RealForm.conjMap_I_smul : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W) (w : W),
+  R.conjMap (Complex.I • w) = -Complex.I • R.conjMap w
+@ComplexGeometry.conjugate : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → Submodule ℂ W → Submodule ℂ W
+@ComplexGeometry.mem_conjugate_iff : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (R : ComplexGeometry.RealForm V W)
+  (P : Submodule ℂ W) (w : W), w ∈ ComplexGeometry.conjugate R P ↔ R.conjMap w ∈ P
+ComplexGeometry.normalizedRealForm : (n : ℕ) →
+  ComplexGeometry.RealForm ((Fin n → ℝ) × (Fin n → ℝ)) ((Fin n → ℂ) × (Fin n → ℂ))
+ComplexGeometry.normalizedRealForm_conjMap : ∀ (n : ℕ) (w : (Fin n → ℂ) × (Fin n → ℂ)),
+  (ComplexGeometry.normalizedRealForm n).conjMap w =
+    (fun i => (starRingEnd ℂ) (w.1 i), fun i => (starRingEnd ℂ) (w.2 i))
+@ComplexGeometry.originalGraphPlane : {r : ℕ} → Matrix (Fin r) (Fin r) ℂ → Submodule ℂ (ComplexGeometry.GraphComplex r)
+@ComplexGeometry.originalGraphPlane_mem : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : ComplexGeometry.GraphComplex r),
+  v ∈ ComplexGeometry.originalGraphPlane Z ↔ v.2 = -Z.mulVec v.1
+@ComplexGeometry.originalGraphFrame : {r : ℕ} →
+  Matrix (Fin r) (Fin r) ℂ → (Fin r → ℂ) →L[ℂ] ComplexGeometry.GraphComplex r
+@ComplexGeometry.originalGraphFrame_apply : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : Fin r → ℂ),
+  (ComplexGeometry.originalGraphFrame Z) v = (v, -Z.mulVec v)
+@ComplexGeometry.originalGraphPlane_transverse_iff : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ),
+  IsCompl (ComplexGeometry.originalGraphPlane Z)
+      (ComplexGeometry.conjugate (ComplexGeometry.normalizedRealForm r) (ComplexGeometry.originalGraphPlane Z)) ↔
+    IsUnit (Z.map Complex.im).det
+@Submodule.orderIsoMapComap : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                [inst_4 : Module R M] →
+                  [inst_5 : Module R₂ M₂] →
+                    {σ₁₂ : R →+* R₂} →
+                      [RingHomSurjective σ₁₂] →
+                        {σ₂₁ : R₂ →+* R} →
+                          [inst_7 : RingHomInvPair σ₁₂ σ₂₁] →
+                            [inst_8 : RingHomInvPair σ₂₁ σ₁₂] → (M ≃ₛₗ[σ₁₂] M₂) → Submodule R M ≃o Submodule R₂ M₂
+@OrderIso.isCompl_iff : ∀ {α : Type u_1} {β : Type u_2} [inst : Lattice α] [inst_1 : Lattice β]
+  [inst_2 : BoundedOrder α] [inst_3 : BoundedOrder β] (f : α ≃o β) {x y : α}, IsCompl x y ↔ IsCompl (f x) (f y)
+@LinearEquiv.submoduleMap : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                {module_M : Module R M} →
+                  {module_M₂ : Module R₂ M₂} →
+                    {σ₁₂ : R →+* R₂} →
+                      {σ₂₁ : R₂ →+* R} →
+                        {re₁₂ : RingHomInvPair σ₁₂ σ₂₁} →
+                          {re₂₁ : RingHomInvPair σ₂₁ σ₁₂} →
+                            (e : M ≃ₛₗ[σ₁₂] M₂) → (p : Submodule R M) → ↥p ≃ₛₗ[σ₁₂] ↥(Submodule.map (↑e) p)
+@LinearEquiv.finrank_eq : ∀ {R : Type u_1} {M : Type u_2} {N : Type u_3} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : Module R M] [inst_3 : AddCommMonoid N] [inst_4 : Module R N] (f : M ≃ₗ[R] N),
+  Module.finrank R M = Module.finrank R N
+ComplexGeometry.finAppendEquiv : (a b : ℕ) → ((Fin a → ℝ) × (Fin b → ℝ)) ≃ₗ[ℝ] Fin (a + b) → ℝ
+```
+
+</details>
