@@ -4013,3 +4013,18 @@ ComplexGeometry.branchedCover_unique_based_lift
 
 Next boundary: C3-N09, meromorphic roots. Eighteen of 49 nodes are complete;
 31 remain. No new return is established against the amended ledger.
+
+## Actual supplier signatures — N09, current HEAD 42f1abff
+
+These N08 helper declarations are landed inputs under coordinator ruling (f).
+Current-HEAD probe: exit 0, before their use in N09.
+
+```text
+@ComplexGeometry.liftGerm_preferred_transition : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (x : X) (d : ComplexGeometry.CenteredCurveChart a x),
+  have t := d.chart.symm.trans (chartAt ℂ x);
+  AnalyticAt ℂ (↑t) 0 ∧ deriv (↑t) 0 ≠ 0 ∧ ↑t 0 = ↑(chartAt ℂ x) x
+@ComplexGeometry.liftGerm_chart_symm_zero : ∀ {X : Type u_1} [inst : TopologicalSpace X] (a : ComplexGeometry.Atlas ℂ X)
+  (x : X) (d : ComplexGeometry.CenteredCurveChart a x), ↑d.chart.symm 0 = x
+@ComplexGeometry.liftGerm_contDiffAt_analytic : ∀ {F : ℂ → ℂ} {z : ℂ}, ContDiffAt ℂ 1 F z → AnalyticAt ℂ F z
+```
