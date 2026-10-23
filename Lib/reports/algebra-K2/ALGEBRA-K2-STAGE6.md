@@ -473,3 +473,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N23 matched (whitespace normalised)
 - axioms (outputs and helpers): 3 names; 0 none, 3 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B24 (N24) — `Lib/Algebra/ProjectorExchange/Conjugacy.lean`
+
+- commit: B24 commit (`feat(Lib): intertwiners of projector–exchange pairs in rank two`)
+- outputs (3): `intertwiner_eq_zsmul`, `zsmul_intertwiner_bijective_iff`, `intertwiningIso_eq_pm`
+- helpers (public, mathematics-only Lean details): `commute_pair_eq_zsmul`, `zsmul_linearMap_apply`, `zsmul_left_injective_of_free`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Conjugacy` — exit 0, `Build completed successfully (1983 jobs).`
+- signatures: ledger §2 records of N24 matched (whitespace normalised)
+- axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

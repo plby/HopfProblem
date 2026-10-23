@@ -12607,3 +12607,15 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.intertwiningIso_spec
 #check @ProjectorExchange.exists_intertwiningIso
 #print axioms ProjectorExchange.exists_intertwiningIso
+#check @ProjectorExchange.intertwiner_eq_zsmul
+#print axioms ProjectorExchange.intertwiner_eq_zsmul
+#check @ProjectorExchange.zsmul_intertwiner_bijective_iff
+#print axioms ProjectorExchange.zsmul_intertwiner_bijective_iff
+#check @ProjectorExchange.intertwiningIso_eq_pm
+#print axioms ProjectorExchange.intertwiningIso_eq_pm
+#check @ProjectorExchange.commute_pair_eq_zsmul
+#print axioms ProjectorExchange.commute_pair_eq_zsmul
+#check @ProjectorExchange.zsmul_linearMap_apply
+#print axioms ProjectorExchange.zsmul_linearMap_apply
+#check @ProjectorExchange.zsmul_left_injective_of_free
+#print axioms ProjectorExchange.zsmul_left_injective_of_free
