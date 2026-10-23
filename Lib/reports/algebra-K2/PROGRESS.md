@@ -16,10 +16,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B02 | N02 | B02 commit (`feat(Lib): complementary idempotents of a projector–exchange pair`) |
 | B03 | N03 | B03 commit (`feat(Lib): the exchange isomorphism of a projector–exchange pair`) |
 | B04 | N04 | B04 commit (`feat(Lib): intertwiners and the commutant of a projector–exchange pair`) |
+| B05 | N05 | B05 commit (`feat(Lib): matrix units of a projector–exchange pair`) |
 
 ## Next
 
-B05 (N05): create `Lib/Algebra/ProjectorExchange/UniversalAlgebra.lean` (NEWMOD=1).
+B06 (N06) in `Lib/Algebra/ProjectorExchange/UniversalAlgebra.lean`.
 
 ## Blocked / returns
 

@@ -12288,3 +12288,28 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.diagonalIntertwiner_restrict
 #check @ProjectorExchange.mem_commutant_iff
 #print axioms ProjectorExchange.mem_commutant_iff
+
+/-! ## `Lib.Algebra.ProjectorExchange.UniversalAlgebra` -/
+
+#check @ProjectorExchange.matrixUnits
+#print axioms ProjectorExchange.matrixUnits
+#check @ProjectorExchange.matrixUnits_mul
+#print axioms ProjectorExchange.matrixUnits_mul
+#check @ProjectorExchange.matrixUnits_sum
+#print axioms ProjectorExchange.matrixUnits_sum
+#check @ProjectorExchange.Pair.P_mul_P
+#print axioms ProjectorExchange.Pair.P_mul_P
+#check @ProjectorExchange.Pair.F_mul_F
+#print axioms ProjectorExchange.Pair.F_mul_F
+#check @ProjectorExchange.Pair.P_mul_P_mul
+#print axioms ProjectorExchange.Pair.P_mul_P_mul
+#check @ProjectorExchange.Pair.F_mul_F_mul
+#print axioms ProjectorExchange.Pair.F_mul_F_mul
+#check @ProjectorExchange.Pair.F_mul_P_mul_F
+#print axioms ProjectorExchange.Pair.F_mul_P_mul_F
+#check @ProjectorExchange.Pair.F_mul_P_mul_F_mul
+#print axioms ProjectorExchange.Pair.F_mul_P_mul_F_mul
+#check @ProjectorExchange.Pair.P_mul_F_mul_P
+#print axioms ProjectorExchange.Pair.P_mul_F_mul_P
+#check @ProjectorExchange.Pair.P_mul_F_mul_P_mul
+#print axioms ProjectorExchange.Pair.P_mul_F_mul_P_mul
