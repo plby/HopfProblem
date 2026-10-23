@@ -1380,7 +1380,7 @@ ComplexGeometry.RealForm : (V : Type u_1) →
 
 ## C3-N05 — Quotient atlas
 
-- Commit: this boundary commit; the SHA is recorded in the following progress update.
+- Commit: `6a8c79a3`.
 - Destination: `Lib/Geometry/Complex/Affine/Quotient.lean`, exact import and declaration context.
 - All eight public outputs:
 
@@ -1597,3 +1597,27 @@ ComplexGeometry.RealForm : (V : Type u_1) →
 ```
 
 </details>
+
+## C3-N06 — RETURN: full lattice in the fibre homeomorphism
+
+**Stage 5 return, C3-N06**, at `ComplexGeometry.extensionFibreHomeomorph`. The frozen importing-consumer type (`C3_Recert.log`, lines 1645–1651) is:
+
+```lean
+ComplexGeometry.extensionFibreHomeomorph.{uB, uE, uV, uG, uT}
+    {B : Type uB} [TopologicalSpace B] {E : Type uE}
+    [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {a : ComplexGeometry.Atlas E B} {G : Type uG} [Group G] [MulAction G B]
+    {T : Type uT} [Group T] [MulAction T B]
+    (D : ComplexGeometry.ConstantAffineAction a V T) (Λ : Submodule ℤ V)
+    (K : ComplexGeometry.ExactLatticeExtension D Λ)
+    (totalFree : letI := D.action; IsCancelSMul T (B × V))
+    (totalProper : letI := D.action; ProperlyDiscontinuousSMul T (B × V)) (b : B) :
+    ComplexGeometry.ResidualLatticeFibre D Λ K b ≃ₜ ComplexGeometry.ExtensionFibre D Λ K b
+```
+
+In particular `[DiscreteTopology Λ]` and `[IsZLattice ℝ Λ]` disappear from the constructor, as do the base separation and local-compactness assumptions. The following `_mk` theorem retains them. P007a explicitly assumes a full lattice; a proof using its compact quotient cannot inhabit this more general constructor type.
+
+**Stage 1–3 obstruction if the unrestricted constructor is intended:** take T=G=ℤ, B=ℂ, V=ℝ and Λ=0, with project the identity and the trivial translation subgroup. Fix irrational α; let n act by `(z,x) ↦ (exp(2πiαn) z, x+n)`. This is a constant affine action, free and properly discontinuous on the total space, and its action on B is faithful, so the exact-kernel conditions hold. At b=1 the residual stabilizer is trivial, hence the residual fibre is ℝ. The actual fibre in the total quotient is an irrational winding subgroup of a two-torus with its subspace topology: it is dense, proper, and not locally compact. It therefore is not homeomorphic to ℝ. This mathematical counterexample is recorded as an obstruction, not as a Lean-certified countermodel. Restoring the full-lattice assumptions belongs to Stage 5 (and the general statement to Stage 1–3 if retained).
+
+No production file or partial public declaration is written for N06. No supplier is changed or consumed by a proof at this boundary. Continue at N07 and every other boundary independent of the returns.
