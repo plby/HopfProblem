@@ -571,13 +571,8 @@ theorem square_zero_rank_two {R : Type u} [CommRing R] [IsDomain R] [IsPrincipal
 theorem noZeroSMulDivisors_of_injective {R : Type u} [CommRing R] [IsDomain R]
     {M : Type w} [AddCommGroup M] [Module R M] {E : Type v} [AddCommGroup E] [Module R E]
     [Module.Free R E] (φ : M →ₗ[R] E) (hφ : Function.Injective φ) : NoZeroSMulDivisors R M := by
-  let ψ := (Module.Free.chooseBasis R E).repr.toLinearMap ∘ₗ φ
-  have hψ : Function.Injective ψ := (Module.Free.chooseBasis R E).repr.injective.comp hφ
-  refine noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr x hx => hψ ?_
-  ext i
-  have := congrArg (fun y => y i) (map_smul ψ r x)
-  simp only [hx, map_zero, Finsupp.coe_zero, Pi.zero_apply, Finsupp.smul_apply, smul_eq_mul] at this
-  simpa [hr] using this.symm
+  refine noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr x hx => hφ ?_
+  rw [map_zero, ← smul_eq_zero_iff_right hr, ← map_smul, hx, map_zero]
 
 /-- The quotient of a free module over a domain by the kernel of an endomorphism is torsion
 free. -/

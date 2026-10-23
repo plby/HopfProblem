@@ -746,3 +746,9 @@ amendment candidate of P018a).
   Integral import profile provides (Mathlib now carries `Module.IsTorsionFree` there;
   `NoZeroSMulDivisors` is deprecated in its favour).  The five-line coordinate computation is
   replaced by Mathlib's `smul_eq_zero_iff_right` on the torsion-free target (two lines).
+- Inverse.lean `noZeroSMulDivisors_of_injective`: same situation (no `NoZeroSMulDivisors` on the
+  free target under the frozen profile); its proof is now the same two-line
+  `smul_eq_zero_iff_right` argument instead of the coordinate computation through a chosen basis.
+- Inverse.lean `irreducible_of_natDegree_eq_two`: profile-forced duplicate of Mathlib
+  `Polynomial.irreducible_iff_roots_eq_zero_of_degree_le_three`
+  (`Mathlib/Algebra/Polynomial/SpecificDegree.lean`, outside the frozen N19 import profile); kept.
