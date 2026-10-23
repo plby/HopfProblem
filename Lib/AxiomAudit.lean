@@ -9790,6 +9790,20 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.normalized_period_inertia
 #check @ComplexGeometry.normalized_period_indefinite
 #print axioms ComplexGeometry.normalized_period_indefinite
+#check @ComplexGeometry.normalizedSymplecticForm
+#print axioms ComplexGeometry.normalizedSymplecticForm
+#check @ComplexGeometry.normalizedComplexSymplecticForm
+#print axioms ComplexGeometry.normalizedComplexSymplecticForm
+#check @ComplexGeometry.normalizedSymplecticForm_apply
+#print axioms ComplexGeometry.normalizedSymplecticForm_apply
+#check @ComplexGeometry.normalizedComplexSymplecticForm_apply
+#print axioms ComplexGeometry.normalizedComplexSymplecticForm_apply
+#check @ComplexGeometry.normalizedComplexSymplecticForm_real
+#print axioms ComplexGeometry.normalizedComplexSymplecticForm_real
+#check @ComplexGeometry.normalizedPlane_isotropic
+#print axioms ComplexGeometry.normalizedPlane_isotropic
+#check @ComplexGeometry.normalizedSymplectic_J_invariant
+#print axioms ComplexGeometry.normalizedSymplectic_J_invariant
 
 
 /-! ## `Lib.Geometry.Complex.MatrixInput` -/
