@@ -90,8 +90,9 @@ Branch `seat/move-simplify-S1-retire` from `center/native @ 792736b3`; brief
 Steps (status, commit):
 
 1. LatticeTorus six → `Unused/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, audit lines
-   moved, registered in `Unused.lean`: done (commit "chore(Unused): move the primitive kernel
-   tori of LatticeTorus"; `lake.sh build Lib Center Lib.AxiomAudit Unused` green, 9751 jobs).
+   moved, registered in `Unused.lean`: done (commit `46629e3f`; `lake.sh build Lib Center Lib.AxiomAudit Unused` green, 9751 jobs).
 2. CyclicIntegralAlgebra five → `Unused/RepresentationTheory/CyclicIntegralAlgebra.lean`, audit
-   lines moved, registered in `Unused.lean`: in progress.
-3. Environment diff after, final checks, receipt commit: pending.
+   lines moved, registered in `Unused.lean`: done (commit "chore(Unused): move the retired
+   statements of CyclicIntegralAlgebra"; `lake.sh build Lib Center Lib.AxiomAudit Unused` green,
+   9752 jobs).
+3. Environment diff after, final checks, receipt commit: in progress.

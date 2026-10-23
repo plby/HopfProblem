@@ -14,6 +14,7 @@ import Unused.AlgebraicTopology.SingularCochains.LatticeTorus
 import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
+import Unused.RepresentationTheory.CyclicIntegralAlgebra
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapsePeriods
 import Unused.Center.Native.CuspFibre.CollapseSeparation
@@ -50,6 +51,10 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
 * `Unused.AlgebraicTopology.SingularHomology.OrientedPolygon`: a deleted duplicate instance of
   `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, restored (same receipt).
+* `Unused.RepresentationTheory.CyclicIntegralAlgebra`: the norm-multiple inclusion, the two
+  components of the free-extension splitting and the image-quotient isomorphism of
+  `Lib.RepresentationTheory.CyclicIntegralAlgebra`, retired from the cone-point packet (receipt
+  `Center/reports/native/SIMPLIFY-S1-STAGE6.md`, "B1 move (2026-10-23)").
 * `Unused.Center.Native.CuspFibre.CollapseEdges`, `Unused.Center.Native.CuspFibre.CollapsePeriods`,
   `Unused.Center.Native.CuspFibre.CollapseSeparation`: deleted helpers of the CF2 collapse files,
   restored (same receipt).
