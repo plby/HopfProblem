@@ -256,4 +256,22 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.RepresentationTheory.MarkedExtensionCohomology` → `Build completed successfully (2414 jobs).`
 - axioms: 7 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B10 commit (hash recorded in the next boundary's entry).
+- commit: `11e8090f`.
+
+### B11 — N42–N43, `Center/Native/Algebra/MarkedExtension.lean`
+
+- header legacy (ordinary `import` of the four recorded modules, `noncomputable section`);
+  registered in `Center.lean`, probes (and the import) in `Center/Proof/AxiomAudit.lean`.
+- constructor data as recorded (`nativeExtension` `inl`, `rightHom`, `inl_injective`, `A`, `mark`;
+  `nativeAffineData` `order`, `linear`, `vector`). `nativeAction` is
+  `generalLinearEquiv ∘ GeneralLinearGroup.toLin ∘ homologyRep`; the kernel action `R` restricts it
+  to `ker γ`; `nativeRealEquiv` is `TensorProduct.piScalarRight ℤ ℝ ℝ (Fin 4)`. The cocycle values
+  `η(a₁) = (0,6,-6,-2)`, `η(a₂) = (0,0,-6,3)` are `A₁ γ̃ - γ̃`, `A₂ γ̃ - γ̃`; the normalized view is
+  the gauge change by the first mark `v₁ - γ̃` (`splitting_change`).
+- public helpers (Lean details): `γ_nativeAction`, `nativeKernelAction`, `latticeAction_native`,
+  `extract_congr`.
+- outputs: the 16 names of ledger §3 B11, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Center.Native.Algebra.MarkedExtension` → `Build completed successfully (8726 jobs).`
+- axioms: 16 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B11 commit (hash recorded in the next boundary's entry).

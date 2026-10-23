@@ -14,10 +14,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B07 (N26–N29) `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` — `43ba6075`.
 - B08 (N30–N34) `Lib/LinearAlgebra/SquareZero/Quotient.lean` — `dbffef43`.
 - B09 (N35–N40) `Lib/LinearAlgebra/ExteriorPower/VolumeDuality.lean` — `8002b0e2`.
-- B10 (N41) `Lib/RepresentationTheory/MarkedExtensionCohomology.lean` — the commit that adds this line.
+- B10 (N41) `Lib/RepresentationTheory/MarkedExtensionCohomology.lean` — `11e8090f`.
+- B11 (N42–N43) `Center/Native/Algebra/MarkedExtension.lean` — the commit that adds this line.
 
 ## Next
-- B11 (N42–N43) — native; see ledger §3 for the destination file.
+- B12 (N44–N45) — see ledger §3 for the destination file.
 
 ## Blocked / returns
 - none.

@@ -126,6 +126,7 @@ import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
+import Center.Native.Algebra.MarkedExtension
 
 /-!
 # `Center`: material specific to the center construction

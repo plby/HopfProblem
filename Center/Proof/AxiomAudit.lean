@@ -124,6 +124,7 @@ import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
+import Center.Native.Algebra.MarkedExtension
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2067,3 +2068,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.CuspFibre.nativeSpecialization
 #check @Center.Native.CuspFibre.nativeSpecialization_pullback
 #print axioms Center.Native.CuspFibre.nativeSpecialization_pullback
+
+/-! ## `Center.Native.Algebra.MarkedExtension` (marked lattice extensions, B11) -/
+
+#check @Center.Native.Algebra.nativeAction
+#print axioms Center.Native.Algebra.nativeAction
+#check @Center.Native.Algebra.nativeAction_apply
+#print axioms Center.Native.Algebra.nativeAction_apply
+#check @Center.Native.Algebra.nativeExtension
+#print axioms Center.Native.Algebra.nativeExtension
+#check @Center.Native.Algebra.nativeAffineData
+#print axioms Center.Native.Algebra.nativeAffineData
+#check @Center.Native.Algebra.nativeRealEquiv
+#print axioms Center.Native.Algebra.nativeRealEquiv
+#check @Center.Native.Algebra.nativeRealHomeomorph
+#print axioms Center.Native.Algebra.nativeRealHomeomorph
+#check @Center.Native.Algebra.nativeRealEquiv_tmul
+#print axioms Center.Native.Algebra.nativeRealEquiv_tmul
+#check @Center.Native.Algebra.native_input_comparisons
+#print axioms Center.Native.Algebra.native_input_comparisons
+#check @Center.Native.Algebra.native_kernel_coordinates
+#print axioms Center.Native.Algebra.native_kernel_coordinates
+#check @Center.Native.Algebra.nativeExtension_data
+#print axioms Center.Native.Algebra.nativeExtension_data
+#check @Center.Native.Algebra.nativeAffineData_values
+#print axioms Center.Native.Algebra.nativeAffineData_values
+#check @Center.Native.Algebra.nativePresentation
+#print axioms Center.Native.Algebra.nativePresentation
+#check @Center.Native.Algebra.nativeReconstruction
+#print axioms Center.Native.Algebra.nativeReconstruction
+#check @Center.Native.Algebra.native_reconstruction_equations
+#print axioms Center.Native.Algebra.native_reconstruction_equations
+#check @Center.Native.Algebra.native_normalized_view
+#print axioms Center.Native.Algebra.native_normalized_view
+#check @Center.Native.Algebra.native_gauge_comparison
+#print axioms Center.Native.Algebra.native_gauge_comparison
