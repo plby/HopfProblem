@@ -3697,3 +3697,20 @@ RiemannSphere.threePointBiholomorph_third : ∀ (a b c : ℂ) (hab : a ≠ b) (h
 ```
 
 </details>
+
+## C3-N07 — normalized doubled orbit map checkpoint
+
+The current archive in `N07-PREFIX.md` is checked through
+`trianglePlaneOrbit_equiv` (150 declarations). The three marked disc values
+are distinct. Their cross ratio identifies the finite closed chamber with a
+closed oriented half-plane, sends the vertices to 0 and 1, and sends its
+finite boundary to the real axis. The middle reflection normalizes the acting
+group. Gluing the two half-planes therefore gives a continuous bijection from
+ℂ to the finite orbit quotient, with the set equivalence recorded explicitly.
+
+Source and axiom probe: exit 0; 150 axiom sets, zero outside
+`[propext, Classical.choice, Quot.sound]`. This is still a proof prefix:
+continuity and holomorphicity of the inverse coordinate, the final atlas and
+sphere coordinate, local orders, uniqueness, and primitive cusp pole remain.
+No new return or registered hypothesis. The closed-disc checkpoint is
+`f51ec671`; this archive supersedes it.

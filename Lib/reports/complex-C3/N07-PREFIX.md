@@ -3,27 +3,32 @@
 C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
 mathematical or interface return is established for N07.
 
-The code below implements the local-curve lemmas and P010 through the closed
-chamber disc homeomorphism: the chamber Riemann map, root and side half-charts,
-conformal extensions at finite corners, sides and cusp, finite inverse boundary
-limits, the compactification's cusp-height escape, and the continuous bijective
-extension to the closed unit disc. The cusp value is distinct from all finite
-values. The final theorem is `triangleClosedDiscHomeomorph_apply`.
+The code below implements the local-curve lemmas and P010 through a continuous
+bijective parametrization of the finite orbit quotient by the complex plane.
+It contains the chamber Riemann map, corner and side root charts, conformal
+extensions, finite inverse boundary limits, cusp-height escape in the given
+compactification, the closed-disc homeomorphism, three-point normalization to
+a half-plane, reflection normalization of the group, and the doubled orbit map.
+The final theorem is `trianglePlaneOrbit_equiv`.
 
-The source check and its 120-declaration axiom probe exited 0 through the guarded
+The source check and its 150-declaration axiom probe exited 0 through the guarded
 wrapper on cores 16–19. All axiom sets are contained in
 `[propext, Classical.choice, Quot.sound]`. This is not a completed N07 focused
-check. The compact quotient atlas, normalized sphere coordinate, local orders,
-uniqueness, and primitive cusp pole are not yet declared.
+check. The continuous bijection's inverse has not yet been proved continuous or
+holomorphic; no final quotient atlas or sphere coordinate has been declared.
 
 Restore the code block to `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`.
-Next: normalize the three marked disc values, double across the boundary,
-identify the orbit quotient, and prove the frozen local orders and cusp pole.
-The additional import `Lib.Analysis.Complex.RiemannMapping.DiscCompactification`
-supplies the landed inverse-boundary-limit theorem certified under coordinator
-ruling (f); it does not change any frozen public type or visibility.
+Next: use the finite power half-charts and reflected formulas to prove local
+analyticity of the plane coordinate and continuity of its inverse. Then build
+the exact frozen compact quotient atlas and normalized sphere coordinate, and
+prove local orders, uniqueness, and the primitive cusp pole. The code follows
+the P010 normalization and doubling construction; it does not yet complete N07.
 
-Source SHA-256: `1efe59d4179d2d41c69586a11521f5dff8d68b1f80516ee9b4f560a0c342fd45`.
+The additional `DiscCompactification` import supplies a landed C1 inverse-limit
+helper certified under coordinator ruling (f); all supplier certificates are
+in the main receipt. No supplier source or frozen public type was changed.
+
+Source SHA-256: `085ded873540abfab554ffb87a75b170a0bfec7ef41d4994e7d3ab69399fc99f`.
 Model: GPT-6 (Codex), effort xhigh.
 
 ```lean
@@ -1502,6 +1507,365 @@ def triangleClosedDiscHomeomorph : triangleClosedChamber T ≃ₜ Metric.closedB
 /-- The closed-disc homeomorphism computes the continuous extension of the chamber Riemann map. -/
 theorem triangleClosedDiscHomeomorph_apply (x : triangleClosedChamber T) :
     (triangleClosedDiscHomeomorph T x).val = triangleClosedRiemannMap T x := rfl
+
+/-- The first finite marked value on the disc boundary. -/
+def triangleDiscFirst : ℂ := triangleFiniteRiemannMap T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩
+
+/-- The second finite marked value on the disc boundary. -/
+def triangleDiscSecond : ℂ := triangleFiniteRiemannMap T ⟨T.p₂,(triangle_vertex_properties T).2.1⟩
+
+/-- The ideal marked value on the disc boundary. -/
+def triangleDiscCusp : ℂ := triangleClosedRiemannMap T (triangleClosedCusp T)
+
+/-- The three marked disc values are distinct and lie on the unit circle. -/
+theorem triangleDisc_marks :
+    ‖triangleDiscFirst T‖ = 1 ∧ ‖triangleDiscSecond T‖ = 1 ∧ ‖triangleDiscCusp T‖ = 1 ∧
+    triangleDiscFirst T ≠ triangleDiscSecond T ∧ triangleDiscFirst T ≠ triangleDiscCusp T ∧
+    triangleDiscSecond T ≠ triangleDiscCusp T := by
+  have hp := triangle_vertex_properties T
+  have h₁ : T.p₁ ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+    rw [T.edge_boundary]
+    exact ⟨hp.1.1,1,hp.1.2.2⟩
+  have h₂ : T.p₂ ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+    rw [T.edge_boundary]
+    exact ⟨hp.2.1,1,hp.2.2.1⟩
+  refine ⟨triangleFiniteRiemannMap_norm_boundary T T.p₁ h₁,
+    triangleFiniteRiemannMap_norm_boundary T T.p₂ h₂,triangleClosedRiemannMap_cusp_norm T,?_,?_,?_⟩
+  · intro he
+    exact T.distinct (congrArg Subtype.val (triangleFiniteRiemannMap_injective T he))
+  · exact (triangleClosedRiemannMap_cusp_ne_finite T T.p₁ hp.1.1).symm
+  · exact (triangleClosedRiemannMap_cusp_ne_finite T T.p₂ hp.2.1).symm
+
+/-- The finite closed chamber is homeomorphic to the closed disc with its ideal marked point removed. -/
+def triangleFiniteDiscHomeomorph : closure (T.chamber : Set UpperHalfPlane) ≃ₜ
+    RiemannSphere.closedDiscWithoutPole (triangleDiscCusp T) := by
+  let incl : closure (T.chamber : Set UpperHalfPlane) → triangleClosedChamber T :=
+    fun z => ⟨(z.val : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z.val).mpr z.property⟩
+  have hi : Topology.IsEmbedding incl :=
+    (OnePoint.isOpenEmbedding_coe.isEmbedding.comp Topology.IsEmbedding.subtypeVal).codRestrict _ _
+  have hmem (z : closure (T.chamber : Set UpperHalfPlane)) :
+      triangleClosedRiemannMap T (incl z) ∈ RiemannSphere.closedDiscWithoutPole (triangleDiscCusp T) := by
+    refine ⟨triangleClosedRiemannMap_norm_le T _,?_⟩
+    intro he
+    exact OnePoint.coe_ne_infty z.val
+      (congrArg Subtype.val (triangleClosedRiemannMap_injective T he))
+  let F : closure (T.chamber : Set UpperHalfPlane) →
+      RiemannSphere.closedDiscWithoutPole (triangleDiscCusp T) :=
+    fun z => ⟨triangleClosedRiemannMap T (incl z),hmem z⟩
+  have hF : Topology.IsEmbedding F :=
+    (Topology.IsEmbedding.subtypeVal.comp ((triangleClosedDiscHomeomorph T).isEmbedding.comp hi)).codRestrict _ _
+  apply hF.toHomeomorphOfSurjective
+  intro z
+  have hz : z.val ∈ Set.range (triangleClosedRiemannMap T) := by
+    rw [triangleClosedRiemannMap_range T]
+    simpa only [Metric.mem_closedBall,dist_zero_right] using z.property.1
+  obtain ⟨x,hx⟩ := hz
+  have hne : x.val ≠ OnePoint.infty := by
+    intro he
+    have hec : x = triangleClosedCusp T := Subtype.ext he
+    exact z.property.2 (by simpa only [hec,triangleDiscCusp] using hx.symm)
+  obtain ⟨w,hw⟩ := OnePoint.ne_infty_iff_exists.mp hne
+  have hwc := (triangleClosedChamber_coe_iff T w).mp (hw.symm ▸ x.property)
+  refine ⟨⟨w,hwc⟩,Subtype.ext ?_⟩
+  change triangleClosedRiemannMap T (incl ⟨w,hwc⟩) = z.val
+  have hiw : incl ⟨w,hwc⟩ = x := Subtype.ext hw
+  rw [hiw,hx]
+
+/-- The finite disc homeomorphism computes the finite-boundary extension. -/
+theorem triangleFiniteDiscHomeomorph_apply (z : closure (T.chamber : Set UpperHalfPlane)) :
+    (triangleFiniteDiscHomeomorph T z).val = triangleFiniteRiemannMap T z :=
+  triangleClosedRiemannMap_finite T z.val z.property
+
+/-- The orientation of the half-plane determined by the ordered three marked values. -/
+abbrev triangleHalfPlaneOrientation : ℝ :=
+  RiemannSphere.MobiusCircle.orientation (triangleDiscFirst T) (triangleDiscSecond T) (triangleDiscCusp T)
+
+/-- The three marked values determine a nonzero half-plane orientation. -/
+theorem triangleHalfPlaneOrientation_ne_zero : triangleHalfPlaneOrientation T ≠ 0 := by
+  obtain ⟨ha,hb,hc,hab,hac,hbc⟩ := triangleDisc_marks T
+  exact RiemannSphere.MobiusCircle.orientation_ne_zero ha hb hc hab.symm hbc hac
+
+/-- The three-point normalization of a disc value. -/
+def triangleDiscNormalization : ℂ → ℂ :=
+  RiemannSphere.MobiusCircle.crossRatio (triangleDiscFirst T) (triangleDiscSecond T) (triangleDiscCusp T)
+
+/-- The normalized finite closed chamber is a closed oriented half-plane. -/
+def triangleHalfPlaneHomeomorph : closure (T.chamber : Set UpperHalfPlane) ≃ₜ
+    RiemannSphere.closedOrientedHalfPlane (triangleHalfPlaneOrientation T) :=
+  (triangleFiniteDiscHomeomorph T).trans
+    (RiemannSphere.closedDiscHalfPlaneHomeomorph (triangleDisc_marks T).2.2.2.1
+      (triangleDisc_marks T).2.2.2.2.1 (triangleDisc_marks T).2.2.2.2.2
+      (triangleDisc_marks T).1 (triangleDisc_marks T).2.1 (triangleDisc_marks T).2.2.1)
+
+/-- The normalized chamber homeomorphism computes the three-point cross ratio. -/
+theorem triangleHalfPlaneHomeomorph_apply (z : closure (T.chamber : Set UpperHalfPlane)) :
+    (triangleHalfPlaneHomeomorph T z).val = triangleDiscNormalization T (triangleFiniteRiemannMap T z) := by
+  dsimp only [triangleHalfPlaneHomeomorph,Homeomorph.trans_apply]
+  rw [RiemannSphere.closedDiscHalfPlaneHomeomorph_apply,triangleFiniteDiscHomeomorph_apply]
+  rfl
+
+/-- The first finite marked vertex has normalized value zero. -/
+theorem triangleHalfPlaneHomeomorph_first :
+    (triangleHalfPlaneHomeomorph T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩).val = 0 := by
+  rw [triangleHalfPlaneHomeomorph_apply]
+  exact RiemannSphere.MobiusCircle.crossRatio_at_zero _ _ _
+
+/-- The second finite marked vertex has normalized value one. -/
+theorem triangleHalfPlaneHomeomorph_second :
+    (triangleHalfPlaneHomeomorph T ⟨T.p₂,(triangle_vertex_properties T).2.1⟩).val = 1 := by
+  rw [triangleHalfPlaneHomeomorph_apply]
+  obtain ⟨_,_,_,hab,_,hbc⟩ := triangleDisc_marks T
+  exact RiemannSphere.MobiusCircle.crossRatio_at_one hab.symm hbc
+
+/-- A finite chamber point lies in the interior precisely when its disc value has norm less than one. -/
+theorem triangleFiniteRiemannMap_norm_lt_iff (z : closure (T.chamber : Set UpperHalfPlane)) :
+    ‖triangleFiniteRiemannMap T z‖ < 1 ↔ z.val ∈ T.chamber := by
+  constructor
+  · intro h
+    by_contra hz
+    have hb : z.val ∈ frontier (T.chamber : Set UpperHalfPlane) :=
+      T.chamber.isOpen.frontier_eq ▸ ⟨z.property,hz⟩
+    exact h.ne (triangleFiniteRiemannMap_norm_boundary T z.val hb)
+  · intro hz
+    rw [triangleFiniteRiemannMap_eq T z.val hz]
+    simpa only [Metric.mem_ball,dist_zero_right] using
+      (triangleRiemannMap_spec T).2.1.mapsTo ⟨z.val,hz,rfl⟩
+
+/-- The normalized chamber homeomorphism identifies the open chamber with the open half-plane. -/
+theorem triangleHalfPlaneHomeomorph_strict_iff (z : closure (T.chamber : Set UpperHalfPlane)) :
+    0 < triangleHalfPlaneOrientation T * (triangleHalfPlaneHomeomorph T z).val.im ↔
+      z.val ∈ T.chamber := by
+  dsimp only [triangleHalfPlaneHomeomorph,Homeomorph.trans_apply]
+  rw [RiemannSphere.closedDiscHalfPlaneHomeomorph_strict_iff,triangleFiniteDiscHomeomorph_apply]
+  exact triangleFiniteRiemannMap_norm_lt_iff T z
+
+/-- The normalized chamber homeomorphism maps its finite boundary precisely to the real axis. -/
+theorem triangleHalfPlaneHomeomorph_real_iff (z : closure (T.chamber : Set UpperHalfPlane)) :
+    (triangleHalfPlaneHomeomorph T z).val.im = 0 ↔ z.val ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+  have hn := (triangleHalfPlaneHomeomorph T z).property
+  change 0 ≤ triangleHalfPlaneOrientation T * (triangleHalfPlaneHomeomorph T z).val.im at hn
+  rw [T.chamber.isOpen.frontier_eq]
+  change (triangleHalfPlaneHomeomorph T z).val.im = 0 ↔ z.val ∈ closure (T.chamber : Set UpperHalfPlane) ∧
+    z.val ∉ T.chamber
+  constructor
+  · intro hi
+    refine ⟨z.property,?_⟩
+    intro hz
+    have hpos := (triangleHalfPlaneHomeomorph_strict_iff T z).mpr hz
+    rw [hi,mul_zero] at hpos
+    exact lt_irrefl 0 hpos
+  · intro hz
+    have hnot : ¬ 0 < triangleHalfPlaneOrientation T * (triangleHalfPlaneHomeomorph T z).val.im :=
+      fun h => hz.2 ((triangleHalfPlaneHomeomorph_strict_iff T z).mp h)
+    exact (mul_eq_zero.mp (le_antisymm (le_of_not_gt hnot) hn)).resolve_left
+      (triangleHalfPlaneOrientation_ne_zero T)
+
+
+/-- The middle reflection conjugates every group translate to a group translate. -/
+theorem triangle_middle_reflection_normalizes (g : G) : ∃ h : G, ∀ z : UpperHalfPlane,
+    T.reflection 1 (g • z) = h • T.reflection 1 z := by
+  let S : Subgroup G :=
+    { carrier := {g | ∃ h : G, ∀ z, T.reflection 1 (g • z) = h • T.reflection 1 z}
+      one_mem' := ⟨1,by intro z; simp⟩
+      mul_mem' := by
+        rintro g h ⟨a,ha⟩ ⟨b,hb⟩
+        refine ⟨a*b,?_⟩
+        intro z
+        rw [mul_smul,ha,hb,mul_smul]
+      inv_mem' := by
+        rintro g ⟨a,ha⟩
+        refine ⟨a⁻¹,?_⟩
+        intro z
+        apply MulAction.injective a
+        dsimp only
+        rw [smul_inv_smul,← ha,smul_inv_smul] }
+  have h₁ : T.g₁ ∈ S := by
+    refine ⟨T.g₁⁻¹,?_⟩
+    intro z
+    apply MulAction.injective T.g₁
+    dsimp only
+    rw [smul_inv_smul,T.first_product,T.involution,T.first_product,T.involution]
+  have h₂ : T.g₂ ∈ S := by
+    refine ⟨T.g₂⁻¹,?_⟩
+    intro z
+    apply MulAction.injective T.g₂
+    dsimp only
+    rw [smul_inv_smul,T.second_product,T.second_product,T.involution,T.involution]
+  have htop : (⊤ : Subgroup G) ≤ S := by
+    rw [← T.generators]
+    apply (Subgroup.closure_le S).mpr
+    intro a ha
+    rcases ha with rfl | ha
+    · exact h₁
+    · exact (Set.mem_singleton_iff.mp ha) ▸ h₂
+  exact htop (Subgroup.mem_top g)
+
+/-- The middle reflection preserves and reflects equality of orbit classes. -/
+theorem triangleOrbit_reflection_iff (z w : UpperHalfPlane) :
+    triangleOrbit G (T.reflection 1 z) = triangleOrbit G (T.reflection 1 w) ↔
+      triangleOrbit G z = triangleOrbit G w := by
+  have hforward (z w : UpperHalfPlane) (he : triangleOrbit G z = triangleOrbit G w) :
+      triangleOrbit G (T.reflection 1 z) = triangleOrbit G (T.reflection 1 w) := by
+    obtain ⟨g,hg⟩ := Quotient.exact he
+    obtain ⟨h,hh⟩ := triangle_middle_reflection_normalizes T g
+    apply Quotient.sound
+    exact ⟨h,(hh w).symm.trans (congrArg (T.reflection 1) hg)⟩
+  constructor
+  · intro he
+    simpa only [T.involution] using hforward (T.reflection 1 z) (T.reflection 1 w) he
+  · exact hforward z w
+
+/-- The two normalized half-planes map to the two chamber copies in the orbit space. -/
+def trianglePlaneOrbit (w : ℂ) : MulAction.orbitRel.Quotient G UpperHalfPlane :=
+  if hw : 0 ≤ triangleHalfPlaneOrientation T * w.im then
+    triangleOrbit G ((triangleHalfPlaneHomeomorph T).symm ⟨w,hw⟩).val
+  else triangleOrbit G (T.reflection 1 ((triangleHalfPlaneHomeomorph T).symm
+    ⟨conj w,by change 0 ≤ triangleHalfPlaneOrientation T * (conj w).im
+               rw [Complex.conj_im,mul_neg]; linarith⟩).val)
+
+/-- On the first closed half-plane the orbit map uses the original chamber representative. -/
+theorem trianglePlaneOrbit_of_nonneg (w : ℂ) (hw : 0 ≤ triangleHalfPlaneOrientation T * w.im) :
+    trianglePlaneOrbit T w = triangleOrbit G ((triangleHalfPlaneHomeomorph T).symm ⟨w,hw⟩).val := by
+  simp only [trianglePlaneOrbit,dif_pos hw]
+
+/-- On the reflected closed half-plane the orbit map uses the reflected chamber representative. -/
+theorem trianglePlaneOrbit_of_nonpos (w : ℂ) (hw : triangleHalfPlaneOrientation T * w.im ≤ 0) :
+    trianglePlaneOrbit T w = triangleOrbit G (T.reflection 1 ((triangleHalfPlaneHomeomorph T).symm
+      ⟨conj w,by change 0 ≤ triangleHalfPlaneOrientation T * (conj w).im
+                 rw [Complex.conj_im,mul_neg]; exact neg_nonneg.mpr hw⟩).val) := by
+  by_cases hp : 0 ≤ triangleHalfPlaneOrientation T * w.im
+  · have hi : w.im = 0 :=
+      (mul_eq_zero.mp (le_antisymm hw hp)).resolve_left (triangleHalfPlaneOrientation_ne_zero T)
+    have hc : conj w = w := Complex.ext (by simp) (by simp [hi])
+    let z := (triangleHalfPlaneHomeomorph T).symm ⟨w,hp⟩
+    have hz : z.val ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+      apply (triangleHalfPlaneHomeomorph_real_iff T z).mp
+      simpa only [z,(triangleHalfPlaneHomeomorph T).apply_symm_apply] using hi
+    rw [trianglePlaneOrbit_of_nonneg T w hp]
+    have he : (triangleHalfPlaneHomeomorph T).symm
+        ⟨conj w,by change 0 ≤ triangleHalfPlaneOrientation T * (conj w).im
+                   rw [Complex.conj_im,mul_neg]; exact neg_nonneg.mpr hw⟩ = z :=
+      congrArg (triangleHalfPlaneHomeomorph T).symm (Subtype.ext hc)
+    rw [he]
+    exact (T.across_triangles z.val z.val z.property z.property).mpr ⟨rfl,hz⟩
+  · simp only [trianglePlaneOrbit,dif_neg hp]
+
+/-- The orbit map obtained by doubling the normalized chamber is continuous. -/
+theorem trianglePlaneOrbit_continuous : Continuous (trianglePlaneOrbit T) := by
+  have hq : Continuous (triangleOrbit G) := continuous_quotient_mk'
+  have hp : ContinuousOn (trianglePlaneOrbit T) {w | 0 ≤ triangleHalfPlaneOrientation T * w.im} := by
+    rw [continuousOn_iff_continuous_restrict]
+    have hc := hq.comp (continuous_subtype_val.comp (triangleHalfPlaneHomeomorph T).symm.continuous)
+    exact hc.congr fun w => (trianglePlaneOrbit_of_nonneg T w.val w.property).symm
+  have hn : ContinuousOn (trianglePlaneOrbit T) {w | triangleHalfPlaneOrientation T * w.im ≤ 0} := by
+    rw [continuousOn_iff_continuous_restrict]
+    let c : {w : ℂ | triangleHalfPlaneOrientation T * w.im ≤ 0} →
+        RiemannSphere.closedOrientedHalfPlane (triangleHalfPlaneOrientation T) :=
+      fun w => ⟨conj w.val,by
+        change 0 ≤ triangleHalfPlaneOrientation T * (conj w.val).im
+        rw [Complex.conj_im,mul_neg]
+        exact neg_nonneg.mpr w.property⟩
+    have hc : Continuous c := (Complex.continuous_conj.comp continuous_subtype_val).subtype_mk _
+    have h := hq.comp ((T.reflection 1).continuous.comp
+      (continuous_subtype_val.comp ((triangleHalfPlaneHomeomorph T).symm.continuous.comp hc)))
+    exact h.congr fun w => (trianglePlaneOrbit_of_nonpos T w.val w.property).symm
+  have hc : Continuous (fun w : ℂ => triangleHalfPlaneOrientation T * w.im) :=
+    continuous_const.mul Complex.continuous_im
+  rw [← continuousOn_univ]
+  convert hp.union_of_isClosed hn (isClosed_le continuous_const hc) (isClosed_le hc continuous_const) using 1
+  ext w
+  simp only [Set.mem_univ,Set.mem_union,Set.mem_setOf_eq,true_iff]
+  exact le_total 0 (triangleHalfPlaneOrientation T * w.im)
+
+/-- Doubling sends the normalized original chamber to its orbit class. -/
+theorem trianglePlaneOrbit_chamber (p : closure (T.chamber : Set UpperHalfPlane)) :
+    trianglePlaneOrbit T (triangleHalfPlaneHomeomorph T p).val = triangleOrbit G p.val := by
+  rw [trianglePlaneOrbit_of_nonneg T _ (triangleHalfPlaneHomeomorph T p).property]
+  change triangleOrbit G ((triangleHalfPlaneHomeomorph T).symm
+    (triangleHalfPlaneHomeomorph T p)).val = _
+  rw [(triangleHalfPlaneHomeomorph T).symm_apply_apply]
+
+/-- Doubling sends the conjugate normalized chamber to the reflected orbit class. -/
+theorem trianglePlaneOrbit_reflected (p : closure (T.chamber : Set UpperHalfPlane)) :
+    trianglePlaneOrbit T (conj (triangleHalfPlaneHomeomorph T p).val) =
+      triangleOrbit G (T.reflection 1 p.val) := by
+  have hn : triangleHalfPlaneOrientation T * (conj (triangleHalfPlaneHomeomorph T p).val).im ≤ 0 := by
+    rw [Complex.conj_im,mul_neg]
+    exact neg_nonpos.mpr (triangleHalfPlaneHomeomorph T p).property
+  rw [trianglePlaneOrbit_of_nonpos T _ hn]
+  have he : (⟨conj (conj (triangleHalfPlaneHomeomorph T p).val),by
+      change 0 ≤ triangleHalfPlaneOrientation T * (conj (conj (triangleHalfPlaneHomeomorph T p).val)).im
+      simpa only [Complex.conj_conj,RiemannSphere.closedOrientedHalfPlane,Set.mem_setOf_eq]
+        using (triangleHalfPlaneHomeomorph T p).property⟩ :
+      RiemannSphere.closedOrientedHalfPlane (triangleHalfPlaneOrientation T)) =
+      triangleHalfPlaneHomeomorph T p := Subtype.ext (Complex.conj_conj _)
+  rw [he,(triangleHalfPlaneHomeomorph T).symm_apply_apply]
+
+/-- Every complex number is a normalized chamber value or its reflected value. -/
+theorem triangleHalfPlane_representation (w : ℂ) :
+    ∃ p : closure (T.chamber : Set UpperHalfPlane),
+      w = (triangleHalfPlaneHomeomorph T p).val ∨ w = conj (triangleHalfPlaneHomeomorph T p).val := by
+  by_cases hw : 0 ≤ triangleHalfPlaneOrientation T * w.im
+  · refine ⟨(triangleHalfPlaneHomeomorph T).symm ⟨w,hw⟩,Or.inl ?_⟩
+    rw [(triangleHalfPlaneHomeomorph T).apply_symm_apply]
+  · have hc : 0 ≤ triangleHalfPlaneOrientation T * (conj w).im := by
+      rw [Complex.conj_im,mul_neg]
+      exact neg_nonneg.mpr (le_of_not_ge hw)
+    refine ⟨(triangleHalfPlaneHomeomorph T).symm ⟨conj w,hc⟩,Or.inr ?_⟩
+    rw [(triangleHalfPlaneHomeomorph T).apply_symm_apply,Complex.conj_conj]
+
+/-- The doubled normalized chamber maps injectively to the orbit space. -/
+theorem trianglePlaneOrbit_injective : Function.Injective (trianglePlaneOrbit T) := by
+  intro w v he
+  obtain ⟨p,hp | hp⟩ := triangleHalfPlane_representation T w <;>
+    obtain ⟨q,hq | hq⟩ := triangleHalfPlane_representation T v <;> subst w <;> subst v
+  · rw [trianglePlaneOrbit_chamber,trianglePlaneOrbit_chamber] at he
+    have hpq : p = q := Subtype.ext (T.same_triangle p.val q.val p.property q.property he)
+    rw [hpq]
+  · rw [trianglePlaneOrbit_chamber,trianglePlaneOrbit_reflected] at he
+    obtain ⟨hpq,hb⟩ := (T.across_triangles p.val q.val p.property q.property).mp he
+    have hpq' : p = q := Subtype.ext hpq
+    subst q
+    have hi := (triangleHalfPlaneHomeomorph_real_iff T p).mpr hb
+    apply Complex.ext <;> simp [hi]
+  · rw [trianglePlaneOrbit_reflected,trianglePlaneOrbit_chamber] at he
+    obtain ⟨hqp,hb⟩ := (T.across_triangles q.val p.val q.property p.property).mp he.symm
+    have hqp' : q = p := Subtype.ext hqp
+    subst q
+    have hi := (triangleHalfPlaneHomeomorph_real_iff T p).mpr hb
+    apply Complex.ext <;> simp [hi]
+  · rw [trianglePlaneOrbit_reflected,trianglePlaneOrbit_reflected] at he
+    have hpq : p = q := Subtype.ext (T.same_triangle p.val q.val p.property q.property
+      ((triangleOrbit_reflection_iff T p.val q.val).mp he))
+    rw [hpq]
+
+/-- The tiling makes the doubled normalized chamber surjective onto the orbit space. -/
+theorem trianglePlaneOrbit_surjective : Function.Surjective (trianglePlaneOrbit T) := by
+  intro q
+  obtain ⟨z,rfl⟩ := Quotient.exists_rep q
+  obtain ⟨g,hg | hg⟩ := T.cover z
+  · refine ⟨(triangleHalfPlaneHomeomorph T ⟨g • z,hg⟩).val,?_⟩
+    rw [trianglePlaneOrbit_chamber]
+    exact Quotient.sound ⟨g,rfl⟩
+  · refine ⟨conj (triangleHalfPlaneHomeomorph T ⟨T.reflection 1 (g • z),hg⟩).val,?_⟩
+    rw [trianglePlaneOrbit_reflected,T.involution]
+    exact Quotient.sound ⟨g,rfl⟩
+
+/-- The set-theoretic plane coordinate determined by the doubled normalized chamber. -/
+def trianglePlaneEquiv : MulAction.orbitRel.Quotient G UpperHalfPlane ≃ ℂ :=
+  (Equiv.ofBijective (trianglePlaneOrbit T)
+    ⟨trianglePlaneOrbit_injective T,trianglePlaneOrbit_surjective T⟩).symm
+
+/-- The plane coordinate inverts the doubled chamber map. -/
+theorem trianglePlaneEquiv_apply (w : ℂ) : trianglePlaneEquiv T (trianglePlaneOrbit T w) = w :=
+  (Equiv.ofBijective (trianglePlaneOrbit T)
+    ⟨trianglePlaneOrbit_injective T,trianglePlaneOrbit_surjective T⟩).symm_apply_apply w
+
+/-- The doubled chamber map inverts the plane coordinate. -/
+theorem trianglePlaneOrbit_equiv (q : MulAction.orbitRel.Quotient G UpperHalfPlane) :
+    trianglePlaneOrbit T (trianglePlaneEquiv T q) = q :=
+  (Equiv.ofBijective (trianglePlaneOrbit T)
+    ⟨trianglePlaneOrbit_injective T,trianglePlaneOrbit_surjective T⟩).apply_symm_apply q
 end
 end ComplexGeometry
 end
