@@ -89,33 +89,8 @@ theorem positive_boundary_compact [ModelHypotheses] :
 
 /-! ### Corner charts -/
 
-/-- The real parts of a point of `ℂ³`, cut off at zero, as a point of the corner `[0,∞)³`. -/
-private def cornerPart (w : C3) : Topology.InwardPush.Corner 3 3 :=
-  ⟨fun i => max 0 (w i).re, fun _ _ => le_max_left _ _⟩
-
-private theorem continuous_cornerPart : Continuous cornerPart :=
-  Continuous.subtype_mk (continuous_pi fun i =>
-    continuous_const.max (Complex.continuous_re.comp (continuous_apply i))) _
-
-/-- A point of the corner as a point of `ℂ³`. -/
-private def cornerPoint (c : Topology.InwardPush.Corner 3 3) : C3 := fun i => (c.val i : ℂ)
-
-private theorem continuous_cornerPoint : Continuous cornerPoint :=
-  continuous_pi fun i => Complex.continuous_ofReal.comp
-    ((continuous_apply i).comp continuous_subtype_val)
-
-private theorem cornerPoint_nonneg (c : Topology.InwardPush.Corner 3 3) :
-    ∀ i, (cornerPoint c i).im = 0 ∧ 0 ≤ (cornerPoint c i).re :=
-  fun i => ⟨by simp [cornerPoint], by simpa [cornerPoint] using c.2 i i.2⟩
-
-private theorem cornerPart_cornerPoint (c : Topology.InwardPush.Corner 3 3) :
-    cornerPart (cornerPoint c) = c :=
-  Subtype.ext (funext fun i => by simp [cornerPart, cornerPoint, max_eq_right (c.2 i i.2)])
-
-private theorem cornerPoint_cornerPart {w : C3} (hw : ∀ i, (w i).im = 0 ∧ 0 ≤ (w i).re) :
-    cornerPoint (cornerPart w) = w :=
-  funext fun i => Complex.ext (by simp [cornerPart, cornerPoint, max_eq_right (hw i).2])
-    (by simp [cornerPart, cornerPoint, (hw i).1])
+open Topology.InwardPush (cornerPart cornerPoint continuous_cornerPart continuous_cornerPoint
+  cornerPoint_nonneg cornerPart_cornerPoint cornerPoint_cornerPart)
 
 open Classical in
 /-- The cornerwise restriction of a chart of the cap: on the positive part, a chart of the cap

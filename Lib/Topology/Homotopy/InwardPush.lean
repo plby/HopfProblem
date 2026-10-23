@@ -5,6 +5,7 @@ Authors: Fabian Franz
 -/
 module
 
+public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Homotopy.Basic
@@ -67,6 +68,35 @@ structure BoundaryChart (P : Type u) [TopologicalSpace P] (J : Set P) where
   k_le : k ≤ n
   chart : OpenPartialHomeomorph P (Corner n k)
   interior_iff : ∀ x ∈ chart.source, x ∈ J ↔ strictInterior (chart x)
+
+/-! ### Corner points of complex space -/
+
+/-- The real parts of a point of `ℂⁿ`, cut off at zero, as a point of the full corner `[0,∞)ⁿ`. -/
+def cornerPart {n : ℕ} (w : Fin n → ℂ) : Corner n n :=
+  ⟨fun i => max 0 (w i).re, fun _ _ => le_max_left _ _⟩
+
+theorem continuous_cornerPart {n : ℕ} : Continuous (cornerPart (n := n)) :=
+  Continuous.subtype_mk (continuous_pi fun i =>
+    continuous_const.max (Complex.continuous_re.comp (continuous_apply i))) _
+
+/-- A point of the full corner as a point of `ℂⁿ`. -/
+def cornerPoint {n : ℕ} (c : Corner n n) : Fin n → ℂ := fun i => (c.val i : ℂ)
+
+theorem continuous_cornerPoint {n : ℕ} : Continuous (cornerPoint (n := n)) :=
+  continuous_pi fun i => Complex.continuous_ofReal.comp
+    ((continuous_apply i).comp continuous_subtype_val)
+
+theorem cornerPoint_nonneg {n : ℕ} (c : Corner n n) :
+    ∀ i, (cornerPoint c i).im = 0 ∧ 0 ≤ (cornerPoint c i).re :=
+  fun i => ⟨by simp [cornerPoint], by simpa [cornerPoint] using c.2 i i.2⟩
+
+theorem cornerPart_cornerPoint {n : ℕ} (c : Corner n n) : cornerPart (cornerPoint c) = c :=
+  Subtype.ext (funext fun i => by simp [cornerPart, cornerPoint, max_eq_right (c.2 i i.2)])
+
+theorem cornerPoint_cornerPart {n : ℕ} {w : Fin n → ℂ} (hw : ∀ i, (w i).im = 0 ∧ 0 ≤ (w i).re) :
+    cornerPoint (cornerPart w) = w :=
+  funext fun i => Complex.ext (by simp [cornerPart, cornerPoint, max_eq_right (hw i).2])
+    (by simp [cornerPart, cornerPoint, (hw i).1])
 
 section Push
 
