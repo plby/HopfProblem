@@ -380,3 +380,30 @@ ledger §3.
 - **F10.** `instance poles_totallyDisconnectedSpace : TotallyDisconnectedSpace poles` after the
   recorded `poles` (N05); `#synth TotallyDisconnectedSpace ↥poles` now succeeds, so
   `absoluteRelativeTwoEquiv poles` applies off the shelf. `lake.sh build Lib Center` green.
+- **F12 (not changed).** The vacuous `∃ h, …` over a cycle condition in `collapseBaseEdge_g`,
+  `collapseBaseEdge_u` (N09) and `polygonChain_baseClass` (N12, the retained Cusp N12 contract) is in
+  recorded statements; dropping it would change a recorded signature. Ledger-amendment candidate:
+  state them with the witness (`edgeDifference_cycle`, resp. `polygonChain_base_cycle`).
+- **F13 (not changed).** `SingularHomology.OrientedPolygon.squareBoundary` is a recorded N11 output, so
+  it is not renamed. Risk recorded: `Geometry.Toric.A2.squareBoundary`
+  (`Lib/AlgebraicTopology/SingularHomology/DiscProduct.lean`) has a different type, and a file that
+  opens both namespaces must qualify the name (PolygonClass does not use either unqualified).
+- **F8 (note).** Recorded outputs off the proof path (witnesses of textbook literals, kept as ledger
+  outputs): `collapseStrip`, `collapseStrip_boundary`, `collapseStrip_relative`, `doubleSphere_poles`
+  (N10), `collapse_edge_loop`, `collapseBaseLift_marking` (N08), `doubleLocus_t2`,
+  `doubleSphere_range_t2`, `doubleEndpoints_discrete`, `sphereEndpoints_discrete` (N07),
+  `polarMap_one_eq_iff`, `twoPoleQuotientHomeo(_mk)`, `characterQuotientHomeo(_mk)`,
+  `torusCharacter_primitive_kernel`, `cylinderClass_generates` (N05), `polygon_relative_class`,
+  `polygon_quotient_class` (N11), `collapseMatrix_eq_native`, `nativeDegreeTwoCollapse_map`,
+  `nativeDegreeTwoCollapse_coordinates` (N15, interface witnesses). Ledger note proposed: "witness,
+  not on path". N12 was not rewritten to call `polygon_quotient_class` (proof refactor of a recorded
+  output, left for the ledger amendment). The dead unrecorded helpers are now `private` (F7) or in
+  `Unused/` (`stdSimplexHomeomorphUnitInterval_coe`).
+- **F9 (note).** `cylinderClass_generates : Submodule.span ℤ {cylinderClass} = ⊤` is weaker than
+  textbook P014 ("κ generates H₂ ≅ ℤ"); nothing downstream needs more (`polarMap_degree` is an
+  equation). Ledger-amendment candidate: add `cylinderClass_ne_zero` (κ has infinite order).
+- **F11 (note).** `hexagonIntoPlane` (N12) uses `nativeModelHypotheses` inside its continuity proof;
+  `ModelHypotheses` is a `Prop`-class, so the value is model-independent and equal to the recorded
+  body, but the signature reads model-free while the proof term mentions the native model.
+  Ledger-amendment candidate: give it `[ModelHypotheses]` and use `continuous_lam` (whose own
+  `[ModelHypotheses]` is unneeded).
