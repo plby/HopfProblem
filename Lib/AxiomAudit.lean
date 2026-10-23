@@ -12602,3 +12602,80 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.SmoothFan.faces
 #check @ComplexGeometry.SmoothFan.intersections
 #print axioms ComplexGeometry.SmoothFan.intersections
+
+#check @ComplexGeometry.FlatLinearData
+#print axioms ComplexGeometry.FlatLinearData
+#check @ComplexGeometry.FlatLinearData.action
+#print axioms ComplexGeometry.FlatLinearData.action
+#check @ComplexGeometry.EquivariantVectorMap
+#print axioms ComplexGeometry.EquivariantVectorMap
+#check @ComplexGeometry.equivariantVectorMap_fixed
+#print axioms ComplexGeometry.equivariantVectorMap_fixed
+#check @ComplexGeometry.RankPlane
+#print axioms ComplexGeometry.RankPlane
+#check @ComplexGeometry.HolomorphicPlaneMap
+#print axioms ComplexGeometry.HolomorphicPlaneMap
+#check @ComplexGeometry.FlatLinearData.planeAction
+#print axioms ComplexGeometry.FlatLinearData.planeAction
+#check @ComplexGeometry.EquivariantPlaneMap
+#print axioms ComplexGeometry.EquivariantPlaneMap
+#check @ComplexGeometry.equivariantPlaneMap_fixed
+#print axioms ComplexGeometry.equivariantPlaneMap_fixed
+#check @ComplexGeometry.FlatAssociated
+#print axioms ComplexGeometry.FlatAssociated
+#check @ComplexGeometry.flatAssociatedTopology
+#print axioms ComplexGeometry.flatAssociatedTopology
+#check @ComplexGeometry.flatAssociatedMk
+#print axioms ComplexGeometry.flatAssociatedMk
+#check @ComplexGeometry.flatAssociatedProjection
+#print axioms ComplexGeometry.flatAssociatedProjection
+#check @ComplexGeometry.flatAssociatedProjection_mk
+#print axioms ComplexGeometry.flatAssociatedProjection_mk
+#check @ComplexGeometry.flatBaseAtlas
+#print axioms ComplexGeometry.flatBaseAtlas
+#check @ComplexGeometry.flatAssociatedAtlas
+#print axioms ComplexGeometry.flatAssociatedAtlas
+#check @ComplexGeometry.flatAssociated_topology
+#print axioms ComplexGeometry.flatAssociated_topology
+#check @ComplexGeometry.flatAssociated_cover
+#print axioms ComplexGeometry.flatAssociated_cover
+#check @ComplexGeometry.flatAssociatedAtlas_charts
+#print axioms ComplexGeometry.flatAssociatedAtlas_charts
+#check @ComplexGeometry.flatProductQuotientCharts
+#print axioms ComplexGeometry.flatProductQuotientCharts
+#check @ComplexGeometry.flatLocalLift
+#print axioms ComplexGeometry.flatLocalLift
+#check @ComplexGeometry.flatLocalChart
+#print axioms ComplexGeometry.flatLocalChart
+#check @ComplexGeometry.flatLocalChart_holomorphic
+#print axioms ComplexGeometry.flatLocalChart_holomorphic
+#check @ComplexGeometry.flatLocalChart_source_target
+#print axioms ComplexGeometry.flatLocalChart_source_target
+#check @ComplexGeometry.flatLocalChart_apply
+#print axioms ComplexGeometry.flatLocalChart_apply
+#check @ComplexGeometry.flatLocalChart_transition
+#print axioms ComplexGeometry.flatLocalChart_transition
+#check @ComplexGeometry.FlatHolomorphicSection
+#print axioms ComplexGeometry.FlatHolomorphicSection
+#check @ComplexGeometry.flatSectionEquiv
+#print axioms ComplexGeometry.flatSectionEquiv
+#check @ComplexGeometry.flatSectionEquiv_apply
+#print axioms ComplexGeometry.flatSectionEquiv_apply
+#check @ComplexGeometry.FlatGrassmannAssociated
+#print axioms ComplexGeometry.FlatGrassmannAssociated
+#check @ComplexGeometry.flatPlaneMk
+#print axioms ComplexGeometry.flatPlaneMk
+#check @ComplexGeometry.flatPlaneProjection
+#print axioms ComplexGeometry.flatPlaneProjection
+#check @ComplexGeometry.FlatHolomorphicPlaneSection
+#print axioms ComplexGeometry.FlatHolomorphicPlaneSection
+#check @ComplexGeometry.flatPlaneSectionEquiv
+#print axioms ComplexGeometry.flatPlaneSectionEquiv
+#check @ComplexGeometry.flatPlaneSectionEquiv_apply
+#print axioms ComplexGeometry.flatPlaneSectionEquiv_apply
+#check @ComplexGeometry.FlatLinearData.mk
+#print axioms ComplexGeometry.FlatLinearData.mk
+#check @ComplexGeometry.FlatLinearData.linear
+#print axioms ComplexGeometry.FlatLinearData.linear
+#check @ComplexGeometry.FlatLinearData.base_holomorphic
+#print axioms ComplexGeometry.FlatLinearData.base_holomorphic
