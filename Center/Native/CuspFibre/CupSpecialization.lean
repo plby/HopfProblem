@@ -15,7 +15,8 @@ import Lib.RingTheory.GradedAlgebra.Surjectivity
 /-!
 # The collapse in degrees three and four by cup products
 
-Assume the collapse formula `CF2`. The classes `a, b ∈ H¹(W)` and `C, D ∈ H²(W)` pull back to
+We use the collapse formula `CF2` (`collapseMatrix_formula`).
+The classes `a, b ∈ H¹(W)` and `C, D ∈ H²(W)` pull back to
 `γ, u, uw, γδ`, so by naturality of cup products `c^*(aC) = γuw`, `c^*(bD) = uγδ = -γuδ` and
 `c^*(DC) = γδuw = γuwδ`, computed with the ordered character products of the torus. These span
 the monodromy invariants in degrees three and four, and the central cohomology there is free of the
@@ -178,19 +179,19 @@ private theorem hpull_B [ModelHypotheses] : Hpull collapse 1 baseCohomologyB =
     (coefficientNormalization (TopCat.of F) 1).symm (orderedCup 4 1 ![![0,1,0,0]]) := by
   rw [baseCohomologyB_pullback, characterClass_eq_orderedCup]
 
-private theorem hpull_C [ModelHypotheses] (hCF2 : CollapseFormula) : Hpull collapse 2 degreeTwoClassC =
+private theorem hpull_C [ModelHypotheses] : Hpull collapse 2 degreeTwoClassC =
     (coefficientNormalization (TopCat.of F) 2).symm (orderedCup 4 2 ![![0,1,0,0],![0,0,1,0]]) := by
   apply (torusExteriorCoordinates 2).injective
-  rw [degreeTwoClassC_pullback hCF2]
+  rw [degreeTwoClassC_pullback]
   funext i
   rw [torusExteriorCoordinates_two_orderedCup]
   erw [Matrix.det_fin_two]
   fin_cases i <;> simp [LocalSystemMatrices.pairIndices, basis_entry]
 
-private theorem hpull_D [ModelHypotheses] (hCF2 : CollapseFormula) : Hpull collapse 2 degreeTwoClassD =
+private theorem hpull_D [ModelHypotheses] : Hpull collapse 2 degreeTwoClassD =
     (coefficientNormalization (TopCat.of F) 2).symm (orderedCup 4 2 ![![1,0,0,0],![0,0,0,1]]) := by
   apply (torusExteriorCoordinates 2).injective
-  rw [degreeTwoClassD_pullback hCF2]
+  rw [degreeTwoClassD_pullback]
   funext i
   rw [torusExteriorCoordinates_two_orderedCup]
   erw [Matrix.det_fin_two]
@@ -210,53 +211,53 @@ def cupBD [ModelHypotheses] : Hco W 3 :=
 def cupDC [ModelHypotheses] : Hco W 4 :=
   coefficientCup ULift.ringEquiv (TopCat.of W) 2 2 degreeTwoClassD degreeTwoClassC
 
-/-- Under the collapse formula `aC` pulls back to `γuw`. -/
-theorem cupAC_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula `aC` pulls back to `γuw`. -/
+theorem cupAC_pullback [ModelHypotheses] :
     torusExteriorCoordinates 3 (Hpull collapse 3 cupAC)=![1,0,0,0] := by
   have h : Hpull collapse 3 cupAC = (coefficientNormalization (TopCat.of F) 3).symm
       (orderedCup 4 3 ![![1,0,0,0],![0,1,0,0],![0,0,1,0]]) := by
     refine (hpull_cup 1 2 _ _).trans ?_
-    rw [hpull_A, hpull_C hCF2, coefficientCup_normalization, cup_orderedCup]
+    rw [hpull_A, hpull_C, coefficientCup_normalization, cup_orderedCup]
     congr 2
   rw [h]
   funext i
   rw [torusExteriorCoordinates_three_orderedCup]; erw [Matrix.det_fin_three]
   fin_cases i <;> simp [LocalSystemMatrices.tripleIndices, basis_entry]
 
-/-- Under the collapse formula `bD` pulls back to `uγδ = -γuδ`. -/
-theorem cupBD_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula `bD` pulls back to `uγδ = -γuδ`. -/
+theorem cupBD_pullback [ModelHypotheses] :
     torusExteriorCoordinates 3 (Hpull collapse 3 cupBD)=![0,-1,0,0] := by
   have h : Hpull collapse 3 cupBD = (coefficientNormalization (TopCat.of F) 3).symm
       (orderedCup 4 3 ![![0,1,0,0],![1,0,0,0],![0,0,0,1]]) := by
     refine (hpull_cup 1 2 _ _).trans ?_
-    rw [hpull_B, hpull_D hCF2, coefficientCup_normalization, cup_orderedCup]
+    rw [hpull_B, hpull_D, coefficientCup_normalization, cup_orderedCup]
     congr 2
   rw [h]
   funext i
   rw [torusExteriorCoordinates_three_orderedCup]; erw [Matrix.det_fin_three]
   fin_cases i <;> simp [LocalSystemMatrices.tripleIndices, basis_entry]
 
-/-- Under the collapse formula `DC` pulls back to `γδuw = γuwδ`. -/
-theorem cupDC_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula `DC` pulls back to `γδuw = γuwδ`. -/
+theorem cupDC_pullback [ModelHypotheses] :
     torusExteriorCoordinates 4 (Hpull collapse 4 cupDC)=![1] := by
   have h : Hpull collapse 4 cupDC = (coefficientNormalization (TopCat.of F) 4).symm
       (orderedCup 4 4 ![![1,0,0,0],![0,0,0,1],![0,1,0,0],![0,0,1,0]]) := by
     refine (hpull_cup 2 2 _ _).trans ?_
-    rw [hpull_D hCF2, hpull_C hCF2, coefficientCup_normalization, cup_orderedCup]
+    rw [hpull_D, hpull_C, coefficientCup_normalization, cup_orderedCup]
     congr 2
   rw [h, torusExteriorCoordinates_four_orderedCup]
   congr 1
 
-/-- Under the collapse formula the pullback along the collapse is injective in degrees three and
+/-- By the collapse formula the pullback along the collapse is injective in degrees three and
 four and onto the monodromy invariants. -/
-theorem higher_pullback_bijective [ModelHypotheses] (hCF2 : CollapseFormula)
+theorem higher_pullback_bijective [ModelHypotheses]
     (b : Fin 5) (hb : b=3 ∨ b=4) :
     Function.Injective (Hpull collapse b.val) ∧
       (∀ x : Invariants b, ∃ a : Hco W b.val, torusExteriorCoordinates b (Hpull collapse b.val a)=x.val) := by
   rcases hb with rfl | rfl
   · let ρ : Hco W 3 →+ (Fin 4 → ℤ) := (torusExteriorCoordinates 3).toAddMonoidHom.comp (Hpull collapse 3)
-    have hAC : ρ cupAC = ![1,0,0,0] := cupAC_pullback hCF2
-    have hBD : ρ cupBD = ![0,-1,0,0] := cupBD_pullback hCF2
+    have hAC : ρ cupAC = ![1,0,0,0] := cupAC_pullback
+    have hBD : ρ cupBD = ![0,-1,0,0] := cupBD_pullback
     have hρ : ∀ z : Fin 2 → ℤ, ρ (z 0 • cupAC - z 1 • cupBD) = ![z 0, z 1, 0, 0] := by
       intro z
       rw [map_sub, map_zsmul, map_zsmul, hAC, hBD]
@@ -284,7 +285,7 @@ theorem higher_pullback_bijective [ModelHypotheses] (hCF2 : CollapseFormula)
     · exact h2.symm
     · exact h3.symm
   · let ρ : Hco W 4 →+ (Fin 1 → ℤ) := (torusExteriorCoordinates 4).toAddMonoidHom.comp (Hpull collapse 4)
-    have hDC : ρ cupDC = ![1] := cupDC_pullback hCF2
+    have hDC : ρ cupDC = ![1] := cupDC_pullback
     have hρ : ∀ z : Fin 1 → ℤ, ρ (z 0 • cupDC) = z := by
       intro z
       rw [map_zsmul, hDC]

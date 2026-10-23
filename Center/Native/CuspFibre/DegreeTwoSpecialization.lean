@@ -11,9 +11,10 @@ import Center.Native.CuspFibre.LowDegrees
 import Lib.LinearAlgebra.FreeModule.SplitSurjection
 
 /-!
-# The degree-two pullback along the collapse, conditional on the collapse formula
+# The degree-two pullback along the collapse
 
-Assume the collapse formula `CF2`. Natural evaluation identifies the pullback `c^*` in degree two
+We use the collapse formula `CF2` (`collapseMatrix_formula`).
+Natural evaluation identifies the pullback `c^*` in degree two
 with the transpose of the collapse matrix: a class with coordinates `(z₀, z₁, z₂, z₃)` in the dual
 basis of `(z_P, D₁, D₂, D₃)` pulls back to `(z₀, -z₂, -z₁-z₂, z₂+z₃, z₂, 0)` in the dual exterior
 coordinates of the nearby torus. Hence `c^*` is injective in degree two, with image exactly the
@@ -51,9 +52,9 @@ private theorem evaluation_collapse [ModelHypotheses] (a : Hco W 2) (z : H F 2) 
 /-- The degree-two cohomology coordinates of the central fibre, as a vector of `ℤ⁴`. -/
 private def coords4 [ModelHypotheses] (a : Hco W 2) : Fin 4 → ℤ := fibreCohomologyCoordinates 2 a
 
-/-- Under the collapse formula the `i`-th exterior coordinate of `c^*a` is the dot product of the
+/-- By the collapse formula the `i`-th exterior coordinate of `c^*a` is the dot product of the
 coordinates of `a` with the `i`-th column of the collapse matrix. -/
-private theorem collapse_pullback_coordinate [ModelHypotheses] (hCF2 : CollapseFormula)
+private theorem collapse_pullback_coordinate [ModelHypotheses]
     (a : Hco W 2) (i : Fin 6) :
     torusExteriorCoordinates 2 (Hpull collapse 2 a) i =
       coords4 a ⬝ᵥ collapseMatrix (Pi.single i 1) := by
@@ -64,33 +65,33 @@ private theorem collapse_pullback_coordinate [ModelHypotheses] (hCF2 : CollapseF
         PeriodTorusHigherHomology.coordinateTorusH2Coordinates
           (PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm (Pi.single i 1)) :=
     torusExteriorCoordinates_evaluation 1 _ _
-  rw [evaluation_collapse, fibreCohomologyCoordinates_evaluation, hCF2,
+  rw [evaluation_collapse, fibreCohomologyCoordinates_evaluation, collapseMatrix_formula,
     LinearEquiv.apply_symm_apply, dotProduct_single, mul_one] at h1
   exact h1.symm
 
 /-- The pullback formula with the coordinates written out. -/
-private theorem pullback_formula [ModelHypotheses] (hCF2 : CollapseFormula) (a : Hco W 2) :
+private theorem pullback_formula [ModelHypotheses] (a : Hco W 2) :
     torusExteriorCoordinates 2 (Hpull collapse 2 a) =
       ![coords4 a 0, -coords4 a 2,
         -coords4 a 1 - coords4 a 2,
         coords4 a 2 + coords4 a 3,
         coords4 a 2, 0] := by
   funext i
-  rw [collapse_pullback_coordinate hCF2]
+  rw [collapse_pullback_coordinate]
   generalize coords4 a = z
   fin_cases i <;> simp [collapseMatrix, dotProduct, Fin.sum_univ_four, Pi.single_apply, Fin.ext_iff]
   all_goals ring
 
-/-- Under the collapse formula the pullback of a class with coordinates `z` is
+/-- By the collapse formula the pullback of a class with coordinates `z` is
 `(z₀, -z₂, -z₁-z₂, z₂+z₃, z₂, 0)`. -/
-theorem collapse_pullback_two [ModelHypotheses] (hCF2 : CollapseFormula) (a : Hco W 2) :
+theorem collapse_pullback_two [ModelHypotheses] (a : Hco W 2) :
     torusExteriorCoordinates 2 (Hpull collapse 2 a)=
       let z : Fin 4 → ℤ := fibreCohomologyCoordinates 2 a
       ![z 0,-z 2,-z 1-z 2,z 2+z 3,z 2,0] :=
-  pullback_formula hCF2 a
+  pullback_formula a
 
 /-- The pullback of the class with coordinates `(x₀, x₁-x₂, x₄, x₃-x₄)` is the invariant `x`. -/
-private theorem pullback_inverse [ModelHypotheses] (hCF2 : CollapseFormula) (x : Invariants 2) :
+private theorem pullback_inverse [ModelHypotheses] (x : Invariants 2) :
     torusExteriorCoordinates 2 (Hpull collapse 2 ((fibreCohomologyCoordinates 2).symm
       ![x.val 0,x.val 1-x.val 2,x.val 4,x.val 3-x.val 4]))=x.val := by
   obtain ⟨h5, h4⟩ := (invariant_degree_two x.val).mp x.2
@@ -98,18 +99,18 @@ private theorem pullback_inverse [ModelHypotheses] (hCF2 : CollapseFormula) (x :
       ![x.val 0,x.val 1-x.val 2,x.val 4,x.val 3-x.val 4]) =
       ![x.val 0,x.val 1-x.val 2,x.val 4,x.val 3-x.val 4] :=
     AddEquiv.apply_symm_apply _ _
-  rw [pullback_formula hCF2, hv]
+  rw [pullback_formula, hv]
   funext i
   fin_cases i <;> simp [h5, h4]
 
-/-- Under the collapse formula the pullback is injective in degree two and onto the monodromy
+/-- By the collapse formula the pullback is injective in degree two and onto the monodromy
 invariants. -/
-theorem collapse_pullback_two_range [ModelHypotheses] (hCF2 : CollapseFormula) :
+theorem collapse_pullback_two_range [ModelHypotheses] :
     Function.Injective (Hpull collapse 2) ∧
     (∀ x : Invariants 2, ∃ a : Hco W 2, torusExteriorCoordinates 2 (Hpull collapse 2 a)=x.val) := by
-  refine ⟨fun a b hab => ?_, fun x => ⟨_, pullback_inverse hCF2 x⟩⟩
+  refine ⟨fun a b hab => ?_, fun x => ⟨_, pullback_inverse x⟩⟩
   have h := congrArg (torusExteriorCoordinates 2) hab
-  rw [pullback_formula hCF2, pullback_formula hCF2] at h
+  rw [pullback_formula, pullback_formula] at h
   apply (fibreCohomologyCoordinates 2).injective
   have h0 := congrFun h 0
   have h1 := congrFun h 2
@@ -126,29 +127,29 @@ theorem collapse_pullback_two_range [ModelHypotheses] (hCF2 : CollapseFormula) :
   · show coords4 a 3 = coords4 b 3
     linarith
 
-/-- Under the collapse formula the pullback of the class with coordinates
+/-- By the collapse formula the pullback of the class with coordinates
 `(x₀, x₁-x₂, x₄, x₃-x₄)` is the invariant `x`. -/
-theorem collapse_pullback_two_inverse [ModelHypotheses] (hCF2 : CollapseFormula) (x : Invariants 2) :
+theorem collapse_pullback_two_inverse [ModelHypotheses] (x : Invariants 2) :
     torusExteriorCoordinates 2 (Hpull collapse 2 ((fibreCohomologyCoordinates 2).symm
       ![x.val 0,x.val 1-x.val 2,x.val 4,x.val 3-x.val 4]))=x.val :=
-  pullback_inverse hCF2 x
+  pullback_inverse x
 
-/-- Under the collapse formula the class `C` pulls back to `u∧w`. -/
-theorem degreeTwoClassC_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the class `C` pulls back to `u∧w`. -/
+theorem degreeTwoClassC_pullback [ModelHypotheses] :
     torusExteriorCoordinates 2 (Hpull collapse 2 degreeTwoClassC)=![0,0,0,1,0,0] := by
   have hv : coords4 degreeTwoClassC = ![0,0,0,1] :=
     AddEquiv.apply_symm_apply _ _
-  rw [pullback_formula hCF2, hv]
+  rw [pullback_formula, hv]
   funext i
   fin_cases i <;> simp
 
-/-- Under the collapse formula the class `D` pulls back to `g∧d`. -/
-theorem degreeTwoClassD_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the class `D` pulls back to `g∧d`. -/
+theorem degreeTwoClassD_pullback [ModelHypotheses] :
     torusExteriorCoordinates 2 (Hpull collapse 2 degreeTwoClassD)=![0,0,1,0,0,0] := by
   have hv : coords4 degreeTwoClassD = -![0,1,0,0] := by
     rw [coords4, degreeTwoClassD, map_neg]
     exact congrArg Neg.neg (AddEquiv.apply_symm_apply _ _)
-  rw [pullback_formula hCF2, hv]
+  rw [pullback_formula, hv]
   funext i
   fin_cases i <;> simp
 

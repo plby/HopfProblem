@@ -849,6 +849,13 @@ import Lib.Topology.MappingTorus.Cohomology
 import Lib.Topology.MappingTorus.UnrollingCohomology
 import Lib.Topology.MappingTorus.RestrictionCohomology
 import Lib.Topology.MappingTorus.ImageCohomology
+import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
+import Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
+import Lib.AlgebraicTopology.SingularHomology.GraphCylinder
+import Lib.AlgebraicTopology.SingularHomology.OrientedPolygon
+import Lib.Topology.Homotopy.UnitIntervalContractible
+import Lib.Geometry.Toric.A2.MixedCycleCoordinates
+import Lib.Geometry.Toric.A2.PlanarHexagon
 
 /-!
 # Reusable V10 Section 6 library

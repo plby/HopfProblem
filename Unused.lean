@@ -10,6 +10,14 @@ import Unused.Geometry.Complex.PeriodFamily
 import Unused.Geometry.Complex.Examples.Shear
 import Unused.Geometry.Complex.Surface.RotationChart
 import Unused.Geometry.Complex.Surface.Quotient
+import Unused.AlgebraicTopology.SingularCochains.RelativeCup
+import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
+import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
+import Unused.Center.Native.CuspFibre.CollapseEdges
+import Unused.Center.Native.CuspFibre.CollapsePeriods
+import Unused.Center.Native.CuspFibre.CollapseSeparation
+import Unused.Center.Native.CuspFibre.IntegralSpecialization
+import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 
 /-!
@@ -22,12 +30,30 @@ environment diff of the move shows module moves only.  The tree is neither for M
 anything else; it just exists.
 
 Rules: a module of `Unused` may import `Lib` (also with `import all` of a `Lib` module, to reach
-the private helpers of the declarations it received); nothing imports `Unused` — not `Lib`, not
+the private helpers of the declarations it received) and, for declarations moved out of `Center`,
+the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 `Hopf`, not a root file.  It is not a default target; the check chain builds it explicitly with
 `lake build Unused`.
 
 ## Modules
 
+* `Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`: the dead lemmas of
+  `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder`, and its declarations deleted
+  after the CF2 packet, restored (receipt
+  `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
+* `Unused.AlgebraicTopology.SingularCochains.RelativeCup`: a deleted duplicate instance of
+  `Lib.AlgebraicTopology.SingularCochains.RelativeCup`, restored (receipt
+  `Center/reports/native/CF2-STAGE6.md`, "Integration review fixes").
+* `Unused.AlgebraicTopology.SingularHomology.OrientedPolygon`: a deleted duplicate instance of
+  `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, restored (same receipt).
+* `Unused.Center.Native.CuspFibre.CollapseEdges`, `Unused.Center.Native.CuspFibre.CollapsePeriods`,
+  `Unused.Center.Native.CuspFibre.CollapseSeparation`: deleted helpers of the CF2 collapse files,
+  restored (same receipt).
+* `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
+  that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
+  CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
+* `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
+  (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one

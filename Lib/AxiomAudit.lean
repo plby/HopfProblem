@@ -11890,6 +11890,130 @@ is an evidence command rather than library content.
 #check @MappingTorusCohomology.unrolling_injective
 #print axioms MappingTorusCohomology.unrolling_injective
 
+/-! ## `Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected` -/
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv_apply
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_apply
+#check @RelativeSingularHomology.absoluteRelativeTwoEquiv_natural
+#print axioms RelativeSingularHomology.absoluteRelativeTwoEquiv_natural
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder` -/
+#check @SingularHomology.ProjectiveLineCylinder.Line
+#print axioms SingularHomology.ProjectiveLineCylinder.Line
+#check @SingularHomology.ProjectiveLineCylinder.lineTopology
+#print axioms SingularHomology.ProjectiveLineCylinder.lineTopology
+#check @SingularHomology.ProjectiveLineCylinder.Circle
+#print axioms SingularHomology.ProjectiveLineCylinder.Circle
+#check @SingularHomology.ProjectiveLineCylinder.zeroPole
+#print axioms SingularHomology.ProjectiveLineCylinder.zeroPole
+#check @SingularHomology.ProjectiveLineCylinder.infinityPole
+#print axioms SingularHomology.ProjectiveLineCylinder.infinityPole
+#check @SingularHomology.ProjectiveLineCylinder.poles
+#print axioms SingularHomology.ProjectiveLineCylinder.poles
+#check @SingularHomology.ProjectiveLineCylinder.cylinderBoundary
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderBoundary
+#check @SingularHomology.ProjectiveLineCylinder.polarVector
+#print axioms SingularHomology.ProjectiveLineCylinder.polarVector
+#check @SingularHomology.ProjectiveLineCylinder.polarVector_ne_zero
+#print axioms SingularHomology.ProjectiveLineCylinder.polarVector_ne_zero
+#check @SingularHomology.ProjectiveLineCylinder.polarMap
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_boundary
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_boundary
+#check @SingularHomology.ProjectiveLineCylinder.squareVector
+#print axioms SingularHomology.ProjectiveLineCylinder.squareVector
+#check @SingularHomology.ProjectiveLineCylinder.squareVector_ne_zero
+#print axioms SingularHomology.ProjectiveLineCylinder.squareVector_ne_zero
+#check @SingularHomology.ProjectiveLineCylinder.squareMap
+#print axioms SingularHomology.ProjectiveLineCylinder.squareMap
+#check @SingularHomology.ProjectiveLineCylinder.squareMap_cycle
+#print axioms SingularHomology.ProjectiveLineCylinder.squareMap_cycle
+#check @SingularHomology.ProjectiveLineCylinder.positiveClass
+#print axioms SingularHomology.ProjectiveLineCylinder.positiveClass
+#check @SingularHomology.ProjectiveLineCylinder.intervalPath
+#print axioms SingularHomology.ProjectiveLineCylinder.intervalPath
+#check @SingularHomology.ProjectiveLineCylinder.cylinderChain
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderChain
+#check @SingularHomology.ProjectiveLineCylinder.cylinderChain_relative_cycle
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderChain_relative_cycle
+#check @SingularHomology.ProjectiveLineCylinder.cylinderClass
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderClass
+#check @SingularHomology.ProjectiveLineCylinder.cylinderClass_generates
+#print axioms SingularHomology.ProjectiveLineCylinder.cylinderClass_generates
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_degree
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_degree
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter_loop
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter_loop
+#check @SingularHomology.ProjectiveLineCylinder.torusCharacter_primitive_kernel
+#print axioms SingularHomology.ProjectiveLineCylinder.torusCharacter_primitive_kernel
+#check @SingularHomology.ProjectiveLineCylinder.polarMap_one_eq_iff
+#print axioms SingularHomology.ProjectiveLineCylinder.polarMap_one_eq_iff
+#check @SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo
+#print axioms SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo
+#check @SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo_mk
+#print axioms SingularHomology.ProjectiveLineCylinder.twoPoleQuotientHomeo_mk
+#check @SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo
+#print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo
+#check @SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk
+#print axioms SingularHomology.ProjectiveLineCylinder.characterQuotientHomeo_mk
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.GraphCylinder` -/
+#check @SingularHomology.GraphCylinder.IsFiniteGraph
+#print axioms SingularHomology.GraphCylinder.IsFiniteGraph
+#check @SingularHomology.GraphCylinder.mixed_cycle
+#print axioms SingularHomology.GraphCylinder.mixed_cycle
+#check @SingularHomology.GraphCylinder.replace_base_cycle
+#print axioms SingularHomology.GraphCylinder.replace_base_cycle
+#check @SingularHomology.GraphCylinder.loop_class_of_lift
+#print axioms SingularHomology.GraphCylinder.loop_class_of_lift
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon` -/
+#check @SingularHomology.OrientedPolygon.Plane
+#print axioms SingularHomology.OrientedPolygon.Plane
+#check @SingularHomology.OrientedPolygon.translatePlane
+#print axioms SingularHomology.OrientedPolygon.translatePlane
+#check @SingularHomology.OrientedPolygon.translatePlane_punctured
+#print axioms SingularHomology.OrientedPolygon.translatePlane_punctured
+#check @SingularHomology.OrientedPolygon.planeLocalClass
+#print axioms SingularHomology.OrientedPolygon.planeLocalClass
+#check @SingularHomology.OrientedPolygon.affinePlane
+#print axioms SingularHomology.OrientedPolygon.affinePlane
+#check @SingularHomology.OrientedPolygon.affinePlane_punctured
+#print axioms SingularHomology.OrientedPolygon.affinePlane_punctured
+#check @SingularHomology.OrientedPolygon.planeLocalClass_affine
+#print axioms SingularHomology.OrientedPolygon.planeLocalClass_affine
+#check @SingularHomology.OrientedPolygon.Square
+#print axioms SingularHomology.OrientedPolygon.Square
+#check @SingularHomology.OrientedPolygon.squareBoundary
+#print axioms SingularHomology.OrientedPolygon.squareBoundary
+#check @SingularHomology.OrientedPolygon.squareChain_boundary_supported
+#print axioms SingularHomology.OrientedPolygon.squareChain_boundary_supported
+#check @SingularHomology.OrientedPolygon.positiveSquareClass
+#print axioms SingularHomology.OrientedPolygon.positiveSquareClass
+#check @SingularHomology.OrientedPolygon.polygon_relative_class
+#print axioms SingularHomology.OrientedPolygon.polygon_relative_class
+#check @SingularHomology.OrientedPolygon.squareIntoPlane
+#print axioms SingularHomology.OrientedPolygon.squareIntoPlane
+#check @SingularHomology.OrientedPolygon.square_boundary_avoids
+#print axioms SingularHomology.OrientedPolygon.square_boundary_avoids
+#check @SingularHomology.OrientedPolygon.positiveSquareClass_local
+#print axioms SingularHomology.OrientedPolygon.positiveSquareClass_local
+#check @SingularHomology.OrientedPolygon.planeTorusProjection
+#print axioms SingularHomology.OrientedPolygon.planeTorusProjection
+#check @SingularHomology.OrientedPolygon.planeTorusProjection_cover
+#print axioms SingularHomology.OrientedPolygon.planeTorusProjection_cover
+#check @SingularHomology.OrientedPolygon.torusLocalClass
+#print axioms SingularHomology.OrientedPolygon.torusLocalClass
+#check @SingularHomology.OrientedPolygon.productTorusTopClass_local
+#print axioms SingularHomology.OrientedPolygon.productTorusTopClass_local
+#check @SingularHomology.OrientedPolygon.torus_local_injective
+#print axioms SingularHomology.OrientedPolygon.torus_local_injective
+#check @SingularHomology.OrientedPolygon.polygon_quotient_class
+#print axioms SingularHomology.OrientedPolygon.polygon_quotient_class
+
 /-! ## `Lib.Topology.Homotopy.InwardPush` (S3-N02, S3-N03) -/
 
 #check @Topology.InwardPush.Corner
@@ -11978,3 +12102,117 @@ is an evidence command rather than library content.
 #print axioms SingularIntegralCohomology.coefficientPullback_cup
 #check @SingularIntegralCohomology.orderedCup_top_period
 #print axioms SingularIntegralCohomology.orderedCup_top_period
+
+/-! ## `Lib.Topology.Homotopy.UnitIntervalContractible` (CF2 review fix F5) -/
+
+#check @unitInterval.contractibleSpace
+#print axioms unitInterval.contractibleSpace
+#check @unitInterval.pi_contractibleSpace
+#print axioms unitInterval.pi_contractibleSpace
+
+/-! ## `Lib.Geometry.Toric.A2.MixedCycleCoordinates` (CF2 review fix F6) -/
+
+#check @Geometry.Toric.A2.coordinates_product11_basis
+#print axioms Geometry.Toric.A2.coordinates_product11_basis
+#check @Geometry.Toric.A2.productF_eq_addition
+#print axioms Geometry.Toric.A2.productF_eq_addition
+#check @Geometry.Toric.A2.productF_crossProduct
+#print axioms Geometry.Toric.A2.productF_crossProduct
+#check @Geometry.Toric.A2.coordinates_product11
+#print axioms Geometry.Toric.A2.coordinates_product11
+
+/-! ## `Lib.AlgebraicTopology.SingularHomology.OrientedPolygon`, moved from CF2 N12 (review fix F6) -/
+
+#check @SingularHomology.OrientedPolygon.planeHomology_two_subsingleton
+#print axioms SingularHomology.OrientedPolygon.planeHomology_two_subsingleton
+#check @SingularHomology.OrientedPolygon.planeRelativeClass_eq
+#print axioms SingularHomology.OrientedPolygon.planeRelativeClass_eq
+#check @SingularHomology.OrientedPolygon.directionFrom
+#print axioms SingularHomology.OrientedPolygon.directionFrom
+#check @SingularHomology.OrientedPolygon.radial_pairConnecting_restriction
+#print axioms SingularHomology.OrientedPolygon.radial_pairConnecting_restriction
+#check @SingularHomology.OrientedPolygon.planeRelativeClass_move
+#print axioms SingularHomology.OrientedPolygon.planeRelativeClass_move
+#check @SingularHomology.OrientedPolygon.segSimplex
+#print axioms SingularHomology.OrientedPolygon.segSimplex
+#check @SingularHomology.OrientedPolygon.fanSimplex
+#print axioms SingularHomology.OrientedPolygon.fanSimplex
+#check @SingularHomology.OrientedPolygon.simplex_one_zero
+#print axioms SingularHomology.OrientedPolygon.simplex_one_zero
+#check @SingularHomology.OrientedPolygon.fanSimplex_boundary
+#print axioms SingularHomology.OrientedPolygon.fanSimplex_boundary
+#check @SingularHomology.OrientedPolygon.inducedChain_punctured_mem
+#print axioms SingularHomology.OrientedPolygon.inducedChain_punctured_mem
+#check @SingularHomology.OrientedPolygon.torusLocal_of_lift
+#print axioms SingularHomology.OrientedPolygon.torusLocal_of_lift
+
+/-! ## `Lib.Geometry.Toric.A2.PlanarHexagon` (CF2 review fix F6) -/
+
+#check @Geometry.Toric.A2.planePoint
+#print axioms Geometry.Toric.A2.planePoint
+#check @Geometry.Toric.A2.planePoint_zero
+#print axioms Geometry.Toric.A2.planePoint_zero
+#check @Geometry.Toric.A2.planePoint_one
+#print axioms Geometry.Toric.A2.planePoint_one
+#check @Geometry.Toric.A2.planePoint_add
+#print axioms Geometry.Toric.A2.planePoint_add
+#check @Geometry.Toric.A2.planePoint_smul
+#print axioms Geometry.Toric.A2.planePoint_smul
+#check @Geometry.Toric.A2.sideStart
+#print axioms Geometry.Toric.A2.sideStart
+#check @Geometry.Toric.A2.sideEnd
+#print axioms Geometry.Toric.A2.sideEnd
+#check @Geometry.Toric.A2.sideLine_ne_zero
+#print axioms Geometry.Toric.A2.sideLine_ne_zero
+#check @Geometry.Toric.A2.sideLine
+#print axioms Geometry.Toric.A2.sideLine
+#check @Geometry.Toric.A2.ratioPath
+#print axioms Geometry.Toric.A2.ratioPath
+#check @Geometry.Toric.A2.unitSegment
+#print axioms Geometry.Toric.A2.unitSegment
+#check @Geometry.Toric.A2.sideTau
+#print axioms Geometry.Toric.A2.sideTau
+#check @Geometry.Toric.A2.sideLin
+#print axioms Geometry.Toric.A2.sideLin
+#check @Geometry.Toric.A2.inducedChain_sideLin
+#print axioms Geometry.Toric.A2.inducedChain_sideLin
+#check @Geometry.Toric.A2.sideTau_sideLin_class
+#print axioms Geometry.Toric.A2.sideTau_sideLin_class
+#check @Geometry.Toric.A2.fanTriangle
+#print axioms Geometry.Toric.A2.fanTriangle
+#check @Geometry.Toric.A2.hexagonFan
+#print axioms Geometry.Toric.A2.hexagonFan
+#check @Geometry.Toric.A2.hexagonFan_boundary
+#print axioms Geometry.Toric.A2.hexagonFan_boundary
+#check @Geometry.Toric.A2.hexagonFan_boundary_eq
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_eq
+#check @Geometry.Toric.A2.hexagonFan_boundary_mem
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_mem
+#check @Geometry.Toric.A2.segSimplex_apply
+#print axioms Geometry.Toric.A2.segSimplex_apply
+#check @Geometry.Toric.A2.hexagonBoundary
+#print axioms Geometry.Toric.A2.hexagonBoundary
+#check @Geometry.Toric.A2.hexagonFan_boundary_hexagonBoundary
+#print axioms Geometry.Toric.A2.hexagonFan_boundary_hexagonBoundary
+#check @Geometry.Toric.A2.shrinkPath
+#print axioms Geometry.Toric.A2.shrinkPath
+#check @Geometry.Toric.A2.shrinkPath_avoids
+#print axioms Geometry.Toric.A2.shrinkPath_avoids
+#check @Geometry.Toric.A2.fanTriangle_avoids
+#print axioms Geometry.Toric.A2.fanTriangle_avoids
+#check @Geometry.Toric.A2.fanTriangle_three
+#print axioms Geometry.Toric.A2.fanTriangle_three
+#check @Geometry.Toric.A2.hexagonFan_local_shearPoint
+#print axioms Geometry.Toric.A2.hexagonFan_local_shearPoint
+#check @Geometry.Toric.A2.hexagonFan_local
+#print axioms Geometry.Toric.A2.hexagonFan_local
+#check @Geometry.Toric.A2.baseLinear
+#print axioms Geometry.Toric.A2.baseLinear
+#check @Geometry.Toric.A2.baseLinear_apply_zero
+#print axioms Geometry.Toric.A2.baseLinear_apply_zero
+#check @Geometry.Toric.A2.baseLinear_apply_one
+#print axioms Geometry.Toric.A2.baseLinear_apply_one
+#check @Geometry.Toric.A2.baseLinear_det
+#print axioms Geometry.Toric.A2.baseLinear_det
+#check @Geometry.Toric.A2.onSide_ne_zero
+#print axioms Geometry.Toric.A2.onSide_ne_zero

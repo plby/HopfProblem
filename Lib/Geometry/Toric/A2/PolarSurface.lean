@@ -1241,4 +1241,83 @@ theorem hexagon_boundary_disc [ModelHypotheses] :
   rw [Homeomorph.trans_apply, norm_hexagonDiscHomeo, hexagonHomeo_apply]
   exact mem_boundaryHex_iff_hexGauge h
 
+/-! ### The sides `[t : 1 - t]` of the positive hexagon -/
+
+/-- The point `[t : 1 - t]` of the projective line. -/
+def sidePoint (t : unitInterval) : CP 1 :=
+  Projectivization.mk ℂ ![((t : ℝ) : ℂ), ((1 - (t : ℝ) : ℝ) : ℂ)] (by
+    intro h
+    have h0 := congrFun h 0
+    have h1 := congrFun h 1
+    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply, Complex.ofReal_eq_zero]
+      at h0 h1
+    linarith)
+
+/-- The squared-modulus ratio of `[t : 1 - t]`. -/
+theorem lineRatio_sidePoint (t : unitInterval) :
+    lineRatio (sidePoint t) = (t:ℝ)^2 / ((t:ℝ)^2 + (1-(t:ℝ))^2) :=
+  lineRatio_real t.2.1 (by linarith [t.2.2]) _
+
+theorem torusAct_curveNorthPt (k : Fin 3) (z : ℂ) (y : Tf) :
+    torusAct y (curveNorthPt (Fin.castAdd 3 k) z).1 =
+      (curveNorthPt (Fin.castAdd 3 k) (z * torusPhase y (boundaryCharacter (Fin.castAdd 3 k)))).1 := by
+  simp only [curveNorthPt, facePoint_val, torusAct_chart]
+  congr 1
+  funext j
+  fin_cases k <;> fin_cases j <;>
+    simp [chartCone, chartPos, curveNorth, curveNorthPos, dualChar, boundaryCharacter, torusPhase,
+      Fin.insertNth_apply_same, insertNth_two_eq, cons_zero_two]
+
+theorem torusAct_curveSouthPt_zero (k : Fin 6) (y : Tf) :
+    torusAct y (curveSouthPt k 0).1 = (curveSouthPt k 0).1 := by
+  simp only [curveSouthPt, facePoint_val, torusAct_chart]
+  congr 1
+  funext j
+  have : (Fin.insertNth (chartPos (curveSouth k)) (0 : ℂ)
+      (fun j => if j = curveSouthPos k then (0 : ℂ) else 0) : C3) j = 0 := by
+    have h0 : (fun j => if j = curveSouthPos k then (0 : ℂ) else 0) = 0 := by
+      funext i; split_ifs <;> rfl
+    rw [h0]
+    refine Fin.succAboveCases (chartPos (curveSouth k)) ?_ (fun i => ?_) j
+    · simp
+    · simp
+  rw [this, zero_mul]
+
+/-- The reparametrization `τ(t) = t² / (t² + (1 - t)²)` of the sides. -/
+def sideRatio (t : unitInterval) : ℝ := (t:ℝ)^2 / ((t:ℝ)^2 + (1-(t:ℝ))^2)
+
+theorem sideRatio_denom_pos (t : unitInterval) : 0 < (t:ℝ)^2 + (1-(t:ℝ))^2 := by
+  rcases eq_or_lt_of_le t.2.1 with h | h
+  · rw [← h]; norm_num
+  · positivity
+
+theorem sideRatio_nonneg (t : unitInterval) : 0 ≤ sideRatio t :=
+  div_nonneg (sq_nonneg _) (sideRatio_denom_pos t).le
+
+theorem sideRatio_le_one (t : unitInterval) : sideRatio t ≤ 1 := by
+  rw [sideRatio, div_le_one (sideRatio_denom_pos t)]
+  nlinarith [sq_nonneg (1 - (t:ℝ))]
+
+theorem sideRatio_pos (t : unitInterval) (h0 : t ≠ 0) : 0 < sideRatio t := by
+  have : (0 : ℝ) < t := lt_of_le_of_ne t.2.1 (fun h => h0 (Subtype.ext h.symm))
+  exact div_pos (by positivity) (sideRatio_denom_pos t)
+
+theorem sideRatio_lt_one (t : unitInterval) (h1 : t ≠ 1) : sideRatio t < 1 := by
+  have : (t : ℝ) < 1 := lt_of_le_of_ne t.2.2 (fun h => h1 (Subtype.ext h))
+  rw [sideRatio, div_lt_one (sideRatio_denom_pos t)]
+  nlinarith
+
+theorem sideRatio_injective : Function.Injective sideRatio := by
+  intro s t h
+  have hs := sideRatio_denom_pos s
+  have ht := sideRatio_denom_pos t
+  unfold sideRatio at h
+  rw [div_eq_div_iff hs.ne' ht.ne'] at h
+  have h2 : ((s:ℝ) * (1 - t))^2 = ((t:ℝ) * (1 - s))^2 := by nlinarith
+  have hs1 : 0 ≤ (s:ℝ) * (1 - t) := mul_nonneg s.2.1 (by linarith [t.2.2])
+  have ht1 : 0 ≤ (t:ℝ) * (1 - s) := mul_nonneg t.2.1 (by linarith [s.2.2])
+  have := (sq_eq_sq₀ hs1 ht1).mp h2
+  apply Subtype.ext
+  linarith
+
 end Geometry.Toric.A2

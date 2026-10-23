@@ -17,7 +17,8 @@ import Lib.Geometry.Toric.A2.HomologySurjectivity
 /-!
 # Homology sections of the collapse represented by coordinate subtori
 
-Assume the collapse formula `CF2`. Let `q₁ = g∧u∧w`, `q₂ = g∧u∧d` in `H₃(F)` and `q₄` the top
+We use the collapse formula `CF2` (`collapseMatrix_formula`).
+Let `q₁ = g∧u∧w`, `q₂ = g∧u∧d` in `H₃(F)` and `q₄` the top
 class of `F`, and `α₁ = aC`, `α₂ = -bD`, `α₄ = DC`. The pullbacks along the collapse pair with the
 `qⱼ` by the Kronecker delta, so evaluation on the `αᵢ` gives the homology sections
 `σ₃(x) = ⟨aC, x⟩ q₁ - ⟨bD, x⟩ q₂` and `σ₄(x) = ⟨DC, x⟩ q₄` of the collapse, and the images of the
@@ -113,11 +114,11 @@ private theorem pairing_value_three_neg [ModelHypotheses] (y : Hco W 3) (v : Fin
   rw [map_neg, map_neg]
   exact congrArg Neg.neg (pairing_value_three y v)
 
-private theorem pairing_three [ModelHypotheses] (hCF2 : CollapseFormula) (i j : Fin 2) :
+private theorem pairing_three [ModelHypotheses] (i j : Fin 2) :
     evaluation (TopCat.of F) 3 (pullback (TopCat.ofHom collapse) 3 (testThree i)) (cyclesThree j) =
       if i = j then 1 else 0 := by
-  have hA := cupAC_pullback hCF2
-  have hB := cupBD_pullback hCF2
+  have hA := cupAC_pullback
+  have hB := cupBD_pullback
   fin_cases i <;> fin_cases j
   · show evaluation (TopCat.of F) 3 (pullback (TopCat.ofHom collapse) 3
       (coefficientNormalization (TopCat.of W) 3 cupAC))
@@ -144,13 +145,13 @@ private def testFour [ModelHypotheses] : Fin 1 → Coh (TopCat.of W) 4 :=
 private def cyclesFour : Fin 1 → Hom (TopCat.of F) 4 :=
   ![PeriodTorusHigherHomology.productTorusTopClass 4]
 
-private theorem pairing_four [ModelHypotheses] (hCF2 : CollapseFormula) (i j : Fin 1) :
+private theorem pairing_four [ModelHypotheses] (i j : Fin 1) :
     evaluation (TopCat.of F) 4 (pullback (TopCat.ofHom collapse) 4 (testFour i)) (cyclesFour j) =
       if i = j then 1 else 0 := by
   fin_cases i; fin_cases j
   show evaluation (TopCat.of F) 4 (pullback (TopCat.ofHom collapse) 4
     (coefficientNormalization (TopCat.of W) 4 cupDC)) (PeriodTorusHigherHomology.productTorusTopClass 4) = 1
-  rw [pullback_normalization, evaluation_four, cupDC_pullback hCF2]
+  rw [pullback_normalization, evaluation_four, cupDC_pullback]
   have h4 : torusHomologyExteriorCoordinates 4 (PeriodTorusHigherHomology.productTorusTopClass 4) = ![1] :=
     torusHomologyExteriorCoordinates_four
   rw [h4]
@@ -178,13 +179,13 @@ private theorem rank_four [ModelHypotheses] :
     (fibreHomologyCoordinates 4).finrank_eq.trans (Module.finrank_fin_fun ℤ)⟩
 
 /-- The unit-pairing data in degree three. -/
-private theorem section_three [ModelHypotheses] (hCF2 : CollapseFormula) :
+private theorem section_three [ModelHypotheses] :
     ∃ (b : Module.Basis (Fin 2) ℤ (Hom (TopCat.of W) 3)),
       (Hmap collapse 3).comp cupHomologySectionThree = LinearMap.id ∧
       (∀ i, b i = pushforward (TopCat.ofHom collapse) 3 (cyclesThree i)) := by
   obtain ⟨h1, h2, hrank⟩ := rank_three
   obtain ⟨σ, b, hσ, hpush, hb⟩ := unit_pairing_section (TopCat.ofHom collapse) 3 2 hrank
-    testThree cyclesThree (pairing_three hCF2)
+    testThree cyclesThree (pairing_three)
   refine ⟨b, ?_, hb⟩
   have heq : cupHomologySectionThree = σ := by
     apply LinearMap.ext
@@ -204,13 +205,13 @@ private theorem section_three [ModelHypotheses] (hCF2 : CollapseFormula) :
   exact hpush
 
 /-- The unit-pairing data in degree four. -/
-private theorem section_four [ModelHypotheses] (hCF2 : CollapseFormula) :
+private theorem section_four [ModelHypotheses] :
     ∃ (b : Module.Basis (Fin 1) ℤ (Hom (TopCat.of W) 4)),
       (Hmap collapse 4).comp cupHomologySectionFour = LinearMap.id ∧
       (∀ i, b i = pushforward (TopCat.ofHom collapse) 4 (cyclesFour i)) := by
   obtain ⟨h1, h2, hrank⟩ := rank_four
   obtain ⟨σ, b, hσ, hpush, hb⟩ := unit_pairing_section (TopCat.ofHom collapse) 4 1 hrank
-    testFour cyclesFour (pairing_four hCF2)
+    testFour cyclesFour (pairing_four)
   refine ⟨b, ?_, hb⟩
   have heq : cupHomologySectionFour = σ := by
     apply LinearMap.ext
@@ -225,22 +226,22 @@ private theorem section_four [ModelHypotheses] (hCF2 : CollapseFormula) :
   rw [heq]
   exact hpush
 
-/-- Under the collapse formula the degree-three section is a right inverse of the collapse. -/
-theorem cupHomologySectionThree_rightInverse [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the degree-three section is a right inverse of the collapse. -/
+theorem cupHomologySectionThree_rightInverse [ModelHypotheses] :
     (Hmap collapse 3).comp cupHomologySectionThree=LinearMap.id :=
-  (section_three hCF2).choose_spec.1
+  (section_three).choose_spec.1
 
-/-- Under the collapse formula the degree-four section is a right inverse of the collapse. -/
-theorem cupHomologySectionFour_rightInverse [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the degree-four section is a right inverse of the collapse. -/
+theorem cupHomologySectionFour_rightInverse [ModelHypotheses] :
     (Hmap collapse 4).comp cupHomologySectionFour=LinearMap.id :=
-  (section_four hCF2).choose_spec.1
+  (section_four).choose_spec.1
 
-/-- Under the collapse formula the images of `g∧u∧w` and `g∧u∧d` form a basis of `H₃(W)`. -/
-theorem cupHomologyThree_basis [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the images of `g∧u∧w` and `g∧u∧d` form a basis of `H₃(W)`. -/
+theorem cupHomologyThree_basis [ModelHypotheses] :
     Function.Bijective (fun z : Fin 2 → ℤ => Hmap collapse 3
       (z 0 • PeriodTorusHigherHomology.coordinateTorusH3Coordinates.symm ![1,0,0,0] +
        z 1 • PeriodTorusHigherHomology.coordinateTorusH3Coordinates.symm ![0,1,0,0])) := by
-  obtain ⟨b, -, hb⟩ := section_three hCF2
+  obtain ⟨b, -, hb⟩ := section_three
   have hfun : (fun z : Fin 2 → ℤ => Hmap collapse 3
       (z 0 • PeriodTorusHigherHomology.coordinateTorusH3Coordinates.symm ![1,0,0,0] +
        z 1 • PeriodTorusHigherHomology.coordinateTorusH3Coordinates.symm ![0,1,0,0])) =
@@ -251,10 +252,10 @@ theorem cupHomologyThree_basis [ModelHypotheses] (hCF2 : CollapseFormula) :
   rw [hfun]
   exact b.equivFun.symm.bijective
 
-/-- Under the collapse formula the image of the top class is a basis of `H₄(W)`. -/
-theorem cupHomologyFour_basis [ModelHypotheses] (hCF2 : CollapseFormula) :
+/-- By the collapse formula the image of the top class is a basis of `H₄(W)`. -/
+theorem cupHomologyFour_basis [ModelHypotheses] :
     Function.Bijective (fun z : ℤ => Hmap collapse 4 (z • PeriodTorusHigherHomology.productTorusTopClass 4)) := by
-  obtain ⟨b, -, hb⟩ := section_four hCF2
+  obtain ⟨b, -, hb⟩ := section_four
   have hfun : (fun z : ℤ => Hmap collapse 4 (z • PeriodTorusHigherHomology.productTorusTopClass 4)) =
       b.equivFun.symm ∘ (Equiv.funUnique (Fin 1) ℤ).symm := by
     funext z
@@ -302,8 +303,8 @@ theorem cupCollapseHomologySection_three [ModelHypotheses] : cupCollapseHomology
 theorem cupCollapseHomologySection_four [ModelHypotheses] : cupCollapseHomologySection 4=cupHomologySectionFour :=
   rfl
 
-/-- Under the collapse formula the section is a right inverse of the collapse in every degree. -/
-theorem cupCollapseHomologySection_rightInverse [ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) :
+/-- By the collapse formula the section is a right inverse of the collapse in every degree. -/
+theorem cupCollapseHomologySection_rightInverse [ModelHypotheses] (b : Fin 5) :
     (Hmap collapse b.val).comp (cupCollapseHomologySection b)=LinearMap.id := by
   fin_cases b
   · apply LinearMap.ext
@@ -318,9 +319,9 @@ theorem cupCollapseHomologySection_rightInverse [ModelHypotheses] (hCF2 : Collap
     show fibreHomologyCoordinates 2 (Hmap collapse 2
       (PeriodTorusHigherHomology.coordinateTorusH2Coordinates.symm
         (collapseSection (fibreHomologyCoordinates 2 x)))) = fibreHomologyCoordinates 2 x
-    rw [hCF2, LinearEquiv.apply_symm_apply]
+    rw [collapseMatrix_formula, LinearEquiv.apply_symm_apply]
     exact LinearMap.congr_fun collapseMatrix_section (fibreHomologyCoordinates 2 x)
-  · exact cupHomologySectionThree_rightInverse hCF2
-  · exact cupHomologySectionFour_rightInverse hCF2
+  · exact cupHomologySectionThree_rightInverse
+  · exact cupHomologySectionFour_rightInverse
 
 end Geometry.Toric.A2

@@ -14,23 +14,32 @@ import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.InwardSpecialization
 import Center.Native.CuspFibre.LowDegrees
 import Lib.Topology.MappingTorus.RestrictionCohomology
+import Lib.Geometry.Toric.A2.CentralHomology
+import Lib.Geometry.Toric.A2.CollapseMatrix
+import Lib.LinearAlgebra.ExteriorPower.RankFourShear
 
 /-!
-# The integral specialization, conditional on the collapse formula
+# The integral specialization
 
 The exterior coordinates of the integral cohomology of the nearby torus are compatible with the
-cohomological monodromy `T₀ = (M₀⁻¹)ᵗ`, and in degree zero they are the value at the origin.
-Assuming the collapse formula `CF2`, the pullback along the collapse is an isomorphism of the
-cohomology of the central fibre onto the monodromy invariants in every degree `0 ≤ b ≤ 4`; it
-equals the specialization `j_r^* R_ε^*`. Transport along the native identification of the central
-fibres gives the same statements for the native central fibre and its collapse, together with the
-native degree-two collapse data.
+cohomological monodromy `T₀ = (M₀⁻¹)ᵗ`, and in degree zero they are the value at the origin. By
+the collapse formula `CF2`, the pullback along the collapse is an isomorphism of the cohomology of
+the central fibre onto the monodromy invariants in every degree `0 ≤ b ≤ 4`; it equals the
+specialization `j_r^* R_ε^*`. Transport along the native identification of the central fibres
+gives the same statements for the native central fibre and its collapse.
+
+The last section gives the native degree-two collapse: the native collapse is the model collapse
+followed by the identification `J` of the central fibres, and its homology coordinates are the
+model coordinates transported along `J`. By functoriality the collapse matrix formula holds in the
+native fibre without a change of basis; the first homology of the native fibre is free.
 -/
 
 noncomputable section
 set_option autoImplicit false
 open Set Topology CategoryTheory CategoryTheory.Limits
 open scoped BigOperators Matrix ContinuousMap
+
+/-! ## The integral specialization -/
 
 namespace Geometry.Toric.A2
 open _root_.Geometry.Toric.A2
@@ -340,37 +349,37 @@ private def specializationMap [ModelHypotheses] (b : Fin 5) : Hco W b.val →+ I
   map_zero' := Subtype.ext (by simp)
   map_add' a a' := Subtype.ext (by simp)
 
-private theorem specialization_bijective [ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) :
+private theorem specialization_bijective [ModelHypotheses] (b : Fin 5) :
     Function.Bijective (specializationMap b) := by
   have key : Function.Injective (Hpull collapse b.val) ∧
       (∀ x : Invariants b, ∃ a : Hco W b.val, torusExteriorCoordinates b (Hpull collapse b.val a)=x.val) := by
     fin_cases b
     · exact degree_zero
     · exact degree_one
-    · exact collapse_pullback_two_range hCF2
-    · exact higher_pullback_bijective hCF2 3 (Or.inl rfl)
-    · exact higher_pullback_bijective hCF2 4 (Or.inr rfl)
+    · exact collapse_pullback_two_range
+    · exact higher_pullback_bijective 3 (Or.inl rfl)
+    · exact higher_pullback_bijective 4 (Or.inr rfl)
   refine ⟨fun a a' h => key.1 ((torusExteriorCoordinates b).injective
     (congrArg Subtype.val h)), fun x => ?_⟩
   obtain ⟨a, ha⟩ := key.2 x
   exact ⟨a, Subtype.ext ha⟩
 
-/-- Under the collapse formula, the specialization isomorphism of the cohomology of the central
+/-- The specialization isomorphism of the cohomology of the central
 fibre with the monodromy invariants, in every degree. -/
-def specializationIso [ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) : Hco W b.val ≃+ Invariants b :=
-  AddEquiv.ofBijective (specializationMap b) (specialization_bijective hCF2 b)
+def specializationIso [ModelHypotheses] (b : Fin 5) : Hco W b.val ≃+ Invariants b :=
+  AddEquiv.ofBijective (specializationMap b) (specialization_bijective b)
 
 /-- The specialization isomorphism is the pullback along the collapse. -/
-theorem specializationIso_eq_pullback [ModelHypotheses] (hCF2 : CollapseFormula) (b : Fin 5) (a : Hco W b.val) :
-    (specializationIso hCF2 b a).val=torusExteriorCoordinates b (Hpull collapse b.val a) :=
+theorem specializationIso_eq_pullback [ModelHypotheses] (b : Fin 5) (a : Hco W b.val) :
+    (specializationIso b a).val=torusExteriorCoordinates b (Hpull collapse b.val a) :=
   rfl
 
 /-- In degree two the specialization is the transpose of the collapse matrix. -/
-theorem specialization_dual_matrix [ModelHypotheses] (hCF2 : CollapseFormula) (a : Hco W 2) :
-    (specializationIso hCF2 2 a).val=
+theorem specialization_dual_matrix [ModelHypotheses] (a : Hco W 2) :
+    (specializationIso 2 a).val=
       let z : Fin 4 → ℤ := fibreCohomologyCoordinates 2 a
       ![z 0,-z 2,-z 1-z 2,z 2+z 3,z 2,0] :=
-  collapse_pullback_two hCF2 a
+  collapse_pullback_two a
 
 end Geometry.Toric.A2
 
@@ -379,30 +388,6 @@ open _root_.Center.Native.CuspFibre
 
 /-- The collapse formula for the model of the native central fibre. -/
 abbrev NativeCollapseFormula : Prop := letI := nativeModelHypotheses; Geometry.Toric.A2.CollapseFormula
-
-/-- The native degree-two collapse data: the native collapse, the model homology coordinates
-transported along the native identification of the central fibres, and the collapse formula. -/
-def nativeDegreeTwoCollapse (hCF2 : NativeCollapseFormula) : DegreeTwoCollapse :=
-  letI := nativeModelHypotheses
-  { collapse := nativeCollapse
-    homologyCoordinates := (SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm.trans
-      (Geometry.Toric.A2.fibreHomologyCoordinates 2)
-    firstHomology_projective := Module.Projective.of_equiv
-      ((SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 1).symm.trans
-        (Geometry.Toric.A2.fibreHomologyCoordinates 1)).symm
-    collapse_formula := fun x => by
-      show Geometry.Toric.A2.fibreHomologyCoordinates 2
-        ((SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm
-          (SingularMayerVietoris.singularHomologyMap
-            ((nativeFibreEquiv : C(Geometry.Toric.A2.W, W)).comp Geometry.Toric.A2.collapse) 2 x)) = _
-      rw [SingularHomology.singularHomologyMap_comp, LinearMap.comp_apply,
-        ← SingularHomology.homeomorphHomologyEquiv_apply, LinearEquiv.symm_apply_apply]
-      exact hCF2 x }
-
-/-- The native degree-two collapse data use the native collapse. -/
-theorem nativeDegreeTwoCollapse_map (hCF2 : NativeCollapseFormula) :
-    (nativeDegreeTwoCollapse hCF2).collapse=nativeCollapse :=
-  rfl
 
 private theorem monodromy_eq (b : Fin 5) :
     (Geometry.Toric.A2.monodromy b : Matrix (Fin (exteriorRank b)) (Fin (exteriorRank b)) ℤ) =
@@ -429,15 +414,15 @@ private def invariantsTransfer (b : Fin 5) : Geometry.Toric.A2.Invariants b ≃+
   right_inv x := rfl
   map_add' x y := rfl
 
-/-- The native specialization isomorphism, conditional on the collapse formula. -/
-def nativeSpecialization (hCF2 : NativeCollapseFormula) (b : Fin 5) : Cohomology b.val ≃+ Invariants b :=
+/-- The native specialization isomorphism. -/
+def nativeSpecialization (b : Fin 5) : Cohomology b.val ≃+ Invariants b :=
   letI := nativeModelHypotheses
-  ((Geometry.Toric.A2.homeomorphPullbackEquiv nativeFibreEquiv b.val).trans (Geometry.Toric.A2.specializationIso hCF2 b)).trans
+  ((Geometry.Toric.A2.homeomorphPullbackEquiv nativeFibreEquiv b.val).trans (Geometry.Toric.A2.specializationIso b)).trans
     (invariantsTransfer b)
 
 /-- The native specialization is the pullback along the native collapse. -/
-theorem nativeSpecialization_pullback (hCF2 : NativeCollapseFormula) (b : Fin 5) (a : Cohomology b.val) :
-    (nativeSpecialization hCF2 b a).val=
+theorem nativeSpecialization_pullback (b : Fin 5) (a : Cohomology b.val) :
+    (nativeSpecialization b a).val=
       _root_.Geometry.Toric.A2.torusExteriorCoordinates b (_root_.Geometry.Toric.A2.Hpull nativeCollapse b.val a) := by
   have := nativeModelHypotheses
   show Geometry.Toric.A2.torusExteriorCoordinates b (Geometry.Toric.A2.Hpull Geometry.Toric.A2.collapse b.val
@@ -449,17 +434,55 @@ theorem nativeSpecialization_pullback (hCF2 : NativeCollapseFormula) (b : Fin 5)
   rw [AlgebraicTopology.SingularCochains.pullback_comp, HomologicalComplex.homologyMap_comp]
   rfl
 
-/-- The native degree-two homology coordinates are the model coordinates. -/
-theorem nativeDegreeTwoCollapse_coordinates (hCF2 : NativeCollapseFormula)
-    (a : _root_.Geometry.Toric.A2.H _root_.Geometry.Toric.A2.W 2) :
-    letI := nativeModelHypotheses
-    (nativeDegreeTwoCollapse hCF2).homologyCoordinates
-      (_root_.Geometry.Toric.A2.Hmap (nativeFibreEquiv : C(_root_.Geometry.Toric.A2.W,W)) 2 a)=
-      _root_.Geometry.Toric.A2.fibreHomologyCoordinates 2 a := by
-  have := nativeModelHypotheses
-  show Geometry.Toric.A2.fibreHomologyCoordinates 2
-    ((SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm
-      (SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2 a)) = _
-  rw [LinearEquiv.symm_apply_apply]
+end Center.Native.CuspFibre
 
+/-! ## CF2 N15 — the native degree-two collapse -/
+
+namespace Center.Native.CuspFibre
+open _root_.Center.Native.CuspFibre
+
+def nativeCollapseCoordinates : _root_.SingularMayerVietoris.SingularHomology
+    _root_.Center.Native.CuspFibre.W 2 ≃ₗ[ℤ] (Fin 4 → ℤ) :=
+  letI := nativeModelHypotheses
+  (_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm.trans
+    (_root_.Geometry.Toric.A2.fibreHomologyCoordinates 2)
+theorem nativeFirstHomology_projective : Module.Projective ℤ
+    (_root_.SingularMayerVietoris.SingularHomology _root_.Center.Native.CuspFibre.W 1) := by
+  let := nativeModelHypotheses
+  have : Module.Projective ℤ
+      (_root_.SingularMayerVietoris.SingularHomology _root_.Geometry.Toric.A2.W 1) :=
+    _root_.Geometry.Toric.A2.fibreHomology_projective 1
+  exact Module.Projective.of_equiv (_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 1)
+theorem nativeCollapse_formula (a : _root_.SingularMayerVietoris.SingularHomology (_root_.Center.Native.Torus 4) 2) :
+  nativeCollapseCoordinates (_root_.SingularMayerVietoris.singularHomologyMap nativeCollapse 2 a) =
+    collapseHomologyTwo (_root_.PeriodTorusHigherHomology.coordinateTorusH2Coordinates a) := by
+  let := nativeModelHypotheses
+  have h : _root_.SingularMayerVietoris.singularHomologyMap nativeCollapse 2 a =
+      _root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2
+        (_root_.Geometry.Toric.A2.Hmap _root_.Geometry.Toric.A2.collapse 2 a) := by
+    rw [_root_.SingularHomology.homeomorphHomologyEquiv_apply]
+    exact _root_.SingularHomology.singularHomologyMap_comp_apply _ _ 2 a
+  change _root_.Geometry.Toric.A2.fibreHomologyCoordinates 2
+    ((_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm
+      (_root_.SingularMayerVietoris.singularHomologyMap nativeCollapse 2 a)) = _
+  rw [h, LinearEquiv.symm_apply_apply]
+  exact _root_.Geometry.Toric.A2.collapseMatrix_formula a
+def nativeDegreeTwoCollapse : _root_.Center.Native.CuspFibre.DegreeTwoCollapse where
+  collapse := nativeCollapse
+  homologyCoordinates := nativeCollapseCoordinates
+  firstHomology_projective := nativeFirstHomology_projective
+  collapse_formula := nativeCollapse_formula
+theorem nativeDegreeTwoCollapse_map : nativeDegreeTwoCollapse.collapse = nativeCollapse := rfl
+theorem nativeDegreeTwoCollapse_coordinates (a : _root_.Geometry.Toric.A2.H _root_.Geometry.Toric.A2.W 2) :
+  letI := nativeModelHypotheses
+  nativeDegreeTwoCollapse.homologyCoordinates
+    (_root_.Geometry.Toric.A2.Hmap (nativeFibreEquiv : C(_root_.Geometry.Toric.A2.W,_root_.Center.Native.CuspFibre.W)) 2 a) =
+    _root_.Geometry.Toric.A2.fibreHomologyCoordinates 2 a := by
+  let := nativeModelHypotheses
+  change _root_.Geometry.Toric.A2.fibreHomologyCoordinates 2
+    ((_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2).symm
+      (_root_.SingularHomology.homeomorphHomologyEquiv nativeFibreEquiv 2 a)) = _
+  rw [LinearEquiv.symm_apply_apply]
+theorem collapseMatrix_eq_native :
+    _root_.Geometry.Toric.A2.collapseMatrix = collapseHomologyTwo := rfl
 end Center.Native.CuspFibre
