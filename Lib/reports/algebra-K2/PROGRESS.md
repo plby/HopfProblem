@@ -21,10 +21,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B07 | N07 | B07 commit (`feat(Lib): the matrix representation of a projector–exchange pair`) |
 | B08 | N08 | B08 commit (`feat(Lib): kernel and image of the matrix representation of a pair`) |
 | B09 | N09 | B09 commit (`feat(Lib): integral summands of a projector–exchange pair`) |
+| B10 | N10 | B10 commit (`feat(Lib): the rank-two integral exchange basis`) |
 
 ## Next
 
-B10 (N10): `exchangeBasis` and its four theorems, appended to `Lib/Algebra/ProjectorExchange/Integral.lean`.
+B11 (N11): create `Lib/Algebra/ProjectorExchange/Triangle.lean` (NEWMOD=1).
 
 ## Blocked / returns
 

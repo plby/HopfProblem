@@ -335,3 +335,14 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
 - note: the signature instance on the range of `P` and on `E ⧸ L` is the canonical ℤ-module of an additive group (`AddCommGroup.toIntModule`, `ZSMul.toSMul`); the proofs bridge to the submodule/quotient instances by `convert` with `Subsingleton (Module ℤ _)`
+
+### B10 (N10) — `Lib/Algebra/ProjectorExchange/Integral.lean`
+
+- commit: B10 commit (`feat(Lib): the rank-two integral exchange basis`)
+- outputs (5): `exchangeBasis`, `exchangeBasis_apply`, `exchangeBasis_matrices`, `exists_range_basis`, `exchangeBasis_eq_or_neg`
+- helpers (public, mathematics-only Lean details): `submoduleBasis`, `submoduleBasis_apply`, `exchangeBasisOf`, `exchangeBasisOf_apply`, `exchangeBasis_action`, `span_basis_eq_range`, `basis_fin_one_eq_or_neg`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Integral` — exit 0, `Build completed successfully (1878 jobs).`
+- signatures: ledger §2 records of N10 matched (whitespace normalised)
+- axioms (outputs and helpers): 12 names; 0 none, 12 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
+- note: a basis of the range of `P` in the signatures is for the canonical ℤ-module of the additive group; `submoduleBasis` re-reads it for the submodule structure before the exchange isomorphism is applied

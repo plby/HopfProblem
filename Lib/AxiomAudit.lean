@@ -12390,3 +12390,27 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.summand_free_finite_primitive
 #check @ProjectorExchange.finrank_eq_two_mul_finrank_range
 #print axioms ProjectorExchange.finrank_eq_two_mul_finrank_range
+#check @ProjectorExchange.exchangeBasis
+#print axioms ProjectorExchange.exchangeBasis
+#check @ProjectorExchange.exchangeBasis_apply
+#print axioms ProjectorExchange.exchangeBasis_apply
+#check @ProjectorExchange.exchangeBasis_matrices
+#print axioms ProjectorExchange.exchangeBasis_matrices
+#check @ProjectorExchange.exists_range_basis
+#print axioms ProjectorExchange.exists_range_basis
+#check @ProjectorExchange.exchangeBasis_eq_or_neg
+#print axioms ProjectorExchange.exchangeBasis_eq_or_neg
+#check @ProjectorExchange.submoduleBasis
+#print axioms ProjectorExchange.submoduleBasis
+#check @ProjectorExchange.submoduleBasis_apply
+#print axioms ProjectorExchange.submoduleBasis_apply
+#check @ProjectorExchange.exchangeBasisOf
+#print axioms ProjectorExchange.exchangeBasisOf
+#check @ProjectorExchange.exchangeBasisOf_apply
+#print axioms ProjectorExchange.exchangeBasisOf_apply
+#check @ProjectorExchange.exchangeBasis_action
+#print axioms ProjectorExchange.exchangeBasis_action
+#check @ProjectorExchange.span_basis_eq_range
+#print axioms ProjectorExchange.span_basis_eq_range
+#check @ProjectorExchange.basis_fin_one_eq_or_neg
+#print axioms ProjectorExchange.basis_fin_one_eq_or_neg
