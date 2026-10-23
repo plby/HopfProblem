@@ -138,3 +138,23 @@ seat's). Start head `1b412a69`. One commit per item.
 | 3 receipt + `Unused/README.md` F7 wording | done | (this commit) | `CF2-STAGE6.md` "Integration review fixes (2026-10-23)"; `lake.sh build Lib Center Unused` green |
 
 Integration review fixes: complete.
+
+## Cleanup moves (2026-10-23, Stage-6 seat, Claude Opus 5.5, effort high)
+
+Brief `/home/goblin/seats/briefs/move-inward-push-cf2.md`; spec: amendment receipt
+`/home/goblin/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md` ("RETIRED-candidates and exact
+consumer evidence", "Dropped ledger imports", "CF2 records and Stage-4 destination amendments").
+Branch `seat/move-inward-push-cf2`, start head `2943a052`. Frozen ledger hashes verified at start: S3
+`8b19f4ee…a929`, CF2 `7805b51e…83ea`. All moves verbatim; one commit per step. Receipt:
+`CF2-STAGE6.md` "Cleanup moves (2026-10-23)". Scratch (probes, logs):
+`/home/goblin/.claude/jobs/06995e68/tmp/move-S3CF2/`.
+
+| Step | Status | Commit | Notes |
+|---|---|---|---|
+| 0 progress section | done | (this commit) | |
+| 1 dropped S3 imports (5 lines in 4 files) | next | | |
+| 2a CF2 N08 → `Lib/Geometry/Toric/A2/GraphWinding.lean` | next | | |
+| 2b CF2 N10 → `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean` | next | | |
+| 3a S3 RETIRED-candidates → `Unused/Center/Native/CuspFibre/CollapseFormula.lean` | next | | |
+| 3b `NativeCollapseFormula` → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` | next | | |
+| 4 receipt + finish checks | next | | |
