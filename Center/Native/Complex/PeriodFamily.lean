@@ -200,8 +200,10 @@ theorem open_real_compatible (P : PeriodInput) :
       exact holComp _ _ _ hmv.1 (holComp _ _ _ h hmv.2))
   constructor
   · let _m := (periodTotalAtlas P).charts
+    have _mc : IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 (Total 4) :=
+      (periodTotalAtlas P).manifold
     have _mj : IsManifold 𝓘(ℝ, EuclideanSpace ℂ (Fin 3)) ∞ (Total 4) :=
-      atlas_real_isManifold (periodTotalAtlas P)
+      ComplexManifold.induced_real_isManifold
     have hf : ContMDiff 𝓘(ℝ, EuclideanSpace ℂ (Fin 3)) 𝓘(ℝ, ModelSpace) ∞
         ((id : OpenCenter → OpenCenter) ∘ openCenterMk) :=
       contMDiff_openCenterMk.comp (hmt : ContMDiff _ _ ∞ (id : Total 4 → Total 4))

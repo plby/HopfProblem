@@ -81,11 +81,13 @@ def affineTranslation (t : B → V)
   continuous_invFun :=
     continuous_fst.prodMk (continuous_snd.sub ((smooth_continuous t ht).comp continuous_fst))
 
+omit fdW fdF in
 theorem affineTranslation_apply_symm (t : B → V)
     (ht : Smooth a.charts (inferInstance : ChartedSpace V V) t) (b : B) (x : V) :
     affineTranslation (a := a) t ht (b,x) = (b,x+t b) ∧
     (affineTranslation (a := a) t ht).symm (b,x) = (b,x-t b) := ⟨rfl, rfl⟩
 
+omit fdW fdF in
 /-- The differentials of the translation and of its inverse. -/
 theorem affineTranslation_differentials (t : B → V)
     (ht : Smooth a.charts (inferInstance : ChartedSpace V V) t) (b : B) (x : V) :
@@ -141,7 +143,7 @@ theorem translatedTensor_formula (t : B → V)
         (NormedSpace.fromTangentSpace (𝕜 := ℝ) (t b) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V) t b (Complex.I • v)))) := by
   let _i := a.charts
   let _r := realProductCharts (V := V) a
-  obtain ⟨h1, h2⟩ := affineTranslation_differentials (a := a) (W := W) (F := F) t ht b x
+  obtain ⟨h1, h2⟩ := affineTranslation_differentials (a := a) t ht b x
   show mfderiv 𝓘(ℝ, E × V) 𝓘(ℝ, E × V) (affineTranslation (a := a) t ht).symm
       (affineTranslation (a := a) t ht (b, x))
       (Complex.I • (mfderiv 𝓘(ℝ, E × V) 𝓘(ℝ, E × V) (affineTranslation (a := a) t ht) (b, x)

@@ -20,14 +20,17 @@ structure `(i, J_b)` with multiplication by `i` (`split_derivative`), and `b ↦
 smooth (`fibreJ_smooth`).
 
 Uniqueness (`vectorAtlas_unique`): a complex structure compatible with the real product structure
-for which the projection, the fibre inclusions and the constant sections are holomorphic is the
-period structure: in a chart of such a structure and a period chart, the real derivative of the
+for which the fibre inclusions and the constant sections are holomorphic is the period
+structure: in a chart of such a structure and a period chart, the real derivative of the
 transition is complex linear, because both charts send the split structure to multiplication
 by `i`.
 
 Translations `(b, y) ↦ (b, y + x)` by constant vectors are holomorphic (`constant_translation`):
 in a period chart they are `(z, w) ↦ (z, w + L_{ζ⁻¹ z} x)`, and the coordinate of a constant
 vector is holomorphic (`constant_section_coordinates`).
+
+The fibre complex structure depends only on the plane (`fibreAtlas_id_hol`), hence the complex
+structure of the vector family depends only on the planes (`period_choice_independent`).
 -/
 
 noncomputable section
@@ -37,51 +40,6 @@ open scoped ContDiff ComplexConjugate
 set_option autoImplicit false
 
 namespace ComplexGeometry
-
-section
-
-variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
-variable {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
-variable {M : Type w} [TopologicalSpace M] [ChartedSpace X M]
-variable {N : Type uB} [TopologicalSpace N] [ChartedSpace Y N]
-
-/-- A map which is continuous at `x` and whose representation in the preferred charts is
-holomorphic at the image of `x` is holomorphic at `x`. -/
-theorem contMDiffAt_hol_of_chartRep {f : M → N} {x : M} (hc : ContinuousAt f x)
-    (h : ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x)) :
-    ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x := by
-  rw [contMDiffAt_iff]
-  refine ⟨hc, ?_⟩
-  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
-
-/-- The representation of a holomorphic map in two maximal-atlas charts is holomorphic on the
-set where it is defined. -/
-theorem contDiffOn_hol_chartRep [IsManifold 𝓘(ℂ, X) 1 M] [IsManifold 𝓘(ℂ, Y) 1 N] {f : M → N}
-    (hf : ContMDiff 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f) {e : OpenPartialHomeomorph M X}
-    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℂ, X) 1 M) {e' : OpenPartialHomeomorph N Y}
-    (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℂ, Y) 1 N) :
-    ContDiffOn ℂ 1 (e' ∘ f ∘ e.symm) (e.target ∩ e.symm ⁻¹' (f ⁻¹' e'.source)) := by
-  intro z hz
-  have hx : e.symm z ∈ e.source := e.map_target hz.1
-  have h := (contMDiffAt_iff_of_mem_maximalAtlas he he' hx hz.2).1 (hf (e.symm z))
-  simp only [OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm,
-    modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp,
-    range_id, contDiffWithinAt_univ, Function.comp_apply, id_eq] at h
-  rw [e.right_inv hz.1] at h
-  exact h.2.contDiffWithinAt
-
-/-- The representation of a holomorphic map in the preferred charts is holomorphic. -/
-theorem contDiffAt_chartRep_of_contMDiffAt_hol {f : M → N} {x : M}
-    (hf : ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x) :
-    ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x) := by
-  have h := (contMDiffAt_iff.1 hf).2
-  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
-
-end
 
 section
 
@@ -116,7 +74,7 @@ theorem hol_real_at {X : Type uE} [NormedAddCommGroup X] [NormedSpace ℂ X] [Fi
   obtain ⟨v, hvu, hv, hxv⟩ := mem_nhds_iff.1 hu
   have h2 : ContDiffOn ℂ ∞ (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) v :=
     ComplexManifold.contDiffOn_infty_of_one hv (hu'.mono hvu)
-  exact contMDiffAt_real_of_chartRep hf.continuousAt
+  exact ComplexManifold.real_contMDiffAt_of_chartRep hf.continuousAt
     ((h2.restrict_scalars ℝ).contDiffAt (hv.mem_nhds hxv))
 
 /-- A holomorphic map is real smooth. -/
@@ -318,7 +276,7 @@ theorem periodChart_trans_contDiffOn (Q Q' : QuotientFrame P) (e e' : OpenPartia
   have hbase : ContDiffOn ℂ 1 (fun x : E × F => e' (e.symm x.1))
       ((periodChart P Q e he).symm.trans (periodChart P Q' e' he')).source := by
     have h₁ : ContDiffOn ℂ 1 (e.symm.trans e') (e.symm.trans e').source :=
-      (mem_contDiffGroupoid_iff_contDiffOn.1
+      (ComplexManifold.mem_contDiffGroupoid_iff.1
         ((contDiffGroupoid 1 𝓘(ℂ, E)).compatible_of_mem_maximalAtlas hm hm')).1
     refine h₁.comp contDiffOn_fst fun x hx => ?_
     rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
@@ -403,12 +361,12 @@ theorem periodChart_mem_maximalAtlas (Q : QuotientFrame P) (e : OpenPartialHomeo
   let _i := (vectorAtlas P).charts
   rintro c' ⟨Q', e', he', hm', rfl⟩
   constructor
-  · refine mem_contDiffGroupoid_iff_contDiffOn.2
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2
       ⟨periodChart_trans_contDiffOn P Q Q' e e' he he' hm hm', ?_⟩
     rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
       OpenPartialHomeomorph.symm_symm]
     exact periodChart_trans_contDiffOn P Q' Q e' e he' he hm' hm
-  · refine mem_contDiffGroupoid_iff_contDiffOn.2
+  · refine ComplexManifold.mem_contDiffGroupoid_iff.2
       ⟨periodChart_trans_contDiffOn P Q' Q e' e he' he hm' hm, ?_⟩
     rw [← OpenPartialHomeomorph.symm_source, OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
       OpenPartialHomeomorph.symm_symm]
@@ -461,7 +419,7 @@ theorem vectorAtlas_real_compatible :
     have h := contDiffAt_chartRep_of_contMDiffAt_real hq
     rw [(periodChart P (frameAt P p.1) (baseChartAt P p.1) (baseChartAt_source_subset P _)).left_inv hp]
       at h
-    exact contMDiffAt_real_of_chartRep continuousAt_id h
+    exact ComplexManifold.real_contMDiffAt_of_chartRep continuousAt_id h
   · show ContMDiff 𝓘(ℝ, E × V) 𝓘(ℝ, E × F) ∞ id
     intro p
     have hp : p ∈ (periodChart P (frameAt P p.1) (baseChartAt P p.1)
@@ -471,7 +429,7 @@ theorem vectorAtlas_real_compatible :
     have hq := hs.contMDiffAt ((periodChart P (frameAt P p.1) (baseChartAt P p.1)
       (baseChartAt_source_subset P _)).open_source.mem_nhds hp)
     have h := contDiffAt_chartRep_of_contMDiffAt_real hq
-    exact contMDiffAt_real_of_chartRep continuousAt_id h
+    exact ComplexManifold.real_contMDiffAt_of_chartRep continuousAt_id h
 
 /-- The projection `B × V → B` is a holomorphic submersion for the period structure. -/
 theorem vector_projection : Hol (vectorAtlas P).charts a.charts Prod.fst ∧
@@ -482,7 +440,7 @@ theorem vector_projection : Hol (vectorAtlas P).charts a.charts Prod.fst ∧
   have _jc := (vectorAtlas P).manifold
   constructor
   · intro p
-    refine contMDiffAt_hol_of_chartRep continuousAt_fst ?_
+    refine ComplexManifold.contMDiffAt_of_chartRep continuousAt_fst ?_
     have hU : IsOpen ((chartAt E p.1).target ×ˢ (univ : Set F)) :=
       (chartAt E p.1).open_target.prod isOpen_univ
     have hmem : chartAt (E × F) p p ∈ (chartAt E p.1).target ×ˢ (univ : Set F) :=
@@ -521,7 +479,7 @@ theorem vector_sections_fibres :
   let _c := (vectorAtlas P).charts
   constructor
   · intro x b₀
-    refine contMDiffAt_hol_of_chartRep (continuousAt_id.prodMk continuousAt_const) ?_
+    refine ComplexManifold.contMDiffAt_of_chartRep (continuousAt_id.prodMk continuousAt_const) ?_
     have hrep : (chartAt (E × F) (b₀, x) ∘ (fun b : B => (b, x)) ∘ (chartAt E b₀).symm) =
         fun z => (baseChartAt P b₀ ((chartAt E b₀).symm z),
           (frameAt P b₀).matrix ((chartAt E b₀).symm z) (R.embed x)) := by
@@ -553,7 +511,7 @@ theorem vector_sections_fibres :
       exact (contMDiffOn_iff_contDiffOn.1 h₂).clm_apply contDiffOn_const
   · intro b x₀
     let _f := (fibreAtlas P b).charts
-    refine contMDiffAt_hol_of_chartRep (continuousAt_const.prodMk continuousAt_id) ?_
+    refine ComplexManifold.contMDiffAt_of_chartRep (continuousAt_const.prodMk continuousAt_id) ?_
     have hrep : (chartAt (E × F) (b, x₀) ∘ (fun x : V => (b, x)) ∘ (chartAt F x₀).symm) =
         fun w => (baseChartAt P b b, w) := by
       funext w
@@ -617,50 +575,16 @@ theorem split_derivative (Q : QuotientFrame P) (e : OpenPartialHomeomorph B E)
   rfl
 
 
-omit fdE fdV fdW fdF in
-/-- The real structure underlying a complex structure, with the same charts. -/
-theorem atlas_real_isManifold {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
-    [FiniteDimensional ℂ X] {M : Type w} [TopologicalSpace M] (c : Atlas X M) :
-    letI := c.charts; IsManifold 𝓘(ℝ, X) ∞ M := by
-  let _c := c.charts
-  have h := c.manifold
-  refine isManifold_of_contDiffOn 𝓘(ℝ, X) ∞ M fun e e' he he' => ?_
-  have h₁ := (mem_contDiffGroupoid_iff_contDiffOn.1
-    ((contDiffGroupoid 1 𝓘(ℂ, X)).compatible he he')).1
-  have h' := (ComplexManifold.contDiffOn_infty_of_one (e.symm.trans e').open_source h₁).restrict_scalars ℝ
-  simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id,
-    Function.id_comp, range_id, preimage_id, inter_univ] using h'
-
 omit fdW fdF in
 /-- The real product structure on `B × V` is a real smooth manifold. -/
 theorem realProductCharts_isManifold :
     letI := realProductCharts (V := V) a; IsManifold 𝓘(ℝ, E × V) ∞ (B × V) := by
   let _i := a.charts
-  have _j : IsManifold 𝓘(ℝ, E) ∞ B := atlas_real_isManifold a
+  have _ja : IsManifold 𝓘(ℂ, E) 1 B := a.manifold
+  have _j : IsManifold 𝓘(ℝ, E) ∞ B := ComplexManifold.induced_real_isManifold
   have h : IsManifold (𝓘(ℝ, E).prod 𝓘(ℝ, V)) ∞ (B × V) := inferInstance
   rw [← modelWithCornersSelf_prod] at h
   exact h
-
-omit fdE fdV fdW fdF in
-/-- The representation of a real smooth identity in two charts is real `C^1` on its domain. -/
-theorem real_chartRep_contDiffAt {X : Type u} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {M : Type w} [TopologicalSpace M]
-    (c₁ : ChartedSpace X M) (c₂ : ChartedSpace Y M)
-    (h₁ : letI := c₁; IsManifold 𝓘(ℝ, X) ∞ M) (h₂ : letI := c₂; IsManifold 𝓘(ℝ, Y) ∞ M)
-    (hid : Smooth c₁ c₂ id) {e : OpenPartialHomeomorph M X} {e' : OpenPartialHomeomorph M Y}
-    (he : e ∈ @atlas X _ M _ c₁) (he' : e' ∈ @atlas Y _ M _ c₂) :
-    ∀ q ∈ e.target ∩ e.symm ⁻¹' e'.source, ContDiffAt ℝ 1 (e' ∘ e.symm) q := by
-  let _c₁ := c₁
-  let _c₂ := c₂
-  intro q hq
-  have hx : e.symm q ∈ e.source := e.map_target hq.1
-  have h := (contMDiffAt_iff_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas he)
-    (IsManifold.subset_maximalAtlas he') hx hq.2).1 (hid (e.symm q))
-  simp only [OpenPartialHomeomorph.extend_coe, OpenPartialHomeomorph.extend_coe_symm,
-    modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp,
-    range_id, contDiffWithinAt_univ, Function.comp_apply, id_eq] at h
-  rw [e.right_inv hq.1] at h
-  exact h.2.of_le (by exact_mod_cast le_top)
 
 /-- A chart of a complex structure for which the fibre inclusions and the constant sections
 are holomorphic, read through a real product chart, has real derivative intertwining the split
@@ -680,9 +604,18 @@ theorem chart_split_intertwine (c : Atlas (E × F) (B × V))
           fibreJ P ((@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀).symm y).1 u) =
       Complex.I • fderiv ℝ
         (ψ ∘ (@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀).symm) y (v, u) := by
-  have hR := real_chartRep_contDiffAt (realProductCharts (V := V) a) c.charts
-    (realProductCharts_isManifold (V := V)) (atlas_real_isManifold c) hs
-    (@chart_mem_atlas (E × V) (B × V) _ _ (realProductCharts (V := V) a) p₀) hψ y hy
+  have hR : ContDiffAt ℝ 1
+      (ψ ∘ (@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀).symm) y := by
+    letI := realProductCharts (V := V) a
+    letI := c.charts
+    haveI : IsManifold 𝓘(ℂ, E × F) 1 (B × V) := c.manifold
+    haveI : IsManifold 𝓘(ℝ, E × V) ∞ (B × V) := realProductCharts_isManifold (V := V)
+    haveI : IsManifold 𝓘(ℝ, E × F) ∞ (B × V) := ComplexManifold.induced_real_isManifold
+    have h := ComplexManifold.real_contDiffOn_chartRep (f := id) hs
+      (IsManifold.subset_maximalAtlas (chart_mem_atlas (E × V) p₀))
+      (IsManifold.subset_maximalAtlas hψ)
+    exact (h.contDiffAt (((chartAt (E × V) p₀).isOpen_inter_preimage_symm
+      ψ.open_source).mem_nhds hy)).of_le (by exact_mod_cast le_top)
   refine ⟨hR, ?_⟩
   obtain ⟨z, t⟩ := y
   let _i := a.charts
@@ -694,7 +627,7 @@ theorem chart_split_intertwine (c : Atlas (E × F) (B × V))
   have hb : (e₀.symm z, t) ∈ ψ.source := hy.2
   -- holomorphic in the base variable
   have h₁ : DifferentiableAt ℂ (fun z' => ψ (e₀.symm z', t)) z := by
-    have h := contDiffOn_hol_chartRep (hc t)
+    have h := ComplexManifold.contDiffOn_chartRep (hc t)
       (StructureGroupoid.chart_mem_maximalAtlas _ p₀.1) (IsManifold.subset_maximalAtlas hψ)
     have hO : IsOpen (e₀.target ∩ e₀.symm ⁻¹' ((fun b => (b, t)) ⁻¹' ψ.source)) :=
       e₀.isOpen_inter_preimage_symm
@@ -709,7 +642,7 @@ theorem chart_split_intertwine (c : Atlas (E × F) (B × V))
   have h₂ : DifferentiableAt ℂ (fun w => ψ (b, χ.symm w)) (χ t) := by
     let _f := (fibreAtlas P b).charts
     have _jf := (fibreAtlas P b).manifold
-    have h := contDiffOn_hol_chartRep (hf b)
+    have h := ComplexManifold.contDiffOn_chartRep (hf b)
       (StructureGroupoid.chart_mem_maximalAtlas _ t) (IsManifold.subset_maximalAtlas hψ)
     have hO : IsOpen ((chartAt F t).target ∩ (chartAt F t).symm ⁻¹'
         ((fun x => (b, x)) ⁻¹' ψ.source)) :=
@@ -741,12 +674,25 @@ theorem hol_id_of_split (c₁ c₂ : Atlas (E × F) (B × V))
   have hψ := @chart_mem_atlas (E × F) (B × V) _ _ c₁.charts p₀
   have hφ := @chart_mem_atlas (E × F) (B × V) _ _ c₂.charts p₀
   have hρ := @chart_mem_atlas (E × V) (B × V) _ _ (realProductCharts (V := V) a) p₀
+  have hR₁ : ∀ q ∈ (@chartAt (E × F) _ (B × V) _ c₁.charts p₀).target ∩
+      (@chartAt (E × F) _ (B × V) _ c₁.charts p₀).symm ⁻¹'
+        (@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀).source,
+      ContDiffAt ℝ 1 ((@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀) ∘
+        (@chartAt (E × F) _ (B × V) _ c₁.charts p₀).symm) q := by
+    letI := realProductCharts (V := V) a
+    letI := c₁.charts
+    haveI : IsManifold 𝓘(ℂ, E × F) 1 (B × V) := c₁.manifold
+    haveI : IsManifold 𝓘(ℝ, E × V) ∞ (B × V) := realProductCharts_isManifold (V := V)
+    haveI : IsManifold 𝓘(ℝ, E × F) ∞ (B × V) := ComplexManifold.induced_real_isManifold
+    have h := ComplexManifold.real_contDiffOn_chartRep (f := id) hs₁.1
+      (IsManifold.subset_maximalAtlas hψ) (IsManifold.subset_maximalAtlas hρ)
+    intro q hq
+    exact (h.contDiffAt (((chartAt (E × F) p₀).isOpen_inter_preimage_symm
+      (chartAt (E × V) p₀).open_source).mem_nhds hq)).of_le (by exact_mod_cast le_top)
   have h := contDiffOn_trans_of_split (@chartAt (E × F) _ (B × V) _ c₁.charts p₀)
     (@chartAt (E × F) _ (B × V) _ c₂.charts p₀)
     (@chartAt (E × V) _ (B × V) _ (realProductCharts (V := V) a) p₀)
-    (fun q hq => real_chartRep_contDiffAt c₁.charts (realProductCharts (V := V) a)
-      (atlas_real_isManifold c₁) (realProductCharts_isManifold (V := V)) hs₁.1 hψ hρ q
-      ⟨hq.1, hq.2.1⟩)
+    (fun q hq => hR₁ q ⟨hq.1, hq.2.1⟩)
     (fun y hy => (chart_split_intertwine P c₁ hs₁.2 hf₁ hc₁ hψ p₀ y ⟨hy.1, hy.2.1⟩).1)
     (fun y hy => (chart_split_intertwine P c₂ hs₂.2 hf₂ hc₂ hφ p₀ y ⟨hy.1, hy.2.2⟩).1)
     (fun y hy => ⟨_, fun x => (chart_split_intertwine P c₁ hs₁.2 hf₁ hc₁ hψ p₀ y
@@ -773,18 +719,16 @@ theorem hol_id_of_split (c₁ c₂ : Atlas (E × F) (B × V))
     rw [OpenPartialHomeomorph.left_inv _ hs]
     exact ⟨@mem_chart_source (E × V) (B × V) _ _ (realProductCharts (V := V) a) p₀,
       @mem_chart_source (E × F) (B × V) _ _ c₂.charts p₀⟩
-  exact @contMDiffAt_hol_of_chartRep (E × F) _ _ (E × F) _ _ (B × V) _ c₁.charts (B × V) _
-    c₂.charts id p₀ continuousAt_id (h.contDiffAt (hO.mem_nhds hmem))
+  exact @ComplexManifold.contMDiffAt_of_chartRep (E × F) _ _ (E × F) _ _ (B × V) _ c₁.charts
+    (B × V) _ c₂.charts 1 id p₀ continuousAt_id (h.contDiffAt (hO.mem_nhds hmem))
 
-/-- A complex structure on `B × V` compatible with the real product structure, with holomorphic projection, fibre inclusions and constant sections, is the period structure. -/
+/-- A complex structure on `B × V` compatible with the real product structure, with holomorphic fibre inclusions and constant sections, is the period structure. -/
 theorem vectorAtlas_unique (c : Atlas (E × F) (B × V))
     (hs : Smooth c.charts (realProductCharts (V := V) a) id ∧
       Smooth (realProductCharts (V := V) a) c.charts id)
-    (hp : Hol c.charts a.charts Prod.fst)
     (hf : ∀ b, Hol (fibreAtlas P b).charts c.charts (fun x => (b,x)))
     (hc : ∀ x, Hol a.charts c.charts (fun b => (b,x))) :
     Hol c.charts (vectorAtlas P).charts id ∧ Hol (vectorAtlas P).charts c.charts id := by
-  have _ := hp
   exact ⟨hol_id_of_split P c (vectorAtlas P) hs (vectorAtlas_real_compatible P) hf hc
       (vector_sections_fibres P).2 (vector_sections_fibres P).1,
     hol_id_of_split P (vectorAtlas P) c (vectorAtlas_real_compatible P) hs
@@ -793,7 +737,7 @@ theorem vectorAtlas_unique (c : Atlas (E × F) (B × V))
 end
 
 section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
@@ -823,7 +767,7 @@ theorem fibreJ_smooth : Smooth a.charts
       (Complex.I • frameRealMap P (frameAt P b₀) b u)
     refine ((ContinuousLinearEquiv.symm_apply_eq _).2 ?_).symm
     rw [frameRealEquiv_apply, frameRealMap_apply, (frameAt P b₀).matrix_embed_fibreJ hb]
-  refine contMDiffAt_real_of_chartRep ?_ ?_
+  refine ComplexManifold.real_contMDiffAt_of_chartRep ?_ ?_
   · -- continuity of `b ↦ J_b`
     have hT : ContinuousOn (fun b => frameRealMap P (frameAt P b₀) b) (frameAt P b₀).domain :=
       (restrictEmbed (F := F) R).continuous.comp_continuousOn hQc
@@ -902,7 +846,7 @@ theorem translation_hol (x : V) :
     Hol (vectorAtlas P).charts (vectorAtlas P).charts (fun p : B × V => (p.1, p.2 + x)) := by
   let _c := (vectorAtlas P).charts
   intro p
-  refine contMDiffAt_hol_of_chartRep (continuousAt_fst.prodMk (continuousAt_snd.add continuousAt_const)) ?_
+  refine ComplexManifold.contMDiffAt_of_chartRep (continuousAt_fst.prodMk (continuousAt_snd.add continuousAt_const)) ?_
   set e := baseChartAt P p.1
   set Q := frameAt P p.1
   have hU : IsOpen (e.target ×ˢ (univ : Set F)) := e.open_target.prod isOpen_univ
@@ -942,7 +886,7 @@ theorem constant_translation_coordinates (Q : QuotientFrame P) (b : B) (x t : V)
 end
 
 section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
@@ -958,6 +902,77 @@ theorem constant_section_coordinates (Q : QuotientFrame P) (x : V) :
   let _i := a.charts
   exact (Q.holomorphic : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, W →L[ℂ] F) 1 Q.matrix Q.domain).clm_apply
     contMDiffOn_const
+
+end
+
+section
+variable {B : Type uB} [TopologicalSpace B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+variable (a : Atlas E B) (R : RealForm V W)
+include fdE fdV fdW fdF
+
+/-- The fibre complex structure depends only on the plane. -/
+theorem fibreAtlas_id_hol (P P' : HolomorphicPeriodFamily F a R) (b : B)
+    (h : P.plane b = P'.plane b) : Hol (fibreAtlas P b).charts (fibreAtlas P' b).charts id := by
+  have : CompleteSpace F := FiniteDimensional.complete ℂ F
+  let φ := frameRealEquiv P (frameAt P b) b (mem_frameAt_domain P b)
+  let φ' := frameRealEquiv P' (frameAt P' b) b (mem_frameAt_domain P' b)
+  let L : F →L[ℝ] F := φ'.toContinuousLinearMap.comp φ.symm.toContinuousLinearMap
+  have hJ : fibreJ P b = fibreJ P' b := by
+    have hsub : (⟨P.plane b, P.transverse b⟩ : {Q : Submodule ℂ W // IsCompl Q (conjugate R Q)}) =
+        ⟨P'.plane b, P'.transverse b⟩ := Subtype.ext h
+    unfold fibreJ
+    rw [hsub]
+  have hLI : ∀ w, L (Complex.I • w) = Complex.I • L w := by
+    intro w
+    obtain ⟨v, rfl⟩ := φ.surjective w
+    have h1 : Complex.I • φ v = φ (fibreJ P b v) := by
+      rw [frameRealEquiv_apply, frameRealEquiv_apply,
+        QuotientFrame.matrix_embed_fibreJ _ (mem_frameAt_domain P b)]
+    show φ' (φ.symm (Complex.I • φ v)) = Complex.I • φ' (φ.symm (φ v))
+    rw [h1, φ.symm_apply_apply, φ.symm_apply_apply, hJ, frameRealEquiv_apply,
+      frameRealEquiv_apply, QuotientFrame.matrix_embed_fibreJ _ (mem_frameAt_domain P' b)]
+  have hc : ContDiffOn ℂ 1 L univ := by
+    have hd : Differentiable ℂ (L : F → F) := fun x =>
+      differentiableAt_complex_of_I L.differentiableAt fun w => by
+        rw [L.fderiv]
+        exact hLI w
+    have hconst : ∀ x, fderiv ℂ (L : F → F) x = fderiv ℂ (L : F → F) 0 := fun x => by
+      ext w
+      have h1 := congrArg (fun T : F →L[ℝ] F => T w) ((hd x).fderiv_restrictScalars ℝ)
+      have h2 := congrArg (fun T : F →L[ℝ] F => T w) ((hd 0).fderiv_restrictScalars ℝ)
+      simp only [ContinuousLinearMap.coe_restrictScalars', L.fderiv] at h1 h2
+      exact h1.symm.trans h2
+    have hcont : Continuous (fderiv ℂ (L : F → F)) := by
+      rw [show fderiv ℂ (L : F → F) = fun _ => fderiv ℂ (L : F → F) 0 from funext hconst]
+      exact continuous_const
+    exact (contDiff_one_iff_fderiv.2 ⟨hd, hcont⟩).contDiffOn
+  intro x
+  refine @ComplexManifold.contMDiffAt_of_chartRep F _ _ F _ _ V _ (fibreAtlas P b).charts V _
+    (fibreAtlas P' b).charts 1 id x continuousAt_id ?_
+  have heq : ((@chartAt F _ V _ (fibreAtlas P' b).charts (id x)) ∘ id ∘
+      (@chartAt F _ V _ (fibreAtlas P b).charts x).symm) = L := by
+    funext w
+    rfl
+  rw [heq]
+  exact hc.contDiffAt Filter.univ_mem
+
+/-- The complex structure of the vector family depends only on the planes. -/
+theorem period_choice_independent (P P' : HolomorphicPeriodFamily F a R)
+    (h : ∀ b, P.plane b = P'.plane b) :
+    Hol (vectorAtlas P).charts (vectorAtlas P').charts id ∧
+    Hol (vectorAtlas P').charts (vectorAtlas P).charts id := by
+  have hf : ∀ b, Hol (fibreAtlas P b).charts (vectorAtlas P').charts (fun x => (b,x)) := fun b =>
+    @ContMDiff.comp ℂ _ F _ _ F _ 𝓘(ℂ, F) V _ F _ _ F _ 𝓘(ℂ, F) V _ (E × F) _ _ (E × F) _
+      𝓘(ℂ, E × F) (B × V) _ (fibreAtlas P b).charts (fibreAtlas P' b).charts
+      (vectorAtlas P').charts id 1 (fun x => (b, x)) ((vector_sections_fibres P').2 b)
+      (fibreAtlas_id_hol a R P P' b (h b))
+  obtain ⟨h1, h2⟩ := vectorAtlas_unique P (vectorAtlas P') (vectorAtlas_real_compatible P')
+    hf (vector_sections_fibres P').1
+  exact ⟨h2, h1⟩
 
 end
 

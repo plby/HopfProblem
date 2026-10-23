@@ -8,13 +8,16 @@ import Lib.Geometry.Complex.PeriodChart
 /-!
 # Indefinite compatibility
 
-A real alternating form `ω` on `V` is invariant under the complex structure `J_P` of a period
+A real bilinear form `ω` on `V` is invariant under the complex structure `J_P` of a period
 plane `P` exactly when the complex bilinear extension of `ω` vanishes on `P`
 (`alternating_compatibility`). In normalized coordinates, where `P` is the kernel of
 `w ↦ w₁ + Z w₂` with `Y = Im Z` invertible, `J_P` is explicit (`normalized_J_coordinates`) and
 the form `ω(u, J_P u)` of the standard symplectic form is
 `(x + X y)ᵀ Y⁻¹ (x + X y) + yᵀ Y y` (`normalized_period_form`); its inertia is twice that of
 `Y` (`normalized_period_inertia`), and it may be indefinite (`normalized_period_indefinite`).
+For symmetric `Z` the normalized plane is isotropic for the complex symplectic form
+(`normalizedPlane_isotropic`), hence `J_P` preserves the standard symplectic form
+(`normalizedSymplectic_J_invariant`).
 -/
 
 noncomputable section
@@ -50,8 +53,10 @@ theorem bilin_conjMap (omegaForm : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (Ω : W →�
     LinearMap.smul_apply, hΩ, smul_eq_mul, map_mul, Complex.conj_ofReal, Complex.conj_I]
   ring
 
+/-- A real bilinear form `ω` on `V` is invariant under the complex structure of a period plane
+`P` exactly when its complex bilinear extension `Ω` vanishes on `P`. -/
 theorem alternating_compatibility (omegaForm : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
-    (hω : ∀ x, omegaForm x x = 0) (Ω : W →ₗ[ℂ] W →ₗ[ℂ] ℂ)
+    (Ω : W →ₗ[ℂ] W →ₗ[ℂ] ℂ)
     (hΩ : ∀ x y, Ω (R.embed x) (R.embed y) = (omegaForm x y : ℂ)) :
     (∀ x y, omegaForm ((planeComplexStructureEquiv R ⟨P,hP⟩).val x)
       ((planeComplexStructureEquiv R ⟨P,hP⟩).val y) = omegaForm x y) ↔
@@ -145,7 +150,7 @@ theorem hasInertia_prod {V₁ : Type uV} [AddCommGroup V₁] [Module ℝ V₁]
   ring
 
 theorem period_form_inertia (n p q : ℕ) (X Y : Matrix (Fin n) (Fin n) ℝ)
-    (hX : X.transpose = X) (hY : Y.transpose = Y) (hdet : IsUnit Y.det)
+    (hdet : IsUnit Y.det)
     (hI : HasInertia (fun y : Fin n → ℝ => dotProduct y (Y.mulVec y)) p q) :
     HasInertia (fun v : (Fin n → ℝ) × (Fin n → ℝ) =>
       dotProduct (v.1+X.mulVec v.2) (Y⁻¹.mulVec (v.1+X.mulVec v.2)) +
@@ -197,7 +202,7 @@ theorem indefinite_rank_four : HasInertia
   ring
 
 theorem normalized_J_formula (n : ℕ) (X Y : Matrix (Fin n) (Fin n) ℝ)
-    (hX : X.transpose = X) (hY : Y.transpose = Y) (hdet : IsUnit Y.det)
+    (hX : X.transpose = X)
     (x y : Fin n → ℝ) :
     let a := x+X.mulVec y
     let jx := -Y.mulVec y-X.mulVec (Y⁻¹.mulVec a)
@@ -431,7 +436,6 @@ def normalizedSymplectic (n : ℕ) (u v : (Fin n → ℝ) × (Fin n → ℝ)) : 
 
 theorem normalized_period_form (n : ℕ) (Z : Matrix (Fin n) (Fin n) ℂ)
     (hX : (Z.map Complex.re).transpose = Z.map Complex.re)
-    (hYsym : (Z.map Complex.im).transpose = Z.map Complex.im)
     (hY : IsUnit (Z.map Complex.im).det) (x y : Fin n → ℝ) :
     let X := Z.map Complex.re
     let Y := Z.map Complex.im
@@ -442,17 +446,16 @@ theorem normalized_period_form (n : ℕ) (Z : Matrix (Fin n) (Fin n) ℂ)
   simp only at hJ
   unfold normalizedSymplectic
   rw [hJ]
-  exact normalized_J_formula n X Y hX hYsym hY x y
+  exact normalized_J_formula n X Y hX x y
 
 theorem normalized_period_inertia (n p q : ℕ) (Z : Matrix (Fin n) (Fin n) ℂ)
     (hX : (Z.map Complex.re).transpose = Z.map Complex.re)
-    (hYsym : (Z.map Complex.im).transpose = Z.map Complex.im)
     (hY : IsUnit (Z.map Complex.im).det)
     (hI : HasInertia (fun y : Fin n → ℝ => dotProduct y ((Z.map Complex.im).mulVec y)) p q) :
     HasInertia (fun u : (Fin n → ℝ) × (Fin n → ℝ) =>
       normalizedSymplectic n u (normalizedPlaneJ n Z hY u)) (2*p) (2*q) :=
-  hasInertia_congr (fun u => (normalized_period_form n Z hX hYsym hY u.1 u.2).symm)
-    (period_form_inertia n p q _ _ hX hYsym hY hI)
+  hasInertia_congr (fun u => (normalized_period_form n Z hX hY u.1 u.2).symm)
+    (period_form_inertia n p q _ _ hY hI)
 
 theorem normalized_period_indefinite :
     let Z : Matrix (Fin 2) (Fin 2) ℂ := Matrix.diagonal (fun i => if i = 0 then Complex.I else -Complex.I)
@@ -479,15 +482,76 @@ theorem normalized_period_indefinite :
     rw [hYd]
     exact Matrix.inv_eq_left_inv hdd
   have hX : (Z.map Complex.re).transpose = Z.map Complex.re := by rw [hXz, Matrix.transpose_zero]
-  have hYsym : (Z.map Complex.im).transpose = Z.map Complex.im := by
-    rw [hYd, Matrix.diagonal_transpose]
   refine ⟨hY, hasInertia_congr (fun u => ?_) indefinite_rank_four⟩
   obtain ⟨x, y⟩ := u
-  have h := normalized_period_form 2 Z hX hYsym hY x y
+  have h := normalized_period_form 2 Z hX hY x y
   simp only at h
   rw [h, hinv, hXz, hYd]
   simp [Matrix.mulVec_diagonal, dotProduct, Fin.sum_univ_two, d]
   ring
+
+/-- The standard symplectic form on `ℝⁿ × ℝⁿ` as a real bilinear map. -/
+def normalizedSymplecticForm (n : ℕ) :
+    ((Fin n → ℝ) × (Fin n → ℝ)) →ₗ[ℝ] ((Fin n → ℝ) × (Fin n → ℝ)) →ₗ[ℝ] ℝ :=
+  (dotProductBilin ℝ ℝ).compl₁₂
+      (LinearMap.fst ℝ (Fin n → ℝ) (Fin n → ℝ))
+      (LinearMap.snd ℝ (Fin n → ℝ) (Fin n → ℝ)) -
+    (dotProductBilin ℝ ℝ).flip.compl₁₂
+      (LinearMap.snd ℝ (Fin n → ℝ) (Fin n → ℝ))
+      (LinearMap.fst ℝ (Fin n → ℝ) (Fin n → ℝ))
+
+/-- The standard complex symplectic form on `ℂⁿ × ℂⁿ`. -/
+def normalizedComplexSymplecticForm (n : ℕ) :
+    ((Fin n → ℂ) × (Fin n → ℂ)) →ₗ[ℂ] ((Fin n → ℂ) × (Fin n → ℂ)) →ₗ[ℂ] ℂ :=
+  (dotProductBilin ℂ ℂ).compl₁₂
+      (LinearMap.fst ℂ (Fin n → ℂ) (Fin n → ℂ))
+      (LinearMap.snd ℂ (Fin n → ℂ) (Fin n → ℂ)) -
+    (dotProductBilin ℂ ℂ).flip.compl₁₂
+      (LinearMap.snd ℂ (Fin n → ℂ) (Fin n → ℂ))
+      (LinearMap.fst ℂ (Fin n → ℂ) (Fin n → ℂ))
+
+theorem normalizedSymplecticForm_apply (n : ℕ) (u v : (Fin n → ℝ) × (Fin n → ℝ)) :
+    normalizedSymplecticForm n u v = normalizedSymplectic n u v := rfl
+
+theorem normalizedComplexSymplecticForm_apply (n : ℕ) (u v : (Fin n → ℂ) × (Fin n → ℂ)) :
+    normalizedComplexSymplecticForm n u v = dotProduct u.1 v.2 - dotProduct v.1 u.2 := rfl
+
+/-- The complex symplectic form restricts to the real one on `ℝⁿ × ℝⁿ`. -/
+theorem normalizedComplexSymplecticForm_real (n : ℕ) (u v : (Fin n → ℝ) × (Fin n → ℝ)) :
+    normalizedComplexSymplecticForm n ((normalizedRealForm n).embed u) ((normalizedRealForm n).embed v) =
+      (normalizedSymplecticForm n u v : ℂ) := by
+  rw [normalizedComplexSymplecticForm_apply, normalizedSymplecticForm_apply,
+    (normalizedRealForm_coordinates n u (0, 0)).1, (normalizedRealForm_coordinates n v (0, 0)).1]
+  simp only [normalizedSymplectic, dotProduct, Complex.ofReal_sub, Complex.ofReal_sum,
+    Complex.ofReal_mul]
+
+/-- For symmetric `Z` the normalized plane is isotropic for the complex symplectic form:
+`Ω((-Z y, y), (-Z z, z)) = yᵀ (Z - Zᵀ) z = 0`. -/
+theorem normalizedPlane_isotropic (n : ℕ) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hZ : Z.transpose = Z) :
+    ∀ u ∈ normalizedPlane n Z, ∀ v ∈ normalizedPlane n Z,
+      normalizedComplexSymplecticForm n u v = 0 := by
+  intro u hu v hv
+  have hu' : u.1 + Z.mulVec u.2 = 0 := hu
+  have hv' : v.1 + Z.mulVec v.2 = 0 := hv
+  have hu1 : u.1 = -Z.mulVec u.2 := eq_neg_of_add_eq_zero_left hu'
+  have hv1 : v.1 = -Z.mulVec v.2 := eq_neg_of_add_eq_zero_left hv'
+  have hsym : dotProduct (Z.mulVec v.2) u.2 = dotProduct (Z.mulVec u.2) v.2 := by
+    rw [dotProduct_comm, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hZ]
+  rw [normalizedComplexSymplecticForm_apply, hu1, hv1, neg_dotProduct, neg_dotProduct, hsym,
+    sub_self]
+
+/-- For symmetric `Z` with invertible imaginary part, the complex structure of the normalized
+plane preserves the standard symplectic form: by isotropy and the bilinear compatibility
+criterion. -/
+theorem normalizedSymplectic_J_invariant (n : ℕ) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hZ : Z.transpose = Z) (hY : IsUnit (Z.map Complex.im).det) :
+    ∀ u v, normalizedSymplectic n (normalizedPlaneJ n Z hY u) (normalizedPlaneJ n Z hY v) =
+      normalizedSymplectic n u v :=
+  (alternating_compatibility (normalizedRealForm n) (normalizedPlane n Z)
+    (normalizedPlane_transverse n Z hY) (normalizedSymplecticForm n)
+    (normalizedComplexSymplecticForm n) (normalizedComplexSymplecticForm_real n)).2
+    (normalizedPlane_isotropic n Z hZ)
 
 end
 

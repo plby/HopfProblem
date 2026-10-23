@@ -306,3 +306,170 @@ Standard checks on `53466a45`:
   the changed files.
 - closure: `closure of Center.Native.Complex.closedRealization: 53580 constants, 0 from modules with prefix Shared.Proof.LCP`;
   same with prefix `Hopf` → `… 53580 constants, 0 from modules with prefix Hopf`.
+
+## Exchange 2026-10-23
+
+Model: Claude Opus 5.5 (fresh Stage-6 seat `exchange-complex-C2`). Branch `seat/exchange-complex-C2`
+from `center/native @ 991a9365`. Frozen amended ledger
+`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_TORUS_FAMILIES_LEDGER.md`, SHA-256
+`bcd4463a40dd24bb434f5d1d88dddf861407d7deded212995793c470d4d6466b` (verified at start and at the
+end; textbook `70eebb2b…`, decomposition `534f1323…` likewise). Plan: ledger §5, boundaries
+A → E. Progress file: `Lib/reports/complex-C2/COMPLEX-C2-EXCHANGE-PROGRESS.md`. No RETURN.
+
+### Commits per boundary
+
+| boundary | commit | content |
+|---|---|---|
+| A | `a89e2e55` | N01 helpers; eleven duplicates → C1/N01; `holomorphic_real_smooth` complex `C¹` |
+| B | `839aca09` | quotient primitive `localQuotient`; constructors; MatrixInput facade |
+| C | `65aa585b` | literal fibre quotient; descent proofs; lattice/separation binders dropped |
+| D | `8e784c4f` | remaining binder cleanup; shear clause (5); anchored pairs/fibres/pullback |
+| E | `3d89cc88` | N25 premises dropped; bilinear forms, isotropy, J-invariance |
+
+### Changed nodes: new signatures (as recorded in ledger §2)
+
+- N01 `holomorphic_real_smooth (hf : ContDiff ℂ 1 f) : ContDiff ℝ ∞ f`;
+  `contDiffAt_chartRep_of_contMDiffAt_hol` moved to PeriodBasics (statement unchanged);
+  NEW `holomorphic_inverse_chart`.
+- N02 NEW `real_bijective_kernel_period`; graph API retired.
+- N03 `HolomorphicPeriodFamily.localQuotient : ∀ b, ∃ U, b ∈ U ∧ ∃ L : B → (W →L[ℂ] F), HolOn … L U ∧
+  ∀ z ∈ U, Surjective (L z) ∧ ker (L z) = plane z` (replaces `localFrame`); `frameAt` chooses a
+  `localQuotient` witness (binders: all four finite-dimensionality instances, as recorded);
+  NEW `injective_frame_localQuotient`; `kernel_holomorphic` (statement kept) with `U = ⊤`;
+  `QuotientMatrixInput`, `ofQuotientMatrices`, `ofQuotientMatrices_kernel` moved here (types kept).
+- N04 `normalized_frame_exists`, `periodChart_transition`: no `[T2Space B] [SecondCountableTopology B]`;
+  initial frame `frameAt P b₀`.
+- N05 `vectorAtlas_unique` without `hp`; `fibreJ_smooth` without base separation;
+  `fibreAtlas_id_hol`, `period_choice_independent` moved here (types kept, explicit `a R`).
+- N06 `constant_section_coordinates` without base separation.
+- N08 `torusAtlas`, `torusPairAtlas`, `fibreTorusAtlas` (literal `quotientAtlas (fibreAtlas P b) …`),
+  `torus_cover_holomorphic`, `torus_operations`, `lattice_chart_transition`, `frameLattice`,
+  `frameLattice_discrete` without base separation and `IsZLattice`; NEW
+  `fibre_translation_holomorphic`, `fibreTorusAtlas_quotient` (rfl), `fibreTorus_cover_holomorphic`,
+  `HolomorphicPeriodFamily.pair_plane` (rfl); `pair` with the recorded binders;
+  `torus_projection`, `torus_fibres`, `fibre_uniformization` keep the full-lattice signatures.
+- N09 `shearAtlas_counterexample` clause (5): `B (Complex.I • A v) = (I v₁, I v₂ + 2 I v̄₁)` with
+  `A`, `B` the real `mfderiv` of `id` from the standard to the shear structure and back.
+- N10 `complexify_apply`, `complexify_embed`, `re_complexify`, `im_complexify` without the phantom
+  `E F` (`omit fdE fdF`).
+- N11 `affineSection_frame_independent` without base separation.
+- N12 `torusAffine_hol`, `affine_torus_holomorphic`, `affine_torus_biholomorphic` without base
+  separation and `IsZLattice`.
+- N15 `properlyDiscontinuous_of_compact_preimage` without the two `ContinuousConstSMul` premises.
+- N19 NEW `pairsAtlas_fst_hol`, `pairsAtlas_snd_hol`, `descendedFibre_inclusion_hol`;
+  `fibre_affine_hol` (statement kept) by descent.
+- N20 NEW `affineSelfPairs_fst_hol`, `affineSelfPairs_snd_hol`.
+- N22 `pullbackFamily`, `pullbackFamily_plane`, `PullbackTorus`, `pullbackTotalAtlas`,
+  `vector_base_change` without separation/`IsZLattice`; NEW `pullbackTorusHomeomorph_mk`,
+  `pullbackTorus_biholomorphic` (the old comparison), `torus_base_change :
+  Hol (torusAtlas (pullbackFamily P a' f hf) Λ).charts (torusAtlas P Λ).charts (fun p => (f p.1, p.2))`,
+  `pullbackTotal_fst_hol`, `pullbackTotal_snd_hol`, `pullbackTotal_chart`.
+- N24 `affineTranslation_apply_symm`, `affineTranslation_differentials` without `W F` (`omit fdW fdF`).
+- N25 `alternating_compatibility` without `hω`; `period_form_inertia` without `hX hY`;
+  `normalized_J_formula` without `hY hdet`; `normalized_period_form`, `normalized_period_inertia`
+  without `hYsym`; NEW `normalizedSymplecticForm`, `normalizedComplexSymplecticForm`, their
+  `_apply` (rfl), `normalizedComplexSymplecticForm_real`, `normalizedPlane_isotropic`,
+  `normalizedSymplectic_J_invariant`.
+- N27–N29: no statement change; one call site of `atlas_real_isManifold` in
+  `Center/Native/Complex/PeriodFamily.lean` replaced by `ComplexManifold.induced_real_isManifold`.
+
+Proof-route note (N08): the group laws of `torus_fibres` are obtained through
+`fibre_uniformization` at `frameAt P b` (an additive biholomorphism onto `F ⧸ L_b Λ`), instead of
+the product covering suggested in decomposition §3.2; only N08 outputs are used.
+
+### Archive (27 retired declarations, all in `Unused/Geometry/Complex`, registered in `Unused.lean`)
+
+Compiling, with `#print axioms` at the end of each file (all `[propext, Classical.choice, Quot.sound]`):
+`HolomorphicPeriodFamily.finrank_eq` PeriodFrame.lean:58, `mem_contDiffGroupoid_iff_contDiffOn`
+PeriodFrame.lean:38, `graphPlane` PeriodPlane.lean:33, `graphPlane_mem` :36, `graphPlane_unique` :46,
+`period_graph_open` :82, `ker_transverse` MatrixInput.lean:36, `ker_finrank` :86, `kernel_localFrame`
+:106, `map_discreteTopology` TorusFamily.lean:39, `quotientHomeomorph` :52, `quotientHomeomorph_add`
+:62, `quotientHomeomorph_neg` :66, `contMDiffAt_hol_of_chartRep` PeriodFamily.lean:36,
+`contDiffOn_hol_chartRep` :47, `atlas_real_isManifold` :74, `real_chartRep_contDiffAt` :88,
+`contMDiffAt_real_of_chartRep` PeriodChart.lean:34, `lift_openEmbedding_homeomorph_apply`
+Examples/Shear.lean:37, `transport_hol` :46, `holomorphic_local_inverse` Surface/Quotient.lean:31,
+`surface_contMDiffAt_of_chartRep` :65, `surface_chartRep_of_contMDiffAt` :75,
+`continuous_fderiv_of_differentiable` PeriodBasics.lean:27 (24 declarations).
+
+As verbatim source text (they use the old `localFrame` field or reuse a live name; ledger §3
+allows non-compiling archive text): `quotientFrame_exists` PeriodFrame.lean:94, `pair_localFrame`
+TorusFamily.lean:79, old `torus_base_change` BaseChange.lean:51 (3 declarations; the old
+`torus_base_change` text is redundant: its statement and proof live on verbatim as
+`pullbackTorus_biholomorphic`, `Lib/Geometry/Complex/BaseChange.lean:192` — the archive is kept). Replaced proof
+and representation blocks kept as text: old `HolomorphicPeriodFamily` structure, old `frameAt`,
+old `kernel_holomorphic` (PeriodFrame), old `normalized_frame_exists` (PeriodChart), old
+`ofQuotientMatrices` (MatrixInput), old `pair` (TorusFamily), old `pullbackFamily` field
+(BaseChange), old `fibreTorusAtlas`, `torus_fibres`, `fibre_uniformization` (TorusFamily), old
+`fibre_affine_hol` (AffineTorsor), old `shearAtlas_counterexample` (Examples/Shear), the inline
+inverse chart of `rotationChart_exists` (Surface/RotationChart). Their `Lib/AxiomAudit.lean`
+probes were removed; probes for all new names were added.
+
+### §4 aggregate elaboration re-run
+
+Generator `/home/goblin/seats/exchange-complex-C2/scratch/iface/gen.py` (SHA-256 `cc0a1c26…`):
+every ledger §2 signature block, imports exactly the §4 union, each declared name `X` renamed
+`X_c2check` (so references inside later blocks resolve to the production constants; structure
+and instance blocks are not redeclared), then a meta command compares the type of each
+`X_c2check` with the production `X` by `isDefEq` after positional universe instantiation.
+Command: `lake.sh env lean scratch/iface/C2IfaceCheck.lean` (source SHA-256 `3c687ddf…`).
+Result: 279 declarations compared; 278 equal; the one report, `base_coordinate_change`
+(UNIVERSE-COUNT), is a harness artefact (its record is a `∀`-type placed in a section with
+`include`d instances); checked separately as `example : <recorded ∀-type> :=
+@ComplexGeometry.base_coordinate_change` (BCC.lean, `84a7670e…`) → exit 0. The N03 representation
+`example` (localQuotient → QuotientFrame) and the definitional equations recorded with `rfl`
+(`fibreTorusAtlas_quotient`, `pullbackTorusHomeomorph_mk`, `pair_plane`, the symplectic `_apply`
+lemmas, the literal `fibreTorusAtlas`/`frameLattice` bodies) elaborate in the same run. Structures
+checked by hand against §2: `HolomorphicPeriodFamily` (fields plane, transverse, rank,
+localQuotient, verbatim), `QuotientFrame`, `QuotientMatrixInput` (unchanged bytes). Probe sources
+deleted; `git status` clean except the untracked seat brief.
+
+### `#print axioms` of the §2 outputs
+
+`Axioms.lean` (`977239e7…`, deleted): 279 written outputs → 275 × `[propext, Classical.choice,
+Quot.sound]`, 3 × `[propext, Quot.sound]`, 1 × `[propext]`; no `sorryAx`, no other axiom.
+
+### Standing checks (head `3d89cc88` + this receipt)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9904 jobs).`
+  Printed audit lines: 707 × `[propext, Classical.choice, Quot.sound]`, 12 × `[propext, Quot.sound]`,
+  6 × `[propext]`, 0 `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9627 jobs).`;
+  only `sorry` warning: the sanctioned `Challenge.lean:42:8`.
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` →
+  `Build completed successfully (9871 jobs).`
+- `lake.sh build Unused Lib.AxiomAudit` → exit 0 (all archived declarations compile).
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: `Lib/` importing Shared/Hopf/Center/W4W1: none; `Shared/` importing Hopf/Center:
+  none; `Center/` importing Hopf: none; nothing outside `Unused/` imports `Unused`; no
+  `sorry`/`axiom`/`opaque`/`native_decide` in the changed `.lean` files; the changed FREE files
+  name no project constant.
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit
+  Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP` → `closure of
+  Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix
+  Shared.Proof.LCP`; with prefix `Hopf` → `… 103200 constants, 0 from modules with prefix Hopf`.
+  (`Center.Native.Complex.closedRealization`: 53580 constants, 0 / 0.)
+- `git diff --check 991a9365 HEAD` → no output.
+
+### Review fixes (2026-10-23)
+
+Fixes from the independent review `exchange-complex-C2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES);
+no proof term and no §2 statement changed, so the §4 contract needs no re-run.
+
+1. Finding 1 — `Lib/AxiomAudit.lean` probes `fibreAtlas_id_hol`, `fibreTranslation`,
+   `fibre_isQuotientCoveringMap`, `RealForm.pair`, `complexify_embed`, `re_complexify`,
+   `im_complexify`, `torusAffine_hol`, `pairsAtlas`, `pullbackTorusHomeomorph` (commit `54b795fd`):
+   nine × `[propext, Classical.choice, Quot.sound]`, `fibreTranslation` `[propext, Quot.sound]`.
+2. Finding 2 — `vectorAtlas_unique` docstring no longer mentions the removed projection hypothesis
+   (`c04385db`).
+3. Finding 7 — the header of `Unused/Geometry/Complex/Examples/Shear.lean` names the archived
+   `lift_openEmbedding_homeomorph_apply` and `transport_hol` and points to their replacements
+   (`fb9dd2fe`; the two line numbers in the archive list above moved to :37/:46 accordingly).
+4. Finding 3 — the archived `shearAtlas_counterexample` is a comment-text block (not compiled); its
+   text is now byte-identical to `991a9365:Lib/Geometry/Complex/Examples/Shear.lean` lines 121–196
+   (proof via `transport_hol`) (`1ab24370`).
+5. Finding 5 — the archive list notes that the old `torus_base_change` text is redundant with the
+   live `pullbackTorus_biholomorphic` (archive kept) (`b490d793`).
+
+Checks: `lake.sh build Lib.AxiomAudit Lib.Geometry.Complex.PeriodFamily Unused` → `Build completed
+successfully (9586 jobs).`; `git diff --check 991a9365 HEAD` → no output; ledger SHA-256
+`bcd4463a…466b` re-verified.

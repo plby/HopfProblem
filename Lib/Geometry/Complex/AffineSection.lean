@@ -87,7 +87,8 @@ theorem real_chartRep_of_smooth {t : B → V'} (ht : Smooth a.charts (inferInsta
     (b : B) : letI := a.charts
     ∀ z ∈ (chartAt E b).target, ContDiffAt ℝ ∞ (t ∘ (chartAt E b).symm) z := by
   let _i := a.charts
-  have _j := atlas_real_isManifold a
+  have _ja : IsManifold 𝓘(ℂ, E) 1 B := a.manifold
+  have _j : IsManifold 𝓘(ℝ, E) ∞ B := ComplexManifold.induced_real_isManifold
   intro z hz
   have hx : (chartAt E b).symm z ∈ (chartAt E b).source := (chartAt E b).map_target hz
   have ht' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V') ∞ t := ht
@@ -108,7 +109,8 @@ theorem mfderiv_eq_chartRep {t : B → V'}
     letI := a.charts
     mfderiv 𝓘(ℝ, E) 𝓘(ℝ, V') t b = fderiv ℝ (t ∘ (chartAt E b).symm) (chartAt E b b) := by
   let _i := a.charts
-  have _j := atlas_real_isManifold a
+  have _ja : IsManifold 𝓘(ℂ, E) 1 B := a.manifold
+  have _j : IsManifold 𝓘(ℝ, E) ∞ B := ComplexManifold.induced_real_isManifold
   have ht' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, V') ∞ t := ht
   rw [(ht' b).mdifferentiableAt (by simp)|>.mfderiv]
   simp only [writtenInExtChartAt, extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
@@ -236,7 +238,7 @@ theorem affineSection_smooth (h : B → B') (hh : Hol a.charts a'.charts h) (t :
     rw [inverse_frameRealMap P' Q _ hz.2, ContinuousLinearEquiv.coe_coe,
       ← frameRealEquiv_apply P' Q _ hz.2, ContinuousLinearEquiv.symm_apply_apply]
   have hrepA := hrep.contDiffAt (hO.mem_nhds hb₀)
-  refine contMDiffAt_real_of_chartRep ?_ hrepA
+  refine ComplexManifold.real_contMDiffAt_of_chartRep ?_ hrepA
   have hc : ContinuousAt ((t ∘ e.symm) ∘ e) b₀ :=
     ContinuousAt.comp (f := e) hrepA.continuousAt (e.continuousAt (mem_chart_source E b₀))
   refine hc.congr ?_
@@ -266,7 +268,7 @@ theorem chartRep_split_change {t : B → V'}
     rw [e.left_inv hb']
     exact mem_chart_source E b'
   have hτ : ContDiffOn ℂ 1 (e.symm.trans e') (e.symm.trans e').source :=
-    (mem_contDiffGroupoid_iff_contDiffOn.1
+    (ComplexManifold.mem_contDiffGroupoid_iff.1
       ((contDiffGroupoid 1 𝓘(ℂ, E)).compatible_of_mem_maximalAtlas
         (StructureGroupoid.chart_mem_maximalAtlas _ b)
         (StructureGroupoid.chart_mem_maximalAtlas _ b'))).1
@@ -352,7 +354,7 @@ theorem affineSection_iff_differential (h : B → B') (hh : Hol a.charts a'.char
   · intro hA Q
     show ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F') 1 (fun b => Q.matrix (h b) (R'.embed (t b))) _
     intro b hbQ
-    refine ContMDiffAt.contMDiffWithinAt (contMDiffAt_hol_of_chartRep ?_ ?_)
+    refine ContMDiffAt.contMDiffWithinAt (ComplexManifold.contMDiffAt_of_chartRep ?_ ?_)
     · have hQc : ContinuousAt Q.matrix (h b) :=
         (Q.holomorphic : ContMDiffOn 𝓘(ℂ, E') 𝓘(ℂ, W' →L[ℂ] F') 1 _ _).continuousOn.continuousAt
           (Q.domain.2.mem_nhds hbQ)
@@ -392,7 +394,7 @@ theorem affineSection_iff_differential (h : B → B') (hh : Hol a.charts a'.char
 end
 
 section
-variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {B : Type uB} [TopologicalSpace B]
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E]
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W]

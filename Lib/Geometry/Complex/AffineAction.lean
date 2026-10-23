@@ -94,7 +94,7 @@ theorem affine_contMDiffAt (h : B → B') (hh : Hol a.charts a'.charts h)
   have hh' : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E') 1 h := hh
   have htc : ContinuousAt t p.1 := continuousAt_of_frame P' h hh t U hU
     (fun Q' => (ht Q' : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, F') 1 _ _).continuousOn) hp
-  refine contMDiffAt_hol_of_chartRep ((hh'.continuous.continuousAt.comp continuousAt_fst).prodMk
+  refine ComplexManifold.contMDiffAt_of_chartRep ((hh'.continuous.continuousAt.comp continuousAt_fst).prodMk
     ((A.continuous.continuousAt.comp continuousAt_snd).add (htc.comp continuousAt_fst))) ?_
   set Q := frameAt P p.1
   set e := baseChartAt P p.1
@@ -114,7 +114,7 @@ theorem affine_contMDiffAt (h : B → B') (hh : Hol a.charts a'.charts h)
     (contMDiffOn_symm_of_mem_maximalAtlas (baseChartAt_mem_maximalAtlas P p.1)).mono
       inter_subset_left
   have hH : ContDiffOn ℂ 1 (e' ∘ h ∘ e.symm) S :=
-    (contDiffOn_hol_chartRep hh' (baseChartAt_mem_maximalAtlas P p.1)
+    (ComplexManifold.contDiffOn_chartRep hh' (baseChartAt_mem_maximalAtlas P p.1)
       (baseChartAt_mem_maximalAtlas P' (h p.1))).mono fun z hz => ⟨hz.1, hz.2.2⟩
   have hCe : ContDiffOn ℂ 1 (C ∘ e.symm) S :=
     contMDiffOn_iff_contDiffOn.1 (hC'.comp hes hSsub)
@@ -145,7 +145,7 @@ theorem affine_contMDiffAt (h : B → B') (hh : Hol a.charts a'.charts h)
   refine Prod.ext rfl ?_
   show Q'.matrix (h (e.symm q.1)) (R'.embed (A ((frameRealEquiv P Q (e.symm q.1) hb).symm q.2) +
     t (e.symm q.1))) = C (e.symm q.1) q.2 + Q'.matrix (h (e.symm q.1)) (R'.embed (t (e.symm q.1)))
-  rw [map_add, map_add, ← complexify_embed (E := E) (F := F) (R := R) (R' := R') A,
+  rw [map_add, map_add, ← complexify_embed (R := R) (R' := R') A,
     hCeq _ (hSsub q.1 hq.1), ← frameRealEquiv_apply P Q _ hb,
     ContinuousLinearEquiv.apply_symm_apply]
 

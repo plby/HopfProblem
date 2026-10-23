@@ -184,38 +184,21 @@ theorem rotationChart_exists (s : S) (u : OpenPartialHomeomorph S ℂ)
     rw [hs1, inv_mul_cancel₀ (by exact_mod_cast Fintype.card_ne_zero)] at h₁
     exact h₁
   -- the inverse function theorem
-  have hFc : ContDiffAt ℂ 1 F 0 := hF.contDiffAt (hD.mem_nhds h0D)
-  have hFstrict : HasStrictDerivAt F 1 0 := by
-    have := hFc.hasStrictDerivAt one_ne_zero
-    rwa [hFd.deriv] at this
-  let D' : Set ℂ := D ∩ deriv F ⁻¹' {0}ᶜ
-  have hD' : IsOpen D' :=
-    (hF.continuousOn_deriv_of_isOpen hD le_rfl).isOpen_inter_preimage hD isClosed_singleton.isOpen_compl
-  have h0D' : (0 : ℂ) ∈ D' := ⟨h0D, by
-    show deriv F 0 ∉ ({0} : Set ℂ)
+  obtain ⟨ψ, hψF, h0ψ, hψsrc, hψshol⟩ := holomorphic_inverse_chart hD hF h0D (by
     rw [hFd.deriv]
-    exact one_ne_zero⟩
-  let ψ₁ := (hFstrict.hasStrictFDerivAt_equiv one_ne_zero).toOpenPartialHomeomorph F
-  let ψ := ψ₁.restrOpen D' hD'
-  have hψsrc : ψ.source ⊆ D' := fun z hz => hz.2
-  have h0ψ : (0 : ℂ) ∈ ψ.source :=
-    ⟨(hFstrict.hasStrictFDerivAt_equiv one_ne_zero).mem_toOpenPartialHomeomorph_source, h0D'⟩
-  have hψhol : ContDiffOn ℂ 1 ψ ψ.source := hF.mono fun z hz => (hψsrc hz).1
-  have hψshol : ContDiffOn ℂ 1 ψ.symm ψ.target := by
-    have hdiff : DifferentiableOn ℂ ψ.symm ψ.target := fun w hw => by
-      have hx := ψ.map_target hw
-      have hne : deriv F (ψ.symm w) ≠ 0 := (hψsrc hx).2
-      have hder : HasDerivAt ψ (deriv F (ψ.symm w)) (ψ.symm w) :=
-        ((hF.contDiffAt (hD.mem_nhds (hψsrc hx).1)).differentiableAt one_ne_zero).hasDerivAt
-      exact (ψ.hasDerivAt_symm hw hne hder).differentiableAt.differentiableWithinAt
-    exact hdiff.contDiffOn ψ.open_target
+    exact one_ne_zero)
+  have hψhol : ContDiffOn ℂ 1 ψ ψ.source := by
+    rw [hψF]
+    exact hF.mono hψsrc
   -- the averaged chart
   let c₀ := u.trans ψ
   have hc₀ : ∀ p ∈ c₀.source, c₀ p = φ p := fun p hp => by
+    show ψ (u p) = φ p
+    rw [hψF]
     show φ (u.symm (u p)) = φ p
     rw [u.left_inv hp.1]
   have hc₀N : c₀.source ⊆ N.domain := fun p hp => by
-    have h₁ : u p ∈ D := (hψsrc hp.2).1
+    have h₁ : u p ∈ D := hψsrc hp.2
     have h₂ := h₁.2
     rwa [mem_preimage, u.left_inv hp.1] at h₂
   have hsc₀ : s ∈ c₀.source := ⟨hs, by show u s ∈ ψ.source; rw [hz]; exact h0ψ⟩
@@ -342,8 +325,8 @@ theorem rotationChart_exists (s : S) (u : OpenPartialHomeomorph S ℂ)
     exact h₁.mono fun w hw => hw.1
   · refine hFd.congr_of_eventuallyEq ?_
     filter_upwards [u.open_target.mem_nhds h0D.1] with z hz
-    show F (u (u.symm z)) = F z
-    rw [u.right_inv hz]
+    show ψ (u (u.symm z)) = F z
+    rw [hψF, u.right_inv hz]
   · intro h p hp
     rw [hcoord_src] at hp
     rw [hcoord_c₀, hcoord_c₀, hc₀ _ (hWsub (hWinv h p hp.1)), hc₀ _ hp.2.1, hφeq]

@@ -33,30 +33,6 @@ namespace ComplexGeometry
 
 section
 
-/-- The holomorphic inverse function theorem in one variable: a holomorphic map with nonzero
-derivative restricts to a chart around the point with holomorphic inverse. -/
-theorem holomorphic_local_inverse {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
-    (hf : ContDiffOn ℂ 1 f D) {z₀ : ℂ} (hz₀ : z₀ ∈ D) (hd : deriv f z₀ ≠ 0) :
-    ∃ ψ : OpenPartialHomeomorph ℂ ℂ, (⇑ψ = f) ∧ z₀ ∈ ψ.source ∧ ψ.source ⊆ D ∧
-      ContDiffOn ℂ 1 ψ.symm ψ.target := by
-  have hstrict : HasStrictDerivAt f (deriv f z₀) z₀ :=
-    (hf.contDiffAt (hD.mem_nhds hz₀)).hasStrictDerivAt one_ne_zero
-  let D' : Set ℂ := D ∩ deriv f ⁻¹' {0}ᶜ
-  have hD' : IsOpen D' :=
-    (hf.continuousOn_deriv_of_isOpen hD le_rfl).isOpen_inter_preimage hD
-      isClosed_singleton.isOpen_compl
-  let ψ₁ := (hstrict.hasStrictFDerivAt_equiv hd).toOpenPartialHomeomorph f
-  let ψ := ψ₁.restrOpen D' hD'
-  refine ⟨ψ, rfl, ⟨(hstrict.hasStrictFDerivAt_equiv hd).mem_toOpenPartialHomeomorph_source,
-    hz₀, hd⟩, fun z hz => hz.2.1, ?_⟩
-  have hdiff : DifferentiableOn ℂ ψ.symm ψ.target := fun w hw => by
-    have hx := ψ.map_target hw
-    have hne : deriv f (ψ.symm w) ≠ 0 := hx.2.2
-    have hder : HasDerivAt ψ (deriv f (ψ.symm w)) (ψ.symm w) :=
-      ((hf.contDiffAt (hD.mem_nhds hx.2.1)).differentiableAt one_ne_zero).hasDerivAt
-    exact (ψ.hasDerivAt_symm hw hne hder).differentiableAt.differentiableWithinAt
-  exact hdiff.contDiffOn ψ.open_target
-
 /-- A local branch of the `m`-th root near a nonzero point. -/
 theorem local_root_branch (m : ℕ) (hm : 0 < m) {z₀ : ℂ} (hz₀ : z₀ ≠ 0) {r : ℝ}
     (hr : z₀ ∈ Metric.ball (0 : ℂ) r) :
@@ -68,7 +44,7 @@ theorem local_root_branch (m : ℕ) (hm : 0 < m) {z₀ : ℂ} (hz₀ : z₀ ≠ 
   have hd : deriv (fun z : ℂ => z ^ m) z₀ ≠ 0 := by
     rw [deriv_pow_field]
     exact mul_ne_zero (Nat.cast_ne_zero.2 hm.ne') (pow_ne_zero _ hz₀)
-  obtain ⟨ψ, hψ, hz₀ψ, hψD, hψs⟩ := holomorphic_local_inverse hD hf ⟨hr, hz₀⟩ hd
+  obtain ⟨ψ, hψ, hz₀ψ, hψD, hψs⟩ := holomorphic_inverse_chart hD hf ⟨hr, hz₀⟩ hd
   have hw₀ : z₀ ^ m ∈ ψ.target := by
     have := ψ.map_source hz₀ψ
     rwa [hψ] at this
@@ -145,36 +121,6 @@ theorem powerSeries_descent (m : ℕ) (hm : 0 < m) (r : ℝ) (hr : 0 < r)
       rw [hroot0]
       exact (hf.differentiableAt (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self hr))).continuousAt
     exact hfc.comp hrootc
-
-end
-
-/-! ### Chart representations -/
-
-section
-variable {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
-variable {Y : Type v} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
-variable {M : Type w} [TopologicalSpace M] [ChartedSpace X M]
-variable {N : Type uB} [TopologicalSpace N] [ChartedSpace Y N]
-
-/-- A map continuous at `x` whose representation in the preferred charts is holomorphic at the
-image of `x` is holomorphic at `x`. -/
-theorem surface_contMDiffAt_of_chartRep {f : M → N} {x : M} (hc : ContinuousAt f x)
-    (h : ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x)) :
-    ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x := by
-  rw [contMDiffAt_iff]
-  refine ⟨hc, ?_⟩
-  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
-
-/-- The representation of a holomorphic map in the preferred charts is holomorphic. -/
-theorem surface_chartRep_of_contMDiffAt {f : M → N} {x : M}
-    (hf : ContMDiffAt 𝓘(ℂ, X) 𝓘(ℂ, Y) 1 f x) :
-    ContDiffAt ℂ 1 (chartAt Y (f x) ∘ f ∘ (chartAt X x).symm) (chartAt X x x) := by
-  have h := (contMDiffAt_iff.1 hf).2
-  simpa only [extChartAt_coe, extChartAt_coe_symm, modelWithCornersSelf_coe,
-    modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-    contDiffWithinAt_univ, Function.comp_apply, id_eq] using h
 
 end
 
@@ -537,7 +483,7 @@ theorem surface_quotient_holomorphic :
   let _i := a.charts
   let _q := (surfaceQuotientAtlas a hG).charts
   intro p
-  refine surface_contMDiffAt_of_chartRep continuous_quot_mk.continuousAt ?_
+  refine ComplexManifold.contMDiffAt_of_chartRep continuous_quot_mk.continuousAt ?_
   let c := rotationChartAt a hG (Quotient.mk (MulAction.orbitRel G S) p)
   have hsat := (saturated_coordinate a hG c).2
   have hp : p ∈ ⋃ g : G, (fun x : S => g • x) '' c.coordinate.source :=
@@ -547,7 +493,7 @@ theorem surface_quotient_holomorphic :
   have h₁ : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1
       (fun q : S => surfaceOrbitChart a c (Quotient.mk _ q)) p :=
     (hsat : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).contMDiffAt (hopen.mem_nhds hp)
-  have h₂ := surface_chartRep_of_contMDiffAt h₁
+  have h₂ := contDiffAt_chartRep_of_contMDiffAt_hol h₁
   exact h₂
 
 /-- An invariant holomorphic function descends to a holomorphic function on the orbit space. -/
@@ -564,7 +510,7 @@ theorem surface_invariant_descent (f : S → ℂ)
     obtain ⟨g, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
     exact hi g q
   refine ⟨F, fun x => ?_, fun p => rfl⟩
-  refine surface_contMDiffAt_of_chartRep
+  refine ComplexManifold.contMDiffAt_of_chartRep
     (Continuous.quotient_lift hf'.continuous _).continuousAt ?_
   let c := rotationChartAt a hG x
   show ContDiffAt ℂ 1 (F ∘ (surfaceOrbitChart a c).symm) (surfaceOrbitChart a c x)
@@ -651,9 +597,9 @@ theorem surfaceQuotientAtlas_unique (c : Atlas ℂ (MulAction.orbitRel.Quotient 
       exact ((hc _ _ r).1 : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).contMDiffAt
         ((surfaceOrbitChart a r).open_source.mem_nhds
           (@mem_chart_source ℂ _ _ _ (surfaceQuotientAtlas a hG).charts x))
-    have h₂ := @surface_chartRep_of_contMDiffAt ℂ _ _ ℂ _ _ _ _ c.charts ℂ _ _ _ x h₁
-    exact @surface_contMDiffAt_of_chartRep ℂ _ _ ℂ _ _ _ _ c.charts _ _
-      (surfaceQuotientAtlas a hG).charts id x continuousAt_id h₂
+    have h₂ := @contDiffAt_chartRep_of_contMDiffAt_hol ℂ _ _ ℂ _ _ _ _ c.charts ℂ _ _ _ x h₁
+    exact @ComplexManifold.contMDiffAt_of_chartRep ℂ _ _ ℂ _ _ _ _ c.charts _ _
+      (surfaceQuotientAtlas a hG).charts 1 id x continuousAt_id h₂
   · intro x
     let r := rotationChartAt a hG x
     let e := surfaceOrbitChart a r
@@ -663,10 +609,10 @@ theorem surfaceQuotientAtlas_unique (c : Atlas ℂ (MulAction.orbitRel.Quotient 
       let _c := c.charts
       exact ((hc _ _ r).2 : ContMDiffOn 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 _ _).contMDiffAt
         (e.open_target.mem_nhds (e.map_source hx))
-    have h₂ := @surface_chartRep_of_contMDiffAt ℂ _ _ ℂ _ _ ℂ _ _ _ _ c.charts e.symm (e x) h₁
+    have h₂ := @contDiffAt_chartRep_of_contMDiffAt_hol ℂ _ _ ℂ _ _ ℂ _ _ _ _ c.charts e.symm (e x) h₁
     rw [e.left_inv hx] at h₂
-    refine @surface_contMDiffAt_of_chartRep ℂ _ _ ℂ _ _ _ _ (surfaceQuotientAtlas a hG).charts _ _
-      c.charts id x continuousAt_id ?_
+    refine @ComplexManifold.contMDiffAt_of_chartRep ℂ _ _ ℂ _ _ _ _
+      (surfaceQuotientAtlas a hG).charts _ _ c.charts 1 id x continuousAt_id ?_
     refine (h₂.comp _ ?_).congr_of_eventuallyEq ?_
     · exact contDiffAt_id
     · filter_upwards [e.open_target.mem_nhds (e.map_source hx)] with w hw

@@ -989,8 +989,7 @@ theorem transporter_preimage (p : X → Y) (hp : Function.Surjective p)
 
 /-- An action is properly discontinuous when it is the image of a properly discontinuous action
 under a continuous equivariant surjection with compact preimages of compact sets. -/
-theorem properlyDiscontinuous_of_compact_preimage [ContinuousConstSMul G X]
-    [ContinuousConstSMul G Y] [ProperlyDiscontinuousSMul G X]
+theorem properlyDiscontinuous_of_compact_preimage [ProperlyDiscontinuousSMul G X]
     (p : X → Y) (hc : Continuous p) (hp : Function.Surjective p)
     (he : ∀ (g : G) (x : X), p (g • x) = g • p x)
     (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K)) :
