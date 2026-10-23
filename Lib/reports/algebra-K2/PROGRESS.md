@@ -43,10 +43,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B29 | N29 | B29 commit (`feat(Lib): a nontrivial word in the kernel of every triangle representation`) |
 | B30 | N30 | B30 commit (`feat(Lib): rank restrictions for the nilpotent of a pair`) |
 | B31 | N31 | B31 commit (`feat(Lib): the universal square of the exchange element`) |
+| B32 | N32 | B32 commit (`feat(Lib): exclusion of conjugates by a vector with 2 v ≠ 0`) |
 
 ## Next
 
-B32 (N32): `not_conjugate_of_two_smul_ne_zero`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
+B33 (N33): `eigenvector_obstruction` and the five two-torsion and scalar-extension theorems, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
 
 ## Blocked / returns
 

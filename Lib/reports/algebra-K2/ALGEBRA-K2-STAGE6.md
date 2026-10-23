@@ -553,3 +553,12 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N31 matched (whitespace normalised)
 - axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B32 (N32) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B32 commit (`feat(Lib): exclusion of conjugates by a vector with 2 v ≠ 0`)
+- outputs (1): `not_conjugate_of_two_smul_ne_zero`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N32 matched (whitespace normalised)
+- axioms (outputs and helpers): 1 names; 0 none, 1 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

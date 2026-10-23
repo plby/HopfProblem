@@ -12753,3 +12753,5 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.baseChangePair_four
 #check @ProjectorExchange.conjRingHom
 #print axioms ProjectorExchange.conjRingHom
+#check @ProjectorExchange.not_conjugate_of_two_smul_ne_zero
+#print axioms ProjectorExchange.not_conjugate_of_two_smul_ne_zero

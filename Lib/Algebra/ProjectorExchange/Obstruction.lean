@@ -186,4 +186,22 @@ theorem baseChangePair_four {R : Type u} [CommRing R] (A : Type w) [CommRing A] 
   by simp only [triangleFour, baseChangePair, two_mul, LinearMap.baseChange_mul,
     LinearMap.baseChange_sub, LinearMap.baseChange_add, LinearMap.baseChange_one]
 
+/-- An operator fixed by its square on a vector `v` with `2 v ≠ 0` is not conjugate to the element
+of square `-1` of a pair. -/
+theorem not_conjugate_of_two_smul_ne_zero {R : Type u} [CommRing R] {E : Type v}
+    [AddCommGroup E] [Module R E] (A : Module.End R E) (v : E)
+    (hv : (A ^ 2) v = v) (h2 : (2 : ℤ) • v ≠ 0) :
+    ¬ ∃ (s : Pair (Module.End R E)) (h : E ≃ₗ[R] E),
+      A = h.toLinearMap * triangleFour s * h.symm.toLinearMap := by
+  rintro ⟨s, h, rfl⟩
+  have h44 : ∀ y, triangleFour s (triangleFour s y) = -y := fun y => by
+    rw [← Module.End.mul_apply, ← pow_two, (triangle_identities s).2.1]; rfl
+  have hA : ((h.toLinearMap * triangleFour s * h.symm.toLinearMap) ^ 2) v = -v := by
+    simp [pow_two, Module.End.mul_apply, h44]
+  rw [hA] at hv
+  apply h2
+  rw [two_zsmul]
+  nth_rewrite 1 [← hv]
+  exact neg_add_cancel v
+
 end ProjectorExchange
