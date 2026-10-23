@@ -3942,7 +3942,7 @@ registered hypothesis; N08 is not registered as a completed module.
 
 ## C3-N08 — completed pullback covering, 2026-10-24
 
-Commit: the boundary commit containing this section; hash resolved in the next report update.
+Commit: `42f1abff`.
 Model: GPT-6 (Codex), effort xhigh.
 
 `Lib/Geometry/Complex/Surface/BranchedCover.lean` implements the exact germ
@@ -4028,3 +4028,55 @@ Current-HEAD probe: exit 0, before their use in N09.
   (x : X) (d : ComplexGeometry.CenteredCurveChart a x), ↑d.chart.symm 0 = x
 @ComplexGeometry.liftGerm_contDiffAt_analytic : ∀ {F : ℂ → ℂ} {z : ℂ}, ContDiffAt ℂ 1 F z → AnalyticAt ℂ F z
 ```
+
+## C3-N09 — meromorphic normal-form checkpoint, 2026-10-24
+
+`N09-PREFIX.md` (checkpoint `2cbc76fa`) archives six checked declarations,
+including `curveMeromorphic_coordinate_independent`,
+`curveMeromorphic_finite_order`, and `curveMeromorphic_holomorphic_iff`.
+Source and axiom probe: exit 0.
+`N09Partial type comparison: 3 match; 0 mismatches`.
+All six axiom sets are within `[propext, Classical.choice, Quot.sound]`.
+The global meromorphic root and its based uniqueness are not yet implemented.
+No mismatch, mathematical return, or new registered hypothesis is established.
+The incomplete source is in the seat scratch directory and preserved verbatim
+in the branch's prefix report; it is not registered as a completed module.
+
+## Comprehensive checkpoint checks — 2026-10-24, N07 and N08 registered
+
+Model: GPT-6 (Codex), effort xhigh. All Lake calls used the guarded seat wrapper,
+`taskset -c 16-19`, and the required safe-directory environment. No package
+modification or wrapper exit 99 occurred.
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9931 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9647 jobs).`
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` → `Build completed successfully (9891 jobs).`
+- Printed axioms: standard 837 sets, chain 1 set, audits 8410 sets; zero outside `[propext, Classical.choice, Quot.sound]`.
+- `python3 scripts/lib_stock_census.py --check` → stock declarations under Hopf: 38; `ratchet PASS: 38 <= baseline 1648`.
+- Lib / Shared / Center import isolation: zero violations.
+- `git diff --check`: passed.
+
+Existing charged-target closure checks:
+
+```text
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Shared.Proof.LCP
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Shared.Proof.LCP
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.GraphAlgebra Center.Native.Complex.native_hermitian_signature Hopf
+closure of Center.Native.Complex.native_hermitian_signature: 32816 constants, 0 from modules with prefix Hopf
+```
+
+New N08 theorem closure checks:
+
+```text
+lake.sh env lean --run scripts/closure_count.lean Lib.Geometry.Complex.Surface.BranchedCover ComplexGeometry.branchedCover_unique_based_lift Shared.Proof.LCP
+closure of ComplexGeometry.branchedCover_unique_based_lift: 50536 constants, 0 from modules with prefix Shared.Proof.LCP
+lake.sh env lean --run scripts/closure_count.lean Lib.Geometry.Complex.Surface.BranchedCover ComplexGeometry.branchedCover_unique_based_lift Hopf
+closure of ComplexGeometry.branchedCover_unique_based_lift: 50536 constants, 0 from modules with prefix Hopf
+```
+
+The final `Center.Native.Complex.PeriodPlane` module is not implemented yet.
+Its eventual main charged output still needs the requested closure checks at
+packet completion. The packet remains incomplete: 18 of 49 nodes complete,
+31 remaining, next C3-N09 with three of five outputs checked. No new returns.
+This seat completed N03 `42e91a02`, N06 `ebf09986`, N49 `8655965f`,
+N07 `dee35a33`, and N08 `42f1abff`, preserving the 13 previously landed nodes.

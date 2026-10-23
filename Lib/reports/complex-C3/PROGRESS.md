@@ -38,7 +38,7 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N07: `dee35a33`, 27 outputs. Focused build: `Build completed successfully (8730 jobs).` All 27 public types match; all 213 declaration axiom sets are permitted.
 
-- C3-N08: boundary commit containing this entry, 37 outputs. Focused build: `Build completed successfully (8731 jobs).` All 37 frozen types match; all 95 declaration axiom sets are permitted. Completed covering, atlas, regular fibres, and unique based lift.
+- C3-N08: `42f1abff`, 37 outputs. Focused build: `Build completed successfully (8731 jobs).` All 37 frozen types match; all 95 declaration axiom sets are permitted. Completed covering, atlas, regular fibres, and unique based lift.
 
 ## In progress
 
@@ -46,17 +46,25 @@ N03, N06, N49, N07, and N08 are complete against the amended ledger.
 Eighteen boundaries are complete. All prefix reports are historical checkpoints;
 the production files contain the complete proofs. No new return is established.
 
-Next is N09. Its record has been read; implementation has not started.
+N09 is in progress. `N09-PREFIX.md` preserves six checked declarations,
+including three of its five frozen outputs. Coordinate independence, finite
+order, and the holomorphicity criterion are proved. The global meromorphic
+root and based uniqueness remain. No new return or registered hypothesis.
 
-The comprehensive standard, chain, and audit builds previously passed with
-N49 registered (9929 / 9645 / 9889 jobs); a refresh is due before the final
-handoff with N07 registered. Existing GraphAlgebra charged-target closures were
-zero for Shared.Proof.LCP and Hopf. The final PeriodPlane target is not built yet.
+The comprehensive checks have been refreshed with N07 and N08 registered:
+standard / chain / audits passed (9931 / 9647 / 9891 jobs). All printed axiom
+sets are permitted. Census: 38, ratchet PASS; isolation: zero violations.
+GraphAlgebra charged-target closures: 32816 constants, zero Shared.Proof.LCP
+and Hopf dependencies. N08 based-lift closures: 50536 constants, zero for both
+prefixes. The final PeriodPlane target is not implemented; its closure check
+remains due at packet completion.
 
 ## Next
 
-C3-N09 and the remaining boundaries in ledger order, skipping the
-thirteen previously completed nodes above. Check every definition's explicit binders.
+Restore `N09-PREFIX.md`, prove its two remaining outputs, run the focused check,
+register and commit that boundary, then continue the remaining ledger order.
+Skip all eighteen completed nodes. Check every definition's explicit binders.
+Thirty-one nodes remain incomplete; none is currently blocked by a return.
 
 ## Blocked
 
