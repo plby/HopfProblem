@@ -12211,3 +12211,50 @@ is an evidence command rather than library content.
 #print axioms Geometry.Toric.A2.baseIncl_topClass_coordinates
 #check @Geometry.Toric.A2.angularIncl_topClass_coordinates
 #print axioms Geometry.Toric.A2.angularIncl_topClass_coordinates
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Basic` (marked lattice extensions, B01) -/
+
+#check @MarkedLatticeExtension.Aut
+#print axioms MarkedLatticeExtension.Aut
+#check @MarkedLatticeExtension.MarkedExtension
+#print axioms MarkedLatticeExtension.MarkedExtension
+#check @MarkedLatticeExtension.Presentation
+#print axioms MarkedLatticeExtension.Presentation
+#check @MarkedLatticeExtension.MarkedIso
+#print axioms MarkedLatticeExtension.MarkedIso
+#check @MarkedLatticeExtension.kernelAction
+#print axioms MarkedLatticeExtension.kernelAction
+#check @MarkedLatticeExtension.kernelAction_apply
+#print axioms MarkedLatticeExtension.kernelAction_apply
+#check @MarkedLatticeExtension.splitEquiv
+#print axioms MarkedLatticeExtension.splitEquiv
+#check @MarkedLatticeExtension.splitEquiv_apply
+#print axioms MarkedLatticeExtension.splitEquiv_apply
+#check @MarkedLatticeExtension.splitEquiv_symm
+#print axioms MarkedLatticeExtension.splitEquiv_symm
+#check @MarkedLatticeExtension.kernel_lattice
+#print axioms MarkedLatticeExtension.kernel_lattice
+#check @MarkedLatticeExtension.extract
+#print axioms MarkedLatticeExtension.extract
+#check @MarkedLatticeExtension.extract_equations
+#print axioms MarkedLatticeExtension.extract_equations
+#check @MarkedLatticeExtension.extract_charge
+#print axioms MarkedLatticeExtension.extract_charge
+#check @MarkedLatticeExtension.triangular
+#print axioms MarkedLatticeExtension.triangular
+#check @MarkedLatticeExtension.reconstruct
+#print axioms MarkedLatticeExtension.reconstruct
+#check @MarkedLatticeExtension.reconstruct_apply
+#print axioms MarkedLatticeExtension.reconstruct_apply
+#check @MarkedLatticeExtension.reconstruct_lattice
+#print axioms MarkedLatticeExtension.reconstruct_lattice
+#check @MarkedLatticeExtension.triangular_apply
+#print axioms MarkedLatticeExtension.triangular_apply
+#check @MarkedLatticeExtension.triangular_symm_apply
+#print axioms MarkedLatticeExtension.triangular_symm_apply
+#check @MarkedLatticeExtension.reconstruct_data
+#print axioms MarkedLatticeExtension.reconstruct_data
+#check @MarkedLatticeExtension.reconstructionIso
+#print axioms MarkedLatticeExtension.reconstructionIso
+#check @MarkedLatticeExtension.extract_reconstruct
+#print axioms MarkedLatticeExtension.extract_reconstruct
