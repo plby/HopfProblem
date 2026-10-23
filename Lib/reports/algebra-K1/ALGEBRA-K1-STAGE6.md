@@ -13,6 +13,19 @@ Signature check: every recorded declaration of a boundary's node records (`signa
 ledger §2) is found verbatim, modulo whitespace, in the destination file (docstrings ignored);
 the namespace/universe/variable context of every record is reproduced verbatim per node.
 
+## Actual supplier signatures
+
+All 150 already-green external APIs named in the `dependencies` fields of the 47 records were
+`#check`ed at `304a1391` in one file importing the existing modules of the records' import lists
+(`lake.sh env lean`, exit 0, no error). The project-side files that define them
+(`Lib/Algebra/Module/FreeIntSubmodule.lean`, `Lib/GroupTheory/FreeProduct/Torsion.lean`,
+`Lib/LinearAlgebra/ExteriorPower/ExteriorProductCoordinates.lean`, `Lib/LinearAlgebra/SquareZero.lean`,
+`Lib/RepresentationTheory/CyclicIntegralAlgebra.lean`, `Center/Native/{BaseFaithful,
+DeckGroupCharacter,FinitePointLattices,LatticeTableHigher,OpenCenter,TriangleGroup,Lattice,
+LatticeTable}.lean`) differ from the frozen `e001c3bc` only by insertions (in
+`FinitePointLattices` and `CyclicIntegralAlgebra`); no recorded type changed, so no Stage-5
+return arises from the head move. The verbatim `#check` output is `Lib/reports/algebra-K1/SUPPLIER-SIGNATURES.md`.
+
 ## Boundaries
 
 ### B01 — N01–N05, `Lib/Algebra/MarkedLatticeExtensions/Basic.lean`
@@ -25,5 +38,24 @@ the namespace/universe/variable context of every record is reproduced verbatim p
 - focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Basic` →
   `Build completed successfully (2410 jobs).`
 - axioms: 22 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B01 commit (hash recorded in the next boundary's entry).
+- commit: `9e341e40`.
 
+### B02 — N06–N08, `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean`
+
+- header `module` / `public import` / `@[expose] public noncomputable section`; registered in
+  `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- constructor data as in the representation tables (`gauge`, `gaugeMap`, `gaugeIso`,
+  `comparisonMap`, `comparisonIso`, both groupoids' `Hom`, `reconstructionFunctor`,
+  `restrictPresentation`). `reconstructionEquivalence` is `reconstructionFunctor.asEquivalence`
+  (faithful, full, essentially surjective via `reconstructionIso` along a chosen charge-one vector).
+- public helper declarations (Lean details, no new mathematics; public because exposed definition
+  bodies of the module system cannot refer to private declarations): `presentation_ext`,
+  `presentationIso_ext`, `markedIso_ext`, `presentationIsoRefl`, `presentationIsoTrans`,
+  `presentationIsoSymm`, `markedIsoRefl`, `markedIsoTrans`, `markedIsoSymm` (the groupoid
+  structures), `markedIso_reconstruct_totalEquiv`, `presentationIsoOfMarkedIso` and its two
+  inverse laws, the inverse of `all_isomorphisms`.
+- outputs: the 30 names of ledger §3 B02, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Gauge` → `Build completed successfully (2412 jobs).`
+- axioms: 30 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B02 commit (hash recorded in the next boundary's entry).

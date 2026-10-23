@@ -857,6 +857,7 @@ import Lib.Topology.Homotopy.UnitIntervalContractible
 import Lib.Geometry.Toric.A2.MixedCycleCoordinates
 import Lib.Geometry.Toric.A2.PlanarHexagon
 import Lib.Algebra.MarkedLatticeExtensions.Basic
+import Lib.Algebra.MarkedLatticeExtensions.Gauge
 
 /-!
 # Reusable V10 Section 6 library

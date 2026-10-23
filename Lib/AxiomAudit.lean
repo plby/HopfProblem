@@ -12258,3 +12258,66 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.reconstructionIso
 #check @MarkedLatticeExtension.extract_reconstruct
 #print axioms MarkedLatticeExtension.extract_reconstruct
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Gauge` (marked lattice extensions, B02) -/
+
+#check @MarkedLatticeExtension.gauge
+#print axioms MarkedLatticeExtension.gauge
+#check @MarkedLatticeExtension.gaugeMap
+#print axioms MarkedLatticeExtension.gaugeMap
+#check @MarkedLatticeExtension.gaugeIso
+#print axioms MarkedLatticeExtension.gaugeIso
+#check @MarkedLatticeExtension.splitting_change
+#print axioms MarkedLatticeExtension.splitting_change
+#check @MarkedLatticeExtension.splitting_torsor
+#print axioms MarkedLatticeExtension.splitting_torsor
+#check @MarkedLatticeExtension.gauge_data
+#print axioms MarkedLatticeExtension.gauge_data
+#check @MarkedLatticeExtension.gaugeMap_apply
+#print axioms MarkedLatticeExtension.gaugeMap_apply
+#check @MarkedLatticeExtension.PresentationIso
+#print axioms MarkedLatticeExtension.PresentationIso
+#check @MarkedLatticeExtension.comparisonMap
+#print axioms MarkedLatticeExtension.comparisonMap
+#check @MarkedLatticeExtension.comparisonIso
+#print axioms MarkedLatticeExtension.comparisonIso
+#check @MarkedLatticeExtension.comparison_coherence
+#print axioms MarkedLatticeExtension.comparison_coherence
+#check @MarkedLatticeExtension.gauge_coherence
+#print axioms MarkedLatticeExtension.gauge_coherence
+#check @MarkedLatticeExtension.comparisonMap_apply
+#print axioms MarkedLatticeExtension.comparisonMap_apply
+#check @MarkedLatticeExtension.PresentationObject
+#print axioms MarkedLatticeExtension.PresentationObject
+#check @MarkedLatticeExtension.ExtensionObject
+#print axioms MarkedLatticeExtension.ExtensionObject
+#check @MarkedLatticeExtension.presentationGroupoid
+#print axioms MarkedLatticeExtension.presentationGroupoid
+#check @MarkedLatticeExtension.extensionGroupoid
+#print axioms MarkedLatticeExtension.extensionGroupoid
+#check @MarkedLatticeExtension.reconstructionFunctor
+#print axioms MarkedLatticeExtension.reconstructionFunctor
+#check @MarkedLatticeExtension.reconstructionEquivalence
+#print axioms MarkedLatticeExtension.reconstructionEquivalence
+#check @MarkedLatticeExtension.reconstructionEquivalence_functor
+#print axioms MarkedLatticeExtension.reconstructionEquivalence_functor
+#check @MarkedLatticeExtension.all_isomorphisms
+#print axioms MarkedLatticeExtension.all_isomorphisms
+#check @MarkedLatticeExtension.all_isomorphisms_apply
+#print axioms MarkedLatticeExtension.all_isomorphisms_apply
+#check @MarkedLatticeExtension.restrictPresentation
+#print axioms MarkedLatticeExtension.restrictPresentation
+#check @MarkedLatticeExtension.restrict_gauge
+#print axioms MarkedLatticeExtension.restrict_gauge
+#check @MarkedLatticeExtension.fixed_ends_iso_iff
+#print axioms MarkedLatticeExtension.fixed_ends_iso_iff
+#check @MarkedLatticeExtension.presentation_groupoid_composition
+#print axioms MarkedLatticeExtension.presentation_groupoid_composition
+#check @MarkedLatticeExtension.extension_groupoid_composition
+#print axioms MarkedLatticeExtension.extension_groupoid_composition
+#check @MarkedLatticeExtension.reconstructionFunctor_obj
+#print axioms MarkedLatticeExtension.reconstructionFunctor_obj
+#check @MarkedLatticeExtension.reconstructionFunctor_map
+#print axioms MarkedLatticeExtension.reconstructionFunctor_map
+#check @MarkedLatticeExtension.restrict_reconstruct_data
+#print axioms MarkedLatticeExtension.restrict_reconstruct_data

@@ -5,10 +5,11 @@ Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md`
 Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, supplier signatures).
 
 ## Done
-- B01 (N01–N05) `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` — the commit that adds this line.
+- B01 (N01–N05) `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` — `9e341e40`.
+- B02 (N06–N08) `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean` — the commit that adds this line.
 
 ## Next
-- B02 (N06–N08) `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean`.
+- B03 (N09–N12) `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean`.
 
 ## Blocked / returns
 - none.
