@@ -48,7 +48,7 @@ One commit per finding; scratch under `/home/goblin/.claude/jobs/06995e68/tmp/fi
 | F2 — duplicate `baseMatrix`/`angularMatrix` in MixedCollapse.lean | done | `6af43fb8` | deleted; import `Lib.Geometry.Toric.A2.HomologySurjectivity` |
 | F3 — receipt: N06 `mixed_cycle` shortcut recorded as Stage-5 amendment candidate | done | `b0d4c45c` | receipt only; frozen statement kept; feeders kept |
 | F5 — duplicates of Lib/Mathlib lemmas | partly done | `6b0eddb7` (MixedCollapse: `torusMatrixMap_add`, the `coordinateH1_matrix_natural` alias) | remaining, one commit per file: CollapseSeparation `pair_discrete` (→ `inferInstance` via Mathlib `Finite.instDiscreteTopology`); the two SimplexGenerator copies in ProjectiveLineCylinder (plan: move `SimplexGenerator.relativeHomologyClass_congr` and `pairConnecting_relativeHomologyClass` to `Relative/Support.lean`, which must gain `public import Lib.AlgebraicTopology.SingularHomology.CircleProduct` for `connectingMap_cycleClass`; consumers: SimplexGenerator 5, OrientedPolygon 2, PolygonClass 3, PLC 6); contractibility instances (no Mathlib instance for `unitInterval` or for Pi types; plan: one `ContractibleSpace unitInterval` and one `ContractibleSpace (ι → unitInterval)` in HomotopyInvariance.lean, delete PLC's, OrientedPolygon's and RelativeCup's `unitInterval_contractibleSpace`); `singularHomologyMap_comp_apply'` → HomotopyInvariance.lean beside `singularHomologyMap_comp` (deep edit: full Lib rebuild, do last); `baseLinear` from `hexLin`/`hexLinInv` and `torusLocal_of_lift` → OrientedPolygon together with F6 |
-| F4 — N05 over the landed ℙ¹ | pending | — | plan: PLC imports `Lib.Geometry.Toric.A2.ProjectiveLineHomology` directly (no cycle; names of the 44 certified inputs unchanged); recorded defs become `abbrev`/one-liners, duplicated proof text deleted |
+| F4 — N05 over the landed ℙ¹ | done by the integration seat (table below) | — | plan: PLC imports `Lib.Geometry.Toric.A2.ProjectiveLineHomology` directly (no cycle; names of the 44 certified inputs unchanged); recorded defs become `abbrev`/one-liners, duplicated proof text deleted |
 | F6 — FREE declarations in CHARGED files → Lib | pending | — | targets as the review names |
 | F7 — unrecorded public surface: `private` or receipt table | pending | — | grep across this worktree and the S3 worktree |
 | F10 — `TotallyDisconnectedSpace ↥poles` instance | pending | — | |
@@ -65,6 +65,10 @@ both rebuilt green. Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/fix-CF2/` (
 `probe1.lean`, `probe2.lean`).
 
 ## Integration with center/native (2026-10-23, integration seat, Claude Opus 5.5)
+
+**Status: complete.** Steps 1–4 of the brief are done (table below); the pending rows of the
+"Review fixes" table above are resolved there. Nothing left for a fresh agent except the
+coordinator's merge and the ledger amendments listed in `CF2-STAGE6.md`.
 
 Brief: `/home/goblin/seats/briefs/integrate-stage6-cf2.md` (steps 1 merge, 2 F1, 3 remaining
 review fixes, 4 Finish checks). Paused on the owner's instruction before any step was committed.
@@ -101,14 +105,14 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 | 3 · F5 contractibility instances | done | `74fbafa1` | new `Lib/Topology/Homotopy/UnitIntervalContractible.lean`; Lib + CF2 chain green |
 | 3 · F5 `singularHomologyMap_comp_apply` → HomotopyInvariance | done | `806acc34` | full Lib + Center green |
 | 3 · F4 N05 over landed ℙ¹ | done | `3cdf0607` | Lib + Center green |
-| 3 · F6 CollapseEdges → PolarSurface, TorusCoordinates | done | `1c225ead` | Lib + Center green; next F6 CollapsePeriods, MixedCollapse (new Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean: MixedCycles is imported by HomologySurjectivity), PolygonClass |
+| 3 · F6 CollapseEdges → PolarSurface, TorusCoordinates | done | `1c225ead` | Lib + Center green |
 | 3 · F6 CollapsePeriods → GraphWinding, TorusCoordinates | done | `4625efe0` | Lib + Center green |
 | 3 · F6 MixedCollapse → new MixedCycleCoordinates.lean | done | `04f3f39c` | Lib + Center green |
 | 3 · F6 PolygonClass → OrientedPolygon, new PlanarHexagon.lean, Unused | done | `22412bb0` | Lib + Center + Unused green |
 | 3 · F7 unconsumed helpers private (157) | done | `241a2a2d` | Lib + Center green |
 | 3 · F10 poles instance | done | `72116e89` | |
-| 3 · F12, F13 (recorded, unchanged), F8/F9/F11 notes | done | (this commit) | receipt only; step 3 complete; next step 4 |
-| 4 Finish checks | next | — | as the brief lists |
+| 3 · F12, F13 (recorded, unchanged), F8/F9/F11 notes | done | `a46b7cce` | receipt only |
+| 4 Finish checks | done | (this commit) | all green; closure lines 0/0 for the three targets; see CF2-STAGE6.md "Step 4" |
 
 ## Tooling (scratch, not committed)
 

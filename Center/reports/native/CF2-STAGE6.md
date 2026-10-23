@@ -407,3 +407,34 @@ ledger §3.
   body, but the signature reads model-free while the proof term mentions the native model.
   Ledger-amendment candidate: give it `[ModelHypotheses]` and use `continuous_lam` (whose own
   `[ModelHypotheses]` is unneeded).
+
+### Step 4: standard checks (2026-10-23, after `a46b7cce`, sequential through `lake.sh`)
+
+- Ledger hash: `5ae7d7149f9ff5293038823edc70e2f1fdea1e1df7e155497c4973822051e03b` (unchanged).
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1` — exit 0,
+  `Build completed successfully (9917 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` — exit 0,
+  `Build completed successfully (9634 jobs).`; `Mathoverflow1973.mathoverflow_1973` depends on
+  `[propext, Classical.choice, Quot.sound]`.
+- `lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit Unused` — exit 0,
+  `Build completed successfully (9907 jobs).` Over these and `Center.Proof.AxiomAudit`: 8875 axiom
+  reports, union `{propext, Classical.choice, Quot.sound}`, `sorryAx` 0, no errors.
+- `#print axioms` of the 122 recorded CF2 outputs and of the 19 discharged S3 consumers
+  (`import Center`, `import Lib`; 141 lines): 140 × `[propext, Classical.choice, Quot.sound]`,
+  1 × `[propext]`; no errors.
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (`^import`): `Lib/` → Shared/Hopf/Center/W4W1: 0 files; `Shared/` → Hopf/Center: 0;
+  `Center/` → Hopf: 0. (`Center/` → `Shared.Proof.LCP`: the two pre-existing files
+  `Center/Native/BaseAgreement.lean`, `Center/Native/AnalyticRealization.lean`, untouched; the
+  closure lines below are the binding check.)
+- Closure lines (`lake.sh env lean --run scripts/closure_count.lean <module> <constant> <prefix>`):
+  - `Center.Native.CuspFibre.nativeDegreeTwoCollapse_coordinates`: 63019 constants, 0 from
+    `Shared.Proof.LCP`, 0 from `Hopf`;
+  - `Center.Native.CuspFibre.nativeSpecialization`: 65317 constants, 0 from `Shared.Proof.LCP`,
+    0 from `Hopf`;
+  - `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`): 103200 constants,
+    0 from `Shared.Proof.LCP`, 0 from `Hopf`.
+- No `sorry` / `axiom` / `opaque` / `native_decide` in the `.lean` files changed since `05eeac1d`;
+  `Hopf/Proof`, `Shared/Proof`, `Challenge.lean` untouched since `1c42e9df`; `git diff --check` clean.
+- Agent: Claude Opus 5.5 (`claude-opus-5-5`), effort high. Nothing pushed or merged into
+  center/native; `SEAT.md` uncommitted.
