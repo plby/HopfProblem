@@ -12737,3 +12737,19 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.rank_two_nilpotent_not_rank_one
 #check @ProjectorExchange.finrank_map_equiv
 #print axioms ProjectorExchange.finrank_map_equiv
+#check @ProjectorExchange.mapPair
+#print axioms ProjectorExchange.mapPair
+#check @ProjectorExchange.exchange_square
+#print axioms ProjectorExchange.exchange_square
+#check @ProjectorExchange.mapPair_four
+#print axioms ProjectorExchange.mapPair_four
+#check @ProjectorExchange.conjugatePair
+#print axioms ProjectorExchange.conjugatePair
+#check @ProjectorExchange.baseChangePair
+#print axioms ProjectorExchange.baseChangePair
+#check @ProjectorExchange.conjugatePair_four
+#print axioms ProjectorExchange.conjugatePair_four
+#check @ProjectorExchange.baseChangePair_four
+#print axioms ProjectorExchange.baseChangePair_four
+#check @ProjectorExchange.conjRingHom
+#print axioms ProjectorExchange.conjRingHom

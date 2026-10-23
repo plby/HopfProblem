@@ -42,10 +42,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B28 | N28 | B28 commit (`feat(Lib): the triangle representation has image SL₂(ℤ)`) |
 | B29 | N29 | B29 commit (`feat(Lib): a nontrivial word in the kernel of every triangle representation`) |
 | B30 | N30 | B30 commit (`feat(Lib): rank restrictions for the nilpotent of a pair`) |
+| B31 | N31 | B31 commit (`feat(Lib): the universal square of the exchange element`) |
 
 ## Next
 
-B31 (N31): `mapPair`, `exchange_square` and the conjugate and base-change pairs, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
+B32 (N32): `not_conjugate_of_two_smul_ne_zero`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
 
 ## Blocked / returns
 

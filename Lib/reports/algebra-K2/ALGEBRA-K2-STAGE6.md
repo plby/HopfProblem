@@ -543,3 +543,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N30 matched (whitespace normalised)
 - axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B31 (N31) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B31 commit (`feat(Lib): the universal square of the exchange element`)
+- outputs (7): `mapPair`, `exchange_square`, `mapPair_four`, `conjugatePair`, `baseChangePair`, `conjugatePair_four`, `baseChangePair_four`
+- helpers (public, mathematics-only Lean details): `conjRingHom`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N31 matched (whitespace normalised)
+- axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

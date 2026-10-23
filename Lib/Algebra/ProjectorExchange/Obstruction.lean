@@ -18,10 +18,10 @@ public import Mathlib.Data.Complex.Basic
 /-!
 # Obstructions for projector–exchange pairs
 
-Rank restrictions for the nilpotent `P F` of a pair, and the square obstruction: the nilpotent
-of a pair is `F` squared up to the pair relations, so it cannot be realised where `2` acts
-injectively by an operator with a different square; the local orders alone do not force the
-pair relations.
+Rank restrictions for the nilpotent `P F` of a pair, and the square obstruction: the element
+`F (2 P - 1)` of a pair squares to `-1`, so an operator fixing or negating a vector on which `2`
+acts injectively is not conjugate to it.  In characteristic two the orders collapse, and the local
+orders three and four alone do not force the triangle relations.
 -/
 
 @[expose] public noncomputable section
@@ -114,5 +114,76 @@ theorem rank_two_nilpotent_not_rank_one {E : Type v} [AddCommGroup E] [Module �
   constructor
   · rintro rfl; omega
   · rintro rfl; rw [LinearMap.range_neg] at hA; omega
+
+/-- The image of a pair under a ring map. -/
+def mapPair {B : Type u} {C : Type v} [Ring B] [Ring C] (φ : B →+* C) (s : Pair B) : Pair C where
+  P := φ s.P
+  F := φ s.F
+  P_sq := by rw [← map_pow, s.P_sq]
+  F_sq := by rw [← map_pow, s.F_sq, map_one]
+  exchange := by rw [← map_mul, ← map_mul, s.exchange, map_sub, map_one]
+
+/-- The involution `2 P - 1` squares to one and anticommutes with `F`, so `F (2 P - 1)` squares to
+`-1`. -/
+theorem exchange_square {B : Type u} [Ring B] (s : Pair B) :
+    (2 * s.P - 1) ^ 2 = 1 ∧ s.F * (2 * s.P - 1) * s.F = -(2 * s.P - 1) ∧
+    (s.F * (2 * s.P - 1)) ^ 2 = -1 := by
+  refine ⟨?_, ?_, (triangle_identities s).2.1⟩
+  · rw [pow_two]
+    simp only [sub_mul, mul_sub, two_mul, add_mul, mul_add, Pair.P_mul_P, mul_one, one_mul]
+    abel
+  · rw [mul_sub, sub_mul, mul_one, Pair.F_mul_F, two_mul, mul_add, add_mul, s.exchange]
+    abel
+
+/-- Ring maps carry the element of square `-1` along. -/
+theorem mapPair_four {B : Type u} {C : Type v} [Ring B] [Ring C]
+    (φ : B →+* C) (s : Pair B) : triangleFour (mapPair φ s) = φ (triangleFour s) := by
+  simp [triangleFour, mapPair, map_mul, map_sub, map_ofNat, map_one]
+
+/-- Conjugation by a linear isomorphism, as a ring map of endomorphism rings. -/
+def conjRingHom {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (h : E ≃ₗ[R] E') : Module.End R E →+* Module.End R E' where
+  toFun f := h.toLinearMap.comp (f.comp h.symm.toLinearMap)
+  map_one' := LinearMap.ext fun x => by simp
+  map_mul' f g := LinearMap.ext fun x => by simp
+  map_zero' := LinearMap.ext fun x => by simp
+  map_add' f g := LinearMap.ext fun x => by simp
+
+/-- The pair conjugated by a linear isomorphism. -/
+def conjugatePair {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (h : E ≃ₗ[R] E') (s : Pair (Module.End R E)) : Pair (Module.End R E') where
+  P := h.toLinearMap.comp (s.P.comp h.symm.toLinearMap)
+  F := h.toLinearMap.comp (s.F.comp h.symm.toLinearMap)
+  P_sq := (mapPair (conjRingHom h) s).P_sq
+  F_sq := (mapPair (conjRingHom h) s).F_sq
+  exchange := (mapPair (conjRingHom h) s).exchange
+
+/-- The base change of a pair of endomorphisms. -/
+def baseChangePair {R : Type u} [CommRing R] (A : Type w) [CommRing A] [Algebra R A]
+    {E : Type v} [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    Pair (Module.End A (A ⊗[R] E)) where
+  P := s.P.baseChange A
+  F := s.F.baseChange A
+  P_sq := by rw [pow_two, ← LinearMap.baseChange_mul, ← pow_two, s.P_sq]
+  F_sq := by rw [pow_two, ← LinearMap.baseChange_mul, ← pow_two, s.F_sq, LinearMap.baseChange_one]
+  exchange := by
+    rw [← LinearMap.baseChange_mul, ← LinearMap.baseChange_mul, s.exchange,
+      LinearMap.baseChange_sub, LinearMap.baseChange_one]
+
+/-- Conjugation carries the element of square `-1` along. -/
+theorem conjugatePair_four {R : Type u} [CommRing R] {E : Type v} {E' : Type w}
+    [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
+    (h : E ≃ₗ[R] E') (s : Pair (Module.End R E)) :
+    triangleFour (conjugatePair h s) = h.toLinearMap.comp ((triangleFour s).comp h.symm.toLinearMap) :=
+  mapPair_four (conjRingHom h) s
+
+/-- Base change carries the element of square `-1` along. -/
+theorem baseChangePair_four {R : Type u} [CommRing R] (A : Type w) [CommRing A] [Algebra R A]
+    {E : Type v} [AddCommGroup E] [Module R E] (s : Pair (Module.End R E)) :
+    triangleFour (baseChangePair A s) = (triangleFour s).baseChange A :=
+  by simp only [triangleFour, baseChangePair, two_mul, LinearMap.baseChange_mul,
+    LinearMap.baseChange_sub, LinearMap.baseChange_add, LinearMap.baseChange_one]
 
 end ProjectorExchange
