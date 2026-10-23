@@ -859,6 +859,7 @@ import Lib.Geometry.Toric.A2.PlanarHexagon
 import Lib.Algebra.MarkedLatticeExtensions.Basic
 import Lib.Algebra.MarkedLatticeExtensions.Gauge
 import Lib.Algebra.MarkedLatticeExtensions.Normalization
+import Lib.RepresentationTheory.CyclicFreeProduct
 
 /-!
 # Reusable V10 Section 6 library

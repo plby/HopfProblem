@@ -7,10 +7,11 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 ## Done
 - B01 (N01–N05) `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` — `9e341e40`.
 - B02 (N06–N08) `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean` — `9919fc8a`.
-- B03 (N09–N12) `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean` — the commit that adds this line.
+- B03 (N09–N12) `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean` — `ef90736c`.
+- B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean` — the commit that adds this line.
 
 ## Next
-- B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean`.
+- B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean`.
 
 ## Blocked / returns
 - none.

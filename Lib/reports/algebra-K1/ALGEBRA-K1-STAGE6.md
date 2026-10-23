@@ -73,4 +73,18 @@ return arises from the head move. The verbatim `#check` output is `Lib/reports/a
   containment check of every recorded declaration: 0 missing).
 - focused check: `lake.sh build Lib.Algebra.MarkedLatticeExtensions.Normalization` → `Build completed successfully (2413 jobs).`
 - axioms: 27 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
-- commit: B03 commit (hash recorded in the next boundary's entry).
+- commit: `ef90736c`.
+
+### B04 — N13–N15, `Lib/RepresentationTheory/CyclicFreeProduct.lean`
+
+- header `module` / `public import` / `@[expose] public noncomputable section`; registered in
+  `Lib.lean`, probes in `Lib/AxiomAudit.lean`.
+- `norm_apply` is placed before `triangular_pow` (which uses it); otherwise record order.
+- public helpers: `cyclicLift` (the homomorphism `ℤ/n → H` with generator `↦ h`, `h^n = 1`, via
+  `ZMod.lift`), `cyclicLift_generator`, `cyclic_hom_ext`, `cyclicGenerator_pow`.
+  `binaryCyclicEquiv` is `MonoidHom.toMulEquiv` of the two universal lifts.
+- outputs: the 16 names of ledger §3 B04, signatures as recorded (whitespace-normalized
+  containment check of every recorded declaration: 0 missing).
+- focused check: `lake.sh build Lib.RepresentationTheory.CyclicFreeProduct` → `Build completed successfully (2416 jobs).`
+- axioms: 16 outputs printed, all within `[propext, Classical.choice, Quot.sound]`.
+- commit: B04 commit (hash recorded in the next boundary's entry).

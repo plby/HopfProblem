@@ -12378,3 +12378,38 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.character_counterexamples
 #check @MarkedLatticeExtension.primitive_invariant_characters
 #print axioms MarkedLatticeExtension.primitive_invariant_characters
+
+/-! ## `Lib.RepresentationTheory.CyclicFreeProduct` (marked lattice extensions, B04) -/
+
+#check @MarkedLatticeExtension.norm
+#print axioms MarkedLatticeExtension.norm
+#check @MarkedLatticeExtension.triangular_pow
+#print axioms MarkedLatticeExtension.triangular_pow
+#check @MarkedLatticeExtension.triangular_pow_eq_one_iff
+#print axioms MarkedLatticeExtension.triangular_pow_eq_one_iff
+#check @MarkedLatticeExtension.norm_apply
+#print axioms MarkedLatticeExtension.norm_apply
+#check @MarkedLatticeExtension.CyclicFactors
+#print axioms MarkedLatticeExtension.CyclicFactors
+#check @MarkedLatticeExtension.CyclicFreeProduct
+#print axioms MarkedLatticeExtension.CyclicFreeProduct
+#check @MarkedLatticeExtension.cyclicGenerator
+#print axioms MarkedLatticeExtension.cyclicGenerator
+#check @MarkedLatticeExtension.finite_presentation_criterion
+#print axioms MarkedLatticeExtension.finite_presentation_criterion
+#check @MarkedLatticeExtension.norm_gauge
+#print axioms MarkedLatticeExtension.norm_gauge
+#check @MarkedLatticeExtension.finite_coordinate_criterion
+#print axioms MarkedLatticeExtension.finite_coordinate_criterion
+#check @MarkedLatticeExtension.reducedWordEquiv
+#print axioms MarkedLatticeExtension.reducedWordEquiv
+#check @MarkedLatticeExtension.binaryCyclicEquiv
+#print axioms MarkedLatticeExtension.binaryCyclicEquiv
+#check @MarkedLatticeExtension.binaryCyclicEquiv_generators
+#print axioms MarkedLatticeExtension.binaryCyclicEquiv_generators
+#check @MarkedLatticeExtension.cocycle_word
+#print axioms MarkedLatticeExtension.cocycle_word
+#check @MarkedLatticeExtension.representation_word
+#print axioms MarkedLatticeExtension.representation_word
+#check @MarkedLatticeExtension.reducedWord_product
+#print axioms MarkedLatticeExtension.reducedWord_product
