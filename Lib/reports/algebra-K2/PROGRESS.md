@@ -45,10 +45,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B31 | N31 | B31 commit (`feat(Lib): the universal square of the exchange element`) |
 | B32 | N32 | B32 commit (`feat(Lib): exclusion of conjugates by a vector with 2 v ≠ 0`) |
 | B33 | N33 | B33 commit (`feat(Lib): eigenvector obstruction and scalar extension`) |
+| B34 | N34 | B34 commit (`feat(Lib): even-rank examples and the trivial-summand obstruction`) |
 
 ## Next
 
-B34 (N34): `rank_four_example`, `enlargedFour`, `trivial_summand_obstruction`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
+B35 (N35): `characteristic_two_squares`, appended to `Lib/Algebra/ProjectorExchange/Obstruction.lean`.
 
 ## Blocked / returns
 

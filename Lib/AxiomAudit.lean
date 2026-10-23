@@ -12767,3 +12767,11 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.lattice_baseChange_injective
 #check @ProjectorExchange.scalarExtension_obstruction
 #print axioms ProjectorExchange.scalarExtension_obstruction
+#check @ProjectorExchange.rank_four_example
+#print axioms ProjectorExchange.rank_four_example
+#check @ProjectorExchange.enlargedFour
+#print axioms ProjectorExchange.enlargedFour
+#check @ProjectorExchange.trivial_summand_obstruction
+#print axioms ProjectorExchange.trivial_summand_obstruction
+#check @ProjectorExchange.enlargedFour_sq_apply
+#print axioms ProjectorExchange.enlargedFour_sq_apply

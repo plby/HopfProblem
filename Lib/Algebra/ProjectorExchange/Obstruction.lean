@@ -259,4 +259,59 @@ theorem scalarExtension_obstruction {k : Type u} [Field k] [CharZero k]
   · left; rw [LinearMap.baseChange_tmul, h]
   · right; rw [LinearMap.baseChange_tmul, h, TensorProduct.tmul_neg]
 
+/-- The standard pair on `ℤ² × ℤ²` lives on a lattice of rank four with idempotent of rank two. -/
+theorem rank_four_example :
+    Module.finrank ℤ ((ℤ × ℤ) × (ℤ × ℤ)) = 4 ∧
+    Module.finrank ℤ (LinearMap.range (standardPair ℤ (ℤ × ℤ)).P) = 2 ∧
+    triangleFour (standardPair ℤ (ℤ × ℤ)) ^ 2 = -1 := by
+  have h4 : Module.finrank ℤ ((ℤ × ℤ) × (ℤ × ℤ)) = 4 := by
+    simp [Module.finrank_prod]
+  exact ⟨h4, (rank_obstruction (standardPair ℤ (ℤ × ℤ))).2.2.2.2 2 h4,
+    (triangle_identities _).2.1⟩
+
+/-- The element of square `-1` of the standard pair on `ℤ²`, extended by the identity on `W`. -/
+def enlargedFour (W : Type v) [AddCommGroup W] [Module ℤ W] :
+    Module.End ℤ ((ℤ × ℤ) × W) :=
+  (triangleFour (standardPair ℤ ℤ)).prodMap (LinearMap.id : W →ₗ[ℤ] W)
+
+/-- The square of the enlarged element negates the first factor and fixes the second. -/
+theorem enlargedFour_sq_apply (W : Type v) [AddCommGroup W] [Module ℤ W] (a : ℤ × ℤ) (w : W) :
+    (enlargedFour W ^ 2) (a, w) = (-a, w) := by
+  have h44 : ∀ y, triangleFour (standardPair ℤ ℤ) (triangleFour (standardPair ℤ ℤ) y) = -y :=
+    fun y => by
+      rw [← Module.End.mul_apply, ← pow_two, (triangle_identities _).2.1]; rfl
+  rw [pow_two, Module.End.mul_apply]
+  simp [enlargedFour, h44]
+
+/-- Extending by a nontrivial free summand keeps the order four but excludes conjugacy to the
+element of square `-1` of any pair. -/
+theorem trivial_summand_obstruction {W : Type v} [AddCommGroup W] [Module ℤ W]
+    [Module.Free ℤ W] [Module.Finite ℤ W] [Nontrivial W] :
+    orderOf (enlargedFour W) = 4 ∧
+    ¬ ∃ (s : Pair (Module.End ℤ ((ℤ × ℤ) × W))) (h : ((ℤ × ℤ) × W) ≃ₗ[ℤ] ((ℤ × ℤ) × W)),
+      enlargedFour W = h.toLinearMap * triangleFour s * h.symm.toLinearMap := by
+  have hsq := enlargedFour_sq_apply W
+  constructor
+  · refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) ?_ ?_
+    · refine LinearMap.ext fun ⟨a, w⟩ => ?_
+      rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, Module.End.mul_apply, hsq, hsq, neg_neg]
+      rfl
+    · intro p hp hpd
+      have : p = 2 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp
+        (Nat.Prime.dvd_of_dvd_pow hp (show p ∣ 2 ^ 2 from hpd))
+      subst this
+      intro h1
+      have := congrArg (fun f : Module.End ℤ ((ℤ × ℤ) × W) => f ((1, 0), 0)) h1
+      simp only [show 4 / 2 = 2 from rfl, hsq, Module.End.one_apply] at this
+      simp at this
+  · obtain ⟨w, hw⟩ := exists_ne (0 : W)
+    have hv : ((0, 0), w) ≠ (0 : (ℤ × ℤ) × W) := fun h => hw (congrArg Prod.snd h)
+    refine eigenvector_obstruction _ ((0, 0), w) (Or.inl ?_) fun h0 => hv ?_
+    · exact Prod.ext (map_zero (triangleFour (standardPair ℤ ℤ))) rfl
+    · have h2 : (2 : ℤ) • w = (0 : ℤ) • w := by
+        have := congrArg Prod.snd h0
+        rw [zero_smul]
+        exact this
+      exact absurd (zsmul_left_injective_of_free hw h2) (by norm_num)
+
 end ProjectorExchange

@@ -571,3 +571,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N33 matched (whitespace normalised)
 - axioms (outputs and helpers): 6 names; 0 none, 6 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B34 (N34) — `Lib/Algebra/ProjectorExchange/Obstruction.lean`
+
+- commit: B34 commit (`feat(Lib): even-rank examples and the trivial-summand obstruction`)
+- outputs (3): `rank_four_example`, `enlargedFour`, `trivial_summand_obstruction`
+- helpers (public, mathematics-only Lean details): `enlargedFour_sq_apply`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Obstruction` — exit 0, `Build completed successfully (2442 jobs).`
+- signatures: ledger §2 records of N34 matched (whitespace normalised)
+- axioms (outputs and helpers): 4 names; 0 none, 4 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
