@@ -8,6 +8,7 @@ import Lib.AlgebraicTopology.SingularHomology.TorusExterior
 import Lib.AlgebraicTopology.SingularHomology.Relative.Functoriality
 import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
 import Lib.AlgebraicTopology.SingularHomology.Relative.Support
+import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
 
 /-!
 # The projective line as a collapsed cylinder
@@ -387,16 +388,6 @@ theorem cylinder_homology_two_subsingleton :
     (_root_.SingularHomology.CircleTopology.contractibleProdHomotopyEquiv unitInterval Circle)
       2).injective.subsingleton
 
-/-- The connecting map of a pair on the class of a relative cycle. -/
-theorem pairConnecting_relativeHomologyClass' {X : Type} [TopologicalSpace X] (A : Set X) (n : ℕ)
-    (c : Chains X (n + 1)) (hc)
-    (z : ModuleHomology.Cycle (singularComplex A) n)
-    (hz : inducedChain (subtypeInclusion A) n z.1 = ((singularComplex X).d (n + 1) n).hom c) :
-    pairConnecting X A n (relativeHomologyClass A (n + 1) c hc) =
-      ModuleHomology.cycleClass (singularComplex A) n z :=
-  _root_.SingularHomology.connectingMap_cycleClass (pairSequence_shortExact A) n
-    (relativeCycle A (n + 1) c hc) c rfl z hz
-
 /-- The bottom circle `{0} × S¹` of the cylinder. -/
 def bottomCircle : C(Circle, cylinderBoundary) :=
   ⟨fun s => ⟨((0 : unitInterval), s), Or.inl rfl⟩, by fun_prop⟩
@@ -436,7 +427,7 @@ theorem pairConnecting_cylinderClass :
     change boundaryOne _ _ = 0
     rw [map_sub, inducedChain_pathChain, inducedChain_pathChain, boundaryOne_loop,
       boundaryOne_loop, sub_zero]
-  rw [cylinderClass_eq, pairConnecting_relativeHomologyClass' _ 1 _ _
+  rw [cylinderClass_eq, _root_.SimplexGenerator.pairConnecting_relativeHomologyClass _ 1 _ _
     (ModuleHomology.mkCycle _ 1 _ hcyc)]
   · exact cycleClass_loop_sub topCircle bottomCircle L _ rfl
   · change inducedChain (subtypeInclusion cylinderBoundary) 1
@@ -1094,16 +1085,6 @@ theorem radialPoint_zero_left (s : Circle) : radialPoint (0, s) = squareCentre :
   · change ((radialPoint (0, s) 1 : unitInterval) : ℝ) = 1 / 2
     rw [radialPoint_one, hρ]; norm_num
 
-/-- Two relative cycles differing by a chain of `A` have the same class. -/
-theorem relativeHomologyClass_congr' {X : Type} [TopologicalSpace X] {A : Set X} {n : ℕ}
-    {c c' : Chains X n} (hc) (hc') (h : c - c' ∈ supportedChainSubmodule A n) :
-    relativeHomologyClass A n c hc = relativeHomologyClass A n c' hc' := by
-  unfold relativeHomologyClass
-  congr 1
-  apply Subtype.ext
-  show relativeClass A n c = relativeClass A n c'
-  exact (Submodule.Quotient.eq _).mpr h
-
 /-- The radial chart of the cylinder chain, capped by the constant triangle at the centre. -/
 def cappedCylinderChain : Chains (Fin 2 → unitInterval) 2 :=
   inducedChain radialPoint 2 cylinderChain + constantTriangleChain squareCentre
@@ -1147,10 +1128,10 @@ theorem cappedCylinder_eq_square :
   have hinj := pairConnecting_injective (Cube.boundary (Fin 2)) 1
     (_root_.SingularHomology.contractible_homology_subsingleton _ 2 (by norm_num))
   apply hinj
-  rw [pairConnecting_relativeHomologyClass' _ 1 _ _
+  rw [_root_.SimplexGenerator.pairConnecting_relativeHomologyClass _ 1 _ _
       (ModuleHomology.mkCycle _ 1 (pathChain boundaryLoop) (boundaryOne_loop _))
       cappedCylinderChain_boundary.symm,
-    pairConnecting_relativeHomologyClass' _ 1 _ _
+    _root_.SimplexGenerator.pairConnecting_relativeHomologyClass _ 1 _ _
       (ModuleHomology.mkCycle _ 1 sideChain sideChain_cycle) inducedChain_sideChain,
     sideChain_class]
   rfl
@@ -1185,7 +1166,7 @@ theorem polarMap_one_degree :
   have e2 : relativeHomologyMap radialPoint hk 2 cylinderClass =
       relativeHomologyClass (squareMap ⁻¹' poles) 2 cappedCylinderChain hcap := by
     rw [cylinderClass_eq, relativeHomologyMap_relativeHomologyClass]
-    refine relativeHomologyClass_congr' _ _ ?_
+    refine _root_.SimplexGenerator.relativeHomologyClass_congr _ _ ?_
     rw [cappedCylinderChain, sub_add_cancel_left]
     refine Submodule.neg_mem _ ?_
     refine simplexChain_mem_supported _ 2 _ ?_

@@ -262,3 +262,11 @@ ledger §3.
   a Hausdorff space is discrete by instance search (Mathlib `Finite.instDiscreteTopology` with the
   `Finite` instance of a finite `insert`); `doubleEndpoints_discrete` and `fibreEndpoints_discrete`
   are `inferInstance`.
+- **F5, `ProjectiveLineCylinder.lean` (N05), relative-class lemmas.** The verbatim copies
+  `pairConnecting_relativeHomologyClass'` and `relativeHomologyClass_congr'` are deleted; the file
+  imports `Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator` (FREE Lib) and uses
+  the originals `SimplexGenerator.pairConnecting_relativeHomologyClass` /
+  `SimplexGenerator.relativeHomologyClass_congr`. Deviation from the researched plan (move the
+  originals to `Relative/Support.lean`): that would rename two stock Lib declarations used by other
+  lanes and add a `public import` of `CircleProduct` to a widely imported `module` file; the
+  direct import removes the duplicates without either.
