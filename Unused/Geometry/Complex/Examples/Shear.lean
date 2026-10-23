@@ -11,7 +11,9 @@ import Unused.Geometry.Complex.PeriodFamily
 
 Moved here verbatim from `Lib/Geometry/Complex/Examples/Shear.lean`: the chart lifted along a
 homeomorphism and holomorphy of a homeomorphism onto the transported structure
-(`ComplexManifold.lift_homeomorph_apply` and `ComplexManifold.transport_biholomorph`). Clause (5)
+(`ComplexGeometry.lift_openEmbedding_homeomorph_apply` and `ComplexGeometry.transport_hol`;
+their replacements are `ComplexManifold.lift_homeomorph_apply` and
+`ComplexManifold.transport_biholomorph` in `Lib.Geometry.Complex.Atlas`). Clause (5)
 of `shearAtlas_counterexample` is now stated with the real differentials of the identity between
 the standard and the shear structures; the old statement and proof are kept below as text.
 -/

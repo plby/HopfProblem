@@ -136,7 +136,7 @@ one commit per item, in this order:
    nine `[propext, Classical.choice, Quot.sound]`, `fibreTranslation` `[propext, Quot.sound]`)
 2. Finding 2 — stale phrase in the `vectorAtlas_unique` docstring — done (now "with holomorphic fibre
    inclusions and constant sections"; `lake.sh build Lib.Geometry.Complex.PeriodFamily` green)
-3. Finding 7 — archived declaration names in the Unused Shear header — pending
+3. Finding 7 — archived declaration names in the Unused Shear header — done (`lake.sh build Unused` green)
 4. Finding 3 — archived `shearAtlas_counterexample` text made verbatim to 991a9365 — pending
 5. Finding 5 — receipt archive table: old `torus_base_change` text redundant — pending
 6. Receipt "Review fixes" paragraph; this section marked complete — pending
