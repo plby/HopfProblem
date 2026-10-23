@@ -160,15 +160,6 @@ private theorem characterClass_eq_orderedCup (x : Fin 4 → ℤ) :
   rw [orderedCup_total]
   simp
 
-private theorem det_two (M : Fin 2 → Fin 2 → ℤ) :
-    Matrix.det M = M 0 0 * M 1 1 - M 0 1 * M 1 0 :=
-  Matrix.det_fin_two M
-
-private theorem det_three (M : Fin 3 → Fin 3 → ℤ) :
-    Matrix.det M = M 0 0 * M 1 1 * M 2 2 - M 0 0 * M 1 2 * M 2 1 - M 0 1 * M 1 0 * M 2 2 +
-      M 0 1 * M 1 2 * M 2 0 + M 0 2 * M 1 0 * M 2 1 - M 0 2 * M 1 1 * M 2 0 :=
-  Matrix.det_fin_three M
-
 private theorem basis_entry (v : Fin 4 → ℤ) (k : Fin 4) :
     ∑ j, v j * (PeriodTorusHigherHomologyExterior.latticeBasis k) j = v k := by
   simp [PeriodTorusHigherHomologyExterior.latticeBasis, Pi.single_apply]
@@ -205,7 +196,7 @@ private theorem hpull_C [ModelHypotheses] (hCF2 : CollapseFormula) : Hpull colla
   rw [degreeTwoClassC_pullback hCF2]
   funext i
   rw [torusExteriorCoordinates_two_orderedCup]
-  rw [det_two]
+  erw [Matrix.det_fin_two]
   fin_cases i <;> simp [LocalSystemMatrices.pairIndices, basis_entry]
 
 private theorem hpull_D [ModelHypotheses] (hCF2 : CollapseFormula) : Hpull collapse 2 degreeTwoClassD =
@@ -214,7 +205,7 @@ private theorem hpull_D [ModelHypotheses] (hCF2 : CollapseFormula) : Hpull colla
   rw [degreeTwoClassD_pullback hCF2]
   funext i
   rw [torusExteriorCoordinates_two_orderedCup]
-  rw [det_two]
+  erw [Matrix.det_fin_two]
   fin_cases i <;> simp [LocalSystemMatrices.pairIndices, basis_entry]
 
 /-! ### The cup classes and their pullbacks -/
@@ -241,7 +232,7 @@ theorem cupAC_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
     congr 2
   rw [h]
   funext i
-  rw [torusExteriorCoordinates_three_orderedCup, det_three]
+  rw [torusExteriorCoordinates_three_orderedCup]; erw [Matrix.det_fin_three]
   fin_cases i <;> simp [LocalSystemMatrices.tripleIndices, basis_entry]
 
 /-- Under the collapse formula `bD` pulls back to `uγδ = -γuδ`. -/
@@ -254,7 +245,7 @@ theorem cupBD_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
     congr 2
   rw [h]
   funext i
-  rw [torusExteriorCoordinates_three_orderedCup, det_three]
+  rw [torusExteriorCoordinates_three_orderedCup]; erw [Matrix.det_fin_three]
   fin_cases i <;> simp [LocalSystemMatrices.tripleIndices, basis_entry]
 
 /-- Under the collapse formula `DC` pulls back to `γδuw = γuwδ`. -/
@@ -268,17 +259,8 @@ theorem cupDC_pullback [ModelHypotheses] (hCF2 : CollapseFormula) :
   rw [h, torusExteriorCoordinates_four_orderedCup]
   congr 1
 
-/-- A surjection onto `ℤⁿ` from a group with coordinates in `ℤⁿ` is injective. -/
-private theorem injective_of_surjective_coords {M : Type} [AddCommGroup M] {n : ℕ}
-    (e : M ≃+ (Fin n → ℤ)) (φ : M →+ (Fin n → ℤ)) (hφ : Function.Surjective φ) :
-    Function.Injective φ := by
-  have : Module.Free ℤ M := Module.Free.of_equiv e.toIntLinearEquiv.symm
-  have : Module.Finite ℤ M := Module.Finite.equiv e.toIntLinearEquiv.symm
-  exact (LinearMap.bijective_of_surjective_of_equal_free_rank φ.toIntLinearMap
-    (by rw [e.toIntLinearEquiv.finrank_eq]) hφ).1
-
 /-- Under the collapse formula the pullback along the collapse is injective in degrees three and
-four, with image the monodromy invariants. -/
+four and onto the monodromy invariants. -/
 theorem higher_pullback_bijective [ModelHypotheses] (hCF2 : CollapseFormula)
     (b : Fin 5) (hb : b=3 ∨ b=4) :
     Function.Injective (Hpull collapse b.val) ∧
@@ -296,7 +278,7 @@ theorem higher_pullback_bijective [ModelHypotheses] (hCF2 : CollapseFormula)
       { toFun := fun v => ![v 0, v 1]
         map_zero' := by funext i; fin_cases i <;> rfl
         map_add' := fun v w => by funext i; fin_cases i <;> rfl }
-    have hinj := injective_of_surjective_coords (n := 2) (fibreCohomologyCoordinates 3) (π.comp ρ)
+    have hinj := AddMonoidHom.injective_of_surjective_coords (n := 2) (fibreCohomologyCoordinates 3) (π.comp ρ)
       fun z => ⟨z 0 • cupAC - z 1 • cupBD, by
         show π (ρ _) = z
         rw [hρ]
@@ -321,7 +303,7 @@ theorem higher_pullback_bijective [ModelHypotheses] (hCF2 : CollapseFormula)
       funext i
       fin_cases i
       simp
-    have hinj := injective_of_surjective_coords (n := 1) (fibreCohomologyCoordinates 4) ρ
+    have hinj := AddMonoidHom.injective_of_surjective_coords (n := 1) (fibreCohomologyCoordinates 4) ρ
       fun z => ⟨z 0 • cupDC, hρ z⟩
     exact ⟨fun a a' h => hinj (congrArg (fun y => torusExteriorCoordinates 4 y) h),
       fun x => ⟨x.val 0 • cupDC, hρ x.val⟩⟩

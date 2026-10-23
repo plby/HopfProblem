@@ -48,3 +48,16 @@ theorem leftInverse_of_rightInverse_of_equal_free_rank (f : P →ₗ[ℤ] Q) (s 
   exact hinj (LinearMap.congr_fun hs (f x))
 
 end LinearMap
+
+namespace AddMonoidHom
+
+/-- A surjection onto `ℤⁿ` from a group with coordinates in `ℤⁿ` is injective. -/
+theorem injective_of_surjective_coords {M : Type} [AddCommGroup M] {n : ℕ}
+    (e : M ≃+ (Fin n → ℤ)) (φ : M →+ (Fin n → ℤ)) (hφ : Function.Surjective φ) :
+    Function.Injective φ := by
+  have : Module.Free ℤ M := Module.Free.of_equiv e.toIntLinearEquiv.symm
+  have : Module.Finite ℤ M := Module.Finite.equiv e.toIntLinearEquiv.symm
+  exact (LinearMap.bijective_of_surjective_of_equal_free_rank φ.toIntLinearMap
+    (by rw [e.toIntLinearEquiv.finrank_eq]) hφ).1
+
+end AddMonoidHom
