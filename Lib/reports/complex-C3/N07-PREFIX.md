@@ -3,28 +3,27 @@
 C3-N07 remains unfinished. C3-N49 is complete at `8655965f`; no new
 mathematical or interface return is established for N07.
 
-The code below implements the local-curve lemmas and the following parts of
-P010: the chamber disc map; principal-root corner coordinates; conformal
-extensions at the two finite vertices, ordinary sides, and the logarithmic
-cusp; all finite boundary limits; and the continuous extension to the finite
-closure, with values in the closed disc and boundary values on the circle.
+The code below implements the local-curve lemmas and P010 through the closed
+chamber disc homeomorphism: the chamber Riemann map, root and side half-charts,
+conformal extensions at finite corners, sides and cusp, finite inverse boundary
+limits, the compactification's cusp-height escape, and the continuous bijective
+extension to the closed unit disc. The cusp value is distinct from all finite
+values. The final theorem is `triangleClosedDiscHomeomorph_apply`.
 
-The source check and its 75-declaration axiom probe exited 0 through the guarded
+The source check and its 120-declaration axiom probe exited 0 through the guarded
 wrapper on cores 16–19. All axiom sets are contained in
 `[propext, Classical.choice, Quot.sound]`. This is not a completed N07 focused
 check. The compact quotient atlas, normalized sphere coordinate, local orders,
 uniqueness, and primitive cusp pole are not yet declared.
 
 Restore the code block to `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`.
-Next: prove the cusp limit for the given one-point compactification, obtain
-inverse boundary limits, and complete P010's compactification and doubling.
-The landed `RiemannBoundary` compactification and inverse-limit helpers have
-been checked and their verbatim types are in the main receipt under the
-coordinator's ruling (f). They are available from
-`Lib.Analysis.Complex.RiemannMapping.DiscCompactification`; that import is not
-yet used by this prefix. Preserve the frozen N07 public signatures.
+Next: normalize the three marked disc values, double across the boundary,
+identify the orbit quotient, and prove the frozen local orders and cusp pole.
+The additional import `Lib.Analysis.Complex.RiemannMapping.DiscCompactification`
+supplies the landed inverse-boundary-limit theorem certified under coordinator
+ruling (f); it does not change any frozen public type or visibility.
 
-Source SHA-256: `bfddd15e08dba876a89e8d4cc0d0d1b310c4a447d33712ec763fb565d2cb5777`.
+Source SHA-256: `1efe59d4179d2d41c69586a11521f5dff8d68b1f80516ee9b4f560a0c342fd45`.
 Model: GPT-6 (Codex), effort xhigh.
 
 ```lean
@@ -37,6 +36,7 @@ import Lib.Analysis.Complex.RiemannMapping.TriangleGeometry
 import Lib.Geometry.Complex.PeriodBasics
 import Lib.Analysis.Complex.RiemannMapping.Existence
 import Lib.Analysis.Complex.RiemannMapping.ConformalExtension
+import Lib.Analysis.Complex.RiemannMapping.DiscCompactification
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -882,6 +882,626 @@ theorem triangleFiniteRiemannMap_norm_le (p : closure (T.chamber : Set UpperHalf
       ‖triangleRiemannMap T p.val‖ < 1).le
   · exact (triangleFiniteRiemannMap_norm_boundary T p.val
       (T.chamber.isOpen.frontier_eq ▸ ⟨p.property,hp⟩)).le
+
+/-- The inverse power chart is continuous at its finite vertex. -/
+theorem triangleCornerInverse_continuousAt_zero (p : UpperHalfPlane) (u : ℂ)
+    (k : ℕ) (hk : 0 < k) : ContinuousAt (triangleCornerInverse p u k) 0 := by
+  have hc := triangleCornerRoot_continuousAt_zero k hk
+  exact (continuousAt_const.sub ((continuousAt_const.mul hc).mul_const _)).div
+    (continuousAt_const.sub (continuousAt_const.mul hc)) (by
+      simp only [triangleCornerRoot_zero k hk.ne',mul_zero,sub_zero,ne_eq,one_ne_zero,not_false_eq_true])
+
+/-- The inverse chamber disc map tends to the finite vertex of a conformal power half-chart. -/
+theorem triangleCorner_riemannMapInverse_tendsto (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+    (k : ℕ) (hk : 0 < k) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
+    (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
+      (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < Real.pi/k ∧
+        triangleCornerCoordinate p u z = (t : ℂ) * Complex.exp (Complex.I * θ)))
+    {r : ℝ} (hr : 0 < r) {H : ℂ → ℂ}
+    (he : Set.EqOn H (triangleRiemannMap T ∘ triangleCornerInverse p u k)
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im}))
+    (hH : HasStrictDerivAt H (deriv H 0) 0) (hd : deriv H 0 ≠ 0)
+    (hside : ∀ᶠ z in 𝓝 (0 : ℂ), ‖H z‖ < 1 ↔ 0 < z.im) :
+    Tendsto (RiemannBoundary.discHomeomorphInverse (triangleRiemannHomeomorph T))
+      (𝓝[Metric.ball (0 : ℂ) 1] (H 0)) (𝓝 (p : ℂ)) := by
+  have hφ := triangleCornerInverse_continuousAt_zero p u k hk
+  have hcoord : ∀ᶠ q in 𝓝 (0 : ℂ), ‖H q‖ < 1 →
+      triangleCornerInverse p u k q ∈ triangleDomain T ∧
+      triangleRiemannMap T (triangleCornerInverse p u k q) = H q := by
+    obtain ⟨δ,hδ,hsmall⟩ := triangleCornerRoot_small k hk hε
+    filter_upwards [hside,Metric.ball_mem_nhds (0 : ℂ) hr,
+      Metric.ball_mem_nhds (0 : ℂ) hδ] with q hside hqr hqδ hnorm
+    have hqi := hside.mp hnorm
+    exact ⟨triangleCornerInverse_mem_domain T p hu k hk hε1 hsector hqi (hsmall q hqδ),
+      (he ⟨hqr,hqi⟩).symm⟩
+  have h := RiemannBoundary.tendsto_discHomeomorphInverse_of_boundary_chart
+    (triangleRiemannHomeomorph T) (fun z => (triangleRiemannHomeomorph_apply T z).symm)
+    hφ hH hd hcoord
+  rwa [triangleCornerInverse_zero p u k hk.ne'] at h
+
+/-- The inverse disc map tends to each finite boundary point at its extended disc value. -/
+theorem triangleFiniteRiemannMap_inverse_boundary_limit (p : UpperHalfPlane)
+    (hp : p ∈ frontier (T.chamber : Set UpperHalfPlane)) :
+    Tendsto (RiemannBoundary.discHomeomorphInverse (triangleRiemannHomeomorph T))
+      (𝓝[Metric.ball (0 : ℂ) 1] (triangleFiniteRiemannMap T ⟨p,frontier_subset_closure hp⟩))
+      (𝓝 (p : ℂ)) := by
+  obtain ⟨k,hk,_,_,_,u,ε,hu,hε,hε1,hsector⟩ := triangle_boundary_sector T p hp
+  obtain ⟨r,hr,H,hH,he,_,_,hderiv,hd,hside⟩ :=
+    triangleCorner_conformal_extension T p hu k hk hε hε1 hsector
+  have hlim := triangleCorner_riemannMap_tendsto T p hu k hk hε hsector hr hH he
+  rw [triangleFiniteRiemannMap_eq_of_tendsto T _ hlim]
+  exact triangleCorner_riemannMapInverse_tendsto T p hu k hk hε hε1 hsector hr he hderiv hd hside
+
+/-- The continuous finite-boundary extension is one-to-one. -/
+theorem triangleFiniteRiemannMap_injective : Function.Injective (triangleFiniteRiemannMap T) := by
+  intro p q hpq
+  have hcircle (x : closure (T.chamber : Set UpperHalfPlane)) (hx : x.val ∉ T.chamber) :
+      ‖triangleFiniteRiemannMap T x‖ = 1 := triangleFiniteRiemannMap_norm_boundary T x.val
+    (T.chamber.isOpen.frontier_eq ▸ ⟨x.property,hx⟩)
+  have hinterior (x : closure (T.chamber : Set UpperHalfPlane)) (hx : x.val ∈ T.chamber) :
+      ‖triangleFiniteRiemannMap T x‖ < 1 := by
+    rw [triangleFiniteRiemannMap_eq T x.val hx]
+    simpa only [Metric.mem_ball,dist_zero_right] using
+      (triangleRiemannMap_spec T).2.1.mapsTo ⟨x.val,hx,rfl⟩
+  by_cases hp : p.val ∈ T.chamber
+  · by_cases hq : q.val ∈ T.chamber
+    · apply Subtype.ext
+      apply UpperHalfPlane.coe_injective
+      apply (triangleRiemannMap_spec T).2.1.injOn ⟨p.val,hp,rfl⟩ ⟨q.val,hq,rfl⟩
+      simpa only [triangleFiniteRiemannMap_eq T p.val hp,triangleFiniteRiemannMap_eq T q.val hq]
+        using hpq
+    · exact ((hinterior p hp).ne (hpq ▸ hcircle q hq)).elim
+  · by_cases hq : q.val ∈ T.chamber
+    · exact ((hinterior q hq).ne (hpq ▸ hcircle p hp)).elim
+    · have hpb : p.val ∈ frontier (T.chamber : Set UpperHalfPlane) :=
+        T.chamber.isOpen.frontier_eq ▸ ⟨p.property,hp⟩
+      have hqb : q.val ∈ frontier (T.chamber : Set UpperHalfPlane) :=
+        T.chamber.isOpen.frontier_eq ▸ ⟨q.property,hq⟩
+      have hpLim := triangleFiniteRiemannMap_inverse_boundary_limit T p.val hpb
+      have hqLim := triangleFiniteRiemannMap_inverse_boundary_limit T q.val hqb
+      rw [hpq] at hpLim
+      have : Filter.NeBot (𝓝[Metric.ball (0 : ℂ) 1] (triangleFiniteRiemannMap T q)) :=
+        mem_closure_iff_nhdsWithin_neBot.mp
+          (RiemannBoundary.unitCircle_mem_closure_unitBall (hcircle q hq))
+      exact Subtype.ext (UpperHalfPlane.coe_injective (tendsto_nhds_unique hpLim hqLim))
+
+/-- Above the prescribed height, the closed chamber lies in the closed cusp strip. -/
+theorem triangle_closure_cusp_strip (z : UpperHalfPlane)
+    (hz : z ∈ closure (T.chamber : Set UpperHalfPlane)) (hy : T.height < (T.cusp z : ℂ).im) :
+    T.strip_left ≤ (T.cusp z : ℂ).re ∧ (T.cusp z : ℂ).re ≤ T.strip_left+1/2 := by
+  haveI : Filter.NeBot (𝓝[T.chamber] z) := mem_closure_iff_nhdsWithin_neBot.mp hz
+  have hc : Continuous (fun z : UpperHalfPlane => (T.cusp z : ℂ)) :=
+    UpperHalfPlane.continuous_coe.comp T.cusp.continuous
+  have hnear : ∀ᶠ w in 𝓝[T.chamber] z, T.height < (T.cusp w : ℂ).im :=
+    ((Complex.continuous_im.comp hc).continuousAt.tendsto.eventually (lt_mem_nhds hy)).filter_mono nhdsWithin_le_nhds
+  have hevent : ∀ᶠ w in 𝓝[T.chamber] z,
+      T.strip_left ≤ (T.cusp w : ℂ).re ∧ (T.cusp w : ℂ).re ≤ T.strip_left+1/2 := by
+    filter_upwards [self_mem_nhdsWithin,hnear] with w hw hheight
+    exact ⟨((T.strip w hheight).mp hw).1.le,((T.strip w hheight).mp hw).2.le⟩
+  exact (isClosed_le continuous_const (Complex.continuous_re.comp hc) |>.inter
+    (isClosed_le (Complex.continuous_re.comp hc) continuous_const)).mem_of_tendsto
+      (continuousAt_id.tendsto.mono_left nhdsWithin_le_nhds) hevent
+
+/-- A horizontal level of the closed chamber above the cusp threshold is compact. -/
+theorem triangle_cusp_level_compact (Y : ℝ) (hY : T.height < Y) :
+    IsCompact {z : UpperHalfPlane | z ∈ closure (T.chamber : Set UpperHalfPlane) ∧
+      (T.cusp z : ℂ).im = Y} := by
+  have hY0 : 0 < Y := lt_trans T.height_positive hY
+  let line : ℝ → UpperHalfPlane := fun x => ⟨(x : ℂ)+(Y : ℂ)*Complex.I,by simpa using hY0⟩
+  have hline : Continuous line := by
+    apply UpperHalfPlane.isOpenEmbedding_coe.isInducing.continuous_iff.mpr
+    exact Complex.continuous_ofReal.add continuous_const
+  let K := (fun x => T.cusp.symm (line x)) '' Set.Icc T.strip_left (T.strip_left+1/2)
+  have hK : IsCompact K := isCompact_Icc.image (T.cusp.symm.continuous.comp hline)
+  have hc : Continuous (fun z : UpperHalfPlane => (T.cusp z : ℂ).im) :=
+    Complex.continuous_im.comp (UpperHalfPlane.continuous_coe.comp T.cusp.continuous)
+  apply hK.of_isClosed_subset (isClosed_closure.inter (isClosed_eq hc continuous_const))
+  intro z hz
+  obtain ⟨hl,hr⟩ := triangle_closure_cusp_strip T z hz.1 (hz.2.symm ▸ hY)
+  refine ⟨(T.cusp z : ℂ).re,⟨hl,hr⟩,?_⟩
+  apply T.cusp.injective
+  rw [T.cusp.apply_symm_apply]
+  apply UpperHalfPlane.coe_injective
+  apply Complex.ext
+  · simp [line]
+  · simpa only [line,Complex.add_im,Complex.ofReal_im,Complex.mul_im,Complex.ofReal_re,
+      Complex.I_im,Complex.I_re,mul_one,zero_mul,add_zero,zero_add] using hz.2.symm
+
+/-- A vertical ray through the middle of the cusp strip. -/
+def triangleCuspRay (t : ℝ) : UpperHalfPlane :=
+  T.cusp.symm ⟨(T.strip_left+1/4 : ℝ)+(T.height+Real.exp t : ℝ)*Complex.I,
+    by simpa only [Complex.add_im,Complex.ofReal_im,Complex.mul_im,Complex.ofReal_re,
+      Complex.I_im,Complex.I_re,mul_one,zero_mul,add_zero,zero_add]
+      using add_pos T.height_positive (Real.exp_pos t)⟩
+
+/-- Every point of the vertical cusp ray lies in the open chamber. -/
+theorem triangleCuspRay_mem (t : ℝ) : triangleCuspRay T t ∈ T.chamber := by
+  have he : (T.cusp (triangleCuspRay T t) : ℂ) =
+      (T.strip_left+1/4 : ℝ)+(T.height+Real.exp t : ℝ)*Complex.I := by
+    simp only [triangleCuspRay,T.cusp.apply_symm_apply]
+  apply (T.strip _ (by rw [he]; simpa only [Complex.add_im,Complex.ofReal_im,Complex.mul_im,
+    Complex.ofReal_re,Complex.I_im,Complex.I_re,mul_one,zero_mul,add_zero,zero_add]
+    using lt_add_of_pos_right T.height (Real.exp_pos t))).mpr
+  rw [he]
+  constructor <;> simp only [Complex.add_re,Complex.ofReal_re,Complex.mul_re,Complex.ofReal_im,
+    Complex.I_re,Complex.I_im,mul_zero,zero_mul,sub_self,add_zero] <;> linarith
+
+/-- The vertical cusp ray escapes every compact subset of the upper half-plane. -/
+theorem triangleCuspRay_tendsto_cocompact :
+    Tendsto (triangleCuspRay T) Filter.atTop (Filter.cocompact UpperHalfPlane) := by
+  have hc : Continuous (fun z : UpperHalfPlane => (T.cusp z : ℂ).im) :=
+    Complex.continuous_im.comp (UpperHalfPlane.continuous_coe.comp T.cusp.continuous)
+  have hh : Tendsto (fun t => (T.cusp (triangleCuspRay T t) : ℂ).im) Filter.atTop Filter.atTop := by
+    simpa only [triangleCuspRay,T.cusp.apply_symm_apply,Complex.add_im,Complex.ofReal_im,
+      Complex.mul_im,Complex.ofReal_re,Complex.I_im,Complex.I_re,mul_one,zero_mul,add_zero,zero_add]
+      using (Filter.tendsto_atTop_add_const_left atTop T.height Real.tendsto_exp_atTop)
+  have ht : Tendsto (triangleCuspRay T) atTop
+      (Filter.comap (fun z : UpperHalfPlane => (T.cusp z : ℂ).im) (Filter.cocompact ℝ)) :=
+    Filter.tendsto_comap_iff.mpr (hh.mono_right atTop_le_cocompact)
+  exact ht.mono_right (Filter.comap_cocompact_le hc)
+
+/-- The cusp is a point of the specified closed-disc compactification of the chamber. -/
+theorem triangle_infty_mem_closure : (OnePoint.infty : OnePoint UpperHalfPlane) ∈
+    closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' (T.chamber : Set UpperHalfPlane)) := by
+  have ht : Tendsto (fun t : ℝ => (triangleCuspRay T t : OnePoint UpperHalfPlane)) Filter.atTop
+      (𝓝 (OnePoint.infty : OnePoint UpperHalfPlane)) :=
+    OnePoint.tendsto_coe_infty.comp
+      ((triangleCuspRay_tendsto_cocompact T).mono_right cocompact_le_coclosedCompact)
+  exact mem_closure_of_tendsto ht (Filter.Eventually.of_forall fun t =>
+    ⟨triangleCuspRay T t,triangleCuspRay_mem T t,rfl⟩)
+
+/-- A ball about a boundary point of a closed disc remains connected after removing that point. -/
+theorem triangle_closedDisc_puncturedBall_preconnected
+    (b : Metric.closedBall (0 : ℂ) 1) (hb : ‖b.val‖ = 1) (δ : ℝ) :
+    IsPreconnected {z : Metric.closedBall (0 : ℂ) 1 | dist z b < δ ∧ z ≠ b} := by
+  have he : b.val ∈ (Metric.closedBall (0 : ℂ) 1).extremePoints ℝ := by
+    apply StrictConvexSpace.sphere_subset_extremePoints_closedBall (0 : ℂ) one_ne_zero
+    simpa only [Metric.mem_sphere,dist_zero_right] using hb
+  have hd : Convex ℝ (Metric.closedBall (0 : ℂ) 1 \ {b.val}) :=
+    ((convex_closedBall (0 : ℂ) (1 : ℝ)).mem_extremePoints_iff_convex_sdiff.mp he).2
+  apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
+  convert (hd.inter (convex_ball b.val δ)).isPreconnected using 1
+  ext z
+  constructor
+  · rintro ⟨w,⟨hw,hwne⟩,rfl⟩
+    exact ⟨⟨w.property,fun h => hwne (Subtype.ext h)⟩,hw⟩
+  · rintro ⟨⟨hz,hzne⟩,hdist⟩
+    exact ⟨⟨z,hz⟩,⟨hdist,fun h => hzne (congrArg Subtype.val h)⟩,rfl⟩
+
+/-- Compact level sets and one unbounded approach force height to infinity at a punctured boundary point of a disc. -/
+theorem triangle_disc_height_tendsto (b : Metric.closedBall (0 : ℂ) 1) (hb : ‖b.val‖ = 1)
+    (f : Metric.closedBall (0 : ℂ) 1 → ℝ) (hc : ContinuousOn f ({b}ᶜ)) (B : ℝ)
+    (hlevels : ∀ Y : ℝ, B < Y → IsCompact {z | z ≠ b ∧ f z = Y})
+    (ray : ℝ → Metric.closedBall (0 : ℂ) 1) (hray : ∀ t, ray t ≠ b)
+    (hraylim : Tendsto ray atTop (𝓝 b)) (hrayheight : Tendsto (f ∘ ray) atTop atTop) :
+    Tendsto f (𝓝[≠] b) atTop := by
+  apply Filter.tendsto_atTop.mpr
+  intro Y
+  let Z := max Y B + 1
+  have hYZ : Y < Z := lt_of_le_of_lt (le_max_left _ _) (lt_add_one _)
+  have hBZ : B < Z := lt_of_le_of_lt (le_max_right _ _) (lt_add_one _)
+  have hbnot : b ∉ {z | z ≠ b ∧ f z = Z} := fun h => h.1 rfl
+  obtain ⟨δ,hδ,hδsub⟩ := Metric.mem_nhds_iff.mp
+    ((hlevels Z hBZ).isClosed.isOpen_compl.mem_nhds hbnot)
+  let S : Set (Metric.closedBall (0 : ℂ) 1) := {z | dist z b < δ ∧ z ≠ b}
+  have hS : IsPreconnected S := triangle_closedDisc_puncturedBall_preconnected b hb δ
+  have hrayS : ∀ᶠ t in atTop, ray t ∈ S := by
+    filter_upwards [hraylim.eventually (Metric.ball_mem_nhds b hδ)] with t ht
+    exact ⟨ht,hray t⟩
+  obtain ⟨t,ht,hheight⟩ := (hrayS.and (hrayheight.eventually_gt_atTop Z)).exists
+  have hbound : ∀ z ∈ S, Z < f z := by
+    intro z hz
+    by_contra h
+    have hzle : f z ≤ Z := le_of_not_gt h
+    obtain ⟨w,hw,hew⟩ := hS.intermediate_value hz ht
+      (hc.mono fun w hw => hw.2) ⟨hzle,hheight.le⟩
+    exact hδsub hw.1 ⟨hw.2,hew⟩
+  filter_upwards [self_mem_nhdsWithin,
+    mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds b hδ)] with z hz hδz
+  exact le_trans hYZ.le (hbound z ⟨hδz,hz⟩).le
+
+/-- The closed chamber in the one-point compactification of the upper half-plane. -/
+abbrev triangleClosedChamber :=
+  closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' (T.chamber : Set UpperHalfPlane))
+
+/-- The ideal vertex of the closed chamber. -/
+def triangleClosedCusp : triangleClosedChamber T := ⟨OnePoint.infty,triangle_infty_mem_closure T⟩
+
+/-- The finite points of the compactified closed chamber are precisely the finite closure. -/
+theorem triangleClosedChamber_coe_iff (z : UpperHalfPlane) :
+    (z : OnePoint UpperHalfPlane) ∈ triangleClosedChamber T ↔
+      z ∈ closure (T.chamber : Set UpperHalfPlane) := by
+  rw [OnePoint.isOpenEmbedding_coe.isInducing.closure_eq_preimage_closure_image]
+  rfl
+
+/-- The ideal vertex lies on the circle of the prescribed closed-disc parametrization. -/
+theorem triangleClosedCusp_norm : ‖(T.compactTriangle (triangleClosedCusp T)).val‖ = 1 := by
+  have hle : ‖(T.compactTriangle (triangleClosedCusp T)).val‖ ≤ 1 := by
+    simpa only [Metric.mem_closedBall,dist_zero_right] using
+      (T.compactTriangle (triangleClosedCusp T)).property
+  apply le_antisymm hle
+  by_contra h
+  obtain ⟨z,_,he⟩ := (T.interior (triangleClosedCusp T)).mp (lt_of_not_ge h)
+  exact OnePoint.coe_ne_infty z he
+
+/-- Cusp height on the finite closed chamber, assigned zero at its ideal vertex. -/
+def triangleClosedHeight (x : triangleClosedChamber T) : ℝ :=
+  x.val.elim 0 (fun z => (T.cusp z : ℂ).im)
+
+/-- Cusp height is continuous away from the ideal vertex. -/
+theorem triangleClosedHeight_continuousOn :
+    ContinuousOn (triangleClosedHeight T) ({triangleClosedCusp T}ᶜ) := by
+  intro x hx
+  have hne : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
+  obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hne
+  have hc : ContinuousAt (fun p : OnePoint UpperHalfPlane => p.elim 0
+      (fun z => (T.cusp z : ℂ).im)) x.val := by
+    rw [← hz]
+    apply OnePoint.continuousAt_coe.mpr
+    exact (Complex.continuous_im.comp
+      (UpperHalfPlane.continuous_coe.comp T.cusp.continuous)).continuousAt
+  exact (hc.comp continuousAt_subtype_val).continuousWithinAt
+
+/-- Height levels above the cusp threshold are compact in the closed chamber and avoid the ideal vertex. -/
+theorem triangleClosedHeight_level_compact (Y : ℝ) (hY : T.height < Y) :
+    IsCompact {x : triangleClosedChamber T | x ≠ triangleClosedCusp T ∧ triangleClosedHeight T x = Y} := by
+  have h := (triangle_cusp_level_compact T Y hY).image OnePoint.continuous_coe
+  have hi : Topology.IsClosedEmbedding
+      ((↑) : triangleClosedChamber T → OnePoint UpperHalfPlane) :=
+    Topology.IsClosedEmbedding.subtypeVal isClosed_closure
+  have hpre := hi.isCompact_preimage h
+  convert hpre using 1
+  ext x
+  constructor
+  · rintro ⟨hx,hheight⟩
+    have hne : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
+    obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hne
+    refine ⟨z,⟨(triangleClosedChamber_coe_iff T z).mp (hz.symm ▸ x.property),?_⟩,hz⟩
+    change x.val.elim 0 _ = Y at hheight
+    simpa only [← hz,OnePoint.elim_some] using hheight
+  · rintro ⟨z,⟨hz,hheight⟩,he⟩
+    refine ⟨fun h => OnePoint.coe_ne_infty z (he.trans (congrArg Subtype.val h)),?_⟩
+    change x.val.elim 0 _ = Y
+    simpa only [← he,OnePoint.elim_some] using hheight
+
+/-- The vertical cusp ray considered in the closed chamber. -/
+def triangleClosedRay (t : ℝ) : triangleClosedChamber T :=
+  ⟨(triangleCuspRay T t : OnePoint UpperHalfPlane),
+    subset_closure ⟨triangleCuspRay T t,triangleCuspRay_mem T t,rfl⟩⟩
+
+/-- The cusp ray converges to the ideal vertex in the closed chamber. -/
+theorem triangleClosedRay_tendsto : Tendsto (triangleClosedRay T) atTop (𝓝 (triangleClosedCusp T)) := by
+  apply tendsto_subtype_rng.mpr
+  exact OnePoint.tendsto_coe_infty.comp
+    ((triangleCuspRay_tendsto_cocompact T).mono_right cocompact_le_coclosedCompact)
+
+/-- Height goes to infinity along the cusp ray. -/
+theorem triangleClosedRay_height_tendsto :
+    Tendsto (triangleClosedHeight T ∘ triangleClosedRay T) atTop atTop := by
+  simpa only [triangleClosedHeight,triangleClosedRay,OnePoint.elim_some,Function.comp_def,
+    triangleCuspRay,T.cusp.apply_symm_apply,Complex.add_im,Complex.ofReal_im,Complex.mul_im,
+    Complex.ofReal_re,Complex.I_im,Complex.I_re,mul_one,zero_mul,add_zero,zero_add]
+    using (Filter.tendsto_atTop_add_const_left atTop T.height Real.tendsto_exp_atTop)
+
+/-- Every approach to the ideal vertex in the closed chamber has cusp height tending to infinity. -/
+theorem triangleClosedHeight_tendsto :
+    Tendsto (triangleClosedHeight T) (𝓝[≠] (triangleClosedCusp T)) atTop := by
+  let b := T.compactTriangle (triangleClosedCusp T)
+  let f := triangleClosedHeight T ∘ T.compactTriangle.symm
+  have hc : ContinuousOn f ({b}ᶜ) := by
+    apply (triangleClosedHeight_continuousOn T).comp T.compactTriangle.symm.continuous.continuousOn
+    intro w hw he
+    apply hw
+    change T.compactTriangle.symm w = triangleClosedCusp T at he
+    exact T.compactTriangle.symm.injective (he.trans (T.compactTriangle.symm_apply_apply _).symm)
+  have hl (Y : ℝ) (hY : T.height < Y) : IsCompact {z | z ≠ b ∧ f z = Y} := by
+    convert (T.compactTriangle.symm.isCompact_preimage).mpr
+      (triangleClosedHeight_level_compact T Y hY) using 1
+    ext z
+    simp only [Set.mem_setOf_eq,Set.mem_preimage,Function.comp_def]
+    have he : T.compactTriangle.symm z = triangleClosedCusp T ↔ z = b := by
+      constructor
+      · intro h
+        exact T.compactTriangle.symm.injective (h.trans (T.compactTriangle.symm_apply_apply _).symm)
+      · rintro rfl
+        exact T.compactTriangle.symm_apply_apply _
+    exact and_congr (not_congr he).symm Iff.rfl
+  have hray (t : ℝ) : T.compactTriangle (triangleClosedRay T t) ≠ b := by
+    intro he
+    have h := congrArg Subtype.val (T.compactTriangle.injective he)
+    exact OnePoint.coe_ne_infty (triangleCuspRay T t) h
+  have hlim := triangle_disc_height_tendsto b (triangleClosedCusp_norm T) f hc T.height hl
+    (T.compactTriangle ∘ triangleClosedRay T) hray
+    (T.compactTriangle.continuous.continuousAt.tendsto.comp (triangleClosedRay_tendsto T))
+    (by simpa only [f,Function.comp_def,T.compactTriangle.symm_apply_apply] using
+      triangleClosedRay_height_tendsto T)
+  have he : Tendsto T.compactTriangle (𝓝[≠] (triangleClosedCusp T)) (𝓝[≠] b) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨T.compactTriangle.continuous.continuousAt.tendsto.mono_left nhdsWithin_le_nhds,?_⟩
+    filter_upwards [self_mem_nhdsWithin (s := {triangleClosedCusp T}ᶜ)
+      (a := triangleClosedCusp T)] with x hx
+    exact fun h => hx (T.compactTriangle.injective h)
+  simpa only [f,Function.comp_def,T.compactTriangle.symm_apply_apply] using hlim.comp he
+
+/-- Inclusion of the open chamber into its compactification. -/
+def triangleChamberInclusion (z : (T.chamber : Set UpperHalfPlane)) : triangleClosedChamber T :=
+  ⟨(z.val : OnePoint UpperHalfPlane),subset_closure ⟨z.val,z.property,rfl⟩⟩
+
+/-- The open chamber is densely embedded in its compactification. -/
+theorem triangleChamberInclusion_denseInducing : IsDenseInducing (triangleChamberInclusion T) := by
+  letI : NoncompactSpace UpperHalfPlane :=
+    noncompactSpace_of_neBot (triangleCuspRay_tendsto_cocompact T).neBot
+  exact (OnePoint.isDenseEmbedding_coe.subtype (fun z : UpperHalfPlane => z ∈ T.chamber)).isDenseInducing
+
+/-- Height tends to infinity along the open chamber at the ideal vertex. -/
+theorem triangleChamber_height_tendsto :
+    Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => (T.cusp z.val : ℂ).im)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T))) atTop := by
+  have hi : Tendsto (triangleChamberInclusion T)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T)))
+      (𝓝[≠] triangleClosedCusp T) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨Filter.tendsto_comap,Filter.Eventually.of_forall ?_⟩
+    intro z he
+    exact OnePoint.coe_ne_infty z.val (congrArg Subtype.val he)
+  exact (triangleClosedHeight_tendsto T).comp hi
+
+/-- The straightening exponential tends to zero along the open chamber at the ideal vertex. -/
+theorem triangleChamber_cuspExponential_tendsto :
+    Tendsto (fun z : (T.chamber : Set UpperHalfPlane) =>
+      RiemannBoundary.halfStripExp T.strip_left (1/(2*Real.pi)) (T.cusp z.val : ℂ))
+      (Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T))) (𝓝 (0 : ℂ)) := by
+  apply tendsto_zero_iff_norm_tendsto_zero.mpr
+  simp only [RiemannBoundary.norm_halfStripExp,neg_div]
+  exact Real.tendsto_exp_neg_atTop_nhds_zero.comp
+    (Filter.Tendsto.atTop_div_const (by positivity : 0 < 1/(2*Real.pi))
+      (triangleChamber_height_tendsto T))
+
+/-- A logarithmic conformal cusp extension gives the boundary limit in the prescribed compactification. -/
+theorem triangleCusp_riemannMap_tendsto {r : ℝ} (hr : 0 < r) {H : ℂ → ℂ}
+    (hH : AnalyticOnNhd ℂ H (Metric.ball (0 : ℂ) r))
+    (he : Set.EqOn H (triangleCuspRiemannMap T ∘
+      RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi)))
+      (Metric.ball (0 : ℂ) r ∩ {z : ℂ | 0 < z.im})) :
+    Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T))) (𝓝 (H 0)) := by
+  let q := fun z : (T.chamber : Set UpperHalfPlane) =>
+    RiemannBoundary.halfStripExp T.strip_left (1/(2*Real.pi)) (T.cusp z.val : ℂ)
+  have hc : 0 < 1/(2*Real.pi) := by positivity
+  have hwidth : 1/(2*Real.pi)*Real.pi = (1/2 : ℝ) := by field_simp
+  have heq : (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val) =ᶠ[
+      Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T))] H ∘ q := by
+    filter_upwards [(triangleChamber_height_tendsto T).eventually_gt_atTop T.height,
+      (triangleChamber_cuspExponential_tendsto T).eventually (Metric.ball_mem_nhds (0 : ℂ) hr)]
+      with z hheight hq
+    have hs := (T.strip z.val hheight).mp z.property
+    have hstrip : (T.cusp z.val : ℂ).re ∈ Set.Ioo T.strip_left
+        (T.strip_left+(1/(2*Real.pi))*Real.pi) := by simpa only [hwidth,Set.mem_Ioo] using hs
+    have hpos := RiemannBoundary.halfStripExp_im_pos T.strip_left hc hstrip
+    have hv := he ⟨hq,hpos⟩
+    change H (q z) = triangleCuspRiemannMap T
+      (RiemannBoundary.logHalfStrip T.strip_left (1/(2*Real.pi)) (q z)) at hv
+    dsimp only [q] at hv
+    rw [RiemannBoundary.logHalfStrip_halfStripExp T.strip_left hc hstrip] at hv
+    simpa only [triangleCuspRiemannMap,UpperHalfPlane.ofComplex_apply,T.cusp.symm_apply_apply,
+      Function.comp_def,q]
+      using hv.symm
+  exact ((hH 0 (Metric.mem_ball_self hr)).continuousAt.tendsto.comp
+    (triangleChamber_cuspExponential_tendsto T)).congr' heq.symm
+
+/-- The chamber Riemann map has a unit-circle limit at the ideal vertex. -/
+theorem triangleRiemannMap_cusp_limit : ∃ b : ℂ, ‖b‖ = 1 ∧
+    Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 (triangleClosedCusp T))) (𝓝 b) := by
+  obtain ⟨r,hr,H,hH,he,_,hreal,_⟩ := triangleCusp_conformal_extension T
+  exact ⟨H 0,hreal 0 (Metric.mem_ball_self hr),triangleCusp_riemannMap_tendsto T hr hH he⟩
+
+/-- Finite boundary limits are unchanged when the chamber is included in its compactification. -/
+theorem triangleRiemannMap_closed_finite_tendsto (z : UpperHalfPlane)
+    (hz : z ∈ closure (T.chamber : Set UpperHalfPlane)) {b : ℂ}
+    (hb : Tendsto (fun w : UpperHalfPlane => triangleRiemannMap T w) (𝓝[T.chamber] z) (𝓝 b)) :
+    Tendsto (fun w : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T w.val)
+      (Filter.comap (triangleChamberInclusion T)
+        (𝓝 (⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hz⟩ :
+          triangleClosedChamber T))) (𝓝 b) := by
+  rw [nhds_subtype_eq_comap,Filter.comap_comap]
+  change Tendsto ((fun w : UpperHalfPlane => triangleRiemannMap T w) ∘ Subtype.val)
+    (Filter.comap (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ∘ Subtype.val)
+      (𝓝 (z : OnePoint UpperHalfPlane))) (𝓝 b)
+  rw [← Filter.comap_comap,OnePoint.comap_coe_nhds]
+  apply hb.comp
+  change Filter.map ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane)
+    (Filter.comap ((↑) : ↥(T.chamber : Set UpperHalfPlane) → UpperHalfPlane) (𝓝 z)) ≤ 𝓝[T.chamber] z
+  rw [Filter.map_comap_setCoe_val]
+  exact le_rfl
+
+/-- Every point of the compactified closed chamber admits a limit of the disc map. -/
+theorem triangleRiemannMap_closed_limit (x : triangleClosedChamber T) :
+    ∃ b : ℂ, Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 x)) (𝓝 b) := by
+  by_cases hx : x = triangleClosedCusp T
+  · subst x
+    obtain ⟨b,_,hb⟩ := triangleRiemannMap_cusp_limit T
+    exact ⟨b,hb⟩
+  · have hne : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
+    obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hne
+    have hzc := (triangleClosedChamber_coe_iff T z).mp (hz.symm ▸ x.property)
+    obtain ⟨b,hb⟩ := triangleRiemannMap_closure_limit T z hzc
+    refine ⟨b,?_⟩
+    have he : x = (⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hzc⟩ :
+        triangleClosedChamber T) := Subtype.ext hz.symm
+    rw [he]
+    exact triangleRiemannMap_closed_finite_tendsto T z hzc hb
+
+/-- The continuous disc coordinate on the entire compactified closed chamber. -/
+def triangleClosedRiemannMap : triangleClosedChamber T → ℂ :=
+  (triangleChamberInclusion_denseInducing T).extend
+    (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+
+/-- The compactified chamber disc map is continuous. -/
+theorem triangleClosedRiemannMap_continuous : Continuous (triangleClosedRiemannMap T) :=
+  (triangleChamberInclusion_denseInducing T).continuous_extend (triangleRiemannMap_closed_limit T)
+
+/-- The compactified chamber disc map agrees with the original Riemann map in the interior. -/
+theorem triangleClosedRiemannMap_eq (z : (T.chamber : Set UpperHalfPlane)) :
+    triangleClosedRiemannMap T (triangleChamberInclusion T z) = triangleRiemannMap T z.val :=
+  (triangleChamberInclusion_denseInducing T).extend_eq' (triangleRiemannMap_closed_limit T) z
+
+/-- Boundary limits identify the values of the compactified disc map. -/
+theorem triangleClosedRiemannMap_eq_of_tendsto (x : triangleClosedChamber T) {b : ℂ}
+    (hb : Tendsto (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
+      (Filter.comap (triangleChamberInclusion T) (𝓝 x)) (𝓝 b)) : triangleClosedRiemannMap T x = b :=
+  (triangleChamberInclusion_denseInducing T).extend_eq_of_tendsto hb
+
+/-- The compactified and finite extensions agree at all finite chamber points. -/
+theorem triangleClosedRiemannMap_finite (z : UpperHalfPlane)
+    (hz : z ∈ closure (T.chamber : Set UpperHalfPlane)) :
+    triangleClosedRiemannMap T ⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hz⟩ =
+      triangleFiniteRiemannMap T ⟨z,hz⟩ := by
+  obtain ⟨b,hb⟩ := triangleRiemannMap_closure_limit T z hz
+  rw [triangleFiniteRiemannMap_eq_of_tendsto T _ hb]
+  exact triangleClosedRiemannMap_eq_of_tendsto T _
+    (triangleRiemannMap_closed_finite_tendsto T z hz hb)
+
+/-- The cusp maps to the unit circle. -/
+theorem triangleClosedRiemannMap_cusp_norm : ‖triangleClosedRiemannMap T (triangleClosedCusp T)‖ = 1 := by
+  obtain ⟨b,hb,hlim⟩ := triangleRiemannMap_cusp_limit T
+  rw [triangleClosedRiemannMap_eq_of_tendsto T _ hlim,hb]
+
+/-- The compactified disc map has values in the closed unit disc. -/
+theorem triangleClosedRiemannMap_norm_le (x : triangleClosedChamber T) :
+    ‖triangleClosedRiemannMap T x‖ ≤ 1 := by
+  by_cases hx : x = triangleClosedCusp T
+  · rw [hx,triangleClosedRiemannMap_cusp_norm T]
+  · have hne : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
+    obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hne
+    have hzc := (triangleClosedChamber_coe_iff T z).mp (hz.symm ▸ x.property)
+    have he : x = (⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hzc⟩ :
+        triangleClosedChamber T) := Subtype.ext hz.symm
+    rw [he,triangleClosedRiemannMap_finite T z hzc]
+    exact triangleFiniteRiemannMap_norm_le T ⟨z,hzc⟩
+
+/-- Every point of the closed unit disc is attained by the compactified chamber map. -/
+theorem triangleClosedRiemannMap_range :
+    Set.range (triangleClosedRiemannMap T) = Metric.closedBall (0 : ℂ) 1 := by
+  letI : CompactSpace (triangleClosedChamber T) := T.compactTriangle.symm.compactSpace
+  apply Set.Subset.antisymm
+  · rintro z ⟨x,rfl⟩
+    simpa only [Metric.mem_closedBall,dist_zero_right] using triangleClosedRiemannMap_norm_le T x
+  · have hclosed : IsClosed (Set.range (triangleClosedRiemannMap T)) :=
+      (isCompact_range (triangleClosedRiemannMap_continuous T)).isClosed
+    have hdisc : Metric.ball (0 : ℂ) 1 ⊆ Set.range (triangleClosedRiemannMap T) := by
+      intro w hw
+      obtain ⟨z,⟨p,hp,hpz⟩,hzw⟩ := (triangleRiemannMap_spec T).2.1.surjOn hw
+      refine ⟨triangleChamberInclusion T ⟨p,hp⟩,?_⟩
+      rw [triangleClosedRiemannMap_eq,hpz,hzw]
+    rw [← closure_ball (0 : ℂ) one_ne_zero]
+    exact closure_minimal hdisc hclosed
+
+/-- The inverse disc map recovers every chamber point. -/
+theorem triangleRiemannMap_inverse (z : UpperHalfPlane) (hz : z ∈ T.chamber) :
+    RiemannBoundary.discHomeomorphInverse (triangleRiemannHomeomorph T) (triangleRiemannMap T z) =
+      (z : ℂ) := by
+  have hm := (triangleRiemannMap_spec T).2.1.mapsTo ⟨z,hz,rfl⟩
+  rw [RiemannBoundary.discHomeomorphInverse_of_mem _ hm]
+  have he : triangleRiemannHomeomorph T ⟨z,⟨z,hz,rfl⟩⟩ = ⟨triangleRiemannMap T z,hm⟩ :=
+    Subtype.ext (triangleRiemannHomeomorph_apply T _)
+  rw [← he,(triangleRiemannHomeomorph T).symm_apply_apply]
+
+/-- The disc-map values along the cusp ray converge to the extended cusp value. -/
+theorem triangleClosedRay_riemannMap_tendsto :
+    Tendsto (fun t : ℝ => triangleRiemannMap T (triangleCuspRay T t)) atTop
+      (𝓝 (triangleClosedRiemannMap T (triangleClosedCusp T))) := by
+  have h := (triangleClosedRiemannMap_continuous T).continuousAt.tendsto.comp
+    (triangleClosedRay_tendsto T)
+  apply h.congr'
+  exact Filter.Eventually.of_forall fun t =>
+    triangleClosedRiemannMap_eq T ⟨triangleCuspRay T t,triangleCuspRay_mem T t⟩
+
+/-- The cusp value is distinct from the value at every finite closed-chamber point. -/
+theorem triangleClosedRiemannMap_cusp_ne_finite (p : UpperHalfPlane)
+    (hp : p ∈ closure (T.chamber : Set UpperHalfPlane)) :
+    triangleClosedRiemannMap T (triangleClosedCusp T) ≠ triangleFiniteRiemannMap T ⟨p,hp⟩ := by
+  intro he
+  by_cases hc : p ∈ T.chamber
+  · have hnorm := triangleClosedRiemannMap_cusp_norm T
+    rw [he,triangleFiniteRiemannMap_eq T p hc] at hnorm
+    have hlt : ‖triangleRiemannMap T p‖ < 1 := by
+      simpa only [Metric.mem_ball,dist_zero_right] using (triangleRiemannMap_spec T).2.1.mapsTo ⟨p,hc,rfl⟩
+    exact hlt.ne hnorm
+  · have hpb : p ∈ frontier (T.chamber : Set UpperHalfPlane) :=
+      T.chamber.isOpen.frontier_eq ▸ ⟨hp,hc⟩
+    have hval : Tendsto (fun t : ℝ => triangleRiemannMap T (triangleCuspRay T t)) atTop
+        (𝓝[Metric.ball (0 : ℂ) 1] (triangleFiniteRiemannMap T ⟨p,hp⟩)) := by
+      apply tendsto_nhdsWithin_iff.mpr
+      refine ⟨he ▸ triangleClosedRay_riemannMap_tendsto T,Filter.Eventually.of_forall ?_⟩
+      intro t
+      exact (triangleRiemannMap_spec T).2.1.mapsTo ⟨triangleCuspRay T t,triangleCuspRay_mem T t,rfl⟩
+    have hinv := (triangleFiniteRiemannMap_inverse_boundary_limit T p hpb).comp hval
+    have hpC : Tendsto (fun t : ℝ => (triangleCuspRay T t : ℂ)) atTop (𝓝 (p : ℂ)) := by
+      apply hinv.congr'
+      exact Filter.Eventually.of_forall fun t => triangleRiemannMap_inverse T _ (triangleCuspRay_mem T t)
+    have hpH : Tendsto (triangleCuspRay T) atTop (𝓝 p) :=
+      UpperHalfPlane.isOpenEmbedding_coe.isInducing.tendsto_nhds_iff.mpr hpC
+    have hpX := OnePoint.continuous_coe.continuousAt.tendsto.comp hpH
+    have hinfty := OnePoint.tendsto_coe_infty.comp
+      ((triangleCuspRay_tendsto_cocompact T).mono_right cocompact_le_coclosedCompact)
+    exact OnePoint.coe_ne_infty p (tendsto_nhds_unique hpX hinfty)
+
+/-- The compactified chamber disc map is injective. -/
+theorem triangleClosedRiemannMap_injective : Function.Injective (triangleClosedRiemannMap T) := by
+  intro x y hxy
+  by_cases hx : x = triangleClosedCusp T
+  · subst x
+    by_cases hy : y = triangleClosedCusp T
+    · exact hy.symm
+    · obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp
+        (show y.val ≠ OnePoint.infty from fun h => hy (Subtype.ext h))
+      have hzc := (triangleClosedChamber_coe_iff T z).mp (hz.symm ▸ y.property)
+      have hey : y = (⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hzc⟩ :
+          triangleClosedChamber T) := Subtype.ext hz.symm
+      rw [hey,triangleClosedRiemannMap_finite T z hzc] at hxy
+      exact (triangleClosedRiemannMap_cusp_ne_finite T z hzc hxy).elim
+  · obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp
+      (show x.val ≠ OnePoint.infty from fun h => hx (Subtype.ext h))
+    have hzc := (triangleClosedChamber_coe_iff T z).mp (hz.symm ▸ x.property)
+    have hex : x = (⟨(z : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T z).mpr hzc⟩ :
+        triangleClosedChamber T) := Subtype.ext hz.symm
+    by_cases hy : y = triangleClosedCusp T
+    · rw [hex,hy,triangleClosedRiemannMap_finite T z hzc] at hxy
+      exact (triangleClosedRiemannMap_cusp_ne_finite T z hzc hxy.symm).elim
+    · obtain ⟨w,hw⟩ := OnePoint.ne_infty_iff_exists.mp
+        (show y.val ≠ OnePoint.infty from fun h => hy (Subtype.ext h))
+      have hwc := (triangleClosedChamber_coe_iff T w).mp (hw.symm ▸ y.property)
+      have hey : y = (⟨(w : OnePoint UpperHalfPlane),(triangleClosedChamber_coe_iff T w).mpr hwc⟩ :
+          triangleClosedChamber T) := Subtype.ext hw.symm
+      rw [hex,hey,triangleClosedRiemannMap_finite T z hzc,triangleClosedRiemannMap_finite T w hwc] at hxy
+      have hzw := congrArg Subtype.val (triangleFiniteRiemannMap_injective T hxy)
+      apply Subtype.ext
+      exact hz.symm.trans ((congrArg ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) hzw).trans hw)
+
+/-- The conformal disc map extends to a homeomorphism of the compactified closed chamber with the closed unit disc. -/
+def triangleClosedDiscHomeomorph : triangleClosedChamber T ≃ₜ Metric.closedBall (0 : ℂ) 1 := by
+  letI : CompactSpace (triangleClosedChamber T) := T.compactTriangle.symm.compactSpace
+  let F : triangleClosedChamber T → Metric.closedBall (0 : ℂ) 1 :=
+    fun x => ⟨triangleClosedRiemannMap T x,by
+      simpa only [Metric.mem_closedBall,dist_zero_right] using triangleClosedRiemannMap_norm_le T x⟩
+  have hF : Function.Bijective F := by
+    constructor
+    · intro x y hxy
+      exact triangleClosedRiemannMap_injective T (congrArg Subtype.val hxy)
+    · intro z
+      have hz : z.val ∈ Set.range (triangleClosedRiemannMap T) := by
+        rw [triangleClosedRiemannMap_range T]
+        exact z.property
+      obtain ⟨x,hx⟩ := hz
+      exact ⟨x,Subtype.ext hx⟩
+  exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective F hF)
+    ((triangleClosedRiemannMap_continuous T).subtype_mk _)
+
+/-- The closed-disc homeomorphism computes the continuous extension of the chamber Riemann map. -/
+theorem triangleClosedDiscHomeomorph_apply (x : triangleClosedChamber T) :
+    (triangleClosedDiscHomeomorph T x).val = triangleClosedRiemannMap T x := rfl
 end
 end ComplexGeometry
 end

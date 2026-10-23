@@ -3628,3 +3628,72 @@ RiemannBoundary.continuousAt_onePointLogHalfStrip_zero : ∀ (a : ℝ) {c : ℝ}
 ```
 
 </details>
+
+## C3-N07 — closed-chamber disc homeomorphism checkpoint
+
+The source archived in `N07-PREFIX.md` is now checked through
+`triangleClosedDiscHomeomorph_apply` (120 declarations). The finite inverse
+boundary limits give finite injectivity. Compact horizontal levels, connected
+punctured disc neighborhoods, and the vertical cusp ray prove that cusp height
+tends to infinity in the specified compactification. The logarithmic extension
+therefore supplies the cusp limit. The ray and finite inverse limits separate
+the cusp value from every finite value. Continuity, compactness, and interior
+surjectivity then give the closed-disc homeomorphism described in P010.
+
+Source check and axiom probe: exit 0; 120 axiom sets, zero outside
+`[propext, Classical.choice, Quot.sound]`. The extra import of the landed
+`DiscCompactification` module supplies the previously certified C1 inverse-limit
+helper under ruling (f). No supplier source or public signature was changed.
+No new return. Normalization, doubling, orbit-quotient identification, local
+orders, uniqueness, and primitive cusp pole remain; N07 is not complete.
+
+### Actual supplier signatures for the three-point normalization
+
+`N07SuppliersMobius.lean`: exit 0; verbatim current-HEAD types follow.
+
+<details>
+<summary>Three-point normalization inputs</summary>
+
+```text
+@ComplexGeometry.triangle_vertex_properties : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  (T.p₁ ∈ closure ↑T.chamber ∧ (T.reflection 0) T.p₁ = T.p₁ ∧ (T.reflection 1) T.p₁ = T.p₁) ∧
+    T.p₂ ∈ closure ↑T.chamber ∧ (T.reflection 1) T.p₂ = T.p₂ ∧ (T.reflection 2) T.p₂ = T.p₂
+RiemannSphere.closedDiscWithoutPole : ℂ → Set ℂ
+RiemannSphere.closedOrientedHalfPlane : ℝ → Set ℂ
+RiemannSphere.MobiusCircle.crossRatio : ℂ → ℂ → ℂ → ℂ → ℂ
+RiemannSphere.MobiusCircle.orientation : ℂ → ℂ → ℂ → ℝ
+@RiemannSphere.MobiusCircle.orientation_ne_zero : ∀ {a b c : ℂ},
+  ‖a‖ = 1 → ‖b‖ = 1 → ‖c‖ = 1 → b ≠ a → b ≠ c → a ≠ c → RiemannSphere.MobiusCircle.orientation a b c ≠ 0
+RiemannSphere.MobiusCircle.crossRatio_at_zero : ∀ (a b c : ℂ), RiemannSphere.MobiusCircle.crossRatio a b c a = 0
+@RiemannSphere.MobiusCircle.crossRatio_at_one : ∀ {a b c : ℂ},
+  b ≠ a → b ≠ c → RiemannSphere.MobiusCircle.crossRatio a b c b = 1
+@RiemannSphere.closedDiscHalfPlaneHomeomorph : {a b c : ℂ} →
+  a ≠ b →
+    a ≠ c →
+      b ≠ c →
+        ‖a‖ = 1 →
+          ‖b‖ = 1 →
+            ‖c‖ = 1 →
+              ↑(RiemannSphere.closedDiscWithoutPole c) ≃ₜ
+                ↑(RiemannSphere.closedOrientedHalfPlane (RiemannSphere.MobiusCircle.orientation a b c))
+@RiemannSphere.closedDiscHalfPlaneHomeomorph_apply : ∀ {a b c : ℂ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+  (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) (z : ↑(RiemannSphere.closedDiscWithoutPole c)),
+  ↑((RiemannSphere.closedDiscHalfPlaneHomeomorph hab hac hbc ha hb hc) z) =
+    RiemannSphere.MobiusCircle.crossRatio a b c ↑z
+@RiemannSphere.closedDiscHalfPlaneHomeomorph_strict_iff : ∀ {a b c : ℂ} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
+  (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) (z : ↑(RiemannSphere.closedDiscWithoutPole c)),
+  0 <
+      RiemannSphere.MobiusCircle.orientation a b c *
+        (↑((RiemannSphere.closedDiscHalfPlaneHomeomorph hab hac hbc ha hb hc) z)).im ↔
+    ‖↑z‖ < 1
+RiemannSphere.threePointBiholomorph : (a b c : ℂ) → a ≠ b → a ≠ c → b ≠ c → RiemannSphere.Biholomorph
+RiemannSphere.threePointBiholomorph_coe : ∀ (a b c : ℂ) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (z : ℂ),
+  z ≠ c → (RiemannSphere.threePointBiholomorph a b c hab hac hbc) ↑z = ↑((z - a) * (b - c) / ((z - c) * (b - a)))
+RiemannSphere.threePointBiholomorph_third : ∀ (a b c : ℂ) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c),
+  (RiemannSphere.threePointBiholomorph a b c hab hac hbc) ↑c = OnePoint.infty
+@RiemannSphere.crossRatio_holomorphicOn_disc : ∀ {a b c : ℂ},
+  a ≠ b → ‖c‖ = 1 → ContDiffOn ℂ ⊤ (RiemannSphere.MobiusCircle.crossRatio a b c) {z | ‖z‖ < 1}
+```
+
+</details>

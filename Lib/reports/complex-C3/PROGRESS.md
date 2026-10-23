@@ -41,12 +41,12 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 N03, N06, and N49 are complete against the amended ledger. Sixteen boundaries
 are now complete. N49's complete proof is in `TriangleGeometry.lean`;
 `N49-PREFIX.md` is a historical checkpoint. No new return is established.
-N07 is in progress: `N07-PREFIX.md` preserves 75 checked declarations, including
-the local-curve lemmas, chamber Riemann map, corner root charts, conformal
-extensions at finite corners, ordinary sides and the cusp, all finite boundary
-limits, and the continuous extension to the finite closure. All axioms are
-permitted. Next are the cusp limit in the given compactification, inverse
-boundary limits, compactification and doubling from P010.
+N07 is in progress: `N07-PREFIX.md` preserves 120 checked declarations through
+the closed-chamber disc homeomorphism, including the finite inverse limits and
+the cusp limit in the specified compactification. All axioms are permitted.
+Next: normalize the three marked values, double across the boundary, identify
+the orbit quotient, and prove the frozen local orders, uniqueness, and cusp pole.
+The finite-boundary checkpoint is `e38f27bd`; the newer archive supersedes it.
 
 The comprehensive standard, chain, and audit builds pass with N49 registered
 (9929 / 9645 / 9889 jobs). Existing GraphAlgebra charged-target closures
