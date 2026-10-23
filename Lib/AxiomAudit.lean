@@ -12696,3 +12696,13 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.triangleFactorHom
 #check @ProjectorExchange.coreGroup_hom_ext
 #print axioms ProjectorExchange.coreGroup_hom_ext
+#check @ProjectorExchange.coordinateRepresentation
+#print axioms ProjectorExchange.coordinateRepresentation
+#check @ProjectorExchange.coordinateRepresentation_apply
+#print axioms ProjectorExchange.coordinateRepresentation_apply
+#check @ProjectorExchange.coordinateRepresentation_generators
+#print axioms ProjectorExchange.coordinateRepresentation_generators
+#check @ProjectorExchange.range_eq_specialLinear
+#print axioms ProjectorExchange.range_eq_specialLinear
+#check @ProjectorExchange.triangleRepresentation_det
+#print axioms ProjectorExchange.triangleRepresentation_det

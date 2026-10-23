@@ -513,3 +513,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N27 matched (whitespace normalised)
 - axioms (outputs and helpers): 19 names; 1 none, 18 within `[propext, Classical.choice, Quot.sound]`
 - module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+
+### B28 (N28) — `Lib/Algebra/ProjectorExchange/GroupImage.lean`
+
+- commit: B28 commit (`feat(Lib): the triangle representation has image SL₂(ℤ)`)
+- outputs (4): `coordinateRepresentation`, `coordinateRepresentation_apply`, `coordinateRepresentation_generators`, `range_eq_specialLinear`
+- helpers (public, mathematics-only Lean details): `triangleRepresentation_det`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.GroupImage` — exit 0, `Build completed successfully (1908 jobs).`
+- signatures: ledger §2 records of N28 matched (whitespace normalised)
+- axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

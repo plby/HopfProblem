@@ -176,4 +176,62 @@ theorem coreGroupEquivCoprod_generators :
   refine ⟨h3, h4, ?_⟩
   rw [peripheralWord, map_inv, map_mul, h3, h4]
 
+/-- In an exchange basis every element of the core group acts with determinant one. -/
+theorem triangleRepresentation_det {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) (g : CoreGroup) :
+    (LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b)
+      (triangleRepresentation s g : Module.End ℤ E)).det = 1 := by
+  have := Module.Free.of_basis (exchangeBasis s b)
+  have := Module.Finite.of_basis (exchangeBasis s b)
+  have hE : Module.finrank ℤ E = 2 := by
+    rw [Module.finrank_eq_card_basis (exchangeBasis s b), Fintype.card_fin]
+  rw [LinearMap.det_toMatrix]
+  exact (triangleRepresentation_orders_det s hE).2.2.2 g
+
+/-- The triangle representation read in an exchange basis, with values in `SL₂(ℤ)`. -/
+def coordinateRepresentation {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    CoreGroup →* Matrix.SpecialLinearGroup (Fin 2) ℤ where
+  toFun g := ⟨LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b)
+    (triangleRepresentation s g : Module.End ℤ E), triangleRepresentation_det s b g⟩
+  map_one' := Subtype.ext (by simp)
+  map_mul' g g' := Subtype.ext (by simp [LinearMap.toMatrix_mul]; rfl)
+
+/-- The coordinate representation is the matrix of the triangle representation. -/
+theorem coordinateRepresentation_apply {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) (g : CoreGroup) :
+    (coordinateRepresentation s b g : Matrix (Fin 2) (Fin 2) ℤ) =
+      LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b)
+        (triangleRepresentation s g : Module.End ℤ E) := rfl
+
+/-- The generator of order four goes to `S` and the product of the generators to `T`. -/
+theorem coordinateRepresentation_generators {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    coordinateRepresentation s b generatorFour = ModularGroup.S ∧
+    coordinateRepresentation s b (generatorThree * generatorFour) = ModularGroup.T := by
+  obtain ⟨g3, g4, -⟩ := triangleRepresentation_generators s
+  obtain ⟨-, m3, m4, -⟩ := triangle_matrices s b
+  constructor
+  · refine Subtype.ext ?_
+    rw [coordinateRepresentation_apply, g4, ModularGroup.coe_S]
+    exact m4
+  · refine Subtype.ext ?_
+    rw [coordinateRepresentation_apply, map_mul, g3, g4, ModularGroup.coe_T, Units.val_mul,
+      LinearMap.toMatrix_mul]
+    change LinearMap.toMatrix _ _ (triangleThree s) * LinearMap.toMatrix _ _ (triangleFour s) = _
+    rw [m3, m4]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
+
+/-- The coordinate representation is onto `SL₂(ℤ)`. -/
+theorem range_eq_specialLinear {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    Function.Surjective (coordinateRepresentation s b) ∧ (coordinateRepresentation s b).range = ⊤ := by
+  obtain ⟨hS, hT⟩ := coordinateRepresentation_generators s b
+  have hr : (coordinateRepresentation s b).range = ⊤ := by
+    rw [eq_top_iff, ← SpecialLinearGroup.SL2Z_generators, Subgroup.closure_le]
+    rintro _ (rfl | rfl)
+    · exact ⟨_, hS⟩
+    · exact ⟨_, hT⟩
+  exact ⟨MonoidHom.range_eq_top.mp hr, hr⟩
+
 end ProjectorExchange

@@ -39,10 +39,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B25 | N25 | B25 commit (`feat(Lib): orientation signs and oriented conjugacy of pairs`) |
 | B26 | N26 | B26 commit (`feat(Lib): both orientation classes of pairs occur`) |
 | B27 | N27 | B27 commit (`feat(Lib): the triangle representation of the free product of orders three and four`) |
+| B28 | N28 | B28 commit (`feat(Lib): the triangle representation has image SL₂(ℤ)`) |
 
 ## Next
 
-B28 (N28): `coordinateRepresentation` and its three theorems, appended to `Lib/Algebra/ProjectorExchange/GroupImage.lean`.
+B29 (N29): `killedWord`, `killedWord_ne_one`, `killedWord_mem_kernel`, appended to `Lib/Algebra/ProjectorExchange/GroupImage.lean`.
 
 ## Blocked / returns
 
