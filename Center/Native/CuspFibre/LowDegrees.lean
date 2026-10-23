@@ -6,8 +6,6 @@ Authors: Fabian Franz
 import Lib.AlgebraicTopology.SingularCochains.IntegralRing.CoefficientComparison
 import Lib.AlgebraicTopology.SingularCochains.TorusExterior
 import Lib.Geometry.Toric.A2.IntegralSpecialization
-import Center.Native.CuspFibre.BoundaryLift
-import Center.Native.CuspFibre.PositiveGeometry
 import Lib.LinearAlgebra.FreeModule.SplitSurjection
 
 /-!

@@ -138,3 +138,25 @@ seat's). Start head `1b412a69`. One commit per item.
 | 3 receipt + `Unused/README.md` F7 wording | done | (this commit) | `CF2-STAGE6.md` "Integration review fixes (2026-10-23)"; `lake.sh build Lib Center Unused` green |
 
 Integration review fixes: complete.
+
+## Cleanup moves (2026-10-23, Stage-6 seat, Claude Opus 5.5, effort high)
+
+Brief `/home/goblin/seats/briefs/move-inward-push-cf2.md`; spec: amendment receipt
+`/home/goblin/s6-notes/S6-W1-W4/INWARD_PUSH_CF2_AMENDMENT_RECEIPT.md` ("RETIRED-candidates and exact
+consumer evidence", "Dropped ledger imports", "CF2 records and Stage-4 destination amendments").
+Branch `seat/move-inward-push-cf2`, start head `2943a052`. Frozen ledger hashes verified at start: S3
+`8b19f4ee…a929`, CF2 `7805b51e…83ea`. All moves verbatim; one commit per step. Receipt:
+`CF2-STAGE6.md` "Cleanup moves (2026-10-23)". Scratch (probes, logs):
+`/home/goblin/.claude/jobs/06995e68/tmp/move-S3CF2/`.
+
+| Step | Status | Commit | Notes |
+|---|---|---|---|
+| 0 progress section | done | `97eb9531` | |
+| 1 dropped S3 imports (5 lines in 4 files) | done | `c64f49f1` | the four modules, `Center`, `Center.Proof.AxiomAudit`, `W4W1` green |
+| 2a CF2 N08 → `Lib/Geometry/Toric/A2/GraphWinding.lean` | done | `ccc927a6` | 3 decls + 3 probe pairs; GraphWinding gains `import …SingularHomology.ProjectiveLineCylinder` (for `torusCharacter`); Lib, Center, both audits, W4W1, Unused green; env diff: module only |
+| 2b CF2 N10 → `Lib/Geometry/Toric/A2/MixedCycleCoordinates.lean` | done | `2eec1497` | 4 decls + 4 probe pairs; MixedCycleCoordinates gains `import …SingularHomology.ProjectiveLineCylinder` (for `positiveClass`); module docs of both files name the moved results; Lib, Center, both audits, W4W1, Unused green; env diff: module only. CF2 "Pending Stage-6 move" (N08, N10) done |
+| 3a S3 RETIRED-candidates → `Unused/Center/Native/CuspFibre/CollapseFormula.lean` | done | `e72b47c3` | `inwardPolygonClass`, `collapseFormula_iff_columns`, `collapseFormula_iff_mixed_base` + 7 private helpers (still private); consumer grep: component closed; 3 probe pairs → in-file `#print axioms`; registered in `Unused.lean`; Center, Center audit, W4W1, Unused green; env diff: module only |
+| 3b `NativeCollapseFormula` → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` | done | `00e2bf7f` | consumer grep: only the three `OfCollapseFormula` archives in that module; placed above them; probe pair → in-file `#print axioms`; Center, Center audit, W4W1, Unused green; env diff: module only |
+| 4 receipt + finish checks | done | (this commit) | all green; closure 103200 and 65317, 0/0; ledger hashes unchanged; `CF2-STAGE6.md` "Cleanup moves (2026-10-23)", cross-reference in `SIMPLIFY-S3-STAGE6.md` |
+
+Cleanup moves: complete. Nothing not moved; no Stage-5 return.

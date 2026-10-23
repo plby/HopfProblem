@@ -33,16 +33,6 @@ namespace Geometry.Toric.A2
 open _root_.Geometry.Toric.A2
 open SingularHomology.ProjectiveLineCylinder
 
-/-- The exponent rows of the three surviving characters `θ_k`. -/
-def collapseCharacterRow (k : Fin 3) : Fin 2 → ℤ := (![![0,1],![-1,-1],![1,0]] : Fin 3 → Fin 2 → ℤ) k
-
-/-- The angular character `θ_k : T_f → S¹`. -/
-def collapseCharacter (k : Fin 3) : C(Tf, AddCircle (1:ℝ)) := torusCharacter 2 (collapseCharacterRow k)
-
-theorem collapseCharacter_row (k : Fin 3) (v : L) :
-  ∑ i, collapseCharacterRow k i * v i = thetaCharacter k v := by
-  fin_cases k <;> simp [collapseCharacterRow, thetaCharacter, Fin.sum_univ_two]; ring
-
 /-- The `k`-th side `t ↦ [t : 1 - t]` of the positive hexagon. -/
 def collapseSide [ModelHypotheses] (k : Fin 6) : C(unitInterval,Hexagon) :=
   (hexagonEdge k).comp (stdSimplexHomeomorphUnitInterval.symm : C(unitInterval, SingularChains.Simplex 1))

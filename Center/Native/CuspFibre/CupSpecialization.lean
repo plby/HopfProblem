@@ -10,7 +10,6 @@ import Center.Native.CuspFibre.CollapseFormula
 import Center.Native.CuspFibre.DegreeTwoSpecialization
 import Center.Native.CuspFibre.InwardSpecialization
 import Center.Native.CuspFibre.LowDegrees
-import Lib.RingTheory.GradedAlgebra.Surjectivity
 
 /-!
 # The collapse in degrees three and four by cup products

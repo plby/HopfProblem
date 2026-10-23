@@ -15,13 +15,23 @@ collapse-formula hypothesis `hCF2 : NativeCollapseFormula`. The collapse formula
 `nativeDegreeTwoCollapse_coordinates` live in `Center.Native.CuspFibre.IntegralSpecialization`.
 The conditional versions are moved here verbatim; the only change is the enclosing namespace
 `Center.Native.CuspFibre.OfCollapseFormula`, forced by the unconditional declarations of the same
-names (receipt: `Center/reports/native/CF2-STAGE6.md`, "Integration and review fixes").
+names (receipt: `Center/reports/native/CF2-STAGE6.md`, "Integration and review fixes"). The
+hypothesis `Center.Native.CuspFibre.NativeCollapseFormula` itself, used only by them, is moved here
+verbatim as well (same receipt, "Cleanup moves (2026-10-23)").
 -/
 
 noncomputable section
 set_option autoImplicit false
 open Set Topology CategoryTheory CategoryTheory.Limits
 open scoped BigOperators Matrix ContinuousMap
+
+namespace Center.Native.CuspFibre
+open _root_.Center.Native.CuspFibre
+
+/-- The collapse formula for the model of the native central fibre. -/
+abbrev NativeCollapseFormula : Prop := letI := nativeModelHypotheses; Geometry.Toric.A2.CollapseFormula
+
+end Center.Native.CuspFibre
 
 namespace Center.Native.CuspFibre.OfCollapseFormula
 
@@ -66,6 +76,7 @@ end Center.Native.CuspFibre.OfCollapseFormula
 
 end
 
+#print axioms Center.Native.CuspFibre.NativeCollapseFormula
 #print axioms Center.Native.CuspFibre.OfCollapseFormula.nativeDegreeTwoCollapse
 #print axioms Center.Native.CuspFibre.OfCollapseFormula.nativeDegreeTwoCollapse_map
 #print axioms Center.Native.CuspFibre.OfCollapseFormula.nativeDegreeTwoCollapse_coordinates

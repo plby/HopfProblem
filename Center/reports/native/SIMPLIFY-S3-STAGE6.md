@@ -224,3 +224,10 @@ All through `/home/goblin/seats/stage6-simplify-S3/lake.sh` (`taskset -c 8-11`).
 
 Nothing of this packet. Open mathematically (outside this seat): CF2 itself (the CF2 seat). The
 coordinator merges; never pushed, never merged here.
+
+## Cleanup moves (2026-10-23)
+
+The frozen S3 amendment's dropped imports (N16, N17, N18, N22) are removed and its
+RETIRED-candidates (`collapseFormula_iff_mixed_base`, `NativeCollapseFormula`, `inwardPolygonClass`,
+`collapseFormula_iff_columns` and the seven private helpers) are moved verbatim to `Unused/`; see
+`CF2-STAGE6.md`, "Cleanup moves (2026-10-23)".

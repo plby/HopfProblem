@@ -16,6 +16,7 @@ import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
 import Unused.Center.Native.CuspFibre.CollapseEdges
+import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
 import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
@@ -58,9 +59,14 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Center.Native.CuspFibre.CollapseEdges`, `Unused.Center.Native.CuspFibre.CollapsePeriods`,
   `Unused.Center.Native.CuspFibre.CollapseSeparation`: deleted helpers of the CF2 collapse files,
   restored (same receipt).
+* `Unused.Center.Native.CuspFibre.CollapseFormula`: the polygon class `inwardPolygonClass` and the
+  two reductions of the collapse formula with their private helpers, retired from the S3 packet
+  once the collapse formula became a theorem (receipt `Center/reports/native/CF2-STAGE6.md`,
+  "Cleanup moves (2026-10-23)").
 * `Unused.Center.Native.CuspFibre.IntegralSpecialization`: the three declarations of the S3 packet
   that took the collapse formula as a hypothesis `hCF2` and are superseded by the unconditional
-  CF2 declarations of the same names (receipt `Center/reports/native/CF2-STAGE6.md`).
+  CF2 declarations of the same names, and that hypothesis `NativeCollapseFormula` (receipt
+  `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
