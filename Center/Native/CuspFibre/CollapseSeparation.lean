@@ -29,18 +29,12 @@ theorem doubleLocus_t2 [ModelHypotheses] : T2Space D := inferInstance
 theorem doubleSphere_range_t2 [ModelHypotheses] (k : Fin 3) : T2Space (Set.range (doubleSphere k)) :=
   inferInstance
 
-/-- A two-point subspace of a Hausdorff space is discrete. -/
-theorem pair_discrete {X : Type} [TopologicalSpace X] [T2Space X] (a b : X) :
-    DiscreteTopology (↥({a, b} : Set X)) := by
-  have : Finite (↥({a, b} : Set X)) := ((Set.finite_singleton b).insert a).to_subtype
-  infer_instance
-
 theorem doubleEndpoints_discrete [ModelHypotheses] : DiscreteTopology (↥({tripleP,tripleQ} : Set D)) :=
-  pair_discrete _ _
+  inferInstance
 
 theorem fibreEndpoints_discrete [ModelHypotheses] :
   DiscreteTopology (↥({(tripleP : D).1,(tripleQ : D).1} : Set W)) :=
-  pair_discrete _ _
+  inferInstance
 
 theorem sphereEndpoints_discrete [ModelHypotheses] (k : Fin 3) :
   DiscreteTopology (↥({p : CP 1 | doubleSphere k p = tripleP ∨ doubleSphere k p = tripleQ})) := by

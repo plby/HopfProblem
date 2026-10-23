@@ -94,8 +94,9 @@ Steps (fresh integration agent, Claude Opus 5.5, 2026-10-23):
 
 | Step | Status | Commit | Notes |
 |---|---|---|---|
-| 1+2 merge `991a9365` + F1 | done | the merge commit "merge center/native + F1" | add/add files concatenated (S3 sections first); S3's three `hCF2` versions → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` (namespace `…OfCollapseFormula`); `hCF2` discharged in 19 public + 10 private S3 consumers (table in `CF2-STAGE6.md` "Integration and review fixes"); `Center` + `Center.Proof.AxiomAudit` green |
-| 3 review fixes | next | — | pending list above, in order F5 rest, F4, F6, F7, F10, F12, F13, F8/F9/F11 |
+| 1+2 merge `991a9365` + F1 | done | `69c0d79d` | add/add files concatenated (S3 sections first); S3's three `hCF2` versions → `Unused/Center/Native/CuspFibre/IntegralSpecialization.lean` (namespace `…OfCollapseFormula`); `hCF2` discharged in 19 public + 10 private S3 consumers (table in `CF2-STAGE6.md` "Integration and review fixes"); `Center` + `Center.Proof.AxiomAudit` green |
+| 3 review fixes | in progress | see below | pending list above, in order F5 rest, F4, F6, F7, F10, F12, F13, F8/F9/F11 |
+| 3 · F5 CollapseSeparation `pair_discrete` | done | (this commit) | `inferInstance` |
 | 4 Finish checks | pending | — | as the brief lists |
 
 ## Tooling (scratch, not committed)

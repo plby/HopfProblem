@@ -252,3 +252,13 @@ Build: `lake.sh build Center.Native.CuspFibre.IntegralSpecialization
 Unused.Center.Native.CuspFibre.IntegralSpecialization` green (9267 jobs); `lake.sh build Center
 Center.Proof.AxiomAudit` green (9562 jobs), every probe within [propext, Classical.choice,
 Quot.sound], no `sorryAx`.
+
+### Step 3: the remaining review fixes
+
+No recorded signature (name, statement, file) changes; the recorded outputs are the 122 names of
+ledger §3.
+
+- **F5, `CollapseSeparation.lean`.** The helper `pair_discrete` is deleted: a two-point subspace of
+  a Hausdorff space is discrete by instance search (Mathlib `Finite.instDiscreteTopology` with the
+  `Finite` instance of a finite `insert`); `doubleEndpoints_discrete` and `fibreEndpoints_discrete`
+  are `inferInstance`.
