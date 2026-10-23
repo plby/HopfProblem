@@ -284,3 +284,17 @@ ledger §3.
   `Lib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean`. The rewrite sites in
   ProjectiveLineCylinder, GraphCylinder, MixedCollapse, CollapseFormula (CF2 N14) and
   IntegralSpecialization (CF2 N15) are flipped accordingly. `lake.sh build Lib Center` green.
+- **F4, N05 over the landed ℙ¹.** `ProjectiveLineCylinder.lean` imports
+  `Lib.Geometry.Toric.A2.ProjectiveLineHomology` directly (FREE Lib; no cycle). Recorded outputs keep
+  their names and statements; their bodies are now the landed declarations: `lineTopology :=
+  topologyCP 1`, `squareVector_ne_zero := Geometry.Toric.A2.squareVector_ne_zero`, `squareMap :=
+  squareProjectiveLine`, `squareMap_cycle := squareProjectiveLine_cycle`, `positiveClass :=
+  projectiveLineClass` (docstring names the P011 witness `lineDegree_projectiveLineClass`);
+  `squareMap_boundary` is `squareProjectiveLine_boundary`, `mk_eq_mk_iff_minor` is derived from
+  `projMk_eq_projMk_iff`. Deleted duplicate helpers: `continuous_mk` (→ `continuous_projMk`),
+  `continuous_squareVector`, `squareGenLoop`, `squareMap_chain_eq_squareChain`,
+  `abs_two_mul_sub_one` (→ `abs_two_mul_sub_one_le`) and the whole Hausdorff section
+  (`hermitianCoordinates`, `normSq_add_pos`, `hermitianCoordinates_smul`, `lineCoordinates(_mk)`,
+  `continuous_lineCoordinates`, `lineCoordinates_injective`, `t2Space_line`; `T2Space Line` is now
+  the landed `t2Space_CP`). Not done (would change a recorded statement): stating `polarMap_degree`
+  against `lineDegree`. `lake.sh build Lib Center` green.

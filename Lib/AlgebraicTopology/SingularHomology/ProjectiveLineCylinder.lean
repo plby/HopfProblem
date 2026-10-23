@@ -10,6 +10,7 @@ import Lib.AlgebraicTopology.SingularHomology.Relative.Disconnected
 import Lib.AlgebraicTopology.SingularHomology.Relative.Support
 import Lib.AlgebraicTopology.SingularHomology.Orientation.SimplexGenerator
 import Lib.Topology.Homotopy.UnitIntervalContractible
+import Lib.Geometry.Toric.A2.ProjectiveLineHomology
 
 /-!
 # The projective line as a collapsed cylinder
@@ -54,7 +55,7 @@ abbrev Line : Type := Projectivization ℂ (Fin 2 → ℂ)
 
 /-- The quotient topology of `ℙ¹` from `ℂ² ∖ 0`. -/
 instance lineTopology : TopologicalSpace Line :=
-  TopologicalSpace.coinduced (Projectivization.mk' ℂ) inferInstance
+  _root_.Geometry.Toric.A2.topologyCP 1
 
 /-- The circle `ℝ/ℤ`. -/
 abbrev Circle : Type := AddCircle (1 : ℝ)
@@ -88,12 +89,6 @@ theorem polarVector_ne_zero (n : ℤ) (p : unitInterval × Circle) : polarVector
   simp only [Complex.ofReal_one, one_mul] at h0
   exact Circle.coe_ne_zero _ h0
 
-/-- The continuity of the class of a continuous nonvanishing vector. -/
-theorem continuous_mk {X : Type} [TopologicalSpace X] {v : X → Fin 2 → ℂ}
-    (hv : Continuous v) (h : ∀ x, v x ≠ 0) :
-    Continuous (fun x => Projectivization.mk ℂ (v x) (h x) : X → Line) :=
-  (continuous_coinduced_rng (f := Projectivization.mk' ℂ)).comp (hv.subtype_mk h)
-
 theorem continuous_polarVector (n : ℤ) : Continuous (polarVector n) := by
   refine continuous_pi fun i => ?_
   fin_cases i
@@ -107,7 +102,7 @@ theorem continuous_polarVector (n : ℤ) : Continuous (polarVector n) := by
 /-- The polar map `Φₙ(t, s) = [t e(ns) : 1 - t]`. -/
 def polarMap (n : ℤ) : C(unitInterval × Circle, Line) :=
   ⟨fun p => Projectivization.mk ℂ (polarVector n p) (polarVector_ne_zero n p),
-    continuous_mk (continuous_polarVector n) (polarVector_ne_zero n)⟩
+    _root_.Geometry.Toric.A2.continuous_projMk (continuous_polarVector n) (polarVector_ne_zero n)⟩
 
 theorem polarMap_apply (n : ℤ) (p : unitInterval × Circle) :
     polarMap n p = Projectivization.mk ℂ (polarVector n p) (polarVector_ne_zero n p) := rfl
@@ -138,30 +133,12 @@ def squareVector (x : Fin 2 → unitInterval) : Fin 2 → ℂ :=
   ![((2*(x 0:ℝ)-1):ℂ)+((2*(x 1:ℝ)-1):ℂ)*Complex.I,
     ((1-max |2*(x 0:ℝ)-1| |2*(x 1:ℝ)-1| : ℝ):ℂ)]
 
-theorem squareVector_ne_zero (x : Fin 2 → unitInterval) : squareVector x ≠ 0 := by
-  intro h
-  have h0 := congrFun h 0
-  have h1 := congrFun h 1
-  simp only [squareVector, Matrix.cons_val_zero, Matrix.cons_val_one, Pi.zero_apply] at h0 h1
-  have hre := congrArg Complex.re h0
-  have him := congrArg Complex.im h0
-  simp at hre him
-  have h1' : (1 - max |2*(x 0:ℝ)-1| |2*(x 1:ℝ)-1| : ℝ) = 0 := by exact_mod_cast h1
-  rw [hre, him] at h1'
-  norm_num at h1'
-
-theorem continuous_squareVector : Continuous squareVector := by
-  refine continuous_pi fun i => ?_
-  fin_cases i
-  · simp only [squareVector, Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
-    fun_prop
-  · simp only [squareVector, Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero]
-    fun_prop
+theorem squareVector_ne_zero (x : Fin 2 → unitInterval) : squareVector x ≠ 0 :=
+  _root_.Geometry.Toric.A2.squareVector_ne_zero x
 
 /-- The square map `I² → ℙ¹`, `x ↦ [z : 1 - ‖z‖_∞]`. -/
 def squareMap : C((Fin 2 → unitInterval),Line) :=
-  ⟨fun x => Projectivization.mk ℂ (squareVector x) (squareVector_ne_zero x),
-    continuous_mk continuous_squareVector squareVector_ne_zero⟩
+  _root_.Geometry.Toric.A2.squareProjectiveLine
 
 theorem squareMap_apply (x : Fin 2 → unitInterval) :
     squareMap x = Projectivization.mk ℂ (squareVector x) (squareVector_ne_zero x) := rfl
@@ -170,75 +147,23 @@ theorem squareMap_apply (x : Fin 2 → unitInterval) :
 /-- Two nonzero vectors of `ℂ²` span the same line exactly when their minor vanishes. -/
 theorem mk_eq_mk_iff_minor {v w : Fin 2 → ℂ} (hv : v ≠ 0) (hw : w ≠ 0) :
     (Projectivization.mk ℂ v hv : Line) = Projectivization.mk ℂ w hw ↔ v 0 * w 1 = v 1 * w 0 := by
-  rw [Projectivization.mk_eq_mk_iff']
-  constructor
-  · rintro ⟨a, rfl⟩
-    simp only [Pi.smul_apply, smul_eq_mul]
-    ring
-  · intro h
-    by_cases hw0 : w 0 = 0
-    · have hw1 : w 1 ≠ 0 := by
-        intro hw1; apply hw; funext i; fin_cases i <;> assumption
-      have hv0 : v 0 = 0 := by
-        have : v 0 * w 1 = 0 := by rw [h, hw0, mul_zero]
-        exact (mul_eq_zero.mp this).resolve_right hw1
-      refine ⟨v 1 / w 1, ?_⟩
-      funext i
-      fin_cases i
-      · simp [hv0, hw0]
-      · simp only [Fin.mk_one, Fin.isValue, Pi.smul_apply, smul_eq_mul]
-        field_simp
-    · refine ⟨v 0 / w 0, ?_⟩
-      funext i
-      fin_cases i
-      · simp only [Fin.zero_eta, Fin.isValue, Pi.smul_apply, smul_eq_mul]
-        field_simp
-      · simp only [Fin.mk_one, Fin.isValue, Pi.smul_apply, smul_eq_mul]
-        field_simp
-        linear_combination h
+  rw [_root_.Geometry.Toric.A2.projMk_eq_projMk_iff (n := 1)]
+  refine ⟨fun h => h 0 1, fun h i j => ?_⟩
+  fin_cases i <;> fin_cases j <;> simp [h]
 
 /-- The square map sends the boundary of the square to `[1 : 0]`. -/
 theorem squareMap_boundary (x : Fin 2 → unitInterval) (hx : x ∈ Cube.boundary (Fin 2)) :
-    squareMap x = infinityPole := by
-  obtain ⟨i, hi⟩ := hx
-  have hle : ∀ t : unitInterval, |2*(t:ℝ)-1| ≤ 1 := fun t => by
-    rw [abs_le]; constructor <;> linarith [t.2.1, t.2.2]
-  have hmax : max |2*(x 0:ℝ)-1| |2*(x 1:ℝ)-1| = 1 := by
-    have hi' : |2*(x i:ℝ)-1| = 1 := by
-      rcases hi with h | h <;> rw [h] <;> norm_num
-    refine le_antisymm (max_le (hle _) (hle _)) ?_
-    fin_cases i
-    · exact hi'.symm.le.trans (le_max_left _ _)
-    · exact hi'.symm.le.trans (le_max_right _ _)
-  rw [squareMap_apply, infinityPole, Projectivization.mk_eq_mk_iff']
-  refine ⟨((2*(x 0:ℝ)-1):ℂ)+((2*(x 1:ℝ)-1):ℂ)*Complex.I, ?_⟩
-  funext j
-  fin_cases j
-  · simp [squareVector]
-  · simp [squareVector, hmax]
-
-/-- The square map as a based square at `[1 : 0]`. -/
-def squareGenLoop : GenLoop (Fin 2) Line infinityPole :=
-  ⟨squareMap, fun x hx => squareMap_boundary x hx⟩
-
-theorem squareMap_chain_eq_squareChain :
-    inducedChain squareMap 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain =
-      _root_.Hurewicz.DegreeTwo.squareChain squareGenLoop := by
-  rw [_root_.Hurewicz.DegreeTwo.squareChain, _root_.Hurewicz.DegreeTwo.suspensionOne_toLoop,
-    _root_.Hurewicz.DegreeTwo.fundamentalSquareChain, ← LinearMap.comp_apply,
-    ← SingularChains.inducedChain_comp]
-  rfl
+    squareMap x = infinityPole :=
+  _root_.Geometry.Toric.A2.squareProjectiveLine_boundary x hx
 
 theorem squareMap_cycle : ((singularComplex Line).d 2 1).hom
-    (inducedChain squareMap 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain) = 0 := by
-  rw [squareMap_chain_eq_squareChain]
-  exact _root_.Hurewicz.DegreeTwo.squareChain_boundary squareGenLoop
+    (inducedChain squareMap 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain) = 0 :=
+  _root_.Geometry.Toric.A2.squareProjectiveLine_cycle
 
-/-- The positive generator `[ℙ¹]`: the class of the square map. -/
+/-- The positive generator `[ℙ¹]`: the class of the square map, which is the complex-oriented
+generator (`Geometry.Toric.A2.lineDegree_projectiveLineClass`). -/
 def positiveClass : SingularHomology Line 2 :=
-  ModuleHomology.cycleClass (singularComplex Line) 2
-    (ModuleHomology.mkCycle (singularComplex Line) 2
-      (inducedChain squareMap 2 _root_.Hurewicz.DegreeTwo.fundamentalSquareChain) squareMap_cycle)
+  _root_.Geometry.Toric.A2.projectiveLineClass
 
 /-- The oriented interval `t ↦ t`. -/
 def intervalPath : Path (0 : unitInterval) 1 := { toFun := id, continuous_toFun := continuous_id, source' := rfl, target' := rfl }
@@ -842,9 +767,6 @@ theorem two_pi_mul_edgeAngle (u : unitInterval) :
     2 * Real.pi * edgeAngle u = Real.arctan (2 * (u : ℝ) - 1) := by
   rw [edgeAngle]; field_simp
 
-theorem abs_two_mul_sub_one (u : unitInterval) : |2 * (u : ℝ) - 1| ≤ 1 := by
-  rw [abs_le]; constructor <;> linarith [u.2.1, u.2.2]
-
 /-- The radial projection of a lifted side, coordinatewise. -/
 theorem radialPoint_lift (x : ℝ) (u : unitInterval) (w₀ w₁ : ℝ)
     (hc : Real.cos (2 * Real.pi * x) = w₀ / √(1 + (2 * (u : ℝ) - 1) ^ 2))
@@ -889,7 +811,7 @@ theorem radialPoint_bottomLift (u : unitInterval) :
   obtain ⟨h0, h1⟩ := radialPoint_lift (bottomLift u) u (2 * (u : ℝ) - 1) (-1)
     (by rw [h2, Real.cos_sub_pi_div_two, Real.sin_arctan])
     (by rw [h2, Real.sin_sub_pi_div_two, Real.cos_arctan]; ring)
-    (max_abs_neg_one_right _ (abs_two_mul_sub_one u))
+    (max_abs_neg_one_right _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ u 0 (by rw [h0]; ring) (by rw [h1]; simp)
 
 theorem radialPoint_rightLift (u : unitInterval) :
@@ -900,7 +822,7 @@ theorem radialPoint_rightLift (u : unitInterval) :
   obtain ⟨h0, h1⟩ := radialPoint_lift (rightLift u) u 1 (2 * (u : ℝ) - 1)
     (by rw [h2, Real.cos_arctan])
     (by rw [h2, Real.sin_arctan])
-    (max_abs_one_left _ (abs_two_mul_sub_one u))
+    (max_abs_one_left _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ 1 u (by rw [h0]; simp) (by rw [h1]; ring)
 
 theorem radialPoint_topLift (u : unitInterval) :
@@ -912,7 +834,7 @@ theorem radialPoint_topLift (u : unitInterval) :
   obtain ⟨h0, h1⟩ := radialPoint_lift (topLift u) u (2 * (u : ℝ) - 1) 1
     (by rw [h2, Real.cos_pi_div_two_sub, Real.sin_arctan])
     (by rw [h2, Real.sin_pi_div_two_sub, Real.cos_arctan])
-    (max_abs_one_right _ (abs_two_mul_sub_one u))
+    (max_abs_one_right _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ u 1 (by rw [h0]; ring) (by rw [h1]; simp)
 
 theorem radialPoint_leftLift (u : unitInterval) :
@@ -924,7 +846,7 @@ theorem radialPoint_leftLift (u : unitInterval) :
   obtain ⟨h0, h1⟩ := radialPoint_lift (leftLift u) u (-1) (2 * (u : ℝ) - 1)
     (by rw [h2, Real.cos_pi_sub, Real.cos_arctan]; ring)
     (by rw [h2, Real.sin_pi_sub, Real.sin_arctan])
-    (max_abs_neg_one_left _ (abs_two_mul_sub_one u))
+    (max_abs_neg_one_left _ (_root_.Geometry.Toric.A2.abs_two_mul_sub_one_le u))
   exact eq_squareCoordinates_of _ 0 u (by rw [h0]; simp) (by rw [h1]; ring)
 
 /-! ### The boundary loop of the square -/
@@ -1158,7 +1080,8 @@ theorem polarMap_one_degree :
       ← restriction_relativeHomologyClass hbd 2 _ fundamentalSquareChain_boundary_mem,
       cappedCylinder_eq_square]
   rw [relativeHomologyMap_congr squareMap_comp_radialPoint.symm _ (hsq.comp hk) 2, ← e1, e2, e3,
-    relativeHomologyMap_relativeHomologyClass, positiveClass, relativeProjectionHomologyMap_cycleClass]
+    relativeHomologyMap_relativeHomologyClass, positiveClass, _root_.Geometry.Toric.A2.projectiveLineClass,
+    relativeProjectionHomologyMap_cycleClass]
   rfl
 
 /-- The map `(t, s) ↦ (t, ns)` of the cylinder. -/
@@ -1282,142 +1205,6 @@ theorem torusCharacter_primitive_kernel (m : ℕ) (a : Fin m → ℤ)
     rw [hx']
     rfl
 
-
-/-! ### The projective line is Hausdorff -/
-
-/-- The Hermitian coordinates `(|v₀|², v₀ v̄₁) / ‖v‖²` of a nonzero vector. -/
-def hermitianCoordinates (v : Fin 2 → ℂ) : ℝ × ℂ :=
-  (Complex.normSq (v 0) / (Complex.normSq (v 0) + Complex.normSq (v 1)),
-    v 0 * (starRingEnd ℂ) (v 1) / ((Complex.normSq (v 0) + Complex.normSq (v 1) : ℝ) : ℂ))
-
-theorem normSq_add_pos {v : Fin 2 → ℂ} (hv : v ≠ 0) :
-    0 < Complex.normSq (v 0) + Complex.normSq (v 1) := by
-  by_contra h
-  push Not at h
-  have h0 := Complex.normSq_nonneg (v 0)
-  have h1 := Complex.normSq_nonneg (v 1)
-  have a : v 0 = 0 := Complex.normSq_eq_zero.mp (by linarith)
-  have b : v 1 = 0 := Complex.normSq_eq_zero.mp (by linarith)
-  apply hv
-  funext i
-  fin_cases i
-  · exact a
-  · exact b
-
-theorem hermitianCoordinates_smul (v : Fin 2 → ℂ) (c : ℂ) (hc : c ≠ 0) :
-    hermitianCoordinates (c • v) = hermitianCoordinates v := by
-  have hcn : Complex.normSq c ≠ 0 := by simpa using hc
-  simp only [hermitianCoordinates, Pi.smul_apply, smul_eq_mul, map_mul]
-  ext
-  · simp only
-    rw [← mul_add, mul_div_mul_left _ _ hcn]
-  · simp only
-    rw [← mul_add]
-    push_cast
-    rw [show c * v 0 * ((starRingEnd ℂ) c * (starRingEnd ℂ) (v 1)) =
-      (c * (starRingEnd ℂ) c) * (v 0 * (starRingEnd ℂ) (v 1)) by ring, Complex.mul_conj]
-    have : (Complex.normSq c : ℂ) ≠ 0 := by exact_mod_cast hcn
-    rw [mul_div_mul_left _ _ this]
-
-/-- The Hermitian coordinates of a point of `ℙ¹`. -/
-def lineCoordinates : Line → ℝ × ℂ :=
-  Projectivization.lift (fun v => hermitianCoordinates v.1) (by
-    rintro ⟨a, ha⟩ ⟨b, hb⟩ t rfl
-    exact hermitianCoordinates_smul b t (by rintro rfl; exact ha (by simp)))
-
-theorem lineCoordinates_mk (v : Fin 2 → ℂ) (hv : v ≠ 0) :
-    lineCoordinates (Projectivization.mk ℂ v hv) = hermitianCoordinates v := rfl
-
-theorem continuous_lineCoordinates : Continuous lineCoordinates := by
-  refine continuous_coinduced_dom.mpr ?_
-  change Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => hermitianCoordinates v.1
-  have c0 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => v.1 0 :=
-    (continuous_apply 0).comp continuous_subtype_val
-  have c1 : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} => v.1 1 :=
-    (continuous_apply 1).comp continuous_subtype_val
-  have n0 := Complex.continuous_normSq.comp c0
-  have n1 := Complex.continuous_normSq.comp c1
-  have hN : Continuous fun v : {v : Fin 2 → ℂ // v ≠ 0} =>
-      Complex.normSq (v.1 0) + Complex.normSq (v.1 1) := n0.add n1
-  refine Continuous.prodMk ?_ ?_
-  · exact Continuous.div n0 hN fun v => (normSq_add_pos v.2).ne'
-  · refine Continuous.div (c0.mul (Complex.continuous_conj.comp c1))
-      (Complex.continuous_ofReal.comp hN) fun v => ?_
-    exact_mod_cast (normSq_add_pos v.2).ne'
-
-theorem lineCoordinates_injective : Function.Injective lineCoordinates := by
-  intro x y e
-  induction x using Projectivization.ind with | h v hv => ?_
-  induction y using Projectivization.ind with | h w hw => ?_
-  rw [lineCoordinates_mk, lineCoordinates_mk] at e
-  have e1 := congrArg Prod.fst e
-  have e2 := congrArg Prod.snd e
-  simp only [hermitianCoordinates] at e1 e2
-  have hNv := normSq_add_pos hv
-  have hNw := normSq_add_pos hw
-  rw [mk_eq_mk_iff_minor]
-  by_cases hv1 : v 1 = 0
-  · -- then `|v₀|² / ‖v‖² = 1`, forcing `w₁ = 0`
-    have hv0 : v 0 ≠ 0 := by
-      intro h; apply hv; funext i; fin_cases i <;> simp [h, hv1]
-    have h1 : Complex.normSq (v 0) / (Complex.normSq (v 0) + Complex.normSq (v 1)) = 1 := by
-      rw [hv1, map_zero, add_zero, div_self (by simpa using hv0)]
-    rw [h1, eq_div_iff hNw.ne', one_mul] at e1
-    have hw1 : w 1 = 0 := by
-      have : Complex.normSq (w 1) = 0 := by linarith
-      exact Complex.normSq_eq_zero.mp this
-    rw [hv1, hw1, mul_zero, zero_mul]
-  · have hw1 : w 1 ≠ 0 := by
-      intro hw1
-      have hw0 : w 0 ≠ 0 := by
-        intro h; apply hw; funext i; fin_cases i <;> simp [h, hw1]
-      have h1 : Complex.normSq (w 0) / (Complex.normSq (w 0) + Complex.normSq (w 1)) = 1 := by
-        rw [hw1, map_zero, add_zero, div_self (by simpa using hw0)]
-      rw [h1, div_eq_iff hNv.ne', one_mul] at e1
-      have : Complex.normSq (v 1) = 0 := by linarith
-      exact hv1 (Complex.normSq_eq_zero.mp this)
-    -- the second coordinates divided by `|v₁|² / ‖v‖²` give `v₀ / v₁`
-    have hs1 : Complex.normSq (v 1) / (Complex.normSq (v 0) + Complex.normSq (v 1)) =
-        Complex.normSq (w 1) / (Complex.normSq (w 0) + Complex.normSq (w 1)) := by
-      have a : Complex.normSq (v 1) / (Complex.normSq (v 0) + Complex.normSq (v 1)) =
-          1 - Complex.normSq (v 0) / (Complex.normSq (v 0) + Complex.normSq (v 1)) := by
-        field_simp; ring
-      have b : Complex.normSq (w 1) / (Complex.normSq (w 0) + Complex.normSq (w 1)) =
-          1 - Complex.normSq (w 0) / (Complex.normSq (w 0) + Complex.normSq (w 1)) := by
-        field_simp; ring
-      rw [a, b, e1]
-    have hv1n : Complex.normSq (v 1) ≠ 0 := by simpa using hv1
-    have hw1n : Complex.normSq (w 1) ≠ 0 := by simpa using hw1
-    have hNv' : ((Complex.normSq (v 0) + Complex.normSq (v 1) : ℝ) : ℂ) ≠ 0 := by
-      exact_mod_cast hNv.ne'
-    have hNw' : ((Complex.normSq (w 0) + Complex.normSq (w 1) : ℝ) : ℂ) ≠ 0 := by
-      exact_mod_cast hNw.ne'
-    have hs1' : ((Complex.normSq (v 1) : ℝ) : ℂ) / ((Complex.normSq (v 0) + Complex.normSq (v 1) : ℝ) : ℂ) =
-        ((Complex.normSq (w 1) : ℝ) : ℂ) / ((Complex.normSq (w 0) + Complex.normSq (w 1) : ℝ) : ℂ) := by
-      rw [← Complex.ofReal_div, ← Complex.ofReal_div, hs1]
-    have hc1 : ((Complex.normSq (v 1) : ℝ) : ℂ) = v 1 * (starRingEnd ℂ) (v 1) :=
-      (Complex.mul_conj (v 1)).symm
-    have hc2 : ((Complex.normSq (w 1) : ℝ) : ℂ) = w 1 * (starRingEnd ℂ) (w 1) :=
-      (Complex.mul_conj (w 1)).symm
-    rw [hc1, hc2] at hs1'
-    have hcv : (starRingEnd ℂ) (v 1) ≠ 0 := by simpa using hv1
-    have hcw : (starRingEnd ℂ) (w 1) ≠ 0 := by simpa using hw1
-    -- `v₀ / v₁ = (second coordinate) / (|v₁|² / ‖v‖²)`
-    have key : v 0 / v 1 = w 0 / w 1 := by
-      have hv' : v 0 / v 1 = (v 0 * (starRingEnd ℂ) (v 1) /
-          ((Complex.normSq (v 0) + Complex.normSq (v 1) : ℝ) : ℂ)) /
-          (v 1 * (starRingEnd ℂ) (v 1) / ((Complex.normSq (v 0) + Complex.normSq (v 1) : ℝ) : ℂ)) := by
-        field_simp
-      have hw' : w 0 / w 1 = (w 0 * (starRingEnd ℂ) (w 1) /
-          ((Complex.normSq (w 0) + Complex.normSq (w 1) : ℝ) : ℂ)) /
-          (w 1 * (starRingEnd ℂ) (w 1) / ((Complex.normSq (w 0) + Complex.normSq (w 1) : ℝ) : ℂ)) := by
-        field_simp
-      rw [hv', hw', e2, hs1']
-    field_simp at key
-    linear_combination key
-
-instance t2Space_line : T2Space Line :=
-  T2Space.of_injective_continuous lineCoordinates_injective continuous_lineCoordinates
 
 /-! ### The polar map collapses exactly the two boundary circles -/
 
