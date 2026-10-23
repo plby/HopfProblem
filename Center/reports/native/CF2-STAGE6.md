@@ -298,3 +298,15 @@ ledger §3.
   `continuous_lineCoordinates`, `lineCoordinates_injective`, `t2Space_line`; `T2Space Line` is now
   the landed `t2Space_CP`). Not done (would change a recorded statement): stating `polarMap_degree`
   against `lineDegree`. `lake.sh build Lib Center` green.
+- **F6, `CollapseEdges.lean` (N08).** Moved verbatim (names unchanged, namespace
+  `Geometry.Toric.A2`) to `Lib/Geometry/Toric/A2/PolarSurface.lean`, new section "The sides
+  `[t : 1 - t]` of the positive hexagon": `sidePoint`, `lineRatio_sidePoint`,
+  `torusAct_curveNorthPt`, `torusAct_curveSouthPt_zero`, `sideRatio`, `sideRatio_denom_pos`,
+  `sideRatio_nonneg`, `sideRatio_le_one`, `sideRatio_pos`, `sideRatio_lt_one`,
+  `sideRatio_injective`. `coordinateProjection_eq_iff` moved to
+  `Lib/AlgebraicTopology/SingularHomology/TorusCoordinates.lean` as
+  `PeriodTorusHigherHomology.coordinateProjection_eq_iff`, generalised from `Fin 2` to `Fin n`. No new
+  imports. Kept in the CHARGED file: the recorded `collapseCharacterRow`, `collapseCharacter`,
+  `collapseCharacter_row` (recorded file), and `torusPhase_boundaryCharacter`,
+  `torusAct_curveMap_sidePoint` (they name the recorded `collapseCharacter`). `lake.sh build Lib
+  Center` green.

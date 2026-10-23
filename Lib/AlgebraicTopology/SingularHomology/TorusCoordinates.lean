@@ -74,6 +74,13 @@ theorem PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff (n : ℕ) (x 
     apply (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr
     exact ⟨v i, by simp⟩
 
+/-- Two points of `ℝⁿ` have the same image in `(S¹)^n` exactly when they differ by a lattice
+vector. -/
+theorem PeriodTorusHigherHomology.coordinateProjection_eq_iff {n : ℕ} (a b : Fin n → ℝ) :
+    coordinateProjection n a = coordinateProjection n b ↔
+      ∃ v : Fin n → ℤ, a - b = fun i => (v i : ℝ) := by
+  rw [← sub_eq_zero, ← map_sub, PeriodTorusHigherHomology.coordinateProjection_eq_zero_iff]
+
 /-- The covering projection `ℝⁿ → (S¹)^n` is surjective. -/
 theorem PeriodTorusHigherHomology.coordinateProjection_surjective (n : ℕ) :
     Function.Surjective (coordinateProjection n) := by
