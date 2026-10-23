@@ -20,10 +20,11 @@ records and §3 boundary table.  Elaborated signature skeletons (with `sorry`) o
 | B06 | N06 | B06 commit (`feat(Lib): the universal algebra of a projector–exchange pair is M₂(R)`) |
 | B07 | N07 | B07 commit (`feat(Lib): the matrix representation of a projector–exchange pair`) |
 | B08 | N08 | B08 commit (`feat(Lib): kernel and image of the matrix representation of a pair`) |
+| B09 | N09 | B09 commit (`feat(Lib): integral summands of a projector–exchange pair`) |
 
 ## Next
 
-B09 (N09): create `Lib/Algebra/ProjectorExchange/Integral.lean` (NEWMOD=1).
+B10 (N10): `exchangeBasis` and its four theorems, appended to `Lib/Algebra/ProjectorExchange/Integral.lean`.
 
 ## Blocked / returns
 

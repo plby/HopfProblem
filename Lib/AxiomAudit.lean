@@ -12377,3 +12377,16 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.entryReduction_surjective
 #check @ProjectorExchange.ker_representation_eq
 #print axioms ProjectorExchange.ker_representation_eq
+
+/-! ## `Lib.Algebra.ProjectorExchange.Integral` -/
+
+#check @ProjectorExchange.integral_summands
+#print axioms ProjectorExchange.integral_summands
+#check @ProjectorExchange.summand_free_finite_torsionFree
+#print axioms ProjectorExchange.summand_free_finite_torsionFree
+#check @ProjectorExchange.zsmul_eq_quotient_smul
+#print axioms ProjectorExchange.zsmul_eq_quotient_smul
+#check @ProjectorExchange.summand_free_finite_primitive
+#print axioms ProjectorExchange.summand_free_finite_primitive
+#check @ProjectorExchange.finrank_eq_two_mul_finrank_range
+#print axioms ProjectorExchange.finrank_eq_two_mul_finrank_range

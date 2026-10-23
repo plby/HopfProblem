@@ -324,3 +324,14 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N08 matched (whitespace normalised)
 - axioms (outputs and helpers): 9 names; 0 none, 9 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B09 (N09) — `Lib/Algebra/ProjectorExchange/Integral.lean`
+
+- commit: B09 commit (`feat(Lib): integral summands of a projector–exchange pair`)
+- outputs (1): `integral_summands`
+- helpers (public, mathematics-only Lean details): `summand_free_finite_torsionFree`, `zsmul_eq_quotient_smul`, `summand_free_finite_primitive`, `finrank_eq_two_mul_finrank_range`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Integral` — exit 0, `Build completed successfully (1878 jobs).`
+- signatures: ledger §2 records of N09 matched (whitespace normalised)
+- axioms (outputs and helpers): 5 names; 0 none, 5 within `[propext, Classical.choice, Quot.sound]`
+- module registered in `Lib.lean`; probes appended to `Lib/AxiomAudit.lean`
+- note: the signature instance on the range of `P` and on `E ⧸ L` is the canonical ℤ-module of an additive group (`AddCommGroup.toIntModule`, `ZSMul.toSMul`); the proofs bridge to the submodule/quotient instances by `convert` with `Subsingleton (Module ℤ _)`
