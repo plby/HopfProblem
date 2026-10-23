@@ -404,33 +404,6 @@ theorem nativeDegreeTwoCollapse_map (hCF2 : NativeCollapseFormula) :
     (nativeDegreeTwoCollapse hCF2).collapse=nativeCollapse :=
   rfl
 
-/-- Pullback along a homeomorphism, as an isomorphism of integral cohomology. -/
-private def pullbackEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
-    (n : ℕ) : Geometry.Toric.A2.Hco Y n ≃+ Geometry.Toric.A2.Hco X n where
-  toFun := Geometry.Toric.A2.Hpull (e : C(X, Y)) n
-  invFun := Geometry.Toric.A2.Hpull (e.symm : C(Y, X)) n
-  left_inv a := by
-    show (Geometry.Toric.A2.Hpull (e.symm : C(Y, X)) n).comp
-      (Geometry.Toric.A2.Hpull (e : C(X, Y)) n) a = a
-    unfold Geometry.Toric.A2.Hpull
-    rw [← AddCommGrpCat.hom_comp, ← HomologicalComplex.homologyMap_comp,
-      ← AlgebraicTopology.SingularCochains.pullback_comp]
-    have : (e : C(X, Y)).comp (e.symm : C(Y, X)) = ContinuousMap.id Y := by
-      ext y; exact e.apply_symm_apply y
-    rw [this, AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
-    rfl
-  right_inv a := by
-    show (Geometry.Toric.A2.Hpull (e : C(X, Y)) n).comp
-      (Geometry.Toric.A2.Hpull (e.symm : C(Y, X)) n) a = a
-    unfold Geometry.Toric.A2.Hpull
-    rw [← AddCommGrpCat.hom_comp, ← HomologicalComplex.homologyMap_comp,
-      ← AlgebraicTopology.SingularCochains.pullback_comp]
-    have : (e.symm : C(Y, X)).comp (e : C(X, Y)) = ContinuousMap.id X := by
-      ext x; exact e.symm_apply_apply x
-    rw [this, AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
-    rfl
-  map_add' := map_add _
-
 private theorem monodromy_eq (b : Fin 5) :
     (Geometry.Toric.A2.monodromy b : Matrix (Fin (exteriorRank b)) (Fin (exteriorRank b)) ℤ) =
       monodromy b := by
@@ -459,7 +432,7 @@ private def invariantsTransfer (b : Fin 5) : Geometry.Toric.A2.Invariants b ≃+
 /-- The native specialization isomorphism, conditional on the collapse formula. -/
 def nativeSpecialization (hCF2 : NativeCollapseFormula) (b : Fin 5) : Cohomology b.val ≃+ Invariants b :=
   letI := nativeModelHypotheses
-  ((pullbackEquiv nativeFibreEquiv b.val).trans (Geometry.Toric.A2.specializationIso hCF2 b)).trans
+  ((Geometry.Toric.A2.homeomorphPullbackEquiv nativeFibreEquiv b.val).trans (Geometry.Toric.A2.specializationIso hCF2 b)).trans
     (invariantsTransfer b)
 
 /-- The native specialization is the pullback along the native collapse. -/

@@ -26,20 +26,6 @@ open scoped BigOperators Matrix ContinuousMap
 namespace Geometry.Toric.A2
 open _root_.Geometry.Toric.A2
 
-/-- Pullback in cohomology is contravariantly functorial. -/
-private theorem hpull_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    [TopologicalSpace Z] (f : C(X,Y)) (g : C(Y,Z)) (n : ℕ) :
-    Hpull (g.comp f) n = (Hpull f n).comp (Hpull g n) := by
-  unfold Hpull
-  rw [AlgebraicTopology.SingularCochains.pullback_comp, HomologicalComplex.homologyMap_comp]
-  rfl
-
-/-- Homotopic maps induce the same pullback in cohomology. -/
-private theorem hpull_homotopic {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    {f g : C(X,Y)} (H : f.Homotopic g) (n : ℕ) : Hpull f n = Hpull g n := by
-  unfold Hpull
-  rw [AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy Zcoeff H.some n]
-
 /-- The Clemens retraction fixes the central fibre. -/
 private theorem clemensToW_fibreIntoTube [ModelHypotheses] (ε : ℝ)
     (hε : 0<ε ∧ ε≤clemensRetraction.bound) :
@@ -57,7 +43,7 @@ theorem specialization_eq_collapse [ModelHypotheses] (ε r : ℝ)
   have hε1 : ε < 1 := by linarith [clemensRetraction_small]
   have H := (ContinuousMap.Homotopic.refl (clemensToW ε ⟨lt_trans h.1 h.2.1,h.2.2⟩)).comp
     (collapse_marking_homotopic ε r ⟨h.1, h.2.1, hε1⟩)
-  rw [← hpull_comp, ← hpull_homotopic H, ← ContinuousMap.comp_assoc,
+  rw [← Hpull_comp, ← Hpull_homotopic H, ← ContinuousMap.comp_assoc,
     clemensToW_fibreIntoTube, ContinuousMap.id_comp]
 
 /-- The specialization does not depend on the tube. -/
@@ -84,11 +70,11 @@ theorem collapse_monodromy_fixed [ModelHypotheses] (n : ℕ) (a : Hco W n) :
   have hsp : (Hpull m n).comp (Hpull R n) = Hpull collapse n :=
     specialization_eq_collapse _ _ h n
   have hcirc : Hpull (m.comp T) n = Hpull m n :=
-    (hpull_homotopic (marking_circuit_homotopic _ _ hm) n).symm
+    (Hpull_homotopic (marking_circuit_homotopic _ _ hm) n).symm
   rw [← hsp]
   calc Hpull T n (((Hpull m n).comp (Hpull R n)) a)
       = ((Hpull T n).comp (Hpull m n)) (Hpull R n a) := rfl
-    _ = Hpull (m.comp T) n (Hpull R n a) := by rw [hpull_comp]
+    _ = Hpull (m.comp T) n (Hpull R n a) := by rw [Hpull_comp]
     _ = ((Hpull m n).comp (Hpull R n)) a := by rw [hcirc]; rfl
 
 end Geometry.Toric.A2

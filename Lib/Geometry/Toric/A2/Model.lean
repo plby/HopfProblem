@@ -572,4 +572,43 @@ abbrev Hco (X : Type) [TopologicalSpace X] (n : ℕ) := (AlgebraicTopology.Singu
 /-- The pullback on singular cohomology along a continuous map. -/
 abbrev Hpull {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : C(X,Y)) (n : ℕ) := (HomologicalComplex.homologyMap (AlgebraicTopology.SingularCochains.pullback Zcoeff f) n).hom
 
+/-- Pullback in cohomology is contravariantly functorial. -/
+theorem Hpull_comp {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] (f : C(X,Y)) (g : C(Y,Z)) (n : ℕ) :
+    Hpull (g.comp f) n = (Hpull f n).comp (Hpull g n) := by
+  unfold Hpull
+  rw [AlgebraicTopology.SingularCochains.pullback_comp, HomologicalComplex.homologyMap_comp]
+  rfl
+
+/-- Homotopic maps induce the same pullback in cohomology. -/
+theorem Hpull_homotopic {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    {f g : C(X,Y)} (H : f.Homotopic g) (n : ℕ) : Hpull f n = Hpull g n := by
+  unfold Hpull
+  rw [AlgebraicTopology.SingularCochains.homologyMap_eq_of_homotopy Zcoeff H.some n]
+
+/-- Pullback along a homeomorphism, as an isomorphism of integral cohomology. -/
+def homeomorphPullbackEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
+    (n : ℕ) : Hco Y n ≃+ Hco X n where
+  toFun := Hpull (e : C(X, Y)) n
+  invFun := Hpull (e.symm : C(Y, X)) n
+  left_inv a := by
+    show (Hpull (e.symm : C(Y, X)) n).comp (Hpull (e : C(X, Y)) n) a = a
+    unfold Hpull
+    rw [← AddCommGrpCat.hom_comp, ← HomologicalComplex.homologyMap_comp,
+      ← AlgebraicTopology.SingularCochains.pullback_comp]
+    have : (e : C(X, Y)).comp (e.symm : C(Y, X)) = ContinuousMap.id Y := by
+      ext y; exact e.apply_symm_apply y
+    rw [this, AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
+    rfl
+  right_inv a := by
+    show (Hpull (e : C(X, Y)) n).comp (Hpull (e.symm : C(Y, X)) n) a = a
+    unfold Hpull
+    rw [← AddCommGrpCat.hom_comp, ← HomologicalComplex.homologyMap_comp,
+      ← AlgebraicTopology.SingularCochains.pullback_comp]
+    have : (e.symm : C(Y, X)).comp (e : C(X, Y)) = ContinuousMap.id X := by
+      ext x; exact e.symm_apply_apply x
+    rw [this, AlgebraicTopology.SingularCochains.pullback_id, HomologicalComplex.homologyMap_id]
+    rfl
+  map_add' := map_add _
+
 end Geometry.Toric.A2
