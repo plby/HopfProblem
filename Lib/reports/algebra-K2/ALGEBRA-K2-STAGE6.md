@@ -375,3 +375,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N13 matched (whitespace normalised)
 - axioms (outputs and helpers): 1 names; 0 none, 1 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B14 (N14) — `Lib/Algebra/ProjectorExchange/Triangle.lean`
+
+- commit: B14 commit (`feat(Lib): exact finite orders of the triangle operators in rank two`)
+- outputs (2): `exact_finite_orders`, `triangle_matrices`
+- helpers (public, mathematics-only Lean details): `matrixPair_triangle_matrices`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Triangle` — exit 0, `Build completed successfully (1902 jobs).`
+- signatures: ledger §2 records of N14 matched (whitespace normalised)
+- axioms (outputs and helpers): 3 names; 0 none, 3 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`

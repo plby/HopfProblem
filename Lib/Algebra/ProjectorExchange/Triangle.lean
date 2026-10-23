@@ -212,4 +212,87 @@ theorem peripheral_zpow {B : Type u} [Ring B] (s : Pair B) (k : ℤ) :
       sub_smul, one_smul]
     abel
 
+set_option linter.unusedSimpArgs false in
+/-- The triangle operators of the standard matrix pair. -/
+theorem matrixPair_triangle_matrices :
+    coreNilpotent (matrixPair ℤ) = !![0, 1; 0, 0] ∧
+    triangleThree (matrixPair ℤ) = !![-1, 1; -1, 0] ∧
+    triangleFour (matrixPair ℤ) = !![0, -1; 1, 0] ∧
+    peripheralEnd (matrixPair ℤ) = !![1, -1; 0, 1] := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    (ext i j; fin_cases i <;> fin_cases j <;>
+      simp [coreNilpotent, triangleThree, triangleFour, peripheralEnd, two_mul, matrixPair,
+        projectorMatrix, exchangeMatrix, Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply,
+        Matrix.one_apply])
+
+/-- The matrices of the triangle operators in an exchange basis. -/
+theorem triangle_matrices {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (s : Pair (Module.End ℤ E)) (b : Basis (Fin 1) ℤ (LinearMap.range s.P)) :
+    LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (coreNilpotent s) = !![0,1;0,0] ∧
+    LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (triangleThree s) = !![-1,1;-1,0] ∧
+    LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (triangleFour s) = !![0,-1;1,0] ∧
+    LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) (peripheralEnd s) = !![1,-1;0,1] := by
+  let f : Module.End ℤ E →+* Matrix (Fin 2) (Fin 2) ℤ :=
+    { toFun := LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b)
+      map_one' := LinearMap.toMatrix_one _
+      map_mul' := LinearMap.toMatrix_mul _
+      map_zero' := map_zero _
+      map_add' := map_add _ }
+  have hf : ∀ g : Module.End ℤ E,
+      LinearMap.toMatrix (exchangeBasis s b) (exchangeBasis s b) g = f g := fun g => rfl
+  obtain ⟨hP, hF, -⟩ := exchangeBasis_matrices s b
+  rw [hf] at hP hF
+  obtain ⟨hN, h4, h3, hU⟩ := map_triangle f s (matrixPair ℤ) hP hF
+  obtain ⟨m1, m2, m3, m4⟩ := matrixPair_triangle_matrices
+  rw [hf, hf, hf, hf, hN, h4, h3, hU]
+  exact ⟨m1, m2, m3, m4⟩
+
+/-- In rank two the element of order three has order three, the element of square `-1` has order
+four, and the triangle operators have determinant one. -/
+theorem exact_finite_orders {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (s : Pair (Module.End ℤ E))
+    (h : Module.finrank ℤ E = 2) :
+    orderOf (threeUnit s) = 3 ∧ orderOf (fourUnit s) = 4 ∧
+    LinearMap.det (triangleThree s) = 1 ∧ LinearMap.det (triangleFour s) = 1 ∧
+    LinearMap.det (peripheralEnd s) = 1 := by
+  obtain ⟨b⟩ := exists_range_basis s h
+  set e := exchangeBasis s b
+  obtain ⟨-, m3, m4, mU⟩ := triangle_matrices s b
+  have h3 : triangleThree s ≠ 1 := fun h1 => by
+    have := congrArg (LinearMap.toMatrix e e) h1
+    rw [m3, LinearMap.toMatrix_one] at this
+    have := congrFun (congrFun this 0) 0
+    simp at this
+  have h4 : triangleFour s ^ 2 ≠ 1 := fun h1 => by
+    rw [(triangle_identities s).2.1] at h1
+    have := congrArg (LinearMap.toMatrix e e) h1
+    rw [map_neg, LinearMap.toMatrix_one] at this
+    have := congrFun (congrFun this 0) 0
+    simp at this
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) ?_ ?_
+    · exact Units.ext (by simpa [(triangle_unit_values s).1] using (triangle_identities s).2.2.2.1)
+    · intro p hp hpd
+      have : p = 3 := (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hpd
+      subst this
+      intro h1
+      exact h3 (by simpa [(triangle_unit_values s).1] using congrArg Units.val h1)
+  · refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) ?_ ?_
+    · refine Units.ext ?_
+      have h2 := (triangle_identities s).2.1
+      simp only [Units.val_pow_eq_pow_val, Units.val_one]
+      rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul]
+      change (triangleFour s ^ 2) ^ 2 = 1
+      rw [h2]; simp
+    · intro p hp hpd
+      have : p = 2 := by
+        have := (Nat.Prime.dvd_of_dvd_pow hp (show p ∣ 2 ^ 2 from hpd))
+        exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this
+      subst this
+      intro h1
+      exact h4 (by simpa [(triangle_unit_values s).2.1] using congrArg Units.val h1)
+  · rw [← LinearMap.det_toMatrix e, m3, Matrix.det_fin_two_of]; norm_num
+  · rw [← LinearMap.det_toMatrix e, m4, Matrix.det_fin_two_of]; norm_num
+  · rw [← LinearMap.det_toMatrix e, mU, Matrix.det_fin_two_of]; norm_num
+
 end ProjectorExchange
