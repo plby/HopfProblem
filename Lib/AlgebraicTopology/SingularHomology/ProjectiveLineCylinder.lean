@@ -69,6 +69,11 @@ def infinityPole : Line := Projectivization.mk ℂ ![1,0] (by simp)
 /-- The two poles of `ℙ¹`. -/
 def poles : Set Line := {zeroPole, infinityPole}
 
+/-- The two poles form a totally disconnected (indeed discrete) subspace, so that the relative and
+absolute second homology of `(ℙ¹, poles)` agree (`absoluteRelativeTwoEquiv`). -/
+instance poles_totallyDisconnectedSpace : TotallyDisconnectedSpace poles := by
+  unfold poles; infer_instance
+
 /-- The boundary `∂I × S¹` of the cylinder. -/
 def cylinderBoundary : Set (unitInterval × Circle) := {p | p.1 = 0 ∨ p.1 = 1}
 

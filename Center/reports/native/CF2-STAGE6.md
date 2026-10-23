@@ -377,3 +377,6 @@ ledger §3.
   | `planeTorusProjection_apply`, `planeLocalClass_affine_eq`, `halfBox` | OrientedPolygon (N11) | used by N12 `PolygonClass` |
   | the declarations moved to Lib in F5/F6 (`UnitIntervalContractible`, `singularHomologyMap_comp_apply`, the PolarSurface side section, `coordinateProjection_eq_iff`, `coordinateProjection_trans`, `sum_thetaCharacter`, `MixedCycleCoordinates`, the OrientedPolygon section "Moving local classes of plane chains; affine simplices", `PlanarHexagon`) | Lib | library API: the point of F6 is to export them |
   | instances (`lineTopology` is recorded) | — | not touched |
+- **F10.** `instance poles_totallyDisconnectedSpace : TotallyDisconnectedSpace poles` after the
+  recorded `poles` (N05); `#synth TotallyDisconnectedSpace ↥poles` now succeeds, so
+  `absoluteRelativeTwoEquiv poles` applies off the shelf. `lake.sh build Lib Center` green.
