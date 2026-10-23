@@ -856,6 +856,7 @@ import Lib.Geometry.Complex.Affine.PeriodMap
 import Lib.Geometry.Complex.Affine.Quotient
 import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
 import Lib.Geometry.Complex.Cusp.AffineGauge
+import Lib.Geometry.Complex.Cusp.ExponentialQuotient
 
 /-!
 # Reusable V10 Section 6 library

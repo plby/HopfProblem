@@ -12194,3 +12194,84 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.logarithmicTranslation_lattice_unchanged
 #check @ComplexGeometry.affineCuspGauge_peripheral
 #print axioms ComplexGeometry.affineCuspGauge_peripheral
+
+/-! ## `Lib.Geometry.Complex.Cusp.ExponentialQuotient` -/
+
+#check @ComplexGeometry.CuspPeriodData
+#print axioms ComplexGeometry.CuspPeriodData
+#check @ComplexGeometry.cuspHeight
+#print axioms ComplexGeometry.cuspHeight
+#check @ComplexGeometry.cuspGraphMatrix
+#print axioms ComplexGeometry.cuspGraphMatrix
+#check @ComplexGeometry.cuspUnit
+#print axioms ComplexGeometry.cuspUnit
+#check @ComplexGeometry.toricOpenSet
+#print axioms ComplexGeometry.toricOpenSet
+#check @ComplexGeometry.ToricOpen
+#print axioms ComplexGeometry.ToricOpen
+#check @ComplexGeometry.cuspToricAction
+#print axioms ComplexGeometry.cuspToricAction
+#check @ComplexGeometry.CuspToricQuotient
+#print axioms ComplexGeometry.CuspToricQuotient
+#check @ComplexGeometry.cuspToricQuotientTopology
+#print axioms ComplexGeometry.cuspToricQuotientTopology
+#check @ComplexGeometry.cuspToricMk
+#print axioms ComplexGeometry.cuspToricMk
+#check @ComplexGeometry.cuspLogRelation
+#print axioms ComplexGeometry.cuspLogRelation
+#check @ComplexGeometry.CuspLogQuotient
+#print axioms ComplexGeometry.CuspLogQuotient
+#check @ComplexGeometry.cuspLogQuotientTopology
+#print axioms ComplexGeometry.cuspLogQuotientTopology
+#check @ComplexGeometry.cuspLogMk
+#print axioms ComplexGeometry.cuspLogMk
+#check @ComplexGeometry.cuspLogAtlas
+#print axioms ComplexGeometry.cuspLogAtlas
+#check @ComplexGeometry.cuspToricAtlas
+#print axioms ComplexGeometry.cuspToricAtlas
+#check @ComplexGeometry.cuspLogMk_localBiholomorphic
+#print axioms ComplexGeometry.cuspLogMk_localBiholomorphic
+#check @ComplexGeometry.cuspToricMk_localBiholomorphic
+#print axioms ComplexGeometry.cuspToricMk_localBiholomorphic
+#check @ComplexGeometry.cuspExponentiation
+#print axioms ComplexGeometry.cuspExponentiation
+#check @ComplexGeometry.cuspExpPoint
+#print axioms ComplexGeometry.cuspExpPoint
+#check @ComplexGeometry.cuspExponentiation_mk
+#print axioms ComplexGeometry.cuspExponentiation_mk
+#check @ComplexGeometry.cuspExponentiation_biholomorphic
+#print axioms ComplexGeometry.cuspExponentiation_biholomorphic
+#check @ComplexGeometry.cuspExponentiation_log_inverse
+#print axioms ComplexGeometry.cuspExponentiation_log_inverse
+#check @ComplexGeometry.cusp_lattice_relabelling
+#print axioms ComplexGeometry.cusp_lattice_relabelling
+#check @ComplexGeometry.cuspUnit_holomorphic_cocycle
+#print axioms ComplexGeometry.cuspUnit_holomorphic_cocycle
+#check @ComplexGeometry.realMatrixOperator
+#print axioms ComplexGeometry.realMatrixOperator
+#check @ComplexGeometry.realMatrixOperator_apply
+#print axioms ComplexGeometry.realMatrixOperator_apply
+#check @ComplexGeometry.cusp_correction_small
+#print axioms ComplexGeometry.cusp_correction_small
+#check @ComplexGeometry.cusp_logarithmic_displacement
+#print axioms ComplexGeometry.cusp_logarithmic_displacement
+#check @ComplexGeometry.cusp_logarithmic_lower_bound
+#print axioms ComplexGeometry.cusp_logarithmic_lower_bound
+#check @ComplexGeometry.CuspPeriodData.mk
+#print axioms ComplexGeometry.CuspPeriodData.mk
+#check @ComplexGeometry.CuspPeriodData.radius
+#print axioms ComplexGeometry.CuspPeriodData.radius
+#check @ComplexGeometry.CuspPeriodData.positive
+#print axioms ComplexGeometry.CuspPeriodData.positive
+#check @ComplexGeometry.CuspPeriodData.less_one
+#print axioms ComplexGeometry.CuspPeriodData.less_one
+#check @ComplexGeometry.CuspPeriodData.monodromy
+#print axioms ComplexGeometry.CuspPeriodData.monodromy
+#check @ComplexGeometry.CuspPeriodData.unimodular
+#print axioms ComplexGeometry.CuspPeriodData.unimodular
+#check @ComplexGeometry.CuspPeriodData.correction
+#print axioms ComplexGeometry.CuspPeriodData.correction
+#check @ComplexGeometry.CuspPeriodData.holomorphic
+#print axioms ComplexGeometry.CuspPeriodData.holomorphic
+#check @ComplexGeometry.CuspPeriodData.nondegenerate
+#print axioms ComplexGeometry.CuspPeriodData.nondegenerate
