@@ -568,4 +568,195 @@ theorem triangle_rational_invariants {E : Type v} [AddCommGroup E] [Module ℤ E
 
 end RationalInvariants
 
+/-- A nonzero square-zero endomorphism of a free module of rank two over a principal ideal domain
+has range and kernel of rank one, the range inside the kernel. -/
+theorem square_zero_rank_two {R : Type u} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
+    {E : Type v} [AddCommGroup E] [Module R E] [Module.Free R E] [Module.Finite R E]
+    (h : Module.finrank R E = 2) (N : Module.End R E) (hN : N * N = 0) (hN0 : N ≠ 0) :
+    Module.finrank R (LinearMap.range N) = 1 ∧ Module.finrank R (LinearMap.ker N) = 1 ∧
+    LinearMap.range N ≤ LinearMap.ker N := by
+  have hle : LinearMap.range N ≤ LinearMap.ker N := by
+    rintro _ ⟨x, rfl⟩
+    change N (N x) = 0
+    rw [← Module.End.mul_apply, hN, LinearMap.zero_apply]
+  have hsum := Submodule.finrank_quotient_add_finrank (LinearMap.ker N)
+  rw [(LinearMap.quotKerEquivRange N).finrank_eq, h] at hsum
+  have hpos : Module.finrank R (LinearMap.range N) ≠ 0 := by
+    rw [Ne, Submodule.finrank_eq_zero, LinearMap.range_eq_bot]
+    exact hN0
+  have hmono := Submodule.finrank_mono hle
+  refine ⟨by omega, by omega, hle⟩
+
+/-- A module with an injective linear map into a free module over a domain is torsion free. -/
+theorem noZeroSMulDivisors_of_injective {R : Type u} [CommRing R] [IsDomain R]
+    {M : Type w} [AddCommGroup M] [Module R M] {E : Type v} [AddCommGroup E] [Module R E]
+    [Module.Free R E] (φ : M →ₗ[R] E) (hφ : Function.Injective φ) : NoZeroSMulDivisors R M := by
+  let ψ := (Module.Free.chooseBasis R E).repr.toLinearMap ∘ₗ φ
+  have hψ : Function.Injective ψ := (Module.Free.chooseBasis R E).repr.injective.comp hφ
+  refine noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr x hx => hψ ?_
+  ext i
+  have := congrArg (fun y => y i) (map_smul ψ r x)
+  simp only [hx, map_zero, Finsupp.coe_zero, Pi.zero_apply, Finsupp.smul_apply, smul_eq_mul] at this
+  simpa [hr] using this.symm
+
+/-- The quotient of a free module over a domain by the kernel of an endomorphism is torsion
+free. -/
+theorem noZeroSMulDivisors_quotient_ker {R : Type u} [CommRing R] [IsDomain R]
+    {E : Type v} [AddCommGroup E] [Module R E] [Module.Free R E] (N : Module.End R E) :
+    NoZeroSMulDivisors R (E ⧸ LinearMap.ker N) :=
+  noZeroSMulDivisors_of_injective ((LinearMap.range N).subtype ∘ₗ
+    (LinearMap.quotKerEquivRange N).toLinearMap)
+    ((LinearMap.range N).injective_subtype.comp (LinearMap.quotKerEquivRange N).injective)
+
+/-- The kernel of an endomorphism of a free integral module is primitive. -/
+theorem primitive_ker {E : Type v} [AddCommGroup E] [Module ℤ E] [Module.Free ℤ E]
+    (N : Module.End ℤ E) : Primitive (LinearMap.ker N) := by
+  convert noZeroSMulDivisors_quotient_ker N using 2
+  exact zsmul_eq_quotient_smul _
+
+/-- The square-zero element of a triangle squares to zero. -/
+theorem triangleNilpotent_mul_self {B : Type u} [Ring B] (t : Triangle B) :
+    triangleNilpotent t * triangleNilpotent t = 0 := by
+  rw [← pow_two, triangleNilpotent, t.nilpotent_sq]
+
+/-- The rational matrix determines the endomorphism. -/
+theorem rationalMatrix_injective {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) : Function.Injective (rationalMatrix b) := fun _ _ hfg =>
+  (LinearMap.toMatrix b b).injective (Matrix.map_injective Int.cast_injective hfg)
+
+/-- A generator of the kernel of a nonzero square-zero endomorphism of a lattice of rank two is
+the first vector of a basis in which the endomorphism has matrix `!![0, c; 0, 0]` with `c ≠ 0`. -/
+theorem kernel_basis_completion {E : Type v} [AddCommGroup E] [Module ℤ E]
+    (b : Basis (Fin 2) ℤ E) (N : Module.End ℤ E) (hNN : N * N = 0) (hN0 : N ≠ 0) (e : E)
+    (he : Submodule.span ℤ {e} = LinearMap.ker N) :
+    ∃ (b' : Basis (Fin 2) ℤ E) (c : ℤ),
+      b' 0 = e ∧ c ≠ 0 ∧ LinearMap.toMatrix b' b' N = !![0,c;0,0] := by
+  have := Module.Free.of_basis b
+  have hNx : ∀ x, N (N x) = 0 := fun x => by
+    rw [← Module.End.mul_apply, hNN, LinearMap.zero_apply]
+  have heK : e ∈ LinearMap.ker N := he ▸ Submodule.mem_span_singleton_self e
+  have hNe : N e = 0 := heK
+  -- `e ≠ 0`
+  have he0 : e ≠ 0 := by
+    rintro rfl
+    rw [Submodule.span_singleton_eq_bot.mpr rfl] at he
+    refine hN0 (LinearMap.ext fun x => ?_)
+    have : N x ∈ LinearMap.ker N := hNx x
+    rw [← he, Submodule.mem_bot] at this
+    exact this
+  set p := b.equivFun e 0
+  set q := b.equivFun e 1
+  have hext : ∀ x y : E, b.equivFun x 0 = b.equivFun y 0 → b.equivFun x 1 = b.equivFun y 1 →
+      x = y := fun x y h0 h1 => b.equivFun.injective (funext fun i => by fin_cases i <;> assumption)
+  -- the coordinates are coprime
+  have hgcd : Int.gcd p q = 1 := by
+    set d := Int.gcd p q
+    obtain ⟨p', hp'⟩ := Int.gcd_dvd_left (a := p) (b := q)
+    obtain ⟨q', hq'⟩ := Int.gcd_dvd_right (a := p) (b := q)
+    set e' : E := b.equivFun.symm ![p', q']
+    have hde : (d : ℤ) • e' = e := by
+      refine hext _ _ ?_ ?_
+      · simp only [e', map_zsmul, LinearEquiv.apply_symm_apply, Pi.smul_apply, smul_eq_mul,
+          Matrix.cons_val_zero]
+        exact hp'.symm
+      · simp only [e', map_zsmul, LinearEquiv.apply_symm_apply, Pi.smul_apply, smul_eq_mul,
+          Matrix.cons_val_one]
+        exact hq'.symm
+    have hprim := primitive_ker N
+    have hq0 : (d : ℤ) • (LinearMap.ker N).mkQ e' = 0 := by
+      rw [← map_zsmul, hde, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact heK
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero hq0 with hd | hm
+    · exfalso
+      have hd' : d = 0 := by exact_mod_cast hd
+      obtain ⟨hp0, hq0'⟩ := Int.gcd_eq_zero_iff.mp hd'
+      exact he0 (hext _ _ (by rw [map_zero]; exact hp0) (by rw [map_zero]; exact hq0'))
+    · rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, ← he,
+        Submodule.mem_span_singleton] at hm
+      obtain ⟨m, hm⟩ := hm
+      have h0 := congrArg (fun y => b.equivFun y 0) hm
+      have h1 := congrArg (fun y => b.equivFun y 1) hm
+      simp only [map_smul, Pi.smul_apply, smul_eq_mul, e', LinearEquiv.apply_symm_apply,
+        Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+      have hpq : p ≠ 0 ∨ q ≠ 0 := by
+        by_contra hc
+        simp only [not_or, not_not] at hc
+        exact he0 (hext _ _ (by rw [map_zero]; exact hc.1) (by rw [map_zero]; exact hc.2))
+      have hdm : (d : ℤ) * m = 1 := by
+        rcases hpq with hp | hq
+        · apply mul_right_cancel₀ hp
+          rw [one_mul]
+          calc (d : ℤ) * m * p = (d : ℤ) * (m * p) := by ring
+            _ = p := by rw [h0, ← hp']
+        · apply mul_right_cancel₀ hq
+          rw [one_mul]
+          calc (d : ℤ) * m * q = (d : ℤ) * (m * q) := by ring
+            _ = q := by rw [h1, ← hq']
+      have := Int.eq_one_or_neg_one_of_mul_eq_one hdm
+      omega
+  have hbez : p * Int.gcdA p q + q * Int.gcdB p q = 1 := by
+    have := Int.gcd_eq_gcd_ab p q
+    rw [hgcd] at this
+    exact_mod_cast this.symm
+  set x := Int.gcdA p q
+  set y := Int.gcdB p q
+  let U : Matrix (Fin 2) (Fin 2) ℤ := !![p, -y; q, x]
+  have hU : IsUnit U.det := by
+    rw [Matrix.det_fin_two_of, show p * x - -y * q = 1 by linarith]
+    exact isUnit_one
+  let b' := b.map (Matrix.toLinearEquiv b U hU)
+  have hb' : ∀ j i, b.equivFun (b' j) i = U i j := fun j i => by
+    simp [b', Matrix.toLinearEquiv_apply, Matrix.toLin_self, Fin.sum_univ_two, Finsupp.single_apply]
+    fin_cases i <;> simp
+  have hb0 : b' 0 = e := by
+    refine hext _ _ ?_ ?_
+    · rw [hb']; rfl
+    · rw [hb']; rfl
+  have hmem : N (b' 1) ∈ Submodule.span ℤ {e} := by
+    rw [he]; exact hNx (b' 1)
+  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
+  have n0 : N (b' 0) = 0 := by rw [hb0, hNe]
+  have n1 := hc.symm
+  rw [← hb0] at n1
+  refine ⟨b', c, hb0, fun hc0 => hN0 ?_, ?_⟩
+  · refine b'.ext (Fin.forall_fin_two.mpr ⟨?_, ?_⟩)
+    · rw [n0, LinearMap.zero_apply]
+    · rw [n1, hc0, LinearMap.zero_apply]; simp
+  · ext i j; fin_cases i <;> fin_cases j <;>
+      simp [LinearMap.toMatrix_apply, n0, n1, Basis.repr_self]
+
+/-- On a lattice of rank two the kernel of the square-zero element `N` of a triangle is a primitive
+line, equal over `ℚ` to the image, and every generator of it starts a basis in which `N` has matrix
+`!![0, c; 0, 0]` with `c ≠ 0`. -/
+theorem primitive_kernel_completion {E : Type v} [AddCommGroup E] [Module ℤ E]
+    [Module.Free ℤ E] [Module.Finite ℤ E] (t : Triangle (Module.End ℤ E))
+    (h : Module.finrank ℤ E = 2) :
+    LinearMap.ker ((triangleNilpotent t).baseChange ℚ) =
+      LinearMap.range ((triangleNilpotent t).baseChange ℚ) ∧
+    Module.finrank ℚ (LinearMap.ker ((triangleNilpotent t).baseChange ℚ)) = 1 ∧
+    Primitive (LinearMap.ker (triangleNilpotent t)) ∧
+    Module.finrank ℤ (LinearMap.ker (triangleNilpotent t)) = 1 ∧
+    (∀ e : E, Submodule.span ℤ {e} = LinearMap.ker (triangleNilpotent t) →
+      ∃ (b : Basis (Fin 2) ℤ E) (c : ℤ),
+        b 0 = e ∧ c ≠ 0 ∧ LinearMap.toMatrix b b (triangleNilpotent t) = !![0,c;0,0]) := by
+  let b := Module.finBasisOfFinrankEq ℤ E h
+  have hN0 := (triangle_rational_invariants t b).1
+  have hNN := triangleNilpotent_mul_self t
+  have := Module.Free.of_basis (b.baseChange ℚ)
+  have := Module.Finite.of_basis (b.baseChange ℚ)
+  have hQ2 : Module.finrank ℚ (TensorProduct ℤ ℚ E) = 2 := by
+    rw [Module.finrank_baseChange, h]
+  have hNQ : (triangleNilpotent t).baseChange ℚ * (triangleNilpotent t).baseChange ℚ = 0 := by
+    rw [← LinearMap.baseChange_mul, hNN, LinearMap.baseChange_zero]
+  have hNQ0 : (triangleNilpotent t).baseChange ℚ ≠ 0 := fun h0 => hN0 (rationalMatrix_injective b (by
+    rw [rationalMatrix_baseChange, rationalMatrix_baseChange, h0]
+    simp [LinearMap.baseChange_zero]))
+  obtain ⟨rQ, kQ, leQ⟩ := square_zero_rank_two hQ2 _ hNQ hNQ0
+  obtain ⟨-, kZ, -⟩ := square_zero_rank_two h _ hNN hN0
+  refine ⟨(Submodule.eq_of_le_of_finrank_eq leQ (rQ.trans kQ.symm)).symm, kQ,
+    primitive_ker _, ?_, ?_⟩
+  · convert kZ using 2 <;> first | rfl | exact Subsingleton.elim _ _
+  · intro e he
+    exact kernel_basis_completion b _ hNN hN0 e he
+
 end ProjectorExchange

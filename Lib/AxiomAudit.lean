@@ -12560,3 +12560,19 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.fin_two_cube_one
 #check @ProjectorExchange.fin_two_triangle
 #print axioms ProjectorExchange.fin_two_triangle
+#check @ProjectorExchange.primitive_kernel_completion
+#print axioms ProjectorExchange.primitive_kernel_completion
+#check @ProjectorExchange.square_zero_rank_two
+#print axioms ProjectorExchange.square_zero_rank_two
+#check @ProjectorExchange.noZeroSMulDivisors_of_injective
+#print axioms ProjectorExchange.noZeroSMulDivisors_of_injective
+#check @ProjectorExchange.noZeroSMulDivisors_quotient_ker
+#print axioms ProjectorExchange.noZeroSMulDivisors_quotient_ker
+#check @ProjectorExchange.primitive_ker
+#print axioms ProjectorExchange.primitive_ker
+#check @ProjectorExchange.triangleNilpotent_mul_self
+#print axioms ProjectorExchange.triangleNilpotent_mul_self
+#check @ProjectorExchange.rationalMatrix_injective
+#print axioms ProjectorExchange.rationalMatrix_injective
+#check @ProjectorExchange.kernel_basis_completion
+#print axioms ProjectorExchange.kernel_basis_completion

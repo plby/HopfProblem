@@ -434,3 +434,13 @@ No supplier type differs from the frozen record; no Stage-5 return arises from t
 - signatures: ledger §2 records of N19 matched (whitespace normalised)
 - axioms (outputs and helpers): 12 names; 0 none, 12 within `[propext, Classical.choice, Quot.sound]`
 - probes appended to `Lib/AxiomAudit.lean`
+
+### B20 (N20) — `Lib/Algebra/ProjectorExchange/Inverse.lean`
+
+- commit: B20 commit (`feat(Lib): the primitive kernel of a triangle and basis completion`)
+- outputs (1): `primitive_kernel_completion`
+- helpers (public, mathematics-only Lean details): `square_zero_rank_two`, `noZeroSMulDivisors_of_injective`, `noZeroSMulDivisors_quotient_ker`, `primitive_ker`, `triangleNilpotent_mul_self`, `rationalMatrix_injective`, `kernel_basis_completion`
+- focused check: `lake.sh build Lib.Algebra.ProjectorExchange.Inverse` — exit 0, `Build completed successfully (1982 jobs).`
+- signatures: ledger §2 records of N20 matched (whitespace normalised)
+- axioms (outputs and helpers): 8 names; 0 none, 8 within `[propext, Classical.choice, Quot.sound]`
+- probes appended to `Lib/AxiomAudit.lean`
