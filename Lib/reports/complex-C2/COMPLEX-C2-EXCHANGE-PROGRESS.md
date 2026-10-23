@@ -141,4 +141,6 @@ one commit per item, in this order:
    not compiled; now byte-identical to `991a9365:Lib/Geometry/Complex/Examples/Shear.lean` lines
    121–196, i.e. the `transport_hol` proof; `lake.sh build Unused` green)
 5. Finding 5 — receipt archive table: old `torus_base_change` text redundant — done
-6. Receipt "Review fixes" paragraph; this section marked complete — pending
+6. Receipt "Review fixes" paragraph; this section marked complete — done
+
+State: complete.

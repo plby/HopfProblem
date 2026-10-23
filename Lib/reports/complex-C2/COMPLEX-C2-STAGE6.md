@@ -387,7 +387,7 @@ PeriodFrame.lean:38, `graphPlane` PeriodPlane.lean:33, `graphPlane_mem` :36, `gr
 :62, `quotientHomeomorph_neg` :66, `contMDiffAt_hol_of_chartRep` PeriodFamily.lean:36,
 `contDiffOn_hol_chartRep` :47, `atlas_real_isManifold` :74, `real_chartRep_contDiffAt` :88,
 `contMDiffAt_real_of_chartRep` PeriodChart.lean:34, `lift_openEmbedding_homeomorph_apply`
-Examples/Shear.lean:35, `transport_hol` :44, `holomorphic_local_inverse` Surface/Quotient.lean:31,
+Examples/Shear.lean:37, `transport_hol` :46, `holomorphic_local_inverse` Surface/Quotient.lean:31,
 `surface_contMDiffAt_of_chartRep` :65, `surface_chartRep_of_contMDiffAt` :75,
 `continuous_fderiv_of_differentiable` PeriodBasics.lean:27 (24 declarations).
 
@@ -449,3 +449,27 @@ Quot.sound]`, 3 × `[propext, Quot.sound]`, 1 × `[propext]`; no `sorryAx`, no o
   Shared.Proof.LCP`; with prefix `Hopf` → `… 103200 constants, 0 from modules with prefix Hopf`.
   (`Center.Native.Complex.closedRealization`: 53580 constants, 0 / 0.)
 - `git diff --check 991a9365 HEAD` → no output.
+
+### Review fixes (2026-10-23)
+
+Fixes from the independent review `exchange-complex-C2-FABLE-REVIEW.md` (MERGEABLE WITH FIXES);
+no proof term and no §2 statement changed, so the §4 contract needs no re-run.
+
+1. Finding 1 — `Lib/AxiomAudit.lean` probes `fibreAtlas_id_hol`, `fibreTranslation`,
+   `fibre_isQuotientCoveringMap`, `RealForm.pair`, `complexify_embed`, `re_complexify`,
+   `im_complexify`, `torusAffine_hol`, `pairsAtlas`, `pullbackTorusHomeomorph` (commit `54b795fd`):
+   nine × `[propext, Classical.choice, Quot.sound]`, `fibreTranslation` `[propext, Quot.sound]`.
+2. Finding 2 — `vectorAtlas_unique` docstring no longer mentions the removed projection hypothesis
+   (`c04385db`).
+3. Finding 7 — the header of `Unused/Geometry/Complex/Examples/Shear.lean` names the archived
+   `lift_openEmbedding_homeomorph_apply` and `transport_hol` and points to their replacements
+   (`fb9dd2fe`; the two line numbers in the archive list above moved to :37/:46 accordingly).
+4. Finding 3 — the archived `shearAtlas_counterexample` is a comment-text block (not compiled); its
+   text is now byte-identical to `991a9365:Lib/Geometry/Complex/Examples/Shear.lean` lines 121–196
+   (proof via `transport_hol`) (`1ab24370`).
+5. Finding 5 — the archive list notes that the old `torus_base_change` text is redundant with the
+   live `pullbackTorus_biholomorphic` (archive kept) (`b490d793`).
+
+Checks: `lake.sh build Lib.AxiomAudit Lib.Geometry.Complex.PeriodFamily Unused` → `Build completed
+successfully (9586 jobs).`; `git diff --check 991a9365 HEAD` → no output; ledger SHA-256
+`bcd4463a…466b` re-verified.
