@@ -3921,3 +3921,21 @@ is not a signature mismatch. Source SHA-256: `6ba0baa04f7724d7aa3bbb18801e3ad712
 The four later frozen theorem outputs remain, together with their analytic
 local splitting construction and atlas. No new return or registered
 hypothesis. This prefix is not registered as a completed module.
+
+## C3-N08 — analytic roots and regular fibres, 2026-10-24
+
+Checkpoint: 65 checked declarations, including 35 of the 37 frozen outputs.
+`completedPullback_regular_fibre` and `completedPullback_distinct_branches`
+are proved with the exact frozen binders, including all instances and
+`hf hD hDd divides`. Source and axiom probe: exit 0; all 65 axiom sets are
+within `[propext, Classical.choice, Quot.sound]`.
+`N08Partial type comparison: 35 match; 0 mismatches`.
+
+The common logarithm yields all required local roots on one disc. Equal
+analytic powers differ by a constant root of unity. A locally injective
+holomorphic curve map has holomorphic inverse, giving regular-fibre germ
+existence and uniqueness. These implement the local steps of P011–P011a.
+Source SHA-256: `bf478a0e7042970dfdefcb7313089f7ad956da8b1bbfb9a9e60639023434befd`; complete checked prefix in `N08-PREFIX.md`.
+
+The unbranched covering/atlas and global based lift remain. No new return or
+registered hypothesis; N08 is not registered as a completed module.

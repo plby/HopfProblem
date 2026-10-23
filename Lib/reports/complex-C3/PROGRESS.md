@@ -44,11 +44,11 @@ N03, N06, N49, and N07 are complete against the amended ledger. Seventeen
 boundaries are now complete. N49 and N07 have complete production proofs;
 their prefix reports are historical checkpoints. No new return is established.
 
-N08 is in progress. `N08-PREFIX.md` preserves 48 checked declarations through
-the germ topology, local section homeomorphisms, continuous evaluation, and
-local-homeomorphism projection. Its 33 implemented frozen outputs match the
-re-freeze consumer; all 48 axiom sets are permitted. Uniform analytic local
-branch splitting, the covering/atlas, regular fibres, and the based lift remain.
+N08 is in progress. `N08-PREFIX.md` preserves 65 checked declarations, including
+35 of 37 frozen outputs. The regular-fibre bijection and distinct-branch theorem
+now match the exact frozen context. Analytic local roots and holomorphic
+inverses are checked. All 65 axiom sets are permitted. Uniform branch families,
+the covering/atlas, and the global based lift remain. No new return.
 
 The comprehensive standard, chain, and audit builds previously passed with
 N49 registered (9929 / 9645 / 9889 jobs); a refresh is due before the final
