@@ -368,3 +368,126 @@ Checks at `dfaaef5d` (all through `lake.sh`, git env triple exported, `taskset -
   `common_lines` 46157 constants, `index_N18_2` 50828, `image_2` 50676,
   `coverPullback_injective_manifold` 50626 — each 0 from `Shared.Proof.LCP`, `Hopf`,
   `Shared.Proof`, `W4W1`.
+
+## B1 move (2026-10-23)
+
+Owner decision B1 ("just move, for now"): the eleven declarations retired by the amended ledger
+(SHA-256 `6080464cd0212c9dc8bbd89eac195ad28281ec4e0fb5ecec5937c74862823a0b`, verified at start and
+end; GO in the last section of `CENTER_NATIVE_CONE_POINTS_WANG_LEDGER_REVIEW.md`) are moved
+verbatim out of `Lib` into `Unused`, following the Stage-6 instruction table of
+`/home/goblin/s6-notes/S6-W1-W4/CONE_POINTS_WANG_B1_RETIREMENT_RECEIPT.md`. Branch
+`seat/move-simplify-S1-retire` from `center/native @ 792736b3`. Commits `46629e3f` (LatticeTorus),
+`ffb0fa1a` (CyclicIntegralAlgebra) and the commit of this section.
+
+Consumer search at `792736b3` (`git grep` of the eleven names outside the two source files and
+`Lib/AxiomAudit.lean`): hits only in this receipt and `SIMPLIFY-S1-PROGRESS.md`; no landed
+consumer. Neither source file has a `private` declaration; both Unused modules use an ordinary
+import of their source module, no `import all`, no visibility change.
+
+### Moves (old file:line at `792736b3` → new file:line)
+
+| Declaration | Old | New |
+|---|---|---|
+| `SingularIntegralCohomology.primitiveKernelHomeomorph` | `Lib/AlgebraicTopology/SingularCochains/LatticeTorus.lean:569` (block 568–605) | `Unused/AlgebraicTopology/SingularCochains/LatticeTorus.lean:36` |
+| `SingularIntegralCohomology.primitiveKernelHomeomorph_val` | same file `:607` (607–610) | same Unused file `:74` |
+| `SingularIntegralCohomology.kernelAutomorphism` | `:618` (617–628) | `:80` |
+| `SingularIntegralCohomology.kernelAutomorphism_val` | `:630` (630–633) | `:92` |
+| `SingularIntegralCohomology.kernelAutomorphism_det` | `:635` (635–650) | `:97` |
+| `SingularIntegralCohomology.primitiveKernel_invariant` | `:652` (652–655) | `:114` |
+| `CyclicIntegralAlgebra.norm_multiple_in_range` | `Lib/RepresentationTheory/CyclicIntegralAlgebra.lean:413` (413–429) | `Unused/RepresentationTheory/CyclicIntegralAlgebra.lean:38` |
+| `CyclicIntegralAlgebra.freeExtensionEquiv_left` | same file `:480` (480–487) | same Unused file `:62` |
+| `CyclicIntegralAlgebra.freeExtensionEquiv_right` | `:489` (489–493) | `:71` |
+| `CyclicIntegralAlgebra.imageIndexEquiv` | `:528` (527–531) | `:86` |
+| `CyclicIntegralAlgebra.imageIndexEquiv_vertical` | `:533` (533–537) | `:91` |
+
+Verbatim: each old block (docstring, statement, proof) is a byte-identical substring of its Unused
+file and no longer occurs in the Lib file (scripted check, 11/11). The Unused modules reproduce the
+source context: LatticeTorus — legacy (non-`module`) file, `noncomputable section`, `universe u v w`,
+the source `open`s, `namespace SingularIntegralCohomology` with its `open`, `section
+PrimitiveKernel` with `variable {L : Type} [AddCommGroup L]`; CyclicIntegralAlgebra — `module`,
+`public import`, `@[expose] public section`, `noncomputable section`, `universe u v w`,
+`open CategoryTheory`, `attribute [local instance] Classical.propDecidable`, `open scoped
+BigOperators Matrix`, `namespace CyclicIntegralAlgebra`, sections `Norm` (with its `variable`),
+`Extension`, `ImageQuotient` (with its `variable`). Source order kept; the retained helpers
+(`mem_ker_of_comp_eq`, `kernelProjection*`, `latticeTorusMap_*`, `latticeCharacter_latticeTorusMap`,
+`freeExtensionEquiv`, `ofInjective_symm_apply'`, `inr_quotient_bijective`, `normOnCoinvariants*`,
+`powerNorm`) stay in Lib. The only other Lib text change: the module docstring of
+`LatticeTorus.lean` no longer describes the moved statements (its old paragraph now opens the
+Unused module's docstring, rephrased to name the moved declarations). Both modules are registered
+in `Unused.lean` (import + docstring line citing this section).
+
+### Audit lines
+
+`Lib/AxiomAudit.lean` at `792736b3`: 11790–11803 (heading `LatticeTorus (N06)` + six
+`#check`/`#print axioms` pairs, heading removed with them as it had no other entry) and the five
+pairs 11822–11823, 11826–11833 (the `freeExtensionEquiv` pair 11824–11825 and the other N07 pairs
+stay). They become the in-file probes
+`Unused/AlgebraicTopology/SingularCochains/LatticeTorus.lean:125–130` and
+`Unused/RepresentationTheory/CyclicIntegralAlgebra.lean:105–109`, as `#print axioms` lines only,
+following the convention of the existing Unused modules (e.g.
+`Unused/Topology/Dimension/CubeBoundaryThreeCells.lean`); the `#check` halves are not carried over.
+Printed: `kernelAutomorphism`, `kernelAutomorphism_val` → `[propext, Quot.sound]`; the other nine →
+`[propext, Classical.choice, Quot.sound]` — identical to the Lib audit before the move.
+
+### Environment diff
+
+Probe (scratch, `/home/goblin/.claude/jobs/06995e68/tmp/move-S1/envdiff2-{lib,unused}.lean`): for
+each of the eleven names, the defining module, universe parameters, `Expr.hash` of type and (when
+loaded) value, and `collectAxioms`. Before = importing the two Lib modules at `792736b3`; after =
+importing the two Unused modules at the move head; plus importing the two Lib modules at the move
+head.
+
+```text
+before (Lib @ 792736b3)                                              after (Unused @ head)
+primitiveKernelHomeomorph       univs [] type 1808876689 value 2330591378   identical, module Unused.…LatticeTorus
+primitiveKernelHomeomorph_val   univs [] type 2672367588                    identical
+kernelAutomorphism              univs [] type 1297443150 value 4107358098   type identical, value 2612372456 (see below)
+kernelAutomorphism_val          univs [] type 2419905348                    identical
+kernelAutomorphism_det          univs [] type 3717984616                    identical
+primitiveKernel_invariant       univs [] type 420354211                     identical
+norm_multiple_in_range          univs [u] type 979410336                    identical, module Unused.…CyclicIntegralAlgebra
+freeExtensionEquiv_left         univs [u] type 2577018826                   identical
+freeExtensionEquiv_right        univs [u] type 132736116                    identical
+imageIndexEquiv                 univs [u] type 3164040561 value 2536103874  identical
+imageIndexEquiv_vertical        univs [u] type 2131774033                   identical
+axioms: identical for all eleven
+Lib modules at head: all eleven ABSENT
+```
+
+The full pretty-printed types are also identical (diff of the probe outputs modulo the module
+name). The one value difference is an auxiliary proof name: in the Lib module the elaborator
+reused the earlier, identical auxiliary lemma `latticeChartCoh._proof_1`
+(`RingHomCompTriple.ids …`) inside `kernelAutomorphism`; in the Unused module there is no earlier
+one, so it creates `kernelAutomorphism._proof_1` with the same statement and value, shifting the
+other auxiliary names by one (`_proof_1…5` → `_proof_2…6`). With auxiliary proof names and the
+module's hygiene scope normalized, the raw `toString` of the two values is identical.
+The theorem values are not loaded by the probe (`valueHash -`); their types and axioms agree.
+
+### Spot-check of active outputs
+
+`#check` of the 52 active destinations of N06 (`unrolling_natural`, `top_unrolling`), N09 (18),
+N10 (24) and N11 (8), names taken from the amended ledger's destination fields: exit 0, 52
+signatures, 0 errors (`spotcheck.lean` in scratch). No file containing an active output changed.
+
+### Checks at the move head (all through the seat's `lake.sh`, cores 0–7)
+
+- per step: `build Unused.<module>` then `build Lib Center Lib.AxiomAudit Unused` →
+  `Build completed successfully (9751 jobs).` (step 1), `(9752 jobs).` (step 2).
+- `build Lib Shared Center Center.Proof.AxiomAudit W4W1` → `Build completed successfully (9917 jobs).`
+- `build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9634 jobs).`; the only
+  `sorry` warning is `Challenge.lean:42:8`.
+- `build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit Unused -v` →
+  `Build completed successfully (9927 jobs).`; 8141 printed axiom lists, 0 outside
+  `[propext, Classical.choice, Quot.sound]`, no `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: 0 `.lean` files under `Lib/` import `Shared|Hopf|Center|W4W1|Unused`; no file outside
+  `Unused/` and `Unused.lean` imports `Unused`; 0 `Shared/` imports of `Hopf|Center`; 0 `Center/`
+  imports of `Hopf`; no `sorry|admit|native_decide|axiom|opaque` in the new files.
+- closure (`env lean --run scripts/closure_count.lean W4W1.NativeCircuit
+  Center.Native.mathoverflow_1973_of_native <prefix>`): `103200 constants, 0 from modules with
+  prefix Shared.Proof.LCP`; `103200 constants, 0 from modules with prefix Hopf`.
+- `git diff --check 792736b3 HEAD` → clean.
+
+Order note: the brief's "build the Unused file, then delete the Lib text" cannot be run literally
+(the same names in both modules collide once `Unused.<module>` imports the Lib module), so per
+module the Unused file was written, the Lib text deleted, and then both built.

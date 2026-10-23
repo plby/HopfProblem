@@ -92,7 +92,8 @@ Steps (status, commit):
 1. LatticeTorus six → `Unused/AlgebraicTopology/SingularCochains/LatticeTorus.lean`, audit lines
    moved, registered in `Unused.lean`: done (commit `46629e3f`; `lake.sh build Lib Center Lib.AxiomAudit Unused` green, 9751 jobs).
 2. CyclicIntegralAlgebra five → `Unused/RepresentationTheory/CyclicIntegralAlgebra.lean`, audit
-   lines moved, registered in `Unused.lean`: done (commit "chore(Unused): move the retired
-   statements of CyclicIntegralAlgebra"; `lake.sh build Lib Center Lib.AxiomAudit Unused` green,
+   lines moved, registered in `Unused.lean`: done (`ffb0fa1a`; `lake.sh build Lib Center Lib.AxiomAudit Unused` green,
    9752 jobs).
-3. Environment diff after, final checks, receipt commit: in progress.
+3. Environment diff after, final checks, receipt commit: done (receipt section "B1 move
+   (2026-10-23)" of `SIMPLIFY-S1-STAGE6.md`, commit "docs(Center): receipt of the B1 move"). Nothing
+   left of the B1 move.
