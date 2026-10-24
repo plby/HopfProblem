@@ -1769,6 +1769,11 @@ theorem neg_identity_coinvariants_mk (z : ℤ) :
     neg_identity_coinvariants (Submodule.Quotient.mk z) = (z : ZMod 2) :=
   rfl
 
+/-- Reversing a relative comparison negates its defect, and composing comparisons adds them. -/
+theorem relative_defect_laws (D : Data E) [DiscreteTopology D.lattice] (f g : D.Section) :
+    D.defect (-f) = -D.defect f ∧ D.defect (f + g) = D.defect f + D.defect g :=
+  ⟨D.defectHom.map_neg f, D.defectHom.map_add f g⟩
+
 end Data
 
 end MappingTorus.LatticeModel

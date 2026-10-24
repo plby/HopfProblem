@@ -13374,3 +13374,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.Intertwiner.latticeMap_apply
 #check @MappingTorus.LatticeModel.Data.Intertwiner.commute
 #print axioms MappingTorus.LatticeModel.Data.Intertwiner.commute
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B15) -/
+
+#check @MappingTorus.LatticeModel.Data.relative_defect_laws
+#print axioms MappingTorus.LatticeModel.Data.relative_defect_laws

@@ -26,10 +26,11 @@ append the receipt entry, commit (one boundary per commit).
 - B12 (N12) same file — isotopy classes ≅ Λ/(I−M)Λ, continuous and smooth.
 - B13 (N13) same file — joint lifts, classes and (smooth) isotopies of families over an interval of radii.
 - B14 (N14) same file — characters, intertwiners and naturality of the defect, affine conjugacy, the two scope examples.
+- B15 (N15) same file — relative defect laws.
 
 ## Next
 
-- B15 (N15) same file — relative defect laws.
+- B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — square-zero polynomial.
 
 ## Blocked / returns
 
