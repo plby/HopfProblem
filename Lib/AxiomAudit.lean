@@ -13571,3 +13571,50 @@ is an evidence command rather than library content.
 
 #check @EquivariantAffine.smooth_section
 #print axioms EquivariantAffine.smooth_section
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B37) -/
+
+#check @EquivariantTranslation.Data
+#print axioms EquivariantTranslation.Data
+#check @EquivariantTranslation.Data.Fibre
+#print axioms EquivariantTranslation.Data.Fibre
+#check @EquivariantTranslation.Data.fibreAction
+#print axioms EquivariantTranslation.Data.fibreAction
+#check @EquivariantTranslation.Data.fibreAction_mk
+#print axioms EquivariantTranslation.Data.fibreAction_mk
+#check @EquivariantTranslation.Data.cocycles
+#print axioms EquivariantTranslation.Data.cocycles
+#check @EquivariantTranslation.Data.coboundary
+#print axioms EquivariantTranslation.Data.coboundary
+#check @EquivariantTranslation.Data.coboundary_apply
+#print axioms EquivariantTranslation.Data.coboundary_apply
+#check @EquivariantTranslation.Data.H1
+#print axioms EquivariantTranslation.Data.H1
+#check @EquivariantTranslation.Data.sections
+#print axioms EquivariantTranslation.Data.sections
+#check @EquivariantTranslation.Data.lift_cocycle
+#print axioms EquivariantTranslation.Data.lift_cocycle
+#check @EquivariantTranslation.Data.defectHom
+#print axioms EquivariantTranslation.Data.defectHom
+#check @EquivariantTranslation.Data.defectHom_lift
+#print axioms EquivariantTranslation.Data.defectHom_lift
+#check @EquivariantTranslation.Data.Homotopic
+#print axioms EquivariantTranslation.Data.Homotopic
+#check @EquivariantTranslation.Data.homotopy_invariance
+#print axioms EquivariantTranslation.Data.homotopy_invariance
+#check @EquivariantTranslation.Data.lift_change
+#print axioms EquivariantTranslation.Data.lift_change
+#check @EquivariantTranslation.Data.cocycles_carrier
+#print axioms EquivariantTranslation.Data.cocycles_carrier
+#check @EquivariantTranslation.Data.sections_carrier
+#print axioms EquivariantTranslation.Data.sections_carrier
+#check @EquivariantTranslation.Data.mk
+#print axioms EquivariantTranslation.Data.mk
+#check @EquivariantTranslation.Data.lattice
+#print axioms EquivariantTranslation.Data.lattice
+#check @EquivariantTranslation.Data.realAction
+#print axioms EquivariantTranslation.Data.realAction
+#check @EquivariantTranslation.Data.integralAction
+#print axioms EquivariantTranslation.Data.integralAction
+#check @EquivariantTranslation.Data.integral_apply
+#print axioms EquivariantTranslation.Data.integral_apply

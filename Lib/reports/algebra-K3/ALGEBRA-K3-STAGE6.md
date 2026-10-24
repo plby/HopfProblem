@@ -534,8 +534,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B36 — `Lib.Geometry.Manifold.Equivariant.AffineSections`
 
-- commit: (this commit)
+- commit: `8a41f028`
 - outputs (1): smooth_section
 - focused check: `lake.sh build Lib.Geometry.Manifold.Equivariant.AffineSections` → `Build completed successfully (2754 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
 - note: N36 lists N33 (returned) as a backward node; this proof uses neither N33 declaration.
+
+### B37 — `Lib.Topology.Equivariant.TranslationCocycles`
+
+- commit: (this commit)
+- outputs (22): Data Fibre fibreAction fibreAction_mk cocycles coboundary coboundary_apply H1 sections lift_cocycle defectHom defectHom_lift Homotopic homotopy_invariance lift_change cocycles_carrier sections_carrier mk lattice realAction integralAction integral_apply
+- focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
+- axioms (22 names): 22 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `map_lattice`, `toLatticeData` (the trivial-monodromy lattice datum, to reuse the lifting results), `exists_lift`, `cocycle_class_eq`; private `classOf`, `classOf_lift`.

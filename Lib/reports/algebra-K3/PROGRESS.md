@@ -47,10 +47,11 @@ append the receipt entry, commit (one boundary per commit).
 - B34 (N34) same file — precise relatively compact slices for proper actions.
 - B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
 - B36 (N36) manifold file — smooth equivariant affine section (proof does not use N33).
+- B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — lattice data with group action, cocycles, H¹, the class of an equivariant map, homotopy invariance.
 
 ## Next
 
-- B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — integral cocycles.
+- B38 (N38) same file — realization and classification.
 
 ## Blocked / returns
 
