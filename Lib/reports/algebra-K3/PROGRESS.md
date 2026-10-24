@@ -55,10 +55,11 @@ append the receipt entry, commit (one boundary per commit).
 - B42 (N42) same file — translations on affine torus quotients.
 - B43 (N43) `Lib/Topology/MappingTorus/Convention.lean` — inverse-monodromy convention.
 - B44 (N44) same file — translation cocycles, linear convention, transport of translations.
+- B45 (N45) same file — square-zero winding datum, bridge, shears.
 
 ## Next
 
-- B45 (N45) same file — square-zero winding in the inverse convention.
+- B46 (N46) same file — inverse data and base reversal.
 
 ## Blocked / returns
 

@@ -103,6 +103,137 @@ theorem translation_transport (D : Data E) (c : E) (k : C(ℝ, E))
   congr 2
   abel
 
+/-- The library square-zero winding datum with nilpotent `M⁻¹ - 1 = -(M - 1)` and vector `d`. -/
+def windingData (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    _root_.MappingTorus.SquareZeroWinding.Data E where
+  lattice := D.lattice
+  nilpotent := -(D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E)
+  nilpotent_sq := by
+    ext x
+    have h := congrArg (fun T : E →L[ℝ] E => T x) hM
+    simp only [ContinuousLinearMap.mul_apply, ContinuousLinearMap.zero_apply] at h
+    simp only [Module.End.mul_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.neg_apply,
+      map_neg, neg_neg, LinearMap.zero_apply]
+    exact h
+  nilpotent_mem := by
+    intro x hx
+    simp only [ContinuousLinearMap.neg_apply, ContinuousLinearMap.sub_apply,
+      ContinuousLinearMap.coe_coe, ContinuousLinearMap.id_apply]
+    exact D.lattice.neg_mem (D.lattice.sub_mem (D.monodromy_mem hx) hx)
+  vector := d
+  vector_mem := d.2
+
+theorem windingData_lattice (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    (D.windingData hM d).lattice = D.lattice :=
+  rfl
+
+theorem windingData_nilpotent (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    (D.windingData hM d).nilpotent = -(D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) :=
+  rfl
+
+theorem windingData_vector (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    (D.windingData hM d).vector = (d : E) :=
+  rfl
+
+/-- The winding lift of the library datum is the square-zero polynomial. -/
+theorem windingData_polynomial (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice)
+    (s : ℝ) : (D.windingData hM d).windingLift s = polynomial D.monodromy d s := by
+  simp only [_root_.MappingTorus.SquareZeroWinding.Data.windingLift, windingData, polynomial,
+    ContinuousLinearMap.neg_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.coe_coe,
+    ContinuousLinearMap.id_apply, smul_neg, sub_neg_eq_add, ContinuousLinearEquiv.coe_coe]
+
+/-- The monodromy of the library datum is `M⁻¹`. -/
+theorem windingData_monodromy (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice)
+    (x : E) :
+    (D.windingData hM d).monodromy (D.lattice.mkQ x) = D.lattice.mkQ (D.monodromy.symm x) := by
+  change D.lattice.mkQ ((D.windingData hM d).linearEquiv 1 x) = _
+  rw [_root_.MappingTorus.SquareZeroWinding.Data.linearEquiv_apply]
+  congr 1
+  apply D.monodromy.injective
+  rw [ContinuousLinearEquiv.apply_symm_apply]
+  have hN := monodromy_nilpotent D.monodromy hM x
+  simp only [windingData, ContinuousLinearMap.neg_apply, ContinuousLinearMap.sub_apply,
+    ContinuousLinearMap.coe_coe, ContinuousLinearMap.id_apply, Int.cast_one, one_smul, map_add,
+    map_neg, map_sub, ContinuousLinearEquiv.coe_coe]
+  rw [map_sub] at hN
+  have h2 : D.monodromy (D.monodromy x) = D.monodromy x - x + D.monodromy x := by
+    rw [← hN]; abel
+  rw [h2]
+  abel
+
+/-- The inverse affine map of `A_{M,0}` is the library monodromy. -/
+theorem affine_zero_symm_winding (D : Data E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    (D.affine 0).symm = (D.windingData hM d).monodromy.toHomeomorph := by
+  ext y
+  obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective y
+  rw [affine_symm_apply, map_zero, sub_zero]
+  change D.fibreMonodromy.symm (D.lattice.mkQ x) = (D.windingData hM d).monodromy (D.lattice.mkQ x)
+  rw [windingData_monodromy]
+  apply D.fibreMonodromy.injective
+  rw [ContinuousAddEquiv.apply_symm_apply, fibreMonodromy_mk,
+    ContinuousLinearEquiv.apply_symm_apply]
+
+/-- The identification of `A_{M,c}` with the library square-zero mapping torus: untwisting by the
+polynomial `p_c`, then the inverse-monodromy convention. -/
+def windingBridge (D : Data E) (c : E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    D.Total c ≃ₜ _root_.MappingTorus.Torus (D.windingData hM d).monodromy.toHomeomorph :=
+  (D.untwist c ⟨polynomial D.monodromy c, (polynomial_smooth D.monodromy c).continuous⟩
+    (polynomial_recurrence D.monodromy hM c).2.2).trans
+    ((D.torusHomeomorph 0).trans
+      (torusCongr (X := (D.windingData hM d).Torus) (D.affine_zero_symm_winding hM d)))
+
+theorem windingBridge_mk (D : Data E) (c : E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice)
+    (x : D.Fibre) (s : ℝ) :
+    D.windingBridge c hM d (D.point c x s) =
+      _root_.MappingTorus.mk (D.windingData hM d).monodromy.toHomeomorph
+        (s, x - D.lattice.mkQ (polynomial D.monodromy c s)) := by
+  have h1 := D.untwist_mk c ⟨polynomial D.monodromy c, (polynomial_smooth D.monodromy c).continuous⟩
+    (polynomial_recurrence D.monodromy hM c).2.2 x s
+  change torusCongr (X := (D.windingData hM d).Torus) (D.affine_zero_symm_winding hM d)
+    (D.torusHomeomorph 0 (D.untwist c _ _ (D.point c x s))) = _
+  rw [h1]
+  exact torusCongr_mk (X := (D.windingData hM d).Torus) (D.affine_zero_symm_winding hM d)
+    (s, x - D.lattice.mkQ (polynomial D.monodromy c s))
+
+/-- Through the bridge the translations by multiples of the polynomial section are the library
+shears. -/
+theorem windingBridge_shear (D : Data E) (c : E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice)
+    (f : D.Section) (hf : ∀ s, f.1 s = D.lattice.mkQ (polynomial D.monodromy d s)) (l : ℤ)
+    (z : D.Total c) :
+    D.windingBridge c hM d (D.translation c (l • f) z) =
+      (D.windingData hM d).shear l (D.windingBridge c hM d z) := by
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [translation_mk, windingBridge_mk, windingBridge_mk]
+  change _ = _root_.MappingTorus.mk _ ((D.windingData hM d).translationCocycle.cylinder l
+    (s, x - D.lattice.mkQ (polynomial D.monodromy c s)))
+  simp only [_root_.MappingTorus.TranslationCocycle.cylinder,
+    AddSubgroup.coe_zsmul, ContinuousMap.coe_zsmul, Pi.smul_apply]
+  change _ = _root_.MappingTorus.mk _ (s, x - D.lattice.mkQ (polynomial D.monodromy c s) +
+    l • D.lattice.mkQ ((D.windingData hM d).windingLift s))
+  rw [windingData_polynomial, ← hf]
+  congr 2
+  abel
+
 end MappingTorus.LatticeModel.Data
 
 end

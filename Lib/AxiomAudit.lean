@@ -13689,3 +13689,24 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.linearConvention_mk
 #check @MappingTorus.LatticeModel.Data.translation_transport
 #print axioms MappingTorus.LatticeModel.Data.translation_transport
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B45) -/
+
+#check @MappingTorus.LatticeModel.Data.windingData
+#print axioms MappingTorus.LatticeModel.Data.windingData
+#check @MappingTorus.LatticeModel.Data.windingData_polynomial
+#print axioms MappingTorus.LatticeModel.Data.windingData_polynomial
+#check @MappingTorus.LatticeModel.Data.windingData_monodromy
+#print axioms MappingTorus.LatticeModel.Data.windingData_monodromy
+#check @MappingTorus.LatticeModel.Data.windingBridge
+#print axioms MappingTorus.LatticeModel.Data.windingBridge
+#check @MappingTorus.LatticeModel.Data.windingBridge_mk
+#print axioms MappingTorus.LatticeModel.Data.windingBridge_mk
+#check @MappingTorus.LatticeModel.Data.windingBridge_shear
+#print axioms MappingTorus.LatticeModel.Data.windingBridge_shear
+#check @MappingTorus.LatticeModel.Data.windingData_lattice
+#print axioms MappingTorus.LatticeModel.Data.windingData_lattice
+#check @MappingTorus.LatticeModel.Data.windingData_nilpotent
+#print axioms MappingTorus.LatticeModel.Data.windingData_nilpotent
+#check @MappingTorus.LatticeModel.Data.windingData_vector
+#print axioms MappingTorus.LatticeModel.Data.windingData_vector
