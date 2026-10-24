@@ -125,6 +125,9 @@ import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Complex.GraphAlgebra
+import Center.Native.Complex.Geometry
+import Center.Native.Complex.Marking
+import Center.Native.Complex.ScalarLift
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2215,3 +2218,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeCusp_primitive
 #check @Center.Native.Complex.nativeTriangle_cusp_strip
 #print axioms Center.Native.Complex.nativeTriangle_cusp_strip
+
+#check @Center.Native.Complex.nativeCoarseCoordinate
+#print axioms Center.Native.Complex.nativeCoarseCoordinate
+#check @Center.Native.Complex.nativeCoarseCoordinate_holomorphic
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_holomorphic
+#check @Center.Native.Complex.ScalarLiftCondition
+#print axioms Center.Native.Complex.ScalarLiftCondition
+#check @Center.Native.Complex.scalarLift_exists_unique
+#print axioms Center.Native.Complex.scalarLift_exists_unique
+#check @Center.Native.Complex.scalarLift
+#print axioms Center.Native.Complex.scalarLift
+#check @Center.Native.Complex.scalarLift_spec
+#print axioms Center.Native.Complex.scalarLift_spec
+#check @Center.Native.Complex.scalarLift_finite_marking
+#print axioms Center.Native.Complex.scalarLift_finite_marking
+#check @Center.Native.Complex.scalarLift_cusp
+#print axioms Center.Native.Complex.scalarLift_cusp

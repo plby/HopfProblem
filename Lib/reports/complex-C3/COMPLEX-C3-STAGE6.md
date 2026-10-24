@@ -4555,7 +4555,7 @@ Twenty-one boundaries are complete; 28 remain.
 
 ## C3-N16 — Lower modular triangle and branched quotient (2026-10-24)
 
-Commit: this boundary's commit (recorded by hash in the next boundary update).
+Commit: `83590154`.
 Model: GPT-6 (Codex), effort xhigh.
 
 Implemented the literal lower-half-plane generators, their three reflections,
@@ -4992,3 +4992,357 @@ closure of Center.Native.Complex.nativeTriangle: 51599 constants, 0 from modules
 
 Next: C3-N17 in `Center/Native/Complex/ScalarLift.lean`.
 Twenty-two boundaries are complete; 27 remain, including the N11 return.
+
+## C3-N17 — marked scalar lift
+
+Commit: the commit containing this section (resolved in the following receipt update).
+Eight exact frozen outputs in `Center/Native/Complex/ScalarLift.lean`:
+`nativeCoarseCoordinate`, `nativeCoarseCoordinate_holomorphic`,
+`ScalarLiftCondition`, `scalarLift_exists_unique`, `scalarLift`,
+`scalarLift_spec`, `scalarLift_finite_marking`, `scalarLift_cusp`.
+The definitions' explicit binders and bodies were compared textually with N17.
+The lift is based on the normalized real interval between the elliptic values;
+its local orders give the prescribed generator characters. The bounded periodic
+exponential descends analytically to the cusp disc, and the primitive translation
+law forces its vanishing order to be one, giving the stated additive expansion.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Center.Native.Complex.ScalarLift`
+— `Build completed successfully (9064 jobs).`
+Frozen importing-type comparison: `N17 type comparison: 8 match; 0 mismatches`.
+Axiom line: all eight public outputs and all 53 declarations have axiom sets
+contained in `[propext, Classical.choice, Quot.sound]`.
+Registered in `Center.lean` and `Center/Proof/AxiomAudit.lean`; the audit now
+explicitly imports the N14, N15 and N17 modules. Native-only closure checks
+are running and will be recorded in the following receipt update.
+
+### Actual supplier signatures — N17
+
+The 103 consumed landed native / ComplexGeometry declarations were checked
+from precisely the pre-boundary imports `Center.Native.Complex.Marking` and
+`Lib.Geometry.Complex.Uniformization.ModularTriangle`. All elaborated; no
+supplier mismatch. Verbatim current-HEAD types follow (compiler warnings retained).
+
+```text
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+Center.Native.Complex.cuspExponential : UpperHalfPlane → ℂ
+Center.Native.Complex.cuspParameter : UpperHalfPlane → ℂ
+Center.Native.Complex.cuspParameter._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:6:8: warning: `Center.Native.Complex.cuspParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.Complex.cuspParameter_shift : ∀ (z : UpperHalfPlane),
+  Center.Native.Complex.cuspParameter (Center.Native.a₀ • z) = Center.Native.Complex.cuspParameter z + 1
+Center.Native.Complex.nativeCuspHomeomorph : UpperHalfPlane ≃ₜ UpperHalfPlane
+Center.Native.Complex.nativeCuspHomeomorph_apply : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.Complex.nativeCuspHomeomorph z) = Center.Native.Complex.cuspParameter z ∧
+    Center.Native.Complex.nativeTriangle.cusp z = Center.Native.Complex.nativeCuspHomeomorph z
+Center.Native.Complex.nativeCuspHomeomorph_biholomorphic : ComplexGeometry.Bihol Center.Native.Complex.baseAtlas.charts
+  Center.Native.Complex.baseAtlas.charts Center.Native.Complex.nativeCuspHomeomorph
+Center.Native.Complex.nativeFirstMobius : ℂ → ℂ
+Center.Native.Complex.nativeFirstMobius_deriv : deriv Center.Native.Complex.nativeFirstMobius
+    ↑Center.Native.Complex.nativeFirstPoint =
+  Complex.exp (2 * ↑Real.pi * Complex.I / 3)
+Center.Native.Complex.nativeFirstPoint : UpperHalfPlane
+Center.Native.Complex.nativeFirst_character : Complex.exp (2 * ↑Real.pi * Complex.I / 3) = (-1 + ↑√3 * Complex.I) / 2
+Center.Native.Complex.nativeReflectionS : ℂ → ℂ
+Center.Native.Complex.nativeReflectionU : ℂ → ℂ
+Center.Native.Complex.nativeReflectionV : ℂ → ℂ
+Center.Native.Complex.nativeSecondMobius : ℂ → ℂ
+Center.Native.Complex.nativeSecondMobius_deriv : deriv Center.Native.Complex.nativeSecondMobius
+    ↑Center.Native.Complex.nativeSecondPoint =
+  Complex.I
+Center.Native.Complex.nativeSecondPoint : UpperHalfPlane
+Center.Native.Complex.nativeTriangle : ComplexGeometry.ReflectedTriangle Center.Native.Γ 3 4
+Center.Native.Complex.nativeVertices_fixed : Center.Native.a₁ • Center.Native.Complex.nativeFirstPoint =
+    Center.Native.Complex.nativeFirstPoint ∧
+  Center.Native.a₂ • Center.Native.Complex.nativeSecondPoint = Center.Native.Complex.nativeSecondPoint
+Center.Native.Complex.native_generator_formulas : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.a₁ • z) = Center.Native.Complex.nativeFirstMobius ↑z ∧
+    ↑(Center.Native.a₂ • z) = Center.Native.Complex.nativeSecondMobius ↑z ∧
+      Center.Native.Complex.nativeFirstMobius ↑z =
+          Center.Native.Complex.nativeReflectionU (Center.Native.Complex.nativeReflectionS ↑z) ∧
+        Center.Native.Complex.nativeSecondMobius ↑z =
+          Center.Native.Complex.nativeReflectionS (Center.Native.Complex.nativeReflectionV ↑z)
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁ : Center.Native.Γ
+Center.Native.a₂ : Center.Native.Γ
+Center.Native.instContractibleSpaceElemRealCollar : ContractibleSpace ↑Center.Native.Collar
+Center.Native.instMulActionΓUpperHalfPlane : MulAction Center.Native.Γ UpperHalfPlane
+Center.Native.Γ : Type
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Atlas.mk : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace X] →
+          (charts : ChartedSpace E X) → IsManifold (modelWithCornersSelf ℂ E) 1 X → ComplexGeometry.Atlas E X
+@ComplexGeometry.CenteredCurveChart : {X : Type u_1} →
+  [inst : TopologicalSpace X] → ComplexGeometry.Atlas ℂ X → X → Type u_1
+@ComplexGeometry.CenteredCurveChart.center : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {a : ComplexGeometry.Atlas ℂ X} {x : X} (self : ComplexGeometry.CenteredCurveChart a x), ↑self.chart x = 0
+@ComplexGeometry.CenteredCurveChart.chart : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {a : ComplexGeometry.Atlas ℂ X} → {x : X} → ComplexGeometry.CenteredCurveChart a x → OpenPartialHomeomorph X ℂ
+@ComplexGeometry.CenteredCurveChart.mem_source : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  {a : ComplexGeometry.Atlas ℂ X} {x : X} (self : ComplexGeometry.CenteredCurveChart a x), x ∈ self.chart.source
+@ComplexGeometry.CompletedPullback : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {Y : Type u_2} →
+      [inst_1 : TopologicalSpace Y] →
+        {Z : Type u_3} →
+          [inst_2 : TopologicalSpace Z] →
+            ComplexGeometry.Atlas ℂ X →
+              (b : ComplexGeometry.Atlas ℂ Y) →
+                (c : ComplexGeometry.Atlas ℂ Z) →
+                  ComplexGeometry.CurveBranchedCover b c → (X → Z) → Type (max u_1 u_2 u_1)
+@ComplexGeometry.CurveBranchedCover.branchValues : {Y : Type u_1} →
+  [inst : TopologicalSpace Y] →
+    {Z : Type u_2} →
+      [inst_1 : TopologicalSpace Z] →
+        {b : ComplexGeometry.Atlas ℂ Y} →
+          {c : ComplexGeometry.Atlas ℂ Z} → ComplexGeometry.CurveBranchedCover b c → Set Z
+@ComplexGeometry.CurveBranchedCover.map : {Y : Type u_1} →
+  [inst : TopologicalSpace Y] →
+    {Z : Type u_2} →
+      [inst_1 : TopologicalSpace Z] →
+        {b : ComplexGeometry.Atlas ℂ Y} →
+          {c : ComplexGeometry.Atlas ℂ Z} → ComplexGeometry.CurveBranchedCover b c → Y → Z
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+ComplexGeometry.LowerHalfPlane : TopologicalSpace.Opens ℂ
+ComplexGeometry.ModularLowerGroup : Subgroup (↥ComplexGeometry.LowerHalfPlane ≃ₜ ↥ComplexGeometry.LowerHalfPlane)
+ComplexGeometry.ReflectedTriangle : (G : Type u_1) → [inst : Group G] → [MulAction G UpperHalfPlane] → ℕ → ℕ → Type u_1
+@ComplexGeometry.ReflectedTriangle.chamber : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] →
+      {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → TopologicalSpace.Opens UpperHalfPlane
+@ComplexGeometry.ReflectedTriangle.cusp : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] →
+      {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane ≃ₜ UpperHalfPlane
+@ComplexGeometry.ReflectedTriangle.holomorphic : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (self : ComplexGeometry.ReflectedTriangle G m n) (g : G),
+  ComplexGeometry.Hol ComplexGeometry.upperAtlas.charts ComplexGeometry.upperAtlas.charts fun z => g • z
+@ComplexGeometry.ReflectedTriangle.p₁ : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane
+@ComplexGeometry.ReflectedTriangle.p₂ : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane
+@ComplexGeometry.ReflectedTriangle.reflection : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] →
+      {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → Fin 3 → UpperHalfPlane ≃ₜ UpperHalfPlane
+@ComplexGeometry.centeredCurveChart_exists : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (x : X), Nonempty (ComplexGeometry.CenteredCurveChart a x)
+@ComplexGeometry.completedPullbackProjection : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {Y : Type u_2} →
+      [inst_1 : TopologicalSpace Y] →
+        {Z : Type u_3} →
+          [inst_2 : TopologicalSpace Z] →
+            (a : ComplexGeometry.Atlas ℂ X) →
+              (b : ComplexGeometry.Atlas ℂ Y) →
+                (c : ComplexGeometry.Atlas ℂ Z) →
+                  (p : ComplexGeometry.CurveBranchedCover b c) →
+                    (f : X → Z) → ComplexGeometry.CompletedPullback a b c p f → X
+@ComplexGeometry.completedPullbackTopology : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {Y : Type u_2} →
+      [inst_1 : TopologicalSpace Y] →
+        {Z : Type u_3} →
+          [inst_2 : TopologicalSpace Z] →
+            (a : ComplexGeometry.Atlas ℂ X) →
+              (b : ComplexGeometry.Atlas ℂ Y) →
+                (c : ComplexGeometry.Atlas ℂ Z) →
+                  (p : ComplexGeometry.CurveBranchedCover b c) →
+                    (f : X → Z) → TopologicalSpace (ComplexGeometry.CompletedPullback a b c p f)
+@ComplexGeometry.completedPullback_based_lift_of_covering : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [inst_1 : TopologicalSpace Y] {Z : Type u_3} [inst_2 : TopologicalSpace Z] (a : ComplexGeometry.Atlas ℂ X)
+  (b : ComplexGeometry.Atlas ℂ Y) (c : ComplexGeometry.Atlas ℂ Z) (p : ComplexGeometry.CurveBranchedCover b c)
+  (f : X → Z) [SimplyConnectedSpace X],
+  ComplexGeometry.Hol a.charts c.charts f →
+    IsCoveringMap (ComplexGeometry.completedPullbackProjection a b c p f) →
+      ∀ (x₀ : X),
+        f x₀ ∉ p.branchValues →
+          ∀ (y₀ : Y), p.map y₀ = f x₀ → ∃! g, ComplexGeometry.Hol a.charts b.charts g ∧ p.map ∘ g = f ∧ g x₀ = y₀
+@ComplexGeometry.completedPullback_covering_surjective : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [inst_1 : TopologicalSpace Y] {Z : Type u_3} [inst_2 : TopologicalSpace Z] (a : ComplexGeometry.Atlas ℂ X)
+  (b : ComplexGeometry.Atlas ℂ Y) (c : ComplexGeometry.Atlas ℂ Z) (p : ComplexGeometry.CurveBranchedCover b c)
+  (f : X → Z),
+  ComplexGeometry.Hol a.charts c.charts f →
+    (∀ (x : X),
+        f x ∈ p.branchValues →
+          ∀ (y : Y),
+            p.map y = f x →
+              ∃ m r,
+                0 < m ∧
+                  0 < r ∧
+                    ComplexGeometry.curveMultiplicity a c f x = ↑m ∧
+                      ComplexGeometry.curveMultiplicity b c p.map y = ↑r ∧ r ∣ m) →
+      IsCoveringMap (ComplexGeometry.completedPullbackProjection a b c p f) ∧
+        Function.Surjective (ComplexGeometry.completedPullbackProjection a b c p f)
+ComplexGeometry.complexCharts : ChartedSpace ℂ ℂ
+@ComplexGeometry.curveMultiplicity : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    ComplexGeometry.Atlas ℂ X →
+      {Y : Type u_2} → [inst : TopologicalSpace Y] → ComplexGeometry.Atlas ℂ Y → (X → Y) → X → ℕ∞
+@ComplexGeometry.liftGerm_analytic_unit_log : ∀ {u : ℂ → ℂ},
+  AnalyticAt ℂ u 0 →
+    u 0 ≠ 0 → ∃ ε > 0, ∃ L, AnalyticOnNhd ℂ L (Metric.ball 0 ε) ∧ ∀ w ∈ Metric.ball 0 ε, Complex.exp (L w) = u w
+@ComplexGeometry.liftGerm_chartExpression_analytic : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [inst_1 : TopologicalSpace Y] (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y) (g : X → Y),
+  ComplexGeometry.Hol a.charts b.charts g →
+    ∀ (x : X) (d : ComplexGeometry.CenteredCurveChart a x) (e : ComplexGeometry.CenteredCurveChart b (g x)),
+      AnalyticAt ℂ (↑e.chart ∘ g ∘ ↑d.chart.symm) 0
+@ComplexGeometry.liftGerm_chart_symm_zero : ∀ {X : Type u_1} [inst : TopologicalSpace X] (a : ComplexGeometry.Atlas ℂ X)
+  (x : X) (d : ComplexGeometry.CenteredCurveChart a x), ↑d.chart.symm 0 = x
+@ComplexGeometry.liftGerm_multiplicity_chart : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [inst_1 : TopologicalSpace Y] (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y) (g : X → Y),
+  ComplexGeometry.Hol a.charts b.charts g →
+    ∀ (x : X) (d : ComplexGeometry.CenteredCurveChart a x) (e : ComplexGeometry.CenteredCurveChart b (g x)),
+      ComplexGeometry.curveMultiplicity a b g x = analyticOrderAt (↑e.chart ∘ g ∘ ↑d.chart.symm) 0
+ComplexGeometry.lowerAtlas : ComplexGeometry.Atlas ℂ ↥ComplexGeometry.LowerHalfPlane
+ComplexGeometry.lowerHalfPlaneOpen : TopologicalSpace.Opens ℂ
+ComplexGeometry.lowerToUpper : ↥ComplexGeometry.LowerHalfPlane ≃ₜ UpperHalfPlane
+ComplexGeometry.lowerToUpper_biholomorphic : ComplexGeometry.Bihol ComplexGeometry.lowerAtlas.charts
+  ComplexGeometry.upperAtlas.charts ComplexGeometry.lowerToUpper
+ComplexGeometry.lower_ne_zero : ∀ (z : ↥ComplexGeometry.LowerHalfPlane), ↑z ≠ 0
+ComplexGeometry.lower_one_sub_ne_zero : ∀ (z : ↥ComplexGeometry.LowerHalfPlane), 1 - ↑z ≠ 0
+ComplexGeometry.modularBranchedCover : ComplexGeometry.CurveBranchedCover ComplexGeometry.lowerAtlas
+  { charts := ComplexGeometry.complexCharts, manifold := ⋯ }
+ComplexGeometry.modularCoordinate : ↥ComplexGeometry.LowerHalfPlane → ℂ
+ComplexGeometry.modularCoordinate_covering : IsCoveringMap fun y => ⟨ComplexGeometry.modularCoordinate ↑y, ⋯⟩
+ComplexGeometry.modularCoordinate_holomorphic : ComplexGeometry.Hol ComplexGeometry.lowerAtlas.charts
+  ComplexGeometry.complexCharts ComplexGeometry.modularCoordinate
+ComplexGeometry.modularCoordinate_invariant : ∀ (g : ↥ComplexGeometry.ModularLowerGroup)
+  (z : ↥ComplexGeometry.LowerHalfPlane), ComplexGeometry.modularCoordinate (↑g z) = ComplexGeometry.modularCoordinate z
+ComplexGeometry.modularCoordinate_normalized : ComplexGeometry.modularCoordinate ComplexGeometry.modularFirstPoint = 0 ∧
+  ComplexGeometry.modularCoordinate ComplexGeometry.modularSecondPoint = 1 ∧
+    ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          { charts := ComplexGeometry.complexCharts, manifold := ⋯ } ComplexGeometry.modularCoordinate
+          ComplexGeometry.modularFirstPoint =
+        3 ∧
+      ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          { charts := ComplexGeometry.complexCharts, manifold := ⋯ } ComplexGeometry.modularCoordinate
+          ComplexGeometry.modularSecondPoint =
+        2
+ComplexGeometry.modularCoordinate_orbit : ∀ (z w : ↥ComplexGeometry.LowerHalfPlane),
+  ComplexGeometry.modularCoordinate z = ComplexGeometry.modularCoordinate w ↔ ∃ g, ↑g w = z
+ComplexGeometry.modularFirstElement : ↥ComplexGeometry.ModularLowerGroup
+ComplexGeometry.modularFirstPoint : ↥ComplexGeometry.LowerHalfPlane
+ComplexGeometry.modularFirstPoint._proof_1 : (2 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:76:8: warning: `ComplexGeometry.modularFirstPoint._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+ComplexGeometry.modularFirstPoint._proof_2 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N17ActualSuppliers.lean:77:8: warning: `ComplexGeometry.modularFirstPoint._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+ComplexGeometry.modularLower_biholomorphic : ∀ (g : ↥ComplexGeometry.ModularLowerGroup),
+  ComplexGeometry.Bihol ComplexGeometry.lowerAtlas.charts ComplexGeometry.lowerAtlas.charts ↑g
+ComplexGeometry.modularMultiplicity_neg : ∀ (f : UpperHalfPlane → ℂ) (p : ↥ComplexGeometry.LowerHalfPlane),
+  ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+      { charts := ComplexGeometry.complexCharts, manifold := ⋯ } (fun z => f (ComplexGeometry.lowerToUpper z)) p =
+    ComplexGeometry.curveMultiplicity ComplexGeometry.upperAtlas
+      { charts := ComplexGeometry.complexCharts, manifold := ⋯ } f (ComplexGeometry.lowerToUpper p)
+ComplexGeometry.modularSecondElement : ↥ComplexGeometry.ModularLowerGroup
+ComplexGeometry.modularSecondPoint : ↥ComplexGeometry.LowerHalfPlane
+ComplexGeometry.modularTriangle : ComplexGeometry.ReflectedTriangle (↥ComplexGeometry.ModularLowerGroup) 3 2
+ComplexGeometry.modularTriangle_first_stabilizer : MulAction.stabilizer (↥ComplexGeometry.ModularLowerGroup)
+    (ComplexGeometry.lowerToUpper ComplexGeometry.modularFirstPoint) =
+  Subgroup.zpowers ComplexGeometry.modularFirstElement
+ComplexGeometry.modularTriangle_orders : orderOf ComplexGeometry.modularFirstElement = 3 ∧
+  orderOf ComplexGeometry.modularSecondElement = 2
+ComplexGeometry.modularTriangle_second_stabilizer : MulAction.stabilizer (↥ComplexGeometry.ModularLowerGroup)
+    (ComplexGeometry.lowerToUpper ComplexGeometry.modularSecondPoint) =
+  Subgroup.zpowers ComplexGeometry.modularSecondElement
+ComplexGeometry.modularUpperAction : MulAction (↥ComplexGeometry.ModularLowerGroup) UpperHalfPlane
+ComplexGeometry.modularUpperAction_on_lower : ∀ (g : ↥ComplexGeometry.ModularLowerGroup)
+  (z : ↥ComplexGeometry.LowerHalfPlane), g • ComplexGeometry.lowerToUpper z = ComplexGeometry.lowerToUpper (↑g z)
+@ComplexGeometry.triangleAction_deriv_ne_zero : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (g : G) (p : UpperHalfPlane),
+  deriv (fun w => ↑(g • ↑UpperHalfPlane.ofComplex w)) ↑p ≠ 0
+@ComplexGeometry.triangleCoordinate : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane → ℂ
+@ComplexGeometry.triangleCoordinate_eq : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ComplexGeometry.triangleCoordinate T = ComplexGeometry.trianglePlaneLift T
+@ComplexGeometry.triangleCoordinate_holomorphic : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ComplexGeometry.Hol ComplexGeometry.upperAtlas.charts ComplexGeometry.complexCharts
+    (ComplexGeometry.triangleCoordinate T)
+@ComplexGeometry.triangleCoordinate_orbits : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (z w : UpperHalfPlane),
+  ComplexGeometry.triangleCoordinate T z = ComplexGeometry.triangleCoordinate T w ↔
+    ComplexGeometry.triangleOrbit G z = ComplexGeometry.triangleOrbit G w
+@ComplexGeometry.triangleCoordinate_orders : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ComplexGeometry.curveMultiplicity ComplexGeometry.upperAtlas
+        { charts := ComplexGeometry.complexCharts, manifold := ⋯ } (ComplexGeometry.triangleCoordinate T) T.p₁ =
+      ↑m ∧
+    ComplexGeometry.curveMultiplicity ComplexGeometry.upperAtlas
+          { charts := ComplexGeometry.complexCharts, manifold := ⋯ } (ComplexGeometry.triangleCoordinate T) T.p₂ =
+        ↑n ∧
+      ∀ (z : UpperHalfPlane),
+        ComplexGeometry.triangleCoordinate T z ≠ 0 →
+          ComplexGeometry.triangleCoordinate T z ≠ 1 →
+            ComplexGeometry.curveMultiplicity ComplexGeometry.upperAtlas
+                { charts := ComplexGeometry.complexCharts, manifold := ⋯ } (ComplexGeometry.triangleCoordinate T) z =
+              1
+@ComplexGeometry.triangleHalfPlaneHomeomorph : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] →
+      {m n : ℕ} →
+        (T : ComplexGeometry.ReflectedTriangle G m n) →
+          ↑(closure ↑T.chamber) ≃ₜ
+            ↑(RiemannSphere.closedOrientedHalfPlane (ComplexGeometry.triangleHalfPlaneOrientation T))
+@ComplexGeometry.triangleHalfPlaneHomeomorph_first : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ↑((ComplexGeometry.triangleHalfPlaneHomeomorph T) ⟨T.p₁, ⋯⟩) = 0
+@ComplexGeometry.triangleHalfPlaneHomeomorph_second : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ↑((ComplexGeometry.triangleHalfPlaneHomeomorph T) ⟨T.p₂, ⋯⟩) = 1
+@ComplexGeometry.triangleHalfPlaneOrientation : {G : Type u_1} →
+  [inst : Group G] → [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → ℝ
+ComplexGeometry.triangleMultiplicity_upper : ∀ (f : UpperHalfPlane → ℂ) (p : UpperHalfPlane),
+  ComplexGeometry.curveMultiplicity ComplexGeometry.upperAtlas
+      { charts := ComplexGeometry.complexCharts, manifold := ⋯ } f p =
+    analyticOrderAt (fun w => f (↑UpperHalfPlane.ofComplex w) - f p) ↑p
+ComplexGeometry.triangleOrbit : (G : Type u_1) →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] → UpperHalfPlane → MulAction.orbitRel.Quotient G UpperHalfPlane
+@ComplexGeometry.trianglePlaneLift : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : MulAction G UpperHalfPlane] → {m n : ℕ} → ComplexGeometry.ReflectedTriangle G m n → UpperHalfPlane → ℂ
+@ComplexGeometry.trianglePlaneLift_chamber : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (p : ↑(closure ↑T.chamber)),
+  ComplexGeometry.trianglePlaneLift T ↑p = ↑((ComplexGeometry.triangleHalfPlaneHomeomorph T) p)
+@ComplexGeometry.trianglePlaneLift_smul : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (g : G) (z : UpperHalfPlane),
+  ComplexGeometry.trianglePlaneLift T (g • z) = ComplexGeometry.trianglePlaneLift T z
+@ComplexGeometry.trianglePlaneLift_vertex_values : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  ComplexGeometry.trianglePlaneLift T T.p₁ = 0 ∧ ComplexGeometry.trianglePlaneLift T T.p₂ = 1
+@ComplexGeometry.triangle_vertex_properties : ∀ {G : Type u_1} [inst : Group G] [inst_1 : MulAction G UpperHalfPlane]
+  {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n),
+  (T.p₁ ∈ closure ↑T.chamber ∧ (T.reflection 0) T.p₁ = T.p₁ ∧ (T.reflection 1) T.p₁ = T.p₁) ∧
+    T.p₂ ∈ closure ↑T.chamber ∧ (T.reflection 1) T.p₂ = T.p₂ ∧ (T.reflection 2) T.p₂ = T.p₂
+ComplexGeometry.upperAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+```
+
+Next independent boundary: N31 (N18–N30 are completed or depend on N11).
+Twenty-three boundaries are complete; 26 remain, including the N11 return.

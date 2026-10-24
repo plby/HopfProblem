@@ -46,22 +46,23 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N15: `1109dff1`. Twenty outputs, exact frozen types. Focused build: `Build completed successfully (9061 jobs).` All 25 declaration axiom sets permitted. Literal native marking and primitive cusp.
 
-- C3-N16: this boundary’s commit. Twenty-four outputs, exact frozen types. Focused build: `Build completed successfully (8732 jobs).` All 149 declaration axiom sets permitted. Full modular triangle, normalized coordinate and branched quotient.
+- C3-N16: `83590154`. Twenty-four outputs, exact frozen types. Focused build: `Build completed successfully (8732 jobs).` All 149 declaration axiom sets permitted. Full modular triangle, normalized coordinate and branched quotient.
+
+- C3-N17: this commit. Eight outputs, exact frozen types. Focused build: `Build completed successfully (9064 jobs).` All 53 declaration axiom sets permitted. Marked global scalar lift, uniqueness, elliptic orders and analytic cusp expansion.
 
 ## In progress
 
-N16 is complete. Twenty-two boundaries are complete; 27 remain.
-C3-N11 is returned to Stage 5 for missing general open-curve analytic suppliers.
+Twenty-three boundaries are complete; 26 remain. C3-N11 is returned to Stage 5.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N17, the marked scalar lift, in
-`Center/Native/Complex/ScalarLift.lean`.
-Skip the twenty-two completed nodes. Check every definition's explicit binders.
-The standard, chain, audit, census, isolation and closure checks must be refreshed
-before the seat finishes; the previous seat's checks passed at the resumed base.
-The final PeriodPlane target closure remains due at packet completion.
+C3-N31, the untwisted plane, in `Lib/Geometry/Complex/Cusp/NormalForm.lean`.
+N18–N30 are either complete or transitively blocked by N11.
+Independent boundaries remaining: N31, N37, N39, N43.
+Check every definition's explicit binders. Refresh standard/chain/audit/census/
+isolation and closure checks before finishing. The final PeriodPlane closure
+remains due at packet completion.
 
 ## Blocked
 

@@ -129,6 +129,7 @@ import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Complex.GraphAlgebra
 import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
+import Center.Native.Complex.ScalarLift
 
 /-!
 # `Center`: material specific to the center construction
