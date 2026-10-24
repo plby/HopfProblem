@@ -876,6 +876,7 @@ import Lib.Geometry.Complex.Toric.CountableFan
 import Lib.Topology.MappingTorus.LatticeModel
 import Lib.Topology.Covering.LatticeLifting
 import Lib.Topology.MappingTorus.LatticeModelManifold
+import Lib.Topology.MappingTorus.AffineUntwisting
 
 /-!
 # Reusable V10 Section 6 library

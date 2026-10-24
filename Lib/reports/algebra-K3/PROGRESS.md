@@ -27,10 +27,11 @@ append the receipt entry, commit (one boundary per commit).
 - B13 (N13) same file — joint lifts, classes and (smooth) isotopies of families over an interval of radii.
 - B14 (N14) same file — characters, intertwiners and naturality of the defect, affine conjugacy, the two scope examples.
 - B15 (N15) same file — relative defect laws.
+- B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — the square-zero polynomial and its recurrence.
 
 ## Next
 
-- B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — square-zero polynomial.
+- B17 (N17) same file — integer powers and binomial defects.
 
 ## Blocked / returns
 

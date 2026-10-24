@@ -378,7 +378,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B15 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `db95fedb`
 - outputs (1): relative_defect_laws
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B16 — `Lib.Topology.MappingTorus.AffineUntwisting`
+
+- commit: (this commit)
+- outputs (3): polynomial polynomial_recurrence polynomial_smooth
+- focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
+- axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helper: `monodromy_nilpotent` (M fixes M v − v under the square-zero hypothesis).

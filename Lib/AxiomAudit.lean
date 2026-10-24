@@ -13379,3 +13379,12 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.relative_defect_laws
 #print axioms MappingTorus.LatticeModel.Data.relative_defect_laws
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B16) -/
+
+#check @MappingTorus.LatticeModel.Data.polynomial
+#print axioms MappingTorus.LatticeModel.Data.polynomial
+#check @MappingTorus.LatticeModel.Data.polynomial_recurrence
+#print axioms MappingTorus.LatticeModel.Data.polynomial_recurrence
+#check @MappingTorus.LatticeModel.Data.polynomial_smooth
+#print axioms MappingTorus.LatticeModel.Data.polynomial_smooth
