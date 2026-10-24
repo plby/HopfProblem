@@ -1060,6 +1060,82 @@ theorem defect_zero_smooth_iff (D : Data E) [DiscreteTopology D.lattice] (f : D.
   · rintro ⟨b, hb, hlift, hcov⟩
     exact ⟨⟨b, hb.continuous⟩, hlift, hcov⟩
 
+/-- A smooth cutoff, zero up to `1/3` and one from `2/3` on. -/
+private def cutoff₀ (x : ℝ) : ℝ := Real.smoothTransition (3 * x - 1)
+
+private theorem cutoff₀_contDiff : ContDiff ℝ ∞ cutoff₀ :=
+  (Real.smoothTransition.contDiff (n := ⊤)).comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
+
+private theorem cutoff₀_zero {x : ℝ} (hx : x ≤ 1 / 3) : cutoff₀ x = 0 :=
+  Real.smoothTransition.zero_of_nonpos (by linarith)
+
+private theorem cutoff₀_one {x : ℝ} (hx : 2 / 3 ≤ x) : cutoff₀ x = 1 :=
+  Real.smoothTransition.one_of_one_le (by linarith)
+
+/-- For any continuous linear automorphism `M` and vector `v` there is a smooth `b : ℝ → E` with
+`b 0 = 0` and `b (s + 1) = M (b s) + v`. -/
+theorem smooth_recurrence (M : E ≃L[ℝ] E) (v : E) :
+    ∃ b : ℝ → E, ContDiff ℝ ∞ b ∧ b 0 = 0 ∧ ∀ s, b (s + 1) = M (b s) + v := by
+  -- the affine map `x ↦ M x + v`, through the datum of the zero lattice
+  let D₀ : Data E := ⟨⊥, M, LinearEquiv.refl ℤ _, fun x => by
+    have hx : (x : E) = 0 := (Submodule.mem_bot ℤ).mp x.2
+    simp [hx]⟩
+  let F := D₀.affineLift v
+  have hF : ∀ x, F x = M x + v := fun x => rfl
+  let b : ℝ → E := fun s => (F ^ ⌊s⌋) (cutoff₀ (Int.fract s) • v)
+  have hloc : ∀ n : ℤ, ∀ t ∈ Set.Ioo ((n : ℝ) - 1 / 3) (n + 1),
+      b t = (F ^ n) (cutoff₀ (t - n) • v) := by
+    intro n t ht
+    by_cases htn : (n : ℝ) ≤ t
+    · have hfl : ⌊t⌋ = n := Int.floor_eq_iff.mpr ⟨htn, ht.2⟩
+      simp only [b, hfl, Int.fract, hfl]
+    · push_neg at htn
+      have hfl : ⌊t⌋ = n - 1 := Int.floor_eq_iff.mpr ⟨by push_cast; linarith [ht.1],
+        by push_cast; linarith⟩
+      have h1 : cutoff₀ (Int.fract t) = 1 := by
+        apply cutoff₀_one
+        rw [Int.fract, hfl]
+        push_cast
+        linarith [ht.1]
+      have h0 : cutoff₀ (t - n) = 0 := cutoff₀_zero (by linarith)
+      simp only [b, h1, h0, one_smul, zero_smul, hfl]
+      rw [zpow_sub_one, Homeomorph.mul_apply]
+      congr 1
+      apply F.injective
+      change F (F.symm v) = F 0
+      rw [Homeomorph.apply_symm_apply, hF, map_zero, zero_add]
+  refine ⟨b, ?_, ?_, ?_⟩
+  · rw [contDiff_iff_contDiffAt]
+    intro s
+    have hs : s ∈ Set.Ioo ((⌊s⌋ : ℝ) - 1 / 3) (⌊s⌋ + 1) :=
+      ⟨by linarith [Int.floor_le s], Int.lt_floor_add_one s⟩
+    have hsmooth : ContDiff ℝ ∞ (fun t : ℝ => (F ^ ⌊s⌋) (cutoff₀ (t - ⌊s⌋) • v)) :=
+      (D₀.affineLift_zpow_contDiff v ⌊s⌋).comp
+        ((cutoff₀_contDiff.comp (contDiff_id.sub contDiff_const)).smul contDiff_const)
+    apply hsmooth.contDiffAt.congr_of_eventuallyEq
+    filter_upwards [isOpen_Ioo.mem_nhds hs] with t ht
+    exact hloc ⌊s⌋ t ht
+  · simp only [b, Int.floor_zero, zpow_zero, Int.fract_zero, Homeomorph.one_apply,
+      cutoff₀_zero (show (0 : ℝ) ≤ 1 / 3 by norm_num), zero_smul]
+  · intro s
+    simp only [b, Int.floor_add_one, Int.fract_add_one]
+    rw [add_comm ⌊s⌋ 1, zpow_add, zpow_one, Homeomorph.mul_apply, hF]
+
+/-- Every integral class is the defect of a smooth translation section. -/
+theorem defect_surjective_smooth (D : Data E) [DiscreteTopology D.lattice] (d : D.lattice) :
+    ∃ f : D.Section, ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ f.1 ∧ D.defect f = D.image.mkQ d := by
+  obtain ⟨b, hb, -, hrec⟩ := smooth_recurrence D.monodromy (d : E)
+  have hd0 : D.lattice.mkQ (d : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr d.2
+  let f : D.Section := ⟨⟨fun s => D.lattice.mkQ (b s),
+    D.lattice.continuous_mkQ.comp hb.continuous⟩, fun s => by
+      change D.lattice.mkQ (b (s + 1)) = D.fibreMonodromy (D.lattice.mkQ (b s))
+      rw [hrec, map_add, hd0, add_zero]
+      rfl⟩
+  refine ⟨f, (D.lattice_smooth).2.1.comp hb.contMDiff, ?_⟩
+  exact D.defect_lift f ⟨b, hb.continuous⟩ (fun s => rfl) d (fun s => by
+    change b (s + 1) - D.monodromy (b s) = d
+    rw [hrec, add_sub_cancel_left])
+
 end Data
 
 end MappingTorus.LatticeModel

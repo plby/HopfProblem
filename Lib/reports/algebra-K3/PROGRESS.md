@@ -21,10 +21,11 @@ append the receipt entry, commit (one boundary per commit).
 - B07 (N07) same file — the defect of a lift is a constant lattice vector.
 - B08 (N08) same file — the full defect class, computed by any lift; change of lift.
 - B09 (N09) same file — additivity of the defect, exact-covariance criterion (continuous and smooth).
+- B10 (N10) same file — smooth affine recurrence for arbitrary M; every integral class has a smooth representative.
 
 ## Next
 
-- B10 (N10) same file — smooth representatives for every integral class.
+- B11 (N11) same file — isotopy invariance.
 
 ## Blocked / returns
 

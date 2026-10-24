@@ -13287,3 +13287,10 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.defect_zero_iff
 #check @MappingTorus.LatticeModel.Data.defect_zero_smooth_iff
 #print axioms MappingTorus.LatticeModel.Data.defect_zero_smooth_iff
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B10) -/
+
+#check @MappingTorus.LatticeModel.Data.smooth_recurrence
+#print axioms MappingTorus.LatticeModel.Data.smooth_recurrence
+#check @MappingTorus.LatticeModel.Data.defect_surjective_smooth
+#print axioms MappingTorus.LatticeModel.Data.defect_surjective_smooth
