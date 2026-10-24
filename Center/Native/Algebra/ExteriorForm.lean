@@ -16,6 +16,9 @@ monodromy; the exterior form `Q₀` of `q` has `Q₀(γ, δ) = 1`, `Q₀(u, w) =
 `Q_Λ = -6 Q₀⁻¹` on the homology lattice is invariant under the homology monodromy
 (`native_exterior_comparisons`). In the basis `(γu, γw, γδ, uw, uδ, wδ)` the monodromy acts on
 `⋀² V` by `wedge2` (`native_exterior_action_coordinates`).
+
+Cohomology acts by parallel transport: `g` acts on `V` by `T_g = (A_g⁻¹)ᵀ`, where `A_g` is the
+homology monodromy; pullback by the torus map of `g` is `A_gᵀ = T_g⁻¹`.
 -/
 
 noncomputable section
@@ -30,7 +33,8 @@ open MarkedLatticeExtension
 
 universe u v w
 
-/-- The cohomology monodromy as integral automorphisms of `V`. -/
+/-- The cohomology monodromy as integral automorphisms of `V`: parallel transport
+`T_g = (A_g⁻¹)ᵀ`; pullback by the torus map of `g` is `A_gᵀ = T_g⁻¹`. -/
 def nativeCohomologyAction : Center.Native.Γ →* MarkedLatticeExtension.Aut Center.Native.V :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv ℤ Center.Native.V).toMonoidHom.comp
     ((Matrix.GeneralLinearGroup.toLin).toMonoidHom.comp Center.Native.cohomologyRep)

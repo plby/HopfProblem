@@ -44,7 +44,10 @@ theorem γ_nativeAction (g : Center.Native.Γ) (x : Center.Native.Λ) :
     Center.Native.γ (nativeAction g x) = Center.Native.γ x := by
   rw [nativeAction_apply, Center.Native.γ_homologyRep]
 
-/-- The restriction of the homology monodromy to `ker γ`. -/
+/-- The restriction of the homology monodromy to `ker γ`.  This repeats
+`MarkedLatticeExtension.kernelAction` for the carrier `LinearMap.ker γ` of the linear character
+`γ` in place of the kernel `AddMonoidHom.ker` of a group homomorphism; a `kernelAction` stated for
+linear characters would make the two one declaration. -/
 def nativeKernelAction : Center.Native.Γ →* MarkedLatticeExtension.Aut (LinearMap.ker Center.Native.γ) where
   toFun g :=
     { toFun := fun k => ⟨nativeAction g k, by
