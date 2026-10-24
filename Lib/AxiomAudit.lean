@@ -13164,3 +13164,48 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.MarkedPeriodPlane.plane
 #check @ComplexGeometry.MarkedPeriodPlane.cusp
 #print axioms ComplexGeometry.MarkedPeriodPlane.cusp
+
+#check @ComplexGeometry.real_affine_gauge_sections
+#print axioms ComplexGeometry.real_affine_gauge_sections
+#check @ComplexGeometry.realPeriodEquiv
+#print axioms ComplexGeometry.realPeriodEquiv
+#check @ComplexGeometry.realPeriodEquiv_apply
+#print axioms ComplexGeometry.realPeriodEquiv_apply
+#check @ComplexGeometry.RealAffineGaugeData
+#print axioms ComplexGeometry.RealAffineGaugeData
+#check @ComplexGeometry.boundaryPolynomial
+#print axioms ComplexGeometry.boundaryPolynomial
+#check @ComplexGeometry.naturalRealSection
+#print axioms ComplexGeometry.naturalRealSection
+#check @ComplexGeometry.holomorphicRealSection
+#print axioms ComplexGeometry.holomorphicRealSection
+#check @ComplexGeometry.realGaugeDelta
+#print axioms ComplexGeometry.realGaugeDelta
+#check @ComplexGeometry.realGaugeDelta_formula
+#print axioms ComplexGeometry.realGaugeDelta_formula
+#check @ComplexGeometry.realGauge_sections_covariant
+#print axioms ComplexGeometry.realGauge_sections_covariant
+#check @ComplexGeometry.realGaugeDelta_exact_covariance
+#print axioms ComplexGeometry.realGaugeDelta_exact_covariance
+#check @ComplexGeometry.realGaugeDelta_continuous
+#print axioms ComplexGeometry.realGaugeDelta_continuous
+#check @ComplexGeometry.realGaugeDelta_smooth
+#print axioms ComplexGeometry.realGaugeDelta_smooth
+#check @ComplexGeometry.RealAffineGaugeData.mk
+#print axioms ComplexGeometry.RealAffineGaugeData.mk
+#check @ComplexGeometry.RealAffineGaugeData.nilpotent
+#print axioms ComplexGeometry.RealAffineGaugeData.nilpotent
+#check @ComplexGeometry.RealAffineGaugeData.square_zero
+#print axioms ComplexGeometry.RealAffineGaugeData.square_zero
+#check @ComplexGeometry.RealAffineGaugeData.shift
+#print axioms ComplexGeometry.RealAffineGaugeData.shift
+#check @ComplexGeometry.RealAffineGaugeData.height
+#print axioms ComplexGeometry.RealAffineGaugeData.height
+#check @ComplexGeometry.RealAffineGaugeData.period
+#print axioms ComplexGeometry.RealAffineGaugeData.period
+#check @ComplexGeometry.RealAffineGaugeData.holomorphic
+#print axioms ComplexGeometry.RealAffineGaugeData.holomorphic
+#check @ComplexGeometry.RealAffineGaugeData.nondegenerate
+#print axioms ComplexGeometry.RealAffineGaugeData.nondegenerate
+#check @ComplexGeometry.RealAffineGaugeData.covariance
+#print axioms ComplexGeometry.RealAffineGaugeData.covariance

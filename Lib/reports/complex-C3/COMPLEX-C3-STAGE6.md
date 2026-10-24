@@ -5543,7 +5543,7 @@ Next independent boundary: N39. Twenty-five boundaries are complete; 24 remain.
 
 ## C3-N39 — marked period-plane interface
 
-Commit: the commit containing this section (resolved in the next update).
+Commit: `c6d0ad6a`.
 All 42 exact outputs in `Lib/Geometry/Complex/PeriodPlane/MarkedCusp.lean`: the
 equivariant period-plane, cusp, toric cusp and marked-plane records, their
 constructors and fields, and stabilizer invariance. The structures are copied
@@ -5765,3 +5765,119 @@ ComplexGeometry.normalizedRealForm : (n : ℕ) →
 ```
 
 Next independent boundary: N43. Twenty-six boundaries are complete; 23 remain.
+
+## C3-N43 — real affine gauge, amended scope implemented
+
+Commit: the commit containing this section (resolved in the next update).
+All 22 exact outputs in `Lib/Geometry/Complex/Cusp/RealGauge.lean`, including
+the gauge-data constructor and fields. The real period inverse recovers the
+polynomial period; its exact translation law gives zero real translation
+defect. Smoothness follows from the holomorphic period matrix and the smooth
+inverse map on finite-dimensional real isomorphisms.
+
+The historical N43 scope return is resolved by the frozen amendment. The
+three explicitly repaired finite-dimensional binders on `realPeriodEquiv`,
+`holomorphicRealSection`, and `realGaugeDelta` are retained verbatim and
+checked against the amended consumer. The literal polynomial and delta
+formulas are preserved. No new hypothesis is registered.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.RealGauge`
+— `Build completed successfully (8774 jobs).`
+Frozen comparison: `N43 type comparison: 22 match; 0 mismatches`.
+Axiom line: all 22 public outputs and all 19 named definitions/theorems have
+axiom sets contained in `[propext, Classical.choice, Quot.sound]`.
+Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N43
+
+The three frozen supplier names (`RealForm`, `RealForm.embed`, `complexify`)
+were already checked at this HEAD for N39 and in the historical N43 supplier
+section. All eighteen consumed ComplexGeometry suppliers are certified again
+from exactly the three N43 pre-boundary imports below. No mismatch.
+
+```text
+ComplexGeometry.LogStrip : ℝ → TopologicalSpace.Opens ℂ
+ComplexGeometry.RealForm : (V : Type u_1) →
+  [inst : NormedAddCommGroup V] →
+    [NormedSpace ℝ V] → (W : Type u_2) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type (max u_1 u_2)
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+@ComplexGeometry.RealForm.im : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.im_I_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.im (Complex.I • self.embed v) = v
+@ComplexGeometry.RealForm.im_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.im (self.embed v) = 0
+@ComplexGeometry.RealForm.re : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → W →L[ℝ] V
+@ComplexGeometry.RealForm.re_I_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.re (Complex.I • self.embed v) = 0
+@ComplexGeometry.RealForm.re_embed : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  {W : Type u_2} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W] (self : ComplexGeometry.RealForm V W)
+  (v : V), self.re (self.embed v) = v
+@ComplexGeometry.affineCuspGauge_holomorphic : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] (N : E →L[ℂ] E) (d : E) (U : Set ℂ)
+  (P : ℂ → E →L[ℂ] F),
+  DifferentiableOn ℂ P U → DifferentiableOn ℂ (fun s => (P s) (ComplexGeometry.affineCuspPolynomial N d s)) U
+@ComplexGeometry.affineCuspPolynomial : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → E → ℂ → E
+ComplexGeometry.affineCuspPolynomial._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:15:8: warning: `ComplexGeometry.affineCuspPolynomial._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+@ComplexGeometry.affineCuspPolynomial_shift : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  (N : E →L[ℂ] E),
+  N ∘SL N = 0 →
+    ∀ (d : E) (s : ℂ),
+      ComplexGeometry.affineCuspPolynomial N d (s + 1) =
+        ComplexGeometry.affineCuspPolynomial N d s + N (ComplexGeometry.affineCuspPolynomial N d s) + d
+@ComplexGeometry.complexify : {V : Type u_2} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup V'] →
+                [inst_5 : NormedSpace ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup W'] →
+                      [inst_7 : NormedSpace ℂ W'] →
+                        ComplexGeometry.RealForm V W → ComplexGeometry.RealForm V' W' → (V →L[ℝ] V') → W →L[ℂ] W'
+@ComplexGeometry.complexify_embed : ∀ {V : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [fdV : FiniteDimensional ℝ V] {W : Type u_3} [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℂ W]
+  [fdW : FiniteDimensional ℂ W] {V' : Type u_1} [inst_4 : NormedAddCommGroup V'] [inst_5 : NormedSpace ℝ V']
+  [FiniteDimensional ℝ V'] {W' : Type u_3} [inst_7 : NormedAddCommGroup W'] [inst_8 : NormedSpace ℂ W']
+  [FiniteDimensional ℂ W'] {R : ComplexGeometry.RealForm V W} {R' : ComplexGeometry.RealForm V' W'} (A : V →L[ℝ] V')
+  (v : V), (ComplexGeometry.complexify R R' A) (R.embed v) = R'.embed (A v)
+ComplexGeometry.logStripOpen : ℝ → TopologicalSpace.Opens ℂ
+ComplexGeometry.logStripOpen._proof_1 : ∀ (Y : ℝ), IsOpen {b | Y < b.im}
+/home/goblin/seats/stage6-complex-C3-4/scratch/N43ActualSuppliers.lean:20:8: warning: `ComplexGeometry.logStripOpen._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+@ComplexGeometry.restrictEmbed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] →
+          [inst_3 : NormedSpace ℂ W] →
+            {F : Type u_3} →
+              [inst_4 : NormedAddCommGroup F] →
+                [inst_5 : NormedSpace ℂ F] → ComplexGeometry.RealForm V W → (W →L[ℂ] F) →L[ℝ] V →L[ℝ] F
+```
+
+Twenty-seven boundaries are complete. C3-N11 is the sole current direct
+return; 21 other nodes depend on it. All independent boundaries are complete.
+Final standard, chain, audit, census, isolation and native-closure checks follow.

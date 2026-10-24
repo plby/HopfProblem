@@ -54,21 +54,23 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N37: `117502a5`. Thirty outputs, exact frozen types. Focused build: `Build completed successfully (8762 jobs).` All public outputs and 44 named functions have permitted axiom sets. Holomorphic unit-corrected toric action with overlap, group and inverse laws.
 
-- C3-N39: this commit. Forty-two outputs, exact frozen types. Focused build: `Build completed successfully (8764 jobs).` All public axiom sets permitted. Marked period-plane records and stabilizer invariance.
+- C3-N39: `c6d0ad6a`. Forty-two outputs, exact frozen types. Focused build: `Build completed successfully (8764 jobs).` All public axiom sets permitted. Marked period-plane records and stabilizer invariance.
+
+- C3-N43: this commit. Twenty-two outputs, exact amended frozen types. Focused build: `Build completed successfully (8774 jobs).` All public outputs and 19 named functions have permitted axiom sets. Exact real gauge and continuous/smooth sections; historical scope return resolved.
 
 ## In progress
 
-Twenty-six boundaries are complete; 23 remain. C3-N11 is returned to Stage 5.
+Twenty-seven boundaries are complete; 22 remain. C3-N11 is returned to Stage 5.
+All independent boundaries are complete. Final comprehensive checks are running.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N43, the real affine gauge, in `Lib/Geometry/Complex/Cusp/RealGauge.lean`.
-N18–N30 are either complete or transitively blocked by N11.
-Independent boundary remaining: N43.
-Check every definition's explicit binders. Refresh standard/chain/audit/census/
-isolation and closure checks before finishing. The final PeriodPlane closure
-remains due at packet completion.
+Finish the final standard/chain/audit/census/isolation/closure checks and record
+them in the receipt. Stage 5 must resolve C3-N11's general open-curve analytic
+supplier gap before dependent implementation can resume at N11 (then N18).
+The final PeriodPlane target is not constructed; its closure remains due when
+the returned dependency is resolved and the packet is completed.
 
 ## Blocked
 
@@ -76,4 +78,4 @@ C3-N11 → Stage 5: the two general open-curve outputs require the P015
 Runge exhaustion / local ∂̄ / approximation suppliers, absent from the
 frozen dependency records and landed analytic APIs. See the exact type
 obstruction in the receipt. Dependent nodes: N18–N23, N26–N30, N33, N35,
-N38, N40, N41, N44–N48 (transitively). Independent nodes remain.
+N38, N40, N41, N44–N48 (transitively). No independent unfinished boundary remains.
