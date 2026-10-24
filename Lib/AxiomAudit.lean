@@ -13735,3 +13735,14 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.reverse_defect
 #check @MappingTorus.LatticeModel.Data.reverse_lift_defect
 #print axioms MappingTorus.LatticeModel.Data.reverse_lift_defect
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding` (B47) -/
+
+#check @Glue.reparamHomeomorph
+#print axioms Glue.reparamHomeomorph
+#check @Glue.reparam_forward
+#print axioms Glue.reparam_forward
+#check @Glue.reparamHomeomorph_inl
+#print axioms Glue.reparamHomeomorph_inl
+#check @Glue.reparamHomeomorph_inr
+#print axioms Glue.reparamHomeomorph_inr

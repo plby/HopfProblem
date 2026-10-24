@@ -57,10 +57,11 @@ append the receipt entry, commit (one boundary per commit).
 - B44 (N44) same file — translation cocycles, linear convention, transport of translations.
 - B45 (N45) same file — square-zero winding datum, bridge, shears.
 - B46 (N46) same file — inverse datum, coinvariants of M⁻¹, base reversal.
+- B47 (N47) — reparametrizing a gluing span.
 
 ## Next
 
-- B47 (N47) `Lib/Topology/Gluing/OpenEmbedding.lean` — reparametrizing a gluing span.
+- B48 (N48) `Center/Native/Algebra/MappingTorusTranslations.lean` — native coordinates (CHARGED).
 
 ## Blocked / returns
 

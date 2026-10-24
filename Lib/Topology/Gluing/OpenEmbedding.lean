@@ -751,6 +751,48 @@ theorem compareShrunk_inr {C : Type u} {O : Type v} [TopologicalSpace C] [Topolo
   rw [shrinkCap_of_mem]
   rfl
 
+/-- Reparametrizing the overlap by a homeomorphism `s` moves it from the cap leg to the exterior
+leg of a gluing span: `Glue e (f ∘ s⁻¹) ≅ Glue (e ∘ s) f`, by the identity on both pieces. -/
+def reparamHomeomorph {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) :
+    _root_.Glue e (f ∘ s.symm) ≃ₜ _root_.Glue (e ∘ s) f where
+  toFun := lift (inl (e ∘ s) f) (inr (e ∘ s) f) (fun q => by
+    have := inl_eq_inr (e ∘ s) f (s.symm q)
+    simpa using this)
+  invFun := lift (inl e (f ∘ s.symm)) (inr e (f ∘ s.symm)) (fun q => by
+    have := inl_eq_inr e (f ∘ s.symm) (s q)
+    simpa using this)
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk a => rcases a with x | y <;> rfl
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk a => rcases a with x | y <;> rfl
+  continuous_toFun := continuous_lift _ _ _ (continuous_inl _ _) (continuous_inr _ _)
+  continuous_invFun := continuous_lift _ _ _ (continuous_inl _ _) (continuous_inr _ _)
+
+/-- In the gluing along `f ∘ s⁻¹` the cap point `f q` is attached to `e (s q)`. -/
+theorem reparam_forward {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (q : B) :
+    _root_.Glue.inr e (f ∘ s.symm) (f q) = _root_.Glue.inl e (f ∘ s.symm) (e (s q)) := by
+  have := inl_eq_inr e (f ∘ s.symm) (s q)
+  simp only [Function.comp_apply, Homeomorph.symm_apply_apply] at this
+  exact this.symm
+
+theorem reparamHomeomorph_inl {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (x : O) :
+    reparamHomeomorph e f s (_root_.Glue.inl e (f ∘ s.symm) x) = _root_.Glue.inl (e ∘ s) f x :=
+  rfl
+
+theorem reparamHomeomorph_inr {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (x : C) :
+    reparamHomeomorph e f s (_root_.Glue.inr e (f ∘ s.symm) x) = _root_.Glue.inr (e ∘ s) f x :=
+  rfl
+
 end Glue
 
 end
