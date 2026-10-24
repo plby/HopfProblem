@@ -563,6 +563,17 @@ instance realSpace_isModuleTopology : IsModuleTopology ℝ (RealSpace K) := ⟨r
 instance realSpace_continuousAdd : ContinuousAdd (RealSpace K) :=
   IsModuleTopology.toContinuousAdd ℝ (RealSpace K)
 
+/-- `ℝ ⊗ K` is a topological group. -/
+instance realSpace_isTopologicalAddGroup : IsTopologicalAddGroup (RealSpace K) :=
+  IsModuleTopology.topologicalAddGroup ℝ (RealSpace K)
+
+/-- A real vector space `ℝ ⊗ K` is connected. -/
+instance realSpace_connectedSpace : ConnectedSpace (RealSpace K) where
+  isPreconnected_univ := isPreconnected_of_forall 0 fun y _ =>
+    ⟨Set.range (fun r : ℝ => r • y), Set.subset_univ _, ⟨0, zero_smul _ _⟩, ⟨1, one_smul _ _⟩,
+      isPreconnected_range (continuous_smul.comp (continuous_id.prodMk continuous_const))⟩
+  toNonempty := ⟨0⟩
+
 /-- The homeomorphism `ℝ ⊗ K ≃ ℝ ⊗ L` of a lattice isomorphism. -/
 def realHomeomorph [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)
       : RealSpace K ≃ₜ RealSpace L where

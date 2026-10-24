@@ -54,10 +54,6 @@ theorem realMap_id_apply (x : RealSpace K) : realMap (AddMonoidHom.id K) x = x :
   | tmul r k => simp [realMap_apply_tmul]
   | add x y hx hy => rw [map_add, hx, hy]
 
-/-- `ℝ ⊗ K` is a topological group. -/
-instance realSpace_isTopologicalAddGroup : IsTopologicalAddGroup (RealSpace K) :=
-  IsModuleTopology.topologicalAddGroup ℝ (RealSpace K)
-
 theorem realMap_continuous (f : K →+ L) : Continuous (realMap f) :=
   IsModuleTopology.continuous_of_linearMap (realMap f)
 
@@ -438,13 +434,6 @@ theorem torusCharacter_natSmul [Module.Free ℤ K] [Module.Finite ℤ K] (d : �
   rw [torusCharacter_mk, torusCharacter_mk, realCharacter_zsmul, Int.cast_natCast,
     ← nsmul_eq_mul]
   rfl
-
-/-- A real vector space `ℝ ⊗ K` is connected. -/
-instance realSpace_connectedSpace : ConnectedSpace (RealSpace K) where
-  isPreconnected_univ := isPreconnected_of_forall 0 fun y _ =>
-    ⟨Set.range (fun r : ℝ => r • y), Set.subset_univ _, ⟨0, zero_smul _ _⟩, ⟨1, one_smul _ _⟩,
-      isPreconnected_range (continuous_smul.comp (continuous_id.prodMk continuous_const))⟩
-  toNonempty := ⟨0⟩
 
 theorem realCharacter_realMap_ker [Module.Free ℤ K] [Module.Finite ℤ K] (gamma : K →+ ℤ)
     (z : RealSpace gamma.ker) : realCharacter gamma (realMap gamma.ker.subtype z) = 0 := by
