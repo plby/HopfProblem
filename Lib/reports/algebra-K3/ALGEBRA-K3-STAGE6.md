@@ -497,8 +497,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B31 — `Lib.Topology.Equivariant.AffineSections`
 
-- commit: (this commit)
+- commit: `b8bca773`
 - outputs (3): PreciseSlices saturation local_section
 - focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
 - axioms (3 names): 2 axioms: [propext, Classical.choice, Quot.sound]; 1 no axioms
 - note: Public helper: `affine_mul` (the affine action of a cocycle composes).
+
+### B32 — `Lib.Topology.Equivariant.AffineSections`
+
+- commit: (this commit)
+- outputs (1): continuous_section
+- focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]

@@ -126,6 +126,81 @@ theorem local_section [ContinuousConstSMul G U] (x : U) [Fintype (MulAction.stab
     rw [← mul_smul, hh _ _ hy, hh _ _ hy]
     exact affine_mul R coc hcoc g g' c
 
+/-- A space with precise slices and a Hausdorff paracompact orbit space carries a continuous
+equivariant affine section `h (g x) = R_g h(x) + λ_g`. -/
+theorem continuous_section [ContinuousConstSMul G U]
+    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    (hs : PreciseSlices G U) (R : G →* (E ≃L[ℝ] E)) (coc : G → E)
+    (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) :
+    ∃ h : C(U, E), ∀ g x, h (g • x) = R g (h x) + coc g := by
+  classical
+  let π : U → MulAction.orbitRel.Quotient G U := Quotient.mk (MulAction.orbitRel G U)
+  have hπq := MulAction.isOpenQuotientMap_quotientMk (Γ := G) (T := U)
+  have hπo : IsOpenMap π := hπq.isOpenMap
+  have hπc : Continuous π := hπq.continuous
+  have hπg : ∀ (g : G) u, π (g • u) = π u := fun g u =>
+    Quotient.sound (s := MulAction.orbitRel G U) ⟨g, rfl⟩
+  choose hfin V hVo hxV hstab hdis using hs
+  have hloc : ∀ x, ∃ h : U → E, ContinuousOn h (saturation (G := G) (V x)) ∧
+      ∀ g y, y ∈ saturation (G := G) (V x) → h (g • y) = R g (h y) + coc g := fun x => by
+    haveI := Fintype.ofFinite (MulAction.stabilizer G x)
+    obtain ⟨h, h1, -, h3⟩ := local_section x (V x) (hVo x) (hxV x) (hstab x) (hdis x) R coc hcoc
+    exact ⟨h, h1, h3⟩
+  choose hl hlc hle using hloc
+  let W : U → Set (MulAction.orbitRel.Quotient G U) := fun x => π '' V x
+  have hWo : ∀ x, IsOpen (W x) := fun x => hπo _ (hVo x)
+  have hsat : ∀ x, π ⁻¹' W x = saturation (G := G) (V x) := by
+    intro x
+    ext u
+    constructor
+    · rintro ⟨y, hy, hyu⟩
+      obtain ⟨g, hg⟩ := Quotient.exact (s := MulAction.orbitRel G U) hyu
+      exact ⟨g⁻¹, y, hy, by rw [← hg, inv_smul_smul]⟩
+    · rintro ⟨g, y, hy, rfl⟩
+      exact ⟨y, hy, (hπg g y).symm⟩
+  obtain ⟨ρ, hρ⟩ := PartitionOfUnity.exists_isSubordinate isClosed_univ W hWo (fun q _ => by
+    obtain ⟨u, rfl⟩ := hπq.surjective q
+    exact Set.mem_iUnion.mpr ⟨u, u, hxV u, rfl⟩)
+  let ρU : PartitionOfUnity U U Set.univ :=
+    { toFun := fun i => (ρ i).comp ⟨π, hπc⟩
+      locallyFinite' := ρ.locallyFinite.preimage_continuous hπc
+      nonneg' := fun i u => ρ.nonneg i (π u)
+      sum_eq_one' := fun u _ => ρ.sum_eq_one (Set.mem_univ _)
+      sum_le_one' := fun u => ρ.sum_le_one (π u) }
+  have hρU : ∀ i u, ρU i u = ρ i (π u) := fun _ _ => rfl
+  have hsupp : ∀ i, tsupport (ρU i) ⊆ saturation (G := G) (V i) := by
+    intro i
+    rw [← hsat]
+    exact (tsupport_comp_subset_preimage (ρ i) hπc).trans (Set.preimage_mono (hρ i))
+  have hsatopen : ∀ i, IsOpen (saturation (G := G) (V i)) := fun i => by
+    rw [← hsat]; exact (hWo i).preimage hπc
+  let h : U → E := fun u => ∑ᶠ i, ρU i u • hl i u
+  have hcont : Continuous h := ρU.continuous_finsum_smul fun i u hu =>
+    (hlc i).continuousAt ((hsatopen i).mem_nhds (hsupp i hu))
+  refine ⟨⟨h, hcont⟩, fun g u => ?_⟩
+  change ∑ᶠ i, ρU i (g • u) • hl i (g • u) = R g (∑ᶠ i, ρU i u • hl i u) + coc g
+  have hterm : ∀ i, ρU i (g • u) • hl i (g • u) = ρU i u • (R g (hl i u) + coc g) := by
+    intro i
+    rw [hρU, hπg, ← hρU]
+    by_cases h0 : ρU i u = 0
+    · rw [h0, zero_smul, zero_smul]
+    · rw [hle i g u (hsupp i (subset_tsupport _ h0))]
+  simp only [hterm]
+  set t := (ρU.locallyFinite.point_finite u).toFinset
+  have ht : ∀ (X : U → E), Function.support (fun i => ρU i u • X i) ⊆ (t : Set U) := by
+    intro X i hi
+    simp only [t, Set.Finite.coe_toFinset, Function.mem_support]
+    intro h0
+    exact hi (by simp only [h0, zero_smul])
+  have hone : ∑ i ∈ t, ρU i u = 1 := by
+    rw [← finsum_eq_sum_of_support_subset (fun i => ρU i u) (by
+      intro i hi
+      simpa [t] using hi)]
+    exact ρU.sum_eq_one (Set.mem_univ u)
+  rw [finsum_eq_sum_of_support_subset _ (ht _), finsum_eq_sum_of_support_subset _ (ht _)]
+  exact (affine_weighted_sum t (fun i => ρU i u) (fun i => hl i u) hone
+    (R g : E →L[ℝ] E) (coc g)).symm
+
 end EquivariantAffine
 
 end

@@ -13549,3 +13549,8 @@ is an evidence command rather than library content.
 #print axioms EquivariantAffine.saturation
 #check @EquivariantAffine.local_section
 #print axioms EquivariantAffine.local_section
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B32) -/
+
+#check @EquivariantAffine.continuous_section
+#print axioms EquivariantAffine.continuous_section

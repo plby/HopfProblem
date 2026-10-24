@@ -43,10 +43,11 @@ append the receipt entry, commit (one boundary per commit).
 - B29 (N29) gluing files — comparison of the original gluings from agreement on a subcap, continuous and smooth.
 - B30 (N30) `Lib/Topology/Equivariant/AffineSections.lean` — finite affine averages.
 - B31 (N31) same file — precise slices, saturations, local sections.
+- B32 (N32) same file — continuous global equivariant section.
 
 ## Next
 
-- B32 (N32) same file — continuous global section.
+- B33 (N33) same file — affine interpolation.
 
 ## Blocked / returns
 
