@@ -4432,7 +4432,7 @@ Center.Native.Γ_smul_def : ∀ (g : Center.Native.Γ) (z : UpperHalfPlane), g �
 
 ## C3-N14 — native affine extension and reflected triangle, 2026-10-24
 
-Commit: this boundary commit (hash recorded in the next progress update).
+Commit: `bebaa6a7`.
 Model: GPT-6 (Codex), effort xhigh.
 
 Implemented the full integral lattice, deck projection, exact affine extension,
@@ -4480,3 +4480,75 @@ Center.Native.Complex.native_geometric_inputs
 
 Next: C3-N15 in `Center/Native/Complex/Marking.lean`. Twenty boundaries are
 complete; 29 remain, including the returned N11 and its dependents.
+
+## Actual supplier signatures — C3-N15, current HEAD bebaa6a7
+
+Importing probe before implementation: exit 0. These are the current native
+inputs in addition to the frozen N14 declarations. No supplier mismatch.
+
+```text
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+Center.Native.coe_cuspCoord : ∀ (z : UpperHalfPlane), ↑(Center.Native.cuspCoord z) = -1 / (↑z - ↑Center.Native.c₁)
+Center.Native.actsAs_a₀_zpow : ∀ (k : ℤ), Center.Native.ActsAs (Center.Native.a₀ ^ k) (Center.Native.transl (↑k / 2))
+@Center.Native.ActsAs.transl_coe : ∀ {g : Center.Native.Γ} {t : ℝ},
+  Center.Native.ActsAs g (Center.Native.transl t) →
+    ∀ (z : UpperHalfPlane),
+      ↑(Center.Native.cuspCoord ((Center.Native.baseAction g) z)) = ↑(Center.Native.cuspCoord z) + ↑t
+Center.Native.c₁_sub_coe_ne : ∀ (z : UpperHalfPlane), ↑Center.Native.c₁ - ↑z ≠ 0
+Center.Native.coe_add_c₁_ne : ∀ (z : UpperHalfPlane), ↑z + ↑Center.Native.c₁ ≠ 0
+Center.Native.one_sub_coe_ne : ∀ (z : UpperHalfPlane), 1 - ↑z ≠ 0
+Center.Native.a₁_smul : ∀ (z : UpperHalfPlane), Center.Native.a₁ • z = Center.Native.ell₁ • z
+Center.Native.a₂_smul : ∀ (z : UpperHalfPlane), Center.Native.a₂ • z = Center.Native.ell₂ • z
+Center.Native.ell₁_smul_coe' : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.ell₁ • z) = ↑Center.Native.c₁ * (↑z + 3 * ↑Center.Native.c₁) / (↑Center.Native.c₁ - ↑z)
+Center.Native.ell₂_smul_coe : ∀ (z : UpperHalfPlane), ↑(Center.Native.ell₂ • z) = (↑z + 1) / (1 - ↑z)
+```
+
+## C3-N15 — explicit native marking, 2026-10-24
+
+Commit: this boundary commit (hash recorded in the next progress update).
+Model: GPT-6 (Codex), effort xhigh.
+
+Implemented the literal Möbius and reflection formulas, their products, the
+fixed-point derivative characters, and the positive primitive cusp coordinate
+and exponential. The cusp homeomorphism is the coordinate used in N14. Precise
+invariance forces every translational element to be an integral cusp loop; its
+translation formula fixes the integer shift. The high chamber has the exact
+recorded strip endpoints.
+
+Focused check: `lake.sh build Center.Native.Complex.Marking` →
+`Build completed successfully (9061 jobs).`
+Importing signature probe: `N15 type comparison: 20 match; 0 mismatches`.
+All 25 declarations, including all 20 public outputs, have axioms within
+`[propext, Classical.choice, Quot.sound]`. Definitions' explicit binders and
+recorded representation formulas were compared textually. Registration and
+audit probes appended to `Center.lean` and `Center/Proof/AxiomAudit.lean`.
+No new hypothesis, supplier edit, or return.
+
+Exact public outputs:
+
+```text
+Center.Native.Complex.cuspParameter
+Center.Native.Complex.cuspExponential
+Center.Native.Complex.cuspParameter_formula
+Center.Native.Complex.cuspParameter_positive
+Center.Native.Complex.cuspParameter_holomorphic
+Center.Native.Complex.cuspParameter_shift
+Center.Native.Complex.cuspExponential_shift
+Center.Native.Complex.nativeFirstMobius
+Center.Native.Complex.nativeSecondMobius
+Center.Native.Complex.nativeReflectionS
+Center.Native.Complex.nativeReflectionU
+Center.Native.Complex.nativeReflectionV
+Center.Native.Complex.native_generator_formulas
+Center.Native.Complex.native_fixed_point_characters
+Center.Native.Complex.nativeTriangle_reflections
+Center.Native.Complex.nativeCuspHomeomorph
+Center.Native.Complex.nativeCuspHomeomorph_apply
+Center.Native.Complex.nativeCuspHomeomorph_biholomorphic
+Center.Native.Complex.nativeCusp_primitive
+Center.Native.Complex.nativeTriangle_cusp_strip
+```
+
+Next: C3-N16 in `Lib/Geometry/Complex/Uniformization/ModularTriangle.lean`.
+Twenty-one boundaries are complete; 28 remain.

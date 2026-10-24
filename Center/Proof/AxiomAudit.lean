@@ -2174,3 +2174,44 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeTriangle_marking
 #check @Center.Native.Complex.native_geometric_inputs
 #print axioms Center.Native.Complex.native_geometric_inputs
+
+#check @Center.Native.Complex.cuspParameter
+#print axioms Center.Native.Complex.cuspParameter
+#check @Center.Native.Complex.cuspExponential
+#print axioms Center.Native.Complex.cuspExponential
+#check @Center.Native.Complex.cuspParameter_formula
+#print axioms Center.Native.Complex.cuspParameter_formula
+#check @Center.Native.Complex.cuspParameter_positive
+#print axioms Center.Native.Complex.cuspParameter_positive
+#check @Center.Native.Complex.cuspParameter_holomorphic
+#print axioms Center.Native.Complex.cuspParameter_holomorphic
+#check @Center.Native.Complex.cuspParameter_shift
+#print axioms Center.Native.Complex.cuspParameter_shift
+#check @Center.Native.Complex.cuspExponential_shift
+#print axioms Center.Native.Complex.cuspExponential_shift
+#check @Center.Native.Complex.nativeFirstMobius
+#print axioms Center.Native.Complex.nativeFirstMobius
+#check @Center.Native.Complex.nativeSecondMobius
+#print axioms Center.Native.Complex.nativeSecondMobius
+#check @Center.Native.Complex.nativeReflectionS
+#print axioms Center.Native.Complex.nativeReflectionS
+#check @Center.Native.Complex.nativeReflectionU
+#print axioms Center.Native.Complex.nativeReflectionU
+#check @Center.Native.Complex.nativeReflectionV
+#print axioms Center.Native.Complex.nativeReflectionV
+#check @Center.Native.Complex.native_generator_formulas
+#print axioms Center.Native.Complex.native_generator_formulas
+#check @Center.Native.Complex.native_fixed_point_characters
+#print axioms Center.Native.Complex.native_fixed_point_characters
+#check @Center.Native.Complex.nativeTriangle_reflections
+#print axioms Center.Native.Complex.nativeTriangle_reflections
+#check @Center.Native.Complex.nativeCuspHomeomorph
+#print axioms Center.Native.Complex.nativeCuspHomeomorph
+#check @Center.Native.Complex.nativeCuspHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCuspHomeomorph_apply
+#check @Center.Native.Complex.nativeCuspHomeomorph_biholomorphic
+#print axioms Center.Native.Complex.nativeCuspHomeomorph_biholomorphic
+#check @Center.Native.Complex.nativeCusp_primitive
+#print axioms Center.Native.Complex.nativeCusp_primitive
+#check @Center.Native.Complex.nativeTriangle_cusp_strip
+#print axioms Center.Native.Complex.nativeTriangle_cusp_strip
