@@ -23,6 +23,21 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 ## Next
 - none: all fourteen boundaries done; final standard checks and closure counts recorded in the receipt. Remaining: the coordinator's comprehensive gate and merge.
 
+## Review fixes (2026-10-24)
+Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES), in this order; one commit per item.
+1. H1 trailing whitespace (Quotients.lean, Classification.lean) — pending
+2. H2 `open CategoryTheory Topology` → `open CategoryTheory` (Quotients.lean) — pending
+3. H4 + M8 linter residue and template context noise — pending
+4. M1 `extract_congr` → Lib/Algebra/MarkedLatticeExtensions/Basic.lean — pending
+5. M6 wrong-file helpers moved to their natural files — pending
+6. M7 proof-only helpers of Classification.lean made `private` — pending
+7. H3 four dead `rfl` lemmas → `Unused/` (or kept if recorded) — pending
+8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — pending
+9. M2 + M9 docstrings (`nativeKernelAction`, ExteriorForm pullback remark) — pending
+10. M5 receipt: N46 suppliers `map_top_eq_det_smul`, `volumeEquiv` — pending
+11. Receipt paragraphs M3, M4 remainder, unused hypotheses, consumer notes C1–C5 — pending
+
 ## Blocked / returns
 - none.
 
