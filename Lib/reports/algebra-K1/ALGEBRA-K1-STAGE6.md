@@ -464,3 +464,58 @@ theorem map_top_eq_det_smul {d : ℕ} (b : Module.Basis (Fin d) R M) (F : M →�
 For the ledger: record `map_top_eq_det_smul` and `volumeEquiv` as N46 dependencies (and, since a
 general-rank consumer has no recorded volume constructor, as B09 outputs at the next amendment);
 K4's ledger should not quote `map_top_eq_det_smul` before K1 records it.
+
+### M3 — `norm` and the landed `powerNorm` (frozen row, owner/Stage-5 decision)
+
+`MarkedLatticeExtension.norm` (`CyclicFreeProduct.lean`, `K →+ K`) is `∑_{j<m} C^j`, the same
+operator as the landed `CyclicIntegralAlgebra.powerNorm` (`A →ₗ[ℤ] A`); `norm_gauge` is
+`powerNorm_sub_eq_zero`. Under `open MarkedLatticeExtension` the name also shadows `Norm.norm`.
+The body is a frozen row, so nothing changed here; the amendment is either a public bridge lemma
+`norm_eq_powerNorm` (cheap, additive) or redefining `norm` through `powerNorm` (and a rename away
+from `norm`), so that consumers quote one norm.
+
+### M4 — remaining duplicates (frozen rows; amendment candidates)
+
+`cyclicCongr` with its four lemmas (`Classification.lean`) is `MulEquiv.cast` along `order_eq`;
+`nsmul_eq_zero_of_free` (now private) is `smul_eq_zero` with `natCast_zsmul`; `Saturated`
+(`SquareZero/Quotient.lean`) is `AddSubgroup.NSMulSaturated` via `saturated_iff_zsmul` (an import
+outside the frozen list); conjuncts 1–2 of `squareZero_factorization` are the landed
+`Module.End.oneAddSMul_mul_oneAddSMul`; the recorded N16 outputs `realMap_tmul`/`realEquiv_tmul`
+are Mathlib's `TensorProduct.AlgebraTensorModule.map_tmul`/`congr_tmul`. Each is a recorded output
+or consumed by one, so each waits for a ledger amendment; only the branch-only
+`wedge_ιMulti_two` was deleted (above).
+
+### Unused hypotheses (ledger-amendment candidates, lowest priority)
+
+All are textbook standing assumptions that the particular declaration does not consume; none hides
+a weaker statement, and all stay in the recorded statements: `characterKernelTranslations` and
+`_mem` `hinv` (needed by `_normal`); `exteriorForm`, `negVolume` `hM` (and its pass-through
+elsewhere); `scaledInverse_alternating` `hdiag`, `hdet` (so `scaledInverseDualForm`'s `hdet` is
+mathematically unused); `squareZeroKernelInclusion`, `squareZero{Image,Quotient,Kernel,KernelQuotient}Equiv`/`Map`,
+`squareZeroCharacterInclusion` `hD`, `hD'`, `h`; `squareZeroBlockEquiv` `hD`, `hexact`;
+`squareZero_character_exact` `hD`; `primitive_invariant_characters` `hinv`; `reconstruct_lattice`
+`P`; `fixed_ends_iso_iff` `hR`; `finite_presentation_criterion` `hm` (only `NeZero` is used);
+`cyclic_hom_ext` `[NeZero n]`; `signed_character_unique` `hchi`; `extensionClassEquiv(_power)`
+`hpow`; the lattice instances on pure group-theoretic statements (deliberate, ledger review item
+6); the instances of `norm_change`, `realMap_tmul`, `realEquiv_tmul`, `latticeInclusion_injective`.
+
+### For K3/K4/K5/K8 ledgers
+
+Consumer notes of the review, verbatim:
+
+C1 `comparison_coherence.2.2` for `C_0 = 1`; `deckMap_coordinates` rather than the `HEq` `deckMap_base`;
+   the `rfl` facts `(deckMap f x).base = cyclicCongr f.order_eq x.base` and
+   `(extensionClassEquiv …).symm c = ⟦deckFixedExtension …⟧` are unrecorded (K4 N03).
+C2 `torus_topology` is `CompactSpace ∧ T2Space`, not instances — consumers write `haveI :=
+   (torus_topology (K := _)).1`; amendment candidate: Prop instances. No `T2Space (RealSpace K)` exists.
+C3 `squareZero_character_exact` conjuncts 4–5 plus a FREE `range (squareZeroCharacterInclusion …) =
+   (ker γ).map mkQ` (8 lines) would make N47's hand proof (`SquareZeroQuotient.lean:157–168`) one line.
+C4 K3/K4/K5: quote `torusProductHomeomorph_mk`, `torusCharacter_torusProductHomeomorph`,
+   `torusProductHomeomorph_zero`, `torus_splitting_shear`, `(torusCharacter_continuous γ).1/.2`,
+   `centralPresentation_generators` with their own charge-one `s` (never `characterOne`).
+C5 K8: `scaledInverseDualForm b Q 6 hdet hint`, `_apply`, `_contragredient`, `scaledInverse_spec`; consumers
+   reason only through `_spec` (the value is a choice). Every `Nonempty (Basis …)` argument is a Prop that
+   `exteriorForm` ignores definitionally; pass `⟨b⟩`.
+
+(After the fixes `extract_congr` is `MarkedLatticeExtension.extract_congr`, `gamma_induction` is
+`Center.Native.gamma_induction`; neither is quoted by a downstream ledger.)
