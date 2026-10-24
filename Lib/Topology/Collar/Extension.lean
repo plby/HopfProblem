@@ -213,6 +213,98 @@ theorem open_end_extension {A : Type u} [TopologicalSpace A]
     rfl
   · exact hψo 0 y (fun h => hy (Set.image_subset_range e _ h))
 
+/-- On an open end `A × (0, a)` with closed truncation, a continuous family `J_r` of
+homeomorphisms of a compact `A`, joined at the radius `b` to the identity by an isotopy, extends
+to a homeomorphism agreeing with `J_r` for `r ≤ b` and equal to the identity off the truncation;
+it preserves the end parameter and any map `p` preserved by the family and the isotopy. -/
+theorem end_family_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
+    {S : Type v} [TopologicalSpace S] (p : A → S)
+    {O : Type w} [TopologicalSpace O] [T2Space O]
+    (a b d : ℝ) (hb : 0 < b) (hbd : b < d) (hda : d < a)
+    (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
+    (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
+    (J : Ioo (0 : ℝ) a → A ≃ₜ A)
+    (hJ : Continuous (fun z : Ioo (0 : ℝ) a × A => J z.1 z.2))
+    (hJi : Continuous (fun z : Ioo (0 : ℝ) a × A => (J z.1).symm z.2))
+    (hJp : ∀ r x, p (J r x) = p x) (I : Isotopy A)
+    (hIb : I.maps 1 = J ⟨b, hb, lt_trans hbd hda⟩)
+    (hIp : ∀ t x, p (I.maps t x) = p x) :
+    ∃ K : O ≃ₜ O,
+      (∀ x (r : Ioo (0 : ℝ) a), (r : ℝ) ≤ b → K (e (x, r)) = e (J r x, r)) ∧
+      (∀ y, y ∉ e '' {z | (z.2 : ℝ) ≤ d} → K y = y) ∧
+      ∀ x r, ∃ x', K (e (x, r)) = e (x', r) ∧ p x' = p x := by
+  classical
+  let χ : ℝ → unitInterval := fun r => Set.projIcc 0 1 zero_le_one ((d - r) / (d - b))
+  have hχc : Continuous χ :=
+    continuous_projIcc.comp ((continuous_const.sub continuous_id).div_const _)
+  have hχb : χ b = 1 := by
+    change Set.projIcc 0 1 zero_le_one ((d - b) / (d - b)) = 1
+    rw [div_self (by linarith)]
+    exact Set.projIcc_right zero_le_one
+  have hχd : ∀ r, d ≤ r → χ r = 0 := by
+    intro r hr
+    apply Set.projIcc_of_le_left
+    exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
+  have hJb : ∀ r : Ioo (0 : ℝ) a, (r : ℝ) = b → J r = I.maps (χ r) := by
+    intro r hr
+    have : r = ⟨b, hb, lt_trans hbd hda⟩ := Subtype.ext hr
+    rw [this, ← hIb]
+    change I.maps 1 = I.maps (χ b)
+    rw [hχb]
+  let f : A × Ioo (0 : ℝ) a → A × Ioo (0 : ℝ) a := fun z =>
+    if (z.2 : ℝ) ≤ b then (J z.2 z.1, z.2) else (I.maps (χ z.2) z.1, z.2)
+  let g : A × Ioo (0 : ℝ) a → A × Ioo (0 : ℝ) a := fun z =>
+    if (z.2 : ℝ) ≤ b then ((J z.2).symm z.1, z.2) else ((I.maps (χ z.2)).symm z.1, z.2)
+  have hf : Continuous f := by
+    apply Continuous.if_le
+    · exact (hJ.comp (continuous_snd.prodMk continuous_fst)).prodMk continuous_snd
+    · exact (I.eval.comp ((hχc.comp (continuous_subtype_val.comp continuous_snd)).prodMk
+        continuous_fst)).prodMk continuous_snd
+    · exact continuous_subtype_val.comp continuous_snd
+    · exact continuous_const
+    · intro z hz
+      rw [hJb z.2 hz]
+  have hg : Continuous g := by
+    apply Continuous.if_le
+    · exact (hJi.comp (continuous_snd.prodMk continuous_fst)).prodMk continuous_snd
+    · exact (I.invEval.comp ((hχc.comp (continuous_subtype_val.comp continuous_snd)).prodMk
+        continuous_fst)).prodMk continuous_snd
+    · exact continuous_subtype_val.comp continuous_snd
+    · exact continuous_const
+    · intro z hz
+      rw [hJb z.2 hz]
+  have hgf : ∀ z, g (f z) = z := by
+    rintro ⟨x, r⟩
+    by_cases hr : (r : ℝ) ≤ b
+    · simp only [f, g, if_pos hr, Homeomorph.symm_apply_apply]
+    · simp only [f, g, if_neg hr, Homeomorph.symm_apply_apply]
+  have hfg : ∀ z, f (g z) = z := by
+    rintro ⟨x, r⟩
+    by_cases hr : (r : ℝ) ≤ b
+    · simp only [f, g, if_pos hr, Homeomorph.apply_symm_apply]
+    · simp only [f, g, if_neg hr, Homeomorph.apply_symm_apply]
+  let φ : (A × Ioo (0 : ℝ) a) ≃ₜ (A × Ioo (0 : ℝ) a) :=
+    { toFun := f, invFun := g, left_inv := hgf, right_inv := hfg,
+      continuous_toFun := hf, continuous_invFun := hg }
+  have hs : ∀ z, z ∉ {z : A × Ioo (0 : ℝ) a | (z.2 : ℝ) ≤ d} → φ z = z := by
+    rintro ⟨x, r⟩ hz
+    have hrd : d < (r : ℝ) := not_le.mp hz
+    change f (x, r) = (x, r)
+    simp only [f, if_neg (show ¬ (r : ℝ) ≤ b by linarith), hχd r hrd.le, I.initial]
+    rfl
+  refine ⟨extendHomeomorph e he _ hc φ hs, fun x r hr => ?_, fun y hy => ?_, fun x r => ?_⟩
+  · rw [extendHomeomorph_apply, extendMap_apply]
+    change e (f (x, r)) = _
+    simp only [f, if_pos hr]
+  · exact extendMap_of_not_mem_image e he φ _ hs hy
+  · rw [extendHomeomorph_apply, extendMap_apply]
+    change ∃ x', e (f (x, r)) = e (x', r) ∧ p x' = p x
+    by_cases hr : (r : ℝ) ≤ b
+    · simp only [f, if_pos hr]
+      exact ⟨_, rfl, hJp r x⟩
+    · simp only [f, if_neg hr]
+      exact ⟨_, rfl, hIp _ x⟩
+
 end Collar
 
 end

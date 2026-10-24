@@ -445,8 +445,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B24 — `Lib.Topology.Collar.Extension Lib.Topology.MappingTorus.TranslationCollar`
 
-- commit: (this commit)
+- commit: `ceaf1257`
 - outputs (3): open_end_extension joint_end_correction smooth_joint_end_correction
 - focused check: `lake.sh build Lib.Topology.Collar.Extension Lib.Topology.MappingTorus.TranslationCollar` → `Build completed successfully (8823 jobs).`
 - axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helpers: `familyScaled`, `familyCutoff` (+`_mk`, `_joint`); private `radialCutoff` (+3 lemmas), `endSection`. Imports added to TranslationCollar per ledger: `Lib.Topology.Collar.Extension`, `Lib.Geometry.Manifold.Collar.Extension`.
+
+### B25 — `Lib.Topology.Collar.Extension`
+
+- commit: (this commit)
+- outputs (1): end_family_extension
+- focused check: `lake.sh build Lib.Topology.Collar.Extension` → `Build completed successfully (1401 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]

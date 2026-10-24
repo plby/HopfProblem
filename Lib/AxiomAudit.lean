@@ -13468,3 +13468,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.joint_end_correction
 #check @MappingTorus.LatticeModel.Data.smooth_joint_end_correction
 #print axioms MappingTorus.LatticeModel.Data.smooth_joint_end_correction
+
+/-! ## `Lib.Topology.Collar.Extension` (B25) -/
+
+#check @Collar.end_family_extension
+#print axioms Collar.end_family_extension
