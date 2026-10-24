@@ -21,9 +21,9 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 - B14 (N47) `Center/Native/Algebra/SquareZeroQuotient.lean` — `824ab09e`.
 
 ## Next
-- none: all fourteen boundaries done; final standard checks and closure counts recorded in the receipt. Remaining: the coordinator's comprehensive gate and merge.
+- none: all fourteen boundaries and all eleven review-fix items done; checks recorded in the receipt ("Review fixes"). Remaining: the coordinator's merge and the owner/ledger decisions listed there (M3, M4 remainder, unused hypotheses, §6 simplifications).
 
-## Review fixes (2026-10-24)
+## Review fixes (2026-10-24) — complete
 Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES), in this order; one commit per item.
 1. H1 trailing whitespace (Quotients.lean, Classification.lean) — done

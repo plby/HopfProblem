@@ -519,3 +519,26 @@ C5 K8: `scaledInverseDualForm b Q 6 hdet hint`, `_apply`, `_contragredient`, `sc
 
 (After the fixes `extract_congr` is `MarkedLatticeExtension.extract_congr`, `gamma_induction` is
 `Center.Native.gamma_induction`; neither is quoted by a downstream ledger.)
+
+### Final checks after the fixes (head `3ab73c46`)
+
+- focused: `lake.sh build` of the 14 packet modules, `Lib.LinearAlgebra.SquareZero`,
+  `Center.Native.TriangleGroup` and the two new `Unused` modules → `Build completed successfully (8751 jobs).`
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (9960 jobs).`; 6485 axiom lists + 24 axiom-free, none outside
+  `[propext, Classical.choice, Quot.sound]`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9644 jobs).`
+  (only the sanctioned `sorry` of `Challenge.lean:42`).
+- `lake.sh env lean Lib/AxiomAudit.lean` → exit 0; 5525 lists + 23 axiom-free, none outside the three; 0 errors.
+- `#print axioms` of the 329 recorded outputs (names equal to the §3 list) → 326 within the three, 3 axiom-free.
+- signature check: `conform.py` → 329/329 outputs in their recorded files, 0 mismatches (only the 27
+  known `module`-first-line false positives); environment dump: no recorded output changed type,
+  module or visibility.
+- isolation: `Lib` imports of `Shared|Hopf|Center|W4W1` 0; `Shared` of `Hopf|Center` 0; `Center` of
+  `Hopf` 0; nothing imports `Unused`; no `sorry`/`axiom`/`opaque`/`native_decide` in touched files;
+  no edit under `Shared/Proof` or `Hopf/Proof`.
+- `git diff --check 304a1391 HEAD` clean; ledger SHA-256 `ee2061ea…4365` re-verified.
+- closures: `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native` → 103200 constants, 0 from
+  `Shared.Proof.LCP`, 0 from `Hopf`; `nativeSplitOrbitHomeomorph` 41307 (0/0);
+  `native_exterior_comparisons` 19307 (0/0, was 19598: `gamma_induction` now lives in `TriangleGroup`);
+  `native_squareZero_character_exact` 15326 (0/0); `native_normalized_view` 9043 (0/0).
