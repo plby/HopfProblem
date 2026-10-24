@@ -58,10 +58,11 @@ append the receipt entry, commit (one boundary per commit).
 - B45 (N45) same file — square-zero winding datum, bridge, shears.
 - B46 (N46) same file — inverse datum, coinvariants of M⁻¹, base reversal.
 - B47 (N47) — reparametrizing a gluing span.
+- B48 (N48, CHARGED) `Center/Native/Algebra/MappingTorusTranslations.lean` — native lattice datum, coordinates, coinvariants ℤ².
 
 ## Next
 
-- B48 (N48) `Center/Native/Algebra/MappingTorusTranslations.lean` — native coordinates (CHARGED).
+- B49 (N49) same file — native polynomial shear and full class.
 
 ## Blocked / returns
 

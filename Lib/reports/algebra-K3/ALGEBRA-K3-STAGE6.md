@@ -617,7 +617,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B47 — `Lib.Topology.Gluing.OpenEmbedding`
 
-- commit: (this commit)
+- commit: `5b626d90`
 - outputs (4): reparamHomeomorph reparam_forward reparamHomeomorph_inl reparamHomeomorph_inr
 - focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding` → `Build completed successfully (1061 jobs).`
 - axioms (4 names): 3 axioms: [propext, Classical.choice, Quot.sound]; 1 axioms: [Quot.sound]
+
+### B48 — `Center.Native.Algebra.MappingTorusTranslations`
+
+- commit: (this commit)
+- outputs (14): integerLattice mem_integerLattice realMonodromy realMonodromy_apply integralMonodromy integralMonodromy_apply nativeData nativeDiscrete nativeFull latticeCoordinates latticeCoordinates_apply image_coordinates coinvariantCoordinates coinvariantCoordinates_mk
+- focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
+- axioms (14 names): 14 axioms: [propext, Classical.choice, Quot.sound]
+- note: Private devices: `realMonodromy_mem`, `firstTwo` (+`_apply`, `_surjective`), `image_eq_ker`.
