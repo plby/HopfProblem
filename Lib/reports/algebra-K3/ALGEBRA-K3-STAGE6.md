@@ -1,0 +1,278 @@
+# K3 — Stage 6 receipt: mapping-torus translations
+
+Model: Claude Opus 5.5, effort high. Date: 2026-10-24.
+
+Worktree `/home/goblin/hopf-stage6-algebra-K3`, branch `seat/stage6-algebra-K3`, created from
+`center/native` at `f396d6848f16b1d86a7badcaeb8b579389caef2d` (verified `git rev-parse HEAD` before the
+first edit). Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`,
+SHA-256 `8dff6d7496333db3c343e6e8d0e48ab3597bdb9dd533da7642867710cae3d17a` (verified, equal to the
+reviewed hash). Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K3/lake.sh`
+(`taskset -c 0-7`). Progress and resume notes: `PROGRESS.md` next to this file.
+
+## Actual supplier signatures
+
+Every existing API named in a `dependencies.HEAD` field of the ledger, `#check`ed against the head
+`f396d684` (one file importing the six aggregate modules of ledger §4; exit 0, no error). All 67 names
+resolve; the output is reproduced verbatim.
+
+```text
+@AddSubgroup.isAddQuotientCoveringMap_of_comm : ∀ {G : Type u_1} [inst : AddCommGroup G] [inst_1 : TopologicalSpace G]
+  [IsTopologicalAddGroup G] (S : AddSubgroup G), IsDiscrete ↑S → IsAddQuotientCoveringMap QuotientAddGroup.mk ↥S
+Center.Native.CuspCapData.capInclusion_collar : ∀ (D : Center.Native.CuspCapData) (ℓ : ℤ)
+  (q : Center.Native.MappingTorus × ↑Center.Native.Collar),
+  D.capInclusion ℓ (D.collar q) = D.inclusion ℓ (D.cuspEnd (Center.Native.cuspShear ℓ q.1, q.2))
+Center.Native.CuspCapData.shearedCollar : (D : Center.Native.CuspCapData) →
+  ℤ → Center.Native.MappingTorus × ↑Center.Native.Collar → D.Cap
+@Center.Native.LatticeData.cuspShift : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+Center.Native.M₀_sub_one_mulVec : ∀ (x : Center.Native.Λ), Matrix.mulVec (Center.Native.M₀ - 1) x = ![0, 0, x 1, -x 0]
+Center.Native.M₀_sub_one_sq : (Center.Native.M₀ - 1) * (Center.Native.M₀ - 1) = 0
+Center.Native.M₀ : Center.Native.M4
+Center.Native.M₀ℝ_mulVec : ∀ (x : Fin 4 → ℝ), Center.Native.M₀ℝ.mulVec x = ![x 0, x 1, x 1 + x 2, -x 0 + x 3]
+Center.Native.ToricCap.affineParam_glue : ∀ (x : Fin 4 → ℝ) (s r : ℝ),
+  Center.Native.ToricCap.affineParam (Center.Native.M₀ℝ.mulVec x + Center.Native.paperData.cuspShift, s + 1, r) =
+    Center.Native.ToricCap.affineParam (x, s, r)
+Center.Native.ToricCap.affineParam : (Fin 4 → ℝ) × ℝ × ℝ → Fin 3 → ℂ
+Center.Native.ToricCap.isotopy_add_one : ∀ (s : ℝ),
+  Center.Native.ToricCap.isotopy (s + 1) =
+    Center.Native.M₀ℝ.mulVec (Center.Native.ToricCap.isotopy s) - Center.Native.paperData.cuspShift
+Center.Native.ToricCap.isotopy : ℝ → Fin 4 → ℝ
+Center.Native.cuspShearHomeo : ℤ → Center.Native.MappingTorus ≃ₜ Center.Native.MappingTorus
+Center.Native.cuspShear_mk : ∀ (ℓ : ℤ) (p : Center.Native.Torus 4 × ℝ),
+  Center.Native.cuspShear ℓ (Quotient.mk'' p) = Quotient.mk'' ((Center.Native.shearHomeo ℓ) p)
+Center.Native.paperData : Center.Native.LatticeData 4
+Center.Native.shearVector_succ : ∀ (ℓ : ℤ) (s : ℝ),
+  Center.Native.shearVector ℓ (s + 1) - Center.Native.M₀ℝ.mulVec (Center.Native.shearVector ℓ s) = fun i =>
+    ↑((ℓ • Center.Native.eγ) i)
+@CoveringQuotient.contMDiff_of_comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} {M : Type u_3}
+  {Q : Type u_4} {G : Type u_5} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace E M] [inst_5 : TopologicalSpace Q] [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) {F : Type u_6} {H : Type u_7} {N : Type u_8} [inst_8 : NormedAddCommGroup F]
+  [inst_9 : NormedSpace 𝕜 F] [inst_10 : TopologicalSpace H] [inst_11 : TopologicalSpace N] [inst_12 : ChartedSpace H N]
+  (I : ModelWithCorners 𝕜 F H) (n : WithTop ℕ∞) [IsManifold (modelWithCornersSelf 𝕜 E) n M] {f : Q → N},
+  ContMDiff (modelWithCornersSelf 𝕜 E) I n (f ∘ q) → ContMDiff (modelWithCornersSelf 𝕜 E) I n f
+@CoveringQuotient.contMDiff_project : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} {M : Type u_3}
+  {Q : Type u_4} {G : Type u_5} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace E M] [inst_5 : TopologicalSpace Q] [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (n : WithTop ℕ∞) [IsManifold (modelWithCornersSelf 𝕜 E) n M],
+  (∀ (g : G), ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n fun x => g • x) →
+    ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n q
+@CoveringQuotient.isManifold : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} {M : Type u_3}
+  {Q : Type u_4} {G : Type u_5} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace E M] [inst_5 : TopologicalSpace Q] [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G) (n : WithTop ℕ∞) [IsManifold (modelWithCornersSelf 𝕜 E) n M],
+  (∀ (g : G), ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n fun x => g • x) →
+    IsManifold (modelWithCornersSelf 𝕜 E) n Q
+@DiscreteQuotient.chartedSpace : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → (L : Submodule ℤ E) → [DiscreteTopology ↥L] → ChartedSpace E (E ⧸ L)
+@DiscreteQuotient.quotient_localHomeomorph : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] (L : Submodule ℤ E)
+  [DiscreteTopology ↥L], IsLocalHomeomorph ⇑L.mkQ
+@Finset.map_affineCombination : ∀ {k : Type u_1} {V : Type u_2} {P : Type u_3} [inst : Ring k] [inst_1 : AddCommGroup V]
+  [inst_2 : Module k V] [S : AddTorsor V P] {ι : Type u_4} (s : Finset ι) {V₂ : Type u_5} {P₂ : Type u_6}
+  [inst_3 : AddCommGroup V₂] [inst_4 : Module k V₂] [inst_5 : AddTorsor V₂ P₂] (p : ι → P) (w : ι → k),
+  s.sum w = 1 → ∀ (f : P →ᵃ[k] P₂), f ((Finset.affineCombination k s p) w) = (Finset.affineCombination k s (⇑f ∘ p)) w
+@Glue.chartedSpace : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace A] →
+        [inst_1 : TopologicalSpace X] →
+          [inst_2 : TopologicalSpace Y] →
+            [Nonempty A] →
+              [Nonempty X] →
+                [Nonempty Y] →
+                  {e : A → X} →
+                    {f : A → Y} →
+                      Topology.IsOpenEmbedding e →
+                        Topology.IsOpenEmbedding f →
+                          {E : Type u_4} →
+                            [inst : TopologicalSpace E] →
+                              [ChartedSpace E X] → [ChartedSpace E Y] → ChartedSpace E (Glue e f)
+@Glue.continuous_lift : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} {Z : Type u_4} {e : A → X} {f : A → Y}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (g : X → Z) (h : Y → Z)
+  (hgh : ∀ (q : A), g (e q) = h (f q)), Continuous g → Continuous h → Continuous (Glue.lift g h hgh)
+@Glue.inl_eq_inr : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} (e : A → X) (f : A → Y) (q : A),
+  Glue.inl e f (e q) = Glue.inr e f (f q)
+@Glue.isManifold : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace Y] [inst_3 : Nonempty A] [inst_4 : Nonempty X]
+  [inst_5 : Nonempty Y] {e : A → X} {f : A → Y} (he : Topology.IsOpenEmbedding e) (hf : Topology.IsOpenEmbedding f)
+  {𝕜 : Type u_4} [inst_6 : NontriviallyNormedField 𝕜] {E : Type u_5} [inst_7 : NormedAddCommGroup E]
+  [inst_8 : NormedSpace 𝕜 E] [inst_9 : ChartedSpace E X] [inst_10 : ChartedSpace E Y] (n : WithTop ℕ∞)
+  [IsManifold (modelWithCornersSelf 𝕜 E) n X] [IsManifold (modelWithCornersSelf 𝕜 E) n Y],
+  ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (Glue.transitionLR he f) (Set.range e) →
+    ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (Glue.transitionRL hf e) (Set.range f) →
+      IsManifold (modelWithCornersSelf 𝕜 E) n (Glue e f)
+@Glue.isOpenEmbedding_inl : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} {e : A → X} {f : A → Y}
+  [inst : TopologicalSpace A] [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace Y],
+  Topology.IsOpenEmbedding e → Topology.IsOpenEmbedding f → Topology.IsOpenEmbedding (Glue.inl e f)
+@Glue.isOpenEmbedding_inr : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} {e : A → X} {f : A → Y}
+  [inst : TopologicalSpace A] [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace Y],
+  Topology.IsOpenEmbedding e → Topology.IsOpenEmbedding f → Topology.IsOpenEmbedding (Glue.inr e f)
+@Glue.lift : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      {Z : Type u_4} →
+        {e : A → X} → {f : A → Y} → (g : X → Z) → (h : Y → Z) → (∀ (q : A), g (e q) = h (f q)) → Glue e f → Z
+@Homeomorph.chartedSpace : {H : Type u_1} →
+  {M : Type u_2} →
+    {M' : Type u_3} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace M'] →
+          [inst_2 : TopologicalSpace H] → [ChartedSpace H M] → M ≃ₜ M' → ChartedSpace H M'
+@IsCoveringMap.eq_of_comp_eq : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E] [inst_1 : TopologicalSpace X]
+  {f : E → X},
+  IsCoveringMap f →
+    ∀ {A : Type u_3} [inst_2 : TopologicalSpace A] {g₁ g₂ : A → E} [PreconnectedSpace A],
+      Continuous g₁ → Continuous g₂ → f ∘ g₁ = f ∘ g₂ → ∀ (a : A), g₁ a = g₂ a → g₁ = g₂
+@IsCoveringMap.existsUnique_continuousMap_lifts : ∀ {E : Type u_1} {X : Type u_2} {A : Type u_3}
+  [inst : TopologicalSpace E] [inst_1 : TopologicalSpace X] [inst_2 : TopologicalSpace A] {p : E → X},
+  IsCoveringMap p →
+    ∀ [SimplyConnectedSpace A] [LocallyPathConnectedSpace A] (f : C(A, X)) (a₀ : A) (e₀ : E),
+      p e₀ = f a₀ → ∃! F, F a₀ = e₀ ∧ p ∘ ⇑F = ⇑f
+@IsLocalHomeomorph.chartedSpace : {H : Type u_1} →
+  {M : Type u_2} →
+    {M' : Type u_3} →
+      [inst : TopologicalSpace M] →
+        [inst_1 : TopologicalSpace M'] →
+          [inst_2 : TopologicalSpace H] →
+            [ChartedSpace H M] → {f : M → M'} → IsLocalHomeomorph f → Function.Surjective f → ChartedSpace H M'
+@IsZLattice.isCompact_range_of_periodic : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_3 : TopologicalSpace F] (L : Submodule ℤ E)
+  [inst_4 : DiscreteTopology ↥L] [IsZLattice ℝ L] (f : E → F),
+  Continuous f → (∀ (z w : E), w ∈ L → f (z + w) = f z) → IsCompact (Set.range f)
+IsZLattice : (K : Type u_1) →
+  [inst : NormedField K] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] → [NormedSpace K E] → (L : Submodule ℤ E) → [DiscreteTopology ↥L] → Prop
+@MappingTorus.SquareZeroWinding.Data.monodromy_zpow : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (D : MappingTorus.SquareZeroWinding.Data V) (k : ℤ),
+  D.monodromy.toHomeomorph ^ k = (D.torusContinuousAddEquiv k).toHomeomorph
+@MappingTorus.SquareZeroWinding.Data.shear : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      (D : MappingTorus.SquareZeroWinding.Data V) →
+        ℤ → MappingTorus.Torus D.monodromy.toHomeomorph ≃ₜ MappingTorus.Torus D.monodromy.toHomeomorph
+@MappingTorus.SquareZeroWinding.Data.translationCocycle : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      (D : MappingTorus.SquareZeroWinding.Data V) → MappingTorus.TranslationCocycle D.monodromy
+@MappingTorus.SquareZeroWinding.Data.windingLift_add_int_sub_linearEquiv_neg : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (D : MappingTorus.SquareZeroWinding.Data V) (t : ℝ) (n : ℤ),
+  D.windingLift (t + ↑n) - (D.linearEquiv (-n)) (D.windingLift t) =
+    ↑n • D.vector - ↑(n * (n - 1) / 2) • D.nilpotent D.vector
+@MappingTorus.SquareZeroWinding.Data.windingShift_add_int : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (D : MappingTorus.SquareZeroWinding.Data V) (t : ℝ) (n : ℤ),
+  D.windingShift (t + ↑n) = (D.monodromy.toHomeomorph ^ (-n)) (D.windingShift t)
+MappingTorus.SquareZeroWinding.Data : (V : Type u_1) → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → Type u_1
+@MappingTorus.TranslationCocycle.base_shear : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : AddCommGroup X]
+  {monodromy : X ≃ₜ+ X} [inst_2 : IsTopologicalAddGroup X] (C : MappingTorus.TranslationCocycle monodromy) (ell : ℤ)
+  (z : MappingTorus.Torus monodromy.toHomeomorph),
+  (MappingTorus.base monodromy.toHomeomorph) ((C.shear ell) z) = (MappingTorus.base monodromy.toHomeomorph) z
+@MappingTorus.TranslationCocycle.cylinder_deck : ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : AddCommGroup X]
+  {monodromy : X ≃ₜ+ X} (C : MappingTorus.TranslationCocycle monodromy) (ell n : ℤ) (p : ℝ × X),
+  C.cylinder ell (MappingTorus.deck monodromy.toHomeomorph n p) =
+    MappingTorus.deck monodromy.toHomeomorph n (C.cylinder ell p)
+@MappingTorus.TranslationCocycle.shear_add_apply : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  [inst_1 : AddCommGroup X] {monodromy : X ≃ₜ+ X} [inst_2 : IsTopologicalAddGroup X]
+  (C : MappingTorus.TranslationCocycle monodromy) (m n : ℤ) (z : MappingTorus.Torus monodromy.toHomeomorph),
+  (C.shear (m + n)) z = (C.shear m) ((C.shear n) z)
+@MappingTorus.TranslationCocycle.shear : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : AddCommGroup X] →
+      {monodromy : X ≃ₜ+ X} →
+        [IsTopologicalAddGroup X] →
+          MappingTorus.TranslationCocycle monodromy →
+            ℤ → MappingTorus.Torus monodromy.toHomeomorph ≃ₜ MappingTorus.Torus monodromy.toHomeomorph
+@MappingTorus.TranslationCocycle : {X : Type u_1} →
+  [inst : TopologicalSpace X] → [inst_1 : AddCommGroup X] → X ≃ₜ+ X → Type u_1
+@MappingTorus.base_mk : ∀ {X : Type u_1} [inst : TopologicalSpace X] (f : X ≃ₜ X) (p : ℝ × X),
+  (MappingTorus.base f) (MappingTorus.mk f p) = ↑p.1
+@MappingTorus.conjugate_mk : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (e : X ≃ₜ Y) (f : X ≃ₜ X) (p : ℝ × X),
+  (MappingTorus.conjugate e f) (MappingTorus.mk f p) = MappingTorus.mk (MappingTorus.conj e f) (p.1, e p.2)
+@MappingTorus.conjugate : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        (e : X ≃ₜ Y) → (f : X ≃ₜ X) → MappingTorus.Torus f ≃ₜ MappingTorus.Torus (MappingTorus.conj e f)
+@MappingTorus.deck_add : ∀ {X : Type u_1} [inst : TopologicalSpace X] (f : X ≃ₜ X) (m n : ℤ) (p : ℝ × X),
+  MappingTorus.deck f (m + n) p = MappingTorus.deck f m (MappingTorus.deck f n p)
+@MappingTorus.deck : {X : Type u_1} → [inst : TopologicalSpace X] → X ≃ₜ X → ℤ → ℝ × X → ℝ × X
+@MappingTorus.intervalHomeomorph : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    (f : X ≃ₜ X) → (a : ℝ) → { q // (MappingTorus.base f) q ≠ ↑a } ≃ₜ ↑(Set.Ioo a (a + 1)) × X
+@MappingTorus.mk_eq_mk_iff : ∀ {X : Type u_1} [inst : TopologicalSpace X] (f : X ≃ₜ X) (p q : ℝ × X),
+  MappingTorus.mk f p = MappingTorus.mk f q ↔ ∃ n, q.1 = p.1 + ↑n ∧ q.2 = (f ^ (-n)) p.2
+@MappingTorus.mk_open : ∀ {X : Type u_1} [inst : TopologicalSpace X] (f : X ≃ₜ X), IsOpenMap (MappingTorus.mk f)
+@MappingTorus.orbitSetoid : {X : Type u_1} → [inst : TopologicalSpace X] → X ≃ₜ X → Setoid (ℝ × X)
+@Module.End.oneAddSMulEquiv : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : CommRing R] →
+      [inst_1 : AddCommGroup M] → [inst_2 : Module R M] → (N : Module.End R M) → N * N = 0 → R → M ≃ₗ[R] M
+@Module.End.oneAddSMul_mul_oneAddSMul : ∀ {R : Type u_1} {M : Type u_2} [inst : CommRing R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] {N : Module.End R M},
+  N * N = 0 → ∀ (s t : R), N.oneAddSMul s * N.oneAddSMul t = N.oneAddSMul (s + t)
+@Module.finrank_prod : ∀ {R : Type u_1} {M : Type u_2} {M' : Type u_3} [inst : Semiring R] [inst_1 : AddCommMonoid M]
+  [inst_2 : AddCommMonoid M'] [inst_3 : Module R M] [inst_4 : Module R M'] [StrongRankCondition R] [Module.Free R M]
+  [Module.Free R M'] [Module.Finite R M] [Module.Finite R M'],
+  Module.finrank R (M × M') = Module.finrank R M + Module.finrank R M'
+@PartitionOfUnity.exists_isSubordinate : ∀ {ι : Type u_1} {X : Type u_2} [inst : TopologicalSpace X] {s : Set X}
+  [NormalSpace X] [ParacompactSpace X],
+  IsClosed s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ f, f.IsSubordinate U
+@ProperSMul.isCompact_setOfPred_inter_nonempty : ∀ {X : Type u_1} [inst : TopologicalSpace X] {G : Type u_2}
+  [inst_1 : Group G] [inst_2 : MulAction G X] [inst_3 : TopologicalSpace G] [ProperSMul G X] {U V : Set X},
+  IsCompact U → IsCompact V → IsCompact {g | (g • U ∩ V).Nonempty}
+@SmoothPartitionOfUnity.exists_isSubordinate : ∀ {ι : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_3} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_4}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] [T2Space M]
+  [SigmaCompactSpace M] {s : Set M},
+  IsClosed s → ∀ (U : ι → Set M), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ f, f.IsSubordinate U
+@Submodule.Quotient.eq : ∀ {R : Type u_1} {M : Type u_2} [inst : Ring R] [inst_1 : AddCommGroup M] [inst_2 : Module R M]
+  (p : Submodule R M) {x y : M}, Submodule.Quotient.mk x = Submodule.Quotient.mk y ↔ x - y ∈ p
+@Submodule.Quotient.equiv : {R : Type u_1} →
+  [inst : Ring R] →
+    {R₂ : Type u_2} →
+      [inst_1 : Ring R₂] →
+        {σ₁₂ : R →+* R₂} →
+          {σ₂₁ : R₂ →+* R} →
+            [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+              [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                {M : Type u_3} →
+                  {N : Type u_4} →
+                    [inst_4 : AddCommGroup M] →
+                      [inst_5 : Module R M] →
+                        [inst_6 : AddCommGroup N] →
+                          [inst_7 : Module R₂ N] →
+                            (P : Submodule R M) →
+                              (Q : Submodule R₂ N) →
+                                (f : M ≃ₛₗ[σ₁₂] N) → Submodule.map (↑f) P = Q → (M ⧸ P) ≃ₛₗ[σ₁₂] N ⧸ Q
+@Submodule.Quotient.mk_eq_zero : ∀ {R : Type u_1} {M : Type u_2} {x : M} [inst : Ring R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] (p : Submodule R M), Submodule.Quotient.mk x = 0 ↔ x ∈ p
+@Submodule.continuous_mkQ : ∀ {R : Type u_1} {M : Type u_2} [inst : Ring R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] [inst_3 : TopologicalSpace M] (S : Submodule R M), Continuous ⇑S.mkQ
+@exists_contMDiffMap_one_nhds_of_subset_interior : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] {n : ℕ∞}
+  [T2Space M] [NormalSpace M] [SigmaCompactSpace M] {s t : Set M},
+  IsClosed s →
+    s ⊆ interior t → ∃ f, (∀ᶠ (x : M) in nhdsSet s, f x = 1) ∧ (∀ x ∉ t, f x = 0) ∧ ∀ (x : M), f x ∈ Set.Icc 0 1
+@exists_contMDiffMap_zero_one_nhds_of_isClosed : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] {H : Type u_2} [inst_2 : TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type u_3}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] {n : ℕ∞}
+  [T2Space M] [NormalSpace M] [SigmaCompactSpace M] {s t : Set M},
+  IsClosed s →
+    IsClosed t →
+      Disjoint s t →
+        ∃ f, (∀ᶠ (x : M) in nhdsSet s, f x = 0) ∧ (∀ᶠ (x : M) in nhdsSet t, f x = 1) ∧ ∀ (x : M), f x ∈ Set.Icc 0 1
+```
+
+## Boundaries
+
+Per boundary: commit, outputs, focused check, axiom line (`#print axioms` of every public output of
+the boundary, from a separate file importing the destination module).
+
+### B01 — `Lib.Topology.MappingTorus.LatticeModel`
+
+- commit: (this commit)
+- outputs (22): Data image Coinvariants Fibre fibreMonodromy fibreMonodromy_mk affine affine_apply affine_symm_apply positiveSetoid Total point mk_positive sectionGroup Section Isotopic sectionGroup_carrier mk lattice monodromy integral integral_apply
+- focused check: `lake.sh build Lib.Topology.MappingTorus.LatticeModel` → `Build completed successfully (8733 jobs).`
+- axioms (22 names): 22 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: helper: `Data.map_monodromy_lattice` (the monodromy maps the lattice onto itself).

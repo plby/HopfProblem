@@ -873,6 +873,7 @@ import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
 import Lib.Geometry.Complex.Cusp.AffineGauge
 import Lib.Geometry.Complex.Cusp.ExponentialQuotient
 import Lib.Geometry.Complex.Toric.CountableFan
+import Lib.Topology.MappingTorus.LatticeModel
 
 /-!
 # Reusable V10 Section 6 library

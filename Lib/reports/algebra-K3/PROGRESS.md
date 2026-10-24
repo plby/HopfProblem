@@ -1,0 +1,23 @@
+# K3 Stage 6 — progress (mapping-torus translations)
+
+Resume from this file and the branch alone. Brief: `/home/goblin/seats/stage6-algebra-K3/SEAT.md`.
+Ledger (frozen): `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`
+(SHA-256 `8dff6d74…cae3d17a`, verified). Base `f396d684`. Receipt: `ALGEBRA-K3-STAGE6.md` here.
+
+Workflow per boundary: write the recorded declarations, `lake.sh build <module>`, probe all outputs
+of the boundary (`#check` + `#print axioms` from an importing file), register the module in
+`Lib.lean` / `Center.lean` and its outputs in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`,
+append the receipt entry, commit (one boundary per commit).
+
+## Done
+
+- B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
+  section group, isotopy.
+
+## Next
+
+- B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean`.
+
+## Blocked / returns
+
+- none.

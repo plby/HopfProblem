@@ -13146,3 +13146,50 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.counterexample_eigenvalues
 #check @ProjectorExchange.orientationSign_reversePair
 #print axioms ProjectorExchange.orientationSign_reversePair
+
+/-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
+
+#check @MappingTorus.LatticeModel.Data
+#print axioms MappingTorus.LatticeModel.Data
+#check @MappingTorus.LatticeModel.Data.image
+#print axioms MappingTorus.LatticeModel.Data.image
+#check @MappingTorus.LatticeModel.Data.Coinvariants
+#print axioms MappingTorus.LatticeModel.Data.Coinvariants
+#check @MappingTorus.LatticeModel.Data.Fibre
+#print axioms MappingTorus.LatticeModel.Data.Fibre
+#check @MappingTorus.LatticeModel.Data.fibreMonodromy
+#print axioms MappingTorus.LatticeModel.Data.fibreMonodromy
+#check @MappingTorus.LatticeModel.Data.fibreMonodromy_mk
+#print axioms MappingTorus.LatticeModel.Data.fibreMonodromy_mk
+#check @MappingTorus.LatticeModel.Data.affine
+#print axioms MappingTorus.LatticeModel.Data.affine
+#check @MappingTorus.LatticeModel.Data.affine_apply
+#print axioms MappingTorus.LatticeModel.Data.affine_apply
+#check @MappingTorus.LatticeModel.Data.affine_symm_apply
+#print axioms MappingTorus.LatticeModel.Data.affine_symm_apply
+#check @MappingTorus.LatticeModel.Data.positiveSetoid
+#print axioms MappingTorus.LatticeModel.Data.positiveSetoid
+#check @MappingTorus.LatticeModel.Data.Total
+#print axioms MappingTorus.LatticeModel.Data.Total
+#check @MappingTorus.LatticeModel.Data.point
+#print axioms MappingTorus.LatticeModel.Data.point
+#check @MappingTorus.LatticeModel.Data.mk_positive
+#print axioms MappingTorus.LatticeModel.Data.mk_positive
+#check @MappingTorus.LatticeModel.Data.sectionGroup
+#print axioms MappingTorus.LatticeModel.Data.sectionGroup
+#check @MappingTorus.LatticeModel.Data.Section
+#print axioms MappingTorus.LatticeModel.Data.Section
+#check @MappingTorus.LatticeModel.Data.Isotopic
+#print axioms MappingTorus.LatticeModel.Data.Isotopic
+#check @MappingTorus.LatticeModel.Data.sectionGroup_carrier
+#print axioms MappingTorus.LatticeModel.Data.sectionGroup_carrier
+#check @MappingTorus.LatticeModel.Data.mk
+#print axioms MappingTorus.LatticeModel.Data.mk
+#check @MappingTorus.LatticeModel.Data.lattice
+#print axioms MappingTorus.LatticeModel.Data.lattice
+#check @MappingTorus.LatticeModel.Data.monodromy
+#print axioms MappingTorus.LatticeModel.Data.monodromy
+#check @MappingTorus.LatticeModel.Data.integral
+#print axioms MappingTorus.LatticeModel.Data.integral
+#check @MappingTorus.LatticeModel.Data.integral_apply
+#print axioms MappingTorus.LatticeModel.Data.integral_apply
