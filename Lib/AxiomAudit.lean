@@ -13294,3 +13294,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.smooth_recurrence
 #check @MappingTorus.LatticeModel.Data.defect_surjective_smooth
 #print axioms MappingTorus.LatticeModel.Data.defect_surjective_smooth
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B11) -/
+
+#check @MappingTorus.LatticeModel.Data.defect_isotopy
+#print axioms MappingTorus.LatticeModel.Data.defect_isotopy

@@ -339,8 +339,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B10 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `a2c84a84`
 - outputs (2): smooth_recurrence defect_surjective_smooth
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (2 names): 2 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: The cutoff is `Real.smoothTransition` rescaled (the ledger names `exists_contMDiffMap_zero_one_nhds_of_isClosed`; the elementary cutoff is used instead, no interface change). Private helpers: `cutoff₀` and its three properties.
+
+### B11 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (1): defect_isotopy
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (1 names): 1 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: Public helper: `ordConnected_spaces` (an order-connected nonempty set of reals is contractible and locally path-connected); private `lattice_constant`.

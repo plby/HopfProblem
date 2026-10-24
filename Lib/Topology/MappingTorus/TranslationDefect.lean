@@ -1136,6 +1136,50 @@ theorem defect_surjective_smooth (D : Data E) [DiscreteTopology D.lattice] (d : 
     change b (s + 1) - D.monodromy (b s) = d
     rw [hrec, add_sub_cancel_left])
 
+/-- An order-connected nonempty set of reals is contractible and locally path-connected. -/
+theorem ordConnected_spaces (J : Set ℝ) (hJ : J.OrdConnected) (hne : J.Nonempty) :
+    ContractibleSpace J ∧ LocallyPathConnectedSpace J :=
+  ⟨hJ.convex.contractibleSpace hne, hJ.convex.locallyPathConnectedSpace⟩
+
+/-- A lattice-valued continuous function on a connected space is constant. -/
+private theorem lattice_constant (D : Data E) [DiscreteTopology D.lattice] {X : Type*}
+    [TopologicalSpace X] [PreconnectedSpace X] (g : X → E) (hg : Continuous g)
+    (hmem : ∀ x, g x ∈ D.lattice) (x y : X) : g x = g y := by
+  let g' : X → D.lattice := fun x => ⟨g x, hmem x⟩
+  have := PreconnectedSpace.constant inferInstance (hg.subtype_mk hmem) (x := x) (y := y)
+  exact congrArg Subtype.val this
+
+/-- Isotopic translation sections have the same defect. -/
+theorem defect_isotopy (D : Data E) [DiscreteTopology D.lattice] (f g : D.Section)
+    (h : D.Isotopic f g) : D.defect f = D.defect g := by
+  obtain ⟨H, h0, h1, hcov⟩ := h
+  have hI := ordConnected_spaces (Set.Icc (0 : ℝ) 1) Set.ordConnected_Icc
+    ⟨0, by norm_num, by norm_num⟩
+  haveI : ContractibleSpace unitInterval := hI.1
+  haveI : LocallyPathConnectedSpace unitInterval := hI.2
+  obtain ⟨x, hx⟩ := D.lattice.mkQ_surjective (H (0, 0))
+  obtain ⟨B, ⟨-, hB⟩, -⟩ := D.lift_unique H (0, 0) x hx
+  have hmem : ∀ p : unitInterval × ℝ, B (p.1, p.2 + 1) - D.monodromy (B p) ∈ D.lattice := by
+    rintro ⟨t, s⟩
+    apply (Submodule.Quotient.eq D.lattice).mp
+    change D.lattice.mkQ (B (t, s + 1)) = D.lattice.mkQ (D.monodromy (B (t, s)))
+    rw [hB, hcov, ← hB]
+    rfl
+  have hcont : Continuous (fun p : unitInterval × ℝ => B (p.1, p.2 + 1) - D.monodromy (B p)) :=
+    (B.continuous.comp (continuous_fst.prodMk (continuous_snd.add continuous_const))).sub
+      (D.monodromy.continuous.comp B.continuous)
+  have hconst := D.lattice_constant _ hcont hmem
+  let d : D.lattice := ⟨_, hmem (0, 0)⟩
+  have hf := D.defect_lift f ⟨fun s => B (0, s), B.continuous.comp
+    (continuous_const.prodMk continuous_id)⟩ (fun s => by
+      change D.lattice.mkQ (B (0, s)) = f.1 s
+      rw [hB, h0]) d (fun s => hconst (0, s) (0, 0))
+  have hg := D.defect_lift g ⟨fun s => B (1, s), B.continuous.comp
+    (continuous_const.prodMk continuous_id)⟩ (fun s => by
+      change D.lattice.mkQ (B (1, s)) = g.1 s
+      rw [hB, h1]) d (fun s => hconst (1, s) (0, 0))
+  rw [hf, hg]
+
 end Data
 
 end MappingTorus.LatticeModel
