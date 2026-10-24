@@ -422,7 +422,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B21 — `Lib.Topology.MappingTorus.AffineUntwisting`
 
-- commit: (this commit)
+- commit: `d4c63ee7`
 - outputs (1): smooth_untwist
 - focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B22 — `Lib.Topology.MappingTorus.TranslationCollar`
+
+- commit: (this commit)
+- outputs (6): cutoff cutoff_mk cutoff_joint collar_converse cutoff_smooth cutoff_boundary
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationCollar` → `Build completed successfully (8821 jobs).`
+- axioms (6 names): 6 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `scaledSection` (+`_apply`, `_neg`).

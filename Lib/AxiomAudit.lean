@@ -13425,3 +13425,18 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.smooth_untwist
 #print axioms MappingTorus.LatticeModel.Data.smooth_untwist
+
+/-! ## `Lib.Topology.MappingTorus.TranslationCollar` (B22) -/
+
+#check @MappingTorus.LatticeModel.Data.cutoff
+#print axioms MappingTorus.LatticeModel.Data.cutoff
+#check @MappingTorus.LatticeModel.Data.cutoff_mk
+#print axioms MappingTorus.LatticeModel.Data.cutoff_mk
+#check @MappingTorus.LatticeModel.Data.cutoff_joint
+#print axioms MappingTorus.LatticeModel.Data.cutoff_joint
+#check @MappingTorus.LatticeModel.Data.collar_converse
+#print axioms MappingTorus.LatticeModel.Data.collar_converse
+#check @MappingTorus.LatticeModel.Data.cutoff_smooth
+#print axioms MappingTorus.LatticeModel.Data.cutoff_smooth
+#check @MappingTorus.LatticeModel.Data.cutoff_boundary
+#print axioms MappingTorus.LatticeModel.Data.cutoff_boundary
