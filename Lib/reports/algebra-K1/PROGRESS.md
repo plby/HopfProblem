@@ -30,8 +30,8 @@ Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABL
 2. H2 `open CategoryTheory Topology` → `open CategoryTheory` (Quotients.lean) — done (`Topology` scope unused)
 3. H4 + M8 linter residue and template context noise — done (no-op `change`, unreachable `ring`, `simpa`, binder `b` of `topMul_ιMulti_two`, unused simp args, `letI`/`haveI`, `ext x`; one header block per file; remaining warnings are the recorded unused hypotheses only)
 4. M1 `extract_congr` → Lib/Algebra/MarkedLatticeExtensions/Basic.lean — done (now `MarkedLatticeExtension.extract_congr`)
-5. M6 wrong-file helpers moved to their natural files — pending
-6. M7 proof-only helpers of Classification.lean made `private` — pending
+5. M6 wrong-file helpers moved to their natural files — done (89f1a723, b935ca44, ea825df8, 976aa60a, c918eaf4; `ofFn_*`, `homeomorphToPerm` stay, `raw_mark_counterexample` is a recorded output)
+6. M7 proof-only helpers of Classification.lean made `private` — done (8bf533f9; 30 private, the rest listed in the receipt)
 7. H3 four dead `rfl` lemmas → `Unused/` (or kept if recorded) — pending
 8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — pending
 9. M2 + M9 docstrings (`nativeKernelAction`, ExteriorForm pullback remark) — pending
