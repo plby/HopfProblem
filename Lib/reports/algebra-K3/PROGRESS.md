@@ -14,10 +14,11 @@ append the receipt entry, commit (one boundary per commit).
 - B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
   section group, isotopy.
 - B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean` — lattice covering, smooth torus, disjoint balls.
+- B03 (N03) same file — Hausdorff, second countable, compact torus; parallelepiped representatives.
 
 ## Next
 
-- B03 (N03) same file — separation, countability, compactness.
+- B04 (N04) `Lib/Topology/MappingTorus/LatticeModelManifold.lean`.
 
 ## Blocked / returns
 

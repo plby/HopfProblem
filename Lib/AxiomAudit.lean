@@ -13202,3 +13202,12 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.lattice_smooth
 #check @MappingTorus.LatticeModel.Data.lattice_disjoint_balls
 #print axioms MappingTorus.LatticeModel.Data.lattice_disjoint_balls
+
+/-! ## `Lib.Topology.Covering.LatticeLifting` (B03) -/
+
+#check @MappingTorus.LatticeModel.Data.fibre_topology
+#print axioms MappingTorus.LatticeModel.Data.fibre_topology
+#check @MappingTorus.LatticeModel.Data.compact_fundamental_domain
+#print axioms MappingTorus.LatticeModel.Data.compact_fundamental_domain
+#check @MappingTorus.LatticeModel.Data.parallelepiped_surjective
+#print axioms MappingTorus.LatticeModel.Data.parallelepiped_surjective

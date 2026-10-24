@@ -279,8 +279,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B02 — `Lib.Topology.Covering.LatticeLifting`
 
-- commit: (this commit)
+- commit: `e412975a`
 - outputs (3): lattice_covering lattice_smooth lattice_disjoint_balls
 - focused check: `lake.sh build Lib.Topology.Covering.LatticeLifting` → `Build completed successfully (8735 jobs).`
 - axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: private helpers: real versions of the discrete-quotient smoothness lemmas of `Lib/Topology/Covering/Quotient.lean` (which are stated over ℂ).
+
+### B03 — `Lib.Topology.Covering.LatticeLifting`
+
+- commit: (this commit)
+- outputs (3): fibre_topology compact_fundamental_domain parallelepiped_surjective
+- focused check: `lake.sh build Lib.Topology.Covering.LatticeLifting` → `Build completed successfully (8735 jobs).`
+- axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0

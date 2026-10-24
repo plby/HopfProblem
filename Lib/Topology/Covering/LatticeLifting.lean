@@ -161,6 +161,43 @@ theorem lattice_disjoint_balls (D : Data E) [DiscreteTopology D.lattice] :
   have h0 : l - m = 0 := hball hdist
   exact sub_eq_zero.mp h0
 
+/-- The parallelepiped of a basis spanning the lattice is compact and maps onto the torus. -/
+theorem parallelepiped_surjective (D : Data E) {ι : Type v} [Fintype ι]
+    (b : Module.Basis ι ℝ E) (hb : Submodule.span ℤ (Set.range b) = D.lattice) :
+    IsCompact (parallelepiped b) ∧ D.lattice.mkQ '' parallelepiped b = Set.univ := by
+  refine ⟨by simpa using b.parallelepiped.isCompact, ?_⟩
+  refine Set.eq_univ_of_forall fun y => ?_
+  obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective y
+  refine ⟨ZSpan.fract b x, ZSpan.fundamentalDomain_subset_parallelepiped b
+    (ZSpan.fract_mem_fundamentalDomain b x), ?_⟩
+  apply (Submodule.Quotient.eq D.lattice).mpr
+  rw [ZSpan.fract_apply, sub_sub_cancel_left, ← hb]
+  exact Submodule.neg_mem _ (ZSpan.floor b x).2
+
+/-- A full lattice has a compact set of representatives. -/
+theorem compact_fundamental_domain (D : Data E) [FiniteDimensional ℝ E]
+    [DiscreteTopology D.lattice] [IsZLattice ℝ D.lattice] :
+    ∃ K : Set E, IsCompact K ∧ D.lattice.mkQ '' K = Set.univ := by
+  let b := (Module.Free.chooseBasis ℤ D.lattice).ofZLatticeBasis ℝ D.lattice
+  exact ⟨_, D.parallelepiped_surjective b
+    ((Module.Free.chooseBasis ℤ D.lattice).ofZLatticeBasis_span ℝ)⟩
+
+/-- The torus of a full lattice is Hausdorff, second countable and compact. -/
+theorem fibre_topology (D : Data E) [FiniteDimensional ℝ E]
+    [DiscreteTopology D.lattice] [IsZLattice ℝ D.lattice] :
+    T2Space D.Fibre ∧ SecondCountableTopology D.Fibre ∧ CompactSpace D.Fibre := by
+  have hclosed : IsClosed (D.lattice : Set E) :=
+    @AddSubgroup.isClosed_of_discrete _ _ _ _ _ D.lattice.toAddSubgroup
+      (inferInstanceAs (DiscreteTopology D.lattice))
+  refine ⟨?_, ?_, ?_⟩
+  · have : IsClosed (D.lattice.toAddSubgroup : Set E) := hclosed
+    exact inferInstanceAs (T2Space (E ⧸ D.lattice.toAddSubgroup))
+  · exact inferInstanceAs (SecondCountableTopology (E ⧸ D.lattice.toAddSubgroup))
+  · obtain ⟨K, hK, hKu⟩ := D.compact_fundamental_domain
+    refine ⟨?_⟩
+    rw [← hKu]
+    exact hK.image D.lattice.continuous_mkQ
+
 end Data
 
 end MappingTorus.LatticeModel
