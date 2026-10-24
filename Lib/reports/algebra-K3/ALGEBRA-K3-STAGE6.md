@@ -302,7 +302,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B05 — `Lib.Topology.Covering.LatticeLifting`
 
-- commit: (this commit)
+- commit: `98ea5de0`
 - outputs (3): lift_unique lifts_differ lift_smooth
 - focused check: `lake.sh build Lib.Topology.Covering.LatticeLifting` → `Build completed successfully (8735 jobs).`
 - axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0
+
+### B06 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (7): translation translation_mk translation_laws translation_descent_iff translation_joint translation_smooth translation_unique
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (7 names): 7 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: Public helpers: `affine_add`, `affine_zpow_add`, `section_zpow`, `point_injective`, `translate_respects`, `translateMap` (+`_point`), `isOpenQuotientMap_point`, `exists_smooth_local_lift`, `contMDiff_of_comp_projection`, `isOpenEmbedding_point_Ioo`. Imports added to the existing file: `Lib.Topology.Covering.LatticeLifting`, `Lib.Topology.MappingTorus.LatticeModelManifold`, `Lib.Topology.MappingTorus.AffineQuotient` (ledger `imports.production`).

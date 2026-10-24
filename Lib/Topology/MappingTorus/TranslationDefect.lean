@@ -4,8 +4,18 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Topology.MappingTorus.Basic
+import Lib.Topology.Covering.LatticeLifting
+import Lib.Topology.MappingTorus.LatticeModelManifold
+import Lib.Topology.MappingTorus.AffineQuotient
 
-/-! # Integral defects of translations of affine mapping tori -/
+/-! # Integral defects of translations of affine mapping tori
+
+The first part treats an affine mapping torus of a full lattice in coordinates.  The second part,
+in the namespace `MappingTorus.LatticeModel.Data`, treats the affine mapping torus `A_{M,c}` of a
+lattice datum: a continuous `f : ℝ → E / Λ` with `f (s + 1) = M f s` defines the fibrewise
+translation `[x, s] ↦ [x + f s, s]`, jointly continuous and smooth in parameters, and every
+homeomorphism acting at each time by a translation of the fibre arises in this way, uniquely.
+-/
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -604,4 +614,335 @@ theorem translation_family_isotopy (d : V) (a b : ℝ) (hab : a < b)
 
 end
 end ComplexGeometry
+end
+
+noncomputable section
+
+universe u v w
+
+open Set Function Topology
+open scoped ContDiff Manifold BigOperators
+
+namespace MappingTorus.LatticeModel
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+namespace Data
+
+/-! ### Translation sections -/
+
+/-- The affine torus map is affine over the torus monodromy. -/
+theorem affine_add (D : Data E) (c : E) (x v : D.Fibre) :
+    D.affine c (x + v) = D.affine c x + D.fibreMonodromy v := by
+  rw [affine_apply, affine_apply, map_add]
+  abel
+
+/-- Integer powers of the affine torus map are affine over powers of the torus monodromy. -/
+theorem affine_zpow_add (D : Data E) (c : E) (n : ℤ) (x v : D.Fibre) :
+    (D.affine c ^ n) (x + v) = (D.affine c ^ n) x + (D.fibreMonodromy.toHomeomorph ^ n) v := by
+  induction n using Int.induction_on generalizing x v with
+  | zero => simp
+  | succ n ih =>
+    rw [zpow_add_one, zpow_add_one, Homeomorph.mul_apply, Homeomorph.mul_apply,
+      Homeomorph.mul_apply, affine_add, ih]
+    rfl
+  | pred n ih =>
+    rw [zpow_sub_one, zpow_sub_one, Homeomorph.mul_apply, Homeomorph.mul_apply,
+      Homeomorph.mul_apply]
+    have h1 : ∀ y, (D.affine c)⁻¹ y = (D.affine c).symm y := fun _ => rfl
+    have h2 : ∀ y, (D.fibreMonodromy.toHomeomorph)⁻¹ y = D.fibreMonodromy.symm y := fun _ => rfl
+    rw [h1, h1, h2, affine_symm_apply, affine_symm_apply, add_sub_right_comm, map_add]
+    exact ih _ _
+
+/-- A translation section satisfies `f (s + n) = M^n f s` for every integer `n`. -/
+theorem section_zpow (D : Data E) (f : C(ℝ, D.Fibre))
+    (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) (s : ℝ) (n : ℤ) :
+    f (s + n) = (D.fibreMonodromy.toHomeomorph ^ n) (f s) := by
+  induction n using Int.induction_on generalizing s with
+  | zero => simp
+  | succ n ih =>
+    have h1 : s + (((n : ℤ) + 1 : ℤ) : ℝ) = (s + 1) + ((n : ℤ) : ℝ) := by push_cast; ring
+    rw [h1, ih, hf, zpow_add_one, Homeomorph.mul_apply]
+    rfl
+  | pred n ih =>
+    have h1 : s + (((-n : ℤ) - 1 : ℤ) : ℝ) = (s - 1) + ((-n : ℤ) : ℝ) := by push_cast; ring
+    have h2 : f s = D.fibreMonodromy (f (s - 1)) := by
+      rw [← hf, sub_add_cancel]
+    rw [h1, ih, zpow_sub_one, Homeomorph.mul_apply, h2]
+    congr 1
+    exact (D.fibreMonodromy.symm_apply_apply _).symm
+
+/-- Two points of the mapping torus at the same time agree exactly when their fibre coordinates
+agree. -/
+theorem point_injective (D : Data E) (c : E) {x y : D.Fibre} {s : ℝ}
+    (h : D.point c x s = D.point c y s) : x = y := by
+  obtain ⟨n, hn, rfl⟩ := (D.point_eq_point_iff c x y s s).mp h
+  have : (n : ℝ) = 0 := by linarith
+  rw [Int.cast_eq_zero.mp this, zpow_zero]
+  rfl
+
+/-- Translation by a section is compatible with the identifications of the mapping torus. -/
+theorem translate_respects (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
+    (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) {x y : D.Fibre} {s t : ℝ}
+    (h : D.point c x s = D.point c y t) : D.point c (x + f s) s = D.point c (y + f t) t := by
+  obtain ⟨n, rfl, rfl⟩ := (D.point_eq_point_iff c x y s t).mp h
+  apply (D.point_eq_point_iff c _ _ _ _).mpr ⟨n, rfl, ?_⟩
+  rw [affine_zpow_add, D.section_zpow f hf]
+
+/-- The fibrewise translation by a continuous section, on the mapping torus. -/
+def translateMap (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
+    (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) : C(D.Total c, D.Total c) where
+  toFun := Quotient.lift (fun p : D.Fibre × ℝ => D.point c (p.1 + f p.2) p.2)
+    (fun a b h => D.translate_respects c f hf (Quotient.sound h))
+  continuous_toFun :=
+    ((D.continuous_point c).comp ((continuous_fst.add (f.continuous.comp continuous_snd)).prodMk
+      continuous_snd)).quotient_lift _
+
+theorem translateMap_point (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
+    (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) (x : D.Fibre) (s : ℝ) :
+    D.translateMap c f hf (D.point c x s) = D.point c (x + f s) s :=
+  rfl
+
+/-- The fibrewise translation `[x, s] ↦ [x + f s, s]` of the mapping torus by a translation
+section. -/
+def translation (D : Data E) (c : E) (f : D.Section) : D.Total c ≃ₜ D.Total c where
+  toFun := D.translateMap c f.1 f.2
+  invFun := D.translateMap c (-f).1 (-f).2
+  left_inv z := by
+    obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+    change D.point c (x + f.1 s + (-f).1 s) s = D.point c x s
+    simp only [AddSubgroup.coe_neg, ContinuousMap.neg_apply, add_neg_cancel_right]
+  right_inv z := by
+    obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+    change D.point c (x + (-f).1 s + f.1 s) s = D.point c x s
+    simp only [AddSubgroup.coe_neg, ContinuousMap.neg_apply, neg_add_cancel_right]
+  continuous_toFun := (D.translateMap c f.1 f.2).continuous
+  continuous_invFun := (D.translateMap c (-f).1 (-f).2).continuous
+
+/-- The translation on representatives. -/
+theorem translation_mk (D : Data E) (c : E) (f : D.Section) (x : D.Fibre) (s : ℝ) :
+    D.translation c f (D.point c x s) = D.point c (x + f.1 s) s :=
+  rfl
+
+/-- Translations invert by negation and compose by addition. -/
+theorem translation_laws (D : Data E) (c : E) (f g : D.Section) :
+    (D.translation c f).symm = D.translation c (-f) ∧
+      D.translation c (f + g) = (D.translation c g).trans (D.translation c f) := by
+  refine ⟨Homeomorph.ext fun _ => rfl, ?_⟩
+  ext z
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [Homeomorph.trans_apply, translation_mk, translation_mk, translation_mk]
+  congr 1
+  simp only [AddSubgroup.coe_add, ContinuousMap.add_apply]
+  abel
+
+/-- A continuous `f : ℝ → E / Λ` defines a homeomorphism `[x, s] ↦ [x + f s, s]` exactly when
+`f (s + 1) = M f s`. -/
+theorem translation_descent_iff (D : Data E) (c : E) (f : C(ℝ, D.Fibre)) :
+    (∃ h : D.Total c ≃ₜ D.Total c, ∀ x s, h (D.point c x s) = D.point c (x + f s) s) ↔
+      ∀ s, f (s + 1) = D.fibreMonodromy (f s) := by
+  constructor
+  · rintro ⟨h, hh⟩ s
+    have h1 := hh (D.affine c 0) (s + 1)
+    rw [D.mk_positive c 0 s, hh, ← D.mk_positive c (0 + f s) s, affine_add] at h1
+    have h2 := D.point_injective c h1
+    exact (add_left_cancel h2).symm
+  · intro hf
+    exact ⟨D.translation c ⟨f, hf⟩, fun x s => rfl⟩
+
+/-- The projection `(E / Λ) × ℝ → A_{M,c}` is an open quotient map. -/
+theorem isOpenQuotientMap_point (D : Data E) (c : E) :
+    IsOpenQuotientMap (fun p : D.Fibre × ℝ => D.point c p.1 p.2) :=
+  ⟨fun z => by
+    obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+    exact ⟨(x, s), rfl⟩, D.continuous_point c, D.isOpenMap_point c⟩
+
+/-- Translations depending continuously on a parameter are jointly continuous, as are their
+inverses. -/
+theorem translation_joint (D : Data E) (c : E) {P : Type v} [TopologicalSpace P]
+    (f : P → D.Section) (hf : Continuous (fun z : P × ℝ => (f z.1).1 z.2)) :
+    Continuous (fun z : P × D.Total c => D.translation c (f z.1) z.2) ∧
+      Continuous (fun z : P × D.Total c => (D.translation c (f z.1)).symm z.2) := by
+  have hq := (IsOpenQuotientMap.id (X := P)).prodMap (D.isOpenQuotientMap_point c)
+  constructor
+  · apply hq.isQuotientMap.continuous_iff.mpr
+    change Continuous (fun z : P × (D.Fibre × ℝ) => D.point c (z.2.1 + (f z.1).1 z.2.2) z.2.2)
+    exact (D.continuous_point c).comp ((continuous_snd.fst.add
+      (hf.comp (continuous_fst.prodMk continuous_snd.snd))).prodMk continuous_snd.snd)
+  · apply hq.isQuotientMap.continuous_iff.mpr
+    change Continuous (fun z : P × (D.Fibre × ℝ) => D.point c (z.2.1 + -((f z.1).1 z.2.2)) z.2.2)
+    exact (D.continuous_point c).comp ((continuous_snd.fst.add
+      (hf.comp (continuous_fst.prodMk continuous_snd.snd)).neg).prodMk continuous_snd.snd)
+
+/-- A smooth map into the torus has smooth local lifts to `E`. -/
+theorem exists_smooth_local_lift (D : Data E) [DiscreteTopology D.lattice]
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type w} [TopologicalSpace H] {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    (I : ModelWithCorners ℝ F H) {f : M → D.Fibre} {y : M}
+    (hf : ContMDiffAt I (𝓘(ℝ, E)) ∞ f y) :
+    ∃ g : M → E, ContMDiffAt I (𝓘(ℝ, E)) ∞ g y ∧ ∀ᶠ y' in 𝓝 y, D.lattice.mkQ (g y') = f y' := by
+  obtain ⟨x₀, hx₀⟩ := D.lattice.mkQ_surjective (f y)
+  have hloc := (D.lattice_smooth).2.2 x₀
+  set L := hloc.localInverse
+  have hsrc : f y ∈ L.source := by
+    rw [← hx₀]
+    exact hloc.localInverse_mem_source
+  refine ⟨L ∘ f, ?_, ?_⟩
+  · have hL : ContMDiffAt (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ L (f y) := by
+      rw [← hx₀]
+      exact hloc.localInverse_contMDiffAt
+    exact hL.comp y hf
+  · filter_upwards [hf.continuousAt (L.open_source.mem_nhds hsrc)] with y' hy'
+    exact hloc.localInverse_right_inv hy'
+
+/-- A map out of `P × A_{M,c}` is smooth when its composition with the covering projection is. -/
+theorem contMDiff_of_comp_projection (D : Data E) (c : E) [DiscreteTopology D.lattice]
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type w} [TopologicalSpace H] {P : Type*} [TopologicalSpace P] [ChartedSpace H P]
+    (I : ModelWithCorners ℝ F H) {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+    {H' : Type*} [TopologicalSpace H'] {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    (J : ModelWithCorners ℝ F' H') (g : P × D.Total c → N)
+    (hg : ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) J ∞
+      (fun z : P × (E × ℝ) => g (z.1, D.point c (D.lattice.mkQ z.2.1) z.2.2))) :
+    ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) J ∞ g := by
+  rintro ⟨z, w⟩
+  obtain ⟨p₀, rfl⟩ := D.total_projection_surjective c w
+  have hloc := (D.total_smooth c).2 p₀
+  set L := hloc.localInverse
+  have hL : ContMDiffAt (I.prod (𝓘(ℝ, E × ℝ))) (I.prod (𝓘(ℝ, E × ℝ))) ∞
+      (fun q : P × D.Total c => (q.1, L q.2))
+      (z, D.point c (D.lattice.mkQ p₀.1) p₀.2) :=
+    contMDiffAt_fst.prodMk (ContMDiffAt.comp (f := fun q : P × D.Total c => q.2)
+      (z, D.point c (D.lattice.mkQ p₀.1) p₀.2) hloc.localInverse_contMDiffAt contMDiffAt_snd)
+  have hcomp := (hg (z, L (D.point c (D.lattice.mkQ p₀.1) p₀.2))).comp
+    (z, D.point c (D.lattice.mkQ p₀.1) p₀.2) hL
+  apply hcomp.congr_of_eventuallyEq
+  have hopen : IsOpen (Prod.snd ⁻¹' L.source : Set (P × D.Total c)) :=
+    L.open_source.preimage continuous_snd
+  filter_upwards [hopen.mem_nhds (show (z, _) ∈ Prod.snd ⁻¹' L.source from
+    hloc.localInverse_mem_source)] with q hq
+  exact congrArg (fun w => g (q.1, w)) (hloc.localInverse_right_inv hq).symm
+
+/-- Translations by families with smooth local lifts are smooth. -/
+private theorem translation_smooth_aux (D : Data E) [DiscreteTopology D.lattice] (c : E)
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type w} [TopologicalSpace H] {P : Type*} [TopologicalSpace P] [ChartedSpace H P]
+    (I : ModelWithCorners ℝ F H) (f : P → D.Section)
+    (hlift : ∀ q₀ : P × ℝ, ∃ G : P × ℝ → E,
+      ContMDiffAt (I.prod (𝓘(ℝ, ℝ))) (𝓘(ℝ, E)) ∞ G q₀ ∧
+        ∀ᶠ q in 𝓝 q₀, D.lattice.mkQ (G q) = (f q.1).1 q.2) :
+    ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) (𝓘(ℝ, E × ℝ)) ∞
+      (fun z : P × D.Total c => D.translation c (f z.1) z.2) := by
+  apply D.contMDiff_of_comp_projection c I
+  rintro ⟨z, x, s⟩
+  obtain ⟨G, hG, hGe⟩ := hlift (z, s)
+  have hσ : ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) (I.prod (𝓘(ℝ, ℝ))) ∞
+      (fun q : P × (E × ℝ) => (q.1, q.2.2)) :=
+    contMDiff_fst.prodMk ((contDiff_snd.contMDiff).comp contMDiff_snd)
+  have hinner : ContMDiffAt (I.prod (𝓘(ℝ, E × ℝ))) (𝓘(ℝ, E × ℝ)) ∞
+      (fun q : P × (E × ℝ) => (q.2.1 + G (q.1, q.2.2), q.2.2)) (z, x, s) :=
+    ((((contDiff_fst.contMDiff).comp contMDiff_snd).contMDiffAt).add
+      (hG.comp (z, x, s) (hσ (z, x, s)))).prodMk_space
+      (((contDiff_snd.contMDiff).comp contMDiff_snd).contMDiffAt)
+  have hproj : ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞
+      (fun p : E × ℝ => D.point c (D.lattice.mkQ p.1) p.2) := (D.total_smooth c).2.contMDiff
+  apply ((hproj _).comp _ hinner).congr_of_eventuallyEq
+  filter_upwards [hσ.continuous.continuousAt.eventually hGe] with q hq
+  change D.point c (D.lattice.mkQ q.2.1 + (f q.1).1 q.2.2) q.2.2 =
+    D.point c (D.lattice.mkQ (q.2.1 + G (q.1, q.2.2))) q.2.2
+  rw [map_add, hq]
+
+/-- Translations depending smoothly on a parameter are jointly smooth, as are their inverses. -/
+theorem translation_smooth (D : Data E) [DiscreteTopology D.lattice] (c : E)
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type w} [TopologicalSpace H] {P : Type*} [TopologicalSpace P] [ChartedSpace H P]
+    (I : ModelWithCorners ℝ F H) (f : P → D.Section)
+    (hf : ContMDiff (I.prod (𝓘(ℝ, ℝ))) (𝓘(ℝ, E)) ∞ (fun z : P × ℝ => (f z.1).1 z.2)) :
+    ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) (𝓘(ℝ, E × ℝ)) ∞
+      (fun z : P × D.Total c => D.translation c (f z.1) z.2) ∧
+    ContMDiff (I.prod (𝓘(ℝ, E × ℝ))) (𝓘(ℝ, E × ℝ)) ∞
+      (fun z : P × D.Total c => (D.translation c (f z.1)).symm z.2) := by
+  have hlift : ∀ q₀ : P × ℝ, ∃ G : P × ℝ → E,
+      ContMDiffAt (I.prod (𝓘(ℝ, ℝ))) (𝓘(ℝ, E)) ∞ G q₀ ∧
+        ∀ᶠ q in 𝓝 q₀, D.lattice.mkQ (G q) = (f q.1).1 q.2 :=
+    fun q₀ => D.exists_smooth_local_lift (I.prod (𝓘(ℝ, ℝ))) (hf q₀)
+  refine ⟨D.translation_smooth_aux c I f hlift, ?_⟩
+  have h : (fun z : P × D.Total c => (D.translation c (f z.1)).symm z.2) =
+      fun z : P × D.Total c => D.translation c (-f z.1) z.2 := by
+    funext z
+    rw [(D.translation_laws c (f z.1) 0).1]
+  rw [h]
+  apply D.translation_smooth_aux c I (fun z => -f z)
+  intro q₀
+  obtain ⟨G, hG, hGe⟩ := hlift q₀
+  refine ⟨fun q => -G q, hG.neg, ?_⟩
+  filter_upwards [hGe] with q hq
+  rw [map_neg, hq]
+  rfl
+
+/-- Over a time interval of length one the mapping torus is a product. -/
+theorem isOpenEmbedding_point_Ioo (D : Data E) (c : E) (s₀ : ℝ) :
+    IsOpenEmbedding (fun p : D.Fibre × Set.Ioo (s₀ - 1 / 2) (s₀ + 1 / 2) =>
+      D.point c p.1 (p.2 : ℝ)) := by
+  apply IsOpenEmbedding.of_continuous_injective_isOpenMap
+  · exact (D.continuous_point c).comp (continuous_fst.prodMk (continuous_subtype_val.comp
+      continuous_snd))
+  · rintro ⟨x, s, hs⟩ ⟨y, t, ht⟩ h
+    obtain ⟨n, hn, rfl⟩ := (D.point_eq_point_iff c x y s t).mp h
+    have h1 : n < 1 := by exact_mod_cast (show (n : ℝ) < 1 by linarith [hs.1, hs.2, ht.1, ht.2])
+    have h2 : -1 < n := by exact_mod_cast (show (-1 : ℝ) < n by linarith [hs.1, hs.2, ht.1, ht.2])
+    have hn0 : n = 0 := by omega
+    subst hn0
+    simp only [Int.cast_zero, add_zero] at hn
+    subst hn
+    rfl
+  · exact (D.isOpenMap_point c).comp (IsOpenMap.id.prodMap isOpen_Ioo.isOpenMap_subtype_val)
+
+/-- A homeomorphism acting at every time by a translation of the fibre is the translation by a
+unique section. -/
+theorem translation_unique (D : Data E) (c : E) (h : D.Total c ≃ₜ D.Total c)
+    (ht : ∀ s : ℝ, ∃ v : D.Fibre, ∀ x, h (D.point c x s) = D.point c (x + v) s) :
+    ∃! f : D.Section, h = D.translation c f := by
+  choose v hv using ht
+  have hv0 : ∀ s, h (D.point c 0 s) = D.point c (v s) s := fun s => by rw [hv, zero_add]
+  have hcont : Continuous v := by
+    rw [continuous_iff_continuousAt]
+    intro s₀
+    set J := Set.Ioo (s₀ - 1 / 2) (s₀ + 1 / 2)
+    have hJ : s₀ ∈ J := ⟨by linarith, by linarith⟩
+    have hk : Continuous (fun t : J => (v t, t)) := by
+      apply (D.isOpenEmbedding_point_Ioo c s₀).isInducing.continuous_iff.mpr
+      change Continuous (fun t : J => D.point c (v t) (t : ℝ))
+      simp_rw [← hv0]
+      exact h.continuous.comp ((D.continuous_point c).comp
+        (continuous_const.prodMk continuous_subtype_val))
+    have hon : ContinuousOn v J := continuousOn_iff_continuous_restrict.mpr
+      (continuous_fst.comp hk)
+    exact hon.continuousAt (isOpen_Ioo.mem_nhds hJ)
+  have hsec : ∀ s, v (s + 1) = D.fibreMonodromy (v s) := by
+    intro s
+    have h1 := hv (s + 1) (D.affine c 0)
+    rw [D.mk_positive c 0 s, hv0, ← D.mk_positive c (v s) s] at h1
+    have h2 := D.point_injective c h1
+    rw [affine_apply, affine_apply, map_zero, zero_add] at h2
+    rw [add_comm] at h2
+    exact (add_left_cancel h2).symm
+  let f : D.Section := ⟨⟨v, hcont⟩, hsec⟩
+  have hf : h = D.translation c f := by
+    ext z
+    obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+    rw [hv]
+    rfl
+  refine ⟨f, hf, fun g hg => ?_⟩
+  apply Subtype.ext
+  apply ContinuousMap.ext
+  intro s
+  have h1 := hv0 s
+  rw [hg, translation_mk, zero_add] at h1
+  exact D.point_injective c h1
+
+end Data
+
+end MappingTorus.LatticeModel
+
 end

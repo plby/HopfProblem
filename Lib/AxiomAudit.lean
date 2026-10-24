@@ -13245,3 +13245,20 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.lifts_differ
 #check @MappingTorus.LatticeModel.Data.lift_smooth
 #print axioms MappingTorus.LatticeModel.Data.lift_smooth
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B06) -/
+
+#check @MappingTorus.LatticeModel.Data.translation
+#print axioms MappingTorus.LatticeModel.Data.translation
+#check @MappingTorus.LatticeModel.Data.translation_mk
+#print axioms MappingTorus.LatticeModel.Data.translation_mk
+#check @MappingTorus.LatticeModel.Data.translation_laws
+#print axioms MappingTorus.LatticeModel.Data.translation_laws
+#check @MappingTorus.LatticeModel.Data.translation_descent_iff
+#print axioms MappingTorus.LatticeModel.Data.translation_descent_iff
+#check @MappingTorus.LatticeModel.Data.translation_joint
+#print axioms MappingTorus.LatticeModel.Data.translation_joint
+#check @MappingTorus.LatticeModel.Data.translation_smooth
+#print axioms MappingTorus.LatticeModel.Data.translation_smooth
+#check @MappingTorus.LatticeModel.Data.translation_unique
+#print axioms MappingTorus.LatticeModel.Data.translation_unique
