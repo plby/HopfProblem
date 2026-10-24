@@ -355,8 +355,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B12 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `35afc99f`
 - outputs (5): SmoothIsotopic isotopic_iff smoothIsotopic_iff isotopyClassEquiv isotopyClassEquiv_mk
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (5 names): 5 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: Public helpers: `exists_adjust`, `interpolate_covariant`.
+
+### B13 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (7): interval_joint_lift familySection familySection_apply interval_joint_zero interval_joint_isotopy interval_smooth_lift interval_joint_smooth_isotopy
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (7 names): 7 axioms: [propext, Classical.choice, Quot.sound]

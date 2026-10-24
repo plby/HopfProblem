@@ -24,10 +24,11 @@ append the receipt entry, commit (one boundary per commit).
 - B10 (N10) same file — smooth affine recurrence for arbitrary M; every integral class has a smooth representative.
 - B11 (N11) same file — isotopy invariance of the defect.
 - B12 (N12) same file — isotopy classes ≅ Λ/(I−M)Λ, continuous and smooth.
+- B13 (N13) same file — joint lifts, classes and (smooth) isotopies of families over an interval of radii.
 
 ## Next
 
-- B13 (N13) same file — radius-dependent families.
+- B14 (N14) same file — affine naturality, characters, integral scope.
 
 ## Blocked / returns
 

@@ -1302,6 +1302,220 @@ theorem isotopyClassEquiv_mk (D : Data E) [DiscreteTopology D.lattice] (f : D.Se
     D.isotopyClassEquiv (QuotientAddGroup.mk f) = D.defect f :=
   rfl
 
+/-! ### Families over an interval of radii -/
+
+/-- A continuous family of translation sections over an interval lifts jointly, with one
+lattice defect for all parameters. -/
+theorem interval_joint_lift (D : Data E) [DiscreteTopology D.lattice]
+    (J : Set ℝ) (hJ : OrdConnected J) (hne : J.Nonempty)
+    (f : C(ℝ × J, D.Fibre))
+    (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r))) :
+    ∃ b : C(ℝ × J, E), (∀ s r, D.lattice.mkQ (b (s, r)) = f (s, r)) ∧
+      ∃ d : D.lattice, ∀ s r, b (s + 1, r) - D.monodromy (b (s, r)) = d := by
+  obtain ⟨hc, hl⟩ := ordConnected_spaces J hJ hne
+  haveI := hc
+  haveI := hl
+  let r₀ : J := ⟨hne.some, hne.some_mem⟩
+  obtain ⟨x, hx⟩ := D.lattice.mkQ_surjective (f (0, r₀))
+  obtain ⟨b, ⟨-, hb⟩, -⟩ := D.lift_unique f (0, r₀) x hx
+  have hmem : ∀ p : ℝ × J, b (p.1 + 1, p.2) - D.monodromy (b p) ∈ D.lattice := by
+    rintro ⟨s, r⟩
+    apply (Submodule.Quotient.eq D.lattice).mp
+    change D.lattice.mkQ (b (s + 1, r)) = D.lattice.mkQ (D.monodromy (b (s, r)))
+    rw [hb, hf, ← hb]
+    rfl
+  have hcont : Continuous (fun p : ℝ × J => b (p.1 + 1, p.2) - D.monodromy (b p)) :=
+    (b.continuous.comp ((continuous_fst.add continuous_const).prodMk continuous_snd)).sub
+      (D.monodromy.continuous.comp b.continuous)
+  exact ⟨b, fun s r => hb (s, r), ⟨_, hmem (0, r₀)⟩,
+    fun s r => D.lattice_constant _ hcont hmem (s, r) (0, r₀)⟩
+
+/-- The translation section of a family at one parameter. -/
+def familySection (D : Data E) {J : Type v} [TopologicalSpace J]
+    (f : C(ℝ × J, D.Fibre)) (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r)))
+    (r : J) : D.Section :=
+  ⟨⟨fun s => f (s, r), f.continuous.comp (continuous_id.prodMk continuous_const)⟩, fun s => hf s r⟩
+
+theorem familySection_apply (D : Data E) {J : Type v} [TopologicalSpace J]
+    (f : C(ℝ × J, D.Fibre)) (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r)))
+    (r : J) (s : ℝ) : (D.familySection f hf r).1 s = f (s, r) :=
+  rfl
+
+/-- A family over an interval whose class vanishes at one parameter has a jointly exactly
+covariant lift. -/
+theorem interval_joint_zero (D : Data E) [DiscreteTopology D.lattice]
+    (J : Set ℝ) (hJ : OrdConnected J) (r₀ : J) (f : C(ℝ × J, D.Fibre))
+    (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r)))
+    (hzero : D.defect (D.familySection f hf r₀) = 0) :
+    ∃ b : C(ℝ × J, E), (∀ s r, D.lattice.mkQ (b (s, r)) = f (s, r)) ∧
+      ∀ s r, b (s + 1, r) = D.monodromy (b (s, r)) := by
+  obtain ⟨b, hb, d, hd⟩ := D.interval_joint_lift J hJ ⟨r₀.1, r₀.2⟩ f hf
+  rw [D.defect_lift (D.familySection f hf r₀) ⟨fun s => b (s, r₀),
+    b.continuous.comp (continuous_id.prodMk continuous_const)⟩ (fun s => hb s r₀) d
+    (fun s => hd s r₀), Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hzero
+  obtain ⟨l, hl⟩ := hzero
+  have hl' : l - D.integral l = d := hl
+  have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+  refine ⟨b + ContinuousMap.const _ (-(l : E)), fun s r => ?_, fun s r => ?_⟩
+  · simp only [ContinuousMap.add_apply, ContinuousMap.const_apply, map_add, map_neg, hb, hl0,
+      neg_zero, add_zero]
+  · have h1 := lift_change D (fun s => b (s, r)) (-l) s
+    have h2 : b (s + 1, r) - D.monodromy (b (s, r)) +
+        ((-l - D.integral (-l) : D.lattice) : E) = 0 := by
+      have h3 : (-l - D.integral (-l) : D.lattice) = -(l - D.integral l) := by
+        rw [map_neg]; abel
+      rw [hd s r, h3, hl', Submodule.coe_neg, add_neg_cancel]
+    rw [← h1, Submodule.coe_neg] at h2
+    simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]
+    exact sub_eq_zero.mp h2
+
+/-- Two families over an interval with the same class at one parameter are joined by a joint
+translation isotopy. -/
+theorem interval_joint_isotopy (D : Data E) [DiscreteTopology D.lattice]
+    (J : Set ℝ) (hJ : OrdConnected J) (r₀ : J) (f g : C(ℝ × J, D.Fibre))
+    (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r)))
+    (hg : ∀ s r, g (s + 1, r) = D.fibreMonodromy (g (s, r)))
+    (heq : D.defect (D.familySection f hf r₀) = D.defect (D.familySection g hg r₀)) :
+    ∃ H : C(unitInterval × (ℝ × J), D.Fibre),
+      (∀ s r, H (0, s, r) = f (s, r)) ∧ (∀ s r, H (1, s, r) = g (s, r)) ∧
+      ∀ t s r, H (t, s + 1, r) = D.fibreMonodromy (H (t, s, r)) := by
+  obtain ⟨bf, hbf, df, hdf⟩ := D.interval_joint_lift J hJ ⟨r₀.1, r₀.2⟩ f hf
+  obtain ⟨bg, hbg, dg, hdg⟩ := D.interval_joint_lift J hJ ⟨r₀.1, r₀.2⟩ g hg
+  let sf : C(ℝ, E) := ⟨fun s => bf (s, r₀), bf.continuous.comp (continuous_id.prodMk continuous_const)⟩
+  let sg : C(ℝ, E) := ⟨fun s => bg (s, r₀), bg.continuous.comp (continuous_id.prodMk continuous_const)⟩
+  obtain ⟨l, hl⟩ := D.exists_adjust heq (bf := sf) (bg := sg) (fun s => hbf s r₀)
+    (fun s => hbg s r₀) (fun s => hdf s r₀) (fun s => hdg s r₀)
+  have hl' : ∀ s r, (bg (s + 1, r) + l) - D.monodromy (bg (s, r) + l) = df := by
+    intro s r
+    rw [lift_change D (fun s => bg (s, r)), hdg s r, ← hl 0]
+    have := lift_change D (fun s => bg (s, r₀)) l 0
+    change _ = bg (0 + 1, r₀) + ↑l - D.monodromy (bg (0, r₀) + ↑l)
+    rw [this, hdg 0 r₀]
+  have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+  refine ⟨⟨fun p => D.lattice.mkQ ((1 - (p.1 : ℝ)) • bf p.2 + (p.1 : ℝ) • (bg p.2 + l)), ?_⟩,
+    fun s r => ?_, fun s r => ?_, fun t s r => ?_⟩
+  · exact D.lattice.continuous_mkQ.comp
+      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+        (bf.continuous.comp continuous_snd)).add
+        ((continuous_subtype_val.comp continuous_fst).smul
+          ((bg.continuous.comp continuous_snd).add continuous_const)))
+  · change D.lattice.mkQ ((1 - ((0 : unitInterval) : ℝ)) • bf (s, r) +
+      ((0 : unitInterval) : ℝ) • (bg (s, r) + l)) = f (s, r)
+    rw [Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, hbf]
+  · change D.lattice.mkQ ((1 - ((1 : unitInterval) : ℝ)) • bf (s, r) +
+      ((1 : unitInterval) : ℝ) • (bg (s, r) + l)) = g (s, r)
+    rw [Set.Icc.coe_one, sub_self, one_smul, zero_smul, zero_add, map_add, hbg, hl0, add_zero]
+  · exact D.interpolate_covariant (fun s => bf (s, r)) (fun s => bg (s, r) + l) df
+      (fun s => hdf s r) (fun s => hl' s r) t s
+
+/-- A smooth family over an interval has a smooth joint lift with one lattice defect. -/
+theorem interval_smooth_lift (D : Data E) [DiscreteTopology D.lattice]
+    (J : Set ℝ) (hJ : OrdConnected J) (hne : J.Nonempty) (f : ℝ × ℝ → D.Fibre)
+    (hf : ContMDiffOn (𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ, E)) ∞ f (Set.univ ×ˢ J))
+    (he : ∀ s r, r ∈ J → f (s + 1, r) = D.fibreMonodromy (f (s, r))) :
+    ∃ b : ℝ × ℝ → E, ContDiffOn ℝ ∞ b (Set.univ ×ˢ J) ∧
+      (∀ s r, r ∈ J → D.lattice.mkQ (b (s, r)) = f (s, r)) ∧
+      ∃ d : D.lattice, ∀ s r, r ∈ J → b (s + 1, r) - D.monodromy (b (s, r)) = d := by
+  classical
+  let f' : C(ℝ × J, D.Fibre) := ⟨fun p => f (p.1, p.2), hf.continuousOn.comp_continuous
+    (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    (fun p => ⟨Set.mem_univ _, p.2.2⟩)⟩
+  obtain ⟨b', hb', d, hd⟩ := D.interval_joint_lift J hJ hne f' (fun s r => he s r r.2)
+  let b : ℝ × ℝ → E := fun p => if h : p.2 ∈ J then b' (p.1, ⟨p.2, h⟩) else 0
+  have hbJ : ∀ s r (h : r ∈ J), b (s, r) = b' (s, ⟨r, h⟩) := fun s r h => dif_pos h
+  have hlift : ∀ s r, r ∈ J → D.lattice.mkQ (b (s, r)) = f (s, r) := by
+    intro s r h
+    rw [hbJ s r h]
+    exact hb' s ⟨r, h⟩
+  have hcont : ContinuousOn b (Set.univ ×ˢ J) := by
+    rw [continuousOn_iff_continuous_restrict]
+    refine Continuous.congr (f := fun p : ↥(Set.univ ×ˢ J) => b' (p.1.1, ⟨p.1.2, p.2.2⟩))
+      (b'.continuous.comp ((continuous_fst.comp continuous_subtype_val).prodMk
+        ((continuous_snd.comp continuous_subtype_val).subtype_mk _))) ?_
+    intro p
+    exact (hbJ p.1.1 p.1.2 p.2.2).symm
+  refine ⟨b, ?_, hlift, d, fun s r h => ?_⟩
+  · intro p hp
+    have hloc := (D.lattice_smooth).2.2 (b p)
+    set L := hloc.localInverse
+    have hfp : f p = D.lattice.mkQ (b p) := (hlift p.1 p.2 hp.2).symm
+    have hL : ContMDiffAt (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ L (f p) := by
+      rw [hfp]
+      exact hloc.localInverse_contMDiffAt
+    have hcomp : ContDiffWithinAt ℝ ∞ (L ∘ f) (Set.univ ×ˢ J) p :=
+      contMDiffWithinAt_iff_contDiffWithinAt.mp (hL.comp_contMDiffWithinAt p (hf p hp))
+    apply hcomp.congr_of_eventuallyEq_of_mem _ hp
+    have hnear : ∀ᶠ q in 𝓝[Set.univ ×ˢ J] p, b q ∈ L.target :=
+      hcont p hp (L.open_target.mem_nhds hloc.localInverse_mem_target)
+    filter_upwards [hnear, self_mem_nhdsWithin] with q hq hqJ
+    rw [Function.comp_apply, ← hlift q.1 q.2 hqJ.2]
+    exact (hloc.localInverse_left_inv hq).symm
+  · rw [hbJ s r h, hbJ (s + 1) r h]
+    exact hd s ⟨r, h⟩
+
+/-- Two smooth families over an interval with the same class at one parameter are joined by a
+smooth joint translation isotopy. -/
+theorem interval_joint_smooth_isotopy (D : Data E) [DiscreteTopology D.lattice]
+    (J : Set ℝ) (hJ : OrdConnected J) (r₀ : J)
+    (f g : C(ℝ × J, D.Fibre))
+    (hf : ∀ s r, f (s + 1, r) = D.fibreMonodromy (f (s, r)))
+    (hg : ∀ s r, g (s + 1, r) = D.fibreMonodromy (g (s, r)))
+    (F G : ℝ × ℝ → D.Fibre)
+    (hF : ∀ s (r : J), F (s, (r : ℝ)) = f (s, r)) (hG : ∀ s (r : J), G (s, (r : ℝ)) = g (s, r))
+    (hFs : ContMDiffOn (𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ, E)) ∞ F (Set.univ ×ˢ J))
+    (hGs : ContMDiffOn (𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ, E)) ∞ G (Set.univ ×ˢ J))
+    (heq : D.defect (D.familySection f hf r₀) = D.defect (D.familySection g hg r₀)) :
+    ∃ H : ℝ × (ℝ × ℝ) → D.Fibre,
+      ContMDiffOn (𝓘(ℝ, ℝ × (ℝ × ℝ))) (𝓘(ℝ, E)) ∞ H (Icc 0 1 ×ˢ (Set.univ ×ˢ J)) ∧
+      (∀ s r, r ∈ J → H (0, s, r) = F (s, r)) ∧
+      (∀ s r, r ∈ J → H (1, s, r) = G (s, r)) ∧
+      ∀ t ∈ Icc (0 : ℝ) 1, ∀ s r, r ∈ J → H (t, s + 1, r) = D.fibreMonodromy (H (t, s, r)) := by
+  have hFe : ∀ s r, r ∈ J → F (s + 1, r) = D.fibreMonodromy (F (s, r)) := by
+    intro s r h
+    rw [hF (s + 1) ⟨r, h⟩, hF s ⟨r, h⟩, hf]
+  have hGe : ∀ s r, r ∈ J → G (s + 1, r) = D.fibreMonodromy (G (s, r)) := by
+    intro s r h
+    rw [hG (s + 1) ⟨r, h⟩, hG s ⟨r, h⟩, hg]
+  obtain ⟨bF, hbFs, hbF, dF, hdF⟩ := D.interval_smooth_lift J hJ ⟨r₀.1, r₀.2⟩ F hFs hFe
+  obtain ⟨bG, hbGs, hbG, dG, hdG⟩ := D.interval_smooth_lift J hJ ⟨r₀.1, r₀.2⟩ G hGs hGe
+  have hline : ∀ (b : ℝ × ℝ → E), ContDiffOn ℝ ∞ b (Set.univ ×ˢ J) →
+      Continuous (fun s : ℝ => b (s, (r₀ : ℝ))) := fun b hb =>
+    hb.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
+      (fun s => ⟨Set.mem_univ _, r₀.2⟩)
+  let sf : C(ℝ, E) := ⟨fun s => bF (s, r₀), hline bF hbFs⟩
+  let sg : C(ℝ, E) := ⟨fun s => bG (s, r₀), hline bG hbGs⟩
+  obtain ⟨l, hl⟩ := D.exists_adjust heq (bf := sf) (bg := sg)
+    (fun s => by
+      change D.lattice.mkQ (bF (s, r₀)) = f (s, r₀)
+      rw [hbF s r₀ r₀.2, hF])
+    (fun s => by
+      change D.lattice.mkQ (bG (s, r₀)) = g (s, r₀)
+      rw [hbG s r₀ r₀.2, hG])
+    (fun s => hdF s r₀ r₀.2) (fun s => hdG s r₀ r₀.2)
+  have hl' : ∀ s r, r ∈ J → (bG (s + 1, r) + l) - D.monodromy (bG (s, r) + l) = dF := by
+    intro s r h
+    rw [lift_change D (fun s => bG (s, r)), hdG s r h, ← hl 0]
+    have := lift_change D (fun s => bG (s, (r₀ : ℝ))) l 0
+    change _ = bG (0 + 1, (r₀ : ℝ)) + ↑l - D.monodromy (bG (0, (r₀ : ℝ)) + ↑l)
+    rw [this, hdG 0 r₀ r₀.2]
+  have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+  refine ⟨fun p => D.lattice.mkQ ((1 - p.1) • bF p.2 + p.1 • (bG p.2 + l)), ?_,
+    fun s r h => ?_, fun s r h => ?_, fun t _ s r h => ?_⟩
+  · have hmaps : Set.MapsTo (Prod.snd : ℝ × (ℝ × ℝ) → ℝ × ℝ) (Icc (0 : ℝ) 1 ×ˢ (Set.univ ×ˢ J))
+        (Set.univ ×ˢ J) := fun p hp => hp.2
+    have hinner : ContDiffOn ℝ ∞
+        (fun p : ℝ × (ℝ × ℝ) => (1 - p.1) • bF p.2 + p.1 • (bG p.2 + l))
+        (Icc 0 1 ×ˢ (Set.univ ×ˢ J)) :=
+      ((contDiffOn_const.sub contDiffOn_fst).smul (hbFs.comp contDiff_snd.contDiffOn hmaps)).add
+        (contDiffOn_fst.smul ((hbGs.comp contDiff_snd.contDiffOn hmaps).add contDiffOn_const))
+    exact (D.lattice_smooth).2.1.comp_contMDiffOn hinner.contMDiffOn
+  · change D.lattice.mkQ ((1 - 0) • bF (s, r) + (0 : ℝ) • (bG (s, r) + l)) = F (s, r)
+    rw [sub_zero, one_smul, zero_smul, add_zero, hbF s r h]
+  · change D.lattice.mkQ ((1 - 1) • bF (s, r) + (1 : ℝ) • (bG (s, r) + l)) = G (s, r)
+    rw [sub_self, one_smul, zero_smul, zero_add, map_add, hbG s r h, hl0, add_zero]
+  · exact D.interpolate_covariant (fun s => bF (s, r)) (fun s => bG (s, r) + l) dF
+      (fun s => hdF s r h) (fun s => hl' s r h) t s
+
 end Data
 
 end MappingTorus.LatticeModel

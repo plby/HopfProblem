@@ -13312,3 +13312,20 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv
 #check @MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
 #print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B13) -/
+
+#check @MappingTorus.LatticeModel.Data.interval_joint_lift
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_lift
+#check @MappingTorus.LatticeModel.Data.familySection
+#print axioms MappingTorus.LatticeModel.Data.familySection
+#check @MappingTorus.LatticeModel.Data.familySection_apply
+#print axioms MappingTorus.LatticeModel.Data.familySection_apply
+#check @MappingTorus.LatticeModel.Data.interval_joint_zero
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_zero
+#check @MappingTorus.LatticeModel.Data.interval_joint_isotopy
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_isotopy
+#check @MappingTorus.LatticeModel.Data.interval_smooth_lift
+#print axioms MappingTorus.LatticeModel.Data.interval_smooth_lift
+#check @MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
