@@ -4080,3 +4080,72 @@ packet completion. The packet remains incomplete: 18 of 49 nodes complete,
 31 remaining, next C3-N09 with three of five outputs checked. No new returns.
 This seat completed N03 `42e91a02`, N06 `ebf09986`, N49 `8655965f`,
 N07 `dee35a33`, and N08 `42f1abff`, preserving the 13 previously landed nodes.
+
+## Resumed 2026-10-24 (fourth seat)
+
+Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-4`.
+Before editing, verified HEAD
+`2ee6f4e1fc3488bce34e9d9cfd34c29d30e6c11c` and amended ledger SHA-256
+`72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`;
+both match the third-resumption handoff. The 18 completed boundaries are
+preserved. Scratch is `/home/goblin/seats/stage6-complex-C3-4/scratch/`
+under the overriding standing seat protocol. N09 resumes from the checked
+prefix archived in `N09-PREFIX.md`. No supplier file or frozen ledger is edited.
+
+## Actual supplier signatures — N09 continuation, current HEAD 2ee6f4e1
+
+The following landed N08 helpers are used under ruling (f). Current-HEAD
+`#check` probe: exit 0. Their full written types are the existing declarations
+in `BranchedCover.lean`; the following is the current compiler certificate.
+
+```text
+@ComplexGeometry.liftGerm_equal_powers : ∀ {r : ℕ},
+  0 < r → ∀ {ζ A B : ℂ}, IsPrimitiveRoot ζ r → A ^ r = B ^ r → ∃ j, A = ζ ^ ↑j * B
+@ComplexGeometry.liftGerm_analytic_unit_log : ∀ {u : ℂ → ℂ},
+  AnalyticAt ℂ u 0 →
+    u 0 ≠ 0 → ∃ ε > 0, ∃ L, AnalyticOnNhd ℂ L (Metric.ball 0 ε) ∧ ∀ w ∈ Metric.ball 0 ε, Complex.exp (L w) = u w
+@ComplexGeometry.liftGerm_log_root : ∀ {U : Set ℂ} {u L : ℂ → ℂ},
+  AnalyticOnNhd ℂ L U →
+    (∀ w ∈ U, Complex.exp (L w) = u w) →
+      ∀ (r : ℕ), 0 < r → AnalyticOnNhd ℂ (fun w => Complex.exp (L w / ↑r)) U ∧ ∀ w ∈ U, Complex.exp (L w / ↑r) ^ r = u w
+@ComplexGeometry.liftGerm_root_germ_injective : ∀ {r : ℕ} {ζ : ℂ},
+  IsPrimitiveRoot ζ r →
+    ∀ {R : ℂ → ℂ} {z : ℂ},
+      (¬R =ᶠ[nhds z] fun x => 0) → ∀ (i j : Fin r), ((fun w => ζ ^ ↑i * R w) =ᶠ[nhds z] fun w => ζ ^ ↑j * R w) → i = j
+@ComplexGeometry.liftGerm_equal_isOpen : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [TopologicalSpace Y] (φ ψ : X → Y), IsOpen {x | ↑φ = ↑ψ}
+```
+
+## C3-N09 — meromorphic roots, 2026-10-24
+
+Commit: this boundary commit, `Construct meromorphic roots on simply connected curves`.
+Model: GPT-6 (Codex), effort xhigh.
+
+Restored the six checked prefix declarations and completed global meromorphic
+roots and based uniqueness. The local expression uses signed powers and an
+analytic logarithm of the unit factor. Distinct root-of-unity multiples give
+separate germs, whose projection is a covering. Simple connectedness gives a
+section; evaluation is meromorphic, and the power identity gives the order
+formula. The identity principle proves based uniqueness and constant
+root-of-unity freedom. These are the steps of P011b, including poles.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Surface.MeromorphicRoot` →
+`Build completed successfully (8733 jobs).`
+Importing signature probe: `N09 type comparison: 5 match; 0 mismatches`.
+Axiom probe: all five public outputs within
+`[propext, Classical.choice, Quot.sound]`; no additional axiom.
+Registration and audit probes appended to `Lib.lean` and `Lib/AxiomAudit.lean`.
+No new registered hypothesis, return, or supplier edit.
+
+Exact public outputs:
+
+```text
+ComplexGeometry.curveMeromorphic_coordinate_independent
+ComplexGeometry.curveMeromorphic_finite_order
+ComplexGeometry.curveMeromorphic_root
+ComplexGeometry.curveMeromorphic_root_based_unique
+ComplexGeometry.curveMeromorphic_holomorphic_iff
+```
+
+Next: C3-N11. N10 is already complete. Nineteen of 49 nodes are complete;
+30 remain. N09-PREFIX.md is retained as a historical checkpoint.

@@ -1,10 +1,10 @@
 # Native period plane: Stage 6 progress
 
-Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-3`.
-Resumed base `7a1d5d40be3dcb19c80f2b152141664259145f90`.
+Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-4`.
+Resumed base `2ee6f4e1fc3488bce34e9d9cfd34c29d30e6c11c`.
 Frozen amended ledger SHA-256 `72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`.
 Full receipt: `COMPLEX-C3-STAGE6.md` beside this file; historical first-seat sections are retained.
-Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
+Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 ## Done
 
@@ -40,31 +40,20 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-3/scratch/`.
 
 - C3-N08: `42f1abff`, 37 outputs. Focused build: `Build completed successfully (8731 jobs).` All 37 frozen types match; all 95 declaration axiom sets are permitted. Completed covering, atlas, regular fibres, and unique based lift.
 
+- C3-N09: current boundary commit, `Construct meromorphic roots on simply connected curves`. Five outputs, exact frozen types. Focused build: `Build completed successfully (8733 jobs).` All public axiom sets permitted.
+
 ## In progress
 
-N03, N06, N49, N07, and N08 are complete against the amended ledger.
-Eighteen boundaries are complete. All prefix reports are historical checkpoints;
-the production files contain the complete proofs. No new return is established.
-
-N09 is in progress. `N09-PREFIX.md` preserves six checked declarations,
-including three of its five frozen outputs. Coordinate independence, finite
-order, and the holomorphicity criterion are proved. The global meromorphic
-root and based uniqueness remain. No new return or registered hypothesis.
-
-The comprehensive checks have been refreshed with N07 and N08 registered:
-standard / chain / audits passed (9931 / 9647 / 9891 jobs). All printed axiom
-sets are permitted. Census: 38, ratchet PASS; isolation: zero violations.
-GraphAlgebra charged-target closures: 32816 constants, zero Shared.Proof.LCP
-and Hopf dependencies. N08 based-lift closures: 50536 constants, zero for both
-prefixes. The final PeriodPlane target is not implemented; its closure check
-remains due at packet completion.
+N09 is complete. Nineteen boundaries are complete; 30 remain.
+No new return or registered hypothesis is established.
 
 ## Next
 
-Restore `N09-PREFIX.md`, prove its two remaining outputs, run the focused check,
-register and commit that boundary, then continue the remaining ledger order.
-Skip all eighteen completed nodes. Check every definition's explicit binders.
-Thirty-one nodes remain incomplete; none is currently blocked by a return.
+C3-N11, cusp-controlled Cousin, in `Lib/Analysis/Complex/Cousin.lean`.
+Skip the nineteen completed nodes. Check every definition's explicit binders.
+The standard, chain, audit, census, isolation and closure checks must be refreshed
+before the seat finishes; the previous seat's checks passed at the resumed base.
+The final PeriodPlane target closure remains due at packet completion.
 
 ## Blocked
 

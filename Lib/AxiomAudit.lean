@@ -12929,3 +12929,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.completedPullback_distinct_branches
 #print axioms ComplexGeometry.completedPullback_unbranched
 #print axioms ComplexGeometry.branchedCover_unique_based_lift
+
+#check ComplexGeometry.curveMeromorphic_coordinate_independent
+#print axioms ComplexGeometry.curveMeromorphic_coordinate_independent
+#check ComplexGeometry.curveMeromorphic_finite_order
+#print axioms ComplexGeometry.curveMeromorphic_finite_order
+#check ComplexGeometry.curveMeromorphic_root
+#print axioms ComplexGeometry.curveMeromorphic_root
+#check ComplexGeometry.curveMeromorphic_root_based_unique
+#print axioms ComplexGeometry.curveMeromorphic_root_based_unique
+#check ComplexGeometry.curveMeromorphic_holomorphic_iff
+#print axioms ComplexGeometry.curveMeromorphic_holomorphic_iff
