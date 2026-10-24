@@ -40,10 +40,11 @@ append the receipt entry, commit (one boundary per commit).
 - B26 (N26) gluing files — compatible homeomorphisms of gluings, empty gluings, gluing charts with smooth inclusions, smooth compatible maps.
 - B27 (N27) — inner agreement on an open subcap.
 - B28 (N28) gluing files — shrinking to an open subcap, continuous and smooth.
+- B29 (N29) gluing files — comparison of the original gluings from agreement on a subcap, continuous and smooth.
 
 ## Next
 
-- B29 (N29) gluing files — comparison of the original gluings.
+- B30 (N30) `Lib/Topology/Equivariant/AffineSections.lean` — finite affine averages.
 
 ## Blocked / returns
 

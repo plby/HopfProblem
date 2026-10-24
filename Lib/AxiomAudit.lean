@@ -13522,3 +13522,14 @@ is an evidence command rather than library content.
 #print axioms Glue.shrinkHomeomorph_inr
 #check @Glue.shrink_smooth
 #print axioms Glue.shrink_smooth
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B29) -/
+
+#check @Glue.compareShrunk
+#print axioms Glue.compareShrunk
+#check @Glue.compareShrunk_inl
+#print axioms Glue.compareShrunk_inl
+#check @Glue.compareShrunk_inr
+#print axioms Glue.compareShrunk_inr
+#check @Glue.compareShrunk_smooth
+#print axioms Glue.compareShrunk_smooth

@@ -768,6 +768,81 @@ theorem shrink_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
       have h1 : ((hloc.localInverse c' : B) : C) = c' := hloc.localInverse_right_inv hc'
       rw [Function.comp_apply, Function.comp_apply, ← shrinkCap_val B C' hcover f, h1]
 
+
+/-- With smooth charts on the original gluings and a diffeomorphism `K` compatible on the
+overlap of an open subcap, the comparison of the original gluings is a diffeomorphism. -/
+theorem compareShrunk_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {C O : Type*} [TopologicalSpace C] [TopologicalSpace O] [ChartedSpace H C] [ChartedSpace H O]
+    (B C' : Set C) (hB : IsOpen B) (hC' : IsOpen C') (hcover : C' ∪ B = Set.univ)
+    [ChartedSpace H B] (hincB : IsLocalDiffeomorph I I ∞ (Subtype.val : B → C))
+    (f₀ f₁ : B → O) (hf₀ : IsOpenEmbedding f₀) (hf₁ : IsOpenEmbedding f₁)
+    (hfs₀ : IsLocalDiffeomorph I I ∞ f₀) (hfs₁ : IsLocalDiffeomorph I I ∞ f₁)
+    (K : O ≃ₜ O) (h : ∀ y : B, (y : C) ∈ C' → f₁ y = K (f₀ y))
+    (S₀ : SmoothCharts I f₀ (Subtype.val : B → C)) (S₁ : SmoothCharts I f₁ (Subtype.val : B → C))
+    (hK : ContMDiff I I ∞ K) (hKi : ContMDiff I I ∞ K.symm) :
+    letI := S₀.charts
+    letI := S₁.charts
+    ContMDiff I I ∞ (compareShrunk B C' hB hC' hcover f₀ f₁ hf₀ hf₁ K h) ∧
+      ContMDiff I I ∞ (compareShrunk B C' hB hC' hcover f₀ f₁ hf₀ hf₁ K h).symm := by
+  letI := S₀.charts
+  letI := S₁.charts
+  set Φ := compareShrunk B C' hB hC' hcover f₀ f₁ hf₀ hf₁ K h
+  have hΦl : ∀ x, Φ (inl _ _ x) = inl _ _ (K x) := fun x =>
+    compareShrunk_inl B C' hB hC' hcover f₀ f₁ hf₀ hf₁ K h x
+  have hΦr : ∀ x : C', Φ (inr _ _ x.1) = inr _ _ x.1 := fun x =>
+    compareShrunk_inr B C' hB hC' hcover f₀ f₁ hf₀ hf₁ K h x
+  have hΦsl : ∀ x, Φ.symm (inl _ _ x) = inl _ _ (K.symm x) := fun x => by
+    rw [Homeomorph.symm_apply_eq, hΦl, Homeomorph.apply_symm_apply]
+  have hΦsr : ∀ x : C', Φ.symm (inr _ _ x.1) = inr _ _ x.1 := fun x => by
+    rw [Homeomorph.symm_apply_eq, hΦr]
+  -- smoothness on the cap, piece by piece
+  have hcap : ∀ {Gb : Type _} [TopologicalSpace Gb] [ChartedSpace H Gb] (g : C → Gb)
+      (gl : O → Gb) (gr : C → Gb), ContMDiff I I ∞ gl → ContMDiff I I ∞ gr →
+      (∀ c : C', g c = gr c) → (∀ b : B, g b = gl (f₀ b)) → ContMDiff I I ∞ g := by
+    intro Gb _ _ g gl gr hgl hgr hgC hgB c
+    by_cases hc : c ∈ C'
+    · have hopen : IsOpen C' := hC'
+      apply (hgr c).congr_of_eventuallyEq
+      filter_upwards [hopen.mem_nhds hc] with c' hc'
+      exact hgC ⟨c', hc'⟩
+    · have hb : c ∈ B := ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
+      have hloc := hincB ⟨c, hb⟩
+      apply (((hgl.comp hfs₀.contMDiff) _).comp _ hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+      filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
+        with c' hc'
+      have h1 : ((hloc.localInverse c' : B) : C) = c' := hloc.localInverse_right_inv hc'
+      rw [Function.comp_apply, Function.comp_apply, ← hgB, h1]
+  constructor
+  · refine smooth_of_piecewise' I _ _ S₀.left S₀.right _ ?_ ?_
+    · have : Φ ∘ inl f₀ Subtype.val = inl f₁ Subtype.val ∘ K := funext hΦl
+      rw [this]
+      exact S₁.left.contMDiff.comp hK
+    · refine hcap _ (inl f₁ Subtype.val ∘ K) (inr f₁ Subtype.val)
+        (S₁.left.contMDiff.comp hK) S₁.right.contMDiff (fun c => hΦr c) (fun b => ?_)
+      change Φ (inr f₀ Subtype.val b) = _
+      rw [← inl_eq_inr, hΦl]
+      rfl
+  · refine smooth_of_piecewise' I _ _ S₁.left S₁.right _ ?_ ?_
+    · have : Φ.symm ∘ inl f₁ Subtype.val = inl f₀ Subtype.val ∘ K.symm := funext hΦsl
+      rw [this]
+      exact S₀.left.contMDiff.comp hKi
+    · intro c
+      by_cases hc : c ∈ C'
+      · apply (S₀.right.contMDiff c).congr_of_eventuallyEq
+        filter_upwards [hC'.mem_nhds hc] with c' hc'
+        exact hΦsr ⟨c', hc'⟩
+      · have hb : c ∈ B := ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
+        have hloc := hincB ⟨c, hb⟩
+        apply ((((S₀.left.contMDiff.comp hKi).comp hfs₁.contMDiff) _).comp _
+          hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+        filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
+          with c' hc'
+        have h1 : ((hloc.localInverse c' : B) : C) = c' := hloc.localInverse_right_inv hc'
+        simp only [Function.comp_apply]
+        conv_lhs => rw [← h1]
+        rw [← inl_eq_inr, hΦsl]
+
 end Glue
 
 end
