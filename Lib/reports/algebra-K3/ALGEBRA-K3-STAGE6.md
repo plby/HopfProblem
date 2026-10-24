@@ -400,7 +400,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B18 — `Lib.Topology.MappingTorus.AffineUntwisting`
 
-- commit: (this commit)
+- commit: `beaf29e8`
 - outputs (1): polynomial_section
 - focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B19 — `Lib.Topology.MappingTorus.AffineUntwisting`
+
+- commit: (this commit)
+- outputs (6): untwist untwist_mk untwist_conjugacy polynomial_untwist polynomial_natural untwist_symm_mk
+- focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
+- axioms (6 names): 6 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `contMDiff_total_of_comp`, `untwist_smooth`.

@@ -30,10 +30,11 @@ append the receipt entry, commit (one boundary per commit).
 - B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — the square-zero polynomial and its recurrence.
 - B17 (N17) same file — integer powers M^j = 1 + j(M−1) and binomial defects.
 - B18 (N18) same file — polynomial translation sections and multiples.
+- B19 (N19) same file — untwisting A_{M,c} → A_{M,0}, conjugacy of translations, polynomial untwisting, naturality.
 
 ## Next
 
-- B19 (N19) same file — affine untwisting.
+- B20 (N20) same file — constant conjugacy criterion.
 
 ## Blocked / returns
 

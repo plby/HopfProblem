@@ -148,6 +148,113 @@ theorem polynomial_section (D : Data E) [DiscreteTopology D.lattice]
     fun l => ?_⟩
   rw [← defectHom_apply, map_zsmul, defectHom_apply, hdef]
 
+/-! ### Affine untwisting -/
+
+/-- A map out of `A_{M,c}` is smooth when its composition with the covering projection is. -/
+theorem contMDiff_total_of_comp (D : Data E) (c : E) [DiscreteTopology D.lattice]
+    {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+    {H' : Type*} [TopologicalSpace H'] {N : Type*} [TopologicalSpace N] [ChartedSpace H' N]
+    (J : ModelWithCorners ℝ F' H') (g : D.Total c → N)
+    (hg : ContMDiff (𝓘(ℝ, E × ℝ)) J ∞ (fun p : E × ℝ => g (D.point c (D.lattice.mkQ p.1) p.2))) :
+    ContMDiff (𝓘(ℝ, E × ℝ)) J ∞ g := by
+  intro w
+  obtain ⟨p₀, rfl⟩ := D.total_projection_surjective c w
+  have hloc := (D.total_smooth c).2 p₀
+  set L := hloc.localInverse
+  apply ((hg (L (D.point c (D.lattice.mkQ p₀.1) p₀.2))).comp _
+    hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+  filter_upwards [L.open_source.mem_nhds hloc.localInverse_mem_source] with q hq
+  exact congrArg g (hloc.localInverse_right_inv hq).symm
+
+/-- The untwisting `[x, s] ↦ [x - k s, s]` of `A_{M,c}` onto `A_{M,0}`, for a path `k` with
+`k (s + 1) = M k s + c`. -/
+def untwist (D : Data E) (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) : D.Total c ≃ₜ D.Total 0 :=
+  D.descend D c 0 (fun s => Homeomorph.addRight (-D.lattice.mkQ (k s)))
+    ((continuous_fst.add (D.lattice.continuous_mkQ.comp (k.continuous.comp continuous_snd)).neg))
+    (by
+      change Continuous (fun p : D.Fibre × ℝ => p.1 + -(-D.lattice.mkQ (k p.2)))
+      exact continuous_fst.add (D.lattice.continuous_mkQ.comp
+        (k.continuous.comp continuous_snd)).neg.neg)
+    (by
+      intro s x
+      change D.affine c x + -D.lattice.mkQ (k (s + 1)) =
+        D.affine 0 (x + -D.lattice.mkQ (k s))
+      rw [affine_apply, affine_apply, hk, map_add, map_add, map_neg, fibreMonodromy_mk, map_zero,
+        add_zero]
+      abel)
+
+/-- The untwisting on representatives. -/
+theorem untwist_mk (D : Data E) (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) (x : D.Fibre) (s : ℝ) :
+    D.untwist c k hk (D.point c x s) = D.point 0 (x - D.lattice.mkQ (k s)) s := by
+  change D.point 0 (x + -D.lattice.mkQ (k s)) s = _
+  rw [sub_eq_add_neg]
+
+/-- The inverse untwisting on representatives. -/
+theorem untwist_symm_mk (D : Data E) (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) (x : D.Fibre) (s : ℝ) :
+    (D.untwist c k hk).symm (D.point 0 x s) = D.point c (x + D.lattice.mkQ (k s)) s := by
+  change D.point c (x + -(-D.lattice.mkQ (k s))) s = _
+  rw [neg_neg]
+
+/-- Untwisting commutes with every translation. -/
+theorem untwist_conjugacy (D : Data E) (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) (f : D.Section) (z : D.Total c) :
+    D.untwist c k hk (D.translation c f z) = D.translation 0 f (D.untwist c k hk z) := by
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [translation_mk, untwist_mk, untwist_mk, translation_mk]
+  congr 1
+  abel
+
+/-- Untwisting along a smooth path is smooth with smooth inverse. -/
+theorem untwist_smooth (D : Data E) [DiscreteTopology D.lattice] (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) (hks : ContDiff ℝ ∞ k) :
+    ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk) ∧
+      ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk).symm := by
+  constructor
+  · apply D.contMDiff_total_of_comp c
+    have h : (fun p : E × ℝ => D.untwist c k hk (D.point c (D.lattice.mkQ p.1) p.2)) =
+        (fun p : E × ℝ => D.point 0 (D.lattice.mkQ p.1) p.2) ∘
+          (fun p : E × ℝ => (p.1 - k p.2, p.2)) := by
+      funext p
+      rw [untwist_mk, Function.comp_apply, map_sub]
+    rw [h]
+    exact (D.total_smooth 0).2.contMDiff.comp
+      ((contDiff_fst.sub (hks.comp contDiff_snd)).prodMk contDiff_snd).contMDiff
+  · apply D.contMDiff_total_of_comp 0
+    have h : (fun p : E × ℝ => (D.untwist c k hk).symm (D.point 0 (D.lattice.mkQ p.1) p.2)) =
+        (fun p : E × ℝ => D.point c (D.lattice.mkQ p.1) p.2) ∘
+          (fun p : E × ℝ => (p.1 + k p.2, p.2)) := by
+      funext p
+      rw [untwist_symm_mk, Function.comp_apply, map_add]
+    rw [h]
+    exact (D.total_smooth c).2.contMDiff.comp
+      ((contDiff_fst.add (hks.comp contDiff_snd)).prodMk contDiff_snd).contMDiff
+
+/-- For `(M - 1)² = 0` the polynomial `p_c` untwists `A_{M,c}` smoothly over the circle. -/
+theorem polynomial_untwist (D : Data E) [DiscreteTopology D.lattice] (c : E)
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) :
+    ∃ k : C(ℝ, E), (∀ s, k s = polynomial D.monodromy c s) ∧
+      ∃ hk : ∀ s, k (s + 1) = D.monodromy (k s) + c,
+        ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk) ∧
+        ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk).symm ∧
+        ∀ z, D.base 0 (D.untwist c k hk z) = D.base c z := by
+  obtain ⟨-, -, hrec⟩ := polynomial_recurrence D.monodromy hM c
+  let k : C(ℝ, E) := ⟨polynomial D.monodromy c, (polynomial_smooth D.monodromy c).continuous⟩
+  have hk : ∀ s, k (s + 1) = D.monodromy (k s) + c := hrec
+  obtain ⟨h1, h2⟩ := D.untwist_smooth c k hk (polynomial_smooth D.monodromy c)
+  refine ⟨k, fun s => rfl, hk, h1, h2, fun z => ?_⟩
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [untwist_mk, base_mk, base_mk]
+
+/-- The square-zero polynomial is natural under intertwiners. -/
+theorem polynomial_natural {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    (D : Data E) (D' : Data E') (L : Intertwiner D D') (v : E) (s : ℝ) :
+    L.realMap (polynomial D.monodromy v s) = polynomial D'.monodromy (L.realMap v) s := by
+  simp only [polynomial, map_add, map_smul, map_sub, L.commute]
+
 end Data
 
 end MappingTorus.LatticeModel
