@@ -13276,3 +13276,14 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.defect_lift
 #check @MappingTorus.LatticeModel.Data.lift_change
 #print axioms MappingTorus.LatticeModel.Data.lift_change
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B09) -/
+
+#check @MappingTorus.LatticeModel.Data.defectHom
+#print axioms MappingTorus.LatticeModel.Data.defectHom
+#check @MappingTorus.LatticeModel.Data.defectHom_apply
+#print axioms MappingTorus.LatticeModel.Data.defectHom_apply
+#check @MappingTorus.LatticeModel.Data.defect_zero_iff
+#print axioms MappingTorus.LatticeModel.Data.defect_zero_iff
+#check @MappingTorus.LatticeModel.Data.defect_zero_smooth_iff
+#print axioms MappingTorus.LatticeModel.Data.defect_zero_smooth_iff

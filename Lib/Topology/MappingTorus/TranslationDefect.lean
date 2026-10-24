@@ -1000,6 +1000,66 @@ theorem defect_lift (D : Data E) [DiscreteTopology D.lattice] (f : D.Section)
   rw [hdl, sub_add_cancel_left, neg_mem_iff]
   exact ⟨l, rfl⟩
 
+/-- The defect is additive. -/
+def defectHom (D : Data E) [DiscreteTopology D.lattice] : D.Section →+ D.Coinvariants where
+  toFun := D.defect
+  map_zero' := by
+    rw [D.defect_lift 0 0 (fun s => rfl) 0 (fun s => by simp)]
+    rfl
+  map_add' f g := by
+    obtain ⟨b, hb⟩ := D.exists_lift f
+    obtain ⟨d, hd⟩ := D.defect_constant f b hb
+    obtain ⟨b', hb'⟩ := D.exists_lift g
+    obtain ⟨d', hd'⟩ := D.defect_constant g b' hb'
+    rw [D.defect_lift f b hb d hd, D.defect_lift g b' hb' d' hd',
+      D.defect_lift (f + g) (b + b') (fun s => by
+        simp only [ContinuousMap.add_apply, map_add, hb, hb', AddSubgroup.coe_add]) (d + d')
+        (fun s => by
+          simp only [ContinuousMap.add_apply, map_add, Submodule.coe_add, ← hd s, ← hd' s]
+          abel), map_add]
+
+theorem defectHom_apply (D : Data E) [DiscreteTopology D.lattice] (f : D.Section) :
+    D.defectHom f = D.defect f :=
+  rfl
+
+/-- The defect vanishes exactly when the section has an exactly covariant continuous lift. -/
+theorem defect_zero_iff (D : Data E) [DiscreteTopology D.lattice] (f : D.Section) :
+    D.defect f = 0 ↔ ∃ b : C(ℝ, E), (∀ s, D.lattice.mkQ (b s) = f.1 s) ∧
+      ∀ s, b (s + 1) = D.monodromy (b s) := by
+  constructor
+  · intro h0
+    obtain ⟨b, hb⟩ := D.exists_lift f
+    obtain ⟨d, hd⟩ := D.defect_constant f b hb
+    rw [D.defect_lift f b hb d hd, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h0
+    obtain ⟨l, hl⟩ := h0
+    refine ⟨b + ContinuousMap.const ℝ (-(l : E)), fun s => ?_, fun s => ?_⟩
+    · have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+      simp only [ContinuousMap.add_apply, ContinuousMap.const_apply, map_add, map_neg, hb, hl0,
+        neg_zero, add_zero]
+    · have h1 := lift_change D b (-l) s
+      simp only [ContinuousMap.add_apply, ContinuousMap.const_apply]
+      have h2 : b (s + 1) - D.monodromy (b s) + ((-l - D.integral (-l) : D.lattice) : E) = 0 := by
+        rw [hd s, ← hl]
+        simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearEquiv.coe_coe, map_neg,
+          Submodule.coe_sub, Submodule.coe_neg]
+        abel
+      rw [← h1, Submodule.coe_neg] at h2
+      exact sub_eq_zero.mp h2
+  · rintro ⟨b, hb, hcov⟩
+    rw [D.defect_lift f b hb 0 (fun s => by rw [hcov, sub_self]; rfl), map_zero]
+
+/-- A smooth section has zero defect exactly when it has an exactly covariant smooth lift. -/
+theorem defect_zero_smooth_iff (D : Data E) [DiscreteTopology D.lattice] (f : D.Section)
+    (hf : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ f.1) :
+    D.defect f = 0 ↔ ∃ b : ℝ → E, ContDiff ℝ ∞ b ∧
+      (∀ s, D.lattice.mkQ (b s) = f.1 s) ∧ ∀ s, b (s + 1) = D.monodromy (b s) := by
+  rw [D.defect_zero_iff f]
+  constructor
+  · rintro ⟨b, hb, hcov⟩
+    exact ⟨b, contMDiff_iff_contDiff.mp (D.lift_smooth (𝓘(ℝ, ℝ)) f.1 b hf hb), hb, hcov⟩
+  · rintro ⟨b, hb, hlift, hcov⟩
+    exact ⟨⟨b, hb.continuous⟩, hlift, hcov⟩
+
 end Data
 
 end MappingTorus.LatticeModel
