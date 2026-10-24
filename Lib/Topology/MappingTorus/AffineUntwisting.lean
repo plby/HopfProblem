@@ -255,6 +255,42 @@ theorem polynomial_natural {E' : Type v} [NormedAddCommGroup E'] [NormedSpace �
     L.realMap (polynomial D.monodromy v s) = polynomial D'.monodromy (L.realMap v) s := by
   simp only [polynomial, map_add, map_smul, map_sub, L.commute]
 
+/-! ### Constant conjugacy -/
+
+/-- The constant translation by `[a]` conjugates `x ↦ M x + [c]` to `M` exactly when
+`c + a - M a ∈ Λ`. -/
+theorem constant_conjugacy (D : Data E) (c a : E) :
+    (∀ x : D.Fibre, D.affine c (x - D.lattice.mkQ a) + D.lattice.mkQ a = D.fibreMonodromy x) ↔
+      c + a - D.monodromy a ∈ D.lattice := by
+  have key : ∀ x : D.Fibre, D.affine c (x - D.lattice.mkQ a) + D.lattice.mkQ a =
+      D.fibreMonodromy x + D.lattice.mkQ (c + a - D.monodromy a) := by
+    intro x
+    rw [affine_apply, map_sub, fibreMonodromy_mk, map_sub, map_add]
+    abel
+  simp only [key, add_eq_left]
+  constructor
+  · intro h
+    exact (Submodule.Quotient.mk_eq_zero D.lattice).mp (h 0)
+  · intro h x
+    exact (Submodule.Quotient.mk_eq_zero D.lattice).mpr h
+
+/-- A constant conjugacy exists exactly when `c ∈ (I - M) E + Λ`. -/
+theorem constant_conjugacy_exists (D : Data E) (c : E) :
+    (∃ a : E, c + a - D.monodromy a ∈ D.lattice) ↔
+      ∃ v : E, ∃ l : D.lattice, c = v - D.monodromy v + l := by
+  constructor
+  · rintro ⟨a, ha⟩
+    refine ⟨-a, ⟨_, ha⟩, ?_⟩
+    simp only [map_neg]
+    abel
+  · rintro ⟨v, l, rfl⟩
+    refine ⟨-v, ?_⟩
+    have : v - D.monodromy v + l + -v - D.monodromy (-v) = l := by
+      rw [map_neg]
+      abel
+    rw [this]
+    exact l.2
+
 end Data
 
 end MappingTorus.LatticeModel
