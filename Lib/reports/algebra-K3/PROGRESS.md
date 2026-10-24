@@ -59,10 +59,11 @@ append the receipt entry, commit (one boundary per commit).
 - B46 (N46) same file — inverse datum, coinvariants of M⁻¹, base reversal.
 - B47 (N47) — reparametrizing a gluing span.
 - B48 (N48, CHARGED) `Center/Native/Algebra/MappingTorusTranslations.lean` — native lattice datum, coordinates, coinvariants ℤ².
+- B49 (N49) — torus coordinates, A_{M₀,c₀} ≅ MT(g₀), the shear section, its polynomial form, agreement with cuspShearHomeo, full class (ℓ, 0).
 
 ## Next
 
-- B49 (N49) same file — native polynomial shear and full class.
+- B50 (N50) same file — native classification and smooth structure.
 
 ## Blocked / returns
 

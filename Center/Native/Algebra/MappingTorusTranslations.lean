@@ -191,6 +191,200 @@ theorem coinvariantCoordinates_mk (z : Fin 4 → ℤ) :
   change firstTwo (latticeCoordinates z) = _
   simp [firstTwo]
 
+/-! ### The native mapping torus and its framing shear -/
+
+/-- `x ↦ [x]` as an additive map `ℝ⁴ → T⁴`. -/
+private def toTorusHom : (Fin 4 → ℝ) →+ Torus 4 where
+  toFun := toTorus
+  map_zero' := by funext i; simp [toTorus]
+  map_add' x y := by funext i; simp [toTorus]
+
+private theorem toTorus_eq_iff (x y : Fin 4 → ℝ) :
+    toTorus x = toTorus y ↔ x - y ∈ integerLattice := by
+  rw [mem_integerLattice, ← sub_eq_zero, ← toTorus_sub]
+  constructor
+  · intro h
+    have : ∀ i, ∃ z : ℤ, (x - y) i = z := by
+      intro i
+      have hi := congrFun h i
+      obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℝ)).mp hi
+      exact ⟨n, by rw [← hn]; simp⟩
+    choose z hz using this
+    exact ⟨z, hz⟩
+  · rintro ⟨z, hz⟩
+    funext i
+    exact (AddCircle.coe_eq_zero_iff (1 : ℝ)).mpr ⟨z i, by rw [hz i]; simp⟩
+
+/-- The additive map `ℝ⁴ / ℤ⁴ → T⁴`. -/
+private def fibreMap : nativeData.Fibre →+ Torus 4 :=
+  (integerLattice.liftQ toTorusHom.toIntLinearMap (fun x hx => by
+    rw [LinearMap.mem_ker]
+    change toTorus x = 0
+    rw [(toTorus_eq_iff x 0).mpr (by rw [sub_zero]; exact hx)]
+    exact toTorusHom.map_zero)).toAddMonoidHom
+
+private theorem fibreMap_mk (x : Fin 4 → ℝ) : fibreMap (integerLattice.mkQ x) = toTorus x :=
+  rfl
+
+private theorem fibreMap_continuous : Continuous fibreMap := by
+  apply (Submodule.isQuotientMap_mkQ integerLattice).continuous_iff.mpr
+  change Continuous toTorus
+  exact continuous_pi fun i => (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_apply i)
+
+private theorem fibreMap_bijective : Function.Bijective fibreMap := by
+  constructor
+  · intro y y' h
+    obtain ⟨x, rfl⟩ := integerLattice.mkQ_surjective y
+    obtain ⟨x', rfl⟩ := integerLattice.mkQ_surjective y'
+    rw [fibreMap_mk, fibreMap_mk, toTorus_eq_iff] at h
+    exact (Submodule.Quotient.eq integerLattice).mpr h
+  · intro t
+    have : ∀ i, ∃ r : ℝ, (r : AddCircle (1 : ℝ)) = t i := fun i => QuotientAddGroup.mk_surjective (t i)
+    choose r hr using this
+    exact ⟨integerLattice.mkQ r, funext hr⟩
+
+/-- `ℝ⁴ / ℤ⁴` is the native torus `T⁴`. -/
+def fibreCoordinates : nativeData.Fibre ≃ₜ+ _root_.Center.Native.Torus 4 :=
+  haveI : CompactSpace nativeData.Fibre := nativeData.fibre_topology.2.2
+  { toAddEquiv := AddEquiv.ofBijective fibreMap fibreMap_bijective
+    continuous_toFun := fibreMap_continuous
+    continuous_invFun := (Continuous.homeoOfEquivCompactToT2
+      (f := Equiv.ofBijective fibreMap fibreMap_bijective) fibreMap_continuous).symm.continuous }
+
+theorem fibreCoordinates_mk (x : Fin 4 → ℝ) :
+    fibreCoordinates (integerLattice.mkQ x) = toTorus x :=
+  rfl
+
+/-- The torus coordinates intertwine the affine torus map with the affine cusp map. -/
+private theorem fibreCoordinates_affine (x : nativeData.Fibre) :
+    fibreCoordinates (nativeData.affine paperData.cuspShift x) = cuspMap (fibreCoordinates x) := by
+  obtain ⟨x, rfl⟩ := integerLattice.mkQ_surjective x
+  rw [affine_apply, fibreMonodromy_mk, ← map_add, fibreCoordinates_mk, fibreCoordinates_mk,
+    toTorus_add, cuspMap, intAct_toTorus]
+  rfl
+
+private theorem glue_zpow (n : ℤ) (x : nativeData.Fibre) (s : ℝ) :
+    (glueHomeo ^ n) (fibreCoordinates x, s) =
+      (fibreCoordinates ((nativeData.affine paperData.cuspShift ^ n) x), s + n) := by
+  induction n using Int.induction_on generalizing x s with
+  | zero => simp
+  | succ n ih =>
+    rw [zpow_add_one, zpow_add_one, Homeomorph.mul_apply, Homeomorph.mul_apply, glueHomeo_apply,
+      ← fibreCoordinates_affine, ih]
+    simp only [Prod.mk.injEq, true_and]
+    push_cast
+    ring
+  | pred n ih =>
+    rw [zpow_sub_one, zpow_sub_one, Homeomorph.mul_apply, Homeomorph.mul_apply]
+    have h1 : (glueHomeo)⁻¹ (fibreCoordinates x, s) =
+        (fibreCoordinates ((nativeData.affine paperData.cuspShift)⁻¹ x), s - 1) := by
+      apply glueHomeo.injective
+      change glueHomeo (glueHomeo.symm _) = _
+      rw [Homeomorph.apply_symm_apply, glueHomeo_apply, ← fibreCoordinates_affine]
+      change _ = (fibreCoordinates ((nativeData.affine paperData.cuspShift)
+        ((nativeData.affine paperData.cuspShift).symm x)), s - 1 + 1)
+      rw [Homeomorph.apply_symm_apply, sub_add_cancel]
+    rw [h1, ih]
+    simp only [Prod.mk.injEq, true_and]
+    push_cast
+    ring
+
+private theorem glue_mem (n : ℤ) : glueHomeo ^ n ∈ MonoidHom.range glueAction :=
+  ⟨Multiplicative.ofAdd n, by simp [glueAction]⟩
+
+/-- The affine mapping torus of the native datum is the native mapping torus `MT(g₀)`. -/
+def nativeHomeomorph :
+    nativeData.Total paperData.cuspShift ≃ₜ _root_.Center.Native.MappingTorus where
+  toFun := Quotient.lift
+    (fun p : nativeData.Fibre × ℝ =>
+      (Quotient.mk'' (fibreCoordinates p.1, p.2) : _root_.Center.Native.MappingTorus))
+    (by
+      rintro ⟨x, s⟩ ⟨y, t⟩ h
+      obtain ⟨n, rfl, rfl⟩ := (nativeData.point_eq_point_iff _ x y s t).mp (Quotient.sound h)
+      apply Quotient.sound
+      refine ⟨⟨glueHomeo ^ (-n), glue_mem (-n)⟩, ?_⟩
+      change (glueHomeo ^ (-n)) (fibreCoordinates ((nativeData.affine paperData.cuspShift ^ n) x),
+        s + n) = (fibreCoordinates x, s)
+      rw [glue_zpow, ← Homeomorph.mul_apply, ← zpow_add, neg_add_cancel, zpow_zero]
+      simp)
+  invFun := Quotient.lift
+    (fun p : Torus 4 × ℝ => nativeData.point paperData.cuspShift (fibreCoordinates.symm p.1) p.2)
+    (by
+      rintro ⟨y, t⟩ ⟨y', t'⟩ h
+      obtain ⟨⟨g, ⟨m, rfl⟩⟩, hg⟩ := h
+      change (glueAction m) (y', t') = (y, t) at hg
+      simp only [glueAction, zpowersHom_apply] at hg
+      obtain ⟨x', rfl⟩ := fibreCoordinates.surjective y'
+      rw [glue_zpow] at hg
+      simp only [Prod.mk.injEq] at hg
+      obtain ⟨rfl, rfl⟩ := hg
+      simp only [ContinuousAddEquiv.symm_apply_apply]
+      exact ((nativeData.point_eq_point_iff _ _ _ _ _).mpr ⟨m.toAdd, rfl, rfl⟩).symm)
+  left_inv z := by
+    obtain ⟨x, s, rfl⟩ := nativeData.point_surjective _ z
+    change nativeData.point _ (fibreCoordinates.symm (fibreCoordinates x)) s = _
+    rw [ContinuousAddEquiv.symm_apply_apply]
+  right_inv z := by
+    induction z using Quotient.inductionOn' with
+    | h p =>
+      change Quotient.mk'' (fibreCoordinates (fibreCoordinates.symm p.1), p.2) = _
+      rw [ContinuousAddEquiv.apply_symm_apply]
+  continuous_toFun := (continuous_quotient_mk'.comp ((fibreCoordinates.continuous.comp
+    continuous_fst).prodMk continuous_snd)).quotient_lift _
+  continuous_invFun := ((nativeData.continuous_point _).comp ((fibreCoordinates.symm.continuous.comp
+    continuous_fst).prodMk continuous_snd)).quotient_lift _
+
+theorem nativeHomeomorph_mk (x : nativeData.Fibre) (s : ℝ) :
+    nativeHomeomorph (nativeData.point paperData.cuspShift x s) =
+      Quotient.mk'' (fibreCoordinates x, s) :=
+  rfl
+
+/-- The framing shear `a_ℓ` reduced to the torus, as a translation section. -/
+def shearSection (l : ℤ) : nativeData.Section :=
+  ⟨⟨fun s => integerLattice.mkQ (shearVector l s),
+    integerLattice.continuous_mkQ.comp (continuous_shearVector l)⟩, fun s => by
+      change integerLattice.mkQ (shearVector l (s + 1)) =
+        integerLattice.mkQ (realMonodromy (shearVector l s))
+      apply (Submodule.Quotient.eq integerLattice).mpr
+      rw [realMonodromy_apply, shearVector_succ]
+      exact (mem_integerLattice _).mpr ⟨l • eγ, fun i => rfl⟩⟩
+
+theorem shearSection_apply (l : ℤ) (s : ℝ) :
+    (shearSection l).1 s = integerLattice.mkQ (shearVector l s) :=
+  rfl
+
+/-- The framing shear vector is the square-zero polynomial of `ℓ e_γ`. -/
+theorem shear_polynomial (l : ℤ) (s : ℝ) :
+    shearVector l s = polynomial realMonodromy (fun i => ((l • eγ) i : ℝ)) s := by
+  have hv : (fun i => ((l • eγ) i : ℝ)) = ![(l : ℝ), 0, 0, 0] := by
+    funext i
+    fin_cases i <;> simp [eγ]
+  rw [hv]
+  simp only [polynomial, realMonodromy_apply, M₀ℝ_mulVec]
+  funext i
+  fin_cases i <;> simp [shearVector] <;> ring
+
+/-- Under the identification with `MT(g₀)` the translation by the shear section is the framing
+shear. -/
+theorem native_shear_agreement (l : ℤ) (z : nativeData.Total paperData.cuspShift) :
+    nativeHomeomorph (nativeData.translation paperData.cuspShift (shearSection l) z) =
+      cuspShearHomeo l (nativeHomeomorph z) := by
+  obtain ⟨x, s, rfl⟩ := nativeData.point_surjective _ z
+  rw [translation_mk, nativeHomeomorph_mk, nativeHomeomorph_mk, cuspShearHomeo_apply,
+    cuspShear_mk, shearSection_apply, map_add, fibreCoordinates_mk]
+  rfl
+
+/-- The framing shear has full class `(ℓ, 0)`. -/
+theorem shear_full_class (l : ℤ) :
+    coinvariantCoordinates (nativeData.defect (shearSection l)) = (l, 0) := by
+  rw [nativeData.defect_lift (shearSection l) ⟨shearVector l, continuous_shearVector l⟩
+    (fun s => rfl) (latticeCoordinates (l • eγ)) (fun s => by
+      change shearVector l (s + 1) - realMonodromy (shearVector l s) = _
+      rw [realMonodromy_apply, shearVector_succ]
+      funext i
+      rw [latticeCoordinates_apply]), coinvariantCoordinates_mk]
+  simp [eγ]
+
 end Center.Native.Algebra.MappingTorusTranslations
 
 end

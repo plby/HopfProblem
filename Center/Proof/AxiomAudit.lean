@@ -2165,3 +2165,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates
 #check @Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
 #print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B49) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#check @Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_full_class

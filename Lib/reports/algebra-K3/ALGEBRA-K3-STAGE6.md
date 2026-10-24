@@ -624,8 +624,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B48 — `Center.Native.Algebra.MappingTorusTranslations`
 
-- commit: (this commit)
+- commit: `2bd6d6ff`
 - outputs (14): integerLattice mem_integerLattice realMonodromy realMonodromy_apply integralMonodromy integralMonodromy_apply nativeData nativeDiscrete nativeFull latticeCoordinates latticeCoordinates_apply image_coordinates coinvariantCoordinates coinvariantCoordinates_mk
 - focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
 - axioms (14 names): 14 axioms: [propext, Classical.choice, Quot.sound]
 - note: Private devices: `realMonodromy_mem`, `firstTwo` (+`_apply`, `_surjective`), `image_eq_ker`.
+
+### B49 — `Center.Native.Algebra.MappingTorusTranslations`
+
+- commit: (this commit)
+- outputs (9): fibreCoordinates fibreCoordinates_mk nativeHomeomorph nativeHomeomorph_mk shearSection shearSection_apply shear_polynomial native_shear_agreement shear_full_class
+- focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
+- axioms (9 names): 9 axioms: [propext, Classical.choice, Quot.sound]
+- note: Private devices: `toTorusHom`, `toTorus_eq_iff`, `fibreMap` (+`_mk`, `_continuous`, `_bijective`), `fibreCoordinates_affine`, `glue_zpow`, `glue_mem`.
