@@ -385,8 +385,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B16 — `Lib.Topology.MappingTorus.AffineUntwisting`
 
-- commit: (this commit)
+- commit: `5e61ab4a`
 - outputs (3): polynomial polynomial_recurrence polynomial_smooth
 - focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
 - axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helper: `monodromy_nilpotent` (M fixes M v − v under the square-zero hypothesis).
+
+### B17 — `Lib.Topology.MappingTorus.AffineUntwisting`
+
+- commit: (this commit)
+- outputs (1): polynomial_integer
+- focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]

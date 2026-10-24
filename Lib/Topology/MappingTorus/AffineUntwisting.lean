@@ -69,6 +69,60 @@ theorem polynomial_smooth (M : E ≃L[ℝ] E) (v : E) : ContDiff ℝ ∞ (polyno
   (contDiff_id.smul contDiff_const).add
     (((contDiff_id.mul (contDiff_id.sub contDiff_const)).div_const 2).smul contDiff_const)
 
+/-- Under `(M - 1)² = 0`: `M^j = 1 + j (M - 1)` for every integer `j`, the polynomial satisfies
+`p_v(s + j) - M^j p_v(s) = j v + (j (j - 1) / 2) (M v - v)`, and `j (j - 1) / 2` is an integer. -/
+theorem polynomial_integer (M : E ≃L[ℝ] E)
+    (hM : (M.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (M.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (v : E) (j : ℤ) (s : ℝ) :
+    (∀ x, (M ^ j) x = x + (j : ℝ) • (M x - x)) ∧
+      polynomial M v (s + j) - (M ^ j) (polynomial M v s) =
+        j • v + (j * (j - 1) / 2 : ℤ) • (M v - v) ∧
+      ((j * (j - 1) / 2 : ℤ) : ℝ) = (j : ℝ) * ((j : ℝ) - 1) / 2 := by
+  have hN := monodromy_nilpotent M hM
+  have hpow : ∀ x, (M ^ j) x = x + (j : ℝ) • (M x - x) := by
+    induction j using Int.induction_on with
+    | zero => intro x; simp; rfl
+    | succ n ih =>
+      intro x
+      rw [zpow_add_one]
+      change (M ^ (n : ℤ)) (M x) = _
+      rw [ih, ← map_sub, hN]
+      push_cast
+      have : M x = x + (M x - x) := by abel
+      rw [add_smul, one_smul]
+      nth_rewrite 1 [this]
+      abel
+    | pred n ih =>
+      intro x
+      rw [zpow_sub_one]
+      change (M ^ (-(n : ℤ))) (M.symm x) = _
+      have hinv : M.symm x = x - (M x - x) := by
+        apply M.injective
+        rw [ContinuousLinearEquiv.apply_symm_apply, map_sub, hN]
+        abel
+      have hinv' : M (M.symm x) - M.symm x = M x - x := by
+        rw [ContinuousLinearEquiv.apply_symm_apply, hinv]
+        abel
+      rw [ih, hinv', hinv]
+      push_cast
+      rw [sub_smul, one_smul]
+      abel
+  have hdiv : (2 : ℤ) ∣ j * (j - 1) := by
+    rcases Int.even_or_odd j with ⟨k, hk⟩ | ⟨k, hk⟩
+    · exact ⟨k * (j - 1), by rw [hk]; ring⟩
+    · exact ⟨j * k, by rw [hk]; ring⟩
+  have hcast : ((j * (j - 1) / 2 : ℤ) : ℝ) = (j : ℝ) * ((j : ℝ) - 1) / 2 := by
+    rw [Int.cast_div hdiv (by norm_num)]
+    push_cast
+    ring
+  refine ⟨hpow, ?_, hcast⟩
+  have hMP : M (polynomial M v s) - polynomial M v s = s • (M v - v) := by
+    rw [polynomial, map_add, map_smul, map_smul, hN]
+    module
+  rw [hpow, hMP, ← Int.cast_smul_eq_zsmul ℝ, ← Int.cast_smul_eq_zsmul ℝ, hcast]
+  simp only [polynomial]
+  module
+
 end Data
 
 end MappingTorus.LatticeModel

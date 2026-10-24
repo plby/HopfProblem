@@ -28,10 +28,11 @@ append the receipt entry, commit (one boundary per commit).
 - B14 (N14) same file — characters, intertwiners and naturality of the defect, affine conjugacy, the two scope examples.
 - B15 (N15) same file — relative defect laws.
 - B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — the square-zero polynomial and its recurrence.
+- B17 (N17) same file — integer powers M^j = 1 + j(M−1) and binomial defects.
 
 ## Next
 
-- B17 (N17) same file — integer powers and binomial defects.
+- B18 (N18) same file — polynomial representatives and their multiples.
 
 ## Blocked / returns
 
