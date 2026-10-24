@@ -26,7 +26,7 @@ noncomputable section
 
 open scoped TensorProduct
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace MarkedLatticeExtension
 
@@ -411,7 +411,7 @@ end MarkedLatticeExtension
 
 open scoped TensorProduct
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace MarkedLatticeExtension
 
@@ -621,7 +621,7 @@ end MarkedLatticeExtension
 
 open scoped TensorProduct
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace MarkedLatticeExtension
 
@@ -814,7 +814,7 @@ end MarkedLatticeExtension
 
 open scoped TensorProduct
 
-open CategoryTheory Topology
+open CategoryTheory
 
 namespace MarkedLatticeExtension
 
