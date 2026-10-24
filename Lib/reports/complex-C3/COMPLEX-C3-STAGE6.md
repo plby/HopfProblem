@@ -4152,6 +4152,8 @@ Next: C3-N11. N10 is already complete. Nineteen of 49 nodes are complete;
 
 ## C3-N11 — Stage-5 dependency return, 2026-10-24
 
+Return receipt commit: `1fade022`.
+
 Exact affected outputs: `ComplexGeometry.openCurve_additive_cousin` and
 `ComplexGeometry.openCurve_mittagLeffler` in boundary C3-N11.
 
@@ -5768,7 +5770,7 @@ Next independent boundary: N43. Twenty-six boundaries are complete; 23 remain.
 
 ## C3-N43 — real affine gauge, amended scope implemented
 
-Commit: the commit containing this section (resolved in the next update).
+Commit: `482b02d2`.
 All 22 exact outputs in `Lib/Geometry/Complex/Cusp/RealGauge.lean`, including
 the gauge-data constructor and fields. The real period inverse recovers the
 polynomial period; its exact translation law gives zero real translation
@@ -5881,3 +5883,148 @@ Note: This linter can be disabled with `set_option linter.auxLemma false`
 Twenty-seven boundaries are complete. C3-N11 is the sole current direct
 return; 21 other nodes depend on it. All independent boundaries are complete.
 Final standard, chain, audit, census, isolation and native-closure checks follow.
+
+
+## Final verification — fourth seat, 2026-10-24
+
+Model: GPT-6 (Codex), effort xhigh. Mathematical HEAD: `482b02d2`.
+The ledger hash was rechecked unchanged:
+`72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`.
+The nine new completed boundaries are:
+
+| Boundary | Commit | Exact public outputs |
+| --- | --- | ---: |
+| C3-N09 | `f039ddea` | 5 |
+| C3-N14 | `bebaa6a7` | 20 |
+| C3-N15 | `1109dff1` | 20 |
+| C3-N16 | `83590154` | 24 |
+| C3-N17 | `017cabc0` | 8 |
+| C3-N31 | `873565d7` | 14 |
+| C3-N37 | `117502a5` | 30 |
+| C3-N39 | `c6d0ad6a` | 42 |
+| C3-N43 | `482b02d2` | 22 |
+
+All 185 public output types match the frozen importing consumers, including
+the amended explicit binders. Every boundary passed its focused build and
+public axiom probe before its commit. New module registrations and probes
+were appended to the root modules and audits. The 18 previously completed
+boundaries remain intact, making 27 completed boundaries out of 49.
+
+The sole current direct return is **C3-N11 → Stage 5** (`1fade022`), for the
+missing general open-curve Runge / local ∂̄ / approximation suppliers
+described above. Its 21 dependent boundaries are N18–N23, N26–N30, N33,
+N35, N38, N40, N41, and N44–N48. Thus all 49 boundaries are accounted for;
+no independent unfinished boundary remains. Historical N03/N06/N07/N43
+returns were resolved by the frozen amendment and completed implementations.
+
+### Standard checks
+
+Every Lake invocation used the seat wrapper, `taskset -c 16-19`, and the
+required `GIT_CONFIG_COUNT=1`, `GIT_CONFIG_KEY_0=safe.directory`,
+`GIT_CONFIG_VALUE_0='*'` environment. Logs are under the seat scratch directory.
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9940 jobs).
+
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9653 jobs).
+
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9897 jobs).
+
+python3 scripts/lib_stock_census.py --check
+stock declarations under Hopf/: 38
+ratchet PASS: 38 <= baseline 1648
+
+Lib import isolation: PASS (0 matches)
+Shared import isolation: PASS (0 matches)
+Center import isolation: PASS (0 matches)
+New production modules: 9; forbidden proof terms: 0; FREE project-constant references: 0
+Scope check: PASS; all changed files are the nine boundary modules, root registrations, audits and C3 reports
+git diff --check: PASS
+```
+
+The standard build reports 885 axiom sets and the audit build reports 8,547;
+all are contained in `[propext, Classical.choice, Quot.sound]`. There are no
+error lines. The chain build's `sorry` warning is the pre-existing sanctioned
+one in `Challenge.lean:42:8`, which is unchanged. These final checks cover
+all nine new production modules. No shared package mutation occurred.
+
+### Native-only closure checks
+
+The required closure script was run on the completed main charged output:
+
+```text
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Shared.Proof.LCP
+closure of Center.Native.Complex.scalarLift: 72353 constants, 0 from modules with prefix Shared.Proof.LCP
+
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Hopf
+closure of Center.Native.Complex.scalarLift: 72353 constants, 0 from modules with prefix Hopf
+```
+
+A supplementary traversal using the same constant-dependency procedure
+checks the union of all 48 new charged public outputs (N14/N15/N17):
+
+```text
+Combined closure of 48 N14/N15/N17 outputs: 72881 constants, 0 from modules with prefix Shared.Proof.LCP
+Combined closure of 48 N14/N15/N17 outputs: 72881 constants, 0 from modules with prefix Hopf
+```
+
+The final `PeriodPlane` target has not been constructed because it depends
+on the returned N11 boundary. Its target-specific closure check remains due
+at packet completion; the successful checks above do not claim that target
+exists.
+
+### Actual supplier signatures — final C1 helper certificate
+
+A traversal of the new modules rooted at all 185 public outputs found the
+following five consumed `ComplexManifold.*` helpers from landed C1. A fresh
+probe importing only `Lib.Geometry.Complex.Atlas` checked all five at the
+current HEAD (exit 0); the verbatim compiler types below supplement the
+per-boundary supplier certificates and the historical C1 certificates.
+
+```text
+@ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace E M] {N : Type u_4} [inst_6 : TopologicalSpace N]
+  [inst_7 : ChartedSpace F N] {n : WithTop ℕ∞} {D : Type u_5} [inst_8 : NormedAddCommGroup D] [inst_9 : NormedSpace ℂ D]
+  {X : Type u_6} [inst_10 : TopologicalSpace X] [inst_11 : ChartedSpace D X] {φ : M → N} {g : N → X} {x : M},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) n φ x →
+    ContMDiffAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ D) n (g ∘ φ) x →
+      ContMDiffAt (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ D) n g (φ x)
+@ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3}
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace E M] {N : Type u_4} [inst_6 : TopologicalSpace N]
+  [inst_7 : ChartedSpace F N] {n : WithTop ℕ∞} {D : Type u_5} [inst_8 : NormedAddCommGroup D] [inst_9 : NormedSpace ℂ D]
+  {X : Type u_6} [inst_10 : TopologicalSpace X] [inst_11 : ChartedSpace D X] {φ : M → N} {g : X → M} {x : X},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) n φ (g x) →
+    ContinuousAt g x →
+      ContMDiffAt (modelWithCornersSelf ℂ D) (modelWithCornersSelf ℂ F) n (φ ∘ g) x →
+        ContMDiffAt (modelWithCornersSelf ℂ D) (modelWithCornersSelf ℂ E) n g x
+@ComplexManifold.holomorphic_into_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : N → ↥U),
+  ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 f ↔
+    ContMDiff (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ E) 1 (Subtype.val ∘ f)
+@ComplexManifold.holomorphic_on_open_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {M : Type u_3} [inst_4 : TopologicalSpace M]
+  [inst_5 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M] {N : Type u_4} [inst_7 : TopologicalSpace N]
+  [inst_8 : ChartedSpace F N] (U : TopologicalSpace.Opens M) (f : M → N),
+  ContMDiffOn (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f ↑U ↔
+    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 fun x => f ↑x
+@ComplexManifold.open_inclusion : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 Subtype.val
+```
+
+### Handoff
+
+Stage 5 must supply and freeze the missing general open-curve analytic
+interfaces, or return their construction to the owning mathematical stages.
+A fresh implementation seat should read this return and `PROGRESS.md`,
+verify the newly frozen record and suppliers, resume at C3-N11, and then
+continue at N18 in ledger order, skipping all 27 completed boundaries.
+No new registered hypothesis was added, no supplier or forbidden directory
+was edited, and nothing was pushed, merged, or rebased.

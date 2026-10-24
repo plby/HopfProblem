@@ -56,19 +56,21 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N39: `c6d0ad6a`. Forty-two outputs, exact frozen types. Focused build: `Build completed successfully (8764 jobs).` All public axiom sets permitted. Marked period-plane records and stabilizer invariance.
 
-- C3-N43: this commit. Twenty-two outputs, exact amended frozen types. Focused build: `Build completed successfully (8774 jobs).` All public outputs and 19 named functions have permitted axiom sets. Exact real gauge and continuous/smooth sections; historical scope return resolved.
+- C3-N43: `482b02d2`. Twenty-two outputs, exact amended frozen types. Focused build: `Build completed successfully (8774 jobs).` All public outputs and 19 named functions have permitted axiom sets. Exact real gauge and continuous/smooth sections; historical scope return resolved.
 
 ## In progress
 
 Twenty-seven boundaries are complete; 22 remain. C3-N11 is returned to Stage 5.
-All independent boundaries are complete. Final comprehensive checks are running.
+All independent boundaries are complete. Final comprehensive checks passed.
+Mathematical HEAD: `482b02d2`; stopping on the registered C3-N11 Stage-5 return.
 No new registered hypothesis is added.
 
 ## Next
 
-Finish the final standard/chain/audit/census/isolation/closure checks and record
-them in the receipt. Stage 5 must resolve C3-N11's general open-curve analytic
+Stage 5 must resolve and re-freeze C3-N11's general open-curve analytic
 supplier gap before dependent implementation can resume at N11 (then N18).
+Verify the revised frozen record and actual suppliers, preserving all 27
+completed boundaries. The exact return is committed as `1fade022`.
 The final PeriodPlane target is not constructed; its closure remains due when
 the returned dependency is resolved and the packet is completed.
 
@@ -79,3 +81,15 @@ Runge exhaustion / local ∂̄ / approximation suppliers, absent from the
 frozen dependency records and landed analytic APIs. See the exact type
 obstruction in the receipt. Dependent nodes: N18–N23, N26–N30, N33, N35,
 N38, N40, N41, N44–N48 (transitively). No independent unfinished boundary remains.
+
+
+## Final checks
+
+- Standard build (`Lib Shared Center Center.Proof.AxiomAudit W4W1`): `Build completed successfully (9940 jobs).`
+- Chain (`Solution S6Shortcuts S6 Challenge`): `Build completed successfully (9653 jobs).` Only the sanctioned `Challenge.lean` warning uses `sorry`.
+- Audits (`Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`): `Build completed successfully (9897 jobs).` All 8,547 reported axiom sets permitted.
+- Census: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: all three layers have 0 matches. Nine new production modules contain 0 forbidden proof terms and 0 FREE project-constant references. Scope and `git diff --check` pass.
+- `scalarLift` closure: 72,353 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
+- Combined 48 new charged outputs: 72,881 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
+- The final `PeriodPlane` target closure remains due after the returned dependency is resolved and the packet is completed.
