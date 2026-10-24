@@ -508,10 +508,6 @@ def torusEquivMap (e : K ≃+ L) : LatticeTorus K →+ LatticeTorus L :=
 theorem torusEquivMap_mk (e : K ≃+ L) (x : RealSpace K) :
     torusEquivMap e (torusMk x) = torusMk (realEquiv e x) := rfl
 
-theorem affineCocycle_generator [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
-    (i : Fin 2) : affineCocycle D (cyclicGenerator D.order i) = torusMk (affineShift D i) := by
-  rw [affineCocycle, affineTorusAction_generator, affineGenerator_apply, map_zero, zero_add]
-
 theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) :

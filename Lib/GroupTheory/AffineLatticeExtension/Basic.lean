@@ -317,6 +317,10 @@ theorem realAction_latticeInclusion [Module.Free ℤ K] [Module.Finite ℤ K]
     realAction D g (latticeInclusion k) = latticeInclusion (latticeAction D g k) :=
   realEquiv_latticeInclusion _ k
 
+theorem affineCocycle_generator [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
+    (i : Fin 2) : affineCocycle D (cyclicGenerator D.order i) = torusMk (affineShift D i) := by
+  rw [affineCocycle, affineTorusAction_generator, affineGenerator_apply, map_zero, zero_add]
+
 theorem affineCocycle_one [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) :
     affineCocycle D 1 = 0 := by
   rw [affineCocycle, map_one]
