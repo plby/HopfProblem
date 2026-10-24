@@ -13559,3 +13559,10 @@ is an evidence command rather than library content.
 
 #check @EquivariantAffine.proper_slices
 #print axioms EquivariantAffine.proper_slices
+
+/-! ## `Lib.Geometry.Manifold.Equivariant.AffineSections`, `Lib.Topology.Equivariant.AffineSections` (B35) -/
+
+#check @EquivariantAffine.invariant_partition
+#print axioms EquivariantAffine.invariant_partition
+#check @EquivariantAffine.finite_quotient_compact_preimage
+#print axioms EquivariantAffine.finite_quotient_compact_preimage

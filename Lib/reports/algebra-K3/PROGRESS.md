@@ -45,10 +45,11 @@ append the receipt entry, commit (one boundary per commit).
 - B31 (N31) same file — precise slices, saturations, local sections.
 - B32 (N32) same file — continuous global equivariant section.
 - B34 (N34) same file — precise relatively compact slices for proper actions.
+- B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
 
 ## Next
 
-- B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` + topological file — invariant smooth partition of unity.
+- B36 (N36) manifold file — smooth equivariant sections.
 
 ## Blocked / returns
 

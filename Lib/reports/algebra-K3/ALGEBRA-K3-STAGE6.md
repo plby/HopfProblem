@@ -518,8 +518,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B34 — `Lib.Topology.Equivariant.AffineSections`
 
-- commit: (this commit)
+- commit: `b123f801`
 - outputs (1): proper_slices
 - focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
 - note: `open Pointwise in` is local to the proof (set translates `g • K`); the recorded statement does not use it.
+
+### B35 — `Lib.Geometry.Manifold.Equivariant.AffineSections Lib.Topology.Equivariant.AffineSections`
+
+- commit: (this commit)
+- outputs (2): invariant_partition finite_quotient_compact_preimage
+- focused check: `lake.sh build Lib.Geometry.Manifold.Equivariant.AffineSections Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2754 jobs).`
+- axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `smul_mem_saturation`, `isOpen_saturation`, `locallyFinite_translates`, `invariant_bump`.

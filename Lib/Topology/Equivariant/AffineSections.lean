@@ -282,6 +282,36 @@ theorem proper_slices [TopologicalSpace G] [DiscreteTopology G]
     have hgyN : g • y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hgy).2 g hgF'
     exact Set.disjoint_left.mp (hNd g hg) ⟨y, hyN, rfl⟩ hgyN
 
+/-- The quotient of a Hausdorff space by a continuous action of a finite group is a proper map:
+preimages of compact sets are compact. -/
+theorem finite_quotient_compact_preimage {K : Type*} [Group K] [Finite K]
+    {X : Type*} [TopologicalSpace X] [T2Space X] [MulAction K X] [ContinuousConstSMul K X]
+    (S : Set (MulAction.orbitRel.Quotient K X)) (hS : IsCompact S) :
+    IsCompact ((Quotient.mk'' : X → MulAction.orbitRel.Quotient K X) ⁻¹' S) := by
+  let π : X → MulAction.orbitRel.Quotient K X := Quotient.mk''
+  have hq := MulAction.isOpenQuotientMap_quotientMk (Γ := K) (T := X)
+  have hproper : IsProperMap π := by
+    rw [isProperMap_iff_isClosedMap_and_compact_fibers]
+    refine ⟨hq.continuous, fun C hC => ?_, fun y => ?_⟩
+    · apply hq.isQuotientMap.isClosed_preimage.mp
+      have : π ⁻¹' (π '' C) = ⋃ g : K, (g • ·) '' C :=
+        MulAction.quotient_preimage_image_eq_union_mul C
+      rw [this]
+      exact isClosed_iUnion_of_finite fun g => (Homeomorph.smul g).isClosedMap C hC
+    · obtain ⟨x, rfl⟩ := hq.surjective y
+      have : π ⁻¹' {π x} = Set.range (fun g : K => g • x) := by
+        ext z
+        simp only [Set.mem_preimage, Set.mem_singleton_iff, Set.mem_range]
+        constructor
+        · intro h
+          obtain ⟨g, hg⟩ := Quotient.exact (s := MulAction.orbitRel K X) h
+          exact ⟨g, hg⟩
+        · rintro ⟨g, rfl⟩
+          exact Quotient.sound (s := MulAction.orbitRel K X) ⟨g, rfl⟩
+      rw [this]
+      exact (Set.finite_range _).isCompact
+  exact hproper.isCompact_preimage hS
+
 end EquivariantAffine
 
 end
