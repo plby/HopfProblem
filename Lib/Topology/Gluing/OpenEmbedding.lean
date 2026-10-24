@@ -616,6 +616,16 @@ theorem emptyGlueHomeomorph_apply {B O C : Type*} [IsEmpty B] [TopologicalSpace 
     emptyGlueHomeomorph f i x = _root_.Glue.mk f i x :=
   rfl
 
+/-- An agreement `f₁ = K ∘ f₀` on the inner part `r ≤ b` of an overlap parametrized by
+`A × (0, a)` holds on the part of the overlap lying in a subcap contained in `r < b`. -/
+theorem inner_agreement {A : Type u} {C : Type v} {O : Type w}
+    (B C' : Set C) (a b : ℝ) (param : B ≃ A × Ioo (0 : ℝ) a)
+    (f₀ f₁ : B → O) (K : O → O)
+    (hinner : ∀ y : B, ((param y).2 : ℝ) ≤ b → f₁ y = K (f₀ y))
+    (hsub : ∀ y : B, (y : C) ∈ C' → ((param y).2 : ℝ) < b) :
+    ∀ y : B, (y : C) ∈ C' → f₁ y = K (f₀ y) :=
+  fun y hy => hinner y (hsub y hy).le
+
 end Glue
 
 end

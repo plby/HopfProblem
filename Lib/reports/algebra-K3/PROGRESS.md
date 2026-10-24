@@ -38,10 +38,11 @@ append the receipt entry, commit (one boundary per commit).
 - B24 (N24) `Collar.open_end_extension`; `joint_end_correction`, `smooth_joint_end_correction` in TranslationCollar — open ends.
 - B25 (N25) `Lib/Topology/Collar/Extension.lean` — extension of an end family from one isotopy.
 - B26 (N26) gluing files — compatible homeomorphisms of gluings, empty gluings, gluing charts with smooth inclusions, smooth compatible maps.
+- B27 (N27) — inner agreement on an open subcap.
 
 ## Next
 
-- B27 (N27) `Lib/Topology/Gluing/OpenEmbedding.lean` — inner agreement.
+- B28 (N28) gluing files — shrinking homeomorphism.
 
 ## Blocked / returns
 

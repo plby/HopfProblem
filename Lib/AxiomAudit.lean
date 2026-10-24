@@ -13506,3 +13506,8 @@ is an evidence command rather than library content.
 #print axioms Glue.SmoothCharts.left
 #check @Glue.SmoothCharts.right
 #print axioms Glue.SmoothCharts.right
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding` (B27) -/
+
+#check @Glue.inner_agreement
+#print axioms Glue.inner_agreement
