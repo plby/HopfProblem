@@ -962,6 +962,44 @@ theorem defect_constant (D : Data E) [DiscreteTopology D.lattice] (f : D.Section
   have := PreconnectedSpace.constant inferInstance hg (x := s) (y := 0)
   exact congrArg Subtype.val this
 
+/-- Every translation section has a continuous lift to `E`. -/
+theorem exists_lift (D : Data E) [DiscreteTopology D.lattice] (f : D.Section) :
+    ∃ b : C(ℝ, E), ∀ s, D.lattice.mkQ (b s) = f.1 s := by
+  obtain ⟨x, hx⟩ := D.lattice.mkQ_surjective (f.1 0)
+  obtain ⟨b, ⟨-, hb⟩, -⟩ := D.lift_unique f.1 0 x hx
+  exact ⟨b, hb⟩
+
+/-- Changing a lift by a lattice vector `l` changes its defect by `l - M l`. -/
+theorem lift_change (D : Data E) (b : ℝ → E) (l : D.lattice) (s : ℝ) :
+    (b (s + 1) + l) - D.monodromy (b s + l) =
+      b (s + 1) - D.monodromy (b s) + (l - D.integral l : D.lattice) := by
+  rw [map_add, Submodule.coe_sub, D.integral_apply]
+  abel
+
+/-- The full integral defect of a translation section: the class in `Λ / (I - M) Λ` of the defect
+of any continuous lift. -/
+def defect (D : Data E) [DiscreteTopology D.lattice] : D.Section → D.Coinvariants := fun f =>
+  D.image.mkQ (D.defect_constant f (D.exists_lift f).choose (D.exists_lift f).choose_spec).choose
+
+/-- The defect is computed by any continuous lift. -/
+theorem defect_lift (D : Data E) [DiscreteTopology D.lattice] (f : D.Section)
+    (b : C(ℝ, E)) (hb : ∀ s, D.lattice.mkQ (b s) = f.1 s)
+    (d : D.lattice) (hd : ∀ s, b (s + 1) - D.monodromy (b s) = d) :
+    D.defect f = D.image.mkQ d := by
+  set b₀ := (D.exists_lift f).choose
+  have hb₀ := (D.exists_lift f).choose_spec
+  set d₀ := (D.defect_constant f b₀ hb₀).choose
+  have hd₀ := (D.defect_constant f b₀ hb₀).choose_spec
+  change D.image.mkQ d₀ = D.image.mkQ d
+  obtain ⟨l, hl⟩ := D.lifts_differ b₀ b (fun y => by rw [hb₀, hb])
+  apply (Submodule.Quotient.eq D.image).mpr
+  have hdl : d = d₀ + (l - D.integral l) := by
+    apply Subtype.ext
+    rw [← hd 0, hl, hl, lift_change, hd₀]
+    rfl
+  rw [hdl, sub_add_cancel_left, neg_mem_iff]
+  exact ⟨l, rfl⟩
+
 end Data
 
 end MappingTorus.LatticeModel

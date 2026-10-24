@@ -317,7 +317,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B07 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `ec503e4c`
 - outputs (1): defect_constant
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (1 names): 1 [propext, Classical.choice, Quot.sound]; no axioms: 0
+
+### B08 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (3): defect defect_lift lift_change
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: Public helper: `exists_lift`.

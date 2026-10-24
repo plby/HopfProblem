@@ -19,10 +19,11 @@ append the receipt entry, commit (one boundary per commit).
 - B05 (N05) same file — unique continuous lifts, lifts differ by a lattice vector, smooth lifts.
 - B06 (N06) `Lib/Topology/MappingTorus/TranslationDefect.lean` (appended after the existing ComplexGeometry part) — translation by a section, laws, descent criterion, joint continuity and smoothness, uniqueness.
 - B07 (N07) same file — the defect of a lift is a constant lattice vector.
+- B08 (N08) same file — the full defect class, computed by any lift; change of lift.
 
 ## Next
 
-- B08 (N08) same file — the full defect class.
+- B09 (N09) same file — additivity and the exact-covariance criterion.
 
 ## Blocked / returns
 
