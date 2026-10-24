@@ -347,8 +347,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B11 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `4230b84b`
 - outputs (1): defect_isotopy
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (1 names): 1 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: Public helper: `ordConnected_spaces` (an order-connected nonempty set of reals is contractible and locally path-connected); private `lattice_constant`.
+
+### B12 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (5): SmoothIsotopic isotopic_iff smoothIsotopic_iff isotopyClassEquiv isotopyClassEquiv_mk
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (5 names): 5 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: Public helpers: `exists_adjust`, `interpolate_covariant`.

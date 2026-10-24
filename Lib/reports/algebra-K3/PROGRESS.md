@@ -23,10 +23,11 @@ append the receipt entry, commit (one boundary per commit).
 - B09 (N09) same file — additivity of the defect, exact-covariance criterion (continuous and smooth).
 - B10 (N10) same file — smooth affine recurrence for arbitrary M; every integral class has a smooth representative.
 - B11 (N11) same file — isotopy invariance of the defect.
+- B12 (N12) same file — isotopy classes ≅ Λ/(I−M)Λ, continuous and smooth.
 
 ## Next
 
-- B12 (N12) same file — complete continuous and smooth classification.
+- B13 (N13) same file — radius-dependent families.
 
 ## Blocked / returns
 

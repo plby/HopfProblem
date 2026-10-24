@@ -1180,6 +1180,128 @@ theorem defect_isotopy (D : Data E) [DiscreteTopology D.lattice] (f g : D.Sectio
       rw [hB, h1]) d (fun s => hconst (1, s) (0, 0))
   rw [hf, hg]
 
+/-! ### Classification of translation sections -/
+
+/-- Two translation sections are smoothly isotopic when a smooth family of translation sections
+over `[0, 1]` joins them. -/
+def SmoothIsotopic (D : Data E) [DiscreteTopology D.lattice] (f g : D.Section) : Prop :=
+  ∃ H : ℝ × ℝ → D.Fibre,
+    ContMDiffOn (𝓘(ℝ, ℝ × ℝ)) (𝓘(ℝ, E)) ∞ H (Icc 0 1 ×ˢ Set.univ) ∧
+    (∀ s, H (0, s) = f.1 s) ∧ (∀ s, H (1, s) = g.1 s) ∧
+    ∀ t ∈ Icc (0 : ℝ) 1, ∀ s, H (t, s + 1) = D.fibreMonodromy (H (t, s))
+
+/-- Lifts of two sections of equal defect can be adjusted by a lattice vector to have the same
+lifted defect. -/
+theorem exists_adjust (D : Data E) [DiscreteTopology D.lattice] {f g : D.Section}
+    (heq : D.defect f = D.defect g) {bf bg : C(ℝ, E)} (hbf : ∀ s, D.lattice.mkQ (bf s) = f.1 s)
+    (hbg : ∀ s, D.lattice.mkQ (bg s) = g.1 s) {df dg : D.lattice}
+    (hdf : ∀ s, bf (s + 1) - D.monodromy (bf s) = df)
+    (hdg : ∀ s, bg (s + 1) - D.monodromy (bg s) = dg) :
+    ∃ l : D.lattice, ∀ s, (bg (s + 1) + l) - D.monodromy (bg s + l) = df := by
+  rw [D.defect_lift f bf hbf df hdf, D.defect_lift g bg hbg dg hdg] at heq
+  obtain ⟨l, hl⟩ := (Submodule.Quotient.eq D.image).mp heq
+  refine ⟨l, fun s => ?_⟩
+  have h' : l - D.integral l = df - dg := hl
+  rw [lift_change, hdg, h', Submodule.coe_sub]
+  abel
+
+/-- The straight-line interpolation of two lifts with the same lifted defect reduces to a family
+of translation sections. -/
+theorem interpolate_covariant (D : Data E) (b b' : ℝ → E) (d : D.lattice)
+    (hb : ∀ s, b (s + 1) - D.monodromy (b s) = d) (hb' : ∀ s, b' (s + 1) - D.monodromy (b' s) = d)
+    (t s : ℝ) :
+    D.lattice.mkQ ((1 - t) • b (s + 1) + t • b' (s + 1)) =
+      D.fibreMonodromy (D.lattice.mkQ ((1 - t) • b s + t • b' s)) := by
+  rw [fibreMonodromy_mk]
+  apply (Submodule.Quotient.eq D.lattice).mpr
+  have h1 : b (s + 1) = D.monodromy (b s) + d := by rw [← hb s]; abel
+  have h2 : b' (s + 1) = D.monodromy (b' s) + d := by rw [← hb' s]; abel
+  rw [h1, h2, map_add, map_smul, map_smul]
+  have hd : (1 - t) • (d : E) + t • (d : E) = d := by rw [← add_smul, sub_add_cancel, one_smul]
+  have : (1 - t) • (D.monodromy (b s) + (d : E)) + t • (D.monodromy (b' s) + d) -
+      ((1 - t) • D.monodromy (b s) + t • D.monodromy (b' s)) = (d : E) := by
+    rw [smul_add, smul_add]
+    calc _ = (1 - t) • (d : E) + t • (d : E) := by abel
+      _ = d := hd
+  rw [this]
+  exact d.2
+
+/-- Two translation sections are isotopic exactly when they have the same defect. -/
+theorem isotopic_iff (D : Data E) [DiscreteTopology D.lattice] (f g : D.Section) :
+    D.Isotopic f g ↔ D.defect f = D.defect g := by
+  refine ⟨D.defect_isotopy f g, fun heq => ?_⟩
+  obtain ⟨bf, hbf⟩ := D.exists_lift f
+  obtain ⟨df, hdf⟩ := D.defect_constant f bf hbf
+  obtain ⟨bg, hbg⟩ := D.exists_lift g
+  obtain ⟨dg, hdg⟩ := D.defect_constant g bg hbg
+  obtain ⟨l, hl⟩ := D.exists_adjust heq hbf hbg hdf hdg
+  let b' : ℝ → E := fun s => bg s + l
+  refine ⟨⟨fun p => D.lattice.mkQ ((1 - (p.1 : ℝ)) • bf p.2 + (p.1 : ℝ) • b' p.2), ?_⟩,
+    fun s => ?_, fun s => ?_, fun t s => ?_⟩
+  · exact D.lattice.continuous_mkQ.comp
+      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+        (bf.continuous.comp continuous_snd)).add
+        ((continuous_subtype_val.comp continuous_fst).smul
+          ((bg.continuous.comp continuous_snd).add continuous_const)))
+  · change D.lattice.mkQ ((1 - ((0 : unitInterval) : ℝ)) • bf s +
+      ((0 : unitInterval) : ℝ) • b' s) = f.1 s
+    rw [Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, hbf]
+  · have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+    change D.lattice.mkQ ((1 - ((1 : unitInterval) : ℝ)) • bf s +
+      ((1 : unitInterval) : ℝ) • (bg s + l)) = g.1 s
+    rw [Set.Icc.coe_one, sub_self, one_smul, zero_smul, zero_add, map_add, hbg, hl0, add_zero]
+  · exact D.interpolate_covariant bf b' df hdf hl t s
+
+/-- Two smooth translation sections are smoothly isotopic exactly when they have the same
+defect. -/
+theorem smoothIsotopic_iff (D : Data E) [DiscreteTopology D.lattice] (f g : D.Section)
+    (hf : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ f.1)
+    (hg : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ g.1) :
+    D.SmoothIsotopic f g ↔ D.defect f = D.defect g := by
+  constructor
+  · rintro ⟨H, hH, h0, h1, hcov⟩
+    apply D.defect_isotopy f g
+    refine ⟨⟨fun p => H ((p.1 : ℝ), p.2), ?_⟩, fun s => h0 s, fun s => h1 s,
+      fun t s => hcov t t.2 s⟩
+    exact hH.continuousOn.comp_continuous
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      (fun p => ⟨p.1.2, Set.mem_univ _⟩)
+  · intro heq
+    obtain ⟨bf, hbf⟩ := D.exists_lift f
+    obtain ⟨df, hdf⟩ := D.defect_constant f bf hbf
+    obtain ⟨bg, hbg⟩ := D.exists_lift g
+    obtain ⟨dg, hdg⟩ := D.defect_constant g bg hbg
+    obtain ⟨l, hl⟩ := D.exists_adjust heq hbf hbg hdf hdg
+    have hbfs : ContDiff ℝ ∞ bf := contMDiff_iff_contDiff.mp (D.lift_smooth (𝓘(ℝ, ℝ)) f.1 bf hf hbf)
+    have hbgs : ContDiff ℝ ∞ bg := contMDiff_iff_contDiff.mp (D.lift_smooth (𝓘(ℝ, ℝ)) g.1 bg hg hbg)
+    let b' : ℝ → E := fun s => bg s + l
+    refine ⟨fun p => D.lattice.mkQ ((1 - p.1) • bf p.2 + p.1 • b' p.2), ?_, fun s => ?_,
+      fun s => ?_, fun t _ s => ?_⟩
+    · apply ContMDiff.contMDiffOn
+      apply (D.lattice_smooth).2.1.comp
+      apply ContDiff.contMDiff
+      exact ((contDiff_const.sub contDiff_fst).smul (hbfs.comp contDiff_snd)).add
+        (contDiff_fst.smul ((hbgs.comp contDiff_snd).add contDiff_const))
+    · change D.lattice.mkQ ((1 - 0) • bf s + (0 : ℝ) • b' s) = f.1 s
+      rw [sub_zero, one_smul, zero_smul, add_zero, hbf]
+    · have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+      change D.lattice.mkQ ((1 - 1) • bf s + (1 : ℝ) • (bg s + l)) = g.1 s
+      rw [sub_self, one_smul, zero_smul, zero_add, map_add, hbg, hl0, add_zero]
+    · exact D.interpolate_covariant bf b' df hdf hl t s
+
+/-- Translation sections modulo isotopy form the group `Λ / (I - M) Λ`. -/
+def isotopyClassEquiv (D : Data E) [DiscreteTopology D.lattice] :
+    (D.Section ⧸ D.defectHom.ker) ≃+ D.Coinvariants :=
+  QuotientAddGroup.quotientKerEquivOfSurjective D.defectHom (by
+    intro y
+    obtain ⟨d, rfl⟩ := D.image.mkQ_surjective y
+    obtain ⟨f, -, hf⟩ := D.defect_surjective_smooth d
+    exact ⟨f, hf⟩)
+
+theorem isotopyClassEquiv_mk (D : Data E) [DiscreteTopology D.lattice] (f : D.Section) :
+    D.isotopyClassEquiv (QuotientAddGroup.mk f) = D.defect f :=
+  rfl
+
 end Data
 
 end MappingTorus.LatticeModel

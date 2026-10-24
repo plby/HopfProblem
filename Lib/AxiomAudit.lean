@@ -13299,3 +13299,16 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.defect_isotopy
 #print axioms MappingTorus.LatticeModel.Data.defect_isotopy
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B12) -/
+
+#check @MappingTorus.LatticeModel.Data.SmoothIsotopic
+#print axioms MappingTorus.LatticeModel.Data.SmoothIsotopic
+#check @MappingTorus.LatticeModel.Data.isotopic_iff
+#print axioms MappingTorus.LatticeModel.Data.isotopic_iff
+#check @MappingTorus.LatticeModel.Data.smoothIsotopic_iff
+#print axioms MappingTorus.LatticeModel.Data.smoothIsotopic_iff
+#check @MappingTorus.LatticeModel.Data.isotopyClassEquiv
+#print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv
+#check @MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
+#print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
