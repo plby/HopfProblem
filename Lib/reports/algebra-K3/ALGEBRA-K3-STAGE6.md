@@ -526,8 +526,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B35 — `Lib.Geometry.Manifold.Equivariant.AffineSections Lib.Topology.Equivariant.AffineSections`
 
-- commit: (this commit)
+- commit: `1907a02e`
 - outputs (2): invariant_partition finite_quotient_compact_preimage
 - focused check: `lake.sh build Lib.Geometry.Manifold.Equivariant.AffineSections Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2754 jobs).`
 - axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helpers: `smul_mem_saturation`, `isOpen_saturation`, `locallyFinite_translates`, `invariant_bump`.
+
+### B36 — `Lib.Geometry.Manifold.Equivariant.AffineSections`
+
+- commit: (this commit)
+- outputs (1): smooth_section
+- focused check: `lake.sh build Lib.Geometry.Manifold.Equivariant.AffineSections` → `Build completed successfully (2754 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+- note: N36 lists N33 (returned) as a backward node; this proof uses neither N33 declaration.

@@ -46,10 +46,11 @@ append the receipt entry, commit (one boundary per commit).
 - B32 (N32) same file — continuous global equivariant section.
 - B34 (N34) same file — precise relatively compact slices for proper actions.
 - B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
+- B36 (N36) manifold file — smooth equivariant affine section (proof does not use N33).
 
 ## Next
 
-- B36 (N36) manifold file — smooth equivariant sections.
+- B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — integral cocycles.
 
 ## Blocked / returns
 

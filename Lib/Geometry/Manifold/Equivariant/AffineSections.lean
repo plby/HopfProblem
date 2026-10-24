@@ -346,6 +346,53 @@ theorem invariant_partition (hG : ∀ g : G, ContMDiff I I ∞ (fun x : U => g �
   · change B i (g • z) / Tt (g • z) = B i z / Tt z
     rw [hBi, hTi]
 
+/-- A smooth proper action of a discrete group with Hausdorff paracompact orbit space carries a
+smooth equivariant affine section `h (g x) = R_g h(x) + λ_g`. -/
+theorem smooth_section (hG : ∀ g : G, ContMDiff I I ∞ (fun x : U => g • x))
+    (R : G →* (E ≃L[ℝ] E)) (coc : G → E) (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) :
+    ∃ h : U → E, ContMDiff I (𝓘(ℝ, E)) ∞ h ∧ ∀ g x, h (g • x) = R g (h x) + coc g := by
+  classical
+  have : LocallyCompactSpace H := I.locallyCompactSpace
+  have : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace H U
+  choose hfin P hPo huP _hPU _hPc hPstab hPdis using
+    fun u : U => proper_slices (G := G) u Set.univ Filter.univ_mem
+  have hloc : ∀ u, ∃ h : U → E, (∀ z ∈ saturation (G := G) (P u), ContMDiffAt I (𝓘(ℝ, E)) ∞ h z) ∧
+      ∀ g y, y ∈ saturation (G := G) (P u) → h (g • y) = R g (h y) + coc g := fun u => by
+    haveI := Fintype.ofFinite (MulAction.stabilizer G u)
+    obtain ⟨h, -, h2, h3⟩ := local_section u (P u) (hPo u) (huP u) (hPstab u) (hPdis u) R coc hcoc
+    refine ⟨h, ?_, h3⟩
+    rintro _ ⟨g, y, hy, rfl⟩
+    have hopen : IsOpen ((fun w => g⁻¹ • w) ⁻¹' P u) := (hPo u).preimage (continuous_const_smul _)
+    apply (contMDiffAt_const (c := h (g • y))).congr_of_eventuallyEq
+    filter_upwards [hopen.mem_nhds (by simpa using hy)] with w hw
+    have hw' : w = g • (g⁻¹ • w) := (smul_inv_smul g w).symm
+    rw [hw', h2 g _ hw, h2 g y hy]
+  choose hl hls hle using hloc
+  obtain ⟨ρ, hρ, hρi⟩ := invariant_partition I hG P hPo (fun u => ⟨u, 1, u, huP u, one_smul _ _⟩)
+  refine ⟨fun z => ∑ᶠ u, ρ u z • hl u z, ρ.contMDiff_finsum_smul fun u z hz =>
+    hls u z (hρ u hz), fun g z => ?_⟩
+  have hterm : ∀ u, ρ u (g • z) • hl u (g • z) = ρ u z • (R g (hl u z) + coc g) := by
+    intro u
+    rw [hρi]
+    by_cases h0 : ρ u z = 0
+    · rw [h0, zero_smul, zero_smul]
+    · rw [hle u g z (hρ u (subset_tsupport _ h0))]
+  simp only [hterm]
+  set t := (ρ.locallyFinite.point_finite z).toFinset
+  have ht : ∀ (X : U → E), Function.support (fun u => ρ u z • X u) ⊆ (t : Set U) := by
+    intro X u hu
+    simp only [t, Set.Finite.coe_toFinset, Function.mem_support]
+    intro h0
+    exact hu (by simp only [h0, zero_smul])
+  have hone : ∑ u ∈ t, ρ u z = 1 := by
+    rw [← finsum_eq_sum_of_support_subset (fun u => ρ u z) (by
+      intro u hu
+      simpa [t] using hu)]
+    exact ρ.sum_eq_one (Set.mem_univ z)
+  rw [finsum_eq_sum_of_support_subset _ (ht _), finsum_eq_sum_of_support_subset _ (ht _)]
+  exact (affine_weighted_sum t (fun u => ρ u z) (fun u => hl u z) hone
+    (R g : E →L[ℝ] E) (coc g)).symm
+
 end Smooth
 
 end EquivariantAffine
