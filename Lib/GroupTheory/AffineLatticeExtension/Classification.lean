@@ -583,7 +583,7 @@ instance realSpace_continuousAdd : ContinuousAdd (RealSpace K) :=
   IsModuleTopology.toContinuousAdd ℝ (RealSpace K)
 
 /-- The homeomorphism `ℝ ⊗ K ≃ ℝ ⊗ L` of a lattice isomorphism. -/
-def realHomeomorph [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)  
+def realHomeomorph [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)
       : RealSpace K ≃ₜ RealSpace L where
   toEquiv := (realEquiv f).toEquiv
   continuous_toFun := IsModuleTopology.continuous_of_linearMap (realEquiv f).toLinearMap
@@ -645,7 +645,7 @@ theorem deckMap_coherence [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free
   ⟨MulEquiv.ext fun _ => deck_ext (cyclicCongr_trans_apply _ _ _) (realEquiv_trans_apply _ _ _),
     MulEquiv.ext fun _ => deck_ext rfl (realEquiv_refl_apply _)⟩
 
-theorem realHomeomorph_apply [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)  
+theorem realHomeomorph_apply [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)
       (x : RealSpace K) :
     realHomeomorph f x = realEquiv f x := rfl
 
@@ -769,7 +769,7 @@ theorem deckCharge_values [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteA
     rw [norm_apply, map_sum]
     simp only [gamma_pow_invariant (hinv i), Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
-theorem deckCharge_integral [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+theorem deckCharge_integral [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (x : Deck D) :
     ∃ z : ℤ, (Nat.lcm (D.order 0) (D.order 1) : ℝ) * (deckCharge D gamma hinv x).toAdd = z := by
   let T : Subgroup (Multiplicative ℝ) :=
@@ -910,7 +910,7 @@ theorem nsmul_eq_zero_of_free [Module.Free ℤ K] {n : ℕ} (hn : n ≠ 0) {k : 
   rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
   exact (mul_eq_zero.1 this).resolve_left (by exact_mod_cast hn)
 
-theorem deck_torsion_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+theorem deck_torsion_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hinv : ∀ i k, gamma (D.linear i k) = gamma k)
     (hcop : ∀ i, Int.gcd (gamma (D.vector i)) (D.order i) = 1) :
     ∀ x : Deck D, IsOfFinOrder x → x = 1 := by

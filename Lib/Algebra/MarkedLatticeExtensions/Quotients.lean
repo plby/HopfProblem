@@ -509,7 +509,7 @@ theorem torusCharacter_ker_connected [Module.Free ℤ K] [Module.Finite ℤ K] (
   rw [this]
   exact isConnected_range (torusMk_continuous.comp (realMap_continuous _))
 
-theorem nonprimitive_kernel_components [Module.Free ℤ K] [Module.Finite ℤ K]  
+theorem nonprimitive_kernel_components [Module.Free ℤ K] [Module.Finite ℤ K]
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) (d : ℕ) (hd : 0 < d) :
     Nat.card (ConnectedComponents ((torusCharacter ((d : ℤ) • gamma)).ker)) = d ∧
     (ConnectedSpace ((torusCharacter ((d : ℤ) • gamma)).ker) ↔ d = 1) := by
@@ -869,7 +869,7 @@ theorem characterOne_spec (gamma : K →+ ℤ) (hgamma : Function.Surjective gam
 
 /-- The central quotient of the deck group by the translations in the kernel of a primitive
 invariant character, as an extension of the free product by `ℤ`. -/
-def centralDeckExtension [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+def centralDeckExtension [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
     GroupExtension (Multiplicative ℤ) (Deck D ⧸ characterKernelTranslations D gamma hinv)
@@ -917,7 +917,7 @@ def centralRelators (m : Fin 2 → ℕ) (ell : Fin 2 → ℤ) : Set (FreeGroup (
     (FreeGroup.of none)⁻¹ * (FreeGroup.of (some i))⁻¹) ∨
     ∃ i, r = FreeGroup.of (some i) ^ m i * (FreeGroup.of none ^ ell i)⁻¹}
 
-theorem centralDeck_central [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+theorem centralDeck_central [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
     (centralDeckExtension D gamma hgamma hinv).inl.range ≤ Subgroup.center _ := by
@@ -976,7 +976,7 @@ theorem centralGenerators_relators [Module.Free ℤ K] [Module.Finite ℤ K] (D 
     rw [← QuotientGroup.mk_pow, deck_power]
 
 /-- The presentation of the central quotient of the deck group. -/
-def centralPresentation [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+def centralPresentation [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
     PresentedGroup (centralRelators D.order (fun i => gamma (D.vector i))) ≃*
@@ -1067,7 +1067,7 @@ def centralPresentation [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAff
         exact MonoidHom.mem_range.2 ⟨PresentedGroup.of (some a.1) ^ a.2.toAdd.val, by
           rw [map_pow, hφ]; rfl⟩)
 
-theorem centralPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) 
+theorem centralPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (s : K) (hs : gamma s = 1) :
     centralPresentation D gamma hgamma hinv (PresentedGroup.of none) =

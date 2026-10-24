@@ -26,7 +26,7 @@ Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, su
 ## Review fixes (2026-10-24)
 Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES), in this order; one commit per item.
-1. H1 trailing whitespace (Quotients.lean, Classification.lean) — pending
+1. H1 trailing whitespace (Quotients.lean, Classification.lean) — done
 2. H2 `open CategoryTheory Topology` → `open CategoryTheory` (Quotients.lean) — pending
 3. H4 + M8 linter residue and template context noise — pending
 4. M1 `extract_congr` → Lib/Algebra/MarkedLatticeExtensions/Basic.lean — pending
