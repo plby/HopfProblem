@@ -190,6 +190,29 @@ theorem boundary_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
     rfl
   · exact hid 0 y hy
 
+/-- An isotopy of an open end `A × (0, a)` of a Hausdorff space, preserving the end parameter and
+the identity from the radius `d` on, extends by the identity when the truncated end
+`A × (0, d]` has closed image. -/
+theorem open_end_extension {A : Type u} [TopologicalSpace A]
+    {O : Type v} [TopologicalSpace O] [T2Space O]
+    (a d : ℝ) (hd : 0 < d) (hda : d < a)
+    (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
+    (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
+    (J : Isotopy (A × Ioo (0 : ℝ) a))
+    (hr : ∀ t z, (J.maps t z).2 = z.2)
+    (hs : ∀ t z, d ≤ (z.2 : ℝ) → J.maps t z = z) :
+    ∃ K : Isotopy O, (∀ t z, K.maps t (e z) = e (J.maps t z)) ∧
+      ∀ t y, y ∉ e '' {z | (z.2 : ℝ) ≤ d} → K.maps t y = y := by
+  obtain ⟨ψ, hψ, hψ', hψi, hψo⟩ := extend_family e he _ hc J.maps J.eval J.invEval
+    (fun t z hz => hs t z (le_of_lt (not_le.mp hz)))
+  refine ⟨⟨ψ, hψ, hψ', ?_⟩, hψi, hψo⟩
+  ext y
+  by_cases hy : y ∈ Set.range e
+  · obtain ⟨x, rfl⟩ := hy
+    rw [hψi, J.initial]
+    rfl
+  · exact hψo 0 y (fun h => hy (Set.image_subset_range e _ h))
+
 end Collar
 
 end

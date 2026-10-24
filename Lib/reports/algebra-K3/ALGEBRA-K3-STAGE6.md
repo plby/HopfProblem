@@ -437,8 +437,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B23 — `Lib.Topology.Collar.Extension Lib.Geometry.Manifold.Collar.Extension`
 
-- commit: (this commit)
+- commit: `8f1a4658`
 - outputs (8): Isotopy boundary_extension smooth_extension mk maps eval invEval initial
 - focused check: `lake.sh build Lib.Topology.Collar.Extension Lib.Geometry.Manifold.Collar.Extension` → `Build completed successfully (2752 jobs).`
 - axioms (8 names): 8 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helpers: `extendMap` (+`_apply`, `_of_not_mem`, `_of_not_mem_image`), `continuous_extendMap`, `extendHomeomorph` (+`_apply`, `_symm_apply`), `symm_apply_of_not_mem`, `extend_family`; private `contMDiff_extendMap`. The topological file omits `open scoped ContDiff Manifold BigOperators` (its recorded Mathlib imports do not provide these namespaces; no declaration uses them).
+
+### B24 — `Lib.Topology.Collar.Extension Lib.Topology.MappingTorus.TranslationCollar`
+
+- commit: (this commit)
+- outputs (3): open_end_extension joint_end_correction smooth_joint_end_correction
+- focused check: `lake.sh build Lib.Topology.Collar.Extension Lib.Topology.MappingTorus.TranslationCollar` → `Build completed successfully (8823 jobs).`
+- axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `familyScaled`, `familyCutoff` (+`_mk`, `_joint`); private `radialCutoff` (+3 lemmas), `endSection`. Imports added to TranslationCollar per ledger: `Lib.Topology.Collar.Extension`, `Lib.Geometry.Manifold.Collar.Extension`.

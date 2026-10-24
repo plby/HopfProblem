@@ -13459,3 +13459,12 @@ is an evidence command rather than library content.
 #print axioms Collar.Isotopy.invEval
 #check @Collar.Isotopy.initial
 #print axioms Collar.Isotopy.initial
+
+/-! ## `Lib.Topology.Collar.Extension`, `Lib.Topology.MappingTorus.TranslationCollar` (B24) -/
+
+#check @Collar.open_end_extension
+#print axioms Collar.open_end_extension
+#check @MappingTorus.LatticeModel.Data.joint_end_correction
+#print axioms MappingTorus.LatticeModel.Data.joint_end_correction
+#check @MappingTorus.LatticeModel.Data.smooth_joint_end_correction
+#print axioms MappingTorus.LatticeModel.Data.smooth_joint_end_correction

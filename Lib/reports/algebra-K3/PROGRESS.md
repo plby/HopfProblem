@@ -35,10 +35,11 @@ append the receipt entry, commit (one boundary per commit).
 - B21 (N21) same file — smooth untwisting for arbitrary M.
 - B22 (N22) `Lib/Topology/MappingTorus/TranslationCollar.lean` — cutoff isotopy on a product collar, joint continuity and smoothness, converse.
 - B23 (N23) `Lib/Topology/Collar/Extension.lean`, `Lib/Geometry/Manifold/Collar/Extension.lean` — isotopies, extension by the identity (continuous and smooth), boundary collars.
+- B24 (N24) `Collar.open_end_extension`; `joint_end_correction`, `smooth_joint_end_correction` in TranslationCollar — open ends.
 
 ## Next
 
-- B24 (N24) `Lib/Topology/Collar/Extension.lean` + `Lib/Topology/MappingTorus/TranslationCollar.lean` — open ends.
+- B25 (N25) `Lib/Topology/Collar/Extension.lean` — end family extension.
 
 ## Blocked / returns
 
