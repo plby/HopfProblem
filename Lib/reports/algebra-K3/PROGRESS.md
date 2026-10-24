@@ -44,11 +44,12 @@ append the receipt entry, commit (one boundary per commit).
 - B30 (N30) `Lib/Topology/Equivariant/AffineSections.lean` — finite affine averages.
 - B31 (N31) same file — precise slices, saturations, local sections.
 - B32 (N32) same file — continuous global equivariant section.
+- B34 (N34) same file — precise relatively compact slices for proper actions.
 
 ## Next
 
-- B33 (N33) same file — affine interpolation.
+- B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` + topological file — invariant smooth partition of unity.
 
 ## Blocked / returns
 
-- none.
+- N33 / B33 → Stage 5: `interpolate`'s `∀ t` elaborates as `t : ℕ` and is then false; needs `(t : ℝ)`. Not committed; draft proof (real `t`) in the seat scratch. See receipt. N36/N38 implemented without using N33.

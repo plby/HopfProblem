@@ -505,7 +505,21 @@ the boundary, from a separate file importing the destination module).
 
 ### B32 — `Lib.Topology.Equivariant.AffineSections`
 
-- commit: (this commit)
+- commit: `308e8609`
 - outputs (1): continuous_section
 - focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B33 — RETURNED to Stage 5 (N33), not committed
+
+- node: N33 (`EquivariantAffine.interpolate`, `EquivariantAffine.smooth_interpolation`).
+- cause: in the recorded signature of `interpolate` the second conjunct reads `∀ t g x, (1-t) • h₀ (g • x)+t • h₁ (g • x) = R g ((1-t) • h₀ x+t • h₁ x)+coc g` with no type ascription on `t`; it elaborates with `t : ℕ` (the align seat's own consumer log shows `∀ (t : ℕ) (g : G) (x : U)`, line 2384 of `K3Revision_InterfaceConsumerCheck.log`). With truncated subtraction the statement is false: `G = ℤ` acting on `U = ℝ` by translation, `E = ℝ`, `R` trivial, `coc g = g`, `h₀ = h₁ = id` satisfy the hypotheses, and at `t = 2`, `g = 1` the left side is `2(x+1)` and the right side `2x + 1`. The textbook (P022, P024: affine interpolation for real `t ∈ [0, 1]`) intends `t : ℝ`; the material fix is the ascription `∀ (t : ℝ) g x`. The proof for `t : ℝ` is kept outside the tree (scratch) and is ready once the signature is corrected.
+- dependents: N36 and N38 list N33 as a backward node. Their proofs here do not use either N33 declaration (the interpolation they need is the real-parameter one, written inline), so they are implemented on their own signatures; the coordinator may hold them until N33 is corrected.
+
+### B34 — `Lib.Topology.Equivariant.AffineSections`
+
+- commit: (this commit)
+- outputs (1): proper_slices
+- focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+- note: `open Pointwise in` is local to the proof (set translates `g • K`); the recorded statement does not use it.

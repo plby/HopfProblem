@@ -201,6 +201,87 @@ theorem continuous_section [ContinuousConstSMul G U]
   exact (affine_weighted_sum t (fun i => ρU i u) (fun i => hl i u) hone
     (R g : E →L[ℝ] E) (coc g)).symm
 
+open Pointwise in
+/-- A proper action of a discrete group on a locally compact Hausdorff space has finite
+stabilizers and arbitrarily small relatively compact precise slices. -/
+theorem proper_slices [TopologicalSpace G] [DiscreteTopology G]
+    [ContinuousSMul G U] [ProperSMul G U] [T2Space U] [LocallyCompactSpace U]
+    (x : U) (W : Set U) (hW : W ∈ 𝓝 x) :
+    Finite (MulAction.stabilizer G x) ∧ ∃ V : Set U,
+      IsOpen V ∧ x ∈ V ∧ V ⊆ W ∧ IsCompact (closure V) ∧
+      (∀ h : MulAction.stabilizer G x, (fun y => (h : G) • y) '' V = V) ∧
+      ∀ g : G, g ∉ MulAction.stabilizer G x → Disjoint ((fun y => g • y) '' V) V := by
+  classical
+  obtain ⟨K, hKx, hKW, hK⟩ := local_compact_nhds hW
+  set F : Set G := {g | (g • K ∩ K).Nonempty}
+  have hF : F.Finite := (ProperSMul.isCompact_setOfPred_inter_nonempty hK hK).finite_of_discrete
+  have hxK : x ∈ K := mem_of_mem_nhds hKx
+  have hstabF : (MulAction.stabilizer G x : Set G) ⊆ F := by
+    intro k hk
+    have hk' : k • x = x := hk
+    exact ⟨x, hk' ▸ Set.smul_mem_smul_set hxK, hxK⟩
+  have hfin : (MulAction.stabilizer G x : Set G).Finite := hF.subset hstabF
+  haveI : Finite (MulAction.stabilizer G x) := hfin.to_subtype
+  refine ⟨inferInstance, ?_⟩
+  -- separating neighbourhoods for the finitely many non-stabilizing elements of F
+  have hsep : ∀ g : G, g ∉ MulAction.stabilizer G x → ∃ N : Set U, IsOpen N ∧ x ∈ N ∧
+      Disjoint ((fun y => g • y) '' N) N := by
+    intro g hg
+    have hne : g • x ≠ x := hg
+    obtain ⟨A, B, hA, hB, hxA, hgxB, hAB⟩ := t2_separation hne.symm
+    refine ⟨A ∩ (fun y => g • y) ⁻¹' B, hA.inter (hB.preimage (continuous_const_smul g)),
+      ⟨hxA, hgxB⟩, ?_⟩
+    rw [Set.disjoint_left]
+    rintro _ ⟨y, hy, rfl⟩ hy'
+    exact Set.disjoint_left.mp hAB hy'.1 hy.2
+  choose! N hNo hxN hNd using hsep
+  set F' : Set G := F \ (MulAction.stabilizer G x : Set G)
+  have hF' : F'.Finite := hF.subset Set.diff_subset
+  set V₀ : Set U := interior K ∩ ⋂ g ∈ F', N g
+  have hV₀o : IsOpen V₀ := isOpen_interior.inter
+    (hF'.isOpen_biInter fun g hg => hNo g hg.2)
+  have hxV₀ : x ∈ V₀ := ⟨mem_interior_iff_mem_nhds.mpr hKx,
+    Set.mem_iInter₂.mpr fun g hg => hxN g hg.2⟩
+  set V : Set U := ⋂ h : MulAction.stabilizer G x, (fun y => ((h : G))⁻¹ • y) ⁻¹' V₀
+  have hVo : IsOpen V := isOpen_iInter_of_finite fun h =>
+    hV₀o.preimage (continuous_const_smul _)
+  have hxV : x ∈ V := Set.mem_iInter.mpr fun h => by
+    have hh : ((h : G))⁻¹ • x = x := by
+      have : (h : G) • x = x := h.2
+      rw [inv_smul_eq_iff, this]
+    simp only [Set.mem_preimage, hh, hxV₀]
+  have hVV₀ : V ⊆ V₀ := fun y hy => by
+    have := Set.mem_iInter.mp hy 1
+    simpa using this
+  have hVK : V ⊆ K := fun y hy => interior_subset (hVV₀ hy).1
+  have hKc : IsClosed K := hK.isClosed
+  refine ⟨V, hVo, hxV, hVK.trans hKW, hK.of_isClosed_subset isClosed_closure
+    (closure_minimal hVK hKc), ?_, ?_⟩
+  · have hmem : ∀ k : MulAction.stabilizer G x, ∀ y, y ∈ V → (k : G) • y ∈ V := by
+      intro k y hy
+      refine Set.mem_iInter.mpr fun h => ?_
+      have := Set.mem_iInter.mp hy (k⁻¹ * h)
+      simp only [Set.mem_preimage, Subgroup.coe_mul, Subgroup.coe_inv, mul_inv_rev, inv_inv,
+        mul_smul] at this ⊢
+      exact this
+    intro k
+    ext y
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact hmem k z hz
+    · intro hy
+      refine ⟨((k : G))⁻¹ • y, ?_, smul_inv_smul _ _⟩
+      have := hmem k⁻¹ y hy
+      simpa using this
+  · intro g hg
+    rw [Set.disjoint_left]
+    rintro _ ⟨y, hy, rfl⟩ hgy
+    have hgF : g ∈ F := ⟨g • y, Set.smul_mem_smul_set (hVK hy), hVK hgy⟩
+    have hgF' : g ∈ F' := ⟨hgF, hg⟩
+    have hyN : y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hy).2 g hgF'
+    have hgyN : g • y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hgy).2 g hgF'
+    exact Set.disjoint_left.mp (hNd g hg) ⟨y, hyN, rfl⟩ hgyN
+
 end EquivariantAffine
 
 end
