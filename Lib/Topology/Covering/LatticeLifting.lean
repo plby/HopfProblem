@@ -198,6 +198,61 @@ theorem fibre_topology (D : Data E) [FiniteDimensional ℝ E]
     rw [← hKu]
     exact hK.image D.lattice.continuous_mkQ
 
+/-- A map from a simply connected, locally path-connected space into the torus has a unique
+continuous lift through a prescribed point of the fibre. -/
+theorem lift_unique (D : Data E) [DiscreteTopology D.lattice]
+    {U : Type v} [TopologicalSpace U] [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
+    (f : C(U, D.Fibre)) (a : U) (x : E) (hx : D.lattice.mkQ x = f a) :
+    ∃! b : C(U, E), b a = x ∧ ∀ y, D.lattice.mkQ (b y) = f y := by
+  obtain ⟨b, ⟨hba, hbf⟩, huniq⟩ :=
+    (D.lattice_covering.1).existsUnique_continuousMap_lifts f a x hx
+  refine ⟨b, ⟨hba, fun y => congrFun hbf y⟩, ?_⟩
+  rintro b' ⟨hb'a, hb'f⟩
+  exact huniq b' ⟨hb'a, funext hb'f⟩
+
+/-- Two lifts of the same map on a connected space differ by one lattice vector. -/
+theorem lifts_differ (D : Data E) [DiscreteTopology D.lattice]
+    {U : Type v} [TopologicalSpace U] [ConnectedSpace U]
+    (b b' : C(U, E)) (h : ∀ y, D.lattice.mkQ (b y) = D.lattice.mkQ (b' y)) :
+    ∃ l : D.lattice, ∀ y, b' y = b y + l := by
+  let g : U → D.lattice := fun y => ⟨b' y - b y, (Submodule.Quotient.eq D.lattice).mp (h y).symm⟩
+  have hg : Continuous g := ((b'.continuous.sub b.continuous)).subtype_mk _
+  obtain ⟨y₀⟩ := (inferInstance : Nonempty U)
+  refine ⟨g y₀, fun y => ?_⟩
+  have hc : g y = g y₀ := PreconnectedSpace.constant inferInstance hg
+  have := congrArg Subtype.val hc
+  simp only [g] at this
+  change b' y = b y + (b' y₀ - b y₀)
+  rw [← this]
+  abel
+
+/-- A continuous lift of a smooth map into the torus is smooth. -/
+theorem lift_smooth (D : Data E) [DiscreteTopology D.lattice]
+    {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type w} [TopologicalSpace H] {U : Type*} [TopologicalSpace U] [ChartedSpace H U]
+    (I : ModelWithCorners ℝ F H) (f : U → D.Fibre) (b : C(U, E))
+    (hf : ContMDiff I (𝓘(ℝ, E)) ∞ f) (hb : ∀ y, D.lattice.mkQ (b y) = f y) :
+    ContMDiff I (𝓘(ℝ, E)) ∞ b := by
+  have := isManifold_fibre D.lattice
+  intro y
+  set hq := DiscreteQuotient.quotient_localHomeomorph D.lattice
+  set e := hq.localInverseAt (b y)
+  have hsrc : f y ∈ e.source := by
+    rw [← hb y]
+    exact hq.apply_self_mem_localInverseAt_source
+  have hsmooth : ContMDiffAt I (𝓘(ℝ, E)) ∞ (e ∘ f) y :=
+    ((contMDiffOn_localInverse D.lattice (b y)).contMDiffAt (e.open_source.mem_nhds hsrc)).comp
+      y (hf y)
+  apply hsmooth.congr_of_eventuallyEq
+  have htgt : ∀ᶠ z in 𝓝 y, b z ∈ e.target :=
+    b.continuous.continuousAt (e.open_target.mem_nhds hq.self_mem_localInverseAt_target)
+  filter_upwards [htgt] with z hz
+  rw [Function.comp_apply, ← hb z]
+  have h1 := e.right_inv hz
+  have h2 : e.symm (b z) = D.lattice.mkQ (b z) := congrFun (hq.localInverseAt_symm (b y)) (b z)
+  rw [h2] at h1
+  exact h1.symm
+
 end Data
 
 end MappingTorus.LatticeModel

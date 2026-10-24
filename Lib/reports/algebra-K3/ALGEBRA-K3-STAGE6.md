@@ -294,8 +294,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B04 — `Lib.Topology.MappingTorus.LatticeModelManifold`
 
-- commit: (this commit)
+- commit: `6563214b`
 - outputs (11): total_topology total_covering total_projection_surjective totalChartedSpace total_smooth base base_mk base_bundle positive_deck_free positive_deck_proper total_dimension
 - focused check: `lake.sh build Lib.Topology.MappingTorus.LatticeModelManifold` → `Build completed successfully (8736 jobs).`
 - axioms (11 names): 11 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: `totalChartedSpace` carries `@[instance_reducible]` (reducibility hint, as on `IsLocalHomeomorph.chartedSpace`; silences the class-def reducibility warning). Public helpers: `affineLift` (+`_apply`, `_symm_apply`, `_zpow_add`, `_zpow_contDiff`), `monodromy_mem`, `monodromy_symm_mem`, `monodromy_zpow_mem`, `monodromy_zpow_linear`, `monodromy_zpow_add`, `mkQ_affineLift_zpow`, `point_eq_point_iff`, `projection` (+`_apply`), `point_surjective`, `continuous_point`, `isOpenMap_point`, `deckPerm` (+`_apply`, `_mem`), `deckGroup`, `deckGroup_smooth`, `projection_isQuotientCoveringMap`, `torusHomeomorph` (+`_point`, `_base`).
+
+### B05 — `Lib.Topology.Covering.LatticeLifting`
+
+- commit: (this commit)
+- outputs (3): lift_unique lifts_differ lift_smooth
+- focused check: `lake.sh build Lib.Topology.Covering.LatticeLifting` → `Build completed successfully (8735 jobs).`
+- axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0

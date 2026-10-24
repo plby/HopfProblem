@@ -16,10 +16,11 @@ append the receipt entry, commit (one boundary per commit).
 - B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean` — lattice covering, smooth torus, disjoint balls.
 - B03 (N03) same file — Hausdorff, second countable, compact torus; parallelepiped representatives.
 - B04 (N04) `Lib/Topology/MappingTorus/LatticeModelManifold.lean` — covering projection, charts, smooth structure, base circle and bundle charts, topology, deck freeness/properness, dimension.
+- B05 (N05) same file — unique continuous lifts, lifts differ by a lattice vector, smooth lifts.
 
 ## Next
 
-- B05 (N05) `Lib/Topology/Covering/LatticeLifting.lean` — lifts.
+- B06 (N06) `Lib/Topology/MappingTorus/TranslationDefect.lean` (append to the existing file).
 
 ## Blocked / returns
 

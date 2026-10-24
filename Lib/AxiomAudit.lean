@@ -13236,3 +13236,12 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.positive_deck_proper
 #check @MappingTorus.LatticeModel.Data.total_dimension
 #print axioms MappingTorus.LatticeModel.Data.total_dimension
+
+/-! ## `Lib.Topology.Covering.LatticeLifting` (B05) -/
+
+#check @MappingTorus.LatticeModel.Data.lift_unique
+#print axioms MappingTorus.LatticeModel.Data.lift_unique
+#check @MappingTorus.LatticeModel.Data.lifts_differ
+#print axioms MappingTorus.LatticeModel.Data.lifts_differ
+#check @MappingTorus.LatticeModel.Data.lift_smooth
+#print axioms MappingTorus.LatticeModel.Data.lift_smooth
