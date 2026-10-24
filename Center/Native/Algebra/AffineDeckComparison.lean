@@ -40,9 +40,6 @@ def homeomorphToPerm : (UpperHalfPlane ≃ₜ UpperHalfPlane) →* Equiv.Perm Up
 def nativeCFPEquiv : CyclicFreeProduct nativeAffineData.order ≃* Center.Native.Γ :=
   binaryCyclicEquiv 3 4
 
-theorem nativeCFPEquiv_apply (g : CyclicFreeProduct nativeAffineData.order) :
-    nativeCFPEquiv g = binaryCyclicEquiv 3 4 g := rfl
-
 theorem nativeCFPEquiv_gen_zero :
     nativeCFPEquiv (cyclicGenerator nativeAffineData.order 0) = Center.Native.a₁ :=
   (binaryCyclicEquiv_generators 3 4).1
@@ -75,11 +72,6 @@ def nativeRealizeHomeo (x : Deck nativeAffineData) :
     (Center.Native.affineHomeo (nativeMatrix x.base : Center.Native.M4)
       ((nativeMatrix x.base)⁻¹ : GL (Fin 4) ℤ).val (nativeMatrix x.base).mul_inv
       (nativeMatrix x.base).inv_mul (nativeRealEquiv x.shift))
-
-theorem nativeRealizeHomeo_apply (x : Deck nativeAffineData) (p : Center.Native.Total 4) :
-    nativeRealizeHomeo x p = (Center.Native.baseAction (nativeCFPEquiv x.base) p.1,
-      (Center.Native.realMat (nativeMatrix x.base : Center.Native.M4)).mulVec p.2 +
-        nativeRealEquiv x.shift) := rfl
 
 /-- The realization of the deck group on `ℍ × ℝ⁴`. -/
 def nativeRealize : Deck nativeAffineData →* (Center.Native.Total 4 ≃ₜ Center.Native.Total 4) where

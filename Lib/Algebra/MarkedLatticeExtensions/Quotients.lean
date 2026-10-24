@@ -133,9 +133,6 @@ def circleLift (s : L) : AddCircle (1 : ℝ) →+ LatticeTorus L :=
       change torusMk ((n • (1 : ℝ)) • latticeInclusion s) = 0
       rw [smul_assoc, one_smul, ← map_zsmul, torusMk_latticeInclusion])
 
-theorem circleLift_mk (s : L) (r : ℝ) :
-    circleLift s (r : AddCircle (1 : ℝ)) = torusMk (r • latticeInclusion s) := rfl
-
 theorem circleLift_continuous (s : L) : Continuous (circleLift s) :=
   (QuotientAddGroup.isQuotientMap_mk _).continuous_iff.2
     (torusMk_continuous.comp (continuous_id.smul continuous_const))
@@ -244,11 +241,6 @@ theorem torusCharacter_torusProductHomeomorph [Module.Free ℤ K] [Module.Finite
     (hs : E.rightHom s = 1) (q : LatticeTorus K × AddCircle (1 : ℝ)) :
     torusCharacter E.rightHom (torusProductHomeomorph E s hs q) = q.2 :=
   congrArg Prod.snd ((torusProductHomeomorph E s hs).symm_apply_apply q)
-
-theorem torusProductHomeomorph_symm_snd [Module.Free ℤ K] [Module.Finite ℤ K]
-    [Module.Free ℤ L] [Module.Finite ℤ L] (E : MarkedExtension G K L I) (s : L)
-    (hs : E.rightHom s = 1) (x : LatticeTorus L) :
-    ((torusProductHomeomorph E s hs).symm x).2 = torusCharacter E.rightHom x := rfl
 
 /-- A chosen vector of charge one. -/
 def chargeOne (E : MarkedExtension G K L I) : L := (E.rightHom_surjective 1).choose
