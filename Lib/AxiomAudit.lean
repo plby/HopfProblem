@@ -12940,3 +12940,52 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.curveMeromorphic_root_based_unique
 #check ComplexGeometry.curveMeromorphic_holomorphic_iff
 #print axioms ComplexGeometry.curveMeromorphic_holomorphic_iff
+
+#check ComplexGeometry.lowerHalfPlaneOpen
+#print axioms ComplexGeometry.lowerHalfPlaneOpen
+#check ComplexGeometry.LowerHalfPlane
+#print axioms ComplexGeometry.LowerHalfPlane
+#check ComplexGeometry.lowerAtlas
+#print axioms ComplexGeometry.lowerAtlas
+#check ComplexGeometry.lowerToUpper
+#print axioms ComplexGeometry.lowerToUpper
+#check ComplexGeometry.lowerToUpper_biholomorphic
+#print axioms ComplexGeometry.lowerToUpper_biholomorphic
+#check ComplexGeometry.lowerFirst
+#print axioms ComplexGeometry.lowerFirst
+#check ComplexGeometry.lowerSecond
+#print axioms ComplexGeometry.lowerSecond
+#check ComplexGeometry.ModularLowerGroup
+#print axioms ComplexGeometry.ModularLowerGroup
+#check ComplexGeometry.modularUpperAction
+#print axioms ComplexGeometry.modularUpperAction
+#check ComplexGeometry.modularTriangle
+#print axioms ComplexGeometry.modularTriangle
+#check ComplexGeometry.modularFirstPoint
+#print axioms ComplexGeometry.modularFirstPoint
+#check ComplexGeometry.modularSecondPoint
+#print axioms ComplexGeometry.modularSecondPoint
+#check ComplexGeometry.modularReflectionS
+#print axioms ComplexGeometry.modularReflectionS
+#check ComplexGeometry.modularReflectionU
+#print axioms ComplexGeometry.modularReflectionU
+#check ComplexGeometry.modularReflectionV
+#print axioms ComplexGeometry.modularReflectionV
+#check ComplexGeometry.modularTriangle_marking
+#print axioms ComplexGeometry.modularTriangle_marking
+#check ComplexGeometry.modularTriangle_chamber
+#print axioms ComplexGeometry.modularTriangle_chamber
+#check ComplexGeometry.modular_reflection_products
+#print axioms ComplexGeometry.modular_reflection_products
+#check ComplexGeometry.modularCoordinate
+#print axioms ComplexGeometry.modularCoordinate
+#check ComplexGeometry.modularCoordinate_holomorphic
+#print axioms ComplexGeometry.modularCoordinate_holomorphic
+#check ComplexGeometry.modularCoordinate_normalized
+#print axioms ComplexGeometry.modularCoordinate_normalized
+#check ComplexGeometry.modularBranchedCover
+#print axioms ComplexGeometry.modularBranchedCover
+#check ComplexGeometry.modularBranchedCover_map
+#print axioms ComplexGeometry.modularBranchedCover_map
+#check ComplexGeometry.modularCoordinate_primitive_pole
+#print axioms ComplexGeometry.modularCoordinate_primitive_pole

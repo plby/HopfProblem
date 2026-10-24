@@ -44,19 +44,21 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N14: `bebaa6a7`. Twenty outputs, exact frozen types. Focused build: `Build completed successfully (9060 jobs).` All 120 declaration axiom sets permitted. Full native reflected triangle and exact affine extension.
 
-- C3-N15: this boundary commit. Twenty outputs, exact frozen types. Focused build: `Build completed successfully (9061 jobs).` All 25 declaration axiom sets permitted. Literal native marking and primitive cusp.
+- C3-N15: `1109dff1`. Twenty outputs, exact frozen types. Focused build: `Build completed successfully (9061 jobs).` All 25 declaration axiom sets permitted. Literal native marking and primitive cusp.
+
+- C3-N16: this boundary’s commit. Twenty-four outputs, exact frozen types. Focused build: `Build completed successfully (8732 jobs).` All 149 declaration axiom sets permitted. Full modular triangle, normalized coordinate and branched quotient.
 
 ## In progress
 
-N15 is complete. Twenty-one boundaries are complete; 28 remain.
+N16 is complete. Twenty-two boundaries are complete; 27 remain.
 C3-N11 is returned to Stage 5 for missing general open-curve analytic suppliers.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N16, the lower modular triangle, in
-`Lib/Geometry/Complex/Uniformization/ModularTriangle.lean`.
-Skip the twenty-one completed nodes. Check every definition's explicit binders.
+C3-N17, the marked scalar lift, in
+`Center/Native/Complex/ScalarLift.lean`.
+Skip the twenty-two completed nodes. Check every definition's explicit binders.
 The standard, chain, audit, census, isolation and closure checks must be refreshed
 before the seat finishes; the previous seat's checks passed at the resumed base.
 The final PeriodPlane target closure remains due at packet completion.

@@ -872,6 +872,7 @@ import Lib.Analysis.Complex.RiemannMapping.TriangleGeometry
 import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
 import Lib.Geometry.Complex.Surface.BranchedCover
 import Lib.Geometry.Complex.Surface.MeromorphicRoot
+import Lib.Geometry.Complex.Uniformization.ModularTriangle
 
 /-!
 # Reusable V10 Section 6 library
