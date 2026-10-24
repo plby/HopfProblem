@@ -579,7 +579,14 @@ the boundary, from a separate file importing the destination module).
 
 ### B42 — `Lib.Topology.Equivariant.TranslationCocycles`
 
-- commit: (this commit)
+- commit: `52cce0e7`
 - outputs (2): quotientTranslation quotientTranslation_mk
 - focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
 - axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
+
+### B43 — `Lib.Topology.MappingTorus.Convention`
+
+- commit: (this commit)
+- outputs (3): conventionHomeomorph conventionHomeomorph_mk conventionHomeomorph_base
+- focused check: `lake.sh build Lib.Topology.MappingTorus.Convention` → `Build completed successfully (8821 jobs).`
+- axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]

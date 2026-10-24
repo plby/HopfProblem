@@ -883,6 +883,7 @@ import Lib.Geometry.Manifold.Collar.Extension
 import Lib.Topology.Equivariant.AffineSections
 import Lib.Geometry.Manifold.Equivariant.AffineSections
 import Lib.Topology.Equivariant.TranslationCocycles
+import Lib.Topology.MappingTorus.Convention
 
 /-!
 # Reusable V10 Section 6 library

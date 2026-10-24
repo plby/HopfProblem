@@ -13667,3 +13667,12 @@ is an evidence command rather than library content.
 #print axioms EquivariantTranslation.quotientTranslation
 #check @EquivariantTranslation.quotientTranslation_mk
 #print axioms EquivariantTranslation.quotientTranslation_mk
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B43) -/
+
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph_mk
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_mk
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph_base
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_base
