@@ -63,27 +63,6 @@ theorem nativeQ0_eq : nativeQ0 = !![0,0,0,1; 0,0,6,0; 0,-6,0,0; -1,0,0,0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
 
-/-- Induction over `Γ` along its two generators. -/
-theorem gamma_induction {P : Center.Native.Γ → Prop} (h1 : P 1) (ha₁ : P Center.Native.a₁)
-    (ha₂ : P Center.Native.a₂) (hmul : ∀ x y, P x → P y → P (x * y)) (g : Center.Native.Γ) :
-    P g := by
-  have hpow : ∀ x, P x → ∀ n : ℕ, P (x ^ n) := fun x hx n => by
-    induction n with
-    | zero => simpa using h1
-    | succ n ih => rw [pow_succ]; exact hmul _ _ ih hx
-  induction g using Monoid.Coprod.induction_on with
-  | inl m =>
-    have : m = Multiplicative.ofAdd (1 : ZMod 3) ^ (Multiplicative.toAdd m).val := by
-      rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
-    rw [this, map_pow]
-    exact hpow _ ha₁ _
-  | inr m =>
-    have : m = Multiplicative.ofAdd (1 : ZMod 4) ^ (Multiplicative.toAdd m).val := by
-      rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
-    rw [this, map_pow]
-    exact hpow _ ha₂ _
-  | mul x y hx hy => exact hmul x y hx hy
-
 /-- The increasing enumeration of the `j`-th index pair. -/
 def pairEmb (j : Fin 6) : Fin 2 ↪o Fin 4 :=
   OrderEmbedding.ofStrictMono ![(Center.Native.pairIndex j).1, (Center.Native.pairIndex j).2]

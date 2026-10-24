@@ -113,6 +113,27 @@ theorem Γ.hom_ext {G : Type*} [Group G] {f g : Γ →* G} (h₁ : f a₁ = g a�
   Monoid.Coprod.hom_ext (MonoidHom.ext_multiplicative_zmod 3 h₁)
     (MonoidHom.ext_multiplicative_zmod 4 h₂)
 
+/-- Induction over `Γ` along its two generators. -/
+theorem gamma_induction {P : Center.Native.Γ → Prop} (h1 : P 1) (ha₁ : P Center.Native.a₁)
+    (ha₂ : P Center.Native.a₂) (hmul : ∀ x y, P x → P y → P (x * y)) (g : Center.Native.Γ) :
+    P g := by
+  have hpow : ∀ x, P x → ∀ n : ℕ, P (x ^ n) := fun x hx n => by
+    induction n with
+    | zero => simpa using h1
+    | succ n ih => rw [pow_succ]; exact hmul _ _ ih hx
+  induction g using Monoid.Coprod.induction_on with
+  | inl m =>
+    have : m = Multiplicative.ofAdd (1 : ZMod 3) ^ (Multiplicative.toAdd m).val := by
+      rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
+    rw [this, map_pow]
+    exact hpow _ ha₁ _
+  | inr m =>
+    have : m = Multiplicative.ofAdd (1 : ZMod 4) ^ (Multiplicative.toAdd m).val := by
+      rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val, ofAdd_toAdd]
+    rw [this, map_pow]
+    exact hpow _ ha₂ _
+  | mul x y hx hy => exact hmul x y hx hy
+
 /-! ## The lattice representations -/
 
 /-- `A₁` as an element of `GL(Λ)`. -/
