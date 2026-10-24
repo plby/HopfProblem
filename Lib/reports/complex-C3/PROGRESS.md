@@ -52,18 +52,20 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N31: `873565d7`. Fourteen outputs, exact frozen types. Focused build: `Build completed successfully (8761 jobs).` All 18 declaration axiom sets permitted. Literal untwisting exponential and analytic first-order graph expansion.
 
-- C3-N37: this commit. Thirty outputs, exact frozen types. Focused build: `Build completed successfully (8762 jobs).` All public outputs and 44 named functions have permitted axiom sets. Holomorphic unit-corrected toric action with overlap, group and inverse laws.
+- C3-N37: `117502a5`. Thirty outputs, exact frozen types. Focused build: `Build completed successfully (8762 jobs).` All public outputs and 44 named functions have permitted axiom sets. Holomorphic unit-corrected toric action with overlap, group and inverse laws.
+
+- C3-N39: this commit. Forty-two outputs, exact frozen types. Focused build: `Build completed successfully (8764 jobs).` All public axiom sets permitted. Marked period-plane records and stabilizer invariance.
 
 ## In progress
 
-Twenty-five boundaries are complete; 24 remain. C3-N11 is returned to Stage 5.
+Twenty-six boundaries are complete; 23 remain. C3-N11 is returned to Stage 5.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N39, the period-plane interface, in `Lib/Geometry/Complex/PeriodPlane/MarkedCusp.lean`.
+C3-N43, the real affine gauge, in `Lib/Geometry/Complex/Cusp/RealGauge.lean`.
 N18–N30 are either complete or transitively blocked by N11.
-Independent boundaries remaining: N39, N43.
+Independent boundary remaining: N43.
 Check every definition's explicit binders. Refresh standard/chain/audit/census/
 isolation and closure checks before finishing. The final PeriodPlane closure
 remains due at packet completion.

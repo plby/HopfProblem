@@ -13079,3 +13079,88 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.HolomorphicUnitCocycle.zero
 #check @ComplexGeometry.HolomorphicUnitCocycle.add
 #print axioms ComplexGeometry.HolomorphicUnitCocycle.add
+
+#check @ComplexGeometry.EquivariantPeriodPlane
+#print axioms ComplexGeometry.EquivariantPeriodPlane
+#check @ComplexGeometry.equivariantPeriodPlane_fixed
+#print axioms ComplexGeometry.equivariantPeriodPlane_fixed
+#check @ComplexGeometry.PeriodCuspMark
+#print axioms ComplexGeometry.PeriodCuspMark
+#check @ComplexGeometry.ToricPeriodCuspMark
+#print axioms ComplexGeometry.ToricPeriodCuspMark
+#check @ComplexGeometry.MarkedPeriodPlane
+#print axioms ComplexGeometry.MarkedPeriodPlane
+#check @ComplexGeometry.EquivariantPeriodPlane.mk
+#print axioms ComplexGeometry.EquivariantPeriodPlane.mk
+#check @ComplexGeometry.EquivariantPeriodPlane.family
+#print axioms ComplexGeometry.EquivariantPeriodPlane.family
+#check @ComplexGeometry.EquivariantPeriodPlane.representation
+#print axioms ComplexGeometry.EquivariantPeriodPlane.representation
+#check @ComplexGeometry.EquivariantPeriodPlane.lattice
+#print axioms ComplexGeometry.EquivariantPeriodPlane.lattice
+#check @ComplexGeometry.EquivariantPeriodPlane.covariance
+#print axioms ComplexGeometry.EquivariantPeriodPlane.covariance
+#check @ComplexGeometry.EquivariantPeriodPlane.proper
+#print axioms ComplexGeometry.EquivariantPeriodPlane.proper
+#check @ComplexGeometry.EquivariantPeriodPlane.holomorphic
+#print axioms ComplexGeometry.EquivariantPeriodPlane.holomorphic
+#check @ComplexGeometry.PeriodCuspMark.mk
+#print axioms ComplexGeometry.PeriodCuspMark.mk
+#check @ComplexGeometry.PeriodCuspMark.peripheral
+#print axioms ComplexGeometry.PeriodCuspMark.peripheral
+#check @ComplexGeometry.PeriodCuspMark.radius
+#print axioms ComplexGeometry.PeriodCuspMark.radius
+#check @ComplexGeometry.PeriodCuspMark.positive
+#print axioms ComplexGeometry.PeriodCuspMark.positive
+#check @ComplexGeometry.PeriodCuspMark.less_one
+#print axioms ComplexGeometry.PeriodCuspMark.less_one
+#check @ComplexGeometry.PeriodCuspMark.coordinate
+#print axioms ComplexGeometry.PeriodCuspMark.coordinate
+#check @ComplexGeometry.PeriodCuspMark.target
+#print axioms ComplexGeometry.PeriodCuspMark.target
+#check @ComplexGeometry.PeriodCuspMark.holomorphic
+#print axioms ComplexGeometry.PeriodCuspMark.holomorphic
+#check @ComplexGeometry.PeriodCuspMark.inverse_holomorphic
+#print axioms ComplexGeometry.PeriodCuspMark.inverse_holomorphic
+#check @ComplexGeometry.PeriodCuspMark.shift
+#print axioms ComplexGeometry.PeriodCuspMark.shift
+#check @ComplexGeometry.PeriodCuspMark.primitive
+#print axioms ComplexGeometry.PeriodCuspMark.primitive
+#check @ComplexGeometry.PeriodCuspMark.integralBasis
+#print axioms ComplexGeometry.PeriodCuspMark.integralBasis
+#check @ComplexGeometry.PeriodCuspMark.realBasis
+#print axioms ComplexGeometry.PeriodCuspMark.realBasis
+#check @ComplexGeometry.PeriodCuspMark.complexBasis
+#print axioms ComplexGeometry.PeriodCuspMark.complexBasis
+#check @ComplexGeometry.PeriodCuspMark.integral_compatible
+#print axioms ComplexGeometry.PeriodCuspMark.integral_compatible
+#check @ComplexGeometry.PeriodCuspMark.complex_compatible
+#print axioms ComplexGeometry.PeriodCuspMark.complex_compatible
+#check @ComplexGeometry.PeriodCuspMark.block
+#print axioms ComplexGeometry.PeriodCuspMark.block
+#check @ComplexGeometry.PeriodCuspMark.monodromy
+#print axioms ComplexGeometry.PeriodCuspMark.monodromy
+#check @ComplexGeometry.PeriodCuspMark.correction
+#print axioms ComplexGeometry.PeriodCuspMark.correction
+#check @ComplexGeometry.PeriodCuspMark.correction_holomorphic
+#print axioms ComplexGeometry.PeriodCuspMark.correction_holomorphic
+#check @ComplexGeometry.PeriodCuspMark.quotientFrame
+#print axioms ComplexGeometry.PeriodCuspMark.quotientFrame
+#check @ComplexGeometry.PeriodCuspMark.frame_domain
+#print axioms ComplexGeometry.PeriodCuspMark.frame_domain
+#check @ComplexGeometry.PeriodCuspMark.frame_equation
+#print axioms ComplexGeometry.PeriodCuspMark.frame_equation
+#check @ComplexGeometry.ToricPeriodCuspMark.mk
+#print axioms ComplexGeometry.ToricPeriodCuspMark.mk
+#check @ComplexGeometry.ToricPeriodCuspMark.toPeriodCuspMark
+#print axioms ComplexGeometry.ToricPeriodCuspMark.toPeriodCuspMark
+#check @ComplexGeometry.ToricPeriodCuspMark.unimodular
+#print axioms ComplexGeometry.ToricPeriodCuspMark.unimodular
+#check @ComplexGeometry.ToricPeriodCuspMark.unit_estimate
+#print axioms ComplexGeometry.ToricPeriodCuspMark.unit_estimate
+#check @ComplexGeometry.MarkedPeriodPlane.mk
+#print axioms ComplexGeometry.MarkedPeriodPlane.mk
+#check @ComplexGeometry.MarkedPeriodPlane.plane
+#print axioms ComplexGeometry.MarkedPeriodPlane.plane
+#check @ComplexGeometry.MarkedPeriodPlane.cusp
+#print axioms ComplexGeometry.MarkedPeriodPlane.cusp

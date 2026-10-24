@@ -875,6 +875,7 @@ import Lib.Geometry.Complex.Surface.MeromorphicRoot
 import Lib.Geometry.Complex.Uniformization.ModularTriangle
 import Lib.Geometry.Complex.Cusp.NormalForm
 import Lib.Geometry.Complex.Toric.UnitAction
+import Lib.Geometry.Complex.PeriodPlane.MarkedCusp
 
 /-!
 # Reusable V10 Section 6 library
