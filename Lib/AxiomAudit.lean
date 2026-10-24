@@ -13473,3 +13473,36 @@ is an evidence command rather than library content.
 
 #check @Collar.end_family_extension
 #print axioms Collar.end_family_extension
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B26) -/
+
+#check @Glue.compatibleHomeomorph
+#print axioms Glue.compatibleHomeomorph
+#check @Glue.compatibleHomeomorph_inl
+#print axioms Glue.compatibleHomeomorph_inl
+#check @Glue.compatibleHomeomorph_inr
+#print axioms Glue.compatibleHomeomorph_inr
+#check @Glue.smooth_of_piecewise
+#print axioms Glue.smooth_of_piecewise
+#check @Glue.SmoothCharts
+#print axioms Glue.SmoothCharts
+#check @Glue.emptyGlueHomeomorph
+#print axioms Glue.emptyGlueHomeomorph
+#check @Glue.emptyGlueHomeomorph_apply
+#print axioms Glue.emptyGlueHomeomorph_apply
+#check @Glue.gluingCharts
+#print axioms Glue.gluingCharts
+#check @Glue.smoothCharts
+#print axioms Glue.smoothCharts
+#check @Glue.smoothCharts_charts
+#print axioms Glue.smoothCharts_charts
+#check @Glue.compatible_smooth
+#print axioms Glue.compatible_smooth
+#check @Glue.SmoothCharts.mk
+#print axioms Glue.SmoothCharts.mk
+#check @Glue.SmoothCharts.charts
+#print axioms Glue.SmoothCharts.charts
+#check @Glue.SmoothCharts.left
+#print axioms Glue.SmoothCharts.left
+#check @Glue.SmoothCharts.right
+#print axioms Glue.SmoothCharts.right

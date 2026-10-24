@@ -453,7 +453,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B25 — `Lib.Topology.Collar.Extension`
 
-- commit: (this commit)
+- commit: `5707edc8`
 - outputs (1): end_family_extension
 - focused check: `lake.sh build Lib.Topology.Collar.Extension` → `Build completed successfully (1401 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B26 — `Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding`
+
+- commit: (this commit)
+- outputs (15): compatibleHomeomorph compatibleHomeomorph_inl compatibleHomeomorph_inr smooth_of_piecewise SmoothCharts emptyGlueHomeomorph emptyGlueHomeomorph_apply gluingCharts smoothCharts smoothCharts_charts compatible_smooth mk charts left right
+- focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding` → `Build completed successfully (8707 jobs).`
+- axioms (15 names): 15 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `chartAt_inl_eq`, `chartAt_inr_eq_of_not_mem`, `chartAt_inr_eq_of_mem`, `isLocalDiffeomorph_of_openEmbedding`, `contMDiffAt_extChartAt_comp_of_eventuallyEq`, `homeomorph_chartAt_eventuallyEq`, `contMDiffAt_openEmbedding_symm`, `gluingCharts_left`, `gluingCharts_right`; private `contMDiffAt_of_comp_localDiffeo`, `smooth_of_piecewise'` (universe-general form used by `compatible_smooth`, whose pieces live in independent universes). Import `Mathlib.Data.Real.Basic` added to the topological gluing file per ledger.

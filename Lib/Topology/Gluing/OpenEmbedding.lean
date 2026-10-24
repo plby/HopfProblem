@@ -3,6 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
+import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Bases
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Compactness.Compact
@@ -544,5 +545,77 @@ theorem emptyGlueHomeomorph_inr [IsEmpty A] (y : Y) :
 end N11
 
 end ComplexManifold
+
+end
+
+/-! ### Maps between gluings -/
+
+noncomputable section
+
+universe u v w
+
+open Set Function Topology
+
+namespace Glue
+
+/-- A homeomorphism `K` of the exterior with `f₁ = K ∘ f₀` on the overlap induces, with the
+identity of the cap, a homeomorphism from the `f₀`-gluing to the `f₁`-gluing. -/
+def compatibleHomeomorph {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) :
+    _root_.Glue f₀ i ≃ₜ _root_.Glue f₁ i where
+  toFun := lift (fun x => inl f₁ i (K x)) (inr f₁ i) (fun b => by
+    rw [← h]; exact inl_eq_inr f₁ i b)
+  invFun := lift (fun x => inl f₀ i (K.symm x)) (inr f₀ i) (fun b => by
+    rw [h, Homeomorph.symm_apply_apply]; exact inl_eq_inr f₀ i b)
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk a =>
+      rcases a with x | y
+      · change inl f₀ i (K.symm (K x)) = inl f₀ i x
+        rw [Homeomorph.symm_apply_apply]
+      · rfl
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk a =>
+      rcases a with x | y
+      · change inl f₁ i (K (K.symm x)) = inl f₁ i x
+        rw [Homeomorph.apply_symm_apply]
+      · rfl
+  continuous_toFun := continuous_lift _ _ _ ((continuous_inl f₁ i).comp K.continuous)
+    (continuous_inr f₁ i)
+  continuous_invFun := continuous_lift _ _ _ ((continuous_inl f₀ i).comp K.symm.continuous)
+    (continuous_inr f₀ i)
+
+theorem compatibleHomeomorph_inl {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) (x : O) :
+    compatibleHomeomorph f₀ f₁ i K h (_root_.Glue.inl f₀ i x) = _root_.Glue.inl f₁ i (K x) :=
+  rfl
+
+theorem compatibleHomeomorph_inr {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) (x : C) :
+    compatibleHomeomorph f₀ f₁ i K h (_root_.Glue.inr f₀ i x) = _root_.Glue.inr f₁ i x :=
+  rfl
+
+/-- Gluing along an empty overlap is the disjoint union. -/
+def emptyGlueHomeomorph {B O C : Type*} [IsEmpty B] [TopologicalSpace O] [TopologicalSpace C]
+    (f : B → O) (i : B → C) : O ⊕ C ≃ₜ _root_.Glue f i where
+  toFun := mk f i
+  invFun := lift Sum.inl Sum.inr fun q => isEmptyElim q
+  left_inv s := by cases s <;> rfl
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk a => cases a <;> rfl
+  continuous_toFun := continuous_mk f i
+  continuous_invFun := continuous_lift _ _ _ _root_.continuous_inl _root_.continuous_inr
+
+theorem emptyGlueHomeomorph_apply {B O C : Type*} [IsEmpty B] [TopologicalSpace O]
+    [TopologicalSpace C] (f : B → O) (i : B → C) (x : O ⊕ C) :
+    emptyGlueHomeomorph f i x = _root_.Glue.mk f i x :=
+  rfl
+
+end Glue
 
 end
