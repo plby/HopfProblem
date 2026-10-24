@@ -39,10 +39,11 @@ append the receipt entry, commit (one boundary per commit).
 - B25 (N25) `Lib/Topology/Collar/Extension.lean` — extension of an end family from one isotopy.
 - B26 (N26) gluing files — compatible homeomorphisms of gluings, empty gluings, gluing charts with smooth inclusions, smooth compatible maps.
 - B27 (N27) — inner agreement on an open subcap.
+- B28 (N28) gluing files — shrinking to an open subcap, continuous and smooth.
 
 ## Next
 
-- B28 (N28) gluing files — shrinking homeomorphism.
+- B29 (N29) gluing files — comparison of the original gluings.
 
 ## Blocked / returns
 

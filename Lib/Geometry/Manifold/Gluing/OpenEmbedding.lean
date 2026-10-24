@@ -726,6 +726,48 @@ theorem compatible_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   · exact smooth_of_piecewise' I f₁ i S₁.left S₁.right _ (S₀.left.contMDiff.comp hKi)
       S₀.right.contMDiff
 
+
+/-- With smooth charts on both gluings, the identification of the gluing along an open subcap
+with the full gluing is a diffeomorphism. -/
+theorem shrink_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {C O : Type*} [TopologicalSpace C] [TopologicalSpace O] [ChartedSpace H C] [ChartedSpace H O]
+    (B C' : Set C) (hB : IsOpen B) (hC' : IsOpen C') (hcover : C' ∪ B = Set.univ)
+    [ChartedSpace H B] [ChartedSpace H C']
+    (hincB : IsLocalDiffeomorph I I ∞ (Subtype.val : B → C))
+    (hincC : IsLocalDiffeomorph I I ∞ (Subtype.val : C' → C))
+    (f : B → O) (hf : IsOpenEmbedding f) (hfs : IsLocalDiffeomorph I I ∞ f)
+    (Ssmall : SmoothCharts I (fun z : {y : B // (y : C) ∈ C'} => f z.1)
+      (fun z : {y : B // (y : C) ∈ C'} => (⟨z.1.1, z.2⟩ : C')))
+    (Sbig : SmoothCharts I f (Subtype.val : B → C)) :
+    letI := Ssmall.charts
+    letI := Sbig.charts
+    ContMDiff I I ∞ (shrinkHomeomorph B C' hB hC' hcover f hf) ∧
+      ContMDiff I I ∞ (shrinkHomeomorph B C' hB hC' hcover f hf).symm := by
+  letI := Ssmall.charts
+  letI := Sbig.charts
+  constructor
+  · exact smooth_of_piecewise' I _ _ Ssmall.left Ssmall.right _ Sbig.left.contMDiff
+      (Sbig.right.contMDiff.comp hincC.contMDiff)
+  · refine smooth_of_piecewise' I _ _ Sbig.left Sbig.right _ Ssmall.left.contMDiff ?_
+    change ContMDiff I I ∞ (shrinkCap B C' hcover f)
+    intro c
+    by_cases h : c ∈ C'
+    · have hloc := hincC ⟨c, h⟩
+      apply ((Ssmall.right.contMDiff _).comp _ hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+      filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
+        with c' hc'
+      have h1 : ((hloc.localInverse c' : C') : C) = c' := hloc.localInverse_right_inv hc'
+      rw [Function.comp_apply, ← shrinkCap_of_mem B C' hcover f, h1]
+    · have hb : c ∈ B := ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left h
+      have hloc := hincB ⟨c, hb⟩
+      apply (((Ssmall.left.contMDiff.comp hfs.contMDiff) _).comp _
+        hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+      filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
+        with c' hc'
+      have h1 : ((hloc.localInverse c' : B) : C) = c' := hloc.localInverse_right_inv hc'
+      rw [Function.comp_apply, Function.comp_apply, ← shrinkCap_val B C' hcover f, h1]
+
 end Glue
 
 end

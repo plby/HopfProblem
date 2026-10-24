@@ -468,7 +468,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B27 — `Lib.Topology.Gluing.OpenEmbedding`
 
-- commit: (this commit)
+- commit: `6f669289`
 - outputs (1): inner_agreement
 - focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding` → `Build completed successfully (1061 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B28 — `Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding`
+
+- commit: (this commit)
+- outputs (4): shrinkHomeomorph shrinkHomeomorph_inl shrinkHomeomorph_inr shrink_smooth
+- focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding` → `Build completed successfully (8707 jobs).`
+- axioms (4 names): 4 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `shrinkCap` (+`_of_mem`, `_val`).
