@@ -13710,3 +13710,28 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.windingData_nilpotent
 #check @MappingTorus.LatticeModel.Data.windingData_vector
 #print axioms MappingTorus.LatticeModel.Data.windingData_vector
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B46) -/
+
+#check @MappingTorus.LatticeModel.Data.inverseData
+#print axioms MappingTorus.LatticeModel.Data.inverseData
+#check @MappingTorus.LatticeModel.Data.inverseData_lattice
+#print axioms MappingTorus.LatticeModel.Data.inverseData_lattice
+#check @MappingTorus.LatticeModel.Data.inverseData_monodromy
+#print axioms MappingTorus.LatticeModel.Data.inverseData_monodromy
+#check @MappingTorus.LatticeModel.Data.inverseData_integral
+#print axioms MappingTorus.LatticeModel.Data.inverseData_integral
+#check @MappingTorus.LatticeModel.Data.inverse_image
+#print axioms MappingTorus.LatticeModel.Data.inverse_image
+#check @MappingTorus.LatticeModel.Data.inverseCoinvariants
+#print axioms MappingTorus.LatticeModel.Data.inverseCoinvariants
+#check @MappingTorus.LatticeModel.Data.inverseCoinvariants_mk
+#print axioms MappingTorus.LatticeModel.Data.inverseCoinvariants_mk
+#check @MappingTorus.LatticeModel.Data.reverseSection
+#print axioms MappingTorus.LatticeModel.Data.reverseSection
+#check @MappingTorus.LatticeModel.Data.reverseSection_apply
+#print axioms MappingTorus.LatticeModel.Data.reverseSection_apply
+#check @MappingTorus.LatticeModel.Data.reverse_defect
+#print axioms MappingTorus.LatticeModel.Data.reverse_defect
+#check @MappingTorus.LatticeModel.Data.reverse_lift_defect
+#print axioms MappingTorus.LatticeModel.Data.reverse_lift_defect

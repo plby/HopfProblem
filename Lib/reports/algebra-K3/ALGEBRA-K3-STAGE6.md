@@ -601,8 +601,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B45 — `Lib.Topology.MappingTorus.Convention`
 
-- commit: (this commit)
+- commit: `84c4ef0f`
 - outputs (9): windingData windingData_polynomial windingData_monodromy windingBridge windingBridge_mk windingBridge_shear windingData_lattice windingData_nilpotent windingData_vector
 - focused check: `lake.sh build Lib.Topology.MappingTorus.Convention` → `Build completed successfully (8821 jobs).`
 - axioms (9 names): 9 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helper: `affine_zero_symm_winding`.
+
+### B46 — `Lib.Topology.MappingTorus.Convention`
+
+- commit: (this commit)
+- outputs (11): inverseData inverseData_lattice inverseData_monodromy inverseData_integral inverse_image inverseCoinvariants inverseCoinvariants_mk reverseSection reverseSection_apply reverse_defect reverse_lift_defect
+- focused check: `lake.sh build Lib.Topology.MappingTorus.Convention` → `Build completed successfully (8821 jobs).`
+- axioms (11 names): 11 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helper: `inverse_fibreMonodromy`.

@@ -234,6 +234,103 @@ theorem windingBridge_shear (D : Data E) (c : E)
   congr 2
   abel
 
+/-! ### Reversing the base parameter -/
+
+/-- The lattice datum of the inverse monodromy. -/
+abbrev inverseData (D : Data E) : Data E :=
+  ⟨D.lattice, D.monodromy.symm, D.integral.symm, fun x => by
+    apply D.monodromy.injective
+    rw [ContinuousLinearEquiv.apply_symm_apply, ← D.integral_apply, LinearEquiv.apply_symm_apply]⟩
+
+theorem inverseData_lattice (D : Data E) : D.inverseData.lattice = D.lattice :=
+  rfl
+
+theorem inverseData_monodromy (D : Data E) : D.inverseData.monodromy = D.monodromy.symm :=
+  rfl
+
+theorem inverseData_integral (D : Data E) : D.inverseData.integral = D.integral.symm :=
+  rfl
+
+/-- `(I - M⁻¹) Λ = (I - M) Λ`. -/
+theorem inverse_image (D : Data E) : D.inverseData.image = D.image := by
+  ext l
+  constructor
+  · rintro ⟨m, rfl⟩
+    refine ⟨-D.integral.symm m, ?_⟩
+    simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearEquiv.coe_coe, map_neg,
+      LinearEquiv.apply_symm_apply]
+    abel
+  · rintro ⟨m, rfl⟩
+    refine ⟨-D.integral m, ?_⟩
+    simp only [LinearMap.sub_apply, LinearMap.id_apply, LinearEquiv.coe_coe, map_neg,
+      LinearEquiv.symm_apply_apply]
+    abel
+
+/-- The identity of the lattice induces an isomorphism of the coinvariants of `M⁻¹` and `M`. -/
+def inverseCoinvariants (D : Data E) : D.inverseData.Coinvariants ≃+ D.Coinvariants :=
+  (Submodule.quotEquivOfEq D.inverseData.image D.image D.inverse_image).toAddEquiv
+
+theorem inverseCoinvariants_mk (D : Data E) (d : D.lattice) :
+    D.inverseCoinvariants (D.inverseData.image.mkQ d) = D.image.mkQ d :=
+  rfl
+
+/-- The torus monodromy of the inverse datum is the inverse torus monodromy. -/
+theorem inverse_fibreMonodromy (D : Data E) (y : D.Fibre) :
+    D.inverseData.fibreMonodromy y = D.fibreMonodromy.symm y := by
+  obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective y
+  apply D.fibreMonodromy.injective
+  rw [ContinuousAddEquiv.apply_symm_apply]
+  change D.fibreMonodromy (D.lattice.mkQ (D.monodromy.symm x)) = _
+  rw [fibreMonodromy_mk, ContinuousLinearEquiv.apply_symm_apply]
+
+/-- Reversing the base parameter: `s ↦ f(-s)` is a translation section for `M⁻¹`. -/
+def reverseSection (D : Data E) (f : D.Section) : D.inverseData.Section :=
+  ⟨f.1.comp ⟨fun s => -s, continuous_neg⟩, fun s => by
+    change f.1 (-(s + 1)) = D.inverseData.fibreMonodromy (f.1 (-s))
+    rw [inverse_fibreMonodromy]
+    apply D.fibreMonodromy.injective
+    rw [ContinuousAddEquiv.apply_symm_apply, ← f.2]
+    congr 1
+    ring⟩
+
+theorem reverseSection_apply (D : Data E) (f : D.Section) (s : ℝ) :
+    (D.reverseSection f).1 s = f.1 (-s) :=
+  rfl
+
+/-- The reversed lift has defect `-M⁻¹ d`. -/
+theorem reverse_lift_defect (D : Data E) (b : ℝ → E) (d : E)
+    (hb : ∀ s, b (s + 1) - D.monodromy (b s) = d) (s : ℝ) :
+    b (-(s + 1)) - D.monodromy.symm (b (-s)) = -D.monodromy.symm d := by
+  have h := hb (-(s + 1))
+  rw [show -(s + 1) + 1 = -s by ring] at h
+  rw [← h, map_sub, ContinuousLinearEquiv.symm_apply_apply]
+  abel
+
+/-- Reversing the base parameter negates the defect class. -/
+theorem reverse_defect (D : Data E) [DiscreteTopology D.lattice] (f : D.Section) :
+    D.inverseCoinvariants (D.inverseData.defect (D.reverseSection f)) = -D.defect f := by
+  have : DiscreteTopology D.inverseData.lattice := inferInstanceAs (DiscreteTopology D.lattice)
+  obtain ⟨b, hb⟩ := D.exists_lift f
+  obtain ⟨d, hd⟩ := D.defect_constant f b hb
+  let d' : D.lattice := -D.integral.symm d
+  have hd' : ∀ s, (b.comp ⟨fun s => -s, continuous_neg⟩) (s + 1) -
+      D.inverseData.monodromy ((b.comp ⟨fun s => -s, continuous_neg⟩) s) = (d' : E) := by
+    intro s
+    change b (-(s + 1)) - D.monodromy.symm (b (-s)) = _
+    rw [reverse_lift_defect D b d hd s]
+    simp only [d', Submodule.coe_neg]
+    congr 1
+    apply D.monodromy.injective
+    rw [ContinuousLinearEquiv.apply_symm_apply, ← D.integral_apply, LinearEquiv.apply_symm_apply]
+  rw [D.inverseData.defect_lift (D.reverseSection f) (b.comp ⟨fun s => -s, continuous_neg⟩)
+    (fun s => hb (-s)) d' hd', inverseCoinvariants_mk, D.defect_lift f b hb d hd]
+  rw [← map_neg]
+  apply (Submodule.Quotient.eq D.image).mpr
+  refine ⟨-D.integral.symm d, ?_⟩
+  simp only [d', LinearMap.sub_apply, LinearMap.id_apply, LinearEquiv.coe_coe, map_neg,
+    LinearEquiv.apply_symm_apply]
+  abel
+
 end MappingTorus.LatticeModel.Data
 
 end

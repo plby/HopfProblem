@@ -56,10 +56,11 @@ append the receipt entry, commit (one boundary per commit).
 - B43 (N43) `Lib/Topology/MappingTorus/Convention.lean` — inverse-monodromy convention.
 - B44 (N44) same file — translation cocycles, linear convention, transport of translations.
 - B45 (N45) same file — square-zero winding datum, bridge, shears.
+- B46 (N46) same file — inverse datum, coinvariants of M⁻¹, base reversal.
 
 ## Next
 
-- B46 (N46) same file — inverse data and base reversal.
+- B47 (N47) `Lib/Topology/Gluing/OpenEmbedding.lean` — reparametrizing a gluing span.
 
 ## Blocked / returns
 
