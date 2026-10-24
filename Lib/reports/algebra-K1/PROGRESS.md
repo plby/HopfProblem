@@ -33,7 +33,7 @@ Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABL
 5. M6 wrong-file helpers moved to their natural files — done (89f1a723, b935ca44, ea825df8, 976aa60a, c918eaf4; `ofFn_*`, `homeomorphToPerm` stay, `raw_mark_counterexample` is a recorded output)
 6. M7 proof-only helpers of Classification.lean made `private` — done (8bf533f9; 30 private, the rest listed in the receipt)
 7. H3 four dead `rfl` lemmas → `Unused/` (or kept if recorded) — done (none recorded; moved to Unused/Algebra/MarkedLatticeExtensions/Quotients.lean and Unused/Center/Native/Algebra/AffineDeckComparison.lean)
-8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — pending
+8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — done
 9. M2 + M9 docstrings (`nativeKernelAction`, ExteriorForm pullback remark) — pending
 10. M5 receipt: N46 suppliers `map_top_eq_det_smul`, `volumeEquiv` — pending
 11. Receipt paragraphs M3, M4 remainder, unused hypotheses, consumer notes C1–C5 — pending

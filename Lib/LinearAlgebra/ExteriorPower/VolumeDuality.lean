@@ -422,13 +422,6 @@ theorem topMul_ιMulti_two (x y z w : M) :
   rw [coe_topMul, coe_ιMulti_two, coe_ιMulti_two]
   simp [ExteriorAlgebra.ιMulti_apply, mul_assoc]
 
-theorem wedge_ιMulti_two (x y z w : M) :
-    exteriorPower.wedge R 2 2 (exteriorPower.ιMulti R 2 ![x, y]) (exteriorPower.ιMulti R 2 ![z, w]) =
-      exteriorPower.ιMulti R 4 ![x, y, z, w] := by
-  apply Subtype.ext
-  rw [exteriorPower.coe_wedge, coe_ιMulti_two, coe_ιMulti_two]
-  simp [ExteriorAlgebra.ιMulti_apply, mul_assoc]
-
 theorem exteriorForm_coordinates_four (b : Module.Basis (Fin 4) R M) (q : Fin 6 → R) :
     (∀ i j, exteriorForm 2 ⟨b⟩ (volumeBasisFour b) (bivectorFour b q) ![b i,b j] =
       complementaryMatrix q i j) ∧
@@ -444,7 +437,8 @@ theorem exteriorForm_coordinates_four (b : Module.Basis (Fin 4) R M) (q : Fin 6 
   · apply (volumeEquiv b).injective
     change volumeFunctional b _ = volumeFunctional b _
     rw [volumeBasisFour_value, map_smul, volumeFunctional_ιMulti, Module.Basis.det_self, bivectorFour]
-    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, wedge_ιMulti_two,
+    rw [show exteriorPower.wedge R 2 2 = topMul (R := R) (M := M) 2 from rfl]
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, topMul_ιMulti_two,
       volumeFunctional_ιMulti, det_basis_four, smul_eq_mul]
     simp [det_fin_four, pfaffianFour]
     ring
