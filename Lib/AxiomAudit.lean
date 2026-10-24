@@ -13540,3 +13540,12 @@ is an evidence command rather than library content.
 #print axioms EquivariantAffine.finite_fixed
 #check @EquivariantAffine.affine_weighted_sum
 #print axioms EquivariantAffine.affine_weighted_sum
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B31) -/
+
+#check @EquivariantAffine.PreciseSlices
+#print axioms EquivariantAffine.PreciseSlices
+#check @EquivariantAffine.saturation
+#print axioms EquivariantAffine.saturation
+#check @EquivariantAffine.local_section
+#print axioms EquivariantAffine.local_section

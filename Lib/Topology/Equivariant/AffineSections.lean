@@ -59,6 +59,73 @@ theorem affine_weighted_sum {ι : Type w} (s : Finset ι) (a : ι → ℝ) (x : 
   simp only [map_smul, smul_add, Finset.sum_add_distrib]
   rw [← Finset.sum_smul, ha, one_smul]
 
+variable {U : Type w} [TopologicalSpace U] [MulAction G U]
+
+/-- Every point has a finite stabilizer and an open stabilizer-invariant neighbourhood disjoint
+from its translates by the other group elements. -/
+def PreciseSlices (G : Type v) [Group G] (U : Type w) [TopologicalSpace U] [MulAction G U] :
+    Prop :=
+  ∀ x : U, Finite (MulAction.stabilizer G x) ∧ ∃ V : Set U,
+    IsOpen V ∧ x ∈ V ∧ (∀ h : MulAction.stabilizer G x, (fun y => (h : G) • y) '' V = V) ∧
+    ∀ g : G, g ∉ MulAction.stabilizer G x → Disjoint ((fun y => g • y) '' V) V
+
+/-- The saturation `G V` of a set. -/
+def saturation (V : Set U) : Set U := {x | ∃ g : G, ∃ y ∈ V, g • y = x}
+
+/-- The affine action of a cocycle composes: `α_{g g'} = α_g ∘ α_{g'}`. -/
+theorem affine_mul (R : G →* (E ≃L[ℝ] E)) (coc : G → E)
+    (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) (g g' : G) (c : E) :
+    R (g * g') c + coc (g * g') = R g (R g' c + coc g') + coc g := by
+  rw [hcoc, map_mul, map_add]
+  change R g (R g' c) + (coc g + R g (coc g')) = _
+  abel
+
+/-- Over a slice with finite stabilizer, the stabilizer average of the cocycle gives a locally
+constant equivariant section on the saturation of the slice. -/
+theorem local_section [ContinuousConstSMul G U] (x : U) [Fintype (MulAction.stabilizer G x)]
+    (V : Set U) (hV : IsOpen V) (hx : x ∈ V)
+    (hstab : ∀ h : MulAction.stabilizer G x, (fun y => (h : G) • y) '' V = V)
+    (hdis : ∀ g : G, g ∉ MulAction.stabilizer G x → Disjoint ((fun y => g • y) '' V) V)
+    (R : G →* (E ≃L[ℝ] E)) (coc : G → E) (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) :
+    ∃ h : U → E, ContinuousOn h (saturation (G := G) V) ∧
+      (∀ g y, y ∈ V → h (g • y) = R g
+        ((Fintype.card (MulAction.stabilizer G x) : ℝ)⁻¹ •
+          ∑ k : MulAction.stabilizer G x, coc k) + coc g) ∧
+      ∀ g y, y ∈ saturation (G := G) V → h (g • y) = R g (h y) + coc g := by
+  classical
+  set c : E := (Fintype.card (MulAction.stabilizer G x) : ℝ)⁻¹ • ∑ k : MulAction.stabilizer G x, coc k
+  have hfix : ∀ k : MulAction.stabilizer G x, R k c + coc k = c :=
+    finite_fixed (R.comp (MulAction.stabilizer G x).subtype) (fun k : MulAction.stabilizer G x => coc k) (fun g h => hcoc g h)
+  let A : G → E := fun g => R g c + coc g
+  have hA : ∀ g g' y y', y ∈ V → y' ∈ V → g • y = g' • y' → A g = A g' := by
+    intro g g' y y' hy hy' he
+    have hk : (g'⁻¹ * g) • y = y' := by
+      rw [mul_smul, he, inv_smul_smul]
+    have hkS : g'⁻¹ * g ∈ MulAction.stabilizer G x := by
+      by_contra hn
+      exact Set.disjoint_left.mp (hdis _ hn) ⟨y, hy, hk⟩ hy'
+    have : g = g' * (g'⁻¹ * g) := by group
+    change R g c + coc g = R g' c + coc g'
+    rw [this, affine_mul R coc hcoc, hfix ⟨_, hkS⟩]
+  let h : U → E := fun u => if hu : u ∈ saturation (G := G) V then A hu.choose else 0
+  have hh : ∀ g y, y ∈ V → h (g • y) = A g := by
+    intro g y hy
+    have hu : g • y ∈ saturation (G := G) V := ⟨g, y, hy, rfl⟩
+    simp only [h, dif_pos hu]
+    obtain ⟨y', hy', he⟩ := hu.choose_spec
+    exact hA _ _ _ _ hy' hy he
+  refine ⟨h, ?_, fun g y hy => hh g y hy, ?_⟩
+  · rintro u ⟨g, y, hy, rfl⟩
+    have hopen : IsOpen ((fun z => g • z) '' V) := isOpenMap_smul g V hV
+    apply ContinuousAt.continuousWithinAt
+    apply (continuousAt_const (y := A g)).congr
+    filter_upwards [hopen.mem_nhds ⟨y, hy, rfl⟩] with z hz
+    obtain ⟨y', hy', rfl⟩ := hz
+    exact (hh g y' hy').symm
+  · rintro g u ⟨g', y, hy, rfl⟩
+    rw [← mul_smul, hh _ _ hy, hh _ _ hy]
+    exact affine_mul R coc hcoc g g' c
+
 end EquivariantAffine
 
 end
