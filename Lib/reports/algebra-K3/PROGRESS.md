@@ -50,10 +50,11 @@ append the receipt entry, commit (one boundary per commit).
 - B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — lattice data with group action, cocycles, H¹, the class of an equivariant map, homotopy invariance.
 - B38 (N38) same file — realization, classification, smooth homotopy and smooth realization (proof does not use N33).
 - B39 (N39) same file — continuous peripheral restriction.
+- B40 (N40) same file — smooth peripheral restriction.
 
 ## Next
 
-- B40 (N40) same file — smooth peripheral restriction.
+- B41 (N41) same file — finite-order cocycle norm.
 
 ## Blocked / returns
 

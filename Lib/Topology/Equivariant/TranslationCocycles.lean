@@ -525,6 +525,35 @@ theorem restriction_homotopy (D : Data E G) (g : G) (η : C(ℝ, U)) (hη : ∀ 
   change H (t, η (s + 1)) = D.fibreAction g (H (t, η s))
   rw [hη, hH]
 
+/-- For smooth data the restriction and the restricted lift are smooth. -/
+theorem restriction_smooth (D : Data E G) [DiscreteTopology D.lattice]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
+    (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s)
+    (hηs : ContMDiff (𝓘(ℝ, ℝ)) I ∞ η) (f : D.sections U)
+    (hfs : ContMDiff I (𝓘(ℝ, E)) ∞ f.1) (b : C(U, E))
+    (hbs : ContMDiff I (𝓘(ℝ, E)) ∞ b) :
+    ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ (D.restriction g η hη f).1 ∧
+      ContDiff ℝ ∞ (b ∘ η) :=
+  ⟨hfs.comp hηs, contMDiff_iff_contDiff.mp (hbs.comp hηs)⟩
+
+/-- Restriction carries smooth equivariant homotopies to smooth translation isotopies. -/
+theorem restriction_smooth_homotopy (D : Data E G) [DiscreteTopology D.lattice]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
+    (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s) (hηs : ContMDiff (𝓘(ℝ, ℝ)) I ∞ η)
+    (f₀ f₁ : D.sections U) (h : D.SmoothHomotopic I f₀ f₁) :
+    (D.peripheralData g).SmoothIsotopic (D.restriction g η hη f₀) (D.restriction g η hη f₁) := by
+  have : DiscreteTopology (D.peripheralData g).lattice :=
+    inferInstanceAs (DiscreteTopology D.lattice)
+  obtain ⟨K, hK, h0, h1, hKe⟩ := h
+  have hψ : ContMDiff (𝓘(ℝ, ℝ × ℝ)) ((𝓘(ℝ, ℝ)).prod I) ∞ (fun p : ℝ × ℝ => (p.1, η p.2)) :=
+    (contDiff_fst.contMDiff).prodMk (hηs.comp contDiff_snd.contMDiff)
+  refine ⟨fun p => K (p.1, η p.2), hK.comp hψ.contMDiffOn (fun p hp => ⟨hp.1, Set.mem_univ _⟩),
+    fun s => h0 (η s), fun s => h1 (η s), fun t ht s => ?_⟩
+  change K (t, η (s + 1)) = D.fibreAction g (K (t, η s))
+  rw [hη, hKe t ht]
+
 end Data
 
 end EquivariantTranslation

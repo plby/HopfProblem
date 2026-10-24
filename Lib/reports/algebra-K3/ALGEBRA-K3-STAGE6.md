@@ -558,7 +558,14 @@ the boundary, from a separate file importing the destination module).
 
 ### B39 — `Lib.Topology.Equivariant.TranslationCocycles`
 
-- commit: (this commit)
+- commit: `689041c0`
 - outputs (5): peripheralData restriction restriction_apply restriction_defect restriction_homotopy
 - focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
 - axioms (5 names): 5 axioms: [propext, Classical.choice, Quot.sound]
+
+### B40 — `Lib.Topology.Equivariant.TranslationCocycles`
+
+- commit: (this commit)
+- outputs (2): restriction_smooth restriction_smooth_homotopy
+- focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
+- axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
