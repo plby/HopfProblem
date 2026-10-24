@@ -367,3 +367,100 @@ give unused-variable linter warnings (listed per boundary); they are kept verbat
 
 Nothing in the packet required a change of convention; the native values (`η(a₁) = (0,6,-6,-2)`,
 `η(a₂) = (0,0,-6,3)`, `Q₀(γ,δ) = 1`, `Q_Λ = -6 Q₀⁻¹`, `B₀` as the cusp exchange) are proved as frozen.
+
+## Review fixes (2026-10-24)
+
+Fix seat: Claude Opus 5.5 (effort high), worktree and branch as above, from head `26b3fa85`.
+Task list: the zero-context review `/home/goblin/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES), findings H1–H4, M1–M9 as scoped by the coordinator brief
+`/home/goblin/seats/briefs/fix-stage6-algebra-K1.md`. Ledger SHA-256 re-verified
+(`ee2061ea…4365`). No recorded output changed name, statement, destination file or visibility:
+after every commit an environment dump (`pp.all` types, module and privacy of every declaration of
+the 14 packet modules) was diffed against the previous one, and the review's `conform.py` re-run
+(0 missing / 0 continuing / 0 context / 0 import findings; only its 27 known `module`-first-line
+false positives).
+
+| item | commit | what |
+|---|---|---|
+| H1 | `bbc8b2b5` | nine trailing-whitespace lines stripped (`Quotients.lean`, `Classification.lean`) |
+| H2 | `f13e01fb` | `open CategoryTheory Topology` → the recorded `open CategoryTheory` (×4); `Topology` scope was unused |
+| H4 + M8 | `5afacc7e` | no-op `change` ×2 (Gauge), unreachable `<;> ring` and `simpa` (VolumeDuality), spurious binder `b` of the helper `topMul_ιMulti_two`, unused simp arguments (SquareZero/Quotient, MarkedExtension, ExteriorForm), `letI`→`let`, `haveI`→`have` ×2, `ext x`→`ext`; one namespace/universe/variable header per file instead of one per node group (the recorded header lines kept once) |
+| M1 | `1c78b9be` | `extract_congr` moved verbatim from `Center/Native/Algebra/MarkedExtension.lean` to `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` (now `MarkedLatticeExtension.extract_congr`) |
+| M6 | `89f1a723`, `b935ca44`, `ea825df8`, `976aa60a`, `c918eaf4` | wrong-file helpers moved, see "Moves and deletions" |
+| M7 | `8bf533f9` | 30 proof-only helpers of `Classification.lean` made `private`, see the helper table |
+| H3 | `d741e21b` | the four dead `rfl` lemmas (none recorded) moved verbatim to `Unused/` |
+| M4 (deletion) | `3da4655d` | `wedge_ιMulti_two` deleted, its use rewritten through `topMul_ιMulti_two` (`exteriorPower.wedge R 2 2 = topMul 2` by `rfl`) |
+| M2 + M9 | `7123ca77` | docstring of `nativeKernelAction` relates it to `kernelAction`; the transport/pullback remark in `ExteriorForm.lean` (module docstring and `nativeCohomologyAction`) |
+
+Warnings left in the 14 packet modules: only the unused-variable warnings of recorded hypotheses
+(`reconstruct_lattice` `P`; `primitive_invariant_characters` and `characterKernelTranslations`
+`hinv`; `exteriorForm`, `negVolume` `hM`; `scaledInverse_alternating` `hdiag`, `hdet`; the
+square-zero quotient maps `hD`, `hD'`, `hexact`, `h`). They are part of the frozen statements and
+stay (see the ledger-amendment candidates below).
+
+### Moves and deletions
+
+- `extract_congr`: `Center/Native/Algebra/MarkedExtension.lean` (`Center.Native.Algebra.`) →
+  `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` (`MarkedLatticeExtension.extract_congr`), M1.
+- `of_eq_cyclicGenerator_pow`, `cyclicFreeProduct_induction`: `Lib/GroupTheory/AffineLatticeExtension/Basic.lean`
+  → `Lib/RepresentationTheory/CyclicFreeProduct.lean`, M6.
+- `affineCocycle_generator`: `Lib/GroupTheory/AffineLatticeExtension/Classification.lean` →
+  `Lib/GroupTheory/AffineLatticeExtension/Basic.lean` (beside `affineCocycle_one`), M6.
+- `realSpace_isTopologicalAddGroup`, `realSpace_connectedSpace`: `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean`
+  → `Lib/GroupTheory/AffineLatticeExtension/Classification.lean` (beside `realSpace_continuousAdd`), M6.
+- `squareZero_apply_apply`: `Lib/LinearAlgebra/SquareZero/Quotient.lean` (`MarkedLatticeExtension.`) →
+  the landed `Lib/LinearAlgebra/SquareZero.lean` as `Module.End.squareZero_apply_apply`; its four uses
+  call the new name, M6.
+- `gamma_induction`: `Center/Native/Algebra/ExteriorForm.lean` (`Center.Native.Algebra.`) → the landed
+  `Center/Native/TriangleGroup.lean` beside `Γ.hom_ext` (`Center.Native.gamma_induction`), M6.
+- `circleLift_mk`, `torusProductHomeomorph_symm_snd` → `Unused/Algebra/MarkedLatticeExtensions/Quotients.lean`;
+  `nativeCFPEquiv_apply`, `nativeRealizeHomeo_apply` → `Unused/Center/Native/Algebra/AffineDeckComparison.lean`
+  (both registered in `Unused.lean`, in-file `#print axioms` within the three), H3.
+- Deleted (exists only on this branch, replaced by an identical sibling): `wedge_ιMulti_two`
+  (`VolumeDuality.lean`), replaced by `topMul_ιMulti_two`, M4.
+- Not moved (M6): `ofFn_hom_zpow`, `ofFn_zpow_add`, `ofFn_zpow_single` — generic list-product facts
+  whose natural home (a big-operator file) is outside the import list of
+  `AffineLatticeExtension/Basic.lean`, which is frozen; `homeomorphToPerm` — the review names no
+  destination, and a generic `(X ≃ₜ X) →* Equiv.Perm X` in `Lib` would need a new import in the
+  frozen import list of `AffineDeckComparison.lean`; `raw_mark_counterexample` — a recorded B03
+  output, its destination is frozen.
+
+### Helper table of `Classification.lean` (M7)
+
+Made `private` (30): `AffineDataIso.affineCocycle_comm`, `.affineShift_comm`, `.latticeAction_comm`,
+`.realAction_comm`, `.symm`, `chosenLift`, `chosenLift_spec`, `chosenVector`, `chosenVector_spec`,
+`cyclicFreeProduct_closure`, `deckCharge_apply`, `deckMapFun`, `extensionClass`, `extensionClass_eq`,
+`extensionData`, `extensionLift`, `extensionLift_bijective`, `extensionLift_inl`, `extensionLift_inr`,
+`extension_equiv_of_vectors`, `fixedExtension_conj`, `fixedExtension_ker`, `fixedExtension_lift_change`,
+`gamma_pow_invariant`, `norm_fixed`, `nsmul_eq_zero_of_free`, `realEquiv_refl_apply`,
+`realEquiv_symm_apply_apply`, `torusEquivMap`, `torusEquivMap_mk`.
+
+Public helpers that remain, with reasons:
+
+| helper | reason |
+|---|---|
+| `realCharacter_realEquiv` | consumed by `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` |
+| `gamma_latticeAction` | consumed by `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` (normality of the character-kernel translations) |
+| `realEquiv_trans_apply` | consumed by `Center/Native/Algebra/AffineDeckComparison.lean` |
+| `cyclicCongr`, `cyclicCongr_generator`, `cyclicCongr_heq`, `cyclicCongr_symm_apply`, `cyclicCongr_trans_apply` | consumer-facing: `(deckMap f x).base = cyclicCongr f.order_eq x.base` is the usable form of `deckMap_base` (consumer note C1); duplicate of `MulEquiv.cast` (M4, amendment candidate) |
+| `deckFixedExtension` | consumer-facing: `(extensionClassEquiv …).symm c = ⟦deckFixedExtension …⟧` by `rfl` (consumer note C1) |
+| `realSpace_isModuleTopology`, `realSpace_continuousAdd`, `realSpace_isTopologicalAddGroup`, `realSpace_connectedSpace` | instances, used by instance resolution in later files |
+
+### M5 — suppliers of N46
+
+`Center/Native/Algebra/ExteriorForm.lean` (N46, `native_exterior_comparisons`, invariance of the
+volume) consumes the FREE helper `MarkedLatticeExtension.map_top_eq_det_smul`
+(`Lib/LinearAlgebra/ExteriorPower/VolumeDuality.lean`), which is built on the helper
+`MarkedLatticeExtension.volumeEquiv`. Neither is a recorded B09 output nor in N46's supplier list
+(`exteriorForm`, `bivectorFour`, `complementaryMatrix`, `volumeBasisFour`). Both are landed at this
+head with a consumer (ruling (f)); their verbatim types:
+
+```lean
+def volumeEquiv {d : ℕ} (b : Module.Basis (Fin d) R M) : ⋀[R]^d M ≃ₗ[R] R
+theorem map_top_eq_det_smul {d : ℕ} (b : Module.Basis (Fin d) R M) (F : M →ₗ[R] M)
+    (z : ⋀[R]^d M) : exteriorPower.map d F z = LinearMap.det F • z
+```
+
+For the ledger: record `map_top_eq_det_smul` and `volumeEquiv` as N46 dependencies (and, since a
+general-rank consumer has no recorded volume constructor, as B09 outputs at the next amendment);
+K4's ledger should not quote `map_top_eq_det_smul` before K1 records it.

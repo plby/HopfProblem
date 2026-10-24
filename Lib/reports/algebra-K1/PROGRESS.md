@@ -35,7 +35,7 @@ Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABL
 7. H3 four dead `rfl` lemmas → `Unused/` (or kept if recorded) — done (none recorded; moved to Unused/Algebra/MarkedLatticeExtensions/Quotients.lean and Unused/Center/Native/Algebra/AffineDeckComparison.lean)
 8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — done
 9. M2 + M9 docstrings (`nativeKernelAction`, ExteriorForm pullback remark) — done
-10. M5 receipt: N46 suppliers `map_top_eq_det_smul`, `volumeEquiv` — pending
+10. M5 receipt: N46 suppliers `map_top_eq_det_smul`, `volumeEquiv` — done
 11. Receipt paragraphs M3, M4 remainder, unused hypotheses, consumer notes C1–C5 — pending
 
 ## Blocked / returns
