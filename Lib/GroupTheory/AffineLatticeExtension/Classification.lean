@@ -414,21 +414,6 @@ theorem fixedExtensionSetoid_rel [Module.Free ℤ K] [Module.Finite ℤ K] (m : 
     (fixedExtensionSetoid m A).r E E' ↔ Nonempty (E.extension.Equiv E'.extension) :=
   Iff.rfl
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- An isomorphism of finite affine data: a lattice isomorphism intertwining the automorphisms
 and the vectors, with equal orders. -/
 structure AffineDataIso [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (D : FiniteAffineData K) (D' : FiniteAffineData L) where
@@ -669,21 +654,6 @@ theorem deckMap_base [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ 
     (f : AffineDataIso D D') (x : Deck D) : HEq (deckMap f x).base x.base :=
   cyclicCongr_heq _ _
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The real-linear extension `ℝ ⊗ K → ℝ` of an integral character. -/
 def realCharacter [Module.Free ℤ K] [Module.Finite ℤ K] (gamma : K →+ ℤ) : RealSpace K →ₗ[ℝ] ℝ :=
   (TensorProduct.AlgebraTensorModule.rid ℤ ℝ ℝ).toLinearMap ∘ₗ
@@ -804,21 +774,6 @@ theorem deckCharge_integral [Module.Free ℤ K] [Module.Finite ℤ K] (D : Finit
       exact pow_mem (hlift _) _))
   exact hx
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 theorem affine_coprime_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (i : Fin 2)
     (hcop : Int.gcd (gamma (D.vector i)) (D.order i) = 1) :
@@ -883,21 +838,6 @@ theorem affine_diagonal_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : Fini
     (hfix : ((rho ^ j) x,(affineTorusAction D (cyclicGenerator D.order i) ^ j) t) = (x,t)) :
     D.order i ∣ j :=
   ((affine_coprime_free D gamma hinv i hcop).1 j t).1 (congrArg Prod.snd hfix)
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 theorem nsmul_eq_zero_of_free [Module.Free ℤ K] {n : ℕ} (hn : n ≠ 0) {k : K} (h : n • k = 0) :
     k = 0 := by

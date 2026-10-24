@@ -407,21 +407,6 @@ theorem torus_splitting_shear [Module.Free ℤ K] [Module.Finite ℤ K] [Module.
   rw [map_sub, map_smul, realMap_latticeInclusion, map_add, smul_add]
   abel
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 theorem affine_circle_action [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (i : Fin 2) (x : LatticeTorus K) :
     torusCharacter gamma (affineTorusAction D (cyclicGenerator D.order i) x) =
@@ -617,21 +602,6 @@ theorem nonprimitive_kernel_components [Module.Free ℤ K] [Module.Finite ℤ K]
     subst this
     exact hx
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The quotient `0 → K/S → L/S → ℤ → 0` of an extension by a subgroup of the kernel. -/
 def quotientSequence (E : MarkedExtension G K L I) (S : AddSubgroup K) :
     AddGroupExtension (K ⧸ S) (L ⧸ S.map E.inl) ℤ where
@@ -809,21 +779,6 @@ theorem quotientMarkedExtension_formulas (E : MarkedExtension G K L I) (S : AddS
     (∀ g x, (quotientMarkedExtension E S hS).A g (QuotientAddGroup.mk x) = QuotientAddGroup.mk (E.A g x)) ∧
     (∀ g k, (quotientMarkedExtension E S hS).R g (QuotientAddGroup.mk k) = QuotientAddGroup.mk (E.R g k)) :=
   ⟨rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The translations by the kernel of an invariant character. -/
 def characterKernelTranslations [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)

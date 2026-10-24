@@ -122,14 +122,6 @@ theorem gauge_data (P : Presentation G K I) (t : K) (g : G) (i : I) :
 
 theorem gaugeMap_apply (t : K) (x : K × ℤ) : gaugeMap t x = (x.1-x.2 • t,x.2) := rfl
 
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- An isomorphism of presentations: a kernel isomorphism and a shift relating the actions,
 cocycles, charges and marks. -/
 structure PresentationIso {K' : Type u} [AddCommGroup K']
@@ -196,10 +188,8 @@ theorem gauge_coherence (P : Presentation G K I) (t t' : K) :
   · obtain ⟨R1, eta1, c1, ch1, m1⟩ := P
     simp only [gauge, Presentation.mk.injEq, true_and]
     refine ⟨funext fun g => ?_, funext fun i => ?_⟩
-    · change eta1 g + (R1 g t - t) + (R1 g t' - t') = eta1 g + (R1 g (t + t') - (t + t'))
-      rw [map_add]; abel
-    · change m1 i - ch1 i • t - ch1 i • t' = m1 i - ch1 i • (t + t')
-      rw [smul_add]; abel
+    · rw [map_add]; abel
+    · rw [smul_add]; abel
   · obtain ⟨R1, eta1, c1, ch1, m1⟩ := P
     simp only [gauge, Presentation.mk.injEq, true_and]
     refine ⟨funext fun g => ?_, funext fun i => ?_⟩ <;> simp
@@ -210,14 +200,6 @@ theorem gauge_coherence (P : Presentation G K I) (t t' : K) :
 
 theorem comparisonMap_apply {K' : Type u} [AddCommGroup K'] (f : K ≃+ K') (t : K')
     (x : K × ℤ) : comparisonMap f t x = (f x.1-x.2 • t,x.2) := rfl
-
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- A presentation on a small abelian group, as an object of the presentation groupoid. -/
 structure PresentationObject (G I : Type u) [Group G] where

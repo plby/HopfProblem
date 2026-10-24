@@ -113,17 +113,6 @@ theorem exteriorForm_alternating (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+
       fin_cases i <;> rfl
     rwa [e] at h
 
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The determinant of a basis as a linear form on the top exterior power. -/
 def volumeFunctional {d : ℕ} (b : Module.Basis (Fin d) R M) : ⋀[R]^d M →ₗ[R] R :=
   exteriorPower.alternatingMapLinearEquiv b.det
@@ -137,7 +126,7 @@ def topIndex (d : ℕ) : Set.powersetCard (Fin d) d :=
   ⟨Finset.univ, Set.powersetCard.mem_iff.2 (by simp)⟩
 
 theorem topIndex_unique {d : ℕ} (s : Set.powersetCard (Fin d) d) : s = topIndex d :=
-  Subtype.ext (Finset.eq_univ_of_card _ (by simpa using Set.powersetCard.mem_iff.1 s.2))
+  Subtype.ext (Finset.eq_univ_of_card _ (by simp [Set.powersetCard.mem_iff.1 s.2]))
 
 theorem eq_smul_topVector {d : ℕ} (b : Module.Basis (Fin d) R M) (z : ⋀[R]^d M) :
     z = (b.exteriorPower d).repr z (topIndex d) • b.exteriorPower d (topIndex d) := by
@@ -191,17 +180,6 @@ theorem coe_exteriorPower_map {N : Type*} [AddCommGroup N] [Module R N] (k : ℕ
     intro v
     simp [ExteriorAlgebra.map_apply_ιMulti]
   exact LinearMap.congr_fun h z
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The pairing `⋀ⁿ M → (⋀² M)^*`, `q ↦ (w ↦ ω-coordinate of w ∧ q)`. -/
 def volumePairing (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
@@ -318,17 +296,6 @@ theorem volumePairing_bijective (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     simp only [c, Equiv.symm_apply_apply]
     rw [mul_comm, ← mul_assoc, IsUnit.mul_val_inv, one_mul]
 
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- Perfect exterior duality: `q ↦ Q_{q,ω}` is an isomorphism onto the alternating forms. -/
 def exteriorFormEquiv (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
@@ -341,17 +308,6 @@ def exteriorFormEquiv (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
 theorem exteriorFormEquiv_toLinearMap (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
     (exteriorFormEquiv n b omega).toLinearMap = exteriorForm n ⟨b⟩ omega := rfl
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 theorem exteriorAlgebra_map_ι_ι_mul (F : M →ₗ[R] M') (x y : M) (n : ℕ) (q : ⋀[R]^n M) :
     ExteriorAlgebra.map F (ExteriorAlgebra.ι R x * ExteriorAlgebra.ι R y * (q : ExteriorAlgebra R M)) =
@@ -409,17 +365,6 @@ theorem exteriorForm_invariant_iff (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     conv_lhs => rw [← h]
     rw [exteriorForm_determinant n b omega F, hdet, one_mul]
 
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The volume `e₁ ∧ e₂ ∧ e₃ ∧ e₄` of a basis as a basis of the top exterior power. -/
 def volumeBasisFour (b : Module.Basis (Fin 4) R M) : Module.Basis (Fin 1) R (⋀[R]^4 M) :=
   (Module.Basis.singleton (Fin 1) R).map (volumeEquiv b).symm
@@ -470,7 +415,7 @@ theorem det_basis_four (b : Module.Basis (Fin 4) R M) (i j k l : Fin 4) :
   ext r s
   fin_cases s <;> simp [Module.Basis.toMatrix_apply, Finsupp.single_apply] <;> congr
 
-theorem topMul_ιMulti_two (b : Module.Basis (Fin 4) R M) (x y z w : M) :
+theorem topMul_ιMulti_two (x y z w : M) :
     topMul 2 (exteriorPower.ιMulti R 2 ![x, y]) (exteriorPower.ιMulti R 2 ![z, w]) =
       exteriorPower.ιMulti R 4 ![x, y, z, w] := by
   apply Subtype.ext
@@ -492,10 +437,10 @@ theorem exteriorForm_coordinates_four (b : Module.Basis (Fin 4) R M) (q : Fin 6 
     (complementaryMatrix q).det = pfaffianFour q ^ 2 := by
   refine ⟨fun i j => ?_, ?_, ?_⟩
   · rw [exteriorForm_apply, volumeBasisFour_coord, bivectorFour]
-    simp only [map_add, map_smul, topMul_ιMulti_two b, volumeFunctional_ιMulti, det_basis_four,
+    simp only [map_add, map_smul, topMul_ιMulti_two, volumeFunctional_ιMulti, det_basis_four,
       smul_eq_mul]
     fin_cases i <;> fin_cases j <;>
-      simp [det_fin_four, complementaryMatrix] <;> ring
+      simp [det_fin_four, complementaryMatrix]
   · apply (volumeEquiv b).injective
     change volumeFunctional b _ = volumeFunctional b _
     rw [volumeBasisFour_value, map_smul, volumeFunctional_ιMulti, Module.Basis.det_self, bivectorFour]
@@ -528,17 +473,6 @@ theorem two_block_determinant (a b : ℤ) :
     · intro h
       have : (a : ℚ) * b ≠ 0 := by exact_mod_cast h
       exact pow_ne_zero 2 this
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The opposite volume `-ω`. -/
 def negVolume (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
@@ -586,17 +520,6 @@ theorem exterior_generator_sign (hK : Nonempty (Module.Basis (Fin 4) ℤ K))
       rw [h1] at hv
       norm_num at hv
     · exact h
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The integral matrix `-c Q⁻¹`, given that its entries are integers. -/
 def scaledInverse {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℤ) (c : ℤ)

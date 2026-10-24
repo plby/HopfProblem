@@ -66,14 +66,6 @@ theorem triangular_pow_eq_one_iff (R : Aut K) (eta : K) (m : ℕ) :
     · simp [triangular_pow, h1, h2]
     · simp [triangular_pow]
 
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The two cyclic factors `ℤ/m₀` and `ℤ/m₁`, written multiplicatively. -/
 abbrev CyclicFactors (m : Fin 2 → ℕ) (i : Fin 2) := Multiplicative (ZMod (m i))
 
@@ -157,14 +149,6 @@ theorem finite_coordinate_criterion {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
     · apply b.repr.injective
       ext j
       simp [h2 j]
-
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- Elements of the free product as reduced words. -/
 def reducedWordEquiv (m : Fin 2 → ℕ) :

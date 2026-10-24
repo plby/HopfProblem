@@ -240,18 +240,6 @@ theorem native_deck_comparisons :
       (1 / 4 : ℝ) • Center.Native.realVec Center.Native.v₂
     norm_num
 
-end Center.Native.Algebra
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace Center.Native.Algebra
-
-open MarkedLatticeExtension
-
-universe u v w
-
 /-- The coordinates `ℍ × (ℝ ⊗ Λ) ≃ ℍ × ℝ⁴`. -/
 def nativeProductHomeomorph :
     (UpperHalfPlane × RealSpace Center.Native.Λ) ≃ₜ Center.Native.Total 4 :=

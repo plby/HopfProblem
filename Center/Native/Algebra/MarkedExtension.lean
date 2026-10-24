@@ -38,7 +38,7 @@ def nativeAction : Center.Native.Γ →* MarkedLatticeExtension.Aut Center.Nativ
 
 theorem nativeAction_apply (g : Center.Native.Γ) (x : Center.Native.Λ) :
     nativeAction g x = (Center.Native.homologyRep g : Center.Native.M4).mulVec x := by
-  simp [nativeAction, Matrix.GeneralLinearGroup.toLin, Matrix.toLin'_apply]
+  simp [nativeAction, Matrix.GeneralLinearGroup.toLin]
 
 theorem γ_nativeAction (g : Center.Native.Γ) (x : Center.Native.Λ) :
     Center.Native.γ (nativeAction g x) = Center.Native.γ x := by
@@ -126,13 +126,13 @@ theorem latticeAction_native :
   apply Monoid.CoprodI.ext_hom
   rw [Fin.forall_fin_two]
   constructor
-  · haveI : NeZero (nativeAffineData.order 0) := ⟨by decide⟩
+  · have : NeZero (nativeAffineData.order 0) := ⟨by decide⟩
     apply cyclic_hom_ext
     change latticeAction nativeAffineData (cyclicGenerator nativeAffineData.order 0) =
       nativeAction (binaryCyclicEquiv 3 4 (cyclicGenerator ![3,4] 0))
     rw [latticeAction_generator, (binaryCyclicEquiv_generators 3 4).1]
     rfl
-  · haveI : NeZero (nativeAffineData.order 1) := ⟨by decide⟩
+  · have : NeZero (nativeAffineData.order 1) := ⟨by decide⟩
     apply cyclic_hom_ext
     change latticeAction nativeAffineData (cyclicGenerator nativeAffineData.order 1) =
       nativeAction (binaryCyclicEquiv 3 4 (cyclicGenerator ![3,4] 1))
@@ -198,18 +198,6 @@ theorem nativeAffineData_values :
     nativeAffineData.linear = ![nativeAction Center.Native.a₁,nativeAction Center.Native.a₂] ∧
     nativeAffineData.vector = ![Center.Native.v₁,Center.Native.v₂] :=
   ⟨rfl, rfl, rfl⟩
-
-end Center.Native.Algebra
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace Center.Native.Algebra
-
-open MarkedLatticeExtension
-
-universe u v w
 
 /-- The presentation of the native extension in the splitting along `s`. -/
 def nativePresentation (s : Center.Native.Λ) (hs : Center.Native.γ s = 1) :
@@ -282,15 +270,13 @@ theorem native_normalized_view :
       nativeAction Center.Native.a₁ Center.Native.eγ - Center.Native.eγ at this
     rw [this, nativeAction_apply, Center.Native.homologyRep_a₁, Center.Native.A₁gl_val]
     funext j
-    fin_cases j <;> simp [Center.Native.A₁, Center.Native.eγ, Matrix.mulVec, dotProduct,
-      Fin.sum_univ_four]
+    fin_cases j <;> simp [Center.Native.A₁, Center.Native.eγ]
   · have := eP.1 Center.Native.a₂
     change ((P.eta Center.Native.a₂ : LinearMap.ker Center.Native.γ) : Center.Native.Λ) =
       nativeAction Center.Native.a₂ Center.Native.eγ - Center.Native.eγ at this
     rw [this, nativeAction_apply, Center.Native.homologyRep_a₂, Center.Native.A₂gl_val]
     funext j
-    fin_cases j <;> simp [Center.Native.A₂, Center.Native.eγ, Matrix.mulVec, dotProduct,
-      Fin.sum_univ_four]
+    fin_cases j <;> simp [Center.Native.A₂, Center.Native.eγ]
 
 theorem native_gauge_comparison (s : Center.Native.Λ) (hs : Center.Native.γ s = 1)
     (t : LinearMap.ker Center.Native.γ) (hs' : Center.Native.γ (s+t) = 1) :

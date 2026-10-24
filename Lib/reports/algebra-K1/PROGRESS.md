@@ -28,7 +28,7 @@ Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABL
 (MERGEABLE WITH FIXES), in this order; one commit per item.
 1. H1 trailing whitespace (Quotients.lean, Classification.lean) — done
 2. H2 `open CategoryTheory Topology` → `open CategoryTheory` (Quotients.lean) — done (`Topology` scope unused)
-3. H4 + M8 linter residue and template context noise — pending
+3. H4 + M8 linter residue and template context noise — done (no-op `change`, unreachable `ring`, `simpa`, binder `b` of `topMul_ιMulti_two`, unused simp args, `letI`/`haveI`, `ext x`; one header block per file; remaining warnings are the recorded unused hypotheses only)
 4. M1 `extract_congr` → Lib/Algebra/MarkedLatticeExtensions/Basic.lean — pending
 5. M6 wrong-file helpers moved to their natural files — pending
 6. M7 proof-only helpers of Classification.lean made `private` — pending

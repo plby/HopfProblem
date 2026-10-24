@@ -50,7 +50,7 @@ def nativeQLambda : Center.Native.M4 := !![0,0,0,6; 0,0,1,0; 0,-1,0,0; -6,0,0,0]
 
 theorem nativeCohomologyAction_apply (g : Center.Native.Γ) (x : Center.Native.V) :
     nativeCohomologyAction g x = (Center.Native.cohomologyRep g : Center.Native.M4).mulVec x := by
-  simp [nativeCohomologyAction, Matrix.GeneralLinearGroup.toLin, Matrix.toLin'_apply]
+  simp [nativeCohomologyAction, Matrix.GeneralLinearGroup.toLin]
 
 theorem nativeCohomologyAction_toLinearMap (g : Center.Native.Γ) :
     (nativeCohomologyAction g).toLinearMap =

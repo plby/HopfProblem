@@ -67,14 +67,6 @@ structure MarkedIso {G K L K' L' I : Type u} [Group G]
   action_comm : ∀ g x, totalEquiv (E.A g x) = E'.A g (totalEquiv x)
   mark_comm : ∀ i, totalEquiv (E.mark i) = E'.mark i
 
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The restriction of a charge-preserving action to the kernel of the charge. -/
 def kernelAction (A : G →* Aut L) (gamma : L →+ ℤ)
     (h : ∀ g x, gamma (A g x) = gamma x) : G →* Aut gamma.ker where
@@ -150,14 +142,6 @@ theorem kernel_lattice (E : MarkedExtension G K L I)
   let e' : (K × ℤ) ≃ₗ[ℤ] L := (splitEquiv E s hs).toIntLinearEquiv
   rw [← e'.finrank_eq, Module.finrank_prod, Module.finrank_self]
 
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The coordinates of a marked extension in the splitting along a vector `s` of charge one:
 the restricted action, the cocycle `η g = g s - s`, and the charges and kernel coordinates of
 the marks. -/
@@ -203,14 +187,6 @@ theorem extract_equations (E : MarkedExtension G K L I) (s : L)
 
 theorem extract_charge (E : MarkedExtension G K L I) (s : L) (hs : E.rightHom s = 1) (i : I) :
     (extract E s hs).charge i = E.rightHom (E.mark i) := rfl
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The triangular automorphism `(k, n) ↦ (R k + n η, n)` of `K × ℤ`. -/
 def triangular (R : Aut K) (eta : K) : Aut (K × ℤ) where
@@ -269,14 +245,6 @@ theorem reconstruct_data (P : Presentation G K I) (k : K) (x : K × ℤ) (i : I)
     (reconstruct P).inl k = (k,0) ∧ (reconstruct P).rightHom x = x.2 ∧
     (reconstruct P).mark i = (P.mark i,P.charge i) :=
   ⟨rfl, rfl, rfl⟩
-
-end MarkedLatticeExtension
-
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The marked isomorphism from the reconstruction of the extracted presentation back to the
 marked extension, given by the splitting `(k, n) ↦ k + n s`. -/

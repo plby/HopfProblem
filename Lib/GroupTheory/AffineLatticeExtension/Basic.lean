@@ -168,21 +168,6 @@ theorem cyclicFreeProduct_induction {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
     | succ n ih => rw [pow_succ]; exact hmul _ _ ih (hgen i)
   | mul x y hx hy => exact hmul x y hx hy
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The representation of `ℤ/m₀ * ℤ/m₁` on `K` with generators acting by `A_i`. -/
 def latticeAction [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) : CyclicFreeProduct D.order →* Aut K :=
   Monoid.CoprodI.lift fun i => cyclicLift (D.order i) (D.linear i) (D.power i)
@@ -326,21 +311,6 @@ theorem realEquiv_tmul [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free �
 
 theorem affineShift_def [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (i : Fin 2) :
     affineShift D i = (D.order i : ℝ)⁻¹ • latticeInclusion (D.vector i) := rfl
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The deck group: pairs `(g, c)` of a free-product element and a real vector whose class in the
 torus is the affine cocycle `b_g`. -/
@@ -491,21 +461,6 @@ theorem deckProjection_apply [Module.Free ℤ K] [Module.Finite ℤ K] (D : Fini
 theorem deckExtension_maps [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)  :
     (deckExtension D).inl = translation D ∧ (deckExtension D).rightHom = deckProjection D :=
   ⟨rfl, rfl⟩
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The relations `t_k t_l = t_{k+l}`, `r_i t_k r_i⁻¹ = t_{A_i k}` and `r_i^{m_i} = t_{v_i}`. -/
 def deckRelators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) : Set (FreeGroup (K ⊕ Fin 2)) :=
@@ -726,21 +681,6 @@ theorem deckPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ K] (D
     (∀ i, deckPresentation D (PresentedGroup.of (.inr i)) = finiteLift D i) :=
   ⟨fun _ => PresentedGroup.toGroup.of (deckGenerators_relators D),
     fun _ => PresentedGroup.toGroup.of (deckGenerators_relators D)⟩
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The word `t_{e_1}^{c_1} ⋯ t_{e_d}^{c_d}` of a lattice vector in the coordinates of a basis. -/
 def basisTranslationWord [Module.Free ℤ K] [Module.Finite ℤ K] {d : ℕ} (b : Module.Basis (Fin d) ℤ K) (k : K) :
@@ -996,21 +936,6 @@ theorem finiteDeckPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ
     rw [finiteToDeck, PresentedGroup.toGroup.of, Sum.elim_inr]
     exact (deckPresentation_generators D).2 i
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The action `(g, c)·(h, x) = (g h, A_g x + c)` of the deck group on `H × ℝ ⊗ K`. -/
 @[instance_reducible]
 def deckMulAction [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) {H : Type u}
@@ -1093,21 +1018,6 @@ theorem fibre_only_counterexample (D : FiniteAffineData ℤ)
     change realAction D (cyclicGenerator D.order 0) p.2 + affineShift D 0 = p.2
     rw [realAction_generator, hlin, realEquiv_one_apply, affineShift, hv, map_zero, smul_zero,
       add_zero]
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 theorem norm_change [Module.Free ℤ K] [Module.Finite ℤ K] {J : Type u} [Group J] (t : Multiplicative K →* J)
     (r : J) (A : Aut K) (hconj : ∀ k, r * t (Multiplicative.ofAdd k) * r⁻¹ =

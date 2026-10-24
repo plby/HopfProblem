@@ -125,21 +125,6 @@ theorem squareZeroKernelInclusion_mk (D : Module.End R M) (hD : D*D = 0)
       (((LinearMap.range D).comap (LinearMap.ker D).subtype).mkQ x) =
         (LinearMap.range D).mkQ x := rfl
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- The map of images induced by a map commuting with the square-zero endomorphisms. -/
 def squareZeroImageMap (D : Module.End R M) (D' : Module.End R M')
     (F : M →ₗ[R] M') (hF : F.comp D = D'.comp F) : LinearMap.range D →ₗ[R] LinearMap.range D' :=
@@ -187,11 +172,11 @@ theorem squareZero_factorization (D : Module.End R M) (hD : D*D = 0) :
   · calc (1-D)*(1+D) = 1 - D*D := by noncomm_ring
       _ = 1 := by rw [hD, sub_zero]
   · ext x
-    simp only [LinearMap.sub_apply, LinearMap.add_apply, Module.End.one_apply,
-      LinearMap.comp_apply, Submodule.subtype_apply, squareZeroDesc_mk, add_sub_cancel_left]
+    simp only [LinearMap.comp_apply, Submodule.subtype_apply, squareZeroDesc_mk,
+      add_sub_cancel_left]
   · ext x
-    simp only [LinearMap.sub_apply, LinearMap.add_apply, Module.End.one_apply, LinearMap.neg_apply,
-      LinearMap.comp_apply, Submodule.subtype_apply, squareZeroDesc_mk, sub_add_cancel_left]
+    simp only [LinearMap.neg_apply, LinearMap.comp_apply, Submodule.subtype_apply,
+      squareZeroDesc_mk, sub_add_cancel_left]
   · ext φ x
     simp
   · ext φ x
@@ -214,7 +199,6 @@ theorem squareZero_maps_comp {M'' : Type u} [AddCommGroup M''] [Module R M'']
       (squareZeroKernelMap D' D'' F' hF').comp (squareZeroKernelMap D D' F hF) :=
   ⟨LinearMap.ext fun _ => rfl, Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl),
     LinearMap.ext fun _ => rfl⟩
-
 
 /-- The map of the homology groups `ker D / im D`. -/
 def squareZeroKernelQuotientMap (D : Module.End R M) (D' : Module.End R M')
@@ -340,21 +324,6 @@ theorem squareZero_equivs_toLinearMap (D : Module.End R M) (D' : Module.End R M'
       squareZeroKernelQuotientMap D D' hD hD' F.toLinearMap hF :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 /-- A subgroup is saturated if it contains every vector having a nonzero multiple in it. -/
 def Saturated (S : Submodule ℤ K) : Prop :=
   ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ S → x ∈ S
@@ -388,7 +357,7 @@ theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     have : Module.Free ℤ (LinearMap.ker D) := Module.FreeIntSubmodule.submodule_free_int _
     have hfin : Finite (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype) :=
       (Submodule.finiteQuotient_iff _).2 hN
-    letI := Fintype.ofFinite (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype)
+    let this := Fintype.ofFinite (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype)
     have hq : Submodule.mkQ ((LinearMap.range D).comap (LinearMap.ker D).subtype)
         (Fintype.card (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype) •
           (⟨x, hx⟩ : LinearMap.ker D)) = 0 := by
@@ -412,21 +381,6 @@ theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     rw [← map_zsmul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, ← hker] at hq
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, ← hker]
     exact hsatker n hn x hq
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The decomposition `K ≃ (K / im D) ⊕ im D` in chosen bases and lifts. -/
 def squareZeroBlockEquiv [Module.Free ℤ K] [Module.Finite ℤ K]
@@ -553,7 +507,7 @@ theorem doubledSquareZero_counterexample :
     · intro h
       simp [h]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · ext x <;> simp [happ]
+  · ext <;> simp [happ]
   · let f : ℤ →ₗ[ℤ] LinearMap.range doubledSquareZero :=
       LinearMap.codRestrict _ (doubledSquareZero.comp (LinearMap.inl ℤ ℤ ℤ))
         (fun n => ⟨(n, 0), rfl⟩)
@@ -587,21 +541,6 @@ theorem doubledSquareZero_counterexample :
       simp [f, hz1, ZMod.intCast_zmod_eq_zero_iff_dvd]
     exact ⟨((Submodule.quotEquivOfEq _ _ hkerf.symm).trans
       (f.quotKerEquivOfSurjective hf)).toAddEquiv⟩
-
-end MarkedLatticeExtension
-
-open scoped TensorProduct
-
-open CategoryTheory
-
-namespace MarkedLatticeExtension
-
-universe u v w
-
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 /-- The character induced on `K / im D` by a character killing `im D`. -/
 def squareZeroCharacter (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ)

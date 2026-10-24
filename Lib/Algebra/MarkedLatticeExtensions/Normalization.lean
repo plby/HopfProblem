@@ -240,14 +240,6 @@ theorem sign_marked_counterexample :
     rw [signAction_generator] at he
     simp at he
 
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-
 theorem fixed_mark_iff (P : Presentation G K I) (g : G) (i : I) :
     (reconstruct P).A g ((reconstruct P).mark i) = (reconstruct P).mark i ↔
       P.R g (P.mark i) - P.mark i + P.charge i • P.eta g = 0 := by
@@ -280,14 +272,6 @@ theorem fixed_mark_gauge (P : Presentation G K I) (g : G) (i : I) (t : K) :
       P.charge i • (P.eta g + (P.R g t - t)) = _
   rw [map_sub, map_zsmul, smul_add, smul_sub]
   abel
-
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 theorem unit_mark_normalization (E : MarkedExtension G K L I) (j : I)
     (eps : ℤ) (heps : eps = 1 ∨ eps = -1) (hj : E.rightHom (E.mark j) = eps)
@@ -324,14 +308,6 @@ theorem unit_mark_rigidity (P : Presentation G K I) (j : I)
   rcases hj with hj | hj <;> rw [hj] at h
   · simpa using h
   · simpa using h
-
-end MarkedLatticeExtension
-open CategoryTheory
-namespace MarkedLatticeExtension
-universe u v w
-variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-variable {R : Type v} [CommRing R] {M M' : Type u}
-    [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
 theorem signed_character_unique (A : G →* Aut L) (chi : L →+ ℤ)
     (hchi : Function.Surjective chi) (hinv : ∀ g x, chi (A g x) = chi x)
