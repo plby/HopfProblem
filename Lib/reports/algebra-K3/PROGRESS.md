@@ -18,10 +18,11 @@ append the receipt entry, commit (one boundary per commit).
 - B04 (N04) `Lib/Topology/MappingTorus/LatticeModelManifold.lean` — covering projection, charts, smooth structure, base circle and bundle charts, topology, deck freeness/properness, dimension.
 - B05 (N05) same file — unique continuous lifts, lifts differ by a lattice vector, smooth lifts.
 - B06 (N06) `Lib/Topology/MappingTorus/TranslationDefect.lean` (appended after the existing ComplexGeometry part) — translation by a section, laws, descent criterion, joint continuity and smoothness, uniqueness.
+- B07 (N07) same file — the defect of a lift is a constant lattice vector.
 
 ## Next
 
-- B07 (N07) same file — constancy of the integral defect.
+- B08 (N08) same file — the full defect class.
 
 ## Blocked / returns
 

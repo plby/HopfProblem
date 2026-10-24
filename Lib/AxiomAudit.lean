@@ -13262,3 +13262,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.translation_smooth
 #check @MappingTorus.LatticeModel.Data.translation_unique
 #print axioms MappingTorus.LatticeModel.Data.translation_unique
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B07) -/
+
+#check @MappingTorus.LatticeModel.Data.defect_constant
+#print axioms MappingTorus.LatticeModel.Data.defect_constant

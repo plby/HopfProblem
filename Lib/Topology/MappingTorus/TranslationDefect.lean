@@ -941,6 +941,27 @@ theorem translation_unique (D : Data E) (c : E) (h : D.Total c ≃ₜ D.Total c)
   rw [hg, translation_mk, zero_add] at h1
   exact D.point_injective c h1
 
+/-! ### The integral defect -/
+
+/-- The defect `b (s + 1) - M b s` of a lift of a translation section is a constant lattice
+vector. -/
+theorem defect_constant (D : Data E) [DiscreteTopology D.lattice] (f : D.Section)
+    (b : C(ℝ, E)) (hb : ∀ s, D.lattice.mkQ (b s) = f.1 s) :
+    ∃ d : D.lattice, ∀ s, b (s + 1) - D.monodromy (b s) = d := by
+  have hmem : ∀ s, b (s + 1) - D.monodromy (b s) ∈ D.lattice := by
+    intro s
+    apply (Submodule.Quotient.eq D.lattice).mp
+    change D.lattice.mkQ (b (s + 1)) = D.lattice.mkQ (D.monodromy (b s))
+    rw [hb, f.2 s, ← hb]
+    rfl
+  let g : ℝ → D.lattice := fun s => ⟨b (s + 1) - D.monodromy (b s), hmem s⟩
+  have hg : Continuous g :=
+    ((b.continuous.comp (continuous_id.add continuous_const)).sub
+      (D.monodromy.continuous.comp b.continuous)).subtype_mk _
+  refine ⟨g 0, fun s => ?_⟩
+  have := PreconnectedSpace.constant inferInstance hg (x := s) (y := 0)
+  exact congrArg Subtype.val this
+
 end Data
 
 end MappingTorus.LatticeModel
