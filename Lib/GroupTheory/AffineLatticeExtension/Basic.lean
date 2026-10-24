@@ -147,27 +147,6 @@ theorem latticeInclusion_apply (k : K) : latticeInclusion k = (1 : ℝ) ⊗ₜ[�
 theorem torusMk_latticeInclusion (k : K) : torusMk (latticeInclusion k) = 0 :=
   (QuotientAddGroup.eq_zero_iff _).2 ⟨k, rfl⟩
 
-/-- An element of a cyclic factor is a power of the generator. -/
-theorem of_eq_cyclicGenerator_pow (m : Fin 2 → ℕ) (i : Fin 2) [NeZero (m i)]
-    (a : CyclicFactors m i) :
-    Monoid.CoprodI.of a = cyclicGenerator m i ^ (Multiplicative.toAdd a).val := by
-  rw [cyclicGenerator, ← map_pow, ← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val]
-  rfl
-
-/-- Induction over the free product of two cyclic groups along its generators. -/
-theorem cyclicFreeProduct_induction {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
-    {P : CyclicFreeProduct m → Prop} (h1 : P 1) (hgen : ∀ i, P (cyclicGenerator m i))
-    (hmul : ∀ x y, P x → P y → P (x * y)) (g : CyclicFreeProduct m) : P g := by
-  induction g using Monoid.CoprodI.induction_on with
-  | one => exact h1
-  | of i a =>
-    have : NeZero (m i) := ⟨by have := hm i; omega⟩
-    rw [of_eq_cyclicGenerator_pow]
-    induction (Multiplicative.toAdd a).val with
-    | zero => simpa using h1
-    | succ n ih => rw [pow_succ]; exact hmul _ _ ih (hgen i)
-  | mul x y hx hy => exact hmul x y hx hy
-
 /-- The representation of `ℤ/m₀ * ℤ/m₁` on `K` with generators acting by `A_i`. -/
 def latticeAction [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) : CyclicFreeProduct D.order →* Aut K :=
   Monoid.CoprodI.lift fun i => cyclicLift (D.order i) (D.linear i) (D.power i)

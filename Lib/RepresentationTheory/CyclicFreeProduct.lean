@@ -103,6 +103,27 @@ theorem cyclicGenerator_pow (m : Fin 2 → ℕ) (i : Fin 2) :
   rw [cyclicGenerator, ← map_pow, ← ofAdd_nsmul, nsmul_one, ZMod.natCast_self, ofAdd_zero,
     map_one]
 
+/-- An element of a cyclic factor is a power of the generator. -/
+theorem of_eq_cyclicGenerator_pow (m : Fin 2 → ℕ) (i : Fin 2) [NeZero (m i)]
+    (a : CyclicFactors m i) :
+    Monoid.CoprodI.of a = cyclicGenerator m i ^ (Multiplicative.toAdd a).val := by
+  rw [cyclicGenerator, ← map_pow, ← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val]
+  rfl
+
+/-- Induction over the free product of two cyclic groups along its generators. -/
+theorem cyclicFreeProduct_induction {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
+    {P : CyclicFreeProduct m → Prop} (h1 : P 1) (hgen : ∀ i, P (cyclicGenerator m i))
+    (hmul : ∀ x y, P x → P y → P (x * y)) (g : CyclicFreeProduct m) : P g := by
+  induction g using Monoid.CoprodI.induction_on with
+  | one => exact h1
+  | of i a =>
+    have : NeZero (m i) := ⟨by have := hm i; omega⟩
+    rw [of_eq_cyclicGenerator_pow]
+    induction (Multiplicative.toAdd a).val with
+    | zero => simpa using h1
+    | succ n ih => rw [pow_succ]; exact hmul _ _ ih (hgen i)
+  | mul x y hx hy => exact hmul x y hx hy
+
 theorem finite_presentation_criterion (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
     (R : Fin 2 → Aut K) (eta : Fin 2 → K) :
     (∃! A : CyclicFreeProduct m →* Aut (K × ℤ),
