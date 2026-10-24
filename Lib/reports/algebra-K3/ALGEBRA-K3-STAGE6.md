@@ -586,7 +586,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B43 — `Lib.Topology.MappingTorus.Convention`
 
-- commit: (this commit)
+- commit: `e96ac00a`
 - outputs (3): conventionHomeomorph conventionHomeomorph_mk conventionHomeomorph_base
 - focused check: `lake.sh build Lib.Topology.MappingTorus.Convention` → `Build completed successfully (8821 jobs).`
 - axioms (3 names): 3 axioms: [propext, Classical.choice, Quot.sound]
+
+### B44 — `Lib.Topology.MappingTorus.Convention`
+
+- commit: (this commit)
+- outputs (5): translationCocycle translationCocycle_shift linearConvention linearConvention_mk translation_transport
+- focused check: `lake.sh build Lib.Topology.MappingTorus.Convention` → `Build completed successfully (8821 jobs).`
+- axioms (5 names): 5 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `torusCongr` (+`_mk`), `affine_zero_symm`.

@@ -44,6 +44,65 @@ theorem conventionHomeomorph_base (D : Data E) (c : E) (z : D.Total c) :
     _root_.MappingTorus.base (D.affine c).symm (D.conventionHomeomorph c z) = D.base c z :=
   D.torusHomeomorph_base c z
 
+/-- Equal homeomorphisms have identified mapping tori. -/
+def torusCongr {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) :
+    _root_.MappingTorus.Torus f ≃ₜ _root_.MappingTorus.Torus g :=
+  h ▸ Homeomorph.refl _
+
+theorem torusCongr_mk {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) (p : ℝ × X) :
+    torusCongr h (_root_.MappingTorus.mk f p) = _root_.MappingTorus.mk g p := by
+  subst h
+  rfl
+
+/-- For `c = 0` the inverse affine map is the inverse torus monodromy. -/
+theorem affine_zero_symm (D : Data E) :
+    (D.affine 0).symm = D.fibreMonodromy.symm.toHomeomorph := by
+  ext y
+  rw [affine_symm_apply, map_zero, sub_zero]
+  rfl
+
+/-- A translation section is a translation cocycle for the additive monodromy `M⁻¹`. -/
+def translationCocycle (D : Data E) (f : D.Section) :
+    _root_.MappingTorus.TranslationCocycle D.fibreMonodromy.symm where
+  shift := f.1
+  continuous_shift := f.1.continuous
+  shift_add_int t n := by
+    rw [D.section_zpow f.1 f.2]
+    congr 1
+    rw [zpow_neg, ← inv_zpow]
+    rfl
+
+theorem translationCocycle_shift (D : Data E) (f : D.Section) (s : ℝ) :
+    (D.translationCocycle f).shift s = f.1 s :=
+  rfl
+
+/-- The linear mapping torus `A_{M,0}` in the convention of `MappingTorus.Torus` with additive
+monodromy `M⁻¹`. -/
+def linearConvention (D : Data E) : D.Total 0 ≃ₜ
+    _root_.MappingTorus.Torus D.fibreMonodromy.symm.toHomeomorph :=
+  (D.torusHomeomorph 0).trans (torusCongr D.affine_zero_symm)
+
+theorem linearConvention_mk (D : Data E) (x : D.Fibre) (s : ℝ) :
+    D.linearConvention (D.point 0 x s) =
+      _root_.MappingTorus.mk D.fibreMonodromy.symm.toHomeomorph (s, x) := by
+  change torusCongr D.affine_zero_symm (_root_.MappingTorus.mk (D.affine 0).symm (s, x)) = _
+  exact torusCongr_mk _ _
+
+/-- Transported through an untwisting, the translations by integer multiples of a section are
+the shears of its translation cocycle. -/
+theorem translation_transport (D : Data E) (c : E) (k : C(ℝ, E))
+    (hk : ∀ s, k (s + 1) = D.monodromy (k s) + c) (f : D.Section) (l : ℤ) (z : D.Total c) :
+    D.linearConvention (D.untwist c k hk (D.translation c (l • f) z)) =
+      (D.translationCocycle f).shear l (D.linearConvention (D.untwist c k hk z)) := by
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [translation_mk, untwist_mk, untwist_mk, linearConvention_mk, linearConvention_mk]
+  change _ = _root_.MappingTorus.mk _ ((D.translationCocycle f).cylinder l
+    (s, x - D.lattice.mkQ (k s)))
+  simp only [_root_.MappingTorus.TranslationCocycle.cylinder, translationCocycle_shift,
+    AddSubgroup.coe_zsmul, ContinuousMap.coe_zsmul, Pi.smul_apply]
+  congr 2
+  abel
+
 end MappingTorus.LatticeModel.Data
 
 end

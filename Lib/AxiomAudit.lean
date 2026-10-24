@@ -13676,3 +13676,16 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_mk
 #check @MappingTorus.LatticeModel.Data.conventionHomeomorph_base
 #print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_base
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B44) -/
+
+#check @MappingTorus.LatticeModel.Data.translationCocycle
+#print axioms MappingTorus.LatticeModel.Data.translationCocycle
+#check @MappingTorus.LatticeModel.Data.translationCocycle_shift
+#print axioms MappingTorus.LatticeModel.Data.translationCocycle_shift
+#check @MappingTorus.LatticeModel.Data.linearConvention
+#print axioms MappingTorus.LatticeModel.Data.linearConvention
+#check @MappingTorus.LatticeModel.Data.linearConvention_mk
+#print axioms MappingTorus.LatticeModel.Data.linearConvention_mk
+#check @MappingTorus.LatticeModel.Data.translation_transport
+#print axioms MappingTorus.LatticeModel.Data.translation_transport
