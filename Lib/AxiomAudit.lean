@@ -13440,3 +13440,22 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.cutoff_smooth
 #check @MappingTorus.LatticeModel.Data.cutoff_boundary
 #print axioms MappingTorus.LatticeModel.Data.cutoff_boundary
+
+/-! ## `Lib.Topology.Collar.Extension`, `Lib.Geometry.Manifold.Collar.Extension` (B23) -/
+
+#check @Collar.Isotopy
+#print axioms Collar.Isotopy
+#check @Collar.boundary_extension
+#print axioms Collar.boundary_extension
+#check @Collar.smooth_extension
+#print axioms Collar.smooth_extension
+#check @Collar.Isotopy.mk
+#print axioms Collar.Isotopy.mk
+#check @Collar.Isotopy.maps
+#print axioms Collar.Isotopy.maps
+#check @Collar.Isotopy.eval
+#print axioms Collar.Isotopy.eval
+#check @Collar.Isotopy.invEval
+#print axioms Collar.Isotopy.invEval
+#check @Collar.Isotopy.initial
+#print axioms Collar.Isotopy.initial

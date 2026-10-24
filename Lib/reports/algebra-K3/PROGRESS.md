@@ -34,10 +34,11 @@ append the receipt entry, commit (one boundary per commit).
 - B20 (N20) same file — constant conjugacy criterion.
 - B21 (N21) same file — smooth untwisting for arbitrary M.
 - B22 (N22) `Lib/Topology/MappingTorus/TranslationCollar.lean` — cutoff isotopy on a product collar, joint continuity and smoothness, converse.
+- B23 (N23) `Lib/Topology/Collar/Extension.lean`, `Lib/Geometry/Manifold/Collar/Extension.lean` — isotopies, extension by the identity (continuous and smooth), boundary collars.
 
 ## Next
 
-- B23 (N23) `Lib/Topology/Collar/Extension.lean` and `Lib/Geometry/Manifold/Collar/Extension.lean` — collar extension.
+- B24 (N24) `Lib/Topology/Collar/Extension.lean` + `Lib/Topology/MappingTorus/TranslationCollar.lean` — open ends.
 
 ## Blocked / returns
 

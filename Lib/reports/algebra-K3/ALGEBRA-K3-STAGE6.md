@@ -429,8 +429,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B22 — `Lib.Topology.MappingTorus.TranslationCollar`
 
-- commit: (this commit)
+- commit: `0ae49041`
 - outputs (6): cutoff cutoff_mk cutoff_joint collar_converse cutoff_smooth cutoff_boundary
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationCollar` → `Build completed successfully (8821 jobs).`
 - axioms (6 names): 6 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helpers: `scaledSection` (+`_apply`, `_neg`).
+
+### B23 — `Lib.Topology.Collar.Extension Lib.Geometry.Manifold.Collar.Extension`
+
+- commit: (this commit)
+- outputs (8): Isotopy boundary_extension smooth_extension mk maps eval invEval initial
+- focused check: `lake.sh build Lib.Topology.Collar.Extension Lib.Geometry.Manifold.Collar.Extension` → `Build completed successfully (2752 jobs).`
+- axioms (8 names): 8 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `extendMap` (+`_apply`, `_of_not_mem`, `_of_not_mem_image`), `continuous_extendMap`, `extendHomeomorph` (+`_apply`, `_symm_apply`), `symm_apply_of_not_mem`, `extend_family`; private `contMDiff_extendMap`. The topological file omits `open scoped ContDiff Manifold BigOperators` (its recorded Mathlib imports do not provide these namespaces; no declaration uses them).
