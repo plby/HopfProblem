@@ -4118,7 +4118,7 @@ in `BranchedCover.lean`; the following is the current compiler certificate.
 
 ## C3-N09 — meromorphic roots, 2026-10-24
 
-Commit: this boundary commit, `Construct meromorphic roots on simply connected curves`.
+Commit: `f039ddea`.
 Model: GPT-6 (Codex), effort xhigh.
 
 Restored the six checked prefix declarations and completed global meromorphic
@@ -4149,3 +4149,38 @@ ComplexGeometry.curveMeromorphic_holomorphic_iff
 
 Next: C3-N11. N10 is already complete. Nineteen of 49 nodes are complete;
 30 remain. N09-PREFIX.md is retained as a historical checkpoint.
+
+## C3-N11 — Stage-5 dependency return, 2026-10-24
+
+Exact affected outputs: `ComplexGeometry.openCurve_additive_cousin` and
+`ComplexGeometry.openCurve_mittagLeffler` in boundary C3-N11.
+
+P015 treats the general open-surface theorem as background with standard
+analytic suppliers. It explicitly says the packet “does not require a new
+proof of the general Runge theorem or general Stein theory”. Its argument
+uses Wehler Proposition 14.9 (Runge exhaustion), Corollary 14.12 (local
+∂̄ solution), and Theorem 14.14 (Runge approximation). The frozen N11 record
+provides no Lean declarations or supplier records for these steps, and the
+landed `Lib/Analysis/Complex/Cousin.lean` provides only the planar
+`HolomorphicCousin.exists_normalized_holomorphic_cocycle_solution` and
+`exists_negativeOne_holomorphic_cocycle_solution`, requiring an open cover
+of the entire complex plane and a distinguished member containing the
+complement of a ball.
+
+Concrete type obstruction: N11 quantifies over an arbitrary noncompact
+connected complex curve `X : Type uX`, with an arbitrary open cover and no
+global plane coordinate or distinguished infinity chart. The planar supplier
+instead fixes the base to `ℂ` and requires `hRU`; those arguments cannot be
+constructed from the frozen context. A punctured compact curve of positive
+genus is one example of the allowed bases for which a global planar
+coordinate is unavailable. This is a missing typed dependency, not a claim
+that either open-curve theorem is mathematically false.
+
+Read-only searches for Runge / Mittag-Leffler / open-curve / Stein suppliers
+in the relevant Lib and Mathlib analytic/manifold modules found no such
+implementation. The exact planar signatures and their proofs are at current
+HEAD `Lib/Analysis/Complex/Cousin.lean:987` and `:1045`. No change to that
+file, frozen record, or hypotheses was made. Stage 5 must supply the missing
+general analytic interfaces or return their construction to the owning
+mathematical stages. The boundary is stopped as required; no partial N11
+module is registered. N14 and the other independent boundaries can proceed.

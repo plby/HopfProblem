@@ -40,16 +40,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N08: `42f1abff`, 37 outputs. Focused build: `Build completed successfully (8731 jobs).` All 37 frozen types match; all 95 declaration axiom sets are permitted. Completed covering, atlas, regular fibres, and unique based lift.
 
-- C3-N09: current boundary commit, `Construct meromorphic roots on simply connected curves`. Five outputs, exact frozen types. Focused build: `Build completed successfully (8733 jobs).` All public axiom sets permitted.
+- C3-N09: `f039ddea`. Five outputs, exact frozen types. Focused build: `Build completed successfully (8733 jobs).` All public axiom sets permitted.
 
 ## In progress
 
 N09 is complete. Nineteen boundaries are complete; 30 remain.
-No new return or registered hypothesis is established.
+C3-N11 is returned to Stage 5 for missing general open-curve analytic suppliers.
+No new registered hypothesis is added.
 
 ## Next
 
-C3-N11, cusp-controlled Cousin, in `Lib/Analysis/Complex/Cousin.lean`.
+C3-N14, native geometry and exact affine extension, in
+`Center/Native/Complex/Geometry.lean`.
 Skip the nineteen completed nodes. Check every definition's explicit binders.
 The standard, chain, audit, census, isolation and closure checks must be refreshed
 before the seat finishes; the previous seat's checks passed at the resumed base.
@@ -57,4 +59,8 @@ The final PeriodPlane target closure remains due at packet completion.
 
 ## Blocked
 
-None established against the current amended ledger.
+C3-N11 → Stage 5: the two general open-curve outputs require the P015
+Runge exhaustion / local ∂̄ / approximation suppliers, absent from the
+frozen dependency records and landed analytic APIs. See the exact type
+obstruction in the receipt. Dependent nodes: N18–N23, N26–N30, N33, N35,
+N38, N40, N41, N44–N48 (transitively). Independent nodes remain.
