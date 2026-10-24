@@ -363,7 +363,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B13 — `Lib.Topology.MappingTorus.TranslationDefect`
 
-- commit: (this commit)
+- commit: `fe6de720`
 - outputs (7): interval_joint_lift familySection familySection_apply interval_joint_zero interval_joint_isotopy interval_smooth_lift interval_joint_smooth_isotopy
 - focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
 - axioms (7 names): 7 axioms: [propext, Classical.choice, Quot.sound]
+
+### B14 — `Lib.Topology.MappingTorus.TranslationDefect`
+
+- commit: (this commit)
+- outputs (21): character character_mk Intertwiner fibreMap coinvariantMap fibreMap_mk coinvariantMap_mk sectionMap sectionMap_apply defect_natural affineConjugacy affineConjugacy_mk affineConjugacy_translation identity_character_not_injective neg_identity_coinvariants neg_identity_coinvariants_mk mk realMap latticeMap latticeMap_apply commute
+- focused check: `lake.sh build Lib.Topology.MappingTorus.TranslationDefect` → `Build completed successfully (8816 jobs).`
+- axioms (21 names): 21 axioms: [propext, Classical.choice, Quot.sound]
+- note: Public helpers: `descend_zpow`, `descend` (+`descend_point`) — a jointly continuous family of fibre homeomorphisms intertwining the affine monodromies descends; `Intertwiner.map_lattice`, `latticeMap_integral`, `map_image`, `fibreMap_monodromy`.

@@ -1516,6 +1516,259 @@ theorem interval_joint_smooth_isotopy (D : Data E) [DiscreteTopology D.lattice]
   · exact D.interpolate_covariant (fun s => bF (s, r)) (fun s => bG (s, r) + l) dF
       (fun s => hdF s r h) (fun s => hl' s r h) t s
 
+/-! ### Characters, naturality and integral scope -/
+
+/-- A monodromy-invariant character of the lattice induces a character of the coinvariants. -/
+def character (D : Data E) (g : D.lattice →+ ℤ)
+    (hg : ∀ l, g (D.integral l) = g l) : D.Coinvariants →+ ℤ :=
+  (D.image.liftQ g.toIntLinearMap (by
+    rintro _ ⟨l, rfl⟩
+    simp only [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_apply, LinearEquiv.coe_coe,
+      map_sub, AddMonoidHom.coe_toIntLinearMap, hg, sub_self])).toAddMonoidHom
+
+theorem character_mk (D : Data E) (g : D.lattice →+ ℤ)
+    (hg : ∀ l, g (D.integral l) = g l) (d : D.lattice) :
+    D.character g hg (D.image.mkQ d) = g d :=
+  rfl
+
+/-- A family of fibre homeomorphisms intertwining the affine monodromies descends to the mapping
+tori. -/
+theorem descend_zpow {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
+    (D' : Data E') (c : E) (c' : E') (Φ : ℝ → D.Fibre ≃ₜ D'.Fibre)
+    (hcomm : ∀ s x, Φ (s + 1) (D.affine c x) = D'.affine c' (Φ s x)) (n : ℤ) (s : ℝ)
+    (x : D.Fibre) : Φ (s + n) ((D.affine c ^ n) x) = (D'.affine c' ^ n) (Φ s x) := by
+  induction n using Int.induction_on generalizing s x with
+  | zero => simp
+  | succ n ih =>
+    have h1 : s + (((n : ℤ) + 1 : ℤ) : ℝ) = (s + ((n : ℤ) : ℝ)) + 1 := by push_cast; ring
+    rw [h1, add_comm (n : ℤ) 1, zpow_add, zpow_add, zpow_one, zpow_one, Homeomorph.mul_apply,
+      Homeomorph.mul_apply, hcomm, ih]
+  | pred n ih =>
+    have h1 : s + (((-n : ℤ) - 1 : ℤ) : ℝ) = (s - 1) + ((-n : ℤ) : ℝ) := by push_cast; ring
+    rw [h1, zpow_sub_one, zpow_sub_one, Homeomorph.mul_apply, Homeomorph.mul_apply, ih]
+    congr 1
+    have h2 := hcomm (s - 1) ((D.affine c).symm x)
+    rw [sub_add_cancel, Homeomorph.apply_symm_apply] at h2
+    have h3 : ∀ y, (D'.affine c')⁻¹ y = (D'.affine c').symm y := fun _ => rfl
+    have h4 : ∀ y, (D.affine c)⁻¹ y = (D.affine c).symm y := fun _ => rfl
+    rw [h3, h4, h2, Homeomorph.symm_apply_apply]
+
+/-- A family of fibre homeomorphisms, jointly continuous with their inverses and intertwining the
+affine monodromies, descends to a homeomorphism of the mapping tori. -/
+def descend {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
+    (D' : Data E') (c : E) (c' : E') (Φ : ℝ → D.Fibre ≃ₜ D'.Fibre)
+    (hΦ : Continuous fun p : D.Fibre × ℝ => Φ p.2 p.1)
+    (hΦ' : Continuous fun p : D'.Fibre × ℝ => (Φ p.2).symm p.1)
+    (hcomm : ∀ s x, Φ (s + 1) (D.affine c x) = D'.affine c' (Φ s x)) :
+    D.Total c ≃ₜ D'.Total c' where
+  toFun := Quotient.lift (fun p : D.Fibre × ℝ => D'.point c' (Φ p.2 p.1) p.2) (by
+    rintro ⟨x, s⟩ ⟨y, t⟩ h
+    obtain ⟨n, rfl, rfl⟩ := (D.point_eq_point_iff c x y s t).mp (Quotient.sound h)
+    exact (D'.point_eq_point_iff c' _ _ _ _).mpr ⟨n, rfl, (descend_zpow D D' c c' Φ hcomm n s x)⟩)
+  invFun := Quotient.lift (fun p : D'.Fibre × ℝ => D.point c ((Φ p.2).symm p.1) p.2) (by
+    rintro ⟨x, s⟩ ⟨y, t⟩ h
+    obtain ⟨n, rfl, rfl⟩ := (D'.point_eq_point_iff c' x y s t).mp (Quotient.sound h)
+    apply (D.point_eq_point_iff c _ _ _ _).mpr ⟨n, rfl, ?_⟩
+    apply (Φ (s + n)).injective
+    rw [Homeomorph.apply_symm_apply, descend_zpow D D' c c' Φ hcomm n s,
+      Homeomorph.apply_symm_apply])
+  left_inv z := by
+    obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+    change D.point c ((Φ s).symm (Φ s x)) s = D.point c x s
+    rw [Homeomorph.symm_apply_apply]
+  right_inv z := by
+    obtain ⟨x, s, rfl⟩ := D'.point_surjective c' z
+    change D'.point c' (Φ s ((Φ s).symm x)) s = D'.point c' x s
+    rw [Homeomorph.apply_symm_apply]
+  continuous_toFun := ((D'.continuous_point c').comp (hΦ.prodMk continuous_snd)).quotient_lift _
+  continuous_invFun := ((D.continuous_point c).comp (hΦ'.prodMk continuous_snd)).quotient_lift _
+
+theorem descend_point {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
+    (D' : Data E') (c : E) (c' : E') (Φ : ℝ → D.Fibre ≃ₜ D'.Fibre)
+    (hΦ : Continuous fun p : D.Fibre × ℝ => Φ p.2 p.1)
+    (hΦ' : Continuous fun p : D'.Fibre × ℝ => (Φ p.2).symm p.1)
+    (hcomm : ∀ s x, Φ (s + 1) (D.affine c x) = D'.affine c' (Φ s x)) (x : D.Fibre) (s : ℝ) :
+    D.descend D' c c' Φ hΦ hΦ' hcomm (D.point c x s) = D'.point c' (Φ s x) s :=
+  rfl
+
+section Naturality
+
+variable {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+
+/-- A linear isomorphism of lattice data intertwining the monodromies. -/
+structure Intertwiner (D : Data E) (D' : Data E') where
+  /-- The real linear isomorphism. -/
+  realMap : E ≃L[ℝ] E'
+  /-- Its restriction to the lattices. -/
+  latticeMap : D.lattice ≃ₗ[ℤ] D'.lattice
+  /-- The restriction agrees with the real map. -/
+  latticeMap_apply : ∀ l, (latticeMap l : E') = realMap l
+  /-- The real map intertwines the monodromies. -/
+  commute : ∀ x, realMap (D.monodromy x) = D'.monodromy (realMap x)
+
+namespace Intertwiner
+
+variable {D : Data E} {D' : Data E'}
+
+/-- The real map carries the lattice onto the lattice. -/
+theorem map_lattice (L : Intertwiner D D') :
+    D.lattice.map ((L.realMap.toLinearEquiv.restrictScalars ℤ : E ≃ₗ[ℤ] E') : E →ₗ[ℤ] E') =
+      D'.lattice := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    change L.realMap x ∈ D'.lattice
+    rw [← L.latticeMap_apply ⟨x, hx⟩]
+    exact (L.latticeMap ⟨x, hx⟩).2
+  · intro hy
+    refine ⟨(L.latticeMap.symm ⟨y, hy⟩ : E), (L.latticeMap.symm ⟨y, hy⟩).2, ?_⟩
+    change L.realMap (L.latticeMap.symm ⟨y, hy⟩ : E) = y
+    rw [← L.latticeMap_apply, LinearEquiv.apply_symm_apply]
+
+/-- The isomorphism of tori induced by an intertwiner. -/
+def fibreMap (L : Intertwiner D D') : D.Fibre ≃ₜ+ D'.Fibre where
+  toAddEquiv :=
+    (Submodule.Quotient.equiv D.lattice D'.lattice
+      (L.realMap.toLinearEquiv.restrictScalars ℤ) L.map_lattice).toAddEquiv
+  continuous_toFun := by
+    apply (Submodule.isQuotientMap_mkQ D.lattice).continuous_iff.mpr
+    exact (Submodule.continuous_mkQ D'.lattice).comp L.realMap.continuous
+  continuous_invFun := by
+    apply (Submodule.isQuotientMap_mkQ D'.lattice).continuous_iff.mpr
+    exact (Submodule.continuous_mkQ D.lattice).comp L.realMap.symm.continuous
+
+/-- The lattice map intertwines the integral monodromies. -/
+theorem latticeMap_integral (L : Intertwiner D D') (l : D.lattice) :
+    L.latticeMap (D.integral l) = D'.integral (L.latticeMap l) := by
+  apply Subtype.ext
+  rw [L.latticeMap_apply, D.integral_apply, L.commute, D'.integral_apply, L.latticeMap_apply]
+
+/-- The lattice map carries `(I - M) Λ` onto `(I - M') Λ'`. -/
+theorem map_image (L : Intertwiner D D') :
+    D.image.map (L.latticeMap : D.lattice →ₗ[ℤ] D'.lattice) = D'.image := by
+  ext y
+  constructor
+  · rintro ⟨_, ⟨l, rfl⟩, rfl⟩
+    refine ⟨L.latticeMap l, ?_⟩
+    simp [L.latticeMap_integral]
+  · rintro ⟨l, rfl⟩
+    refine ⟨_, ⟨L.latticeMap.symm l, rfl⟩, ?_⟩
+    have := L.latticeMap_integral (L.latticeMap.symm l)
+    rw [LinearEquiv.apply_symm_apply] at this
+    simp [this]
+
+/-- The isomorphism of coinvariants induced by an intertwiner. -/
+def coinvariantMap (L : Intertwiner D D') : D.Coinvariants ≃+ D'.Coinvariants :=
+  (Submodule.Quotient.equiv D.image D'.image L.latticeMap L.map_image).toAddEquiv
+
+theorem fibreMap_mk (L : Intertwiner D D') (x : E) :
+    L.fibreMap (D.lattice.mkQ x) = D'.lattice.mkQ (L.realMap x) :=
+  rfl
+
+theorem coinvariantMap_mk (L : Intertwiner D D') (d : D.lattice) :
+    L.coinvariantMap (D.image.mkQ d) = D'.image.mkQ (L.latticeMap d) :=
+  rfl
+
+/-- The torus maps intertwine the torus monodromies. -/
+theorem fibreMap_monodromy (L : Intertwiner D D') (x : D.Fibre) :
+    L.fibreMap (D.fibreMonodromy x) = D'.fibreMonodromy (L.fibreMap x) := by
+  obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective x
+  rw [fibreMonodromy_mk, fibreMap_mk, fibreMap_mk, fibreMonodromy_mk, L.commute]
+
+/-- The image of a translation section under an intertwiner. -/
+def sectionMap (L : Intertwiner D D') (f : D.Section) : D'.Section :=
+  ⟨⟨fun s => L.fibreMap (f.1 s), L.fibreMap.continuous.comp f.1.continuous⟩, fun s => by
+    change L.fibreMap (f.1 (s + 1)) = D'.fibreMonodromy (L.fibreMap (f.1 s))
+    rw [f.2 s, fibreMap_monodromy]⟩
+
+theorem sectionMap_apply (L : Intertwiner D D') (f : D.Section) (s : ℝ) :
+    (L.sectionMap f).1 s = L.fibreMap (f.1 s) :=
+  rfl
+
+/-- The defect is natural under intertwiners. -/
+theorem defect_natural [DiscreteTopology D.lattice] [DiscreteTopology D'.lattice]
+    (L : Intertwiner D D') (f : D.Section) :
+    D'.defect (L.sectionMap f) = L.coinvariantMap (D.defect f) := by
+  obtain ⟨b, hb⟩ := D.exists_lift f
+  obtain ⟨d, hd⟩ := D.defect_constant f b hb
+  rw [D.defect_lift f b hb d hd, coinvariantMap_mk]
+  apply D'.defect_lift (L.sectionMap f) ⟨fun s => L.realMap (b s),
+    L.realMap.continuous.comp b.continuous⟩ (fun s => by
+      change D'.lattice.mkQ (L.realMap (b s)) = L.fibreMap (f.1 s)
+      rw [← hb, fibreMap_mk])
+  intro s
+  change L.realMap (b (s + 1)) - D'.monodromy (L.realMap (b s)) = _
+  rw [← L.commute, ← map_sub, hd, L.latticeMap_apply]
+
+/-- The affine change of coordinates `[x, s] ↦ [L x + [a], s]` between affine mapping tori, for
+`L c + a - M' a - c' ∈ Λ'`. -/
+def affineConjugacy (L : Intertwiner D D') (c : E) (c' a : E')
+    (h : L.realMap c + a - D'.monodromy a - c' ∈ D'.lattice) : D.Total c ≃ₜ D'.Total c' :=
+  D.descend D' c c' (fun _ => L.fibreMap.toHomeomorph.trans (Homeomorph.addRight
+      (D'.lattice.mkQ a)))
+    (((L.fibreMap.continuous.comp continuous_fst).add continuous_const))
+    (by
+      change Continuous (fun p : D'.Fibre × ℝ => L.fibreMap.symm (p.1 + -D'.lattice.mkQ a))
+      exact L.fibreMap.symm.continuous.comp (continuous_fst.add continuous_const))
+    (by
+      intro s x
+      obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective x
+      change D'.lattice.mkQ (L.realMap (D.monodromy x + c) + a) =
+        D'.lattice.mkQ (D'.monodromy (L.realMap x + a) + c')
+      apply (Submodule.Quotient.eq D'.lattice).mpr
+      have : L.realMap (D.monodromy x + c) + a - (D'.monodromy (L.realMap x + a) + c') =
+          L.realMap c + a - D'.monodromy a - c' := by
+        rw [map_add, map_add, L.commute]
+        abel
+      rw [this]
+      exact h)
+
+theorem affineConjugacy_mk (L : Intertwiner D D') (c : E) (c' a : E')
+    (h : L.realMap c + a - D'.monodromy a - c' ∈ D'.lattice) (x : D.Fibre) (s : ℝ) :
+    L.affineConjugacy c c' a h (D.point c x s) =
+      D'.point c' (L.fibreMap x + D'.lattice.mkQ a) s :=
+  rfl
+
+/-- Conjugating a translation by an affine change of coordinates gives the translation by the
+image section. -/
+theorem affineConjugacy_translation (L : Intertwiner D D') (c : E) (c' a : E')
+    (h : L.realMap c + a - D'.monodromy a - c' ∈ D'.lattice) (f : D.Section) (z : D.Total c) :
+    L.affineConjugacy c c' a h (D.translation c f z) =
+      D'.translation c' (L.sectionMap f) (L.affineConjugacy c c' a h z) := by
+  obtain ⟨x, s, rfl⟩ := D.point_surjective c z
+  rw [translation_mk, affineConjugacy_mk, affineConjugacy_mk, translation_mk, sectionMap_apply,
+    map_add]
+  congr 1
+  abel
+
+end Intertwiner
+
+end Naturality
+
+/-- The first-coordinate character on `ℤ²` is not injective. -/
+theorem identity_character_not_injective : ¬ Function.Injective (fun z : ℤ × ℤ => z.1) := by
+  intro h
+  have := @h (0, 0) (0, 1) rfl
+  simp at this
+
+/-- For `M = -1` on `ℤ` the coinvariants are `ℤ / 2`. -/
+def neg_identity_coinvariants :
+    (ℤ ⧸ LinearMap.range (LinearMap.id - (-LinearMap.id : ℤ →ₗ[ℤ] ℤ))) ≃+ ZMod 2 :=
+  (Submodule.quotEquivOfEq _ (Ideal.span {((2 : ℕ) : ℤ)}) (by
+    ext z
+    simp only [LinearMap.mem_range, LinearMap.sub_apply, LinearMap.id_apply,
+      LinearMap.neg_apply, sub_neg_eq_add, LinearMap.add_apply, Ideal.mem_span_singleton]
+    constructor
+    · rintro ⟨y, rfl⟩
+      exact ⟨y, by push_cast; ring⟩
+    · rintro ⟨y, rfl⟩
+      exact ⟨y, by push_cast; ring⟩)).toAddEquiv.trans
+    (Int.quotientSpanNatEquivZMod 2).toAddEquiv
+
+theorem neg_identity_coinvariants_mk (z : ℤ) :
+    neg_identity_coinvariants (Submodule.Quotient.mk z) = (z : ZMod 2) :=
+  rfl
+
 end Data
 
 end MappingTorus.LatticeModel

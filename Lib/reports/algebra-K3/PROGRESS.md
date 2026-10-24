@@ -25,10 +25,11 @@ append the receipt entry, commit (one boundary per commit).
 - B11 (N11) same file — isotopy invariance of the defect.
 - B12 (N12) same file — isotopy classes ≅ Λ/(I−M)Λ, continuous and smooth.
 - B13 (N13) same file — joint lifts, classes and (smooth) isotopies of families over an interval of radii.
+- B14 (N14) same file — characters, intertwiners and naturality of the defect, affine conjugacy, the two scope examples.
 
 ## Next
 
-- B14 (N14) same file — affine naturality, characters, integral scope.
+- B15 (N15) same file — relative defect laws.
 
 ## Blocked / returns
 

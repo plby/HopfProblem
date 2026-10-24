@@ -13329,3 +13329,48 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.interval_smooth_lift
 #check @MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
 #print axioms MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B14) -/
+
+#check @MappingTorus.LatticeModel.Data.character
+#print axioms MappingTorus.LatticeModel.Data.character
+#check @MappingTorus.LatticeModel.Data.character_mk
+#print axioms MappingTorus.LatticeModel.Data.character_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner
+#check @MappingTorus.LatticeModel.Data.Intertwiner.fibreMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.fibreMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.sectionMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.sectionMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.sectionMap_apply
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.sectionMap_apply
+#check @MappingTorus.LatticeModel.Data.Intertwiner.defect_natural
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.defect_natural
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_translation
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_translation
+#check @MappingTorus.LatticeModel.Data.identity_character_not_injective
+#print axioms MappingTorus.LatticeModel.Data.identity_character_not_injective
+#check @MappingTorus.LatticeModel.Data.neg_identity_coinvariants
+#print axioms MappingTorus.LatticeModel.Data.neg_identity_coinvariants
+#check @MappingTorus.LatticeModel.Data.neg_identity_coinvariants_mk
+#print axioms MappingTorus.LatticeModel.Data.neg_identity_coinvariants_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.realMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.realMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.latticeMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.latticeMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.latticeMap_apply
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.latticeMap_apply
+#check @MappingTorus.LatticeModel.Data.Intertwiner.commute
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.commute
