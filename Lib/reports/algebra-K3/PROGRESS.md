@@ -32,10 +32,11 @@ append the receipt entry, commit (one boundary per commit).
 - B18 (N18) same file — polynomial translation sections and multiples.
 - B19 (N19) same file — untwisting A_{M,c} → A_{M,0}, conjugacy of translations, polynomial untwisting, naturality.
 - B20 (N20) same file — constant conjugacy criterion.
+- B21 (N21) same file — smooth untwisting for arbitrary M.
 
 ## Next
 
-- B21 (N21) same file — smooth untwisting for arbitrary M.
+- B22 (N22) `Lib/Topology/MappingTorus/TranslationCollar.lean` — product-collar cutoff.
 
 ## Blocked / returns
 

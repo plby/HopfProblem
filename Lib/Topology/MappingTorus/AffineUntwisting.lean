@@ -291,6 +291,17 @@ theorem constant_conjugacy_exists (D : Data E) (c : E) :
     rw [this]
     exact l.2
 
+/-- Every affine mapping torus is smoothly untwisted, for an arbitrary monodromy. -/
+theorem smooth_untwist (D : Data E) [DiscreteTopology D.lattice] (c : E) :
+    ∃ k : C(ℝ, E), ∃ hk : ∀ s, k (s + 1) = D.monodromy (k s) + c,
+      ContDiff ℝ ∞ k ∧
+      ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk) ∧
+      ContMDiff (𝓘(ℝ, E × ℝ)) (𝓘(ℝ, E × ℝ)) ∞ (D.untwist c k hk).symm := by
+  obtain ⟨b, hb, -, hrec⟩ := smooth_recurrence D.monodromy c
+  let k : C(ℝ, E) := ⟨b, hb.continuous⟩
+  have hk : ∀ s, k (s + 1) = D.monodromy (k s) + c := hrec
+  exact ⟨k, hk, hb, D.untwist_smooth c k hk hb⟩
+
 end Data
 
 end MappingTorus.LatticeModel

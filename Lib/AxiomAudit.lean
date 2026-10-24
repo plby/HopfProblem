@@ -13420,3 +13420,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.constant_conjugacy
 #check @MappingTorus.LatticeModel.Data.constant_conjugacy_exists
 #print axioms MappingTorus.LatticeModel.Data.constant_conjugacy_exists
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B21) -/
+
+#check @MappingTorus.LatticeModel.Data.smooth_untwist
+#print axioms MappingTorus.LatticeModel.Data.smooth_untwist
