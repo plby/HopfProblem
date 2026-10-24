@@ -4995,7 +4995,7 @@ Twenty-two boundaries are complete; 27 remain, including the N11 return.
 
 ## C3-N17 — marked scalar lift
 
-Commit: the commit containing this section (resolved in the following receipt update).
+Commit: `017cabc0`.
 Eight exact frozen outputs in `Center/Native/Complex/ScalarLift.lean`:
 `nativeCoarseCoordinate`, `nativeCoarseCoordinate_holomorphic`,
 `ScalarLiftCondition`, `scalarLift_exists_unique`, `scalarLift`,
@@ -5346,3 +5346,67 @@ ComplexGeometry.upperAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
 
 Next independent boundary: N31 (N18–N30 are completed or depend on N11).
 Twenty-three boundaries are complete; 26 remain, including the N11 return.
+
+N17 native-only closure checks completed:
+
+```text
+closure of Center.Native.Complex.scalarLift: 72353 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.scalarLift: 72353 constants, 0 from modules with prefix Hopf
+```
+
+## C3-N31 — untwisted plane
+
+Commit: the commit containing this section (resolved in the next update).
+Fourteen exact outputs in `Lib/Geometry/Complex/Cusp/NormalForm.lean`:
+`blockPeriod`, `blockNilpotent`, `blockExponential`, `blockPeriod_exponential`,
+`blockPeriod_kernel_untwisted`, `analytic_matrix_first_order`,
+`blockNilpotentOperator`, `blockNilpotentOperator_apply`,
+`blockNilpotentOperator_square`, `blockExponential_eq_exp`,
+`blockPeriod_kernel_graph`, `blockPeriod_exp_kernel`, `graphPlaneRank`,
+`untwisted_graph_holomorphic`. Explicit definition binders and formulas match
+the record. The operator exponential truncates at degree one. The analytic
+remainder uses divided differences and a compact-disc norm bound.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Cusp.NormalForm`
+— `Build completed successfully (8761 jobs).`
+Frozen comparison: `N31 type comparison: 14 match; 0 mismatches`.
+Axiom line: all fourteen public outputs and all 18 declarations have axiom sets
+contained in `[propext, Classical.choice, Quot.sound]`. Registered in `Lib.lean`
+and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N31
+
+Thirteen consumed ComplexGeometry declarations, checked from exactly N31's
+three pre-boundary imports; no mismatch. Verbatim current-HEAD types:
+
+```text
+ComplexGeometry.GraphComplex : ℕ → Type
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+ComplexGeometry.RankPlane : ℕ → (W : Type u_1) → [inst : NormedAddCommGroup W] → [NormedSpace ℂ W] → Type u_1
+ComplexGeometry.complexCharts : ChartedSpace ℂ ℂ
+ComplexGeometry.graphBlockExchange : (r : ℕ) → ComplexGeometry.GraphComplex r ≃L[ℂ] ComplexGeometry.GraphComplex r
+ComplexGeometry.graphMulVecMap : (r : ℕ) → (Fin r → Fin r → ℂ) →L[ℂ] (Fin r → ℂ) →L[ℂ] Fin r → ℂ
+@ComplexGeometry.graphQuotient : {r : ℕ} → Matrix (Fin r) (Fin r) ℂ → ComplexGeometry.GraphComplex r →L[ℂ] Fin r → ℂ
+@ComplexGeometry.graphQuotient_apply : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : ComplexGeometry.GraphComplex r),
+  (ComplexGeometry.graphQuotient Z) v = Z.mulVec v.1 + v.2
+ComplexGeometry.normalizedPlane : (n : ℕ) → Matrix (Fin n) (Fin n) ℂ → Submodule ℂ ((Fin n → ℂ) × (Fin n → ℂ))
+@ComplexGeometry.originalGraphFrame : {r : ℕ} →
+  Matrix (Fin r) (Fin r) ℂ → (Fin r → ℂ) →L[ℂ] ComplexGeometry.GraphComplex r
+@ComplexGeometry.originalGraphPlane : {r : ℕ} → Matrix (Fin r) (Fin r) ℂ → Submodule ℂ (ComplexGeometry.GraphComplex r)
+@ComplexGeometry.originalGraphPlane_exchange : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ),
+  ComplexGeometry.originalGraphPlane Z =
+    Submodule.comap (↑↑(ComplexGeometry.graphBlockExchange r)) (ComplexGeometry.normalizedPlane r Z)
+@ComplexGeometry.originalGraphPlane_mem : ∀ {r : ℕ} (Z : Matrix (Fin r) (Fin r) ℂ) (v : ComplexGeometry.GraphComplex r),
+  v ∈ ComplexGeometry.originalGraphPlane Z ↔ v.2 = -Z.mulVec v.1
+```
+
+Next independent boundary: N37. Twenty-four boundaries are complete; 25 remain.

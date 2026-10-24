@@ -48,18 +48,20 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N16: `83590154`. Twenty-four outputs, exact frozen types. Focused build: `Build completed successfully (8732 jobs).` All 149 declaration axiom sets permitted. Full modular triangle, normalized coordinate and branched quotient.
 
-- C3-N17: this commit. Eight outputs, exact frozen types. Focused build: `Build completed successfully (9064 jobs).` All 53 declaration axiom sets permitted. Marked global scalar lift, uniqueness, elliptic orders and analytic cusp expansion.
+- C3-N17: `017cabc0`. Eight outputs, exact frozen types. Focused build: `Build completed successfully (9064 jobs).` All 53 declaration axiom sets permitted. Marked global scalar lift, uniqueness, elliptic orders and analytic cusp expansion.
+
+- C3-N31: this commit. Fourteen outputs, exact frozen types. Focused build: `Build completed successfully (8761 jobs).` All 18 declaration axiom sets permitted. Literal untwisting exponential and analytic first-order graph expansion.
 
 ## In progress
 
-Twenty-three boundaries are complete; 26 remain. C3-N11 is returned to Stage 5.
+Twenty-four boundaries are complete; 25 remain. C3-N11 is returned to Stage 5.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N31, the untwisted plane, in `Lib/Geometry/Complex/Cusp/NormalForm.lean`.
+C3-N37, toric unit actions, in `Lib/Geometry/Complex/Toric/UnitAction.lean`.
 N18–N30 are either complete or transitively blocked by N11.
-Independent boundaries remaining: N31, N37, N39, N43.
+Independent boundaries remaining: N37, N39, N43.
 Check every definition's explicit binders. Refresh standard/chain/audit/census/
 isolation and closure checks before finishing. The final PeriodPlane closure
 remains due at packet completion.

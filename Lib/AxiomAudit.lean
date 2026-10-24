@@ -12989,3 +12989,32 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.modularBranchedCover_map
 #check ComplexGeometry.modularCoordinate_primitive_pole
 #print axioms ComplexGeometry.modularCoordinate_primitive_pole
+
+#check @ComplexGeometry.blockPeriod
+#print axioms ComplexGeometry.blockPeriod
+#check @ComplexGeometry.blockNilpotent
+#print axioms ComplexGeometry.blockNilpotent
+#check @ComplexGeometry.blockExponential
+#print axioms ComplexGeometry.blockExponential
+#check @ComplexGeometry.blockPeriod_exponential
+#print axioms ComplexGeometry.blockPeriod_exponential
+#check @ComplexGeometry.blockPeriod_kernel_untwisted
+#print axioms ComplexGeometry.blockPeriod_kernel_untwisted
+#check @ComplexGeometry.analytic_matrix_first_order
+#print axioms ComplexGeometry.analytic_matrix_first_order
+#check @ComplexGeometry.blockNilpotentOperator
+#print axioms ComplexGeometry.blockNilpotentOperator
+#check @ComplexGeometry.blockNilpotentOperator_apply
+#print axioms ComplexGeometry.blockNilpotentOperator_apply
+#check @ComplexGeometry.blockNilpotentOperator_square
+#print axioms ComplexGeometry.blockNilpotentOperator_square
+#check @ComplexGeometry.blockExponential_eq_exp
+#print axioms ComplexGeometry.blockExponential_eq_exp
+#check @ComplexGeometry.blockPeriod_kernel_graph
+#print axioms ComplexGeometry.blockPeriod_kernel_graph
+#check @ComplexGeometry.blockPeriod_exp_kernel
+#print axioms ComplexGeometry.blockPeriod_exp_kernel
+#check @ComplexGeometry.graphPlaneRank
+#print axioms ComplexGeometry.graphPlaneRank
+#check @ComplexGeometry.untwisted_graph_holomorphic
+#print axioms ComplexGeometry.untwisted_graph_holomorphic
