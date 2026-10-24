@@ -13211,3 +13211,28 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.compact_fundamental_domain
 #check @MappingTorus.LatticeModel.Data.parallelepiped_surjective
 #print axioms MappingTorus.LatticeModel.Data.parallelepiped_surjective
+
+/-! ## `Lib.Topology.MappingTorus.LatticeModelManifold` (B04) -/
+
+#check @MappingTorus.LatticeModel.Data.total_topology
+#print axioms MappingTorus.LatticeModel.Data.total_topology
+#check @MappingTorus.LatticeModel.Data.total_covering
+#print axioms MappingTorus.LatticeModel.Data.total_covering
+#check @MappingTorus.LatticeModel.Data.total_projection_surjective
+#print axioms MappingTorus.LatticeModel.Data.total_projection_surjective
+#check @MappingTorus.LatticeModel.Data.totalChartedSpace
+#print axioms MappingTorus.LatticeModel.Data.totalChartedSpace
+#check @MappingTorus.LatticeModel.Data.total_smooth
+#print axioms MappingTorus.LatticeModel.Data.total_smooth
+#check @MappingTorus.LatticeModel.Data.base
+#print axioms MappingTorus.LatticeModel.Data.base
+#check @MappingTorus.LatticeModel.Data.base_mk
+#print axioms MappingTorus.LatticeModel.Data.base_mk
+#check @MappingTorus.LatticeModel.Data.base_bundle
+#print axioms MappingTorus.LatticeModel.Data.base_bundle
+#check @MappingTorus.LatticeModel.Data.positive_deck_free
+#print axioms MappingTorus.LatticeModel.Data.positive_deck_free
+#check @MappingTorus.LatticeModel.Data.positive_deck_proper
+#print axioms MappingTorus.LatticeModel.Data.positive_deck_proper
+#check @MappingTorus.LatticeModel.Data.total_dimension
+#print axioms MappingTorus.LatticeModel.Data.total_dimension

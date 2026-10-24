@@ -875,6 +875,7 @@ import Lib.Geometry.Complex.Cusp.ExponentialQuotient
 import Lib.Geometry.Complex.Toric.CountableFan
 import Lib.Topology.MappingTorus.LatticeModel
 import Lib.Topology.Covering.LatticeLifting
+import Lib.Topology.MappingTorus.LatticeModelManifold
 
 /-!
 # Reusable V10 Section 6 library
