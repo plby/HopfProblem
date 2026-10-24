@@ -393,7 +393,14 @@ the boundary, from a separate file importing the destination module).
 
 ### B17 — `Lib.Topology.MappingTorus.AffineUntwisting`
 
-- commit: (this commit)
+- commit: `4ef2ae96`
 - outputs (1): polynomial_integer
+- focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B18 — `Lib.Topology.MappingTorus.AffineUntwisting`
+
+- commit: (this commit)
+- outputs (1): polynomial_section
 - focused check: `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` → `Build completed successfully (8820 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]

@@ -123,6 +123,31 @@ theorem polynomial_integer (M : E ≃L[ℝ] E)
   simp only [polynomial]
   module
 
+/-- For `(M - 1)² = 0` and a lattice vector `d`, the reduction of `p_d` is a smooth translation
+section of class `[d]`, and its integer multiples have the multiple classes. -/
+theorem polynomial_section (D : Data E) [DiscreteTopology D.lattice]
+    (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
+    ∃ f : D.Section, (∀ s, f.1 s = D.lattice.mkQ (polynomial D.monodromy d s)) ∧
+      ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, E)) ∞ f.1 ∧
+      ∀ l : ℤ, D.defect (l • f) = l • D.image.mkQ d := by
+  obtain ⟨-, -, hrec⟩ := polynomial_recurrence D.monodromy hM (d : E)
+  have hd0 : D.lattice.mkQ (d : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr d.2
+  let f : D.Section := ⟨⟨fun s => D.lattice.mkQ (polynomial D.monodromy d s),
+    D.lattice.continuous_mkQ.comp (polynomial_smooth D.monodromy d).continuous⟩, fun s => by
+      change D.lattice.mkQ (polynomial D.monodromy d (s + 1)) =
+        D.fibreMonodromy (D.lattice.mkQ (polynomial D.monodromy d s))
+      rw [hrec, map_add, hd0, add_zero]
+      rfl⟩
+  have hdef : D.defect f = D.image.mkQ d :=
+    D.defect_lift f ⟨polynomial D.monodromy d, (polynomial_smooth D.monodromy d).continuous⟩
+      (fun s => rfl) d (fun s => by
+        change polynomial D.monodromy d (s + 1) - D.monodromy (polynomial D.monodromy d s) = d
+        rw [hrec, add_sub_cancel_left])
+  refine ⟨f, fun s => rfl, (D.lattice_smooth).2.1.comp (polynomial_smooth D.monodromy d).contMDiff,
+    fun l => ?_⟩
+  rw [← defectHom_apply, map_zsmul, defectHom_apply, hdef]
+
 end Data
 
 end MappingTorus.LatticeModel

@@ -29,10 +29,11 @@ append the receipt entry, commit (one boundary per commit).
 - B15 (N15) same file — relative defect laws.
 - B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — the square-zero polynomial and its recurrence.
 - B17 (N17) same file — integer powers M^j = 1 + j(M−1) and binomial defects.
+- B18 (N18) same file — polynomial translation sections and multiples.
 
 ## Next
 
-- B18 (N18) same file — polynomial representatives and their multiples.
+- B19 (N19) same file — affine untwisting.
 
 ## Blocked / returns
 

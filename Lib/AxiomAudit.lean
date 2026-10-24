@@ -13393,3 +13393,8 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.polynomial_integer
 #print axioms MappingTorus.LatticeModel.Data.polynomial_integer
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B18) -/
+
+#check @MappingTorus.LatticeModel.Data.polynomial_section
+#print axioms MappingTorus.LatticeModel.Data.polynomial_section
