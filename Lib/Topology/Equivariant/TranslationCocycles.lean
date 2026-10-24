@@ -304,6 +304,183 @@ theorem homotopy_invariance (D : Data E G) [DiscreteTopology D.lattice] [Continu
   rw [D.defectHom_lift f b hb d hd, D.defectHom_lift g b₁ hb₁ d (fun a x => by
     change B (1, a • x) - D.realAction a (B (1, x)) = _
     rw [hconst a (1, x) (0, x), ← hd a x, hB0, hB0])]
+/-- The real-valued cocycle of a lattice cocycle. -/
+theorem cocycle_real (D : Data E G) (d : D.cocycles) (g h : G) :
+    ((d.1 (g * h) : D.lattice) : E) = (d.1 g : E) + D.realAction g (d.1 h : E) := by
+  rw [d.2 g h, Submodule.coe_add, D.integral_apply]
+
+/-- The reduction of an equivariant affine section for a lattice cocycle. -/
+def sectionOf (D : Data E G) (d : D.cocycles) (h : C(U, E))
+    (hh : ∀ g x, h (g • x) = D.realAction g (h x) + (d.1 g : E)) : D.sections U :=
+  ⟨⟨fun x => D.lattice.mkQ (h x), D.lattice.continuous_mkQ.comp h.continuous⟩, fun g x => by
+    change D.lattice.mkQ (h (g • x)) = D.fibreAction g (D.lattice.mkQ (h x))
+    have h0 : D.lattice.mkQ ((d.1 g : D.lattice) : E) = 0 :=
+      (Submodule.Quotient.mk_eq_zero D.lattice).mpr (d.1 g).2
+    rw [hh, map_add, h0, add_zero]
+    rfl⟩
+
+/-- Every cocycle class is the class of an equivariant map. -/
+theorem realize (D : Data E G) [DiscreteTopology D.lattice]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U] [ContinuousConstSMul G U]
+    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    (hs : EquivariantAffine.PreciseSlices G U) (d : D.cocycles) :
+    ∃ f : D.sections U, D.defectHom f = QuotientAddGroup.mk d := by
+  obtain ⟨h, hh⟩ := EquivariantAffine.continuous_section hs D.realAction (fun g => (d.1 g : E))
+    (D.cocycle_real d)
+  refine ⟨D.sectionOf d h hh, D.defectHom_lift _ h (fun x => rfl) d (fun g x => ?_)⟩
+  rw [hh, add_sub_cancel_left]
+
+/-- Lifts of two maps of equal class can be adjusted to have the same cocycle. -/
+theorem exists_adjust (D : Data E G) [DiscreteTopology D.lattice] [ContinuousConstSMul G U]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U] {f g : D.sections U}
+    (heq : D.defectHom f = D.defectHom g) {bf bg : C(U, E)}
+    (hbf : ∀ x, D.lattice.mkQ (bf x) = f.1 x) (hbg : ∀ x, D.lattice.mkQ (bg x) = g.1 x)
+    {df dg : D.cocycles} (hdf : ∀ a x, bf (a • x) - D.realAction a (bf x) = (df.1 a : E))
+    (hdg : ∀ a x, bg (a • x) - D.realAction a (bg x) = (dg.1 a : E)) :
+    ∃ l : D.lattice, ∀ a x, (bg (a • x) + l) - D.realAction a (bg x + l) = (df.1 a : E) := by
+  rw [D.defectHom_lift f bf hbf df hdf, D.defectHom_lift g bg hbg dg hdg] at heq
+  obtain ⟨l, hl⟩ := QuotientAddGroup.eq.mp heq.symm
+  refine ⟨l, fun a x => ?_⟩
+  rw [lift_change, hdg, hl]
+  simp only [AddSubgroup.coe_add, AddSubgroup.coe_neg, Pi.add_apply, Pi.neg_apply,
+    Submodule.coe_add, Submodule.coe_neg]
+  abel
+
+/-- The straight-line interpolation of two lifts with the same cocycle is equivariant. -/
+theorem interpolate_equivariant (D : Data E G) (b b' : U → E) (d : D.cocycles)
+    (hb : ∀ a x, b (a • x) - D.realAction a (b x) = (d.1 a : E))
+    (hb' : ∀ a x, b' (a • x) - D.realAction a (b' x) = (d.1 a : E)) (t : ℝ) (a : G) (x : U) :
+    D.lattice.mkQ ((1 - t) • b (a • x) + t • b' (a • x)) =
+      D.fibreAction a (D.lattice.mkQ ((1 - t) • b x + t • b' x)) := by
+  rw [fibreAction_mk]
+  apply (Submodule.Quotient.eq D.lattice).mpr
+  have h1 : b (a • x) = D.realAction a (b x) + d.1 a := by rw [← hb a x]; abel
+  have h2 : b' (a • x) = D.realAction a (b' x) + d.1 a := by rw [← hb' a x]; abel
+  rw [h1, h2, map_add, map_smul, map_smul]
+  have hd : (1 - t) • ((d.1 a : D.lattice) : E) + t • ((d.1 a : D.lattice) : E) = d.1 a := by
+    rw [← add_smul, sub_add_cancel, one_smul]
+  have : (1 - t) • (D.realAction a (b x) + ((d.1 a : D.lattice) : E)) +
+      t • (D.realAction a (b' x) + d.1 a) -
+      ((1 - t) • D.realAction a (b x) + t • D.realAction a (b' x)) = d.1 a := by
+    rw [smul_add, smul_add]
+    calc _ = (1 - t) • ((d.1 a : D.lattice) : E) + t • ((d.1 a : D.lattice) : E) := by abel
+      _ = d.1 a := hd
+  rw [this]
+  exact (d.1 a).2
+
+/-- Two equivariant maps are equivariantly homotopic exactly when their classes agree. -/
+theorem homotopic_iff (D : Data E G) [DiscreteTopology D.lattice] [ContinuousConstSMul G U]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
+    (f g : D.sections U) : D.Homotopic f g ↔ D.defectHom f = D.defectHom g := by
+  refine ⟨D.homotopy_invariance f g, fun heq => ?_⟩
+  obtain ⟨bf, hbf⟩ := D.exists_lift f
+  obtain ⟨df, hdf⟩ := D.lift_cocycle f bf hbf
+  obtain ⟨bg, hbg⟩ := D.exists_lift g
+  obtain ⟨dg, hdg⟩ := D.lift_cocycle g bg hbg
+  obtain ⟨l, hl⟩ := D.exists_adjust heq hbf hbg hdf hdg
+  have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+  refine ⟨⟨fun p => D.lattice.mkQ ((1 - (p.1 : ℝ)) • bf p.2 + (p.1 : ℝ) • (bg p.2 + l)), ?_⟩,
+    fun x => ?_, fun x => ?_, fun t a x => ?_⟩
+  · exact D.lattice.continuous_mkQ.comp
+      (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).smul
+        (bf.continuous.comp continuous_snd)).add
+        ((continuous_subtype_val.comp continuous_fst).smul
+          ((bg.continuous.comp continuous_snd).add continuous_const)))
+  · change D.lattice.mkQ ((1 - ((0 : unitInterval) : ℝ)) • bf x +
+      ((0 : unitInterval) : ℝ) • (bg x + l)) = f.1 x
+    rw [Set.Icc.coe_zero, sub_zero, one_smul, zero_smul, add_zero, hbf]
+  · change D.lattice.mkQ ((1 - ((1 : unitInterval) : ℝ)) • bf x +
+      ((1 : unitInterval) : ℝ) • (bg x + l)) = g.1 x
+    rw [Set.Icc.coe_one, sub_self, one_smul, zero_smul, zero_add, map_add, hbg, hl0, add_zero]
+  · exact D.interpolate_equivariant bf (fun x => bg x + l) df hdf hl t a x
+
+/-- Equivariant maps up to equivariant homotopy are classified by `H¹(G, Λ)`. -/
+def classification (D : Data E G) [DiscreteTopology D.lattice]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U] [ContinuousConstSMul G U]
+    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    (hs : EquivariantAffine.PreciseSlices G U) :
+    (D.sections U ⧸ (D.defectHom (U := U)).ker) ≃+ D.H1 :=
+  QuotientAddGroup.quotientKerEquivOfSurjective D.defectHom (by
+    intro y
+    obtain ⟨d, rfl⟩ := QuotientAddGroup.mk_surjective y
+    exact D.realize hs d)
+
+theorem classification_mk (D : Data E G) [DiscreteTopology D.lattice]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U] [ContinuousConstSMul G U]
+    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    (hs : EquivariantAffine.PreciseSlices G U) (f : D.sections U) :
+    D.classification hs (QuotientAddGroup.mk f) = D.defectHom f :=
+  rfl
+
+/-- Smooth equivariant homotopy over `[0, 1]`. -/
+def SmoothHomotopic (D : Data E G) [DiscreteTopology D.lattice]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
+    (f g : D.sections U) : Prop :=
+  ∃ K : ℝ × U → D.Fibre,
+    ContMDiffOn ((𝓘(ℝ, ℝ)).prod I) (𝓘(ℝ, E)) ∞ K (Icc 0 1 ×ˢ Set.univ) ∧
+    (∀ x, K (0, x) = f.1 x) ∧ (∀ x, K (1, x) = g.1 x) ∧
+    ∀ t ∈ Icc (0 : ℝ) 1, ∀ a x, K (t, a • x) = D.fibreAction a (K (t, x))
+
+/-- Two smooth equivariant maps are smoothly equivariantly homotopic exactly when their classes
+agree. -/
+theorem smooth_homotopic_iff (D : Data E G) [DiscreteTopology D.lattice] [ContinuousConstSMul G U]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
+    (f g : D.sections U) (hf : ContMDiff I (𝓘(ℝ, E)) ∞ f.1) (hg : ContMDiff I (𝓘(ℝ, E)) ∞ g.1) :
+    D.SmoothHomotopic I f g ↔ D.defectHom f = D.defectHom g := by
+  have : DiscreteTopology D.toLatticeData.lattice := inferInstanceAs (DiscreteTopology D.lattice)
+  constructor
+  · rintro ⟨K, hK, h0, h1, hKe⟩
+    apply D.homotopy_invariance f g
+    refine ⟨⟨fun p => K ((p.1 : ℝ), p.2), ?_⟩, fun x => h0 x, fun x => h1 x,
+      fun t a x => hKe t t.2 a x⟩
+    exact hK.continuousOn.comp_continuous
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      (fun p => ⟨p.1.2, Set.mem_univ _⟩)
+  · intro heq
+    obtain ⟨bf, hbf⟩ := D.exists_lift f
+    obtain ⟨df, hdf⟩ := D.lift_cocycle f bf hbf
+    obtain ⟨bg, hbg⟩ := D.exists_lift g
+    obtain ⟨dg, hdg⟩ := D.lift_cocycle g bg hbg
+    obtain ⟨l, hl⟩ := D.exists_adjust heq hbf hbg hdf hdg
+    have hl0 : D.lattice.mkQ (l : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr l.2
+    have hbfs : ContMDiff I (𝓘(ℝ, E)) ∞ bf := D.toLatticeData.lift_smooth I f.1 bf hf hbf
+    have hbgs : ContMDiff I (𝓘(ℝ, E)) ∞ bg := D.toLatticeData.lift_smooth I g.1 bg hg hbg
+    refine ⟨fun p => D.lattice.mkQ ((1 - p.1) • bf p.2 + p.1 • (bg p.2 + l)), ?_,
+      fun x => ?_, fun x => ?_, fun t _ a x => ?_⟩
+    · apply ContMDiff.contMDiffOn
+      have hc : ContMDiff ((𝓘(ℝ, ℝ)).prod I) (𝓘(ℝ, ℝ)) ∞ (fun z : ℝ × U => 1 - z.1) :=
+        contMDiff_const.sub contMDiff_fst
+      exact (D.toLatticeData.lattice_smooth).2.1.comp ((hc.smul (hbfs.comp contMDiff_snd)).add
+        (contMDiff_fst.smul ((hbgs.comp contMDiff_snd).add contMDiff_const)))
+    · change D.lattice.mkQ ((1 - 0) • bf x + (0 : ℝ) • (bg x + l)) = f.1 x
+      rw [sub_zero, one_smul, zero_smul, add_zero, hbf]
+    · change D.lattice.mkQ ((1 - 1) • bf x + (1 : ℝ) • (bg x + l)) = g.1 x
+      rw [sub_self, one_smul, zero_smul, zero_add, map_add, hbg, hl0, add_zero]
+    · exact D.interpolate_equivariant bf (fun x => bg x + l) df hdf hl t a x
+
+/-- Under the hypotheses for smooth equivariant affine sections every class is the class of a
+smooth equivariant map. -/
+theorem realize_smooth (D : Data E G) [DiscreteTopology D.lattice]
+    [SimplyConnectedSpace U] [LocallyPathConnectedSpace U]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
+    [IsManifold I ∞ U] [T2Space U] [SecondCountableTopology U]
+    [TopologicalSpace G] [DiscreteTopology G] [ContinuousSMul G U] [ProperSMul G U]
+    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    (hG : ∀ a : G, ContMDiff I I ∞ (fun x : U => a • x)) (d : D.cocycles) :
+    ∃ f : D.sections U, ContMDiff I (𝓘(ℝ, E)) ∞ f.1 ∧ D.defectHom f = QuotientAddGroup.mk d := by
+  have : DiscreteTopology D.toLatticeData.lattice := inferInstanceAs (DiscreteTopology D.lattice)
+  obtain ⟨h, hs, hh⟩ := EquivariantAffine.smooth_section I hG D.realAction (fun g => (d.1 g : E))
+    (D.cocycle_real d)
+  let hc : C(U, E) := ⟨h, hs.continuous⟩
+  refine ⟨D.sectionOf d hc hh, (D.toLatticeData.lattice_smooth).2.1.comp hs,
+    D.defectHom_lift _ hc (fun x => rfl) d (fun g x => ?_)⟩
+  change h (g • x) - D.realAction g (h x) = _
+  rw [hh, add_sub_cancel_left]
+
 end Data
 
 end EquivariantTranslation

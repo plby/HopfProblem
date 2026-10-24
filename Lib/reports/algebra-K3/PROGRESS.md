@@ -48,10 +48,11 @@ append the receipt entry, commit (one boundary per commit).
 - B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
 - B36 (N36) manifold file — smooth equivariant affine section (proof does not use N33).
 - B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — lattice data with group action, cocycles, H¹, the class of an equivariant map, homotopy invariance.
+- B38 (N38) same file — realization, classification, smooth homotopy and smooth realization (proof does not use N33).
 
 ## Next
 
-- B38 (N38) same file — realization and classification.
+- B39 (N39) same file — continuous peripheral restriction.
 
 ## Blocked / returns
 

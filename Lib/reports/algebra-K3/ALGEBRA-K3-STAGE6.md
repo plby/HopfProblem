@@ -542,8 +542,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B37 — `Lib.Topology.Equivariant.TranslationCocycles`
 
-- commit: (this commit)
+- commit: `25633e84`
 - outputs (22): Data Fibre fibreAction fibreAction_mk cocycles coboundary coboundary_apply H1 sections lift_cocycle defectHom defectHom_lift Homotopic homotopy_invariance lift_change cocycles_carrier sections_carrier mk lattice realAction integralAction integral_apply
 - focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
 - axioms (22 names): 22 axioms: [propext, Classical.choice, Quot.sound]
 - note: Public helpers: `map_lattice`, `toLatticeData` (the trivial-monodromy lattice datum, to reuse the lifting results), `exists_lift`, `cocycle_class_eq`; private `classOf`, `classOf_lift`.
+
+### B38 — `Lib.Topology.Equivariant.TranslationCocycles`
+
+- commit: (this commit)
+- outputs (7): realize homotopic_iff classification classification_mk SmoothHomotopic smooth_homotopic_iff realize_smooth
+- focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
+- axioms (7 names): 7 axioms: [propext, Classical.choice, Quot.sound]
+- note: N38 lists N33 (returned) as a backward node; this proof uses neither N33 declaration (the real-parameter interpolation is `interpolate_equivariant` here). Public helpers: `cocycle_real`, `sectionOf`, `exists_adjust`, `interpolate_equivariant`.

@@ -13618,3 +13618,20 @@ is an evidence command rather than library content.
 #print axioms EquivariantTranslation.Data.integralAction
 #check @EquivariantTranslation.Data.integral_apply
 #print axioms EquivariantTranslation.Data.integral_apply
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B38) -/
+
+#check @EquivariantTranslation.Data.realize
+#print axioms EquivariantTranslation.Data.realize
+#check @EquivariantTranslation.Data.homotopic_iff
+#print axioms EquivariantTranslation.Data.homotopic_iff
+#check @EquivariantTranslation.Data.classification
+#print axioms EquivariantTranslation.Data.classification
+#check @EquivariantTranslation.Data.classification_mk
+#print axioms EquivariantTranslation.Data.classification_mk
+#check @EquivariantTranslation.Data.SmoothHomotopic
+#print axioms EquivariantTranslation.Data.SmoothHomotopic
+#check @EquivariantTranslation.Data.smooth_homotopic_iff
+#print axioms EquivariantTranslation.Data.smooth_homotopic_iff
+#check @EquivariantTranslation.Data.realize_smooth
+#print axioms EquivariantTranslation.Data.realize_smooth
