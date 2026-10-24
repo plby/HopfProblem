@@ -2133,3 +2133,44 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.native_transform_product
 #check @Center.Native.Complex.native_transform_orders
 #print axioms Center.Native.Complex.native_transform_orders
+
+#check @Center.Native.Complex.nativeFullLattice
+#print axioms Center.Native.Complex.nativeFullLattice
+#check @Center.Native.Complex.nativeFullLattice_mem
+#print axioms Center.Native.Complex.nativeFullLattice_mem
+#check @Center.Native.Complex.nativeFullLattice_discrete
+#print axioms Center.Native.Complex.nativeFullLattice_discrete
+#check @Center.Native.Complex.nativeFullLattice_full
+#print axioms Center.Native.Complex.nativeFullLattice_full
+#check @Center.Native.Complex.nativeDeckProjection
+#print axioms Center.Native.Complex.nativeDeckProjection
+#check @Center.Native.Complex.nativeDeckBaseAction
+#print axioms Center.Native.Complex.nativeDeckBaseAction
+#check @Center.Native.Complex.nativeDeckAffine
+#print axioms Center.Native.Complex.nativeDeckAffine
+#check @Center.Native.Complex.nativeExactExtension
+#print axioms Center.Native.Complex.nativeExactExtension
+#check @Center.Native.Complex.nativeExactExtension_project
+#print axioms Center.Native.Complex.nativeExactExtension_project
+#check @Center.Native.Complex.nativeDeckAffine_coordinates
+#print axioms Center.Native.Complex.nativeDeckAffine_coordinates
+#check @Center.Native.Complex.nativeDeck_exact_kernel
+#print axioms Center.Native.Complex.nativeDeck_exact_kernel
+#check @Center.Native.Complex.nativeDeck_free_proper
+#print axioms Center.Native.Complex.nativeDeck_free_proper
+#check @Center.Native.Complex.nativeAffineQuotientHomeomorph
+#print axioms Center.Native.Complex.nativeAffineQuotientHomeomorph
+#check @Center.Native.Complex.nativeAffineQuotientHomeomorph_mk
+#print axioms Center.Native.Complex.nativeAffineQuotientHomeomorph_mk
+#check @Center.Native.Complex.nativeFirstPoint
+#print axioms Center.Native.Complex.nativeFirstPoint
+#check @Center.Native.Complex.nativeSecondPoint
+#print axioms Center.Native.Complex.nativeSecondPoint
+#check @Center.Native.Complex.nativeTriangle
+#print axioms Center.Native.Complex.nativeTriangle
+#check @Center.Native.Complex.nativeTriangle_chamber
+#print axioms Center.Native.Complex.nativeTriangle_chamber
+#check @Center.Native.Complex.nativeTriangle_marking
+#print axioms Center.Native.Complex.nativeTriangle_marking
+#check @Center.Native.Complex.native_geometric_inputs
+#print axioms Center.Native.Complex.native_geometric_inputs

@@ -42,17 +42,18 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N09: `f039ddea`. Five outputs, exact frozen types. Focused build: `Build completed successfully (8733 jobs).` All public axiom sets permitted.
 
+- C3-N14: this boundary commit. Twenty outputs, exact frozen types. Focused build: `Build completed successfully (9060 jobs).` All 120 declaration axiom sets permitted. Full native reflected triangle and exact affine extension.
+
 ## In progress
 
-N09 is complete. Nineteen boundaries are complete; 30 remain.
+N14 is complete. Twenty boundaries are complete; 29 remain.
 C3-N11 is returned to Stage 5 for missing general open-curve analytic suppliers.
 No new registered hypothesis is added.
 
 ## Next
 
-C3-N14, native geometry and exact affine extension, in
-`Center/Native/Complex/Geometry.lean`.
-Skip the nineteen completed nodes. Check every definition's explicit binders.
+C3-N15, native marking, in `Center/Native/Complex/Marking.lean`.
+Skip the twenty completed nodes. Check every definition's explicit binders.
 The standard, chain, audit, census, isolation and closure checks must be refreshed
 before the seat finishes; the previous seat's checks passed at the resumed base.
 The final PeriodPlane target closure remains due at packet completion.

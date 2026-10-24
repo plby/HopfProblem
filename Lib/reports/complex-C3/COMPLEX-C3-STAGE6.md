@@ -4184,3 +4184,299 @@ file, frozen record, or hypotheses was made. Stage 5 must supply the missing
 general analytic interfaces or return their construction to the owning
 mathematical stages. The boundary is stopped as required; no partial N11
 module is registered. N14 and the other independent boundaries can proceed.
+
+## Actual supplier signatures — C3-N14, current HEAD 1fade022
+
+The frozen C2 inputs `baseAtlas` and `monodromy` were checked before the
+boundary. The certificate below extends that check to all 131 landed native
+constants used by the completed public outputs and their local helpers. It
+imports only the three recorded N14 imports, so every declaration is available
+at the pre-boundary HEAD. Probe exit 0; no material supplier mismatch.
+This records the verbatim compiler types required by ruling (f). No imports
+were added beyond the frozen record; no landed supplier was edited.
+
+```text
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+Center.Native.Complex.monodromy : Center.Native.Γ → Center.Native.E 4 →L[ℝ] Center.Native.E 4
+Center.Native.E : ℕ → Type
+Center.Native.HoroballPreciselyInvariant : ℝ → Prop
+@Center.Native.LatticeData.AffineLift : {n : ℕ} →
+  Center.Native.LatticeData n → Subgroup (Center.Native.Total n ≃ₜ Center.Native.Total n)
+@Center.Native.LatticeData.DeckGroup : {n : ℕ} →
+  Center.Native.LatticeData n → Subgroup (Center.Native.Total n ≃ₜ Center.Native.Total n)
+@Center.Native.LatticeData.IsAffineLift : {n : ℕ} →
+  Center.Native.LatticeData n →
+    Center.Native.Total n ≃ₜ Center.Native.Total n → Center.Native.Γ → Center.Native.E n → Prop
+@Center.Native.LatticeData.OpenCenterHypotheses : {n : ℕ} → Center.Native.LatticeData n → Prop
+@Center.Native.LatticeData.OpenCenterHypotheses.isCancelSMul : ∀ {n : ℕ} {D : Center.Native.LatticeData n},
+  D.OpenCenterHypotheses → IsCancelSMul (↥D.DeckGroup) (Center.Native.Total n)
+@Center.Native.LatticeData.OpenCenterHypotheses.properlyDiscontinuous : ∀ {n : ℕ} {D : Center.Native.LatticeData n},
+  D.OpenCenterHypotheses → ProperlyDiscontinuousSMul (↥D.DeckGroup) (Center.Native.Total n)
+@Center.Native.LatticeData.base_eq_of_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n),
+  Function.Injective ⇑Center.Native.baseAction →
+    ∀ {e : Center.Native.Total n ≃ₜ Center.Native.Total n} {g g' : Center.Native.Γ} {c c' : Center.Native.E n},
+      D.IsAffineLift e g c → D.IsAffineLift e g' c' → g = g'
+@Center.Native.LatticeData.deckGroup_le_affineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n),
+  D.DeckGroup ≤ D.AffineLift
+@Center.Native.LatticeData.eq_of_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n)
+  {e e' : Center.Native.Total n ≃ₜ Center.Native.Total n} {g : Center.Native.Γ} {c : Center.Native.E n},
+  D.IsAffineLift e g c → D.IsAffineLift e' g c → e = e'
+@Center.Native.LatticeData.exists_int_of_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n)
+  {e e' : Center.Native.Total n ≃ₜ Center.Native.Total n} {g : Center.Native.Γ} {c c' : Center.Native.E n},
+  D.IsAffineLift e g c → D.IsAffineLift e' g c' → ∃ m, c = c' + fun i => ↑(m i)
+@Center.Native.LatticeData.instMulActionSubtypeHomeomorphTotalMemSubgroupDeckGroup : {n : ℕ} →
+  (D : Center.Native.LatticeData n) → MulAction (↥D.DeckGroup) (Center.Native.Total n)
+@Center.Native.LatticeData.isAffineLift_mul : ∀ {n : ℕ} (D : Center.Native.LatticeData n)
+  {e₁ e₂ : Center.Native.Total n ≃ₜ Center.Native.Total n} {g₁ g₂ : Center.Native.Γ} {c₁ c₂ : Center.Native.E n},
+  D.IsAffineLift e₁ g₁ c₁ →
+    D.IsAffineLift e₂ g₂ c₂ → D.IsAffineLift (e₁ * e₂) (g₁ * g₂) ((D.linRepReal g₁).mulVec c₂ + c₁)
+@Center.Native.LatticeData.isAffineLift_one : ∀ {n : ℕ} (D : Center.Native.LatticeData n), D.IsAffineLift 1 1 0
+@Center.Native.LatticeData.liftHomeo₁ : {n : ℕ} →
+  Center.Native.LatticeData n → Center.Native.Total n ≃ₜ Center.Native.Total n
+@Center.Native.LatticeData.liftHomeo₁_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n),
+  D.IsAffineLift D.liftHomeo₁ Center.Native.a₁ D.shift₁
+@Center.Native.LatticeData.liftHomeo₁_mem : ∀ {n : ℕ} (D : Center.Native.LatticeData n), D.liftHomeo₁ ∈ D.DeckGroup
+@Center.Native.LatticeData.liftHomeo₂ : {n : ℕ} →
+  Center.Native.LatticeData n → Center.Native.Total n ≃ₜ Center.Native.Total n
+@Center.Native.LatticeData.liftHomeo₂_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n),
+  D.IsAffineLift D.liftHomeo₂ Center.Native.a₂ D.shift₂
+@Center.Native.LatticeData.liftHomeo₂_mem : ∀ {n : ℕ} (D : Center.Native.LatticeData n), D.liftHomeo₂ ∈ D.DeckGroup
+@Center.Native.LatticeData.linRepReal : {n : ℕ} →
+  Center.Native.LatticeData n → Center.Native.Γ → Matrix (Fin n) (Fin n) ℝ
+@Center.Native.LatticeData.linRepReal_inv_mul : ∀ {n : ℕ} (D : Center.Native.LatticeData n) (g : Center.Native.Γ),
+  D.linRepReal g⁻¹ * D.linRepReal g = 1
+@Center.Native.LatticeData.linRepReal_mul : ∀ {n : ℕ} (D : Center.Native.LatticeData n) (g₁ g₂ : Center.Native.Γ),
+  D.linRepReal (g₁ * g₂) = D.linRepReal g₁ * D.linRepReal g₂
+@Center.Native.LatticeData.linRepReal_mul_inv : ∀ {n : ℕ} (D : Center.Native.LatticeData n) (g : Center.Native.Γ),
+  D.linRepReal g * D.linRepReal g⁻¹ = 1
+@Center.Native.LatticeData.linRepReal_one : ∀ {n : ℕ} (D : Center.Native.LatticeData n), D.linRepReal 1 = 1
+@Center.Native.LatticeData.openCenterHypotheses_of_baseDiscreteness : ∀ {n : ℕ} (D : Center.Native.LatticeData n),
+  Center.Native.BaseDiscreteness → D.OpenCenterHypotheses
+@Center.Native.LatticeData.shift₁ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.shift₂ : {n : ℕ} → Center.Native.LatticeData n → Center.Native.E n
+@Center.Native.LatticeData.torusAction : {n : ℕ} →
+  Center.Native.LatticeData n → Center.Native.Γ →* Equiv.Perm (Center.Native.Torus n)
+@Center.Native.LatticeData.translationHomeo_isAffineLift : ∀ {n : ℕ} (D : Center.Native.LatticeData n) (l : Fin n → ℤ),
+  D.IsAffineLift (Center.Native.translationHomeo l) 1 (Center.Native.realVec l)
+@Center.Native.LatticeData.translationHomeo_mem : ∀ {n : ℕ} (D : Center.Native.LatticeData n) (l : Fin n → ℤ),
+  Center.Native.translationHomeo l ∈ D.DeckGroup
+@Center.Native.Multiplicative.zmod_eq_pow : ∀ {n : ℕ} [NeZero n] (m : Multiplicative (ZMod n)),
+  m = Multiplicative.ofAdd 1 ^ (Multiplicative.toAdd m).val
+Center.Native.OpenCenter : Type
+Center.Native.Torus : ℕ → Type
+Center.Native.Total : ℕ → Type
+Center.Native.arc : ℝ → ℝ
+Center.Native.arc_le : ∀ (u : ℝ), Center.Native.arc u ≤ 1 / (2 * Center.Native.c₁)
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁ : Center.Native.Γ
+Center.Native.a₁_smul : ∀ (z : UpperHalfPlane), Center.Native.a₁ • z = Center.Native.ell₁ • z
+@Center.Native.a₁_smul_self : ∀ {z : UpperHalfPlane},
+  (↑z).re = 0 → Complex.normSq (↑z - ↑Center.Native.c₁) = Center.Native.r₁ ^ 2 → Center.Native.a₁ • z = z
+Center.Native.a₂ : Center.Native.Γ
+Center.Native.a₂_smul : ∀ (z : UpperHalfPlane), Center.Native.a₂ • z = Center.Native.ell₂ • z
+@Center.Native.a₂_smul_self : ∀ {z : UpperHalfPlane},
+  (↑z).re = 0 → Complex.normSq (↑z - 1) = 2 → Center.Native.a₂ • z = z
+Center.Native.baseAction : Center.Native.Γ →* UpperHalfPlane ≃ₜ UpperHalfPlane
+Center.Native.baseAction_injective : Function.Injective ⇑Center.Native.baseAction
+Center.Native.baseDiscreteness : Center.Native.BaseDiscreteness
+Center.Native.closedTile : Set UpperHalfPlane
+Center.Native.closedTile._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:55:8: warning: `Center.Native.closedTile._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.closedTile_subset_closure_pingRegion : Center.Native.closedTile ⊆ closure Center.Native.pingRegion
+Center.Native.coe_add_c₁_ne : ∀ (z : UpperHalfPlane), ↑z + ↑Center.Native.c₁ ≠ 0
+Center.Native.coe_reflect : ∀ (z : UpperHalfPlane), ↑(Center.Native.reflect z) = -(starRingEnd ℂ) ↑z
+Center.Native.continuous_reflect : Continuous Center.Native.reflect
+Center.Native.continuous_stripAngle : Continuous Center.Native.stripAngle
+Center.Native.cuspCoord : UpperHalfPlane ≃ₜ UpperHalfPlane
+Center.Native.cuspCoordMat : Matrix.SpecialLinearGroup (Fin 2) ℝ
+Center.Native.cuspCoord_ell₀ : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.cuspCoord ((Center.Native.baseAction Center.Native.a₀) z)) = ↑(Center.Native.cuspCoord z) + 1 / 2
+Center.Native.c₁ : ℝ
+Center.Native.c₁._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:65:8: warning: `Center.Native.c₁._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.c₁_pos : 0 < Center.Native.c₁
+Center.Native.ell₁ : Matrix.SpecialLinearGroup (Fin 2) ℝ
+Center.Native.ell₁_smul_coe' : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.ell₁ • z) = ↑Center.Native.c₁ * (↑z + 3 * ↑Center.Native.c₁) / (↑Center.Native.c₁ - ↑z)
+Center.Native.ell₂ : Matrix.SpecialLinearGroup (Fin 2) ℝ
+Center.Native.ell₂_smul_coe : ∀ (z : UpperHalfPlane), ↑(Center.Native.ell₂ • z) = (↑z + 1) / (1 - ↑z)
+@Center.Native.ell₂_smul_eq_reflect : ∀ {z : UpperHalfPlane},
+  Complex.normSq (↑z - 1) = 2 → Center.Native.ell₂ • z = Center.Native.reflect z
+@Center.Native.eventually_cover_vertex_four : ∀ {z : UpperHalfPlane},
+  Complex.normSq (↑z - 1) = 2 →
+    Complex.normSq (↑z + 1) = 2 →
+      ∀ᶠ (y : UpperHalfPlane) in nhds z,
+        y ∈ Center.Native.closedTile ∨
+          Center.Native.a₂ • y ∈ Center.Native.closedTile ∨
+            Center.Native.a₂ ^ 2 • y ∈ Center.Native.closedTile ∨ Center.Native.a₂ ^ 3 • y ∈ Center.Native.closedTile
+@Center.Native.eventually_cover_vertex_three : ∀ {z : UpperHalfPlane},
+  Complex.normSq (↑z - ↑Center.Native.c₁) = Center.Native.r₁ ^ 2 →
+    Complex.normSq (↑z + ↑Center.Native.c₁) = Center.Native.r₁ ^ 2 →
+      ∀ᶠ (y : UpperHalfPlane) in nhds z,
+        y ∈ Center.Native.closedTile ∨
+          Center.Native.a₁ • y ∈ Center.Native.closedTile ∨ Center.Native.a₁ ^ 2 • y ∈ Center.Native.closedTile
+Center.Native.exists_baseAction_mem_closedTile : ∀ (z : UpperHalfPlane),
+  ∃ g, (Center.Native.baseAction g) z ∈ Center.Native.closedTile
+Center.Native.exists_sl_baseAction : ∀ (g : Center.Native.Γ),
+  ∃ m, Center.Native.baseAction g = Center.Native.slToHomeo m
+@Center.Native.exists_smul_eq_reflect : ∀ {z : UpperHalfPlane},
+  z ∈ Center.Native.closedTile → z ∉ Center.Native.pingRegion → ∃ g, g • z = Center.Native.reflect z
+Center.Native.exists_stripAngle_eq : ∀ (ξ : ℂ),
+  0 ≤ ξ.re → ξ.re ≤ Real.pi → 0 ≤ ξ.im → ∃ z ∈ Center.Native.halfTile, Center.Native.stripAngle z = ξ
+Center.Native.halfTile : Set UpperHalfPlane
+Center.Native.horoball : ℝ → Set UpperHalfPlane
+@Center.Native.horoballPreciselyInvariant : ∀ {R : ℝ}, 1 / 2 ≤ R → Center.Native.HoroballPreciselyInvariant R
+Center.Native.instMulActionΓUpperHalfPlane : MulAction Center.Native.Γ UpperHalfPlane
+Center.Native.instProperlyDiscontinuousSMulΓ : ProperlyDiscontinuousSMul Center.Native.Γ UpperHalfPlane
+@Center.Native.inv_mem_of_smul_mem_closedTile : ∀ {z : UpperHalfPlane} {P : Center.Native.Γ → Prop},
+  (∀ᶠ (y : UpperHalfPlane) in nhds z, ∃ s, P s ∧ s⁻¹ • y ∈ Center.Native.closedTile) →
+    ∀ {g : Center.Native.Γ}, g • z ∈ Center.Native.closedTile → P g⁻¹
+Center.Native.isClosed_closedTile : IsClosed Center.Native.closedTile
+Center.Native.isOpen_pingRegion : IsOpen Center.Native.pingRegion
+Center.Native.mem_halfTile_iff : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.halfTile ↔
+    2 ≤ Complex.normSq (↑z - 1) ∧ Complex.normSq (↑z + ↑Center.Native.c₁) ≤ Center.Native.r₁ ^ 2 ∧ 0 ≤ (↑z).re
+Center.Native.mem_halfTile_iff_stripAngle : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.halfTile ↔
+    0 ≤ (Center.Native.stripAngle z).re ∧
+      (Center.Native.stripAngle z).re ≤ Real.pi ∧ 0 ≤ (Center.Native.stripAngle z).im
+Center.Native.normSq_add_c₁_sub_normSq_sub_c₁ : ∀ (z : UpperHalfPlane),
+  Complex.normSq (↑z + ↑Center.Native.c₁) - Complex.normSq (↑z - ↑Center.Native.c₁) = 4 * Center.Native.c₁ * (↑z).re
+Center.Native.normSq_add_one_sub_normSq_sub_one : ∀ (z : UpperHalfPlane),
+  Complex.normSq (↑z + 1) - Complex.normSq (↑z - 1) = 4 * (↑z).re
+Center.Native.one_sub_coe_ne : ∀ (z : UpperHalfPlane), 1 - ↑z ≠ 0
+Center.Native.openCenterMk : Center.Native.Total 4 → Center.Native.OpenCenter
+Center.Native.paperData : Center.Native.LatticeData 4
+Center.Native.pingRegion : Set UpperHalfPlane
+Center.Native.pingRegion._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:94:8: warning: `Center.Native.pingRegion._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.pingRegion_subset_closedTile : Center.Native.pingRegion ⊆ Center.Native.closedTile
+Center.Native.re_reflect : ∀ (z : UpperHalfPlane), (↑(Center.Native.reflect z)).re = -(↑z).re
+@Center.Native.realVec : {n : ℕ} → (Fin n → ℤ) → Center.Native.E n
+@Center.Native.realVec_add : ∀ {n : ℕ} (l m : Fin n → ℤ),
+  Center.Native.realVec (l + m) = Center.Native.realVec l + Center.Native.realVec m
+Center.Native.reflect : UpperHalfPlane → UpperHalfPlane
+Center.Native.reflect_eq_self_iff : ∀ (z : UpperHalfPlane), Center.Native.reflect z = z ↔ (↑z).re = 0
+Center.Native.reflect_mem_closedTile_iff : ∀ (z : UpperHalfPlane),
+  Center.Native.reflect z ∈ Center.Native.closedTile ↔ z ∈ Center.Native.closedTile
+Center.Native.reflect_mem_pingRegion_iff : ∀ (z : UpperHalfPlane),
+  Center.Native.reflect z ∈ Center.Native.pingRegion ↔ z ∈ Center.Native.pingRegion
+Center.Native.reflect_reflect : ∀ (z : UpperHalfPlane), Center.Native.reflect (Center.Native.reflect z) = z
+Center.Native.r₁ : ℝ
+Center.Native.r₁_eq : Center.Native.r₁ = 2 * Center.Native.c₁
+Center.Native.slToHomeo : Matrix.SpecialLinearGroup (Fin 2) ℝ →* UpperHalfPlane ≃ₜ UpperHalfPlane
+Center.Native.slToHomeo_apply : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) ℝ) (z : UpperHalfPlane),
+  (Center.Native.slToHomeo g) z = g • z
+@Center.Native.smul_eq_reflect_of_mem_closedTile : ∀ {z : UpperHalfPlane},
+  z ∈ Center.Native.closedTile →
+    ∀ {g : Center.Native.Γ},
+      g • z ∈ Center.Native.closedTile → g = 1 ∨ z ∉ Center.Native.pingRegion ∧ g • z = Center.Native.reflect z
+@Center.Native.strict_large_of_tight_small_one : ∀ {z : UpperHalfPlane},
+  Complex.normSq (↑z - 1) = 2 →
+    Complex.normSq (↑z - ↑Center.Native.c₁) < Center.Native.r₁ ^ 2 ∧
+      Complex.normSq (↑z + ↑Center.Native.c₁) < Center.Native.r₁ ^ 2
+@Center.Native.strict_small_of_tight_large_pos : ∀ {z : UpperHalfPlane},
+  Complex.normSq (↑z - ↑Center.Native.c₁) = Center.Native.r₁ ^ 2 →
+    2 < Complex.normSq (↑z - 1) ∧ 2 < Complex.normSq (↑z + 1)
+Center.Native.stripAngle : UpperHalfPlane → ℂ
+Center.Native.stripAngle_im : ∀ (z : UpperHalfPlane),
+  (Center.Native.stripAngle z).im =
+    Center.Native.stripScale * ((↑(Center.Native.cuspCoord z)).im - Center.Native.arc (↑(Center.Native.cuspCoord z)).re)
+Center.Native.stripAngle_im_eq_zero_iff : ∀ (z : UpperHalfPlane), (Center.Native.stripAngle z).im = 0 ↔ (↑z).re = 0
+Center.Native.stripAngle_re : ∀ (z : UpperHalfPlane),
+  (Center.Native.stripAngle z).re =
+    Center.Native.stripScale * ((↑(Center.Native.cuspCoord z)).re - Center.Native.stripLeft)
+Center.Native.stripAngle_re_eq_pi_iff : ∀ (z : UpperHalfPlane),
+  (Center.Native.stripAngle z).re = Real.pi ↔ Complex.normSq (↑z - 1) = 2
+Center.Native.stripAngle_re_eq_zero_iff : ∀ (z : UpperHalfPlane),
+  (Center.Native.stripAngle z).re = 0 ↔ Complex.normSq (↑z + ↑Center.Native.c₁) = Center.Native.r₁ ^ 2
+Center.Native.stripLeft : ℝ
+Center.Native.stripLeft._proof_1 : (3 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:118:8: warning: `Center.Native.stripLeft._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.stripRight : ℝ
+Center.Native.stripRight._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:120:8: warning: `Center.Native.stripRight._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.stripScale : ℝ
+Center.Native.stripScale_mul_width : Center.Native.stripScale * (Center.Native.stripRight - Center.Native.stripLeft) =
+  Real.pi
+Center.Native.stripScale_pos : 0 < Center.Native.stripScale
+@Center.Native.toTorus : {n : ℕ} → (Fin n → ℝ) → Center.Native.Torus n
+Center.Native.traceParameter._proof_1 : (1 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:125:8: warning: `Center.Native.traceParameter._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Center.Native.traceParameter._proof_2 : (2 + 1).AtLeastTwo
+/home/goblin/seats/stage6-complex-C3-4/scratch/N14ActualSuppliers.lean:126:8: warning: `Center.Native.traceParameter._proof_2` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+@Center.Native.translationHomeo : {n : ℕ} → (Fin n → ℤ) → Center.Native.Total n ≃ₜ Center.Native.Total n
+@Center.Native.translationHomeo_apply : ∀ {n : ℕ} (l : Fin n → ℤ) (p : Center.Native.Total n),
+  (Center.Native.translationHomeo l) p = (p.1, p.2 + Center.Native.realVec l)
+Center.Native.twoI : UpperHalfPlane
+Center.Native.twoI_mem_pingRegion : Center.Native.twoI ∈ Center.Native.pingRegion
+Center.Native.t₁ : ℝ
+Center.Native.t₁_pos : 0 < Center.Native.t₁
+Center.Native.Γ : Type
+Center.Native.Γ_smul_def : ∀ (g : Center.Native.Γ) (z : UpperHalfPlane), g • z = (Center.Native.baseAction g) z
+```
+
+## C3-N14 — native affine extension and reflected triangle, 2026-10-24
+
+Commit: this boundary commit (hash recorded in the next progress update).
+Model: GPT-6 (Codex), effort xhigh.
+
+Implemented the full integral lattice, deck projection, exact affine extension,
+free proper action, and literal affine-quotient homeomorphism. Constructed the
+reflected native triangle with its three real anti-Möbius reflections, finite
+vertices and cyclic stabilizers, orbit identifications, and positive primitive
+cusp coordinate. The half-tile embeds into a bounded Euclidean triangle with
+one point missing; one-point compactification and a convex-body homeomorphism
+give the required closed disk, with the exact interior correspondence.
+The normalized high cusp strip has width one half and is precisely invariant.
+
+Focused check: `lake.sh build Center.Native.Complex.Geometry` →
+`Build completed successfully (9060 jobs).`
+Importing signature probe: `N14 type comparison: 20 match; 0 mismatches`.
+Definitions' binders and the three imports were also compared with the frozen
+record text. Axiom probe: all 20 public outputs, and all 120 declarations in
+the module, are within `[propext, Classical.choice, Quot.sound]`.
+Registration and audit probes appended to `Center.lean` and
+`Center/Proof/AxiomAudit.lean`. No new hypothesis or return.
+
+Exact public outputs:
+
+```text
+Center.Native.Complex.nativeFullLattice
+Center.Native.Complex.nativeFullLattice_mem
+Center.Native.Complex.nativeFullLattice_discrete
+Center.Native.Complex.nativeFullLattice_full
+Center.Native.Complex.nativeDeckProjection
+Center.Native.Complex.nativeDeckBaseAction
+Center.Native.Complex.nativeDeckAffine
+Center.Native.Complex.nativeExactExtension
+Center.Native.Complex.nativeExactExtension_project
+Center.Native.Complex.nativeDeckAffine_coordinates
+Center.Native.Complex.nativeDeck_exact_kernel
+Center.Native.Complex.nativeDeck_free_proper
+Center.Native.Complex.nativeAffineQuotientHomeomorph
+Center.Native.Complex.nativeAffineQuotientHomeomorph_mk
+Center.Native.Complex.nativeFirstPoint
+Center.Native.Complex.nativeSecondPoint
+Center.Native.Complex.nativeTriangle
+Center.Native.Complex.nativeTriangle_chamber
+Center.Native.Complex.nativeTriangle_marking
+Center.Native.Complex.native_geometric_inputs
+```
+
+Next: C3-N15 in `Center/Native/Complex/Marking.lean`. Twenty boundaries are
+complete; 29 remain, including the returned N11 and its dependents.
