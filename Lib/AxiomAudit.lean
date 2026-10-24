@@ -13635,3 +13635,16 @@ is an evidence command rather than library content.
 #print axioms EquivariantTranslation.Data.smooth_homotopic_iff
 #check @EquivariantTranslation.Data.realize_smooth
 #print axioms EquivariantTranslation.Data.realize_smooth
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B39) -/
+
+#check @EquivariantTranslation.Data.peripheralData
+#print axioms EquivariantTranslation.Data.peripheralData
+#check @EquivariantTranslation.Data.restriction
+#print axioms EquivariantTranslation.Data.restriction
+#check @EquivariantTranslation.Data.restriction_apply
+#print axioms EquivariantTranslation.Data.restriction_apply
+#check @EquivariantTranslation.Data.restriction_defect
+#print axioms EquivariantTranslation.Data.restriction_defect
+#check @EquivariantTranslation.Data.restriction_homotopy
+#print axioms EquivariantTranslation.Data.restriction_homotopy

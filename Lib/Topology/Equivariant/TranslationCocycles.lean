@@ -481,6 +481,50 @@ theorem realize_smooth (D : Data E G) [DiscreteTopology D.lattice]
   change h (g • x) - D.realAction g (h x) = _
   rw [hh, add_sub_cancel_left]
 
+/-! ### Peripheral restriction -/
+
+/-- The lattice datum of a single group element, as the monodromy of a mapping torus. -/
+abbrev peripheralData (D : Data E G) (g : G) : MappingTorus.LatticeModel.Data E :=
+  ⟨D.lattice, D.realAction g, D.integralAction g, D.integral_apply g⟩
+
+/-- The restriction of an equivariant map along a path `η` with `η (s + 1) = g η(s)` is a
+translation section for the monodromy `R_g`. -/
+def restriction (D : Data E G) (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s)
+    (f : D.sections U) : (D.peripheralData g).Section :=
+  ⟨f.1.comp η, fun s => by
+    change f.1 (η (s + 1)) = D.fibreAction g (f.1 (η s))
+    rw [hη, f.2]⟩
+
+theorem restriction_apply (D : Data E G) (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s)
+    (f : D.sections U) (s : ℝ) : (D.restriction g η hη f).1 s = f.1 (η s) :=
+  rfl
+
+/-- The full class of the restriction is the class of the cocycle value at `g`. -/
+theorem restriction_defect (D : Data E G) [DiscreteTopology D.lattice]
+    (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s)
+    (f : D.sections U) (b : C(U, E)) (hb : ∀ x, D.lattice.mkQ (b x) = f.1 x)
+    (d : D.cocycles) (hd : ∀ a x, b (a • x) - D.realAction a (b x) = (d.1 a : E)) :
+    (D.peripheralData g).defect (D.restriction g η hη f) =
+        (D.peripheralData g).image.mkQ (d.1 g) ∧
+      ∀ s, b (η (s + 1)) - D.realAction g (b (η s)) = (d.1 g : E) := by
+  have hdg : ∀ s, b (η (s + 1)) - D.realAction g (b (η s)) = (d.1 g : E) := by
+    intro s
+    rw [hη, hd]
+  refine ⟨?_, hdg⟩
+  have : DiscreteTopology (D.peripheralData g).lattice := inferInstanceAs (DiscreteTopology D.lattice)
+  exact (D.peripheralData g).defect_lift (D.restriction g η hη f) (b.comp η)
+    (fun s => hb (η s)) (d.1 g) hdg
+
+/-- Restriction carries equivariant homotopies to translation isotopies. -/
+theorem restriction_homotopy (D : Data E G) (g : G) (η : C(ℝ, U)) (hη : ∀ s, η (s + 1) = g • η s)
+    (f₀ f₁ : D.sections U) (h : D.Homotopic f₀ f₁) :
+    (D.peripheralData g).Isotopic (D.restriction g η hη f₀) (D.restriction g η hη f₁) := by
+  obtain ⟨H, h0, h1, hH⟩ := h
+  refine ⟨H.comp ((ContinuousMap.fst).prodMk (η.comp ContinuousMap.snd)), fun s => h0 (η s),
+    fun s => h1 (η s), fun t s => ?_⟩
+  change H (t, η (s + 1)) = D.fibreAction g (H (t, η s))
+  rw [hη, hH]
+
 end Data
 
 end EquivariantTranslation

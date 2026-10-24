@@ -550,8 +550,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B38 — `Lib.Topology.Equivariant.TranslationCocycles`
 
-- commit: (this commit)
+- commit: `596f6305`
 - outputs (7): realize homotopic_iff classification classification_mk SmoothHomotopic smooth_homotopic_iff realize_smooth
 - focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
 - axioms (7 names): 7 axioms: [propext, Classical.choice, Quot.sound]
 - note: N38 lists N33 (returned) as a backward node; this proof uses neither N33 declaration (the real-parameter interpolation is `interpolate_equivariant` here). Public helpers: `cocycle_real`, `sectionOf`, `exists_adjust`, `interpolate_equivariant`.
+
+### B39 — `Lib.Topology.Equivariant.TranslationCocycles`
+
+- commit: (this commit)
+- outputs (5): peripheralData restriction restriction_apply restriction_defect restriction_homotopy
+- focused check: `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` → `Build completed successfully (8819 jobs).`
+- axioms (5 names): 5 axioms: [propext, Classical.choice, Quot.sound]
