@@ -223,12 +223,6 @@ theorem native_reconstruction_equations (s : Center.Native.Λ) (hs : Center.Nati
       rw [zero_smul, add_zero],
     fun i => (nativeReconstruction s hs).mark_comm i⟩
 
-theorem extract_congr {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
-    (E : MarkedExtension G K L I) {s s' : L} (h : s = s') (hs : E.rightHom s = 1)
-    (hs' : E.rightHom s' = 1) : extract E s hs = extract E s' hs' := by
-  subst h
-  rfl
-
 theorem native_normalized_view :
     let P := nativePresentation Center.Native.eγ Center.Native.γ_eγ
     let Pstar := nativePresentation Center.Native.v₁ Center.Native.γ_v₁

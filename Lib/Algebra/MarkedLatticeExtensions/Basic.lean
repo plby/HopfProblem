@@ -158,6 +158,12 @@ def extract (E : MarkedExtension G K L I) (s : L) (hs : E.rightHom s = 1) :
   charge i := E.rightHom (E.mark i)
   mark i := ((splitEquiv E s hs).symm (E.mark i)).1
 
+theorem extract_congr {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
+    (E : MarkedExtension G K L I) {s s' : L} (h : s = s') (hs : E.rightHom s = 1)
+    (hs' : E.rightHom s' = 1) : extract E s hs = extract E s' hs' := by
+  subst h
+  rfl
+
 theorem extract_equations (E : MarkedExtension G K L I) (s : L)
     (hs : E.rightHom s = 1) :
     (∀ g, E.inl ((extract E s hs).eta g) = E.A g s - s) ∧
