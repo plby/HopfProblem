@@ -35,9 +35,6 @@ variable {G K L I : Type u} [Group G] [AddCommGroup K] [AddCommGroup L]
 variable {R : Type v} [CommRing R] {M M' : Type u}
     [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
 
-theorem squareZero_apply_apply (D : Module.End R M) (hD : D*D = 0) (x : M) : D (D x) = 0 := by
-  rw [← Module.End.mul_apply, hD, LinearMap.zero_apply]
-
 /-- The quotient-to-image map `M / im D → im D`, `[x] ↦ D x`. -/
 def squareZeroDesc (D : Module.End R M) (hD : D*D = 0) :
     (M ⧸ LinearMap.range D) →ₗ[R] LinearMap.range D :=
@@ -45,7 +42,7 @@ def squareZeroDesc (D : Module.End R M) (hD : D*D = 0) :
     rintro _ ⟨y, rfl⟩
     rw [LinearMap.mem_ker]
     ext
-    simp [squareZero_apply_apply D hD])
+    simp [Module.End.squareZero_apply_apply D hD])
 
 /-- The inclusion `ker D / im D → M / im D`. -/
 def squareZeroKernelInclusion (D : Module.End R M) (hD : D*D = 0) :
@@ -64,7 +61,7 @@ theorem squareZero_exact (D : Module.End R M) (hD : D*D = 0) :
     (Function.Bijective (squareZeroDesc D hD) ↔ LinearMap.ker D = LinearMap.range D) := by
   have hle : LinearMap.range D ≤ LinearMap.ker D := by
     rintro _ ⟨y, rfl⟩
-    exact squareZero_apply_apply D hD y
+    exact Module.End.squareZero_apply_apply D hD y
   have hdesc0 : ∀ x : M, squareZeroDesc D hD ((LinearMap.range D).mkQ x) = 0 ↔ D x = 0 :=
     fun x => by rw [← Subtype.coe_inj, squareZeroDesc_mk]; rfl
   have hsurj : Function.Surjective (squareZeroDesc D hD) := by
@@ -180,7 +177,7 @@ theorem squareZero_factorization (D : Module.End R M) (hD : D*D = 0) :
   · ext φ x
     simp
   · ext φ x
-    simp [squareZero_apply_apply D hD]
+    simp [Module.End.squareZero_apply_apply D hD]
 
 theorem squareZeroKernelMap_apply (D : Module.End R M) (D' : Module.End R M')
     (F : M →ₗ[R] M') (hF : F.comp D = D'.comp F) (x : LinearMap.ker D) :
@@ -458,7 +455,7 @@ theorem squareZero_block [Module.Free ℤ K] [Module.Finite ℤ K]
     simp [B, LinearMap.toMatrix_apply]
   have hbl0 : ∀ i, D (bl i : K) = 0 := fun i => by
     obtain ⟨z, hz⟩ := (bl i).2
-    rw [← hz, squareZero_apply_apply D hD]
+    rw [← hz, Module.End.squareZero_apply_apply D hD]
   have hD' : ∀ x y, D (e (x, y)) = e (0, B.mulVec x) := by
     intro x y
     simp only [e, squareZeroBlockEquiv_apply, map_add, map_sum, map_zsmul, hcol, hbl0,
