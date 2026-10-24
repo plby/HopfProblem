@@ -271,8 +271,16 @@ the boundary, from a separate file importing the destination module).
 
 ### B01 — `Lib.Topology.MappingTorus.LatticeModel`
 
-- commit: (this commit)
+- commit: `20c97398`
 - outputs (22): Data image Coinvariants Fibre fibreMonodromy fibreMonodromy_mk affine affine_apply affine_symm_apply positiveSetoid Total point mk_positive sectionGroup Section Isotopic sectionGroup_carrier mk lattice monodromy integral integral_apply
 - focused check: `lake.sh build Lib.Topology.MappingTorus.LatticeModel` → `Build completed successfully (8733 jobs).`
 - axioms (22 names): 22 [propext, Classical.choice, Quot.sound]; no axioms: 0
 - note: helper: `Data.map_monodromy_lattice` (the monodromy maps the lattice onto itself).
+
+### B02 — `Lib.Topology.Covering.LatticeLifting`
+
+- commit: (this commit)
+- outputs (3): lattice_covering lattice_smooth lattice_disjoint_balls
+- focused check: `lake.sh build Lib.Topology.Covering.LatticeLifting` → `Build completed successfully (8735 jobs).`
+- axioms (3 names): 3 [propext, Classical.choice, Quot.sound]; no axioms: 0
+- note: private helpers: real versions of the discrete-quotient smoothness lemmas of `Lib/Topology/Covering/Quotient.lean` (which are stated over ℂ).

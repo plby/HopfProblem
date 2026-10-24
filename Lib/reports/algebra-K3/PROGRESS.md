@@ -13,10 +13,11 @@ append the receipt entry, commit (one boundary per commit).
 
 - B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
   section group, isotopy.
+- B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean` — lattice covering, smooth torus, disjoint balls.
 
 ## Next
 
-- B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean`.
+- B03 (N03) same file — separation, countability, compactness.
 
 ## Blocked / returns
 
