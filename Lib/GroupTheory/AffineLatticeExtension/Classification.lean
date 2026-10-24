@@ -63,7 +63,7 @@ def fixedSubgroup [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) : AddSub
     simp only [Set.mem_ofPred_eq] at *
     rw [map_neg, ha]
 
-theorem norm_fixed (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
+private theorem norm_fixed (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
     A (norm A m k) = norm A m k := by
   rw [norm_apply, map_sum]
   have e : ∀ j, A ((A ^ j) k) = (A ^ (j + 1)) k := fun j => by
@@ -79,7 +79,7 @@ theorem norm_fixed (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
 def normToFixed [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) (m : ℕ) (h : A ^ m = 1) : K →+ fixedSubgroup A :=
   (norm A m).codRestrict (fixedSubgroup A) (fun k => norm_fixed A m h k)
 
-theorem fixedExtension_ker [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem fixedExtension_ker [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (y : E.total)
     (hy : E.extension.rightHom y = 1) : ∃ k : K, y = E.extension.inl (Multiplicative.ofAdd k) := by
   have : y ∈ E.extension.rightHom.ker := hy
@@ -87,7 +87,7 @@ theorem fixedExtension_ker [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 
   obtain ⟨k, hk⟩ := this
   exact ⟨Multiplicative.toAdd k, hk.symm⟩
 
-theorem fixedExtension_conj [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem fixedExtension_conj [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (r : E.total) (i : Fin 2)
     (hr : E.extension.rightHom r = cyclicGenerator m i) (k : K) :
     r * E.extension.inl (Multiplicative.ofAdd k) * r⁻¹ =
@@ -95,7 +95,7 @@ theorem fixedExtension_conj [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2
   rw [E.action, hr]
 
 /-- Two lifts of a generator differ by a translation, and their power vectors by a norm. -/
-theorem fixedExtension_lift_change [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem fixedExtension_lift_change [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (i : Fin 2)
     (r r' : E.total) (hr : E.extension.rightHom r = cyclicGenerator m i)
     (hr' : E.extension.rightHom r' = cyclicGenerator m i) (v v' : K)
@@ -121,7 +121,7 @@ theorem extension_power_invariant [Module.Free ℤ K] [Module.Finite ℤ K] (m :
   exact Multiplicative.ofAdd.injective (E.extension.inl_injective (h1.symm.trans h2))
 
 /-- The affine data `(m, R(a_i), v)` of an extension with power vectors `v`. -/
-@[reducible] def extensionData [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
+@[reducible] private def extensionData [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
     (R : CyclicFreeProduct m →* Aut K) (v : Fin 2 → K)
     (hfix : ∀ i, R (cyclicGenerator m i) (v i) = v i) : FiniteAffineData K where
   order := m
@@ -132,7 +132,7 @@ theorem extension_power_invariant [Module.Free ℤ K] [Module.Finite ℤ K] (m :
   fixed := hfix
 
 /-- The homomorphism from the presented deck group onto an extension, along lifts `r_i`. -/
-def extensionLift [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
+private def extensionLift [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (r : Fin 2 → E.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i) (v : Fin 2 → K)
     (hfix : ∀ i, R (cyclicGenerator m i) (v i) = v i)
@@ -147,7 +147,7 @@ def extensionLift [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ} 
     · simp only [map_mul, map_inv, map_pow, FreeGroup.lift_apply_of, Sum.elim_inl, Sum.elim_inr]
       exact mul_inv_eq_one.2 (hv i))
 
-theorem extensionLift_inl [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem extensionLift_inl [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     (hm : ∀ i, 2 ≤ m i) {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R)
     (r : Fin 2 → E.total) (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i)
     (v : Fin 2 → K) (hfix : ∀ i, R (cyclicGenerator m i) (v i) = v i)
@@ -156,7 +156,7 @@ theorem extensionLift_inl [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 �
       E.extension.inl (Multiplicative.ofAdd k) :=
   PresentedGroup.toGroup.of _
 
-theorem extensionLift_inr [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem extensionLift_inr [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     (hm : ∀ i, 2 ≤ m i) {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R)
     (r : Fin 2 → E.total) (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i)
     (v : Fin 2 → K) (hfix : ∀ i, R (cyclicGenerator m i) (v i) = v i)
@@ -164,12 +164,12 @@ theorem extensionLift_inr [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 �
     extensionLift hm E r hr v hfix hv (PresentedGroup.of (.inr i)) = r i :=
   PresentedGroup.toGroup.of _
 
-theorem cyclicFreeProduct_closure (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i) :
+private theorem cyclicFreeProduct_closure (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i) :
     Subgroup.closure (Set.range (cyclicGenerator m)) = ⊤ :=
   eq_top_iff.2 fun g _ => cyclicFreeProduct_induction hm (one_mem _)
     (fun i => Subgroup.subset_closure (Set.mem_range_self i)) (fun _ _ hx hy => mul_mem hx hy) g
 
-theorem extensionLift_bijective [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem extensionLift_bijective [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     (hm : ∀ i, 2 ≤ m i) {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R)
     (r : Fin 2 → E.total) (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i)
     (v : Fin 2 → K) (hfix : ∀ i, R (cyclicGenerator m i) (v i) = v i)
@@ -213,7 +213,7 @@ theorem extensionLift_bijective [Module.Free ℤ K] [Module.Finite ℤ K] {m : F
     exact mul_mem (MonoidHom.mem_range.2 ⟨PresentedGroup.of (.inl k), extensionLift_inl hm E r hr v hfix hv k⟩) hyS
 
 /-- Two extensions with lifts having the same power vectors are equivalent. -/
-theorem extension_equiv_of_vectors [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem extension_equiv_of_vectors [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     (hm : ∀ i, 2 ≤ m i) {R : CyclicFreeProduct m →* Aut K} (E E' : FixedActionExtension m R)
     (r : Fin 2 → E.total) (r' : Fin 2 → E'.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i)
@@ -296,29 +296,29 @@ theorem normToFixed_value [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) 
     (normToFixed A m h k : K) = norm A m k := rfl
 
 /-- A chosen lift of a generator in an extension. -/
-def chosenLift [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private def chosenLift [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (i : Fin 2) : E.total :=
   (E.extension.rightHom_surjective (cyclicGenerator m i)).choose
 
-theorem chosenLift_spec [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem chosenLift_spec [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (i : Fin 2) :
     E.extension.rightHom (chosenLift E i) = cyclicGenerator m i :=
   (E.extension.rightHom_surjective (cyclicGenerator m i)).choose_spec
 
 /-- The power vector of the chosen lift. -/
-def chosenVector [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private def chosenVector [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (i : Fin 2) : K :=
   (fixedExtension_ker E (chosenLift E i ^ m i)
     (by rw [map_pow, chosenLift_spec, cyclicGenerator_pow])).choose
 
-theorem chosenVector_spec [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem chosenVector_spec [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (i : Fin 2) :
     chosenLift E i ^ m i = E.extension.inl (Multiplicative.ofAdd (chosenVector E i)) :=
   (fixedExtension_ker E (chosenLift E i ^ m i)
     (by rw [map_pow, chosenLift_spec, cyclicGenerator_pow])).choose_spec
 
 /-- The class of an extension: the power vectors modulo norms. -/
-def extensionClass [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private def extensionClass [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1)
     (E : FixedActionExtension m R) :
     ∀ i, fixedSubgroup (R (cyclicGenerator m i)) ⧸
@@ -326,7 +326,7 @@ def extensionClass [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
   QuotientAddGroup.mk ⟨chosenVector E i, extension_power_invariant m R E (chosenLift E)
     (chosenLift_spec E) (chosenVector E) (chosenVector_spec E) i⟩
 
-theorem extensionClass_eq [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
+private theorem extensionClass_eq [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
     {R : CyclicFreeProduct m →* Aut K} (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1)
     (E : FixedActionExtension m R) (r : Fin 2 → E.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i) (v : Fin 2 → K)
@@ -444,7 +444,7 @@ theorem cyclicCongr_trans_apply {m m' m'' : Fin 2 → ℕ} (h : m = m') (h' : m'
   subst h; subst h'; rfl
 
 /-- The inverse isomorphism of affine data. -/
-def AffineDataIso.symm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
+private def AffineDataIso.symm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
     {D : FiniteAffineData K} {D' : FiniteAffineData L} (f : AffineDataIso D D') :
     AffineDataIso D' D where
   lattice := f.lattice.symm
@@ -461,17 +461,17 @@ theorem realEquiv_trans_apply {K' : Type u} [AddCommGroup K'] (e : K ≃+ L) (e'
   | tmul r k => simp [realEquiv_apply_tmul]
   | add x y hx hy => rw [map_add, hx, hy, map_add, map_add]
 
-theorem realEquiv_refl_apply (x : RealSpace K) : realEquiv (AddEquiv.refl K) x = x := by
+private theorem realEquiv_refl_apply (x : RealSpace K) : realEquiv (AddEquiv.refl K) x = x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul r k => simp [realEquiv_apply_tmul]
   | add x y hx hy => rw [map_add, hx, hy]
 
-theorem realEquiv_symm_apply_apply (e : K ≃+ L) (x : RealSpace K) :
+private theorem realEquiv_symm_apply_apply (e : K ≃+ L) (x : RealSpace K) :
     realEquiv e.symm (realEquiv e x) = x := by
   rw [← realEquiv_trans_apply, AddEquiv.self_trans_symm, realEquiv_refl_apply]
 
-theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
+private theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) (k : K) :
     f.lattice (latticeAction D g k) = latticeAction D' (cyclicCongr f.order_eq g) (f.lattice k) := by
@@ -480,7 +480,7 @@ theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Finite ℤ 
   | hgen i => rw [latticeAction_generator, cyclicCongr_generator, latticeAction_generator, f.linear_comm]
   | hmul a b ha hb => rw [map_mul, map_mul, map_mul, LinearEquiv.mul_apply, ha, hb, LinearEquiv.mul_apply]
 
-theorem AffineDataIso.realAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
+private theorem AffineDataIso.realAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) (x : RealSpace K) :
     realEquiv f.lattice (realAction D g x) =
@@ -492,7 +492,7 @@ theorem AffineDataIso.realAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] 
     exact congrArg (r ⊗ₜ[ℤ] ·) (f.latticeAction_comm g k)
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
 
-theorem AffineDataIso.affineShift_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
+private theorem AffineDataIso.affineShift_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (i : Fin 2) :
     realEquiv f.lattice (affineShift D i) = affineShift D' i := by
@@ -500,15 +500,15 @@ theorem AffineDataIso.affineShift_comm [Module.Free ℤ K] [Module.Finite ℤ K]
   rfl
 
 /-- The homomorphism of tori induced by a lattice isomorphism. -/
-def torusEquivMap (e : K ≃+ L) : LatticeTorus K →+ LatticeTorus L :=
+private def torusEquivMap (e : K ≃+ L) : LatticeTorus K →+ LatticeTorus L :=
   QuotientAddGroup.map _ _ (realEquiv e).toLinearMap.toAddMonoidHom (by
     rintro _ ⟨k, rfl⟩
     exact ⟨e k, (realEquiv_latticeInclusion e k).symm⟩)
 
-theorem torusEquivMap_mk (e : K ≃+ L) (x : RealSpace K) :
+private theorem torusEquivMap_mk (e : K ≃+ L) (x : RealSpace K) :
     torusEquivMap e (torusMk x) = torusMk (realEquiv e x) := rfl
 
-theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
+private theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) :
     torusEquivMap f.lattice (affineCocycle D g) = affineCocycle D' (cyclicCongr f.order_eq g) := by
@@ -523,7 +523,7 @@ theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Finite ℤ 
       torusLinearAction_mk, torusEquivMap_mk, torusEquivMap_mk, f.realAction_comm, torusLinearAction_mk]
 
 /-- The map of deck groups underlying an isomorphism of affine data. -/
-def deckMapFun [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
+private def deckMapFun [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
     {D : FiniteAffineData K} {D' : FiniteAffineData L} (f : AffineDataIso D D') (x : Deck D) :
     Deck D' :=
   ⟨cyclicCongr f.order_eq x.base, realEquiv f.lattice x.shift, by
@@ -680,7 +680,7 @@ theorem realCharacter_realEquiv [Module.Free ℤ K] [Module.Finite ℤ K] (gamma
     exact congrArg (fun z : ℤ => r * (z : ℝ)) (hA k)
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
-theorem gamma_pow_invariant {gamma : K →+ ℤ} {A : Aut K} (hA : ∀ k, gamma (A k) = gamma k)
+private theorem gamma_pow_invariant {gamma : K →+ ℤ} {A : Aut K} (hA : ∀ k, gamma (A k) = gamma k)
     (j : ℕ) (k : K) : gamma ((A ^ j) k) = gamma k := by
   induction j with
   | zero => rfl
@@ -710,7 +710,7 @@ def deckCharge [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K
     rw [map_add, realAction, realCharacter_realEquiv gamma _ (gamma_latticeAction D gamma hinv x.base),
       ofAdd_add]
 
-theorem deckCharge_apply [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
+private theorem deckCharge_apply [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (x : Deck D) :
     (deckCharge D gamma hinv x).toAdd = realCharacter gamma x.shift := rfl
 
@@ -846,7 +846,7 @@ theorem affine_diagonal_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : Fini
     D.order i ∣ j :=
   ((affine_coprime_free D gamma hinv i hcop).1 j t).1 (congrArg Prod.snd hfix)
 
-theorem nsmul_eq_zero_of_free [Module.Free ℤ K] {n : ℕ} (hn : n ≠ 0) {k : K} (h : n • k = 0) :
+private theorem nsmul_eq_zero_of_free [Module.Free ℤ K] {n : ℕ} (hn : n ≠ 0) {k : K} (h : n • k = 0) :
     k = 0 := by
   let b := Module.Free.chooseBasis ℤ K
   apply b.repr.injective
