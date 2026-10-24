@@ -483,7 +483,14 @@ the boundary, from a separate file importing the destination module).
 
 ### B29 — `Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding`
 
-- commit: (this commit)
+- commit: `29eaa2bb`
 - outputs (4): compareShrunk compareShrunk_inl compareShrunk_inr compareShrunk_smooth
 - focused check: `lake.sh build Lib.Topology.Gluing.OpenEmbedding Lib.Geometry.Manifold.Gluing.OpenEmbedding` → `Build completed successfully (8707 jobs).`
 - axioms (4 names): 4 axioms: [propext, Classical.choice, Quot.sound]
+
+### B30 — `Lib.Topology.Equivariant.AffineSections`
+
+- commit: (this commit)
+- outputs (2): finite_fixed affine_weighted_sum
+- focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
+- axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]

@@ -13533,3 +13533,10 @@ is an evidence command rather than library content.
 #print axioms Glue.compareShrunk_inr
 #check @Glue.compareShrunk_smooth
 #print axioms Glue.compareShrunk_smooth
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B30) -/
+
+#check @EquivariantAffine.finite_fixed
+#print axioms EquivariantAffine.finite_fixed
+#check @EquivariantAffine.affine_weighted_sum
+#print axioms EquivariantAffine.affine_weighted_sum

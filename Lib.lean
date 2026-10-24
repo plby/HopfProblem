@@ -880,6 +880,7 @@ import Lib.Topology.MappingTorus.AffineUntwisting
 import Lib.Topology.MappingTorus.TranslationCollar
 import Lib.Topology.Collar.Extension
 import Lib.Geometry.Manifold.Collar.Extension
+import Lib.Topology.Equivariant.AffineSections
 
 /-!
 # Reusable V10 Section 6 library
