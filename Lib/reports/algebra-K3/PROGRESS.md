@@ -51,10 +51,11 @@ append the receipt entry, commit (one boundary per commit).
 - B38 (N38) same file — realization, classification, smooth homotopy and smooth realization (proof does not use N33).
 - B39 (N39) same file — continuous peripheral restriction.
 - B40 (N40) same file — smooth peripheral restriction.
+- B41 (N41) same file — finite-order cocycle norm.
 
 ## Next
 
-- B41 (N41) same file — finite-order cocycle norm.
+- B42 (N42) same file — translations on affine torus quotients.
 
 ## Blocked / returns
 

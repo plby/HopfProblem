@@ -554,6 +554,21 @@ theorem restriction_smooth_homotopy (D : Data E G) [DiscreteTopology D.lattice]
   change K (t, η (s + 1)) = D.fibreAction g (K (t, η s))
   rw [hη, hKe t ht]
 
+/-- For an element of finite order `m` the norm `∑_{j < m} R_g^j d_g` of a cocycle vanishes. -/
+theorem finite_order_norm (D : Data E G) (d : D.cocycles) (g : G) (m : ℕ) (hm : g ^ m = 1) :
+    ∑ j ∈ Finset.range m, D.integralAction (g ^ j) (d.1 g) = 0 := by
+  have h1 : d.1 1 = 0 := by
+    have h := d.2 1 1
+    simp only [mul_one, map_one] at h
+    have h' : d.1 1 + 0 = d.1 1 + d.1 1 := by rw [add_zero]; exact h
+    exact (add_left_cancel h').symm
+  have hpow : ∀ k : ℕ, d.1 (g ^ k) = ∑ j ∈ Finset.range k, D.integralAction (g ^ j) (d.1 g) := by
+    intro k
+    induction k with
+    | zero => simp only [pow_zero, Finset.range_zero, Finset.sum_empty, h1]
+    | succ k ih => rw [pow_succ, d.2, ih, Finset.sum_range_succ]
+  rw [← hpow, hm, h1]
+
 end Data
 
 end EquivariantTranslation
