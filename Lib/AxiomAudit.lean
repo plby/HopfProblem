@@ -13018,3 +13018,64 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.graphPlaneRank
 #check @ComplexGeometry.untwisted_graph_holomorphic
 #print axioms ComplexGeometry.untwisted_graph_holomorphic
+
+#check @ComplexGeometry.heightCharacter
+#print axioms ComplexGeometry.heightCharacter
+#check @ComplexGeometry.latticeShear
+#print axioms ComplexGeometry.latticeShear
+#check @ComplexGeometry.realLatticeShear
+#print axioms ComplexGeometry.realLatticeShear
+#check @ComplexGeometry.shearCharacter
+#print axioms ComplexGeometry.shearCharacter
+#check @ComplexGeometry.HeightOneFan
+#print axioms ComplexGeometry.HeightOneFan
+#check @ComplexGeometry.ShearInvariantFan
+#print axioms ComplexGeometry.ShearInvariantFan
+#check @ComplexGeometry.HolomorphicUnitCocycle
+#print axioms ComplexGeometry.HolomorphicUnitCocycle
+#check @ComplexGeometry.toricHeight
+#print axioms ComplexGeometry.toricHeight
+#check @ComplexGeometry.toricHeight_chart
+#print axioms ComplexGeometry.toricHeight_chart
+#check @ComplexGeometry.toricHeight_holomorphic
+#print axioms ComplexGeometry.toricHeight_holomorphic
+#check @ComplexGeometry.ToricTube
+#print axioms ComplexGeometry.ToricTube
+#check @ComplexGeometry.toricTubeTopology
+#print axioms ComplexGeometry.toricTubeTopology
+#check @ComplexGeometry.toricTubeAtlas
+#print axioms ComplexGeometry.toricTubeAtlas
+#check @ComplexGeometry.toricTube_inclusion_localBiholomorphic
+#print axioms ComplexGeometry.toricTube_inclusion_localBiholomorphic
+#check @ComplexGeometry.correctedChartAction
+#print axioms ComplexGeometry.correctedChartAction
+#check @ComplexGeometry.correctedChartAction_character
+#print axioms ComplexGeometry.correctedChartAction_character
+#check @ComplexGeometry.correctedToricAction
+#print axioms ComplexGeometry.correctedToricAction
+#check @ComplexGeometry.correctedToricAction_chart
+#print axioms ComplexGeometry.correctedToricAction_chart
+#check @ComplexGeometry.correctedToricAction_biholomorphic
+#print axioms ComplexGeometry.correctedToricAction_biholomorphic
+#check @ComplexGeometry.correctedToricAction_laws
+#print axioms ComplexGeometry.correctedToricAction_laws
+#check @ComplexGeometry.correctedChartAction_overlap
+#print axioms ComplexGeometry.correctedChartAction_overlap
+#check @ComplexGeometry.ShearInvariantFan.mk
+#print axioms ComplexGeometry.ShearInvariantFan.mk
+#check @ComplexGeometry.ShearInvariantFan.permutation
+#print axioms ComplexGeometry.ShearInvariantFan.permutation
+#check @ComplexGeometry.ShearInvariantFan.cones
+#print axioms ComplexGeometry.ShearInvariantFan.cones
+#check @ComplexGeometry.HolomorphicUnitCocycle.mk
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.mk
+#check @ComplexGeometry.HolomorphicUnitCocycle.value
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.value
+#check @ComplexGeometry.HolomorphicUnitCocycle.holomorphic
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.holomorphic
+#check @ComplexGeometry.HolomorphicUnitCocycle.nonzero
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.nonzero
+#check @ComplexGeometry.HolomorphicUnitCocycle.zero
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.zero
+#check @ComplexGeometry.HolomorphicUnitCocycle.add
+#print axioms ComplexGeometry.HolomorphicUnitCocycle.add

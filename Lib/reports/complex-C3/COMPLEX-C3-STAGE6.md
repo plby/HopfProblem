@@ -5356,7 +5356,7 @@ closure of Center.Native.Complex.scalarLift: 72353 constants, 0 from modules wit
 
 ## C3-N31 — untwisted plane
 
-Commit: the commit containing this section (resolved in the next update).
+Commit: `873565d7`.
 Fourteen exact outputs in `Lib/Geometry/Complex/Cusp/NormalForm.lean`:
 `blockPeriod`, `blockNilpotent`, `blockExponential`, `blockPeriod_exponential`,
 `blockPeriod_kernel_untwisted`, `analytic_matrix_first_order`,
@@ -5410,3 +5410,133 @@ ComplexGeometry.normalizedPlane : (n : ℕ) → Matrix (Fin n) (Fin n) ℂ → S
 ```
 
 Next independent boundary: N37. Twenty-four boundaries are complete; 25 remain.
+
+## C3-N37 — toric unit actions
+
+Commit: the commit containing this section (resolved in the next update).
+All 30 exact outputs, including the two structures' constructors and fields,
+are implemented in `Lib/Geometry/Complex/Toric/UnitAction.lean`. The height
+character descends through face restrictions. The shear preserves faces and
+the unit corrections commute with restriction, giving the global quotient
+action. Character coordinates prove holomorphicity on the height tube, and
+the cocycle equations give the action law and inverse. The tube atlas is the
+literal inherited open-subset atlas. No additional hypotheses are introduced.
+All definition binders and the four literal character/shear bodies were
+compared textually with the frozen record.
+
+Focused check: `taskset -c 16-19 /home/goblin/seats/stage6-complex-C3-4/lake.sh build Lib.Geometry.Complex.Toric.UnitAction`
+— `Build completed successfully (8762 jobs).`
+Frozen comparison: `N37 type comparison: 30 match; 0 mismatches`.
+Axiom line: all 30 public outputs and all 44 named definitions/theorems have
+axiom sets contained in `[propext, Classical.choice, Quot.sound]`.
+Registered in `Lib.lean` and `Lib/AxiomAudit.lean`.
+
+### Actual supplier signatures — N37
+
+Thirty-six consumed ComplexGeometry declarations checked from precisely the
+three pre-boundary imports; no mismatch. Verbatim current-HEAD types:
+
+```text
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Atlas.manifold : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {X : Type u_1} [inst_2 : TopologicalSpace X] (self : ComplexGeometry.Atlas E X),
+  IsManifold (modelWithCornersSelf ℂ E) 1 X
+@ComplexGeometry.Atlas.mk : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace X] →
+          (charts : ChartedSpace E X) → IsManifold (modelWithCornersSelf ℂ E) 1 X → ComplexGeometry.Atlas E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+ComplexGeometry.SmoothCone : ℕ → Type
+@ComplexGeometry.SmoothCone.IsFace : {n : ℕ} → ComplexGeometry.SmoothCone n → ComplexGeometry.SmoothCone n → Prop
+@ComplexGeometry.SmoothCone.atlas : {n : ℕ} →
+  (σ : ComplexGeometry.SmoothCone n) → ComplexGeometry.Atlas (Fin n → ℂ) σ.characterPoint
+@ComplexGeometry.SmoothCone.basis : {n : ℕ} → ComplexGeometry.SmoothCone n → Module.Basis (Fin n) ℤ (Fin n → ℤ)
+@ComplexGeometry.SmoothCone.characterCoordinate : {n : ℕ} →
+  (σ : ComplexGeometry.SmoothCone n) → Fin n → ↥σ.characterMonoid
+@ComplexGeometry.SmoothCone.characterEvaluation_holomorphic : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n)
+  (m : ↥σ.characterMonoid), ComplexGeometry.Hol σ.atlas.charts inferInstance fun p => p (Multiplicative.ofAdd m)
+@ComplexGeometry.SmoothCone.characterMonoid : {n : ℕ} → ComplexGeometry.SmoothCone n → AddSubmonoid (Fin n → ℤ)
+@ComplexGeometry.SmoothCone.characterPoint : {n : ℕ} → ComplexGeometry.SmoothCone n → Type
+@ComplexGeometry.SmoothCone.characterPointTopology : {n : ℕ} →
+  (σ : ComplexGeometry.SmoothCone n) → TopologicalSpace σ.characterPoint
+@ComplexGeometry.SmoothCone.character_nonneg : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n) (m : ↥σ.characterMonoid),
+  ∀ v ∈ σ.realCone, 0 ≤ (fun j => ↑(↑m j)) ⬝ᵥ v
+@ComplexGeometry.SmoothCone.coordinateHomeomorph : {n : ℕ} →
+  (σ : ComplexGeometry.SmoothCone n) → σ.characterPoint ≃ₜ ↥σ.smoothChartOpen
+@ComplexGeometry.SmoothCone.coordinate_localDiffeomorph : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n),
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ (Fin n → ℂ)) (modelWithCornersSelf ℂ (Fin n → ℂ)) 1 fun p =>
+    ↑(σ.coordinateHomeomorph p)
+@ComplexGeometry.SmoothCone.dimension : {n : ℕ} → ComplexGeometry.SmoothCone n → ℕ
+@ComplexGeometry.SmoothCone.faceEmbedding : {n : ℕ} →
+  (σ τ : ComplexGeometry.SmoothCone n) → σ.IsFace τ → σ.characterPoint → τ.characterPoint
+@ComplexGeometry.SmoothCone.ray_mem : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n) (i : Fin n),
+  ↑i < σ.dimension → (fun j => ↑(σ.basis i j)) ∈ σ.realCone
+@ComplexGeometry.SmoothCone.realCone : {n : ℕ} → ComplexGeometry.SmoothCone n → Set (Fin n → ℝ)
+@ComplexGeometry.SmoothCone.smoothChartOpen : {n : ℕ} →
+  ComplexGeometry.SmoothCone n → TopologicalSpace.Opens (Fin n → ℂ)
+ComplexGeometry.SmoothFan : ℕ → Type u_1 → Type u_1
+@ComplexGeometry.SmoothFan.cone : {n : ℕ} →
+  {ι : Type u_1} → ComplexGeometry.SmoothFan n ι → ι → ComplexGeometry.SmoothCone n
+@ComplexGeometry.ToricFanSpace : {n : ℕ} → {ι : Type u_1} → ComplexGeometry.SmoothFan n ι → Type u_1
+ComplexGeometry.complexCharts : ChartedSpace ℂ ℂ
+@ComplexGeometry.fanGluingRelation : {n : ℕ} →
+  {ι : Type u_1} → (fan : ComplexGeometry.SmoothFan n ι) → Setoid ((i : ι) × (fan.cone i).characterPoint)
+@ComplexGeometry.toricChartMap : {n : ℕ} →
+  {ι : Type u_1} →
+    (fan : ComplexGeometry.SmoothFan n ι) → (i : ι) → (fan.cone i).characterPoint → ComplexGeometry.ToricFanSpace fan
+@ComplexGeometry.toricChartMap_covered : ∀ {n : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan n ι)
+  (x : ComplexGeometry.ToricFanSpace fan), ∃ i p, ComplexGeometry.toricChartMap fan i p = x
+@ComplexGeometry.toricChartMap_localDiffeomorph : ∀ {n : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan n ι)
+  (i : ι),
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ (Fin n → ℂ)) (modelWithCornersSelf ℂ (Fin n → ℂ)) 1
+    (ComplexGeometry.toricChartMap fan i)
+@ComplexGeometry.toricChartMap_open : ∀ {n : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan n ι) (i : ι),
+  Topology.IsOpenEmbedding (ComplexGeometry.toricChartMap fan i) ∧
+    ComplexGeometry.Hol (fan.cone i).atlas.charts (ComplexGeometry.toricFanAtlas fan).charts
+      (ComplexGeometry.toricChartMap fan i)
+@ComplexGeometry.toricChartMap_overlap : ∀ {n : ℕ} {ι : Type u_1} (fan : ComplexGeometry.SmoothFan n ι) (i j k : ι)
+  (hi : (fan.cone k).IsFace (fan.cone i)) (hj : (fan.cone k).IsFace (fan.cone j)) (p : (fan.cone k).characterPoint),
+  ComplexGeometry.toricChartMap fan i ((fan.cone k).faceEmbedding (fan.cone i) hi p) =
+    ComplexGeometry.toricChartMap fan j ((fan.cone k).faceEmbedding (fan.cone j) hj p)
+@ComplexGeometry.toricFanAtlas : {n : ℕ} →
+  {ι : Type u_1} →
+    (fan : ComplexGeometry.SmoothFan n ι) → ComplexGeometry.Atlas (Fin n → ℂ) (ComplexGeometry.ToricFanSpace fan)
+@ComplexGeometry.toricFanTopology : {n : ℕ} →
+  {ι : Type u_1} → (fan : ComplexGeometry.SmoothFan n ι) → TopologicalSpace (ComplexGeometry.ToricFanSpace fan)
+```
+
+Next independent boundary: N39. Twenty-five boundaries are complete; 24 remain.
