@@ -571,6 +571,54 @@ theorem finite_order_norm (D : Data E G) (d : D.cocycles) (g : G) (m : ℕ) (hm 
 
 end Data
 
+/-- On a quotient of `U × T` by an action `g (u, x) = (g u, R_g x + a_g(u))`, translation of the
+fibre coordinate by an equivariant `f : U → T` descends to a homeomorphism. -/
+def quotientTranslation {U : Type u} {T : Type w} [TopologicalSpace U] [TopologicalSpace T]
+    [AddCommGroup T] [IsTopologicalAddGroup T] [MulAction G U] [MulAction G (U × T)]
+    (R : G → (T ≃ₜ+ T)) (a : G → U → T)
+    (ha : ∀ g u x, g • (u, x) = (g • u, R g x + a g u))
+    (f : C(U, T)) (hf : ∀ g u, f (g • u) = R g (f u)) :
+    MulAction.orbitRel.Quotient G (U × T) ≃ₜ MulAction.orbitRel.Quotient G (U × T) := by
+  let Φ : (U × T) → (U × T) := fun q => (q.1, q.2 + f q.1)
+  let Ψ : (U × T) → (U × T) := fun q => (q.1, q.2 - f q.1)
+  have hΦ : ∀ (g : G) p, Φ (g • p) = g • Φ p := by
+    rintro g ⟨u, x⟩
+    simp only [Φ, ha, hf, Prod.mk.injEq, true_and, map_add]
+    abel
+  have hΨ : ∀ (g : G) p, Ψ (g • p) = g • Ψ p := by
+    rintro g ⟨u, x⟩
+    simp only [Ψ, ha, hf, Prod.mk.injEq, true_and, map_sub]
+    abel
+  have hΦc : Continuous Φ := continuous_fst.prodMk (continuous_snd.add (f.continuous.comp continuous_fst))
+  have hΨc : Continuous Ψ := continuous_fst.prodMk (continuous_snd.sub (f.continuous.comp continuous_fst))
+  have hrel : ∀ (Θ : U × T → U × T), (∀ (g : G) p, Θ (g • p) = g • Θ p) →
+      ∀ p q, (MulAction.orbitRel G (U × T)) p q → (MulAction.orbitRel G (U × T)) (Θ p) (Θ q) := by
+    rintro Θ hΘ p q ⟨g, rfl⟩
+    exact ⟨g, (hΘ g q).symm⟩
+  exact
+    { toFun := Quotient.map' Φ (hrel Φ hΦ)
+      invFun := Quotient.map' Ψ (hrel Ψ hΨ)
+      left_inv := by
+        rintro ⟨p⟩
+        change Quotient.mk'' (Ψ (Φ p)) = Quotient.mk'' p
+        congr 1
+        simp only [Φ, Ψ, add_sub_cancel_right]
+      right_inv := by
+        rintro ⟨p⟩
+        change Quotient.mk'' (Φ (Ψ p)) = Quotient.mk'' p
+        congr 1
+        simp only [Φ, Ψ, sub_add_cancel]
+      continuous_toFun := hΦc.quotient_map' _
+      continuous_invFun := hΨc.quotient_map' _ }
+
+theorem quotientTranslation_mk {U : Type u} {T : Type w} [TopologicalSpace U] [TopologicalSpace T]
+    [AddCommGroup T] [IsTopologicalAddGroup T] [MulAction G U] [MulAction G (U × T)]
+    (R : G → (T ≃ₜ+ T)) (a : G → U → T)
+    (ha : ∀ g u x, g • (u, x) = (g • u, R g x + a g u))
+    (f : C(U, T)) (hf : ∀ g u, f (g • u) = R g (f u)) (u : U) (x : T) :
+    quotientTranslation R a ha f hf (Quotient.mk'' (u, x)) = Quotient.mk'' (u, x + f u) :=
+  rfl
+
 end EquivariantTranslation
 
 end

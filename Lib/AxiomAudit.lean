@@ -13660,3 +13660,10 @@ is an evidence command rather than library content.
 
 #check @EquivariantTranslation.Data.finite_order_norm
 #print axioms EquivariantTranslation.Data.finite_order_norm
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B42) -/
+
+#check @EquivariantTranslation.quotientTranslation
+#print axioms EquivariantTranslation.quotientTranslation
+#check @EquivariantTranslation.quotientTranslation_mk
+#print axioms EquivariantTranslation.quotientTranslation_mk

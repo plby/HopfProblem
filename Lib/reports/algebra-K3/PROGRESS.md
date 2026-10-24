@@ -52,10 +52,11 @@ append the receipt entry, commit (one boundary per commit).
 - B39 (N39) same file — continuous peripheral restriction.
 - B40 (N40) same file — smooth peripheral restriction.
 - B41 (N41) same file — finite-order cocycle norm.
+- B42 (N42) same file — translations on affine torus quotients.
 
 ## Next
 
-- B42 (N42) same file — translations on affine torus quotients.
+- B43 (N43) `Lib/Topology/MappingTorus/Convention.lean` — inverse-monodromy convention.
 
 ## Blocked / returns
 
