@@ -1,0 +1,108 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Lib.Topology.Gluing.OpenEmbedding
+import Lib.Geometry.Manifold.Gluing.OpenEmbedding
+
+/-!
+# Functorial comparison of gluings
+
+An isomorphism of gluing diagrams `O ← A → C` and `O' ← A' → C'`, given by a bijection of the
+overlaps and homeomorphisms of the two pieces commuting with the attaching maps, induces a
+homeomorphism of the glued spaces restricting to the given homeomorphisms on both pieces
+(`diagramHomeomorph`). It is the unique map with these restrictions, the identity diagram gives the
+identity, and composition of diagram isomorphisms gives composition.
+-/
+
+noncomputable section
+set_option autoImplicit false
+open Set
+
+namespace Glue
+section
+universe u v w u' v' w'
+variable {A : Type u} {O : Type v} {C : Type w}
+    {A' : Type u'} {O' : Type v'} {C' : Type w'}
+    [TopologicalSpace O] [TopologicalSpace C] [TopologicalSpace O'] [TopologicalSpace C']
+
+/-- The homeomorphism of gluings induced by an isomorphism of gluing diagrams. -/
+def diagramHomeomorph (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a)) :
+    Glue e j ≃ₜ Glue e' j' where
+  toFun := Glue.lift (fun x => Glue.inl e' j' (bO x)) (fun y => Glue.inr e' j' (bC y))
+    (fun a => by rw [he, hj]; exact Glue.inl_eq_inr e' j' (bA a))
+  invFun := Glue.lift (fun x => Glue.inl e j (bO.symm x)) (fun y => Glue.inr e j (bC.symm y))
+    (fun a' => by
+      obtain ⟨a, rfl⟩ := bA.surjective a'
+      rw [← he, ← hj, Homeomorph.symm_apply_apply, Homeomorph.symm_apply_apply]
+      exact Glue.inl_eq_inr e j a)
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk z =>
+      rcases z with x | y
+      · exact congrArg (Glue.inl e j) (bO.symm_apply_apply x)
+      · exact congrArg (Glue.inr e j) (bC.symm_apply_apply y)
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk z =>
+      rcases z with x | y
+      · exact congrArg (Glue.inl e' j') (bO.apply_symm_apply x)
+      · exact congrArg (Glue.inr e' j') (bC.apply_symm_apply y)
+  continuous_toFun := Glue.continuous_lift _ _ _
+    ((Glue.continuous_inl e' j').comp bO.continuous) ((Glue.continuous_inr e' j').comp bC.continuous)
+  continuous_invFun := Glue.continuous_lift _ _ _
+    ((Glue.continuous_inl e j).comp bO.symm.continuous)
+    ((Glue.continuous_inr e j).comp bC.symm.continuous)
+
+theorem diagramHomeomorph_inl (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a)) (x : O) :
+    diagramHomeomorph e j e' j' bA bO bC he hj (Glue.inl e j x) = Glue.inl e' j' (bO x) := rfl
+
+theorem diagramHomeomorph_inr (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a)) (x : C) :
+    diagramHomeomorph e j e' j' bA bO bC he hj (Glue.inr e j x) = Glue.inr e' j' (bC x) := rfl
+
+theorem diagramHomeomorph_unique (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a))
+    (f : Glue e j → Glue e' j')
+    (hl : ∀ x, f (Glue.inl e j x) = Glue.inl e' j' (bO x))
+    (hr : ∀ x, f (Glue.inr e j x) = Glue.inr e' j' (bC x)) :
+    f = diagramHomeomorph e j e' j' bA bO bC he hj := by
+  funext z
+  induction z using Quot.ind with
+  | mk z =>
+    rcases z with x | y
+    · exact hl x
+    · exact hr y
+
+theorem diagramHomeomorph_identity (e : A → O) (j : A → C) :
+    diagramHomeomorph e j e j (Equiv.refl A) (Homeomorph.refl O) (Homeomorph.refl C)
+      (fun _ => rfl) (fun _ => rfl) = Homeomorph.refl (Glue e j) := by
+  ext z
+  induction z using Quot.ind with
+  | mk z => rcases z with x | y <;> rfl
+
+theorem diagramHomeomorph_composition
+    {A'' O'' C'' : Type*} [TopologicalSpace O''] [TopologicalSpace C'']
+    (e : A → O) (j : A → C) (e' : A' → O') (j' : A' → C') (e'' : A'' → O'') (j'' : A'' → C'')
+    (bA : A ≃ A') (bO : O ≃ₜ O') (bC : C ≃ₜ C')
+    (cA : A' ≃ A'') (cO : O' ≃ₜ O'') (cC : C' ≃ₜ C'')
+    (he : ∀ a, bO (e a) = e' (bA a)) (hj : ∀ a, bC (j a) = j' (bA a))
+    (he' : ∀ a, cO (e' a) = e'' (cA a)) (hj' : ∀ a, cC (j' a) = j'' (cA a))
+    (he'' : ∀ a, cO (bO (e a)) = e'' (cA (bA a)))
+    (hj'' : ∀ a, cC (bC (j a)) = j'' (cA (bA a))) :
+    (diagramHomeomorph e j e' j' bA bO bC he hj).trans
+      (diagramHomeomorph e' j' e'' j'' cA cO cC he' hj') =
+    diagramHomeomorph e j e'' j'' (bA.trans cA) (bO.trans cO) (bC.trans cC) he'' hj'' := by
+  ext z
+  induction z using Quot.ind with
+  | mk z => rcases z with x | y <;> rfl
+
+end
+end Glue

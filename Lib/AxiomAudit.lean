@@ -15088,3 +15088,18 @@ is an evidence command rather than library content.
 #print axioms OrbitComparison.relationHomeomorph_unique
 #check @OrbitComparison.relationHomeomorph_smooth
 #print axioms OrbitComparison.relationHomeomorph_smooth
+
+/-! ## `Lib.Topology.Gluing.DiagramComparison` (Noether complement B14) -/
+
+#check @Glue.diagramHomeomorph
+#print axioms Glue.diagramHomeomorph
+#check @Glue.diagramHomeomorph_inl
+#print axioms Glue.diagramHomeomorph_inl
+#check @Glue.diagramHomeomorph_inr
+#print axioms Glue.diagramHomeomorph_inr
+#check @Glue.diagramHomeomorph_unique
+#print axioms Glue.diagramHomeomorph_unique
+#check @Glue.diagramHomeomorph_identity
+#print axioms Glue.diagramHomeomorph_identity
+#check @Glue.diagramHomeomorph_composition
+#print axioms Glue.diagramHomeomorph_composition
