@@ -6804,3 +6804,22 @@ obstacle has been established, so no Stage-5 or Stage-1–3 return is asserted.
 No new registered hypothesis. No N18 destination module or audit registration has
 been added. The packet has 30 of 51 completed boundaries; 21 remain in the order
 recorded in `PROGRESS.md`.
+
+
+### N51 library registration correction
+
+The first comprehensive build found the newly added `Lib.Topology.GermSpace` import
+below the root module docstring in `Lib.lean`, where Lean no longer accepts imports.
+The import is now appended to the existing import block, before that docstring.
+Relative to the resumed base, `Lib.lean` has only the single required import addition;
+all pre-existing lines retain their order. This is an implementation correction, not
+a change to the frozen N51 interface or a return.
+
+```text
+lake.sh build Lib
+Build completed successfully (9617 jobs).
+git diff --check: exit 0
+```
+
+The comprehensive build, chain, and audits are rerun after this correction. N18's
+checked prefix is preserved in commit `8ec9daeb` and remains an unfinished boundary.

@@ -81,7 +81,7 @@ Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD m
 All five amended landed-boundary reconciliations are complete.
 Restricted N11 is complete, including sphere torsor existence and exact polynomial freedom.
 N18 is in progress. Its record and source P023–P024 have been read.
-`N18-PREFIX.md` preserves four exact definitions and 27 checked private declarations
+`N18-PREFIX.md` (commit `8ec9daeb`) preserves four exact definitions and 27 checked private declarations
 for the affine action, holomorphic coefficients, cocycle laws, and cusp invariance.
 The local-frame construction, line/torsor records and section equivalences remain.
 All 31 prefix axiom sets are permitted. No production N18 module exists yet.
@@ -96,6 +96,13 @@ N38, N40, N41, N44, N45, N46, N47, N48.
 
 No current return. The previous N11 return is superseded by the restricted
 2026-10-26 frozen amendment. No new registered hypothesis.
+
+## Current verification
+
+The N51 root import was moved before the `Lib.lean` module docstring.
+Focused root build: `Build completed successfully (9617 jobs).`
+Comprehensive standard, chain and audit checks are running; results will be appended
+to the receipt. Both current `scalarLift` closures are 0 (72,282 constants).
 
 ## Historical final checks — fourth seat
 
