@@ -36,13 +36,7 @@ def norm (R : Aut K) (m : ℕ) : K →+ K :=
 
 theorem norm_apply (A : Aut K) (m : ℕ) (k : K) :
     norm A m k = ∑ j ∈ Finset.range m, (A ^ j) k := by
-  simp only [norm, CyclicIntegralAlgebra.powerNorm, LinearMap.toAddMonoidHom_coe,
-    LinearMap.sum_apply]
-  have h (j : ℕ) : (A.toLinearMap ^ j) k = (A ^ j) k := by
-    induction j with
-    | zero => rfl
-    | succ j ih => rw [pow_succ', pow_succ', Module.End.mul_apply, ih]; rfl
-  exact Finset.sum_congr rfl fun j _ => h j
+  simp [norm, CyclicIntegralAlgebra.powerNorm, CyclicIntegralAlgebra.pow_toLinearMap]
 
 theorem triangular_pow (R : Aut K) (eta : K) (m : ℕ) (x : K × ℤ) :
     (triangular R eta ^ m) x = ((R ^ m) x.1 + x.2 • norm R m eta,x.2) := by
@@ -154,12 +148,8 @@ theorem finite_presentation_criterion (m : Fin 2 → ℕ)
 
 theorem norm_gauge (R : Aut K) (eta t : K) (m : ℕ) (hm : R ^ m = 1) :
     norm R m (eta + (R t - t)) = norm R m eta := by
-  rw [map_add, add_eq_left, norm_apply]
-  have : ∀ j, (R ^ j) (R t - t) = (R ^ (j + 1)) t - (R ^ j) t := fun j => by
-    rw [map_sub, pow_succ, LinearEquiv.mul_apply]
-  simp only [this]
-  rw [Finset.sum_range_sub (fun j => (R ^ j) t), hm]
-  simp
+  rw [map_add, add_eq_left]
+  exact CyclicIntegralAlgebra.powerNorm_sub_eq_zero R m hm t
 
 theorem finite_coordinate_criterion {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
     (R : Aut K) (eta : K) (m : ℕ) :

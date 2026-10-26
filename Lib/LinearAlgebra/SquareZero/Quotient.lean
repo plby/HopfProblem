@@ -321,13 +321,10 @@ theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     rw [AddSubgroup.saturated_iff_zsmul]
     exact ⟨fun h n hn x hx => (h n x hx).resolve_left hn,
       fun h n x hx => (eq_or_ne n 0).imp_right fun hn => h n hn x hx⟩
+  have hsatker : ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ LinearMap.ker D → x ∈ LinearMap.ker D := by
+    have : IsAddTorsionFree K := Module.isTorsionFree_int_iff_isAddTorsionFree.1 inferInstance
+    exact (hsatIff _).1 (AddSubmonoid.ker_saturated D.toAddMonoidHom)
   simp only [hsatIff]
-  have htf : ∀ (n : ℤ) (x : K), n ≠ 0 → n • x = 0 → x = 0 := fun n x hn h =>
-    ((Module.isTorsionFree_iff_smul_eq_zero.1 inferInstance) n x h).resolve_left hn
-  have hsatker : ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ LinearMap.ker D → x ∈ LinearMap.ker D :=
-      fun n hn x hx => by
-    rw [LinearMap.mem_ker, map_zsmul] at hx
-    exact htf n _ hn hx
   have hle := (squareZero_exact D hD).1
   have hrn : Module.finrank ℤ (LinearMap.range D) + Module.finrank ℤ (LinearMap.ker D) =
       Module.finrank ℤ K := by

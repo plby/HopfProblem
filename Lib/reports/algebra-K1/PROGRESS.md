@@ -91,7 +91,7 @@ head `0762cabc`. One commit per item, in order. Scratch:
 - [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line). — `60c7d506`.
 - [done] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module. — `aa630aea`.
 - [done] 3. M1 (receipt half) — `deck_torsion_free` attributed to N25; +8 of the `native_squareZero_character_exact` closure explained; ledger N24/§6 note. — `f2a51b64`.
-- [done] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep).
-- [pending] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try).
+- [done] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep). — `31de7ad7`.
+- [done] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try).
 - [pending] 6. L5 — private `cast_cyclicGenerator` by `subst` replacing the `cast_heq` detour (only if green first try).
 - [pending] 7. Receipt "Review fixes 2026-10-26 (amendment packet)" section; final gate.
