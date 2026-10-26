@@ -118,7 +118,7 @@ theorem triangleCornerCoordinate_center (p : UpperHalfPlane) (u : ℂ) :
   simp [triangleCornerCoordinate]
 
 /-- The centered coordinate takes values in the unit disc. -/
-theorem triangleCornerCoordinate_norm_lt (p z : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1) :
+private theorem triangleCornerCoordinate_norm_lt (p z : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1) :
     ‖triangleCornerCoordinate p u z‖ < 1 := by
   rw [triangleCornerCoordinate,norm_div,norm_mul,hu,one_mul,
     div_lt_one (norm_pos_iff.mpr (triangleCornerCoordinate_denominator_ne p z))]
@@ -206,7 +206,7 @@ theorem triangleCoordinate_discInverse (p : UpperHalfPlane) {w : ℂ} (hw : ‖w
   <;> ring
 
 /-- The centered fractional-linear map identifies the upper half-plane with the open unit disc. -/
-def triangleDiscHomeomorph (p : UpperHalfPlane) : UpperHalfPlane ≃ₜ {w : ℂ // ‖w‖ < 1} where
+private def triangleDiscHomeomorph (p : UpperHalfPlane) : UpperHalfPlane ≃ₜ {w : ℂ // ‖w‖ < 1} where
   toFun z := ⟨triangleCornerCoordinate p 1 z,triangleCornerCoordinate_norm_lt p z (by simp)⟩
   invFun w := ⟨triangleDiscInverse p w.val,triangleDiscInverse_im_pos p w.property⟩
   left_inv z := UpperHalfPlane.coe_injective (triangleDiscInverse_coordinate p z)
@@ -223,7 +223,7 @@ def triangleDiscHomeomorph (p : UpperHalfPlane) : UpperHalfPlane ≃ₜ {w : ℂ
         exact lt_irrefl _ hn)
 
 /-- The chamber is connected because it is the interior of the specified closed disc. -/
-theorem triangle_chamber_connected : IsConnected (T.chamber : Set UpperHalfPlane) := by
+private theorem triangle_chamber_connected : IsConnected (T.chamber : Set UpperHalfPlane) := by
   let S : Set (Metric.closedBall (0 : ℂ) 1) := {w | ‖w.val‖ < 1}
   have hSimage : (Subtype.val : Metric.closedBall (0 : ℂ) 1 → ℂ) '' S = Metric.ball 0 1 := by
     ext w
@@ -255,7 +255,7 @@ theorem triangle_chamber_connected : IsConnected (T.chamber : Set UpperHalfPlane
   exact ⟨T.nonempty,OnePoint.isOpenEmbedding_coe.isInducing.isPreconnected_image.mp himage⟩
 
 /-- A reflection fixing the center becomes a conjugate-linear unit map in its disc coordinate. -/
-theorem triangle_reflection_coordinate (i : Fin 3) (p : UpperHalfPlane)
+private theorem triangle_reflection_coordinate (i : Fin 3) (p : UpperHalfPlane)
     (hp : T.reflection i p = p) :
     ∃ v : ℂ, ‖v‖ = 1 ∧ ∀ z : UpperHalfPlane,
       triangleCornerCoordinate p 1 (T.reflection i z) = v * conj (triangleCornerCoordinate p 1 z) := by
@@ -323,7 +323,7 @@ theorem triangleCornerCoordinate_factor (p z : UpperHalfPlane) (u : ℂ) :
   simp only [triangleCornerCoordinate,one_mul,mul_div_assoc]
 
 /-- A unit conjugate-linear reflection is conjugated to complex conjugation by a rotation. -/
-theorem triangle_reflection_real_coordinate (i : Fin 3) (p : UpperHalfPlane)
+private theorem triangle_reflection_real_coordinate (i : Fin 3) (p : UpperHalfPlane)
     (hp : T.reflection i p = p) :
     ∃ u : ℂ, ‖u‖ = 1 ∧ ∀ z : UpperHalfPlane,
       triangleCornerCoordinate p u (T.reflection i z) = conj (triangleCornerCoordinate p u z) := by
@@ -447,7 +447,7 @@ theorem triangle_vertex_properties :
     exact h
 
 /-- Each finite vertex misses its nonincident reflection locus. -/
-theorem triangle_vertex_nonincident :
+private theorem triangle_vertex_nonincident :
     T.reflection 2 T.p₁ ≠ T.p₁ ∧ T.reflection 0 T.p₂ ≠ T.p₂ := by
   have hp := triangle_vertex_properties T
   exact ⟨fun h => T.no_third_finite_vertex ⟨T.p₁,hp.1.1,hp.1.2.1,h⟩,
@@ -491,13 +491,13 @@ theorem triangle_chamber_contains_connected (S : Set UpperHalfPlane)
   exact hwall z hz i hi
 
 /-- Successive rotations multiply the centered coordinate. -/
-theorem triangleCornerCoordinate_mul (p z : UpperHalfPlane) (u v : ℂ) :
+private theorem triangleCornerCoordinate_mul (p z : UpperHalfPlane) (u v : ℂ) :
     triangleCornerCoordinate p (v*u) z = v * triangleCornerCoordinate p u z := by
   unfold triangleCornerCoordinate
   ring
 
 /-- Distinct unit conjugate-linear reflections determine a unit direction in the upper half-plane. -/
-theorem triangle_unit_reflection_direction {q : ℂ} (hq : ‖q‖ = 1) (hq1 : q ≠ 1) :
+private theorem triangle_unit_reflection_direction {q : ℂ} (hq : ‖q‖ = 1) (hq1 : q ≠ 1) :
     ∃ v : ℂ, ‖v‖ = 1 ∧ 0 < v.im ∧ v^2 = q := by
   obtain ⟨v,hv⟩ := IsAlgClosed.exists_pow_nat_eq q (by decide : 0 < 2)
   have hvn : ‖v‖ = 1 := by
@@ -515,7 +515,7 @@ theorem triangle_unit_reflection_direction {q : ℂ} (hq : ‖q‖ = 1) (hq1 : q
   · exact ⟨v,hvn,h,hv⟩
 
 /-- The second reflection becomes conjugation after rotating its unit fixed direction to the real axis. -/
-theorem triangle_reflection_direction_coordinate (i : Fin 3) (p : UpperHalfPlane)
+private theorem triangle_reflection_direction_coordinate (i : Fin 3) (p : UpperHalfPlane)
     {u v : ℂ} (hv : ‖v‖ = 1)
     (hi : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (T.reflection i z) =
       v^2 * conj (triangleCornerCoordinate p u z)) :
@@ -526,7 +526,7 @@ theorem triangle_reflection_direction_coordinate (i : Fin 3) (p : UpperHalfPlane
   linear_combination (v * conj (triangleCornerCoordinate p u z)) * triangle_unit_mul_conj hv
 
 /-- The two incident reflection directions have nonzero angle, and the chamber chooses one side. -/
-theorem triangle_incident_directions (i j : Fin 3) (p : UpperHalfPlane)
+private theorem triangle_incident_directions (i j : Fin 3) (p : UpperHalfPlane)
     (hi : T.reflection i p = p) (hj : T.reflection j p = p)
     (g : G) (hg : ∀ z : UpperHalfPlane, g • z = T.reflection i (T.reflection j z))
     (horder : 2 ≤ orderOf g) :
@@ -565,7 +565,7 @@ theorem triangle_incident_directions (i j : Fin 3) (p : UpperHalfPlane)
     hcontinuous.continuousOn hn).symm
 
 /-- The incident directions may be ordered so that the chamber lies in their positive wedge. -/
-theorem triangle_incident_wedge (i j : Fin 3) (p : UpperHalfPlane)
+private theorem triangle_incident_wedge (i j : Fin 3) (p : UpperHalfPlane)
     (hi : T.reflection i p = p) (hj : T.reflection j p = p)
     (g : G) (hg : ∀ z : UpperHalfPlane, g • z = T.reflection i (T.reflection j z))
     (horder : 2 ≤ orderOf g) :
@@ -597,7 +597,7 @@ theorem triangle_incident_wedge (i j : Fin 3) (p : UpperHalfPlane)
       exact neg_neg_of_pos (hC z hz)
 
 /-- Rotation by a unit complex number is a homeomorphism of the open unit disc. -/
-def triangleDiscRotation (u : ℂ) (hu : ‖u‖ = 1) :
+private def triangleDiscRotation (u : ℂ) (hu : ‖u‖ = 1) :
     {w : ℂ // ‖w‖ < 1} ≃ₜ {w : ℂ // ‖w‖ < 1} where
   toFun w := ⟨u*w.val,by simpa only [norm_mul,hu,one_mul] using w.property⟩
   invFun w := ⟨conj u*w.val,by simpa only [norm_mul,Complex.norm_conj,hu,one_mul] using w.property⟩
@@ -613,17 +613,17 @@ def triangleDiscRotation (u : ℂ) (hu : ‖u‖ = 1) :
   continuous_invFun := (continuous_const.mul continuous_subtype_val).subtype_mk _
 
 /-- A centered coordinate with unit rotation is a homeomorphism onto the open unit disc. -/
-def triangleRotatedDiscHomeomorph (p : UpperHalfPlane) (u : ℂ) (hu : ‖u‖ = 1) :
+private def triangleRotatedDiscHomeomorph (p : UpperHalfPlane) (u : ℂ) (hu : ‖u‖ = 1) :
     UpperHalfPlane ≃ₜ {w : ℂ // ‖w‖ < 1} :=
   (triangleDiscHomeomorph p).trans (triangleDiscRotation u hu)
 
 /-- The rotated disc homeomorphism has the displayed fractional-linear coordinate. -/
-theorem triangleRotatedDiscHomeomorph_apply (p z : UpperHalfPlane) (u : ℂ) (hu : ‖u‖ = 1) :
+private theorem triangleRotatedDiscHomeomorph_apply (p z : UpperHalfPlane) (u : ℂ) (hu : ‖u‖ = 1) :
     ((triangleRotatedDiscHomeomorph p u hu z).val : ℂ) = triangleCornerCoordinate p u z := by
   exact (triangleCornerCoordinate_factor p z u).symm
 
 /-- The intersection of a disc with two open linear half-planes is convex. -/
-theorem triangle_wedge_convex (v : ℂ) (ε : ℝ) :
+private theorem triangle_wedge_convex (v : ℂ) (ε : ℝ) :
     Convex ℝ {w : ℂ | ‖w‖ < ε ∧ 0 < w.im ∧ (conj v * w).im < 0} := by
   have h₁ : IsLinearMap ℝ (fun w : ℂ => w.im) := Complex.imLm.isLinear
   have h₂ : IsLinearMap ℝ (fun w : ℂ => (conj v * w).im) := by
@@ -672,7 +672,7 @@ theorem triangle_wedge_preconnected (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖
   exact fun w hw => lt_trans hw.1 hε
 
 /-- A chamber occupies the whole local wedge cut by its two incident reflections. -/
-theorem triangle_chamber_local_wedge (p : UpperHalfPlane) (a b o : Fin 3)
+private theorem triangle_chamber_local_wedge (p : UpperHalfPlane) (a b o : Fin 3)
     (hall : ∀ i : Fin 3, i = a ∨ i = b ∨ i = o)
     (hp : p ∈ closure (T.chamber : Set UpperHalfPlane))
     (ho : T.reflection o p ≠ p) {u v : ℂ} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1)
@@ -717,7 +717,7 @@ theorem triangle_chamber_local_wedge (p : UpperHalfPlane) (a b o : Fin 3)
   exact ⟨fun hc => hC z hc,fun hw => hsubset ⟨hz,hw⟩⟩
 
 /-- The closed wedge inside an open disc is approached by points of its open wedge. -/
-theorem triangle_closed_wedge_mem_closure {v w : ℂ} {ε : ℝ} (hvi : 0 < v.im)
+private theorem triangle_closed_wedge_mem_closure {v w : ℂ} {ε : ℝ} (hvi : 0 < v.im)
     (hw : ‖w‖ < ε) (hw₁ : 0 ≤ w.im) (hw₂ : (conj v * w).im ≤ 0) :
     w ∈ closure {q : ℂ | ‖q‖ < ε ∧ 0 < q.im ∧ (conj v * q).im < 0} := by
   let f : ℝ → ℂ := fun t => w + (t : ℂ) * (1+v)
@@ -742,7 +742,7 @@ theorem triangle_closed_wedge_mem_closure {v w : ℂ} {ε : ℝ} (hvi : 0 < v.im
     nlinarith [mul_pos ht hvi]
 
 /-- The chamber closure occupies the corresponding closed wedge inside the same small disc. -/
-theorem triangle_chamber_local_wedge_closure (p : UpperHalfPlane) {u v : ℂ}
+private theorem triangle_chamber_local_wedge_closure (p : UpperHalfPlane) {u v : ℂ}
     (hu : ‖u‖ = 1) (hvi : 0 < v.im) {ε : ℝ}
     (hC : ∀ z ∈ T.chamber, 0 < (triangleCornerCoordinate p u z).im ∧
       (conj v * triangleCornerCoordinate p u z).im < 0)
@@ -782,7 +782,7 @@ theorem triangle_polar_im (t θ : ℝ) :
   simp [Complex.mul_im,Complex.exp_im]
 
 /-- Rotating a polar coordinate subtracts the angle of the rotation from its argument. -/
-theorem triangle_polar_rotated_im (t θ α : ℝ) :
+private theorem triangle_polar_rotated_im (t θ α : ℝ) :
     (Complex.exp (-Complex.I * α) * ((t : ℂ) * Complex.exp (Complex.I * θ))).im =
       t * Real.sin (θ-α) := by
   have he : Complex.exp (-Complex.I * α) * ((t : ℂ) * Complex.exp (Complex.I * θ)) =
@@ -794,7 +794,7 @@ theorem triangle_polar_rotated_im (t θ α : ℝ) :
   rw [he,triangle_polar_im]
 
 /-- A strict wedge of angle between zero and pi has the usual polar description. -/
-theorem triangle_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi) (w : ℂ) :
+private theorem triangle_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi) (w : ℂ) :
     (0 < w.im ∧ (Complex.exp (-Complex.I * α) * w).im < 0) ↔
       ∃ t θ : ℝ, 0 < t ∧ 0 < θ ∧ θ < α ∧
         w = (t : ℂ) * Complex.exp (Complex.I * θ) := by
@@ -824,7 +824,7 @@ theorem triangle_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi) (w
       mul_neg_of_pos_of_neg ht (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith) (by linarith))⟩
 
 /-- A closed wedge of angle between zero and pi has the corresponding nonnegative polar description. -/
-theorem triangle_closed_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi) (w : ℂ) :
+private theorem triangle_closed_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi) (w : ℂ) :
     (0 ≤ w.im ∧ (Complex.exp (-Complex.I * α) * w).im ≤ 0) ↔
       ∃ t θ : ℝ, 0 ≤ t ∧ 0 ≤ θ ∧ θ ≤ α ∧
         w = (t : ℂ) * Complex.exp (Complex.I * θ) := by
@@ -853,7 +853,7 @@ theorem triangle_closed_wedge_polar {α : ℝ} (hα : 0 < α) (hαπ : α < Real
         (Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith) (by linarith))⟩
 
 /-- The principal argument of an upper unit direction lies strictly between zero and pi. -/
-theorem triangle_direction_argument {v : ℂ} (hv : ‖v‖ = 1) (hvi : 0 < v.im) :
+private theorem triangle_direction_argument {v : ℂ} (hv : ‖v‖ = 1) (hvi : 0 < v.im) :
     0 < v.arg ∧ v.arg < Real.pi ∧ v = Complex.exp (Complex.I * v.arg) := by
   have harg : 0 < v.arg := by
     have hle := Complex.arg_nonneg_iff.mpr hvi.le
@@ -869,14 +869,14 @@ theorem triangle_polar_norm {t : ℝ} (ht : 0 ≤ t) (θ : ℝ) :
   simp [norm_mul,Complex.norm_exp,ht]
 
 /-- Complex conjugation reverses the argument of a polar unit. -/
-theorem triangle_exp_conj (α : ℝ) :
+private theorem triangle_exp_conj (α : ℝ) :
     conj (Complex.exp (Complex.I * α)) = Complex.exp (-Complex.I * α) := by
   rw [← Complex.exp_conj]
   congr 1
   simp
 
 /-- An angular displacement is represented by its principal real value without changing its norm. -/
-theorem triangle_angle_norm (θ : Real.Angle) : ‖θ‖ = |θ.toReal| := by
+private theorem triangle_angle_norm (θ : Real.Angle) : ‖θ‖ = |θ.toReal| := by
   have h := (AddCircle.norm_coe_eq_abs_iff (p := 2*Real.pi) Real.two_pi_pos.ne').mpr
     (by simpa only [abs_of_pos Real.two_pi_pos,mul_div_cancel_left₀ _ (by norm_num : (2 : ℝ) ≠ 0)]
       using Real.Angle.abs_toReal_le_pi θ)
@@ -885,7 +885,7 @@ theorem triangle_angle_norm (θ : Real.Angle) : ‖θ‖ = |θ.toReal| := by
   exact h
 
 /-- Points of a small angular ball have real displacements within its radius. -/
-theorem triangle_angle_ball {θ c : Real.Angle} {r : ℝ} (h : θ ∈ Metric.ball c r) :
+private theorem triangle_angle_ball {θ c : Real.Angle} {r : ℝ} (h : θ ∈ Metric.ball c r) :
     ∃ t : ℝ, |t| < r ∧ θ = c + (t : Real.Angle) := by
   refine ⟨(θ-c).toReal,?_,?_⟩
   · simpa only [Metric.mem_ball,dist_eq_norm,triangle_angle_norm] using h
@@ -893,7 +893,7 @@ theorem triangle_angle_ball {θ c : Real.Angle} {r : ℝ} (h : θ ∈ Metric.bal
     abel
 
 /-- Pairwise disjoint open arcs have total length at most the circumference. -/
-theorem triangle_disjoint_arcs_length {ι : Type*} [Fintype ι] (c : ι → AddCircle (2*Real.pi))
+private theorem triangle_disjoint_arcs_length {ι : Type*} [Fintype ι] (c : ι → AddCircle (2*Real.pi))
     {α : ℝ} (hα : 0 < α) (hαπ : α < Real.pi)
     (hd : Pairwise fun i j => Disjoint (Metric.ball (c i) (α/2)) (Metric.ball (c j) (α/2))) :
     (Fintype.card ι : ℝ) * α ≤ 2 * Real.pi := by
@@ -921,7 +921,7 @@ theorem triangleOrbit_smul (g : G) (z : UpperHalfPlane) :
   exact ⟨g,rfl⟩
 
 /-- Inverting a centered rotation inverts its complex coefficient. -/
-theorem triangle_rotation_inverse (p : UpperHalfPlane) (u : ℂ) {q : ℂ} (hq : q ≠ 0) (g : G)
+private theorem triangle_rotation_inverse (p : UpperHalfPlane) (u : ℂ) {q : ℂ} (hq : q ≠ 0) (g : G)
     (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
       q * triangleCornerCoordinate p u z) (z : UpperHalfPlane) :
     triangleCornerCoordinate p u (g⁻¹ • z) = q⁻¹ * triangleCornerCoordinate p u z := by
@@ -930,7 +930,7 @@ theorem triangle_rotation_inverse (p : UpperHalfPlane) (u : ℂ) {q : ℂ} (hq :
   rw [h,← mul_assoc,inv_mul_cancel₀ hq,one_mul]
 
 /-- Two distinct rotational images of the open chamber are disjoint. -/
-theorem triangle_rotation_nonoverlap (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u‖ = 1)
+private theorem triangle_rotation_nonoverlap (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u‖ = 1)
     (g : G) (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
       q * triangleCornerCoordinate p u z) (hp : p ∉ T.chamber)
     {a b : ℕ} (ha : a < orderOf q) (hb : b < orderOf q)
@@ -953,7 +953,7 @@ theorem triangle_rotation_nonoverlap (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u
   exact ⟨pow_injOn_Iio_orderOf ha hb (mul_right_cancel₀ hz0 he),rfl⟩
 
 /-- A rotational chamber image cannot meet an image of its reflected chamber. -/
-theorem triangle_rotation_reflection_nonoverlap (p : UpperHalfPlane) {u q s : ℂ}
+private theorem triangle_rotation_reflection_nonoverlap (p : UpperHalfPlane) {u q s : ℂ}
     (hu : ‖u‖ = 1) (g : G)
     (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
       q * triangleCornerCoordinate p u z)
@@ -974,7 +974,7 @@ theorem triangle_rotation_reflection_nonoverlap (p : UpperHalfPlane) {u q s : �
   exact hf.2 hz
 
 /-- Two distinct reflected rotational images of the open chamber are disjoint. -/
-theorem triangle_reflected_rotation_nonoverlap (p : UpperHalfPlane) {u q s : ℂ}
+private theorem triangle_reflected_rotation_nonoverlap (p : UpperHalfPlane) {u q s : ℂ}
     (hu : ‖u‖ = 1) (hq : ‖q‖ = 1) (hs : ‖s‖ = 1) (g : G)
     (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
       q * triangleCornerCoordinate p u z) (hp : p ∉ T.chamber)
@@ -1001,20 +1001,20 @@ theorem triangle_reflected_rotation_nonoverlap (p : UpperHalfPlane) {u q s : ℂ
     (by simpa only [hqorder] using ha) (by simpa only [hqorder] using hb) hz hw he''
 
 /-- Multiplying an angle by a natural number raises its unit complex value to that power. -/
-theorem angle_toCircle_nsmul (n : ℕ) (θ : Real.Angle) :
+private theorem angle_toCircle_nsmul (n : ℕ) (θ : Real.Angle) :
     ((n • θ).toCircle : ℂ) = (θ.toCircle : ℂ) ^ n := by
   induction n with
   | zero => simp
   | succ n ih => rw [succ_nsmul,Real.Angle.toCircle_add,Circle.coe_mul,ih,pow_succ]
 
 /-- The principal argument recovers a unit complex number. -/
-theorem angle_toCircle_arg {q : ℂ} (hq : ‖q‖ = 1) :
+private theorem angle_toCircle_arg {q : ℂ} (hq : ‖q‖ = 1) :
     ((q.arg : Real.Angle).toCircle : ℂ) = q := by
   rw [Real.Angle.toCircle_coe,Circle.coe_exp]
   simpa only [hq,Complex.ofReal_one,one_mul] using Complex.norm_mul_exp_arg_mul_I q
 
 /-- An open arc centered halfway through an angular interval has that interval as real parameters. -/
-theorem triangle_arc_polar {α : ℝ} {θ c : Real.Angle}
+private theorem triangle_arc_polar {α : ℝ} {θ c : Real.Angle}
     (h : θ ∈ Metric.ball (c + (α/2 : ℝ)) (α/2)) :
     ∃ φ : ℝ, 0 < φ ∧ φ < α ∧
       (θ.toCircle : ℂ) = (c.toCircle : ℂ) * Complex.exp (Complex.I * φ) := by
@@ -1028,7 +1028,7 @@ theorem triangle_arc_polar {α : ℝ} {θ c : Real.Angle}
   ring
 
 /-- A reflected open arc has decreasing real angular parameters. -/
-theorem triangle_reflected_arc_polar {α : ℝ} {θ c : Real.Angle}
+private theorem triangle_reflected_arc_polar {α : ℝ} {θ c : Real.Angle}
     (h : θ ∈ Metric.ball (c - (α/2 : ℝ)) (α/2)) :
     ∃ φ : ℝ, 0 < φ ∧ φ < α ∧
       (θ.toCircle : ℂ) = (c.toCircle : ℂ) * conj (Complex.exp (Complex.I * φ)) := by
@@ -1043,7 +1043,7 @@ theorem triangle_reflected_arc_polar {α : ℝ} {θ c : Real.Angle}
   ring
 
 /-- Every sufficiently small polar point in a chamber's local sector is represented by a chamber point. -/
-theorem triangle_sector_radial_point (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
+private theorem triangle_sector_radial_point (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
     {α ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
       (z ∈ T.chamber ↔ ∃ t θ : ℝ, 0 < t ∧ t < ε ∧ 0 < θ ∧ θ < α ∧
@@ -1066,11 +1066,11 @@ theorem triangle_sector_radial_point (p : UpperHalfPlane) {u : ℂ} (hu : ‖u�
   exact ⟨ε/2,φ,ht,by linarith,hφ,hφα,hz⟩
 
 /-- The centers of the rotational and reflected angular images of a sector. -/
-def triangleDihedralArcCenter (q s : ℂ) (α : ℝ) (j : ℕ) (b : Bool) : Real.Angle :=
+private def triangleDihedralArcCenter (q s : ℂ) (α : ℝ) (j : ℕ) (b : Bool) : Real.Angle :=
   j • (q.arg : Real.Angle) + if b then (s.arg : Real.Angle) - (α/2 : ℝ) else (α/2 : ℝ)
 
 /-- A point of a dihedral arc is the coordinate of the corresponding chamber image at a fixed radius. -/
-theorem triangle_arc_chamber_lift (p : UpperHalfPlane) {u q s : ℂ}
+private theorem triangle_arc_chamber_lift (p : UpperHalfPlane) {u q s : ℂ}
     (hu : ‖u‖ = 1) (hq : ‖q‖ = 1) (hs : ‖s‖ = 1)
     {α ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1)
     (hsector : ∀ z : UpperHalfPlane, ‖triangleCornerCoordinate p u z‖ < ε →
@@ -1101,7 +1101,7 @@ theorem triangle_arc_chamber_lift (p : UpperHalfPlane) {u q s : ℂ}
     ring
 
 /-- Dihedral non-overlap bounds a local chamber angle by half the angular period divided by the order. -/
-theorem triangle_sector_angle_upper_bound (p : UpperHalfPlane) {u q s : ℂ}
+private theorem triangle_sector_angle_upper_bound (p : UpperHalfPlane) {u q s : ℂ}
     (hu : ‖u‖ = 1) (hq : ‖q‖ = 1) (hs : ‖s‖ = 1) (g : G)
     (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
       q * triangleCornerCoordinate p u z)
@@ -1141,7 +1141,7 @@ theorem triangle_sector_angle_upper_bound (p : UpperHalfPlane) {u q s : ℂ}
   nlinarith
 
 /-- Finite rotation order gives the lower bound for a positive corner angle. -/
-theorem triangle_angle_order_lower {α : ℝ} (hα : 0 < α) {k : ℕ} (hk : 0 < k)
+private theorem triangle_angle_order_lower {α : ℝ} (hα : 0 < α) {k : ℕ} (hk : 0 < k)
     (hp : (Complex.exp (Complex.I * α)^2)^k = 1) : Real.pi ≤ (k : ℝ)*α := by
   have he : Complex.exp (((2*k : ℕ) : ℂ) * (Complex.I * α)) = 1 := by
     rw [Complex.exp_nat_mul,pow_mul]
@@ -1160,7 +1160,7 @@ theorem triangle_angle_order_lower {α : ℝ} (hα : 0 < α) {k : ℕ} (hk : 0 <
   nlinarith [Real.pi_pos]
 
 /-- Inverting the product of two involutive reflections reverses their order. -/
-theorem triangle_reflection_product_inverse (i j : Fin 3) (g : G)
+private theorem triangle_reflection_product_inverse (i j : Fin 3) (g : G)
     (hg : ∀ z : UpperHalfPlane, g • z = T.reflection i (T.reflection j z))
     (z : UpperHalfPlane) : g⁻¹ • z = T.reflection j (T.reflection i z) := by
   apply (MulAction.injective g)
@@ -1168,7 +1168,7 @@ theorem triangle_reflection_product_inverse (i j : Fin 3) (g : G)
   rw [smul_inv_smul,hg,T.involution,T.involution]
 
 /-- Reflection non-overlap forces the primitive sector at a finite vertex. -/
-theorem triangle_corner_primitive_sector (i j o : Fin 3) (p : UpperHalfPlane) (k : ℕ)
+private theorem triangle_corner_primitive_sector (i j o : Fin 3) (p : UpperHalfPlane) (k : ℕ)
     (hall : ∀ l : Fin 3, l = i ∨ l = j ∨ l = o)
     (hp : p ∈ closure (T.chamber : Set UpperHalfPlane))
     (hi : T.reflection i p = p) (hj : T.reflection j p = p)

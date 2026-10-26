@@ -64,7 +64,7 @@ theorem lower_one_sub_ne_zero (z : LowerHalfPlane) : 1-z.val ≠ 0 := by
   linarith
 
 /-- The three rational maps have negative imaginary part in the lower half-plane. -/
-theorem lower_generator_im (z : LowerHalfPlane) :
+private theorem lower_generator_im (z : LowerHalfPlane) :
     ((z.val-1)/z.val).im < 0 ∧ (1/(1-z.val)).im < 0 ∧ (-1/z.val).im < 0 := by
   have hz : z.val.im < 0 := z.property
   have hn := Complex.normSq_pos.mpr (lower_ne_zero z)
@@ -130,7 +130,7 @@ instance modularMatrix_continuous : ContinuousConstSMul (Matrix.SpecialLinearGro
     exact continuous_const_smul _
 
 /-- The modular matrix action transported to the lower half-plane. -/
-def modularLowerMatrix : Matrix.SpecialLinearGroup (Fin 2) ℤ →* (LowerHalfPlane ≃ₜ LowerHalfPlane) where
+private def modularLowerMatrix : Matrix.SpecialLinearGroup (Fin 2) ℤ →* (LowerHalfPlane ≃ₜ LowerHalfPlane) where
   toFun g := (lowerToUpper.trans (Homeomorph.smul g)).trans lowerToUpper.symm
   map_one' := by ext z; simp
   map_mul' g h := by
@@ -140,11 +140,11 @@ def modularLowerMatrix : Matrix.SpecialLinearGroup (Fin 2) ℤ →* (LowerHalfPl
       lowerToUpper.symm (g • lowerToUpper (lowerToUpper.symm (h • lowerToUpper z)))
     rw [lowerToUpper.apply_symm_apply,mul_smul]
 
-theorem modularLowerMatrix_apply (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : LowerHalfPlane) :
+private theorem modularLowerMatrix_apply (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : LowerHalfPlane) :
     modularLowerMatrix g z = lowerToUpper.symm (g • lowerToUpper z) := rfl
 
 /-- The matrix `S` acts by the second lower generator. -/
-theorem modularLowerMatrix_S : modularLowerMatrix ModularGroup.S = lowerSecond := by
+private theorem modularLowerMatrix_S : modularLowerMatrix ModularGroup.S = lowerSecond := by
   apply Homeomorph.ext
   intro z
   apply Subtype.ext
@@ -153,7 +153,7 @@ theorem modularLowerMatrix_S : modularLowerMatrix ModularGroup.S = lowerSecond :
   simp only [neg_div,one_div,inv_neg,neg_neg]
 
 /-- The inverse translation followed by `S` acts by the first lower generator. -/
-theorem modularLowerMatrix_first : modularLowerMatrix (ModularGroup.T⁻¹*ModularGroup.S) = lowerFirst := by
+private theorem modularLowerMatrix_first : modularLowerMatrix (ModularGroup.T⁻¹*ModularGroup.S) = lowerFirst := by
   apply Homeomorph.ext
   intro z
   apply Subtype.ext
@@ -168,7 +168,7 @@ theorem modularLowerMatrix_first : modularLowerMatrix (ModularGroup.T⁻¹*Modul
   ring
 
 /-- The image of the translation matrix is a product of the two lower generators. -/
-theorem modularLowerMatrix_T : modularLowerMatrix ModularGroup.T = (lowerFirst*lowerSecond)⁻¹ := by
+private theorem modularLowerMatrix_T : modularLowerMatrix ModularGroup.T = (lowerFirst*lowerSecond)⁻¹ := by
   have hS : modularLowerMatrix (ModularGroup.S*ModularGroup.S) = 1 := by
     rw [map_mul,modularLowerMatrix_S]
     apply Homeomorph.ext
@@ -181,7 +181,7 @@ theorem modularLowerMatrix_T : modularLowerMatrix ModularGroup.T = (lowerFirst*l
   rw [h,map_inv,inv_inv]
 
 /-- Every modular matrix acts through the generated lower group. -/
-theorem modularLowerMatrix_mem (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
+private theorem modularLowerMatrix_mem (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     modularLowerMatrix g ∈ ModularLowerGroup := by
   have h : Subgroup.closure {ModularGroup.S,ModularGroup.T} ≤
       ModularLowerGroup.comap modularLowerMatrix := by
@@ -200,7 +200,7 @@ theorem modularLowerMatrix_mem (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
   exact h (by trivial)
 
 /-- The modular matrix image is the generated lower homeomorphism group. -/
-theorem modularLowerMatrix_range : modularLowerMatrix.range = ModularLowerGroup := by
+private theorem modularLowerMatrix_range : modularLowerMatrix.range = ModularLowerGroup := by
   apply le_antisymm
   · rintro _ ⟨g,rfl⟩
     exact modularLowerMatrix_mem g
@@ -211,16 +211,16 @@ theorem modularLowerMatrix_range : modularLowerMatrix.range = ModularLowerGroup 
     · exact ⟨ModularGroup.S,modularLowerMatrix_S.trans (Set.mem_singleton_iff.mp hg).symm⟩
 
 /-- The surjection from modular matrices to the generated lower group. -/
-def modularMatrixProjection : Matrix.SpecialLinearGroup (Fin 2) ℤ →* ModularLowerGroup :=
+private def modularMatrixProjection : Matrix.SpecialLinearGroup (Fin 2) ℤ →* ModularLowerGroup :=
   modularLowerMatrix.codRestrict _ modularLowerMatrix_mem
 
-theorem modularMatrixProjection_surjective : Function.Surjective modularMatrixProjection := by
+private theorem modularMatrixProjection_surjective : Function.Surjective modularMatrixProjection := by
   intro g
   have hg : g.val ∈ modularLowerMatrix.range := modularLowerMatrix_range.symm ▸ g.property
   obtain ⟨m,hm⟩ := hg
   exact ⟨m,Subtype.ext hm⟩
 
-theorem modularMatrixProjection_smul (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane) :
+private theorem modularMatrixProjection_smul (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane) :
     modularMatrixProjection g • z = g • z := by
   change lowerToUpper (lowerToUpper.symm (g • lowerToUpper (lowerToUpper.symm z))) = g • z
   rw [lowerToUpper.apply_symm_apply,lowerToUpper.apply_symm_apply]
@@ -270,7 +270,7 @@ instance modularLowerGroup_faithful : FaithfulSMul ModularLowerGroup UpperHalfPl
     exact hx
 
 /-- Every modular group element acts holomorphically. -/
-theorem modularLowerGroup_holomorphic (g : ModularLowerGroup) :
+private theorem modularLowerGroup_holomorphic (g : ModularLowerGroup) :
     Hol upperAtlas.charts upperAtlas.charts (fun z => g • z) := by
   obtain ⟨m,rfl⟩ := modularMatrixProjection_surjective g
   change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => modularMatrixProjection m • z)
@@ -280,7 +280,7 @@ theorem modularLowerGroup_holomorphic (g : ModularLowerGroup) :
   exact UpperHalfPlane.contMDiff_smul (by simp)
 
 /-- The reflection in the imaginary axis of the upper half-plane. -/
-def modularAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
+private def modularAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
   toFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
   invFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
   left_inv z := by apply UpperHalfPlane.ext; simp
@@ -290,15 +290,15 @@ def modularAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
   continuous_invFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
     (Complex.continuous_conj.comp UpperHalfPlane.continuous_coe).neg
 
-theorem modularAxisReflection_involution (z : UpperHalfPlane) :
+private theorem modularAxisReflection_involution (z : UpperHalfPlane) :
     modularAxisReflection (modularAxisReflection z) = z := modularAxisReflection.left_inv z
 
 /-- The geodesic side reflections of the modular triangle. -/
-def modularSideReflection : Fin 3 → UpperHalfPlane ≃ₜ UpperHalfPlane :=
+private def modularSideReflection : Fin 3 → UpperHalfPlane ≃ₜ UpperHalfPlane :=
   ![modularAxisReflection.trans (Homeomorph.smul ModularGroup.T⁻¹),
     modularAxisReflection.trans (Homeomorph.smul ModularGroup.S),modularAxisReflection]
 
-theorem modularSideReflection_coe (z : UpperHalfPlane) :
+private theorem modularSideReflection_coe (z : UpperHalfPlane) :
     (modularSideReflection 0 z : ℂ) = -1-conj (z:ℂ) ∧
     (modularSideReflection 1 z : ℂ) = 1/conj (z:ℂ) ∧
     (modularSideReflection 2 z : ℂ) = -conj (z:ℂ) := by
@@ -315,7 +315,7 @@ theorem modularSideReflection_coe (z : UpperHalfPlane) :
     change (-(-conj (z:ℂ)))⁻¹ = 1/conj (z:ℂ)
     simp
 
-theorem modularSideReflection_involution (i : Fin 3) (z : UpperHalfPlane) :
+private theorem modularSideReflection_involution (i : Fin 3) (z : UpperHalfPlane) :
     modularSideReflection i (modularSideReflection i z) = z := by
   fin_cases i
   · apply UpperHalfPlane.ext
@@ -328,7 +328,7 @@ theorem modularSideReflection_involution (i : Fin 3) (z : UpperHalfPlane) :
     simp
   · exact modularAxisReflection.left_inv z
 
-theorem modularSideReflection_antiMobius (i : Fin 3) :
+private theorem modularSideReflection_antiMobius (i : Fin 3) :
     ∃ a b c d : ℝ, a*d-b*c < 0 ∧ ∀ z : UpperHalfPlane,
       (modularSideReflection i z : ℂ) = (a*conj (z:ℂ)+b)/(c*conj (z:ℂ)+d) := by
   fin_cases i
@@ -346,7 +346,7 @@ theorem modularSideReflection_antiMobius (i : Fin 3) :
     simpa using (modularSideReflection_coe z).2.2
 
 /-- A real shear straightening the circular side of the modular triangle. -/
-def modularStripMap : ℂ ≃ₜ ℂ where
+private def modularStripMap : ℂ ≃ₜ ℂ where
   toFun z := ((-2*z.re:ℝ):ℂ) + ((z.im-Real.sqrt (1-z.re^2):ℝ):ℂ)*Complex.I
   invFun w := ((-w.re/2:ℝ):ℂ) + ((w.im+Real.sqrt (1-(-w.re/2)^2):ℝ):ℂ)*Complex.I
   left_inv z := by
@@ -356,21 +356,21 @@ def modularStripMap : ℂ ≃ₜ ℂ where
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
 
-theorem modularStripMap_re (z : ℂ) : (modularStripMap z).re = -2*z.re := by simp [modularStripMap]
-theorem modularStripMap_im (z : ℂ) : (modularStripMap z).im = z.im-Real.sqrt (1-z.re^2) := by simp [modularStripMap]
+private theorem modularStripMap_re (z : ℂ) : (modularStripMap z).re = -2*z.re := by simp [modularStripMap]
+private theorem modularStripMap_im (z : ℂ) : (modularStripMap z).im = z.im-Real.sqrt (1-z.re^2) := by simp [modularStripMap]
 
 /-- The open modular half-domain in the upper half-plane. -/
-def modularTriangleChamber : TopologicalSpace.Opens UpperHalfPlane :=
+private def modularTriangleChamber : TopologicalSpace.Opens UpperHalfPlane :=
   ⟨{z | -(1/2:ℝ) < (z:ℂ).re ∧ (z:ℂ).re < 0 ∧ 1 < ‖(z:ℂ)‖},
     (isOpen_lt continuous_const (Complex.continuous_re.comp UpperHalfPlane.continuous_coe)).inter
       ((isOpen_lt (Complex.continuous_re.comp UpperHalfPlane.continuous_coe) continuous_const).inter
         (isOpen_lt continuous_const UpperHalfPlane.continuous_coe.norm))⟩
 
 /-- The closed modular half-domain. -/
-def modularClosedHalf : Set UpperHalfPlane :=
+private def modularClosedHalf : Set UpperHalfPlane :=
   {z | -(1/2:ℝ) ≤ (z:ℂ).re ∧ (z:ℂ).re ≤ 0 ∧ 1 ≤ ‖(z:ℂ)‖}
 
-theorem modular_norm_sqrt (z : UpperHalfPlane) (h₀ : -(1/2:ℝ) ≤ (z:ℂ).re)
+private theorem modular_norm_sqrt (z : UpperHalfPlane) (h₀ : -(1/2:ℝ) ≤ (z:ℂ).re)
     (h₁ : (z:ℂ).re ≤ 0) :
     (1 ≤ ‖(z:ℂ)‖ ↔ Real.sqrt (1-(z:ℂ).re^2) ≤ (z:ℂ).im) ∧
     (1 < ‖(z:ℂ)‖ ↔ Real.sqrt (1-(z:ℂ).re^2) < (z:ℂ).im) := by
@@ -383,7 +383,7 @@ theorem modular_norm_sqrt (z : UpperHalfPlane) (h₀ : -(1/2:ℝ) ≤ (z:ℂ).re
   have hp := Real.sqrt_nonneg (1-(z:ℂ).re^2)
   constructor <;> constructor <;> intro h <;> nlinarith
 
-theorem modularTriangleChamber_strip (z : UpperHalfPlane) :
+private theorem modularTriangleChamber_strip (z : UpperHalfPlane) :
     z ∈ modularTriangleChamber ↔
       0 < (modularStripMap (z:ℂ)).re ∧ (modularStripMap (z:ℂ)).re < 1 ∧
         0 < (modularStripMap (z:ℂ)).im := by
@@ -397,7 +397,7 @@ theorem modularTriangleChamber_strip (z : UpperHalfPlane) :
     have h₁' : (z:ℂ).re < 0 := by linarith
     exact ⟨h₀',h₁',(modular_norm_sqrt z h₀'.le h₁'.le).2.mpr (sub_pos.mp h₂)⟩
 
-theorem modularClosedHalf_strip (z : UpperHalfPlane) :
+private theorem modularClosedHalf_strip (z : UpperHalfPlane) :
     z ∈ modularClosedHalf ↔
       0 ≤ (modularStripMap (z:ℂ)).re ∧ (modularStripMap (z:ℂ)).re ≤ 1 ∧
         0 ≤ (modularStripMap (z:ℂ)).im := by
@@ -412,7 +412,7 @@ theorem modularClosedHalf_strip (z : UpperHalfPlane) :
     exact ⟨h₀',h₁',(modular_norm_sqrt z h₀' h₁').1.mpr (sub_nonneg.mp h₂)⟩
 
 /-- The closure of the modular triangle is its three weak inequalities. -/
-theorem modularTriangleChamber_closure : closure (modularTriangleChamber : Set UpperHalfPlane) = modularClosedHalf := by
+private theorem modularTriangleChamber_closure : closure (modularTriangleChamber : Set UpperHalfPlane) = modularClosedHalf := by
   let f : UpperHalfPlane → ℝ × ℝ := fun z => Complex.equivRealProdCLM (modularStripMap (z:ℂ))
   have hf : Continuous f := Complex.equivRealProdCLM.continuous.comp
     (modularStripMap.continuous.comp UpperHalfPlane.continuous_coe)
@@ -430,7 +430,7 @@ theorem modularTriangleChamber_closure : closure (modularTriangleChamber : Set U
   simpa only [and_assoc] using (modularClosedHalf_strip z).symm
 
 /-- A point in the modular triangle. -/
-theorem modularTriangleChamber_nonempty : (modularTriangleChamber : Set UpperHalfPlane).Nonempty := by
+private theorem modularTriangleChamber_nonempty : (modularTriangleChamber : Set UpperHalfPlane).Nonempty := by
   refine ⟨⟨(-1/4:ℂ)+2*Complex.I,by norm_num⟩,?_,?_,?_⟩
   · norm_num
   · norm_num
@@ -443,22 +443,22 @@ def modularFirstElement : ModularLowerGroup := ⟨lowerFirst,Subgroup.subset_clo
 /-- The second generator as an element of the modular homeomorphism group. -/
 def modularSecondElement : ModularLowerGroup := ⟨lowerSecond,Subgroup.subset_closure (by simp)⟩
 
-theorem modularMatrixProjection_first : modularMatrixProjection (ModularGroup.T⁻¹*ModularGroup.S) = modularFirstElement :=
+private theorem modularMatrixProjection_first : modularMatrixProjection (ModularGroup.T⁻¹*ModularGroup.S) = modularFirstElement :=
   Subtype.ext modularLowerMatrix_first
 
-theorem modularMatrixProjection_S : modularMatrixProjection ModularGroup.S = modularSecondElement :=
+private theorem modularMatrixProjection_S : modularMatrixProjection ModularGroup.S = modularSecondElement :=
   Subtype.ext modularLowerMatrix_S
 
-theorem modularMatrixProjection_T : modularMatrixProjection ModularGroup.T =
+private theorem modularMatrixProjection_T : modularMatrixProjection ModularGroup.T =
     (modularFirstElement*modularSecondElement)⁻¹ := Subtype.ext modularLowerMatrix_T
 
-theorem modularMatrixProjection_neg (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
+private theorem modularMatrixProjection_neg (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) :
     modularMatrixProjection (-g) = modularMatrixProjection g := by
   apply FaithfulSMul.eq_of_smul_eq_smul (α := UpperHalfPlane)
   intro z
   simp only [modularMatrixProjection_smul,ModularGroup.SL_neg_smul]
 
-theorem modularTriangle_generators : Subgroup.closure {modularFirstElement,modularSecondElement} = ⊤ := by
+private theorem modularTriangle_generators : Subgroup.closure {modularFirstElement,modularSecondElement} = ⊤ := by
   apply top_unique
   intro g _
   have h : ModularLowerGroup ≤ (Subgroup.closure {modularFirstElement,modularSecondElement}).map ModularLowerGroup.subtype := by
@@ -470,7 +470,7 @@ theorem modularTriangle_generators : Subgroup.closure {modularFirstElement,modul
   obtain ⟨g',hg',he⟩ := h g.property
   exact (Subtype.ext he : g'=g) ▸ hg'
 
-theorem modularTriangle_products (z : UpperHalfPlane) :
+private theorem modularTriangle_products (z : UpperHalfPlane) :
     modularFirstElement • z = modularSideReflection 0 (modularSideReflection 1 z) ∧
     modularSecondElement • z = modularSideReflection 1 (modularSideReflection 2 z) := by
   constructor
@@ -510,7 +510,7 @@ theorem modularTriangle_orders : orderOf modularFirstElement = 3 ∧ orderOf mod
   exact ⟨orderOf_eq_prime h₁ hn₁,orderOf_eq_prime h₂ hn₂⟩
 
 /-- The three sides are two vertical geodesics and the unit semicircle. -/
-theorem modularSideReflection_fixed (z : UpperHalfPlane) :
+private theorem modularSideReflection_fixed (z : UpperHalfPlane) :
     (modularSideReflection 0 z = z ↔ (z:ℂ).re = -(1/2:ℝ)) ∧
     (modularSideReflection 1 z = z ↔ ‖(z:ℂ)‖ = 1) ∧
     (modularSideReflection 2 z = z ↔ (z:ℂ).re = 0) := by
@@ -531,7 +531,7 @@ theorem modularSideReflection_fixed (z : UpperHalfPlane) :
     constructor <;> intro h <;> linarith
 
 /-- The sides form the finite boundary of the modular triangle. -/
-theorem modularTriangle_edges : frontier (modularTriangleChamber : Set UpperHalfPlane) =
+private theorem modularTriangle_edges : frontier (modularTriangleChamber : Set UpperHalfPlane) =
     closure (modularTriangleChamber : Set UpperHalfPlane) ∩ {z | ∃ i, modularSideReflection i z = z} := by
   rw [modularTriangleChamber.isOpen.frontier_eq,modularTriangleChamber_closure]
   ext z
@@ -560,14 +560,14 @@ theorem modularTriangle_edges : frontier (modularTriangleChamber : Set UpperHalf
       linarith [hc.2.1]
 
 /-- Translation pairs the left vertical side with its reflection. -/
-theorem modular_T_left (z : UpperHalfPlane) (hz : (z:ℂ).re = -(1/2:ℝ)) :
+private theorem modular_T_left (z : UpperHalfPlane) (hz : (z:ℂ).re = -(1/2:ℝ)) :
     ModularGroup.T • z = modularAxisReflection z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.modular_T_smul]
   change 1+(z:ℂ) = -conj (z:ℂ)
   apply Complex.ext <;> simp only [Complex.add_re,Complex.add_im,Complex.neg_re,Complex.neg_im,Complex.conj_re,Complex.conj_im,Complex.one_re,Complex.one_im,Complex.intCast_re,Complex.intCast_im] <;> push_cast <;> linarith
 
-theorem modular_Tinv_right (z : UpperHalfPlane) (hz : (z:ℂ).re = (1/2:ℝ)) :
+private theorem modular_Tinv_right (z : UpperHalfPlane) (hz : (z:ℂ).re = (1/2:ℝ)) :
     ModularGroup.T⁻¹ • z = modularAxisReflection z := by
   apply UpperHalfPlane.ext
   have he := ModularGroup.coe_T_zpow_smul_eq z (n := -1)
@@ -577,7 +577,7 @@ theorem modular_Tinv_right (z : UpperHalfPlane) (hz : (z:ℂ).re = (1/2:ℝ)) :
   apply Complex.ext <;> simp only [Complex.add_re,Complex.add_im,Complex.neg_re,Complex.neg_im,Complex.conj_re,Complex.conj_im,Complex.one_re,Complex.one_im,Complex.intCast_re,Complex.intCast_im] <;> push_cast <;> linarith
 
 /-- Inversion pairs the unit semicircle with its reflection. -/
-theorem modular_S_circle (z : UpperHalfPlane) (hz : ‖(z:ℂ)‖ = 1) :
+private theorem modular_S_circle (z : UpperHalfPlane) (hz : ‖(z:ℂ)‖ = 1) :
     ModularGroup.S • z = modularAxisReflection z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.modular_S_smul]
@@ -585,14 +585,14 @@ theorem modular_S_circle (z : UpperHalfPlane) (hz : ‖(z:ℂ)‖ = 1) :
   rw [inv_neg,neg_inj,inv_eq_one_div,div_eq_iff z.ne_zero,mul_comm,Complex.mul_conj,← Complex.sq_norm,hz]
   norm_num
 
-theorem modularAxisReflection_re (z : UpperHalfPlane) :
+private theorem modularAxisReflection_re (z : UpperHalfPlane) :
     (modularAxisReflection z : ℂ).re = -(z:ℂ).re := by simp [modularAxisReflection]
 
-theorem modularAxisReflection_norm (z : UpperHalfPlane) :
+private theorem modularAxisReflection_norm (z : UpperHalfPlane) :
     ‖(modularAxisReflection z : ℂ)‖ = ‖(z:ℂ)‖ := by simp [modularAxisReflection]
 
 /-- The boundary identifications of the full modular fundamental domain. -/
-theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane)
+private theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane)
     (hz : z ∈ ModularGroup.fd) (hg : g • z ∈ ModularGroup.fd) :
     g • z = z ∨ ((|(z:ℂ).re| = 1/2 ∨ ‖(z:ℂ)‖ = 1) ∧ g • z = modularAxisReflection z) := by
   have hr : (UpperHalfPlane.ρ:ℂ).re = -(1/2:ℝ) := by norm_num [UpperHalfPlane.ρ]
@@ -639,14 +639,14 @@ theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHa
     rcases h with rfl | rfl <;> simp only [ModularGroup.SL_neg_smul,mul_smul,hS,hTi,true_or,eq_self]
 
 /-- The straightened upper-half-plane coordinate. -/
-abbrev modularStrip (z : UpperHalfPlane) : ℂ := modularStripMap (z:ℂ)
+private abbrev modularStrip (z : UpperHalfPlane) : ℂ := modularStripMap (z:ℂ)
 
-theorem modularStrip_continuous : Continuous modularStrip := modularStripMap.continuous.comp UpperHalfPlane.continuous_coe
+private theorem modularStrip_continuous : Continuous modularStrip := modularStripMap.continuous.comp UpperHalfPlane.continuous_coe
 
-theorem modularStrip_embedding : Topology.IsEmbedding modularStrip := modularStripMap.isEmbedding.comp UpperHalfPlane.isEmbedding_coe
+private theorem modularStrip_embedding : Topology.IsEmbedding modularStrip := modularStripMap.isEmbedding.comp UpperHalfPlane.isEmbedding_coe
 
 /-- Every point of the closed half-strip comes from the modular half-domain. -/
-theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : ξ.re ≤ 1) (h₂ : 0 ≤ ξ.im) :
+private theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : ξ.re ≤ 1) (h₂ : 0 ≤ ξ.im) :
     ∃ z ∈ modularClosedHalf, modularStrip z = ξ := by
   have hs : 0 < 1-(-ξ.re/2)^2 := by nlinarith
   have hi : 0 < (modularStripMap.symm ξ).im := by
@@ -663,7 +663,7 @@ theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : ξ.re �
   exact ⟨h₀,h₁,h₂⟩
 
 /-- A bounded triangular coordinate on the closed modular half-domain. -/
-def modularTrianglePack (z : modularClosedHalf) : UpperHalfPlane :=
+private def modularTrianglePack (z : modularClosedHalf) : UpperHalfPlane :=
   ⟨((modularStrip z.val).re / ((1:ℝ)*(1+(modularStrip z.val).im)) : ℝ) +
     ((1 / (1+(modularStrip z.val).im) : ℝ) : ℂ)*Complex.I,by
       have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
@@ -672,11 +672,11 @@ def modularTrianglePack (z : modularClosedHalf) : UpperHalfPlane :=
       positivity⟩
 
 /-- The inverse real coordinates of the bounded triangular map. -/
-def modularTriangleUnpack (w : UpperHalfPlane) : ℂ :=
+private def modularTriangleUnpack (w : UpperHalfPlane) : ℂ :=
   (((1:ℝ)*(w:ℂ).re/(w:ℂ).im : ℝ) : ℂ) +
     ((1/(w:ℂ).im-1 : ℝ) : ℂ)*Complex.I
 
-theorem modularTrianglePack_continuous : Continuous modularTrianglePack := by
+private theorem modularTrianglePack_continuous : Continuous modularTrianglePack := by
   apply UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
   have hn (z : modularClosedHalf) : 1+(modularStrip z.val).im ≠ 0 := by
     have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
@@ -692,12 +692,12 @@ theorem modularTrianglePack_continuous : Continuous modularTrianglePack := by
       ((Complex.continuous_ofReal.comp (continuous_const.div
         (continuous_const.add (Complex.continuous_im.comp hc)) hn)).mul continuous_const)
 
-theorem modularTriangleUnpack_continuous : Continuous modularTriangleUnpack := by
+private theorem modularTriangleUnpack_continuous : Continuous modularTriangleUnpack := by
   unfold modularTriangleUnpack
   have hn (w : UpperHalfPlane) : (w:ℂ).im ≠ 0 := w.im_pos.ne'
   fun_prop
 
-theorem modularTriangleUnpack_pack (z : modularClosedHalf) :
+private theorem modularTriangleUnpack_pack (z : modularClosedHalf) :
     modularTriangleUnpack (modularTrianglePack z) = modularStrip z.val := by
   have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
   have hn : 1+(modularStrip z.val).im ≠ 0 := by positivity
@@ -710,21 +710,21 @@ theorem modularTriangleUnpack_pack (z : modularClosedHalf) :
 
 
 /-- The bounded triangular coordinate is an embedding. -/
-theorem modularTrianglePack_embedding : Topology.IsEmbedding modularTrianglePack := by
+private theorem modularTrianglePack_embedding : Topology.IsEmbedding modularTrianglePack := by
   apply Topology.IsEmbedding.of_comp modularTrianglePack_continuous modularTriangleUnpack_continuous
   convert modularStrip_embedding.comp Topology.IsEmbedding.subtypeVal using 1
   funext z
   exact modularTriangleUnpack_pack z
 
 /-- The closed Euclidean triangle with vertices `0`, `I`, and `1+I`. -/
-def modularClosedTriangle : Set ℂ := {w | 0 ≤ w.re ∧ w.re ≤ w.im ∧ w.im ≤ 1}
+private def modularClosedTriangle : Set ℂ := {w | 0 ≤ w.re ∧ w.re ≤ w.im ∧ w.im ≤ 1}
 
-theorem modularClosedTriangle_closed : IsClosed modularClosedTriangle :=
+private theorem modularClosedTriangle_closed : IsClosed modularClosedTriangle :=
   (isClosed_le continuous_const Complex.continuous_re).inter
     ((isClosed_le Complex.continuous_re Complex.continuous_im).inter
       (isClosed_le Complex.continuous_im continuous_const))
 
-theorem modularClosedTriangle_compact : IsCompact modularClosedTriangle := by
+private theorem modularClosedTriangle_compact : IsCompact modularClosedTriangle := by
   apply Metric.isCompact_of_isClosed_isBounded modularClosedTriangle_closed
   have hb : Bornology.IsBounded (Metric.closedBall (0 : ℂ) 2) := Metric.isBounded_closedBall
   apply hb.subset
@@ -735,7 +735,7 @@ theorem modularClosedTriangle_compact : IsCompact modularClosedTriangle := by
   rw [abs_of_nonneg hw.1,abs_of_nonneg h1] at h2
   linarith [hw.2.1,hw.2.2]
 
-theorem modularClosedTriangle_convex : Convex ℝ modularClosedTriangle := by
+private theorem modularClosedTriangle_convex : Convex ℝ modularClosedTriangle := by
   intro x hx y hy a b ha hb hab
   change 0 ≤ (a • x+b • y).re ∧ (a • x+b • y).re ≤ (a • x+b • y).im ∧
     (a • x+b • y).im ≤ 1
@@ -745,7 +745,7 @@ theorem modularClosedTriangle_convex : Convex ℝ modularClosedTriangle := by
   · nlinarith [mul_le_mul_of_nonneg_left hx.2.2 ha,mul_le_mul_of_nonneg_left hy.2.2 hb]
 
 /-- The three strict affine inequalities describe the triangle's interior. -/
-theorem modularClosedTriangle_interior : interior modularClosedTriangle =
+private theorem modularClosedTriangle_interior : interior modularClosedTriangle =
     {w | 0 < w.re ∧ w.re < w.im ∧ w.im < 1} := by
   have hR : IsOpenMap (fun w : ℂ => w.re) :=
     Complex.reCLM.isOpenMap (fun r => ⟨(r:ℂ),Complex.ofReal_re r⟩)
@@ -769,13 +769,13 @@ theorem modularClosedTriangle_interior : interior modularClosedTriangle =
   simp only [Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_Ioi,Set.mem_Iio,sub_pos]
 
 /-- The triangle has nonempty interior. -/
-theorem modularClosedTriangle_interior_nonempty : (interior modularClosedTriangle).Nonempty := by
+private theorem modularClosedTriangle_interior_nonempty : (interior modularClosedTriangle).Nonempty := by
   rw [modularClosedTriangle_interior]
   refine ⟨(1/4:ℂ)+(1/2:ℂ)*Complex.I,?_⟩
   norm_num
 
 /-- The bounded triangular coordinate takes its values in the Euclidean triangle. -/
-theorem modularTrianglePack_mem (z : modularClosedHalf) :
+private theorem modularTrianglePack_mem (z : modularClosedHalf) :
     (modularTrianglePack z : ℂ) ∈ modularClosedTriangle := by
   have hz := (modularClosedHalf_strip z.val).mp z.property
   have hn : 0 < 1+(modularStrip z.val).im := by linarith [hz.2.2]
@@ -792,14 +792,14 @@ theorem modularTrianglePack_mem (z : modularClosedHalf) :
     linarith [hz.2.2]
 
 /-- The bounded coordinate valued in the closed Euclidean triangle. -/
-def modularTrianglePackToTriangle (z : modularClosedHalf) : modularClosedTriangle :=
+private def modularTrianglePackToTriangle (z : modularClosedHalf) : modularClosedTriangle :=
   ⟨modularTrianglePack z,modularTrianglePack_mem z⟩
 
-theorem modularTrianglePackToTriangle_embedding : Topology.IsEmbedding modularTrianglePackToTriangle :=
+private theorem modularTrianglePackToTriangle_embedding : Topology.IsEmbedding modularTrianglePackToTriangle :=
   (UpperHalfPlane.isEmbedding_coe.comp modularTrianglePack_embedding).codRestrict _ _
 
 /-- The inverse triangular coordinate is injective in the upper half-plane. -/
-theorem modularTriangleUnpack_injective : Function.Injective modularTriangleUnpack := by
+private theorem modularTriangleUnpack_injective : Function.Injective modularTriangleUnpack := by
   intro w v h
   have hr := congrArg Complex.re h
   have hi := congrArg Complex.im h
@@ -816,7 +816,7 @@ theorem modularTriangleUnpack_injective : Function.Injective modularTriangleUnpa
   exact mul_left_cancel₀ (one_ne_zero : (1:ℝ) ≠ 0) ht
 
 /-- The puncture of the Euclidean triangle is the image of the finite modular half-domain. -/
-theorem modularTrianglePackToTriangle_range : Set.range modularTrianglePackToTriangle =
+private theorem modularTrianglePackToTriangle_range : Set.range modularTrianglePackToTriangle =
     {⟨0,by simp [modularClosedTriangle]⟩}ᶜ := by
   ext w
   simp only [Set.mem_compl_iff,Set.mem_singleton_iff,Set.mem_range]
@@ -854,7 +854,7 @@ theorem modularTrianglePackToTriangle_range : Set.range modularTrianglePackToTri
     exact modularTriangleUnpack_injective ((modularTriangleUnpack_pack ⟨z,hz⟩).trans hze)
 
 /-- The finite closed modular half-domain is noncompact. -/
-theorem modularTriangleChamber_noncompact : ¬ IsCompact modularClosedHalf := by
+private theorem modularTriangleChamber_noncompact : ¬ IsCompact modularClosedHalf := by
   intro h
   obtain ⟨M,hM⟩ := h.bddAbove_image
     (Complex.continuous_im.comp modularStrip_continuous).continuousOn
@@ -869,17 +869,17 @@ theorem modularTriangleChamber_noncompact : ¬ IsCompact modularClosedHalf := by
   linarith [le_max_left M 0]
 
 /-- The closed triangle in the one-point compactification of the upper half-plane. -/
-def modularCompactTriangle : Set (OnePoint UpperHalfPlane) :=
+private def modularCompactTriangle : Set (OnePoint UpperHalfPlane) :=
   closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularTriangleChamber)
 
-theorem modularCompactTriangle_finite (z : UpperHalfPlane) :
+private theorem modularCompactTriangle_finite (z : UpperHalfPlane) :
     (z : OnePoint UpperHalfPlane) ∈ modularCompactTriangle ↔ z ∈ modularClosedHalf := by
   change z ∈ ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ⁻¹'
     closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularTriangleChamber) ↔ _
   rw [← OnePoint.isOpenEmbedding_coe.isEmbedding.closure_eq_preimage_closure_image,
     modularTriangleChamber_closure]
 
-theorem modularCompactTriangle_infty : (OnePoint.infty : OnePoint UpperHalfPlane) ∈ modularCompactTriangle := by
+private theorem modularCompactTriangle_infty : (OnePoint.infty : OnePoint UpperHalfPlane) ∈ modularCompactTriangle := by
   by_contra hn
   have he : modularCompactTriangle =
       ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularClosedHalf := by
@@ -893,13 +893,13 @@ theorem modularCompactTriangle_infty : (OnePoint.infty : OnePoint UpperHalfPlane
   exact hc.2
 
 /-- The finite inclusion of the modular half-domain into its compactification. -/
-def modularTriangleFiniteInclusion (z : modularClosedHalf) : modularCompactTriangle :=
+private def modularTriangleFiniteInclusion (z : modularClosedHalf) : modularCompactTriangle :=
   ⟨z.val,(modularCompactTriangle_finite z.val).mpr z.property⟩
 
-theorem modularTriangleFiniteInclusion_embedding : Topology.IsEmbedding modularTriangleFiniteInclusion :=
+private theorem modularTriangleFiniteInclusion_embedding : Topology.IsEmbedding modularTriangleFiniteInclusion :=
   (OnePoint.isOpenEmbedding_coe.isEmbedding.comp Topology.IsEmbedding.subtypeVal).codRestrict _ _
 
-theorem modularTriangleFiniteInclusion_range : Set.range modularTriangleFiniteInclusion =
+private theorem modularTriangleFiniteInclusion_range : Set.range modularTriangleFiniteInclusion =
     {⟨OnePoint.infty,modularCompactTriangle_infty⟩}ᶜ := by
   ext x
   constructor
@@ -912,7 +912,7 @@ theorem modularTriangleFiniteInclusion_range : Set.range modularTriangleFiniteIn
     exact Subtype.ext hz
 
 /-- Both triangular compactifications are the one-point compactification of the finite modular half-domain. -/
-def modularTriangleCompactHomeomorph : modularCompactTriangle ≃ₜ modularClosedTriangle := by
+private def modularTriangleCompactHomeomorph : modularCompactTriangle ≃ₜ modularClosedTriangle := by
   letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
   letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
   exact (OnePoint.equivOfIsEmbeddingOfRangeEq ⟨OnePoint.infty,modularCompactTriangle_infty⟩
@@ -921,7 +921,7 @@ def modularTriangleCompactHomeomorph : modularCompactTriangle ≃ₜ modularClos
     (OnePoint.equivOfIsEmbeddingOfRangeEq ⟨0,by simp [modularClosedTriangle]⟩
       modularTrianglePackToTriangle modularTrianglePackToTriangle_embedding modularTrianglePackToTriangle_range)
 
-theorem modularTriangleCompactHomeomorph_finite (z : modularClosedHalf) :
+private theorem modularTriangleCompactHomeomorph_finite (z : modularClosedHalf) :
     modularTriangleCompactHomeomorph (modularTriangleFiniteInclusion z) = modularTrianglePackToTriangle z := by
   letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
   letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
@@ -934,7 +934,7 @@ theorem modularTriangleCompactHomeomorph_finite (z : modularClosedHalf) :
   rw [← he,e.symm_apply_apply]
   rfl
 
-theorem modularTriangleCompactHomeomorph_infty :
+private theorem modularTriangleCompactHomeomorph_infty :
     modularTriangleCompactHomeomorph ⟨OnePoint.infty,modularCompactTriangle_infty⟩ = ⟨0,by simp [modularClosedTriangle]⟩ := by
   letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
   letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
@@ -948,7 +948,7 @@ theorem modularTriangleCompactHomeomorph_infty :
   rfl
 
 /-- An ambient homeomorphism carrying the closed triangle to the closed disk. -/
-theorem modularTriangleDisk_exists : ∃ e : ℂ ≃ₜ ℂ,
+private theorem modularTriangleDisk_exists : ∃ e : ℂ ≃ₜ ℂ,
     e '' modularClosedTriangle = Metric.closedBall (0:ℂ) 1 ∧
       e '' interior modularClosedTriangle = Metric.ball (0:ℂ) 1 := by
   obtain ⟨e,hi,hc,hf⟩ := exists_homeomorph_image_eq modularClosedTriangle_convex
@@ -961,22 +961,22 @@ theorem modularTriangleDisk_exists : ∃ e : ℂ ≃ₜ ℂ,
     by simpa only [interior_closedBall (0:ℂ) one_ne_zero] using hi⟩
 
 /-- The ambient triangle-to-disk homeomorphism. -/
-def modularTriangleDiskAmbient : ℂ ≃ₜ ℂ := modularTriangleDisk_exists.choose
+private def modularTriangleDiskAmbient : ℂ ≃ₜ ℂ := modularTriangleDisk_exists.choose
 
-theorem modularTriangleDiskAmbient_image : modularTriangleDiskAmbient '' modularClosedTriangle =
+private theorem modularTriangleDiskAmbient_image : modularTriangleDiskAmbient '' modularClosedTriangle =
     Metric.closedBall (0:ℂ) 1 := modularTriangleDisk_exists.choose_spec.1
 
-theorem modularTriangleDiskAmbient_interior : modularTriangleDiskAmbient '' interior modularClosedTriangle =
+private theorem modularTriangleDiskAmbient_interior : modularTriangleDiskAmbient '' interior modularClosedTriangle =
     Metric.ball (0:ℂ) 1 := modularTriangleDisk_exists.choose_spec.2
 
 /-- The closed triangle is homeomorphic to the closed unit disk. -/
-def modularTriangleDiskHomeomorph : modularCompactTriangle ≃ₜ Metric.closedBall (0:ℂ) 1 :=
+private def modularTriangleDiskHomeomorph : modularCompactTriangle ≃ₜ Metric.closedBall (0:ℂ) 1 :=
   modularTriangleCompactHomeomorph.trans (modularTriangleDiskAmbient.subtype (by
     intro z
     rw [← modularTriangleDiskAmbient_image,modularTriangleDiskAmbient.injective.mem_set_image]))
 
 /-- The bounded triangular coordinate identifies the two open interiors. -/
-theorem modularTrianglePack_interior (z : modularClosedHalf) :
+private theorem modularTrianglePack_interior (z : modularClosedHalf) :
     (modularTrianglePack z : ℂ) ∈ interior modularClosedTriangle ↔ z.val ∈ modularTriangleChamber := by
   rw [modularClosedTriangle_interior,modularTriangleChamber_strip]
   have hz := (modularClosedHalf_strip z.val).mp z.property
@@ -993,7 +993,7 @@ theorem modularTrianglePack_interior (z : modularClosedHalf) :
     exact ⟨h0,by nlinarith,by linarith⟩
 
 /-- The closed disk homeomorphism carries exactly the open chamber to the open disk. -/
-theorem modularTriangleDiskHomeomorph_interior (x : modularCompactTriangle) :
+private theorem modularTriangleDiskHomeomorph_interior (x : modularCompactTriangle) :
     ‖(modularTriangleDiskHomeomorph x).val‖ < 1 ↔
       ∃ z ∈ modularTriangleChamber, (z : OnePoint UpperHalfPlane) = x.val := by
   change ‖modularTriangleDiskAmbient (modularTriangleCompactHomeomorph x).val‖ < 1 ↔ _
@@ -1015,12 +1015,12 @@ theorem modularTriangleDiskHomeomorph_interior (x : modularCompactTriangle) :
       simp
 
 /-- A closed modular half-domain lies in the full fundamental domain. -/
-theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClosedHalf) : z ∈ ModularGroup.fd :=
+private theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClosedHalf) : z ∈ ModularGroup.fd :=
   ⟨Complex.one_le_normSq_iff.mpr hz.2.2,by
     change |(z:ℂ).re| ≤ 1/2
     exact abs_le.mpr ⟨hz.1,by linarith [hz.2.1]⟩⟩
 
-theorem modularAxisReflection_fd (z : UpperHalfPlane) (hz : z ∈ ModularGroup.fd) :
+private theorem modularAxisReflection_fd (z : UpperHalfPlane) (hz : z ∈ ModularGroup.fd) :
     modularAxisReflection z ∈ ModularGroup.fd := by
   refine ⟨Complex.one_le_normSq_iff.mpr ?_,?_⟩
   · rw [modularAxisReflection_norm]
@@ -1029,13 +1029,13 @@ theorem modularAxisReflection_fd (z : UpperHalfPlane) (hz : z ∈ ModularGroup.f
     rw [modularAxisReflection_re,abs_neg]
     exact hz.2
 
-theorem modularSideReflection_one_S (z : UpperHalfPlane) :
+private theorem modularSideReflection_one_S (z : UpperHalfPlane) :
     modularSideReflection 1 (ModularGroup.S • z) = modularAxisReflection z := by
   rw [← modularMatrixProjection_smul,modularMatrixProjection_S,(modularTriangle_products z).2]
   exact modularSideReflection_involution 1 _
 
 /-- Every orbit meets one of the two reflected modular triangles. -/
-theorem modularTriangle_cover (z : UpperHalfPlane) :
+private theorem modularTriangle_cover (z : UpperHalfPlane) :
     ∃ g : ModularLowerGroup, g • z ∈ closure (modularTriangleChamber : Set UpperHalfPlane) ∨
       modularSideReflection 1 (g • z) ∈ closure (modularTriangleChamber : Set UpperHalfPlane) := by
   rw [modularTriangleChamber_closure]
@@ -1053,7 +1053,7 @@ theorem modularTriangle_cover (z : UpperHalfPlane) :
     exact ⟨by linarith [(abs_le.mp hh).2],by linarith,Complex.one_le_normSq_iff.mp hm.1⟩
 
 /-- No distinct points of the closed modular triangle lie in the same orbit. -/
-theorem modularTriangle_same (z w : UpperHalfPlane)
+private theorem modularTriangle_same (z w : UpperHalfPlane)
     (hz : z ∈ closure (modularTriangleChamber : Set UpperHalfPlane))
     (hw : w ∈ closure (modularTriangleChamber : Set UpperHalfPlane))
     (he : triangleOrbit ModularLowerGroup z = triangleOrbit ModularLowerGroup w) : z = w := by
@@ -1072,7 +1072,7 @@ theorem modularTriangle_same (z w : UpperHalfPlane)
     exact hzw.trans ((modularSideReflection_fixed w).2.2.mpr hr)
 
 /-- Points on the sides have the same orbit as their reflection. -/
-theorem modularTriangle_boundary_orbit (z : UpperHalfPlane)
+private theorem modularTriangle_boundary_orbit (z : UpperHalfPlane)
     (hz : z ∈ frontier (modularTriangleChamber : Set UpperHalfPlane)) :
     triangleOrbit ModularLowerGroup z = triangleOrbit ModularLowerGroup (modularSideReflection 1 z) := by
   rw [modularTriangle_edges] at hz
@@ -1093,7 +1093,7 @@ theorem modularTriangle_boundary_orbit (z : UpperHalfPlane)
     rw [(modularTriangle_products _).2,hi]
 
 /-- Identifications between the two closed triangles are exactly their boundary. -/
-theorem modularTriangle_across (z w : UpperHalfPlane)
+private theorem modularTriangle_across (z w : UpperHalfPlane)
     (hz : z ∈ closure (modularTriangleChamber : Set UpperHalfPlane))
     (hw : w ∈ closure (modularTriangleChamber : Set UpperHalfPlane)) :
     (triangleOrbit ModularLowerGroup z = triangleOrbit ModularLowerGroup (modularSideReflection 1 w) ↔
@@ -1138,7 +1138,7 @@ theorem modularTriangle_across (z w : UpperHalfPlane)
     exact modularTriangle_boundary_orbit _ hz
 
 /-- The two modular vertices in the upper half-plane. -/
-theorem modularVertices_upper : lowerToUpper modularFirstPoint = UpperHalfPlane.ρ ∧
+private theorem modularVertices_upper : lowerToUpper modularFirstPoint = UpperHalfPlane.ρ ∧
     lowerToUpper modularSecondPoint = UpperHalfPlane.I := by
   constructor
   · apply UpperHalfPlane.ext
@@ -1148,21 +1148,21 @@ theorem modularVertices_upper : lowerToUpper modularFirstPoint = UpperHalfPlane.
     change -(-Complex.I) = Complex.I
     exact neg_neg _
 
-theorem modularVertices_mem : lowerToUpper modularFirstPoint ∈ modularClosedHalf ∧
+private theorem modularVertices_mem : lowerToUpper modularFirstPoint ∈ modularClosedHalf ∧
     lowerToUpper modularSecondPoint ∈ modularClosedHalf := by
   rw [modularVertices_upper.1,modularVertices_upper.2]
   constructor
   · exact ⟨by norm_num [UpperHalfPlane.ρ],by norm_num [UpperHalfPlane.ρ],UpperHalfPlane.norm_ρ.ge⟩
   · exact ⟨by norm_num,by norm_num,by norm_num⟩
 
-theorem modularVertices_distinct : lowerToUpper modularFirstPoint ≠ lowerToUpper modularSecondPoint := by
+private theorem modularVertices_distinct : lowerToUpper modularFirstPoint ≠ lowerToUpper modularSecondPoint := by
   rw [modularVertices_upper.1,modularVertices_upper.2]
   intro h
   have hr := congrArg UpperHalfPlane.re h
   norm_num [UpperHalfPlane.ρ] at hr
 
 /-- The first pair of sides meets only at the vertex of order three. -/
-theorem modularTriangle_first_vertex :
+private theorem modularTriangle_first_vertex :
     {z ∈ closure (modularTriangleChamber : Set UpperHalfPlane) |
       modularSideReflection 0 z = z ∧ modularSideReflection 1 z = z} = {lowerToUpper modularFirstPoint} := by
   rw [modularTriangleChamber_closure,modularVertices_upper.1]
@@ -1181,7 +1181,7 @@ theorem modularTriangle_first_vertex :
       (modularSideReflection_fixed _).2.1.mpr UpperHalfPlane.norm_ρ⟩
 
 /-- The second pair of sides meets only at the vertex of order two. -/
-theorem modularTriangle_second_vertex :
+private theorem modularTriangle_second_vertex :
     {z ∈ closure (modularTriangleChamber : Set UpperHalfPlane) |
       modularSideReflection 1 z = z ∧ modularSideReflection 2 z = z} = {lowerToUpper modularSecondPoint} := by
   rw [modularTriangleChamber_closure,modularVertices_upper.2]
@@ -1197,7 +1197,7 @@ theorem modularTriangle_second_vertex :
       (modularSideReflection_fixed _).2.1.mpr (by norm_num),
       (modularSideReflection_fixed _).2.2.mpr (by norm_num)⟩
 
-theorem modularTriangle_no_third_vertex :
+private theorem modularTriangle_no_third_vertex :
     ¬ ∃ z ∈ closure (modularTriangleChamber : Set UpperHalfPlane),
       modularSideReflection 0 z = z ∧ modularSideReflection 2 z = z := by
   rintro ⟨z,_,h₀,h₁⟩
@@ -1205,7 +1205,7 @@ theorem modularTriangle_no_third_vertex :
   have hb := (modularSideReflection_fixed z).2.2.mp h₁
   linarith
 
-theorem modularMatrixProjection_ST : modularMatrixProjection (ModularGroup.S*ModularGroup.T) = modularFirstElement⁻¹ := by
+private theorem modularMatrixProjection_ST : modularMatrixProjection (ModularGroup.S*ModularGroup.T) = modularFirstElement⁻¹ := by
   have he : ModularGroup.S*ModularGroup.T = -((ModularGroup.T⁻¹*ModularGroup.S)⁻¹) := by decide
   rw [he,modularMatrixProjection_neg,map_inv,modularMatrixProjection_first]
 
@@ -1246,12 +1246,12 @@ theorem modularTriangle_second_stabilizer : MulAction.stabilizer ModularLowerGro
     simp
 
 /-- The coarse orbit is unchanged by a modular matrix. -/
-theorem modularOrbit_matrix (m : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane) :
+private theorem modularOrbit_matrix (m : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane) :
     triangleOrbit ModularLowerGroup (m • z) = triangleOrbit ModularLowerGroup z :=
   Quotient.sound ⟨modularMatrixProjection m,modularMatrixProjection_smul m z⟩
 
 /-- Only the two elliptic orbits have nontrivial modular stabilizers. -/
-theorem modularTriangle_other_stabilizers (z : UpperHalfPlane)
+private theorem modularTriangle_other_stabilizers (z : UpperHalfPlane)
     (h₁ : triangleOrbit ModularLowerGroup z ≠ triangleOrbit ModularLowerGroup (lowerToUpper modularFirstPoint))
     (h₂ : triangleOrbit ModularLowerGroup z ≠ triangleOrbit ModularLowerGroup (lowerToUpper modularSecondPoint)) :
     MulAction.stabilizer ModularLowerGroup z = ⊥ := by
@@ -1287,7 +1287,7 @@ theorem modularTriangle_other_stabilizers (z : UpperHalfPlane)
   exact he
 
 /-- A modular matrix carrying two high points has zero lower-left entry. -/
-theorem modularMatrix_high (m : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane)
+private theorem modularMatrix_high (m : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane)
     (hz : 2 < (z:ℂ).im) (hm : 2 < (m•z : UpperHalfPlane).coe.im) : m 1 0 = 0 := by
   by_contra hc
   have hcZ : (1:ℤ) ≤ (m 1 0)^2 := by nlinarith [sq_pos_of_ne_zero hc]
@@ -1305,7 +1305,7 @@ theorem modularMatrix_high (m : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : Uppe
   nlinarith
 
 /-- The high modular horoball is precisely invariant under unit translation. -/
-theorem modularTriangle_precisely_invariant (g : ModularLowerGroup)
+private theorem modularTriangle_precisely_invariant (g : ModularLowerGroup)
     (hg : ∃ z : UpperHalfPlane, 2 < (z:ℂ).im ∧ 2 < (g•z : UpperHalfPlane).coe.im) :
     g ∈ Subgroup.zpowers (modularFirstElement*modularSecondElement)⁻¹ := by
   obtain ⟨m,rfl⟩ := modularMatrixProjection_surjective g
@@ -1321,14 +1321,14 @@ theorem modularTriangle_precisely_invariant (g : ModularLowerGroup)
   exact zpow_mem (Subgroup.mem_zpowers _) n
 
 /-- Unit translation is the primitive parabolic product. -/
-theorem modularTriangle_cusp_shift (z : UpperHalfPlane) :
+private theorem modularTriangle_cusp_shift (z : UpperHalfPlane) :
     ((modularFirstElement*modularSecondElement)⁻¹ • z : UpperHalfPlane).coe = (z:ℂ)+1 := by
   rw [← modularMatrixProjection_T,modularMatrixProjection_smul,UpperHalfPlane.modular_T_smul]
   change 1+(z:ℂ) = (z:ℂ)+1
   ring
 
 /-- Above height two the modular triangle is the vertical half-strip. -/
-theorem modularTriangle_high_strip (z : UpperHalfPlane) (hz : 2 < (z:ℂ).im) :
+private theorem modularTriangle_high_strip (z : UpperHalfPlane) (hz : 2 < (z:ℂ).im) :
     z ∈ modularTriangleChamber ↔ -(1/2:ℝ) < (z:ℂ).re ∧ (z:ℂ).re < -(1/2:ℝ)+1/2 := by
   have hn : 1 < ‖(z:ℂ)‖ := by
     have hb := Complex.abs_im_le_norm (z:ℂ)
@@ -1505,7 +1505,7 @@ theorem modularCoordinate_orbit (z w : LowerHalfPlane) :
     exact modularCoordinate_invariant g w
 
 /-- A translated radial chart at each point of a modular fibre. -/
-theorem modular_branchDisc_of_chart (p : LowerHalfPlane)
+private theorem modular_branchDisc_of_chart (p : LowerHalfPlane)
     (c : CenteredCurveChart (⟨complexCharts,by infer_instance⟩ : Atlas ℂ ℂ) (modularCoordinate p))
     (e : OpenPartialHomeomorph LowerHalfPlane ℂ) (k : ℕ) (hk : 0 < k)
     (r : ℝ) (hr : 0 < r) (hrk : r^k=c.radius)
@@ -1592,7 +1592,7 @@ theorem modular_branchDisc_of_chart (p : LowerHalfPlane)
     exact heq _ ((hs i y).mp hy)
 
 /-- A conformal power germ with separated translates yields all branch charts over its value. -/
-theorem modular_branchDisc_of_power (p : LowerHalfPlane) (q : LowerHalfPlane → ℂ)
+private theorem modular_branchDisc_of_power (p : LowerHalfPlane) (q : LowerHalfPlane → ℂ)
     (hq : Topology.IsOpenEmbedding q) (hq0 : q p=0)
     (hqr : Set.range q=Metric.ball 0 1) (hqh : Hol lowerAtlas.charts complexCharts q)
     (k : ℕ) (hk : 0<k) (A : ℂ → ℂ) (hA : AnalyticAt ℂ A 0) (hAd : deriv A 0≠0)
@@ -1701,7 +1701,7 @@ theorem modularUpperAction_on_lower (g : ModularLowerGroup) (z : LowerHalfPlane)
   rw [lowerToUpper.symm_apply_apply]
 
 /-- The finite cyclic stabilizer preserves the radial coordinate at its vertex. -/
-theorem modularCorner_stabilizer_norm (p : UpperHalfPlane) (u : ℂ) (hu : ‖u‖=1)
+private theorem modularCorner_stabilizer_norm (p : UpperHalfPlane) (u : ℂ) (hu : ‖u‖=1)
     (i j : Fin 3) (hi : modularTriangle.reflection i p=p) (hj : modularTriangle.reflection j p=p)
     (a : ModularLowerGroup) (ha : ∀ z, a•z=modularTriangle.reflection i (modularTriangle.reflection j z))
     (hst : MulAction.stabilizer ModularLowerGroup p=Subgroup.zpowers a)
@@ -1726,7 +1726,7 @@ theorem modularCorner_stabilizer_norm (p : UpperHalfPlane) (u : ℂ) (hu : ‖u�
   exact (Subgroup.zpowers_le.mpr hgen) hg' z
 
 /-- A finite modular vertex admits a branch disc over its normalized value. -/
-theorem modular_branchDisc_vertex (p : LowerHalfPlane)
+private theorem modular_branchDisc_vertex (p : LowerHalfPlane)
     (hp : lowerToUpper p∈frontier (modularTriangle.chamber : Set UpperHalfPlane))
     (i j : Fin 3) (hi : modularTriangle.reflection i (lowerToUpper p)=lowerToUpper p)
     (hj : modularTriangle.reflection j (lowerToUpper p)=lowerToUpper p)
@@ -1772,12 +1772,12 @@ theorem modular_branchDisc_vertex (p : LowerHalfPlane)
     rwa [modularUpperAction_on_lower] at he
 
 /-- The upper modular coordinate is a quotient map. -/
-theorem modularUpperCoordinate_quotient : Topology.IsQuotientMap (triangleCoordinate modularTriangle) := by
+private theorem modularUpperCoordinate_quotient : Topology.IsQuotientMap (triangleCoordinate modularTriangle) := by
   rw [triangleCoordinate_eq]
   exact (trianglePlaneHomeomorph modularTriangle).isQuotientMap.comp isQuotientMap_quotient_mk'
 
 /-- The lower modular coordinate takes every finite value. -/
-theorem modularCoordinate_surjective : Function.Surjective modularCoordinate :=
+private theorem modularCoordinate_surjective : Function.Surjective modularCoordinate :=
   modularUpperCoordinate_quotient.surjective.comp lowerToUpper.surjective
 
 /-- Away from the two elliptic values the modular quotient is a covering map. -/
@@ -1808,7 +1808,7 @@ theorem modularCoordinate_covering : IsCoveringMap
   exact (hc'.comp_homeomorph lowerToUpper).isCoveringMap_restrictPreimage
 
 /-- The two elliptic values admit uniform branch-disc charts. -/
-theorem modularCoordinate_branchDisc (z : ℂ) (hz : z∈({0,1}:Set ℂ)) :
+private theorem modularCoordinate_branchDisc (z : ℂ) (hz : z∈({0,1}:Set ℂ)) :
     Nonempty (BranchDisc.{0,0,0} lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z) := by
   have hv:=triangle_vertex_properties modularTriangle
   rcases Set.mem_insert_iff.mp hz with rfl | hz
