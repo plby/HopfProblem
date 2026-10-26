@@ -910,6 +910,7 @@ import Lib.Topology.MappingTorus.Convention
 import Lib.RepresentationTheory.CyclicFreeProductPositive
 import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
 import Lib.GroupTheory.AffineLatticeExtension.PositiveRealization
+import Lib.Topology.Covering.OrbitComparison
 
 /-!
 # Reusable V10 Section 6 library

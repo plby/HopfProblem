@@ -13,7 +13,16 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 - B01 — supplier-only (K1), certified.
 - B02 — 87e93384
 - B03 — d30d8a89
-- B04 — last commit on the branch
+- B04 — 8e847cc3
+- B05 — —
+- B06 — —
+- B07 — —
+- B08 — —
+- B09 — —
+- B10 — —
+- B11 — —
+- B12 — —
+- B13 — last commit on the branch
 
 ## In progress
 - B03

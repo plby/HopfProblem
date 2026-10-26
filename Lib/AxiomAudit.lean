@@ -15077,3 +15077,14 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.PositiveOrder.deckRealization_faithful
 #check @MarkedLatticeExtension.PositiveOrder.deckRealization_range
 #print axioms MarkedLatticeExtension.PositiveOrder.deckRealization_range
+
+/-! ## `Lib.Topology.Covering.OrbitComparison` (Noether complement B13) -/
+
+#check @OrbitComparison.relationHomeomorph
+#print axioms OrbitComparison.relationHomeomorph
+#check @OrbitComparison.relationHomeomorph_mk
+#print axioms OrbitComparison.relationHomeomorph_mk
+#check @OrbitComparison.relationHomeomorph_unique
+#print axioms OrbitComparison.relationHomeomorph_unique
+#check @OrbitComparison.relationHomeomorph_smooth
+#print axioms OrbitComparison.relationHomeomorph_smooth

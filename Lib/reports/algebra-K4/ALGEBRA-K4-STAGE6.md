@@ -30,7 +30,16 @@ representation bodies.
 | B01 | — (supplier-only: K1 N01–N12, certified) | 0 | — | — |
 | B02 | 87e93384 | 1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductPositive → Build completed successfully (2417 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 | B03 | d30d8a89 | 41 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveOrder → Build completed successfully (2628 jobs).` | 33 × [propext, Classical.choice, Quot.sound]; 8 × [propext, Quot.sound] |
-| B04 | this commit | 4 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveRealization → Build completed successfully (2629 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
+| B04 | 8e847cc3 | 4 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveRealization → Build completed successfully (2629 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
+| B05 | — | 0 | `supplier-only (K1 N23, N26–N29), certified` | — |
+| B06 | — | 0 | `supplier-only (K1 N30–N34), certified` | — |
+| B07 | — | 0 | `supplier-only (K1 N35–N40), certified` | — |
+| B08 | — | 0 | `supplier-only (K2 N01–N37), certified` | — |
+| B09 | — | 0 | `supplier-only (K3 N01–N12, N14, N15), certified` | — |
+| B10 | — | 0 | `supplier-only (K3 N16–N21), certified` | — |
+| B11 | — | 0 | `supplier-only (K3 N43–N46), certified` | — |
+| B12 | — | 0 | `supplier-only (K3 N30–N33), certified` | — |
+| B13 | this commit | 4 | `lake.sh build Lib.Topology.Covering.OrbitComparison → Build completed successfully (8708 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
