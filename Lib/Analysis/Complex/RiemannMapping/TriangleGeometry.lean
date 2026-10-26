@@ -412,6 +412,15 @@ theorem triangle_reflection_rotated_coordinate (i : Fin 3) (p : UpperHalfPlane)
     triangleCornerCoordinate_factor p z u,hr,map_mul]
   linear_combination -(u*v*conj (triangleCornerCoordinate p 1 z)) * triangle_unit_mul_conj hu
 
+/-- Powers of a centered rotation multiply its coordinate by the corresponding powers. -/
+theorem triangle_rotation_powers (p : UpperHalfPlane) (u q : ℂ) (g : G)
+    (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
+      q * triangleCornerCoordinate p u z) (l : ℕ) (z : UpperHalfPlane) :
+    triangleCornerCoordinate p u (g^l • z) = q^l * triangleCornerCoordinate p u z := by
+  induction l with
+  | zero => simp
+  | succ l ih => rw [pow_succ',mul_smul,hg,ih,pow_succ']; ring
+
 include T in
 /-- A faithful action and its centered rotation have the same exact order. -/
 theorem triangle_rotation_order (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u‖ = 1) (g : G)
@@ -420,11 +429,7 @@ theorem triangle_rotation_order (p : UpperHalfPlane) {u q : ℂ} (hu : ‖u‖ =
   letI : FaithfulSMul G UpperHalfPlane := T.faithful
   have hi := triangleCornerCoordinate_injective p
     (norm_ne_zero_iff.mp (by rw [hu]; norm_num))
-  have hpow (l : ℕ) (z : UpperHalfPlane) :
-      triangleCornerCoordinate p u (g^l • z) = q^l * triangleCornerCoordinate p u z := by
-    induction l with
-    | zero => simp
-    | succ l ih => rw [pow_succ',mul_smul,hg,ih,pow_succ']; ring
+  have hpow := triangle_rotation_powers p u q g hg
   rw [orderOf_eq_orderOf_iff]
   intro l
   constructor
@@ -933,15 +938,6 @@ theorem triangleOrbit_smul (g : G) (z : UpperHalfPlane) :
   apply Quotient.sound
   exact ⟨g,rfl⟩
 
-/-- Powers of a centered rotation multiply its coordinate by the corresponding powers. -/
-theorem triangle_rotation_powers (p : UpperHalfPlane) (u q : ℂ) (g : G)
-    (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
-      q * triangleCornerCoordinate p u z) (l : ℕ) (z : UpperHalfPlane) :
-    triangleCornerCoordinate p u (g^l • z) = q^l * triangleCornerCoordinate p u z := by
-  induction l with
-  | zero => simp
-  | succ l ih => rw [pow_succ',mul_smul,hg,ih,pow_succ']; ring
-
 /-- Inverting a centered rotation inverts its complex coefficient. -/
 theorem triangle_rotation_inverse (p : UpperHalfPlane) (u : ℂ) {q : ℂ} (hq : q ≠ 0) (g : G)
     (hg : ∀ z : UpperHalfPlane, triangleCornerCoordinate p u (g • z) =
@@ -1022,42 +1018,29 @@ theorem triangle_reflected_rotation_nonoverlap (p : UpperHalfPlane) {u q s : ℂ
     (triangle_rotation_inverse p u hq0 g hg) hp
     (by simpa only [hqorder] using ha) (by simpa only [hqorder] using hb) hz hw he''
 
-/-- The unit complex number represented by an angle. -/
-def triangleAngleValue (θ : Real.Angle) : ℂ := θ.toCircle
-
-/-- A real angle has its usual complex exponential value. -/
-theorem triangleAngleValue_coe (θ : ℝ) :
-    triangleAngleValue (θ : Real.Angle) = Complex.exp (Complex.I * θ) := by
-  simp only [triangleAngleValue,Real.Angle.toCircle_coe,Circle.coe_exp,mul_comm Complex.I]
-
-/-- Adding angles multiplies their unit complex values. -/
-theorem triangleAngleValue_add (θ φ : Real.Angle) :
-    triangleAngleValue (θ+φ) = triangleAngleValue θ * triangleAngleValue φ := by
-  simp [triangleAngleValue]
-
-/-- Multiplying an angle by a natural number raises its unit value to that power. -/
-theorem triangleAngleValue_nsmul (n : ℕ) (θ : Real.Angle) :
-    triangleAngleValue (n • θ) = triangleAngleValue θ ^ n := by
+/-- Multiplying an angle by a natural number raises its unit complex value to that power. -/
+theorem angle_toCircle_nsmul (n : ℕ) (θ : Real.Angle) :
+    ((n • θ).toCircle : ℂ) = (θ.toCircle : ℂ) ^ n := by
   induction n with
-  | zero => simp [triangleAngleValue]
-  | succ n ih => rw [succ_nsmul,triangleAngleValue_add,ih,pow_succ]
+  | zero => simp
+  | succ n ih => rw [succ_nsmul,Real.Angle.toCircle_add,Circle.coe_mul,ih,pow_succ]
 
 /-- The principal argument recovers a unit complex number. -/
-theorem triangleAngleValue_arg {q : ℂ} (hq : ‖q‖ = 1) :
-    triangleAngleValue (q.arg : Real.Angle) = q := by
-  rw [triangleAngleValue_coe]
-  simpa only [hq,Complex.ofReal_one,one_mul,mul_comm Complex.I] using
-    Complex.norm_mul_exp_arg_mul_I q
+theorem angle_toCircle_arg {q : ℂ} (hq : ‖q‖ = 1) :
+    ((q.arg : Real.Angle).toCircle : ℂ) = q := by
+  rw [Real.Angle.toCircle_coe,Circle.coe_exp]
+  simpa only [hq,Complex.ofReal_one,one_mul] using Complex.norm_mul_exp_arg_mul_I q
 
 /-- An open arc centered halfway through an angular interval has that interval as real parameters. -/
 theorem triangle_arc_polar {α : ℝ} {θ c : Real.Angle}
     (h : θ ∈ Metric.ball (c + (α/2 : ℝ)) (α/2)) :
     ∃ φ : ℝ, 0 < φ ∧ φ < α ∧
-      triangleAngleValue θ = triangleAngleValue c * Complex.exp (Complex.I * φ) := by
+      (θ.toCircle : ℂ) = (c.toCircle : ℂ) * Complex.exp (Complex.I * φ) := by
   obtain ⟨t,ht,he⟩ := triangle_angle_ball h
   refine ⟨α/2+t,by linarith [(abs_lt.mp ht).1],by linarith [(abs_lt.mp ht).2],?_⟩
-  rw [he,triangleAngleValue_add,triangleAngleValue_add,triangleAngleValue_coe,
-    triangleAngleValue_coe,mul_assoc,← Complex.exp_add]
+  rw [he,Real.Angle.toCircle_add,Circle.coe_mul,Real.Angle.toCircle_add,Circle.coe_mul,
+    Real.Angle.toCircle_coe,Circle.coe_exp,Real.Angle.toCircle_coe,Circle.coe_exp,mul_assoc,
+    ← Complex.exp_add]
   congr 2
   push_cast
   ring
@@ -1066,13 +1049,13 @@ theorem triangle_arc_polar {α : ℝ} {θ c : Real.Angle}
 theorem triangle_reflected_arc_polar {α : ℝ} {θ c : Real.Angle}
     (h : θ ∈ Metric.ball (c - (α/2 : ℝ)) (α/2)) :
     ∃ φ : ℝ, 0 < φ ∧ φ < α ∧
-      triangleAngleValue θ = triangleAngleValue c * conj (Complex.exp (Complex.I * φ)) := by
+      (θ.toCircle : ℂ) = (c.toCircle : ℂ) * conj (Complex.exp (Complex.I * φ)) := by
   obtain ⟨t,ht,he⟩ := triangle_angle_ball h
   refine ⟨α/2-t,by linarith [(abs_lt.mp ht).2],by linarith [(abs_lt.mp ht).1],?_⟩
   have he' : θ = c + ((t-α/2 : ℝ) : Real.Angle) := by
     rw [he,Real.Angle.coe_sub]
     abel
-  rw [he',triangleAngleValue_add,triangleAngleValue_coe,triangle_exp_conj]
+  rw [he',Real.Angle.toCircle_add,Circle.coe_mul,Real.Angle.toCircle_coe,Circle.coe_exp,triangle_exp_conj]
   congr 2
   push_cast
   ring
@@ -1114,14 +1097,14 @@ theorem triangle_arc_chamber_lift (p : UpperHalfPlane) {u q s : ℂ}
     (j : ℕ) (b : Bool) {θ : Real.Angle}
     (hθ : θ ∈ Metric.ball (triangleDihedralArcCenter q s α j b) (α/2)) :
     ∃ z : UpperHalfPlane, z ∈ T.chamber ∧
-      (ε/2 : ℝ) * triangleAngleValue θ =
+      (ε/2 : ℝ) * (θ.toCircle : ℂ) =
         q^j * (if b then s * conj (triangleCornerCoordinate p u z) else triangleCornerCoordinate p u z) := by
   cases b
   · obtain ⟨φ,hφ,hφα,hθφ⟩ := triangle_arc_polar (by simpa only [triangleDihedralArcCenter,Bool.false_eq_true,ite_false] using hθ)
     obtain ⟨z,hz,hcoord⟩ := triangle_sector_radial_point T p hu hε hε1 hsector hφ hφα
     refine ⟨z,hz,?_⟩
     simp only [Bool.false_eq_true,ite_false]
-    rw [hθφ,triangleAngleValue_nsmul,triangleAngleValue_arg hq,hcoord]
+    rw [hθφ,angle_toCircle_nsmul,angle_toCircle_arg hq,hcoord]
     ring
   · have hθ' : θ ∈ Metric.ball
         ((j • (q.arg : Real.Angle) + (s.arg : Real.Angle)) - (α/2 : ℝ)) (α/2) := by
@@ -1130,8 +1113,8 @@ theorem triangle_arc_chamber_lift (p : UpperHalfPlane) {u q s : ℂ}
     obtain ⟨z,hz,hcoord⟩ := triangle_sector_radial_point T p hu hε hε1 hsector hφ hφα
     refine ⟨z,hz,?_⟩
     simp only [ite_true]
-    rw [hθφ,triangleAngleValue_add,triangleAngleValue_nsmul,triangleAngleValue_arg hq,
-      triangleAngleValue_arg hs,hcoord,map_mul]
+    rw [hθφ,Real.Angle.toCircle_add,Circle.coe_mul,angle_toCircle_nsmul,angle_toCircle_arg hq,
+      angle_toCircle_arg hs,hcoord,map_mul]
     simp only [Complex.conj_ofReal]
     ring
 
