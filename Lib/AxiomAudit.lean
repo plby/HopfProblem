@@ -15103,3 +15103,10 @@ is an evidence command rather than library content.
 #print axioms Glue.diagramHomeomorph_identity
 #check @Glue.diagramHomeomorph_composition
 #print axioms Glue.diagramHomeomorph_composition
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness` (Noether complement B15) -/
+
+#check @MarkedLatticeExtension.PositiveOrder.finite_affine_iterate
+#print axioms MarkedLatticeExtension.PositiveOrder.finite_affine_iterate
+#check @MarkedLatticeExtension.PositiveOrder.affine_coprime_free
+#print axioms MarkedLatticeExtension.PositiveOrder.affine_coprime_free

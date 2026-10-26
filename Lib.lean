@@ -912,6 +912,7 @@ import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
 import Lib.GroupTheory.AffineLatticeExtension.PositiveRealization
 import Lib.Topology.Covering.OrbitComparison
 import Lib.Topology.Gluing.DiagramComparison
+import Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness
 
 /-!
 # Reusable V10 Section 6 library

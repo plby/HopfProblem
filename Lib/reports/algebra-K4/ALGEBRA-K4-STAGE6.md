@@ -40,7 +40,8 @@ representation bodies.
 | B11 | — | 0 | `supplier-only (K3 N43–N46), certified` | — |
 | B12 | — | 0 | `supplier-only (K3 N30–N33), certified` | — |
 | B13 | c5b5712a | 4 | `lake.sh build Lib.Topology.Covering.OrbitComparison → Build completed successfully (8708 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
-| B14 | this commit | 6 | `lake.sh build Lib.Topology.Gluing.DiagramComparison → Build completed successfully (8708 jobs).` | 6 × [propext, Classical.choice, Quot.sound] |
+| B14 | 5b478fe9 | 6 | `lake.sh build Lib.Topology.Gluing.DiagramComparison → Build completed successfully (8708 jobs).` | 6 × [propext, Classical.choice, Quot.sound] |
+| B15 | this commit | 2 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness → Build completed successfully (2629 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
