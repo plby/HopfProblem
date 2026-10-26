@@ -41,62 +41,15 @@ theorem curveMeromorphic_coordinate_independent (f : X → ℂ) (x : X)
     MeromorphicNFAt (f ∘ c.chart.symm) 0 ↔ MeromorphicNFAt (f ∘ d.chart.symm) 0 :=
   (curveMeromorphicNFAt_centered_iff a f x c).trans (curveMeromorphicNFAt_centered_iff a f x d).symm
 
-/-- Infinite meromorphic order is equivalent to vanishing on a neighbourhood of the point. -/
-theorem curveMeromorphicOrder_top_iff (f : X → ℂ) (hf : CurveMeromorphic a f) (x : X) :
-    curveMeromorphicOrder a f x = ⊤ ↔ f =ᶠ[𝓝 x] fun _ => 0 := by
-  letI := a.charts
-  let e := chartAt ℂ x
-  have hx := mem_chart_source ℂ x
-  constructor
-  · intro ho
-    have hz : curveLocalFunction a f x =ᶠ[𝓝 (e x)] fun _ => 0 :=
-      ((hf x).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds analyticAt_const.meromorphicNFAt).mp
-        (meromorphicOrderAt_eq_top_iff.mp ho)
-    filter_upwards [hz.comp_tendsto (e.continuousAt hx),e.open_source.mem_nhds hx] with y hy hye
-    change f (e.symm (e y)) = 0 at hy
-    rwa [e.left_inv hye] at hy
-  · intro hz
-    apply meromorphicOrderAt_eq_top_iff.mpr
-    have hdn : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := by
-      simpa only [e.left_inv hx] using (e.symm.continuousAt (e.map_source hx)).tendsto
-    exact (hz.comp_tendsto hdn).filter_mono nhdsWithin_le_nhds
-
-/-- The points where a normal-form meromorphic curve function vanishes locally form a clopen set. -/
-theorem curveMeromorphic_zeroGerm_clopen (f : X → ℂ) (hf : CurveMeromorphic a f) :
-    IsClopen {x | f =ᶠ[𝓝 x] fun _ => 0} := by
-  letI := a.charts
-  refine ⟨isOpen_compl_iff.mp ?_,isOpen_setOfPred_eventually_nhds⟩
-  rw [isOpen_iff_mem_nhds]
-  intro x hx
-  have ho : curveMeromorphicOrder a f x ≠ ⊤ :=
-    fun h => hx ((curveMeromorphicOrder_top_iff a f hf x).mp h)
-  let e := chartAt ℂ x
-  have hxs := mem_chart_source ℂ x
-  have hn := (meromorphicOrderAt_ne_top_iff_eventually_ne_zero (hf x).meromorphicAt).mp ho
-  have hn' : ∀ᶠ z in 𝓝 (e x), z ≠ e x → curveLocalFunction a f x z ≠ 0 :=
-    eventually_nhdsWithin_iff.mp hn
-  filter_upwards [(e.continuousAt hxs).tendsto hn',e.open_source.mem_nhds hxs] with y hy hys
-  intro hyzero
-  by_cases hyx : y = x
-  · exact hx (hyx ▸ hyzero)
-  · have hey : e y ≠ e x := fun he => hyx (e.injOn hys hxs he)
-    have hfy := hy hey
-    apply hfy
-    change f (e.symm (e y)) = 0
-    rw [e.left_inv hys]
-    exact hyzero.self_of_nhds
-
 /-- A nonzero meromorphic function on a connected curve has finite order at every point. -/
 theorem curveMeromorphic_finite_order (f : X → ℂ) (hf : CurveMeromorphic a f)
     (hnonzero : ∃ x, f x ≠ 0) (x : X) : curveMeromorphicOrder a f x ≠ ⊤ := by
   intro ho
-  have hx := (curveMeromorphicOrder_top_iff a f hf x).mp ho
-  have hU := (curveMeromorphic_zeroGerm_clopen a f hf).eq_univ ⟨x,hx⟩
+  have h0 : CurveMeromorphic a (fun _ => (0 : ℂ)) := fun _ => analyticAt_const.meromorphicNFAt
+  have he := curveMeromorphic_eq_of_eventuallyEq a f _ hf h0 x
+    ((curveMeromorphicOrder_top_iff a f hf x).mp ho)
   obtain ⟨y,hy⟩ := hnonzero
-  have hyzero : f =ᶠ[𝓝 y] fun _ => 0 := by
-    have hm : y ∈ {x | f =ᶠ[𝓝 x] fun _ => 0} := by rw [hU]; trivial
-    exact hm
-  exact hy hyzero.self_of_nhds
+  exact hy (congrFun he y)
 
 /-- A normal-form meromorphic function on a complex curve is holomorphic exactly when all orders are nonnegative. -/
 theorem curveMeromorphic_holomorphic_iff (f : X → ℂ) (hf : CurveMeromorphic a f) :
@@ -138,59 +91,6 @@ theorem curveRoot_equal_powers {r : ℕ} (hr : 0 < r) {ζ : ℂ}
   exact ⟨j,(hA.eventuallyEq_nhdsNE_iff_eventuallyEq_nhds hBj).mp
     ((MeromorphicAt.frequently_eq_iff_eventuallyEq hA.meromorphicAt hBj.meromorphicAt).mp hj)⟩
 
-/-- Equality of curve functions near a point is equivalent to equality in its preferred coordinate. -/
-theorem curveRoot_eventuallyEq_iff (f g : X → ℂ) (x : X) :
-    (letI := a.charts
-     curveLocalFunction a f x =ᶠ[𝓝 (chartAt ℂ x x)] curveLocalFunction a g x) ↔
-    f =ᶠ[𝓝 x] g := by
-  letI := a.charts
-  let e := chartAt ℂ x
-  have hx := mem_chart_source ℂ x
-  constructor
-  · intro h
-    filter_upwards [h.comp_tendsto (e.continuousAt hx),e.open_source.mem_nhds hx] with y hy hys
-    change f (e.symm (e y)) = g (e.symm (e y)) at hy
-    rwa [e.left_inv hys] at hy
-  · intro h
-    apply h.comp_tendsto
-    simpa only [e.left_inv hx] using (e.symm.continuousAt (e.map_source hx)).tendsto
-
-/-- Equality germs of two meromorphic curve functions form an open and closed set. -/
-theorem curveRoot_equalGerm_clopen (f g : X → ℂ)
-    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) :
-    IsClopen {x | f =ᶠ[𝓝 x] g} := by
-  letI := a.charts
-  refine ⟨isOpen_compl_iff.mp ?_,isOpen_setOfPred_eventually_nhds⟩
-  rw [isOpen_iff_mem_nhds]
-  intro x hx
-  let e := chartAt ℂ x
-  have hxs := mem_chart_source ℂ x
-  have hn : ∀ᶠ z in 𝓝[≠] (e x), curveLocalFunction a f x z ≠ curveLocalFunction a g x z := by
-    rw [← Filter.not_frequently]
-    intro h
-    apply hx
-    apply (curveRoot_eventuallyEq_iff a f g x).mp
-    exact ((hf x).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds (hg x)).mp
-      ((MeromorphicAt.frequently_eq_iff_eventuallyEq (hf x).meromorphicAt (hg x).meromorphicAt).mp h)
-  have hn' := eventually_nhdsWithin_iff.mp hn
-  filter_upwards [(e.continuousAt hxs).tendsto hn',e.open_source.mem_nhds hxs] with y hy hys
-  intro he
-  by_cases hyx : y = x
-  · exact hx (hyx ▸ he)
-  · have hey : e y ≠ e x := fun h => hyx (e.injOn hys hxs h)
-    apply hy hey
-    change f (e.symm (e y)) = g (e.symm (e y))
-    rw [e.left_inv hys]
-    exact he.self_of_nhds
-
-/-- Two meromorphic curve functions agreeing near one point agree everywhere. -/
-theorem curveRoot_eq_of_germ (f g : X → ℂ) (hf : CurveMeromorphic a f)
-    (hg : CurveMeromorphic a g) (x : X) (he : f =ᶠ[𝓝 x] g) : f = g := by
-  have hU := (curveRoot_equalGerm_clopen a f g hf hg).eq_univ ⟨x,he⟩
-  funext y
-  have hy : y ∈ {x | f =ᶠ[𝓝 x] g} := by rw [hU]; trivial
-  exact hy.self_of_nhds
-
 /-- Meromorphic roots agreeing at a point with nonzero value agree everywhere. -/
 theorem curveMeromorphic_root_based_unique (r : ℕ) (hr : 0 < r)
     (f g h : X → ℂ) (hg : CurveMeromorphic a g) (hh : CurveMeromorphic a h)
@@ -202,11 +102,11 @@ theorem curveMeromorphic_root_based_unique (r : ℕ) (hr : 0 < r)
   obtain ⟨j,hj⟩ := curveRoot_equal_powers hr hζ (hg x₀) (hh x₀)
     (Filter.Eventually.of_forall fun z => (hgpow _).trans (hhpow _).symm)
   have he : g =ᶠ[𝓝 x₀] fun x => ζ^j.val * h x :=
-    (curveRoot_eventuallyEq_iff a g (fun x => ζ^j.val * h x) x₀).mp hj
+    (curveLocalFunction_eventuallyEq_iff a g (fun x => ζ^j.val * h x) x₀).mp hj
   have hh0 : h x₀ ≠ 0 := fun hz => hf₀ (by rw [← hhpow x₀,hz,zero_pow hr.ne'])
   have hz : ζ^j.val = 1 := (mul_right_cancel₀ hh0
     (he.self_of_nhds.symm.trans (hbase.trans (one_mul _).symm)))
-  apply curveRoot_eq_of_germ a g h hg hh x₀
+  apply curveMeromorphic_eq_of_eventuallyEq a g h hg hh x₀
   simpa only [hz,one_mul] using he
 
 
@@ -476,20 +376,20 @@ theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
       have hp : (fun z => k z ^ r) =ᶠ[𝓝 y] fun z => g z ^ r := by
         filter_upwards [hW.mem_nhds hyW,hV.mem_nhds hy] with z hzW hzV
         exact (hkp hzW).trans (hgp z hzV).symm
-      have hc := (curveRoot_eventuallyEq_iff a (fun z => k z ^ r) (fun z => g z ^ r) y).mpr hp
+      have hc := (curveLocalFunction_eventuallyEq_iff a (fun z => k z ^ r) (fun z => g z ^ r) y).mpr hp
       obtain ⟨j,hj⟩ := curveRoot_equal_powers hr hζ (hk y hyW) (hg y hy) hc
       refine ⟨j,hq.trans (Filter.Germ.coe_eq.mpr ?_)⟩
-      exact (curveRoot_eventuallyEq_iff a k (φ j) y).mp hj
+      exact (curveLocalFunction_eventuallyEq_iff a k (φ j) y).mp hj
     · intro y hy i j he
       have hgn : ¬ curveLocalFunction a g y =ᶠ[𝓝 (chartAt ℂ y y)] fun _ => 0 := by
         intro hzero
-        have hgzero : g =ᶠ[𝓝 y] fun _ => 0 := (curveRoot_eventuallyEq_iff a g (fun _ => 0) y).mp hzero
+        have hgzero : g =ᶠ[𝓝 y] fun _ => 0 := (curveLocalFunction_eventuallyEq_iff a g (fun _ => 0) y).mp hzero
         apply curveMeromorphic_finite_order a f hf hnonzero y
         apply (curveMeromorphicOrder_top_iff a f hf y).mpr
         filter_upwards [hgzero,hV.mem_nhds hy] with z hz0 hzV
         rw [← hgp z hzV,hz0,zero_pow hr.ne']
       apply liftGerm_root_germ_injective hζ hgn i j
-      exact (curveRoot_eventuallyEq_iff a (φ i) (φ j) y).mpr (Filter.Germ.coe_eq.mp he)
+      exact (curveLocalFunction_eventuallyEq_iff a (φ i) (φ j) y).mpr (Filter.Germ.coe_eq.mp he)
   refine ⟨fun x => (hevery x).1,?_⟩
   intro x
   obtain ⟨g⟩ := (hevery x).2
@@ -508,7 +408,7 @@ theorem curveRoot_section_meromorphic (s : X → CurveRootSpace a r f)
       (show s x ∈ curveRootBasic a r f V φ from ⟨hx,hg⟩)
     filter_upwards [hs.continuousAt hB] with w hw
     exact (curveRootEvaluation_germ a r f (s w).1 (s w).2 φ hw.2).trans (congrArg φ (hπ w))
-  exact (meromorphicNFAt_congr ((curveRoot_eventuallyEq_iff a _ _ x).mpr he)).mpr (hφ x hxV)
+  exact (meromorphicNFAt_congr ((curveLocalFunction_eventuallyEq_iff a _ _ x).mpr he)).mpr (hφ x hxV)
 
 /-- A nonzero meromorphic function on a simply connected curve has a meromorphic root when its orders are divisible by the root degree. -/
 theorem curveMeromorphic_root [SimplyConnectedSpace X] (r : ℕ) (hr : 0 < r)

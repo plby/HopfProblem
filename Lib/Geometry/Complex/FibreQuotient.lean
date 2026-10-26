@@ -33,20 +33,6 @@ structure ExactLatticeExtension where
   translation_shift : ∀ v : Λ, D.shift (translations (Multiplicative.ofAdd v)) = v.val
 variable (K : ExactLatticeExtension (G := G) D Λ)
 
-/-- The affine map on the real vector space associated with an element of the extension. -/
-def extensionAffine (g : T) (v : V) : V := D.linear g v + D.shift g
-
-theorem extensionAffine_one (v : V) : extensionAffine D 1 v = v := by
-  simp [extensionAffine, D.shift_one]
-  rfl
-
-theorem extensionAffine_mul (g h : T) (v : V) :
-    extensionAffine D (g*h) v = extensionAffine D g (extensionAffine D h v) := by
-  simp only [extensionAffine, D.shift_mul, map_mul, map_add]
-  change D.linear g (D.linear h v) + (D.linear g (D.shift h) + D.shift g) =
-    (D.linear g (D.linear h v) + D.linear g (D.shift h)) + D.shift g
-  abel
-
 theorem extensionAffine_translation (v : Λ) (w : V) :
     extensionAffine D (K.translations (Multiplicative.ofAdd v)) w = w + v.val := by
   simp only [extensionAffine, K.translation_linear, K.translation_shift, ContinuousLinearEquiv.refl_apply]
@@ -183,19 +169,6 @@ instance extensionFibreTopology (b : B) : TopologicalSpace (ExtensionFibre D Λ 
 theorem extension_translation_base (v : Λ) (b : B) :
     K.translations (Multiplicative.ofAdd v) • b = b := by
   apply (K.base_kernel _).2 ⟨Multiplicative.ofAdd v,rfl⟩
-
-omit K in
-/-- Equality in the total affine quotient is equality up to an affine element. -/
-theorem constantAffineMk_eq_iff (b c : B) (v w : V) :
-    constantAffineMk D (b,v) = constantAffineMk D (c,w) ↔
-      ∃ g : T, g • c = b ∧ extensionAffine D g w = v := by
-  change Quotient.mk _ (b,v) = Quotient.mk _ (c,w) ↔ _
-  rw [Quotient.eq]
-  constructor
-  · rintro ⟨g,hg⟩
-    exact ⟨g,congrArg Prod.fst hg,congrArg Prod.snd hg⟩
-  · rintro ⟨g,hb,hv⟩
-    exact ⟨g,Prod.ext hb hv⟩
 
 /-- Lattice-equivalent vectors determine the same point over a fixed base point. -/
 theorem constantAffineMk_lattice (b : B) (v w : V) (h : Λ.mkQ v = Λ.mkQ w) :

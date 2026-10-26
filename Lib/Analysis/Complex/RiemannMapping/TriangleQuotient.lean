@@ -118,6 +118,82 @@ theorem curveMeromorphicOrder_chart (f : X → ℂ) (hf : CurveMeromorphic a f)
     (f := curveLocalFunction a f x) hta hd
   rw [ht0] at hord
   exact hord.symm.trans (meromorphicOrderAt_congr (hcomp.filter_mono nhdsWithin_le_nhds))
+
+/-- Infinite meromorphic order is equivalent to vanishing on a neighbourhood of the point. -/
+theorem curveMeromorphicOrder_top_iff (f : X → ℂ) (hf : CurveMeromorphic a f) (x : X) :
+    curveMeromorphicOrder a f x = ⊤ ↔ f =ᶠ[𝓝 x] fun _ => 0 := by
+  letI := a.charts
+  let e := chartAt ℂ x
+  have hx := mem_chart_source ℂ x
+  constructor
+  · intro ho
+    have hz : curveLocalFunction a f x =ᶠ[𝓝 (e x)] fun _ => 0 :=
+      ((hf x).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds analyticAt_const.meromorphicNFAt).mp
+        (meromorphicOrderAt_eq_top_iff.mp ho)
+    filter_upwards [hz.comp_tendsto (e.continuousAt hx),e.open_source.mem_nhds hx] with y hy hye
+    change f (e.symm (e y)) = 0 at hy
+    rwa [e.left_inv hye] at hy
+  · intro hz
+    apply meromorphicOrderAt_eq_top_iff.mpr
+    have hdn : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := by
+      simpa only [e.left_inv hx] using (e.symm.continuousAt (e.map_source hx)).tendsto
+    exact (hz.comp_tendsto hdn).filter_mono nhdsWithin_le_nhds
+
+/-- Equality of curve functions near a point is equivalent to equality in its preferred coordinate. -/
+theorem curveLocalFunction_eventuallyEq_iff (f g : X → ℂ) (x : X) :
+    (letI := a.charts
+     curveLocalFunction a f x =ᶠ[𝓝 (chartAt ℂ x x)] curveLocalFunction a g x) ↔
+    f =ᶠ[𝓝 x] g := by
+  letI := a.charts
+  let e := chartAt ℂ x
+  have hx := mem_chart_source ℂ x
+  constructor
+  · intro h
+    filter_upwards [h.comp_tendsto (e.continuousAt hx),e.open_source.mem_nhds hx] with y hy hys
+    change f (e.symm (e y)) = g (e.symm (e y)) at hy
+    rwa [e.left_inv hys] at hy
+  · intro h
+    apply h.comp_tendsto
+    simpa only [e.left_inv hx] using (e.symm.continuousAt (e.map_source hx)).tendsto
+
+/-- Identity theorem: the points near which two normal-form meromorphic curve functions agree
+form a clopen set. -/
+theorem curveMeromorphic_eventuallyEq_isClopen (f g : X → ℂ)
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) :
+    IsClopen {x | f =ᶠ[𝓝 x] g} := by
+  letI := a.charts
+  refine ⟨isOpen_compl_iff.mp ?_,isOpen_setOfPred_eventually_nhds⟩
+  rw [isOpen_iff_mem_nhds]
+  intro x hx
+  let e := chartAt ℂ x
+  have hxs := mem_chart_source ℂ x
+  have hn : ∀ᶠ z in 𝓝[≠] (e x), curveLocalFunction a f x z ≠ curveLocalFunction a g x z := by
+    rw [← Filter.not_frequently]
+    intro h
+    apply hx
+    apply (curveLocalFunction_eventuallyEq_iff a f g x).mp
+    exact ((hf x).eventuallyEq_nhdsNE_iff_eventuallyEq_nhds (hg x)).mp
+      ((MeromorphicAt.frequently_eq_iff_eventuallyEq (hf x).meromorphicAt (hg x).meromorphicAt).mp h)
+  have hn' := eventually_nhdsWithin_iff.mp hn
+  filter_upwards [(e.continuousAt hxs).tendsto hn',e.open_source.mem_nhds hxs] with y hy hys
+  intro he
+  by_cases hyx : y = x
+  · exact hx (hyx ▸ he)
+  · have hey : e y ≠ e x := fun h => hyx (e.injOn hys hxs h)
+    apply hy hey
+    change f (e.symm (e y)) = g (e.symm (e y))
+    rw [e.left_inv hys]
+    exact he.self_of_nhds
+
+/-- Identity theorem: on a connected curve, two normal-form meromorphic functions agreeing near
+one point agree everywhere. -/
+theorem curveMeromorphic_eq_of_eventuallyEq [PreconnectedSpace X] (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) (x : X) (he : f =ᶠ[𝓝 x] g) : f = g := by
+  have hU := (curveMeromorphic_eventuallyEq_isClopen a f g hf hg).eq_univ ⟨x,he⟩
+  funext y
+  have hy : y ∈ {x | f =ᶠ[𝓝 x] g} := by rw [hU]; trivial
+  exact hy.self_of_nhds
+
 end
 end ComplexGeometry
 end
