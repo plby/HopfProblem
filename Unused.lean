@@ -24,6 +24,9 @@ import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Center.Native.Algebra.AffineDeckComparison
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
+import Unused.Geometry.Complex.FibreQuotient
+import Unused.Geometry.Complex.Surface.BranchedCover
+import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -80,4 +83,8 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).
+* `Unused.Geometry.Complex.FibreQuotient`, `Unused.Geometry.Complex.Surface.BranchedCover`,
+  `Unused.Analysis.Complex.RiemannMapping.TriangleQuotient`: the dead helpers of the native
+  period-plane packet, one module per source file (receipt
+  `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`, "Review fixes 2026-10-26").
 -/

@@ -129,6 +129,9 @@ import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.AffineDeckComparison
 import Center.Native.Algebra.ExteriorForm
 import Center.Native.Algebra.SquareZeroQuotient
+import Center.Native.Complex.Geometry
+import Center.Native.Complex.Marking
+import Center.Native.Complex.ScalarLift
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2243,3 +2246,101 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.nativeSquareZeroCharacter
 #check @Center.Native.Algebra.native_squareZero_character_exact
 #print axioms Center.Native.Algebra.native_squareZero_character_exact
+#check @Center.Native.Complex.nativeFullLattice
+#print axioms Center.Native.Complex.nativeFullLattice
+#check @Center.Native.Complex.nativeFullLattice_mem
+#print axioms Center.Native.Complex.nativeFullLattice_mem
+#check @Center.Native.Complex.nativeFullLattice_discrete
+#print axioms Center.Native.Complex.nativeFullLattice_discrete
+#check @Center.Native.Complex.nativeFullLattice_full
+#print axioms Center.Native.Complex.nativeFullLattice_full
+#check @Center.Native.Complex.nativeDeckProjection
+#print axioms Center.Native.Complex.nativeDeckProjection
+#check @Center.Native.Complex.nativeDeckBaseAction
+#print axioms Center.Native.Complex.nativeDeckBaseAction
+#check @Center.Native.Complex.nativeDeckAffine
+#print axioms Center.Native.Complex.nativeDeckAffine
+#check @Center.Native.Complex.nativeExactExtension
+#print axioms Center.Native.Complex.nativeExactExtension
+#check @Center.Native.Complex.nativeExactExtension_project
+#print axioms Center.Native.Complex.nativeExactExtension_project
+#check @Center.Native.Complex.nativeDeckAffine_coordinates
+#print axioms Center.Native.Complex.nativeDeckAffine_coordinates
+#check @Center.Native.Complex.nativeDeck_exact_kernel
+#print axioms Center.Native.Complex.nativeDeck_exact_kernel
+#check @Center.Native.Complex.nativeDeck_free_proper
+#print axioms Center.Native.Complex.nativeDeck_free_proper
+#check @Center.Native.Complex.nativeAffineQuotientHomeomorph
+#print axioms Center.Native.Complex.nativeAffineQuotientHomeomorph
+#check @Center.Native.Complex.nativeAffineQuotientHomeomorph_mk
+#print axioms Center.Native.Complex.nativeAffineQuotientHomeomorph_mk
+#check @Center.Native.Complex.nativeFirstPoint
+#print axioms Center.Native.Complex.nativeFirstPoint
+#check @Center.Native.Complex.nativeSecondPoint
+#print axioms Center.Native.Complex.nativeSecondPoint
+#check @Center.Native.Complex.nativeTriangle
+#print axioms Center.Native.Complex.nativeTriangle
+#check @Center.Native.Complex.nativeTriangle_chamber
+#print axioms Center.Native.Complex.nativeTriangle_chamber
+#check @Center.Native.Complex.nativeTriangle_marking
+#print axioms Center.Native.Complex.nativeTriangle_marking
+#check @Center.Native.Complex.native_geometric_inputs
+#print axioms Center.Native.Complex.native_geometric_inputs
+
+#check @Center.Native.Complex.cuspParameter
+#print axioms Center.Native.Complex.cuspParameter
+#check @Center.Native.Complex.cuspExponential
+#print axioms Center.Native.Complex.cuspExponential
+#check @Center.Native.Complex.cuspParameter_formula
+#print axioms Center.Native.Complex.cuspParameter_formula
+#check @Center.Native.Complex.cuspParameter_positive
+#print axioms Center.Native.Complex.cuspParameter_positive
+#check @Center.Native.Complex.cuspParameter_holomorphic
+#print axioms Center.Native.Complex.cuspParameter_holomorphic
+#check @Center.Native.Complex.cuspParameter_shift
+#print axioms Center.Native.Complex.cuspParameter_shift
+#check @Center.Native.Complex.cuspExponential_shift
+#print axioms Center.Native.Complex.cuspExponential_shift
+#check @Center.Native.Complex.nativeFirstMobius
+#print axioms Center.Native.Complex.nativeFirstMobius
+#check @Center.Native.Complex.nativeSecondMobius
+#print axioms Center.Native.Complex.nativeSecondMobius
+#check @Center.Native.Complex.nativeReflectionS
+#print axioms Center.Native.Complex.nativeReflectionS
+#check @Center.Native.Complex.nativeReflectionU
+#print axioms Center.Native.Complex.nativeReflectionU
+#check @Center.Native.Complex.nativeReflectionV
+#print axioms Center.Native.Complex.nativeReflectionV
+#check @Center.Native.Complex.native_generator_formulas
+#print axioms Center.Native.Complex.native_generator_formulas
+#check @Center.Native.Complex.native_fixed_point_characters
+#print axioms Center.Native.Complex.native_fixed_point_characters
+#check @Center.Native.Complex.nativeTriangle_reflections
+#print axioms Center.Native.Complex.nativeTriangle_reflections
+#check @Center.Native.Complex.nativeCuspHomeomorph
+#print axioms Center.Native.Complex.nativeCuspHomeomorph
+#check @Center.Native.Complex.nativeCuspHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCuspHomeomorph_apply
+#check @Center.Native.Complex.nativeCuspHomeomorph_biholomorphic
+#print axioms Center.Native.Complex.nativeCuspHomeomorph_biholomorphic
+#check @Center.Native.Complex.nativeCusp_primitive
+#print axioms Center.Native.Complex.nativeCusp_primitive
+#check @Center.Native.Complex.nativeTriangle_cusp_strip
+#print axioms Center.Native.Complex.nativeTriangle_cusp_strip
+
+#check @Center.Native.Complex.nativeCoarseCoordinate
+#print axioms Center.Native.Complex.nativeCoarseCoordinate
+#check @Center.Native.Complex.nativeCoarseCoordinate_holomorphic
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_holomorphic
+#check @Center.Native.Complex.ScalarLiftCondition
+#print axioms Center.Native.Complex.ScalarLiftCondition
+#check @Center.Native.Complex.scalarLift_exists_unique
+#print axioms Center.Native.Complex.scalarLift_exists_unique
+#check @Center.Native.Complex.scalarLift
+#print axioms Center.Native.Complex.scalarLift
+#check @Center.Native.Complex.scalarLift_spec
+#print axioms Center.Native.Complex.scalarLift_spec
+#check @Center.Native.Complex.scalarLift_finite_marking
+#print axioms Center.Native.Complex.scalarLift_finite_marking
+#check @Center.Native.Complex.scalarLift_cusp
+#print axioms Center.Native.Complex.scalarLift_cusp

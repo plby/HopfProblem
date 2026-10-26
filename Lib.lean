@@ -884,6 +884,19 @@ import Lib.LinearAlgebra.SquareZero.Quotient
 import Lib.LinearAlgebra.ExteriorPower.VolumeDuality
 import Lib.RepresentationTheory.MarkedExtensionCohomology
 
+import Lib.Geometry.Complex.FlatSections
+import Lib.Geometry.Complex.FibreQuotient
+import Lib.Analysis.Complex.RiemannMapping.TriangleGeometry
+import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Lib.Geometry.Complex.Surface.BranchedCover
+import Lib.Geometry.Complex.Surface.MeromorphicRoot
+import Lib.Geometry.Complex.Uniformization.ModularTriangle
+import Lib.Geometry.Complex.Cusp.NormalForm
+import Lib.Geometry.Complex.Toric.UnitAction
+import Lib.Geometry.Complex.PeriodPlane.MarkedCusp
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Lib.Analysis.Complex.StripCompactification
+
 /-!
 # Reusable V10 Section 6 library
 

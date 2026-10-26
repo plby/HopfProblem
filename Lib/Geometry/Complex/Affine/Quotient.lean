@@ -29,6 +29,34 @@ instance constantAffineQuotientTopology : TopologicalSpace (ConstantAffineQuotie
 def constantAffineMk (p : B × V) : ConstantAffineQuotient D :=
   letI := D.action
   Quotient.mk _ p
+
+/-- The affine map on the real vector space associated with a group element. -/
+def extensionAffine (g : G) (v : V) : V := D.linear g v + D.shift g
+
+/-- The identity acts as the identity affine map. -/
+theorem extensionAffine_one (v : V) : extensionAffine D 1 v = v := by
+  simp [extensionAffine, D.shift_one]
+  rfl
+
+/-- The affine maps compose as the group multiplies. -/
+theorem extensionAffine_mul (g h : G) (v : V) :
+    extensionAffine D (g*h) v = extensionAffine D g (extensionAffine D h v) := by
+  simp only [extensionAffine, D.shift_mul, map_mul, map_add]
+  change D.linear g (D.linear h v) + (D.linear g (D.shift h) + D.shift g) =
+    (D.linear g (D.linear h v) + D.linear g (D.shift h)) + D.shift g
+  abel
+
+/-- Equality in the total affine quotient is equality up to an affine element. -/
+theorem constantAffineMk_eq_iff (b c : B) (v w : V) :
+    constantAffineMk D (b,v) = constantAffineMk D (c,w) ↔
+      ∃ g : G, g • c = b ∧ extensionAffine D g w = v := by
+  change Quotient.mk _ (b,v) = Quotient.mk _ (c,w) ↔ _
+  rw [Quotient.eq]
+  constructor
+  · rintro ⟨g,hg⟩
+    exact ⟨g,congrArg Prod.fst hg,congrArg Prod.snd hg⟩
+  · rintro ⟨g,hb,hv⟩
+    exact ⟨g,Prod.ext hb hv⟩
 end
 section
 variable {B : Type uB} [TopologicalSpace B] [T2Space B] [LocallyCompactSpace B] [SecondCountableTopology B]

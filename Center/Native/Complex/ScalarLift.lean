@@ -1,0 +1,419 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Center.Native.Complex.Marking
+import Lib.Geometry.Complex.Uniformization.ModularTriangle
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace Center.Native.Complex
+open ComplexGeometry
+
+/-- The normalized coordinate of the native reflected triangle. -/
+def nativeCoarseCoordinate : UpperHalfPlane → ℂ := triangleCoordinate nativeTriangle
+
+theorem nativeCoarseCoordinate_holomorphic : Hol baseAtlas.charts complexCharts nativeCoarseCoordinate :=
+  triangleCoordinate_holomorphic nativeTriangle
+
+/-- A holomorphic map into the lower half-plane lifting the native coordinate through the modular
+coordinate and intertwining the two native generators with the modular ones. -/
+def ScalarLiftCondition (t : UpperHalfPlane → ℂ) : Prop :=
+  Hol baseAtlas.charts complexCharts t ∧ (∀ z, (t z).im < 0) ∧
+  (∀ z, ∀ ht : (t z).im < 0, modularCoordinate ⟨t z,ht⟩ = nativeCoarseCoordinate z) ∧
+  (∀ z, t (Center.Native.a₁ • z) = (t z-1)/t z) ∧
+  (∀ z, t (Center.Native.a₂ • z) = -1/t z)
+
+/-- The native coordinate takes the prescribed values at its two elliptic vertices. -/
+theorem nativeCoarseCoordinate_values : nativeCoarseCoordinate nativeFirstPoint=0 ∧
+    nativeCoarseCoordinate nativeSecondPoint=1 := by
+  have hv:=trianglePlaneLift_vertex_values nativeTriangle
+  rw [← triangleCoordinate_eq] at hv
+  exact hv
+
+/-- The normalized coordinate is invariant under the native action. -/
+theorem nativeCoarseCoordinate_invariant (g : Center.Native.Γ) (z : UpperHalfPlane) :
+    nativeCoarseCoordinate (g•z)=nativeCoarseCoordinate z := by
+  unfold nativeCoarseCoordinate
+  rw [triangleCoordinate_eq,trianglePlaneLift_smul]
+
+/-- The two native elliptic fibres have multiplicities three and four. -/
+theorem nativeCoarseCoordinate_elliptic_orders (z : UpperHalfPlane) :
+    (nativeCoarseCoordinate z=0 → curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ nativeCoarseCoordinate z=3) ∧
+    (nativeCoarseCoordinate z=1 → curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ nativeCoarseCoordinate z=4) := by
+  constructor
+  · intro hz
+    have he:=hz.trans nativeCoarseCoordinate_values.1.symm
+    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits nativeTriangle z nativeFirstPoint).mp he)
+    change g•nativeFirstPoint=z at hg
+    rw [← hg]
+    exact (triangleMultiplicity_action nativeTriangle g nativeFirstPoint).trans (triangleCoordinate_orders nativeTriangle).1
+  · intro hz
+    have he:=hz.trans nativeCoarseCoordinate_values.2.symm
+    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits nativeTriangle z nativeSecondPoint).mp he)
+    change g•nativeSecondPoint=z at hg
+    rw [← hg]
+    exact (triangleMultiplicity_action nativeTriangle g nativeSecondPoint).trans (triangleCoordinate_orders nativeTriangle).2.1
+
+/-- The native ramification indices are divisible by the modular indices. -/
+theorem scalarLift_ramification (x : UpperHalfPlane)
+    (hx : nativeCoarseCoordinate x∈modularBranchedCover.branchValues)
+    (y : LowerHalfPlane) (hy : modularBranchedCover.map y=nativeCoarseCoordinate x) :
+    ∃ m r : ℕ, 0 < m ∧ 0 < r ∧ curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ nativeCoarseCoordinate x=m ∧
+      curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularBranchedCover.map y=r ∧ r∣m := by
+  change nativeCoarseCoordinate x∈({0,1}:Set ℂ) at hx
+  change modularCoordinate y=nativeCoarseCoordinate x at hy
+  rcases Set.mem_insert_iff.mp hx with hx | hx
+  · exact ⟨3,3,by norm_num,by norm_num,(nativeCoarseCoordinate_elliptic_orders x).1 hx,
+      (modularCoordinate_elliptic_orders y).1 (hy.trans hx),dvd_refl _⟩
+  · have hx:=Set.mem_singleton_iff.mp hx
+    exact ⟨4,2,by norm_num,by norm_num,(nativeCoarseCoordinate_elliptic_orders x).2 hx,
+      (modularCoordinate_elliptic_orders y).2 (hy.trans hx),by norm_num⟩
+
+/-- A regular initial value determines a unique holomorphic modular lift. -/
+theorem scalarLift_based (x : UpperHalfPlane) (hx : nativeCoarseCoordinate x∉({0,1}:Set ℂ))
+    (y : LowerHalfPlane) (hy : modularCoordinate y=nativeCoarseCoordinate x) :
+    ∃! f : UpperHalfPlane → LowerHalfPlane, Hol baseAtlas.charts lowerAtlas.charts f ∧
+      modularCoordinate ∘ f=nativeCoarseCoordinate ∧ f x=y := by
+  exact completedPullback_based_lift_of_covering baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩
+    modularBranchedCover nativeCoarseCoordinate nativeCoarseCoordinate_holomorphic
+    (completedPullback_covering_surjective baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩
+      modularBranchedCover nativeCoarseCoordinate nativeCoarseCoordinate_holomorphic scalarLift_ramification).1 x hx y hy
+
+/-- The native real boundary section. -/
+def nativeRealSection : ℝ → UpperHalfPlane := triangleRealSection nativeTriangle
+/-- The real interval fixes both finite values of a holomorphic lift. -/
+theorem scalarLift_marked_exists : ∃ f : UpperHalfPlane → LowerHalfPlane,
+    Hol baseAtlas.charts lowerAtlas.charts f ∧ modularCoordinate ∘ f=nativeCoarseCoordinate ∧
+      f nativeFirstPoint=modularFirstPoint ∧ f nativeSecondPoint=modularSecondPoint := by
+  have hx : nativeCoarseCoordinate (nativeRealSection (1/2))∉({0,1}:Set ℂ) := by
+    rw [show nativeCoarseCoordinate (nativeRealSection (1/2))=(1/2:ℂ) from by simpa [nativeCoarseCoordinate,nativeRealSection] using triangleRealSection_value nativeTriangle (1/2)]
+    norm_num
+  have hy : modularCoordinate (modularRealSection (1/2))=nativeCoarseCoordinate (nativeRealSection (1/2)) :=
+    (modularRealSection_value _).trans (triangleRealSection_value nativeTriangle _).symm
+  obtain ⟨f,⟨hf,hcomp,hbase⟩,_⟩ := scalarLift_based (nativeRealSection (1/2)) hx (modularRealSection (1/2)) hy
+  have hC (t : ℝ) : modularCoordinate (f (nativeRealSection t))=(t:ℂ) :=
+    (congrFun hcomp (nativeRealSection t)).trans (triangleRealSection_value nativeTriangle t)
+  have hr (t : Set.Ioo (0:ℝ) 1) : (t.val:ℂ)∉({0,1}:Set ℂ) := by
+    simp only [Set.mem_insert_iff,Set.mem_singleton_iff,Complex.ofReal_eq_zero,← Complex.ofReal_one,Complex.ofReal_inj]
+    exact not_or.mpr ⟨ne_of_gt t.property.1,ne_of_lt t.property.2⟩
+  let F : Set.Ioo (0:ℝ) 1 → {y : LowerHalfPlane // modularCoordinate y∉({0,1}:Set ℂ)} :=
+    fun t=>⟨f (nativeRealSection t.val),by rw [hC]; exact hr t⟩
+  let H : Set.Ioo (0:ℝ) 1 → {y : LowerHalfPlane // modularCoordinate y∉({0,1}:Set ℂ)} :=
+    fun t=>⟨modularRealSection t.val,by rw [modularRealSection_value]; exact hr t⟩
+  have hFc : Continuous F := ((hf.continuous.comp (triangleRealSection_continuous nativeTriangle)).comp continuous_subtype_val).subtype_mk _
+  have hHc : Continuous H := ((lowerToUpper.symm.continuous.comp (triangleRealSection_continuous modularTriangle)).comp continuous_subtype_val).subtype_mk _
+  have he : F=H := modularCoordinate_covering.eq_of_comp_eq hFc hHc
+    (by funext t; apply Subtype.ext; exact (hC t.val).trans (modularRealSection_value t.val).symm)
+    ⟨1/2,by norm_num⟩ (Subtype.ext hbase)
+  have heq : Set.EqOn (f ∘ nativeRealSection) modularRealSection (Set.Ioo (0:ℝ) 1) := by
+    intro t ht
+    exact congrArg Subtype.val (congrFun he ⟨t,ht⟩)
+  have hec := heq.closure (hf.continuous.comp (triangleRealSection_continuous nativeTriangle))
+    (lowerToUpper.symm.continuous.comp (triangleRealSection_continuous modularTriangle))
+  rw [closure_Ioo (by norm_num : (0:ℝ) ≠ 1)] at hec
+  have h₀:=hec (show (0:ℝ)∈Set.Icc 0 1 from by norm_num)
+  have h₁:=hec (show (1:ℝ)∈Set.Icc 0 1 from by norm_num)
+  change f (nativeRealSection 0)=modularRealSection 0 at h₀
+  change f (nativeRealSection 1)=modularRealSection 1 at h₁
+  rw [show nativeRealSection 0=nativeFirstPoint from (triangleRealSection_endpoints nativeTriangle).1,
+    modularRealSection_endpoints.1] at h₀
+  rw [show nativeRealSection 1=nativeSecondPoint from (triangleRealSection_endpoints nativeTriangle).2,
+    modularRealSection_endpoints.2] at h₁
+  exact ⟨f,hf,hcomp,h₀,h₁⟩
+
+/-- Two holomorphic modular lifts differ by a single modular transformation. -/
+theorem scalarLift_deck_difference (f h : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hh : Hol baseAtlas.charts lowerAtlas.charts h)
+    (hfc : modularCoordinate ∘ f=nativeCoarseCoordinate)
+    (hhc : modularCoordinate ∘ h=nativeCoarseCoordinate) :
+    ∃ g : ModularLowerGroup, h=fun z=>g.val (f z) := by
+  let x:=nativeRealSection (1/2)
+  have hx : nativeCoarseCoordinate x∉({0,1}:Set ℂ) := by
+    have he : nativeCoarseCoordinate x=(1/2:ℂ) := by simpa [x,nativeRealSection,nativeCoarseCoordinate] using triangleRealSection_value nativeTriangle (1/2)
+    rw [he]
+    norm_num
+  obtain ⟨g,hg⟩ := (modularCoordinate_orbit (h x) (f x)).mp ((congrFun hhc x).trans (congrFun hfc x).symm)
+  obtain ⟨F,hF,huniq⟩ := scalarLift_based x hx (h x) (congrFun hhc x)
+  refine ⟨g,(huniq h ⟨hh,hhc,rfl⟩).trans (huniq (fun z=>g.val (f z)) ⟨?_,?_,hg⟩).symm⟩
+  · exact (modularLower_biholomorphic g).1.comp hf
+  · funext z
+    exact (modularCoordinate_invariant g (f z)).trans (congrFun hfc z)
+
+/-- A lift with the marked elliptic values has orders one and two there. -/
+theorem scalarLift_marked_orders (f : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hc : modularCoordinate ∘ f=nativeCoarseCoordinate)
+    (h₁ : f nativeFirstPoint=modularFirstPoint) (h₂ : f nativeSecondPoint=modularSecondPoint) :
+    curveMultiplicity baseAtlas lowerAtlas f nativeFirstPoint=1 ∧
+    curveMultiplicity baseAtlas lowerAtlas f nativeSecondPoint=2 := by
+  have ho₁:=curveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeFirstPoint
+  have ho₂:=curveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeSecondPoint
+  rw [hc,h₁,modularCoordinate_normalized.2.2.1,(nativeCoarseCoordinate_elliptic_orders nativeFirstPoint).1 nativeCoarseCoordinate_values.1] at ho₁
+  rw [hc,h₂,modularCoordinate_normalized.2.2.2,(nativeCoarseCoordinate_elliptic_orders nativeSecondPoint).2 nativeCoarseCoordinate_values.2] at ho₂
+  constructor
+  · cases he : curveMultiplicity baseAtlas lowerAtlas f nativeFirstPoint with
+    | top => simp [he] at ho₁
+    | coe n =>
+      rw [he] at ho₁
+      norm_cast at ho₁ ⊢
+      omega
+  · cases he : curveMultiplicity baseAtlas lowerAtlas f nativeSecondPoint with
+    | top => simp [he] at ho₂
+    | coe n =>
+      rw [he] at ho₂
+      norm_cast at ho₂ ⊢
+      omega
+
+/-- The tangent character of a lift at a fixed point. -/
+theorem scalarLift_action_character (f : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (g : Center.Native.Γ) (p : UpperHalfPlane)
+    (hp : g•p=p) (B : ℂ → ℂ) (hB : DifferentiableAt ℂ B (f p).val)
+    (he : ∀ z, (f (g•z)).val=B (f z).val)
+    (r : ℕ) (hr : curveMultiplicity baseAtlas lowerAtlas f p=r) :
+    deriv B (f p).val=(deriv (fun w : ℂ=>(g•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe) (p:ℂ))^r := by
+  let F : ℂ → ℂ:=fun w=>(f (UpperHalfPlane.ofComplex w)).val
+  let A : ℂ → ℂ:=fun w=>(g•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe
+  have hFp : F (p:ℂ)=(f p).val := by simp only [F,UpperHalfPlane.ofComplex_apply]
+  have hF : AnalyticAt ℂ F (p:ℂ) := lowerValued_ambient_analytic f hf p
+  have ha : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : UpperHalfPlane=>(g•z : UpperHalfPlane).coe) :=
+    UpperHalfPlane.mdifferentiable_coe.comp ((nativeTriangle.holomorphic g).mdifferentiable one_ne_zero)
+  have hA : DifferentiableAt ℂ A (p:ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp (ha p)
+  have hAp : A (p:ℂ)=(p:ℂ) := by simp only [A,UpperHalfPlane.ofComplex_apply,hp]
+  have hBp : B (F (p:ℂ))=F (p:ℂ) := by rw [hFp,← he,hp]
+  have heq : F ∘ A =ᶠ[𝓝 (p:ℂ)] B ∘ F := Filter.Eventually.of_forall fun w=>by
+    simp only [F,A,Function.comp_def,UpperHalfPlane.ofComplex_apply]
+    exact he _
+  have horder : analyticOrderAt (fun w=>F w-F (p:ℂ)) (p:ℂ)=r := by
+    rw [hFp]
+    exact hr
+  simpa only [hFp] using deriv_eq_deriv_pow_of_intertwining F A B (p:ℂ) hF hA (hFp.symm ▸ hB) hAp hBp r horder heq
+
+/-- Ambient derivatives of the two native actions at their marked points. -/
+theorem scalarLift_native_action_derivatives :
+    deriv (fun w : ℂ=>(Center.Native.a₁•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe) nativeFirstPoint=
+      (-1+(Real.sqrt 3:ℂ)*Complex.I)/2 ∧
+    deriv (fun w : ℂ=>(Center.Native.a₂•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe) nativeSecondPoint=Complex.I := by
+  have he (p : UpperHalfPlane) : ∀ᶠ w : ℂ in 𝓝 (p:ℂ), 0<w.im :=
+    UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos
+  have h₁ : (fun w : ℂ=>(Center.Native.a₁•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe) =ᶠ[𝓝 (nativeFirstPoint:ℂ)] nativeFirstMobius := by
+    filter_upwards [he nativeFirstPoint] with w hw
+    have h:=(native_generator_formulas (UpperHalfPlane.ofComplex w)).1
+    simpa only [UpperHalfPlane.ofComplex_apply_of_im_pos hw] using h
+  have h₂ : (fun w : ℂ=>(Center.Native.a₂•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe) =ᶠ[𝓝 (nativeSecondPoint:ℂ)] nativeSecondMobius := by
+    filter_upwards [he nativeSecondPoint] with w hw
+    have h:=(native_generator_formulas (UpperHalfPlane.ofComplex w)).2.1
+    simpa only [UpperHalfPlane.ofComplex_apply_of_im_pos hw] using h
+  exact ⟨h₁.deriv_eq.trans (nativeFirstMobius_deriv.trans exp_two_pi_mul_I_div_three),h₂.deriv_eq.trans nativeSecondMobius_deriv⟩
+
+/-- A lift marked at the two elliptic points has the literal second generator law. -/
+theorem scalarLift_second_equivariance (f : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hc : modularCoordinate ∘ f=nativeCoarseCoordinate)
+    (h₁ : f nativeFirstPoint=modularFirstPoint) (h₂ : f nativeSecondPoint=modularSecondPoint) :
+    ∀ z, (f (Center.Native.a₂•z)).val= -1/(f z).val := by
+  have hcomp : modularCoordinate ∘ (fun z=>f (Center.Native.a₂•z))=nativeCoarseCoordinate := by
+    funext z
+    exact (congrFun hc _).trans (nativeCoarseCoordinate_invariant _ _)
+  obtain ⟨g,hg⟩ := scalarLift_deck_difference f (fun z=>f (Center.Native.a₂•z)) hf
+    (hf.comp (nativeTriangle.holomorphic Center.Native.a₂)) hc hcomp
+  have hfix : g.val modularSecondPoint=modularSecondPoint := by
+    have he:=congrFun hg nativeSecondPoint
+    rw [nativeVertices_fixed.2,h₂] at he
+    exact he.symm
+  rcases modularSecondPoint_stabilizer_cases g hfix with hgid | hgid
+  · have he : ∀ z, (f (Center.Native.a₂•z)).val=(f z).val := by
+      intro z
+      rw [congrFun hg z,hgid]
+      rfl
+    have hchar:=scalarLift_action_character f hf Center.Native.a₂ nativeSecondPoint nativeVertices_fixed.2
+      id differentiableAt_id he 2 (scalarLift_marked_orders f hf hc h₁ h₂).2
+    rw [scalarLift_native_action_derivatives.2] at hchar
+    simp only [deriv_id,Complex.I_sq] at hchar
+    norm_num at hchar
+  · intro z
+    rw [congrFun hg z,hgid]
+    rfl
+
+/-- A lift marked at the two elliptic points has the literal first generator law. -/
+theorem scalarLift_first_equivariance (f : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hc : modularCoordinate ∘ f=nativeCoarseCoordinate)
+    (h₁ : f nativeFirstPoint=modularFirstPoint) (h₂ : f nativeSecondPoint=modularSecondPoint) :
+    ∀ z, (f (Center.Native.a₁•z)).val=((f z).val-1)/(f z).val := by
+  have hcomp : modularCoordinate ∘ (fun z=>f (Center.Native.a₁•z))=nativeCoarseCoordinate := by
+    funext z
+    exact (congrFun hc _).trans (nativeCoarseCoordinate_invariant _ _)
+  obtain ⟨g,hg⟩ := scalarLift_deck_difference f (fun z=>f (Center.Native.a₁•z)) hf
+    (hf.comp (nativeTriangle.holomorphic Center.Native.a₁)) hc hcomp
+  have hfix : g.val modularFirstPoint=modularFirstPoint := by
+    have he:=congrFun hg nativeFirstPoint
+    rw [nativeVertices_fixed.1,h₁] at he
+    exact he.symm
+  have hpos : 0 < ((-1+(Real.sqrt 3:ℂ)*Complex.I)/2).im := by
+    simp only [Complex.div_ofNat_im,Complex.add_im,Complex.neg_im,Complex.one_im,
+      Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_im,Complex.I_re,
+      mul_one,mul_zero,add_zero,neg_zero,zero_add]
+    positivity
+  rcases modularFirstPoint_stabilizer_cases g hfix with hgid | hgid | hgid
+  · have he : ∀ z, (f (Center.Native.a₁•z)).val=(f z).val := by
+      intro z
+      rw [congrFun hg z,hgid]
+      rfl
+    have hchar:=scalarLift_action_character f hf Center.Native.a₁ nativeFirstPoint nativeVertices_fixed.1
+      id differentiableAt_id he 1 (scalarLift_marked_orders f hf hc h₁ h₂).1
+    rw [scalarLift_native_action_derivatives.1,pow_one] at hchar
+    simp only [deriv_id] at hchar
+    rw [← hchar,Complex.one_im] at hpos
+    exact (lt_irrefl _ hpos).elim
+  · intro z
+    rw [congrFun hg z,hgid]
+    rfl
+  · have he : ∀ z, (f (Center.Native.a₁•z)).val=1/(1-(f z).val) := by
+      intro z
+      rw [congrFun hg z,hgid,modularFirstElement_sq_apply]
+    have hB : DifferentiableAt ℂ (fun w : ℂ=>1/(1-w)) (f nativeFirstPoint).val :=
+      (differentiableAt_const (1:ℂ)).div ((differentiableAt_const (1:ℂ)).sub differentiableAt_id)
+        (lower_one_sub_ne_zero (f nativeFirstPoint))
+    have hchar:=scalarLift_action_character f hf Center.Native.a₁ nativeFirstPoint nativeVertices_fixed.1
+      (fun w : ℂ=>1/(1-w)) hB he 1 (scalarLift_marked_orders f hf hc h₁ h₂).1
+    rw [h₁,scalarLift_native_action_derivatives.1,pow_one] at hchar
+    have hn:=modularFirstElement_sq_deriv_im_neg
+    rw [hchar] at hn
+    exact (lt_asymm hpos hn).elim
+
+/-- The two finite markings determine the holomorphic modular lift uniquely. -/
+theorem scalarLift_marked_unique (f h : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hh : Hol baseAtlas.charts lowerAtlas.charts h)
+    (hfc : modularCoordinate ∘ f=nativeCoarseCoordinate) (hhc : modularCoordinate ∘ h=nativeCoarseCoordinate)
+    (hf₁ : f nativeFirstPoint=modularFirstPoint) (hf₂ : f nativeSecondPoint=modularSecondPoint)
+    (hh₁ : h nativeFirstPoint=modularFirstPoint) (hh₂ : h nativeSecondPoint=modularSecondPoint) : f=h := by
+  obtain ⟨g,hg⟩:=scalarLift_deck_difference f h hf hh hfc hhc
+  have h₁ : g.val modularFirstPoint=modularFirstPoint := by
+    have he:=congrFun hg nativeFirstPoint
+    rw [hf₁,hh₁] at he
+    exact he.symm
+  have h₂ : g.val modularSecondPoint=modularSecondPoint := by
+    have he:=congrFun hg nativeSecondPoint
+    rw [hf₂,hh₂] at he
+    exact he.symm
+  rw [modularLower_eq_one_of_fixed g h₁ h₂] at hg
+  exact hg.symm
+
+/-- The generator laws force the two finite markings. -/
+theorem scalarLift_condition_marking (t : UpperHalfPlane → ℂ) (ht : ScalarLiftCondition t) :
+    t nativeFirstPoint=modularFirstPoint.val ∧ t nativeSecondPoint=modularSecondPoint.val := by
+  constructor
+  · have he:=ht.2.2.2.1 nativeFirstPoint
+    rw [nativeVertices_fixed.1] at he
+    exact congrArg Subtype.val (modularFirstPoint_unique_fixed ⟨t nativeFirstPoint,ht.2.1 _⟩ he.symm)
+  · have he:=ht.2.2.2.2 nativeSecondPoint
+    rw [nativeVertices_fixed.2] at he
+    exact congrArg Subtype.val (modularSecondPoint_unique_fixed ⟨t nativeSecondPoint,ht.2.1 _⟩ he.symm)
+
+theorem scalarLift_exists_unique : ∃! t : UpperHalfPlane → ℂ, ScalarLiftCondition t := by
+  obtain ⟨f,hf,hc,h₁,h₂⟩:=scalarLift_marked_exists
+  refine ⟨fun z=>(f z).val,?_,?_⟩
+  · refine ⟨contMDiff_subtype_val.comp hf,fun z=>(f z).property,?_,
+      scalarLift_first_equivariance f hf hc h₁ h₂,scalarLift_second_equivariance f hf hc h₁ h₂⟩
+    intro z ht
+    exact congrFun hc z
+  · intro t ht
+    let g : UpperHalfPlane → LowerHalfPlane:=fun z=>⟨t z,ht.2.1 z⟩
+    have hg : Hol baseAtlas.charts lowerAtlas.charts g := hol_lowerHalfPlane_of_im_neg t ht.1 ht.2.1
+    have hgc : modularCoordinate ∘ g=nativeCoarseCoordinate := funext fun z=>ht.2.2.1 z _
+    have hg₁ : g nativeFirstPoint=modularFirstPoint := Subtype.ext (scalarLift_condition_marking t ht).1
+    have hg₂ : g nativeSecondPoint=modularSecondPoint := Subtype.ext (scalarLift_condition_marking t ht).2
+    have he:=scalarLift_marked_unique g f hg hf hgc hc hg₁ hg₂ h₁ h₂
+    exact congrArg (fun a : UpperHalfPlane → LowerHalfPlane=>fun z=>(a z).val) he
+
+/-- The unique scalar lift. -/
+def scalarLift : UpperHalfPlane → ℂ := Classical.choose scalarLift_exists_unique
+
+theorem scalarLift_spec : ScalarLiftCondition scalarLift := scalarLift_exists_unique.choose_spec.1
+
+theorem scalarLift_finite_marking : scalarLift nativeFirstPoint=modularFirstPoint.val ∧
+    scalarLift nativeSecondPoint= -Complex.I ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift nativeFirstPoint=1 ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift nativeSecondPoint=2 := by
+  let f : UpperHalfPlane → LowerHalfPlane:=fun z=>⟨scalarLift z,scalarLift_spec.2.1 z⟩
+  have hf : Hol baseAtlas.charts lowerAtlas.charts f := hol_lowerHalfPlane_of_im_neg scalarLift scalarLift_spec.1 scalarLift_spec.2.1
+  have hc : modularCoordinate ∘ f=nativeCoarseCoordinate := funext fun z=>scalarLift_spec.2.2.1 z _
+  have h₁ : f nativeFirstPoint=modularFirstPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).1
+  have h₂ : f nativeSecondPoint=modularSecondPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).2
+  have ho:=scalarLift_marked_orders f hf hc h₁ h₂
+  exact ⟨congrArg Subtype.val h₁,congrArg Subtype.val h₂,
+    (lowerAtlas_curveMultiplicity baseAtlas f _).symm.trans ho.1,
+    (lowerAtlas_curveMultiplicity baseAtlas f _).symm.trans ho.2⟩
+
+/-- The scalar lift has unit negative translation at the primitive cusp. -/
+theorem scalarLift_cusp_translation (z : UpperHalfPlane) :
+    scalarLift (Center.Native.a₀ • z) = scalarLift z - 1 := by
+  have h (w : UpperHalfPlane) : scalarLift ((Center.Native.a₁ * Center.Native.a₂) • w) = scalarLift w + 1 := by
+    rw [mul_smul,scalarLift_spec.2.2.2.1,scalarLift_spec.2.2.2.2]
+    have hn : scalarLift w ≠ 0 := by
+      intro he
+      have := scalarLift_spec.2.1 w
+      simp [he] at this
+    field_simp
+    ring
+  have he := h (Center.Native.a₀ • z)
+  simp only [Center.Native.a₀,smul_inv_smul] at he
+  exact eq_sub_iff_add_eq.mpr he.symm
+
+/-- The scalar lift in the primitive upper half-plane cusp coordinate. -/
+def scalarCuspMap (s : UpperHalfPlane) : UpperHalfPlane :=
+  ⟨-scalarLift (nativeCuspHomeomorph.symm s), by
+    simpa using neg_pos.mpr (scalarLift_spec.2.1 (nativeCuspHomeomorph.symm s))⟩
+
+theorem scalarCuspMap_holomorphic : Hol baseAtlas.charts baseAtlas.charts scalarCuspMap := by
+  have hf := hol_lowerHalfPlane_of_im_neg scalarLift scalarLift_spec.1 scalarLift_spec.2.1
+  exact lowerToUpper_biholomorphic.1.comp (hf.comp nativeCuspHomeomorph_biholomorphic.2)
+
+theorem scalarCuspMap_translation (s : UpperHalfPlane) :
+    (scalarCuspMap (ModularGroup.T • s) : ℂ) = (scalarCuspMap s : ℂ) + 1 := by
+  have he : nativeCuspHomeomorph.symm (ModularGroup.T • s) =
+      Center.Native.a₀ • nativeCuspHomeomorph.symm s := by
+    apply nativeCuspHomeomorph.injective
+    apply UpperHalfPlane.ext
+    rw [Homeomorph.apply_symm_apply]
+    change ((ModularGroup.T • s : UpperHalfPlane) : ℂ) = cuspParameter _
+    rw [cuspParameter_shift]
+    have hs := congrArg (fun w : UpperHalfPlane => (w : ℂ)) (nativeCuspHomeomorph.apply_symm_apply s)
+    change cuspParameter (nativeCuspHomeomorph.symm s) = (s : ℂ) at hs
+    rw [hs]
+    simpa [add_comm] using congrArg (fun w : UpperHalfPlane => (w:ℂ)) (UpperHalfPlane.modular_T_smul s)
+  change -scalarLift (nativeCuspHomeomorph.symm (ModularGroup.T • s)) =
+    -scalarLift (nativeCuspHomeomorph.symm s) + 1
+  rw [he,scalarLift_cusp_translation]
+  ring
+
+theorem scalarLift_cusp : ∃ ε Y : ℝ, 0 < ε ∧
+    ∃ h u : ℂ → ℂ, AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧
+      AnalyticOnNhd ℂ u (Metric.ball 0 ε) ∧ u 0 ≠ 0 ∧
+      ∀ z, Y < (cuspParameter z).im → ‖cuspExponential z‖ < ε ∧
+        scalarLift z = -cuspParameter z+h (cuspExponential z) ∧
+        Complex.exp (-2*Real.pi*Complex.I*scalarLift z) = cuspExponential z*u (cuspExponential z) := by
+  obtain ⟨ε,Y,hε,h,hh,he⟩ := translation_selfMap_expansion scalarCuspMap scalarCuspMap_holomorphic
+    scalarCuspMap_translation
+  let u : ℂ → ℂ := fun q => Complex.exp (2*Real.pi*Complex.I*h q)
+  refine ⟨ε,Y,hε,fun q => -h q,u,fun q hq => (hh q hq).neg,?_,Complex.exp_ne_zero _,?_⟩
+  · intro q hq
+    exact (analyticAt_const.mul (hh q hq)).cexp
+  · intro z hz
+    have hez := he (nativeCuspHomeomorph z) hz
+    have hqz : Function.Periodic.qParam 1 (nativeCuspHomeomorph z:ℂ) = cuspExponential z := by
+      simp only [Function.Periodic.qParam,Complex.ofReal_one,div_one,(nativeCuspHomeomorph_apply z).1,cuspExponential]
+    rw [hqz] at hez
+    change ‖cuspExponential z‖ < ε ∧ -scalarLift (nativeCuspHomeomorph.symm (nativeCuspHomeomorph z)) =
+      cuspParameter z+h (cuspExponential z) at hez
+    rw [Homeomorph.symm_apply_apply] at hez
+    refine ⟨hez.1,by linear_combination -hez.2,?_⟩
+    have hx : -2*Real.pi*Complex.I*scalarLift z =
+        2*Real.pi*Complex.I*cuspParameter z + 2*Real.pi*Complex.I*h (cuspExponential z) := by
+      linear_combination 2*Real.pi*Complex.I*hez.2
+    rw [hx,Complex.exp_add]
+    rfl
+
+end Center.Native.Complex
+end
