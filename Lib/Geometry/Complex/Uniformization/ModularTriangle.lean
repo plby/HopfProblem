@@ -1658,11 +1658,11 @@ theorem hol_lowerHalfPlane_of_im_neg (t : UpperHalfPlane → ℂ)
   exact he.of_le (by simp)
 
 /-- The exponential `exp(2πi F(s))` of a self-map of the upper half-plane. -/
-def translationExponential (F : UpperHalfPlane → UpperHalfPlane) (s : UpperHalfPlane) : ℂ :=
+private def translationExponential (F : UpperHalfPlane → UpperHalfPlane) (s : UpperHalfPlane) : ℂ :=
   Function.Periodic.qParam 1 (F s : ℂ)
 
 /-- A self-map commuting with the unit translation has a periodic exponential. -/
-theorem translationExponential_periodic (F : UpperHalfPlane → UpperHalfPlane)
+private theorem translationExponential_periodic (F : UpperHalfPlane → UpperHalfPlane)
     (hT : ∀ s, (F (ModularGroup.T • s) : ℂ) = (F s : ℂ) + 1) :
     Function.Periodic (translationExponential F ∘ UpperHalfPlane.ofComplex) 1 := by
   intro w
@@ -1681,20 +1681,20 @@ theorem translationExponential_periodic (F : UpperHalfPlane → UpperHalfPlane)
     simp [UpperHalfPlane.ofComplex_apply_of_im_nonpos hw',UpperHalfPlane.ofComplex_apply_of_im_nonpos hw0]
 
 /-- The exponential of a holomorphic self-map is holomorphic. -/
-theorem translationExponential_mdifferentiable (F : UpperHalfPlane → UpperHalfPlane)
+private theorem translationExponential_mdifferentiable (F : UpperHalfPlane → UpperHalfPlane)
     (hF : Hol upperAtlas.charts upperAtlas.charts F) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (translationExponential F) := by
   exact ((Function.Periodic.contDiff_qParam (h := 1) 1).contMDiff.comp
     (UpperHalfPlane.contMDiff_coe.comp hF)).mdifferentiable (by simp)
 
 /-- The exponential of a self-map is bounded by one. -/
-theorem translationExponential_bounded (F : UpperHalfPlane → UpperHalfPlane) :
+private theorem translationExponential_bounded (F : UpperHalfPlane → UpperHalfPlane) :
     UpperHalfPlane.IsBoundedAtImInfty (translationExponential F) := by
   refine UpperHalfPlane.isBoundedAtImInfty_iff.mpr ⟨1,0,fun z _ => ?_⟩
   exact le_of_lt (Function.Periodic.norm_qParam_lt_one (by norm_num : (0:ℝ) < 1) (F z).im_pos)
 
 /-- The descended exponential is analytic at the origin and is not the zero germ. -/
-theorem translationExponential_germ (F : UpperHalfPlane → UpperHalfPlane)
+private theorem translationExponential_germ (F : UpperHalfPlane → UpperHalfPlane)
     (hF : Hol upperAtlas.charts upperAtlas.charts F)
     (hT : ∀ s, (F (ModularGroup.T • s) : ℂ) = (F s : ℂ) + 1) :
     ∃ k : ℕ, ∃ u : ℂ → ℂ, AnalyticAt ℂ u 0 ∧ u 0 ≠ 0 ∧
