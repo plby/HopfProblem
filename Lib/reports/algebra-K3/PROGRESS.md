@@ -80,7 +80,7 @@ Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEA
 Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item.
 
 1. Finding 3 — six dead public helpers → `Unused/` verbatim — done
-2. Finding 5 — drop the dead imports `AffineQuotient` / `SquareZeroWinding` — pending
+2. Finding 5 — drop the dead imports `AffineQuotient` / `SquareZeroWinding` — done
 3. Finding 8 — `Glue.emptyGlueHomeomorph` vs `ComplexManifold.emptyGlueHomeomorph` — pending
 4. Finding 2 — `compareAlong` / `capMap*` / `contMDiff_capMap` / `pushed_homeomorph_smooth` → FREE `Glue` — pending
 5. Finding 6 — unrecorded public declarations: unconsumed → `private`, consumed → receipt helper table — pending

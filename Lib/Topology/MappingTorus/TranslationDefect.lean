@@ -6,7 +6,6 @@ Authors: Fabian Franz
 import Lib.Topology.MappingTorus.Basic
 import Lib.Topology.Covering.LatticeLifting
 import Lib.Topology.MappingTorus.LatticeModelManifold
-import Lib.Topology.MappingTorus.AffineQuotient
 
 /-! # Integral defects of translations of affine mapping tori
 
