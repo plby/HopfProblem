@@ -5,7 +5,6 @@ Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.FibreQuotient
 import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
-import Lib.Analysis.Complex.StripCompactification
 import Center.Native.Complex.GraphAlgebra
 
 noncomputable section
@@ -721,17 +720,24 @@ theorem nativeStripAngle_embedding : Topology.IsEmbedding Center.Native.stripAng
   funext z
   exact nativeStripInverse_stripAngle z
 
-/-- The straightening of the closed native half-tile onto the closed half-strip of width `π`. -/
-def nativeHalfStrip : HalfStripStraightening (nativeTriangleChamber : Set UpperHalfPlane) where
-  closed := Center.Native.halfTile
-  map := Center.Native.stripAngle
-  width := Real.pi
-  width_pos := Real.pi_pos
-  embedding := nativeStripAngle_embedding
-  closed_iff := Center.Native.mem_halfTile_iff_stripAngle
-  open_iff := nativeTriangleChamber_stripAngle
-  surjective := Center.Native.exists_stripAngle_eq
-  closure_eq := nativeTriangleChamber_closure
+private theorem nativeCompactTriangle_exists :
+    ∃ e : closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ''
+        (nativeTriangleChamber : Set UpperHalfPlane)) ≃ₜ Metric.closedBall (0 : ℂ) 1,
+      ∀ x, ‖(e x).val‖ < 1 ↔ ∃ z ∈ nativeTriangleChamber,
+        (z : OnePoint UpperHalfPlane) = x.val := by
+  apply ReflectedTriangle.compactTriangleOfHalfStrip nativeTriangleChamber
+    (fun z => Center.Native.stripAngle z.val)
+    (nativeStripAngle_embedding.comp Topology.IsEmbedding.subtypeVal)
+  · ext ξ
+    constructor
+    · rintro ⟨z,rfl⟩
+      exact (Center.Native.mem_halfTile_iff_stripAngle z.val).mp
+        (nativeTriangleChamber_closure ▸ z.property)
+    · rintro ⟨h₀,h₁,h₂⟩
+      obtain ⟨z,hz,hξ⟩ := Center.Native.exists_stripAngle_eq ξ h₀ h₁ h₂
+      exact ⟨⟨z,nativeTriangleChamber_closure.symm ▸ hz⟩,hξ⟩
+  · intro z
+    exact (nativeTriangleChamber_stripAngle z.val).symm
 
 /-- Real coordinates of the two elliptic vertices. -/
 theorem nativeVertices_coordinates :
@@ -1036,8 +1042,8 @@ def nativeTriangle : ReflectedTriangle Center.Native.Γ 3 4 where
   reflection := nativeSideReflection
   involution := nativeSideReflection_involution
   antiMobius := nativeSideReflection_antiMobius
-  compactTriangle := nativeHalfStrip.diskHomeomorph
-  interior := nativeHalfStrip.diskHomeomorph_interior
+  compactTriangle := nativeCompactTriangle_exists.choose
+  interior := nativeCompactTriangle_exists.choose_spec
   edge_boundary := nativeTriangleChamber_edges
   p₁ := nativeFirstPoint
   p₂ := nativeSecondPoint

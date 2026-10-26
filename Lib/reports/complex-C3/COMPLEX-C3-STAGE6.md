@@ -6381,7 +6381,7 @@ No return and no new registered hypothesis.
 
 ## C3-N09 — Meromorphic roots through the generic germ space, 2026-10-26
 
-Commit: this boundary commit, `Use the etale germ space for meromorphic roots`.
+Commit: `537658d7`, `Use the etale germ space for meromorphic roots`.
 All five mathematical outputs retain their exact frozen types. The root carrier is
 `GermSpace.Total` for the conjunction of normal-form meromorphy and the power equation;
 local branch classification, evaluation, and the covering use N51. The analytic root
@@ -6402,3 +6402,44 @@ production constants; every public axiom set is `[propext, Classical.choice, Quo
 The first redirected consumer run left an empty log; the independently repeated
 consumer run above produced the complete five type/axiom lines and exited 0.
 No return and no registered hypothesis.
+
+## C3-N14 — Native triangle from the closure chart, 2026-10-26
+
+Commit: this boundary commit, `Compactify the native triangle through its strip chart`.
+All 20 public outputs and their section context are unchanged. A private existence lemma
+applies N50 to `stripAngle` restricted to the chamber closure; its chosen homeomorphism
+and interior equivalence fill the original two fields of `nativeTriangle`. The inverse
+and embedding calculation remain live. The obsolete `nativeHalfStrip` adapter was moved
+verbatim to `Unused/Center/Native/Complex/Geometry.lean`.
+
+The amendment's older 34-name native packing list is already absent at the supplied merged
+HEAD: the hygiene commits had consolidated it into the shared strip module. No deleted
+historical helpers were recreated. The remaining shared stronger proof will be archived
+after N16 removes its final production consumer.
+
+Focused and archive check: `build Center.Native.Complex.Geometry Unused.Center.Native.Complex.Geometry`
+→ `Build completed successfully (9062 jobs).`
+Independent consumer `env lean .../scratch/N14Consumer.lean`: exit 0; all 20 names
+visible, all public axiom sets within `[propext, Classical.choice, Quot.sound]`.
+All retained public declaration headers compare byte for byte with the landed boundary.
+No return; no new registered hypothesis.
+
+### Actual supplier signatures — N14 closure-chart witnesses
+
+These are the actual current-HEAD types, including the already certified native strip inputs:
+
+```text
+Center.Native.Complex.nativeTriangleChamber_closure : closure ↑Center.Native.Complex.nativeTriangleChamber =
+  Center.Native.halfTile
+Center.Native.Complex.nativeStripAngle_embedding : Topology.IsEmbedding Center.Native.stripAngle
+Center.Native.mem_halfTile_iff_stripAngle : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.halfTile ↔
+    0 ≤ (Center.Native.stripAngle z).re ∧
+      (Center.Native.stripAngle z).re ≤ Real.pi ∧ 0 ≤ (Center.Native.stripAngle z).im
+Center.Native.exists_stripAngle_eq : ∀ (ξ : ℂ),
+  0 ≤ ξ.re → ξ.re ≤ Real.pi → 0 ≤ ξ.im → ∃ z ∈ Center.Native.halfTile, Center.Native.stripAngle z = ξ
+Center.Native.Complex.nativeTriangleChamber_stripAngle : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.Complex.nativeTriangleChamber ↔
+    0 < (Center.Native.stripAngle z).re ∧
+      (Center.Native.stripAngle z).re < Real.pi ∧ 0 < (Center.Native.stripAngle z).im
+```
