@@ -655,7 +655,15 @@ the boundary, from a separate file importing the destination module).
 
 ### B52 — `Center.Native.Algebra.MappingTorusTranslations`
 
-- commit: (this commit)
+- commit: `bc08c246`
 - outputs (1): forward_attachment
 - focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
+
+### B53 — `Center.Native.Algebra.MappingTorusTranslations`
+
+- commit: (this commit)
+- outputs (4): attachment TranslationGluing native_gluing_comparison native_smooth_gluing_of_extension
+- focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
+- axioms (4 names): 4 axioms: [propext, Classical.choice, Quot.sound]
+- note: Private devices: `capMap` (+`_apply`, `_of_mem`, `_of_not_mem`, `continuous_capMap`, `contMDiff_capMap`), `compareAlong` (+`_inr`), `continuous_attachment`. Proof route: the open center has no unconditional `T2Space` instance (its Hausdorffness is `OpenCenterHypotheses.t2Space`), so `joint_end_correction` is applied on the end `A_{M₀,c₀} × (0,1)` itself (Hausdorff by `total_topology`) with `e = id`, and its time-one map is extended to the open center by `Collar.extendHomeomorph` through `φ₀ ∘ (nativeHomeomorph × id)` using `hclosed`; the gluing comparison is done along the open embedding `D.collar` directly (`compareAlong`, the same construction as `Glue.compareShrunk`, whose subset-form overlap `B ⊆ C` does not match `Glue _ D.collar`). No signature, hypothesis or visibility change.

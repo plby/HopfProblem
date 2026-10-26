@@ -63,10 +63,11 @@ append the receipt entry, commit (one boundary per commit).
 - B50 (N50) — native translations, continuous and smooth classification, pushed-forward charts, chart compatibility, smoothness of native translations.
 - B51 (N51) — the toric cap isotopy is −polynomial(c₀); affineParam as untwisted param.
 - B52 (N52) — forward attachment along φ₀ ∘ s_ℓ and its class +(ℓ, 0).
+- B53 (N53) — translation attachments, their gluings, the conditional continuous and smooth gluing comparisons.
 
 ## Next
 
-- B53 (N53) same file — conditional native gluing comparison.
+- All boundaries B01–B53 except the returned B33 are committed; remaining: the finishing checks (standard/chain/audit builds, closure lines) and the final receipt section.
 
 ## Blocked / returns
 

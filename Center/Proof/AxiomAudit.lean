@@ -2215,3 +2215,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.MappingTorusTranslations.forward_attachment
 #print axioms Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B53) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.attachment
+#check @Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#print axioms Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#check @Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
