@@ -14,7 +14,9 @@ The invariant bivector `q = 6 e₁ ∧ e₄ + e₂ ∧ e₃` of the cohomology l
 `(0, 0, 6, 1, 0, 0)`) and the volume `e₁ ∧ e₂ ∧ e₃ ∧ e₄` are invariant under the cohomology
 monodromy; the exterior form `Q₀` of `q` has `Q₀(γ, δ) = 1`, `Q₀(u, w) = 6`, and the dual form
 `Q_Λ = -6 Q₀⁻¹` on the homology lattice is invariant under the homology monodromy
-(`native_exterior_comparisons`). In the basis `(γu, γw, γδ, uw, uδ, wδ)` the monodromy acts on
+(`native_exterior_comparisons`). The Pfaffian of `q` is `6` and `Q_Λ` is `q` read in the dual
+basis, `Q_Λ = S(q)` (`native_pfaffian`, `nativeQLambda_eq_bivectorMatrix`), so both statements
+about `Q_Λ` are the rank-four identity `Q₀ S(q) = -6 I`. In the basis `(γu, γw, γδ, uw, uδ, wδ)` the monodromy acts on
 `⋀² V` by `wedge2` (`native_exterior_action_coordinates`).
 
 Cohomology acts by parallel transport: `g` acts on `V` by `T_g = (A_g⁻¹)ᵀ`, where `A_g` is the
@@ -49,7 +51,8 @@ def nativeVolume : Module.Basis (Fin 1) ℤ (⋀[ℤ]^4 Center.Native.V) :=
 /-- The exterior form `Q₀` of the invariant bivector. -/
 def nativeQ0 : Center.Native.M4 := complementaryMatrix Center.Native.q
 
-/-- The dual form `Q_Λ = -6 Q₀⁻¹` on homology. -/
+/-- The dual form `Q_Λ` on homology: the bivector `q` read in the dual basis, `Q_Λ = S(q)`
+(`nativeQLambda_eq_bivectorMatrix`), equal to `-6 Q₀⁻¹` since the Pfaffian of `q` is `6`. -/
 def nativeQLambda : Center.Native.M4 := !![0,0,0,6; 0,0,1,0; 0,-1,0,0; -6,0,0,0]
 
 theorem nativeCohomologyAction_apply (g : Center.Native.Γ) (x : Center.Native.V) :
@@ -66,6 +69,11 @@ theorem nativeCohomologyAction_toLinearMap (g : Center.Native.Γ) :
 theorem nativeQ0_eq : nativeQ0 = !![0,0,0,1; 0,0,6,0; 0,-6,0,0; -1,0,0,0] := by
   ext i j
   fin_cases i <;> fin_cases j <;> rfl
+
+theorem native_pfaffian : pfaffianFour Center.Native.q = (6 : ℤ) := by decide
+
+theorem nativeQLambda_eq_bivectorMatrix : nativeQLambda = bivectorMatrix Center.Native.q := by
+  decide
 
 /-- The increasing enumeration of the `j`-th index pair. -/
 def pairEmb (j : Fin 6) : Fin 2 ↪o Fin 4 :=
@@ -158,7 +166,7 @@ theorem native_exterior_comparisons :
     (∀ g x, nativeCohomologyAction g x = (Center.Native.cohomologyRep g : Center.Native.M4).mulVec x) ∧
     (∀ g, exteriorPower.map 2 (nativeCohomologyAction g).toLinearMap nativeBivector = nativeBivector) ∧
     (∀ g, exteriorPower.map 4 (nativeCohomologyAction g).toLinearMap (nativeVolume 0) = nativeVolume 0) ∧
-    (∀ i j, exteriorForm 2 ⟨Pi.basisFun ℤ (Fin 4)⟩ nativeVolume nativeBivector ![Pi.single i 1,Pi.single j 1] = nativeQ0 i j) ∧
+    (∀ i j, exteriorForm 2 nativeVolume nativeBivector ![Pi.single i 1,Pi.single j 1] = nativeQ0 i j) ∧
     nativeQ0 0 3 = 1 ∧ nativeQ0 1 2 = 6 ∧
     nativeQLambda.map (Int.castRingHom ℚ) = -(6 : ℚ) • (nativeQ0.map (Int.castRingHom ℚ))⁻¹ ∧
     (∀ g, (Center.Native.cohomologyRep g : Center.Native.M4).transpose * nativeQ0 *
@@ -178,6 +186,21 @@ theorem native_exterior_comparisons :
     | ha₁ => rw [Center.Native.cohomologyRep_a₁, Center.Native.T₁gl_val]; decide
     | ha₂ => rw [Center.Native.cohomologyRep_a₂, Center.Native.T₂gl_val]; decide
     | hmul x y hx hy => rw [map_mul, Units.val_mul, Matrix.det_mul, hx, hy, mul_one]
+  have hQ0 : ∀ g, (Center.Native.cohomologyRep g : Center.Native.M4).transpose * nativeQ0 *
+      (Center.Native.cohomologyRep g : Center.Native.M4) = nativeQ0 := by
+    intro g
+    induction g using gamma_induction with
+    | h1 => rw [map_one, Units.val_one, Matrix.transpose_one, Matrix.one_mul, Matrix.mul_one]
+    | ha₁ => rw [Center.Native.cohomologyRep_a₁, Center.Native.T₁gl_val, nativeQ0_eq]; decide
+    | ha₂ => rw [Center.Native.cohomologyRep_a₂, Center.Native.T₂gl_val, nativeQ0_eq]; decide
+    | hmul x y hx hy =>
+      rw [map_mul, Units.val_mul, Matrix.transpose_mul]
+      calc _ = (Center.Native.cohomologyRep y : Center.Native.M4).transpose *
+            ((Center.Native.cohomologyRep x : Center.Native.M4).transpose * nativeQ0 *
+              (Center.Native.cohomologyRep x : Center.Native.M4)) *
+            (Center.Native.cohomologyRep y : Center.Native.M4) := by
+            simp only [Matrix.mul_assoc]
+        _ = nativeQ0 := by rw [hx, hy]
   refine ⟨nativeCohomologyAction_apply, fun g => ?_, fun g => ?_, fun i j => ?_, ?_, ?_, ?_,
     fun g => ?_, fun g => ?_⟩
   · induction g using gamma_induction with
@@ -202,38 +225,25 @@ theorem native_exterior_comparisons :
     rwa [Pi.basisFun_apply, Pi.basisFun_apply] at h
   · rw [nativeQ0_eq]; rfl
   · rw [nativeQ0_eq]; rfl
-  · have hinv : (nativeQ0.map (Int.castRingHom ℚ))⁻¹ =
-        -(1 / 6 : ℚ) • nativeQLambda.map (Int.castRingHom ℚ) := by
-      apply Matrix.inv_eq_right_inv
-      rw [nativeQ0_eq]
-      ext i j
-      fin_cases i <;> fin_cases j <;>
-        simp [nativeQLambda, Matrix.mul_apply, Fin.sum_univ_four]
-    rw [hinv, smul_smul]
-    norm_num
-  · induction g using gamma_induction with
-    | h1 => rw [map_one, Units.val_one, Matrix.transpose_one, Matrix.one_mul, Matrix.mul_one]
-    | ha₁ => rw [Center.Native.cohomologyRep_a₁, Center.Native.T₁gl_val, nativeQ0_eq]; decide
-    | ha₂ => rw [Center.Native.cohomologyRep_a₂, Center.Native.T₂gl_val, nativeQ0_eq]; decide
-    | hmul x y hx hy =>
-      rw [map_mul, Units.val_mul, Matrix.transpose_mul]
-      calc _ = (Center.Native.cohomologyRep y : Center.Native.M4).transpose *
-            ((Center.Native.cohomologyRep x : Center.Native.M4).transpose * nativeQ0 *
-              (Center.Native.cohomologyRep x : Center.Native.M4)) *
-            (Center.Native.cohomologyRep y : Center.Native.M4) := by
-            simp only [Matrix.mul_assoc]
-        _ = nativeQ0 := by rw [hx, hy]
-  · induction g using gamma_induction with
-    | h1 => rw [map_one, Units.val_one, Matrix.transpose_one, Matrix.one_mul, Matrix.mul_one]
-    | ha₁ => rw [Center.Native.homologyRep_a₁, Center.Native.A₁gl_val, nativeQLambda]; decide
-    | ha₂ => rw [Center.Native.homologyRep_a₂, Center.Native.A₂gl_val, nativeQLambda]; decide
-    | hmul x y hx hy =>
-      rw [map_mul, Units.val_mul, Matrix.transpose_mul]
-      calc _ = (Center.Native.homologyRep y : Center.Native.M4).transpose *
-            ((Center.Native.homologyRep x : Center.Native.M4).transpose * nativeQLambda *
-              (Center.Native.homologyRep x : Center.Native.M4)) *
-            (Center.Native.homologyRep y : Center.Native.M4) := by
-            simp only [Matrix.mul_assoc]
-        _ = nativeQLambda := by rw [hx, hy]
+  · have h := bivectorMatrix_scaled_inverse Center.Native.q (by rw [native_pfaffian]; decide) 6
+    rw [native_pfaffian, div_self (by norm_num), one_smul] at h
+    rw [nativeQLambda_eq_bivectorMatrix, ← h]
+    rfl
+  · exact hQ0 g
+  · have hH : (Center.Native.homologyRep g : Center.Native.M4) =
+        ((Center.Native.cohomologyRep g)⁻¹ : GL (Fin 4) ℤ).val.transpose := by
+      rw [← Matrix.transpose_transpose (Center.Native.homologyRep g : Center.Native.M4)]
+      congr 1
+      calc (Center.Native.homologyRep g : Center.Native.M4).transpose
+          = (Center.Native.homologyRep g : Center.Native.M4).transpose *
+              ((Center.Native.cohomologyRep g : Center.Native.M4) *
+                ((Center.Native.cohomologyRep g)⁻¹ : GL (Fin 4) ℤ).val) := by
+            rw [← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.mul_one]
+        _ = ((Center.Native.cohomologyRep g)⁻¹ : GL (Fin 4) ℤ).val := by
+            rw [← Matrix.mul_assoc, Center.Native.homologyRep_transpose_mul_cohomologyRep,
+              Matrix.one_mul]
+    rw [hH, nativeQLambda_eq_bivectorMatrix]
+    exact bivectorMatrix_invariant Center.Native.q (by rw [native_pfaffian]; decide)
+      (Center.Native.cohomologyRep g) (hQ0 g)
 
 end Center.Native.Algebra

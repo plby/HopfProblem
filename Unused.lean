@@ -16,6 +16,10 @@ import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
 import Unused.Algebra.MarkedLatticeExtensions.Quotients
+import Unused.GroupTheory.AffineLatticeExtension.Basic
+import Unused.GroupTheory.AffineLatticeExtension.Classification
+import Unused.LinearAlgebra.SquareZero.Quotient
+import Unused.LinearAlgebra.ExteriorPower.VolumeDuality
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
@@ -82,6 +86,16 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
   lattice tori and of the native deck realization that nothing uses (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
+* `Unused.GroupTheory.AffineLatticeExtension.Basic`: the values of the real extensions on pure
+  tensors, which are Mathlib's `map_tmul`/`congr_tmul` (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`, "Amendment packet 2026-10-26").
+* `Unused.GroupTheory.AffineLatticeExtension.Classification`: the transport `cyclicCongr` of the
+  free products for equal orders with its four lemmas (Mathlib's `MulEquiv.cast`), and the integer
+  cancellation helper of the torsion theorem (same receipt).
+* `Unused.LinearAlgebra.SquareZero.Quotient`: the saturation predicate `Saturated` of integral
+  submodules, which is Mathlib's `AddSubmonoid.NSMulSaturated` (same receipt).
+* `Unused.LinearAlgebra.ExteriorPower.VolumeDuality`: the vanishing diagonal of the matrix of an
+  alternating form, no longer used by the scaled inverse (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 * `Unused.Topology.Collar.Extension`: the inverse of an extension by the identity, from

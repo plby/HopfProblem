@@ -50,3 +50,51 @@ universe and variable lines per node), supply proofs, register the module in `Li
 Scratch tools (not committed) in `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
 (extracted signatures), `out_Bxx.txt` (§3 output lists), `check_sig.py Nxx,… file` (containment
 check), `register.py Bxx module lib|center`, `axcheck.sh Bxx`, `finish.py`, `commit.sh`.
+
+## Amendment packet 2026-10-26
+
+Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+`8239aa08e4eeacd0bc3cd773e645d124c86b4f16c7503ae328f24c9417f541e4` (verified; textbook `bea125f8…`,
+decomposition `6e7c65de…` verified), base `center/native` @ `dda1dd64`, branch
+`seat/stage6-algebra-K1-amend`. Packet: amendment receipt §"Stage-6 re-implementation list"
+(N04, N08, N12–N14, N16, N20–N22, N24, N29–N40, N46–N47), one commit per affected boundary.
+Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amend/dump.base`.
+
+### Done
+- B01 (N04 `reconstruct_lattice` without `P`) — `ea288121`.
+- B02 (N08 `fixed_ends_iso_iff` without `hR`; `hR` derived from `action_comm`; consumer `undecorated_classification`) — `09528674`.
+- B03 (N12 `signed_character_unique` without `hchi`, `primitive_invariant_characters` without `hinv`) — `ea8ee69a`.
+- B04 (N13 `norm` := additive view of `CyclicIntegralAlgebra.powerNorm`; N14 `finite_presentation_criterion` without `hm`, `cyclic_hom_ext` without `[NeZero n]` via integer powers; consumer `norm_change`) — `510b6d8a`.
+- B05 (N16 `latticeInclusion_injective` without `[Module.Finite ℤ K]`, `realMap_tmul`/`realEquiv_tmul` → `Unused/GroupTheory/AffineLatticeExtension/Basic.lean` (no consumers; audit probes dropped); N20 `norm_change` without lattice instances) — `9b0c806a`.
+- B06 (N21 fixed subgroup/norm maps without lattice instances, `extensionClassEquiv`/`_power` without `hpow`; N22 `MulEquiv.cast (M := CyclicFreeProduct)` in `deckMap` and helpers, `cyclicCongr` + 4 lemmas → Unused; N25 consumer `deck_torsion_free` (proof only) cancels by `smul_eq_zero`, so the N24-listed helper `nsmul_eq_zero_of_free` → Unused; module `Unused/GroupTheory/AffineLatticeExtension/Classification.lean`) — `9fc2002f`.
+- B07 (N29 `characterKernelTranslations` without `hinv`; normality an explicit theorem installed by `letI` in the central quotient statements; unrecorded helpers `mk_translation_eq`, `centralGenerators` lose their unused `hinv`) — `e87b6d9f`.
+- B08 (N30–N34: square-zero inclusions, kernel-quotient maps and equivalences without `hD`; factorization without the two invertibility conjuncts; `AddSubmonoid.NSMulSaturated` replaces `Saturated` (→ `Unused/LinearAlgebra/SquareZero/Quotient.lean`, audit probe dropped); block coordinates without `hD`/`hexact`; character inclusion without `h`, exactness without `hD`). The N47 consumer update (`squareZero_character_exact` without `hD`) lands in this commit so that it is green; B14 needs no further change — `558cba1c`.
+- B09 (N35–N39: `exteriorForm`, `negVolume` and their lemmas without the finite-free witness, `exterior_generator_sign` without `hK`; N40: `bivectorMatrix` S(q), alternation, C(q)S(q) = S(q)C(q) = −Pf(q)·I, integral invariance by cancellation, rational corollary; general-rank `scaledInverse_alternating`/`scaledInverseDualForm*` without `hdiag`/`hdet`; N36/N37 `volumeEquiv`, `map_top_eq_det_smul` recorded as landed; audit probes for the 9 newly recorded Lib outputs; N46 consumer `exteriorForm 2 nativeVolume`) — `097289f5`.
+- B13 (N46: `native_pfaffian`, `nativeQLambda_eq_bivectorMatrix` by `decide`; rational conjunct from `bivectorMatrix_scaled_inverse` at c = 6; homology invariance from `bivectorMatrix_invariant` and `homologyRep_transpose_mul_cohomologyRep`; Center audit probes for the two new outputs) — `f830e721`.
+- B09 follow-up: `alternatingMatrix_diag` became dead (the scaled inverse no longer takes `hdiag`) → `Unused/LinearAlgebra/ExteriorPower/VolumeDuality.lean` — `e385be99`.
+- Comprehensive gate at `e385be99`: green (receipt §"Amendment packet 2026-10-26", "Final checks" and "Closure lines"); before/after `pp.all` dump: no unaffected node changed.
+
+### Next
+- none: all affected boundaries done, gate green, receipt appended. Remaining: review and the
+  coordinator's merge.
+
+### Blocked
+- none.
+
+## Review fixes (amendment packet) 2026-10-26 — complete
+
+Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
+`/home/goblin/s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Start
+head `0762cabc`. One commit per item, in order. Scratch:
+`/home/goblin/.claude/jobs/06995e68/tmp/fix-K1-amend/`.
+
+- [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line). — `60c7d506`.
+- [done] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module. — `aa630aea`.
+- [done] 3. M1 (receipt half) — `deck_torsion_free` attributed to N25; +8 of the `native_squareZero_character_exact` closure explained; ledger N24/§6 note. — `f2a51b64`.
+- [done] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep). — `31de7ad7`.
+- [done] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try). — `6d903312` (all three green first try).
+- [done] 6. L5 — private `cast_cyclicGenerator` by `subst` replacing the `cast_heq` detour (only if green first try). — `9997f2c0`.
+- [done] 7. Receipt "Review fixes 2026-10-26 (amendment packet)" section; final gate.
+
+All seven items done; final gate green (receipt §"Review fixes 2026-10-26 (amendment packet)").
+Next: coordinator's merge; ledger/owner items (M1 ledger half, M2, L6, L7, §6) are not this seat's.

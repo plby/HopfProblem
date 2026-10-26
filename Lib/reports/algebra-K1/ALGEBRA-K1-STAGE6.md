@@ -542,3 +542,246 @@ C5 K8: `scaledInverseDualForm b Q 6 hdet hint`, `_apply`, `_contragredient`, `sc
   `Shared.Proof.LCP`, 0 from `Hopf`; `nativeSplitOrbitHomeomorph` 41307 (0/0);
   `native_exterior_comparisons` 19307 (0/0, was 19598: `gamma_induction` now lives in `TriangleGroup`);
   `native_squareZero_character_exact` 15326 (0/0); `native_normalized_view` 9043 (0/0).
+
+## Amendment packet 2026-10-26 (ledger 8239aa08…)
+
+Seat: Claude Opus 5.5 (high), branch `seat/stage6-algebra-K1-amend` from `center/native` @
+`dda1dd64`. Ledger `LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+`8239aa08e4eeacd0bc3cd773e645d124c86b4f16c7503ae328f24c9417f541e4`, textbook `bea125f8…`,
+decomposition `6e7c65de…`, all verified before the first edit. Packet: the amendment receipt's
+"Stage-6 re-implementation list" (N04, N08, N12–N14, N16, N20–N22, N24, N29–N40, N46–N47). One
+commit per affected boundary, in ledger §3 order; the N47 consumer edit lands with B08 because the
+B08 signature change breaks it, so B14 has no commit of its own.
+
+Per boundary: focused check = `lake.sh build` of the boundary module and every K1 module
+downstream of it (all `Build completed successfully`); signatures = whitespace-normalized
+containment of every amended §2 record in the source (`check_sig`); axioms = `#print axioms` of
+the boundary's §3 output list (wrapped lines joined), all within
+`[propext, Classical.choice, Quot.sound]`.
+
+### B01 — N04 — `ea288121`
+- `reconstruct_lattice` without the presentation argument.
+- signatures 22/22, axioms 22/22 within the three.
+
+### B02 — N08 — `09528674`
+- `fixed_ends_iso_iff` without `hR`: the equality of actions follows from `action_comm` of the
+  presentation isomorphism with identity kernel map. Consumer `undecorated_classification`
+  (Normalization) drops the `rfl` argument.
+- signatures 30/30, axioms 30/30.
+
+### B03 — N12 — `ea8ee69a`
+- `signed_character_unique` without `hchi` (the signed generator takes the value `y` at `y • v`);
+  `primitive_invariant_characters` without `hinv`.
+- signatures 27/27, axioms 27/27.
+
+### B04 — N13–N14 — `510b6d8a`
+- `norm R m := (CyclicIntegralAlgebra.powerNorm R.toLinearMap m).toAddMonoidHom` (recorded body);
+  `norm_apply` re-proved from it. `cyclic_hom_ext` without `[NeZero n]` (every residue is an
+  integer power of the generator: `ZMod.intCast_surjective`, `map_zpow`);
+  `finite_presentation_criterion` without `hm`. Consumer: `norm_change` (`simp [norm]` →
+  `simp [norm_apply]`). The `NeZero` local instances before `cyclic_hom_ext` in
+  `Center/Native/Algebra/MarkedExtension.lean` (unaffected N43) are left untouched; they are now
+  merely unnecessary.
+- signatures 17/17, axioms 17/17.
+
+### B05 — N16, N20 — `9b0c806a`
+- `latticeInclusion_injective` without `[Module.Finite ℤ K]`; `norm_change` without lattice
+  instances.
+- Retired: `realMap_tmul`, `realEquiv_tmul` (no consumers) → `Unused/GroupTheory/AffineLatticeExtension/Basic.lean`
+  verbatim; their `Lib/AxiomAudit.lean` probes are dropped (the Unused module prints their axioms).
+- signatures 47/47, axioms 47/47.
+
+### B06 — N21, N22, N24 (+ N25 consumer) — `9fc2002f`
+- N21: `fixedSubgroup`, `normToFixed`, `normToFixed_value`, `fixedSubgroup_mem` without lattice
+  instances; `extensionClassEquiv`, `extensionClassEquiv_power` without `hpow` (the recorded
+  `by rw [← map_pow, cyclicGenerator_pow, map_one]`); the private `extensionClass(_eq)` lose `hpow`.
+- N22: `MulEquiv.cast (M := CyclicFreeProduct) f.order_eq` in `latticeAction_comm`,
+  `realAction_comm`, `affineCocycle_comm`, `deckMapFun`, `deckMap`, `deckMap_coordinates`,
+  `deckMap_coherence`, `deckMap_product_equivariant`, `deckMap_base`; inverse/composition
+  coherence by `MulEquiv.cast_apply`, `cast_cast`, `cast_eq`; generator transport by one private
+  helper `AffineDataIso.cast_generator` (`cast_heq` and `congr_arg_heq`, used three times).
+- N25 (consumer edit; the retired helper is listed under N24 by the ledger): `deck_torsion_free`, an
+  N25 output, cancels `n • k = 0` by `natCast_zsmul` and `smul_eq_zero`; its type is unchanged, only
+  its proof (it was the sole user of `nsmul_eq_zero_of_free`).
+- Retired: `cyclicCongr` and its four lemmas, the private `nsmul_eq_zero_of_free` →
+  `Unused/GroupTheory/AffineLatticeExtension/Classification.lean` verbatim (no audit probes existed).
+- signatures 35/35, axioms 35/35.
+
+### B07 — N29 — `e87b6d9f`
+- `characterKernelTranslations`, `_mem` without `hinv`; `characterKernelTranslations_normal` is a
+  theorem (not an instance) and is installed by `letI` in the recorded statements of
+  `centralDeckExtension`, `centralPresentation`, `centralDeck_central`,
+  `centralPresentation_generators` and of the helpers `centralCharge_mk`,
+  `centralGenerators_relators` (by `have` inside proofs). Helpers `mk_translation_eq`,
+  `centralGenerators` lose their now unused `hinv`.
+- signatures 31/31, axioms 31/31.
+
+### B08 — N30–N34 (+ N47 consumer) — `558cba1c`
+- N30/N31: `squareZeroKernelInclusion(_mk)`, the kernel-quotient map with `_mk`, `_id`, `_comp`,
+  inclusion naturality, `squareZero_maps_id`, the four induced equivalences and
+  `squareZero_equivs_toLinearMap` without `hD`/`hD'`/`hD''`; `squareZero_factorization` keeps its
+  last four conjuncts (the inverse `1 - D` is `Module.End.oneAddSMul_mul_oneAddSMul`).
+- N32/N33: `AddSubmonoid.NSMulSaturated (…).toAddSubgroup.toAddSubmonoid` in
+  `squareZero_integral_criterion` and `doubledSquareZero_counterexample` (via
+  `AddSubgroup.saturated_iff_zsmul`; import `Mathlib.GroupTheory.Subgroup.Saturated` added as in
+  the record); `squareZeroBlockEquiv(_apply)` without `hD`/`hexact`.
+- N34: `squareZeroCharacterInclusion(_mk)` without `h`; `squareZero_character_exact` without `hD`.
+- N47: `native_squareZero_character_exact` calls `squareZero_character_exact nativeNLambda
+  Center.Native.γ …` (implementation-only; public N47 contracts unchanged, 8/8 signatures,
+  8/8 axioms).
+- Retired: `Saturated` → `Unused/LinearAlgebra/SquareZero/Quotient.lean` verbatim; its
+  `Lib/AxiomAudit.lean` probe is dropped.
+- signatures 36/36, axioms 36/36.
+
+### B09 — N35–N40 — `097289f5` (+ `e385be99`)
+- N35–N39: `exteriorForm`, `exteriorForm_spec/_unique/_alternating`, `negVolume(_value)`,
+  `exteriorForm_signs` without `hM`; naturality without `hM`, `hM'`; determinant, invariance,
+  `exteriorFormEquiv_toLinearMap`, `exteriorForm_coordinates_four` without the `⟨b⟩` witness;
+  `exterior_generator_sign` without `hK`. `volumeEquiv` and `map_top_eq_det_smul` were already
+  landed with the recorded signatures (newly recorded, not re-proved).
+- N40, rank-four route: `bivectorMatrix` (= S(q)), `bivectorMatrix_alternating`,
+  `complementaryMatrix_mul_bivectorMatrix`, `bivectorMatrix_mul_complementaryMatrix` (entrywise
+  polynomial identities, `fin_cases`/`ring`), `bivectorMatrix_invariant` (from
+  `C (T⁻¹ S T⁻ᵀ) = Tᵀ C (T T⁻¹) S T⁻ᵀ = -Pf · (T⁻¹T)ᵀ = C S`, multiply by `S` and cancel the nonzero
+  integer `-Pf` with `smul_right_injective`; no inverse over ℤ), `bivectorMatrix_scaled_inverse`
+  (`Matrix.inv_eq_right_inv` over ℚ). General rank: `scaledInverse_alternating` without
+  `hdiag`/`hdet`; `scaledInverseDualForm`, `_apply`, `_contragredient` without `hdet`.
+- Newly dead after the trim: `alternatingMatrix_diag` → `Unused/LinearAlgebra/ExteriorPower/VolumeDuality.lean`
+  verbatim (`e385be99`).
+- N46 consumer: `exteriorForm 2 nativeVolume …`.
+- audit: probes appended to `Lib/AxiomAudit.lean` for the nine newly recorded Lib outputs
+  (`cyclic_hom_ext`, `volumeEquiv`, `map_top_eq_det_smul`, the six N40 additions).
+- signatures 36/36, axioms 36/36.
+
+### B13 — N46 — `f830e721`
+- `native_pfaffian : pfaffianFour Center.Native.q = 6` and `nativeQLambda_eq_bivectorMatrix` by
+  `decide`. In `native_exterior_comparisons` (statement as amended) the rational conjunct is
+  `bivectorMatrix_scaled_inverse` at `c = 6` (`6/6 = 1`); the homology invariance of `Q_Λ` is
+  `bivectorMatrix_invariant` for `T = cohomologyRep g`, with `homologyRep g = (T⁻¹)ᵀ` from
+  `homologyRep_transpose_mul_cohomologyRep`. Cohomology invariance of `Q₀` unchanged (now a `have`).
+- audit: probes for the two new outputs appended to `Center/Proof/AxiomAudit.lean`.
+- signatures 12/12, axioms 12/12.
+
+### B14 — N47
+- no commit of its own: the only change (dropping `hD`) is in `558cba1c`.
+
+### Unaffected nodes and the environment
+`pp.all` dump of all K1 modules and K1 names in `Unused` at `dda1dd64` against HEAD: every `TYPE`
+change is a declaration of an affected node or an unrecorded helper in an affected file
+(`centralCharge_mk`, `centralGenerators(_relators)`, `mk_translation_eq`, `exteriorForm_apply`,
+`exteriorForm_eq_pairing`, generated `eq_1`/`congr_simp`); no declaration of the 24 unaffected
+nodes changed type, module or visibility. `MOVED` lines are exactly the nine retirements plus
+`alternatingMatrix_diag`; `ADDED` lines are the eight new outputs (+ generated `eq_1`,
+`MulEquiv.cast.congr_simp`); the generated equation lemma `nativeQLambda.eq_1` is no longer
+generated (the definition is unchanged). All 337 recorded outputs present.
+Full signature check: 337/337 recorded declarations contained, 0 missing.
+
+### Consumer edits and audit files
+- in-tree consumers of changed or retired names (grep of `Lib/`, `Center/`, `Unused/`, `W4W1/`):
+  `undecorated_classification` (B02), `norm_change` (B04), `deckFixedExtension` (B06, unused `NeZero`
+  instance removed), the N29 helpers (B07), `native_squareZero_character_exact` (B08),
+  `native_exterior_comparisons` (B09, B13). K2 and the C-lanes do not consume K1; no other file
+  mentions a changed name. The unrelated `cyclic_hom_ext` of `Lib.Algebra.ProjectorExchange.GroupImage`
+  (root namespace, `[NeZero n]`) is untouched.
+- `Lib/AxiomAudit.lean`: probes of `realMap_tmul`, `realEquiv_tmul`, `Saturated` dropped (retired;
+  the Unused modules print their axioms, `lake build Unused`); probes for `cyclic_hom_ext`,
+  `volumeEquiv`, `map_top_eq_det_smul` and the six N40 additions appended.
+  `Center/Proof/AxiomAudit.lean`: probes for `native_pfaffian`, `nativeQLambda_eq_bivectorMatrix`
+  appended. Every one of the 337 recorded outputs now has a probe.
+- Unused modules (registered in `Unused.lean` with a README line each):
+  `Unused.GroupTheory.AffineLatticeExtension.Basic`, `….Classification`,
+  `Unused.LinearAlgebra.SquareZero.Quotient`, `Unused.LinearAlgebra.ExteriorPower.VolumeDuality`.
+- size: `git diff --stat dda1dd64 HEAD` over `Lib`/`Center` without reports and audits:
+  11 files, +396 −320 (the N40 rank-four block adds about 90 lines; the native rational and homology
+  conjuncts shrink); `Unused`: +201.
+
+### Returns
+None. Every amended record elaborated and was proved as stated.
+
+### For the ledger
+- N24/N25 (owner correction pending): the ledger's N24 "Amendment dependencies" (line 3830) places
+  the integer cancellation "in affine_coprime_free" and names `Nat.cast_ne_zero`, and §6 (line 7901)
+  lists the retirement of `nsmul_eq_zero_of_free` under N24. The cancellation is in
+  `deck_torsion_free`, an N25 output (its only user; proof changed, type unchanged), and
+  `Nat.cast_ne_zero` is not used (the positivity step is `exact_mod_cast hn.ne'`).
+
+### Final checks (head `e385be99`)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → exit 0,
+  `Build completed successfully (9999 jobs).`; 7366 axiom lists, none outside
+  `[propext, Classical.choice, Quot.sound]`; 0 errors.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → exit 0, `Build completed successfully (9672 jobs).`
+  (only the sanctioned `sorry` of `Challenge.lean:42`).
+- `#print axioms` of the 337 recorded outputs (§3 names, `import Lib`, `import Center`) → 337 printed,
+  332 within the three, 5 axiom-free, 0 outside.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: `Lib` imports of `Shared|Hopf|Center|W4W1` 0; `Shared` of `Hopf|Center` 0; `Center` of
+  `Hopf` 0; nothing imports `Unused`; no `sorry`/`axiom`/`opaque`/`native_decide` added; no edit under
+  `Shared/Proof` or `Hopf/Proof`.
+- `git diff --check dda1dd64 HEAD` → clean; ledger SHA-256 `8239aa08…41e4` re-verified at the end.
+
+### Closure lines (head `e385be99`)
+- `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native` → 103200 constants, 0 from
+  `Shared.Proof.LCP`, 0 from `Hopf` (unchanged: K1 is not in this closure).
+- `Center.Native.Algebra.nativeSplitOrbitHomeomorph` → 41315 (0/0; was 41307: `deckMap` now
+  transports along `MulEquiv.cast` and the `cast` lemmas instead of `cyclicCongr`).
+- `Center.Native.Algebra.native_exterior_comparisons` → 19373 (0/0; was 19307: the rank-four
+  identities, `bivectorMatrix_invariant` with `smul_right_injective`, `bivectorMatrix_scaled_inverse`).
+- `Center.Native.Algebra.native_squareZero_character_exact` → 15334 (0/0; was 15326: the
+  re-elaborated `squareZeroCharacterInclusion` with a new auxiliary `_proof_1` and the re-proved
+  `squareZero_character_exact` pull in a few more Mathlib constants; no `Saturated`,
+  `NSMulSaturated` or `squareZero_integral_criterion` constant is in the closure).
+
+## Review fixes 2026-10-26 (amendment packet)
+
+Fix seat: Claude Opus 5.5 (high), from `0762cabc`, after the zero-context review
+`s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). One commit per item;
+no recorded statement changed (statements of the 337 outputs identical modulo whitespace).
+
+- L1 — done, `60c7d506`: `extensionClassEquiv` result colon joined onto the `(R : …)` line, blank line
+  inside the binders of `extensionClassEquiv_power` removed.
+- L2 — done, `aa630aea`: `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in
+  `Unused/GroupTheory/AffineLatticeExtension/Classification.lean` (within the three).
+- M1 (receipt half) — done, `f2a51b64`: B06 attributes `deck_torsion_free` to N25; the +8 of the
+  `native_squareZero_character_exact` closure is explained under "Closure lines"; ledger note under
+  "For the ledger" of the amendment packet.
+- L3 — done, `31de7ad7`: `mk_translation_eq`, `characterOne`, `characterOne_spec`, `centralCharge_mk`,
+  `centralGenerators`, `centralGenerators_relators` are `private` (grep: no use outside
+  `Quotients.lean`, no audit probe, not named in the ledger).
+- L4 — done, `6d903312` (all three green on the first try): `norm_apply` by `simp` with
+  `CyclicIntegralAlgebra.pow_toLinearMap`; `norm_gauge` by `CyclicIntegralAlgebra.powerNorm_sub_eq_zero`;
+  kernel saturation in `squareZero_integral_criterion` from `AddSubmonoid.ker_saturated` after
+  `Module.isTorsionFree_int_iff_isAddTorsionFree`.
+- L5 — done, `9997f2c0` (green on the first try): private `cast_cyclicGenerator` (`subst h; rfl`)
+  applied at `f.order_eq` replaces `AffineDataIso.cast_generator` and its `cast_heq`/`congr_arg_heq`
+  detour.
+
+### For the ledger
+- M1 (ledger half): N24 "Amendment dependencies" (line 3830) and §6 (line 7901) should name N25 /
+  `deck_torsion_free` and drop `Nat.cast_ne_zero`; add the proof-change note to N25.
+- L6: `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` carry vacuous
+  `[Module.Free ℤ K] [Module.Finite ℤ K]`; strike in an amendment.
+- L7: `reconstruct_lattice` has no consumer but its audit probe; retirement candidate.
+- Review §6 (3): the general-rank scaled-inverse API (8 counted outputs) is outside the native
+  closure; retirement candidate to `Unused/`.
+
+### For the owner
+- M2: whether N29 keeps the `letI`-in-type form (every consumer re-installs normality) or adopts
+  review §6 (1) (central quotient as the deck group of the pushed-forward data) or §6 (2)
+  (restore `hinv` / an `abbrev` quotient with its instance).
+- Review §6 ranks (1)–(7) are proposals of the reviewer; none is implemented here.
+
+### Final checks (head after `9997f2c0`)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → exit 0,
+  `Build completed successfully (9999 jobs).`; 0 errors, 0 `sorry`; 7327 axiom lists, none outside
+  `[propext, Classical.choice, Quot.sound]`.
+- `#print axioms` of the 337 recorded outputs → 332 within the three, 5 axiom-free, 0 outside.
+- textual signature check (the review's `conform_amend.py`): 337/337 outputs present in their
+  recorded files, 0 missing statements, 0 representation or context mismatches; the remaining
+  findings are the 27 known header false positives and one `DECL CONTINUES` for
+  `extensionClassEquiv_power`, caused by the blank line inside the ledger's own record (the full
+  whitespace-normalised record is contained in the source; checked separately).
+- closure lines: `Center.Native.mathoverflow_1973_of_native` 103200, `nativeSplitOrbitHomeomorph`
+  41315, `native_exterior_comparisons` 19373, `native_squareZero_character_exact` 15334 — all
+  unchanged, all 0 `Shared.Proof.LCP` / 0 `Hopf`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` added; `git diff --check
+  dda1dd64 HEAD` clean; ledger SHA-256 `8239aa08…41e4` re-verified.

@@ -151,7 +151,7 @@ theorem native_squareZero_character_exact :
     Function.Surjective nativeSquareZeroCharacter ∧
     LinearMap.ker nativeSquareZeroCharacter = (LinearMap.ker Center.Native.γ).map (LinearMap.range nativeNLambda).mkQ ∧
     (∀ x, nativeSquareZeroCharacter ((LinearMap.range nativeNLambda).mkQ x) = Center.Native.γ x) := by
-  have hex := squareZero_character_exact nativeNLambda native_squareZero_facts.1 Center.Native.γ
+  have hex := squareZero_character_exact nativeNLambda Center.Native.γ
     native_input_comparisons.1 native_squareZero_facts.2.2.2
   refine ⟨hex.2.2.2.1, ?_, hex.2.2.2.2⟩
   ext q

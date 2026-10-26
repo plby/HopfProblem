@@ -53,7 +53,7 @@ def fixedExtensionSetoid [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 �
     fun ⟨e⟩ ⟨e'⟩ => ⟨e.trans e'⟩⟩
 
 /-- The subgroup `K^A` of vectors fixed by an automorphism. -/
-def fixedSubgroup [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) : AddSubgroup K where
+def fixedSubgroup (A : Aut K) : AddSubgroup K where
   carrier := {k | A k = k}
   add_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq] at *
@@ -76,7 +76,7 @@ private theorem norm_fixed (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
   exact add_right_cancel (h1.symm.trans h2)
 
 /-- The norm `N = ∑_{j<m} A^j` as a map into the fixed vectors. -/
-def normToFixed [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) (m : ℕ) (h : A ^ m = 1) : K →+ fixedSubgroup A :=
+def normToFixed (A : Aut K) (m : ℕ) (h : A ^ m = 1) : K →+ fixedSubgroup A :=
   (norm A m).codRestrict (fixedSubgroup A) (fun k => norm_fixed A m h k)
 
 private theorem fixedExtension_ker [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
@@ -292,7 +292,7 @@ theorem normalized_shift_counterexample :
       exact_mod_cast this
     omega
 
-theorem normToFixed_value [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
+theorem normToFixed_value (A : Aut K) (m : ℕ) (h : A ^ m = 1) (k : K) :
     (normToFixed A m h k : K) = norm A m k := rfl
 
 /-- A chosen lift of a generator in an extension. -/
@@ -319,19 +319,19 @@ private theorem chosenVector_spec [Module.Free ℤ K] [Module.Finite ℤ K] {m :
 
 /-- The class of an extension: the power vectors modulo norms. -/
 private def extensionClass [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
-    {R : CyclicFreeProduct m →* Aut K} (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1)
-    (E : FixedActionExtension m R) :
+    {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) :
     ∀ i, fixedSubgroup (R (cyclicGenerator m i)) ⧸
-      (normToFixed (R (cyclicGenerator m i)) (m i) (hpow i)).range := fun i =>
+      (normToFixed (R (cyclicGenerator m i)) (m i)
+        (by rw [← map_pow, cyclicGenerator_pow, map_one])).range := fun i =>
   QuotientAddGroup.mk ⟨chosenVector E i, extension_power_invariant m R E (chosenLift E)
     (chosenLift_spec E) (chosenVector E) (chosenVector_spec E) i⟩
 
 private theorem extensionClass_eq [Module.Free ℤ K] [Module.Finite ℤ K] {m : Fin 2 → ℕ}
-    {R : CyclicFreeProduct m →* Aut K} (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1)
-    (E : FixedActionExtension m R) (r : Fin 2 → E.total)
+    {R : CyclicFreeProduct m →* Aut K} (E : FixedActionExtension m R) (r : Fin 2 → E.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i) (v : Fin 2 → K)
     (hv : ∀ i, r i ^ m i = E.extension.inl (Multiplicative.ofAdd (v i))) (i : Fin 2) :
-    extensionClass hpow E i = QuotientAddGroup.mk ⟨v i, extension_power_invariant m R E r hr v hv i⟩ := by
+    extensionClass E i =
+      QuotientAddGroup.mk ⟨v i, extension_power_invariant m R E r hr v hv i⟩ := by
   obtain ⟨k, hk⟩ := fixedExtension_lift_change E i (chosenLift E i) (r i) (chosenLift_spec E i)
     (hr i) _ (v i) (chosenVector_spec E i) (hv i)
   rw [extensionClass, QuotientAddGroup.eq]
@@ -351,7 +351,6 @@ def deckFixedExtension [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → 
     have hlat : latticeAction (extensionData m hm R w hw) = R := by
       apply Monoid.CoprodI.ext_hom
       intro i
-      have : NeZero (m i) := ⟨by have := hm i; omega⟩
       apply cyclic_hom_ext
       exact latticeAction_generator (extensionData m hm R w hw) i
     refine (deck_conjugation _ x k).trans ?_
@@ -360,15 +359,14 @@ def deckFixedExtension [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → 
 
 /-- Extensions with fixed action are classified by their power vectors modulo norms. -/
 def extensionClassEquiv [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
-    (R : CyclicFreeProduct m →* Aut K)
-    (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1) :
+    (R : CyclicFreeProduct m →* Aut K) :
     Quotient (fixedExtensionSetoid m R) ≃
       (∀ i, fixedSubgroup (R (cyclicGenerator m i)) ⧸
-        (normToFixed (R (cyclicGenerator m i)) (m i) (hpow i)).range) where
-  toFun := Quotient.lift (extensionClass hpow) (by
+        (normToFixed (R (cyclicGenerator m i)) (m i) (by rw [← map_pow, cyclicGenerator_pow, map_one])).range) where
+  toFun := Quotient.lift extensionClass (by
     rintro E E' ⟨e⟩
     funext i
-    exact (extensionClass_eq hpow E' (fun i => e (chosenLift E i))
+    exact (extensionClass_eq E' (fun i => e (chosenLift E i))
       (fun i => by rw [e.rightHom_map, chosenLift_spec]) (chosenVector E)
       (fun i => by rw [← map_pow, chosenVector_spec, e.map_inl]) i).symm)
   invFun c := Quotient.mk _ (deckFixedExtension m hm R (fun i => ((c i).out : K))
@@ -380,33 +378,32 @@ def extensionClassEquiv [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 →
     rw [extension_equiv_iff m hm R _ E (finiteLift _) (chosenLift E) (fun i => rfl)
       (chosenLift_spec E) _ (chosenVector E) (fun i => deck_power _ i) (chosenVector_spec E)]
     intro i
-    have h := QuotientAddGroup.out_eq' (extensionClass hpow E i)
+    have h := QuotientAddGroup.out_eq' (extensionClass E i)
     rw [extensionClass, QuotientAddGroup.eq] at h
     obtain ⟨k, hk⟩ := h
     refine ⟨-k, ?_⟩
     have := congrArg Subtype.val hk
     rw [normToFixed_value, AddSubgroup.coe_add, AddSubgroup.coe_neg] at this
     rw [map_neg, this]
-    change ((extensionClass hpow E i).out : K) - chosenVector E i =
-      -(-((extensionClass hpow E i).out : K) + chosenVector E i)
+    change ((extensionClass E i).out : K) - chosenVector E i =
+      -(-((extensionClass E i).out : K) + chosenVector E i)
     abel
   right_inv c := by
     funext i
-    change extensionClass hpow (deckFixedExtension m hm R _ _) i = c i
-    rw [extensionClass_eq hpow _ (finiteLift _) (fun i => rfl) _ (fun i => deck_power _ i)]
+    change extensionClass (deckFixedExtension m hm R _ _) i = c i
+    rw [extensionClass_eq _ (finiteLift _) (fun i => rfl) _ (fun i => deck_power _ i)]
     exact QuotientAddGroup.out_eq' (c i)
 
 theorem extensionClassEquiv_power [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
     (R : CyclicFreeProduct m →* Aut K)
-    (hpow : ∀ i, R (cyclicGenerator m i) ^ m i = 1)
     (E : FixedActionExtension m R) (r : Fin 2 → E.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i) (v : Fin 2 → K)
     (hv : ∀ i, r i ^ m i = E.extension.inl (Multiplicative.ofAdd (v i))) (i : Fin 2) :
-    extensionClassEquiv m hm R hpow (Quotient.mk _ E) i =
+    extensionClassEquiv m hm R (Quotient.mk _ E) i =
       QuotientAddGroup.mk ⟨v i, extension_power_invariant m R E r hr v hv i⟩ :=
-  extensionClass_eq hpow E r hr v hv i
+  extensionClass_eq E r hr v hv i
 
-theorem fixedSubgroup_mem [Module.Free ℤ K] [Module.Finite ℤ K] (A : Aut K) (k : K) : k ∈ fixedSubgroup A ↔ A k = k :=
+theorem fixedSubgroup_mem (A : Aut K) (k : K) : k ∈ fixedSubgroup A ↔ A k = k :=
   Iff.rfl
 
 theorem fixedExtensionSetoid_rel [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (A : CyclicFreeProduct m →* Aut K)
@@ -421,27 +418,6 @@ structure AffineDataIso [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free �
   order_eq : D.order = D'.order
   linear_comm : ∀ i k, lattice (D.linear i k) = D'.linear i (lattice k)
   vector_comm : ∀ i, lattice (D.vector i) = D'.vector i
-
-/-- The free products for equal orders are identified. -/
-def cyclicCongr {m m' : Fin 2 → ℕ} (h : m = m') : CyclicFreeProduct m ≃* CyclicFreeProduct m' :=
-  h ▸ MulEquiv.refl _
-
-theorem cyclicCongr_generator {m m' : Fin 2 → ℕ} (h : m = m') (i : Fin 2) :
-    cyclicCongr h (cyclicGenerator m i) = cyclicGenerator m' i := by
-  subst h; rfl
-
-theorem cyclicCongr_heq {m m' : Fin 2 → ℕ} (h : m = m') (g : CyclicFreeProduct m) :
-    HEq (cyclicCongr h g) g := by
-  subst h; rfl
-
-theorem cyclicCongr_symm_apply {m m' : Fin 2 → ℕ} (h : m = m') (g : CyclicFreeProduct m) :
-    cyclicCongr h.symm (cyclicCongr h g) = g := by
-  subst h; rfl
-
-theorem cyclicCongr_trans_apply {m m' m'' : Fin 2 → ℕ} (h : m = m') (h' : m' = m'')
-    (g : CyclicFreeProduct m) :
-    cyclicCongr (h.trans h') g = cyclicCongr h' (cyclicCongr h g) := by
-  subst h; subst h'; rfl
 
 /-- The inverse isomorphism of affine data. -/
 private def AffineDataIso.symm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
@@ -471,20 +447,29 @@ private theorem realEquiv_symm_apply_apply (e : K ≃+ L) (x : RealSpace K) :
     realEquiv e.symm (realEquiv e x) = x := by
   rw [← realEquiv_trans_apply, AddEquiv.self_trans_symm, realEquiv_refl_apply]
 
+/-- Transport along an equality of orders sends generators to generators. -/
+private theorem cast_cyclicGenerator {m m' : Fin 2 → ℕ} (h : m = m') (i : Fin 2) :
+    MulEquiv.cast (M := CyclicFreeProduct) h (cyclicGenerator m i) = cyclicGenerator m' i := by
+  subst h; rfl
+
 private theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) (k : K) :
-    f.lattice (latticeAction D g k) = latticeAction D' (cyclicCongr f.order_eq g) (f.lattice k) := by
+    f.lattice (latticeAction D g k) =
+      latticeAction D' (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq g) (f.lattice k) := by
   induction g using cyclicFreeProduct_induction D.order_ge_two generalizing k with
-  | h1 => simp
-  | hgen i => rw [latticeAction_generator, cyclicCongr_generator, latticeAction_generator, f.linear_comm]
+  | h1 => rw [map_one, map_one, map_one]; rfl
+  | hgen i =>
+    rw [latticeAction_generator, cast_cyclicGenerator f.order_eq, latticeAction_generator,
+      f.linear_comm]
   | hmul a b ha hb => rw [map_mul, map_mul, map_mul, LinearEquiv.mul_apply, ha, hb, LinearEquiv.mul_apply]
 
 private theorem AffineDataIso.realAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) (x : RealSpace K) :
     realEquiv f.lattice (realAction D g x) =
-      realAction D' (cyclicCongr f.order_eq g) (realEquiv f.lattice x) := by
+      realAction D' (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq g)
+        (realEquiv f.lattice x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp
   | tmul r k =>
@@ -511,12 +496,13 @@ private theorem torusEquivMap_mk (e : K ≃+ L) (x : RealSpace K) :
 private theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
     (f : AffineDataIso D D') (g : CyclicFreeProduct D.order) :
-    torusEquivMap f.lattice (affineCocycle D g) = affineCocycle D' (cyclicCongr f.order_eq g) := by
+    torusEquivMap f.lattice (affineCocycle D g) =
+      affineCocycle D' (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq g) := by
   induction g using cyclicFreeProduct_induction D.order_ge_two with
   | h1 => rw [map_one, affineCocycle_one, affineCocycle_one, map_zero]
   | hgen i =>
-    rw [cyclicCongr_generator, affineCocycle_generator, affineCocycle_generator, torusEquivMap_mk,
-      f.affineShift_comm]
+    rw [cast_cyclicGenerator f.order_eq, affineCocycle_generator, affineCocycle_generator,
+      torusEquivMap_mk, f.affineShift_comm]
   | hmul a b ha hb =>
     obtain ⟨x, hx⟩ := torusMk_surjective (affineCocycle D b)
     rw [map_mul, affineCocycle_mul, affineCocycle_mul, map_add, ha, ← hb, ← hx,
@@ -526,7 +512,7 @@ private theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Fin
 private def deckMapFun [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L]
     {D : FiniteAffineData K} {D' : FiniteAffineData L} (f : AffineDataIso D D') (x : Deck D) :
     Deck D' :=
-  ⟨cyclicCongr f.order_eq x.base, realEquiv f.lattice x.shift, by
+  ⟨MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base, realEquiv f.lattice x.shift, by
     rw [← torusEquivMap_mk, x.compatible, f.affineCocycle_comm]⟩
 
 /-- The isomorphism of deck groups induced by an isomorphism of affine data. -/
@@ -534,17 +520,24 @@ def deckMap [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Modul
     (f : AffineDataIso D D') : Deck D ≃* Deck D' where
   toFun := deckMapFun f
   invFun := deckMapFun f.symm
-  left_inv x := deck_ext (cyclicCongr_symm_apply _ _) (realEquiv_symm_apply_apply _ _)
-  right_inv y := deck_ext (cyclicCongr_symm_apply _ _) (by
+  left_inv x := deck_ext (by
+      change MulEquiv.cast (M := CyclicFreeProduct) f.order_eq.symm
+        (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base) = x.base
+      simp only [MulEquiv.cast_apply, cast_cast, cast_eq]) (realEquiv_symm_apply_apply _ _)
+  right_inv y := deck_ext (by
+      change MulEquiv.cast (M := CyclicFreeProduct) f.order_eq
+        (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq.symm y.base) = y.base
+      simp only [MulEquiv.cast_apply, cast_cast, cast_eq]) (by
     change realEquiv f.lattice (realEquiv f.lattice.symm y.shift) = y.shift
     have := realEquiv_symm_apply_apply f.lattice.symm y.shift
     rwa [AddEquiv.symm_symm] at this)
   map_mul' x y := by
     apply deck_ext
-    · exact map_mul (cyclicCongr f.order_eq) x.base y.base
+    · exact map_mul (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq) x.base y.base
     · change realEquiv f.lattice (x.shift + realAction D x.base y.shift) =
         realEquiv f.lattice x.shift +
-          realAction D' (cyclicCongr f.order_eq x.base) (realEquiv f.lattice y.shift)
+          realAction D' (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base)
+            (realEquiv f.lattice y.shift)
       rw [map_add, f.realAction_comm]
 
 theorem deckMap_coordinates [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
@@ -553,8 +546,9 @@ theorem deckMap_coordinates [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Fr
     (∀ k, deckMap f (translation D (Multiplicative.ofAdd k)) =
       translation D' (Multiplicative.ofAdd (f.lattice k))) ∧
     (∀ i, deckMap f (finiteLift D i) = finiteLift D' i) :=
-  ⟨rfl, fun k => deck_ext (map_one (cyclicCongr f.order_eq)) (realEquiv_latticeInclusion _ k),
-    fun i => deck_ext (cyclicCongr_generator _ i) (f.affineShift_comm i)⟩
+  ⟨rfl, fun k => deck_ext (map_one (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq))
+      (realEquiv_latticeInclusion _ k),
+    fun i => deck_ext (cast_cyclicGenerator f.order_eq i) (f.affineShift_comm i)⟩
 
 /-- The module topology of `ℝ ⊗ K`. -/
 instance realSpace_isModuleTopology : IsModuleTopology ℝ (RealSpace K) := ⟨rfl⟩
@@ -634,7 +628,11 @@ theorem deckMap_coherence [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free
     (f : AffineDataIso D D') (g : AffineDataIso D' D'') :
     deckMap (f.trans g) = (deckMap f).trans (deckMap g) ∧
     deckMap (AffineDataIso.refl D) = MulEquiv.refl (Deck D) :=
-  ⟨MulEquiv.ext fun _ => deck_ext (cyclicCongr_trans_apply _ _ _) (realEquiv_trans_apply _ _ _),
+  ⟨MulEquiv.ext fun x => deck_ext (by
+      change MulEquiv.cast (M := CyclicFreeProduct) (f.order_eq.trans g.order_eq) x.base =
+        MulEquiv.cast (M := CyclicFreeProduct) g.order_eq
+          (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base)
+      simp only [MulEquiv.cast_apply, cast_cast]) (realEquiv_trans_apply _ _ _),
     MulEquiv.ext fun _ => deck_ext rfl (realEquiv_refl_apply _)⟩
 
 theorem realHomeomorph_apply [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L)
@@ -650,7 +648,8 @@ theorem deckMap_product_equivariant [Module.Free ℤ K] [Module.Finite ℤ K] [M
   rw [deckRealization_apply, deckRealization_apply, Prod.map_apply, Prod.map_apply, hrho]
   refine Prod.ext rfl ?_
   change realEquiv f.lattice (realAction D x.base p.2 + x.shift) =
-    realAction D' (cyclicCongr f.order_eq x.base) (realEquiv f.lattice p.2) +
+    realAction D' (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base)
+        (realEquiv f.lattice p.2) +
       realEquiv f.lattice x.shift
   rw [map_add, f.realAction_comm]
 
@@ -658,8 +657,10 @@ theorem orbitRelation_rel {J X : Type u} [Group J] (rho : J →* Equiv.Perm X) (
     (orbitRelation rho).r x y ↔ ∃ g, rho g x = y := Iff.rfl
 
 theorem deckMap_base [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
-    (f : AffineDataIso D D') (x : Deck D) : HEq (deckMap f x).base x.base :=
-  cyclicCongr_heq _ _
+    (f : AffineDataIso D D') (x : Deck D) : HEq (deckMap f x).base x.base := by
+  change HEq (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq x.base) x.base
+  rw [MulEquiv.cast_apply]
+  exact cast_heq _ _
 
 /-- The real-linear extension `ℝ ⊗ K → ℝ` of an integral character. -/
 def realCharacter [Module.Free ℤ K] [Module.Finite ℤ K] (gamma : K →+ ℤ) : RealSpace K →ₗ[ℝ] ℝ :=
@@ -846,17 +847,6 @@ theorem affine_diagonal_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : Fini
     D.order i ∣ j :=
   ((affine_coprime_free D gamma hinv i hcop).1 j t).1 (congrArg Prod.snd hfix)
 
-private theorem nsmul_eq_zero_of_free [Module.Free ℤ K] {n : ℕ} (hn : n ≠ 0) {k : K} (h : n • k = 0) :
-    k = 0 := by
-  let b := Module.Free.chooseBasis ℤ K
-  apply b.repr.injective
-  ext j
-  have := congrArg (fun z => b.repr z j) h
-  simp only [map_nsmul, Finsupp.smul_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply,
-    nsmul_eq_mul] at this
-  rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
-  exact (mul_eq_zero.1 this).resolve_left (by exact_mod_cast hn)
-
 theorem deck_torsion_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hinv : ∀ i k, gamma (D.linear i k) = gamma k)
     (hcop : ∀ i, Int.gcd (gamma (D.vector i)) (D.order i) = 1) :
@@ -874,7 +864,8 @@ theorem deck_torsion_free [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteA
     rw [← map_pow, ← ofAdd_nsmul] at hp
     have hk : n • k = 0 := Multiplicative.ofAdd.injective
       ((deckExtension D).inl_injective (hp.trans (map_one _).symm))
-    rw [nsmul_eq_zero_of_free (by omega) hk, ofAdd_zero, map_one]
+    have hz : (n : ℤ) • k = 0 := by simpa only [natCast_zsmul] using hk
+    rw [(smul_eq_zero.mp hz).resolve_left (by exact_mod_cast hn.ne'), ofAdd_zero, map_one]
   · exfalso
     have hbase : IsOfFinOrder x.base := (deckProjection D).isOfFinOrder hx
     rcases Monoid.CoprodI.eq_one_or_exists_conj_of_isOfFinOrder x.base hbase with h | ⟨i, a, u, hu⟩

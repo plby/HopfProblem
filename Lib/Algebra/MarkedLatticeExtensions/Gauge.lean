@@ -467,13 +467,17 @@ theorem restrict_gauge {G' I' : Type u} [Group G'] (phi : G' →* G) (j : I' →
     (P : Presentation G K I) (t : K) :
     restrictPresentation phi j (gauge P t) = gauge (restrictPresentation phi j P) t := rfl
 
-theorem fixed_ends_iso_iff (P P' : Presentation G K I) (hR : P'.R = P.R) :
+theorem fixed_ends_iso_iff (P P' : Presentation G K I) :
     (∃ e : MarkedIso (reconstruct P) (reconstruct P'), e.kernelEquiv = AddEquiv.refl K) ↔
       ∃ t, P' = gauge P t := by
   constructor
   · rintro ⟨e, he⟩
     let c := presentationIsoOfMarkedIso e
     have hk : c.kernelEquiv = AddEquiv.refl K := he
+    have hR : P'.R = P.R := MonoidHom.ext fun g => LinearEquiv.ext fun k => by
+      have := c.action_comm g k
+      rw [hk] at this
+      exact this.symm
     refine ⟨c.shift, ?_⟩
     obtain ⟨R1, eta1, c1, ch1, m1⟩ := P
     obtain ⟨R2, eta2, c2, ch2, m2⟩ := P'

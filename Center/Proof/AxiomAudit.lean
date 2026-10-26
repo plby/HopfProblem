@@ -2436,3 +2436,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
 #check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
 #print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
+
+/-! ## Native exterior form: outputs added by the 2026-10-26 amendment (marked lattice extensions, B13) -/
+
+#check @Center.Native.Algebra.native_pfaffian
+#print axioms Center.Native.Algebra.native_pfaffian
+#check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+#print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
