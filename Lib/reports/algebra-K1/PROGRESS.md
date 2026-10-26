@@ -80,3 +80,18 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 
 ### Blocked
 - none.
+
+## Review fixes (amendment packet) 2026-10-26
+
+Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
+`/home/goblin/s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Start
+head `0762cabc`. One commit per item, in order. Scratch:
+`/home/goblin/.claude/jobs/06995e68/tmp/fix-K1-amend/`.
+
+- [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line).
+- [pending] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module.
+- [pending] 3. M1 (receipt half) — `deck_torsion_free` attributed to N25; +8 of the `native_squareZero_character_exact` closure explained; ledger N24/§6 note.
+- [pending] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep).
+- [pending] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try).
+- [pending] 6. L5 — private `cast_cyclicGenerator` by `subst` replacing the `cast_heq` detour (only if green first try).
+- [pending] 7. Receipt "Review fixes 2026-10-26 (amendment packet)" section; final gate.

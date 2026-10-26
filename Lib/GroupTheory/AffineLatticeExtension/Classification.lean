@@ -359,8 +359,7 @@ def deckFixedExtension [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → 
 
 /-- Extensions with fixed action are classified by their power vectors modulo norms. -/
 def extensionClassEquiv [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
-    (R : CyclicFreeProduct m →* Aut K)
- :
+    (R : CyclicFreeProduct m →* Aut K) :
     Quotient (fixedExtensionSetoid m R) ≃
       (∀ i, fixedSubgroup (R (cyclicGenerator m i)) ⧸
         (normToFixed (R (cyclicGenerator m i)) (m i) (by rw [← map_pow, cyclicGenerator_pow, map_one])).range) where
@@ -397,7 +396,6 @@ def extensionClassEquiv [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 →
 
 theorem extensionClassEquiv_power [Module.Free ℤ K] [Module.Finite ℤ K] (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
     (R : CyclicFreeProduct m →* Aut K)
-
     (E : FixedActionExtension m R) (r : Fin 2 → E.total)
     (hr : ∀ i, E.extension.rightHom (r i) = cyclicGenerator m i) (v : Fin 2 → K)
     (hv : ∀ i, r i ^ m i = E.extension.inl (Multiplicative.ofAdd (v i))) (i : Fin 2) :
