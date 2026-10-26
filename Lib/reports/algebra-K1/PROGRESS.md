@@ -71,11 +71,12 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 - B08 (N30–N34: square-zero inclusions, kernel-quotient maps and equivalences without `hD`; factorization without the two invertibility conjuncts; `AddSubmonoid.NSMulSaturated` replaces `Saturated` (→ `Unused/LinearAlgebra/SquareZero/Quotient.lean`, audit probe dropped); block coordinates without `hD`/`hexact`; character inclusion without `h`, exactness without `hD`). The N47 consumer update (`squareZero_character_exact` without `hD`) lands in this commit so that it is green; B14 needs no further change — `558cba1c`.
 - B09 (N35–N39: `exteriorForm`, `negVolume` and their lemmas without the finite-free witness, `exterior_generator_sign` without `hK`; N40: `bivectorMatrix` S(q), alternation, C(q)S(q) = S(q)C(q) = −Pf(q)·I, integral invariance by cancellation, rational corollary; general-rank `scaledInverse_alternating`/`scaledInverseDualForm*` without `hdiag`/`hdet`; N36/N37 `volumeEquiv`, `map_top_eq_det_smul` recorded as landed; audit probes for the 9 newly recorded Lib outputs; N46 consumer `exteriorForm 2 nativeVolume`) — `097289f5`.
 - B13 (N46: `native_pfaffian`, `nativeQLambda_eq_bivectorMatrix` by `decide`; rational conjunct from `bivectorMatrix_scaled_inverse` at c = 6; homology invariance from `bivectorMatrix_invariant` and `homologyRep_transpose_mul_cohomologyRep`; Center audit probes for the two new outputs) — `f830e721`.
-- B09 follow-up: `alternatingMatrix_diag` became dead (the scaled inverse no longer takes `hdiag`) → `Unused/LinearAlgebra/ExteriorPower/VolumeDuality.lean`.
+- B09 follow-up: `alternatingMatrix_diag` became dead (the scaled inverse no longer takes `hdiag`) → `Unused/LinearAlgebra/ExteriorPower/VolumeDuality.lean` — `e385be99`.
+- Comprehensive gate at `e385be99`: green (receipt §"Amendment packet 2026-10-26", "Final checks" and "Closure lines"); before/after `pp.all` dump: no unaffected node changed.
 
 ### Next
-- B07 (N29),
-  B08 (N30–N34), B09 (N35–N40), B13 (N46); then the comprehensive gate and receipt.
+- none: all affected boundaries done, gate green, receipt appended. Remaining: review and the
+  coordinator's merge.
 
 ### Blocked
 - none.
