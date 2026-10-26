@@ -68,17 +68,21 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
 
 - C3-N14 reconciliation: `886adfc5`, `Compactify the native triangle through its strip chart`. Twenty retained outputs, focused/archive build 9062 jobs, consumer exit 0; obsolete adapter archived verbatim.
 
-- C3-N16 reconciliation: this boundary commit, `Compactify the modular triangle through a rescaled strip`. Twenty-four outputs; focused build 8734 jobs; archives 9067 jobs; consumer exit 0. Shared stronger proof and adapter archived verbatim.
+- C3-N16 reconciliation: `f22ae80f`, `Compactify the modular triangle through a rescaled strip`. Twenty-four outputs; focused build 8734 jobs; archives 9067 jobs; consumer exit 0. Shared stronger proof and adapter archived verbatim.
+
+- C3-N17 metadata reconciliation: this boundary commit, `Marked scalar lifts over the compactified triangles`. Source unchanged; focused build 9066 jobs; exact theorem consumer and eight axiom probes exit 0.
 
 ## In progress
 
 Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD match.
 29 boundaries complete. N50 and N51 have their exact frozen interfaces.
-N08/N09/N14/N16 reconciliation is complete; N17 follows.
+All five amended landed-boundary reconciliations are complete.
+Restricted N11 is next; its analytic/sphere suppliers match actual HEAD.
+A scalar uniqueness proof is being drafted in seat scratch, not yet a completed boundary.
 
 ## Next
 
-Reconcile N17; continue in frozen order:
+Continue in frozen order:
 N11, N18, N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 

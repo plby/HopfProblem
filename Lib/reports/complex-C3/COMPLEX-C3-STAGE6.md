@@ -6446,7 +6446,7 @@ Center.Native.Complex.nativeTriangleChamber_stripAngle : ∀ (z : UpperHalfPlane
 
 ## C3-N16 — Modular triangle through the common compactification, 2026-10-26
 
-Commit: this boundary commit, `Compactify the modular triangle through a rescaled strip`.
+Commit: `f22ae80f`, `Compactify the modular triangle through a rescaled strip`.
 All 24 retained public declaration headers and recorded representations are unchanged.
 A private real-coordinate rescaling homeomorphism carries the width-one modular strip
 to width π, leaving the imaginary coordinate fixed. N50's chosen homeomorphism and
@@ -6471,3 +6471,128 @@ visible, all public axiom sets within `[propext, Classical.choice, Quot.sound]`.
 The archive axiom probes have the same permitted set. Textual header/representation and
 verbatim block comparisons pass. No production import reaches `Unused/`.
 No return and no new registered hypothesis.
+
+## C3-N17 — Scalar-lift metadata reconciliation, 2026-10-26
+
+Commit: this boundary commit, `Marked scalar lifts over the compactified triangles`.
+No source or public type changes: the amendment removes only the retired N08 dependency
+from its ledger inventory. The actual scalar-lift source never consumed that declaration.
+All eight outputs are rechecked against the reconciled native/modular compactifications
+and completed pullback.
+
+Focused check: `build Center.Native.Complex.ScalarLift` →
+`Build completed successfully (9066 jobs).`
+Separate consumer `env lean .../scratch/N17Consumer.lean`: exit 0. All eight output
+names are visible; all five theorem signatures are copied from the frozen record
+and inhabited by the actual constants. Every public axiom set is within
+`[propext, Classical.choice, Quot.sound]`. ScalarLift.lean is byte-identical to the
+supplied resumed HEAD. No return and no registered hypothesis.
+
+The N50/N51 additions and N08/N09/N14/N16/N17 reconciliation are complete.
+The remaining 22 boundaries begin at restricted N11.
+
+### Actual supplier signatures — N11 analytic and sphere inputs
+
+Read-only probe `env lean .../scratch/N11Suppliers.lean`: exit 0. The following
+are the actual HEAD types before implementation of the restricted N11 boundary.
+
+```text
+@HolomorphicCousin.exists_normalized_holomorphic_cocycle_solution.{u_1} : ∀ {ι : Type u_1} {U : ι → Set.{0} ℂ},
+  (∀ (i : ι), IsOpen.{0} (U i)) →
+    (∀ (z : ℂ), ∃ i, Membership.mem.{0, 0} (U i) z) →
+      ∀ {h : ι → ι → ℂ → ℂ},
+        (∀ (i j : ι), AnalyticOnNhd.{0, 0, 0} ℂ (h i j) (Inter.inter.{0} (U i) (U j))) →
+          (∀ (i j k : ι) (z : ℂ),
+              Membership.mem.{0, 0} (U i) z →
+                Membership.mem.{0, 0} (U j) z →
+                  Membership.mem.{0, 0} (U k) z → Eq.{1} (HAdd.hAdd.{0, 0, 0} (h i j z) (h j k z)) (h i k z)) →
+            ∀ (i₀ : ι) {R : ℝ},
+              LT.lt.{0} 0 R →
+                compl.{0} (Metric.ball.{0} 0 R) ⊆ U i₀ →
+                  Nonempty.{u_1 + 1} (HolomorphicCousin.NormalizedCocycleSolution.{u_1} U h i₀ R)
+@HolomorphicCousin.exists_negativeOne_holomorphic_cocycle_solution.{u_1} : ∀ {ι : Type u_1} {U : ι → Set.{0} ℂ},
+  (∀ (i : ι), IsOpen.{0} (U i)) →
+    (∀ (z : ℂ), ∃ i, Membership.mem.{0, 0} (U i) z) →
+      ∀ {h : ι → ι → ℂ → ℂ},
+        (∀ (i j : ι), AnalyticOnNhd.{0, 0, 0} ℂ (h i j) (Inter.inter.{0} (U i) (U j))) →
+          (∀ (i j k : ι) (z : ℂ),
+              Membership.mem.{0, 0} (U i) z →
+                Membership.mem.{0, 0} (U j) z →
+                  Membership.mem.{0, 0} (U k) z → Eq.{1} (HAdd.hAdd.{0, 0, 0} (h i j z) (h j k z)) (h i k z)) →
+            ∀ (i₀ : ι) {R : ℝ},
+              LT.lt.{0} 0 R →
+                compl.{0} (Metric.ball.{0} 0 R) ⊆ U i₀ →
+                  Nonempty.{u_1 + 1} (HolomorphicCousin.NegativeOneCocycleSolution.{u_1} U h i₀ R)
+@HolomorphicCousin.NormalizedCocycleSolution.negativeOne.{u_1} : {ι : Type u_1} →
+  {U : ι → Set.{0} ℂ} →
+    {h : ι → ι → ℂ → ℂ} →
+      {i₀ : ι} →
+        {R : ℝ} →
+          LT.lt.{0} 0 R →
+            HolomorphicCousin.NormalizedCocycleSolution.{u_1} U h i₀ R →
+              HolomorphicCousin.NegativeOneCocycleSolution.{u_1} U h i₀ R
+@HolomorphicCousin.NormalizedCocycleSolution.{u_1} : {ι : Type u_1} →
+  (ι → Set.{0} ℂ) → (ι → ι → ℂ → ℂ) → ι → ℝ → Type u_1
+@HolomorphicCousin.NegativeOneCocycleSolution.{u_1} : {ι : Type u_1} →
+  (ι → Set.{0} ℂ) → (ι → ι → ℂ → ℂ) → ι → ℝ → Type u_1
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.mk.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] →
+          (charts : ChartedSpace.{u_2, u_1} E X) →
+            IsManifold.{0, u_2, u_2, u_1} (modelWithCornersSelf.{0, u_2} ℂ E) 1 X → ComplexGeometry.Atlas.{u_1, u_2} E X
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.HolOn.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Set.{u_1} X → Prop
+@Differentiable.exists_eq_const_of_bounded.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E] {F : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F] {f : E → F},
+  Differentiable.{0, u_1, u_2} ℂ f →
+    Bornology.IsBounded.{u_2} (Set.range.{u_2, u_1 + 1} f) →
+      ∃ c, Eq.{max (u_1 + 1) (u_2 + 1)} f (Function.const.{u_2 + 1, u_1 + 1} E c)
+@Differentiable.apply_eq_of_tendsto_cocompact.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E] {F : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F] [Nontrivial.{u_1} E] {f : E → F},
+  Differentiable.{0, u_1, u_2} ℂ f →
+    ∀ {c : F} (x : E), Filter.Tendsto.{u_1, u_2} f (Filter.cocompact.{u_1} E) (nhds.{u_2} c) → Eq.{u_2 + 1} (f x) c
+@Filter.tendsto_inv₀_cobounded.{u_1} : ∀ {α : Type u_1} [inst : NormedDivisionRing.{u_1} α],
+  Filter.Tendsto.{u_1, u_1} Inv.inv.{u_1} (Bornology.cobounded.{u_1} α) (nhds.{u_1} 0)
+RiemannSphere.isManifold : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℂ ℂ) Top.top.{0} RiemannSphere
+RiemannSphere.infinityParametrization : ℂ → RiemannSphere
+@RiemannSphere.infinityParametrization_of_ne : ∀ {z : ℂ},
+  Ne.{1} z 0 → Eq.{1} (RiemannSphere.infinityParametrization z) ↑(Inv.inv.{0} z)
+@TwoAffineCharts.affineMap_holomorphic.{u_1} : ∀ {Y : Type u_1} [inst : TopologicalSpace.{u_1} Y]
+  [inst_1 : T2Space.{u_1} Y] (A : TwoAffineCharts.{u_1} Y) (b : Bool),
+  ContMDiff.{0, 0, 0, 0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℂ ℂ) (modelWithCornersSelf.{0, 0} ℂ ℂ) Top.top.{0}
+    (TwoAffineCharts.affineMap.{u_1} A b)
+@TwoAffineCharts.contMDiff_of_comp_affineMaps.{u_1, u_2, u_3,
+    u_4} : ∀ {Y : Type u_1} [inst : TopologicalSpace.{u_1} Y] [inst_1 : T2Space.{u_1} Y] (A : TwoAffineCharts.{u_1} Y)
+  {F : Type u_2} {H : Type u_3} {N : Type u_4} [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F]
+  [inst_4 : TopologicalSpace.{u_3} H] [inst_5 : TopologicalSpace.{u_4} N] [inst_6 : ChartedSpace.{u_3, u_4} H N]
+  (I : ModelWithCorners.{0, u_2, u_3} ℂ F H) (f : Y → N),
+  (∀ (b : Bool),
+      ContMDiff.{0, 0, 0, 0, u_2, u_3, u_4} (modelWithCornersSelf.{0, 0} ℂ ℂ) I Top.top.{0}
+        (Function.comp.{1, u_1 + 1, u_4 + 1} f (TwoAffineCharts.affineMap.{u_1} A b))) →
+    ContMDiff.{0, 0, 0, u_1, u_2, u_3, u_4} (modelWithCornersSelf.{0, 0} ℂ ℂ) I Top.top.{0} f
+```
