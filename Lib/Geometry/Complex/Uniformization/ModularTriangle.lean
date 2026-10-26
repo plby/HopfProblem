@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Surface.BranchedCover
+import Lib.Analysis.Complex.StripCompactification
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -641,8 +642,6 @@ private theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z :
 /-- The straightened upper-half-plane coordinate. -/
 private abbrev modularStrip (z : UpperHalfPlane) : ℂ := modularStripMap (z:ℂ)
 
-private theorem modularStrip_continuous : Continuous modularStrip := modularStripMap.continuous.comp UpperHalfPlane.continuous_coe
-
 private theorem modularStrip_embedding : Topology.IsEmbedding modularStrip := modularStripMap.isEmbedding.comp UpperHalfPlane.isEmbedding_coe
 
 /-- Every point of the closed half-strip comes from the modular half-domain. -/
@@ -662,357 +661,18 @@ private theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : 
   rw [he]
   exact ⟨h₀,h₁,h₂⟩
 
-/-- A bounded triangular coordinate on the closed modular half-domain. -/
-private def modularTrianglePack (z : modularClosedHalf) : UpperHalfPlane :=
-  ⟨((modularStrip z.val).re / ((1:ℝ)*(1+(modularStrip z.val).im)) : ℝ) +
-    ((1 / (1+(modularStrip z.val).im) : ℝ) : ℂ)*Complex.I,by
-      have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
-      simp only [Complex.add_im,Complex.ofReal_im,Complex.mul_im,Complex.ofReal_re,
-        Complex.I_im,Complex.I_re,mul_one,mul_zero,add_zero,zero_add]
-      positivity⟩
+/-- The straightening of the closed modular half-domain onto the closed half-strip of width one. -/
+private def modularHalfStrip : HalfStripStraightening (modularTriangleChamber : Set UpperHalfPlane) where
+  closed := modularClosedHalf
+  map := modularStrip
+  width := 1
+  width_pos := one_pos
+  embedding := modularStrip_embedding
+  closed_iff := modularClosedHalf_strip
+  open_iff := modularTriangleChamber_strip
+  surjective := modularStrip_surjective
+  closure_eq := modularTriangleChamber_closure
 
-/-- The inverse real coordinates of the bounded triangular map. -/
-private def modularTriangleUnpack (w : UpperHalfPlane) : ℂ :=
-  (((1:ℝ)*(w:ℂ).re/(w:ℂ).im : ℝ) : ℂ) +
-    ((1/(w:ℂ).im-1 : ℝ) : ℂ)*Complex.I
-
-private theorem modularTrianglePack_continuous : Continuous modularTrianglePack := by
-  apply UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
-  have hn (z : modularClosedHalf) : 1+(modularStrip z.val).im ≠ 0 := by
-    have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
-    positivity
-  have hc : Continuous (fun z : modularClosedHalf => modularStrip z.val) :=
-    modularStrip_continuous.comp continuous_subtype_val
-  change Continuous (fun z : modularClosedHalf =>
-    (((modularStrip z.val).re / ((1:ℝ)*(1+(modularStrip z.val).im)) : ℝ) : ℂ) +
-      ((1 / (1+(modularStrip z.val).im) : ℝ) : ℂ)*Complex.I)
-  exact (Complex.continuous_ofReal.comp ((Complex.continuous_re.comp hc).div
-    (continuous_const.mul (continuous_const.add (Complex.continuous_im.comp hc)))
-    (fun z => mul_ne_zero (one_ne_zero : (1:ℝ) ≠ 0) (hn z)))).add
-      ((Complex.continuous_ofReal.comp (continuous_const.div
-        (continuous_const.add (Complex.continuous_im.comp hc)) hn)).mul continuous_const)
-
-private theorem modularTriangleUnpack_continuous : Continuous modularTriangleUnpack := by
-  unfold modularTriangleUnpack
-  have hn (w : UpperHalfPlane) : (w:ℂ).im ≠ 0 := w.im_pos.ne'
-  fun_prop
-
-private theorem modularTriangleUnpack_pack (z : modularClosedHalf) :
-    modularTriangleUnpack (modularTrianglePack z) = modularStrip z.val := by
-  have hi := ((modularClosedHalf_strip z.val).mp z.property).2.2
-  have hn : 1+(modularStrip z.val).im ≠ 0 := by positivity
-  apply Complex.ext <;>
-    simp only [modularTriangleUnpack,modularTrianglePack,UpperHalfPlane.coe_mk,
-      Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
-      Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,
-      mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero] <;>
-    field_simp [hn,(one_ne_zero : (1:ℝ) ≠ 0)] <;> ring
-
-
-/-- The bounded triangular coordinate is an embedding. -/
-private theorem modularTrianglePack_embedding : Topology.IsEmbedding modularTrianglePack := by
-  apply Topology.IsEmbedding.of_comp modularTrianglePack_continuous modularTriangleUnpack_continuous
-  convert modularStrip_embedding.comp Topology.IsEmbedding.subtypeVal using 1
-  funext z
-  exact modularTriangleUnpack_pack z
-
-/-- The closed Euclidean triangle with vertices `0`, `I`, and `1+I`. -/
-private def modularClosedTriangle : Set ℂ := {w | 0 ≤ w.re ∧ w.re ≤ w.im ∧ w.im ≤ 1}
-
-private theorem modularClosedTriangle_closed : IsClosed modularClosedTriangle :=
-  (isClosed_le continuous_const Complex.continuous_re).inter
-    ((isClosed_le Complex.continuous_re Complex.continuous_im).inter
-      (isClosed_le Complex.continuous_im continuous_const))
-
-private theorem modularClosedTriangle_compact : IsCompact modularClosedTriangle := by
-  apply Metric.isCompact_of_isClosed_isBounded modularClosedTriangle_closed
-  have hb : Bornology.IsBounded (Metric.closedBall (0 : ℂ) 2) := Metric.isBounded_closedBall
-  apply hb.subset
-  intro w hw
-  rw [Metric.mem_closedBall,dist_zero_right]
-  have h1 : 0 ≤ w.im := hw.1.trans hw.2.1
-  have h2 := Complex.norm_le_abs_re_add_abs_im w
-  rw [abs_of_nonneg hw.1,abs_of_nonneg h1] at h2
-  linarith [hw.2.1,hw.2.2]
-
-private theorem modularClosedTriangle_convex : Convex ℝ modularClosedTriangle := by
-  intro x hx y hy a b ha hb hab
-  change 0 ≤ (a • x+b • y).re ∧ (a • x+b • y).re ≤ (a • x+b • y).im ∧
-    (a • x+b • y).im ≤ 1
-  simp only [Complex.add_re,Complex.add_im,Complex.smul_re,Complex.smul_im,smul_eq_mul]
-  refine ⟨add_nonneg (mul_nonneg ha hx.1) (mul_nonneg hb hy.1),?_,?_⟩
-  · exact add_le_add (mul_le_mul_of_nonneg_left hx.2.1 ha) (mul_le_mul_of_nonneg_left hy.2.1 hb)
-  · nlinarith [mul_le_mul_of_nonneg_left hx.2.2 ha,mul_le_mul_of_nonneg_left hy.2.2 hb]
-
-/-- The three strict affine inequalities describe the triangle's interior. -/
-private theorem modularClosedTriangle_interior : interior modularClosedTriangle =
-    {w | 0 < w.re ∧ w.re < w.im ∧ w.im < 1} := by
-  have hR : IsOpenMap (fun w : ℂ => w.re) :=
-    Complex.reCLM.isOpenMap (fun r => ⟨(r:ℂ),Complex.ofReal_re r⟩)
-  have hI : IsOpenMap (fun w : ℂ => w.im) :=
-    Complex.imCLM.isOpenMap (fun r => ⟨(r:ℂ)*Complex.I,by simp⟩)
-  have hD : IsOpenMap (fun w : ℂ => w.im-w.re) :=
-    (Complex.imCLM-Complex.reCLM).isOpenMap (fun r => ⟨(r:ℂ)*Complex.I,by simp⟩)
-  have he : modularClosedTriangle =
-      (fun w : ℂ => w.re) ⁻¹' Set.Ici 0 ∩
-      ((fun w : ℂ => w.im-w.re) ⁻¹' Set.Ici 0 ∩
-        (fun w : ℂ => w.im) ⁻¹' Set.Iic 1) := by
-    ext w
-    simp only [modularClosedTriangle,Set.mem_setOf_eq,Set.mem_inter_iff,
-      Set.mem_preimage,Set.mem_Ici,Set.mem_Iic,sub_nonneg]
-  rw [he,interior_inter,interior_inter,
-    ← hR.preimage_interior_eq_interior_preimage Complex.continuous_re,
-    ← hD.preimage_interior_eq_interior_preimage (Complex.continuous_im.sub Complex.continuous_re),
-    ← hI.preimage_interior_eq_interior_preimage Complex.continuous_im,
-    interior_Ici,interior_Iic]
-  ext w
-  simp only [Set.mem_setOf_eq,Set.mem_inter_iff,Set.mem_preimage,Set.mem_Ioi,Set.mem_Iio,sub_pos]
-
-/-- The triangle has nonempty interior. -/
-private theorem modularClosedTriangle_interior_nonempty : (interior modularClosedTriangle).Nonempty := by
-  rw [modularClosedTriangle_interior]
-  refine ⟨(1/4:ℂ)+(1/2:ℂ)*Complex.I,?_⟩
-  norm_num
-
-/-- The bounded triangular coordinate takes its values in the Euclidean triangle. -/
-private theorem modularTrianglePack_mem (z : modularClosedHalf) :
-    (modularTrianglePack z : ℂ) ∈ modularClosedTriangle := by
-  have hz := (modularClosedHalf_strip z.val).mp z.property
-  have hn : 0 < 1+(modularStrip z.val).im := by linarith [hz.2.2]
-  change 0 ≤ (modularTrianglePack z : ℂ).re ∧
-    (modularTrianglePack z : ℂ).re ≤ (modularTrianglePack z : ℂ).im ∧
-      (modularTrianglePack z : ℂ).im ≤ 1
-  simp only [modularTrianglePack,UpperHalfPlane.coe_mk,Complex.add_re,Complex.add_im,
-    Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-    Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero]
-  refine ⟨div_nonneg hz.1 (mul_pos (zero_lt_one : (0:ℝ)<1) hn).le,?_,?_⟩
-  · rw [div_le_div_iff₀ (mul_pos (zero_lt_one : (0:ℝ)<1) hn) hn]
-    nlinarith [hz.2.1]
-  · rw [div_le_one hn]
-    linarith [hz.2.2]
-
-/-- The bounded coordinate valued in the closed Euclidean triangle. -/
-private def modularTrianglePackToTriangle (z : modularClosedHalf) : modularClosedTriangle :=
-  ⟨modularTrianglePack z,modularTrianglePack_mem z⟩
-
-private theorem modularTrianglePackToTriangle_embedding : Topology.IsEmbedding modularTrianglePackToTriangle :=
-  (UpperHalfPlane.isEmbedding_coe.comp modularTrianglePack_embedding).codRestrict _ _
-
-/-- The inverse triangular coordinate is injective in the upper half-plane. -/
-private theorem modularTriangleUnpack_injective : Function.Injective modularTriangleUnpack := by
-  intro w v h
-  have hr := congrArg Complex.re h
-  have hi := congrArg Complex.im h
-  simp only [modularTriangleUnpack,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
-    Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,
-    add_zero,zero_add,sub_zero] at hr hi
-  have he : (w:ℂ).im = (v:ℂ).im := by
-    apply inv_injective
-    simpa only [one_div] using sub_left_injective hi
-  apply UpperHalfPlane.ext
-  apply Complex.ext _ he
-  rw [he] at hr
-  have ht := (div_left_inj' (show (v:ℂ).im ≠ 0 from v.im_pos.ne')).mp hr
-  exact mul_left_cancel₀ (one_ne_zero : (1:ℝ) ≠ 0) ht
-
-/-- The puncture of the Euclidean triangle is the image of the finite modular half-domain. -/
-private theorem modularTrianglePackToTriangle_range : Set.range modularTrianglePackToTriangle =
-    {⟨0,by simp [modularClosedTriangle]⟩}ᶜ := by
-  ext w
-  simp only [Set.mem_compl_iff,Set.mem_singleton_iff,Set.mem_range]
-  constructor
-  · rintro ⟨z,rfl⟩ he
-    have hi := congrArg (fun q : modularClosedTriangle => q.val.im) he
-    have hp : 0 < (modularTrianglePack z : ℂ).im := (modularTrianglePack z).im_pos
-    change (modularTrianglePack z : ℂ).im = 0 at hi
-    linarith
-  · intro hw
-    have hi : 0 < w.val.im := by
-      have hnn := w.property.1.trans w.property.2.1
-      apply lt_of_le_of_ne hnn
-      intro he
-      have hre : w.val.re = 0 := le_antisymm (by linarith [w.property.2.1]) w.property.1
-      apply hw
-      apply Subtype.ext
-      exact Complex.ext hre he.symm
-    let W : UpperHalfPlane := ⟨w.val,hi⟩
-    have hu : 0 ≤ (modularTriangleUnpack W).re ∧
-        (modularTriangleUnpack W).re ≤ (1:ℝ) ∧ 0 ≤ (modularTriangleUnpack W).im := by
-      simp only [modularTriangleUnpack,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
-        Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,
-        add_zero,zero_add,sub_zero,W,UpperHalfPlane.coe_mk]
-      refine ⟨div_nonneg (mul_nonneg (zero_lt_one : (0:ℝ)<1).le w.property.1) hi.le,?_,?_⟩
-      · rw [div_le_iff₀ hi]
-        exact mul_le_mul_of_nonneg_left w.property.2.1 (zero_lt_one : (0:ℝ)<1).le
-      · rw [sub_nonneg,le_div_iff₀ hi,one_mul]
-        exact w.property.2.2
-    obtain ⟨z,hz,hze⟩ := modularStrip_surjective (modularTriangleUnpack W) hu.1 hu.2.1 hu.2.2
-    refine ⟨⟨z,hz⟩,?_⟩
-    apply Subtype.ext
-    change (modularTrianglePack ⟨z,hz⟩ : ℂ) = (W : ℂ)
-    congr 1
-    exact modularTriangleUnpack_injective ((modularTriangleUnpack_pack ⟨z,hz⟩).trans hze)
-
-/-- The finite closed modular half-domain is noncompact. -/
-private theorem modularTriangleChamber_noncompact : ¬ IsCompact modularClosedHalf := by
-  intro h
-  obtain ⟨M,hM⟩ := h.bddAbove_image
-    (Complex.continuous_im.comp modularStrip_continuous).continuousOn
-  let t : ℝ := max M 0+1
-  obtain ⟨z,hz,hze⟩ := modularStrip_surjective ((t:ℂ)*Complex.I)
-    (by simp) (by simpa using (zero_lt_one : (0:ℝ)<1).le) (by simp [t]; positivity)
-  have ht : (modularStrip z).im ≤ M := hM ⟨z,hz,rfl⟩
-  rw [hze] at ht
-  simp only [Complex.mul_im,Complex.ofReal_re,Complex.I_im,Complex.ofReal_im,
-    Complex.I_re,mul_one,mul_zero,add_zero] at ht
-  dsimp [t] at ht
-  linarith [le_max_left M 0]
-
-/-- The closed triangle in the one-point compactification of the upper half-plane. -/
-private def modularCompactTriangle : Set (OnePoint UpperHalfPlane) :=
-  closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularTriangleChamber)
-
-private theorem modularCompactTriangle_finite (z : UpperHalfPlane) :
-    (z : OnePoint UpperHalfPlane) ∈ modularCompactTriangle ↔ z ∈ modularClosedHalf := by
-  change z ∈ ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ⁻¹'
-    closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularTriangleChamber) ↔ _
-  rw [← OnePoint.isOpenEmbedding_coe.isEmbedding.closure_eq_preimage_closure_image,
-    modularTriangleChamber_closure]
-
-private theorem modularCompactTriangle_infty : (OnePoint.infty : OnePoint UpperHalfPlane) ∈ modularCompactTriangle := by
-  by_contra hn
-  have he : modularCompactTriangle =
-      ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' modularClosedHalf := by
-    ext x
-    induction x using OnePoint.rec with
-    | infty => simp [hn]
-    | coe z => simpa only [OnePoint.coe_injective.mem_set_image] using modularCompactTriangle_finite z
-  apply modularTriangleChamber_noncompact
-  have hc : IsClosed modularCompactTriangle := isClosed_closure
-  rw [he,OnePoint.isClosed_image_coe] at hc
-  exact hc.2
-
-/-- The finite inclusion of the modular half-domain into its compactification. -/
-private def modularTriangleFiniteInclusion (z : modularClosedHalf) : modularCompactTriangle :=
-  ⟨z.val,(modularCompactTriangle_finite z.val).mpr z.property⟩
-
-private theorem modularTriangleFiniteInclusion_embedding : Topology.IsEmbedding modularTriangleFiniteInclusion :=
-  (OnePoint.isOpenEmbedding_coe.isEmbedding.comp Topology.IsEmbedding.subtypeVal).codRestrict _ _
-
-private theorem modularTriangleFiniteInclusion_range : Set.range modularTriangleFiniteInclusion =
-    {⟨OnePoint.infty,modularCompactTriangle_infty⟩}ᶜ := by
-  ext x
-  constructor
-  · rintro ⟨z,rfl⟩ he
-    exact OnePoint.coe_ne_infty z.val (congrArg Subtype.val he)
-  · intro hx
-    have hn : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
-    obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hn
-    refine ⟨⟨z,(modularCompactTriangle_finite z).mp (hz.symm ▸ x.property)⟩,?_⟩
-    exact Subtype.ext hz
-
-/-- Both triangular compactifications are the one-point compactification of the finite modular half-domain. -/
-private def modularTriangleCompactHomeomorph : modularCompactTriangle ≃ₜ modularClosedTriangle := by
-  letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
-  letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
-  exact (OnePoint.equivOfIsEmbeddingOfRangeEq ⟨OnePoint.infty,modularCompactTriangle_infty⟩
-    modularTriangleFiniteInclusion modularTriangleFiniteInclusion_embedding
-    modularTriangleFiniteInclusion_range).symm.trans
-    (OnePoint.equivOfIsEmbeddingOfRangeEq ⟨0,by simp [modularClosedTriangle]⟩
-      modularTrianglePackToTriangle modularTrianglePackToTriangle_embedding modularTrianglePackToTriangle_range)
-
-private theorem modularTriangleCompactHomeomorph_finite (z : modularClosedHalf) :
-    modularTriangleCompactHomeomorph (modularTriangleFiniteInclusion z) = modularTrianglePackToTriangle z := by
-  letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
-  letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
-  let e := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨OnePoint.infty,modularCompactTriangle_infty⟩
-    modularTriangleFiniteInclusion modularTriangleFiniteInclusion_embedding modularTriangleFiniteInclusion_range
-  let f := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨0,by simp [modularClosedTriangle]⟩
-    modularTrianglePackToTriangle modularTrianglePackToTriangle_embedding modularTrianglePackToTriangle_range
-  change f (e.symm (modularTriangleFiniteInclusion z)) = _
-  have he : e (z : OnePoint modularClosedHalf) = modularTriangleFiniteInclusion z := rfl
-  rw [← he,e.symm_apply_apply]
-  rfl
-
-private theorem modularTriangleCompactHomeomorph_infty :
-    modularTriangleCompactHomeomorph ⟨OnePoint.infty,modularCompactTriangle_infty⟩ = ⟨0,by simp [modularClosedTriangle]⟩ := by
-  letI : CompactSpace modularCompactTriangle := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
-  letI : CompactSpace modularClosedTriangle := isCompact_iff_compactSpace.mp modularClosedTriangle_compact
-  let e := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨OnePoint.infty,modularCompactTriangle_infty⟩
-    modularTriangleFiniteInclusion modularTriangleFiniteInclusion_embedding modularTriangleFiniteInclusion_range
-  let f := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨0,by simp [modularClosedTriangle]⟩
-    modularTrianglePackToTriangle modularTrianglePackToTriangle_embedding modularTrianglePackToTriangle_range
-  change f (e.symm ⟨OnePoint.infty,modularCompactTriangle_infty⟩) = _
-  have he : e OnePoint.infty = ⟨OnePoint.infty,modularCompactTriangle_infty⟩ := rfl
-  rw [← he,e.symm_apply_apply]
-  rfl
-
-/-- An ambient homeomorphism carrying the closed triangle to the closed disk. -/
-private theorem modularTriangleDisk_exists : ∃ e : ℂ ≃ₜ ℂ,
-    e '' modularClosedTriangle = Metric.closedBall (0:ℂ) 1 ∧
-      e '' interior modularClosedTriangle = Metric.ball (0:ℂ) 1 := by
-  obtain ⟨e,hi,hc,hf⟩ := exists_homeomorph_image_eq modularClosedTriangle_convex
-    modularClosedTriangle_interior_nonempty (modularClosedTriangle_compact.isVonNBounded ℝ)
-    (convex_closedBall (0:ℂ) 1)
-    (show (interior (Metric.closedBall (0:ℂ) 1)).Nonempty from
-      ⟨0,Metric.ball_subset_interior_closedBall (by simp)⟩)
-    ((isCompact_closedBall (0:ℂ) 1).isVonNBounded ℝ)
-  exact ⟨e,by simpa only [modularClosedTriangle_closed.closure_eq,Metric.isClosed_closedBall.closure_eq] using hc,
-    by simpa only [interior_closedBall (0:ℂ) one_ne_zero] using hi⟩
-
-/-- The ambient triangle-to-disk homeomorphism. -/
-private def modularTriangleDiskAmbient : ℂ ≃ₜ ℂ := modularTriangleDisk_exists.choose
-
-private theorem modularTriangleDiskAmbient_image : modularTriangleDiskAmbient '' modularClosedTriangle =
-    Metric.closedBall (0:ℂ) 1 := modularTriangleDisk_exists.choose_spec.1
-
-private theorem modularTriangleDiskAmbient_interior : modularTriangleDiskAmbient '' interior modularClosedTriangle =
-    Metric.ball (0:ℂ) 1 := modularTriangleDisk_exists.choose_spec.2
-
-/-- The closed triangle is homeomorphic to the closed unit disk. -/
-private def modularTriangleDiskHomeomorph : modularCompactTriangle ≃ₜ Metric.closedBall (0:ℂ) 1 :=
-  modularTriangleCompactHomeomorph.trans (modularTriangleDiskAmbient.subtype (by
-    intro z
-    rw [← modularTriangleDiskAmbient_image,modularTriangleDiskAmbient.injective.mem_set_image]))
-
-/-- The bounded triangular coordinate identifies the two open interiors. -/
-private theorem modularTrianglePack_interior (z : modularClosedHalf) :
-    (modularTrianglePack z : ℂ) ∈ interior modularClosedTriangle ↔ z.val ∈ modularTriangleChamber := by
-  rw [modularClosedTriangle_interior,modularTriangleChamber_strip]
-  have hz := (modularClosedHalf_strip z.val).mp z.property
-  have hn : 0 < 1+(modularStrip z.val).im := by linarith [hz.2.2]
-  simp only [Set.mem_setOf_eq,modularTrianglePack,UpperHalfPlane.coe_mk,
-    Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,
-    Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero]
-  rw [lt_div_iff₀ (mul_pos (zero_lt_one : (0:ℝ)<1) hn),zero_mul,
-    div_lt_div_iff₀ (mul_pos (zero_lt_one : (0:ℝ)<1) hn) hn,div_lt_one hn]
-  constructor
-  · rintro ⟨h0,hp,hi⟩
-    exact ⟨h0,by nlinarith,by linarith⟩
-  · rintro ⟨h0,hp,hi⟩
-    exact ⟨h0,by nlinarith,by linarith⟩
-
-/-- The closed disk homeomorphism carries exactly the open chamber to the open disk. -/
-private theorem modularTriangleDiskHomeomorph_interior (x : modularCompactTriangle) :
-    ‖(modularTriangleDiskHomeomorph x).val‖ < 1 ↔
-      ∃ z ∈ modularTriangleChamber, (z : OnePoint UpperHalfPlane) = x.val := by
-  change ‖modularTriangleDiskAmbient (modularTriangleCompactHomeomorph x).val‖ < 1 ↔ _
-  have he (w : ℂ) : ‖w‖ < 1 ↔ w ∈ Metric.ball (0:ℂ) 1 := by simp only [Metric.mem_ball,dist_zero_right]
-  rw [he]
-  rw [← modularTriangleDiskAmbient_interior,modularTriangleDiskAmbient.injective.mem_set_image]
-  obtain ⟨x,hx⟩ := x
-  induction x using OnePoint.rec with
-  | infty =>
-      rw [modularTriangleCompactHomeomorph_infty,modularClosedTriangle_interior]
-      simp
-  | coe z =>
-      have hz := (modularCompactTriangle_finite z).mp hx
-      change (modularTriangleCompactHomeomorph (modularTriangleFiniteInclusion ⟨z,hz⟩)).val ∈
-        interior modularClosedTriangle ↔ _
-      rw [modularTriangleCompactHomeomorph_finite]
-      change (modularTrianglePack ⟨z,hz⟩ : ℂ) ∈ interior modularClosedTriangle ↔ _
-      rw [modularTrianglePack_interior]
-      simp
 
 /-- A closed modular half-domain lies in the full fundamental domain. -/
 private theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClosedHalf) : z ∈ ModularGroup.fd :=
@@ -1345,8 +1005,8 @@ def modularTriangle : ReflectedTriangle ModularLowerGroup 3 2 where
   reflection := modularSideReflection
   involution := modularSideReflection_involution
   antiMobius := modularSideReflection_antiMobius
-  compactTriangle := modularTriangleDiskHomeomorph
-  interior := modularTriangleDiskHomeomorph_interior
+  compactTriangle := modularHalfStrip.diskHomeomorph
+  interior := modularHalfStrip.diskHomeomorph_interior
   edge_boundary := modularTriangle_edges
   p₁ := lowerToUpper modularFirstPoint
   p₂ := lowerToUpper modularSecondPoint
