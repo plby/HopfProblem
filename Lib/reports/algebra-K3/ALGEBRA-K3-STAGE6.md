@@ -715,6 +715,26 @@ left in the worktree was inspected, found sound (signatures byte-exact to the re
   `0 from modules with prefix Hopf`; `native_smooth_gluing_of_extension` → `39934 constants, 0` /
   `0`.
 
+## Standard checks after B33 (head `8637eab8`, 2026-10-26)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1 Lib.AxiomAudit` →
+  `Build completed successfully (9947 jobs).`; `#print axioms` lines of the modules replayed in this log:
+  4883 × `[propext, Classical.choice, Quot.sound]`, 170 × `[propext, Quot.sound]`, 44 × `[propext]`,
+  2 × `[Quot.sound]`, 35 × no axioms, 0 `sorryAx`; the two new probes
+  `EquivariantAffine.interpolate`, `EquivariantAffine.smooth_interpolation` →
+  `[propext, Classical.choice, Quot.sound]`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9661 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: `Lib/` importing Shared/Hopf/Center/W4W1: none; `Shared/` importing Hopf/Center:
+  none; `Center/` importing Hopf: none; `Unused` imported only inside `Unused/` and by `Unused.lean`;
+  no `sorry`/`axiom`/`opaque`/`native_decide` in the `.lean` files changed since `f396d684` (one hit,
+  the word "axiom" in a comment of `Lib/AxiomAudit.lean`); `git diff --check f396d684 HEAD` → no output.
+- closure: `Center.Native.mathoverflow_1973_of_native` → `103200 constants, 0 from modules with prefix
+  Shared.Proof.LCP` and `0 from modules with prefix Hopf`;
+  `Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison` → `39490 constants, 0` / `0`;
+  `native_smooth_gluing_of_extension` → `39934 constants, 0` / `0`.
+
 ## For the owner
 
 - `Collar.open_end_extension` and `MappingTorus.LatticeModel.Data.joint_end_correction` carry a
