@@ -181,49 +181,14 @@ theorem scalarLift_deck_difference (f h : UpperHalfPlane → LowerHalfPlane)
   · funext z
     exact (modularCoordinate_invariant g (f z)).trans (congrFun hfc z)
 
-/-- Multiplicities multiply under composition of holomorphic curve maps. -/
-theorem scalarCurveMultiplicity_comp {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    (a : Atlas ℂ X) (b : Atlas ℂ Y) (c : Atlas ℂ Z) (f : X → Y) (g : Y → Z)
-    (hf : Hol a.charts b.charts f) (hg : Hol b.charts c.charts g) (x : X) :
-    curveMultiplicity a c (g ∘ f) x=curveMultiplicity b c g (f x)*curveMultiplicity a b f x := by
-  letI:=a.charts
-  letI:=b.charts
-  letI:=c.charts
-  obtain ⟨d⟩:=centeredCurveChart_exists a x
-  obtain ⟨e⟩:=centeredCurveChart_exists b (f x)
-  obtain ⟨j⟩:=centeredCurveChart_exists c (g (f x))
-  let F:=e.chart ∘ f ∘ d.chart.symm
-  let G:=j.chart ∘ g ∘ e.chart.symm
-  have hF:=liftGerm_chartExpression_analytic a b f hf x d e
-  have hG:=liftGerm_chartExpression_analytic b c g hg (f x) e j
-  have hF0 : F 0=0 := by
-    change e.chart (f (d.chart.symm 0))=0
-    rw [liftGerm_chart_symm_zero a x d,e.center]
-  have hd0 : (0:ℂ)∈d.chart.target := d.center ▸ d.chart.map_source d.mem_source
-  have hne : ∀ᶠ w : ℂ in 𝓝 0, f (d.chart.symm w)∈e.chart.source := by
-    have hc:=hf.continuous.continuousAt.comp (d.chart.symm.continuousAt hd0)
-    apply hc
-    change e.chart.source ∈ 𝓝 (f (d.chart.symm 0))
-    rw [liftGerm_chart_symm_zero a x d]
-    exact e.chart.open_source.mem_nhds e.mem_source
-  have he : j.chart ∘ (g ∘ f) ∘ d.chart.symm =ᶠ[𝓝 0] G ∘ F := by
-    filter_upwards [hne] with w hw
-    change j.chart (g (f (d.chart.symm w)))=j.chart (g (e.chart.symm (e.chart (f (d.chart.symm w)))))
-    rw [e.chart.left_inv hw]
-  rw [liftGerm_multiplicity_chart a c (g ∘ f) (hg.comp hf) x d j,
-    liftGerm_multiplicity_chart b c g hg (f x) e j,
-    liftGerm_multiplicity_chart a b f hf x d e,analyticOrderAt_congr he]
-  have hG' : AnalyticAt ℂ G (F 0) := hF0.symm ▸ hG
-  simpa only [hF0,sub_zero] using hG'.analyticOrderAt_comp hF
-
 /-- A lift with the marked elliptic values has orders one and two there. -/
 theorem scalarLift_marked_orders (f : UpperHalfPlane → LowerHalfPlane)
     (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hc : modularCoordinate ∘ f=nativeCoarseCoordinate)
     (h₁ : f nativeFirstPoint=modularFirstPoint) (h₂ : f nativeSecondPoint=modularSecondPoint) :
     curveMultiplicity baseAtlas lowerAtlas f nativeFirstPoint=1 ∧
     curveMultiplicity baseAtlas lowerAtlas f nativeSecondPoint=2 := by
-  have ho₁:=scalarCurveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeFirstPoint
-  have ho₂:=scalarCurveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeSecondPoint
+  have ho₁:=curveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeFirstPoint
+  have ho₂:=curveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩ f modularCoordinate hf modularCoordinate_holomorphic nativeSecondPoint
   rw [hc,h₁,modularCoordinate_normalized.2.2.1,(nativeCoarseCoordinate_elliptic_orders nativeFirstPoint).1 nativeCoarseCoordinate_values.1] at ho₁
   rw [hc,h₂,modularCoordinate_normalized.2.2.2,(nativeCoarseCoordinate_elliptic_orders nativeSecondPoint).2 nativeCoarseCoordinate_values.2] at ho₂
   constructor
@@ -239,46 +204,6 @@ theorem scalarLift_marked_orders (f : UpperHalfPlane → LowerHalfPlane)
       rw [he] at ho₂
       norm_cast at ho₂ ⊢
       omega
-
-/-- The leading term of a holomorphic intertwiner relates the two tangent characters. -/
-theorem scalarLift_leading_character (F A B : ℂ → ℂ) (p : ℂ)
-    (hF : AnalyticAt ℂ F p) (hA : DifferentiableAt ℂ A p) (hB : DifferentiableAt ℂ B (F p))
-    (hAp : A p=p) (hBp : B (F p)=F p) (r : ℕ)
-    (horder : analyticOrderAt (fun w=>F w-F p) p=r)
-    (heq : F ∘ A =ᶠ[𝓝 p] B ∘ F) : deriv B (F p)=deriv A p^r := by
-  obtain ⟨u,hu,hu0,hunit⟩ := (hF.sub analyticAt_const).analyticOrderAt_eq_natCast.mp horder
-  change ∀ᶠ w in 𝓝 p, F w-F p=(w-p)^r*u w at hunit
-  have hAu : Tendsto A (𝓝 p) (𝓝 p) := by simpa only [hAp] using hA.continuousAt.tendsto
-  have hunitA : ∀ᶠ w in 𝓝 p, F (A w)-F p=(A w-p)^r*u (A w) := hAu.eventually hunit
-  have hfactor : ∀ᶠ w in 𝓝[≠] p,
-      dslope A p w^r * u (A w) = u w * dslope B (F p) (F w) := by
-    filter_upwards [self_mem_nhdsWithin,hunit.filter_mono nhdsWithin_le_nhds,
-      hunitA.filter_mono nhdsWithin_le_nhds,
-      heq.filter_mono nhdsWithin_le_nhds] with w hw hwF hwA hwE
-    have hn : w-p≠0 := sub_ne_zero.mpr hw
-    have hdsA := sub_smul_dslope A p w
-    have hdsB := sub_smul_dslope B (F p) (F w)
-    simp only [smul_eq_mul,hAp] at hdsA
-    simp only [smul_eq_mul,hBp] at hdsB
-    change F (A w)=B (F w) at hwE
-    have he : (w-p)^r * (dslope A p w^r * u (A w)) =
-        (w-p)^r * (u w * dslope B (F p) (F w)) := by
-      calc
-        _ = (A w-p)^r*u (A w) := by rw [← hdsA,mul_pow]; ring
-        _ = F (A w)-F p := hwA.symm
-        _ = B (F w)-F p := by rw [hwE]
-        _ = (F w-F p)*dslope B (F p) (F w) := hdsB.symm
-        _ = _ := by rw [hwF]; ring
-    exact mul_left_cancel₀ (pow_ne_zero r hn) he
-  have hL : ContinuousAt (fun w=>dslope A p w^r*u (A w)) p :=
-    ((continuousAt_dslope_same.mpr hA).pow r).mul ((show ContinuousAt u (A p) by simpa only [hAp] using hu.continuousAt).comp hA.continuousAt)
-  have hR : ContinuousAt (fun w=>u w*dslope B (F p) (F w)) p :=
-    hu.continuousAt.mul ((continuousAt_dslope_same.mpr hB).comp hF.continuousAt)
-  have hfactor' : (fun w=>dslope A p w^r*u (A w)) =ᶠ[𝓝[≠] p] (fun w=>u w*dslope B (F p) (F w)) := hfactor
-  have he := tendsto_nhds_unique (hL.tendsto.mono_left nhdsWithin_le_nhds)
-    ((hR.tendsto.mono_left nhdsWithin_le_nhds).congr' hfactor'.symm)
-  simp only [dslope_same,hAp] at he
-  exact (mul_left_cancel₀ hu0 (by simpa only [mul_comm (deriv A p^r)] using he)).symm
 
 /-- An upper-half-plane map written in ambient complex coordinates is analytic. -/
 theorem scalarLift_ambient_analytic (f : UpperHalfPlane → LowerHalfPlane)
@@ -310,7 +235,7 @@ theorem scalarLift_action_character (f : UpperHalfPlane → LowerHalfPlane)
   have horder : analyticOrderAt (fun w=>F w-F (p:ℂ)) (p:ℂ)=r := by
     rw [hFp]
     exact hr
-  simpa only [hFp] using scalarLift_leading_character F A B (p:ℂ) hF hA (hFp.symm ▸ hB) hAp hBp r horder heq
+  simpa only [hFp] using deriv_eq_deriv_pow_of_intertwining F A B (p:ℂ) hF hA (hFp.symm ▸ hB) hAp hBp r horder heq
 
 /-- Ambient derivatives of the two native actions at their marked points. -/
 theorem scalarLift_native_action_derivatives :

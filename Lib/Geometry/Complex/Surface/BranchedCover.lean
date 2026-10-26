@@ -669,6 +669,80 @@ theorem liftGerm_multiplicity_chart (g : X → Y) (hg : Hol a.charts b.charts g)
   change analyticOrderAt F (i x) = analyticOrderAt H 0
   simpa only [sub_zero] using horder
 
+/-- Multiplicities multiply under composition of holomorphic curve maps. -/
+theorem curveMultiplicity_comp (f : X → Y) (g : Y → Z)
+    (hf : Hol a.charts b.charts f) (hg : Hol b.charts c.charts g) (x : X) :
+    curveMultiplicity a c (g ∘ f) x=curveMultiplicity b c g (f x)*curveMultiplicity a b f x := by
+  letI:=a.charts
+  letI:=b.charts
+  letI:=c.charts
+  obtain ⟨d⟩:=centeredCurveChart_exists a x
+  obtain ⟨e⟩:=centeredCurveChart_exists b (f x)
+  obtain ⟨j⟩:=centeredCurveChart_exists c (g (f x))
+  let F:=e.chart ∘ f ∘ d.chart.symm
+  let G:=j.chart ∘ g ∘ e.chart.symm
+  have hF:=liftGerm_chartExpression_analytic a b f hf x d e
+  have hG:=liftGerm_chartExpression_analytic b c g hg (f x) e j
+  have hF0 : F 0=0 := by
+    change e.chart (f (d.chart.symm 0))=0
+    rw [liftGerm_chart_symm_zero a x d,e.center]
+  have hd0 : (0:ℂ)∈d.chart.target := d.center ▸ d.chart.map_source d.mem_source
+  have hne : ∀ᶠ w : ℂ in 𝓝 0, f (d.chart.symm w)∈e.chart.source := by
+    have hc:=hf.continuous.continuousAt.comp (d.chart.symm.continuousAt hd0)
+    apply hc
+    change e.chart.source ∈ 𝓝 (f (d.chart.symm 0))
+    rw [liftGerm_chart_symm_zero a x d]
+    exact e.chart.open_source.mem_nhds e.mem_source
+  have he : j.chart ∘ (g ∘ f) ∘ d.chart.symm =ᶠ[𝓝 0] G ∘ F := by
+    filter_upwards [hne] with w hw
+    change j.chart (g (f (d.chart.symm w)))=j.chart (g (e.chart.symm (e.chart (f (d.chart.symm w)))))
+    rw [e.chart.left_inv hw]
+  rw [liftGerm_multiplicity_chart a c (g ∘ f) (hg.comp hf) x d j,
+    liftGerm_multiplicity_chart b c g hg (f x) e j,
+    liftGerm_multiplicity_chart a b f hf x d e,analyticOrderAt_congr he]
+  have hG' : AnalyticAt ℂ G (F 0) := hF0.symm ▸ hG
+  simpa only [hF0,sub_zero] using hG'.analyticOrderAt_comp hF
+
+/-- The leading term of a holomorphic intertwiner relates the two tangent characters. -/
+theorem deriv_eq_deriv_pow_of_intertwining (F A B : ℂ → ℂ) (p : ℂ)
+    (hF : AnalyticAt ℂ F p) (hA : DifferentiableAt ℂ A p) (hB : DifferentiableAt ℂ B (F p))
+    (hAp : A p=p) (hBp : B (F p)=F p) (r : ℕ)
+    (horder : analyticOrderAt (fun w=>F w-F p) p=r)
+    (heq : F ∘ A =ᶠ[𝓝 p] B ∘ F) : deriv B (F p)=deriv A p^r := by
+  obtain ⟨u,hu,hu0,hunit⟩ := (hF.sub analyticAt_const).analyticOrderAt_eq_natCast.mp horder
+  change ∀ᶠ w in 𝓝 p, F w-F p=(w-p)^r*u w at hunit
+  have hAu : Tendsto A (𝓝 p) (𝓝 p) := by simpa only [hAp] using hA.continuousAt.tendsto
+  have hunitA : ∀ᶠ w in 𝓝 p, F (A w)-F p=(A w-p)^r*u (A w) := hAu.eventually hunit
+  have hfactor : ∀ᶠ w in 𝓝[≠] p,
+      dslope A p w^r * u (A w) = u w * dslope B (F p) (F w) := by
+    filter_upwards [self_mem_nhdsWithin,hunit.filter_mono nhdsWithin_le_nhds,
+      hunitA.filter_mono nhdsWithin_le_nhds,
+      heq.filter_mono nhdsWithin_le_nhds] with w hw hwF hwA hwE
+    have hn : w-p≠0 := sub_ne_zero.mpr hw
+    have hdsA := sub_smul_dslope A p w
+    have hdsB := sub_smul_dslope B (F p) (F w)
+    simp only [smul_eq_mul,hAp] at hdsA
+    simp only [smul_eq_mul,hBp] at hdsB
+    change F (A w)=B (F w) at hwE
+    have he : (w-p)^r * (dslope A p w^r * u (A w)) =
+        (w-p)^r * (u w * dslope B (F p) (F w)) := by
+      calc
+        _ = (A w-p)^r*u (A w) := by rw [← hdsA,mul_pow]; ring
+        _ = F (A w)-F p := hwA.symm
+        _ = B (F w)-F p := by rw [hwE]
+        _ = (F w-F p)*dslope B (F p) (F w) := hdsB.symm
+        _ = _ := by rw [hwF]; ring
+    exact mul_left_cancel₀ (pow_ne_zero r hn) he
+  have hL : ContinuousAt (fun w=>dslope A p w^r*u (A w)) p :=
+    ((continuousAt_dslope_same.mpr hA).pow r).mul ((show ContinuousAt u (A p) by simpa only [hAp] using hu.continuousAt).comp hA.continuousAt)
+  have hR : ContinuousAt (fun w=>u w*dslope B (F p) (F w)) p :=
+    hu.continuousAt.mul ((continuousAt_dslope_same.mpr hB).comp hF.continuousAt)
+  have hfactor' : (fun w=>dslope A p w^r*u (A w)) =ᶠ[𝓝[≠] p] (fun w=>u w*dslope B (F p) (F w)) := hfactor
+  have he := tendsto_nhds_unique (hL.tendsto.mono_left nhdsWithin_le_nhds)
+    ((hR.tendsto.mono_left nhdsWithin_le_nhds).congr' hfactor'.symm)
+  simp only [dslope_same,hAp] at he
+  exact (mul_left_cancel₀ hu0 (by simpa only [mul_comm (deriv A p^r)] using he)).symm
+
 /-- The center of every branch disc lies in its sheet and maps to the branch value. -/
 theorem liftGerm_branchDisc_center {z : Z} (B : BranchDisc b c p.map z) (i : B.Index) :
     (B.sheet i).symm 0 ∈ (B.sheet i).source ∧ p.map ((B.sheet i).symm 0) = z := by
