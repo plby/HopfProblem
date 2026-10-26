@@ -81,7 +81,7 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 ### Blocked
 - none.
 
-## Review fixes (amendment packet) 2026-10-26
+## Review fixes (amendment packet) 2026-10-26 — complete
 
 Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
 `/home/goblin/s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Start
@@ -93,5 +93,8 @@ head `0762cabc`. One commit per item, in order. Scratch:
 - [done] 3. M1 (receipt half) — `deck_torsion_free` attributed to N25; +8 of the `native_squareZero_character_exact` closure explained; ledger N24/§6 note. — `f2a51b64`.
 - [done] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep). — `31de7ad7`.
 - [done] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try). — `6d903312` (all three green first try).
-- [done] 6. L5 — private `cast_cyclicGenerator` by `subst` replacing the `cast_heq` detour (only if green first try).
-- [pending] 7. Receipt "Review fixes 2026-10-26 (amendment packet)" section; final gate.
+- [done] 6. L5 — private `cast_cyclicGenerator` by `subst` replacing the `cast_heq` detour (only if green first try). — `9997f2c0`.
+- [done] 7. Receipt "Review fixes 2026-10-26 (amendment packet)" section; final gate.
+
+All seven items done; final gate green (receipt §"Review fixes 2026-10-26 (amendment packet)").
+Next: coordinator's merge; ledger/owner items (M1 ledger half, M2, L6, L7, §6) are not this seat's.

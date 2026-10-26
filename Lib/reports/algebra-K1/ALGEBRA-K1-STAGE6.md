@@ -730,3 +730,58 @@ None. Every amended record elaborated and was proved as stated.
   re-elaborated `squareZeroCharacterInclusion` with a new auxiliary `_proof_1` and the re-proved
   `squareZero_character_exact` pull in a few more Mathlib constants; no `Saturated`,
   `NSMulSaturated` or `squareZero_integral_criterion` constant is in the closure).
+
+## Review fixes 2026-10-26 (amendment packet)
+
+Fix seat: Claude Opus 5.5 (high), from `0762cabc`, after the zero-context review
+`s6-notes/review/stage6-algebra-K1-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). One commit per item;
+no recorded statement changed (statements of the 337 outputs identical modulo whitespace).
+
+- L1 — done, `60c7d506`: `extensionClassEquiv` result colon joined onto the `(R : …)` line, blank line
+  inside the binders of `extensionClassEquiv_power` removed.
+- L2 — done, `aa630aea`: `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in
+  `Unused/GroupTheory/AffineLatticeExtension/Classification.lean` (within the three).
+- M1 (receipt half) — done, `f2a51b64`: B06 attributes `deck_torsion_free` to N25; the +8 of the
+  `native_squareZero_character_exact` closure is explained under "Closure lines"; ledger note under
+  "For the ledger" of the amendment packet.
+- L3 — done, `31de7ad7`: `mk_translation_eq`, `characterOne`, `characterOne_spec`, `centralCharge_mk`,
+  `centralGenerators`, `centralGenerators_relators` are `private` (grep: no use outside
+  `Quotients.lean`, no audit probe, not named in the ledger).
+- L4 — done, `6d903312` (all three green on the first try): `norm_apply` by `simp` with
+  `CyclicIntegralAlgebra.pow_toLinearMap`; `norm_gauge` by `CyclicIntegralAlgebra.powerNorm_sub_eq_zero`;
+  kernel saturation in `squareZero_integral_criterion` from `AddSubmonoid.ker_saturated` after
+  `Module.isTorsionFree_int_iff_isAddTorsionFree`.
+- L5 — done, `9997f2c0` (green on the first try): private `cast_cyclicGenerator` (`subst h; rfl`)
+  applied at `f.order_eq` replaces `AffineDataIso.cast_generator` and its `cast_heq`/`congr_arg_heq`
+  detour.
+
+### For the ledger
+- M1 (ledger half): N24 "Amendment dependencies" (line 3830) and §6 (line 7901) should name N25 /
+  `deck_torsion_free` and drop `Nat.cast_ne_zero`; add the proof-change note to N25.
+- L6: `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` carry vacuous
+  `[Module.Free ℤ K] [Module.Finite ℤ K]`; strike in an amendment.
+- L7: `reconstruct_lattice` has no consumer but its audit probe; retirement candidate.
+- Review §6 (3): the general-rank scaled-inverse API (8 counted outputs) is outside the native
+  closure; retirement candidate to `Unused/`.
+
+### For the owner
+- M2: whether N29 keeps the `letI`-in-type form (every consumer re-installs normality) or adopts
+  review §6 (1) (central quotient as the deck group of the pushed-forward data) or §6 (2)
+  (restore `hinv` / an `abbrev` quotient with its instance).
+- Review §6 ranks (1)–(7) are proposals of the reviewer; none is implemented here.
+
+### Final checks (head after `9997f2c0`)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → exit 0,
+  `Build completed successfully (9999 jobs).`; 0 errors, 0 `sorry`; 7327 axiom lists, none outside
+  `[propext, Classical.choice, Quot.sound]`.
+- `#print axioms` of the 337 recorded outputs → 332 within the three, 5 axiom-free, 0 outside.
+- textual signature check (the review's `conform_amend.py`): 337/337 outputs present in their
+  recorded files, 0 missing statements, 0 representation or context mismatches; the remaining
+  findings are the 27 known header false positives and one `DECL CONTINUES` for
+  `extensionClassEquiv_power`, caused by the blank line inside the ledger's own record (the full
+  whitespace-normalised record is contained in the source; checked separately).
+- closure lines: `Center.Native.mathoverflow_1973_of_native` 103200, `nativeSplitOrbitHomeomorph`
+  41315, `native_exterior_comparisons` 19373, `native_squareZero_character_exact` 15334 — all
+  unchanged, all 0 `Shared.Proof.LCP` / 0 `Hopf`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` added; `git diff --check
+  dda1dd64 HEAD` clean; ledger SHA-256 `8239aa08…41e4` re-verified.
