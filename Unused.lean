@@ -17,6 +17,7 @@ import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
 import Unused.Algebra.MarkedLatticeExtensions.Quotients
 import Unused.GroupTheory.AffineLatticeExtension.Basic
+import Unused.GroupTheory.AffineLatticeExtension.Classification
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
@@ -82,6 +83,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.GroupTheory.AffineLatticeExtension.Basic`: the values of the real extensions on pure
   tensors, which are Mathlib's `map_tmul`/`congr_tmul` (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`, "Amendment packet 2026-10-26").
+* `Unused.GroupTheory.AffineLatticeExtension.Classification`: the transport `cyclicCongr` of the
+  free products for equal orders with its four lemmas (Mathlib's `MulEquiv.cast`), and the integer
+  cancellation helper of the torsion theorem (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one

@@ -65,10 +65,11 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 - B02 (N08 `fixed_ends_iso_iff` without `hR`; `hR` derived from `action_comm`; consumer `undecorated_classification`) — `09528674`.
 - B03 (N12 `signed_character_unique` without `hchi`, `primitive_invariant_characters` without `hinv`) — `ea8ee69a`.
 - B04 (N13 `norm` := additive view of `CyclicIntegralAlgebra.powerNorm`; N14 `finite_presentation_criterion` without `hm`, `cyclic_hom_ext` without `[NeZero n]` via integer powers; consumer `norm_change`) — `510b6d8a`.
-- B05 (N16 `latticeInclusion_injective` without `[Module.Finite ℤ K]`, `realMap_tmul`/`realEquiv_tmul` → `Unused/GroupTheory/AffineLatticeExtension/Basic.lean` (no consumers; audit probes dropped); N20 `norm_change` without lattice instances).
+- B05 (N16 `latticeInclusion_injective` without `[Module.Finite ℤ K]`, `realMap_tmul`/`realEquiv_tmul` → `Unused/GroupTheory/AffineLatticeExtension/Basic.lean` (no consumers; audit probes dropped); N20 `norm_change` without lattice instances) — `9b0c806a`.
+- B06 (N21 fixed subgroup/norm maps without lattice instances, `extensionClassEquiv`/`_power` without `hpow`; N22 `MulEquiv.cast (M := CyclicFreeProduct)` in `deckMap` and helpers, `cyclicCongr` + 4 lemmas → Unused; N24 integer cancellation by `smul_eq_zero`, `nsmul_eq_zero_of_free` → Unused; module `Unused/GroupTheory/AffineLatticeExtension/Classification.lean`).
 
 ### Next
-- B06 (N21, N22, N24), B07 (N29),
+- B07 (N29),
   B08 (N30–N34), B09 (N35–N40), B13 (N46), B14 (N47); then the comprehensive gate and receipt.
 
 ### Blocked
