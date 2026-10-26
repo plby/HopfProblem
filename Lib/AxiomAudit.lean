@@ -13209,3 +13209,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.RealAffineGaugeData.nondegenerate
 #check @ComplexGeometry.RealAffineGaugeData.covariance
 #print axioms ComplexGeometry.RealAffineGaugeData.covariance
+
+/-! ## `Lib.Analysis.Complex.StripCompactification` -/
+
+#check @ComplexGeometry.HalfStripStraightening
+#print axioms ComplexGeometry.HalfStripStraightening
+#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph
+#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
+#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
+#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
