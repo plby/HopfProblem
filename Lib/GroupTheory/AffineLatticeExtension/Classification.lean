@@ -447,14 +447,10 @@ private theorem realEquiv_symm_apply_apply (e : K ≃+ L) (x : RealSpace K) :
     realEquiv e.symm (realEquiv e x) = x := by
   rw [← realEquiv_trans_apply, AddEquiv.self_trans_symm, realEquiv_refl_apply]
 
-/-- Transport along the equality of orders sends generators to generators. -/
-private theorem AffineDataIso.cast_generator [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
-    [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
-    (f : AffineDataIso D D') (i : Fin 2) :
-    MulEquiv.cast (M := CyclicFreeProduct) f.order_eq (cyclicGenerator D.order i) =
-      cyclicGenerator D'.order i := by
-  rw [MulEquiv.cast_apply]
-  exact eq_of_heq ((cast_heq _ _).trans (congr_arg_heq (cyclicGenerator · i) f.order_eq))
+/-- Transport along an equality of orders sends generators to generators. -/
+private theorem cast_cyclicGenerator {m m' : Fin 2 → ℕ} (h : m = m') (i : Fin 2) :
+    MulEquiv.cast (M := CyclicFreeProduct) h (cyclicGenerator m i) = cyclicGenerator m' i := by
+  subst h; rfl
 
 private theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
     [Module.Finite ℤ L] {D : FiniteAffineData K} {D' : FiniteAffineData L}
@@ -464,7 +460,8 @@ private theorem AffineDataIso.latticeAction_comm [Module.Free ℤ K] [Module.Fin
   induction g using cyclicFreeProduct_induction D.order_ge_two generalizing k with
   | h1 => rw [map_one, map_one, map_one]; rfl
   | hgen i =>
-    rw [latticeAction_generator, f.cast_generator, latticeAction_generator, f.linear_comm]
+    rw [latticeAction_generator, cast_cyclicGenerator f.order_eq, latticeAction_generator,
+      f.linear_comm]
   | hmul a b ha hb => rw [map_mul, map_mul, map_mul, LinearEquiv.mul_apply, ha, hb, LinearEquiv.mul_apply]
 
 private theorem AffineDataIso.realAction_comm [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L]
@@ -504,8 +501,8 @@ private theorem AffineDataIso.affineCocycle_comm [Module.Free ℤ K] [Module.Fin
   induction g using cyclicFreeProduct_induction D.order_ge_two with
   | h1 => rw [map_one, affineCocycle_one, affineCocycle_one, map_zero]
   | hgen i =>
-    rw [f.cast_generator, affineCocycle_generator, affineCocycle_generator, torusEquivMap_mk,
-      f.affineShift_comm]
+    rw [cast_cyclicGenerator f.order_eq, affineCocycle_generator, affineCocycle_generator,
+      torusEquivMap_mk, f.affineShift_comm]
   | hmul a b ha hb =>
     obtain ⟨x, hx⟩ := torusMk_surjective (affineCocycle D b)
     rw [map_mul, affineCocycle_mul, affineCocycle_mul, map_add, ha, ← hb, ← hx,
@@ -551,7 +548,7 @@ theorem deckMap_coordinates [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Fr
     (∀ i, deckMap f (finiteLift D i) = finiteLift D' i) :=
   ⟨rfl, fun k => deck_ext (map_one (MulEquiv.cast (M := CyclicFreeProduct) f.order_eq))
       (realEquiv_latticeInclusion _ k),
-    fun i => deck_ext (f.cast_generator i) (f.affineShift_comm i)⟩
+    fun i => deck_ext (cast_cyclicGenerator f.order_eq i) (f.affineShift_comm i)⟩
 
 /-- The module topology of `ℝ ⊗ K`. -/
 instance realSpace_isModuleTopology : IsModuleTopology ℝ (RealSpace K) := ⟨rfl⟩
