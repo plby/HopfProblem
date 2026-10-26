@@ -11,7 +11,8 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 
 ## Done
 - B01 — supplier-only (K1), certified.
-- B02 — `Lib/RepresentationTheory/CyclicFreeProductPositive.lean` (commit: see `git log`).
+- B02 — 87e93384
+- B03 — last commit on the branch
 
 ## In progress
 - B03

@@ -25,10 +25,11 @@ representation bodies.
 
 ## Boundaries
 
-| Boundary | Commit | K4 outputs | Focused check | Axioms |
+| Boundary | Commit | K4 outputs | Focused check | Axioms of the K4 outputs |
 |---|---|---|---|---|
-| B01 | — (supplier-only: K1 N01–N12, certified above) | 0 | — | — |
-| B02 | see git log | 1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductPositive` → `Build completed successfully` | 1 × `[propext, Classical.choice, Quot.sound]` |
+| B01 | — (supplier-only: K1 N01–N12, certified) | 0 | — | — |
+| B02 | 87e93384 | 1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductPositive → Build completed successfully (2417 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
+| B03 | this commit | 41 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveOrder → Build completed successfully (2628 jobs).` | 33 × [propext, Classical.choice, Quot.sound]; 8 × [propext, Quot.sound] |
 
 ## Returns and supplier waits
 

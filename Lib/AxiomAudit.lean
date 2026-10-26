@@ -14981,3 +14981,88 @@ is an evidence command rather than library content.
 
 #check @MarkedLatticeExtension.PositiveOrder.finite_presentation_criterion
 #print axioms MarkedLatticeExtension.PositiveOrder.finite_presentation_criterion
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.PositiveOrder` (Noether complement B03) -/
+
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData
+#check @MarkedLatticeExtension.PositiveOrder.latticeAction
+#print axioms MarkedLatticeExtension.PositiveOrder.latticeAction
+#check @MarkedLatticeExtension.PositiveOrder.realAction
+#print axioms MarkedLatticeExtension.PositiveOrder.realAction
+#check @MarkedLatticeExtension.PositiveOrder.torusLinearAction
+#print axioms MarkedLatticeExtension.PositiveOrder.torusLinearAction
+#check @MarkedLatticeExtension.PositiveOrder.affineTorusAction
+#print axioms MarkedLatticeExtension.PositiveOrder.affineTorusAction
+#check @MarkedLatticeExtension.PositiveOrder.affineCocycle
+#print axioms MarkedLatticeExtension.PositiveOrder.affineCocycle
+#check @MarkedLatticeExtension.PositiveOrder.affineShift
+#print axioms MarkedLatticeExtension.PositiveOrder.affineShift
+#check @MarkedLatticeExtension.PositiveOrder.affine_action_formulas
+#print axioms MarkedLatticeExtension.PositiveOrder.affine_action_formulas
+#check @MarkedLatticeExtension.PositiveOrder.Deck
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck
+#check @MarkedLatticeExtension.PositiveOrder.deckGroup
+#print axioms MarkedLatticeExtension.PositiveOrder.deckGroup
+#check @MarkedLatticeExtension.PositiveOrder.deckProjection
+#print axioms MarkedLatticeExtension.PositiveOrder.deckProjection
+#check @MarkedLatticeExtension.PositiveOrder.translation
+#print axioms MarkedLatticeExtension.PositiveOrder.translation
+#check @MarkedLatticeExtension.PositiveOrder.finiteLift
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteLift
+#check @MarkedLatticeExtension.PositiveOrder.deckExtension
+#print axioms MarkedLatticeExtension.PositiveOrder.deckExtension
+#check @MarkedLatticeExtension.PositiveOrder.deck_coordinate_laws
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_coordinate_laws
+#check @MarkedLatticeExtension.PositiveOrder.deck_conjugation
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_conjugation
+#check @MarkedLatticeExtension.PositiveOrder.finiteLift_coordinates
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteLift_coordinates
+#check @MarkedLatticeExtension.PositiveOrder.translation_coordinates
+#print axioms MarkedLatticeExtension.PositiveOrder.translation_coordinates
+#check @MarkedLatticeExtension.PositiveOrder.deckProjection_apply
+#print axioms MarkedLatticeExtension.PositiveOrder.deckProjection_apply
+#check @MarkedLatticeExtension.PositiveOrder.deckExtension_maps
+#print axioms MarkedLatticeExtension.PositiveOrder.deckExtension_maps
+#check @MarkedLatticeExtension.PositiveOrder.deckRelators
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRelators
+#check @MarkedLatticeExtension.PositiveOrder.deckPresentation
+#print axioms MarkedLatticeExtension.PositiveOrder.deckPresentation
+#check @MarkedLatticeExtension.PositiveOrder.deckPresentation_generators
+#print axioms MarkedLatticeExtension.PositiveOrder.deckPresentation_generators
+#check @MarkedLatticeExtension.PositiveOrder.deck_power
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_power
+#check @MarkedLatticeExtension.PositiveOrder.liftedReducedWord
+#print axioms MarkedLatticeExtension.PositiveOrder.liftedReducedWord
+#check @MarkedLatticeExtension.PositiveOrder.deck_normal_form
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_normal_form
+#check @MarkedLatticeExtension.PositiveOrder.basisTranslationWord
+#print axioms MarkedLatticeExtension.PositiveOrder.basisTranslationWord
+#check @MarkedLatticeExtension.PositiveOrder.finiteDeckRelators
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckRelators
+#check @MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation
+#check @MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation_generators
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation_generators
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.mk
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.mk
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order_pos
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order_pos
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.linear
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.linear
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.power
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.power
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.vector
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.vector
+#check @MarkedLatticeExtension.PositiveOrder.FiniteAffineData.fixed
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.fixed
+#check @MarkedLatticeExtension.PositiveOrder.Deck.mk
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.mk
+#check @MarkedLatticeExtension.PositiveOrder.Deck.base
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.base
+#check @MarkedLatticeExtension.PositiveOrder.Deck.shift
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.shift
+#check @MarkedLatticeExtension.PositiveOrder.Deck.compatible
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.compatible
