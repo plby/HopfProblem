@@ -591,7 +591,7 @@ the boundary's §3 output list (wrapped lines joined), all within
   verbatim; their `Lib/AxiomAudit.lean` probes are dropped (the Unused module prints their axioms).
 - signatures 47/47, axioms 47/47.
 
-### B06 — N21, N22, N24 — `9fc2002f`
+### B06 — N21, N22, N24 (+ N25 consumer) — `9fc2002f`
 - N21: `fixedSubgroup`, `normToFixed`, `normToFixed_value`, `fixedSubgroup_mem` without lattice
   instances; `extensionClassEquiv`, `extensionClassEquiv_power` without `hpow` (the recorded
   `by rw [← map_pow, cyclicGenerator_pow, map_one]`); the private `extensionClass(_eq)` lose `hpow`.
@@ -600,7 +600,9 @@ the boundary's §3 output list (wrapped lines joined), all within
   `deckMap_coherence`, `deckMap_product_equivariant`, `deckMap_base`; inverse/composition
   coherence by `MulEquiv.cast_apply`, `cast_cast`, `cast_eq`; generator transport by one private
   helper `AffineDataIso.cast_generator` (`cast_heq` and `congr_arg_heq`, used three times).
-- N24: `deck_torsion_free` cancels `n • k = 0` by `natCast_zsmul` and `smul_eq_zero`.
+- N25 (consumer edit; the retired helper is listed under N24 by the ledger): `deck_torsion_free`, an
+  N25 output, cancels `n • k = 0` by `natCast_zsmul` and `smul_eq_zero`; its type is unchanged, only
+  its proof (it was the sole user of `nsmul_eq_zero_of_free`).
 - Retired: `cyclicCongr` and its four lemmas, the private `nsmul_eq_zero_of_free` →
   `Unused/GroupTheory/AffineLatticeExtension/Classification.lean` verbatim (no audit probes existed).
 - signatures 35/35, axioms 35/35.
@@ -696,6 +698,13 @@ Full signature check: 337/337 recorded declarations contained, 0 missing.
 ### Returns
 None. Every amended record elaborated and was proved as stated.
 
+### For the ledger
+- N24/N25 (owner correction pending): the ledger's N24 "Amendment dependencies" (line 3830) places
+  the integer cancellation "in affine_coprime_free" and names `Nat.cast_ne_zero`, and §6 (line 7901)
+  lists the retirement of `nsmul_eq_zero_of_free` under N24. The cancellation is in
+  `deck_torsion_free`, an N25 output (its only user; proof changed, type unchanged), and
+  `Nat.cast_ne_zero` is not used (the positivity step is `exact_mod_cast hn.ne'`).
+
 ### Final checks (head `e385be99`)
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → exit 0,
   `Build completed successfully (9999 jobs).`; 7366 axiom lists, none outside
@@ -717,4 +726,7 @@ None. Every amended record elaborated and was proved as stated.
   transports along `MulEquiv.cast` and the `cast` lemmas instead of `cyclicCongr`).
 - `Center.Native.Algebra.native_exterior_comparisons` → 19373 (0/0; was 19307: the rank-four
   identities, `bivectorMatrix_invariant` with `smul_right_injective`, `bivectorMatrix_scaled_inverse`).
-- `Center.Native.Algebra.native_squareZero_character_exact` → 15334 (0/0; was 15326).
+- `Center.Native.Algebra.native_squareZero_character_exact` → 15334 (0/0; was 15326: the
+  re-elaborated `squareZeroCharacterInclusion` with a new auxiliary `_proof_1` and the re-proved
+  `squareZero_character_exact` pull in a few more Mathlib constants; no `Saturated`,
+  `NSMulSaturated` or `squareZero_integral_criterion` constant is in the closure).
