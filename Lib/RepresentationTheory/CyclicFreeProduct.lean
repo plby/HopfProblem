@@ -32,16 +32,22 @@ variable {R : Type v} [CommRing R] {M M' : Type u}
 
 /-- The norm `∑_{j<m} R^j` of an automorphism. -/
 def norm (R : Aut K) (m : ℕ) : K →+ K :=
-  ∑ j ∈ Finset.range m, (R ^ j).toAddMonoidHom
+  (CyclicIntegralAlgebra.powerNorm R.toLinearMap m).toAddMonoidHom
 
 theorem norm_apply (A : Aut K) (m : ℕ) (k : K) :
     norm A m k = ∑ j ∈ Finset.range m, (A ^ j) k := by
-  simp [norm]
+  simp only [norm, CyclicIntegralAlgebra.powerNorm, LinearMap.toAddMonoidHom_coe,
+    LinearMap.sum_apply]
+  have h (j : ℕ) : (A.toLinearMap ^ j) k = (A ^ j) k := by
+    induction j with
+    | zero => rfl
+    | succ j ih => rw [pow_succ', pow_succ', Module.End.mul_apply, ih]; rfl
+  exact Finset.sum_congr rfl fun j _ => h j
 
 theorem triangular_pow (R : Aut K) (eta : K) (m : ℕ) (x : K × ℤ) :
     (triangular R eta ^ m) x = ((R ^ m) x.1 + x.2 • norm R m eta,x.2) := by
   induction m generalizing x with
-  | zero => simp [norm]
+  | zero => simp [norm_apply]
   | succ m ih =>
     rw [pow_succ', LinearEquiv.mul_apply, ih, triangular_apply, norm_apply, norm_apply,
       Finset.sum_range_succ', pow_succ', LinearEquiv.mul_apply]
@@ -89,14 +95,15 @@ theorem cyclicLift_generator {H : Type*} [Group H] (n : ℕ) (h : H) (hn : h ^ n
   rw [this, ZMod.lift_coe]
   simp
 
-theorem cyclic_hom_ext {H : Type*} [Group H] (n : ℕ) [NeZero n]
+theorem cyclic_hom_ext {H : Type*} [Group H] (n : ℕ)
     {f g : Multiplicative (ZMod n) →* H}
     (h : f (Multiplicative.ofAdd 1) = g (Multiplicative.ofAdd 1)) : f = g := by
   apply MonoidHom.ext
   intro x
-  have hx : x = Multiplicative.ofAdd 1 ^ ZMod.val (Multiplicative.toAdd x : ZMod n) := by
-    rw [← ofAdd_nsmul, nsmul_one, ZMod.natCast_zmod_val]; rfl
-  rw [hx, map_pow, map_pow, h]
+  obtain ⟨z, hz⟩ := ZMod.intCast_surjective (Multiplicative.toAdd x)
+  have hx : x = Multiplicative.ofAdd 1 ^ z := by
+    rw [← ofAdd_zsmul, zsmul_one, hz]; rfl
+  rw [hx, map_zpow, map_zpow, h]
 
 theorem cyclicGenerator_pow (m : Fin 2 → ℕ) (i : Fin 2) :
     cyclicGenerator m i ^ m i = 1 := by
@@ -124,7 +131,7 @@ theorem cyclicFreeProduct_induction {m : Fin 2 → ℕ} (hm : ∀ i, 2 ≤ m i)
     | succ n ih => rw [pow_succ]; exact hmul _ _ ih (hgen i)
   | mul x y hx hy => exact hmul x y hx hy
 
-theorem finite_presentation_criterion (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i)
+theorem finite_presentation_criterion (m : Fin 2 → ℕ)
     (R : Fin 2 → Aut K) (eta : Fin 2 → K) :
     (∃! A : CyclicFreeProduct m →* Aut (K × ℤ),
       ∀ i, A (cyclicGenerator m i) = triangular (R i) (eta i)) ↔
@@ -140,7 +147,6 @@ theorem finite_presentation_criterion (m : Fin 2 → ℕ) (hm : ∀ i, 2 ≤ m i
     · intro B hB
       apply Monoid.CoprodI.ext_hom
       intro i
-      have : NeZero (m i) := ⟨by have := hm i; omega⟩
       apply cyclic_hom_ext
       simp only [MonoidHom.coe_comp, Function.comp_apply, Monoid.CoprodI.lift_of,
         cyclicLift_generator]

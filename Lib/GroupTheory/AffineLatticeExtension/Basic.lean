@@ -1018,7 +1018,7 @@ theorem norm_change [Module.Free ℤ K] [Module.Finite ℤ K] {J : Type u} [Grou
       intro k
       rw [pow_succ, mul_assoc, hr, ← mul_assoc, ih, mul_assoc, pow_succ, LinearEquiv.mul_apply]
   induction j with
-  | zero => simp [norm]
+  | zero => simp [norm_apply]
   | succ j ih =>
     calc (t (Multiplicative.ofAdd k) * r) ^ (j + 1)
         = t (Multiplicative.ofAdd (norm A j k)) * (r ^ j * t (Multiplicative.ofAdd k)) * r := by
