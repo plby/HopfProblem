@@ -88,8 +88,8 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K1-amend.md`; review
 head `0762cabc`. One commit per item, in order. Scratch:
 `/home/goblin/.claude/jobs/06995e68/tmp/fix-K1-amend/`.
 
-- [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line).
-- [pending] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module.
+- [done] 1. L1 — formatting residue of the `hpow` deletion in `Classification.lean` (lone ` :`, blank binder line). — `60c7d506`.
+- [done] 2. L2 — `#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free` in the Unused Classification module.
 - [pending] 3. M1 (receipt half) — `deck_torsion_free` attributed to N25; +8 of the `native_squareZero_character_exact` closure explained; ledger N24/§6 note.
 - [pending] 4. L3 — six unrecorded public helpers of `Quotients.lean` made `private` (after a consumer grep).
 - [pending] 5. L4 — polish `norm_apply`, `norm_gauge`, first conjunct of `squareZero_integral_criterion` (only if green first try).

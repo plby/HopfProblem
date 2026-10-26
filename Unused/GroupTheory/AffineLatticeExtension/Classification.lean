@@ -69,3 +69,4 @@ end
 #print axioms MarkedLatticeExtension.cyclicCongr_heq
 #print axioms MarkedLatticeExtension.cyclicCongr_symm_apply
 #print axioms MarkedLatticeExtension.cyclicCongr_trans_apply
+#print axioms MarkedLatticeExtension.nsmul_eq_zero_of_free
