@@ -190,174 +190,46 @@ def curveRootNFOn (a : Atlas ℂ X) (g : X → ℂ) (U : Set X) : Prop :=
 
 variable (r : ℕ) (f : X → ℂ)
 
-/-- A germ of a local normal-form meromorphic root. -/
-def CurveRootGerm (x : X) :=
-  {g : Filter.Germ (𝓝 x) ℂ // ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
-    ∃ φ : X → ℂ, g = Filter.Germ.ofFun φ ∧ curveRootNFOn a φ U ∧
-      EqOn (fun x => φ x ^ r) f U}
-def CurveRootSpace := (x : X) × CurveRootGerm a r f x
-def curveRootProjection (z : CurveRootSpace a r f) : X := z.1
-def curveRootEvaluation : CurveRootSpace a r f → ℂ :=
-  fun z => z.2.val.value
-instance curveRootTopology : TopologicalSpace (CurveRootSpace a r f) :=
-  TopologicalSpace.generateFrom {U | ∃ V : Set X, IsOpen V ∧ ∃ φ : X → ℂ,
-    curveRootNFOn a φ V ∧ EqOn (fun x => φ x ^ r) f V ∧
-    U = {z | z.1 ∈ V ∧ z.2.val = Filter.Germ.ofFun φ}}
-theorem curveRootEvaluation_germ (x : X) (g : CurveRootGerm a r f x)
-    (φ : X → ℂ) (hg : g.val = Filter.Germ.ofFun φ) :
-    curveRootEvaluation a r f ⟨x,g⟩ = φ x := by
-  change g.val.value = φ x
-  rw [hg]
-  rfl
+/-- Normal-form meromorphy on a set, as a predicate of local roots. -/
+abbrev rootNFOn (U : Set X) (φ : X → ℂ) : Prop := curveRootNFOn a φ U
+
+/-- Being an `r`th root of `f` on a set, as a predicate of local roots. -/
+abbrev rootPowerOn (U : Set X) (φ : X → ℂ) : Prop := EqOn (fun x => φ x ^ r) f U
+
+/-- Normal-form meromorphy restricts to smaller sets. -/
+theorem rootNFOn_mono ⦃U V : Set X⦄ ⦃φ : X → ℂ⦄ (h : V ⊆ U) (hφ : rootNFOn a U φ) :
+    rootNFOn a V φ :=
+  fun y hy => hφ y (h hy)
+
+/-- Being a root restricts to smaller sets. -/
+theorem rootPowerOn_mono ⦃U V : Set X⦄ ⦃φ : X → ℂ⦄ (h : V ⊆ U) (hφ : rootPowerOn r f U φ) :
+    rootPowerOn r f V φ :=
+  hφ.mono h
+
+/-- The space of germs of local normal-form meromorphic `r`th roots of `f`. -/
+abbrev CurveRootSpace := GermSpace (rootNFOn a) (rootPowerOn r f)
 
 /-- Evaluation of a meromorphic root germ lies over its base value. -/
 theorem curveRootEvaluation_over (z : CurveRootSpace a r f) :
-    curveRootEvaluation a r f z ^ r = f (curveRootProjection a r f z) := by
+    germEvaluation (rootNFOn a) (rootPowerOn r f) z ^ r =
+      f (germProjection (rootNFOn a) (rootPowerOn r f) z) := by
   obtain ⟨V,hV,hx,φ,hg,_,hpf⟩ := z.2.property
   change z.2.val.value ^ r = f z.1
   rw [hg]
   exact hpf hx
 
-/-- The open set of germs represented by a fixed local meromorphic root. -/
-def curveRootBasic (V : Set X) (φ : X → ℂ) : Set (CurveRootSpace a r f) :=
-  {z | z.1 ∈ V ∧ z.2.val = Filter.Germ.ofFun φ}
-
-/-- A meromorphic root defines an open set of represented germs. -/
-theorem curveRootBasic_isOpen (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) :
-    IsOpen (curveRootBasic a r f V φ) :=
-  TopologicalSpace.isOpen_generateFrom_of_mem ⟨V,hV,φ,hφ,hpf,rfl⟩
-
-/-- The projection of a space of local root germs is continuous. -/
-theorem curveRootProjection_continuous : Continuous (curveRootProjection a r f) := by
-  letI := a.charts
-  rw [continuous_def]
-  intro U hU
-  rw [isOpen_iff_mem_nhds]
-  intro z hz
-  obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := z.2.property
-  have ho := curveRootBasic_isOpen a r f (V ∩ U) (hV.inter hU) φ
-    (fun y hy => hφ y hy.1) (hpf.mono Set.inter_subset_left)
-  have hm : z ∈ curveRootBasic a r f (V ∩ U) φ := ⟨⟨hx,hz⟩,hg⟩
-  exact mem_of_superset (ho.mem_nhds hm) fun w hw => hw.1.2
-
-/-- The germ of a local meromorphic root defines a section over its open domain. -/
-def curveRootSection (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) (x : V) :
-    CurveRootSpace a r f :=
-  ⟨x.val,⟨Filter.Germ.ofFun φ,V,hV,x.property,φ,rfl,hφ,hpf⟩⟩
-
-/-- Sections of represented germs are continuous for the germ topology. -/
-theorem curveRootSection_continuous (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) :
-    Continuous (curveRootSection a r f V hV φ hφ hpf) := by
-  apply continuous_generateFrom_iff.mpr
-  rintro U ⟨W,hW,ψ,hψ,hpψ,rfl⟩
-  exact (hW.inter (liftGerm_equal_isOpen φ ψ)).preimage continuous_subtype_val
-
-
-/-- Every represented germ is the value of its representing local section. -/
-theorem curveRootSection_eq (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V)
-    (z : CurveRootSpace a r f) (hz : z ∈ curveRootBasic a r f V φ) :
-    curveRootSection a r f V hV φ hφ hpf ⟨z.1,hz.1⟩ = z := by
-  rcases z with ⟨x,g⟩
-  dsimp only [curveRootSection]
-  congr 1
-  exact Subtype.ext hz.2.symm
-
-/-- Projection is injective on each basic represented-germ set. -/
-theorem curveRootProjection_injOn_basic (V : Set X) (φ : X → ℂ) :
-    Set.InjOn (curveRootProjection a r f) (curveRootBasic a r f V φ) := by
-  rintro ⟨x,g⟩ hx ⟨y,h⟩ hy he
-  change x = y at he
-  subst y
-  congr 1
-  exact Subtype.ext (hx.2.trans hy.2.symm)
-
-/-- Projection sends open germ sets to open subsets of the base. -/
-theorem curveRootProjection_isOpenMap : IsOpenMap (curveRootProjection a r f) := by
-  intro U hU
-  rw [isOpen_iff_mem_nhds]
-  rintro x ⟨z,hz,rfl⟩
-  obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := z.2.property
-  let s := curveRootSection a r f V hV φ hφ hpf
-  let W : Set X := Subtype.val '' (s ⁻¹' U)
-  have hW : IsOpen W := hV.isOpenEmbedding_subtypeVal.isOpenMap _
-    ((curveRootSection_continuous a r f V hV φ hφ hpf).isOpen_preimage U hU)
-  have hs : s ⟨z.1,hx⟩ = z := curveRootSection_eq a r f V hV φ hφ hpf z ⟨hx,hg⟩
-  have hm : curveRootProjection a r f z ∈ W :=
-    ⟨⟨z.1,hx⟩,by change s ⟨z.1,hx⟩ ∈ U; rw [hs]; exact hz,rfl⟩
-  apply mem_of_superset (hW.mem_nhds hm)
-  rintro w ⟨v,hv,rfl⟩
-  exact ⟨s v,hv,rfl⟩
-
-
-/-- A full set of distinct local root branches evenly covers its base neighbourhood. -/
-theorem curveRoot_evenlyCovered_of_branches (x : X) (V : Set X) (hV : IsOpen V)
-    (hx : x ∈ V) {I : Type*} [Nonempty I] (φ : I → X → ℂ)
-    (hφ : ∀ i, curveRootNFOn a (φ i) V)
-    (hpf : ∀ i, EqOn (fun x => φ i x ^ r) f V)
-    (hex : ∀ y ∈ V, ∀ g : CurveRootGerm a r f y, ∃ i, g.val = Filter.Germ.ofFun (φ i))
-    (huniq : ∀ y ∈ V, ∀ i j, (Filter.Germ.ofFun (φ i) : Filter.Germ (𝓝 y) ℂ) =
-      Filter.Germ.ofFun (φ j) → i = j) :
-    IsEvenlyCovered (curveRootProjection a r f) x
-      ((curveRootProjection a r f) ⁻¹' {x}) := by
-  classical
-  letI : TopologicalSpace I := ⊥
-  letI : DiscreteTopology I := ⟨rfl⟩
-  let i₀ : I := Classical.choice inferInstance
-  let z₀ := curveRootSection a r f V hV (φ i₀) (hφ i₀) (hpf i₀) ⟨x,hx⟩
-  letI : Nonempty (CurveRootSpace a r f) := ⟨z₀⟩
-  let π := curveRootProjection a r f
-  let S : I → Set (CurveRootSpace a r f) :=
-    fun i => curveRootBasic a r f V (φ i)
-  have hopen (i : I) : IsOpen (S i) := curveRootBasic_isOpen a r f V hV (φ i) (hφ i) (hpf i)
-  have hsurj (i : I) : Set.SurjOn π (S i) V := by
-    intro y hy
-    exact ⟨curveRootSection a r f V hV (φ i) (hφ i) (hpf i) ⟨y,hy⟩,⟨hy,rfl⟩,rfl⟩
-  have hopeniff (i : I) {W : Set X} (hWV : W ⊆ V) :
-      IsOpen W ↔ IsOpen (π ⁻¹' W ∩ S i) := by
-    constructor
-    · intro hW
-      exact (hW.preimage (curveRootProjection_continuous a r f)).inter (hopen i)
-    · intro hW
-      have he : π '' (π ⁻¹' W ∩ S i) = W := by
-        apply Set.Subset.antisymm
-        · rintro _ ⟨z,hz,rfl⟩
-          exact hz.1
-        · intro y hy
-          obtain ⟨z,hz,he⟩ := hsurj i (hWV hy)
-          exact ⟨z,⟨by change π z ∈ W; rwa [he],hz⟩,he⟩
-      rw [← he]
-      exact curveRootProjection_isOpenMap a r f _ hW
-  have hdisj : Pairwise (Disjoint on S) := by
-    intro i j hij
-    apply Set.disjoint_left.mpr
-    intro z hzi hzj
-    apply hij
-    exact huniq z.1 hzi.1 i j (hzi.2.symm.trans hzj.2)
-  have hcov : π ⁻¹' V ⊆ ⋃ i, S i := by
-    intro z hz
-    obtain ⟨i,hi⟩ := hex z.1 hz z.2
-    exact Set.mem_iUnion.mpr ⟨i,hz,hi⟩
-  let e := hV.trivializationDiscrete S V hopeniff
-    (fun i => curveRootProjection_injOn_basic a r f V (φ i)) hsurj hdisj hcov
-  exact (IsEvenlyCovered.of_trivialization (t := e) hx).to_isEvenlyCovered_preimage
-
-
 /-- Local normal-form roots give a covering by their separated germs. -/
 theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
     (hnonzero : ∃ x, f x ≠ 0)
     (hdiv : ∀ x, ∃ n : ℤ, curveMeromorphicOrder a f x = (r : ℤ) * n) :
-    IsCoveringMap (curveRootProjection a r f) ∧
-      Function.Surjective (curveRootProjection a r f) := by
+    IsCoveringMap (germProjection (rootNFOn a) (rootPowerOn r f)) ∧
+      Function.Surjective (germProjection (rootNFOn a) (rootPowerOn r f)) := by
   letI := a.charts
   let ζ := Complex.exp (2 * Real.pi * Complex.I / r)
   have hζ : IsPrimitiveRoot ζ r := Complex.isPrimitiveRoot_exp r hr.ne'
   have hz : ζ ≠ 0 := hζ.ne_zero hr.ne'
-  have hevery (x : X) : IsEvenlyCovered (curveRootProjection a r f) x
-      ((curveRootProjection a r f) ⁻¹' {x}) ∧ Nonempty (CurveRootGerm a r f x) := by
+  have hevery (x : X) : IsEvenlyCovered (germProjection (rootNFOn a) (rootPowerOn r f)) x
+      ((germProjection (rootNFOn a) (rootPowerOn r f)) ⁻¹' {x}) ∧ Nonempty (LocalGerm (rootNFOn a) (rootPowerOn r f) x) := by
     obtain ⟨n,hn⟩ := hdiv x
     obtain ⟨V,hV,hx,g,hg,hgp⟩ := curveRoot_local a r hr f hf x n hn
     letI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
@@ -370,7 +242,8 @@ theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
       dsimp only [φ]
       rw [mul_pow,← pow_mul,mul_comm j.val r,pow_mul,hζ.pow_eq_one,one_pow,one_mul,hgp y hy]
     refine ⟨?_,⟨⟨Filter.Germ.ofFun (φ ⟨0,hr⟩),V,hV,hx,φ ⟨0,hr⟩,rfl,hφ _,hφp _⟩⟩⟩
-    apply curveRoot_evenlyCovered_of_branches a r f x V hV hx φ hφ hφp
+    apply germ_evenlyCovered_of_branches (rootNFOn a) (rootPowerOn r f)
+      (rootNFOn_mono a) (rootPowerOn_mono r f) x V hV hx φ hφ hφp
     · intro y hy q
       obtain ⟨W,hW,hyW,k,hq,hk,hkp⟩ := q.property
       have hp : (fun z => k z ^ r) =ᶠ[𝓝 y] fun z => g z ^ r := by
@@ -397,17 +270,17 @@ theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
 
 /-- A continuous section of the root-germ covering evaluates to a meromorphic function. -/
 theorem curveRoot_section_meromorphic (s : X → CurveRootSpace a r f)
-    (hs : Continuous s) (hπ : ∀ x, curveRootProjection a r f (s x) = x) :
-    CurveMeromorphic a (curveRootEvaluation a r f ∘ s) := by
+    (hs : Continuous s) (hπ : ∀ x, germProjection (rootNFOn a) (rootPowerOn r f) (s x) = x) :
+    CurveMeromorphic a (germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s) := by
   letI := a.charts
   intro x
   obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := (s x).2.property
   have hxV : x ∈ V := hπ x ▸ hx
-  have he : (curveRootEvaluation a r f ∘ s) =ᶠ[𝓝 x] φ := by
-    have hB := (curveRootBasic_isOpen a r f V hV φ hφ hpf).mem_nhds
-      (show s x ∈ curveRootBasic a r f V φ from ⟨hx,hg⟩)
+  have he : (germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s) =ᶠ[𝓝 x] φ := by
+    have hB := (germBasic_isOpen (rootNFOn a) (rootPowerOn r f) V hV φ hφ hpf).mem_nhds
+      (show s x ∈ germBasic (rootNFOn a) (rootPowerOn r f) V φ from ⟨hx,hg⟩)
     filter_upwards [hs.continuousAt hB] with w hw
-    exact (curveRootEvaluation_germ a r f (s w).1 (s w).2 φ hw.2).trans (congrArg φ (hπ w))
+    exact (germEvaluation_germ (rootNFOn a) (rootPowerOn r f) (s w).1 (s w).2 φ hw.2).trans (congrArg φ (hπ w))
   exact (meromorphicNFAt_congr ((curveLocalFunction_eventuallyEq_iff a _ _ x).mpr he)).mpr (hφ x hxV)
 
 /-- A nonzero meromorphic function on a simply connected curve has a meromorphic root when its orders are divisible by the root degree. -/
@@ -424,8 +297,8 @@ theorem curveMeromorphic_root [SimplyConnectedSpace X] (r : ℕ) (hr : 0 < r)
   obtain ⟨x₀,hf₀⟩ := hnonzero
   obtain ⟨q₀,hq₀⟩ := hsurj x₀
   obtain ⟨s,hs,_⟩ := hcov.existsUnique_continuousMap_lifts (ContinuousMap.id X) x₀ q₀ hq₀
-  have hπ (x : X) : curveRootProjection a r f (s x) = x := congrFun hs.2 x
-  let g : X → ℂ := curveRootEvaluation a r f ∘ s
+  have hπ (x : X) : germProjection (rootNFOn a) (rootPowerOn r f) (s x) = x := congrFun hs.2 x
+  let g : X → ℂ := germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s
   have hg : CurveMeromorphic a g := curveRoot_section_meromorphic a r f s s.continuous hπ
   have hgp (x : X) : g x ^ r = f x := (curveRootEvaluation_over a r f (s x)).trans (congrArg f (hπ x))
   refine ⟨g,hg,hgp,?_,?_⟩

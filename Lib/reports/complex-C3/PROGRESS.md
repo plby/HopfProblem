@@ -105,7 +105,7 @@ Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C
 4. F1 — wall avoidance by the frontier argument: done (statement unchanged)
 5. F9, F16-naming, F22, F25, F27-typo, F5 — small lemmas, names, docstrings: done (`7b5fb3f3`, `83b6889b`, and the F25/docstring commit)
 6. F4, F27-privacy — unrecorded file-local helpers `private`: done (41 in TriangleGeometry, 107 in ModularTriangle; the five Prop instances stay public)
-7. F11 — N09 uses N08's germ space: pending
+7. F11 — N09 uses N08's germ space: done (generic `LocalGerm`/`GermSpace` in BranchedCover.lean; N09 copy deleted; Unused N09 module deleted as duplicate)
 8. F23/F26 — one strip-to-disc compactification: pending
 9. F24 — FREE helpers out of the CHARGED files: pending
 10. Receipt "Review fixes 2026-10-26": pending
