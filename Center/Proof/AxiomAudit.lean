@@ -2344,3 +2344,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.scalarLift_finite_marking
 #check @Center.Native.Complex.scalarLift_cusp
 #print axioms Center.Native.Complex.scalarLift_cusp
+
+/-! ## Native exterior form: outputs added by the 2026-10-26 amendment (marked lattice extensions, B13) -/
+
+#check @Center.Native.Algebra.native_pfaffian
+#print axioms Center.Native.Algebra.native_pfaffian
+#check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+#print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
