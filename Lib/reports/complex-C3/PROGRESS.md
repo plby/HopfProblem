@@ -1,10 +1,10 @@
 # Native period plane: Stage 6 progress
 
-Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-4`.
-Resumed base `2ee6f4e1fc3488bce34e9d9cfd34c29d30e6c11c`.
-Frozen amended ledger SHA-256 `72b99b0e3feeef89aeeb582ff215ba65c8159d152c2ef7d263812aefb569cdcf`.
+Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-5`.
+Resumed base `dda1dd64cba88bc2cadc041df5a34dd40a0f4d3d`.
+Frozen amended ledger SHA-256 `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
 Full receipt: `COMPLEX-C3-STAGE6.md` beside this file; historical first-seat sections are retained.
-Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
+Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
 
 ## Done
 
@@ -58,32 +58,26 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-4/scratch/`.
 
 - C3-N43: `482b02d2`. Twenty-two outputs, exact amended frozen types. Focused build: `Build completed successfully (8774 jobs).` All public outputs and 19 named functions have permitted axiom sets. Exact real gauge and continuous/smooth sections; historical scope return resolved.
 
+- C3-N50: this boundary commit, `Compactify a chamber from its closed half-strip chart`. One exact public output; focused build 8719 jobs; separate signature/axiom probe exit 0.
+
 ## In progress
 
-Twenty-seven boundaries are complete; 22 remain. C3-N11 is returned to Stage 5.
-All independent boundaries are complete. Final comprehensive checks passed.
-Mathematical HEAD: `482b02d2`; stopping on the registered C3-N11 Stage-5 return.
-No new registered hypothesis is added.
+Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD match.
+28 boundaries complete. N50 is proved with its exact closure-chart contract.
+N51 and N08/N09/N14/N16/N17 reconciliation follow.
 
 ## Next
 
-Stage 5 must resolve and re-freeze C3-N11's general open-curve analytic
-supplier gap before dependent implementation can resume at N11 (then N18).
-Verify the revised frozen record and actual suppliers, preserving all 27
-completed boundaries. The exact return is committed as `1fade022`.
-The final PeriodPlane target is not constructed; its closure remains due when
-the returned dependency is resolved and the packet is completed.
+Implement N51; reconcile N08, N09, N14, N16, N17; continue in frozen order:
+N11, N18, N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
+N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
 
-C3-N11 → Stage 5: the two general open-curve outputs require the P015
-Runge exhaustion / local ∂̄ / approximation suppliers, absent from the
-frozen dependency records and landed analytic APIs. See the exact type
-obstruction in the receipt. Dependent nodes: N18–N23, N26–N30, N33, N35,
-N38, N40, N41, N44–N48 (transitively). No independent unfinished boundary remains.
+No current return. The previous N11 return is superseded by the restricted
+2026-10-26 frozen amendment. No new registered hypothesis.
 
-
-## Final checks
+## Historical final checks — fourth seat
 
 - Standard build (`Lib Shared Center Center.Proof.AxiomAudit W4W1`): `Build completed successfully (9940 jobs).`
 - Chain (`Solution S6Shortcuts S6 Challenge`): `Build completed successfully (9653 jobs).` Only the sanctioned `Challenge.lean` warning uses `sorry`.

@@ -6270,3 +6270,66 @@ Amendment candidates from the review, verbatim:
 - Rank 7: wall avoidance from the boundary equality — implemented as item 4 (the P009a sentence is a textbook edit).
 - Rank 8: drop the sphere-level outputs of N07 (`triangleCompactAtlas`, `triangleSphereCoordinate*`) — ledger amendment.
 - Rank 9: rewrite three textbook sentences (P011a ×2, P011b) to the Lean routes — textbook only.
+
+
+## Resumed 2026-10-26 (fifth seat, ledger 33a44f16…)
+
+Model: GPT-6 (Codex), effort xhigh. One agent, branch `seat/stage6-complex-C3-5`.
+Before editing, verified HEAD `dda1dd64cba88bc2cadc041df5a34dd40a0f4d3d`.
+Verified SHA-256 values:
+
+- Ledger: `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+- Textbook: `006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df`.
+- Decomposition: `93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951`.
+
+Read the collaboration protocol, binding Stage 6/7 and exact handoff, SEAT.md, both
+2026-10-26 amendment receipts including the freeze correction, and the final independent GO.
+The 27 landed boundaries and previous receipt sections are preserved. The historical N11
+return is superseded by the restricted frozen contract. Scratch is
+`/home/goblin/seats/stage6-complex-C3-5/scratch/`, under the overriding standing seat rule.
+`SEAT.md` is untracked at the supplied HEAD and will not be committed.
+
+## C3-N50 — Compactification from a half-strip, 2026-10-26
+
+Commit: this boundary commit, titled `Compactify a chamber from its closed half-strip chart`.
+Output: `ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip` in the recorded
+`TriangleGeometry.lean` namespace and legacy visibility. The complete written signature
+is copied from N50 and checked by an independent importing `example` with the exact type.
+The bounded-coordinate and one-point proof is adapted from the landed strip proof to the
+closure-only input, with local proof steps and no new public representation. The existing
+Euclidean triangle geometry is reused. Existing stronger strip adapters remain until N14/N16
+reconciliation; their obsolete proof blocks will be archived verbatim there.
+
+Focused check (guarded wrapper, taskset 16–19, safe-directory environment):
+`build Lib.Analysis.Complex.RiemannMapping.TriangleGeometry` →
+`Build completed successfully (8719 jobs).`
+Separate consumer `env lean .../scratch/N50Consumer.lean`: exit 0.
+Axiom line: `[propext, Classical.choice, Quot.sound]`.
+The destination is already registered in `Lib.lean`; its output probe is appended to
+`Lib/AxiomAudit.lean`. No return and no registered hypothesis.
+
+### Actual supplier signatures — N50 landed-head geometry
+
+The following actual-HEAD helpers from the landed FREE strip module are certified under
+coordinator ruling (f). Its source was unchanged for this check.
+
+```text
+'ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle : Set.{0} ℂ
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle_compact : IsCompact.{0}
+  ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle_interior : Eq.{1}
+  (interior.{0} ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle)
+  (Set.ofPred.{0} fun w => LT.lt.{0} 0 w.re ∧ LT.lt.{0} w.re w.im ∧ LT.lt.{0} w.im 1)
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk : Homeomorph.{0, 0} ℂ ℂ
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_image : Eq.{1}
+  (Set.image.{0, 0} (⇑ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk)
+    ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle)
+  (Metric.closedBall.{0} 0 1)
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_interior : Eq.{1}
+  (Set.image.{0, 0} (⇑ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk)
+    (interior.{0} ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle))
+  (Metric.ball.{0} 0 1)
+```

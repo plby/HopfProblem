@@ -14355,3 +14355,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
 #check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
+
+#check @ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
+#print axioms ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
