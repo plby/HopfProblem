@@ -13746,3 +13746,10 @@ is an evidence command rather than library content.
 #print axioms Glue.reparamHomeomorph_inl
 #check @Glue.reparamHomeomorph_inr
 #print axioms Glue.reparamHomeomorph_inr
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B33) -/
+
+#check @EquivariantAffine.interpolate
+#print axioms EquivariantAffine.interpolate
+#check @EquivariantAffine.smooth_interpolation
+#print axioms EquivariantAffine.smooth_interpolation
