@@ -61,10 +61,11 @@ append the receipt entry, commit (one boundary per commit).
 - B48 (N48, CHARGED) `Center/Native/Algebra/MappingTorusTranslations.lean` — native lattice datum, coordinates, coinvariants ℤ².
 - B49 (N49) — torus coordinates, A_{M₀,c₀} ≅ MT(g₀), the shear section, its polynomial form, agreement with cuspShearHomeo, full class (ℓ, 0).
 - B50 (N50) — native translations, continuous and smooth classification, pushed-forward charts, chart compatibility, smoothness of native translations.
+- B51 (N51) — the toric cap isotopy is −polynomial(c₀); affineParam as untwisted param.
 
 ## Next
 
-- B51 (N51) same file — native affine untwisting identification.
+- B52 (N52) same file — native forward attachment and its sign.
 
 ## Blocked / returns
 

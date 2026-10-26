@@ -503,6 +503,23 @@ theorem nativeTranslation_smooth (f : nativeData.Section)
     contMDiff_const.prodMk contMDiff_id
   exact ⟨h2.comp ((hT.comp hι).comp h3), h2.comp ((hTs.comp hι).comp h3)⟩
 
+/-! ### The affine untwisting of the toric cap collar -/
+
+/-- The toric cap isotopy is the negative square-zero polynomial of the cusp shift `c₀`. -/
+theorem native_untwisting_polynomial (s : ℝ) :
+    _root_.Center.Native.ToricCap.isotopy s = -polynomial realMonodromy paperData.cuspShift s := by
+  have hN : realMonodromy paperData.cuspShift - paperData.cuspShift =
+      _root_.Center.Native.ToricCap.nilpotent paperData.cuspShift := by
+    rw [realMonodromy_apply, _root_.Center.Native.ToricCap.M₀ℝ_mulVec_eq, add_sub_cancel_left]
+  rw [_root_.Center.Native.ToricCap.isotopy, polynomial, hN, neg_add, sub_eq_add_neg]
+
+/-- The affine parametrization of the toric cap collar is the parametrization after untwisting by
+the polynomial of `c₀`. -/
+theorem native_affineParam (x : Fin 4 → ℝ) (s r : ℝ) :
+    _root_.Center.Native.ToricCap.affineParam (x, s, r) =
+      _root_.Center.Native.ToricCap.param (x - polynomial realMonodromy paperData.cuspShift s, s, r) := by
+  rw [_root_.Center.Native.ToricCap.affineParam, native_untwisting_polynomial, sub_eq_add_neg]
+
 end Center.Native.Algebra.MappingTorusTranslations
 
 end
