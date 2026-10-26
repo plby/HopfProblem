@@ -520,6 +520,15 @@ theorem native_affineParam (x : Fin 4 → ℝ) (s r : ℝ) :
       _root_.Center.Native.ToricCap.param (x - polynomial realMonodromy paperData.cuspShift s, s, r) := by
   rw [_root_.Center.Native.ToricCap.affineParam, native_untwisting_polynomial, sub_eq_add_neg]
 
+/-! ### The forward attachment -/
+
+/-- The cap is attached forward along `φ₀ ∘ s_ℓ`: the collar point `q` of the `ℓ`-th cap is the
+cusp-end point of `(Γ_ℓ q₁, q₂)`, and the shear `Γ_ℓ` is the translation of class `+(ℓ, 0)`. -/
+theorem forward_attachment (D : CuspCapData) (l : ℤ) (q : _root_.Center.Native.MappingTorus × Collar) :
+    D.capInclusion l (D.collar q) = D.inclusion l (D.cuspEnd (cuspShear l q.1, q.2)) ∧
+      coinvariantCoordinates (nativeData.defect (shearSection l)) = (l, 0) :=
+  ⟨D.capInclusion_collar l q, shear_full_class l⟩
+
 end Center.Native.Algebra.MappingTorusTranslations
 
 end

@@ -62,10 +62,11 @@ append the receipt entry, commit (one boundary per commit).
 - B49 (N49) — torus coordinates, A_{M₀,c₀} ≅ MT(g₀), the shear section, its polynomial form, agreement with cuspShearHomeo, full class (ℓ, 0).
 - B50 (N50) — native translations, continuous and smooth classification, pushed-forward charts, chart compatibility, smoothness of native translations.
 - B51 (N51) — the toric cap isotopy is −polynomial(c₀); affineParam as untwisted param.
+- B52 (N52) — forward attachment along φ₀ ∘ s_ℓ and its class +(ℓ, 0).
 
 ## Next
 
-- B52 (N52) same file — native forward attachment and its sign.
+- B53 (N53) same file — conditional native gluing comparison.
 
 ## Blocked / returns
 

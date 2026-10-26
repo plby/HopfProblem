@@ -648,7 +648,14 @@ the boundary, from a separate file importing the destination module).
 
 ### B51 — `Center.Native.Algebra.MappingTorusTranslations`
 
-- commit: (this commit)
+- commit: `bc103294`
 - outputs (2): native_untwisting_polynomial native_affineParam
 - focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
 - axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
+
+### B52 — `Center.Native.Algebra.MappingTorusTranslations`
+
+- commit: (this commit)
+- outputs (1): forward_attachment
+- focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
+- axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]

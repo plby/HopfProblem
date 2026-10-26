@@ -2210,3 +2210,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.MappingTorusTranslations.native_untwisting_polynomial
 #check @Center.Native.Algebra.MappingTorusTranslations.native_affineParam
 #print axioms Center.Native.Algebra.MappingTorusTranslations.native_affineParam
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B52) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.forward_attachment
