@@ -108,4 +108,6 @@ Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C
 7. F11 — N09 uses N08's germ space: done (generic `LocalGerm`/`GermSpace` in BranchedCover.lean; N09 copy deleted; Unused N09 module deleted as duplicate)
 8. F23/F26 — one strip-to-disc compactification: done (FREE `Lib/Analysis/Complex/StripCompactification.lean`, `HalfStripStraightening` with `diskHomeomorph`/`diskHomeomorph_interior`; N16 and N14 each keep only their straightening map and fill the recorded `compactTriangle`/`interior` fields from it)
 9. F24 — FREE helpers out of the CHARGED files: done (31 unrecorded FREE helpers moved: ScalarLift → TriangleQuotient 5, → BranchedCover 2, → ModularTriangle 19 incl. the cusp expansion stated for every holomorphic self-map commuting with unit translation; Geometry/Marking → TriangleGeometry 5; the private modular axis reflection and its three lemmas replaced by the shared `upperAxisReflection`; ScalarLift 834 → 419 lines)
-10. Receipt "Review fixes 2026-10-26": pending
+10. Receipt "Review fixes 2026-10-26": done (`COMPLEX-C3-STAGE6.md`, section "Review fixes 2026-10-26")
+
+Review fixes: complete.

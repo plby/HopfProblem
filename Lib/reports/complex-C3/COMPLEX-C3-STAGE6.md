@@ -6028,3 +6028,245 @@ verify the newly frozen record and suppliers, resume at C3-N11, and then
 continue at N18 in ledger order, skipping all 27 completed boundaries.
 No new registered hypothesis was added, no supplier or forbidden directory
 was edited, and nothing was pushed, merged, or rebased.
+
+## Review fixes 2026-10-26
+
+Fix seat: Claude Opus 5.5 (two consecutive agents; the second took over at item 8 after a usage
+cut-off). Review: `/home/goblin/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md` (MERGEABLE WITH
+FIXES). Base of the fixes `d92ce679`; last code commit `ee2e1020`. Contract: the 27 landed records,
+byte-identical — every recorded public output keeps its name, statement, destination file and
+visibility (type transcript below). No `sorry`/`axiom`/`opaque`/`native_decide`, no registered
+hypothesis, no edit outside this worktree, nothing pushed or merged.
+
+### Items
+
+| # | Finding | Status | Commits |
+|---|---|---|---|
+| 1 | F12 dead declarations | done — 13 to `Unused/` | `d6610972` |
+| 2 | F6, F13-import (F18 record only) | done — RealGauge: `PeriodPlane.Graph` → `PeriodChart` + `LinearCovariance`, `TranslationDefect` dropped; MeromorphicRoot: `SquareRoot` dropped | `452faff7` |
+| 3 | F2, F3 duplicates | done — rotation-power copy reuses `triangle_rotation_powers`; `triangleAngleValue*` replaced by Mathlib `Real.Angle.toCircle`, `Circle.coe_*` | `b4abc144` |
+| 4 | F1 wall avoidance | done — frontier argument, statement unchanged | `dc632aba` |
+| 5 | F9, F16-naming, F22, F25, F27-typo, F5 | done (F9's double `r ∈ Ioo` is in the recorded `realGaugeDelta_smooth`: not touched, see "For the ledger") | `7b5fb3f3`, `83b6889b`, `a7302dd0` |
+| 6 | F4, F27-privacy | done — 41 helpers private in TriangleGeometry, 107 in ModularTriangle (the five Prop instances stay public); later the five file-local cusp-exponential helpers of item 9 | `aacc4856`, `ee2e1020` |
+| 7 | F11 N09 germ space | done — one generic `LocalGerm`/`GermSpace` in BranchedCover.lean; N08's recorded `LiftGerm`/`CompletedPullback`/… are its instances (types unchanged); the N09 copy is deleted | `3b5d4538` |
+| 8 | F23/F26 strip compactification | done — one FREE module `Lib/Analysis/Complex/StripCompactification.lean` (`HalfStripStraightening`, `diskHomeomorph`, `diskHomeomorph_interior`; registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`, append-only); N16 and N14 each keep only their straightening map and fill the recorded triangle's `compactTriangle`/`interior` fields from it | `41e23680`, `a71f26f6`, `40cef578` |
+| 9 | F24 FREE helpers in CHARGED files | done — 31 unrecorded FREE helpers moved to Lib (table below); ScalarLift 834 → 419 lines, Geometry 1471 → 1092 | `dcc74217`, `2686285d`, `bd84c53b`, `3740edc4`, `5dc71d74` |
+| 10 | this section | done | — |
+
+### Moved to `Unused/` (verbatim; ruling 2)
+
+| Declaration | From | To |
+|---|---|---|
+| `completedPullbackSection_projection`, `completedPullbackSection_evaluation`, `completedPullbackEvaluation_continuous`, `completedPullbackBasicHomeomorph` | `Lib/Geometry/Complex/Surface/BranchedCover.lean` | `Unused/Geometry/Complex/Surface/BranchedCover.lean` |
+| `completedPullbackBasic`, `completedPullbackBasic_isOpen`, `completedPullbackProjection_continuous`, `completedPullbackSection`, `completedPullbackSection_continuous` (replaced in Lib by the generic germ space, kept because the four above use them) | same | same |
+| `extensionTorusMap_mk`, `residualFibreMap_mk` | `Lib/Geometry/Complex/FibreQuotient.lean` | `Unused/Geometry/Complex/FibreQuotient.lean` |
+| `triangleFiniteRiemannMap_continuous`, `triangleClosedDiscHomeomorph_apply`, `triangleCornerRoot_norm_power`, and (item 5, F22) `triangleClosedDiscHomeomorph` | `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean` | `Unused/Analysis/Complex/RiemannMapping/TriangleQuotient.lean` |
+
+15 declarations in three Unused modules (registered in `Unused.lean`). The four MeromorphicRoot
+declarations moved in item 1 (`curveRootSection_projection`, `curveRootSection_evaluation`,
+`curveRootProjection_isLocalHomeomorph`, `curveRootBasicHomeomorph`) were deleted with their
+Unused module in item 7: they are the root-germ instances of the generic `germ*` lemmas.
+
+### Deleted (ruling 1: replaced by Mathlib/Lib or by an identical sibling; branch-only helpers)
+
+| Deleted | Replaced by |
+|---|---|
+| `triangleAngleValue`, `triangleAngleValue_coe`, `triangleAngleValue_add` (TriangleGeometry) | Mathlib `Real.Angle.toCircle`, `Real.Angle.toCircle_coe`, `Real.Angle.toCircle_add`, `Circle.coe_exp`, `Circle.coe_mul` |
+| `triangleAngleValue_nsmul`, `triangleAngleValue_arg` | restated for `Real.Angle.toCircle` as private `angle_toCircle_nsmul`, `angle_toCircle_arg` |
+| `curveMeromorphic_zeroGerm_clopen`, `curveRoot_equalGerm_clopen`, `curveRoot_eventuallyEq_iff`, `curveRoot_eq_of_germ` (MeromorphicRoot) | `curveMeromorphic_eventuallyEq_isClopen`, `curveLocalFunction_eventuallyEq_iff`, `curveMeromorphic_eq_of_eventuallyEq` (TriangleQuotient, next to `CurveMeromorphic`) |
+| `triangle_sphere_three_point_rigidity`, `triangle_unit_crossRatio_reflection`, `triangle_sphere_entire_coordinate`, `triangle_entire_reciprocal_rigidity`, `triangle_entire_leftInverse_deriv_ne_zero` (TriangleQuotient) | `RiemannSphere.three_point_rigidity`, `RiemannSphere.MobiusCircle.crossRatio_inv_conj`, `RiemannSphere.exists_entire_of_map_infty`, `ComplexGeometry.entire_eq_id_of_reciprocal`, `ComplexGeometry.entire_deriv_ne_zero_of_leftInverse` (Mobius.lean) |
+| `triangle_closedDisc_puncturedBall_preconnected`, `triangle_disc_height_tendsto`, `triangle_power_germ_order`, `triangle_simple_zero_factor` | renamed `closedUnitDisc_puncturedBall_preconnected`, `closedUnitDisc_tendsto_atTop_of_compact_levels`, `analyticOrderAt_comp_pow_of_deriv_ne_zero`, `simple_zero_eq_mul_unit` |
+| N09 germ space: `CurveRootGerm`, `curveRootTopology`, `curveRootProjection`, `curveRootBasic`, `curveRootBasic_isOpen`, `curveRootEvaluation`, `curveRootEvaluation_germ`, `curveRootProjection_continuous`, `curveRootProjection_injOn_basic`, `curveRootProjection_isOpenMap`, `curveRootSection`, `curveRootSection_continuous`, `curveRootSection_eq`, `curveRoot_evenlyCovered_of_branches` (14) and the 4 Unused root-germ lemmas | generic `LocalGerm`, `GermSpace`, `germSpaceTopology`, `germProjection`, `germBasic(_isOpen)`, `germEvaluation(_germ)`, `germProjection_{continuous,injOn_basic,isOpenMap,isLocalHomeomorph}`, `germSection(_continuous,_eq)`, `germ_evenlyCovered_of_branches` (BranchedCover), instantiated with `rootNFOn`/`rootPowerOn` |
+| N08: `completedPullbackProjection_injOn_basic`, `completedPullbackProjection_isOpenMap`, `completedPullbackSection_eq`, `completedPullback_evenlyCovered_of_branches` | the same generic `germ*` lemmas, instantiated with `liftHolOn`/`liftOverOn` |
+| ModularTriangle (private): the 35-declaration strip-to-disc pipeline `modularTrianglePack*`, `modularTriangleUnpack*`, `modularClosedTriangle*`, `modularCompactTriangle*`, `modularTriangleFiniteInclusion*`, `modularTriangleCompactHomeomorph*`, `modularTriangleDisk*`, `modularTriangleChamber_noncompact`, `modularStrip_continuous` | `HalfStripStraightening` (StripCompactification.lean) through the private `modularHalfStrip` |
+| Geometry (N14): the 34-declaration copy `nativeTrianglePack*`, `nativeTriangleUnpack*`, `nativeClosedTriangle*`, `nativeCompactTriangle*`, `nativeTriangleFiniteInclusion*`, `nativeTriangleCompactHomeomorph*`, `nativeTriangleDisk*`, `nativeTriangleChamber_noncompact` | `HalfStripStraightening` through `nativeHalfStrip` |
+| ModularTriangle (private): `modularAxisReflection`, `_involution`, `_re`, `_norm` | the identical `upperAxisReflection`, `_involution`, `_re`, `_norm` (TriangleGeometry) |
+
+### Moved FREE helpers (item 9; unrecorded, ruling 4)
+
+| Old name (file) | New name (file) |
+|---|---|
+| `triangleMultiplicity_action`, `triangleRealSection`, `_continuous`, `_value`, `_endpoints` (ScalarLift) | same names, `ComplexGeometry` (TriangleQuotient) |
+| `scalarCurveMultiplicity_comp` (ScalarLift) | `curveMultiplicity_comp` (BranchedCover) |
+| `scalarLift_leading_character` (ScalarLift) | `deriv_eq_deriv_pow_of_intertwining` (BranchedCover) |
+| `modularCoordinate_elliptic_orders`, `modularRealSection`, `_value`, `_endpoints` (ScalarLift) | same names (ModularTriangle) |
+| `scalarLift_ambient_analytic`, `scalarLift_lower_holomorphic` (ScalarLift, stated for `baseAtlas`) | `lowerValued_ambient_analytic`, `hol_lowerHalfPlane_of_im_neg` (ModularTriangle, stated for `upperAtlas`) |
+| `scalarLift_first_stabilizer_cases`, `scalarLift_second_stabilizer_cases`, `scalarLift_lowerFirst_sq`, `scalarLift_lowerFirst_sq_deriv`, `scalarLift_two_fixed_points`, `scalarLift_first_fixed`, `scalarLift_second_fixed` (ScalarLift) | `modularFirstPoint_stabilizer_cases`, `modularSecondPoint_stabilizer_cases`, `modularFirstElement_sq_apply`, `modularFirstElement_sq_deriv_im_neg`, `modularLower_eq_one_of_fixed`, `modularFirstPoint_unique_fixed`, `modularSecondPoint_unique_fixed` (ModularTriangle) |
+| `scalarCuspExponential`, `_periodic`, `_mdifferentiable`, `_bounded`, `_germ`, `scalarCuspMap_expansion` (ScalarLift, about `scalarCuspMap`) | private `translationExponential`, `_periodic`, `_mdifferentiable`, `_bounded`, `_germ` and public `translation_selfMap_expansion` (ModularTriangle): stated for every holomorphic `F : ℍ → ℍ` with `F (T • s) = F s + 1`; `scalarLift_cusp` applies it to `scalarCuspMap` |
+| `native_re_ne_zero_dense` (Geometry) | `upperHalfPlane_re_ne_zero_dense` (TriangleGeometry) |
+| `nativeAxisReflection` (Geometry) | `upperAxisReflection` (TriangleGeometry) |
+| `nativeDoubleHomeomorph`, `_biholomorphic` (Geometry) | `upperDoubleHomeomorph`, `_biholomorphic` (TriangleGeometry) |
+| `nativeFirst_character` (Marking) | `exp_two_pi_mul_I_div_three` (TriangleGeometry) |
+
+Counts: 31 moved in item 9; 15 to `Unused/`; 98 deleted as replaced (3 angle values, 4
+identity-theorem copies, 14 N09 germ-space copies, 4 N08 covering lemmas, 35 modular and 34 native
+compactification helpers, 4 modular axis-reflection declarations) plus the 4 Unused root-germ
+duplicates; 15 renamed or moved in items 3 and 5 (2 angle lemmas restated, 5 generic lemmas moved to
+Mobius.lean, 4 renamed in TriangleQuotient, `constantAffineMk_eq_iff` and `extensionAffine`,
+`_one`, `_mul` moved to `Lib/Geometry/Complex/Affine/Quotient.lean`). No recorded output was moved,
+renamed or deleted.
+
+### Final checks (head after the code commits `ee2e1020`; this section is documentation only)
+
+- `lake.sh build Lib Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit`: green; 6730 `#print axioms`
+  lines of the two audits all within `[propext, Classical.choice, Quot.sound]`. `W4W1.NativeCircuit` green.
+- `#print axioms` of the 362 landed outputs of the 14 reviewed nodes: all within
+  `[propext, Classical.choice, Quot.sound]`.
+- Type transcript (`#check` of the 362 outputs) against the oracle
+  `/home/goblin/seats/review-freeze-complex-C3-returns/scratch/C3_Review_Consumer.log`, modulo
+  whitespace: 362 equal, 0 different, 0 missing.
+- Closure `scalarLift`: 72316 constants (72353 before), 0 `Shared.Proof.LCP`, 0 `Hopf`. The decrease
+  by 37 is the deduplication: N14 and N16 now share one compactification pipeline and one axis
+  reflection, and N08's covering lemmas are the generic germ-space lemmas that N09 also uses.
+- Closure `Center.Native.mathoverflow_1973_of_native` (`W4W1.NativeCircuit`): 103200 constants,
+  0 `Shared.Proof.LCP`, 0 `Hopf` (unchanged).
+
+### For the ledger (next amendment; nothing here changes a recorded type)
+
+Import fields:
+- N43 `Lib/Geometry/Complex/Cusp/RealGauge.lean` (F6): now `Lib.Geometry.Complex.PeriodChart`,
+  `Lib.Geometry.Complex.LinearCovariance`, `Lib.Geometry.Complex.Cusp.AffineGauge`
+  (`PeriodPlane.Graph` and `Lib.Topology.MappingTorus.TranslationDefect` dropped).
+- N09 `Lib/Geometry/Complex/Surface/MeromorphicRoot.lean` (F13): `Lib.Analysis.Complex.SquareRoot` dropped.
+- N07 `TriangleQuotient.lean` (F18): add `Lib.Analysis.Complex.RiemannMapping.DiscCompactification`
+  (unchanged, record only).
+- N14 `Center/Native/Complex/Geometry.lean` and N16 `ModularTriangle.lean` (F23): both add
+  `Lib.Analysis.Complex.StripCompactification` (new FREE module, unrecorded).
+
+Recorded outputs that are duplicates or carry a redundant hypothesis (kept byte-identical):
+- F9: `realGaugeDelta_smooth` (N43) quantifies `r ∈ Set.Ioo a b` twice — amendment candidate.
+- F11/F23: no recorded output duplicates another one; N08's recorded `LiftGerm`, `CompletedPullback`,
+  `completedPullbackProjection`, `completedPullbackEvaluation`, `completedPullbackTopology` are kept
+  verbatim (now definitionally instances of the generic germ space).
+
+Unrecorded helpers consumed by another file (F4/F20; ruling (f)/4 — register at the next amendment).
+Found by a name search over `Lib/` and `Center/` outside the defining file:
+
+| Helper | Defined in | Consumed in |
+|---|---|---|
+| `upperHalfPlane_re_ne_zero_dense` | RM/TriangleGeometry.lean | CNC/Geometry.lean |
+| `upperAxisReflection` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, CNC/Geometry.lean |
+| `upperAxisReflection_involution` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean |
+| `upperAxisReflection_re` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean |
+| `upperAxisReflection_norm` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean |
+| `upperDoubleHomeomorph` | RM/TriangleGeometry.lean | CNC/Geometry.lean |
+| `upperDoubleHomeomorph_biholomorphic` | RM/TriangleGeometry.lean | CNC/Geometry.lean |
+| `exp_two_pi_mul_I_div_three` | RM/TriangleGeometry.lean | CNC/ScalarLift.lean, CNC/Marking.lean |
+| `triangleCornerCoordinate_denominator_ne` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleCornerCoordinate_center` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, RM/TriangleQuotient.lean |
+| `triangleCornerCoordinate_injective` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, RM/TriangleQuotient.lean |
+| `triangleCornerCoordinate_continuous` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, RM/TriangleQuotient.lean |
+| `triangleDiscInverse` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleDiscInverse_im_pos` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleDiscInverse_coordinate` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleCoordinate_discInverse` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleCornerCoordinate_factor` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_reflection_fixed_iff_real` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_reflection_positive_coordinate` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_unit_mul_conj` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_reflection_rotated_coordinate` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, RM/TriangleQuotient.lean |
+| `triangle_rotation_powers` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_rotation_order` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_vertex_properties` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean, RM/TriangleQuotient.lean |
+| `triangle_reflection_avoiding_disc` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_chamber_contains_connected` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleCornerCoordinate_isOpenMap` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean |
+| `triangleCornerCoordinate_range` | RM/TriangleGeometry.lean | LGC/Uniformization/ModularTriangle.lean |
+| `triangle_wedge_preconnected` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_polar_im` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangle_polar_norm` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `triangleOrbit_smul` | RM/TriangleGeometry.lean | RM/TriangleQuotient.lean |
+| `curveMeromorphicOrder_top_iff` | RM/TriangleQuotient.lean | LGC/Surface/MeromorphicRoot.lean |
+| `curveLocalFunction_eventuallyEq_iff` | RM/TriangleQuotient.lean | LGC/Surface/MeromorphicRoot.lean |
+| `curveMeromorphic_eq_of_eventuallyEq` | RM/TriangleQuotient.lean | LGC/Surface/MeromorphicRoot.lean |
+| `triangleCornerRoot` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean |
+| `triangleCornerRoot_pow` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean |
+| `trianglePlaneLift_smul` | RM/TriangleQuotient.lean | CNC/ScalarLift.lean |
+| `triangleCornerCoordinate_mdifferentiable` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean |
+| `trianglePlaneLift_boundary_germ` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean |
+| `trianglePlaneHomeomorph` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean |
+| `triangleCoordinate_eq` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `trianglePlaneLift_vertex_values` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `triangleMultiplicity_action` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `triangleRealSection` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `triangleRealSection_continuous` | RM/TriangleQuotient.lean | CNC/ScalarLift.lean |
+| `triangleRealSection_value` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `triangleRealSection_endpoints` | RM/TriangleQuotient.lean | LGC/Uniformization/ModularTriangle.lean, CNC/ScalarLift.lean |
+| `LocalGerm` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `GermSpace` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germProjection` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germEvaluation` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germEvaluation_germ` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germBasic` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germBasic_isOpen` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `germ_evenlyCovered_of_branches` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `liftGerm_analytic_unit_log` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean, LGC/Uniformization/ModularTriangle.lean |
+| `liftGerm_log_root` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `liftGerm_equal_powers` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `liftGerm_curve_inverse` | LGC/Surface/BranchedCover.lean | LGC/Uniformization/ModularTriangle.lean |
+| `liftGerm_chart_symm_zero` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `liftGerm_contDiffAt_analytic` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `liftGerm_preferred_transition` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `curveMultiplicity_comp` | LGC/Surface/BranchedCover.lean | CNC/ScalarLift.lean |
+| `deriv_eq_deriv_pow_of_intertwining` | LGC/Surface/BranchedCover.lean | CNC/ScalarLift.lean |
+| `liftGerm_root_germ_injective` | LGC/Surface/BranchedCover.lean | LGC/Surface/MeromorphicRoot.lean |
+| `completedPullback_based_lift_of_covering` | LGC/Surface/BranchedCover.lean | CNC/ScalarLift.lean |
+| `completedPullback_covering_surjective` | LGC/Surface/BranchedCover.lean | CNC/ScalarLift.lean |
+| `nativeSideReflection` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeSideReflection_coe` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeVertices_fixed` | CNC/Geometry.lean | CNC/ScalarLift.lean, CNC/Marking.lean |
+| `nativeTriangleCusp` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeTriangleCusp_biholomorphic` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeTriangleCusp_shift` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeTriangleCusp_precisely_invariant` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeTriangle_strip_width` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeTriangleCusp_strip` | CNC/Geometry.lean | CNC/Marking.lean |
+| `nativeFirstMobius_deriv` | CNC/Marking.lean | CNC/ScalarLift.lean |
+| `nativeSecondMobius_deriv` | CNC/Marking.lean | CNC/ScalarLift.lean |
+| `lowerAtlas_curveMultiplicity` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `lower_one_sub_ne_zero` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularLower_biholomorphic` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularCoordinate_invariant` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularCoordinate_orbit` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularCoordinate_covering` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularCoordinate_elliptic_orders` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularRealSection` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularRealSection_value` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularRealSection_endpoints` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `lowerValued_ambient_analytic` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularFirstPoint_stabilizer_cases` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularSecondPoint_stabilizer_cases` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularFirstElement_sq_apply` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularFirstElement_sq_deriv_im_neg` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularLower_eq_one_of_fixed` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularFirstPoint_unique_fixed` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `modularSecondPoint_unique_fixed` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `hol_lowerHalfPlane_of_im_neg` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `translation_selfMap_expansion` | LGC/Uniformization/ModularTriangle.lean | CNC/ScalarLift.lean |
+| `HalfStripStraightening` | Lib/Analysis/Complex/StripCompactification.lean | LGC/Uniformization/ModularTriangle.lean, CNC/Geometry.lean |
+| `diskHomeomorph` | Lib/Analysis/Complex/StripCompactification.lean | LGC/Uniformization/ModularTriangle.lean, CNC/Geometry.lean |
+| `diskHomeomorph_interior` | Lib/Analysis/Complex/StripCompactification.lean | LGC/Uniformization/ModularTriangle.lean, CNC/Geometry.lean |
+| `RiemannSphere.MobiusCircle.crossRatio_inv_conj` | Lib/Analysis/Complex/Mobius.lean | RM/TriangleQuotient.lean |
+| `RiemannSphere.three_point_rigidity` | Lib/Analysis/Complex/Mobius.lean | RM/TriangleQuotient.lean |
+| `extensionAffine` | LGC/Affine/Quotient.lean | LGC/FibreQuotient.lean |
+| `extensionAffine_one` | LGC/Affine/Quotient.lean | LGC/FibreQuotient.lean |
+| `extensionAffine_mul` | LGC/Affine/Quotient.lean | LGC/FibreQuotient.lean |
+| `constantAffineMk_eq_iff` | LGC/Affine/Quotient.lean | LGC/FibreQuotient.lean |
+
+Amendment candidates from the review, verbatim:
+
+- **F7 (NOTE → Stage 5)** `Lib/Geometry/Complex/FibreQuotient.lean:27,30`: structure fields `injective : Function.Injective translations` and the forward direction of `base_kernel` are never used (only `(K.base_kernel _).2` at line 188). The consumer N14 proves them for nothing. Amend at Stage 5: drop `injective`, replace `base_kernel` by the one-sided `translation_base`.
+- **F8 (NOTE, frozen representation)** `FlatSections.lean:504-630`: `FlatGrassmannAssociated` has no topology/atlas; `FlatHolomorphicPlaneSection` defines holomorphy by upstairs frames and `flatPlaneSectionEquiv` is set-theoretic bookkeeping. The seven instance binders on `flatPlaneSectionEquiv` (610-612) are unused in the body. Consistent with the ledger body, so not a Stage-6 defect; see §6 proposal 2.
+- **F14 (NOTE → Stage 5)** `BranchedCover.lean:1264-1307`: `include hf hD hDd divides` threads `hD`, `hDd` and `[T2Space Y] [T2Space Z] [SecondCountableTopology X/Y/Z] [ConnectedSpace X/Y/Z]` into `completedPullback_unbranched`, `completedPullback_regular_fibre`, `branchedCover_unique_based_lift` although the bodies use only `hf`, `divides` and `T2Space X` (`divides` already forces D closed and discrete). Consumers N16/N17 prove discreteness of f⁻¹(Σ) for nothing. Ledger-level weakening possible; see §6.
+- **F21 (NOTE, frozen)** `curveMeromorphicOrder_chart` (73) carries `hf : CurveMeromorphic a f` that its proof never uses (Mathlib `meromorphicOrderAt_comp_of_deriv_ne_zero` needs only analyticity and `deriv ≠ 0`). `curveMultiplicity` is defined through the chosen charts with no chart-independence lemma recorded or proved (for `triangleCoordinate_orders` only standard charts occur; `triangleMultiplicity_upper` 2430 is `rfl`) — consumers that change charts will need one.
+
+### For the owner (review §6, ranks 2–9; no decision taken here)
+
+- Rank 2 (one FREE strip-to-disc compactification for N14/N16): implemented as item 8 (code-level, no ledger change).
+- Rank 3 (one generic germ space for N08/N09): implemented as item 7 (code-level, no ledger change).
+- Rank 4: delete the Grassmann-quotient half of N03 (`FlatGrassmannAssociated` … `flatPlaneSectionEquiv`) — ledger amendment.
+- Rank 5: weaken N08's lifting theorems to the hypotheses the proofs use (drop `hD`, `hDd`, the extra T2/second-countable/connected binders) — ledger amendment.
+- Rank 6: shrink `ExactLatticeExtension` (drop `injective`, one-sided `translation_base`) — ledger amendment.
+- Rank 7: wall avoidance from the boundary equality — implemented as item 4 (the P009a sentence is a textbook edit).
+- Rank 8: drop the sphere-level outputs of N07 (`triangleCompactAtlas`, `triangleSphereCoordinate*`) — ledger amendment.
+- Rank 9: rewrite three textbook sentences (P011a ×2, P011b) to the Lean routes — textbook only.
