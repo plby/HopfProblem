@@ -599,17 +599,12 @@ theorem compatibleHomeomorph_inr {B : Type u} {O : Type v} {C : Type w}
     compatibleHomeomorph f₀ f₁ i K h (_root_.Glue.inr f₀ i x) = _root_.Glue.inr f₁ i x :=
   rfl
 
-/-- Gluing along an empty overlap is the disjoint union. -/
+/-- Gluing along an empty overlap is the disjoint union: the inverse of
+`ComplexManifold.emptyGlueHomeomorph` (whose topology on the overlap plays no role). -/
 def emptyGlueHomeomorph {B O C : Type*} [IsEmpty B] [TopologicalSpace O] [TopologicalSpace C]
-    (f : B → O) (i : B → C) : O ⊕ C ≃ₜ _root_.Glue f i where
-  toFun := mk f i
-  invFun := lift Sum.inl Sum.inr fun q => isEmptyElim q
-  left_inv s := by cases s <;> rfl
-  right_inv z := by
-    induction z using Quot.ind with
-    | mk a => cases a <;> rfl
-  continuous_toFun := continuous_mk f i
-  continuous_invFun := continuous_lift _ _ _ _root_.continuous_inl _root_.continuous_inr
+    (f : B → O) (i : B → C) : O ⊕ C ≃ₜ _root_.Glue f i :=
+  letI : TopologicalSpace B := ⊥
+  (ComplexManifold.emptyGlueHomeomorph (e := f) (f := i)).symm
 
 theorem emptyGlueHomeomorph_apply {B O C : Type*} [IsEmpty B] [TopologicalSpace O]
     [TopologicalSpace C] (f : B → O) (i : B → C) (x : O ⊕ C) :
