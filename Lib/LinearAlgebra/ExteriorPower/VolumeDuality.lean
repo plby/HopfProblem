@@ -684,10 +684,6 @@ theorem alternatingMatrix_transpose {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
   rw [e] at h
   simpa [alternatingMatrix, Matrix.transpose_apply] using h
 
-theorem alternatingMatrix_diag {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
-    (Q : K [⋀^Fin 2]→ₗ[ℤ] ℤ) (i : Fin d) : alternatingMatrix b Q i i = 0 :=
-  Q.map_eq_zero_of_eq ![b i, b i] (i := 0) (j := 1) rfl (by decide)
-
 /-- The alternating form on `Fin 2` of a bilinear map vanishing on the diagonal. -/
 def alternatingOfBilin {N : Type*} [AddCommGroup N] [Module ℤ N] (B : N →ₗ[ℤ] N →ₗ[ℤ] ℤ)
     (h : ∀ x, B x x = 0) : N [⋀^Fin 2]→ₗ[ℤ] ℤ where
