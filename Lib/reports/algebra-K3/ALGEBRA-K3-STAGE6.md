@@ -718,9 +718,13 @@ left in the worktree was inspected, found sound (signatures byte-exact to the re
 ## Standard checks after B33 (head `8637eab8`, 2026-10-26)
 
 - `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1 Lib.AxiomAudit` →
-  `Build completed successfully (9947 jobs).`; `#print axioms` lines of the modules replayed in this log:
-  4883 × `[propext, Classical.choice, Quot.sound]`, 170 × `[propext, Quot.sound]`, 44 × `[propext]`,
-  2 × `[Quot.sound]`, 35 × no axioms, 0 `sorryAx`; the two new probes
+  `Build completed successfully (9947 jobs).`; the audit prints 6817 entries (6782 `depends on axioms`
+  + 35 `does not depend on any axioms`) = the 6815 before B33 + the two new probes; 0 `sorryAx`.
+  (Corrected 2026-10-26, review finding F-C: this line first read "4883 × `[propext,
+  Classical.choice, Quot.sound]`, 170 × `[propext, Quot.sound]`, …", which counted only the entries
+  printed on one line; 1683 further full-triple entries are printed wrapped over three lines
+  (`[propext,` / `Classical.choice,` / `Quot.sound]`) because their constant names are long, so
+  4883 + 1683 = 6566 full-triple entries.  Nothing was dropped from the audit.)  The two new probes
   `EquivariantAffine.interpolate`, `EquivariantAffine.smooth_interpolation` →
   `[propext, Classical.choice, Quot.sound]`.
 - chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9661 jobs).`;
