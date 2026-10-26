@@ -6337,6 +6337,26 @@ ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_interior : Eq
 ## C3-N51 — Étale space of local germs, 2026-10-26
 
 Commit: `c8e511fa`, `Construct the etale space of locally admissible germs`.
+Exact public outputs:
+
+```text
+GermSpace
+GermSpace.Total
+GermSpace.projection
+GermSpace.evaluation
+GermSpace.topology
+GermSpace.basic
+GermSpace.sectionOf
+GermSpace.evaluation_germ
+GermSpace.basic_isOpen
+GermSpace.sectionOf_continuous
+GermSpace.projection_continuous
+GermSpace.projection_injOn_basic
+GermSpace.projection_isOpenMap
+GermSpace.projection_isLocalHomeomorph
+GermSpace.evenlyCovered_of_branches
+```
+
 All 15 outputs in N51 are implemented in `Lib/Topology/GermSpace.lean`, root
 `GermSpace` and namespace `GermSpace`, with the exact frozen representation bodies.
 The two-predicate proof already landed in BranchedCover is specialized to the single
@@ -6603,6 +6623,59 @@ RiemannSphere.infinityParametrization : ℂ → RiemannSphere
 Commit: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`.
 Model: GPT-6 (Codex), effort xhigh.
 
+Exact public outputs:
+
+```text
+ComplexGeometry.negativeOne_cousin_unique
+ComplexGeometry.normalized_cousin_unique
+ComplexGeometry.LineTransition
+ComplexGeometry.LineSection
+ComplexGeometry.AffineLineTorsor
+ComplexGeometry.TorsorSection
+ComplexGeometry.LineIso
+ComplexGeometry.sphereAtlas
+ComplexGeometry.sphereFiniteCoordinate
+ComplexGeometry.sphereLine
+ComplexGeometry.sphereLine_infinity_transition
+ComplexGeometry.PolynomialDegreeLE
+ComplexGeometry.spherePolynomialSection
+ComplexGeometry.spherePolynomialSection_finite
+ComplexGeometry.sphere_torsor_exists
+ComplexGeometry.sphere_torsor_polynomial_freedom
+ComplexGeometry.sphere_torsor_negativeOne_unique
+ComplexGeometry.sphere_torsor_zero_constant
+ComplexGeometry.planar_negativeOne_cousin
+ComplexGeometry.planar_normalized_cousin
+ComplexGeometry.sphere_torsor_translate
+ComplexGeometry.LineTransition.mk
+ComplexGeometry.LineTransition.domain
+ComplexGeometry.LineTransition.cover
+ComplexGeometry.LineTransition.change
+ComplexGeometry.LineTransition.holomorphic
+ComplexGeometry.LineTransition.nonzero
+ComplexGeometry.LineTransition.self
+ComplexGeometry.LineTransition.cocycle
+ComplexGeometry.LineSection.mk
+ComplexGeometry.LineSection.coefficient
+ComplexGeometry.LineSection.holomorphic
+ComplexGeometry.LineSection.outside
+ComplexGeometry.LineSection.overlap
+ComplexGeometry.AffineLineTorsor.mk
+ComplexGeometry.AffineLineTorsor.shift
+ComplexGeometry.AffineLineTorsor.holomorphic
+ComplexGeometry.AffineLineTorsor.cocycle
+ComplexGeometry.TorsorSection.mk
+ComplexGeometry.TorsorSection.coefficient
+ComplexGeometry.TorsorSection.holomorphic
+ComplexGeometry.TorsorSection.outside
+ComplexGeometry.TorsorSection.overlap
+ComplexGeometry.LineIso.mk
+ComplexGeometry.LineIso.coefficient
+ComplexGeometry.LineIso.holomorphic
+ComplexGeometry.LineIso.nonzero
+ComplexGeometry.LineIso.overlap
+```
+
 Implemented all 48 retained frozen outputs in `Lib/Analysis/Complex/Cousin.lean`.
 The existing scalar suppliers are unchanged. The only header addition is the recorded
 `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` import. The module was already
@@ -6823,3 +6896,81 @@ git diff --check: exit 0
 
 The comprehensive build, chain, and audits are rerun after this correction. N18's
 checked prefix is preserved in commit `8ec9daeb` and remains an unfinished boundary.
+
+
+### Current native-only closure checks — 2026-10-26
+
+Run through the guarded wrapper with safe-directory environment and `taskset -c 16-19`.
+The current principal completed CHARGED output is `scalarLift`; the final `PeriodPlane`
+output is not implemented yet and its target check remains due at packet completion.
+The new N11 existence theorem was checked separately as well. All four commands exited 0.
+
+```text
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Shared.Proof.LCP
+closure of Center.Native.Complex.scalarLift: 72282 constants, 0 from modules with prefix Shared.Proof.LCP
+
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Hopf
+closure of Center.Native.Complex.scalarLift: 72282 constants, 0 from modules with prefix Hopf
+
+lake.sh env lean --run scripts/closure_count.lean Lib.Analysis.Complex.Cousin ComplexGeometry.sphere_torsor_exists Shared.Proof.LCP
+closure of ComplexGeometry.sphere_torsor_exists: 53577 constants, 0 from modules with prefix Shared.Proof.LCP
+
+lake.sh env lean --run scripts/closure_count.lean Lib.Analysis.Complex.Cousin ComplexGeometry.sphere_torsor_exists Hopf
+closure of ComplexGeometry.sphere_torsor_exists: 53577 constants, 0 from modules with prefix Hopf
+
+```
+
+
+### Fifth-seat check results — 2026-10-26
+
+Model: GPT-6 (Codex), effort xhigh. Completed proof boundaries and reconciliations:
+`fcd70815` (N50), `c8e511fa` (N51), `c2e3d6a0` (N08), `537658d7` (N09),
+`886adfc5` (N14), `f22ae80f` (N16), `957e95bb` (N17), and `9cd60da1` (N11).
+The N51 root registration correction is `ac6bda5f`; the checked, unfinished N18
+prefix is preserved by `8ec9daeb`.
+
+All Lake commands below used `/home/goblin/seats/stage6-complex-C3-5/lake.sh`,
+`taskset -c 16-19`, and the required safe-directory environment. After correcting
+the import placement described above, the complete standard command was rerun.
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9964 jobs).
+932 reported axiom sets permitted.
+
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9673 jobs).
+1 reported axiom set permitted.
+warning: Challenge.lean:42:8: declaration uses `sorry`
+(The pre-existing sanctioned exception; Challenge.lean was not edited.)
+
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9917 jobs).
+9184 reported axiom sets permitted.
+
+All 10117 reported axiom sets are subsets of [propext, Classical.choice, Quot.sound].
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+
+Lib import isolation: 0 matches
+Shared import isolation: 0 matches
+Center import isolation: 0 matches
+Changed-file scope: PASS
+Changed Lean files: 0 proof stand-ins
+FREE additions: 0 project-constant references
+git diff --check: exit 0
+```
+
+The four native-only closure command lines and exact counts are in the preceding
+section: `scalarLift` has 72,282 constants, with 0 `Shared.Proof.LCP` and 0 `Hopf`;
+`sphere_torsor_exists` has 53,577 constants, likewise 0/0. No shared package source
+checkout was changed. No push or merge was performed. `SEAT.md` remains untracked
+and is not part of any commit.
+
+**Continuation:** 30 of 51 boundaries are complete. The packet is unfinished, with
+21 boundaries remaining in the frozen order beginning at N18. Restore and extend
+`N18-PREFIX.md` as described there; implement the local descent and exact line/torsor
+interfaces, then continue N19 onward. There is no current Stage-5 or Stage-1–3 return,
+and no new registered hypothesis. The final `Center.Native.Complex.PeriodPlane`
+output and its two target closure checks remain due at packet completion. These
+current check results do not assert that the final target exists.

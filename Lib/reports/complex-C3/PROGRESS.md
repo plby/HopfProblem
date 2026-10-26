@@ -97,12 +97,18 @@ N38, N40, N41, N44, N45, N46, N47, N48.
 No current return. The previous N11 return is superseded by the restricted
 2026-10-26 frozen amendment. No new registered hypothesis.
 
-## Current verification
+## Current verification — fifth seat
 
-The N51 root import was moved before the `Lib.lean` module docstring.
-Focused root build: `Build completed successfully (9617 jobs).`
-Comprehensive standard, chain and audit checks are running; results will be appended
-to the receipt. Both current `scalarLift` closures are 0 (72,282 constants).
+- Root registration correction: `ac6bda5f`; `Lib.Topology.GermSpace` is in the import block. Focused `Lib` build: 9617 jobs.
+- Standard (`Lib Shared Center Center.Proof.AxiomAudit W4W1`): `Build completed successfully (9964 jobs).`
+- Chain (`Solution S6Shortcuts S6 Challenge`): `Build completed successfully (9673 jobs).` Only the sanctioned `Challenge.lean` warning uses `sorry`.
+- Audits (`Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit`): `Build completed successfully (9917 jobs).`
+- All 10117 reported axiom sets across the three commands are permitted.
+- Census: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: Lib / Shared / Center each 0 matches. Changed-file scope, proof-stand-in scan and `git diff --check` pass.
+- Current `scalarLift` closure: 72282 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
+- N11 `sphere_torsor_exists` closure: 53577 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
+- Final `PeriodPlane` target and its closure remain due at packet completion. No current return; 21 boundaries remain, beginning with N18.
 
 ## Historical final checks — fourth seat
 
