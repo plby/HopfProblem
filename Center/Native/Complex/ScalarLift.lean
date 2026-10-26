@@ -40,23 +40,6 @@ theorem nativeCoarseCoordinate_invariant (g : Center.Native.Γ) (z : UpperHalfPl
   unfold nativeCoarseCoordinate
   rw [triangleCoordinate_eq,trianglePlaneLift_smul]
 
-/-- The multiplicity of a triangle coordinate is constant along its orbits. -/
-theorem triangleMultiplicity_action {G : Type*} [Group G] [MulAction G UpperHalfPlane]
-    {m n : ℕ} (T : ReflectedTriangle G m n) (g : G) (p : UpperHalfPlane) :
-    curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) (g•p) =
-      curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate T) p := by
-  rw [triangleMultiplicity_upper,triangleMultiplicity_upper]
-  let A : ℂ → ℂ := fun w=>(g•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe
-  have hd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : UpperHalfPlane=>(g•z : UpperHalfPlane).coe) :=
-    UpperHalfPlane.mdifferentiable_coe.comp ((T.holomorphic g).mdifferentiable one_ne_zero)
-  have hA : AnalyticAt ℂ A (p:ℂ) :=
-    (UpperHalfPlane.mdifferentiable_iff.mp hd).analyticAt (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos)
-  have hAd : deriv A (p:ℂ)≠0 := triangleAction_deriv_ne_zero T g p
-  let F : ℂ → ℂ := fun w=>triangleCoordinate T (UpperHalfPlane.ofComplex w)-triangleCoordinate T (g•p)
-  have he:=analyticOrderAt_comp_of_deriv_ne_zero (f:=F) hA hAd
-  simpa only [F,A,Function.comp_def,UpperHalfPlane.ofComplex_apply,triangleCoordinate_eq,
-    trianglePlaneLift_smul] using he.symm
-
 /-- The two native elliptic fibres have multiplicities three and four. -/
 theorem nativeCoarseCoordinate_elliptic_orders (z : UpperHalfPlane) :
     (nativeCoarseCoordinate z=0 → curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ nativeCoarseCoordinate z=3) ∧
@@ -121,36 +104,6 @@ theorem scalarLift_based (x : UpperHalfPlane) (hx : nativeCoarseCoordinate x∉(
     modularBranchedCover nativeCoarseCoordinate nativeCoarseCoordinate_holomorphic
     (completedPullback_covering_surjective baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩
       modularBranchedCover nativeCoarseCoordinate nativeCoarseCoordinate_holomorphic scalarLift_ramification).1 x hx y hy
-
-/-- The closed-chamber representative of a real normalized coordinate. -/
-def triangleRealSection {G : Type*} [Group G] [MulAction G UpperHalfPlane]
-    {m n : ℕ} (T : ReflectedTriangle G m n) (t : ℝ) : UpperHalfPlane :=
-  ((triangleHalfPlaneHomeomorph T).symm ⟨(t:ℂ),by change 0≤triangleHalfPlaneOrientation T*(t:ℂ).im; simp⟩).val
-
-theorem triangleRealSection_continuous {G : Type*} [Group G] [MulAction G UpperHalfPlane]
-    {m n : ℕ} (T : ReflectedTriangle G m n) : Continuous (triangleRealSection T) :=
-  continuous_subtype_val.comp ((triangleHalfPlaneHomeomorph T).symm.continuous.comp
-    (Complex.continuous_ofReal.subtype_mk _))
-
-theorem triangleRealSection_value {G : Type*} [Group G] [MulAction G UpperHalfPlane]
-    {m n : ℕ} (T : ReflectedTriangle G m n) (t : ℝ) : triangleCoordinate T (triangleRealSection T t)=(t:ℂ) := by
-  rw [triangleCoordinate_eq]
-  change trianglePlaneLift T ((triangleHalfPlaneHomeomorph T).symm ⟨(t:ℂ),by change 0≤triangleHalfPlaneOrientation T*(t:ℂ).im; simp⟩).val = _
-  rw [trianglePlaneLift_chamber,(triangleHalfPlaneHomeomorph T).apply_symm_apply]
-
-theorem triangleRealSection_endpoints {G : Type*} [Group G] [MulAction G UpperHalfPlane]
-    {m n : ℕ} (T : ReflectedTriangle G m n) : triangleRealSection T 0=T.p₁ ∧ triangleRealSection T 1=T.p₂ := by
-  constructor
-  · have he : triangleHalfPlaneHomeomorph T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩ = ⟨0,by change 0≤triangleHalfPlaneOrientation T*(0:ℂ).im; simp⟩ :=
-      Subtype.ext (triangleHalfPlaneHomeomorph_first T)
-    have he':=congrArg (fun w=>((triangleHalfPlaneHomeomorph T).symm w).val) he
-    simp only [Homeomorph.symm_apply_apply] at he'
-    exact he'.symm
-  · have he : triangleHalfPlaneHomeomorph T ⟨T.p₂,(triangle_vertex_properties T).2.1⟩ = ⟨1,by change 0≤triangleHalfPlaneOrientation T*(1:ℂ).im; simp⟩ :=
-      Subtype.ext (triangleHalfPlaneHomeomorph_second T)
-    have he':=congrArg (fun w=>((triangleHalfPlaneHomeomorph T).symm w).val) he
-    simp only [Homeomorph.symm_apply_apply] at he'
-    exact he'.symm
 
 /-- The native real boundary section. -/
 def nativeRealSection : ℝ → UpperHalfPlane := triangleRealSection nativeTriangle
