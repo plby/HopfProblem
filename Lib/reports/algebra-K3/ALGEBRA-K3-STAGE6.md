@@ -9,6 +9,11 @@ SHA-256 `8dff6d7496333db3c343e6e8d0e48ab3597bdb9dd533da7642867710cae3d17a` (veri
 reviewed hash). Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K3/lake.sh`
 (`taskset -c 0-7`). Progress and resume notes: `PROGRESS.md` next to this file.
 
+Amended ledger (2026-10-26, N33 only: `∀ t g x` → `∀ (t : ℝ) g x` in `interpolate`), independently
+re-frozen GO: SHA-256 `52e52ef0664c1136a6c737c0c3d2221d680857f07931dae274fd9562cc45f138` (verified
+before B33 by a fresh seat, Claude Opus 5.5, effort high, 2026-10-26, at head `dc7d1e66`). The other 52
+records are byte-identical to the `8dff6d74…` text B01–B32 and B34–B53 were built against.
+
 ## Actual supplier signatures
 
 Every existing API named in a `dependencies.HEAD` field of the ledger, `#check`ed against the head
@@ -510,11 +515,13 @@ the boundary, from a separate file importing the destination module).
 - focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
 - axioms (1 names): 1 axioms: [propext, Classical.choice, Quot.sound]
 
-### B33 — RETURNED to Stage 5 (N33), not committed
+### B33 — `Lib.Topology.Equivariant.AffineSections`
 
-- node: N33 (`EquivariantAffine.interpolate`, `EquivariantAffine.smooth_interpolation`).
-- cause: in the recorded signature of `interpolate` the second conjunct reads `∀ t g x, (1-t) • h₀ (g • x)+t • h₁ (g • x) = R g ((1-t) • h₀ x+t • h₁ x)+coc g` with no type ascription on `t`; it elaborates with `t : ℕ` (the align seat's own consumer log shows `∀ (t : ℕ) (g : G) (x : U)`, line 2384 of `K3Revision_InterfaceConsumerCheck.log`). With truncated subtraction the statement is false: `G = ℤ` acting on `U = ℝ` by translation, `E = ℝ`, `R` trivial, `coc g = g`, `h₀ = h₁ = id` satisfy the hypotheses, and at `t = 2`, `g = 1` the left side is `2(x+1)` and the right side `2x + 1`. The textbook (P022, P024: affine interpolation for real `t ∈ [0, 1]`) intends `t : ℝ`; the material fix is the ascription `∀ (t : ℝ) g x`. The proof for `t : ℝ` is kept outside the tree (scratch) and is ready once the signature is corrected.
-- dependents: N36 and N38 list N33 as a backward node. Their proofs here do not use either N33 declaration (the interpolation they need is the real-parameter one, written inline), so they are implemented on their own signatures; the coordinator may hold them until N33 is corrected.
+- commit: `00ce7fa4` (against the amended ledger `52e52ef0…cc45f138`)
+- outputs (2): interpolate smooth_interpolation
+- focused check: `lake.sh build Lib.Topology.Equivariant.AffineSections` → `Build completed successfully (2384 jobs).`
+- axioms (2 names): 2 axioms: [propext, Classical.choice, Quot.sound]
+- note: signatures byte-exact to the amended record modulo whitespace (`#check` shows `∀ (t : ℝ) (g : G) (x : U)`). The recorded production imports do not provide the manifold calculus lemmas for products, sums and scalar products (`ContMDiff.smul`, `contMDiff_fst`, …); `smooth_interpolation` is proved in charts from `contMDiffAt_iff`, `extChartAt_prod` and `ModelWithCorners.range_prod` with the `ContDiffWithinAt` calculus, so no import was added. History: first returned to Stage 5 because the original record's `∀ t` elaborated with `t : ℕ` (false with truncated subtraction); fixed by the amendment. N36/N38 were implemented without N33 and are unchanged.
 
 ### B34 — `Lib.Topology.Equivariant.AffineSections`
 
@@ -679,9 +686,8 @@ left in the worktree was inspected, found sound (signatures byte-exact to the re
 
 ## Returns and supplier waits
 
-- N33 / B33 → Stage 5 (recorded above, unchanged): the recorded `∀ t` of
-  `EquivariantAffine.interpolate` elaborates with `t : ℕ` and the statement is then false; the fix is
-  `∀ (t : ℝ) g x`. The real-`t` proof waits in the seat scratch. N36 and N38 do not use it.
+- None open. N33 / B33 was returned to Stage 5 (`∀ t` elaborated with `t : ℕ`), amended and re-frozen
+  (`52e52ef0…`), and committed as `00ce7fa4`.
 - No supplier waits (no incoming frozen supplier lane).
 
 ## Standard checks (final head `ddf31a9a`)

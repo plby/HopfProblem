@@ -2,7 +2,7 @@
 
 Resume from this file and the branch alone. Brief: `/home/goblin/seats/stage6-algebra-K3/SEAT.md`.
 Ledger (frozen): `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`
-(SHA-256 `8dff6d74…cae3d17a`, verified). Base `f396d684`. Receipt: `ALGEBRA-K3-STAGE6.md` here.
+(SHA-256 `8dff6d74…cae3d17a`, verified; amended for N33 only and re-frozen at `52e52ef0…cc45f138`, verified 2026-10-26). Base `f396d684`. Receipt: `ALGEBRA-K3-STAGE6.md` here.
 
 Workflow per boundary: write the recorded declarations, `lake.sh build <module>`, probe all outputs
 of the boundary (`#check` + `#print axioms` from an importing file), register the module in
@@ -44,6 +44,7 @@ append the receipt entry, commit (one boundary per commit).
 - B30 (N30) `Lib/Topology/Equivariant/AffineSections.lean` — finite affine averages.
 - B31 (N31) same file — precise slices, saturations, local sections.
 - B32 (N32) same file — continuous global equivariant section.
+- B33 (N33) same file — affine interpolation, equivariance for real t, joint continuity and smoothness (`00ce7fa4`, against the amended ledger).
 - B34 (N34) same file — precise relatively compact slices for proper actions.
 - B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
 - B36 (N36) manifold file — smooth equivariant affine section (proof does not use N33).
@@ -67,10 +68,8 @@ append the receipt entry, commit (one boundary per commit).
 
 ## Next
 
-- Nothing left for this seat: B01–B53 committed except the returned B33; final checks run on
-  `ddf31a9a` and recorded in the receipt. Open: N33 awaits the Stage-5 signature fix
-  (`∀ (t : ℝ) g x`), after which B33 can be committed from the scratch proof.
+- Nothing left: B01–B53 all committed. Final checks re-run after B33 and recorded in the receipt.
 
 ## Blocked / returns
 
-- N33 / B33 → Stage 5: `interpolate`'s `∀ t` elaborates as `t : ℕ` and is then false; needs `(t : ℝ)`. Not committed; draft proof (real `t`) in the seat scratch. See receipt. N36/N38 implemented without using N33.
+- None open (the N33 return was resolved by the 2026-10-26 ledger amendment).
