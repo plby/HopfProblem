@@ -27,6 +27,10 @@ import Unused.Topology.Dimension.CubeBoundaryThreeCells
 import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Unused.Topology.Collar.Extension
+import Unused.Topology.MappingTorus.LatticeModelManifold
+import Unused.Topology.MappingTorus.TranslationDefect
+import Unused.Topology.MappingTorus.TranslationCollar
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -80,6 +84,13 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
+* `Unused.Topology.Collar.Extension`: the inverse of an extension by the identity, from
+  `Lib.Topology.Collar.Extension` (same receipt as the next item).
+* `Unused.Topology.MappingTorus.LatticeModelManifold`,
+  `Unused.Topology.MappingTorus.TranslationDefect`,
+  `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
+  `Lib.Topology.MappingTorus` files, moved out of the mapping-torus translation packet (receipt
+  `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Review fixes 2026-10-26").
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).

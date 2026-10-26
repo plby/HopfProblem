@@ -14355,3 +14355,609 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
 #check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
+/-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
+
+#check @MappingTorus.LatticeModel.Data
+#print axioms MappingTorus.LatticeModel.Data
+#check @MappingTorus.LatticeModel.Data.image
+#print axioms MappingTorus.LatticeModel.Data.image
+#check @MappingTorus.LatticeModel.Data.Coinvariants
+#print axioms MappingTorus.LatticeModel.Data.Coinvariants
+#check @MappingTorus.LatticeModel.Data.Fibre
+#print axioms MappingTorus.LatticeModel.Data.Fibre
+#check @MappingTorus.LatticeModel.Data.fibreMonodromy
+#print axioms MappingTorus.LatticeModel.Data.fibreMonodromy
+#check @MappingTorus.LatticeModel.Data.fibreMonodromy_mk
+#print axioms MappingTorus.LatticeModel.Data.fibreMonodromy_mk
+#check @MappingTorus.LatticeModel.Data.affine
+#print axioms MappingTorus.LatticeModel.Data.affine
+#check @MappingTorus.LatticeModel.Data.affine_apply
+#print axioms MappingTorus.LatticeModel.Data.affine_apply
+#check @MappingTorus.LatticeModel.Data.affine_symm_apply
+#print axioms MappingTorus.LatticeModel.Data.affine_symm_apply
+#check @MappingTorus.LatticeModel.Data.positiveSetoid
+#print axioms MappingTorus.LatticeModel.Data.positiveSetoid
+#check @MappingTorus.LatticeModel.Data.Total
+#print axioms MappingTorus.LatticeModel.Data.Total
+#check @MappingTorus.LatticeModel.Data.point
+#print axioms MappingTorus.LatticeModel.Data.point
+#check @MappingTorus.LatticeModel.Data.mk_positive
+#print axioms MappingTorus.LatticeModel.Data.mk_positive
+#check @MappingTorus.LatticeModel.Data.sectionGroup
+#print axioms MappingTorus.LatticeModel.Data.sectionGroup
+#check @MappingTorus.LatticeModel.Data.Section
+#print axioms MappingTorus.LatticeModel.Data.Section
+#check @MappingTorus.LatticeModel.Data.Isotopic
+#print axioms MappingTorus.LatticeModel.Data.Isotopic
+#check @MappingTorus.LatticeModel.Data.sectionGroup_carrier
+#print axioms MappingTorus.LatticeModel.Data.sectionGroup_carrier
+#check @MappingTorus.LatticeModel.Data.mk
+#print axioms MappingTorus.LatticeModel.Data.mk
+#check @MappingTorus.LatticeModel.Data.lattice
+#print axioms MappingTorus.LatticeModel.Data.lattice
+#check @MappingTorus.LatticeModel.Data.monodromy
+#print axioms MappingTorus.LatticeModel.Data.monodromy
+#check @MappingTorus.LatticeModel.Data.integral
+#print axioms MappingTorus.LatticeModel.Data.integral
+#check @MappingTorus.LatticeModel.Data.integral_apply
+#print axioms MappingTorus.LatticeModel.Data.integral_apply
+
+/-! ## `Lib.Topology.Covering.LatticeLifting` (B02) -/
+
+#check @MappingTorus.LatticeModel.Data.lattice_covering
+#print axioms MappingTorus.LatticeModel.Data.lattice_covering
+#check @MappingTorus.LatticeModel.Data.lattice_smooth
+#print axioms MappingTorus.LatticeModel.Data.lattice_smooth
+#check @MappingTorus.LatticeModel.Data.lattice_disjoint_balls
+#print axioms MappingTorus.LatticeModel.Data.lattice_disjoint_balls
+
+/-! ## `Lib.Topology.Covering.LatticeLifting` (B03) -/
+
+#check @MappingTorus.LatticeModel.Data.fibre_topology
+#print axioms MappingTorus.LatticeModel.Data.fibre_topology
+#check @MappingTorus.LatticeModel.Data.compact_fundamental_domain
+#print axioms MappingTorus.LatticeModel.Data.compact_fundamental_domain
+#check @MappingTorus.LatticeModel.Data.parallelepiped_surjective
+#print axioms MappingTorus.LatticeModel.Data.parallelepiped_surjective
+
+/-! ## `Lib.Topology.MappingTorus.LatticeModelManifold` (B04) -/
+
+#check @MappingTorus.LatticeModel.Data.total_topology
+#print axioms MappingTorus.LatticeModel.Data.total_topology
+#check @MappingTorus.LatticeModel.Data.total_covering
+#print axioms MappingTorus.LatticeModel.Data.total_covering
+#check @MappingTorus.LatticeModel.Data.total_projection_surjective
+#print axioms MappingTorus.LatticeModel.Data.total_projection_surjective
+#check @MappingTorus.LatticeModel.Data.totalChartedSpace
+#print axioms MappingTorus.LatticeModel.Data.totalChartedSpace
+#check @MappingTorus.LatticeModel.Data.total_smooth
+#print axioms MappingTorus.LatticeModel.Data.total_smooth
+#check @MappingTorus.LatticeModel.Data.base
+#print axioms MappingTorus.LatticeModel.Data.base
+#check @MappingTorus.LatticeModel.Data.base_mk
+#print axioms MappingTorus.LatticeModel.Data.base_mk
+#check @MappingTorus.LatticeModel.Data.base_bundle
+#print axioms MappingTorus.LatticeModel.Data.base_bundle
+#check @MappingTorus.LatticeModel.Data.positive_deck_free
+#print axioms MappingTorus.LatticeModel.Data.positive_deck_free
+#check @MappingTorus.LatticeModel.Data.positive_deck_proper
+#print axioms MappingTorus.LatticeModel.Data.positive_deck_proper
+#check @MappingTorus.LatticeModel.Data.total_dimension
+#print axioms MappingTorus.LatticeModel.Data.total_dimension
+
+/-! ## `Lib.Topology.Covering.LatticeLifting` (B05) -/
+
+#check @MappingTorus.LatticeModel.Data.lift_unique
+#print axioms MappingTorus.LatticeModel.Data.lift_unique
+#check @MappingTorus.LatticeModel.Data.lifts_differ
+#print axioms MappingTorus.LatticeModel.Data.lifts_differ
+#check @MappingTorus.LatticeModel.Data.lift_smooth
+#print axioms MappingTorus.LatticeModel.Data.lift_smooth
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B06) -/
+
+#check @MappingTorus.LatticeModel.Data.translation
+#print axioms MappingTorus.LatticeModel.Data.translation
+#check @MappingTorus.LatticeModel.Data.translation_mk
+#print axioms MappingTorus.LatticeModel.Data.translation_mk
+#check @MappingTorus.LatticeModel.Data.translation_laws
+#print axioms MappingTorus.LatticeModel.Data.translation_laws
+#check @MappingTorus.LatticeModel.Data.translation_descent_iff
+#print axioms MappingTorus.LatticeModel.Data.translation_descent_iff
+#check @MappingTorus.LatticeModel.Data.translation_joint
+#print axioms MappingTorus.LatticeModel.Data.translation_joint
+#check @MappingTorus.LatticeModel.Data.translation_smooth
+#print axioms MappingTorus.LatticeModel.Data.translation_smooth
+#check @MappingTorus.LatticeModel.Data.translation_unique
+#print axioms MappingTorus.LatticeModel.Data.translation_unique
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B07) -/
+
+#check @MappingTorus.LatticeModel.Data.defect_constant
+#print axioms MappingTorus.LatticeModel.Data.defect_constant
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B08) -/
+
+#check @MappingTorus.LatticeModel.Data.defect
+#print axioms MappingTorus.LatticeModel.Data.defect
+#check @MappingTorus.LatticeModel.Data.defect_lift
+#print axioms MappingTorus.LatticeModel.Data.defect_lift
+#check @MappingTorus.LatticeModel.Data.lift_change
+#print axioms MappingTorus.LatticeModel.Data.lift_change
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B09) -/
+
+#check @MappingTorus.LatticeModel.Data.defectHom
+#print axioms MappingTorus.LatticeModel.Data.defectHom
+#check @MappingTorus.LatticeModel.Data.defectHom_apply
+#print axioms MappingTorus.LatticeModel.Data.defectHom_apply
+#check @MappingTorus.LatticeModel.Data.defect_zero_iff
+#print axioms MappingTorus.LatticeModel.Data.defect_zero_iff
+#check @MappingTorus.LatticeModel.Data.defect_zero_smooth_iff
+#print axioms MappingTorus.LatticeModel.Data.defect_zero_smooth_iff
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B10) -/
+
+#check @MappingTorus.LatticeModel.Data.smooth_recurrence
+#print axioms MappingTorus.LatticeModel.Data.smooth_recurrence
+#check @MappingTorus.LatticeModel.Data.defect_surjective_smooth
+#print axioms MappingTorus.LatticeModel.Data.defect_surjective_smooth
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B11) -/
+
+#check @MappingTorus.LatticeModel.Data.defect_isotopy
+#print axioms MappingTorus.LatticeModel.Data.defect_isotopy
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B12) -/
+
+#check @MappingTorus.LatticeModel.Data.SmoothIsotopic
+#print axioms MappingTorus.LatticeModel.Data.SmoothIsotopic
+#check @MappingTorus.LatticeModel.Data.isotopic_iff
+#print axioms MappingTorus.LatticeModel.Data.isotopic_iff
+#check @MappingTorus.LatticeModel.Data.smoothIsotopic_iff
+#print axioms MappingTorus.LatticeModel.Data.smoothIsotopic_iff
+#check @MappingTorus.LatticeModel.Data.isotopyClassEquiv
+#print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv
+#check @MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
+#print axioms MappingTorus.LatticeModel.Data.isotopyClassEquiv_mk
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B13) -/
+
+#check @MappingTorus.LatticeModel.Data.interval_joint_lift
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_lift
+#check @MappingTorus.LatticeModel.Data.familySection
+#print axioms MappingTorus.LatticeModel.Data.familySection
+#check @MappingTorus.LatticeModel.Data.familySection_apply
+#print axioms MappingTorus.LatticeModel.Data.familySection_apply
+#check @MappingTorus.LatticeModel.Data.interval_joint_zero
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_zero
+#check @MappingTorus.LatticeModel.Data.interval_joint_isotopy
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_isotopy
+#check @MappingTorus.LatticeModel.Data.interval_smooth_lift
+#print axioms MappingTorus.LatticeModel.Data.interval_smooth_lift
+#check @MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
+#print axioms MappingTorus.LatticeModel.Data.interval_joint_smooth_isotopy
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B14) -/
+
+#check @MappingTorus.LatticeModel.Data.character
+#print axioms MappingTorus.LatticeModel.Data.character
+#check @MappingTorus.LatticeModel.Data.character_mk
+#print axioms MappingTorus.LatticeModel.Data.character_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner
+#check @MappingTorus.LatticeModel.Data.Intertwiner.fibreMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.fibreMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.coinvariantMap_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.sectionMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.sectionMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.sectionMap_apply
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.sectionMap_apply
+#check @MappingTorus.LatticeModel.Data.Intertwiner.defect_natural
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.defect_natural
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_translation
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_translation
+#check @MappingTorus.LatticeModel.Data.identity_character_not_injective
+#print axioms MappingTorus.LatticeModel.Data.identity_character_not_injective
+#check @MappingTorus.LatticeModel.Data.neg_identity_coinvariants
+#print axioms MappingTorus.LatticeModel.Data.neg_identity_coinvariants
+#check @MappingTorus.LatticeModel.Data.neg_identity_coinvariants_mk
+#print axioms MappingTorus.LatticeModel.Data.neg_identity_coinvariants_mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.mk
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.mk
+#check @MappingTorus.LatticeModel.Data.Intertwiner.realMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.realMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.latticeMap
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.latticeMap
+#check @MappingTorus.LatticeModel.Data.Intertwiner.latticeMap_apply
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.latticeMap_apply
+#check @MappingTorus.LatticeModel.Data.Intertwiner.commute
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.commute
+
+/-! ## `Lib.Topology.MappingTorus.TranslationDefect` (B15) -/
+
+#check @MappingTorus.LatticeModel.Data.relative_defect_laws
+#print axioms MappingTorus.LatticeModel.Data.relative_defect_laws
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B16) -/
+
+#check @MappingTorus.LatticeModel.Data.polynomial
+#print axioms MappingTorus.LatticeModel.Data.polynomial
+#check @MappingTorus.LatticeModel.Data.polynomial_recurrence
+#print axioms MappingTorus.LatticeModel.Data.polynomial_recurrence
+#check @MappingTorus.LatticeModel.Data.polynomial_smooth
+#print axioms MappingTorus.LatticeModel.Data.polynomial_smooth
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B17) -/
+
+#check @MappingTorus.LatticeModel.Data.polynomial_integer
+#print axioms MappingTorus.LatticeModel.Data.polynomial_integer
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B18) -/
+
+#check @MappingTorus.LatticeModel.Data.polynomial_section
+#print axioms MappingTorus.LatticeModel.Data.polynomial_section
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B19) -/
+
+#check @MappingTorus.LatticeModel.Data.untwist
+#print axioms MappingTorus.LatticeModel.Data.untwist
+#check @MappingTorus.LatticeModel.Data.untwist_mk
+#print axioms MappingTorus.LatticeModel.Data.untwist_mk
+#check @MappingTorus.LatticeModel.Data.untwist_conjugacy
+#print axioms MappingTorus.LatticeModel.Data.untwist_conjugacy
+#check @MappingTorus.LatticeModel.Data.polynomial_untwist
+#print axioms MappingTorus.LatticeModel.Data.polynomial_untwist
+#check @MappingTorus.LatticeModel.Data.polynomial_natural
+#print axioms MappingTorus.LatticeModel.Data.polynomial_natural
+#check @MappingTorus.LatticeModel.Data.untwist_symm_mk
+#print axioms MappingTorus.LatticeModel.Data.untwist_symm_mk
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B20) -/
+
+#check @MappingTorus.LatticeModel.Data.constant_conjugacy
+#print axioms MappingTorus.LatticeModel.Data.constant_conjugacy
+#check @MappingTorus.LatticeModel.Data.constant_conjugacy_exists
+#print axioms MappingTorus.LatticeModel.Data.constant_conjugacy_exists
+
+/-! ## `Lib.Topology.MappingTorus.AffineUntwisting` (B21) -/
+
+#check @MappingTorus.LatticeModel.Data.smooth_untwist
+#print axioms MappingTorus.LatticeModel.Data.smooth_untwist
+
+/-! ## `Lib.Topology.MappingTorus.TranslationCollar` (B22) -/
+
+#check @MappingTorus.LatticeModel.Data.cutoff
+#print axioms MappingTorus.LatticeModel.Data.cutoff
+#check @MappingTorus.LatticeModel.Data.cutoff_mk
+#print axioms MappingTorus.LatticeModel.Data.cutoff_mk
+#check @MappingTorus.LatticeModel.Data.cutoff_joint
+#print axioms MappingTorus.LatticeModel.Data.cutoff_joint
+#check @MappingTorus.LatticeModel.Data.collar_converse
+#print axioms MappingTorus.LatticeModel.Data.collar_converse
+#check @MappingTorus.LatticeModel.Data.cutoff_smooth
+#print axioms MappingTorus.LatticeModel.Data.cutoff_smooth
+#check @MappingTorus.LatticeModel.Data.cutoff_boundary
+#print axioms MappingTorus.LatticeModel.Data.cutoff_boundary
+
+/-! ## `Lib.Topology.Collar.Extension`, `Lib.Geometry.Manifold.Collar.Extension` (B23) -/
+
+#check @Collar.Isotopy
+#print axioms Collar.Isotopy
+#check @Collar.boundary_extension
+#print axioms Collar.boundary_extension
+#check @Collar.smooth_extension
+#print axioms Collar.smooth_extension
+#check @Collar.Isotopy.mk
+#print axioms Collar.Isotopy.mk
+#check @Collar.Isotopy.maps
+#print axioms Collar.Isotopy.maps
+#check @Collar.Isotopy.eval
+#print axioms Collar.Isotopy.eval
+#check @Collar.Isotopy.invEval
+#print axioms Collar.Isotopy.invEval
+#check @Collar.Isotopy.initial
+#print axioms Collar.Isotopy.initial
+
+/-! ## `Lib.Topology.Collar.Extension`, `Lib.Topology.MappingTorus.TranslationCollar` (B24) -/
+
+#check @Collar.open_end_extension
+#print axioms Collar.open_end_extension
+#check @MappingTorus.LatticeModel.Data.joint_end_correction
+#print axioms MappingTorus.LatticeModel.Data.joint_end_correction
+#check @MappingTorus.LatticeModel.Data.smooth_joint_end_correction
+#print axioms MappingTorus.LatticeModel.Data.smooth_joint_end_correction
+
+/-! ## `Lib.Topology.Collar.Extension` (B25) -/
+
+#check @Collar.end_family_extension
+#print axioms Collar.end_family_extension
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B26) -/
+
+#check @Glue.compatibleHomeomorph
+#print axioms Glue.compatibleHomeomorph
+#check @Glue.compatibleHomeomorph_inl
+#print axioms Glue.compatibleHomeomorph_inl
+#check @Glue.compatibleHomeomorph_inr
+#print axioms Glue.compatibleHomeomorph_inr
+#check @Glue.smooth_of_piecewise
+#print axioms Glue.smooth_of_piecewise
+#check @Glue.SmoothCharts
+#print axioms Glue.SmoothCharts
+#check @Glue.emptyGlueHomeomorph
+#print axioms Glue.emptyGlueHomeomorph
+#check @Glue.emptyGlueHomeomorph_apply
+#print axioms Glue.emptyGlueHomeomorph_apply
+#check @Glue.gluingCharts
+#print axioms Glue.gluingCharts
+#check @Glue.smoothCharts
+#print axioms Glue.smoothCharts
+#check @Glue.smoothCharts_charts
+#print axioms Glue.smoothCharts_charts
+#check @Glue.compatible_smooth
+#print axioms Glue.compatible_smooth
+#check @Glue.SmoothCharts.mk
+#print axioms Glue.SmoothCharts.mk
+#check @Glue.SmoothCharts.charts
+#print axioms Glue.SmoothCharts.charts
+#check @Glue.SmoothCharts.left
+#print axioms Glue.SmoothCharts.left
+#check @Glue.SmoothCharts.right
+#print axioms Glue.SmoothCharts.right
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding` (B27) -/
+
+#check @Glue.inner_agreement
+#print axioms Glue.inner_agreement
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B28) -/
+
+#check @Glue.shrinkHomeomorph
+#print axioms Glue.shrinkHomeomorph
+#check @Glue.shrinkHomeomorph_inl
+#print axioms Glue.shrinkHomeomorph_inl
+#check @Glue.shrinkHomeomorph_inr
+#print axioms Glue.shrinkHomeomorph_inr
+#check @Glue.shrink_smooth
+#print axioms Glue.shrink_smooth
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B29) -/
+
+#check @Glue.compareShrunk
+#print axioms Glue.compareShrunk
+#check @Glue.compareShrunk_inl
+#print axioms Glue.compareShrunk_inl
+#check @Glue.compareShrunk_inr
+#print axioms Glue.compareShrunk_inr
+#check @Glue.compareShrunk_smooth
+#print axioms Glue.compareShrunk_smooth
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B30) -/
+
+#check @EquivariantAffine.finite_fixed
+#print axioms EquivariantAffine.finite_fixed
+#check @EquivariantAffine.affine_weighted_sum
+#print axioms EquivariantAffine.affine_weighted_sum
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B31) -/
+
+#check @EquivariantAffine.PreciseSlices
+#print axioms EquivariantAffine.PreciseSlices
+#check @EquivariantAffine.saturation
+#print axioms EquivariantAffine.saturation
+#check @EquivariantAffine.local_section
+#print axioms EquivariantAffine.local_section
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B32) -/
+
+#check @EquivariantAffine.continuous_section
+#print axioms EquivariantAffine.continuous_section
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B34) -/
+
+#check @EquivariantAffine.proper_slices
+#print axioms EquivariantAffine.proper_slices
+
+/-! ## `Lib.Geometry.Manifold.Equivariant.AffineSections`, `Lib.Topology.Equivariant.AffineSections` (B35) -/
+
+#check @EquivariantAffine.invariant_partition
+#print axioms EquivariantAffine.invariant_partition
+#check @EquivariantAffine.finite_quotient_compact_preimage
+#print axioms EquivariantAffine.finite_quotient_compact_preimage
+
+/-! ## `Lib.Geometry.Manifold.Equivariant.AffineSections` (B36) -/
+
+#check @EquivariantAffine.smooth_section
+#print axioms EquivariantAffine.smooth_section
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B37) -/
+
+#check @EquivariantTranslation.Data
+#print axioms EquivariantTranslation.Data
+#check @EquivariantTranslation.Data.Fibre
+#print axioms EquivariantTranslation.Data.Fibre
+#check @EquivariantTranslation.Data.fibreAction
+#print axioms EquivariantTranslation.Data.fibreAction
+#check @EquivariantTranslation.Data.fibreAction_mk
+#print axioms EquivariantTranslation.Data.fibreAction_mk
+#check @EquivariantTranslation.Data.cocycles
+#print axioms EquivariantTranslation.Data.cocycles
+#check @EquivariantTranslation.Data.coboundary
+#print axioms EquivariantTranslation.Data.coboundary
+#check @EquivariantTranslation.Data.coboundary_apply
+#print axioms EquivariantTranslation.Data.coboundary_apply
+#check @EquivariantTranslation.Data.H1
+#print axioms EquivariantTranslation.Data.H1
+#check @EquivariantTranslation.Data.sections
+#print axioms EquivariantTranslation.Data.sections
+#check @EquivariantTranslation.Data.lift_cocycle
+#print axioms EquivariantTranslation.Data.lift_cocycle
+#check @EquivariantTranslation.Data.defectHom
+#print axioms EquivariantTranslation.Data.defectHom
+#check @EquivariantTranslation.Data.defectHom_lift
+#print axioms EquivariantTranslation.Data.defectHom_lift
+#check @EquivariantTranslation.Data.Homotopic
+#print axioms EquivariantTranslation.Data.Homotopic
+#check @EquivariantTranslation.Data.homotopy_invariance
+#print axioms EquivariantTranslation.Data.homotopy_invariance
+#check @EquivariantTranslation.Data.lift_change
+#print axioms EquivariantTranslation.Data.lift_change
+#check @EquivariantTranslation.Data.cocycles_carrier
+#print axioms EquivariantTranslation.Data.cocycles_carrier
+#check @EquivariantTranslation.Data.sections_carrier
+#print axioms EquivariantTranslation.Data.sections_carrier
+#check @EquivariantTranslation.Data.mk
+#print axioms EquivariantTranslation.Data.mk
+#check @EquivariantTranslation.Data.lattice
+#print axioms EquivariantTranslation.Data.lattice
+#check @EquivariantTranslation.Data.realAction
+#print axioms EquivariantTranslation.Data.realAction
+#check @EquivariantTranslation.Data.integralAction
+#print axioms EquivariantTranslation.Data.integralAction
+#check @EquivariantTranslation.Data.integral_apply
+#print axioms EquivariantTranslation.Data.integral_apply
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B38) -/
+
+#check @EquivariantTranslation.Data.realize
+#print axioms EquivariantTranslation.Data.realize
+#check @EquivariantTranslation.Data.homotopic_iff
+#print axioms EquivariantTranslation.Data.homotopic_iff
+#check @EquivariantTranslation.Data.classification
+#print axioms EquivariantTranslation.Data.classification
+#check @EquivariantTranslation.Data.classification_mk
+#print axioms EquivariantTranslation.Data.classification_mk
+#check @EquivariantTranslation.Data.SmoothHomotopic
+#print axioms EquivariantTranslation.Data.SmoothHomotopic
+#check @EquivariantTranslation.Data.smooth_homotopic_iff
+#print axioms EquivariantTranslation.Data.smooth_homotopic_iff
+#check @EquivariantTranslation.Data.realize_smooth
+#print axioms EquivariantTranslation.Data.realize_smooth
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B39) -/
+
+#check @EquivariantTranslation.Data.peripheralData
+#print axioms EquivariantTranslation.Data.peripheralData
+#check @EquivariantTranslation.Data.restriction
+#print axioms EquivariantTranslation.Data.restriction
+#check @EquivariantTranslation.Data.restriction_apply
+#print axioms EquivariantTranslation.Data.restriction_apply
+#check @EquivariantTranslation.Data.restriction_defect
+#print axioms EquivariantTranslation.Data.restriction_defect
+#check @EquivariantTranslation.Data.restriction_homotopy
+#print axioms EquivariantTranslation.Data.restriction_homotopy
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B40) -/
+
+#check @EquivariantTranslation.Data.restriction_smooth
+#print axioms EquivariantTranslation.Data.restriction_smooth
+#check @EquivariantTranslation.Data.restriction_smooth_homotopy
+#print axioms EquivariantTranslation.Data.restriction_smooth_homotopy
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B41) -/
+
+#check @EquivariantTranslation.Data.finite_order_norm
+#print axioms EquivariantTranslation.Data.finite_order_norm
+
+/-! ## `Lib.Topology.Equivariant.TranslationCocycles` (B42) -/
+
+#check @EquivariantTranslation.quotientTranslation
+#print axioms EquivariantTranslation.quotientTranslation
+#check @EquivariantTranslation.quotientTranslation_mk
+#print axioms EquivariantTranslation.quotientTranslation_mk
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B43) -/
+
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph_mk
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_mk
+#check @MappingTorus.LatticeModel.Data.conventionHomeomorph_base
+#print axioms MappingTorus.LatticeModel.Data.conventionHomeomorph_base
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B44) -/
+
+#check @MappingTorus.LatticeModel.Data.translationCocycle
+#print axioms MappingTorus.LatticeModel.Data.translationCocycle
+#check @MappingTorus.LatticeModel.Data.translationCocycle_shift
+#print axioms MappingTorus.LatticeModel.Data.translationCocycle_shift
+#check @MappingTorus.LatticeModel.Data.linearConvention
+#print axioms MappingTorus.LatticeModel.Data.linearConvention
+#check @MappingTorus.LatticeModel.Data.linearConvention_mk
+#print axioms MappingTorus.LatticeModel.Data.linearConvention_mk
+#check @MappingTorus.LatticeModel.Data.translation_transport
+#print axioms MappingTorus.LatticeModel.Data.translation_transport
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B45) -/
+
+#check @MappingTorus.LatticeModel.Data.windingData
+#print axioms MappingTorus.LatticeModel.Data.windingData
+#check @MappingTorus.LatticeModel.Data.windingData_polynomial
+#print axioms MappingTorus.LatticeModel.Data.windingData_polynomial
+#check @MappingTorus.LatticeModel.Data.windingData_monodromy
+#print axioms MappingTorus.LatticeModel.Data.windingData_monodromy
+#check @MappingTorus.LatticeModel.Data.windingBridge
+#print axioms MappingTorus.LatticeModel.Data.windingBridge
+#check @MappingTorus.LatticeModel.Data.windingBridge_mk
+#print axioms MappingTorus.LatticeModel.Data.windingBridge_mk
+#check @MappingTorus.LatticeModel.Data.windingBridge_shear
+#print axioms MappingTorus.LatticeModel.Data.windingBridge_shear
+#check @MappingTorus.LatticeModel.Data.windingData_lattice
+#print axioms MappingTorus.LatticeModel.Data.windingData_lattice
+#check @MappingTorus.LatticeModel.Data.windingData_nilpotent
+#print axioms MappingTorus.LatticeModel.Data.windingData_nilpotent
+#check @MappingTorus.LatticeModel.Data.windingData_vector
+#print axioms MappingTorus.LatticeModel.Data.windingData_vector
+
+/-! ## `Lib.Topology.MappingTorus.Convention` (B46) -/
+
+#check @MappingTorus.LatticeModel.Data.inverseData
+#print axioms MappingTorus.LatticeModel.Data.inverseData
+#check @MappingTorus.LatticeModel.Data.inverseData_lattice
+#print axioms MappingTorus.LatticeModel.Data.inverseData_lattice
+#check @MappingTorus.LatticeModel.Data.inverseData_monodromy
+#print axioms MappingTorus.LatticeModel.Data.inverseData_monodromy
+#check @MappingTorus.LatticeModel.Data.inverseData_integral
+#print axioms MappingTorus.LatticeModel.Data.inverseData_integral
+#check @MappingTorus.LatticeModel.Data.inverse_image
+#print axioms MappingTorus.LatticeModel.Data.inverse_image
+#check @MappingTorus.LatticeModel.Data.inverseCoinvariants
+#print axioms MappingTorus.LatticeModel.Data.inverseCoinvariants
+#check @MappingTorus.LatticeModel.Data.inverseCoinvariants_mk
+#print axioms MappingTorus.LatticeModel.Data.inverseCoinvariants_mk
+#check @MappingTorus.LatticeModel.Data.reverseSection
+#print axioms MappingTorus.LatticeModel.Data.reverseSection
+#check @MappingTorus.LatticeModel.Data.reverseSection_apply
+#print axioms MappingTorus.LatticeModel.Data.reverseSection_apply
+#check @MappingTorus.LatticeModel.Data.reverse_defect
+#print axioms MappingTorus.LatticeModel.Data.reverse_defect
+#check @MappingTorus.LatticeModel.Data.reverse_lift_defect
+#print axioms MappingTorus.LatticeModel.Data.reverse_lift_defect
+
+/-! ## `Lib.Topology.Gluing.OpenEmbedding` (B47) -/
+
+#check @Glue.reparamHomeomorph
+#print axioms Glue.reparamHomeomorph
+#check @Glue.reparam_forward
+#print axioms Glue.reparam_forward
+#check @Glue.reparamHomeomorph_inl
+#print axioms Glue.reparamHomeomorph_inl
+#check @Glue.reparamHomeomorph_inr
+#print axioms Glue.reparamHomeomorph_inr
+
+/-! ## `Lib.Topology.Equivariant.AffineSections` (B33) -/
+
+#check @EquivariantAffine.interpolate
+#print axioms EquivariantAffine.interpolate
+#check @EquivariantAffine.smooth_interpolation
+#print axioms EquivariantAffine.smooth_interpolation

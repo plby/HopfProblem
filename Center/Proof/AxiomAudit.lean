@@ -132,6 +132,7 @@ import Center.Native.Algebra.SquareZeroQuotient
 import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
+import Center.Native.Algebra.MappingTorusTranslations
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2344,3 +2345,94 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.scalarLift_finite_marking
 #check @Center.Native.Complex.scalarLift_cusp
 #print axioms Center.Native.Complex.scalarLift_cusp
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B48) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.integerLattice
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integerLattice
+#check @Center.Native.Algebra.MappingTorusTranslations.mem_integerLattice
+#print axioms Center.Native.Algebra.MappingTorusTranslations.mem_integerLattice
+#check @Center.Native.Algebra.MappingTorusTranslations.realMonodromy
+#print axioms Center.Native.Algebra.MappingTorusTranslations.realMonodromy
+#check @Center.Native.Algebra.MappingTorusTranslations.realMonodromy_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.realMonodromy_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.integralMonodromy
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integralMonodromy
+#check @Center.Native.Algebra.MappingTorusTranslations.integralMonodromy_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integralMonodromy_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeData
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeData
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeDiscrete
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeDiscrete
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeFull
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeFull
+#check @Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.image_coordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.image_coordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B49) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#check @Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B50) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#check @Center.Native.Algebra.MappingTorusTranslations.native_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B51) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.native_untwisting_polynomial
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_untwisting_polynomial
+#check @Center.Native.Algebra.MappingTorusTranslations.native_affineParam
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_affineParam
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B52) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B53) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.attachment
+#check @Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#print axioms Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#check @Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension

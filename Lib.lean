@@ -896,6 +896,17 @@ import Lib.Geometry.Complex.Toric.UnitAction
 import Lib.Geometry.Complex.PeriodPlane.MarkedCusp
 import Lib.Geometry.Complex.Cusp.RealGauge
 import Lib.Analysis.Complex.StripCompactification
+import Lib.Topology.MappingTorus.LatticeModel
+import Lib.Topology.Covering.LatticeLifting
+import Lib.Topology.MappingTorus.LatticeModelManifold
+import Lib.Topology.MappingTorus.AffineUntwisting
+import Lib.Topology.MappingTorus.TranslationCollar
+import Lib.Topology.Collar.Extension
+import Lib.Geometry.Manifold.Collar.Extension
+import Lib.Topology.Equivariant.AffineSections
+import Lib.Geometry.Manifold.Equivariant.AffineSections
+import Lib.Topology.Equivariant.TranslationCocycles
+import Lib.Topology.MappingTorus.Convention
 
 /-!
 # Reusable V10 Section 6 library

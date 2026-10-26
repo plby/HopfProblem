@@ -1,0 +1,94 @@
+# K3 Stage 6 — progress (mapping-torus translations)
+
+Resume from this file and the branch alone. Brief: `/home/goblin/seats/stage6-algebra-K3/SEAT.md`.
+Ledger (frozen): `/home/goblin/s6-notes/S6-W1-W4/LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER.md`
+(SHA-256 `8dff6d74…cae3d17a`, verified; amended for N33 only and re-frozen at `52e52ef0…cc45f138`, verified 2026-10-26). Base `f396d684`. Receipt: `ALGEBRA-K3-STAGE6.md` here.
+
+Workflow per boundary: write the recorded declarations, `lake.sh build <module>`, probe all outputs
+of the boundary (`#check` + `#print axioms` from an importing file), register the module in
+`Lib.lean` / `Center.lean` and its outputs in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`,
+append the receipt entry, commit (one boundary per commit).
+
+## Done
+
+- B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
+  section group, isotopy.
+- B02 (N02) `Lib/Topology/Covering/LatticeLifting.lean` — lattice covering, smooth torus, disjoint balls.
+- B03 (N03) same file — Hausdorff, second countable, compact torus; parallelepiped representatives.
+- B04 (N04) `Lib/Topology/MappingTorus/LatticeModelManifold.lean` — covering projection, charts, smooth structure, base circle and bundle charts, topology, deck freeness/properness, dimension.
+- B05 (N05) same file — unique continuous lifts, lifts differ by a lattice vector, smooth lifts.
+- B06 (N06) `Lib/Topology/MappingTorus/TranslationDefect.lean` (appended after the existing ComplexGeometry part) — translation by a section, laws, descent criterion, joint continuity and smoothness, uniqueness.
+- B07 (N07) same file — the defect of a lift is a constant lattice vector.
+- B08 (N08) same file — the full defect class, computed by any lift; change of lift.
+- B09 (N09) same file — additivity of the defect, exact-covariance criterion (continuous and smooth).
+- B10 (N10) same file — smooth affine recurrence for arbitrary M; every integral class has a smooth representative.
+- B11 (N11) same file — isotopy invariance of the defect.
+- B12 (N12) same file — isotopy classes ≅ Λ/(I−M)Λ, continuous and smooth.
+- B13 (N13) same file — joint lifts, classes and (smooth) isotopies of families over an interval of radii.
+- B14 (N14) same file — characters, intertwiners and naturality of the defect, affine conjugacy, the two scope examples.
+- B15 (N15) same file — relative defect laws.
+- B16 (N16) `Lib/Topology/MappingTorus/AffineUntwisting.lean` — the square-zero polynomial and its recurrence.
+- B17 (N17) same file — integer powers M^j = 1 + j(M−1) and binomial defects.
+- B18 (N18) same file — polynomial translation sections and multiples.
+- B19 (N19) same file — untwisting A_{M,c} → A_{M,0}, conjugacy of translations, polynomial untwisting, naturality.
+- B20 (N20) same file — constant conjugacy criterion.
+- B21 (N21) same file — smooth untwisting for arbitrary M.
+- B22 (N22) `Lib/Topology/MappingTorus/TranslationCollar.lean` — cutoff isotopy on a product collar, joint continuity and smoothness, converse.
+- B23 (N23) `Lib/Topology/Collar/Extension.lean`, `Lib/Geometry/Manifold/Collar/Extension.lean` — isotopies, extension by the identity (continuous and smooth), boundary collars.
+- B24 (N24) `Collar.open_end_extension`; `joint_end_correction`, `smooth_joint_end_correction` in TranslationCollar — open ends.
+- B25 (N25) `Lib/Topology/Collar/Extension.lean` — extension of an end family from one isotopy.
+- B26 (N26) gluing files — compatible homeomorphisms of gluings, empty gluings, gluing charts with smooth inclusions, smooth compatible maps.
+- B27 (N27) — inner agreement on an open subcap.
+- B28 (N28) gluing files — shrinking to an open subcap, continuous and smooth.
+- B29 (N29) gluing files — comparison of the original gluings from agreement on a subcap, continuous and smooth.
+- B30 (N30) `Lib/Topology/Equivariant/AffineSections.lean` — finite affine averages.
+- B31 (N31) same file — precise slices, saturations, local sections.
+- B32 (N32) same file — continuous global equivariant section.
+- B33 (N33) same file — affine interpolation, equivariance for real t, joint continuity and smoothness (`00ce7fa4`, against the amended ledger).
+- B34 (N34) same file — precise relatively compact slices for proper actions.
+- B35 (N35) `Lib/Geometry/Manifold/Equivariant/AffineSections.lean` (invariant partition) + topological file (finite quotient preimages).
+- B36 (N36) manifold file — smooth equivariant affine section (proof does not use N33).
+- B37 (N37) `Lib/Topology/Equivariant/TranslationCocycles.lean` — lattice data with group action, cocycles, H¹, the class of an equivariant map, homotopy invariance.
+- B38 (N38) same file — realization, classification, smooth homotopy and smooth realization (proof does not use N33).
+- B39 (N39) same file — continuous peripheral restriction.
+- B40 (N40) same file — smooth peripheral restriction.
+- B41 (N41) same file — finite-order cocycle norm.
+- B42 (N42) same file — translations on affine torus quotients.
+- B43 (N43) `Lib/Topology/MappingTorus/Convention.lean` — inverse-monodromy convention.
+- B44 (N44) same file — translation cocycles, linear convention, transport of translations.
+- B45 (N45) same file — square-zero winding datum, bridge, shears.
+- B46 (N46) same file — inverse datum, coinvariants of M⁻¹, base reversal.
+- B47 (N47) — reparametrizing a gluing span.
+- B48 (N48, CHARGED) `Center/Native/Algebra/MappingTorusTranslations.lean` — native lattice datum, coordinates, coinvariants ℤ².
+- B49 (N49) — torus coordinates, A_{M₀,c₀} ≅ MT(g₀), the shear section, its polynomial form, agreement with cuspShearHomeo, full class (ℓ, 0).
+- B50 (N50) — native translations, continuous and smooth classification, pushed-forward charts, chart compatibility, smoothness of native translations.
+- B51 (N51) — the toric cap isotopy is −polynomial(c₀); affineParam as untwisted param.
+- B52 (N52) — forward attachment along φ₀ ∘ s_ℓ and its class +(ℓ, 0).
+- B53 (N53) — translation attachments, their gluings, the conditional continuous and smooth gluing comparisons.
+
+## Next
+
+- Nothing left: B01–B53 all committed. Final checks re-run after B33 and recorded in the receipt.
+
+## Blocked / returns
+
+- None open (the N33 return was resolved by the 2026-10-26 ledger amendment).
+
+## Review fixes (2026-10-26) — complete
+
+Commits: list `9c849203`, items 1–8 `e0c7308a`, `7b37aa0f`, `3f2f5b73`, `83444151`, `3766e05d`,
+`1a24ba28`, `4f0db712`, `ee6d6e32`; item 9 is the commit adding the receipt section
+"Review fixes 2026-10-26" (moves, deletions, helper table, "For the ledger", "For the owner", checks).
+
+Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item.
+
+1. Finding 3 — six dead public helpers → `Unused/` verbatim — done
+2. Finding 5 — drop the dead imports `AffineQuotient` / `SquareZeroWinding` — done
+3. Finding 8 — `Glue.emptyGlueHomeomorph` vs `ComplexManifold.emptyGlueHomeomorph` — done
+4. Finding 2 — `compareAlong` / `capMap*` / `contMDiff_capMap` / `pushed_homeomorph_smooth` → FREE `Glue` — done
+5. Finding 6 — unrecorded public declarations: unconsumed → `private`, consumed → receipt helper table — done (code; helper table in the receipt with item 9)
+6. Finding 7 — generalise `Lib/Topology/Covering/Quotient.lean` ℂ→𝕜, delete the ℝ re-proofs — done (LatticeLifting re-proofs deleted; LatticeModelManifold `quotientCovering_smooth` kept, not a drop-in — see receipt)
+7. Finding 11 code parts — `torusCongr` namespace; receipt notes — done (code; receipt notes with item 9)
+8. Finding 10 — receipt axiom-line arithmetic — done
+9. Receipt "Review fixes 2026-10-26" section — done
