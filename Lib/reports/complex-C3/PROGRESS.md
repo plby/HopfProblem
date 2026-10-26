@@ -72,7 +72,7 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
 
 - C3-N17 metadata reconciliation: `957e95bb`, `Marked scalar lifts over the compactified triangles`. Source unchanged; focused build 9066 jobs; exact theorem consumer and eight axiom probes exit 0.
 
-- C3-N11: this boundary commit, `Holomorphic affine line torsors on the Riemann sphere`. All 48 retained outputs; focused build 8733 jobs; importing consumer exit 0; 21 headers, 16 literal types and six representation equations checked; all axiom sets permitted.
+- C3-N11: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`. All 48 retained outputs; focused build 8733 jobs; importing consumer exit 0; 21 headers, 16 literal types and six representation equations checked; all axiom sets permitted.
 
 ## In progress
 
@@ -80,7 +80,11 @@ Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD m
 30 boundaries complete. N50 and N51 have their exact frozen interfaces.
 All five amended landed-boundary reconciliations are complete.
 Restricted N11 is complete, including sphere torsor existence and exact polynomial freedom.
-N18 is next; its record and source P023–P024 have been read.
+N18 is in progress. Its record and source P023–P024 have been read.
+`N18-PREFIX.md` preserves four exact definitions and 27 checked private declarations
+for the affine action, holomorphic coefficients, cocycle laws, and cusp invariance.
+The local-frame construction, line/torsor records and section equivalences remain.
+All 31 prefix axiom sets are permitted. No production N18 module exists yet.
 
 ## Next
 

@@ -6474,7 +6474,7 @@ No return and no new registered hypothesis.
 
 ## C3-N17 — Scalar-lift metadata reconciliation, 2026-10-26
 
-Commit: this boundary commit, `Marked scalar lifts over the compactified triangles`.
+Commit: `957e95bb`, `Marked scalar lifts over the compactified triangles`.
 No source or public type changes: the amendment removes only the retired N08 dependency
 from its ledger inventory. The actual scalar-lift source never consumed that declaration.
 All eight outputs are rechecked against the reconciled native/modular compactifications
@@ -6600,7 +6600,7 @@ RiemannSphere.infinityParametrization : ℂ → RiemannSphere
 
 ### C3-N11 — Holomorphic affine line torsors on the Riemann sphere
 
-Commit: this boundary commit, `Holomorphic affine line torsors on the Riemann sphere`.
+Commit: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`.
 Model: GPT-6 (Codex), effort xhigh.
 
 Implemented all 48 retained frozen outputs in `Lib/Analysis/Complex/Cousin.lean`.
@@ -6642,3 +6642,165 @@ git diff --check: exit 0
 
 No return, no new registered hypothesis. The historical N11 scope return is resolved
 by the restricted frozen amendment. Next boundary: C3-N18.
+
+
+### Actual supplier signatures — N18 preparation
+
+The quoted C1/C2 inputs and the additional current-HEAD native group inputs used in
+the checked N18 prefix were probed with the guarded wrapper.
+`lake.sh env lean scratch/N18Suppliers.lean`: exit 0. No material mismatch.
+The cyclic suppliers are checked for the remaining local-frame construction.
+
+```text
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ UpperHalfPlane
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Hol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁_pow_three : Eq.{1} (HPow.hPow.{0, 0, 0} Center.Native.a₁ 3) 1
+Center.Native.a₂_pow_four : Eq.{1} (HPow.hPow.{0, 0, 0} Center.Native.a₂ 4) 1
+@Center.Native.Γ.lift.{u_1} : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    (g₁ g₂ : G) →
+      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1 →
+        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1 → MonoidHom.{0, u_1} Center.Native.Γ G
+@Center.Native.Γ.lift_a₁.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] (g₁ g₂ : G)
+  (h₁ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1) (h₂ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1),
+  Eq.{u_1 + 1} ((Center.Native.Γ.lift.{u_1} g₁ g₂ h₁ h₂) Center.Native.a₁) g₁
+@Center.Native.Γ.lift_a₂.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] (g₁ g₂ : G)
+  (h₁ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1) (h₂ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1),
+  Eq.{u_1 + 1} ((Center.Native.Γ.lift.{u_1} g₁ g₂ h₁ h₂) Center.Native.a₂) g₂
+@Center.Native.gamma_induction : ∀ {P : Center.Native.Γ → Prop},
+  P 1 →
+    P Center.Native.a₁ →
+      P Center.Native.a₂ →
+        (∀ (x y : Center.Native.Γ), P x → P y → P (HMul.hMul.{0, 0, 0} x y)) → ∀ (g : Center.Native.Γ), P g
+Center.Native.Complex.scalarLift_spec : Center.Native.Complex.ScalarLiftCondition Center.Native.Complex.scalarLift
+Center.Native.Complex.nativeTriangle : ComplexGeometry.ReflectedTriangle.{0} Center.Native.Γ 3 4
+@ComplexGeometry.ReflectedTriangle.holomorphic.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (self : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (g : G),
+  ComplexGeometry.Hol.{0, 0, 0, 0} (ComplexGeometry.Atlas.charts.{0, 0} ComplexGeometry.upperAtlas)
+    (ComplexGeometry.Atlas.charts.{0, 0} ComplexGeometry.upperAtlas) fun z => HSMul.hSMul.{u_1, 0, 0} g z
+ComplexGeometry.cyclic_line_eigenframe : ∀ (m r : ℕ),
+  LT.lt.{0} 0 m →
+    LT.lt.{0} r m →
+      ∀ (ζ : ℂ),
+        IsPrimitiveRoot.{0} ζ m →
+          ∀ (R : ℝ),
+            LT.lt.{0} 0 R →
+              ∀ (a : ℂ → ℂ),
+                AnalyticOnNhd.{0, 0, 0} ℂ a (Metric.ball.{0} 0 R) →
+                  Eq.{1} (a 0) (HPow.hPow.{0, 0, 0} ζ r) →
+                    (∀ (w : ℂ),
+                        Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                          Eq.{1} (ComplexGeometry.cyclicLineNorm m ζ a w) 1) →
+                      ∃ ρ,
+                        LT.lt.{0} 0 ρ ∧
+                          LE.le.{0} ρ R ∧
+                            ∃ e,
+                              AnalyticOnNhd.{0, 0, 0} ℂ e (Metric.ball.{0} 0 ρ) ∧
+                                Eq.{1} (e 0) 1 ∧
+                                  (∀ (w : ℂ), Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w → Ne.{1} (e w) 0) ∧
+                                    (∀ (w : ℂ),
+                                        Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                          Eq.{1} (HMul.hMul.{0, 0, 0} (a w) (e w))
+                                            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} ζ r)
+                                              (e (HMul.hMul.{0, 0, 0} ζ w)))) ∧
+                                      ∀ (f : ℂ → ℂ),
+                                        AnalyticOnNhd.{0, 0, 0} ℂ f (Metric.ball.{0} 0 ρ) →
+                                          (∀ (w : ℂ),
+                                              Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                Eq.{1} (f (HMul.hMul.{0, 0, 0} ζ w))
+                                                  (HMul.hMul.{0, 0, 0} (a w) (f w))) →
+                                            ∃ F,
+                                              AnalyticOnNhd.{0, 0, 0} ℂ F
+                                                  (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m)) ∧
+                                                (∀ (w : ℂ),
+                                                    Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                      Eq.{1} (f w)
+                                                        (HMul.hMul.{0, 0, 0}
+                                                          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} w r) (e w))
+                                                          (F (HPow.hPow.{0, 0, 0} w m)))) ∧
+                                                  ∀ (H : ℂ → ℂ),
+                                                    AnalyticOnNhd.{0, 0, 0} ℂ H
+                                                        (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m)) →
+                                                      (∀ (w : ℂ),
+                                                          Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                            Eq.{1} (f w)
+                                                              (HMul.hMul.{0, 0, 0}
+                                                                (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} w r) (e w))
+                                                                (H (HPow.hPow.{0, 0, 0} w m)))) →
+                                                        Set.EqOn.{0, 0} H F
+                                                          (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m))
+ComplexGeometry.cyclic_affine_invariant_section : ∀ (m : ℕ),
+  LT.lt.{0} 0 m →
+    ∀ (ζ : ℂ),
+      IsPrimitiveRoot.{0} ζ m →
+        ∀ (R : ℝ),
+          LT.lt.{0} 0 R →
+            ∀ (a b : ℂ → ℂ),
+              AnalyticOnNhd.{0, 0, 0} ℂ a (Metric.ball.{0} 0 R) →
+                AnalyticOnNhd.{0, 0, 0} ℂ b (Metric.ball.{0} 0 R) →
+                  (∀ (p : Prod.{0, 0} ℂ ℂ),
+                      Membership.mem.{0, 0} (Metric.ball.{0} 0 R) p.1 →
+                        Eq.{1} (Nat.iterate.{1} (ComplexGeometry.cyclicAffineMap ζ a b) m p) p) →
+                    ∃ f,
+                      AnalyticOnNhd.{0, 0, 0} ℂ f (Metric.ball.{0} 0 R) ∧
+                        (∀ (w : ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                              Eq.{1} (f (HMul.hMul.{0, 0, 0} ζ w))
+                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (a w) (f w)) (b w))) ∧
+                          ∀ (w : ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                              Eq.{1} (f w)
+                                (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ↑m)
+                                  (∑ j ∈ Finset.range m,
+                                    (Nat.iterate.{1} (ComplexGeometry.cyclicAffineMap ζ a b) j
+                                        (Prod.mk.{0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ζ j)) w)
+                                          0)).2))
+```
+
+
+### C3-N18 — Checked affine-action prefix, boundary unfinished
+
+The branch contains a reproducible prefix in `N18-PREFIX.md`, not a production
+implementation of C3-N18. Its four recorded definitions are byte-identical modulo
+whitespace to the frozen record: `CuspRegular`, `HomogeneousCondition`,
+`FirstAffineCondition`, and `nativeEllipticCoordinate`. Twenty-seven private
+proofs and constructions establish the affine generator cycles, the free-product
+action, its base projection, nonzero holomorphic multiplier, shift, both cocycle
+laws, trivial cusp fibre action, and the homogeneous difference of affine solutions.
+
+```text
+lake.sh env lean scratch/N18Prefix.lean
+exit 0
+lake.sh env lean scratch/N18PrefixAudit.lean
+exit 0
+31 prefix declaration axiom sets permitted: [propext, Classical.choice, Quot.sound]
+4 recorded definition bodies match the frozen record
+```
+
+Unfinished: local equivariant frames and affine solutions at regular points, the two
+elliptic points and the cusp; their descent to the sphere; `nativeCoefficientLine`,
+`nativeFirstTorsor`, their two section equivalences, and all recorded frame equations.
+The prefix file describes exactly where to continue. No mathematical or interface
+obstacle has been established, so no Stage-5 or Stage-1–3 return is asserted.
+No new registered hypothesis. No N18 destination module or audit registration has
+been added. The packet has 30 of 51 completed boundaries; 21 remain in the order
+recorded in `PROGRESS.md`.
