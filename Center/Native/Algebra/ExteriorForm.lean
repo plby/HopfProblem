@@ -158,7 +158,7 @@ theorem native_exterior_comparisons :
     (∀ g x, nativeCohomologyAction g x = (Center.Native.cohomologyRep g : Center.Native.M4).mulVec x) ∧
     (∀ g, exteriorPower.map 2 (nativeCohomologyAction g).toLinearMap nativeBivector = nativeBivector) ∧
     (∀ g, exteriorPower.map 4 (nativeCohomologyAction g).toLinearMap (nativeVolume 0) = nativeVolume 0) ∧
-    (∀ i j, exteriorForm 2 ⟨Pi.basisFun ℤ (Fin 4)⟩ nativeVolume nativeBivector ![Pi.single i 1,Pi.single j 1] = nativeQ0 i j) ∧
+    (∀ i j, exteriorForm 2 nativeVolume nativeBivector ![Pi.single i 1,Pi.single j 1] = nativeQ0 i j) ∧
     nativeQ0 0 3 = 1 ∧ nativeQ0 1 2 = 6 ∧
     nativeQLambda.map (Int.castRingHom ℚ) = -(6 : ℚ) • (nativeQ0.map (Int.castRingHom ℚ))⁻¹ ∧
     (∀ g, (Center.Native.cohomologyRep g : Center.Native.M4).transpose * nativeQ0 *

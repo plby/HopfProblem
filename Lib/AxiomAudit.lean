@@ -14349,3 +14349,24 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
 #check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
 #print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
+
+/-! ## Marked lattice extensions: outputs recorded by the 2026-10-26 amendment (B04, B09) -/
+
+#check @MarkedLatticeExtension.cyclic_hom_ext
+#print axioms MarkedLatticeExtension.cyclic_hom_ext
+#check @MarkedLatticeExtension.volumeEquiv
+#print axioms MarkedLatticeExtension.volumeEquiv
+#check @MarkedLatticeExtension.map_top_eq_det_smul
+#print axioms MarkedLatticeExtension.map_top_eq_det_smul
+#check @MarkedLatticeExtension.bivectorMatrix
+#print axioms MarkedLatticeExtension.bivectorMatrix
+#check @MarkedLatticeExtension.bivectorMatrix_alternating
+#print axioms MarkedLatticeExtension.bivectorMatrix_alternating
+#check @MarkedLatticeExtension.complementaryMatrix_mul_bivectorMatrix
+#print axioms MarkedLatticeExtension.complementaryMatrix_mul_bivectorMatrix
+#check @MarkedLatticeExtension.bivectorMatrix_mul_complementaryMatrix
+#print axioms MarkedLatticeExtension.bivectorMatrix_mul_complementaryMatrix
+#check @MarkedLatticeExtension.bivectorMatrix_invariant
+#print axioms MarkedLatticeExtension.bivectorMatrix_invariant
+#check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+#print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse

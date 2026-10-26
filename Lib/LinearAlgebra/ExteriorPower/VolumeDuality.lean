@@ -15,15 +15,19 @@ public import Mathlib.LinearAlgebra.Determinant
 /-!
 # Exterior duality with a volume
 
-Let `M` be free of rank `n + 2` over a commutative ring and `ω` a basis of `⋀^(n+2) M`. Every
+Let `M` be a module over a commutative ring and `ω` a basis of `⋀^(n+2) M`. Every
 `q ∈ ⋀^n M` defines the alternating form `Q_{q,ω}(x, y) ω = x ∧ y ∧ q` (`exteriorForm`,
-`exteriorForm_spec`), and `q ↦ Q_{q,ω}` is an isomorphism onto the alternating forms
-(`exteriorFormEquiv`). It is natural for isomorphisms carrying the volumes into each other and
-scales by the determinant under automorphisms (`exteriorForm_naturality`,
-`exteriorForm_determinant`). In rank four, `Q` has the complementary matrix of the coordinates of
-`q`, `q ∧ q = 2 p_q ω` and `det Q = p_q²` (`exteriorForm_coordinates_four`). Signs of `q` and `ω`
-act as expected (`exteriorForm_signs`). An integral scaled inverse `-c Q⁻¹` of a nondegenerate
-integral alternating matrix is alternating and contragrediently invariant
+`exteriorForm_spec`); when `M` is free of rank `n + 2`, `q ↦ Q_{q,ω}` is an isomorphism onto the
+alternating forms (`exteriorFormEquiv`). The form is natural for isomorphisms carrying the volumes
+into each other and scales by the determinant under automorphisms (`exteriorForm_naturality`,
+`exteriorForm_determinant`). In rank four, `Q` has the complementary matrix `C(q)` of the
+coordinates of `q`, `q ∧ q = 2 p_q ω` and `det Q = p_q²` (`exteriorForm_coordinates_four`). The
+bivector read in the dual basis is the alternating matrix `S(q)`, and
+`C(q) S(q) = S(q) C(q) = -p_q I` (`complementaryMatrix_mul_bivectorMatrix`); hence `S(q)` is
+invariant under every integral automorphism preserving `C(q)` when `p_q ≠ 0`, and
+`-c C(q)⁻¹ = (c / p_q) S(q)` (`bivectorMatrix_invariant`, `bivectorMatrix_scaled_inverse`). Signs
+of `q` and `ω` act as expected (`exteriorForm_signs`). In any rank, an integral scaled inverse
+`-c Q⁻¹` of an integral alternating matrix is alternating and contragrediently invariant
 (`scaledInverse_alternating`, `scaledInverseDualForm_contragredient`).
 -/
 
@@ -69,45 +73,45 @@ theorem basis_fin_one_coord_smul {N : Type*} [AddCommGroup N] [Module R N]
   simp
 
 /-- The alternating form `Q_{q,ω}` with `Q_{q,ω}(x, y) ω = x ∧ y ∧ q`. -/
-def exteriorForm (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
+def exteriorForm (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
     (⋀[R]^n M) →ₗ[R] (M [⋀^Fin 2]→ₗ[R] R) :=
   exteriorPower.alternatingMapLinearEquiv.symm.toLinearMap ∘ₗ
     ((topMul n).flip.compr₂ (omega.coord 0))
 
-theorem exteriorForm_apply (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M))
+theorem exteriorForm_apply (n : ℕ)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) (q : ⋀[R]^n M) (x y : M) :
-    exteriorForm n hM omega q ![x,y] =
+    exteriorForm n omega q ![x,y] =
       omega.coord 0 (topMul n (exteriorPower.ιMulti R 2 ![x, y]) q) := by
   simp [exteriorForm]
 
-theorem exteriorForm_spec (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
+theorem exteriorForm_spec (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
     (q : ⋀[R]^n M) (x y : M) :
-    exteriorForm n hM omega q ![x,y] • (omega 0 : ExteriorAlgebra R M) =
+    exteriorForm n omega q ![x,y] • (omega 0 : ExteriorAlgebra R M) =
       ExteriorAlgebra.ι R x * ExteriorAlgebra.ι R y * (q : ExteriorAlgebra R M) := by
   rw [exteriorForm_apply, ← Submodule.coe_smul, basis_fin_one_smul, coe_topMul, coe_ιMulti_two]
 
-theorem exteriorForm_unique (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
+theorem exteriorForm_unique (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
     (q : ⋀[R]^n M) (Q : M [⋀^Fin 2]→ₗ[R] R)
     (hQ : ∀ x y, Q ![x,y] • (omega 0 : ExteriorAlgebra R M) =
       ExteriorAlgebra.ι R x * ExteriorAlgebra.ι R y * (q : ExteriorAlgebra R M)) :
-    Q = exteriorForm n hM omega q := by
+    Q = exteriorForm n omega q := by
   ext v
   have hv : v = ![v 0, v 1] := by
     funext i
     fin_cases i <;> rfl
   rw [hv]
-  have h := (hQ (v 0) (v 1)).trans (exteriorForm_spec n hM omega q (v 0) (v 1)).symm
+  have h := (hQ (v 0) (v 1)).trans (exteriorForm_spec n omega q (v 0) (v 1)).symm
   rw [← Submodule.coe_smul, ← Submodule.coe_smul] at h
   have h2 := congrArg (omega.coord 0) (Subtype.ext h)
   rwa [basis_fin_one_coord_smul, basis_fin_one_coord_smul] at h2
 
-theorem exteriorForm_alternating (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
+theorem exteriorForm_alternating (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
     (q : ⋀[R]^n M) (x y : M) :
-    exteriorForm n hM omega q ![x,x] = 0 ∧
-    exteriorForm n hM omega q ![y,x] = -exteriorForm n hM omega q ![x,y] := by
+    exteriorForm n omega q ![x,x] = 0 ∧
+    exteriorForm n omega q ![y,x] = -exteriorForm n omega q ![x,y] := by
   constructor
-  · exact (exteriorForm n hM omega q).map_eq_zero_of_eq ![x,x] (i := 0) (j := 1) rfl (by decide)
-  · have h := (exteriorForm n hM omega q).map_swap ![x,y] (i := 0) (j := 1) (by decide)
+  · exact (exteriorForm n omega q).map_eq_zero_of_eq ![x,x] (i := 0) (j := 1) rfl (by decide)
+  · have h := (exteriorForm n omega q).map_swap ![x,y] (i := 0) (j := 1) (by decide)
     have e : (![x,y] ∘ Equiv.swap (0 : Fin 2) 1) = ![y,x] := by
       funext i
       fin_cases i <;> rfl
@@ -186,9 +190,9 @@ def volumePairing (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
     (⋀[R]^n M) →ₗ[R] (⋀[R]^2 M →ₗ[R] R) :=
   (topMul n).flip.compr₂ (omega.coord 0)
 
-theorem exteriorForm_eq_pairing (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M))
+theorem exteriorForm_eq_pairing (n : ℕ)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
-    exteriorForm n hM omega =
+    exteriorForm n omega =
       exteriorPower.alternatingMapLinearEquiv.symm.toLinearMap ∘ₗ volumePairing n omega := rfl
 
 /-- The complementary `n`-subset of a pair in `Fin (n+2)`. -/
@@ -300,14 +304,14 @@ theorem volumePairing_bijective (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
 def exteriorFormEquiv (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
     (⋀[R]^n M) ≃ₗ[R] (M [⋀^Fin 2]→ₗ[R] R) :=
-  LinearEquiv.ofBijective (exteriorForm n ⟨b⟩ omega) (by
+  LinearEquiv.ofBijective (exteriorForm n omega) (by
     rw [exteriorForm_eq_pairing, LinearMap.coe_comp]
     exact exteriorPower.alternatingMapLinearEquiv.symm.bijective.comp
       (volumePairing_bijective n b omega))
 
 theorem exteriorFormEquiv_toLinearMap (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
-    (exteriorFormEquiv n b omega).toLinearMap = exteriorForm n ⟨b⟩ omega := rfl
+    (exteriorFormEquiv n b omega).toLinearMap = exteriorForm n omega := rfl
 
 theorem exteriorAlgebra_map_ι_ι_mul (F : M →ₗ[R] M') (x y : M) (n : ℕ) (q : ⋀[R]^n M) :
     ExteriorAlgebra.map F (ExteriorAlgebra.ι R x * ExteriorAlgebra.ι R y * (q : ExteriorAlgebra R M)) =
@@ -317,16 +321,14 @@ theorem exteriorAlgebra_map_ι_ι_mul (F : M →ₗ[R] M') (x y : M) (n : ℕ) (
     coe_exteriorPower_map]
 
 theorem exteriorForm_naturality (n : ℕ)
-    (hM : Nonempty (Module.Basis (Fin (n+2)) R M))
-    (hM' : Nonempty (Module.Basis (Fin (n+2)) R M'))
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
     (omega' : Module.Basis (Fin 1) R (⋀[R]^(n+2) M')) (F : M ≃ₗ[R] M')
     (hvol : exteriorPower.map (n+2) F.toLinearMap (omega 0) = omega' 0)
     (q : ⋀[R]^n M) (x y : M) :
-    exteriorForm n hM' omega' (exteriorPower.map n F.toLinearMap q) ![F x,F y] =
-      exteriorForm n hM omega q ![x,y] := by
-  have h1 := exteriorForm_spec n hM' omega' (exteriorPower.map n F.toLinearMap q) (F x) (F y)
-  have h2 := congrArg (ExteriorAlgebra.map F.toLinearMap) (exteriorForm_spec n hM omega q x y)
+    exteriorForm n omega' (exteriorPower.map n F.toLinearMap q) ![F x,F y] =
+      exteriorForm n omega q ![x,y] := by
+  have h1 := exteriorForm_spec n omega' (exteriorPower.map n F.toLinearMap q) (F x) (F y)
+  have h2 := congrArg (ExteriorAlgebra.map F.toLinearMap) (exteriorForm_spec n omega q x y)
   rw [exteriorAlgebra_map_ι_ι_mul, map_smul, ← coe_exteriorPower_map, hvol] at h2
   have h := h1.trans h2.symm
   rw [← Submodule.coe_smul, ← Submodule.coe_smul] at h
@@ -336,10 +338,10 @@ theorem exteriorForm_naturality (n : ℕ)
 theorem exteriorForm_determinant (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) (F : M ≃ₗ[R] M)
     (q : ⋀[R]^n M) (x y : M) :
-    exteriorForm n ⟨b⟩ omega (exteriorPower.map n F.toLinearMap q) ![F x,F y] =
-      F.toLinearMap.det * exteriorForm n ⟨b⟩ omega q ![x,y] := by
-  have h1 := exteriorForm_spec n ⟨b⟩ omega (exteriorPower.map n F.toLinearMap q) (F x) (F y)
-  have h2 := congrArg (ExteriorAlgebra.map F.toLinearMap) (exteriorForm_spec n ⟨b⟩ omega q x y)
+    exteriorForm n omega (exteriorPower.map n F.toLinearMap q) ![F x,F y] =
+      F.toLinearMap.det * exteriorForm n omega q ![x,y] := by
+  have h1 := exteriorForm_spec n omega (exteriorPower.map n F.toLinearMap q) (F x) (F y)
+  have h2 := congrArg (ExteriorAlgebra.map F.toLinearMap) (exteriorForm_spec n omega q x y)
   rw [exteriorAlgebra_map_ι_ι_mul, map_smul, ← coe_exteriorPower_map,
     map_top_eq_det_smul b, Submodule.coe_smul, smul_smul] at h2
   have h := h1.trans h2.symm
@@ -350,12 +352,12 @@ theorem exteriorForm_determinant (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
 theorem exteriorForm_invariant_iff (n : ℕ) (b : Module.Basis (Fin (n+2)) R M)
     (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) (F : M ≃ₗ[R] M)
     (hdet : F.toLinearMap.det = 1) (q : ⋀[R]^n M) :
-    (∀ x y, exteriorForm n ⟨b⟩ omega q ![F x,F y] = exteriorForm n ⟨b⟩ omega q ![x,y]) ↔
+    (∀ x y, exteriorForm n omega q ![F x,F y] = exteriorForm n omega q ![x,y]) ↔
       exteriorPower.map n F.toLinearMap q = q := by
   constructor
   · intro h
     apply (exteriorFormEquiv n b omega).injective
-    change exteriorForm n ⟨b⟩ omega _ = exteriorForm n ⟨b⟩ omega q
+    change exteriorForm n omega _ = exteriorForm n omega q
     ext v
     have hv : v = ![F (F.symm (v 0)), F (F.symm (v 1))] := by
       funext i
@@ -423,7 +425,7 @@ theorem topMul_ιMulti_two (x y z w : M) :
   simp [ExteriorAlgebra.ιMulti_apply, mul_assoc]
 
 theorem exteriorForm_coordinates_four (b : Module.Basis (Fin 4) R M) (q : Fin 6 → R) :
-    (∀ i j, exteriorForm 2 ⟨b⟩ (volumeBasisFour b) (bivectorFour b q) ![b i,b j] =
+    (∀ i j, exteriorForm 2 (volumeBasisFour b) (bivectorFour b q) ![b i,b j] =
       complementaryMatrix q i j) ∧
     exteriorPower.wedge R 2 2 (bivectorFour b q) (bivectorFour b q) =
       (2*pfaffianFour q) • volumeBasisFour b 0 ∧
@@ -469,36 +471,35 @@ theorem two_block_determinant (a b : ℤ) :
       exact pow_ne_zero 2 this
 
 /-- The opposite volume `-ω`. -/
-def negVolume (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
+def negVolume (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
     Module.Basis (Fin 1) R (⋀[R]^(n+2) M) :=
   omega.map (LinearEquiv.neg R)
 
-theorem negVolume_value (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
-    negVolume n hM omega 0 = -omega 0 := by
+theorem negVolume_value (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M)) :
+    negVolume n omega 0 = -omega 0 := by
   simp [negVolume]
 
-theorem exteriorForm_signs (n : ℕ) (hM : Nonempty (Module.Basis (Fin (n+2)) R M)) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
+theorem exteriorForm_signs (n : ℕ) (omega : Module.Basis (Fin 1) R (⋀[R]^(n+2) M))
     (q : ⋀[R]^n M) :
-    exteriorForm n hM omega (-q) = -exteriorForm n hM omega q ∧
-    exteriorForm n hM (negVolume n hM omega) q = -exteriorForm n hM omega q ∧
-    exteriorForm n hM (negVolume n hM omega) (-q) = exteriorForm n hM omega q := by
+    exteriorForm n omega (-q) = -exteriorForm n omega q ∧
+    exteriorForm n (negVolume n omega) q = -exteriorForm n omega q ∧
+    exteriorForm n (negVolume n omega) (-q) = exteriorForm n omega q := by
   have h2 : ∀ q : ⋀[R]^n M,
-      exteriorForm n hM (negVolume n hM omega) q = -exteriorForm n hM omega q := by
+      exteriorForm n (negVolume n omega) q = -exteriorForm n omega q := by
     intro q
-    refine (exteriorForm_unique n hM (negVolume n hM omega) q (-exteriorForm n hM omega q)
+    refine (exteriorForm_unique n (negVolume n omega) q (-exteriorForm n omega q)
       fun x y => ?_).symm
     rw [AlternatingMap.neg_apply, negVolume_value, Submodule.coe_neg, smul_neg, neg_smul, neg_neg,
       exteriorForm_spec]
   refine ⟨map_neg _ q, h2 q, ?_⟩
   rw [h2, map_neg, neg_neg]
 
-theorem exterior_generator_sign (hK : Nonempty (Module.Basis (Fin 4) ℤ K))
-    (omega : Module.Basis (Fin 1) ℤ (⋀[ℤ]^4 K))
+theorem exterior_generator_sign (omega : Module.Basis (Fin 1) ℤ (⋀[ℤ]^4 K))
     (q : ⋀[ℤ]^2 K) (x y : K)
-    (hunit : exteriorForm 2 hK omega q ![x,y] = 1 ∨ exteriorForm 2 hK omega q ![x,y] = -1) :
-    (∃! q' : ⋀[ℤ]^2 K, (q' = q ∨ q' = -q) ∧ exteriorForm 2 hK omega q' ![x,y] = 1) ∧
+    (hunit : exteriorForm 2 omega q ![x,y] = 1 ∨ exteriorForm 2 omega q ![x,y] = -1) :
+    (∃! q' : ⋀[ℤ]^2 K, (q' = q ∨ q' = -q) ∧ exteriorForm 2 omega q' ![x,y] = 1) ∧
     exteriorPower.wedge ℤ 2 2 (-q) (-q) = exteriorPower.wedge ℤ 2 2 q q := by
-  have hneg : exteriorForm 2 hK omega (-q) ![x,y] = -exteriorForm 2 hK omega q ![x,y] := by
+  have hneg : exteriorForm 2 omega (-q) ![x,y] = -exteriorForm 2 omega q ![x,y] := by
     rw [map_neg, AlternatingMap.neg_apply]
   refine ⟨?_, by rw [map_neg, map_neg, LinearMap.neg_apply, neg_neg]⟩
   rcases hunit with h1 | h1
@@ -514,6 +515,83 @@ theorem exterior_generator_sign (hK : Nonempty (Module.Basis (Fin 4) ℤ K))
       rw [h1] at hv
       norm_num at hv
     · exact h
+
+/-- The alternating matrix `S(q)` of the bivector coordinates `(q₁₂, q₁₃, q₁₄, q₂₃, q₂₄, q₃₄)`:
+the bivector `∑_{i<j} q_{ij} e_i ∧ e_j` read as an alternating form on the dual basis. -/
+def bivectorMatrix (q : Fin 6 → R) : Matrix (Fin 4) (Fin 4) R :=
+  !![0,q 0,q 1,q 2; -q 0,0,q 3,q 4; -q 1,-q 3,0,q 5; -q 2,-q 4,-q 5,0]
+
+theorem bivectorMatrix_alternating (q : Fin 6 → R) :
+    (bivectorMatrix q).transpose = -bivectorMatrix q ∧ ∀ i, bivectorMatrix q i i = 0 := by
+  refine ⟨?_, fun i => ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [bivectorMatrix]
+  · fin_cases i <;> simp [bivectorMatrix]
+
+theorem complementaryMatrix_mul_bivectorMatrix (q : Fin 6 → R) :
+    complementaryMatrix q * bivectorMatrix q = -pfaffianFour q • (1 : Matrix (Fin 4) (Fin 4) R) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [complementaryMatrix, bivectorMatrix, pfaffianFour, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    ring
+
+theorem bivectorMatrix_mul_complementaryMatrix (q : Fin 6 → R) :
+    bivectorMatrix q * complementaryMatrix q = -pfaffianFour q • (1 : Matrix (Fin 4) (Fin 4) R) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [complementaryMatrix, bivectorMatrix, pfaffianFour, Matrix.mul_apply, Fin.sum_univ_four] <;>
+    ring
+
+theorem bivectorMatrix_invariant (q : Fin 6 → ℤ) (hp : pfaffianFour q ≠ 0)
+    (T : GL (Fin 4) ℤ)
+    (hT : (T : Matrix (Fin 4) (Fin 4) ℤ).transpose * complementaryMatrix q *
+      (T : Matrix (Fin 4) (Fin 4) ℤ) = complementaryMatrix q) :
+    let A := (T⁻¹ : GL (Fin 4) ℤ).val.transpose
+    A.transpose * bivectorMatrix q * A = bivectorMatrix q := by
+  intro A
+  set U := (T⁻¹ : GL (Fin 4) ℤ).val
+  have hTU : (T : Matrix (Fin 4) (Fin 4) ℤ) * U = 1 := by
+    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
+  have hUT : U * (T : Matrix (Fin 4) (Fin 4) ℤ) = 1 := by
+    rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
+  have hX : complementaryMatrix q * (U * bivectorMatrix q * U.transpose) =
+      complementaryMatrix q * bivectorMatrix q := by
+    calc complementaryMatrix q * (U * bivectorMatrix q * U.transpose)
+        = (T : Matrix (Fin 4) (Fin 4) ℤ).transpose * complementaryMatrix q *
+            ((T : Matrix (Fin 4) (Fin 4) ℤ) * U) * bivectorMatrix q * U.transpose := by
+          conv_lhs => rw [← hT]
+          simp only [Matrix.mul_assoc]
+      _ = (T : Matrix (Fin 4) (Fin 4) ℤ).transpose * (complementaryMatrix q * bivectorMatrix q) *
+            U.transpose := by
+          rw [hTU, Matrix.mul_one, Matrix.mul_assoc _ (complementaryMatrix q)]
+      _ = -pfaffianFour q • (U * (T : Matrix (Fin 4) (Fin 4) ℤ)).transpose := by
+          rw [complementaryMatrix_mul_bivectorMatrix, Matrix.mul_smul, Matrix.mul_one,
+            Matrix.smul_mul, Matrix.transpose_mul]
+      _ = complementaryMatrix q * bivectorMatrix q := by
+          rw [hUT, Matrix.transpose_one, complementaryMatrix_mul_bivectorMatrix]
+  have hSX : bivectorMatrix q * complementaryMatrix q * (U * bivectorMatrix q * U.transpose) =
+      bivectorMatrix q * complementaryMatrix q * bivectorMatrix q := by
+    rw [Matrix.mul_assoc, hX, ← Matrix.mul_assoc]
+  rw [bivectorMatrix_mul_complementaryMatrix, Matrix.smul_mul, Matrix.smul_mul, Matrix.one_mul,
+    Matrix.one_mul] at hSX
+  simpa only [A, Matrix.transpose_transpose] using smul_right_injective _ (neg_ne_zero.2 hp) hSX
+
+theorem bivectorMatrix_scaled_inverse (q : Fin 6 → ℤ) (hp : pfaffianFour q ≠ 0) (c : ℤ) :
+    -(c : ℚ) • ((complementaryMatrix q).map (Int.castRingHom ℚ))⁻¹ =
+      ((c : ℚ) / ((pfaffianFour q : ℤ) : ℚ)) • (bivectorMatrix q).map (Int.castRingHom ℚ) := by
+  set f := Int.castRingHom ℚ
+  have hp' : ((pfaffianFour q : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hp
+  have hCS : (complementaryMatrix q).map f * (bivectorMatrix q).map f =
+      -((pfaffianFour q : ℤ) : ℚ) • (1 : Matrix (Fin 4) (Fin 4) ℚ) := by
+    rw [← Matrix.map_mul, complementaryMatrix_mul_bivectorMatrix]
+    ext i j
+    simp only [Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul]
+    split_ifs <;> simp [f]
+  have hinv : ((complementaryMatrix q).map f)⁻¹ =
+      (-((pfaffianFour q : ℤ) : ℚ))⁻¹ • (bivectorMatrix q).map f := by
+    apply Matrix.inv_eq_right_inv
+    rw [Matrix.mul_smul, hCS, smul_smul, inv_mul_cancel₀ (neg_ne_zero.2 hp'), one_smul]
+  rw [hinv, smul_smul, inv_neg, neg_mul_neg, div_eq_mul_inv]
 
 /-- The integral matrix `-c Q⁻¹`, given that its entries are integers. -/
 def scaledInverse {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℤ) (c : ℤ)
@@ -542,8 +620,7 @@ theorem neg_nonsing_inv {d : ℕ} (A : Matrix (Fin d) (Fin d) ℚ) : (-A)⁻¹ =
     rw [Matrix.nonsing_inv_apply_not_isUnit _ h, Matrix.nonsing_inv_apply_not_isUnit _ h', neg_zero]
 
 theorem scaledInverse_alternating {d : ℕ} (Q : Matrix (Fin d) (Fin d) ℤ) (c : ℤ)
-    (hskew : Q.transpose = -Q) (hdiag : ∀ i, Q i i = 0)
-    (hdet : (Q.map (Int.castRingHom ℚ)).det ≠ 0)
+    (hskew : Q.transpose = -Q)
     (hint : ∀ i j, ∃ z : ℤ,
       (z : ℚ) = -(c : ℚ) * ((Q.map (Int.castRingHom ℚ))⁻¹) i j) :
     (scaledInverse Q c hint).transpose = -scaledInverse Q c hint ∧
@@ -664,21 +741,18 @@ theorem dualBilin_self {d : ℕ} (b : Module.Basis (Fin d) ℤ K) (S : Matrix (F
 /-- The alternating form `-c Q⁻¹` on the dual lattice. -/
 def scaledInverseDualForm {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
     (Q : K [⋀^Fin 2]→ₗ[ℤ] ℤ) (c : ℤ)
-    (hdet : ((alternatingMatrix b Q).map (Int.castRingHom ℚ)).det ≠ 0)
     (hint : ∀ i j, ∃ z : ℤ, (z : ℚ) = -(c : ℚ) *
       (((alternatingMatrix b Q).map (Int.castRingHom ℚ))⁻¹) i j) :
     (Module.Dual ℤ K) [⋀^Fin 2]→ₗ[ℤ] ℤ :=
   alternatingOfBilin (dualBilin b (scaledInverse (alternatingMatrix b Q) c hint))
-    (dualBilin_self b _ (scaledInverse_alternating _ c (alternatingMatrix_transpose b Q)
-      (alternatingMatrix_diag b Q) hdet hint).1)
+    (dualBilin_self b _ (scaledInverse_alternating _ c (alternatingMatrix_transpose b Q) hint).1)
 
 theorem scaledInverseDualForm_apply {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
     (Q : K [⋀^Fin 2]→ₗ[ℤ] ℤ) (c : ℤ)
-    (hdet : ((alternatingMatrix b Q).map (Int.castRingHom ℚ)).det ≠ 0)
     (hint : ∀ i j, ∃ z : ℤ, (z : ℚ) = -(c : ℚ) *
       (((alternatingMatrix b Q).map (Int.castRingHom ℚ))⁻¹) i j)
     (phi psi : Module.Dual ℤ K) :
-    scaledInverseDualForm b Q c hdet hint ![phi,psi] =
+    scaledInverseDualForm b Q c hint ![phi,psi] =
       ∑ i, ∑ j, phi (b i) * scaledInverse (alternatingMatrix b Q) c hint i j * psi (b j) := rfl
 
 /-- An alternating form on `Fin 2` as a bilinear map. -/
@@ -723,13 +797,12 @@ theorem alternating_expand {d : ℕ} (b : Module.Basis (Fin d) ℤ K) (Q : K [�
 
 theorem scaledInverseDualForm_contragredient {d : ℕ} (b : Module.Basis (Fin d) ℤ K)
     (Q : K [⋀^Fin 2]→ₗ[ℤ] ℤ) (c : ℤ)
-    (hdet : ((alternatingMatrix b Q).map (Int.castRingHom ℚ)).det ≠ 0)
     (hint : ∀ i j, ∃ z : ℤ, (z : ℚ) = -(c : ℚ) *
       (((alternatingMatrix b Q).map (Int.castRingHom ℚ))⁻¹) i j)
     (T : K ≃ₗ[ℤ] K) (hT : ∀ x y, Q ![T x,T y] = Q ![x,y])
     (phi psi : Module.Dual ℤ K) :
-    scaledInverseDualForm b Q c hdet hint ![T.symm.dualMap phi,T.symm.dualMap psi] =
-      scaledInverseDualForm b Q c hdet hint ![phi,psi] := by
+    scaledInverseDualForm b Q c hint ![T.symm.dualMap phi,T.symm.dualMap psi] =
+      scaledInverseDualForm b Q c hint ![phi,psi] := by
   set Tm := LinearMap.toMatrix b b T.toLinearMap
   set Ti := LinearMap.toMatrix b b T.symm.toLinearMap
   have h1 : Tm * Ti = 1 := by
