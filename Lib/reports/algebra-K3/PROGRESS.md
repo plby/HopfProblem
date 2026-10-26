@@ -67,7 +67,9 @@ append the receipt entry, commit (one boundary per commit).
 
 ## Next
 
-- All boundaries B01–B53 except the returned B33 are committed; remaining: the finishing checks (standard/chain/audit builds, closure lines) and the final receipt section.
+- Nothing left for this seat: B01–B53 committed except the returned B33; final checks run on
+  `ddf31a9a` and recorded in the receipt. Open: N33 awaits the Stage-5 signature fix
+  (`∀ (t : ℝ) g x`), after which B33 can be committed from the scratch proof.
 
 ## Blocked / returns
 

@@ -662,8 +662,60 @@ the boundary, from a separate file importing the destination module).
 
 ### B53 — `Center.Native.Algebra.MappingTorusTranslations`
 
-- commit: (this commit)
+- commit: `ddf31a9a`
 - outputs (4): attachment TranslationGluing native_gluing_comparison native_smooth_gluing_of_extension
 - focused check: `lake.sh build Center.Native.Algebra.MappingTorusTranslations` → `Build completed successfully (8888 jobs).`
 - axioms (4 names): 4 axioms: [propext, Classical.choice, Quot.sound]
 - note: Private devices: `capMap` (+`_apply`, `_of_mem`, `_of_not_mem`, `continuous_capMap`, `contMDiff_capMap`), `compareAlong` (+`_inr`), `continuous_attachment`. Proof route: the open center has no unconditional `T2Space` instance (its Hausdorffness is `OpenCenterHypotheses.t2Space`), so `joint_end_correction` is applied on the end `A_{M₀,c₀} × (0,1)` itself (Hausdorff by `total_topology`) with `e = id`, and its time-one map is extended to the open center by `Collar.extendHomeomorph` through `φ₀ ∘ (nativeHomeomorph × id)` using `hclosed`; the gluing comparison is done along the open embedding `D.collar` directly (`compareAlong`, the same construction as `Glue.compareShrunk`, whose subset-form overlap `B ⊆ C` does not match `Glue _ D.collar`). No signature, hypothesis or visibility change.
+
+## Continuation note
+
+B50–B53 were finished by a fresh seat (Claude Opus 5.5, effort high, 2026-10-26) after the first
+seat was cut off by a usage limit. At resume: ledger SHA-256 re-verified
+(`8dff6d74…cae3d17a`), HEAD `3abe7784` (B49) as recorded in `PROGRESS.md`. The uncommitted B50 edit
+left in the worktree was inspected, found sound (signatures byte-exact to the record), completed
+(two proof repairs: a missing `Homeomorph.symm_apply_apply` rewrite and the named argument
+`hg :=` of `IsLocalDiffeomorphAt.comp`) and committed as B50. B01–B49 were not touched.
+
+## Returns and supplier waits
+
+- N33 / B33 → Stage 5 (recorded above, unchanged): the recorded `∀ t` of
+  `EquivariantAffine.interpolate` elaborates with `t : ℕ` and the statement is then false; the fix is
+  `∀ (t : ℝ) g x`. The real-`t` proof waits in the seat scratch. N36 and N38 do not use it.
+- No supplier waits (no incoming frozen supplier lane).
+
+## Standard checks (final head `ddf31a9a`)
+
+- `lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1 Lib.AxiomAudit` →
+  `Build completed successfully (9947 jobs).`; audit `#print axioms` lines in the log:
+  6555 × `[propext, Classical.choice, Quot.sound]`, 179 × `[propext, Quot.sound]`, 44 × `[propext]`,
+  2 × `[Quot.sound]`, 35 × no axioms, 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9661 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps (`.lean` files): `Lib/` importing Shared/Hopf/Center/W4W1: none; `Shared/` importing
+  Hopf/Center: none; `Center/` importing Hopf: none; `Unused` imported only inside `Unused/` and by
+  `Unused.lean`; no `sorry`/`axiom`/`opaque`/`native_decide` in the `.lean` files changed since
+  `f396d684`; the changed FREE files name no project constant; `git diff --check f396d684 HEAD` → no
+  output.
+
+## Native-only closure
+
+- `lake.sh env lean --run scripts/closure_count.lean W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native Shared.Proof.LCP`
+  → `closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP`;
+  with prefix `Hopf` → `… 103200 constants, 0 from modules with prefix Hopf`.
+- main CHARGED outputs, module `Center.Native.Algebra.MappingTorusTranslations`:
+  `native_gluing_comparison` → `39490 constants, 0 from modules with prefix Shared.Proof.LCP`, and
+  `0 from modules with prefix Hopf`; `native_smooth_gluing_of_extension` → `39934 constants, 0` /
+  `0`.
+
+## For the owner
+
+- `Collar.open_end_extension` and `MappingTorus.LatticeModel.Data.joint_end_correction` carry a
+  `[T2Space O]` hypothesis their proofs do not use, while the open center is Hausdorff only under
+  `OpenCenterHypotheses`. N53 therefore applies the end correction on the end
+  `A_{M₀,c₀} × (0, 1)` itself and extends its time-one map by `Collar.extendHomeomorph`; no
+  hypothesis was added to N53. Dropping the unused `T2Space` from the two FREE statements would let
+  consumers apply them to `X°` directly.
+- `native_smooth_gluing_of_extension` does not use `heq` (the agreement `hagree` and the smooth
+  data carry everything); the recorded signature keeps it.
