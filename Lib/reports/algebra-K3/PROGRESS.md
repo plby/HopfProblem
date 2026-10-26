@@ -74,7 +74,11 @@ append the receipt entry, commit (one boundary per commit).
 
 - None open (the N33 return was resolved by the 2026-10-26 ledger amendment).
 
-## Review fixes (2026-10-26)
+## Review fixes (2026-10-26) — complete
+
+Commits: list `9c849203`, items 1–8 `e0c7308a`, `7b37aa0f`, `3f2f5b73`, `83444151`, `3766e05d`,
+`1a24ba28`, `4f0db712`, `ee6d6e32`; item 9 is the commit adding the receipt section
+"Review fixes 2026-10-26" (moves, deletions, helper table, "For the ledger", "For the owner", checks).
 
 Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
 Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item.
@@ -87,4 +91,4 @@ Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item
 6. Finding 7 — generalise `Lib/Topology/Covering/Quotient.lean` ℂ→𝕜, delete the ℝ re-proofs — done (LatticeLifting re-proofs deleted; LatticeModelManifold `quotientCovering_smooth` kept, not a drop-in — see receipt)
 7. Finding 11 code parts — `torusCongr` namespace; receipt notes — done (code; receipt notes with item 9)
 8. Finding 10 — receipt axiom-line arithmetic — done
-9. Receipt "Review fixes 2026-10-26" section — pending
+9. Receipt "Review fixes 2026-10-26" section — done
