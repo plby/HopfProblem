@@ -236,7 +236,7 @@ def reconstruct (P : Presentation G K I) : MarkedExtension G K (K × ℤ) I wher
 theorem reconstruct_apply (P : Presentation G K I) (g : G) (x : K × ℤ) :
     (reconstruct P).A g x = (P.R g x.1 + x.2 • P.eta g, x.2) := rfl
 
-theorem reconstruct_lattice (P : Presentation G K I)
+theorem reconstruct_lattice
     [Module.Free ℤ K] [Module.Finite ℤ K] :
     Module.Free ℤ (K × ℤ) ∧ Module.Finite ℤ (K × ℤ) :=
   ⟨inferInstance, inferInstance⟩

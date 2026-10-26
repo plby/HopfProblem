@@ -50,3 +50,22 @@ universe and variable lines per node), supply proofs, register the module in `Li
 Scratch tools (not committed) in `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
 (extracted signatures), `out_Bxx.txt` (§3 output lists), `check_sig.py Nxx,… file` (containment
 check), `register.py Bxx module lib|center`, `axcheck.sh Bxx`, `finish.py`, `commit.sh`.
+
+## Amendment packet 2026-10-26
+
+Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+`8239aa08e4eeacd0bc3cd773e645d124c86b4f16c7503ae328f24c9417f541e4` (verified; textbook `bea125f8…`,
+decomposition `6e7c65de…` verified), base `center/native` @ `dda1dd64`, branch
+`seat/stage6-algebra-K1-amend`. Packet: amendment receipt §"Stage-6 re-implementation list"
+(N04, N08, N12–N14, N16, N20–N22, N24, N29–N40, N46–N47), one commit per affected boundary.
+Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amend/dump.base`.
+
+### Done
+- B01 (N04 `reconstruct_lattice` without `P`).
+
+### Next
+- B02 (N08), B03 (N12), B04 (N13–N14), B05 (N16, N20), B06 (N21, N22, N24), B07 (N29),
+  B08 (N30–N34), B09 (N35–N40), B13 (N46), B14 (N47); then the comprehensive gate and receipt.
+
+### Blocked
+- none.
