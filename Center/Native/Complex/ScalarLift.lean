@@ -58,28 +58,6 @@ theorem nativeCoarseCoordinate_elliptic_orders (z : UpperHalfPlane) :
     rw [← hg]
     exact (triangleMultiplicity_action nativeTriangle g nativeSecondPoint).trans (triangleCoordinate_orders nativeTriangle).2.1
 
-/-- The two modular elliptic fibres have multiplicities three and two. -/
-theorem modularCoordinate_elliptic_orders (z : LowerHalfPlane) :
-    (modularCoordinate z=0 → curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z=3) ∧
-    (modularCoordinate z=1 → curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z=2) := by
-  have hm : curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z =
-      curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate modularTriangle) (lowerToUpper z) :=
-    modularMultiplicity_neg _ _
-  rw [hm]
-  constructor
-  · intro hz
-    have he:=hz.trans modularCoordinate_normalized.1.symm
-    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits modularTriangle _ _).mp he)
-    change g•lowerToUpper modularFirstPoint=lowerToUpper z at hg
-    rw [← hg]
-    exact (triangleMultiplicity_action modularTriangle g _).trans (triangleCoordinate_orders modularTriangle).1
-  · intro hz
-    have he:=hz.trans modularCoordinate_normalized.2.1.symm
-    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits modularTriangle _ _).mp he)
-    change g•lowerToUpper modularSecondPoint=lowerToUpper z at hg
-    rw [← hg]
-    exact (triangleMultiplicity_action modularTriangle g _).trans (triangleCoordinate_orders modularTriangle).2.1
-
 /-- The native ramification indices are divisible by the modular indices. -/
 theorem scalarLift_ramification (x : UpperHalfPlane)
     (hx : nativeCoarseCoordinate x∈modularBranchedCover.branchValues)
@@ -107,22 +85,6 @@ theorem scalarLift_based (x : UpperHalfPlane) (hx : nativeCoarseCoordinate x∉(
 
 /-- The native real boundary section. -/
 def nativeRealSection : ℝ → UpperHalfPlane := triangleRealSection nativeTriangle
-/-- The lower modular real boundary section. -/
-def modularRealSection (t : ℝ) : LowerHalfPlane := lowerToUpper.symm (triangleRealSection modularTriangle t)
-
-theorem modularRealSection_value (t : ℝ) : modularCoordinate (modularRealSection t)=(t:ℂ) := by
-  change triangleCoordinate modularTriangle (lowerToUpper (lowerToUpper.symm _)) = _
-  rw [lowerToUpper.apply_symm_apply,triangleRealSection_value]
-
-theorem modularRealSection_endpoints : modularRealSection 0=modularFirstPoint ∧ modularRealSection 1=modularSecondPoint := by
-  constructor
-  · change lowerToUpper.symm (triangleRealSection modularTriangle 0)=_
-    rw [(triangleRealSection_endpoints modularTriangle).1]
-    exact lowerToUpper.symm_apply_apply _
-  · change lowerToUpper.symm (triangleRealSection modularTriangle 1)=_
-    rw [(triangleRealSection_endpoints modularTriangle).2]
-    exact lowerToUpper.symm_apply_apply _
-
 /-- The real interval fixes both finite values of a holomorphic lift. -/
 theorem scalarLift_marked_exists : ∃ f : UpperHalfPlane → LowerHalfPlane,
     Hol baseAtlas.charts lowerAtlas.charts f ∧ modularCoordinate ∘ f=nativeCoarseCoordinate ∧
@@ -205,14 +167,6 @@ theorem scalarLift_marked_orders (f : UpperHalfPlane → LowerHalfPlane)
       norm_cast at ho₂ ⊢
       omega
 
-/-- An upper-half-plane map written in ambient complex coordinates is analytic. -/
-theorem scalarLift_ambient_analytic (f : UpperHalfPlane → LowerHalfPlane)
-    (hf : Hol baseAtlas.charts lowerAtlas.charts f) (p : UpperHalfPlane) :
-    AnalyticAt ℂ (fun w : ℂ=>(f (UpperHalfPlane.ofComplex w)).val) (p:ℂ) := by
-  have hs : Hol baseAtlas.charts complexCharts (fun z=>(f z).val) := contMDiff_subtype_val.comp hf
-  exact (UpperHalfPlane.mdifferentiable_iff.mp (hs.mdifferentiable one_ne_zero)).analyticAt
-    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos)
-
 /-- The tangent character of a lift at a fixed point. -/
 theorem scalarLift_action_character (f : UpperHalfPlane → LowerHalfPlane)
     (hf : Hol baseAtlas.charts lowerAtlas.charts f) (g : Center.Native.Γ) (p : UpperHalfPlane)
@@ -223,7 +177,7 @@ theorem scalarLift_action_character (f : UpperHalfPlane → LowerHalfPlane)
   let F : ℂ → ℂ:=fun w=>(f (UpperHalfPlane.ofComplex w)).val
   let A : ℂ → ℂ:=fun w=>(g•UpperHalfPlane.ofComplex w : UpperHalfPlane).coe
   have hFp : F (p:ℂ)=(f p).val := by simp only [F,UpperHalfPlane.ofComplex_apply]
-  have hF : AnalyticAt ℂ F (p:ℂ) := scalarLift_ambient_analytic f hf p
+  have hF : AnalyticAt ℂ F (p:ℂ) := lowerValued_ambient_analytic f hf p
   have ha : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : UpperHalfPlane=>(g•z : UpperHalfPlane).coe) :=
     UpperHalfPlane.mdifferentiable_coe.comp ((nativeTriangle.holomorphic g).mdifferentiable one_ne_zero)
   have hA : DifferentiableAt ℂ A (p:ℂ) := UpperHalfPlane.mdifferentiableAt_iff.mp (ha p)
@@ -254,66 +208,6 @@ theorem scalarLift_native_action_derivatives :
     simpa only [UpperHalfPlane.ofComplex_apply_of_im_pos hw] using h
   exact ⟨h₁.deriv_eq.trans (nativeFirstMobius_deriv.trans exp_two_pi_mul_I_div_three),h₂.deriv_eq.trans nativeSecondMobius_deriv⟩
 
-/-- The three possibilities for a transformation fixing the first modular vertex. -/
-theorem scalarLift_first_stabilizer_cases (g : ModularLowerGroup) (hg : g.val modularFirstPoint=modularFirstPoint) :
-    g=1 ∨ g=modularFirstElement ∨ g=modularFirstElement^2 := by
-  classical
-  have hfix : g•lowerToUpper modularFirstPoint=lowerToUpper modularFirstPoint := by rw [modularUpperAction_on_lower,hg]
-  have hmem : g∈Subgroup.zpowers modularFirstElement := modularTriangle_first_stabilizer ▸ hfix
-  have hfin : IsOfFinOrder modularFirstElement := orderOf_pos_iff.mp (by rw [modularTriangle_orders.1]; norm_num)
-  rw [hfin.mem_zpowers_iff_mem_range_orderOf,modularTriangle_orders.1] at hmem
-  simp only [Finset.mem_image,Finset.mem_range] at hmem
-  obtain ⟨k,hk,he⟩:=hmem
-  interval_cases k <;> simp [← he]
-
-/-- The two possibilities for a transformation fixing the second modular vertex. -/
-theorem scalarLift_second_stabilizer_cases (g : ModularLowerGroup) (hg : g.val modularSecondPoint=modularSecondPoint) :
-    g=1 ∨ g=modularSecondElement := by
-  classical
-  have hfix : g•lowerToUpper modularSecondPoint=lowerToUpper modularSecondPoint := by rw [modularUpperAction_on_lower,hg]
-  have hmem : g∈Subgroup.zpowers modularSecondElement := modularTriangle_second_stabilizer ▸ hfix
-  have hfin : IsOfFinOrder modularSecondElement := orderOf_pos_iff.mp (by rw [modularTriangle_orders.2]; norm_num)
-  rw [hfin.mem_zpowers_iff_mem_range_orderOf,modularTriangle_orders.2] at hmem
-  simp only [Finset.mem_image,Finset.mem_range] at hmem
-  obtain ⟨k,hk,he⟩:=hmem
-  interval_cases k <;> simp [← he]
-
-/-- The square of the first modular generator is its displayed inverse fractional transformation. -/
-theorem scalarLift_lowerFirst_sq (z : LowerHalfPlane) :
-    ((modularFirstElement^2).val z).val=1/(1-z.val) := by
-  change ((z.val-1)/z.val-1)/((z.val-1)/z.val)=1/(1-z.val)
-  have hn : z.val-1≠0 := by
-    intro he
-    apply lower_one_sub_ne_zero z
-    rw [sub_eq_zero.mp he]
-    simp
-  field_simp [lower_ne_zero z,hn,lower_one_sub_ne_zero z]
-  ring
-
-/-- The derivative of the inverse first modular generator has negative imaginary part at its vertex. -/
-theorem scalarLift_lowerFirst_sq_deriv :
-    (deriv (fun w : ℂ=>1/(1-w)) modularFirstPoint.val).im < 0 := by
-  have hn:=lower_one_sub_ne_zero modularFirstPoint
-  have hd:= (hasDerivAt_const modularFirstPoint.val (1:ℂ)).div
-    ((hasDerivAt_const modularFirstPoint.val (1:ℂ)).sub (hasDerivAt_id modularFirstPoint.val)) hn
-  have hd' : HasDerivAt (fun w : ℂ=>1/(1-w))
-      ((0*(1-modularFirstPoint.val)-1*(0-1))/(1-modularFirstPoint.val)^2) modularFirstPoint.val := hd
-  rw [hd'.deriv]
-  have he : (0*(1-modularFirstPoint.val)-1*(0-1))/(1-modularFirstPoint.val)^2 =
-      (-1-(Real.sqrt 3:ℂ)*Complex.I)/2 := by
-    have hs : (Real.sqrt 3:ℂ)^2=3 := by exact_mod_cast Real.sq_sqrt (show (0:ℝ)≤3 by norm_num)
-    have hs3 : (Real.sqrt 3:ℂ)^3=3*(Real.sqrt 3:ℂ) := by rw [pow_succ,hs]
-    rw [div_eq_iff (pow_ne_zero 2 hn)]
-    dsimp [modularFirstPoint]
-    ring_nf
-    simp only [Complex.I_sq,Complex.I_pow_three,hs,hs3]
-    ring
-  rw [he]
-  simp only [Complex.div_ofNat_im,Complex.sub_im,Complex.neg_im,Complex.one_im,
-    Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_im,Complex.I_re,
-    mul_one,mul_zero,add_zero,neg_zero,zero_sub]
-  exact div_neg_of_neg_of_pos (neg_neg_of_pos (Real.sqrt_pos.mpr (by norm_num))) (by norm_num)
-
 /-- A lift marked at the two elliptic points has the literal second generator law. -/
 theorem scalarLift_second_equivariance (f : UpperHalfPlane → LowerHalfPlane)
     (hf : Hol baseAtlas.charts lowerAtlas.charts f) (hc : modularCoordinate ∘ f=nativeCoarseCoordinate)
@@ -328,7 +222,7 @@ theorem scalarLift_second_equivariance (f : UpperHalfPlane → LowerHalfPlane)
     have he:=congrFun hg nativeSecondPoint
     rw [nativeVertices_fixed.2,h₂] at he
     exact he.symm
-  rcases scalarLift_second_stabilizer_cases g hfix with hgid | hgid
+  rcases modularSecondPoint_stabilizer_cases g hfix with hgid | hgid
   · have he : ∀ z, (f (Center.Native.a₂•z)).val=(f z).val := by
       intro z
       rw [congrFun hg z,hgid]
@@ -361,7 +255,7 @@ theorem scalarLift_first_equivariance (f : UpperHalfPlane → LowerHalfPlane)
       Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_im,Complex.I_re,
       mul_one,mul_zero,add_zero,neg_zero,zero_add]
     positivity
-  rcases scalarLift_first_stabilizer_cases g hfix with hgid | hgid | hgid
+  rcases modularFirstPoint_stabilizer_cases g hfix with hgid | hgid | hgid
   · have he : ∀ z, (f (Center.Native.a₁•z)).val=(f z).val := by
       intro z
       rw [congrFun hg z,hgid]
@@ -377,30 +271,16 @@ theorem scalarLift_first_equivariance (f : UpperHalfPlane → LowerHalfPlane)
     rfl
   · have he : ∀ z, (f (Center.Native.a₁•z)).val=1/(1-(f z).val) := by
       intro z
-      rw [congrFun hg z,hgid,scalarLift_lowerFirst_sq]
+      rw [congrFun hg z,hgid,modularFirstElement_sq_apply]
     have hB : DifferentiableAt ℂ (fun w : ℂ=>1/(1-w)) (f nativeFirstPoint).val :=
       (differentiableAt_const (1:ℂ)).div ((differentiableAt_const (1:ℂ)).sub differentiableAt_id)
         (lower_one_sub_ne_zero (f nativeFirstPoint))
     have hchar:=scalarLift_action_character f hf Center.Native.a₁ nativeFirstPoint nativeVertices_fixed.1
       (fun w : ℂ=>1/(1-w)) hB he 1 (scalarLift_marked_orders f hf hc h₁ h₂).1
     rw [h₁,scalarLift_native_action_derivatives.1,pow_one] at hchar
-    have hn:=scalarLift_lowerFirst_sq_deriv
+    have hn:=modularFirstElement_sq_deriv_im_neg
     rw [hchar] at hn
     exact (lt_asymm hpos hn).elim
-
-/-- A modular transformation fixing both elliptic vertices is the identity. -/
-theorem scalarLift_two_fixed_points (g : ModularLowerGroup)
-    (h₁ : g.val modularFirstPoint=modularFirstPoint) (h₂ : g.val modularSecondPoint=modularSecondPoint) : g=1 := by
-  rcases scalarLift_first_stabilizer_cases g h₁ with he | he | he
-  · exact he
-  · rw [he] at h₂
-    have hr:=congrArg (fun z : LowerHalfPlane=>z.val.re) h₂
-    change (((-Complex.I)-1)/(-Complex.I)).re=(-Complex.I).re at hr
-    norm_num [Complex.div_re,Complex.normSq_apply] at hr
-  · have hr:=congrArg (fun z : LowerHalfPlane=>z.val.re) h₂
-    rw [he,scalarLift_lowerFirst_sq] at hr
-    change (1/(1-(-Complex.I))).re=(-Complex.I).re at hr
-    norm_num [Complex.div_re,Complex.normSq_apply] at hr
 
 /-- The two finite markings determine the holomorphic modular lift uniquely. -/
 theorem scalarLift_marked_unique (f h : UpperHalfPlane → LowerHalfPlane)
@@ -417,66 +297,8 @@ theorem scalarLift_marked_unique (f h : UpperHalfPlane → LowerHalfPlane)
     have he:=congrFun hg nativeSecondPoint
     rw [hf₂,hh₂] at he
     exact he.symm
-  rw [scalarLift_two_fixed_points g h₁ h₂] at hg
+  rw [modularLower_eq_one_of_fixed g h₁ h₂] at hg
   exact hg.symm
-
-/-- The first lower generator has exactly its distinguished fixed point. -/
-theorem scalarLift_first_fixed (z : LowerHalfPlane) (hz : (z.val-1)/z.val=z.val) : z=modularFirstPoint := by
-  let r:=modularFirstPoint.val
-  have hr : r+conj r=1 := by
-    apply Complex.ext
-    · change r.re+(conj r).re=1
-      rw [Complex.conj_re]
-      norm_num [r,modularFirstPoint]
-    · change r.im+(conj r).im=0
-      rw [Complex.conj_im]
-      ring
-  have hrr : r*conj r=1 := by
-    rw [Complex.mul_conj]
-    norm_num [r,modularFirstPoint,Complex.normSq_apply,← pow_two,div_pow]
-  have hquad : z.val^2-z.val+1=0 := by
-    have hh:=(div_eq_iff (lower_ne_zero z)).mp hz
-    linear_combination -hh
-  have hp : (z.val-r)*(z.val-conj r)=0 := by
-    calc
-      _ = z.val^2-(r+conj r)*z.val+r*conj r := by ring
-      _ = z.val^2-z.val+1 := by rw [hr,hrr]; ring
-      _ = 0 := hquad
-  rcases mul_eq_zero.mp hp with he | he
-  · exact Subtype.ext (sub_eq_zero.mp he)
-  · have he':=congrArg Complex.im (sub_eq_zero.mp he)
-    rw [Complex.conj_im] at he'
-    have hz' : z.val.im<0 := z.property
-    have hr' : r.im<0 := modularFirstPoint.property
-    linarith
-
-/-- The second lower generator has exactly its distinguished fixed point. -/
-theorem scalarLift_second_fixed (z : LowerHalfPlane) (hz : -1/z.val=z.val) : z=modularSecondPoint := by
-  have hh:=(div_eq_iff (lower_ne_zero z)).mp hz
-  have hp : (z.val+Complex.I)*(z.val-Complex.I)=0 := by
-    calc
-      _ = z.val*z.val-Complex.I^2 := by ring
-      _ = 0 := by rw [Complex.I_sq,← hh]; ring
-  rcases mul_eq_zero.mp hp with he | he
-  · apply Subtype.ext
-    exact eq_neg_of_add_eq_zero_left he
-  · have he':=congrArg Complex.im (sub_eq_zero.mp he)
-    rw [Complex.I_im] at he'
-    have hz' : z.val.im<0 := z.property
-    linarith
-
-/-- A holomorphic map with negative imaginary part is holomorphic into the lower half-plane. -/
-theorem scalarLift_lower_holomorphic (t : UpperHalfPlane → ℂ)
-    (ht : Hol baseAtlas.charts complexCharts t) (hn : ∀ z, (t z).im<0) :
-    Hol baseAtlas.charts lowerAtlas.charts (fun z=>⟨t z,hn z⟩) := by
-  have hSmooth : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ t := by
-    intro z
-    have ha:= (UpperHalfPlane.mdifferentiable_iff.mp (ht.mdifferentiable one_ne_zero)).analyticAt
-      (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
-    exact UpperHalfPlane.contMDiffAt_iff.mpr ha.contDiffAt
-  have he : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (fun z=> (⟨t z,hn z⟩ : LowerHalfPlane)) :=
-    (ContMDiff.subtypeVal_comp_iff lowerHalfPlaneOpen _).mp hSmooth
-  exact he.of_le (by simp)
 
 /-- The generator laws force the two finite markings. -/
 theorem scalarLift_condition_marking (t : UpperHalfPlane → ℂ) (ht : ScalarLiftCondition t) :
@@ -484,10 +306,10 @@ theorem scalarLift_condition_marking (t : UpperHalfPlane → ℂ) (ht : ScalarLi
   constructor
   · have he:=ht.2.2.2.1 nativeFirstPoint
     rw [nativeVertices_fixed.1] at he
-    exact congrArg Subtype.val (scalarLift_first_fixed ⟨t nativeFirstPoint,ht.2.1 _⟩ he.symm)
+    exact congrArg Subtype.val (modularFirstPoint_unique_fixed ⟨t nativeFirstPoint,ht.2.1 _⟩ he.symm)
   · have he:=ht.2.2.2.2 nativeSecondPoint
     rw [nativeVertices_fixed.2] at he
-    exact congrArg Subtype.val (scalarLift_second_fixed ⟨t nativeSecondPoint,ht.2.1 _⟩ he.symm)
+    exact congrArg Subtype.val (modularSecondPoint_unique_fixed ⟨t nativeSecondPoint,ht.2.1 _⟩ he.symm)
 
 theorem scalarLift_exists_unique : ∃! t : UpperHalfPlane → ℂ, ScalarLiftCondition t := by
   obtain ⟨f,hf,hc,h₁,h₂⟩:=scalarLift_marked_exists
@@ -498,7 +320,7 @@ theorem scalarLift_exists_unique : ∃! t : UpperHalfPlane → ℂ, ScalarLiftCo
     exact congrFun hc z
   · intro t ht
     let g : UpperHalfPlane → LowerHalfPlane:=fun z=>⟨t z,ht.2.1 z⟩
-    have hg : Hol baseAtlas.charts lowerAtlas.charts g := scalarLift_lower_holomorphic t ht.1 ht.2.1
+    have hg : Hol baseAtlas.charts lowerAtlas.charts g := hol_lowerHalfPlane_of_im_neg t ht.1 ht.2.1
     have hgc : modularCoordinate ∘ g=nativeCoarseCoordinate := funext fun z=>ht.2.2.1 z _
     have hg₁ : g nativeFirstPoint=modularFirstPoint := Subtype.ext (scalarLift_condition_marking t ht).1
     have hg₂ : g nativeSecondPoint=modularSecondPoint := Subtype.ext (scalarLift_condition_marking t ht).2
@@ -515,7 +337,7 @@ theorem scalarLift_finite_marking : scalarLift nativeFirstPoint=modularFirstPoin
     curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift nativeFirstPoint=1 ∧
     curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift nativeSecondPoint=2 := by
   let f : UpperHalfPlane → LowerHalfPlane:=fun z=>⟨scalarLift z,scalarLift_spec.2.1 z⟩
-  have hf : Hol baseAtlas.charts lowerAtlas.charts f := scalarLift_lower_holomorphic scalarLift scalarLift_spec.1 scalarLift_spec.2.1
+  have hf : Hol baseAtlas.charts lowerAtlas.charts f := hol_lowerHalfPlane_of_im_neg scalarLift scalarLift_spec.1 scalarLift_spec.2.1
   have hc : modularCoordinate ∘ f=nativeCoarseCoordinate := funext fun z=>scalarLift_spec.2.2.1 z _
   have h₁ : f nativeFirstPoint=modularFirstPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).1
   have h₂ : f nativeSecondPoint=modularSecondPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).2
@@ -545,7 +367,7 @@ def scalarCuspMap (s : UpperHalfPlane) : UpperHalfPlane :=
     simpa using neg_pos.mpr (scalarLift_spec.2.1 (nativeCuspHomeomorph.symm s))⟩
 
 theorem scalarCuspMap_holomorphic : Hol baseAtlas.charts baseAtlas.charts scalarCuspMap := by
-  have hf := scalarLift_lower_holomorphic scalarLift scalarLift_spec.1 scalarLift_spec.2.1
+  have hf := hol_lowerHalfPlane_of_im_neg scalarLift scalarLift_spec.1 scalarLift_spec.2.1
   exact lowerToUpper_biholomorphic.1.comp (hf.comp nativeCuspHomeomorph_biholomorphic.2)
 
 theorem scalarCuspMap_translation (s : UpperHalfPlane) :

@@ -653,7 +653,6 @@ private def modularHalfStrip : HalfStripStraightening (modularTriangleChamber : 
   surjective := modularStrip_surjective
   closure_eq := modularTriangleChamber_closure
 
-
 /-- A closed modular half-domain lies in the full fundamental domain. -/
 private theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClosedHalf) : z ∈ ModularGroup.fd :=
   ⟨Complex.one_le_normSq_iff.mpr hz.2.2,by
@@ -1477,6 +1476,186 @@ def modularBranchedCover : CurveBranchedCover.{0,0,0} lowerAtlas ⟨complexChart
 
 theorem modularBranchedCover_map : modularBranchedCover.map=modularCoordinate ∧
     modularBranchedCover.branchValues={0,1} := ⟨rfl,rfl⟩
+
+/-- The two modular elliptic fibres have multiplicities three and two. -/
+theorem modularCoordinate_elliptic_orders (z : LowerHalfPlane) :
+    (modularCoordinate z=0 → curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z=3) ∧
+    (modularCoordinate z=1 → curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z=2) := by
+  have hm : curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate z =
+      curveMultiplicity upperAtlas ⟨complexCharts,by infer_instance⟩ (triangleCoordinate modularTriangle) (lowerToUpper z) :=
+    modularMultiplicity_neg _ _
+  rw [hm]
+  constructor
+  · intro hz
+    have he:=hz.trans modularCoordinate_normalized.1.symm
+    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits modularTriangle _ _).mp he)
+    change g•lowerToUpper modularFirstPoint=lowerToUpper z at hg
+    rw [← hg]
+    exact (triangleMultiplicity_action modularTriangle g _).trans (triangleCoordinate_orders modularTriangle).1
+  · intro hz
+    have he:=hz.trans modularCoordinate_normalized.2.1.symm
+    obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits modularTriangle _ _).mp he)
+    change g•lowerToUpper modularSecondPoint=lowerToUpper z at hg
+    rw [← hg]
+    exact (triangleMultiplicity_action modularTriangle g _).trans (triangleCoordinate_orders modularTriangle).2.1
+
+/-- The lower modular real boundary section. -/
+def modularRealSection (t : ℝ) : LowerHalfPlane := lowerToUpper.symm (triangleRealSection modularTriangle t)
+
+/-- The lower modular real boundary section takes the prescribed coordinate value. -/
+theorem modularRealSection_value (t : ℝ) : modularCoordinate (modularRealSection t)=(t:ℂ) := by
+  change triangleCoordinate modularTriangle (lowerToUpper (lowerToUpper.symm _)) = _
+  rw [lowerToUpper.apply_symm_apply,triangleRealSection_value]
+
+/-- The lower modular real boundary section joins the two elliptic vertices. -/
+theorem modularRealSection_endpoints : modularRealSection 0=modularFirstPoint ∧ modularRealSection 1=modularSecondPoint := by
+  constructor
+  · change lowerToUpper.symm (triangleRealSection modularTriangle 0)=_
+    rw [(triangleRealSection_endpoints modularTriangle).1]
+    exact lowerToUpper.symm_apply_apply _
+  · change lowerToUpper.symm (triangleRealSection modularTriangle 1)=_
+    rw [(triangleRealSection_endpoints modularTriangle).2]
+    exact lowerToUpper.symm_apply_apply _
+
+/-- An upper-half-plane map written in ambient complex coordinates is analytic. -/
+theorem lowerValued_ambient_analytic (f : UpperHalfPlane → LowerHalfPlane)
+    (hf : Hol upperAtlas.charts lowerAtlas.charts f) (p : UpperHalfPlane) :
+    AnalyticAt ℂ (fun w : ℂ=>(f (UpperHalfPlane.ofComplex w)).val) (p:ℂ) := by
+  have hs : Hol upperAtlas.charts complexCharts (fun z=>(f z).val) := contMDiff_subtype_val.comp hf
+  exact (UpperHalfPlane.mdifferentiable_iff.mp (hs.mdifferentiable one_ne_zero)).analyticAt
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos)
+
+/-- The three possibilities for a transformation fixing the first modular vertex. -/
+theorem modularFirstPoint_stabilizer_cases (g : ModularLowerGroup) (hg : g.val modularFirstPoint=modularFirstPoint) :
+    g=1 ∨ g=modularFirstElement ∨ g=modularFirstElement^2 := by
+  classical
+  have hfix : g•lowerToUpper modularFirstPoint=lowerToUpper modularFirstPoint := by rw [modularUpperAction_on_lower,hg]
+  have hmem : g∈Subgroup.zpowers modularFirstElement := modularTriangle_first_stabilizer ▸ hfix
+  have hfin : IsOfFinOrder modularFirstElement := orderOf_pos_iff.mp (by rw [modularTriangle_orders.1]; norm_num)
+  rw [hfin.mem_zpowers_iff_mem_range_orderOf,modularTriangle_orders.1] at hmem
+  simp only [Finset.mem_image,Finset.mem_range] at hmem
+  obtain ⟨k,hk,he⟩:=hmem
+  interval_cases k <;> simp [← he]
+
+/-- The two possibilities for a transformation fixing the second modular vertex. -/
+theorem modularSecondPoint_stabilizer_cases (g : ModularLowerGroup) (hg : g.val modularSecondPoint=modularSecondPoint) :
+    g=1 ∨ g=modularSecondElement := by
+  classical
+  have hfix : g•lowerToUpper modularSecondPoint=lowerToUpper modularSecondPoint := by rw [modularUpperAction_on_lower,hg]
+  have hmem : g∈Subgroup.zpowers modularSecondElement := modularTriangle_second_stabilizer ▸ hfix
+  have hfin : IsOfFinOrder modularSecondElement := orderOf_pos_iff.mp (by rw [modularTriangle_orders.2]; norm_num)
+  rw [hfin.mem_zpowers_iff_mem_range_orderOf,modularTriangle_orders.2] at hmem
+  simp only [Finset.mem_image,Finset.mem_range] at hmem
+  obtain ⟨k,hk,he⟩:=hmem
+  interval_cases k <;> simp [← he]
+
+/-- The square of the first modular generator is its displayed inverse fractional transformation. -/
+theorem modularFirstElement_sq_apply (z : LowerHalfPlane) :
+    ((modularFirstElement^2).val z).val=1/(1-z.val) := by
+  change ((z.val-1)/z.val-1)/((z.val-1)/z.val)=1/(1-z.val)
+  have hn : z.val-1≠0 := by
+    intro he
+    apply lower_one_sub_ne_zero z
+    rw [sub_eq_zero.mp he]
+    simp
+  field_simp [lower_ne_zero z,hn,lower_one_sub_ne_zero z]
+  ring
+
+/-- The derivative of the inverse first modular generator has negative imaginary part at its vertex. -/
+theorem modularFirstElement_sq_deriv_im_neg :
+    (deriv (fun w : ℂ=>1/(1-w)) modularFirstPoint.val).im < 0 := by
+  have hn:=lower_one_sub_ne_zero modularFirstPoint
+  have hd:= (hasDerivAt_const modularFirstPoint.val (1:ℂ)).div
+    ((hasDerivAt_const modularFirstPoint.val (1:ℂ)).sub (hasDerivAt_id modularFirstPoint.val)) hn
+  have hd' : HasDerivAt (fun w : ℂ=>1/(1-w))
+      ((0*(1-modularFirstPoint.val)-1*(0-1))/(1-modularFirstPoint.val)^2) modularFirstPoint.val := hd
+  rw [hd'.deriv]
+  have he : (0*(1-modularFirstPoint.val)-1*(0-1))/(1-modularFirstPoint.val)^2 =
+      (-1-(Real.sqrt 3:ℂ)*Complex.I)/2 := by
+    have hs : (Real.sqrt 3:ℂ)^2=3 := by exact_mod_cast Real.sq_sqrt (show (0:ℝ)≤3 by norm_num)
+    have hs3 : (Real.sqrt 3:ℂ)^3=3*(Real.sqrt 3:ℂ) := by rw [pow_succ,hs]
+    rw [div_eq_iff (pow_ne_zero 2 hn)]
+    dsimp [modularFirstPoint]
+    ring_nf
+    simp only [Complex.I_sq,Complex.I_pow_three,hs,hs3]
+    ring
+  rw [he]
+  simp only [Complex.div_ofNat_im,Complex.sub_im,Complex.neg_im,Complex.one_im,
+    Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,Complex.I_im,Complex.I_re,
+    mul_one,mul_zero,add_zero,neg_zero,zero_sub]
+  exact div_neg_of_neg_of_pos (neg_neg_of_pos (Real.sqrt_pos.mpr (by norm_num))) (by norm_num)
+
+/-- A modular transformation fixing both elliptic vertices is the identity. -/
+theorem modularLower_eq_one_of_fixed (g : ModularLowerGroup)
+    (h₁ : g.val modularFirstPoint=modularFirstPoint) (h₂ : g.val modularSecondPoint=modularSecondPoint) : g=1 := by
+  rcases modularFirstPoint_stabilizer_cases g h₁ with he | he | he
+  · exact he
+  · rw [he] at h₂
+    have hr:=congrArg (fun z : LowerHalfPlane=>z.val.re) h₂
+    change (((-Complex.I)-1)/(-Complex.I)).re=(-Complex.I).re at hr
+    norm_num [Complex.div_re,Complex.normSq_apply] at hr
+  · have hr:=congrArg (fun z : LowerHalfPlane=>z.val.re) h₂
+    rw [he,modularFirstElement_sq_apply] at hr
+    change (1/(1-(-Complex.I))).re=(-Complex.I).re at hr
+    norm_num [Complex.div_re,Complex.normSq_apply] at hr
+
+/-- The first lower generator has exactly its distinguished fixed point. -/
+theorem modularFirstPoint_unique_fixed (z : LowerHalfPlane) (hz : (z.val-1)/z.val=z.val) : z=modularFirstPoint := by
+  let r:=modularFirstPoint.val
+  have hr : r+conj r=1 := by
+    apply Complex.ext
+    · change r.re+(conj r).re=1
+      rw [Complex.conj_re]
+      norm_num [r,modularFirstPoint]
+    · change r.im+(conj r).im=0
+      rw [Complex.conj_im]
+      ring
+  have hrr : r*conj r=1 := by
+    rw [Complex.mul_conj]
+    norm_num [r,modularFirstPoint,Complex.normSq_apply,← pow_two,div_pow]
+  have hquad : z.val^2-z.val+1=0 := by
+    have hh:=(div_eq_iff (lower_ne_zero z)).mp hz
+    linear_combination -hh
+  have hp : (z.val-r)*(z.val-conj r)=0 := by
+    calc
+      _ = z.val^2-(r+conj r)*z.val+r*conj r := by ring
+      _ = z.val^2-z.val+1 := by rw [hr,hrr]; ring
+      _ = 0 := hquad
+  rcases mul_eq_zero.mp hp with he | he
+  · exact Subtype.ext (sub_eq_zero.mp he)
+  · have he':=congrArg Complex.im (sub_eq_zero.mp he)
+    rw [Complex.conj_im] at he'
+    have hz' : z.val.im<0 := z.property
+    have hr' : r.im<0 := modularFirstPoint.property
+    linarith
+
+/-- The second lower generator has exactly its distinguished fixed point. -/
+theorem modularSecondPoint_unique_fixed (z : LowerHalfPlane) (hz : -1/z.val=z.val) : z=modularSecondPoint := by
+  have hh:=(div_eq_iff (lower_ne_zero z)).mp hz
+  have hp : (z.val+Complex.I)*(z.val-Complex.I)=0 := by
+    calc
+      _ = z.val*z.val-Complex.I^2 := by ring
+      _ = 0 := by rw [Complex.I_sq,← hh]; ring
+  rcases mul_eq_zero.mp hp with he | he
+  · apply Subtype.ext
+    exact eq_neg_of_add_eq_zero_left he
+  · have he':=congrArg Complex.im (sub_eq_zero.mp he)
+    rw [Complex.I_im] at he'
+    have hz' : z.val.im<0 := z.property
+    linarith
+
+/-- A holomorphic map with negative imaginary part is holomorphic into the lower half-plane. -/
+theorem hol_lowerHalfPlane_of_im_neg (t : UpperHalfPlane → ℂ)
+    (ht : Hol upperAtlas.charts complexCharts t) (hn : ∀ z, (t z).im<0) :
+    Hol upperAtlas.charts lowerAtlas.charts (fun z=>⟨t z,hn z⟩) := by
+  have hSmooth : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ t := by
+    intro z
+    have ha:= (UpperHalfPlane.mdifferentiable_iff.mp (ht.mdifferentiable one_ne_zero)).analyticAt
+      (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
+    exact UpperHalfPlane.contMDiffAt_iff.mpr ha.contDiffAt
+  have he : ContMDiff 𝓘(ℂ) 𝓘(ℂ) ∞ (fun z=> (⟨t z,hn z⟩ : LowerHalfPlane)) :=
+    (ContMDiff.subtypeVal_comp_iff lowerHalfPlaneOpen _).mp hSmooth
+  exact he.of_le (by simp)
 
 end ComplexGeometry
 end
