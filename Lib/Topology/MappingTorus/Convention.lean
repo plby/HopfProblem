@@ -26,6 +26,20 @@ noncomputable section
 open Set Function Topology
 open scoped ContDiff Manifold BigOperators
 
+namespace MappingTorus
+
+/-- Equal homeomorphisms have identified mapping tori. -/
+def torusCongr {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) :
+    _root_.MappingTorus.Torus f ≃ₜ _root_.MappingTorus.Torus g :=
+  h ▸ Homeomorph.refl _
+
+theorem torusCongr_mk {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) (p : ℝ × X) :
+    torusCongr h (_root_.MappingTorus.mk f p) = _root_.MappingTorus.mk g p := by
+  subst h
+  rfl
+
+end MappingTorus
+
 namespace MappingTorus.LatticeModel.Data
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,16 +57,6 @@ theorem conventionHomeomorph_mk (D : Data E) (c : E) (x : D.Fibre) (s : ℝ) :
 theorem conventionHomeomorph_base (D : Data E) (c : E) (z : D.Total c) :
     _root_.MappingTorus.base (D.affine c).symm (D.conventionHomeomorph c z) = D.base c z :=
   D.torusHomeomorph_base c z
-
-/-- Equal homeomorphisms have identified mapping tori. -/
-def torusCongr {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) :
-    _root_.MappingTorus.Torus f ≃ₜ _root_.MappingTorus.Torus g :=
-  h ▸ Homeomorph.refl _
-
-theorem torusCongr_mk {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f = g) (p : ℝ × X) :
-    torusCongr h (_root_.MappingTorus.mk f p) = _root_.MappingTorus.mk g p := by
-  subst h
-  rfl
 
 /-- For `c = 0` the inverse affine map is the inverse torus monodromy. -/
 private theorem affine_zero_symm (D : Data E) :
