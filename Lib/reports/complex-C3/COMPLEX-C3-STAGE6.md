@@ -6356,7 +6356,7 @@ No return; no new registered hypothesis.
 
 ## C3-N08 — Single-predicate germ-space reconciliation, 2026-10-26
 
-Commit: this boundary commit, `Use local-predicate germs for completed branched pullbacks`.
+Commit: `c2e3d6a0`, `Use local-predicate germs for completed branched pullbacks`.
 All 36 retained outputs keep their written signatures, section binders, public visibility
 and displayed representation bodies. `completedPullbackEvaluation_germ`, projection local
 homeomorphy, both branch trivializations, and the section arguments use N51. A private
@@ -6378,3 +6378,27 @@ Archive check: `env lean Unused/Geometry/Complex/Surface/BranchedCover.lean` →
 retired output's axiom line is `[propext, Classical.choice, Quot.sound]`.
 Source comparison confirms every retained definition/structure body and binder unchanged.
 No return and no new registered hypothesis.
+
+## C3-N09 — Meromorphic roots through the generic germ space, 2026-10-26
+
+Commit: this boundary commit, `Use the etale germ space for meromorphic roots`.
+All five mathematical outputs retain their exact frozen types. The root carrier is
+`GermSpace.Total` for the conjunction of normal-form meromorphy and the power equation;
+local branch classification, evaluation, and the covering use N51. The analytic root
+arguments are unchanged. The recorded explicit imports are present.
+
+With both concrete consumers rewired, the complete old 17-declaration two-predicate block
+was moved verbatim from BranchedCover to `Unused/Topology/GermSpace.lean`, including
+its original context. The existing Unused BranchedCover imports that archive so its
+old proofs stay verbatim. No production file imports `Unused/`.
+
+Focused check: `build Lib.Geometry.Complex.Surface.MeromorphicRoot` →
+`Build completed successfully (8735 jobs).`
+Archive check: `build Unused.Topology.GermSpace Unused.Geometry.Complex.Surface.BranchedCover`
+→ `Build completed successfully (8735 jobs).`
+Independent importing consumer `env lean .../scratch/N09Consumer.lean`: exit 0.
+All five theorem types are copied literally from the record and inhabited by the
+production constants; every public axiom set is `[propext, Classical.choice, Quot.sound]`.
+The first redirected consumer run left an empty log; the independently repeated
+consumer run above produced the complete five type/axiom lines and exited 0.
+No return and no registered hypothesis.
