@@ -14,7 +14,11 @@ import Mathlib
   `contDiffOn_transition`, `isManifold`, `contMDiff_project`, `contMDiff_of_comp`,
   `contMDiffOn_of_comp` are stated over an arbitrary nontrivially normed field `𝕜` (generalised from
   `ℂ` on 2026-10-14, proofs unchanged; the restatement `Center/Native/Smooth/QuotientManifold.lean`
-  was deleted), and `contMDiffOn_of_comp_of_image` came from the same module.
+  was deleted), and `contMDiffOn_of_comp_of_image` came from the same module.  The
+  discrete-quotient statements `contDiffOn_of_sub_mem_discrete`, `DiscreteQuotient.isManifold`,
+  `DiscreteQuotient.contMDiff_mkQ` and `DiscreteQuotient.contMDiff_of_comp_mkQ` are likewise stated
+  over `𝕜` (generalised from `ℂ` on 2026-10-26, proofs unchanged; the pointwise
+  `DiscreteQuotient.contMDiffAt_of_comp_mkQ` carries the proof of the last one).
 -/
 
 
@@ -28,9 +32,10 @@ noncomputable section
 /-! ### Discrete-quotient smoothness -/
 
 /-- A continuous map differing from the identity by a discrete-submodule value is smooth. -/
-theorem contDiffOn_of_sub_mem_discrete {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+theorem contDiffOn_of_sub_mem_discrete {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (L : Submodule ℤ E) [DiscreteTopology L] {f : E → E} {s : Set E} (hf : ContinuousOn f s)
-    (hL : ∀ x ∈ s, f x - x ∈ L) (n : ℕ∞ω) : ContDiffOn ℂ n f s := by
+    (hL : ∀ x ∈ s, f x - x ∈ L) (n : ℕ∞ω) : ContDiffOn 𝕜 n f s := by
   let g : s → L := fun x => ⟨f x - x, hL x x.property⟩
   have hg : Continuous g := (hf.domRestrict.sub continuous_subtype_val).subtype_mk _
   have hg' : IsLocallyConstant g := (IsLocallyConstant.iff_continuous g).mpr hg
@@ -424,26 +429,28 @@ theorem DiscreteQuotient.transition_sub_mem {E : Type*} [NormedAddCommGroup E] (
   simpa only [OpenPartialHomeomorph.symm_symm, chart_symm, Set.mem_preimage] using hz.2
 
 /-- The quotient by a discrete submodule is a smooth manifold. -/
-instance DiscreteQuotient.isManifold {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+instance DiscreteQuotient.isManifold {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (L : Submodule ℤ E) [DiscreteTopology L] (n : ℕ∞ω) :
-    IsManifold (modelWithCornersSelf ℂ E) n (E ⧸ L) := by
+    IsManifold (modelWithCornersSelf 𝕜 E) n (E ⧸ L) := by
   apply isManifold_of_contDiffOn
   intro e e' he he'
   obtain ⟨x, rfl⟩ := he
   obtain ⟨y, rfl⟩ := he'
   have h :=
-    contDiffOn_of_sub_mem_discrete L ((chart L x).symm.trans (chart L y)).continuousOn
+    contDiffOn_of_sub_mem_discrete (𝕜 := 𝕜) L ((chart L x).symm.trans (chart L y)).continuousOn
       (transition_sub_mem L x y) n
   simpa using h
 
 /-- The quotient map `mkQ` is smooth. -/
-theorem DiscreteQuotient.contMDiff_mkQ {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+theorem DiscreteQuotient.contMDiff_mkQ {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (L : Submodule ℤ E) [DiscreteTopology L] (n : ℕ∞ω) :
-    ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) n (L.mkQ : E → E ⧸ L) := by
+    ContMDiff (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E) n (L.mkQ : E → E ⧸ L) := by
   apply contMDiff_iff.mpr
   refine ⟨L.continuous_mkQ, ?_⟩
   intro x y
-  have h : ContDiffOn ℂ n (chart L y ∘ L.mkQ) (L.mkQ ⁻¹' (chart L y).source) := by
+  have h : ContDiffOn 𝕜 n (chart L y ∘ L.mkQ) (L.mkQ ⁻¹' (chart L y).source) := by
     apply contDiffOn_of_sub_mem_discrete L
     · exact (chart L y).continuousOn.comp L.continuous_mkQ.continuousOn (fun z hz => hz)
     · intro z hz
@@ -451,18 +458,29 @@ theorem DiscreteQuotient.contMDiff_mkQ {E : Type*} [NormedAddCommGroup E] [Norme
   have hchart : chartAt E y = chart L y := rfl
   simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chartAt_self_eq] using h
 
-/-- A map out of the quotient is smooth when its composition with `mkQ` is. -/
-theorem DiscreteQuotient.contMDiff_of_comp_mkQ {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℂ E] (L : Submodule ℤ E) [DiscreteTopology L] {F H M : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℂ F] [TopologicalSpace H] [TopologicalSpace M]
-    [ChartedSpace H M] (I : ModelWithCorners ℂ F H) (n : ℕ∞ω) {f : E ⧸ L → M}
-    (hf : ContMDiff (modelWithCornersSelf ℂ E) I n (f ∘ L.mkQ)) :
-    ContMDiff (modelWithCornersSelf ℂ E) I n f := by
-  intro x
+/-- A map out of the quotient is smooth at a point when its composition with `mkQ` is smooth at
+the chart image of that point. -/
+theorem DiscreteQuotient.contMDiffAt_of_comp_mkQ {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace 𝕜 E] (L : Submodule ℤ E) [DiscreteTopology L] {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] (I : ModelWithCorners 𝕜 F H) (n : ℕ∞ω) {f : E ⧸ L → M} (x : E ⧸ L)
+    (hf : ContMDiffAt (modelWithCornersSelf 𝕜 E) I n (f ∘ L.mkQ) (chart L x x)) :
+    ContMDiffAt (modelWithCornersSelf 𝕜 E) I n f x := by
   rw [contMDiffAt_iff_source]
   have hchart : chartAt E x = chart L x := rfl
   simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chart_symm] using
-    (hf.contMDiffAt.contMDiffWithinAt (s := Set.univ) (x := chart L x x))
+    (hf.contMDiffWithinAt (s := Set.univ))
+
+/-- A map out of the quotient is smooth when its composition with `mkQ` is. -/
+theorem DiscreteQuotient.contMDiff_of_comp_mkQ {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+    {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace 𝕜 E] (L : Submodule ℤ E) [DiscreteTopology L] {F H M : Type*}
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] (I : ModelWithCorners 𝕜 F H) (n : ℕ∞ω) {f : E ⧸ L → M}
+    (hf : ContMDiff (modelWithCornersSelf 𝕜 E) I n (f ∘ L.mkQ)) :
+    ContMDiff (modelWithCornersSelf 𝕜 E) I n f := fun x =>
+  contMDiffAt_of_comp_mkQ L I n x (hf _)
 
 /-- The quotient by a discrete submodule is an additive Lie group. -/
 instance DiscreteQuotient.lieAddGroup {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]

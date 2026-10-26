@@ -26,63 +26,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace Data
 
-/-- A continuous map differing from the identity by values in a discrete submodule is smooth. -/
-private theorem contDiffOn_of_sub_mem (L : Submodule ℤ E) [DiscreteTopology L] {f : E → E}
-    {s : Set E} (hf : ContinuousOn f s) (hL : ∀ x ∈ s, f x - x ∈ L) :
-    ContDiffOn ℝ ∞ f s := by
-  let g : s → L := fun x => ⟨f x - x, hL x x.property⟩
-  have hg : Continuous g := (hf.domRestrict.sub continuous_subtype_val).subtype_mk _
-  have hg' : IsLocallyConstant g := (IsLocallyConstant.iff_continuous g).mpr hg
-  intro x hx
-  have heq : ∀ᶠ y in 𝓝[s] x, f y - y = f x - x := by
-    apply (eventually_nhds_subtype_iff s ⟨x, hx⟩ _).mp
-    exact (hg'.eventually_eq ⟨x, hx⟩).mono fun y hy => congrArg Subtype.val hy
-  apply
-    (contDiff_id.add contDiff_const).contDiffWithinAt.congr_of_eventuallyEq_of_mem (s := s) (f :=
-      fun y => y + (f x - x)) ?_ hx
-  exact heq.mono fun y hy => (sub_eq_iff_eq_add.mp hy).trans (add_comm _ _)
-
-/-- The torus is a real smooth manifold for the quotient charts. -/
-private theorem isManifold_fibre (L : Submodule ℤ E) [DiscreteTopology L] :
-    IsManifold (𝓘(ℝ, E)) ∞ (E ⧸ L) := by
-  apply isManifold_of_contDiffOn
-  intro e e' he he'
-  obtain ⟨x, rfl⟩ := he
-  obtain ⟨y, rfl⟩ := he'
-  have h :=
-    contDiffOn_of_sub_mem L
-      ((DiscreteQuotient.chart L x).symm.trans (DiscreteQuotient.chart L y)).continuousOn
-      (DiscreteQuotient.transition_sub_mem L x y)
-  simpa using h
-
-/-- The real quotient map is smooth. -/
-private theorem contMDiff_mkQ (L : Submodule ℤ E) [DiscreteTopology L] :
-    ContMDiff (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ (L.mkQ : E → E ⧸ L) := by
-  have := isManifold_fibre L
-  apply contMDiff_iff.mpr
-  refine ⟨L.continuous_mkQ, ?_⟩
-  intro x y
-  have h : ContDiffOn ℝ ∞ (DiscreteQuotient.chart L y ∘ L.mkQ)
-      (L.mkQ ⁻¹' (DiscreteQuotient.chart L y).source) := by
-    apply contDiffOn_of_sub_mem L
-    · exact (DiscreteQuotient.chart L y).continuousOn.comp L.continuous_mkQ.continuousOn
-        (fun z hz => hz)
-    · intro z hz
-      exact (Submodule.Quotient.eq L).mp (DiscreteQuotient.mkQ_chart L y (L.mkQ z) hz)
-  have hchart : chartAt E y = DiscreteQuotient.chart L y := rfl
-  simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, chartAt_self_eq] using h
-
-/-- A map out of the torus is smooth at a point when its composition with the quotient map is
-smooth at the chart image of that point. -/
-private theorem contMDiffAt_of_comp_mkQ (L : Submodule ℤ E) [DiscreteTopology L] {f : E ⧸ L → E}
-    (x : E ⧸ L) (hf : ContMDiffAt (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ (f ∘ L.mkQ)
-      (DiscreteQuotient.chart L x x)) :
-    ContMDiffAt (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ f x := by
-  rw [contMDiffAt_iff_source]
-  have hchart : chartAt E x = DiscreteQuotient.chart L x := rfl
-  simpa [extChartAt, OpenPartialHomeomorph.extend, hchart, DiscreteQuotient.chart_symm] using
-    (hf.contMDiffWithinAt (s := Set.univ))
-
 /-- Local inverses of the real quotient map are smooth. -/
 private theorem contMDiffOn_localInverse (L : Submodule ℤ E) [DiscreteTopology L] (a : E) :
     ContMDiffOn (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞
@@ -91,7 +34,7 @@ private theorem contMDiffOn_localInverse (L : Submodule ℤ E) [DiscreteTopology
   set e := (DiscreteQuotient.quotient_localHomeomorph L).localInverseAt a
   intro y hy
   apply ContMDiffAt.contMDiffWithinAt
-  apply contMDiffAt_of_comp_mkQ L y
+  apply DiscreteQuotient.contMDiffAt_of_comp_mkQ L 𝓘(ℝ, E) ∞ y
   have hw : L.mkQ (DiscreteQuotient.chart L y y) = y :=
     DiscreteQuotient.mkQ_chart L y y (mem_chart_source E y)
   have hopen : IsOpen (L.mkQ ⁻¹' e.source) := e.open_source.preimage L.continuous_mkQ
@@ -100,7 +43,7 @@ private theorem contMDiffOn_localInverse (L : Submodule ℤ E) [DiscreteTopology
     rw [hw]
     exact hy
   have h : ContDiffOn ℝ ∞ (e ∘ L.mkQ) (L.mkQ ⁻¹' e.source) := by
-    apply contDiffOn_of_sub_mem L
+    apply contDiffOn_of_sub_mem_discrete L
     · exact e.continuousOn.comp L.continuous_mkQ.continuousOn (fun z hz => hz)
     · intro z hz
       have h := (DiscreteQuotient.quotient_localHomeomorph L).apply_localInverseAt_of_mem
@@ -121,8 +64,7 @@ theorem lattice_smooth (D : Data E) [DiscreteTopology D.lattice] :
     IsManifold (𝓘(ℝ, E)) ∞ D.Fibre ∧
       ContMDiff (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ (D.lattice.mkQ : E → D.Fibre) ∧
       IsLocalDiffeomorph (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ (D.lattice.mkQ : E → D.Fibre) := by
-  refine ⟨isManifold_fibre D.lattice, contMDiff_mkQ D.lattice, ?_⟩
-  have := isManifold_fibre D.lattice
+  refine ⟨DiscreteQuotient.isManifold D.lattice ∞, DiscreteQuotient.contMDiff_mkQ D.lattice ∞, ?_⟩
   intro x
   set hq := DiscreteQuotient.quotient_localHomeomorph D.lattice
   let Φ : PartialDiffeomorph (𝓘(ℝ, E)) (𝓘(ℝ, E)) E D.Fibre ∞ :=
@@ -133,7 +75,7 @@ theorem lattice_smooth (D : Data E) [DiscreteTopology D.lattice] :
         change ContMDiffOn (𝓘(ℝ, E)) (𝓘(ℝ, E)) ∞ (hq.localInverseAt x).symm
           (hq.localInverseAt x).target
         rw [hq.localInverseAt_symm]
-        exact (contMDiff_mkQ D.lattice).contMDiffOn
+        exact (DiscreteQuotient.contMDiff_mkQ D.lattice ∞).contMDiffOn
       contMDiffOn_invFun := contMDiffOn_localInverse D.lattice x }
   refine ⟨Φ, hq.self_mem_localInverseAt_target, ?_⟩
   intro y _
@@ -233,7 +175,6 @@ theorem lift_smooth (D : Data E) [DiscreteTopology D.lattice]
     (I : ModelWithCorners ℝ F H) (f : U → D.Fibre) (b : C(U, E))
     (hf : ContMDiff I (𝓘(ℝ, E)) ∞ f) (hb : ∀ y, D.lattice.mkQ (b y) = f y) :
     ContMDiff I (𝓘(ℝ, E)) ∞ b := by
-  have := isManifold_fibre D.lattice
   intro y
   set hq := DiscreteQuotient.quotient_localHomeomorph D.lattice
   set e := hq.localInverseAt (b y)
