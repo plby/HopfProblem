@@ -1,0 +1,52 @@
+# K1 Stage 6 — progress
+
+Ledger `/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md`
+(SHA-256 `ee2061ea…4365`, verified), base `center/native` @ `304a1391`.
+Receipt: `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md` (per-boundary entries, supplier signatures).
+
+## Done
+- B01 (N01–N05) `Lib/Algebra/MarkedLatticeExtensions/Basic.lean` — `9e341e40`.
+- B02 (N06–N08) `Lib/Algebra/MarkedLatticeExtensions/Gauge.lean` — `9919fc8a`.
+- B03 (N09–N12) `Lib/Algebra/MarkedLatticeExtensions/Normalization.lean` — `ef90736c`.
+- B04 (N13–N15) `Lib/RepresentationTheory/CyclicFreeProduct.lean` — `9b6de8e6`.
+- B05 (N16–N20) `Lib/GroupTheory/AffineLatticeExtension/Basic.lean` — `58e0500d`.
+- B06 (N21–N25) `Lib/GroupTheory/AffineLatticeExtension/Classification.lean` — `ce746688`.
+- B07 (N26–N29) `Lib/Algebra/MarkedLatticeExtensions/Quotients.lean` — `43ba6075`.
+- B08 (N30–N34) `Lib/LinearAlgebra/SquareZero/Quotient.lean` — `dbffef43`.
+- B09 (N35–N40) `Lib/LinearAlgebra/ExteriorPower/VolumeDuality.lean` — `8002b0e2`.
+- B10 (N41) `Lib/RepresentationTheory/MarkedExtensionCohomology.lean` — `11e8090f`.
+- B11 (N42–N43) `Center/Native/Algebra/MarkedExtension.lean` — `825cced0`.
+- B12 (N44–N45) `Center/Native/Algebra/AffineDeckComparison.lean` — `f7b5af3a`.
+- B13 (N46) `Center/Native/Algebra/ExteriorForm.lean` — `f5cb6715`.
+- B14 (N47) `Center/Native/Algebra/SquareZeroQuotient.lean` — `824ab09e`.
+
+## Next
+- none: all fourteen boundaries and all eleven review-fix items done; checks recorded in the receipt ("Review fixes"). Remaining: the coordinator's merge and the owner/ledger decisions listed there (M3, M4 remainder, unused hypotheses, §6 simplifications).
+
+## Review fixes (2026-10-24) — complete
+Task list from the zero-context review `~/s6-notes/review/stage6-algebra-K1-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES), in this order; one commit per item.
+1. H1 trailing whitespace (Quotients.lean, Classification.lean) — done
+2. H2 `open CategoryTheory Topology` → `open CategoryTheory` (Quotients.lean) — done (`Topology` scope unused)
+3. H4 + M8 linter residue and template context noise — done (no-op `change`, unreachable `ring`, `simpa`, binder `b` of `topMul_ιMulti_two`, unused simp args, `letI`/`haveI`, `ext x`; one header block per file; remaining warnings are the recorded unused hypotheses only)
+4. M1 `extract_congr` → Lib/Algebra/MarkedLatticeExtensions/Basic.lean — done (now `MarkedLatticeExtension.extract_congr`)
+5. M6 wrong-file helpers moved to their natural files — done (89f1a723, b935ca44, ea825df8, 976aa60a, c918eaf4; `ofFn_*`, `homeomorphToPerm` stay, `raw_mark_counterexample` is a recorded output)
+6. M7 proof-only helpers of Classification.lean made `private` — done (8bf533f9; 30 private, the rest listed in the receipt)
+7. H3 four dead `rfl` lemmas → `Unused/` (or kept if recorded) — done (none recorded; moved to Unused/Algebra/MarkedLatticeExtensions/Quotients.lean and Unused/Center/Native/Algebra/AffineDeckComparison.lean)
+8. M4 (deletion part) `wedge_ιMulti_two` replaced by `topMul_ιMulti_two` — done
+9. M2 + M9 docstrings (`nativeKernelAction`, ExteriorForm pullback remark) — done
+10. M5 receipt: N46 suppliers `map_top_eq_det_smul`, `volumeEquiv` — done
+11. Receipt paragraphs M3, M4 remainder, unused hypotheses, consumer notes C1–C5 — done
+
+## Blocked / returns
+- none.
+
+## How to resume
+Per boundary: extract the node `signature` blocks from ledger §2, copy them verbatim (namespace,
+universe and variable lines per node), supply proofs, register the module in `Lib.lean`
+(resp. `Center.lean`), append `#check @`/`#print axioms` probes of the §3 output list to
+`Lib/AxiomAudit.lean` (resp. `Center/Proof/AxiomAudit.lean`), `lake.sh build <module>`,
+`#print axioms` of all outputs, commit, update this file and the receipt.
+Scratch tools (not committed) in `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1/`: `sig/Nxx.lean`
+(extracted signatures), `out_Bxx.txt` (§3 output lists), `check_sig.py Nxx,… file` (containment
+check), `register.py Bxx module lib|center`, `axcheck.sh Bxx`, `finish.py`, `commit.sh`.

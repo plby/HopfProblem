@@ -15,12 +15,14 @@ import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
+import Unused.Algebra.MarkedLatticeExtensions.Quotients
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
 import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
+import Unused.Center.Native.Algebra.AffineDeckComparison
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 
 /-!
@@ -69,6 +71,10 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
+* `Unused.Algebra.MarkedLatticeExtensions.Quotients`,
+  `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
+  lattice tori and of the native deck realization that nothing uses (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one

@@ -13146,3 +13146,597 @@ is an evidence command rather than library content.
 #print axioms ProjectorExchange.counterexample_eigenvalues
 #check @ProjectorExchange.orientationSign_reversePair
 #print axioms ProjectorExchange.orientationSign_reversePair
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Basic` (marked lattice extensions, B01) -/
+
+#check @MarkedLatticeExtension.Aut
+#print axioms MarkedLatticeExtension.Aut
+#check @MarkedLatticeExtension.MarkedExtension
+#print axioms MarkedLatticeExtension.MarkedExtension
+#check @MarkedLatticeExtension.Presentation
+#print axioms MarkedLatticeExtension.Presentation
+#check @MarkedLatticeExtension.MarkedIso
+#print axioms MarkedLatticeExtension.MarkedIso
+#check @MarkedLatticeExtension.kernelAction
+#print axioms MarkedLatticeExtension.kernelAction
+#check @MarkedLatticeExtension.kernelAction_apply
+#print axioms MarkedLatticeExtension.kernelAction_apply
+#check @MarkedLatticeExtension.splitEquiv
+#print axioms MarkedLatticeExtension.splitEquiv
+#check @MarkedLatticeExtension.splitEquiv_apply
+#print axioms MarkedLatticeExtension.splitEquiv_apply
+#check @MarkedLatticeExtension.splitEquiv_symm
+#print axioms MarkedLatticeExtension.splitEquiv_symm
+#check @MarkedLatticeExtension.kernel_lattice
+#print axioms MarkedLatticeExtension.kernel_lattice
+#check @MarkedLatticeExtension.extract
+#print axioms MarkedLatticeExtension.extract
+#check @MarkedLatticeExtension.extract_equations
+#print axioms MarkedLatticeExtension.extract_equations
+#check @MarkedLatticeExtension.extract_charge
+#print axioms MarkedLatticeExtension.extract_charge
+#check @MarkedLatticeExtension.triangular
+#print axioms MarkedLatticeExtension.triangular
+#check @MarkedLatticeExtension.reconstruct
+#print axioms MarkedLatticeExtension.reconstruct
+#check @MarkedLatticeExtension.reconstruct_apply
+#print axioms MarkedLatticeExtension.reconstruct_apply
+#check @MarkedLatticeExtension.reconstruct_lattice
+#print axioms MarkedLatticeExtension.reconstruct_lattice
+#check @MarkedLatticeExtension.triangular_apply
+#print axioms MarkedLatticeExtension.triangular_apply
+#check @MarkedLatticeExtension.triangular_symm_apply
+#print axioms MarkedLatticeExtension.triangular_symm_apply
+#check @MarkedLatticeExtension.reconstruct_data
+#print axioms MarkedLatticeExtension.reconstruct_data
+#check @MarkedLatticeExtension.reconstructionIso
+#print axioms MarkedLatticeExtension.reconstructionIso
+#check @MarkedLatticeExtension.extract_reconstruct
+#print axioms MarkedLatticeExtension.extract_reconstruct
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Gauge` (marked lattice extensions, B02) -/
+
+#check @MarkedLatticeExtension.gauge
+#print axioms MarkedLatticeExtension.gauge
+#check @MarkedLatticeExtension.gaugeMap
+#print axioms MarkedLatticeExtension.gaugeMap
+#check @MarkedLatticeExtension.gaugeIso
+#print axioms MarkedLatticeExtension.gaugeIso
+#check @MarkedLatticeExtension.splitting_change
+#print axioms MarkedLatticeExtension.splitting_change
+#check @MarkedLatticeExtension.splitting_torsor
+#print axioms MarkedLatticeExtension.splitting_torsor
+#check @MarkedLatticeExtension.gauge_data
+#print axioms MarkedLatticeExtension.gauge_data
+#check @MarkedLatticeExtension.gaugeMap_apply
+#print axioms MarkedLatticeExtension.gaugeMap_apply
+#check @MarkedLatticeExtension.PresentationIso
+#print axioms MarkedLatticeExtension.PresentationIso
+#check @MarkedLatticeExtension.comparisonMap
+#print axioms MarkedLatticeExtension.comparisonMap
+#check @MarkedLatticeExtension.comparisonIso
+#print axioms MarkedLatticeExtension.comparisonIso
+#check @MarkedLatticeExtension.comparison_coherence
+#print axioms MarkedLatticeExtension.comparison_coherence
+#check @MarkedLatticeExtension.gauge_coherence
+#print axioms MarkedLatticeExtension.gauge_coherence
+#check @MarkedLatticeExtension.comparisonMap_apply
+#print axioms MarkedLatticeExtension.comparisonMap_apply
+#check @MarkedLatticeExtension.PresentationObject
+#print axioms MarkedLatticeExtension.PresentationObject
+#check @MarkedLatticeExtension.ExtensionObject
+#print axioms MarkedLatticeExtension.ExtensionObject
+#check @MarkedLatticeExtension.presentationGroupoid
+#print axioms MarkedLatticeExtension.presentationGroupoid
+#check @MarkedLatticeExtension.extensionGroupoid
+#print axioms MarkedLatticeExtension.extensionGroupoid
+#check @MarkedLatticeExtension.reconstructionFunctor
+#print axioms MarkedLatticeExtension.reconstructionFunctor
+#check @MarkedLatticeExtension.reconstructionEquivalence
+#print axioms MarkedLatticeExtension.reconstructionEquivalence
+#check @MarkedLatticeExtension.reconstructionEquivalence_functor
+#print axioms MarkedLatticeExtension.reconstructionEquivalence_functor
+#check @MarkedLatticeExtension.all_isomorphisms
+#print axioms MarkedLatticeExtension.all_isomorphisms
+#check @MarkedLatticeExtension.all_isomorphisms_apply
+#print axioms MarkedLatticeExtension.all_isomorphisms_apply
+#check @MarkedLatticeExtension.restrictPresentation
+#print axioms MarkedLatticeExtension.restrictPresentation
+#check @MarkedLatticeExtension.restrict_gauge
+#print axioms MarkedLatticeExtension.restrict_gauge
+#check @MarkedLatticeExtension.fixed_ends_iso_iff
+#print axioms MarkedLatticeExtension.fixed_ends_iso_iff
+#check @MarkedLatticeExtension.presentation_groupoid_composition
+#print axioms MarkedLatticeExtension.presentation_groupoid_composition
+#check @MarkedLatticeExtension.extension_groupoid_composition
+#print axioms MarkedLatticeExtension.extension_groupoid_composition
+#check @MarkedLatticeExtension.reconstructionFunctor_obj
+#print axioms MarkedLatticeExtension.reconstructionFunctor_obj
+#check @MarkedLatticeExtension.reconstructionFunctor_map
+#print axioms MarkedLatticeExtension.reconstructionFunctor_map
+#check @MarkedLatticeExtension.restrict_reconstruct_data
+#print axioms MarkedLatticeExtension.restrict_reconstruct_data
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Normalization` (marked lattice extensions, B03) -/
+
+#check @MarkedLatticeExtension.cocycles
+#print axioms MarkedLatticeExtension.cocycles
+#check @MarkedLatticeExtension.coboundary
+#print axioms MarkedLatticeExtension.coboundary
+#check @MarkedLatticeExtension.H1
+#print axioms MarkedLatticeExtension.H1
+#check @MarkedLatticeExtension.markedStabilizer
+#print axioms MarkedLatticeExtension.markedStabilizer
+#check @MarkedLatticeExtension.automorphismParameters
+#print axioms MarkedLatticeExtension.automorphismParameters
+#check @MarkedLatticeExtension.equivariant_splitting_iff
+#print axioms MarkedLatticeExtension.equivariant_splitting_iff
+#check @MarkedLatticeExtension.raw_mark_counterexample
+#print axioms MarkedLatticeExtension.raw_mark_counterexample
+#check @MarkedLatticeExtension.unmarkedPresentation
+#print axioms MarkedLatticeExtension.unmarkedPresentation
+#check @MarkedLatticeExtension.undecorated_classification
+#print axioms MarkedLatticeExtension.undecorated_classification
+#check @MarkedLatticeExtension.automorphismParameters_action
+#print axioms MarkedLatticeExtension.automorphismParameters_action
+#check @MarkedLatticeExtension.cocycles_mem
+#print axioms MarkedLatticeExtension.cocycles_mem
+#check @MarkedLatticeExtension.coboundary_apply
+#print axioms MarkedLatticeExtension.coboundary_apply
+#check @MarkedLatticeExtension.markedStabilizer_mem
+#print axioms MarkedLatticeExtension.markedStabilizer_mem
+#check @MarkedLatticeExtension.signAction
+#print axioms MarkedLatticeExtension.signAction
+#check @MarkedLatticeExtension.signAction_generator
+#print axioms MarkedLatticeExtension.signAction_generator
+#check @MarkedLatticeExtension.signPresentation
+#print axioms MarkedLatticeExtension.signPresentation
+#check @MarkedLatticeExtension.signWrongPresentation
+#print axioms MarkedLatticeExtension.signWrongPresentation
+#check @MarkedLatticeExtension.sign_marked_counterexample
+#print axioms MarkedLatticeExtension.sign_marked_counterexample
+#check @MarkedLatticeExtension.fixed_mark_iff
+#print axioms MarkedLatticeExtension.fixed_mark_iff
+#check @MarkedLatticeExtension.cocycle_pow
+#print axioms MarkedLatticeExtension.cocycle_pow
+#check @MarkedLatticeExtension.cocycle_norm_eq_zero
+#print axioms MarkedLatticeExtension.cocycle_norm_eq_zero
+#check @MarkedLatticeExtension.fixed_mark_gauge
+#print axioms MarkedLatticeExtension.fixed_mark_gauge
+#check @MarkedLatticeExtension.unit_mark_normalization
+#print axioms MarkedLatticeExtension.unit_mark_normalization
+#check @MarkedLatticeExtension.unit_mark_rigidity
+#print axioms MarkedLatticeExtension.unit_mark_rigidity
+#check @MarkedLatticeExtension.signed_character_unique
+#print axioms MarkedLatticeExtension.signed_character_unique
+#check @MarkedLatticeExtension.character_counterexamples
+#print axioms MarkedLatticeExtension.character_counterexamples
+#check @MarkedLatticeExtension.primitive_invariant_characters
+#print axioms MarkedLatticeExtension.primitive_invariant_characters
+
+/-! ## `Lib.RepresentationTheory.CyclicFreeProduct` (marked lattice extensions, B04) -/
+
+#check @MarkedLatticeExtension.norm
+#print axioms MarkedLatticeExtension.norm
+#check @MarkedLatticeExtension.triangular_pow
+#print axioms MarkedLatticeExtension.triangular_pow
+#check @MarkedLatticeExtension.triangular_pow_eq_one_iff
+#print axioms MarkedLatticeExtension.triangular_pow_eq_one_iff
+#check @MarkedLatticeExtension.norm_apply
+#print axioms MarkedLatticeExtension.norm_apply
+#check @MarkedLatticeExtension.CyclicFactors
+#print axioms MarkedLatticeExtension.CyclicFactors
+#check @MarkedLatticeExtension.CyclicFreeProduct
+#print axioms MarkedLatticeExtension.CyclicFreeProduct
+#check @MarkedLatticeExtension.cyclicGenerator
+#print axioms MarkedLatticeExtension.cyclicGenerator
+#check @MarkedLatticeExtension.finite_presentation_criterion
+#print axioms MarkedLatticeExtension.finite_presentation_criterion
+#check @MarkedLatticeExtension.norm_gauge
+#print axioms MarkedLatticeExtension.norm_gauge
+#check @MarkedLatticeExtension.finite_coordinate_criterion
+#print axioms MarkedLatticeExtension.finite_coordinate_criterion
+#check @MarkedLatticeExtension.reducedWordEquiv
+#print axioms MarkedLatticeExtension.reducedWordEquiv
+#check @MarkedLatticeExtension.binaryCyclicEquiv
+#print axioms MarkedLatticeExtension.binaryCyclicEquiv
+#check @MarkedLatticeExtension.binaryCyclicEquiv_generators
+#print axioms MarkedLatticeExtension.binaryCyclicEquiv_generators
+#check @MarkedLatticeExtension.cocycle_word
+#print axioms MarkedLatticeExtension.cocycle_word
+#check @MarkedLatticeExtension.representation_word
+#print axioms MarkedLatticeExtension.representation_word
+#check @MarkedLatticeExtension.reducedWord_product
+#print axioms MarkedLatticeExtension.reducedWord_product
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.Basic` (marked lattice extensions, B05) -/
+
+#check @MarkedLatticeExtension.RealSpace
+#print axioms MarkedLatticeExtension.RealSpace
+#check @MarkedLatticeExtension.realSpaceTopology
+#print axioms MarkedLatticeExtension.realSpaceTopology
+#check @MarkedLatticeExtension.latticeInclusion
+#print axioms MarkedLatticeExtension.latticeInclusion
+#check @MarkedLatticeExtension.realMap
+#print axioms MarkedLatticeExtension.realMap
+#check @MarkedLatticeExtension.realEquiv
+#print axioms MarkedLatticeExtension.realEquiv
+#check @MarkedLatticeExtension.LatticeTorus
+#print axioms MarkedLatticeExtension.LatticeTorus
+#check @MarkedLatticeExtension.torusMk
+#print axioms MarkedLatticeExtension.torusMk
+#check @MarkedLatticeExtension.FiniteAffineData
+#print axioms MarkedLatticeExtension.FiniteAffineData
+#check @MarkedLatticeExtension.latticeAction
+#print axioms MarkedLatticeExtension.latticeAction
+#check @MarkedLatticeExtension.realAction
+#print axioms MarkedLatticeExtension.realAction
+#check @MarkedLatticeExtension.torusLinearAction
+#print axioms MarkedLatticeExtension.torusLinearAction
+#check @MarkedLatticeExtension.affineTorusAction
+#print axioms MarkedLatticeExtension.affineTorusAction
+#check @MarkedLatticeExtension.affineCocycle
+#print axioms MarkedLatticeExtension.affineCocycle
+#check @MarkedLatticeExtension.affineShift
+#print axioms MarkedLatticeExtension.affineShift
+#check @MarkedLatticeExtension.affine_action_formulas
+#print axioms MarkedLatticeExtension.affine_action_formulas
+#check @MarkedLatticeExtension.finite_affine_iterate
+#print axioms MarkedLatticeExtension.finite_affine_iterate
+#check @MarkedLatticeExtension.latticeInclusion_injective
+#print axioms MarkedLatticeExtension.latticeInclusion_injective
+#check @MarkedLatticeExtension.realMap_tmul
+#print axioms MarkedLatticeExtension.realMap_tmul
+#check @MarkedLatticeExtension.realEquiv_tmul
+#print axioms MarkedLatticeExtension.realEquiv_tmul
+#check @MarkedLatticeExtension.affineShift_def
+#print axioms MarkedLatticeExtension.affineShift_def
+#check @MarkedLatticeExtension.Deck
+#print axioms MarkedLatticeExtension.Deck
+#check @MarkedLatticeExtension.deckGroup
+#print axioms MarkedLatticeExtension.deckGroup
+#check @MarkedLatticeExtension.deckProjection
+#print axioms MarkedLatticeExtension.deckProjection
+#check @MarkedLatticeExtension.translation
+#print axioms MarkedLatticeExtension.translation
+#check @MarkedLatticeExtension.finiteLift
+#print axioms MarkedLatticeExtension.finiteLift
+#check @MarkedLatticeExtension.deckExtension
+#print axioms MarkedLatticeExtension.deckExtension
+#check @MarkedLatticeExtension.deck_coordinate_laws
+#print axioms MarkedLatticeExtension.deck_coordinate_laws
+#check @MarkedLatticeExtension.deck_conjugation
+#print axioms MarkedLatticeExtension.deck_conjugation
+#check @MarkedLatticeExtension.finiteLift_coordinates
+#print axioms MarkedLatticeExtension.finiteLift_coordinates
+#check @MarkedLatticeExtension.translation_coordinates
+#print axioms MarkedLatticeExtension.translation_coordinates
+#check @MarkedLatticeExtension.deckProjection_apply
+#print axioms MarkedLatticeExtension.deckProjection_apply
+#check @MarkedLatticeExtension.deckExtension_maps
+#print axioms MarkedLatticeExtension.deckExtension_maps
+#check @MarkedLatticeExtension.deckRelators
+#print axioms MarkedLatticeExtension.deckRelators
+#check @MarkedLatticeExtension.deckPresentation
+#print axioms MarkedLatticeExtension.deckPresentation
+#check @MarkedLatticeExtension.deckPresentation_generators
+#print axioms MarkedLatticeExtension.deckPresentation_generators
+#check @MarkedLatticeExtension.deck_power
+#print axioms MarkedLatticeExtension.deck_power
+#check @MarkedLatticeExtension.liftedReducedWord
+#print axioms MarkedLatticeExtension.liftedReducedWord
+#check @MarkedLatticeExtension.deck_normal_form
+#print axioms MarkedLatticeExtension.deck_normal_form
+#check @MarkedLatticeExtension.basisTranslationWord
+#print axioms MarkedLatticeExtension.basisTranslationWord
+#check @MarkedLatticeExtension.finiteDeckRelators
+#print axioms MarkedLatticeExtension.finiteDeckRelators
+#check @MarkedLatticeExtension.finiteDeckPresentation
+#print axioms MarkedLatticeExtension.finiteDeckPresentation
+#check @MarkedLatticeExtension.finiteDeckPresentation_generators
+#print axioms MarkedLatticeExtension.finiteDeckPresentation_generators
+#check @MarkedLatticeExtension.deckRealization
+#print axioms MarkedLatticeExtension.deckRealization
+#check @MarkedLatticeExtension.deckRealization_apply
+#print axioms MarkedLatticeExtension.deckRealization_apply
+#check @MarkedLatticeExtension.deckRealization_faithful
+#print axioms MarkedLatticeExtension.deckRealization_faithful
+#check @MarkedLatticeExtension.deckRealization_range
+#print axioms MarkedLatticeExtension.deckRealization_range
+#check @MarkedLatticeExtension.fibre_only_counterexample
+#print axioms MarkedLatticeExtension.fibre_only_counterexample
+#check @MarkedLatticeExtension.norm_change
+#print axioms MarkedLatticeExtension.norm_change
+#check @MarkedLatticeExtension.finite_lift_change
+#print axioms MarkedLatticeExtension.finite_lift_change
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.Classification` (marked lattice extensions, B06) -/
+
+#check @MarkedLatticeExtension.FixedActionExtension
+#print axioms MarkedLatticeExtension.FixedActionExtension
+#check @MarkedLatticeExtension.fixedExtensionSetoid
+#print axioms MarkedLatticeExtension.fixedExtensionSetoid
+#check @MarkedLatticeExtension.fixedSubgroup
+#print axioms MarkedLatticeExtension.fixedSubgroup
+#check @MarkedLatticeExtension.normToFixed
+#print axioms MarkedLatticeExtension.normToFixed
+#check @MarkedLatticeExtension.extensionClassEquiv
+#print axioms MarkedLatticeExtension.extensionClassEquiv
+#check @MarkedLatticeExtension.extension_equiv_iff
+#print axioms MarkedLatticeExtension.extension_equiv_iff
+#check @MarkedLatticeExtension.normalized_shift_counterexample
+#print axioms MarkedLatticeExtension.normalized_shift_counterexample
+#check @MarkedLatticeExtension.normToFixed_value
+#print axioms MarkedLatticeExtension.normToFixed_value
+#check @MarkedLatticeExtension.extension_power_invariant
+#print axioms MarkedLatticeExtension.extension_power_invariant
+#check @MarkedLatticeExtension.extensionClassEquiv_power
+#print axioms MarkedLatticeExtension.extensionClassEquiv_power
+#check @MarkedLatticeExtension.fixedSubgroup_mem
+#print axioms MarkedLatticeExtension.fixedSubgroup_mem
+#check @MarkedLatticeExtension.fixedExtensionSetoid_rel
+#print axioms MarkedLatticeExtension.fixedExtensionSetoid_rel
+#check @MarkedLatticeExtension.AffineDataIso
+#print axioms MarkedLatticeExtension.AffineDataIso
+#check @MarkedLatticeExtension.deckMap
+#print axioms MarkedLatticeExtension.deckMap
+#check @MarkedLatticeExtension.deckMap_coordinates
+#print axioms MarkedLatticeExtension.deckMap_coordinates
+#check @MarkedLatticeExtension.realHomeomorph
+#print axioms MarkedLatticeExtension.realHomeomorph
+#check @MarkedLatticeExtension.orbitRelation
+#print axioms MarkedLatticeExtension.orbitRelation
+#check @MarkedLatticeExtension.equivariantOrbitHomeomorph
+#print axioms MarkedLatticeExtension.equivariantOrbitHomeomorph
+#check @MarkedLatticeExtension.equivariantOrbitHomeomorph_mk
+#print axioms MarkedLatticeExtension.equivariantOrbitHomeomorph_mk
+#check @MarkedLatticeExtension.AffineDataIso.refl
+#print axioms MarkedLatticeExtension.AffineDataIso.refl
+#check @MarkedLatticeExtension.AffineDataIso.trans
+#print axioms MarkedLatticeExtension.AffineDataIso.trans
+#check @MarkedLatticeExtension.deckMap_coherence
+#print axioms MarkedLatticeExtension.deckMap_coherence
+#check @MarkedLatticeExtension.realHomeomorph_apply
+#print axioms MarkedLatticeExtension.realHomeomorph_apply
+#check @MarkedLatticeExtension.deckMap_product_equivariant
+#print axioms MarkedLatticeExtension.deckMap_product_equivariant
+#check @MarkedLatticeExtension.orbitRelation_rel
+#print axioms MarkedLatticeExtension.orbitRelation_rel
+#check @MarkedLatticeExtension.deckMap_base
+#print axioms MarkedLatticeExtension.deckMap_base
+#check @MarkedLatticeExtension.realCharacter
+#print axioms MarkedLatticeExtension.realCharacter
+#check @MarkedLatticeExtension.deckCharge
+#print axioms MarkedLatticeExtension.deckCharge
+#check @MarkedLatticeExtension.peripheral_shift
+#print axioms MarkedLatticeExtension.peripheral_shift
+#check @MarkedLatticeExtension.deckCharge_values
+#print axioms MarkedLatticeExtension.deckCharge_values
+#check @MarkedLatticeExtension.deckCharge_integral
+#print axioms MarkedLatticeExtension.deckCharge_integral
+#check @MarkedLatticeExtension.realCharacter_tmul
+#print axioms MarkedLatticeExtension.realCharacter_tmul
+#check @MarkedLatticeExtension.affine_coprime_free
+#print axioms MarkedLatticeExtension.affine_coprime_free
+#check @MarkedLatticeExtension.affine_diagonal_free
+#print axioms MarkedLatticeExtension.affine_diagonal_free
+#check @MarkedLatticeExtension.deck_torsion_free
+#print axioms MarkedLatticeExtension.deck_torsion_free
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.Quotients` (marked lattice extensions, B07) -/
+
+#check @MarkedLatticeExtension.torusMap
+#print axioms MarkedLatticeExtension.torusMap
+#check @MarkedLatticeExtension.torusCharacter
+#print axioms MarkedLatticeExtension.torusCharacter
+#check @MarkedLatticeExtension.torusMap_mk
+#print axioms MarkedLatticeExtension.torusMap_mk
+#check @MarkedLatticeExtension.torusCharacter_mk
+#print axioms MarkedLatticeExtension.torusCharacter_mk
+#check @MarkedLatticeExtension.torusExactSequence
+#print axioms MarkedLatticeExtension.torusExactSequence
+#check @MarkedLatticeExtension.torusProductHomeomorph
+#print axioms MarkedLatticeExtension.torusProductHomeomorph
+#check @MarkedLatticeExtension.torusProductHomeomorph_mk
+#print axioms MarkedLatticeExtension.torusProductHomeomorph_mk
+#check @MarkedLatticeExtension.torusQuotientHomeomorph
+#print axioms MarkedLatticeExtension.torusQuotientHomeomorph
+#check @MarkedLatticeExtension.torus_topology
+#print axioms MarkedLatticeExtension.torus_topology
+#check @MarkedLatticeExtension.torusCharacter_continuous
+#print axioms MarkedLatticeExtension.torusCharacter_continuous
+#check @MarkedLatticeExtension.torusQuotientHomeomorph_mk
+#print axioms MarkedLatticeExtension.torusQuotientHomeomorph_mk
+#check @MarkedLatticeExtension.torus_splitting_shear
+#print axioms MarkedLatticeExtension.torus_splitting_shear
+#check @MarkedLatticeExtension.affine_circle_action
+#print axioms MarkedLatticeExtension.affine_circle_action
+#check @MarkedLatticeExtension.torus_character_fibres
+#print axioms MarkedLatticeExtension.torus_character_fibres
+#check @MarkedLatticeExtension.nonprimitive_kernel_components
+#print axioms MarkedLatticeExtension.nonprimitive_kernel_components
+#check @MarkedLatticeExtension.quotientSequence
+#print axioms MarkedLatticeExtension.quotientSequence
+#check @MarkedLatticeExtension.quotientSplitEquiv
+#print axioms MarkedLatticeExtension.quotientSplitEquiv
+#check @MarkedLatticeExtension.quotientSequence_formulas
+#print axioms MarkedLatticeExtension.quotientSequence_formulas
+#check @MarkedLatticeExtension.quotientMarkedExtension
+#print axioms MarkedLatticeExtension.quotientMarkedExtension
+#check @MarkedLatticeExtension.quotient_gauge
+#print axioms MarkedLatticeExtension.quotient_gauge
+#check @MarkedLatticeExtension.quotientModuleAction
+#print axioms MarkedLatticeExtension.quotientModuleAction
+#check @MarkedLatticeExtension.quotientModuleAction_mk
+#print axioms MarkedLatticeExtension.quotientModuleAction_mk
+#check @MarkedLatticeExtension.quotientMarkedExtension_formulas
+#print axioms MarkedLatticeExtension.quotientMarkedExtension_formulas
+#check @MarkedLatticeExtension.characterKernelTranslations
+#print axioms MarkedLatticeExtension.characterKernelTranslations
+#check @MarkedLatticeExtension.characterKernelTranslations_normal
+#print axioms MarkedLatticeExtension.characterKernelTranslations_normal
+#check @MarkedLatticeExtension.centralDeckExtension
+#print axioms MarkedLatticeExtension.centralDeckExtension
+#check @MarkedLatticeExtension.centralRelators
+#print axioms MarkedLatticeExtension.centralRelators
+#check @MarkedLatticeExtension.centralPresentation
+#print axioms MarkedLatticeExtension.centralPresentation
+#check @MarkedLatticeExtension.centralDeck_central
+#print axioms MarkedLatticeExtension.centralDeck_central
+#check @MarkedLatticeExtension.centralPresentation_generators
+#print axioms MarkedLatticeExtension.centralPresentation_generators
+#check @MarkedLatticeExtension.characterKernelTranslations_mem
+#print axioms MarkedLatticeExtension.characterKernelTranslations_mem
+
+/-! ## `Lib.LinearAlgebra.SquareZero.Quotient` (marked lattice extensions, B08) -/
+
+#check @MarkedLatticeExtension.squareZeroDesc
+#print axioms MarkedLatticeExtension.squareZeroDesc
+#check @MarkedLatticeExtension.squareZeroKernelInclusion
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion
+#check @MarkedLatticeExtension.squareZeroDesc_mk
+#print axioms MarkedLatticeExtension.squareZeroDesc_mk
+#check @MarkedLatticeExtension.squareZero_exact
+#print axioms MarkedLatticeExtension.squareZero_exact
+#check @MarkedLatticeExtension.squareZeroEquiv
+#print axioms MarkedLatticeExtension.squareZeroEquiv
+#check @MarkedLatticeExtension.squareZeroEquiv_toLinearMap
+#print axioms MarkedLatticeExtension.squareZeroEquiv_toLinearMap
+#check @MarkedLatticeExtension.squareZeroKernelInclusion_mk
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion_mk
+#check @MarkedLatticeExtension.squareZeroImageMap
+#print axioms MarkedLatticeExtension.squareZeroImageMap
+#check @MarkedLatticeExtension.squareZeroQuotientMap
+#print axioms MarkedLatticeExtension.squareZeroQuotientMap
+#check @MarkedLatticeExtension.squareZero_naturality
+#print axioms MarkedLatticeExtension.squareZero_naturality
+#check @MarkedLatticeExtension.squareZero_factorization
+#print axioms MarkedLatticeExtension.squareZero_factorization
+#check @MarkedLatticeExtension.squareZeroKernelMap
+#print axioms MarkedLatticeExtension.squareZeroKernelMap
+#check @MarkedLatticeExtension.squareZeroKernelMap_apply
+#print axioms MarkedLatticeExtension.squareZeroKernelMap_apply
+#check @MarkedLatticeExtension.squareZero_maps_comp
+#print axioms MarkedLatticeExtension.squareZero_maps_comp
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_mk
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_mk
+#check @MarkedLatticeExtension.squareZeroKernelInclusion_naturality
+#print axioms MarkedLatticeExtension.squareZeroKernelInclusion_naturality
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_id
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_id
+#check @MarkedLatticeExtension.squareZeroKernelQuotientMap_comp
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientMap_comp
+#check @MarkedLatticeExtension.squareZero_maps_id
+#print axioms MarkedLatticeExtension.squareZero_maps_id
+#check @MarkedLatticeExtension.squareZeroImageEquiv
+#print axioms MarkedLatticeExtension.squareZeroImageEquiv
+#check @MarkedLatticeExtension.squareZeroQuotientEquiv
+#print axioms MarkedLatticeExtension.squareZeroQuotientEquiv
+#check @MarkedLatticeExtension.squareZeroKernelEquiv
+#print axioms MarkedLatticeExtension.squareZeroKernelEquiv
+#check @MarkedLatticeExtension.squareZeroKernelQuotientEquiv
+#print axioms MarkedLatticeExtension.squareZeroKernelQuotientEquiv
+#check @MarkedLatticeExtension.squareZero_equivs_toLinearMap
+#print axioms MarkedLatticeExtension.squareZero_equivs_toLinearMap
+#check @MarkedLatticeExtension.Saturated
+#print axioms MarkedLatticeExtension.Saturated
+#check @MarkedLatticeExtension.squareZero_integral_criterion
+#print axioms MarkedLatticeExtension.squareZero_integral_criterion
+#check @MarkedLatticeExtension.squareZeroBlockEquiv
+#print axioms MarkedLatticeExtension.squareZeroBlockEquiv
+#check @MarkedLatticeExtension.squareZero_block
+#print axioms MarkedLatticeExtension.squareZero_block
+#check @MarkedLatticeExtension.doubledSquareZero
+#print axioms MarkedLatticeExtension.doubledSquareZero
+#check @MarkedLatticeExtension.doubledSquareZero_counterexample
+#print axioms MarkedLatticeExtension.doubledSquareZero_counterexample
+#check @MarkedLatticeExtension.squareZeroBlockEquiv_apply
+#print axioms MarkedLatticeExtension.squareZeroBlockEquiv_apply
+#check @MarkedLatticeExtension.squareZeroCharacter
+#print axioms MarkedLatticeExtension.squareZeroCharacter
+#check @MarkedLatticeExtension.squareZeroCharacterInclusion
+#print axioms MarkedLatticeExtension.squareZeroCharacterInclusion
+#check @MarkedLatticeExtension.squareZero_character_exact
+#print axioms MarkedLatticeExtension.squareZero_character_exact
+#check @MarkedLatticeExtension.squareZeroCharacterInclusion_mk
+#print axioms MarkedLatticeExtension.squareZeroCharacterInclusion_mk
+#check @MarkedLatticeExtension.squareZero_character_equivariant
+#print axioms MarkedLatticeExtension.squareZero_character_equivariant
+
+/-! ## `Lib.LinearAlgebra.ExteriorPower.VolumeDuality` (marked lattice extensions, B09) -/
+
+#check @MarkedLatticeExtension.exteriorForm
+#print axioms MarkedLatticeExtension.exteriorForm
+#check @MarkedLatticeExtension.exteriorForm_spec
+#print axioms MarkedLatticeExtension.exteriorForm_spec
+#check @MarkedLatticeExtension.exteriorForm_unique
+#print axioms MarkedLatticeExtension.exteriorForm_unique
+#check @MarkedLatticeExtension.exteriorForm_alternating
+#print axioms MarkedLatticeExtension.exteriorForm_alternating
+#check @MarkedLatticeExtension.exteriorFormEquiv
+#print axioms MarkedLatticeExtension.exteriorFormEquiv
+#check @MarkedLatticeExtension.exteriorFormEquiv_toLinearMap
+#print axioms MarkedLatticeExtension.exteriorFormEquiv_toLinearMap
+#check @MarkedLatticeExtension.exteriorForm_naturality
+#print axioms MarkedLatticeExtension.exteriorForm_naturality
+#check @MarkedLatticeExtension.exteriorForm_determinant
+#print axioms MarkedLatticeExtension.exteriorForm_determinant
+#check @MarkedLatticeExtension.exteriorForm_invariant_iff
+#print axioms MarkedLatticeExtension.exteriorForm_invariant_iff
+#check @MarkedLatticeExtension.volumeBasisFour
+#print axioms MarkedLatticeExtension.volumeBasisFour
+#check @MarkedLatticeExtension.volumeBasisFour_value
+#print axioms MarkedLatticeExtension.volumeBasisFour_value
+#check @MarkedLatticeExtension.bivectorFour
+#print axioms MarkedLatticeExtension.bivectorFour
+#check @MarkedLatticeExtension.complementaryMatrix
+#print axioms MarkedLatticeExtension.complementaryMatrix
+#check @MarkedLatticeExtension.pfaffianFour
+#print axioms MarkedLatticeExtension.pfaffianFour
+#check @MarkedLatticeExtension.exteriorForm_coordinates_four
+#print axioms MarkedLatticeExtension.exteriorForm_coordinates_four
+#check @MarkedLatticeExtension.two_block_determinant
+#print axioms MarkedLatticeExtension.two_block_determinant
+#check @MarkedLatticeExtension.negVolume
+#print axioms MarkedLatticeExtension.negVolume
+#check @MarkedLatticeExtension.negVolume_value
+#print axioms MarkedLatticeExtension.negVolume_value
+#check @MarkedLatticeExtension.exteriorForm_signs
+#print axioms MarkedLatticeExtension.exteriorForm_signs
+#check @MarkedLatticeExtension.exterior_generator_sign
+#print axioms MarkedLatticeExtension.exterior_generator_sign
+#check @MarkedLatticeExtension.scaledInverse
+#print axioms MarkedLatticeExtension.scaledInverse
+#check @MarkedLatticeExtension.scaledInverse_spec
+#print axioms MarkedLatticeExtension.scaledInverse_spec
+#check @MarkedLatticeExtension.scaledInverse_alternating
+#print axioms MarkedLatticeExtension.scaledInverse_alternating
+#check @MarkedLatticeExtension.scaledInverse_invariant
+#print axioms MarkedLatticeExtension.scaledInverse_invariant
+#check @MarkedLatticeExtension.alternatingMatrix
+#print axioms MarkedLatticeExtension.alternatingMatrix
+#check @MarkedLatticeExtension.scaledInverseDualForm
+#print axioms MarkedLatticeExtension.scaledInverseDualForm
+#check @MarkedLatticeExtension.scaledInverseDualForm_apply
+#print axioms MarkedLatticeExtension.scaledInverseDualForm_apply
+#check @MarkedLatticeExtension.scaledInverseDualForm_contragredient
+#print axioms MarkedLatticeExtension.scaledInverseDualForm_contragredient
+
+/-! ## `Lib.RepresentationTheory.MarkedExtensionCohomology` (marked lattice extensions, B10) -/
+
+#check @MarkedLatticeExtension.repAut
+#print axioms MarkedLatticeExtension.repAut
+#check @MarkedLatticeExtension.repAut_apply
+#print axioms MarkedLatticeExtension.repAut_apply
+#check @MarkedLatticeExtension.cocycleDictionary
+#print axioms MarkedLatticeExtension.cocycleDictionary
+#check @MarkedLatticeExtension.cocycleDictionary_apply
+#print axioms MarkedLatticeExtension.cocycleDictionary_apply
+#check @MarkedLatticeExtension.cohomologyDictionary
+#print axioms MarkedLatticeExtension.cohomologyDictionary
+#check @MarkedLatticeExtension.cohomologyDictionary_mk
+#print axioms MarkedLatticeExtension.cohomologyDictionary_mk
+#check @MarkedLatticeExtension.mathlibH1_quotient
+#print axioms MarkedLatticeExtension.mathlibH1_quotient

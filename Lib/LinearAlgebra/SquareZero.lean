@@ -24,6 +24,9 @@ namespace Module.End
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
 
+theorem squareZero_apply_apply (D : Module.End R M) (hD : D*D = 0) (x : M) : D (D x) = 0 := by
+  rw [← Module.End.mul_apply, hD, LinearMap.zero_apply]
+
 /-- The endomorphism `1 + s N`. -/
 def oneAddSMul (N : Module.End R M) (s : R) : Module.End R M :=
   1 + s • N

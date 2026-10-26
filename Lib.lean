@@ -873,6 +873,16 @@ import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
 import Lib.Geometry.Complex.Cusp.AffineGauge
 import Lib.Geometry.Complex.Cusp.ExponentialQuotient
 import Lib.Geometry.Complex.Toric.CountableFan
+import Lib.Algebra.MarkedLatticeExtensions.Basic
+import Lib.Algebra.MarkedLatticeExtensions.Gauge
+import Lib.Algebra.MarkedLatticeExtensions.Normalization
+import Lib.RepresentationTheory.CyclicFreeProduct
+import Lib.GroupTheory.AffineLatticeExtension.Basic
+import Lib.GroupTheory.AffineLatticeExtension.Classification
+import Lib.Algebra.MarkedLatticeExtensions.Quotients
+import Lib.LinearAlgebra.SquareZero.Quotient
+import Lib.LinearAlgebra.ExteriorPower.VolumeDuality
+import Lib.RepresentationTheory.MarkedExtensionCohomology
 
 /-!
 # Reusable V10 Section 6 library

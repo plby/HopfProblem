@@ -125,6 +125,10 @@ import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Complex.GraphAlgebra
+import Center.Native.Algebra.MarkedExtension
+import Center.Native.Algebra.AffineDeckComparison
+import Center.Native.Algebra.ExteriorForm
+import Center.Native.Algebra.SquareZeroQuotient
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2133,3 +2137,109 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.native_transform_product
 #check @Center.Native.Complex.native_transform_orders
 #print axioms Center.Native.Complex.native_transform_orders
+
+/-! ## `Center.Native.Algebra.MarkedExtension` (marked lattice extensions, B11) -/
+
+#check @Center.Native.Algebra.nativeAction
+#print axioms Center.Native.Algebra.nativeAction
+#check @Center.Native.Algebra.nativeAction_apply
+#print axioms Center.Native.Algebra.nativeAction_apply
+#check @Center.Native.Algebra.nativeExtension
+#print axioms Center.Native.Algebra.nativeExtension
+#check @Center.Native.Algebra.nativeAffineData
+#print axioms Center.Native.Algebra.nativeAffineData
+#check @Center.Native.Algebra.nativeRealEquiv
+#print axioms Center.Native.Algebra.nativeRealEquiv
+#check @Center.Native.Algebra.nativeRealHomeomorph
+#print axioms Center.Native.Algebra.nativeRealHomeomorph
+#check @Center.Native.Algebra.nativeRealEquiv_tmul
+#print axioms Center.Native.Algebra.nativeRealEquiv_tmul
+#check @Center.Native.Algebra.native_input_comparisons
+#print axioms Center.Native.Algebra.native_input_comparisons
+#check @Center.Native.Algebra.native_kernel_coordinates
+#print axioms Center.Native.Algebra.native_kernel_coordinates
+#check @Center.Native.Algebra.nativeExtension_data
+#print axioms Center.Native.Algebra.nativeExtension_data
+#check @Center.Native.Algebra.nativeAffineData_values
+#print axioms Center.Native.Algebra.nativeAffineData_values
+#check @Center.Native.Algebra.nativePresentation
+#print axioms Center.Native.Algebra.nativePresentation
+#check @Center.Native.Algebra.nativeReconstruction
+#print axioms Center.Native.Algebra.nativeReconstruction
+#check @Center.Native.Algebra.native_reconstruction_equations
+#print axioms Center.Native.Algebra.native_reconstruction_equations
+#check @Center.Native.Algebra.native_normalized_view
+#print axioms Center.Native.Algebra.native_normalized_view
+#check @Center.Native.Algebra.native_gauge_comparison
+#print axioms Center.Native.Algebra.native_gauge_comparison
+
+/-! ## `Center.Native.Algebra.AffineDeckComparison` (marked lattice extensions, B12) -/
+
+#check @Center.Native.Algebra.nativeBasePerm
+#print axioms Center.Native.Algebra.nativeBasePerm
+#check @Center.Native.Algebra.nativeBasePerm_apply
+#print axioms Center.Native.Algebra.nativeBasePerm_apply
+#check @Center.Native.Algebra.nativeDeckEquiv
+#print axioms Center.Native.Algebra.nativeDeckEquiv
+#check @Center.Native.Algebra.nativeDeckProjection
+#print axioms Center.Native.Algebra.nativeDeckProjection
+#check @Center.Native.Algebra.native_deck_comparisons
+#print axioms Center.Native.Algebra.native_deck_comparisons
+#check @Center.Native.Algebra.nativeProductHomeomorph
+#print axioms Center.Native.Algebra.nativeProductHomeomorph
+#check @Center.Native.Algebra.nativeOrbitHomeomorph
+#print axioms Center.Native.Algebra.nativeOrbitHomeomorph
+#check @Center.Native.Algebra.nativeOrbitHomeomorph_mk
+#print axioms Center.Native.Algebra.nativeOrbitHomeomorph_mk
+#check @Center.Native.Algebra.nativeSplitAffineData
+#print axioms Center.Native.Algebra.nativeSplitAffineData
+#check @Center.Native.Algebra.nativeSplitAffineIso
+#print axioms Center.Native.Algebra.nativeSplitAffineIso
+#check @Center.Native.Algebra.nativeSplitOrbitHomeomorph
+#print axioms Center.Native.Algebra.nativeSplitOrbitHomeomorph
+#check @Center.Native.Algebra.nativeSplitOrbitHomeomorph_mk
+#print axioms Center.Native.Algebra.nativeSplitOrbitHomeomorph_mk
+#check @Center.Native.Algebra.native_split_gauge_quotient
+#print axioms Center.Native.Algebra.native_split_gauge_quotient
+
+/-! ## `Center.Native.Algebra.ExteriorForm` (marked lattice extensions, B13) -/
+
+#check @Center.Native.Algebra.nativeCohomologyAction
+#print axioms Center.Native.Algebra.nativeCohomologyAction
+#check @Center.Native.Algebra.nativeBivector
+#print axioms Center.Native.Algebra.nativeBivector
+#check @Center.Native.Algebra.nativeVolume
+#print axioms Center.Native.Algebra.nativeVolume
+#check @Center.Native.Algebra.nativeQ0
+#print axioms Center.Native.Algebra.nativeQ0
+#check @Center.Native.Algebra.nativeQLambda
+#print axioms Center.Native.Algebra.nativeQLambda
+#check @Center.Native.Algebra.native_exterior_comparisons
+#print axioms Center.Native.Algebra.native_exterior_comparisons
+#check @Center.Native.Algebra.nativePairIndexEquiv
+#print axioms Center.Native.Algebra.nativePairIndexEquiv
+#check @Center.Native.Algebra.nativePairIndexEquiv_val
+#print axioms Center.Native.Algebra.nativePairIndexEquiv_val
+#check @Center.Native.Algebra.native_bivector_coordinates
+#print axioms Center.Native.Algebra.native_bivector_coordinates
+#check @Center.Native.Algebra.native_exterior_action_coordinates
+#print axioms Center.Native.Algebra.native_exterior_action_coordinates
+
+/-! ## `Center.Native.Algebra.SquareZeroQuotient` (marked lattice extensions, B14) -/
+
+#check @Center.Native.Algebra.nativeNLambda
+#print axioms Center.Native.Algebra.nativeNLambda
+#check @Center.Native.Algebra.native_squareZero_facts
+#print axioms Center.Native.Algebra.native_squareZero_facts
+#check @Center.Native.Algebra.nativeSquareZeroEquiv
+#print axioms Center.Native.Algebra.nativeSquareZeroEquiv
+#check @Center.Native.Algebra.nativeQuotientCoordinates
+#print axioms Center.Native.Algebra.nativeQuotientCoordinates
+#check @Center.Native.Algebra.nativeImageCoordinates
+#print axioms Center.Native.Algebra.nativeImageCoordinates
+#check @Center.Native.Algebra.native_squareZero_coordinates
+#print axioms Center.Native.Algebra.native_squareZero_coordinates
+#check @Center.Native.Algebra.nativeSquareZeroCharacter
+#print axioms Center.Native.Algebra.nativeSquareZeroCharacter
+#check @Center.Native.Algebra.native_squareZero_character_exact
+#print axioms Center.Native.Algebra.native_squareZero_character_exact
