@@ -441,42 +441,6 @@ def nativeChartedSpace : ChartedSpace ((Fin 4 → ℝ) × ℝ) _root_.Center.Nat
 
 attribute [instance] nativeChartedSpace
 
-/-- A homeomorphism onto a space with the pushed-forward charts is a local diffeomorphism with
-smooth inverse. -/
-private theorem pushed_homeomorph_smooth {F H M N : Type*} [NormedAddCommGroup F]
-    [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M]
-    [ChartedSpace H M] [TopologicalSpace N] (g : M ≃ₜ N) :
-    letI := g.chartedSpace (H := H)
-    IsLocalDiffeomorph I I ∞ g ∧ ContMDiff I I ∞ g.symm := by
-  letI := g.chartedSpace (H := H)
-  have hev : ∀ y : N, (chartAt H y : N → H) =ᶠ[𝓝 y] (chartAt H (g.symm y) : M → H) ∘ g.symm :=
-    fun y => Glue.homeomorph_chartAt_eventuallyEq g y
-  have hsymm : ∀ y, ContMDiffAt I I ∞ g.symm y := by
-    intro y
-    apply contMDiffAt_iff_target.mpr ⟨g.symm.continuous.continuousAt, ?_⟩
-    apply (contMDiffAt_extChartAt (I := I) (x := y)).congr_of_eventuallyEq
-    filter_upwards [hev y] with y' hy'
-    simp only [Function.comp_apply, extChartAt_coe] at hy' ⊢
-    rw [hy']
-  refine ⟨?_, hsymm⟩
-  intro x
-  rcases isEmpty_or_nonempty M with hM | hM
-  · exact isEmptyElim x
-  apply Glue.isLocalDiffeomorph_of_openEmbedding g g.isOpenEmbedding
-  · intro x'
-    apply Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
-    filter_upwards [g.continuous.continuousAt (hev (g x'))] with x'' hx''
-    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply] at hx'' ⊢
-    rw [hx'', Homeomorph.symm_apply_apply]
-  · intro x'
-    apply (contMDiffAt_extChartAt (I := I) (x := g x')).congr_of_eventuallyEq
-    filter_upwards [hev (g x')] with y hy
-    have hP : (g.isOpenEmbedding.toOpenPartialHomeomorph g).symm y = g.symm y := by
-      conv_lhs => rw [← g.apply_symm_apply y]
-      exact g.isOpenEmbedding.toOpenPartialHomeomorph_left_inv
-    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply, hP] at hy ⊢
-    rw [hy]
-
 /-- The projection `ℝ⁴ × ℝ → MT(g₀)` is a local diffeomorphism, and the identification with the
 native affine mapping torus is a diffeomorphism. -/
 theorem native_chart_compatibility :
@@ -485,7 +449,8 @@ theorem native_chart_compatibility :
         (Quotient.mk'' (toTorus p.1, p.2) : _root_.Center.Native.MappingTorus)) ∧
     ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ nativeHomeomorph ∧
     ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ nativeHomeomorph.symm := by
-  obtain ⟨hloc, hsymm⟩ := pushed_homeomorph_smooth (I := 𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) nativeHomeomorph
+  obtain ⟨hloc, hsymm⟩ :=
+    Glue.pushed_homeomorph_smooth (I := 𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) nativeHomeomorph
   refine ⟨fun p => ?_, hloc.contMDiff, hsymm⟩
   have hp := (nativeData.total_smooth paperData.cuspShift).2 p
   exact hp.comp (hg := hloc _)
@@ -530,140 +495,6 @@ theorem forward_attachment (D : CuspCapData) (l : ℤ) (q : _root_.Center.Native
   ⟨D.capInclusion_collar l q, shear_full_class l⟩
 
 /-! ### Gluings along translation attachments -/
-
-open Classical in
-/-- The cap side of the comparison of two gluings along `i`: a point `i z` of the overlap goes to
-the exterior point `K (e₀ z)`, every other point of the cap to itself. -/
-private def capMap {A O C : Type*} (e₀ e₁ : A → O) (i : A → C) (K : O → O) (c : C) :
-    _root_.Glue e₁ i :=
-  if h : c ∈ Set.range i then _root_.Glue.inl e₁ i (K (e₀ h.choose)) else _root_.Glue.inr e₁ i c
-
-private theorem capMap_apply {A O C : Type*} (e₀ e₁ : A → O) (i : A → C)
-    (hi : Function.Injective i) (K : O → O) (z : A) :
-    capMap e₀ e₁ i K (i z) = _root_.Glue.inl e₁ i (K (e₀ z)) := by
-  have h : i z ∈ Set.range i := Set.mem_range_self z
-  rw [capMap, dif_pos h, hi h.choose_spec]
-
-private theorem capMap_of_not_mem {A O C : Type*} (e₀ e₁ : A → O) (i : A → C) (K : O → O)
-    {c : C} (hc : c ∉ Set.range i) : capMap e₀ e₁ i K c = _root_.Glue.inr e₁ i c := by
-  rw [capMap, dif_neg hc]
-
-private theorem capMap_of_mem {A O C : Type*} (e₀ e₁ : A → O) (i : A → C)
-    (hi : Function.Injective i) (K : O → O) (C' : Set C)
-    (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) {c : C} (hc : c ∈ C') :
-    capMap e₀ e₁ i K c = _root_.Glue.inr e₁ i c := by
-  by_cases hr : c ∈ Set.range i
-  · obtain ⟨z, rfl⟩ := hr
-    rw [capMap_apply e₀ e₁ i hi, ← h z hc]
-    exact _root_.Glue.inl_eq_inr e₁ i z
-  · exact capMap_of_not_mem e₀ e₁ i K hr
-
-private theorem continuous_capMap {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
-    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (i : A → C)
-    (hi : IsOpenEmbedding i) (K : O ≃ₜ O) (C' : Set C) (hC' : IsOpen C')
-    (hcover : C' ∪ Set.range i = Set.univ) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) :
-    Continuous (capMap e₀ e₁ i K) := by
-  rw [continuous_iff_continuousAt]
-  intro c
-  by_cases hc : c ∈ C'
-  · refine (_root_.Glue.continuous_inr e₁ i).continuousAt.congr ?_
-    filter_upwards [hC'.mem_nhds hc] with c' hc'
-    exact (capMap_of_mem e₀ e₁ i hi.injective K C' h hc').symm
-  · have hr : c ∈ Set.range i := ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
-    obtain ⟨z, rfl⟩ := hr
-    apply (hi.isInducing.continuousAt_iff' (x := z) (hi.isOpen_range.mem_nhds
-      (Set.mem_range_self _))).mp
-    have : capMap e₀ e₁ i K ∘ i = fun z => _root_.Glue.inl e₁ i (K (e₀ z)) := by
-      funext z
-      exact capMap_apply e₀ e₁ i hi.injective K z
-    rw [this]
-    exact ((_root_.Glue.continuous_inl e₁ i).comp (K.continuous.comp he₀)).continuousAt
-
-/-- Two gluings along an open embedding `i` of a cap `C = C' ∪ range i`, whose attachments agree
-up to a homeomorphism `K` of the exterior over the open subcap `C'`, are homeomorphic by `K` on
-the exterior and the identity on `C'`. -/
-private def compareAlong {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
-    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (he₁ : Continuous e₁) (i : A → C)
-    (hi : IsOpenEmbedding i) (C' : Set C) (hC' : IsOpen C')
-    (hcover : C' ∪ Set.range i = Set.univ) (K : O ≃ₜ O) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) :
-    _root_.Glue e₀ i ≃ₜ _root_.Glue e₁ i where
-  toFun := _root_.Glue.lift (fun x => _root_.Glue.inl e₁ i (K x)) (capMap e₀ e₁ i K)
-    (fun z => (capMap_apply e₀ e₁ i hi.injective K z).symm)
-  invFun := _root_.Glue.lift (fun x => _root_.Glue.inl e₀ i (K.symm x)) (capMap e₁ e₀ i K.symm)
-    (fun z => (capMap_apply e₁ e₀ i hi.injective K.symm z).symm)
-  left_inv w := by
-    induction w using Quot.ind with
-    | mk a =>
-      rcases a with x | c
-      · change _root_.Glue.inl e₀ i (K.symm (K x)) = _root_.Glue.inl e₀ i x
-        rw [Homeomorph.symm_apply_apply]
-      · change _root_.Glue.lift _ _ _ (capMap e₀ e₁ i K c) = _root_.Glue.inr e₀ i c
-        by_cases hc : c ∈ Set.range i
-        · obtain ⟨z, rfl⟩ := hc
-          rw [capMap_apply e₀ e₁ i hi.injective, _root_.Glue.lift_inl,
-            Homeomorph.symm_apply_apply]
-          exact _root_.Glue.inl_eq_inr e₀ i z
-        · rw [capMap_of_not_mem e₀ e₁ i K hc, _root_.Glue.lift_inr,
-            capMap_of_not_mem e₁ e₀ i K.symm hc]
-  right_inv w := by
-    induction w using Quot.ind with
-    | mk a =>
-      rcases a with x | c
-      · change _root_.Glue.inl e₁ i (K (K.symm x)) = _root_.Glue.inl e₁ i x
-        rw [Homeomorph.apply_symm_apply]
-      · change _root_.Glue.lift _ _ _ (capMap e₁ e₀ i K.symm c) = _root_.Glue.inr e₁ i c
-        by_cases hc : c ∈ Set.range i
-        · obtain ⟨z, rfl⟩ := hc
-          rw [capMap_apply e₁ e₀ i hi.injective, _root_.Glue.lift_inl,
-            Homeomorph.apply_symm_apply]
-          exact _root_.Glue.inl_eq_inr e₁ i z
-        · rw [capMap_of_not_mem e₁ e₀ i K.symm hc, _root_.Glue.lift_inr,
-            capMap_of_not_mem e₀ e₁ i K hc]
-  continuous_toFun := _root_.Glue.continuous_lift _ _ _
-    ((_root_.Glue.continuous_inl e₁ i).comp K.continuous)
-    (continuous_capMap e₀ e₁ he₀ i hi K C' hC' hcover h)
-  continuous_invFun := _root_.Glue.continuous_lift _ _ _
-    ((_root_.Glue.continuous_inl e₀ i).comp K.symm.continuous)
-    (continuous_capMap e₁ e₀ he₁ i hi K.symm C' hC' hcover fun z hz => by
-      rw [h z hz, Homeomorph.symm_apply_apply])
-
-private theorem compareAlong_inr {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
-    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (he₁ : Continuous e₁) (i : A → C)
-    (hi : IsOpenEmbedding i) (C' : Set C) (hC' : IsOpen C')
-    (hcover : C' ∪ Set.range i = Set.univ) (K : O ≃ₜ O) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z))
-    {c : C} (hc : c ∈ C') :
-    compareAlong e₀ e₁ he₀ he₁ i hi C' hC' hcover K h (_root_.Glue.inr e₀ i c) =
-      _root_.Glue.inr e₁ i c :=
-  capMap_of_mem e₀ e₁ i hi.injective K C' h hc
-
-private theorem contMDiff_capMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O] [TopologicalSpace C]
-    [ChartedSpace H A] [ChartedSpace H O] [ChartedSpace H C]
-    (e₀ e₁ : A → O) (he₀ : ContMDiff I I ∞ e₀) (i : A → C) (hi : IsOpenEmbedding i)
-    (his : IsLocalDiffeomorph I I ∞ i) (K : O ≃ₜ O) (hK : ContMDiff I I ∞ K) (C' : Set C)
-    (hC' : IsOpen C') (hcover : C' ∪ Set.range i = Set.univ)
-    (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) [ChartedSpace H (_root_.Glue e₁ i)]
-    (hl : IsLocalDiffeomorph I I ∞ (_root_.Glue.inl e₁ i))
-    (hr : IsLocalDiffeomorph I I ∞ (_root_.Glue.inr e₁ i)) :
-    ContMDiff I I ∞ (capMap e₀ e₁ i K) := by
-  intro c
-  by_cases hc : c ∈ C'
-  · refine (hr.contMDiff c).congr_of_eventuallyEq ?_
-    filter_upwards [hC'.mem_nhds hc] with c' hc'
-    exact capMap_of_mem e₀ e₁ i hi.injective K C' h hc'
-  · have hr' : c ∈ Set.range i :=
-      ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
-    obtain ⟨z, rfl⟩ := hr'
-    have hloc := his z
-    apply (((hl.contMDiff.comp (hK.comp he₀)) _).comp _
-      hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
-    filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
-      with w hw
-    have h1 : i (hloc.localInverse w) = w := hloc.localInverse_right_inv hw
-    simp only [Function.comp_apply]
-    conv_lhs => rw [← h1]
-    exact capMap_apply e₀ e₁ i hi.injective K _
 
 /-- The attachment of the cap to the open center along the cusp end composed with the translation
 by a section. -/
@@ -743,9 +574,9 @@ theorem native_gluing_comparison (D : CuspCapData) (f g : nativeData.Section)
     congr 3
     change x + g.1 s = x + f.1 s + (g.1 s - f.1 s)
     abel
-  exact ⟨compareAlong (attachment D f) (attachment D g) (continuous_attachment D f)
+  exact ⟨Glue.compareAlong (attachment D f) (attachment D g) (continuous_attachment D f)
     (continuous_attachment D g) D.collar D.collar_isOpenEmbedding C' hopen hcover K hagree,
-    fun x hx => compareAlong_inr _ _ _ _ _ _ _ _ _ _ _ hx⟩
+    fun x hx => Glue.compareAlong_inr _ _ _ _ _ _ _ _ _ _ _ hx⟩
 
 /-- Translation attachments which are local diffeomorphisms and agree up to a diffeomorphism `K`
 of the open center over an open subcap give diffeomorphic gluings, by `K` on the open center and
@@ -774,17 +605,17 @@ theorem native_smooth_gluing_of_extension (D : CuspCapData) (f g : nativeData.Se
   letI := Sg.charts
   have hagree' : ∀ z, D.collar z ∈ C' → attachment D f z = K.symm (attachment D g z) :=
     fun z hz => by rw [hagree z hz, Homeomorph.symm_apply_apply]
-  refine ⟨compareAlong (attachment D f) (attachment D g) (continuous_attachment D f)
+  refine ⟨Glue.compareAlong (attachment D f) (attachment D g) (continuous_attachment D f)
     (continuous_attachment D g) D.collar D.collar_isOpenEmbedding C' hopen hcover K hagree,
-    ?_, ?_, fun x hx => compareAlong_inr _ _ _ _ _ _ _ _ _ _ _ hx, fun x => rfl⟩
+    ?_, ?_, fun x hx => Glue.compareAlong_inr _ _ _ _ _ _ _ _ _ _ _ hx, fun x => rfl⟩
   · exact Glue.smooth_of_piecewise I (attachment D f) D.collar Sf.left Sf.right _
       (Sg.left.contMDiff.comp hK)
-      (contMDiff_capMap I _ _ haf.contMDiff D.collar D.collar_isOpenEmbedding hcf K hK C' hopen
-        hcover hagree Sg.left Sg.right)
+      (Glue.contMDiff_capMap I _ _ haf.contMDiff D.collar D.collar_isOpenEmbedding hcf K hK C'
+        hopen hcover hagree Sg.left Sg.right)
   · exact Glue.smooth_of_piecewise I (attachment D g) D.collar Sg.left Sg.right _
       (Sf.left.contMDiff.comp hKi)
-      (contMDiff_capMap I _ _ hag.contMDiff D.collar D.collar_isOpenEmbedding hcf K.symm hKi C'
-        hopen hcover hagree' Sf.left Sf.right)
+      (Glue.contMDiff_capMap I _ _ hag.contMDiff D.collar D.collar_isOpenEmbedding hcf K.symm
+        hKi C' hopen hcover hagree' Sf.left Sf.right)
 
 end Center.Native.Algebra.MappingTorusTranslations
 

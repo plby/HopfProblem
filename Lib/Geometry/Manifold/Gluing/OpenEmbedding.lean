@@ -843,6 +843,73 @@ theorem compareShrunk_smooth {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
         conv_lhs => rw [← h1]
         rw [← inl_eq_inr, hΦsl]
 
+/-- A homeomorphism onto a space with the pushed-forward charts is a local diffeomorphism with
+smooth inverse. -/
+theorem pushed_homeomorph_smooth {F H M N : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M]
+    [ChartedSpace H M] [TopologicalSpace N] (g : M ≃ₜ N) :
+    letI := g.chartedSpace (H := H)
+    IsLocalDiffeomorph I I ∞ g ∧ ContMDiff I I ∞ g.symm := by
+  letI := g.chartedSpace (H := H)
+  have hev : ∀ y : N, (chartAt H y : N → H) =ᶠ[𝓝 y] (chartAt H (g.symm y) : M → H) ∘ g.symm :=
+    fun y => Glue.homeomorph_chartAt_eventuallyEq g y
+  have hsymm : ∀ y, ContMDiffAt I I ∞ g.symm y := by
+    intro y
+    apply contMDiffAt_iff_target.mpr ⟨g.symm.continuous.continuousAt, ?_⟩
+    apply (contMDiffAt_extChartAt (I := I) (x := y)).congr_of_eventuallyEq
+    filter_upwards [hev y] with y' hy'
+    simp only [Function.comp_apply, extChartAt_coe] at hy' ⊢
+    rw [hy']
+  refine ⟨?_, hsymm⟩
+  intro x
+  rcases isEmpty_or_nonempty M with hM | hM
+  · exact isEmptyElim x
+  apply Glue.isLocalDiffeomorph_of_openEmbedding g g.isOpenEmbedding
+  · intro x'
+    apply Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+    filter_upwards [g.continuous.continuousAt (hev (g x'))] with x'' hx''
+    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply] at hx'' ⊢
+    rw [hx'', Homeomorph.symm_apply_apply]
+  · intro x'
+    apply (contMDiffAt_extChartAt (I := I) (x := g x')).congr_of_eventuallyEq
+    filter_upwards [hev (g x')] with y hy
+    have hP : (g.isOpenEmbedding.toOpenPartialHomeomorph g).symm y = g.symm y := by
+      conv_lhs => rw [← g.apply_symm_apply y]
+      exact g.isOpenEmbedding.toOpenPartialHomeomorph_left_inv
+    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply, hP] at hy ⊢
+    rw [hy]
+
+/-- The cap map is smooth when `e₀` and `K` are smooth, `i` is a local diffeomorphism and the
+inclusions of the target gluing are local diffeomorphisms. -/
+theorem contMDiff_capMap {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+    {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O] [TopologicalSpace C]
+    [ChartedSpace H A] [ChartedSpace H O] [ChartedSpace H C]
+    (e₀ e₁ : A → O) (he₀ : ContMDiff I I ∞ e₀) (i : A → C) (hi : IsOpenEmbedding i)
+    (his : IsLocalDiffeomorph I I ∞ i) (K : O ≃ₜ O) (hK : ContMDiff I I ∞ K) (C' : Set C)
+    (hC' : IsOpen C') (hcover : C' ∪ Set.range i = Set.univ)
+    (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) [ChartedSpace H (_root_.Glue e₁ i)]
+    (hl : IsLocalDiffeomorph I I ∞ (_root_.Glue.inl e₁ i))
+    (hr : IsLocalDiffeomorph I I ∞ (_root_.Glue.inr e₁ i)) :
+    ContMDiff I I ∞ (capMap e₀ e₁ i K) := by
+  intro c
+  by_cases hc : c ∈ C'
+  · refine (hr.contMDiff c).congr_of_eventuallyEq ?_
+    filter_upwards [hC'.mem_nhds hc] with c' hc'
+    exact capMap_of_mem e₀ e₁ i hi.injective K C' h hc'
+  · have hr' : c ∈ Set.range i :=
+      ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
+    obtain ⟨z, rfl⟩ := hr'
+    have hloc := his z
+    apply (((hl.contMDiff.comp (hK.comp he₀)) _).comp _
+      hloc.localInverse_contMDiffAt).congr_of_eventuallyEq
+    filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source]
+      with w hw
+    have h1 : i (hloc.localInverse w) = w := hloc.localInverse_right_inv hw
+    simp only [Function.comp_apply]
+    conv_lhs => rw [← h1]
+    exact capMap_apply e₀ e₁ i hi.injective K _
+
 end Glue
 
 end
