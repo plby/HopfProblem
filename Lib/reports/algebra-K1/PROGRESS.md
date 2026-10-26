@@ -67,11 +67,12 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 - B04 (N13 `norm` := additive view of `CyclicIntegralAlgebra.powerNorm`; N14 `finite_presentation_criterion` without `hm`, `cyclic_hom_ext` without `[NeZero n]` via integer powers; consumer `norm_change`) — `510b6d8a`.
 - B05 (N16 `latticeInclusion_injective` without `[Module.Finite ℤ K]`, `realMap_tmul`/`realEquiv_tmul` → `Unused/GroupTheory/AffineLatticeExtension/Basic.lean` (no consumers; audit probes dropped); N20 `norm_change` without lattice instances) — `9b0c806a`.
 - B06 (N21 fixed subgroup/norm maps without lattice instances, `extensionClassEquiv`/`_power` without `hpow`; N22 `MulEquiv.cast (M := CyclicFreeProduct)` in `deckMap` and helpers, `cyclicCongr` + 4 lemmas → Unused; N24 integer cancellation by `smul_eq_zero`, `nsmul_eq_zero_of_free` → Unused; module `Unused/GroupTheory/AffineLatticeExtension/Classification.lean`) — `9fc2002f`.
-- B07 (N29 `characterKernelTranslations` without `hinv`; normality an explicit theorem installed by `letI` in the central quotient statements; unrecorded helpers `mk_translation_eq`, `centralGenerators` lose their unused `hinv`).
+- B07 (N29 `characterKernelTranslations` without `hinv`; normality an explicit theorem installed by `letI` in the central quotient statements; unrecorded helpers `mk_translation_eq`, `centralGenerators` lose their unused `hinv`) — `e87b6d9f`.
+- B08 (N30–N34: square-zero inclusions, kernel-quotient maps and equivalences without `hD`; factorization without the two invertibility conjuncts; `AddSubmonoid.NSMulSaturated` replaces `Saturated` (→ `Unused/LinearAlgebra/SquareZero/Quotient.lean`, audit probe dropped); block coordinates without `hD`/`hexact`; character inclusion without `h`, exactness without `hD`). The N47 consumer update (`squareZero_character_exact` without `hD`) lands in this commit so that it is green; B14 needs no further change.
 
 ### Next
 - B07 (N29),
-  B08 (N30–N34), B09 (N35–N40), B13 (N46), B14 (N47); then the comprehensive gate and receipt.
+  B08 (N30–N34), B09 (N35–N40), B13 (N46); then the comprehensive gate and receipt.
 
 ### Blocked
 - none.

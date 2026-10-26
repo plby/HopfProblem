@@ -13636,8 +13636,6 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.squareZeroKernelQuotientEquiv
 #check @MarkedLatticeExtension.squareZero_equivs_toLinearMap
 #print axioms MarkedLatticeExtension.squareZero_equivs_toLinearMap
-#check @MarkedLatticeExtension.Saturated
-#print axioms MarkedLatticeExtension.Saturated
 #check @MarkedLatticeExtension.squareZero_integral_criterion
 #print axioms MarkedLatticeExtension.squareZero_integral_criterion
 #check @MarkedLatticeExtension.squareZeroBlockEquiv
