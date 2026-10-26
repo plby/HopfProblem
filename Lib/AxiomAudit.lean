@@ -14063,7 +14063,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CurveBranchedCover.covering
 #print axioms ComplexGeometry.CurveBranchedCover.branchDisc
 #print axioms ComplexGeometry.completedPullback_regular_fibre
-#print axioms ComplexGeometry.completedPullback_distinct_branches
 #print axioms ComplexGeometry.completedPullback_unbranched
 #print axioms ComplexGeometry.branchedCover_unique_based_lift
 

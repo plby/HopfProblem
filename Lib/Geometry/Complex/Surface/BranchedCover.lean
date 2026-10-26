@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Lib.Topology.GermSpace
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -238,9 +239,8 @@ instance completedPullbackTopology : TopologicalSpace (CompletedPullback a b c p
 theorem completedPullbackEvaluation_germ (x : X) (g : LiftGerm a b c p f x)
     (φ : X → Y) (hg : g.val = Filter.Germ.ofFun φ) :
     completedPullbackEvaluation a b c p f ⟨x,g⟩ = φ x := by
-  change g.val.value = φ x
-  rw [hg]
-  rfl
+  exact _root_.GermSpace.evaluation_germ
+    (fun U φ => HolOn a.charts b.charts φ U ∧ EqOn (p.map ∘ φ) f U) x g φ hg
 
 /-- Evaluation of a holomorphic lift germ lies over its base value. -/
 theorem completedPullbackEvaluation_over (z : CompletedPullback a b c p f) :
@@ -268,11 +268,22 @@ theorem liftOverOn_mono ⦃U V : Set X⦄ ⦃φ : X → Y⦄ (h : V ⊆ U) (hφ 
     liftOverOn b c p f V φ :=
   hφ.mono h
 
+private theorem completedPullbackTopology_eq :
+    completedPullbackTopology a b c p f =
+      _root_.GermSpace.topology (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ) := by
+  unfold completedPullbackTopology GermSpace.topology
+  congr 1
+  ext U
+  simp only [Set.mem_setOf_eq, liftHolOn, liftOverOn, and_assoc]
+  rfl
+
 /-- The projection of the lift-germ space is a local homeomorphism. -/
 theorem completedPullbackProjection_isLocalHomeomorph :
-    IsLocalHomeomorph (completedPullbackProjection a b c p f) :=
-  germProjection_isLocalHomeomorph (liftHolOn a b) (liftOverOn b c p f)
-    (liftHolOn_mono a b) (liftOverOn_mono b c p f)
+    IsLocalHomeomorph (completedPullbackProjection a b c p f) := by
+  rw [completedPullbackTopology_eq]
+  exact _root_.GermSpace.projection_isLocalHomeomorph
+    (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ)
+    (fun {_ _ _} h hφ => ⟨liftHolOn_mono a b h hφ.1, liftOverOn_mono b c p f h hφ.2⟩)
 
 
 
@@ -979,8 +990,10 @@ theorem completedPullback_atlas : ∃ d : Atlas ℂ (CompletedPullback a b c p f
   obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := z.2.property
   have hcomp := (hφ.contMDiffAt (hV.mem_nhds hx)).comp z (hd z)
   apply hcomp.congr_of_eventuallyEq
-  filter_upwards [(germBasic_isOpen (liftHolOn a b) (liftOverOn b c p f) V hV φ hφ hpf).mem_nhds
-    (show z ∈ germBasic (liftHolOn a b) (liftOverOn b c p f) V φ from ⟨hx,hg⟩)] with w hw
+  have hB := _root_.GermSpace.basic_isOpen (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ) V hV φ ⟨hφ,hpf⟩
+  rw [← completedPullbackTopology_eq] at hB
+  filter_upwards [@IsOpen.mem_nhds (CompletedPullback a b c p f)
+    (completedPullbackTopology a b c p f) z _ hB ⟨hx,hg⟩] with w hw
   exact completedPullbackEvaluation_germ a b c p f w.1 w.2 φ hw.2
 
 /-- The sheet through a discrete fibre point of a covering trivialization. -/
@@ -1079,8 +1092,11 @@ theorem completedPullback_evenlyCovered_regular (hf : Hol a.charts c.charts f)
     intro w hw
     exact (liftGerm_trivialization_sheet_map b c p t i (φ i w) (hsource i hw)).symm.trans
       ((e i).right_inv (htarget i hw))
-  apply germ_evenlyCovered_of_branches (liftHolOn a b) (liftOverOn b c p f)
-    (liftHolOn_mono a b) (liftOverOn_mono b c p f) x V hV hxV φ hφ hpf
+  rw [completedPullbackTopology_eq]
+  apply _root_.GermSpace.evenlyCovered_of_branches
+    (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ)
+    (fun {_ _ _} h hφ => ⟨liftHolOn_mono a b h hφ.1, liftOverOn_mono b c p f h hφ.2⟩)
+    x V hV hxV φ (fun i => ⟨hφ i, hpf i⟩)
   · intro w hw g
     let v := completedPullbackEvaluation a b c p f ⟨w,g⟩
     have hpv : p.map v = f w := completedPullbackEvaluation_over a b c p f ⟨w,g⟩
@@ -1141,9 +1157,11 @@ theorem completedPullback_evenlyCovered_root_disc (x : X) (d : CenteredCurveChar
       (fun _ hw => hw.1) (fun _ hw => hw.2) (hRa j.1 j.2) (hRt j.1 j.2) (hRp j.1 j.2) hfv
   let j₀ : J := ⟨i₀,⟨0,B.positive i₀⟩⟩
   refine ⟨?_,⟨⟨Filter.Germ.ofFun (φ j₀),V,hV,hx,φ j₀,rfl,(hφ j₀).1,(hφ j₀).2.1⟩⟩⟩
-  apply germ_evenlyCovered_of_branches (liftHolOn a b) (liftOverOn b c p f)
-    (liftHolOn_mono a b) (liftOverOn_mono b c p f) x V hV hx φ
-    (fun j => (hφ j).1) (fun j => (hφ j).2.1)
+  rw [completedPullbackTopology_eq]
+  apply _root_.GermSpace.evenlyCovered_of_branches
+    (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ)
+    (fun {_ _ _} h hφ => ⟨liftHolOn_mono a b h hφ.1, liftOverOn_mono b c p f h hφ.2⟩)
+    x V hV hx φ (fun j => ⟨(hφ j).1, (hφ j).2.1⟩)
   · intro w hw g
     let y := completedPullbackEvaluation a b c p f ⟨w,g⟩
     have hyB : y ∈ ⋃ i, (B.sheet i).source := by
@@ -1250,8 +1268,10 @@ theorem completedPullback_section_holomorphic (s : X → CompletedPullback a b c
   obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := (s x).2.property
   have hxV : x ∈ V := hπ x ▸ hx
   apply (hφ.contMDiffAt (hV.mem_nhds hxV)).congr_of_eventuallyEq
-  have hB := (germBasic_isOpen (liftHolOn a b) (liftOverOn b c p f) V hV φ hφ hpf).mem_nhds
-    (show s x ∈ germBasic (liftHolOn a b) (liftOverOn b c p f) V φ from ⟨hx,hg⟩)
+  have hopen := _root_.GermSpace.basic_isOpen (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ) V hV φ ⟨hφ,hpf⟩
+  rw [← completedPullbackTopology_eq] at hopen
+  have hB := @IsOpen.mem_nhds (CompletedPullback a b c p f)
+    (completedPullbackTopology a b c p f) (s x) _ hopen ⟨hx,hg⟩
   filter_upwards [hs.continuousAt hB] with w hw
   change completedPullbackEvaluation a b c p f (s w) = φ w
   exact (completedPullbackEvaluation_germ a b c p f (s w).1 (s w).2 φ hw.2).trans
@@ -1283,11 +1303,13 @@ theorem completedPullback_based_lift_of_covering [SimplyConnectedSpace X]
   intro k hk
   have hpk : EqOn (p.map ∘ k) f Set.univ := fun _ _ => congrFun hk.2.1 _
   let σ : X → CompletedPullback a b c p f := fun x =>
-    germSection (liftHolOn a b) (liftOverOn b c p f) Set.univ isOpen_univ k hk.1.contMDiffOn hpk
+    _root_.GermSpace.sectionOf (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ)
+      Set.univ isOpen_univ k ⟨hk.1.contMDiffOn,hpk⟩
       ⟨x,mem_univ x⟩
-  have hσ : Continuous σ :=
-    (germSection_continuous (liftHolOn a b) (liftOverOn b c p f) Set.univ isOpen_univ k
-      hk.1.contMDiffOn hpk).comp
+  have hσ : Continuous σ := by
+    rw [completedPullbackTopology_eq]
+    exact (_root_.GermSpace.sectionOf_continuous (fun U φ => liftHolOn a b U φ ∧ liftOverOn b c p f U φ)
+      Set.univ isOpen_univ k ⟨hk.1.contMDiffOn,hpk⟩).comp
       (continuous_id.subtype_mk fun x => mem_univ x)
   have hσeval (x : X) : completedPullbackEvaluation a b c p f (σ x) = k x := rfl
   have hbase : completedPullbackProjection a b c p f ∘ σ =
@@ -1376,12 +1398,6 @@ theorem completedPullback_regular_fibre (x : X) (hx : f x ∉ p.branchValues) :
   · intro y
     obtain ⟨g,hg⟩ := liftGerm_regular_surjective a b c p f hf x hx y.val y.property
     exact ⟨g,Subtype.ext hg⟩
-
-/-- Distinct lift germs remain distinct points in the completed pullback. -/
-theorem completedPullback_distinct_branches (x : X) (g h : LiftGerm a b c p f x)
-    (hgh : g.val ≠ h.val) : (⟨x,g⟩ : CompletedPullback a b c p f) ≠ ⟨x,h⟩ := by
-  intro he
-  exact hgh (congrArg Subtype.val ((Sigma.mk.inj_iff.mp he).2.eq))
 
 /-- A regular initial value determines a unique holomorphic lift through a branched covering. -/
 theorem branchedCover_unique_based_lift [SimplyConnectedSpace X]

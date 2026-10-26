@@ -6336,7 +6336,7 @@ ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_interior : Eq
 
 ## C3-N51 — Étale space of local germs, 2026-10-26
 
-Commit: this boundary commit, `Construct the etale space of locally admissible germs`.
+Commit: `c8e511fa`, `Construct the etale space of locally admissible germs`.
 All 15 outputs in N51 are implemented in `Lib/Topology/GermSpace.lean`, root
 `GermSpace` and namespace `GermSpace`, with the exact frozen representation bodies.
 The two-predicate proof already landed in BranchedCover is specialized to the single
@@ -6353,3 +6353,28 @@ function equality (`rfl`). Every definition's binders were also compared textual
 All 15 `#print axioms` lines are subsets of `[propext, Classical.choice, Quot.sound]`.
 Registered by append-only additions to `Lib.lean` and `Lib/AxiomAudit.lean`.
 No return; no new registered hypothesis.
+
+## C3-N08 — Single-predicate germ-space reconciliation, 2026-10-26
+
+Commit: this boundary commit, `Use local-predicate germs for completed branched pullbacks`.
+All 36 retained outputs keep their written signatures, section binders, public visibility
+and displayed representation bodies. `completedPullbackEvaluation_germ`, projection local
+homeomorphy, both branch trivializations, and the section arguments use N51. A private
+topology equality reassociates the generating-set conjunction. Explicit topology arguments
+are used where inferred instances would select the generic presentation.
+
+The retired `completedPullback_distinct_branches` proof-bearing block and its full section
+context moved verbatim to `Unused/Geometry/Complex/Surface/BranchedCover.lean`. Its active
+axiom line moved to that archive, following the amendment's specific archival instruction.
+The old two-predicate generic block remains only until N09's next boundary, to preserve a
+green consumer between commits.
+
+Focused check: `build Lib.Geometry.Complex.Surface.BranchedCover` →
+`Build completed successfully (8733 jobs).`
+Independent consumer `env lean .../scratch/N08Consumer.lean`: exit 0, all 36 output
+checks and axiom probes; the four retained theorem types are reproduced literally from
+the frozen record. All axiom sets are subsets of `[propext, Classical.choice, Quot.sound]`.
+Archive check: `env lean Unused/Geometry/Complex/Surface/BranchedCover.lean` → exit 0;
+retired output's axiom line is `[propext, Classical.choice, Quot.sound]`.
+Source comparison confirms every retained definition/structure body and binder unchanged.
+No return and no new registered hypothesis.

@@ -115,6 +115,25 @@ theorem completedPullbackEvaluation_continuous : Continuous (completedPullbackEv
   filter_upwards [hB.mem_nhds hzB] with w hw
   exact (completedPullbackEvaluation_germ a b c p f w.1 w.2 φ hw.2).symm
 
+variable [T2Space X] [T2Space Y] [T2Space Z]
+variable [SecondCountableTopology X] [SecondCountableTopology Y] [SecondCountableTopology Z]
+variable [ConnectedSpace X] [ConnectedSpace Y] [ConnectedSpace Z]
+variable (hf : Hol a.charts c.charts f)
+variable (hD : IsClosed (f ⁻¹' p.branchValues)) (hDd : DiscreteTopology (f ⁻¹' p.branchValues))
+variable (divides : ∀ x, f x ∈ p.branchValues → ∀ y, p.map y = f x →
+  ∃ m r : ℕ, 0 < m ∧ 0 < r ∧ curveMultiplicity a c f x = m ∧
+    curveMultiplicity b c p.map y = r ∧ r ∣ m)
+include hf hD hDd divides
+
+/-- Distinct lift germs remain distinct points in the completed pullback. -/
+theorem completedPullback_distinct_branches (x : X) (g h : LiftGerm a b c p f x)
+    (hgh : g.val ≠ h.val) : (⟨x,g⟩ : CompletedPullback a b c p f) ≠ ⟨x,h⟩ := by
+  intro he
+  exact hgh (congrArg Subtype.val ((Sigma.mk.inj_iff.mp he).2.eq))
+
+
 end
 end ComplexGeometry
 end
+
+#print axioms ComplexGeometry.completedPullback_distinct_branches
