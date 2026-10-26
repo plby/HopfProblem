@@ -785,7 +785,7 @@ theorem characterKernelTranslations_normal [Module.Free ℤ K] [Module.Finite �
     exact ⟨latticeAction D g.base k, by rw [gamma_latticeAction D gamma hinv, hk],
       deck_conjugation D g k⟩
 
-theorem mk_translation_eq [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
+private theorem mk_translation_eq [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (k k' : K) (h : gamma k = gamma k') :
     (QuotientGroup.mk (translation D (Multiplicative.ofAdd k)) :
       Deck D ⧸ characterKernelTranslations D gamma) =
@@ -795,9 +795,10 @@ theorem mk_translation_eq [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteA
   rw [← map_inv, ← map_mul, ← ofAdd_neg, ← ofAdd_add]
 
 /-- A chosen vector of charge one for a surjective character. -/
-def characterOne (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) : K := (hgamma 1).choose
+private def characterOne (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) : K :=
+  (hgamma 1).choose
 
-theorem characterOne_spec (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) :
+private theorem characterOne_spec (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) :
     gamma (characterOne gamma hgamma) = 1 := (hgamma 1).choose_spec
 
 /-- The central quotient of the deck group by the translations in the kernel of a primitive
@@ -875,7 +876,7 @@ theorem centralDeck_central [Module.Free ℤ K] [Module.Finite ℤ K] (D : Finit
     apply mk_translation_eq
     rw [gamma_latticeAction D gamma hinv]
 
-theorem centralCharge_mk [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
+private theorem centralCharge_mk [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (k : K) :
     letI := characterKernelTranslations_normal D gamma hinv
@@ -889,14 +890,14 @@ theorem centralCharge_mk [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAf
   rw [map_zsmul, characterOne_spec, smul_eq_mul, mul_one]
 
 /-- The images of the generators `c` and `r_i` in the central quotient. -/
-def centralGenerators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
+private def centralGenerators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) :
     Option (Fin 2) → Deck D ⧸ characterKernelTranslations D gamma :=
   fun o => o.elim (QuotientGroup.mk (translation D (Multiplicative.ofAdd
     (characterOne gamma hgamma)))) (fun i => QuotientGroup.mk (finiteLift D i))
 
-theorem centralGenerators_relators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
-    (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
+private theorem centralGenerators_relators [Module.Free ℤ K] [Module.Finite ℤ K]
+    (D : FiniteAffineData K) (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
     letI := characterKernelTranslations_normal D gamma hinv
     ∀ r ∈ centralRelators D.order (fun i => gamma (D.vector i)),
