@@ -156,7 +156,7 @@ theorem undecorated_classification (R : G →* Aut K) (eta eta' : cocycles R) :
     (∃ e : MarkedIso (reconstruct (unmarkedPresentation R eta))
       (reconstruct (unmarkedPresentation R eta')), e.kernelEquiv = AddEquiv.refl K) ↔
       (QuotientAddGroup.mk eta : H1 R) = QuotientAddGroup.mk eta' := by
-  rw [fixed_ends_iso_iff (unmarkedPresentation R eta) (unmarkedPresentation R eta') rfl,
+  rw [fixed_ends_iso_iff (unmarkedPresentation R eta) (unmarkedPresentation R eta'),
     QuotientAddGroup.eq]
   constructor
   · rintro ⟨t, ht⟩
