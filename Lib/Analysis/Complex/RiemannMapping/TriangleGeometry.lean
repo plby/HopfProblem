@@ -637,7 +637,7 @@ theorem triangle_wedge_convex (v : ℂ) (ε : ℝ) :
     ((convex_halfSpace_gt h₁ 0).inter (convex_halfSpace_lt h₂ 0)) using 1
   all_goals first | rfl | ext w; simp only [Metric.mem_ball,dist_zero_right,Set.mem_setOf_eq,Set.mem_inter_iff]
 
-/-- The centered coordinate is open onto the complex plane. -/
+/-- The centered coordinate is an open map into ℂ. -/
 theorem triangleCornerCoordinate_isOpenMap (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1) :
     IsOpenMap (triangleCornerCoordinate p u) := by
   let e := triangleRotatedDiscHomeomorph p u hu

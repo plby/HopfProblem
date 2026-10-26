@@ -13,11 +13,14 @@ set_option autoImplicit false
 namespace Center.Native.Complex
 open ComplexGeometry
 
+/-- The normalized coordinate of the native reflected triangle. -/
 def nativeCoarseCoordinate : UpperHalfPlane → ℂ := triangleCoordinate nativeTriangle
 
 theorem nativeCoarseCoordinate_holomorphic : Hol baseAtlas.charts complexCharts nativeCoarseCoordinate :=
   triangleCoordinate_holomorphic nativeTriangle
 
+/-- A holomorphic map into the lower half-plane lifting the native coordinate through the modular
+coordinate and intertwining the two native generators with the modular ones. -/
 def ScalarLiftCondition (t : UpperHalfPlane → ℂ) : Prop :=
   Hol baseAtlas.charts complexCharts t ∧ (∀ z, (t z).im < 0) ∧
   (∀ z, ∀ ht : (t z).im < 0, modularCoordinate ⟨t z,ht⟩ = nativeCoarseCoordinate z) ∧
@@ -624,6 +627,7 @@ theorem scalarLift_exists_unique : ∃! t : UpperHalfPlane → ℂ, ScalarLiftCo
     have he:=scalarLift_marked_unique g f hg hf hgc hc hg₁ hg₂ h₁ h₂
     exact congrArg (fun a : UpperHalfPlane → LowerHalfPlane=>fun z=>(a z).val) he
 
+/-- The unique scalar lift. -/
 def scalarLift : UpperHalfPlane → ℂ := Classical.choose scalarLift_exists_unique
 
 theorem scalarLift_spec : ScalarLiftCondition scalarLift := scalarLift_exists_unique.choose_spec.1
@@ -638,7 +642,9 @@ theorem scalarLift_finite_marking : scalarLift nativeFirstPoint=modularFirstPoin
   have h₁ : f nativeFirstPoint=modularFirstPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).1
   have h₂ : f nativeSecondPoint=modularSecondPoint := Subtype.ext (scalarLift_condition_marking scalarLift scalarLift_spec).2
   have ho:=scalarLift_marked_orders f hf hc h₁ h₂
-  exact ⟨congrArg Subtype.val h₁,congrArg Subtype.val h₂,ho.1,ho.2⟩
+  exact ⟨congrArg Subtype.val h₁,congrArg Subtype.val h₂,
+    (lowerAtlas_curveMultiplicity baseAtlas f _).symm.trans ho.1,
+    (lowerAtlas_curveMultiplicity baseAtlas f _).symm.trans ho.2⟩
 
 /-- The scalar lift has unit negative translation at the primitive cusp. -/
 theorem scalarLift_cusp_translation (z : UpperHalfPlane) :

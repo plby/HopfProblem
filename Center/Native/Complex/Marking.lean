@@ -11,7 +11,9 @@ open scoped ContDiff ComplexConjugate Matrix
 set_option autoImplicit false
 namespace Center.Native.Complex
 
+/-- The native cusp coordinate, scaled to unit translation length. -/
 def cuspParameter (z : UpperHalfPlane) : ℂ := 2 * (Center.Native.cuspCoord z : ℂ)
+/-- The exponential of the native cusp coordinate. -/
 def cuspExponential (z : UpperHalfPlane) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I * cuspParameter z)
 theorem cuspParameter_formula (z : UpperHalfPlane) :
@@ -41,19 +43,24 @@ end Center.Native.Complex
 namespace Center.Native.Complex
 open ComplexGeometry
 
+/-- The Möbius formula of the first native generator. -/
 def nativeFirstMobius (z : ℂ) : ℂ :=
   (1+Real.sqrt 2)*(z+3*(1+Real.sqrt 2))/((1+Real.sqrt 2)-z)
+/-- The Möbius formula of the second native generator. -/
 def nativeSecondMobius (z : ℂ) : ℂ := (z+1)/(1-z)
+/-- The reflection in the imaginary axis. -/
 def nativeReflectionS (z : ℂ) : ℂ := -conj z
+/-- The reflection in the circle about `-(1+√2)` of radius `2(1+√2)`. -/
 def nativeReflectionU (z : ℂ) : ℂ := -(1+Real.sqrt 2)+4*(1+Real.sqrt 2)^2/(conj z+(1+Real.sqrt 2))
+/-- The reflection in the circle about `1` of radius `√2`. -/
 def nativeReflectionV (z : ℂ) : ℂ := 1+2/(conj z-1)
 
 /-- The native Möbius transformations in the real center-radius notation. -/
 theorem nativeMobius_formulas (z : UpperHalfPlane) :
     nativeFirstMobius z = (Center.Native.c₁ : ℂ)*((z:ℂ)+3*Center.Native.c₁)/
       (Center.Native.c₁-(z:ℂ)) ∧ nativeSecondMobius z = ((z:ℂ)+1)/(1-(z:ℂ)) := by
-  simp only [nativeFirstMobius,nativeSecondMobius,Center.Native.c₁,Complex.ofReal_add,Complex.ofReal_one]
-  exact ⟨True.intro,True.intro⟩
+  simp only [nativeFirstMobius,nativeSecondMobius,Center.Native.c₁,Complex.ofReal_add,Complex.ofReal_one,
+    and_self]
 
 theorem native_generator_formulas (z : UpperHalfPlane) :
     ((Center.Native.a₁ • z : UpperHalfPlane) : ℂ) = nativeFirstMobius z ∧

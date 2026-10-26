@@ -45,10 +45,12 @@ theorem nativeFullLattice_basis : nativeFullLattice =
     choose v hv using h
     exact ⟨v,funext hv⟩
 
+/-- The native lattice is discrete. -/
 instance nativeFullLattice_discrete : DiscreteTopology nativeFullLattice := by
   rw [nativeFullLattice_basis]
   infer_instance
 
+/-- The native lattice spans the real vector space. -/
 instance nativeFullLattice_full : IsZLattice ℝ nativeFullLattice := by
   constructor
   rw [nativeFullLattice_basis]
@@ -75,6 +77,7 @@ def nativeDeckProjection : Center.Native.paperData.DeckGroup →* Center.Native.
     (nativeDeck_isAffineLift (g*h)) (Center.Native.paperData.isAffineLift_mul
       (nativeDeck_isAffineLift g) (nativeDeck_isAffineLift h))
 
+/-- The deck group acts on the upper half-plane through its base projection. -/
 instance nativeDeckBaseAction : MulAction Center.Native.paperData.DeckGroup UpperHalfPlane :=
   MulAction.compHom UpperHalfPlane nativeDeckProjection
 
@@ -93,6 +96,10 @@ def nativeLinearEquiv (g : Center.Native.Γ) : Center.Native.E 4 ≃L[ℝ] Cente
           ((Center.Native.paperData.linRepReal g⁻¹).mulVec x) = x
         simp only [Matrix.mulVecLin_apply,Matrix.mulVec_mulVec,
           Center.Native.paperData.linRepReal_mul_inv,Matrix.one_mulVec] }
+
+/-- The linear monodromy equivalence acts by the real monodromy matrix. -/
+theorem nativeLinearEquiv_apply (g : Center.Native.Γ) (x : Center.Native.E 4) :
+    nativeLinearEquiv g x = (Center.Native.paperData.linRepReal g).mulVec x := rfl
 
 /-- The native deck action written as a constant affine action. -/
 def nativeDeckAffine : ConstantAffineAction baseAtlas (Center.Native.E 4) Center.Native.paperData.DeckGroup where
@@ -136,7 +143,9 @@ theorem nativeDeckAffine_coordinates (g : Center.Native.paperData.DeckGroup) (z 
     (x : Center.Native.E 4) :
     g.val (z,x) = (nativeDeckProjection g • z,nativeDeckAffine.linear g x+nativeDeckAffine.shift g) ∧
     (nativeDeckAffine.linear g).toContinuousLinearMap = monodromy (nativeDeckProjection g) := by
-  exact ⟨(nativeDeck_isAffineLift g).1 (z,x),rfl⟩
+  refine ⟨(nativeDeck_isAffineLift g).1 (z,x),ContinuousLinearMap.ext fun y => ?_⟩
+  rw [monodromy_apply]
+  exact nativeLinearEquiv_apply (nativeDeckProjection g) y
 
 
 /-- An affine description determines the deck projection. -/

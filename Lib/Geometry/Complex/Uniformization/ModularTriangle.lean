@@ -19,6 +19,12 @@ def lowerAtlas : Atlas ℂ LowerHalfPlane where
   charts := inferInstance
   manifold := by infer_instance
 
+/-- Multiplicity of a map into the lower half-plane is the multiplicity of its complex values. -/
+theorem lowerAtlas_curveMultiplicity {X : Type*} [TopologicalSpace X] (a : Atlas ℂ X)
+    (f : X → LowerHalfPlane) (x : X) :
+    curveMultiplicity a lowerAtlas f x =
+      curveMultiplicity a ⟨complexCharts, by infer_instance⟩ (fun y => (f y : ℂ)) x := rfl
+
 def lowerToUpper : LowerHalfPlane ≃ₜ UpperHalfPlane where
   toFun z := ⟨-z.val,by change 0 < -z.val.im; exact neg_pos.mpr z.property⟩
   invFun z := ⟨-(z:ℂ),by change -(z:ℂ).im < 0; exact neg_neg_of_pos z.im_pos⟩
@@ -656,7 +662,7 @@ theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : ξ.re �
   rw [he]
   exact ⟨h₀,h₁,h₂⟩
 
-/-- A bounded triangular coordinate on the closed modular modular half-domain. -/
+/-- A bounded triangular coordinate on the closed modular half-domain. -/
 def modularTrianglePack (z : modularClosedHalf) : UpperHalfPlane :=
   ⟨((modularStrip z.val).re / ((1:ℝ)*(1+(modularStrip z.val).im)) : ℝ) +
     ((1 / (1+(modularStrip z.val).im) : ℝ) : ℂ)*Complex.I,by
