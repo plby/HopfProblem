@@ -286,6 +286,34 @@ theorem RiemannSphere.MobiusCircle.crossRatio_eq_coefficient (a b c z : ℂ) :
   simp only [crossRatio, coefficient, div_eq_mul_inv, mul_inv_rev]
   ring
 
+/-- Cross ratios with three unit-circle marks intertwine circle reflection and conjugation. -/
+theorem RiemannSphere.MobiusCircle.crossRatio_inv_conj {a b c v : ℂ}
+    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1)
+    (hab : a ≠ b) (hv : v ≠ 0) (hvc : v ≠ c) :
+    RiemannSphere.MobiusCircle.crossRatio a b c ((conj v)⁻¹) =
+      conj (RiemannSphere.MobiusCircle.crossRatio a b c v) := by
+  have ha0 : a ≠ 0 := norm_ne_zero_iff.mp (by rw [ha]; norm_num)
+  have hb0 : b ≠ 0 := norm_ne_zero_iff.mp (by rw [hb]; norm_num)
+  have hc0 : c ≠ 0 := norm_ne_zero_iff.mp (by rw [hc]; norm_num)
+  have hw0 : conj v ≠ 0 := map_ne_zero (starRingEnd ℂ) |>.mpr hv
+  have hwc : conj v ≠ c⁻¹ := by
+    rw [Complex.inv_eq_conj hc]
+    exact (starRingEnd ℂ).injective.ne hvc
+  have hwci : (conj v)⁻¹ ≠ c := by
+    intro h
+    apply hwc
+    simpa only [inv_inv] using congrArg Inv.inv h
+  have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.symm
+  have hwc' : conj v - c⁻¹ ≠ 0 := sub_ne_zero.mpr hwc
+  have hwci' : (conj v)⁻¹-c ≠ 0 := sub_ne_zero.mpr hwci
+  have hbia : b⁻¹-a⁻¹ ≠ 0 := sub_ne_zero.mpr (inv_injective.ne hab.symm)
+  simp only [RiemannSphere.MobiusCircle.crossRatio,map_div₀,map_mul,map_sub,
+    ← Complex.inv_eq_conj ha,← Complex.inv_eq_conj hb,← Complex.inv_eq_conj hc]
+  apply (div_eq_div_iff (mul_ne_zero hwci' hba) (mul_ne_zero hwc' hbia)).mpr
+  field_simp
+  <;> ring
+
+
 /-- The circle coefficient is nonzero. -/
 theorem RiemannSphere.MobiusCircle.coefficient_ne_zero {a b c : ℂ} (hba : b ≠ a) (hbc : b ≠ c) :
     coefficient a b c ≠ 0 :=
@@ -963,4 +991,136 @@ theorem imaginary_square_div (t u : ℂ) (ht : t.im ≠ 0) :
   ring
 
 end ComplexGeometry
+end
+
+/-! ### Three-point rigidity of the Riemann sphere -/
+
+noncomputable section
+
+/-- A holomorphic sphere homeomorphism fixing infinity induces an entire function on the finite chart. -/
+theorem RiemannSphere.exists_entire_of_map_infty (e : RiemannSphere ≃ₜ RiemannSphere)
+    (he : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 e) (hInfinity : e OnePoint.infty = OnePoint.infty) :
+    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ ∀ z : ℂ, (f z : RiemannSphere) = e (z : RiemannSphere) := by
+  let f : ℂ → ℂ := fun z => (e (z : RiemannSphere)).elim 0 id
+  have hfinite (z : ℂ) : e (z : RiemannSphere) ≠ OnePoint.infty := by
+    intro h
+    exact OnePoint.coe_ne_infty z (e.injective (h.trans hInfinity.symm))
+  have hcoe (z : ℂ) : (f z : RiemannSphere) = e (z : RiemannSphere) := by
+    obtain ⟨w,hw⟩ := OnePoint.ne_infty_iff_exists.mp (hfinite z)
+    dsimp only [f]
+    rw [← hw]
+    rfl
+  refine ⟨f,?_,hcoe⟩
+  let χ := (RiemannSphere.standardCharts.parametrization false).symm
+  have hχ : χ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 RiemannSphere :=
+    IsManifold.subset_maximalAtlas (Set.mem_range_self false)
+  have hcoehol : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 ((↑) : ℂ → RiemannSphere) :=
+    (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by norm_num)
+  have hehol := he.comp hcoehol
+  have hfun : (fun z : ℂ => χ (e (z : RiemannSphere))) = f := by
+    funext z
+    rw [← hcoe]
+    exact RiemannSphere.standardCharts.parametrization_symm_apply false (f z)
+  intro z
+  have hmem : e (z : RiemannSphere) ∈ χ.source := by
+    change e (z : RiemannSphere) ∈ (RiemannSphere.standardCharts.parametrization false).target
+    rw [TwoAffineCharts.parametrization_target]
+    exact ⟨f z,hcoe z⟩
+  have hd := ((contMDiffOn_of_mem_maximalAtlas hχ).contMDiffAt (χ.open_source.mem_nhds hmem)).comp z (hehol z)
+  dsimp only [Function.comp_def] at hd
+  rw [hfun] at hd
+  exact (contMDiffAt_iff_contDiffAt.mp hd).differentiableAt one_ne_zero
+
+/-- An entire function with an entire left inverse has nonzero derivative. -/
+theorem ComplexGeometry.entire_deriv_ne_zero_of_leftInverse {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hg : Differentiable ℂ g) (hgf : Function.LeftInverse g f) (z : ℂ) : deriv f z ≠ 0 := by
+  have hd := (hg (f z)).hasDerivAt.comp z (hf z).hasDerivAt
+  have he : g ∘ f = id := funext hgf
+  rw [he] at hd
+  have hp := hd.unique (hasDerivAt_id z)
+  intro hz
+  rw [hz,mul_zero] at hp
+  exact zero_ne_one hp
+
+/-- Entire reciprocal coordinates with a simple zero at infinity force a normalized finite coordinate to be the identity. -/
+theorem ComplexGeometry.entire_eq_id_of_reciprocal {f h : ℂ → ℂ} (hf : Differentiable ℂ f)
+    (hf0 : f 0 = 0) (hf1 : f 1 = 1) (hh : Differentiable ℂ h) (hh0 : h 0 = 0)
+    (hhd : deriv h 0 ≠ 0) (hrel : ∀ z : ℂ, z ≠ 0 → h z⁻¹ = (f z)⁻¹) : f = id := by
+  have hds : Differentiable ℂ (dslope f 0) := differentiableOn_univ.mp
+    ((Complex.differentiableOn_dslope (s := Set.univ) Filter.univ_mem).mpr hf.differentiableOn)
+  have hinv : Tendsto (Inv.inv : ℂ → ℂ) (cocompact ℂ) (𝓝 (0 : ℂ)) := by
+    rw [← Metric.cobounded_eq_cocompact]
+    exact Filter.tendsto_inv₀_cobounded
+  have hc : ContinuousAt (dslope h 0) 0 := continuousAt_dslope_same.mpr (hh 0)
+  have hlim : Tendsto (fun z : ℂ => (dslope h 0 z⁻¹)⁻¹) (cocompact ℂ) (𝓝 ((deriv h 0)⁻¹)) := by
+    simpa only [dslope_same,Function.comp_def] using (hc.tendsto.comp hinv).inv₀ (by simpa using hhd)
+  have heq : dslope f 0 =ᶠ[cocompact ℂ] fun z : ℂ => (dslope h 0 z⁻¹)⁻¹ := by
+    have hne : ∀ᶠ z : ℂ in cocompact ℂ, z ≠ 0 := by
+      rw [← Metric.cobounded_eq_cocompact]
+      exact Bornology.eventually_ne_cobounded 0
+    filter_upwards [hne] with z hz
+    rw [dslope_of_ne f hz,dslope_of_ne h (inv_ne_zero hz),slope_def_field,slope_def_field,
+      hf0,hh0,sub_zero,sub_zero,hrel z hz,inv_div]
+    simp only [sub_zero,div_eq_mul_inv,inv_inv,mul_comm]
+  have hconst := hds.eq_const_of_tendsto_cocompact (hlim.congr' heq.symm)
+  have hunit : (deriv h 0)⁻¹ = 1 := by
+    have hv := congrFun hconst 1
+    simpa only [dslope_of_ne f one_ne_zero,slope_def_field,hf0,hf1,sub_zero,div_one,Function.const_apply] using hv.symm
+  funext z
+  have hv := sub_smul_dslope f 0 z
+  rw [hconst,hunit,Function.const_apply,sub_zero,hf0,sub_zero,smul_eq_mul,mul_one] at hv
+  exact hv.symm
+
+/-- A biholomorphic self-map of the Riemann sphere fixing zero, one, and infinity is the identity. -/
+theorem RiemannSphere.three_point_rigidity (e : RiemannSphere ≃ₜ RiemannSphere)
+    (he : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 e) (he' : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 e.symm)
+    (h₀ : e (0 : ℂ) = (0 : ℂ)) (h₁ : e (1 : ℂ) = (1 : ℂ))
+    (hInfinity : e OnePoint.infty = OnePoint.infty) : e = Homeomorph.refl RiemannSphere := by
+  obtain ⟨f,hf,hfe⟩ := RiemannSphere.exists_entire_of_map_infty e he hInfinity
+  have hf0 : f 0 = 0 := OnePoint.coe_injective ((hfe 0).trans h₀)
+  have hf1 : f 1 = 1 := OnePoint.coe_injective ((hfe 1).trans h₁)
+  have hfn (z : ℂ) (hz : z ≠ 0) : f z ≠ 0 := by
+    intro h
+    apply hz
+    apply OnePoint.coe_injective
+    apply e.injective
+    rw [← hfe z,h,h₀]
+  let R : RiemannSphere ≃ₜ RiemannSphere := RiemannSphere.reciprocalBiholomorph.toHomeomorph
+  let H := R.trans (e.trans R)
+  have hr : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 R :=
+    RiemannSphere.reciprocal_holomorphic.of_le (by norm_num)
+  have hH : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 H := hr.comp (he.comp hr)
+  have hHs : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 H.symm := hr.comp (he'.comp hr)
+  have hHInfinity : H OnePoint.infty = OnePoint.infty := by
+    change RiemannSphere.reciprocal (e ((0 : ℂ) : RiemannSphere)) = OnePoint.infty
+    rw [h₀,RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_zero]
+  have hH0 : H (0 : ℂ) = (0 : ℂ) := by
+    change RiemannSphere.reciprocal (e (RiemannSphere.reciprocal ((0 : ℂ) : RiemannSphere))) = (0 : ℂ)
+    rw [RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_zero,hInfinity]
+    rfl
+  have hHsInfinity : H.symm OnePoint.infty = OnePoint.infty := by
+    apply H.injective
+    rw [H.apply_symm_apply,hHInfinity]
+  obtain ⟨h,hh,hhe⟩ := RiemannSphere.exists_entire_of_map_infty H hH hHInfinity
+  obtain ⟨k,hk,hke⟩ := RiemannSphere.exists_entire_of_map_infty H.symm hHs hHsInfinity
+  have hh0 : h 0 = 0 := OnePoint.coe_injective ((hhe 0).trans hH0)
+  have hleft : Function.LeftInverse k h := by
+    intro z
+    apply OnePoint.coe_injective
+    rw [hke,hhe,H.symm_apply_apply]
+  have hhd : deriv h 0 ≠ 0 := ComplexGeometry.entire_deriv_ne_zero_of_leftInverse hh hk hleft 0
+  have hrel (z : ℂ) (hz : z ≠ 0) : h z⁻¹ = (f z)⁻¹ := by
+    apply OnePoint.coe_injective
+    rw [hhe]
+    change RiemannSphere.reciprocal (e (RiemannSphere.reciprocal ((z⁻¹ : ℂ) : RiemannSphere))) = _
+    rw [RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_of_ne (inv_ne_zero hz),
+      inv_inv,← hfe z,RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_of_ne (hfn z hz)]
+  have hid : f = id := ComplexGeometry.entire_eq_id_of_reciprocal hf hf0 hf1 hh hh0 hhd hrel
+  apply Homeomorph.ext
+  intro p
+  induction p using OnePoint.rec with
+  | infty => exact hInfinity
+  | coe z => simpa only [hid,id_eq,Homeomorph.refl_apply] using (hfe z).symm
+
+
 end

@@ -1094,7 +1094,7 @@ theorem triangle_infty_mem_closure : (OnePoint.infty : OnePoint UpperHalfPlane) 
     ⟨triangleCuspRay T t,triangleCuspRay_mem T t,rfl⟩)
 
 /-- A ball about a boundary point of a closed disc remains connected after removing that point. -/
-theorem triangle_closedDisc_puncturedBall_preconnected
+theorem closedUnitDisc_puncturedBall_preconnected
     (b : Metric.closedBall (0 : ℂ) 1) (hb : ‖b.val‖ = 1) (δ : ℝ) :
     IsPreconnected {z : Metric.closedBall (0 : ℂ) 1 | dist z b < δ ∧ z ≠ b} := by
   have he : b.val ∈ (Metric.closedBall (0 : ℂ) 1).extremePoints ℝ := by
@@ -1112,7 +1112,7 @@ theorem triangle_closedDisc_puncturedBall_preconnected
     exact ⟨⟨z,hz⟩,⟨hdist,fun h => hzne (congrArg Subtype.val h)⟩,rfl⟩
 
 /-- Compact level sets and one unbounded approach force height to infinity at a punctured boundary point of a disc. -/
-theorem triangle_disc_height_tendsto (b : Metric.closedBall (0 : ℂ) 1) (hb : ‖b.val‖ = 1)
+theorem closedUnitDisc_tendsto_atTop_of_compact_levels (b : Metric.closedBall (0 : ℂ) 1) (hb : ‖b.val‖ = 1)
     (f : Metric.closedBall (0 : ℂ) 1 → ℝ) (hc : ContinuousOn f ({b}ᶜ)) (B : ℝ)
     (hlevels : ∀ Y : ℝ, B < Y → IsCompact {z | z ≠ b ∧ f z = Y})
     (ray : ℝ → Metric.closedBall (0 : ℂ) 1) (hray : ∀ t, ray t ≠ b)
@@ -1127,7 +1127,7 @@ theorem triangle_disc_height_tendsto (b : Metric.closedBall (0 : ℂ) 1) (hb : �
   obtain ⟨δ,hδ,hδsub⟩ := Metric.mem_nhds_iff.mp
     ((hlevels Z hBZ).isClosed.isOpen_compl.mem_nhds hbnot)
   let S : Set (Metric.closedBall (0 : ℂ) 1) := {z | dist z b < δ ∧ z ≠ b}
-  have hS : IsPreconnected S := triangle_closedDisc_puncturedBall_preconnected b hb δ
+  have hS : IsPreconnected S := closedUnitDisc_puncturedBall_preconnected b hb δ
   have hrayS : ∀ᶠ t in atTop, ray t ∈ S := by
     filter_upwards [hraylim.eventually (Metric.ball_mem_nhds b hδ)] with t ht
     exact ⟨ht,hray t⟩
@@ -1253,7 +1253,7 @@ theorem triangleClosedHeight_tendsto :
     intro he
     have h := congrArg Subtype.val (T.compactTriangle.injective he)
     exact OnePoint.coe_ne_infty (triangleCuspRay T t) h
-  have hlim := triangle_disc_height_tendsto b (triangleClosedCusp_norm T) f hc T.height hl
+  have hlim := closedUnitDisc_tendsto_atTop_of_compact_levels b (triangleClosedCusp_norm T) f hc T.height hl
     (T.compactTriangle ∘ triangleClosedRay T) hray
     (T.compactTriangle.continuous.continuousAt.tendsto.comp (triangleClosedRay_tendsto T))
     (by simpa only [f,Function.comp_def,T.compactTriangle.symm_apply_apply] using
@@ -1523,25 +1523,6 @@ theorem triangleClosedRiemannMap_injective : Function.Injective (triangleClosedR
       apply Subtype.ext
       exact hz.symm.trans ((congrArg ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) hzw).trans hw)
 
-/-- The conformal disc map extends to a homeomorphism of the compactified closed chamber with the closed unit disc. -/
-def triangleClosedDiscHomeomorph : triangleClosedChamber T ≃ₜ Metric.closedBall (0 : ℂ) 1 := by
-  letI : CompactSpace (triangleClosedChamber T) := T.compactTriangle.symm.compactSpace
-  let F : triangleClosedChamber T → Metric.closedBall (0 : ℂ) 1 :=
-    fun x => ⟨triangleClosedRiemannMap T x,by
-      simpa only [Metric.mem_closedBall,dist_zero_right] using triangleClosedRiemannMap_norm_le T x⟩
-  have hF : Function.Bijective F := by
-    constructor
-    · intro x y hxy
-      exact triangleClosedRiemannMap_injective T (congrArg Subtype.val hxy)
-    · intro z
-      have hz : z.val ∈ Set.range (triangleClosedRiemannMap T) := by
-        rw [triangleClosedRiemannMap_range T]
-        exact z.property
-      obtain ⟨x,hx⟩ := hz
-      exact ⟨x,Subtype.ext hx⟩
-  exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective F hF)
-    ((triangleClosedRiemannMap_continuous T).subtype_mk _)
-
 /-- The first finite marked value on the disc boundary. -/
 def triangleDiscFirst : ℂ := triangleFiniteRiemannMap T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩
 
@@ -1586,8 +1567,10 @@ def triangleFiniteDiscHomeomorph : closure (T.chamber : Set UpperHalfPlane) ≃�
   let F : closure (T.chamber : Set UpperHalfPlane) →
       RiemannSphere.closedDiscWithoutPole (triangleDiscCusp T) :=
     fun z => ⟨triangleClosedRiemannMap T (incl z),hmem z⟩
+  letI : CompactSpace (triangleClosedChamber T) := T.compactTriangle.symm.compactSpace
   have hF : Topology.IsEmbedding F :=
-    (Topology.IsEmbedding.subtypeVal.comp ((triangleClosedDiscHomeomorph T).isEmbedding.comp hi)).codRestrict _ _
+    (((triangleClosedRiemannMap_continuous T).isClosedEmbedding
+      (triangleClosedRiemannMap_injective T)).isEmbedding.comp hi).codRestrict _ _
   apply hF.toHomeomorphOfSurjective
   intro z
   have hz : z.val ∈ Set.range (triangleClosedRiemannMap T) := by
@@ -2153,39 +2136,12 @@ theorem triangleDiscNormalization_analyticAt {v : ℂ} (hv : v ≠ triangleDiscC
   exact ((analyticAt_id.sub analyticAt_const).mul analyticAt_const).div
     ((analyticAt_id.sub analyticAt_const).mul analyticAt_const) (mul_ne_zero (sub_ne_zero.mpr hv) hba)
 
-/-- Cross ratios with three unit-circle marks intertwine circle reflection and conjugation. -/
-theorem triangle_unit_crossRatio_reflection {a b c v : ℂ}
-    (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1)
-    (hab : a ≠ b) (hv : v ≠ 0) (hvc : v ≠ c) :
-    RiemannSphere.MobiusCircle.crossRatio a b c ((conj v)⁻¹) =
-      conj (RiemannSphere.MobiusCircle.crossRatio a b c v) := by
-  have ha0 : a ≠ 0 := norm_ne_zero_iff.mp (by rw [ha]; norm_num)
-  have hb0 : b ≠ 0 := norm_ne_zero_iff.mp (by rw [hb]; norm_num)
-  have hc0 : c ≠ 0 := norm_ne_zero_iff.mp (by rw [hc]; norm_num)
-  have hw0 : conj v ≠ 0 := map_ne_zero (starRingEnd ℂ) |>.mpr hv
-  have hwc : conj v ≠ c⁻¹ := by
-    rw [Complex.inv_eq_conj hc]
-    exact (starRingEnd ℂ).injective.ne hvc
-  have hwci : (conj v)⁻¹ ≠ c := by
-    intro h
-    apply hwc
-    simpa only [inv_inv] using congrArg Inv.inv h
-  have hba : b-a ≠ 0 := sub_ne_zero.mpr hab.symm
-  have hwc' : conj v - c⁻¹ ≠ 0 := sub_ne_zero.mpr hwc
-  have hwci' : (conj v)⁻¹-c ≠ 0 := sub_ne_zero.mpr hwci
-  have hbia : b⁻¹-a⁻¹ ≠ 0 := sub_ne_zero.mpr (inv_injective.ne hab.symm)
-  simp only [RiemannSphere.MobiusCircle.crossRatio,map_div₀,map_mul,map_sub,
-    ← Complex.inv_eq_conj ha,← Complex.inv_eq_conj hb,← Complex.inv_eq_conj hc]
-  apply (div_eq_div_iff (mul_ne_zero hwci' hba) (mul_ne_zero hwc' hbia)).mpr
-  field_simp
-  <;> ring
-
 /-- The disc normalization intertwines circle reflection and conjugation. -/
 theorem triangleDiscNormalization_reflection {v : ℂ} (hv : v ≠ 0)
     (hvc : v ≠ triangleDiscCusp T) :
     triangleDiscNormalization T ((conj v)⁻¹) = conj (triangleDiscNormalization T v) := by
   obtain ⟨ha,hb,hc,hab,_,_⟩ := triangleDisc_marks T
-  exact triangle_unit_crossRatio_reflection ha hb hc hab hv hvc
+  exact RiemannSphere.MobiusCircle.crossRatio_inv_conj ha hb hc hab hv hvc
 
 /-- The doubled orbit coordinate is the analytic reflection of its power half-chart. -/
 theorem trianglePlaneLift_power_formula (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
@@ -2511,7 +2467,7 @@ theorem triangleCorner_complex_germ (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖
   exact div_ne_zero (norm_ne_zero_iff.mp (by rw [hu]; norm_num)) hden
 
 /-- A primitive power between two conformal germs has its exponent as analytic multiplicity. -/
-theorem triangle_power_germ_order {p : ℂ} {g A : ℂ → ℂ} (hg : AnalyticAt ℂ g p)
+theorem analyticOrderAt_comp_pow_of_deriv_ne_zero {p : ℂ} {g A : ℂ → ℂ} (hg : AnalyticAt ℂ g p)
     (hg0 : g p = 0) (hgd : deriv g p ≠ 0) (hA : AnalyticAt ℂ A 0) (hAd : deriv A 0 ≠ 0)
     (k : ℕ) (hk : 0 < k) :
     analyticOrderAt (fun w => A (g w ^ k) - A 0) p = k := by
@@ -2551,7 +2507,7 @@ theorem trianglePlaneLift_boundary_multiplicity (p : UpperHalfPlane)
     simp only [triangleCornerCoordinate,UpperHalfPlane.ofComplex_apply_of_im_pos hwi,g]
   rw [analyticOrderAt_congr hlocal]
   obtain ⟨hg,hgd⟩ := triangleCorner_complex_germ p hu
-  exact triangle_power_germ_order hg (by simp [g]) hgd hA hAd k hk
+  exact analyticOrderAt_comp_pow_of_deriv_ne_zero hg (by simp [g]) hgd hA hAd k hk
 
 /-- The two finite marked vertices have precisely their prescribed multiplicities. -/
 theorem triangleCoordinate_vertex_orders :
@@ -2784,7 +2740,7 @@ theorem triangleDiscNormalization_reciprocal_germ :
   exact div_ne_zero (mul_ne_zero hba (mul_ne_zero hca hbc)) (pow_ne_zero _ (mul_ne_zero hca hbc))
 
 /-- An analytic simple zero factors as the coordinate times an analytic nonvanishing unit on a small disc. -/
-theorem triangle_simple_zero_factor {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hf0 : f 0 = 0)
+theorem simple_zero_eq_mul_unit {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hf0 : f 0 = 0)
     (hfd : deriv f 0 ≠ 0) :
     ∃ ε > 0, ∃ u : ℂ → ℂ, AnalyticOnNhd ℂ u (Metric.ball (0 : ℂ) ε) ∧
       (∀ q ∈ Metric.ball (0 : ℂ) ε, u q ≠ 0) ∧
@@ -2863,7 +2819,7 @@ theorem triangleCoordinate_chamber_cusp_unit : ∃ ε Y : ℝ, 0 < ε ∧ T.heig
     change deriv ((fun v => (triangleDiscNormalization T v)⁻¹) ∘ (fun q => H (α*q))) 0 ≠ 0
     rw [(hKd.comp 0 hHd).deriv]
     exact mul_ne_zero hK.2.2 (mul_ne_zero hdne hα0)
-  obtain ⟨δ,hδ,u,hu,hun,heq⟩ := triangle_simple_zero_factor hA hA0 hAd
+  obtain ⟨δ,hδ,u,hu,hun,heq⟩ := simple_zero_eq_mul_unit hA hA0 hAd
   let ε := min δ r
   have hε : 0 < ε := lt_min hδ hr
   obtain ⟨Y,hY,hsmall⟩ := triangleCusp_exponential_small T hε
@@ -2971,131 +2927,6 @@ theorem triangleCoordinate_primitive_pole : ∃ ε Y : ℝ, 0 < ε ∧ T.height 
   exact hprod'.symm
 
 
-/-- A holomorphic sphere homeomorphism fixing infinity induces an entire function on the finite chart. -/
-theorem triangle_sphere_entire_coordinate (e : RiemannSphere ≃ₜ RiemannSphere)
-    (he : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 e) (hInfinity : e OnePoint.infty = OnePoint.infty) :
-    ∃ f : ℂ → ℂ, Differentiable ℂ f ∧ ∀ z : ℂ, (f z : RiemannSphere) = e (z : RiemannSphere) := by
-  let f : ℂ → ℂ := fun z => (e (z : RiemannSphere)).elim 0 id
-  have hfinite (z : ℂ) : e (z : RiemannSphere) ≠ OnePoint.infty := by
-    intro h
-    exact OnePoint.coe_ne_infty z (e.injective (h.trans hInfinity.symm))
-  have hcoe (z : ℂ) : (f z : RiemannSphere) = e (z : RiemannSphere) := by
-    obtain ⟨w,hw⟩ := OnePoint.ne_infty_iff_exists.mp (hfinite z)
-    dsimp only [f]
-    rw [← hw]
-    rfl
-  refine ⟨f,?_,hcoe⟩
-  let χ := (RiemannSphere.standardCharts.parametrization false).symm
-  have hχ : χ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 RiemannSphere :=
-    IsManifold.subset_maximalAtlas (Set.mem_range_self false)
-  have hcoehol : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 ((↑) : ℂ → RiemannSphere) :=
-    (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by norm_num)
-  have hehol := he.comp hcoehol
-  have hfun : (fun z : ℂ => χ (e (z : RiemannSphere))) = f := by
-    funext z
-    rw [← hcoe]
-    exact RiemannSphere.standardCharts.parametrization_symm_apply false (f z)
-  intro z
-  have hmem : e (z : RiemannSphere) ∈ χ.source := by
-    change e (z : RiemannSphere) ∈ (RiemannSphere.standardCharts.parametrization false).target
-    rw [TwoAffineCharts.parametrization_target]
-    exact ⟨f z,hcoe z⟩
-  have hd := ((contMDiffOn_of_mem_maximalAtlas hχ).contMDiffAt (χ.open_source.mem_nhds hmem)).comp z (hehol z)
-  dsimp only [Function.comp_def] at hd
-  rw [hfun] at hd
-  exact (contMDiffAt_iff_contDiffAt.mp hd).differentiableAt one_ne_zero
-
-/-- An entire function with an entire left inverse has nonzero derivative. -/
-theorem triangle_entire_leftInverse_deriv_ne_zero {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
-    (hg : Differentiable ℂ g) (hgf : Function.LeftInverse g f) (z : ℂ) : deriv f z ≠ 0 := by
-  have hd := (hg (f z)).hasDerivAt.comp z (hf z).hasDerivAt
-  have he : g ∘ f = id := funext hgf
-  rw [he] at hd
-  have hp := hd.unique (hasDerivAt_id z)
-  intro hz
-  rw [hz,mul_zero] at hp
-  exact zero_ne_one hp
-
-/-- Entire reciprocal coordinates with a simple zero at infinity force a normalized finite coordinate to be the identity. -/
-theorem triangle_entire_reciprocal_rigidity {f h : ℂ → ℂ} (hf : Differentiable ℂ f)
-    (hf0 : f 0 = 0) (hf1 : f 1 = 1) (hh : Differentiable ℂ h) (hh0 : h 0 = 0)
-    (hhd : deriv h 0 ≠ 0) (hrel : ∀ z : ℂ, z ≠ 0 → h z⁻¹ = (f z)⁻¹) : f = id := by
-  have hds : Differentiable ℂ (dslope f 0) := differentiableOn_univ.mp
-    ((Complex.differentiableOn_dslope (s := Set.univ) Filter.univ_mem).mpr hf.differentiableOn)
-  have hinv : Tendsto (Inv.inv : ℂ → ℂ) (cocompact ℂ) (𝓝 (0 : ℂ)) := by
-    rw [← Metric.cobounded_eq_cocompact]
-    exact Filter.tendsto_inv₀_cobounded
-  have hc : ContinuousAt (dslope h 0) 0 := continuousAt_dslope_same.mpr (hh 0)
-  have hlim : Tendsto (fun z : ℂ => (dslope h 0 z⁻¹)⁻¹) (cocompact ℂ) (𝓝 ((deriv h 0)⁻¹)) := by
-    simpa only [dslope_same,Function.comp_def] using (hc.tendsto.comp hinv).inv₀ (by simpa using hhd)
-  have heq : dslope f 0 =ᶠ[cocompact ℂ] fun z : ℂ => (dslope h 0 z⁻¹)⁻¹ := by
-    have hne : ∀ᶠ z : ℂ in cocompact ℂ, z ≠ 0 := by
-      rw [← Metric.cobounded_eq_cocompact]
-      exact Bornology.eventually_ne_cobounded 0
-    filter_upwards [hne] with z hz
-    rw [dslope_of_ne f hz,dslope_of_ne h (inv_ne_zero hz),slope_def_field,slope_def_field,
-      hf0,hh0,sub_zero,sub_zero,hrel z hz,inv_div]
-    simp only [sub_zero,div_eq_mul_inv,inv_inv,mul_comm]
-  have hconst := hds.eq_const_of_tendsto_cocompact (hlim.congr' heq.symm)
-  have hunit : (deriv h 0)⁻¹ = 1 := by
-    have hv := congrFun hconst 1
-    simpa only [dslope_of_ne f one_ne_zero,slope_def_field,hf0,hf1,sub_zero,div_one,Function.const_apply] using hv.symm
-  funext z
-  have hv := sub_smul_dslope f 0 z
-  rw [hconst,hunit,Function.const_apply,sub_zero,hf0,sub_zero,smul_eq_mul,mul_one] at hv
-  exact hv.symm
-
-
-/-- A biholomorphic self-map of the Riemann sphere fixing zero, one, and infinity is the identity. -/
-theorem triangle_sphere_three_point_rigidity (e : RiemannSphere ≃ₜ RiemannSphere)
-    (he : Bihol (inferInstance : ChartedSpace ℂ RiemannSphere) (inferInstance : ChartedSpace ℂ RiemannSphere) e)
-    (h₀ : e (0 : ℂ) = (0 : ℂ)) (h₁ : e (1 : ℂ) = (1 : ℂ))
-    (hInfinity : e OnePoint.infty = OnePoint.infty) : e = Homeomorph.refl RiemannSphere := by
-  obtain ⟨f,hf,hfe⟩ := triangle_sphere_entire_coordinate e he.1 hInfinity
-  have hf0 : f 0 = 0 := OnePoint.coe_injective ((hfe 0).trans h₀)
-  have hf1 : f 1 = 1 := OnePoint.coe_injective ((hfe 1).trans h₁)
-  have hfn (z : ℂ) (hz : z ≠ 0) : f z ≠ 0 := by
-    intro h
-    apply hz
-    apply OnePoint.coe_injective
-    apply e.injective
-    rw [← hfe z,h,h₀]
-  let R : RiemannSphere ≃ₜ RiemannSphere := RiemannSphere.reciprocalBiholomorph.toHomeomorph
-  let H := R.trans (e.trans R)
-  have hr : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 R :=
-    RiemannSphere.reciprocal_holomorphic.of_le (by norm_num)
-  have hH : Bihol (inferInstance : ChartedSpace ℂ RiemannSphere) (inferInstance : ChartedSpace ℂ RiemannSphere) H :=
-    ⟨hr.comp (he.1.comp hr),hr.comp (he.2.comp hr)⟩
-  have hHInfinity : H OnePoint.infty = OnePoint.infty := by
-    change RiemannSphere.reciprocal (e ((0 : ℂ) : RiemannSphere)) = OnePoint.infty
-    rw [h₀,RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_zero]
-  have hH0 : H (0 : ℂ) = (0 : ℂ) := by
-    change RiemannSphere.reciprocal (e (RiemannSphere.reciprocal ((0 : ℂ) : RiemannSphere))) = (0 : ℂ)
-    rw [RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_zero,hInfinity]
-    rfl
-  have hHsInfinity : H.symm OnePoint.infty = OnePoint.infty := by
-    apply H.injective
-    rw [H.apply_symm_apply,hHInfinity]
-  obtain ⟨h,hh,hhe⟩ := triangle_sphere_entire_coordinate H hH.1 hHInfinity
-  obtain ⟨k,hk,hke⟩ := triangle_sphere_entire_coordinate H.symm hH.2 hHsInfinity
-  have hh0 : h 0 = 0 := OnePoint.coe_injective ((hhe 0).trans hH0)
-  have hleft : Function.LeftInverse k h := by
-    intro z
-    apply OnePoint.coe_injective
-    rw [hke,hhe,H.symm_apply_apply]
-  have hhd : deriv h 0 ≠ 0 := triangle_entire_leftInverse_deriv_ne_zero hh hk hleft 0
-  have hrel (z : ℂ) (hz : z ≠ 0) : h z⁻¹ = (f z)⁻¹ := by
-    apply OnePoint.coe_injective
-    rw [hhe]
-    change RiemannSphere.reciprocal (e (RiemannSphere.reciprocal ((z⁻¹ : ℂ) : RiemannSphere))) = _
-    rw [RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_of_ne (inv_ne_zero hz),
-      inv_inv,← hfe z,RiemannSphere.reciprocal_coe,RiemannSphere.infinityParametrization_of_ne (hfn z hz)]
-  have hid : f = id := triangle_entire_reciprocal_rigidity hf hf0 hf1 hh hh0 hhd hrel
-  apply Homeomorph.ext
-  intro p
-  induction p using OnePoint.rec with
-  | infty => exact hInfinity
-  | coe z => simpa only [hid,id_eq,Homeomorph.refl_apply] using (hfe z).symm
 
 /-- The marked normalized sphere coordinate is the unique biholomorphic coordinate with those three values. -/
 theorem triangleSphereCoordinate_unique (e : CompactifiedTriangleQuotient G ≃ₜ RiemannSphere)
@@ -3123,7 +2954,7 @@ theorem triangleSphereCoordinate_unique (e : CompactifiedTriangleQuotient G ≃�
     conv_lhs => rw [← hc.2.2.2]
     change e (c.symm (c OnePoint.infty)) = _
     rw [c.symm_apply_apply,h_infty]
-  have hid := triangle_sphere_three_point_rigidity b hb hb0 hb1 hbInfinity
+  have hid := RiemannSphere.three_point_rigidity b hb.1 hb.2 hb0 hb1 hbInfinity
   apply Homeomorph.ext
   intro x
   have hx := congrArg (fun d : RiemannSphere ≃ₜ RiemannSphere => d (c x)) hid

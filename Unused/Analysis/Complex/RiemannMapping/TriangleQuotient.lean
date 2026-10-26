@@ -9,8 +9,8 @@ import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
 # Unused declarations of `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`
 
 Moved here verbatim from `Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`: continuity
-of the finite-boundary extension of the chamber Riemann map, the computation rule of the
-closed-disc homeomorphism, and the norm of the principal root of a power.
+of the finite-boundary extension of the chamber Riemann map, the closed-disc homeomorphism of the
+compactified chamber and its computation rule, and the norm of the principal root of a power.
 -/
 
 noncomputable section
@@ -26,6 +26,25 @@ variable {m n : ℕ} (T : ReflectedTriangle G m n)
 /-- The finite-boundary extension is continuous. -/
 theorem triangleFiniteRiemannMap_continuous : Continuous (triangleFiniteRiemannMap T) :=
   (triangleChamber_denseInducing T).continuous_extend (triangleRiemannMap_dense_limit T)
+
+/-- The conformal disc map extends to a homeomorphism of the compactified closed chamber with the closed unit disc. -/
+def triangleClosedDiscHomeomorph : triangleClosedChamber T ≃ₜ Metric.closedBall (0 : ℂ) 1 := by
+  letI : CompactSpace (triangleClosedChamber T) := T.compactTriangle.symm.compactSpace
+  let F : triangleClosedChamber T → Metric.closedBall (0 : ℂ) 1 :=
+    fun x => ⟨triangleClosedRiemannMap T x,by
+      simpa only [Metric.mem_closedBall,dist_zero_right] using triangleClosedRiemannMap_norm_le T x⟩
+  have hF : Function.Bijective F := by
+    constructor
+    · intro x y hxy
+      exact triangleClosedRiemannMap_injective T (congrArg Subtype.val hxy)
+    · intro z
+      have hz : z.val ∈ Set.range (triangleClosedRiemannMap T) := by
+        rw [triangleClosedRiemannMap_range T]
+        exact z.property
+      obtain ⟨x,hx⟩ := hz
+      exact ⟨x,Subtype.ext hx⟩
+  exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective F hF)
+    ((triangleClosedRiemannMap_continuous T).subtype_mk _)
 
 /-- The closed-disc homeomorphism computes the continuous extension of the chamber Riemann map. -/
 theorem triangleClosedDiscHomeomorph_apply (x : triangleClosedChamber T) :
