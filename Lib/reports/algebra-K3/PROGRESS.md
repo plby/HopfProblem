@@ -60,10 +60,11 @@ append the receipt entry, commit (one boundary per commit).
 - B47 (N47) — reparametrizing a gluing span.
 - B48 (N48, CHARGED) `Center/Native/Algebra/MappingTorusTranslations.lean` — native lattice datum, coordinates, coinvariants ℤ².
 - B49 (N49) — torus coordinates, A_{M₀,c₀} ≅ MT(g₀), the shear section, its polynomial form, agreement with cuspShearHomeo, full class (ℓ, 0).
+- B50 (N50) — native translations, continuous and smooth classification, pushed-forward charts, chart compatibility, smoothness of native translations.
 
 ## Next
 
-- B50 (N50) same file — native classification and smooth structure.
+- B51 (N51) same file — native affine untwisting identification.
 
 ## Blocked / returns
 

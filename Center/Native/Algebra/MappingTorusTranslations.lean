@@ -385,6 +385,124 @@ theorem shear_full_class (l : ℤ) :
       rw [latticeCoordinates_apply]), coinvariantCoordinates_mk]
   simp [eγ]
 
+/-! ### Classification and smooth structure -/
+
+/-- The native translation of `MT(g₀)` by a translation section. -/
+def nativeTranslation (f : nativeData.Section) :
+    _root_.Center.Native.MappingTorus ≃ₜ _root_.Center.Native.MappingTorus :=
+  nativeHomeomorph.symm.trans ((nativeData.translation paperData.cuspShift f).trans nativeHomeomorph)
+
+/-- Two native translation sections have the same class exactly when their difference is isotopic
+to zero. -/
+theorem native_classification (f g : nativeData.Section) :
+    coinvariantCoordinates (nativeData.defect f) = coinvariantCoordinates (nativeData.defect g) ↔
+      nativeData.Isotopic (g - f) 0 := by
+  rw [coinvariantCoordinates.injective.eq_iff, nativeData.isotopic_iff, ← defectHom_apply,
+    ← defectHom_apply, ← defectHom_apply, ← defectHom_apply, map_sub, map_zero, sub_eq_zero,
+    eq_comm]
+
+/-- The difference of smooth translation sections is smooth. -/
+private theorem sub_smooth (f g : nativeData.Section)
+    (hf : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ f.1)
+    (hg : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ g.1) :
+    ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ (g - f).1 := by
+  intro s
+  obtain ⟨F, hF, hFe⟩ := nativeData.exists_smooth_local_lift (𝓘(ℝ, ℝ)) (hf s)
+  obtain ⟨G, hG, hGe⟩ := nativeData.exists_smooth_local_lift (𝓘(ℝ, ℝ)) (hg s)
+  apply (((nativeData.lattice_smooth).2.1 _).comp s (hG.sub hF)).congr_of_eventuallyEq
+  filter_upwards [hFe, hGe] with t ht ht'
+  simp only [Function.comp_apply, map_sub, ht, ht', AddSubgroup.coe_sub, ContinuousMap.sub_apply]
+
+/-- Two smooth native translation sections have the same class exactly when their difference is
+smoothly isotopic to zero. -/
+theorem native_smooth_classification (f g : nativeData.Section)
+    (hf : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ f.1)
+    (hg : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ g.1) :
+    coinvariantCoordinates (nativeData.defect f) = coinvariantCoordinates (nativeData.defect g) ↔
+      nativeData.SmoothIsotopic (g - f) 0 := by
+  rw [nativeData.smoothIsotopic_iff (g - f) 0 (sub_smooth f g hf hg) contMDiff_const,
+    coinvariantCoordinates.injective.eq_iff, ← defectHom_apply, ← defectHom_apply,
+    ← defectHom_apply, ← defectHom_apply, map_sub, map_zero, sub_eq_zero, eq_comm]
+
+attribute [local instance] MappingTorus.LatticeModel.Data.totalChartedSpace
+
+/-- The charts of the native affine mapping torus. -/
+@[instance_reducible]
+def nativeTotalChartedSpace :
+    ChartedSpace ((Fin 4 → ℝ) × ℝ) (nativeData.Total paperData.cuspShift) :=
+  nativeData.totalChartedSpace paperData.cuspShift
+
+attribute [instance] nativeTotalChartedSpace
+
+/-- The charts of `MT(g₀)` pushed forward from the native affine mapping torus. -/
+@[instance_reducible]
+def nativeChartedSpace : ChartedSpace ((Fin 4 → ℝ) × ℝ) _root_.Center.Native.MappingTorus :=
+  nativeHomeomorph.chartedSpace
+
+attribute [instance] nativeChartedSpace
+
+/-- A homeomorphism onto a space with the pushed-forward charts is a local diffeomorphism with
+smooth inverse. -/
+private theorem pushed_homeomorph_smooth {F H M N : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M]
+    [ChartedSpace H M] [TopologicalSpace N] (g : M ≃ₜ N) :
+    letI := g.chartedSpace (H := H)
+    IsLocalDiffeomorph I I ∞ g ∧ ContMDiff I I ∞ g.symm := by
+  letI := g.chartedSpace (H := H)
+  have hev : ∀ y : N, (chartAt H y : N → H) =ᶠ[𝓝 y] (chartAt H (g.symm y) : M → H) ∘ g.symm :=
+    fun y => Glue.homeomorph_chartAt_eventuallyEq g y
+  have hsymm : ∀ y, ContMDiffAt I I ∞ g.symm y := by
+    intro y
+    apply contMDiffAt_iff_target.mpr ⟨g.symm.continuous.continuousAt, ?_⟩
+    apply (contMDiffAt_extChartAt (I := I) (x := y)).congr_of_eventuallyEq
+    filter_upwards [hev y] with y' hy'
+    simp only [Function.comp_apply, extChartAt_coe] at hy' ⊢
+    rw [hy']
+  refine ⟨?_, hsymm⟩
+  intro x
+  rcases isEmpty_or_nonempty M with hM | hM
+  · exact isEmptyElim x
+  apply Glue.isLocalDiffeomorph_of_openEmbedding g g.isOpenEmbedding
+  · intro x'
+    apply Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+    filter_upwards [g.continuous.continuousAt (hev (g x'))] with x'' hx''
+    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply] at hx'' ⊢
+    rw [hx'', Homeomorph.symm_apply_apply]
+  · intro x'
+    apply (contMDiffAt_extChartAt (I := I) (x := g x')).congr_of_eventuallyEq
+    filter_upwards [hev (g x')] with y hy
+    have hP : (g.isOpenEmbedding.toOpenPartialHomeomorph g).symm y = g.symm y := by
+      conv_lhs => rw [← g.apply_symm_apply y]
+      exact g.isOpenEmbedding.toOpenPartialHomeomorph_left_inv
+    simp only [Function.comp_apply, extChartAt_coe, Homeomorph.symm_apply_apply, hP] at hy ⊢
+    rw [hy]
+
+/-- The projection `ℝ⁴ × ℝ → MT(g₀)` is a local diffeomorphism, and the identification with the
+native affine mapping torus is a diffeomorphism. -/
+theorem native_chart_compatibility :
+    IsLocalDiffeomorph (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞
+      (fun p : (Fin 4 → ℝ) × ℝ =>
+        (Quotient.mk'' (toTorus p.1, p.2) : _root_.Center.Native.MappingTorus)) ∧
+    ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ nativeHomeomorph ∧
+    ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ nativeHomeomorph.symm := by
+  obtain ⟨hloc, hsymm⟩ := pushed_homeomorph_smooth (I := 𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) nativeHomeomorph
+  refine ⟨fun p => ?_, hloc.contMDiff, hsymm⟩
+  have hp := (nativeData.total_smooth paperData.cuspShift).2 p
+  exact hp.comp (hg := hloc _)
+
+/-- Native translations by smooth sections are diffeomorphisms. -/
+theorem nativeTranslation_smooth (f : nativeData.Section)
+    (hf : ContMDiff (𝓘(ℝ, ℝ)) (𝓘(ℝ, Fin 4 → ℝ)) ∞ f.1) :
+    ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ (nativeTranslation f) ∧
+    ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ∞ (nativeTranslation f).symm := by
+  obtain ⟨_, h2, h3⟩ := native_chart_compatibility
+  obtain ⟨hT, hTs⟩ := nativeData.translation_smooth paperData.cuspShift (𝓘(ℝ, ℝ))
+    (fun _ : ℝ => f) (hf.comp contMDiff_snd)
+  have hι : ContMDiff (𝓘(ℝ, (Fin 4 → ℝ) × ℝ)) ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, (Fin 4 → ℝ) × ℝ))) ∞
+      (fun w : nativeData.Total paperData.cuspShift => ((0 : ℝ), w)) :=
+    contMDiff_const.prodMk contMDiff_id
+  exact ⟨h2.comp ((hT.comp hι).comp h3), h2.comp ((hTs.comp hι).comp h3)⟩
+
 end Center.Native.Algebra.MappingTorusTranslations
 
 end

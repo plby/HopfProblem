@@ -2186,3 +2186,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
 #check @Center.Native.Algebra.MappingTorusTranslations.shear_full_class
 #print axioms Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B50) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#check @Center.Native.Algebra.MappingTorusTranslations.native_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
