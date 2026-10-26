@@ -1657,5 +1657,139 @@ theorem hol_lowerHalfPlane_of_im_neg (t : UpperHalfPlane → ℂ)
     (ContMDiff.subtypeVal_comp_iff lowerHalfPlaneOpen _).mp hSmooth
   exact he.of_le (by simp)
 
+/-- The exponential `exp(2πi F(s))` of a self-map of the upper half-plane. -/
+def translationExponential (F : UpperHalfPlane → UpperHalfPlane) (s : UpperHalfPlane) : ℂ :=
+  Function.Periodic.qParam 1 (F s : ℂ)
+
+/-- A self-map commuting with the unit translation has a periodic exponential. -/
+theorem translationExponential_periodic (F : UpperHalfPlane → UpperHalfPlane)
+    (hT : ∀ s, (F (ModularGroup.T • s) : ℂ) = (F s : ℂ) + 1) :
+    Function.Periodic (translationExponential F ∘ UpperHalfPlane.ofComplex) 1 := by
+  intro w
+  by_cases hw : 0 < w.im
+  · have hw' : 0 < (w + 1).im := by simpa using hw
+    simp only [comp_apply,UpperHalfPlane.ofComplex_apply_of_im_pos hw',UpperHalfPlane.ofComplex_apply_of_im_pos hw]
+    have he : (⟨w + 1,hw'⟩ : UpperHalfPlane) = ModularGroup.T • (⟨w,hw⟩ : UpperHalfPlane) := by
+      rw [UpperHalfPlane.modular_T_smul]
+      ext
+      simp [add_comm]
+    rw [he]
+    simp only [translationExponential,Function.Periodic.qParam,Complex.ofReal_one,div_one,
+      hT,mul_add,mul_one,Complex.exp_add,Complex.exp_two_pi_mul_I,mul_one]
+  · have hw0 : w.im ≤ 0 := le_of_not_gt hw
+    have hw' : (w + 1).im ≤ 0 := by simpa using hw0
+    simp [UpperHalfPlane.ofComplex_apply_of_im_nonpos hw',UpperHalfPlane.ofComplex_apply_of_im_nonpos hw0]
+
+/-- The exponential of a holomorphic self-map is holomorphic. -/
+theorem translationExponential_mdifferentiable (F : UpperHalfPlane → UpperHalfPlane)
+    (hF : Hol upperAtlas.charts upperAtlas.charts F) :
+    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (translationExponential F) := by
+  exact ((Function.Periodic.contDiff_qParam (h := 1) 1).contMDiff.comp
+    (UpperHalfPlane.contMDiff_coe.comp hF)).mdifferentiable (by simp)
+
+/-- The exponential of a self-map is bounded by one. -/
+theorem translationExponential_bounded (F : UpperHalfPlane → UpperHalfPlane) :
+    UpperHalfPlane.IsBoundedAtImInfty (translationExponential F) := by
+  refine UpperHalfPlane.isBoundedAtImInfty_iff.mpr ⟨1,0,fun z _ => ?_⟩
+  exact le_of_lt (Function.Periodic.norm_qParam_lt_one (by norm_num : (0:ℝ) < 1) (F z).im_pos)
+
+/-- The descended exponential is analytic at the origin and is not the zero germ. -/
+theorem translationExponential_germ (F : UpperHalfPlane → UpperHalfPlane)
+    (hF : Hol upperAtlas.charts upperAtlas.charts F)
+    (hT : ∀ s, (F (ModularGroup.T • s) : ℂ) = (F s : ℂ) + 1) :
+    ∃ k : ℕ, ∃ u : ℂ → ℂ, AnalyticAt ℂ u 0 ∧ u 0 ≠ 0 ∧
+      ∀ᶠ q in 𝓝 (0:ℂ), UpperHalfPlane.cuspFunction 1 (translationExponential F) q = q ^ k * u q := by
+  let W := UpperHalfPlane.cuspFunction 1 (translationExponential F)
+  have ha : AnalyticAt ℂ W 0 := UpperHalfPlane.analyticAt_cuspFunction_zero (by norm_num)
+    (translationExponential_periodic F hT) (translationExponential_mdifferentiable F hF)
+    (translationExponential_bounded F)
+  have hn : analyticOrderAt W 0 ≠ ⊤ := by
+    intro ht
+    have hz := (analyticOrderAt_eq_top.mp ht)
+    have he := (UpperHalfPlane.qParam_tendsto_atImInfty (by norm_num : (0:ℝ) < 1)).eventually hz
+    obtain ⟨s,hs⟩ := he.exists
+    change UpperHalfPlane.cuspFunction 1 (translationExponential F) (Function.Periodic.qParam 1 (s:ℂ)) = 0 at hs
+    rw [UpperHalfPlane.eq_cuspFunction s (by norm_num) (translationExponential_periodic F hT)] at hs
+    exact Function.Periodic.qParam_ne_zero (h := 1) (F s : ℂ) hs
+  obtain ⟨k,hk⟩ := ENat.ne_top_iff_exists.mp hn
+  obtain ⟨u,hu,hu0,he⟩ := (ha.analyticOrderAt_eq_natCast).mp hk.symm
+  exact ⟨k,u,hu,hu0,by simpa using he⟩
+
+/-- A holomorphic self-map of the upper half-plane commuting with the unit translation is the
+identity plus an analytic function of `exp(2πis)` near the cusp. -/
+theorem translation_selfMap_expansion (F : UpperHalfPlane → UpperHalfPlane)
+    (hF : Hol upperAtlas.charts upperAtlas.charts F)
+    (hT : ∀ s, (F (ModularGroup.T • s) : ℂ) = (F s : ℂ) + 1) : ∃ ε Y : ℝ, 0 < ε ∧ ∃ h : ℂ → ℂ,
+    AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧ ∀ s : UpperHalfPlane, Y < s.im →
+      ‖Function.Periodic.qParam 1 (s:ℂ)‖ < ε ∧
+      (F s:ℂ) = (s:ℂ) + h (Function.Periodic.qParam 1 (s:ℂ)) := by
+  obtain ⟨k,u,hu,hu0,he⟩ := translationExponential_germ F hF hT
+  obtain ⟨δ,hδ,L,hL,hLu⟩ := liftGerm_analytic_unit_log hu hu0
+  obtain ⟨ε,hε,hεsub⟩ := Metric.mem_nhds_iff.mp
+    (inter_mem he (Metric.ball_mem_nhds (0:ℂ) hδ))
+  have hqevent := (UpperHalfPlane.qParam_tendsto_atImInfty (by norm_num : (0:ℝ) < 1)).eventually
+    (Metric.ball_mem_nhds (0:ℂ) hε)
+  obtain ⟨A,hA⟩ := UpperHalfPlane.atImInfty_mem _ |>.mp hqevent
+  let Y := max A 0
+  let S := {w : ℂ // Y < w.im}
+  letI : PreconnectedSpace S := Subtype.preconnectedSpace (convex_halfSpace_im_gt Y).isPreconnected
+  let j : S → UpperHalfPlane := fun w => ⟨w.val,lt_of_le_of_lt (le_max_right A 0) w.property⟩
+  have hj : Continuous j := continuous_subtype_val.upperHalfPlaneMk _
+  let q : S → ℂ := fun w => Function.Periodic.qParam 1 w.val
+  have hq : Continuous q := (Function.Periodic.continuous_qParam (h := 1)).comp continuous_subtype_val
+  have hqε (w : S) : q w ∈ Metric.ball 0 ε := hA (j w) (le_of_lt (lt_of_le_of_lt (le_max_left A 0) w.property))
+  have hqδ (w : S) : q w ∈ Metric.ball 0 δ := (hεsub (hqε w)).2
+  let D : S → ℂ := fun w => 2*Real.pi*Complex.I*((F (j w):ℂ)-(k:ℂ)*w.val)-L (q w)
+  have hLc : Continuous (fun w : S => L (q w)) := continuous_iff_continuousAt.mpr
+    (fun w => (hL (q w) (hqδ w)).continuousAt.comp hq.continuousAt)
+  have hDc : Continuous D := by
+    have hc := UpperHalfPlane.continuous_coe.comp (hF.continuous.comp hj)
+    exact (continuous_const.mul (hc.sub (continuous_const.mul continuous_subtype_val))).sub hLc
+  have hDe (w : S) : Complex.exp (D w) = 1 := by
+    have hf := (hεsub (hqε w)).1
+    change UpperHalfPlane.cuspFunction 1 (translationExponential F) (Function.Periodic.qParam 1 (j w:ℂ)) = q w ^ k * u (q w) at hf
+    rw [UpperHalfPlane.eq_cuspFunction (j w) (by norm_num) (translationExponential_periodic F hT)] at hf
+    have hex : Complex.exp (2*Real.pi*Complex.I*(F (j w):ℂ)) =
+        Complex.exp ((k:ℂ)*(2*Real.pi*Complex.I*w.val)+L (q w)) := by
+      rw [Complex.exp_add,Complex.exp_nat_mul,hLu _ (hqδ w)]
+      simpa only [translationExponential,q,Function.Periodic.qParam,Complex.ofReal_one,div_one] using hf
+    have hd : D w = 2*Real.pi*Complex.I*(F (j w):ℂ) -
+        ((k:ℂ)*(2*Real.pi*Complex.I*w.val)+L (q w)) := by dsimp [D]; ring
+    rw [hd,Complex.exp_sub,hex,div_self (Complex.exp_ne_zero _)]
+  have hDconst (w v : S) : D w = D v := Complex.isCoveringMap_exp.const_of_comp hDc
+    (fun a b => Subtype.ext ((hDe a).trans (hDe b).symm)) w v
+  let w₀ : S := ⟨(Y+1)*Complex.I,by simp⟩
+  let w₁ : S := ⟨w₀.val+1,by simpa using w₀.property⟩
+  have hj₁ : j w₁ = ModularGroup.T • j w₀ := by
+    rw [UpperHalfPlane.modular_T_smul]
+    ext
+    simp [j,w₁,add_comm]
+  have hq₁ : q w₁ = q w₀ := by
+    simp [q,w₁,Function.Periodic.qParam,mul_add,Complex.exp_add,Complex.exp_two_pi_mul_I]
+  have hk : (k:ℂ)=1 := by
+    have hc := hDconst w₁ w₀
+    dsimp only [D] at hc
+    rw [hj₁,hT,hq₁] at hc
+    have hprod : 2*Real.pi*Complex.I*((k:ℂ)-1)=0 := by
+      change 2*Real.pi*Complex.I*((F (j w₀):ℂ)+1-(k:ℂ)*(w₀.val+1))-L (q w₀) =
+        2*Real.pi*Complex.I*((F (j w₀):ℂ)-(k:ℂ)*w₀.val)-L (q w₀) at hc
+      linear_combination -hc
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left Complex.two_pi_I_ne_zero)
+  let h : ℂ → ℂ := fun x => (L x+D w₀)/(2*Real.pi*Complex.I)
+  refine ⟨ε,Y,hε,h,?_,?_⟩
+  · intro x hx
+    exact ((hL x (hεsub hx).2).add analyticAt_const).div_const
+  · intro s hs
+    let w : S := ⟨(s:ℂ),hs⟩
+    refine ⟨by simpa [q,w] using hqε w,?_⟩
+    have hc := hDconst w w₀
+    change 2*Real.pi*Complex.I*((F s:ℂ)-(k:ℂ)*(s:ℂ))-L (Function.Periodic.qParam 1 (s:ℂ)) = D w₀ at hc
+    rw [hk,one_mul] at hc
+    dsimp [h]
+    apply (sub_eq_iff_eq_add').mp
+    rw [add_comm]
+    apply (eq_div_iff Complex.two_pi_I_ne_zero).mpr
+    linear_combination hc
+
 end ComplexGeometry
 end
