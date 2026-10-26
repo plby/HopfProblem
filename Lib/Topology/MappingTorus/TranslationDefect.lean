@@ -698,11 +698,6 @@ def translateMap (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
     ((D.continuous_point c).comp ((continuous_fst.add (f.continuous.comp continuous_snd)).prodMk
       continuous_snd)).quotient_lift _
 
-theorem translateMap_point (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
-    (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) (x : D.Fibre) (s : ℝ) :
-    D.translateMap c f hf (D.point c x s) = D.point c (x + f s) s :=
-  rfl
-
 /-- The fibrewise translation `[x, s] ↦ [x + f s, s]` of the mapping torus by a translation
 section. -/
 def translation (D : Data E) (c : E) (f : D.Section) : D.Total c ≃ₜ D.Total c where
@@ -1582,14 +1577,6 @@ def descend {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data
     rw [Homeomorph.apply_symm_apply]
   continuous_toFun := ((D'.continuous_point c').comp (hΦ.prodMk continuous_snd)).quotient_lift _
   continuous_invFun := ((D.continuous_point c).comp (hΦ'.prodMk continuous_snd)).quotient_lift _
-
-theorem descend_point {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
-    (D' : Data E') (c : E) (c' : E') (Φ : ℝ → D.Fibre ≃ₜ D'.Fibre)
-    (hΦ : Continuous fun p : D.Fibre × ℝ => Φ p.2 p.1)
-    (hΦ' : Continuous fun p : D'.Fibre × ℝ => (Φ p.2).symm p.1)
-    (hcomm : ∀ s x, Φ (s + 1) (D.affine c x) = D'.affine c' (Φ s x)) (x : D.Fibre) (s : ℝ) :
-    D.descend D' c c' Φ hΦ hΦ' hcomm (D.point c x s) = D'.point c' (Φ s x) s :=
-  rfl
 
 section Naturality
 

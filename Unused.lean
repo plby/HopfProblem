@@ -22,6 +22,9 @@ import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
+import Unused.Topology.MappingTorus.LatticeModelManifold
+import Unused.Topology.MappingTorus.TranslationDefect
+import Unused.Topology.MappingTorus.TranslationCollar
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -71,6 +74,11 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
+* `Unused.Topology.MappingTorus.LatticeModelManifold`,
+  `Unused.Topology.MappingTorus.TranslationDefect`,
+  `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
+  `Lib.Topology.MappingTorus` files, moved out of the mapping-torus translation packet (receipt
+  `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Review fixes 2026-10-26").
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).

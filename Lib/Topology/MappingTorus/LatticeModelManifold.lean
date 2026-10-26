@@ -153,10 +153,6 @@ theorem point_eq_point_iff (D : Data E) (c : E) (x y : D.Fibre) (s t : ℝ) :
 def projection (D : Data E) (c : E) (p : E × ℝ) : D.Total c :=
   D.point c (D.lattice.mkQ p.1) p.2
 
-theorem projection_apply (D : Data E) (c : E) (p : E × ℝ) :
-    D.projection c p = D.point c (D.lattice.mkQ p.1) p.2 :=
-  rfl
-
 /-- Every point of the mapping torus has the form `[x, s]`. -/
 theorem point_surjective (D : Data E) (c : E) (z : D.Total c) : ∃ x s, D.point c x s = z := by
   obtain ⟨⟨x, s⟩, rfl⟩ := Quotient.mk_surjective z
@@ -194,13 +190,6 @@ theorem isOpenMap_point (D : Data E) (c : E) :
   exact h.isOpenMap U hU
 
 /-! ### The deck group of the projection -/
-
-/-- Integer powers of the monodromy are additive. -/
-theorem monodromy_zpow_add (D : Data E) (n : ℤ) (v w : E) :
-    (D.monodromy.toHomeomorph ^ n) (v + w) =
-      (D.monodromy.toHomeomorph ^ n) v + (D.monodromy.toHomeomorph ^ n) w := by
-  obtain ⟨L, hL⟩ := D.monodromy_zpow_linear n
-  rw [hL, hL, hL, map_add]
 
 /-- The affine permutation `(x, s) ↦ (F^n x + l, s + n)` of `E × ℝ`. -/
 def deckPerm (D : Data E) (c : E) (n : ℤ) (l : E) : Equiv.Perm (E × ℝ) :=
@@ -487,10 +476,6 @@ def torusHomeomorph (D : Data E) (c : E) :
     rfl
   continuous_toFun := continuous_swap.quotient_map' _
   continuous_invFun := continuous_swap.quotient_map' _
-
-theorem torusHomeomorph_point (D : Data E) (c : E) (x : D.Fibre) (s : ℝ) :
-    D.torusHomeomorph c (D.point c x s) = _root_.MappingTorus.mk (D.affine c).symm (s, x) :=
-  rfl
 
 theorem torusHomeomorph_base (D : Data E) (c : E) (z : D.Total c) :
     _root_.MappingTorus.base (D.affine c).symm (D.torusHomeomorph c z) = D.base c z := by

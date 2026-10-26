@@ -44,14 +44,6 @@ theorem scaledSection_apply (D : Data E) (v : C(ℝ, E)) (hv : ∀ s, v (s + 1) 
     (μ s : ℝ) : (D.scaledSection v hv μ).1 s = D.lattice.mkQ (μ • v s) :=
   rfl
 
-theorem scaledSection_neg (D : Data E) (v : C(ℝ, E)) (hv : ∀ s, v (s + 1) = D.monodromy (v s))
-    (μ : ℝ) : -D.scaledSection v hv μ = D.scaledSection v hv (-μ) := by
-  apply Subtype.ext
-  apply ContinuousMap.ext
-  intro s
-  change -D.lattice.mkQ (μ • v s) = D.lattice.mkQ ((-μ) • v s)
-  rw [neg_smul, map_neg]
-
 /-- The cutoff isotopy `([x, s], r) ↦ ([x + [t χ(r) v(s)], s], r)` of a product collar. -/
 def cutoff (D : Data E) (c : E) (v : C(ℝ, E)) (hv : ∀ s, v (s + 1) = D.monodromy (v s))
     {J : Type v} [TopologicalSpace J] (χ : C(J, ℝ)) (t : ℝ) :
