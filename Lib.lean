@@ -909,6 +909,7 @@ import Lib.Topology.Equivariant.TranslationCocycles
 import Lib.Topology.MappingTorus.Convention
 import Lib.RepresentationTheory.CyclicFreeProductPositive
 import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
+import Lib.GroupTheory.AffineLatticeExtension.PositiveRealization
 
 /-!
 # Reusable V10 Section 6 library

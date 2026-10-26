@@ -29,7 +29,8 @@ representation bodies.
 |---|---|---|---|---|
 | B01 | — (supplier-only: K1 N01–N12, certified) | 0 | — | — |
 | B02 | 87e93384 | 1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductPositive → Build completed successfully (2417 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
-| B03 | this commit | 41 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveOrder → Build completed successfully (2628 jobs).` | 33 × [propext, Classical.choice, Quot.sound]; 8 × [propext, Quot.sound] |
+| B03 | d30d8a89 | 41 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveOrder → Build completed successfully (2628 jobs).` | 33 × [propext, Classical.choice, Quot.sound]; 8 × [propext, Quot.sound] |
+| B04 | this commit | 4 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveRealization → Build completed successfully (2629 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

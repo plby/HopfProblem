@@ -15066,3 +15066,14 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.PositiveOrder.Deck.shift
 #check @MarkedLatticeExtension.PositiveOrder.Deck.compatible
 #print axioms MarkedLatticeExtension.PositiveOrder.Deck.compatible
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.PositiveRealization` (Noether complement B04) -/
+
+#check @MarkedLatticeExtension.PositiveOrder.deckRealization
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRealization
+#check @MarkedLatticeExtension.PositiveOrder.deckRealization_apply
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRealization_apply
+#check @MarkedLatticeExtension.PositiveOrder.deckRealization_faithful
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRealization_faithful
+#check @MarkedLatticeExtension.PositiveOrder.deckRealization_range
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRealization_range
