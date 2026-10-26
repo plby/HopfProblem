@@ -13385,10 +13385,6 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.finite_affine_iterate
 #check @MarkedLatticeExtension.latticeInclusion_injective
 #print axioms MarkedLatticeExtension.latticeInclusion_injective
-#check @MarkedLatticeExtension.realMap_tmul
-#print axioms MarkedLatticeExtension.realMap_tmul
-#check @MarkedLatticeExtension.realEquiv_tmul
-#print axioms MarkedLatticeExtension.realEquiv_tmul
 #check @MarkedLatticeExtension.affineShift_def
 #print axioms MarkedLatticeExtension.affineShift_def
 #check @MarkedLatticeExtension.Deck

@@ -267,7 +267,7 @@ theorem finite_affine_iterate [Module.Free ℤ K] [Module.Finite ℤ K] (D : Fin
   ⟨by rw [affineTorusAction_generator]; exact affineGenerator_pow_mk D i j x,
     by rw [← map_pow, cyclicGenerator_pow, map_one]⟩
 
-theorem latticeInclusion_injective [Module.Free ℤ K] [Module.Finite ℤ K]  :
+theorem latticeInclusion_injective [Module.Free ℤ K]  :
     Function.Injective (latticeInclusion (K := K)) := by
   intro k k' h
   let b := Module.Free.chooseBasis ℤ K
@@ -279,14 +279,6 @@ theorem latticeInclusion_injective [Module.Free ℤ K] [Module.Finite ℤ K]  :
     TensorProduct.rid_tmul, LinearMap.id_apply, Module.Basis.coord_apply, zsmul_eq_mul,
     mul_one] at this
   exact_mod_cast this
-
-theorem realMap_tmul [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K →+ L) (r : ℝ) (k : K) :
-    realMap f (r ⊗ₜ[ℤ] k) = r ⊗ₜ[ℤ] f k := by
-  simp [realMap]
-
-theorem realEquiv_tmul [Module.Free ℤ K] [Module.Finite ℤ K] [Module.Free ℤ L] [Module.Finite ℤ L] (f : K ≃+ L) (r : ℝ) (k : K) :
-    realEquiv f (r ⊗ₜ[ℤ] k) = r ⊗ₜ[ℤ] f k :=
-  realEquiv_apply_tmul f r k
 
 theorem affineShift_def [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (i : Fin 2) :
     affineShift D i = (D.order i : ℝ)⁻¹ • latticeInclusion (D.vector i) := rfl
@@ -1002,7 +994,7 @@ theorem fibre_only_counterexample (D : FiniteAffineData ℤ)
     rw [realAction_generator, hlin, realEquiv_one_apply, affineShift, hv, map_zero, smul_zero,
       add_zero]
 
-theorem norm_change [Module.Free ℤ K] [Module.Finite ℤ K] {J : Type u} [Group J] (t : Multiplicative K →* J)
+theorem norm_change {J : Type u} [Group J] (t : Multiplicative K →* J)
     (r : J) (A : Aut K) (hconj : ∀ k, r * t (Multiplicative.ofAdd k) * r⁻¹ =
       t (Multiplicative.ofAdd (A k))) (k : K) (j : ℕ) :
     (t (Multiplicative.ofAdd k) * r) ^ j =
