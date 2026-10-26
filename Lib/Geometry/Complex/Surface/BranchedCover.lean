@@ -99,16 +99,6 @@ def completedPullbackSection (V : Set X) (hV : IsOpen V) (φ : X → Y)
     CompletedPullback a b c p f :=
   ⟨x.val,⟨Filter.Germ.ofFun φ,V,hV,x.property,φ,rfl,hφ,hpf⟩⟩
 
-/-- A section of represented germs projects to its parameter. -/
-theorem completedPullbackSection_projection (V : Set X) (hV : IsOpen V) (φ : X → Y)
-    (hφ : HolOn a.charts b.charts φ V) (hpf : EqOn (p.map ∘ φ) f V) (x : V) :
-    completedPullbackProjection a b c p f (completedPullbackSection a b c p f V hV φ hφ hpf x) = x.val := rfl
-
-/-- A section of represented germs evaluates to its representing lift. -/
-theorem completedPullbackSection_evaluation (V : Set X) (hV : IsOpen V) (φ : X → Y)
-    (hφ : HolOn a.charts b.charts φ V) (hpf : EqOn (p.map ∘ φ) f V) (x : V) :
-    completedPullbackEvaluation a b c p f (completedPullbackSection a b c p f V hV φ hφ hpf x) = φ x.val := rfl
-
 /-- The points where two functions have equal germs form an open set. -/
 theorem liftGerm_equal_isOpen (φ ψ : X → Y) :
     IsOpen {x : X | (Filter.Germ.ofFun φ : Filter.Germ (𝓝 x) Y) = Filter.Germ.ofFun ψ} := by
@@ -124,22 +114,6 @@ theorem completedPullbackSection_continuous (V : Set X) (hV : IsOpen V) (φ : X 
   apply continuous_generateFrom_iff.mpr
   rintro U ⟨W,hW,ψ,hψ,hpψ,rfl⟩
   exact (hW.inter (liftGerm_equal_isOpen φ ψ)).preimage continuous_subtype_val
-
-/-- The projection identifies a basic germ set with its open base domain. -/
-def completedPullbackBasicHomeomorph (V : Set X) (hV : IsOpen V) (φ : X → Y)
-    (hφ : HolOn a.charts b.charts φ V) (hpf : EqOn (p.map ∘ φ) f V) :
-    completedPullbackBasic a b c p f V φ ≃ₜ V where
-  toFun z := ⟨z.val.1,z.property.1⟩
-  invFun x := ⟨completedPullbackSection a b c p f V hV φ hφ hpf x,x.property,rfl⟩
-  left_inv z := by
-    rcases z with ⟨⟨x,g⟩,hx,hg⟩
-    apply Subtype.ext
-    dsimp only [completedPullbackSection]
-    congr 1
-    exact Subtype.ext hg.symm
-  right_inv _ := rfl
-  continuous_toFun := ((completedPullbackProjection_continuous a b c p f).comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (completedPullbackSection_continuous a b c p f V hV φ hφ hpf).subtype_mk _
 
 
 /-- Every represented germ is the value of its representing local section. -/
@@ -192,30 +166,6 @@ theorem completedPullbackProjection_isLocalHomeomorph :
     (completedPullbackProjection_continuous a b c p f).continuousOn
     (completedPullbackProjection_isOpenMap a b c p f) hS
   exact ⟨e,⟨hx,hg⟩,rfl⟩
-
-/-- Evaluation of local holomorphic lift germs is continuous. -/
-theorem completedPullbackEvaluation_continuous : Continuous (completedPullbackEvaluation a b c p f) := by
-  letI := a.charts
-  letI := b.charts
-  rw [continuous_iff_continuousAt]
-  intro z
-  obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := z.2.property
-  have hB := completedPullbackBasic_isOpen a b c p f V hV φ hφ hpf
-  have hzB : z ∈ completedPullbackBasic a b c p f V φ := ⟨hx,hg⟩
-  have hproj : Tendsto (completedPullbackProjection a b c p f) (𝓝 z) (𝓝[V] z.1) := by
-    apply tendsto_nhdsWithin_iff.mpr
-    refine ⟨(completedPullbackProjection_continuous a b c p f).continuousAt.tendsto,?_⟩
-    filter_upwards [hB.mem_nhds hzB] with w hw
-    exact hw.1
-  have hlim := (hφ.continuousOn z.1 hx).tendsto.comp hproj
-  have heval : completedPullbackEvaluation a b c p f z = φ z.1 :=
-    completedPullbackEvaluation_germ a b c p f z.1 z.2 φ hg
-  change Tendsto (completedPullbackEvaluation a b c p f) (𝓝 z)
-    (𝓝 (completedPullbackEvaluation a b c p f z))
-  rw [heval]
-  apply hlim.congr'
-  filter_upwards [hB.mem_nhds hzB] with w hw
-  exact (completedPullbackEvaluation_germ a b c p f w.1 w.2 φ hw.2).symm
 
 
 /-- A nonvanishing analytic germ admits one analytic logarithm on a sufficiently small disc. -/

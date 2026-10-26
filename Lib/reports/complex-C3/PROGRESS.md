@@ -99,7 +99,7 @@ N38, N40, N41, N44–N48 (transitively). No independent unfinished boundary rema
 Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md`
 (MERGEABLE WITH FIXES). Base of the fixes: `d92ce679`. Recorded public outputs stay byte-identical.
 
-1. F12 — 13 dead declarations to `Unused/`: pending
+1. F12 — 13 dead declarations to `Unused/`: done (four Unused modules)
 2. F6 + F13-import (+ F18 record only) — unused imports: pending
 3. F2, F3 — duplicates in TriangleGeometry: pending
 4. F1 — wall avoidance by the frontier argument: pending

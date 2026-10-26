@@ -115,9 +115,6 @@ def extensionTorusMap (g : T) : (V ⧸ Λ) → (V ⧸ Λ) :=
     rw [he]
     exact (extension_lattice_invariant D Λ K g (v-w)).mp hvw')
 
-theorem extensionTorusMap_mk (g : T) (v : V) :
-    extensionTorusMap D Λ K g (Λ.mkQ v) = Λ.mkQ (extensionAffine D g v) := rfl
-
 /-- The descended map depends only on the image in the quotient group. -/
 theorem extensionTorusMap_eq (g h : T) (he : K.project g = K.project h) :
     extensionTorusMap D Λ K g = extensionTorusMap D Λ K h := by
@@ -249,9 +246,6 @@ def residualFibreMap (b : B) : ResidualLatticeFibre D Λ K b → ExtensionFibre 
   exact Quotient.lift
     (fun v => ⟨extensionFibreTorusMap D Λ K b v, extensionFibreTorusMap_project D Λ K b v⟩)
     (fun v w h => Subtype.ext ((extensionFibreTorusMap_eq_iff D Λ K b v w).2 h))
-
-theorem residualFibreMap_mk (b : B) (v : V) :
-    (residualFibreMap D Λ K b (residualLatticeMk D Λ K b v)).val = constantAffineMk D (b,v) := rfl
 
 theorem residualFibreMap_injective (b : B) : Function.Injective (residualFibreMap D Λ K b) := by
   letI := residualLatticeAction D Λ K b

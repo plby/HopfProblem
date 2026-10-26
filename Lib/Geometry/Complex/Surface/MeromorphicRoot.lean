@@ -348,16 +348,6 @@ def curveRootSection (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
     CurveRootSpace a r f :=
   ⟨x.val,⟨Filter.Germ.ofFun φ,V,hV,x.property,φ,rfl,hφ,hpf⟩⟩
 
-/-- A section of represented germs projects to its parameter. -/
-theorem curveRootSection_projection (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) (x : V) :
-    curveRootProjection a r f (curveRootSection a r f V hV φ hφ hpf x) = x.val := rfl
-
-/-- A section of represented germs evaluates to its representing lift. -/
-theorem curveRootSection_evaluation (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) (x : V) :
-    curveRootEvaluation a r f (curveRootSection a r f V hV φ hφ hpf x) = φ x.val := rfl
-
 /-- Sections of represented germs are continuous for the germ topology. -/
 theorem curveRootSection_continuous (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
     (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) :
@@ -365,22 +355,6 @@ theorem curveRootSection_continuous (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
   apply continuous_generateFrom_iff.mpr
   rintro U ⟨W,hW,ψ,hψ,hpψ,rfl⟩
   exact (hW.inter (liftGerm_equal_isOpen φ ψ)).preimage continuous_subtype_val
-
-/-- The projection identifies a basic germ set with its open base domain. -/
-def curveRootBasicHomeomorph (V : Set X) (hV : IsOpen V) (φ : X → ℂ)
-    (hφ : curveRootNFOn a φ V) (hpf : EqOn (fun x => φ x ^ r) f V) :
-    curveRootBasic a r f V φ ≃ₜ V where
-  toFun z := ⟨z.val.1,z.property.1⟩
-  invFun x := ⟨curveRootSection a r f V hV φ hφ hpf x,x.property,rfl⟩
-  left_inv z := by
-    rcases z with ⟨⟨x,g⟩,hx,hg⟩
-    apply Subtype.ext
-    dsimp only [curveRootSection]
-    congr 1
-    exact Subtype.ext hg.symm
-  right_inv _ := rfl
-  continuous_toFun := ((curveRootProjection_continuous a r f).comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (curveRootSection_continuous a r f V hV φ hφ hpf).subtype_mk _
 
 
 /-- Every represented germ is the value of its representing local section. -/
@@ -418,21 +392,6 @@ theorem curveRootProjection_isOpenMap : IsOpenMap (curveRootProjection a r f) :=
   apply mem_of_superset (hW.mem_nhds hm)
   rintro w ⟨v,hv,rfl⟩
   exact ⟨s v,hv,rfl⟩
-
-/-- The projection of the root-germ space is a local homeomorphism. -/
-theorem curveRootProjection_isLocalHomeomorph :
-    IsLocalHomeomorph (curveRootProjection a r f) := by
-  intro z
-  letI : Nonempty (CurveRootSpace a r f) := ⟨z⟩
-  obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := z.2.property
-  let S := curveRootBasic a r f V φ
-  have hS := curveRootBasic_isOpen a r f V hV φ hφ hpf
-  have hinj := curveRootProjection_injOn_basic a r f V φ
-  let e := OpenPartialHomeomorph.ofContinuousOpen
-    (hinj.toPartialEquiv (curveRootProjection a r f) S)
-    (curveRootProjection_continuous a r f).continuousOn
-    (curveRootProjection_isOpenMap a r f) hS
-  exact ⟨e,⟨hx,hg⟩,rfl⟩
 
 
 /-- A full set of distinct local root branches evenly covers its base neighbourhood. -/

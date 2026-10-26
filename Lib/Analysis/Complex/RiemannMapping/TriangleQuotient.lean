@@ -814,10 +814,6 @@ def triangleFiniteRiemannMap : closure (T.chamber : Set UpperHalfPlane) → ℂ 
   (triangleChamber_denseInducing T).extend
     (fun z : (T.chamber : Set UpperHalfPlane) => triangleRiemannMap T z.val)
 
-/-- The finite-boundary extension is continuous. -/
-theorem triangleFiniteRiemannMap_continuous : Continuous (triangleFiniteRiemannMap T) :=
-  (triangleChamber_denseInducing T).continuous_extend (triangleRiemannMap_dense_limit T)
-
 /-- The finite-boundary extension agrees with the Riemann map in the chamber. -/
 theorem triangleFiniteRiemannMap_eq (z : UpperHalfPlane) (hz : z ∈ T.chamber) :
     triangleFiniteRiemannMap T ⟨z,subset_closure hz⟩ = triangleRiemannMap T z :=
@@ -1470,10 +1466,6 @@ def triangleClosedDiscHomeomorph : triangleClosedChamber T ≃ₜ Metric.closedB
   exact Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective F hF)
     ((triangleClosedRiemannMap_continuous T).subtype_mk _)
 
-/-- The closed-disc homeomorphism computes the continuous extension of the chamber Riemann map. -/
-theorem triangleClosedDiscHomeomorph_apply (x : triangleClosedChamber T) :
-    (triangleClosedDiscHomeomorph T x).val = triangleClosedRiemannMap T x := rfl
-
 /-- The first finite marked value on the disc boundary. -/
 def triangleDiscFirst : ℂ := triangleFiniteRiemannMap T ⟨T.p₁,(triangle_vertex_properties T).1.1⟩
 
@@ -2069,13 +2061,6 @@ theorem triangleCornerInverse_closed_value (p : UpperHalfPlane) {u : ℂ} (hu : 
     rw [UpperHalfPlane.ofComplex_apply_of_im_pos hip]
     exact (he ⟨hw.1.2,hw.2⟩).symm
   exact tendsto_nhds_unique (hf.congr' heq) ((hH q hqr).continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
-
-/-- Taking the principal root of a kth power preserves its norm. -/
-theorem triangleCornerRoot_norm_power (k : ℕ) (hk : 0 < k) (w : ℂ) :
-    ‖triangleCornerRoot k (w^k)‖ = ‖w‖ := by
-  have h := congrArg norm (triangleCornerRoot_pow k hk.ne' (w^k))
-  rw [norm_pow,norm_pow] at h
-  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) hk.ne').mp h
 
 /-- The inverse corner coordinate computes the principal root when viewed in the upper half-plane. -/
 theorem triangleCornerInverse_ofComplex_coordinate (p : UpperHalfPlane) {u : ℂ} (hu : ‖u‖ = 1)
