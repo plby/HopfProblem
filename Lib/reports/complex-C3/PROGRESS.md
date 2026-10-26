@@ -93,3 +93,19 @@ N38, N40, N41, N44–N48 (transitively). No independent unfinished boundary rema
 - `scalarLift` closure: 72,353 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
 - Combined 48 new charged outputs: 72,881 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
 - The final `PeriodPlane` target closure remains due after the returned dependency is resolved and the packet is completed.
+
+## Review fixes 2026-10-26
+
+Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C3-4-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES). Base of the fixes: `d92ce679`. Recorded public outputs stay byte-identical.
+
+1. F12 — 13 dead declarations to `Unused/`: pending
+2. F6 + F13-import (+ F18 record only) — unused imports: pending
+3. F2, F3 — duplicates in TriangleGeometry: pending
+4. F1 — wall avoidance by the frontier argument: pending
+5. F9, F16-naming, F22, F25, F27-typo, F5 — small lemmas, names, docstrings: pending
+6. F4, F27-privacy — unrecorded file-local helpers `private`: pending
+7. F11 — N09 uses N08's germ space: pending
+8. F23/F26 — one strip-to-disc compactification: pending
+9. F24 — FREE helpers out of the CHARGED files: pending
+10. Receipt "Review fixes 2026-10-26": pending
