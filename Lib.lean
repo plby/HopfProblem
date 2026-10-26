@@ -907,6 +907,7 @@ import Lib.Topology.Equivariant.AffineSections
 import Lib.Geometry.Manifold.Equivariant.AffineSections
 import Lib.Topology.Equivariant.TranslationCocycles
 import Lib.Topology.MappingTorus.Convention
+import Lib.RepresentationTheory.CyclicFreeProductPositive
 
 /-!
 # Reusable V10 Section 6 library

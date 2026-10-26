@@ -14976,3 +14976,8 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.bivectorMatrix_invariant
 #check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
 #print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+
+/-! ## `Lib.RepresentationTheory.CyclicFreeProductPositive` (Noether complement B02) -/
+
+#check @MarkedLatticeExtension.PositiveOrder.finite_presentation_criterion
+#print axioms MarkedLatticeExtension.PositiveOrder.finite_presentation_criterion
