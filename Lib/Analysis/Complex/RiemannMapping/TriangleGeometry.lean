@@ -95,30 +95,12 @@ def TriangleCornerSector (C : TopologicalSpace.Opens UpperHalfPlane)
 variable {G} {m n : ℕ} (T : ReflectedTriangle G m n)
 theorem triangle_chamber_avoids_reflections (z : UpperHalfPlane) (hz : z ∈ T.chamber) :
     ∀ i : Fin 3, T.reflection i z ≠ z := by
-  have hc : z ∈ closure (T.chamber : Set UpperHalfPlane) := subset_closure hz
-  have hn : z ∉ frontier (T.chamber : Set UpperHalfPlane) := by
-    rw [T.chamber.isOpen.frontier_eq]
-    exact fun h => h.2 hz
-  have hbad (he : triangleOrbit G z = triangleOrbit G (T.reflection 1 z)) : False :=
-    hn ((T.across_triangles z z hc hc).1 he).2
   intro i hi
-  fin_cases i
-  · apply hbad
-    apply Quotient.sound
-    refine ⟨T.g₁, ?_⟩
-    change T.reflection 0 z = z at hi
-    change T.g₁ • T.reflection 1 z = z
-    rw [T.first_product, T.involution, hi]
-  · apply hbad
-    change T.reflection 1 z = z at hi
-    rw [hi]
-  · apply hbad
-    apply Eq.symm
-    apply Quotient.sound
-    refine ⟨T.g₂, ?_⟩
-    change T.reflection 2 z = z at hi
-    change T.g₂ • z = T.reflection 1 z
-    rw [T.second_product, hi]
+  have hf : z ∈ frontier (T.chamber : Set UpperHalfPlane) := by
+    rw [T.edge_boundary]
+    exact ⟨subset_closure hz, i, hi⟩
+  rw [T.chamber.isOpen.frontier_eq] at hf
+  exact hf.2 hz
 
 /-- The pole of the centered disc coordinate lies outside the upper half-plane. -/
 theorem triangleCornerCoordinate_denominator_ne (p z : UpperHalfPlane) :
