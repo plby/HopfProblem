@@ -631,13 +631,13 @@ namespace Data
 /-! ### Translation sections -/
 
 /-- The affine torus map is affine over the torus monodromy. -/
-theorem affine_add (D : Data E) (c : E) (x v : D.Fibre) :
+private theorem affine_add (D : Data E) (c : E) (x v : D.Fibre) :
     D.affine c (x + v) = D.affine c x + D.fibreMonodromy v := by
   rw [affine_apply, affine_apply, map_add]
   abel
 
 /-- Integer powers of the affine torus map are affine over powers of the torus monodromy. -/
-theorem affine_zpow_add (D : Data E) (c : E) (n : ℤ) (x v : D.Fibre) :
+private theorem affine_zpow_add (D : Data E) (c : E) (n : ℤ) (x v : D.Fibre) :
     (D.affine c ^ n) (x + v) = (D.affine c ^ n) x + (D.fibreMonodromy.toHomeomorph ^ n) v := by
   induction n using Int.induction_on generalizing x v with
   | zero => simp
@@ -673,7 +673,7 @@ theorem section_zpow (D : Data E) (f : C(ℝ, D.Fibre))
 
 /-- Two points of the mapping torus at the same time agree exactly when their fibre coordinates
 agree. -/
-theorem point_injective (D : Data E) (c : E) {x y : D.Fibre} {s : ℝ}
+private theorem point_injective (D : Data E) (c : E) {x y : D.Fibre} {s : ℝ}
     (h : D.point c x s = D.point c y s) : x = y := by
   obtain ⟨n, hn, rfl⟩ := (D.point_eq_point_iff c x y s s).mp h
   have : (n : ℝ) = 0 := by linarith
@@ -681,7 +681,7 @@ theorem point_injective (D : Data E) (c : E) {x y : D.Fibre} {s : ℝ}
   rfl
 
 /-- Translation by a section is compatible with the identifications of the mapping torus. -/
-theorem translate_respects (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
+private theorem translate_respects (D : Data E) (c : E) (f : C(ℝ, D.Fibre))
     (hf : ∀ s, f (s + 1) = D.fibreMonodromy (f s)) {x y : D.Fibre} {s t : ℝ}
     (h : D.point c x s = D.point c y t) : D.point c (x + f s) s = D.point c (y + f t) t := by
   obtain ⟨n, rfl, rfl⟩ := (D.point_eq_point_iff c x y s t).mp h
@@ -745,7 +745,7 @@ theorem translation_descent_iff (D : Data E) (c : E) (f : C(ℝ, D.Fibre)) :
     exact ⟨D.translation c ⟨f, hf⟩, fun x s => rfl⟩
 
 /-- The projection `(E / Λ) × ℝ → A_{M,c}` is an open quotient map. -/
-theorem isOpenQuotientMap_point (D : Data E) (c : E) :
+private theorem isOpenQuotientMap_point (D : Data E) (c : E) :
     IsOpenQuotientMap (fun p : D.Fibre × ℝ => D.point c p.1 p.2) :=
   ⟨fun z => by
     obtain ⟨x, s, rfl⟩ := D.point_surjective c z
@@ -790,7 +790,7 @@ theorem exists_smooth_local_lift (D : Data E) [DiscreteTopology D.lattice]
     exact hloc.localInverse_right_inv hy'
 
 /-- A map out of `P × A_{M,c}` is smooth when its composition with the covering projection is. -/
-theorem contMDiff_of_comp_projection (D : Data E) (c : E) [DiscreteTopology D.lattice]
+private theorem contMDiff_of_comp_projection (D : Data E) (c : E) [DiscreteTopology D.lattice]
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {H : Type w} [TopologicalSpace H] {P : Type*} [TopologicalSpace P] [ChartedSpace H P]
     (I : ModelWithCorners ℝ F H) {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
@@ -875,7 +875,7 @@ theorem translation_smooth (D : Data E) [DiscreteTopology D.lattice] (c : E)
   rfl
 
 /-- Over a time interval of length one the mapping torus is a product. -/
-theorem isOpenEmbedding_point_Ioo (D : Data E) (c : E) (s₀ : ℝ) :
+private theorem isOpenEmbedding_point_Ioo (D : Data E) (c : E) (s₀ : ℝ) :
     IsOpenEmbedding (fun p : D.Fibre × Set.Ioo (s₀ - 1 / 2) (s₀ + 1 / 2) =>
       D.point c p.1 (p.2 : ℝ)) := by
   apply IsOpenEmbedding.of_continuous_injective_isOpenMap
@@ -1131,7 +1131,7 @@ theorem defect_surjective_smooth (D : Data E) [DiscreteTopology D.lattice] (d : 
     rw [hrec, add_sub_cancel_left])
 
 /-- An order-connected nonempty set of reals is contractible and locally path-connected. -/
-theorem ordConnected_spaces (J : Set ℝ) (hJ : J.OrdConnected) (hne : J.Nonempty) :
+private theorem ordConnected_spaces (J : Set ℝ) (hJ : J.OrdConnected) (hne : J.Nonempty) :
     ContractibleSpace J ∧ LocallyPathConnectedSpace J :=
   ⟨hJ.convex.contractibleSpace hne, hJ.convex.locallyPathConnectedSpace⟩
 
@@ -1201,7 +1201,7 @@ theorem exists_adjust (D : Data E) [DiscreteTopology D.lattice] {f g : D.Section
 
 /-- The straight-line interpolation of two lifts with the same lifted defect reduces to a family
 of translation sections. -/
-theorem interpolate_covariant (D : Data E) (b b' : ℝ → E) (d : D.lattice)
+private theorem interpolate_covariant (D : Data E) (b b' : ℝ → E) (d : D.lattice)
     (hb : ∀ s, b (s + 1) - D.monodromy (b s) = d) (hb' : ∀ s, b' (s + 1) - D.monodromy (b' s) = d)
     (t s : ℝ) :
     D.lattice.mkQ ((1 - t) • b (s + 1) + t • b' (s + 1)) =
@@ -1527,7 +1527,7 @@ theorem character_mk (D : Data E) (g : D.lattice →+ ℤ)
 
 /-- A family of fibre homeomorphisms intertwining the affine monodromies descends to the mapping
 tori. -/
-theorem descend_zpow {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
+private theorem descend_zpow {E' : Type v} [NormedAddCommGroup E'] [NormedSpace ℝ E'] (D : Data E)
     (D' : Data E') (c : E) (c' : E') (Φ : ℝ → D.Fibre ≃ₜ D'.Fibre)
     (hcomm : ∀ s x, Φ (s + 1) (D.affine c x) = D'.affine c' (Φ s x)) (n : ℤ) (s : ℝ)
     (x : D.Fibre) : Φ (s + n) ((D.affine c ^ n) x) = (D'.affine c' ^ n) (Φ s x) := by
@@ -1624,13 +1624,13 @@ def fibreMap (L : Intertwiner D D') : D.Fibre ≃ₜ+ D'.Fibre where
     exact (Submodule.continuous_mkQ D.lattice).comp L.realMap.symm.continuous
 
 /-- The lattice map intertwines the integral monodromies. -/
-theorem latticeMap_integral (L : Intertwiner D D') (l : D.lattice) :
+private theorem latticeMap_integral (L : Intertwiner D D') (l : D.lattice) :
     L.latticeMap (D.integral l) = D'.integral (L.latticeMap l) := by
   apply Subtype.ext
   rw [L.latticeMap_apply, D.integral_apply, L.commute, D'.integral_apply, L.latticeMap_apply]
 
 /-- The lattice map carries `(I - M) Λ` onto `(I - M') Λ'`. -/
-theorem map_image (L : Intertwiner D D') :
+private theorem map_image (L : Intertwiner D D') :
     D.image.map (L.latticeMap : D.lattice →ₗ[ℤ] D'.lattice) = D'.image := by
   ext y
   constructor
@@ -1656,7 +1656,7 @@ theorem coinvariantMap_mk (L : Intertwiner D D') (d : D.lattice) :
   rfl
 
 /-- The torus maps intertwine the torus monodromies. -/
-theorem fibreMap_monodromy (L : Intertwiner D D') (x : D.Fibre) :
+private theorem fibreMap_monodromy (L : Intertwiner D D') (x : D.Fibre) :
     L.fibreMap (D.fibreMonodromy x) = D'.fibreMonodromy (L.fibreMap x) := by
   obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective x
   rw [fibreMonodromy_mk, fibreMap_mk, fibreMap_mk, fibreMonodromy_mk, L.commute]

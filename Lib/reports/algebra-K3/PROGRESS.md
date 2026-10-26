@@ -83,7 +83,7 @@ Brief: `/home/goblin/seats/briefs/fix-stage6-algebra-K3.md`. One commit per item
 2. Finding 5 — drop the dead imports `AffineQuotient` / `SquareZeroWinding` — done
 3. Finding 8 — `Glue.emptyGlueHomeomorph` vs `ComplexManifold.emptyGlueHomeomorph` — done
 4. Finding 2 — `compareAlong` / `capMap*` / `contMDiff_capMap` / `pushed_homeomorph_smooth` → FREE `Glue` — done
-5. Finding 6 — unrecorded public declarations: unconsumed → `private`, consumed → receipt helper table — pending
+5. Finding 6 — unrecorded public declarations: unconsumed → `private`, consumed → receipt helper table — done (code; helper table in the receipt with item 9)
 6. Finding 7 — generalise `Lib/Topology/Covering/Quotient.lean` ℂ→𝕜, delete the ℝ re-proofs — pending
 7. Finding 11 code parts — `torusCongr` namespace; receipt notes — pending
 8. Finding 10 — receipt axiom-line arithmetic — pending

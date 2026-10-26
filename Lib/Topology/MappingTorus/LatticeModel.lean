@@ -53,7 +53,7 @@ abbrev Coinvariants (D : Data E) := D.lattice ⧸ D.image
 abbrev Fibre (D : Data E) := E ⧸ D.lattice
 
 /-- The monodromy maps the lattice onto itself. -/
-theorem map_monodromy_lattice (D : Data E) :
+private theorem map_monodromy_lattice (D : Data E) :
     D.lattice.map ((D.monodromy.toLinearEquiv.restrictScalars ℤ : E ≃ₗ[ℤ] E) : E →ₗ[ℤ] E) =
       D.lattice := by
   ext y

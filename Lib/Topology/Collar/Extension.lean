@@ -67,7 +67,7 @@ theorem extendMap_of_not_mem_image (i : X → Y) (hi : IsOpenEmbedding i) (φ : 
 
 /-- A family of maps of `X`, jointly continuous and the identity off `C` with `i '' C` closed,
 extends by the identity to a jointly continuous family of maps of `Y`. -/
-theorem continuous_extendMap (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X)
+private theorem continuous_extendMap (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X)
     (hC : IsClosed (i '' C)) (φ : T → X → X) (hφ : Continuous fun z : T × X => φ z.1 z.2)
     (hs : ∀ t x, x ∉ C → φ t x = x) :
     Continuous fun z : T × Y => extendMap i hi (φ z.1) z.2 := by
@@ -117,11 +117,6 @@ def extendHomeomorph (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X) (hC : Is
 theorem extendHomeomorph_apply (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X)
     (hC : IsClosed (i '' C)) (φ : X ≃ₜ X) (hs : ∀ x, x ∉ C → φ x = x) (y : Y) :
     extendHomeomorph i hi C hC φ hs y = extendMap i hi φ y :=
-  rfl
-
-theorem extendHomeomorph_symm_apply (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X)
-    (hC : IsClosed (i '' C)) (φ : X ≃ₜ X) (hs : ∀ x, x ∉ C → φ x = x) (y : Y) :
-    (extendHomeomorph i hi C hC φ hs).symm y = extendMap i hi φ.symm y :=
   rfl
 
 /-- A homeomorphism which is the identity off a set is so for its inverse. -/

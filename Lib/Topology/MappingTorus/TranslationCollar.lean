@@ -40,8 +40,9 @@ def scaledSection (D : Data E) (v : C(ℝ, E)) (hv : ∀ s, v (s + 1) = D.monodr
       change D.lattice.mkQ (μ • v (s + 1)) = D.fibreMonodromy (D.lattice.mkQ (μ • v s))
       rw [hv, fibreMonodromy_mk, D.monodromy.map_smul]⟩
 
-theorem scaledSection_apply (D : Data E) (v : C(ℝ, E)) (hv : ∀ s, v (s + 1) = D.monodromy (v s))
-    (μ s : ℝ) : (D.scaledSection v hv μ).1 s = D.lattice.mkQ (μ • v s) :=
+private theorem scaledSection_apply (D : Data E) (v : C(ℝ, E))
+    (hv : ∀ s, v (s + 1) = D.monodromy (v s)) (μ s : ℝ) :
+    (D.scaledSection v hv μ).1 s = D.lattice.mkQ (μ • v s) :=
   rfl
 
 /-- The cutoff isotopy `([x, s], r) ↦ ([x + [t χ(r) v(s)], s], r)` of a product collar. -/

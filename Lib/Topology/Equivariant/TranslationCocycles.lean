@@ -49,7 +49,7 @@ namespace Data
 abbrev Fibre (D : Data E G) := E ⧸ D.lattice
 
 /-- Each group element maps the lattice onto itself. -/
-theorem map_lattice (D : Data E G) (g : G) :
+private theorem map_lattice (D : Data E G) (g : G) :
     D.lattice.map (((D.realAction g).toLinearEquiv.restrictScalars ℤ : E ≃ₗ[ℤ] E) : E →ₗ[ℤ] E) =
       D.lattice := by
   ext y
@@ -196,7 +196,7 @@ theorem exists_lift (D : Data E G) [DiscreteTopology D.lattice] [SimplyConnected
   exact ⟨b, hb⟩
 
 /-- Two lifts with cocycles give the same class. -/
-theorem cocycle_class_eq (D : Data E G) [DiscreteTopology D.lattice] [ConnectedSpace U]
+private theorem cocycle_class_eq (D : Data E G) [DiscreteTopology D.lattice] [ConnectedSpace U]
     (f : D.sections U) (b b' : C(U, E)) (hb : ∀ x, D.lattice.mkQ (b x) = f.1 x)
     (hb' : ∀ x, D.lattice.mkQ (b' x) = f.1 x) (d d' : D.cocycles)
     (hd : ∀ g x, b (g • x) - D.realAction g (b x) = (d.1 g : E))

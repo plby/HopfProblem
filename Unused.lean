@@ -22,6 +22,7 @@ import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
+import Unused.Topology.Collar.Extension
 import Unused.Topology.MappingTorus.LatticeModelManifold
 import Unused.Topology.MappingTorus.TranslationDefect
 import Unused.Topology.MappingTorus.TranslationCollar
@@ -74,6 +75,8 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
+* `Unused.Topology.Collar.Extension`: the inverse of an extension by the identity, from
+  `Lib.Topology.Collar.Extension` (same receipt as the next item).
 * `Unused.Topology.MappingTorus.LatticeModelManifold`,
   `Unused.Topology.MappingTorus.TranslationDefect`,
   `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding

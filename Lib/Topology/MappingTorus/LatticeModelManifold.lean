@@ -35,16 +35,16 @@ namespace Data
 def affineLift (D : Data E) (c : E) : E ≃ₜ E :=
   D.monodromy.toHomeomorph.trans (Homeomorph.addRight c)
 
-theorem affineLift_apply (D : Data E) (c x : E) : D.affineLift c x = D.monodromy x + c :=
+private theorem affineLift_apply (D : Data E) (c x : E) : D.affineLift c x = D.monodromy x + c :=
   rfl
 
-theorem affineLift_symm_apply (D : Data E) (c x : E) :
+private theorem affineLift_symm_apply (D : Data E) (c x : E) :
     (D.affineLift c).symm x = D.monodromy.symm (x - c) := by
   change D.monodromy.symm (x + -c) = _
   rw [sub_eq_add_neg]
 
 /-- The inverse monodromy preserves the lattice. -/
-theorem monodromy_symm_mem (D : Data E) {v : E} (hv : v ∈ D.lattice) :
+private theorem monodromy_symm_mem (D : Data E) {v : E} (hv : v ∈ D.lattice) :
     D.monodromy.symm v ∈ D.lattice := by
   have h := D.integral_apply (D.integral.symm ⟨v, hv⟩)
   rw [LinearEquiv.apply_symm_apply] at h
@@ -59,7 +59,7 @@ theorem monodromy_mem (D : Data E) {v : E} (hv : v ∈ D.lattice) : D.monodromy 
   exact (D.integral ⟨v, hv⟩).2
 
 /-- Integer powers of the monodromy preserve the lattice. -/
-theorem monodromy_zpow_mem (D : Data E) (n : ℤ) {v : E} (hv : v ∈ D.lattice) :
+private theorem monodromy_zpow_mem (D : Data E) (n : ℤ) {v : E} (hv : v ∈ D.lattice) :
     (D.monodromy.toHomeomorph ^ n) v ∈ D.lattice := by
   induction n using Int.induction_on generalizing v with
   | zero => simpa using hv
@@ -87,7 +87,7 @@ theorem monodromy_zpow_linear (D : Data E) (n : ℤ) :
     rfl
 
 /-- Powers of the affine lift are affine over powers of the monodromy. -/
-theorem affineLift_zpow_add (D : Data E) (c : E) (n : ℤ) (x v : E) :
+private theorem affineLift_zpow_add (D : Data E) (c : E) (n : ℤ) (x v : E) :
     (D.affineLift c ^ n) (x + v) = (D.affineLift c ^ n) x + (D.monodromy.toHomeomorph ^ n) v := by
   induction n using Int.induction_on generalizing x v with
   | zero => simp
@@ -119,7 +119,7 @@ theorem affineLift_zpow_contDiff (D : Data E) (c : E) (n : ℤ) :
   exact L.contDiff.add contDiff_const
 
 /-- The projection of the affine lift is the affine torus map. -/
-theorem mkQ_affineLift_zpow (D : Data E) (c : E) (n : ℤ) (x : E) :
+private theorem mkQ_affineLift_zpow (D : Data E) (c : E) (n : ℤ) (x : E) :
     D.lattice.mkQ ((D.affineLift c ^ n) x) = (D.affine c ^ n) (D.lattice.mkQ x) := by
   induction n using Int.induction_on generalizing x with
   | zero => simp
@@ -192,10 +192,10 @@ theorem isOpenMap_point (D : Data E) (c : E) :
 /-! ### The deck group of the projection -/
 
 /-- The affine permutation `(x, s) ↦ (F^n x + l, s + n)` of `E × ℝ`. -/
-def deckPerm (D : Data E) (c : E) (n : ℤ) (l : E) : Equiv.Perm (E × ℝ) :=
+private def deckPerm (D : Data E) (c : E) (n : ℤ) (l : E) : Equiv.Perm (E × ℝ) :=
   ((D.affineLift c ^ n).toEquiv.trans (Equiv.addRight l)).prodCongr (Equiv.addRight (n : ℝ))
 
-theorem deckPerm_apply (D : Data E) (c : E) (n : ℤ) (l : E) (p : E × ℝ) :
+private theorem deckPerm_apply (D : Data E) (c : E) (n : ℤ) (l : E) (p : E × ℝ) :
     D.deckPerm c n l p = ((D.affineLift c ^ n) p.1 + l, p.2 + n) :=
   rfl
 
@@ -232,7 +232,7 @@ def deckGroup (D : Data E) (c : E) : Subgroup (Equiv.Perm (E × ℝ)) where
     · simp only [Int.cast_neg]
       ring
 
-theorem deckPerm_mem (D : Data E) (c : E) (n : ℤ) {l : E} (hl : l ∈ D.lattice) :
+private theorem deckPerm_mem (D : Data E) (c : E) (n : ℤ) {l : E} (hl : l ∈ D.lattice) :
     D.deckPerm c n l ∈ D.deckGroup c :=
   ⟨n, l, hl, fun _ => rfl⟩
 
@@ -427,7 +427,7 @@ def totalChartedSpace (D : Data E) (c : E) [DiscreteTopology D.lattice] :
 attribute [instance] totalChartedSpace
 
 /-- The deck transformations of the projection are smooth. -/
-theorem deckGroup_smooth (D : Data E) (c : E) (g : D.deckGroup c) :
+private theorem deckGroup_smooth (D : Data E) (c : E) (g : D.deckGroup c) :
     ContMDiff 𝓘(ℝ, E × ℝ) 𝓘(ℝ, E × ℝ) ∞ (fun x : E × ℝ => g • x) := by
   obtain ⟨n, l, hl, hg⟩ := g.2
   have h' : ∀ p : E × ℝ, g • p = ((D.affineLift c ^ n) p.1 + l, p.2 + n) := hg

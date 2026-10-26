@@ -196,7 +196,7 @@ def chartedSpace : ChartedSpace E (Glue e f) where
 
 
 open scoped Classical in
-theorem chartAt_inl_eq (x : X) :
+private theorem chartAt_inl_eq (x : X) :
     letI := chartedSpace (E := E) he hf
     chartAt E (inl e f x) = chartL (E := E) he hf x := by
   letI := chartedSpace (E := E) he hf
@@ -208,7 +208,7 @@ theorem chartAt_inl_eq (x : X) :
   exact inl_injective he.injective hf.injective h.choose_spec
 
 open scoped Classical in
-theorem chartAt_inr_eq_of_not_mem {y : Y} (hy : y ∉ range f) :
+private theorem chartAt_inr_eq_of_not_mem {y : Y} (hy : y ∉ range f) :
     letI := chartedSpace (E := E) he hf
     chartAt E (inr e f y) = chartR (E := E) he hf y := by
   letI := chartedSpace (E := E) he hf
@@ -222,7 +222,7 @@ theorem chartAt_inr_eq_of_not_mem {y : Y} (hy : y ∉ range f) :
   exact inr_injective he.injective hf.injective
     ((exists_rep (inr e f y)).resolve_left h).choose_spec.2
 
-theorem chartAt_inr_eq_of_mem (q : A) :
+private theorem chartAt_inr_eq_of_mem (q : A) :
     letI := chartedSpace (E := E) he hf
     chartAt E (inr e f (f q)) = chartL (E := E) he hf (e q) := by
   rw [← inl_eq_inr]
@@ -527,7 +527,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The inverse of a smooth open embedding which is a local diffeomorphism is smooth on the
 image. -/
-theorem contMDiffAt_openEmbedding_symm [Nonempty B] (i : B → C) (hi : IsOpenEmbedding i)
+private theorem contMDiffAt_openEmbedding_symm [Nonempty B] (i : B → C) (hi : IsOpenEmbedding i)
     (his : IsLocalDiffeomorph I I ∞ i) (b : B) :
     ContMDiffAt I I ∞ (hi.toOpenPartialHomeomorph i).symm (i b) := by
   have hloc := his b
@@ -539,7 +539,7 @@ theorem contMDiffAt_openEmbedding_symm [Nonempty B] (i : B → C) (hi : IsOpenEm
 
 
 /-- For the gluing charts the first inclusion is a local diffeomorphism. -/
-theorem gluingCharts_left (f : B → O) (i : B → C) (hf : IsOpenEmbedding f)
+private theorem gluingCharts_left (f : B → O) (i : B → C) (hf : IsOpenEmbedding f)
     (hi : IsOpenEmbedding i) :
     letI := gluingCharts (H := H) f i hf hi
     IsLocalDiffeomorph I I ∞ (_root_.Glue.inl f i) := by
@@ -591,7 +591,7 @@ theorem gluingCharts_left (f : B → O) (i : B → C) (hf : IsOpenEmbedding f)
 
 
 /-- For the gluing charts the second inclusion is a local diffeomorphism. -/
-theorem gluingCharts_right (f : B → O) (i : B → C) (hf : IsOpenEmbedding f)
+private theorem gluingCharts_right (f : B → O) (i : B → C) (hf : IsOpenEmbedding f)
     (hi : IsOpenEmbedding i) (hfs : IsLocalDiffeomorph I I ∞ f)
     (his : IsLocalDiffeomorph I I ∞ i) :
     letI := gluingCharts (H := H) f i hf hi

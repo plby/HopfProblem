@@ -73,7 +73,7 @@ def PreciseSlices (G : Type v) [Group G] (U : Type w) [TopologicalSpace U] [MulA
 def saturation (V : Set U) : Set U := {x | ∃ g : G, ∃ y ∈ V, g • y = x}
 
 /-- The affine action of a cocycle composes: `α_{g g'} = α_g ∘ α_{g'}`. -/
-theorem affine_mul (R : G →* (E ≃L[ℝ] E)) (coc : G → E)
+private theorem affine_mul (R : G →* (E ≃L[ℝ] E)) (coc : G → E)
     (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) (g g' : G) (c : E) :
     R (g * g') c + coc (g * g') = R g (R g' c + coc g') + coc g := by
   rw [hcoc, map_mul, map_add]

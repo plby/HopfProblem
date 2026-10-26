@@ -55,7 +55,7 @@ theorem torusCongr_mk {X : Type*} [TopologicalSpace X] {f g : X ≃ₜ X} (h : f
   rfl
 
 /-- For `c = 0` the inverse affine map is the inverse torus monodromy. -/
-theorem affine_zero_symm (D : Data E) :
+private theorem affine_zero_symm (D : Data E) :
     (D.affine 0).symm = D.fibreMonodromy.symm.toHomeomorph := by
   ext y
   rw [affine_symm_apply, map_zero, sub_zero]
@@ -174,7 +174,7 @@ theorem windingData_monodromy (D : Data E)
   abel
 
 /-- The inverse affine map of `A_{M,0}` is the library monodromy. -/
-theorem affine_zero_symm_winding (D : Data E)
+private theorem affine_zero_symm_winding (D : Data E)
     (hM : (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) *
       (D.monodromy.toContinuousLinearMap - ContinuousLinearMap.id ℝ E) = 0) (d : D.lattice) :
     (D.affine 0).symm = (D.windingData hM d).monodromy.toHomeomorph := by
@@ -275,7 +275,7 @@ theorem inverseCoinvariants_mk (D : Data E) (d : D.lattice) :
   rfl
 
 /-- The torus monodromy of the inverse datum is the inverse torus monodromy. -/
-theorem inverse_fibreMonodromy (D : Data E) (y : D.Fibre) :
+private theorem inverse_fibreMonodromy (D : Data E) (y : D.Fibre) :
     D.inverseData.fibreMonodromy y = D.fibreMonodromy.symm y := by
   obtain ⟨x, rfl⟩ := D.lattice.mkQ_surjective y
   apply D.fibreMonodromy.injective

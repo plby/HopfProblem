@@ -34,7 +34,7 @@ variable {G : Type v} [Group G]
 variable {U : Type w} [TopologicalSpace U] [MulAction G U]
 
 /-- Saturations are invariant. -/
-theorem smul_mem_saturation {V : Set U} (g : G) {z : U} (hz : z ∈ saturation (G := G) V) :
+private theorem smul_mem_saturation {V : Set U} (g : G) {z : U} (hz : z ∈ saturation (G := G) V) :
     g • z ∈ saturation (G := G) V := by
   obtain ⟨g', y, hy, rfl⟩ := hz
   exact ⟨g * g', y, hy, mul_smul _ _ _⟩
