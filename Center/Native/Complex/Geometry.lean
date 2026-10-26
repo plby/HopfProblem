@@ -356,12 +356,8 @@ def nativeTriangleChamber : TopologicalSpace.Opens UpperHalfPlane :=
   ⟨Center.Native.pingRegion ∩ {z | 0 < (z : ℂ).re},
     Center.Native.isOpen_pingRegion.inter (isOpen_lt continuous_const UpperHalfPlane.continuous_re)⟩
 
-/-- Points off the imaginary axis are dense in the upper half-plane. -/
-theorem native_re_ne_zero_dense : Dense {z : UpperHalfPlane | (z : ℂ).re ≠ 0} :=
-  (dense_compl_singleton (0 : ℝ)).preimage UpperHalfPlane.isOpenMap_re
-
 theorem nativeTriangleChamber_nonempty : (nativeTriangleChamber : Set UpperHalfPlane).Nonempty := by
-  obtain ⟨z,hz,hn⟩ := native_re_ne_zero_dense.inter_open_nonempty _
+  obtain ⟨z,hz,hn⟩ := upperHalfPlane_re_ne_zero_dense.inter_open_nonempty _
     Center.Native.isOpen_pingRegion ⟨Center.Native.twoI,Center.Native.twoI_mem_pingRegion⟩
   rcases lt_or_gt_of_ne hn with hneg | hpos
   · refine ⟨Center.Native.reflect z,(Center.Native.reflect_mem_pingRegion_iff z).mpr hz,?_⟩
@@ -387,7 +383,7 @@ theorem nativeTriangleChamber_closure : closure (nativeTriangleChamber : Set Upp
       obtain ⟨V,hVU,hVo,hzV⟩ := mem_nhds_iff.mp (inter_mem hU hSU)
       have hzC := Center.Native.closedTile_subset_closure_pingRegion hz.1
       obtain ⟨w,hwV,hwP⟩ := (mem_closure_iff_nhds.mp hzC) V (hVo.mem_nhds hzV)
-      obtain ⟨y,hy,hyne⟩ := native_re_ne_zero_dense.inter_open_nonempty _
+      obtain ⟨y,hy,hyne⟩ := upperHalfPlane_re_ne_zero_dense.inter_open_nonempty _
         (hVo.inter Center.Native.isOpen_pingRegion) ⟨w,hwV,hwP⟩
       rcases lt_or_gt_of_ne hyne with hn | hp
       · exact ⟨Center.Native.reflect y,(hVU hy.1).2,
@@ -472,19 +468,10 @@ theorem nativeTriangleChamber_across (z w : UpperHalfPlane)
     · obtain ⟨g,hg⟩ := Center.Native.exists_smul_eq_reflect hw.1 hP
       exact (Quotient.sound (show MulAction.orbitRel Center.Native.Γ UpperHalfPlane (Center.Native.reflect w) w from ⟨g,hg⟩)).symm
 
-/-- Reflection in the imaginary axis as a homeomorphism. -/
-def nativeAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
-  toFun := Center.Native.reflect
-  invFun := Center.Native.reflect
-  left_inv := Center.Native.reflect_reflect
-  right_inv := Center.Native.reflect_reflect
-  continuous_toFun := Center.Native.continuous_reflect
-  continuous_invFun := Center.Native.continuous_reflect
-
 /-- The three geodesic side reflections of the native triangle. -/
 def nativeSideReflection : Fin 3 → UpperHalfPlane ≃ₜ UpperHalfPlane :=
-  ![nativeAxisReflection.trans (Center.Native.baseAction Center.Native.a₁),
-    nativeAxisReflection,(Center.Native.baseAction Center.Native.a₂).trans nativeAxisReflection]
+  ![upperAxisReflection.trans (Center.Native.baseAction Center.Native.a₁),
+    upperAxisReflection,(Center.Native.baseAction Center.Native.a₂).trans upperAxisReflection]
 
 theorem nativeSideReflection_zero (z : UpperHalfPlane) :
     nativeSideReflection 0 z = Center.Native.a₁ • Center.Native.reflect z := rfl
@@ -961,45 +948,9 @@ theorem nativeTriangle_other_stabilizers (z : UpperHalfPlane)
   · exact hF (horbit.symm.trans (congrArg (triangleOrbit Center.Native.Γ) he))
   · exact hS (horbit.symm.trans (congrArg (triangleOrbit Center.Native.Γ) he))
 
-/-- Dilation by two in the upper half-plane. -/
-def nativeDoubleHomeomorph : UpperHalfPlane ≃ₜ UpperHalfPlane where
-  toFun z := ⟨2*(z:ℂ),by
-    have hi : 0 < (z:ℂ).im := z.im_pos
-    simpa only [Complex.mul_im,Complex.re_ofNat,Complex.im_ofNat,zero_mul,add_zero] using
-      mul_pos (show (0:ℝ)<2 by norm_num) hi⟩
-  invFun z := ⟨(z:ℂ)/2,by
-    have hi : 0 < (z:ℂ).im := z.im_pos
-    simpa only [Complex.div_ofNat_im] using div_pos hi (show (0:ℝ)<2 by norm_num)⟩
-  left_inv z := by apply UpperHalfPlane.ext; simp
-  right_inv z := by apply UpperHalfPlane.ext; dsimp; ring
-  continuous_toFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
-    (continuous_const.mul UpperHalfPlane.continuous_coe)
-  continuous_invFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
-    (UpperHalfPlane.continuous_coe.div_const (2:ℂ))
-
-/-- Holomorphy of the dilation and its inverse. -/
-theorem nativeDoubleHomeomorph_biholomorphic : Bihol upperAtlas.charts upperAtlas.charts nativeDoubleHomeomorph := by
-  have hF : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => (2:ℂ)*(z:ℂ)) :=
-    contMDiff_const.mul UpperHalfPlane.contMDiff_coe
-  have hI : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => (z:ℂ)/(2:ℂ)) :=
-    UpperHalfPlane.contMDiff_coe.div_const 2
-  constructor
-  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 nativeDoubleHomeomorph
-    have he : (fun z : UpperHalfPlane => UpperHalfPlane.ofComplex (2*(z:ℂ))) = nativeDoubleHomeomorph :=
-      funext (fun z => UpperHalfPlane.ofComplex_apply (nativeDoubleHomeomorph z))
-    rw [← he]
-    intro z
-    exact (UpperHalfPlane.contMDiffAt_ofComplex (nativeDoubleHomeomorph z).im_pos).comp z (hF z)
-  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 nativeDoubleHomeomorph.symm
-    have he : (fun z : UpperHalfPlane => UpperHalfPlane.ofComplex ((z:ℂ)/2)) = nativeDoubleHomeomorph.symm :=
-      funext (fun z => UpperHalfPlane.ofComplex_apply (nativeDoubleHomeomorph.symm z))
-    rw [← he]
-    intro z
-    exact (UpperHalfPlane.contMDiffAt_ofComplex (nativeDoubleHomeomorph.symm z).im_pos).comp z (hI z)
-
 /-- The primitive cusp coordinate as a homeomorphism of the upper half-plane. -/
 def nativeTriangleCusp : UpperHalfPlane ≃ₜ UpperHalfPlane :=
-  Center.Native.cuspCoord.trans nativeDoubleHomeomorph
+  Center.Native.cuspCoord.trans upperDoubleHomeomorph
 
 theorem nativeTriangleCusp_apply (z : UpperHalfPlane) :
     (nativeTriangleCusp z : ℂ) = 2*(Center.Native.cuspCoord z : ℂ) := rfl
@@ -1012,8 +963,8 @@ theorem nativeTriangleCusp_biholomorphic : Bihol upperAtlas.charts upperAtlas.ch
   have hi : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 Center.Native.cuspCoord.symm := by
     change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => (Matrix.SpecialLinearGroup.mapGL ℝ Center.Native.cuspCoordMat⁻¹) • z)
     exact UpperHalfPlane.contMDiff_smul (by simp)
-  exact ⟨nativeDoubleHomeomorph_biholomorphic.1.comp hc,
-    hi.comp nativeDoubleHomeomorph_biholomorphic.2⟩
+  exact ⟨upperDoubleHomeomorph_biholomorphic.1.comp hc,
+    hi.comp upperDoubleHomeomorph_biholomorphic.2⟩
 
 /-- The positive primitive cusp loop translates the normalized coordinate by one. -/
 theorem nativeTriangleCusp_shift (z : UpperHalfPlane) :

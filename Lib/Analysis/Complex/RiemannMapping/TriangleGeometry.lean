@@ -17,6 +17,81 @@ universe uG
 def upperAtlas : Atlas ℂ UpperHalfPlane where
   charts := inferInstance
   manifold := by infer_instance
+
+/-- Points off the imaginary axis are dense in the upper half-plane. -/
+theorem upperHalfPlane_re_ne_zero_dense : Dense {z : UpperHalfPlane | (z : ℂ).re ≠ 0} :=
+  (dense_compl_singleton (0 : ℝ)).preimage UpperHalfPlane.isOpenMap_re
+
+/-- The reflection in the imaginary axis of the upper half-plane. -/
+def upperAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
+  toFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
+  invFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
+  left_inv z := by apply UpperHalfPlane.ext; simp
+  right_inv z := by apply UpperHalfPlane.ext; simp
+  continuous_toFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
+    (Complex.continuous_conj.comp UpperHalfPlane.continuous_coe).neg
+  continuous_invFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
+    (Complex.continuous_conj.comp UpperHalfPlane.continuous_coe).neg
+
+/-- The axis reflection is an involution. -/
+theorem upperAxisReflection_involution (z : UpperHalfPlane) :
+    upperAxisReflection (upperAxisReflection z) = z := upperAxisReflection.left_inv z
+
+/-- The axis reflection negates the real part. -/
+theorem upperAxisReflection_re (z : UpperHalfPlane) :
+    (upperAxisReflection z : ℂ).re = -(z:ℂ).re := by simp [upperAxisReflection]
+
+/-- The axis reflection preserves the modulus. -/
+theorem upperAxisReflection_norm (z : UpperHalfPlane) :
+    ‖(upperAxisReflection z : ℂ)‖ = ‖(z:ℂ)‖ := by simp [upperAxisReflection]
+
+/-- Dilation by two in the upper half-plane. -/
+def upperDoubleHomeomorph : UpperHalfPlane ≃ₜ UpperHalfPlane where
+  toFun z := ⟨2*(z:ℂ),by
+    have hi : 0 < (z:ℂ).im := z.im_pos
+    simpa only [Complex.mul_im,Complex.re_ofNat,Complex.im_ofNat,zero_mul,add_zero] using
+      mul_pos (show (0:ℝ)<2 by norm_num) hi⟩
+  invFun z := ⟨(z:ℂ)/2,by
+    have hi : 0 < (z:ℂ).im := z.im_pos
+    simpa only [Complex.div_ofNat_im] using div_pos hi (show (0:ℝ)<2 by norm_num)⟩
+  left_inv z := by apply UpperHalfPlane.ext; simp
+  right_inv z := by apply UpperHalfPlane.ext; dsimp; ring
+  continuous_toFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
+    (continuous_const.mul UpperHalfPlane.continuous_coe)
+  continuous_invFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
+    (UpperHalfPlane.continuous_coe.div_const (2:ℂ))
+
+/-- Holomorphy of the dilation and its inverse. -/
+theorem upperDoubleHomeomorph_biholomorphic : Bihol upperAtlas.charts upperAtlas.charts upperDoubleHomeomorph := by
+  have hF : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => (2:ℂ)*(z:ℂ)) :=
+    contMDiff_const.mul UpperHalfPlane.contMDiff_coe
+  have hI : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z : UpperHalfPlane => (z:ℂ)/(2:ℂ)) :=
+    UpperHalfPlane.contMDiff_coe.div_const 2
+  constructor
+  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 upperDoubleHomeomorph
+    have he : (fun z : UpperHalfPlane => UpperHalfPlane.ofComplex (2*(z:ℂ))) = upperDoubleHomeomorph :=
+      funext (fun z => UpperHalfPlane.ofComplex_apply (upperDoubleHomeomorph z))
+    rw [← he]
+    intro z
+    exact (UpperHalfPlane.contMDiffAt_ofComplex (upperDoubleHomeomorph z).im_pos).comp z (hF z)
+  · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 upperDoubleHomeomorph.symm
+    have he : (fun z : UpperHalfPlane => UpperHalfPlane.ofComplex ((z:ℂ)/2)) = upperDoubleHomeomorph.symm :=
+      funext (fun z => UpperHalfPlane.ofComplex_apply (upperDoubleHomeomorph.symm z))
+    rw [← he]
+    intro z
+    exact (UpperHalfPlane.contMDiffAt_ofComplex (upperDoubleHomeomorph.symm z).im_pos).comp z (hI z)
+
+/-- The exponential of the primitive order-three angle. -/
+theorem exp_two_pi_mul_I_div_three : Complex.exp (2*Real.pi*Complex.I/3) =
+    (-1+(Real.sqrt 3:ℂ)*Complex.I)/2 := by
+  have he : (2:ℂ)*Real.pi*Complex.I/3 = ((2*Real.pi/3:ℝ):ℂ)*Complex.I := by push_cast; ring
+  rw [he,Complex.exp_mul_I]
+  have ht : 2*Real.pi/3 = Real.pi-Real.pi/3 := by ring
+  rw [← Complex.ofReal_cos,← Complex.ofReal_sin,ht,Real.cos_pi_sub,Real.sin_pi_sub,
+    Real.cos_pi_div_three,Real.sin_pi_div_three]
+  push_cast
+  ring
+
 section
 variable (G : Type uG) [Group G] [MulAction G UpperHalfPlane]
 def triangleOrbit (z : UpperHalfPlane) : MulAction.orbitRel.Quotient G UpperHalfPlane := Quotient.mk _ z

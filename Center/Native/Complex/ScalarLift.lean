@@ -327,7 +327,7 @@ theorem scalarLift_native_action_derivatives :
     filter_upwards [he nativeSecondPoint] with w hw
     have h:=(native_generator_formulas (UpperHalfPlane.ofComplex w)).2.1
     simpa only [UpperHalfPlane.ofComplex_apply_of_im_pos hw] using h
-  exact ⟨h₁.deriv_eq.trans (nativeFirstMobius_deriv.trans nativeFirst_character),h₂.deriv_eq.trans nativeSecondMobius_deriv⟩
+  exact ⟨h₁.deriv_eq.trans (nativeFirstMobius_deriv.trans exp_two_pi_mul_I_div_three),h₂.deriv_eq.trans nativeSecondMobius_deriv⟩
 
 /-- The three possibilities for a transformation fixing the first modular vertex. -/
 theorem scalarLift_first_stabilizer_cases (g : ModularLowerGroup) (hg : g.val modularFirstPoint=modularFirstPoint) :

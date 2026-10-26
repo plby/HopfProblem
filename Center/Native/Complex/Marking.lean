@@ -171,17 +171,6 @@ theorem nativeTriangle_cusp_strip : ∃ Y : ℝ, ∀ z : UpperHalfPlane, Y < (cu
     linarith
   rw [hR,hL] at h
   exact h
-/-- The exponential of the primitive order-three angle. -/
-theorem nativeFirst_character : Complex.exp (2*Real.pi*Complex.I/3) =
-    (-1+(Real.sqrt 3:ℂ)*Complex.I)/2 := by
-  have he : (2:ℂ)*Real.pi*Complex.I/3 = ((2*Real.pi/3:ℝ):ℂ)*Complex.I := by push_cast; ring
-  rw [he,Complex.exp_mul_I]
-  have ht : 2*Real.pi/3 = Real.pi-Real.pi/3 := by ring
-  rw [← Complex.ofReal_cos,← Complex.ofReal_sin,ht,Real.cos_pi_sub,Real.sin_pi_sub,
-    Real.cos_pi_div_three,Real.sin_pi_div_three]
-  push_cast
-  ring
-
 /-- The derivative of the first native Möbius transformation at its elliptic point. -/
 theorem nativeFirstMobius_deriv : deriv nativeFirstMobius nativeFirstPoint =
     Complex.exp (2*Real.pi*Complex.I/3) := by
@@ -192,7 +181,7 @@ theorem nativeFirstMobius_deriv : deriv nativeFirstMobius nativeFirstPoint =
   have hden := (hasDerivAt_const (nativeFirstPoint:ℂ) c).sub (hasDerivAt_id (nativeFirstPoint:ℂ))
   have hd := (hnum.div hden hn).deriv
   change deriv nativeFirstMobius nativeFirstPoint = _ at hd
-  rw [hd,nativeFirst_character]
+  rw [hd,exp_two_pi_mul_I_div_three]
   simp only [mul_one,Pi.sub_apply,id_eq,zero_sub]
   have hs : (Real.sqrt 3:ℂ)^2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0:ℝ)≤3 by norm_num)
   have hp : (nativeFirstPoint:ℂ) = (Real.sqrt 3:ℂ)*c*Complex.I := rfl

@@ -280,38 +280,24 @@ private theorem modularLowerGroup_holomorphic (g : ModularLowerGroup) :
     (fun z : UpperHalfPlane => Matrix.SpecialLinearGroup.mapGL ℝ m • z)
   exact UpperHalfPlane.contMDiff_smul (by simp)
 
-/-- The reflection in the imaginary axis of the upper half-plane. -/
-private def modularAxisReflection : UpperHalfPlane ≃ₜ UpperHalfPlane where
-  toFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
-  invFun z := ⟨-conj (z:ℂ),by simpa using z.im_pos⟩
-  left_inv z := by apply UpperHalfPlane.ext; simp
-  right_inv z := by apply UpperHalfPlane.ext; simp
-  continuous_toFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
-    (Complex.continuous_conj.comp UpperHalfPlane.continuous_coe).neg
-  continuous_invFun := UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
-    (Complex.continuous_conj.comp UpperHalfPlane.continuous_coe).neg
-
-private theorem modularAxisReflection_involution (z : UpperHalfPlane) :
-    modularAxisReflection (modularAxisReflection z) = z := modularAxisReflection.left_inv z
-
 /-- The geodesic side reflections of the modular triangle. -/
 private def modularSideReflection : Fin 3 → UpperHalfPlane ≃ₜ UpperHalfPlane :=
-  ![modularAxisReflection.trans (Homeomorph.smul ModularGroup.T⁻¹),
-    modularAxisReflection.trans (Homeomorph.smul ModularGroup.S),modularAxisReflection]
+  ![upperAxisReflection.trans (Homeomorph.smul ModularGroup.T⁻¹),
+    upperAxisReflection.trans (Homeomorph.smul ModularGroup.S),upperAxisReflection]
 
 private theorem modularSideReflection_coe (z : UpperHalfPlane) :
     (modularSideReflection 0 z : ℂ) = -1-conj (z:ℂ) ∧
     (modularSideReflection 1 z : ℂ) = 1/conj (z:ℂ) ∧
     (modularSideReflection 2 z : ℂ) = -conj (z:ℂ) := by
   refine ⟨?_,?_,rfl⟩
-  · change (ModularGroup.T⁻¹ • modularAxisReflection z : UpperHalfPlane).coe = _
-    have he := ModularGroup.coe_T_zpow_smul_eq (modularAxisReflection z) (n := -1)
+  · change (ModularGroup.T⁻¹ • upperAxisReflection z : UpperHalfPlane).coe = _
+    have he := ModularGroup.coe_T_zpow_smul_eq (upperAxisReflection z) (n := -1)
     rw [zpow_neg_one] at he
     rw [he]
     change -conj (z:ℂ)+(-1:ℤ) = -1-conj (z:ℂ)
     push_cast
     ring
-  · rw [show modularSideReflection 1 z = ModularGroup.S • modularAxisReflection z from rfl,
+  · rw [show modularSideReflection 1 z = ModularGroup.S • upperAxisReflection z from rfl,
       UpperHalfPlane.modular_S_smul]
     change (-(-conj (z:ℂ)))⁻¹ = 1/conj (z:ℂ)
     simp
@@ -327,7 +313,7 @@ private theorem modularSideReflection_involution (i : Fin 3) (z : UpperHalfPlane
     change (modularSideReflection 1 (modularSideReflection 1 z) : ℂ) = (z:ℂ)
     rw [(modularSideReflection_coe _).2.1,(modularSideReflection_coe _).2.1]
     simp
-  · exact modularAxisReflection.left_inv z
+  · exact upperAxisReflection.left_inv z
 
 private theorem modularSideReflection_antiMobius (i : Fin 3) :
     ∃ a b c d : ℝ, a*d-b*c < 0 ∧ ∀ z : UpperHalfPlane,
@@ -562,14 +548,14 @@ private theorem modularTriangle_edges : frontier (modularTriangleChamber : Set U
 
 /-- Translation pairs the left vertical side with its reflection. -/
 private theorem modular_T_left (z : UpperHalfPlane) (hz : (z:ℂ).re = -(1/2:ℝ)) :
-    ModularGroup.T • z = modularAxisReflection z := by
+    ModularGroup.T • z = upperAxisReflection z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.modular_T_smul]
   change 1+(z:ℂ) = -conj (z:ℂ)
   apply Complex.ext <;> simp only [Complex.add_re,Complex.add_im,Complex.neg_re,Complex.neg_im,Complex.conj_re,Complex.conj_im,Complex.one_re,Complex.one_im,Complex.intCast_re,Complex.intCast_im] <;> push_cast <;> linarith
 
 private theorem modular_Tinv_right (z : UpperHalfPlane) (hz : (z:ℂ).re = (1/2:ℝ)) :
-    ModularGroup.T⁻¹ • z = modularAxisReflection z := by
+    ModularGroup.T⁻¹ • z = upperAxisReflection z := by
   apply UpperHalfPlane.ext
   have he := ModularGroup.coe_T_zpow_smul_eq z (n := -1)
   rw [zpow_neg_one] at he
@@ -579,34 +565,28 @@ private theorem modular_Tinv_right (z : UpperHalfPlane) (hz : (z:ℂ).re = (1/2:
 
 /-- Inversion pairs the unit semicircle with its reflection. -/
 private theorem modular_S_circle (z : UpperHalfPlane) (hz : ‖(z:ℂ)‖ = 1) :
-    ModularGroup.S • z = modularAxisReflection z := by
+    ModularGroup.S • z = upperAxisReflection z := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.modular_S_smul]
   change (-(z:ℂ))⁻¹ = -conj (z:ℂ)
   rw [inv_neg,neg_inj,inv_eq_one_div,div_eq_iff z.ne_zero,mul_comm,Complex.mul_conj,← Complex.sq_norm,hz]
   norm_num
 
-private theorem modularAxisReflection_re (z : UpperHalfPlane) :
-    (modularAxisReflection z : ℂ).re = -(z:ℂ).re := by simp [modularAxisReflection]
-
-private theorem modularAxisReflection_norm (z : UpperHalfPlane) :
-    ‖(modularAxisReflection z : ℂ)‖ = ‖(z:ℂ)‖ := by simp [modularAxisReflection]
-
 /-- The boundary identifications of the full modular fundamental domain. -/
 private theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z : UpperHalfPlane)
     (hz : z ∈ ModularGroup.fd) (hg : g • z ∈ ModularGroup.fd) :
-    g • z = z ∨ ((|(z:ℂ).re| = 1/2 ∨ ‖(z:ℂ)‖ = 1) ∧ g • z = modularAxisReflection z) := by
+    g • z = z ∨ ((|(z:ℂ).re| = 1/2 ∨ ‖(z:ℂ)‖ = 1) ∧ g • z = upperAxisReflection z) := by
   have hr : (UpperHalfPlane.ρ:ℂ).re = -(1/2:ℝ) := by norm_num [UpperHalfPlane.ρ]
-  have hρ : (1:ℝ) +ᵥ UpperHalfPlane.ρ = modularAxisReflection UpperHalfPlane.ρ := by
+  have hρ : (1:ℝ) +ᵥ UpperHalfPlane.ρ = upperAxisReflection UpperHalfPlane.ρ := by
     exact (UpperHalfPlane.modular_T_smul _).symm.trans (modular_T_left _ hr)
-  have hT : ModularGroup.T • UpperHalfPlane.ρ = modularAxisReflection UpperHalfPlane.ρ := modular_T_left _ hr
-  have hS : ModularGroup.S • UpperHalfPlane.ρ = modularAxisReflection UpperHalfPlane.ρ :=
+  have hT : ModularGroup.T • UpperHalfPlane.ρ = upperAxisReflection UpperHalfPlane.ρ := modular_T_left _ hr
+  have hS : ModularGroup.S • UpperHalfPlane.ρ = upperAxisReflection UpperHalfPlane.ρ :=
     modular_S_circle _ UpperHalfPlane.norm_ρ
-  have hTi : ModularGroup.T⁻¹ • modularAxisReflection UpperHalfPlane.ρ = UpperHalfPlane.ρ := by rw [← hT,inv_smul_smul]
-  have hSi : ModularGroup.S • modularAxisReflection UpperHalfPlane.ρ = UpperHalfPlane.ρ := by
-    rw [modular_S_circle _ (by rw [modularAxisReflection_norm,UpperHalfPlane.norm_ρ]),modularAxisReflection_involution]
+  have hTi : ModularGroup.T⁻¹ • upperAxisReflection UpperHalfPlane.ρ = UpperHalfPlane.ρ := by rw [← hT,inv_smul_smul]
+  have hSi : ModularGroup.S • upperAxisReflection UpperHalfPlane.ρ = UpperHalfPlane.ρ := by
+    rw [modular_S_circle _ (by rw [upperAxisReflection_norm,UpperHalfPlane.norm_ρ]),upperAxisReflection_involution]
   have hbd : |(UpperHalfPlane.ρ:ℂ).re| = 1/2 := by rw [hr]; norm_num
-  have hbdi : |(modularAxisReflection UpperHalfPlane.ρ:ℂ).re| = 1/2 := by rw [modularAxisReflection_re,abs_neg]; exact hbd
+  have hbdi : |(upperAxisReflection UpperHalfPlane.ρ:ℂ).re| = 1/2 := by rw [upperAxisReflection_re,abs_neg]; exact hbd
   rcases ModularGroup.cases_of_mem_fd_smul_mem_fd hz hg with h | h | h | h | h | h | h | h | h | h
   · rcases h with rfl | rfl <;> simp
   · rcases h with ⟨h,hr⟩
@@ -627,7 +607,7 @@ private theorem modular_fd_pair (g : Matrix.SpecialLinearGroup (Fin 2) ℤ) (z :
   · rcases h with ⟨h,rfl⟩
     right
     refine ⟨Or.inl (by rw [hρ]; exact hbdi),?_⟩
-    rcases h with rfl | rfl <;> simp only [hρ,ModularGroup.SL_neg_smul,mul_smul,hTi,hS,modularAxisReflection_involution]
+    rcases h with rfl | rfl <;> simp only [hρ,ModularGroup.SL_neg_smul,mul_smul,hTi,hS,upperAxisReflection_involution]
   · rcases h with ⟨h,rfl⟩
     rcases h with rfl | rfl <;> simp only [hρ,ModularGroup.SL_neg_smul,mul_smul,hTi,hS,true_or,eq_self]
   · rcases h with ⟨h,rfl⟩
@@ -680,17 +660,17 @@ private theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClo
     change |(z:ℂ).re| ≤ 1/2
     exact abs_le.mpr ⟨hz.1,by linarith [hz.2.1]⟩⟩
 
-private theorem modularAxisReflection_fd (z : UpperHalfPlane) (hz : z ∈ ModularGroup.fd) :
-    modularAxisReflection z ∈ ModularGroup.fd := by
+private theorem upperAxisReflection_fd (z : UpperHalfPlane) (hz : z ∈ ModularGroup.fd) :
+    upperAxisReflection z ∈ ModularGroup.fd := by
   refine ⟨Complex.one_le_normSq_iff.mpr ?_,?_⟩
-  · rw [modularAxisReflection_norm]
+  · rw [upperAxisReflection_norm]
     exact Complex.one_le_normSq_iff.mp hz.1
-  · change |(modularAxisReflection z:ℂ).re| ≤ 1/2
-    rw [modularAxisReflection_re,abs_neg]
+  · change |(upperAxisReflection z:ℂ).re| ≤ 1/2
+    rw [upperAxisReflection_re,abs_neg]
     exact hz.2
 
 private theorem modularSideReflection_one_S (z : UpperHalfPlane) :
-    modularSideReflection 1 (ModularGroup.S • z) = modularAxisReflection z := by
+    modularSideReflection 1 (ModularGroup.S • z) = upperAxisReflection z := by
   rw [← modularMatrixProjection_smul,modularMatrixProjection_S,(modularTriangle_products z).2]
   exact modularSideReflection_involution 1 _
 
@@ -706,9 +686,9 @@ private theorem modularTriangle_cover (z : UpperHalfPlane) :
     exact ⟨(abs_le.mp hm.2).1,hr,Complex.one_le_normSq_iff.mp hm.1⟩
   · refine ⟨modularMatrixProjection (ModularGroup.S*m),Or.inr ?_⟩
     rw [modularMatrixProjection_smul,mul_smul,modularSideReflection_one_S]
-    change -(1/2:ℝ) ≤ (modularAxisReflection (m•z):ℂ).re ∧
-      (modularAxisReflection (m•z):ℂ).re ≤ 0 ∧ 1 ≤ ‖(modularAxisReflection (m•z):ℂ)‖
-    rw [modularAxisReflection_re,modularAxisReflection_norm]
+    change -(1/2:ℝ) ≤ (upperAxisReflection (m•z):ℂ).re ∧
+      (upperAxisReflection (m•z):ℂ).re ≤ 0 ∧ 1 ≤ ‖(upperAxisReflection (m•z):ℂ)‖
+    rw [upperAxisReflection_re,upperAxisReflection_norm]
     have hh : |(m • z : UpperHalfPlane).coe.re| ≤ 1/2 := hm.2
     exact ⟨by linarith [(abs_le.mp hh).2],by linarith,Complex.one_le_normSq_iff.mp hm.1⟩
 
@@ -727,7 +707,7 @@ private theorem modularTriangle_same (z w : UpperHalfPlane)
   · have hzw := hg.symm.trans h
     have hr : (w:ℂ).re = 0 := by
       have hh := hz.2.1
-      rw [hzw,modularAxisReflection_re] at hh
+      rw [hzw,upperAxisReflection_re] at hh
       linarith [hw.2.1]
     exact hzw.trans ((modularSideReflection_fixed w).2.2.mpr hr)
 
@@ -761,10 +741,10 @@ private theorem modularTriangle_across (z w : UpperHalfPlane)
   constructor
   · intro he
     have haxis : triangleOrbit ModularLowerGroup (modularSideReflection 1 w) =
-        triangleOrbit ModularLowerGroup (modularAxisReflection w) := by
+        triangleOrbit ModularLowerGroup (upperAxisReflection w) := by
       apply Quotient.sound
       refine ⟨modularSecondElement,?_⟩
-      change modularSecondElement • modularAxisReflection w = modularSideReflection 1 w
+      change modularSecondElement • upperAxisReflection w = modularSideReflection 1 w
       rw [← modularMatrixProjection_S,modularMatrixProjection_smul]
       rfl
     obtain ⟨g,hg⟩ := Quotient.exact (he.trans haxis)
@@ -773,26 +753,26 @@ private theorem modularTriangle_across (z w : UpperHalfPlane)
     rw [modularMatrixProjection_smul] at hg
     have hz' := modularTriangleChamber_closure ▸ hz
     have hw' := modularTriangleChamber_closure ▸ hw
-    rcases modular_fd_pair m (modularAxisReflection w)
-      (modularAxisReflection_fd w (modularClosedHalf_fd w hw'))
+    rcases modular_fd_pair m (upperAxisReflection w)
+      (upperAxisReflection_fd w (modularClosedHalf_fd w hw'))
       (hg.symm ▸ modularClosedHalf_fd z hz') with h | ⟨hb,h⟩
     · have hzw := hg.symm.trans h
       have hr : (w:ℂ).re = 0 := by
         have hh := hz'.2.1
-        rw [hzw,modularAxisReflection_re] at hh
+        rw [hzw,upperAxisReflection_re] at hh
         linarith [hw'.2.1]
       have hew := hzw.trans ((modularSideReflection_fixed w).2.2.mpr hr)
       refine ⟨hew,?_⟩
       rw [hew,modularTriangle_edges]
       exact ⟨hw,2,(modularSideReflection_fixed w).2.2.mpr hr⟩
-    · have hew : z=w := hg.symm.trans (h.trans (modularAxisReflection_involution w))
+    · have hew : z=w := hg.symm.trans (h.trans (upperAxisReflection_involution w))
       refine ⟨hew,?_⟩
       rw [hew,modularTriangle_edges]
       refine ⟨hw,?_⟩
       rcases hb with hr | hn
-      · rw [modularAxisReflection_re,abs_neg,abs_of_nonpos hw'.2.1] at hr
+      · rw [upperAxisReflection_re,abs_neg,abs_of_nonpos hw'.2.1] at hr
         exact ⟨0,(modularSideReflection_fixed w).1.mpr (by linarith)⟩
-      · rw [modularAxisReflection_norm] at hn
+      · rw [upperAxisReflection_norm] at hn
         exact ⟨1,(modularSideReflection_fixed w).2.1.mpr hn⟩
   · rintro ⟨rfl,hz⟩
     exact modularTriangle_boundary_orbit _ hz
