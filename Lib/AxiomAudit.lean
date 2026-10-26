@@ -14358,3 +14358,36 @@ is an evidence command rather than library content.
 
 #check @ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
 #print axioms ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
+
+/-! ## Germs of locally admissible functions -/
+
+#check @GermSpace
+#print axioms GermSpace
+#check @GermSpace.Total
+#print axioms GermSpace.Total
+#check @GermSpace.projection
+#print axioms GermSpace.projection
+#check @GermSpace.evaluation
+#print axioms GermSpace.evaluation
+#check @GermSpace.topology
+#print axioms GermSpace.topology
+#check @GermSpace.basic
+#print axioms GermSpace.basic
+#check @GermSpace.sectionOf
+#print axioms GermSpace.sectionOf
+#check @GermSpace.evaluation_germ
+#print axioms GermSpace.evaluation_germ
+#check @GermSpace.basic_isOpen
+#print axioms GermSpace.basic_isOpen
+#check @GermSpace.sectionOf_continuous
+#print axioms GermSpace.sectionOf_continuous
+#check @GermSpace.projection_continuous
+#print axioms GermSpace.projection_continuous
+#check @GermSpace.projection_injOn_basic
+#print axioms GermSpace.projection_injOn_basic
+#check @GermSpace.projection_isOpenMap
+#print axioms GermSpace.projection_isOpenMap
+#check @GermSpace.projection_isLocalHomeomorph
+#print axioms GermSpace.projection_isLocalHomeomorph
+#check @GermSpace.evenlyCovered_of_branches
+#print axioms GermSpace.evenlyCovered_of_branches

@@ -6291,7 +6291,7 @@ return is superseded by the restricted frozen contract. Scratch is
 
 ## C3-N50 — Compactification from a half-strip, 2026-10-26
 
-Commit: this boundary commit, titled `Compactify a chamber from its closed half-strip chart`.
+Commit: `fcd70815`, `Compactify a chamber from its closed half-strip chart`.
 Output: `ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip` in the recorded
 `TriangleGeometry.lean` namespace and legacy visibility. The complete written signature
 is copied from N50 and checked by an independent importing `example` with the exact type.
@@ -6333,3 +6333,23 @@ ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_interior : Eq
     (interior.{0} ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle))
   (Metric.ball.{0} 0 1)
 ```
+
+## C3-N51 — Étale space of local germs, 2026-10-26
+
+Commit: this boundary commit, `Construct the etale space of locally admissible germs`.
+All 15 outputs in N51 are implemented in `Lib/Topology/GermSpace.lean`, root
+`GermSpace` and namespace `GermSpace`, with the exact frozen representation bodies.
+The two-predicate proof already landed in BranchedCover is specialized to the single
+restriction-stable predicate. The equal-germ-locus and section-identity details are private.
+The old generic block stays available until both N08 and N09 are rewired, then moves
+verbatim to `Unused/` with its surviving archive consumers.
+
+Focused check: `build Lib.Topology.GermSpace` →
+`Build completed successfully (1145 jobs).`
+Separate importing consumer `env lean .../scratch/N51Consumer.lean`: exit 0.
+The consumer reproduces the frozen declaration block, proves each recorded theorem by
+its production constant, and checks all seven definition/instance representations by
+function equality (`rfl`). Every definition's binders were also compared textually.
+All 15 `#print axioms` lines are subsets of `[propext, Classical.choice, Quot.sound]`.
+Registered by append-only additions to `Lib.lean` and `Lib/AxiomAudit.lean`.
+No return; no new registered hypothesis.

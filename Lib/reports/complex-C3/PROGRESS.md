@@ -58,17 +58,19 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
 
 - C3-N43: `482b02d2`. Twenty-two outputs, exact amended frozen types. Focused build: `Build completed successfully (8774 jobs).` All public outputs and 19 named functions have permitted axiom sets. Exact real gauge and continuous/smooth sections; historical scope return resolved.
 
-- C3-N50: this boundary commit, `Compactify a chamber from its closed half-strip chart`. One exact public output; focused build 8719 jobs; separate signature/axiom probe exit 0.
+- C3-N50: `fcd70815`, `Compactify a chamber from its closed half-strip chart`. One exact public output; focused build 8719 jobs; separate signature/axiom probe exit 0.
+
+- C3-N51: this boundary commit, `Construct the etale space of locally admissible germs`. Fifteen exact outputs; focused build 1145 jobs; importing signature/representation/axiom probe exit 0.
 
 ## In progress
 
 Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD match.
-28 boundaries complete. N50 is proved with its exact closure-chart contract.
-N51 and N08/N09/N14/N16/N17 reconciliation follow.
+29 boundaries complete. N50 and N51 have their exact frozen interfaces.
+N08/N09/N14/N16/N17 reconciliation follows.
 
 ## Next
 
-Implement N51; reconcile N08, N09, N14, N16, N17; continue in frozen order:
+Reconcile N08, N09, N14, N16, N17; continue in frozen order:
 N11, N18, N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
