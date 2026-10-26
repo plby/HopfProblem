@@ -761,9 +761,8 @@ theorem quotientMarkedExtension_formulas (E : MarkedExtension G K L I) (S : AddS
     (∀ g k, (quotientMarkedExtension E S hS).R g (QuotientAddGroup.mk k) = QuotientAddGroup.mk (E.R g k)) :=
   ⟨rfl, fun _ => rfl, fun _ _ => rfl, fun _ _ => rfl⟩
 
-/-- The translations by the kernel of an invariant character. -/
-def characterKernelTranslations [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
-    (hinv : ∀ i k, gamma (D.linear i k) = gamma k) : Subgroup (Deck D) where
+/-- The translations by the kernel of a character. -/
+def characterKernelTranslations [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ) : Subgroup (Deck D) where
   carrier := {x | ∃ k : K, gamma k = 0 ∧ x = translation D (Multiplicative.ofAdd k)}
   one_mem' := ⟨0, map_zero gamma, by rw [ofAdd_zero, map_one]⟩
   mul_mem' := by
@@ -773,25 +772,23 @@ def characterKernelTranslations [Module.Free ℤ K] [Module.Finite ℤ K] (D : F
     rintro _ ⟨a, ha, rfl⟩
     exact ⟨-a, by rw [map_neg, ha, neg_zero], by rw [ofAdd_neg, map_inv]⟩
 
-theorem characterKernelTranslations_mem [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
-    (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (x : Deck D) :
-    x ∈ characterKernelTranslations D gamma hinv ↔
+theorem characterKernelTranslations_mem [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ) (x : Deck D) :
+    x ∈ characterKernelTranslations D gamma ↔
       ∃ k : K, gamma k = 0 ∧ x = translation D (Multiplicative.ofAdd k) := Iff.rfl
 
 /-- The translations by the kernel of an invariant character form a normal subgroup. -/
-instance characterKernelTranslations_normal [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
+theorem characterKernelTranslations_normal [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K) (gamma : K →+ ℤ)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
-    (characterKernelTranslations D gamma hinv).Normal where
+    (characterKernelTranslations D gamma).Normal where
   conj_mem := by
     rintro _ ⟨k, hk, rfl⟩ g
     exact ⟨latticeAction D g.base k, by rw [gamma_latticeAction D gamma hinv, hk],
       deck_conjugation D g k⟩
 
 theorem mk_translation_eq [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
-    (gamma : K →+ ℤ) (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (k k' : K)
-    (h : gamma k = gamma k') :
+    (gamma : K →+ ℤ) (k k' : K) (h : gamma k = gamma k') :
     (QuotientGroup.mk (translation D (Multiplicative.ofAdd k)) :
-      Deck D ⧸ characterKernelTranslations D gamma hinv) =
+      Deck D ⧸ characterKernelTranslations D gamma) =
       QuotientGroup.mk (translation D (Multiplicative.ofAdd k')) := by
   rw [QuotientGroup.eq]
   refine ⟨-k + k', by rw [map_add, map_neg, h, neg_add_cancel], ?_⟩
@@ -808,44 +805,46 @@ invariant character, as an extension of the free product by `ℤ`. -/
 def centralDeckExtension [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
-    GroupExtension (Multiplicative ℤ) (Deck D ⧸ characterKernelTranslations D gamma hinv)
-      (CyclicFreeProduct D.order) where
-  inl := (QuotientGroup.mk' _).comp ((translation D).comp
-    (AddMonoidHom.toMultiplicative (zmultiplesHom K (characterOne gamma hgamma))))
-  rightHom := QuotientGroup.lift _ (deckProjection D) (by
-    rintro _ ⟨k, -, rfl⟩
-    rfl)
-  inl_injective := by
-    rw [injective_iff_map_eq_one]
-    intro n hn
-    change (QuotientGroup.mk (translation D (Multiplicative.ofAdd
-      (Multiplicative.toAdd n • characterOne gamma hgamma))) :
-        Deck D ⧸ characterKernelTranslations D gamma hinv) = 1 at hn
-    rw [QuotientGroup.eq_one_iff] at hn
-    obtain ⟨k, hk, he⟩ := hn
-    have := Multiplicative.ofAdd.injective ((deckExtension D).inl_injective he)
-    have h2 := congrArg gamma this
-    rw [map_zsmul, characterOne_spec, hk, smul_eq_mul, mul_one] at h2
-    exact Multiplicative.toAdd.injective h2
-  range_inl_eq_ker_rightHom := by
-    ext q
-    induction q using QuotientGroup.induction_on with
-    | H x =>
-      constructor
-      · rintro ⟨n, hn⟩
-        rw [← hn]
-        rfl
-      · intro hx
-        obtain ⟨k, rfl⟩ := deck_translation_of_base D x hx
-        refine ⟨Multiplicative.ofAdd (gamma k), ?_⟩
-        change (QuotientGroup.mk (translation D (Multiplicative.ofAdd
-          (gamma k • characterOne gamma hgamma))) :
-            Deck D ⧸ characterKernelTranslations D gamma hinv) = _
-        apply mk_translation_eq
-        rw [map_zsmul, characterOne_spec, smul_eq_mul, mul_one]
-  rightHom_surjective g := by
-    obtain ⟨x, hx⟩ := (deckExtension D).rightHom_surjective g
-    exact ⟨QuotientGroup.mk x, hx⟩
+    letI := characterKernelTranslations_normal D gamma hinv
+    GroupExtension (Multiplicative ℤ) (Deck D ⧸ characterKernelTranslations D gamma)
+      (CyclicFreeProduct D.order) :=
+  letI := characterKernelTranslations_normal D gamma hinv
+  { inl := (QuotientGroup.mk' _).comp ((translation D).comp
+      (AddMonoidHom.toMultiplicative (zmultiplesHom K (characterOne gamma hgamma))))
+    rightHom := QuotientGroup.lift _ (deckProjection D) (by
+      rintro _ ⟨k, -, rfl⟩
+      rfl)
+    inl_injective := by
+      rw [injective_iff_map_eq_one]
+      intro n hn
+      change (QuotientGroup.mk (translation D (Multiplicative.ofAdd
+        (Multiplicative.toAdd n • characterOne gamma hgamma))) :
+          Deck D ⧸ characterKernelTranslations D gamma) = 1 at hn
+      rw [QuotientGroup.eq_one_iff] at hn
+      obtain ⟨k, hk, he⟩ := hn
+      have := Multiplicative.ofAdd.injective ((deckExtension D).inl_injective he)
+      have h2 := congrArg gamma this
+      rw [map_zsmul, characterOne_spec, hk, smul_eq_mul, mul_one] at h2
+      exact Multiplicative.toAdd.injective h2
+    range_inl_eq_ker_rightHom := by
+      ext q
+      induction q using QuotientGroup.induction_on with
+      | H x =>
+        constructor
+        · rintro ⟨n, hn⟩
+          rw [← hn]
+          rfl
+        · intro hx
+          obtain ⟨k, rfl⟩ := deck_translation_of_base D x hx
+          refine ⟨Multiplicative.ofAdd (gamma k), ?_⟩
+          change (QuotientGroup.mk (translation D (Multiplicative.ofAdd
+            (gamma k • characterOne gamma hgamma))) :
+              Deck D ⧸ characterKernelTranslations D gamma) = _
+          apply mk_translation_eq
+          rw [map_zsmul, characterOne_spec, smul_eq_mul, mul_one]
+    rightHom_surjective g := by
+      obtain ⟨x, hx⟩ := (deckExtension D).rightHom_surjective g
+      exact ⟨QuotientGroup.mk x, hx⟩ }
 
 /-- The relations `[c, r_i] = 1` and `r_i^{m_i} = c^{ℓ_i}`. -/
 def centralRelators (m : Fin 2 → ℕ) (ell : Fin 2 → ℤ) : Set (FreeGroup (Option (Fin 2))) :=
@@ -856,13 +855,15 @@ def centralRelators (m : Fin 2 → ℕ) (ell : Fin 2 → ℤ) : Set (FreeGroup (
 theorem centralDeck_central [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
+    letI := characterKernelTranslations_normal D gamma hinv
     (centralDeckExtension D gamma hgamma hinv).inl.range ≤ Subgroup.center _ := by
+  have := characterKernelTranslations_normal D gamma hinv
   rintro _ ⟨n, rfl⟩
   rw [Subgroup.mem_center_iff]
   intro q
   induction q using QuotientGroup.induction_on with
   | H x =>
-    change (QuotientGroup.mk x : Deck D ⧸ characterKernelTranslations D gamma hinv) *
+    change (QuotientGroup.mk x : Deck D ⧸ characterKernelTranslations D gamma) *
       QuotientGroup.mk (translation D (Multiplicative.ofAdd
         (Multiplicative.toAdd n • characterOne gamma hgamma))) =
       QuotientGroup.mk (translation D (Multiplicative.ofAdd
@@ -877,28 +878,31 @@ theorem centralDeck_central [Module.Free ℤ K] [Module.Finite ℤ K] (D : Finit
 theorem centralCharge_mk [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (k : K) :
+    letI := characterKernelTranslations_normal D gamma hinv
     (centralDeckExtension D gamma hgamma hinv).inl (Multiplicative.ofAdd (gamma k)) =
       QuotientGroup.mk (translation D (Multiplicative.ofAdd k)) := by
+  have := characterKernelTranslations_normal D gamma hinv
   change (QuotientGroup.mk (translation D (Multiplicative.ofAdd
     (gamma k • characterOne gamma hgamma))) :
-      Deck D ⧸ characterKernelTranslations D gamma hinv) = _
+      Deck D ⧸ characterKernelTranslations D gamma) = _
   apply mk_translation_eq
   rw [map_zsmul, characterOne_spec, smul_eq_mul, mul_one]
 
 /-- The images of the generators `c` and `r_i` in the central quotient. -/
 def centralGenerators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
-    (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
-    (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
-    Option (Fin 2) → Deck D ⧸ characterKernelTranslations D gamma hinv :=
+    (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma) :
+    Option (Fin 2) → Deck D ⧸ characterKernelTranslations D gamma :=
   fun o => o.elim (QuotientGroup.mk (translation D (Multiplicative.ofAdd
     (characterOne gamma hgamma)))) (fun i => QuotientGroup.mk (finiteLift D i))
 
 theorem centralGenerators_relators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
+    letI := characterKernelTranslations_normal D gamma hinv
     ∀ r ∈ centralRelators D.order (fun i => gamma (D.vector i)),
-      FreeGroup.lift (centralGenerators D gamma hgamma hinv) r = 1 := by
-  have hc : centralGenerators D gamma hgamma hinv none =
+      FreeGroup.lift (centralGenerators D gamma hgamma) r = 1 := by
+  have := characterKernelTranslations_normal D gamma hinv
+  have hc : centralGenerators D gamma hgamma none =
       (centralDeckExtension D gamma hgamma hinv).inl (Multiplicative.ofAdd 1) := by
     rw [← characterOne_spec gamma hgamma, centralCharge_mk]
     rfl
@@ -915,12 +919,14 @@ theorem centralGenerators_relators [Module.Free ℤ K] [Module.Finite ℤ K] (D 
 def centralPresentation [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) :
+    letI := characterKernelTranslations_normal D gamma hinv
     PresentedGroup (centralRelators D.order (fun i => gamma (D.vector i))) ≃*
-      (Deck D ⧸ characterKernelTranslations D gamma hinv) :=
+      (Deck D ⧸ characterKernelTranslations D gamma) :=
+  letI := characterKernelTranslations_normal D gamma hinv
   MulEquiv.ofBijective (PresentedGroup.toGroup (centralGenerators_relators D gamma hgamma hinv)) (by
     set φ := PresentedGroup.toGroup (centralGenerators_relators D gamma hgamma hinv)
     set P := PresentedGroup (centralRelators D.order (fun i => gamma (D.vector i)))
-    have hφ : ∀ o, φ (PresentedGroup.of o) = centralGenerators D gamma hgamma hinv o :=
+    have hφ : ∀ o, φ (PresentedGroup.of o) = centralGenerators D gamma hgamma o :=
       fun o => PresentedGroup.toGroup.of _
     have hrel : ∀ r ∈ centralRelators D.order (fun i => gamma (D.vector i)),
         PresentedGroup.mk _ r = (1 : P) := fun r hr => PresentedGroup.one_of_mem hr
@@ -1006,6 +1012,7 @@ def centralPresentation [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAff
 theorem centralPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ K] (D : FiniteAffineData K)
     (gamma : K →+ ℤ) (hgamma : Function.Surjective gamma)
     (hinv : ∀ i k, gamma (D.linear i k) = gamma k) (s : K) (hs : gamma s = 1) :
+    letI := characterKernelTranslations_normal D gamma hinv
     centralPresentation D gamma hgamma hinv (PresentedGroup.of none) =
       QuotientGroup.mk (translation D (Multiplicative.ofAdd s)) ∧
     (∀ i, centralPresentation D gamma hgamma hinv (PresentedGroup.of (some i)) =
@@ -1013,6 +1020,7 @@ theorem centralPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ K]
     (∀ k, (centralDeckExtension D gamma hgamma hinv).inl (Multiplicative.ofAdd (gamma k)) =
       QuotientGroup.mk (translation D (Multiplicative.ofAdd k))) ∧
     (∀ x, (centralDeckExtension D gamma hgamma hinv).rightHom (QuotientGroup.mk x) = x.base) := by
+  have := characterKernelTranslations_normal D gamma hinv
   refine ⟨?_, fun i => ?_, centralCharge_mk D gamma hgamma hinv, fun x => rfl⟩
   · rw [centralPresentation, MulEquiv.ofBijective_apply]
     refine (PresentedGroup.toGroup.of (centralGenerators_relators D gamma hgamma hinv)).trans ?_
