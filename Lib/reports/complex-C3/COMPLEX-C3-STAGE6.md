@@ -6596,3 +6596,49 @@ RiemannSphere.infinityParametrization : ℂ → RiemannSphere
         (Function.comp.{1, u_1 + 1, u_4 + 1} f (TwoAffineCharts.affineMap.{u_1} A b))) →
     ContMDiff.{0, 0, 0, u_1, u_2, u_3, u_4} (modelWithCornersSelf.{0, 0} ℂ ℂ) I Top.top.{0} f
 ```
+
+
+### C3-N11 — Holomorphic affine line torsors on the Riemann sphere
+
+Commit: this boundary commit, `Holomorphic affine line torsors on the Riemann sphere`.
+Model: GPT-6 (Codex), effort xhigh.
+
+Implemented all 48 retained frozen outputs in `Lib/Analysis/Complex/Cousin.lean`.
+The existing scalar suppliers are unchanged. The only header addition is the recorded
+`Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` import. The module was already
+registered in `Lib.lean`; all 48 output probes are appended to `Lib/AxiomAudit.lean`.
+The two retired general open-curve exports remain absent.
+
+The line, section, affine torsor, and frame-isomorphism records have exactly their
+frozen fields. `sphereLine k` has the literal recorded domains and `z ^ k` transition.
+Polynomial reflection constructs the infinity-frame coefficient of a polynomial section.
+Local frame transport and density of the finite chart prove the section identities.
+Liouville gives scalar uniqueness and the degree-minus-one case. Repeated divided
+differences lower the degree bound to the constant Liouville case, proving full
+polynomial freedom without a further analytic assumption. The existence proof pulls
+an arbitrary cover to the finite plane, converts the shifts by the supplied frame
+isomorphism, invokes the landed negative-one Cousin theorem, and extends the infinity
+coefficient by the holomorphic factor `ξ ^ (k + 1)` for `-1 ≤ k`.
+
+Signature checks: all 21 explicit public declaration headers were compared textually
+with the frozen record after whitespace normalization. Every definition has its
+recorded binders explicitly. The independent importing consumer checks all 48 public
+names, 16 literal signature assignments, and six `rfl` representation equations.
+Supplier signatures are certified in the preceding “Actual supplier signatures” section.
+
+Checks (guarded wrapper, safe-directory environment, cores 16–19):
+
+```text
+lake.sh build Lib.Analysis.Complex.Cousin
+Build completed successfully (8733 jobs).
+lake.sh env lean scratch/N11Consumer.lean
+exit 0
+48 public axiom sets permitted: [propext, Classical.choice, Quot.sound]
+21 explicit public headers match the frozen record
+16 literal signature consumers and 6 representation equalities passed
+No forbidden proof terms or FREE project constants in the appended declarations
+git diff --check: exit 0
+```
+
+No return, no new registered hypothesis. The historical N11 scope return is resolved
+by the restricted frozen amendment. Next boundary: C3-N18.
