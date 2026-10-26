@@ -100,7 +100,7 @@ Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C
 (MERGEABLE WITH FIXES). Base of the fixes: `d92ce679`. Recorded public outputs stay byte-identical.
 
 1. F12 — 13 dead declarations to `Unused/`: done (four Unused modules)
-2. F6 + F13-import (+ F18 record only) — unused imports: pending
+2. F6 + F13-import (+ F18 record only) — unused imports: done (RealGauge narrowed to PeriodChart + LinearCovariance + AffineGauge; MeromorphicRoot without SquareRoot)
 3. F2, F3 — duplicates in TriangleGeometry: pending
 4. F1 — wall avoidance by the frontier argument: pending
 5. F9, F16-naming, F22, F25, F27-typo, F5 — small lemmas, names, docstrings: pending
