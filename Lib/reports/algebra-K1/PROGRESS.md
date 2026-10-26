@@ -62,10 +62,11 @@ Baseline `pp.all` dump of the K1 modules at `dda1dd64`: scratch `algebra-K1-amen
 
 ### Done
 - B01 (N04 `reconstruct_lattice` without `P`) — `ea288121`.
-- B02 (N08 `fixed_ends_iso_iff` without `hR`; `hR` derived from `action_comm`; consumer `undecorated_classification`).
+- B02 (N08 `fixed_ends_iso_iff` without `hR`; `hR` derived from `action_comm`; consumer `undecorated_classification`) — `09528674`.
+- B03 (N12 `signed_character_unique` without `hchi`, `primitive_invariant_characters` without `hinv`).
 
 ### Next
-- B03 (N12), B04 (N13–N14), B05 (N16, N20), B06 (N21, N22, N24), B07 (N29),
+- B04 (N13–N14), B05 (N16, N20), B06 (N21, N22, N24), B07 (N29),
   B08 (N30–N34), B09 (N35–N40), B13 (N46), B14 (N47); then the comprehensive gate and receipt.
 
 ### Blocked

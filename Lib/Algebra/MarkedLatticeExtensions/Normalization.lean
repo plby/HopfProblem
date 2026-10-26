@@ -310,7 +310,7 @@ theorem unit_mark_rigidity (P : Presentation G K I) (j : I)
   · simpa using h
 
 theorem signed_character_unique (A : G →* Aut L) (chi : L →+ ℤ)
-    (hchi : Function.Surjective chi) (hinv : ∀ g x, chi (A g x) = chi x)
+    (hinv : ∀ g x, chi (A g x) = chi x)
     (hcyclic : ∀ psi : L →+ ℤ, (∀ g x, psi (A g x) = psi x) → ∃ n : ℤ, psi = n • chi)
     (v : L) (hv : chi v = 1 ∨ chi v = -1) :
     ∃! gamma : L →+ ℤ, Function.Surjective gamma ∧
@@ -320,8 +320,9 @@ theorem signed_character_unique (A : G →* Aut L) (chi : L →+ ℤ)
     simp [hinv]
   refine ⟨chi v • chi, ⟨?_, hinv', by simp [hvv]⟩, ?_⟩
   · intro y
-    obtain ⟨x, hx⟩ := hchi (chi v * y)
-    exact ⟨x, by simp [hx, ← mul_assoc, hvv]⟩
+    refine ⟨y • v, ?_⟩
+    simp only [AddMonoidHom.smul_apply, map_zsmul, smul_eq_mul]
+    rw [mul_left_comm, mul_comm y, ← mul_assoc, hvv, one_mul]
   · rintro gamma ⟨-, hg, hgv⟩
     obtain ⟨n, rfl⟩ := hcyclic gamma hg
     have hn : n * chi v = 1 := by simpa using hgv
@@ -344,7 +345,7 @@ theorem character_counterexamples :
     omega
 
 theorem primitive_invariant_characters (A : G →* Aut L) (chi : L →+ ℤ)
-    (hchi : Function.Surjective chi) (hinv : ∀ g x, chi (A g x) = chi x)
+    (hchi : Function.Surjective chi)
     (hcyclic : ∀ psi : L →+ ℤ, (∀ g x, psi (A g x) = psi x) → ∃ n : ℤ, psi = n • chi)
     (psi : L →+ ℤ) (hpsi : ∀ g x, psi (A g x) = psi x) :
     Function.Surjective psi ↔ psi = chi ∨ psi = -chi := by
