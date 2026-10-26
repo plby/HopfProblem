@@ -6405,7 +6405,7 @@ No return and no registered hypothesis.
 
 ## C3-N14 — Native triangle from the closure chart, 2026-10-26
 
-Commit: this boundary commit, `Compactify the native triangle through its strip chart`.
+Commit: `886adfc5`, `Compactify the native triangle through its strip chart`.
 All 20 public outputs and their section context are unchanged. A private existence lemma
 applies N50 to `stripAngle` restricted to the chamber closure; its chosen homeomorphism
 and interior equivalence fill the original two fields of `nativeTriangle`. The inverse
@@ -6443,3 +6443,31 @@ Center.Native.Complex.nativeTriangleChamber_stripAngle : ∀ (z : UpperHalfPlane
     0 < (Center.Native.stripAngle z).re ∧
       (Center.Native.stripAngle z).re < Real.pi ∧ 0 < (Center.Native.stripAngle z).im
 ```
+
+## C3-N16 — Modular triangle through the common compactification, 2026-10-26
+
+Commit: this boundary commit, `Compactify the modular triangle through a rescaled strip`.
+All 24 retained public declaration headers and recorded representations are unchanged.
+A private real-coordinate rescaling homeomorphism carries the width-one modular strip
+to width π, leaving the imaginary coordinate fixed. N50's chosen homeomorphism and
+interior equivalence fill the two original triangle fields.
+
+The obsolete private `modularHalfStrip` adapter and the exact private context its proof
+requires are archived in `Unused/Geometry/Complex/Uniformization/ModularHalfStrip.lean`.
+The shared stronger global-map structure and its entire compactification proof move
+verbatim to `Unused/Analysis/Complex/StripCompactification.lean`. The ten independent
+Euclidean-triangle declarations remain verbatim in the live StripCompactification module
+and continue supplying N50. The old three-output audit entries move to the archive.
+The native adapter archive imports that same preserved stronger construction. The older
+34-name modular packing list was already absent at the supplied merged HEAD.
+
+Focused check: `build Lib.Geometry.Complex.Uniformization.ModularTriangle` →
+`Build completed successfully (8734 jobs).`
+Archive check: `build Unused.Analysis.Complex.StripCompactification
+Unused.Geometry.Complex.Uniformization.ModularHalfStrip Unused.Center.Native.Complex.Geometry`
+→ `Build completed successfully (9067 jobs).`
+Independent consumer `env lean .../scratch/N16Consumer.lean`: exit 0; all 24 names
+visible, all public axiom sets within `[propext, Classical.choice, Quot.sound]`.
+The archive axiom probes have the same permitted set. Textual header/representation and
+verbatim block comparisons pass. No production import reaches `Unused/`.
+No return and no new registered hypothesis.

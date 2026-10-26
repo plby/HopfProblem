@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Surface.BranchedCover
-import Lib.Analysis.Complex.StripCompactification
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -641,17 +640,62 @@ private theorem modularStrip_surjective (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : 
   rw [he]
   exact ⟨h₀,h₁,h₂⟩
 
-/-- The straightening of the closed modular half-domain onto the closed half-strip of width one. -/
-private def modularHalfStrip : HalfStripStraightening (modularTriangleChamber : Set UpperHalfPlane) where
-  closed := modularClosedHalf
-  map := modularStrip
-  width := 1
-  width_pos := one_pos
-  embedding := modularStrip_embedding
-  closed_iff := modularClosedHalf_strip
-  open_iff := modularTriangleChamber_strip
-  surjective := modularStrip_surjective
-  closure_eq := modularTriangleChamber_closure
+/-- Rescaling the real coordinate of the width-one strip to width `π`. -/
+private def modularStripRescale : ℂ ≃ₜ ℂ where
+  toFun z := ((Real.pi*z.re : ℝ) : ℂ) + (z.im : ℂ)*Complex.I
+  invFun z := ((z.re/Real.pi : ℝ) : ℂ) + (z.im : ℂ)*Complex.I
+  left_inv z := by
+    apply Complex.ext <;> simp [Real.pi_pos.ne']
+  right_inv z := by
+    apply Complex.ext <;> simp <;> field_simp [Real.pi_pos.ne']
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+private theorem modularCompactTriangle_exists :
+    ∃ e : closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ''
+        (modularTriangleChamber : Set UpperHalfPlane)) ≃ₜ Metric.closedBall (0 : ℂ) 1,
+      ∀ x, ‖(e x).val‖ < 1 ↔ ∃ z ∈ modularTriangleChamber,
+        (z : OnePoint UpperHalfPlane) = x.val := by
+  have hre (w : ℂ) : (modularStripRescale w).re = Real.pi*w.re := by simp [modularStripRescale]
+  have him (w : ℂ) : (modularStripRescale w).im = w.im := by simp [modularStripRescale]
+  have hsre (w : ℂ) : (modularStripRescale.symm w).re = w.re/Real.pi := by simp [modularStripRescale]
+  have hsim (w : ℂ) : (modularStripRescale.symm w).im = w.im := by simp [modularStripRescale]
+  apply ReflectedTriangle.compactTriangleOfHalfStrip modularTriangleChamber
+    (fun z => modularStripRescale (modularStrip z.val))
+    (modularStripRescale.isEmbedding.comp
+      (modularStrip_embedding.comp Topology.IsEmbedding.subtypeVal))
+  · ext ξ
+    constructor
+    · rintro ⟨z,rfl⟩
+      have hz := (modularClosedHalf_strip z.val).mp
+        (modularTriangleChamber_closure ▸ z.property)
+      change 0 ≤ (modularStripRescale (modularStrip z.val)).re ∧
+        (modularStripRescale (modularStrip z.val)).re ≤ Real.pi ∧
+        0 ≤ (modularStripRescale (modularStrip z.val)).im
+      rw [hre,him]
+      exact ⟨mul_nonneg Real.pi_pos.le hz.1,
+        by simpa using mul_le_mul_of_nonneg_left hz.2.1 Real.pi_pos.le, hz.2.2⟩
+    · rintro ⟨h₀,h₁,h₂⟩
+      have hu : 0 ≤ (modularStripRescale.symm ξ).re ∧
+          (modularStripRescale.symm ξ).re ≤ 1 ∧ 0 ≤ (modularStripRescale.symm ξ).im := by
+        rw [hsre,hsim]
+        exact ⟨div_nonneg h₀ Real.pi_pos.le,(div_le_one Real.pi_pos).mpr h₁,h₂⟩
+      obtain ⟨z,hz,he⟩ := modularStrip_surjective (modularStripRescale.symm ξ) hu.1 hu.2.1 hu.2.2
+      refine ⟨⟨z,modularTriangleChamber_closure.symm ▸ hz⟩,?_⟩
+      change modularStripRescale (modularStrip z) = ξ
+      rw [he,modularStripRescale.apply_symm_apply]
+  · intro z
+    rw [modularTriangleChamber_strip]
+    simp only [hre,him]
+    change (0 < Real.pi * (modularStrip z.val).re ∧
+      Real.pi * (modularStrip z.val).re < Real.pi ∧ 0 < (modularStrip z.val).im) ↔
+        (0 < (modularStrip z.val).re ∧ (modularStrip z.val).re < 1 ∧
+          0 < (modularStrip z.val).im)
+    have hlt : Real.pi * (modularStrip z.val).re < Real.pi ↔
+        (modularStrip z.val).re < 1 := by
+      simpa only [mul_one] using
+        (mul_lt_mul_iff_right₀ Real.pi_pos (b := (modularStrip z.val).re) (c := 1))
+    rw [mul_pos_iff_of_pos_left Real.pi_pos, hlt]
 
 /-- A closed modular half-domain lies in the full fundamental domain. -/
 private theorem modularClosedHalf_fd (z : UpperHalfPlane) (hz : z ∈ modularClosedHalf) : z ∈ ModularGroup.fd :=
@@ -984,8 +1028,8 @@ def modularTriangle : ReflectedTriangle ModularLowerGroup 3 2 where
   reflection := modularSideReflection
   involution := modularSideReflection_involution
   antiMobius := modularSideReflection_antiMobius
-  compactTriangle := modularHalfStrip.diskHomeomorph
-  interior := modularHalfStrip.diskHomeomorph_interior
+  compactTriangle := modularCompactTriangle_exists.choose
+  interior := modularCompactTriangle_exists.choose_spec
   edge_boundary := modularTriangle_edges
   p₁ := lowerToUpper modularFirstPoint
   p₂ := lowerToUpper modularSecondPoint

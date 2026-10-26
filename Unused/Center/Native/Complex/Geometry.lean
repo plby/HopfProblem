@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.Complex.Geometry
-import Lib.Analysis.Complex.StripCompactification
+import Unused.Analysis.Complex.StripCompactification
 
 noncomputable section
 open Set Function Filter Topology Manifold
