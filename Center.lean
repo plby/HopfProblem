@@ -161,6 +161,7 @@ import Center.Native.Algebra.NoetherComplement.Coherence
 import Center.Native.Algebra.NoetherComplement.EqualWinding
 import Center.Native.Algebra.NoetherComplement.MeridianDisc
 import Center.Native.Algebra.NoetherComplement.Meridian
+import Center.Native.Algebra.NoetherComplement.SignedCharge
 
 /-!
 # `Center`: material specific to the center construction

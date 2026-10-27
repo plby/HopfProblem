@@ -159,6 +159,7 @@ import Center.Native.Algebra.NoetherComplement.Coherence
 import Center.Native.Algebra.NoetherComplement.EqualWinding
 import Center.Native.Algebra.NoetherComplement.MeridianDisc
 import Center.Native.Algebra.NoetherComplement.Meridian
+import Center.Native.Algebra.NoetherComplement.SignedCharge
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2773,3 +2774,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.meridian_disc_boundary
 #check @Center.Native.Algebra.NoetherComplement.meridian_disc_fills
 #print axioms Center.Native.Algebra.NoetherComplement.meridian_disc_fills
+
+/-! ## `Center.Native.Algebra.NoetherComplement.SignedCharge` (Noether complement B60) -/
+
+#check @Center.Native.Algebra.NoetherComplement.geometric_charge
+#print axioms Center.Native.Algebra.NoetherComplement.geometric_charge
+#check @Center.Native.Algebra.NoetherComplement.signed_unit_framing
+#print axioms Center.Native.Algebra.NoetherComplement.signed_unit_framing
