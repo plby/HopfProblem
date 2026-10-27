@@ -16,7 +16,7 @@ parameter, the maps `([x, s], r) ↦ ([x + [t χ(r) v(s)], s], r)` are homeomorp
 `[v]` where `χ = 1` and to the identity where `χ = 0`.  Conversely a translation joined to the
 identity through translations has zero defect.
 
-On an open end `A_{M,c} × (0, a)` of a Hausdorff space whose truncation `A_{M,c} × (0, d]` has
+On an open end `A_{M,c} × (0, a)` whose truncation `A_{M,c} × (0, d]` has
 closed image, a translation family of zero class is cut off by a joint exact lift and extended by
 the identity, continuously, and smoothly for smooth data.
 -/
@@ -271,7 +271,7 @@ theorem familyCutoff_joint (D : Data E) (c : E) {J : Type*} [TopologicalSpace J]
 endpoint, near the end, of an isotopy which is the identity off the truncation and preserves
 time and radius. -/
 theorem joint_end_correction (D : Data E) [DiscreteTopology D.lattice] (c : E)
-    {O : Type v} [TopologicalSpace O] [T2Space O]
+    {O : Type v} [TopologicalSpace O]
     (a b d : ℝ) (hb : 0 < b) (hbd : b < d) (hda : d < a)
     (e : D.Total c × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
     (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
@@ -315,13 +315,12 @@ theorem joint_end_correction (D : Data E) [DiscreteTopology D.lattice] (c : E)
     rw [Set.Icc.coe_zero, hzero]
   let Jiso : Collar.Isotopy (D.Total c × Ioo (0 : ℝ) a) :=
     ⟨fun t => D.familyCutoff c w hwc χ t, heval, heval', hinit⟩
-  have hr : ∀ t z, (Jiso.maps t z).2 = z.2 := fun t z => rfl
   have hs : ∀ t z, d ≤ (z.2 : ℝ) → Jiso.maps t z = z := by
     rintro t ⟨z, r⟩ hr
     obtain ⟨x, s, rfl⟩ := D.point_surjective c z
     change D.familyCutoff c w hwc χ t (D.point c x s, r) = (D.point c x s, r)
     rw [familyCutoff_mk, hχ0 r hr, mul_zero, zero_smul, map_zero, add_zero]
-  obtain ⟨K, hK, hKo⟩ := Collar.open_end_extension a d (lt_trans hb hbd) hda e he hc Jiso hr hs
+  obtain ⟨K, hK, hKo⟩ := Collar.open_end_extension a d e he hc Jiso hs
   refine ⟨K, fun x s r hrb => ?_, hKo, fun t x s r => ?_⟩
   · rw [hK]
     change e (D.familyCutoff c w hwc χ ((1 : unitInterval) : ℝ) (D.point c x s, r)) = _
@@ -361,8 +360,8 @@ truncation and preserves time and radius. -/
 theorem smooth_joint_end_correction (D : Data E) [DiscreteTopology D.lattice] (c : E)
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {H : Type w} [TopologicalSpace H] {O : Type*} [TopologicalSpace O] [ChartedSpace H O]
-    (I : ModelWithCorners ℝ F H) [T2Space O]
-    (a b d : ℝ) (hb : 0 < b) (hbd : b < d) (hda : d < a)
+    (I : ModelWithCorners ℝ F H)
+    (a b d : ℝ) (hbd : b < d) (hda : d < a)
     (e : OpenPartialHomeomorph (D.Total c × ℝ) O)
     (he : e.source = Set.univ ×ˢ Ioo (0 : ℝ) a)
     (hes : ContMDiffOn ((𝓘(ℝ, E × ℝ)).prod (𝓘(ℝ, ℝ))) I ∞ e e.source)

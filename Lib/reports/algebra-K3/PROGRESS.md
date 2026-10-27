@@ -9,7 +9,64 @@ of the boundary (`#check` + `#print axioms` from an importing file), register th
 `Lib.lean` / `Center.lean` and its outputs in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`,
 append the receipt entry, commit (one boundary per commit).
 
-## Done
+## Amendment packet 2026-10-27 (ledger cff9368f…) — complete
+
+Brief: `/home/goblin/seats/stage6-algebra-K3-amend/SEAT.md`. Base `736d89df` (center/native), branch
+`seat/stage6-algebra-K3-amend`. Frozen: ledger `cff9368f521162089f96dd10b650692c8417f2bf50ba961a50d1bf140c820bbb`,
+textbook `9011272d…e39`, decomposition `12c00f1e…a155a2e` (all verified); GO = "Final GO 2026-10-27" of
+`LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER_REVIEW.md` (§5 = the work list). Source deltas are exactly the
+reviewed scratch overlays `/home/goblin/seats/amend-algebra-K3-review/scratch/overlay-src/` (diff
+against HEAD = the restatements + promotion + corollary only).
+
+Plan, one commit per boundary in ledger order (registrations append a section per boundary at the
+end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base: all within
+`[propext, Classical.choice, Quot.sound]`):
+
+| Step | Boundary | Work | Commit |
+|---|---|---|---|
+| 1 | B04 | register 13 outputs | `f8f0dc49` |
+| 2 | B06 | register 3 | `da6365bc` |
+| 3 | B08 | register 1 | `02e0cd5f` |
+| 4 | B12 | `interpolate_covariant` public; register 2 | `8238e773` |
+| 5 | B14 | register 2 | `3db0f8f9` |
+| 6 | B16 | register 1 | `b8a49bd4` |
+| 7 | B19 | register 2 | `1e8e1dfb` |
+| 8 | B22 | register 5 | `c121b751` |
+| 9 | B23 | `boundary_extension` without `hb hr`; register 8 | `ca55dea5` |
+| 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` | `d2e0e92d` |
+| 11 | B25 | `end_family_extension` | `e322b613` |
+| 12 | B26 | register 3 | `a8458887` |
+| 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) | `52370916` |
+| 14 | B28 | register 5 | `da10a234` |
+| 15 | B29 | register 4 | `37091042` |
+| 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` | `56295ff7` |
+| 17 | B34 | add `preciseSlices_of_proper`; register | `f45ad997` |
+| 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 | `0bb1da5f` |
+| 19 | B37 | register 2 | `76713fc7` |
+| 20 | B38 | `realize_smooth`; register 4 | `42aff460` |
+| 21 | B44 | register 2 | `d5b56e2b` |
+| 22 | B53 | `native_smooth_gluing_of_extension` without `heq` | `9ab1c106` |
+| 23 | — | receipt section, final gate, env diff, closure lines | `96b3e83a` |
+
+All 23 steps done; commit hashes per boundary and all check lines are in the receipt section
+"Amendment packet 2026-10-27 (ledger cff9368f…)" of `ALGEBRA-K3-STAGE6.md`. No returns, nothing blocked.
+Next (not this seat): merge by the coordinator; K4 (`base_geometry` → `preciseSlices_of_proper`) and K5
+recertification against the amended K3 types.
+
+Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
+from `EnvDump.lean`; prepared Unused files in `unused/`).
+
+## Review fixes 2026-10-27 (amendment packet) — complete
+
+Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md`. Brief:
+`/home/goblin/seats/briefs/fix-stage6-algebra-K3-amend.md`. One commit per item.
+
+1. F1 — current commit identifiers in receipt and progress table — done `6d61e6de`
+2. F2 — axiom-line totals 7701 (6599 / 971 / 131; 7387 triples) — done `6d659b3b`
+3. F3 — dead `have hr` in `joint_end_correction` — done `2d32d711`
+4. Receipt section "Review fixes 2026-10-27 (amendment packet)" — done (the commit adding it)
+
+## Done (original packet)
 
 - B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
   section group, isotopy.

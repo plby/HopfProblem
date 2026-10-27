@@ -143,14 +143,12 @@ theorem extend_family (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X) (hC : I
 
 end Extension
 
-/-- An isotopy of a boundary collar `A × [0, a)` of a Hausdorff space, preserving the collar
-parameter and supported in `A × [0, b]` with `A` compact, extends by the identity to an isotopy
-of the whole space. -/
+/-- An isotopy of a boundary collar `A × [0, a)` of a Hausdorff space, supported in `A × [0, b]`
+with `A` compact, extends by the identity to an isotopy of the whole space. -/
 theorem boundary_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
-    {Y : Type v} [TopologicalSpace Y] [T2Space Y] (a b : ℝ) (hb : 0 < b) (hba : b < a)
+    {Y : Type v} [TopologicalSpace Y] [T2Space Y] (a b : ℝ) (hba : b < a)
     (i : A × Ico (0 : ℝ) a → Y) (hi : IsOpenEmbedding i)
     (J : Isotopy (A × Ico (0 : ℝ) a))
-    (hr : ∀ t z, (J.maps t z).2 = z.2)
     (hs : ∀ t z, b ≤ (z.2 : ℝ) → J.maps t z = z) :
     ∃ K : Isotopy Y, (∀ t z, K.maps t (i z) = i (J.maps t z)) ∧
       ∀ t y, y ∉ Set.range i → K.maps t y = y := by
@@ -185,16 +183,14 @@ theorem boundary_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
     rfl
   · exact hid 0 y hy
 
-/-- An isotopy of an open end `A × (0, a)` of a Hausdorff space, preserving the end parameter and
-the identity from the radius `d` on, extends by the identity when the truncated end
-`A × (0, d]` has closed image. -/
+/-- An isotopy of an open end `A × (0, a)`, the identity from the radius `d` on, extends by the
+identity when the truncated end `A × (0, d]` has closed image. -/
 theorem open_end_extension {A : Type u} [TopologicalSpace A]
-    {O : Type v} [TopologicalSpace O] [T2Space O]
-    (a d : ℝ) (hd : 0 < d) (hda : d < a)
+    {O : Type v} [TopologicalSpace O]
+    (a d : ℝ)
     (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
     (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
     (J : Isotopy (A × Ioo (0 : ℝ) a))
-    (hr : ∀ t z, (J.maps t z).2 = z.2)
     (hs : ∀ t z, d ≤ (z.2 : ℝ) → J.maps t z = z) :
     ∃ K : Isotopy O, (∀ t z, K.maps t (e z) = e (J.maps t z)) ∧
       ∀ t y, y ∉ e '' {z | (z.2 : ℝ) ≤ d} → K.maps t y = y := by
@@ -209,12 +205,12 @@ theorem open_end_extension {A : Type u} [TopologicalSpace A]
   · exact hψo 0 y (fun h => hy (Set.image_subset_range e _ h))
 
 /-- On an open end `A × (0, a)` with closed truncation, a continuous family `J_r` of
-homeomorphisms of a compact `A`, joined at the radius `b` to the identity by an isotopy, extends
+homeomorphisms of `A`, joined at the radius `b` to the identity by an isotopy, extends
 to a homeomorphism agreeing with `J_r` for `r ≤ b` and equal to the identity off the truncation;
 it preserves the end parameter and any map `p` preserved by the family and the isotopy. -/
-theorem end_family_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
-    {S : Type v} [TopologicalSpace S] (p : A → S)
-    {O : Type w} [TopologicalSpace O] [T2Space O]
+theorem end_family_extension {A : Type u} [TopologicalSpace A]
+    {S : Type v} (p : A → S)
+    {O : Type w} [TopologicalSpace O]
     (a b d : ℝ) (hb : 0 < b) (hbd : b < d) (hda : d < a)
     (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
     (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))

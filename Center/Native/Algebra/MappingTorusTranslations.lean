@@ -522,8 +522,6 @@ theorem native_gluing_comparison (D : CuspCapData) (f g : nativeData.Section)
     (hinner : ∀ z, D.collar z ∈ C' → (z.2 : ℝ) < b) :
     ∃ H : TranslationGluing D f ≃ₜ TranslationGluing D g,
       ∀ x ∈ C', H (_root_.Glue.inr _ _ x) = _root_.Glue.inr _ _ x := by
-  have hT2 : T2Space (nativeData.Total paperData.cuspShift) :=
-    (nativeData.total_topology paperData.cuspShift).1
   -- the zero-class difference as a family over the radii
   let F : C(ℝ × Ioo (0 : ℝ) 1, nativeData.Fibre) :=
     ⟨fun p => (g - f).1 p.1, (g - f).1.continuous.comp continuous_fst⟩
@@ -582,7 +580,6 @@ theorem native_gluing_comparison (D : CuspCapData) (f g : nativeData.Section)
 of the open center over an open subcap give diffeomorphic gluings, by `K` on the open center and
 the identity on the subcap. -/
 theorem native_smooth_gluing_of_extension (D : CuspCapData) (f g : nativeData.Section)
-    (heq : nativeData.defect f = nativeData.defect g)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [ChartedSpace H OpenCenter] [ChartedSpace H D.Cap]

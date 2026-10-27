@@ -468,8 +468,8 @@ theorem realize_smooth (D : Data E G) [DiscreteTopology D.lattice]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
     [IsManifold I ∞ U] [T2Space U] [SecondCountableTopology U]
-    [TopologicalSpace G] [DiscreteTopology G] [ContinuousSMul G U] [ProperSMul G U]
-    [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+    [TopologicalSpace G] [DiscreteTopology G] [ProperSMul G U]
+    [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
     (hG : ∀ a : G, ContMDiff I I ∞ (fun x : U => a • x)) (d : D.cocycles) :
     ∃ f : D.sections U, ContMDiff I (𝓘(ℝ, E)) ∞ f.1 ∧ D.defectHom f = QuotientAddGroup.mk d := by
   have : DiscreteTopology D.toLatticeData.lattice := inferInstanceAs (DiscreteTopology D.lattice)

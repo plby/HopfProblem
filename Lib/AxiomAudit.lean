@@ -14712,28 +14712,6 @@ is an evidence command rather than library content.
 #check @Glue.inner_agreement
 #print axioms Glue.inner_agreement
 
-/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B28) -/
-
-#check @Glue.shrinkHomeomorph
-#print axioms Glue.shrinkHomeomorph
-#check @Glue.shrinkHomeomorph_inl
-#print axioms Glue.shrinkHomeomorph_inl
-#check @Glue.shrinkHomeomorph_inr
-#print axioms Glue.shrinkHomeomorph_inr
-#check @Glue.shrink_smooth
-#print axioms Glue.shrink_smooth
-
-/-! ## `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B29) -/
-
-#check @Glue.compareShrunk
-#print axioms Glue.compareShrunk
-#check @Glue.compareShrunk_inl
-#print axioms Glue.compareShrunk_inl
-#check @Glue.compareShrunk_inr
-#print axioms Glue.compareShrunk_inr
-#check @Glue.compareShrunk_smooth
-#print axioms Glue.compareShrunk_smooth
-
 /-! ## `Lib.Topology.Equivariant.AffineSections` (B30) -/
 
 #check @EquivariantAffine.finite_fixed
@@ -14947,13 +14925,6 @@ is an evidence command rather than library content.
 #check @Glue.reparamHomeomorph_inr
 #print axioms Glue.reparamHomeomorph_inr
 
-/-! ## `Lib.Topology.Equivariant.AffineSections` (B33) -/
-
-#check @EquivariantAffine.interpolate
-#print axioms EquivariantAffine.interpolate
-#check @EquivariantAffine.smooth_interpolation
-#print axioms EquivariantAffine.smooth_interpolation
-
 /-! ## Marked lattice extensions: outputs recorded by the 2026-10-26 amendment (B04, B09) -/
 
 #check @MarkedLatticeExtension.cyclic_hom_ext
@@ -14978,3 +14949,176 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.CentralQuotient
 #check @MarkedLatticeExtension.instGroupCentralQuotient
 #print axioms MarkedLatticeExtension.instGroupCentralQuotient
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.LatticeModelManifold` (B04) -/
+
+#check @MappingTorus.LatticeModel.Data.affineLift
+#print axioms MappingTorus.LatticeModel.Data.affineLift
+#check @MappingTorus.LatticeModel.Data.monodromy_mem
+#print axioms MappingTorus.LatticeModel.Data.monodromy_mem
+#check @MappingTorus.LatticeModel.Data.monodromy_zpow_linear
+#print axioms MappingTorus.LatticeModel.Data.monodromy_zpow_linear
+#check @MappingTorus.LatticeModel.Data.affineLift_zpow_contDiff
+#print axioms MappingTorus.LatticeModel.Data.affineLift_zpow_contDiff
+#check @MappingTorus.LatticeModel.Data.point_eq_point_iff
+#print axioms MappingTorus.LatticeModel.Data.point_eq_point_iff
+#check @MappingTorus.LatticeModel.Data.projection
+#print axioms MappingTorus.LatticeModel.Data.projection
+#check @MappingTorus.LatticeModel.Data.point_surjective
+#print axioms MappingTorus.LatticeModel.Data.point_surjective
+#check @MappingTorus.LatticeModel.Data.continuous_point
+#print axioms MappingTorus.LatticeModel.Data.continuous_point
+#check @MappingTorus.LatticeModel.Data.isOpenMap_point
+#print axioms MappingTorus.LatticeModel.Data.isOpenMap_point
+#check @MappingTorus.LatticeModel.Data.deckGroup
+#print axioms MappingTorus.LatticeModel.Data.deckGroup
+#check @MappingTorus.LatticeModel.Data.projection_isQuotientCoveringMap
+#print axioms MappingTorus.LatticeModel.Data.projection_isQuotientCoveringMap
+#check @MappingTorus.LatticeModel.Data.torusHomeomorph
+#print axioms MappingTorus.LatticeModel.Data.torusHomeomorph
+#check @MappingTorus.LatticeModel.Data.torusHomeomorph_base
+#print axioms MappingTorus.LatticeModel.Data.torusHomeomorph_base
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B06) -/
+
+#check @MappingTorus.LatticeModel.Data.section_zpow
+#print axioms MappingTorus.LatticeModel.Data.section_zpow
+#check @MappingTorus.LatticeModel.Data.translateMap
+#print axioms MappingTorus.LatticeModel.Data.translateMap
+#check @MappingTorus.LatticeModel.Data.exists_smooth_local_lift
+#print axioms MappingTorus.LatticeModel.Data.exists_smooth_local_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B08) -/
+
+#check @MappingTorus.LatticeModel.Data.exists_lift
+#print axioms MappingTorus.LatticeModel.Data.exists_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B12) -/
+
+#check @MappingTorus.LatticeModel.Data.exists_adjust
+#print axioms MappingTorus.LatticeModel.Data.exists_adjust
+#check @MappingTorus.LatticeModel.Data.interpolate_covariant
+#print axioms MappingTorus.LatticeModel.Data.interpolate_covariant
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B14) -/
+
+#check @MappingTorus.LatticeModel.Data.descend
+#print axioms MappingTorus.LatticeModel.Data.descend
+#check @MappingTorus.LatticeModel.Data.Intertwiner.map_lattice
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.map_lattice
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.AffineUntwisting` (B16) -/
+
+#check @MappingTorus.LatticeModel.Data.monodromy_nilpotent
+#print axioms MappingTorus.LatticeModel.Data.monodromy_nilpotent
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.AffineUntwisting` (B19) -/
+
+#check @MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+#print axioms MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+#check @MappingTorus.LatticeModel.Data.untwist_smooth
+#print axioms MappingTorus.LatticeModel.Data.untwist_smooth
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationCollar` (B22) -/
+
+#check @MappingTorus.LatticeModel.Data.scaledSection
+#print axioms MappingTorus.LatticeModel.Data.scaledSection
+#check @MappingTorus.LatticeModel.Data.familyScaled
+#print axioms MappingTorus.LatticeModel.Data.familyScaled
+#check @MappingTorus.LatticeModel.Data.familyCutoff
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff
+#check @MappingTorus.LatticeModel.Data.familyCutoff_mk
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff_mk
+#check @MappingTorus.LatticeModel.Data.familyCutoff_joint
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff_joint
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Collar.Extension` (B23) -/
+
+#check @Collar.extendMap
+#print axioms Collar.extendMap
+#check @Collar.extendMap_apply
+#print axioms Collar.extendMap_apply
+#check @Collar.extendMap_of_not_mem
+#print axioms Collar.extendMap_of_not_mem
+#check @Collar.extendMap_of_not_mem_image
+#print axioms Collar.extendMap_of_not_mem_image
+#check @Collar.extendHomeomorph
+#print axioms Collar.extendHomeomorph
+#check @Collar.extendHomeomorph_apply
+#print axioms Collar.extendHomeomorph_apply
+#check @Collar.symm_apply_of_not_mem
+#print axioms Collar.symm_apply_of_not_mem
+#check @Collar.extend_family
+#print axioms Collar.extend_family
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B26) -/
+
+#check @Glue.isLocalDiffeomorph_of_openEmbedding
+#print axioms Glue.isLocalDiffeomorph_of_openEmbedding
+#check @Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+#print axioms Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+#check @Glue.homeomorph_chartAt_eventuallyEq
+#print axioms Glue.homeomorph_chartAt_eventuallyEq
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Gluing.OpenEmbedding` (B28) -/
+
+#check @Glue.capMap
+#print axioms Glue.capMap
+#check @Glue.capMap_apply
+#print axioms Glue.capMap_apply
+#check @Glue.capMap_of_not_mem
+#print axioms Glue.capMap_of_not_mem
+#check @Glue.capMap_of_mem
+#print axioms Glue.capMap_of_mem
+#check @Glue.continuous_capMap
+#print axioms Glue.continuous_capMap
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Gluing.OpenEmbedding`, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B29) -/
+
+#check @Glue.compareAlong
+#print axioms Glue.compareAlong
+#check @Glue.compareAlong_inr
+#print axioms Glue.compareAlong_inr
+#check @Glue.pushed_homeomorph_smooth
+#print axioms Glue.pushed_homeomorph_smooth
+#check @Glue.contMDiff_capMap
+#print axioms Glue.contMDiff_capMap
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.AffineSections` (B34) -/
+
+#check @EquivariantAffine.preciseSlices_of_proper
+#print axioms EquivariantAffine.preciseSlices_of_proper
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Geometry.Manifold.Equivariant.AffineSections` (B35) -/
+
+#check @EquivariantAffine.isOpen_saturation
+#print axioms EquivariantAffine.isOpen_saturation
+#check @EquivariantAffine.locallyFinite_translates
+#print axioms EquivariantAffine.locallyFinite_translates
+#check @EquivariantAffine.invariant_bump
+#print axioms EquivariantAffine.invariant_bump
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.TranslationCocycles` (B37) -/
+
+#check @EquivariantTranslation.Data.toLatticeData
+#print axioms EquivariantTranslation.Data.toLatticeData
+#check @EquivariantTranslation.Data.exists_lift
+#print axioms EquivariantTranslation.Data.exists_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.TranslationCocycles` (B38) -/
+
+#check @EquivariantTranslation.Data.cocycle_real
+#print axioms EquivariantTranslation.Data.cocycle_real
+#check @EquivariantTranslation.Data.sectionOf
+#print axioms EquivariantTranslation.Data.sectionOf
+#check @EquivariantTranslation.Data.exists_adjust
+#print axioms EquivariantTranslation.Data.exists_adjust
+#check @EquivariantTranslation.Data.interpolate_equivariant
+#print axioms EquivariantTranslation.Data.interpolate_equivariant
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.Convention` (B44) -/
+
+#check @MappingTorus.torusCongr
+#print axioms MappingTorus.torusCongr
+#check @MappingTorus.torusCongr_mk
+#print axioms MappingTorus.torusCongr_mk
