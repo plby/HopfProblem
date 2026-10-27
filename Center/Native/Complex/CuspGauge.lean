@@ -128,5 +128,20 @@ theorem nativeCusp_no_constant_real_conjugacy (x : Center.Native.E 4) (l : Fin 4
   have hhi' : l 0<0 := by exact_mod_cast hhi
   omega
 
+/-- The exponential of a point in the native logarithmic strip lies in the cusp disc. -/
+theorem nativeCusp_logarithmic_disc (c s : ℂ)
+    (hs : s ∈ logStripOpen (-Real.log (nativeCuspData c).radius/(2*Real.pi))) :
+    Complex.exp (2*Real.pi*Complex.I*s) ∈ Metric.ball 0 (nativeCuspData c).radius :=
+  nativeLogExponential_mem c s hs
+
+/-- The native infinitesimal monodromy has square zero. -/
+theorem nativeNilpotentOperator_comp_self : nativeNilpotentOperator.comp nativeNilpotentOperator=0 :=
+  nativeNilpotentOperator_square
+
+/-- The logarithmic period map intertwines the native linear monodromy. -/
+theorem nativeLogPeriodMap_monodromy (c s : ℂ) (x : Fin 4 → ℂ) :
+    nativeLogPeriodMap c (s+1) (x+nativeNilpotentOperator x)=nativeLogPeriodMap c s x :=
+  nativeLogPeriodMap_shift c s x
+
 end Center.Native.Complex
 end

@@ -8438,7 +8438,7 @@ final comprehensive checks remain due.
 
 ### N33 — the native affine cusp gauge
 
-**Complete in this boundary commit.** All nine frozen outputs are implemented in
+**Complete in `7deda689`.** All nine frozen outputs are implemented in
 `Center/Native/Complex/CuspGauge.lean` with the exact two imports and context.
 The native nilpotent and logarithmic period matrices induce continuous linear
 maps. The polynomial gauge is holomorphic on the recorded strip. The exact
@@ -8487,5 +8487,43 @@ end
 
 Source SHA-256: `b0da1938202e35447da239fcb88ac7fb249f4605f8ff6b5d9e991e4175e59155`.
 **42 of 51 boundaries are complete.** Next: N35, then N38, N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N35 — simultaneous native cusp data
+
+**Complete in this boundary commit.** All twenty-three frozen outputs are
+implemented in `Center/Native/Complex/CuspInput.lean` with the exact imports and
+context. The actual cusp coordinate identifies the logarithmic period data with
+the global nondegenerate graph. The integral exchange has inverse operator norm
+one, giving the recorded lower bound from the existing exponential quotient.
+A compact smaller disc bounds all imaginary correction entries by K; the explicit
+exponential radius gives the logarithmic entry bound. The real kernel/range
+are the literal last-coordinate plane. Square-zero exponentiation and the
+marked matrix identity give the untwisted kernel. The analytic first-order
+expansion, affine gauge, and exponential biholomorphism hold together on the
+chosen disc. No production warning, hypothesis, supplier edit or return.
+
+Three N33 access lemmas expose the already proved strip/disc, square-zero and
+monodromy facts; all prior N33 source is verbatim. Their importing full-type
+certificates and axiom probes pass. No additional external supplier: all quoted
+C2 interfaces and the native affine lift have earlier checked certificates.
+
+```text
+7 complete public headers, full structure, 3 fixed bodies and 5 data fields: textual PASS
+lake.sh build Center.Native.Complex.CuspInput
+Build completed successfully (9087 jobs).
+Separate importing consumer: 26 full written types and 6 representation equations, exit 0
+23 frozen outputs and 3 access lemmas: 26 permitted axiom sets
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9616 jobs).
+1081 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `48afdffa3e9eb52e36335a37cfa3101779205dce98528fdaa96bd874506574b9`.
+**43 of 51 boundaries are complete.** Next: N38, then N40, N41,
 N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
 final comprehensive checks remain due.

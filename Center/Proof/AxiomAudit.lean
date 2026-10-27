@@ -142,6 +142,7 @@ import Center.Native.Complex.PeriodOpenCenter
 import Center.Native.Complex.Freedom
 import Center.Native.Complex.CuspFrame
 import Center.Native.Complex.CuspGauge
+import Center.Native.Complex.CuspInput
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2628,3 +2629,58 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeAffineGauge_peripheral
 #check @Center.Native.Complex.nativeCusp_no_constant_real_conjugacy
 #print axioms Center.Native.Complex.nativeCusp_no_constant_real_conjugacy
+
+/-! ## Simultaneous native cusp data -/
+
+#check @Center.Native.Complex.nativeCuspPeriodData
+#print axioms Center.Native.Complex.nativeCuspPeriodData
+#check @Center.Native.Complex.nativeToricCorrection
+#print axioms Center.Native.Complex.nativeToricCorrection
+#check @Center.Native.Complex.nativeCusp_four_clauses
+#print axioms Center.Native.Complex.nativeCusp_four_clauses
+#check @Center.Native.Complex.nativeRegularPeriodMap
+#print axioms Center.Native.Complex.nativeRegularPeriodMap
+#check @Center.Native.Complex.native_quantitative_radius
+#print axioms Center.Native.Complex.native_quantitative_radius
+#check @Center.Native.Complex.NativeCuspInput
+#print axioms Center.Native.Complex.NativeCuspInput
+#check @Center.Native.Complex.nativeCuspInput_exists
+#print axioms Center.Native.Complex.nativeCuspInput_exists
+#check @Center.Native.Complex.nativeCuspInput
+#print axioms Center.Native.Complex.nativeCuspInput
+#check @Center.Native.Complex.NativeCuspInput.mk
+#print axioms Center.Native.Complex.NativeCuspInput.mk
+#check @Center.Native.Complex.NativeCuspInput.radius
+#print axioms Center.Native.Complex.NativeCuspInput.radius
+#check @Center.Native.Complex.NativeCuspInput.positive
+#print axioms Center.Native.Complex.NativeCuspInput.positive
+#check @Center.Native.Complex.NativeCuspInput.less_original
+#print axioms Center.Native.Complex.NativeCuspInput.less_original
+#check @Center.Native.Complex.NativeCuspInput.primitive
+#print axioms Center.Native.Complex.NativeCuspInput.primitive
+#check @Center.Native.Complex.NativeCuspInput.affine_lift
+#print axioms Center.Native.Complex.NativeCuspInput.affine_lift
+#check @Center.Native.Complex.NativeCuspInput.integral_kernel
+#print axioms Center.Native.Complex.NativeCuspInput.integral_kernel
+#check @Center.Native.Complex.NativeCuspInput.real_kernel
+#print axioms Center.Native.Complex.NativeCuspInput.real_kernel
+#check @Center.Native.Complex.NativeCuspInput.marked_frame
+#print axioms Center.Native.Complex.NativeCuspInput.marked_frame
+#check @Center.Native.Complex.NativeCuspInput.untwisted
+#print axioms Center.Native.Complex.NativeCuspInput.untwisted
+#check @Center.Native.Complex.NativeCuspInput.first_order
+#print axioms Center.Native.Complex.NativeCuspInput.first_order
+#check @Center.Native.Complex.NativeCuspInput.gauge
+#print axioms Center.Native.Complex.NativeCuspInput.gauge
+#check @Center.Native.Complex.NativeCuspInput.exponential
+#print axioms Center.Native.Complex.NativeCuspInput.exponential
+#check @Center.Native.Complex.NativeCuspInput.unit_bound
+#print axioms Center.Native.Complex.NativeCuspInput.unit_bound
+#check @Center.Native.Complex.NativeCuspInput.toric_convention
+#print axioms Center.Native.Complex.NativeCuspInput.toric_convention
+#check @Center.Native.Complex.nativeCusp_logarithmic_disc
+#print axioms Center.Native.Complex.nativeCusp_logarithmic_disc
+#check @Center.Native.Complex.nativeNilpotentOperator_comp_self
+#print axioms Center.Native.Complex.nativeNilpotentOperator_comp_self
+#check @Center.Native.Complex.nativeLogPeriodMap_monodromy
+#print axioms Center.Native.Complex.nativeLogPeriodMap_monodromy
