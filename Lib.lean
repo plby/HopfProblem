@@ -918,6 +918,7 @@ import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
 import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
 import Lib.RepresentationTheory.KernelObstruction
 import Lib.Topology.MappingTorus.RadialTranslation
+import Lib.Topology.MappingTorus.RadialCap
 
 /-!
 # Reusable V10 Section 6 library

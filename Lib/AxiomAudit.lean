@@ -15151,3 +15151,28 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.RadialTranslation.familyTranslation_radius
 #check @MappingTorus.RadialTranslation.relative_corrective_constant
 #print axioms MappingTorus.RadialTranslation.relative_corrective_constant
+
+/-! ## `Lib.Topology.MappingTorus.RadialCap` (Noether complement B23) -/
+
+#check @RadialCap.Radius
+#print axioms RadialCap.Radius
+#check @RadialCap.Data
+#print axioms RadialCap.Data
+#check @RadialCap.cutoff_extension
+#print axioms RadialCap.cutoff_extension
+#check @RadialCap.Data.mk
+#print axioms RadialCap.Data.mk
+#check @RadialCap.Data.height
+#print axioms RadialCap.Data.height
+#check @RadialCap.Data.nonneg
+#print axioms RadialCap.Data.nonneg
+#check @RadialCap.Data.lt_one
+#print axioms RadialCap.Data.lt_one
+#check @RadialCap.Data.collar
+#print axioms RadialCap.Data.collar
+#check @RadialCap.Data.embedding
+#print axioms RadialCap.Data.embedding
+#check @RadialCap.Data.range_collar
+#print axioms RadialCap.Data.range_collar
+#check @RadialCap.Data.height_collar
+#print axioms RadialCap.Data.height_collar

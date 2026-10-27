@@ -48,7 +48,8 @@ representation bodies.
 | B19 | 899ab246 | 3 | `lake.sh build Lib.Algebra.MarkedLatticeExtensions.InvariantLift → Build completed successfully (2414 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
 | B20 | 371b6cea | 1 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion → Build completed successfully (2630 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 | B21 | 504a7e3d | 2 | `lake.sh build Lib.RepresentationTheory.KernelObstruction → Build completed successfully (290 jobs).` | 1 × [propext, Quot.sound]; 1 × [propext] |
-| B22 | this commit | 5 | `lake.sh build Lib.Topology.MappingTorus.RadialTranslation → Build completed successfully (8738 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
+| B22 | 8d15cc58 | 5 | `lake.sh build Lib.Topology.MappingTorus.RadialTranslation → Build completed successfully (8738 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
+| B23 | this commit | 11 | `lake.sh build Lib.Topology.MappingTorus.RadialCap → Build completed successfully (8739 jobs).` | 11 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
