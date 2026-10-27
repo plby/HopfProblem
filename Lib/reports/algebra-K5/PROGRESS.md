@@ -11,6 +11,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B11 external adoption (K3 landed outputs) — receipt-only commit.
 - B12 external adoption (K3 landed outputs) — receipt-only commit.
 - B13 external adoption (K3 landed outputs) — receipt-only commit.
+- B14 external adoption (K3 landed outputs) — receipt-only commit.
 
 ## In progress
 
