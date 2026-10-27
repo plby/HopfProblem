@@ -27,6 +27,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B34 `Lib.Topology.Equivariant.TranslationCocycles` — committed (subject in `git log`).
 - B36 `Lib.Topology.Covering.Quotient` — committed (subject in `git log`).
 - B32 `Lib.Topology.MappingTorus.AffineUntwisting` — committed (subject in `git log`).
+- B38 `Lib.Topology.MappingTorus.TranslationRestriction` — committed (subject in `git log`).
 
 ## In progress
 

@@ -917,6 +917,7 @@ import Lib.RepresentationTheory.CyclicFreeProductCocycle
 import Lib.GroupTheory.AffineCharge
 import Lib.LinearAlgebra.Matrix.GraphShear
 import Lib.Data.ZMod.SignedChineseRemainder
+import Lib.Topology.MappingTorus.TranslationRestriction
 
 /-!
 # Reusable V10 Section 6 library

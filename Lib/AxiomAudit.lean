@@ -15226,3 +15226,8 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
 #print axioms MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.TranslationRestriction` (B38) -/
+
+#check @TranslationRestriction.exact_on_subset
+#print axioms TranslationRestriction.exact_on_subset
