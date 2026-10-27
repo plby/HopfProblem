@@ -78,7 +78,8 @@ representation bodies.
 | B49 | 62e52cde | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Collar → Build completed successfully (8854 jobs).` | 2 × [propext, Classical.choice, Quot.sound]; 1 × [propext] |
 | B50 | 16defc35 | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.PuncturedCap → Build completed successfully (8857 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B51 | — | 0 | `existing HEAD declarations (center/native), resolved by `#check @`` | — |
-| B52 | this commit | 6 | `lake.sh build Center.Native.Algebra.NoetherComplement.OverlapComparison → Build completed successfully (9231 jobs).` | 6 × [propext, Classical.choice, Quot.sound] |
+| B52 | 4fb688cd | 6 | `lake.sh build Center.Native.Algebra.NoetherComplement.OverlapComparison → Build completed successfully (9231 jobs).` | 6 × [propext, Classical.choice, Quot.sound] |
+| B53 | this commit | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.CapComparison → Build completed successfully (9233 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

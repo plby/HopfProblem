@@ -152,6 +152,7 @@ import Center.Native.Algebra.NoetherComplement.Residues
 import Center.Native.Algebra.NoetherComplement.Collar
 import Center.Native.Algebra.NoetherComplement.PuncturedCap
 import Center.Native.Algebra.NoetherComplement.OverlapComparison
+import Center.Native.Algebra.NoetherComplement.CapComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2687,3 +2688,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.splitEnd
 #check @Center.Native.Algebra.NoetherComplement.open_square
 #print axioms Center.Native.Algebra.NoetherComplement.open_square
+
+/-! ## `Center.Native.Algebra.NoetherComplement.CapComparison` (Noether complement B53) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splitCollar
+#print axioms Center.Native.Algebra.NoetherComplement.splitCollar
+#check @Center.Native.Algebra.NoetherComplement.splitShear
+#print axioms Center.Native.Algebra.NoetherComplement.splitShear
+#check @Center.Native.Algebra.NoetherComplement.cap_square
+#print axioms Center.Native.Algebra.NoetherComplement.cap_square
+#check @Center.Native.Algebra.NoetherComplement.splitShear_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.splitShear_conjugacy
