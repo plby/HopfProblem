@@ -9,6 +9,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B04 `Lib.Geometry.Manifold.SmoothLocalization` — committed (subject in `git log`).
 - B05 `Lib.Geometry.Manifold.Flow.Continuation` — committed (subject in `git log`).
 - B11 external adoption (K3 landed outputs) — receipt-only commit.
+- B12 external adoption (K3 landed outputs) — receipt-only commit.
 
 ## In progress
 
