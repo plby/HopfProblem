@@ -153,6 +153,7 @@ import Center.Native.Algebra.NoetherComplement.GaugeImage
 import Center.Native.Algebra.NoetherComplement.Residues
 import Center.Native.Algebra.NoetherComplement.Collar
 import Center.Native.Algebra.NoetherComplement.PuncturedCap
+import Center.Native.Algebra.NoetherComplement.OverlapComparison
 
 /-!
 # `Center`: material specific to the center construction
