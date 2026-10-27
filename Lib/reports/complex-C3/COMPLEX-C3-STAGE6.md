@@ -8493,7 +8493,7 @@ final comprehensive checks remain due.
 
 ### N35 — simultaneous native cusp data
 
-**Complete in this boundary commit.** All twenty-three frozen outputs are
+**Complete in `f94c502b`.** All twenty-three frozen outputs are
 implemented in `Center/Native/Complex/CuspInput.lean` with the exact imports and
 context. The actual cusp coordinate identifies the logarithmic period data with
 the global nondegenerate graph. The integral exchange has inverse operator norm
@@ -8527,3 +8527,99 @@ Source SHA-256: `48afdffa3e9eb52e36335a37cfa3101779205dce98528fdaa96bd874506574b
 **43 of 51 boundaries are complete.** Next: N38, then N40, N41,
 N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
 final comprehensive checks remain due.
+
+
+### N38 — the native height-one fan
+
+**Complete in this boundary commit.** All sixteen frozen outputs are implemented
+in `Center/Native/Complex/Fan.lean` with the two recorded imports and exact context.
+The two ray determinants are +1 and -1. Reordering their unimodular bases places
+any chosen face first. A supporting linear functional cuts out precisely its
+zero rays. The landed native separation lemma shows that an intersection uses
+only common rays, and the native dual basis excludes the unselected rays.
+These give the complete smooth fan on the recorded set-valued index, including
+all faces, with countability and height one. Images under the real lattice shears
+give its permutation action. The translation label, full lattice image and
+literal existing collar shift are checked. The existing unit-action theorem
+gives filled-chart biholomorphy. All local helpers are private. The one expected
+warning asks for `theorem` in place of the frozen `def nativeFanHeightOne`; the
+frozen declaration kind is preserved. No new hypothesis, supplier edit or return.
+
+```text
+16 complete public headers, 4 fixed bodies and 1 unit field: textual PASS
+lake.sh build Center.Native.Complex.Fan
+Build completed successfully (9090 jobs).
+Separate importing consumer: 16 full written types and 5 representation equations, exit 0
+16 public axiom sets permitted
+Additional supplier certificates: 19 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9619 jobs).
+1097 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); the certificates include the available
+face API, while the construction uses the native rays, pairings, separation,
+shifts and real shear equivalence directly:
+
+```lean
+import Center.Native.Complex.CuspInput
+import Lib.Geometry.Complex.Toric.UnitAction
+noncomputable section
+example : Center.Native.ToricCap.Tri → Fin 3 → Center.Native.ToricCap.N := @Center.Native.ToricCap.ray
+example : Center.Native.ToricCap.Tri → Fin 3 → Center.Native.ToricCap.M := @Center.Native.ToricCap.dual
+example : Center.Native.ToricCap.M → Center.Native.ToricCap.N → ℤ := @Center.Native.ToricCap.pair
+example : ∀ (σ : Center.Native.ToricCap.Tri) (i : Fin 3), Center.Native.ToricCap.ray σ i 2 = 1 := @Center.Native.ToricCap.ray_height
+example : ∀ (σ : Center.Native.ToricCap.Tri) (i j : Fin 3),
+  Center.Native.ToricCap.pair (Center.Native.ToricCap.dual σ i) (Center.Native.ToricCap.ray σ j) =
+    if i = j then 1 else 0 := @Center.Native.ToricCap.pair_dual_ray
+example : ∀ (σ σ' : Center.Native.ToricCap.Tri) (j : Fin 3),
+  (∀ (i : Fin 3), Center.Native.ToricCap.ray σ i ≠ Center.Native.ToricCap.ray σ' j) →
+    ∃ m,
+      (∀ (i : Fin 3), Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ i) ≤ 0) ∧
+        (∀ (k : Fin 3), 0 ≤ Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ' k)) ∧
+          0 < Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ' j) := @Center.Native.ToricCap.exists_separating
+example : ∀ (σ : Center.Native.ToricCap.Tri),
+  Function.Injective (Center.Native.ToricCap.ray σ) := @Center.Native.ToricCap.ray_injective
+example : ℤ × ℤ → Center.Native.ToricCap.Tri → Center.Native.ToricCap.Tri := @Center.Native.ToricCap.shift
+example : ℤ × ℤ → Center.Native.ToricCap.N → Center.Native.ToricCap.N := @Center.Native.ToricCap.latticeShift
+example : ∀ (μ : ℤ × ℤ) (σ : Center.Native.ToricCap.Tri) (i : Fin 3),
+  Center.Native.ToricCap.ray (Center.Native.ToricCap.shift μ σ) i =
+    Center.Native.ToricCap.latticeShift μ (Center.Native.ToricCap.ray σ i) := @Center.Native.ToricCap.ray_shift
+example : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n), σ.IsFace σ := @ComplexGeometry.SmoothCone.IsFace.refl
+example : ∀ {n : ℕ} {σ τ : ComplexGeometry.SmoothCone n},
+  σ.IsFace τ → σ.realCone ⊆ τ.realCone := @ComplexGeometry.SmoothCone.IsFace.subset
+example : ∀ {n : ℕ} {σ σ' τ : ComplexGeometry.SmoothCone n},
+  σ.realCone = σ'.realCone → (σ.IsFace τ ↔ σ'.IsFace τ) := @ComplexGeometry.SmoothCone.IsFace.congr_left
+example : ∀ {n : ℕ} {σ τ τ' : ComplexGeometry.SmoothCone n},
+  τ.realCone = τ'.realCone → (σ.IsFace τ ↔ σ.IsFace τ') := @ComplexGeometry.SmoothCone.IsFace.congr_right
+example : ∀ {n : ℕ} {σ τ υ : ComplexGeometry.SmoothCone n},
+  σ.IsFace τ → τ.IsFace υ → σ.IsFace υ := @ComplexGeometry.SmoothCone.IsFace.trans
+example : ∀ {n : ℕ} {σ τ υ κ : ComplexGeometry.SmoothCone n},
+  σ.IsFace υ → τ.IsFace υ → κ.realCone = σ.realCone ∩ τ.realCone → κ.IsFace υ := @ComplexGeometry.SmoothCone.IsFace.inter
+example : ∀ {n : ℕ} {σ τ υ : ComplexGeometry.SmoothCone n},
+  σ.IsFace υ → σ.realCone ⊆ τ.realCone → τ.realCone ⊆ υ.realCone → σ.IsFace τ := @ComplexGeometry.SmoothCone.IsFace.intermediate
+example : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n) (i : Fin n),
+  ↑i < σ.dimension → (fun j => ↑(σ.basis i j)) ∈ σ.realCone := @ComplexGeometry.SmoothCone.ray_mem
+end
+```
+
+```lean
+import Lib.Geometry.Complex.Toric.UnitAction
+noncomputable section
+example : ∀ {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ) (ell : Fin r → ℤ),
+    (Fin (r+1) → ℝ) ≃ₗ[ℝ] (Fin (r+1) → ℝ) := @ComplexGeometry.realShearEquiv
+end
+```
+
+Source SHA-256: `828b88723558466a075b038cccc9b256414fe4c097c1be7f5ed91901386356b7`.
+**44 of 51 boundaries are complete.** Next: N40, then N41, N44, N45,
+N46, N47 and N48. The PeriodPlane target and closure are complete.
+
+The comprehensive checks were rerun at the preceding N35 commit `f94c502b`:
+standard `Build completed successfully (9977 jobs).`, chain
+`Build completed successfully (9675 jobs).`, audits
+`Build completed successfully (9919 jobs).`; 10308 axiom sets permitted;
+census `ratchet PASS: 38 <= baseline 1648`. These precede the N38 production
+change; the final comprehensive checks remain due.

@@ -137,28 +137,34 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   nine public axiom sets permitted; Center audit 9612 jobs, 1055 permitted sets.
   No new hypothesis or return.
 
-- C3-N35: this boundary commit, `Simultaneous native cusp data`.
+- C3-N35: `f94c502b`, `Simultaneous native cusp data`.
   Twenty-three exact outputs; focused 9087 jobs; importing consumer passes;
   26 public/access axiom sets permitted; Center audit 9616 jobs, 1081 permitted sets.
   Three N33 access lemmas; prior N33 source verbatim. No new hypothesis or return.
+
+- C3-N38: this boundary commit, `The native height-one fan and its lattice shears`.
+  Sixteen exact outputs; focused 9090 jobs; importing/supplier consumers pass;
+  sixteen public axiom sets permitted; Center audit 9619 jobs, 1097 permitted sets.
+  Native separation and dual-basis certificates pass. No hypothesis or return.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-43 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
-N22, N23, N26, N27, N28, N29, N30, N33 and N35, with exact interfaces and green checks.
-The native period plane and simultaneous analytic cusp data are implemented.
-PeriodPlane closure: 78208 constants, 0/0. No return or new registered hypothesis.
+44 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
+N22, N23, N26, N27, N28, N29, N30, N33, N35 and N38, with exact interfaces and green checks.
+The native period plane, simultaneous analytic cusp data and native smooth fan
+are implemented. PeriodPlane closure: 78208 constants, 0/0. No return or new hypothesis.
 
-Next: N38, the native fan. Its ledger and textbook have been read;
-implementation has not started. The landed ToricCap fan supplies the literal
-rays, dual basis, shifts and separation lemma; certify any additional inputs.
+Next: N40, the marked plane and open existence theorem. Its ledger has been read;
+implementation has not started. The landed `nativeLinearEquiv` in Geometry.lean
+and the actual cusp homeomorphism provide the representation and coordinate.
+Certify additional inputs before committing.
 
 ## Next
 
 Continue in frozen order:
-N38, N40, N41, N44, N45, N46, N47, N48.
+N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
 
@@ -181,6 +187,8 @@ No current return. The previous N11 return is superseded by the restricted
 - After N30: focused 9081 jobs; importing consumer exit 0; Center audit 9610 jobs, 1046 permitted sets.
 - After N33: focused 9083 jobs; importing/supplier consumers exit 0; Center audit 9612 jobs, 1055 permitted sets.
 - After N35: focused 9087 jobs; importing consumer exit 0; Center audit 9616 jobs, 1081 permitted sets.
+- After N38: focused 9090 jobs; importing/supplier consumers exit 0; Center audit 9619 jobs, 1097 permitted sets.
+- Standard checks through N35: 9977 / 9675 / 9919 jobs; 10308 permitted axiom sets; census 38 PASS.
 - Standard checks through N27: 9972 / 9675 / 9919 jobs; 10240 permitted axiom sets.
 - Census rerun: ratchet PASS, 38 <= baseline 1648.
 - N21 line isomorphism closure: 73434 constants, Shared.Proof.LCP 0, Hopf 0.
@@ -188,7 +196,7 @@ No current return. The previous N11 return is superseded by the restricted
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- PeriodPlane target implemented; closure 78208 constants, 0/0; 8 boundaries remain, beginning with N38.
+- PeriodPlane target implemented; closure 78208 constants, 0/0; 7 boundaries remain, beginning with N40.
 
 ## Historical verification — fifth seat
 

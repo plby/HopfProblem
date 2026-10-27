@@ -143,6 +143,7 @@ import Center.Native.Complex.Freedom
 import Center.Native.Complex.CuspFrame
 import Center.Native.Complex.CuspGauge
 import Center.Native.Complex.CuspInput
+import Center.Native.Complex.Fan
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2684,3 +2685,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeNilpotentOperator_comp_self
 #check @Center.Native.Complex.nativeLogPeriodMap_monodromy
 #print axioms Center.Native.Complex.nativeLogPeriodMap_monodromy
+
+/-! ## The native height-one fan -/
+
+#check @Center.Native.Complex.nativeUpRays
+#print axioms Center.Native.Complex.nativeUpRays
+#check @Center.Native.Complex.nativeDownRays
+#print axioms Center.Native.Complex.nativeDownRays
+#check @Center.Native.Complex.nativeFan_ordered_determinants
+#print axioms Center.Native.Complex.nativeFan_ordered_determinants
+#check @Center.Native.Complex.nativeFaceCone
+#print axioms Center.Native.Complex.nativeFaceCone
+#check @Center.Native.Complex.NativeFanIndex
+#print axioms Center.Native.Complex.NativeFanIndex
+#check @Center.Native.Complex.nativeFanIndexCountable
+#print axioms Center.Native.Complex.nativeFanIndexCountable
+#check @Center.Native.Complex.nativeSmoothFan
+#print axioms Center.Native.Complex.nativeSmoothFan
+#check @Center.Native.Complex.nativeSmoothFan_cones
+#print axioms Center.Native.Complex.nativeSmoothFan_cones
+#check @Center.Native.Complex.nativeFanHeightOne
+#print axioms Center.Native.Complex.nativeFanHeightOne
+#check @Center.Native.Complex.nativeFanShears
+#print axioms Center.Native.Complex.nativeFanShears
+#check @Center.Native.Complex.nativeFan_translation_label
+#print axioms Center.Native.Complex.nativeFan_translation_label
+#check @Center.Native.Complex.nativeFan_translation_full
+#print axioms Center.Native.Complex.nativeFan_translation_full
+#check @Center.Native.Complex.nativeUnits
+#print axioms Center.Native.Complex.nativeUnits
+#check @Center.Native.Complex.native_units_filled_chart_holomorphic
+#print axioms Center.Native.Complex.native_units_filled_chart_holomorphic
+#check @Center.Native.Complex.nativeFan_existing_rays
+#print axioms Center.Native.Complex.nativeFan_existing_rays
+#check @Center.Native.Complex.nativeFan_existing_latticeShift
+#print axioms Center.Native.Complex.nativeFan_existing_latticeShift
