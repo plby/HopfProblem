@@ -15231,3 +15231,8 @@ is an evidence command rather than library content.
 
 #check @TranslationRestriction.exact_on_subset
 #print axioms TranslationRestriction.exact_on_subset
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.TranslatedMeridian` (B42) -/
+
+#check @MappingTorus.TranslatedMeridian.endpoints
+#print axioms MappingTorus.TranslatedMeridian.endpoints

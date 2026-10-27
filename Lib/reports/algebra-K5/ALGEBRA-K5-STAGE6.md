@@ -53,6 +53,7 @@ Summary of the missing ones:
 | B36 | (commit `B36` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.Quotient` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B32 | (commit `B32` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B38 | (commit `B38` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslationRestriction` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B42 | (commit `B42` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslatedMeridian` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
