@@ -165,6 +165,7 @@ import Center.Native.Algebra.NoetherComplement.CoreFlag
 import Center.Native.Algebra.NoetherComplement.CorePairing
 import Center.Native.Algebra.NoetherComplement.CoreInverse
 import Center.Native.Algebra.NoetherComplement.Nilpotents
+import Center.Native.Algebra.NoetherComplement.Nonfactorization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2995,3 +2996,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ProjectorExchangeCore.nativeKilledWord
 #check @Center.Native.ProjectorExchangeCore.native_killed_word
 #print axioms Center.Native.ProjectorExchangeCore.native_killed_word
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Nonfactorization` (Noether complement B70) -/
+
+#check @Center.Native.Algebra.NoetherComplement.full_killed_word_matrix
+#print axioms Center.Native.Algebra.NoetherComplement.full_killed_word_matrix
+#check @Center.Native.Algebra.NoetherComplement.full_nonfactorization
+#print axioms Center.Native.Algebra.NoetherComplement.full_nonfactorization
+#check @Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
+#print axioms Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
