@@ -134,6 +134,7 @@ import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Complex.CoefficientTorsor
 import Center.Native.Complex.CoefficientLine
+import Center.Native.Complex.FirstExtension
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2420,3 +2421,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
 #check @Center.Native.Complex.nativeCoarseCoordinate_onto
 #print axioms Center.Native.Complex.nativeCoarseCoordinate_onto
+
+/-! ## The first affine function -/
+
+#check @Center.Native.Complex.firstAffine_exists_unique
+#print axioms Center.Native.Complex.firstAffine_exists_unique
+#check @Center.Native.Complex.firstAffineFunction
+#print axioms Center.Native.Complex.firstAffineFunction
+#check @Center.Native.Complex.firstAffineFunction_spec
+#print axioms Center.Native.Complex.firstAffineFunction_spec
+#check @Center.Native.Complex.firstAffineFunction_root_sign_independent
+#print axioms Center.Native.Complex.firstAffineFunction_root_sign_independent

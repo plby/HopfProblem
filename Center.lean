@@ -136,6 +136,7 @@ import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Complex.CoefficientTorsor
 import Center.Native.Complex.CoefficientLine
+import Center.Native.Complex.FirstExtension
 
 /-!
 # `Center`: material specific to the center construction

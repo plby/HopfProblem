@@ -7452,7 +7452,7 @@ end
 
 ### N21 — the native coefficient line
 
-**Complete in this boundary commit.** All fourteen frozen outputs of P026 are
+**Complete in `510429b8`.** All fourteen frozen outputs of P026 are
 implemented in `Center/Native/Complex/CoefficientLine.lean`. The three recorded
 ordinary imports and visibility context are retained. Fourteen declaration headers
 and the three prescribed definition bodies compare textually; only the three
@@ -7667,3 +7667,38 @@ example :
   @Center.Native.Complex.scalarLift_native_action_derivatives
 end
 ```
+
+
+### N22 — the first affine function
+
+**Complete in this boundary commit.** The four exact frozen outputs are implemented
+in `Center/Native/Complex/FirstExtension.lean` with the sole recorded import.
+This is P027: the sphere torsor theorem gives a section of the native first torsor
+through the degree-minus-one line isomorphism. N18 transports it to a holomorphic
+cusp-regular function. The degree-minus-one uniqueness theorem and the recorded
+upstairs section equation give uniqueness. The same uniqueness proves independence
+of the auxiliary root sign. The two unused-hypothesis warnings retain the frozen
+`hF` and `hpow` binders exactly. No helper, supplier change, hypothesis or return.
+
+```text
+4 public headers and 1 fixed definition body: textual PASS
+lake.sh build Center.Native.Complex.FirstExtension
+Build completed successfully (9076 jobs).
+Separate importing consumer: 4 full written types and 1 representation equation, exit 0
+4 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9603 jobs).
+971 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+closure of Center.Native.Complex.nativeCoefficientLine_iso: 73434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeCoefficientLine_iso: 73434 constants, 0 from modules with prefix Hopf
+```
+
+The final two lines complete the pending N21 closure checks. Source SHA-256:
+`bfa8ab8e84d6300abcaaa6a3ab99a106088e29af41f751cd69dff0a7ad104eaa`.
+**35 of 51 boundaries are complete.** Next: N23 (P028), the second affine torsor,
+its normalized global function and constant freedom. Its ledger and textbook
+have been read; implementation has not started. Then N26, N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48 remain. The final PeriodPlane
+target and closure are still due.
