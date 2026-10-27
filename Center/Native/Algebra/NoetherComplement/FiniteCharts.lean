@@ -5,7 +5,6 @@ Authors: Fabian Franz
 -/
 import Center.Native.Algebra.NoetherComplement.OpenComparison
 import Center.Native.FinitePointCharts
-import Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Center.Native.Algebra.NoetherComplement.Coordinates
 
 /-!

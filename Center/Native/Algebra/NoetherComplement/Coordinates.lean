@@ -6,7 +6,6 @@ Authors: Fabian Franz
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.EulerClass
 import Center.Native.Algebra.NoetherComplement.Character
-import Lib.RepresentationTheory.CyclicFreeProductPositive
 
 /-!
 # Coordinates of the native marked extension

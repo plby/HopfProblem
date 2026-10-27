@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 module
-public import Lib.RepresentationTheory.CyclicFreeProductPositive
+public import Unused.RepresentationTheory.CyclicFreeProductPositive
 public import Lib.GroupTheory.AffineLatticeExtension.Basic
 
 /-!
@@ -19,6 +19,9 @@ the free product by `K` (`deckExtension`) with the presentation by translations 
 (`deckPresentation`), finite on a basis of `K` (`finiteDeckPresentation`), and the normal form
 `t_k · (lifted reduced word)` (`deck_normal_form`). An order-one factor is trivial; its lift `r_i`
 equals the translation `t_{v_i}`.
+
+Nothing in the project uses these declarations; the file is moved verbatim from `Lib.GroupTheory.AffineLatticeExtension.PositiveOrder`
+(receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
 -/
 
 @[expose] public noncomputable section
@@ -799,3 +802,45 @@ theorem finiteDeckPresentation_generators [Module.Free ℤ K] [Module.Finite ℤ
     exact (deckPresentation_generators D).2 i
 end
 end MarkedLatticeExtension.PositiveOrder
+
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData
+#print axioms MarkedLatticeExtension.PositiveOrder.latticeAction
+#print axioms MarkedLatticeExtension.PositiveOrder.realAction
+#print axioms MarkedLatticeExtension.PositiveOrder.torusLinearAction
+#print axioms MarkedLatticeExtension.PositiveOrder.affineTorusAction
+#print axioms MarkedLatticeExtension.PositiveOrder.affineCocycle
+#print axioms MarkedLatticeExtension.PositiveOrder.affineShift
+#print axioms MarkedLatticeExtension.PositiveOrder.affine_action_formulas
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck
+#print axioms MarkedLatticeExtension.PositiveOrder.deckGroup
+#print axioms MarkedLatticeExtension.PositiveOrder.deckProjection
+#print axioms MarkedLatticeExtension.PositiveOrder.translation
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteLift
+#print axioms MarkedLatticeExtension.PositiveOrder.deckExtension
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_coordinate_laws
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_conjugation
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteLift_coordinates
+#print axioms MarkedLatticeExtension.PositiveOrder.translation_coordinates
+#print axioms MarkedLatticeExtension.PositiveOrder.deckProjection_apply
+#print axioms MarkedLatticeExtension.PositiveOrder.deckExtension_maps
+#print axioms MarkedLatticeExtension.PositiveOrder.deckRelators
+#print axioms MarkedLatticeExtension.PositiveOrder.deckPresentation
+#print axioms MarkedLatticeExtension.PositiveOrder.deckPresentation_generators
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_power
+#print axioms MarkedLatticeExtension.PositiveOrder.liftedReducedWord
+#print axioms MarkedLatticeExtension.PositiveOrder.deck_normal_form
+#print axioms MarkedLatticeExtension.PositiveOrder.basisTranslationWord
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckRelators
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation
+#print axioms MarkedLatticeExtension.PositiveOrder.finiteDeckPresentation_generators
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.mk
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.order_pos
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.linear
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.power
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.vector
+#print axioms MarkedLatticeExtension.PositiveOrder.FiniteAffineData.fixed
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.mk
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.base
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.shift
+#print axioms MarkedLatticeExtension.PositiveOrder.Deck.compatible

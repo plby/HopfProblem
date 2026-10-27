@@ -6,7 +6,6 @@ Authors: Fabian Franz
 import Center.Native.Algebra.AffineDeckComparison
 import Center.Native.BaseProjection
 import Center.Native.Algebra.NoetherComplement.BaseData
-import Lib.GroupTheory.AffineLatticeExtension.PositiveRealization
 import Lib.Topology.Covering.OrbitComparison
 
 /-!

@@ -7,7 +7,6 @@ module
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Algebra.Group.Hom.End
-public import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
 
 /-!
 # Conjugating affine actions by a fibre translation

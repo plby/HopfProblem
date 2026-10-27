@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 module
-public import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
+public import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
 
 /-!
 # Freeness of a finite affine generator
@@ -14,6 +14,9 @@ The `j`-th iterate of the affine generator `[x] ↦ [A x + v/m]` of the torus `(
 `A`-invariant integer character `γ` has `gcd(γ(v), m) = 1`, a fixed point of the `j`-th iterate
 forces `m ∣ j`: applying `γ` to `A^j x + j v/m - x ∈ K` gives `j γ(v)/m ∈ ℤ`. Hence the generator
 acts freely with exact order `m` (`affine_coprime_free`).
+
+Nothing in the project uses these declarations; the file is moved verbatim from `Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness`
+(receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
 -/
 
 @[expose] public noncomputable section
@@ -105,3 +108,6 @@ theorem affine_coprime_free [Module.Free ℤ K] [Module.Finite ℤ K]
   rfl
 end
 end MarkedLatticeExtension.PositiveOrder
+
+#print axioms MarkedLatticeExtension.PositiveOrder.finite_affine_iterate
+#print axioms MarkedLatticeExtension.PositiveOrder.affine_coprime_free

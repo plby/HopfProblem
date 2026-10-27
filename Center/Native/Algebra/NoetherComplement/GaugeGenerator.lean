@@ -6,7 +6,6 @@ Authors: Fabian Franz
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.NoetherComplement.Gauge
 import Center.Native.Algebra.NoetherComplement.BaseData
-import Lib.RepresentationTheory.CyclicFreeProductPositive
 
 /-!
 # The gauge generator

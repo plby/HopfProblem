@@ -75,8 +75,20 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 - B71 — f22cd9c7
 - B72 — c2c10aa6
 
+## Amendment 2026-10-27 (ledger 8f816ce3…) and review fixes — fix seat
+
+Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
+`8f816ce3c11c121f3b656a95f2775fdeee82e5ec0323f33b0e0645c54a3b0719` verified; merge head `fc8e6791`
+(center/native `7c957af8` merged). Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-K4/`
+(`nodes/` = ledger split per record). One commit per item; the receipt section is written in item 10.
+
+| Item | What | Commit |
+|---|---|---|
+| 0 | full build of the merged head: `Build completed successfully (10071 jobs)`, no breakage | — (no change) |
+| 1 | five whole files to `Unused/` (N02, N03, N04, N15, N24) + the seven importers' dead imports | ITEM1 |
+
 ## In progress
-- none: all boundaries B01–B72 are done (last commit `c2c10aa6`, B72).
+- amendment items 2–10 (see the table above).
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section

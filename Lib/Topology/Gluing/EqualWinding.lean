@@ -5,7 +5,6 @@ Authors: Fabian Franz
 -/
 import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.MappingTorus.TranslationDefect
-import Lib.Topology.MappingTorus.Compact
 
 /-!
 # Gluings along translations of equal winding

@@ -12,6 +12,9 @@ public import Lib.Topology.MappingTorus.Basic
 Every point of the mapping torus of a homeomorphism `f` has a representative with time in
 `[0, 1]`, obtained by subtracting the integer part of its time (`compact_fundamental_cylinder`).
 Hence the mapping torus of a homeomorphism of a compact space is compact (`compact_torus`).
+
+Nothing in the project uses these declarations; the file is moved verbatim from `Lib.Topology.MappingTorus.Compact`
+(receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
 -/
 
 @[expose] public noncomputable section
@@ -43,3 +46,6 @@ theorem compact_torus (f : X ≃ₜ X) : CompactSpace (MappingTorus.Torus f) := 
 
 end
 end MappingTorus
+
+#print axioms MappingTorus.compact_torus
+#print axioms MappingTorus.compact_fundamental_cylinder

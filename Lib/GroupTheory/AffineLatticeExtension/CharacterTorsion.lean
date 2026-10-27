@@ -5,7 +5,6 @@ Authors: Fabian Franz
 -/
 import Lib.GroupTheory.AffineLatticeExtension.Basic
 import Lib.GroupTheory.FreeProduct.Torsion
-import Lib.GroupTheory.AffineLatticeExtension.PositiveOrder
 
 /-!
 # Torsion obstruction from an integer character
