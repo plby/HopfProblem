@@ -135,6 +135,7 @@ import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
+import Center.Native.Algebra.SmoothFillingGauge
 
 /-!
 # `Center`: material specific to the center construction

@@ -133,6 +133,7 @@ import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
+import Center.Native.Algebra.SmoothFillingGauge
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2443,3 +2444,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.native_pfaffian
 #check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
 #print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B18) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.coinvariants_native_comparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.coinvariants_native_comparison
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates_mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates_mk
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariants
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariants
+#check @Center.Native.Algebra.SmoothFillingGauge.latticeNilpotent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.latticeNilpotent
+#check @Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image
+#print axioms Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image

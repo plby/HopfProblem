@@ -29,6 +29,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B32 `Lib.Topology.MappingTorus.AffineUntwisting` — committed (subject in `git log`).
 - B38 `Lib.Topology.MappingTorus.TranslationRestriction` — committed (subject in `git log`).
 - B42 `Lib.Topology.MappingTorus.TranslatedMeridian` — committed (subject in `git log`).
+- B18 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 
