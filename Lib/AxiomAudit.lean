@@ -15209,3 +15209,10 @@ is an evidence command rather than library content.
 #print axioms RadialCap.restrictionHomeomorph
 #check @RadialCap.restrictionHomeomorph_values
 #print axioms RadialCap.restrictionHomeomorph_values
+
+/-! ## `Lib.Topology.Gluing.EqualWinding` (Noether complement B27) -/
+
+#check @RadialCap.equal_winding_gluing
+#print axioms RadialCap.equal_winding_gluing
+#check @RadialCap.equal_winding_piece_equations
+#print axioms RadialCap.equal_winding_piece_equations
