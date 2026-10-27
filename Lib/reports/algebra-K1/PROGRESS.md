@@ -116,29 +116,25 @@ dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X
 
 ### Done
 - B01 (N04 `reconstruct_lattice` → `Unused/Algebra/MarkedLatticeExtensions/Basic.lean` verbatim,
-  registered in `Unused.lean`, audit probe moved to the Unused module) — see git log
-  ("Move the unused lattice property of the reconstructed total group to Unused").
-
+  registered in `Unused.lean`, audit probe moved to the Unused module) — `2df74a38`.
 - B07 (N29: `CentralQuotient` abbrev and `instGroupCentralQuotient` as recorded; the four central
   statements over `CentralQuotient D gamma hinv` without `letI`; the six normality installations
   of the proofs replaced by the private projection hom `centralMk` (`map_one'`/`map_mul'` by `rfl`),
   `centralMk_apply`, `centralMk_eq_one_iff` (via `QuotientGroup.eq`), and the normality proof passed
   explicitly as `nN` to `QuotientGroup.lift` for `rightHom`; private `centralGenerators` takes `hinv`
-  and lands in `CentralQuotient`; audit probes for the two new outputs appended) — see git log
-  ("State the central quotient of the deck group as a quotient group abbreviation").
-
+  and lands in `CentralQuotient`; audit probes for the two new outputs appended) — `f63f313a`.
 - B08 (N33: `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` without
   `[Module.Free ℤ K] [Module.Finite ℤ K]`; proofs unchanged, green first try; N30–N32, N34
-  re-elaborated, 36/36 signatures, 36/36 axiom lists within the three) — see git log ("State the block
-  coordinates of a square-zero endomorphism without lattice instances").
-
+  re-elaborated, 36/36 signatures, 36/36 axiom lists within the three) — `e1cd88cc`.
 - B14 (N47: no contract change; rebuilt green after B08, 8/8 signatures and axioms; optional polish
   green first try: kernel conjunct of `native_squareZero_character_exact` is
-  `Submodule.ker_liftQ _ _ _`) — see git log ("Read off the kernel of the native square-zero character
-  from the kernel of a quotient lift").
+  `Submodule.ker_liftQ _ _ _`) — `465bbdc2`.
+- Comprehensive gate at `465bbdc2`: green; closure lines 103200 / 41315 (0 LCP, 0 Hopf); receipt
+  section "Amendment packet 2 2026-10-27 (ledger f45b007b…)" appended.
 
 ### Next
-- comprehensive gate (brief), closure lines, receipt section "Amendment packet 2 2026-10-27".
+- none: all boundaries of the packet done, gate green. Remaining: review and the coordinator's merge;
+  K4 consumes the new N29 form after its own recertification (not this seat).
 
 ### Blocked
 - none.

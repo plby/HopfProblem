@@ -785,3 +785,100 @@ no recorded statement changed (statements of the 337 outputs identical modulo wh
   unchanged, all 0 `Shared.Proof.LCP` / 0 `Hopf`.
 - isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` added; `git diff --check
   dda1dd64 HEAD` clean; ledger SHA-256 `8239aa08…41e4` re-verified.
+
+## Amendment packet 2 2026-10-27 (ledger f45b007b…)
+
+Seat: Claude Opus 5.5 (effort high), worktree `/home/goblin/hopf-stage6-algebra-K1-amend-2`, branch
+`seat/stage6-algebra-K1-amend-2`, base `center/native` @ `736d89df`. Ledger SHA-256
+`f45b007b7035f171dfe502d9390e8bc728c7889b690f9ac56e40dce5ba646e8e`, textbook `6394eb56…13c5`,
+decomposition `076fe83b…9f23` verified before editing (GO: ledger review §"Final GO 2026-10-27");
+ledger hash re-verified at the end. Packet: amendment receipt
+`ALGEBRA_K1_SIMPLIFY_2_AMENDMENT_RECEIPT.md` §"Stage-6 re-implementation / revalidation list".
+Signatures: every record block of ledger §2 re-extracted and checked textually (whitespace-normalised,
+docstrings ignored) against the 14 packet files: 338/338 contained, 0 missing. Environment: `pp.all`
+dump (type, module, privacy) of all K1 modules and K1 Unused modules at `736d89df` and after every
+commit.
+
+### B01 — N04 — `2df74a38`
+- `reconstruct_lattice` moved verbatim (statement, proof, namespace, name) to
+  `Unused/Algebra/MarkedLatticeExtensions/Basic.lean` (`module`, `public import` of its source module,
+  `@[expose] public noncomputable section`, in-file `#print axioms`), registered in `Unused.lean` with a
+  docstring line; its two probe lines removed from `Lib/AxiomAudit.lean`.
+- dump: the only change is the module of `reconstruct_lattice` (type and visibility identical).
+- signatures 6/6 (N04), B01 outputs 21; `#print axioms` 21 printed, 20 within the three, 1 axiom-free
+  (`Presentation`); `reconstruct_lattice` in Unused: `[propext, Classical.choice, Quot.sound]`.
+
+### B07 — N29 — `f63f313a`
+- `CentralQuotient` (abbrev, carrier-unused index `_hinv`) and `instGroupCentralQuotient` with the
+  recorded bodies; `centralDeckExtension`, `centralPresentation`, `centralDeck_central`,
+  `centralPresentation_generators` stated over `CentralQuotient D gamma hinv` without `letI`.
+- the six normality installations (two `letI` in definition bodies, four `have :=` in proofs) are gone.
+  In their place: private `centralMk : Deck D →* CentralQuotient D gamma hinv` (`QuotientGroup.mk`,
+  `map_one'`/`map_mul'` by `rfl` through the instance), `centralMk_apply` (`rfl`),
+  `centralMk_eq_one_iff` (from `QuotientGroup.eq`, no normality); `inl` is `centralMk` composed with
+  the charge-one translations; `rightHom` is `QuotientGroup.lift` with the normality proof passed
+  explicitly as its `nN` argument. Rewrites `QuotientGroup.mk_mul`/`mk_pow`/`mk'_apply` became
+  `map_mul`/`map_pow`/`centralMk_apply`; `QuotientGroup.eq_one_iff` became `centralMk_eq_one_iff`.
+  The private `centralGenerators` takes `hinv` and lands in `CentralQuotient`. No other proof step
+  changed.
+- dump: type changes only in N29 declarations and their private helpers / generated auxiliaries
+  (`centralDeckExtension(._proof_2..4)`, `centralPresentation(._proof_1,2, .eq_1)`,
+  `centralDeck_central`, `centralPresentation_generators`, `centralCharge_mk`, `centralGenerators(.congr_simp)`,
+  `centralGenerators_relators`); added `CentralQuotient`, `instGroupCentralQuotient` (+ its 14 generated
+  `_proof_i`), private `centralMk(._proof_1,2)`, `centralMk_apply`, `centralMk_eq_one_iff`.
+- audit: probes for `CentralQuotient`, `instGroupCentralQuotient` appended to `Lib/AxiomAudit.lean`.
+- signatures 10/10 (N29); B07 33 outputs, 33 axiom lists within the three.
+
+### B08 — N33 — `e1cd88cc`
+- `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` without
+  `[Module.Free ℤ K] [Module.Finite ℤ K]`; proofs unchanged (green first try). N30–N32, N34 unchanged.
+- dump: type changes only in the three and the generated `squareZeroBlockEquiv.congr_simp`.
+- signatures 36/36 (N30–N34); B08 36 outputs, 36 axiom lists within the three.
+
+### B14 — N47 — `465bbdc2`
+- no contract change; green against B08 without edits (8/8 signatures, 8/8 axiom lists within the three).
+- optional polish (review suggestion, green first try): the kernel conjunct of
+  `native_squareZero_character_exact` is `Submodule.ker_liftQ _ _ _` (`nativeSquareZeroCharacter` is
+  `squareZeroCharacter`, a `liftQ` of `γ`), replacing a 12-line `ext`/`mem_map` proof. Statement
+  unchanged; dump: no type change.
+
+### Unaffected nodes and the environment
+Dump at `736d89df` against HEAD: every changed row is a declaration named above (N04 module move, N29,
+N33 and their helpers/auxiliaries); no declaration of an unaffected node changed type, module or
+visibility. The N40 general-rank API stays (quotation exception). N24/N25 and the textbook cleanup
+need no Lean.
+
+### Consumer edits and audit files
+- grep of `Lib/`, `Center/`, `Shared/`, `W4W1/`, `Unused/` for `reconstruct_lattice`,
+  `characterKernelTranslations_normal`, `centralDeckExtension`, `centralPresentation`,
+  `centralDeck_central`, `centralPresentation_generators`, `squareZeroBlockEquiv`, `squareZero_block`:
+  no consumer outside their defining modules and the audit (Quotients.lean's own uses are the
+  rewritten proofs). K4 is not touched.
+- `Lib/AxiomAudit.lean`: two `reconstruct_lattice` lines removed (retirement), two N29 probes
+  appended. `Center/Proof/AxiomAudit.lean` unchanged.
+
+### Returns
+None. Every amended record elaborated and was proved as stated.
+
+### Final checks (head `465bbdc2`)
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` → exit 0,
+  `Build completed successfully (10016 jobs).`; 7598 axiom lists, none outside
+  `[propext, Classical.choice, Quot.sound]`; 0 errors, 0 `sorry`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → exit 0,
+  `Build completed successfully (9683 jobs).` (only the sanctioned `sorry` of `Challenge.lean:42`;
+  its axiom list within the three).
+- `#print axioms` of the 338 recorded outputs (§3 names, `import Lib`, `import Center`) → 338 printed,
+  333 within the three, 5 axiom-free, 0 outside.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: `Lib` imports of `Shared|Hopf|Center|W4W1` 0; `Shared` of `Hopf|Center` 0; `Center` of
+  `Hopf` 0; nothing outside `Unused.lean`/`Unused/` imports `Unused`; no
+  `sorry`/`axiom`/`opaque`/`native_decide` added; no edit under `Shared/Proof` or `Hopf/Proof`.
+- `git diff --check 736d89df HEAD` → clean.
+
+### Closure lines (head `465bbdc2`)
+- `W4W1.NativeCircuit Center.Native.mathoverflow_1973_of_native` → 103200 constants, 0 from
+  `Shared.Proof.LCP`, 0 from `Hopf` (unchanged).
+- `Center.Native.Algebra.nativeSplitOrbitHomeomorph` → 41315 (0/0; unchanged).
+- `Center.Native.Algebra.native_exterior_comparisons` → 19373 (0 `Hopf`; unchanged).
+- `Center.Native.Algebra.native_squareZero_character_exact` → 15332 (0/0; was 15334: the kernel
+  conjunct by `Submodule.ker_liftQ` no longer uses the constants of the elementwise proof).
