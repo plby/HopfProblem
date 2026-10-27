@@ -45,15 +45,19 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- FREE boundaries with real inputs: B04, B05, B06, B07, B20, B21, B22, B26, B35, B41, B47, then the
-  adoption boundaries B11–B16, B23, B28 (K3 landed) and B02.
+- Remaining implementable (inputs at head): B02 (N02 native nonextension via N01 in the cap charts),
+  B06, B07 (relative flow field / endpoint transport, FREE), B29 (residue collar; the local
+  diffeomorphism clause needs a local inverse built from `OverlapInverse`'s branch/logInv/torusCoordMap
+  and the capMk covering), then B30, B33, B37, B39, B44 (all consume N29).
 
 ## Blocked / waiting
 
-- K4 N18 (`ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`), K4 N60 (`…NoetherComplement.geometric_charge`,
-  `…signed_unit_framing`): not at head.
-- C5 (all seven records): not at head — B08, B09, B10 and their consumers.
-- C3 records not at head (see receipt).
+- B03: only `ZMod.signed_residue_bijective` landed; `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`
+  are K4 N18 (not at head; K4 also creates the same file).
+- B08, B09, B10, B31: C5 records `ComplexGeometry.CuspFilling.*`, `Center.Native.Complex.CuspFilling.*`,
+  `Center.Native.Complex.nativeSmoothFan`, `NativeFanIndex` not at head.
+- B43: K4 N60 `Center.Native.Algebra.NoetherComplement.geometric_charge`, `…signed_unit_framing`.
+- B46 (needs B31, B43), B49 (needs B43, B46).
 
 ## How to resume
 
