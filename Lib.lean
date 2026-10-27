@@ -923,6 +923,7 @@ import Lib.Topology.MappingTorus.Compact
 import Lib.Topology.Gluing.TruncatedEnd
 import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.Gluing.EqualWinding
+import Lib.Topology.Algebra.AffineTranslationConjugacy
 
 /-!
 # Reusable V10 Section 6 library

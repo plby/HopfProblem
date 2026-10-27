@@ -15216,3 +15216,12 @@ is an evidence command rather than library content.
 #print axioms RadialCap.equal_winding_gluing
 #check @RadialCap.equal_winding_piece_equations
 #print axioms RadialCap.equal_winding_piece_equations
+
+/-! ## `Lib.Topology.Algebra.AffineTranslationConjugacy` (Noether complement B28) -/
+
+#check @AffineTranslation.translationConjugacy
+#print axioms AffineTranslation.translationConjugacy
+#check @AffineTranslation.translationConjugacy_values
+#print axioms AffineTranslation.translationConjugacy_values
+#check @AffineTranslation.translationConjugacy_affine
+#print axioms AffineTranslation.translationConjugacy_affine

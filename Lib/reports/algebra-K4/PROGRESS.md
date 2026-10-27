@@ -36,7 +36,8 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 - B24 — aecf73e4
 - B25 — a22f9f82
 - B26 — d20c0e3d
-- B27 — last commit on the branch
+- B27 — b3a51895
+- B28 — last commit on the branch
 
 ## In progress
 - none (the next boundary starts from a clean tree)

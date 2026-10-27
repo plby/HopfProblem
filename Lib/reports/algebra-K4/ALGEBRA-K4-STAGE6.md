@@ -53,12 +53,13 @@ representation bodies.
 | B24 | aecf73e4 | 2 | `lake.sh build Lib.Topology.MappingTorus.Compact → Build completed successfully (8733 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 | B25 | a22f9f82 | 1 | `lake.sh build Lib.Topology.Gluing.TruncatedEnd → Build completed successfully (1559 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 | B26 | d20c0e3d | 9 | `lake.sh build Lib.Topology.Gluing.RadialRestriction → Build completed successfully (8744 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
-| B27 | this commit | 2 | `lake.sh build Lib.Topology.Gluing.EqualWinding → Build completed successfully (8746 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B27 | b3a51895 | 2 | `lake.sh build Lib.Topology.Gluing.EqualWinding → Build completed successfully (8746 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B28 | this commit | 3 | `lake.sh build Lib.Topology.Algebra.AffineTranslationConjugacy → Build completed successfully (2640 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
-None so far (no boundary stopped). One elaboration finding, recorded under "For the ledger"
-(N26 `RadialCap.restrictionHomeomorph`).
+None so far (no boundary stopped). Elaboration observations (definitions whose bodies use section
+instances) are recorded under "For the ledger".
 
 ## Final check and closure lines
 
@@ -66,20 +67,22 @@ Pending.
 
 ## For the ledger
 
-- **N26 `RadialCap.restrictionHomeomorph` (B26, d20c0e3d).** The declaration text is the recorded
-  one byte for byte (same section `variable` block, same header). Its elaborated type nevertheless
-  differs from the section-4 stub elaboration: a definition includes the section instance
-  variables its body uses, and the body needs `[CompactSpace A] [T2Space O]` (through
-  `isClosed_truncated_end`, to know that `O ∖ e(A × (0, r₀])` is open). The stub (body `sorry`)
-  elaborates without these two binders, and that stub type is false: take `A = ℕ`,
-  `O = (ℕ × (0,1)) ∪ {∞}` with basic neighbourhoods of `∞` given by `{∞} ∪ {(n,t) : n ≥ N,
-  |t − 3/4| < 1/(n+1)}`, `e` the inclusion, `C = A × (0,1)` with height the radius, `τ = id`,
-  `ρ = 1/4`, `r₀ = 7/8`, `r₁ = 15/16`; then `e(A × (0,1/4])` is closed but `O ∖ e(A × (0,7/8])`
-  is not open, so the comparison map (pinned by `restrictionHomeomorph_values`) is not open.
-  The only consumer, N27, has `T2Space O` in its section and its `A = D.Total c` is compact under
-  its finite-dimensional lattice hypotheses, so the consumer text is unaffected. Suggested
-  Stage-5 typing correction: state the two binders on the declaration explicitly, or record the
-  elaborated type with them.
+- **Definitions whose bodies use section instance variables (N26 `RadialCap.restrictionHomeomorph`,
+  N28 `AffineTranslation.translationConjugacy`).** The declaration texts are the recorded ones byte
+  for byte (same section `variable` blocks, same headers). A definition includes the section
+  instance variables its body uses, so the elaborated types carry `[CompactSpace A] [T2Space O]`
+  (N26: the body needs `isClosed_truncated_end` to know that `O ∖ e(A × (0, r₀])` is open) resp.
+  `[AddCommGroup E] [IsTopologicalAddGroup E]` (N28: the body adds in `E`). The seat's
+  signature comparison elaborates each record with a `sorry` body and therefore reports these
+  binders as missing; with any real body they are present, as in the section-4 receipt modules
+  ("every replacement supplies the … representation body"). Both binder sets are necessary: the
+  N28 type without them would admit the identity, contradicting `translationConjugacy_values`;
+  for N26 without them, `A = ℕ`, `O = (ℕ × (0,1)) ∪ {∞}` with basic neighbourhoods
+  `{∞} ∪ {(n,t) : n ≥ N, |t − 3/4| < 1/(n+1)}` of `∞`, `e` the inclusion, `C = A × (0,1)` with
+  height the radius, `τ = id`, `ρ = 1/4`, `r₀ = 7/8`, `r₁ = 15/16` makes `e(A × (0,1/4])` closed
+  but `O ∖ e(A × (0,7/8])` not open, so the comparison pinned by `restrictionHomeomorph_values`
+  is not open. Consumers are unaffected (N27 has `T2Space O` and a compact `D.Total c`).
+  Suggestion for a later amendment: state such binders on the declaration itself.
 
 ## For the owner
 
