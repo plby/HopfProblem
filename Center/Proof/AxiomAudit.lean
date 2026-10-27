@@ -2459,3 +2459,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.latticeNilpotent
 #check @Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image
 #print axioms Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B19) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.directedEdges
+#print axioms Center.Native.Algebra.SmoothFillingGauge.directedEdges
+#check @Center.Native.Algebra.SmoothFillingGauge.fan_locally_finite
+#print axioms Center.Native.Algebra.SmoothFillingGauge.fan_locally_finite
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeTriangle
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeTriangle
+#check @Center.Native.Algebra.SmoothFillingGauge.native_geometric_inputs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_geometric_inputs
+#check @Center.Native.Algebra.SmoothFillingGauge.retained_fan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.retained_fan

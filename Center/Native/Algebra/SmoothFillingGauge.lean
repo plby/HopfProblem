@@ -7,6 +7,7 @@ import Center.Native.Smooth.ClosedCenter
 import Center.Native.ClosedCenterData
 import Center.Native.DeckGroupCharacter
 import Center.Native.Algebra.MappingTorusTranslations
+import Lib.Topology.Equivariant.AffineSections
 
 /-!
 # The smooth filling gauge of the native center
@@ -95,5 +96,165 @@ theorem coinvariants_native_comparison (x : Λ) :
   coinvariantCoordinates (nativeData.image.mkQ (latticeCoordinates x))=
     integralCoinvariantCoordinates (Submodule.Quotient.mk x) := by
   rw [coinvariantCoordinates_mk, integralCoinvariantCoordinates_mk]
+
+/-! ### The native base, the retained fan and the installed end -/
+
+/-- The triangle of the periodic `A₂` triangulation underlying a maximal cone. -/
+def nativeTriangle (s : ToricCap.Tri) : Set (Fin 2 → ℝ) :=
+  convexHull ℝ (Set.range (fun i : Fin 3 =>
+    ![(ToricCap.ray s i 0:ℝ),(ToricCap.ray s i 1:ℝ)]))
+
+/-- The directed edge marks `e_w`, `e_δ - e_w`, `-e_δ`. -/
+def directedEdges : Fin 3 → Λ := ![ew,eδ-ew,-eδ]
+
+/-- The retained fan: both triangle families with all rays at height one, each cone unimodular,
+and every cone a translate of one of the two cones at the origin. -/
+theorem retained_fan (a b : ℤ) (s : ToricCap.Tri) :
+  ToricCap.ray (a,b,true)=![![a,b,1],![a+1,b,1],![a,b+1,1]] ∧
+  ToricCap.ray (a,b,false)=![![a+1,b,1],![a,b+1,1],![a+1,b+1,1]] ∧
+  (∀ i, ToricCap.ray s i 2=1) ∧
+  (Matrix.det (ToricCap.ray s)=1 ∨ Matrix.det (ToricCap.ray s)=-1) ∧
+  s=ToricCap.shift (s.1,s.2.1) (0,0,s.2.2) := by
+  refine ⟨by simp [ToricCap.ray], by simp [ToricCap.ray], ToricCap.ray_height s, ?_, ?_⟩
+  · rcases s with ⟨a, b, u⟩
+    cases u
+    · right
+      rw [show Matrix.det (ToricCap.ray (a, b, false)) =
+        Matrix.det (Matrix.of ![![a + 1, b, 1], ![a, b + 1, 1], ![a + 1, b + 1, 1]]) from rfl,
+        Matrix.det_fin_three]
+      simp; ring
+    · left
+      rw [show Matrix.det (ToricCap.ray (a, b, true)) =
+        Matrix.det (Matrix.of ![![a, b, 1], ![a + 1, b, 1], ![a, b + 1, 1]]) from rfl,
+        Matrix.det_fin_three]
+      simp; ring
+  · rcases s with ⟨a, b, u⟩
+    simp [ToricCap.shift]
+
+/-- Every triangle lies in its unit box. -/
+private theorem nativeTriangle_subset (s : ToricCap.Tri) :
+    nativeTriangle s ⊆ {y | (s.1 : ℝ) ≤ y 0 ∧ y 0 ≤ s.1 + 1 ∧ (s.2.1 : ℝ) ≤ y 1 ∧ y 1 ≤ s.2.1 + 1} := by
+  apply convexHull_min
+  · rintro _ ⟨i, rfl⟩
+    have h0 := ToricCap.ray_zero_bounds s i
+    have h1 := ToricCap.ray_one_bounds s i
+    simp only [Set.mem_ofPred_eq, Matrix.cons_val_zero, Matrix.cons_val_one]
+    exact ⟨by exact_mod_cast h0.1, by exact_mod_cast h0.2, by exact_mod_cast h1.1,
+      by exact_mod_cast h1.2⟩
+  · intro y hy z hz α β hα hβ hαβ
+    simp only [Set.mem_ofPred_eq, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at hy hz ⊢
+    obtain ⟨y0l, y0u, y1l, y1u⟩ := hy
+    obtain ⟨z0l, z0u, z1l, z1u⟩ := hz
+    have e0 : α * (s.1 : ℝ) + β * s.1 = s.1 := by rw [← add_mul, hαβ, one_mul]
+    have e1 : α * (s.2.1 : ℝ) + β * s.2.1 = s.2.1 := by rw [← add_mul, hαβ, one_mul]
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · linarith [mul_le_mul_of_nonneg_left y0l hα, mul_le_mul_of_nonneg_left z0l hβ]
+    · linarith [mul_le_mul_of_nonneg_left y0u hα, mul_le_mul_of_nonneg_left z0u hβ]
+    · linarith [mul_le_mul_of_nonneg_left y1l hα, mul_le_mul_of_nonneg_left z1l hβ]
+    · linarith [mul_le_mul_of_nonneg_left y1u hα, mul_le_mul_of_nonneg_left z1u hβ]
+
+/-- The triangles of the retained fan form a locally finite family. -/
+theorem fan_locally_finite : LocallyFinite nativeTriangle := by
+  intro x
+  refine ⟨Metric.ball x 1, Metric.ball_mem_nhds x one_pos, ?_⟩
+  have hA : ∀ j : Fin 2, {a : ℤ | x j - 2 < a ∧ (a : ℝ) < x j + 1}.Finite := by
+    intro j
+    refine (Set.finite_Icc (⌊x j⌋ - 2) (⌊x j⌋ + 1)).subset fun a ha => ?_
+    have h1 := Int.floor_le (x j)
+    have h2 := Int.lt_floor_add_one (x j)
+    constructor
+    · have : (⌊x j⌋ : ℝ) - 2 < a := by linarith [ha.1]
+      exact_mod_cast (show ⌊x j⌋ - 2 ≤ a from by
+        have : (⌊x j⌋ - 2 : ℤ) < a + 1 := by
+          have h : ((⌊x j⌋ - 2 : ℤ) : ℝ) < a + 1 := by push_cast; linarith [ha.1]
+          exact_mod_cast h
+        omega)
+    · have : (a : ℝ) < ⌊x j⌋ + 2 := by linarith [ha.2]
+      have : a < ⌊x j⌋ + 2 := by exact_mod_cast this
+      omega
+  refine ((hA 0).prod ((hA 1).prod (Set.finite_univ (α := Bool)))).subset ?_
+  rintro ⟨a, b, u⟩ ⟨y, hyT, hyB⟩
+  have hbox := nativeTriangle_subset (a, b, u) hyT
+  have hd0 : |y 0 - x 0| < 1 := by
+    have := (dist_le_pi_dist y x 0).trans_lt (Metric.mem_ball.1 hyB)
+    rwa [Real.dist_eq] at this
+  have hd1 : |y 1 - x 1| < 1 := by
+    have := (dist_le_pi_dist y x 1).trans_lt (Metric.mem_ball.1 hyB)
+    rwa [Real.dist_eq] at this
+  rw [abs_lt] at hd0 hd1
+  simp only [Set.mem_ofPred_eq] at hbox
+  exact ⟨⟨by linarith [hbox.2.1], by linarith [hbox.1]⟩,
+    ⟨by linarith [hbox.2.2.2], by linarith [hbox.2.2.1]⟩, Set.mem_univ _⟩
+
+/-- The native geometric inputs: the proper base action with precise slices and a Hausdorff
+paracompact quotient, the installed smooth structures, the compact cusp section and the closed
+smaller ends. -/
+theorem native_geometric_inputs :
+  ProperlyDiscontinuousSMul Γ UpperHalfPlane ∧
+  _root_.EquivariantAffine.PreciseSlices Γ UpperHalfPlane ∧
+  T2Space (MulAction.orbitRel.Quotient Γ UpperHalfPlane) ∧
+  ParacompactSpace (MulAction.orbitRel.Quotient Γ UpperHalfPlane) ∧
+  IsManifold (𝓘(ℝ,ModelSpace)) ∞ OpenCenter ∧
+  IsManifold (𝓘(ℝ,ModelSpace)) ∞ ToricCap.Cap ∧
+  CompactSpace MappingTorus ∧
+  ∀ b : ℝ, 0 < b → b < 1 →
+    IsClosed (toricCusp.toCuspCapData.cuspEnd '' {q : MappingTorus × Collar | (q.2:ℝ) ≤ b}) := by
+  have hT2 : T2Space (MulAction.orbitRel.Quotient Γ UpperHalfPlane) := inferInstance
+  have hSC : SecondCountableTopology (MulAction.orbitRel.Quotient Γ UpperHalfPlane) :=
+    (MulAction.isOpenQuotientMap_quotientMk (Γ := Γ) (T := UpperHalfPlane)).isQuotientMap.secondCountableTopology
+      (MulAction.isOpenQuotientMap_quotientMk (Γ := Γ) (T := UpperHalfPlane)).isOpenMap
+  have hLC : LocallyCompactSpace (MulAction.orbitRel.Quotient Γ UpperHalfPlane) :=
+    (MulAction.isOpenQuotientMap_quotientMk (Γ := Γ) (T := UpperHalfPlane)).locallyCompactSpace
+  have hcompact : CompactSpace MappingTorus := by
+    have := (MappingTorusTranslations.nativeData.total_topology paperData.cuspShift).2.2
+    exact MappingTorusTranslations.nativeHomeomorph.compactSpace
+  refine ⟨inferInstance, ?_, hT2, ?_, inferInstance, inferInstance, hcompact, ?_⟩
+  · letI : TopologicalSpace Γ := ⊥
+    haveI : DiscreteTopology Γ := ⟨rfl⟩
+    haveI : ProperSMul Γ UpperHalfPlane :=
+      (properlyDiscontinuousSMul_iff_properSMul).1 inferInstance
+    exact _root_.EquivariantAffine.preciseSlices_of_proper
+  · have _ := hSC
+    have _ := hLC
+    infer_instance
+  · intro b hb0 hb1
+    set D := toricCusp.toCuspCapData
+    have hemb := D.cuspEnd_isOpenEmbedding
+    rcases le_or_gt b (1 / 2) with hb | hb
+    · have hset : {q : MappingTorus × Collar | (q.2:ℝ) ≤ b} =
+          {q | (q.2 : ℝ) ≤ 1 / 2} \ {q | b < (q.2 : ℝ)} := by
+        ext q; simp only [Set.mem_ofPred_eq, Set.mem_diff, not_lt]
+        constructor
+        · intro h; exact ⟨h.trans hb, h⟩
+        · intro h; exact h.2
+      rw [hset, Set.image_diff hemb.injective]
+      exact D.isClosed_inner.sdiff (hemb.isOpenMap _
+        (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)))
+    · have hset : {q : MappingTorus × Collar | (q.2:ℝ) ≤ b} =
+          {q | (q.2 : ℝ) ≤ 1 / 2} ∪ (Set.univ ×ˢ {r : Collar | 1 / 2 ≤ (r : ℝ) ∧ (r : ℝ) ≤ b}) := by
+        ext q; simp only [Set.mem_ofPred_eq, Set.mem_union, Set.mem_prod, Set.mem_univ, true_and]
+        constructor
+        · intro h
+          rcases le_or_gt (q.2 : ℝ) (1 / 2) with h' | h'
+          · exact Or.inl h'
+          · exact Or.inr ⟨h'.le, h⟩
+        · rintro (h | h)
+          · exact h.trans hb.le
+          · exact h.2
+      have hK : IsCompact {r : Collar | 1 / 2 ≤ (r : ℝ) ∧ (r : ℝ) ≤ b} := by
+        rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
+        have : ((↑) : Collar → ℝ) '' {r : Collar | 1 / 2 ≤ (r : ℝ) ∧ (r : ℝ) ≤ b} =
+            Set.Icc (1 / 2) b := by
+          ext y
+          constructor
+          · rintro ⟨r, hr, rfl⟩; exact hr
+          · intro h; exact ⟨⟨y, by linarith [h.1], by linarith [h.2]⟩, h, rfl⟩
+        rw [this]
+        exact isCompact_Icc
+      have _ : T2Space OpenCenter :=
+        (LatticeData.openCenterHypotheses_of_baseDiscreteness paperData baseDiscreteness).t2Space
+      rw [hset, Set.image_union]
+      exact D.isClosed_inner.union
+        ((isCompact_univ.prod hK).image hemb.continuous).isClosed
 
 end Center.Native.Algebra.SmoothFillingGauge

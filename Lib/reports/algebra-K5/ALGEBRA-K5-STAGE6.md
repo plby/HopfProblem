@@ -55,6 +55,7 @@ Summary of the missing ones:
 | B38 | (commit `B38` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslationRestriction` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B42 | (commit `B42` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslatedMeridian` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B18 | (commit `B18` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
+| B19 | (commit `B19` subject in `git log`) | 5/5 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -69,6 +70,7 @@ Summary of the missing ones:
 - B41: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`; `Mathlib.Algebra.Group.Subgroup.Lattice` is added for `Subgroup.closure`.
 - B47: the recorded `open scoped ContDiff Manifold …` does not elaborate with the recorded imports; the file opens `BigOperators Matrix`.
 - B03: own output `ZMod.signed_residue_bijective` only. The other two recorded outputs `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` are the frozen K4 N18 contract (destination: this same file), not at head: SUPPLIER WAIT on K4 Stage 6 (`seat/stage6-algebra-K4` creates this file too — merging the two branches needs the two file contents concatenated).
+- B19: `Lib.Topology.Equivariant.AffineSections` is added to the imports (the recorded `EquivariantAffine.PreciseSlices` lives there). Closed smaller ends: for b ≤ 1/2 the end of radius b is the closed inner half minus the open image of radii > b; for b > 1/2 it is the inner half union the compact image of radii in [1/2, b].
 
 ## Returns and supplier waits
 
