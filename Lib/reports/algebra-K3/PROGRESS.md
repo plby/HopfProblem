@@ -9,7 +9,49 @@ of the boundary (`#check` + `#print axioms` from an importing file), register th
 `Lib.lean` / `Center.lean` and its outputs in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`,
 append the receipt entry, commit (one boundary per commit).
 
-## Done
+## Amendment packet 2026-10-27 (ledger cff9368f…) — in progress
+
+Brief: `/home/goblin/seats/stage6-algebra-K3-amend/SEAT.md`. Base `736d89df` (center/native), branch
+`seat/stage6-algebra-K3-amend`. Frozen: ledger `cff9368f521162089f96dd10b650692c8417f2bf50ba961a50d1bf140c820bbb`,
+textbook `9011272d…e39`, decomposition `12c00f1e…a155a2e` (all verified); GO = "Final GO 2026-10-27" of
+`LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER_REVIEW.md` (§5 = the work list). Source deltas are exactly the
+reviewed scratch overlays `/home/goblin/seats/amend-algebra-K3-review/scratch/overlay-src/` (diff
+against HEAD = the restatements + promotion + corollary only).
+
+Plan, one commit per boundary in ledger order (registrations append a section per boundary at the
+end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base: all within
+`[propext, Classical.choice, Quot.sound]`):
+
+| Step | Boundary | Work | Commit |
+|---|---|---|---|
+| 1 | B04 | register 13 outputs || done (this step's commit; see `git log`) |
+| 2 | B06 | register 3 | |
+| 3 | B08 | register 1 | |
+| 4 | B12 | `interpolate_covariant` public; register 2 | |
+| 5 | B14 | register 2 | |
+| 6 | B16 | register 1 | |
+| 7 | B19 | register 2 | |
+| 8 | B22 | register 5 | |
+| 9 | B23 | `boundary_extension` without `hb hr`; register 8 | |
+| 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` | |
+| 11 | B25 | `end_family_extension` | |
+| 12 | B26 | register 3 | |
+| 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) | |
+| 14 | B28 | register 5 | |
+| 15 | B29 | register 4 | |
+| 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` | |
+| 17 | B34 | add `preciseSlices_of_proper`; register | |
+| 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 | |
+| 19 | B37 | register 2 | |
+| 20 | B38 | `realize_smooth`; register 4 | |
+| 21 | B44 | register 2 | |
+| 22 | B53 | `native_smooth_gluing_of_extension` without `heq` | |
+| 23 | — | receipt section, final gate, env diff, closure lines | |
+
+Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
+from `EnvDump.lean`; prepared Unused files in `unused/`).
+
+## Done (original packet)
 
 - B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
   section group, isotopy.

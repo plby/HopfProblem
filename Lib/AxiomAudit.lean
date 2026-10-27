@@ -14976,3 +14976,32 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.bivectorMatrix_invariant
 #check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
 #print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.LatticeModelManifold` (B04) -/
+
+#check @MappingTorus.LatticeModel.Data.affineLift
+#print axioms MappingTorus.LatticeModel.Data.affineLift
+#check @MappingTorus.LatticeModel.Data.monodromy_mem
+#print axioms MappingTorus.LatticeModel.Data.monodromy_mem
+#check @MappingTorus.LatticeModel.Data.monodromy_zpow_linear
+#print axioms MappingTorus.LatticeModel.Data.monodromy_zpow_linear
+#check @MappingTorus.LatticeModel.Data.affineLift_zpow_contDiff
+#print axioms MappingTorus.LatticeModel.Data.affineLift_zpow_contDiff
+#check @MappingTorus.LatticeModel.Data.point_eq_point_iff
+#print axioms MappingTorus.LatticeModel.Data.point_eq_point_iff
+#check @MappingTorus.LatticeModel.Data.projection
+#print axioms MappingTorus.LatticeModel.Data.projection
+#check @MappingTorus.LatticeModel.Data.point_surjective
+#print axioms MappingTorus.LatticeModel.Data.point_surjective
+#check @MappingTorus.LatticeModel.Data.continuous_point
+#print axioms MappingTorus.LatticeModel.Data.continuous_point
+#check @MappingTorus.LatticeModel.Data.isOpenMap_point
+#print axioms MappingTorus.LatticeModel.Data.isOpenMap_point
+#check @MappingTorus.LatticeModel.Data.deckGroup
+#print axioms MappingTorus.LatticeModel.Data.deckGroup
+#check @MappingTorus.LatticeModel.Data.projection_isQuotientCoveringMap
+#print axioms MappingTorus.LatticeModel.Data.projection_isQuotientCoveringMap
+#check @MappingTorus.LatticeModel.Data.torusHomeomorph
+#print axioms MappingTorus.LatticeModel.Data.torusHomeomorph
+#check @MappingTorus.LatticeModel.Data.torusHomeomorph_base
+#print axioms MappingTorus.LatticeModel.Data.torusHomeomorph_base
