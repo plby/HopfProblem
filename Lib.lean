@@ -911,6 +911,7 @@ import Lib.Topology.Toric.LogarithmicShear
 import Lib.Geometry.Manifold.SmoothLocalization
 import Lib.Geometry.Manifold.Flow.Continuation
 import Lib.Topology.Covering.CyclicAffine
+import Lib.Topology.Covering.FreeProductDiagonal
 
 /-!
 # Reusable V10 Section 6 library

@@ -18,6 +18,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B28 external adoption (K3 landed outputs) — receipt-only commit.
 - B20 `Lib.Topology.Covering.CyclicAffine` — committed (subject in `git log`).
 - B21 `Lib.GroupTheory.FreeProduct.Torsion` — committed (subject in `git log`).
+- B22 `Lib.Topology.Covering.FreeProductDiagonal` — committed (subject in `git log`).
 
 ## In progress
 

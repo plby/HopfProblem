@@ -15163,3 +15163,10 @@ is an evidence command rather than library content.
 
 #check @Monoid.CoprodI.nontrivial_torsion_conjugate_factor
 #print axioms Monoid.CoprodI.nontrivial_torsion_conjugate_factor
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.FreeProductDiagonal` (B22) -/
+
+#check @FreeProductDiagonal.free_proper_diagonal
+#print axioms FreeProductDiagonal.free_proper_diagonal
+#check @FreeProductDiagonal.quotient_cover
+#print axioms FreeProductDiagonal.quotient_cover
