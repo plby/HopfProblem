@@ -140,6 +140,7 @@ import Center.Native.Complex.Nondegeneracy
 import Center.Native.Complex.PeriodPlane
 import Center.Native.Complex.PeriodOpenCenter
 import Center.Native.Complex.Freedom
+import Center.Native.Complex.CuspFrame
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2564,3 +2565,44 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.normalized_graph_canonicity
 #check @Center.Native.Complex.graph_freedom_exact
 #print axioms Center.Native.Complex.graph_freedom_exact
+
+/-! ## Native logarithmic periods on a common cusp disc -/
+
+#check @Center.Native.Complex.NativeCuspData
+#print axioms Center.Native.Complex.NativeCuspData
+#check @Center.Native.Complex.nativeCuspData
+#print axioms Center.Native.Complex.nativeCuspData
+#check @Center.Native.Complex.nativeCuspCorrection
+#print axioms Center.Native.Complex.nativeCuspCorrection
+#check @Center.Native.Complex.nativeLogPeriodMatrix
+#print axioms Center.Native.Complex.nativeLogPeriodMatrix
+#check @Center.Native.Complex.nativeLogPeriod_original_columns
+#print axioms Center.Native.Complex.nativeLogPeriod_original_columns
+#check @Center.Native.Complex.nativeLogPeriod_shift
+#print axioms Center.Native.Complex.nativeLogPeriod_shift
+#check @Center.Native.Complex.nativeLogPeriod_exponential
+#print axioms Center.Native.Complex.nativeLogPeriod_exponential
+#check @Center.Native.Complex.NativeCuspData.mk
+#print axioms Center.Native.Complex.NativeCuspData.mk
+#check @Center.Native.Complex.NativeCuspData.radius
+#print axioms Center.Native.Complex.NativeCuspData.radius
+#check @Center.Native.Complex.NativeCuspData.positive
+#print axioms Center.Native.Complex.NativeCuspData.positive
+#check @Center.Native.Complex.NativeCuspData.less_one
+#print axioms Center.Native.Complex.NativeCuspData.less_one
+#check @Center.Native.Complex.NativeCuspData.h
+#print axioms Center.Native.Complex.NativeCuspData.h
+#check @Center.Native.Complex.NativeCuspData.m
+#print axioms Center.Native.Complex.NativeCuspData.m
+#check @Center.Native.Complex.NativeCuspData.b
+#print axioms Center.Native.Complex.NativeCuspData.b
+#check @Center.Native.Complex.NativeCuspData.h_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.h_holomorphic
+#check @Center.Native.Complex.NativeCuspData.m_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.m_holomorphic
+#check @Center.Native.Complex.NativeCuspData.b_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.b_holomorphic
+#check @Center.Native.Complex.NativeCuspData.normalized
+#print axioms Center.Native.Complex.NativeCuspData.normalized
+#check @Center.Native.Complex.NativeCuspData.expansion
+#print axioms Center.Native.Complex.NativeCuspData.expansion

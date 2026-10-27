@@ -8376,7 +8376,7 @@ end
 
 ### N29 — exact freedom of the graph functions
 
-**Complete in this boundary commit.** Both exact frozen theorems are implemented
+**Complete in `96d2160f`.** Both exact frozen theorems are implemented
 in `Center/Native/Complex/Freedom.lean` with the sole recorded import. The three
 normalized functions are unique by N17, N22 and N23. N23's constant-freedom
 equivalence and N26's exact admissibility criterion give the unique admissible
@@ -8399,4 +8399,38 @@ Proof stand-ins: 0; git diff --check: PASS
 Source SHA-256: `db7f9e10c169d5555a6bc5a1f60c28e7893e9b15aa2f874ad9120bbe272dc4a9`.
 **40 of 51 boundaries are complete.** Next: N30, then N33, N35, N38, N40,
 N41, N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N30 — the marked logarithmic periods
+
+**Complete in this boundary commit.** All nineteen outputs, including the
+NativeCuspData constructor and projections, are implemented in
+`Center/Native/Complex/CuspFrame.lean` with the sole recorded import.
+The common radius is smaller than the three analytic germ radii, one and the
+exponential threshold for their common cusp height. The exact norm of the native
+exponential makes the expansions hold at every point satisfying the recorded
+norm bound. Adding the constant to the normalized second germ gives `b 0 = c`.
+Substitution gives the original four period columns. Exponential periodicity gives
+the monodromy shift identity. The literal native nilpotent is square-zero, so its
+exponential series has just two terms; matrix multiplication proves the positive
+exponential untwisting identity. All three local helpers are private. No warning,
+new supplier, hypothesis or return.
+
+```text
+6 complete public headers, full structure and 2 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspFrame
+Build completed successfully (9081 jobs).
+Separate importing consumer: 19 full written types and 2 representation equations, exit 0
+19 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9610 jobs).
+1046 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `bc5c429e29b8b55c25d14668be7b5a78c95231bc1d1bb58d47354f39e5a8dbd5`.
+**41 of 51 boundaries are complete.** Next: N33, then N35, N38, N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
 final comprehensive checks remain due.
