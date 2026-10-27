@@ -44,7 +44,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 || done (this step's commit; see `git log`) |
 | 19 | B37 | register 2 || done (this step's commit; see `git log`) |
 | 20 | B38 | `realize_smooth`; register 4 || done (this step's commit; see `git log`) |
-| 21 | B44 | register 2 | |
+| 21 | B44 | register 2 || done (this step's commit; see `git log`) |
 | 22 | B53 | `native_smooth_gluing_of_extension` without `heq` | |
 | 23 | — | receipt section, final gate, env diff, closure lines | |
 

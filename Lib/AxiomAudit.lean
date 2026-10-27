@@ -15113,3 +15113,10 @@ is an evidence command rather than library content.
 #print axioms EquivariantTranslation.Data.exists_adjust
 #check @EquivariantTranslation.Data.interpolate_equivariant
 #print axioms EquivariantTranslation.Data.interpolate_equivariant
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.Convention` (B44) -/
+
+#check @MappingTorus.torusCongr
+#print axioms MappingTorus.torusCongr
+#check @MappingTorus.torusCongr_mk
+#print axioms MappingTorus.torusCongr_mk
