@@ -160,6 +160,11 @@ import Center.Native.Algebra.NoetherComplement.EqualWinding
 import Center.Native.Algebra.NoetherComplement.MeridianDisc
 import Center.Native.Algebra.NoetherComplement.Meridian
 import Center.Native.Algebra.NoetherComplement.SignedCharge
+import Center.Native.Algebra.ProjectorExchangeCore
+import Center.Native.Algebra.NoetherComplement.CoreFlag
+import Center.Native.Algebra.NoetherComplement.CorePairing
+import Center.Native.Algebra.NoetherComplement.CoreInverse
+import Center.Native.Algebra.NoetherComplement.Nilpotents
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2781,3 +2786,212 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.geometric_charge
 #check @Center.Native.Algebra.NoetherComplement.signed_unit_framing
 #print axioms Center.Native.Algebra.NoetherComplement.signed_unit_framing
+
+/-! ## `Center.Native.Algebra.ProjectorExchangeCore`, `Center.Native.Algebra.NoetherComplement.CoreFlag`, `Center.Native.Algebra.NoetherComplement.CorePairing`, `Center.Native.Algebra.NoetherComplement.CoreInverse`, `Center.Native.Algebra.NoetherComplement.Nilpotents` (Noether complement B61_CORE) -/
+
+#check @Center.Native.Algebra.NoetherComplement.primitive_flag
+#print axioms Center.Native.Algebra.NoetherComplement.primitive_flag
+#check @Center.Native.Algebra.NoetherComplement.annihilator_flag
+#print axioms Center.Native.Algebra.NoetherComplement.annihilator_flag
+#check @Center.Native.ProjectorExchangeCore.V0
+#print axioms Center.Native.ProjectorExchangeCore.V0
+#check @Center.Native.ProjectorExchangeCore.gammaLine
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine
+#check @Center.Native.ProjectorExchangeCore.gammaInV0
+#print axioms Center.Native.ProjectorExchangeCore.gammaInV0
+#check @Center.Native.ProjectorExchangeCore.U_V
+#print axioms Center.Native.ProjectorExchangeCore.U_V
+#check @Center.Native.ProjectorExchangeCore.qV
+#print axioms Center.Native.ProjectorExchangeCore.qV
+#check @Center.Native.ProjectorExchangeCore.uV
+#print axioms Center.Native.ProjectorExchangeCore.uV
+#check @Center.Native.ProjectorExchangeCore.wV
+#print axioms Center.Native.ProjectorExchangeCore.wV
+#check @Center.Native.ProjectorExchangeCore.V0_span
+#print axioms Center.Native.ProjectorExchangeCore.V0_span
+#check @Center.Native.ProjectorExchangeCore.gammaLine_le_V0
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine_le_V0
+#check @Center.Native.ProjectorExchangeCore.V0_invariant
+#print axioms Center.Native.ProjectorExchangeCore.V0_invariant
+#check @Center.Native.ProjectorExchangeCore.gammaLine_invariant
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine_invariant
+#check @Center.Native.ProjectorExchangeCore.basisV
+#print axioms Center.Native.ProjectorExchangeCore.basisV
+#check @Center.Native.ProjectorExchangeCore.basisV_apply
+#print axioms Center.Native.ProjectorExchangeCore.basisV_apply
+#check @Center.Native.ProjectorExchangeCore.basisV_coordinates
+#print axioms Center.Native.ProjectorExchangeCore.basisV_coordinates
+#check @Center.Native.ProjectorExchangeCore.freeUV
+#print axioms Center.Native.ProjectorExchangeCore.freeUV
+#check @Center.Native.ProjectorExchangeCore.finiteUV
+#print axioms Center.Native.ProjectorExchangeCore.finiteUV
+#check @Center.Native.ProjectorExchangeCore.finrank_UV
+#print axioms Center.Native.ProjectorExchangeCore.finrank_UV
+#check @Center.Native.ProjectorExchangeCore.actionV
+#print axioms Center.Native.ProjectorExchangeCore.actionV
+#check @Center.Native.ProjectorExchangeCore.actionV_quotient
+#print axioms Center.Native.ProjectorExchangeCore.actionV_quotient
+#check @Center.Native.ProjectorExchangeCore.K
+#print axioms Center.Native.ProjectorExchangeCore.K
+#check @Center.Native.ProjectorExchangeCore.deltaLine
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine
+#check @Center.Native.ProjectorExchangeCore.deltaInK
+#print axioms Center.Native.ProjectorExchangeCore.deltaInK
+#check @Center.Native.ProjectorExchangeCore.U_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.U_Lambda
+#check @Center.Native.ProjectorExchangeCore.qLambda
+#print axioms Center.Native.ProjectorExchangeCore.qLambda
+#check @Center.Native.ProjectorExchangeCore.euK
+#print axioms Center.Native.ProjectorExchangeCore.euK
+#check @Center.Native.ProjectorExchangeCore.ewK
+#print axioms Center.Native.ProjectorExchangeCore.ewK
+#check @Center.Native.ProjectorExchangeCore.deltaLine_le_K
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine_le_K
+#check @Center.Native.ProjectorExchangeCore.K_invariant
+#print axioms Center.Native.ProjectorExchangeCore.K_invariant
+#check @Center.Native.ProjectorExchangeCore.deltaLine_invariant
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine_invariant
+#check @Center.Native.ProjectorExchangeCore.basisLambda
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda
+#check @Center.Native.ProjectorExchangeCore.basisLambda_apply
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda_apply
+#check @Center.Native.ProjectorExchangeCore.basisLambda_coordinates
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda_coordinates
+#check @Center.Native.ProjectorExchangeCore.freeULambda
+#print axioms Center.Native.ProjectorExchangeCore.freeULambda
+#check @Center.Native.ProjectorExchangeCore.finiteULambda
+#print axioms Center.Native.ProjectorExchangeCore.finiteULambda
+#check @Center.Native.ProjectorExchangeCore.actionLambda
+#print axioms Center.Native.ProjectorExchangeCore.actionLambda
+#check @Center.Native.ProjectorExchangeCore.actionLambda_quotient
+#print axioms Center.Native.ProjectorExchangeCore.actionLambda_quotient
+#check @Center.Native.ProjectorExchangeCore.evaluation
+#print axioms Center.Native.ProjectorExchangeCore.evaluation
+#check @Center.Native.ProjectorExchangeCore.evaluation_quotient
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_quotient
+#check @Center.Native.ProjectorExchangeCore.evaluationEquiv
+#print axioms Center.Native.ProjectorExchangeCore.evaluationEquiv
+#check @Center.Native.ProjectorExchangeCore.evaluationEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.evaluationEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.evaluationRightEquiv
+#print axioms Center.Native.ProjectorExchangeCore.evaluationRightEquiv
+#check @Center.Native.ProjectorExchangeCore.evaluationRightEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.evaluationRightEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.evaluation_dual_basis
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_dual_basis
+#check @Center.Native.ProjectorExchangeCore.evaluation_invariant
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_invariant
+#check @Center.Native.ProjectorExchangeCore.g3
+#print axioms Center.Native.ProjectorExchangeCore.g3
+#check @Center.Native.ProjectorExchangeCore.g4
+#print axioms Center.Native.ProjectorExchangeCore.g4
+#check @Center.Native.ProjectorExchangeCore.gInf
+#print axioms Center.Native.ProjectorExchangeCore.gInf
+#check @Center.Native.ProjectorExchangeCore.native_matrices
+#print axioms Center.Native.ProjectorExchangeCore.native_matrices
+#check @Center.Native.ProjectorExchangeCore.native_descent
+#print axioms Center.Native.ProjectorExchangeCore.native_descent
+#check @Center.Native.Algebra.NoetherComplement.intermediate_dual_matrices
+#print axioms Center.Native.Algebra.NoetherComplement.intermediate_dual_matrices
+#check @Center.Native.ProjectorExchangeCore.rotatedBasisLambda
+#print axioms Center.Native.ProjectorExchangeCore.rotatedBasisLambda
+#check @Center.Native.ProjectorExchangeCore.rotatedBasisLambda_apply
+#print axioms Center.Native.ProjectorExchangeCore.rotatedBasisLambda_apply
+#check @Center.Native.ProjectorExchangeCore.rotated_pairing_matrix
+#print axioms Center.Native.ProjectorExchangeCore.rotated_pairing_matrix
+#check @Center.Native.ProjectorExchangeCore.native_dual_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_dual_transport
+#check @Center.Native.ProjectorExchangeCore.native_rotated_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_rotated_transport
+#check @Center.Native.ProjectorExchangeCore.pullbackV
+#print axioms Center.Native.ProjectorExchangeCore.pullbackV
+#check @Center.Native.ProjectorExchangeCore.native_pullback_matrix
+#print axioms Center.Native.ProjectorExchangeCore.native_pullback_matrix
+#check @Center.Native.ProjectorExchangeCore.native_full_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_full_transport
+#check @Center.Native.ProjectorExchangeCore.n
+#print axioms Center.Native.ProjectorExchangeCore.n
+#check @Center.Native.ProjectorExchangeCore.P
+#print axioms Center.Native.ProjectorExchangeCore.P
+#check @Center.Native.ProjectorExchangeCore.F
+#print axioms Center.Native.ProjectorExchangeCore.F
+#check @Center.Native.ProjectorExchangeCore.nativePair
+#print axioms Center.Native.ProjectorExchangeCore.nativePair
+#check @Center.Native.ProjectorExchangeCore.native_recovery
+#print axioms Center.Native.ProjectorExchangeCore.native_recovery
+#check @Center.Native.ProjectorExchangeCore.native_pair_unique
+#print axioms Center.Native.ProjectorExchangeCore.native_pair_unique
+#check @Center.Native.ProjectorExchangeCore.native_pair_matrices
+#print axioms Center.Native.ProjectorExchangeCore.native_pair_matrices
+#check @Center.Native.ProjectorExchangeCore.native_representation_injective
+#print axioms Center.Native.ProjectorExchangeCore.native_representation_injective
+#check @Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv
+#print axioms Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv
+#check @Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.rangeBasisV
+#print axioms Center.Native.ProjectorExchangeCore.rangeBasisV
+#check @Center.Native.ProjectorExchangeCore.rangeBasisV_apply
+#print axioms Center.Native.ProjectorExchangeCore.rangeBasisV_apply
+#check @Center.Native.Algebra.NoetherComplement.native_primitive_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.native_primitive_inverse
+#check @Center.Native.ProjectorExchangeCore.orientationV
+#print axioms Center.Native.ProjectorExchangeCore.orientationV
+#check @Center.Native.ProjectorExchangeCore.orientationV_apply
+#print axioms Center.Native.ProjectorExchangeCore.orientationV_apply
+#check @Center.Native.ProjectorExchangeCore.orientationV_sign
+#print axioms Center.Native.ProjectorExchangeCore.orientationV_sign
+#check @Center.Native.ProjectorExchangeCore.native_all_intertwiners
+#print axioms Center.Native.ProjectorExchangeCore.native_all_intertwiners
+#check @Center.Native.ProjectorExchangeCore.native_two_isomorphisms
+#print axioms Center.Native.ProjectorExchangeCore.native_two_isomorphisms
+#check @Center.Native.ProjectorExchangeCore.native_neg_determinant
+#print axioms Center.Native.ProjectorExchangeCore.native_neg_determinant
+#check @Center.Native.ProjectorExchangeCore.native_oriented_conjugacy
+#print axioms Center.Native.ProjectorExchangeCore.native_oriented_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.nilpotent_values
+#print axioms Center.Native.Algebra.NoetherComplement.nilpotent_values
+#check @Center.Native.ProjectorExchangeCore.N_V
+#print axioms Center.Native.ProjectorExchangeCore.N_V
+#check @Center.Native.ProjectorExchangeCore.descendedNV
+#print axioms Center.Native.ProjectorExchangeCore.descendedNV
+#check @Center.Native.ProjectorExchangeCore.N_V_preserves
+#print axioms Center.Native.ProjectorExchangeCore.N_V_preserves
+#check @Center.Native.ProjectorExchangeCore.descendedNV_quotient
+#print axioms Center.Native.ProjectorExchangeCore.descendedNV_quotient
+#check @Center.Native.ProjectorExchangeCore.native_peripheral_sign
+#print axioms Center.Native.ProjectorExchangeCore.native_peripheral_sign
+#check @Center.Native.ProjectorExchangeCore.fullT2
+#print axioms Center.Native.ProjectorExchangeCore.fullT2
+#check @Center.Native.ProjectorExchangeCore.fullA2
+#print axioms Center.Native.ProjectorExchangeCore.fullA2
+#check @Center.Native.ProjectorExchangeCore.N_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.N_Lambda
+#check @Center.Native.ProjectorExchangeCore.native_fixed_witnesses
+#print axioms Center.Native.ProjectorExchangeCore.native_fixed_witnesses
+#check @Center.Native.ProjectorExchangeCore.native_full_square_obstruction
+#print axioms Center.Native.ProjectorExchangeCore.native_full_square_obstruction
+#check @Center.Native.ProjectorExchangeCore.native_scalar_obstruction
+#print axioms Center.Native.ProjectorExchangeCore.native_scalar_obstruction
+#check @Center.Native.ProjectorExchangeCore.native_nilpotent_ranks
+#print axioms Center.Native.ProjectorExchangeCore.native_nilpotent_ranks
+#check @Center.Native.ProjectorExchangeCore.native_rank_obstruction_V
+#print axioms Center.Native.ProjectorExchangeCore.native_rank_obstruction_V
+#check @Center.Native.ProjectorExchangeCore.native_rank_obstruction_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.native_rank_obstruction_Lambda
+#check @Center.Native.ProjectorExchangeCore.native_exact_orders
+#print axioms Center.Native.ProjectorExchangeCore.native_exact_orders
+#check @Center.Native.ProjectorExchangeCore.native_peripheral_zpow
+#print axioms Center.Native.ProjectorExchangeCore.native_peripheral_zpow
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep
+#check @Center.Native.ProjectorExchangeCore.actionV_eq_generic
+#print axioms Center.Native.ProjectorExchangeCore.actionV_eq_generic
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep_apply
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep_apply
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep_surjective
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep_surjective
+#check @Center.Native.ProjectorExchangeCore.nativeKilledWord
+#print axioms Center.Native.ProjectorExchangeCore.nativeKilledWord
+#check @Center.Native.ProjectorExchangeCore.native_killed_word
+#print axioms Center.Native.ProjectorExchangeCore.native_killed_word
