@@ -1,0 +1,30 @@
+# K5 Stage 6 — progress
+
+Brief: `/home/goblin/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `bc0fed01…7132`. Base `7c957af8`.
+Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
+
+## Done
+
+- B01 (N01) `Lib/Topology/Toric/LogarithmicShear.lean` — commit: see `git log` ("logarithmic shear").
+
+## In progress
+
+- none
+
+## Next
+
+- FREE boundaries with real inputs: B04, B05, B06, B07, B20, B21, B22, B26, B35, B41, B47, then the
+  adoption boundaries B11–B16, B23, B28 (K3 landed) and B02.
+
+## Blocked / waiting
+
+- K4 N18 (`ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`), K4 N60 (`…NoetherComplement.geometric_charge`,
+  `…signed_unit_framing`): not at head.
+- C5 (all seven records): not at head — B08, B09, B10 and their consumers.
+- C3 records not at head (see receipt).
+
+## How to resume
+
+Build: `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+/home/goblin/seats/stage6-algebra-K5/lake.sh build <module>`. Register each new module in `Lib.lean`
+/ `Center.lean` and append its outputs to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`.

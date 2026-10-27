@@ -1,0 +1,45 @@
+# K5 — Stage 6 receipt: the smooth filling gauge
+
+Model: Claude Opus 5.5, effort high. Started 2026-10-27.
+
+Worktree `/home/goblin/hopf-stage6-algebra-K5`, branch `seat/stage6-algebra-K5`, created from
+`center/native` at `7c957af8a7b926a9b36fcb5ffe1cc6b7d1a737b7` (verified with `git rev-parse HEAD` before
+the first edit). Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md`,
+SHA-256 `bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132` (verified, equal to the reviewed
+hash). Textbook SHA-256 `af402e670eed3001e3d5a8db4be784e0393e8fe49d845c3c0953a3eb884d2c8d` (verified).
+Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K5/lake.sh` (cores 8-15).
+Progress and resume notes: `PROGRESS.md` next to this file.
+
+## Actual supplier signatures
+
+`SUPPLIER-SIGNATURES.md` next to this file: every declaration quoted in the ledger §4.3 supplier
+blocks, looked up at head `7c957af8` (905 resolve, with their actual types; 343 do not exist at head).
+Summary of the missing ones:
+
+- K3: all landed (the three N14 names listed as missing are an extraction artifact; they exist under
+  `MappingTorus.LatticeModel.Data`).
+- K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`; K4 N60
+  `Center.Native.Algebra.NoetherComplement.geometric_charge`,
+  `Center.Native.Algebra.NoetherComplement.signed_unit_framing` — not at head (K4 Stage 6 on
+  `seat/stage6-algebra-K4`, not merged): supplier wait.
+- C5 N01, N03–N07, N20 (54 names) — C5 Stage 6 has not landed: supplier wait.
+- C3 N11, N18–N23, N26–N30, N33, N35, N38, N40, N41, N44–N48, N50, N51 — not at head (C3 Stage 6 on
+  `seat/stage6-complex-C3-6`): supplier wait wherever a K5 node consumes them.
+
+## Boundaries
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B01 | (this commit) | 7/7 | `lake.sh build Lib.Topology.Toric.LogarithmicShear` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+
+## Notes on the recorded contexts
+
+- B01: the recorded visibility line `open scoped ContDiff Manifold BigOperators Matrix` does not elaborate
+  with the recorded imports (the namespaces `ContDiff`, `Manifold` do not exist there); the file opens
+  `BigOperators Matrix` only. `Mathlib.Analysis.SpecialFunctions.Pow.Continuity` replaces
+  `Pow.Real` (it imports it) because the limit `r^a → 0` uses `Real.continuousAt_rpow_const`. No public
+  output changes.
+
+## Returns and supplier waits
+
+(filled per boundary below)

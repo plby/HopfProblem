@@ -15122,3 +15122,20 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.torusCongr
 #check @MappingTorus.torusCongr_mk
 #print axioms MappingTorus.torusCongr_mk
+
+/-! ## Smooth filling gauge: `Lib.Topology.Toric.LogarithmicShear` (B01) -/
+
+#check @ToricLogarithmicShear.distinct_phases
+#print axioms ToricLogarithmicShear.distinct_phases
+#check @ToricLogarithmicShear.finite_translation_stabilizer
+#print axioms ToricLogarithmicShear.finite_translation_stabilizer
+#check @ToricLogarithmicShear.imagePath
+#print axioms ToricLogarithmicShear.imagePath
+#check @ToricLogarithmicShear.no_continuous_extension
+#print axioms ToricLogarithmicShear.no_continuous_extension
+#check @ToricLogarithmicShear.path
+#print axioms ToricLogarithmicShear.path
+#check @ToricLogarithmicShear.path_limits
+#print axioms ToricLogarithmicShear.path_limits
+#check @ToricLogarithmicShear.phase
+#print axioms ToricLogarithmicShear.phase
