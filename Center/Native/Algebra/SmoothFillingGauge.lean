@@ -542,4 +542,15 @@ theorem normalizing_period_lifts (r₁ r₂ : ℤ) (c : ℂ) :
     obtain ⟨h3, h4⟩ := (residue_normalizers r₁ r₂ (4*r₁+3*r₂+12*k)).2 ⟨k, rfl⟩
     exact ⟨4*r₁+3*r₂+12*k, h3, h4, rfl⟩
 
+/-! ### The signed native framing comparison -/
+
+open _root_.Center.Native.Algebra.MappingTorusTranslations in
+/-- The framing shear has full class `(ℓ, 0)`; the cap-to-open attachment is the forward
+composition with the shear, and the sheared collar is the collar after the inverse shear. -/
+theorem framing_sign (ell : ℤ) (D : CuspCapData) (q : MappingTorus × Collar) :
+  coinvariantCoordinates (nativeData.defect (shearSection ell))=(ell,0) ∧
+  D.capInclusion ell (D.collar q)=D.inclusion ell (D.cuspEnd (cuspShear ell q.1,q.2)) ∧
+  D.shearedCollar ell q=D.collar (cuspShear (-ell) q.1,q.2) :=
+  ⟨shear_full_class ell, D.capInclusion_collar ell q, rfl⟩
+
 end Center.Native.Algebra.SmoothFillingGauge

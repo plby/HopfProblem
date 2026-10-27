@@ -2526,3 +2526,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.period_lift_admissibility
 #check @Center.Native.Algebra.SmoothFillingGauge.period_lift_covariance
 #print axioms Center.Native.Algebra.SmoothFillingGauge.period_lift_covariance
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B40) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.framing_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.framing_sign
