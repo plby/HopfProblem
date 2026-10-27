@@ -8404,7 +8404,7 @@ final comprehensive checks remain due.
 
 ### N30 — the marked logarithmic periods
 
-**Complete in this boundary commit.** All nineteen outputs, including the
+**Complete in `4bcb7b7a`.** All nineteen outputs, including the
 NativeCuspData constructor and projections, are implemented in
 `Center/Native/Complex/CuspFrame.lean` with the sole recorded import.
 The common radius is smaller than the three analytic germ radii, one and the
@@ -8432,5 +8432,60 @@ Proof stand-ins: 0; git diff --check: PASS
 
 Source SHA-256: `bc5c429e29b8b55c25d14668be7b5a78c95231bc1d1bb58d47354f39e5a8dbd5`.
 **41 of 51 boundaries are complete.** Next: N33, then N35, N38, N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N33 — the native affine cusp gauge
+
+**Complete in this boundary commit.** All nine frozen outputs are implemented in
+`Center/Native/Complex/CuspGauge.lean` with the exact two imports and context.
+The native nilpotent and logarithmic period matrices induce continuous linear
+maps. The polynomial gauge is holomorphic on the recorded strip. The exact
+peripheral affine identity follows from the square-zero nilpotent and the
+logarithmic monodromy identity. A constant real translation cannot conjugate the
+peripheral lift to an integral translation: its first coordinate differs by
+minus one twelfth. Six local helpers are private. The frozen unused `hz` binder
+produces the expected linter warning. No hypothesis, supplier edit or return.
+
+```text
+9 complete public headers and 2 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspGauge
+Build completed successfully (9083 jobs).
+Separate importing consumer: 9 full written types and 2 representation equations, exit 0
+9 public axiom sets permitted
+Additional supplier certificates: 4 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9612 jobs).
+1055 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); the earlier N27 certificates also cover
+the quoted real form and embedding:
+
+```lean
+import Center.Native.Complex.CuspFrame
+import Lib.Geometry.Complex.Cusp.AffineGauge
+noncomputable section
+open Center.Native Center.Native.Complex ComplexGeometry
+example : RealForm (E 4) (Fin 4 → ℂ) := @realForm
+example : ∀ (p : Total 4), liftHomeo₀ p = (baseAction a₀ p.1, M₀ℝ.mulVec p.2 + paperData.cuspShift) := @liftHomeo₀_apply
+example : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (N : E →L[ℂ] E) (d : E) (U : Set ℂ) (P : ℂ → E →L[ℂ] F)
+  (hP : DifferentiableOn ℂ P U), DifferentiableOn ℂ (fun s => P s (affineCuspPolynomial N d s)) U := @affineCuspGauge_holomorphic
+example : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (N : E →L[ℂ] E) (hN : N.comp N = 0) (d : E) (P : ℂ → E →L[ℂ] F)
+  (hP : ∀ s x, P (s+1) (x + N x) = P s x) (s : ℂ) (x : E),
+  P (s+1) (x + N x + d) - P (s+1) (affineCuspPolynomial N d (s+1)) =
+  P s x - P s (affineCuspPolynomial N d s) := @affineCuspGauge_shift
+end
+```
+
+Source SHA-256: `b0da1938202e35447da239fcb88ac7fb249f4605f8ff6b5d9e991e4175e59155`.
+**42 of 51 boundaries are complete.** Next: N35, then N38, N40, N41,
 N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
 final comprehensive checks remain due.

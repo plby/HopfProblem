@@ -141,6 +141,7 @@ import Center.Native.Complex.PeriodPlane
 import Center.Native.Complex.PeriodOpenCenter
 import Center.Native.Complex.Freedom
 import Center.Native.Complex.CuspFrame
+import Center.Native.Complex.CuspGauge
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2606,3 +2607,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.NativeCuspData.normalized
 #check @Center.Native.Complex.NativeCuspData.expansion
 #print axioms Center.Native.Complex.NativeCuspData.expansion
+
+/-! ## The native affine cusp gauge -/
+
+#check @Center.Native.Complex.nativeNilpotentOperator
+#print axioms Center.Native.Complex.nativeNilpotentOperator
+#check @Center.Native.Complex.nativeNilpotentOperator_apply
+#print axioms Center.Native.Complex.nativeNilpotentOperator_apply
+#check @Center.Native.Complex.nativeAffinePolynomial
+#print axioms Center.Native.Complex.nativeAffinePolynomial
+#check @Center.Native.Complex.nativeLogPeriodMap
+#print axioms Center.Native.Complex.nativeLogPeriodMap
+#check @Center.Native.Complex.nativeLogPeriodMap_apply
+#print axioms Center.Native.Complex.nativeLogPeriodMap_apply
+#check @Center.Native.Complex.nativeAffineGauge
+#print axioms Center.Native.Complex.nativeAffineGauge
+#check @Center.Native.Complex.nativeAffineGauge_holomorphic
+#print axioms Center.Native.Complex.nativeAffineGauge_holomorphic
+#check @Center.Native.Complex.nativeAffineGauge_peripheral
+#print axioms Center.Native.Complex.nativeAffineGauge_peripheral
+#check @Center.Native.Complex.nativeCusp_no_constant_real_conjugacy
+#print axioms Center.Native.Complex.nativeCusp_no_constant_real_conjugacy

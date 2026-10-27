@@ -143,6 +143,7 @@ import Center.Native.Complex.PeriodPlane
 import Center.Native.Complex.PeriodOpenCenter
 import Center.Native.Complex.Freedom
 import Center.Native.Complex.CuspFrame
+import Center.Native.Complex.CuspGauge
 
 /-!
 # `Center`: material specific to the center construction
