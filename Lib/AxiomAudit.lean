@@ -15138,3 +15138,16 @@ is an evidence command rather than library content.
 #print axioms MonoidHom.no_factor_of_kernel_witness
 #check @MonoidHom.functorial_kernel_obstruction
 #print axioms MonoidHom.functorial_kernel_obstruction
+
+/-! ## `Lib.Topology.MappingTorus.RadialTranslation` (Noether complement B22) -/
+
+#check @MappingTorus.RadialTranslation.Radius
+#print axioms MappingTorus.RadialTranslation.Radius
+#check @MappingTorus.RadialTranslation.familyTranslation
+#print axioms MappingTorus.RadialTranslation.familyTranslation
+#check @MappingTorus.RadialTranslation.familyTranslation_point
+#print axioms MappingTorus.RadialTranslation.familyTranslation_point
+#check @MappingTorus.RadialTranslation.familyTranslation_radius
+#print axioms MappingTorus.RadialTranslation.familyTranslation_radius
+#check @MappingTorus.RadialTranslation.relative_corrective_constant
+#print axioms MappingTorus.RadialTranslation.relative_corrective_constant
