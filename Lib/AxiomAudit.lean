@@ -15206,3 +15206,8 @@ is an evidence command rather than library content.
 #print axioms Matrix.GraphShear.kernel_transport
 #check @Matrix.GraphShear.shear
 #print axioms Matrix.GraphShear.shear
+
+/-! ## Smooth filling gauge: `Lib.Data.ZMod.SignedChineseRemainder` (B03) -/
+
+#check @ZMod.signed_residue_bijective
+#print axioms ZMod.signed_residue_bijective

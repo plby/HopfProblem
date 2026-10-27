@@ -23,6 +23,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B35 `Lib.RepresentationTheory.CyclicFreeProductCocycle` — committed (subject in `git log`).
 - B41 `Lib.GroupTheory.AffineCharge` — committed (subject in `git log`).
 - B47 `Lib.LinearAlgebra.Matrix.GraphShear` — committed (subject in `git log`).
+- B03 `Lib.Data.ZMod.SignedChineseRemainder` — committed (subject in `git log`).
 
 ## In progress
 

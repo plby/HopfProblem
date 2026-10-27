@@ -48,6 +48,7 @@ Summary of the missing ones:
 | B35 | (commit `B35` subject in `git log`) | 1/1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductCocycle` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B41 | (commit `B41` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.AffineCharge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B47 | (commit `B47` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.Matrix.GraphShear` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
+| B03 | (commit `B03` subject in `git log`) | 1/1 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -61,6 +62,7 @@ Summary of the missing ones:
 - B35: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`. Imports `Mathlib.LinearAlgebra.AffineSpace.AffineEquiv` and `Mathlib.Data.ZMod.Basic` are added (the affine action, `ZMod.lift`). The recorded `hm` is not needed by the proof.
 - B41: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`; `Mathlib.Algebra.Group.Subgroup.Lattice` is added for `Subgroup.closure`.
 - B47: the recorded `open scoped ContDiff Manifold …` does not elaborate with the recorded imports; the file opens `BigOperators Matrix`.
+- B03: own output `ZMod.signed_residue_bijective` only. The other two recorded outputs `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` are the frozen K4 N18 contract (destination: this same file), not at head: SUPPLIER WAIT on K4 Stage 6 (`seat/stage6-algebra-K4` creates this file too — merging the two branches needs the two file contents concatenated).
 
 ## Returns and supplier waits
 
