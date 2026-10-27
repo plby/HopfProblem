@@ -39,6 +39,7 @@ Summary of the missing ones:
 | B14 | (adoption; commit `B14` subject in `git log`) | 10/10 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B15 | (adoption; commit `B15` subject in `git log`) | 30/30 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B16 | (adoption; commit `B16` subject in `git log`) | 27/27 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B23 | (adoption; commit `B23` subject in `git log`) | 2/2 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 
 ## Notes on the recorded contexts
 
