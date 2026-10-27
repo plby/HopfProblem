@@ -505,4 +505,41 @@ theorem native_shear_marks (z : ℤ) (x : Λ) :
   · rw [shearMatrix_mulVec]; funext i; fin_cases i <;> simp [eδ]
   · rw [shearMatrix_mulVec]; funext i; fin_cases i <;> simp [eδ, ew]
 
+/-! ### Coupling to the fixed marked native period datum -/
+
+/-- The normalized period frame `[[6μ, τ, 1, 0], [β, μ, 0, 1]]`. -/
+def normalizedFrame (tau mu beta : ℂ) : Matrix (Fin 2) (Fin 4) ℂ :=
+  !![6*mu,tau,1,0; beta,mu,0,1]
+
+/-- `Π(τ, μ, β_{c+z}) S_z = Π(τ, μ, β_c)`. -/
+theorem period_lift_covariance (tau mu beta c : ℂ) (z : ℤ) :
+  normalizedFrame tau mu (beta+(c+z)) * (shearMatrix z).map (Int.castRingHom ℂ) =
+    normalizedFrame tau mu (beta+c) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [normalizedFrame, shearMatrix, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
+
+/-- An integral change of the logarithmic lift keeps the imaginary part, hence admissibility, and
+is trivial only for `z = 0`. -/
+theorem period_lift_admissibility (c : ℂ) (z : ℤ) (dmin : ℝ) :
+  (c+(z:ℂ)).im=c.im ∧ ((c+(z:ℂ)).im > -dmin ↔ c.im > -dmin) ∧
+    (c+(z:ℂ)=c ↔ z=0) := by
+  have him : (c+(z:ℂ)).im=c.im := by simp
+  refine ⟨him, by rw [him], ?_⟩
+  rw [add_eq_left]
+  exact_mod_cast Iff.rfl
+
+/-- The lifts reachable from `c` while normalizing the residues are `c + 4 r₁ + 3 r₂ + 12 k`. -/
+theorem normalizing_period_lifts (r₁ r₂ : ℤ) (c : ℂ) :
+  {c' : ℂ | ∃ z : ℤ, ((r₁-z : ℤ):ZMod 3)=0 ∧ ((r₂+z : ℤ):ZMod 4)=0 ∧ c'=c+z} =
+    {c' : ℂ | ∃ k : ℤ, c'=c+(4*r₁+3*r₂+12*k:ℤ)} := by
+  ext c'
+  constructor
+  · rintro ⟨z, h3, h4, rfl⟩
+    obtain ⟨k, rfl⟩ := (residue_normalizers r₁ r₂ z).1 ⟨h3, h4⟩
+    exact ⟨k, rfl⟩
+  · rintro ⟨k, rfl⟩
+    obtain ⟨h3, h4⟩ := (residue_normalizers r₁ r₂ (4*r₁+3*r₂+12*k)).2 ⟨k, rfl⟩
+    exact ⟨4*r₁+3*r₂+12*k, h3, h4, rfl⟩
+
 end Center.Native.Algebra.SmoothFillingGauge

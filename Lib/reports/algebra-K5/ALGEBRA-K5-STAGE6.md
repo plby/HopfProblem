@@ -59,6 +59,7 @@ Summary of the missing ones:
 | B24 | (commit `B24` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
 | B25 | (commit `B25` subject in `git log`) | 4/4 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 4 within `[propext, Classical.choice, Quot.sound]` |
 | B27 | (commit `B27` subject in `git log`) | 7/7 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+| B48 | (commit `B48` subject in `git log`) | 4/4 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 4 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -76,6 +77,7 @@ Summary of the missing ones:
 - B19: `Lib.Topology.Equivariant.AffineSections` is added to the imports (the recorded `EquivariantAffine.PreciseSlices` lives there). Closed smaller ends: for b ≤ 1/2 the end of radius b is the closed inner half minus the open image of radii > b; for b > 1/2 it is the inner half union the compact image of radii in [1/2, b].
 - B25: the freeness input is the recorded body of `residueHypotheses` (the native `openCenterHypotheses_of_baseDiscreteness`); the FREE N20/N22/N23 statements are not needed by this proof.
 - B27: the two residue statements are proved directly by integer divisibility (`ZMod.intCast_zmod_eq_zero_iff_dvd`, `omega`); the K4 N18 interface `ZMod.signed_crt`/`signed_bezout_normalizer` (not at head) is not used. No statement depends on it.
+- B48: the frame identity is proved by direct multiplication; the FREE N47 block lemma is not needed for the literal 2 × 4 frame.
 
 ## Returns and supplier waits
 
