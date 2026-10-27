@@ -15102,3 +15102,14 @@ is an evidence command rather than library content.
 #print axioms EquivariantTranslation.Data.toLatticeData
 #check @EquivariantTranslation.Data.exists_lift
 #print axioms EquivariantTranslation.Data.exists_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.TranslationCocycles` (B38) -/
+
+#check @EquivariantTranslation.Data.cocycle_real
+#print axioms EquivariantTranslation.Data.cocycle_real
+#check @EquivariantTranslation.Data.sectionOf
+#print axioms EquivariantTranslation.Data.sectionOf
+#check @EquivariantTranslation.Data.exists_adjust
+#print axioms EquivariantTranslation.Data.exists_adjust
+#check @EquivariantTranslation.Data.interpolate_equivariant
+#print axioms EquivariantTranslation.Data.interpolate_equivariant
