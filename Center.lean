@@ -144,6 +144,7 @@ import Center.Native.Algebra.NoetherComplement.Forms
 import Center.Native.Algebra.NoetherComplement.FormDivisors
 import Center.Native.Algebra.NoetherComplement.OpenComparison
 import Center.Native.Algebra.NoetherComplement.FiniteCharts
+import Center.Native.Algebra.NoetherComplement.Deck
 
 /-!
 # `Center`: material specific to the center construction

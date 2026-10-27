@@ -142,6 +142,7 @@ import Center.Native.Algebra.NoetherComplement.Forms
 import Center.Native.Algebra.NoetherComplement.FormDivisors
 import Center.Native.Algebra.NoetherComplement.OpenComparison
 import Center.Native.Algebra.NoetherComplement.FiniteCharts
+import Center.Native.Algebra.NoetherComplement.Deck
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2531,3 +2532,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.splitFiniteChart_embedding
 #check @Center.Native.Algebra.NoetherComplement.finite_lift_marks
 #print axioms Center.Native.Algebra.NoetherComplement.finite_lift_marks
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Deck` (Noether complement B39) -/
+
+#check @Center.Native.Algebra.NoetherComplement.actual_deck_torsion_free
+#print axioms Center.Native.Algebra.NoetherComplement.actual_deck_torsion_free
+#check @Center.Native.Algebra.NoetherComplement.actual_deck_nonsplit
+#print axioms Center.Native.Algebra.NoetherComplement.actual_deck_nonsplit
+#check @Center.Native.Algebra.NoetherComplement.character_values
+#print axioms Center.Native.Algebra.NoetherComplement.character_values
