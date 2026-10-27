@@ -15019,3 +15019,10 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.exists_lift
 #print axioms MappingTorus.LatticeModel.Data.exists_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B12) -/
+
+#check @MappingTorus.LatticeModel.Data.exists_adjust
+#print axioms MappingTorus.LatticeModel.Data.exists_adjust
+#check @MappingTorus.LatticeModel.Data.interpolate_covariant
+#print axioms MappingTorus.LatticeModel.Data.interpolate_covariant
