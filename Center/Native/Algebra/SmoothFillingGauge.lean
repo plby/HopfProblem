@@ -257,4 +257,114 @@ theorem native_geometric_inputs :
       exact D.isClosed_inner.union
         ((isCompact_univ.prod hK).image hemb.continuous).isClosed
 
+/-! ### Admitted finite fillings and their integral lift gauge -/
+
+/-- The vector `e_δ`. -/
+def deltaVector : Λ := ![0,0,0,1]
+
+/-- The admitted finite filling vectors `v₁ + r e_δ` and `v₂ + r e_δ`. -/
+def fillingVector (i : Fin 2) (r : ℤ) : Λ :=
+  (if i = 0 then v₁ else v₂) + r • deltaVector
+
+private theorem A₁_mulVec_apply (x : Λ) :
+    A₁.mulVec x = ![x 0, 6 * x 0 + x 2, -6 * x 0 - x 1 - x 2, -2 * x 0 + x 1 + x 3] := by
+  funext i
+  fin_cases i <;> simp [A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;> ring
+
+private theorem A₂_mulVec_apply (x : Λ) :
+    A₂.mulVec x = ![x 0, -x 2, -6 * x 0 + x 1, 3 * x 0 + x 2 + x 3] := by
+  funext i
+  fin_cases i <;> simp [A₂, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;> ring
+
+private theorem fillingVector_zero (r : ℤ) : fillingVector 0 r = ![1, 2, -4, r] := by
+  funext i
+  fin_cases i <;> simp [fillingVector, v₁, ε, deltaVector]
+
+private theorem fillingVector_one (r : ℤ) : fillingVector 1 r = ![-1, -3, 3, r] := by
+  funext i
+  fin_cases i <;> simp [fillingVector, v₂, ε', deltaVector]
+
+/-- The admitted filling vectors are exactly the invariant vectors of charges `+1` and `-1`. -/
+theorem invariant_filling_vectors (x : Λ) :
+  (A₁.mulVec x = x ∧ γ x = 1 ↔ ∃! r : ℤ, x = fillingVector 0 r) ∧
+  (A₂.mulVec x = x ∧ γ x = -1 ↔ ∃! r : ℤ, x = fillingVector 1 r) := by
+  have hγ : γ x = x 0 := rfl
+  constructor
+  · rw [A₁_mulVec_apply, hγ]
+    constructor
+    · rintro ⟨h, h0⟩
+      have h1 := congrFun h 1
+      have h2 := congrFun h 2
+      simp at h1 h2
+      refine ⟨x 3, ?_, fun r hr => ?_⟩
+      · show x = fillingVector 0 (x 3)
+        rw [fillingVector_zero]
+        funext i; fin_cases i <;> simp <;> omega
+      · rw [hr, fillingVector_zero]; simp
+    · rintro ⟨r, rfl, -⟩
+      rw [fillingVector_zero]
+      refine ⟨?_, by simp⟩
+      funext i; fin_cases i <;> simp
+  · rw [A₂_mulVec_apply, hγ]
+    constructor
+    · rintro ⟨h, h0⟩
+      have h1 := congrFun h 1
+      have h2 := congrFun h 2
+      simp at h1 h2
+      refine ⟨x 3, ?_, fun r hr => ?_⟩
+      · show x = fillingVector 1 (x 3)
+        rw [fillingVector_one]
+        funext i; fin_cases i <;> simp <;> omega
+      · rw [hr, fillingVector_one]; simp
+    · rintro ⟨r, rfl, -⟩
+      rw [fillingVector_one]
+      refine ⟨?_, by simp⟩
+      funext i; fin_cases i <;> simp
+
+/-- Changing the residue by a multiple of the order changes the real lift of the finite power
+vector by an integral multiple of `e_δ`, and does not change the torus point. -/
+theorem integral_filling_lift_change (i : Fin 2) (r n : ℤ) :
+  let m : ℕ := if i = 0 then 3 else 4
+  (fun j : Fin 4 => (fillingVector i (r+m*n) j : ℝ) / m) =
+    (fun j : Fin 4 => (fillingVector i r j : ℝ) / m + n * (deltaVector j : ℝ)) ∧
+  toTorus (fun j : Fin 4 => (fillingVector i (r+m*n) j : ℝ) / m) =
+    toTorus (fun j : Fin 4 => (fillingVector i r j : ℝ) / m) := by
+  intro m
+  have hm : (m : ℝ) ≠ 0 := by
+    simp only [m]; split_ifs <;> norm_num
+  have h1 : (fun j : Fin 4 => (fillingVector i (r+m*n) j : ℝ) / m) =
+      (fun j : Fin 4 => (fillingVector i r j : ℝ) / m + n * (deltaVector j : ℝ)) := by
+    funext j
+    simp only [fillingVector, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    push_cast
+    field_simp
+    ring
+  refine ⟨h1, ?_⟩
+  rw [h1]
+  have : (fun j : Fin 4 => (fillingVector i r j : ℝ) / m + n * (deltaVector j : ℝ)) =
+      (fun j : Fin 4 => (fillingVector i r j : ℝ) / m) + (fun j => ((n • deltaVector) j : ℝ)) := by
+    funext j; simp
+  rw [this, toTorus_add, toTorus_intCast, add_zero]
+
+/-- The admitted vectors are fixed by their monodromies and have charges `+1`, `-1`. -/
+theorem filling_fixed_charge (r₁ r₂ : ℤ) :
+  A₁.mulVec (fillingVector 0 r₁)=fillingVector 0 r₁ ∧
+  A₂.mulVec (fillingVector 1 r₂)=fillingVector 1 r₂ ∧
+  γ (fillingVector 0 r₁)=1 ∧ γ (fillingVector 1 r₂)=-1 := by
+  have h1 := (invariant_filling_vectors (fillingVector 0 r₁)).1.2 ⟨r₁, rfl, fun r hr => by
+    have := congrFun hr 3; rw [fillingVector_zero, fillingVector_zero] at this; simpa using this.symm⟩
+  have h2 := (invariant_filling_vectors (fillingVector 1 r₂)).2.2 ⟨r₂, rfl, fun r hr => by
+    have := congrFun hr 3; rw [fillingVector_one, fillingVector_one] at this; simpa using this.symm⟩
+  exact ⟨h1.1, h2.1, h1.2, h2.2⟩
+
+/-- The lattice datum with the admitted finite vectors of residues `r₁`, `r₂`. -/
+def residueData (r₁ r₂ : ℤ) : LatticeData 4 :=
+  { A₁ := A₁, A₂ := A₂, A₁_pow_three := A₁_pow_three, A₂_pow_four := A₂_pow_four,
+    v₁ := fillingVector 0 r₁, v₂ := fillingVector 1 r₂,
+    A₁_mulVec_v₁ := (filling_fixed_charge r₁ r₂).1,
+    A₂_mulVec_v₂ := (filling_fixed_charge r₁ r₂).2.1,
+    charge := γ, charge_A₁ := γ_A₁, charge_A₂ := γ_A₂,
+    charge_v₁ := (filling_fixed_charge r₁ r₂).2.2.1,
+    charge_v₂ := (filling_fixed_charge r₁ r₂).2.2.2 }
+
 end Center.Native.Algebra.SmoothFillingGauge

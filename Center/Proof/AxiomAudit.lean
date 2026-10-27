@@ -2472,3 +2472,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.native_geometric_inputs
 #check @Center.Native.Algebra.SmoothFillingGauge.retained_fan
 #print axioms Center.Native.Algebra.SmoothFillingGauge.retained_fan
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B24) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.deltaVector
+#print axioms Center.Native.Algebra.SmoothFillingGauge.deltaVector
+#check @Center.Native.Algebra.SmoothFillingGauge.fillingVector
+#print axioms Center.Native.Algebra.SmoothFillingGauge.fillingVector
+#check @Center.Native.Algebra.SmoothFillingGauge.filling_fixed_charge
+#print axioms Center.Native.Algebra.SmoothFillingGauge.filling_fixed_charge
+#check @Center.Native.Algebra.SmoothFillingGauge.integral_filling_lift_change
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integral_filling_lift_change
+#check @Center.Native.Algebra.SmoothFillingGauge.invariant_filling_vectors
+#print axioms Center.Native.Algebra.SmoothFillingGauge.invariant_filling_vectors
+#check @Center.Native.Algebra.SmoothFillingGauge.residueData
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueData

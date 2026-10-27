@@ -56,6 +56,7 @@ Summary of the missing ones:
 | B42 | (commit `B42` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslatedMeridian` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B18 | (commit `B18` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
 | B19 | (commit `B19` subject in `git log`) | 5/5 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
+| B24 | (commit `B24` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
