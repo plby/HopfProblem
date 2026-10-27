@@ -55,7 +55,8 @@ representation bodies.
 | B26 | d20c0e3d | 9 | `lake.sh build Lib.Topology.Gluing.RadialRestriction → Build completed successfully (8744 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 | B27 | b3a51895 | 2 | `lake.sh build Lib.Topology.Gluing.EqualWinding → Build completed successfully (8746 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 | B28 | 05a1dd54 | 3 | `lake.sh build Lib.Topology.Algebra.AffineTranslationConjugacy → Build completed successfully (2640 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
-| B29 | this commit | 2 | `lake.sh build Center.Native.Algebra.NoetherComplement.BaseData → Build completed successfully (8821 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B29 | f84e2dfd | 2 | `lake.sh build Center.Native.Algebra.NoetherComplement.BaseData → Build completed successfully (8821 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B30 | this commit | 1 | `lake.sh build Center.Native.Algebra.NoetherComplement.InnerEnd → Build completed successfully (9012 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

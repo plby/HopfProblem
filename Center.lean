@@ -136,6 +136,7 @@ import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
 import Center.Native.Algebra.NoetherComplement.BaseData
+import Center.Native.Algebra.NoetherComplement.InnerEnd
 
 /-!
 # `Center`: material specific to the center construction
