@@ -908,6 +908,7 @@ import Lib.Geometry.Manifold.Equivariant.AffineSections
 import Lib.Topology.Equivariant.TranslationCocycles
 import Lib.Topology.MappingTorus.Convention
 import Lib.Topology.Toric.LogarithmicShear
+import Lib.Geometry.Manifold.SmoothLocalization
 
 /-!
 # Reusable V10 Section 6 library

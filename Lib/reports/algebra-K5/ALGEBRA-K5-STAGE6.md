@@ -31,6 +31,7 @@ Summary of the missing ones:
 | Boundary | Commit | Outputs | Focused check | Axioms |
 |---|---|---|---|---|
 | B01 | (this commit) | 7/7 | `lake.sh build Lib.Topology.Toric.LogarithmicShear` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+| B04 | (commit `B04` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.SmoothLocalization` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 

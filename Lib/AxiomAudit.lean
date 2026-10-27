@@ -15139,3 +15139,10 @@ is an evidence command rather than library content.
 #print axioms ToricLogarithmicShear.path_limits
 #check @ToricLogarithmicShear.phase
 #print axioms ToricLogarithmicShear.phase
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.SmoothLocalization` (B04) -/
+
+#check @SmoothLocalization.cutoff
+#print axioms SmoothLocalization.cutoff
+#check @SmoothLocalization.partition
+#print axioms SmoothLocalization.partition
