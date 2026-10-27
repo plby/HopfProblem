@@ -15026,3 +15026,10 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.exists_adjust
 #check @MappingTorus.LatticeModel.Data.interpolate_covariant
 #print axioms MappingTorus.LatticeModel.Data.interpolate_covariant
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B14) -/
+
+#check @MappingTorus.LatticeModel.Data.descend
+#print axioms MappingTorus.LatticeModel.Data.descend
+#check @MappingTorus.LatticeModel.Data.Intertwiner.map_lattice
+#print axioms MappingTorus.LatticeModel.Data.Intertwiner.map_lattice

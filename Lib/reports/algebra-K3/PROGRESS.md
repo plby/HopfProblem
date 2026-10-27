@@ -28,7 +28,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 2 | B06 | register 3 || done (this step's commit; see `git log`) |
 | 3 | B08 | register 1 || done (this step's commit; see `git log`) |
 | 4 | B12 | `interpolate_covariant` public; register 2 || done (this step's commit; see `git log`) |
-| 5 | B14 | register 2 | |
+| 5 | B14 | register 2 || done (this step's commit; see `git log`) |
 | 6 | B16 | register 1 | |
 | 7 | B19 | register 2 | |
 | 8 | B22 | register 5 | |
