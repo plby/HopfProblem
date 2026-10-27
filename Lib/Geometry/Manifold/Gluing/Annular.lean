@@ -9,9 +9,8 @@ import Lib.Geometry.Manifold.Gluing.OpenEmbedding
 # Truncated annular gluing over a Hausdorff base
 
 Two spaces `O`, `C` over a Hausdorff base `B` are glued along open embeddings `e`, `f` of an
-overlap compatible with the projections.  When the overlap is the full preimage of open sets
-`V_C ⊇ p(O) ∩ …` and `V_O`, with `p(O) ⊆ V_O`, `q(C) ⊆ V_C`, `range e = p⁻¹ V_C` and
-`range f = q⁻¹ V_O`, a point of `O` outside the overlap and a point of `C` outside the overlap lie
+overlap compatible with the projections.  When `p(O) ⊆ V_O`, `q(C) ⊆ V_C` for open base sets and
+the overlap is the full preimage on both sides, `range e = p⁻¹ V_C` and `range f = q⁻¹ V_O`, a point of `O` outside the overlap and a point of `C` outside the overlap lie
 over different base points; their base images are separated in `B`, and the preimages of disjoint
 base neighbourhoods have disjoint traces on the overlap.  The gluing is then Hausdorff and, for
 second-countable pieces, second countable.
