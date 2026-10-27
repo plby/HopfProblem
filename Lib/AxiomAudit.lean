@@ -15117,3 +15117,12 @@ is an evidence command rather than library content.
 #print axioms ZMod.signed_crt
 #check @ZMod.signed_bezout_normalizer
 #print axioms ZMod.signed_bezout_normalizer
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.InvariantLift` (Noether complement B19) -/
+
+#check @MarkedLatticeExtension.multiple_coboundary_iff
+#print axioms MarkedLatticeExtension.multiple_coboundary_iff
+#check @MarkedLatticeExtension.invariant_lift_charge
+#print axioms MarkedLatticeExtension.invariant_lift_charge
+#check @MarkedLatticeExtension.infinite_cocycle_order
+#print axioms MarkedLatticeExtension.infinite_cocycle_order

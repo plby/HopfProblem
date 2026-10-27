@@ -914,6 +914,7 @@ import Lib.Topology.Covering.OrbitComparison
 import Lib.Topology.Gluing.DiagramComparison
 import Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Lib.Data.ZMod.SignedChineseRemainder
+import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
 
 /-!
 # Reusable V10 Section 6 library

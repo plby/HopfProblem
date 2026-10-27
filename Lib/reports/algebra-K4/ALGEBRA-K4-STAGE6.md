@@ -44,7 +44,8 @@ representation bodies.
 | B15 | 1a621851 | 2 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness → Build completed successfully (2629 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 | B16 | — | 0 | `existing HEAD declarations (Mathlib), resolved by `#check @`` | — |
 | B17 | — | 0 | `existing HEAD declaration (Mathlib), resolved by `#check @`` | — |
-| B18 | this commit | 2 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder → Build completed successfully (1130 jobs).` | 1 × [propext, Classical.choice, Quot.sound]; 1 × [propext, Quot.sound] |
+| B18 | 3d4ea209 | 2 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder → Build completed successfully (1130 jobs).` | 1 × [propext, Classical.choice, Quot.sound]; 1 × [propext, Quot.sound] |
+| B19 | this commit | 3 | `lake.sh build Lib.Algebra.MarkedLatticeExtensions.InvariantLift → Build completed successfully (2414 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
