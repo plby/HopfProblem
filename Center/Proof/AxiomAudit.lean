@@ -145,6 +145,7 @@ import Center.Native.Complex.CuspGauge
 import Center.Native.Complex.CuspInput
 import Center.Native.Complex.Fan
 import Center.Native.Complex.Existence
+import Center.Native.Complex.CuspScope
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2734,3 +2735,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeMarkedPeriodPlane_marking
 #check @Center.Native.Complex.native_period_plane_exists
 #print axioms Center.Native.Complex.native_period_plane_exists
+
+/-! ## Cusp asymptotics and radial nonholomorphy -/
+
+#check @Center.Native.Complex.nativeRadialBaseChange
+#print axioms Center.Native.Complex.nativeRadialBaseChange
+#check @Center.Native.Complex.nativeRadialBaseChange_not_holomorphic
+#print axioms Center.Native.Complex.nativeRadialBaseChange_not_holomorphic
+#check @Center.Native.Complex.nativeNilpotent_indefinite
+#print axioms Center.Native.Complex.nativeNilpotent_indefinite
+#check @Center.Native.Complex.nativeSymmetricPeriod_cusp
+#print axioms Center.Native.Complex.nativeSymmetricPeriod_cusp

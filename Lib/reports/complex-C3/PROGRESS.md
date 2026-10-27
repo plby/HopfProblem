@@ -147,30 +147,34 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   sixteen public axiom sets permitted; Center audit 9619 jobs, 1097 permitted sets.
   Native separation and dual-basis certificates pass. No hypothesis or return.
 
-- C3-N40: this boundary commit, `Existence of the native marked period plane`.
+- C3-N40: `46cb22e7`, `Existence of the native marked period plane`.
   Five exact outputs; focused 9094 jobs; importing/supplier consumers pass;
   five public axiom sets permitted; Center audit 9621 jobs, 1102 permitted sets.
   No new hypothesis, supplier change or return.
+
+- C3-N41: this boundary commit, `Real-valued holomorphy and native cusp asymptotics`.
+  Five exact outputs across Lib and Center; focused 9092 jobs; importing consumer
+  passes; five public axiom sets permitted; combined roots: Build completed successfully (9792 jobs).
+  All 7516 root axiom sets permitted. No new supplier, hypothesis or return.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-45 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
-N22, N23, N26, N27, N28, N29, N30, N33, N35, N38 and N40, with exact interfaces and green checks.
-The native marked period plane exists unconditionally, with the original lattice,
-cusp marking and actual open complex center. PeriodPlane closure: 78208 constants, 0/0.
-No return or new hypothesis.
+46 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
+N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40 and N41.
+All exact interfaces and focused checks are green. PeriodPlane closure:
+78208 constants, 0/0. No return or new hypothesis.
 
-Next: N41, cusp and attachment scope. Its ledger has been read; implementation
-has not started. The FREE real-valued constancy lemma belongs in
-Lib/Geometry/Complex/Surface/RealValued.lean; the remaining three charged outputs
-and radial definition belong in Center/Native/Complex/CuspScope.lean.
+Next: N44, the actual complex cusp lift. Its frozen signatures and P058 have
+been read; the complete scratch candidate is `N44Prefix.lean` in this seat's
+scratch directory and is being checked. Production N44 is not installed.
+Then N45, N46, N47 and N48; finish with the comprehensive gates.
 
 ## Next
 
 Continue in frozen order:
-N41, N44, N45, N46, N47, N48.
+N44, N45, N46, N47, N48.
 
 ## Blocked
 
@@ -195,6 +199,7 @@ No current return. The previous N11 return is superseded by the restricted
 - After N35: focused 9087 jobs; importing consumer exit 0; Center audit 9616 jobs, 1081 permitted sets.
 - After N38: focused 9090 jobs; importing/supplier consumers exit 0; Center audit 9619 jobs, 1097 permitted sets.
 - After N40: focused 9094 jobs; importing/supplier consumers exit 0; Center audit 9621 jobs, 1102 permitted sets.
+- After N41: focused 9092 jobs; importing consumer exit 0; combined roots Build completed successfully (9792 jobs). 7516 permitted sets.
 - Standard checks through N35: 9977 / 9675 / 9919 jobs; 10308 permitted axiom sets; census 38 PASS.
 - Standard checks through N27: 9972 / 9675 / 9919 jobs; 10240 permitted axiom sets.
 - Census rerun: ratchet PASS, 38 <= baseline 1648.
@@ -203,7 +208,7 @@ No current return. The previous N11 return is superseded by the restricted
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- PeriodPlane target implemented; closure 78208 constants, 0/0; 6 boundaries remain, beginning with N41.
+- PeriodPlane target implemented; closure 78208 constants, 0/0; 5 boundaries remain, beginning with N44.
 
 ## Historical verification — fifth seat
 

@@ -147,6 +147,7 @@ import Center.Native.Complex.CuspGauge
 import Center.Native.Complex.CuspInput
 import Center.Native.Complex.Fan
 import Center.Native.Complex.Existence
+import Center.Native.Complex.CuspScope
 
 /-!
 # `Center`: material specific to the center construction

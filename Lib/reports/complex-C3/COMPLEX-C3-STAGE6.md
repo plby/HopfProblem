@@ -8627,7 +8627,7 @@ change; the final comprehensive checks remain due.
 
 ### N40 — existence of the native marked period plane
 
-**Complete in this boundary commit.** All five frozen outputs are implemented in
+**Complete in `46cb22e7`.** All five frozen outputs are implemented in
 `Center/Native/Complex/Existence.lean` with the exact imports and context.
 The native linear equivalences form the actual monodromy representation and
 preserve the full integral lattice. The native cusp homeomorphism restricts to
@@ -8685,3 +8685,37 @@ Source SHA-256: `37bf8fed1a8281aefab5fee95cee4125d7096098b21ade10fdb44d797d40bc2
 **45 of 51 boundaries are complete.** Next: N41, then N44, N45,
 N46, N47 and N48. The PeriodPlane target and closure are complete;
 final comprehensive checks remain due.
+
+
+### N41 — real-valued holomorphy and native cusp asymptotics
+
+**Complete in this boundary commit.** The FREE constancy theorem is implemented
+in `Lib/Geometry/Complex/Surface/RealValued.lean`; the four charged outputs are in
+`Center/Native/Complex/CuspScope.lean`. Both have the recorded context and imports.
+Centered curve charts and the standard complex open-mapping constancy theorem
+give local constancy, then connectedness gives a global real constant.
+For the radial map, division by the nonzero coordinate would give a real-valued
+holomorphic function on a small tangent disc. Constancy at three positive radii
+forces incompatible exponential identities. The native nilpotent pairing is
+computed directly. The bounded cusp correction gives the entrywise O(1) error
+from the exact diagonal leading term. The frozen `hR` binder produces the expected
+unused-variable warning. No helper, new supplier, hypothesis or return.
+
+```text
+5 complete public headers and 1 fixed definition body: textual PASS
+lake.sh build Lib.Geometry.Complex.Surface.RealValued Center.Native.Complex.CuspScope
+Build completed successfully (9092 jobs).
+Separate importing consumer: 5 full written types and 1 representation equation, exit 0
+5 public axiom sets permitted
+lake.sh build Lib Lib.AxiomAudit Center Center.Proof.AxiomAudit
+Build completed successfully (9792 jobs).
+7516 registered-root axiom sets permitted (6410 Lib; 1106 Center)
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source `Lib/Geometry/Complex/Surface/RealValued.lean` SHA-256: `76fd2e4f2db4a8edb5a034ac6eb02d8886248adea3304c83ed31bd6c525398b0`.
+Source `Center/Native/Complex/CuspScope.lean` SHA-256: `776de21ac2a8598f1cfbdaa40a0e0fda6ccb1d07e20be4031ec7d87392764d0d`.
+
+**46 of 51 boundaries are complete.** Next: N44, then N45, N46, N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.

@@ -14569,3 +14569,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.LineSectionOn.outside
 #check @ComplexGeometry.LineSectionOn.overlap
 #print axioms ComplexGeometry.LineSectionOn.overlap
+
+/-! ## Real-valued holomorphic functions -/
+
+#check @ComplexGeometry.real_valued_holomorphic_constant
+#print axioms ComplexGeometry.real_valued_holomorphic_constant

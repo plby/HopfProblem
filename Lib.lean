@@ -899,6 +899,7 @@ import Lib.Analysis.Complex.StripCompactification
 import Lib.Topology.GermSpace
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Lib.Geometry.Complex.Surface.LineDivisor
+import Lib.Geometry.Complex.Surface.RealValued
 
 /-!
 # Reusable V10 Section 6 library
