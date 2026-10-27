@@ -119,8 +119,16 @@ dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X
   registered in `Unused.lean`, audit probe moved to the Unused module) — see git log
   ("Move the unused lattice property of the reconstructed total group to Unused").
 
+- B07 (N29: `CentralQuotient` abbrev and `instGroupCentralQuotient` as recorded; the four central
+  statements over `CentralQuotient D gamma hinv` without `letI`; the six normality installations
+  of the proofs replaced by the private projection hom `centralMk` (`map_one'`/`map_mul'` by `rfl`),
+  `centralMk_apply`, `centralMk_eq_one_iff` (via `QuotientGroup.eq`), and the normality proof passed
+  explicitly as `nN` to `QuotientGroup.lift` for `rightHom`; private `centralGenerators` takes `hinv`
+  and lands in `CentralQuotient`; audit probes for the two new outputs appended) — see git log
+  ("State the central quotient of the deck group as a quotient group abbreviation").
+
 ### Next
-- B07 (N29), B08 (N33), B14 (N47 rebuild), comprehensive gate, receipt section.
+- B08 (N33), B14 (N47 rebuild), comprehensive gate, receipt section.
 
 ### Blocked
 - none.

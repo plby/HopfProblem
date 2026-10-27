@@ -14974,3 +14974,7 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.bivectorMatrix_invariant
 #check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
 #print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+#check @MarkedLatticeExtension.CentralQuotient
+#print axioms MarkedLatticeExtension.CentralQuotient
+#check @MarkedLatticeExtension.instGroupCentralQuotient
+#print axioms MarkedLatticeExtension.instGroupCentralQuotient
