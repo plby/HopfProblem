@@ -914,6 +914,7 @@ import Lib.Topology.Covering.CyclicAffine
 import Lib.Topology.Covering.FreeProductDiagonal
 import Lib.LinearAlgebra.InvariantTransvection
 import Lib.RepresentationTheory.CyclicFreeProductCocycle
+import Lib.GroupTheory.AffineCharge
 
 /-!
 # Reusable V10 Section 6 library

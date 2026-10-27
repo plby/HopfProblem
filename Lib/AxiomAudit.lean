@@ -15188,3 +15188,8 @@ is an evidence command rather than library content.
 
 #check @CyclicFreeProductCocycle.exists_prescribed_cocycle
 #print axioms CyclicFreeProductCocycle.exists_prescribed_cocycle
+
+/-! ## Smooth filling gauge: `Lib.GroupTheory.AffineCharge` (B41) -/
+
+#check @AffineCharge.integer_character_on_generators
+#print axioms AffineCharge.integer_character_on_generators
