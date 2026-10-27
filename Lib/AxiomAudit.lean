@@ -15188,3 +15188,24 @@ is an evidence command rather than library content.
 
 #check @RadialCap.isClosed_truncated_end
 #print axioms RadialCap.isClosed_truncated_end
+
+/-! ## `Lib.Topology.Gluing.RadialRestriction` (Noether complement B26) -/
+
+#check @RadialCap.openPart
+#print axioms RadialCap.openPart
+#check @RadialCap.capPart
+#print axioms RadialCap.capPart
+#check @RadialCap.annulus
+#print axioms RadialCap.annulus
+#check @RadialCap.restrictedOpen
+#print axioms RadialCap.restrictedOpen
+#check @RadialCap.restrictedCap
+#print axioms RadialCap.restrictedCap
+#check @RadialCap.restrictedOpen_val
+#print axioms RadialCap.restrictedOpen_val
+#check @RadialCap.restrictedCap_val
+#print axioms RadialCap.restrictedCap_val
+#check @RadialCap.restrictionHomeomorph
+#print axioms RadialCap.restrictionHomeomorph
+#check @RadialCap.restrictionHomeomorph_values
+#print axioms RadialCap.restrictionHomeomorph_values

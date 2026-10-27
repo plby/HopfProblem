@@ -921,6 +921,7 @@ import Lib.Topology.MappingTorus.RadialTranslation
 import Lib.Topology.MappingTorus.RadialCap
 import Lib.Topology.MappingTorus.Compact
 import Lib.Topology.Gluing.TruncatedEnd
+import Lib.Topology.Gluing.RadialRestriction
 
 /-!
 # Reusable V10 Section 6 library

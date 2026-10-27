@@ -51,7 +51,8 @@ representation bodies.
 | B22 | 8d15cc58 | 5 | `lake.sh build Lib.Topology.MappingTorus.RadialTranslation → Build completed successfully (8738 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
 | B23 | 39b82e18 | 11 | `lake.sh build Lib.Topology.MappingTorus.RadialCap → Build completed successfully (8739 jobs).` | 11 × [propext, Classical.choice, Quot.sound] |
 | B24 | aecf73e4 | 2 | `lake.sh build Lib.Topology.MappingTorus.Compact → Build completed successfully (8733 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
-| B25 | this commit | 1 | `lake.sh build Lib.Topology.Gluing.TruncatedEnd → Build completed successfully (1559 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
+| B25 | a22f9f82 | 1 | `lake.sh build Lib.Topology.Gluing.TruncatedEnd → Build completed successfully (1559 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
+| B26 | this commit | 9 | `lake.sh build Lib.Topology.Gluing.RadialRestriction → Build completed successfully (8744 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
