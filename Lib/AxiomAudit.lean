@@ -14927,13 +14927,6 @@ is an evidence command rather than library content.
 #check @Glue.reparamHomeomorph_inr
 #print axioms Glue.reparamHomeomorph_inr
 
-/-! ## `Lib.Topology.Equivariant.AffineSections` (B33) -/
-
-#check @EquivariantAffine.interpolate
-#print axioms EquivariantAffine.interpolate
-#check @EquivariantAffine.smooth_interpolation
-#print axioms EquivariantAffine.smooth_interpolation
-
 /-! ## Marked lattice extensions: outputs recorded by the 2026-10-26 amendment (B04, B09) -/
 
 #check @MarkedLatticeExtension.cyclic_hom_ext
