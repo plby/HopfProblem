@@ -15045,3 +15045,16 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
 #check @MappingTorus.LatticeModel.Data.untwist_smooth
 #print axioms MappingTorus.LatticeModel.Data.untwist_smooth
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationCollar` (B22) -/
+
+#check @MappingTorus.LatticeModel.Data.scaledSection
+#print axioms MappingTorus.LatticeModel.Data.scaledSection
+#check @MappingTorus.LatticeModel.Data.familyScaled
+#print axioms MappingTorus.LatticeModel.Data.familyScaled
+#check @MappingTorus.LatticeModel.Data.familyCutoff
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff
+#check @MappingTorus.LatticeModel.Data.familyCutoff_mk
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff_mk
+#check @MappingTorus.LatticeModel.Data.familyCutoff_joint
+#print axioms MappingTorus.LatticeModel.Data.familyCutoff_joint
