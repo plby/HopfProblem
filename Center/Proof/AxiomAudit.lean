@@ -135,6 +135,7 @@ import Center.Native.Complex.ScalarLift
 import Center.Native.Complex.CoefficientTorsor
 import Center.Native.Complex.CoefficientLine
 import Center.Native.Complex.FirstExtension
+import Center.Native.Complex.SecondExtension
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2432,3 +2433,44 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.firstAffineFunction_spec
 #check @Center.Native.Complex.firstAffineFunction_root_sign_independent
 #print axioms Center.Native.Complex.firstAffineFunction_root_sign_independent
+
+/-! ## The normalized second affine function -/
+
+#check @Center.Native.Complex.SecondAffineCondition
+#print axioms Center.Native.Complex.SecondAffineCondition
+#check @Center.Native.Complex.NormalizedSecondAffineCondition
+#print axioms Center.Native.Complex.NormalizedSecondAffineCondition
+#check @Center.Native.Complex.nativeSecondLine
+#print axioms Center.Native.Complex.nativeSecondLine
+#check @Center.Native.Complex.nativeSecondLine_iso
+#print axioms Center.Native.Complex.nativeSecondLine_iso
+#check @Center.Native.Complex.nativeSecondTorsor
+#print axioms Center.Native.Complex.nativeSecondTorsor
+#check @Center.Native.Complex.nativeSecondSectionEquiv
+#print axioms Center.Native.Complex.nativeSecondSectionEquiv
+#check @Center.Native.Complex.secondAffine_exists_normalized_unique
+#print axioms Center.Native.Complex.secondAffine_exists_normalized_unique
+#check @Center.Native.Complex.secondAffineFunction
+#print axioms Center.Native.Complex.secondAffineFunction
+#check @Center.Native.Complex.secondAffineFunction_spec
+#print axioms Center.Native.Complex.secondAffineFunction_spec
+#check @Center.Native.Complex.secondAffine_constant_freedom
+#print axioms Center.Native.Complex.secondAffine_constant_freedom
+#check @Center.Native.Complex.nativeOrbitSaturation
+#print axioms Center.Native.Complex.nativeOrbitSaturation
+#check @Center.Native.Complex.nativeOrbitSaturation_coarse
+#print axioms Center.Native.Complex.nativeOrbitSaturation_coarse
+#check @Center.Native.Complex.nativeCoarseCoordinate_isOpenMap
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_isOpenMap
+#check @Center.Native.Complex.nativeCoarseCusp_neighborhood
+#print axioms Center.Native.Complex.nativeCoarseCusp_neighborhood
+#check @Center.Native.Complex.nativeCuspRegular_sub
+#print axioms Center.Native.Complex.nativeCuspRegular_sub
+#check @Center.Native.Complex.nativeCuspRegular_of_constant_high
+#print axioms Center.Native.Complex.nativeCuspRegular_of_constant_high
+#check @Center.Native.Complex.nativeCoefficientFrame_nonzero
+#print axioms Center.Native.Complex.nativeCoefficientFrame_nonzero
+#check @Center.Native.Complex.nativeCoefficientFrame_generators
+#print axioms Center.Native.Complex.nativeCoefficientFrame_generators
+#check @Center.Native.Complex.nativeCuspRegular_of_sphere_germ
+#print axioms Center.Native.Complex.nativeCuspRegular_of_sphere_germ

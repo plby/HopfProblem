@@ -7671,7 +7671,7 @@ end
 
 ### N22 — the first affine function
 
-**Complete in this boundary commit.** The four exact frozen outputs are implemented
+**Complete in `80ddee3b`.** The four exact frozen outputs are implemented
 in `Center/Native/Complex/FirstExtension.lean` with the sole recorded import.
 This is P027: the sphere torsor theorem gives a section of the native first torsor
 through the degree-minus-one line isomorphism. N18 transports it to a holomorphic
@@ -7702,3 +7702,93 @@ its normalized global function and constant freedom. Its ledger and textbook
 have been read; implementation has not started. Then N26, N27, N28, N29, N30,
 N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48 remain. The final PeriodPlane
 target and closure are still due.
+
+
+### Verification through N22
+
+At `80ddee3b`, the standard build completed successfully (9969 jobs), the chain
+completed successfully (9675 jobs), and the audits completed successfully
+(9919 jobs). All 10198 reported axiom sets are permitted. Census rerun:
+`ratchet PASS: 38 <= baseline 1648`. These checks precede N23.
+
+### N23 — the normalized second affine function
+
+**Complete in this boundary commit.** All ten frozen outputs are implemented in
+`Center/Native/Complex/SecondExtension.lean` with the sole recorded import.
+The finite cyclic transformations define a holomorphic additive cocycle for the
+native free product. Cyclic averages give local affine sections at finite points;
+the function minus the scalar lift gives the primitive-cusp section. Proper
+discontinuity and precise cusp invariance extend these sections to saturated
+neighborhoods. Their invariant differences descend through the existing N18
+coefficient frames, giving an affine torsor for a trivial line and the exact
+upstairs section equivalence. The degree-zero sphere torsor theorem supplies a
+section and constant freedom. Subtracting its cusp value gives the normalized
+function; a constant with zero cusp limit is zero, proving uniqueness.
+
+Nine cross-file access declarations in `CoefficientTorsor.lean` expose its existing
+saturation, open coarse map, high-cusp representatives, frame laws and cusp-germ
+facts. All prior source there is preserved verbatim. All new local helpers in
+SecondExtension are private. No supplier change, new hypothesis or return.
+
+```text
+10 public headers and 3 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.SecondExtension
+Build completed successfully (9077 jobs).
+Separate importing consumer: 10 full written types and 1 representation equation, exit 0
+12 additional full written supplier types: exit 0
+19 public/access axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9604 jobs).
+990 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `af6583b434e0ffabc9239260b55602b6912963238e3bdbe6782a10982b1b54d6`.
+**36 of 51 boundaries are complete.** Next: N26, then N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48. The final PeriodPlane
+target and its native-only closure remain due.
+
+#### Actual supplier signatures used by N23
+
+The following literal-type importing certificate compiled successfully. Earlier
+frozen supplier certificates remain in force.
+
+```lean
+import Center.Native.Complex.SecondExtension
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace Center.Native.Complex
+open ComplexGeometry
+example : ∀ (U : Set UpperHalfPlane), Set UpperHalfPlane := @nativeOrbitSaturation
+example : ∀ (U : Set UpperHalfPlane), nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U := @nativeOrbitSaturation_coarse
+example : IsOpenMap nativeCoarseCoordinate := @nativeCoarseCoordinate_isOpenMap
+example : ∀ (Y : ℝ), ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ z : UpperHalfPlane, (nativeCoarseCoordinate z : RiemannSphere) ∈ V →
+        ∃ w : UpperHalfPlane, Y < (cuspParameter w).im ∧
+          nativeCoarseCoordinate w=nativeCoarseCoordinate z := @nativeCoarseCusp_neighborhood
+example : ∀ {f g : UpperHalfPlane → ℂ}
+    (hf : CuspRegular f) (hg : CuspRegular g), CuspRegular (fun z => f z-g z) := @nativeCuspRegular_sub
+example : ∀ (f : UpperHalfPlane → ℂ) (c : ℂ)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=c), CuspRegular f := @nativeCuspRegular_of_constant_high
+example : ∀ (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i)
+    (h0 : nativeCoarseCoordinate z ≠ 0) (h1 : nativeCoarseCoordinate z ≠ 1), nativeCoefficientFrame i z ≠ 0 := @nativeCoefficientFrame_nonzero
+example : ∀ (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i), nativeCoefficientFrame i (Center.Native.a₁•z) = -nativeCoefficientFrame i z/scalarLift z ∧
+    nativeCoefficientFrame i (Center.Native.a₂•z) = nativeCoefficientFrame i z/scalarLift z := @nativeCoefficientFrame_generators
+example : ∀ (f : UpperHalfPlane → ℂ) (k : RiemannSphere → ℂ)
+    (hk : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 k OnePoint.infty)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=k (nativeCoarseCoordinate z)), CuspRegular f := @nativeCuspRegular_of_sphere_germ
+example : ∀ (z : UpperHalfPlane), scalarLift (Center.Native.a₀ • z) = scalarLift z - 1 := @scalarLift_cusp_translation
+example : ∀ (t u v : ℂ) (ht : t.im ≠ 0),
+    (fun p : ℂ × ℂ × ℂ => firstTransform p.1 p.2.1 p.2.2)^[3] (t,u,v) = (t,u,v) ∧
+    (fun p : ℂ × ℂ × ℂ => secondTransform p.1 p.2.1 p.2.2)^[4] (t,u,v) = (t,u,v) := @native_transform_orders
+example : ∀ (t u v : ℂ) (ht : t ≠ 0),
+    let p := secondTransform t u v
+    firstTransform p.1 p.2.1 p.2.2 = (t+1,u,v-1) := @native_transform_product
+end Center.Native.Complex
+end
+```

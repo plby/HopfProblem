@@ -2282,5 +2282,55 @@ theorem nativeCoarseCoordinate_tendsto_cusp :
 theorem nativeCoarseCoordinate_onto : Surjective nativeCoarseCoordinate :=
   nativeCoarseCoordinate_surjective
 
+/-- The union of all native translates of a set. -/
+def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane := nativeSaturation U
+
+/-- A coarse image pulls back to the union of native translates. -/
+theorem nativeOrbitSaturation_coarse (U : Set UpperHalfPlane) :
+    nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U :=
+  nativeCoarseCoordinate_saturation U
+
+/-- The native coarse coordinate maps open sets to open sets. -/
+theorem nativeCoarseCoordinate_isOpenMap : IsOpenMap nativeCoarseCoordinate := nativeCoarseCoordinate_open
+
+/-- A neighborhood of infinity is represented by points high in the primitive cusp. -/
+theorem nativeCoarseCusp_neighborhood (Y : ℝ) :
+    ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ z : UpperHalfPlane, (nativeCoarseCoordinate z : RiemannSphere) ∈ V →
+        ∃ w : UpperHalfPlane, Y < (cuspParameter w).im ∧
+          nativeCoarseCoordinate w=nativeCoarseCoordinate z := nativeCusp_sphere_neighborhood Y
+
+/-- Subtraction preserves holomorphic primitive-cusp expansions. -/
+theorem nativeCuspRegular_sub {f g : UpperHalfPlane → ℂ}
+    (hf : CuspRegular f) (hg : CuspRegular g) : CuspRegular (fun z => f z-g z) := cuspRegular_sub hf hg
+
+/-- A function constant sufficiently high in the cusp has a regular cusp expansion. -/
+theorem nativeCuspRegular_of_constant_high (f : UpperHalfPlane → ℂ) (c : ℂ)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=c) : CuspRegular f :=
+  cuspRegular_of_constant_high f c Y hf
+
+/-- A native coefficient frame is nonzero away from the elliptic fibres. -/
+theorem nativeCoefficientFrame_nonzero (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i)
+    (h0 : nativeCoarseCoordinate z ≠ 0) (h1 : nativeCoarseCoordinate z ≠ 1) :
+    nativeCoefficientFrame i z ≠ 0 := (nativeLocalFrame i).frame_nonzero z hi h0 h1
+
+/-- Native coefficient frames satisfy the two homogeneous generator laws. -/
+theorem nativeCoefficientFrame_generators (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i) :
+    nativeCoefficientFrame i (Center.Native.a₁•z) = -nativeCoefficientFrame i z/scalarLift z ∧
+    nativeCoefficientFrame i (Center.Native.a₂•z) = nativeCoefficientFrame i z/scalarLift z := by
+  constructor
+  · simpa only [nativeCoefficientFrame,nativeLineTransport_first,zero_sub] using
+      (nativeLocalFrame i).frame_covariant Center.Native.a₁ z hi
+  · simpa only [nativeCoefficientFrame,nativeLineTransport_second,zero_add] using
+      (nativeLocalFrame i).frame_covariant Center.Native.a₂ z hi
+
+/-- A holomorphic coarse germ at infinity gives a regular primitive-cusp expansion. -/
+theorem nativeCuspRegular_of_sphere_germ (f : UpperHalfPlane → ℂ) (k : RiemannSphere → ℂ)
+    (hk : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 k OnePoint.infty)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=k (nativeCoarseCoordinate z)) :
+    CuspRegular f := cuspRegular_of_sphere_germ f k hk Y hf
+
 end Center.Native.Complex
 end
