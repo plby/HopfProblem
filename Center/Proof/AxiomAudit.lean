@@ -157,6 +157,7 @@ import Center.Native.Algebra.NoetherComplement.Reconstruction
 import Center.Native.Algebra.NoetherComplement.SmoothComparison
 import Center.Native.Algebra.NoetherComplement.Coherence
 import Center.Native.Algebra.NoetherComplement.EqualWinding
+import Center.Native.Algebra.NoetherComplement.MeridianDisc
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2747,3 +2748,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding
 #check @Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations
 #print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations
+
+/-! ## `Center.Native.Algebra.NoetherComplement.MeridianDisc` (Noether complement B58) -/
+
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_chart
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_chart
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_continuous
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_continuous
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_height
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_height
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_boundary
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_boundary
