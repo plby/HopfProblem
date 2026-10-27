@@ -153,18 +153,6 @@ theorem native_squareZero_character_exact :
     (∀ x, nativeSquareZeroCharacter ((LinearMap.range nativeNLambda).mkQ x) = Center.Native.γ x) := by
   have hex := squareZero_character_exact nativeNLambda Center.Native.γ
     native_input_comparisons.1 native_squareZero_facts.2.2.2
-  refine ⟨hex.2.2.2.1, ?_, hex.2.2.2.2⟩
-  ext q
-  obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ q
-  rw [LinearMap.mem_ker, Submodule.mem_map]
-  change Center.Native.γ x = 0 ↔ _
-  constructor
-  · intro hx
-    exact ⟨x, hx, rfl⟩
-  · rintro ⟨y, hy, hxy⟩
-    rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at hxy
-    have h0 : Center.Native.γ (y - x) = 0 := hex.1 hxy
-    rw [map_sub, LinearMap.mem_ker.1 hy, zero_sub, neg_eq_zero] at h0
-    exact h0
+  exact ⟨hex.2.2.2.1, Submodule.ker_liftQ _ _ _, hex.2.2.2.2⟩
 
 end Center.Native.Algebra
