@@ -137,6 +137,7 @@ import Center.Native.Complex.CoefficientLine
 import Center.Native.Complex.FirstExtension
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.Nondegeneracy
+import Center.Native.Complex.PeriodPlane
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2506,3 +2507,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.admissibleConstant_iff
 #check @Center.Native.Complex.admissibleConstant_nonempty_open
 #print axioms Center.Native.Complex.admissibleConstant_nonempty_open
+
+/-! ## The native period plane -/
+
+#check @Center.Native.Complex.nativeMatrixInput
+#print axioms Center.Native.Complex.nativeMatrixInput
+#check @Center.Native.Complex.constructedPeriodInput
+#print axioms Center.Native.Complex.constructedPeriodInput
+#check @Center.Native.Complex.constructedQuotientFrame
+#print axioms Center.Native.Complex.constructedQuotientFrame
+#check @Center.Native.Complex.constructedPeriodInput_kernel
+#print axioms Center.Native.Complex.constructedPeriodInput_kernel
+#check @Center.Native.Complex.constructedPeriodInput_equivariant
+#print axioms Center.Native.Complex.constructedPeriodInput_equivariant
+#check @Center.Native.Complex.constructedPeriodInput_indefinite
+#print axioms Center.Native.Complex.constructedPeriodInput_indefinite
+#check @Center.Native.Complex.constructedPeriodInput_stabilizer
+#print axioms Center.Native.Complex.constructedPeriodInput_stabilizer
+#check @Center.Native.Complex.firstAffineFunction_fixed_values
+#print axioms Center.Native.Complex.firstAffineFunction_fixed_values
+#check @Center.Native.Complex.finite_quotient_characters
+#print axioms Center.Native.Complex.finite_quotient_characters

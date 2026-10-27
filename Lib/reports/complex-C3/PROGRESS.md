@@ -106,27 +106,32 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   Center audit 9604 jobs, 990 permitted sets. Nine N18 access declarations;
   all prior N18 source verbatim. No hypothesis or return.
 
-- C3-N26: this boundary commit, `The native discriminant and its minimum`.
+- C3-N26: `6ecf98d9`, `The native discriminant and its minimum`.
   Fourteen exact outputs; focused 9079 jobs; importing consumer and supplier
   certificates pass; 14 public axiom sets permitted; Center audit 9606 jobs,
   1004 permitted sets. No new hypothesis or return.
+
+- C3-N27: this boundary commit, `The native period plane and its finite stabilizers`.
+  Nine exact outputs; focused 9080 jobs; importing consumer, 17 quoted supplier
+  checks and nine additional type certificates pass; nine public axiom sets
+  permitted; Center audit 9607 jobs, 1013 permitted sets. No hypothesis or return.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-37 of 51 boundaries are complete. N18 through N23 and N26 have complete frozen
-implementations, registrations, axiom audits and passing importing consumers.
-The second affine function has a native-only closure: 77254 constants, 0/0.
-No current return and no new registered hypothesis.
+38 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
+N22, N23, N26 and N27, with exact interfaces, audits and importing consumers.
+The native period input and finite stabilizer characters are now implemented.
+The PeriodPlane closure checks are running. No return or new registered hypothesis.
 
-Next: N27, the native period plane and finite stabilizer characters. Its ledger
-and textbook have been read; implementation has not started.
+Next: N28, the actual open center and its fibres. Its ledger, textbook and
+suppliers have been read; implementation has not started.
 
 ## Next
 
 Continue in frozen order:
-N27, N28, N29, N30, N33, N35,
+N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
@@ -144,6 +149,7 @@ No current return. The previous N11 return is superseded by the restricted
 - After N23: focused 9077 jobs; importing/supplier consumers exit 0; Center audit 9604 jobs, 990 permitted sets.
 - After N26: focused 9079 jobs; importing/supplier consumers exit 0; Center audit 9606 jobs, 1004 permitted sets.
 - N23 second affine function closure: 77254 constants, Shared.Proof.LCP 0, Hopf 0.
+- After N27: focused 9080 jobs; importing/supplier consumers exit 0; Center audit 9607 jobs, 1013 permitted sets.
 - Standard checks through N22: 9969 / 9675 / 9919 jobs; 10198 permitted axiom sets.
 - Census rerun: ratchet PASS, 38 <= baseline 1648.
 - N21 line isomorphism closure: 73434 constants, Shared.Proof.LCP 0, Hopf 0.
@@ -151,7 +157,7 @@ No current return. The previous N11 return is superseded by the restricted
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- Final PeriodPlane target and closure remain due; 14 boundaries remain, beginning with N27.
+- PeriodPlane target implemented; closure checks running; 13 boundaries remain, beginning with N28.
 
 ## Historical verification — fifth seat
 

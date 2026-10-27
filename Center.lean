@@ -139,6 +139,7 @@ import Center.Native.Complex.CoefficientLine
 import Center.Native.Complex.FirstExtension
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.Nondegeneracy
+import Center.Native.Complex.PeriodPlane
 
 /-!
 # `Center`: material specific to the center construction
