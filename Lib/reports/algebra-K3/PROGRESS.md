@@ -29,7 +29,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 3 | B08 | register 1 || done (this step's commit; see `git log`) |
 | 4 | B12 | `interpolate_covariant` public; register 2 || done (this step's commit; see `git log`) |
 | 5 | B14 | register 2 || done (this step's commit; see `git log`) |
-| 6 | B16 | register 1 | |
+| 6 | B16 | register 1 || done (this step's commit; see `git log`) |
 | 7 | B19 | register 2 | |
 | 8 | B22 | register 5 | |
 | 9 | B23 | `boundary_extension` without `hb hr`; register 8 | |
