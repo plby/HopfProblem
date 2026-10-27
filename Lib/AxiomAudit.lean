@@ -15216,3 +15216,8 @@ is an evidence command rather than library content.
 
 #check @EquivariantTranslation.invariant_character_cocycle
 #print axioms EquivariantTranslation.invariant_character_cocycle
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.Quotient` (B36) -/
+
+#check @CoveringQuotient.smooth_descended_homeomorph
+#print axioms CoveringQuotient.smooth_descended_homeomorph

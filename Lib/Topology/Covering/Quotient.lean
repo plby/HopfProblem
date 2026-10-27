@@ -662,3 +662,48 @@ theorem orbit_lifts_eventually_smul {q : M → Q}
 end N07
 
 end ComplexManifold
+
+/-! ## Descent of smooth homeomorphisms through a surjective local diffeomorphism -/
+
+namespace CoveringQuotient
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {M Q : Type v} [TopologicalSpace M] [TopologicalSpace Q]
+variable [ChartedSpace E M] [ChartedSpace E Q]
+
+/-- A map of the base which lifts to a smooth map through a surjective local diffeomorphism is
+smooth. -/
+private theorem contMDiff_of_lift (q : M → Q) (hq : IsLocalDiffeomorph (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ q)
+    (hsurj : Function.Surjective q) (g : M → M) (G : Q → Q)
+    (hg : ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ g) (h : ∀ x, q (g x) = G (q x)) :
+    ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ G := by
+  intro y
+  obtain ⟨x, rfl⟩ := hsurj y
+  obtain ⟨Φ, hxΦ, hEq⟩ := hq x
+  have hy : Φ x ∈ Φ.target := Φ.map_source hxΦ
+  have hqx : q x = Φ x := hEq hxΦ
+  have hsymm : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ Φ.symm (Φ x) :=
+    (Φ.symm.contMDiffOn (Φ x) hy).contMDiffAt (Φ.open_target.mem_nhds hy)
+  have hcomp : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ (fun y' => q (g (Φ.symm y'))) (Φ x) :=
+    hq.contMDiff.contMDiffAt.comp _ (hg.contMDiffAt.comp _ hsymm)
+  rw [hqx]
+  refine hcomp.congr_of_eventuallyEq ?_
+  filter_upwards [Φ.open_target.mem_nhds hy] with y' hy'
+  have hs : Φ.symm y' ∈ Φ.source := Φ.map_target hy'
+  have : q (Φ.symm y') = y' := (hEq hs).trans (Φ.right_inv hy')
+  rw [h, this]
+
+/-- A homeomorphism of the base covered by a diffeomorphism through a surjective local
+diffeomorphism is a diffeomorphism. -/
+theorem smooth_descended_homeomorph (q : M → Q) (hq : IsLocalDiffeomorph (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ q)
+    (hsurj : Function.Surjective q) (f : M ≃ₜ M) (F : Q ≃ₜ Q)
+    (hf : ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f)
+    (hfi : ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ f.symm)
+    (h : ∀ x, q (f x)=F (q x)) :
+  ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ F ∧ ContMDiff (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ F.symm := by
+  refine ⟨contMDiff_of_lift q hq hsurj f F hf h, contMDiff_of_lift q hq hsurj f.symm F.symm hfi ?_⟩
+  intro x
+  apply F.injective
+  rw [Homeomorph.apply_symm_apply, ← h, Homeomorph.apply_symm_apply]
+
+end CoveringQuotient
