@@ -137,6 +137,7 @@ import Center.Native.Algebra.NoetherComplement.BaseData
 import Center.Native.Algebra.NoetherComplement.InnerEnd
 import Center.Native.Algebra.NoetherComplement.Character
 import Center.Native.Algebra.NoetherComplement.Coordinates
+import Center.Native.Algebra.NoetherComplement.Nonsplitting
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2481,3 +2482,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.finite_norms
 #check @Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates
 #print axioms Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Nonsplitting` (Noether complement B34) -/
+
+#check @Center.Native.Algebra.NoetherComplement.canonical_view
+#print axioms Center.Native.Algebra.NoetherComplement.canonical_view
+#check @Center.Native.Algebra.NoetherComplement.fixed_lattices
+#print axioms Center.Native.Algebra.NoetherComplement.fixed_lattices
+#check @Center.Native.Algebra.NoetherComplement.cocycle_infinite_order
+#print axioms Center.Native.Algebra.NoetherComplement.cocycle_infinite_order
+#check @Center.Native.Algebra.NoetherComplement.finite_factor_splittings
+#print axioms Center.Native.Algebra.NoetherComplement.finite_factor_splittings
