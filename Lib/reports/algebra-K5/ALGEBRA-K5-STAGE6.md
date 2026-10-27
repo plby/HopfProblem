@@ -47,6 +47,7 @@ Summary of the missing ones:
 | B26 | (commit `B26` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.InvariantTransvection` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
 | B35 | (commit `B35` subject in `git log`) | 1/1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductCocycle` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B41 | (commit `B41` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.AffineCharge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B47 | (commit `B47` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.Matrix.GraphShear` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -59,6 +60,7 @@ Summary of the missing ones:
 - B26: the recorded `open Set Function Filter Topology` does not elaborate with the recorded import (no `Topology` namespace); the file opens `Set Function Filter`.
 - B35: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`. Imports `Mathlib.LinearAlgebra.AffineSpace.AffineEquiv` and `Mathlib.Data.ZMod.Basic` are added (the affine action, `ZMod.lift`). The recorded `hm` is not needed by the proof.
 - B41: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`; `Mathlib.Algebra.Group.Subgroup.Lattice` is added for `Subgroup.closure`.
+- B47: the recorded `open scoped ContDiff Manifold …` does not elaborate with the recorded imports; the file opens `BigOperators Matrix`.
 
 ## Returns and supplier waits
 

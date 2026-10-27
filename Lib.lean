@@ -915,6 +915,7 @@ import Lib.Topology.Covering.FreeProductDiagonal
 import Lib.LinearAlgebra.InvariantTransvection
 import Lib.RepresentationTheory.CyclicFreeProductCocycle
 import Lib.GroupTheory.AffineCharge
+import Lib.LinearAlgebra.Matrix.GraphShear
 
 /-!
 # Reusable V10 Section 6 library

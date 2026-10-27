@@ -15193,3 +15193,16 @@ is an evidence command rather than library content.
 
 #check @AffineCharge.integer_character_on_generators
 #print axioms AffineCharge.integer_character_on_generators
+
+/-! ## Smooth filling gauge: `Lib.LinearAlgebra.Matrix.GraphShear` (B47) -/
+
+#check @Matrix.GraphShear.covariance
+#print axioms Matrix.GraphShear.covariance
+#check @Matrix.GraphShear.frame
+#print axioms Matrix.GraphShear.frame
+#check @Matrix.GraphShear.integral_exponential
+#print axioms Matrix.GraphShear.integral_exponential
+#check @Matrix.GraphShear.kernel_transport
+#print axioms Matrix.GraphShear.kernel_transport
+#check @Matrix.GraphShear.shear
+#print axioms Matrix.GraphShear.shear
