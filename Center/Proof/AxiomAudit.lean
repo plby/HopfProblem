@@ -139,6 +139,7 @@ import Center.Native.Algebra.NoetherComplement.Character
 import Center.Native.Algebra.NoetherComplement.Coordinates
 import Center.Native.Algebra.NoetherComplement.Nonsplitting
 import Center.Native.Algebra.NoetherComplement.Forms
+import Center.Native.Algebra.NoetherComplement.FormDivisors
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2499,3 +2500,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.NoetherComplement.signed_exterior
 #print axioms Center.Native.Algebra.NoetherComplement.signed_exterior
+
+/-! ## `Center.Native.Algebra.NoetherComplement.FormDivisors` (Noether complement B36) -/
+
+#check @Center.Native.Algebra.NoetherComplement.form_arithmetic
+#print axioms Center.Native.Algebra.NoetherComplement.form_arithmetic
