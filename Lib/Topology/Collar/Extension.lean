@@ -183,16 +183,14 @@ theorem boundary_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
     rfl
   · exact hid 0 y hy
 
-/-- An isotopy of an open end `A × (0, a)` of a Hausdorff space, preserving the end parameter and
-the identity from the radius `d` on, extends by the identity when the truncated end
-`A × (0, d]` has closed image. -/
+/-- An isotopy of an open end `A × (0, a)`, the identity from the radius `d` on, extends by the
+identity when the truncated end `A × (0, d]` has closed image. -/
 theorem open_end_extension {A : Type u} [TopologicalSpace A]
-    {O : Type v} [TopologicalSpace O] [T2Space O]
-    (a d : ℝ) (hd : 0 < d) (hda : d < a)
+    {O : Type v} [TopologicalSpace O]
+    (a d : ℝ)
     (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
     (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
     (J : Isotopy (A × Ioo (0 : ℝ) a))
-    (hr : ∀ t z, (J.maps t z).2 = z.2)
     (hs : ∀ t z, d ≤ (z.2 : ℝ) → J.maps t z = z) :
     ∃ K : Isotopy O, (∀ t z, K.maps t (e z) = e (J.maps t z)) ∧
       ∀ t y, y ∉ e '' {z | (z.2 : ℝ) ≤ d} → K.maps t y = y := by
