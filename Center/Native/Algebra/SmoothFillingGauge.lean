@@ -425,4 +425,84 @@ theorem residue_manifold (r₁ r₂ : ℤ) :
   change D.openCenterMk y = (CoveringQuotient.localInverse hq x).symm y
   rw [CoveringQuotient.localInverse_symm]
 
+/-! ### The native signed shear and the residue normalizer -/
+
+/-- The shear `S_z = I - z e_δ ⊗ γ`. -/
+def shearMatrix (z : ℤ) : M4 := !![1,0,0,0; 0,1,0,0; 0,0,1,0; -z,0,0,1]
+
+/-- The conserved lattice form `Q_Λ(x, y) = 6 (x_γ y_δ - x_δ y_γ) + x_u y_w - x_w y_u`. -/
+def latticeForm (x y : Λ) : ℤ := 6*(x 0*y 3-x 3*y 0)+x 1*y 2-x 2*y 1
+
+private theorem shearMatrix_mulVec (z : ℤ) (x : Λ) :
+    (shearMatrix z).mulVec x = ![x 0, x 1, x 2, x 3 - z * x 0] := by
+  funext i
+  fin_cases i <;> simp [shearMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four] <;> ring
+
+/-- The shears form a one-parameter group commuting with both monodromies, have determinant one,
+preserve the lattice form, and act trivially on the full coinvariants. -/
+theorem native_shear (z t : ℤ) (x y : Λ) :
+  shearMatrix z * shearMatrix t = shearMatrix (z+t) ∧
+  shearMatrix z * A₁ = A₁ * shearMatrix z ∧
+  shearMatrix z * A₂ = A₂ * shearMatrix z ∧
+  (shearMatrix z).det = 1 ∧
+  latticeForm ((shearMatrix z).mulVec x) ((shearMatrix z).mulVec y) = latticeForm x y ∧
+  integralCoinvariantCoordinates (Submodule.Quotient.mk ((shearMatrix z).mulVec x)) =
+    integralCoinvariantCoordinates (Submodule.Quotient.mk x) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [shearMatrix, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [shearMatrix, A₁, Matrix.mul_apply, Fin.sum_univ_four] <;>
+      ring
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp [shearMatrix, A₂, Matrix.mul_apply, Fin.sum_univ_four] <;>
+      ring
+  · simp [shearMatrix, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  · rw [shearMatrix_mulVec, shearMatrix_mulVec]
+    simp only [latticeForm]
+    simp
+    ring
+  · rw [integralCoinvariantCoordinates_mk, integralCoinvariantCoordinates_mk, shearMatrix_mulVec]
+    simp
+
+/-- The shear moves the residues of the admitted fillings by `(-z, +z)`. -/
+theorem shear_fillings (z r₁ r₂ : ℤ) :
+  (shearMatrix z).mulVec (fillingVector 0 r₁) = fillingVector 0 (r₁-z) ∧
+  (shearMatrix z).mulVec (fillingVector 1 r₂) = fillingVector 1 (r₂+z) := by
+  rw [shearMatrix_mulVec, shearMatrix_mulVec, fillingVector_zero, fillingVector_zero,
+    fillingVector_one, fillingVector_one]
+  constructor <;> (funext i; fin_cases i <;> simp)
+
+/-- The normalizing integers of the residue pair are `4 r₁ + 3 r₂ + 12 k`. -/
+theorem residue_normalizers (r₁ r₂ z : ℤ) :
+  ((r₁-z : ℤ) : ZMod 3) = 0 ∧ ((r₂+z : ℤ) : ZMod 4) = 0 ↔
+    ∃ k : ℤ, z = 4*r₁ + 3*r₂ + 12*k := by
+  rw [ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast
+  constructor
+  · rintro ⟨h3, h4⟩
+    exact ⟨(z - 4*r₁ - 3*r₂) / 12, by omega⟩
+  · rintro ⟨k, rfl⟩
+    constructor <;> omega
+
+/-- The stabilizer of every residue pair is `12 ℤ`. -/
+theorem residue_stabilizer (a : ZMod 3) (b : ZMod 4) (z : ℤ) :
+  (a-z = a ∧ b+z = b) ↔ 12 ∣ z := by
+  rw [sub_eq_self, add_eq_left, ZMod.intCast_zmod_eq_zero_iff_dvd,
+    ZMod.intCast_zmod_eq_zero_iff_dvd]
+  push_cast
+  omega
+
+/-- The shear preserves the charge and the directed edge marks. -/
+theorem native_shear_marks (z : ℤ) (x : Λ) :
+  γ ((shearMatrix z).mulVec x)=γ x ∧
+  (shearMatrix z).mulVec ew=ew ∧ (shearMatrix z).mulVec eδ=eδ ∧
+  (shearMatrix z).mulVec (eδ-ew)=eδ-ew := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [shearMatrix_mulVec]; rfl
+  · rw [shearMatrix_mulVec]; funext i; fin_cases i <;> simp [ew]
+  · rw [shearMatrix_mulVec]; funext i; fin_cases i <;> simp [eδ]
+  · rw [shearMatrix_mulVec]; funext i; fin_cases i <;> simp [eδ, ew]
+
 end Center.Native.Algebra.SmoothFillingGauge

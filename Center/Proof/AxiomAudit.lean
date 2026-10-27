@@ -2498,3 +2498,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residue_deck_smooth
 #check @Center.Native.Algebra.SmoothFillingGauge.residue_manifold
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residue_manifold
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B27) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.latticeForm
+#print axioms Center.Native.Algebra.SmoothFillingGauge.latticeForm
+#check @Center.Native.Algebra.SmoothFillingGauge.native_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.native_shear_marks
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_shear_marks
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_normalizers
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_normalizers
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_stabilizer
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_stabilizer
+#check @Center.Native.Algebra.SmoothFillingGauge.shearMatrix
+#print axioms Center.Native.Algebra.SmoothFillingGauge.shearMatrix
+#check @Center.Native.Algebra.SmoothFillingGauge.shear_fillings
+#print axioms Center.Native.Algebra.SmoothFillingGauge.shear_fillings
