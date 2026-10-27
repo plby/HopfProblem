@@ -46,7 +46,8 @@ representation bodies.
 | B17 | — | 0 | `existing HEAD declaration (Mathlib), resolved by `#check @`` | — |
 | B18 | 3d4ea209 | 2 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder → Build completed successfully (1130 jobs).` | 1 × [propext, Classical.choice, Quot.sound]; 1 × [propext, Quot.sound] |
 | B19 | 899ab246 | 3 | `lake.sh build Lib.Algebra.MarkedLatticeExtensions.InvariantLift → Build completed successfully (2414 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
-| B20 | this commit | 1 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion → Build completed successfully (2630 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
+| B20 | 371b6cea | 1 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion → Build completed successfully (2630 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
+| B21 | this commit | 2 | `lake.sh build Lib.RepresentationTheory.KernelObstruction → Build completed successfully (290 jobs).` | 1 × [propext, Quot.sound]; 1 × [propext] |
 
 ## Returns and supplier waits
 

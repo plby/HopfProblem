@@ -15131,3 +15131,10 @@ is an evidence command rather than library content.
 
 #check @MarkedLatticeExtension.character_torsion_free
 #print axioms MarkedLatticeExtension.character_torsion_free
+
+/-! ## `Lib.RepresentationTheory.KernelObstruction` (Noether complement B21) -/
+
+#check @MonoidHom.no_factor_of_kernel_witness
+#print axioms MonoidHom.no_factor_of_kernel_witness
+#check @MonoidHom.functorial_kernel_obstruction
+#print axioms MonoidHom.functorial_kernel_obstruction

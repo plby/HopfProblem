@@ -916,6 +916,7 @@ import Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Lib.Data.ZMod.SignedChineseRemainder
 import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
 import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
+import Lib.RepresentationTheory.KernelObstruction
 
 /-!
 # Reusable V10 Section 6 library
