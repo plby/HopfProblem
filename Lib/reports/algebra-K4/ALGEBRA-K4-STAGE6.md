@@ -56,7 +56,8 @@ representation bodies.
 
 ## Returns and supplier waits
 
-None so far.
+None so far (no boundary stopped). One elaboration finding, recorded under "For the ledger"
+(N26 `RadialCap.restrictionHomeomorph`).
 
 ## Final check and closure lines
 
@@ -64,7 +65,20 @@ Pending.
 
 ## For the ledger
 
-Pending.
+- **N26 `RadialCap.restrictionHomeomorph` (B26, d20c0e3d).** The declaration text is the recorded
+  one byte for byte (same section `variable` block, same header). Its elaborated type nevertheless
+  differs from the section-4 stub elaboration: a definition includes the section instance
+  variables its body uses, and the body needs `[CompactSpace A] [T2Space O]` (through
+  `isClosed_truncated_end`, to know that `O ∖ e(A × (0, r₀])` is open). The stub (body `sorry`)
+  elaborates without these two binders, and that stub type is false: take `A = ℕ`,
+  `O = (ℕ × (0,1)) ∪ {∞}` with basic neighbourhoods of `∞` given by `{∞} ∪ {(n,t) : n ≥ N,
+  |t − 3/4| < 1/(n+1)}`, `e` the inclusion, `C = A × (0,1)` with height the radius, `τ = id`,
+  `ρ = 1/4`, `r₀ = 7/8`, `r₁ = 15/16`; then `e(A × (0,1/4])` is closed but `O ∖ e(A × (0,7/8])`
+  is not open, so the comparison map (pinned by `restrictionHomeomorph_values`) is not open.
+  The only consumer, N27, has `T2Space O` in its section and its `A = D.Total c` is compact under
+  its finite-dimensional lattice hypotheses, so the consumer text is unaffected. Suggested
+  Stage-5 typing correction: state the two binders on the declaration explicitly, or record the
+  elaborated type with them.
 
 ## For the owner
 
