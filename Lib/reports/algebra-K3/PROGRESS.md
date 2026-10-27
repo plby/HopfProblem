@@ -32,7 +32,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 6 | B16 | register 1 || done (this step's commit; see `git log`) |
 | 7 | B19 | register 2 || done (this step's commit; see `git log`) |
 | 8 | B22 | register 5 || done (this step's commit; see `git log`) |
-| 9 | B23 | `boundary_extension` without `hb hr`; register 8 | |
+| 9 | B23 | `boundary_extension` without `hb hr`; register 8 || done (this step's commit; see `git log`) |
 | 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` | |
 | 11 | B25 | `end_family_extension` | |
 | 12 | B26 | register 3 | |

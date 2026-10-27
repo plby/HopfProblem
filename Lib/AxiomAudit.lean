@@ -15058,3 +15058,22 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.familyCutoff_mk
 #check @MappingTorus.LatticeModel.Data.familyCutoff_joint
 #print axioms MappingTorus.LatticeModel.Data.familyCutoff_joint
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Collar.Extension` (B23) -/
+
+#check @Collar.extendMap
+#print axioms Collar.extendMap
+#check @Collar.extendMap_apply
+#print axioms Collar.extendMap_apply
+#check @Collar.extendMap_of_not_mem
+#print axioms Collar.extendMap_of_not_mem
+#check @Collar.extendMap_of_not_mem_image
+#print axioms Collar.extendMap_of_not_mem_image
+#check @Collar.extendHomeomorph
+#print axioms Collar.extendHomeomorph
+#check @Collar.extendHomeomorph_apply
+#print axioms Collar.extendHomeomorph_apply
+#check @Collar.symm_apply_of_not_mem
+#print axioms Collar.symm_apply_of_not_mem
+#check @Collar.extend_family
+#print axioms Collar.extend_family

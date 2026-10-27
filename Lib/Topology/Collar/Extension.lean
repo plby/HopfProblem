@@ -143,14 +143,12 @@ theorem extend_family (i : X → Y) (hi : IsOpenEmbedding i) (C : Set X) (hC : I
 
 end Extension
 
-/-- An isotopy of a boundary collar `A × [0, a)` of a Hausdorff space, preserving the collar
-parameter and supported in `A × [0, b]` with `A` compact, extends by the identity to an isotopy
-of the whole space. -/
+/-- An isotopy of a boundary collar `A × [0, a)` of a Hausdorff space, supported in `A × [0, b]`
+with `A` compact, extends by the identity to an isotopy of the whole space. -/
 theorem boundary_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
-    {Y : Type v} [TopologicalSpace Y] [T2Space Y] (a b : ℝ) (hb : 0 < b) (hba : b < a)
+    {Y : Type v} [TopologicalSpace Y] [T2Space Y] (a b : ℝ) (hba : b < a)
     (i : A × Ico (0 : ℝ) a → Y) (hi : IsOpenEmbedding i)
     (J : Isotopy (A × Ico (0 : ℝ) a))
-    (hr : ∀ t z, (J.maps t z).2 = z.2)
     (hs : ∀ t z, b ≤ (z.2 : ℝ) → J.maps t z = z) :
     ∃ K : Isotopy Y, (∀ t z, K.maps t (i z) = i (J.maps t z)) ∧
       ∀ t y, y ∉ Set.range i → K.maps t y = y := by
