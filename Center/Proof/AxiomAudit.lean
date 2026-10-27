@@ -144,6 +144,7 @@ import Center.Native.Complex.CuspFrame
 import Center.Native.Complex.CuspGauge
 import Center.Native.Complex.CuspInput
 import Center.Native.Complex.Fan
+import Center.Native.Complex.Existence
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2720,3 +2721,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeFan_existing_rays
 #check @Center.Native.Complex.nativeFan_existing_latticeShift
 #print axioms Center.Native.Complex.nativeFan_existing_latticeShift
+
+/-! ## The native marked period plane -/
+
+#check @Center.Native.Complex.nativeEquivariantPeriodPlane
+#print axioms Center.Native.Complex.nativeEquivariantPeriodPlane
+#check @Center.Native.Complex.nativeEquivariantPeriodPlane_family
+#print axioms Center.Native.Complex.nativeEquivariantPeriodPlane_family
+#check @Center.Native.Complex.nativeMarkedPeriodPlane
+#print axioms Center.Native.Complex.nativeMarkedPeriodPlane
+#check @Center.Native.Complex.nativeMarkedPeriodPlane_marking
+#print axioms Center.Native.Complex.nativeMarkedPeriodPlane_marking
+#check @Center.Native.Complex.native_period_plane_exists
+#print axioms Center.Native.Complex.native_period_plane_exists

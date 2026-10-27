@@ -8531,7 +8531,7 @@ final comprehensive checks remain due.
 
 ### N38 — the native height-one fan
 
-**Complete in this boundary commit.** All sixteen frozen outputs are implemented
+**Complete in `deb99c3f`.** All sixteen frozen outputs are implemented
 in `Center/Native/Complex/Fan.lean` with the two recorded imports and exact context.
 The two ray determinants are +1 and -1. Reordering their unimodular bases places
 any chosen face first. A supporting linear functional cuts out precisely its
@@ -8623,3 +8623,65 @@ standard `Build completed successfully (9977 jobs).`, chain
 `Build completed successfully (9919 jobs).`; 10308 axiom sets permitted;
 census `ratchet PASS: 38 <= baseline 1648`. These precede the N38 production
 change; the final comprehensive checks remain due.
+
+
+### N40 — existence of the native marked period plane
+
+**Complete in this boundary commit.** All five frozen outputs are implemented in
+`Center/Native/Complex/Existence.lean` with the exact imports and context.
+The native linear equivalences form the actual monodromy representation and
+preserve the full integral lattice. The native cusp homeomorphism restricts to
+the required positive logarithmic strip. Its primitive translation property on
+that strip follows from a sufficiently high point and the existing precise
+invariance theorem. The original ordered integral, real and complex bases give
+the exact B₀ monodromy block and marked period frame. The correction germ and
+quantitative unit estimate are those already constructed. Choosing an admissible
+constant gives the unconditional marked plane, Hermitian inertia (1,1), and
+actual open-center holomorphic projection and smooth compatibility. All local
+helpers are private. No production warning, hypothesis, supplier edit or return.
+
+```text
+5 complete public headers: textual PASS
+lake.sh build Center.Native.Complex.Existence
+Build completed successfully (9094 jobs).
+Separate importing consumer: 5 full written types and 2 representation equations, exit 0
+5 public axiom sets permitted
+Additional supplier certificates: 9 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9621 jobs).
+1102 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); several renew earlier certificates.
+All quoted C2 interfaces have preceding certificates in this receipt.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.PeriodPlane.MarkedCusp
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+open Center.Native Center.Native.Complex ComplexGeometry
+example : Γ → E 4 ≃L[ℝ] E 4 := @nativeLinearEquiv
+example : ∀ (g : Γ) (x : E 4), nativeLinearEquiv g x=(paperData.linRepReal g).mulVec x := @nativeLinearEquiv_apply
+example : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (l : Fin n → ℤ),
+    (realMat A).mulVec (realVec l)=realVec (A.mulVec l) := @realMat_mulVec_realVec
+example : ∀ {n : ℕ} (D : LatticeData n) (g h : Γ),
+    D.linRepReal (g*h)=D.linRepReal g*D.linRepReal h := @LatticeData.linRepReal_mul
+example : ∀ {n : ℕ} (D : LatticeData n), D.linRepReal 1=1 := @LatticeData.linRepReal_one
+example : ∀ (n : ℤ) (z : UpperHalfPlane), cuspParameter (a₀^n • z)=cuspParameter z+n := @cuspParameter_zpow
+example : ∀ (g : Γ),
+    (∃ z,2 < (nativeTriangleCusp z : ℂ).im ∧ 2 < (nativeTriangleCusp (g • z) : ℂ).im) →
+      g ∈ Subgroup.zpowers (a₁*a₂)⁻¹ := @nativeTriangleCusp_precisely_invariant
+example : paperData.linRepReal a₀=M₀ℝ := @paperData_linRepReal_a₀
+example : ∀ (g : Γ), Hol baseAtlas.charts baseAtlas.charts (fun z : UpperHalfPlane => g • z) := @gamma_holomorphic
+end
+```
+
+Source SHA-256: `37bf8fed1a8281aefab5fee95cee4125d7096098b21ade10fdb44d797d40bc27`.
+**45 of 51 boundaries are complete.** Next: N41, then N44, N45,
+N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
