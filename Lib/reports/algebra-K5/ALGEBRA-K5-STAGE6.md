@@ -62,6 +62,7 @@ Summary of the missing ones:
 | B48 | (commit `B48` subject in `git log`) | 4/4 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 4 within `[propext, Classical.choice, Quot.sound]` |
 | B40 | (commit `B40` subject in `git log`) | 1/1 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B17 | (commit `B17` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.Gluing.Annular` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B45 | (commit `B45` subject in `git log`) | 3/3 | `lake.sh build Lib.Geometry.Manifold.Gluing.TranslationReduction` exit 0 | all 3 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 

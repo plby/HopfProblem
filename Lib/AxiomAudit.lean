@@ -15243,3 +15243,12 @@ is an evidence command rather than library content.
 #print axioms Glue.Annular.separated_by_full_base_fibres
 #check @Glue.Annular.separated_truncation_topology
 #print axioms Glue.Annular.separated_truncation_topology
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Gluing.TranslationReduction` (B45) -/
+
+#check @Glue.orbit_invariant
+#print axioms Glue.orbit_invariant
+#check @Glue.pieceDiffeomorph
+#print axioms Glue.pieceDiffeomorph
+#check @Glue.pieceDiffeomorph_values
+#print axioms Glue.pieceDiffeomorph_values
