@@ -15081,3 +15081,8 @@ is an evidence command rather than library content.
 #print axioms Glue.pushed_homeomorph_smooth
 #check @Glue.contMDiff_capMap
 #print axioms Glue.contMDiff_capMap
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.AffineSections` (B34) -/
+
+#check @EquivariantAffine.preciseSlices_of_proper
+#print axioms EquivariantAffine.preciseSlices_of_proper

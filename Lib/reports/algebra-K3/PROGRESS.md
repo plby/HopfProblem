@@ -40,7 +40,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 14 | B28 | register 5 || done (this step's commit; see `git log`) |
 | 15 | B29 | register 4 || done (this step's commit; see `git log`) |
 | 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` || done (this step's commit; see `git log`) |
-| 17 | B34 | add `preciseSlices_of_proper`; register | |
+| 17 | B34 | add `preciseSlices_of_proper`; register || done (this step's commit; see `git log`) |
 | 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 | |
 | 19 | B37 | register 2 | |
 | 20 | B38 | `realize_smooth`; register 4 | |

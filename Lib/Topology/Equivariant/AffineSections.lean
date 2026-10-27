@@ -282,6 +282,14 @@ theorem proper_slices [TopologicalSpace G] [DiscreteTopology G]
     have hgyN : g • y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hgy).2 g hgF'
     exact Set.disjoint_left.mp (hNd g hg) ⟨y, hyN, rfl⟩ hgyN
 
+/-- A proper action of a discrete group on a locally compact Hausdorff space has precise slices. -/
+theorem preciseSlices_of_proper [TopologicalSpace G] [DiscreteTopology G]
+    [ProperSMul G U] [T2Space U] [LocallyCompactSpace U] : PreciseSlices G U := by
+  intro x
+  obtain ⟨hfin, V, hVo, hxV, _, _, hstab, hdis⟩ :=
+    proper_slices (G := G) x Set.univ (Filter.univ_mem)
+  exact ⟨hfin, V, hVo, hxV, hstab, hdis⟩
+
 /-- The quotient of a Hausdorff space by a continuous action of a finite group is a proper map:
 preimages of compact sets are compact. -/
 theorem finite_quotient_compact_preimage {K : Type*} [Group K] [Finite K]
