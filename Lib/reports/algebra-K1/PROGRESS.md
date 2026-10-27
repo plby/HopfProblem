@@ -98,3 +98,29 @@ head `0762cabc`. One commit per item, in order. Scratch:
 
 All seven items done; final gate green (receipt §"Review fixes 2026-10-26 (amendment packet)").
 Next: coordinator's merge; ledger/owner items (M1 ledger half, M2, L6, L7, §6) are not this seat's.
+
+## Amendment packet 2 2026-10-27
+
+Brief `/home/goblin/seats/briefs/stage6-algebra-K1-amend-2.md`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+`f45b007b7035f171dfe502d9390e8bc728c7889b690f9ac56e40dce5ba646e8e` (verified; textbook `6394eb56…`,
+decomposition `076fe83b…` verified; GO = review §"Final GO 2026-10-27"). Base `center/native` @
+`736d89df`, branch `seat/stage6-algebra-K1-amend-2`. Packet: amendment receipt
+`ALGEBRA_K1_SIMPLIFY_2_AMENDMENT_RECEIPT.md` §"Stage-6 re-implementation / revalidation list":
+N04 move to Unused; N29 `CentralQuotient` abbrev + `instGroupCentralQuotient`, four restated
+statements, no normality installation; N33 three block contracts without
+`[Module.Free ℤ K] [Module.Finite ℤ K]`; N30–N32, N34, N47 re-elaborate only.
+Scratch `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1-amend-2/`: `mkdump.py` (environment
+dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X.lean`),
+`dump-base.txt` (pp.all dump at `736d89df`), `axcheck.py <build log>`, `QuotientsTry.lean` (N29 draft).
+
+### Done
+- B01 (N04 `reconstruct_lattice` → `Unused/Algebra/MarkedLatticeExtensions/Basic.lean` verbatim,
+  registered in `Unused.lean`, audit probe moved to the Unused module) — see git log
+  ("Move the unused lattice property of the reconstructed total group to Unused").
+
+### Next
+- B07 (N29), B08 (N33), B14 (N47 rebuild), comprehensive gate, receipt section.
+
+### Blocked
+- none.

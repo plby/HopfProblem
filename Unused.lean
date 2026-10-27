@@ -15,6 +15,7 @@ import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
+import Unused.Algebra.MarkedLatticeExtensions.Basic
 import Unused.Algebra.MarkedLatticeExtensions.Quotients
 import Unused.GroupTheory.AffineLatticeExtension.Basic
 import Unused.GroupTheory.AffineLatticeExtension.Classification
@@ -82,6 +83,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
+* `Unused.Algebra.MarkedLatticeExtensions.Basic`: the finite freeness of the total group `K × ℤ`
+  of a reconstructed marked extension, given by the two product instances (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
 * `Unused.Algebra.MarkedLatticeExtensions.Quotients`,
   `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
   lattice tori and of the native deck realization that nothing uses (receipt
