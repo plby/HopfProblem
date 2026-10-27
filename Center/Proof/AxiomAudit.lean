@@ -136,6 +136,7 @@ import Center.Native.Algebra.MappingTorusTranslations
 import Center.Native.Algebra.NoetherComplement.BaseData
 import Center.Native.Algebra.NoetherComplement.InnerEnd
 import Center.Native.Algebra.NoetherComplement.Character
+import Center.Native.Algebra.NoetherComplement.Coordinates
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2469,3 +2470,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.kernelBasis_values
 #check @Center.Native.Algebra.NoetherComplement.kernel_primitive
 #print axioms Center.Native.Algebra.NoetherComplement.kernel_primitive
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Coordinates` (Noether complement B32) -/
+
+#check @Center.Native.Algebra.NoetherComplement.presentation
+#print axioms Center.Native.Algebra.NoetherComplement.presentation
+#check @Center.Native.Algebra.NoetherComplement.marked_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.marked_coordinates
+#check @Center.Native.Algebra.NoetherComplement.finite_norms
+#print axioms Center.Native.Algebra.NoetherComplement.finite_norms
+#check @Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates

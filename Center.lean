@@ -138,6 +138,7 @@ import Center.Native.Algebra.MappingTorusTranslations
 import Center.Native.Algebra.NoetherComplement.BaseData
 import Center.Native.Algebra.NoetherComplement.InnerEnd
 import Center.Native.Algebra.NoetherComplement.Character
+import Center.Native.Algebra.NoetherComplement.Coordinates
 
 /-!
 # `Center`: material specific to the center construction
