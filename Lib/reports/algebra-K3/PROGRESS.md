@@ -38,7 +38,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 12 | B26 | register 3 || done (this step's commit; see `git log`) |
 | 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) || done (this step's commit; see `git log`) |
 | 14 | B28 | register 5 || done (this step's commit; see `git log`) |
-| 15 | B29 | register 4 | |
+| 15 | B29 | register 4 || done (this step's commit; see `git log`) |
 | 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` | |
 | 17 | B34 | add `preciseSlices_of_proper`; register | |
 | 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 | |
