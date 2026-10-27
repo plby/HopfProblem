@@ -142,6 +142,7 @@ import Center.Native.Algebra.NoetherComplement.Coordinates
 import Center.Native.Algebra.NoetherComplement.Nonsplitting
 import Center.Native.Algebra.NoetherComplement.Forms
 import Center.Native.Algebra.NoetherComplement.FormDivisors
+import Center.Native.Algebra.NoetherComplement.OpenComparison
 
 /-!
 # `Center`: material specific to the center construction

@@ -140,6 +140,7 @@ import Center.Native.Algebra.NoetherComplement.Coordinates
 import Center.Native.Algebra.NoetherComplement.Nonsplitting
 import Center.Native.Algebra.NoetherComplement.Forms
 import Center.Native.Algebra.NoetherComplement.FormDivisors
+import Center.Native.Algebra.NoetherComplement.OpenComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2505,3 +2506,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.NoetherComplement.form_arithmetic
 #print axioms Center.Native.Algebra.NoetherComplement.form_arithmetic
+
+/-! ## `Center.Native.Algebra.NoetherComplement.OpenComparison` (Noether complement B37) -/
+
+#check @Center.Native.Algebra.NoetherComplement.SplitOpen
+#print axioms Center.Native.Algebra.NoetherComplement.SplitOpen
+#check @Center.Native.Algebra.NoetherComplement.SplitTorus
+#print axioms Center.Native.Algebra.NoetherComplement.SplitTorus
+#check @Center.Native.Algebra.NoetherComplement.splitTorusEquiv
+#print axioms Center.Native.Algebra.NoetherComplement.splitTorusEquiv
+#check @Center.Native.Algebra.NoetherComplement.splitTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.splitTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.split_open_over_base
+#print axioms Center.Native.Algebra.NoetherComplement.split_open_over_base
