@@ -15158,3 +15158,8 @@ is an evidence command rather than library content.
 
 #check @AffineCyclicAction.coprime_charge_no_fixed_point
 #print axioms AffineCyclicAction.coprime_charge_no_fixed_point
+
+/-! ## Smooth filling gauge: `Lib.GroupTheory.FreeProduct.Torsion` (B21) -/
+
+#check @Monoid.CoprodI.nontrivial_torsion_conjugate_factor
+#print axioms Monoid.CoprodI.nontrivial_torsion_conjugate_factor

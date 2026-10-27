@@ -42,6 +42,7 @@ Summary of the missing ones:
 | B23 | (adoption; commit `B23` subject in `git log`) | 2/2 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B28 | (adoption; commit `B28` subject in `git log`) | 40/40 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B20 | (commit `B20` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.CyclicAffine` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B21 | (commit `B21` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.FreeProduct.Torsion` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
