@@ -2487,3 +2487,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.invariant_filling_vectors
 #check @Center.Native.Algebra.SmoothFillingGauge.residueData
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residueData
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B25) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.residueChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueHypotheses
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueHypotheses
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_deck_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_deck_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_manifold
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_manifold

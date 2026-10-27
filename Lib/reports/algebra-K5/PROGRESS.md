@@ -32,6 +32,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B18 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B19 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B24 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B25 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 

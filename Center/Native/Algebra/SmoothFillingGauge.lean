@@ -367,4 +367,62 @@ def residueData (r₁ r₂ : ℤ) : LatticeData 4 :=
     charge_v₁ := (filling_fixed_charge r₁ r₂).2.2.1,
     charge_v₂ := (filling_fixed_charge r₁ r₂).2.2.2 }
 
+/-! ### All admitted residues: free proper quotients and their smooth structure -/
+
+/-- The open-center hypotheses of the admitted residues. -/
+def residueHypotheses (r₁ r₂ : ℤ) : (residueData r₁ r₂).OpenCenterHypotheses :=
+  (residueData r₁ r₂).openCenterHypotheses_of_baseDiscreteness baseDiscreteness
+
+/-- The quotient charts of the open center of the admitted residues. -/
+def residueChartedSpace (r₁ r₂ : ℤ) : ChartedSpace ModelSpace (residueData r₁ r₂).OpenCenter :=
+  CoveringQuotient.chartedSpace (E := ModelSpace) (residueHypotheses r₁ r₂).isQuotientCoveringMap
+attribute [instance] residueChartedSpace
+
+/-- Every deck transformation of the admitted residues is smooth on `ℍ × ℝ⁴`. -/
+theorem residue_deck_smooth (r₁ r₂ : ℤ) (g : (residueData r₁ r₂).DeckGroup) :
+  ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (fun x : Total 4 => g • x) := by
+  obtain ⟨γ', c, hgc⟩ := (residueData r₁ r₂).deckGroup_le_affineLift g.2
+  obtain ⟨m, hm⟩ := exists_sl_baseAction γ'
+  rw [contMDiff_into_total_iff]
+  refine contMDiff_of_total (modelWithCornersSelf ℝ ModelSpace)
+    (G := affineChart m ((residueData r₁ r₂).linRepReal γ') c)
+    (contDiffOn_affineChart m _ c).contMDiffOn fun p => ?_
+  change totalChart ((g : Total 4 ≃ₜ Total 4) p) = _
+  rw [hgc.1 p, hm]
+  simp only [affineChart, totalChart, tripleEquiv_apply, slToHomeo_apply,
+    UpperHalfPlane.coe_sl_smul]
+  congr 2
+
+/-- The open center of the admitted residues is a Hausdorff second-countable smooth manifold, and
+the orbit projection is a local diffeomorphism. -/
+theorem residue_manifold (r₁ r₂ : ℤ) :
+  IsManifold (𝓘(ℝ,ModelSpace)) ∞ (residueData r₁ r₂).OpenCenter ∧
+  T2Space (residueData r₁ r₂).OpenCenter ∧
+  SecondCountableTopology (residueData r₁ r₂).OpenCenter ∧
+  IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (residueData r₁ r₂).openCenterMk := by
+  set D := residueData r₁ r₂
+  have hq := (residueHypotheses r₁ r₂).isQuotientCoveringMap
+  have hG := residue_deck_smooth r₁ r₂
+  refine ⟨CoveringQuotient.isManifold hq ∞ hG, (residueHypotheses r₁ r₂).t2Space,
+    (MulAction.isOpenQuotientMap_quotientMk (Γ := D.DeckGroup) (T := Total 4)).isQuotientMap.secondCountableTopology
+      (MulAction.isOpenQuotientMap_quotientMk (Γ := D.DeckGroup) (T := Total 4)).isOpenMap, ?_⟩
+  intro x
+  let Φ : PartialDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) (Total 4) D.OpenCenter ∞ :=
+    { toPartialEquiv := (CoveringQuotient.localInverse hq x).symm.toPartialEquiv
+      open_source := (CoveringQuotient.localInverse hq x).open_target
+      open_target := (CoveringQuotient.localInverse hq x).open_source
+      contMDiffOn_toFun := by
+        change ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+          (CoveringQuotient.localInverse hq x).symm (CoveringQuotient.localInverse hq x).target
+        rw [CoveringQuotient.localInverse_symm]
+        exact (CoveringQuotient.contMDiff_project hq ∞ hG).contMDiffOn
+      contMDiffOn_invFun :=
+        CoveringQuotient.contMDiffOn_of_comp hq (𝓘(ℝ,ModelSpace)) ∞
+          (CoveringQuotient.localInverse hq x).open_source
+          (CoveringQuotient.contMDiffOn_lift hq ∞ hG x) }
+  refine ⟨Φ, hq.isCoveringMap.isLocalHomeomorph.self_mem_localInverseAt_target, ?_⟩
+  intro y _
+  change D.openCenterMk y = (CoveringQuotient.localInverse hq x).symm y
+  rw [CoveringQuotient.localInverse_symm]
+
 end Center.Native.Algebra.SmoothFillingGauge
