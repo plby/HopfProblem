@@ -144,6 +144,7 @@ import Center.Native.Algebra.NoetherComplement.OpenComparison
 import Center.Native.Algebra.NoetherComplement.FiniteCharts
 import Center.Native.Algebra.NoetherComplement.Deck
 import Center.Native.Algebra.NoetherComplement.KernelTorus
+import Center.Native.Algebra.NoetherComplement.Cusp
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2559,3 +2560,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.circleQuotient_mk
 #check @Center.Native.Algebra.NoetherComplement.circle_affine_values
 #print axioms Center.Native.Algebra.NoetherComplement.circle_affine_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Cusp` (Noether complement B42) -/
+
+#check @Center.Native.Algebra.NoetherComplement.cuspPolynomial
+#print axioms Center.Native.Algebra.NoetherComplement.cuspPolynomial
+#check @Center.Native.Algebra.NoetherComplement.cusp_shift_values
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_shift_values
+#check @Center.Native.Algebra.NoetherComplement.cusp_polynomial_covariance
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_polynomial_covariance
+#check @Center.Native.Algebra.NoetherComplement.negative_native_isotopy
+#print axioms Center.Native.Algebra.NoetherComplement.negative_native_isotopy
+#check @Center.Native.Algebra.NoetherComplement.no_constant_untwisting
+#print axioms Center.Native.Algebra.NoetherComplement.no_constant_untwisting

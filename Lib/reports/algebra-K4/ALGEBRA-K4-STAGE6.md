@@ -66,7 +66,9 @@ representation bodies.
 | B37 | c82f2ec3 | 5 | `lake.sh build Center.Native.Algebra.NoetherComplement.OpenComparison → Build completed successfully (8844 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
 | B38 | 810763d3 | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.FiniteCharts → Build completed successfully (9225 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B39 | 3fe430f1 | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Deck → Build completed successfully (8848 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
-| B40 | this commit | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.KernelTorus → Build completed successfully (8849 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
+| B40 | 1ed82fde | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.KernelTorus → Build completed successfully (8849 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
+| B41 | — | 0 | `supplier-only (K1 N47), certified` | — |
+| B42 | this commit | 5 | `lake.sh build Center.Native.Algebra.NoetherComplement.Cusp → Build completed successfully (8851 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
