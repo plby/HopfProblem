@@ -15038,3 +15038,10 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.LatticeModel.Data.monodromy_nilpotent
 #print axioms MappingTorus.LatticeModel.Data.monodromy_nilpotent
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.AffineUntwisting` (B19) -/
+
+#check @MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+#print axioms MappingTorus.LatticeModel.Data.contMDiff_total_of_comp
+#check @MappingTorus.LatticeModel.Data.untwist_smooth
+#print axioms MappingTorus.LatticeModel.Data.untwist_smooth
