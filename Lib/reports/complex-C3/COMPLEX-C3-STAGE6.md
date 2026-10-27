@@ -8723,7 +8723,7 @@ The PeriodPlane target and closure are complete; final comprehensive checks rema
 
 ### N44 — complex cusp polynomial and affine lift
 
-**Complete in this boundary commit.** All fifteen frozen outputs are implemented
+**Complete in `7073ca3d`.** All fifteen frozen outputs are implemented
 in `Center/Native/Complex/CuspLift.lean`, with the exact import and both recorded
 namespace contexts. The polynomial shift and nilpotent shift are computed in
 the original four coordinates. The logarithmic frame, product shifts and literal
@@ -8748,4 +8748,389 @@ Proof stand-ins: 0; git diff --check: PASS
 Source SHA-256: `2bc95c64fd135a8aea6529b8e16048abe0548610690e35d831e9d0e691b193fc`.
 
 **47 of 51 boundaries are complete.** Next: N45, then N46, N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N45 — specified annular comparison
+
+**Complete in this boundary commit.** All 51 frozen outputs are implemented in
+`Center/Native/Complex/AnnularComparison.lean`, with the four exact imports and
+recorded context. The parameter interval has compact positive closure inside
+the cusp disc. The native collar and cusp embedding give the literal annuli
+with their inherited charts. Real periods descend through the original integer
+lattice and mapping-torus gluing to the prescribed comparison and its inverse.
+The logarithmic period chart and affine gauge give the holomorphic cusp
+identification. The actual smooth collar transition and a smooth translation
+of logarithmic fibre coordinates prove smoothness in both directions. The
+original logarithmic parametrization and real period inverse give exactly the
+recorded boundary identity. No filled extension, new hypothesis or return.
+All unrecorded helpers are private; no supplier source is changed.
+
+```text
+42 complete public declaration headers, 24 fixed definition bodies,
+and the parameter structure: textual PASS
+lake.sh build Center.Native.Complex.AnnularComparison
+Build completed successfully (9095 jobs).
+Separate importing consumer: 51 full written types, exit 0
+51 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9626 jobs).
+1172 registered Center-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `9268dd599630e49a6fb6fdbeb1428394e54f952a94facd09fc3fda4daa39ef06`.
+
+#### Actual supplier signatures used by N45
+
+The following 72 full written type certificates were checked against the
+actual constants through the four frozen imports. They include the quotient
+charts, real period frames, native collar coordinates, smooth overlap, and
+representation accessors. All five certificate files exit 0. Earlier supplier
+certificates remain in force. These are current-HEAD inputs under ruling (f);
+there is no mismatch or new assumption.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+example : ∀ {u : Fin 3 → ℂ},
+  (∀ (k : Fin 3), u k ≠ 0) → Center.Native.ToricCap.height (Center.Native.ToricCap.torusMk u) = u 2 := @Center.Native.ToricCap.height_torusMk
+example : ∀ (p : (Fin 4 → ℝ) × ℝ × ℝ) (k : Fin 3), Center.Native.ToricCap.param p k ≠ 0 := @Center.Native.ToricCap.param_ne_zero
+example : ∀ {p : (Fin 4 → ℝ) × ℝ × ℝ},
+  0 < p.2.2 → ‖Center.Native.ToricCap.param p 2‖ = p.2.2 := @Center.Native.ToricCap.norm_param_two
+example : Continuous Center.Native.ToricCap.capHeight := @Center.Native.ToricCap.continuous_capHeight
+example : ∀ (q : Center.Native.MappingTorus × ↑Center.Native.Collar),
+  ‖Center.Native.ToricCap.capHeight (Center.Native.ToricCap.collar q)‖ = ↑q.2 := @Center.Native.ToricCap.norm_capHeight_collar
+example : Topology.IsOpenEmbedding Center.Native.ToricCap.collar := @Center.Native.ToricCap.collar_isOpenEmbedding
+example : ∀ {p : Center.Native.ToricCap.Cap},
+  Center.Native.ToricCap.capHeight p ≠ 0 → ∃ q, Center.Native.ToricCap.collar q = p := @Center.Native.ToricCap.exists_collar_eq
+example : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : ↑Center.Native.Collar),
+  Center.Native.ToricCap.collar (Quotient.mk'' (Center.Native.toTorus x, s), r) =
+    Center.Native.ToricCap.collarLift x s r := @Center.Native.ToricCap.collar_mk_toTorus
+example : ∀ (y : Center.Native.ToricCap.Tube),
+  Center.Native.ToricCap.capHeight (Center.Native.ToricCap.capMk y) = Center.Native.ToricCap.tubeHeight y := @Center.Native.ToricCap.capHeight_capMk
+example : ∀ {R : ℝ} (hR : 0 < R),
+  Center.Native.HoroballPreciselyInvariant R → Topology.IsOpenEmbedding (Center.Native.cuspEnd R hR) := @Center.Native.cuspEnd_isOpenEmbedding
+example : ∀ {R : ℝ}, 1 / 2 ≤ R → Center.Native.HoroballPreciselyInvariant R := @Center.Native.horoballPreciselyInvariant
+example : ∀ (R : ℝ) (hR : 0 < R) (s : ℝ) (t : ↑Center.Native.Collar),
+  ↑(Center.Native.cuspCoord (Center.Native.horoPoint R hR s t)) = ↑(s / 2) + ↑(R / ↑t) * Complex.I := @Center.Native.cuspCoord_horoPoint
+example : ∀ (R : ℝ) (hR : 0 < R) {X : Type} [TopologicalSpace X] {f : X → ℝ} {g : X → Center.Native.Collar},
+    Continuous f → Continuous g → Continuous (fun x => Center.Native.horoPoint R hR (f x) (g x)) := @Center.Native.Continuous.horoPoint
+example : ∀ (R : ℝ) (hR : 0 < R) (p : Center.Native.HoroTotal R),
+    Center.Native.cuspEnd R hR (Center.Native.cuspEndHomeo R hR (Center.Native.cuspEndMk R p))=Center.Native.openCenterMk p.val := @Center.Native.cuspEnd_cuspEndHomeo
+example : ∀ (R : ℝ) (hR : 0 < R) (q : (Center.Native.E 4 × ℝ) × Center.Native.Collar),
+    Center.Native.horoCoordFun R hR (Center.Native.horoCoordInv R hR q)=q := @Center.Native.horoCoordFun_horoCoordInv
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3 u_4 u_5
+example : Function.Surjective (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.toTorus_surjective
+example : ∀ {n : ℕ} {c c' : Center.Native.E n},
+  Center.Native.toTorus c = Center.Native.toTorus c' → ∃ m : Fin n → ℤ, c = c' + fun i => (m i : ℝ) := @Center.Native.exists_int_of_toTorus_eq
+example : ∀ (x y : Center.Native.E 4),
+  Center.Native.toTorus (x + y) = Center.Native.toTorus x + Center.Native.toTorus y := @Center.Native.toTorus_add
+example : ∀ {n : ℕ} (l : Fin n → ℤ), (Center.Native.toTorus fun i => ↑(l i)) = 0 := @Center.Native.toTorus_intCast
+example : ∀ (k : ℤ) (p : Center.Native.Torus 4 × ℝ),
+  ((Center.Native.glueHomeo ^ k) p).2 = p.2 + ↑k := @Center.Native.glueHomeo_zpow_snd
+example : ∀ (x : Fin 4 → ℝ),
+  Center.Native.cuspMap (Center.Native.toTorus x) =
+    Center.Native.toTorus (Center.Native.M₀ℝ.mulVec x + Center.Native.paperData.cuspShift) := @Center.Native.ToricCap.cuspMap_toTorus
+example : IsOpenQuotientMap (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.ToricCap.isOpenQuotientMap_toTorus
+example : IsOpenQuotientMap (Quotient.mk'' : Center.Native.Torus 4 × ℝ → Center.Native.MappingTorus) := @Center.Native.ToricCap.isOpenQuotientMap_mappingTorus_mk
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (b : B) →
+                                      b ∈ Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] → [FiniteDimensional ℂ F] → V ≃L[ℝ] F := @ComplexGeometry.frameRealEquiv
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain) (x : V),
+  (ComplexGeometry.frameRealEquiv P Q b hb) x = (Q.matrix b) (R.embed x) := @ComplexGeometry.frameRealEquiv_apply
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  ComplexGeometry.QuotientFrame P → B → V →L[ℝ] F := @ComplexGeometry.frameRealMap
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (x : V),
+  (ComplexGeometry.frameRealMap P Q b) x = (Q.matrix b) (R.embed x) := @ComplexGeometry.frameRealMap_apply
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain),
+  ↑(ComplexGeometry.frameRealEquiv P Q b hb) = ComplexGeometry.frameRealMap P Q b := @ComplexGeometry.coe_frameRealEquiv
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain),
+  (ComplexGeometry.frameRealMap P Q b).inverse = ↑(ComplexGeometry.frameRealEquiv P Q b hb).symm := @ComplexGeometry.inverse_frameRealMap
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r)
+  (p q : ↥(ComplexGeometry.LogStrip (ComplexGeometry.cuspHeight D)) × (Fin r → ℂ)),
+  (∃ k : ℤ, ∃ n m : Fin r → ℤ,
+      q.1.val = p.1.val + (k:ℂ) ∧
+        q.2 = (p.2 + fun j => (n j:ℂ)) + (ComplexGeometry.cuspGraphMatrix D ↑p.1).mulVec fun j => ↑(m j)) ↔
+    ComplexGeometry.cuspToricMk D (ComplexGeometry.cuspExpPoint D p) =
+      ComplexGeometry.cuspToricMk D (ComplexGeometry.cuspExpPoint D q) := @ComplexGeometry.cuspLog_equiv_toric
+example : ∀ (q : ℂ), (Complex.log q / (2 * ↑Real.pi * Complex.I)).im = -Real.log ‖q‖ / (2 * Real.pi) := @ComplexGeometry.cuspLog_im
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  Function.Surjective (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_surjective
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  IsOpenMap (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_open
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  Continuous (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_continuous
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := (ComplexGeometry.logProductAtlas (F := Fin r → ℂ) (ComplexGeometry.cuspHeight D)).charts
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ (ℂ × (Fin r → ℂ))) (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) 1
+    (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_local
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := ComplexGeometry.cuspToricAction D
+  IsQuotientCoveringMap (ComplexGeometry.cuspToricMk D) (Multiplicative (Fin r → ℤ)) := @ComplexGeometry.cuspToricMk_covering
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3 u_4 u_5 u_6 u_7 u_8
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (e : OpenPartialHomeomorph B E) (he : e.source ⊆ ↑Q.domain),
+  ComplexGeometry.HolOn a.charts (inferInstance : ChartedSpace E E) (↑e) e.source →
+    ComplexGeometry.HolOn (inferInstance : ChartedSpace E E) a.charts (↑e.symm) e.target →
+      ComplexGeometry.HolOn (ComplexGeometry.vectorAtlas P).charts (inferInstance : ChartedSpace (E × F) (E × F))
+          (↑(ComplexGeometry.periodChart P Q e he)) (ComplexGeometry.periodChart P Q e he).source ∧
+        ComplexGeometry.HolOn (inferInstance : ChartedSpace (E × F) (E × F)) (ComplexGeometry.vectorAtlas P).charts
+          (↑(ComplexGeometry.periodChart P Q e he).symm) (ComplexGeometry.periodChart P Q e he).target := @ComplexGeometry.vectorAtlas_chart
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (e : OpenPartialHomeomorph B E) →
+                                      e.source ⊆ ↑Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] →
+                                              [FiniteDimensional ℂ F] → OpenPartialHomeomorph (B × V) (E × F) := @ComplexGeometry.periodChart
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (e : OpenPartialHomeomorph B E) (he : e.source ⊆ ↑Q.domain) (z : E)
+  (hz : z ∈ e.target) (w : F),
+  (ComplexGeometry.periodChart P Q e he).symm (z, w) =
+    (e.symm z, (ComplexGeometry.frameRealEquiv P Q (e.symm z) (he (e.map_target hz))).symm w) := @ComplexGeometry.periodChart_symm_apply
+example : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℂ F] (Y : ℝ) (A : ℂ → F) (hA : DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y)),
+  ComplexGeometry.Bihol (ComplexGeometry.logProductAtlas Y).charts (ComplexGeometry.logProductAtlas Y).charts
+    (ComplexGeometry.logarithmicTranslation Y A hA) := @ComplexGeometry.logarithmicTranslation_biholomorphic
+example : ∀ {E : Type u_1} {F : Type u_2} {E' : Type u_3} {F' : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  [inst_4 : NormedAddCommGroup E'] [inst_5 : NormedSpace ℂ E'] [inst_6 : NormedAddCommGroup F']
+  [inst_7 : NormedSpace ℂ F'] {X : Type u_5} {X' : Type u_6} {Y : Type u_7} {Y' : Type u_8}
+  [inst_8 : TopologicalSpace X] [inst_9 : TopologicalSpace X'] [inst_10 : TopologicalSpace Y]
+  [inst_11 : TopologicalSpace Y'] [inst_12 : ChartedSpace E X] [inst_13 : ChartedSpace E' X']
+  [inst_14 : ChartedSpace F Y] [inst_15 : ChartedSpace F' Y'] {f : X → Y} {g : X' → Y'} {x : X} {x' : X'},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f x →
+    IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E') (modelWithCornersSelf ℂ F') 1 g x' →
+      letI : ChartedSpace (E × E') (X × X') := prodChartedSpace E X E' X'
+      letI : ChartedSpace (F × F') (Y × Y') := prodChartedSpace F Y F' Y'
+      IsLocalDiffeomorphAt (modelWithCornersSelf ℂ (E × E')) (modelWithCornersSelf ℂ (F × F')) 1 (Prod.map f g) (x, x') := @ComplexGeometry.cusp_localDiffeomorph_prod
+example : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℂ G] {X : Type u_4} {Y : Type u_5} {Z : Type u_6}
+  [inst_6 : TopologicalSpace X] [inst_7 : TopologicalSpace Y] [inst_8 : TopologicalSpace Z] [inst_9 : ChartedSpace E X]
+  [inst_10 : ChartedSpace F Y] [inst_11 : ChartedSpace G Z] {f : X → Y} {g : Y → Z} {x : X},
+  Function.Injective g →
+    IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ G) 1 (g ∘ f) x →
+      IsLocalDiffeomorphAt (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ G) 1 g (f x) →
+        IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f x := @ComplexGeometry.cusp_localDiffeomorph_cancel
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := (ComplexGeometry.cuspToricAtlas D).charts
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) 1
+    (ComplexGeometry.cuspToricMk D) := @ComplexGeometry.cuspToricMk_localBiholomorphic
+example : IsQuotientCoveringMap Center.Native.openCenterMk
+  ↥Center.Native.DeckGroup := @Center.Native.isQuotientCoveringMap_openCenterMk
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+open scoped ContDiff
+universe u_1 u_2 u_3 u_4 u_5 u_6
+example : ∀ (R : ℝ) (hR : 1 / 2 ≤ R),
+  ContMDiffOn (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ∞
+    (Glue.transitionLR (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd_isOpenEmbedding ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar 0))
+    (Set.range (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd) := @Center.Native.ToricCap.contMDiffOn_transitionLR
+example : ∀ (R : ℝ) (hR : 1 / 2 ≤ R),
+  ContMDiffOn (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ∞
+    (Glue.transitionRL ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar_isOpenEmbedding 0) (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd)
+    (Set.range ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar 0)) := @Center.Native.ToricCap.contMDiffOn_transitionRL
+example : ∀ (C : Center.Native.CuspData)
+  (q : Center.Native.MappingTorus × ↑Center.Native.Collar), C.toCuspCapData.shearedCollar 0 q = C.collar q := @Center.Native.ToricCap.shearedCollar_zero
+example : ∀ {X : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  [FiniteDimensional ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℂ Y]
+  [FiniteDimensional ℂ Y] {M : Type u_1} [inst_6 : TopologicalSpace M] [inst_7 : ChartedSpace X M] {N : Type u_2}
+  [inst_8 : TopologicalSpace N] [inst_9 : ChartedSpace Y N] {f : M → N} {x : M},
+  ContMDiffAt (modelWithCornersSelf ℂ X) (modelWithCornersSelf ℂ Y) 1 f x →
+    ContMDiffAt (modelWithCornersSelf ℝ X) (modelWithCornersSelf ℝ Y) ∞ f x := @ComplexGeometry.hol_real_at
+example : ∀ {X : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  [FiniteDimensional ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℂ Y]
+  [FiniteDimensional ℂ Y] {M : Type u_1} [inst_6 : TopologicalSpace M] {N : Type u_2} [inst_7 : TopologicalSpace N]
+  (cM : ChartedSpace X M) (cN : ChartedSpace Y N) {f : M → N},
+  ComplexGeometry.Hol cM cN f → ComplexGeometry.Smooth cM cN f := @ComplexGeometry.hol_real
+example : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℂ F]
+  (Y : ℝ) (A : ℂ → F),
+  DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y) →
+    ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ F) 1 fun s : ComplexGeometry.LogStrip Y => A s.val := @ComplexGeometry.logFunction_holomorphic
+example : ∀ {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  {Y : Type u_3} [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℂ Y] {M : Type u_1} [inst_4 : TopologicalSpace M]
+  (c : ComplexGeometry.Atlas X M) (L : X ≃L[ℂ] Y),
+  letI := c.charts
+  ComplexGeometry.Hol c.charts (ComplexManifold.modelChange L) id ∧
+    ComplexGeometry.Hol (ComplexManifold.modelChange L) c.charts id := @ComplexGeometry.hol_modelChange
+example : ∀ {E₁ : Type u_4} [inst : NormedAddCommGroup E₁] [inst_1 : NormedSpace ℂ E₁] {E₂ : Type u_5}
+  [inst_2 : NormedAddCommGroup E₂] [inst_3 : NormedSpace ℂ E₂] {E₃ : Type u_6} [inst_4 : NormedAddCommGroup E₃]
+  [inst_5 : NormedSpace ℂ E₃] {X : Type u_1} [inst_6 : TopologicalSpace X] {Y : Type u_2} [inst_7 : TopologicalSpace Y]
+  {Z : Type u_3} [inst_8 : TopologicalSpace Z] (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y)
+  (cZ : ChartedSpace E₃ Z) {g : Y → Z} {f : X → Y},
+  ComplexGeometry.Hol cY cZ g → ComplexGeometry.Hol cX cY f → ComplexGeometry.Hol cX cZ (g ∘ f) := @ComplexGeometry.holComp
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 (Subtype.val : U → M) := @ComplexManifold.open_inclusion
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  {Q : Type u_3} [inst_5 : TopologicalSpace Q] {G : Type u_4} [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x : M => g • x) →
+    letI := CoveringQuotient.chartedSpace (E := E) hq
+    IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q := @ComplexManifold.quotient_isManifold
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3
+example : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : ↑Center.Native.Collar),
+  (Center.Native.ToricCap.collarTube x s r).val =
+    Center.Native.ToricCap.torusMk (Center.Native.ToricCap.affineParam (x, s, ↑r)) := @Center.Native.ToricCap.collarTube_val
+example : ∀ (p : Center.Native.Torus 4 × ℝ),
+  Center.Native.glueHomeo p = (Center.Native.cuspMap p.1, p.2 + 1) := @Center.Native.glueHomeo_apply
+example : (R : ℝ) → 1 / 2 ≤ R → Center.Native.CuspData := @Center.Native.ToricCap.toricCuspData
+example : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace A] →
+        [inst_1 : TopologicalSpace X] → [Nonempty A] → {e : A → X} → Topology.IsOpenEmbedding e → (A → Y) → X → Y := @Glue.transitionLR
+example : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace A] →
+        [inst_1 : TopologicalSpace Y] → [Nonempty A] → {f : A → Y} → Topology.IsOpenEmbedding f → (A → X) → Y → X := @Glue.transitionRL
+example : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [inst_1 : TopologicalSpace X] [TopologicalSpace Y] [inst_3 : Nonempty A] [Nonempty X] [Nonempty Y] {e : A → X}
+  {f : A → Y} (he : Topology.IsOpenEmbedding e) (q : A), Glue.transitionLR he f (e q) = f q := @Glue.transitionLR_apply
+example : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [TopologicalSpace X] [inst_2 : TopologicalSpace Y] [inst_3 : Nonempty A] [Nonempty X] [Nonempty Y] {e : A → X}
+  {f : A → Y} (hf : Topology.IsOpenEmbedding f) (q : A), Glue.transitionRL hf e (f q) = e q := @Glue.transitionRL_apply
+example : (Fin 4 → ℝ) → ℝ → ↑Center.Native.Collar → Center.Native.ToricCap.Cap := @Center.Native.ToricCap.collarLift
+example : (Fin 4 → ℝ) × ℝ × ℝ → Fin 3 → ℂ := @Center.Native.ToricCap.affineParam
+example : ℝ → Fin 4 → ℝ := @Center.Native.ToricCap.isotopy
+example : ℝ → ℝ → ℂ := @Center.Native.ToricCap.logHeight
+example : (Fin 4 → ℝ) × ℝ × ℝ → Fin 3 → ℂ := @Center.Native.ToricCap.logParam
+example : (Fin 4 → ℝ) → Fin 4 → ℝ := @Center.Native.ToricCap.nilpotent
+example : (R : ℝ) →
+  0 < R → Center.Native.HoroTotal R → (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar := @Center.Native.horoCoordFun
+example : (R : ℝ) →
+  0 < R → (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar → Center.Native.HoroTotal R := @Center.Native.horoCoordInv
+example : (R : ℝ) →
+  0 < R → Center.Native.CuspEnd R ≃ₜ Center.Native.MappingTorus × ↑Center.Native.Collar := @Center.Native.cuspEndHomeo
+example : (R : ℝ) → Center.Native.HoroTotal R → Center.Native.CuspEnd R := @Center.Native.cuspEndMk
+example : (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar →
+  Center.Native.MappingTorus × ↑Center.Native.Collar := @Center.Native.torusProj
+```
+
+**48 of 51 boundaries are complete.** Next: N46, then N47 and N48.
 The PeriodPlane target and closure are complete; final comprehensive checks remain due.

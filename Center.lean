@@ -149,6 +149,7 @@ import Center.Native.Complex.Fan
 import Center.Native.Complex.Existence
 import Center.Native.Complex.CuspScope
 import Center.Native.Complex.CuspLift
+import Center.Native.Complex.AnnularComparison
 
 /-!
 # `Center`: material specific to the center construction

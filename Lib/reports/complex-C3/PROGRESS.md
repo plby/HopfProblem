@@ -157,29 +157,35 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   passes; five public axiom sets permitted; combined roots: Build completed successfully (9792 jobs).
   All 7516 root axiom sets permitted. No new supplier, hypothesis or return.
 
-- C3-N44: this boundary commit, `Complex cusp polynomial and affine lift`.
+- C3-N44: `7073ca3d`, `Complex cusp polynomial and affine lift`.
   Fifteen exact outputs; focused 9084 jobs; importing consumer passes;
   15 public / 1121 Center-root axiom sets permitted; Center roots 9624 jobs.
   No new supplier, hypothesis or return.
+
+- C3-N45: this boundary commit, `Annular comparison of the real periods`.
+  All 51 exact outputs; 42 headers, 24 fixed bodies and parameter structure
+  compared textually; importing consumer passes all 51 full written types.
+  Focused 9095 jobs; Center roots 9626 jobs; 51 public / 1172 Center-root
+  axiom sets permitted. 72 supplier type certificates pass. No return or hypothesis.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-47 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
-N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41 and N44.
+48 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
+N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41, N44 and N45.
 All exact interfaces and focused checks are green. PeriodPlane closure:
 78208 constants, 0/0. No return or new hypothesis.
 
-Next: N45, the specified annular comparison. Its frozen signatures and P059
-have been read. Construct the literal annuli, real-period homeomorphism and
-holomorphic cusp identification, then prove the boundary identity.
-Then N46, N47 and N48; finish with the comprehensive gates.
+Next: N46, the native zero boundary class. Its frozen signature and P060
+have been read. Construct the explicit real lift, original mapping-torus
+identification and the two-dimensional integral coinvariants; prove the exact
+zero defect, isotopy and shear detector. Then N47 and N48 and final gates.
 
 ## Next
 
 Continue in frozen order:
-N45, N46, N47, N48.
+N46, N47, N48.
 
 ## Blocked
 
@@ -213,7 +219,7 @@ No current return. The previous N11 return is superseded by the restricted
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- PeriodPlane target implemented; closure 78208 constants, 0/0; 4 boundaries remain, beginning with N45.
+- PeriodPlane target implemented; closure 78208 constants, 0/0; 3 boundaries remain, beginning with N46.
 
 ## Historical verification — fifth seat
 

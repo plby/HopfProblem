@@ -147,6 +147,7 @@ import Center.Native.Complex.Fan
 import Center.Native.Complex.Existence
 import Center.Native.Complex.CuspScope
 import Center.Native.Complex.CuspLift
+import Center.Native.Complex.AnnularComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2780,3 +2781,108 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeAffineGauge_vector_formula
 #check @Center.Native.Complex.nativeAffineGauge_shift_formula
 #print axioms Center.Native.Complex.nativeAffineGauge_shift_formula
+
+/-! ## Annular comparison of the real periods -/
+
+#check @Center.Native.Complex.nativeSigma
+#print axioms Center.Native.Complex.nativeSigma
+#check @Center.Native.Complex.nativeS
+#print axioms Center.Native.Complex.nativeS
+#check @Center.Native.Complex.nativeVarpi
+#print axioms Center.Native.Complex.nativeVarpi
+#check @Center.Native.Complex.nativeQ
+#print axioms Center.Native.Complex.nativeQ
+#check @Center.Native.Complex.nativeBoundaryMk
+#print axioms Center.Native.Complex.nativeBoundaryMk
+#check @Center.Native.Complex.nativeUncorrectedPeriod
+#print axioms Center.Native.Complex.nativeUncorrectedPeriod
+#check @Center.Native.Complex.nativeCapPeriodPoint
+#print axioms Center.Native.Complex.nativeCapPeriodPoint
+#check @Center.Native.Complex.NativeAnnularParameters
+#print axioms Center.Native.Complex.NativeAnnularParameters
+#check @Center.Native.Complex.nativeAnnularParameters_exists
+#print axioms Center.Native.Complex.nativeAnnularParameters_exists
+#check @Center.Native.Complex.NativeCapAnnulus
+#print axioms Center.Native.Complex.NativeCapAnnulus
+#check @Center.Native.Complex.nativeCapAnnulusTopology
+#print axioms Center.Native.Complex.nativeCapAnnulusTopology
+#check @Center.Native.Complex.nativeCapAnnulusCharts
+#print axioms Center.Native.Complex.nativeCapAnnulusCharts
+#check @Center.Native.Complex.NativeBoundaryAnnulus
+#print axioms Center.Native.Complex.NativeBoundaryAnnulus
+#check @Center.Native.Complex.nativeAnnularCollar
+#print axioms Center.Native.Complex.nativeAnnularCollar
+#check @Center.Native.Complex.nativeCollarAnnulusHomeomorph
+#print axioms Center.Native.Complex.nativeCollarAnnulusHomeomorph
+#check @Center.Native.Complex.nativeCollarAnnulusHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCollarAnnulusHomeomorph_apply
+#check @Center.Native.Complex.nativeAnnularEmbedding
+#print axioms Center.Native.Complex.nativeAnnularEmbedding
+#check @Center.Native.Complex.NativeCuspAnnulus
+#print axioms Center.Native.Complex.NativeCuspAnnulus
+#check @Center.Native.Complex.nativeCuspAnnulusTopology
+#print axioms Center.Native.Complex.nativeCuspAnnulusTopology
+#check @Center.Native.Complex.nativeCuspAnnulusHomeomorph
+#print axioms Center.Native.Complex.nativeCuspAnnulusHomeomorph
+#check @Center.Native.Complex.nativeCuspAnnulusHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCuspAnnulusHomeomorph_apply
+#check @Center.Native.Complex.correctedCuspHeight
+#print axioms Center.Native.Complex.correctedCuspHeight
+#check @Center.Native.Complex.correctedCuspHeight_mk
+#print axioms Center.Native.Complex.correctedCuspHeight_mk
+#check @Center.Native.Complex.correctedNativeRadius
+#print axioms Center.Native.Complex.correctedNativeRadius
+#check @Center.Native.Complex.CorrectedAnnulus
+#print axioms Center.Native.Complex.CorrectedAnnulus
+#check @Center.Native.Complex.correctedAnnulusTopology
+#print axioms Center.Native.Complex.correctedAnnulusTopology
+#check @Center.Native.Complex.correctedAnnulusAtlas
+#print axioms Center.Native.Complex.correctedAnnulusAtlas
+#check @Center.Native.Complex.nativeCuspAnnulusAtlas
+#print axioms Center.Native.Complex.nativeCuspAnnulusAtlas
+#check @Center.Native.Complex.correctedRealPeriodPoint
+#print axioms Center.Native.Complex.correctedRealPeriodPoint
+#check @Center.Native.Complex.nativeRealPeriodPoint
+#print axioms Center.Native.Complex.nativeRealPeriodPoint
+#check @Center.Native.Complex.nativeAnnularComparison
+#print axioms Center.Native.Complex.nativeAnnularComparison
+#check @Center.Native.Complex.nativeAnnularComparison_real_period
+#print axioms Center.Native.Complex.nativeAnnularComparison_real_period
+#check @Center.Native.Complex.nativeAnnularComparison_smooth
+#print axioms Center.Native.Complex.nativeAnnularComparison_smooth
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification_biholomorphic
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification_biholomorphic
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification_formula
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification_formula
+#check @Center.Native.Complex.nativeBoundaryComparison
+#print axioms Center.Native.Complex.nativeBoundaryComparison
+#check @Center.Native.Complex.nativeBoundaryDelta
+#print axioms Center.Native.Complex.nativeBoundaryDelta
+#check @Center.Native.Complex.nativeCollar_formula
+#print axioms Center.Native.Complex.nativeCollar_formula
+#check @Center.Native.Complex.nativeCollar_original_logarithms
+#print axioms Center.Native.Complex.nativeCollar_original_logarithms
+#check @Center.Native.Complex.nativeAnnular_coordinates
+#print axioms Center.Native.Complex.nativeAnnular_coordinates
+#check @Center.Native.Complex.nativeBoundaryComparison_identity
+#print axioms Center.Native.Complex.nativeBoundaryComparison_identity
+#check @Center.Native.Complex.NativeAnnularParameters.mk
+#print axioms Center.Native.Complex.NativeAnnularParameters.mk
+#check @Center.Native.Complex.NativeAnnularParameters.R
+#print axioms Center.Native.Complex.NativeAnnularParameters.R
+#check @Center.Native.Complex.NativeAnnularParameters.half_le
+#print axioms Center.Native.Complex.NativeAnnularParameters.half_le
+#check @Center.Native.Complex.NativeAnnularParameters.inner
+#print axioms Center.Native.Complex.NativeAnnularParameters.inner
+#check @Center.Native.Complex.NativeAnnularParameters.outer
+#print axioms Center.Native.Complex.NativeAnnularParameters.outer
+#check @Center.Native.Complex.NativeAnnularParameters.inner_positive
+#print axioms Center.Native.Complex.NativeAnnularParameters.inner_positive
+#check @Center.Native.Complex.NativeAnnularParameters.ordered
+#print axioms Center.Native.Complex.NativeAnnularParameters.ordered
+#check @Center.Native.Complex.NativeAnnularParameters.outer_less_one
+#print axioms Center.Native.Complex.NativeAnnularParameters.outer_less_one
+#check @Center.Native.Complex.NativeAnnularParameters.disc
+#print axioms Center.Native.Complex.NativeAnnularParameters.disc
