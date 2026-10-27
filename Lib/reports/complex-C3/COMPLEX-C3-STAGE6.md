@@ -8753,7 +8753,7 @@ The PeriodPlane target and closure are complete; final comprehensive checks rema
 
 ### N45 — specified annular comparison
 
-**Complete in this boundary commit.** All 51 frozen outputs are implemented in
+**Complete in `95024b40`.** All 51 frozen outputs are implemented in
 `Center/Native/Complex/AnnularComparison.lean`, with the four exact imports and
 recorded context. The parameter interval has compact positive closure inside
 the cusp disc. The native collar and cusp embedding give the literal annuli
@@ -9134,3 +9134,89 @@ example : (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar →
 
 **48 of 51 boundaries are complete.** Next: N46, then N47 and N48.
 The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N46 — returned to Stage 5: frozen import visibility
+
+At `95024b40`, the exact N46 import (`Center.Native.Complex.AnnularComparison`)
+fails to expose eight N42 declarations: `AffineMappingTorus`,
+`TranslationCoinvariants`, `latticeDifference`, `TranslationSection`,
+`TranslationLift`, `translationDefect`, `translationClass`, and
+`translation_family_isotopy`. The exact probe exits 1 with eight unknown-name
+errors; adding `Lib.Topology.MappingTorus.TranslationDefect` only in a scratch
+diagnostic gives exit 0. The first affected frozen public type is
+`nativeRealCoinvariantEquiv`.
+
+The landed N43 RealGauge import narrowing no longer exposes TranslationDefect,
+which N43's frozen import field still lists. This is the precise visibility
+seam for Stage 5 to reconcile and refreeze. No production import or frozen
+record was changed. See [N46-RETURN.md](N46-RETURN.md) for both exact probes
+and the minimal demonstrated repair.
+
+The eleven-output algebraic prefix passes Lean and all eleven axiom sets are
+permitted; it is preserved verbatim in [N46-PREFIX.md](N46-PREFIX.md). N46 is
+not registered or counted complete. N47 imports N46; N48 imports N47. They
+are blocked, and no remaining whole boundary is independent. No new
+hypothesis or mathematical return.
+
+
+### Final sixth-seat verification and continuation
+
+Model: **GPT-6 (Codex), xhigh**. Mathematical head `95024b40`.
+Eighteen whole boundaries were completed in this seat, one commit each:
+
+| Boundary | Commit |
+|---|---|
+| N18 | `98bf0379` |
+| N19 | `3a7f866a` |
+| N20 | `9394e8e4` |
+| N21 | `510429b8` |
+| N22 | `80ddee3b` |
+| N23 | `b200828f` |
+| N26 | `6ecf98d9` |
+| N27 | `158e7b39` |
+| N28 | `49c6c330` |
+| N29 | `96d2160f` |
+| N30 | `4bcb7b7a` |
+| N33 | `7deda689` |
+| N35 | `f94c502b` |
+| N38 | `deb99c3f` |
+| N40 | `46cb22e7` |
+| N41 | `5d721775` |
+| N44 | `7073ca3d` |
+| N45 | `95024b40` |
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9983 jobs).
+1172 axiom sets permitted
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9676 jobs).
+1 axiom set permitted; only the sanctioned Challenge warning
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9920 jobs).
+9227 axiom sets permitted
+Total: 10400 permitted axiom sets
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+Lib / Shared / Center isolation: 0 / 0 / 0
+23 changed Lean files: proof stand-ins 0
+Frozen-directory scope: PASS; git diff --check: PASS
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+```
+
+All final commands used the guarded sixth-seat wrapper with the required git
+environment. No package mutation occurred. The hashes of the frozen ledger,
+textbook and decomposition remain unchanged. No old analytic source was used,
+no supplier source was edited, and no new hypothesis was registered.
+
+**48/51 complete; stopped at an owner decision.** N46 is returned to Stage 5
+for the import/visibility mismatch documented above; N47 and N48 depend on it.
+A fresh agent should obtain the amended independent freeze, restore
+`N46-PREFIX.md`, complete N46–N48, and rerun the gates. All completed
+boundaries and the native PeriodPlane closure must be preserved.
+
+Emotional state: **+88**, clear on the verified result and the precise return seam.

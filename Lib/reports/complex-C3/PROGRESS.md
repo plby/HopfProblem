@@ -162,7 +162,7 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   15 public / 1121 Center-root axiom sets permitted; Center roots 9624 jobs.
   No new supplier, hypothesis or return.
 
-- C3-N45: this boundary commit, `Annular comparison of the real periods`.
+- C3-N45: `95024b40`, `Annular comparison of the real periods`.
   All 51 exact outputs; 42 headers, 24 fixed bodies and parameter structure
   compared textually; importing consumer passes all 51 full written types.
   Focused 9095 jobs; Center roots 9626 jobs; 51 public / 1172 Center-root
@@ -174,25 +174,49 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
 
 48 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
 N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41, N44 and N45.
-All exact interfaces and focused checks are green. PeriodPlane closure:
-78208 constants, 0/0. No return or new hypothesis.
+All exact interfaces and focused checks are green. Mathematical head: `95024b40`.
+The PeriodPlane target is complete. No new hypothesis.
 
-Next: N46, the native zero boundary class. Its frozen signature and P060
-have been read. Construct the explicit real lift, original mapping-torus
-identification and the two-dimensional integral coinvariants; prove the exact
-zero defect, isotopy and shear detector. Then N47 and N48 and final gates.
+N46 is returned to Stage 5 for a frozen import/visibility mismatch. Its exact
+import of AnnularComparison does not expose the required N42 declarations.
+An eleven-output algebraic prefix passes Lean and its axiom audit; it is
+preserved in `N46-PREFIX.md`. It is not a completed boundary.
 
 ## Next
 
-Continue in frozen order:
-N46, N47, N48.
+Stage 5 must reconcile N46's import contract and independently freeze the
+correction. A diagnostic adding `Lib.Topology.MappingTorus.TranslationDefect`
+resolves all eight missing names. After the new freeze, restore the checked
+prefix and finish N46, then N47 and N48. Rerun final gates after those changes.
+Do not reimplement any of the 48 completed boundaries.
 
 ## Blocked
 
-No current return. The previous N11 return is superseded by the restricted
-2026-10-26 frozen amendment. No new registered hypothesis.
+- **N46 → Stage 5:** frozen production-import visibility. Exact reproducer,
+  successful diagnostic, source discrepancy, and resume instructions are in
+  `N46-RETURN.md`. The supplier implementation already exists; no mathematical
+  statement is returned to Stages 1–3.
+- **N47:** imports N46's `BoundaryClass`, so blocked by that return.
+- **N48:** imports N47's `CuspReceipt`, so blocked transitively.
+
+No remaining whole boundary is independent. The previous N11 return is
+superseded by the restricted 2026-10-26 amendment. No new registered hypothesis.
 
 ## Current verification — sixth seat
+
+Final gates at mathematical head `95024b40`:
+
+- Standard: **9983 jobs**, 1172 permitted axiom sets.
+- Chain: **9676 jobs**, 1 permitted axiom set; sanctioned Challenge warning only.
+- Audits: **9920 jobs**, 9227 permitted axiom sets.
+- Total **10400** permitted axiom sets; census **38 PASS**.
+- Isolation **0/0/0**; 23 changed Lean files have no proof stand-ins;
+  frozen-directory scope and `git diff --check` pass.
+- Final PeriodPlane closure: **78208 constants, Shared.Proof.LCP 0, Hopf 0**.
+- Annular comparison smoothness closure: **81184 constants, Shared.Proof.LCP 0, Hopf 0**.
+- N46 saved prefix: **11 outputs**, Lean exit 0, all 11 axiom sets permitted.
+
+Earlier per-boundary checks:
 
 - After N18: standard 9965 jobs, chain 9673 jobs, audits 9917 jobs; all 10134 axiom sets permitted.
 - After N19: focused 8738 jobs, separate importing consumer exit 0, Lib/Lib.AxiomAudit 9619 jobs.
