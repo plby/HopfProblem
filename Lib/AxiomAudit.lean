@@ -15077,3 +15077,12 @@ is an evidence command rather than library content.
 #print axioms Collar.symm_apply_of_not_mem
 #check @Collar.extend_family
 #print axioms Collar.extend_family
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Geometry.Manifold.Gluing.OpenEmbedding` (B26) -/
+
+#check @Glue.isLocalDiffeomorph_of_openEmbedding
+#print axioms Glue.isLocalDiffeomorph_of_openEmbedding
+#check @Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+#print axioms Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
+#check @Glue.homeomorph_chartAt_eventuallyEq
+#print axioms Glue.homeomorph_chartAt_eventuallyEq

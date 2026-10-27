@@ -35,7 +35,7 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 9 | B23 | `boundary_extension` without `hb hr`; register 8 || done (this step's commit; see `git log`) |
 | 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` || done (this step's commit; see `git log`) |
 | 11 | B25 | `end_family_extension` || done (this step's commit; see `git log`) |
-| 12 | B26 | register 3 | |
+| 12 | B26 | register 3 || done (this step's commit; see `git log`) |
 | 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) | |
 | 14 | B28 | register 5 | |
 | 15 | B29 | register 4 | |
