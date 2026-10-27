@@ -1289,28 +1289,28 @@ verbatim moves, the removal of `hT2` (below) and the docstring adjustments liste
 
 | Commit | Boundary | Change |
 |---|---|---|
-| `ec217e31` | B04 | register 13 (`affineLift` … `torusHomeomorph_base`) |
-| `c93ff030` | B06 | register `section_zpow`, `translateMap`, `exists_smooth_local_lift` |
-| `d38ee269` | B08 | register `exists_lift` |
-| `70c0665e` | B12 | `interpolate_covariant` loses `private` (type and body unchanged); register it and `exists_adjust` |
-| `7c94914c` | B14 | register `descend`, `Intertwiner.map_lattice` |
-| `3937c0c2` | B16 | register `monodromy_nilpotent` |
-| `3e122078` | B19 | register `contMDiff_total_of_comp`, `untwist_smooth` |
-| `42e8b7ae` | B22 | register `scaledSection`, `familyScaled`, `familyCutoff`, `familyCutoff_mk`, `familyCutoff_joint` |
-| `70e36d96` | B23 | `Collar.boundary_extension` without `hb`, `hr`; register the 8 `Collar.extend*`/`symm_apply_of_not_mem`/`extend_family` helpers |
-| `fe0b0680` | B24 | `Collar.open_end_extension` without `[T2Space O]`, `hd`, `hda`, `hr`; `joint_end_correction` without `[T2Space O]`; `smooth_joint_end_correction` without `[T2Space O]`, `hb`; the one call `Collar.open_end_extension a d e he hc Jiso hs`; consumer `native_gluing_comparison` loses its `have hT2 : T2Space (nativeData.Total paperData.cuspShift)` (only needed for the removed instance) |
-| `c1172713` | B25 | `Collar.end_family_extension` without `[CompactSpace A]`, `[TopologicalSpace S]`, `[T2Space O]` |
-| `0e8d1260` | B26 | register `isLocalDiffeomorph_of_openEmbedding`, `contMDiffAt_extChartAt_comp_of_eventuallyEq`, `homeomorph_chartAt_eventuallyEq` |
-| `07d9f2d3` | B28/B29 | retire the 11 shrink/compareShrunk declarations (one commit: `compareShrunk*` use `shrinkHomeomorph`/`shrinkCap*`) |
-| `e37c384c` | B28 | register `capMap`, `capMap_apply`, `capMap_of_not_mem`, `capMap_of_mem`, `continuous_capMap` |
-| `8ce7e584` | B29 | register `compareAlong`, `compareAlong_inr`, `pushed_homeomorph_smooth`, `contMDiff_capMap` |
-| `3fc764b9` | B33 | retire `EquivariantAffine.interpolate`, `smooth_interpolation` |
-| `fcc00029` | B34 | add `EquivariantAffine.preciseSlices_of_proper` right after `proper_slices` (the checked projection proof); register it |
-| `e6957c49` | B35/B36 | the shared `variable` lines of the smooth section drop `[ContinuousSMul G U]`, `[T2Space (MulAction.orbitRel.Quotient G U)]`: restates `invariant_bump`, `invariant_partition` (B35) and `smooth_section` (B36) in one commit (they share the variables); register `isOpen_saturation`, `locallyFinite_translates`, `invariant_bump` |
-| `14713761` | B37 | register `toLatticeData`, `exists_lift` |
-| `d44d04b5` | B38 | `realize_smooth` without the same two instances (continuous statements unchanged); register `cocycle_real`, `sectionOf`, `exists_adjust`, `interpolate_equivariant` |
-| `2069d727` | B44 | register `MappingTorus.torusCongr`, `torusCongr_mk` |
-| `16e135e2` | B53 | `native_smooth_gluing_of_extension` without `heq` (kept on `native_gluing_comparison`) |
+| `f8f0dc49` | B04 | register 13 (`affineLift` … `torusHomeomorph_base`) |
+| `da6365bc` | B06 | register `section_zpow`, `translateMap`, `exists_smooth_local_lift` |
+| `02e0cd5f` | B08 | register `exists_lift` |
+| `8238e773` | B12 | `interpolate_covariant` loses `private` (type and body unchanged); register it and `exists_adjust` |
+| `3db0f8f9` | B14 | register `descend`, `Intertwiner.map_lattice` |
+| `b8a49bd4` | B16 | register `monodromy_nilpotent` |
+| `1e8e1dfb` | B19 | register `contMDiff_total_of_comp`, `untwist_smooth` |
+| `c121b751` | B22 | register `scaledSection`, `familyScaled`, `familyCutoff`, `familyCutoff_mk`, `familyCutoff_joint` |
+| `ca55dea5` | B23 | `Collar.boundary_extension` without `hb`, `hr`; register the 8 `Collar.extend*`/`symm_apply_of_not_mem`/`extend_family` helpers |
+| `d2e0e92d` | B24 | `Collar.open_end_extension` without `[T2Space O]`, `hd`, `hda`, `hr`; `joint_end_correction` without `[T2Space O]`; `smooth_joint_end_correction` without `[T2Space O]`, `hb`; the one call `Collar.open_end_extension a d e he hc Jiso hs`; consumer `native_gluing_comparison` loses its `have hT2 : T2Space (nativeData.Total paperData.cuspShift)` (only needed for the removed instance) |
+| `e322b613` | B25 | `Collar.end_family_extension` without `[CompactSpace A]`, `[TopologicalSpace S]`, `[T2Space O]` |
+| `a8458887` | B26 | register `isLocalDiffeomorph_of_openEmbedding`, `contMDiffAt_extChartAt_comp_of_eventuallyEq`, `homeomorph_chartAt_eventuallyEq` |
+| `52370916` | B28/B29 | retire the 11 shrink/compareShrunk declarations (one commit: `compareShrunk*` use `shrinkHomeomorph`/`shrinkCap*`) |
+| `da10a234` | B28 | register `capMap`, `capMap_apply`, `capMap_of_not_mem`, `capMap_of_mem`, `continuous_capMap` |
+| `37091042` | B29 | register `compareAlong`, `compareAlong_inr`, `pushed_homeomorph_smooth`, `contMDiff_capMap` |
+| `56295ff7` | B33 | retire `EquivariantAffine.interpolate`, `smooth_interpolation` |
+| `f45ad997` | B34 | add `EquivariantAffine.preciseSlices_of_proper` right after `proper_slices` (the checked projection proof); register it |
+| `0bb1da5f` | B35/B36 | the shared `variable` lines of the smooth section drop `[ContinuousSMul G U]`, `[T2Space (MulAction.orbitRel.Quotient G U)]`: restates `invariant_bump`, `invariant_partition` (B35) and `smooth_section` (B36) in one commit (they share the variables); register `isOpen_saturation`, `locallyFinite_translates`, `invariant_bump` |
+| `76713fc7` | B37 | register `toLatticeData`, `exists_lift` |
+| `42aff460` | B38 | `realize_smooth` without the same two instances (continuous statements unchanged); register `cocycle_real`, `sectionOf`, `exists_adjust`, `interpolate_equivariant` |
+| `d5b56e2b` | B44 | register `MappingTorus.torusCongr`, `torusCongr_mk` |
+| `9ab1c106` | B53 | `native_smooth_gluing_of_extension` without `heq` (kept on `native_gluing_comparison`) |
 
 Focused checks: after each Lean change `lake.sh build` of the touched module and its in-tree consumers up to
 `Center.Native.Algebra.MappingTorusTranslations` (and the affected `Unused` modules) — every one
@@ -1367,7 +1367,7 @@ the consumer prints 320 `[propext, Classical.choice, Quot.sound]` lines and one 
 (`EquivariantAffine.saturation`). Every one of the 321 recorded outputs has a `#print axioms` line in
 `Lib/AxiomAudit.lean` or `Center/Proof/AxiomAudit.lean`; none of the 13 retired names has one.
 
-### Final check (head `16e135e2` + this receipt)
+### Final check (head `9ab1c106` + this receipt)
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
   `Build completed successfully (10018 jobs).` 7693 axiom lines (6594 Lib audit, 971 Center audit, 128

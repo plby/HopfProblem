@@ -24,29 +24,29 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 
 | Step | Boundary | Work | Commit |
 |---|---|---|---|
-| 1 | B04 | register 13 outputs || done (this step's commit; see `git log`) |
-| 2 | B06 | register 3 || done (this step's commit; see `git log`) |
-| 3 | B08 | register 1 || done (this step's commit; see `git log`) |
-| 4 | B12 | `interpolate_covariant` public; register 2 || done (this step's commit; see `git log`) |
-| 5 | B14 | register 2 || done (this step's commit; see `git log`) |
-| 6 | B16 | register 1 || done (this step's commit; see `git log`) |
-| 7 | B19 | register 2 || done (this step's commit; see `git log`) |
-| 8 | B22 | register 5 || done (this step's commit; see `git log`) |
-| 9 | B23 | `boundary_extension` without `hb hr`; register 8 || done (this step's commit; see `git log`) |
-| 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` || done (this step's commit; see `git log`) |
-| 11 | B25 | `end_family_extension` || done (this step's commit; see `git log`) |
-| 12 | B26 | register 3 || done (this step's commit; see `git log`) |
-| 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) || done (this step's commit; see `git log`) |
-| 14 | B28 | register 5 || done (this step's commit; see `git log`) |
-| 15 | B29 | register 4 || done (this step's commit; see `git log`) |
-| 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` || done (this step's commit; see `git log`) |
-| 17 | B34 | add `preciseSlices_of_proper`; register || done (this step's commit; see `git log`) |
-| 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 || done (this step's commit; see `git log`) |
-| 19 | B37 | register 2 || done (this step's commit; see `git log`) |
-| 20 | B38 | `realize_smooth`; register 4 || done (this step's commit; see `git log`) |
-| 21 | B44 | register 2 || done (this step's commit; see `git log`) |
-| 22 | B53 | `native_smooth_gluing_of_extension` without `heq` || done (this step's commit; see `git log`) |
-| 23 | — | receipt section, final gate, env diff, closure lines | done (this step's commit) |
+| 1 | B04 | register 13 outputs | `f8f0dc49` |
+| 2 | B06 | register 3 | `da6365bc` |
+| 3 | B08 | register 1 | `02e0cd5f` |
+| 4 | B12 | `interpolate_covariant` public; register 2 | `8238e773` |
+| 5 | B14 | register 2 | `3db0f8f9` |
+| 6 | B16 | register 1 | `b8a49bd4` |
+| 7 | B19 | register 2 | `1e8e1dfb` |
+| 8 | B22 | register 5 | `c121b751` |
+| 9 | B23 | `boundary_extension` without `hb hr`; register 8 | `ca55dea5` |
+| 10 | B24 | `open_end_extension`, `joint_end_correction`, `smooth_joint_end_correction`; call site; `hT2` of `native_gluing_comparison` | `d2e0e92d` |
+| 11 | B25 | `end_family_extension` | `e322b613` |
+| 12 | B26 | register 3 | `a8458887` |
+| 13 | B28/B29 | retire the 11 shrink/compareShrunk declarations to `Unused/{Topology,Geometry/Manifold}/Gluing/OpenEmbedding.lean` (interdependent: one commit) | `52370916` |
+| 14 | B28 | register 5 | `da10a234` |
+| 15 | B29 | register 4 | `37091042` |
+| 16 | B33 | retire `interpolate`, `smooth_interpolation` to `Unused/Topology/Equivariant/AffineSections.lean` | `56295ff7` |
+| 17 | B34 | add `preciseSlices_of_proper`; register | `f45ad997` |
+| 18 | B35/B36 | shared `variable` lines: `invariant_bump`, `invariant_partition`, `smooth_section`; register 3 | `0bb1da5f` |
+| 19 | B37 | register 2 | `76713fc7` |
+| 20 | B38 | `realize_smooth`; register 4 | `42aff460` |
+| 21 | B44 | register 2 | `d5b56e2b` |
+| 22 | B53 | `native_smooth_gluing_of_extension` without `heq` | `9ab1c106` |
+| 23 | — | receipt section, final gate, env diff, closure lines | `96b3e83a` |
 
 All 23 steps done; commit hashes per boundary and all check lines are in the receipt section
 "Amendment packet 2026-10-27 (ledger cff9368f…)" of `ALGEBRA-K3-STAGE6.md`. No returns, nothing blocked.
