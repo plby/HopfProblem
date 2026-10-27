@@ -148,6 +148,7 @@ import Center.Native.Algebra.NoetherComplement.Cusp
 import Center.Native.Algebra.NoetherComplement.Gauge
 import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 import Center.Native.Algebra.NoetherComplement.GaugeImage
+import Center.Native.Algebra.NoetherComplement.Residues
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2635,3 +2636,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph
 #check @Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values
 #print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Residues` (Noether complement B48) -/
+
+#check @Center.Native.Algebra.NoetherComplement.residueShear
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear
+#check @Center.Native.Algebra.NoetherComplement.residueShear_apply
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear_apply
+#check @Center.Native.Algebra.NoetherComplement.admissible_vectors
+#print axioms Center.Native.Algebra.NoetherComplement.admissible_vectors
+#check @Center.Native.Algebra.NoetherComplement.residueShear_preserves
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear_preserves
+#check @Center.Native.Algebra.NoetherComplement.residue_orbit
+#print axioms Center.Native.Algebra.NoetherComplement.residue_orbit
