@@ -15211,3 +15211,8 @@ is an evidence command rather than library content.
 
 #check @ZMod.signed_residue_bijective
 #print axioms ZMod.signed_residue_bijective
+
+/-! ## Smooth filling gauge: `Lib.Topology.Equivariant.TranslationCocycles` (B34) -/
+
+#check @EquivariantTranslation.invariant_character_cocycle
+#print axioms EquivariantTranslation.invariant_character_cocycle

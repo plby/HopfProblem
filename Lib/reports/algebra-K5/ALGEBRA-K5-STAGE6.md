@@ -49,6 +49,7 @@ Summary of the missing ones:
 | B41 | (commit `B41` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.AffineCharge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B47 | (commit `B47` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.Matrix.GraphShear` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
 | B03 | (commit `B03` subject in `git log`) | 1/1 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B34 | (commit `B34` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
