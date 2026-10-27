@@ -147,6 +147,7 @@ import Center.Native.Algebra.NoetherComplement.KernelTorus
 import Center.Native.Algebra.NoetherComplement.Cusp
 import Center.Native.Algebra.NoetherComplement.Gauge
 import Center.Native.Algebra.NoetherComplement.GaugeGenerator
+import Center.Native.Algebra.NoetherComplement.GaugeImage
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2613,3 +2614,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation
 #check @Center.Native.Algebra.NoetherComplement.gaugeTranslation_values
 #print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.GaugeImage` (Noether complement B47) -/
+
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass_range
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass_range
+#check @Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph_values
+#check @Center.Native.Algebra.NoetherComplement.gauge_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.gauge_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_mk
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_mk
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_base
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_base
+#check @Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values

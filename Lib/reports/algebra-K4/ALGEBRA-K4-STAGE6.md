@@ -72,7 +72,8 @@ representation bodies.
 | B43 | — | 0 | `supplier-only (K3 N48), certified` | — |
 | B44 | — | 0 | `supplier-only (K3 N49), certified` | — |
 | B45 | a4b727dd | 9 | `lake.sh build Center.Native.Algebra.NoetherComplement.Gauge → Build completed successfully (8839 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
-| B46 | this commit | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.GaugeGenerator → Build completed successfully (8841 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
+| B46 | 4b6f0d65 | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.GaugeGenerator → Build completed successfully (8841 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
+| B47 | this commit | 9 | `lake.sh build Center.Native.Algebra.NoetherComplement.GaugeImage → Build completed successfully (9042 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
