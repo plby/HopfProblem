@@ -13181,8 +13181,6 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.reconstruct
 #check @MarkedLatticeExtension.reconstruct_apply
 #print axioms MarkedLatticeExtension.reconstruct_apply
-#check @MarkedLatticeExtension.reconstruct_lattice
-#print axioms MarkedLatticeExtension.reconstruct_lattice
 #check @MarkedLatticeExtension.triangular_apply
 #print axioms MarkedLatticeExtension.triangular_apply
 #check @MarkedLatticeExtension.triangular_symm_apply
@@ -14976,3 +14974,7 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.bivectorMatrix_invariant
 #check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
 #print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+#check @MarkedLatticeExtension.CentralQuotient
+#print axioms MarkedLatticeExtension.CentralQuotient
+#check @MarkedLatticeExtension.instGroupCentralQuotient
+#print axioms MarkedLatticeExtension.instGroupCentralQuotient
