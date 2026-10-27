@@ -15095,3 +15095,10 @@ is an evidence command rather than library content.
 #print axioms EquivariantAffine.locallyFinite_translates
 #check @EquivariantAffine.invariant_bump
 #print axioms EquivariantAffine.invariant_bump
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Equivariant.TranslationCocycles` (B37) -/
+
+#check @EquivariantTranslation.Data.toLatticeData
+#print axioms EquivariantTranslation.Data.toLatticeData
+#check @EquivariantTranslation.Data.exists_lift
+#print axioms EquivariantTranslation.Data.exists_lift
