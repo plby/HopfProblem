@@ -909,6 +909,7 @@ import Lib.Topology.Equivariant.TranslationCocycles
 import Lib.Topology.MappingTorus.Convention
 import Lib.Topology.Toric.LogarithmicShear
 import Lib.Geometry.Manifold.SmoothLocalization
+import Lib.Geometry.Manifold.Flow.Continuation
 
 /-!
 # Reusable V10 Section 6 library

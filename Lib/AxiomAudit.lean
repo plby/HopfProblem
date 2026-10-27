@@ -15146,3 +15146,10 @@ is an evidence command rather than library content.
 #print axioms SmoothLocalization.cutoff
 #check @SmoothLocalization.partition
 #print axioms SmoothLocalization.partition
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.Continuation` (B05) -/
+
+#check @FlowConstruction.compact_trajectory_continuation
+#print axioms FlowConstruction.compact_trajectory_continuation
+#check @FlowConstruction.exists_smooth_local_flow
+#print axioms FlowConstruction.exists_smooth_local_flow
