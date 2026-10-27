@@ -68,7 +68,10 @@ representation bodies.
 | B39 | 3fe430f1 | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Deck → Build completed successfully (8848 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
 | B40 | 1ed82fde | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.KernelTorus → Build completed successfully (8849 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
 | B41 | — | 0 | `supplier-only (K1 N47), certified` | — |
-| B42 | this commit | 5 | `lake.sh build Center.Native.Algebra.NoetherComplement.Cusp → Build completed successfully (8851 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
+| B42 | 1b3bff5d | 5 | `lake.sh build Center.Native.Algebra.NoetherComplement.Cusp → Build completed successfully (8851 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
+| B43 | — | 0 | `supplier-only (K3 N48), certified` | — |
+| B44 | — | 0 | `supplier-only (K3 N49), certified` | — |
+| B45 | this commit | 9 | `lake.sh build Center.Native.Algebra.NoetherComplement.Gauge → Build completed successfully (8839 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -103,6 +106,8 @@ Pending.
   single providing module as an extra `import`, and nothing else:
   - N29 (`Center/Native/Algebra/NoetherComplement/BaseData.lean`): `import Lib.Topology.Equivariant.AffineSections`
     for `EquivariantAffine.PreciseSlices` (not reachable from `Center.Native.Algebra.MappingTorusTranslations`).
+  - N45 (`Center/Native/Algebra/NoetherComplement/Gauge.lean`): `import Lib.Topology.Equivariant.TranslationCocycles`
+    for `EquivariantTranslation.Data` and its section/cocycle API (K3 N37–N39, landed in that module).
 
 ## For the owner
 

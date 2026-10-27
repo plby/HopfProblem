@@ -145,6 +145,7 @@ import Center.Native.Algebra.NoetherComplement.FiniteCharts
 import Center.Native.Algebra.NoetherComplement.Deck
 import Center.Native.Algebra.NoetherComplement.KernelTorus
 import Center.Native.Algebra.NoetherComplement.Cusp
+import Center.Native.Algebra.NoetherComplement.Gauge
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2573,3 +2574,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.negative_native_isotopy
 #check @Center.Native.Algebra.NoetherComplement.no_constant_untwisting
 #print axioms Center.Native.Algebra.NoetherComplement.no_constant_untwisting
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Gauge` (Noether complement B45) -/
+
+#check @Center.Native.Algebra.NoetherComplement.globalRealAction
+#print axioms Center.Native.Algebra.NoetherComplement.globalRealAction
+#check @Center.Native.Algebra.NoetherComplement.globalIntegralAction
+#print axioms Center.Native.Algebra.NoetherComplement.globalIntegralAction
+#check @Center.Native.Algebra.NoetherComplement.global_action_values
+#print axioms Center.Native.Algebra.NoetherComplement.global_action_values
+#check @Center.Native.Algebra.NoetherComplement.globalData
+#print axioms Center.Native.Algebra.NoetherComplement.globalData
+#check @Center.Native.Algebra.NoetherComplement.GlobalTranslations
+#print axioms Center.Native.Algebra.NoetherComplement.GlobalTranslations
+#check @Center.Native.Algebra.NoetherComplement.cuspRestriction
+#print axioms Center.Native.Algebra.NoetherComplement.cuspRestriction
+#check @Center.Native.Algebra.NoetherComplement.cuspRestriction_apply
+#print axioms Center.Native.Algebra.NoetherComplement.cuspRestriction_apply
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass_containment
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass_containment
