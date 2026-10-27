@@ -143,6 +143,7 @@ import Center.Native.Algebra.NoetherComplement.FormDivisors
 import Center.Native.Algebra.NoetherComplement.OpenComparison
 import Center.Native.Algebra.NoetherComplement.FiniteCharts
 import Center.Native.Algebra.NoetherComplement.Deck
+import Center.Native.Algebra.NoetherComplement.KernelTorus
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2541,3 +2542,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.actual_deck_nonsplit
 #check @Center.Native.Algebra.NoetherComplement.character_values
 #print axioms Center.Native.Algebra.NoetherComplement.character_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.KernelTorus` (Noether complement B40) -/
+
+#check @Center.Native.Algebra.NoetherComplement.circleCharge
+#print axioms Center.Native.Algebra.NoetherComplement.circleCharge
+#check @Center.Native.Algebra.NoetherComplement.circleCharge_apply
+#print axioms Center.Native.Algebra.NoetherComplement.circleCharge_apply
+#check @Center.Native.Algebra.NoetherComplement.kernelTorusEquiv
+#print axioms Center.Native.Algebra.NoetherComplement.kernelTorusEquiv
+#check @Center.Native.Algebra.NoetherComplement.kernelTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.kernelTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.circleQuotient
+#print axioms Center.Native.Algebra.NoetherComplement.circleQuotient
+#check @Center.Native.Algebra.NoetherComplement.circleQuotient_mk
+#print axioms Center.Native.Algebra.NoetherComplement.circleQuotient_mk
+#check @Center.Native.Algebra.NoetherComplement.circle_affine_values
+#print axioms Center.Native.Algebra.NoetherComplement.circle_affine_values
