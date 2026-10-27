@@ -156,6 +156,7 @@ import Center.Native.Algebra.NoetherComplement.PuncturedCap
 import Center.Native.Algebra.NoetherComplement.OverlapComparison
 import Center.Native.Algebra.NoetherComplement.CapComparison
 import Center.Native.Algebra.NoetherComplement.Reconstruction
+import Center.Native.Algebra.NoetherComplement.SmoothComparison
 
 /-!
 # `Center`: material specific to the center construction
