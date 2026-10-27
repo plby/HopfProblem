@@ -919,6 +919,7 @@ import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
 import Lib.RepresentationTheory.KernelObstruction
 import Lib.Topology.MappingTorus.RadialTranslation
 import Lib.Topology.MappingTorus.RadialCap
+import Lib.Topology.MappingTorus.Compact
 
 /-!
 # Reusable V10 Section 6 library

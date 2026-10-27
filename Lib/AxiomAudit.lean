@@ -15176,3 +15176,10 @@ is an evidence command rather than library content.
 #print axioms RadialCap.Data.range_collar
 #check @RadialCap.Data.height_collar
 #print axioms RadialCap.Data.height_collar
+
+/-! ## `Lib.Topology.MappingTorus.Compact` (Noether complement B24) -/
+
+#check @MappingTorus.compact_torus
+#print axioms MappingTorus.compact_torus
+#check @MappingTorus.compact_fundamental_cylinder
+#print axioms MappingTorus.compact_fundamental_cylinder
