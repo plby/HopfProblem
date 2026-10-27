@@ -133,6 +133,7 @@ import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Complex.CoefficientTorsor
+import Center.Native.Complex.CoefficientLine
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2376,3 +2377,46 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeCoefficient_cusp_frame
 #check @Center.Native.Complex.nativeCoefficient_frame_overlap
 #print axioms Center.Native.Complex.nativeCoefficient_frame_overlap
+
+/-! ## The coefficient line and its meromorphic frame -/
+
+#check @Center.Native.Complex.nativeDerivativeRatio
+#print axioms Center.Native.Complex.nativeDerivativeRatio
+#check @Center.Native.Complex.nativeAuxiliaryG
+#print axioms Center.Native.Complex.nativeAuxiliaryG
+#check @Center.Native.Complex.nativeAuxiliaryG_holomorphic
+#print axioms Center.Native.Complex.nativeAuxiliaryG_holomorphic
+#check @Center.Native.Complex.nativeAuxiliaryG_orders
+#print axioms Center.Native.Complex.nativeAuxiliaryG_orders
+#check @Center.Native.Complex.nativeAuxiliaryG_automorphy
+#print axioms Center.Native.Complex.nativeAuxiliaryG_automorphy
+#check @Center.Native.Complex.nativeAuxiliaryRoot_exists
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_exists
+#check @Center.Native.Complex.nativeAuxiliaryRoot
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot
+#check @Center.Native.Complex.nativeAuxiliaryRoot_spec
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_spec
+#check @Center.Native.Complex.nativeAuxiliaryRoot_cusp
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_cusp
+#check @Center.Native.Complex.nativeRootSection
+#print axioms Center.Native.Complex.nativeRootSection
+#check @Center.Native.Complex.nativeRootSection_upstairs
+#print axioms Center.Native.Complex.nativeRootSection_upstairs
+#check @Center.Native.Complex.nativeRootSection_divisor
+#print axioms Center.Native.Complex.nativeRootSection_divisor
+#check @Center.Native.Complex.nativeCoefficientLine_iso
+#print axioms Center.Native.Complex.nativeCoefficientLine_iso
+#check @Center.Native.Complex.nativeCoefficientLine_iso_multiply
+#print axioms Center.Native.Complex.nativeCoefficientLine_iso_multiply
+#check @Center.Native.Complex.nativeCoefficientFrame_holomorphic
+#print axioms Center.Native.Complex.nativeCoefficientFrame_holomorphic
+#check @Center.Native.Complex.nativeCoefficientFrame_at_cusp
+#print axioms Center.Native.Complex.nativeCoefficientFrame_at_cusp
+#check @Center.Native.Complex.nativeCoefficientFrame_descend
+#print axioms Center.Native.Complex.nativeCoefficientFrame_descend
+#check @Center.Native.Complex.nativeCoefficientFrame_unique
+#print axioms Center.Native.Complex.nativeCoefficientFrame_unique
+#check @Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+#check @Center.Native.Complex.nativeCoarseCoordinate_onto
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_onto

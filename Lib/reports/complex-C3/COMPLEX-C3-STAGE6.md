@@ -7382,7 +7382,7 @@ checks are recorded above. The final PeriodPlane target and its closure remain d
 
 ### N20 — meromorphic sections and divisor sheaves
 
-**Complete in this boundary commit.** All 31 frozen outputs are implemented in
+**Complete in `9394e8e4`.** All 31 frozen outputs are implemented in
 `Lib/Geometry/Complex/Surface/LineDivisor.lean` and registered in `Lib.lean` and
 `Lib/AxiomAudit.lean`. The sole recorded import is Cousin. All 16 source declaration
 headers, all three structure bodies and the two fixed bodies match textually
@@ -7446,5 +7446,224 @@ example : ∀ {X : Type uX} [TopologicalSpace X] (a : ComplexGeometry.Atlas ℂ 
   @ComplexGeometry.curveLocalFunction_eventuallyEq_iff
 example : SecondCountableTopology RiemannSphere :=
   ChartedSpace.secondCountable_of_sigmaCompact ℂ RiemannSphere
+end
+```
+
+
+### N21 — the native coefficient line
+
+**Complete in this boundary commit.** All fourteen frozen outputs of P026 are
+implemented in `Center/Native/Complex/CoefficientLine.lean`. The three recorded
+ordinary imports and visibility context are retained. Fourteen declaration headers
+and the three prescribed definition bodies compare textually; only the three
+proof holes in the differential-ratio definition are filled.
+
+The derivative ratio has orders minus two on both elliptic fibres. Multiplication
+by the recorded polynomial in the coarse coordinate gives orders four and two.
+The meromorphic-root theorem gives the holomorphic root; local leading terms
+fix both generator signs. At the cusp the chain rule gives an analytic nonzero
+unit for the square of the exponential times the root. Periodicity, boundedness
+and removable singularities yield the prescribed simple pole. Descent in the
+native frames gives holomorphic unit coefficients for the root on the finite
+chart and for its quotient by the coarse coordinate at infinity. Their
+reciprocals are the local division maps of P025a, with the recorded line-isomorphism
+equation. The root section is in meromorphic normal form and its divisor is
+exactly minus infinity.
+
+Six access lemmas in CoefficientTorsor expose previously proved local-frame
+holomorphy, cusp values, local descent and uniqueness, coarse cusp convergence,
+and surjectivity. They reuse the existing proofs; the entire prior N18 source
+remains verbatim. The frozen N18 outputs and bodies are unchanged. Their full
+written types are certified below and their axioms are registered. No C1/C2
+supplier changed, no hypothesis was added, and there is no return.
+
+```text
+14 public headers and 3 fixed bodies: textual comparison PASS
+lake.sh build Center.Native.Complex.CoefficientLine
+Build completed successfully (9075 jobs).
+Importing consumer: 14 full written types, 2 representation equations, exit 0
+14 public outputs and 6 access lemmas: 20 permitted axiom sets
+16 additional full written supplier certificates: exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9602 jobs).
+967 registered-root axiom sets permitted
+Prior N18 source: verbatim PASS
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+The initial registered audit required its explicit CoefficientLine import; that
+registration was corrected and the successful build above is the rerun.
+Production source SHA-256: `6de2c391f16cea040db088b38c4adbffd126bfcd03e967eea4183094d50644fa`.
+The two nativeCoefficientLine_iso closure checks are running; their results will
+be recorded with the next boundary. **34 of 51 boundaries are complete.** N22's
+four-output proof checks in scratch; production registration and its boundary
+checks are next. The remaining sequence is N22, N23, N26, N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47, N48.
+
+### Actual supplier signatures — sixth-seat coefficient line
+
+Sixteen full written current types, checked against the actual constants in a
+separate importing consumer (exit 0). These supplement the earlier certificates.
+The six new access lemmas are separately audited and expose the already-proved
+P024 local representation; the other ten names are landed inputs under ruling (f).
+
+```lean
+import Center.Native.Complex.CoefficientLine
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u_1 u_2 u_3
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2} [inst_1 : TopologicalSpace Y]
+  {Z : Type u_3} [inst_2 : TopologicalSpace Z] (a : ComplexGeometry.Atlas ℂ X)
+  (b : ComplexGeometry.Atlas ℂ Y) (c : ComplexGeometry.Atlas ℂ Z) (f : X → Y) (g : Y → Z),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a)
+      (ComplexGeometry.Atlas.charts b) f →
+    ComplexGeometry.Hol (ComplexGeometry.Atlas.charts b)
+        (ComplexGeometry.Atlas.charts c) g →
+      ∀ (x : X),
+        Eq (ComplexGeometry.curveMultiplicity a c (Function.comp g f) x)
+          (HMul.hMul (ComplexGeometry.curveMultiplicity b c g (f x))
+            (ComplexGeometry.curveMultiplicity a b f x)) := @ComplexGeometry.curveMultiplicity_comp
+
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (f : X → ↥ComplexGeometry.LowerHalfPlane) (x : X),
+  Eq (ComplexGeometry.curveMultiplicity a ComplexGeometry.lowerAtlas f x)
+    (ComplexGeometry.curveMultiplicity a
+      (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance) (fun y => ↑(f y)) x) := @ComplexGeometry.lowerAtlas_curveMultiplicity
+
+example : ∀ (z : ↥ComplexGeometry.LowerHalfPlane),
+  (Eq (ComplexGeometry.modularCoordinate z) 0 →
+      Eq
+        (ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          ComplexGeometry.modularCoordinate z)
+        3) ∧
+    (Eq (ComplexGeometry.modularCoordinate z) 1 →
+      Eq
+        (ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          ComplexGeometry.modularCoordinate z)
+        2) := @ComplexGeometry.modularCoordinate_elliptic_orders
+
+example : ∀ (t : UpperHalfPlane → ℂ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts ComplexGeometry.upperAtlas)
+      ComplexGeometry.complexCharts t →
+    ∀ (hn : ∀ (z : UpperHalfPlane), LT.lt (t z).im 0),
+      ComplexGeometry.Hol (ComplexGeometry.Atlas.charts ComplexGeometry.upperAtlas)
+        (ComplexGeometry.Atlas.charts ComplexGeometry.lowerAtlas) fun z => Subtype.mk (t z) (hn z) := @ComplexGeometry.hol_lowerHalfPlane_of_im_neg
+
+example : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (t : ℝ),
+  Eq (ComplexGeometry.triangleCoordinate T (ComplexGeometry.triangleRealSection T t)) ↑t := @ComplexGeometry.triangleRealSection_value
+
+example : ∀ (i : RiemannSphere),
+  ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+    ComplexGeometry.complexCharts (Center.Native.Complex.nativeCoefficientFrame i)
+    (Set.ofPred fun z =>
+      Membership.mem (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i)
+        ↑(Center.Native.Complex.nativeCoarseCoordinate z)) := @Center.Native.Complex.nativeCoefficientFrame_holomorphic
+
+example : ∀ (i : RiemannSphere),
+  Membership.mem (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i)
+      OnePoint.infty →
+    ∃ Y,
+      ∀ (z : UpperHalfPlane),
+        LT.lt Y (Center.Native.Complex.cuspParameter z).im →
+          Eq (Center.Native.Complex.nativeCoefficientFrame i z) 1 := @Center.Native.Complex.nativeCoefficientFrame_at_cusp
+
+example : ∀ (i : RiemannSphere)
+  (U : TopologicalSpace.Opens RiemannSphere),
+  LE.le U (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i) →
+    ∀ (f : UpperHalfPlane → ℂ),
+      ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+          ComplexGeometry.complexCharts f
+          (Set.ofPred fun z => Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z)) →
+        (∀ (z : UpperHalfPlane),
+            Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+              Eq (f (HSMul.hSMul Center.Native.a₁ z))
+                (HDiv.hDiv (Neg.neg (f z)) (Center.Native.Complex.scalarLift z))) →
+          (∀ (z : UpperHalfPlane),
+              Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                Eq (f (HSMul.hSMul Center.Native.a₂ z))
+                  (HDiv.hDiv (f z) (Center.Native.Complex.scalarLift z))) →
+            (Membership.mem U OnePoint.infty → Center.Native.Complex.CuspRegular f) →
+              ∃ k,
+                ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+                    ComplexGeometry.complexCharts k ↑U ∧
+                  (∀ a ∉ U, Eq (k a) 0) ∧
+                    (∀ (z : UpperHalfPlane),
+                        Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                          Eq (f z)
+                            (HMul.hMul (k ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                              (Center.Native.Complex.nativeCoefficientFrame i z))) ∧
+                      ∀ (h : RiemannSphere → ℂ),
+                        ComplexGeometry.HolOn
+                            (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+                            ComplexGeometry.complexCharts h ↑U →
+                          (∀ a ∉ U, Eq (h a) 0) →
+                            (∀ (z : UpperHalfPlane),
+                                Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                                  Eq (f z)
+                                    (HMul.hMul (h ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                                      (Center.Native.Complex.nativeCoefficientFrame i z))) →
+                              Eq h k := @Center.Native.Complex.nativeCoefficientFrame_descend
+
+example : ∀ (i : RiemannSphere)
+  (U : TopologicalSpace.Opens RiemannSphere),
+  LE.le U (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i) →
+    ∀ (f g : RiemannSphere → ℂ),
+      ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+          ComplexGeometry.complexCharts f ↑U →
+        ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+            ComplexGeometry.complexCharts g ↑U →
+          (∀ (z : UpperHalfPlane),
+              Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                Eq
+                  (HMul.hMul (f ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                    (Center.Native.Complex.nativeCoefficientFrame i z))
+                  (HMul.hMul (g ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                    (Center.Native.Complex.nativeCoefficientFrame i z))) →
+            Set.EqOn f g ↑U := @Center.Native.Complex.nativeCoefficientFrame_unique
+
+example : Filter.Tendsto
+    (fun s : UpperHalfPlane => (Center.Native.Complex.nativeCoarseCoordinate
+      (Center.Native.Complex.nativeCuspHomeomorph.symm s) : RiemannSphere))
+    UpperHalfPlane.atImInfty (nhds (OnePoint.infty : RiemannSphere)) :=
+  @Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+
+example : Function.Surjective
+  Center.Native.Complex.nativeCoarseCoordinate := @Center.Native.Complex.nativeCoarseCoordinate_onto
+
+example : Eq
+    (Center.Native.Complex.nativeCoarseCoordinate Center.Native.Complex.nativeFirstPoint) 0 ∧
+  Eq (Center.Native.Complex.nativeCoarseCoordinate Center.Native.Complex.nativeSecondPoint) 1 := @Center.Native.Complex.nativeCoarseCoordinate_values
+
+example : ∀ (g : Center.Native.Γ) (z : UpperHalfPlane),
+  Eq (Center.Native.Complex.nativeCoarseCoordinate (HSMul.hSMul g z))
+    (Center.Native.Complex.nativeCoarseCoordinate z) := @Center.Native.Complex.nativeCoarseCoordinate_invariant
+
+example : ∀ (z : UpperHalfPlane),
+  (Eq (Center.Native.Complex.nativeCoarseCoordinate z) 0 →
+      Eq
+        (ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          Center.Native.Complex.nativeCoarseCoordinate z)
+        3) ∧
+    (Eq (Center.Native.Complex.nativeCoarseCoordinate z) 1 →
+      Eq
+        (ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          Center.Native.Complex.nativeCoarseCoordinate z)
+        4) := @Center.Native.Complex.nativeCoarseCoordinate_elliptic_orders
+
+example : ℝ → UpperHalfPlane := @Center.Native.Complex.nativeRealSection
+
+example :
+    deriv (fun w : ℂ => (Center.Native.a₁ • UpperHalfPlane.ofComplex w : UpperHalfPlane).coe)
+      (Center.Native.Complex.nativeFirstPoint : ℂ) = (-1+(Real.sqrt 3 : ℂ)*Complex.I)/2 ∧
+    deriv (fun w : ℂ => (Center.Native.a₂ • UpperHalfPlane.ofComplex w : UpperHalfPlane).coe)
+      (Center.Native.Complex.nativeSecondPoint : ℂ) = Complex.I :=
+  @Center.Native.Complex.scalarLift_native_action_derivatives
 end
 ```

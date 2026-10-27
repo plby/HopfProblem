@@ -2204,5 +2204,83 @@ theorem nativeFirstSectionEquiv_apply
     nativeGlobalCoefficient 1 (nativeFirstGlobalEquiv f) i (nativeCoarseCoordinate z)*nativeCoefficientFrame i z at hh
   simpa only [one_mul] using hh
 
+/-- Each coefficient frame is holomorphic over its coarse domain. -/
+theorem nativeCoefficientFrame_holomorphic (i : RiemannSphere) :
+    HolOn baseAtlas.charts complexCharts (nativeCoefficientFrame i)
+      {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i} :=
+  (nativeLocalFrame i).frame_holomorphic
+
+/-- Every coefficient frame meeting infinity is one sufficiently high in the cusp. -/
+theorem nativeCoefficientFrame_at_cusp (i : RiemannSphere)
+    (hi : OnePoint.infty ∈ nativeCoefficientLine.domain i) :
+    ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → nativeCoefficientFrame i z=1 := by
+  obtain ⟨Y,hY⟩ := (nativeLocalFrame i).cusp_frame hi
+  exact ⟨Y,fun z hz => (hY z hz).1⟩
+
+/-- A local homogeneous function has a unique coefficient in a native frame. -/
+theorem nativeCoefficientFrame_descend (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f : UpperHalfPlane → ℂ)
+    (hf : HolOn baseAtlas.charts complexCharts f {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ U})
+    (h1 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₁•z) = -f z/scalarLift z)
+    (h2 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₂•z) = f z/scalarLift z)
+    (hc : OnePoint.infty ∈ U → CuspRegular f) :
+    ∃ k : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts k U ∧
+      (∀ a, a ∉ U → k a=0) ∧
+      (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+        f z=k (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) ∧
+      (∀ h : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts h U →
+        (∀ a, a ∉ U → h a=0) →
+        (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+          f z=h (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) → h=k) := by
+  apply nativeLocalFrame_coefficient i (nativeLocalFrame i) U hUi f hf ?_ hc
+  intro g
+  induction g using Center.Native.gamma_induction with
+  | h1 => intro z hz; simp only [one_smul,nativeLineTransport_one]
+  | ha₁ =>
+    intro z hz
+    simpa only [nativeLineTransport_first,zero_sub] using h1 z hz
+  | ha₂ =>
+    intro z hz
+    simpa only [nativeLineTransport_second,zero_add] using h2 z hz
+  | hmul a b ha hb =>
+    intro z hz
+    have hbz : (nativeCoarseCoordinate (b•z) : RiemannSphere) ∈ U := by
+      rwa [nativeCoarseCoordinate_invariant]
+    rw [mul_smul,ha (b•z) hbz,hb z hz,nativeLineTransport_mul]
+
+/-- Holomorphic coefficients agreeing in an upstairs frame agree downstairs. -/
+theorem nativeCoefficientFrame_unique (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f g : RiemannSphere → ℂ)
+    (hf : HolOn sphereAtlas.charts complexCharts f U)
+    (hg : HolOn sphereAtlas.charts complexCharts g U)
+    (he : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (nativeCoarseCoordinate z)*nativeCoefficientFrame i z =
+        g (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) : EqOn f g U :=
+  nativeFrameCoefficient_unique U (nativeCoefficientFrame i)
+    (fun z hz => (nativeLocalFrame i).frame_nonzero z (hUi hz)) f g hf hg he
+
+/-- The coarse coordinate tends to infinity along the primitive cusp. -/
+theorem nativeCoarseCoordinate_tendsto_cusp :
+    Tendsto (fun s : UpperHalfPlane =>
+      (nativeCoarseCoordinate (nativeCuspHomeomorph.symm s) : RiemannSphere))
+      UpperHalfPlane.atImInfty (𝓝 OnePoint.infty) := by
+  intro V hV
+  obtain ⟨Y,hY⟩ := nativeCoarseCoordinate_high_cusp V hV
+  apply (UpperHalfPlane.atImInfty_mem _).mpr
+  refine ⟨Y+1,fun s hs => hY _ ?_⟩
+  have hc : cuspParameter (nativeCuspHomeomorph.symm s)=(s : ℂ) :=
+    congrArg (fun z : UpperHalfPlane => (z : ℂ)) (nativeCuspHomeomorph.apply_symm_apply s)
+  rw [hc]
+  change Y < s.im
+  linarith
+
+/-- Every finite coarse value has an upstairs representative. -/
+theorem nativeCoarseCoordinate_onto : Surjective nativeCoarseCoordinate :=
+  nativeCoarseCoordinate_surjective
+
 end Center.Native.Complex
 end

@@ -84,28 +84,35 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   all nine public axiom sets permitted; Lib/Lib.AxiomAudit build 9619 jobs.
   Six additional supplier certificates pass. No return or new hypothesis.
 
-- C3-N20: this boundary commit, `Meromorphic sections and divisor sheaves`.
+- C3-N20: `9394e8e4`, `Meromorphic sections and divisor sheaves`.
   All 31 exact outputs; focused build 8734 jobs; 31 full written importing types and
   two representation equations pass; all public axiom sets permitted.
   Lib/Lib.AxiomAudit build 9620 jobs. No return or new hypothesis.
+
+- C3-N21: this boundary commit, `The native coefficient line and its meromorphic root`.
+  Fourteen exact outputs; focused build 9075 jobs; importing consumer and 16
+  supplier certificates pass; 20 public/access axiom sets permitted.
+  Center/Center.Proof.AxiomAudit: 9602 jobs, 967 permitted axiom sets.
+  Six local-frame access lemmas added; all prior N18 source remains verbatim.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-33 of 51 boundaries are complete. N18, N19 and N20 have their complete frozen
-implementations, root registrations, public axiom probes and passing importing consumers.
-N18's checked prefixes remain verbatim in production. N20's frame-independent divisor,
-local finiteness, section equivalence and restriction naturality are complete.
+34 of 51 boundaries are complete. N18 through N21 have complete frozen
+implementations, registrations, axiom audits and passing importing consumers.
+N21's exact characters, cusp pole, meromorphic root section, divisor and line
+isomorphism are proved. No current return and no new registered hypothesis.
 
-Next boundary: N21, the native coefficient line (P026). Its record, textbook and the
-current scalar-lift/triangle inputs have been read. Implementation has not started.
-No current return. No new registered hypothesis or supplier change.
+Next: N22 (P027). All four outputs already check in `scratch/N22Prefix.lean`;
+restore that checked proof to FirstExtension, compare types, register, check and
+commit. Its two unused-hypothesis warnings come from the frozen sign-independence
+statement. The two N21 line-isomorphism closure probes are still running.
 
 ## Next
 
 Continue in frozen order:
-N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
+N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
@@ -118,11 +125,12 @@ No current return. The previous N11 return is superseded by the restricted
 - After N18: standard 9965 jobs, chain 9673 jobs, audits 9917 jobs; all 10134 axiom sets permitted.
 - After N19: focused 8738 jobs, separate importing consumer exit 0, Lib/Lib.AxiomAudit 9619 jobs.
 - After N20: focused 8734 jobs, importing consumer exit 0, Lib/Lib.AxiomAudit 9620 jobs.
+- After N21: focused 9075 jobs; importing/supplier consumers exit 0; Center audit 9602 jobs, 967 permitted sets.
 - Census: `ratchet PASS: 38 <= baseline 1648`; isolation 0 / 0 / 0.
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- Final PeriodPlane target and closure remain due; 18 boundaries remain, beginning with N21.
+- Final PeriodPlane target and closure remain due; 17 boundaries remain, beginning with N22.
 
 ## Historical verification — fifth seat
 
