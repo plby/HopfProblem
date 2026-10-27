@@ -155,6 +155,7 @@ import Center.Native.Algebra.NoetherComplement.OverlapComparison
 import Center.Native.Algebra.NoetherComplement.CapComparison
 import Center.Native.Algebra.NoetherComplement.Reconstruction
 import Center.Native.Algebra.NoetherComplement.SmoothComparison
+import Center.Native.Algebra.NoetherComplement.Coherence
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2725,3 +2726,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.reconstructedZeroCharts
 #check @Center.Native.Algebra.NoetherComplement.reconstructed_zero_smooth
 #print axioms Center.Native.Algebra.NoetherComplement.reconstructed_zero_smooth
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Coherence` (Noether complement B56) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison_comp
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison_comp
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison_identity
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison_identity
+#check @Center.Native.Algebra.NoetherComplement.extraction_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.extraction_inverse
