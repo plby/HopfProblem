@@ -15183,3 +15183,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.compact_torus
 #check @MappingTorus.compact_fundamental_cylinder
 #print axioms MappingTorus.compact_fundamental_cylinder
+
+/-! ## `Lib.Topology.Gluing.TruncatedEnd` (Noether complement B25) -/
+
+#check @RadialCap.isClosed_truncated_end
+#print axioms RadialCap.isClosed_truncated_end
