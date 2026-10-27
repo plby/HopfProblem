@@ -38,6 +38,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B40 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B17 `Lib.Geometry.Manifold.Gluing.Annular` — committed (subject in `git log`).
 - B45 `Lib.Geometry.Manifold.Gluing.TranslationReduction` — committed (subject in `git log`).
+- B02 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 

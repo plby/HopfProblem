@@ -8,6 +8,7 @@ import Center.Native.ClosedCenterData
 import Center.Native.DeckGroupCharacter
 import Center.Native.Algebra.MappingTorusTranslations
 import Lib.Topology.Equivariant.AffineSections
+import Lib.Topology.Toric.LogarithmicShear
 
 /-!
 # The smooth filling gauge of the native center
@@ -552,5 +553,168 @@ theorem framing_sign (ell : ℤ) (D : CuspCapData) (q : MappingTorus × Collar) 
   D.capInclusion ell (D.collar q)=D.inclusion ell (D.cuspEnd (cuspShear ell q.1,q.2)) ∧
   D.shearedCollar ell q=D.collar (cuspShear (-ell) q.1,q.2) :=
   ⟨shear_full_class ell, D.capInclusion_collar ell q, rfl⟩
+
+/-! ### The literal punctured shear does not extend -/
+
+/-- At `s = 0` the native affine untwisting vanishes. -/
+theorem affine_untwisting_zero : ToricCap.isotopy 0 = 0 := by
+  simp [ToricCap.isotopy]
+
+/-- Torus points in the chart of the base cone: `(ξ₀, ξ₁, ξ₂) = (u₂ / (u₀ u₁), u₀, u₁)`. -/
+private theorem torusMk_baseCone (u : Fin 3 → ℂ) :
+    ToricCap.torusMk u =
+      ToricCap.chart ToricCap.baseCone ![(u 0)⁻¹ * (u 1)⁻¹ * u 2, u 0, u 1] := by
+  unfold ToricCap.torusMk
+  congr 1
+  funext i
+  fin_cases i <;>
+    simp [ToricCap.monomial, ToricCap.dual, ToricCap.baseCone, Fin.prod_univ_three]
+
+/-- The collar point of the lift `(x, 0, r)` in the chart of the base cone. -/
+private theorem collarTube_zero (x : Fin 4 → ℝ) (r : Collar) :
+    (ToricCap.collarTube x 0 r).1 = ToricCap.chart ToricCap.baseCone
+      ![Complex.exp (-(2 * Real.pi * x 2 * Complex.I - x 1 * Real.log r)) *
+          Complex.exp (-(2 * Real.pi * x 3 * Complex.I + x 0 * Real.log r)) *
+          Complex.exp (Real.log r),
+        Complex.exp (2 * Real.pi * x 2 * Complex.I - x 1 * Real.log r),
+        Complex.exp (2 * Real.pi * x 3 * Complex.I + x 0 * Real.log r)] := by
+  rw [ToricCap.collarTube_val, torusMk_baseCone]
+  simp only [ToricCap.affineParam, affine_untwisting_zero, add_zero, ToricCap.param,
+    ToricCap.logParam, ToricCap.logHeight, Complex.ofReal_zero, mul_zero, zero_mul, add_zero,
+    ← Complex.exp_neg]
+  rfl
+
+/-- The paths of the logarithmic shear lemma are collar points. -/
+private theorem path_eq (a : ℝ) (r : ℝ) (hr : 0 < r) (z : ℤ) :
+    ![Complex.exp (-(2 * Real.pi * (0 : ℝ) * Complex.I - ((-a : ℝ)) * Real.log r)) *
+          Complex.exp (-(2 * Real.pi * ((-(z : ℝ) * (1 - a) : ℝ)) * Complex.I +
+            ((1 - a : ℝ)) * Real.log r)) * Complex.exp (Real.log r),
+        Complex.exp (2 * Real.pi * (0 : ℝ) * Complex.I - ((-a : ℝ)) * Real.log r),
+        Complex.exp (2 * Real.pi * ((-(z : ℝ) * (1 - a) : ℝ)) * Complex.I +
+          ((1 - a : ℝ)) * Real.log r)] =
+      ToricLogarithmicShear.imagePath z a r := by
+  have hra : ((r ^ a : ℝ) : ℂ) = Complex.exp (a * Real.log r) := by
+    rw [Real.rpow_def_of_pos hr, Complex.ofReal_exp]; push_cast; ring_nf
+  have hra' : ((r ^ (1 - a) : ℝ) : ℂ) = Complex.exp ((1 - a) * Real.log r) := by
+    rw [Real.rpow_def_of_pos hr, Complex.ofReal_exp]; push_cast; ring_nf
+  have hph : ToricLogarithmicShear.phase z a = Complex.exp (2 * Real.pi * Complex.I * z * (1 - a)) :=
+    rfl
+  funext i
+  fin_cases i
+  · simp only [ToricLogarithmicShear.imagePath, hph]
+    simp only [Fin.zero_eta, Fin.isValue, Matrix.cons_val_zero]
+    rw [← Complex.exp_add, ← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+  · simp only [ToricLogarithmicShear.imagePath, hra]
+    simp only [Fin.mk_one, Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero]
+    congr 1
+    push_cast
+    ring
+  · simp only [ToricLogarithmicShear.imagePath, hra', hph]
+    simp only [Fin.reduceFinMk, Matrix.cons_val, Fin.isValue]
+    rw [div_eq_mul_inv, ← Complex.exp_neg, ← Complex.exp_add]
+    congr 1
+    push_cast
+    ring
+
+/-- The fibre map `S_z = I - z e_δ ⊗ γ` on the entire punctured pure cap has no continuous
+extension to its central fibre, for every nonzero integer `z`. -/
+theorem whole_punctured_shear_nonextension (z : ℤ) (hz : z ≠ 0) :
+  ¬ ∃ F : ToricCap.Cap → ToricCap.Cap, Continuous F ∧
+    ∀ (x : Fin 4 → ℝ) (r : Collar),
+      F (ToricCap.capMk (ToricCap.collarTube x 0 r)) =
+        ToricCap.capMk (ToricCap.collarTube ![x 0,x 1,x 2,x 3-(z:ℝ)*x 0] 0 r) := by
+  classical
+  rintro ⟨F, hF, hFeq⟩
+  -- the chart of the base cone, read in the cap
+  have h0 : ToricCap.chart ToricCap.baseCone 0 ∈ ToricCap.tubeSet := by
+    show ‖ToricCap.height _‖ < 1
+    rw [ToricCap.height_chart]; simp
+  let q : (Fin 3 → ℂ) → ToricCap.Cap := fun ξ =>
+    if h : ToricCap.chart ToricCap.baseCone ξ ∈ ToricCap.tubeSet then ToricCap.capMk ⟨_, h⟩
+    else ToricCap.capMk ⟨_, h0⟩
+  have hqval : ∀ ξ (h : ToricCap.chart ToricCap.baseCone ξ ∈ ToricCap.tubeSet),
+      q ξ = ToricCap.capMk ⟨_, h⟩ := fun ξ h => dif_pos h
+  have hW : IsOpen {ξ : Fin 3 → ℂ | ToricCap.chart ToricCap.baseCone ξ ∈ ToricCap.tubeSet} :=
+    ToricCap.isOpen_tubeSet.preimage (ToricCap.continuous_chart _)
+  have hqcont : ContinuousOn q {ξ | ToricCap.chart ToricCap.baseCone ξ ∈ ToricCap.tubeSet} := by
+    rw [continuousOn_iff_continuous_restrict]
+    convert ToricCap.continuous_capMk.comp (Continuous.subtype_mk
+      ((ToricCap.continuous_chart ToricCap.baseCone).comp continuous_subtype_val)
+      (fun ξ : ({ξ | ToricCap.chart ToricCap.baseCone ξ ∈ ToricCap.tubeSet} :
+        Set (Fin 3 → ℂ)) => ξ.2)) using 1
+    funext ξ
+    exact hqval ξ.1 ξ.2
+  have hcentral : ∀ c : ℂ, ToricCap.chart ToricCap.baseCone ![c,0,0] ∈ ToricCap.tubeSet := by
+    intro c
+    show ‖ToricCap.height _‖ < 1
+    rw [ToricCap.height_chart]; simp
+  have hq : ∀ c : ℂ, c ≠ 0 → ContinuousAt q ![c,0,0] := fun c _ =>
+    hqcont.continuousAt (hW.mem_nhds (hcentral c))
+  have hsep : ∀ c d : ℂ, c ≠ 0 → d ≠ 0 → q ![c,0,0] = q ![d,0,0] → c = d := by
+    intro c d _ _ hcd
+    rw [hqval _ (hcentral c), hqval _ (hcentral d), ToricCap.capMk_eq_iff] at hcd
+    obtain ⟨g, hg⟩ := hcd
+    have hg' := congrArg Subtype.val hg
+    rw [ToricCap.tube_smul_val, ToricCap.deck_smul_chart, ToricCap.chart_eq_chart_iff] at hg'
+    obtain ⟨hdom, hval⟩ := hg'
+    set μ := g.toAdd
+    have h1 := hdom 1 (by simp)
+    have h2 := hdom 2 (by simp)
+    obtain ⟨i, hi⟩ := h1
+    obtain ⟨j, hj⟩ := h2
+    rw [ToricCap.ray_shift] at hi hj
+    have hμ : μ = 0 := by
+      have hi0 := congrFun hi 0
+      have hi1 := congrFun hi 1
+      have hj0 := congrFun hj 0
+      have hj1 := congrFun hj 1
+      fin_cases i <;> fin_cases j <;>
+        simp [ToricCap.ray, ToricCap.baseCone, ToricCap.latticeShift] at hi0 hi1 hj0 hj1 <;>
+        exact Prod.ext (by omega) (by omega)
+    rw [hμ, ToricCap.shift_zero] at hval
+    have := congrFun hval 0
+    rw [ToricCap.transition] at this
+    have hcv := ToricCap.charValue_dual (ToricCap.baseCone, ![c, 0, 0]) 0
+    simp only at hcv
+    rw [hcv] at this
+    simpa using this.symm
+  apply ToricLogarithmicShear.no_continuous_extension q hq hsep z hz
+  refine ⟨F, hF, fun a ha r hr => ?_⟩
+  let rc : Collar := ⟨r, hr⟩
+  have hx := hFeq ![1 - a, -a, 0, 0] rc
+  have hpath : ToricLogarithmicShear.path a r = ToricLogarithmicShear.imagePath 0 a r := by
+    funext i
+    fin_cases i <;> simp [ToricLogarithmicShear.path, ToricLogarithmicShear.imagePath,
+      ToricLogarithmicShear.phase]
+  have hpt : ∀ x : Fin 4 → ℝ, ∀ v : Fin 3 → ℂ,
+      (ToricCap.collarTube x 0 rc).1 = ToricCap.chart ToricCap.baseCone v →
+      q v = ToricCap.capMk (ToricCap.collarTube x 0 rc) := by
+    intro x v hv
+    have hc : ToricCap.chart ToricCap.baseCone v ∈ ToricCap.tubeSet :=
+      hv ▸ (ToricCap.collarTube x 0 rc).2
+    rw [hqval v hc]
+    congr 1
+    exact Subtype.ext hv.symm
+  have hl : q (ToricLogarithmicShear.path a r) =
+      ToricCap.capMk (ToricCap.collarTube ![1 - a, -a, 0, 0] 0 rc) := by
+    rw [hpath]
+    apply hpt
+    rw [collarTube_zero, ← path_eq a r hr.1 0]
+    congr 1
+    funext i
+    fin_cases i <;> simp [rc]
+  have hr' : q (ToricLogarithmicShear.imagePath z a r) =
+      ToricCap.capMk (ToricCap.collarTube ![(![1 - a, -a, 0, 0] : Fin 4 → ℝ) 0,
+        (![1 - a, -a, 0, 0] : Fin 4 → ℝ) 1, (![1 - a, -a, 0, 0] : Fin 4 → ℝ) 2,
+        (![1 - a, -a, 0, 0] : Fin 4 → ℝ) 3 - (z:ℝ) * (![1 - a, -a, 0, 0] : Fin 4 → ℝ) 0] 0 rc) := by
+    apply hpt
+    rw [collarTube_zero, ← path_eq a r hr.1 z]
+    congr 1
+    funext i
+    fin_cases i <;> simp [rc]
+  rw [hl, hr', hx]
 
 end Center.Native.Algebra.SmoothFillingGauge

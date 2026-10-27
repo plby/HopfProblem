@@ -2531,3 +2531,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.SmoothFillingGauge.framing_sign
 #print axioms Center.Native.Algebra.SmoothFillingGauge.framing_sign
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B02) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.affine_untwisting_zero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.affine_untwisting_zero
+#check @Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension
+#print axioms Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension

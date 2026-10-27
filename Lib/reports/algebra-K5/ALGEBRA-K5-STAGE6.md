@@ -63,6 +63,7 @@ Summary of the missing ones:
 | B40 | (commit `B40` subject in `git log`) | 1/1 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B17 | (commit `B17` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.Gluing.Annular` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
 | B45 | (commit `B45` subject in `git log`) | 3/3 | `lake.sh build Lib.Geometry.Manifold.Gluing.TranslationReduction` exit 0 | all 3 within `[propext, Classical.choice, Quot.sound]` |
+| B02 | (commit `B02` subject in `git log`) | 2/2 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -81,6 +82,7 @@ Summary of the missing ones:
 - B25: the freeness input is the recorded body of `residueHypotheses` (the native `openCenterHypotheses_of_baseDiscreteness`); the FREE N20/N22/N23 statements are not needed by this proof.
 - B27: the two residue statements are proved directly by integer divisibility (`ZMod.intCast_zmod_eq_zero_iff_dvd`, `omega`); the K4 N18 interface `ZMod.signed_crt`/`signed_bezout_normalizer` (not at head) is not used. No statement depends on it.
 - B48: the frame identity is proved by direct multiplication; the FREE N47 block lemma is not needed for the literal 2 × 4 frame.
+- B02: `Lib.Topology.Toric.LogarithmicShear` is imported (N01). The deck translation is excluded by enumerating the rays of the base cone rather than through `finite_translation_stabilizer`.
 
 ## Returns and supplier waits
 
