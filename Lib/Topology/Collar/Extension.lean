@@ -205,12 +205,12 @@ theorem open_end_extension {A : Type u} [TopologicalSpace A]
   · exact hψo 0 y (fun h => hy (Set.image_subset_range e _ h))
 
 /-- On an open end `A × (0, a)` with closed truncation, a continuous family `J_r` of
-homeomorphisms of a compact `A`, joined at the radius `b` to the identity by an isotopy, extends
+homeomorphisms of `A`, joined at the radius `b` to the identity by an isotopy, extends
 to a homeomorphism agreeing with `J_r` for `r ≤ b` and equal to the identity off the truncation;
 it preserves the end parameter and any map `p` preserved by the family and the isotopy. -/
-theorem end_family_extension {A : Type u} [TopologicalSpace A] [CompactSpace A]
-    {S : Type v} [TopologicalSpace S] (p : A → S)
-    {O : Type w} [TopologicalSpace O] [T2Space O]
+theorem end_family_extension {A : Type u} [TopologicalSpace A]
+    {S : Type v} (p : A → S)
+    {O : Type w} [TopologicalSpace O]
     (a b d : ℝ) (hb : 0 < b) (hbd : b < d) (hda : d < a)
     (e : A × Ioo (0 : ℝ) a → O) (he : IsOpenEmbedding e)
     (hc : IsClosed (e '' {z | (z.2 : ℝ) ≤ d}))
