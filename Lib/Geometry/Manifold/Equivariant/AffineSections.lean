@@ -10,7 +10,7 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 # Smooth equivariant affine sections
 
 For a smooth proper action of a discrete group on a finite-dimensional Hausdorff second-countable
-manifold whose orbit space is Hausdorff and paracompact, invariant smooth partitions of unity
+manifold whose orbit space is paracompact, invariant smooth partitions of unity
 subordinate to the saturations of an open family exist: bump functions on relatively compact
 precise slices are averaged over the finite stabilizers, extended to the saturations by
 translates (a locally finite family by properness) and normalized.  With them the locally
@@ -66,8 +66,8 @@ section Smooth
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 variable {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
 variable [IsManifold I ∞ U] [T2Space U] [SecondCountableTopology U]
-variable [TopologicalSpace G] [DiscreteTopology G] [ContinuousSMul G U] [ProperSMul G U]
-variable [T2Space (MulAction.orbitRel.Quotient G U)] [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
+variable [TopologicalSpace G] [DiscreteTopology G] [ProperSMul G U]
+variable [ParacompactSpace (MulAction.orbitRel.Quotient G U)]
 
 /-- On a precise slice with finite stabilizer, a smooth bump which is one near a compact set
 `C` and supported in a compact `L` inside the slice, averaged over the stabilizer and extended
@@ -346,7 +346,7 @@ theorem invariant_partition (hG : ∀ g : G, ContMDiff I I ∞ (fun x : U => g �
   · change B i (g • z) / Tt (g • z) = B i z / Tt z
     rw [hBi, hTi]
 
-/-- A smooth proper action of a discrete group with Hausdorff paracompact orbit space carries a
+/-- A smooth proper action of a discrete group with paracompact orbit space carries a
 smooth equivariant affine section `h (g x) = R_g h(x) + λ_g`. -/
 theorem smooth_section (hG : ∀ g : G, ContMDiff I I ∞ (fun x : U => g • x))
     (R : G →* (E ≃L[ℝ] E)) (coc : G → E) (hcoc : ∀ g h, coc (g * h) = coc g + R g (coc h)) :

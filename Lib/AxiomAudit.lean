@@ -15086,3 +15086,12 @@ is an evidence command rather than library content.
 
 #check @EquivariantAffine.preciseSlices_of_proper
 #print axioms EquivariantAffine.preciseSlices_of_proper
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Geometry.Manifold.Equivariant.AffineSections` (B35) -/
+
+#check @EquivariantAffine.isOpen_saturation
+#print axioms EquivariantAffine.isOpen_saturation
+#check @EquivariantAffine.locallyFinite_translates
+#print axioms EquivariantAffine.locallyFinite_translates
+#check @EquivariantAffine.invariant_bump
+#print axioms EquivariantAffine.invariant_bump
