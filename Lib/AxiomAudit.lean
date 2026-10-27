@@ -14483,3 +14483,24 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.LineIso.nonzero
 #check @ComplexGeometry.LineIso.overlap
 #print axioms ComplexGeometry.LineIso.overlap
+
+/-! ## Differential ratios on complex curves -/
+
+#check @ComplexGeometry.DifferentialRatio
+#print axioms ComplexGeometry.DifferentialRatio
+#check @ComplexGeometry.differentialRatio_exists_unique
+#print axioms ComplexGeometry.differentialRatio_exists_unique
+#check @ComplexGeometry.differentialRatio
+#print axioms ComplexGeometry.differentialRatio
+#check @ComplexGeometry.differentialRatio_spec
+#print axioms ComplexGeometry.differentialRatio_spec
+#check @ComplexGeometry.sphereMap_meromorphic_coordinate
+#print axioms ComplexGeometry.sphereMap_meromorphic_coordinate
+#check @ComplexGeometry.differentialRatio_order
+#print axioms ComplexGeometry.differentialRatio_order
+#check @ComplexGeometry.differentialRatio_mobius
+#print axioms ComplexGeometry.differentialRatio_mobius
+#check @ComplexGeometry.squareRoot_character_from_order
+#print axioms ComplexGeometry.squareRoot_character_from_order
+#check @ComplexGeometry.logarithmic_differential_ratio
+#print axioms ComplexGeometry.logarithmic_differential_ratio

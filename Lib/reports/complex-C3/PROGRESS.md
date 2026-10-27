@@ -74,29 +74,33 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
 
 - C3-N11: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`. All 48 retained outputs; focused build 8733 jobs; importing consumer exit 0; 21 headers, 16 literal types and six representation equations checked; all axiom sets permitted.
 
-- C3-N18: this boundary commit, `Construct the native coefficient line and first affine torsor`.
+- C3-N18: `98bf0379`, `Construct the native coefficient line and first affine torsor`.
   All 15 exact outputs; focused build 9070 jobs; 15 full written importing types pass;
   15 public axiom sets permitted; union closure 72686 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
   Registered roots/audit: 9598 jobs. No new hypothesis or return.
+
+- C3-N19: this boundary commit, `Differential ratios on complex curves`.
+  Nine exact outputs; focused build 8738 jobs; importing consumer exit 0;
+  all nine public axiom sets permitted; Lib/Lib.AxiomAudit build 9619 jobs.
+  Six additional supplier certificates pass. No return or new hypothesis.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-31 of 51 boundaries are complete. N18 has its complete frozen implementation, both section
-equivalences, all three frame equations, root registration, public axiom probes and a passing
-separate importing consumer. The original 31 and intermediate 80 declarations remain verbatim
-in `Center/Native/Complex/CoefficientTorsor.lean`; `N18-PREFIX.md` points there.
+32 of 51 boundaries are complete. N18 and N19 have their complete frozen implementations,
+root registrations, public axiom probes and passing separate importing consumers.
+N18's original checked prefixes remain verbatim in production. N19's normal-form
+construction, order rule, Mobius law and leading-term square-root argument all pass.
 
-Next boundary: N19 (derivative-ratio rule). Its record and P025 have been read; no N19 source
-has been added. Existing meromorphic-normal-form and derivative/order suppliers are being
-inspected. No current return. The stale initial Cousin cache was rebuilt without source changes.
-All 32 supplemental N18 supplier certificates pass.
+Next boundary: N20, meromorphic sections and divisor sheaves (P025a). Its record and
+textbook proof have been read; production implementation has not started. No current
+return. The stale initial Cousin cache was rebuilt without source changes.
 
 ## Next
 
 Continue in frozen order:
-N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
+N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
@@ -104,7 +108,17 @@ N38, N40, N41, N44, N45, N46, N47, N48.
 No current return. The previous N11 return is superseded by the restricted
 2026-10-26 frozen amendment. No new registered hypothesis.
 
-## Current verification — fifth seat
+## Current verification — sixth seat
+
+- After N18: standard 9965 jobs, chain 9673 jobs, audits 9917 jobs; all 10134 axiom sets permitted.
+- After N19: focused 8738 jobs, separate importing consumer exit 0, Lib/Lib.AxiomAudit 9619 jobs.
+- Census: `ratchet PASS: 38 <= baseline 1648`; isolation 0 / 0 / 0.
+- `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
+- `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
+- N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
+- Final PeriodPlane target and closure remain due; 19 boundaries remain, beginning with N20.
+
+## Historical verification — fifth seat
 
 - Root registration correction: `ac6bda5f`; `Lib.Topology.GermSpace` is in the import block. Focused `Lib` build: 9617 jobs.
 - Standard (`Lib Shared Center Center.Proof.AxiomAudit W4W1`): `Build completed successfully (9964 jobs).`

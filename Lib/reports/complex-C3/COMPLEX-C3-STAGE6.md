@@ -7239,7 +7239,7 @@ end
 
 ### N18 — native coefficient line and first affine torsor
 
-**Complete in this boundary commit.** All 15 frozen outputs are implemented in
+**Complete in `98bf0379`.** All 15 frozen outputs are implemented in
 `Center/Native/Complex/CoefficientTorsor.lean`. The module has the three recorded ordinary
 imports and the exact namespace, opens and noncomputable context. Its public API is precisely
 the recorded 15 names. All other source declarations are private (142 declarations, including
@@ -7287,3 +7287,94 @@ Production source SHA-256:
 No return or added hypothesis. **31 of 51 boundaries are complete.** Continue with N19,
 then N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41,
 N44, N45, N46, N47, N48. The final PeriodPlane target and its closure remain due.
+
+
+### N19 — differential ratios on complex curves
+
+**Complete in this boundary commit.** All nine frozen outputs are implemented in
+`Lib/Geometry/Complex/Surface/DifferentialRatio.lean`, with the two recorded imports,
+legacy visibility, opens, namespace and noncomputable context. The nine public headers
+and the two prescribed definition bodies match textually (whitespace ignored). The two
+inline atlas instance proof holes in `differentialRatio_order` are filled by
+`infer_instance`; all frozen parameters and section instances are retained.
+
+The proof translates P025: the source-coordinate derivative factors cancel; normal-form
+meromorphic representatives give the coordinate-independent ratio and its uniqueness.
+Orders subtract, the quotient rule gives Mobius covariance, and the leading holomorphic
+units at a fixed point determine the square-root character. The local logarithmic
+numerator has order -1, giving the recorded puncture formula. Normalization is essential
+at removable singularities and poles. There are no added hypotheses or supplier edits.
+
+`Lib.lean` imports the module within its import block. `Lib/AxiomAudit.lean` probes all
+nine public names. Three linter warnings retain unused hypotheses/instances required by
+the frozen signatures; they do not indicate proof admissions.
+
+```text
+9 public signatures, 2 definition bodies: textual comparison PASS
+lake.sh build Lib.Geometry.Complex.Surface.DifferentialRatio
+Build completed successfully (8738 jobs).
+Separate importing consumer: 9 full written frozen types, exit 0
+Public axiom probe: 9 sets, all within [propext, Classical.choice, Quot.sound]
+6 supplemental full written supplier certificates: exit 0
+lake.sh build Lib Lib.AxiomAudit
+Build completed successfully (9619 jobs).
+6378 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins and FREE project-constant references: 0
+git diff --check: PASS
+```
+
+Production source SHA-256: `aac6acbceed40a56cc94cae1f57e8cf59497d43dbf1d94194bfb3e4b5f236123`.
+**32 of 51 boundaries are complete.** Next: N20, then the remaining frozen order.
+
+### Actual supplier signatures — sixth-seat differential ratios
+
+The following six current-HEAD declarations were printed by `#check @...` and certified
+by full written importing types (exit 0). These are landed inputs under ruling (f);
+no supplier was changed. The earlier 32 certificates also cover the sphere-chart inputs.
+
+```lean
+import Lib.Geometry.Complex.Surface.MeromorphicRoot
+import Lib.Analysis.Complex.Cousin
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+namespace ComplexGeometry
+universe uX
+example : ∀ {X : Type uX} [TopologicalSpace X] [T2Space X]
+    [SecondCountableTopology X] [ConnectedSpace X] (a : Atlas ℂ X) (f : X → ℂ)
+    (x : X) (c : CenteredCurveChart a x), MeromorphicNFAt (f ∘ c.chart.symm) 0 ↔
+      letI := a.charts
+      MeromorphicNFAt (curveLocalFunction a f x) (chartAt ℂ x x) :=
+  @curveMeromorphicNFAt_centered_iff
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    (x : X) (d : CenteredCurveChart a x), d.chart.symm 0=x := @liftGerm_chart_symm_zero
+example : ∀ {F : ℂ → ℂ} {z : ℂ}, ContDiffAt ℂ 1 F z → AnalyticAt ℂ F z :=
+  @liftGerm_contDiffAt_analytic
+example : ∀ {F : ℂ → ℂ} {z : ℂ}, AnalyticAt ℂ F z →
+    ∀ {V : Set ℂ}, V ∈ 𝓝 z → Set.InjOn F V → deriv F z ≠ 0 := @liftGerm_injective_deriv
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    [PreconnectedSpace X] (f g : X → ℂ), CurveMeromorphic a f →
+    CurveMeromorphic a g → ∀ x, f =ᶠ[𝓝 x] g → f=g := @curveMeromorphic_eq_of_eventuallyEq
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    (f : X → ℂ), CurveMeromorphic a f → ∀ (x : X) (c : CenteredCurveChart a x),
+      curveMeromorphicOrder a f x=meromorphicOrderAt (f ∘ c.chart.symm) 0 :=
+  @curveMeromorphicOrder_chart
+end ComplexGeometry
+end
+```
+
+### Comprehensive checks after N18
+
+```text
+Standard: Build completed successfully (9965 jobs).
+Chain: Build completed successfully (9673 jobs).
+Audits: Build completed successfully (9917 jobs).
+All 10134 reported axiom sets permitted.
+Census: ratchet PASS: 38 <= baseline 1648
+scalarLift: 72282 constants; Shared.Proof.LCP 0; Hopf 0
+sphere_torsor_exists: 53577 constants; Shared.Proof.LCP 0; Hopf 0
+```
+
+These complete gate runs precede N19; N19's own focused, importing and library-root/audit
+checks are recorded above. The final PeriodPlane target and its closure remain due.
