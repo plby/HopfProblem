@@ -149,6 +149,7 @@ import Center.Native.Algebra.NoetherComplement.Gauge
 import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 import Center.Native.Algebra.NoetherComplement.GaugeImage
 import Center.Native.Algebra.NoetherComplement.Residues
+import Center.Native.Algebra.NoetherComplement.Collar
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2649,3 +2650,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.residueShear_preserves
 #check @Center.Native.Algebra.NoetherComplement.residue_orbit
 #print axioms Center.Native.Algebra.NoetherComplement.residue_orbit
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Collar` (Noether complement B49) -/
+
+#check @Center.Native.Algebra.NoetherComplement.collar_formula
+#print axioms Center.Native.Algebra.NoetherComplement.collar_formula
+#check @Center.Native.Algebra.NoetherComplement.collar_deck_label
+#print axioms Center.Native.Algebra.NoetherComplement.collar_deck_label
+#check @Center.Native.Algebra.NoetherComplement.retained_fan_rays
+#print axioms Center.Native.Algebra.NoetherComplement.retained_fan_rays
