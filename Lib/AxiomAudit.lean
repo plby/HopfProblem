@@ -15014,3 +15014,8 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.translateMap
 #check @MappingTorus.LatticeModel.Data.exists_smooth_local_lift
 #print axioms MappingTorus.LatticeModel.Data.exists_smooth_local_lift
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B08) -/
+
+#check @MappingTorus.LatticeModel.Data.exists_lift
+#print axioms MappingTorus.LatticeModel.Data.exists_lift
