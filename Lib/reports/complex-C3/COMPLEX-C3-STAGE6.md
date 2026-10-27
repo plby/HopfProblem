@@ -7291,7 +7291,7 @@ N44, N45, N46, N47, N48. The final PeriodPlane target and its closure remain due
 
 ### N19 — differential ratios on complex curves
 
-**Complete in this boundary commit.** All nine frozen outputs are implemented in
+**Complete in `3a7f866a`.** All nine frozen outputs are implemented in
 `Lib/Geometry/Complex/Surface/DifferentialRatio.lean`, with the two recorded imports,
 legacy visibility, opens, namespace and noncomputable context. The nine public headers
 and the two prescribed definition bodies match textually (whitespace ignored). The two
@@ -7378,3 +7378,73 @@ sphere_torsor_exists: 53577 constants; Shared.Proof.LCP 0; Hopf 0
 
 These complete gate runs precede N19; N19's own focused, importing and library-root/audit
 checks are recorded above. The final PeriodPlane target and its closure remain due.
+
+
+### N20 — meromorphic sections and divisor sheaves
+
+**Complete in this boundary commit.** All 31 frozen outputs are implemented in
+`Lib/Geometry/Complex/Surface/LineDivisor.lean` and registered in `Lib.lean` and
+`Lib/AxiomAudit.lean`. The sole recorded import is Cousin. All 16 source declaration
+headers, all three structure bodies and the two fixed bodies match textually
+(whitespace ignored), including `letI` in `CurveMeromorphicOn` and the explicit
+Hausdorff, second-countable and connected binders in the four amended definitions.
+
+This is the formal image of P025a. Holomorphic frame changes have order zero;
+connectedness propagates the section's nonvanishing germ, so every order is finite.
+The local isolated-zero/pole property gives local finiteness of its divisor.
+Normal-form representatives of the products and quotients provide the two section
+maps. Their prescribed punctured germs cancel the section where it is nonzero,
+and uniqueness of normal-form extension proves that the maps are inverse.
+Zero extensions give the recorded restrictions; the same germ identities prove
+naturality. No supplier was changed and no hypothesis was added.
+
+The four overlapping-instance linter warnings reflect the prescribed section
+context plus explicit amended binders. The separately written importing types
+confirm that each elaborated definition has exactly one instance of each required
+class, in the recorded parameter order. No private-helper warning remains.
+
+```text
+16 public headers: textual comparison PASS
+3 structure bodies, 2 fixed bodies: textual comparison PASS
+lake.sh build Lib.Geometry.Complex.Surface.LineDivisor
+Build completed successfully (8734 jobs).
+Separate importing consumer: 31 full written types and 2 representation equations, exit 0
+31 public axiom sets permitted
+2 additional supplier certificates: exit 0
+lake.sh build Lib Lib.AxiomAudit
+Build completed successfully (9620 jobs).
+6409 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins and FREE project-constant references: 0
+git diff --check: PASS
+```
+
+Production source SHA-256: `c5adbc3a6b7692d6b6c2470fad512764f4ff83ff5f08ef7d1ea4f5f5a3b55674`.
+No return. **33 of 51 boundaries are complete.** Next: N21, the native coefficient
+line, followed by N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41,
+N44, N45, N46, N47 and N48. Final PeriodPlane closure remains due.
+
+### Actual supplier signatures — sixth-seat divisor sheaves
+
+The local-germ equivalence was checked at HEAD with the following full written type.
+The second-countability constructor was also printed and its required specialization
+checked. These supplement the previously certified line-transition API; all pass.
+
+```lean
+import Lib.Analysis.Complex.Cousin
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe uX
+#check @ComplexGeometry.curveLocalFunction_eventuallyEq_iff
+#check @ChartedSpace.secondCountable_of_sigmaCompact
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : ComplexGeometry.Atlas ℂ X)
+    (f g : X → ℂ) (x : X),
+    (letI := a.charts;
+      ComplexGeometry.curveLocalFunction a f x =ᶠ[𝓝 (chartAt ℂ x x)]
+        ComplexGeometry.curveLocalFunction a g x) ↔ f =ᶠ[𝓝 x] g :=
+  @ComplexGeometry.curveLocalFunction_eventuallyEq_iff
+example : SecondCountableTopology RiemannSphere :=
+  ChartedSpace.secondCountable_of_sigmaCompact ℂ RiemannSphere
+end
+```

@@ -79,28 +79,33 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   15 public axiom sets permitted; union closure 72686 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
   Registered roots/audit: 9598 jobs. No new hypothesis or return.
 
-- C3-N19: this boundary commit, `Differential ratios on complex curves`.
+- C3-N19: `3a7f866a`, `Differential ratios on complex curves`.
   Nine exact outputs; focused build 8738 jobs; importing consumer exit 0;
   all nine public axiom sets permitted; Lib/Lib.AxiomAudit build 9619 jobs.
   Six additional supplier certificates pass. No return or new hypothesis.
+
+- C3-N20: this boundary commit, `Meromorphic sections and divisor sheaves`.
+  All 31 exact outputs; focused build 8734 jobs; 31 full written importing types and
+  two representation equations pass; all public axiom sets permitted.
+  Lib/Lib.AxiomAudit build 9620 jobs. No return or new hypothesis.
 
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-32 of 51 boundaries are complete. N18 and N19 have their complete frozen implementations,
-root registrations, public axiom probes and passing separate importing consumers.
-N18's original checked prefixes remain verbatim in production. N19's normal-form
-construction, order rule, Mobius law and leading-term square-root argument all pass.
+33 of 51 boundaries are complete. N18, N19 and N20 have their complete frozen
+implementations, root registrations, public axiom probes and passing importing consumers.
+N18's checked prefixes remain verbatim in production. N20's frame-independent divisor,
+local finiteness, section equivalence and restriction naturality are complete.
 
-Next boundary: N20, meromorphic sections and divisor sheaves (P025a). Its record and
-textbook proof have been read; production implementation has not started. No current
-return. The stale initial Cousin cache was rebuilt without source changes.
+Next boundary: N21, the native coefficient line (P026). Its record, textbook and the
+current scalar-lift/triangle inputs have been read. Implementation has not started.
+No current return. No new registered hypothesis or supplier change.
 
 ## Next
 
 Continue in frozen order:
-N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
+N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
@@ -112,11 +117,12 @@ No current return. The previous N11 return is superseded by the restricted
 
 - After N18: standard 9965 jobs, chain 9673 jobs, audits 9917 jobs; all 10134 axiom sets permitted.
 - After N19: focused 8738 jobs, separate importing consumer exit 0, Lib/Lib.AxiomAudit 9619 jobs.
+- After N20: focused 8734 jobs, importing consumer exit 0, Lib/Lib.AxiomAudit 9620 jobs.
 - Census: `ratchet PASS: 38 <= baseline 1648`; isolation 0 / 0 / 0.
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- Final PeriodPlane target and closure remain due; 19 boundaries remain, beginning with N20.
+- Final PeriodPlane target and closure remain due; 18 boundaries remain, beginning with N21.
 
 ## Historical verification — fifth seat
 

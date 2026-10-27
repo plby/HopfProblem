@@ -898,6 +898,7 @@ import Lib.Geometry.Complex.Cusp.RealGauge
 import Lib.Analysis.Complex.StripCompactification
 import Lib.Topology.GermSpace
 import Lib.Geometry.Complex.Surface.DifferentialRatio
+import Lib.Geometry.Complex.Surface.LineDivisor
 
 /-!
 # Reusable V10 Section 6 library

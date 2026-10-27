@@ -14504,3 +14504,68 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.squareRoot_character_from_order
 #check @ComplexGeometry.logarithmic_differential_ratio
 #print axioms ComplexGeometry.logarithmic_differential_ratio
+
+/-! ## Meromorphic sections and divisor sheaves -/
+
+#check @ComplexGeometry.riemannSphereSecondCountable
+#print axioms ComplexGeometry.riemannSphereSecondCountable
+#check @ComplexGeometry.CurveMeromorphicOn
+#print axioms ComplexGeometry.CurveMeromorphicOn
+#check @ComplexGeometry.MeromorphicLineSection
+#print axioms ComplexGeometry.MeromorphicLineSection
+#check @ComplexGeometry.lineSectionDivisor
+#print axioms ComplexGeometry.lineSectionDivisor
+#check @ComplexGeometry.lineSectionDivisor_frame
+#print axioms ComplexGeometry.lineSectionDivisor_frame
+#check @ComplexGeometry.lineSectionDivisor_locallyFinite
+#print axioms ComplexGeometry.lineSectionDivisor_locallyFinite
+#check @ComplexGeometry.DivisorSection
+#print axioms ComplexGeometry.DivisorSection
+#check @ComplexGeometry.LineSectionOn
+#print axioms ComplexGeometry.LineSectionOn
+#check @ComplexGeometry.divisorMultiplication
+#print axioms ComplexGeometry.divisorMultiplication
+#check @ComplexGeometry.divisorMultiplication_germ
+#print axioms ComplexGeometry.divisorMultiplication_germ
+#check @ComplexGeometry.divisorDivision_germ
+#print axioms ComplexGeometry.divisorDivision_germ
+#check @ComplexGeometry.divisorSectionRestrict
+#print axioms ComplexGeometry.divisorSectionRestrict
+#check @ComplexGeometry.lineSectionRestrict
+#print axioms ComplexGeometry.lineSectionRestrict
+#check @ComplexGeometry.divisorMultiplication_natural
+#print axioms ComplexGeometry.divisorMultiplication_natural
+#check @ComplexGeometry.divisorSectionRestrict_value
+#print axioms ComplexGeometry.divisorSectionRestrict_value
+#check @ComplexGeometry.lineSectionRestrict_coefficient
+#print axioms ComplexGeometry.lineSectionRestrict_coefficient
+#check @ComplexGeometry.MeromorphicLineSection.mk
+#print axioms ComplexGeometry.MeromorphicLineSection.mk
+#check @ComplexGeometry.MeromorphicLineSection.coefficient
+#print axioms ComplexGeometry.MeromorphicLineSection.coefficient
+#check @ComplexGeometry.MeromorphicLineSection.meromorphic
+#print axioms ComplexGeometry.MeromorphicLineSection.meromorphic
+#check @ComplexGeometry.MeromorphicLineSection.overlap
+#print axioms ComplexGeometry.MeromorphicLineSection.overlap
+#check @ComplexGeometry.MeromorphicLineSection.nonzero
+#print axioms ComplexGeometry.MeromorphicLineSection.nonzero
+#check @ComplexGeometry.DivisorSection.mk
+#print axioms ComplexGeometry.DivisorSection.mk
+#check @ComplexGeometry.DivisorSection.value
+#print axioms ComplexGeometry.DivisorSection.value
+#check @ComplexGeometry.DivisorSection.meromorphic
+#print axioms ComplexGeometry.DivisorSection.meromorphic
+#check @ComplexGeometry.DivisorSection.outside
+#print axioms ComplexGeometry.DivisorSection.outside
+#check @ComplexGeometry.DivisorSection.order
+#print axioms ComplexGeometry.DivisorSection.order
+#check @ComplexGeometry.LineSectionOn.mk
+#print axioms ComplexGeometry.LineSectionOn.mk
+#check @ComplexGeometry.LineSectionOn.coefficient
+#print axioms ComplexGeometry.LineSectionOn.coefficient
+#check @ComplexGeometry.LineSectionOn.holomorphic
+#print axioms ComplexGeometry.LineSectionOn.holomorphic
+#check @ComplexGeometry.LineSectionOn.outside
+#print axioms ComplexGeometry.LineSectionOn.outside
+#check @ComplexGeometry.LineSectionOn.overlap
+#print axioms ComplexGeometry.LineSectionOn.overlap
