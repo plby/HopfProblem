@@ -15183,3 +15183,8 @@ is an evidence command rather than library content.
 #print axioms InvariantTransvection.preserves_form
 #check @InvariantTransvection.shear
 #print axioms InvariantTransvection.shear
+
+/-! ## Smooth filling gauge: `Lib.RepresentationTheory.CyclicFreeProductCocycle` (B35) -/
+
+#check @CyclicFreeProductCocycle.exists_prescribed_cocycle
+#print axioms CyclicFreeProductCocycle.exists_prescribed_cocycle

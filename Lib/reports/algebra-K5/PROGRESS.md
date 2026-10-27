@@ -20,6 +20,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B21 `Lib.GroupTheory.FreeProduct.Torsion` — committed (subject in `git log`).
 - B22 `Lib.Topology.Covering.FreeProductDiagonal` — committed (subject in `git log`).
 - B26 `Lib.LinearAlgebra.InvariantTransvection` — committed (subject in `git log`).
+- B35 `Lib.RepresentationTheory.CyclicFreeProductCocycle` — committed (subject in `git log`).
 
 ## In progress
 
