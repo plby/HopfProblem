@@ -60,7 +60,8 @@ representation bodies.
 | B31 | 8c0db555 | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.Character → Build completed successfully (8836 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B32 | d5eb008d | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.Coordinates → Build completed successfully (8838 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B33 | — | 0 | `supplier-only (K1 N43), certified` | — |
-| B34 | this commit | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.Nonsplitting → Build completed successfully (8840 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
+| B34 | db215ac1 | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.Nonsplitting → Build completed successfully (8840 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
+| B35 | this commit | 1 | `lake.sh build Center.Native.Algebra.NoetherComplement.Forms → Build completed successfully (8841 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

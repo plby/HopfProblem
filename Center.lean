@@ -140,6 +140,7 @@ import Center.Native.Algebra.NoetherComplement.InnerEnd
 import Center.Native.Algebra.NoetherComplement.Character
 import Center.Native.Algebra.NoetherComplement.Coordinates
 import Center.Native.Algebra.NoetherComplement.Nonsplitting
+import Center.Native.Algebra.NoetherComplement.Forms
 
 /-!
 # `Center`: material specific to the center construction
