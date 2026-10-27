@@ -15126,3 +15126,8 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.invariant_lift_charge
 #check @MarkedLatticeExtension.infinite_cocycle_order
 #print axioms MarkedLatticeExtension.infinite_cocycle_order
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion` (Noether complement B20) -/
+
+#check @MarkedLatticeExtension.character_torsion_free
+#print axioms MarkedLatticeExtension.character_torsion_free
