@@ -152,6 +152,7 @@ import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 import Center.Native.Algebra.NoetherComplement.GaugeImage
 import Center.Native.Algebra.NoetherComplement.Residues
 import Center.Native.Algebra.NoetherComplement.Collar
+import Center.Native.Algebra.NoetherComplement.PuncturedCap
 
 /-!
 # `Center`: material specific to the center construction

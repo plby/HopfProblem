@@ -75,7 +75,8 @@ representation bodies.
 | B46 | 4b6f0d65 | 7 | `lake.sh build Center.Native.Algebra.NoetherComplement.GaugeGenerator → Build completed successfully (8841 jobs).` | 7 × [propext, Classical.choice, Quot.sound] |
 | B47 | 813c6f21 | 9 | `lake.sh build Center.Native.Algebra.NoetherComplement.GaugeImage → Build completed successfully (9042 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 | B48 | e41795b5 | 5 | `lake.sh build Center.Native.Algebra.NoetherComplement.Residues → Build completed successfully (8853 jobs).` | 5 × [propext, Classical.choice, Quot.sound] |
-| B49 | this commit | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Collar → Build completed successfully (8854 jobs).` | 2 × [propext, Classical.choice, Quot.sound]; 1 × [propext] |
+| B49 | 62e52cde | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Collar → Build completed successfully (8854 jobs).` | 2 × [propext, Classical.choice, Quot.sound]; 1 × [propext] |
+| B50 | this commit | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.PuncturedCap → Build completed successfully (8857 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

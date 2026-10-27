@@ -150,6 +150,7 @@ import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 import Center.Native.Algebra.NoetherComplement.GaugeImage
 import Center.Native.Algebra.NoetherComplement.Residues
 import Center.Native.Algebra.NoetherComplement.Collar
+import Center.Native.Algebra.NoetherComplement.PuncturedCap
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2659,3 +2660,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.collar_deck_label
 #check @Center.Native.Algebra.NoetherComplement.retained_fan_rays
 #print axioms Center.Native.Algebra.NoetherComplement.retained_fan_rays
+
+/-! ## `Center.Native.Algebra.NoetherComplement.PuncturedCap` (Noether complement B50) -/
+
+#check @Center.Native.Algebra.NoetherComplement.nativeRadialCap
+#print axioms Center.Native.Algebra.NoetherComplement.nativeRadialCap
+#check @Center.Native.Algebra.NoetherComplement.nativeRadialCap_values
+#print axioms Center.Native.Algebra.NoetherComplement.nativeRadialCap_values
+#check @Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph_apply
+#print axioms Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph_apply
