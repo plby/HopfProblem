@@ -15221,3 +15221,8 @@ is an evidence command rather than library content.
 
 #check @CoveringQuotient.smooth_descended_homeomorph
 #print axioms CoveringQuotient.smooth_descended_homeomorph
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.AffineUntwisting` (B32) -/
+
+#check @MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
+#print axioms MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
