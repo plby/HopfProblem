@@ -7851,7 +7851,7 @@ example : ∀ {K : Type u} [TopologicalSpace K] [CompactSpace K]
 
 ### N27 — the native period plane
 
-**Complete in this boundary commit.** All nine exact frozen outputs are implemented
+**Complete in `158e7b39`.** All nine exact frozen outputs are implemented
 in `Center/Native/Complex/PeriodPlane.lean`, with its sole recorded import.
 The native matrix is holomorphic; its real restriction is the existing graph
 period map after splitting the four coordinates into two blocks. N26 gives its
@@ -8162,4 +8162,213 @@ example : ∀ {n : ℕ} (D : LatticeData n), D.linRep a₁=D.A₁unit := @Lattic
 example : ∀ {n : ℕ} (D : LatticeData n), D.linRep a₂=D.A₂unit := @LatticeData.linRep_a₂
 example : paperData.A₁=A₁ := @paperData_A₁
 example : paperData.A₂=A₂ := @paperData_A₂
+```
+
+
+### Verification through N27
+
+At `158e7b39`, the standard build completed successfully (9972 jobs), the chain
+completed successfully (9675 jobs), and the audits completed successfully
+(9919 jobs). All 10240 reported axiom sets are permitted. Census rerun:
+`ratchet PASS: 38 <= baseline 1648`. These checks precede N28.
+
+```text
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+```
+
+The required PeriodPlane target and its native-only closure are complete.
+N28 is in progress in scratch, with no current return.
+
+
+### N28 — the actual open center and its fibres
+
+**Complete in this boundary commit.** All twelve frozen outputs are implemented
+in `Center/Native/Complex/PeriodOpenCenter.lean`, with both recorded imports.
+The landed C2 period atlas supplies smooth compatibility, holomorphic projection
+and holomorphic deck action. Invariant descent makes the normalized coarse
+homeomorphism holomorphic, and the curve inverse theorem makes it biholomorphic.
+The native affine quotient homeomorphism restricts to the literal fibres, giving
+the required residual-lattice fibre homeomorphism and its exact representative
+equation. The existing fibre theorem supplies the compact complex quotient;
+transporting its atlas across this identification gives the holomorphic inclusion
+into the actual open center. The residual stabilizer action is free by the exact
+extension theorem. All local helpers are private. No warning, hypothesis,
+supplier change or return.
+
+```text
+12 complete public headers and 3 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.PeriodOpenCenter
+Build completed successfully (9082 jobs).
+Separate importing consumer: 12 full written types and 3 representation equations, exit 0
+11 quoted supplier declarations checked; 8 additional full written types checked
+12 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9608 jobs).
+1025 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `00c6f33a667565dc2fa0bd4f0306f11a9ab055aa5be44d3ace88b685b87c72d2`.
+**39 of 51 boundaries are complete.** Next: N29, followed by N30, N33, N35,
+N38, N40, N41, N44, N45, N46, N47 and N48. The PeriodPlane target and its
+native-only closure are complete; final comprehensive checks remain due.
+
+#### Actual supplier signatures used by N28
+
+All eleven quoted supplier declarations checked before implementation:
+
+```text
+Center.Native.Complex.PeriodInput.periods : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.HolomorphicPeriodFamily.{0, 0, 0, 0, 0} (Fin 2 → ℂ) Center.Native.Complex.baseAtlas
+    Center.Native.Complex.realForm
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ UpperHalfPlane
+Center.Native.Complex.coarseBaseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ Center.Native.BaseOrbifold
+Center.Native.Complex.periodOpenAtlas : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.Atlas.{0, 0} (EuclideanSpace.{0, 0} ℂ (Fin 3)) Center.Native.OpenCenter
+Center.Native.Complex.realForm : ComplexGeometry.RealForm.{0, 0} (Center.Native.E 4) (Fin 4 → ℂ)
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Bihol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → Homeomorph.{u_1, u_2} X Y → Prop
+@ComplexGeometry.Hol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.Smooth.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℝ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℝ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  [FiniteDimensional.{0, u_2} ℂ E] →
+                                    [FiniteDimensional.{0, u_3} ℝ V] →
+                                      [FiniteDimensional.{0, u_4} ℂ W] →
+                                        [FiniteDimensional.{0, u_5} ℂ F] →
+                                          ComplexGeometry.Atlas.{max u_3 u_1, max u_5 u_2} (Prod.{u_2, u_5} E F)
+                                            (Prod.{u_1, u_3} B V)
+```
+
+The additional landed inputs have the following full written certificate, checked
+from the production module. Existing certificates remain in force.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u_1 u_2 u_3 u_4 u_5 u_6 u_7
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Smooth (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P))
+      Center.Native.instChartedSpaceOpenCenter id ∧
+    ComplexGeometry.Smooth Center.Native.instChartedSpaceOpenCenter
+      (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P)) id := @Center.Native.Complex.open_real_compatible
+
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P))
+    (ComplexGeometry.Atlas.charts Center.Native.Complex.coarseBaseAtlas) Center.Native.baseProjection := @Center.Native.Complex.open_projection_holomorphic
+
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Hol
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods))
+    (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P)) Center.Native.openCenterMk := @Center.Native.Complex.openCenterMk_holomorphic
+
+example : ∀ (P : Center.Native.Complex.PeriodInput) (g : ↥Center.Native.DeckGroup),
+  ComplexGeometry.Hol
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods))
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods)) fun p =>
+    HSMul.hSMul g p := @Center.Native.Complex.deck_holomorphic
+
+example : ∀ (g : Center.Native.Γ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+    (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas) fun z => HSMul.hSMul g z := @Center.Native.Complex.gamma_holomorphic
+
+example : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : T2Space S]
+  [inst_2 : SecondCountableTopology S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S]
+  [inst_5 : ContinuousConstSMul G S] [surfaceProper : ProperlyDiscontinuousSMul G S]
+  (a : ComplexGeometry.Atlas ℂ S)
+  (hG :
+    ∀ (g : G),
+      ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a)
+        (ComplexGeometry.Atlas.charts a) fun p => HSMul.hSMul g p)
+  (f : S → ℂ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a) (inferInstance : ChartedSpace ℂ ℂ) f →
+    (∀ (g : G) (p : S), Eq (f (HSMul.hSMul g p)) (f p)) →
+      ∃ F,
+        ComplexGeometry.Hol
+            (ComplexGeometry.Atlas.charts (ComplexGeometry.surfaceQuotientAtlas a hG))
+            (inferInstance : ChartedSpace ℂ ℂ) F ∧
+          ∀ (p : S), Eq (F ⟦p⟧) (f p) := @ComplexGeometry.surface_invariant_descent
+
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2} [inst_1 : TopologicalSpace Y]
+  (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y)
+  (e : OpenPartialHomeomorph X Y),
+  ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts a)
+      (ComplexGeometry.Atlas.charts b) (↑e)
+      (PartialEquiv.source
+        (PartialHomeomorph.toPartialEquiv (OpenPartialHomeomorph.toPartialHomeomorph e))) →
+    ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts b)
+      (ComplexGeometry.Atlas.charts a) (↑(OpenPartialHomeomorph.symm e))
+      (PartialEquiv.target
+        (PartialHomeomorph.toPartialEquiv (OpenPartialHomeomorph.toPartialHomeomorph e))) := @ComplexGeometry.liftGerm_curve_inverse
+
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {M : Type u_2}
+  [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] {N : Type u_3}
+  [inst_4 : TopologicalSpace N] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (h : Homeomorph M N),
+  letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+  ∃ e : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) M N 1, Eq (Diffeomorph.toHomeomorph e) h := @ComplexManifold.transport_biholomorph
+
+end
 ```

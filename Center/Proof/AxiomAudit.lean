@@ -138,6 +138,7 @@ import Center.Native.Complex.FirstExtension
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.Nondegeneracy
 import Center.Native.Complex.PeriodPlane
+import Center.Native.Complex.PeriodOpenCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2528,3 +2529,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.firstAffineFunction_fixed_values
 #check @Center.Native.Complex.finite_quotient_characters
 #print axioms Center.Native.Complex.finite_quotient_characters
+
+/-! ## The native open-center atlas and complex fibres -/
+
+#check @Center.Native.Complex.constructedOpenAtlas
+#print axioms Center.Native.Complex.constructedOpenAtlas
+#check @Center.Native.Complex.constructedOpen_smooth
+#print axioms Center.Native.Complex.constructedOpen_smooth
+#check @Center.Native.Complex.constructedOpen_projection
+#print axioms Center.Native.Complex.constructedOpen_projection
+#check @Center.Native.Complex.constructedDeck_holomorphic
+#print axioms Center.Native.Complex.constructedDeck_holomorphic
+#check @Center.Native.Complex.constructedCoarseCoordinate
+#print axioms Center.Native.Complex.constructedCoarseCoordinate
+#check @Center.Native.Complex.constructedCoarseCoordinate_mk
+#print axioms Center.Native.Complex.constructedCoarseCoordinate_mk
+#check @Center.Native.Complex.constructedCoarseCoordinate_biholomorphic
+#print axioms Center.Native.Complex.constructedCoarseCoordinate_biholomorphic
+#check @Center.Native.Complex.NativeOpenFibre
+#print axioms Center.Native.Complex.NativeOpenFibre
+#check @Center.Native.Complex.nativeOpenFibreTopology
+#print axioms Center.Native.Complex.nativeOpenFibreTopology
+#check @Center.Native.Complex.nativeOpenFibreHomeomorph
+#print axioms Center.Native.Complex.nativeOpenFibreHomeomorph
+#check @Center.Native.Complex.nativeOpenFibreHomeomorph_mk
+#print axioms Center.Native.Complex.nativeOpenFibreHomeomorph_mk
+#check @Center.Native.Complex.nativeOpenFibre_complex
+#print axioms Center.Native.Complex.nativeOpenFibre_complex
