@@ -15236,3 +15236,10 @@ is an evidence command rather than library content.
 
 #check @MappingTorus.TranslatedMeridian.endpoints
 #print axioms MappingTorus.TranslatedMeridian.endpoints
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Gluing.Annular` (B17) -/
+
+#check @Glue.Annular.separated_by_full_base_fibres
+#print axioms Glue.Annular.separated_by_full_base_fibres
+#check @Glue.Annular.separated_truncation_topology
+#print axioms Glue.Annular.separated_truncation_topology
