@@ -17,8 +17,8 @@ affine maps preserve weighted sums with total weight one.  On a space with preci
 stabilizers and invariant neighbourhoods disjoint from their other translates) the averages give
 locally constant equivariant sections over the saturations of the slices, and a partition of
 unity on a paracompact Hausdorff orbit space glues them to a continuous section
-`h (g x) = R_g h(x) + λ_g`.  Two such sections are joined by affine interpolation.  Proper actions
-of discrete groups on locally compact Hausdorff spaces have precise relatively compact slices.
+`h (g x) = R_g h(x) + λ_g`.  Proper actions of discrete groups on locally compact Hausdorff spaces
+have precise relatively compact slices.
 -/
 
 universe u v w
@@ -201,41 +201,6 @@ theorem continuous_section [ContinuousConstSMul G U]
   exact (affine_weighted_sum t (fun i => ρU i u) (fun i => hl i u) hone
     (R g : E →L[ℝ] E) (coc g)).symm
 
-/-- Affine interpolation of two equivariant sections is jointly continuous and equivariant. -/
-theorem interpolate (R : G →* (E ≃L[ℝ] E)) (coc : G → E) (h₀ h₁ : C(U, E))
-    (he₀ : ∀ g x, h₀ (g • x) = R g (h₀ x) + coc g)
-    (he₁ : ∀ g x, h₁ (g • x) = R g (h₁ x) + coc g) :
-    Continuous (fun z : ℝ × U => (1 - z.1) • h₀ z.2 + z.1 • h₁ z.2) ∧
-      ∀ (t : ℝ) g x, (1 - t) • h₀ (g • x) + t • h₁ (g • x) =
-        R g ((1 - t) • h₀ x + t • h₁ x) + coc g := by
-  refine ⟨((continuous_const.sub continuous_fst).smul (h₀.continuous.comp continuous_snd)).add
-    (continuous_fst.smul (h₁.continuous.comp continuous_snd)), fun t g x => ?_⟩
-  rw [he₀, he₁, map_add, map_smul, map_smul]
-  module
-
-/-- Affine interpolation of two smooth maps is jointly smooth. -/
-theorem smooth_interpolation {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {H : Type*} [TopologicalSpace H] [ChartedSpace H U] (I : ModelWithCorners ℝ F H)
-    (h₀ h₁ : U → E) (h₀s : ContMDiff I (𝓘(ℝ, E)) ∞ h₀) (h₁s : ContMDiff I (𝓘(ℝ, E)) ∞ h₁) :
-    ContMDiff ((𝓘(ℝ, ℝ)).prod I) (𝓘(ℝ, E)) ∞
-      (fun z : ℝ × U => (1 - z.1) • h₀ z.2 + z.1 • h₁ z.2) := by
-  intro z
-  obtain ⟨c₀, d₀⟩ := contMDiffAt_iff.1 (h₀s z.2)
-  obtain ⟨c₁, d₁⟩ := contMDiffAt_iff.1 (h₁s z.2)
-  rw [extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp] at d₀ d₁
-  rw [contMDiffAt_iff, extChartAt_model_space_eq_id, PartialEquiv.refl_coe, Function.id_comp,
-    extChartAt_prod, PartialEquiv.prod_symm, ModelWithCorners.range_prod,
-    extChartAt_model_space_eq_id]
-  refine ⟨((continuousAt_const.sub continuousAt_fst).smul (c₀.comp continuousAt_snd)).add
-    (continuousAt_fst.smul (c₁.comp continuousAt_snd)), ?_⟩
-  set p := (PartialEquiv.refl ℝ).prod (extChartAt I z.2) z
-  have hs : MapsTo Prod.snd (range (𝓘(ℝ, ℝ)) ×ˢ range I) (range I) := fun y hy => hy.2
-  have a₀ := d₀.comp p contDiffWithinAt_snd hs
-  have a₁ := d₁.comp p contDiffWithinAt_snd hs
-  have f₁ : ContDiffWithinAt ℝ ∞ (fun y : ℝ × F => y.1) (range (𝓘(ℝ, ℝ)) ×ˢ range I) p :=
-    contDiffWithinAt_fst
-  exact ((contDiffWithinAt_const.sub f₁).smul a₀).add (f₁.smul a₁)
-
 open Pointwise in
 /-- A proper action of a discrete group on a locally compact Hausdorff space has finite
 stabilizers and arbitrarily small relatively compact precise slices. -/
@@ -316,6 +281,14 @@ theorem proper_slices [TopologicalSpace G] [DiscreteTopology G]
     have hyN : y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hy).2 g hgF'
     have hgyN : g • y ∈ N g := Set.mem_iInter₂.mp (hVV₀ hgy).2 g hgF'
     exact Set.disjoint_left.mp (hNd g hg) ⟨y, hyN, rfl⟩ hgyN
+
+/-- A proper action of a discrete group on a locally compact Hausdorff space has precise slices. -/
+theorem preciseSlices_of_proper [TopologicalSpace G] [DiscreteTopology G]
+    [ProperSMul G U] [T2Space U] [LocallyCompactSpace U] : PreciseSlices G U := by
+  intro x
+  obtain ⟨hfin, V, hVo, hxV, _, _, hstab, hdis⟩ :=
+    proper_slices (G := G) x Set.univ (Filter.univ_mem)
+  exact ⟨hfin, V, hVo, hxV, hstab, hdis⟩
 
 /-- The quotient of a Hausdorff space by a continuous action of a finite group is a proper map:
 preimages of compact sets are compact. -/

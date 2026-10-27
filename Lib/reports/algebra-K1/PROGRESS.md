@@ -98,3 +98,43 @@ head `0762cabc`. One commit per item, in order. Scratch:
 
 All seven items done; final gate green (receipt §"Review fixes 2026-10-26 (amendment packet)").
 Next: coordinator's merge; ledger/owner items (M1 ledger half, M2, L6, L7, §6) are not this seat's.
+
+## Amendment packet 2 2026-10-27
+
+Brief `/home/goblin/seats/briefs/stage6-algebra-K1-amend-2.md`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/LIB_MARKED_LATTICE_EXTENSIONS_LEDGER.md` SHA-256
+`f45b007b7035f171dfe502d9390e8bc728c7889b690f9ac56e40dce5ba646e8e` (verified; textbook `6394eb56…`,
+decomposition `076fe83b…` verified; GO = review §"Final GO 2026-10-27"). Base `center/native` @
+`736d89df`, branch `seat/stage6-algebra-K1-amend-2`. Packet: amendment receipt
+`ALGEBRA_K1_SIMPLIFY_2_AMENDMENT_RECEIPT.md` §"Stage-6 re-implementation / revalidation list":
+N04 move to Unused; N29 `CentralQuotient` abbrev + `instGroupCentralQuotient`, four restated
+statements, no normality installation; N33 three block contracts without
+`[Module.Free ℤ K] [Module.Finite ℤ K]`; N30–N32, N34, N47 re-elaborate only.
+Scratch `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K1-amend-2/`: `mkdump.py` (environment
+dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X.lean`),
+`dump-base.txt` (pp.all dump at `736d89df`), `axcheck.py <build log>`, `QuotientsTry.lean` (N29 draft).
+
+### Done
+- B01 (N04 `reconstruct_lattice` → `Unused/Algebra/MarkedLatticeExtensions/Basic.lean` verbatim,
+  registered in `Unused.lean`, audit probe moved to the Unused module) — `2df74a38`.
+- B07 (N29: `CentralQuotient` abbrev and `instGroupCentralQuotient` as recorded; the four central
+  statements over `CentralQuotient D gamma hinv` without `letI`; the six normality installations
+  of the proofs replaced by the private projection hom `centralMk` (`map_one'`/`map_mul'` by `rfl`),
+  `centralMk_apply`, `centralMk_eq_one_iff` (via `QuotientGroup.eq`), and the normality proof passed
+  explicitly as `nN` to `QuotientGroup.lift` for `rightHom`; private `centralGenerators` takes `hinv`
+  and lands in `CentralQuotient`; audit probes for the two new outputs appended) — `f63f313a`.
+- B08 (N33: `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` without
+  `[Module.Free ℤ K] [Module.Finite ℤ K]`; proofs unchanged, green first try; N30–N32, N34
+  re-elaborated, 36/36 signatures, 36/36 axiom lists within the three) — `e1cd88cc`.
+- B14 (N47: no contract change; rebuilt green after B08, 8/8 signatures and axioms; optional polish
+  green first try: kernel conjunct of `native_squareZero_character_exact` is
+  `Submodule.ker_liftQ _ _ _`) — `465bbdc2`.
+- Comprehensive gate at `465bbdc2`: green; closure lines 103200 / 41315 (0 LCP, 0 Hopf); receipt
+  section "Amendment packet 2 2026-10-27 (ledger f45b007b…)" appended.
+
+### Next
+- none: all boundaries of the packet done, gate green. Remaining: review and the coordinator's merge;
+  K4 consumes the new N29 form after its own recertification (not this seat).
+
+### Blocked
+- none.

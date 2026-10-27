@@ -1270,3 +1270,159 @@ theorem invariant_bump (hG : ∀ g : G, ContMDiff I I ∞ (fun x : U => g • x)
   no `sorry`/`axiom`/`opaque`/`native_decide` in the `.lean` files changed since `f396d684` (only the
   word "axiom" in the header comment of `Lib/AxiomAudit.lean`); `git diff --check f396d684 HEAD` → no
   output; ledger SHA-256 `52e52ef0664c1136a6c737c0c3d2221d680857f07931dae274fd9562cc45f138`.
+
+## Amendment packet 2026-10-27 (ledger cff9368f…)
+
+Seat: Claude Opus 5.5, high effort; branch `seat/stage6-algebra-K3-amend` from center/native `736d89df`.
+Frozen inputs verified before editing: ledger SHA-256
+`cff9368f521162089f96dd10b650692c8417f2bf50ba961a50d1bf140c820bbb`, textbook
+`9011272d8bbe39880a795850f8fe72734dbc66f30cb2740ab9c50b20b39da9e3`, decomposition
+`12c00f1e8e60cc0949706cfe9277f8f1fb64c24d114d2e97354a99f897155a2e`; GO = "Final GO 2026-10-27 —
+review-drifts amendment after corrections" of `LIB_MAPPING_TORUS_TRANSLATIONS_LEDGER_REVIEW.md`, whose §5
+is the work list; amendment receipt `ALGEBRA_K3_REVIEW_AMENDMENT_RECEIPT.md` §"Stage-6 re-implementation
+list". The source deltas equal the reviewed scratch overlays
+(`/home/goblin/seats/amend-algebra-K3-review/scratch/overlay-src/`, hashes as in that receipt): a diff of
+every production file against its overlay (minus the overlay's attribution line) shows only the
+verbatim moves, the removal of `hT2` (below) and the docstring adjustments listed below.
+
+### Commits (ledger order; registrations append one section per boundary at the end of `Lib/AxiomAudit.lean`)
+
+| Commit | Boundary | Change |
+|---|---|---|
+| `f8f0dc49` | B04 | register 13 (`affineLift` … `torusHomeomorph_base`) |
+| `da6365bc` | B06 | register `section_zpow`, `translateMap`, `exists_smooth_local_lift` |
+| `02e0cd5f` | B08 | register `exists_lift` |
+| `8238e773` | B12 | `interpolate_covariant` loses `private` (type and body unchanged); register it and `exists_adjust` |
+| `3db0f8f9` | B14 | register `descend`, `Intertwiner.map_lattice` |
+| `b8a49bd4` | B16 | register `monodromy_nilpotent` |
+| `1e8e1dfb` | B19 | register `contMDiff_total_of_comp`, `untwist_smooth` |
+| `c121b751` | B22 | register `scaledSection`, `familyScaled`, `familyCutoff`, `familyCutoff_mk`, `familyCutoff_joint` |
+| `ca55dea5` | B23 | `Collar.boundary_extension` without `hb`, `hr`; register the 8 `Collar.extend*`/`symm_apply_of_not_mem`/`extend_family` helpers |
+| `d2e0e92d` | B24 | `Collar.open_end_extension` without `[T2Space O]`, `hd`, `hda`, `hr`; `joint_end_correction` without `[T2Space O]`; `smooth_joint_end_correction` without `[T2Space O]`, `hb`; the one call `Collar.open_end_extension a d e he hc Jiso hs`; consumer `native_gluing_comparison` loses its `have hT2 : T2Space (nativeData.Total paperData.cuspShift)` (only needed for the removed instance) |
+| `e322b613` | B25 | `Collar.end_family_extension` without `[CompactSpace A]`, `[TopologicalSpace S]`, `[T2Space O]` |
+| `a8458887` | B26 | register `isLocalDiffeomorph_of_openEmbedding`, `contMDiffAt_extChartAt_comp_of_eventuallyEq`, `homeomorph_chartAt_eventuallyEq` |
+| `52370916` | B28/B29 | retire the 11 shrink/compareShrunk declarations (one commit: `compareShrunk*` use `shrinkHomeomorph`/`shrinkCap*`) |
+| `da10a234` | B28 | register `capMap`, `capMap_apply`, `capMap_of_not_mem`, `capMap_of_mem`, `continuous_capMap` |
+| `37091042` | B29 | register `compareAlong`, `compareAlong_inr`, `pushed_homeomorph_smooth`, `contMDiff_capMap` |
+| `56295ff7` | B33 | retire `EquivariantAffine.interpolate`, `smooth_interpolation` |
+| `f45ad997` | B34 | add `EquivariantAffine.preciseSlices_of_proper` right after `proper_slices` (the checked projection proof); register it |
+| `0bb1da5f` | B35/B36 | the shared `variable` lines of the smooth section drop `[ContinuousSMul G U]`, `[T2Space (MulAction.orbitRel.Quotient G U)]`: restates `invariant_bump`, `invariant_partition` (B35) and `smooth_section` (B36) in one commit (they share the variables); register `isOpen_saturation`, `locallyFinite_translates`, `invariant_bump` |
+| `76713fc7` | B37 | register `toLatticeData`, `exists_lift` |
+| `42aff460` | B38 | `realize_smooth` without the same two instances (continuous statements unchanged); register `cocycle_real`, `sectionOf`, `exists_adjust`, `interpolate_equivariant` |
+| `d5b56e2b` | B44 | register `MappingTorus.torusCongr`, `torusCongr_mk` |
+| `9ab1c106` | B53 | `native_smooth_gluing_of_extension` without `heq` (kept on `native_gluing_comparison`) |
+
+Focused checks: after each Lean change `lake.sh build` of the touched module and its in-tree consumers up to
+`Center.Native.Algebra.MappingTorusTranslations` (and the affected `Unused` modules) — every one
+`Build completed successfully`; no new warning in a touched declaration (the build replays pre-existing
+warnings, e.g. the unused `heq` of `native_smooth_gluing_of_extension`, which disappears with B53). All 59
+pre-existing registered names were probed at the base (`#check` + `#print axioms`, all `[propext,
+Classical.choice, Quot.sound]` except `Collar.symm_apply_of_not_mem` → `[Quot.sound]`);
+`interpolate_covariant`, `exists_adjust`, `preciseSlices_of_proper` were probed after their commits
+(`[propext, Classical.choice, Quot.sound]`).
+
+Docstrings adjusted to the restated hypotheses (statements say what the declarations now assume):
+`boundary_extension` ("preserving the collar parameter" dropped), `open_end_extension` ("of a Hausdorff
+space, preserving the end parameter" dropped), `end_family_extension` ("of a compact `A`" → "of `A`"),
+the module docstring of `TranslationCollar` ("of a Hausdorff space" dropped), of the smooth
+`AffineSections` and `smooth_section` ("Hausdorff and paracompact" → "paracompact"), and of the
+topological `AffineSections` (sentence on affine interpolation dropped with the move).
+
+### Unused moves (verbatim, names preserved; `Unused.lean` imports and module list updated)
+
+- `Unused/Topology/Gluing/OpenEmbedding.lean` (imports `Lib.Topology.Gluing.OpenEmbedding`):
+  `Glue.shrinkCap`, `shrinkCap_of_mem`, `shrinkCap_val`, `shrinkHomeomorph`, `shrinkHomeomorph_inl`,
+  `shrinkHomeomorph_inr`, `compareShrunk`, `compareShrunk_inl`, `compareShrunk_inr` (source lines
+  624–747 of the base file, byte-identical).
+- `Unused/Geometry/Manifold/Gluing/OpenEmbedding.lean` (imports the Lib smooth gluing file and the
+  previous Unused module): `Glue.shrink_smooth`, `compareShrunk_smooth` (base lines 730–844), with
+  verbatim private copies of `contMDiffAt_of_comp_localDiffeo` and `smooth_of_piecewise'` (base lines
+  420–451; the originals stay private in place, the live proofs use them).
+- `Unused/Topology/Equivariant/AffineSections.lean`: `EquivariantAffine.interpolate`,
+  `smooth_interpolation` (base lines 204–237).
+- Their `#check`/`#print axioms` lines leave `Lib/AxiomAudit.lean` (the B28, B29, B33 sections; the only
+  non-append edits of the audit) and become in-file `#print axioms` of the Unused modules: all 13
+  `[propext, Classical.choice, Quot.sound]`. Production imports no Unused module.
+- The two dead imports (`AffineQuotient`, `SquareZeroWinding`) were already gone at the base (matches
+  `imports.production`).
+
+### Environment comparison (`pp.all` types + value hashes of every constant of the 15 K3 modules, base `736d89df` vs head)
+
+1043 constants at the base. Removed from the 15 modules: the 13 retired declarations and their
+auxiliary constants (23 names), and the private `interpolate_covariant` with its two `_abel` auxiliaries;
+added: `preciseSlices_of_proper` and the public `interpolate_covariant` (+ 2 auxiliaries). Type changed:
+exactly the ten restatements. Value changed with unchanged type: `native_gluing_comparison` (the `hT2`
+instance and the call arity) and the four consumers of `interpolate_covariant` (`isotopic_iff`,
+`smoothIsotopic_iff`, `interval_joint_isotopy`, `interval_joint_smooth_isotopy`: the name lost its
+private prefix). Every other constant is byte-identical. Including the Unused modules: the 21 moved
+topological/affine constants are identical in type and value; `shrink_smooth`, `compareShrunk_smooth` have
+identical types and differ in value only by referring to the private copies.
+
+### Reviewer probes re-run on this head (the correction seat's sources, imports pointed at the real modules)
+
+`PrimarySignatures.lean` (nine changed primary signatures as literal types, `autoImplicit false`),
+`RecordedSignatures.lean` (all added signatures in their source contexts), `ExactTypes.lean`,
+`Representations.lean`, `K3Review_InterfaceConsumerCheck.lean` (all 321 outputs): all exit 0, no error;
+the consumer prints 320 `[propext, Classical.choice, Quot.sound]` lines and one axiom-free
+(`EquivariantAffine.saturation`). Every one of the 321 recorded outputs has a `#print axioms` line in
+`Lib/AxiomAudit.lean` or `Center/Proof/AxiomAudit.lean`; none of the 13 retired names has one.
+
+### Final check (head `9ab1c106` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10018 jobs).` 7701 axiom lines (6599 Lib audit, 971 Center audit, 131
+  Unused; wrapped multi-line axiom lists counted once): 7387 × `[propext, Classical.choice, Quot.sound]`, 221 × `[propext, Quot.sound]`, 49 ×
+  `[propext]`, 3 × `[Quot.sound]`, 41 × none; nothing outside the allowed three, no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9683 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf, nothing
+  outside `Unused/` and `Unused.lean` imports Unused); no `sorry`/`axiom`/`opaque`/`native_decide` in
+  changed `.lean` files (only the header word "axiom" of `Lib/AxiomAudit.lean`); `git diff --check
+  736d89df HEAD` empty.
+- closure (`scripts/closure_count.lean`): `Center.Native.mathoverflow_1973_of_native` → `103200
+  constants, 0 from modules with prefix Shared.Proof.LCP` / `0 … Hopf` (unchanged);
+  `native_gluing_comparison` → `39242 constants, 0` / `0` (was 39490: the removed `hT2` was the only use
+  of `total_topology` — Hausdorffness, second countability and compactness of `A_{M,c}` — in this
+  closure; `closure_decls.lean` now lists `MappingTorus.LatticeModel.Data.total_topology` as OUT);
+  `native_smooth_gluing_of_extension` → `38338 constants, 0` / `0` (was 39934: `heq` and the
+  defect it mentions are gone from the statement).
+
+### Returns
+
+None. Every record elaborated as stated; no Stage-5 return.
+
+## Review fixes 2026-10-27 (amendment packet)
+
+Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Fix seat: Claude Opus 5.5, medium effort. One commit per item.
+
+1. F1 — done (`6d61e6de`): the commit table and the final-check head of the amendment section, and the
+   commit column of `PROGRESS.md`, use this branch's commits (trailer-rewrite map, 23 rows); every SHA of the
+   table is in `git log 736d89df..HEAD`.
+2. F2 — done (`6d659b3b`): axiom-line totals recounted from a fresh `lake.sh build Lib.AxiomAudit
+   Center.Proof.AxiomAudit Unused` log (wrapped lists joined): 7701 = 6599 Lib + 971 Center + 131 Unused;
+   7387 × triple, 221 × `[propext, Quot.sound]`, 49 × `[propext]`, 3 × `[Quot.sound]`, 41 × none — equal to
+   the review's count; source `#print axioms` counts 6599 / 971 / 131.
+3. F3 — done (`2d32d711`): the unused `have hr` in `joint_end_correction`
+   (`Lib/Topology/MappingTorus/TranslationCollar.lean:318`) removed; statement unchanged, proof term
+   changes. Focused build of `TranslationCollar`, `Center.Native.Algebra.MappingTorusTranslations` and
+   `Unused.Topology.MappingTorus.TranslationCollar` green first try.
+4. This section — done.
+
+F4 (three pre-existing unused `Glue` simp lemmas) is out of scope; not touched.
+
+Check after F3: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+`Build completed successfully (10018 jobs).`, 7701 axiom lines as in item 2, no `sorryAx`. Closure
+(`scripts/closure_count.lean`), unchanged: `Center.Native.mathoverflow_1973_of_native` 103200 / 0
+Shared.Proof.LCP / 0 Hopf; `native_gluing_comparison` 39242 / 0 / 0; `native_smooth_gluing_of_extension`
+38338 / 0 / 0. `git diff --check 736d89df HEAD` clean.
+
+### For the owner (review §6, ranked; no decision taken)
+
+1. Apply `joint_end_correction` directly through the native end embedding in `native_gluing_comparison`
+   (≈ −15 lines in the CHARGED proof; no new statement).
+2. One closed-support extension lemma with `boundary_extension` and `open_end_extension` as corollaries
+   (≈ −40 lines; needs an N23/N24 ledger amendment).
+3. Make the universe-general `smooth_of_piecewise'` the public N26 lemma, removing the private helper pair
+   and its two Unused copies (≈ −60 lines; N26 ledger amendment).

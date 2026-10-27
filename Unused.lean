@@ -15,6 +15,7 @@ import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
+import Unused.Algebra.MarkedLatticeExtensions.Basic
 import Unused.Algebra.MarkedLatticeExtensions.Quotients
 import Unused.GroupTheory.AffineLatticeExtension.Basic
 import Unused.GroupTheory.AffineLatticeExtension.Classification
@@ -35,6 +36,9 @@ import Unused.Topology.Collar.Extension
 import Unused.Topology.MappingTorus.LatticeModelManifold
 import Unused.Topology.MappingTorus.TranslationDefect
 import Unused.Topology.MappingTorus.TranslationCollar
+import Unused.Topology.Gluing.OpenEmbedding
+import Unused.Geometry.Manifold.Gluing.OpenEmbedding
+import Unused.Topology.Equivariant.AffineSections
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -82,6 +86,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
+* `Unused.Algebra.MarkedLatticeExtensions.Basic`: the finite freeness of the total group `K × ℤ`
+  of a reconstructed marked extension, given by the two product instances (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
 * `Unused.Algebra.MarkedLatticeExtensions.Quotients`,
   `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
   lattice tori and of the native deck realization that nothing uses (receipt
@@ -105,6 +112,13 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
   `Lib.Topology.MappingTorus` files, moved out of the mapping-torus translation packet (receipt
   `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Review fixes 2026-10-26").
+* `Unused.Topology.Gluing.OpenEmbedding`, `Unused.Geometry.Manifold.Gluing.OpenEmbedding`: the
+  gluing along an open subcap, its identification with the full gluing and the comparison of two
+  gluings obtained through it, continuous and smooth (with verbatim copies of two private lemmas
+  of the smooth source file), superseded by `Glue.compareAlong` (receipt
+  `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Amendment packet 2026-10-27").
+* `Unused.Topology.Equivariant.AffineSections`: the affine interpolation of two equivariant
+  sections and of two smooth maps, from `Lib.Topology.Equivariant.AffineSections` (same receipt).
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).

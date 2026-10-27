@@ -1201,7 +1201,7 @@ theorem exists_adjust (D : Data E) [DiscreteTopology D.lattice] {f g : D.Section
 
 /-- The straight-line interpolation of two lifts with the same lifted defect reduces to a family
 of translation sections. -/
-private theorem interpolate_covariant (D : Data E) (b b' : ℝ → E) (d : D.lattice)
+theorem interpolate_covariant (D : Data E) (b b' : ℝ → E) (d : D.lattice)
     (hb : ∀ s, b (s + 1) - D.monodromy (b s) = d) (hb' : ∀ s, b' (s + 1) - D.monodromy (b' s) = d)
     (t s : ℝ) :
     D.lattice.mkQ ((1 - t) • b (s + 1) + t • b' (s + 1)) =

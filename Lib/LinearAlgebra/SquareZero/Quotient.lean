@@ -368,7 +368,7 @@ theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     exact hsatker n hn x hq
 
 /-- The decomposition `K ≃ (K / im D) ⊕ im D` in chosen bases and lifts. -/
-def squareZeroBlockEquiv [Module.Free ℤ K] [Module.Finite ℤ K]
+def squareZeroBlockEquiv
     (D : Module.End ℤ K)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
@@ -411,7 +411,7 @@ def squareZeroBlockEquiv [Module.Free ℤ K] [Module.Finite ℤ K]
         LinearMap.snd_apply, Fintype.linearCombination_apply, hbl, bl.sum_repr]
       abel)
 
-theorem squareZeroBlockEquiv_apply [Module.Free ℤ K] [Module.Finite ℤ K]
+theorem squareZeroBlockEquiv_apply
     (D : Module.End ℤ K)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
@@ -423,7 +423,7 @@ theorem squareZeroBlockEquiv_apply [Module.Free ℤ K] [Module.Finite ℤ K]
     Fintype.linearCombination ℤ (fun i => (bl i : K)) y = _
   rw [Fintype.linearCombination_apply, Fintype.linearCombination_apply]
 
-theorem squareZero_block [Module.Free ℤ K] [Module.Finite ℤ K]
+theorem squareZero_block
     (D : Module.End ℤ K) (hD : D*D = 0) (hexact : LinearMap.ker D = LinearMap.range D)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
