@@ -135,6 +135,7 @@ import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
 import Center.Native.Algebra.NoetherComplement.BaseData
 import Center.Native.Algebra.NoetherComplement.InnerEnd
+import Center.Native.Algebra.NoetherComplement.Character
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2457,3 +2458,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.NoetherComplement.native_inner_end
 #print axioms Center.Native.Algebra.NoetherComplement.native_inner_end
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Character` (Noether complement B31) -/
+
+#check @Center.Native.Algebra.NoetherComplement.signed_character_unique
+#print axioms Center.Native.Algebra.NoetherComplement.signed_character_unique
+#check @Center.Native.Algebra.NoetherComplement.kernelBasis
+#print axioms Center.Native.Algebra.NoetherComplement.kernelBasis
+#check @Center.Native.Algebra.NoetherComplement.kernelBasis_values
+#print axioms Center.Native.Algebra.NoetherComplement.kernelBasis_values
+#check @Center.Native.Algebra.NoetherComplement.kernel_primitive
+#print axioms Center.Native.Algebra.NoetherComplement.kernel_primitive
