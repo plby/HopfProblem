@@ -156,6 +156,7 @@ import Center.Native.Algebra.NoetherComplement.CapComparison
 import Center.Native.Algebra.NoetherComplement.Reconstruction
 import Center.Native.Algebra.NoetherComplement.SmoothComparison
 import Center.Native.Algebra.NoetherComplement.Coherence
+import Center.Native.Algebra.NoetherComplement.EqualWinding
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2737,3 +2738,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.splittingComparison_identity
 #check @Center.Native.Algebra.NoetherComplement.extraction_inverse
 #print axioms Center.Native.Algebra.NoetherComplement.extraction_inverse
+
+/-! ## `Center.Native.Algebra.NoetherComplement.EqualWinding` (Noether complement B57) -/
+
+#check @Center.Native.Algebra.NoetherComplement.nativeFamilyTranslation
+#print axioms Center.Native.Algebra.NoetherComplement.nativeFamilyTranslation
+#check @Center.Native.Algebra.NoetherComplement.native_equal_winding
+#print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding
+#check @Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations
+#print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations

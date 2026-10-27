@@ -158,6 +158,7 @@ import Center.Native.Algebra.NoetherComplement.CapComparison
 import Center.Native.Algebra.NoetherComplement.Reconstruction
 import Center.Native.Algebra.NoetherComplement.SmoothComparison
 import Center.Native.Algebra.NoetherComplement.Coherence
+import Center.Native.Algebra.NoetherComplement.EqualWinding
 
 /-!
 # `Center`: material specific to the center construction
