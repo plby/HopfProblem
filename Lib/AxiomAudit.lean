@@ -15005,3 +15005,12 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.LatticeModel.Data.torusHomeomorph
 #check @MappingTorus.LatticeModel.Data.torusHomeomorph_base
 #print axioms MappingTorus.LatticeModel.Data.torusHomeomorph_base
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.MappingTorus.TranslationDefect` (B06) -/
+
+#check @MappingTorus.LatticeModel.Data.section_zpow
+#print axioms MappingTorus.LatticeModel.Data.section_zpow
+#check @MappingTorus.LatticeModel.Data.translateMap
+#print axioms MappingTorus.LatticeModel.Data.translateMap
+#check @MappingTorus.LatticeModel.Data.exists_smooth_local_lift
+#print axioms MappingTorus.LatticeModel.Data.exists_smooth_local_lift
