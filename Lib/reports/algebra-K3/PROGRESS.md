@@ -9,7 +9,7 @@ of the boundary (`#check` + `#print axioms` from an importing file), register th
 `Lib.lean` / `Center.lean` and its outputs in `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`,
 append the receipt entry, commit (one boundary per commit).
 
-## Amendment packet 2026-10-27 (ledger cff9368f…) — in progress
+## Amendment packet 2026-10-27 (ledger cff9368f…) — complete
 
 Brief: `/home/goblin/seats/stage6-algebra-K3-amend/SEAT.md`. Base `736d89df` (center/native), branch
 `seat/stage6-algebra-K3-amend`. Frozen: ledger `cff9368f521162089f96dd10b650692c8417f2bf50ba961a50d1bf140c820bbb`,
@@ -46,7 +46,12 @@ end of `Lib/AxiomAudit.lean`; all 59 pre-existing names were probed at the base:
 | 20 | B38 | `realize_smooth`; register 4 || done (this step's commit; see `git log`) |
 | 21 | B44 | register 2 || done (this step's commit; see `git log`) |
 | 22 | B53 | `native_smooth_gluing_of_extension` without `heq` || done (this step's commit; see `git log`) |
-| 23 | — | receipt section, final gate, env diff, closure lines | |
+| 23 | — | receipt section, final gate, env diff, closure lines | done (this step's commit) |
+
+All 23 steps done; commit hashes per boundary and all check lines are in the receipt section
+"Amendment packet 2026-10-27 (ledger cff9368f…)" of `ALGEBRA-K3-STAGE6.md`. No returns, nothing blocked.
+Next (not this seat): merge by the coordinator; K4 (`base_geometry` → `preciseSlices_of_proper`) and K5
+recertification against the amended K3 types.
 
 Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
 from `EnvDump.lean`; prepared Unused files in `unused/`).
