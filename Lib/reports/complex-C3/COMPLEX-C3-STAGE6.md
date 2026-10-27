@@ -8183,7 +8183,7 @@ N28 is in progress in scratch, with no current return.
 
 ### N28 — the actual open center and its fibres
 
-**Complete in this boundary commit.** All twelve frozen outputs are implemented
+**Complete in `49c6c330`.** All twelve frozen outputs are implemented
 in `Center/Native/Complex/PeriodOpenCenter.lean`, with both recorded imports.
 The landed C2 period atlas supplies smooth compatibility, holomorphic projection
 and holomorphic deck action. Invariant descent makes the normalized coarse
@@ -8372,3 +8372,31 @@ example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace
 
 end
 ```
+
+
+### N29 — exact freedom of the graph functions
+
+**Complete in this boundary commit.** Both exact frozen theorems are implemented
+in `Center/Native/Complex/Freedom.lean` with the sole recorded import. The three
+normalized functions are unique by N17, N22 and N23. N23's constant-freedom
+equivalence and N26's exact admissibility criterion give the unique admissible
+constant parametrizing every nondegenerate solution. There are no helpers, new
+suppliers, warnings, hypotheses or returns.
+
+```text
+2 complete public headers: textual PASS
+lake.sh build Center.Native.Complex.Freedom
+Build completed successfully (9080 jobs).
+Separate importing consumer: 2 full written types, exit 0
+2 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9609 jobs).
+1027 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `db7f9e10c169d5555a6bc5a1f60c28e7893e9b15aa2f874ad9120bbe272dc4a9`.
+**40 of 51 boundaries are complete.** Next: N30, then N33, N35, N38, N40,
+N41, N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.

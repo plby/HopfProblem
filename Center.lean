@@ -141,6 +141,7 @@ import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.Nondegeneracy
 import Center.Native.Complex.PeriodPlane
 import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Freedom
 
 /-!
 # `Center`: material specific to the center construction

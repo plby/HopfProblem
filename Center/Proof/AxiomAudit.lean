@@ -139,6 +139,7 @@ import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.Nondegeneracy
 import Center.Native.Complex.PeriodPlane
 import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Freedom
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2556,3 +2557,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeOpenFibreHomeomorph_mk
 #check @Center.Native.Complex.nativeOpenFibre_complex
 #print axioms Center.Native.Complex.nativeOpenFibre_complex
+
+/-! ## Uniqueness and exact freedom of the graph functions -/
+
+#check @Center.Native.Complex.normalized_graph_canonicity
+#print axioms Center.Native.Complex.normalized_graph_canonicity
+#check @Center.Native.Complex.graph_freedom_exact
+#print axioms Center.Native.Complex.graph_freedom_exact

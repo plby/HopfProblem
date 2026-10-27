@@ -116,29 +116,34 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   checks and nine additional type certificates pass; nine public axiom sets
   permitted; Center audit 9607 jobs, 1013 permitted sets. No hypothesis or return.
 
-- C3-N28: this boundary commit, `The native open-center atlas and complex fibres`.
+- C3-N28: `49c6c330`, `The native open-center atlas and complex fibres`.
   Twelve exact outputs; focused 9082 jobs; importing consumer, eleven quoted
   supplier checks and eight additional type certificates pass; twelve public
   axiom sets permitted; Center audit 9608 jobs, 1025 permitted sets.
   No new hypothesis, supplier change or return.
 
+- C3-N29: this boundary commit, `Uniqueness and exact freedom of the graph functions`.
+  Two exact outputs; focused 9080 jobs; importing consumer passes; two public
+  axiom sets permitted; Center audit 9609 jobs, 1027 permitted sets.
+  No new helper, supplier, hypothesis or return.
+
 ## In progress
 
 ### Resumed 2026-10-27 (sixth seat)
 
-39 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
-N22, N23, N26, N27 and N28, with exact interfaces, audits and importing consumers.
-The native period plane and open-center complex atlas are implemented.
+40 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
+N22, N23, N26, N27, N28 and N29, with exact interfaces, audits and consumers.
+The native period plane, actual open atlas and exact graph freedom are implemented.
 PeriodPlane closure: 78208 constants, 0 Shared.Proof.LCP, 0 Hopf.
 No return or new registered hypothesis.
 
-Next: N29, exact freedom. Its ledger and textbook have been read;
+Next: N30, the marked cusp matrix. Its ledger and textbook have been read;
 implementation has not started.
 
 ## Next
 
 Continue in frozen order:
-N29, N30, N33, N35,
+N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked
@@ -158,6 +163,7 @@ No current return. The previous N11 return is superseded by the restricted
 - N23 second affine function closure: 77254 constants, Shared.Proof.LCP 0, Hopf 0.
 - After N27: focused 9080 jobs; importing/supplier consumers exit 0; Center audit 9607 jobs, 1013 permitted sets.
 - After N28: focused 9082 jobs; importing/supplier consumers exit 0; Center audit 9608 jobs, 1025 permitted sets.
+- After N29: focused 9080 jobs; importing consumer exit 0; Center audit 9609 jobs, 1027 permitted sets.
 - Standard checks through N27: 9972 / 9675 / 9919 jobs; 10240 permitted axiom sets.
 - Census rerun: ratchet PASS, 38 <= baseline 1648.
 - N21 line isomorphism closure: 73434 constants, Shared.Proof.LCP 0, Hopf 0.
@@ -165,7 +171,7 @@ No current return. The previous N11 return is superseded by the restricted
 - `scalarLift`: 72282 constants, Shared.Proof.LCP 0, Hopf 0.
 - `sphere_torsor_exists`: 53577 constants, Shared.Proof.LCP 0, Hopf 0.
 - N18 union: 72686 constants, Shared.Proof.LCP 0, Hopf 0.
-- PeriodPlane target implemented; closure 78208 constants, 0/0; 12 boundaries remain, beginning with N29.
+- PeriodPlane target implemented; closure 78208 constants, 0/0; 11 boundaries remain, beginning with N30.
 
 ## Historical verification — fifth seat
 
