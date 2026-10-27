@@ -88,7 +88,8 @@ representation bodies.
 | B59 | 1cfbf0cf | 4 | `lake.sh build Center.Native.Algebra.NoetherComplement.Meridian → Build completed successfully (9044 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B60 | 102e2e6e | 2 | `lake.sh build Center.Native.Algebra.NoetherComplement.SignedCharge → Build completed successfully (9046 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 | B61_CORE | c72bf1a3 | 103 | `lake.sh build Center.Native.Algebra.NoetherComplement.CoreFlag Center.Native.Algebra.ProjectorExchangeCore (+ CorePairing, CoreInverse, Nilpotents) → Build completed successfully (8857 jobs).` | 92 × [propext, Classical.choice, Quot.sound]; 11 × [propext, Quot.sound] |
-| B70 | this commit | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Nonfactorization → Build completed successfully (8833 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
+| B70 | 7d7bb228 | 3 | `lake.sh build Center.Native.Algebra.NoetherComplement.Nonfactorization → Build completed successfully (8833 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
+| B71 | this commit | 2 | `lake.sh build Center.Native.Algebra.NoetherComplement.NativeCarrier → Build completed successfully (9274 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

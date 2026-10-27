@@ -166,6 +166,7 @@ import Center.Native.Algebra.NoetherComplement.CorePairing
 import Center.Native.Algebra.NoetherComplement.CoreInverse
 import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
+import Center.Native.Algebra.NoetherComplement.NativeCarrier
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -3005,3 +3006,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.full_nonfactorization
 #check @Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
 #print axioms Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
+
+/-! ## `Center.Native.Algebra.NoetherComplement.NativeCarrier` (Noether complement B71) -/
+
+#check @Center.Native.Algebra.NoetherComplement.retained_carrier
+#print axioms Center.Native.Algebra.NoetherComplement.retained_carrier
+#check @Center.Native.Algebra.NoetherComplement.retained_zero_signed
+#print axioms Center.Native.Algebra.NoetherComplement.retained_zero_signed

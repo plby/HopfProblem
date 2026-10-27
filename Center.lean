@@ -168,6 +168,7 @@ import Center.Native.Algebra.NoetherComplement.CorePairing
 import Center.Native.Algebra.NoetherComplement.CoreInverse
 import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
+import Center.Native.Algebra.NoetherComplement.NativeCarrier
 
 /-!
 # `Center`: material specific to the center construction
