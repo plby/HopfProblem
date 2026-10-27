@@ -41,7 +41,10 @@ representation bodies.
 | B12 | — | 0 | `supplier-only (K3 N30–N33), certified` | — |
 | B13 | c5b5712a | 4 | `lake.sh build Lib.Topology.Covering.OrbitComparison → Build completed successfully (8708 jobs).` | 4 × [propext, Classical.choice, Quot.sound] |
 | B14 | 5b478fe9 | 6 | `lake.sh build Lib.Topology.Gluing.DiagramComparison → Build completed successfully (8708 jobs).` | 6 × [propext, Classical.choice, Quot.sound] |
-| B15 | this commit | 2 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness → Build completed successfully (2629 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B15 | 1a621851 | 2 | `lake.sh build Lib.GroupTheory.AffineLatticeExtension.PositiveFreeness → Build completed successfully (2629 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
+| B16 | — | 0 | `existing HEAD declarations (Mathlib), resolved by `#check @`` | — |
+| B17 | — | 0 | `existing HEAD declaration (Mathlib), resolved by `#check @`` | — |
+| B18 | this commit | 2 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder → Build completed successfully (1130 jobs).` | 1 × [propext, Classical.choice, Quot.sound]; 1 × [propext, Quot.sound] |
 
 ## Returns and supplier waits
 

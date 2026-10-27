@@ -15110,3 +15110,10 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.PositiveOrder.finite_affine_iterate
 #check @MarkedLatticeExtension.PositiveOrder.affine_coprime_free
 #print axioms MarkedLatticeExtension.PositiveOrder.affine_coprime_free
+
+/-! ## `Lib.Data.ZMod.SignedChineseRemainder` (Noether complement B18) -/
+
+#check @ZMod.signed_crt
+#print axioms ZMod.signed_crt
+#check @ZMod.signed_bezout_normalizer
+#print axioms ZMod.signed_bezout_normalizer

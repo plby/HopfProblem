@@ -24,15 +24,21 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 - B12 — —
 - B13 — c5b5712a
 - B14 — 5b478fe9
-- B15 — last commit on the branch
+- B15 — 1a621851
+- B16 — —
+- B17 — —
+- B18 — last commit on the branch
 
 ## In progress
-- B03
+- none (the next boundary starts from a clean tree)
 
 ## Next
-- B03, B04, B13, B14, B15, B18–B28 (FREE), then B29–B72 (CHARGED). Supplier-only boundaries
-  (B05–B12, B16, B17, B33, B41, B43, B44, B51) need no code; certified via the supplier file.
+- The first boundary after the last entry under "Done", in ledger section-3 order: B19–B28 (FREE), then
+  B29–B72 (CHARGED). Supplier-only boundaries (B33, B41, B43, B44, B51) need no code; certified via the
+  supplier file — record them in `scratch/state.json` (see B16/B17) so `finish.py` lists them.
 - B61_CORE also implements the 98 declarations adopted from K2 N38–N46 (not landed at base).
+- Per boundary: write the file, `scratch/reg.py Lib|Center <module>`, `scratch/sigcheck.sh Nxx <module>`
+  (all declarations must report SIG MATCH), then `scratch/finish.py Bxx Lib|Center "<focused>" "<module>" "<msg>"`.
 
 ## Blocked
 - none
