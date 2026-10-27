@@ -315,7 +315,6 @@ theorem joint_end_correction (D : Data E) [DiscreteTopology D.lattice] (c : E)
     rw [Set.Icc.coe_zero, hzero]
   let Jiso : Collar.Isotopy (D.Total c × Ioo (0 : ℝ) a) :=
     ⟨fun t => D.familyCutoff c w hwc χ t, heval, heval', hinit⟩
-  have hr : ∀ t z, (Jiso.maps t z).2 = z.2 := fun t z => rfl
   have hs : ∀ t z, d ≤ (z.2 : ℝ) → Jiso.maps t z = z := by
     rintro t ⟨z, r⟩ hr
     obtain ⟨x, s, rfl⟩ := D.point_surjective c z
