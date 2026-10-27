@@ -580,7 +580,6 @@ theorem native_gluing_comparison (D : CuspCapData) (f g : nativeData.Section)
 of the open center over an open subcap give diffeomorphic gluings, by `K` on the open center and
 the identity on the subcap. -/
 theorem native_smooth_gluing_of_extension (D : CuspCapData) (f g : nativeData.Section)
-    (heq : nativeData.defect f = nativeData.defect g)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [ChartedSpace H OpenCenter] [ChartedSpace H D.Cap]
