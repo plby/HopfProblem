@@ -8689,7 +8689,7 @@ final comprehensive checks remain due.
 
 ### N41 — real-valued holomorphy and native cusp asymptotics
 
-**Complete in this boundary commit.** The FREE constancy theorem is implemented
+**Complete in `5d721775`.** The FREE constancy theorem is implemented
 in `Lib/Geometry/Complex/Surface/RealValued.lean`; the four charged outputs are in
 `Center/Native/Complex/CuspScope.lean`. Both have the recorded context and imports.
 Centered curve charts and the standard complex open-mapping constancy theorem
@@ -8718,4 +8718,34 @@ Source `Lib/Geometry/Complex/Surface/RealValued.lean` SHA-256: `76fd2e4f2db4a8ed
 Source `Center/Native/Complex/CuspScope.lean` SHA-256: `776de21ac2a8598f1cfbdaa40a0e0fda6ccb1d07e20be4031ec7d87392764d0d`.
 
 **46 of 51 boundaries are complete.** Next: N44, then N45, N46, N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N44 — complex cusp polynomial and affine lift
+
+**Complete in this boundary commit.** All fifteen frozen outputs are implemented
+in `Center/Native/Complex/CuspLift.lean`, with the exact import and both recorded
+namespace contexts. The polynomial shift and nilpotent shift are computed in
+the original four coordinates. The logarithmic frame, product shifts and literal
+peripheral lift retain their original matrices and maps. Expanding the polynomial
+period proves the gauge vector formula; period covariance and exponential
+periodicity give its exact shift formula. No helper, new supplier, hypothesis or
+return; previously checked supplier types are reused.
+
+```text
+15 complete public headers and 5 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspLift
+Build completed successfully (9084 jobs).
+Separate importing consumer: 15 full written types and 5 representation equations, exit 0
+15 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9624 jobs).
+1121 registered Center-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `2bc95c64fd135a8aea6529b8e16048abe0548610690e35d831e9d0e691b193fc`.
+
+**47 of 51 boundaries are complete.** Next: N45, then N46, N47 and N48.
 The PeriodPlane target and closure are complete; final comprehensive checks remain due.

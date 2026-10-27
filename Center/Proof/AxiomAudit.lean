@@ -146,6 +146,7 @@ import Center.Native.Complex.CuspInput
 import Center.Native.Complex.Fan
 import Center.Native.Complex.Existence
 import Center.Native.Complex.CuspScope
+import Center.Native.Complex.CuspLift
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2746,3 +2747,36 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeNilpotent_indefinite
 #check @Center.Native.Complex.nativeSymmetricPeriod_cusp
 #print axioms Center.Native.Complex.nativeSymmetricPeriod_cusp
+
+/-! ## Complex cusp polynomial and affine lift -/
+
+#check @Center.Native.Complex.nativeCuspPolynomial
+#print axioms Center.Native.Complex.nativeCuspPolynomial
+#check @Center.Native.Complex.nativeCuspPolynomial_shift
+#print axioms Center.Native.Complex.nativeCuspPolynomial_shift
+#check @Center.Native.Complex.nativeCuspShift_coordinates
+#print axioms Center.Native.Complex.nativeCuspShift_coordinates
+#check @Center.Native.Complex.nativeCuspShift_nilpotent
+#print axioms Center.Native.Complex.nativeCuspShift_nilpotent
+#check @Center.Native.Complex.cuspCorrection
+#print axioms Center.Native.Complex.cuspCorrection
+#check @Center.Native.Complex.native_logarithmic_frame
+#print axioms Center.Native.Complex.native_logarithmic_frame
+#check @Center.Native.Complex.native_affine_quotient_shift
+#print axioms Center.Native.Complex.native_affine_quotient_shift
+#check @Center.Native.Complex.nativeCuspFirstBlock
+#print axioms Center.Native.Complex.nativeCuspFirstBlock
+#check @Center.Native.Complex.nativeCuspLastBlock
+#print axioms Center.Native.Complex.nativeCuspLastBlock
+#check @Center.Native.Complex.nativeCuspNilpotentBlock
+#print axioms Center.Native.Complex.nativeCuspNilpotentBlock
+#check @Center.Native.Complex.nativeCuspPolynomial_eq
+#print axioms Center.Native.Complex.nativeCuspPolynomial_eq
+#check @Center.Native.Complex.nativeCusp_product_shifts
+#print axioms Center.Native.Complex.nativeCusp_product_shifts
+#check @Center.Native.Complex.nativePeripheralLift_literal
+#print axioms Center.Native.Complex.nativePeripheralLift_literal
+#check @Center.Native.Complex.nativeAffineGauge_vector_formula
+#print axioms Center.Native.Complex.nativeAffineGauge_vector_formula
+#check @Center.Native.Complex.nativeAffineGauge_shift_formula
+#print axioms Center.Native.Complex.nativeAffineGauge_shift_formula
