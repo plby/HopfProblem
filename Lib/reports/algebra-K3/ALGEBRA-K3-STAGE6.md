@@ -1391,3 +1391,38 @@ the consumer prints 320 `[propext, Classical.choice, Quot.sound]` lines and one 
 ### Returns
 
 None. Every record elaborated as stated; no Stage-5 return.
+
+## Review fixes 2026-10-27 (amendment packet)
+
+Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md` (MERGEABLE WITH FIXES).
+Fix seat: Claude Opus 5.5, medium effort. One commit per item.
+
+1. F1 — done (`6d61e6de`): the commit table and the final-check head of the amendment section, and the
+   commit column of `PROGRESS.md`, use this branch's commits (trailer-rewrite map, 23 rows); every SHA of the
+   table is in `git log 736d89df..HEAD`.
+2. F2 — done (`6d659b3b`): axiom-line totals recounted from a fresh `lake.sh build Lib.AxiomAudit
+   Center.Proof.AxiomAudit Unused` log (wrapped lists joined): 7701 = 6599 Lib + 971 Center + 131 Unused;
+   7387 × triple, 221 × `[propext, Quot.sound]`, 49 × `[propext]`, 3 × `[Quot.sound]`, 41 × none — equal to
+   the review's count; source `#print axioms` counts 6599 / 971 / 131.
+3. F3 — done (`2d32d711`): the unused `have hr` in `joint_end_correction`
+   (`Lib/Topology/MappingTorus/TranslationCollar.lean:318`) removed; statement unchanged, proof term
+   changes. Focused build of `TranslationCollar`, `Center.Native.Algebra.MappingTorusTranslations` and
+   `Unused.Topology.MappingTorus.TranslationCollar` green first try.
+4. This section — done.
+
+F4 (three pre-existing unused `Glue` simp lemmas) is out of scope; not touched.
+
+Check after F3: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+`Build completed successfully (10018 jobs).`, 7701 axiom lines as in item 2, no `sorryAx`. Closure
+(`scripts/closure_count.lean`), unchanged: `Center.Native.mathoverflow_1973_of_native` 103200 / 0
+Shared.Proof.LCP / 0 Hopf; `native_gluing_comparison` 39242 / 0 / 0; `native_smooth_gluing_of_extension`
+38338 / 0 / 0. `git diff --check 736d89df HEAD` clean.
+
+### For the owner (review §6, ranked; no decision taken)
+
+1. Apply `joint_end_correction` directly through the native end embedding in `native_gluing_comparison`
+   (≈ −15 lines in the CHARGED proof; no new statement).
+2. One closed-support extension lemma with `boundary_extension` and `open_end_extension` as corollaries
+   (≈ −40 lines; needs an N23/N24 ledger amendment).
+3. Make the universe-general `smooth_of_piecewise'` the public N26 lemma, removing the private helper pair
+   and its two Unused copies (≈ −60 lines; N26 ledger amendment).

@@ -56,6 +56,16 @@ recertification against the amended K3 types.
 Scratch: `/home/goblin/.claude/jobs/06995e68/tmp/algebra-K3-amend/` (base env dump `env-base.tsv`
 from `EnvDump.lean`; prepared Unused files in `unused/`).
 
+## Review fixes 2026-10-27 (amendment packet) — complete
+
+Review: `/home/goblin/s6-notes/review/stage6-algebra-K3-amend-FABLE-REVIEW.md`. Brief:
+`/home/goblin/seats/briefs/fix-stage6-algebra-K3-amend.md`. One commit per item.
+
+1. F1 — current commit identifiers in receipt and progress table — done `6d61e6de`
+2. F2 — axiom-line totals 7701 (6599 / 971 / 131; 7387 triples) — done `6d659b3b`
+3. F3 — dead `have hr` in `joint_end_correction` — done `2d32d711`
+4. Receipt section "Review fixes 2026-10-27 (amendment packet)" — done (the commit adding it)
+
 ## Done (original packet)
 
 - B01 (N01) `Lib/Topology/MappingTorus/LatticeModel.lean` — lattice data, torus, affine mapping torus,
