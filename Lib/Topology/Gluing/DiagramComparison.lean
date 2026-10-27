@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Topology.Gluing.OpenEmbedding
-import Lib.Geometry.Manifold.Gluing.OpenEmbedding
 
 /-!
 # Functorial comparison of gluings
