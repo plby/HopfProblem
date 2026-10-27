@@ -99,7 +99,30 @@ instances) are recorded under "For the ledger".
 
 ## Final check and closure lines
 
-Pending.
+Head after B72: `c2c10aa6` (all boundaries B01–B72 green; supplier-only boundaries certified).
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10067 jobs).`; audit entries parsed across wrapped lines:
+  7764 × `[propext, Classical.choice, Quot.sound]`, 242 × `[propext, Quot.sound]`, 51 × `[propext]`,
+  2 × `[Quot.sound]`, 41 × `does not depend on any axioms`; 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9700 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: `Lib/` importing Shared/Hopf/Center/W4W1: none; `Shared/` importing Hopf/Center:
+  none; `Center/` importing Hopf: none; `Unused` imported only inside `Unused/` and by `Unused.lean`;
+  no `sorry`/`axiom`/`opaque`/`native_decide` in the `.lean` files changed since `736d89df` (one hit,
+  the word "axiom" in a comment of `Lib/AxiomAudit.lean`); the new FREE files name no project
+  constant; `git diff --check 736d89df HEAD` → no output.
+- closure (`lake.sh env lean --run scripts/closure_count.lean …`):
+  `Center.Native.mathoverflow_1973_of_native` → `103200 constants, 0 from modules with prefix
+  Shared.Proof.LCP` and `0 from modules with prefix Hopf` (unchanged: no CHARGED output of this packet
+  enters it); main CHARGED output `Center.Native.Algebra.NoetherComplement.native_noether_complement`
+  → `59685 constants, 0 from modules with prefix Shared.Proof.LCP` and `0 … Hopf`.
+- Every new declaration of B18–B72 was compared with its record: the recorded statement was
+  elaborated (body `sorry`) and its type compared by definitional equality, binder kinds and universe
+  count with the landed constant (`SIG MATCH` for every declaration; the 98 adopted K2 statements of
+  N61–N69 were checked from their "K2 relocation" blocks; structures are textual copies). The two
+  differences are the definitions listed under "For the ledger".
 
 ## For the ledger
 
@@ -128,6 +151,26 @@ Pending.
   - N45 (`Center/Native/Algebra/NoetherComplement/Gauge.lean`): `import Lib.Topology.Equivariant.TranslationCocycles`
     for `EquivariantTranslation.Data` and its section/cocycle API (K3 N37–N39, landed in that module).
 
+- **Pending ledger items of the brief.** (i) N02 was implemented as recorded (first seat). (ii) The
+  K1 N29 central-quotient amendment is not consumed by any K4 node at this head (the N39 region uses
+  `actual_deck_torsion_free` through `character_torsion_free`, not the central quotient), so nothing
+  had to be installed with `haveI`. (iii) The general-rank scaled-inverse API is not used anywhere in
+  the packet.
+- **Adopted K2 core.** The 98 declarations of K2 N38–N46 (ledger N61–N69) were not landed at the base;
+  they are implemented in `Center/Native/Algebra/ProjectorExchangeCore.lean` with their recorded
+  statements and representation bodies (B61_CORE), together with the five K4 outputs of N61–N66.
+
 ## For the owner
 
-Pending.
+- The Noether complement export (`Center.Native.Algebra.NoetherComplement.nativeNoetherComplement`)
+  is built entirely from the native center: no declaration of the packet depends on
+  `Shared.Proof.LCP` or `Hopf` (closure above).
+- The gauge section `gaugeSection` (N46) is obtained from the existence theorem for continuous
+  equivariant affine sections over the precise slices of `Γ` on `ℍ`, taken in the hyperplane
+  `x₀ = 0`; it is a chosen section, and only its equivariance and vanishing first coordinate are
+  used downstream.
+- Two record observations of a typing nature (no mathematical content changed) and two header import
+  additions are listed under "For the ledger"; none required stopping a boundary.
+
+Model and effort: Claude Opus 5.5, effort high. B01–B15 by the first seat; B16–B72 and the final
+checks by the resuming seat (2026-10-27).

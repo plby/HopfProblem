@@ -73,18 +73,14 @@ axiom-audit block and writes a probe; `probe.sh Bxx` runs it).
 - B61_CORE — c72bf1a3
 - B70 — 7d7bb228
 - B71 — f22cd9c7
-- B72 — last commit on the branch
+- B72 — c2c10aa6
 
 ## In progress
-- none (the next boundary starts from a clean tree)
+- none: all boundaries B01–B72 are done (last commit `c2c10aa6`, B72).
 
 ## Next
-- The first boundary after the last entry under "Done", in ledger section-3 order: B19–B28 (FREE), then
-  B29–B72 (CHARGED). Supplier-only boundaries (B33, B41, B43, B44, B51) need no code; certified via the
-  supplier file — record them in `scratch/state.json` (see B16/B17) so `finish.py` lists them.
-- B61_CORE also implements the 98 declarations adopted from K2 N38–N46 (not landed at base).
-- Per boundary: write the file, `scratch/reg.py Lib|Center <module>`, `scratch/sigcheck.sh Nxx <module>`
-  (all declarations must report SIG MATCH), then `scratch/finish.py Bxx Lib|Center "<focused>" "<module>" "<msg>"`.
+- Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section
+  "Final check and closure lines"). A K4 recert against the amended K1/K3 ledgers follows later.
 
 ## Blocked
 - none
