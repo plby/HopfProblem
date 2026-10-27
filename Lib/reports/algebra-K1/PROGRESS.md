@@ -127,8 +127,14 @@ dump generator: `python3 mkdump.py X.lean /abs/out.txt` then `lake.sh env lean X
   and lands in `CentralQuotient`; audit probes for the two new outputs appended) — see git log
   ("State the central quotient of the deck group as a quotient group abbreviation").
 
+- B08 (N33: `squareZeroBlockEquiv`, `squareZeroBlockEquiv_apply`, `squareZero_block` without
+  `[Module.Free ℤ K] [Module.Finite ℤ K]`; proofs unchanged, green first try; N30–N32, N34
+  re-elaborated, 36/36 signatures, 36/36 axiom lists within the three) — see git log ("State the block
+  coordinates of a square-zero endomorphism without lattice instances").
+
 ### Next
-- B08 (N33), B14 (N47 rebuild), comprehensive gate, receipt section.
+- B14 (N47: rebuilt green after B08, 8/8 signatures and axioms; optional `Submodule.ker_liftQ`
+  polish of the kernel conjunct), comprehensive gate, receipt section.
 
 ### Blocked
 - none.
