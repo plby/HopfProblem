@@ -44,6 +44,7 @@ Summary of the missing ones:
 | B20 | (commit `B20` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.CyclicAffine` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B21 | (commit `B21` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.FreeProduct.Torsion` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 | B22 | (commit `B22` subject in `git log`) | 2/2 | `lake.sh build Lib.Topology.Covering.FreeProductDiagonal` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B26 | (commit `B26` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.InvariantTransvection` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -53,6 +54,7 @@ Summary of the missing ones:
   `Pow.Real` (it imports it) because the limit `r^a → 0` uses `Real.continuousAt_rpow_const`. No public
   output changes.
 - B20: the recorded imports do not provide `NormedSpace` or `≃L`; `Mathlib.Analysis.Normed.Module.Basic` and `Mathlib.Topology.Algebra.Module.Equiv` are added. `hA`, `hM`, `hv` are recorded hypotheses the proof does not need (`linter.unusedVariables` off for the declaration).
+- B26: the recorded `open Set Function Filter Topology` does not elaborate with the recorded import (no `Topology` namespace); the file opens `Set Function Filter`.
 
 ## Returns and supplier waits
 

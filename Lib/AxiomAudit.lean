@@ -15170,3 +15170,16 @@ is an evidence command rather than library content.
 #print axioms FreeProductDiagonal.free_proper_diagonal
 #check @FreeProductDiagonal.quotient_cover
 #print axioms FreeProductDiagonal.quotient_cover
+
+/-! ## Smooth filling gauge: `Lib.LinearAlgebra.InvariantTransvection` (B26) -/
+
+#check @InvariantTransvection.centralizes
+#print axioms InvariantTransvection.centralizes
+#check @InvariantTransvection.determinant
+#print axioms InvariantTransvection.determinant
+#check @InvariantTransvection.laws
+#print axioms InvariantTransvection.laws
+#check @InvariantTransvection.preserves_form
+#print axioms InvariantTransvection.preserves_form
+#check @InvariantTransvection.shear
+#print axioms InvariantTransvection.shear

@@ -912,6 +912,7 @@ import Lib.Geometry.Manifold.SmoothLocalization
 import Lib.Geometry.Manifold.Flow.Continuation
 import Lib.Topology.Covering.CyclicAffine
 import Lib.Topology.Covering.FreeProductDiagonal
+import Lib.LinearAlgebra.InvariantTransvection
 
 /-!
 # Reusable V10 Section 6 library
