@@ -146,6 +146,7 @@ import Center.Native.Algebra.NoetherComplement.Deck
 import Center.Native.Algebra.NoetherComplement.KernelTorus
 import Center.Native.Algebra.NoetherComplement.Cusp
 import Center.Native.Algebra.NoetherComplement.Gauge
+import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2595,3 +2596,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.boundaryClass
 #check @Center.Native.Algebra.NoetherComplement.boundaryClass_containment
 #print axioms Center.Native.Algebra.NoetherComplement.boundaryClass_containment
+
+/-! ## `Center.Native.Algebra.NoetherComplement.GaugeGenerator` (Noether complement B46) -/
+
+#check @Center.Native.Algebra.NoetherComplement.gaugeCocycle
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeCocycle
+#check @Center.Native.Algebra.NoetherComplement.gaugeCocycle_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeCocycle_values
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection_equivariant
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection_equivariant
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection_charge
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection_charge
+#check @Center.Native.Algebra.NoetherComplement.gaugeTranslation
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation
+#check @Center.Native.Algebra.NoetherComplement.gaugeTranslation_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation_values

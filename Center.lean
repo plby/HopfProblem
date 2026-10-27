@@ -148,6 +148,7 @@ import Center.Native.Algebra.NoetherComplement.Deck
 import Center.Native.Algebra.NoetherComplement.KernelTorus
 import Center.Native.Algebra.NoetherComplement.Cusp
 import Center.Native.Algebra.NoetherComplement.Gauge
+import Center.Native.Algebra.NoetherComplement.GaugeGenerator
 
 /-!
 # `Center`: material specific to the center construction
