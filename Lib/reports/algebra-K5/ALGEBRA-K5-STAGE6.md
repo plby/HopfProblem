@@ -41,6 +41,7 @@ Summary of the missing ones:
 | B16 | (adoption; commit `B16` subject in `git log`) | 27/27 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B23 | (adoption; commit `B23` subject in `git log`) | 2/2 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
 | B28 | (adoption; commit `B28` subject in `git log`) | 40/40 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B20 | (commit `B20` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.CyclicAffine` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -49,6 +50,7 @@ Summary of the missing ones:
   `BigOperators Matrix` only. `Mathlib.Analysis.SpecialFunctions.Pow.Continuity` replaces
   `Pow.Real` (it imports it) because the limit `r^a → 0` uses `Real.continuousAt_rpow_const`. No public
   output changes.
+- B20: the recorded imports do not provide `NormedSpace` or `≃L`; `Mathlib.Analysis.Normed.Module.Basic` and `Mathlib.Topology.Algebra.Module.Equiv` are added. `hA`, `hM`, `hv` are recorded hypotheses the proof does not need (`linter.unusedVariables` off for the declaration).
 
 ## Returns and supplier waits
 

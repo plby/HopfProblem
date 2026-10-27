@@ -15153,3 +15153,8 @@ is an evidence command rather than library content.
 #print axioms FlowConstruction.compact_trajectory_continuation
 #check @FlowConstruction.exists_smooth_local_flow
 #print axioms FlowConstruction.exists_smooth_local_flow
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.CyclicAffine` (B20) -/
+
+#check @AffineCyclicAction.coprime_charge_no_fixed_point
+#print axioms AffineCyclicAction.coprime_charge_no_fixed_point

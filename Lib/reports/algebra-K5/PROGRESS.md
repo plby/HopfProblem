@@ -16,6 +16,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B16 external adoption (K3 landed outputs) — receipt-only commit.
 - B23 external adoption (K3 landed outputs) — receipt-only commit.
 - B28 external adoption (K3 landed outputs) — receipt-only commit.
+- B20 `Lib.Topology.Covering.CyclicAffine` — committed (subject in `git log`).
 
 ## In progress
 
