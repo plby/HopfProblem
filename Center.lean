@@ -138,6 +138,7 @@ import Center.Native.Complex.CoefficientTorsor
 import Center.Native.Complex.CoefficientLine
 import Center.Native.Complex.FirstExtension
 import Center.Native.Complex.SecondExtension
+import Center.Native.Complex.Nondegeneracy
 
 /-!
 # `Center`: material specific to the center construction

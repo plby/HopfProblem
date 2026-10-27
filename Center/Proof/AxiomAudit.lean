@@ -136,6 +136,7 @@ import Center.Native.Complex.CoefficientTorsor
 import Center.Native.Complex.CoefficientLine
 import Center.Native.Complex.FirstExtension
 import Center.Native.Complex.SecondExtension
+import Center.Native.Complex.Nondegeneracy
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2474,3 +2475,34 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeCoefficientFrame_generators
 #check @Center.Native.Complex.nativeCuspRegular_of_sphere_germ
 #print axioms Center.Native.Complex.nativeCuspRegular_of_sphere_germ
+
+/-! ## The native discriminant and its minimum -/
+
+#check @Center.Native.Complex.nativeDiscriminant
+#print axioms Center.Native.Complex.nativeDiscriminant
+#check @Center.Native.Complex.discriminant_transform_invariant
+#print axioms Center.Native.Complex.discriminant_transform_invariant
+#check @Center.Native.Complex.nativeDiscriminant_invariant
+#print axioms Center.Native.Complex.nativeDiscriminant_invariant
+#check @Center.Native.Complex.coarseDiscriminant
+#print axioms Center.Native.Complex.coarseDiscriminant
+#check @Center.Native.Complex.coarseDiscriminant_mk
+#print axioms Center.Native.Complex.coarseDiscriminant_mk
+#check @Center.Native.Complex.coarseDiscriminant_continuous
+#print axioms Center.Native.Complex.coarseDiscriminant_continuous
+#check @Center.Native.Complex.nativeDiscriminant_uniform_divergence
+#print axioms Center.Native.Complex.nativeDiscriminant_uniform_divergence
+#check @Center.Native.Complex.coarseDiscriminant_cusp_divergence
+#print axioms Center.Native.Complex.coarseDiscriminant_cusp_divergence
+#check @Center.Native.Complex.nativeDiscriminant_minimum_exists
+#print axioms Center.Native.Complex.nativeDiscriminant_minimum_exists
+#check @Center.Native.Complex.nativeDiscriminantMinimum
+#print axioms Center.Native.Complex.nativeDiscriminantMinimum
+#check @Center.Native.Complex.AdmissibleConstant
+#print axioms Center.Native.Complex.AdmissibleConstant
+#check @Center.Native.Complex.shiftedSecond
+#print axioms Center.Native.Complex.shiftedSecond
+#check @Center.Native.Complex.admissibleConstant_iff
+#print axioms Center.Native.Complex.admissibleConstant_iff
+#check @Center.Native.Complex.admissibleConstant_nonempty_open
+#print axioms Center.Native.Complex.admissibleConstant_nonempty_open

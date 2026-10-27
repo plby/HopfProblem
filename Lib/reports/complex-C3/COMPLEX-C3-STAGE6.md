@@ -7713,7 +7713,7 @@ completed successfully (9675 jobs), and the audits completed successfully
 
 ### N23 — the normalized second affine function
 
-**Complete in this boundary commit.** All ten frozen outputs are implemented in
+**Complete in `b200828f`.** All ten frozen outputs are implemented in
 `Center/Native/Complex/SecondExtension.lean` with the sole recorded import.
 The finite cyclic transformations define a holomorphic additive cocycle for the
 native free product. Cyclic averages give local affine sections at finite points;
@@ -7791,4 +7791,59 @@ example : ∀ (t u v : ℂ) (ht : t ≠ 0),
     firstTransform p.1 p.2.1 p.2.2 = (t+1,u,v-1) := @native_transform_product
 end Center.Native.Complex
 end
+```
+
+
+### N26 — the discriminant and its attained minimum
+
+**Complete in this boundary commit.** All fourteen exact outputs are implemented
+in `Center/Native/Complex/Nondegeneracy.lean`, with the two recorded imports.
+The imaginary-square identity proves discriminant invariance under the two
+generators, and native group induction gives invariance everywhere. Holomorphicity
+gives continuity on the coarse quotient. The scalar lift's cusp correction and
+the second function's corrected cusp germ are bounded; their bounds and the
+negative imaginary part of the scalar lift give uniform discriminant divergence.
+N18's high-cusp representatives transfer this to the compactified coarse sphere.
+The existing minimum theorem gives an attained minimum; the constant shift adds
+exactly its imaginary part, yielding the exact nonempty open admissible half-plane.
+The only additional helper is private. No hypothesis, supplier change or return.
+
+```text
+14 public headers and 4 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.Nondegeneracy
+Build completed successfully (9079 jobs).
+Separate importing consumer: 14 full written types and 4 representation equations, exit 0
+Two full written supplier certificates: exit 0
+14 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9606 jobs).
+1004 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+closure of Center.Native.Complex.secondAffineFunction: 77254 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.secondAffineFunction: 77254 constants, 0 from modules with prefix Hopf
+```
+
+The last two lines complete the N23 closure checks. Source SHA-256:
+`16a1f2eaa1b172e3c204e7776bed798be3ac5c7df550886e44303bafbcfb633b`.
+**37 of 51 boundaries are complete.** Next: N27, the native period plane and
+finite stabilizer characters, followed by N28, N29, N30, N33, N35, N38, N40,
+N41, N44, N45, N46, N47 and N48. Final comprehensive checks and the PeriodPlane
+closure remain due.
+
+#### Actual supplier signatures used by N26
+
+The following literal-type importing certificate compiled successfully; earlier
+supplier certificates remain in force.
+
+```lean
+import Center.Native.Complex.Nondegeneracy
+example : Function.Surjective Center.Native.baseMk := @Center.Native.baseMk_surjective
+example : ∀ {K : Type u} [TopologicalSpace K] [CompactSpace K]
+    [T2Space K] (D : Set K) (hD : D.Finite) (hDn : D.Nonempty)
+    (hX : Dᶜ.Nonempty) (f : {x : K // x ∉ D} → ℝ) (hf : Continuous f)
+    (hdiv : ∀ A : ℝ, ∃ V : Set K, IsOpen V ∧ D ⊆ V ∧
+      ∀ x : {x : K // x ∉ D}, x.val ∈ V → A < f x),
+    ∃ x : {x : K // x ∉ D}, (∀ y, f x ≤ f y) ∧
+      ∀ c : ℂ, (∀ y, 0 < f y + c.im) ↔ -f x < c.im := @ComplexGeometry.minimum_of_divergence
 ```
