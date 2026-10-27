@@ -1,10 +1,10 @@
 # Native period plane: Stage 6 progress
 
-Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-5`.
-Resumed base `dda1dd64cba88bc2cadc041df5a34dd40a0f4d3d`.
+Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-6`.
+Resumed base `d70e201dd836e1f42fd2d86d35c4bf402b5df422`.
 Frozen amended ledger SHA-256 `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
 Full receipt: `COMPLEX-C3-STAGE6.md` beside this file; historical first-seat sections are retained.
-Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
+Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
 
 ## Done
 
@@ -74,22 +74,29 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-5/scratch/`.
 
 - C3-N11: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`. All 48 retained outputs; focused build 8733 jobs; importing consumer exit 0; 21 headers, 16 literal types and six representation equations checked; all axiom sets permitted.
 
+- C3-N18: this boundary commit, `Construct the native coefficient line and first affine torsor`.
+  All 15 exact outputs; focused build 9070 jobs; 15 full written importing types pass;
+  15 public axiom sets permitted; union closure 72686 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`.
+  Registered roots/audit: 9598 jobs. No new hypothesis or return.
+
 ## In progress
 
-Resumed 2026-10-26 (fifth seat, ledger 33a44f16…). All input hashes and HEAD match.
-30 boundaries complete. N50 and N51 have their exact frozen interfaces.
-All five amended landed-boundary reconciliations are complete.
-Restricted N11 is complete, including sphere torsor existence and exact polynomial freedom.
-N18 is in progress. Its record and source P023–P024 have been read.
-`N18-PREFIX.md` (commit `8ec9daeb`) preserves four exact definitions and 27 checked private declarations
-for the affine action, holomorphic coefficients, cocycle laws, and cusp invariance.
-The local-frame construction, line/torsor records and section equivalences remain.
-All 31 prefix axiom sets are permitted. No production N18 module exists yet.
+### Resumed 2026-10-27 (sixth seat)
+
+31 of 51 boundaries are complete. N18 has its complete frozen implementation, both section
+equivalences, all three frame equations, root registration, public axiom probes and a passing
+separate importing consumer. The original 31 and intermediate 80 declarations remain verbatim
+in `Center/Native/Complex/CoefficientTorsor.lean`; `N18-PREFIX.md` points there.
+
+Next boundary: N19 (derivative-ratio rule). Its record and P025 have been read; no N19 source
+has been added. Existing meromorphic-normal-form and derivative/order suppliers are being
+inspected. No current return. The stale initial Cousin cache was rebuilt without source changes.
+All 32 supplemental N18 supplier certificates pass.
 
 ## Next
 
 Continue in frozen order:
-N18, N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
+N19, N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35,
 N38, N40, N41, N44, N45, N46, N47, N48.
 
 ## Blocked

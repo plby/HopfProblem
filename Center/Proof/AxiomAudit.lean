@@ -132,6 +132,7 @@ import Center.Native.Algebra.SquareZeroQuotient
 import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
+import Center.Native.Complex.CoefficientTorsor
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2344,3 +2345,34 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.scalarLift_finite_marking
 #check @Center.Native.Complex.scalarLift_cusp
 #print axioms Center.Native.Complex.scalarLift_cusp
+
+#check @Center.Native.Complex.CuspRegular
+#print axioms Center.Native.Complex.CuspRegular
+#check @Center.Native.Complex.HomogeneousCondition
+#print axioms Center.Native.Complex.HomogeneousCondition
+#check @Center.Native.Complex.FirstAffineCondition
+#print axioms Center.Native.Complex.FirstAffineCondition
+#check @Center.Native.Complex.nativeCoefficientLine
+#print axioms Center.Native.Complex.nativeCoefficientLine
+#check @Center.Native.Complex.nativeCoefficientFrame
+#print axioms Center.Native.Complex.nativeCoefficientFrame
+#check @Center.Native.Complex.nativeFirstTorsor
+#print axioms Center.Native.Complex.nativeFirstTorsor
+#check @Center.Native.Complex.nativeFirstLocalSolution
+#print axioms Center.Native.Complex.nativeFirstLocalSolution
+#check @Center.Native.Complex.nativeHomogeneousSectionEquiv
+#print axioms Center.Native.Complex.nativeHomogeneousSectionEquiv
+#check @Center.Native.Complex.nativeHomogeneousSectionEquiv_apply
+#print axioms Center.Native.Complex.nativeHomogeneousSectionEquiv_apply
+#check @Center.Native.Complex.nativeFirstSectionEquiv
+#print axioms Center.Native.Complex.nativeFirstSectionEquiv
+#check @Center.Native.Complex.nativeFirstSectionEquiv_apply
+#print axioms Center.Native.Complex.nativeFirstSectionEquiv_apply
+#check @Center.Native.Complex.nativeEllipticCoordinate
+#print axioms Center.Native.Complex.nativeEllipticCoordinate
+#check @Center.Native.Complex.nativeCoefficient_finite_frames
+#print axioms Center.Native.Complex.nativeCoefficient_finite_frames
+#check @Center.Native.Complex.nativeCoefficient_cusp_frame
+#print axioms Center.Native.Complex.nativeCoefficient_cusp_frame
+#check @Center.Native.Complex.nativeCoefficient_frame_overlap
+#print axioms Center.Native.Complex.nativeCoefficient_frame_overlap

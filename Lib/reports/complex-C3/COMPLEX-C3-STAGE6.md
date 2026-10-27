@@ -6974,3 +6974,316 @@ interfaces, then continue N19 onward. There is no current Stage-5 or Stage-1–3
 and no new registered hypothesis. The final `Center.Native.Complex.PeriodPlane`
 output and its two target closure checks remain due at packet completion. These
 current check results do not assert that the final target exists.
+
+
+## Resumed 2026-10-27 (sixth seat)
+
+Model: GPT-6 (Codex), effort xhigh. Worktree `/home/goblin/hopf-stage6-complex-C3-6`,
+branch `seat/stage6-complex-C3-6`. The collaboration protocol, Stage 6, Stage 7,
+exact Axis-5/Axis-6 handoff, inherited brief, both amendment receipts and supplier
+rulings (a)/(f) were read before implementation. No other worktree is writable.
+
+Verified before editing:
+
+```text
+HEAD = seat/stage6-complex-C3-5 = d70e201dd836e1f42fd2d86d35c4bf402b5df422
+ledger SHA-256 = 33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea
+textbook SHA-256 = 006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df
+decomposition SHA-256 = 93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951
+git status --short = ?? SEAT.md
+```
+
+The standing seat rule selects `/home/goblin/seats/stage6-complex-C3-6/scratch/`
+over the inherited job-scratch paths. All Lake calls use this seat's guarded wrapper,
+cores 16–19 and the required safe-directory environment. `SEAT.md` is untracked
+at entry and will not be committed. No rebase, merge or push.
+
+N18's checked prefix has been restored to scratch. The 30 landed boundaries remain
+unchanged; this resumption starts at N18's local frames and descent.
+
+### N18 local constructions and supplier cache
+
+The restored prefix compiled with exit 0. The extension in seat scratch constructs centered-disc
+inverses, the exact rotations of both native generators, local cyclic affine solutions and
+eigenframes, equivariant holomorphic extension over translates, regular and cusp frames, and
+elliptic frames on saturated discs. It also constructs analytic coarse-coordinate germs and
+transfers coefficients through their local inverses. These remain private proof material for
+N18, not a completed boundary.
+
+The first check using `sphereAtlas` exposed a stale `Lib.Analysis.Complex.Cousin.olean` dated
+2026-10-11, while its source is the resumed N11 implementation. Rebuilding the two supplier
+targets through the guarded wrapper precedes the final combined-prefix check. No source
+interface change or Stage-5 return is inferred from a stale build artifact.
+
+### Actual supplier signatures — sixth-seat N18 local geometry
+
+All 23 full written types below were checked against actual current-HEAD constants in a
+separate file importing exactly N18's three recorded modules. `#check @...` first printed the
+types; these explicit `example` certificates then compiled with exit 0. Four printed upper
+half-plane coercions needed an explicit `: ℂ` target to re-elaborate; no binder or type changed.
+The previously certified affine-action, scalar-lift and cyclic-descent suppliers remain inputs.
+
+```text
+lake.sh build Lib.Analysis.Complex.Cousin Center.Native.Complex.ScalarLift
+Build completed successfully (9068 jobs).
+lake.sh env lean scratch/N18SupplierTypes.lean
+exit 0; 23 signatures
+lake.sh env lean scratch/N18SupplierCertificates.lean
+exit 0; 23 full written type certificates
+lake.sh env lean scratch/N18Prefix.lean
+exit 0; 80 declarations, no warnings
+4 recorded definition bodies and binders match the frozen N18 record
+Original 31-declaration prefix retained verbatim
+```
+
+The certificate source is preserved here:
+
+```lean
+-- Model: GPT-6 (Codex), effort xhigh.
+import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Analysis.Complex.Cousin
+import Center.Native.Complex.ScalarLift
+set_option linter.unusedVariables false
+noncomputable section
+universe u_1
+
+example : ∀ (p z : UpperHalfPlane),
+  Ne.{1} (HSub.hSub.{0, 0, 0} (↑z) ((starRingEnd.{0} ℂ) ↑p)) 0 := @ComplexGeometry.triangleCornerCoordinate_denominator_ne
+
+example : UpperHalfPlane → ℂ → ℂ := @ComplexGeometry.triangleDiscInverse
+
+example : ∀ (p : UpperHalfPlane) {w : ℂ},
+  LT.lt.{0} (norm.{0} w) 1 → LT.lt.{0} 0 (ComplexGeometry.triangleDiscInverse p w).im := @ComplexGeometry.triangleDiscInverse_im_pos
+
+example : ∀ (p z : UpperHalfPlane),
+  Eq.{1} (ComplexGeometry.triangleDiscInverse p (ComplexGeometry.triangleCornerCoordinate p 1 z)) ↑z := @ComplexGeometry.triangleDiscInverse_coordinate
+
+example : ∀ (p : UpperHalfPlane) {w : ℂ} (hw : LT.lt.{0} (norm.{0} w) 1),
+  Eq.{1}
+    (ComplexGeometry.triangleCornerCoordinate p 1
+      { coe := ComplexGeometry.triangleDiscInverse p w, coe_im_pos := ComplexGeometry.triangleDiscInverse_im_pos p hw })
+    w := @ComplexGeometry.triangleCoordinate_discInverse
+
+example : ∀ (p z : UpperHalfPlane) (u : ℂ),
+  Eq.{1} (ComplexGeometry.triangleCornerCoordinate p u z)
+    (HMul.hMul.{0, 0, 0} u (ComplexGeometry.triangleCornerCoordinate p 1 z)) := @ComplexGeometry.triangleCornerCoordinate_factor
+
+example : ∀ (p : UpperHalfPlane) (u : ℂ),
+  Eq.{1} (ComplexGeometry.triangleCornerCoordinate p u p) 0 := @ComplexGeometry.triangleCornerCoordinate_center
+
+example : ∀ (p : UpperHalfPlane) {u : ℂ},
+  Ne.{1} u 0 → Function.Injective.{1, 1} (ComplexGeometry.triangleCornerCoordinate p u) := @ComplexGeometry.triangleCornerCoordinate_injective
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (p : UpperHalfPlane),
+  Membership.mem.{0, 0} (frontier.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T)) p →
+    ∃ k,
+      LT.lt.{0} 0 k ∧
+        (Eq.{1} p (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) → Eq.{1} k m) ∧
+          (Eq.{1} p (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) → Eq.{1} k n) ∧
+            (Ne.{1} p (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) →
+                Ne.{1} p (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) → Eq.{1} k 1) ∧
+              ∃ u,
+                Eq.{1} (norm.{0} u) 1 ∧
+                  ∃ A,
+                    AnalyticAt.{0, 0, 0} ℂ A 0 ∧
+                      Ne.{1} (deriv.{0, 0} A 0) 0 ∧
+                        Filter.EventuallyEq.{0, 0} (nhds.{0} p) (ComplexGeometry.trianglePlaneLift.{u_1} T) fun z =>
+                          A (HPow.hPow.{0, 0, 0} (ComplexGeometry.triangleCornerCoordinate p u z) k) := @ComplexGeometry.trianglePlaneLift_boundary_germ.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (p : UpperHalfPlane),
+  Ne.{1} (ComplexGeometry.trianglePlaneLift.{u_1} T p) 0 →
+    Ne.{1} (ComplexGeometry.trianglePlaneLift.{u_1} T p) 1 →
+      Ne.{1}
+        (deriv.{0, 0} (Function.comp.{1, 1, 1} (ComplexGeometry.trianglePlaneLift.{u_1} T) ↑UpperHalfPlane.ofComplex)
+          ↑p)
+        0 := @ComplexGeometry.trianglePlaneLift_deriv_ne_zero.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  ∃ ε Y,
+    LT.lt.{0} 0 ε ∧
+      LE.le.{0} (ComplexGeometry.ReflectedTriangle.height.{u_1} T) Y ∧
+        ∃ u,
+          AnalyticOnNhd.{0, 0, 0} ℂ u (Metric.ball.{0} 0 ε) ∧
+            Ne.{1} (u 0) 0 ∧
+              ∀ (z : UpperHalfPlane),
+                LT.lt.{0} Y (((ComplexGeometry.ReflectedTriangle.cusp.{u_1} T) z : ℂ)).im →
+                  LT.lt.{0} (norm.{0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)) ε ∧
+                    Eq.{1} (Inv.inv.{0} (ComplexGeometry.triangleCoordinate.{u_1} T z))
+                      (HMul.hMul.{0, 0, 0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)
+                        (u (ComplexGeometry.triangleCuspExponential.{u_1} T z))) := @ComplexGeometry.triangleCoordinate_primitive_pole.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    ∃ Y,
+      LE.le.{0} (ComplexGeometry.ReflectedTriangle.height.{u_1} T) Y ∧
+        ∀ (z : UpperHalfPlane),
+          LT.lt.{0} Y (((ComplexGeometry.ReflectedTriangle.cusp.{u_1} T) z : ℂ)).im →
+            LT.lt.{0} (norm.{0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)) ε := @ComplexGeometry.triangleCusp_exponential_small.{u_1}
+
+example : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] →
+      {m n : ℕ} →
+        ComplexGeometry.ReflectedTriangle.{u_1} G m n →
+          Equiv.{1, 1} (MulAction.orbitRel.Quotient.{u_1, 0} G UpperHalfPlane) ℂ := @ComplexGeometry.trianglePlaneEquiv.{u_1}
+
+example : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] →
+      {m n : ℕ} →
+        ComplexGeometry.ReflectedTriangle.{u_1} G m n →
+          Homeomorph.{0, 0} (MulAction.orbitRel.Quotient.{u_1, 0} G UpperHalfPlane) ℂ := @ComplexGeometry.trianglePlaneHomeomorph.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  Eq.{1} (ComplexGeometry.triangleCoordinate.{u_1} T) (ComplexGeometry.trianglePlaneLift.{u_1} T) := @ComplexGeometry.triangleCoordinate_eq.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (z w : UpperHalfPlane),
+  Eq.{1} (ComplexGeometry.triangleCoordinate.{u_1} T z) (ComplexGeometry.triangleCoordinate.{u_1} T w) ↔
+    Eq.{1} (ComplexGeometry.triangleOrbit.{u_1} G z) (ComplexGeometry.triangleOrbit.{u_1} G w) := @ComplexGeometry.triangleCoordinate_orbits.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  (Membership.mem.{0, 0} (closure.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T))
+        (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) ∧
+      Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 0) (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) ∧
+        Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 1) (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T)) ∧
+    Membership.mem.{0, 0} (closure.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T))
+        (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) ∧
+      Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 1) (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) ∧
+        Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 2) (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) := @ComplexGeometry.triangle_vertex_properties.{u_1}
+
+example : ∀ {F : ℂ → ℂ} {z : ℂ},
+  ContDiffAt.{0, 0, 0} ℂ 1 F z → AnalyticAt.{0, 0, 0} ℂ F z := @ComplexGeometry.liftGerm_contDiffAt_analytic
+
+example : ∀ (z : UpperHalfPlane),
+  Ne.{1} (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ z)
+      (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ Center.Native.Complex.nativeFirstPoint) →
+    Ne.{1} (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ z)
+        (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ Center.Native.Complex.nativeSecondPoint) →
+      Eq.{1} (MulAction.stabilizer.{0, 0} Center.Native.Γ z) Bot.bot.{0} := @Center.Native.Complex.nativeTriangle_other_stabilizers
+
+example : ∀ (g : Center.Native.Γ),
+  (∃ z,
+      LT.lt.{0} 2 ((Center.Native.Complex.nativeTriangleCusp z : ℂ)).im ∧
+        LT.lt.{0} 2 ((Center.Native.Complex.nativeTriangleCusp (HSMul.hSMul.{0, 0, 0} g z) : ℂ)).im) →
+    Membership.mem.{0, 0} (Subgroup.zpowers.{0} (Inv.inv.{0} (HMul.hMul.{0, 0, 0} Center.Native.a₁ Center.Native.a₂))) g := @Center.Native.Complex.nativeTriangleCusp_precisely_invariant
+
+example : Eq.{1}
+  (MulAction.stabilizer.{0, 0} Center.Native.Γ Center.Native.Complex.nativeFirstPoint)
+  (Subgroup.zpowers.{0} Center.Native.a₁) := @Center.Native.Complex.nativeTriangle_first_stabilizer
+
+example : Eq.{1}
+  (MulAction.stabilizer.{0, 0} Center.Native.Γ Center.Native.Complex.nativeSecondPoint)
+  (Subgroup.zpowers.{0} Center.Native.a₂) := @Center.Native.Complex.nativeTriangle_second_stabilizer
+
+example : ∀ (a B : ℝ) {c : ℝ},
+  LT.lt.{0} 0 c →
+    ∃ R,
+      GT.gt.{0} R 0 ∧
+        ∀ (q : ℂ),
+          Membership.mem.{0, 0} (Metric.ball.{0} 0 R) q →
+            Ne.{1} q 0 → LT.lt.{0} B (RiemannBoundary.logHalfStrip a c q).im := @RiemannBoundary.exists_logHalfStrip_height_radius
+
+end
+```
+
+### Actual supplier signatures — sixth-seat sphere charts
+
+The following nine further current-HEAD sphere-chart types were printed by `#check @...` and
+certified by these full written importing examples (exit 0). The explicit local charted-space
+instance in `affineMap_holomorphic` is retained. Together with the 23 earlier certificates,
+all 32 supplemental supplier types pass. These are landed HEAD inputs under ruling (f).
+
+```lean
+-- Model: GPT-6 (Codex), effort xhigh.
+import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Analysis.Complex.Cousin
+import Center.Native.Complex.ScalarLift
+noncomputable section
+open Manifold
+open scoped ContDiff
+universe u
+example : ∀ {Y : Type u} [TopologicalSpace Y] (A : TwoAffineCharts Y) [T2Space Y],
+    Topology.IsOpenEmbedding A.right := @TwoAffineCharts.right_isOpenEmbedding
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool),
+    (A.parametrization b).target = Set.range (A.affineMap b) := @TwoAffineCharts.parametrization_target
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool) (z : ℂ),
+    (A.parametrization b).symm (A.affineMap b z)=z := @TwoAffineCharts.parametrization_symm_apply
+example : ∀ {Y : Type u} [TopologicalSpace Y] (A : TwoAffineCharts Y) (z w : ℂ),
+    A.left z=A.right w ↔ z ≠ 0 ∧ w=z⁻¹ := @TwoAffineCharts.cross_eq_iff
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool),
+    letI := A.chartedSpace
+    ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ω (A.affineMap b) :=
+  @TwoAffineCharts.affineMap_holomorphic
+example : RiemannSphere.infinityParametrization 0=((OnePoint.infty):RiemannSphere) :=
+  RiemannSphere.infinityParametrization_zero
+example : ∀ {z : ℂ}, z ≠ 0 → RiemannSphere.infinityParametrization z=(z⁻¹:ℂ) :=
+  @RiemannSphere.infinityParametrization_of_ne
+example : Continuous RiemannSphere.infinityParametrization := RiemannSphere.infinityParametrization_continuous
+example : TwoAffineCharts RiemannSphere := RiemannSphere.standardCharts
+end
+```
+
+### N18 — native coefficient line and first affine torsor
+
+**Complete in this boundary commit.** All 15 frozen outputs are implemented in
+`Center/Native/Complex/CoefficientTorsor.lean`. The module has the three recorded ordinary
+imports and the exact namespace, opens and noncomputable context. Its public API is precisely
+the recorded 15 names. All other source declarations are private (142 declarations, including
+two inhabited internal records). `Center.lean` imports the module, and
+`Center/Proof/AxiomAudit.lean` has a type and axiom probe for every recorded output.
+
+This is the formal image of P023–P024. The finite-order affine actions yield the native
+multiplier and shift cocycles. Proper-action slices, cyclic averaging/eigenframes, and the
+precisely invariant cusp strip supply regular, elliptic and cusp frames and affine origins.
+The primitive finite/cusp coarse-coordinate germs give local coefficient descent. Those
+coefficients glue uniquely on an open sphere cover, with zero extension outside each
+cover element. Their ratios and affine differences give the line and torsor transition
+cocycles. Gluing and descent give both section equivalences, their application formulas,
+and the finite, cusp and overlap frame equations. No additional mathematical hypothesis
+is assumed; `NativeLocalFrame` has a proved inhabitant at every sphere point.
+
+The original 31-declaration prefix and the intermediate 80-declaration prefix occur
+verbatim in the production source. `N18-PREFIX.md` now points there. No legacy analytic
+source was read or used, and no supplier implementation was changed. The stale Cousin
+cache was resolved by the guarded 9068-job supplier rebuild recorded above.
+
+```text
+Full source check: exit 0, no warnings
+15 public signatures: exact textual comparison PASS (whitespace ignored)
+4 recorded definition bodies: exact textual comparison PASS (whitespace ignored)
+Original 31 and intermediate 80 declarations: verbatim PASS
+lake.sh build Center.Native.Complex.CoefficientTorsor
+Build completed successfully (9070 jobs).
+lake.sh env lean scratch/N18Interface.lean
+exit 0; 15 full written frozen types, separate importing consumer
+lake.sh env lean scratch/N18Audit.lean
+exit 0; 15 public axiom sets, all within [propext, Classical.choice, Quot.sound]
+N18 outputs: 15 roots, 72686 constants, Shared.Proof.LCP 0, Hopf 0
+32 full written supplemental supplier certificates: exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9598 jobs).
+All reported registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Production proof-stand-in scan: 0
+git diff --check: PASS
+```
+
+Production source SHA-256:
+`1d7b745703e7012131cfebe8de0ac5235b9f0f0bed704cb0a10346d7c43bf61d`.
+No return or added hypothesis. **31 of 51 boundaries are complete.** Continue with N19,
+then N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41,
+N44, N45, N46, N47, N48. The final PeriodPlane target and its closure remain due.

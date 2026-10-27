@@ -134,6 +134,7 @@ import Center.Native.Algebra.SquareZeroQuotient
 import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
+import Center.Native.Complex.CoefficientTorsor
 
 /-!
 # `Center`: material specific to the center construction
