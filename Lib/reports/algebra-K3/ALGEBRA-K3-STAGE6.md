@@ -1370,8 +1370,8 @@ the consumer prints 320 `[propext, Classical.choice, Quot.sound]` lines and one 
 ### Final check (head `9ab1c106` + this receipt)
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
-  `Build completed successfully (10018 jobs).` 7693 axiom lines (6594 Lib audit, 971 Center audit, 128
-  Unused): 7379 × `[propext, Classical.choice, Quot.sound]`, 221 × `[propext, Quot.sound]`, 49 ×
+  `Build completed successfully (10018 jobs).` 7701 axiom lines (6599 Lib audit, 971 Center audit, 131
+  Unused; wrapped multi-line axiom lists counted once): 7387 × `[propext, Classical.choice, Quot.sound]`, 221 × `[propext, Quot.sound]`, 49 ×
   `[propext]`, 3 × `[Quot.sound]`, 41 × none; nothing outside the allowed three, no `sorryAx`.
 - chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9683 jobs).`;
   only the sanctioned `Challenge.lean:42:8` `sorry` warning.
