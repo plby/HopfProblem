@@ -15064,3 +15064,16 @@ is an evidence command rather than library content.
 #print axioms Glue.contMDiffAt_extChartAt_comp_of_eventuallyEq
 #check @Glue.homeomorph_chartAt_eventuallyEq
 #print axioms Glue.homeomorph_chartAt_eventuallyEq
+
+/-! ## Mapping-torus translations: outputs recorded by the 2026-10-27 amendment, `Lib.Topology.Gluing.OpenEmbedding` (B28) -/
+
+#check @Glue.capMap
+#print axioms Glue.capMap
+#check @Glue.capMap_apply
+#print axioms Glue.capMap_apply
+#check @Glue.capMap_of_not_mem
+#print axioms Glue.capMap_of_not_mem
+#check @Glue.capMap_of_mem
+#print axioms Glue.capMap_of_mem
+#check @Glue.continuous_capMap
+#print axioms Glue.continuous_capMap
