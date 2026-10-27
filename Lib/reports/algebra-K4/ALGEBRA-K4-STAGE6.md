@@ -54,7 +54,8 @@ representation bodies.
 | B25 | a22f9f82 | 1 | `lake.sh build Lib.Topology.Gluing.TruncatedEnd → Build completed successfully (1559 jobs).` | 1 × [propext, Classical.choice, Quot.sound] |
 | B26 | d20c0e3d | 9 | `lake.sh build Lib.Topology.Gluing.RadialRestriction → Build completed successfully (8744 jobs).` | 9 × [propext, Classical.choice, Quot.sound] |
 | B27 | b3a51895 | 2 | `lake.sh build Lib.Topology.Gluing.EqualWinding → Build completed successfully (8746 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
-| B28 | this commit | 3 | `lake.sh build Lib.Topology.Algebra.AffineTranslationConjugacy → Build completed successfully (2640 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
+| B28 | 05a1dd54 | 3 | `lake.sh build Lib.Topology.Algebra.AffineTranslationConjugacy → Build completed successfully (2640 jobs).` | 3 × [propext, Classical.choice, Quot.sound] |
+| B29 | this commit | 2 | `lake.sh build Center.Native.Algebra.NoetherComplement.BaseData → Build completed successfully (8821 jobs).` | 2 × [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -83,6 +84,12 @@ Pending.
   but `O ∖ e(A × (0,7/8])` not open, so the comparison pinned by `restrictionHomeomorph_values`
   is not open. Consumers are unaffected (N27 has `T2Space O` and a compact `D.Total c`).
   Suggestion for a later amendment: state such binders on the declaration itself.
+- **Header import additions (no type changes).** Where a recorded destination header does not make a
+  recorded dependency visible at the landed head (the section-4 aggregate modelled the K3 supplier as
+  one module, so the production header never needed to name the providing module), the seat adds the
+  single providing module as an extra `import`, and nothing else:
+  - N29 (`Center/Native/Algebra/NoetherComplement/BaseData.lean`): `import Lib.Topology.Equivariant.AffineSections`
+    for `EquivariantAffine.PreciseSlices` (not reachable from `Center.Native.Algebra.MappingTorusTranslations`).
 
 ## For the owner
 

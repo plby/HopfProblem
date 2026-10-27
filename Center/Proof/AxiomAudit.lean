@@ -133,6 +133,7 @@ import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
+import Center.Native.Algebra.NoetherComplement.BaseData
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2443,3 +2444,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.native_pfaffian
 #check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
 #print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+
+/-! ## `Center.Native.Algebra.NoetherComplement.BaseData` (Noether complement B29) -/
+
+#check @Center.Native.Algebra.NoetherComplement.base_geometry
+#print axioms Center.Native.Algebra.NoetherComplement.base_geometry
+#check @Center.Native.Algebra.NoetherComplement.finite_input
+#print axioms Center.Native.Algebra.NoetherComplement.finite_input
