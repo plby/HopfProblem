@@ -9362,6 +9362,75 @@ Build completed successfully (9630 jobs).
 git diff --check: PASS; new source proof-stand-in scan: PASS
 ```
 
-Boundary commit: this commit, `Relative filled comparison and zero framing`.
+Boundary commit: `dda5ccee`, `Relative filled comparison and zero framing`.
 **51/51 complete.** Comprehensive builds, audits, census, isolation and final
 closure checks follow; they are not yet claimed by this boundary receipt.
+
+
+## Final verification — seventh seat (2026-10-28)
+
+Model: GPT-6 (Codex), xhigh. Mathematical head: `dda5ccee`.
+All **51/51** frozen boundaries are complete. This seat supplied all 79
+remaining outputs, preserving the amended imports, visibility, signatures and
+definition binders. All focused checks, separate importing consumers and
+textual header/structure comparisons pass.
+
+| Boundary | Commit | Public outputs | Focused build |
+|---|---|---:|---:|
+| N46 | `e8e09a64` | 25 | 9098 jobs |
+| N47 | `875b42ea` | 17 | 9101 jobs |
+| N48 | `dda5ccee` | 37 | 9102 jobs |
+
+The comprehensive commands all exited 0:
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9986 jobs).
+1251 axiom sets permitted
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9676 jobs).
+1 axiom set permitted
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9920 jobs).
+9227 axiom sets permitted
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+```
+
+All **10479** reported axiom sets are contained in
+`[propext, Classical.choice, Quot.sound]`. The chain retains the pre-existing
+sanctioned `Challenge.lean` warning. Import isolation is **0/0/0** for
+Lib/Shared/Center. The five changed Lean files contain no proof stand-ins.
+The changed-file scope contains only the three new native modules, their two
+registration/audit files, and the three C3 reports. The three production import
+lists match the frozen contract exactly. Frozen ledger, textbook and
+decomposition hashes remain verified; `git diff --check` passes.
+
+Every closure command exited 0:
+
+```text
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Hopf
+```
+
+All builds and closure checks used the guarded seventh-seat wrapper with the
+required git environment. No shared package mutation occurred. The 48 earlier
+boundaries and all supplier sources are preserved. No old analytic source was
+used as proof input. No new hypothesis or return was introduced.
+
+**Completed; no open C3 return.** The old N46 import return is superseded by
+the independently frozen amendment. C5 retains ownership of inhabitants of
+the two already-frozen conditional records documented in `PLACEHOLDERS.md`;
+their existence is not asserted by C3. The coordinator can review and integrate
+this branch. No merge, rebase or push was performed. This final verification
+commit changes only this receipt and `PROGRESS.md`.
+
+Emotional state: **+92**, clear and satisfied with the checked completion.
