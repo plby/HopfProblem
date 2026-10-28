@@ -147,3 +147,9 @@ Outputs: the 17 recorded names (finiteProductAtlas … native_reduced_fibre). Co
 Outputs: nativeTorusFamilyAtlas, nativeTorusFamilyAtlas_marking, native_diagonal_holomorphic, native_diagonal_free_proper, nativeDiagonalAtlas, nativeDiagonalAtlas_cover (6). Freeness from paperData.torusAction_ne_of_baseFixedPoint with baseFixedPointConjugate_of_properlyDiscontinuous; proper discontinuity from N09 through Prod.fst; holomorphy from N03 with native_torus_shift. Private helpers: base_biholomorphic, toTorus_symm, torus_continuousConstSMul, diagonalQuotientAtlas. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=6 mismatch=0`; 6 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N18 — `Center/Native/Complex/FiniteOpenQuotient.lean`
+
+Outputs: nativeDiagonalHomeomorph, nativeDiagonalHomeomorph_mk, nativeDiagonalHomeomorph_biholomorphic (3). The two stages (lattice translations, then Γ) are carried out on representatives with the native affine lifts (nativeDeck_isAffineLift, translationHomeo) instead of through the generic N10 quotientInStages, so the recorded imports Lib.Geometry.Complex.QuotientInStages and Center.Native.Complex.PeriodOpenCenter are not added (they would be dead). Private helpers: openCenterMk_toTorus, openCenterMk_deck, diagonalLift(_spec), diagonalToOpen, openToDiagonal, deck_total_holomorphic, openCenterMk_localDiffeo, diagonalMk_localDiffeo. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=3 mismatch=0`; 3 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

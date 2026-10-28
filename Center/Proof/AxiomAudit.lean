@@ -4420,3 +4420,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas
 #check @Center.Native.Complex.Finite.nativeDiagonalAtlas_cover
 #print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas_cover
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph_mk
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_mk
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic

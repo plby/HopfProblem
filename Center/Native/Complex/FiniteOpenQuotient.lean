@@ -17,6 +17,11 @@ The torus family of a native period input, marked as `ℍ × T⁴` (`nativeTorus
 (`native_diagonal_holomorphic`). The action is free, by the native fixed-point theorem, and properly
 discontinuous through the projection to `ℍ` (`native_diagonal_free_proper`), so the orbit space
 carries the quotient complex structure (`nativeDiagonalAtlas`, `nativeDiagonalAtlas_cover`).
+
+Dividing `ℍ × ℝ⁴` first by the lattice translations and then by `Γ` gives the open center: the
+orbit space of the diagonal action is the open center by `[(z, [x])] ↦ [(z, x)]`
+(`nativeDiagonalHomeomorph`, `nativeDiagonalHomeomorph_mk`), biholomorphically for the period
+structures (`nativeDiagonalHomeomorph_biholomorphic`).
 -/
 
 noncomputable section
@@ -162,6 +167,222 @@ theorem nativeDiagonalAtlas_cover (P : PeriodInput) :
   intro x
   have h := IsLocalDiffeomorphAt.comp (hf := hc x) (hg := e.isLocalDiffeomorph _)
   rwa [hfun] at h
+
+/-- Points of `ℍ × ℝ⁴` with the same image in `ℍ × T⁴` have the same image in the open center. -/
+private theorem openCenterMk_toTorus {z : UpperHalfPlane} {x x' : Center.Native.E 4}
+    (h : Center.Native.toTorus x = Center.Native.toTorus x') :
+    Center.Native.openCenterMk (z, x) = Center.Native.openCenterMk (z, x') := by
+  obtain ⟨l, hl⟩ := Center.Native.exists_int_of_toTorus_eq h
+  apply Quotient.sound
+  refine MulAction.orbitRel_apply.2 ⟨⟨Center.Native.translationHomeo l,
+    Center.Native.paperData.translationHomeo_mem l⟩, ?_⟩
+  show Center.Native.translationHomeo l (z, x') = (z, x)
+  rw [Center.Native.translationHomeo_apply, hl]
+  rfl
+
+/-- A deck transformation over `g ∈ Γ` relates the point `(z, x)` to a point over
+`g • (z, [x])`. -/
+private theorem openCenterMk_deck (g : Center.Native.Γ) (z : UpperHalfPlane) (x : Center.Native.E 4) :
+    ∃ x' : Center.Native.E 4,
+      Center.Native.toTorus x' = Center.Native.paperData.torusAction g (Center.Native.toTorus x) ∧
+      Center.Native.openCenterMk (g • z, x') = Center.Native.openCenterMk (z, x) := by
+  obtain ⟨d, rfl⟩ := nativeDeckProjection_surjective g
+  have hd := nativeDeck_isAffineLift d
+  refine ⟨(Center.Native.paperData.linRepReal (nativeDeckBase d)).mulVec x + nativeDeckShift d,
+    hd.2 x, ?_⟩
+  apply Quotient.sound
+  refine MulAction.orbitRel_apply.2 ⟨d, ?_⟩
+  have hdz : d.val (z, x) = (nativeDeckProjection d • z,
+      (Center.Native.paperData.linRepReal (nativeDeckBase d)).mulVec x + nativeDeckShift d) :=
+    hd.1 (z, x)
+  show d.val (z, x) = _
+  rw [hdz]
+
+private def diagonalLift : Center.Native.Torus 4 → Center.Native.E 4 :=
+  fun t => (Center.Native.toTorus_surjective t).choose
+
+private theorem diagonalLift_spec (t : Center.Native.Torus 4) :
+    Center.Native.toTorus (diagonalLift t) = t :=
+  (Center.Native.toTorus_surjective t).choose_spec
+
+/-- The map from the diagonal orbit space to the open center. -/
+private def diagonalToOpen :
+    MulAction.orbitRel.Quotient Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4) →
+      Center.Native.OpenCenter :=
+  Quotient.lift (fun p : UpperHalfPlane × Center.Native.Torus 4 =>
+      Center.Native.openCenterMk (p.1, diagonalLift p.2)) (fun p q h => by
+    obtain ⟨g, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
+    obtain ⟨x', hx', he⟩ := openCenterMk_deck g q.1 (diagonalLift q.2)
+    show Center.Native.openCenterMk (g • q.1, diagonalLift (g • q.2)) = _
+    rw [← he]
+    apply openCenterMk_toTorus
+    rw [hx', diagonalLift_spec, diagonalLift_spec, nativeTorusAction_formula])
+
+/-- The map from the open center to the diagonal orbit space. -/
+private def openToDiagonal : Center.Native.OpenCenter →
+    MulAction.orbitRel.Quotient Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4) :=
+  Quotient.lift (fun p : Center.Native.Total 4 => Quotient.mk _ (p.1, Center.Native.toTorus p.2))
+    (fun p q h => by
+      obtain ⟨d, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
+      have hd := nativeDeck_isAffineLift d
+      apply Quotient.sound
+      refine MulAction.orbitRel_apply.2 ⟨nativeDeckProjection d, ?_⟩
+      show (nativeDeckProjection d • q.1, nativeDeckProjection d • Center.Native.toTorus q.2) =
+        ((d.val q).1, Center.Native.toTorus (d.val q).2)
+      rw [hd.1 q, nativeTorusAction_formula]
+      exact Prod.ext rfl (hd.2 q.2).symm)
+
+/-- The orbit space of the diagonal action is the open center. -/
+def nativeDiagonalHomeomorph :
+    MulAction.orbitRel.Quotient Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4) ≃ₜ
+      Center.Native.OpenCenter :=
+  have hq : Topology.IsQuotientMap (fun p : Center.Native.Total 4 =>
+      (Quotient.mk (MulAction.orbitRel Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4))
+        (p.1, Center.Native.toTorus p.2))) := by
+    have hp : IsOpenMap (fun p : Center.Native.Total 4 => (p.1, Center.Native.toTorus p.2)) :=
+      IsOpenMap.id.prodMap Center.Native.isOpenMap_toTorus
+    have hpq : Topology.IsQuotientMap (fun p : Center.Native.Total 4 => (p.1, Center.Native.toTorus p.2)) :=
+      hp.isQuotientMap (continuous_fst.prodMk (Center.Native.continuous_toTorus.comp continuous_snd))
+        (fun y => ⟨(y.1, diagonalLift y.2), Prod.ext rfl (diagonalLift_spec y.2)⟩)
+    exact (isQuotientMap_quotient_mk').comp hpq
+  { toFun := diagonalToOpen
+    invFun := openToDiagonal
+    left_inv := fun y => by
+      induction y using Quotient.inductionOn with
+      | h p =>
+      show Quotient.mk _ (p.1, Center.Native.toTorus (diagonalLift p.2)) = Quotient.mk _ p
+      rw [diagonalLift_spec]
+    right_inv := fun y => by
+      induction y using Quotient.inductionOn with
+      | h p =>
+      show Center.Native.openCenterMk (p.1, diagonalLift (Center.Native.toTorus p.2)) =
+        Center.Native.openCenterMk p
+      exact openCenterMk_toTorus (diagonalLift_spec _)
+    continuous_toFun := by
+      refine hq.continuous_iff.2 ?_
+      have hfun : diagonalToOpen ∘ (fun p : Center.Native.Total 4 =>
+          (Quotient.mk (MulAction.orbitRel Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4))
+            (p.1, Center.Native.toTorus p.2))) = Center.Native.openCenterMk := by
+        funext p
+        exact openCenterMk_toTorus (diagonalLift_spec _)
+      rw [hfun]
+      exact Center.Native.paperData.continuous_openCenterMk
+    continuous_invFun := Continuous.quotient_lift
+      (continuous_quotient_mk'.comp (continuous_fst.prodMk
+        (Center.Native.continuous_toTorus.comp continuous_snd))) _ }
+
+/-- The identification on representatives: `[(z, [x])] ↦ [(z, x)]`. -/
+theorem nativeDiagonalHomeomorph_mk (z : UpperHalfPlane) (x : Center.Native.E 4) :
+    nativeDiagonalHomeomorph (Quotient.mk _ (z,Center.Native.toTorus x)) =
+      Center.Native.openCenterMk (z,x) :=
+  openCenterMk_toTorus (diagonalLift_spec _)
+
+/-- The deck transformations are holomorphic for the period structure on `ℍ × ℝ⁴` with model
+`ℂ³`. -/
+private theorem deck_total_holomorphic (P : PeriodInput) (g : Center.Native.DeckGroup) :
+    Hol (periodTotalAtlas P).charts (periodTotalAtlas P).charts
+      (fun p : Center.Native.Total 4 => g • p) := by
+  have h := deck_holomorphic P g
+  have h₁ := (hol_modelChange (vectorAtlas P.periods) tripleModelEquiv).1
+  have h₂ := (hol_modelChange (vectorAtlas P.periods) tripleModelEquiv).2
+  show Hol (periodTotalAtlas P).charts (periodTotalAtlas P).charts
+    (id ∘ ((fun p : Center.Native.Total 4 => g • p) ∘ id))
+  exact holComp _ _ _ h₁ (holComp _ _ _ h h₂)
+
+/-- The projection to the open center is a holomorphic local diffeomorphism. -/
+private theorem openCenterMk_localDiffeo (P : PeriodInput) :
+    letI := (periodTotalAtlas P).charts
+    letI := (periodOpenAtlas P).charts
+    IsLocalDiffeomorph 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+      Center.Native.openCenterMk := by
+  let _t := (periodTotalAtlas P).charts
+  have _tm := (periodTotalAtlas P).manifold
+  exact (ComplexManifold.quotient_isManifold Center.Native.isQuotientCoveringMap_openCenterMk
+    (deck_total_holomorphic P)).2
+
+/-- The composite `ℍ × ℝ⁴ → ℍ × T⁴ →` diagonal orbit space is a holomorphic local
+diffeomorphism. -/
+private theorem diagonalMk_localDiffeo (P : PeriodInput) :
+    letI := (vectorAtlas P.periods).charts
+    letI := (nativeDiagonalAtlas P).charts
+    IsLocalDiffeomorph 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+      (fun p : Center.Native.Total 4 => (Quotient.mk (MulAction.orbitRel Center.Native.Γ
+        (UpperHalfPlane × Center.Native.Torus 4)) (p.1, Center.Native.toTorus p.2))) := by
+  have hcov := nativeDiagonalAtlas_cover P
+  let _v := (vectorAtlas P.periods).charts
+  have _vm := (vectorAtlas P.periods).manifold
+  let _t := (torusAtlas P.periods nativeFullLattice).charts
+  have _tm := (torusAtlas P.periods nativeFullLattice).manifold
+  have htor : IsLocalDiffeomorph 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 1
+      (fun p : UpperHalfPlane × Center.Native.E 4 => (p.1, nativeFullLattice.mkQ p.2)) := by
+    let _f := fibreTranslation (B := UpperHalfPlane) nativeFullLattice.toAddSubgroup
+    exact (ComplexManifold.quotient_isManifold (lattice_isQuotientCoveringMap nativeFullLattice)
+      (fun g => (constant_translation P.periods _).1)).2
+  obtain ⟨e, he⟩ := ComplexManifold.transport_biholomorph (E := ℂ × (Fin 2 → ℂ))
+    ((Homeomorph.refl UpperHalfPlane).prodCongr nativeTorusHomeomorph)
+  let _p := (nativeTorusFamilyAtlas P).charts
+  let _q := (nativeDiagonalAtlas P).charts
+  have hfun : ((Quotient.mk (MulAction.orbitRel Center.Native.Γ
+      (UpperHalfPlane × Center.Native.Torus 4))) ∘ ⇑e) ∘
+        (fun p : UpperHalfPlane × Center.Native.E 4 => (p.1, nativeFullLattice.mkQ p.2)) =
+      (fun p : Center.Native.Total 4 => (Quotient.mk (MulAction.orbitRel Center.Native.Γ
+        (UpperHalfPlane × Center.Native.Torus 4)) (p.1, Center.Native.toTorus p.2))) := by
+    funext p
+    rw [Function.comp_apply, Function.comp_apply, ← Diffeomorph.coe_toHomeomorph, he]
+    rfl
+  intro p
+  have h := IsLocalDiffeomorphAt.comp (hf := htor p)
+    (hg := IsLocalDiffeomorphAt.comp (hf := e.isLocalDiffeomorph _) (hg := hcov _))
+  rwa [hfun] at h
+
+/-- The identification of the diagonal orbit space with the open center is biholomorphic for the
+period structures. -/
+theorem nativeDiagonalHomeomorph_biholomorphic (P : PeriodInput) :
+    Bihol (nativeDiagonalAtlas P).charts (periodOpenAtlas P).charts nativeDiagonalHomeomorph := by
+  have hφ := diagonalMk_localDiffeo P
+  have hmk := openCenterMk_localDiffeo P
+  have hv := openCenterMk_holomorphic P
+  have hid := (hol_modelChange (vectorAtlas P.periods) tripleModelEquiv).2
+  let _v := (vectorAtlas P.periods).charts
+  let _t := (periodTotalAtlas P).charts
+  let _q := (nativeDiagonalAtlas P).charts
+  let _o := (periodOpenAtlas P).charts
+  constructor
+  · show ContMDiff 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+      nativeDiagonalHomeomorph
+    intro y
+    induction y using Quotient.inductionOn with
+    | h q =>
+    obtain ⟨z, t⟩ := q
+    have hcomp : ContMDiffAt 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+        (nativeDiagonalHomeomorph ∘ (fun p : Center.Native.Total 4 => (Quotient.mk
+          (MulAction.orbitRel Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4))
+            (p.1, Center.Native.toTorus p.2)))) (z, diagonalLift t) := by
+      have hfun : nativeDiagonalHomeomorph ∘ (fun p : Center.Native.Total 4 => (Quotient.mk
+          (MulAction.orbitRel Center.Native.Γ (UpperHalfPlane × Center.Native.Torus 4))
+            (p.1, Center.Native.toTorus p.2))) = Center.Native.openCenterMk := by
+        funext p
+        exact nativeDiagonalHomeomorph_mk p.1 p.2
+      rw [hfun]
+      exact hv _
+    have h := ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (hφ _) hcomp
+    rwa [show (z, Center.Native.toTorus (diagonalLift t)) = (z, t) from
+      Prod.ext rfl (diagonalLift_spec t)] at h
+  · show ContMDiff 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+      nativeDiagonalHomeomorph.symm
+    intro w
+    induction w using Quotient.inductionOn with
+    | h p =>
+    have hcomp : ContMDiffAt 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1
+        (nativeDiagonalHomeomorph.symm ∘ Center.Native.openCenterMk) p := by
+      have hfun : nativeDiagonalHomeomorph.symm ∘ Center.Native.openCenterMk =
+          (fun p : Center.Native.Total 4 => (Quotient.mk (MulAction.orbitRel Center.Native.Γ
+            (UpperHalfPlane × Center.Native.Torus 4)) (p.1, Center.Native.toTorus p.2))) ∘ id := by
+        funext p
+        rfl
+      rw [hfun]
+      exact hφ.contMDiff.contMDiffAt.comp p (hid p)
+    exact ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (hmk p) hcomp
 
 end Center.Native.Complex.Finite
 end
