@@ -54,9 +54,11 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - (third seat, 2026-10-29, base `75971594`, ledger `87decc54…2027`) item 0: endpoint_transport
   amendment packet (N07 open-interval curves; N20 uses Mathlib uniqueness, `curve_eq_one` deleted).
 
+- B08 `Lib.Geometry.Manifold.Toric.ParameterQuotient` — committed ("filled parameter quotient").
+
 ## In progress
 
-- B08 `Lib.Geometry.Manifold.Toric.ParameterQuotient` (third seat).
+- B09 `Lib.Geometry.Manifold.Toric.ParameterQuotient` (third seat).
 
 ## Next
 

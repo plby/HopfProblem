@@ -17040,3 +17040,22 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.dense_injective
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
+/-! ## `Lib.Geometry.Manifold.Toric.ParameterQuotient` (K5-N08, K5-N09) -/
+#check @ToricBlockShear.Family
+#print axioms ToricBlockShear.Family
+#check @ToricBlockShear.Fibre
+#print axioms ToricBlockShear.Fibre
+#check @ToricBlockShear.Total
+#print axioms ToricBlockShear.Total
+#check @ToricBlockShear.common_filling
+#print axioms ToricBlockShear.common_filling
+#check @ToricBlockShear.imaginary_periods
+#print axioms ToricBlockShear.imaginary_periods
+#check @ToricBlockShear.integralCorrection
+#print axioms ToricBlockShear.integralCorrection
+#check @ToricBlockShear.integral_action_dense
+#print axioms ToricBlockShear.integral_action_dense
+#check @ToricBlockShear.periodVector
+#print axioms ToricBlockShear.periodVector
+#check @ToricBlockShear.periodVector_formula
+#print axioms ToricBlockShear.periodVector_formula

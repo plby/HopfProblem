@@ -318,3 +318,16 @@ byte-identical to `75971594` (`git diff 75971594 -- <both files>` empty; their P
   `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` first) → `Build completed successfully (8793 jobs).`,
   no warning in either file; the only other importer is `Lib.lean` (full `Lib` build in the gate).
 - `#print axioms`: both `[propext, Classical.choice, Quot.sound]`.
+
+### Boundaries completed in this resumption (third seat)
+
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| B08 | (commit "feat(Lib): the filled parameter quotient of an integral block shear" in `git log`) | 9/9 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8769 jobs).` | all 9 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`) |
+
+B08 notes. New legacy module `Lib/Geometry/Manifold/Toric/ParameterQuotient.lean` (recorded imports
+`Lib.Geometry.Complex.Cusp.Filling`, `…PeriodLattice`), registered in `Lib.lean`. Suppliers used:
+`ComplexGeometry.CuspFilling.correctedAction_dense_formula` (`PeriodicFan.lean:186`),
+`filling_exists` (`Filling.lean:2167`), `periodMatrix` (`SmallDrift.lean:29`), `scaledCorrection`
+(`Filling.lean:30`), `Correction`, `PeriodicFan` (`PeriodicFan.lean:35,49`) — types as at `75971594`.
+No private helper.
