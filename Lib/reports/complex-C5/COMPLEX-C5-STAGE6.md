@@ -272,6 +272,17 @@ declarations matched. No source change; no commit of their own (recorded here an
   `Build completed successfully (8756 jobs).`
 - Axioms: all 10 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N27 — The closed native cusp end
+
+- Destination: new `Center/Native/Complex/ClosedCuspEnd.lean`; namespace `Center.Native.Complex.CuspFilling`;
+  recorded context (no `noncomputable section`); import `Center.Native.ClosedCenterData`.
+- Output: `compact_closed_native_end`, verbatim.
+- Proof: the mapping torus is the image of the compact `T⁴ × [0, 1]` (`glueHomeo_zpow_snd` moves every
+  orbit there); the open embedding and the base equation are fields of `toricCuspCap`; the truncation
+  `t ≤ d` is the closed half-end `t ≤ 1/2` (`isClosed_inner`) cut by the radius, continuous on it.
+- Focused check: `lake.sh build Center.Native.Complex.ClosedCuspEnd` — `Build completed successfully (9006 jobs).`
+- Axioms: within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

@@ -205,4 +205,5 @@ import Center.Native.Complex.CuspTopology
 import Center.Native.Complex.NaturalCusp
 import Center.Native.Complex.CuspIntegralPlane
 import Center.Native.Complex.CuspBase
+import Center.Native.Complex.ClosedCuspEnd
 -/
