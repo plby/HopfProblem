@@ -16231,3 +16231,10 @@ is an evidence command rather than library content.
 /-! ## Theta recognition, `Lib.Geometry.Complex.Surface.DifferentialRatio` (K8 N26) -/
 #check @ComplexGeometry.differentialRatio_chain
 #print axioms ComplexGeometry.differentialRatio_chain
+/-! ## Theta recognition, `Lib.LinearAlgebra.ColumnKernel` (K8 N25) -/
+#check @LinearMap.normalized_kernel_graph
+#print axioms LinearMap.normalized_kernel_graph
+#check @LinearMap.normalized_kernel_injective
+#print axioms LinearMap.normalized_kernel_injective
+#check @LinearMap.normalized_matrix_kernel_injective
+#print axioms LinearMap.normalized_matrix_kernel_injective
