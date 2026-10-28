@@ -16285,3 +16285,29 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.gaussian_derivatives_summable
 #check @JacobiTheta.sqrt_branch
 #print axioms JacobiTheta.sqrt_branch
+/-! ## Osgood's lemma, `Lib.Analysis.Complex.Osgood` (K8 supplier of N01/N05/N07/N11) -/
+#check @ComplexGeometry.analyticOnNhd_of_separately_holomorphic
+#print axioms ComplexGeometry.analyticOnNhd_of_separately_holomorphic
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` (K8 N01) -/
+#check @JacobiTheta.oddTerm
+#print axioms JacobiTheta.oddTerm
+#check @JacobiTheta.odd
+#print axioms JacobiTheta.odd
+#check @JacobiTheta.oddDerivative
+#print axioms JacobiTheta.oddDerivative
+#check @JacobiTheta.odd_gaussian_bound
+#print axioms JacobiTheta.odd_gaussian_bound
+#check @JacobiTheta.odd_summable
+#print axioms JacobiTheta.odd_summable
+#check @JacobiTheta.odd_analytic
+#print axioms JacobiTheta.odd_analytic
+#check @JacobiTheta.odd_entire
+#print axioms JacobiTheta.odd_entire
+#check @JacobiTheta.odd_termwise
+#print axioms JacobiTheta.odd_termwise
+#check @JacobiTheta.odd_eq_jacobiTheta₂
+#print axioms JacobiTheta.odd_eq_jacobiTheta₂
+#check @JacobiTheta.odd_eq_sine_series
+#print axioms JacobiTheta.odd_eq_sine_series
+#check @JacobiTheta.oddDerivative_eq_jacobiTheta₂
+#print axioms JacobiTheta.oddDerivative_eq_jacobiTheta₂

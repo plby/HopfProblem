@@ -20,6 +20,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 
 | Boundary | Commit | Outputs | Focused check | Axioms |
 |---|---|---|---|---|
+| B01 | see PROGRESS.md | `JacobiTheta.oddTerm`, `odd`, `oddDerivative`, `odd_gaussian_bound`, `odd_summable`, `odd_analytic`, `odd_entire`, `odd_termwise`, `odd_eq_jacobiTheta₂`, `odd_eq_sine_series`, `oddDerivative_eq_jacobiTheta₂` | `lake.sh build Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B08 | see PROGRESS.md | `JacobiTheta.fourier`, `gaussian`, `twisted_poisson`, `gaussian_fourier`, `gaussian_schwartz`, `gaussian_derivatives_summable`, `sqrt_branch` | `lake.sh build Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B16 | see PROGRESS.md | `ComplexGeometry.cyclicAverage`, `ComplexGeometry.finite_germ_linearization` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B17 | see PROGRESS.md | `ComplexGeometry.cyclic_holomorphic_descent` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |

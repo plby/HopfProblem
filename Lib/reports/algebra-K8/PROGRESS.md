@@ -9,7 +9,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 
 | Boundary | Commit | Note |
 |---|---|---|
-| B08 | (this commit) | new module `Lib/Analysis/SpecialFunctions/Gaussian/TwistedPoisson.lean` (registered in Lib.lean; extra proof import `Mathlib.Analysis.Calculus.Deriv.Polynomial`; private helpers `fourier_eq_fourierIntegral`, `gaussPoly`, `quad`, `quad_hasDerivAt`, `iteratedDeriv_quad`, `norm_quad`, `poly_norm_le`, `weight_le`, `quad_bound`, `quadSchwartz`, `gaussian_eq_quad`, `gaussian_re_pos`) |
+| B01 | (this commit) | new modules `Lib/Analysis/SpecialFunctions/JacobiTheta/Odd.lean` and the unrecorded FREE supplier `Lib/Analysis/Complex/Osgood.lean` (Osgood's lemma, public `ComplexGeometry.analyticOnNhd_of_separately_holomorphic`), both registered in Lib.lean; extra proof import `Mathlib.Analysis.Complex.LocallyUniformLimit`; private helpers `neg_one_zpow_eq_exp`, `oddTerm_zero_eq`, `oddTerm_eq`, `norm_oddTerm`, `one_add_pow_le`, `summable_bound`, `odd_fun_eq`, `odd_differentiableAt`, `hasDerivAt_oddTerm_fst`, `hasDerivAt_oddTerm_snd`, `iteratedDeriv_odd_fst`, `iteratedDeriv_odd_snd`, `neg_one_zpow_neg_succ` |
+| B08 | 69921c3b | new module `Lib/Analysis/SpecialFunctions/Gaussian/TwistedPoisson.lean` (registered in Lib.lean; extra proof import `Mathlib.Analysis.Calculus.Deriv.Polynomial`; private helpers `fourier_eq_fourierIntegral`, `gaussPoly`, `quad`, `quad_hasDerivAt`, `iteratedDeriv_quad`, `norm_quad`, `poly_norm_le`, `weight_le`, `quad_bound`, `quadSchwartz`, `gaussian_eq_quad`, `gaussian_re_pos`) |
 | B16 | a02f69bd | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
 | B17 | 99994120 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B18 | 80c56429 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
