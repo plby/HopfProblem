@@ -664,5 +664,154 @@ theorem normalized_row_lagrangian (a b c d : ℂ) :
   · rintro had x ⟨α, rfl⟩ y ⟨β, rfl⟩
     simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Fin.sum_univ_two, had]
     ring
+
+/-- Factor inversion on `Γ = C₃ * C₄`, inverting both generators. -/
+def factorInversion : Γ ≃* Γ :=
+  Monoid.Coprod.factorInversion (Multiplicative (ZMod 3)) (Multiplicative (ZMod 4))
+/-- The converted (upper-half-plane) period datum. -/
+def upperTriple (c : ℂ) (z : UpperHalfPlane) : ℂ × ℂ × ℂ := conversion (nativeTriple c z)
+
+/-- The conversion intertwines each generator transformation with its inverse. -/
+theorem conversion_intertwines (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0) :
+    (let q := conversion (firstTransform p.1 p.2.1 p.2.2)
+     firstTransform q.1 q.2.1 q.2.2 = conversion p) ∧
+    (let q := conversion (secondTransform p.1 p.2.1 p.2.2)
+     secondTransform q.1 q.2.1 q.2.2 = conversion p) := by
+  obtain ⟨t, u, v⟩ := p
+  simp only at ht
+  have h0 : t ≠ 0 := fun h => ht (by simp [h])
+  have h1 : t - 1 ≠ 0 := fun h => ht (by rw [sub_eq_zero.mp h]; simp)
+  constructor
+  · simp only [conversion, firstTransform, Prod.mk.injEq]
+    refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+  · simp only [conversion, secondTransform, Prod.mk.injEq]
+    refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+private theorem upperTriple_im_ne (c : ℂ) (z : UpperHalfPlane) : (nativeTriple c z).1.im ≠ 0 :=
+  (scalarLift_spec.2.1 z).ne
+
+private theorem nativeTriple_first (c : ℂ) (z : UpperHalfPlane) :
+    nativeTriple c (a₁ • z) = firstTransform (nativeTriple c z).1 (nativeTriple c z).2.1
+      (nativeTriple c z).2.2 := by
+  simp only [nativeTriple, firstTransform, shiftedSecond, scalarLift_spec.2.2.2.1 z,
+    firstAffineFunction_spec.2.2.1 z, Prod.mk.injEq, true_and]
+  linear_combination secondAffineFunction_spec.1.2.2.1 z
+
+private theorem nativeTriple_second (c : ℂ) (z : UpperHalfPlane) :
+    nativeTriple c (a₂ • z) = secondTransform (nativeTriple c z).1 (nativeTriple c z).2.1
+      (nativeTriple c z).2.2 := by
+  simp only [nativeTriple, secondTransform, shiftedSecond, scalarLift_spec.2.2.2.2 z,
+    firstAffineFunction_spec.2.2.2 z, Prod.mk.injEq, true_and]
+  linear_combination secondAffineFunction_spec.1.2.2.2 z
+
+private theorem marking_conj_homology (g : Γ) :
+    markingInvolution*(homologyRep g : M4)*markingInvolution = (homologyRep (factorInversion g) : M4) := by
+  have hJ := markingInvolution_identities
+  induction g using gamma_induction with
+  | h1 => simp [hJ.1]
+  | ha₁ =>
+    rw [show factorInversion a₁ = a₁⁻¹ from (Monoid.Coprod.factorInversion_factors _ _).1 _,
+      map_inv, homologyRep_a₁, A₁gl_val, hJ.2.2.1, Matrix.mul_assoc, hJ.1, Matrix.mul_one]
+  | ha₂ =>
+    rw [show factorInversion a₂ = a₂⁻¹ from (Monoid.Coprod.factorInversion_factors _ _).2.1 _,
+      map_inv, homologyRep_a₂, A₂gl_val, hJ.2.2.2.1, Matrix.mul_assoc, hJ.1, Matrix.mul_one]
+  | hmul x y hx hy =>
+    rw [map_mul, map_mul, map_mul, Units.val_mul, Units.val_mul, ← hx, ← hy]
+    calc markingInvolution * ((homologyRep x : M4) * (homologyRep y : M4)) * markingInvolution
+        = markingInvolution * (homologyRep x : M4) * (markingInvolution * markingInvolution) *
+            (homologyRep y : M4) * markingInvolution := by
+          rw [hJ.1]; simp only [Matrix.mul_one, Matrix.mul_assoc]
+      _ = _ := by simp only [Matrix.mul_assoc]
+
+/-- Factor inversion inverts the generators; `J` conjugates the homology representation into its
+composite with factor inversion; and the converted datum transforms under the inverse generators
+by the native generator formulas. -/
+theorem inverse_generator_covariance (c : ℂ) (hc : AdmissibleConstant c) :
+    factorInversion a₁ = a₁⁻¹ ∧ factorInversion a₂ = a₂⁻¹ ∧ Function.Involutive factorInversion ∧
+    (∀ g : Γ, markingInvolution*(homologyRep g : M4)*markingInvolution = (homologyRep (factorInversion g) : M4)) ∧
+    (∀ z, upperTriple c (a₁⁻¹ • z) = firstTransform (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2) ∧
+    (∀ z, upperTriple c (a₂⁻¹ • z) = secondTransform (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2) := by
+  have hF := Monoid.Coprod.factorInversion_factors (Multiplicative (ZMod 3)) (Multiplicative (ZMod 4))
+  refine ⟨hF.1 _, hF.2.1 _, hF.2.2, marking_conj_homology, fun z => ?_, fun z => ?_⟩
+  · have hz : z = a₁ • a₁⁻¹ • z := by rw [smul_inv_smul]
+    conv_rhs => rw [hz]
+    simp only [upperTriple]
+    rw [nativeTriple_first]
+    exact ((conversion_intertwines _ (upperTriple_im_ne c _)).1).symm
+  · have hz : z = a₂ • a₂⁻¹ • z := by rw [smul_inv_smul]
+    conv_rhs => rw [hz]
+    simp only [upperTriple]
+    rw [nativeTriple_second]
+    exact ((conversion_intertwines _ (upperTriple_im_ne c _)).2).symm
+
+private theorem castC_mul (A B : M4) :
+    (A * B).map (Int.cast : ℤ → ℂ) = A.map (Int.cast : ℤ → ℂ) * B.map (Int.cast : ℤ → ℂ) :=
+  Matrix.map_mul (f := Int.castRingHom ℂ)
+
+/-- Membership in the row plane is orthogonality to the kernel plane for the dot product. -/
+private theorem mem_rowPlane_iff (p : ℂ × ℂ × ℂ) (x : Fin 4 → ℂ) :
+    x ∈ rowPlane p ↔ ∀ y ∈ nativeGraphPlane p.1 p.2.1 p.2.2, dotProduct x y = 0 := by
+  have h := planes_annihilator p
+  constructor
+  · intro hx y hy
+    have : coordinateDual x ∈ (nativeGraphPlane p.1 p.2.1 p.2.2).dualAnnihilator := by
+      rw [← h]; exact ⟨x, hx, rfl⟩
+    exact (Submodule.mem_dualAnnihilator _).1 this y hy
+  · intro hx
+    have : coordinateDual x ∈ (rowPlane p).map coordinateDual.toLinearMap := by
+      rw [h, Submodule.mem_dualAnnihilator]; exact hx
+    obtain ⟨y, hy, hxy⟩ := this
+    rwa [← coordinateDual.injective hxy]
+
+/-- The converted kernel planes transform by `A_{φ(g)}` and the converted row planes by the
+contragredient cohomology representation. -/
+theorem converted_plane_covariance (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane) :
+    nativeGraphPlane (upperTriple c (g • z)).1 (upperTriple c (g • z)).2.1 (upperTriple c (g • z)).2.2 =
+      (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2).map
+        ((homologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ)).toLin' ∧
+    rowPlane (upperTriple c (g • z)) = (rowPlane (upperTriple c z)).map
+      ((cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ)).toLin' := by
+  have hne : ∀ w, (nativeTriple c w).1 ≠ 0 := fun w h =>
+    upperTriple_im_ne c w (by rw [h, Complex.zero_im])
+  set A := (homologyRep (factorInversion g) : M4) with hA
+  set B := (homologyRep g : M4) with hB
+  have hJ := markingInvolution_identities
+  have hJA : markingInvolution * B = A * markingInvolution := by
+    rw [hA, ← marking_conj_homology g, Matrix.mul_assoc, hJ.1, Matrix.mul_one]
+  have hJc : ∀ x, markingComplex x = (markingInvolution.map (Int.cast : ℤ → ℂ)).mulVec x :=
+    fun x => (marking_coordinates 0 x).2
+  have hker : nativeGraphPlane (upperTriple c (g • z)).1 (upperTriple c (g • z)).2.1 (upperTriple c (g • z)).2.2 =
+      (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2).map
+        (A.map (Int.cast : ℤ → ℂ)).toLin' := by
+    simp only [upperTriple]
+    rw [converted_kernel _ (hne _), converted_kernel _ (hne _)]
+    rw [show nativeTriple c (g • z) = (scalarLift (g • z), firstAffineFunction (g • z),
+      shiftedSecond c (g • z)) from rfl, native_kernel_covariance c hc g z]
+    rw [← Submodule.map_comp, ← Submodule.map_comp]
+    congr 1
+    refine LinearMap.ext fun x => ?_
+    change markingComplex ((B.map (Int.cast : ℤ → ℂ)).mulVec x) =
+      (A.map (Int.cast : ℤ → ℂ)).mulVec (markingComplex x)
+    rw [hJc, hJc, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← castC_mul, ← castC_mul, hJA]
+  refine ⟨hker, ?_⟩
+  -- row planes are the orthogonals of the kernel planes
+  have hT : (A.map (Int.cast : ℤ → ℂ)).transpose *
+      (cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ) = 1 := by
+    rw [← Matrix.transpose_map, ← castC_mul, hA, homologyRep_transpose_mul_cohomologyRep]
+    exact Matrix.map_one _ Int.cast_zero Int.cast_one
+  have hT' : (cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ) *
+      (A.map (Int.cast : ℤ → ℂ)).transpose = 1 := mul_eq_one_comm.1 hT
+  ext x
+  rw [mem_rowPlane_iff, hker]
+  constructor
+  · intro hx
+    refine ⟨(A.map (Int.cast : ℤ → ℂ)).transpose.mulVec x, (mem_rowPlane_iff _ _).2 fun y hy => ?_, ?_⟩
+    · rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
+      exact hx _ ⟨y, hy, rfl⟩
+    · rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, hT', Matrix.one_mulVec]
+  · rintro ⟨r, hr, rfl⟩ y ⟨w, hw, rfl⟩
+    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.dotProduct_mulVec,
+      ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, hT, Matrix.one_mulVec]
+    exact (mem_rowPlane_iff _ _).1 hr w hw
 end Center.Native.PeriodConvention
 end

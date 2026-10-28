@@ -4435,3 +4435,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.exterior_transport
 #check @Center.Native.PeriodConvention.normalized_row_lagrangian
 #print axioms Center.Native.PeriodConvention.normalized_row_lagrangian
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N25) -/
+#check @Center.Native.PeriodConvention.factorInversion
+#print axioms Center.Native.PeriodConvention.factorInversion
+#check @Center.Native.PeriodConvention.upperTriple
+#print axioms Center.Native.PeriodConvention.upperTriple
+#check @Center.Native.PeriodConvention.inverse_generator_covariance
+#print axioms Center.Native.PeriodConvention.inverse_generator_covariance
+#check @Center.Native.PeriodConvention.converted_plane_covariance
+#print axioms Center.Native.PeriodConvention.converted_plane_covariance
+#check @Center.Native.PeriodConvention.conversion_intertwines
+#print axioms Center.Native.PeriodConvention.conversion_intertwines

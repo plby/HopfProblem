@@ -30,7 +30,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B21 | 2f9fbe7d | `Center/Native/Algebra/PeriodConvention.lean` |
 | B22 | 834ad807 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B23 | 35322438 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B24 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B24 | 0f2444fe | `Center/Native/Algebra/PeriodConvention.lean` |
+| B25 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -38,7 +39,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B25 (inverse-generator covariance), then B26 … B47.
+B26 (reversed peripheral word and rebased coordinate), then B27 … B47.
 
 ## Blocked / waiting
 
