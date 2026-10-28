@@ -203,4 +203,5 @@ verbatim from `Hopf/Proof/`, whose old proof is frozen.  A module of `Center` im
 imports neither.  `Center/Proof/AxiomAudit.lean` probes the tree and is not imported here.
 import Center.Native.Complex.CuspTopology
 import Center.Native.Complex.NaturalCusp
+import Center.Native.Complex.CuspIntegralPlane
 -/

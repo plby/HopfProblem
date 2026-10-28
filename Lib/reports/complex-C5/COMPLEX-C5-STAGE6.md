@@ -196,3 +196,14 @@ declarations matched. No source change; no commit of their own (recorded here an
   not needed by the proof (unused-variable warnings; signature kept as recorded).
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.ExtendedPlane` — `Build completed successfully (8763 jobs).`
 - Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `635cf238`.
+
+### C5-N11 — Integral, real and complex nilpotent subspaces
+
+- Destination: new `Center/Native/Complex/CuspIntegralPlane.lean`; legacy; recorded context; import
+  `Center.Native.Complex.CuspGauge`.
+- Output: `nilpotent_integral_and_scalar_kernels`, verbatim.
+- Proof (P018): integral kernel and image from C3's `nativeNilpotent_exact`; `ℤ⁴/L ≅ ℤ²` by the
+  first two coordinates (`quotKerEquivOfSurjective`); over a field `N x = (0, 0, x₁, -x₀)`.
+- Focused check: `lake.sh build Center.Native.Complex.CuspIntegralPlane` — `Build completed successfully (9084 jobs).`
+- Axioms: within `[propext, Classical.choice, Quot.sound]`.
