@@ -17100,3 +17100,6 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.flatRadialDisc_spec
 #check @ComplexManifold.no_localDiffeomorph_of_rank
 #print axioms ComplexManifold.no_localDiffeomorph_of_rank
+/-! ## Uniform logarithmic bound (C6-N07 FREE factor) -/
+#check @ComplexManifold.uniform_logarithmic_bound
+#print axioms ComplexManifold.uniform_logarithmic_bound

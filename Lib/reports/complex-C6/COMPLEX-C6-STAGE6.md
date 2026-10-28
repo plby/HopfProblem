@@ -131,3 +131,21 @@ differential of a local diffeomorphism as a linear equivalence. As in the elabor
 theorem carries the unused section instances of the `Rank` variable block (linter warning). Registered
 in `Lib.lean`. Focused check `lake.sh build Lib.Geometry.Complex.RadialObstruction`: exit 0;
 `#print axioms` of all 5 outputs (and the helper): `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N07 — `Lib/Geometry/Complex/LogarithmicBound.lean` (new, modern) + `Center/Native/Complex/MarkedPeriods.lean` (new, legacy)
+
+Outputs `ComplexManifold.uniform_logarithmic_bound` and the 19 FixedCarrier outputs (`MarkedPeriod` with
+constructor and 10 fields, `constructedMarkedPeriod`, `constructedMarkedPeriod_input`, `marked_common_radius`,
+`marked_frame_nondegenerate`, `marked_frame_covariance`, `constructedMarkedPeriod_frame`, `selectedParameter`,
+`selectedParameter_admissible`); signatures as recorded. Representation: `constructedMarkedPeriod c hc` has
+input `constructedPeriodInput c hc`, radius `(nativeCuspPeriodData c hc).radius`, correction
+`nativeCuspCorrection c`, frame `nativeLogPeriodMap c` (both identification theorems are `⟨rfl, rfl⟩`);
+its kernel field is the third clause of the C4 `nativeCusp_four_clauses`. `marked_common_radius` applies
+the FREE bound to `q ↦ realMatrixOperator (Im C(q))` with `K = 4π`, `ε = 1/4` (both estimates from one
+radius, since `|2πa| ≤ 4π` on `[-2, 2]`). Nondegeneracy from C4's `CuspPeriodData.nondegenerate` and
+the C3 `normalized_inverse`/`normalized_inverse_left`; covariance from `nativeLogPeriod_shift`.
+Imports beyond the record's field (supplier modules): `Center.Native.Complex.CuspInput`,
+`Lib.Geometry.Complex.PeriodChart`. Private helper `realMatrixOperator_smul`. Registered in `Lib.lean`
+and `Center.lean`, probed in both audits. Focused check `lake.sh build Center.Native.Complex.MarkedPeriods
+Center.Proof.AxiomAudit` (and `Lib.Geometry.Complex.LogarithmicBound`): exit 0; `#print axioms` of all
+20 outputs within `[propext, Classical.choice, Quot.sound]`.
