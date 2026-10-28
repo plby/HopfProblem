@@ -1199,26 +1199,6 @@ private theorem properlyDiscontinuous_of_eq {G X : Type*} [Group G] [Topological
     (hj : @ProperlyDiscontinuousSMul G X _ j.toSMul) : @ProperlyDiscontinuousSMul G X _ i.toSMul := by
   subst h; exact hj
 
-/-- Composition of biholomorphisms. -/
-private theorem bihol_trans {E₁ E₂ E₃ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [NormedAddCommGroup E₃] [NormedSpace ℂ E₃]
-    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) (cZ : ChartedSpace E₃ Z)
-    {f : X ≃ₜ Y} {g : Y ≃ₜ Z} (hf : Bihol cX cY f) (hg : Bihol cY cZ g) :
-    Bihol cX cZ (f.trans g) := by
-  obtain ⟨hf1, hf2⟩ := hf
-  obtain ⟨hg1, hg2⟩ := hg
-  unfold Hol at *
-  exact ⟨hg1.comp hf1, hf2.comp hg2⟩
-
-/-- The inverse of a biholomorphism. -/
-private theorem bihol_symm {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) {f : X ≃ₜ Y} (hf : Bihol cX cY f) :
-    Bihol cY cX f.symm :=
-  ⟨hf.2, by simpa only [Homeomorph.symm_symm] using hf.1⟩
-
 section Filling
 variable (c : ℂ) (hc : AdmissibleConstant c) (r : ℝ) (hr : 0 < r)
   (hrD : r ≤ (nativeCuspPeriodData c hc).radius) (ρ : ℝ)
@@ -1270,7 +1250,7 @@ private theorem filling_punctured_exists :
     rw [E.symm_apply_apply, cuspExponentiation_mk, hKf, correctedCuspHeight_mk]
     exact h1.symm
   · let _ := (A.atlas 1 ha).charts
-    exact bihol_trans _ _ _ (bihol_trans _ _ _ (bihol_symm _ _ hE) (cuspExponentiation_biholomorphic D')) hK
+    exact Bihol.trans _ _ _ (Bihol.trans _ _ _ (Bihol.symm _ _ hE) (cuspExponentiation_biholomorphic D')) hK
   · intro t ht
     obtain ⟨p, rfl⟩ := cuspExpPoint_surjective D' t
     have hx : (⟨_, ht⟩ : puncturedOpen P (scaledCorrection C 1) ρ hρ) = E (cuspLogMk D' p) :=
@@ -1635,8 +1615,8 @@ def nativeAttachmentOf : NativeAttachment c hc where
     (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 1) ρ hρ hρ0
     ⟨nativeFaceCone 0 0 false Finset.univ, ⟨0, 0, false, Finset.univ, rfl⟩⟩
   map := attachmentMap c hc hr₀ hr₀D hρ hρ0 hρr hρY A
-  holomorphic := bihol_trans _ _ _ (Classical.choose_spec (attachment_end_exists c hc hr₀D hρ0 hρr hρY)).1
-    (bihol_symm _ _ (attachmentFilling c hc hr₀ hr₀D hρ hρ0 hρr A).punctured_biholomorphic)
+  holomorphic := Bihol.trans _ _ _ (Classical.choose_spec (attachment_end_exists c hc hr₀D hρ0 hρr hρY)).1
+    (Bihol.symm _ _ (attachmentFilling c hc hr₀ hr₀D hρ hρ0 hρr A).punctured_biholomorphic)
   projection := attachmentProjection c hc hr₀ hr₀D hρ hρ0 hρr A
   projection_holomorphic := by
     have h1 : HolOn complexCharts compactBaseAtlas.charts cuspChart.symm cuspChart.target :=
@@ -1713,14 +1693,6 @@ private theorem attachment_inl : IsOpenEmbedding (Subtype.val : nativeEndOpen A.
 private theorem attachment_inr : IsOpenEmbedding (fun x : nativeEndOpen A.radius => (A.map x).val) :=
   (attachmentPuncture A).isOpen.isOpenEmbedding_subtypeVal.comp A.map.isOpenEmbedding
 
-private theorem hol_comp' {E₁ E₂ E₃ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [NormedAddCommGroup E₃] [NormedSpace ℂ E₃]
-    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
-    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) (cZ : ChartedSpace E₃ Z)
-    {f : X → Y} {g : Y → Z} (hf : Hol cX cY f) (hg : Hol cY cZ g) : Hol cX cZ (g ∘ f) := by
-  unfold Hol at *
-  exact hg.comp hf
-
 /-- The identification of the end with the punctured filling is biholomorphic in the model of
 the open center. -/
 private theorem attachment_overlap :
@@ -1759,7 +1731,7 @@ private theorem attachment_overlap :
         have := A.filling.atlas.manifold
         unfold Hol at h2 ⊢
         exact (ComplexManifold.holomorphic_into_open_iff V A.map).1 h2
-      exact hol_comp' (f := fun x : U => (A.map x).val) (g := id) _ _ _ h1 hid.1
+      exact hol_comp (f := fun x : U => (A.map x).val) (g := id) _ _ _ h1 hid.1
     · have hr : range (fun x : U => (A.map x).val) = (V : Set A.filling.Space) := by
         ext y
         constructor
@@ -1792,7 +1764,7 @@ private theorem attachment_overlap :
         let _ := A.filling.atlas.charts
         unfold Hol at h2 ⊢
         exact (ComplexManifold.holomorphic_into_open_iff U (fun y : V => A.map.symm y)).1 h2
-      exact hol_comp' (f := (id : V → V)) (g := fun y : V => (A.map.symm y).val) _ _ _ hV h3
+      exact hol_comp (f := (id : V → V)) (g := fun y : V => (A.map.symm y).val) _ _ _ hV h3
   · have : IsEmpty U := not_nonempty_iff.1 hA
     refine ⟨fun x => ?_, fun y => ?_⟩
     · exact absurd x.2 (by rintro ⟨a, -⟩; exact isEmptyElim a)
@@ -1836,10 +1808,10 @@ theorem completionAtlas_spec {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAt
   -- the two projections
   have hpX : Hol (constructedOpenAtlas c hc).charts compactBaseAtlas.charts
       (fun x => (Center.Native.baseProjection x : Center.Native.CompactBase)) :=
-    hol_comp' (f := Center.Native.baseProjection) (g := OnePoint.some) _ _ _
+    hol_comp (f := Center.Native.baseProjection) (g := OnePoint.some) _ _ _
       (constructedOpen_projection c hc).1 compactBase_compatibility.2.1
   have hpN : Hol (attachmentFillingAtlas A).charts compactBaseAtlas.charts A.projection :=
-    hol_comp' (f := (id : A.filling.Space → A.filling.Space)) (g := A.projection) _ _ _
+    hol_comp (f := (id : A.filling.Space → A.filling.Space)) (g := A.projection) _ _ _
       hid.2 A.projection_holomorphic
   -- separation
   have hsep : Glue.Separated (Subtype.val : nativeEndOpen A.radius → Center.Native.OpenCenter)
@@ -1859,7 +1831,7 @@ theorem completionAtlas_spec {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAt
       rw [A.over_base q]; exact hq'
     exact Set.disjoint_left.1 hW hq hq''
   refine ⟨Glue.t2Space he hf hsep, Glue.secondCountableTopology he hf, hL.contMDiff,
-    hol_comp' (f := (id : A.filling.Space → A.filling.Space)) (g := Glue.inr _ _) _ _ _ hid.1 hR.contMDiff,
+    hol_comp (f := (id : A.filling.Space → A.filling.Space)) (g := Glue.inr _ _) _ _ _ hid.1 hR.contMDiff,
     ComplexManifold.holomorphic_glue_lift he hf hhol _ _ A.over_base hpX hpN⟩
 
 end Completion

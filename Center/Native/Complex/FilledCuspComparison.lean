@@ -492,14 +492,6 @@ private theorem periodMatrix_one_coords (c : ℂ) (hc : AdmissibleConstant c) {r
     nativeToricCorrection, Center.Native.B₀, realForm, piOfRealCLM, Matrix.mulVec, dotProduct,
     Fin.sum_univ_two, Fin.sum_univ_four] <;> ring
 
-
-private theorem bihol_symm' {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
-    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) {f : X ≃ₜ Y} (hf : Bihol cX cY f) :
-    Bihol cY cX f.symm :=
-  ⟨hf.2, by simpa only [Homeomorph.symm_symm] using hf.1⟩
-
 /-- For every bound `s > 0` and every sufficiently small physical radius there is a
 common-height comparison of height radius below `s` whose prescribed annulus contains it. -/
 private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ)
@@ -595,7 +587,7 @@ private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant
         isOpen_lt Center.Native.ToricCap.continuous_capHeight.norm continuous_const⟩
       Center.Native.ToricCap.capHeight x k
     have hZ' : Bihol (naturalFilledAtlas ρ).charts (A.atlas 0 (by norm_num)).charts Z.symm :=
-      bihol_symm' _ _ hZb
+      Bihol.symm _ _ hZb
     have hh : ∀ y : NativeFilledNeighborhood ρ,
         (filledHeight nativePeriodicFan (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 0)
           ρ hρ (Z.symm y)).val = Center.Native.ToricCap.capHeight y.val := fun y => by

@@ -239,15 +239,18 @@ all earlier "Next" lists.
 
 - Item 1 (F1, supplier count 318 + 26 node identifiers): `1f98242c`.
 - Item 2 (F2, `nativeBoundaryMk_surjective` and `nativeAnnularEmbedding_mk` public, four re-proofs
-  deleted): this commit.
+  deleted): `9e3775f4`.
+- Item 3 (F3, generic `hol_comp`, `Bihol.symm`, `Bihol.trans` in `PeriodBasics.lean`, four
+  private copies deleted; the composition lemma is `hol_comp`, not `Hol.comp`, because a
+  `Hol.comp` would capture the dot notation `h.comp` used on `Hol` terms at 28 sites): this commit.
 
 ### In progress
 
-- Item 3 (F3).
+- Item 4 (F4, F5).
 
 ### Next
 
-- Items 4–7.
+- Items 5, 6, 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
 
 ### Blocked
 

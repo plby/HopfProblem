@@ -9594,6 +9594,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Smooth
 #check @ComplexGeometry.Bihol
 #print axioms ComplexGeometry.Bihol
+#check @ComplexGeometry.hol_comp
+#print axioms ComplexGeometry.hol_comp
+#check @ComplexGeometry.Bihol.symm
+#print axioms ComplexGeometry.Bihol.symm
+#check @ComplexGeometry.Bihol.trans
+#print axioms ComplexGeometry.Bihol.trans
 #check @ComplexGeometry.Submersive
 #print axioms ComplexGeometry.Submersive
 #check @ComplexGeometry.complex_differentiable_iff

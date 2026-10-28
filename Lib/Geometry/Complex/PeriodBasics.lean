@@ -75,6 +75,35 @@ def Bihol {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E]
     (a : ChartedSpace E X) (b : ChartedSpace F Y) (f : X ≃ₜ Y) : Prop :=
   Hol a b f ∧ Hol b a f.symm
 
+/-- The composite of two holomorphic maps is holomorphic. -/
+theorem hol_comp {E₁ E₂ E₃ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [NormedAddCommGroup E₃] [NormedSpace ℂ E₃]
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) (cZ : ChartedSpace E₃ Z)
+    {f : X → Y} {g : Y → Z} (hf : Hol cX cY f) (hg : Hol cY cZ g) : Hol cX cZ (g ∘ f) := by
+  unfold Hol at *
+  exact hg.comp hf
+
+/-- The inverse of a biholomorphism is biholomorphic. -/
+theorem Bihol.symm {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂]
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) {f : X ≃ₜ Y} (hf : Bihol cX cY f) :
+    Bihol cY cX f.symm :=
+  ⟨hf.2, by simpa only [Homeomorph.symm_symm] using hf.1⟩
+
+/-- The composite of two biholomorphisms is biholomorphic. -/
+theorem Bihol.trans {E₁ E₂ E₃ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [NormedAddCommGroup E₃] [NormedSpace ℂ E₃]
+    {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y) (cZ : ChartedSpace E₃ Z)
+    {f : X ≃ₜ Y} {g : Y ≃ₜ Z} (hf : Bihol cX cY f) (hg : Bihol cY cZ g) :
+    Bihol cX cZ (f.trans g) := by
+  obtain ⟨hf1, hf2⟩ := hf
+  obtain ⟨hg1, hg2⟩ := hg
+  unfold Hol at *
+  exact ⟨hg1.comp hf1, hf2.comp hg2⟩
+
 /-- A map is a holomorphic submersion for two charted-space structures. -/
 def Submersive {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F]
