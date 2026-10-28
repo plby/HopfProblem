@@ -45,7 +45,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B37 | 2ba8c577 | Lib.Geometry.Complex.Surface.Covering |
 | B40 | d5c0b8fc | Lib.Geometry.Complex.Surface.Covering |
 | B41 | 0f7243af | Lib.Geometry.Complex.Surface.Covering |
-| B42 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B42 | e9737336 | Lib.Geometry.Complex.Surface.Covering |
+| B43 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -53,7 +54,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B43 (N43: descent does not supply finite-point extension).
+- B44 (N44: holomorphic logarithms and the period obstruction)
 
 ## Blocked / returns
 

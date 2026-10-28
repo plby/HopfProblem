@@ -15676,3 +15676,28 @@ is an evidence command rather than library content.
 
 #check @RiemannSurface.equivariant_plane_descent
 #print axioms RiemannSurface.equivariant_plane_descent
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N43) -/
+
+#check @RiemannSurface.essentialGraph
+#print axioms RiemannSurface.essentialGraph
+#check @RiemannSurface.essential_graph_invariant
+#print axioms RiemannSurface.essential_graph_invariant
+#check @RiemannSurface.essential_graph_no_extension
+#print axioms RiemannSurface.essential_graph_no_extension
+#check @RiemannSurface.continuous_extension_unique
+#print axioms RiemannSurface.continuous_extension_unique
+#check @RiemannSurface.extension_equivariant
+#print axioms RiemannSurface.extension_equivariant
+#check @RiemannSurface.lineTopology
+#print axioms RiemannSurface.lineTopology
+#check @RiemannSurface.graphLineCompactification
+#print axioms RiemannSurface.graphLineCompactification
+#check @RiemannSurface.graphLineCompactification_submodule
+#print axioms RiemannSurface.graphLineCompactification_submodule
+#check @RiemannSurface.essential_graph_no_projective_extension
+#print axioms RiemannSurface.essential_graph_no_projective_extension
+#check @RiemannSurface.holomorphic_plane_extension_unique
+#print axioms RiemannSurface.holomorphic_plane_extension_unique
+#check @RiemannSurface.holomorphic_plane_extension_equivariant
+#print axioms RiemannSurface.holomorphic_plane_extension_equivariant

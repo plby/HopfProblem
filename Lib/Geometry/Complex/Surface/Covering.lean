@@ -607,4 +607,414 @@ theorem equivariant_plane_descent [IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [Se
 
 end N42
 
+section N43
+
+/-- The essential graph `t ↦ exp (t⁻ᵃ)` on the punctured plane, as a point of the Riemann sphere. -/
+def essentialGraph (a : ℕ) (z : ℂ) : OnePoint ℂ := (Complex.exp (z⁻¹ ^ a) : ℂ)
+
+/-- The essential graph is invariant under the rotations of order `a`. -/
+theorem essential_graph_invariant (a : ℕ) (ha : 0 < a) (xi z : ℂ) (hxi : xi^a = 1) :
+    essentialGraph a (xi*z) = essentialGraph a z := by
+  unfold essentialGraph
+  rw [mul_inv, mul_pow, inv_pow, hxi, inv_one, one_mul]
+
+private theorem tendsto_coe_infty_of_norm {α : Type*} {l : Filter α} {f : α → ℂ}
+    (hf : Filter.Tendsto (fun x => ‖f x‖) l Filter.atTop) :
+    Filter.Tendsto (fun x => (f x : OnePoint ℂ)) l (𝓝 OnePoint.infty) := by
+  refine OnePoint.tendsto_coe_infty.comp ?_
+  rw [Filter.coclosedCompact_eq_cocompact, ← Metric.cobounded_eq_cocompact]
+  exact tendsto_norm_atTop_iff_cobounded.1 hf
+
+/-- The essential graph has distinct limits along two rays into the origin, so it admits no
+continuous extension to the origin. -/
+theorem essential_graph_no_extension (a : ℕ) (ha : 0 < a) :
+    ¬ ∃ F : ℂ → OnePoint ℂ, ContinuousAt F 0 ∧
+      ∀ z ∈ Metric.ball (0 : ℂ) 1 \ {0}, F z = essentialGraph a z := by
+  rintro ⟨F, hF, hFe⟩
+  have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha.ne'
+  -- the two rays: `z t = t^(-1/a)` and `w t = ζ z t` with `ζᵃ = -1`
+  let ρ : ℝ → ℝ := fun t => (t ^ ((a : ℝ)⁻¹))⁻¹
+  have hρ0 : Filter.Tendsto ρ Filter.atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp (tendsto_rpow_atTop (inv_pos.2 (by exact_mod_cast ha)))
+  have hρpos : ∀ᶠ t in Filter.atTop, 0 < ρ t := by
+    filter_upwards [Filter.eventually_gt_atTop 0] with t ht
+    exact inv_pos.2 (Real.rpow_pos_of_pos ht _)
+  have hρpow : ∀ᶠ t in Filter.atTop, (((ρ t : ℝ) : ℂ)⁻¹) ^ a = (t : ℂ) := by
+    filter_upwards [Filter.eventually_gt_atTop 0] with t ht
+    simp only [ρ, Complex.ofReal_inv, inv_inv]
+    rw [← Complex.ofReal_pow, Real.rpow_inv_natCast_pow ht.le ha.ne']
+  have ha'' : (a : ℂ) ≠ 0 := by exact_mod_cast ha.ne'
+  set ζ : ℂ := Complex.exp (Real.pi / a * Complex.I)
+  have hζ : ζ ^ a = -1 := by
+    rw [← Complex.exp_nat_mul, show (a : ℂ) * (Real.pi / a * Complex.I) = Real.pi * Complex.I by
+      field_simp, Complex.exp_pi_mul_I]
+  have hζn : ‖ζ‖ = 1 := by
+    rw [show ζ = Complex.exp (((Real.pi / a : ℝ) : ℂ) * Complex.I) by simp only [ζ]; push_cast; rfl,
+      Complex.norm_exp_ofReal_mul_I]
+  have hζ0 : ζ ≠ 0 := Complex.exp_ne_zero _
+  -- both rays tend to `0` inside the punctured unit disc
+  have hz : Filter.Tendsto (fun t => ((ρ t : ℝ) : ℂ)) Filter.atTop (𝓝 0) := by
+    have := (Complex.continuous_ofReal.tendsto 0).comp hρ0
+    rw [Complex.ofReal_zero] at this
+    exact this
+  have hw : Filter.Tendsto (fun t => ζ * ((ρ t : ℝ) : ℂ)) Filter.atTop (𝓝 0) := by
+    simpa using hz.const_mul ζ
+  have hin : ∀ c : ℂ, ‖c‖ = 1 → ∀ᶠ t in Filter.atTop,
+      c * ((ρ t : ℝ) : ℂ) ∈ Metric.ball (0 : ℂ) 1 \ {0} := by
+    intro c hc
+    have h1 : ∀ᶠ t in Filter.atTop, ρ t < 1 := hρ0.eventually (gt_mem_nhds one_pos)
+    filter_upwards [h1, hρpos] with t ht1 ht0
+    refine ⟨?_, ?_⟩
+    · rw [Metric.mem_ball, dist_zero_right, norm_mul, hc, one_mul, Complex.norm_real,
+        Real.norm_eq_abs, abs_of_pos ht0]
+      exact ht1
+    · rw [Set.mem_singleton_iff, mul_eq_zero, not_or]
+      exact ⟨fun h0 => by simp [h0] at hc, by exact_mod_cast ht0.ne'⟩
+  -- along the first ray the graph tends to `∞`, along the second to `0`
+  have hlim1 : Filter.Tendsto (fun t => F ((ρ t : ℝ) : ℂ)) Filter.atTop (𝓝 OnePoint.infty) := by
+    have : Filter.Tendsto (fun t : ℝ => ((Complex.exp (t : ℂ) : ℂ) : OnePoint ℂ)) Filter.atTop
+        (𝓝 OnePoint.infty) :=
+      tendsto_coe_infty_of_norm (by simpa [Complex.norm_exp_ofReal] using Real.tendsto_exp_atTop)
+    refine this.congr' ?_
+    filter_upwards [hin 1 (by simp), hρpow] with t ht hpow
+    rw [one_mul] at ht
+    rw [hFe _ ht, essentialGraph, hpow]
+  have hlim2 : Filter.Tendsto (fun t => F (ζ * ((ρ t : ℝ) : ℂ))) Filter.atTop
+      (𝓝 ((0 : ℂ) : OnePoint ℂ)) := by
+    have : Filter.Tendsto (fun t : ℝ => ((Complex.exp (-(t : ℂ)) : ℂ) : OnePoint ℂ)) Filter.atTop
+        (𝓝 ((0 : ℂ) : OnePoint ℂ)) := by
+      refine (OnePoint.continuous_coe.tendsto 0).comp ?_
+      rw [tendsto_zero_iff_norm_tendsto_zero]
+      simpa [Complex.norm_exp] using Real.tendsto_exp_neg_atTop_nhds_zero
+    refine this.congr' ?_
+    filter_upwards [hin ζ hζn, hρpow] with t ht hpow
+    rw [hFe _ ht, essentialGraph, mul_inv, mul_pow, hpow, inv_pow, hζ, inv_neg, inv_one,
+      neg_one_mul]
+  have e1 := tendsto_nhds_unique (hF.tendsto.comp hz) hlim1
+  have e2 := tendsto_nhds_unique (hF.tendsto.comp hw) hlim2
+  rw [e1] at e2
+  exact OnePoint.infty_ne_coe 0 e2
+
+/-- Two continuous maps to a Hausdorff space that agree on a dense set are equal. -/
+theorem continuous_extension_unique {S : Type s} {Y : Type u}
+    [TopologicalSpace S] [TopologicalSpace Y] [T2Space Y]
+    (O : Set S) (hO : Dense O) (f g : S → Y) (hf : Continuous f) (hg : Continuous g)
+    (he : Set.EqOn f g O) : f = g :=
+  Continuous.ext_on hO hf hg he
+
+/-- A continuous map equivariant on a dense set is equivariant, and its values at fixed points are
+fixed. -/
+theorem extension_equivariant {G : Type v} [Group G] {S : Type s} {Y : Type u}
+    [TopologicalSpace S] [TopologicalSpace Y] [T2Space Y]
+    [MulAction G S] [MulAction G Y] [ContinuousConstSMul G S] [ContinuousConstSMul G Y]
+    (O : Set S) (hO : Dense O) (f : S → Y) (hf : Continuous f)
+    (he : ∀ (g : G) (x : S), x ∈ O → f (g • x) = g • f x) :
+    (∀ (g : G) (x : S), f (g • x) = g • f x) ∧
+    (∀ (g : G) (x : S), g • x = x → g • f x = f x) := by
+  have h1 : ∀ (g : G) (x : S), f (g • x) = g • f x := fun g x =>
+    congrFun (Continuous.ext_on hO (hf.comp (continuous_const_smul g))
+      ((continuous_const_smul g).comp hf) fun y hy => he g y hy) x
+  exact ⟨h1, fun g x hx => by rw [← h1, hx]⟩
+
+/-- The quotient topology of the projective line `ℙ(ℂ²)`. -/
+def lineTopology : TopologicalSpace (Projectivization ℂ (ℂ × ℂ)) :=
+  TopologicalSpace.coinduced
+    (Projectivization.mk' ℂ : {v : ℂ × ℂ // v ≠ 0} → Projectivization ℂ (ℂ × ℂ)) inferInstance
+
+attribute [local instance] lineTopology
+
+/-- `z ↦ [1 : -z]`, `∞ ↦ [0 : 1]`. -/
+private def graphLine (x : OnePoint ℂ) : Projectivization ℂ (ℂ × ℂ) :=
+  Option.elim x (Projectivization.mk ℂ ((0 : ℂ), (1 : ℂ)) (by simp))
+    (fun z => Projectivization.mk ℂ ((1 : ℂ), -z) (by simp))
+
+private theorem graphLine_infty :
+    graphLine OnePoint.infty = Projectivization.mk ℂ ((0 : ℂ), (1 : ℂ)) (by simp) := rfl
+
+private theorem graphLine_coe (z : ℂ) :
+    graphLine (z : OnePoint ℂ) = Projectivization.mk ℂ ((1 : ℂ), -z) (by simp) := rfl
+
+/-- `[u : w] ↦ -w/u`, and `∞` when `u = 0`. -/
+private def lineGraph : Projectivization ℂ (ℂ × ℂ) → OnePoint ℂ :=
+  Projectivization.lift
+    (fun v => if v.1.1 = 0 then OnePoint.infty else ((-v.1.2 / v.1.1 : ℂ) : OnePoint ℂ)) (by
+      rintro ⟨⟨u, w⟩, ha⟩ ⟨⟨u', w'⟩, hb⟩ t h
+      simp only [Prod.smul_mk, smul_eq_mul, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      have ht : t ≠ 0 := by
+        rintro rfl
+        simp at ha
+      by_cases hu : u' = 0
+      · simp [hu]
+      · simp only [mul_eq_zero, ht, hu, or_self, if_false]
+        congr 1
+        field_simp)
+
+private theorem lineGraph_graphLine (x : OnePoint ℂ) : lineGraph (graphLine x) = x := by
+  induction x using OnePoint.rec with
+  | infty => simp [graphLine_infty, lineGraph]
+  | coe z => simp [graphLine_coe, lineGraph]
+
+private theorem graphLine_lineGraph (p : Projectivization ℂ (ℂ × ℂ)) : graphLine (lineGraph p) = p := by
+  induction p using Projectivization.ind with
+  | h v hv =>
+    obtain ⟨u, w⟩ := v
+    by_cases hu : u = 0
+    · subst hu
+      have hw : w ≠ 0 := fun hw => hv (by simp [hw])
+      simp only [lineGraph, Projectivization.lift_mk, if_true]
+      rw [graphLine_infty, Projectivization.mk_eq_mk_iff']
+      exact ⟨w⁻¹, by simp [hw]⟩
+    · simp only [lineGraph, Projectivization.lift_mk, hu, if_false]
+      change Projectivization.mk ℂ ((1 : ℂ), -(-w / u)) _ = _
+      rw [Projectivization.mk_eq_mk_iff']
+      refine ⟨u⁻¹, ?_⟩
+      simp only [Prod.smul_mk, smul_eq_mul]
+      rw [inv_mul_cancel₀ hu, div_eq_inv_mul]
+      simp
+
+private theorem continuous_mk' :
+    Continuous (Projectivization.mk' ℂ : {v : ℂ × ℂ // v ≠ 0} → Projectivization ℂ (ℂ × ℂ)) :=
+  continuous_coinduced_rng
+
+private theorem continuous_graphLine : Continuous graphLine := by
+  rw [continuous_iff_continuousAt]
+  intro x
+  induction x using OnePoint.rec with
+  | infty =>
+    rw [OnePoint.continuousAt_infty]
+    intro V hV
+    obtain ⟨V', hV'V, hV'o, hV'⟩ := mem_nhds_iff.1 hV
+    have hpre : IsOpen ((Projectivization.mk' ℂ) ⁻¹' V' : Set {v : ℂ × ℂ // v ≠ 0}) := hV'o
+    have h01 : (⟨((0 : ℂ), (1 : ℂ)), by simp⟩ : {v : ℂ × ℂ // v ≠ 0}) ∈
+        (Projectivization.mk' ℂ) ⁻¹' V' := hV'
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hpre _ h01
+    refine ⟨Metric.closedBall 0 ε⁻¹, Metric.isClosed_closedBall,
+      isCompact_closedBall _ _, fun z hz => hV'V ?_⟩
+    have hz' : ε⁻¹ < ‖z‖ := by simpa using hz
+    have hz0 : z ≠ 0 := by
+      rintro rfl
+      simp at hz'
+      linarith [inv_pos.2 hε]
+    have hmem : (⟨(-z⁻¹, (1 : ℂ)), by simp⟩ : {v : ℂ × ℂ // v ≠ 0}) ∈
+        (Projectivization.mk' ℂ) ⁻¹' V' := by
+      refine hball ?_
+      rw [Metric.mem_ball, Subtype.dist_eq, Prod.dist_eq, dist_self, max_eq_left dist_nonneg,
+        dist_zero_right, norm_neg, norm_inv]
+      rw [inv_lt_comm₀ (norm_pos_iff.2 hz0) hε]
+      exact hz'
+    have heq : Projectivization.mk' ℂ (⟨(-z⁻¹, (1 : ℂ)), by simp⟩ : {v : ℂ × ℂ // v ≠ 0}) =
+        graphLine z := by
+      rw [Projectivization.mk'_eq_mk]
+      change _ = Projectivization.mk ℂ ((1 : ℂ), -z) _
+      rw [Projectivization.mk_eq_mk_iff']
+      refine ⟨-z⁻¹, ?_⟩
+      simp [hz0]
+    rw [Function.comp_apply, ← heq]
+    exact hmem
+  | coe z =>
+    rw [OnePoint.continuousAt_coe]
+    have : (graphLine ∘ ((↑) : ℂ → OnePoint ℂ)) = fun z : ℂ =>
+        Projectivization.mk' ℂ (⟨((1 : ℂ), -z), by simp⟩ : {v : ℂ × ℂ // v ≠ 0}) := rfl
+    rw [this]
+    exact (continuous_mk'.comp (by fun_prop)).continuousAt
+
+private theorem continuous_lineGraph : Continuous lineGraph := by
+  refine continuous_coinduced_dom.2 ?_
+  rw [continuous_iff_continuousAt]
+  rintro ⟨⟨u₀, w₀⟩, hv₀⟩
+  have hfun : lineGraph ∘ Projectivization.mk' ℂ = fun v : {v : ℂ × ℂ // v ≠ 0} =>
+      if v.1.1 = 0 then OnePoint.infty else ((-v.1.2 / v.1.1 : ℂ) : OnePoint ℂ) := rfl
+  rw [hfun]
+  by_cases hu : u₀ = 0
+  · subst hu
+    have hw : w₀ ≠ 0 := fun hw => hv₀ (by simp [hw])
+    simp only [ContinuousAt, if_true]
+    rw [Filter.Tendsto, OnePoint.le_nhds_infty]
+    intro K hKc hK
+    obtain ⟨R, hR⟩ := hK.isBounded.subset_closedBall 0
+    have hR' : 0 < max R 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
+    have hnear : ∀ᶠ v : {v : ℂ × ℂ // v ≠ 0} in 𝓝 ⟨(0, w₀), hv₀⟩,
+        ‖v.1.1‖ < ‖w₀‖ / (2 * max R 1) ∧ ‖w₀‖ / 2 < ‖v.1.2‖ := by
+      have h1 : Continuous fun v : {v : ℂ × ℂ // v ≠ 0} => ‖v.1.1‖ := by fun_prop
+      have h2 : Continuous fun v : {v : ℂ × ℂ // v ≠ 0} => ‖v.1.2‖ := by fun_prop
+      refine (h1.continuousAt.eventually (gt_mem_nhds ?_)).and
+        (h2.continuousAt.eventually (lt_mem_nhds ?_))
+      · simp only [norm_zero]
+        exact div_pos (norm_pos_iff.2 hw) (by positivity)
+      · simp only
+        linarith [norm_pos_iff.2 hw]
+    refine Filter.mem_map.2 ?_
+    filter_upwards [hnear] with v hv
+    rw [Set.mem_preimage]
+    by_cases hv0 : v.1.1 = 0
+    · simp [hv0]
+    · simp only [hv0, if_false]
+      refine Or.inl ⟨_, fun hK' => ?_, rfl⟩
+      have := hR hK'
+      rw [Metric.mem_closedBall, dist_zero_right, norm_div, norm_neg] at this
+      have hpos : 0 < ‖v.1.1‖ := norm_pos_iff.2 hv0
+      rw [div_le_iff₀ hpos] at this
+      have : ‖w₀‖ / 2 < R * (‖w₀‖ / (2 * max R 1)) := by
+        calc ‖w₀‖ / 2 < ‖v.1.2‖ := hv.2
+          _ ≤ R * ‖v.1.1‖ := this
+          _ ≤ R * (‖w₀‖ / (2 * max R 1)) := by
+            rcases le_or_gt R 0 with hR0 | hR0
+            · nlinarith [norm_nonneg v.1.1, hv.1, norm_nonneg w₀]
+            · exact mul_le_mul_of_nonneg_left hv.1.le hR0.le
+      have hw' : 0 < ‖w₀‖ := norm_pos_iff.2 hw
+      rw [mul_div_assoc', div_lt_div_iff₀ two_pos (by positivity)] at this
+      nlinarith [le_max_left R 1, le_max_right R 1]
+  · have hev : ∀ᶠ v : {v : ℂ × ℂ // v ≠ 0} in 𝓝 ⟨(u₀, w₀), hv₀⟩, v.1.1 ≠ 0 :=
+      (continuous_fst.comp continuous_subtype_val).continuousAt.eventually_ne hu
+    refine ContinuousAt.congr (f := fun v : {v : ℂ × ℂ // v ≠ 0} =>
+      ((-v.1.2 / v.1.1 : ℂ) : OnePoint ℂ)) ?_ ?_
+    · exact OnePoint.continuous_coe.continuousAt.comp
+        ((ContinuousAt.div (by fun_prop) (by fun_prop) hu))
+    · filter_upwards [hev] with v hv
+      simp [hv]
+
+/-- The projective line is the Riemann sphere: `z ↦ [1 : -z]`, `∞ ↦ [0 : 1]`. -/
+def graphLineCompactification : OnePoint ℂ ≃ₜ Projectivization ℂ (ℂ × ℂ) where
+  toFun := graphLine
+  invFun := lineGraph
+  left_inv := lineGraph_graphLine
+  right_inv := graphLine_lineGraph
+  continuous_toFun := continuous_graphLine
+  continuous_invFun := continuous_lineGraph
+
+/-- The finite points of the projective line are the graph lines `ker [z, 1]`. -/
+theorem graphLineCompactification_submodule (z : ℂ) :
+    (graphLineCompactification (z : OnePoint ℂ)).submodule =
+      kernelPlane (LinearMap.mul ℂ ℂ z) := by
+  change (Projectivization.mk ℂ ((1 : ℂ), -z) _).submodule = _
+  rw [Projectivization.submodule_mk]
+  ext ⟨u, w⟩
+  rw [Submodule.mem_span_singleton, kernelPlane, LinearMap.mem_ker, quotientMap_apply]
+  simp only [Prod.smul_mk, smul_eq_mul, mul_one, Prod.mk.injEq, LinearMap.mul_apply']
+  constructor
+  · rintro ⟨c, rfl, rfl⟩
+    ring
+  · intro h
+    exact ⟨u, rfl, by linear_combination -h⟩
+
+/-- Through the identification with the Riemann sphere, the essential graph line has no
+continuous extension to the origin. -/
+theorem essential_graph_no_projective_extension (a : ℕ) (ha : 0 < a) :
+    ¬ ∃ F : ℂ → Projectivization ℂ (ℂ × ℂ), ContinuousAt F 0 ∧
+      ∀ z ∈ Metric.ball (0 : ℂ) 1 \ {0},
+        F z = graphLineCompactification (essentialGraph a z) := by
+  rintro ⟨F, hF, hFe⟩
+  refine essential_graph_no_extension a ha
+    ⟨graphLineCompactification.symm ∘ F, graphLineCompactification.symm.continuous.continuousAt.comp hF,
+      fun z hz => ?_⟩
+  rw [Function.comp_apply, hFe z hz, Homeomorph.symm_apply_apply]
+
+/-- On a common frame neighbourhood, a frame vector of `P` paired with a frame functional of the
+annihilators of `Q` is continuous. -/
+private theorem frame_pairing_continuousOn {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E] {n m : ℕ}
+    (A : S → (Fin n → ℂ) →ₗ[ℂ] E) (B : S → (Fin m → ℂ) →ₗ[ℂ] Module.Dual ℂ E)
+    (O : Set S) (hA : HolLinear (H := H) A O) (hB : HolLinear (H := H) B O)
+    (a : Fin n → ℂ) (b : Fin m → ℂ) :
+    ContinuousOn (fun t => B t b (A t a)) O := by
+  let e := Module.finBasis ℂ E
+  have hsum : (fun t => B t b (A t a)) =
+      fun t => ∑ j, Module.Dual.eval ℂ E (e j) (B t b) * e.coord j (A t a) := by
+    funext t
+    conv_lhs => rw [← e.sum_repr (A t a), map_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp [mul_comm]
+  rw [hsum]
+  refine continuousOn_finsetSum _ fun j _ => ?_
+  exact ((hB b) (Module.Dual.eval ℂ E (e j))).continuousOn.mul ((hA a) (e.coord j)).continuousOn
+
+private theorem holPlane_finrank {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    {E : Type u} [AddCommGroup E] [Module ℂ E] {P : S → Submodule ℂ E} {n : ℕ}
+    (hP : HolPlane (H := H) P n) (x : S) : Module.finrank ℂ (P x) = n := by
+  obtain ⟨O, hx, A, -, hfr⟩ := hP x
+  rw [← (hfr x hx).2, LinearMap.finrank_range_of_inj (hfr x hx).1, Module.finrank_fin_fun]
+
+private theorem holPlane_le_of_eqOn {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+    (P Q : S → Submodule ℂ E) (n : ℕ) (hP : HolPlane (H := H) P n) (hQ : HolPlane (H := H) Q n)
+    (O : Set S) (hO : Dense O) (he : Set.EqOn P Q O) (x : S) : P x ≤ Q x := by
+  obtain ⟨O₁, hx₁, A, hA, hAfr⟩ := hP x
+  obtain ⟨O₂, hx₂, B, hB, hBfr⟩ := holomorphic_annihilator Q n hQ x
+  simp only at hBfr
+  intro v hv
+  rw [← double_annihilator (Q x), Submodule.mem_dualCoannihilator]
+  intro ell hell
+  rw [← (hAfr x hx₁).2] at hv
+  obtain ⟨a, rfl⟩ := hv
+  rw [← (hBfr x hx₂).2] at hell
+  obtain ⟨b, rfl⟩ := hell
+  let W : Set S := (O₁ : Set S) ∩ O₂
+  have hW : IsOpen W := O₁.isOpen.inter O₂.isOpen
+  have hc : ContinuousOn (fun t => B t b (A t a)) W :=
+    frame_pairing_continuousOn A B W (fun u ell => (hA u ell).mono inter_subset_left)
+      (fun u ell => (hB u ell).mono inter_subset_right) a b
+  by_contra hne
+  have hev : ∀ᶠ t in 𝓝 x, B t b (A t a) ≠ 0 :=
+    ((hc.continuousAt (hW.mem_nhds ⟨hx₁, hx₂⟩)).eventually_ne hne)
+  obtain ⟨N, hNsub, hNo, hxN⟩ := mem_nhds_iff.1 (hev.and (hW.mem_nhds ⟨hx₁, hx₂⟩))
+  obtain ⟨t, htN, htO⟩ := hO.inter_open_nonempty N hNo ⟨x, hxN⟩
+  obtain ⟨hne', ht₁, ht₂⟩ := hNsub htN
+  refine hne' ?_
+  have hmem : A t a ∈ Q t := by
+    rw [← he htO, ← (hAfr t ht₁).2]
+    exact ⟨a, rfl⟩
+  have hann : B t b ∈ (Q t).dualAnnihilator := by
+    rw [← (hBfr t ht₂).2]
+    exact ⟨b, rfl⟩
+  exact (Submodule.mem_dualAnnihilator _).1 hann _ hmem
+
+/-- Holomorphic rank-`n` subbundles agreeing on a dense set agree everywhere. -/
+theorem holomorphic_plane_extension_unique {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+    (P Q : S → Submodule ℂ E) (n : ℕ) (hP : HolPlane (H := H) P n) (hQ : HolPlane (H := H) Q n)
+    (O : Set S) (hO : Dense O) (he : Set.EqOn P Q O) : P = Q := by
+  funext x
+  exact Submodule.eq_of_le_of_finrank_eq (holPlane_le_of_eqOn P Q n hP hQ O hO he x)
+    ((holPlane_finrank hP x).trans (holPlane_finrank hQ x).symm)
+
+/-- A holomorphic subbundle equivariant on a dense set is equivariant, and its fibres at fixed
+points are invariant. -/
+theorem holomorphic_plane_extension_equivariant {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+    {G : Type v} [Group G] [MulAction G S] [ContinuousConstSMul G S]
+    (hG : ∀ g : G, ContMDiff 𝓘(ℂ,H) 𝓘(ℂ,H) 1 (fun x : S => g • x))
+    (A : G →* E ≃ₗ[ℂ] E) (P : S → Submodule ℂ E) (n : ℕ) (hP : HolPlane (H := H) P n)
+    (O : Set S) (hO : Dense O) (he : ∀ (g : G) x, x ∈ O → P (g • x) = (P x).map (A g).toLinearMap) :
+    (∀ (g : G) x, P (g • x) = (P x).map (A g).toLinearMap) ∧
+    (∀ (g : G) x, g • x = x → (P x).map (A g).toLinearMap = P x) := by
+  have hall : ∀ (g : G) x, P (g • x) = (P x).map (A g).toLinearMap := by
+    intro g
+    have h₁ : HolPlane (H := H) (fun x => P (g • x)) n := by
+      intro x
+      obtain ⟨V, hxV, F, hF, hFfr⟩ := hP (g • x)
+      refine ⟨⟨(fun y : S => g • y) ⁻¹' V, V.isOpen.preimage (continuous_const_smul g)⟩, hxV,
+        fun y => F (g • y), fun u ell => ?_, fun y hy => hFfr _ hy⟩
+      exact ((hF u) ell).comp (hG g).contMDiffOn (fun y hy => hy)
+    have h₂ : HolPlane (H := H) (fun x => (P x).map (A g).toLinearMap) n := by
+      intro x
+      obtain ⟨V, hxV, F, hF, hFfr⟩ := hP x
+      refine ⟨V, hxV, fun y => (A g).toLinearMap.comp (F y), fun u ell => ?_, fun y hy => ?_⟩
+      · exact (hF u) (ell.comp (A g).toLinearMap)
+      · refine ⟨(A g).injective.comp (hFfr y hy).1, ?_⟩
+        rw [LinearMap.range_comp, (hFfr y hy).2]
+    exact congrFun (holomorphic_plane_extension_unique _ _ n h₁ h₂ O hO fun x hx => he g x hx)
+  refine ⟨hall, fun g x hx => ?_⟩
+  rw [← hall g x, hx]
+
+end N43
+
 end RiemannSurface
