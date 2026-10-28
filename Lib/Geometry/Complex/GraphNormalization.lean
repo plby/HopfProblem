@@ -1386,4 +1386,93 @@ theorem block_transform_holomorphic
 
 end N11
 
+section N12
+variable {U : Type u} {W : Type v} {U' : Type w} {W' : Type w'}
+variable {U'' : Type s} {W'' : Type t}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [AddCommGroup U'] [Module ℂ U'] [AddCommGroup W'] [Module ℂ W']
+variable [AddCommGroup U''] [Module ℂ U''] [AddCommGroup W''] [Module ℂ W'']
+
+omit [AddCommGroup U'] [Module ℂ U'] [AddCommGroup W'] [Module ℂ W'] [AddCommGroup U'']
+  [Module ℂ U''] [AddCommGroup W''] [Module ℂ W''] in
+private theorem quotientMap_inj {Z Z' : U →ₗ[ℂ] W} (h : quotientMap Z = quotientMap Z') :
+    Z = Z' := by
+  ext u
+  simpa [quotientMap] using LinearMap.congr_fun h (u, 0)
+
+/-- Coherence of block changes: `F_N(F_M(Z)) = F_{MN}(Z)` and `H_{MN}(Z) = H_M(Z) H_N(F_M(Z))`
+whenever the three coordinates exist. -/
+theorem block_comp [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] [FiniteDimensional ℂ U''] [FiniteDimensional ℂ W''] (Z : U →ₗ[ℂ] W)
+    (M : (U' × W') ≃ₗ[ℂ] (U × W)) (N : (U'' × W'') ≃ₗ[ℂ] (U' × W'))
+    (hM : Function.Bijective (blockDenominator Z M.toLinearMap))
+    (hN : Function.Bijective (blockDenominator (blockTransform Z M.toLinearMap hM) N.toLinearMap))
+    (hMN : Function.Bijective (blockDenominator Z (M.toLinearMap.comp N.toLinearMap))) :
+    blockTransform (blockTransform Z M.toLinearMap hM) N.toLinearMap hN =
+      blockTransform Z (M.toLinearMap.comp N.toLinearMap) hMN ∧
+    blockDenominator Z (M.toLinearMap.comp N.toLinearMap) =
+      (blockDenominator Z M.toLinearMap).comp
+        (blockDenominator (blockTransform Z M.toLinearMap hM) N.toLinearMap) := by
+  set F := blockTransform Z M.toLinearMap hM
+  have e2 : (quotientMap Z).comp (M.toLinearMap.comp N.toLinearMap) =
+      ((blockDenominator Z M.toLinearMap).comp (blockDenominator F N.toLinearMap)).comp
+        (quotientMap (blockTransform F N.toLinearMap hN)) := by
+    rw [← LinearMap.comp_assoc, block_factorization Z M.toLinearMap hM, LinearMap.comp_assoc,
+      block_factorization F N.toLinearMap hN, LinearMap.comp_assoc]
+  have hden : blockDenominator Z (M.toLinearMap.comp N.toLinearMap) =
+      (blockDenominator Z M.toLinearMap).comp (blockDenominator F N.toLinearMap) := by
+    have := congrArg (fun L => L.comp (LinearMap.inr ℂ U'' W'')) e2
+    simp only [LinearMap.comp_assoc, quotientMap_comp_inr, LinearMap.comp_id] at this
+    exact this
+  refine ⟨quotientMap_inj ?_, hden⟩
+  have e1 := block_factorization Z (M.toLinearMap.comp N.toLinearMap) hMN
+  rw [e1, hden] at e2
+  exact (LinearMap.cancel_left hMN.1 |>.1 (hden ▸ e2)).symm
+
+/-- Inverse chart changes: `F_{M⁻¹}(F_M(Z)) = Z`, with an invertible denominator. -/
+theorem block_inverse [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] (Z : U →ₗ[ℂ] W) (M : (U' × W') ≃ₗ[ℂ] (U × W))
+    (hM : Function.Bijective (blockDenominator Z M.toLinearMap)) :
+    ∃ hN : Function.Bijective (blockDenominator (blockTransform Z M.toLinearMap hM) M.symm.toLinearMap),
+      blockTransform (blockTransform Z M.toLinearMap hM) M.symm.toLinearMap hN = Z := by
+  set F := blockTransform Z M.toLinearMap hM
+  let e := LinearEquiv.ofBijective _ hM
+  have hq : (quotientMap F).comp M.symm.toLinearMap = e.symm.toLinearMap.comp (quotientMap Z) := by
+    have := congrArg (fun L => e.symm.toLinearMap.comp (L.comp M.symm.toLinearMap))
+      (block_factorization Z M.toLinearMap hM)
+    simp only [LinearMap.comp_assoc] at this
+    refine LinearMap.ext fun x => ?_
+    have h1 := LinearMap.congr_fun this x
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply] at h1
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h1]
+    exact (e.symm_apply_apply _).symm
+  have hden : blockDenominator F M.symm.toLinearMap = e.symm.toLinearMap := by
+    have := congrArg (fun L => L.comp (LinearMap.inr ℂ U W)) hq
+    simp only [LinearMap.comp_assoc, quotientMap_comp_inr, LinearMap.comp_id] at this
+    exact this
+  have hN : Function.Bijective (blockDenominator F M.symm.toLinearMap) := by
+    rw [hden]; exact e.symm.bijective
+  refine ⟨hN, quotientMap_inj ?_⟩
+  have h2 := block_factorization F M.symm.toLinearMap hN
+  rw [hq, hden] at h2
+  exact (LinearMap.cancel_left e.symm.injective |>.1 h2).symm
+
+/-- An invertible ambient change need not preserve the denominator domain: the swap at `Z = 0`
+has zero denominator. -/
+theorem swap_boundary :
+    blockDenominator (0 : ℂ →ₗ[ℂ] ℂ) (LinearEquiv.prodComm ℂ ℂ ℂ).toLinearMap = 0 := by
+  ext
+  simp [blockDenominator, quotientMap]
+
+/-- The identity change leaves the coordinate unchanged. -/
+theorem block_identity [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] (Z : U →ₗ[ℂ] W)
+    (h : Function.Bijective (blockDenominator Z LinearMap.id)) :
+    blockTransform Z LinearMap.id h = Z := by
+  have hd : blockDenominator Z LinearMap.id = LinearMap.id := by
+    simp only [blockDenominator, LinearMap.id_comp, quotientMap_comp_inr]
+  refine LinearMap.ext fun u => ?_
+  simp only [blockTransform, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [LinearEquiv.symm_apply_eq, LinearEquiv.ofBijective_apply, hd]
+  simp [blockNumerator, quotientMap]
+
+end N12
+
 end HolomorphicGraph
