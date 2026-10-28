@@ -51,19 +51,32 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B03 completed: K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` landed in the same file; adoption commit.
 - B43 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the signed charge of every admitted attachment").
 
+- (third seat, 2026-10-29, base `75971594`, ledger `87decc54…2027`) item 0: endpoint_transport
+  amendment packet (N07 open-interval curves; N20 uses Mathlib uniqueness, `curve_eq_one` deleted).
+
+- B08 `Lib.Geometry.Manifold.Toric.ParameterQuotient` — committed ("filled parameter quotient").
+
+- B09 `Lib.Geometry.Manifold.Toric.ParameterQuotient` — committed ("real-period transport"); adds
+  the public C5-side theorem `ComplexGeometry.CuspFilling.realPeriod_field` in `RelativeDeformation.lean`.
+
+- B10 part 1: `Lib.Geometry.Manifold.Orientation` (all `SmoothOrientation.*` outputs) — committed
+  ("orientations as chart signs").
+
+- B10 part 2: `Lib.Geometry.Manifold.Toric.BlockShear` — committed ("filled block shear"). B10 done.
+
 ## In progress
 
-- none
+- none (third seat stopped before B31; receipt "Stopped before B31 (coordination point)").
 
 ## Next
 
-- No boundary with inputs at head remains; comprehensive gate green at `89e97671` (receipt "Resumed 2026-10-28" → "Final check"). Next work arrives only with C5 landing (then B08–B10, B31, B46, B49).
+- Coordinator: land `seat/stage6-complex-C5-5`; Stage-5 decision on N31's `-B₀` periodic fan vs C5's `B₀`.
+- Then B31 → B46 → B49 (fresh seat). Gate at the third seat's head is green (receipt "Final check").
 
 ## Blocked / waiting
 
-- B08, B09, B10, B31: C5 records `ComplexGeometry.CuspFilling.*`, `Center.Native.Complex.CuspFilling.*`,
-  `Center.Native.Complex.nativeSmoothFan`, `NativeFanIndex` not at head.
-- B46 (needs B31), B49 (needs B46).
+- B31 (and B46, B49 after it): coordination with C5-5 (see receipt), not a supplier wait in the sense of
+  ruling (a) — all recorded inputs resolve at `75971594`.
 
 ## How to resume
 

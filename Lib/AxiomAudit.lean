@@ -17091,3 +17091,100 @@ is an evidence command rather than library content.
 /-! ## Uniform logarithmic bound (C6-N07 FREE factor) -/
 #check @ComplexManifold.uniform_logarithmic_bound
 #print axioms ComplexManifold.uniform_logarithmic_bound
+/-! ## `Lib.Geometry.Manifold.Toric.ParameterQuotient` (K5-N08, K5-N09) -/
+#check @ToricBlockShear.Family
+#print axioms ToricBlockShear.Family
+#check @ToricBlockShear.Fibre
+#print axioms ToricBlockShear.Fibre
+#check @ToricBlockShear.Total
+#print axioms ToricBlockShear.Total
+#check @ToricBlockShear.common_filling
+#print axioms ToricBlockShear.common_filling
+#check @ToricBlockShear.imaginary_periods
+#print axioms ToricBlockShear.imaginary_periods
+#check @ToricBlockShear.integralCorrection
+#print axioms ToricBlockShear.integralCorrection
+#check @ToricBlockShear.integral_action_dense
+#print axioms ToricBlockShear.integral_action_dense
+#check @ToricBlockShear.periodVector
+#print axioms ToricBlockShear.periodVector
+#check @ToricBlockShear.periodVector_formula
+#print axioms ToricBlockShear.periodVector_formula
+/-! ## `Lib.Geometry.Complex.Cusp.RelativeDeformation` (C5 field consumed by K5-N09) -/
+#check @ComplexGeometry.CuspFilling.realPeriod_field
+#print axioms ComplexGeometry.CuspFilling.realPeriod_field
+/-! ## `Lib.Geometry.Manifold.Toric.ParameterQuotient` (K5-N09) -/
+#check @ToricBlockShear.coherentFamily
+#print axioms ToricBlockShear.coherentFamily
+#check @ToricBlockShear.coherent_period_field
+#print axioms ToricBlockShear.coherent_period_field
+#check @ToricBlockShear.descended_period_field
+#print axioms ToricBlockShear.descended_period_field
+#check @ToricBlockShear.fibreInJoint
+#print axioms ToricBlockShear.fibreInJoint
+#check @ToricBlockShear.fibreInJoint_mk
+#print axioms ToricBlockShear.fibreInJoint_mk
+#check @ToricBlockShear.height
+#print axioms ToricBlockShear.height
+#check @ToricBlockShear.jointRealPoint
+#print axioms ToricBlockShear.jointRealPoint
+#check @ToricBlockShear.jointRealPoint_coordinates
+#print axioms ToricBlockShear.jointRealPoint_coordinates
+#check @ToricBlockShear.parameter
+#print axioms ToricBlockShear.parameter
+#check @ToricBlockShear.period_base_transition
+#print axioms ToricBlockShear.period_base_transition
+#check @ToricBlockShear.period_base_transition_quotient
+#print axioms ToricBlockShear.period_base_transition_quotient
+#check @ToricBlockShear.period_lattice_transition
+#print axioms ToricBlockShear.period_lattice_transition
+#check @ToricBlockShear.realPeriodCurve
+#print axioms ToricBlockShear.realPeriodCurve
+#check @ToricBlockShear.realPoint
+#print axioms ToricBlockShear.realPoint
+/-! ## `Lib.Geometry.Manifold.Orientation` (K5-N10) -/
+#check @SmoothOrientation.Data
+#print axioms SmoothOrientation.Data
+#check @SmoothOrientation.Preserving
+#print axioms SmoothOrientation.Preserving
+#check @SmoothOrientation.complexOrientation
+#print axioms SmoothOrientation.complexOrientation
+#check @SmoothOrientation.complexOrientation_sign
+#print axioms SmoothOrientation.complexOrientation_sign
+#check @SmoothOrientation.gluedOrientation
+#print axioms SmoothOrientation.gluedOrientation
+#check @SmoothOrientation.gluedOrientation_inclusions
+#print axioms SmoothOrientation.gluedOrientation_inclusions
+#check @SmoothOrientation.gluedOrientation_signs
+#print axioms SmoothOrientation.gluedOrientation_signs
+#check @SmoothOrientation.restrict
+#print axioms SmoothOrientation.restrict
+#check @SmoothOrientation.restrict_inclusion
+#print axioms SmoothOrientation.restrict_inclusion
+#check @SmoothOrientation.restrict_sign
+#print axioms SmoothOrientation.restrict_sign
+#check @SmoothOrientation.Data.compatible
+#print axioms SmoothOrientation.Data.compatible
+#check @SmoothOrientation.Data.continuous
+#print axioms SmoothOrientation.Data.continuous
+#check @SmoothOrientation.Data.mk
+#print axioms SmoothOrientation.Data.mk
+#check @SmoothOrientation.Data.sign
+#print axioms SmoothOrientation.Data.sign
+#check @SmoothOrientation.Data.unit
+#print axioms SmoothOrientation.Data.unit
+#check @SmoothOrientation.isClopen_preserving_points
+#print axioms SmoothOrientation.isClopen_preserving_points
+/-! ## `Lib.Geometry.Manifold.Toric.BlockShear` (K5-N10) -/
+#check @ToricBlockShear.endpointIdentification
+#print axioms ToricBlockShear.endpointIdentification
+#check @ToricBlockShear.endpointIdentification_mk
+#print axioms ToricBlockShear.endpointIdentification_mk
+#check @ToricBlockShear.endpointIdentification_smooth
+#print axioms ToricBlockShear.endpointIdentification_smooth
+#check @ToricBlockShear.endpoint_actions_equal
+#print axioms ToricBlockShear.endpoint_actions_equal
+#check @ToricBlockShear.filled_integral_shear
+#print axioms ToricBlockShear.filled_integral_shear
+#check @ToricBlockShear.positive_endpoint_formula
+#print axioms ToricBlockShear.positive_endpoint_formula

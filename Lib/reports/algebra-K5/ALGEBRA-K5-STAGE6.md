@@ -290,3 +290,147 @@ Supplier waits (ruling (a); still not at head `89e97671`, checked by grep of the
 - Nothing to decide. 43 of 49 boundaries done; the remaining six (B08–B10, B31, B46, B49) all wait on C5.
 
 Model and effort (this resumption): Claude Opus 5.5, implementation.
+
+## Resumed 2026-10-29 (third seat: endpoint_transport packet + B08–B10/B31/B46/B49)
+
+Base `75971594` (center/native with C5 N01–N20 landed); branch `seat/stage6-algebra-K5-3`.
+Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
+`87decc542fd1c8ca9fef27b413a0db22e5e143cc89544438fcdaeb6cc8ca2027` (verified before the first edit;
+GO: "Final GO 2026-10-29 — endpoint_transport amendment after Correction 1").
+
+### Item 0 — the endpoint_transport amendment packet
+
+The author's patch `seats/amend-algebra-K5-endpoint-transport/STAGE6.patch` applied with `git apply`,
+except for its two `-- Model: …` first lines (attribution metadata, not mathematics; not added to the
+`.lean` files). Concurrent seats `hopf-stage6-complex-C5-5` and `hopf-stage6-complex-C6` have both files
+byte-identical to `75971594` (`git diff 75971594 -- <both files>` empty; their PROGRESS files name no edit).
+
+- N07 `NormalCrossingDeformation.endpoint_transport`: conclusion now
+  `∃ (g : ℝ → M) (η : ℝ), 0 < η ∧ g 0=x.1 ∧ g 1=(F x).1 ∧ IsMIntegralCurveOn g V (Set.Ioo (-η) (1 + η)) ∧ …`
+  — byte match (modulo whitespace) with the frozen N07 record; all hypotheses and other conclusions
+  unchanged; the proof already had the open-interval curve (`hγ x`) and only stops weakening it.
+- C5 N20 `Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`: the private `endpoint_comparison` forwards
+  the margin, and `relative_filled_deformation` uses Mathlib's
+  `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless` on `Ioo (-min η ε) (1 + min η ε)` directly; the
+  branch-only private helper `curve_eq_one` is deleted. Public statement of `relative_filled_deformation`
+  unchanged (`#check` compared).
+- focused check: `lake.sh build Lib.Geometry.Complex.Cusp.RelativeDeformation` (builds
+  `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` first) → `Build completed successfully (8793 jobs).`,
+  no warning in either file; the only other importer is `Lib.lean` (full `Lib` build in the gate).
+- `#print axioms`: both `[propext, Classical.choice, Quot.sound]`.
+
+### Boundaries completed in this resumption (third seat)
+
+| boundary | commit | outputs | focused check | axioms |
+|---|---|---|---|---|
+| B08 | (commit "feat(Lib): the filled parameter quotient of an integral block shear" in `git log`) | 9/9 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8769 jobs).` | all 9 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`) |
+| B10 | commits "feat(Lib): orientations of manifolds as chart signs" + "feat(Lib): the filled block shear of an integral matrix" | 21/21 (15 `SmoothOrientation.*` incl. generated `Data.*`, 6 `ToricBlockShear.*`) | `lake.sh build Lib.Geometry.Manifold.Orientation Lib.Geometry.Manifold.Toric.BlockShear` → `Build completed successfully (8796 jobs).` | all 22 probes (incl. `isClopen_preserving_points`) `[propext, Classical.choice, Quot.sound]` |
+| B09 | (commit "feat(Lib): real-period transport on the filled annulus" in `git log`) | 14/14 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8794 jobs).` | all 14 + `realPeriod_field` `[propext, Classical.choice, Quot.sound]` (probed) |
+
+B08 notes. New legacy module `Lib/Geometry/Manifold/Toric/ParameterQuotient.lean` (recorded imports
+`Lib.Geometry.Complex.Cusp.Filling`, `…PeriodLattice`), registered in `Lib.lean`. Suppliers used:
+`ComplexGeometry.CuspFilling.correctedAction_dense_formula` (`PeriodicFan.lean:186`),
+`filling_exists` (`Filling.lean:2167`), `periodMatrix` (`SmallDrift.lean:29`), `scaledCorrection`
+(`Filling.lean:30`), `Correction`, `PeriodicFan` (`PeriodicFan.lean:35,49`) — types as at `75971594`.
+No private helper.
+
+B09 notes. Recorded imports `Lib.Geometry.Complex.Cusp.RelativeDeformation`,
+`Mathlib.Geometry.Manifold.IntegralCurve.Basic` added. The descended field is the annular field of C5 N20,
+which is private in `RelativeDeformation.lean` (`annular_field`, `torusProjection`, `realCover_derivative`,
+…). Instead of re-proving it, `RelativeDeformation.lean` gains ONE public FREE theorem
+`ComplexGeometry.CuspFilling.realPeriod_field` (general correction `C`, margin `ε`; smooth structure
+`(A.coherent_joint …).choose`; field smooth on positive height, `dp = 1`, `dh = 0`, every curve which on
+`Ioo (-ε) (1+ε)` equals `a ↦ jointProjection (denseTorusPoint e^{2πi(n + Q_a m)}, a)` is an integral curve
+there), proved from the private `annular_field` exactly as N20's own curve step. `descended_period_field`
+takes `{A₀ with joint_charts := (A₀.coherent_joint …).choose, …}` and applies it with `ε = 1`,
+`(n, m) = (y, x)`. The record has no `[Countable ι]` binder while `coherent_joint` needs it: the private
+helper `periodicFan_countable` proves `Countable ι` from the fan (cones are determined by their real cones,
+`SmoothFan.injective`, and a real cone by dimension and integral basis — countably many). Private helpers:
+`periodicFan_countable`, `realPoint_eq`.
+
+B10 notes. Two new legacy modules as the record's destinations: `Lib/Geometry/Manifold/Orientation.lean`
+(`SmoothOrientation`) and `Lib/Geometry/Manifold/Toric/BlockShear.lean` (`ToricBlockShear`), registered in
+`Lib.lean`. `gluedOrientation` is declared with exactly the recorded binders `[hX] [hY]`: the section
+instances `[IsManifold X] [IsManifold Y]` are `omit`ted for it (otherwise the def carries both copies) and
+the overlapping-instance linter is switched off for that one declaration only.
+- `filled_integral_shear`: `D = endpointIdentification ∘ D₁` with `D₁` from C5 N20
+  `relative_filled_deformation` (annulus `[r/2, (s+ρ)/2]`, `U = Ioo (r/2) ((s+ρ)/2)`); the N07/N09 flow is
+  therefore not re-run here (N20 already contains it). N20 says nothing about orientation, so the
+  orientation clause is proved here: the set of points where a diffeomorphism preserves orientation is
+  clopen (new public FREE lemma `SmoothOrientation.isClopen_preserving_points`, consumed in the same node
+  — for the ledger); the positive-height part of the cap is preconnected (image of
+  `(ℂ^*)^g × {0<|q|<ρ}`) and dense (normal-crossing charts); at the axis point `realPoint 0 ζ₀ 0 0` the
+  map is fixed and its chart Jacobian is conjugate, by the injective derivative of the real-period
+  parametrization (exp ∘ logarithmic coordinates, through the holomorphic local diffeomorphism
+  `filledMk ∘ denseTorusPoint`), to the shear `(x,y,ζ) ↦ (x, y+Lx, ζ)`, of determinant `> 0`.
+- Private helpers (BlockShear): `correctionUnits_endpoints`, `endpointIdentification_symm_mk`,
+  `hol_of_comp`, `endpointIdentification_hol`, `smooth_of_hol`, `torusExp`, `torusExp_hasFDerivAt`,
+  `periodCoord`, `periodCoord_hasFDerivAt`, `localDiffeo_chart_hasFDerivAt`, `realShear`,
+  `realShear_apply`, `realShear_det_pos`, `det_eq_of_intertwine`, `finrank_period_space`,
+  `isPreconnected_toricOpen`, `isPreconnected_positive`, `dense_positive`, `crossingAt_of_bihol`,
+  `endpointIdentification_height`, `realPoint_eq_coord`, `preserving_at_axis`; (Orientation):
+  `eq_of_mul_pos`, `det_eq_one`, `sign_eq_of_eventuallyEq`, `sign_eq_of_symm_eq`, `signedJacobian`,
+  `signedJacobian_change`, `pos_of_chartAt`, `det_ne_zero_of_diffeomorph`, `restrictSign`,
+  `restrictSign_atlas`, `complex_det_pos`, `transition_pos`, `transition_pos'`, `transitionRL_LR`,
+  `transitionLR_RL`, `transitionLR_mem`, `transitionRL_mem`, `gluedSign`, `chartL_eq_symm`,
+  `chartR_eq_symm`, `gluedSign_chartL`, `gluedSign_chartR`.
+
+### Stopped before B31 (coordination point)
+
+B31 (N31) is the first CHARGED boundary of the tail. Its inputs are all at head, but it needs, besides the
+gluing with the collar shear on the whole torus part of the cap, (i) a `PeriodicFan` structure on the
+native fan (completeness, local finiteness, purity, finitely many translation orbits of the cones) and
+(ii) the zero-correction comparison of the filled quotient with the native cap neighbourhood (equivariance
+of `nativeFanHomeomorph`, quotient homeomorphism, smoothness, crossing orders). At `75971594` the
+native-fan lemmas these need (`nativeRayCone`, `nativeRayCone_isFace`, `nativeRayCone_shear`, …) are
+private in `Center/Native/Complex/Fan.lean`. The concurrent C5 tail seat `seat/stage6-complex-C5-5`
+(read-only check, head `a5c49053`) makes exactly these public and builds
+`Center.Native.Complex.CuspFilling.nativePeriodicFan` and the zero-correction filled↔cap comparison
+(`FilledCuspComparison.lean`, incl. a crossing-transport lemma). Two points for the coordinator:
+1. Implementing (i)–(ii) now duplicates ≈1000 lines of that seat and re-proves private C5 lemmas.
+2. Conventions differ: C5-5's `nativePeriodicFan` has block `B₀`; the frozen K5 N31 record has
+   `nativePeriodicFan_block : nativePeriodicFan.block = -B₀` (needed by N10's `P.block = -B` with
+   `B = B₀`, i.e. pure periods `[-ζB₀, I₂]`). The two filled quotients have the same orbits, but the
+   Lean types differ, so C5-5's comparison is not directly reusable for the K5 record.
+Recommendation: land C5-5 first, then a fresh K5 seat implements B31 → B46 → B49 against it, after a
+Stage-5 decision whether N31 keeps its own `-B₀` periodic fan (then its comparison is a re-run of C5-5's
+proof with `m ↦ -m`) or is aligned to C5's `B₀` fan.
+
+### Final check (head `a8525235` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10179 jobs).`; axiom lines: 7390 × `[propext, Classical.choice, Quot.sound]`,
+  256 × `[propext, Quot.sound]`, 57 × `[propext]`, 5 × `[Quot.sound]` (single-line lists; wrapped lists
+  not counted), no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9760 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` in changed `.lean` files;
+  `git diff --check 75971594 HEAD` empty.
+- closure: `Center.Native.mathoverflow_1973_of_native` → 103200 / 0 Shared.Proof.LCP / 0 Hopf (unchanged);
+  `ToricBlockShear.filled_integral_shear` → 70120 / 0 / 0. N31/N49 (K5's main CHARGED outputs) not implemented.
+
+### For the ledger (third seat)
+
+- New public FREE declarations consumed inside this packet: `ComplexGeometry.CuspFilling.realPeriod_field`
+  (C5 module `RelativeDeformation.lean`, consumed by N09) and `SmoothOrientation.isClopen_preserving_points`
+  (consumed by N10).
+- N09: `[Countable ι]` is derived (private `periodicFan_countable`), so the record's binders stand.
+- N10: `filled_integral_shear` uses N20 directly; the recorded N07/N09 inputs are not called by N10.
+- N07 amendment applied with the author's patch minus its two `-- Model:` header lines.
+
+Model and effort (third seat): Claude Opus 5.5, implementation.
+
+## Zero-context review 2026-10-30 of the third-seat partial (item 0 + B08–B10) — notes (coordinator)
+
+`/home/goblin/s6-notes/review/stage6-algebra-K5-3-FABLE-REVIEW.md`: MERGEABLE; two optional lows deferred: dead
+private `SmoothOrientation.transitionLR_mem` (`Lib/Geometry/Manifold/Orientation.lean:533–537`); the wrapped
+axiom lists counted (2134 + 9; totals 9524/265/57/5, all permitted). Ledger items confirmed: `realPeriod_field`
+(public, added to the C5-owned `RelativeDeformation.lean` — the C5 ledger must record it) and
+`isClopen_preserving_points`; no recorded `[Countable ι]` binder was dropped (N09 never had one; it is
+redundant everywhere). Ledger-level observation (no decision): N10 reaches the block shear through C5 N20
+directly, so the N09 descended-field layer and `realPeriod_field` have no consumer in the K5 ledger — §6.1
+proposes stating `filled_integral_shear` for `A₀` directly and retiring ≈230 lines (Stage-5 re-freeze of two
+records). §6.3: the B31 route via a FREE `m ↦ −m` re-indexing lemma between periodic fans over the same fan
+(block sign flip also flips the correction sign `L ↔ −L` and `x ↦ −x` in real period coordinates; 150–300
+lines through `toricUnitShear`).

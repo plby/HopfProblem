@@ -531,10 +531,10 @@ private theorem endpoint_comparison {g : ℕ} {ι : Type u} [Countable ι]
             (fun y => (filledHeight P (scaledCorrection C 0) ρ hρ y).val) x k ↔
           CrossingAt (A.atlas 1 (by constructor <;> linarith))
             (fun y => (filledHeight P (scaledCorrection C 1) ρ hρ y).val) (F x) k) ∧
-        ∀ x, ∃ γ : ℝ → JointOpen P C ρ hρ ε,
+        ∀ x, ∃ (γ : ℝ → JointOpen P C ρ hρ ε) (η : ℝ), 0 < η ∧
           γ 0 = (filledFibreHomeomorph P C ρ hρ ε A 0 (by constructor <;> linarith) x).val ∧
           γ 1 = (filledFibreHomeomorph P C ρ hρ ε A 1 (by constructor <;> linarith) (F x)).val ∧
-          IsMIntegralCurveOn γ V (Set.Icc 0 1) ∧
+          IsMIntegralCurveOn γ V (Set.Ioo (-η) (1 + η)) ∧
           (D.height (γ 0) ∈ B → IsMIntegralCurveOn γ W (Set.Icc 0 1)) := by
   let _ := canonicalJointCharts P C ρ hρ ε A
   let _ := canonicalFamily_manifold P C ρ hρ ε A
@@ -589,8 +589,8 @@ private theorem endpoint_comparison {g : ℕ} {ι : Type u} [Countable ι]
         (normalCrossings_exists_crossing _ _ (A.normal_crossings 0 (Set.Ioo_subset_Icc_self h0))) (F x) hx
       simpa only [F.symm_apply_apply] using ht
   · intro x
-    obtain ⟨γ,hγ0,hγ1,hγ,_,hγW,_⟩ := hGγ (e0 x)
-    refine ⟨γ,hγ0,?_,hγ,?_⟩
+    obtain ⟨γ,η,hη,hγ0,hγ1,hγ,_,hγW,_⟩ := hGγ (e0 x)
+    refine ⟨γ,η,hη,hγ0,?_,hγ,?_⟩
     · change γ 1 = (e1 (e1.symm (G (e0 x)))).val
       rw [e1.apply_symm_apply]
       exact hγ1
@@ -851,78 +851,6 @@ private theorem toricTransport_covariant {g : ℕ} {ι : Type u}
   · rfl
 
 end AnnularField
-/-- An integral curve on `[0, 1]` and an integral curve on an open interval around `[0, 1]` of
-a smooth field on a boundaryless Hausdorff manifold which agree at `0` agree at `1`. -/
-private theorem curve_eq_one {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ,E) ∞ M] [T2Space M]
-    {X : (x : M) → TangentSpace 𝓘(ℝ,E) x}
-    (hX : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,E).tangent ∞ (fun x => (⟨x,X x⟩ : TangentBundle 𝓘(ℝ,E) M)))
-    {γ c : ℝ → M} {η : ℝ} (hη : 0 < η)
-    (hγ : IsMIntegralCurveOn γ X (Icc 0 1)) (hc : IsMIntegralCurveOn c X (Ioo (-η) (1+η)))
-    (h0 : γ 0 = c 0) : γ 1 = c 1 := by
-  have key : ∀ {f : ℝ → M} {s : Set ℝ} {t : ℝ} (z w : M), z = w →
-      HasMFDerivWithinAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) f s t ((1 : ℝ →L[ℝ] ℝ).smulRight (X w)) →
-      HasMFDerivWithinAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) f s t ((1 : ℝ →L[ℝ] ℝ).smulRight (X z)) := by
-    rintro f s t z w rfl hd
-    exact hd
-  have keyAt : ∀ {f : ℝ → M} {t : ℝ} (z w : M), z = w →
-      HasMFDerivAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) f t ((1 : ℝ →L[ℝ] ℝ).smulRight (X w)) →
-      HasMFDerivAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) f t ((1 : ℝ →L[ℝ] ℝ).smulRight (X z)) := by
-    rintro f t z w rfl hd
-    exact hd
-  let γ' : ℝ → M := fun t => if t < 0 then c t else γ t
-  have hcAt : ∀ t ∈ Ioo (-η) (1+η), HasMFDerivAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) c t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (X (c t))) :=
-    fun t ht => (hc t ht).hasMFDerivAt (isOpen_Ioo.mem_nhds ht)
-  have hAt : ∀ t ∈ Ioo (-η) 1, HasMFDerivAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) γ' t
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (X (γ' t))) := by
-    intro t ht
-    rcases lt_trichotomy t 0 with htn | rfl | htp
-    · have he : γ' =ᶠ[𝓝 t] c := by
-        filter_upwards [Iio_mem_nhds htn] with u hu
-        exact if_pos hu
-      exact keyAt _ _ he.eq_of_nhds
-        ((hcAt t ⟨ht.1, by linarith [ht.2]⟩).congr_of_eventuallyEq he)
-    · have h2 : γ' 0 = c 0 := by simp only [γ', lt_irrefl, if_false]; exact h0
-      have h3 : γ' 0 = γ 0 := by simp only [γ', lt_irrefl, if_false]
-      have hl : HasMFDerivWithinAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) γ' (Iic 0) 0
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (X (γ' 0))) := by
-        have h1 := (hcAt 0 ⟨by linarith, by linarith⟩).hasMFDerivWithinAt (s := Iic 0)
-        refine key _ _ h2 (h1.congr_mono (fun u hu => ?_) h2 subset_rfl)
-        rcases (mem_Iic.mp hu).lt_or_eq with hu | rfl
-        · exact if_pos hu
-        · exact h2
-      have hr : HasMFDerivWithinAt 𝓘(ℝ,ℝ) 𝓘(ℝ,E) γ' (Ici 0) 0
-          ((1 : ℝ →L[ℝ] ℝ).smulRight (X (γ' 0))) := by
-        have h1 := (hγ 0 ⟨le_rfl, zero_le_one⟩).mono_of_mem_nhdsWithin
-          (t := Ici 0) (Icc_mem_nhdsGE zero_lt_one)
-        exact key _ _ h3 (h1.congr_mono (fun u hu => if_neg (not_lt.mpr hu)) h3 subset_rfl)
-      have := hl.union hr
-      rw [Iic_union_Ici] at this
-      exact this.hasMFDerivAt Filter.univ_mem
-    · have he : γ' =ᶠ[𝓝 t] γ := by
-        filter_upwards [Ioi_mem_nhds htp] with u hu
-        exact if_neg (not_lt.mpr hu.le)
-      exact keyAt _ _ he.eq_of_nhds (((hγ t ⟨htp.le, ht.2.le⟩).hasMFDerivAt
-        (Icc_mem_nhds htp ht.2)).congr_of_eventuallyEq he)
-  have hγ' : IsMIntegralCurveOn γ' X (Ioo (-η) 1) := fun t ht => (hAt t ht).hasMFDerivWithinAt
-  have heq := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless (t₀ := 0)
-    ⟨by linarith, zero_lt_one⟩ (hX.of_le (by simp)) hγ'
-    (hc.mono (Ioo_subset_Ioo_right (by linarith))) (by
-      simp only [γ', lt_irrefl, if_false]; exact h0)
-  have hIco : EqOn γ c (Ico 0 1) := by
-    intro t ht
-    have := heq ⟨by linarith [ht.1], ht.2⟩
-    simpa only [γ', not_lt.mpr ht.1, if_false] using this
-  have hγc : ContinuousWithinAt γ (Ico 0 1) 1 :=
-    (hγ 1 ⟨zero_le_one, le_rfl⟩).continuousWithinAt.mono Ico_subset_Icc_self
-  have hcc : ContinuousWithinAt c (Ico 0 1) 1 :=
-    ((hcAt 1 ⟨by linarith, by linarith⟩).continuousAt).continuousWithinAt
-  have : (𝓝[Ico (0:ℝ) 1] 1).NeBot := by
-    rw [nhdsWithin_Ico_eq_nhdsLT zero_lt_one]; infer_instance
-  refine tendsto_nhds_unique hγc (hcc.tendsto.congr' ?_)
-  filter_upwards [self_mem_nhdsWithin] with u hu using (hIco hu).symm
-
 /-- A vector field on an open subset of a vector space which is invariant under the identifications
 made by a map with smooth local sections descends to a smooth field on the image. -/
 private theorem descend_on {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1402,6 +1330,71 @@ private theorem realCoverPoint_mem {g : ℕ} (B : Matrix (Fin g) (Fin g) ℤ) (C
     realCoverPoint B C a ζ n m ∈ torusParamSet g ρ ε :=
   ⟨⟨fun _ => Complex.exp_ne_zero _, norm_pos_iff.mpr (Complex.exp_ne_zero _), hζ⟩, ha⟩
 
+/-- On the positive-height part of the joint quotient, with its smooth structure induced from the
+tube times the parameter interval, there is a smooth field with the parameter as time and constant
+height whose integral curves are the curves `a ↦ e^{2πi(n + (ζB + aC(q))m)}` of fixed real period
+coordinates `(n, m)` and fixed height `q = e^{2πiζ}`. -/
+theorem realPeriod_field {g : ℕ} {ι : Type u} [Countable ι]
+    (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (A : FillingData P C ρ hρ ε) :
+    letI := (A.coherent_joint P C ρ hρ ε).choose
+    haveI : IsManifold 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ (JointOpen P C ρ hρ ε) :=
+      (A.coherent_joint P C ρ hρ ε).choose_spec.1
+    ∃ W : (y : JointOpen P C ρ hρ ε) → TangentSpace 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) y,
+      ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ).tangent ∞
+        (fun y => (⟨y, W y⟩ : TangentBundle 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) (JointOpen P C ρ hρ ε)))
+        {y | (jointHeightParameter P C ρ hρ ε y.val).1.val ≠ 0} ∧
+      (∀ y, (jointHeightParameter P C ρ hρ ε y.val).1.val ≠ 0 →
+        mfderiv 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, ℝ)
+          (fun y : JointOpen P C ρ hρ ε => (jointHeightParameter P C ρ hρ ε y.val).2.val) y (W y) = 1 ∧
+        mfderiv 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, ℂ)
+          (fun y : JointOpen P C ρ hρ ε => (jointHeightParameter P C ρ hρ ε y.val).1.val) y (W y) = 0) ∧
+      ∀ (ζ : ℂ) (hζ : ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ < ρ) (n m : Fin g → ℝ)
+        (c : ℝ → JointOpen P C ρ hρ ε),
+        (∀ a (ha : a ∈ Set.Ioo (-ε) (1+ε)), c a = jointProjection P C ρ hρ ε
+          (denseTorusPoint P ρ ⟨((fun j => Complex.exp (2*Real.pi*Complex.I*
+            ((n j:ℂ)+(periodMatrix P.block C a ζ).mulVec (fun i => (m i:ℂ)) j))),
+            Complex.exp (2*Real.pi*Complex.I*ζ)),
+            ⟨fun _ => Complex.exp_ne_zero _, norm_pos_iff.mpr (Complex.exp_ne_zero _), hζ⟩⟩,
+            ⟨a, ha⟩)) →
+        IsMIntegralCurveOn c W (Set.Ioo (-ε) (1+ε)) := by
+  let _ := canonicalJointCharts P C ρ hρ ε A
+  let _ := canonicalFamily_manifold P C ρ hρ ε A
+  by_cases hne : Nonempty (JointOpen P C ρ hρ ε)
+  swap
+  · refine ⟨fun y => (hne ⟨y⟩).elim, fun y _ => (hne ⟨y⟩).elim, fun y _ => (hne ⟨y⟩).elim, ?_⟩
+    intro ζ hζ n m c _ t _
+    exact (hne ⟨c t⟩).elim
+  obtain ⟨y₀⟩ := hne
+  obtain ⟨W, hW, hpW, hhW, hWq⟩ := annular_field P C ρ hρ ε A y₀
+  refine ⟨W, hW, fun y hy => ⟨hpW y hy, hhW y hy⟩, ?_⟩
+  intro ζ hζ n m c hc a ha
+  have hmem := realCoverPoint_mem P.block C a ha ζ hζ n m
+  have hq := ((torusProjection_smooth P C ρ hρ ε A y₀ hmem).mdifferentiableAt
+    (by simp)).hasMFDerivAt
+  have hrc := hasMFDerivAt_iff_hasFDerivAt.mpr (hasDerivAt_iff_hasFDerivAt.mp
+      (realCover_derivative P C ρ hρ ε A a (Set.Ioo_subset_Icc_self ha) ζ hζ n m))
+  have hcomp := HasMFDerivAt.comp (f := fun a => realCoverPoint P.block C a ζ n m) a hq hrc
+  have hceq : c =ᶠ[𝓝 a]
+      (torusProjection P C ρ hρ ε y₀ ∘ fun a => realCoverPoint P.block C a ζ n m) := by
+    filter_upwards [isOpen_Ioo.mem_nhds ha] with b hb
+    rw [hc b hb, Function.comp_apply,
+      torusProjection_of_mem P C ρ hρ ε y₀ (realCoverPoint_mem P.block C b hb ζ hζ n m)]
+    rfl
+  have hval : (W (c a) : Model (g+1)) = mfderiv 𝓘(ℝ, ((Fin g → ℂ) × ℂ) × ℝ) 𝓘(ℝ, Model (g+1))
+      (torusProjection P C ρ hρ ε y₀) (realCoverPoint P.block C a ζ n m)
+      (annularVelocity P.block C (realCoverPoint P.block C a ζ n m)) := by
+    rw [hceq.eq_of_nhds]
+    exact hWq _ hmem
+  refine HasMFDerivAt.hasMFDerivWithinAt ?_
+  refine (hcomp.congr_of_eventuallyEq hceq).congr_mfderiv ?_
+  ext
+  change (mfderiv 𝓘(ℝ, ((Fin g → ℂ) × ℂ) × ℝ) 𝓘(ℝ, Model (g+1))
+      (torusProjection P C ρ hρ ε y₀) (realCoverPoint P.block C a ζ n m))
+      ((1:ℝ) • annularVelocity P.block C (realCoverPoint P.block C a ζ n m)) =
+    (1:ℝ) • (W (c a) : Model (g+1))
+  rw [one_smul, one_smul, hval]
+
 /-- The filled caps for the corrections `0` and `C` are diffeomorphic by a map preserving the
 height and the crossing orders of the zero fibre which, over a prescribed compact annulus
 `r ≤ |q| ≤ s` of positive height, preserves the real period coordinates. -/
@@ -1447,7 +1440,7 @@ theorem relative_filled_deformation {g : ℕ} {ι : Type u} [Countable ι]
     endpoint_comparison P C ρ hρ ε hε A V hV hpV hhV htan W U hVW
   refine ⟨F, hF, hFi, hFh, hFc, ?_⟩
   intro ζ hζ hrsζ n m
-  obtain ⟨γ, hγ0, hγ1, hγ, -⟩ := hcurve (realPeriodPoint P C ρ hρ 0 ζ hζ n m)
+  obtain ⟨γ, η, hη, hγ0, hγ1, hγ, -⟩ := hcurve (realPeriodPoint P C ρ hρ 0 ζ hζ n m)
   let c : ℝ → JointOpen P C ρ hρ ε := fun a =>
     torusProjection P C ρ hρ ε y₀ (realCoverPoint P.block C a ζ n m)
   have hc : IsMIntegralCurveOn c V (Set.Ioo (-ε) (1+ε)) := by
@@ -1482,7 +1475,15 @@ theorem relative_filled_deformation {g : ℕ} {ι : Type u} [Countable ι]
     change _ = torusProjection P C ρ hρ ε y₀ (realCoverPoint P.block C 0 ζ n m)
     rw [torusProjection_of_mem P C ρ hρ ε y₀ (realCoverPoint_mem P.block C 0 h0 ζ hζ n m)]
     rfl
-  have hγc := curve_eq_one hV hε hγ hc hc0
+  have hδ : 0 < min η ε := lt_min hη hε
+  have hγc := isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless
+    (a := -min η ε) (b := 1 + min η ε) (t₀ := 0)
+    ⟨by linarith, by linarith⟩ (hV.of_le (by simp))
+    (hγ.mono (Ioo_subset_Ioo (neg_le_neg (min_le_left η ε))
+      (by linarith [min_le_left η ε])))
+    (hc.mono (Ioo_subset_Ioo (neg_le_neg (min_le_right η ε))
+      (by linarith [min_le_right η ε]))) hc0
+    (by constructor <;> linarith : (1 : ℝ) ∈ Ioo (-min η ε) (1 + min η ε))
   have he1 : (filledFibreHomeomorph P C ρ hρ ε A 1 h1 (F (realPeriodPoint P C ρ hρ 0 ζ hζ n m))).val =
       (filledFibreHomeomorph P C ρ hρ ε A 1 h1 (realPeriodPoint P C ρ hρ 1 ζ hζ n m)).val := by
     rw [← hγ1, hγc]
