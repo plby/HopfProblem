@@ -277,6 +277,13 @@ Supplier waits (ruling (a); still not at head `89e97671`, checked by grep of the
   (N60's own inputs `deckCharacter_meridianRelator`, `p_eq` give the clause directly); recorded import
   `Lib.Topology.MappingTorus.TranslatedMeridian` not added. Private helpers `affinePart_zero_mul`,
   `residue_character_exists`, `residueCharacter_eq`.
+- B17 (`Glue.Annular.separated_by_full_base_fibres`): the recorded hypotheses `hVO hVC hrC` are unused by
+  the proof (decorative; found by the zero-context review of 2026-10-28, which also lists the
+  consumer-free FREE outputs N03-own, N04, N05-continuation, N17, N20–N23, N26, N32, N34–N36, N38, N42,
+  N47 for a ruling (g)/Unused decision at the next amendment).
+- Deferred cosmetic items from that review for the next resumption: extend the module docstring of
+  `Center/Native/Algebra/SmoothFillingGauge.lean` beyond the N18 section; move `universe u v` in
+  `Lib/GroupTheory/FreeProduct/Torsion.lean` below the module docstring.
 
 ### For the owner (this resumption)
 
