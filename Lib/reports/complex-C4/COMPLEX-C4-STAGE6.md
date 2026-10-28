@@ -165,3 +165,9 @@ Outputs: finiteToOpen, finiteToOpen_inclusion, finiteToOpen_projection, finiteTo
 Outputs: nativeNeighborhoodSmoothCharts (displayed body), finite_smooth_compatible. Proved after N19 and through it: the neighbourhood is included in the closed center through finiteToOpen and the open-center inclusion (Glue.inl, a smooth local diffeomorphism of the glued atlas by ComplexManifold.glue_chartAt_inl), finiteToOpen is a holomorphic local diffeomorphism (N19), and C3 open_real_compatible compares periodOpenAtlas with the native open-center smooth atlas; hence the file imports Center.Native.Complex.FiniteOverlap (which imports FiniteNeighborhoods) instead of FiniteNeighborhoods alone. Private helpers: inclusion_smooth_localDiffeo, real_contMDiffAt_of_comp. The recorded def keeps its displayed body (semireducible-class-def warning). Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=2 mismatch=0`; 2 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N20 — `Center/Native/Complex/FiniteFillings.lean`
+
+Outputs: finite_projection_equation, finite_shrink_holomorphic, finite_frames_compatible, finite_local_conclusion (4). Shrinking is read through finiteToOpen (N19, ComplexManifold.contMDiff_of_isLocalDiffeomorph_comp); equal planes give equal period inputs (all other fields are propositions), so the frames statement is the identity. Extra import Center.Native.Complex.PeriodOpenCenter (constructedOpenAtlas; the ledger carries it through the N18 file). The recorded binder P of finite_projection_equation is unused (warning kept). Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=4 mismatch=0`; 4 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

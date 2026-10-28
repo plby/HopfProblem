@@ -195,6 +195,7 @@ import Center.Native.Complex.FiniteNeighborhoods
 import Center.Native.Complex.FiniteOpenQuotient
 import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
+import Center.Native.Complex.FiniteFillings
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4446,3 +4447,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeNeighborhoodSmoothCharts
 #check @Center.Native.Complex.Finite.finite_smooth_compatible
 #print axioms Center.Native.Complex.Finite.finite_smooth_compatible
+#check @Center.Native.Complex.Finite.finite_projection_equation
+#print axioms Center.Native.Complex.Finite.finite_projection_equation
+#check @Center.Native.Complex.Finite.finite_shrink_holomorphic
+#print axioms Center.Native.Complex.Finite.finite_shrink_holomorphic
+#check @Center.Native.Complex.Finite.finite_frames_compatible
+#print axioms Center.Native.Complex.Finite.finite_frames_compatible
+#check @Center.Native.Complex.Finite.finite_local_conclusion
+#print axioms Center.Native.Complex.Finite.finite_local_conclusion
