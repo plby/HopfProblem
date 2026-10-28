@@ -43,6 +43,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B30 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B33 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B37 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B39 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 
@@ -50,7 +51,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- Remaining implementable (inputs at head): B39, B44 (consume N29/N30/N33/N37), then
+- Remaining implementable (inputs at head): B44 (consumes N29/N30/N33/N37/N39), then
   B06, B07 (relative flow field / endpoint transport, FREE).
 
 ## Blocked / waiting

@@ -2640,3 +2640,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.mk
 #check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
 #print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B39) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus
+#print axioms Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus

@@ -2443,4 +2443,333 @@ theorem globalTranslation_point (r₁ r₂ : ℤ) (h : SmoothTranslationLift) (b
   globalTranslation r₁ r₂ h ((residueData r₁ r₂).openCenterMk (b,x))=
     (residueData r₁ r₂).openCenterMk (b,x+h.lift b) := rfl
 
+/-! ### The second-coordinate normalization as an actual map -/
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+
+/-- The shell between `B̄_H` and the complement of `B_R`, `H > R`, has width `log (H / R)`. -/
+private theorem log_le_dist_of_mem {R H : ℝ} (hR : 0 < R) (hRH : R < H) {u v : UpperHalfPlane}
+    (hu : H ≤ (cuspCoord u).im) (hv : (cuspCoord v).im ≤ R) : Real.log (H / R) ≤ dist u v := by
+  have h := UpperHalfPlane.im_le_im_mul_exp_dist (cuspCoord u) (cuspCoord v)
+  rw [cuspCoord_dist] at h
+  have hpos := Real.exp_pos (dist u v)
+  have h2 : (cuspCoord v).im * Real.exp (dist u v) ≤ R * Real.exp (dist u v) :=
+    mul_le_mul_of_nonneg_right hv hpos.le
+  have hexp : H / R ≤ Real.exp (dist u v) := by
+    rw [div_le_iff₀ hR]; linarith
+  calc Real.log (H / R) ≤ Real.log (Real.exp (dist u v)) :=
+        Real.log_le_log (div_pos (hR.trans hRH) hR) hexp
+    _ = dist u v := Real.log_exp _
+
+/-- Under precise invariance of `B_R`, the translates of a deeper closed horoball `B̄_H`, `H > R`,
+form a closed set. -/
+private theorem isClosed_iUnion_closedHoroball {R H : ℝ} (hR : 0 < R) (hRH : R < H)
+    (hP : HoroballPreciselyInvariant R) :
+    IsClosed (⋃ γ : Γ, baseAction γ ⁻¹' closedHoroball H) := by
+  have hlog : 0 < Real.log (H / R) := Real.log_pos ((one_lt_div hR).mpr hRH)
+  refine isClosed_of_closure_subset fun z hz => ?_
+  obtain ⟨x, hx, hlim⟩ := mem_closure_iff_seq_limit.mp hz
+  choose γ hγ using fun n => Set.mem_iUnion.mp (hx n)
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hlim _ hlog
+  have key : ∀ n, N ≤ n → baseAction (γ n) z ∈ horoball R := by
+    intro n hn
+    by_contra hcon
+    rw [mem_horoball_iff, not_lt] at hcon
+    have := log_le_dist_of_mem hR hRH (hγ n) hcon
+    rw [baseAction_dist] at this
+    exact absurd (hN n hn) (not_lt.mpr this)
+  have coset : ∀ n, N ≤ n → ∃ k : ℤ, γ n = a₀ ^ k * γ N := by
+    intro n hn
+    have h := hP (γ n * (γ N)⁻¹) (baseAction (γ N) z) (key N le_rfl) (by
+      rw [← Homeomorph.mul_apply, ← map_mul, inv_mul_cancel_right]
+      exact key n hn)
+    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp h
+    exact ⟨k, by rw [hk, inv_mul_cancel_right]⟩
+  have hmem : ∀ n, N ≤ n → x n ∈ baseAction (γ N) ⁻¹' closedHoroball H := by
+    intro n hn
+    obtain ⟨k, hk⟩ := coset n hn
+    have h := hγ n
+    rw [Set.mem_preimage, hk, map_mul, Homeomorph.mul_apply,
+      baseAction_a₀_zpow_mem_closedHoroball_iff] at h
+    exact h
+  have hcl : IsClosed (baseAction (γ N) ⁻¹' closedHoroball H) :=
+    (isClosed_closedHoroball _).preimage (baseAction (γ N)).continuous
+  exact Set.mem_iUnion.mpr
+    ⟨γ N, hcl.mem_of_tendsto hlim (Filter.eventually_atTop.mpr ⟨N, hmem⟩)⟩
+
+/-- The horocyclic coordinate `w = cuspCoord z` is smooth on `ℍ`. -/
+private theorem contMDiff_cuspCoord :
+    ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℂ)) ∞ (fun z : UpperHalfPlane => (cuspCoord z : ℂ)) := by
+  have hcoe : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℂ)) ∞ (fun z : UpperHalfPlane => (z : ℂ)) :=
+    fun _ => contMDiffAt_extChartAt
+  refine ((UpperHalfPlane.contDiffOn_mobius cuspCoordMat).contMDiffOn.comp_contMDiff hcoe
+    fun z => z.im_pos).congr fun z => ?_
+  exact ToricCap.coe_cuspCoord z
+
+/-- The collar coordinates `s = 2 re w`, `r = (1/2) / im w`. -/
+private def horoS (z : UpperHalfPlane) : ℝ := 2 * (cuspCoord z).re
+
+private def horoR (z : UpperHalfPlane) : ℝ := (1/2) / (cuspCoord z).im
+
+private theorem contMDiff_horoS : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℝ)) ∞ horoS :=
+  contMDiff_const.mul ((Complex.reCLM.contDiff.contMDiff).comp contMDiff_cuspCoord)
+
+private theorem contMDiff_horoR : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℝ)) ∞ horoR := by
+  intro z
+  have him : ContMDiffAt (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℝ)) ∞ (fun z : UpperHalfPlane => (cuspCoord z).im) z :=
+    ((Complex.imCLM.contDiff.contMDiff).comp contMDiff_cuspCoord) z
+  exact ((contDiffAt_const.div contDiffAt_id (UpperHalfPlane.im_pos _).ne').contMDiffAt).comp z him
+
+private theorem horoS_a₀ (z : UpperHalfPlane) : horoS (a₀ • z) = horoS z + 1 := by
+  simp only [horoS]
+  change 2 * (cuspCoord (baseAction (a₀ ^ (1:ℤ)) z)).re = _
+  rw [re_cuspCoord_a₀_zpow]; push_cast; ring
+
+private theorem horoR_a₀ (z : UpperHalfPlane) : horoR (a₀ • z) = horoR z := by
+  simp only [horoR]
+  change (1/2) / (cuspCoord (baseAction (a₀ ^ (1:ℤ)) z)).im = _
+  rw [im_cuspCoord_a₀_zpow]
+
+/-- A cutoff correction `ψ` on `ℍ`, covariant under the cusp loop, extends by equivariance from
+the horoball `B_{1/2}` to a smooth equivariant map with zero cocycle. -/
+private theorem equivariant_extension (ψ : UpperHalfPlane → Fin 4 → ℝ)
+    (hψs : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ ψ)
+    (hψ : ∀ z, ψ (a₀ • z) = (realMat (homologyRep a₀ : M4)).mulVec (ψ z))
+    (H : ℝ) (hH : 1/2 < H) (hsupp : ∀ z, ψ z ≠ 0 → z ∈ closedHoroball H) :
+    ∃ ζ : UpperHalfPlane → Fin 4 → ℝ, ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ ζ ∧
+      (∀ (g : Γ) z, ζ (g • z) = (realMat (homologyRep g : M4)).mulVec (ζ z)) ∧
+      ∀ z, z ∈ horoball (1/2) → ζ z = ψ z := by
+  classical
+  have hP := horoballPreciselyInvariant (R := 1/2) le_rfl
+  -- the cusp subgroup acts covariantly on `ψ`
+  let S : Subgroup Γ :=
+    { carrier := {g | ∀ z, ψ (g • z) = (realMat (homologyRep g : M4)).mulVec (ψ z)}
+      mul_mem' := fun {g g'} hg hg' z => by
+        rw [mul_smul, hg, hg', map_mul, Units.val_mul, realMat_mul, Matrix.mulVec_mulVec]
+      one_mem' := fun z => by simp [realMat_one]
+      inv_mem' := fun {g} hg z => by
+        have h := hg (g⁻¹ • z)
+        rw [smul_inv_smul] at h
+        rw [h, Matrix.mulVec_mulVec, ← realMat_mul, ← Units.val_mul, ← map_mul, inv_mul_cancel,
+          map_one, Units.val_one, realMat_one, Matrix.one_mulVec] }
+  have hcusp : ∀ g ∈ Subgroup.zpowers a₀, ∀ z,
+      ψ (g • z) = (realMat (homologyRep g : M4)).mulVec (ψ z) := by
+    intro g hg
+    exact (Subgroup.zpowers_le.mpr (show a₀ ∈ S from hψ)) hg
+  -- the extension
+  let ζ : UpperHalfPlane → Fin 4 → ℝ := fun z =>
+    if hz : ∃ g : Γ, g⁻¹ • z ∈ horoball (1/2) then
+      (realMat (homologyRep hz.choose : M4)).mulVec (ψ (hz.choose⁻¹ • z)) else 0
+  have hwd : ∀ (g : Γ) z, g⁻¹ • z ∈ horoball (1/2) →
+      ζ z = (realMat (homologyRep g : M4)).mulVec (ψ (g⁻¹ • z)) := by
+    intro g z hz
+    have hex : ∃ g : Γ, g⁻¹ • z ∈ horoball (1/2) := ⟨g, hz⟩
+    simp only [ζ, dif_pos hex]
+    set g' := hex.choose
+    have hg' : g'⁻¹ • z ∈ horoball (1/2) := hex.choose_spec
+    have hk : g'⁻¹ * g ∈ Subgroup.zpowers a₀ := by
+      refine hP (g'⁻¹ * g) (g⁻¹ • z) hz ?_
+      change (g'⁻¹ * g) • g⁻¹ • z ∈ horoball (1/2)
+      rw [smul_smul, mul_assoc, mul_inv_cancel, mul_one]
+      exact hg'
+    have e := hcusp _ hk (g⁻¹ • z)
+    rw [smul_smul, mul_assoc, mul_inv_cancel, mul_one] at e
+    rw [e, Matrix.mulVec_mulVec, ← realMat_mul, ← Units.val_mul, ← map_mul, mul_inv_cancel_left]
+  have hzero : ∀ z, (¬ ∃ g : Γ, g⁻¹ • z ∈ horoball (1/2)) → ζ z = 0 := by
+    intro z hz
+    simp only [ζ, dif_neg hz]
+  refine ⟨ζ, ?_, ?_, ?_⟩
+  · intro z₀
+    by_cases hz₀ : ∃ g : Γ, g⁻¹ • z₀ ∈ horoball (1/2)
+    · obtain ⟨g, hg⟩ := hz₀
+      have hopen : IsOpen ((fun z : UpperHalfPlane => g⁻¹ • z) ⁻¹' horoball (1/2)) :=
+        (isOpen_horoball _).preimage (continuous_const_smul _)
+      have hsm : ContMDiffAt (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞
+          (fun z => (realMat (homologyRep g : M4)).mulVec (ψ (g⁻¹ • z))) z₀ :=
+        ((Matrix.mulVecLin (realMat (homologyRep g : M4))).toContinuousLinearMap.contDiff.contMDiff.comp
+          (hψs.comp (contMDiff_baseSmul g⁻¹))) z₀
+      refine hsm.congr_of_eventuallyEq ?_
+      filter_upwards [hopen.mem_nhds hg] with z hz
+      exact hwd g z hz
+    · have hC := isClosed_iUnion_closedHoroball (by norm_num) hH hP
+      have hz₀C : z₀ ∉ ⋃ γ : Γ, baseAction γ ⁻¹' closedHoroball H := by
+        intro hmem
+        obtain ⟨γ, hγ⟩ := Set.mem_iUnion.mp hmem
+        refine hz₀ ⟨γ⁻¹, ?_⟩
+        rw [inv_inv]
+        exact lt_of_lt_of_le hH hγ
+      refine (contMDiffAt_const (c := (0 : Fin 4 → ℝ))).congr_of_eventuallyEq ?_
+      filter_upwards [hC.isOpen_compl.mem_nhds hz₀C] with z hz
+      by_cases hex : ∃ g : Γ, g⁻¹ • z ∈ horoball (1/2)
+      · obtain ⟨g, hg⟩ := hex
+        rw [hwd g z hg]
+        by_contra hne
+        have hψne : ψ (g⁻¹ • z) ≠ 0 := fun h0 => hne (by rw [h0, Matrix.mulVec_zero])
+        exact hz (Set.mem_iUnion.mpr ⟨g⁻¹, hsupp _ hψne⟩)
+      · exact hzero z hex
+  · intro k z
+    by_cases hex : ∃ g : Γ, g⁻¹ • z ∈ horoball (1/2)
+    · obtain ⟨g, hg⟩ := hex
+      have hg' : (k * g)⁻¹ • (k • z) ∈ horoball (1/2) := by
+        rw [mul_inv_rev, mul_smul, inv_smul_smul]; exact hg
+      rw [hwd (k * g) (k • z) hg', hwd g z hg, mul_inv_rev, mul_smul, inv_smul_smul, map_mul,
+        Units.val_mul, realMat_mul, Matrix.mulVec_mulVec]
+    · have hex' : ¬ ∃ g : Γ, g⁻¹ • (k • z) ∈ horoball (1/2) := by
+        rintro ⟨g, hg⟩
+        refine hex ⟨k⁻¹ * g, ?_⟩
+        rw [mul_inv_rev, inv_inv, mul_smul]
+        exact hg
+      rw [hzero _ hex', hzero _ hex, Matrix.mulVec_zero]
+  · intro z hz
+    have h1 : (1 : Γ)⁻¹ • z ∈ horoball (1/2) := by rw [inv_one, one_smul]; exact hz
+    rw [hwd 1 z h1, inv_one, one_smul, map_one, Units.val_one, realMat_one, Matrix.one_mulVec]
+
+/-- A collar family of translations with zero first defect coordinate is realized exactly, on a
+compact annulus, by a global smooth translation of the residue open center. -/
+theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
+    (ha : 0 < a) (hab : a < b) (hbc : b < c) (hcd : c < d) (hd : d < 1)
+    (v : ℝ × ℝ → Fin 4 → ℝ) (lambda : Λ)
+    (hvs : ContDiffOn ℝ ∞ v (Set.univ ×ˢ Set.Ioo a d))
+    (hv : ∀ s r, r ∈ Set.Ioo a d →
+      v (s+1,r)-M₀ℝ.mulVec (v (s,r))=(fun i => (lambda i:ℝ)))
+    (hl : lambda 0=0) :
+  ∃ h : SmoothTranslationLift,
+    let H := globalTranslation r₁ r₂ h
+    (∀ x, (residueData r₁ r₂).baseProjection (H x)=(residueData r₁ r₂).baseProjection x) ∧
+    ∃ J : Set ℝ, IsOpen J ∧ Set.Icc b c ⊆ J ∧ J ⊆ Set.Ioo a d ∧
+      ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : Collar), (r:ℝ) ∈ J →
+        H (residueEnd r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s,r))=
+          residueEnd r₁ r₂
+            (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ (x+v (s,r))) s,r) := by
+  -- a global translation of the same boundary class
+  obtain ⟨h, hh⟩ : ((0 : ℤ), lambda 1) ∈ Set.range boundaryClass := by
+    rw [global_boundary_image]; rfl
+  simp only [boundaryClass, Prod.mk.injEq] at hh
+  set δ : Λ := lambda - h.cocycle a₀ with hδ
+  set u : Λ := ![-δ 3, δ 2, 0, 0] with hu
+  have hMu : M₀ℝ.mulVec (fun i => (u i : ℝ)) =
+      (fun i => (u i : ℝ)) + (fun i => (lambda i : ℝ)) - (fun i => (h.cocycle a₀ i : ℝ)) := by
+    rw [M₀ℝ_mulVec]
+    funext i
+    have h0 : δ 0 = 0 := by rw [hδ, Pi.sub_apply, hl, hh.1, sub_self]
+    have h1 : δ 1 = 0 := by rw [hδ, Pi.sub_apply, hh.2, sub_self]
+    have hδi : ∀ j, (lambda j : ℝ) - (h.cocycle a₀ j : ℝ) = (δ j : ℝ) := fun j => by
+      rw [hδ, Pi.sub_apply]; push_cast; ring
+    fin_cases i
+    · simp [hu]; have := hδi 0; rw [h0] at this; push_cast at this ⊢; linarith
+    · simp [hu]; have := hδi 1; rw [h1] at this; push_cast at this ⊢; linarith
+    · simp [hu]; have := hδi 2; linarith
+    · simp [hu]; have := hδi 3; linarith
+  -- the radial bump
+  set m := min (b - a) (d - c) / 2 with hm
+  have hm0 : 0 < m := by rw [hm]; exact half_pos (lt_min (by linarith) (by linarith))
+  have hma : m ≤ (b - a) / 2 := by rw [hm]; linarith [min_le_left (b - a) (d - c)]
+  have hmd : m ≤ (d - c) / 2 := by rw [hm]; linarith [min_le_right (b - a) (d - c)]
+  set ctr := (b + c) / 2
+  let ρ : ContDiffBump ctr :=
+    ⟨(c - b) / 2 + m / 3, (c - b) / 2 + 2 * m / 3, by linarith, by linarith⟩
+  have hρ0 : ∀ r : ℝ, r ≤ b - 2 * m / 3 ∨ c + 2 * m / 3 ≤ r → ρ r = 0 := by
+    intro r hr
+    apply ρ.zero_of_le_dist
+    rw [Real.dist_eq]
+    change (c - b) / 2 + 2 * m / 3 ≤ |r - (b + c) / 2|
+    rcases hr with h | h
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_pos (by linarith)]; linarith
+  -- the correction on `ℍ`
+  set ψ : UpperHalfPlane → Fin 4 → ℝ := fun z =>
+    ρ (horoR z) • (v (horoS z, horoR z) - h.lift z + fun i => (u i : ℝ)) with hψdef
+  have hψs : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ ψ := by
+    intro z₀
+    by_cases hz₀ : horoR z₀ ∈ Set.Ioo a d
+    · have hvz : ContMDiffAt (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ (fun z => v (horoS z, horoR z)) z₀ :=
+        ((hvs.contDiffAt ((isOpen_univ.prod isOpen_Ioo).mem_nhds ⟨Set.mem_univ _, hz₀⟩)).contMDiffAt).comp
+          z₀ ((contMDiff_horoS.prodMk_space contMDiff_horoR) z₀)
+      exact ((ρ.contDiff.contMDiff.comp contMDiff_horoR) z₀).smul
+        ((hvz.sub (h.smooth z₀)).add contMDiffAt_const)
+    · have hfar : (c - b) / 2 + 2 * m / 3 < dist (horoR z₀) ctr := by
+        rw [Real.dist_eq]
+        change (c - b) / 2 + 2 * m / 3 < |horoR z₀ - (b + c) / 2|
+        rcases not_and_or.mp hz₀ with h' | h'
+        · rw [not_lt] at h'; rw [abs_of_neg (by linarith)]; linarith
+        · rw [not_lt] at h'; rw [abs_of_pos (by linarith)]; linarith
+      have hopen : IsOpen {z : UpperHalfPlane | (c - b) / 2 + 2 * m / 3 < dist (horoR z) ctr} :=
+        isOpen_lt continuous_const (contMDiff_horoR.continuous.dist continuous_const)
+      refine (contMDiffAt_const (c := (0 : Fin 4 → ℝ))).congr_of_eventuallyEq ?_
+      filter_upwards [hopen.mem_nhds hfar] with z hz
+      change ρ (horoR z) • _ = 0
+      rw [ρ.zero_of_le_dist hz.le, zero_smul]
+  have hψ : ∀ z, ψ (a₀ • z) = (realMat (homologyRep a₀ : M4)).mulVec (ψ z) := by
+    intro z
+    simp only [hψdef, horoS_a₀, horoR_a₀, Matrix.mulVec_smul]
+    by_cases hz : horoR z ∈ Set.Ioo a d
+    · congr 1
+      have hvz := hv (horoS z) (horoR z) hz
+      have hhz := h.equivariant a₀ z
+      rw [homologyRep_a₀] at hhz ⊢
+      have hM : ∀ x : Fin 4 → ℝ, (realMat M₀).mulVec x = M₀ℝ.mulVec x := fun _ => rfl
+      rw [hM] at hhz ⊢
+      rw [hhz, Matrix.mulVec_add, Matrix.mulVec_sub, hMu, sub_eq_iff_eq_add'.mp hvz]
+      abel
+    · rcases not_and_or.mp hz with h' | h'
+      · rw [hρ0 _ (Or.inl (by rw [not_lt] at h'; linarith)), zero_smul, zero_smul]
+      · rw [hρ0 _ (Or.inr (by rw [not_lt] at h'; linarith)), zero_smul, zero_smul]
+  have hH : (1/2 : ℝ) < (1/2) / (c + 2 * m / 3) := by
+    rw [lt_div_iff₀ (by linarith)]; nlinarith
+  have hsupp : ∀ z, ψ z ≠ 0 → z ∈ closedHoroball ((1/2) / (c + 2 * m / 3)) := by
+    intro z hz
+    have hρne : ρ (horoR z) ≠ 0 := fun h0 => hz (by simp only [hψdef, h0, zero_smul])
+    have hlt : horoR z < c + 2 * m / 3 := by
+      by_contra hge
+      exact hρne (hρ0 _ (Or.inr (not_lt.mp hge)))
+    rw [mem_closedHoroball_iff]
+    have him := (cuspCoord z).im_pos
+    change (1/2) / (cuspCoord z).im < c + 2 * m / 3 at hlt
+    rw [div_lt_iff₀ him] at hlt
+    rw [div_le_iff₀ (by linarith)]
+    linarith
+  obtain ⟨ζ, hζs, hζ, hζψ⟩ := equivariant_extension ψ hψs hψ _ hH hsupp
+  let h' : SmoothTranslationLift :=
+    { lift := fun z => h.lift z + ζ z
+      smooth := h.smooth.add hζs
+      cocycle := h.cocycle
+      cocycle_mul := h.cocycle_mul
+      equivariant := fun g z => by
+        rw [h.equivariant, hζ g z, Matrix.mulVec_add]
+        abel }
+  refine ⟨h', ?_⟩
+  refine ⟨fun x => ?_, Metric.ball ctr ρ.rIn, Metric.isOpen_ball, fun x hx => ?_, fun x hx => ?_,
+    fun x s r hr => ?_⟩
+  · obtain ⟨⟨z, y⟩, rfl⟩ := Quotient.mk_surjective x
+    change (residueData r₁ r₂).baseProjection
+      (globalTranslation r₁ r₂ h' ((residueData r₁ r₂).openCenterMk (z, y))) =
+      (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (z, y))
+    rw [globalTranslation_point, LatticeData.baseProjection_mk, LatticeData.baseProjection_mk]
+  · rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    change -((c - b) / 2 + m / 3) < x - (b + c) / 2 ∧ x - (b + c) / 2 < (c - b) / 2 + m / 3
+    constructor <;> linarith [hx.1, hx.2]
+  · rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hx
+    change -((c - b) / 2 + m / 3) < x - (b + c) / 2 ∧ x - (b + c) / 2 < (c - b) / 2 + m / 3 at hx
+    constructor <;> linarith [hx.1, hx.2]
+  · set z := horoPoint (1/2) (by norm_num) s r with hzdef
+    have hzB : z ∈ horoball (1/2) := horoPoint_mem_horoball _ _ _ _
+    have hS : horoS z = s := by
+      simp only [horoS, hzdef, re_cuspCoord_horoPoint]; ring
+    have hR : horoR z = r := by
+      simp only [horoR, hzdef, im_cuspCoord_horoPoint]
+      exact div_div_cancel₀ (by norm_num)
+    have hρ1 : ρ (r : ℝ) = 1 := ρ.one_of_mem_closedBall (Metric.ball_subset_closedBall hr)
+    have hlift : h'.lift z = v (s, r) + fun i => (u i : ℝ) := by
+      change h.lift z + ζ z = _
+      rw [hζψ z hzB]
+      simp only [hψdef, hS, hR, hρ1, one_smul]
+      abel
+    change globalTranslation r₁ r₂ h' (residueEnd r₁ r₂
+      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s, r)) = _
+    rw [residueEnd_point, globalTranslation_point, ← residueEnd_point, hlift]
+    congr 3
+    have hu0 : integerLattice.mkQ (fun i => (u i : ℝ)) = 0 :=
+      (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
+    rw [← add_assoc, map_add _ (x + v (s, r)), hu0, add_zero]
+
 end Center.Native.Algebra.SmoothFillingGauge
