@@ -9265,7 +9265,7 @@ N46-audit: Lean exit 0, 25 axiom sets permitted
 Center root/audit: `Build completed successfully (9628 jobs).` All 1197
 reported axiom sets are permitted. The seven supplier certificates and all
 eight repaired N42 visibility checks pass. `git diff --check` and the changed
-source proof-stand-in scan pass. Boundary commit: this commit,
+source proof-stand-in scan pass. Boundary commit: `e8e09a64`,
 `Native annular translation and its integral class`. **49/51 complete.**
 
 #### Actual supplier signatures — seventh seat, N46
@@ -9304,3 +9304,33 @@ example : ∀ ell : ℤ, Continuous (Center.Native.shearVector ell) := @Center.N
 #check @ComplexGeometry.translationClass
 #check @ComplexGeometry.translation_family_isotopy
 ```
+
+### N47 — simultaneous marked native cusp data
+
+`Center/Native/Complex/CuspReceipt.lean` supplies all 17 frozen outputs. For
+every admissible constant, one common quantitative shrink supplies the input
+disc and the positive-radius annulus at native height `1/2`. The constructed
+period plane, primitive peripheral element, signed exchange, analytic
+remainder, normalized vanishing periods, literal affine lift, corrected
+multiplicative marking, boundary zero class/isotopy and uniform control are
+assembled from their proved suppliers. No filled extension is used.
+
+The three explicit declaration headers, definition binders, and every field
+of `NativeMarkedCuspReceipt` match the frozen record textually (proof terms
+and whitespace ignored). The separate importing consumer checks all 17 names
+and the full written witness/existence types; every public axiom set is
+permitted. No new hypothesis, supplier change, or return.
+
+```text
+lake.sh build Center.Native.Complex.CuspReceipt
+Build completed successfully (9101 jobs).
+N47-consumer: Lean exit 0; 17 axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9629 jobs).
+1214 axiom sets permitted
+git diff --check: PASS; new source proof-stand-in scan: PASS
+```
+
+Boundary commit: this commit, `Marked annular cusp data for the native period plane`.
+**50/51 complete.** Next: N48's conditional relative filled comparison, then
+the complete standard/chain/audit/census/isolation/closure gates.

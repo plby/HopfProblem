@@ -151,6 +151,7 @@ import Center.Native.Complex.CuspScope
 import Center.Native.Complex.CuspLift
 import Center.Native.Complex.AnnularComparison
 import Center.Native.Complex.BoundaryClass
+import Center.Native.Complex.CuspReceipt
 
 /-!
 # `Center`: material specific to the center construction

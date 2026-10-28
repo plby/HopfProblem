@@ -168,24 +168,29 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-7/scratch/`.
   Focused 9095 jobs; Center roots 9626 jobs; 51 public / 1172 Center-root
   axiom sets permitted. 72 supplier type certificates pass. No return or hypothesis.
 
-- C3-N46: this commit, `Native annular translation and its integral class`.
+- C3-N46: `e8e09a64`, `Native annular translation and its integral class`.
   All 25 exact outputs; focused 9098 jobs; importing consumer and seven
   supplier type certificates exit 0; 25 public axiom sets permitted.
   Center roots/audit: 9628 jobs, 1197 permitted sets. No new hypothesis or return.
+
+- C3-N47: this commit, `Marked annular cusp data for the native period plane`.
+  All 17 exact outputs; focused 9101 jobs; importing consumer exit 0;
+  17 public / 1214 Center-root axiom sets permitted; roots 9629 jobs.
+  All structure fields and explicit headers match; no new hypothesis or return.
 
 ## In progress
 
 ### Resumed 2026-10-28 (seventh seat)
 
-49 of 51 boundaries are complete. N46 is complete and registered; its
-focused, importing, supplier, textual and axiom checks pass.
+50 of 51 boundaries are complete. N46 and N47 are implemented, registered,
+and green through focused, importing, textual and root/axiom checks.
 
 ## Next
 
-Implement N47 (`Center.Native.Complex.CuspReceipt`), then N48
-(`Center.Native.Complex.RelativeAttachment`). Rerun the comprehensive gates
-and PeriodPlane/annular/relative-attachment closure checks before completion.
-Do not reimplement any of the 49 completed boundaries.
+Implement N48 (`Center.Native.Complex.RelativeAttachment`). It proves the
+recorded conditional consequence; filling and relative-extension existence
+remain C5's work. Then run the comprehensive gates and required closures.
+Do not reimplement any of the 50 completed boundaries.
 
 ## Blocked
 
@@ -302,3 +307,6 @@ N46: focused 9098 jobs; Center roots/audit 9628 jobs; separate consumer exit 0;
 25 public / 1197 Center-root permitted axiom sets. Seven full written supplier
 type certificates and eight N42 visibility checks pass. All 25 public headers
 match the amended ledger; `git diff --check` and the proof-stand-in scan pass.
+
+N47: focused 9101 jobs; Center roots/audit 9629 jobs; separate consumer exit 0;
+17 public / 1214 Center-root permitted axiom sets; structure/header checks pass.

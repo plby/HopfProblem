@@ -149,6 +149,7 @@ import Center.Native.Complex.CuspScope
 import Center.Native.Complex.CuspLift
 import Center.Native.Complex.AnnularComparison
 import Center.Native.Complex.BoundaryClass
+import Center.Native.Complex.CuspReceipt
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2938,3 +2939,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeShearTranslation
 #check @Center.Native.Complex.nativeShearTranslation_class
 #print axioms Center.Native.Complex.nativeShearTranslation_class
+
+#check @Center.Native.Complex.NativeMarkedCuspReceipt
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt
+#check @Center.Native.Complex.nativeMarkedCuspReceipt_exists
+#print axioms Center.Native.Complex.nativeMarkedCuspReceipt_exists
+#check @Center.Native.Complex.nativeMarkedCuspReceipt
+#print axioms Center.Native.Complex.nativeMarkedCuspReceipt
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.mk
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.mk
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.input
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.input
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.annulus
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.annulus
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.native_radius
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.native_radius
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.common_disc
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.common_disc
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.same_plane
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.same_plane
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.positive_primitive
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.positive_primitive
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.signed_exchange
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.signed_exchange
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.remainder
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.remainder
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.vanishing_periods
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.vanishing_periods
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.affine_parabolic
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.affine_parabolic
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.multiplicative_marking
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.multiplicative_marking
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.boundary
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.boundary
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
