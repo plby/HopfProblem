@@ -27,7 +27,9 @@ variable {G : Type u} [Group G] {U : Type v} [TopologicalSpace U] [MulAction G U
     {E : Type w} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
 
 /-- The fibre translation `(z, x) ↦ (z, x + h z)` of `U × E`. -/
-def translationConjugacy (h : C(U,E)) : (U × E) ≃ₜ (U × E) where
+def translationConjugacy {U : Type v} [TopologicalSpace U]
+    {E : Type w} [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E]
+    (h : C(U,E)) : (U × E) ≃ₜ (U × E) where
   toFun p := (p.1, p.2 + h p.1)
   invFun p := (p.1, p.2 - h p.1)
   left_inv p := by simp

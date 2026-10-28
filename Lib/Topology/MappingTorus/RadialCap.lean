@@ -146,10 +146,8 @@ height-preserving homeomorphism of the cap, acting on the collar by the fibre tr
 theorem cutoff_extension (D : MappingTorus.LatticeModel.Data E) (c : E)
     (cap : Data (D.Total c) C) (h : C(ℝ × MappingTorus.RadialTranslation.Radius,E))
     (hh : ∀ s r, h (s+1,r) = D.monodromy (h (s,r)))
-    (chi : C(ℝ,ℝ)) (eps r₀ r₁ : ℝ)
-    (heps : 0 < eps) (her : eps < r₀) (hrr : r₀ < r₁) (hr1 : r₁ < 1)
-    (hz : ∀ r, r < eps → chi r = 0)
-    (hone : ∀ r ∈ Set.Icc r₀ r₁, chi r = 1) :
+    (chi : C(ℝ,ℝ)) (eps : ℝ) (heps : 0 < eps)
+    (hz : ∀ r, r < eps → chi r = 0) :
     ∃ b : C ≃ₜ C,
       (∀ x, cap.height (b x) = cap.height x) ∧
       (∀ x, cap.height x < eps → b x = x) ∧

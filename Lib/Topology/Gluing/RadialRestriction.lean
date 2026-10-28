@@ -87,7 +87,9 @@ private theorem isOpenEmbedding_restrictedCap (cap : Data A C)
     (isOpen_annulus r₀ r₁).isOpenEmbedding_subtypeVal)
 
 /-- The comparison of the gluing over the annulus with the full gluing. -/
-def restrictionHomeomorph (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
+def restrictionHomeomorph {A : Type u} [TopologicalSpace A] [CompactSpace A]
+    {O : Type v} [TopologicalSpace O] [T2Space O] {C : Type w} [TopologicalSpace C]
+    (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
     (cap : Data A C) (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius)) (htau : ∀ z, (tau z).2 = z.2)
     (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
@@ -98,7 +100,7 @@ def restrictionHomeomorph (e : A × MappingTorus.RadialTranslation.Radius → O)
   let g := cap.collar ∘ tau.symm
   have hg : Topology.IsOpenEmbedding g := cap.embedding.comp tau.symm.isOpenEmbedding
   have hPo : IsOpen {x : O | x ∉ e '' {z | (z.2 : ℝ) ≤ r₀}} :=
-    (isClosed_truncated_end e he.isEmbedding rho hrho hrho1 hclosed r₀ hr₀
+    (isClosed_truncated_end e he.isEmbedding rho hrho hclosed r₀
       (hrr.trans hr₁)).isOpen_compl
   have hPc : IsOpen {x : C | cap.height x < r₁} :=
     isOpen_lt cap.height.continuous continuous_const

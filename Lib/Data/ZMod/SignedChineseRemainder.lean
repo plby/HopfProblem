@@ -35,7 +35,7 @@ theorem signed_bezout_normalizer (m r : ℕ) (u v a b : ℤ)
 
 /-- The signed action `z · (a, b) = (a - z, b + z)` of `ℤ` on `ℤ/m × ℤ/r` is transitive with
 stabilizer `mrℤ` when `m` and `r` are coprime. -/
-theorem signed_crt (m r : ℕ) (hm : 0 < m) (hr : 0 < r) (hcop : Nat.Coprime m r)
+theorem signed_crt (m r : ℕ) (hcop : Nat.Coprime m r)
     (a : ZMod m) (b : ZMod r) :
     (∃ z : ℤ, a - (z : ZMod m) = 0 ∧ b + (z : ZMod r) = 0) ∧
     (∀ z : ℤ, (a - (z : ZMod m) = a ∧ b + (z : ZMod r) = b) ↔

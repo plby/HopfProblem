@@ -28,9 +28,9 @@ universe u v
 theorem isClosed_truncated_end {A : Type u} [TopologicalSpace A] [CompactSpace A]
     {O : Type v} [TopologicalSpace O] [T2Space O]
     (e : A × Set.Ioo (0 : ℝ) 1 → O) (he : Topology.IsEmbedding e)
-    (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
+    (rho : ℝ) (hrho : 0 < rho)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
-    (r : ℝ) (hr : 0 < r) (hr1 : r < 1) :
+    (r : ℝ) (hr1 : r < 1) :
     IsClosed (e '' {z | (z.2 : ℝ) ≤ r}) := by
   have hT : IsClosed {z : A × Set.Ioo (0 : ℝ) 1 | (z.2 : ℝ) ≤ r} :=
     isClosed_le (continuous_subtype_val.comp continuous_snd) continuous_const

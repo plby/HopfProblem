@@ -87,8 +87,8 @@ theorem equal_winding_piece_equations (D : MappingTorus.LatticeModel.Data E)
     intro t ht
     change max 0 (min 1 (4 * t - 1)) = 1
     rw [min_eq_left (by linarith [ht.1]), max_eq_right zero_le_one]
-  obtain ⟨psi, hpsi_height, hpsi_small, hpsi, -⟩ := cutoff_extension D c cap b hb chi (1/4) (1/2)
-    (3/4) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hz hone
+  obtain ⟨psi, hpsi_height, hpsi_small, hpsi, -⟩ := cutoff_extension D c cap b hb chi (1/4)
+    (by norm_num) hz
   let Tf := MappingTorus.RadialTranslation.familyTranslation D c f hf
   let Tg := MappingTorus.RadialTranslation.familyTranslation D c g hg
   have htf : ∀ z, (Tf z).2 = z.2 := MappingTorus.RadialTranslation.familyTranslation_radius D c f hf

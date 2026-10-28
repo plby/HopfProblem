@@ -88,10 +88,11 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 | 1 | five whole files to `Unused/` (N02, N03, N04, N15, N24) + the seven importers' dead imports | f77e4f6f |
 | 2 | consumers N20/N28/N32/N37/N38/N39/N46 verified on K1 root names (no `PositiveOrder` name anywhere); dropped imports OrbitComparison:6, DiagramComparison:7, RadialTranslation:6 (the seven others in item 1) | 52ce0519 |
 | 3 | N22: `relative_corrective_constant` → `Unused/Topology/MappingTorus/RadialTranslation.lean`, `RadialCap.Radius` → `Unused/Topology/MappingTorus/RadialCap.lean` (verbatim, own `#print axioms`, registered in `Unused.lean`, audit lines dropped); cap/restriction/equal-winding uses re-pointed to `MappingTorus.RadialTranslation.Radius`; focused build + Center + Lib.AxiomAudit green, axioms ⊆ [propext, Classical.choice, Quot.sound] | 74df8d5a |
-| 4 | N13: `relationHomeomorph := Homeomorph.Quotient.congr b hb`; both smooth directions by `contMDiff_of_comp_surjective_localDiffeomorph` (I I I' / I' I' I); recorded imports (`ContMDiff.Descent`, `Homeomorph.Quotient`, `LocalDiffeomorph`); the branch-only private `contMDiff_descent` deleted; Lib + Center + both audits green, the four outputs ⊆ [propext, Classical.choice, Quot.sound] | ITEM4 |
+| 4 | N13: `relationHomeomorph := Homeomorph.Quotient.congr b hb`; both smooth directions by `contMDiff_of_comp_surjective_localDiffeomorph` (I I I' / I' I' I); recorded imports (`ContMDiff.Descent`, `Homeomorph.Quotient`, `LocalDiffeomorph`); the branch-only private `contMDiff_descent` deleted; Lib + Center + both audits green, the four outputs ⊆ [propext, Classical.choice, Quot.sound] | 4061cf4f |
+| 5 | binders: N18 `signed_crt` minus `hm hr`; N23 `cutoff_extension` minus `r₀ r₁ her hrr hr1 hone`; N25 `isClosed_truncated_end` minus `hrho1 hr`; N26 `restrictionHomeomorph` with its full `{A}[CompactSpace A]{O}[T2Space O]{C}` context; N28 `translationConjugacy` with its full `{U}{E}[AddCommGroup E][TopologicalSpace E][IsTopologicalAddGroup E]` context; N26's truncated-end call and N27's cutoff call updated (N27 keeps `hone` on [1/2,3/4] for the square); `#check` of all eight against the records; Lib + Center + both audits green, ⊆ [propext, Classical.choice, Quot.sound] | ITEM5 |
 
 ## In progress
-- amendment items 5–10 (see the table above).
+- amendment items 6–10 (see the table above).
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section
