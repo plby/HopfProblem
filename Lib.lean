@@ -955,3 +955,4 @@ The exported modules contain the reusable algebraic results formalized from V10 
 which still lack a Lean proof are documented as gaps rather than represented by placeholders.
 -/
 import Lib.GroupTheory.FreeProduct.ConjugateFactors
+import Lib.Geometry.Complex.Surface.MeridianEndpoint

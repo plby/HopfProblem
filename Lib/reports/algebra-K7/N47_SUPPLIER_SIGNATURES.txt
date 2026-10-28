@@ -634,3 +634,70 @@ MulEquiv : (M : Type u_1) → (N : Type u_2) → [Mul M] → [Mul N] → Type (m
     [inst : TopologicalSpace B] →
       [inst_1 : TopologicalSpace C] →
         (f : C(B, C)) → (b : B) → RiemannSurface.TraversalGroup b →* RiemannSurface.TraversalGroup (f b)
+
+Additional current-HEAD inputs used in the local analytic and path calculations (15 checks, exit 0):
+
+ComplexGeometry.powerSeries_descent : ∀ (m : ℕ),
+  0 < m →
+    ∀ (r : ℝ),
+      0 < r →
+        ∀ (f : ℂ → ℂ),
+          DifferentiableOn ℂ f (Metric.ball 0 r) →
+            (∀ (z : ℂ), z ^ m = 1 → ∀ w ∈ Metric.ball 0 r, f (z * w) = f w) →
+              ∃ H, DifferentiableOn ℂ H (Metric.ball 0 (r ^ m)) ∧ ∀ z ∈ Metric.ball 0 r, f z = H (z ^ m)
+@ComplexGeometry.surfaceOrbitChart : {S : Type u_2} →
+  [inst : TopologicalSpace S] →
+    [T2Space S] →
+      [SecondCountableTopology S] →
+        {G : Type u_1} →
+          [inst_3 : Group G] →
+            [inst_4 : MulAction G S] →
+              [ContinuousConstSMul G S] →
+                [surfaceProper : ProperlyDiscontinuousSMul G S] →
+                  (a : ComplexGeometry.Atlas ℂ S) →
+                    {s : S} →
+                      {u : OpenPartialHomeomorph S ℂ} →
+                        ComplexGeometry.RotationChart a s u → OpenPartialHomeomorph (MulAction.orbitRel.Quotient G S) ℂ
+@ComplexGeometry.surfaceOrbitChart_apply : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : T2Space S]
+  [inst_2 : SecondCountableTopology S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S]
+  [inst_5 : ContinuousConstSMul G S] [surfaceProper : ProperlyDiscontinuousSMul G S] (a : ComplexGeometry.Atlas ℂ S)
+  {s : S} {u : OpenPartialHomeomorph S ℂ} (c : ComplexGeometry.RotationChart a s u) {p : S},
+  p ∈ c.coordinate.source → ↑(ComplexGeometry.surfaceOrbitChart a c) ⟦p⟧ = ↑c.coordinate p ^ c.order
+@ComplexGeometry.liftGerm_analytic_unit_log : ∀ {u : ℂ → ℂ},
+  AnalyticAt ℂ u 0 →
+    u 0 ≠ 0 → ∃ ε > 0, ∃ L, AnalyticOnNhd ℂ L (Metric.ball 0 ε) ∧ ∀ w ∈ Metric.ball 0 ε, Complex.exp (L w) = u w
+@Complex.differentiableOn_dslope : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [CompleteSpace E] {f : ℂ → E} {s : Set ℂ} {c : ℂ},
+  s ∈ nhds c → (DifferentiableOn ℂ (dslope f c) s ↔ DifferentiableOn ℂ f s)
+PuncturedPlaneCyclic.puncturedBall_pathConnectedSpace : ∀ (r : ℝ),
+  0 < r → PathConnectedSpace (PuncturedPlaneCyclic.PuncturedBall r)
+@PuncturedPlaneCyclic.puncturedBall_exists_cyclic_range : ∀ {G : Type u_1} [inst : Group G] (r : ℝ),
+  0 < r →
+    ∀ (x : PuncturedPlaneCyclic.PuncturedBall r) (φ : FundamentalGroup (PuncturedPlaneCyclic.PuncturedBall r) x →* G),
+      ∃ a, φ.range = Subgroup.zpowers a
+@FundamentalGroup.mapOfEq_homeomorph_surjective : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y),
+  Function.Surjective ⇑(FundamentalGroup.mapOfEq { toFun := ⇑h, continuous_toFun := ⋯ } hxy)
+Complex.isAddQuotientCoveringMap_exp : IsAddQuotientCoveringMap (fun z => ⟨Complex.exp z, ⋯⟩)
+  ↥(AddSubgroup.zmultiples (2 * ↑Real.pi * Complex.I))
+@IsQuotientCoveringMap.fundamentalGroupToMulOpposite_apply_eq_Iff : ∀ {E : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace E] [inst_1 : TopologicalSpace X] {p : E → X} {G : Type u_3} [inst_2 : Group G]
+  [inst_3 : MulAction G E] (hp : IsQuotientCoveringMap p G) {x : X} {e : ↑(p ⁻¹' {x})} {γ : FundamentalGroup X x}
+  {g : Gᵐᵒᵖ}, (hp.fundamentalGroupToMulOpposite e) γ = g ↔ MulOpposite.unop g • ↑e = ↑(⋯.monodromy γ e)
+@IsQuotientCoveringMap.exists_toPermFiber_eq : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {f : E → X} {G : Type u_3} [inst_2 : Group G] [inst_3 : MulAction G E]
+  (hf : IsQuotientCoveringMap f G) {x : X} (e e' : ↑(f ⁻¹' {x})), ∃ g, ((hf.toPermFiber x) g) e = e'
+@IsQuotientCoveringMap.monodromy_toPermFiber : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {p : E → X} {G : Type u_3} [inst_2 : Group G] [inst_3 : MulAction G E]
+  (hp : IsQuotientCoveringMap p G) {g : G} {x y : X} {γ : Path.Homotopic.Quotient x y} {e : ↑(p ⁻¹' {x})},
+  ⋯.monodromy γ (((hp.toPermFiber x) g) e) = ((hp.toPermFiber y) g) (⋯.monodromy γ e)
+@IsCoveringMap.monodromy_eq_of_map_eq : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {p : E → X} (cov : IsCoveringMap p) {x y : X} {γ : Path.Homotopic.Quotient x y}
+  {ex : ↑(p ⁻¹' {x})} {ey : ↑(p ⁻¹' {y})} (Γ : Path.Homotopic.Quotient ↑ex ↑ey),
+  Γ.map { toFun := p, continuous_toFun := ⋯ } = γ.cast ⋯ ⋯ → cov.monodromy γ ex = ey
+@Path.Homotopic.Quotient.mk_surjective : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x₀ x₁ : X},
+  Function.Surjective Path.Homotopic.Quotient.mk
+@FundamentalGroup.VanKampen.Cocone.pathIn : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    {S : Set X} →
+      {x y : X} → (p : Path x y) → (hx : x ∈ S) → (hy : y ∈ S) → (∀ (t : ↑unitInterval), p t ∈ S) → Path ⟨x, hx⟩ ⟨y, hy⟩

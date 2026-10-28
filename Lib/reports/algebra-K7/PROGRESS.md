@@ -92,16 +92,20 @@ Model: codex (xhigh). Base: `bfe3ccb8`; branch: `seat/stage6-algebra-K7-N47`.
 - Checked all named proof APIs and existing signature dependencies: 291 checks, exit 0;
   verbatim certificate in `N47_SUPPLIER_SIGNATURES.txt`.
 
-- B47F: complete in this commit (`Generating conjugates of free-product factors`).
+- B47F: complete at `27d0bcec` (`Generating conjugates of free-product factors`).
   Focused build: 1159 jobs; two importing checks and two standard axiom lists.
+
+- B47R: complete in this commit (`Endpoints of positive meridians in rotation charts`).
+  Focused build: 8776 jobs; three importing checks and three standard axiom lists.
 
 ### In progress
 
-- B47R: local positive-meridian endpoint and conjugation invariance.
+- B47a: copied draft with the P032 torsion argument in scratch `NativeA.lean`.
+  The first current-HEAD elaboration is running; no native production edit yet.
 
 ### Next
 
-- Implement B47R, then B47a and B47b, one green commit each.
+- Finish B47a, then B47b, one green commit each.
 - Complete comprehensive gate, chain, census, isolation and four closure checks.
 
 ### Blocked

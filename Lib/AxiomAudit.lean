@@ -16186,3 +16186,11 @@ is an evidence command rather than library content.
 #print axioms Monoid.Coprod.conjugate_factors_generate_iff
 #check @Monoid.Coprod.surjective_factorwise_conjugate_is_inner
 #print axioms Monoid.Coprod.surjective_factorwise_conjugate_is_inner
+
+/-! ## Endpoints of positive meridians -/
+#check @RiemannSurface.positive_meridian_endpoint_conjugate
+#print axioms RiemannSurface.positive_meridian_endpoint_conjugate
+#check @RiemannSurface.isPositiveMeridian_conjugate
+#print axioms RiemannSurface.isPositiveMeridian_conjugate
+#check @RiemannSurface.isPositiveInfinityMeridian_conjugate
+#print axioms RiemannSurface.isPositiveInfinityMeridian_conjugate

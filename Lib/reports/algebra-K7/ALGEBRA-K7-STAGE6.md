@@ -341,7 +341,7 @@ as already certified by the independent re-freeze.
 
 ### B47F — generating conjugates and simultaneous conjugacy
 
-Commit: this boundary (locate by `Generating conjugates of free-product factors`).
+Commit: `27d0bcec` (`Generating conjugates of free-product factors`).
 Both promised outputs are implemented in
 `Lib/GroupTheory/FreeProduct/ConjugateFactors.lean` and registered in `Lib.lean`
 and `Lib/AxiomAudit.lean`. Written signatures match the frozen record modulo
@@ -363,3 +363,32 @@ surjection, then uses commutativity in each factor.
 For the ledger: no additional public output. For the owner: no return or
 convention change. The required innerness theorem is retained even if the
 native consumer uses the reviewer's direct generating-pair argument.
+
+### B47R — positive local meridian endpoints
+
+Commit: this boundary (`Endpoints of positive meridians in rotation charts`).
+The three promised outputs are in
+`Lib/Geometry/Complex/Surface/MeridianEndpoint.lean`, registered in `Lib.lean`
+and `Lib/AxiomAudit.lean`. All written public signatures match the record modulo
+whitespace; all helpers are private.
+
+The proof descends the coarse coordinate through the rotation power, proves the
+descended holomorphic function locally injective, and takes a local logarithm of
+its nonvanishing divided difference. This gives an explicit exponential lift
+whose terminal logarithm differs by exactly `2πi`; the punctured-disc cyclic
+group identifies its winding with the positive round meridian. The rotation
+arc ends at the specified stabilizer element, and transporting its tail
+conjugates that element. Both tail-invariance statements preserve their circles.
+This implements P027's positive-winding argument; no native orientation is chosen
+or changed. The elementary private path/winding calculations follow those in
+`Surface/Covering.lean`; no private supplier constant is referenced and that
+landed module is unchanged. Additional public-input type certificates are appended
+to `N47_SUPPLIER_SIGNATURES.txt`.
+
+- Focused build: `Build completed successfully (8776 jobs).`
+- Separate importing probe: all three names resolve, exit 0.
+- All three axiom lists: `[propext, Classical.choice, Quot.sound]`.
+- No warnings in the new module; dependency warnings are unchanged.
+- `git diff --check`: no output; no admissions or forbidden imports.
+
+For the ledger: no additional public output. Returns: none.
