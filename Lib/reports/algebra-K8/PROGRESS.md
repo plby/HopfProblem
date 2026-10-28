@@ -15,7 +15,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B19 | c1b94957 | new module `Lib/Geometry/Complex/Surface/Compact.lean` (registered in Lib.lean) |
 | B20 | 54f36737 | `Lib/Geometry/Complex/Surface/Compact.lean` (+1 import; private helpers `growth_of_pole_order`, `analyticOrderAt_polynomial`) |
 | B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
-| B22 | (this commit) | new module `Lib/Geometry/Complex/Surface/AutomorphicVanishing.lean` (registered in Lib.lean; private helpers `centered_analytic`, `descended_analytic`, `product_vanishing_core`) |
+| B22 | 5665f820 | new module `Lib/Geometry/Complex/Surface/AutomorphicVanishing.lean` (registered in Lib.lean; private helpers `centered_analytic`, `descended_analytic`, `product_vanishing_core`) |
+| B26 | (this commit) | `Lib/Geometry/Complex/Surface/DifferentialRatio.lean` (private helper `chain_analytic`; the three C3 N19 reuses verified identical, the record's `by sorry` charted-space proofs are the landed `by infer_instance`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
 
 ## In progress
