@@ -1171,5 +1171,62 @@ theorem noether_joint_transport (s : Λ) (hs : γ s = 1) (g : Γ) (v : Λ) :
   · rw [map_neg, hγ, neg_neg]
 
 theorem transportedSplitting_eγ : transportedSplitting eγ = eγ+6 • eu-6 • ew := by decide
+
+/-- The image `(1 - M₀) Λ` of the cusp monodromy. -/
+def cuspImage : Submodule ℤ Λ := (Matrix.toLin' (1-M₀)).range
+/-- The integral cusp coinvariants `Λ / (1 - M₀) Λ`. -/
+abbrev cuspCoinvariants := Λ ⧸ cuspImage
+
+private theorem M₀_sub_one_mulVec (x : Λ) : (M₀-1).mulVec x = ![0,0,x 1,-x 0] := by
+  funext i
+  fin_cases i <;> simp [M₀, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+
+private theorem mem_cuspImage (y : Λ) : y ∈ cuspImage ↔ y 0 = 0 ∧ y 1 = 0 := by
+  have h1 : ∀ x : Λ, (1-M₀).mulVec x = -![0,0,x 1,-x 0] := by
+    intro x
+    rw [← M₀_sub_one_mulVec, ← Matrix.neg_mulVec, neg_sub]
+  constructor
+  · rintro ⟨x, rfl⟩
+    rw [Matrix.toLin'_apply, h1]
+    simp
+  · rintro ⟨h0, h1'⟩
+    refine ⟨![y 3, -y 2, 0, 0], ?_⟩
+    rw [Matrix.toLin'_apply, h1]
+    funext i
+    fin_cases i <;> simp [h0, h1']
+
+/-- The first two coordinates `x ↦ (x₀, x₁)` of the lattice. -/
+private def cuspCoordinateMap : Λ →ₗ[ℤ] ℤ × ℤ := (LinearMap.proj 0).prod (LinearMap.proj 1)
+
+private theorem cuspCoordinateMap_surjective : Function.Surjective cuspCoordinateMap :=
+  fun ab => ⟨![ab.1, ab.2, 0, 0], by simp [cuspCoordinateMap]⟩
+
+private theorem cuspImage_eq_ker : cuspImage = LinearMap.ker cuspCoordinateMap := by
+  ext y
+  rw [mem_cuspImage, LinearMap.mem_ker]
+  simp [cuspCoordinateMap, Prod.ext_iff]
+
+/-- The coordinates `(x₀, x₁)` of the cusp coinvariants. -/
+def cuspCoinvariantCoordinates : cuspCoinvariants ≃ₗ[ℤ] (ℤ × ℤ) :=
+  (Submodule.quotEquivOfEq _ _ cuspImage_eq_ker).trans
+    (LinearMap.quotKerEquivOfSurjective _ cuspCoordinateMap_surjective)
+
+theorem cuspCoinvariantCoordinates_mk (x : Λ) : cuspCoinvariantCoordinates (cuspImage.mkQ x) = (x 0,x 1) :=
+  rfl
+
+/-- `(1 - M₀) Λ = ℤ e_w ⊕ ℤ e_δ`, from `(M₀ - 1) x = (0, 0, x₁, -x₀)`. -/
+theorem cuspImage_exact : cuspImage = Submodule.span ℤ {ew,eδ} ∧
+    ∀ x : Λ, (M₀-1).mulVec x = ![0,0,x 1,-x 0] := by
+  refine ⟨?_, M₀_sub_one_mulVec⟩
+  apply le_antisymm
+  · intro y hy
+    rw [mem_cuspImage] at hy
+    have : y = y 2 • ew + y 3 • eδ := by
+      funext i; fin_cases i <;> simp [ew, eδ, hy.1, hy.2]
+    rw [this]
+    exact Submodule.add_mem _ (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
+      (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
+  · rw [Submodule.span_le]
+    rintro y (rfl | rfl) <;> rw [SetLike.mem_coe, mem_cuspImage] <;> decide
 end Center.Native.PeriodConvention
 end

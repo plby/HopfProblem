@@ -4501,3 +4501,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.noether_joint_transport
 #check @Center.Native.PeriodConvention.transportedSplitting_eγ
 #print axioms Center.Native.PeriodConvention.transportedSplitting_eγ
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N31) -/
+#check @Center.Native.PeriodConvention.cuspImage
+#print axioms Center.Native.PeriodConvention.cuspImage
+#check @Center.Native.PeriodConvention.cuspCoinvariants
+#print axioms Center.Native.PeriodConvention.cuspCoinvariants
+#check @Center.Native.PeriodConvention.cuspCoinvariantCoordinates
+#print axioms Center.Native.PeriodConvention.cuspCoinvariantCoordinates
+#check @Center.Native.PeriodConvention.cuspCoinvariantCoordinates_mk
+#print axioms Center.Native.PeriodConvention.cuspCoinvariantCoordinates_mk
+#check @Center.Native.PeriodConvention.cuspImage_exact
+#print axioms Center.Native.PeriodConvention.cuspImage_exact
