@@ -15473,3 +15473,18 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.graph_isotropic_matrix
 #check @HolomorphicGraph.row_isotropic_matrix
 #print axioms HolomorphicGraph.row_isotropic_matrix
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N16) -/
+
+#check @HolomorphicGraph.musical
+#print axioms HolomorphicGraph.musical
+#check @HolomorphicGraph.musical_apply
+#print axioms HolomorphicGraph.musical_apply
+#check @HolomorphicGraph.musical_lagrangian
+#print axioms HolomorphicGraph.musical_lagrangian
+#check @HolomorphicGraph.scaled_dual_lagrangian
+#print axioms HolomorphicGraph.scaled_dual_lagrangian
+#check @HolomorphicGraph.musical_matrix
+#print axioms HolomorphicGraph.musical_matrix
+#check @HolomorphicGraph.musical_toMatrix
+#print axioms HolomorphicGraph.musical_toMatrix

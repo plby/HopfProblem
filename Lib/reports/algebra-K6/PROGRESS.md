@@ -22,7 +22,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B12 | 17e70e39 | Lib.Geometry.Complex.GraphNormalization |
 | B13 | cd36c140 | Lib.Geometry.Complex.GraphNormalization |
 | B14 | afd59c4e | Lib.Geometry.Complex.GraphNormalization |
-| B15 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B15 | 3bd62d0c | Lib.Geometry.Complex.GraphNormalization |
+| B16 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -30,7 +31,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B16 (N16: scaled musical duality).
+- B17 (N17: equivalent real-transversality tests).
 
 ## Blocked / returns
 

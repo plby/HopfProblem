@@ -1818,4 +1818,96 @@ theorem row_isotropic_matrix (Z : Matrix (Fin n) (Fin n) ℂ)
 
 end N15
 
+section N16
+variable {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+
+/-- The musical isomorphism `x ↦ Q(x, -)` of a nondegenerate bilinear form. -/
+def musical [FiniteDimensional ℂ E] (Q : LinearMap.BilinForm ℂ E) (hn : Q.Nondegenerate) :
+    E ≃ₗ[ℂ] Module.Dual ℂ E := Q.toDual hn
+
+theorem musical_apply (Q : LinearMap.BilinForm ℂ E) (hn : Q.Nondegenerate) (x y : E) :
+    musical Q hn x y = Q x y := LinearMap.BilinForm.toDual_def hn
+
+/-- The musical isomorphism carries a Lagrangian subspace onto its annihilator. -/
+theorem musical_lagrangian (Q : LinearMap.BilinForm ℂ E) (hn : Q.Nondegenerate)
+    (hQ : Q.IsAlt) (P : Submodule ℂ E) (hP : IsLagrangian Q P) :
+    P.map (musical Q hn).toLinearMap = P.dualAnnihilator := by
+  ext ell
+  simp only [Submodule.mem_map, LinearEquiv.coe_coe, Submodule.mem_dualAnnihilator]
+  constructor
+  · rintro ⟨x, hx, rfl⟩ y hy
+    rw [musical_apply]
+    exact (hP x).2 hx y hy
+  · intro hell
+    refine ⟨(musical Q hn).symm ell, (hP _).1 fun y hy => ?_, LinearEquiv.apply_symm_apply _ _⟩
+    rw [← musical_apply Q hn, LinearEquiv.apply_symm_apply]
+    exact hell y hy
+
+/-- If a form `B` on the dual satisfies `B(x♭, y♭) = k Q(x, y)` with `k ≠ 0`, then a subspace is
+Lagrangian for `Q` exactly when its annihilator is Lagrangian for `B`. -/
+theorem scaled_dual_lagrangian (Q : LinearMap.BilinForm ℂ E) (hn : Q.Nondegenerate)
+    (B : LinearMap.BilinForm ℂ (Module.Dual ℂ E)) (hQ : Q.IsAlt) (hB : B.IsAlt)
+    (k : ℂ) (hk : k ≠ 0) (hscale : ∀ x y, B (musical Q hn x) (musical Q hn y) = k*Q x y)
+    (P : Submodule ℂ E) : IsLagrangian Q P ↔ IsLagrangian B P.dualAnnihilator := by
+  let μ := musical Q hn
+  have hann : ∀ x, μ x ∈ P.dualAnnihilator ↔ x ∈ Q.orthogonal P := by
+    intro x
+    rw [Submodule.mem_dualAnnihilator, LinearMap.BilinForm.mem_orthogonal_iff]
+    exact ⟨fun h y hy => hQ.isRefl _ _ (by rw [← musical_apply Q hn]; exact h y hy),
+      fun h y hy => by rw [musical_apply]; exact hQ.isRefl _ _ (h y hy)⟩
+  -- the `B`-orthogonality condition at `μ x` is `Q`-orthogonality to `Q.orthogonal P`
+  have hcond : ∀ x, (∀ ν ∈ P.dualAnnihilator, B (μ x) ν = 0) ↔
+      ∀ y ∈ Q.orthogonal P, Q x y = 0 := by
+    intro x
+    constructor
+    · intro h y hy
+      have := h (μ y) ((hann y).2 hy)
+      rw [hscale] at this
+      exact (mul_eq_zero.1 this).resolve_left hk
+    · intro h ν hν
+      have hν' : μ (μ.symm ν) ∈ P.dualAnnihilator := by rwa [LinearEquiv.apply_symm_apply]
+      rw [← LinearEquiv.apply_symm_apply μ ν, hscale, h _ ((hann _).1 hν'), mul_zero]
+  have hlagB : IsLagrangian B P.dualAnnihilator ↔
+      ∀ x, (∀ y ∈ Q.orthogonal P, Q x y = 0) ↔ x ∈ Q.orthogonal P := by
+    constructor
+    · intro h x
+      rw [← hcond, h, hann]
+    · intro h ell
+      rw [← LinearEquiv.apply_symm_apply μ ell, hcond, h, hann]
+  have hlagQ : ∀ R : Submodule ℂ E, IsLagrangian Q R ↔ Q.orthogonal R = R := by
+    intro R
+    constructor
+    · intro h
+      ext x
+      rw [LinearMap.BilinForm.mem_orthogonal_iff, ← h x]
+      exact ⟨fun hx y hy => hQ.isRefl _ _ (hx y hy), fun hx y hy => hQ.isRefl _ _ (hx y hy)⟩
+    · intro h x
+      conv_rhs => rw [← h]
+      rw [LinearMap.BilinForm.mem_orthogonal_iff]
+      exact ⟨fun hx y hy => hQ.isRefl _ _ (hx y hy), fun hx y hy => hQ.isRefl _ _ (hx y hy)⟩
+  rw [hlagB]
+  change IsLagrangian Q P ↔ IsLagrangian Q (Q.orthogonal P)
+  rw [hlagQ, hlagQ, LinearMap.BilinForm.orthogonal_orthogonal hn hQ.isRefl]
+  exact ⟨fun h => h.symm, fun h => h.symm⟩
+
+/-- The matrix identity `(-K)ᵀ (-k K⁻¹) (-K) = k K` for an invertible alternating matrix. -/
+theorem musical_matrix {n : ℕ} (K : Matrix (Fin n) (Fin n) ℂ)
+    (hK : K.transpose = -K) (hi : IsUnit K.det) (k : ℂ) :
+    (-K).transpose * (-k • K⁻¹) * (-K) = k • K := by
+  rw [Matrix.transpose_neg, hK, neg_neg, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_nonsing_inv _ hi,
+    Matrix.one_mul, smul_neg, neg_smul, neg_neg]
+
+/-- In a basis and its dual basis, the musical isomorphism of an alternating form has matrix
+`-(Q(bᵢ, bⱼ))`. -/
+theorem musical_toMatrix {n : ℕ} (b : Module.Basis (Fin n) ℂ E)
+    (Q : LinearMap.BilinForm ℂ E) (hn : Q.Nondegenerate) (hQ : Q.IsAlt) :
+    LinearMap.toMatrix b b.dualBasis (musical Q hn).toLinearMap =
+      -(fun i j => Q (b i) (b j)) := by
+  ext i j
+  rw [LinearMap.toMatrix_apply, Module.Basis.dualBasis_repr, LinearEquiv.coe_coe, musical_apply,
+    ← hQ.neg_eq]
+  rfl
+
+end N16
+
 end HolomorphicGraph
