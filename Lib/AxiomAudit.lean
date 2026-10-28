@@ -15571,3 +15571,14 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.inertia_locally_constant
 #check @HolomorphicGraph.inertia_connected
 #print axioms HolomorphicGraph.inertia_connected
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N24) -/
+
+#check @HolomorphicGraph.realPositiveIndex
+#print axioms HolomorphicGraph.realPositiveIndex
+#check @HolomorphicGraph.realInertia
+#print axioms HolomorphicGraph.realInertia
+#check @HolomorphicGraph.graph_metric
+#print axioms HolomorphicGraph.graph_metric
+#check @HolomorphicGraph.graph_metric_pairing
+#print axioms HolomorphicGraph.graph_metric_pairing

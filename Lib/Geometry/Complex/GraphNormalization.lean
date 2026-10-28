@@ -2396,6 +2396,34 @@ private theorem quotientMatrix_mulVec_elim (Z : Matrix (Fin n) (Fin n) ℂ) (a b
   rw [quotientMatrix, Matrix.fromCols_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
     Matrix.one_mulVec]
 
+/-- On `det Im Z ≠ 0` every vector is a sum of a vector of the kernel plane and of the conjugate
+of one. -/
+private theorem decompose_kernel_conj (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0) (x : Fin n ⊕ Fin n → ℂ) :
+    ∃ p q : Fin n ⊕ Fin n → ℂ, x = p + q ∧ (quotientMatrix Z).mulVec p = 0 ∧
+      (quotientMatrix Z).mulVec (star q) = 0 := by
+  obtain ⟨-, hcod⟩ := (real_transversality Z).1.2 h
+  have hmem : (fun i => x (Sum.inl i), fun i => x (Sum.inr i)) ∈
+      matrixKernel Z ⊔ matrixKernel (Z.map star) := by
+    rw [codisjoint_iff.1 hcod]; trivial
+  obtain ⟨p, hp, q, hq, hpq⟩ := Submodule.mem_sup.1 hmem
+  refine ⟨Sum.elim p.1 p.2, Sum.elim q.1 q.2, ?_, ?_, ?_⟩
+  · ext (i | i)
+    · exact (congrArg (fun y => y.1 i) hpq).symm
+    · exact (congrArg (fun y => y.2 i) hpq).symm
+  · rw [quotientMatrix_mulVec_elim]
+    have := (mem_kernelPlane_iff _ _).1 hp
+    rw [Matrix.toLin'_apply] at this
+    rw [this, add_neg_cancel]
+  · have hq2 := (conjugate_graph_mem Z q).2 hq
+    have hs : star (Sum.elim q.1 q.2) = Sum.elim (star q.1) (star q.2) := by
+      ext (i | i) <;> rfl
+    rw [hs, quotientMatrix_mulVec_elim]
+    have := (mem_kernelPlane_iff _ _).1 hq2
+    rw [Matrix.toLin'_apply] at this
+    simp only [Prod.map_fst, Prod.map_snd] at this
+    rw [this, add_neg_cancel]
+
 /-- A real complex structure acting by `-i` on the kernel plane is the graph complex structure. -/
 theorem graphComplexStructure_unique (Z : Matrix (Fin n) (Fin n) ℂ)
     (h : (Z.map Complex.im).det ≠ 0)
@@ -2417,30 +2445,8 @@ theorem graphComplexStructure_unique (Z : Matrix (Fin n) (Fin n) ℂ)
     rw [hD, hJ x hx, (he x).2 hx, sub_self]
   have hall : ∀ x, D.mulVec x = 0 := by
     intro x
-    obtain ⟨-, hcod⟩ := (real_transversality Z).1.2 h
-    have hmem : (fun i => x (Sum.inl i), fun i => x (Sum.inr i)) ∈
-        matrixKernel Z ⊔ matrixKernel (Z.map star) := by
-      rw [codisjoint_iff.1 hcod]; trivial
-    obtain ⟨p, hp, q, hq, hpq⟩ := Submodule.mem_sup.1 hmem
-    have hx : x = Sum.elim p.1 p.2 + Sum.elim q.1 q.2 := by
-      ext (i | i)
-      · exact (congrArg (fun y => y.1 i) hpq).symm
-      · exact (congrArg (fun y => y.2 i) hpq).symm
-    have hp' : (quotientMatrix Z).mulVec (Sum.elim p.1 p.2) = 0 := by
-      rw [quotientMatrix_mulVec_elim]
-      have := (mem_kernelPlane_iff _ _).1 hp
-      rw [Matrix.toLin'_apply] at this
-      rw [this, add_neg_cancel]
-    have hq' : (quotientMatrix Z).mulVec (star (Sum.elim q.1 q.2)) = 0 := by
-      have hq2 := (conjugate_graph_mem Z q).2 hq
-      have hs : star (Sum.elim q.1 q.2) = Sum.elim (star q.1) (star q.2) := by
-        ext (i | i) <;> rfl
-      rw [hs, quotientMatrix_mulVec_elim]
-      have := (mem_kernelPlane_iff _ _).1 hq2
-      rw [Matrix.toLin'_apply] at this
-      simp only [Prod.map_fst, Prod.map_snd] at this
-      rw [this, add_neg_cancel]
-    have h2 : D.mulVec (Sum.elim q.1 q.2) = 0 := by
+    obtain ⟨p, q, hx, hp', hq'⟩ := decompose_kernel_conj Z h x
+    have h2 : D.mulVec q = 0 := by
       have := hker _ hq'
       rw [mulVec_star_ofReal] at this
       simpa using congrArg star this
@@ -2563,6 +2569,15 @@ private theorem sub_star_eq (Z : Matrix (Fin n) (Fin n) ℂ) :
   simp only [Matrix.sub_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul]
   apply Complex.ext <;> simp; ring
 
+/-- The pairing of `H_P` is `i Q(G_Z v, Ḡ_Z y)`. -/
+private theorem kernelHermitian_pairing (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (Z : Matrix (Fin n) (Fin n) ℂ) (v y : CVector n) :
+    dotProduct v ((kernelHermitian K Z).mulVec y) =
+      Complex.I * matrixForm K ((graphMatrix Z).mulVec v) ((graphMatrix (Z.map star)).mulVec y) := by
+  rw [kernelHermitian, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, matrixForm_apply,
+    graphMatrix_map_star, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+    Matrix.dotProduct_mulVec v (graphMatrix Z).transpose, Matrix.vecMul_transpose]
+
 /-- On the isotropic locus, `H_P` is Hermitian, its radical is `ker (Z - Z̄)`, and it is
 nondegenerate exactly when `det Im Z ≠ 0`. -/
 theorem hermitian_radical (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
@@ -2572,13 +2587,7 @@ theorem hermitian_radical (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
     (∀ v : CVector n, (∀ w : CVector n, firstLinearPairing (kernelHermitian K Z) v w = 0) ↔
       (Z - Z.map star).mulVec v = 0) ∧
     ((kernelHermitian K Z).det ≠ 0 ↔ (Z.map Complex.im).det ≠ 0) := by
-  have hpair : ∀ v y : CVector n, dotProduct v ((kernelHermitian K Z).mulVec y) =
-      Complex.I * matrixForm K ((graphMatrix Z).mulVec v)
-        ((graphMatrix (Z.map star)).mulVec y) := by
-    intro v y
-    rw [kernelHermitian, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, matrixForm_apply,
-      graphMatrix_map_star, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
-      Matrix.dotProduct_mulVec v (graphMatrix Z).transpose, Matrix.vecMul_transpose]
+  have hpair := kernelHermitian_pairing K Z
   have hrad : ∀ v : CVector n, (∀ w : CVector n,
       firstLinearPairing (kernelHermitian K Z) v w = 0) ↔ (Z - Z.map star).mulVec v = 0 := by
     intro v
@@ -3133,5 +3142,376 @@ theorem inertia_connected {S : Type s} [TopologicalSpace S] [PreconnectedSpace S
   (inertia_locally_constant H hc hh hn).apply_eq_of_preconnectedSpace x y
 
 end N23
+
+section N24
+
+/-- The positive index of a real symmetric matrix: the largest dimension of a subspace on which
+its quadratic form is positive definite. -/
+def realPositiveIndex {I : Type u} [Fintype I] [DecidableEq I] (G : Matrix I I ℝ) : ℕ :=
+  sSup {d : ℕ | ∃ P : Submodule ℝ (I → ℝ), Module.finrank ℝ P = d ∧
+    ∀ v ∈ P, v ≠ 0 → 0 < dotProduct v (G.mulVec v)}
+
+/-- The real inertia: positive index, then the positive index of the negative. -/
+def realInertia {I : Type u} [Fintype I] [DecidableEq I] (G : Matrix I I ℝ) : ℕ × ℕ :=
+  (realPositiveIndex G, realPositiveIndex (-G))
+
+private theorem ofReal_dotProduct {I : Type*} [Fintype I] (x y : I → ℝ) (M : Matrix I I ℝ) :
+    dotProduct (fun j => (x j : ℂ)) ((M.map Complex.ofReal).mulVec fun j => (y j : ℂ)) =
+      ((dotProduct x (M.mulVec y) : ℝ) : ℂ) := by
+  simp [dotProduct, Matrix.mulVec]
+
+private theorem map_ofReal_mul' {I : Type*} [Fintype I] (A B : Matrix I I ℝ) :
+    (A * B).map Complex.ofReal = A.map Complex.ofReal * B.map Complex.ofReal :=
+  Matrix.map_mul (f := Complex.ofRealHom)
+
+/-- A vector of the kernel plane is the column frame applied to its `U` part. -/
+private theorem kernel_eq_graphMatrix {n : ℕ} (Z : Matrix (Fin n) (Fin n) ℂ) (p : Fin n ⊕ Fin n → ℂ)
+    (hp : (quotientMatrix Z).mulVec p = 0) :
+    p = (graphMatrix Z).mulVec (fun i => p (Sum.inl i)) := by
+  rw [graphMatrix_mulVec]
+  have h2 : (fun i => p (Sum.inr i)) = -Z.mulVec (fun i => p (Sum.inl i)) := by
+    have := hp
+    rw [← Sum.elim_comp_inl_inr p, quotientMatrix_mulVec_elim] at this
+    exact eq_neg_of_add_eq_zero_right this
+  ext (i | i)
+  · rfl
+  · exact congrFun h2 i
+
+private theorem graphMatrix_star_mulVec {n : ℕ} (Z : Matrix (Fin n) (Fin n) ℂ) (u : CVector n) :
+    (graphMatrix (Z.map star)).mulVec (star u) = star ((graphMatrix Z).mulVec u) := by
+  rw [graphMatrix_mulVec, graphMatrix_mulVec, ← star_mulVec_star, star_star]
+  ext (i | i) <;> simp
+
+/-- On the isotropic locus the graph complex structure preserves the form: `Jᵀ K J = K`. -/
+private theorem graph_symplectic {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (Z : Matrix (Fin n) (Fin n) ℂ) (hZ : (Z.map Complex.im).det ≠ 0)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0) :
+    (graphComplexStructure Z).transpose * K * graphComplexStructure Z = K := by
+  set J := graphComplexStructure Z
+  set Jc := J.map Complex.ofReal
+  set Kc := K.map Complex.ofReal
+  have he := (graphComplexStructure_eigen Z hZ).1
+  have hP : ∀ p, (quotientMatrix Z).mulVec p = 0 → Jc.mulVec p = -Complex.I • p :=
+    fun p hp => (he p).2 hp
+  have hQ : ∀ q, (quotientMatrix Z).mulVec (star q) = 0 → Jc.mulVec q = Complex.I • q := by
+    intro q hq
+    have h1 := (he (star q)).2 hq
+    rw [mulVec_star_ofReal] at h1
+    have := congrArg star h1
+    rw [star_star, star_smul, star_star] at this
+    rw [this]
+    simp
+  have hframe := kernel_eq_graphMatrix Z
+  have hisoP : ∀ p p', (quotientMatrix Z).mulVec p = 0 → (quotientMatrix Z).mulVec p' = 0 →
+      dotProduct p (Kc.mulVec p') = 0 := by
+    intro p p' hp hp'
+    rw [hframe p hp, hframe p' hp']
+    exact (frame_pairing_zero_iff _ _).2 hiso _ _
+  have hisoQ : ∀ q q', (quotientMatrix Z).mulVec (star q) = 0 →
+      (quotientMatrix Z).mulVec (star q') = 0 → dotProduct q (Kc.mulVec q') = 0 := by
+    intro q q' hq hq'
+    have h1 := hisoP _ _ hq hq'
+    have h2 : star (dotProduct (star q) (Kc.mulVec (star q'))) = dotProduct q (Kc.mulVec q') := by
+      simp [dotProduct, Matrix.mulVec, Kc, star_sum, mul_comm]
+    rw [← h2, h1, star_zero]
+  have hB : ∀ x y : Fin n ⊕ Fin n → ℂ,
+      dotProduct x (((J.transpose * K * J - K).map Complex.ofReal).mulVec y) =
+        dotProduct (Jc.mulVec x) (Kc.mulVec (Jc.mulVec y)) - dotProduct x (Kc.mulVec y) := by
+    intro x y
+    rw [Matrix.map_sub _ (fun a b => Complex.ofReal_sub a b), map_ofReal_mul', map_ofReal_mul',
+      Matrix.transpose_map, Matrix.sub_mulVec, dotProduct_sub, ← Matrix.mulVec_mulVec,
+      ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec x Jc.transpose, Matrix.vecMul_transpose]
+  have hzero : ∀ x y : Fin n ⊕ Fin n → ℂ,
+      dotProduct x (((J.transpose * K * J - K).map Complex.ofReal).mulVec y) = 0 := by
+    intro x y
+    obtain ⟨p, q, rfl, hp, hq⟩ := decompose_kernel_conj Z hZ x
+    obtain ⟨p', q', rfl, hp', hq'⟩ := decompose_kernel_conj Z hZ y
+    rw [hB]
+    simp only [Matrix.mulVec_add, dotProduct_add, add_dotProduct, hP p hp, hP p' hp', hQ q hq,
+      hQ q' hq', Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul,
+      hisoP p p' hp hp', hisoQ q q' hq hq']
+    linear_combination (-(dotProduct q (Kc.mulVec p')) - dotProduct p (Kc.mulVec q')) *
+      Complex.I_mul_I
+  have hM : (J.transpose * K * J - K).map Complex.ofReal = 0 := by
+    ext i j
+    have := hzero (Pi.single i 1) (Pi.single j 1)
+    simpa [Matrix.mulVec_single_one, dotProduct_single] using this
+  have h0 : J.transpose * K * J - K = 0 := by
+    ext i j
+    have := congrFun (congrFun hM i) j
+    simp only [Matrix.map_apply, Matrix.sub_apply, Matrix.zero_apply] at this ⊢
+    exact_mod_cast this
+  exact sub_eq_zero.1 h0
+
+/-- The dimensions of subspaces of a real vector space on which a function is positive. -/
+private def realDims {V : Type*} [AddCommGroup V] [Module ℝ V] (f : V → ℝ) : Set ℕ :=
+  {d | ∃ P : Submodule ℝ V, Module.finrank ℝ P = d ∧ ∀ v ∈ P, v ≠ 0 → 0 < f v}
+
+private theorem realDims_congr {V V' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V']
+    [Module ℝ V'] (T : V ≃ₗ[ℝ] V') (f : V → ℝ) (f' : V' → ℝ) (h : ∀ v, f v = f' (T v)) :
+    realDims f = realDims f' := by
+  ext d
+  constructor
+  · rintro ⟨P, hd, hpos⟩
+    refine ⟨P.map T.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hd], ?_⟩
+    rintro _ ⟨v, hv, rfl⟩ hne
+    rw [LinearEquiv.coe_coe, ← h]
+    exact hpos v hv fun hz => hne (by simp [hz])
+  · rintro ⟨P, hd, hpos⟩
+    refine ⟨P.map T.symm.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hd], ?_⟩
+    rintro _ ⟨v, hv, rfl⟩ hne
+    rw [LinearEquiv.coe_coe, h, LinearEquiv.apply_symm_apply]
+    exact hpos v hv fun hz => hne (by simp [hz])
+
+private theorem realDims_scale {V : Type*} [AddCommGroup V] [Module ℝ V] (f : V → ℝ) {c : ℝ}
+    (hc : 0 < c) : realDims (fun v => c * f v) = realDims f := by
+  ext d
+  simp only [realDims, Set.mem_ofPred_eq]
+  refine exists_congr fun P => and_congr_right fun _ => forall₂_congr fun v _ => ?_
+  exact imp_congr_right fun _ => ⟨fun h => pos_of_mul_pos_right h hc.le, fun h => mul_pos hc h⟩
+
+/-- The real index of `Re(vᵀ D v̄)` on `ℂⁿ` for a diagonal matrix of signs is twice the number of
+entries `1`. -/
+private theorem realDims_diagonal {n : ℕ} (d : Fin n → ℝ) (hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0) :
+    sSup (realDims fun u : Fin n → ℂ =>
+      (firstLinearPairing (Matrix.diagonal fun j => (d j : ℂ)) u u).re) =
+      2 * Fintype.card {j // d j = 1} := by
+  classical
+  refine IsGreatest.csSup_eq ⟨⟨(supported fun j => d j = 1).restrictScalars ℝ, ?_, ?_⟩, ?_⟩
+  · exact (finrank_real_of_complex (supported fun j => d j = 1)).trans
+      (by rw [finrank_supported])
+  · intro v hv hne
+    beta_reduce
+    rw [firstLinearPairing_diagonal_re]
+    obtain ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
+      by_contra h
+      push Not at h
+      exact hne (funext h)
+    have hk1 : d k = 1 := by
+      by_contra h
+      exact hk ((mem_supported _ v).1 hv k h)
+    have : ∀ j, d j * ‖v j‖ ^ 2 = ‖v j‖ ^ 2 := by
+      intro j
+      by_cases hj : d j = 1
+      · rw [hj, one_mul]
+      · rw [(mem_supported _ v).1 hv j hj, norm_zero]; ring
+    simp only [this]
+    exact lt_of_lt_of_le (by positivity : 0 < ‖v k‖ ^ 2)
+      (Finset.single_le_sum (f := fun j => ‖v j‖ ^ 2) (fun j _ => by positivity)
+        (Finset.mem_univ k))
+  · rintro _ ⟨P, rfl, hP⟩
+    have hdis : P ⊓ (supported fun j => d j ≠ 1).restrictScalars ℝ = ⊥ := by
+      rw [Submodule.eq_bot_iff]
+      intro v hv
+      by_contra hne
+      have h1 := hP v (Submodule.mem_inf.1 hv).1 hne
+      beta_reduce at h1
+      rw [firstLinearPairing_diagonal_re] at h1
+      have h2 : v ∈ supported fun j => d j ≠ 1 := (Submodule.mem_inf.1 hv).2
+      have : ∀ j, d j * ‖v j‖ ^ 2 ≤ 0 := by
+        intro j
+        rcases hd j with h | h | h
+        · rw [(mem_supported _ v).1 h2 j (by simp [h]), norm_zero]
+          simp
+        · rw [h]; nlinarith [norm_nonneg (v j)]
+        · rw [h, zero_mul]
+      linarith [Finset.sum_nonpos fun j (_ : j ∈ Finset.univ) => this j]
+    have h1 := Submodule.finrank_sup_add_finrank_inf_eq P
+      ((supported fun j => d j ≠ 1).restrictScalars ℝ)
+    rw [hdis, finrank_bot, add_zero] at h1
+    have h3 : Module.finrank ℝ ((supported fun j => d j ≠ 1).restrictScalars ℝ) =
+        2 * Fintype.card {j // d j ≠ 1} :=
+      (finrank_real_of_complex (supported fun j => d j ≠ 1)).trans (by rw [finrank_supported])
+    have hle := Submodule.finrank_le (P ⊔ (supported fun j => d j ≠ 1).restrictScalars ℝ)
+    rw [finrank_real_of_complex, Module.finrank_fin_fun] at hle
+    have hc := Fintype.card_subtype_compl (fun j => d j = 1)
+    simp only [Fintype.card_fin] at hc
+    have hc' : Fintype.card {j // d j ≠ 1} = Fintype.card {j // ¬ d j = 1} := rfl
+    have hle2 : Fintype.card {j // d j = 1} ≤ n :=
+      (Fintype.card_subtype_le (fun j => d j = 1)).trans (by simp)
+    omega
+
+/-- The real index of `Re(vᵀ H v̄)` on `ℂⁿ` is twice the positive index of a Hermitian `H`. -/
+private theorem realDims_hermitian {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) :
+    sSup (realDims fun u : Fin n → ℂ => (firstLinearPairing H u u).re) = 2 * positiveIndex H := by
+  obtain ⟨A, hA, d, hd, hAd, hin⟩ := hermitian_inertia H hH
+  have hpos : positiveIndex H = Fintype.card {j // d j = 1} := congrArg Prod.fst hin
+  rw [hpos, ← realDims_diagonal d hd, ← hAd]
+  congr 1
+  refine (realDims_congr ((matrixEquiv A hA).restrictScalars ℝ) _ _ fun v => ?_).symm
+  rw [firstLinearPairing_congr]
+  rfl
+
+
+private theorem real_mulVec_dotProduct {I : Type*} [Fintype I] (J : Matrix I I ℝ) (x u : I → ℝ) :
+    dotProduct (J.mulVec x) u = dotProduct x (J.transpose.mulVec u) := by
+  rw [dotProduct_comm, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, dotProduct_comm]
+
+/-- On the isotropic locus, `JᵀK = -KJ`. -/
+private theorem graph_transpose_form {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (Z : Matrix (Fin n) (Fin n) ℂ) (hZ : (Z.map Complex.im).det ≠ 0)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0) :
+    (graphComplexStructure Z).transpose * K = -(K * graphComplexStructure Z) := by
+  set J := graphComplexStructure Z
+  have hJJ : J * J = -1 := graphComplexStructure_square Z hZ
+  have hs := graph_symplectic K Z hZ hiso
+  calc J.transpose * K = J.transpose * K * (J * -J) := by
+        rw [Matrix.mul_neg, hJJ, neg_neg, Matrix.mul_one]
+    _ = (J.transpose * K * J) * -J := by simp only [Matrix.mul_assoc]
+    _ = -(K * J) := by rw [hs, Matrix.mul_neg]
+
+private theorem graph_metric_pairing_aux {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) (hKn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hZ : (Z.map Complex.im).det ≠ 0)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0)
+    (x y : Fin n ⊕ Fin n → ℝ) :
+    let J := graphComplexStructure Z
+    let xc : Fin n ⊕ Fin n → ℂ := fun j => x j
+    let yc : Fin n ⊕ Fin n → ℂ := fun j => y j
+    let jx : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec x j
+    let jy : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec y j
+    Complex.I * dotProduct (xc + Complex.I • jx)
+      ((K.map Complex.ofReal).mulVec (star (yc + Complex.I • jy))) =
+      2*((dotProduct x ((K*J).mulVec y) : ℝ) : ℂ) + 2*Complex.I*((dotProduct x (K.mulVec y) : ℝ) : ℂ) := by
+  intro J xc yc jx jy
+  have hT : J.transpose * K = -(K * J) := graph_transpose_form K Z hZ hiso
+  have hs : J.transpose * K * J = K := graph_symplectic K Z hZ hiso
+  have hstar : star (yc + Complex.I • jy) = yc - Complex.I • jy := by
+    ext j
+    simp [yc, jy, sub_eq_add_neg]
+  have e1 : dotProduct xc ((K.map Complex.ofReal).mulVec yc) =
+      ((dotProduct x (K.mulVec y) : ℝ) : ℂ) := ofReal_dotProduct x y K
+  have e2 : dotProduct xc ((K.map Complex.ofReal).mulVec jy) =
+      ((dotProduct x ((K * J).mulVec y) : ℝ) : ℂ) := by
+    rw [show jy = fun j => ((J.mulVec y) j : ℂ) from rfl, ofReal_dotProduct, Matrix.mulVec_mulVec]
+  have e3 : dotProduct jx ((K.map Complex.ofReal).mulVec yc) =
+      -((dotProduct x ((K * J).mulVec y) : ℝ) : ℂ) := by
+    rw [show jx = fun j => ((J.mulVec x) j : ℂ) from rfl, ofReal_dotProduct, real_mulVec_dotProduct,
+      Matrix.mulVec_mulVec, hT, Matrix.neg_mulVec, dotProduct_neg, Complex.ofReal_neg]
+  have e4 : dotProduct jx ((K.map Complex.ofReal).mulVec jy) =
+      ((dotProduct x (K.mulVec y) : ℝ) : ℂ) := by
+    rw [show jx = fun j => ((J.mulVec x) j : ℂ) from rfl,
+      show jy = fun j => ((J.mulVec y) j : ℂ) from rfl, ofReal_dotProduct, real_mulVec_dotProduct,
+      Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hs]
+  rw [hstar, Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, add_dotProduct, add_dotProduct,
+    dotProduct_smul, dotProduct_smul, smul_dotProduct, smul_dotProduct, e1, e2, e3, e4]
+  simp only [smul_eq_mul]
+  linear_combination (-Complex.I * ((dotProduct x (K.mulVec y) : ℝ) : ℂ) -
+    2 * ((dotProduct x ((K * J).mulVec y) : ℝ) : ℂ)) * Complex.I_mul_I
+
+/-- On the isotropic real-transverse locus, `J` preserves `K`, `g = K J` is symmetric and
+nondegenerate, and its real signature is twice the inertia of `H_P`. -/
+theorem graph_metric {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) (hKn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hZ : (Z.map Complex.im).det ≠ 0)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0) :
+    let J := graphComplexStructure Z
+    J.transpose*K*J = K ∧ (K*J).transpose = K*J ∧ (K*J).det ≠ 0 ∧
+      realInertia (K*J) = (2*(inertia (kernelHermitian K Z)).1, 2*(inertia (kernelHermitian K Z)).2) := by
+  intro J
+  have hJJ : J * J = -1 := graphComplexStructure_square Z hZ
+  have hT : J.transpose * K = -(K * J) := graph_transpose_form K Z hZ hiso
+  have hJdet : J.det ≠ 0 := by
+    intro h0
+    have := congrArg Matrix.det hJJ
+    rw [Matrix.det_mul, h0, mul_zero, Matrix.det_neg, Matrix.det_one] at this
+    simp at this
+  refine ⟨graph_symplectic K Z hZ hiso, ?_, ?_, ?_⟩
+  · rw [Matrix.transpose_mul, hK, Matrix.mul_neg, hT, neg_neg]
+  · rw [Matrix.det_mul]
+    exact mul_ne_zero hKn hJdet
+  · set H := kernelHermitian K Z
+    have hH : H.IsHermitian := (hermitian_radical K hK hKn Z hiso).1
+    -- the real isomorphism `x ↦ (x + iJx)|_U` onto `ℂⁿ`
+    let φl : (Fin n ⊕ Fin n → ℝ) →ₗ[ℝ] (Fin n → ℂ) :=
+      { toFun := fun x i => (x (Sum.inl i) : ℂ) + Complex.I * ((J.mulVec x) (Sum.inl i) : ℂ)
+        map_add' := fun x y => by
+          ext i; simp only [Pi.add_apply, Matrix.mulVec_add, Complex.ofReal_add]; ring
+        map_smul' := fun c x => by
+          ext i
+          simp only [Pi.smul_apply, Matrix.mulVec_smul, smul_eq_mul, Complex.ofReal_mul,
+            RingHom.id_apply, Complex.real_smul]
+          ring }
+    have hv : ∀ x : Fin n ⊕ Fin n → ℝ,
+        (graphMatrix Z).mulVec (φl x) = (fun j => (x j : ℂ)) + Complex.I • fun j => (J.mulVec x j : ℂ) := by
+      intro x
+      set v : Fin n ⊕ Fin n → ℂ := (fun j => (x j : ℂ)) + Complex.I • fun j => (J.mulVec x j : ℂ)
+      have hJv : (J.map Complex.ofReal).mulVec v = -Complex.I • v := by
+        have h1 : (J.map Complex.ofReal).mulVec (fun j => (x j : ℂ)) =
+            fun j => (J.mulVec x j : ℂ) := by
+          ext j; simp [Matrix.mulVec, dotProduct]
+        have h2 : (J.map Complex.ofReal).mulVec (fun j => (J.mulVec x j : ℂ)) =
+            -fun j => (x j : ℂ) := by
+          ext j
+          have := congrFun (congrArg (fun M => M.mulVec x) hJJ) j
+          simp only [← Matrix.mulVec_mulVec, Matrix.neg_mulVec, Matrix.one_mulVec, Pi.neg_apply]
+            at this
+          simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, Pi.neg_apply] at this ⊢
+          rw [← Complex.ofReal_neg, ← this]
+          push_cast
+          rfl
+        rw [Matrix.mulVec_add, Matrix.mulVec_smul, h1, h2]
+        ext j
+        simp only [v, Pi.add_apply, Pi.smul_apply, Pi.neg_apply, smul_eq_mul, smul_neg]
+        linear_combination (J.mulVec x j : ℂ) * Complex.I_mul_I
+      have hq := ((graphComplexStructure_eigen Z hZ).1 v).1 hJv
+      rw [kernel_eq_graphMatrix Z v hq]
+      rfl
+    have hpair : ∀ x : Fin n ⊕ Fin n → ℝ,
+        (firstLinearPairing H (φl x) (φl x)).re = 2 * dotProduct x ((K * J).mulVec x) := by
+      intro x
+      have hp := graph_metric_pairing_aux K hK hKn Z hZ hiso x x
+      simp only at hp
+      rw [firstLinearPairing, kernelHermitian_pairing, graphMatrix_star_mulVec, hv, matrixForm_apply,
+        hp]
+      simp
+      rfl
+    have hinj : Function.Injective φl := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro x hx
+      have h0 := hv x
+      rw [hx, Matrix.mulVec_zero] at h0
+      ext j
+      have := congrArg (fun f => (f j).re) h0
+      simpa using this.symm
+    have hdim : Module.finrank ℝ (Fin n ⊕ Fin n → ℝ) = Module.finrank ℝ (Fin n → ℂ) := by
+      rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_fin,
+        finrank_real_of_complex, Module.finrank_fin_fun]
+      ring
+    let φ : (Fin n ⊕ Fin n → ℝ) ≃ₗ[ℝ] (Fin n → ℂ) :=
+      LinearEquiv.ofBijective φl
+        ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj⟩
+    have hidx : ∀ (H' : Matrix (Fin n) (Fin n) ℂ) (G : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ),
+        H'.IsHermitian → (∀ x, (firstLinearPairing H' (φl x) (φl x)).re =
+          2 * dotProduct x (G.mulVec x)) → realPositiveIndex G = 2 * positiveIndex H' := by
+      intro H' G hH' hG
+      rw [← realDims_hermitian H' hH', realPositiveIndex,
+        show {d : ℕ | ∃ P : Submodule ℝ (Fin n ⊕ Fin n → ℝ), Module.finrank ℝ P = d ∧
+          ∀ v ∈ P, v ≠ 0 → 0 < dotProduct v (G.mulVec v)} =
+          realDims (fun x => dotProduct x (G.mulVec x)) from rfl,
+        ← realDims_scale _ (two_pos : (0 : ℝ) < 2)]
+      congr 1
+      exact realDims_congr φ _ _ fun x => (hG x).symm
+    refine Prod.ext (hidx H (K * J) hH hpair) (hidx (-H) (-(K * J)) hH.neg fun x => ?_)
+    rw [firstLinearPairing_neg, Complex.neg_re, hpair, Matrix.neg_mulVec, dotProduct_neg]
+    ring
+
+/-- The pairing identity `h(x + iJx, y + iJy) = 2 g(x, y) + 2i Q(x, y)` with `g(x, y) = Q(x, Jy)`. -/
+theorem graph_metric_pairing {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) (hKn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hZ : (Z.map Complex.im).det ≠ 0)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0)
+    (x y : Fin n ⊕ Fin n → ℝ) :
+    let J := graphComplexStructure Z
+    let xc : Fin n ⊕ Fin n → ℂ := fun j => x j
+    let yc : Fin n ⊕ Fin n → ℂ := fun j => y j
+    let jx : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec x j
+    let jy : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec y j
+    Complex.I * dotProduct (xc + Complex.I • jx)
+      ((K.map Complex.ofReal).mulVec (star (yc + Complex.I • jy))) =
+      2*((dotProduct x ((K*J).mulVec y) : ℝ) : ℂ) + 2*Complex.I*((dotProduct x (K.mulVec y) : ℝ) : ℂ) :=
+  graph_metric_pairing_aux K hK hKn Z hZ hiso x y
+
+end N24
 
 end HolomorphicGraph

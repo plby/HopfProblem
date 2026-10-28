@@ -30,7 +30,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B20 | 038edf36 | Lib.Geometry.Complex.GraphNormalization |
 | B21 | f6dd0130 | Lib.Geometry.Complex.GraphNormalization |
 | B22 | 6eec1952 | Lib.Geometry.Complex.GraphNormalization |
-| B23 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B23 | c2a9f877 | Lib.Geometry.Complex.GraphNormalization |
+| B24 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -38,7 +39,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B24 (N24: real symmetric metric and doubled signature).
+- B25 (N25: split symplectic graphs).
 
 ## Blocked / returns
 
