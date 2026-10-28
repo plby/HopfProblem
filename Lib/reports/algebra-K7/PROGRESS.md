@@ -47,7 +47,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B38 | 714097a8 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B39 | 64c2210a | `Center/Native/Algebra/PeriodConvention.lean` |
 | B40 | 8b5588bd | `Center/Native/Algebra/PeriodConvention.lean` |
-| B41 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B41 | b5268f07 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B42 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -55,7 +56,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B42 (admissible shifted period supplier, K6 N48), then B43 … B47.
+B43 (full native kernel covariance supplier), then B44 … B47.
 
 ## Blocked / waiting
 

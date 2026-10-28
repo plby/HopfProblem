@@ -4748,3 +4748,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.Dictionary.parameter_transport
 #check @Center.Native.PeriodConvention.Dictionary.cusp_limits
 #print axioms Center.Native.PeriodConvention.Dictionary.cusp_limits
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N42) -/
+#check @Center.Native.PeriodConvention.admissible_shifted_supplier
+#print axioms Center.Native.PeriodConvention.admissible_shifted_supplier

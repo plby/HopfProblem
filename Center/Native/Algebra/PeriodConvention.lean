@@ -2757,5 +2757,16 @@ theorem nativePeriodConventionDictionary (c : ℂ) (hc : AdmissibleConstant c) :
   upper_presentation_unique := upper_presentation_unique c hc
   parameter_transport := parameter_transport
   cusp_limits := cusp_limits c
+
+/-- The admissible shifted period datum supplied by the native construction. -/
+theorem admissible_shifted_supplier (c : ℂ) (hc : AdmissibleConstant c) :
+    (∀ z, nativeTriple c z = (scalarLift z,firstAffineFunction z,secondAffineFunction z+c)) ∧
+    Hol baseAtlas.charts complexCharts scalarLift ∧
+    Hol baseAtlas.charts complexCharts firstAffineFunction ∧
+    Hol baseAtlas.charts complexCharts secondAffineFunction ∧
+    (∀ z, (scalarLift z).im < 0 ∧ 0 < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)) ∧
+    (-nativeDiscriminantMinimum < c.im) :=
+  ⟨fun _ => rfl, scalarLift_spec.1, firstAffineFunction_spec.1, secondAffineFunction_spec.1.1,
+    (nativeTriple_spec c hc).2.2.2.1, hc⟩
 end Center.Native.PeriodConvention
 end
