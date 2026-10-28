@@ -164,21 +164,15 @@ private theorem torusLinear_hom (v : Center.Native.E 4) :
 private abbrev affineForm : Torus 4 ≃ₜ Torus 4 :=
   _root_.MappingTorus.covariantAffineHomeomorph torusHom torusLinear paperData.cuspShift
 
-private theorem affineForm_eq : affineForm = nativeAffineHomeomorph :=
-  Homeomorph.ext fun _ => rfl
-
-/-- The native mapping torus as the mapping torus of the inverse of the affine form. -/
-private def formBridge : Center.Native.MappingTorus ≃ₜ _root_.MappingTorus.Torus affineForm.symm :=
-  MappingTorus.homeomorphOfPositiveGenerator affineForm
+/-- The bridge on representatives, in both directions, for the affine form. -/
+private theorem bridge_spec :
+    (∀ x s, nativeConventionBridge (Quotient.mk'' (x,s)) =
+      _root_.MappingTorus.mk affineForm.symm (s,x)) ∧
+    (∀ x s, nativeConventionBridge.symm (_root_.MappingTorus.mk affineForm.symm (s,x)) =
+      Quotient.mk'' (x,s)) := by
+  obtain ⟨h1, h2, -⟩ := MappingTorus.homeomorphOfPositiveGenerator_spec nativeAffineHomeomorph
     (fun p : Torus 4 × ℝ => (Quotient.mk'' p : Center.Native.MappingTorus))
-    ToricCap.isOpenQuotientMap_mappingTorus_mk (affineForm_eq ▸ mappingTorus_mk_eq_iff)
-
-private theorem formBridge_spec :
-    (∀ x s, formBridge (Quotient.mk'' (x,s)) = _root_.MappingTorus.mk affineForm.symm (s,x)) ∧
-    (∀ x s, formBridge.symm (_root_.MappingTorus.mk affineForm.symm (s,x)) = Quotient.mk'' (x,s)) := by
-  obtain ⟨h1, h2, -⟩ := MappingTorus.homeomorphOfPositiveGenerator_spec affineForm
-    (fun p : Torus 4 × ℝ => (Quotient.mk'' p : Center.Native.MappingTorus))
-    ToricCap.isOpenQuotientMap_mappingTorus_mk (affineForm_eq ▸ mappingTorus_mk_eq_iff)
+    ToricCap.isOpenQuotientMap_mappingTorus_mk mappingTorus_mk_eq_iff
   exact ⟨h1, h2⟩
 
 /-- The covariant section `-E = δ` of the boundary defect. -/
@@ -228,7 +222,7 @@ private theorem formTranslation_spec :
 private def annulusBridge :
     Center.Native.Complex.NativeBoundaryAnnulus P ≃ₜ
       (_root_.MappingTorus.Torus affineForm.symm × Ioo P.inner P.outer) :=
-  formBridge.prodCongr (Homeomorph.refl _)
+  nativeConventionBridge.prodCongr (Homeomorph.refl _)
 
 end DirectIsotopy
 
@@ -256,15 +250,15 @@ theorem directAnnularIsotopy_spec {c : ℂ} (hc : Center.Native.Complex.Admissib
       (nativeConventionBridge (directAnnularIsotopy hc P u p).1) =
         _root_.MappingTorus.base nativeAffineHomeomorph.symm (nativeConventionBridge p.1) := by
   obtain ⟨hI, hsymm, h0, hjoint, hjoint', hZ⟩ := formTranslation_spec hc P
-  obtain ⟨hB, hB'⟩ := formBridge_spec
+  obtain ⟨hB, hB'⟩ := bridge_spec
   have hform : ∀ u s x (r : Ioo P.inner P.outer),
       directAnnularIsotopy hc P u (Center.Native.Complex.nativeBoundaryMk s x,r) =
         (Center.Native.Complex.nativeBoundaryMk s (x-u • signedResidual c P.R s r.val),r) := by
     intro u s x r
     change (annulusBridge P).symm (formTranslation hc P u
-      (formBridge (Quotient.mk'' (toTorus x, s)), r)) = _
+      (nativeConventionBridge (Quotient.mk'' (toTorus x, s)), r)) = _
     rw [hB, hI]
-    change (formBridge.symm (_root_.MappingTorus.mk affineForm.symm
+    change (nativeConventionBridge.symm (_root_.MappingTorus.mk affineForm.symm
       (s, toTorus x + toTorus (u • residualSection P (s, r)))), r) = _
     rw [hB', ← toTorus_add]
     refine Prod.ext ?_ rfl
