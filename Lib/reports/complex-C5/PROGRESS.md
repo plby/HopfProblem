@@ -246,9 +246,11 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 
 - C5-N32: commit "feat(Center): compactness and connectedness of the native completion".
 
+- C5-N33-application: commit "feat(Center): the algebraic dimension of the native completion".
+
 ### In progress
 
-- C5-N33-application, N39 (module files written and checked).
+- C5-N39 (module file written and checked), then the final gate.
 
 ### Next
 

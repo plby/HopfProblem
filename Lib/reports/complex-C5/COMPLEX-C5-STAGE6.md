@@ -3196,3 +3196,17 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CuspCompactness` — `Build completed
   successfully (9154 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9775 jobs. No warning
   in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N33-application — Native application after N32 and N33
+
+- Destination: new `Center/Native/Complex/CuspAlgebraicDimension.lean` (legacy; recorded imports
+  `CuspCompactness`, `Lib.Geometry.Complex.Meromorphic.AlgebraicDimension`).
+- Outputs (verbatim): `nativeSphereMap`, `nativeSphereMap_holomorphic_nonconstant`,
+  `native_meromorphic_algebraic_dimension`.
+- Proof: `compactBaseSphere` is biholomorphic (`compactBase_compatibility`) and the projection is
+  holomorphic (`completionAtlas_spec`); nonconstancy from N32 and injectivity of the sphere
+  coordinate; the conclusion is the FREE N33 `sphere_map_meromorphic_consequence` with separation and
+  countability (`completionAtlas_spec`) and compactness (N32).
+- Focused check: `lake.sh build Center.Native.Complex.CuspAlgebraicDimension` — `Build completed
+  successfully (9156 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9777 jobs. No warning
+  in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.
