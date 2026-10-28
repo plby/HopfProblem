@@ -41,7 +41,8 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B24 | ec0b84a8 | `HolomorphicGraph.realPositiveIndex`, `HolomorphicGraph.realInertia`, `HolomorphicGraph.graph_metric`, `HolomorphicGraph.graph_metric_pairing` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B25 | 20c42187 | `HolomorphicGraph.split_symplectic_graph` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B26 | adb7faa7 | `HolomorphicGraph.weightedCross`, `HolomorphicGraph.weightedForm`, `HolomorphicGraph.weightedGraph`, `HolomorphicGraph.weighted_locus` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B27 | (the commit adding this line) | `HolomorphicGraph.weightedSymplecticGraph`, `HolomorphicGraph.weighted_coordinates` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B27 | a59cb8fa | `HolomorphicGraph.weightedSymplecticGraph`, `HolomorphicGraph.weighted_coordinates` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B28 | (the commit adding this line) | `HolomorphicGraph.weighted_determinants`, `HolomorphicGraph.weighted_complete_square`, `HolomorphicGraph.weighted_sign_dictionary`, `HolomorphicGraph.weighted_zero_t` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

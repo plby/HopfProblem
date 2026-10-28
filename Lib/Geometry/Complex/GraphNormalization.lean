@@ -3776,4 +3776,201 @@ theorem weighted_coordinates (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) :
 
 end N27
 
+section N28
+
+/-- The determinants `det Im Z = -tD` and `det Im Ω = tD/k`. -/
+theorem weighted_determinants (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) (ht : tau.im ≠ 0) :
+    ((weightedGraph k tau mu beta).map Complex.im).det =
+      -tau.im*(beta.im-k*mu.im^2/tau.im) ∧
+    ((weightedSymplecticGraph k tau mu beta).map Complex.im).det =
+      tau.im*(beta.im-k*mu.im^2/tau.im)/k := by
+  have hk0 : k ≠ 0 := hk.ne'
+  refine ⟨?_, ?_⟩
+  · rw [Matrix.det_fin_two]
+    simp [weightedGraph]
+    field_simp
+    ring
+  · rw [Matrix.det_fin_two]
+    simp [weightedSymplecticGraph, Complex.div_ofReal_im]
+    field_simp
+
+/-- Completing the square `t x² + 2mxy + (b/k) y² = t (x + (m/t) y)² + (D/k) y²`. -/
+theorem weighted_complete_square (k t m b x y : ℝ) (hk : k ≠ 0) (ht : t ≠ 0) :
+    t*x^2+2*m*x*y+(b/k)*y^2 = t*(x+(m/t)*y)^2+((b-k*m^2/t)/k)*y^2 := by
+  field_simp
+  ring
+
+/-- Real congruence of a real matrix preserves the inertia of its complexification. -/
+private theorem inertia_real_congr {n : ℕ} (S A : Matrix (Fin n) (Fin n) ℝ) (hA : A.det ≠ 0) :
+    inertia ((A.transpose * S * A).map Complex.ofReal) = inertia (S.map Complex.ofReal) := by
+  have hAs : (A.map Complex.ofReal).map star = A.map Complex.ofReal := by ext i j; simp
+  have := inertia_congr (S.map Complex.ofReal) (A.map Complex.ofReal) (ofReal_det_ne_zero hA)
+  rwa [hAs, ← Matrix.transpose_map, ← map_ofReal_mul, ← map_ofReal_mul] at this
+
+/-- The inertia of a nondegenerate real diagonal matrix counts its signs. -/
+private theorem inertia_real_diagonal {n : ℕ} (e : Fin n → ℝ) (he : ∀ j, e j ≠ 0) :
+    inertia ((Matrix.diagonal e).map Complex.ofReal) =
+      (Fintype.card {j // 0 < e j}, Fintype.card {j // e j < 0}) := by
+  let sc : Fin n → ℝ := fun j => (Real.sqrt |e j|)⁻¹
+  have hsc : ∀ j, sc j ≠ 0 := fun j => inv_ne_zero (Real.sqrt_pos.2 (abs_pos.2 (he j))).ne'
+  let d : Fin n → ℝ := fun j => if 0 < e j then 1 else -1
+  have hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0 := by
+    intro j; simp only [d]; split_ifs <;> simp
+  have hscd : ∀ j, sc j * e j * sc j = d j := by
+    intro j
+    simp only [sc, d]
+    rcases lt_or_gt_of_ne (he j) with h | h
+    · rw [if_neg (not_lt.2 h.le), abs_of_neg h]
+      have h1 : Real.sqrt (-e j) ^ 2 = -e j := Real.sq_sqrt (by linarith)
+      have h2 : Real.sqrt (-e j) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
+      field_simp
+      nlinarith
+    · rw [if_pos h, abs_of_pos h]
+      have h1 : Real.sqrt (e j) ^ 2 = e j := Real.sq_sqrt h.le
+      have h2 : Real.sqrt (e j) ≠ 0 := (Real.sqrt_pos.2 h).ne'
+      field_simp
+      nlinarith
+  have hA : (Matrix.diagonal sc).det ≠ 0 := by
+    rw [Matrix.det_diagonal]
+    exact Finset.prod_ne_zero_iff.2 fun j _ => hsc j
+  have hcong : (Matrix.diagonal sc).transpose * Matrix.diagonal e * Matrix.diagonal sc =
+      Matrix.diagonal d := by
+    rw [Matrix.diagonal_transpose, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
+    congr 1
+    ext j
+    exact hscd j
+  rw [← inertia_real_congr _ _ hA, hcong]
+  have hmap : (Matrix.diagonal d).map Complex.ofReal = Matrix.diagonal fun j => (d j : ℂ) := by
+    ext i j; by_cases h : i = j <;> simp [h]
+  rw [hmap, inertia_diagonal d hd, Prod.mk.injEq]
+  constructor
+  · refine Fintype.card_congr (Equiv.subtypeEquivRight (p := fun j => d j = 1)
+      (q := fun j => 0 < e j) fun j => ?_)
+    simp only [d]
+    split_ifs with h <;> norm_num [h]
+  · refine Fintype.card_congr (Equiv.subtypeEquivRight (p := fun j => d j = -1)
+      (q := fun j => e j < 0) fun j => ?_)
+    simp only [d]
+    split_ifs with h
+    · norm_num; linarith
+    · simp only [true_iff]
+      exact lt_of_le_of_ne (not_lt.1 h) (he j)
+
+private theorem card_fin_two_pos (e : Fin 2 → ℝ) :
+    Fintype.card {j // 0 < e j} = (if 0 < e 0 then 1 else 0) + (if 0 < e 1 then 1 else 0) := by
+  rw [Fintype.card_subtype, Finset.card_filter, Fin.sum_univ_two]
+
+private theorem card_fin_two_neg (e : Fin 2 → ℝ) :
+    Fintype.card {j // e j < 0} = (if e 0 < 0 then 1 else 0) + (if e 1 < 0 then 1 else 0) := by
+  rw [Fintype.card_subtype, Finset.card_filter, Fin.sum_univ_two]
+
+/-- The complete sign dictionary of the weighted rank-two chart for `Im τ ≠ 0`. -/
+theorem weighted_sign_dictionary (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) (ht : tau.im ≠ 0) :
+    let D := beta.im-k*mu.im^2/tau.im
+    let H := rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta)
+    (Function.Bijective (realQuotient (weightedGraph k tau mu beta)) ↔ D ≠ 0) ∧
+    (tau.im < 0 → 0 < D → inertia H = (1,1)) ∧
+    (0 < tau.im → D < 0 → inertia H = (1,1)) ∧
+    (tau.im < 0 → D < 0 → inertia H = (2,0)) ∧
+    (0 < tau.im → 0 < D → inertia H = (0,2)) := by
+  intro D H
+  have hk0 : k ≠ 0 := hk.ne'
+  obtain ⟨hdet, -⟩ := weighted_determinants k hk tau mu beta ht
+  -- `Im Ω` is congruent to `diag(t, D/k)`
+  set S : Matrix (Fin 2) (Fin 2) ℝ := (weightedSymplecticGraph k tau mu beta).map Complex.im
+  have hS : S = !![tau.im, mu.im; mu.im, beta.im/k] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [S, weightedSymplecticGraph, Complex.div_ofReal_im]
+  set P : Matrix (Fin 2) (Fin 2) ℝ := !![1, -(mu.im/tau.im); 0, 1]
+  have hP : P.det ≠ 0 := by simp [P, Matrix.det_fin_two_of]
+  have hPS : P.transpose * S * P = Matrix.diagonal ![tau.im, D/k] := by
+    rw [hS]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [P, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, D]
+    all_goals field_simp
+    all_goals ring
+  have hHeq : H = ((-2*k : ℝ) : ℂ) • S.map Complex.ofReal := by
+    rw [show H = rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta) from rfl,
+      (weighted_coordinates k hk tau mu beta).2.1]
+    push_cast
+    rfl
+  have hSherm : (S.map Complex.ofReal).IsHermitian := by
+    rw [hS]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose_apply]
+  have hinH : D ≠ 0 → inertia H =
+      ((if tau.im < 0 then 1 else 0) + (if D/k < 0 then 1 else 0),
+        (if 0 < tau.im then 1 else 0) + (if 0 < D/k then 1 else 0)) := by
+    intro hD
+    have he : ∀ j, ![tau.im, D/k] j ≠ 0 := by
+      intro j
+      fin_cases j
+      · exact ht
+      · exact div_ne_zero hD hk0
+    rw [hHeq, (inertia_scaling _ hSherm (-2*k)).2 (by linarith), ← inertia_real_congr S P hP, hPS,
+      inertia_real_diagonal _ he, card_fin_two_pos, card_fin_two_neg]
+    rfl
+  have hDk : ∀ {D' : ℝ}, (0 < D'/k ↔ 0 < D') ∧ (D'/k < 0 ↔ D' < 0) := fun {D'} =>
+    ⟨div_pos_iff_of_pos_right hk, by rw [div_lt_iff₀ hk, zero_mul]⟩
+  refine ⟨?_, fun h1 h2 => ?_, fun h1 h2 => ?_, fun h1 h2 => ?_, fun h1 h2 => ?_⟩
+  · rw [(real_transversality _).2.2, hdet]
+    simp only [neg_mul, ne_eq, neg_eq_zero, mul_eq_zero, ht, false_or]
+    rfl
+  · rw [hinH h2.ne']
+    simp [h1, hDk.1.2 h2, not_lt.2 h1.le, not_lt.2 (hDk.1.2 h2).le]
+  · rw [hinH h2.ne]
+    simp [h1, hDk.2.2 h2, not_lt.2 h1.le, not_lt.2 (hDk.2.2 h2).le]
+  · rw [hinH h2.ne]
+    simp [h1, hDk.2.2 h2, not_lt.2 h1.le, not_lt.2 (hDk.2.2 h2).le]
+  · rw [hinH h2.ne']
+    simp [h1, hDk.1.2 h2, not_lt.2 h1.le, not_lt.2 (hDk.1.2 h2).le]
+
+/-- On `Im τ = 0` real transversality is `Im μ ≠ 0`, and then both signatures are `(1, 1)`. -/
+theorem weighted_zero_t (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) (ht : tau.im = 0) :
+    (Function.Bijective (realQuotient (weightedGraph k tau mu beta)) ↔ mu.im ≠ 0) ∧
+    (mu.im ≠ 0 → inertia (rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta)) = (1,1)) := by
+  have hk0 : k ≠ 0 := hk.ne'
+  refine ⟨?_, fun hm => ?_⟩
+  · rw [(real_transversality _).2.2, Matrix.det_fin_two]
+    simp [weightedGraph, ht, hk0]
+  · set S : Matrix (Fin 2) (Fin 2) ℝ := (weightedSymplecticGraph k tau mu beta).map Complex.im
+    have hS : S = !![0, mu.im; mu.im, beta.im/k] := by
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [S, weightedSymplecticGraph, Complex.div_ofReal_im, ht]
+    set c := beta.im / k
+    set a := (1 - c) / (2 * mu.im)
+    set A : Matrix (Fin 2) (Fin 2) ℝ := !![a, -c/mu.im - a; 1, 1]
+    have hA : A.det ≠ 0 := by
+      have : A.det = 1 / mu.im := by
+        simp only [A, Matrix.det_fin_two_of, a]
+        field_simp
+        ring
+      rw [this]
+      exact one_div_ne_zero hm
+    have hcong : A.transpose * S * A = Matrix.diagonal ![1, -1] := by
+      rw [hS]
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [A, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, a]
+      all_goals field_simp
+      all_goals ring
+    have hSherm : (S.map Complex.ofReal).IsHermitian := by
+      rw [hS]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.conjTranspose_apply]
+    have hHeq : rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta) =
+        ((-2*k : ℝ) : ℂ) • S.map Complex.ofReal := by
+      rw [(weighted_coordinates k hk tau mu beta).2.1]
+      push_cast
+      rfl
+    have he : ∀ j, (![1, -1] : Fin 2 → ℝ) j ≠ 0 := by
+      intro j; fin_cases j <;> norm_num
+    rw [hHeq, (inertia_scaling _ hSherm (-2*k)).2 (by linarith), ← inertia_real_congr S A hA,
+      hcong, inertia_real_diagonal _ he, card_fin_two_pos, card_fin_two_neg]
+    norm_num
+
+end N28
+
 end HolomorphicGraph

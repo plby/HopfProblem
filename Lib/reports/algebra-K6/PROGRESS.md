@@ -34,7 +34,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B24 | ec0b84a8 | Lib.Geometry.Complex.GraphNormalization |
 | B25 | 20c42187 | Lib.Geometry.Complex.GraphNormalization |
 | B26 | adb7faa7 | Lib.Geometry.Complex.GraphNormalization |
-| B27 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B27 | a59cb8fa | Lib.Geometry.Complex.GraphNormalization |
+| B28 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -42,7 +43,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B28 (N28: complete rank-two determinant and sign dictionary).
+- B29 (N29: finite shrinking and stabilizer-invariant neighborhoods; new file Lib/Geometry/Complex/Surface/Covering.lean).
 
 ## Blocked / returns
 
