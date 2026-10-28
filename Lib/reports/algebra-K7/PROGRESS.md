@@ -34,7 +34,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B25 | 84b32141 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B26 | 0f86d568 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B27 | 3e1e86ac | `Center/Native/Algebra/PeriodConvention.lean` |
-| B28 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B28 | 232bc934 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B29 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -42,7 +43,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B29 (deck characters and signed p), then B30 … B47.
+B30 (coupled Noether splitting), then B31 … B47.
 
 ## Blocked / waiting
 

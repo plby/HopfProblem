@@ -1094,5 +1094,54 @@ theorem affine_cusp_transport : paperData.cuspShift = ![-1/12,1/12,-1/12,4/12] �
   · rw [hconv, hc0]
     ext i
     fin_cases i <;> norm_num [eδ, realVec]
+
+private theorem convertedShift_charges :
+    (12*convertedShiftOne 0,12*convertedShiftTwo 0,12*convertedCuspShift 0) = ((4:ℝ),(-3:ℝ),(-1:ℝ)) := by
+  rw [affine_cusp_transport.2.2.2]
+  norm_num [convertedShiftOne, convertedShiftTwo, realVec, v₁, v₂, ε, ε', eδ]
+
+private theorem markingReal_zero_coord (x : E 4) : (markingReal x) 0 = -x 0 := by
+  rw [(marking_coordinates x 0).1]
+  simp [realMat, markingInvolution, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+
+/-- The deck character on the native generators, the converted coordinate charges, the sign
+reversal of the coordinate charge under `J`, and the native `p(ℓ) = 12 ℓ - 1`. -/
+theorem signed_deck_receipt :
+    deckCharacter dLift₁ = Multiplicative.ofAdd 4 ∧ deckCharacter dLift₂ = Multiplicative.ofAdd (-3) ∧
+    deckCharacter dLift₀ = Multiplicative.ofAdd (-1) ∧
+    (12*convertedShiftOne 0,12*convertedShiftTwo 0,12*convertedCuspShift 0) = (4,-3,-1) ∧
+    (∀ x : E 4, 12*(markingReal x) 0 = -(12*x 0)) ∧
+    (∀ ℓ : ℤ, p ℓ = 12*ℓ-1) ∧ p 0 = -1 :=
+  ⟨deckCharacter_dLift₁, deckCharacter_dLift₂, deckCharacter_dLift₀, convertedShift_charges,
+    fun x => by rw [markingReal_zero_coord]; ring, p_eq, p_zero⟩
+
+/-- Conjugation by the total marking negates the coordinate deck charge, which stays integral. -/
+theorem deck_character_transport (g : DeckGroup) :
+    deckChargeReal (totalMarking*g.val*totalMarking) = -deckChargeReal g.val ∧
+    ∃ n : ℤ, deckChargeReal (totalMarking*g.val*totalMarking) = n := by
+  obtain ⟨b, c, hg⟩ := paperData.deckGroup_le_affineLift g.2
+  have h : deckChargeReal (totalMarking*g.val*totalMarking) = -deckChargeReal g.val := by
+    simp only [deckChargeReal, affinePart, Homeomorph.mul_apply]
+    rw [show totalMarking (UpperHalfPlane.I, 0) = (UpperHalfPlane.I, 0) by
+      rw [totalMarking_apply, map_zero]]
+    rw [hg.1, totalMarking_apply, Matrix.mulVec_zero, zero_add]
+    change 12 * (markingReal c) 0 = -(12 * c 0)
+    rw [markingReal_zero_coord]; ring
+  refine ⟨h, ?_⟩
+  obtain ⟨n, hn⟩ := deckChargeReal_int g.2
+  exact ⟨-n, by rw [h, hn]; push_cast; ring⟩
+
+/-- The coordinate charges of the converted lifts are `4`, `-3`, `-1`. -/
+theorem converted_deck_values : deckChargeReal convertedLiftOne = 4 ∧
+    deckChargeReal convertedLiftTwo = -3 ∧ deckChargeReal convertedCuspLift = -1 := by
+  have hc := convertedShift_charges
+  simp only [Prod.mk.injEq] at hc
+  refine ⟨?_, ?_, ?_⟩
+  · rw [deckChargeReal, affinePart, (converted_lift_coordinates _ _).1, Matrix.mulVec_zero, zero_add]
+    exact hc.1
+  · rw [deckChargeReal, affinePart, (converted_lift_coordinates _ _).2, Matrix.mulVec_zero, zero_add]
+    exact hc.2.1
+  · rw [deckChargeReal, affinePart, converted_cusp_lift.2, Matrix.mulVec_zero, zero_add]
+    exact hc.2.2
 end Center.Native.PeriodConvention
 end
