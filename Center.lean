@@ -192,6 +192,7 @@ import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
+import Center.Native.Complex.FinitePeriods
 
 /-!
 # `Center`: material specific to the center construction

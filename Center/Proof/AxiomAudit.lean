@@ -190,6 +190,7 @@ import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
+import Center.Native.Complex.FinitePeriods
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4349,3 +4350,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_formula
 #check @Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic
 #print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic
+#check @Center.Native.Complex.Finite.finitePeriods
+#print axioms Center.Native.Complex.Finite.finitePeriods
+#check @Center.Native.Complex.Finite.finitePeriods_plane
+#print axioms Center.Native.Complex.Finite.finitePeriods_plane
+#check @Center.Native.Complex.Finite.finitePeriods_covariance
+#print axioms Center.Native.Complex.Finite.finitePeriods_covariance
+#check @Center.Native.Complex.Finite.supplied_periods
+#print axioms Center.Native.Complex.Finite.supplied_periods

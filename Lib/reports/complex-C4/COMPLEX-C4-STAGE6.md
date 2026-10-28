@@ -129,3 +129,9 @@ Outputs: cayleyHomeomorph, cayleyHomeomorph_formula, cayleyHomeomorph_inverse, c
 Outputs: nativeMultiplier, native_positive_rotation, native_multiplier_primitive, cayleyRadius, nativeDiscCoordinate, nativeDiscCoordinate_formula, nativeDiscCoordinate_biholomorphic (7). Extra FREE imports: Lib.Geometry.Manifold.Morse.Cubic.Tanh (Real.strictMono_tanh) and Lib.Geometry.Complex.Examples.Shear (ComplexGeometry.hol_comp_explicit). Rotation factors computed from the literal matrices ell₁, ell₂: e^{2πi/3} at t₁i and i at i (the positive multipliers). Private helpers: rotationFactor_ell_zero, rotationFactor_ell_one, rotationFactor_ell, gen_smul_eq_ell, ell_fixes, norm_cayley, mem_disc_iff_cayley, cayleyRadius_lt_one, mem_discOpen_iff. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=7 mismatch=0`; 7 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N14 — `Center/Native/Complex/FinitePeriods.lean`
+
+Outputs: finitePeriods, finitePeriods_plane, finitePeriods_covariance, supplied_periods (4). Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=4 mismatch=0`; 4 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
