@@ -16028,3 +16028,24 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Meromorphic.rationalPullback_fraction
 #check @ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence
 #print axioms ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence
+
+/-! ## `Lib.Geometry.Complex.Cusp.MarkedRigidity` (C5-N17) -/
+
+#check @ComplexGeometry.CuspFilling.latticeAtlas
+#print axioms ComplexGeometry.CuspFilling.latticeAtlas
+#check @ComplexGeometry.CuspFilling.torus_affine_lift
+#print axioms ComplexGeometry.CuspFilling.torus_affine_lift
+#check @ComplexGeometry.CuspFilling.torus_affine_descend
+#print axioms ComplexGeometry.CuspFilling.torus_affine_descend
+#check @ComplexGeometry.CuspFilling.pure_period_lattice
+#print axioms ComplexGeometry.CuspFilling.pure_period_lattice
+#check @ComplexGeometry.CuspFilling.logQuotientHeight
+#print axioms ComplexGeometry.CuspFilling.logQuotientHeight
+#check @ComplexGeometry.CuspFilling.logQuotientHeight_mk
+#print axioms ComplexGeometry.CuspFilling.logQuotientHeight_mk
+#check @ComplexGeometry.CuspFilling.family_integral_period_equation
+#print axioms ComplexGeometry.CuspFilling.family_integral_period_equation
+#check @ComplexGeometry.CuspFilling.marked_period_rigidity
+#print axioms ComplexGeometry.CuspFilling.marked_period_rigidity
+#check @ComplexGeometry.CuspFilling.same_limit_counterexample
+#print axioms ComplexGeometry.CuspFilling.same_limit_counterexample

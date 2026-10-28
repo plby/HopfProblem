@@ -365,6 +365,30 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Geometry.Complex.Meromorphic.AlgebraicDimension` — `Build completed successfully (8732 jobs).`
 - Axioms: all 33 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N17 — Pure periods and the obstruction to discarding C
+
+- Destination: new `Lib/Geometry/Complex/Cusp/MarkedRigidity.lean`; namespace `ComplexGeometry.CuspFilling`;
+  recorded imports plus Mathlib `Topology.Homotopy.Lifting`, `Analysis.Complex.Liouville`,
+  `Analysis.Complex.CoveringMap`, `Analysis.Convex.Contractible` (covering lifts, Liouville, contractibility).
+- Outputs: `latticeAtlas`, `torus_affine_lift`, `torus_affine_descend`, `pure_period_lattice`,
+  `logQuotientHeight`, `logQuotientHeight_mk`, `family_integral_period_equation`,
+  `marked_period_rigidity`, `same_limit_counterexample`, verbatim.
+- Proof: tori carry the covering-quotient structure of the translation action
+  (`AddSubgroup.isAddQuotientCoveringMap_of_comm`). A holomorphic map of tori lifts through the covering
+  (`IsCoveringMap.existsUnique_continuousMap_lifts`; holomorphic as a continuous lift through a local
+  biholomorphism); its lattice differences are constant lattice vectors, so it is a real-linear map
+  plus a bounded periodic map (`ZSpan` fundamental domain), hence of linear growth on every complex
+  line, hence complex-affine on lines (Cauchy estimate and Liouville), hence affine. For a biholomorphism
+  of logarithmic quotients over the disc the lift to the strips is built in two covering stages
+  (`cuspToricMk`, then `exp (2πi·)` coordinatewise); its fibre maps are the affine maps above, their
+  linear parts `L(ζ)` are holomorphic in `ζ`, and the integral coordinates `S(ζ)` of `L(ζ) [1, Q(ζ)]` in
+  `[1, Q'(ζ)]` are continuous (`realPeriodEquiv` formula, `continuousAt_matrix_inv`) and integral, hence
+  constant; the inverse family gives `L'L = 1` and `S'S = 1`. For `[1, ζ]` and `[1, ζ + diag(q, 0)]`
+  (radius `1/100`) the block equation at `ζ, ζ+1, ζ+2` forces `S₂₁ = 0`, `S₁₁ = S₂₂` and a zero row
+  of `S₂₂`, so `det S = 0`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.MarkedRigidity` — `Build completed successfully (8748 jobs).`
+- Axioms: all 9 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

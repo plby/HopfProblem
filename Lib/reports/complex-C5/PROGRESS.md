@@ -29,11 +29,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N25: `b18ff0e7`, 3 outputs.
 - C5-N26: `776ba0df`, 1 output.
 - C5-N29: `2321ccdf`, 5 outputs.
-- C5-N33: this commit ("Meromorphic functions and algebraic dimension"), 33 outputs.
+- C5-N33: `9134a9d3`, 33 outputs.
+- C5-N17: this commit ("Pure periods and the obstruction to discarding C"), 9 outputs.
 
 ## Next
 
-Independent boundaries: N17, N18, N20, N21 (N16 returned).
+Independent boundaries: N18, N20, N21 (N16 returned).
 
 ## Blocked / waiting
 

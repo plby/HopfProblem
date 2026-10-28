@@ -952,6 +952,7 @@ import Lib.Topology.Gluing.EndIsotopy
 import Lib.Topology.Gluing.EndComparison
 import Lib.CategoryTheory.Sites.Leray.Homeomorph
 import Lib.Geometry.Complex.Meromorphic.AlgebraicDimension
+import Lib.Geometry.Complex.Cusp.MarkedRigidity
 
 /-!
 # Reusable V10 Section 6 library
