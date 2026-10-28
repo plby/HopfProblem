@@ -10,8 +10,9 @@ public import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 
 The normalized Jacobi product `A(x, Q) = ∏ (1 - Q^j)(1 - Q^j e^{2πix})(1 - Q^j e^{-2πix})` is
 jointly analytic for `|Q| < 1` with `A(x, 0) = 1`, and `odd x T = 2 e^{πiT/4} sin(πx) A(x, e^{2πiT})`
-(DLMF 20.5.1). Consequently the zeros of `odd · T` are exactly the simple zeros at `ℤ + Tℤ`, and
-the first derivative at the origin is `2π e^{πiT/4} ∏ (1 - Q^j)^3`.
+(DLMF 20.5.1). Consequently the zeros of `odd · T` are exactly the simple zeros at `ℤ + Tℤ`, the
+first derivative at the origin is `2π e^{πiT/4} ∏ (1 - Q^j)^3`, and the holomorphic quotient
+`odd^12 / odd'(0)^4` has the exact cusp factor `256 π^{-4} Q sin^12(πx) A^12 / B^4`.
 -/
 
 @[expose] public noncomputable section
@@ -550,6 +551,49 @@ theorem oddDerivative_ne_zero (T : ℂ) (hT : 0 < T.im) : oddDerivative T ≠ 0 
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero
     (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) (Complex.exp_ne_zero _))
     (derivativeProduct_ne_zero _ (norm_nome_lt_one T hT))
+
+end JacobiTheta
+namespace JacobiTheta
+
+/-- The holomorphic theta quotient `odd^12 / odd'(0)^4`. -/
+def quotient (x T : ℂ) : ℂ := odd x T^12 / oddDerivative T^4
+/-- The reciprocal theta quotient `odd'(0)^4 / odd^12`. -/
+def reciprocal (x T : ℂ) : ℂ := oddDerivative T^4 / odd x T^12
+
+private lemma oddDerivative_analyticAt (T : ℂ) (hT : 0 < T.im) : AnalyticAt ℂ oddDerivative T := by
+  have hU : IsOpen {S : ℂ | 0 < S.im} := isOpen_lt continuous_const Complex.continuous_im
+  have heq : oddDerivative =ᶠ[𝓝 T] fun S => 2*Real.pi*Complex.exp (Real.pi*Complex.I*S/4)*
+      derivativeProduct (nome S) :=
+    Filter.eventually_of_mem (hU.mem_nhds hT) fun S hS => oddDerivative_product S hS
+  refine AnalyticAt.congr ?_ heq.symm
+  have hnome : AnalyticAt ℂ nome T := by unfold nome; fun_prop
+  have hB : AnalyticAt ℂ derivativeProduct (nome T) :=
+    derivativeProduct_analytic _ (norm_nome_lt_one T hT)
+  exact (analyticAt_const.mul (by fun_prop)).mul (hB.comp hnome)
+
+/-- The theta quotient is jointly analytic on `ℂ × {Im T > 0}`. -/
+theorem quotient_analytic : AnalyticOnNhd ℂ (fun p : ℂ × ℂ => quotient p.1 p.2)
+    {p | 0 < p.2.im} := by
+  intro p hp
+  have hodd : AnalyticAt ℂ (fun p : ℂ × ℂ => odd p.1 p.2) p := odd_analytic p hp
+  have hder : AnalyticAt ℂ (fun p : ℂ × ℂ => oddDerivative p.2) p :=
+    (oddDerivative_analyticAt p.2 hp).comp (f := fun p : ℂ × ℂ => p.2) analyticAt_snd
+  exact (hodd.pow 12).div (hder.pow 4) (pow_ne_zero _ (oddDerivative_ne_zero p.2 hp))
+
+/-- The exact cusp factor of the theta quotient:
+`quotient x T = 256 π^{-4} Q sin^12(πx) A(x, Q)^12 / B(Q)^4` with `Q = e^{2πiT}`. -/
+theorem quotient_product (x T : ℂ) (hT : 0 < T.im) :
+    quotient x T = 256/(Real.pi : ℂ)^4 * nome T * Complex.sin (Real.pi*x)^12 *
+      normalizedProduct x (nome T)^12 / derivativeProduct (nome T)^4 := by
+  rw [quotient, odd_product x T hT, oddDerivative_product T hT]
+  have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  have hB := derivativeProduct_ne_zero _ (norm_nome_lt_one T hT)
+  have he : Complex.exp (Real.pi*Complex.I*T/4) ≠ 0 := Complex.exp_ne_zero _
+  have hpow : Complex.exp (Real.pi*Complex.I*T/4)^8 = nome T := by
+    rw [nome, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  field_simp
+  rw [hpow]
+  ring
 
 end JacobiTheta
 end

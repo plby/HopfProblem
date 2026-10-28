@@ -16412,3 +16412,12 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.derivativeProduct_zero
 #check @JacobiTheta.oddDerivative_ne_zero
 #print axioms JacobiTheta.oddDerivative_ne_zero
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N07) -/
+#check @JacobiTheta.quotient
+#print axioms JacobiTheta.quotient
+#check @JacobiTheta.reciprocal
+#print axioms JacobiTheta.reciprocal
+#check @JacobiTheta.quotient_analytic
+#print axioms JacobiTheta.quotient_analytic
+#check @JacobiTheta.quotient_product
+#print axioms JacobiTheta.quotient_product
