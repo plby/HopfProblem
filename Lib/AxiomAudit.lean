@@ -16345,3 +16345,12 @@ is an evidence command rather than library content.
 #print axioms Elliptic.weierstrass_poles
 #check @Elliptic.weierstrass_derivative_summable
 #print axioms Elliptic.weierstrass_derivative_summable
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation` (K8 N12) -/
+#check @Elliptic.weierstrass_even
+#print axioms Elliptic.weierstrass_even
+#check @Elliptic.weierstrass_periodic
+#print axioms Elliptic.weierstrass_periodic
+#check @Elliptic.weierstrass_scale
+#print axioms Elliptic.weierstrass_scale
+#check @Elliptic.weierstrass_lattice_congr
+#print axioms Elliptic.weierstrass_lattice_congr

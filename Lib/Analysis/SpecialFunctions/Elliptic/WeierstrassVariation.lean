@@ -503,6 +503,37 @@ theorem weierstrass_derivative_summable (ω : ℂ × ℂ) (hω : independentPeri
   simp only [Function.comp_apply, pair_equiv_apply, zpow_neg, zpow_ofNat]
   ring
 
+/-- The Weierstrass function is even. -/
+theorem weierstrass_even (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) :
+    L.weierstrassP (-x) = L.weierstrassP x := L.weierstrassP_neg x
+/-- The Weierstrass function is periodic for its lattice. -/
+theorem weierstrass_periodic (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) (l : L.lattice) :
+    L.weierstrassP (x+l) = L.weierstrassP x := L.weierstrassP_add_coe x l
+/-- Homogeneity of degree `-2` under scaling of the lattice. -/
+theorem weierstrass_scale (L M : PeriodPair) (a x : ℂ) (ha : a ≠ 0)
+    (hLM : ∀ z : ℂ, z ∈ M.lattice ↔ ∃ l : L.lattice, z = a*l)
+    (hx : x ∉ L.lattice) : M.weierstrassP (a*x) = a^(-2 : ℤ)*L.weierstrassP x := by
+  let e : L.lattice ≃ M.lattice := Equiv.ofBijective
+    (fun l => ⟨a * l, (hLM _).2 ⟨l, rfl⟩⟩)
+    ⟨fun l₁ l₂ h => Subtype.ext (mul_left_cancel₀ ha (congrArg Subtype.val h)),
+      fun m => by
+        obtain ⟨l, hl⟩ := (hLM m).1 m.2
+        exact ⟨l, Subtype.ext hl.symm⟩⟩
+  have he : ∀ l, ((e l : M.lattice) : ℂ) = a * l := fun l => rfl
+  unfold PeriodPair.weierstrassP
+  rw [← e.tsum_eq, ← tsum_mul_left]
+  refine tsum_congr fun l => ?_
+  rw [he, zpow_neg, zpow_ofNat, ← mul_sub, mul_pow, mul_pow]
+  simp only [one_div, mul_inv]
+  ring
+/-- The Weierstrass function depends only on the lattice. -/
+theorem weierstrass_lattice_congr (L M : PeriodPair) (h : L.lattice = M.lattice)
+    (x : ℂ) (hx : x ∉ L.lattice) : L.weierstrassP x = M.weierstrassP x := by
+  have := weierstrass_scale L M 1 x one_ne_zero (fun z => by
+    rw [← h]
+    exact ⟨fun hz => ⟨⟨z, hz⟩, by simp⟩, fun ⟨l, hl⟩ => hl ▸ by simp⟩) hx
+  simpa using this.symm
+
 end Elliptic
 
 end
