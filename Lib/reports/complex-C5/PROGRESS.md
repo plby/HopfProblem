@@ -93,3 +93,71 @@ there are no N21 or N20 implementation commits.
 
 - No new return or supplier wait. Incompleteness is not a claim of mathematical unprovability.
 - The inherited N16 return and its dependents remain outside this seat's scope.
+
+## Resumed 2026-10-29 (third seat: N20; N21 retired by C08)
+
+Model: codex (xhigh). Branch `seat/stage6-complex-C5-3`, starting HEAD
+`08ebbd57c28d2b066133972572b6c00aaa2ee8b3` (parent `47912cd6`). This section
+supersedes the earlier continuation instructions for N21. N21 remains retired;
+none of its scratch was copied or changed.
+
+This is a receipt checkpoint only. **N20 remains incomplete.** The mathematical
+sources equal `08ebbd57`; no N20 boundary commit or closure is claimed.
+
+### Done
+
+- Verified the starting head is a receipt/progress-only child of `47912cd6`.
+- Read the binding briefs, protocol, C08 decision, first-seat plan and second-seat
+  handoff. Verified that the N20 signatures/dependencies are unchanged. Whole
+  record byte identity fails only because two textbook source-line references
+  changed; the receipt records both ledger hashes and both N20 record hashes.
+- Completed 161 supplier checks before proof writing; verbatim types are in the
+  receipt. No supplier/API mismatch was found.
+- Checked the canonical joint quotient from an arbitrary `FillingData`, smooth
+  fibre comparison with the exact `A.atlas a`, properness needed by K5, the exact
+  `CrossingAt` invariance, a conditional K5 endpoint adapter, and smooth invariant
+  field descent through a surjective local diffeomorphism.
+- Checked smoothness of the explicit logarithmic torus velocity, its real-period
+  coordinate identity and parameter derivative, and lattice covariance of the
+  finite torus transport.
+- Preserved the supplier patch and authoritative scratch modules in
+  `N20-PREFIX.md`, with their hashes and successful Lean output. The two scratch
+  checks have thirteen axiom lines, all within the allowed set. The frozen
+  `CrossingAt` and `realPeriodPoint` binders match textually. The archive round-trip
+  and patch applicability checks pass.
+- Restored all unfinished production changes. No partial new exports or dead
+  helpers remain in the library. Earlier focused builds passed: Filling 8768,
+  Uniformization 8769, earlier relative prefix 8792 jobs.
+- Baseline comprehensive gate passed (10135 jobs); the required chain passed
+  (9730 jobs). All 8934 emitted dependency-on-axioms lines use only the allowed
+  set. Census passes at 38; import-isolation violations are 0/0/0; no Hopf changes.
+- Native closure: `Center.Native.mathoverflow_1973_of_native` 103200 / 0 / 0,
+  both invocations exit 0. Whitespace and archive reproduction checks pass.
+- This receipt checkpoint preserves the checked material on the branch. There
+  is no completed N20 boundary commit; source baseline remains `08ebbd57`.
+
+### In progress
+
+- The application of the checked torus field/covariance to the punctured joint
+  quotient is absent. The prescribed annular endpoint equality is absent.
+
+### Next
+
+1. Extract and check the material in `N20-PREFIX.md` in the next seat's worktree;
+   its supplier patch applies to `08ebbd57` with `git apply --unidiff-zero`.
+2. Descend the prescribed torus velocity to the punctured canonical joint
+   manifold, prove its parameter and height derivatives, and apply K5
+   `relative_field`. Reuse `endpoint_comparison` for the filled equivalence.
+3. Prove exact real-period endpoint agreement. K5's returned curves are integral
+   on `Icc 0 1`; supply the needed closed-interval uniqueness argument explicitly.
+4. Finish the frozen theorem; compare binders, register module/audits, run focused
+   and comprehensive checks including N20 closure, and commit the complete N20
+   boundary. Proposed supplier exports are listed under “For the ledger”.
+
+### Blocked
+
+- No new mathematical return, supplier wait, or owning-stage decision has been
+  identified. Incompleteness is not a claim of unprovability.
+- `relative_filled_deformation` is absent; its requested closure line cannot be
+  produced. Earlier N16 returns and later amendments are outside this seat's
+  scope and are not adjudicated here.
