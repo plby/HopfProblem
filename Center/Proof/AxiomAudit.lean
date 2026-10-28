@@ -224,6 +224,7 @@ import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.SignedAnnulus
+import Center.Native.Complex.RestrictedComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5562,3 +5563,52 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
 #check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
 #print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+/-! ## `Center.Native.Complex.RestrictedComparison` (C6-N16) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.mk
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.mk
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.radius
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.radius
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.positive
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.positive
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.less_one
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.less_one
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.openAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.openAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.baseAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.baseAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.Cap
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.Cap
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.topology
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.topology
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.capAtlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.capAtlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.cap_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.cap_projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.open_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.open_projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.H
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.H
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.K
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.K
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.U
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.U
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.V
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.V
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.U_eq
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.U_eq
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.V_eq
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.V_eq
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.G
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.G
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.overlap_projection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.overlap_projection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.attachment
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.attachment
+#check @Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec
+#print axioms Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec
+#check @Center.Native.Complex.FixedCarrier.restrictedComparison_exists
+#print axioms Center.Native.Complex.FixedCarrier.restrictedComparison_exists

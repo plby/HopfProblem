@@ -17,10 +17,11 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
   unchanged, the 17 C5-tail names resolve (types in `SUPPLIER-SIGNATURES.md`).
 - C6-N11 (`Center/Native/Complex/MarkedAttachment.lean`): commit "feat(Center): the chosen common-height attachment".
 - C6-N15 (`Center/Native/Complex/SignedAnnulus.lean`): commit "feat(Center): the signed annular comparison at common height".
+- C6-N16 (`Center/Native/Complex/RestrictedComparison.lean`): commit "feat(Center): exterior correction and common-height restriction".
 
 ## Next
 
-In ledger order: N16 (`RestrictedComparison.lean`), N17
+In ledger order: N17
 (`AnalyticCenterData.lean`), N18 (`FixedCarrierAtlas.lean`), N19 (`NativeRealization.lean`), N21
 (`SmoothObstruction.lean` + FREE factors in `Lib/Geometry/Complex/{Real,Atlas}.lean`), N22
 (`SphereApplication.lean`). The C5 proof of `native_completed_comparison`

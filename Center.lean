@@ -226,6 +226,7 @@ import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.SignedAnnulus
+import Center.Native.Complex.RestrictedComparison
 
 /-!
 # `Center`: material specific to the center construction
