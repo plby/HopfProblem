@@ -28,7 +28,12 @@ family of charts with holomorphic transitions defines a complex manifold (`cover
 on open covers (`holomorphic_iff_on_openCover`, `glue_maps_openCover`); two manifolds presented
 by the same pieces and identifications are biholomorphic (`compare_presentations`); and a space
 covered by open embeddings of complex manifolds with holomorphic transitions is a complex manifold
-(`openEmbeddingCoverAtlas`, `openEmbeddingCover_isManifold`).
+(`openEmbeddingCoverAtlas`, `openEmbeddingCover_isManifold`). For two open embeddings identified
+along a biholomorphism of open subsets the transitions are explicit
+(`twoCover_mixed_transition`), the cover atlas is a complex manifold
+(`twoOpenEmbeddingCover_isManifold`), unique (`twoOpenEmbeddingCover_unique`), and holomorphic maps
+are checked and descended on the two parameterizations
+(`holomorphic_iff_two_parameterizations`, `holomorphic_descend_two_parameterizations`).
 -/
 
 open Set Function Filter Manifold Topology
@@ -911,6 +916,339 @@ theorem openEmbeddingCover_isManifold (e : ∀ i, P i → X)
             contMDiffOn_toFun := hsm.contMDiffOn
             contMDiffOn_invFun := hinv }, trivial, fun _ _ => rfl⟩
 end N05EmbeddingAtlas
+
+/-! ## Two-member open-embedding covers -/
+
+section TwoCover
+universe z
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {P : Type v} [TopologicalSpace P] [ChartedSpace E P]
+  {Q : Type w} [TopologicalSpace Q] [ChartedSpace E Q]
+  {X : Type z} [TopologicalSpace X]
+
+/-- The charts of `P` and of `Q`, lifted to `X` along the open embeddings `a` and `b`. -/
+def twoCoverCharts (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a)
+    (hb : IsOpenEmbedding b) : P ⊕ Q → OpenPartialHomeomorph X E :=
+  Sum.elim (fun p => (chartAt E p).lift_openEmbedding ha)
+    (fun q => (chartAt E q).lift_openEmbedding hb)
+
+omit [NormedSpace ℂ E] in
+private theorem twoCoverCharts_cover (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a)
+    (hb : IsOpenEmbedding b) (hc : range a ∪ range b = univ) (x : X) :
+    ∃ i, x ∈ (twoCoverCharts (E := E) a b ha hb i).source := by
+  rcases eq_univ_iff_forall.mp hc x with ⟨p, rfl⟩ | ⟨q, rfl⟩
+  · exact ⟨Sum.inl p, p, mem_chart_source E p, rfl⟩
+  · exact ⟨Sum.inr q, q, mem_chart_source E q, rfl⟩
+
+/-- The charted-space structure on a space covered by two open embeddings of charted spaces:
+its atlas consists of the lifted charts of both pieces. -/
+@[instance_reducible]
+def twoOpenEmbeddingCoverAtlas (a : P → X) (b : Q → X)
+    (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b) (hc : range a ∪ range b = univ) :
+    ChartedSpace E X := coverAtlas (twoCoverCharts (E := E) a b ha hb)
+  (twoCoverCharts_cover a b ha hb hc)
+
+theorem twoOpenEmbeddingCoverAtlas_atlas (a : P → X) (b : Q → X)
+    (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b) (hc : range a ∪ range b = univ) :
+    (twoOpenEmbeddingCoverAtlas (E := E) a b ha hb hc).atlas = range (twoCoverCharts (E := E) a b ha hb) := rfl
+
+/-- The transition from a lifted chart of `P` to a lifted chart of `Q`, when the two pieces are
+identified along a diffeomorphism `h : U ≃ V` of open subsets: its source and target are the
+chart images of the identified parts, and it is `ψ ∘ h ∘ φ⁻¹` and `φ ∘ h⁻¹ ∘ ψ⁻¹` there. -/
+theorem twoCover_mixed_transition (a : P → X) (b : Q → X)
+    (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (U : TopologicalSpace.Opens P) (V : TopologicalSpace.Opens Q)
+    (h : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) U V 1)
+    (hm : ∀ p q, a p = b q ↔ ∃ u : U, u.val = p ∧ (h u).val = q)
+    (φ : OpenPartialHomeomorph P E) (ψ : OpenPartialHomeomorph Q E) :
+    let t := (φ.lift_openEmbedding ha).symm.trans (ψ.lift_openEmbedding hb)
+    t.source = φ '' {p | p ∈ φ.source ∧ ∃ u : U, u.val=p ∧ (h u).val ∈ ψ.source} ∧
+    (∀ u : U, u.val ∈ φ.source → (h u).val ∈ ψ.source → t (φ u.val) = ψ (h u).val) ∧
+    t.target = ψ '' {q | q ∈ ψ.source ∧ ∃ v : V, v.val=q ∧ (h.symm v).val ∈ φ.source} ∧
+    ∀ v : V, v.val ∈ ψ.source → (h.symm v).val ∈ φ.source →
+      t.symm (ψ v.val) = φ (h.symm v).val := by
+  intro t
+  have hab : ∀ u : U, a u.val = b (h u).val := fun u => (hm _ _).2 ⟨u, rfl, rfl⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · ext y
+    simp only [t, OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source,
+      OpenPartialHomeomorph.lift_openEmbedding_target, OpenPartialHomeomorph.lift_openEmbedding_symm,
+      OpenPartialHomeomorph.lift_openEmbedding_source, mem_inter_iff, mem_preimage,
+      Function.comp_apply, mem_image, mem_ofPred_eq]
+    constructor
+    · rintro ⟨hy, q, hq, hbq⟩
+      obtain ⟨u, hu, hhu⟩ := (hm _ _).1 hbq.symm
+      exact ⟨φ.symm y, ⟨φ.map_target hy, u, hu, hhu ▸ hq⟩, φ.right_inv hy⟩
+    · rintro ⟨p, ⟨hp, u, rfl, hu⟩, rfl⟩
+      refine ⟨φ.map_source hp, (h u).val, hu, ?_⟩
+      rw [φ.left_inv hp, hab]
+  · intro u hu _
+    show (ψ.lift_openEmbedding hb) (a (φ.symm (φ u.val))) = ψ (h u).val
+    rw [φ.left_inv hu, hab, OpenPartialHomeomorph.lift_openEmbedding_apply]
+  · ext y
+    simp only [t, OpenPartialHomeomorph.trans_target, OpenPartialHomeomorph.symm_target,
+      OpenPartialHomeomorph.lift_openEmbedding_target, OpenPartialHomeomorph.lift_openEmbedding_symm,
+      OpenPartialHomeomorph.lift_openEmbedding_source, mem_inter_iff, mem_preimage,
+      Function.comp_apply, mem_image, mem_ofPred_eq]
+    constructor
+    · rintro ⟨hy, p, hp, hap⟩
+      obtain ⟨u, rfl, hhu⟩ := (hm _ _).1 hap
+      refine ⟨ψ.symm y, ⟨ψ.map_target hy, h u, hhu, ?_⟩, ψ.right_inv hy⟩
+      rw [Diffeomorph.symm_apply_apply]
+      exact hp
+    · rintro ⟨q, ⟨hq, v, rfl, hv⟩, rfl⟩
+      refine ⟨ψ.map_source hq, (h.symm v).val, hv, ?_⟩
+      rw [ψ.left_inv hq, hab, Diffeomorph.apply_symm_apply]
+  · intro v hv _
+    show (φ.lift_openEmbedding ha) (b (ψ.symm (ψ v.val))) = φ (h.symm v).val
+    rw [ψ.left_inv hv, ← OpenPartialHomeomorph.lift_openEmbedding_apply φ ha, hab,
+      Diffeomorph.apply_symm_apply]
+
+/-- The transition from a lifted chart of `P` to a lifted chart of `Q` is holomorphic. -/
+private theorem mixed_transition_contDiffOn [IsManifold 𝓘(ℂ,E) 1 P] [IsManifold 𝓘(ℂ,E) 1 Q]
+    (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (U : TopologicalSpace.Opens P) (V : TopologicalSpace.Opens Q)
+    (h : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) U V 1)
+    (hm : ∀ p q, a p = b q ↔ ∃ u : U, u.val = p ∧ (h u).val = q) (p₀ : P) (q₀ : Q) :
+    ContDiffOn ℂ 1 (((chartAt E p₀).lift_openEmbedding ha).symm.trans
+        ((chartAt E q₀).lift_openEmbedding hb))
+      (((chartAt E p₀).lift_openEmbedding ha).symm.trans
+        ((chartAt E q₀).lift_openEmbedding hb)).source := by
+  classical
+  set φ := chartAt E p₀
+  set ψ := chartAt E q₀
+  obtain ⟨hsrc, hval, -, -⟩ := twoCover_mixed_transition a b ha hb U V h hm φ ψ
+  set t := (φ.lift_openEmbedding ha).symm.trans (ψ.lift_openEmbedding hb)
+  let g : P → Q := fun x => if hx : x ∈ U then (h ⟨x, hx⟩).val else q₀
+  have hgU : ∀ u : U, g u.val = (h u).val := fun u => dif_pos u.2
+  have heq : EqOn t (ψ ∘ g ∘ φ.symm) t.source := by
+    intro y hy
+    rw [hsrc] at hy
+    obtain ⟨p, ⟨hp, u, rfl, hu⟩, rfl⟩ := hy
+    simp only [Function.comp_apply, φ.left_inv hp, hgU]
+    exact hval u hp hu
+  intro y hy
+  have hy' := hy
+  rw [hsrc] at hy'
+  obtain ⟨p, ⟨hp, u, rfl, hu⟩, rfl⟩ := hy'
+  have hg : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 g u.val := by
+    have : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 (fun x : U => g x) u := by
+      have hfun : (fun x : U => g x) = fun x : U => (h x).val := funext hgU
+      rw [hfun]
+      exact (contMDiff_subtype_val.comp h.contMDiff) u
+    exact contMDiffAt_subtype_iff.1 this
+  have hφ : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 φ.symm (φ u.val) :=
+    contMDiffOn_chart_symm.contMDiffAt (φ.open_target.mem_nhds (φ.map_source hp))
+  have hψ : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 ψ (g u.val) := by
+    rw [hgU]
+    exact contMDiffOn_chart.contMDiffAt (ψ.open_source.mem_nhds hu)
+  have hcomp : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 (ψ ∘ g ∘ φ.symm) (φ u.val) :=
+    hψ.comp_of_eq (hg.comp_of_eq hφ (φ.left_inv hp))
+      (by simp only [Function.comp_apply, φ.left_inv hp])
+  have ht : ContMDiffAt 𝓘(ℂ,E) 𝓘(ℂ,E) 1 t (φ u.val) :=
+    hcomp.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem (t.open_source.mem_nhds hy) heq)
+  exact (contMDiffAt_iff_contDiffAt.1 ht).contDiffWithinAt
+
+/-- An open embedding whose lifted charts belong to a covering family of charts with holomorphic
+transitions is a holomorphic local diffeomorphism into the structure they define. -/
+private theorem isLocalDiffeomorph_of_lift {ι : Type*} [IsManifold 𝓘(ℂ,E) 1 P]
+    (c : ι → OpenPartialHomeomorph X E) (hcov : ∀ x, ∃ i, x ∈ (c i).source)
+    (htrans : ∀ i j, ContDiffOn ℂ 1 ((c i).symm.trans (c j)) ((c i).symm.trans (c j)).source)
+    (e : P → X) (he : IsOpenEmbedding e) (k : P → ι)
+    (hk : ∀ p, c (k p) = (chartAt E p).lift_openEmbedding he) :
+    letI := coverAtlas c hcov
+    IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E) 1 e := by
+  let _i := coverAtlas c hcov
+  intro p
+  have : Nonempty P := ⟨p⟩
+  let ι₀ : OpenPartialHomeomorph P X := he.toOpenPartialHomeomorph e
+  have hchart : ∀ x : X, chartAt E x = c (hcov x).choose := fun x => rfl
+  have hsm : ContMDiff 𝓘(ℂ, E) 𝓘(ℂ, E) 1 e := by
+    intro q
+    refine contMDiffAt_of_chartRep he.continuous.continuousAt ?_
+    rw [hchart]
+    set r := (hcov (e q)).choose
+    have hrmem : e q ∈ (c r).source := (hcov (e q)).choose_spec
+    have hmem : chartAt E q q ∈ ((c (k q)).symm.trans (c r)).source := by
+      rw [hk]
+      refine ⟨mem_chart_target E q, ?_⟩
+      show e ((chartAt E q).symm (chartAt E q q)) ∈ (c r).source
+      rw [(chartAt E q).left_inv (mem_chart_source E q)]
+      exact hrmem
+    refine ((htrans (k q) r).contDiffAt
+      (((c (k q)).symm.trans (c r)).open_source.mem_nhds hmem)).congr_of_eventuallyEq ?_
+    refine Filter.Eventually.of_forall fun z => ?_
+    rw [hk]
+    rfl
+  have hinv : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, E) 1 ι₀.symm ι₀.target := by
+    intro y hy
+    have hy' : y ∈ range e := by
+      rwa [IsOpenEmbedding.toOpenPartialHomeomorph_target] at hy
+    obtain ⟨q, rfl⟩ := hy'
+    have hq : ι₀.symm (e q) = q := he.toOpenPartialHomeomorph_left_inv
+    refine ContMDiffAt.contMDiffWithinAt (contMDiffAt_of_chartRep (ι₀.continuousAt_symm hy) ?_)
+    rw [hq, hchart]
+    set r := (hcov (e q)).choose
+    have hrmem : e q ∈ (c r).source := (hcov (e q)).choose_spec
+    have hmem : c r (e q) ∈ ((c r).symm.trans (c (k q))).source := by
+      refine ⟨(c r).map_source hrmem, ?_⟩
+      show (c r).symm (c r (e q)) ∈ (c (k q)).source
+      rw [(c r).left_inv hrmem, hk]
+      exact ⟨q, mem_chart_source E q, rfl⟩
+    refine ((htrans r (k q)).contDiffAt
+      (((c r).symm.trans (c (k q))).open_source.mem_nhds hmem)).congr_of_eventuallyEq ?_
+    filter_upwards [((c r).symm.trans (c (k q))).open_source.mem_nhds hmem] with z hz
+    have hz2 : (c r).symm z ∈ (c (k q)).source := hz.2
+    rw [hk] at hz2
+    obtain ⟨w, hw, hwz⟩ : (c r).symm z ∈ e '' (chartAt E q).source := hz2
+    show chartAt E q (ι₀.symm ((c r).symm z)) = c (k q) ((c r).symm z)
+    rw [hk, ← hwz, he.toOpenPartialHomeomorph_left_inv,
+      OpenPartialHomeomorph.lift_openEmbedding_apply]
+  refine ⟨{ toPartialEquiv := ι₀.toPartialEquiv
+            open_source := ι₀.open_source
+            open_target := ι₀.open_target
+            contMDiffOn_toFun := hsm.contMDiffOn
+            contMDiffOn_invFun := hinv }, trivial, fun _ _ => rfl⟩
+
+private theorem twoCover_transitions [IsManifold 𝓘(ℂ,E) 1 P] [IsManifold 𝓘(ℂ,E) 1 Q]
+    (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (U : TopologicalSpace.Opens P) (V : TopologicalSpace.Opens Q)
+    (h : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) U V 1)
+    (hm : ∀ p q, a p = b q ↔ ∃ u : U, u.val=p ∧ (h u).val=q) (i j : P ⊕ Q) :
+    ContDiffOn ℂ 1 ((twoCoverCharts (E := E) a b ha hb i).symm.trans
+        (twoCoverCharts (E := E) a b ha hb j))
+      ((twoCoverCharts (E := E) a b ha hb i).symm.trans (twoCoverCharts (E := E) a b ha hb j)).source := by
+  have hm' : ∀ q p, b q = a p ↔ ∃ v : V, v.val = q ∧ (h.symm v).val = p := by
+    intro q p
+    rw [eq_comm, hm]
+    constructor
+    · rintro ⟨u, rfl, rfl⟩
+      exact ⟨h u, rfl, by rw [Diffeomorph.symm_apply_apply]⟩
+    · rintro ⟨v, rfl, rfl⟩
+      exact ⟨h.symm v, rfl, by rw [Diffeomorph.apply_symm_apply]⟩
+  rcases i with p | q <;> rcases j with p' | q'
+  · simp only [twoCoverCharts, Sum.elim_inl]
+    rw [OpenPartialHomeomorph.lift_openEmbedding_trans]
+    exact (mem_contDiffGroupoid_iff.1 (HasGroupoid.compatible (G := contDiffGroupoid 1 𝓘(ℂ, E))
+      (chart_mem_atlas E p) (chart_mem_atlas E p'))).1
+  · exact mixed_transition_contDiffOn a b ha hb U V h hm p q'
+  · exact mixed_transition_contDiffOn b a hb ha V U h.symm hm' q p'
+  · simp only [twoCoverCharts, Sum.elim_inr]
+    rw [OpenPartialHomeomorph.lift_openEmbedding_trans]
+    exact (mem_contDiffGroupoid_iff.1 (HasGroupoid.compatible (G := contDiffGroupoid 1 𝓘(ℂ, E))
+      (chart_mem_atlas E q) (chart_mem_atlas E q'))).1
+
+/-- Two complex manifolds covering `X` by open embeddings, identified on their overlap through a
+biholomorphism of open subsets, make `X` a complex manifold for which both embeddings are
+holomorphic local diffeomorphisms. -/
+theorem twoOpenEmbeddingCover_isManifold [IsManifold 𝓘(ℂ,E) 1 P]
+    [IsManifold 𝓘(ℂ,E) 1 Q] [T2Space X] [SecondCountableTopology X]
+    (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (hc : range a ∪ range b = univ)
+    (U : TopologicalSpace.Opens P) (V : TopologicalSpace.Opens Q)
+    (h : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) U V 1)
+    (hm : ∀ p q, a p = b q ↔ ∃ u : U, u.val=p ∧ (h u).val=q) :
+    letI := twoOpenEmbeddingCoverAtlas (E := E) a b ha hb hc
+    IsManifold 𝓘(ℂ,E) 1 X ∧ IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a ∧
+      IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b := by
+  have htrans := twoCover_transitions a b ha hb U V h hm
+  exact ⟨coverAtlas_isManifold _ _ htrans,
+    isLocalDiffeomorph_of_lift _ _ htrans a ha Sum.inl fun _ => rfl,
+    isLocalDiffeomorph_of_lift _ _ htrans b hb Sum.inr fun _ => rfl⟩
+
+/-- The identity of `X` is holomorphic between two complex structures for which the same two
+covering maps are holomorphic local diffeomorphisms. -/
+private theorem contMDiff_id_of_two_parameterizations (a : P → X) (b : Q → X)
+    (hc : range a ∪ range b = univ) (c₁ c₂ : ChartedSpace E X)
+    (ha₁ : letI := c₁; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a)
+    (hb₁ : letI := c₁; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b)
+    (ha₂ : letI := c₂; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a)
+    (hb₂ : letI := c₂; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b) :
+    @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) X _ c₁ E _ _ E _ 𝓘(ℂ, E) X _ c₂ 1 id := by
+  intro x
+  rcases eq_univ_iff_forall.mp hc x with ⟨p, rfl⟩ | ⟨q, rfl⟩
+  · exact @contMDiffAt_of_comp_isLocalDiffeomorphAt E _ _ E _ _ P _ _ X _ c₁ 1 E _ _ X _ c₂
+      a id p (ha₁ p) (by let _ := c₂; exact ha₂.contMDiff p)
+  · exact @contMDiffAt_of_comp_isLocalDiffeomorphAt E _ _ E _ _ Q _ _ X _ c₁ 1 E _ _ X _ c₂
+      b id q (hb₁ q) (by let _ := c₂; exact hb₂.contMDiff q)
+
+/-- The complex structure of a two-member open-embedding cover is the unique one for which both
+embeddings are holomorphic local diffeomorphisms. -/
+theorem twoOpenEmbeddingCover_unique [IsManifold 𝓘(ℂ,E) 1 P]
+    [IsManifold 𝓘(ℂ,E) 1 Q] [T2Space X] [SecondCountableTopology X]
+    (a : P → X) (b : Q → X) (ha : IsOpenEmbedding a) (hb : IsOpenEmbedding b)
+    (hc : range a ∪ range b = univ)
+    (U : TopologicalSpace.Opens P) (V : TopologicalSpace.Opens Q)
+    (h : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) U V 1)
+    (hm : ∀ p q, a p=b q ↔ ∃ u : U, u.val=p ∧ (h u).val=q)
+    (d : ChartedSpace E X) (hd : letI := d; IsManifold 𝓘(ℂ,E) 1 X)
+    (had : letI := d; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a)
+    (hbd : letI := d; IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b) :
+    maxAtlas (contDiffGroupoid 1 𝓘(ℂ,E)) (twoOpenEmbeddingCoverAtlas (E := E) a b ha hb hc) =
+      maxAtlas (contDiffGroupoid 1 𝓘(ℂ,E)) d := by
+  obtain ⟨hman, hla, hlb⟩ := twoOpenEmbeddingCover_isManifold a b ha hb hc U V h hm
+  exact maxAtlas_eq_of_contMDiff_id _ d hman hd
+    (contMDiff_id_of_two_parameterizations a b hc _ d hla hlb had hbd)
+    (contMDiff_id_of_two_parameterizations a b hc d _ had hbd hla hlb)
+
+end TwoCover
+
+section Locality
+universe z
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  {P : Type w} [TopologicalSpace P] [ChartedSpace E P]
+  {Q : Type z} [TopologicalSpace Q] [ChartedSpace E Q]
+  {X : Type*} [TopologicalSpace X] [ChartedSpace E X]
+  {S : Type*} [TopologicalSpace S] [ChartedSpace F S]
+
+/-- Holomorphy on a space covered by two holomorphic local diffeomorphisms is checked on the two
+parameterizations. -/
+theorem holomorphic_iff_two_parameterizations (a : P → X) (b : Q → X)
+    (ha : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a)
+    (hb : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b)
+    (hc : range a ∪ range b = univ) (p : X → S) :
+    ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 p ↔
+      ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 (p ∘ a) ∧ ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 (p ∘ b) := by
+  refine ⟨fun hp => ⟨hp.comp ha.contMDiff, hp.comp hb.contMDiff⟩, fun ⟨hpa, hpb⟩ x => ?_⟩
+  rcases eq_univ_iff_forall.mp hc x with ⟨y, rfl⟩ | ⟨y, rfl⟩
+  · exact contMDiffAt_of_comp_isLocalDiffeomorphAt (ha y) (hpa y)
+  · exact contMDiffAt_of_comp_isLocalDiffeomorphAt (hb y) (hpb y)
+
+/-- Holomorphic maps on two injective parameterizations covering `X` which agree on the
+identifications descend to a unique holomorphic map on `X`. -/
+theorem holomorphic_descend_two_parameterizations (a : P → X) (b : Q → X)
+    (hai : Injective a) (hbi : Injective b)
+    (ha : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 a)
+    (hb : IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 b)
+    (hc : range a ∪ range b = univ) (pP : P → S) (pQ : Q → S)
+    (hP : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 pP) (hQ : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 pQ)
+    (hag : ∀ p q, a p=b q → pP p=pQ q) :
+    ∃! p : X → S, ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,F) 1 p ∧ p ∘ a=pP ∧ p ∘ b=pQ := by
+  classical
+  have hmem : ∀ x, x ∉ range a → x ∈ range b := fun x hx =>
+    ((eq_univ_iff_forall.mp hc x).resolve_left hx)
+  let p : X → S := fun x => if hx : x ∈ range a then pP hx.choose else pQ (hmem x hx).choose
+  have hpa : p ∘ a = pP := by
+    funext y
+    have hy : a y ∈ range a := ⟨y, rfl⟩
+    simp only [Function.comp_apply, p, dif_pos hy]
+    exact congrArg pP (hai hy.choose_spec)
+  have hpb : p ∘ b = pQ := by
+    funext y
+    simp only [Function.comp_apply, p]
+    split_ifs with hy
+    · exact hag _ _ hy.choose_spec
+    · exact congrArg pQ (hbi (hmem (b y) hy).choose_spec)
+  refine ⟨p, ⟨(holomorphic_iff_two_parameterizations a b ha hb hc p).2
+    ⟨hpa ▸ hP, hpb ▸ hQ⟩, hpa, hpb⟩, ?_⟩
+  rintro p' ⟨-, hp'a, hp'b⟩
+  funext x
+  rcases eq_univ_iff_forall.mp hc x with ⟨y, rfl⟩ | ⟨y, rfl⟩
+  · exact (congrFun hp'a y).trans (congrFun hpa y).symm
+  · exact (congrFun hp'b y).trans (congrFun hpb y).symm
+
+end Locality
 
 
 

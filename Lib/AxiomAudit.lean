@@ -17055,3 +17055,20 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.glue_inl_eq_inr_iff
 #check @ComplexManifold.contMDiff_real_of_holomorphic
 #print axioms ComplexManifold.contMDiff_real_of_holomorphic
+/-! ## Two-member open-embedding covers (C6-N06) -/
+#check @ComplexManifold.twoCoverCharts
+#print axioms ComplexManifold.twoCoverCharts
+#check @ComplexManifold.twoOpenEmbeddingCoverAtlas
+#print axioms ComplexManifold.twoOpenEmbeddingCoverAtlas
+#check @ComplexManifold.twoOpenEmbeddingCoverAtlas_atlas
+#print axioms ComplexManifold.twoOpenEmbeddingCoverAtlas_atlas
+#check @ComplexManifold.twoCover_mixed_transition
+#print axioms ComplexManifold.twoCover_mixed_transition
+#check @ComplexManifold.twoOpenEmbeddingCover_isManifold
+#print axioms ComplexManifold.twoOpenEmbeddingCover_isManifold
+#check @ComplexManifold.twoOpenEmbeddingCover_unique
+#print axioms ComplexManifold.twoOpenEmbeddingCover_unique
+#check @ComplexManifold.holomorphic_iff_two_parameterizations
+#print axioms ComplexManifold.holomorphic_iff_two_parameterizations
+#check @ComplexManifold.holomorphic_descend_two_parameterizations
+#print axioms ComplexManifold.holomorphic_descend_two_parameterizations

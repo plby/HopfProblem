@@ -68,3 +68,21 @@ Output `Topology.restrict_openEmbedding_cover`, signature as recorded. Import ad
 recorded signature but not needed by the proof (`set_option linter.unusedVariables false in`, scoped
 to the declaration). Focused check `lake.sh build Lib.Topology.Gluing.OpenEmbedding`: exit 0;
 `#print axioms`: `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N06 — `Lib/Geometry/Complex/Atlas.lean` (append)
+
+Outputs `ComplexManifold.twoCoverCharts`, `twoOpenEmbeddingCoverAtlas`, `twoOpenEmbeddingCoverAtlas_atlas`,
+`twoCover_mixed_transition`, `twoOpenEmbeddingCover_isManifold`, `twoOpenEmbeddingCover_unique`,
+`holomorphic_iff_two_parameterizations`, `holomorphic_descend_two_parameterizations`; signatures and
+section contexts as recorded (sections `TwoCover`, `Locality`; the fourth universe `z` is declared in
+each section). The record names `Lib/Geometry/Complex/Gluing.lean` as a second destination for the
+optional presentation; no recorded output lives there (the presentation reuses `glueDiffeomorph`
+downstream), so that file is unchanged. Representation: `twoOpenEmbeddingCoverAtlas` is
+`coverAtlas (twoCoverCharts …)` with the covering proof the private `twoCoverCharts_cover`
+(`@[instance_reducible]`, as `openEmbeddingCoverAtlas`); the atlas equation is `rfl`. Private helpers:
+`mixed_transition_contDiffOn`, `isLocalDiffeomorph_of_lift` (the local-diffeomorphism argument of
+`openEmbeddingCover_isManifold` for one embedding of a cover atlas), `twoCover_transitions`,
+`contMDiff_id_of_two_parameterizations`. As in the elaborated record, the theorem
+`twoOpenEmbeddingCoverAtlas_atlas` carries the section instance `[NormedSpace ℂ E]` (unused-section-variable
+linter warning, kept to match the recorded binders). Focused check `lake.sh build Lib.Geometry.Complex.Atlas`:
+exit 0; `#print axioms` of all 8 outputs: `[propext, Classical.choice, Quot.sound]`.

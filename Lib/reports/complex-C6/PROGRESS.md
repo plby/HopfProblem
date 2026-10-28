@@ -8,13 +8,15 @@ Each boundary is one commit whose subject names it; `git log --oneline` gives th
 ## Done
 
 - C6-N01 (`Center/Native/Complex/FixedCarrierTopology.lean`): commit "feat(Center): topology and literal projection of the fixed carrier".
-
 - C6-N02, C6-N03: adopted (C1 outputs landed verbatim), receipt only.
 - C6-N04 (`Lib/Topology/Gluing/OpenEmbedding.lean`): commit "feat(Lib): restrict one member of an open-embedding cover".
+- C6-N06 (`Lib/Geometry/Complex/Atlas.lean`): commit "feat(Lib): complex structure of a two-member open-embedding cover".
 
 ## Next
 
-C6-N06, N12 (Lib appends, batched before one downstream rebuild), N13, N14, N20, N07 FREE factor; then N05, N06, N07, N08, N09, N10, N12, N13, N14, N20.
+Lib first (one downstream rebuild afterwards): C6-N12, N13, N14, N20, the N07 FREE factor
+`Lib/Geometry/Complex/LogarithmicBound.lean`; then rebuild and the Center boundaries N05, N07, N08,
+N09, N10.
 
 ## Blocked / waiting
 
