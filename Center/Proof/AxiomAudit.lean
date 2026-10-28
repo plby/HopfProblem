@@ -4478,3 +4478,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.finite_charge_table
 #check @Center.Native.PeriodConvention.converted_finite_powers
 #print axioms Center.Native.PeriodConvention.converted_finite_powers
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N28) -/
+#check @Center.Native.PeriodConvention.convertedCuspShift
+#print axioms Center.Native.PeriodConvention.convertedCuspShift
+#check @Center.Native.PeriodConvention.convertedCuspLift
+#print axioms Center.Native.PeriodConvention.convertedCuspLift
+#check @Center.Native.PeriodConvention.converted_cusp_lift
+#print axioms Center.Native.PeriodConvention.converted_cusp_lift
+#check @Center.Native.PeriodConvention.affine_cusp_transport
+#print axioms Center.Native.PeriodConvention.affine_cusp_transport

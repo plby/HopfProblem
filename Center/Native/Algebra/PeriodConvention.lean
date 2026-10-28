@@ -1041,5 +1041,58 @@ theorem finite_charge_table :
   have hγ := markingInvolution_identities.2.2.2.2.2.2.1
   simp only [map_neg, hγ, γ_v₁, γ_v₂, neg_neg]
   norm_num
+
+/-- The shift of the converted cusp lift. -/
+def convertedCuspShift : E 4 := -(realMat M₀).mulVec ((realMat A₁).mulVec convertedShiftTwo+convertedShiftOne)
+/-- The converted cusp lift `(J ã₁⁻¹ J · J ã₂⁻¹ J)⁻¹`. -/
+def convertedCuspLift : Total 4 ≃ₜ Total 4 := (convertedLiftOne*convertedLiftTwo)⁻¹
+
+private theorem totalMarking_sq : totalMarking*totalMarking = 1 :=
+  Homeomorph.ext fun ⟨z, x⟩ => by
+    rw [Homeomorph.mul_apply, totalMarking_apply, totalMarking_apply, marking_involutive.1 x]
+    rfl
+
+/-- The converted cusp lift is `J ã₂ ã₁ J`; it covers `b₀` with linear part `M₀`. -/
+theorem converted_cusp_lift : convertedCuspLift = totalMarking*liftHomeo₂*liftHomeo₁*totalMarking ∧
+    ∀ z x, convertedCuspLift (z,x) = (reversedPeripheral • z,(realMat M₀).mulVec x+convertedCuspShift) := by
+  have hM : totalMarking⁻¹ = totalMarking := (eq_inv_of_mul_eq_one_left totalMarking_sq).symm
+  refine ⟨?_, fun z x => ?_⟩
+  · simp only [convertedCuspLift, convertedLiftOne, convertedLiftTwo, mul_inv_rev, inv_inv, hM]
+    simp only [mul_assoc]
+    rw [← mul_assoc totalMarking totalMarking, totalMarking_sq, one_mul]
+  · rw [convertedCuspLift, Homeomorph.inv_apply, Homeomorph.symm_apply_eq, Homeomorph.mul_apply,
+      (converted_lift_coordinates _ _).2, (converted_lift_coordinates _ _).1]
+    refine Prod.ext ?_ ?_
+    · change z = a₁⁻¹ • a₂⁻¹ • reversedPeripheral • z
+      rw [← mul_smul, ← mul_smul, reversedPeripheral, mul_inv_cancel, one_smul]
+    · change x = (realMat A₁).mulVec ((realMat A₂).mulVec ((realMat M₀).mulVec x+convertedCuspShift) +
+        convertedShiftTwo) + convertedShiftOne
+      have h1 : realMat A₁ * realMat A₂ * realMat M₀ = 1 := by
+        rw [← realMat_mul, ← realMat_mul, A₁_mul_A₂_mul_M₀, realMat_one]
+      rw [convertedCuspShift, Matrix.mulVec_add, Matrix.mulVec_add, Matrix.mulVec_add,
+        Matrix.mulVec_neg, Matrix.mulVec_neg, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+        Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, h1, Matrix.one_mulVec, Matrix.one_mulVec]
+      abel
+
+/-- The native cusp shift, its transport by `J`, and the converted cusp shift
+`c₀ - (2/3) e_δ`. -/
+theorem affine_cusp_transport : paperData.cuspShift = ![-1/12,1/12,-1/12,4/12] ∧
+    markingReal paperData.cuspShift = ![1/12,7/12,-7/12,4/12] ∧
+    convertedCuspShift = paperData.cuspShift-(2/3:ℝ) • realVec eδ ∧
+    convertedCuspShift = ![-1/12,1/12,-1/12,-4/12] := by
+  have hc0 := native_affine_shifts.2.2.1
+  have hconv : convertedCuspShift = ![-1/12,1/12,-1/12,-4/12] := by
+    ext i
+    fin_cases i <;> norm_num [convertedCuspShift, convertedShiftOne, convertedShiftTwo, realMat, M₀,
+      A₁, v₁, v₂, ε, ε', eδ, realVec, Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Matrix.vecHead,
+      Matrix.vecTail, Matrix.cons_val_two, Matrix.cons_val_three]
+  refine ⟨hc0, ?_, ?_, hconv⟩
+  · rw [(marking_coordinates _ 0).1, hc0]
+    ext i
+    fin_cases i <;> norm_num [realMat, markingInvolution, Matrix.mulVec, dotProduct,
+      Fin.sum_univ_succ, Matrix.vecHead, Matrix.vecTail]
+  · rw [hconv, hc0]
+    ext i
+    fin_cases i <;> norm_num [eδ, realVec]
 end Center.Native.PeriodConvention
 end
