@@ -15736,3 +15736,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.margin
 #check @ComplexGeometry.CuspFilling.uniform_radius
 #print axioms ComplexGeometry.CuspFilling.uniform_radius
+
+/-! ## `Lib.Geometry.Complex.Cusp.PeriodLattice` (C5-N06) -/
+
+#check @ComplexGeometry.CuspFilling.realPeriodEquiv
+#print axioms ComplexGeometry.CuspFilling.realPeriodEquiv
+#check @ComplexGeometry.CuspFilling.realPeriodEquiv_formula
+#print axioms ComplexGeometry.CuspFilling.realPeriodEquiv_formula
+#check @ComplexGeometry.CuspFilling.periodLattice
+#print axioms ComplexGeometry.CuspFilling.periodLattice
+#check @ComplexGeometry.CuspFilling.periodLattice_full
+#print axioms ComplexGeometry.CuspFilling.periodLattice_full

@@ -940,6 +940,7 @@ import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.Cusp.Characters
 import Lib.Geometry.Complex.Cusp.PeriodicFan
 import Lib.Geometry.Complex.Cusp.SmallDrift
+import Lib.Geometry.Complex.Cusp.PeriodLattice
 
 /-!
 # Reusable V10 Section 6 library

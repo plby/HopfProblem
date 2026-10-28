@@ -108,3 +108,15 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   triangle inequalities; the imaginary-part identity from `log|e^{2πiζ}| = -2π Im ζ`.
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.SmallDrift` — `Build completed successfully (8766 jobs).`
 - Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `84d50c8c`.
+
+### C5-N06 — Real periods form a full lattice
+
+- Destination: new `Lib/Geometry/Complex/Cusp/PeriodLattice.lean`; legacy; imports as recorded.
+- Outputs (4), verbatim; `realPeriodEquiv_formula` holds by `rfl`.
+- Proof (P008): explicit real inverse; the lattice is the integral span of the basis
+  `(standard basis of ℝ^{2g}).map realPeriodEquiv` (`Module.Basis.mem_span_iff_repr_mem`), so
+  Mathlib's `ZSpan` instances give discreteness and `IsZLattice`; fractional parts give the
+  unit-cube representatives and hence compactness of the quotient.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.PeriodLattice` — `Build completed successfully`.
+- Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
