@@ -63,3 +63,9 @@ Importing probe: `TYPECMP match=3 mismatch=0`; axioms of all 3 outputs within
 Outputs: marked_family. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N03 — `Lib/Geometry/Complex/AffineMap.lean`
+
+Outputs: constant_affine. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

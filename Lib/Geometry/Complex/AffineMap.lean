@@ -16,7 +16,8 @@ is a holomorphic affine section (`affine_hol_iff`): in period charts it reads
 `(z, w) ↦ (h z, C(z) w + L'(t)(z))` with `C` the descended complexification. For homeomorphic
 bases and a real isomorphism the affine map is a biholomorphism with explicit inverse
 (`affine_biholomorphic`). When `A` preserves lattices the affine map descends to the torus
-families (`affine_torus_holomorphic`, `affine_torus_biholomorphic`).
+families (`affine_torus_holomorphic`, `affine_torus_biholomorphic`); a constant translation part
+gives the affine biholomorphisms `(s, [x]) ↦ (b s, [A x + c])` (`Finite.constant_affine`).
 -/
 
 noncomputable section
@@ -384,4 +385,36 @@ end
 
 end ComplexGeometry
 
+end
+
+/-! ### Constant affine biholomorphisms of a torus family -/
+
+noncomputable section
+open Set Function Filter Topology Manifold TopologicalSpace
+open scoped ContDiff ComplexConjugate Matrix MatrixGroups
+set_option autoImplicit false
+universe u v w uB uE uV uW uF uG
+namespace ComplexGeometry.Finite
+section Periods
+variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+variable (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+/-- A biholomorphism `b` of the base and a covariant real isomorphism `A` preserving `Λ` give,
+for every constant `c`, the biholomorphism `(s, [x]) ↦ (b s, [A x + c])` of the torus family, with
+inverse `(s, [x]) ↦ (b⁻¹ s, [A⁻¹ (x - c)])`. -/
+theorem constant_affine (b : B ≃ₜ B) (hb : Bihol a.charts a.charts b)
+    (A : V ≃L[ℝ] V) (hΛ : ∀ x, x ∈ Λ ↔ A x ∈ Λ)
+    (hA : Covariant P P b A.toContinuousLinearMap) (c : V) :
+    ∃ e : (B × (V ⧸ Λ)) ≃ₜ (B × (V ⧸ Λ)),
+      Bihol (torusAtlas P Λ).charts (torusAtlas P Λ).charts e ∧
+      (∀ s x, e (s,Λ.mkQ x) = (b s,Λ.mkQ (A x+c))) ∧
+      (∀ s x, e.symm (s,Λ.mkQ x) = (b.symm s,Λ.mkQ (A.symm (x-c)))) :=
+  affine_torus_biholomorphic P P Λ Λ b hb A hA hΛ (fun _ => c)
+    (affineSection_constant (V := V) (W := W) (F := F) (a := a) P b hb.1 c)
+end Periods
+end ComplexGeometry.Finite
 end
