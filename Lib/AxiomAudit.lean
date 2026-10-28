@@ -16382,3 +16382,14 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.centeredProduct_limit
 #check @JacobiTheta.triple_product
 #print axioms JacobiTheta.triple_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N05) -/
+#check @JacobiTheta.nome
+#print axioms JacobiTheta.nome
+#check @JacobiTheta.normalizedProduct
+#print axioms JacobiTheta.normalizedProduct
+#check @JacobiTheta.odd_product
+#print axioms JacobiTheta.odd_product
+#check @JacobiTheta.normalizedProduct_analytic
+#print axioms JacobiTheta.normalizedProduct_analytic
+#check @JacobiTheta.normalizedProduct_zero
+#print axioms JacobiTheta.normalizedProduct_zero
