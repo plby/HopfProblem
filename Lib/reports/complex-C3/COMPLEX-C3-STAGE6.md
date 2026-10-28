@@ -9434,3 +9434,91 @@ this branch. No merge, rebase or push was performed. This final verification
 commit changes only this receipt and `PROGRESS.md`.
 
 Emotional state: **+92**, clear and satisfied with the checked completion.
+
+## Review fixes 2026-10-28 (C3 packet)
+
+Fix seat: Claude Opus 5.5. Review: `/home/goblin/s6-notes/review/stage6-complex-C3-7-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES). Base: merge head `7b34c174` (center/native `896ca931` is an ancestor).
+Contract: the frozen ledger `77ad0c25…`; no recorded public output changed name, statement,
+destination file or visibility. No `sorry`/`axiom`/`opaque`/`native_decide`; nothing pushed or merged.
+The record items of the review (L1–L10, D1/D2, the N28 conjunct, the decorative binders) are left
+to the parallel ledger amendment.
+
+### Items
+
+| # | Finding | Status | Commit |
+|---|---|---|---|
+| 0 | merged head build | one merge breakage fixed (below); standard build green, 10097 jobs | `e905077e` |
+| 1 | H1 (code half) | done — `nativeOrbitSaturation` is now the definition itself (formerly the private `nativeSaturation` plus a public alias) | `52f3441c` |
+| 2 | H2 | done — 7 dead private helpers deleted; all 7 absent at `dda1dd64` (branch-only), so none goes to `Unused/` | `34173df6` |
+| 3 | H3 | done — `Cousin.lean` transparency option deleted; confirmed unnecessary (green, only the pre-existing `hk` warning) | `fe8431d3` |
+| 4 | H4 | done — no declaration needs a raised limit: AnnularComparison elaborates under the default, BoundaryClass's `200000` was the default; both file-wide options deleted | `d1486dc6` |
+| 5 | H5 | done for six re-proofs (`norm_qParam` ×2, `cuspExp_norm` ×1, `M₀ℝ_mulVec`, `triangleCusp_exponential_small`, `nativeSymplectic_graph.2.2`); the rest kept, listed below | `9b381537` |
+| 6 | H7 | done — `curveMultiplicity_complexCharts` in TriangleQuotient.lean (public: its consumer is another file), `rw` in `differentialRatio_order` | `5af7005b` |
+| 7 | H11 / H9 | H11 done (docstrings on the two `Freedom.lean` theorems); H9 deferred — the predicate lambda sits in public statements of `MeromorphicRoot.lean`; H6/H8/H10 untouched | `32acb6d9` |
+| 8 | this section | done | — |
+
+### Merge breakages fixed
+
+- `Lib/AxiomAudit.lean`: the union resolution re-added the six probes of
+  `ComplexGeometry.HalfStripStraightening`, `.diskHomeomorph`, `.diskHomeomorph_interior`, which this
+  branch's N50 reconciliation had retired to `Unused/Analysis/Complex/StripCompactification.lean`
+  (unknown identifiers). Removed. No other line removed on either side of the merge reappears in the
+  four conflicted files (checked line by line against `dda1dd64`). No C3 module names a name retired
+  by the K1-amendment-2/K3/K4 packets: the merged head built with no other error.
+
+### For the ledger
+
+- `Center.Native.Complex.nativeOrbitSaturation` is now a public `def` whose body is the orbit union
+  `{z | ∃ g : Γ, ∃ w ∈ U, g•w=z}` (type unchanged); register with the 18 access lemmas (L1).
+- New public FREE lemma `ComplexGeometry.curveMultiplicity_complexCharts`
+  (`Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`, probed in `Lib/AxiomAudit.lean`):
+  `curveMultiplicity a ⟨complexCharts,_⟩ f x = analyticOrderAt (fun z => curveLocalFunction a f x z-f x) (chartAt ℂ x x)`.
+- Kept, no existing Lib/Mathlib statement: `scalarLift z ≠ 0` (private `scalar_ne_zero`,
+  `nativeScalar_ne_zero`, inline in PeriodPlane ×2, ScalarLift, SecondExtension ×2) and the holomorphy of
+  `((↑) : ℂ → RiemannSphere)` via `affineMap_holomorphic false` (SecondExtension ×2, CoefficientLine ×3, CoefficientTorsor ×1); one public
+  lemma each would serve all sites.
+- Kept: the square-zero exponential (CuspFrame, CuspInput, Lib NormalForm) — §6 rank 4 material for an
+  `exp_of_sq_eq_zero` FREE lemma.
+- Kept: BoundaryClass's copies of N45's private `nativeAnnularStrip`/`nativeS_shift` (reuse needs them
+  public) and the radius computation `−4πR/(−4πR/r) = r` ×3 in AnnularComparison.
+- `cuspExp_norm` is not reachable from CuspFrame/CuspGauge's imports; those two use Mathlib's
+  `Function.Periodic.norm_qParam`.
+
+### Final checks
+
+```text
+lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1
+Build completed successfully (10097 jobs).
+8547 axiom sets + 41 axiom-free, all within [propext, Classical.choice, Quot.sound]
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9699 jobs).   (1 axiom set; pre-existing sanctioned Challenge.lean warning)
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+isolation: Lib 0 / Shared 0 / Center 0;  git diff --check 896ca931 HEAD: clean
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Hopf
+```
+
+All six closure counts are unchanged from the seventh seat's lines (and 103200 for the circuit).
+
+### For the owner (review §6, ranked; no decision taken)
+
+1. Coefficient line as O(−∞) with the global frames F and F/H instead of local frames at every point (−500 to −700 lines; Stage-1 change to the cusp-frame normalisation).
+2. Retire the P057/N43 real-gauge route (RealGauge.lean has no consumer; N45/N46 bypass it).
+3. One FREE saturation-extension lemma for N18 and N23 (≈ −90 net lines).
+4. `exp_of_sq_eq_zero` FREE lemma plus the norm dedups (≈ −45 lines).
+5. Generic countable smooth fan from a separation property (worth it only with a second fan).
+6. N45/N47 representation simplifications (target-radius parameters; explicit marked cusp receipt).
+7. Consolidate the N19/N20 chart infrastructure with three supplier lemmas (≈ −90 lines).
+8. Textbook alignment only (P015 ¶2, P011a/P011b).
