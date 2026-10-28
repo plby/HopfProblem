@@ -56,3 +56,9 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
 - F1 done: the six C5 imports of `Center.lean` moved out of the module docstring into the import block.
 - F2 done: `ComplexManifold.norm_flatRadial` (N20) is private; receipt corrected (N13, N20, "For the ledger").
 - F3 done: receipt census 587 = 568 + 17 + 2, "(and the helper)" removed, N03 head-file section disclosed.
+- F4 skipped (not a pure reuse): C1's `openEmbeddingCover_isManifold` concludes for
+  `openEmbeddingCoverAtlas e he hcov` (charts indexed by `Sigma P`, one family `P : ι → Type v`);
+  N06 needs local diffeomorphisms for `coverAtlas (twoCoverCharts a b ha hb) _` (charts indexed by
+  `P ⊕ Q`, `P`, `Q` in different universes). Calling C1 would need a `ULift` family and a proof that
+  the two chart families give the same structure; the review's alternative (hoist the private lemma
+  and re-prove C1's theorem from it) changes a landed proof and adds a public name — ledger item.
