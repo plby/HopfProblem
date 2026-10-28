@@ -2321,5 +2321,150 @@ theorem upper_presentation_pullback {B : Type*} [TopologicalSpace B]
     holComp a.charts baseAtlas.charts complexCharts (g := fun z => (upperTriple c z).2.1) hP.2.1 hf,
     holComp a.charts baseAtlas.charts complexCharts (g := fun z => (upperTriple c z).2.2) hP.2.2.1 hf,
     fun x => hP.2.2.2.1 (f x)⟩
+
+/-- Shifting the retained constant by `a` shifts the last converted coordinate by `-a`. -/
+theorem parameter_transport (c a : ℂ) (z : UpperHalfPlane) :
+    upperTriple (c+a) z = ((upperTriple c z).1,(upperTriple c z).2.1,(upperTriple c z).2.2-a) ∧
+    (AdmissibleConstant c ↔ -nativeDiscriminantMinimum < c.im) := by
+  refine ⟨?_, Iff.rfl⟩
+  simp only [upperTriple, nativeTriple, conversion, shiftedSecond, Prod.mk.injEq, true_and]
+  ring
+
+private theorem cuspRegular_bounded (f : UpperHalfPlane → ℂ) (hf : CuspRegular f) :
+    ∃ Y B : ℝ, ∀ z, Y < (cuspParameter z).im → ‖f z‖ ≤ B := by
+  obtain ⟨ε, Y, hε, m, hm, he⟩ := hf
+  have hc := (hm 0 (Metric.mem_ball_self hε)).continuousAt.norm
+  have hB : ∀ᶠ q in 𝓝 (0:ℂ), ‖m q‖ < ‖m 0‖+1 :=
+    hc.eventually (eventually_lt_nhds (by linarith : ‖m 0‖<‖m 0‖+1))
+  obtain ⟨δ, hδ, hδB⟩ := Metric.eventually_nhds_iff.mp hB
+  obtain ⟨Z, _, hZ⟩ := triangleCusp_exponential_small nativeTriangle hδ
+  refine ⟨max Y Z, ‖m 0‖+1, fun z hz => ?_⟩
+  rw [(he z ((le_max_left _ _).trans_lt hz)).2]
+  apply (hδB ?_).le
+  rw [dist_zero_right]
+  exact hZ z ((le_max_right _ _).trans_lt hz)
+
+/-- Near the cusp the native discriminant is `Im ζ` and the converted one is `-Im ζ` up to a
+bounded error; both diverge, the converted parameter tends to zero, and the native discriminant is
+not everywhere negative. -/
+theorem cusp_limits (c : ℂ) :
+    (∃ C Y : ℝ, ∀ z, Y < (cuspParameter z).im →
+      |discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)-(cuspParameter z).im| ≤ C ∧
+      |discriminant (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2+(cuspParameter z).im| ≤ C) ∧
+    (∀ A : ℝ, ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im →
+      A < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) ∧
+      discriminant (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 < -A) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → ‖(upperTriple c z).1‖ < ε) ∧
+    ¬ (∀ z, discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) < 0) := by
+  -- bounded cusp-regular pieces
+  obtain ⟨ε₀, Y₀, hε₀, h, _u, hh, -, -, hT⟩ := scalarLift_cusp
+  have hr : CuspRegular (fun z => scalarLift z+cuspParameter z) := by
+    refine ⟨ε₀, Y₀, hε₀, h, hh, fun z hz => ⟨(hT z hz).1, ?_⟩⟩
+    dsimp only
+    rw [(hT z hz).2.1]
+    ring
+  obtain ⟨Ya, Ba, hBa⟩ := cuspRegular_bounded _ hr
+  obtain ⟨Yu, Bu, hBu⟩ := cuspRegular_bounded _ firstAffineFunction_spec.2.1
+  obtain ⟨Ys, Bs, hBs⟩ := cuspRegular_bounded _ secondAffineFunction_spec.1.2.1
+  set C := Bs + Ba + |c.im| + 6 * Bu^2 with hC
+  have hconv : ∀ z, discriminant (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 =
+      -discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) := fun z =>
+    (conversion_sign (nativeTriple c z) (upperTriple_im_ne c z)).2
+  have key : ∀ z, max (max Ya Yu) (max Ys (Ba + 1)) < (cuspParameter z).im →
+      |discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)-(cuspParameter z).im| ≤ C ∧
+      Ba + 1 < (cuspParameter z).im := by
+    intro z hz
+    have hza := hBa z ((le_max_left _ _).trans ((le_max_left _ _)) |>.trans_lt hz)
+    have hzu := hBu z ((le_max_right _ _).trans ((le_max_left _ _)) |>.trans_lt hz)
+    have hzs := hBs z ((le_max_left _ _).trans ((le_max_right _ _)) |>.trans_lt hz)
+    have hζ : Ba + 1 < (cuspParameter z).im :=
+      (le_max_right _ _).trans ((le_max_right _ _)) |>.trans_lt hz
+    have hAim := Complex.abs_im_le_norm (scalarLift z+cuspParameter z)
+    have hUim := Complex.abs_im_le_norm (firstAffineFunction z)
+    have hSim := Complex.abs_im_le_norm (secondAffineFunction z+scalarLift z)
+    simp only [Complex.add_im] at hAim hSim
+    set a := (scalarLift z).im + (cuspParameter z).im
+    set w := (firstAffineFunction z).im
+    set sσ := (secondAffineFunction z).im + (scalarLift z).im
+    have ha : |a| ≤ Ba := hAim.trans hza
+    have hw : |w| ≤ Bu := hUim.trans hzu
+    have hs : |sσ| ≤ Bs := hSim.trans hzs
+    have hpos : 1 ≤ (cuspParameter z).im - a := by
+      have := (abs_le.1 ha).2; linarith
+    have hd : discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) -
+        (cuspParameter z).im = sσ - a + c.im + 6 * w^2 / ((cuspParameter z).im - a) := by
+      simp only [discriminant, shiftedSecond, Complex.add_im]
+      have ht : (scalarLift z).im = a - (cuspParameter z).im := by simp only [a]; ring
+      rw [ht]
+      have hne : a - (cuspParameter z).im ≠ 0 := by linarith
+      have hne' : (cuspParameter z).im - a ≠ 0 := by linarith
+      field_simp
+      simp only [sσ, a]
+      ring
+    refine ⟨?_, hζ⟩
+    rw [hd]
+    have hq : 0 ≤ 6 * w^2 / ((cuspParameter z).im - a) :=
+      div_nonneg (by positivity) (by linarith)
+    have hq' : 6 * w^2 / ((cuspParameter z).im - a) ≤ 6 * Bu^2 := by
+      rw [div_le_iff₀ (by linarith)]
+      have hw2 : w^2 ≤ Bu^2 := by
+        have := sq_abs w; nlinarith [abs_nonneg w]
+      nlinarith
+    have hci := le_abs_self c.im
+    have hci' := neg_abs_le c.im
+    have hs' := abs_le.1 hs
+    have ha' := abs_le.1 ha
+    rw [abs_le]
+    constructor <;> linarith
+  refine ⟨⟨C, max (max Ya Yu) (max Ys (Ba + 1)), fun z hz => ⟨(key z hz).1, ?_⟩⟩, fun A => ?_,
+    fun ε hε => ?_, fun hneg => ?_⟩
+  · rw [hconv, show -discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) +
+      (cuspParameter z).im = -(discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) -
+        (cuspParameter z).im) by ring, abs_neg]
+    exact (key z hz).1
+  · refine ⟨max (max (max Ya Yu) (max Ys (Ba + 1))) (A + C), fun z hz => ?_⟩
+    have hk := key z ((le_max_left _ _).trans_lt hz)
+    have hA : A + C < (cuspParameter z).im := (le_max_right _ _).trans_lt hz
+    have h1 := (abs_le.1 hk.1).1
+    have hd : A < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) := by
+      linarith
+    exact ⟨hd, by rw [hconv]; linarith⟩
+  · refine ⟨max (max (max Ya Yu) (max Ys (Ba + 1))) (Ba + 1/ε), fun z hz => ?_⟩
+    have hk := key z ((le_max_left _ _).trans_lt hz)
+    have hE : Ba + 1/ε < (cuspParameter z).im := (le_max_right _ _).trans_lt hz
+    have hza := hBa z ((le_max_left _ _).trans ((le_max_left _ _)) |>.trans_lt
+      ((le_max_left _ _).trans_lt hz))
+    have hAim := Complex.abs_im_le_norm (scalarLift z+cuspParameter z)
+    simp only [Complex.add_im] at hAim
+    have ha := abs_le.1 (hAim.trans hza)
+    -- `|Im t| ≥ Im ζ - Ba > 1/ε`
+    have htim : 1/ε < -(scalarLift z).im := by linarith
+    have htpos : 0 < -(scalarLift z).im := lt_trans (by positivity) htim
+    have hnorm : -(scalarLift z).im ≤ ‖scalarLift z‖ := by
+      have := Complex.abs_im_le_norm (scalarLift z)
+      rw [abs_le] at this; linarith
+    change ‖1 / scalarLift z‖ < ε
+    rw [norm_div, norm_one, div_lt_iff₀ (by linarith)]
+    have : 1 < ε * -(scalarLift z).im := by
+      rw [div_lt_iff₀ hε] at htim; linarith
+    nlinarith
+  · obtain ⟨Y, hY⟩ : ∃ Y, ∀ z, Y < (cuspParameter z).im →
+        0 < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) := by
+      refine ⟨max (max (max Ya Yu) (max Ys (Ba + 1))) C, fun z hz => ?_⟩
+      have hk := key z ((le_max_left _ _).trans_lt hz)
+      have hC' : C < (cuspParameter z).im := (le_max_right _ _).trans_lt hz
+      have := (abs_le.1 hk.1).1
+      linarith
+    let w : UpperHalfPlane := ⟨Complex.I * ((|Y| + 1 : ℝ) : ℂ), by simp; positivity⟩
+    let z := nativeTriangleCusp.symm w
+    have hz : cuspParameter z = (w : ℂ) := by
+      change ((nativeTriangleCusp (nativeTriangleCusp.symm w) : UpperHalfPlane) : ℂ) = _
+      rw [Homeomorph.apply_symm_apply]
+    have hzY : Y < (cuspParameter z).im := by
+      rw [hz]
+      change Y < (Complex.I * ((|Y| + 1 : ℝ) : ℂ)).im
+      simp
+      linarith [le_abs_self Y]
+    exact absurd (hneg z) (not_lt.2 (hY z hzY).le)
 end Center.Native.PeriodConvention
 end

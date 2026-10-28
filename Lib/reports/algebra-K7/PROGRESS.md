@@ -45,7 +45,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B36 | 8b70e06d | `Center/Native/Algebra/PeriodConvention.lean` |
 | B37 | 3315be4d | `Center/Native/Algebra/PeriodConvention.lean` |
 | B38 | 714097a8 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B39 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B39 | 64c2210a | `Center/Native/Algebra/PeriodConvention.lean` |
+| B40 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -53,7 +54,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B40 (retained parameter and the two cusp limits), then B41 … B47.
+B41 (complete dictionary structure), then B42 … B47.
 
 ## Blocked / waiting
 
