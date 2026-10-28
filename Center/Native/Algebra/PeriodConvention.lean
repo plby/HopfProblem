@@ -63,5 +63,60 @@ theorem native_geometric_receipt :
   have H := paperData.openCenterHypotheses_of_baseDiscreteness baseDiscreteness
   exact ⟨hb.1, hb.2.1, H.isCancelSMul, H.properlyDiscontinuous, inferInstance, inferInstance,
     nativeDeck_exact_kernel.1, nativeDeck_exact_kernel.2⟩
+
+/-- The native period datum for the constant `c`: the scalar lift, the first affine function and
+the shifted second affine function. -/
+def nativeTriple (c : ℂ) (z : UpperHalfPlane) : ℂ × ℂ × ℂ :=
+  (scalarLift z,firstAffineFunction z,shiftedSecond c z)
+
+/-- The native period datum is holomorphic, has `Im t < 0` and positive discriminant for an
+admissible constant, and transforms by the two native generator formulas. -/
+theorem nativeTriple_spec (c : ℂ) (hc : AdmissibleConstant c) :
+    Hol baseAtlas.charts complexCharts scalarLift ∧
+    Hol baseAtlas.charts complexCharts firstAffineFunction ∧
+    Hol baseAtlas.charts complexCharts (shiftedSecond c) ∧
+    (∀ z, (scalarLift z).im < 0 ∧ 0 < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)) ∧
+    (∀ z, nativeTriple c (a₁ • z) = firstTransform (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)) ∧
+    (∀ z, nativeTriple c (a₂ • z) = secondTransform (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)) := by
+  have hT := scalarLift_spec
+  have hU := firstAffineFunction_spec
+  have hV := secondAffineFunction_spec.1
+  have hshift : Hol baseAtlas.charts complexCharts (shiftedSecond c) := by
+    have hadd : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun w : ℂ => w + c) :=
+      (contDiff_id.add contDiff_const).contMDiff
+    exact hadd.comp hV.1
+  refine ⟨hT.1, hU.1, hshift, fun z => ⟨hT.2.1 z, (admissibleConstant_iff c).1 hc z⟩,
+    fun z => ?_, fun z => ?_⟩
+  · simp only [nativeTriple, firstTransform, shiftedSecond, hT.2.2.2.1 z, hU.2.2.1 z,
+      Prod.mk.injEq, true_and]
+    linear_combination hV.2.2.1 z
+  · simp only [nativeTriple, secondTransform, shiftedSecond, hT.2.2.2.2 z, hU.2.2.2 z,
+      Prod.mk.injEq, true_and]
+    linear_combination hV.2.2.2 z
+
+/-- Cusp germs of the native period datum: near the cusp it is
+`(-τ + h(q), m(q), τ - h(q) + b(q) + c)` with `h, m, b` analytic in the cusp parameter `q` and
+`b(0) = 0`. -/
+theorem native_cusp_germs (c : ℂ) : ∃ ε Y : ℝ, 0 < ε ∧ ∃ h m b : ℂ → ℂ,
+    AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧ AnalyticOnNhd ℂ m (Metric.ball 0 ε) ∧
+    AnalyticOnNhd ℂ b (Metric.ball 0 ε) ∧ b 0 = 0 ∧
+    ∀ z, Y < (cuspParameter z).im → ‖cuspExponential z‖ < ε ∧
+      nativeTriple c z = (-cuspParameter z+h (cuspExponential z),m (cuspExponential z),
+        cuspParameter z-h (cuspExponential z)+b (cuspExponential z)+c) := by
+  obtain ⟨ε₁, Y₁, hε₁, h, _u, hh, -, -, hT⟩ := scalarLift_cusp
+  obtain ⟨ε₂, Y₂, hε₂, m, hm, hU⟩ := firstAffineFunction_spec.2.1
+  obtain ⟨ε₃, Y₃, hε₃, b, hb, hb0, hV⟩ := secondAffineFunction_spec.2
+  refine ⟨min ε₁ (min ε₂ ε₃), max Y₁ (max Y₂ Y₃), lt_min hε₁ (lt_min hε₂ hε₃), h, m, b,
+    hh.mono (Metric.ball_subset_ball (min_le_left _ _)),
+    hm.mono (Metric.ball_subset_ball ((min_le_right _ _).trans (min_le_left _ _))),
+    hb.mono (Metric.ball_subset_ball ((min_le_right _ _).trans (min_le_right _ _))), hb0,
+    fun z hz => ?_⟩
+  have h1 := hT z (lt_of_le_of_lt (le_max_left _ _) hz)
+  have h2 := hU z (lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) hz)
+  have h3 := hV z (lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) hz)
+  refine ⟨lt_min h1.1 (lt_min h2.1 h3.1), ?_⟩
+  simp only [nativeTriple, shiftedSecond, Prod.mk.injEq]
+  refine ⟨h1.2.1, h2.2, ?_⟩
+  linear_combination h3.2 - h1.2.1
 end Center.Native.PeriodConvention
 end

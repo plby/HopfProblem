@@ -44,7 +44,8 @@ so no K7 boundary waits on them.
 | B14 | d3d0f701 | `ComplexGeometry.compact_pair_quotient`, `ComplexGeometry.compactPairQuotientAtlas`, `ComplexGeometry.compactPairQuotientAtlas_local` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B15 | 5dddad24 | `ComplexGeometry.equivariantQuotientHomeomorph`, `ComplexGeometry.equivariantQuotientHomeomorph_mk`, `ComplexGeometry.equivariantQuotient_biholomorphic`, `ComplexGeometry.equivariantQuotient_base`, `ComplexGeometry.conjugacy_free_proper` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B16 | dcb4dcfa | `Center.Native.PeriodConvention.native_data` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B17 | (this commit) | `Center.Native.PeriodConvention.native_geometric_receipt` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B17 | 6da77dc4 | `Center.Native.PeriodConvention.native_geometric_receipt` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B18 | (this commit) | `Center.Native.PeriodConvention.nativeTriple`, `Center.Native.PeriodConvention.nativeTriple_spec`, `Center.Native.PeriodConvention.native_cusp_germs` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

@@ -4356,3 +4356,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N17) -/
 #check @Center.Native.PeriodConvention.native_geometric_receipt
 #print axioms Center.Native.PeriodConvention.native_geometric_receipt
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N18) -/
+#check @Center.Native.PeriodConvention.nativeTriple
+#print axioms Center.Native.PeriodConvention.nativeTriple
+#check @Center.Native.PeriodConvention.nativeTriple_spec
+#print axioms Center.Native.PeriodConvention.nativeTriple_spec
+#check @Center.Native.PeriodConvention.native_cusp_germs
+#print axioms Center.Native.PeriodConvention.native_cusp_germs

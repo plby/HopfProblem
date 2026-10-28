@@ -23,7 +23,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B14 | d3d0f701 | new module `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (registered in Lib.lean) |
 | B15 | 5dddad24 | `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (private helper `symm_equivariant`) |
 | B16 | dcb4dcfa | new module `Center/Native/Algebra/PeriodConvention.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean) |
-| B17 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B17 | 6da77dc4 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B18 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -31,7 +32,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B18 (`nativeTriple`, `nativeTriple_spec`, `native_cusp_germs`), then B19 … B47.
+B19 (`native_kernel_covariance`, `native_peripheral_increment`), then B20 … B47.
 
 ## Blocked / waiting
 
