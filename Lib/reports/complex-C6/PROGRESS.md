@@ -21,19 +21,24 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
 - C6-N17 (`Center/Native/Complex/AnalyticCenterData.lean`): commit "feat(Center): local analytic data and the exact overlap".
 - C6-N18 (`Center/Native/Complex/FixedCarrierAtlas.lean`): commit "feat(Center): the direct atlas on the fixed carrier and the new center projection".
 - C6-N19 (`Center/Native/Complex/NativeRealization.lean`): commit "feat(Center): the native analytic realization of the closed center".
-  Closure of `nativeAnalyticRealization` (`scripts/closure_count.lean`): 85742 constants, 0 `Hopf`,
+  Closure of `nativeAnalyticRealization` (`scripts/closure_count.lean`): 85739 constants (after the N15 simplification), 0 `Hopf`,
   0 `Shared.Proof.LCP` (0 `Shared` at all).
 - C6-N22 (`Center/Native/Complex/SphereApplication.lean`): commit "feat(Center): the six-sphere atlas from the native realization"
   (committed before N21: N22 depends only on N19, N21 has no consumer). Closure of `nativeSphere`
-  (`mathoverflow_1973_of_native P nativeAnalyticRealization`): 118962 constants, 0 `Hopf`,
+  (`mathoverflow_1973_of_native P nativeAnalyticRealization`): 118959 constants, 0 `Hopf`,
   0 `Shared.Proof.LCP`; `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 (unchanged).
 - C6-N21 (`Center/Native/Complex/SmoothObstruction.lean`, FREE factors appended to
   `Lib/Geometry/Complex/{Real,Atlas}.lean`): commit "feat(Center): native smooth criteria and obstructions".
   `cuspEnd_boundaryMk` (N15 file) and `shearedCollar_zero` (N16 file) made public for this consumer.
+- Simplification after the gate: commit "refactor(Center): conjugate the annular translations by the
+  convention bridge" (N15 second bridge removed). Final gate re-run green; receipt section written.
 
 ## Next
 
-All eight boundaries are committed. The final gate and the receipt section "Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)".
+Nothing for this seat: all eight boundaries are committed, the final gate is green (receipt section
+"Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)"). For the coordinator: merge, then register
+the native realization `Center.Native.Complex.FixedCarrier.nativeAnalyticRealization` against the P11
+placeholder of `Center/Native/PLACEHOLDERS.md` (not edited here).
 
 ## Blocked / waiting
 
