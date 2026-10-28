@@ -15422,3 +15422,14 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.swap_boundary
 #check @HolomorphicGraph.block_identity
 #print axioms HolomorphicGraph.block_identity
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N13) -/
+
+#check @HolomorphicGraph.quotientFactor
+#print axioms HolomorphicGraph.quotientFactor
+#check @HolomorphicGraph.graph_equivariance_iff
+#print axioms HolomorphicGraph.graph_equivariance_iff
+#check @HolomorphicGraph.quotient_cocycle
+#print axioms HolomorphicGraph.quotient_cocycle
+#check @HolomorphicGraph.quotientFactor_holomorphic
+#print axioms HolomorphicGraph.quotientFactor_holomorphic

@@ -1475,4 +1475,101 @@ theorem block_identity [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] (Z : 
 
 end N12
 
+section N13
+variable {G : Type w} [Group G] {S : Type s} [MulAction G S]
+variable {U : Type u} {W : Type v}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+
+/-- The quotient factor `R = H_{A⁻¹}(Z)⁻¹` of an ambient change `A`. -/
+def quotientFactor (Z : U →ₗ[ℂ] W) (A : (U × W) ≃ₗ[ℂ] (U × W))
+    (h : Function.Bijective (blockDenominator Z A.symm.toLinearMap)) : W ≃ₗ[ℂ] W :=
+  (LinearEquiv.ofBijective (blockDenominator Z A.symm.toLinearMap) h).symm
+
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] in
+private theorem kernelPlane_disjoint (Z : U →ₗ[ℂ] W) :
+    Disjoint (kernelPlane Z) (LinearMap.inr ℂ U W).range := by
+  rw [Submodule.disjoint_def]
+  rintro x hx ⟨w, rfl⟩
+  have := (mem_kernelPlane_iff Z _).1 hx
+  simp only [LinearMap.inr_apply, map_zero, neg_zero] at this
+  simp [this]
+
+/-- Equivariance of a family of kernel planes under an action and a linear cocycle is the graph
+equation `Z_{gs} = F_{A_g⁻¹}(Z_s)`, all of whose denominators are then invertible. -/
+theorem graph_equivariance_iff {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    [TopologicalSpace S] [ChartedSpace H S] [FiniteDimensional ℂ H]
+    [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (Z : S → U →ₗ[ℂ] W)
+    (A : G → S → (U × W) ≃ₗ[ℂ] (U × W))
+    (hbase : ∀ g : G, ContMDiff 𝓘(ℂ,H) 𝓘(ℂ,H) 1 (fun s : S => g • s))
+    (hZhol : HolLinear (H := H) Z Set.univ)
+    (hAhol : ∀ g : G, HolLinear (H := H) (fun s => (A g s).toLinearMap) Set.univ) :
+    (∀ g s, (kernelPlane (Z s)).map (A g s).toLinearMap = kernelPlane (Z (g • s))) ↔
+    ∃ h : ∀ g s, Function.Bijective (blockDenominator (Z s) (A g s).symm.toLinearMap),
+      ∀ g s, Z (g • s) = blockTransform (Z s) (A g s).symm.toLinearMap (h g s) := by
+  constructor
+  · intro heq
+    have hb : ∀ g s, Function.Bijective (blockDenominator (Z s) (A g s).symm.toLinearMap) := by
+      intro g s
+      rw [block_domain_iff _ _ rfl, Submodule.comap_equiv_eq_map_symm, LinearEquiv.symm_symm,
+        heq]
+      exact kernelPlane_disjoint _
+    exact ⟨hb, fun g s => kernelPlane_inj (((heq g s).symm.trans (active_graph _ _ _)))⟩
+  · rintro ⟨hb, hZ⟩ g s
+    rw [active_graph _ _ (hb g s), ← hZ]
+
+/-- The quotient covariance `Π_{Z_{gs}} A_g = R_g(s) Π_{Z_s}` of an equivariant graph and the
+cocycle law `R_{gk}(s) = R_g(ks) R_k(s)`. -/
+theorem quotient_cocycle {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    [TopologicalSpace S] [ChartedSpace H S] [FiniteDimensional ℂ H]
+    [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (Z : S → U →ₗ[ℂ] W)
+    (A : G → S → (U × W) ≃ₗ[ℂ] (U × W))
+    (hbase : ∀ g : G, ContMDiff 𝓘(ℂ,H) 𝓘(ℂ,H) 1 (fun s : S => g • s))
+    (hZhol : HolLinear (H := H) Z Set.univ)
+    (hAhol : ∀ g : G, HolLinear (H := H) (fun s => (A g s).toLinearMap) Set.univ)
+    (hA : ∀ g h s, (A (g*h) s).toLinearMap =
+      (A g (h • s)).toLinearMap.comp (A h s).toLinearMap)
+    (h : ∀ g s, Function.Bijective (blockDenominator (Z s) (A g s).symm.toLinearMap))
+    (hZ : ∀ g s, Z (g • s) = blockTransform (Z s) (A g s).symm.toLinearMap (h g s)) :
+    (∀ g s, (quotientMap (Z (g • s))).comp (A g s).toLinearMap =
+      (quotientFactor (Z s) (A g s) (h g s)).toLinearMap.comp (quotientMap (Z s))) ∧
+    (∀ g k s, (quotientFactor (Z s) (A (g*k) s) (h (g*k) s)).toLinearMap =
+      (quotientFactor (Z (k • s)) (A g (k • s)) (h g (k • s))).toLinearMap.comp
+        (quotientFactor (Z s) (A k s) (h k s)).toLinearMap) := by
+  have hcov : ∀ g s, (quotientMap (Z (g • s))).comp (A g s).toLinearMap =
+      (quotientFactor (Z s) (A g s) (h g s)).toLinearMap.comp (quotientMap (Z s)) := by
+    intro g s
+    have hf := block_factorization (Z s) (A g s).symm.toLinearMap (h g s)
+    rw [← hZ g s] at hf
+    refine LinearMap.ext fun x => ?_
+    have := LinearMap.congr_fun hf (A g s x)
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, quotientFactor, this]
+    exact ((LinearEquiv.ofBijective _ (h g s)).symm_apply_apply _).symm
+  refine ⟨hcov, fun g k s => ?_⟩
+  have hsurj : Function.Surjective (quotientMap (Z s)) := fun w => ⟨(0, w), by simp [quotientMap]⟩
+  refine (LinearMap.cancel_right hsurj).1 ?_
+  rw [← hcov, LinearMap.comp_assoc, ← hcov, ← LinearMap.comp_assoc, ← hcov, hA,
+    ← LinearMap.comp_assoc, mul_smul]
+
+/-- The quotient factor of a holomorphic graph under a holomorphic ambient family with invertible
+denominators is holomorphic. -/
+theorem quotientFactor_holomorphic {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    [TopologicalSpace S] [ChartedSpace H S]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    (Z : S → U →ₗ[ℂ] W) (A : S → (U × W) ≃ₗ[ℂ] (U × W))
+    (hZ : HolLinear (H := H) Z Set.univ)
+    (hA : HolLinear (H := H) (fun s => (A s).toLinearMap) Set.univ)
+    (hd : ∀ s, Function.Bijective (blockDenominator (Z s) (A s).symm.toLinearMap)) :
+    HolLinear (H := H) (fun s => (quotientFactor (Z s) (A s) (hd s)).toLinearMap) Set.univ := by
+  have hAi : HolLinear (H := H) (fun s => (A s).symm.toLinearMap) Set.univ :=
+    hA.inverse rfl fun s _ => LinearMap.ext fun x => (A s).symm_apply_apply x
+  have hden : HolLinear (H := H) (fun s => blockDenominator (Z s) (A s).symm.toLinearMap)
+      Set.univ :=
+    (holLinear_quotientMap hZ).comp (hAi.comp (holLinear_const _ _))
+  exact hden.inverse rfl fun s _ => LinearMap.ext fun w =>
+    (LinearEquiv.ofBijective _ (hd s)).symm_apply_apply w
+
+end N13
+
 end HolomorphicGraph
