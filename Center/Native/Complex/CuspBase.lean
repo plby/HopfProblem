@@ -13,7 +13,6 @@ high orbits is the cusp exponential.
 noncomputable section
 open Set Function Topology Manifold
 open scoped ContDiff
-set_option autoImplicit false
 
 namespace Center.Native.Complex.CuspFilling
 open ComplexGeometry

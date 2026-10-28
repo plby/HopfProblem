@@ -15880,3 +15880,16 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.normalizedPeriodFrame_apply
 #check @ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame
 #print axioms ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame
+
+/-! ## `Lib.Geometry.Complex.Cusp.Attachment` (C5-N15) -/
+
+#check @ComplexGeometry.CuspFilling.productFinModel
+#print axioms ComplexGeometry.CuspFilling.productFinModel
+#check @ComplexGeometry.CuspFilling.productFinModel_apply
+#print axioms ComplexGeometry.CuspFilling.productFinModel_apply
+#check @ComplexGeometry.CuspFilling.changeModelAtlas
+#print axioms ComplexGeometry.CuspFilling.changeModelAtlas
+#check @ComplexGeometry.CuspFilling.changeModelAtlas_identity
+#print axioms ComplexGeometry.CuspFilling.changeModelAtlas_identity
+#check @ComplexGeometry.CuspFilling.holomorphic_attachment
+#print axioms ComplexGeometry.CuspFilling.holomorphic_attachment

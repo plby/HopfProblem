@@ -944,6 +944,7 @@ import Lib.Geometry.Complex.Cusp.PeriodLattice
 import Lib.Geometry.Complex.Cusp.Filling
 import Lib.Geometry.Complex.Cusp.Uniformization
 import Lib.Geometry.Complex.Cusp.ExtendedPlane
+import Lib.Geometry.Complex.Cusp.Attachment
 
 /-!
 # Reusable V10 Section 6 library

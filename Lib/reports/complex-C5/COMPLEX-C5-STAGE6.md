@@ -220,3 +220,21 @@ declarations matched. No source change; no commit of their own (recorded here an
   inverse (`holomorphic_inverse_chart`) of `t ↦ t·u(t)` from `triangleCoordinate_primitive_pole`.
 - Focused check: `lake.sh build Center.Native.Complex.CuspBase` — `Build completed successfully (9083 jobs).`
 - Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `3df07a36` (a file-wide `set_option autoImplicit false` was removed in the C5-N15 commit).
+
+### C5-N15 — Holomorphic attachment over a curve
+
+- Destination: new `Lib/Geometry/Complex/Cusp/Attachment.lean`; namespace `ComplexGeometry.CuspFilling`;
+  recorded imports plus `Lib.Geometry.Complex.Gluing` (the C1 gluing the record says to reuse) and
+  `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` (home of the frozen `complexCharts` used in the
+  recorded signature; the three recorded imports do not provide it).
+- Outputs: `productFinModel`, `productFinModel_apply`, `changeModelAtlas`, `changeModelAtlas_identity`,
+  `holomorphic_attachment`, verbatim.
+- Proof: model change by `ComplexManifold.modelChange`; gluing by `ComplexManifold.holomorphic_gluing`
+  and `holomorphic_glue_lift` (the overlap transitions are `G` and `G⁻¹`); Hausdorffness by
+  `Glue.t2Space`, separating a point of `X` from a central-fibre point of `N` by the projections;
+  properness by splitting a compact `K ⊆ S` along a compact neighbourhood of `p` in `e.source`.
+- The recorded hypotheses `hezero`, `hehol`, `heinv` are not needed by the proof (unused-variable
+  warnings; signature kept as recorded).
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Attachment` — `Build completed successfully (8732 jobs).`
+- Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
