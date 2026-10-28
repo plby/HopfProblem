@@ -1,0 +1,27 @@
+# K8 Stage 6 progress (seat/stage6-algebra-K8)
+
+Brief: `/home/goblin/seats/briefs/stage6-algebra-K8.md`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_THETA_RECOGNITION_LEDGER.md`
+(SHA-256 82af5474…, verified at start). Base bfe3ccb8. Receipt: `ALGEBRA-K8-STAGE6.md` next to
+this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve at bfe3ccb8).
+
+## Done
+
+| Boundary | Commit | Note |
+|---|---|---|
+| B16 | (this commit) | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
+| B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
+| B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
+
+## In progress
+
+Theta files (B01–B10), Osgood helper, Weierstrass (B11–B15), B08/B23–B25 in scratch; surface
+boundaries B17–B20, B22, B26 proved in scratch, being committed.
+
+## Next
+
+B17, B18, B19, B20, B22, B26, then the theta and Weierstrass chain, then the CHARGED file.
+
+## Blocked / waiting
+
+None yet.

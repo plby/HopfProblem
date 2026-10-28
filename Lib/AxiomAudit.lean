@@ -16180,3 +16180,8 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.power_not_covering
 #check @RiemannSurface.restrict_free_locus
 #print axioms RiemannSurface.restrict_free_locus
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N16) -/
+#check @ComplexGeometry.cyclicAverage
+#print axioms ComplexGeometry.cyclicAverage
+#check @ComplexGeometry.finite_germ_linearization
+#print axioms ComplexGeometry.finite_germ_linearization

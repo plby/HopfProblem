@@ -1,0 +1,29 @@
+# K8 theta recognition — Stage 6 receipt
+
+Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K8`, worktree
+`/home/goblin/hopf-stage6-algebra-K8`.
+
+## Inputs verified before editing
+
+- `sha256sum CENTER_NATIVE_THETA_RECOGNITION_LEDGER.md` =
+  `82af5474d2db3c7a40d2824150ca3f621ef370f74051619880c201827aeb66b6` (equals the reviewed hash).
+- `git rev-parse HEAD` = `bfe3ccb824f54356f4b87fec5fd4a064a7de2ea7` (center/native).
+
+## Actual supplier signatures
+
+All 129 names of the ledger §4 `#check` inventory (which contains every "Exact named external
+input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`, `import Lib`,
+`import Center`, `import Unused`: all 129 resolve. The verbatim `#check` output is
+`SUPPLIER_SIGNATURES.txt` next to this file.
+
+## Boundaries
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B16 | see PROGRESS.md | `ComplexGeometry.cyclicAverage`, `ComplexGeometry.finite_germ_linearization` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B21 | — (reuse only) | C3 N25 `ComplexGeometry.minimum_of_divergence` | landed source (`Lib/Geometry/Complex/Cusp/Minimum.lean`) matches the ledger signature | landed by C3 |
+| B27 | — (reuse only) | C3 N24 `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
+
+## Returns and supplier waits
+
+None so far.
