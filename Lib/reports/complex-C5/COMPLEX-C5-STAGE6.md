@@ -283,6 +283,16 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Center.Native.Complex.ClosedCuspEnd` — `Build completed successfully (9006 jobs).`
 - Axioms: within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N30 — Pulling a complex structure back along a homeomorphism
+
+- Destination: new `Lib/Geometry/Complex/Transport.lean`; namespace `ComplexGeometry.CuspFilling`; recorded
+  imports.
+- Outputs: `pullbackAtlas`, `pullback_projection`, `pullback_transition` (recorded proof), verbatim.
+- Proof: `ManifoldAtlasTransport.isManifold`; biholomorphy from `ComplexManifold.transport_biholomorph`;
+  separation and countability through the embedding `H`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Transport` — `Build completed successfully (8717 jobs).`
+- Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

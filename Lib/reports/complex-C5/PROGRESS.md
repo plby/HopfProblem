@@ -24,11 +24,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N15: `915a508f`, 5 outputs.
 - C5-N19: `de91eb89`, 2 outputs.
 - C5-N23: `bf19faed`, 10 new outputs (13 adopted from C3).
-- C5-N27: this commit ("The closed native cusp end"), 1 output.
+- C5-N27: `ce7fc927`, 1 output.
+- C5-N30: this commit ("Pulling a complex structure back along a homeomorphism"), 3 outputs.
 
 ## Next
 
-Independent boundaries: N17, N18, N20–N22, N25, N26, N29, N30, N33 (N16 returned).
+Independent boundaries: N17, N18, N20–N22, N25, N26, N29, N33 (N16 returned).
 
 ## Blocked / waiting
 
