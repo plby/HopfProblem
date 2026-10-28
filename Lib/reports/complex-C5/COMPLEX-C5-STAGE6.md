@@ -3092,3 +3092,21 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.FilledCuspComparison` — `Build completed
   successfully (9146 jobs).` No warning in the module. `lake.sh build Center Center.Proof.AxiomAudit` —
   9767 jobs; all axiom lines within `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N24 — Native common-height zero framing
+
+- Destination: new `Center/Native/Complex/CuspFraming.lean` (legacy; recorded import
+  `FilledCuspComparison`).
+- Output: `native_zero_framing`, verbatim; the recorded anonymous membership proof (`by sorry` in
+  the record) is the private `annularEmbedding_mem_end` (horocyclic radius `1/2`, outer radius below
+  the attachment radius).
+- Proof: unrecorded public helper `attachment_annular_formula` (for an arbitrary attachment and an
+  annulus with `R = 1/2` inside its radius, `punctured ∘ map` is the landed
+  `nativeHolomorphicCuspIdentification`: `A.exponential` at the horocyclic representative versus
+  `nativeHolomorphicCuspIdentification_formula`, with `nativeAffineGauge = L(nativeCuspPolynomial)`);
+  then `annular_formula` and the definition of `nativeBoundaryComparison`. The private
+  `annularEmbedding_mk` re-proves the private landed `nativeAnnularEmbedding_mk` of
+  `AnnularComparison.lean` from public lemmas (for the ledger: that lemma could be made public).
+- Focused check: `lake.sh build Center.Native.Complex.CuspFraming` — `Build completed successfully
+  (9147 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9768 jobs. No warning in the
+  module. Axioms: `[propext, Classical.choice, Quot.sound]`.

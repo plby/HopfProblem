@@ -209,6 +209,7 @@ import Center.Native.Complex.CuspAttachment
 import Center.Native.Complex.CommonHeightCollar
 import Center.Native.Complex.CommonHeightRegluing
 import Center.Native.Complex.FilledCuspComparison
+import Center.Native.Complex.CuspFraming
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5421,3 +5422,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_at_radius
 #check @Center.Native.Complex.CuspFilling.native_filled_comparison_exists
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_exists
+
+/-! ## `Center.Native.Complex.CuspFraming` (C5-N24) -/
+#check @Center.Native.Complex.CuspFilling.native_zero_framing
+#print axioms Center.Native.Complex.CuspFilling.native_zero_framing
+#check @Center.Native.Complex.CuspFilling.attachment_annular_formula
+#print axioms Center.Native.Complex.CuspFilling.attachment_annular_formula

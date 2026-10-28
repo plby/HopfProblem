@@ -231,9 +231,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N22: commit "feat(Center): the native common-height cap comparison",
   `NativeFilledComparison`, `native_filled_comparison_at_radius`, `native_filled_comparison_exists`.
 
+- C5-N24: commit "feat(Center): the native common-height zero framing", `native_zero_framing`
+  (+ public helper `attachment_annular_formula`).
+
 ### In progress
 
-- C5-N24 (`CuspFraming.lean`), then N28.
+- C5-N28 (`CompletedCuspComparison.lean`).
 
 ### Next
 
