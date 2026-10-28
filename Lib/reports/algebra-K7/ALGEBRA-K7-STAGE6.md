@@ -134,8 +134,11 @@ All unrecorded declarations are `private` (none is consumed by another file):
 - B45: realPositiveIndex_reindex, realInertia_reindex, graph_im_det_ne (private); the identification Q_Λ = reindex (weightedForm 6) is proved locally (Center.Native.Complex.GraphNormalization.native_form_dictionary is outside the recorded import frontier)
 - B46: regularLocusOpens, regularBaseOpens, stabilizer_card_conj, stabilizer_card, regular_iff_coordinate (private); the atlases are the open-subset structures of baseAtlas resp. coarseBaseAtlas
 
-Where a C3 lemma was private (`nativeDeck_period_covariance`, `nativeCuspRegular_bounded`,
-`nativePeriod_holomorphic`), its short proof is repeated privately (B35, B40, B33 `hol_periodMap`).
+Where a C3 lemma was private (`nativeDeck_period_covariance`, `nativeCuspRegular_bounded`), its
+short proof is repeated privately (B35, B40). B33's `hol_periodMap` is not a repetition: it
+generalises C3's private `nativePeriod_holomorphic` (the native triple `scalarLift`,
+`firstAffineFunction`, `shiftedSecond c`) to an arbitrary triple of holomorphic functions on the
+upper half-plane (see "For the ledger").
 
 ## Import changes
 
@@ -187,8 +190,8 @@ Head after B46: `160bc3da` (42 commits on 146a7854; B01–B03, B11 reuse only; B
   `converted_finite_powers` precedes `converted_lift_powers` (B27), `rebased_algebra` precedes
   `rebased_upper_triple` (B36). Signatures are unchanged.
 - Recorded hypotheses the proofs do not use are kept (linter `unusedVariables`/`unusedSectionVars`):
-  N06 `hQ`, `hn`; N08 `hm`, `hχ`; N14 `[FiniteDimensional ℂ E]` in `compact_pair_quotient`; N15
-  `hp` in `conjugacy_free_proper`; N25 `hc` in `inverse_generator_covariance`; N36 `hc` in
+  N06 `hQ`, `hn`; N08 `hm`, `hχ`; N14 `[FiniteDimensional ℂ E]` in `compact_pair_quotient`;
+  N25 `hc` in `inverse_generator_covariance`; N36 `hc` in
   `rebased_upper_triple`; and the named `∀`-binders of the N41 `Dictionary` fields (`ht`, `hp`,
   `hs`, `hE`, `hf`).
 - `windingTransport` (N32) is the quotient map of `λ ↦ -C M₀⁻¹ λ` (`Submodule.Quotient.equiv`);
@@ -202,6 +205,19 @@ Head after B46: `160bc3da` (42 commits on 146a7854; B01–B03, B11 reuse only; B
   recorded import frontier.
 - N47: see the return above; the record should be split (covers, pullback and definitions are
   provable now) and the marking statement given an accepted textbook proof.
+- Candidate Lib promotion: the private `hol_periodMap` (B33, `PeriodConvention.lean`) — the period
+  map `z ↦ nativePeriodMap (t z) (u z) (v z)` of any holomorphic triple `t u v` on the upper
+  half-plane is holomorphic. It generalises C3's private `nativePeriod_holomorphic`, which would
+  become its instance.
+- FREE records without a consumer in the landed K7 tree (ruling (g)/`Unused` decision at the next
+  amendment): N05 (`Realification.lean`), N06's `antisymplectic_hermitian`, N08, N09
+  (`Marking.lean`), N10's `reverseRebase`/`cocycle_reverse_rebase` family, N12 (until N47 lands)
+  and N14. The two corresponding imports of `PeriodConvention.lean`
+  (`Lib.LinearAlgebra.Complex.Realification` for N05, `Lib.LinearAlgebra.AffineSpace.Marking` for
+  N08/N09) are frontier-only: recorded in the production frontier, but no landed proof uses them.
+- `Dictionary.parameter_transport` (N41) binds `∀ (c a : ℂ)`, shadowing the structure parameter
+  `c`, exactly as recorded. The field is strictly stronger than the unshadowed one and harmless;
+  rename the bound variable at the next amendment.
 
 ## For the owner
 
