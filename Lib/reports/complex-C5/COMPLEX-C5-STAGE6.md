@@ -516,3 +516,30 @@ The two large FREE flow constructions `N20` (relative deformation of the filled 
 lift near a normal-crossing fibre) remain to be done; both are independent of the return.
 
 Model: Claude Opus 5.5; effort: high.
+
+## Integration and review fixes 2026-10-28
+
+Fix seat: Claude Opus 5.5, effort high (fresh agent; brief `fix-stage6-complex-C5.md`). Start: merge head
+`3e233aeb` (center/native `bfe3ccb8` merged into this branch; `git merge-base --is-ancestor bfe3ccb8 HEAD` holds).
+
+### Integration of the landed C3/K6 amendment forms
+
+The merged head built unchanged: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`
+— `Build completed successfully (10146 jobs).` Reason: no C5 source calls any declaration whose form changed
+(recert §4 table, column "new"). Checked by grep over every `.lean` file this branch adds or changes:
+
+- C3 N11 `sphere_torsor_translate`, N19 `differentialRatio*` / `sphereMap_meromorphic_coordinate` /
+  `squareRoot_character_from_order`, N21 ratio constructor, N22 `firstAffineFunction_root_sign_independent`,
+  N27 `finite_quotient_characters`, N33 `nativeAffineGauge_peripheral`, N41
+  `nativeRadialBaseChange_not_holomorphic` and the retired `real_valued_holomorphic_constant` (now
+  `Unused/Geometry/Complex/Surface/RealValued.lean`), K6 N35/N38/N43/N44/N46: 0 call sites in C5 code (the
+  only hits are the merged audit probes of the suppliers themselves). C5-N18 (`CuspObstruction.lean:202–255`)
+  uses `firstAffineFunction` / `firstAffineFunction_spec` (unchanged) and Mathlib's
+  `convex_halfSpace_im_gt`, not the N41 helper.
+- C3 N28 `nativeOpenFibre_complex` (`Center/Native/Complex/PeriodOpenCenter.lean:99`) now concludes the final
+  `Bihol … (nativeOpenFibreHomeomorph z) ∧ Hol (fibreTorusAtlas …).charts b.charts (Quotient.mk _)`. C5-N14 adopts
+  it (no own declaration); no C5 declaration consumes it, so no `.1` projection is needed. The adoption claim
+  "N14 12/12 quoted declarations matched" above refers to the ledger quotation at `e2d5b666…`; at the merged
+  head this one declaration carries the strengthened conclusion of the recert's new column.
+
+Source changes: none (0 call-site edits). Commit: receipt only.
