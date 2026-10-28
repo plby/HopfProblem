@@ -4542,3 +4542,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.period_charts_biholomorphic
 #check @Center.Native.PeriodConvention.native_affine_coordinates
 #print axioms Center.Native.PeriodConvention.native_affine_coordinates
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N34) -/
+#check @Center.Native.PeriodConvention.upstairs_comparison
+#print axioms Center.Native.PeriodConvention.upstairs_comparison

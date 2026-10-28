@@ -1597,5 +1597,146 @@ theorem native_affine_coordinates (c : ℂ) (hc : AdmissibleConstant c) (z : Upp
     change nativePeriodMap _ _ _ (realForm.embed (x + realVec lam)) = _
     rw [map_add, map_add, hw]
     rfl
+
+private theorem hol_comp {E₁ E₂ E₃ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] [NormedAddCommGroup E₃] [NormedSpace ℂ E₃]
+    {X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+    (a : ChartedSpace E₁ X) (b : ChartedSpace E₂ Y) (c : ChartedSpace E₃ Z) {f : X → Y} {g : Y → Z}
+    (hf : Hol a b f) (hg : Hol b c g) : Hol a c (g ∘ f) := by
+  let _ := a; let _ := b; let _ := c
+  exact ContMDiff.comp (I' := 𝓘(ℂ, E₂)) hg hf
+
+private theorem hol_fibre_linear (M : UpperHalfPlane → Matrix (Fin 2) (Fin 2) ℂ)
+    (hM : ∀ i j, Hol baseAtlas.charts complexCharts (fun z => M z i j)) :
+    Hol standardFibreAtlas.charts standardFibreAtlas.charts
+      (fun q : UpperHalfPlane × (Fin 2 → ℂ) => (q.1, (M q.1).mulVec q.2)) := by
+  let _ := baseAtlas.charts
+  let _ := standardFibreAtlas.charts
+  change ContMDiff 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 1 _
+  rw [modelWithCornersSelf_prod]
+  refine contMDiff_fst.prodMk ?_
+  apply contMDiff_pi_space.mpr
+  intro i
+  have hc : ∀ j : Fin 2, ContMDiff (𝓘(ℂ, ℂ).prod 𝓘(ℂ, Fin 2 → ℂ)) 𝓘(ℂ, ℂ) 1
+      (fun q : UpperHalfPlane × (Fin 2 → ℂ) => M q.1 i j * q.2 j) := fun j =>
+    ((hM i j).comp contMDiff_fst).mul
+      ((ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin 2 => ℂ) j).contMDiff.comp contMDiff_snd)
+  exact ((hc 0).add (hc 1)).congr fun q => by simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- The total marking `(z, x) ↦ (z, J x)` is biholomorphic between the native and the converted
+period structures; in period charts it is `(z, w) ↦ (z, R_J(p(z)) w)`, and it conjugates lattice
+translations by `λ` into those by `J λ`. -/
+theorem upstairs_comparison (c : ℂ) (hc : AdmissibleConstant c) :
+    Bihol (vectorAtlas (constructedPeriodInput c hc).periods).charts
+      (vectorAtlas (convertedPeriods c hc)).charts totalMarking ∧
+    (∀ z w, convertedPeriodChart c hc (totalMarking ((nativePeriodChart c hc).symm (z,w))) =
+      (z,(conversionMultiplier (nativeTriple c z)).mulVec w)) ∧
+    (∀ lam : Λ, totalMarking*translationHomeo lam*totalMarking = translationHomeo (markingInvolution.mulVec lam)) := by
+  have hne : ∀ z, (nativeTriple c z).1 ≠ 0 := fun z h =>
+    upperTriple_im_ne c z (by rw [h, Complex.zero_im])
+  have hJc : ∀ y, markingComplex y = (markingInvolution.map (Int.cast : ℤ → ℂ)).mulVec y :=
+    fun y => (marking_coordinates 0 y).2
+  have hJJ : (markingInvolution.map (Int.cast : ℤ → ℂ)) * (markingInvolution.map (Int.cast : ℤ → ℂ)) = 1 := by
+    rw [← castC_mul, markingInvolution_identities.1]
+    exact Matrix.map_one _ Int.cast_zero Int.cast_one
+  have hembJ : ∀ x : E 4, realForm.embed (markingReal x) =
+      (markingInvolution.map (Int.cast : ℤ → ℂ)).mulVec (realForm.embed x) := by
+    intro x
+    rw [(marking_coordinates x 0).1, embed_realMat]
+  -- the marking in period charts
+  have hform : ∀ z (x : E 4), convertedPeriodChart c hc (totalMarking (z, x)) =
+      (z, (conversionMultiplier (nativeTriple c z)).mulVec
+        (nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (realForm.embed x))) := by
+    intro z x
+    rw [totalMarking_apply, (period_charts_apply c hc _ _).2]
+    refine Prod.ext rfl ?_
+    change (periodMatrix (conversion (nativeTriple c z)).1 (conversion (nativeTriple c z)).2.1
+      (conversion (nativeTriple c z)).2.2).mulVec (realForm.embed (markingReal x)) = _
+    rw [(conversion_normalized _ (hne z)).2.2.1, hembJ, Matrix.mulVec_mulVec, Matrix.mul_assoc,
+      hJJ, Matrix.mul_one, ← Matrix.mulVec_mulVec]
+    rfl
+  have h2 : ∀ z w, convertedPeriodChart c hc (totalMarking ((nativePeriodChart c hc).symm (z,w))) =
+      (z,(conversionMultiplier (nativeTriple c z)).mulVec w) := by
+    intro z w
+    have hzx : (nativePeriodChart c hc).symm (z,w) = (z, ((nativePeriodChart c hc).symm (z,w)).2) :=
+      Prod.ext rfl rfl
+    have hw := (nativePeriodChart c hc).apply_symm_apply (z,w)
+    rw [hzx, (period_charts_apply c hc _ _).1] at hw
+    have hw2 := congrArg Prod.snd hw
+    simp only at hw2
+    rw [hzx, hform, hw2]
+  have h3 : ∀ lam : Λ, totalMarking*translationHomeo lam*totalMarking =
+      translationHomeo (markingInvolution.mulVec lam) := by
+    intro lam
+    refine Homeomorph.ext fun ⟨z, x⟩ => ?_
+    simp only [Homeomorph.mul_apply, totalMarking_apply, translationHomeo_apply]
+    refine Prod.ext rfl ?_
+    change markingReal (markingReal x + realVec lam) = x + realVec (markingInvolution.mulVec lam)
+    rw [map_add, marking_involutive.1 x, marking_involutive.2.2 lam]
+  refine ⟨?_, h2, h3⟩
+  -- biholomorphy through the period charts
+  have hP := period_charts_biholomorphic c hc
+  have hR : ∀ i j, Hol baseAtlas.charts complexCharts
+      (fun z => conversionMultiplier (nativeTriple c z) i j) := by
+    obtain ⟨ht, hu, -, -⟩ := nativeTriple_spec c hc
+    have hinv : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => (scalarLift z)⁻¹) :=
+      ContMDiff.inv₀ ht fun z => hne z
+    intro i j
+    fin_cases i <;> fin_cases j
+    · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => -1 / scalarLift z)
+      simpa [div_eq_mul_inv] using hinv.neg
+    · exact contMDiff_const
+    · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => (1 - firstAffineFunction z) / scalarLift z)
+      have h : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => (1 - firstAffineFunction z) * (scalarLift z)⁻¹) :=
+        (contMDiff_const.sub hu).mul hinv
+      simpa [div_eq_mul_inv] using h
+    · exact contMDiff_const
+  have hK : ∀ i j, Hol baseAtlas.charts complexCharts
+      (fun z => conversionFinalBlock (nativeTriple c z) i j) := by
+    obtain ⟨ht, hu, -, -⟩ := nativeTriple_spec c hc
+    intro i j
+    fin_cases i <;> fin_cases j
+    · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => -scalarLift z)
+      exact ht.neg
+    · exact contMDiff_const
+    · change ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 (fun z => 1 - firstAffineFunction z)
+      exact contMDiff_const.sub hu
+    · exact contMDiff_const
+  have hRK : ∀ z, conversionFinalBlock (nativeTriple c z) * conversionMultiplier (nativeTriple c z) = 1 :=
+    fun z => by
+      rw [← (conversion_normalized _ (hne z)).2.1]
+      exact Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 (by
+        rw [(conversion_normalized _ (hne z)).1]; exact neg_ne_zero.2 (hne z)))
+  have hfun1 : (totalMarking : Total 4 → Total 4) = (convertedPeriodChart c hc).symm ∘
+      (fun q : UpperHalfPlane × (Fin 2 → ℂ) => (q.1, (conversionMultiplier (nativeTriple c q.1)).mulVec q.2)) ∘
+      nativePeriodChart c hc := by
+    funext p
+    simp only [Function.comp_apply]
+    rw [(convertedPeriodChart c hc).eq_symm_apply, ← h2, Homeomorph.symm_apply_apply]
+  have hfun2 : (totalMarking.symm : Total 4 → Total 4) = (nativePeriodChart c hc).symm ∘
+      (fun q : UpperHalfPlane × (Fin 2 → ℂ) => (q.1, (conversionFinalBlock (nativeTriple c q.1)).mulVec q.2)) ∘
+      convertedPeriodChart c hc := by
+    have hMM : ∀ p, totalMarking (totalMarking p) = p := fun p =>
+      congrArg (fun f : Total 4 ≃ₜ Total 4 => f p) totalMarking_sq
+    have hMs : ∀ p, totalMarking.symm p = totalMarking p := fun p => by
+      rw [Homeomorph.symm_apply_eq, hMM]
+    funext p
+    simp only [Function.comp_apply]
+    rw [(nativePeriodChart c hc).eq_symm_apply, hMs]
+    set q := nativePeriodChart c hc (totalMarking p) with hq
+    have hq' : totalMarking ((nativePeriodChart c hc).symm q) = p := by
+      rw [hq, Homeomorph.symm_apply_apply, hMM]
+    have h := h2 q.1 q.2
+    rw [show ((q.1, q.2) : UpperHalfPlane × (Fin 2 → ℂ)) = q from rfl, hq'] at h
+    rw [h]
+    refine Prod.ext rfl ?_
+    change q.2 = conversionFinalBlock (nativeTriple c q.1) *ᵥ
+      (conversionMultiplier (nativeTriple c q.1) *ᵥ q.2)
+    rw [Matrix.mulVec_mulVec, hRK, Matrix.one_mulVec]
+  have hA := hol_comp _ _ _ (hol_comp _ _ _ hP.1.1 (hol_fibre_linear _ hR)) hP.2.2
+  have hB := hol_comp _ _ _ (hol_comp _ _ _ hP.2.1 (hol_fibre_linear _ hK)) hP.1.2
+  rw [← hfun1] at hA
+  rw [← hfun2] at hB
+  exact ⟨hA, hB⟩
 end Center.Native.PeriodConvention
 end
