@@ -15712,3 +15712,26 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.logarithm_descent_iff
 #check @RiemannSurface.holomorphic_log_descent
 #print axioms RiemannSurface.holomorphic_log_descent
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N36) -/
+
+#check @RiemannSurface.PathCover
+#print axioms RiemannSurface.PathCover
+#check @RiemannSurface.pathCoverNeighborhood
+#print axioms RiemannSurface.pathCoverNeighborhood
+#check @RiemannSurface.pathCoverTopology
+#print axioms RiemannSurface.pathCoverTopology
+#check @RiemannSurface.pathCoverBase
+#print axioms RiemannSurface.pathCoverBase
+#check @RiemannSurface.pathCoverProjection
+#print axioms RiemannSurface.pathCoverProjection
+#check @RiemannSurface.pathCoverAtlas
+#print axioms RiemannSurface.pathCoverAtlas
+#check @RiemannSurface.universal_path_cover
+#print axioms RiemannSurface.universal_path_cover
+#check @RiemannSurface.intermediateMap
+#print axioms RiemannSurface.intermediateMap
+#check @RiemannSurface.intermediate_cover
+#print axioms RiemannSurface.intermediate_cover
+#check @RiemannSurface.holomorphic_cover_localInverse
+#print axioms RiemannSurface.holomorphic_cover_localInverse

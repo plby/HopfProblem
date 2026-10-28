@@ -9,6 +9,9 @@ import Lib.Topology.Covering.StabilizerNeighborhood
 import Lib.Topology.Covering.Quotient
 import Lib.Topology.Homotopy.PuncturedPlaneCyclic
 import Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Pushout
+import Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover
+import Lib.Geometry.Complex.Surface.BranchedCover
+import Lib.Topology.Homotopy.QuotientCoveringSpace
 
 /-!
 # Quotients and covers of Riemann surfaces
@@ -410,6 +413,685 @@ theorem surface_cover_prerequisites : PathConnectedSpace S ∧ LocallyPathConnec
   exact SimplyConnectedSpace.ofContractible _
 
 end N34
+
+section N36
+variable {B : Type s} [TopologicalSpace B]
+abbrev PathCover (b : B) := Σ y : B, Path.Homotopic.Quotient b y
+def pathCoverNeighborhood (b : B) (x : PathCover b) (V : TopologicalSpace.Opens B) : Set (PathCover b) :=
+  {z | ∃ q : Path x.1 z.1, Set.range q ⊆ V ∧ z.2 = x.2.trans (Path.Homotopic.Quotient.mk q)}
+def pathCoverTopology (b : B) : TopologicalSpace (PathCover b) :=
+  TopologicalSpace.generateFrom {O | ∃ x : PathCover b, ∃ V : TopologicalSpace.Opens B,
+    x.1 ∈ V ∧ SimplyConnectedSpace V ∧ O = pathCoverNeighborhood b x V}
+attribute [local instance] pathCoverTopology
+def pathCoverBase (b : B) : PathCover b := ⟨b, Path.Homotopic.Quotient.refl b⟩
+def pathCoverProjection (b : B) : PathCover b → B := Sigma.fst
+
+private theorem self_mem_neighborhood {b : B} (x : PathCover b) {V : TopologicalSpace.Opens B}
+    (hx : x.1 ∈ V) : x ∈ pathCoverNeighborhood b x V :=
+  ⟨Path.refl x.1, Set.range_subset_iff.2 fun _ => hx, by
+    rw [Path.Homotopic.Quotient.mk_refl, Path.Homotopic.Quotient.trans_refl]⟩
+
+private theorem neighborhood_fst {b : B} {x z : PathCover b} {V : TopologicalSpace.Opens B}
+    (hz : z ∈ pathCoverNeighborhood b x V) : z.1 ∈ V := by
+  obtain ⟨q, hq, -⟩ := hz
+  have := hq ⟨1, rfl⟩
+  rwa [Path.target] at this
+
+private theorem neighborhood_mono {b : B} {x z : PathCover b} {W V : TopologicalSpace.Opens B}
+    (hz : z ∈ pathCoverNeighborhood b x W) (hVW : V ≤ W) :
+    pathCoverNeighborhood b z V ⊆ pathCoverNeighborhood b x W := by
+  obtain ⟨r, hr, hzr⟩ := hz
+  rintro w ⟨q, hq, hwq⟩
+  refine ⟨r.trans q, ?_, ?_⟩
+  · rw [Path.trans_range]
+    exact Set.union_subset hr (hq.trans hVW)
+  · rw [hwq, hzr, Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.mk_trans]
+
+/-- Coordinate discs are simply connected. -/
+private theorem exists_simply_connected [ChartedSpace ℂ B] (x : B) (W : Set B) (hW : IsOpen W)
+    (hx : x ∈ W) : ∃ V : TopologicalSpace.Opens B, x ∈ V ∧ (V : Set B) ⊆ W ∧
+      SimplyConnectedSpace V := by
+  set φ := chartAt ℂ x
+  have hT : IsOpen (φ.target ∩ φ.symm ⁻¹' W) := φ.continuousOn_symm.isOpen_inter_preimage
+    φ.open_target hW
+  have hmem : φ x ∈ φ.target ∩ φ.symm ⁻¹' W :=
+    ⟨φ.map_source (mem_chart_source ℂ x), by simpa [φ.left_inv (mem_chart_source ℂ x)] using hx⟩
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hT _ hmem
+  have hsub : Metric.ball (φ x) r ⊆ φ.target := fun z hz => (hball hz).1
+  have hopen : IsOpen (φ.symm '' Metric.ball (φ x) r) := by
+    rw [φ.symm_image_eq_source_inter_preimage hsub]
+    exact φ.continuousOn.isOpen_inter_preimage φ.open_source Metric.isOpen_ball
+  refine ⟨⟨_, hopen⟩, ⟨φ x, Metric.mem_ball_self hr, φ.left_inv (mem_chart_source ℂ x)⟩,
+    by rintro _ ⟨z, hz, rfl⟩; exact (hball hz).2, ?_⟩
+  change IsSimplyConnected (φ.symm '' Metric.ball (φ x) r)
+  have hemb := φ.symm.isOpenEmbedding_restrict.isEmbedding
+  have himg : φ.symm '' Metric.ball (φ x) r =
+      (φ.symm.source.domRestrict φ.symm) '' ((↑) ⁻¹' Metric.ball (φ x) r) := by
+    ext y
+    constructor
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨⟨z, hsub hz⟩, hz, rfl⟩
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨z, hz, rfl⟩
+  rw [himg, hemb.isSimplyConnected_image]
+  have hval : ((↑) : φ.symm.source → ℂ) '' ((↑) ⁻¹' Metric.ball (φ x) r) =
+      Metric.ball (φ x) r := by
+    rw [Subtype.image_preimage_coe]
+    exact Set.inter_eq_right.2 hsub
+  rw [← Topology.IsEmbedding.subtypeVal.isSimplyConnected_image, hval]
+  have := (convex_ball (φ x) r).contractibleSpace (Metric.nonempty_ball.2 hr)
+  exact SimplyConnectedSpace.ofContractible _
+
+/-- A path inside a simply connected open set. -/
+private def innerPath {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V) {a c : B}
+    (ha : a ∈ V) (hc : c ∈ V) : Path a c :=
+  (PathConnectedSpace.somePath (⟨a, ha⟩ : V) ⟨c, hc⟩).map continuous_subtype_val
+
+private theorem innerPath_range {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V)
+    {a c : B} (ha : a ∈ V) (hc : c ∈ V) : Set.range (innerPath hV ha hc) ⊆ V := by
+  rintro _ ⟨t, rfl⟩
+  exact (PathConnectedSpace.somePath (⟨a, ha⟩ : V) ⟨c, hc⟩ t).2
+
+/-- Paths inside a simply connected open set are homotopic. -/
+private theorem class_eq_of_range {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V)
+    {a c : B} (p q : Path a c) (hp : Set.range p ⊆ V) (hq : Set.range q ⊆ V) :
+    Path.Homotopic.Quotient.mk p = Path.Homotopic.Quotient.mk q :=
+  Path.Homotopic.Quotient.eq.2 (SimplyConnectedCover.homotopic_of_mem hV p q
+    (fun t => hp ⟨t, rfl⟩) (fun t => hq ⟨t, rfl⟩))
+
+private theorem isBasis_neighborhoods [ChartedSpace ℂ B] (b : B) :
+    TopologicalSpace.IsTopologicalBasis {O : Set (PathCover b) | ∃ x : PathCover b,
+      ∃ V : TopologicalSpace.Opens B, x.1 ∈ V ∧ SimplyConnectedSpace V ∧
+        O = pathCoverNeighborhood b x V} where
+  exists_subset_inter := by
+    rintro _ ⟨x₁, W₁, hx₁, -, rfl⟩ _ ⟨x₂, W₂, hx₂, -, rfl⟩ z ⟨hz₁, hz₂⟩
+    obtain ⟨V, hzV, hVW, hV⟩ := exists_simply_connected z.1 ((W₁ : Set B) ∩ W₂)
+      (W₁.isOpen.inter W₂.isOpen) ⟨neighborhood_fst hz₁, neighborhood_fst hz₂⟩
+    exact ⟨_, ⟨z, V, hzV, hV, rfl⟩, self_mem_neighborhood z hzV,
+      fun w hw => ⟨neighborhood_mono hz₁ (fun y hy => (hVW hy).1) hw,
+        neighborhood_mono hz₂ (fun y hy => (hVW hy).2) hw⟩⟩
+  sUnion_eq := by
+    refine Set.eq_univ_of_forall fun z => ?_
+    obtain ⟨V, hzV, -, hV⟩ := exists_simply_connected z.1 Set.univ isOpen_univ trivial
+    exact ⟨_, ⟨z, V, hzV, hV, rfl⟩, self_mem_neighborhood z hzV⟩
+  eq_generateFrom := rfl
+
+private theorem neighborhood_isOpen {b : B} (x : PathCover b) {V : TopologicalSpace.Opens B}
+    (hx : x.1 ∈ V) (hV : SimplyConnectedSpace V) : IsOpen (pathCoverNeighborhood b x V) :=
+  TopologicalSpace.isOpen_generateFrom_of_mem ⟨x, V, hx, hV, rfl⟩
+
+private theorem neighborhood_mem_nhds {b : B} (x : PathCover b) {V : TopologicalSpace.Opens B}
+    (hx : x.1 ∈ V) (hV : SimplyConnectedSpace V) : pathCoverNeighborhood b x V ∈ 𝓝 x :=
+  (neighborhood_isOpen x hx hV).mem_nhds (self_mem_neighborhood x hx)
+
+/-- Every neighbourhood of a point contains one of its continuation neighbourhoods. -/
+private theorem exists_neighborhood_subset [ChartedSpace ℂ B] {b : B} {z : PathCover b}
+    {S : Set (PathCover b)} (hS : S ∈ 𝓝 z) : ∃ V : TopologicalSpace.Opens B, z.1 ∈ V ∧
+      SimplyConnectedSpace V ∧ pathCoverNeighborhood b z V ⊆ S := by
+  obtain ⟨_, ⟨x, W, -, hW, rfl⟩, hz, hsub⟩ := (isBasis_neighborhoods b).mem_nhds_iff.1 hS
+  exact ⟨W, neighborhood_fst hz, hW, (neighborhood_mono hz le_rfl).trans hsub⟩
+
+private theorem tendsto_pathCover [ChartedSpace ℂ B] {b : B} {Y : Type*} {l : Filter Y}
+    {f : Y → PathCover b} {z : PathCover b}
+    (h : ∀ V : TopologicalSpace.Opens B, z.1 ∈ V → SimplyConnectedSpace V →
+      ∀ᶠ y in l, f y ∈ pathCoverNeighborhood b z V) :
+    Filter.Tendsto f l (𝓝 z) := by
+  intro S hS
+  obtain ⟨V, hzV, hV, hsub⟩ := exists_neighborhood_subset hS
+  exact Filter.mem_of_superset (h V hzV hV) fun y hy => hsub hy
+
+private theorem continuous_pathCoverProjection [ChartedSpace ℂ B] (b : B) :
+    Continuous (pathCoverProjection b) := by
+  rw [continuous_iff_continuousAt]
+  intro z U hU
+  obtain ⟨W, hWU, hWo, hzW⟩ := mem_nhds_iff.1 hU
+  obtain ⟨V, hzV, hVW, hV⟩ := exists_simply_connected z.1 W hWo hzW
+  exact Filter.mem_map.2 (Filter.mem_of_superset (neighborhood_mem_nhds z hzV hV)
+    fun w hw => hWU (hVW (neighborhood_fst hw)))
+
+/-- The point of the sheet through `z` over `v`. -/
+private def sheet {b : B} (z : PathCover b) {V : TopologicalSpace.Opens B}
+    (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) (v : B) : PathCover b := by
+  classical
+  exact if hv : v ∈ V then ⟨v, z.2.trans (Path.Homotopic.Quotient.mk (innerPath hV hz hv))⟩ else z
+
+private theorem sheet_of_mem {b : B} (z : PathCover b) {V : TopologicalSpace.Opens B}
+    (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) {v : B} (hv : v ∈ V) :
+    sheet z hV hz v = ⟨v, z.2.trans (Path.Homotopic.Quotient.mk (innerPath hV hz hv))⟩ := by
+  simp [sheet, hv]
+
+private theorem sheet_mem {b : B} (z : PathCover b) {V : TopologicalSpace.Opens B}
+    (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) {v : B} (hv : v ∈ V) :
+    sheet z hV hz v ∈ pathCoverNeighborhood b z V := by
+  rw [sheet_of_mem z hV hz hv]
+  exact ⟨innerPath hV hz hv, innerPath_range hV hz hv, rfl⟩
+
+/-- Points of a continuation neighbourhood are determined by their projection. -/
+private theorem eq_sheet {b : B} (z : PathCover b) {V : TopologicalSpace.Opens B}
+    (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) {w : PathCover b}
+    (hw : w ∈ pathCoverNeighborhood b z V) : sheet z hV hz w.1 = w := by
+  obtain ⟨q, hq, hwq⟩ := hw
+  have hw1 : w.1 ∈ V := neighborhood_fst ⟨q, hq, hwq⟩
+  rw [sheet_of_mem z hV hz hw1]
+  refine Sigma.ext rfl (heq_of_eq ?_)
+  rw [hwq, class_eq_of_range hV _ q (innerPath_range hV hz hw1) hq]
+
+private theorem continuousOn_sheet [ChartedSpace ℂ B] {b : B} (z : PathCover b)
+    {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) :
+    ContinuousOn (sheet z hV hz) V := by
+  intro v hv
+  refine tendsto_pathCover fun V' hv' hV' => ?_
+  rw [sheet_of_mem z hV hz hv] at hv'
+  obtain ⟨D, hvD, hDsub, hD⟩ := exists_simply_connected v ((V : Set B) ∩ V')
+    (V.isOpen.inter V'.isOpen) ⟨hv, hv'⟩
+  filter_upwards [nhdsWithin_le_nhds (D.isOpen.mem_nhds hvD)] with v' hv'D
+  have hv'V : v' ∈ V := (hDsub hv'D).1
+  rw [sheet_of_mem z hV hz hv'V, sheet_of_mem z hV hz hv]
+  refine ⟨innerPath hD hvD hv'D, (innerPath_range hD hvD hv'D).trans fun y hy => (hDsub hy).2, ?_⟩
+  change z.2.trans _ = (z.2.trans _).trans _
+  rw [Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.mk_trans]
+  congr 1
+  refine class_eq_of_range hV _ _ (innerPath_range hV hz hv'V) ?_
+  rw [Path.trans_range]
+  exact Set.union_subset (innerPath_range hV hz hv)
+    ((innerPath_range hD hvD hv'D).trans fun y hy => (hDsub hy).1)
+
+/-- The sheet through `z` over a simply connected open set, as a local inverse of the
+projection. -/
+private def sheetHomeomorph [ChartedSpace ℂ B] {b : B} (z : PathCover b)
+    {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V) (hz : z.1 ∈ V) :
+    OpenPartialHomeomorph (PathCover b) B where
+  toFun := pathCoverProjection b
+  invFun := sheet z hV hz
+  source := pathCoverNeighborhood b z V
+  target := V
+  map_source' _ hw := neighborhood_fst hw
+  map_target' _ hv := sheet_mem z hV hz hv
+  left_inv' _ hw := eq_sheet z hV hz hw
+  right_inv' v hv := by rw [sheet_of_mem z hV hz hv]; rfl
+  open_source := neighborhood_isOpen z hz hV
+  open_target := V.isOpen
+  continuousOn_toFun := (continuous_pathCoverProjection b).continuousOn
+  continuousOn_invFun := continuousOn_sheet z hV hz
+
+private theorem isLocalHomeomorph_pathCoverProjection [ChartedSpace ℂ B] (b : B) :
+    IsLocalHomeomorph (pathCoverProjection b) := by
+  intro z
+  obtain ⟨V, hzV, -, hV⟩ := exists_simply_connected z.1 Set.univ isOpen_univ trivial
+  exact ⟨sheetHomeomorph z hV hzV, self_mem_neighborhood z hzV, rfl⟩
+
+def pathCoverAtlas [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B] (b : B) :
+    ComplexGeometry.Atlas ℂ (PathCover b) :=
+  Classical.choose (ComplexGeometry.liftGerm_localHomeomorph_atlas
+    ⟨inferInstance, inferInstance⟩ (pathCoverProjection b) (isLocalHomeomorph_pathCoverProjection b))
+
+private theorem pathCoverAtlas_hol [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B] (b : B) :
+    ComplexGeometry.Hol (pathCoverAtlas b).charts (inferInstance : ChartedSpace ℂ B)
+      (pathCoverProjection b) :=
+  Classical.choose_spec (ComplexGeometry.liftGerm_localHomeomorph_atlas
+    ⟨inferInstance, inferInstance⟩ (pathCoverProjection b) (isLocalHomeomorph_pathCoverProjection b))
+
+private theorem quotient_trans_left_cancel {x y z : B} (a : Path.Homotopic.Quotient x y)
+    {c c' : Path.Homotopic.Quotient y z} (h : a.trans c = a.trans c') : c = c' := by
+  have := congrArg (fun d => a.symm.trans d) h
+  simpa [← Path.Homotopic.Quotient.trans_assoc] using this
+
+private theorem quotient_trans_right_cancel {x y z : B} {a a' : Path.Homotopic.Quotient x y}
+    (c : Path.Homotopic.Quotient y z) (h : a.trans c = a'.trans c) : a = a' := by
+  have := congrArg (fun d => d.trans c.symm) h
+  simpa [Path.Homotopic.Quotient.trans_assoc] using this
+
+/-- Prepending loops at the base point: the deck action on the path cover. -/
+private abbrev prependAction (b : B) : MulAction (FundamentalGroup B b)ᵐᵒᵖ (PathCover b) where
+  smul a z := ⟨z.1, a.unop.trans z.2⟩
+  one_smul z := by
+    change (⟨z.1, Path.Homotopic.Quotient.trans (Path.Homotopic.Quotient.refl b) z.2⟩ :
+      PathCover b) = z
+    rw [Path.Homotopic.Quotient.refl_trans]
+  mul_smul a c z := by
+    change (⟨z.1, Path.Homotopic.Quotient.trans (a.unop.trans c.unop) z.2⟩ : PathCover b) =
+      ⟨z.1, a.unop.trans (c.unop.trans z.2)⟩
+    rw [Path.Homotopic.Quotient.trans_assoc]
+
+attribute [local instance] prependAction
+
+private theorem prepend_apply {b : B} (a : (FundamentalGroup B b)ᵐᵒᵖ) (z : PathCover b) :
+    a • z = ⟨z.1, a.unop.trans z.2⟩ := rfl
+
+private theorem prepend_mem {b : B} (a : (FundamentalGroup B b)ᵐᵒᵖ) {z w : PathCover b}
+    {V : TopologicalSpace.Opens B} (hw : w ∈ pathCoverNeighborhood b z V) :
+    a • w ∈ pathCoverNeighborhood b (a • z) V := by
+  obtain ⟨q, hq, hwq⟩ := hw
+  refine ⟨q, hq, ?_⟩
+  change a.unop.trans w.2 = (a.unop.trans z.2).trans _
+  rw [hwq]
+  exact (Path.Homotopic.Quotient.trans_assoc _ _ _).symm
+
+private theorem continuous_prepend [ChartedSpace ℂ B] {b : B} (a : (FundamentalGroup B b)ᵐᵒᵖ) :
+    Continuous fun z : PathCover b => a • z := by
+  rw [continuous_iff_continuousAt]
+  intro z
+  refine tendsto_pathCover fun V hV hV' => ?_
+  filter_upwards [neighborhood_mem_nhds z hV hV'] with w hw
+  exact prepend_mem a hw
+
+/-- A deck translate meeting a continuation neighbourhood is trivial. -/
+private theorem prepend_disjoint {b : B} (z : PathCover b) {V : TopologicalSpace.Opens B}
+    (hV : SimplyConnectedSpace V) (a : (FundamentalGroup B b)ᵐᵒᵖ) {w : PathCover b}
+    (hw : w ∈ pathCoverNeighborhood b z V) (haw : a • w ∈ pathCoverNeighborhood b z V) :
+    a = 1 := by
+  obtain ⟨q, hq, hwq⟩ := hw
+  obtain ⟨q', hq', hwq'⟩ := haw
+  change a.unop.trans w.2 = z.2.trans _ at hwq'
+  rw [hwq, class_eq_of_range hV q' q hq' hq, ← Path.Homotopic.Quotient.trans_assoc] at hwq'
+  have h1 := quotient_trans_right_cancel _ hwq'
+  have h2 : a.unop.trans z.2 = (Path.Homotopic.Quotient.refl b).trans z.2 := by
+    rw [h1, Path.Homotopic.Quotient.refl_trans]
+  exact MulOpposite.unop_injective (quotient_trans_right_cancel _ h2)
+
+private theorem prepend_fiber {b : B} {x y : PathCover b} (h : x.1 = y.1) :
+    ∃ a : (FundamentalGroup B b)ᵐᵒᵖ, a • y = x := by
+  obtain ⟨c, α⟩ := x
+  obtain ⟨c', β⟩ := y
+  change c = c' at h
+  subst h
+  refine ⟨MulOpposite.op (α.trans β.symm), ?_⟩
+  change (⟨c, (α.trans β.symm).trans β⟩ : PathCover b) = ⟨c, α⟩
+  rw [Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+    Path.Homotopic.Quotient.trans_refl]
+
+/-- A quotient map of the path cover whose fibres are orbits of a group of deck translations is
+a principal covering. -/
+private theorem isQuotientCoveringMap_of_orbits [ChartedSpace ℂ B] {b : B} {Y : Type*}
+    [TopologicalSpace Y] (K : Subgroup (FundamentalGroup B b)ᵐᵒᵖ) (f : PathCover b → Y)
+    (hq : IsQuotientMap f) (hfib : ∀ {x y}, f x = f y ↔ x ∈ MulAction.orbit K y) :
+    IsQuotientCoveringMap f K where
+  __ := hq
+  continuous_const_smul a := continuous_prepend (a : (FundamentalGroup B b)ᵐᵒᵖ)
+  apply_eq_iff_mem_orbit := hfib
+  disjoint z := by
+    obtain ⟨V, hzV, -, hV⟩ := exists_simply_connected z.1 Set.univ isOpen_univ trivial
+    refine ⟨_, neighborhood_mem_nhds z hzV hV, fun a ⟨_, ⟨w, hw, rfl⟩, haw⟩ => ?_⟩
+    exact Subtype.ext (prepend_disjoint z hV (a : (FundamentalGroup B b)ᵐᵒᵖ) hw haw)
+
+private theorem isQuotientCoveringMap_projection [ChartedSpace ℂ B] (b : B)
+    (hs : Surjective (pathCoverProjection b)) :
+    IsQuotientCoveringMap (pathCoverProjection b) (FundamentalGroup B b)ᵐᵒᵖ where
+  __ := (isLocalHomeomorph_pathCoverProjection b).isOpenMap.isQuotientMap
+    (continuous_pathCoverProjection b) hs
+  continuous_const_smul a := continuous_prepend a
+  apply_eq_iff_mem_orbit := fun {x y} => by
+    constructor
+    · intro h
+      obtain ⟨a, ha⟩ := prepend_fiber h
+      exact ⟨a, ha⟩
+    · rintro ⟨a, rfl⟩
+      rfl
+  disjoint z := by
+    obtain ⟨V, hzV, -, hV⟩ := exists_simply_connected z.1 Set.univ isOpen_univ trivial
+    exact ⟨_, neighborhood_mem_nhds z hzV hV, fun a ⟨_, ⟨w, hw, rfl⟩, haw⟩ =>
+      prepend_disjoint z hV a hw haw⟩
+
+/-- Monodromy of the path cover appends the path class. -/
+private def MonodromyFormula {b : B} (cov : IsCoveringMap (pathCoverProjection b)) {x y : B}
+    (γ : Path.Homotopic.Quotient x y) : Prop :=
+  ∀ (z : PathCover b) (hz : z.1 = x),
+    (cov.monodromy γ ⟨z, hz⟩).1 = ⟨y, z.2.trans (γ.cast hz rfl)⟩
+
+private theorem monodromyFormula_local [ChartedSpace ℂ B] {b : B}
+    (cov : IsCoveringMap (pathCoverProjection b)) {x y : B} (α : Path x y)
+    {V : TopologicalSpace.Opens B} (hV : SimplyConnectedSpace V) (hα : Set.range α ⊆ V) :
+    MonodromyFormula cov (Path.Homotopic.Quotient.mk α) := by
+  intro z hz
+  subst hz
+  have hz : z.1 ∈ V := by
+    have := hα ⟨0, rfl⟩
+    rwa [Path.source] at this
+  have hy : y ∈ V := by
+    have := hα ⟨1, rfl⟩
+    rwa [Path.target] at this
+  let Γ : C(unitInterval, PathCover b) := ⟨fun t => sheet z hV hz (α t),
+    (continuousOn_sheet z hV hz).comp_continuous α.continuous fun t => hα ⟨t, rfl⟩⟩
+  have hΓ : Γ = cov.liftPath α z (α.source.trans rfl) := by
+    refine (cov.eq_liftPath_iff' _).2 ⟨funext fun t => ?_, ?_⟩
+    · change (sheet z hV hz (α t)).1 = α t
+      rw [sheet_of_mem z hV hz (hα ⟨t, rfl⟩)]
+    · change sheet z hV hz (α 0) = z
+      rw [Path.source]
+      exact eq_sheet z hV hz (self_mem_neighborhood z hz)
+  change cov.liftPath α z (α.source.trans rfl) 1 = _
+  rw [← hΓ]
+  change sheet z hV hz (α 1) = _
+  rw [Path.target, sheet_of_mem z hV hz hy, Path.Homotopic.Quotient.cast_rfl_rfl,
+    class_eq_of_range hV _ α (innerPath_range hV hz hy) hα]
+
+private theorem monodromyFormula_refl {b : B} (cov : IsCoveringMap (pathCoverProjection b))
+    (x : B) : MonodromyFormula cov (Path.Homotopic.Quotient.refl x) := by
+  intro z hz
+  subst hz
+  rw [cov.monodromy_refl, Path.Homotopic.Quotient.cast_rfl_rfl,
+    Path.Homotopic.Quotient.trans_refl]
+  rfl
+
+private theorem monodromyFormula_trans {b : B} (cov : IsCoveringMap (pathCoverProjection b))
+    {x y w : B} {γ : Path.Homotopic.Quotient x y} {γ' : Path.Homotopic.Quotient y w}
+    (h : MonodromyFormula cov γ) (h' : MonodromyFormula cov γ') :
+    MonodromyFormula cov (γ.trans γ') := by
+  intro z hz
+  subst hz
+  rw [cov.monodromy_trans_apply]
+  have he := h z rfl
+  generalize cov.monodromy γ ⟨z, rfl⟩ = e at he ⊢
+  obtain ⟨⟨c, δ⟩, hc⟩ := e
+  change c = y at hc
+  subst hc
+  obtain ⟨-, hδ⟩ := Sigma.mk.inj he
+  have hδ := eq_of_heq hδ
+  have h'' := h' ⟨c, δ⟩ rfl
+  rw [h'', Path.Homotopic.Quotient.cast_rfl_rfl, Path.Homotopic.Quotient.cast_rfl_rfl]
+  change (⟨w, δ.trans γ'⟩ : PathCover b) = ⟨w, z.2.trans (γ.trans γ')⟩
+  rw [hδ, Path.Homotopic.Quotient.cast_rfl_rfl, Path.Homotopic.Quotient.trans_assoc]
+
+private theorem monodromyFormula_of_cast {b : B} (cov : IsCoveringMap (pathCoverProjection b))
+    {x y x' y' : B} (γ : Path.Homotopic.Quotient x y) (hx : x' = x) (hy : y' = y)
+    (h : MonodromyFormula cov (γ.cast hx hy)) : MonodromyFormula cov γ := by
+  subst hx
+  subst hy
+  simpa only [Path.Homotopic.Quotient.cast_rfl_rfl] using h
+
+private theorem monodromyFormula_all [ChartedSpace ℂ B] {b : B}
+    (cov : IsCoveringMap (pathCoverProjection b)) {x y : B} (γ : Path.Homotopic.Quotient x y) :
+    MonodromyFormula cov γ := by
+  induction γ using Path.Homotopic.Quotient.ind with | mk α => ?_
+  choose V hcV _ hV using fun c : B => exists_simply_connected c Set.univ isOpen_univ trivial
+  have hpre : Set.univ ⊆ ⋃ c, α ⁻¹' (V c : Set B) := fun t _ => Set.mem_iUnion.2 ⟨α t, hcV _⟩
+  obtain ⟨t, ht0, hmono, ⟨n, hn⟩, hsub⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval
+      (fun c => (V c).isOpen.preimage α.continuous) hpre
+  have hwalk : ∀ k, MonodromyFormula cov (Path.Homotopic.Quotient.mk (α.subpath 0 (t k))) := by
+    intro k
+    induction k with
+    | zero =>
+      rw [ht0, Path.subpath_self, Path.Homotopic.Quotient.mk_refl]
+      exact monodromyFormula_refl cov _
+    | succ k ih =>
+      obtain ⟨c, hc⟩ := hsub k
+      have hloc := monodromyFormula_local cov (α.subpath (t k) (t (k + 1))) (hV c) (by
+        rw [α.range_subpath_of_le _ _ (hmono (Nat.le_succ k))]
+        exact Set.image_subset_iff.2 hc)
+      have hconcat :
+          (Path.Homotopic.Quotient.mk (α.subpath 0 (t k))).trans
+              (Path.Homotopic.Quotient.mk (α.subpath (t k) (t (k + 1)))) =
+            Path.Homotopic.Quotient.mk (α.subpath 0 (t (k + 1))) := by
+        rw [← Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.eq]
+        exact ⟨Path.Homotopy.subpathTransSubpath α 0 (t k) (t (k + 1))⟩
+      rw [← hconcat]
+      exact monodromyFormula_trans cov ih hloc
+  have h := hwalk n
+  rw [hn n le_rfl, Path.subpath_zero_one, Path.Homotopic.Quotient.mk_cast] at h
+  exact monodromyFormula_of_cast cov _ α.source α.target h
+
+private theorem pathCoverProjection_surjective [ChartedSpace ℂ B] [ConnectedSpace B] (b : B) :
+    Surjective (pathCoverProjection b) := by
+  have : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
+  have : PathConnectedSpace B := pathConnectedSpace_iff_connectedSpace.2 inferInstance
+  intro y
+  exact ⟨⟨y, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath b y)⟩, rfl⟩
+
+private theorem monodromy_base [ChartedSpace ℂ B] {b : B}
+    (cov : IsCoveringMap (pathCoverProjection b)) {y : B} (γ : Path.Homotopic.Quotient b y) :
+    (cov.monodromy γ ⟨pathCoverBase b, rfl⟩).1 = ⟨y, γ⟩ := by
+  have h := monodromyFormula_all cov γ (pathCoverBase b) rfl
+  change _ = (⟨y, (Path.Homotopic.Quotient.refl b).trans (γ.cast rfl rfl)⟩ : PathCover b) at h
+  rw [Path.Homotopic.Quotient.cast_rfl_rfl] at h
+  rw [h]
+  change (⟨y, (Path.Homotopic.Quotient.refl b).trans γ⟩ : PathCover b) = _
+  rw [Path.Homotopic.Quotient.refl_trans]
+
+private theorem pathConnectedSpace_pathCover [ChartedSpace ℂ B] {b : B}
+    (cov : IsCoveringMap (pathCoverProjection b)) : PathConnectedSpace (PathCover b) := by
+  have hj : ∀ z : PathCover b, Joined (pathCoverBase b) z := fun z => by
+    obtain ⟨y, γ⟩ := z
+    have hf := monodromy_base cov γ
+    obtain ⟨Γ, -⟩ := Path.Homotopic.Quotient.mk_surjective
+      (cov.liftPathQuotient γ ⟨pathCoverBase b, rfl⟩)
+    exact hf ▸ ⟨Γ⟩
+  exact ⟨⟨pathCoverBase b⟩, fun z w => (hj z).symm.trans (hj w)⟩
+
+theorem universal_path_cover [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+    [ConnectedSpace B] (b : B) :
+    IsCoveringMap (pathCoverProjection b) ∧ Function.Surjective (pathCoverProjection b) ∧
+      SimplyConnectedSpace (PathCover b) ∧
+      ComplexGeometry.Hol (pathCoverAtlas b).charts (inferInstance : ChartedSpace ℂ B) (pathCoverProjection b) := by
+  have hs := pathCoverProjection_surjective b
+  have hp := isQuotientCoveringMap_projection b hs
+  have : PathConnectedSpace (PathCover b) := pathConnectedSpace_pathCover hp.isCoveringMap
+  refine ⟨hp.isCoveringMap, hs, ?_, pathCoverAtlas_hol b⟩
+  refine hp.simplyConnectedSpace_of_fundamentalGroupToMulOpposite_injective (x := b)
+    ⟨pathCoverBase b, rfl⟩ fun γ γ' hγ => ?_
+  have h₁ := hp.unop_fundamentalGroupToMulOpposite_smul (x := b) (e := ⟨pathCoverBase b, rfl⟩) (γ := γ)
+  have h₂ := hp.unop_fundamentalGroupToMulOpposite_smul (x := b) (e := ⟨pathCoverBase b, rfl⟩) (γ := γ')
+  rw [hγ, h₂, monodromy_base, monodromy_base] at h₁
+  obtain ⟨-, h⟩ := Sigma.mk.inj h₁
+  exact (eq_of_heq h).symm
+
+def intermediateMap {S : Type t} [TopologicalSpace S] (p : S → B) (hp : IsCoveringMap p)
+    (b : B) (s : S) (hs : p s = b) : PathCover b → S :=
+  fun z => (hp.monodromy z.2 ⟨s,hs⟩).val
+
+/-- Inside the target of a local inverse, monodromy is the local inverse. -/
+private theorem monodromy_local_inverse {S : Type t} [TopologicalSpace S] {p : S → B}
+    (hp : IsCoveringMap p) (e : OpenPartialHomeomorph S B) (he : ∀ y ∈ e.source, e y = p y)
+    {x : S} (hx : x ∈ e.source) {c y : B} (hxc : p x = c) (q : Path c y)
+    (hq : Set.range q ⊆ e.target) :
+    (hp.monodromy (Path.Homotopic.Quotient.mk q) ⟨x, hxc⟩).1 = e.symm y := by
+  subst hxc
+  let Γ : C(unitInterval, S) := ⟨fun t => e.symm (q t),
+    e.continuousOn_symm.comp_continuous q.continuous fun t => hq ⟨t, rfl⟩⟩
+  have hΓ : Γ = hp.liftPath q x (q.source.trans rfl) := by
+    refine (hp.eq_liftPath_iff' _).2 ⟨funext fun t => ?_, ?_⟩
+    · change p (e.symm (q t)) = q t
+      rw [← he _ (e.map_target (hq ⟨t, rfl⟩)), e.right_inv (hq ⟨t, rfl⟩)]
+    · change e.symm (q 0) = x
+      rw [q.source, ← he x hx, e.left_inv hx]
+  change hp.liftPath q x (q.source.trans rfl) 1 = _
+  rw [← hΓ]
+  change e.symm (q 1) = _
+  rw [q.target]
+
+private theorem intermediateMap_trans {S : Type t} [TopologicalSpace S] (p : S → B)
+    (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) (z : PathCover b) {y : B}
+    (q : Path z.1 y) :
+    intermediateMap p hp b s hs ⟨y, z.2.trans (Path.Homotopic.Quotient.mk q)⟩ =
+      (hp.monodromy (Path.Homotopic.Quotient.mk q) (hp.monodromy z.2 ⟨s, hs⟩)).1 := by
+  simp only [intermediateMap, IsCoveringMap.monodromy_trans_apply]
+
+/-- On a continuation neighbourhood inside the target of a local inverse of `p`, the intermediate
+map is the local inverse composed with the projection. -/
+private theorem intermediateMap_eq_local {S : Type t} [TopologicalSpace S] (p : S → B)
+    (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) (z : PathCover b)
+    (e : OpenPartialHomeomorph S B) (he : ∀ y ∈ e.source, e y = p y)
+    (hz : intermediateMap p hp b s hs z ∈ e.source) {V : TopologicalSpace.Opens B}
+    (hVe : (V : Set B) ⊆ e.target) {w : PathCover b} (hw : w ∈ pathCoverNeighborhood b z V) :
+    intermediateMap p hp b s hs w = e.symm w.1 := by
+  obtain ⟨q, hq, hwq⟩ := hw
+  have hw' : w = ⟨w.1, z.2.trans (Path.Homotopic.Quotient.mk q)⟩ := Sigma.ext rfl (heq_of_eq hwq)
+  rw [hw', intermediateMap_trans]
+  exact monodromy_local_inverse hp e he hz (hp.monodromy z.2 ⟨s, hs⟩).2 q (hq.trans hVe)
+
+private theorem intermediateMap_over {S : Type t} [TopologicalSpace S] (p : S → B)
+    (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) (z : PathCover b) :
+    p (intermediateMap p hp b s hs z) = z.1 :=
+  (hp.monodromy z.2 ⟨s, hs⟩).2
+
+private theorem localInverse_of_covering {S : Type t} [TopologicalSpace S] {p : S → B}
+    (hp : IsCoveringMap p) (x : S) :
+    ∃ e : OpenPartialHomeomorph S B, x ∈ e.source ∧ ∀ y ∈ e.source, e y = p y := by
+  obtain ⟨e, hx, rfl⟩ := hp.isLocalHomeomorph x
+  exact ⟨e, hx, fun _ _ => rfl⟩
+
+private theorem continuous_intermediateMap [ChartedSpace ℂ B] {S : Type t} [TopologicalSpace S]
+    (p : S → B) (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) :
+    Continuous (intermediateMap p hp b s hs) := by
+  rw [continuous_iff_continuousAt]
+  intro z W hW
+  obtain ⟨e, hze, he⟩ := localInverse_of_covering hp (intermediateMap p hp b s hs z)
+  obtain ⟨W', hW'W, hW'o, hzW'⟩ := mem_nhds_iff.1 hW
+  have hz1 : z.1 ∈ e.target ∩ e.symm ⁻¹' W' := by
+    rw [← intermediateMap_over p hp b s hs z, ← he _ hze]
+    exact ⟨e.map_source hze, by rw [Set.mem_preimage, e.left_inv hze]; exact hzW'⟩
+  obtain ⟨V, hzV, hVsub, hV⟩ := exists_simply_connected z.1 _
+    (e.continuousOn_symm.isOpen_inter_preimage e.open_target hW'o) hz1
+  refine Filter.mem_map.2 (Filter.mem_of_superset (neighborhood_mem_nhds z hzV hV) fun w hw => ?_)
+  change intermediateMap p hp b s hs w ∈ W
+  rw [intermediateMap_eq_local p hp b s hs z e he hze (fun y hy => (hVsub hy).1) hw]
+  exact hW'W (hVsub (neighborhood_fst hw)).2
+
+private theorem isOpenMap_intermediateMap [ChartedSpace ℂ B] {S : Type t} [TopologicalSpace S]
+    (p : S → B) (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) :
+    IsOpenMap (intermediateMap p hp b s hs) := by
+  intro O hO
+  rw [isOpen_iff_mem_nhds]
+  rintro _ ⟨z, hzO, rfl⟩
+  obtain ⟨e, hze, he⟩ := localInverse_of_covering hp (intermediateMap p hp b s hs z)
+  obtain ⟨V₀, hzV₀, hV₀, hsub⟩ := exists_neighborhood_subset (hO.mem_nhds hzO)
+  have hz1 : z.1 ∈ e.target := by
+    rw [← intermediateMap_over p hp b s hs z, ← he _ hze]
+    exact e.map_source hze
+  obtain ⟨V, hzV, hVsub, hV⟩ := exists_simply_connected z.1 _ (V₀.isOpen.inter e.open_target)
+    ⟨hzV₀, hz1⟩
+  have himg : e.symm '' (e.target ∩ V) ⊆ intermediateMap p hp b s hs '' O := by
+    rintro _ ⟨v, ⟨-, hv⟩, rfl⟩
+    have hw := sheet_mem z hV hzV hv
+    refine ⟨sheet z hV hzV v, hsub (neighborhood_mono (self_mem_neighborhood z hzV₀)
+      (fun y hy => (hVsub hy).1) hw), ?_⟩
+    rw [intermediateMap_eq_local p hp b s hs z e he hze (fun y hy => (hVsub hy).2) hw,
+      sheet_of_mem z hV hzV hv]
+  refine Filter.mem_of_superset ((e.symm.isOpen_image_source_inter V.isOpen).mem_nhds ?_) himg
+  refine ⟨z.1, ⟨hz1, hzV⟩, ?_⟩
+  rw [← intermediateMap_over p hp b s hs z, ← he _ hze, e.left_inv hze]
+
+/-- The loops whose monodromy fixes `s`. -/
+private def deckStabilizer {S : Type t} [TopologicalSpace S] (p : S → B) (hp : IsCoveringMap p)
+    (b : B) (s : S) (hs : p s = b) : Subgroup (FundamentalGroup B b)ᵐᵒᵖ where
+  carrier := {a | hp.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩}
+  one_mem' := by
+    change hp.monodromy (Path.Homotopic.Quotient.refl b) ⟨s, hs⟩ = ⟨s, hs⟩
+    rw [hp.monodromy_refl]
+    rfl
+  mul_mem' {a c} ha hc := by
+    change hp.monodromy (a.unop.trans c.unop) ⟨s, hs⟩ = ⟨s, hs⟩
+    rw [hp.monodromy_trans_apply]
+    change hp.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩ at ha
+    change hp.monodromy c.unop ⟨s, hs⟩ = ⟨s, hs⟩ at hc
+    rw [ha, hc]
+  inv_mem' {a} ha := by
+    change hp.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩ at ha
+    change hp.monodromy (Path.Homotopic.Quotient.symm a.unop) ⟨s, hs⟩ = ⟨s, hs⟩
+    have h := hp.monodromy_trans_apply a.unop (Path.Homotopic.Quotient.symm a.unop) ⟨s, hs⟩
+    rw [Path.Homotopic.Quotient.trans_symm, hp.monodromy_refl, ha] at h
+    exact h.symm
+
+private theorem intermediateMap_fibre [ChartedSpace ℂ B] {S : Type t} [TopologicalSpace S]
+    (p : S → B) (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) {x y : PathCover b} :
+    intermediateMap p hp b s hs x = intermediateMap p hp b s hs y ↔
+      x ∈ MulAction.orbit (deckStabilizer p hp b s hs) y := by
+  constructor
+  · intro h
+    have h1 : x.1 = y.1 := by
+      rw [← intermediateMap_over p hp b s hs x, h, intermediateMap_over p hp b s hs y]
+    obtain ⟨a, rfl⟩ := prepend_fiber h1
+    refine ⟨⟨a, ?_⟩, rfl⟩
+    change hp.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩
+    change (hp.monodromy (a.unop.trans y.2) ⟨s, hs⟩).1 = (hp.monodromy y.2 ⟨s, hs⟩).1 at h
+    rw [hp.monodromy_trans_apply] at h
+    exact (hp.monodromy_bijective y.2).1 (Subtype.ext h)
+  · rintro ⟨⟨a, ha⟩, rfl⟩
+    change (hp.monodromy (a.unop.trans y.2) ⟨s, hs⟩).1 = (hp.monodromy y.2 ⟨s, hs⟩).1
+    change hp.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩ at ha
+    rw [hp.monodromy_trans_apply, ha]
+
+private theorem intermediateMap_surjective {S : Type t} [TopologicalSpace S]
+    [PathConnectedSpace S] (p : S → B) (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) :
+    Surjective (intermediateMap p hp b s hs) := by
+  intro s'
+  let σ : Path s s' := PathConnectedSpace.somePath s s'
+  let γ : Path.Homotopic.Quotient b (p s') :=
+    ((Path.Homotopic.Quotient.mk σ).map ⟨p, hp.continuous⟩).cast hs.symm rfl
+  refine ⟨⟨p s', γ⟩, ?_⟩
+  have := hp.monodromy_eq_of_map_eq (γ := γ) (ex := ⟨s, hs⟩) (ey := ⟨s', rfl⟩)
+    (Path.Homotopic.Quotient.mk σ) (by
+      simp only [γ]
+      rfl)
+  exact congrArg Subtype.val this
+
+theorem intermediate_cover {S : Type t} [TopologicalSpace S] [ChartedSpace ℂ S]
+    [IsManifold 𝓘(ℂ,ℂ) 1 S] [PathConnectedSpace S]
+    [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B] [ConnectedSpace B]
+    (p : S → B) (hp : IsCoveringMap p)
+    (hph : ∀ x : S, ∃ e : OpenPartialHomeomorph S B, x ∈ e.source ∧
+      (∀ y ∈ e.source, e y = p y) ∧
+      ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e e.source ∧
+      ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target)
+    (b : B) (s : S) (hs : p s = b) :
+    p ∘ intermediateMap p hp b s hs = pathCoverProjection b ∧
+    intermediateMap p hp b s hs (pathCoverBase b) = s ∧
+    Function.Surjective (intermediateMap p hp b s hs) ∧
+    IsCoveringMap (intermediateMap p hp b s hs) ∧
+    ComplexGeometry.Hol (pathCoverAtlas b).charts (inferInstance : ChartedSpace ℂ S)
+      (intermediateMap p hp b s hs) ∧
+    (∀ f : PathCover b → S, Continuous f → p ∘ f = pathCoverProjection b →
+      f (pathCoverBase b) = s → f = intermediateMap p hp b s hs) := by
+  have hsurj := intermediateMap_surjective p hp b s hs
+  have hcont := continuous_intermediateMap p hp b s hs
+  have hover : p ∘ intermediateMap p hp b s hs = pathCoverProjection b :=
+    funext (intermediateMap_over p hp b s hs)
+  refine ⟨hover, ?_, hsurj, ?_, ?_, ?_⟩
+  · change (hp.monodromy (Path.Homotopic.Quotient.refl b) ⟨s, hs⟩).1 = s
+    rw [hp.monodromy_refl]
+    rfl
+  · exact (isQuotientCoveringMap_of_orbits (deckStabilizer p hp b s hs) _
+      ((isOpenMap_intermediateMap p hp b s hs).isQuotientMap hcont hsurj)
+      (intermediateMap_fibre p hp b s hs)).isCoveringMap
+  · intro z
+    obtain ⟨e, hze, he, -, hsym⟩ := hph (intermediateMap p hp b s hs z)
+    have hz1 : z.1 ∈ e.target := by
+      rw [← intermediateMap_over p hp b s hs z, ← he _ hze]
+      exact e.map_source hze
+    obtain ⟨V, hzV, hVsub, hV⟩ := exists_simply_connected z.1 _ e.open_target hz1
+    let _ := (pathCoverAtlas b).charts
+    have hc : ContMDiffAt 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 (e.symm ∘ pathCoverProjection b) z :=
+      (hsym.contMDiffAt (e.open_target.mem_nhds hz1)).comp z (pathCoverAtlas_hol b z)
+    refine hc.congr_of_eventuallyEq ?_
+    filter_upwards [neighborhood_mem_nhds z hzV hV] with w hw
+    exact intermediateMap_eq_local p hp b s hs z e he hze hVsub hw
+  · intro f hf hpf hf0
+    have : PreconnectedSpace (PathCover b) := by
+      have hsB := pathCoverProjection_surjective (B := B) b
+      have := pathConnectedSpace_pathCover (isQuotientCoveringMap_projection b hsB).isCoveringMap
+      infer_instance
+    refine hp.eq_of_comp_eq hf hcont (hpf.trans hover.symm) (pathCoverBase b) ?_
+    rw [hf0]
+    change s = (hp.monodromy (Path.Homotopic.Quotient.refl b) ⟨s, hs⟩).1
+    rw [hp.monodromy_refl]
+    rfl
+
+theorem holomorphic_cover_localInverse {X : Type u} {Y : Type v}
+    [TopologicalSpace X] [TopologicalSpace Y]
+    (a : ComplexGeometry.Atlas ℂ X) (c : ComplexGeometry.Atlas ℂ Y)
+    (p : X → Y) (hp : IsCoveringMap p) (hh : ComplexGeometry.Hol a.charts c.charts p) (x : X) :
+    ∃ e : OpenPartialHomeomorph X Y, x ∈ e.source ∧
+      (∀ y ∈ e.source, e y = p y) ∧
+      ComplexGeometry.HolOn a.charts c.charts e e.source ∧
+      ComplexGeometry.HolOn c.charts a.charts e.symm e.target := by
+  obtain ⟨e, hx, rfl⟩ := hp.isLocalHomeomorph x
+  have he : ComplexGeometry.HolOn a.charts c.charts e e.source := by
+    let _ := a.charts
+    let _ := c.charts
+    exact hh.contMDiffOn
+  exact ⟨e, hx, fun _ _ => rfl, he, ComplexGeometry.liftGerm_curve_inverse a c e he⟩
+
+end N36
 
 section N37
 variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] [T2Space B]

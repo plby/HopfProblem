@@ -48,7 +48,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B42 | e9737336 | Lib.Geometry.Complex.Surface.Covering |
 | B43 | 99b2c3f5 | Lib.Geometry.Complex.Surface.Covering |
 | B44 | b971d8ef | Lib.Geometry.Complex.Surface.Covering |
-| B47 | (the commit adding this line) | Center.Native.Complex.GraphNormalization |
+| B47 | 389f0d0b | Center.Native.Complex.GraphNormalization |
+| B36 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -56,7 +57,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- N54–N56 reuse checks, then the remaining nodes N36, N38, N39, N45, N46
+- B38 (N38: countability of the fundamental group and the path cover)
 
 ## Blocked / returns
 
