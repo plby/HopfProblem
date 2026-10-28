@@ -25,7 +25,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B16 | dcb4dcfa | new module `Center/Native/Algebra/PeriodConvention.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean) |
 | B17 | 6da77dc4 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B18 | 3ff54bb5 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B19 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B19 | 662ee452 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B20 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` (private helpers `markingInvolution_sq`, `markingReal_involutive`, `markingComplex_involutive`) |
 
 ## In progress
 
@@ -33,7 +34,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B20 (marking involution `J`), then B21 … B47.
+B21 (conversion `C` and its normalization), then B22 … B47.
 
 ## Blocked / waiting
 

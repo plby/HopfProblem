@@ -4368,3 +4368,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.native_kernel_covariance
 #check @Center.Native.PeriodConvention.native_peripheral_increment
 #print axioms Center.Native.PeriodConvention.native_peripheral_increment
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N20) -/
+#check @Center.Native.PeriodConvention.markingInvolution
+#print axioms Center.Native.PeriodConvention.markingInvolution
+#check @Center.Native.PeriodConvention.markingInvolution_identities
+#print axioms Center.Native.PeriodConvention.markingInvolution_identities
+#check @Center.Native.PeriodConvention.markingReal
+#print axioms Center.Native.PeriodConvention.markingReal
+#check @Center.Native.PeriodConvention.markingComplex
+#print axioms Center.Native.PeriodConvention.markingComplex
+#check @Center.Native.PeriodConvention.marking_coordinates
+#print axioms Center.Native.PeriodConvention.marking_coordinates
+#check @Center.Native.PeriodConvention.marking_involutive
+#print axioms Center.Native.PeriodConvention.marking_involutive
+#check @Center.Native.PeriodConvention.totalMarking
+#print axioms Center.Native.PeriodConvention.totalMarking
+#check @Center.Native.PeriodConvention.totalMarking_apply
+#print axioms Center.Native.PeriodConvention.totalMarking_apply

@@ -170,5 +170,71 @@ theorem native_peripheral_increment (c : ℂ) (z : UpperHalfPlane) :
     linear_combination h1 + h2 - key
   simp only [nativeTriple, Prod.mk.injEq]
   refine ⟨by rw [e1]; ring, e2.symm, by rw [e3]; ring⟩
+
+/-- The integral marking involution `J` relating the native and the upper-half-plane
+presentations. -/
+def markingInvolution : M4 := !![-1,0,0,0;-6,0,-1,0;6,-1,0,0;0,1,1,1]
+
+private theorem markingInvolution_sq : markingInvolution*markingInvolution = 1 := by
+  decide
+
+/-- `J² = 1`, `det J = 1`, `J A_i = A_i⁻¹ J`, `Jᵀ Q_Λ J = -Q_Λ`, `J Q₀ Jᵀ = -Q₀`, `γ ∘ J = -γ` and
+`J e_δ = e_δ`. -/
+theorem markingInvolution_identities :
+    markingInvolution*markingInvolution = 1 ∧ markingInvolution.det = 1 ∧
+    markingInvolution*A₁ = (↑(A₁gl⁻¹) : M4)*markingInvolution ∧
+    markingInvolution*A₂ = (↑(A₂gl⁻¹) : M4)*markingInvolution ∧
+    markingInvolution.transpose*Center.Native.Algebra.nativeQLambda*markingInvolution = -Center.Native.Algebra.nativeQLambda ∧
+    markingInvolution*Center.Native.Algebra.nativeQ0*markingInvolution.transpose = -Center.Native.Algebra.nativeQ0 ∧
+    (∀ x, γ (markingInvolution.mulVec x) = -γ x) ∧ markingInvolution.mulVec eδ = eδ := by
+  refine ⟨markingInvolution_sq, ?_, ?_, ?_, ?_, ?_, fun x => ?_, ?_⟩
+  · simp [markingInvolution, Matrix.det_succ_row_zero, Fin.sum_univ_succ]
+  · change markingInvolution*A₁ = A₁^2*markingInvolution
+    decide
+  · change markingInvolution*A₂ = A₂^3*markingInvolution
+    decide
+  · unfold Center.Native.Algebra.nativeQLambda; decide
+  · rw [Center.Native.Algebra.nativeQ0_eq]; decide
+  · simp [γ, markingInvolution, dotProduct, Fin.sum_univ_four]
+  · decide
+
+private theorem markingReal_involutive :
+    Function.Involutive (Matrix.toLin' (realMat markingInvolution)) := fun x => by
+  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.mulVec_mulVec, ← realMat_mul,
+    markingInvolution_sq, realMat_one, Matrix.one_mulVec]
+
+private theorem markingComplex_involutive :
+    Function.Involutive (Matrix.toLin' (markingInvolution.map (Int.cast : ℤ → ℂ))) := fun x => by
+  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.mulVec_mulVec]
+  have : markingInvolution.map (Int.cast : ℤ → ℂ) * markingInvolution.map (Int.cast : ℤ → ℂ) = 1 := by
+    have h := (Matrix.map_mul (f := Int.castRingHom ℂ) (L := markingInvolution)
+      (M := markingInvolution)).symm
+    rw [markingInvolution_sq] at h
+    simpa using h
+  rw [this, Matrix.one_mulVec]
+
+/-- The real marking `x ↦ J x` of `ℝ⁴`. -/
+def markingReal : E 4 ≃L[ℝ] E 4 :=
+  (LinearEquiv.ofInvolutive _ markingReal_involutive).toContinuousLinearEquiv
+
+/-- The complex marking `y ↦ J y` of `ℂ⁴`. -/
+def markingComplex : (Fin 4 → ℂ) ≃L[ℂ] (Fin 4 → ℂ) :=
+  (LinearEquiv.ofInvolutive _ markingComplex_involutive).toContinuousLinearEquiv
+
+theorem marking_coordinates (x : E 4) (y : Fin 4 → ℂ) :
+    markingReal x = (realMat markingInvolution).mulVec x ∧
+    markingComplex y = (markingInvolution.map (Int.cast : ℤ → ℂ)).mulVec y :=
+  ⟨rfl, rfl⟩
+
+/-- Both markings are involutions, and the real marking preserves the integral lattice. -/
+theorem marking_involutive : Function.Involutive markingReal ∧ Function.Involutive markingComplex ∧
+    (∀ v : Λ, markingReal (realVec v) = realVec (markingInvolution.mulVec v)) :=
+  ⟨markingReal_involutive, markingComplex_involutive,
+    fun v => realMat_mulVec_realVec markingInvolution v⟩
+
+/-- The marking of the total space `ℍ × ℝ⁴`, acting on the fibre. -/
+def totalMarking : Total 4 ≃ₜ Total 4 :=
+  Homeomorph.prodCongr (Homeomorph.refl UpperHalfPlane) markingReal.toHomeomorph
+theorem totalMarking_apply (z : UpperHalfPlane) (x : E 4) : totalMarking (z,x) = (z,markingReal x) := rfl
 end Center.Native.PeriodConvention
 end
