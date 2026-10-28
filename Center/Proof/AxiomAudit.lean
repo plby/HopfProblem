@@ -5431,6 +5431,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_zero_framing
 #check @Center.Native.Complex.CuspFilling.attachment_annular_formula
 #print axioms Center.Native.Complex.CuspFilling.attachment_annular_formula
+#check @Center.Native.Complex.CuspFilling.annularEmbedding_mem_end
+#print axioms Center.Native.Complex.CuspFilling.annularEmbedding_mem_end
 
 /-! ## `Center.Native.Complex.FilledCuspBoundary` (C5-N38) -/
 #check @Center.Native.Complex.CuspFilling.native_filled_boundary_defect

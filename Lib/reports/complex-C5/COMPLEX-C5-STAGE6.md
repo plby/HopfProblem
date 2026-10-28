@@ -3133,3 +3133,11 @@ the six lines moved into the import block, unchanged.
   theorems follow from it unchanged in statement. New unrecorded public helper
   `native_filled_comparison_small` (∃ comparison of height radius `< s`), consumed by N39 (the
   marked receipt's disc condition needs the height radius below the radius of the marked input).
+
+### Hygiene (fifth seat)
+
+- Docstrings for the public declarations of `CuspAttachment.lean`, `CommonHeightCollar.lean`,
+  `CuspFraming.lean`, `FilledCuspBoundary.lean`, `Lib/Topology/Collar/Scalar.lean` (statements
+  unchanged).
+- `CuspFraming.lean`: `annularEmbedding_mem_end` public (probed); `FilledCuspBoundary.lean` uses it and
+  its private copy is deleted.

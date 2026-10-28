@@ -293,12 +293,16 @@ def nativePeriodicFan : PeriodicFan 2 NativeFanIndex where
     congr 1
     simp [ToricCap.shift]
 
+/-- The fan of the native periodic fan is the native fan. -/
 theorem nativePeriodicFan_fan : nativePeriodicFan.fan=nativeSmoothFan := rfl
 
+/-- The height-one condition of the native periodic fan. -/
 theorem nativePeriodicFan_heightOne : nativePeriodicFan.heightOne=nativeFanHeightOne := rfl
 
+/-- The block of the native periodic fan is `B₀`. -/
 theorem nativePeriodicFan_block : nativePeriodicFan.block=Center.Native.B₀ := rfl
 
+/-- The shears of the native periodic fan are the native shears. -/
 theorem nativePeriodicFan_shears : nativePeriodicFan.shears=nativeFanShears := rfl
 
 end Center.Native.Complex.CuspFilling
@@ -1378,6 +1382,11 @@ open scoped ContDiff Matrix
 namespace Center.Native.Complex.CuspFilling
 open ComplexGeometry ComplexGeometry.CuspFilling
 attribute [local instance] C5CorrectedFilling.topology
+/-- A native corrected analytic attachment: a corrected filling of height radius
+`exp (-2π/radius)` with nonempty central divisor, a biholomorphism of the native end of collar
+radius `radius` onto its nonzero-height part given by the exponential formula on horoball
+representatives, and a holomorphic projection to the compact base sending the divisor to the cusp
+and agreeing with the base projection on the end. -/
 structure NativeAttachment (c : ℂ) (hc : AdmissibleConstant c) where
   filling : C5CorrectedFilling c hc
   radius : ℝ
@@ -1409,11 +1418,14 @@ structure NativeAttachment (c : ℂ) (hc : AdmissibleConstant c) where
           refine ⟨fun j => Complex.exp_ne_zero _, norm_pos_iff.mpr (Complex.exp_ne_zero _), ?_⟩
           exact (cuspExponential_norm_lt radius z hz).trans
             (common_radius ▸ filling.smaller)⟩
+/-- The completion: the open center glued to the filling along the native end. -/
 def NativeCompletion {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :=
   Glue (Subtype.val : nativeEndOpen A.radius → Center.Native.OpenCenter)
     (fun x : nativeEndOpen A.radius => (A.map x).val)
+/-- The topology of the completion. -/
 instance nativeCompletionTopology {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :
     TopologicalSpace (NativeCompletion A) := by unfold NativeCompletion; infer_instance
+/-- The projection of the completion to the compact base. -/
 def completionProjection {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :
     NativeCompletion A → Center.Native.CompactBase :=
   Glue.lift (fun x => (Center.Native.baseProjection x : Center.Native.CompactBase)) A.projection A.over_base
@@ -1492,6 +1504,8 @@ variable (c : ℂ) (hc : AdmissibleConstant c)
 def cuspChart : OpenPartialHomeomorph Center.Native.CompactBase ℂ :=
   Classical.choose compactBase_compatibility.2.2
 
+/-- The cusp chart is holomorphic with holomorphic inverse, sends the cusp to `0`, and is the
+cusp exponential on high orbits. -/
 theorem cuspChart_spec :
     Center.Native.cuspPoint ∈ cuspChart.source ∧ cuspChart Center.Native.cuspPoint=0 ∧
       HolOn compactBaseAtlas.charts complexCharts cuspChart cuspChart.source ∧
@@ -1504,11 +1518,13 @@ theorem cuspChart_spec :
 /-- A height above which the cusp chart is the cusp exponential, at least one. -/
 def cuspChartHeight : ℝ := max (Classical.choose cuspChart_spec.2.2.2.2) 1
 
+/-- Above the chart height the cusp chart is the cusp exponential. -/
 theorem cuspChartHeight_spec (z : UpperHalfPlane) (hz : cuspChartHeight < (cuspParameter z).im) :
     (Center.Native.baseMk z : Center.Native.CompactBase) ∈ cuspChart.source ∧
       cuspChart (Center.Native.baseMk z)=cuspExponential z :=
   Classical.choose_spec cuspChart_spec.2.2.2.2 z ((le_max_left _ _).trans_lt hz)
 
+/-- The chart height is at least one. -/
 theorem one_le_cuspChartHeight : 1 ≤ cuspChartHeight := le_max_right _ _
 
 /-- The cusp chart maps a punctured neighbourhood of the cusp onto the disc of radius
@@ -1536,6 +1552,7 @@ private theorem attachment_radius_lt {ρ : ℝ} (hρY : ρ < Real.exp (-2*Real.p
 /-- The collar radius `δ = -2π / log ρ` of the attachment, with `ρ = exp (-2π/δ)`. -/
 def attachmentRadius (ρ : ℝ) : ℝ := -2*Real.pi/Real.log ρ
 
+/-- The collar radius `δ = -2π / log ρ` lies in `(0, 1)` and `ρ = exp (-2π/δ)`. -/
 theorem attachmentRadius_spec {ρ : ℝ} (hρ0 : 0 < ρ)
     (hρY : ρ < Real.exp (-2*Real.pi*cuspChartHeight)) :
     0 < attachmentRadius ρ ∧ attachmentRadius ρ < 1 ∧
@@ -1684,6 +1701,7 @@ def nativeAttachmentOf : NativeAttachment c hc where
 end Attach
 
 
+/-- A native attachment exists. -/
 theorem native_attachment_exists (c : ℂ) (hc : AdmissibleConstant c) :
     Nonempty (NativeAttachment c hc) := by
   let r₀ := min (nativeCuspPeriodData c hc).radius (Real.exp (-2*Real.pi*cuspChartHeight)/2)
@@ -1815,6 +1833,8 @@ def completionAtlas {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment 
   exact ⟨ComplexManifold.glueAtlas (E := EuclideanSpace ℂ (Fin 3)) (attachment_inl A) (attachment_inr A),
     (ComplexManifold.holomorphic_gluing (attachment_inl A) (attachment_inr A) (attachment_overlap A)).1⟩
 
+/-- The completion is Hausdorff and second countable, both inclusions are holomorphic, and so
+is the projection to the compact base. -/
 theorem completionAtlas_spec {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :
     T2Space (NativeCompletion A) ∧ SecondCountableTopology (NativeCompletion A) ∧
     Hol (constructedOpenAtlas c hc).charts (completionAtlas A).charts (Glue.inl _ _) ∧

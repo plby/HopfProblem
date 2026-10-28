@@ -28,7 +28,7 @@ private theorem cuspEnd_half (R : ℝ) (hR : 0 < R) (hR2 : R = 1/2)
   subst hR2; rfl
 
 /-- The annulus of horocyclic radius `1/2` lies in the native end of any larger radius. -/
-private theorem annularEmbedding_mem_end {c : ℂ} (P : NativeAnnularParameters c) (hP : P.R = 1/2)
+theorem annularEmbedding_mem_end {c : ℂ} (P : NativeAnnularParameters c) (hP : P.R = 1/2)
     (δ : ℝ) (hδ : P.outer < δ) (q : NativeBoundaryAnnulus P) :
     nativeAnnularEmbedding P q ∈ nativeEndOpen δ := by
   refine ⟨(q.1, ⟨q.2.val, P.inner_positive.trans q.2.property.1,
@@ -104,6 +104,8 @@ theorem attachment_annular_formula {c : ℂ} {hc : AdmissibleConstant c} (A : Na
     rw [hζ]
     rfl
 
+/-- The comparison of the collar at height radius `exp (-2π/r)` is the attaching map at the
+native boundary comparison. -/
 theorem native_zero_framing {c : ℂ} {hc : AdmissibleConstant c}
     (D : NativeFilledComparison c hc) :
     ∀ p : NativeBoundaryAnnulus D.annulus,

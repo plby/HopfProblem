@@ -21,17 +21,8 @@ namespace Center.Native.Complex.CuspFilling
 open ComplexGeometry
 attribute [local instance] C5CorrectedFilling.topology
 
-private theorem cuspEnd_half' (R : ℝ) (hR : 0 < R) (hR2 : R = 1/2)
-    (p : Center.Native.MappingTorus × Center.Native.Collar) :
-    Center.Native.cuspEnd R hR p = Center.Native.toricCuspCap.cuspEnd p := by
-  subst hR2; rfl
-
-private theorem annularEmbedding_mem_end' {c : ℂ} (P : NativeAnnularParameters c) (hP : P.R = 1/2)
-    (δ : ℝ) (hδ : P.outer < δ) (q : NativeBoundaryAnnulus P) :
-    nativeAnnularEmbedding P q ∈ nativeEndOpen δ :=
-  ⟨(q.1, ⟨q.2.val, P.inner_positive.trans q.2.property.1, q.2.property.2.trans P.outer_less_one⟩),
-    q.2.property.2.trans hδ, (cuspEnd_half' P.R _ hP _).symm⟩
-
+/-- The boundary discrepancy is exactly covariant with zero real defect and zero class, and the
+isotopy adding `u · nativeBoundaryDelta` ends at the boundary comparison of the comparison. -/
 theorem native_filled_boundary_defect {c : ℂ} {hc : AdmissibleConstant c}
     (D : NativeFilledComparison c hc) :
     (∀ (θ : ℝ) (r : Set.Ioo D.annulus.inner D.annulus.outer),
@@ -54,7 +45,7 @@ theorem native_filled_boundary_defect {c : ℂ} {hc : AdmissibleConstant c}
         rw [D.attachment.common_radius]
         exact commonHeightAnnularCollar_mem D.annulus D.attachment.radius D.annulus_inside p⟩=
           (D.attachment.map ⟨nativeAnnularEmbedding D.annulus (I ⟨1,by constructor <;> norm_num⟩ p),
-            annularEmbedding_mem_end' D.annulus D.native_radius D.attachment.radius D.annulus_inside _⟩).val := by
+            annularEmbedding_mem_end D.annulus D.native_radius D.attachment.radius D.annulus_inside _⟩).val := by
   refine ⟨fun θ r => nativeBoundaryDelta_defect D.annulus θ r,
     fun r => ⟨(nativeBoundaryTranslation_zero D.annulus hc r).1,
       (nativeBoundaryTranslation_zero D.annulus hc r).2.2⟩, ?_⟩

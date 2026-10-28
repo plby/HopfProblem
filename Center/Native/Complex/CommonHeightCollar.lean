@@ -28,12 +28,15 @@ open ComplexGeometry
 /-- The exponential radius change `r ↦ exp (-2π/r)`. -/
 def commonHeightRadius (r : ℝ) : ℝ := Real.exp (-2*Real.pi/r)
 
+/-- The exponential radius change is positive. -/
 theorem commonHeightRadius_pos (r : ℝ) : 0 < commonHeightRadius r := Real.exp_pos _
 
+/-- The exponential radius change is below one on positive radii. -/
 theorem commonHeightRadius_lt_one (r : ℝ) (hr : 0 < r) : commonHeightRadius r < 1 := by
   rw [commonHeightRadius, Real.exp_lt_one_iff]
   exact div_neg_of_neg_of_pos (by nlinarith [Real.pi_pos]) hr
 
+/-- The exponential radius change is strictly increasing on positive radii. -/
 theorem commonHeightRadius_strictMono : StrictMonoOn commonHeightRadius (Ioi 0) := by
   intro r hr s hs hrs
   apply Real.exp_lt_exp.mpr
@@ -42,6 +45,7 @@ theorem commonHeightRadius_strictMono : StrictMonoOn commonHeightRadius (Ioi 0) 
   rw [div_lt_div_iff₀ hr' hs']
   nlinarith [Real.pi_pos]
 
+/-- The inverse `t ↦ -2π / log t` of the radius change tends to zero at zero. -/
 theorem commonHeightRadius_inv_limit :
     Tendsto (fun t : ℝ => -2*Real.pi/Real.log t) (nhdsWithin 0 (Ioi 0)) (nhds 0) :=
   tendsto_const_nhds.div_atBot Real.tendsto_log_nhdsGT_zero
@@ -61,6 +65,8 @@ private theorem commonHeightRadius_lt_self (r : ℝ) (hr : 0 < r) : commonHeight
     inv_lt_comm₀ (Real.exp_pos _) hr, ← one_div]
   exact h3
 
+/-- Below `a < b < 1` the radius change extends to a homeomorphism of the collar which is the
+identity beyond `b`. -/
 theorem commonHeightScalar_exists (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b < 1) :
     ∃ F : Center.Native.Collar ≃ₜ Center.Native.Collar,
       (∀ r, r.val ≤ a → F r=commonHeightCollarRadius r) ∧
@@ -85,6 +91,7 @@ def commonHeightAnnularCollar {c : ℂ} (P : NativeAnnularParameters c)
   Center.Native.ToricCap.collar (p.1, commonHeightCollarRadius
     ⟨p.2.val,P.inner_positive.trans p.2.property.1,p.2.property.2.trans P.outer_less_one⟩)
 
+/-- The collar over the boundary annulus has height modulus `exp (-2π/r)`. -/
 theorem commonHeightAnnularCollar_norm {c : ℂ} (P : NativeAnnularParameters c)
     (p : NativeBoundaryAnnulus P) :
     ‖Center.Native.ToricCap.capHeight (commonHeightAnnularCollar P p)‖=
@@ -92,6 +99,8 @@ theorem commonHeightAnnularCollar_norm {c : ℂ} (P : NativeAnnularParameters c)
   rw [commonHeightAnnularCollar, Center.Native.ToricCap.norm_capHeight_collar]
   rfl
 
+/-- The collar over the boundary annulus lies below the height `exp (-2π/a)` for `a` beyond
+its outer radius. -/
 theorem commonHeightAnnularCollar_mem {c : ℂ} (P : NativeAnnularParameters c)
     (a : ℝ) (ha : P.outer < a) (p : NativeBoundaryAnnulus P) :
     ‖Center.Native.ToricCap.capHeight (commonHeightAnnularCollar P p)‖ < commonHeightRadius a := by
@@ -99,6 +108,8 @@ theorem commonHeightAnnularCollar_mem {c : ℂ} (P : NativeAnnularParameters c)
   have h0 : 0 < p.2.val := P.inner_positive.trans p.2.property.1
   exact commonHeightRadius_strictMono h0 (h0.trans (p.2.property.2.trans ha)) (p.2.property.2.trans ha)
 
+/-- For horocyclic radius `1/2` the collar over the boundary annulus has exactly the analytic
+cusp height `exp (2πi (s + i/r))`. -/
 theorem commonHeightAnnularCollar_height {c : ℂ} (P : NativeAnnularParameters c)
     (hP : P.R=1/2) (s : ℝ) (x : Center.Native.E 4) (r : Ioo P.inner P.outer) :
     Center.Native.ToricCap.capHeight (commonHeightAnnularCollar P (nativeBoundaryMk s x,r))=
@@ -116,6 +127,8 @@ theorem commonHeightAnnularCollar_height {c : ℂ} (P : NativeAnnularParameters 
   simp [Complex.I_sq]
   ring
 
+/-- The annular comparison of the collar point at radius `r < a` lies below the height
+`exp (-2π/a)`. -/
 theorem commonHeightAnnularComparison_mem {c : ℂ} (hc : AdmissibleConstant c)
     (P : NativeAnnularParameters c) (hP : P.R=1/2)
     (a : ℝ) (ha : P.outer < a) (p : NativeBoundaryAnnulus P) :

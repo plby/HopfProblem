@@ -23,6 +23,9 @@ namespace Collar
 private def scalarExtension (a b : ℝ) (φ : ℝ → ℝ) (r : ℝ) : ℝ :=
   if r ≤ a then φ r else if r ≤ b then φ a + (r - a) * ((b - φ a) / (b - a)) else r
 
+/-- A strictly increasing positive continuous `φ` on `(0, a]` with limit zero at zero and
+`φ a < b < 1` extends to an increasing homeomorphism of `(0, 1)` which is `φ` up to `a` and the
+identity from `b` on. -/
 theorem supported_scalar_homeomorph (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b < 1)
     (φ : ℝ → ℝ) (hφ : ContinuousOn φ (Ioc 0 a))
     (hmono : StrictMonoOn φ (Ioc 0 a)) (hpos : ∀ r ∈ Ioc 0 a, 0 < φ r)
