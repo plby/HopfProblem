@@ -117,3 +117,17 @@ as the ledger's C6ModernFree provider does. Continuity of the inverse frames is
 `contDiffAt_map_inverse` (Mathlib) at each `P(s, z)`. Registered in `Lib.lean`. Focused check
 `lake.sh build Lib.Geometry.Complex.Cusp.FrameResidual`: exit 0; `#print axioms`:
 `[propext, Classical.choice, Quot.sound]` for both.
+
+### C6-N20 — `Lib/Geometry/Complex/RadialObstruction.lean` (new, modern module)
+
+Outputs `ComplexManifold.flatRadial`, `flatRadial_hasFDerivAt`, `flatRadialDisc`, `flatRadialDisc_spec`,
+`no_localDiffeomorph_of_rank`; signatures and the `Rank` section as recorded; header `module` /
+`public import Mathlib` (record import field empty, as N14) / `@[expose] public section`. One public
+unrecorded helper, `ComplexManifold.norm_flatRadial` (`‖flatRadial c t‖ = exp (-c/‖t‖)` for `t ≠ 0`):
+it is named inside the exposed body of `flatRadialDisc`, which a private lemma cannot be (listed under
+"For the ledger"). Private: `contDiffOn_flatRadial`, `contDiffOn_flatRadial_inv`. Flatness at `0` from
+`e^{x} ≥ x²/2`; the rank theorem from `mfderiv_comp`, `Filter.EventuallyEq.mfderiv_eq` and the
+differential of a local diffeomorphism as a linear equivalence. As in the elaborated record, the rank
+theorem carries the unused section instances of the `Rank` variable block (linter warning). Registered
+in `Lib.lean`. Focused check `lake.sh build Lib.Geometry.Complex.RadialObstruction`: exit 0;
+`#print axioms` of all 5 outputs (and the helper): `[propext, Classical.choice, Quot.sound]`.

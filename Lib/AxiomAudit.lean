@@ -17089,3 +17089,14 @@ is an evidence command rather than library content.
 #print axioms ComplexManifold.squareZero_negativePolynomial
 #check @ComplexManifold.covariantFrameResidual
 #print axioms ComplexManifold.covariantFrameResidual
+/-! ## Flat radial map and rank obstruction (C6-N20) -/
+#check @ComplexManifold.flatRadial
+#print axioms ComplexManifold.flatRadial
+#check @ComplexManifold.flatRadial_hasFDerivAt
+#print axioms ComplexManifold.flatRadial_hasFDerivAt
+#check @ComplexManifold.flatRadialDisc
+#print axioms ComplexManifold.flatRadialDisc
+#check @ComplexManifold.flatRadialDisc_spec
+#print axioms ComplexManifold.flatRadialDisc_spec
+#check @ComplexManifold.no_localDiffeomorph_of_rank
+#print axioms ComplexManifold.no_localDiffeomorph_of_rank
