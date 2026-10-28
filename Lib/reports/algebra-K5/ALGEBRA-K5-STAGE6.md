@@ -374,3 +374,49 @@ the overlapping-instance linter is switched off for that one declaration only.
   `restrictSign_atlas`, `complex_det_pos`, `transition_pos`, `transition_pos'`, `transitionRL_LR`,
   `transitionLR_RL`, `transitionLR_mem`, `transitionRL_mem`, `gluedSign`, `chartL_eq_symm`,
   `chartR_eq_symm`, `gluedSign_chartL`, `gluedSign_chartR`.
+
+### Stopped before B31 (coordination point)
+
+B31 (N31) is the first CHARGED boundary of the tail. Its inputs are all at head, but it needs, besides the
+gluing with the collar shear on the whole torus part of the cap, (i) a `PeriodicFan` structure on the
+native fan (completeness, local finiteness, purity, finitely many translation orbits of the cones) and
+(ii) the zero-correction comparison of the filled quotient with the native cap neighbourhood (equivariance
+of `nativeFanHomeomorph`, quotient homeomorphism, smoothness, crossing orders). At `75971594` the
+native-fan lemmas these need (`nativeRayCone`, `nativeRayCone_isFace`, `nativeRayCone_shear`, …) are
+private in `Center/Native/Complex/Fan.lean`. The concurrent C5 tail seat `seat/stage6-complex-C5-5`
+(read-only check, head `a5c49053`) makes exactly these public and builds
+`Center.Native.Complex.CuspFilling.nativePeriodicFan` and the zero-correction filled↔cap comparison
+(`FilledCuspComparison.lean`, incl. a crossing-transport lemma). Two points for the coordinator:
+1. Implementing (i)–(ii) now duplicates ≈1000 lines of that seat and re-proves private C5 lemmas.
+2. Conventions differ: C5-5's `nativePeriodicFan` has block `B₀`; the frozen K5 N31 record has
+   `nativePeriodicFan_block : nativePeriodicFan.block = -B₀` (needed by N10's `P.block = -B` with
+   `B = B₀`, i.e. pure periods `[-ζB₀, I₂]`). The two filled quotients have the same orbits, but the
+   Lean types differ, so C5-5's comparison is not directly reusable for the K5 record.
+Recommendation: land C5-5 first, then a fresh K5 seat implements B31 → B46 → B49 against it, after a
+Stage-5 decision whether N31 keeps its own `-B₀` periodic fan (then its comparison is a re-run of C5-5's
+proof with `m ↦ -m`) or is aligned to C5's `B₀` fan.
+
+### Final check (head `a8525235` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10179 jobs).`; axiom lines: 7390 × `[propext, Classical.choice, Quot.sound]`,
+  256 × `[propext, Quot.sound]`, 57 × `[propext]`, 5 × `[Quot.sound]` (single-line lists; wrapped lists
+  not counted), no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9760 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty; no `sorry`/`axiom`/`opaque`/`native_decide` in changed `.lean` files;
+  `git diff --check 75971594 HEAD` empty.
+- closure: `Center.Native.mathoverflow_1973_of_native` → 103200 / 0 Shared.Proof.LCP / 0 Hopf (unchanged);
+  `ToricBlockShear.filled_integral_shear` → 70120 / 0 / 0. N31/N49 (K5's main CHARGED outputs) not implemented.
+
+### For the ledger (third seat)
+
+- New public FREE declarations consumed inside this packet: `ComplexGeometry.CuspFilling.realPeriod_field`
+  (C5 module `RelativeDeformation.lean`, consumed by N09) and `SmoothOrientation.isClopen_preserving_points`
+  (consumed by N10).
+- N09: `[Countable ι]` is derived (private `periodicFan_countable`), so the record's binders stand.
+- N10: `filled_integral_shear` uses N20 directly; the recorded N07/N09 inputs are not called by N10.
+- N07 amendment applied with the author's patch minus its two `-- Model:` header lines.
+
+Model and effort (third seat): Claude Opus 5.5, implementation.

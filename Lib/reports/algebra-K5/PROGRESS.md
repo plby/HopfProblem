@@ -66,17 +66,17 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## In progress
 
-- B31 `Center.Native.Algebra.SmoothFillingGauge` (third seat).
+- none (third seat stopped before B31; receipt "Stopped before B31 (coordination point)").
 
 ## Next
 
-- B08 → B09 → B10 → B31 → B46 → B49 (third seat; C5 landed at `75971594`). Receipt section
-  "Resumed 2026-10-29 (third seat …)". Lake wrapper of the third seat:
-  `/home/goblin/seats/stage6-algebra-K5-3/lake.sh`.
+- Coordinator: land `seat/stage6-complex-C5-5`; Stage-5 decision on N31's `-B₀` periodic fan vs C5's `B₀`.
+- Then B31 → B46 → B49 (fresh seat). Gate at the third seat's head is green (receipt "Final check").
 
 ## Blocked / waiting
 
-- none yet (C5 suppliers landed at `75971594`).
+- B31 (and B46, B49 after it): coordination with C5-5 (see receipt), not a supplier wait in the sense of
+  ruling (a) — all recorded inputs resolve at `75971594`.
 
 ## How to resume
 
