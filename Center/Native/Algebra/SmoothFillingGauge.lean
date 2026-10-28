@@ -1606,4 +1606,361 @@ theorem residue_end_geometry (r₁ r₂ : ℤ) :
   rw [himg, Homeomorph.isClosed_image]
   exact native_geometric_inputs.2.2.2.2.2.2.2 b hb0 hb1
 
+/-! ### The finite lift change has zero full defect -/
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+attribute [local instance] _root_.MappingTorus.LatticeModel.Data.totalChartedSpace
+
+private theorem one_mulVec_filling (i : Fin 2) (a m : ℤ) (k : ℕ) (b : ℤ) (h : a = b + k * m) :
+    (1 : M4).mulVec (fillingVector i a) = fillingVector i b + k • (m • deltaVector) := by
+  rw [Matrix.one_mulVec, h, fillingVector_add_mul]
+
+private theorem lift_conj (r₁ r₂ n₁ n₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData (r₁+3*n₁) (r₂+4*n₂)).DeckGroup) :
+    totalLinear 1 1 (mul_one 1) (mul_one 1) * g * (totalLinear 1 1 (mul_one 1) (mul_one 1))⁻¹ ∈
+      (residueData r₁ r₂).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (by rw [one_mul, mul_one]; rfl) (by rw [one_mul, mul_one]; rfl)
+    (n₁ • deltaVector) (n₂ • deltaVector)
+    (one_mulVec_filling 0 _ n₁ 3 r₁ (by push_cast; ring))
+    (one_mulVec_filling 1 _ n₂ 4 r₂ (by push_cast; ring)) hg
+
+private theorem lift_conj_symm (r₁ r₂ n₁ n₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData r₁ r₂).DeckGroup) :
+    totalLinear 1 1 (mul_one 1) (mul_one 1) * g * (totalLinear 1 1 (mul_one 1) (mul_one 1))⁻¹ ∈
+      (residueData (r₁+3*n₁) (r₂+4*n₂)).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (by rw [one_mul, mul_one]; rfl) (by rw [one_mul, mul_one]; rfl)
+    ((-n₁) • deltaVector) ((-n₂) • deltaVector)
+    (one_mulVec_filling 0 _ (-n₁) 3 (r₁+3*n₁) (by push_cast; ring))
+    (one_mulVec_filling 1 _ (-n₂) 4 (r₂+4*n₂) (by push_cast; ring)) hg
+
+/-- The finite lift change: the residues `(r₁ + 3n₁, r₂ + 4n₂)` and `(r₁, r₂)` have the same deck
+group, and the identity of `ℍ × ℝ⁴` descends. -/
+def finiteLiftChange (r₁ r₂ n₁ n₂ : ℤ) :
+  (residueData (r₁+3*n₁) (r₂+4*n₂)).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+    (residueData r₁ r₂).OpenCenter :=
+  { toEquiv := (openHomeo (residueData (r₁+3*n₁) (r₂+4*n₂)) (residueData r₁ r₂) 1 1
+      (mul_one 1) (mul_one 1) (fun _ hg => lift_conj r₁ r₂ n₁ n₂ hg)
+      (fun _ hg => lift_conj_symm r₁ r₂ n₁ n₂ hg)).toEquiv
+    contMDiff_toFun := contMDiff_openMap (residueHypotheses _ _).isQuotientCoveringMap
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => lift_conj r₁ r₂ n₁ n₂ hg)
+    contMDiff_invFun := contMDiff_openMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residueHypotheses _ _).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => lift_conj_symm r₁ r₂ n₁ n₂ hg) }
+
+theorem finiteLiftChange_point (r₁ r₂ n₁ n₂ : ℤ) (p : Total 4) :
+  finiteLiftChange r₁ r₂ n₁ n₂ ((residueData (r₁+3*n₁) (r₂+4*n₂)).openCenterMk p)=
+    (residueData r₁ r₂).openCenterMk p := by
+  change (residueData r₁ r₂).openCenterMk (p.1, (realMat 1).mulVec p.2) = _
+  rw [realMat_one, Matrix.one_mulVec]
+
+/-- The real vector `(n₁ + n₂) e_δ`. -/
+private def liftShift (n₁ n₂ : ℤ) : Fin 4 → ℝ := fun i => (((n₁+n₂) • deltaVector) i : ℝ)
+
+private theorem liftShift_fixed (n₁ n₂ : ℤ) : realMonodromy (liftShift n₁ n₂) = liftShift n₁ n₂ := by
+  rw [realMonodromy_apply, M₀ℝ_mulVec]
+  funext i
+  fin_cases i <;> simp [liftShift, deltaVector]
+
+private theorem residueCuspShift_lift (r₁ r₂ n₁ n₂ : ℤ) :
+    residueCuspShift (r₁+3*n₁) (r₂+4*n₂) = residueCuspShift r₁ r₂ - liftShift n₁ n₂ := by
+  rw [residueCuspShift_eq, residueCuspShift_eq]
+  funext i
+  fin_cases i <;> simp [liftShift, deltaVector]
+  ring
+
+private theorem continuous_liftShift_mk (n₁ n₂ : ℤ) :
+    Continuous fun s : ℝ => integerLattice.mkQ (s • liftShift n₁ n₂) :=
+  integerLattice.continuous_mkQ.comp (continuous_id.smul continuous_const)
+
+/-- The identification `[x, s] ↦ [x + s t, s]`, `t = (n₁ + n₂) e_δ`. -/
+private def boundaryLiftHomeo (r₁ r₂ n₁ n₂ : ℤ) :
+    ResidueBoundary (r₁+3*n₁) (r₂+4*n₂) ≃ₜ ResidueBoundary r₁ r₂ :=
+  nativeData.descend nativeData _ _
+    (fun s => Homeomorph.addRight (integerLattice.mkQ (s • liftShift n₁ n₂)))
+    (continuous_fst.add ((continuous_liftShift_mk n₁ n₂).comp continuous_snd))
+    (by
+      change Continuous (fun p : nativeData.Fibre × ℝ =>
+        p.1 + -integerLattice.mkQ (p.2 • liftShift n₁ n₂))
+      exact continuous_fst.add ((continuous_liftShift_mk n₁ n₂).comp continuous_snd).neg)
+    (by
+      intro s x
+      obtain ⟨y, rfl⟩ := integerLattice.mkQ_surjective x
+      change nativeData.affine _ (integerLattice.mkQ y) +
+          integerLattice.mkQ ((s + 1) • liftShift n₁ n₂) =
+        nativeData.affine _ (integerLattice.mkQ y + integerLattice.mkQ (s • liftShift n₁ n₂))
+      rw [MappingTorus.LatticeModel.Data.affine_apply, MappingTorus.LatticeModel.Data.affine_apply,
+        ← map_add, MappingTorus.LatticeModel.Data.fibreMonodromy_mk,
+        MappingTorus.LatticeModel.Data.fibreMonodromy_mk]
+      change integerLattice.mkQ (realMonodromy y) + integerLattice.mkQ _ +
+          integerLattice.mkQ ((s + 1) • liftShift n₁ n₂) =
+        integerLattice.mkQ (realMonodromy (y + s • liftShift n₁ n₂)) + integerLattice.mkQ _
+      rw [← map_add, ← map_add, ← map_add]
+      congr 1
+      rw [residueCuspShift_lift, map_add realMonodromy, map_smul realMonodromy, liftShift_fixed,
+        add_smul, one_smul]
+      abel)
+
+private theorem boundaryLiftHomeo_mk (r₁ r₂ n₁ n₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+    boundaryLiftHomeo r₁ r₂ n₁ n₂
+      (nativeData.point (residueCuspShift (r₁+3*n₁) (r₂+4*n₂)) (integerLattice.mkQ x) s) =
+    nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ (x + s • liftShift n₁ n₂)) s := by
+  rw [map_add]
+  rfl
+
+private theorem boundaryLiftHomeo_symm_mk (r₁ r₂ n₁ n₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+    (boundaryLiftHomeo r₁ r₂ n₁ n₂).symm
+      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s) =
+    nativeData.point (residueCuspShift (r₁+3*n₁) (r₂+4*n₂))
+      (integerLattice.mkQ (x - s • liftShift n₁ n₂)) s := by
+  rw [map_sub, sub_eq_add_neg]
+  rfl
+
+/-- The boundary lift change `[x, s] ↦ [x + s (n₁ + n₂) e_δ, s]`. -/
+def boundaryLiftChange (r₁ r₂ n₁ n₂ : ℤ) :
+  ResidueBoundary (r₁+3*n₁) (r₂+4*n₂) ≃ₘ^∞⟮𝓘(ℝ,(Fin 4 → ℝ) × ℝ),𝓘(ℝ,(Fin 4 → ℝ) × ℝ)⟯
+    ResidueBoundary r₁ r₂ :=
+  { toEquiv := (boundaryLiftHomeo r₁ r₂ n₁ n₂).toEquiv
+    contMDiff_toFun := by
+      change ContMDiff _ _ ∞ (boundaryLiftHomeo r₁ r₂ n₁ n₂)
+      apply nativeData.contMDiff_total_of_comp
+      exact ((nativeData.total_smooth _).2.contMDiff.comp
+        ((contDiff_fst.add (contDiff_snd.smul contDiff_const)).prodMk contDiff_snd).contMDiff).congr
+        fun p => boundaryLiftHomeo_mk r₁ r₂ n₁ n₂ p.1 p.2
+    contMDiff_invFun := by
+      change ContMDiff _ _ ∞ (boundaryLiftHomeo r₁ r₂ n₁ n₂).symm
+      apply nativeData.contMDiff_total_of_comp
+      exact ((nativeData.total_smooth _).2.contMDiff.comp
+        ((contDiff_fst.sub (contDiff_snd.smul contDiff_const)).prodMk contDiff_snd).contMDiff).congr
+        fun p => boundaryLiftHomeo_symm_mk r₁ r₂ n₁ n₂ p.1 p.2 }
+
+theorem boundaryLiftChange_point (r₁ r₂ n₁ n₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) :
+  boundaryLiftChange r₁ r₂ n₁ n₂
+    (nativeData.point (residueCuspShift (r₁+3*n₁) (r₂+4*n₂)) (integerLattice.mkQ x) s)=
+  nativeData.point (residueCuspShift r₁ r₂)
+    (integerLattice.mkQ (x+s • (fun i => (((n₁+n₂) • deltaVector) i:ℝ)))) s :=
+  boundaryLiftHomeo_mk r₁ r₂ n₁ n₂ x s
+
+/-- The collars of the two lifts agree through the boundary lift change. -/
+theorem finite_lift_collar (r₁ r₂ n₁ n₂ : ℤ)
+    (q : ResidueBoundary (r₁+3*n₁) (r₂+4*n₂)) (r : Collar) :
+  residueCollar (r₁+3*n₁) (r₂+4*n₂) (q,r)=
+    residueCollar r₁ r₂ (boundaryLiftChange r₁ r₂ n₁ n₂ q,r) := by
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective _ q
+  change residueCollar _ _ (nativeData.point _ (integerLattice.mkQ x) s, r) =
+    residueCollar _ _ (boundaryLiftChange r₁ r₂ n₁ n₂ (nativeData.point _ (integerLattice.mkQ x) s), r)
+  rw [boundaryLiftChange_point, residueCollar_point, residueCollar_point, residueCollarLift,
+    residueCollarLift, residueCuspShift_lift]
+  congr 1
+  have hN : ToricCap.nilpotent (liftShift n₁ n₂) = 0 := by
+    funext i; fin_cases i <;> simp [ToricCap.nilpotent, liftShift, deltaVector]
+  simp only [cuspPolynomial, ToricCap.nilpotent_add, ToricCap.nilpotent_neg, sub_eq_add_neg,
+    hN, neg_zero, add_zero, smul_add, smul_neg]
+  change x + -(s • residueCuspShift r₁ r₂ + -(s • liftShift n₁ n₂) +
+      (s * (s + -1) / 2) • ToricCap.nilpotent (residueCuspShift r₁ r₂)) + -ToricCap.isotopy s =
+    x + s • liftShift n₁ n₂ + -(s • residueCuspShift r₁ r₂ +
+      (s * (s + -1) / 2) • ToricCap.nilpotent (residueCuspShift r₁ r₂)) + -ToricCap.isotopy s
+  abel
+
+/-- `e_δ = N_Λ(-e_γ)` has zero class in the full coinvariants. -/
+theorem delta_class_zero :
+  latticeNilpotent (-eγ)=deltaVector ∧
+  (Submodule.Quotient.mk deltaVector : integralCoinvariants)=0 := by
+  have h : latticeNilpotent (-eγ) = deltaVector := by
+    rw [latticeNilpotent_apply]
+    funext i; fin_cases i <;> simp [eγ, deltaVector]
+  refine ⟨h, (Submodule.Quotient.mk_eq_zero _).mpr ⟨eγ, ?_⟩⟩
+  rw [← h, map_neg]
+  change eγ - (Matrix.toLin' M₀) eγ = -(Matrix.toLin' (M₀ - 1)) eγ
+  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.sub_mulVec, Matrix.one_mulVec, neg_sub]
+
+/-- The extension by the identity of a smooth map, the identity off a set with closed image under
+a smooth open embedding, is smooth. -/
+private theorem contMDiff_extendMap_of_smooth {E H A E' H' Y : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace A] [ChartedSpace H A]
+    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H'] [TopologicalSpace Y]
+    [ChartedSpace H' Y] {IA : ModelWithCorners ℝ E H} {IY : ModelWithCorners ℝ E' H'}
+    (e : A → Y) (he : IsOpenEmbedding e) (hes : IsLocalDiffeomorph IA IY ∞ e) (S : Set A)
+    (hS : IsClosed (e '' S)) (φ : A → A) (hφ : ContMDiff IA IA ∞ φ)
+    (hs : ∀ x, x ∉ S → φ x = x) : ContMDiff IY IY ∞ (Collar.extendMap e he φ) := by
+  intro y
+  by_cases hy : y ∈ Set.range e
+  · obtain ⟨x, rfl⟩ := hy
+    have hloc := hes x
+    have hG : ContMDiffAt IY IY ∞ (fun y => e (φ (hloc.localInverse y))) (e x) :=
+      (hes.contMDiff _).comp _ ((hφ _).comp _ hloc.localInverse_contMDiffAt)
+    apply hG.congr_of_eventuallyEq
+    filter_upwards [hloc.localInverse.open_source.mem_nhds hloc.localInverse_mem_source] with z hz
+    have h1 : e (hloc.localInverse z) = z := hloc.localInverse_right_inv hz
+    conv_lhs => rw [← h1]
+    exact Collar.extendMap_apply e he _ _
+  · have hy' : y ∉ e '' S := fun h => hy (Set.image_subset_range e S h)
+    apply contMDiffAt_id.congr_of_eventuallyEq
+    filter_upwards [hS.isOpen_compl.mem_nhds hy'] with z hz
+    exact Collar.extendMap_of_not_mem_image e he φ S hs hz
+
+/-- The integral offset `-(n₁ + n₂) e_γ`. -/
+private def liftOffset (n₁ n₂ : ℤ) : Fin 4 → ℝ := fun i => (((-(n₁+n₂)) • eγ) i : ℝ)
+
+/-- The exactly covariant real lift `s ↦ s (n₁ + n₂) e_δ - (n₁ + n₂) e_γ` of the translation
+`s ↦ [s (n₁ + n₂) e_δ]`. -/
+private def liftSection (n₁ n₂ : ℤ) : C(ℝ, Fin 4 → ℝ) :=
+  ⟨fun s => s • liftShift n₁ n₂ + liftOffset n₁ n₂, by fun_prop⟩
+
+private theorem liftSection_covariant (n₁ n₂ : ℤ) (s : ℝ) :
+    liftSection n₁ n₂ (s + 1) = nativeData.monodromy (liftSection n₁ n₂ s) := by
+  change (s + 1) • liftShift n₁ n₂ + liftOffset n₁ n₂ =
+    realMonodromy (s • liftShift n₁ n₂ + liftOffset n₁ n₂)
+  rw [realMonodromy_apply, M₀ℝ_mulVec]
+  funext i
+  fin_cases i <;> simp [liftShift, liftOffset, deltaVector, eγ]
+  ring
+
+private theorem liftSection_mk (n₁ n₂ : ℤ) (s : ℝ) :
+    integerLattice.mkQ (liftSection n₁ n₂ s) = integerLattice.mkQ (s • liftShift n₁ n₂) := by
+  change integerLattice.mkQ (s • liftShift n₁ n₂ + liftOffset n₁ n₂) = _
+  have h0 : integerLattice.mkQ (liftOffset n₁ n₂) = 0 :=
+    (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr
+      ⟨(-(n₁+n₂)) • eγ, fun _ => rfl⟩)
+  rw [map_add, h0, add_zero]
+
+/-- On a compact annulus the boundary lift change is realized by a smooth automorphism of the
+open center covering the identity of the base, translating each end fibre and supported in a
+slightly larger compact annulus. -/
+theorem finite_lift_exact_annulus (r₁ r₂ n₁ n₂ : ℤ) (a b : ℝ)
+    (ha : 0 < a) (hab : a < b) (hb : b < 1) :
+  ∃ H : (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+      (residueData r₁ r₂).OpenCenter,
+    (∀ x, (residueData r₁ r₂).baseProjection (H x)=(residueData r₁ r₂).baseProjection x) ∧
+    (∀ (s : ℝ) (r : Collar), ∃ v : nativeData.Fibre,
+      ∀ x : nativeData.Fibre,
+        H (residueEnd r₁ r₂
+          (nativeData.point (residueCuspShift r₁ r₂) x s,r)) =
+        residueEnd r₁ r₂
+          (nativeData.point (residueCuspShift r₁ r₂) (x+v) s,r)) ∧
+    (∃ a' b' : ℝ, 0 < a' ∧ a' < a ∧ b < b' ∧ b' < 1 ∧
+      ∀ y, y ∉ residueEnd r₁ r₂ ''
+        {q : ResidueBoundary r₁ r₂ × Collar |
+          a' ≤ (q.2:ℝ) ∧ (q.2:ℝ) ≤ b'} → H y = y) ∧
+    ∃ J : Set ℝ, IsOpen J ∧ Set.Icc a b ⊆ J ∧ J ⊆ Set.Ioo 0 1 ∧
+      ∀ q (r : Collar), (r:ℝ) ∈ J →
+        H (finiteLiftChange r₁ r₂ n₁ n₂ (residueEnd (r₁+3*n₁) (r₂+4*n₂) (q,r)))=
+          residueEnd r₁ r₂ (boundaryLiftChange r₁ r₂ n₁ n₂ q,r) := by
+  obtain ⟨hemb, hloc, hcpt, -⟩ := residue_end_geometry r₁ r₂
+  have _ := hcpt
+  have _ : T2Space (residueData r₁ r₂).OpenCenter := (residueHypotheses r₁ r₂).t2Space
+  set c := residueCuspShift r₁ r₂
+  set e := residueEnd r₁ r₂ with he
+  -- the radial bump
+  set m := min a (1 - b) / 2 with hm
+  have hm0 : 0 < m := by
+    rw [hm]; exact half_pos (lt_min ha (by linarith))
+  have hma : m ≤ a / 2 := by rw [hm]; linarith [min_le_left a (1 - b)]
+  have hmb : m ≤ (1 - b) / 2 := by rw [hm]; linarith [min_le_right a (1 - b)]
+  set ctr := (a + b) / 2
+  let ρ : ContDiffBump ctr :=
+    ⟨(b - a) / 2 + m / 3, (b - a) / 2 + 2 * m / 3, by linarith, by linarith⟩
+  set a' := a - m
+  set b' := b + m
+  let χC : C(Collar, ℝ) := ⟨fun r => ρ (r : ℝ), ρ.continuous.comp continuous_subtype_val⟩
+  let χR : C(ℝ, ℝ) := ⟨fun r => ρ r, ρ.continuous⟩
+  set v := liftSection n₁ n₂
+  have hv := liftSection_covariant n₁ n₂
+  let φ := nativeData.cutoff c v hv χC 1
+  have hφmk : ∀ x s r, φ (nativeData.point c x s, r) =
+      (nativeData.point c (x + integerLattice.mkQ ((1 * ρ (r : ℝ)) • v s)) s, r) :=
+    fun x s r => rfl
+  have hφsmk : ∀ x s r, φ.symm (nativeData.point c x s, r) =
+      (nativeData.point c (x + integerLattice.mkQ ((-1 * ρ (r : ℝ)) • v s)) s, r) :=
+    fun x s r => rfl
+  -- smoothness of the cutoff on the collar
+  have hval : ContMDiff (𝓘(ℝ,ℝ)) (𝓘(ℝ,ℝ)) ∞ (Subtype.val : Collar → ℝ) :=
+    contMDiff_subtype_val (U := (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  have hvs : ContDiff ℝ ∞ v := by
+    change ContDiff ℝ ∞ (fun s : ℝ => s • liftShift n₁ n₂ + liftOffset n₁ n₂)
+    fun_prop
+  obtain ⟨hcut, hcuts⟩ := nativeData.cutoff_smooth c v hv hvs χR ρ.contDiff
+  have hin : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,ℝ)).prod ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))) ∞
+      (fun w : ResidueBoundary r₁ r₂ × Collar => ((1 : ℝ), (w.1, (w.2 : ℝ)))) :=
+    contMDiff_const.prodMk (contMDiff_fst.prodMk (hval.comp contMDiff_snd))
+  have hin' : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,ℝ)).prod ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))) ∞
+      (fun w : ResidueBoundary r₁ r₂ × Collar => ((-1 : ℝ), (w.1, (w.2 : ℝ)))) :=
+    contMDiff_const.prodMk (contMDiff_fst.prodMk (hval.comp contMDiff_snd))
+  have hφs : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ φ := by
+    refine ((contMDiff_fst.comp (hcut.comp hin)).prodMk contMDiff_snd).congr fun w => ?_
+    obtain ⟨z, r⟩ := w
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective c z
+    rfl
+  have hφis : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ φ.symm := by
+    refine ((contMDiff_fst.comp (hcuts.comp hin)).prodMk contMDiff_snd).congr fun w => ?_
+    obtain ⟨z, r⟩ := w
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective c z
+    rfl
+  -- the support
+  set S : Set (ResidueBoundary r₁ r₂ × Collar) := {q | a' ≤ (q.2:ℝ) ∧ (q.2:ℝ) ≤ b'}
+  have hρ0 : ∀ r : ℝ, ¬ (a' ≤ r ∧ r ≤ b') → ρ r = 0 := by
+    intro r hr
+    apply ρ.zero_of_le_dist
+    rw [Real.dist_eq]
+    change (b - a) / 2 + 2 * m / 3 ≤ |r - (a + b) / 2|
+    rcases not_and_or.mp hr with h | h
+    · rw [abs_of_neg (by linarith)]; linarith
+    · rw [abs_of_pos (by linarith)]; linarith
+  have hs : ∀ w, w ∉ S → φ w = w := by
+    rintro ⟨z, r⟩ hw
+    obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective c z
+    rw [hφmk, hρ0 r hw, mul_zero, zero_smul, map_zero, add_zero]
+  have hS : IsClosed (e '' S) := by
+    have hK : IsCompact {r : Collar | a' ≤ (r : ℝ) ∧ (r : ℝ) ≤ b'} := by
+      rw [Topology.IsEmbedding.subtypeVal.isCompact_iff]
+      have : ((↑) : Collar → ℝ) '' {r : Collar | a' ≤ (r : ℝ) ∧ (r : ℝ) ≤ b'} = Set.Icc a' b' := by
+        ext y
+        constructor
+        · rintro ⟨r, hr, rfl⟩; exact hr
+        · intro h; exact ⟨⟨y, by linarith [h.1], by linarith [h.2]⟩, h, rfl⟩
+      rw [this]
+      exact isCompact_Icc
+    have hSK : S = Set.univ ×ˢ {r : Collar | a' ≤ (r : ℝ) ∧ (r : ℝ) ≤ b'} := by
+      ext q; simp [S]
+    rw [hSK]
+    exact ((isCompact_univ.prod hK).image hemb.continuous).isClosed
+  let H : (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+      (residueData r₁ r₂).OpenCenter :=
+    { toEquiv := (Collar.extendHomeomorph e hemb S hS φ hs).toEquiv
+      contMDiff_toFun := contMDiff_extendMap_of_smooth e hemb hloc S hS φ hφs hs
+      contMDiff_invFun := contMDiff_extendMap_of_smooth e hemb hloc S hS φ.symm hφis
+        (Collar.symm_apply_of_not_mem φ hs) }
+  have hHe : ∀ w, H (e w) = e (φ w) := fun w => Collar.extendMap_apply e hemb φ w
+  refine ⟨H, fun y => ?_, fun s r => ⟨integerLattice.mkQ ((1 * ρ (r : ℝ)) • v s), fun x => ?_⟩,
+    ⟨a', b', by linarith, by linarith, by linarith, by linarith,
+      fun y hy => Collar.extendMap_of_not_mem_image e hemb φ S hs hy⟩,
+    Metric.ball ctr ρ.rIn, Metric.isOpen_ball, fun x hx => ?_, fun x hx => ?_, fun q r hr => ?_⟩
+  · by_cases hy : y ∈ Set.range e
+    · obtain ⟨⟨z, r⟩, rfl⟩ := hy
+      obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective c z
+      change (residueData r₁ r₂).baseProjection (H (e (nativeData.point c (integerLattice.mkQ x) s, r))) =
+        (residueData r₁ r₂).baseProjection (e (nativeData.point c (integerLattice.mkQ x) s, r))
+      rw [hHe, hφmk, ← map_add, he, residueEnd_point, residueEnd_point, LatticeData.baseProjection_mk,
+        LatticeData.baseProjection_mk]
+    · rw [show H y = y from Collar.extendMap_of_not_mem e hemb φ hy]
+  · rw [hHe, hφmk]
+  · rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    change -((b - a) / 2 + m / 3) < x - (a + b) / 2 ∧ x - (a + b) / 2 < (b - a) / 2 + m / 3
+    constructor <;> linarith [hx.1, hx.2]
+  · rw [Metric.mem_ball, Real.dist_eq, abs_lt] at hx
+    change -((b - a) / 2 + m / 3) < x - (a + b) / 2 ∧ x - (a + b) / 2 < (b - a) / 2 + m / 3 at hx
+    constructor <;> linarith [hx.1, hx.2]
+  · obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective _ q
+    change H (finiteLiftChange r₁ r₂ n₁ n₂ (residueEnd (r₁+3*n₁) (r₂+4*n₂)
+      (nativeData.point _ (integerLattice.mkQ x) s, r))) =
+      residueEnd r₁ r₂ (boundaryLiftChange r₁ r₂ n₁ n₂ (nativeData.point _ (integerLattice.mkQ x) s), r)
+    rw [residueEnd_point, finiteLiftChange_point, ← residueEnd_point, ← he, hHe, hφmk,
+      ρ.one_of_mem_closedBall (Metric.ball_subset_closedBall hr), mul_one, one_smul, liftSection_mk,
+      ← map_add, boundaryLiftChange_point]
+    rfl
+
 end Center.Native.Algebra.SmoothFillingGauge

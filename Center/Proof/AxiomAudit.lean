@@ -2586,3 +2586,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residueEnd_point
 #check @Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B33) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange_point
+#check @Center.Native.Algebra.SmoothFillingGauge.delta_class_zero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.delta_class_zero
+#check @Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange
+#check @Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange_point
+#check @Center.Native.Algebra.SmoothFillingGauge.finite_lift_collar
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_collar
+#check @Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
