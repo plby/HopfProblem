@@ -733,6 +733,22 @@ theorem quotient_frame_invariance [FiniteDimensional ℂ F'] (piq : (U × W) →
       e.symm.toLinearMap.comp piq := by
   ext x <;> simp
 
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] in
+/-- A surjection restricted to a complement of its kernel is an isomorphism. -/
+private theorem restrict_compl_bijective {X Y : Type*} [AddCommGroup X] [Module ℂ X]
+    [AddCommGroup Y] [Module ℂ Y] {f : X →ₗ[ℂ] Y} (hf : Function.Surjective f)
+    {C : Submodule ℂ X} (hC : IsCompl f.ker C) : Function.Bijective (f.comp C.subtype) := by
+  refine ⟨?_, fun y => ?_⟩
+  · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    exact Subtype.ext ((Submodule.disjoint_def.1 hC.disjoint) _ hx x.2)
+  · obtain ⟨x, rfl⟩ := hf y
+    have hx : x ∈ f.ker ⊔ C := by rw [hC.sup_eq_top]; exact Submodule.mem_top
+    obtain ⟨k, hk', c, hc', hkc⟩ := Submodule.mem_sup.1 hx
+    refine ⟨⟨c, hc'⟩, ?_⟩
+    simp only [LinearMap.comp_apply, Submodule.subtype_apply, ← hkc, map_add,
+      LinearMap.mem_ker.1 hk', zero_add]
+
 /-- Two holomorphic families of surjections with the same kernels differ by a unique holomorphic
 family of isomorphisms of their targets. -/
 theorem same_kernel_target_holomorphic [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ F']
@@ -747,17 +763,7 @@ theorem same_kernel_target_holomorphic [FiniteDimensional ℂ H] [IsManifold �
   refine ⟨e, ⟨holLinear_of_local fun s₀ => ?_, he⟩, fun e' h' => funext fun s => hu s _ (h'.2 s)⟩
   obtain ⟨C, hC⟩ := Submodule.exists_isCompl (piq s₀).ker
   let L : S → C →ₗ[ℂ] F := fun s => (piq s).comp C.subtype
-  have hL0 : Function.Bijective (L s₀) := by
-    refine ⟨?_, fun y => ?_⟩
-    · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-      intro x hx
-      exact Subtype.ext ((Submodule.disjoint_def.1 hC.disjoint) _ hx x.2)
-    · obtain ⟨x, rfl⟩ := hs s₀ y
-      have hx : x ∈ (piq s₀).ker ⊔ C := by rw [hC.sup_eq_top]; exact Submodule.mem_top
-      obtain ⟨k, hk', c, hc', hkc⟩ := Submodule.mem_sup.1 hx
-      refine ⟨⟨c, hc'⟩, ?_⟩
-      simp only [L, LinearMap.comp_apply, Submodule.subtype_apply, ← hkc, map_add,
-        LinearMap.mem_ker.1 hk', zero_add]
+  have hL0 : Function.Bijective (L s₀) := restrict_compl_bijective (hs s₀) hC
   have hd : Module.finrank ℂ C = Module.finrank ℂ F := (LinearEquiv.ofBijective _ hL0).finrank_eq
   have hLhol : HolLinear (H := H) L Set.univ := hpiq.comp (holLinear_const _ _)
   obtain ⟨hopen, G, hG, hGL⟩ := hLhol.local_inverse isOpen_univ hd
@@ -969,50 +975,72 @@ def restrictAnnihilator (P : Submodule ℂ (U × W)) :
 theorem restrictAnnihilator_apply (P : Submodule ℂ (U × W))
     (ell : P.dualAnnihilator) (w : W) : restrictAnnihilator P ell w = ell.val (0,w) := rfl
 
-private theorem restrictAnnihilator_injective_iff (P : Submodule ℂ (U × W)) :
-    Function.Injective (restrictAnnihilator P) ↔ P ⊔ (LinearMap.inr ℂ U W).range = ⊤ := by
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] in
+/-- Restriction to a subspace `Q` of the functionals vanishing on `P` is injective exactly when
+`P + Q` is everything. -/
+private theorem annihilator_restrict_injective_iff {E : Type*} [AddCommGroup E] [Module ℂ E]
+    [FiniteDimensional ℂ E] (P Q : Submodule ℂ E) :
+    Function.Injective (fun ell : P.dualAnnihilator => ell.val.comp Q.subtype) ↔ P ⊔ Q = ⊤ := by
+  let r : P.dualAnnihilator →ₗ[ℂ] Module.Dual ℂ Q := Q.subtype.dualMap.comp P.dualAnnihilator.subtype
+  change Function.Injective r ↔ _
   rw [← Submodule.dualAnnihilator_eq_bot_iff, Submodule.dualAnnihilator_sup_eq,
     ← LinearMap.ker_eq_bot, Submodule.eq_bot_iff, Submodule.eq_bot_iff]
   constructor
   · intro h ell hell
     have h1 := h ⟨ell, (Submodule.mem_inf.1 hell).1⟩ (LinearMap.mem_ker.2 (LinearMap.ext fun w =>
-      (Submodule.mem_dualAnnihilator _).1 (Submodule.mem_inf.1 hell).2 _ ⟨w, rfl⟩))
+      (Submodule.mem_dualAnnihilator _).1 (Submodule.mem_inf.1 hell).2 _ w.2))
     exact congrArg Subtype.val h1
   · intro h ell hell
     refine Subtype.ext (h ell.val (Submodule.mem_inf.2 ⟨ell.2, ?_⟩))
     rw [Submodule.mem_dualAnnihilator]
-    rintro _ ⟨w, rfl⟩
-    exact LinearMap.congr_fun (LinearMap.mem_ker.1 hell) w
+    intro w hw
+    exact LinearMap.congr_fun (LinearMap.mem_ker.1 hell) ⟨w, hw⟩
 
-private theorem restrictAnnihilator_surjective_iff (P : Submodule ℂ (U × W)) :
-    Function.Surjective (restrictAnnihilator P) ↔ Disjoint P (LinearMap.inr ℂ U W).range := by
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] in
+/-- Restriction to a subspace `Q` of the functionals vanishing on `P` is surjective exactly when
+`P ∩ Q = 0`. -/
+private theorem annihilator_restrict_surjective_iff {E : Type*} [AddCommGroup E] [Module ℂ E]
+    [FiniteDimensional ℂ E] (P Q : Submodule ℂ E) :
+    Function.Surjective (fun ell : P.dualAnnihilator => ell.val.comp Q.subtype) ↔
+      Disjoint P Q := by
   constructor
   · intro h
     rw [Submodule.disjoint_def]
-    rintro x hx ⟨w, rfl⟩
-    suffices w = 0 by simp [this]
+    intro x hx hxQ
+    suffices (⟨x, hxQ⟩ : Q) = 0 from congrArg Subtype.val this
     rw [← Module.forall_dual_apply_eq_zero_iff ℂ]
     intro φ
     obtain ⟨ell, hell⟩ := h φ
-    rw [← hell, restrictAnnihilator_apply]
+    rw [← hell]
     exact (Submodule.mem_dualAnnihilator _).1 ell.2 _ hx
   · intro hdis φ
-    let j : W →ₗ[ℂ] (U × W) ⧸ P := P.mkQ.comp (LinearMap.inr ℂ U W)
+    let j : Q →ₗ[ℂ] E ⧸ P := P.mkQ.comp Q.subtype
     have hj : LinearMap.ker j = ⊥ := by
       rw [Submodule.eq_bot_iff]
       intro w hw
-      have hP : LinearMap.inr ℂ U W w ∈ P := (Submodule.Quotient.mk_eq_zero P).1 hw
-      have := (Submodule.disjoint_def.1 hdis) _ hP ⟨w, rfl⟩
-      simpa using this
+      have hP : (w : E) ∈ P := (Submodule.Quotient.mk_eq_zero P).1 hw
+      exact Subtype.ext ((Submodule.disjoint_def.1 hdis) _ hP w.2)
     obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective j hj
     refine ⟨⟨(φ.comp g).comp P.mkQ, (Submodule.mem_dualAnnihilator _).2 fun x hx => ?_⟩, ?_⟩
     · simp [(Submodule.Quotient.mk_eq_zero P).2 hx]
     · refine LinearMap.ext fun w => ?_
-      rw [restrictAnnihilator_apply]
       have := LinearMap.congr_fun hg w
-      simp only [LinearMap.comp_apply, LinearMap.id_apply, j, LinearMap.inr_apply,
-        Submodule.mkQ_apply] at this
+      simp only [LinearMap.comp_apply, LinearMap.id_apply, j, Submodule.mkQ_apply,
+        Submodule.subtype_apply] at this
       simp [this]
+
+private theorem restrictAnnihilator_eq (P : Submodule ℂ (U × W)) :
+    ⇑(restrictAnnihilator P) = (LinearEquiv.ofInjective _ (LinearMap.inr_injective (R := ℂ)
+      (M := U) (M₂ := W))).dualMap ∘ (fun ell : P.dualAnnihilator =>
+        ell.val.comp (LinearMap.inr ℂ U W).range.subtype) := rfl
+
+private theorem restrictAnnihilator_injective_iff (P : Submodule ℂ (U × W)) :
+    Function.Injective (restrictAnnihilator P) ↔ P ⊔ (LinearMap.inr ℂ U W).range = ⊤ := by
+  rw [restrictAnnihilator_eq, EquivLike.comp_injective, annihilator_restrict_injective_iff]
+
+private theorem restrictAnnihilator_surjective_iff (P : Submodule ℂ (U × W)) :
+    Function.Surjective (restrictAnnihilator P) ↔ Disjoint P (LinearMap.inr ℂ U W).range := by
+  rw [restrictAnnihilator_eq, EquivLike.comp_surjective, annihilator_restrict_surjective_iff]
 
 /-- Restriction of the annihilator of `P` to `W` is injective exactly when `P + W` is everything,
 surjective exactly when `P ∩ W = 0`, and bijective exactly when `P` and `W` are complements. -/
@@ -1039,5 +1067,146 @@ theorem dual_transversality_of_rank (P : Submodule ℂ (U × W))
   omega
 
 end N08
+
+section N09
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {E : Type u} {F : Type v}
+variable [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+variable [AddCommGroup F] [Module ℂ F] [FiniteDimensional ℂ F]
+
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
+/-- Near each point of an open set where a holomorphic family of linear maps is surjective, its
+kernels have holomorphic injective frames. -/
+private theorem holPlane_ker {X Y : Type*} [AddCommGroup X] [Module ℂ X] [AddCommGroup Y]
+    [Module ℂ Y] [FiniteDimensional ℂ X] [FiniteDimensional ℂ Y] {L : S → X →ₗ[ℂ] Y}
+    {O : TopologicalSpace.Opens S} (hL : HolLinear (H := H) L O)
+    (hs : ∀ t ∈ O, Function.Surjective (L t)) {k : ℕ}
+    (hk : k + Module.finrank ℂ Y = Module.finrank ℂ X) {s₀ : S} (h₀ : s₀ ∈ O) :
+    ∃ V : TopologicalSpace.Opens S, s₀ ∈ V ∧ (V : Set S) ⊆ O ∧
+      ∃ A : S → (Fin k → ℂ) →ₗ[ℂ] X, HolLinear (H := H) A V ∧
+        ∀ t ∈ V, Function.Injective (A t) ∧ (A t).range = (L t).ker := by
+  have hker : ∀ t ∈ O, Module.finrank ℂ (L t).ker = k := by
+    intro t ht
+    have := LinearMap.finrank_range_add_finrank_ker (L t)
+    rw [LinearMap.range_eq_top.2 (hs t ht), finrank_top] at this
+    omega
+  obtain ⟨C, hC⟩ := Submodule.exists_isCompl (L s₀).ker
+  let M : S → C →ₗ[ℂ] Y := fun t => (L t).comp C.subtype
+  have hM0 : Function.Bijective (M s₀) := restrict_compl_bijective (hs s₀ h₀) hC
+  have hMd : Module.finrank ℂ C = Module.finrank ℂ Y := (LinearEquiv.ofBijective _ hM0).finrank_eq
+  have hMhol : HolLinear (H := H) M O := hL.comp (holLinear_const _ _)
+  obtain ⟨hopen, G, hG, hGM⟩ := hMhol.local_inverse O.isOpen hMd
+  let e : (Fin k → ℂ) ≃ₗ[ℂ] (L s₀).ker :=
+    (Module.finBasisOfFinrankEq ℂ _ (hker s₀ h₀)).equivFun.symm
+  let A : S → (Fin k → ℂ) →ₗ[ℂ] X := fun t =>
+    (LinearMap.id - C.subtype.comp ((G t).comp (L t))).comp ((L s₀).ker.subtype.comp e.toLinearMap)
+  refine ⟨⟨_, hopen⟩, ⟨h₀, hM0⟩, Set.inter_subset_left, A, fun v => ?_, fun t ht => ?_⟩
+  · have h1 : HolVec (H := H) (fun t => L t ((L s₀).ker.subtype (e v)))
+        ((O : Set S) ∩ {t | Function.Bijective (M t)}) :=
+      (hL _).mono Set.inter_subset_left
+    have : HolVec (H := H) (fun t => ((L s₀).ker.subtype (e v)) +
+        -C.subtype (G t (L t ((L s₀).ker.subtype (e v)))))
+        ((O : Set S) ∩ {t | Function.Bijective (M t)}) :=
+      (holVec_const _ _).add ((hG.apply h1).map C.subtype).neg
+    refine this.congr fun t _ => ?_
+    simp [A, sub_eq_add_neg]
+  · obtain ⟨htO, htb⟩ := ht
+    have hMG := hGM t htb
+    have hLA : ∀ v, L t (A t v) = 0 := by
+      intro v
+      have := LinearMap.congr_fun hMG.2 (L t ((L s₀).ker.subtype (e v)))
+      simp only [M, LinearMap.comp_apply, LinearMap.id_apply, Submodule.subtype_apply] at this
+      simp [A, this]
+    have hinj : Function.Injective (A t) := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro v hv
+      have hv' : ((e v : (L s₀).ker) : X) =
+          C.subtype (G t (L t ((L s₀).ker.subtype (e v)))) := by
+        have := hv
+        simp only [A, LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.id_apply,
+          Submodule.subtype_apply, LinearEquiv.coe_coe, sub_eq_zero] at this
+        exact this
+      have h0 : ((e v : (L s₀).ker) : X) = 0 :=
+        (Submodule.disjoint_def.1 hC.disjoint) _ (e v).2 (hv' ▸ Submodule.coe_mem _)
+      have : e v = 0 := Subtype.ext h0
+      simpa using this
+    refine ⟨hinj, Submodule.eq_of_le_of_finrank_eq ?_ ?_⟩
+    · rintro _ ⟨v, rfl⟩
+      exact hLA v
+    · rw [LinearMap.finrank_range_of_inj hinj, Module.finrank_fin_fun, hker t htO]
+
+omit [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] in
+private theorem HolPlane.map_equiv {X Y : Type*} [AddCommGroup X] [Module ℂ X] [AddCommGroup Y]
+    [Module ℂ Y] {P : S → Submodule ℂ X} {n : ℕ} (hP : HolPlane (H := H) P n) (b : X ≃ₗ[ℂ] Y) :
+    HolPlane (H := H) (fun s => (P s).map b.toLinearMap) n := by
+  intro s
+  obtain ⟨O, hs, A, hA, hfr⟩ := hP s
+  refine ⟨O, hs, fun t => b.toLinearMap.comp (A t), fun v => (hA v).map _, fun t ht => ?_⟩
+  refine ⟨b.injective.comp (hfr t ht).1, ?_⟩
+  rw [LinearMap.range_comp, (hfr t ht).2]
+
+/-- The annihilators of a holomorphic rank-`n` subbundle form a holomorphic subbundle of the dual
+of the complementary rank. -/
+theorem holomorphic_annihilator [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (P : S → Submodule ℂ E) (n : ℕ)
+    (h : HolPlane (H := H) P n) :
+    HolPlane (H := H) (fun s => (P s).dualAnnihilator) (Module.finrank ℂ E - n) := by
+  intro s₀
+  obtain ⟨O, hs, A, hA, hfr⟩ := h s₀
+  have hn : n ≤ Module.finrank ℂ E := by
+    have := LinearMap.finrank_le_finrank_of_injective (hfr s₀ hs).1
+    rwa [Module.finrank_fin_fun] at this
+  let L : S → Module.Dual ℂ E →ₗ[ℂ] Module.Dual ℂ (Fin n → ℂ) := fun t => (A t).dualMap
+  have hL : HolLinear (H := H) L O := fun ell =>
+    holVec_of_coord (Pi.basisFun ℂ (Fin n)).dualBasis fun i => by
+      simpa [L] using (hA (Pi.basisFun ℂ (Fin n) i)) ell
+  have hk : (Module.finrank ℂ E - n) + Module.finrank ℂ (Module.Dual ℂ (Fin n → ℂ)) =
+      Module.finrank ℂ (Module.Dual ℂ E) := by
+    rw [Subspace.dual_finrank_eq, Subspace.dual_finrank_eq, Module.finrank_fin_fun]
+    omega
+  obtain ⟨V, hsV, hVO, B, hB, hBfr⟩ :=
+    holPlane_ker hL (fun t ht => LinearMap.dualMap_surjective_of_injective (hfr t ht).1) hk hs
+  refine ⟨V, hsV, B, hB, fun t ht => ⟨(hBfr t ht).1, ?_⟩⟩
+  rw [(hBfr t ht).2, LinearMap.ker_dualMap_eq_dualAnnihilator_range, (hfr t (hVO ht)).2]
+
+/-- Holomorphic annihilators transported to a second carrier by a perfect pairing. -/
+theorem perfect_pairing_annihilator [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (b : F ≃ₗ[ℂ] Module.Dual ℂ E)
+    (P : S → Submodule ℂ E) (n : ℕ) (h : HolPlane (H := H) P n) :
+    HolPlane (H := H) (fun s => (P s).dualAnnihilator.comap b.toLinearMap)
+      (Module.finrank ℂ E - n) := by
+  have := (holomorphic_annihilator P n h).map_equiv b.symm
+  simpa only [Submodule.comap_equiv_eq_map_symm] using this
+
+/-- Double annihilation through a perfect pairing. -/
+theorem perfect_pairing_double (b : F ≃ₗ[ℂ] Module.Dual ℂ E) (P : Submodule ℂ E) :
+    {x : E | ∀ f : F, (∀ y ∈ P, b f y = 0) → b f x = 0} = (P : Set E) := by
+  ext x
+  simp only [Set.mem_ofPred_eq, SetLike.mem_coe]
+  constructor
+  · intro hx
+    rw [← double_annihilator P, Submodule.mem_dualCoannihilator]
+    intro ell hell
+    have := hx (b.symm ell) (by simpa using (Submodule.mem_dualAnnihilator _).1 hell)
+    simpa using this
+  · intro hx f hf
+    exact hf x hx
+
+/-- Through a perfect pairing, restriction of the annihilator of `P` to `W` is an isomorphism
+exactly when `P` and `W` are complements. -/
+theorem perfect_pairing_complement (b : F ≃ₗ[ℂ] Module.Dual ℂ E)
+    (P W : Submodule ℂ E) :
+    (Function.Bijective (fun f : P.dualAnnihilator.comap b.toLinearMap =>
+      (b f.val).comp W.subtype) ↔ IsCompl P W) := by
+  let τ : P.dualAnnihilator.comap b.toLinearMap → P.dualAnnihilator := fun f => ⟨b f.val, f.2⟩
+  have hτ : Function.Bijective τ := by
+    refine ⟨fun f g hfg => Subtype.ext (b.injective (congrArg Subtype.val hfg)), fun ell =>
+      ⟨⟨b.symm ell.val, by simp⟩, Subtype.ext (by simp [τ])⟩⟩
+  have : (fun f : P.dualAnnihilator.comap b.toLinearMap => (b f.val).comp W.subtype) =
+      (fun ell : P.dualAnnihilator => ell.val.comp W.subtype) ∘ τ := rfl
+  rw [this, Function.Bijective.of_comp_iff _ hτ, Function.Bijective,
+    annihilator_restrict_injective_iff, annihilator_restrict_surjective_iff, isCompl_iff,
+    codisjoint_iff, and_comm]
+
+end N09
 
 end HolomorphicGraph
