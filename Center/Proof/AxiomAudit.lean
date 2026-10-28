@@ -4512,3 +4512,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.cuspCoinvariantCoordinates_mk
 #check @Center.Native.PeriodConvention.cuspImage_exact
 #print axioms Center.Native.PeriodConvention.cuspImage_exact
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N32) -/
+#check @Center.Native.PeriodConvention.rebaseMatrix
+#print axioms Center.Native.PeriodConvention.rebaseMatrix
+#check @Center.Native.PeriodConvention.windingTransport
+#print axioms Center.Native.PeriodConvention.windingTransport
+#check @Center.Native.PeriodConvention.windingTransport_mk
+#print axioms Center.Native.PeriodConvention.windingTransport_mk
+#check @Center.Native.PeriodConvention.winding_coordinates
+#print axioms Center.Native.PeriodConvention.winding_coordinates
+#check @Center.Native.PeriodConvention.boundary_section_transport
+#print axioms Center.Native.PeriodConvention.boundary_section_transport

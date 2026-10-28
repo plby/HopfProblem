@@ -1228,5 +1228,106 @@ theorem cuspImage_exact : cuspImage = Submodule.span ℤ {ew,eδ} ∧
       (Submodule.smul_mem _ _ (Submodule.subset_span (by simp)))
   · rw [Submodule.span_le]
     rintro y (rfl | rfl) <;> rw [SetLike.mem_coe, mem_cuspImage] <;> decide
+
+/-- The rebasing matrix `C = A₁ J`. -/
+def rebaseMatrix : M4 := A₁*markingInvolution
+
+private theorem rebase_coords (lam : Λ) :
+    (-(rebaseMatrix*M₀inv).mulVec lam) 0 = lam 0 ∧ (-(rebaseMatrix*M₀inv).mulVec lam) 1 = lam 1 ∧
+    (-rebaseMatrix.mulVec lam) 0 = lam 0 ∧ (-rebaseMatrix.mulVec lam) 1 = lam 1 := by
+  have h1 : rebaseMatrix*M₀inv = !![-1,0,0,0;0,-1,0,0;6,0,1,0;-3,1,0,1] := by decide
+  have h2 : rebaseMatrix = !![-1,0,0,0;0,-1,0,0;6,1,1,0;-4,1,0,1] := by decide
+  rw [h1, h2]
+  simp [dotProduct, Fin.sum_univ_four]
+
+private theorem rebase_inverse :
+    -(rebaseMatrix*M₀inv) * -(M₀*markingInvolution*A₁^2) = 1 ∧
+    -(M₀*markingInvolution*A₁^2) * -(rebaseMatrix*M₀inv) = 1 ∧
+    M₀*markingInvolution*A₁^2 = rebaseMatrix*M₀inv := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide
+
+private theorem rebase_map_cuspImage :
+    cuspImage.map (LinearEquiv.ofLinearMap (Matrix.toLin' (-(rebaseMatrix*M₀inv)))
+      (Matrix.toLin' (-(M₀*markingInvolution*A₁^2)))
+      (by rw [← Matrix.toLin'_mul, rebase_inverse.1, Matrix.toLin'_one])
+      (by rw [← Matrix.toLin'_mul, rebase_inverse.2.1, Matrix.toLin'_one])).toLinearMap = cuspImage := by
+  have hc : ∀ y : Λ, ((-(rebaseMatrix*M₀inv)).mulVec y) 0 = y 0 ∧
+      ((-(rebaseMatrix*M₀inv)).mulVec y) 1 = y 1 := fun y => by
+    rw [Matrix.neg_mulVec]; exact ⟨(rebase_coords y).1, (rebase_coords y).2.1⟩
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [SetLike.mem_coe, mem_cuspImage] at hx
+    rw [mem_cuspImage]
+    change ((-(rebaseMatrix*M₀inv)).mulVec x) 0 = 0 ∧ ((-(rebaseMatrix*M₀inv)).mulVec x) 1 = 0
+    rw [(hc x).1, (hc x).2]
+    exact hx
+  · intro hy
+    rw [mem_cuspImage] at hy
+    refine ⟨(-(M₀*markingInvolution*A₁^2)).mulVec y, ?_, ?_⟩
+    · rw [SetLike.mem_coe, mem_cuspImage, rebase_inverse.2.2, (hc y).1, (hc y).2]
+      exact hy
+    · change (-(rebaseMatrix*M₀inv)).mulVec ((-(M₀*markingInvolution*A₁^2)).mulVec y) = y
+      rw [Matrix.mulVec_mulVec, rebase_inverse.1, Matrix.one_mulVec]
+
+/-- The winding transport of the cusp coinvariants, induced by `λ ↦ -C M₀⁻¹ λ`. -/
+def windingTransport : cuspCoinvariants ≃ₗ[ℤ] cuspCoinvariants :=
+  Submodule.Quotient.equiv _ _ _ rebase_map_cuspImage
+
+/-- The winding transport is `[λ] ↦ [-C M₀⁻¹ λ] = [-C λ]`. -/
+theorem windingTransport_mk (lam : Λ) :
+    windingTransport (cuspImage.mkQ lam) = cuspImage.mkQ (-(rebaseMatrix*M₀inv).mulVec lam) ∧
+    windingTransport (cuspImage.mkQ lam) = cuspImage.mkQ (-rebaseMatrix.mulVec lam) := by
+  have h1 : windingTransport (cuspImage.mkQ lam) = cuspImage.mkQ (-(rebaseMatrix*M₀inv).mulVec lam) := by
+    change cuspImage.mkQ ((-(rebaseMatrix*M₀inv)).mulVec lam) = _
+    rw [Matrix.neg_mulVec]
+  refine ⟨h1, ?_⟩
+  rw [h1, Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq, mem_cuspImage]
+  have h := rebase_coords lam
+  simp only [Pi.sub_apply, h.1, h.2.1, h.2.2.1, h.2.2.2, sub_self, and_self]
+
+/-- The winding transport is the identity on the `ℤ²` coordinates. -/
+theorem winding_coordinates (σ : cuspCoinvariants) : cuspCoinvariantCoordinates (windingTransport σ) = cuspCoinvariantCoordinates σ := by
+  induction σ using Submodule.Quotient.induction_on with
+  | H lam =>
+    change cuspCoinvariantCoordinates (windingTransport (cuspImage.mkQ lam)) =
+      cuspCoinvariantCoordinates (cuspImage.mkQ lam)
+    rw [(windingTransport_mk lam).1, cuspCoinvariantCoordinates_mk, cuspCoinvariantCoordinates_mk,
+      (rebase_coords lam).1, (rebase_coords lam).2.1]
+
+/-- A boundary lift `E (s + 1) = M₀ E(s) + λ` reversed and rebased by `C` has defect
+`-C M₀⁻¹ λ`. -/
+theorem boundary_section_transport (E₀ : ℝ → E 4) (lam : Λ)
+    (hE : ∀ s, E₀ (s+1) = (realMat M₀).mulVec (E₀ s)+realVec lam) :
+    ∀ s, (realMat rebaseMatrix).mulVec (E₀ (-(s+1))) =
+      (realMat M₀).mulVec ((realMat rebaseMatrix).mulVec (E₀ (-s))) +
+        realVec (-(rebaseMatrix*M₀inv).mulVec lam) := by
+  let eM : E 4 ≃ₗ[ℝ] E 4 := LinearEquiv.ofLinearMap (Matrix.toLin' (realMat M₀))
+    (Matrix.toLin' (realMat M₀inv))
+    (by rw [← Matrix.toLin'_mul, ← realMat_mul, M₀_mul_M₀inv, realMat_one, Matrix.toLin'_one])
+    (by rw [← Matrix.toLin'_mul, ← realMat_mul, M₀inv_mul_M₀, realMat_one, Matrix.toLin'_one])
+  let eC : E 4 ≃ₗ[ℝ] E 4 := LinearEquiv.ofLinearMap (Matrix.toLin' (realMat rebaseMatrix))
+    (Matrix.toLin' (realMat (markingInvolution*A₁^2)))
+    (by rw [← Matrix.toLin'_mul, ← realMat_mul,
+          show rebaseMatrix*(markingInvolution*A₁^2) = 1 by decide, realMat_one, Matrix.toLin'_one])
+    (by rw [← Matrix.toLin'_mul, ← realMat_mul,
+          show markingInvolution*A₁^2*rebaseMatrix = 1 by decide, realMat_one, Matrix.toLin'_one])
+  have hCM : rebaseMatrix * M₀inv = M₀ * rebaseMatrix := by decide
+  have hC : ∀ x, eC (eM.symm x) = eM (eC x) := by
+    intro x
+    change (realMat rebaseMatrix).mulVec ((realMat M₀inv).mulVec x) =
+      (realMat M₀).mulVec ((realMat rebaseMatrix).mulVec x)
+    rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← realMat_mul, ← realMat_mul, hCM]
+  have hE' : ∀ s, E₀ (s+1) = eM (E₀ s) + realVec lam := hE
+  intro s
+  have h := PeripheralTransport.boundary_reverse eM eM eC hC E₀ (realVec lam) hE' s
+  change (realMat rebaseMatrix).mulVec (E₀ (-(s+1))) =
+    (realMat M₀).mulVec ((realMat rebaseMatrix).mulVec (E₀ (-s))) -
+      (realMat rebaseMatrix).mulVec ((realMat M₀inv).mulVec (realVec lam)) at h
+  rw [h, sub_eq_add_neg]
+  congr 1
+  rw [Matrix.mulVec_mulVec, ← realMat_mul, realMat_mulVec_realVec]
+  funext i
+  simp [realVec]
 end Center.Native.PeriodConvention
 end

@@ -37,7 +37,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B28 | 232bc934 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B29 | 4c33e312 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B30 | d39f9e24 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B31 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B31 | 17ad7f19 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B32 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -45,7 +46,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B32 (winding transport and boundary sections), then B33 … B47.
+B33 (native period charts and affine holomorphy), then B34 … B47.
 
 ## Blocked / waiting
 
