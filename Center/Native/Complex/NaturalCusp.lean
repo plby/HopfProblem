@@ -592,7 +592,8 @@ private theorem coordChart_mem (σ : Tri) :
   let _i := threefold_complex
   exact IsManifold.subset_maximalAtlas (Set.mem_range_self σ)
 
-private theorem chart_holomorphic (σ : Tri) :
+/-- Every toric chart of the native threefold is holomorphic. -/
+theorem nativeChart_holomorphic (σ : Tri) :
     ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (Center.Native.ToricCap.chart σ) := by
   let _i := threefold_complex
   have h := contMDiffOn_symm_of_mem_maximalAtlas (coordChart_mem σ)
@@ -635,7 +636,7 @@ private theorem height_holomorphic :
 private theorem deckAct_holomorphic (μ : ℤ × ℤ) :
     ContMDiff 𝓘(ℂ, Fin 3 → ℂ) 𝓘(ℂ, Fin 3 → ℂ) 1 (deckAct μ) := by
   refine holomorphic_of_chart fun σ => ?_
-  exact (chart_holomorphic (shift μ σ)).congr fun x => by simp [deckAct_chart]
+  exact (nativeChart_holomorphic (shift μ σ)).congr fun x => by simp [deckAct_chart]
 
 private theorem tube_complex : IsManifold 𝓘(ℂ, Fin 3 → ℂ) 1 Tube := by
   let _i := threefold_complex
@@ -736,7 +737,7 @@ theorem nativeFanHomeomorph_holomorphic :
       (g := nativeFanHomeomorph) hl ?_
     change ContMDiffAt _ _ 1 (fanToNative ∘ toricChartMap nativeSmoothFan (nativeConeIndex σ)) _
     rw [fanToNative_chart_eq]
-    refine ((chart_holomorphic σ).comp (contMDiff_pi_space.mpr fun j => ?_)).contMDiffAt
+    refine ((nativeChart_holomorphic σ).comp (contMDiff_pi_space.mpr fun j => ?_)).contMDiffAt
     exact (nativeSmoothFan.cone (nativeConeIndex σ)).characterEvaluation_holomorphic _
   · let := (toricFanAtlas nativeSmoothFan).charts
     intro y

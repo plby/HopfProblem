@@ -16049,3 +16049,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.marked_period_rigidity
 #check @ComplexGeometry.CuspFilling.same_limit_counterexample
 #print axioms ComplexGeometry.CuspFilling.same_limit_counterexample
+
+/-! ## `Lib.Geometry.Complex.Cusp.RadialObstruction` (C5-N18) -/
+
+#check @ComplexGeometry.CuspFilling.radial_exponential_not_holomorphic
+#print axioms ComplexGeometry.CuspFilling.radial_exponential_not_holomorphic

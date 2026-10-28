@@ -389,6 +389,32 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.MarkedRigidity` — `Build completed successfully (8748 jobs).`
 - Axioms: all 9 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N18 — The two native obstructions
+
+- Destinations: new module `Lib/Geometry/Complex/Cusp/RadialObstruction.lean` (FREE helper; `module`,
+  `public import Mathlib`, `public noncomputable section`) and new
+  `Center/Native/Complex/CuspObstruction.lean` (legacy). The recorded import
+  `Center.Native.Complex.CuspAttachment` (C5-N16, returned) does not exist; the declarations use none
+  of its names, and the file imports what it would have provided (`Center.Native.Complex.CuspBase`,
+  `Center.Native.Complex.RelativeAttachment`) besides `NaturalCusp`, `MarkedRigidity`, `RadialObstruction`.
+- Outputs: `radial_exponential_not_holomorphic`, `naturalPuncturedCap`, `natural_cap_base_obstruction`,
+  `native_correction_nonzero`, `native_marked_period_obstruction`, verbatim.
+- Proof: the quotient `e^{-a/|t|}/|t|` would be a real-valued holomorphic function; its derivative at a
+  radius `ρ ≠ a` vanishes in the imaginary direction (evenness) but not in the real direction. Over the
+  section `h ↦ [chart (h, 1, 1)]` of the cap height, the cusp coordinate of the base
+  (`compactBase_compatibility`) of `capProjection` is exactly `e^{-2π/|h|} h/|h|` (`capProjection_of_ne`,
+  `angle_exp_logHeight`, `cuspCoord_horoPoint`), so a lift over the base would make it holomorphic. If
+  the correction vanished near `0`, the entry `μ` of C3 would vanish deep in the cusp, hence on `ℍ`
+  (identity theorem), contradicting `μ(a₂ z) = 1 + μ(z)/τ(z)` (`firstAffineFunction_spec`); a frame change
+  keeping the marking forces `L = 1` and the correction to vanish (`marked_period_rigidity`).
+- Public helper made public for this boundary: `Center.Native.Complex.CuspFilling.nativeChart_holomorphic`
+  (in `NaturalCusp.lean`, formerly the private `chart_holomorphic`; probed in the Center audit).
+- The recorded hypothesis `ha` of `radial_exponential_not_holomorphic` and `hc` of
+  `native_correction_nonzero` are not needed (unused-variable warnings; signatures kept as recorded).
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.RadialObstruction Center.Native.Complex.CuspObstruction` —
+  `Build completed successfully (9113 jobs).`
+- Axioms: all 5 outputs and the helper within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

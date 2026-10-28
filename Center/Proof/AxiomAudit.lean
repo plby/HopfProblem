@@ -193,6 +193,7 @@ import Center.Native.Complex.NaturalCusp
 import Center.Native.Complex.CuspIntegralPlane
 import Center.Native.Complex.CuspBase
 import Center.Native.Complex.ClosedCuspEnd
+import Center.Native.Complex.CuspObstruction
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4371,3 +4372,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Complex.CuspFilling.compact_closed_native_end
 #print axioms Center.Native.Complex.CuspFilling.compact_closed_native_end
+
+/-! ## `Center.Native.Complex.CuspObstruction` (C5-N18) -/
+
+#check @Center.Native.Complex.CuspFilling.naturalPuncturedCap
+#print axioms Center.Native.Complex.CuspFilling.naturalPuncturedCap
+#check @Center.Native.Complex.CuspFilling.natural_cap_base_obstruction
+#print axioms Center.Native.Complex.CuspFilling.natural_cap_base_obstruction
+#check @Center.Native.Complex.CuspFilling.native_correction_nonzero
+#print axioms Center.Native.Complex.CuspFilling.native_correction_nonzero
+#check @Center.Native.Complex.CuspFilling.native_marked_period_obstruction
+#print axioms Center.Native.Complex.CuspFilling.native_marked_period_obstruction
+#check @Center.Native.Complex.CuspFilling.nativeChart_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.nativeChart_holomorphic
