@@ -91,7 +91,8 @@ private theorem dense_eq (P : PeriodicFan g ι) {j : ι} (hj : IsMaximalCone P j
   rw [← maximalChartPoint_coordinates P hj (torusCharacter P.fan j t.val.1 t.val.2 hu hq)]
   rfl
 
-private theorem toricHeight_dense (P : PeriodicFan g ι) {ρ : ℝ} (t : ToricOpen g ρ) :
+/-- The height of the dense-torus point with coordinates `(u, q)` is `q`. -/
+theorem toricHeight_dense (P : PeriodicFan g ι) {ρ : ℝ} (t : ToricOpen g ρ) :
     toricHeight P.fan P.heightOne (denseTorusPoint P ρ t).val = t.val.2 := by
   obtain ⟨j, hj⟩ := exists_maximal P
   rw [dense_eq P hj, toricHeight_maximalChartPoint]
@@ -175,7 +176,7 @@ private def torusPart (P : PeriodicFan g ι) (ρ : ℝ) :
     (continuous_tubeHeightC P ρ).isOpen_preimage _ isOpen_compl_singleton⟩
 
 /-- Every positive-height point of the tube is a dense-torus point. -/
-private theorem exists_dense (P : PeriodicFan g ι) {ρ : ℝ} (x : ToricTube P.fan P.heightOne ρ)
+theorem exists_dense (P : PeriodicFan g ι) {ρ : ℝ} (x : ToricTube P.fan P.heightOne ρ)
     (hx : toricHeight P.fan P.heightOne x.val ≠ 0) : ∃ t : ToricOpen g ρ, denseTorusPoint P ρ t = x := by
   obtain ⟨i, hi, z, hz⟩ := exists_maximalChartPoint P x.val
   have hheight : toricHeight P.fan P.heightOne x.val = ∏ k, z k := by
@@ -192,7 +193,7 @@ private theorem exists_dense (P : PeriodicFan g ι) {ρ : ℝ} (x : ToricTube P.
   rw [← h, hz]
 
 /-- The dense-torus point determines its torus coordinates. -/
-private theorem dense_injective (P : PeriodicFan g ι) (ρ : ℝ) :
+theorem dense_injective (P : PeriodicFan g ι) (ρ : ℝ) :
     Function.Injective (denseTorusPoint P ρ) := by
   intro t t' h
   obtain ⟨j, hj⟩ := exists_maximal P
@@ -284,6 +285,42 @@ private theorem denseInverse_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) :
       (g := maximalTorusCoordinates P j) hA.contDiffAt.contMDiffAt hθc
   refine hT.congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)
   exact (denseInverse_formula P hj ρ y).1
+
+/-- Dense torus coordinates are local holomorphic coordinates on the positive-height tube. -/
+theorem denseTorusPoint_localBiholomorphic {g : ℕ} {ι : Type u}
+    (P : PeriodicFan g ι) (ρ : ℝ) :
+    letI := (toricTubeAtlas P.fan P.heightOne ρ).charts
+    IsLocalDiffeomorph 𝓘(ℂ,(Fin g → ℂ) × ℂ) 𝓘(ℂ,Fin (g+1) → ℂ) 1 (denseTorusPoint P ρ) := by
+  let _ := (toricTubeAtlas P.fan P.heightOne ρ).charts
+  have := (toricTubeAtlas P.fan P.heightOne ρ).manifold
+  let f : ToricOpen g ρ → torusPart P ρ := fun t =>
+    ⟨denseTorusPoint P ρ t, by
+      change toricHeight P.fan P.heightOne (denseTorusPoint P ρ t).val ≠ 0
+      rw [toricHeight_dense]
+      exact norm_pos_iff.mp t.property.2.1⟩
+  have hf : ContMDiff 𝓘(ℂ,(Fin g → ℂ) × ℂ) 𝓘(ℂ,Fin (g+1) → ℂ) 1 f :=
+    (ComplexManifold.holomorphic_into_open_iff (torusPart P ρ) f).mpr (dense_holomorphic P ρ)
+  let e : ToricOpen g ρ ≃ₜ torusPart P ρ :=
+    { toFun := f
+      invFun := denseInverse P ρ
+      left_inv t := dense_injective P ρ (dense_denseInverse P ρ (f t))
+      right_inv t := Subtype.ext (dense_denseInverse P ρ t)
+      continuous_toFun := hf.continuous
+      continuous_invFun := (denseInverse_holomorphic P ρ).continuous }
+  intro t
+  let _ : Nonempty (ToricOpen g ρ) := ⟨t⟩
+  let ep := e.toOpenPartialHomeomorph
+  let ed : PartialDiffeomorph 𝓘(ℂ,(Fin g → ℂ) × ℂ) 𝓘(ℂ,Fin (g+1) → ℂ)
+      (ToricOpen g ρ) (torusPart P ρ) 1 :=
+    { toPartialEquiv := ep.toPartialEquiv
+      open_source := ep.open_source
+      open_target := ep.open_target
+      contMDiffOn_toFun := hf.contMDiffOn
+      contMDiffOn_invFun := (denseInverse_holomorphic P ρ).contMDiffOn }
+  have he : IsLocalDiffeomorphAt 𝓘(ℂ,(Fin g → ℂ) × ℂ) 𝓘(ℂ,Fin (g+1) → ℂ) 1 e t :=
+    ⟨ed, by trivial, fun _ _ => rfl⟩
+  exact he.comp 𝓘(ℂ,Fin (g+1) → ℂ) (ToricTube P.fan P.heightOne ρ)
+    (ComplexManifold.open_inclusion (torusPart P ρ) (e t))
 
 end DenseHolomorphic
 

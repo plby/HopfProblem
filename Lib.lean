@@ -954,6 +954,7 @@ import Lib.CategoryTheory.Sites.Leray.Homeomorph
 import Lib.Geometry.Complex.Meromorphic.AlgebraicDimension
 import Lib.Geometry.Complex.Cusp.MarkedRigidity
 import Lib.Geometry.Complex.Cusp.RadialObstruction
+import Lib.Geometry.Complex.Cusp.RelativeDeformation
 
 /-!
 # Reusable V10 Section 6 library
