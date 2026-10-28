@@ -2068,4 +2068,162 @@ theorem realQuotientInverse_smooth : ContDiffOn ℝ ∞
 
 end N18
 
+section N19
+
+/-- The grouped real coordinate order `(Re v₁, …, Re vₙ, Im v₁, …, Im vₙ)`. -/
+def groupedOrder (n : ℕ) : Fin (2*n) ≃ (Fin n ⊕ Fin n) :=
+  (finCongr (show 2*n = n+n by omega)).trans finSumFinEquiv.symm
+
+/-- The unshuffle permutation `2i ↦ i`, `2i + 1 ↦ n + i` of `Fin (2n)`. -/
+private def unshuffle (n : ℕ) : Equiv.Perm (Fin (2*n)) where
+  toFun k := if k.val % 2 = 0 then ⟨k.val / 2, by omega⟩ else ⟨n + k.val / 2, by omega⟩
+  invFun j := if h : j.val < n then ⟨2 * j.val, by omega⟩ else ⟨2 * (j.val - n) + 1, by omega⟩
+  left_inv k := by
+    by_cases h : k.val % 2 = 0
+    · simp only [h, if_true]
+      rw [dif_pos (show k.val / 2 < n by omega)]
+      ext; simp only; omega
+    · simp only [h, if_false]
+      rw [dif_neg (show ¬ n + k.val / 2 < n by omega)]
+      ext; simp only; omega
+  right_inv j := by
+    by_cases h : j.val < n
+    · simp only [h, dif_pos]
+      rw [if_pos (show 2 * j.val % 2 = 0 by omega)]
+      ext; simp only; omega
+    · simp only [h, dif_neg, not_false_eq_true]
+      rw [if_neg (show ¬ (2 * (j.val - n) + 1) % 2 = 0 by omega)]
+      ext; simp only; omega
+
+private theorem unshuffle_val (n : ℕ) (k : Fin (2*n)) :
+    (unshuffle n k).val = if k.val % 2 = 0 then k.val / 2 else n + k.val / 2 := by
+  change (if k.val % 2 = 0 then (⟨k.val / 2, _⟩ : Fin (2*n)) else ⟨n + k.val / 2, _⟩).val = _
+  split_ifs <;> rfl
+
+private theorem cycleRange_val {N : ℕ} [NeZero N] (i j : Fin N) :
+    (Fin.cycleRange i j).val = if j.val < i.val then j.val + 1 else if j.val = i.val then 0
+      else j.val := by
+  rcases lt_trichotomy j i with h | h | h
+  · have h' : j.val + 1 < N := by have := Fin.lt_def.1 h; have := i.2; omega
+    rw [Fin.cycleRange_of_lt h, if_pos (Fin.lt_def.1 h), Fin.val_add, Fin.val_one',
+      Nat.add_mod_mod, Nat.mod_eq_of_lt h']
+  · rw [Fin.cycleRange_of_eq h, if_neg (by rw [h]; exact lt_irrefl _), if_pos (by rw [h])]
+    rfl
+  · rw [Fin.cycleRange_of_gt h, if_neg (by have := Fin.lt_def.1 h; omega),
+      if_neg (by have := Fin.lt_def.1 h; omega)]
+
+/-- The sign of the unshuffle permutation is `(-1)^(n(n-1)/2)`. -/
+private theorem sign_unshuffle (n : ℕ) :
+    Equiv.Perm.sign (unshuffle n) = (-1) ^ (n * (n - 1) / 2) := by
+  induction n with
+  | zero =>
+    rw [show unshuffle 0 = 1 from Equiv.ext fun k => absurd k.2 (by omega)]
+    simp
+  | succ n ih =>
+    have : NeZero (2 * (n + 1)) := ⟨by omega⟩
+    let e : (Fin (2*n) ⊕ Fin 2) ≃ Fin (2*(n+1)) :=
+      finSumFinEquiv.trans (finCongr (by ring))
+    let ext : Equiv.Perm (Fin (2*(n+1))) := e.permCongr ((unshuffle n).sumCongr 1)
+    have hext : ∀ k : Fin (2*(n+1)), (ext k).val =
+        if k.val < 2*n then (if k.val % 2 = 0 then k.val / 2 else n + k.val / 2) else k.val := by
+      intro k
+      by_cases hk : k.val < 2*n
+      · have hk' : e.symm k = Sum.inl ⟨k.val, hk⟩ := by
+          rw [Equiv.symm_apply_eq]
+          ext; rfl
+        simp only [ext, Equiv.permCongr_apply, hk', Equiv.Perm.sumCongr_apply, Sum.map_inl,
+          if_pos hk]
+        rw [← unshuffle_val n ⟨k.val, hk⟩]
+        rfl
+      · have he : ∀ y : Fin 2, (e (Sum.inr y)).val = 2*n + y.val := by
+          intro y
+          simp only [e, Equiv.trans_apply, finCongr_apply, Fin.val_cast]
+          rw [finSumFinEquiv_apply_right]
+          rfl
+        have hk' : e.symm k = Sum.inr ⟨k.val - 2*n, by omega⟩ := by
+          rw [Equiv.symm_apply_eq]
+          ext; rw [he]; simp only; omega
+        simp only [ext, Equiv.permCongr_apply, hk', Equiv.Perm.sumCongr_apply, Sum.map_inr,
+          Equiv.Perm.coe_one, id, if_neg hk]
+        rw [he]
+        simp only
+        omega
+    have key : Fin.cycleRange ⟨n, by omega⟩ * unshuffle (n+1) =
+        Fin.cycleRange ⟨2*n, by omega⟩ * ext := by
+      ext k
+      have hk := k.2
+      rw [Equiv.Perm.coe_mul, Function.comp_apply, Equiv.Perm.coe_mul, Function.comp_apply,
+        cycleRange_val, cycleRange_val, unshuffle_val, hext]
+      dsimp only
+      split_ifs <;> omega
+    have hs := congrArg Equiv.Perm.sign key
+    rw [Equiv.Perm.sign_mul, Equiv.Perm.sign_mul, Fin.sign_cycleRange, Fin.sign_cycleRange,
+      Equiv.Perm.sign_permCongr, Equiv.Perm.sign_sumCongr, Equiv.Perm.sign_one, mul_one, ih] at hs
+    simp only at hs
+    rw [Nat.triangle_succ, pow_add]
+    have h2 : ((-1 : ℤˣ) ^ (2 * n)) = 1 := by rw [pow_mul]; simp
+    rw [h2, one_mul] at hs
+    calc Equiv.Perm.sign (unshuffle (n+1))
+        = (-1) ^ n * ((-1) ^ n * Equiv.Perm.sign (unshuffle (n+1))) := by
+          rw [← mul_assoc, ← pow_add, ← two_mul, pow_mul]; simp
+      _ = _ := by rw [hs, mul_comm]
+
+/-- The interleaved real coordinate order `(Re v₁, Im v₁, …, Re vₙ, Im vₙ)`. -/
+def interleave (n : ℕ) : Fin (2*n) ≃ (Fin n ⊕ Fin n) := (unshuffle n).trans (groupedOrder n)
+
+theorem interleave_apply (n : ℕ) (i : Fin n) :
+    interleave n ⟨2*i.val, by omega⟩ = Sum.inl i ∧
+    interleave n ⟨2*i.val+1, by omega⟩ = Sum.inr i := by
+  refine ⟨?_, ?_⟩
+  · have h : unshuffle n ⟨2*i.val, by omega⟩ = ⟨i.val, by omega⟩ := by
+      ext; rw [unshuffle_val]; simp only; split_ifs <;> omega
+    simp only [interleave, Equiv.trans_apply, h, groupedOrder]
+    rw [show (finCongr (show 2*n = n+n by omega)) ⟨i.val, _⟩ = Fin.castAdd n i from rfl,
+      finSumFinEquiv_symm_apply_castAdd]
+  · have h : unshuffle n ⟨2*i.val+1, by omega⟩ = ⟨n + i.val, by omega⟩ := by
+      ext; rw [unshuffle_val]; simp only; split_ifs <;> omega
+    simp only [interleave, Equiv.trans_apply, h, groupedOrder]
+    rw [show (finCongr (show 2*n = n+n by omega)) ⟨n + i.val, _⟩ = Fin.natAdd n i from rfl,
+      finSumFinEquiv_symm_apply_natAdd]
+
+/-- The real matrix `[[X, 1], [Y, 0]]` of the real quotient map has determinant `(-1)ⁿ det Y` in
+grouped order and `(-1)^(n(n+1)/2) det Y` in interleaved output order. -/
+theorem real_determinant_orders {n : ℕ} (X Y : Matrix (Fin n) (Fin n) ℝ) :
+    (Matrix.fromBlocks X 1 Y 0).det = (-1 : ℝ)^n * Y.det ∧
+    (Matrix.reindex (interleave n).symm (groupedOrder n).symm
+      (Matrix.fromBlocks X 1 Y 0)).det = (-1 : ℝ)^(n*(n+1)/2) * Y.det := by
+  have hS : (Matrix.fromBlocks 0 1 1 0 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ).det =
+      (-1) ^ n := by
+    have hf : (Matrix.fromBlocks 0 1 1 0 : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) =
+        Matrix.fromBlocks 1 1 0 1 * Matrix.fromBlocks 1 0 (-1) 1 * Matrix.fromBlocks 1 1 0 1 *
+          Matrix.fromBlocks (-1) 0 0 1 := by
+      simp only [Matrix.fromBlocks_multiply]
+      congr 1 <;> simp
+    rw [hf]
+    simp only [Matrix.det_mul, Matrix.det_fromBlocks_zero₂₁, Matrix.det_fromBlocks_zero₁₂,
+      Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
+    ring
+  have h1 : (Matrix.fromBlocks X 1 Y 0).det = (-1 : ℝ)^n * Y.det := by
+    have hf : Matrix.fromBlocks X 1 Y 0 =
+        Matrix.fromBlocks 1 X 0 Y * Matrix.fromBlocks (0 : Matrix (Fin n) (Fin n) ℝ) 1 1 0 := by
+      simp [Matrix.fromBlocks_multiply]
+    rw [hf, Matrix.det_mul, Matrix.det_fromBlocks_zero₂₁, hS, Matrix.det_one]
+    ring
+  refine ⟨h1, ?_⟩
+  have hsub : Matrix.reindex (interleave n).symm (groupedOrder n).symm (Matrix.fromBlocks X 1 Y 0) =
+      ((Matrix.fromBlocks X 1 Y 0).submatrix (groupedOrder n) (groupedOrder n)).submatrix
+        (unshuffle n) id := by
+    rw [Matrix.reindex_apply, Matrix.submatrix_submatrix]
+    rfl
+  rw [hsub, Matrix.det_permute, Matrix.det_submatrix_equiv_self, h1, sign_unshuffle]
+  have : n * (n + 1) / 2 = n * (n - 1) / 2 + n := by
+    have := Nat.triangle_succ n
+    rw [Nat.add_sub_cancel, mul_comm] at this
+    exact this
+  rw [this, pow_add]
+  push_cast
+  ring
+
+end N19
+
 end HolomorphicGraph

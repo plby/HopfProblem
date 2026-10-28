@@ -15514,3 +15514,14 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.realQuotient_inverse
 #check @HolomorphicGraph.realQuotientInverse_smooth
 #print axioms HolomorphicGraph.realQuotientInverse_smooth
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N19) -/
+
+#check @HolomorphicGraph.groupedOrder
+#print axioms HolomorphicGraph.groupedOrder
+#check @HolomorphicGraph.interleave
+#print axioms HolomorphicGraph.interleave
+#check @HolomorphicGraph.interleave_apply
+#print axioms HolomorphicGraph.interleave_apply
+#check @HolomorphicGraph.real_determinant_orders
+#print axioms HolomorphicGraph.real_determinant_orders

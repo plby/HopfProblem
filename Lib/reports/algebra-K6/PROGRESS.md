@@ -25,7 +25,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B15 | 3bd62d0c | Lib.Geometry.Complex.GraphNormalization |
 | B16 | 6393251b | Lib.Geometry.Complex.GraphNormalization |
 | B17 | 15b0996c | Lib.Geometry.Complex.GraphNormalization |
-| B18 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B18 | b72f230f | Lib.Geometry.Complex.GraphNormalization |
+| B19 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -33,7 +34,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B19 (N19: determinant ordering dictionary).
+- B20 (N20: complex structure and opposite eigenspace labels).
 
 ## Blocked / returns
 
