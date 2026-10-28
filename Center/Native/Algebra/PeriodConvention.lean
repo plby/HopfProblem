@@ -2196,5 +2196,130 @@ theorem converted_monodromy_signs :
   refine ⟨?_, ?_, by decide, markingInvolution_identities.2.2.2.2.2.2.2⟩
   · rw [hb]; decide
   · rw [hbi]; decide
+
+private theorem rowVec_coords (p : ℂ × ℂ × ℂ) (a : Fin 2 → ℂ) :
+    (periodMatrix p.1 p.2.1 p.2.2).transpose.mulVec a 2 = a 0 ∧
+    (periodMatrix p.1 p.2.1 p.2.2).transpose.mulVec a 3 = a 1 := by
+  simp [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+private theorem rowVec_injective (p : ℂ × ℂ × ℂ) :
+    Function.Injective (Matrix.toLin' (periodMatrix p.1 p.2.1 p.2.2).transpose) := by
+  intro a b hab
+  have h2 := congrFun hab 2
+  have h3 := congrFun hab 3
+  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, (rowVec_coords p a).1, (rowVec_coords p b).1] at h2
+  rw [Matrix.toLin'_apply, Matrix.toLin'_apply, (rowVec_coords p a).2, (rowVec_coords p b).2] at h3
+  funext i; fin_cases i
+  · exact h2
+  · exact h3
+
+/-- Restriction of the row plane to the last two coordinates. -/
+def upperRowRestriction (p : ℂ × ℂ × ℂ) : rowPlane p ≃ₗ[ℂ] (Fin 2 → ℂ) :=
+  (LinearEquiv.ofInjective _ (rowVec_injective p)).symm
+
+theorem upperRowRestriction_apply (p : ℂ × ℂ × ℂ) (x : rowPlane p) : upperRowRestriction p x = ![x.val 2,x.val 3] := by
+  obtain ⟨a, ha⟩ := (LinearEquiv.ofInjective _ (rowVec_injective p)).surjective x
+  have hx : x.val = (periodMatrix p.1 p.2.1 p.2.2).transpose.mulVec a := by rw [← ha]; rfl
+  have h23 : ![x.val 2, x.val 3] = a := by
+    rw [hx, (rowVec_coords p a).1, (rowVec_coords p a).2]
+    funext i; fin_cases i <;> rfl
+  rw [h23, ← ha]
+  exact (LinearEquiv.ofInjective _ (rowVec_injective p)).symm_apply_apply a
+
+private theorem nativeGraphPlane_injective {p q : ℂ × ℂ × ℂ}
+    (h : nativeGraphPlane p.1 p.2.1 p.2.2 = nativeGraphPlane q.1 q.2.1 q.2.2) : p = q := by
+  obtain ⟨t, u, v⟩ := p
+  obtain ⟨t', u', v'⟩ := q
+  simp only at h ⊢
+  have h1 : ![1, 0, -6*u, -v] ∈ nativeGraphPlane t' u' v' := by
+    rw [← h, nativeGraphPlane_mem]; simp
+  have h2 : ![0, 1, -t, -u] ∈ nativeGraphPlane t' u' v' := by
+    rw [← h, nativeGraphPlane_mem]; simp
+  rw [nativeGraphPlane_mem] at h1 h2
+  simp at h1 h2
+  rw [h2.1, h2.2, h1.2]
+
+/-- The converted presentation: holomorphic, in the upper region with inverse conversion, with
+holomorphic Lagrangian row planes of rank two, transverse, annihilating the transported native
+kernel planes, of Hermitian signature `(1, 1)`. -/
+theorem upper_presentation (c : ℂ) (hc : AdmissibleConstant c) :
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).1) ∧
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.1) ∧
+    Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.2) ∧
+    (∀ z, upperTriple c z ∈ upperRegion ∧ conversion (upperTriple c z) = nativeTriple c z) ∧
+    (letI := baseAtlas.charts
+     HolomorphicGraph.HolPlane (H := ℂ) (fun z => rowPlane (upperTriple c z)) 2) ∧
+    (∀ z, Module.finrank ℂ (rowPlane (upperTriple c z)) = 2 ∧
+      ∀ x ∈ rowPlane (upperTriple c z), ∀ y ∈ rowPlane (upperTriple c z),
+        dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ∧
+    (∀ z, IsCompl (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2)
+      (conjugate realForm (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2))) ∧
+    (∀ z, (rowPlane (upperTriple c z)).map coordinateDual.toLinearMap =
+      (((constructedPeriodInput c hc).periods.plane z).map markingComplex.toLinearMap).dualAnnihilator) ∧
+    (∀ z, HasHermitianInertia (fun x y : rowPlane (upperTriple c z) => Complex.I * dotProduct x.val
+      ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec (star y.val))) 1 1) ∧
+    (∀ z, ∀ x ∈ rowPlane (upperTriple c z), star x ∈ rowPlane (upperTriple c z) → x=0) := by
+  obtain ⟨hT, hU, hV⟩ := upperTriple_hol c hc
+  have hmem : ∀ z, upperTriple c z ∈ lowerRegion ∪ upperRegion := fun z =>
+    Or.inr (upperTriple_mem c hc z)
+  have hne : ∀ z, (nativeTriple c z).1 ≠ 0 := fun z h =>
+    upperTriple_im_ne c z (by rw [h, Complex.zero_im])
+  refine ⟨hT, hU, hV, fun z => ⟨upperTriple_mem c hc z,
+    (conversion_normalized _ (hne z)).2.2.2⟩, ?_, fun z => ⟨?_, (row_form_signature _ (hmem z)).1⟩,
+    fun z => (native_and_converted_transverse _ (hmem z)).2.1, fun z => ?_,
+    fun z => (row_form_signature _ (hmem z)).2.2.2.2,
+    fun z => (native_and_converted_transverse _ (hmem z)).2.2⟩
+  · -- the global holomorphic row frame
+    let _ := baseAtlas.charts
+    intro z₀
+    refine ⟨⊤, trivial, fun z => Matrix.toLin' (periodMatrix (upperTriple c z).1
+      (upperTriple c z).2.1 (upperTriple c z).2.2).transpose, fun a ell => ?_,
+      fun z _ => ⟨rowVec_injective _, rfl⟩⟩
+    have hv : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, Fin 4 → ℂ) 1 (fun z =>
+        (periodMatrix (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2).transpose.mulVec a) := by
+      apply contMDiff_pi_space.mpr
+      intro i
+      have hc' : ∀ w : ℂ, ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun _ : UpperHalfPlane => w) :=
+        fun w => contMDiff_const
+      fin_cases i <;>
+        simp only [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.transpose_apply,
+          Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+          Matrix.cons_val_two, Matrix.cons_val_three, Matrix.empty_val', Matrix.cons_val_fin_one,
+          Fin.isValue, Fin.mk_one, Fin.reduceFinMk]
+      · exact ((hc' 6).mul hU).mul (hc' (a 0)) |>.add (hV.mul (hc' (a 1)))
+      · exact (hT.mul (hc' (a 0))).add (hU.mul (hc' (a 1)))
+      · exact ((hc' 1).mul (hc' (a 0))).add ((hc' 0).mul (hc' (a 1)))
+      · exact ((hc' 0).mul (hc' (a 0))).add ((hc' 1).mul (hc' (a 1)))
+    exact ((LinearMap.toContinuousLinearMap ell).contDiff.contMDiff.comp hv).contMDiffOn
+  · rw [rowPlane, LinearMap.finrank_range_of_inj (rowVec_injective _)]
+    simp
+  · rw [planes_annihilator, upperTriple, converted_kernel _ (hne z)]
+    rfl
+
+/-- The converted datum is the unique triple whose kernel planes are the transported native
+kernel planes. -/
+theorem upper_presentation_unique (c : ℂ) (hc : AdmissibleConstant c) (f : UpperHalfPlane → ℂ × ℂ × ℂ)
+    (hf : ∀ z, nativeGraphPlane (f z).1 (f z).2.1 (f z).2.2 =
+      ((constructedPeriodInput c hc).periods.plane z).map markingComplex.toLinearMap) : f = upperTriple c := by
+  have hne : ∀ z, (nativeTriple c z).1 ≠ 0 := fun z h =>
+    upperTriple_im_ne c z (by rw [h, Complex.zero_im])
+  funext z
+  apply nativeGraphPlane_injective
+  rw [hf, upperTriple, converted_kernel _ (hne z)]
+  rfl
+
+/-- The converted presentation pulled back along a holomorphic map to `ℍ`. -/
+theorem upper_presentation_pullback {B : Type*} [TopologicalSpace B]
+    (a : Atlas ℂ B) (f : B → UpperHalfPlane) (hf : Hol a.charts baseAtlas.charts f)
+    (c : ℂ) (hc : AdmissibleConstant c) :
+    Hol a.charts complexCharts (fun x => (upperTriple c (f x)).1) ∧
+    Hol a.charts complexCharts (fun x => (upperTriple c (f x)).2.1) ∧
+    Hol a.charts complexCharts (fun x => (upperTriple c (f x)).2.2) ∧
+    (∀ x, upperTriple c (f x) ∈ upperRegion ∧ conversion (upperTriple c (f x)) = nativeTriple c (f x)) := by
+  have hP := upper_presentation c hc
+  exact ⟨holComp a.charts baseAtlas.charts complexCharts (g := fun z => (upperTriple c z).1) hP.1 hf,
+    holComp a.charts baseAtlas.charts complexCharts (g := fun z => (upperTriple c z).2.1) hP.2.1 hf,
+    holComp a.charts baseAtlas.charts complexCharts (g := fun z => (upperTriple c z).2.2) hP.2.2.1 hf,
+    fun x => hP.2.2.2.1 (f x)⟩
 end Center.Native.PeriodConvention
 end

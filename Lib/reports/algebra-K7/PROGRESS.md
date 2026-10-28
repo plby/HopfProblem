@@ -44,7 +44,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B35 | 3ddae34c | `Center/Native/Algebra/PeriodConvention.lean` |
 | B36 | 8b70e06d | `Center/Native/Algebra/PeriodConvention.lean` |
 | B37 | 3315be4d | `Center/Native/Algebra/PeriodConvention.lean` |
-| B38 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B38 | 714097a8 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B39 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -52,7 +53,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B39 (upper transverse indefinite row-plane theorem), then B40 … B47.
+B40 (retained parameter and the two cusp limits), then B41 … B47.
 
 ## Blocked / waiting
 
