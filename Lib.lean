@@ -920,6 +920,7 @@ import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.GraphNormalization
+import Lib.Geometry.Complex.Surface.Covering
 
 /-!
 # Reusable V10 Section 6 library

@@ -15616,3 +15616,10 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.weighted_sign_dictionary
 #check @HolomorphicGraph.weighted_zero_t
 #print axioms HolomorphicGraph.weighted_zero_t
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N29) -/
+
+#check @RiemannSurface.invariant_neighborhood
+#print axioms RiemannSurface.invariant_neighborhood
+#check @RiemannSurface.invariant_local_quotient
+#print axioms RiemannSurface.invariant_local_quotient

@@ -35,7 +35,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B25 | 20c42187 | Lib.Geometry.Complex.GraphNormalization |
 | B26 | adb7faa7 | Lib.Geometry.Complex.GraphNormalization |
 | B27 | a59cb8fa | Lib.Geometry.Complex.GraphNormalization |
-| B28 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B28 | b42a4184 | Lib.Geometry.Complex.GraphNormalization |
+| B29 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -43,7 +44,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B29 (N29: finite shrinking and stabilizer-invariant neighborhoods; new file Lib/Geometry/Complex/Surface/Covering.lean).
+- B30 (N30: effective cyclic stabilizers and power coordinates).
 
 ## Blocked / returns
 
