@@ -17077,3 +17077,10 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.homeomorphOfPositiveGenerator
 #check @MappingTorus.homeomorphOfPositiveGenerator_spec
 #print axioms MappingTorus.homeomorphOfPositiveGenerator_spec
+/-! ## Covariant translations of an affine mapping torus (C6-N13) -/
+#check @MappingTorus.covariantAffineHomeomorph
+#print axioms MappingTorus.covariantAffineHomeomorph
+#check @MappingTorus.covariantTranslation
+#print axioms MappingTorus.covariantTranslation
+#check @MappingTorus.covariantTranslation_spec
+#print axioms MappingTorus.covariantTranslation_spec

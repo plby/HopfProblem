@@ -94,3 +94,17 @@ signatures as recorded, inside the file's `@[expose] public section`. Private he
 `symm_zpow_neg`, `positiveGenerator_rel`, `positiveGenerator_fwd`, `positiveGenerator_bwd` (used only in
 proof fields). Focused check `lake.sh build Lib.Topology.MappingTorus.Basic`: exit 0; `#print axioms`:
 `[propext, Classical.choice, Quot.sound]` for both.
+
+### C6-N13 — `Lib/Topology/MappingTorus/CovariantTranslation.lean` (new, modern module)
+
+Outputs `MappingTorus.covariantAffineHomeomorph`, `MappingTorus.covariantTranslation`,
+`MappingTorus.covariantTranslation_spec`; signatures and section variables as recorded; header
+`module` / `public import Lib.Topology.MappingTorus.Basic` / `@[expose] public section`. The
+deck-invariance of the translation is a `have` inside the body of `covariantTranslation` (an exposed
+body cannot name a private lemma). The record lists the N12 outputs as allowed inputs; the
+construction does not need them (it descends directly through `mk × id`, using
+`IsOpenQuotientMap.prodMap` and `IsOpenQuotientMap.continuous_comp_iff` as recorded). As in the
+elaborated record, `covariantTranslation_spec` carries the unused section instance
+`[IsTopologicalAddGroup V]` (linter warning). Registered in `Lib.lean`. Focused check
+`lake.sh build Lib.Topology.MappingTorus.CovariantTranslation`: exit 0; `#print axioms`:
+`[propext, Classical.choice, Quot.sound]` for all three.
