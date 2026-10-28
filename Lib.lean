@@ -899,7 +899,6 @@ import Lib.Analysis.Complex.StripCompactification
 import Lib.Topology.GermSpace
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Lib.Geometry.Complex.Surface.LineDivisor
-import Lib.Geometry.Complex.Surface.RealValued
 import Lib.Topology.MappingTorus.LatticeModel
 import Lib.Topology.Covering.LatticeLifting
 import Lib.Topology.MappingTorus.LatticeModelManifold

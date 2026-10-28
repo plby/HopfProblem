@@ -103,10 +103,13 @@ theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : Upper
       (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
        IsCancelSMul (MulAction.stabilizer Center.Native.Γ z) (Center.Native.E 4 ⧸ nativeFullLattice)) ∧
       ∃ b : Atlas (Fin 2 → ℂ) (ResidualLatticeFibre nativeDeckAffine nativeFullLattice nativeExactExtension z),
-        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z) := by
+        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z) ∧
+        (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+         Hol (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z).charts b.charts
+           (Quotient.mk _)) := by
   let _ : Finite (MulAction.stabilizer Center.Native.Γ z) :=
     (ProperlyDiscontinuousSMul.finite_stabilizer (Γ := Center.Native.Γ) z).to_subtype
-  obtain ⟨a₀,b,hbi,hi,_,hcompact⟩ := extensionFibre_complex nativeDeckAffine nativeFullLattice nativeExactExtension
+  obtain ⟨a₀,b,hbi,hi,hprojection,hcompact⟩ := extensionFibre_complex nativeDeckAffine nativeFullLattice nativeExactExtension
     nativeDeck_free_proper.1 nativeDeck_free_proper.2 (constructedPeriodInput c hc).periods
       (nativeDeck_period_covariance c hc) z
   let e := nativeFibreIdentification z
@@ -120,7 +123,7 @@ theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : Upper
     obtain ⟨ed,hed⟩ := ComplexManifold.transport_biholomorph (E := Fin 2 → ℂ) e
     exact ⟨by simpa only [Hol,← Diffeomorph.coe_toHomeomorph,hed] using ed.contMDiff,
       by simpa only [Hol,← Diffeomorph.coe_toHomeomorph_symm,hed] using ed.symm.contMDiff⟩
-  refine ⟨a,?_,?_,residualLatticeAction_free nativeDeckAffine nativeFullLattice nativeExactExtension nativeDeck_free_proper.1 z,b,?_⟩
+  refine ⟨a,?_,?_,residualLatticeAction_free nativeDeckAffine nativeFullLattice nativeExactExtension nativeDeck_free_proper.1 z,b,?_,hprojection⟩
   · let _ := hcompact
     exact e.compactSpace
   · have h := holComp _ _ _ (nativeAffineQuotient_holomorphic c hc) (holComp _ _ _ hi he.2)

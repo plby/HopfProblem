@@ -28,9 +28,11 @@ import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Center.Native.Algebra.AffineDeckComparison
+import Unused.Center.Native.Complex.CoefficientLine
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
+import Unused.Geometry.Complex.Surface.RealValued
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
 import Unused.Topology.Collar.Extension
 import Unused.Topology.MappingTorus.LatticeModelManifold
@@ -141,3 +143,6 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
   radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
 -/
+
+#check @ComplexGeometry.real_valued_holomorphic_constant
+#print axioms ComplexGeometry.real_valued_holomorphic_constant
