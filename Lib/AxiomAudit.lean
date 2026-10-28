@@ -16311,3 +16311,10 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.odd_eq_sine_series
 #check @JacobiTheta.oddDerivative_eq_jacobiTheta₂
 #print axioms JacobiTheta.oddDerivative_eq_jacobiTheta₂
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` (K8 N02) -/
+#check @JacobiTheta.odd_neg
+#print axioms JacobiTheta.odd_neg
+#check @JacobiTheta.odd_add_one
+#print axioms JacobiTheta.odd_add_one
+#check @JacobiTheta.odd_add_period
+#print axioms JacobiTheta.odd_add_period

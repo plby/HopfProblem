@@ -374,4 +374,56 @@ theorem oddDerivative_eq_jacobiTheta₂ (T : ℂ) (hT : 0 < T.im) :
   ring
 
 end JacobiTheta
+namespace JacobiTheta
+
+private lemma neg_one_zpow_neg_add_one (m : ℤ) : (-1 : ℂ)^(-(m+1)) = -(-1 : ℂ)^m := by
+  rcases Int.even_or_odd m with hm | hm
+  · have : Odd (-(m+1)) := hm.add_one.neg
+    rw [this.neg_one_zpow, hm.neg_one_zpow]
+  · have : Even (-(m+1)) := hm.add_one.neg
+    rw [this.neg_one_zpow, hm.neg_one_zpow, neg_neg]
+
+/-- The odd theta function is odd in its first argument. -/
+theorem odd_neg (x T : ℂ) (hT : 0 < T.im) : odd (-x) T = -odd x T := by
+  let e : ℤ ≃ ℤ := (Equiv.addRight 1).trans (Equiv.neg ℤ)
+  rw [odd, odd, ← e.tsum_eq, ← tsum_neg]
+  refine tsum_congr fun m => ?_
+  simp only [e, Equiv.trans_apply, Equiv.coe_addRight, Equiv.neg_apply, oddTerm, pow_zero,
+    mul_one, neg_one_zpow_neg_add_one, Int.cast_neg, Int.cast_add, Int.cast_one]
+  have : Real.pi * Complex.I * (-((m : ℂ) + 1) + 1/2)^2 * T + 2 * Real.pi * Complex.I *
+      (-((m : ℂ) + 1) + 1/2) * -x = Real.pi * Complex.I * ((m : ℂ) + 1/2)^2 * T +
+        2 * Real.pi * Complex.I * ((m : ℂ) + 1/2) * x := by ring
+  rw [this]
+  ring
+
+/-- The odd theta function changes sign under translation of its first argument by `1`. -/
+theorem odd_add_one (x T : ℂ) (hT : 0 < T.im) : odd (x+1) T = -odd x T := by
+  rw [odd, odd, ← tsum_neg]
+  refine tsum_congr fun n => ?_
+  simp only [oddTerm, pow_zero, mul_one]
+  have : Real.pi * Complex.I * ((n : ℂ) + 1/2)^2 * T + 2 * Real.pi * Complex.I *
+      ((n : ℂ) + 1/2) * (x+1) = (Real.pi * Complex.I * ((n : ℂ) + 1/2)^2 * T +
+        2 * Real.pi * Complex.I * ((n : ℂ) + 1/2) * x) +
+          ((n : ℂ) * (2 * Real.pi * Complex.I) + Real.pi * Complex.I) := by ring
+  rw [this, Complex.exp_add _ ((n : ℂ) * (2 * Real.pi * Complex.I) + Real.pi * Complex.I),
+    Complex.exp_add ((n : ℂ) * (2 * Real.pi * Complex.I)), Complex.exp_int_mul_two_pi_mul_I,
+    Complex.exp_pi_mul_I]
+  ring
+
+/-- Translation of the first argument by the period `T`. -/
+theorem odd_add_period (x T : ℂ) (hT : 0 < T.im) :
+    odd (x+T) T = -Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*x)*odd x T := by
+  rw [odd, odd, ← (Equiv.addRight (1 : ℤ)).tsum_eq (fun n => oddTerm 0 0 n x T),
+    ← tsum_mul_left]
+  refine tsum_congr fun n => ?_
+  simp only [Equiv.coe_addRight, oddTerm, pow_zero, mul_one, Int.cast_add, Int.cast_one]
+  rw [zpow_add_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
+  have : Real.pi * Complex.I * ((n : ℂ) + 1/2)^2 * T + 2 * Real.pi * Complex.I *
+      ((n : ℂ) + 1/2) * (x+T) = (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*x) +
+        (Real.pi * Complex.I * ((n : ℂ) + 1 + 1/2)^2 * T +
+          2 * Real.pi * Complex.I * ((n : ℂ) + 1 + 1/2) * x) := by ring
+  rw [this, Complex.exp_add]
+  ring
+
+end JacobiTheta
 end
