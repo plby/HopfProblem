@@ -9522,3 +9522,710 @@ All six closure counts are unchanged from the seventh seat's lines (and 103200 f
 6. N45/N47 representation simplifications (target-radius parameters; explicit marked cusp receipt).
 7. Consolidate the N19/N20 chart infrastructure with three supplier lemmas (≈ −90 lines).
 8. Textbook alignment only (P015 ¶2, P011a/P011b).
+
+
+## Amendment packet 2026-10-28 (ledger candidate 06cf0d2f…)
+
+Model: GPT-6 (Codex), effort xhigh; one agent, no delegation.
+Initial HEAD `729e943e2b6df91c4a8a717a8259185ee04adf42`, branch
+`seat/stage6-complex-C3-amend`, verified before source edits.
+Verified contract SHA-256 values:
+
+- Ledger: `06cf0d2f070907d894cea73d1ab9311c862e88893db945ddffeb74f1d23fffb3`.
+- Textbook: `eb578c1414fa37a16a468257707a859b0858af4a13c8f091d9a4ec7e4c956f3f`.
+- Decomposition: `d3198ad8b7a1ccb3b528b0163782fbce8fd0c03e4f21abc8ad07a9329437eda6`.
+- Amendment receipt: `b8c979da05ee66372a35fd126ede004decba5f5cd252a384e621f4fefccad6ea`.
+
+This implements the explicitly authorized **candidate pending final GO**. The
+independent reviewer owns final freeze; any later record change needs a follow-up
+seat. The amendment receipt (including N43 and freeze corrections), verified
+old/new annex, failed final-GO attempt and G1 diagnostics were inspected. N43
+remains in Lib. L8, the later N22 F removal and downstream contract changes are
+outside this packet. No new hypothesis is introduced.
+
+All commands below use the guarded wrapper
+`/home/goblin/seats/stage6-complex-C3-amend/lake.sh`, with
+`GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'`
+and `TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch`.
+Builds/probes are sequential, on cores 16–19; scratch and full logs are under
+that seat scratch directory. Commit attribution is Fabian Franz with
+`Co-Authored-By: codex (xhigh) <noreply@openai.com>` and this session's
+`Codex-Session: 01a180f0-1f68-7b42-a0b9-35de6b46be35` (the referenced C3-5
+brief supplies no additional session-trailer name or value).
+
+### Item 1 — real-valued holomorphy
+
+Commit: `423ffc10`, `Real-valued holomorphy in the unused library`.
+Moved the complete file from `Lib/Geometry/Complex/Surface/RealValued.lean` to
+`Unused/Geometry/Complex/Surface/RealValued.lean` with **byte identity**:
+SHA-256 `76fd2e4f2db4a8edb5a034ac6eb02d8886248adea3304c83ed31bd6c525398b0`.
+Its imports, namespace, header, statement and proof are unchanged. Registered
+it in `Unused.lean`, including its `#check` and `#print axioms`; removed its
+`Lib.lean` import and both active audit commands. CuspScope drops its RealValued
+import; its proof already applies `AnalyticOnNhd.eq_const_of_im_eq_const` to
+the ball of radius ρ/2 centered at ρ/2, so that proof is unchanged. No production
+source imports Unused or the removed Lib module.
+
+Old → new public signature (identical; only module ownership changes):
+
+```lean
+theorem real_valued_holomorphic_constant {X : Type uX} [TopologicalSpace X]
+    [ConnectedSpace X] (a : Atlas ℂ X) (f : X → ℂ)
+    (hf : Hol a.charts complexCharts f) (hr : ∀ x, (f x).im=0) :
+    ∃ c : ℝ, ∀ x, f x=c
+```
+
+Focused destinations and importers:
+`lake.sh build Unused Center.Native.Complex.CuspScope Lib Lib.AxiomAudit Center Center.Proof.AxiomAudit`;
+`lake.sh env lean .../scratch/item1.lean`. Both exit 0.
+`Build completed successfully (9922 jobs).`; 8745 printed axiom sets all permitted.
+
+```text
+'ComplexGeometry.real_valued_holomorphic_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.Complex.nativeRadialBaseChange_not_holomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+No Stage-5 return. `git diff --check` passes. Full evidence: `item1.log`.
+
+### Item 2 — quotient holomorphy of the native open fibre
+
+Commit: `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
+Retained `hprojection` from `extensionFibre_complex` for the same residual atlas
+`b`, and paired it with the existing transported fibre biholomorphy. The local
+residual-action instance is exactly the recorded instance. All prior premises,
+witnesses and conclusions remain. Textual comparison of the complete header
+with the candidate and verified annex passes modulo whitespace.
+
+Old:
+
+```lean
+theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    ∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z),
+      CompactSpace (NativeOpenFibre z) ∧
+      Hol a.charts (constructedOpenAtlas c hc).charts (Subtype.val : NativeOpenFibre z → Center.Native.OpenCenter) ∧
+      (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+       IsCancelSMul (MulAction.stabilizer Center.Native.Γ z) (Center.Native.E 4 ⧸ nativeFullLattice)) ∧
+      ∃ b : Atlas (Fin 2 → ℂ) (ResidualLatticeFibre nativeDeckAffine nativeFullLattice nativeExactExtension z),
+        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z)
+```
+
+New:
+
+```lean
+theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    ∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z),
+      CompactSpace (NativeOpenFibre z) ∧
+      Hol a.charts (constructedOpenAtlas c hc).charts (Subtype.val : NativeOpenFibre z → Center.Native.OpenCenter) ∧
+      (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+       IsCancelSMul (MulAction.stabilizer Center.Native.Γ z) (Center.Native.E 4 ⧸ nativeFullLattice)) ∧
+      ∃ b : Atlas (Fin 2 → ℂ) (ResidualLatticeFibre nativeDeckAffine nativeFullLattice nativeExactExtension z),
+        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z) ∧
+        (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+         Hol (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z).charts b.charts
+           (Quotient.mk _))
+```
+
+No production call needed changing. Both a full written strengthened type and
+an old-shape consumer obtained by projection elaborate in `item2.lean`.
+Focused build includes PeriodOpenCenter, Existence, AnnularComparison, Center
+and Center.Proof.AxiomAudit (all importers, transitively); `BUILD_EXIT=0`.
+`Build completed successfully (9701 jobs).`; 1789 permitted axiom sets.
+
+```text
+'Center.Native.Complex.nativeOpenFibre_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE_EXIT=0
+```
+
+Full evidence: `item2.log`; no archive, new hypothesis or Stage-5 return.
+
+### Item 3 — unused hypotheses and their applications
+
+Commit: `c2a02de7`, `Differential ratios and native affine laws without unused hypotheses`.
+All ten complete source headers were compared with both the verified old/new
+annex and the candidate's node signature block, modulo whitespace. The old
+headers also match `729e943e`. Names, namespaces, universes, ambient section
+instances and noncomputable/scoped contexts are preserved. The nine named drops
+have eleven occurrences: hk; hgn in three declarations; hn; hG; hF; hpow; hc;
+hz; hR. The N22 F parameter is explicitly retained.
+
+#### N11 — `sphere_torsor_translate`
+
+Old:
+
+```lean
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z
+```
+
+New:
+
+```lean
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z
+```
+
+#### N19 — `differentialRatio_exists_unique`
+
+Old:
+
+```lean
+theorem differentialRatio_exists_unique (f g : X → ℂ)
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
+    ∃! K : X → ℂ, DifferentialRatio a f g K
+```
+
+New:
+
+```lean
+theorem differentialRatio_exists_unique (f g : X → ℂ)
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) :
+    ∃! K : X → ℂ, DifferentialRatio a f g K
+```
+
+#### N19 — `differentialRatio`
+
+Old:
+
+```lean
+def differentialRatio (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) : X → ℂ
+```
+
+New:
+
+```lean
+def differentialRatio (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) : X → ℂ
+```
+
+#### N19 — `differentialRatio_spec`
+
+Old:
+
+```lean
+theorem differentialRatio_spec (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
+    DifferentialRatio a f g (differentialRatio a f g hf hg hgn)
+```
+
+New:
+
+```lean
+theorem differentialRatio_spec (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) :
+    DifferentialRatio a f g (differentialRatio a f g hf hg)
+```
+
+#### N19 — `sphereMap_meromorphic_coordinate`
+
+Old:
+
+```lean
+theorem sphereMap_meromorphic_coordinate (H : X → RiemannSphere)
+    (hH : Hol a.charts sphereAtlas.charts H) (hn : ∃ x y, H x ≠ H y) :
+    CurveMeromorphic a (sphereFiniteCoordinate ∘ H)
+```
+
+New:
+
+```lean
+theorem sphereMap_meromorphic_coordinate (H : X → RiemannSphere)
+    (hH : Hol a.charts sphereAtlas.charts H) :
+    CurveMeromorphic a (sphereFiniteCoordinate ∘ H)
+```
+
+#### N19 — `squareRoot_character_from_order`
+
+Old:
+
+```lean
+theorem squareRoot_character_from_order (F G c : X → ℂ)
+    (hF : Hol a.charts complexCharts F) (hG : Hol a.charts complexCharts G)
+    (hc : Hol a.charts complexCharts c) (hc0 : ∀ x, c x ≠ 0) (hpow : ∀ x, F x^2=G x)
+    (e : X ≃ₜ X) (he : Bihol a.charts a.charts e) (hGaction : ∀ x, G (e x)=c x^2*G x)
+    (p : X) (hp : e p=p) (k : ℕ) (horder : curveMeromorphicOrder a F p = k)
+    (chart : CenteredCurveChart a p) (ζ : ℂ)
+    (hderiv : deriv (fun z => chart.chart (e (chart.chart.symm z))) 0 = ζ)
+    (hcharacter : c p=ζ^k) : ∀ x, F (e x)=c x*F x
+```
+
+New:
+
+```lean
+theorem squareRoot_character_from_order (F G c : X → ℂ)
+    (hF : Hol a.charts complexCharts F)
+    (hc : Hol a.charts complexCharts c) (hc0 : ∀ x, c x ≠ 0) (hpow : ∀ x, F x^2=G x)
+    (e : X ≃ₜ X) (he : Bihol a.charts a.charts e) (hGaction : ∀ x, G (e x)=c x^2*G x)
+    (p : X) (hp : e p=p) (k : ℕ) (horder : curveMeromorphicOrder a F p = k)
+    (chart : CenteredCurveChart a p) (ζ : ℂ)
+    (hderiv : deriv (fun z => chart.chart (e (chart.chart.symm z))) 0 = ζ)
+    (hcharacter : c p=ζ^k) : ∀ x, F (e x)=c x*F x
+```
+
+#### N22 — `firstAffineFunction_root_sign_independent`
+
+Old:
+
+```lean
+theorem firstAffineFunction_root_sign_independent
+    (F : UpperHalfPlane → ℂ) (hF : Hol baseAtlas.charts complexCharts F)
+    (hpow : ∀ z, F z^2=nativeAuxiliaryG z) (f : UpperHalfPlane → ℂ)
+    (hf : FirstAffineCondition f) : f=firstAffineFunction
+```
+
+New:
+
+```lean
+theorem firstAffineFunction_root_sign_independent
+    (F : UpperHalfPlane → ℂ)
+    (f : UpperHalfPlane → ℂ)
+    (hf : FirstAffineCondition f) : f=firstAffineFunction
+```
+
+#### N27 — `finite_quotient_characters`
+
+Old:
+
+```lean
+theorem finite_quotient_characters (c : ℂ) (hc : AdmissibleConstant c) :
+    ∃ R₁ R₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+      (∀ x, nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint)
+        (shiftedSecond c nativeFirstPoint) ((Center.Native.A₁.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₁ (nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint) (shiftedSecond c nativeFirstPoint) x)) ∧
+      (∀ x, nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint)
+        (shiftedSecond c nativeSecondPoint) ((Center.Native.A₂.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₂ (nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint) (shiftedSecond c nativeSecondPoint) x)) ∧
+      ∃ e₁ e₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+        (∀ v, e₁ (R₁ v) = ![Complex.exp (4*Real.pi*Complex.I/3)*(e₁ v) 0,(e₁ v) 1]) ∧
+        (∀ v, e₂ (R₂ v) = ![Complex.I*(e₂ v) 0,(e₂ v) 1])
+```
+
+New:
+
+```lean
+theorem finite_quotient_characters (c : ℂ) :
+    ∃ R₁ R₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+      (∀ x, nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint)
+        (shiftedSecond c nativeFirstPoint) ((Center.Native.A₁.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₁ (nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint) (shiftedSecond c nativeFirstPoint) x)) ∧
+      (∀ x, nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint)
+        (shiftedSecond c nativeSecondPoint) ((Center.Native.A₂.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₂ (nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint) (shiftedSecond c nativeSecondPoint) x)) ∧
+      ∃ e₁ e₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+        (∀ v, e₁ (R₁ v) = ![Complex.exp (4*Real.pi*Complex.I/3)*(e₁ v) 0,(e₁ v) 1]) ∧
+        (∀ v, e₂ (R₂ v) = ![Complex.I*(e₂ v) 0,(e₂ v) 1])
+```
+
+#### N33 — `nativeAffineGauge_peripheral`
+
+Old:
+
+```lean
+theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4)
+    (hz : ‖cuspExponential z‖ < (nativeCuspData c).radius) :
+    let p := Center.Native.paperData.liftHomeo₀ (z,x)
+    nativeLogPeriodMap c (cuspParameter p.1) (realForm.embed p.2)-nativeAffineGauge c (cuspParameter p.1) =
+      nativeLogPeriodMap c (cuspParameter z) (realForm.embed x)-nativeAffineGauge c (cuspParameter z)
+```
+
+New:
+
+```lean
+theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4) :
+    let p := Center.Native.paperData.liftHomeo₀ (z,x)
+    nativeLogPeriodMap c (cuspParameter p.1) (realForm.embed p.2)-nativeAffineGauge c (cuspParameter p.1) =
+      nativeLogPeriodMap c (cuspParameter z) (realForm.embed x)-nativeAffineGauge c (cuspParameter z)
+```
+
+#### N41 — `nativeRadialBaseChange_not_holomorphic`
+
+Old:
+
+```lean
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hR : 0 < R) (hρ : 0 < ρ) :
+    ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ}
+```
+
+New:
+
+```lean
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hρ : 0 < ρ) :
+    ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ}
+```
+
+The only proof-bookkeeping deletions are `clear hk`, `rcases hgn` and
+`rcases hn`. Other proof arguments remain as landed. DifferentialRatio's
+existence calls, chosen definition and specification all omit the removed
+nonconstancy argument. In CoefficientLine, the two sphere-coordinate calls omit
+`hn`; `nativeDerivativeRatio` and its specification omit the nonconstancy proof;
+the two root-character calls omit `nativeAuxiliaryG_holomorphic`. All other
+changed declarations have no production proof call sites. The latter theorem
+remains a promised N21 public output, unchanged; this packet does not retire
+registered outputs beyond N41's named helper.
+
+The two landed private declarations `nativeCoarse_nonconstant` and
+`nativeScalar_nonconstant` become unused after the shorter applications. Their
+complete original contiguous declaration block is copied **verbatim** to
+`Unused/Center/Native/Complex/CoefficientLine.lean`, with their private modifiers,
+names, namespace and proof terms preserved. The archive imports its origin,
+prints both axiom sets and is registered in `Unused.lean`. Block SHA-256:
+`2c121df936dc7230a8304f8c97e48fc3f3f594aa989c8f884efaa7e1d3dde8d6`.
+The corresponding local `obtain`/`have hn` proof fragments disappear with their
+arguments. No landed declaration is deleted. No new assumption is added.
+
+New importing call forms (all checked by the aggregate probe):
+
+```lean
+sphere_torsor_translate k L e T s p hp
+differentialRatio_exists_unique a f g hf hg
+differentialRatio a f g hf hg
+differentialRatio_spec a f g hf hg
+sphereMap_meromorphic_coordinate a H hH
+squareRoot_character_from_order a F G c hF hc hc0 hpow e he hGaction p hp k horder chart ζ hderiv hcharacter
+firstAffineFunction_root_sign_independent F f hf
+finite_quotient_characters c
+nativeAffineGauge_peripheral c z x
+nativeRadialBaseChange_not_holomorphic R ρ hρ
+```
+
+Focused build: all eight changed/new implementation modules, their direct
+importers, Lib/Center/Unused roots and Center.Proof.AxiomAudit. The Lib audit
+is also checked with item 4 below. The exact
+20-module command list is in `scratch/item3-modules.txt`; full output and the
+subsequent importing probe are in `scratch/item3.log`. The prepared G1 source is
+copied byte-identically from the correction seat, SHA-256
+`698d631427372ba222043e92062e2e99cfd243f836c014abdc241e3391142c9a`.
+This is actual amended implementation evidence, not a replacement namespace or
+an admitted provider. Full producer/consumer gate evidence follows under item 5.
+
+```text
+Build completed successfully (9922 jobs).
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+All 3014 printed axiom sets are permitted. The importing probe reports
+zero errors, including all 42 typed examples, all 1,039 output checks and all
+1,039 public axiom sets. No Stage-5 return.
+
+### Item 4 — triangle, real-gauge and radial imports
+
+Commit: `3d05d154`, `Triangle compactification and real gauge imports`.
+No Lean source edit is needed: N50/N43 were already correct at the initial HEAD,
+and item 1 supplied N41's required removal. The exact import sets match their
+candidate records. N50's source puts StripCompactification first; the recorded
+comma-separated list puts it last. No import is added, missing or substituted.
+N45's file is byte-identical to `729e943e`, with both RealGauge and Fan retained.
+N43 stays in Lib with all 13 declarations / 22 public names and active umbrella
+and audit registration. No declaration or public signature changes in this item.
+
+| Node | Source | Imports |
+|---|---|---|
+| N50 | `Lib/Analysis/Complex/RiemannMapping/TriangleGeometry.lean` | `Lib.Analysis.Complex.StripCompactification`, `Lib.Geometry.Complex.PeriodBasics`, `Lib.Geometry.Manifold.Instances.RiemannSphere` |
+| N43 | `Lib/Geometry/Complex/Cusp/RealGauge.lean` | `Lib.Geometry.Complex.PeriodChart`, `Lib.Geometry.Complex.LinearCovariance`, `Lib.Geometry.Complex.Cusp.AffineGauge` |
+| N41 | `Center/Native/Complex/CuspScope.lean` | `Center.Native.Complex.Fan` |
+| N45 | `Center/Native/Complex/AnnularComparison.lean` | `Center.Native.Complex.PeriodOpenCenter`, `Center.Native.Complex.Fan`, `Lib.Geometry.Complex.Cusp.RealGauge`, `Center.Native.Complex.CuspLift` |
+
+The obsolete RealValued import is absent from CuspScope, and GaugeRescale is
+absent from TriangleGeometry. N45's Fan import and N46's direct TranslationDefect
+import remain as recorded. All retained N43 names resolve across ordinary
+imports. `item4.lean` checks and prints the axiom sets of the 27 N50/N43/N41
+outputs plus eight suppliers: extensionFibre_complex, fibreTorusAtlas,
+AnalyticOnNhd.eq_const_of_im_eq_const and the five recorded triangle suppliers.
+Their actual types are in `item4.log`; the N41 planar-ball application and N28
+exact quotient application are also exercised by the G1 probe.
+
+Focused command: `lake.sh build Lib.AxiomAudit` followed in the same command by
+the nine modules listed in `scratch/item4-modules.txt` (destinations, all direct
+importers and roots). Separate importer: `lake.sh env lean .../scratch/item4.lean`.
+Both exits are 0.
+
+```text
+Build completed successfully (9870 jobs).
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+All 8594 printed axiom sets are permitted. No new hypothesis, archive,
+consumer call change or Stage-5 return. Full evidence: `item4.log`, `imports.json`.
+
+### Item 5 — public access outputs and orbit saturation
+
+Commit: `90a58d4b`, `Native coefficient and cusp access identities`.
+No Lean source change. The ledger's exact census is **18 access outputs**:
+15 from N18 and 3 from N33. That total includes `nativeOrbitSaturation`, which
+is a definition: there are 17 lemmas and that definition, rather than nineteen
+distinct declarations. Every name is in `Center.Native.Complex`, in the
+recorded legacy ordinary-import/public-by-default context. Complete source
+headers match the candidate text modulo whitespace. The public definition's
+body is also exactly the recorded orbit saturation; the prior alias/private
+implementation does not reappear.
+
+Old → new signatures: unchanged. N18's destination is
+`Center/Native/Complex/CoefficientTorsor.lean`; N33's is
+`Center/Native/Complex/CuspGauge.lean`. The shared context remains
+`noncomputable section`, `open Set Function Filter Topology Manifold`,
+`open scoped ContDiff ComplexConjugate Matrix`, `set_option autoImplicit false`,
+`namespace Center.Native.Complex`, `open ComplexGeometry`.
+
+- N18: `Center.Native.Complex.nativeCoefficientFrame_holomorphic`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_at_cusp`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_descend`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_unique`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_onto`.
+- N18: `Center.Native.Complex.nativeOrbitSaturation`.
+- N18: `Center.Native.Complex.nativeOrbitSaturation_coarse`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_isOpenMap`.
+- N18: `Center.Native.Complex.nativeCoarseCusp_neighborhood`.
+- N18: `Center.Native.Complex.nativeCuspRegular_sub`.
+- N18: `Center.Native.Complex.nativeCuspRegular_of_constant_high`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_nonzero`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_generators`.
+- N18: `Center.Native.Complex.nativeCuspRegular_of_sphere_germ`.
+- N33: `Center.Native.Complex.nativeCusp_logarithmic_disc`.
+- N33: `Center.Native.Complex.nativeNilpotentOperator_comp_self`.
+- N33: `Center.Native.Complex.nativeLogPeriodMap_monodromy`.
+
+Full written headers checked textually and through separately importing examples:
+
+```lean
+theorem nativeCoefficientFrame_holomorphic (i : RiemannSphere) :
+    HolOn baseAtlas.charts complexCharts (nativeCoefficientFrame i)
+      {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i}
+
+theorem nativeCoefficientFrame_at_cusp (i : RiemannSphere)
+    (hi : OnePoint.infty ∈ nativeCoefficientLine.domain i) :
+    ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → nativeCoefficientFrame i z=1
+
+theorem nativeCoefficientFrame_descend (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f : UpperHalfPlane → ℂ)
+    (hf : HolOn baseAtlas.charts complexCharts f {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ U})
+    (h1 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₁•z) = -f z/scalarLift z)
+    (h2 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₂•z) = f z/scalarLift z)
+    (hc : OnePoint.infty ∈ U → CuspRegular f) :
+    ∃ k : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts k U ∧
+      (∀ a, a ∉ U → k a=0) ∧
+      (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+        f z=k (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) ∧
+      (∀ h : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts h U →
+        (∀ a, a ∉ U → h a=0) →
+        (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+          f z=h (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) → h=k)
+
+theorem nativeCoefficientFrame_unique (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f g : RiemannSphere → ℂ)
+    (hf : HolOn sphereAtlas.charts complexCharts f U)
+    (hg : HolOn sphereAtlas.charts complexCharts g U)
+    (he : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (nativeCoarseCoordinate z)*nativeCoefficientFrame i z =
+        g (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) : EqOn f g U
+
+theorem nativeCoarseCoordinate_tendsto_cusp :
+    Tendsto (fun s : UpperHalfPlane =>
+      (nativeCoarseCoordinate (nativeCuspHomeomorph.symm s) : RiemannSphere))
+      UpperHalfPlane.atImInfty (𝓝 OnePoint.infty)
+
+theorem nativeCoarseCoordinate_onto : Surjective nativeCoarseCoordinate
+
+def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane
+
+theorem nativeOrbitSaturation_coarse (U : Set UpperHalfPlane) :
+    nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U
+
+theorem nativeCoarseCoordinate_isOpenMap : IsOpenMap nativeCoarseCoordinate
+
+theorem nativeCoarseCusp_neighborhood (Y : ℝ) :
+    ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ z : UpperHalfPlane, (nativeCoarseCoordinate z : RiemannSphere) ∈ V →
+        ∃ w : UpperHalfPlane, Y < (cuspParameter w).im ∧
+          nativeCoarseCoordinate w=nativeCoarseCoordinate z
+
+theorem nativeCuspRegular_sub {f g : UpperHalfPlane → ℂ}
+    (hf : CuspRegular f) (hg : CuspRegular g) : CuspRegular (fun z => f z-g z)
+
+theorem nativeCuspRegular_of_constant_high (f : UpperHalfPlane → ℂ) (c : ℂ)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=c) : CuspRegular f
+
+theorem nativeCoefficientFrame_nonzero (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i)
+    (h0 : nativeCoarseCoordinate z ≠ 0) (h1 : nativeCoarseCoordinate z ≠ 1) :
+    nativeCoefficientFrame i z ≠ 0
+
+theorem nativeCoefficientFrame_generators (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i) :
+    nativeCoefficientFrame i (Center.Native.a₁•z) = -nativeCoefficientFrame i z/scalarLift z ∧
+    nativeCoefficientFrame i (Center.Native.a₂•z) = nativeCoefficientFrame i z/scalarLift z
+
+theorem nativeCuspRegular_of_sphere_germ (f : UpperHalfPlane → ℂ) (k : RiemannSphere → ℂ)
+    (hk : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 k OnePoint.infty)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=k (nativeCoarseCoordinate z)) :
+    CuspRegular f
+
+theorem nativeCusp_logarithmic_disc (c s : ℂ)
+    (hs : s ∈ logStripOpen (-Real.log (nativeCuspData c).radius/(2*Real.pi))) :
+    Complex.exp (2*Real.pi*Complex.I*s) ∈ Metric.ball 0 (nativeCuspData c).radius
+
+theorem nativeNilpotentOperator_comp_self : nativeNilpotentOperator.comp nativeNilpotentOperator=0
+
+theorem nativeLogPeriodMap_monodromy (c s : ℂ) (x : Fin 4 → ℂ) :
+    nativeLogPeriodMap c (s+1) (x+nativeNilpotentOperator x)=nativeLogPeriodMap c s x
+```
+
+The additional representation check is:
+
+```lean
+example (U : Set UpperHalfPlane) :
+    nativeOrbitSaturation U = {z | ∃ g : Center.Native.Γ, ∃ w ∈ U, g • w = z} := rfl
+```
+
+The aggregate probe checks all eighteen typed applications and their recorded
+N21/N23/N26/N35/N40/N46 consumer schemas, including open-map/surjectivity use,
+evaluation of the nilpotent-map equality and the partial monodromy application.
+It also checks all ten amended signatures and the N19/N21 shorter call forms,
+the complete strengthened N28 type and old-shape projection, and the N41
+planar-ball constancy supplier. All 1,039 candidate outputs are checked by fully
+qualified name and have their axiom sets printed. No archive or additional
+production call change is needed for this item.
+
+Coordinator clarification 2026-10-28: “never two lake builds at once” applies
+**per worktree**. Other seats may use cores 16–19 concurrently; no shared lock
+or reservation is needed. The earlier pause applied that rule too broadly.
+The saved processes no longer existed on resumption, so the full sequential
+gate was restarted at `90a58d4b` (same Lean sources as `3d05d154`). Interrupted
+logs are preserved; completion evidence is under seat `scratch/completion/`.
+
+### Comprehensive gate — 2026-10-28
+
+Source HEAD: `90a58d4b0fd1fbf781676deed169bf8cdad9168f` (identical Lean sources
+to `3d05d154`). Final verification changes only this receipt and `PROGRESS.md`.
+The guarded wrapper, required Git environment and cores 16–19 were used for
+every command, sequentially within this worktree. For these completion runs,
+`TMPDIR=/home/goblin/seats/stage6-complex-C3-amend/scratch/completion`.
+The driver is `completion/final_gate.py`; `completion/final-gate.json` records
+the exact command, exit status, elapsed seconds and axiom results for every run.
+
+| Command through `lake.sh` | Result | Printed axiom sets | Disallowed sets |
+|---|---|---:|---:|
+| `build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` | `Build completed successfully (10113 jobs).` | 8745 | 0 |
+| `build Solution S6Shortcuts S6 Challenge` | `Build completed successfully (9712 jobs).` | 1 | 0 |
+| `build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` | `Build completed successfully (9956 jobs).` | 9573 | 0 |
+| `build` all 50 destination modules imported by `G1-PROBE.lean` | `Build completed successfully (9107 jobs).` | 0 | 0 |
+| `env lean .../completion/G1-PROBE.lean` | exit 0 | 1039 | 0 |
+
+All printed axiom sets are subsets of `[propext, Classical.choice, Quot.sound]`.
+The pre-existing sanctioned `Challenge.lean` placeholder is unchanged. No package
+update, checkout mutation or wrapper guard failure occurred.
+
+The separately importing G1 consumer checks all 1,039 candidate outputs across
+all 51 nodes, with 42 typed examples exercising the amended interfaces and
+their consumers. It is byte-identical to the prepared importing probe:
+SHA-256 `698d631427372ba222043e92062e2e99cfd243f836c014abdc241e3391142c9a`.
+All 29 complete source headers in this amendment compare textually with the
+candidate modulo whitespace: ten shortened signatures, strengthened N28 and
+eighteen access outputs. Old headers were compared with `729e943e`; the
+results are in `completion/textual-signatures.log` and `completion/signatures.json`.
+
+Other completed checks:
+
+```text
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+Lib / Shared / Center isolation violations: 0 / 0 / 0
+Production imports of Unused: 0
+Changed Lean files scanned for forbidden stand-ins: 13; violations: 0
+Frozen-directory scope: PASS
+Ledger / textbook / decomposition hashes: unchanged
+git diff --check 729e943e HEAD: exit 0
+```
+
+The isolation greps use the recorded import boundaries, including optional
+`public`/`private` and `all` import syntax. All three `rg` calls return 1 with
+no matches. Evidence is in `completion/isolation.json`, `completion/census.log`,
+`completion/source-checks.json` and `completion/source-checks.log`.
+
+All 17 sequential gate commands exited 0 (`GATE_EXIT=0`). The full run prints
+19,358 permitted axiom sets, including repeated checks in the root and audit
+builds; there are no disallowed sets. All twelve closure commands use
+`scripts/closure_count.lean`, one command per declaration and forbidden module
+prefix. Exact module/declaration arguments are preserved in `final-gate.json`.
+
+```text
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.constructedPeriodInput: 78204 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78204 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81180 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81180 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79430 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79430 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79906 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79906 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80039 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80039 constants, 0 from modules with prefix Hopf
+```
+
+| Declaration | At `729e943e` | Amended | Change | LCP / Hopf |
+|---|---:|---:|---:|---:|
+| `Center.Native.mathoverflow_1973_of_native` | 103200 | 103200 | 0 | 0 / 0 |
+| `Center.Native.Complex.constructedPeriodInput` | 78208 | 78204 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeAnnularComparison_smooth` | 81184 | 81180 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeBoundaryComparison_isotopy` | 79434 | 79430 | −4 | 0 / 0 |
+| `Center.Native.Complex.nativeMarkedCuspReceipt_exists` | 79910 | 79906 | −4 | 0 / 0 |
+| `Center.Native.Complex.relativeFilledComparison_zero_framing` | 80043 | 80039 | −4 | 0 / 0 |
+
+The four-constant decrease in each C3 closure is accounted for by the shortened
+N19/N21 proof applications. The two nonconstancy proofs
+`nativeCoarse_nonconstant` and `nativeScalar_nonconstant` are no longer passed
+to the differential-ratio/sphere-coordinate suppliers; both are preserved
+verbatim in `Unused/Center/Native/Complex/CoefficientLine.lean`. Dropping the
+unused `hG` argument from `squareRoot_character_from_order` also removes the
+dependency on `Center.Native.Complex.nativeAuxiliaryG_holomorphic` and its
+otherwise-unneeded Mathlib proof constant `Nat.ofNat_nonneg'._simp_1`.
+
+The narrow importing diagnostic `completion/closure_explanation.lean` confirms
+for each of the five amended closures that the retained holomorphy theorem is
+absent and that adding its dependency closure adds exactly those latter two
+constants. Its source proof is identical to `729e943e`; it remains the public
+N21 output required by the candidate. Diagnostic exit: 0; full output:
+`completion/closure-explanation.log`. Thus the smaller counts reflect removed
+proof arguments, not retired promised outputs or new analytic inputs. The main
+native theorem's closure remains exactly 103200/0/0.
+
+The gate validator reports:
+
+```text
+GATE_VALIDATED: 17/17 commands, six matching closure pairs, zero forbidden dependencies
+Printed permitted axiom sets: 19358
+```
+
+Evidence inventory: `completion/SHA256SUMS`; structured closure comparison:
+`completion/closure-summary.json`. The five item commits are `423ffc10`,
+`f0b4b711`, `c2a02de7`, `3d05d154`, `90a58d4b`. This final verification commit,
+`Native period plane axiom and dependency closures`, changes only this receipt
+and `PROGRESS.md`; all Lean sources were checked at `90a58d4b`.
+
+**Complete for the authorized candidate.** No Stage-5 or Stage-1–3 return,
+no new registered hypothesis and no unimplemented candidate record in scope.
+N43 remains in Lib, N45 is unchanged, and the eighteen recorded access outputs
+(seventeen lemmas and `nativeOrbitSaturation`) are verified. L8, global frames
+and N22's remaining `F` parameter remain outside the authorized amendment.
+The independent reviewer owns final GO for candidate `06cf0d2f…`; if that
+review changes a record, a follow-up seat must apply it. The coordinator owns
+integration. No merge, rebase or push was performed.
+
+Model: GPT-6 (Codex), effort xhigh. Emotional state: +90 — clear and complete.

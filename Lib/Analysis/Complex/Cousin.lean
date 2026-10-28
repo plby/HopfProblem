@@ -1629,13 +1629,12 @@ private theorem torsorSection_eq_of_finite {ι : Type uI}
   rfl
 
 /-- Adding a polynomial section gives a unique translated torsor section. -/
-theorem sphere_torsor_translate {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ)
     (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
     (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
     (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
       ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
         e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z := by
-  clear hk
   let v := linePushforward (lineIsoInverse e) (spherePolynomialSection k p hp)
   let t := torsorAddSection s v
   have ht (i : ι) (z : ℂ) (hz : (z : RiemannSphere) ∈ L.domain i) :

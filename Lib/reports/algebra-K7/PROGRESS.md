@@ -1,0 +1,83 @@
+# K7 Stage 6 progress (seat/stage6-algebra-K7)
+
+Brief: `/home/goblin/seats/briefs/stage6-algebra-K7.md`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_PERIOD_CONVENTION_DICTIONARY_LEDGER.md`
+(SHA-256 e8504eb1…, verified). Base 146a7854. Receipt: `ALGEBRA-K7-STAGE6.md` next to this file.
+Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are K6 N35, unused by K7).
+
+## Done
+
+| Boundary | Commit | Note |
+|---|---|---|
+| B01–B03 | — | reuse only (K6 N03, N06/N07/N10, N11), verified |
+| B04 | 9166ef16 | `Lib/Geometry/Complex/GraphNormalization.lean`, namespace `PeriodLinearAlgebra` |
+| B05 | 5631057d | new module `Lib/LinearAlgebra/Complex/Realification.lean` (registered in Lib.lean) |
+| B06 | 48f6db2b | `Lib/Geometry/Complex/GraphNormalization.lean` (K6 N14 reuse verified) |
+| B07 | deed4653 | `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` (now imports GraphNormalization; C3 N12 reuse verified; private helper `splitTwo`) |
+| B08 | 30b839f3 | new module `Lib/LinearAlgebra/AffineSpace/Marking.lean` (registered in Lib.lean) |
+| B09 | 1d658775 | `Lib/LinearAlgebra/AffineSpace/Marking.lean` |
+| B10 | 103f0b44 | new module `Lib/Topology/MappingTorus/PeripheralTransport.lean` (registered in Lib.lean) |
+| B11 | — | reuse only (C3 N24), verified |
+| B12 | 17044f45 | `Lib/Geometry/Complex/Surface/Covering.lean`, namespace `HolomorphicCover` (K6 N41 reuse verified) |
+| B13 | 9cda6b93 | new module `Lib/GroupTheory/FreeProduct/FactorInversion.lean` (registered in Lib.lean) |
+| B14 | d3d0f701 | new module `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (registered in Lib.lean) |
+| B15 | 5dddad24 | `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (private helper `symm_equivariant`) |
+| B16 | dcb4dcfa | new module `Center/Native/Algebra/PeriodConvention.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean) |
+| B17 | 6da77dc4 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B18 | 3ff54bb5 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B19 | 662ee452 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B20 | bbbe88c6 | `Center/Native/Algebra/PeriodConvention.lean` (private helpers `markingInvolution_sq`, `markingReal_involutive`, `markingComplex_involutive`) |
+| B21 | 2f9fbe7d | `Center/Native/Algebra/PeriodConvention.lean` |
+| B22 | 834ad807 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B23 | 35322438 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B24 | 0f2444fe | `Center/Native/Algebra/PeriodConvention.lean` |
+| B25 | 84b32141 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B26 | 0f86d568 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B27 | 3e1e86ac | `Center/Native/Algebra/PeriodConvention.lean` |
+| B28 | 232bc934 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B29 | 4c33e312 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B30 | d39f9e24 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B31 | 17ad7f19 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B32 | 80f680aa | `Center/Native/Algebra/PeriodConvention.lean` |
+| B33 | fe9465e8 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B34 | ebd28292 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B35 | 3ddae34c | `Center/Native/Algebra/PeriodConvention.lean` |
+| B36 | 8b70e06d | `Center/Native/Algebra/PeriodConvention.lean` |
+| B37 | 3315be4d | `Center/Native/Algebra/PeriodConvention.lean` |
+| B38 | 714097a8 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B39 | 64c2210a | `Center/Native/Algebra/PeriodConvention.lean` |
+| B40 | 8b5588bd | `Center/Native/Algebra/PeriodConvention.lean` |
+| B41 | b5268f07 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B42 | bf3df73a | `Center/Native/Algebra/PeriodConvention.lean` |
+| B43 | 02f3ec89 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B44 | 2748321c | `Center/Native/Algebra/PeriodConvention.lean` |
+| B45 | 6f14a3e7 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B46 | 160bc3da | `Center/Native/Algebra/PeriodConvention.lean` |
+
+## Integration and review fixes 2026-10-28
+
+Merge head 993b16b1 (center/native eb058ecd: C3 and K6 amendment packets).
+
+| Item | Commit | Note |
+|---|---|---|
+| 0 integrate the landed C3/K6 amendment forms | b63ed9b1 | green first try, 0 source changes; amended supplier signatures recorded |
+| 1 review lows L1–L4 (receipt) | 9529d465 | documentation only |
+| 2 optional L5 tidy | — | skipped (would be a public K6 lemma) |
+| 3 receipt section, this file | see `git log` | gate green; closure 103200 / 82474 / 70813, 0 Hopf / 0 LCP |
+
+## In progress
+
+—
+
+## Next
+
+Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked); a fresh seat can start from the draft `/home/goblin/seats/stage6-algebra-K7/scratch/N47_draft.lean`.
+
+## Blocked / waiting
+
+- B47 / N47 RETURNED to Stage 1–3: `marked_regular_meridians` needs a missing argument (existence of
+  a marking whose positive meridians lift exactly to `a₁`, `a₂`); details in the receipt. The other
+  eight N47 outputs are drafted (outside the tree) but not committed, as the boundary is one commit.
+
+Final gate at 160bc3da: comprehensive build, chain, census, isolation, diff-check and closure all
+green (receipt "Final check and closure lines").

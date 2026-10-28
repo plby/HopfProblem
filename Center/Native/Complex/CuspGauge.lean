@@ -97,8 +97,7 @@ private theorem nativeCusp_real_embedding (x : Center.Native.E 4) :
     Center.Native.realMat,Center.Native.M₀,Matrix.mulVec,dotProduct,Fin.sum_univ_succ,
     Matrix.vecHead,Matrix.vecTail] <;> ring
 
-theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4)
-    (hz : ‖cuspExponential z‖ < (nativeCuspData c).radius) :
+theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4) :
     let p := Center.Native.paperData.liftHomeo₀ (z,x)
     nativeLogPeriodMap c (cuspParameter p.1) (realForm.embed p.2)-nativeAffineGauge c (cuspParameter p.1) =
       nativeLogPeriodMap c (cuspParameter z) (realForm.embed x)-nativeAffineGauge c (cuspParameter z) := by
