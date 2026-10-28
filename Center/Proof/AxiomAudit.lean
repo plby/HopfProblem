@@ -5563,3 +5563,48 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs_value
 #check @Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
 #print axioms Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B46) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.DivisorStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.DivisorStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeEquivalent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeEquivalent
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeStep
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.GaugeStep
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.LiftEqualsOn
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.LiftEqualsOn
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.SameWindow
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.SameWindow
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.TransportedMarks
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.TransportedMarks
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_orbits
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_orbits
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_step_preserves_first
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.gauge_step_preserves_first
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm_sigma
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalForm_sigma
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.normalLift_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_inclusions
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_inclusions
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_signs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.orientation_signs
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.overlapNonempty
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.overlapNonempty
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth_normal_form
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth_normal_form
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeOpenOrientation_sign
+#check @Center.Native.Algebra.SmoothFillingGauge.residueOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueOrientation_sign

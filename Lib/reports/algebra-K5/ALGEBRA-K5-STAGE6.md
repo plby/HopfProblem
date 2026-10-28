@@ -449,6 +449,7 @@ Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
 |---|---|---|---|---|
 | B30a | (commit "feat(Lib): negating the block of a periodic fan" in `git log`) | 19/19 | `lake.sh build Lib.Geometry.Complex.Cusp.BlockSignReindex` → `Build completed successfully` | all 19 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`, run against the module) |
 | B31 | (commit "feat(Center): the relative native cap shear" in `git log`) | 17/17 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9166 jobs).` | all 17 + 2 new `SmoothOrientation` lemmas `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean`) |
+| B46 | (commit "feat(Center): the native smooth LR normal form" in `git log`) | 22/22 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9168 jobs).` | all 22 `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
 
 B30a notes. New legacy module `Lib/Geometry/Complex/Cusp/BlockSignReindex.lean` with exactly the recorded
 import `Lib.Geometry.Complex.Cusp.RelativeDeformation`, registered in `Lib.lean`. The four constructor
@@ -522,3 +523,25 @@ signatures compared textually with the record (whitespace-normalised: identical)
   same name, for the signed fan), `nativeFilledComparison_collar`, `preservingAt_congr`,
   `shear_period_coords`, `collar_logHeight`, `norm_collar_height`, `filled_shear_collar`,
   `isOpen_torusPart`.
+
+B46 notes (implemented by two delegated Opus sub-agents under this seat's brief, checked here: build,
+signature comparison with the record, `#print axioms`, no `sorry`/`axiom`/`opaque`/`native_decide`).
+- Import `Lib.Geometry.Manifold.Gluing.TranslationReduction` added (recorded N46 import).
+- Orientation part (`section Orientation`): residue/native open orientations have sign −1; their atlases are oriented
+  because chart transitions are deck maps, in `totalChart` coordinates a Möbius block (holomorphic) times a linear
+  block of det 1 (`det A₁ = det A₂ = 1`). `AnnularAttachment.orientation` is `gluedOrientation` of the restricted
+  open (−1) and cap (+1) orientations; its sign hypothesis: the collar transition is, locally, holomorphic factors ∘ a
+  block-triangular log-chart with period block of determinant `−4π²(Re L)² ≤ 0`, nonzero since the transition has a
+  smooth left inverse. `D.charts` equals `Glue.chartedSpace …` only propositionally (`gluingCharts` is an `if`),
+  so the glued Data is transported (private `transportData`, `charts_eq`). `overlapNonempty` (a `def` of a Prop in the
+  record) carries `set_option linter.defProp false in` and `@[instance_reducible]`; signature unchanged.
+- Normal form part (`section Gauge`): with `z = 4r₁+3r₂`, `n₁ = -(r₁+r₂)`, `n₂ = r₁+r₂` one has `n₁+n₂ = 0`, so the finite
+  lift change is trivial on representatives (`finite_lift_exact_annulus` not needed). `F` is one
+  `Glue.pieceDiffeomorph`: open piece `[b,x] ↦ [b, S_z x + h(b)]` (shear then `globalTranslation 0 0 h`), cap piece the
+  restriction of `native_relative_cap_shear z lo hi`, overlap `([x,s],r) ↦ ([S_z x, s], r)`. Orientation on the open
+  side by connectedness of the open center and one preserving overlap point. `U` = complement of the Γ-orbit of a
+  closed horoball. `gauge_orbits ←` through normal forms and a common larger window (two restriction steps).
+- `second_coordinate_exact_annulus` (N39, landed): statement unchanged; its proof moved into a private
+  `second_coordinate_lift` that also exports `boundaryClass h = (0, λ₁)` and the horocycle formula, from which the
+  public theorem is derived (for the ledger: proof-only change of a landed CHARGED node).
+- About 100 private helpers (names in the file's `section Orientation` / `section Gauge`).
