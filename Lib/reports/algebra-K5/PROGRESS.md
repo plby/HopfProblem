@@ -49,6 +49,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B07 `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` — committed (subject in `git log`).
 - (second seat, 2026-10-28) merge `5089f148` built green unchanged (no fix commit).
 - B03 completed: K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` landed in the same file; adoption commit.
+- B43 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the signed charge of every admitted attachment").
 
 ## In progress
 
@@ -56,7 +57,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- B43 (K4 N60 landed at `5089f148`).
+- Comprehensive gate and receipt close-out (no boundary with inputs at head remains after B43).
 
 ## Blocked / waiting
 

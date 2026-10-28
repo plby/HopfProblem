@@ -223,3 +223,20 @@ modulo whitespace, binders included (no `hm`/`hr`). No Stage-5 return. Axioms: `
 | Boundary | Commit | Outputs | Focused check | Axioms |
 |---|---|---|---|---|
 | B03 (rest) | (commit "B03 … K4 N18 adopted" in `git log`) | 3/3 (`signed_residue_bijective` own; `signed_crt`, `signed_bezout_normalizer` landed K4 N18 in the same file) | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | `[propext, Classical.choice, Quot.sound]` ×2, `[propext, Quot.sound]` ×1; all three already probed in `Lib/AxiomAudit.lean` |
+| B43 | (commit "feat(Center): the signed charge of every admitted attachment" in `git log`) | 11/11 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 (signatures compared line by line with the ledger record) | all 11 within `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
+
+B43 notes. New section "The signed charge of every admitted attachment" before the B44 assembly; adds the
+recorded import `Lib.GroupTheory.AffineCharge`. `residueCharacter` is the character of the recorded N41
+`AffineCharge.integer_character_on_generators` applied to `d(g) = c_g 0` (the `γ`-coordinate of the affine
+part, additive on residue affine lifts by `chargeReal_linRepReal`, trivial linear action on `ℝ`), scale
+`12`, generating set the preimage of the residue generators (`Subgroup.closure_closure_coe_preimage`),
+integral values `12 λ₀`, `4`, `-3` (charges `γ(v₁(r₁)) = 1`, `γ(v₂(r₂)) = -1` from B24
+`filling_fixed_charge`). `positive_meridian_endpoints`: the residue `ã₀` is the affine lift of `a₀` with
+linear part `M₀` and affine part `residueCuspShift` (B29 `residue_lift_word`), the base point moves by
+`horoPoint_add_int`; the recorded N42 `MappingTorus.TranslatedMeridian.endpoints` (stated on the mapping
+torus, not on `ℍ × ℝ⁴`) is not needed, and its import `Lib.Topology.MappingTorus.TranslatedMeridian` is
+not added. `native_meridian_character` uses `deckCharacter_meridianRelator` and `p_eq` of
+`Center.Native.DeckGroupCharacter`/`EulerClass` (already imported), which are exactly the inputs of the
+recorded K4 N60 `geometric_charge`; importing `Center.Native.Algebra.NoetherComplement.SignedCharge`
+(not among the recorded imports) is therefore not needed. Private helpers: `affinePart_zero_mul`,
+`residue_character_exists`, `residueCharacter_eq`.

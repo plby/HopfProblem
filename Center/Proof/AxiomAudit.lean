@@ -3590,3 +3590,28 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.Export.core_surjective
 #check @Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful
 #print axioms Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B43) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.native_meridian_character
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_meridian_character
+#check @Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints
+#print axioms Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCharacter
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCharacter
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCharacter_real
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCharacter_real
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftOne
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftOne
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftTwo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftTwo
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftZero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftZero
+#check @Center.Native.Algebra.SmoothFillingGauge.residueTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_character_generators
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_character_generators
+#check @Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
+#print axioms Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
+#check @Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
+#print axioms Center.Native.Algebra.SmoothFillingGauge.translatedMeridian

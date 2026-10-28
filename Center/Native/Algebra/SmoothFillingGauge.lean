@@ -10,6 +10,7 @@ import Center.Native.Algebra.MappingTorusTranslations
 import Lib.Topology.Equivariant.AffineSections
 import Lib.Topology.Toric.LogarithmicShear
 import Lib.Topology.Equivariant.TranslationCocycles
+import Lib.GroupTheory.AffineCharge
 
 /-!
 # The smooth filling gauge of the native center
@@ -2771,6 +2772,166 @@ theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
     have hu0 : integerLattice.mkQ (fun i => (u i : ℝ)) = 0 :=
       (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
     rw [← add_assoc, map_add _ (x + v (s, r)), hu0, add_zero]
+
+/-! ### The signed charge of every admitted attachment -/
+
+open _root_.Center.Native
+
+/-- The lattice translation `t_λ` in the residue deck group. -/
+def residueTranslation (r₁ r₂ : ℤ) (lambda : Λ) : (residueData r₁ r₂).DeckGroup :=
+  ⟨translationHomeo lambda,(residueData r₁ r₂).translationHomeo_mem lambda⟩
+/-- The lift `ã₁` in the residue deck group. -/
+def residueLiftOne (r₁ r₂ : ℤ) : (residueData r₁ r₂).DeckGroup :=
+  ⟨(residueData r₁ r₂).liftHomeo₁,(residueData r₁ r₂).liftHomeo₁_mem⟩
+/-- The lift `ã₂` in the residue deck group. -/
+def residueLiftTwo (r₁ r₂ : ℤ) : (residueData r₁ r₂).DeckGroup :=
+  ⟨(residueData r₁ r₂).liftHomeo₂,(residueData r₁ r₂).liftHomeo₂_mem⟩
+/-- The cusp lift `ã₀ = (ã₁ ã₂)⁻¹` in the residue deck group. -/
+def residueLiftZero (r₁ r₂ : ℤ) : (residueData r₁ r₂).DeckGroup :=
+  (residueLiftOne r₁ r₂ * residueLiftTwo r₁ r₂)⁻¹
+
+/-- The charge `γ` of the affine part is additive on affine lifts of the residue datum. -/
+private theorem affinePart_zero_mul (r₁ r₂ : ℤ) {e₁ e₂ : Total 4 ≃ₜ Total 4}
+    (h₁ : e₁ ∈ (residueData r₁ r₂).AffineLift) (h₂ : e₂ ∈ (residueData r₁ r₂).AffineLift) :
+    affinePart (e₁ * e₂) 0 = affinePart e₁ 0 + affinePart e₂ 0 := by
+  obtain ⟨g₁, c₁, h₁⟩ := h₁
+  obtain ⟨g₂, c₂, h₂⟩ := h₂
+  have hpart : ∀ {e : Total 4 ≃ₜ Total 4} {g : Γ} {c : E 4},
+      (residueData r₁ r₂).IsAffineLift e g c → affinePart e = c := fun h => by
+    simp [affinePart, h.1]
+  rw [hpart ((residueData r₁ r₂).isAffineLift_mul h₁ h₂), hpart h₁, hpart h₂, Pi.add_apply]
+  have := chargeReal_linRepReal g₁ c₂
+  rw [chargeReal_γ, chargeReal_γ] at this
+  exact (congrArg (· + c₁ 0) this).trans (add_comm _ _)
+
+/-- The charge of the affine part is an integer character of the residue deck group, by its
+values `12 γ(λ)`, `4`, `-3` on the generators. -/
+private theorem residue_character_exists (r₁ r₂ : ℤ) :
+    ∃ chi : (residueData r₁ r₂).DeckGroup →* Multiplicative ℤ,
+      (∀ g, ((chi g).toAdd:ℝ)=12*(LinearMap.id : ℝ →ₗ[ℝ] ℝ) (affinePart g.1 0)) ∧
+      (∀ g h, chi (h*g*h⁻¹)=chi g) ∧
+      ∀ g v, affinePart g.1 0=v → ((chi g).toAdd:ℝ)=12*(LinearMap.id : ℝ →ₗ[ℝ] ℝ) v := by
+  set D := residueData r₁ r₂
+  refine AffineCharge.integer_character_on_generators (G := D.DeckGroup) (E := ℝ) 1
+    (fun g => affinePart g.1 0) (fun g h => ?_) LinearMap.id (fun _ _ => rfl) 12
+    (Subtype.val ⁻¹' D.generators) (Subgroup.closure_closure_coe_preimage) ?_
+  · rw [Subgroup.coe_mul, affinePart_zero_mul r₁ r₂ (D.deckGroup_le_affineLift g.2)
+      (D.deckGroup_le_affineLift h.2)]
+    rfl
+  · rintro ⟨e, he⟩ hg
+    simp only [Set.mem_preimage, LatticeData.generators, Set.mem_union, Set.mem_range,
+      Set.mem_insert_iff, Set.mem_singleton_iff] at hg
+    rcases hg with ⟨l, rfl⟩ | rfl | rfl
+    · exact ⟨12 * l 0, by simp [affinePart, realVec]⟩
+    · refine ⟨4, ?_⟩
+      have h0 : (fillingVector 0 r₁ 0 : ℝ) = 1 := by
+        exact_mod_cast (filling_fixed_charge r₁ r₂).2.2.1
+      simp [affinePart, LatticeData.shift₁, realVec, D, residueData, h0]
+      norm_num
+    · refine ⟨-3, ?_⟩
+      have h0 : (fillingVector 1 r₂ 0 : ℝ) = -1 := by
+        exact_mod_cast (filling_fixed_charge r₁ r₂).2.2.2
+      simp [affinePart, LatticeData.shift₂, realVec, D, residueData, h0]
+      norm_num
+
+/-- The charge character `g ↦ 12 γ(c_g)` of the residue deck group. -/
+def residueCharacter (r₁ r₂ : ℤ) : (residueData r₁ r₂).DeckGroup →* Multiplicative ℤ :=
+  (residue_character_exists r₁ r₂).choose
+
+/-- The charge character is the real charge `12 γ(c_g)` of the affine part. -/
+theorem residueCharacter_real (r₁ r₂ : ℤ) (g : (residueData r₁ r₂).DeckGroup) :
+  ((residueCharacter r₁ r₂ g).toAdd:ℝ)=deckChargeReal g.1 :=
+  (residue_character_exists r₁ r₂).choose_spec.1 g
+
+private theorem residueCharacter_eq (r₁ r₂ : ℤ) {g : (residueData r₁ r₂).DeckGroup} {z : ℤ}
+    (h : deckChargeReal g.1 = z) : residueCharacter r₁ r₂ g = Multiplicative.ofAdd z := by
+  apply Multiplicative.toAdd.injective
+  exact_mod_cast (residueCharacter_real r₁ r₂ g).trans h
+
+/-- The charge character on the generators: `t_λ ↦ 12 γ(λ)`, `ã₁ ↦ 4`, `ã₂ ↦ -3`, `ã₀ ↦ -1`. -/
+theorem residue_character_generators (r₁ r₂ : ℤ) (lambda : Λ) :
+  residueCharacter r₁ r₂ (residueTranslation r₁ r₂ lambda)=Multiplicative.ofAdd (12*γ lambda) ∧
+  residueCharacter r₁ r₂ (residueLiftOne r₁ r₂)=Multiplicative.ofAdd 4 ∧
+  residueCharacter r₁ r₂ (residueLiftTwo r₁ r₂)=Multiplicative.ofAdd (-3) ∧
+  residueCharacter r₁ r₂ (residueLiftZero r₁ r₂)=Multiplicative.ofAdd (-1) := by
+  have h1 : residueCharacter r₁ r₂ (residueLiftOne r₁ r₂)=Multiplicative.ofAdd 4 := by
+    apply residueCharacter_eq
+    have h0 : (fillingVector 0 r₁ 0 : ℝ) = 1 := by
+      exact_mod_cast (filling_fixed_charge r₁ r₂).2.2.1
+    simp [residueLiftOne, deckChargeReal, affinePart, LatticeData.shift₁, realVec, residueData, h0]
+    norm_num
+  have h2 : residueCharacter r₁ r₂ (residueLiftTwo r₁ r₂)=Multiplicative.ofAdd (-3) := by
+    apply residueCharacter_eq
+    have h0 : (fillingVector 1 r₂ 0 : ℝ) = -1 := by
+      exact_mod_cast (filling_fixed_charge r₁ r₂).2.2.2
+    simp [residueLiftTwo, deckChargeReal, affinePart, LatticeData.shift₂, realVec, residueData, h0]
+    norm_num
+  refine ⟨?_, h1, h2, ?_⟩
+  · apply residueCharacter_eq
+    simp [residueTranslation, deckChargeReal, affinePart, realVec, γ]
+  · rw [residueLiftZero, map_inv, map_mul, h1, h2, ← ofAdd_add, ← ofAdd_neg]
+    norm_num
+
+/-- The translated meridian `t_λ ã₀`. -/
+def translatedMeridian (r₁ r₂ : ℤ) (lambda : Λ) : (residueData r₁ r₂).DeckGroup :=
+  residueTranslation r₁ r₂ lambda * residueLiftZero r₁ r₂
+
+/-- The positive meridian `s ↦ (z(s), p_c(s) + b(s))` of a lift `b` of class `λ` ends at the image
+of its start under `t_λ ã₀`; both ends give the same point of the open center. -/
+theorem positive_meridian_endpoints (r₁ r₂ : ℤ) (lambda : Λ) (b : ℝ → Fin 4 → ℝ)
+    (hb : ∀ s, b (s+1)-M₀ℝ.mulVec (b s)=(fun i => (lambda i:ℝ))) (r : Collar) :
+  let path := fun s : ℝ => (horoPoint (1/2) (by norm_num) s r,
+    cuspPolynomial (residueCuspShift r₁ r₂) s+b s)
+  path 1=(translatedMeridian r₁ r₂ lambda).1 (path 0) ∧
+  (residueData r₁ r₂).openCenterMk (path 1)=(residueData r₁ r₂).openCenterMk (path 0) := by
+  intro path
+  have hend : path 1=(translatedMeridian r₁ r₂ lambda).1 (path 0) := by
+    have hl := ((residueData r₁ r₂).liftHomeo₀_isAffineLift).1 (path 0)
+    have ha : (residueData r₁ r₂).linRepReal a₀ = M₀ℝ := paperData_linRepReal_a₀
+    rw [ha, residue_lift_word] at hl
+    have hb1 : b 1 = M₀ℝ.mulVec (b 0) + (fun i => (lambda i:ℝ)) := by
+      rw [← hb 0, zero_add]; abel
+    change path 1 = translationHomeo lambda ((residueData r₁ r₂).liftHomeo₀ (path 0))
+    rw [hl, translationHomeo_apply]
+    simp only [path, cuspPolynomial]
+    refine Prod.ext ?_ ?_
+    · have := horoPoint_add_int (1/2) (by norm_num) 0 1 r
+      simpa using this
+    · rw [hb1]
+      simp only [zero_smul, add_zero, zero_add, one_smul, sub_self, mul_zero, zero_mul, zero_div]
+      unfold realVec
+      abel
+  refine ⟨hend, ?_⟩
+  rw [hend]
+  exact (residueData r₁ r₂).openCenterMk_smul (translatedMeridian r₁ r₂ lambda) (path 0)
+
+/-- The translated meridian of a lift of class `λ` has charge `12 λ₀ - 1`; it is a unit only for
+`λ₀ = 0`, where it is `-1`, never `+1`, and it does not depend on the lattice lift. -/
+theorem signed_attachment_charge (r₁ r₂ : ℤ) (lambda : Λ) :
+  residueCharacter r₁ r₂ (translatedMeridian r₁ r₂ lambda)=Multiplicative.ofAdd (12*lambda 0-1) ∧
+  (12*lambda 0-1=-1 ↔ lambda 0=0) ∧
+  ((12*lambda 0-1).natAbs=1 ↔ lambda 0=0) ∧
+  12*lambda 0-1 ≠ 1 ∧
+  ∀ mu : Λ, 12*(lambda+mu-M₀.mulVec mu) 0-1=12*lambda 0-1 := by
+  obtain ⟨ht, -, -, h0⟩ := residue_character_generators r₁ r₂ lambda
+  refine ⟨?_, by omega, by omega, by omega, fun mu => ?_⟩
+  · rw [translatedMeridian, map_mul, ht, h0, ← ofAdd_add]
+    rfl
+  · have := γ_M₀ mu
+    simp only [γ, LinearMap.proj_apply] at this
+    simp only [Pi.add_apply, Pi.sub_apply, this]
+    ring
+
+/-- At the native residues the charge of `t_{ℓ e_γ} ã₀` is the native deck character of the
+meridian relator, `p(ℓ) = 12 ℓ - 1`. -/
+theorem native_meridian_character (ell : ℤ) :
+  residueCharacter 0 0 (translatedMeridian 0 0 (ell • eγ))=
+    deckCharacter (meridianRelator ell) ∧
+  12*ell-1=p ell := by
+  have hp : 12*ell-1=p ell := (p_eq ell).symm
+  refine ⟨?_, hp⟩
+  rw [(signed_attachment_charge 0 0 (ell • eγ)).1, deckCharacter_meridianRelator, ← hp]
+  simp [eγ]
 
 /-! ### The admitted native truncated assembly -/
 
