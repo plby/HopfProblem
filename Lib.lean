@@ -948,6 +948,7 @@ import Lib.Geometry.Complex.Cusp.Attachment
 import Lib.Geometry.Manifold.Flow.SmoothDependence
 import Lib.Geometry.Complex.Cusp.GaugeIsotopy
 import Lib.Geometry.Complex.Transport
+import Lib.Topology.Gluing.EndIsotopy
 
 /-!
 # Reusable V10 Section 6 library

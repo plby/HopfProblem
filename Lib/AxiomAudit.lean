@@ -15932,3 +15932,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.pullback_projection
 #check @ComplexGeometry.CuspFilling.pullback_transition
 #print axioms ComplexGeometry.CuspFilling.pullback_transition
+
+/-! ## `Lib.Topology.Gluing.EndIsotopy` (C5-N25) -/
+
+#check @ComplexGeometry.CuspFilling.Radius
+#print axioms ComplexGeometry.CuspFilling.Radius
+#check @ComplexGeometry.CuspFilling.IsotopyOver
+#print axioms ComplexGeometry.CuspFilling.IsotopyOver
+#check @ComplexGeometry.CuspFilling.extend_end_isotopy
+#print axioms ComplexGeometry.CuspFilling.extend_end_isotopy

@@ -293,6 +293,23 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Geometry.Complex.Transport` — `Build completed successfully (8717 jobs).`
 - Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N25 — Extending an end isotopy to the exterior
+
+- Destination: new `Lib/Topology/Gluing/EndIsotopy.lean`; namespace `ComplexGeometry.CuspFilling`; recorded
+  import plus the Mathlib topology the signature needs and the recorded import lacks
+  (`Mathlib.Topology.Instances.AddCircle.Real`, `Mathlib.Topology.Order.ProjIcc`,
+  `Mathlib.Topology.Algebra.Order.Field`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.FunProp`).
+- Outputs: `Radius`, `IsotopyOver`, `extend_end_isotopy`, verbatim (recorded `by sorry` membership proofs
+  of `0, 1 ∈ [0, 1]` filled by `constructor <;> norm_num`).
+- Proof: with `m = min b d₀`, the radial family is `Ψ_r` for `r ≤ m/2`, `Ψ_{σ(r)}` running up to `Ψ_b` on
+  `[m/2, 3m/4]`, the isotopy back to the identity on `[3m/4, m]`, and the identity beyond `m`
+  (`Continuous.if_le` at the three seams, for the maps and their inverses); conjugated by `e` it extends
+  by the identity across the closed truncation `e(A × (0, m])`. Then `b' = m/2`, `d = (m+a)/2`.
+- The recorded hypotheses `ha`, `hθ` (and `CompactSpace A`) are not needed (unused-variable warnings;
+  signature kept as recorded).
+- Focused check: `lake.sh build Lib.Topology.Gluing.EndIsotopy` — `Build completed successfully (1577 jobs).`
+- Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

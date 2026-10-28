@@ -25,13 +25,15 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N19: `de91eb89`, 2 outputs.
 - C5-N23: `bf19faed`, 10 new outputs (13 adopted from C3).
 - C5-N27: `ce7fc927`, 1 output.
-- C5-N30: this commit ("Pulling a complex structure back along a homeomorphism"), 3 outputs.
+- C5-N30: `a938ae0e`, 3 outputs.
+- C5-N25: this commit ("Extending an end isotopy to the exterior"), 3 outputs.
 
 ## Next
 
-Independent boundaries: N17, N18, N20–N22, N25, N26, N29, N33 (N16 returned).
+Independent boundaries: N17, N18, N20, N21, N26, N29, N33 (N16 returned).
 
 ## Blocked / waiting
 
 - RETURN C5-N16 (Stage 1–3): `NativeAttachment.exponential` is false for representatives outside the
-  cusp horoball (details in the receipt). Blocked with it: N24, N28, N31, N32, N38, N39, native application.
+  cusp horoball (details in the receipt). Blocked with it: N22 (its `NativeFilledComparison.attachment`
+  has type `NativeAttachment`), N24, N28, N31, N32, N38, N39, native application.
