@@ -15,9 +15,10 @@ with the production constants (see receipt, "Boundary check method").
 - C4-N08 (Lib/Geometry/Complex/PreciselyInvariant.lean: restrictedAction, restrictedAction_formula, preciselyInvariantAtlas, restrictedAction_free_proper, preciselyInvariantImage, preciselyInvariantHomeomorph, preciselyInvariantHomeomorph_mk, preciselyInvariant_biholomorphic (8). Private helpers: restricted_continuousConstSMul, restricted_holomorphic. The recorded C2 BaseChange suppliers (torus_restriction, vector_base_change, base_coordinate_change) are not needed by the general statement; the biholomorphism uses properAtlas_descent, properAtlas_cover and ComplexManifold.IsLocalDiffeomorph.restrictOpens)
 - C4-N09 (Lib/Topology/Covering/DiagonalQuotient.lean: proper_through_projection (the file's outer noncomputable section, previously open to end of file, is closed before the recorded context so that its universe line is verbatim))
 - C4-N10 (Lib/Geometry/Complex/QuotientInStages.lean: residualAction, residualAction_formula, quotientInStages, quotientInStages_mk, quotientInStages_orbits, quotientInStages_biholomorphic (6). The homeomorphism uses only the universal property of the quotient topologies (no openness, so no extra instance enters the recorded type))
+- C4-N11 (Center/Native/Complex/FiniteMarking.lean: nativeTorusHomeomorph, nativeTorusHomeomorph_mk, native_affine_data. Import Center.Native.Complex.Geometry added as recorded. The homeomorphism repeats the construction of the private BoundaryClass.nativeTorusHomeomorph (not importable: private in another file; private helper nativeTorusMap))
 
 ## Next
-- C4-N11 Center/Native/Complex/FiniteMarking.lean (nativeTorusHomeomorph, nativeTorusHomeomorph_mk, native_affine_data)
+- C4-N12 Lib/Geometry/Complex/Cayley.lean (7 names)
 
 ## Blocked / waiting
 - none

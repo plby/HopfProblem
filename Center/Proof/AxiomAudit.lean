@@ -4328,3 +4328,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeTorusAction_formula
 #check @Center.Native.Complex.Finite.marking
 #print axioms Center.Native.Complex.Finite.marking
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
+#check @Center.Native.Complex.Finite.native_affine_data
+#print axioms Center.Native.Complex.Finite.native_affine_data
