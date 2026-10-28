@@ -2768,5 +2768,20 @@ theorem admissible_shifted_supplier (c : ℂ) (hc : AdmissibleConstant c) :
     (-nativeDiscriminantMinimum < c.im) :=
   ⟨fun _ => rfl, scalarLift_spec.1, firstAffineFunction_spec.1, secondAffineFunction_spec.1.1,
     (nativeTriple_spec c hc).2.2.2.1, hc⟩
+
+/-- The native kernel family, its full covariance under the homology representation, its
+stabilizer invariance and its global quotient frame. -/
+theorem full_kernel_supplier (c : ℂ) (hc : AdmissibleConstant c) :
+    (∀ z, (constructedPeriodInput c hc).periods.plane z =
+      nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)) ∧
+    (∀ g z, ((constructedPeriodInput c hc).periods.plane z).map
+      ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' = (constructedPeriodInput c hc).periods.plane (g • z)) ∧
+    (∀ z g, g • z=z → ((constructedPeriodInput c hc).periods.plane z).map
+      ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' = (constructedPeriodInput c hc).periods.plane z) ∧
+    (constructedQuotientFrame c hc).domain = ⊤ := by
+  have hcov : ∀ g z, ((constructedPeriodInput c hc).periods.plane z).map
+      ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' = (constructedPeriodInput c hc).periods.plane (g • z) :=
+    fun g z => (native_kernel_covariance c hc g z).symm
+  exact ⟨fun _ => rfl, hcov, fun z g hg => by rw [hcov, hg], rfl⟩
 end Center.Native.PeriodConvention
 end
