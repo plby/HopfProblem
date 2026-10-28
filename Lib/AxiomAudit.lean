@@ -15867,6 +15867,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.torusCharacters_unique
 #check @ComplexGeometry.CuspFilling.continuous_tubeHeight
 #print axioms ComplexGeometry.CuspFilling.continuous_tubeHeight
+#check @ComplexManifold.contMDiffAt_of_localDiffeo_comp
+#print axioms ComplexManifold.contMDiffAt_of_localDiffeo_comp
 
 /-! ## `Lib.Geometry.Complex.Cusp.ExtendedPlane` (C5-N10) -/
 

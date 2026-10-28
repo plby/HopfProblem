@@ -1044,6 +1044,57 @@ private theorem normal_coordinates {d : ℕ} (w₀ : Fin d → ℂ) (h0 : ∏ l,
 
 end NormalCoordinates
 
+section TubeCharts
+variable {g : ℕ} {ι : Type u}
+
+/-- A toric chart restricted to the tube. -/
+private def tubeChart (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
+    OpenPartialHomeomorph (ToricTube P.fan P.heightOne ρ) (Fin (g+1) → ℂ) :=
+  (toricChartPartialHomeomorph P.fan j).subtypeRestr hU
+
+private theorem tubeChart_source (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
+    (tubeChart P ρ j hU).source = Subtype.val ⁻¹' (toricChartPartialHomeomorph P.fan j).source :=
+  (toricChartPartialHomeomorph P.fan j).subtypeRestr_source hU
+
+/-- A maximal toric chart restricted to the tube is holomorphic with holomorphic inverse. -/
+private theorem tubeChart_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
+    letI := (toricTubeAtlas P.fan P.heightOne ρ).charts
+    ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
+      (tubeChart P ρ j hU) (tubeChart P ρ j hU).source ∧
+    ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
+      (tubeChart P ρ j hU).symm (tubeChart P ρ j hU).target := by
+  let _ := (toricTubeAtlas P.fan P.heightOne ρ).charts
+  have := (toricTubeAtlas P.fan P.heightOne ρ).manifold
+  let _ := (toricFanAtlas P.fan).charts
+  have := (toricFanAtlas P.fan).manifold
+  obtain ⟨-, -, -, hθh, hθh'⟩ := toricChartPartialHomeomorph_spec P.fan j
+  set θ := toricChartPartialHomeomorph P.fan j
+  set U := toricTubeOpen P.fan P.heightOne ρ
+  set θT := tubeChart P ρ j hU
+  have hθTs : θT.source = Subtype.val ⁻¹' θ.source := tubeChart_source P ρ j hU
+  constructor
+  · have h1 : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ θ.source := hθh
+    refine h1.comp (contMDiff_subtype_val (U := U)).contMDiffOn ?_
+    intro y hy; rw [hθTs] at hy; exact hy
+  · intro w hw
+    refine ContMDiffAt.contMDiffWithinAt ?_
+    have hwθ : w ∈ θ.target := θ.subtypeRestr_target_subset hU hw
+    have h1 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm w :=
+      (show ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm θ.target from hθh').contMDiffAt
+        (θ.open_target.mem_nhds hwθ)
+    have h2 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
+        (fun v => (θT.symm v).val) w := by
+      refine h1.congr_of_eventuallyEq ?_
+      filter_upwards [θT.open_target.mem_nhds hw] with w' hw'
+      exact θ.subtypeRestr_symm_apply hU hw'
+    exact ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp
+      (ComplexManifold.open_inclusion U (θT.symm w)) (θT.continuousAt_symm hw) h2
+
+end TubeCharts
+
 section Crossings
 variable {g : ℕ} {ι : Type u}
 
@@ -1066,13 +1117,11 @@ private theorem slice_normal_crossings [Countable ι] (P : PeriodicFan g ι) (C 
   have hprod : ∏ k, z₀ k = 0 := by
     rw [← toricHeight_maximalChartPoint P hi, hz₀]; exact hx0
   obtain ⟨ψ, hψ0, k, hk0, hkd, hψc, hψc', hψz, hψp⟩ := normal_coordinates z₀ hprod
-  obtain ⟨hθs, hθt, hθv, hθh, hθh'⟩ := toricChartPartialHomeomorph_spec P.fan i
+  obtain ⟨hθs, hθt, hθv, -, -⟩ := toricChartPartialHomeomorph_spec P.fan i
   set θ := toricChartPartialHomeomorph P.fan i with hθdef
-  let U := toricTubeOpen P.fan P.heightOne ρ
-  have hU : Nonempty U := ⟨y₀⟩
-  let θT : OpenPartialHomeomorph (ToricTube P.fan P.heightOne ρ) (Fin (g+1) → ℂ) :=
-    θ.subtypeRestr hU
-  have hθTs : θT.source = Subtype.val ⁻¹' θ.source := θ.subtypeRestr_source hU
+  have hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ) := ⟨y₀⟩
+  let θT := tubeChart P ρ i hU
+  have hθTs : θT.source = Subtype.val ⁻¹' θ.source := tubeChart_source P ρ i hU
   let σ := CoveringQuotient.localInverse hq y₀
   have hσs : (filledMk P (scaledCorrection C a) ρ hR.le_radius y₀) ∈ σ.source :=
     hq.isCoveringMap.isLocalHomeomorph.apply_self_mem_localInverseAt_source
@@ -1086,29 +1135,12 @@ private theorem slice_normal_crossings [Countable ι] (P : PeriodicFan g ι) (C 
   -- holomorphy of the pieces
   have hσh : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 σ σ.source :=
     CoveringQuotient.localInverse_holomorphic hq 1 hG y₀
-  have hθTh : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θT θT.source := by
-    have h1 : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ θ.source := hθh
-    refine h1.comp (contMDiff_subtype_val (U := U)).contMDiffOn ?_
-    intro y hy; rw [hθTs] at hy; exact hy
+  obtain ⟨hθTh, hθTh'⟩ := tubeChart_holomorphic P ρ i hU
   have hψh : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 ψ ψ.source :=
     hψc.contMDiffOn
   have hqh : ContMDiff 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
       (filledMk P (scaledCorrection C a) ρ hR.le_radius) :=
     (ComplexManifold.quotient_isManifold hq hG).2.contMDiff
-  have hθTh' : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θT.symm θT.target := by
-    intro w hw
-    refine ContMDiffAt.contMDiffWithinAt ?_
-    have hwθ : w ∈ θ.target := θ.subtypeRestr_target_subset hU hw
-    have h1 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm w :=
-      (show ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm θ.target from hθh').contMDiffAt
-        (θ.open_target.mem_nhds hwθ)
-    have h2 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
-        (Subtype.val ∘ θT.symm) w := by
-      refine h1.congr_of_eventuallyEq ?_
-      filter_upwards [θT.open_target.mem_nhds hw] with w' hw'
-      exact θ.subtypeRestr_symm_apply hU hw'
-    exact ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp
-      (ComplexManifold.open_inclusion U (θT.symm w)) (θT.continuousAt_symm hw) h2
   have hψh' : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 ψ.symm ψ.target :=
     hψc'.contMDiffOn
   refine ⟨σ.trans (θT.trans ψ), ?_, k, hk0, hkd, ?_, ?_, ?_, ?_⟩
@@ -1556,29 +1588,6 @@ private theorem joint_proper_map [Countable ι] (P : PeriodicFan g ι) (C : Corr
 
 end JointTopology
 
-
-section LocalDiffeoComp
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-  {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] {H₁ : Type*} [TopologicalSpace H₁]
-  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] {H₂ : Type*} [TopologicalSpace H₂]
-  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃] {H₃ : Type*} [TopologicalSpace H₃]
-  {I₁ : ModelWithCorners 𝕜 E₁ H₁} {I₂ : ModelWithCorners 𝕜 E₂ H₂} {I₃ : ModelWithCorners 𝕜 E₃ H₃}
-  {X : Type*} [TopologicalSpace X] [ChartedSpace H₁ X]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace H₂ M]
-  {N : Type*} [TopologicalSpace N] [ChartedSpace H₃ N] {n : WithTop ℕ∞}
-
-/-- A map into the source of a local diffeomorphism is smooth when its composite is. -/
-private theorem contMDiffAt_of_localDiffeo_comp {φ : M → N} {f : X → M} {x : X}
-    (hφ : IsLocalDiffeomorphAt I₂ I₃ n φ (f x)) (hf : ContinuousAt f x)
-    (h : ContMDiffAt I₁ I₃ n (φ ∘ f) x) : ContMDiffAt I₁ I₂ n f x := by
-  have h1 := hφ.localInverse_contMDiffAt.comp x h
-  refine h1.congr_of_eventuallyEq ?_
-  have := hf.eventually hφ.localInverse_eventuallyEq_left
-  filter_upwards [this] with y hy
-  exact hy.symm
-
-end LocalDiffeoComp
-
 section ComplexParameter
 variable {g : ℕ} {ι : Type u}
 
@@ -1670,7 +1679,7 @@ private theorem holomorphicAt_unitShearC (P : PeriodicFan g ι) (C : Correction 
         contMDiffAt_fst)
   have hgc : ContinuousAt G (p₀, s₀) := τ.coordinateHomeomorph.isEmbedding.continuousAt_iff.mpr
     (Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hcoords.continuousAt)
-  exact contMDiffAt_of_localDiffeo_comp (τ.coordinate_localDiffeomorph (G (p₀, s₀))) hgc hcoords
+  exact ComplexManifold.contMDiffAt_of_localDiffeo_comp (τ.coordinate_localDiffeomorph (G (p₀, s₀))) hgc hcoords
 
 /-- The complex-scaled corrected action is jointly holomorphic in the point and the scalar. -/
 private theorem holomorphic_actionC (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ)
@@ -1938,52 +1947,6 @@ private theorem joint_isManifold [Countable ι] (P : PeriodicFan g ι) (C : Corr
   let _ := openAction P C ρ hR.le_radius ε
   have := open_isManifold P ρ ε
   exact CoveringQuotient.isManifold (openMk_covering P C hR) ∞ (open_smul_smooth P C ρ hR.le_radius ε)
-
-/-- A toric chart restricted to the tube. -/
-private def tubeChart (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
-    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
-    OpenPartialHomeomorph (ToricTube P.fan P.heightOne ρ) (Fin (g+1) → ℂ) :=
-  (toricChartPartialHomeomorph P.fan j).subtypeRestr hU
-
-private theorem tubeChart_source (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
-    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
-    (tubeChart P ρ j hU).source = Subtype.val ⁻¹' (toricChartPartialHomeomorph P.fan j).source :=
-  (toricChartPartialHomeomorph P.fan j).subtypeRestr_source hU
-
-/-- A maximal toric chart restricted to the tube is holomorphic with holomorphic inverse. -/
-private theorem tubeChart_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
-    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
-    letI := (toricTubeAtlas P.fan P.heightOne ρ).charts
-    ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
-      (tubeChart P ρ j hU) (tubeChart P ρ j hU).source ∧
-    ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
-      (tubeChart P ρ j hU).symm (tubeChart P ρ j hU).target := by
-  let _ := (toricTubeAtlas P.fan P.heightOne ρ).charts
-  have := (toricTubeAtlas P.fan P.heightOne ρ).manifold
-  let _ := (toricFanAtlas P.fan).charts
-  have := (toricFanAtlas P.fan).manifold
-  obtain ⟨-, -, -, hθh, hθh'⟩ := toricChartPartialHomeomorph_spec P.fan j
-  set θ := toricChartPartialHomeomorph P.fan j
-  set U := toricTubeOpen P.fan P.heightOne ρ
-  set θT := tubeChart P ρ j hU
-  have hθTs : θT.source = Subtype.val ⁻¹' θ.source := tubeChart_source P ρ j hU
-  constructor
-  · have h1 : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ θ.source := hθh
-    refine h1.comp (contMDiff_subtype_val (U := U)).contMDiffOn ?_
-    intro y hy; rw [hθTs] at hy; exact hy
-  · intro w hw
-    refine ContMDiffAt.contMDiffWithinAt ?_
-    have hwθ : w ∈ θ.target := θ.subtypeRestr_target_subset hU hw
-    have h1 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm w :=
-      (show ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 θ.symm θ.target from hθh').contMDiffAt
-        (θ.open_target.mem_nhds hwθ)
-    have h2 : ContMDiffAt 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1
-        (fun v => (θT.symm v).val) w := by
-      refine h1.congr_of_eventuallyEq ?_
-      filter_upwards [θT.open_target.mem_nhds hw] with w' hw'
-      exact θ.subtypeRestr_symm_apply hU hw'
-    exact ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp
-      (ComplexManifold.open_inclusion U (θT.symm w)) (θT.continuousAt_symm hw) h2
 
 /-- Product charts on the open joint quotient: the height is the product of the coordinates and
 the parameter is the last coordinate. -/
