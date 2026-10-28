@@ -271,5 +271,32 @@ theorem conversion_normalized (p : ℂ × ℂ × ℂ) (ht : p.1 ≠ 0) :
       field_simp <;> ring
   · simp only [conversion, Prod.mk.injEq]
     refine ⟨by field_simp, by field_simp; ring, by field_simp; ring⟩
+
+/-- The conversion reverses the sign of `Im t` (scaled by `|t|²`) and exactly reverses the sign of
+the discriminant. -/
+theorem conversion_sign (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0) :
+    (conversion p).1.im = -p.1.im/Complex.normSq p.1 ∧
+    discriminant (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+      -discriminant p.1 p.2.1 p.2.2 := by
+  obtain ⟨t, u, v⟩ := p
+  simp only at ht ⊢
+  have hT : (1/t).im = -t.im/Complex.normSq t := by rw [one_div, Complex.inv_im]
+  refine ⟨hT, ?_⟩
+  have key := imaginary_square_div t (1-u) ht
+  have hn : Complex.normSq t ≠ 0 := by
+    intro h; apply ht; rw [Complex.normSq_eq_zero.1 h, Complex.zero_im]
+  set X := (1-u)^2/t with hX
+  set Y := (1-u)/t with hY
+  have hU : (1+(u-1)/t).im = -Y.im := by
+    rw [Complex.add_im, Complex.one_im, zero_add, ← Complex.neg_im, hY, ← neg_div, neg_sub]
+  have hV : (-v-6+6*(1-u)^2/t).im = -v.im + 6*X.im := by
+    rw [mul_div_assoc, ← hX]
+    simp [Complex.mul_im]
+  have h1u : (1-u).im = -u.im := by simp
+  simp only [discriminant, conversion]
+  rw [hT, hU, hV]
+  rw [h1u] at key
+  field_simp at key ⊢
+  linear_combination 6 * key
 end Center.Native.PeriodConvention
 end

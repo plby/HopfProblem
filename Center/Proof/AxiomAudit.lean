@@ -4394,3 +4394,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.conversionFinalBlock
 #check @Center.Native.PeriodConvention.conversion_normalized
 #print axioms Center.Native.PeriodConvention.conversion_normalized
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N22) -/
+#check @Center.Native.PeriodConvention.conversion_sign
+#print axioms Center.Native.PeriodConvention.conversion_sign
