@@ -47,6 +47,8 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B44 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B06 `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` — committed (subject in `git log`).
 - B07 `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` — committed (subject in `git log`).
+- (second seat, 2026-10-28) merge `5089f148` built green unchanged (no fix commit).
+- B03 completed: K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` landed in the same file; adoption commit.
 
 ## In progress
 
@@ -54,16 +56,13 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- No boundary with inputs at head remains; comprehensive gate green at `ddec630e` (receipt "Final check"). Next work arrives only with K4 N18/N60 or C5 landing.
+- B43 (K4 N60 landed at `5089f148`).
 
 ## Blocked / waiting
 
-- B03: only `ZMod.signed_residue_bijective` landed; `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`
-  are K4 N18 (not at head; K4 also creates the same file).
 - B08, B09, B10, B31: C5 records `ComplexGeometry.CuspFilling.*`, `Center.Native.Complex.CuspFilling.*`,
   `Center.Native.Complex.nativeSmoothFan`, `NativeFanIndex` not at head.
-- B43: K4 N60 `Center.Native.Algebra.NoetherComplement.geometric_charge`, `…signed_unit_framing`.
-- B46 (needs B31, B43), B49 (needs B43, B46).
+- B46 (needs B31), B49 (needs B46).
 
 ## How to resume
 

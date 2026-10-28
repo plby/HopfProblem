@@ -175,3 +175,51 @@ Supplier waits (ruling (a); the names are not at head `7c957af8`):
 
 Model and effort: Claude Opus 5.5 (implementation, high effort), including the fresh agent that resumed
 at `64cc1aa4` on 2026-10-28.
+
+## Resumed 2026-10-28 (second seat, K4 landed)
+
+Fresh Opus agent (brief `/home/goblin/seats/briefs/stage6-algebra-K5-2.md`). Head at resumption
+`5089f148` (coordinator merge of `center/native` `896ca931`, K4 packet landed incl. its 2026-10-27
+amendment, into `a3ebce3a`), verified with `git rev-parse HEAD`. Ledger SHA-256
+`824c58cd54e9ccec4c355f55bb391b8e11efc3413d7de47fe6eb9400fde4ef85` (verified; differs from the earlier
+`bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132` only in the two K4 N18 quotations, which
+lost `hm`/`hr`). Textbook `af402e67…884d2c8d`, decomposition `d535c3a1…1256a0` verified unchanged.
+
+Item 0: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` on `5089f148`
+→ `Build completed successfully (10088 jobs).` The concatenated `Lib/Data/ZMod/SignedChineseRemainder.lean`
+elaborates unchanged; no fix commit was needed.
+
+### Actual supplier signatures (K4, at `5089f148`)
+
+`#check @…` verbatim (`lake.sh env lean`):
+
+```text
+ZMod.signed_crt : ∀ (m r : ℕ),
+  m.Coprime r →
+    ∀ (a : ZMod m) (b : ZMod r),
+      (∃ (z : ℤ), a - ↑z = 0 ∧ b + ↑z = 0) ∧ ∀ (z : ℤ), a - ↑z = a ∧ b + ↑z = b ↔ ↑(m * r) ∣ z
+ZMod.signed_bezout_normalizer : ∀ (m r : ℕ) (u v a b : ℤ),
+  u * ↑m + v * ↑r = 1 → ↑a - ↑(v * ↑r * a - u * ↑m * b) = 0 ∧ ↑b + ↑(v * ↑r * a - u * ↑m * b) = 0
+Center.Native.Algebra.NoetherComplement.geometric_charge : ∀ (ell : ℤ),
+  Center.Native.deckCharacter (Center.Native.meridianRelator ell) = Multiplicative.ofAdd (Center.Native.p ell) ∧
+    Center.Native.p ell = 12 * ell - 1 ∧
+      Center.Native.p ell = 12 * ell - 4 * Center.Native.ℓ₁ - 3 * Center.Native.ℓ₂ ∧
+        (Center.Native.R ell).det = -Center.Native.p ell
+Center.Native.Algebra.NoetherComplement.signed_unit_framing : Center.Native.ℓ₁ = 1 ∧
+  Center.Native.ℓ₂ = -1 ∧
+    Center.Native.p 0 = -1 ∧
+      ∀ (ell : ℤ),
+        ((Center.Native.p ell).natAbs = 1 ↔ ell = 0) ∧ (ell = 0 ↔ Center.Native.p ell = -1) ∧ Center.Native.p ell ≠ 1
+```
+
+The source text of all four (`Lib/Data/ZMod/SignedChineseRemainder.lean`,
+`Center/Native/Algebra/NoetherComplement/SignedCharge.lean`) equals the ledger quotations byte for byte
+modulo whitespace, binders included (no `hm`/`hr`). No Stage-5 return. Axioms: `signed_crt`,
+`geometric_charge`, `signed_unit_framing` `[propext, Classical.choice, Quot.sound]`;
+`signed_bezout_normalizer` `[propext, Quot.sound]`.
+
+### Boundaries completed in this resumption
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B03 (rest) | (commit "B03 … K4 N18 adopted" in `git log`) | 3/3 (`signed_residue_bijective` own; `signed_crt`, `signed_bezout_normalizer` landed K4 N18 in the same file) | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | `[propext, Classical.choice, Quot.sound]` ×2, `[propext, Quot.sound]` ×1; all three already probed in `Lib/AxiomAudit.lean` |
