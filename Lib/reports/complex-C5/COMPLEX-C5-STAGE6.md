@@ -3141,3 +3141,28 @@ the six lines moved into the import block, unchanged.
   unchanged).
 - `CuspFraming.lean`: `annularEmbedding_mem_end` public (probed); `FilledCuspBoundary.lean` uses it and
   its private copy is deleted.
+
+### C5-N28 — Supported completed comparison
+
+- Destination: new `Center/Native/Complex/CompletedCuspComparison.lean` (legacy; recorded imports
+  `CuspFraming`, `ClosedCuspEnd`, `CommonHeightRegluing`, `Lib.Topology.Gluing.EndComparison`).
+- Output: `native_completed_comparison`, verbatim.
+- New FREE helper (unrecorded, public, for the ledger), appended to
+  `Lib/Topology/Gluing/EndComparison.lean`: `ComplexGeometry.CuspFilling.compare_capped_completions`
+  (two completions by different caps are homeomorphic by `K` on the exteriors and a homeomorphism
+  `C` of open subcaps covering with the collars, `K` and `C` agreeing on collar points; explicit
+  values on both pieces), with private `capCompare*` helpers. N26 `compare_completions` is not used:
+  its conclusion records no values on the pieces and requires a homeomorphism of whole caps over the
+  base.
+- Proof: the actual discrepancy `Ψ_r = cuspEnd⁻¹ ∘ map⁻¹ ∘ comparison ∘ collar(·, exp(-2π/r))` on
+  the end of the attachment radius `a` (equal heights: `A.exponential`, `punctured_over_disc`;
+  it preserves radius and angle; jointly continuous with its inverse); on the annulus of `D` it is
+  `nativeBoundaryComparison` (N24), isotopic to the identity over the angle
+  (`nativeBoundaryComparison_isotopy`); N25 `extend_end_isotopy` gives the exterior map `Kx`; the
+  exterior map `Kr` of N21d `native_regluing` with the N21c scalar `F` (identity beyond
+  `m₀ < min(a, 1/2)`) composed with `Kx` is supported in `nativeEndOpen a`; the caps are compared
+  below the height `δ = exp(-2π/(m₀/2)) < ρ` by `compare_capped_completions`.
+- Focused check: `lake.sh build Center.Native.Complex.CompletedCuspComparison` — `Build completed
+  successfully (9151 jobs).` `lake.sh build Lib Center Lib.AxiomAudit Center.Proof.AxiomAudit` —
+  9940 jobs. No warning in the new module (the four unused-variable warnings of `EndComparison.lean`
+  are the recorded hypotheses of N26). Axioms: `[propext, Classical.choice, Quot.sound]`.

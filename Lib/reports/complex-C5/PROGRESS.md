@@ -237,9 +237,13 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N38 (ahead of N28; independent of it): commit "feat(Center): the common-height boundary
   defect", `native_filled_boundary_defect`.
 
+- C5-N22 follow-up `native_filled_comparison_small`; hygiene (docstrings, shared lemma).
+- C5-N28: commit "feat(Center): the supported completed comparison", `native_completed_comparison`
+  (+ Lib helper `compare_capped_completions`).
+
 ### In progress
 
-- C5-N28 (`CompletedCuspComparison.lean`), then N31, N32, N33-application, N39.
+- C5-N31, N32, N33-application, N39 (module files written and checked against N28).
 
 ### Next
 

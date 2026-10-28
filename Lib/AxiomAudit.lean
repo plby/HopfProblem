@@ -17057,3 +17057,7 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Gluing.DiagramComparison` (C5-N21b) -/
 #check @Collar.supported_regluing
 #print axioms Collar.supported_regluing
+
+/-! ## `Lib.Topology.Gluing.EndComparison` (C5-N28 helper) -/
+#check @ComplexGeometry.CuspFilling.compare_capped_completions
+#print axioms ComplexGeometry.CuspFilling.compare_capped_completions

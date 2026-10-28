@@ -10,6 +10,10 @@ completions are homeomorphic over the base: extend the end isotopy to a homeomor
 exterior (`extend_end_isotopy`), and use `K` on the exterior and `H` on the part of the cap of
 radius below the radius where `K` is `e(x, r) ↦ e(Ψ_r x, r)`; the remaining points of the cap already
 belong to the exterior.
+
+Two completions by different caps are homeomorphic by a given homeomorphism `K` of the exteriors
+and a homeomorphism `C` of open subcaps which cover their caps together with the collars, when `K`
+and `C` agree on the collar points of the subcap (`compare_capped_completions`).
 -/
 
 noncomputable section
@@ -207,6 +211,164 @@ theorem compare_completions {A : Type u} [TopologicalSpace A] [CompactSpace A]
       rw [show c (f w)=Glue.inl e f' (K (e w)) from hc_f w]
       change p (K (e w))=_
       rw [hK,hglue]
+
+
+section CapComparison
+
+open Classical in
+/-- The cap part of a comparison of two completions: on the collar, the exterior homeomorphism
+read through the end; elsewhere (inside the subcap `U`), the cap map. -/
+private def capCompare {A O N A' O' N' : Type*} (e : A → O) (f : A → N) (e' : A' → O')
+    (f' : A' → N') (U : Set N) (hcover : U ∪ range f = univ) (K : O → O') (C : U → N')
+    (n : N) : Glue e' f' :=
+  if h : n ∈ range f then Glue.inl e' f' (K (e h.choose)) else
+    Glue.inr e' f' (C ⟨n, ((mem_union _ _ _).mp (hcover ▸ mem_univ n)).resolve_right h⟩)
+
+private theorem capCompare_f {A O N A' O' N' : Type*} (e : A → O) (f : A → N) (e' : A' → O')
+    (f' : A' → N') (U : Set N) (hcover : U ∪ range f = univ) (K : O → O') (C : U → N')
+    (hf : Injective f) (a : A) :
+    capCompare e f e' f' U hcover K C (f a) = Glue.inl e' f' (K (e a)) := by
+  have h : f a ∈ range f := mem_range_self a
+  rw [capCompare, dif_pos h, hf h.choose_spec]
+
+private theorem capCompare_mem {A O N A' O' N' : Type*} (e : A → O) (f : A → N) (e' : A' → O')
+    (f' : A' → N') (U : Set N) (hcover : U ∪ range f = univ) (K : O → O') (C : U → N')
+    (hf : Injective f)
+    (hcompat : ∀ a (h : f a ∈ U), Glue.inl e' f' (K (e a)) = Glue.inr e' f' (C ⟨f a, h⟩))
+    {n : N} (hn : n ∈ U) :
+    capCompare e f e' f' U hcover K C n = Glue.inr e' f' (C ⟨n, hn⟩) := by
+  by_cases hr : n ∈ range f
+  · obtain ⟨a, rfl⟩ := hr
+    rw [capCompare_f e f e' f' U hcover K C hf a]
+    exact hcompat a hn
+  · rw [capCompare, dif_neg hr]
+
+private theorem continuous_capCompare {A O N A' O' N' : Type*} [TopologicalSpace A]
+    [TopologicalSpace O] [TopologicalSpace N] [TopologicalSpace O'] [TopologicalSpace N']
+    (e : A → O) (he : Continuous e) (f : A → N) (hf : IsOpenEmbedding f) (e' : A' → O')
+    (f' : A' → N') (U : Set N) (hU : IsOpen U) (hcover : U ∪ range f = univ) (K : O → O')
+    (hK : Continuous K) (C : U → N') (hC : Continuous C)
+    (hcompat : ∀ a (h : f a ∈ U), Glue.inl e' f' (K (e a)) = Glue.inr e' f' (C ⟨f a, h⟩)) :
+    Continuous (capCompare e f e' f' U hcover K C) := by
+  rw [continuous_iff_continuousAt]
+  intro n
+  by_cases hn : n ∈ U
+  · have hon : ContinuousOn (capCompare e f e' f' U hcover K C) U := by
+      rw [continuousOn_iff_continuous_domRestrict]
+      have hr : U.domRestrict (capCompare e f e' f' U hcover K C) = Glue.inr e' f' ∘ C := by
+        funext m
+        exact capCompare_mem e f e' f' U hcover K C hf.injective hcompat m.2
+      rw [hr]
+      exact (Glue.continuous_inr e' f').comp hC
+    exact hon.continuousAt (hU.mem_nhds hn)
+  · have hr : n ∈ range f := ((mem_union _ _ _).mp (hcover ▸ mem_univ n)).resolve_left hn
+    have hon : ContinuousOn (capCompare e f e' f' U hcover K C) (range f) := by
+      rw [continuousOn_iff_continuous_domRestrict]
+      have hr' : (range f).domRestrict (capCompare e f e' f' U hcover K C) =
+          Glue.inl e' f' ∘ K ∘ e ∘ hf.isEmbedding.toHomeomorph.symm := by
+        funext m
+        obtain ⟨_, a, rfl⟩ := m
+        have h : (⟨f a, mem_range_self a⟩ : range f) = hf.isEmbedding.toHomeomorph a := rfl
+        change capCompare e f e' f' U hcover K C (f a) =
+          Glue.inl e' f' (K (e (hf.isEmbedding.toHomeomorph.symm ⟨f a, mem_range_self a⟩)))
+        rw [capCompare_f e f e' f' U hcover K C hf.injective, h, Homeomorph.symm_apply_apply]
+      rw [hr']
+      exact (Glue.continuous_inl e' f').comp
+        (hK.comp (he.comp hf.isEmbedding.toHomeomorph.symm.continuous))
+    exact hon.continuousAt (hf.isOpen_range.mem_nhds hr)
+
+end CapComparison
+
+/-- Two completions `O ∪_f N` and `O' ∪_{f'} N'` along open embeddings are homeomorphic through a
+homeomorphism `K` of the exteriors and a homeomorphism `C` from an open subcap `U ⊆ N` onto an open
+subcap `V ⊆ N'`, when each subcap covers its cap together with the collar, `K` and `C` agree on
+the collar points of `U`, and a point of `U` whose image lies on the collar of `N'` lies on the
+collar of `N`: `K` on the exterior, `C` on `U`, and `K` read through the ends on the collar. -/
+theorem compare_capped_completions {A O N A' O' N' : Type*} [TopologicalSpace A]
+    [TopologicalSpace O] [TopologicalSpace N] [TopologicalSpace A'] [TopologicalSpace O']
+    [TopologicalSpace N']
+    (e : A → O) (he : IsOpenEmbedding e) (f : A → N) (hf : IsOpenEmbedding f)
+    (e' : A' → O') (he' : IsOpenEmbedding e') (f' : A' → N') (hf' : IsOpenEmbedding f')
+    (U : Set N) (hU : IsOpen U) (V : Set N') (hV : IsOpen V) (C : U ≃ₜ V)
+    (hcover : U ∪ range f = univ) (hcover' : V ∪ range f' = univ) (K : O ≃ₜ O')
+    (hcompat : ∀ a (h : f a ∈ U), Glue.inl e' f' (K (e a)) = Glue.inr e' f' (C ⟨f a, h⟩).val)
+    (hcore : ∀ n : U, (C n).val ∈ range f' → n.val ∈ range f) :
+    ∃ H : Glue e f ≃ₜ Glue e' f', (∀ x, H (Glue.inl e f x) = Glue.inl e' f' (K x)) ∧
+      ∀ n (hn : n ∈ U), H (Glue.inr e f n) = Glue.inr e' f' (C ⟨n, hn⟩).val := by
+  have hcompat' : ∀ a' (h : f' a' ∈ V),
+      Glue.inl e f (K.symm (e' a')) = Glue.inr e f (C.symm ⟨f' a', h⟩).val := by
+    intro a' h
+    set n := C.symm ⟨f' a', h⟩ with hn
+    have hCn : C n = ⟨f' a', h⟩ := C.apply_symm_apply _
+    obtain ⟨a, ha⟩ := hcore n (by rw [hCn]; exact mem_range_self a')
+    have hfa : f a ∈ U := by rw [ha]; exact n.2
+    have hsub : (⟨f a, hfa⟩ : U) = n := Subtype.ext ha
+    have h1 := hcompat a hfa
+    rw [hsub, hCn, ← Glue.inl_eq_inr e' f' a'] at h1
+    have h2 := Glue.inl_injective he'.injective hf'.injective h1
+    rw [← h2, Homeomorph.symm_apply_apply, ← ha]
+    exact Glue.inl_eq_inr e f a
+  let c := capCompare e f e' f' U hcover K (fun n => (C n).val)
+  let c' := capCompare e' f' e f V hcover' K.symm (fun n => (C.symm n).val)
+  have hc_f : ∀ a, c (f a) = Glue.inl e' f' (K (e a)) :=
+    capCompare_f e f e' f' U hcover K (fun n => (C n).val) hf.injective
+  have hc_f' : ∀ a, c' (f' a) = Glue.inl e f (K.symm (e' a)) :=
+    capCompare_f e' f' e f V hcover' K.symm (fun n => (C.symm n).val) hf'.injective
+  have hc_U : ∀ {n : N} (hn : n ∈ U), c n = Glue.inr e' f' (C ⟨n, hn⟩).val := fun hn =>
+    capCompare_mem e f e' f' U hcover K (fun n => (C n).val) hf.injective hcompat hn
+  have hc_V : ∀ {n : N'} (hn : n ∈ V), c' n = Glue.inr e f (C.symm ⟨n, hn⟩).val := fun hn =>
+    capCompare_mem e' f' e f V hcover' K.symm (fun n => (C.symm n).val) hf'.injective hcompat' hn
+  let Φ : Glue e f → Glue e' f' :=
+    Glue.lift (fun y => Glue.inl e' f' (K y)) c fun q => (hc_f q).symm
+  let Φ' : Glue e' f' → Glue e f :=
+    Glue.lift (fun y => Glue.inl e f (K.symm y)) c' fun q => (hc_f' q).symm
+  have hΦc : Continuous Φ := Glue.continuous_lift _ _ _
+    ((Glue.continuous_inl e' f').comp K.continuous)
+    (continuous_capCompare e he.continuous f hf e' f' U hU hcover K K.continuous _
+      (continuous_subtype_val.comp C.continuous) hcompat)
+  have hΦc' : Continuous Φ' := Glue.continuous_lift _ _ _
+    ((Glue.continuous_inl e f).comp K.symm.continuous)
+    (continuous_capCompare e' he'.continuous f' hf' e f V hV hcover' K.symm K.symm.continuous _
+      (continuous_subtype_val.comp C.symm.continuous) hcompat')
+  have hleft (w : Glue e f) : Φ' (Φ w) = w := by
+    induction w using Quot.ind with
+    | mk s =>
+    rcases s with y | n
+    · change Glue.inl e f (K.symm (K y)) = _
+      rw [Homeomorph.symm_apply_apply]
+      rfl
+    · change Φ' (c n) = Glue.inr e f n
+      by_cases hr : n ∈ range f
+      · obtain ⟨a, rfl⟩ := hr
+        rw [hc_f a]
+        change Glue.inl e f (K.symm (K (e a))) = _
+        rw [Homeomorph.symm_apply_apply]
+        exact Glue.inl_eq_inr e f a
+      · have hn : n ∈ U := ((mem_union _ _ _).mp (hcover ▸ mem_univ n)).resolve_right hr
+        rw [hc_U hn]
+        change c' (C ⟨n, hn⟩).val = _
+        rw [hc_V (C ⟨n, hn⟩).2]
+        simp only [Subtype.coe_eta, Homeomorph.symm_apply_apply]
+  have hright (w : Glue e' f') : Φ (Φ' w) = w := by
+    induction w using Quot.ind with
+    | mk s =>
+    rcases s with y | n
+    · change Glue.inl e' f' (K (K.symm y)) = _
+      rw [Homeomorph.apply_symm_apply]
+      rfl
+    · change Φ (c' n) = Glue.inr e' f' n
+      by_cases hr : n ∈ range f'
+      · obtain ⟨a, rfl⟩ := hr
+        rw [hc_f' a]
+        change Glue.inl e' f' (K (K.symm (e' a))) = _
+        rw [Homeomorph.apply_symm_apply]
+        exact Glue.inl_eq_inr e' f' a
+      · have hn : n ∈ V := ((mem_union _ _ _).mp (hcover' ▸ mem_univ n)).resolve_right hr
+        rw [hc_V hn]
+        change c (C.symm ⟨n, hn⟩).val = _
+        rw [hc_U (C.symm ⟨n, hn⟩).2]
+        simp only [Subtype.coe_eta, Homeomorph.apply_symm_apply]
+  exact ⟨⟨⟨Φ, Φ', hleft, hright⟩, hΦc, hΦc'⟩, fun x => rfl, fun n hn => hc_U hn⟩
 
 end ComplexGeometry.CuspFilling
 end

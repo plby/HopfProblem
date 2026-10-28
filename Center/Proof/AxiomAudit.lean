@@ -211,6 +211,7 @@ import Center.Native.Complex.CommonHeightRegluing
 import Center.Native.Complex.FilledCuspComparison
 import Center.Native.Complex.CuspFraming
 import Center.Native.Complex.FilledCuspBoundary
+import Center.Native.Complex.CompletedCuspComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5437,3 +5438,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.Complex.FilledCuspBoundary` (C5-N38) -/
 #check @Center.Native.Complex.CuspFilling.native_filled_boundary_defect
 #print axioms Center.Native.Complex.CuspFilling.native_filled_boundary_defect
+
+/-! ## `Center.Native.Complex.CompletedCuspComparison` (C5-N28) -/
+#check @Center.Native.Complex.CuspFilling.native_completed_comparison
+#print axioms Center.Native.Complex.CuspFilling.native_completed_comparison
