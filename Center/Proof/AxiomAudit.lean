@@ -150,6 +150,7 @@ import Center.Native.Complex.CuspLift
 import Center.Native.Complex.AnnularComparison
 import Center.Native.Complex.BoundaryClass
 import Center.Native.Complex.CuspReceipt
+import Center.Native.Complex.RelativeAttachment
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2974,3 +2975,78 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.NativeMarkedCuspReceipt.boundary
 #check @Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
 #print axioms Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
+
+#check @Center.Native.Complex.nativeRestrictedUnits
+#print axioms Center.Native.Complex.nativeRestrictedUnits
+#check @Center.Native.Complex.nativeFilledToricAction
+#print axioms Center.Native.Complex.nativeFilledToricAction
+#check @Center.Native.Complex.C5CorrectedFilling
+#print axioms Center.Native.Complex.C5CorrectedFilling
+#check @Center.Native.Complex.NativeFilledNeighborhood
+#print axioms Center.Native.Complex.NativeFilledNeighborhood
+#check @Center.Native.Complex.nativeFilledNeighborhoodTopology
+#print axioms Center.Native.Complex.nativeFilledNeighborhoodTopology
+#check @Center.Native.Complex.C5RelativeFilledComparison
+#print axioms Center.Native.Complex.C5RelativeFilledComparison
+#check @Center.Native.Complex.C5RelativeFilledComparison.punctured
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.punctured
+#check @Center.Native.Complex.relativeFilledComparison_zero_framing
+#print axioms Center.Native.Complex.relativeFilledComparison_zero_framing
+#check @Center.Native.Complex.C5CorrectedFilling.mk
+#print axioms Center.Native.Complex.C5CorrectedFilling.mk
+#check @Center.Native.Complex.C5CorrectedFilling.radius
+#print axioms Center.Native.Complex.C5CorrectedFilling.radius
+#check @Center.Native.Complex.C5CorrectedFilling.positive
+#print axioms Center.Native.Complex.C5CorrectedFilling.positive
+#check @Center.Native.Complex.C5CorrectedFilling.smaller
+#print axioms Center.Native.Complex.C5CorrectedFilling.smaller
+#check @Center.Native.Complex.C5CorrectedFilling.free
+#print axioms Center.Native.Complex.C5CorrectedFilling.free
+#check @Center.Native.Complex.C5CorrectedFilling.proper_action
+#print axioms Center.Native.Complex.C5CorrectedFilling.proper_action
+#check @Center.Native.Complex.C5CorrectedFilling.Space
+#print axioms Center.Native.Complex.C5CorrectedFilling.Space
+#check @Center.Native.Complex.C5CorrectedFilling.topology
+#print axioms Center.Native.Complex.C5CorrectedFilling.topology
+#check @Center.Native.Complex.C5CorrectedFilling.hausdorff
+#print axioms Center.Native.Complex.C5CorrectedFilling.hausdorff
+#check @Center.Native.Complex.C5CorrectedFilling.secondCountable
+#print axioms Center.Native.Complex.C5CorrectedFilling.secondCountable
+#check @Center.Native.Complex.C5CorrectedFilling.quotient
+#print axioms Center.Native.Complex.C5CorrectedFilling.quotient
+#check @Center.Native.Complex.C5CorrectedFilling.atlas
+#print axioms Center.Native.Complex.C5CorrectedFilling.atlas
+#check @Center.Native.Complex.C5CorrectedFilling.quotient_holomorphic
+#print axioms Center.Native.Complex.C5CorrectedFilling.quotient_holomorphic
+#check @Center.Native.Complex.C5CorrectedFilling.height
+#print axioms Center.Native.Complex.C5CorrectedFilling.height
+#check @Center.Native.Complex.C5CorrectedFilling.height_formula
+#print axioms Center.Native.Complex.C5CorrectedFilling.height_formula
+#check @Center.Native.Complex.C5CorrectedFilling.proper_height
+#print axioms Center.Native.Complex.C5CorrectedFilling.proper_height
+#check @Center.Native.Complex.C5CorrectedFilling.holomorphic_height
+#print axioms Center.Native.Complex.C5CorrectedFilling.holomorphic_height
+#check @Center.Native.Complex.C5CorrectedFilling.height_charts
+#print axioms Center.Native.Complex.C5CorrectedFilling.height_charts
+#check @Center.Native.Complex.C5CorrectedFilling.punctured
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured
+#check @Center.Native.Complex.C5CorrectedFilling.punctured_over_disc
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured_over_disc
+#check @Center.Native.Complex.C5CorrectedFilling.punctured_biholomorphic
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured_biholomorphic
+#check @Center.Native.Complex.C5RelativeFilledComparison.mk
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.mk
+#check @Center.Native.Complex.C5RelativeFilledComparison.filling
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.filling
+#check @Center.Native.Complex.C5RelativeFilledComparison.radius
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.radius
+#check @Center.Native.Complex.C5RelativeFilledComparison.outer_lt
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.outer_lt
+#check @Center.Native.Complex.C5RelativeFilledComparison.radius_le_one
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.radius_le_one
+#check @Center.Native.Complex.C5RelativeFilledComparison.annulus_in_filling
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.annulus_in_filling
+#check @Center.Native.Complex.C5RelativeFilledComparison.comparison
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.comparison
+#check @Center.Native.Complex.C5RelativeFilledComparison.restriction
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.restriction

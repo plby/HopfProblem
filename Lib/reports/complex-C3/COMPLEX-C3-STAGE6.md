@@ -9331,6 +9331,37 @@ Build completed successfully (9629 jobs).
 git diff --check: PASS; new source proof-stand-in scan: PASS
 ```
 
-Boundary commit: this commit, `Marked annular cusp data for the native period plane`.
+Boundary commit: `875b42ea`, `Marked annular cusp data for the native period plane`.
 **50/51 complete.** Next: N48's conditional relative filled comparison, then
 the complete standard/chain/audit/census/isolation/closure gates.
+
+### N48 — relative filled comparison and zero framing
+
+`Center/Native/Complex/RelativeAttachment.lean` implements all 37 frozen
+outputs: restricted units, the filled toric action, the exact C5 filling and
+relative-comparison records, the native neighborhood, the punctured map, and
+the conditional zero-framing theorem. The restriction field identifies the
+filled map with the prescribed annular comparison; N46's explicit isotopy
+and zero class supply the stated consequence. Neither C5 inhabitant is
+constructed or assumed by N46, N47, or the period plane.
+
+All eight explicit declaration headers and every field of both input records
+match the frozen ledger textually (whitespace/proof terms ignored). The
+separate importing consumer checks all 37 names and all eight full written
+explicit output types. The two already-frozen conditional inputs, their
+consumption, estimates and expected inhabitants are documented in
+`PLACEHOLDERS.md`; no hypothesis has been added. No return.
+
+```text
+lake.sh build Center.Native.Complex.RelativeAttachment
+Build completed successfully (9102 jobs).
+N48-consumer: Lean exit 0; 37 axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9630 jobs).
+1251 axiom sets permitted
+git diff --check: PASS; new source proof-stand-in scan: PASS
+```
+
+Boundary commit: this commit, `Relative filled comparison and zero framing`.
+**51/51 complete.** Comprehensive builds, audits, census, isolation and final
+closure checks follow; they are not yet claimed by this boundary receipt.

@@ -173,24 +173,32 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-7/scratch/`.
   supplier type certificates exit 0; 25 public axiom sets permitted.
   Center roots/audit: 9628 jobs, 1197 permitted sets. No new hypothesis or return.
 
-- C3-N47: this commit, `Marked annular cusp data for the native period plane`.
+- C3-N47: `875b42ea`, `Marked annular cusp data for the native period plane`.
   All 17 exact outputs; focused 9101 jobs; importing consumer exit 0;
   17 public / 1214 Center-root axiom sets permitted; roots 9629 jobs.
   All structure fields and explicit headers match; no new hypothesis or return.
+
+- C3-N48: this commit, `Relative filled comparison and zero framing`.
+  All 37 exact outputs; focused 9102 jobs; importing consumer exit 0;
+  37 public / 1251 Center-root axiom sets permitted; roots 9630 jobs.
+  All explicit headers and both input-record field lists match; no return.
+  The existing conditional C5 antecedents are recorded in `PLACEHOLDERS.md`.
 
 ## In progress
 
 ### Resumed 2026-10-28 (seventh seat)
 
-50 of 51 boundaries are complete. N46 and N47 are implemented, registered,
-and green through focused, importing, textual and root/axiom checks.
+51 of 51 boundaries are complete. N46–N48 implement all 79 remaining public
+outputs with the frozen signatures, visibility and imports. All focused,
+importing, textual and root/axiom checks pass. No mathematical work remains
+inside the C3 contract; final comprehensive verification is next.
 
 ## Next
 
-Implement N48 (`Center.Native.Complex.RelativeAttachment`). It proves the
-recorded conditional consequence; filling and relative-extension existence
-remain C5's work. Then run the comprehensive gates and required closures.
-Do not reimplement any of the 50 completed boundaries.
+Run standard/chain/audit builds, the stock census, isolation and source scans,
+and final PeriodPlane/annular/boundary/marked-cusp/relative-attachment closures.
+Record the final gate lines and leave the completed packet for the coordinator.
+C5 owns inhabitants of its two explicit conditional input records.
 
 ## Blocked
 
@@ -310,3 +318,6 @@ match the amended ledger; `git diff --check` and the proof-stand-in scan pass.
 
 N47: focused 9101 jobs; Center roots/audit 9629 jobs; separate consumer exit 0;
 17 public / 1214 Center-root permitted axiom sets; structure/header checks pass.
+
+N48: focused 9102 jobs; Center roots/audit 9630 jobs; separate consumer exit 0;
+37 public / 1251 Center-root permitted axiom sets; structure/header checks pass.
