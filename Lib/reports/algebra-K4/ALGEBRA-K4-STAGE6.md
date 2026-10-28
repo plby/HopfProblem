@@ -258,7 +258,7 @@ docstrings dropped, with the head source of the same name: 265 equal, 0 differen
   0 `Shared.Proof.LCP`, 0 `Hopf` (unchanged). Main CHARGED output
   `Center.Native.Algebra.NoetherComplement.native_noether_complement` → `59765 constants`, 0
   `Shared.Proof.LCP`, 0 `Hopf` (was 59685: +80, the Mathlib/Lib constants of the recorded replacement
-  routes — `Homeomorph.Quotient.congr`/`Quot.congr`, `contMDiff_of_comp_surjective_localDiffeomorph`,
+  routes — `Homeomorph.Quotient.congr`/`Quot.congr`,
   `ZMod.signed_bezout_normalizer`/`signed_crt`, `preciseSlices_of_proper` with `ProperSMul` and
   `properlyDiscontinuousSMul_iff_properSMul` — net of the deleted private helpers).
 

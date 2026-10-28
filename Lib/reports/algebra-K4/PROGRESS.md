@@ -1,8 +1,9 @@
 # Progress — Stage 6, Noether complement assembly (algebra lane K4)
 
-Brief: `/home/goblin/seats/stage6-algebra-K4/SEAT.md`. Ledger SHA-256 `e254a233…` verified. Receipt:
-`ALGEBRA-K4-STAGE6.md` (this directory). Supplier certification: `SUPPLIER-SIGNATURES.md`
-(675/675 match at `736d89df`).
+Brief: `/home/goblin/seats/stage6-algebra-K4/SEAT.md`. Ledger SHA-256 `e254a233…` (original), amended
+`8f816ce3…` (2026-10-27) verified. Receipt: `ALGEBRA-K4-STAGE6.md` (this directory). Supplier
+certification: `SUPPLIER-SIGNATURES.md` (675/675 match at `736d89df`),
+`SUPPLIER-SIGNATURES-2026-10-27.md` (361/361 at 8cf64083).
 
 Resume recipe for a fresh agent: scratch tooling lives in `/home/goblin/seats/stage6-algebra-K4/scratch/`
 (`extract.py` splits the ledger into `nodes/Nxx.md`; `boundary-outputs.json` = section-3 inventories;
@@ -101,7 +102,8 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section
-  "Final check and closure lines"). A K4 recert against the amended K1/K3 ledgers follows later.
+  "Final check and closure lines"). The K4 recert against the amended K1/K3 ledgers is item 8 (076048bb,
+  `SUPPLIER-SIGNATURES-2026-10-27.md`).
 
 ## Blocked
 - none
