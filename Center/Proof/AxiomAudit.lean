@@ -227,6 +227,7 @@ import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
+import Center.Native.Complex.NativeRealization
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5658,3 +5659,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.constructedCenterProjection
 #check @Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
 #print axioms Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
+/-! ## `Center.Native.Complex.NativeRealization` (C6-N19) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization_atlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.analyticRealization_atlas
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticRealization
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticRealization_atlas
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticRealization_atlas
+#check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
+#print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
+#check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
+#print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq

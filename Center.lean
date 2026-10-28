@@ -229,6 +229,7 @@ import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
+import Center.Native.Complex.NativeRealization
 
 /-!
 # `Center`: material specific to the center construction

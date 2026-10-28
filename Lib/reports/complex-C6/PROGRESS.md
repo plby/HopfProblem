@@ -20,10 +20,13 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
 - C6-N16 (`Center/Native/Complex/RestrictedComparison.lean`): commit "feat(Center): exterior correction and common-height restriction".
 - C6-N17 (`Center/Native/Complex/AnalyticCenterData.lean`): commit "feat(Center): local analytic data and the exact overlap".
 - C6-N18 (`Center/Native/Complex/FixedCarrierAtlas.lean`): commit "feat(Center): the direct atlas on the fixed carrier and the new center projection".
+- C6-N19 (`Center/Native/Complex/NativeRealization.lean`): commit "feat(Center): the native analytic realization of the closed center".
+  Closure of `nativeAnalyticRealization` (`scripts/closure_count.lean`): 85742 constants, 0 `Hopf`,
+  0 `Shared.Proof.LCP` (0 `Shared` at all).
 
 ## Next
 
-In ledger order: N19 (`NativeRealization.lean`), N21
+In ledger order: N21
 (`SmoothObstruction.lean` + FREE factors in `Lib/Geometry/Complex/{Real,Atlas}.lean`), N22
 (`SphereApplication.lean`). The C5 proof of `native_completed_comparison`
 (`Center/Native/Complex/CompletedCuspComparison.lean`) contains the discrepancy `Ψ_r` (private `psi`),
