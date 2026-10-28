@@ -983,6 +983,7 @@ import Lib.Geometry.Complex.Surface.PuncturedDiscWinding
 import Lib.Geometry.Complex.Cusp.RelativeDeformation
 import Lib.Geometry.Manifold.Toric.ParameterQuotient
 import Lib.Geometry.Manifold.Orientation
+import Lib.Geometry.Manifold.Toric.BlockShear
 
 /-!
 # Reusable V10 Section 6 library

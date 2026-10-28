@@ -324,6 +324,7 @@ byte-identical to `75971594` (`git diff 75971594 -- <both files>` empty; their P
 | boundary | commit | outputs | focused check | axioms |
 |---|---|---|---|---|
 | B08 | (commit "feat(Lib): the filled parameter quotient of an integral block shear" in `git log`) | 9/9 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8769 jobs).` | all 9 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`) |
+| B10 | commits "feat(Lib): orientations of manifolds as chart signs" + "feat(Lib): the filled block shear of an integral matrix" | 21/21 (15 `SmoothOrientation.*` incl. generated `Data.*`, 6 `ToricBlockShear.*`) | `lake.sh build Lib.Geometry.Manifold.Orientation Lib.Geometry.Manifold.Toric.BlockShear` → `Build completed successfully (8796 jobs).` | all 22 probes (incl. `isClopen_preserving_points`) `[propext, Classical.choice, Quot.sound]` |
 | B09 | (commit "feat(Lib): real-period transport on the filled annulus" in `git log`) | 14/14 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8794 jobs).` | all 14 + `realPeriod_field` `[propext, Classical.choice, Quot.sound]` (probed) |
 
 B08 notes. New legacy module `Lib/Geometry/Manifold/Toric/ParameterQuotient.lean` (recorded imports
@@ -346,3 +347,30 @@ takes `{A₀ with joint_charts := (A₀.coherent_joint …).choose, …}` and ap
 helper `periodicFan_countable` proves `Countable ι` from the fan (cones are determined by their real cones,
 `SmoothFan.injective`, and a real cone by dimension and integral basis — countably many). Private helpers:
 `periodicFan_countable`, `realPoint_eq`.
+
+B10 notes. Two new legacy modules as the record's destinations: `Lib/Geometry/Manifold/Orientation.lean`
+(`SmoothOrientation`) and `Lib/Geometry/Manifold/Toric/BlockShear.lean` (`ToricBlockShear`), registered in
+`Lib.lean`. `gluedOrientation` is declared with exactly the recorded binders `[hX] [hY]`: the section
+instances `[IsManifold X] [IsManifold Y]` are `omit`ted for it (otherwise the def carries both copies) and
+the overlapping-instance linter is switched off for that one declaration only.
+- `filled_integral_shear`: `D = endpointIdentification ∘ D₁` with `D₁` from C5 N20
+  `relative_filled_deformation` (annulus `[r/2, (s+ρ)/2]`, `U = Ioo (r/2) ((s+ρ)/2)`); the N07/N09 flow is
+  therefore not re-run here (N20 already contains it). N20 says nothing about orientation, so the
+  orientation clause is proved here: the set of points where a diffeomorphism preserves orientation is
+  clopen (new public FREE lemma `SmoothOrientation.isClopen_preserving_points`, consumed in the same node
+  — for the ledger); the positive-height part of the cap is preconnected (image of
+  `(ℂ^*)^g × {0<|q|<ρ}`) and dense (normal-crossing charts); at the axis point `realPoint 0 ζ₀ 0 0` the
+  map is fixed and its chart Jacobian is conjugate, by the injective derivative of the real-period
+  parametrization (exp ∘ logarithmic coordinates, through the holomorphic local diffeomorphism
+  `filledMk ∘ denseTorusPoint`), to the shear `(x,y,ζ) ↦ (x, y+Lx, ζ)`, of determinant `> 0`.
+- Private helpers (BlockShear): `correctionUnits_endpoints`, `endpointIdentification_symm_mk`,
+  `hol_of_comp`, `endpointIdentification_hol`, `smooth_of_hol`, `torusExp`, `torusExp_hasFDerivAt`,
+  `periodCoord`, `periodCoord_hasFDerivAt`, `localDiffeo_chart_hasFDerivAt`, `realShear`,
+  `realShear_apply`, `realShear_det_pos`, `det_eq_of_intertwine`, `finrank_period_space`,
+  `isPreconnected_toricOpen`, `isPreconnected_positive`, `dense_positive`, `crossingAt_of_bihol`,
+  `endpointIdentification_height`, `realPoint_eq_coord`, `preserving_at_axis`; (Orientation):
+  `eq_of_mul_pos`, `det_eq_one`, `sign_eq_of_eventuallyEq`, `sign_eq_of_symm_eq`, `signedJacobian`,
+  `signedJacobian_change`, `pos_of_chartAt`, `det_ne_zero_of_diffeomorph`, `restrictSign`,
+  `restrictSign_atlas`, `complex_det_pos`, `transition_pos`, `transition_pos'`, `transitionRL_LR`,
+  `transitionLR_RL`, `transitionLR_mem`, `transitionRL_mem`, `gluedSign`, `chartL_eq_symm`,
+  `chartR_eq_symm`, `gluedSign_chartL`, `gluedSign_chartR`.

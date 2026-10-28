@@ -17122,3 +17122,18 @@ is an evidence command rather than library content.
 #print axioms SmoothOrientation.Data.sign
 #check @SmoothOrientation.Data.unit
 #print axioms SmoothOrientation.Data.unit
+#check @SmoothOrientation.isClopen_preserving_points
+#print axioms SmoothOrientation.isClopen_preserving_points
+/-! ## `Lib.Geometry.Manifold.Toric.BlockShear` (K5-N10) -/
+#check @ToricBlockShear.endpointIdentification
+#print axioms ToricBlockShear.endpointIdentification
+#check @ToricBlockShear.endpointIdentification_mk
+#print axioms ToricBlockShear.endpointIdentification_mk
+#check @ToricBlockShear.endpointIdentification_smooth
+#print axioms ToricBlockShear.endpointIdentification_smooth
+#check @ToricBlockShear.endpoint_actions_equal
+#print axioms ToricBlockShear.endpoint_actions_equal
+#check @ToricBlockShear.filled_integral_shear
+#print axioms ToricBlockShear.filled_integral_shear
+#check @ToricBlockShear.positive_endpoint_formula
+#print axioms ToricBlockShear.positive_endpoint_formula

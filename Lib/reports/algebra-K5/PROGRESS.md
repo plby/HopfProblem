@@ -62,11 +62,11 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B10 part 1: `Lib.Geometry.Manifold.Orientation` (all `SmoothOrientation.*` outputs) — committed
   ("orientations as chart signs").
 
+- B10 part 2: `Lib.Geometry.Manifold.Toric.BlockShear` — committed ("filled block shear"). B10 done.
+
 ## In progress
 
-- B10 part 2: `Lib.Geometry.Manifold.Toric.BlockShear` (`ToricBlockShear.endpoint*`,
-  `positive_endpoint_formula`, `filled_integral_shear`). Open point: the orientation clause of
-  `filled_integral_shear` (D comes from C5 N20, which says nothing about orientation).
+- B31 `Center.Native.Algebra.SmoothFillingGauge` (third seat).
 
 ## Next
 

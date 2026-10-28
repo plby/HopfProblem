@@ -100,6 +100,85 @@ private theorem sign_eq_of_symm_eq (o : Data E X) {x x₀ : X} {p : X}
   rw [hsymm]
   exact (chartAt E x₀).right_inv (htarget ▸ hv)
 
+/-- The signed Jacobian determinant of a map at a point in two charts. -/
+private def signedJacobian (oX : Data E X) (oY : Data E Y) (T : X → Y) (p : X) (x : X) (y : Y) :
+    ℝ :=
+  oY.sign (chartAt E y) (T p) *
+    LinearMap.det (fderiv ℝ ((chartAt E y) ∘ T ∘ (chartAt E x).symm) (chartAt E x p)).toLinearMap *
+    oX.sign (chartAt E x) p
+
+/-- The signed Jacobian determinant of a smooth map in two pairs of charts differ by positive
+factors. -/
+private theorem signedJacobian_change [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
+    (oX : Data E X) (oY : Data E Y) {T : X → Y} {p : X}
+    (hT : ContMDiffAt (𝓘(ℝ,E)) (𝓘(ℝ,E)) ∞ T p) (x₀ x : X) (y₀ y : Y)
+    (hx₀ : p ∈ (chartAt E x₀).source) (hy₀ : T p ∈ (chartAt E y₀).source)
+    (hx : p ∈ (chartAt E x).source) (hy : T p ∈ (chartAt E y).source) :
+    ∃ α β : ℝ, 0 < α ∧ 0 < β ∧
+      signedJacobian oX oY T p x y = α * signedJacobian oX oY T p x₀ y₀ * β := by
+  unfold signedJacobian
+  set c := chartAt E x
+  set c₀ := chartAt E x₀
+  set d := chartAt E y
+  set d₀ := chartAt E y₀
+  have hcs : ContinuousAt c.symm (c p) := c.continuousAt_symm (c.map_source hx)
+  have hcsp : c.symm (c p) = p := c.left_inv hx
+  have hTc : ContinuousAt (T ∘ c.symm) (c p) := by
+    refine ContinuousAt.comp ?_ hcs
+    rw [hcsp]
+    exact hT.continuousAt
+  have h1 : c.symm ⁻¹' c₀.source ∈ 𝓝 (c p) := by
+    apply hcs.preimage_mem_nhds; rw [hcsp]; exact c₀.open_source.mem_nhds hx₀
+  have h2 : (T ∘ c.symm) ⁻¹' d₀.source ∈ 𝓝 (c p) := by
+    apply hTc.preimage_mem_nhds
+    simp only [Function.comp_apply, hcsp]; exact d₀.open_source.mem_nhds hy₀
+  have heq : (d ∘ T ∘ c.symm) =ᶠ[𝓝 (c p)] (d ∘ d₀.symm) ∘ (d₀ ∘ T ∘ c₀.symm) ∘ (c₀ ∘ c.symm) := by
+    filter_upwards [h1, h2] with z hz1 hz2
+    simp only [mem_preimage, Function.comp_apply] at hz1 hz2
+    simp only [Function.comp_apply, c₀.left_inv hz1, d₀.left_inv hz2]
+  have hF3 : DifferentiableAt ℝ (c₀ ∘ c.symm) (c p) := by
+    have h := contDiffOn_chart_trans (𝕜 := ℝ) (E := E) (n := ∞) x x₀
+    have hm : c p ∈ (c.symm ≫ₕ c₀).source := by
+      simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source, mem_inter_iff,
+        mem_preimage]
+      exact ⟨c.map_source hx, by rw [hcsp]; exact hx₀⟩
+    exact ((h.contDiffAt ((c.symm ≫ₕ c₀).open_source.mem_nhds hm)).differentiableAt (by simp))
+  have hF1 : DifferentiableAt ℝ (d ∘ d₀.symm) (d₀ (T p)) := by
+    have h := contDiffOn_chart_trans (𝕜 := ℝ) (E := E) (n := ∞) y₀ y
+    have hm : d₀ (T p) ∈ (d₀.symm ≫ₕ d).source := by
+      simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source, mem_inter_iff,
+        mem_preimage]
+      exact ⟨d₀.map_source hy₀, by rw [d₀.left_inv hy₀]; exact hy⟩
+    exact ((h.contDiffAt ((d₀.symm ≫ₕ d).open_source.mem_nhds hm)).differentiableAt (by simp))
+  have hF2 : DifferentiableAt ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) hT x₀ y₀ hx₀ hy₀).differentiableAt (by simp)
+  have h30 : (c₀ ∘ c.symm) (c p) = c₀ p := by simp only [Function.comp_apply, hcsp]
+  have h20 : (d₀ ∘ T ∘ c₀.symm) (c₀ p) = d₀ (T p) := by
+    simp only [Function.comp_apply, c₀.left_inv hx₀]
+  have hd3 : HasFDerivAt (c₀ ∘ c.symm) (fderiv ℝ (c₀ ∘ c.symm) (c p)) (c p) := hF3.hasFDerivAt
+  have hd2 : HasFDerivAt (d₀ ∘ T ∘ c₀.symm) (fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p))
+      ((c₀ ∘ c.symm) (c p)) := by rw [h30]; exact hF2.hasFDerivAt
+  have hd1 : HasFDerivAt (d ∘ d₀.symm) (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p)))
+      ((d₀ ∘ T ∘ c₀.symm) ((c₀ ∘ c.symm) (c p))) := by rw [h30, h20]; exact hF1.hasFDerivAt
+  have hd := HasFDerivAt.comp (f := (d₀ ∘ T ∘ c₀.symm) ∘ (c₀ ∘ c.symm)) (c p) hd1
+    (HasFDerivAt.comp (f := c₀ ∘ c.symm) (c p) hd2 hd3)
+  have hder : fderiv ℝ (d ∘ T ∘ c.symm) (c p) =
+      (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p))).comp
+        ((fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p)).comp (fderiv ℝ (c₀ ∘ c.symm) (c p))) := by
+    rw [heq.fderiv_eq]; exact hd.fderiv
+  have hY := oY.compatible d₀ (chart_mem_atlas E y₀) d (chart_mem_atlas E y) (T p) ⟨hy₀, hy⟩
+  have hX := oX.compatible c (chart_mem_atlas E x) c₀ (chart_mem_atlas E x₀) p ⟨hx, hx₀⟩
+  have hu1 := oY.unit d₀ (chart_mem_atlas E y₀) (T p) hy₀
+  have hu2 := oX.unit c₀ (chart_mem_atlas E x₀) p hx₀
+  rw [hder, ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.toLinearMap_comp,
+    LinearMap.det_comp, LinearMap.det_comp]
+  set a := LinearMap.det (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p))).toLinearMap
+  set b := LinearMap.det (fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p)).toLinearMap
+  set k := LinearMap.det (fderiv ℝ (c₀ ∘ c.symm) (c p)).toLinearMap
+  refine ⟨oY.sign d (T p) * a * oY.sign d₀ (T p), oX.sign c₀ p * k * oX.sign c p, hY, hX, ?_⟩
+  linear_combination (-(oY.sign d (T p) * a * b * k * oX.sign c p)) * hu1 +
+    (-(oY.sign d (T p) * a * b * k * oX.sign c p * oY.sign d₀ (T p) ^ 2)) * hu2
+
 /-- The sign condition of a smooth map at a point holds in any two charts once it holds in the
 preferred ones. -/
 private theorem pos_of_chartAt [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
@@ -112,74 +191,126 @@ private theorem pos_of_chartAt [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (�
     0 < oY.sign (chartAt E y) (T p) *
       LinearMap.det (fderiv ℝ ((chartAt E y) ∘ T ∘ (chartAt E x).symm)
         (chartAt E x p)).toLinearMap * oX.sign (chartAt E x) p := by
+  obtain ⟨α, β, hα, hβ, h⟩ := signedJacobian_change oX oY hT p x (T p) y (mem_chart_source E p)
+    (mem_chart_source E (T p)) hx hy
+  change 0 < signedJacobian oX oY T p x y
+  rw [h]
+  exact mul_pos (mul_pos hα hpos) hβ
+
+omit [FiniteDimensional ℝ E] in
+/-- The Jacobian determinant of a diffeomorphism in charts does not vanish. -/
+private theorem det_ne_zero_of_diffeomorph [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
+    (f : X ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ Y) {w : X} (x : X) (y : Y) (hx : w ∈ (chartAt E x).source)
+    (hy : f w ∈ (chartAt E y).source) :
+    LinearMap.det (fderiv ℝ ((chartAt E y) ∘ f ∘ (chartAt E x).symm) (chartAt E x w)).toLinearMap
+      ≠ 0 := by
   set c := chartAt E x
-  set c₀ := chartAt E p
   set d := chartAt E y
-  set d₀ := chartAt E (T p)
-  have hp₀ : p ∈ c₀.source := mem_chart_source E p
-  have hTp₀ : T p ∈ d₀.source := mem_chart_source E (T p)
-  have hcs : ContinuousAt c.symm (c p) := c.continuousAt_symm (c.map_source hx)
-  have hcsp : c.symm (c p) = p := c.left_inv hx
-  have hTc : ContinuousAt (T ∘ c.symm) (c p) := by
+  have hF : DifferentiableAt ℝ (d ∘ f ∘ c.symm) (c w) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) (f.contMDiff.contMDiffAt) x y hx hy).differentiableAt
+      (by simp)
+  have hfw : f.symm (f w) = w := f.symm_apply_apply w
+  have hG : DifferentiableAt ℝ (c ∘ f.symm ∘ d.symm) (d (f w)) :=
+    (contDiffAt_chart_of_contMDiffAt (n := ∞) (f.symm.contMDiff.contMDiffAt) y x hy
+      (by rw [hfw]; exact hx)).differentiableAt (by simp)
+  have hpt : (d ∘ f ∘ c.symm) (c w) = d (f w) := by simp only [Function.comp_apply, c.left_inv hx]
+  have hcs : ContinuousAt c.symm (c w) := c.continuousAt_symm (c.map_source hx)
+  have hfc : ContinuousAt (f ∘ c.symm) (c w) := by
     refine ContinuousAt.comp ?_ hcs
-    rw [hcsp]
-    exact hT.continuousAt
-  have h1 : c.symm ⁻¹' c₀.source ∈ 𝓝 (c p) := by
-    apply hcs.preimage_mem_nhds; rw [hcsp]; exact c₀.open_source.mem_nhds hp₀
-  have h2 : (T ∘ c.symm) ⁻¹' d₀.source ∈ 𝓝 (c p) := by
-    apply hTc.preimage_mem_nhds
-    simp only [Function.comp_apply, hcsp]; exact d₀.open_source.mem_nhds hTp₀
-  have heq : (d ∘ T ∘ c.symm) =ᶠ[𝓝 (c p)] (d ∘ d₀.symm) ∘ (d₀ ∘ T ∘ c₀.symm) ∘ (c₀ ∘ c.symm) := by
-    filter_upwards [h1, h2] with z hz1 hz2
-    simp only [mem_preimage, Function.comp_apply] at hz1 hz2
-    simp only [Function.comp_apply, c₀.left_inv hz1, d₀.left_inv hz2]
-  have hF3 : DifferentiableAt ℝ (c₀ ∘ c.symm) (c p) := by
-    have h := contDiffOn_chart_trans (𝕜 := ℝ) (E := E) (n := ∞) x p
-    have hm : c p ∈ (c.symm ≫ₕ c₀).source := by
-      simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source, mem_inter_iff,
-        mem_preimage]
-      exact ⟨c.map_source hx, by rw [hcsp]; exact hp₀⟩
-    exact ((h.contDiffAt ((c.symm ≫ₕ c₀).open_source.mem_nhds hm)).differentiableAt (by simp))
-  have hF1 : DifferentiableAt ℝ (d ∘ d₀.symm) (d₀ (T p)) := by
-    have h := contDiffOn_chart_trans (𝕜 := ℝ) (E := E) (n := ∞) (T p) y
-    have hm : d₀ (T p) ∈ (d₀.symm ≫ₕ d).source := by
-      simp only [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source, mem_inter_iff,
-        mem_preimage]
-      exact ⟨d₀.map_source hTp₀, by rw [d₀.left_inv hTp₀]; exact hy⟩
-    exact ((h.contDiffAt ((d₀.symm ≫ₕ d).open_source.mem_nhds hm)).differentiableAt (by simp))
-  have hF2 : DifferentiableAt ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p) :=
-    (contDiffAt_chart_of_contMDiffAt (n := ∞) hT p (T p) hp₀ hTp₀).differentiableAt (by simp)
-  have h30 : (c₀ ∘ c.symm) (c p) = c₀ p := by simp only [Function.comp_apply, hcsp]
-  have h20 : (d₀ ∘ T ∘ c₀.symm) (c₀ p) = d₀ (T p) := by
-    simp only [Function.comp_apply, c₀.left_inv hp₀]
-  have hd3 : HasFDerivAt (c₀ ∘ c.symm) (fderiv ℝ (c₀ ∘ c.symm) (c p)) (c p) := hF3.hasFDerivAt
-  have hd2 : HasFDerivAt (d₀ ∘ T ∘ c₀.symm) (fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p))
-      ((c₀ ∘ c.symm) (c p)) := by rw [h30]; exact hF2.hasFDerivAt
-  have hd1 : HasFDerivAt (d ∘ d₀.symm) (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p)))
-      ((d₀ ∘ T ∘ c₀.symm) ((c₀ ∘ c.symm) (c p))) := by rw [h30, h20]; exact hF1.hasFDerivAt
-  have hd := HasFDerivAt.comp (f := (d₀ ∘ T ∘ c₀.symm) ∘ (c₀ ∘ c.symm)) (c p) hd1
-    (HasFDerivAt.comp (f := c₀ ∘ c.symm) (c p) hd2 hd3)
-  have hder : fderiv ℝ (d ∘ T ∘ c.symm) (c p) =
-      (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p))).comp
-        ((fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p)).comp (fderiv ℝ (c₀ ∘ c.symm) (c p))) := by
-    rw [heq.fderiv_eq]; exact hd.fderiv
-  have hY := oY.compatible d₀ (chart_mem_atlas E (T p)) d (chart_mem_atlas E y) (T p) ⟨hTp₀, hy⟩
-  have hX := oX.compatible c (chart_mem_atlas E x) c₀ (chart_mem_atlas E p) p ⟨hx, hp₀⟩
-  have hu1 := oY.unit d₀ (chart_mem_atlas E (T p)) (T p) hTp₀
-  have hu2 := oX.unit c₀ (chart_mem_atlas E p) p hp₀
-  rw [hder, ContinuousLinearMap.toLinearMap_comp, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp,
-    LinearMap.det_comp]
-  set a := LinearMap.det (fderiv ℝ (d ∘ d₀.symm) (d₀ (T p))).toLinearMap
-  set b := LinearMap.det (fderiv ℝ (d₀ ∘ T ∘ c₀.symm) (c₀ p)).toLinearMap
-  set k := LinearMap.det (fderiv ℝ (c₀ ∘ c.symm) (c p)).toLinearMap
-  have hprod := mul_pos (mul_pos hY hpos) hX
-  have key : oY.sign d (T p) * (a * (b * k)) * oX.sign c p =
-      (oY.sign d (T p) * a * oY.sign d₀ (T p)) * (oY.sign d₀ (T p) * b * oX.sign c₀ p) *
-        (oX.sign c₀ p * k * oX.sign c p) := by
-    linear_combination (-(oY.sign d (T p) * a * b * k * oX.sign c p * oX.sign c₀ p ^ 2)) * hu1 +
-      (-(oY.sign d (T p) * a * b * k * oX.sign c p)) * hu2
-  rw [key]
-  exact hprod
+    rw [c.left_inv hx]
+    exact f.continuous.continuousAt
+  have hid : ((c ∘ f.symm ∘ d.symm) ∘ (d ∘ f ∘ c.symm)) =ᶠ[𝓝 (c w)] id := by
+    have h2 : (f ∘ c.symm) ⁻¹' d.source ∈ 𝓝 (c w) := by
+      apply hfc.preimage_mem_nhds
+      simp only [Function.comp_apply, c.left_inv hx]
+      exact d.open_source.mem_nhds hy
+    filter_upwards [c.open_target.mem_nhds (c.map_source hx), h2] with z hz hz2
+    simp only [mem_preimage, Function.comp_apply] at hz2
+    simp only [Function.comp_apply, id_eq, d.left_inv hz2, f.symm_apply_apply, c.right_inv hz]
+  have hG' : DifferentiableAt ℝ (c ∘ f.symm ∘ d.symm) ((d ∘ f ∘ c.symm) (c w)) := by
+    rw [hpt]; exact hG
+  have hcomp := fderiv_comp (c w) hG' hF
+  rw [hid.fderiv_eq, fderiv_id] at hcomp
+  intro h0
+  have := congrArg (fun L : E →L[ℝ] E => LinearMap.det L.toLinearMap) hcomp
+  simp only [ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp, h0, mul_zero,
+    ContinuousLinearMap.coe_id, LinearMap.det_id] at this
+  exact one_ne_zero this
+
+/-- The points at which a diffeomorphism between oriented manifolds preserves orientation form a
+clopen set. -/
+theorem isClopen_preserving_points [IsManifold (𝓘(ℝ,E)) ∞ X] [IsManifold (𝓘(ℝ,E)) ∞ Y]
+    (oX : Data E X) (oY : Data E Y) (f : X ≃ₘ^∞⟮𝓘(ℝ,E),𝓘(ℝ,E)⟯ Y) :
+    IsClopen {x | 0 < oY.sign (chartAt E (f x)) (f x) *
+      LinearMap.det (fderiv ℝ ((chartAt E (f x)) ∘ f ∘ (chartAt E x).symm)
+        (chartAt E x x)).toLinearMap * oX.sign (chartAt E x) x} := by
+  -- near `x₀`, the signed Jacobian in the charts at `x₀` and `f x₀` is continuous and nonzero
+  have key : ∀ x₀ : X, ∀ᶠ w in 𝓝 x₀,
+      (0 < signedJacobian oX oY f w w (f w) ↔ 0 < signedJacobian oX oY f x₀ x₀ (f x₀)) := by
+    intro x₀
+    set c := chartAt E x₀
+    set d := chartAt E (f x₀)
+    let R : X → ℝ := fun w => signedJacobian oX oY f w x₀ (f x₀)
+    have hsrc : c.source ∩ f ⁻¹' d.source ∈ 𝓝 x₀ :=
+      Filter.inter_mem (c.open_source.mem_nhds (mem_chart_source E x₀))
+        (f.continuous.continuousAt.preimage_mem_nhds (d.open_source.mem_nhds
+          (mem_chart_source E (f x₀))))
+    set O := c.target ∩ c.symm ⁻¹' (f ⁻¹' d.source)
+    have hO : IsOpen O := c.isOpen_inter_preimage_symm (d.open_source.preimage f.continuous)
+    have hFO : ContDiffOn ℝ ∞ (d ∘ f ∘ c.symm) O := by
+      intro z hz
+      have hw : c.symm z ∈ c.source := c.map_target hz.1
+      have h := contDiffAt_chart_of_contMDiffAt (n := ∞) (f.contMDiff.contMDiffAt) x₀ (f x₀) hw hz.2
+      rw [c.right_inv hz.1] at h
+      exact h.contDiffWithinAt
+    have hcont : ContinuousAt R x₀ := by
+      have hs1 : ContinuousAt (fun w => oY.sign d (f w)) x₀ :=
+        ((oY.continuous d (chart_mem_atlas E _)).continuousAt (d.open_source.mem_nhds
+          (mem_chart_source E (f x₀)))).comp f.continuous.continuousAt
+      have hs2 : ContinuousAt (oX.sign c) x₀ :=
+        (oX.continuous c (chart_mem_atlas E _)).continuousAt (c.open_source.mem_nhds
+          (mem_chart_source E x₀))
+      have hmem : c x₀ ∈ O := ⟨c.map_source (mem_chart_source E x₀), by
+        simp only [mem_preimage, c.left_inv (mem_chart_source E x₀)]; exact mem_chart_source E _⟩
+      have hd : ContinuousAt (fun w => fderiv ℝ (d ∘ f ∘ c.symm) (c w)) x₀ :=
+        ((hFO.continuousOn_fderiv_of_isOpen hO (by simp)).continuousAt (hO.mem_nhds hmem)).comp
+          (c.continuousAt (mem_chart_source E x₀))
+      exact (hs1.mul (ContinuousLinearMap.continuous_det.continuousAt.comp hd)).mul hs2
+    have hR0 : R x₀ ≠ 0 := by
+      have hu1 := oY.unit d (chart_mem_atlas E _) (f x₀) (mem_chart_source E _)
+      have hu2 := oX.unit c (chart_mem_atlas E _) x₀ (mem_chart_source E _)
+      have hdet := det_ne_zero_of_diffeomorph f x₀ (f x₀) (mem_chart_source E x₀)
+        (mem_chart_source E (f x₀))
+      refine mul_ne_zero (mul_ne_zero ?_ hdet) ?_
+      · intro h; rw [h] at hu1; norm_num at hu1
+      · intro h; rw [h] at hu2; norm_num at hu2
+    have hsign : ∀ᶠ w in 𝓝 x₀, (0 < R w ↔ 0 < R x₀) := by
+      rcases hR0.lt_or_gt with hneg | hpos
+      · filter_upwards [hcont.eventually (gt_mem_nhds hneg)] with w hw
+        exact ⟨fun h => absurd h (not_lt.mpr hw.le), fun h => absurd h (not_lt.mpr hneg.le)⟩
+      · filter_upwards [hcont.eventually (lt_mem_nhds hpos)] with w hw
+        exact ⟨fun _ => hpos, fun _ => hw⟩
+    filter_upwards [hsrc, hsign] with w hw hws
+    obtain ⟨α, β, hα, hβ, h⟩ := signedJacobian_change oX oY (f.contMDiff.contMDiffAt) x₀ w
+      (f x₀) (f w) hw.1 hw.2 (mem_chart_source E w) (mem_chart_source E (f w))
+    rw [h, ← hws]
+    constructor
+    · intro hpos
+      by_contra hn
+      have : α * R w * β ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hα.le (not_lt.mp hn)) hβ.le
+      exact absurd hpos (not_lt.mpr this)
+    · intro hpos
+      exact mul_pos (mul_pos hα hpos) hβ
+  constructor
+  · rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
+    intro x₀ hx₀
+    filter_upwards [key x₀] with w hw
+    exact fun h => hx₀ (hw.mp h)
+  · rw [isOpen_iff_mem_nhds]
+    intro x₀ hx₀
+    filter_upwards [key x₀] with w hw
+    exact hw.mpr hx₀
 
 /-! ### Restriction to open subsets -/
 
