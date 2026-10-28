@@ -2707,4 +2707,42 @@ theorem intrinsic_hermitian_radical [FiniteDimensional ℝ V] (R : ComplexGeomet
 end IntrinsicHermitian
 
 
+section N22
+variable {n : ℕ}
+
+/-- The Hermitian matrix `H_L = i Π_Z B Π̄_Zᵀ` of the row plane for a form `B` on the dual. -/
+def rowHermitian (B : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (Z : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
+  Complex.I • (quotientMatrix Z * B.map Complex.ofReal * ((quotientMatrix Z).map star).transpose)
+
+/-- The scaled musical identity `h_L(b_K v, b_K w) = k h_P(v, w)` for the dual form `-k K⁻¹`. -/
+theorem musical_hermitian_scale (K : Matrix (Fin n) (Fin n) ℝ)
+    (hK : K.transpose = -K) (hi : K.det ≠ 0) (k : ℝ) (x y : CVector n) :
+    Complex.I * dotProduct ((-K.map Complex.ofReal).mulVec x)
+      (((-k • K⁻¹).map Complex.ofReal).mulVec (star ((-K.map Complex.ofReal).mulVec y))) =
+      (k : ℂ) * (Complex.I * dotProduct x ((K.map Complex.ofReal).mulVec (star y))) := by
+  set Kc := K.map Complex.ofReal
+  have hKc : Kc.det ≠ 0 := ofReal_det_ne_zero hi
+  have hinv : (K⁻¹).map Complex.ofReal = Kc⁻¹ := map_ofReal_inv hi
+  have hm : (-k • K⁻¹).map Complex.ofReal = -(k : ℂ) • Kc⁻¹ := by
+    rw [← hinv]
+    ext i j
+    simp
+  have hT : Kc.transpose = -Kc := by
+    rw [← Matrix.transpose_map, hK, map_ofReal_neg]
+  have hs : star ((-Kc).mulVec y) = (-Kc).mulVec (star y) := by
+    rw [Matrix.neg_mulVec, Matrix.neg_mulVec, star_neg, real_change_conjugation]
+  have hin : ((-k • K⁻¹).map Complex.ofReal).mulVec (star ((-Kc).mulVec y)) =
+      (k : ℂ) • star y := by
+    rw [hs, hm, Matrix.smul_mulVec, Matrix.mulVec_mulVec, Matrix.mul_neg,
+      Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hKc), Matrix.neg_mulVec, Matrix.one_mulVec,
+      smul_neg, neg_smul, neg_neg]
+  have hout : dotProduct ((-Kc).mulVec x) (star y) = dotProduct x (Kc.mulVec (star y)) := by
+    rw [dotProduct_comm, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.transpose_neg,
+      hT, neg_neg, dotProduct_comm]
+  rw [hin, dotProduct_smul, smul_eq_mul, hout]
+  ring
+
+end N22
+
 end HolomorphicGraph

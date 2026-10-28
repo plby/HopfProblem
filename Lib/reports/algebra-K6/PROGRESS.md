@@ -28,7 +28,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B18 | b72f230f | Lib.Geometry.Complex.GraphNormalization |
 | B19 | 2e3ec4e1 | Lib.Geometry.Complex.GraphNormalization |
 | B20 | 038edf36 | Lib.Geometry.Complex.GraphNormalization |
-| B21 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B21 | f6dd0130 | Lib.Geometry.Complex.GraphNormalization |
+| B22 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -36,7 +37,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B22 (N22: Hermitian dual scale).
+- B23 (N23: inertia, congruence and local constancy).
 
 ## Blocked / returns
 

@@ -15551,3 +15551,10 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.intrinsicHermitian
 #check @HolomorphicGraph.intrinsic_hermitian_radical
 #print axioms HolomorphicGraph.intrinsic_hermitian_radical
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N22) -/
+
+#check @HolomorphicGraph.rowHermitian
+#print axioms HolomorphicGraph.rowHermitian
+#check @HolomorphicGraph.musical_hermitian_scale
+#print axioms HolomorphicGraph.musical_hermitian_scale
