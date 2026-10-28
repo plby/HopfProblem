@@ -63,3 +63,4 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
   the two chart families give the same structure; the review's alternative (hoist the private lemma
   and re-prove C1's theorem from it) changes a landed proof and adds a public name — ledger item.
 - F5 and §6 done: recorded under "For the ledger" (no Lean change).
+- Item 6 done: receipt section "Review fixes 2026-10-29 (partial packet)"; final gate green, closure 103200/0/0. The hand-off for the resumption seat (Next, Blocked) is unchanged.

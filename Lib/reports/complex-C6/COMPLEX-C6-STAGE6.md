@@ -32,7 +32,7 @@ Finding at the head (not a C6 return): in `Center.lean` the six imports
 `Center.Native.Complex.{CuspTopology,NaturalCusp,CuspIntegralPlane,CuspBase,ClosedCuspEnd,CuspObstruction}`
 stand inside the module docstring (lines 214–219 at 75971594), so `import Center` does not contain
 `compactBaseAtlas`, `naturalCapAtlas`, …; the modules themselves build. C6 modules import them
-directly; this seat does not edit those lines.
+directly; this seat does not edit those lines. (Fixed by the review fixes, commit 21380c8c.)
 
 ## Boundaries
 
@@ -252,7 +252,8 @@ these names), names in `Center.Native.Complex.CuspFilling`:
   boundary above. N14/N20 import `Mathlib` (record field empty).
 - Dependencies named but not needed: N09 C4 finite-point suppliers; N10 `coverAtlas_unique`
   (`transport_unique` used); N13 N12 outputs.
-- Head defect outside C6: `Center.lean` has six C5 imports inside its module docstring (see top).
+- Head defect outside C6: `Center.lean` had six C5 imports inside its module docstring (see top);
+  fixed in 21380c8c.
 - Lib candidate (FREE-first): N08's private `dimension_eq_three` (a smooth cone of ℝ³ containing three
   linearly independent vectors has dimension three) is generic `SmoothCone` mathematics; it could move to
   `Lib/Geometry/Complex/Toric/CountableFan.lean` as `SmoothCone.dimension_eq_of_linearIndependent` (for
@@ -277,5 +278,31 @@ common radius, the native periodic fan, the constructed open center and the uniq
 base are proved, all without the old analytic construction. The remaining eight boundaries (attachment,
 signed annulus, restricted comparison, analytic-center data, atlas, the native `AnalyticRealization`,
 obstructions, sphere application) wait only for the C5 filled-comparison package.
+
+## Review fixes 2026-10-29 (partial packet)
+
+Review `/home/goblin/s6-notes/review/stage6-complex-C6-FABLE-REVIEW.md` (MERGEABLE WITH FIXES). Fix seat:
+Claude Opus 5.5, effort high (low reasoning budget per call). No public statement of a recorded output
+changed.
+
+- F1 done (21380c8c): the six C5 imports moved from the `Center.lean` docstring into the import block.
+  `lake.sh build Center` exit 0 (9759 jobs); scratch `import Center` resolves
+  `CuspFilling.naturalCapAtlas`, `native_topological_inputs`, `nativeConeIndex`,
+  `nilpotent_integral_and_scalar_kernels`, `compactBaseAtlas`, `compact_closed_native_end`,
+  `naturalPuncturedCap`; no cycle.
+- F2 done (1cf5fb43): `ComplexManifold.norm_flatRadial` private; N13/N20/"For the ledger" corrected.
+- F3 done (a845214b): census 587 = 568 + 17 + 2 (also in `SUPPLIER-SIGNATURES.md`); "(and the helper)"
+  removed; the +232-line "Maps between gluings" section of the N03 file disclosed.
+- F4 skipped (52b550db, reason in `PROGRESS.md`): C1's `openEmbeddingCover_isManifold` is stated for the
+  `Sigma`-indexed `openEmbeddingCoverAtlas` of one universe-homogeneous family, N06 for the `P ⊕ Q`-indexed
+  `coverAtlas (twoCoverCharts …)`; not a pure reuse. Ledger item.
+- F5 and §6 recorded under "For the ledger" (22047514); nothing applied.
+
+Final checks after the fixes: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit
+Center.Proof.AxiomAudit W4W1` exit 0 (10186 jobs); chain `Solution S6Shortcuts S6 Challenge` exit 0
+(9761 jobs); 9865 `depends on axioms` lines, every one within `[propext, Classical.choice, Quot.sound]`;
+census `ratchet PASS: 38 <= baseline 1648`; isolation 0/0/0; `git diff --check 75971594 HEAD` clean;
+closure of `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 `Hopf`, 0 `Shared.Proof.LCP`
+(unchanged).
 
 Model: Claude Opus 5.5; effort high.
