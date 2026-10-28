@@ -225,6 +225,7 @@ import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
+import Center.Native.Complex.AnalyticCenterData
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5612,3 +5613,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.RestrictedComparisonSpec
 #check @Center.Native.Complex.FixedCarrier.restrictedComparison_exists
 #print axioms Center.Native.Complex.FixedCarrier.restrictedComparison_exists
+/-! ## `Center.Native.Complex.AnalyticCenterData` (C6-N17) -/
+#check @Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData_spec
+#print axioms Center.Native.Complex.FixedCarrier.comparisonAnalyticCenterData_spec
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData_atlases
+#print axioms Center.Native.Complex.FixedCarrier.constructedAnalyticCenterData_atlases
+#check @Center.Native.Complex.FixedCarrier.selectedAnalyticCenterData
+#print axioms Center.Native.Complex.FixedCarrier.selectedAnalyticCenterData
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.alpha
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.alpha
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.beta
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.beta
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations

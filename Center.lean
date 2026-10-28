@@ -227,6 +227,7 @@ import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
+import Center.Native.Complex.AnalyticCenterData
 
 /-!
 # `Center`: material specific to the center construction
