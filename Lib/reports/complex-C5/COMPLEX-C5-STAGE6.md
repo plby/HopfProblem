@@ -2910,3 +2910,40 @@ The native closure is unchanged (N20 has no consumer at this head: N22 waits on 
 ### For the owner (fourth seat)
 N20 is proved as recorded. Nothing to decide.
 Emotional state: +85 — the descent went through cleanly once the field lived on a vector space.
+
+## Resumed 2026-10-29 (fifth seat: the common-height tail)
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-5` from `75971594`
+(`git rev-parse HEAD` at start: `75971594d0c71d9e7ab147e9003997bebbdb5311`).
+Contract: the amended frozen ledger, SHA-256
+`ff88318c0bac4f27bab41acfcceed66787c8d26ef539419e9d45af4ddb1db0ca` (verified by `sha256sum`
+before editing); textbook `06eff901a09acee9cb9380d87cc6efef4842d6cb32d16392e9431150f51302e1`,
+decomposition `b0740c7fe8e6847454310ccadd5852556a597f51c811bf04b60b8d4196e89978` (both verified).
+Scope: N16a → N16 → N21a → N21b → N21c → N21d → N22 → N24 → N28 → N31 → N32 → N33-application →
+N38 → N39.
+
+### Retired old N21 moved to `Unused/`
+
+The branch `seat/stage6-complex-C5-2` (head `08ebbd57`) carries no Lean source: its two commits
+over `47912cd6` change only `COMPLEX-C5-STAGE6.md` and `PROGRESS.md`. Its proved material lives in
+the second seat's checked scratch `/home/goblin/seats/stage6-complex-C5-2/scratch/` (hashes in its
+`SHA256SUMS`, axiom outputs in the `.out` files). Moved verbatim (declarations, proofs, docstrings,
+options unchanged; a license header, a module docstring and, where the scratch file had none,
+in-file `#print axioms` probes added):
+
+| scratch file (SHA-256) | module |
+|---|---|
+| `GlobalRadial.lean` (`a0eec91a…`) | `Unused.Geometry.Complex.Cusp.RadialField` |
+| `MetricPrefix.lean` (`9a99da49…`) | `Unused.Geometry.Manifold.VectorBundle.PositiveMetric` |
+| `TruncatedMetric.lean` (`033e4d3e…`) | `Unused.Topology.MetricSpace.TruncatedMetric` |
+| `TransportCore.lean` (`5e487d9c…`) | `Unused.Geometry.Manifold.Flow.RadialTransport` |
+
+(`RadialPrefix.lean`, `OpenGluing.lean` and `GlobalRadialSuffix.txt` are the inputs `compose.py`
+concatenates into `GlobalRadial.lean`, so they are contained in the first module;
+`SupplierCheck.lean` is a `#check` list, not a proof.) Of the three retired names:
+`radialChange` existed (public, in `GlobalRadial.lean`) and moved; `normal_crossing_radial_lift`
+and `normal_crossing_radial_lift_prescribed` did not exist anywhere (never stated in Lean). Nothing
+of old N21 had landed. All four modules are registered in `Unused.lean` (probe
+`#print axioms ComplexGeometry.CuspFilling.radialChange`); every in-file probe is within
+`[propext, Classical.choice, Quot.sound]`. `lake build Unused`: 9443 jobs, success, no warning in
+the four modules.

@@ -198,3 +198,27 @@ This section supersedes the third seat's "Next" list.
 ### Blocked
 
 - Unchanged: the N16 return and its dependents.
+
+## Resumed 2026-10-29 (fifth seat: the common-height tail)
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-5` from `75971594`.
+Ledger SHA-256 `ff88318c0bac4f27bab41acfcceed66787c8d26ef539419e9d45af4ddb1db0ca`.
+This section supersedes all earlier "Next" lists. Scope order: N16a → N16 → N21a → N21b → N21c →
+N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39.
+
+### Done
+
+- Retired old N21 scratch moved verbatim to `Unused/` (four modules; receipt section "Resumed
+  2026-10-29 (fifth seat: the common-height tail)").
+
+### In progress
+
+- Supplier `#check` certification, then C5-N16 (N16a + N16).
+
+### Next
+
+- N16a/N16 → N21a → N21b → N21c → N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39.
+
+### Blocked
+
+- Nothing yet.

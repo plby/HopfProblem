@@ -49,6 +49,10 @@ import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Unused.Topology.MappingTorus.Compact
 import Unused.Topology.MappingTorus.RadialTranslation
 import Unused.Topology.MappingTorus.RadialCap
+import Unused.Geometry.Complex.Cusp.RadialField
+import Unused.Geometry.Manifold.VectorBundle.PositiveMetric
+import Unused.Topology.MetricSpace.TruncatedMetric
+import Unused.Geometry.Manifold.Flow.RadialTransport
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -143,7 +147,17 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
 * `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
   radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
+* `Unused.Geometry.Complex.Cusp.RadialField`, `Unused.Geometry.Manifold.VectorBundle.PositiveMetric`,
+  `Unused.Topology.MetricSpace.TruncatedMetric`, `Unused.Geometry.Manifold.Flow.RadialTransport`:
+  the checked radial fields near a reduced normal-crossing fibre, a smooth positive tangent
+  metric, a bounded metric dominated by an extended metric and the uniform-step transport along
+  integral curves, proved towards the retired radial lift `normal_crossing_radial_lift` (receipt
+  `Lib/reports/complex-C5/COMPLEX-C5-STAGE6.md`, "Resumed 2026-10-29 (fifth seat: the
+  common-height tail)").
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
 #print axioms ComplexGeometry.real_valued_holomorphic_constant
+
+#check @ComplexGeometry.CuspFilling.radialChange
+#print axioms ComplexGeometry.CuspFilling.radialChange
