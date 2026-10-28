@@ -11,22 +11,38 @@ import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
-import Lib.Analysis.Complex.Mobius
-import Lib.Geometry.Complex.Cusp.Minimum
-import Lib.LinearAlgebra.ColumnKernel
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 import Lib.Geometry.Complex.Surface.Compact
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
+import Lib.Analysis.Complex.Mobius
+import Lib.Geometry.Complex.Cusp.Minimum
 import Lib.Analysis.Complex.ExponentialCover
+import Lib.LinearAlgebra.ColumnKernel
 import Center.Native.Algebra.PeriodConvention
 
 /-!
 # Theta recognition of the native period functions
 
-The native base `ℍ` with the selected scalar period `t` (the lower-half-plane lift of the native
-coarse coordinate `H`) as an analytic sphere quotient of the native triangle group, with its
-finite-point marking and its cusp expansions.
+The native base `ℍ` modulo the native triangle group is an analytic sphere quotient with coarse
+coordinate `H`, and the selected period functions are the scalar lift `t` (in the lower
+half-plane), the first affine function `u` and the shifted second affine functions
+`v_c = v₀ + c`. This file identifies them with theta and Weierstrass functions.
+
+* The derivative ratio `G = H²(H-1) dt/dH` has weight `-2`, divisor `4, 2` at the elliptic points
+  and a double pole at the cusp; weight-two functions have orders `≡ 2` modulo `3` and `4`.
+* The theta expression `Φ_c = e^{-2πiv_c} ϑ(u; -t)^{12} / ϑ'(0; -t)^4` is invariant, descends to
+  the coarse sphere and is therefore constant; its value at the cusp is
+  `Ψ(c) = 186624 π⁻⁴ e^{-2πic}`, and `u` avoids the lattice `ℤ + tℤ`.
+* The Weierstrass function `W = ℘(u; t)` has weight two, and automorphic vanishing of `G W`
+  gives `℘(u; t) = 0`.
+* The real discriminant `d_c` is invariant, attains its minimum `d_min`, and `d_c > 0` exactly
+  for `Im c > -d_min`; on this half-plane `Ψ` is a universal covering of
+  `{|Ψ| > C_* e^{-2πd_min}}` with fibres `c + ℤ` and logarithmic parameter `ℓ = -2πic`, and the
+  fixed normalized period plane recovers `c`.
+* In the converted coordinates `(T, U, B)` of the period convention dictionary,
+  `℘(U; T) = 0`, `e^{2πiB} = Ψ(c) ϑ'(0; T)^4 / ϑ(U; T)^{12}` and the converted discriminant is
+  negative.
 -/
 
 noncomputable section
@@ -2305,7 +2321,7 @@ def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
 
 /-- Shifting the constant adds its imaginary part to the discriminant. -/
 theorem discriminant_shift (c : ℂ) (z : UpperHalfPlane) : discriminant c z = discriminant 0 z+c.im := by
-  simp only [discriminant, shifted, Complex.add_im, Complex.zero_im, add_zero]
+  rw [discriminant, discriminant, shifted, shifted, Complex.add_im, Complex.add_im, Complex.zero_im]
   ring
 
 private theorem discriminant_zero_eq (z : UpperHalfPlane) :
@@ -2503,7 +2519,7 @@ private theorem periodMatrix_splitting (c : ℂ) (z : UpperHalfPlane) :
   refine LinearMap.ext fun p => funext fun i => ?_
   fin_cases i <;>
     simp [splitting, periodMatrix, graphBlock, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
-      Fin.sum_univ_two] <;> ring
+      Fin.sum_univ_two]
 
 private theorem graphBlock_kernel (c : ℂ) (z : UpperHalfPlane) :
     ((graphBlock c z).toLin'.coprod LinearMap.id).ker = (periodPlane c z).comap splitting := by
