@@ -2948,6 +2948,11 @@ of old N21 had landed. All four modules are registered in `Unused.lean` (probe
 `[propext, Classical.choice, Quot.sound]`. `lake build Unused`: 9443 jobs, success, no warning in
 the four modules.
 
+(Added 2026-10-30.) `Unused/Geometry/Manifold/VectorBundle/PositiveMetric.lean:23–24` carries
+`set_option synthInstance.maxHeartbeats 100000 in` / `set_option maxHeartbeats 600000 in`, verbatim
+from `MetricPrefix.lean` (options are part of the verbatim move under the Unused rule); the final
+check's "no `maxHeartbeats`" reading refers to the production files only.
+
 ### Actual supplier signatures (fifth seat)
 
 318 declaration names (all `dependencies` fields of the fourteen nodes in scope, minus their own

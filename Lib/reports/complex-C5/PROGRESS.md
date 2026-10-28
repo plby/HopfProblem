@@ -242,15 +242,17 @@ all earlier "Next" lists.
   deleted): `9e3775f4`.
 - Item 3 (F3, generic `hol_comp`, `Bihol.symm`, `Bihol.trans` in `PeriodBasics.lean`, four
   private copies deleted; the composition lemma is `hol_comp`, not `Hol.comp`, because a
-  `Hol.comp` would capture the dot notation `h.comp` used on `Hol` terms at 28 sites): this commit.
+  `Hol.comp` would capture the dot notation `h.comp` used on `Hol` terms at 28 sites): `a36d8ec8`.
+- Item 4 (F4 blank-line runs in `CuspAttachment.lean` and `FilledCuspComparison.lean`; F5 receipt
+  note on the Unused `maxHeartbeats` options): this commit.
 
 ### In progress
 
-- Item 4 (F4, F5).
+- Item 5 (ledger notes).
 
 ### Next
 
-- Items 5, 6, 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
+- Items 6, 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
 
 ### Blocked
 

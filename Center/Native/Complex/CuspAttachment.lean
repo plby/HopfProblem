@@ -1082,9 +1082,6 @@ private theorem action_eq (c : ℂ) (hc : AdmissibleConstant c) (r : ℝ) (hr : 
     ρ (correctionUnits (scaledCorrection (nativeCorrection c hc r hr hrD) 1) ρ hρ) g.toAdd p
   rw [units_eq]
 
-
-
-
 /-- Every point of a filled quotient has a holomorphic chart in which the height is the product
 of all coordinates. -/
 private theorem filled_height_charts {g : ℕ} {ι : Type*} (P : PeriodicFan g ι) (C : Correction g)
@@ -1452,7 +1449,6 @@ private theorem cuspExponential_surjective (T : ℝ) (hT0 : 0 ≤ T) (w : ℂ) (
       ring
   rw [hs, Complex.exp_log hw]
 
-
 section Construction
 variable (c : ℂ) (hc : AdmissibleConstant c)
 
@@ -1535,7 +1531,6 @@ private theorem attachmentRadius_height {ρ : ℝ} (hρ0 : 0 < ρ)
   nlinarith [Real.pi_pos]
 
 end Construction
-
 
 /-- A filled quotient has points of height zero. -/
 private theorem filled_divisor_nonempty {g : ℕ} {ι : Type*} (P : PeriodicFan g ι) (C : Correction g)
@@ -1656,7 +1651,6 @@ def nativeAttachmentOf : NativeAttachment c hc where
 
 end Attach
 
-
 /-- A native attachment exists. -/
 theorem native_attachment_exists (c : ℂ) (hc : AdmissibleConstant c) :
     Nonempty (NativeAttachment c hc) := by
@@ -1769,7 +1763,6 @@ private theorem attachment_overlap :
     refine ⟨fun x => ?_, fun y => ?_⟩
     · exact absurd x.2 (by rintro ⟨a, -⟩; exact isEmptyElim a)
     · exact absurd y.2 (by rintro ⟨a, -⟩; exact isEmptyElim a)
-
 
 /-- The complex structure of the completion, glued from the open center and the filling. -/
 def completionAtlas {c : ℂ} {hc : AdmissibleConstant c} (A : NativeAttachment c hc) :

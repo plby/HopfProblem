@@ -397,7 +397,6 @@ private theorem crossingAt_bihol_iff {d : ℕ} {X Y : Type*} [TopologicalSpace X
   have hh' : ∀ y, h (f.symm y) = h' y := fun y => by rw [← hh (f.symm y), f.apply_symm_apply]
   exact crossingAt_of_bihol B A h' h f.symm hf' hh' (f x) k (by simpa only [f.symm_apply_apply] using hx)
 
-
 /-- Crossings are local: they agree for a function and its restriction to an open subset. -/
 private theorem crossingAt_restricted_iff {d : ℕ} {X : Type*} [TopologicalSpace X]
     (A : Atlas (Fin d → ℂ) X) (U : TopologicalSpace.Opens X) (h : X → ℂ) (x : U) (k : ℕ) :
@@ -451,7 +450,6 @@ private theorem crossingAt_restricted_iff {d : ℕ} {X : Type*} [TopologicalSpac
     · intro y hy
       rw [hψs] at hy
       exact hp y.val hy
-
 
 /-- The collar point of the natural cap at any radius, in the coordinates `param`. -/
 private theorem collar_period_formula (θ : ℝ) (r : Center.Native.Collar) (x : Center.Native.E 4) :
