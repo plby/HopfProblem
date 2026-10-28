@@ -192,6 +192,7 @@ import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
 import Center.Native.Complex.FinitePeriods
 import Center.Native.Complex.FiniteNeighborhoods
+import Center.Native.Complex.FiniteOpenQuotient
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4407,3 +4408,15 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.cayleyRadius_lt_one
 #check @Center.Native.Complex.Finite.mem_discOpen_iff
 #print axioms Center.Native.Complex.Finite.mem_discOpen_iff
+#check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas
+#print axioms Center.Native.Complex.Finite.nativeTorusFamilyAtlas
+#check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas_marking
+#print axioms Center.Native.Complex.Finite.nativeTorusFamilyAtlas_marking
+#check @Center.Native.Complex.Finite.native_diagonal_holomorphic
+#print axioms Center.Native.Complex.Finite.native_diagonal_holomorphic
+#check @Center.Native.Complex.Finite.native_diagonal_free_proper
+#print axioms Center.Native.Complex.Finite.native_diagonal_free_proper
+#check @Center.Native.Complex.Finite.nativeDiagonalAtlas
+#print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas
+#check @Center.Native.Complex.Finite.nativeDiagonalAtlas_cover
+#print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas_cover

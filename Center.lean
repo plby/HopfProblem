@@ -194,6 +194,7 @@ import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
 import Center.Native.Complex.FinitePeriods
 import Center.Native.Complex.FiniteNeighborhoods
+import Center.Native.Complex.FiniteOpenQuotient
 
 /-!
 # `Center`: material specific to the center construction
