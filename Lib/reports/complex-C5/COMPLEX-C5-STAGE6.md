@@ -167,3 +167,14 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   (all in `ComplexGeometry.CuspFilling`; probed in `Lib/AxiomAudit.lean`).
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Uniformization` — `Build completed successfully (8769 jobs).`
 - Axioms: all 3 outputs and 12 helpers within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `4fdd7f41`.
+
+### Adoption boundaries C5-N09, C5-N12, C5-N14, C5-N34, C5-N35, C5-N36, C5-N37
+
+All public outputs of these records are declarations landed at `729e943e` by C3 (as its nodes
+N32/N42–N47 and their predecessors) in the recorded destination files and namespaces. Per the
+records ("Use the frozen supplier home unchanged" / "consumed verbatim") they are adopted, not
+re-proved: every output name resolves (`#check`), and every declaration quoted in the records'
+signature blocks occurs verbatim (modulo whitespace) in the destination files — scratch
+`sigcheck.py`: N09 21/21, N12 15/15, N14 12/12, N34 28/28, N35 25/25, N36 7/7, N37 15/15 quoted
+declarations matched. No source change; no commit of their own (recorded here and in PROGRESS).
