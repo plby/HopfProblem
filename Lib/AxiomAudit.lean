@@ -15667,3 +15667,9 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.finiteAtlas_cover
 #check @ComplexGeometry.Finite.finiteAtlas_unique
 #print axioms ComplexGeometry.Finite.finiteAtlas_unique
+#check @ComplexGeometry.Finite.properAtlas
+#print axioms ComplexGeometry.Finite.properAtlas
+#check @ComplexGeometry.Finite.properAtlas_cover
+#print axioms ComplexGeometry.Finite.properAtlas_cover
+#check @ComplexGeometry.Finite.properAtlas_descent
+#print axioms ComplexGeometry.Finite.properAtlas_descent
