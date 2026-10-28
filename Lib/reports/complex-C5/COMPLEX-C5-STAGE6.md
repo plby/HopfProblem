@@ -3227,3 +3227,79 @@ the six lines moved into the import block, unchanged.
   successfully (9153 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9778 jobs. Axioms:
   `[propext, Classical.choice, Quot.sound]`.
 - **Closure: `native_marked_cusp_receipt` — 85282 constants, 0 `Hopf`, 0 `Shared.Proof.LCP`.**
+
+### Hygiene before the gate
+
+- `f829fa6d`: deleted the unused rfl lemmas `nativePeriodicFan_{fan,heightOne,block,shears}` and the
+  unused private `annulusEmbedding_eq` (all new in this seat, never landed); `cuspChart`,
+  `cuspChart_spec`, `cuspChartHeight_spec`, `one_le_cuspChartHeight`, `attachmentFilling` private (no
+  consumer outside `CuspAttachment.lean`); their audit probes removed; trailing blank lines removed.
+
+### Final check (fifth seat; head `f829fa6d`, receipt-only commit follows)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10192 jobs).` All 9904 `#print axioms` lines within
+  `[propext, Classical.choice, Quot.sound]` (0 `sorryAx`). After the trailing-blank-line fix,
+  `lake.sh build Center Center.Proof.AxiomAudit W4W1` — 10053 jobs.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9758 jobs).`
+  (only the sanctioned `Challenge.lean:42` `sorry` warning).
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: `Lib` importing `Shared`/`Hopf`/`Center`/`W4W1`: 0 files; `Shared` importing
+  `Hopf`/`Center`: 0; `Center` importing `Hopf`: 0; `git diff --stat 75971594 HEAD -- Hopf`: empty.
+- `git diff --check 75971594 HEAD` — clean. No `sorry`, `axiom`, `opaque`, `native_decide` added.
+- Warnings in the new modules: one, the unused binder `H` of the recorded N39 signature.
+
+Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP`):
+
+- `Center.Native.mathoverflow_1973_of_native` (`W4W1.NativeCircuit`): **103200 constants, 0 / 0**
+  (unchanged; it does not consume the new realization).
+- `Center.Native.Complex.CuspFilling.native_analytic_realization` (N31): **85103 constants, 0 / 0**.
+- `Center.Native.Complex.CuspFilling.native_marked_cusp_receipt` (N39): **85282 constants, 0 / 0**.
+
+### Returns and supplier waits (fifth seat)
+
+None. No Stage-5 return, no Stage 1–3 return, no supplier wait. All 342 named suppliers resolved.
+
+### Order note
+
+The fourteen boundaries are committed in the verified order except that N38 (`a5c49053`) was
+committed before N28 (`66ab6d19`): N38 does not depend on N28 (its predecessors are N16a, N16, N21c,
+N22, N23, N24, N34–N37), and N31, N32, the N33 application and N39 follow N28.
+
+### For the ledger (fifth seat)
+
+- Unrecorded public helpers with consumers: `nativePeriodicFan`, `nativeCorrection`, `nativeFilling`,
+  `nativeFilling_punctured`, `cuspChartHeight`, `attachmentRadius`, `attachmentRadius_spec`,
+  `nativeAttachmentOf` (`CuspAttachment.lean`; consumed by N22); `native_filled_comparison_small`
+  (`FilledCuspComparison.lean`; consumed by N39); `attachment_annular_formula`,
+  `annularEmbedding_mem_end` (`CuspFraming.lean`; consumed by N24, N38); FREE
+  `ComplexGeometry.CuspFilling.compare_capped_completions` (`Lib/Topology/Gluing/EndComparison.lean`;
+  consumed by N28). Made public in landed files (statement unchanged): `nativeRealRay`,
+  `nativeRayCone`, `nativeRayCone_faceCone`, `nativeRayPair`, `nativeRayDual_pair`,
+  `nativeRayCone_isFace`, `nativeRayCone_shear` (`Fan.lean`), `tubeChart`, `tubeChart_source`,
+  `tubeChart_holomorphic` (`Filling.lean`). All probed.
+- Imports beyond the recorded lists: N22 imports `Center.Native.Complex.CommonHeightRegluing` (N21d
+  `parameter_identity`).
+- N15 `holomorphic_attachment` is not consumed: its chart hypothesis `U = pX⁻¹(e.source)` cannot be
+  met for an arbitrary `NativeAttachment` (the cusp chart is the cusp exponential only above some
+  height); `completionAtlas` is the Lib holomorphic gluing directly. N26 `compare_completions` is not
+  consumed by N28 (no piecewise values in its conclusion); `compare_capped_completions` records them.
+- The recorded `by sorry` membership proofs of N24/N38 are discharged by `annularEmbedding_mem_end`
+  and `by constructor <;> norm_num`.
+- `nativeAnnularEmbedding_mk` (private in `AnnularComparison.lean`) is re-proved privately in
+  `CuspFraming.lean`; making the landed lemma public would remove the copy.
+
+### For the owner (fifth seat)
+
+The native closed center now has an analytic realization built from the native cusp filling alone:
+`native_analytic_realization : Nonempty (AnalyticRealization closedCenter)` has a closure of 85103
+constants with none from `Hopf` or `Shared.Proof.LCP`. The new transported projection
+`completionProjection ∘ H` is a separate object (N31 second theorem); nothing identifies it with
+the original topological projection. The completion is compact, connected, with a nonconstant
+projection, and has algebraic dimension at least one. The marked cusp receipt holds for the annulus
+of a comparison with zero boundary class. The endpoint closure `mathoverflow_1973_of_native` is
+unchanged (103200 / 0 / 0) since it does not consume the new realization.
+
+Model: Claude Opus 5.5; effort: high. Several sub-proofs were written by Claude Opus subagents in
+scratch (the native periodic fan, the end identification, the cusp toric restriction, the
+zero-correction identification, the completed comparison) and integrated and checked here.

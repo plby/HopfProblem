@@ -203,62 +203,28 @@ This section supersedes the third seat's "Next" list.
 
 Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-5` from `75971594`.
 Ledger SHA-256 `ff88318c0bac4f27bab41acfcceed66787c8d26ef539419e9d45af4ddb1db0ca`.
-This section supersedes all earlier "Next" lists. Scope order: N16a → N16 → N21a → N21b → N21c →
-N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39.
+This section supersedes all earlier "Next" lists.
 
-### Done
+### Done (all fourteen boundaries)
 
-- Retired old N21 scratch moved verbatim to `Unused/` (four modules; receipt section "Resumed
-  2026-10-29 (fifth seat: the common-height tail)"): `392aaa07`.
-- Supplier certification: 342 names, none missing (`SUPPLIER-SIGNATURES.md`, fifth-seat section).
-- C5-N16a (first half of boundary C5-N16): commit "feat(Center): horoball representatives of the
-  native end", 4 outputs, `CuspAttachment.lean`; also `Center.lean` now really imports six landed
-  modules that were inside its docstring.
-
-- C5-N16 (second half): commit "feat(Center): the native corrected analytic attachment" —
-  `NativeAttachment`, completion atlas and spec, `native_attachment_exists`; public helpers
-  listed in the receipt.
-
-- C5-N21a: commit "feat(Lib): supported scalar change of the collar radius",
-  `Collar.supported_scalar_homeomorph`.
-
-- C5-N21b: commit "feat(Lib): supported regluing of a collar", `Collar.supported_regluing`.
-
-- C5-N21c: commit "feat(Center): the native exponential collar", 13 outputs.
-
-- C5-N21d: commit "feat(Center): native supported regluing at the exact common height", 3 outputs.
-
-- C5-N22: commit "feat(Center): the native common-height cap comparison",
-  `NativeFilledComparison`, `native_filled_comparison_at_radius`, `native_filled_comparison_exists`.
-
-- C5-N24: commit "feat(Center): the native common-height zero framing", `native_zero_framing`
-  (+ public helper `attachment_annular_formula`).
-
-- C5-N38 (ahead of N28; independent of it): commit "feat(Center): the common-height boundary
-  defect", `native_filled_boundary_defect`.
-
-- C5-N22 follow-up `native_filled_comparison_small`; hygiene (docstrings, shared lemma).
-- C5-N28: commit "feat(Center): the supported completed comparison", `native_completed_comparison`
-  (+ Lib helper `compare_capped_completions`).
-
-- C5-N31: commit "feat(Center): the native analytic realization of the closed center";
-  closure 85103 / 0 Hopf / 0 Shared.Proof.LCP.
-
-- C5-N32: commit "feat(Center): compactness and connectedness of the native completion".
-
-- C5-N33-application: commit "feat(Center): the algebraic dimension of the native completion".
-
-- C5-N39: commit "feat(Center): the marked cusp receipt of the native completion";
-  closure 85282 / 0 Hopf / 0 Shared.Proof.LCP.
+- Retired old N21 scratch moved verbatim to `Unused/`: `392aaa07`.
+- C5-N16a `7a3bcd3a`; C5-N16 `a7d4b099`; C5-N21a `4a28f238`; C5-N21b `55d8e177`; C5-N21c `cf2cb324`;
+  C5-N21d `e1392325`; C5-N22 `28d566a3` (+ `2bb4b1f5` small-radius helper); C5-N24 `32d03726`;
+  C5-N38 `a5c49053`; hygiene `9ab6fc9c`; C5-N28 `66ab6d19`; C5-N31 `ebe2177c`; C5-N32 `3a4b7213`;
+  C5-N33-application `48dc7edd`; C5-N39 `00380c6f`; hygiene `f829fa6d`.
+- Final gate passed (receipt "Final check (fifth seat)"): comprehensive 10192 jobs, chain 9758,
+  census 38, isolation 0/0/0, `git diff --check` clean.
+- Closures: `mathoverflow_1973_of_native` 103200 / 0 / 0; `native_analytic_realization` 85103 / 0 / 0;
+  `native_marked_cusp_receipt` 85282 / 0 / 0.
 
 ### In progress
 
-- Final gate.
+- Nothing.
 
 ### Next
 
-- N16a/N16 → N21a → N21b → N21c → N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39.
+- Coordinator: merge `seat/stage6-complex-C5-5`; C6's waiting boundaries can adopt the outputs.
 
 ### Blocked
 
-- Nothing yet.
+- Nothing. No return, no supplier wait.
