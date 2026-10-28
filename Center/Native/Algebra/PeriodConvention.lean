@@ -3201,15 +3201,22 @@ theorem native_surface_supplier : FaithfulSMul Γ UpperHalfPlane ∧
     rw [this]
     norm_num
 
+/-- The universal cover of the regular quotient, as the space of homotopy classes of paths from `b`. -/
 abbrev UniversalRegular (b : regularBase) := RiemannSurface.PathCover b
+/-- The topology of the universal cover of the regular quotient. -/
 instance universalRegularTopology (b : regularBase) : TopologicalSpace (UniversalRegular b) :=
   RiemannSurface.pathCoverTopology b
+/-- The holomorphic atlas of the universal cover of the regular quotient, lifted from the quotient. -/
 def universalRegularAtlas (b : regularBase) : Atlas ℂ (UniversalRegular b) :=
   letI := regularBaseAtlas.charts
   letI := regularBaseAtlas.manifold
   RiemannSurface.pathCoverAtlas b
+/-- The covering map from the universal cover of the regular quotient to the regular locus, sending
+the base point to `z`. -/
 def regularIntermediate (z : regularLocus) : UniversalRegular (regularMk z) → regularLocus :=
   RiemannSurface.intermediateMap regularMk isQuotientCoveringMap_regularMk.isCoveringMap (regularMk z) z rfl
+/-- The endpoint homomorphism from the fundamental group of the regular quotient at the image of `z`
+to `Γ`: the deck element carrying `z` to the endpoint of the lift from `z`. -/
 def regularEndpoint (z : regularLocus) : RiemannSurface.TraversalGroup (regularMk z) →* Γ :=
   RiemannSurface.endpointHom regularMk isQuotientCoveringMap_regularMk (regularMk z) z rfl
 
@@ -3224,7 +3231,6 @@ private theorem regularBase_connected : ConnectedSpace regularBase := by
 private theorem regularLocus_not_simplyConnected (z : regularLocus) :
     ¬ SimplyConnectedSpace regularLocus := by
   intro h
-  let := h
   have _ := regularLocus_pathConnected
   obtain ⟨hsurj, -, hker⟩ := RiemannSurface.endpoint_exact regularMk
     isQuotientCoveringMap_regularMk (regularMk z) z rfl
@@ -3251,6 +3257,9 @@ private theorem regularLocus_not_simplyConnected (z : regularLocus) :
   rw [ha, orderOf_one] at ho
   norm_num at ho
 
+/-- The universal cover of the regular quotient, the intermediate cover by the regular locus and the
+quotient map form a commuting triangle of covering maps; the universal cover is simply connected,
+the regular locus is not, and the intermediate map is holomorphic and the unique based lift. -/
 theorem three_covers (z : regularLocus) :
     IsQuotientCoveringMap regularMk Γ ∧
     SimplyConnectedSpace (UniversalRegular (regularMk z)) ∧
@@ -3280,9 +3289,12 @@ theorem three_covers (z : regularLocus) :
   exact ⟨isQuotientCoveringMap_regularMk, hU.2.2.1, regularLocus_not_simplyConnected z, hU.1, hI.2.2.2.1, hI.2.2.2.2.1, hI.1,
     hI.2.1, hI.2.2.2.2.2⟩
 
+/-- The native triple pulled back to the universal cover of the regular quotient. -/
 def pulledNativeTriple (c : ℂ) (z : regularLocus) (x : UniversalRegular (regularMk z)) : ℂ × ℂ × ℂ :=
   nativeTriple c (regularIntermediate z x).val
 
+/-- The pulled-back native triple is holomorphic, lies in the lower region, is equivariant for the
+endpoint homomorphism, and its native period map is the matrix of the constructed quotient frame. -/
 theorem marked_period_pullback (c : ℂ) (hc : AdmissibleConstant c) (z : regularLocus) :
     Hol (universalRegularAtlas (regularMk z)).charts complexCharts (fun x => (pulledNativeTriple c z x).1) ∧
     Hol (universalRegularAtlas (regularMk z)).charts complexCharts (fun x => (pulledNativeTriple c z x).2.1) ∧
@@ -3439,8 +3451,7 @@ private theorem endpoint_common_conjugator (z : regularLocus)
     ∃ w : Γ,
       regularEndpoint z (e (FreeGroup.of 0)) = w * a₁ * w⁻¹ ∧
       regularEndpoint z (e (FreeGroup.of 1)) = w * a₂ * w⁻¹ := by
-  have : PathConnectedSpace regularLocus :=
-    isPathConnected_iff_pathConnectedSpace.mp isPathConnected_regularLocus
+  have := regularLocus_pathConnected
   have hν := (RiemannSurface.endpoint_exact regularMk isQuotientCoveringMap_regularMk (regularMk z) z rfl).1
   let t := g⁻¹ * h
   let φ := ((MulAut.conj (g⁻¹)).toMonoidHom.comp (regularEndpoint z)).comp e.toMonoidHom
@@ -3532,8 +3543,7 @@ theorem marked_regular_meridians (z : regularLocus) :
   obtain ⟨g, hg⟩ := (positive_regular_meridian_endpoints z (e (FreeGroup.of 0))).1 hp0'
   obtain ⟨h, hh⟩ := (positive_regular_meridian_endpoints z (e (FreeGroup.of 1))).2 hp1'
   obtain ⟨w, hw0, hw1⟩ := endpoint_common_conjugator z e g h hg hh
-  have : PathConnectedSpace regularLocus :=
-    isPathConnected_iff_pathConnectedSpace.mp isPathConnected_regularLocus
+  have := regularLocus_pathConnected
   obtain ⟨δ, hδ⟩ := (RiemannSurface.endpoint_exact regularMk isQuotientCoveringMap_regularMk
     (regularMk z) z rfl).1 (w⁻¹)
   change regularEndpoint z δ = w⁻¹ at hδ
