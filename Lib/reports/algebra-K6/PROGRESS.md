@@ -1,4 +1,4 @@
-# K6 Stage 6 progress (seat/stage6-algebra-K6)
+# K6 Stage 6 progress
 
 Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 `/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md`
@@ -77,3 +77,45 @@ destination file, prove it, build the module with
 `/home/goblin/seats/stage6-algebra-K6/lake.sh build <module>` (git env triple exported), append the
 `#check @`/`#print axioms` block to `Lib/AxiomAudit.lean` (CHARGED: `Center/Proof/AxiomAudit.lean`),
 update this file and the receipt, commit.
+
+
+## Amendment 2026-10-28 — seat/stage6-algebra-K6-amend
+
+Base `146a7854`; ledger `aed020d477ad853f22057f6f0e2ec8f2191d6969e5a9e13fc111db329d3727d9`.
+The earlier Done/Next/Blocked sections above are the historical packet state.
+
+### Done
+
+- Item 1 / N35: all four recorded outputs implemented; focused build 8775 jobs and separate
+  signature/axiom probe pass. Commit: `79138083`.
+  The historical N35 return is resolved by the frozen instance correction.
+
+- Item 2: nine binder removals; proof bodies unchanged; focused build 8775 jobs and separate
+  signature/axiom probe pass. Commit: `21f45266`.
+
+- Item 3: all six imports already match; focused build 8777 jobs, 50 supplier checks,
+  70-module Lib closure with zero forbidden edges. Commit: `a4f46f57`.
+
+- Item 4: all six hygiene items accounted for; optional Hausdorff rewrite skipped because the
+  suggested lemma is absent. Five dead private declarations and thirteen supporting private
+  declarations preserved verbatim in Unused. All 140 GN public headers unchanged.
+  Commit: this commit (`Share graph matrix identities and preserve their auxiliary forms`).
+- Focused hygiene build: 8776 jobs; 145 importing checks pass. Comprehensive gate 10116 jobs;
+  chain 9715 jobs; auxiliary audits 9958 jobs. All axiom sets standard; zero sorryAx.
+- Census `38 <= 1648`; isolation greps empty; whitespace checks empty.
+- Closures unchanged: `mathoverflow_1973_of_native` 103200/0/0;
+  `native_form_dictionary` 11664/0/0; `nativeEvaluation_coordinates` 7990/0/0.
+
+### In progress
+
+- None. The amendment packet is complete.
+
+### Next
+
+- Coordinator integration. K7/K8 recertification stays with the owning seats; no merge or push here.
+- Full evidence: receipt section “Amendment packet 2026-10-28 (ledger aed020d4…)”.
+  Reproducible probe/check scripts and logs live in this seat's `scratch/`.
+
+### Blocked
+
+- None. No new Stage-5 return, owner proposal or hypothesis. The old N35 return is resolved.

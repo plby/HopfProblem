@@ -14566,8 +14566,6 @@ is an evidence command rather than library content.
 
 /-! ## Real-valued holomorphic functions -/
 
-#check @ComplexGeometry.real_valued_holomorphic_constant
-#print axioms ComplexGeometry.real_valued_holomorphic_constant
 /-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
 
 #check @MappingTorus.LatticeModel.Data
@@ -16173,3 +16171,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.equivariantQuotient_base
 #check @ComplexGeometry.conjugacy_free_proper
 #print axioms ComplexGeometry.conjugacy_free_proper
+/-! ## Principal coverings of Riemann surfaces -/
+#check @RiemannSurface.regular_principal_cover
+#print axioms RiemannSurface.regular_principal_cover
+#check @RiemannSurface.regular_local_inverse
+#print axioms RiemannSurface.regular_local_inverse
+#check @RiemannSurface.power_not_covering
+#print axioms RiemannSurface.power_not_covering
+#check @RiemannSurface.restrict_free_locus
+#print axioms RiemannSurface.restrict_free_locus
