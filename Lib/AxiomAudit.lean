@@ -16886,6 +16886,8 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.normalizedProduct_analytic
 #check @JacobiTheta.normalizedProduct_zero
 #print axioms JacobiTheta.normalizedProduct_zero
+#check @JacobiTheta.odd_zero
+#print axioms JacobiTheta.odd_zero
 /-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N06) -/
 #check @JacobiTheta.unitLattice
 #print axioms JacobiTheta.unitLattice

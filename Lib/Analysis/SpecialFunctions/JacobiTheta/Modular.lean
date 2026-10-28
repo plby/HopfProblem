@@ -87,11 +87,6 @@ theorem odd_inversion (x T : ℂ) (hT : 0 < T.im) :
     ring
   linear_combination (-Complex.I * (-Complex.I*T) ^ (1/2 : ℂ) * jacobiTheta₂ z T) * hexp
 
-private lemma odd_zero (T : ℂ) (hT : 0 < T.im) : odd 0 T = 0 := by
-  have h := odd_neg 0 T hT
-  rw [neg_zero] at h
-  linear_combination h / 2
-
 private lemma oddDerivative_hasDerivAt (T : ℂ) (hT : 0 < T.im) :
     HasDerivAt (fun x => odd x T) (oddDerivative T) 0 :=
   ((odd_entire T hT) 0).hasDerivAt
