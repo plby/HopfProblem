@@ -528,7 +528,7 @@ theorem weierstrass_scale (L M : PeriodPair) (a x : ℂ) (ha : a ≠ 0)
   ring
 /-- The Weierstrass function depends only on the lattice. -/
 theorem weierstrass_lattice_congr (L M : PeriodPair) (h : L.lattice = M.lattice)
-    (x : ℂ) (hx : x ∉ L.lattice) : L.weierstrassP x = M.weierstrassP x := by
+    (x : ℂ) : L.weierstrassP x = M.weierstrassP x := by
   have := weierstrass_scale L M 1 x one_ne_zero (fun z => by
     rw [← h]
     exact ⟨fun hz => ⟨⟨z, hz⟩, by simp⟩, fun ⟨l, hl⟩ => hl ▸ by simp⟩)

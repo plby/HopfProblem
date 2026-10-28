@@ -1,5 +1,23 @@
 # K8 Stage 6 progress (seat/stage6-algebra-K8)
 
+## Hygiene packet 2026-10-30 (seat/stage6-algebra-K8-hygiene, base 7effc956)
+
+Brief `/home/goblin/seats/briefs/stage6-algebra-K8-hygiene.md`; ledger SHA-256 215b6988… verified at
+start. Worklist: the receipt `ALGEBRA_K8_HYGIENE_AMENDMENT_RECEIPT.md` §4 (Stage-6 order) and the
+GO section "Re-freeze of the 2026-10-30 hygiene amendment" §3. One commit per item.
+
+| Item | Status | Commit |
+|---|---|---|
+| 1 three binder drops (`odd_zero.hT`, `automorphic_vanishing.μ`, `weierstrass_lattice_congr.hx`) | done | 6d87e044 |
+| 2 N32 `derivativeRatio := nativeDerivativeRatio` | done | 1b0bc98d |
+| 3a dead `have`s (hM0, hreg, hxL, hxl), private periodicity `hx` and its consequent local, `inv_im_pos` → Unused | done | b9ca3322 |
+| 3b the brief's further private binders (`odd_fun_eq`, `odd_integer_shift`, `odd_period_shift` hT; `weight_two_order_at` hξ) | done | 971094b0 |
+| 4 receipt section | done | (this commit) |
+
+**Complete.** All items done, no returns. Receipt: `ALGEBRA-K8-STAGE6.md`, "Hygiene packet
+2026-10-30" (signatures, line counts, checks, closure lines). Item 3b (private binders beyond the
+GO's §3) is its own commit. Next: review; integration by the coordinator.
+
 ## Amendment packet 2026-10-29 (seat/stage6-algebra-K8-amend, base 75971594)
 
 Brief `/home/goblin/seats/briefs/stage6-algebra-K8-amend.md`; ledger SHA-256 16b3131d… and C3 ledger

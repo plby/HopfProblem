@@ -316,3 +316,79 @@ sphere copies −2, `inv_im_pos` −1, the `odd_zero` and row-bound pairs are sw
 is outside the closure), plus one Mathlib leaf. §6 (no decision): the records still freeze three unused
 binders (`odd_zero`'s `hT`, `automorphic_vanishing`'s `μ`, `weierstrass_lattice_congr`'s `hx`) — one ledger
 amendment, −15 lines; N32 could use `nativeDerivativeRatio` directly.
+
+## Hygiene packet 2026-10-30
+
+Seat `seat/stage6-algebra-K8-hygiene`, base `7effc956`. Brief
+`/home/goblin/seats/briefs/stage6-algebra-K8-hygiene.md`. Contract: ledger SHA-256 `215b6988…eccb`
+(verified at start; textbook `a61d3ddc…`, decomposition `6baebb95…`, GO "Re-freeze of the 2026-10-30
+hygiene amendment"), worklist the author receipt `ALGEBRA_K8_HYGIENE_AMENDMENT_RECEIPT.md` §4 and the
+GO's §3. The prepared patch (`299e188d…`) was checked (`git apply --check` passes) and its hunks were
+applied by item, not as one commit.
+
+### Items
+
+| Item | Commit | Change |
+|---|---|---|
+| 1 | `6d87e044` | three public binder drops; calls `Product.lean:540`, `Modular.lean:117` updated; the docstring of `automorphic_vanishing` no longer names the removed `μ` |
+| 2 | `1b0bc98d` | N32: `derivativeRatio := nativeDerivativeRatio`, `derivativeRatio_exists` witnessed by `differentialRatio_spec`, private `derivativeRatio_eq := rfl` (still consumed by `auxiliary_eq`); the two `choose_spec` projections replaced by `ComplexGeometry.differentialRatio_spec …` |
+| 3a | `b9ca3322` | dead `have`s `hM0` (`Osgood.lean`), `hreg` (`weierstrass_rows`), `hxL`/`hxl` (`unitWeierstrass_periodic`); that lemma's private `hx` binder dropped with its docstring corrected, calls updated (three), the generator-law local `hx` and the shifted-lattice argument removed; `converted_weierstrass`'s live `hx` kept; private `JacobiTheta.inv_im_pos` moved verbatim (declaration bytes SHA-256 `589e31e6…f5a1`, as archived) to `Unused/Analysis/SpecialFunctions/JacobiTheta/Modular.lean`, registered in `Unused.lean` only |
+| 3b | `971094b0` | the brief's further private binders: `hT` of `odd_fun_eq` (`Odd.lean`, two calls), of `odd_integer_shift` and `odd_period_shift` (`Product.lean`, one call each); `hξ` of `weight_two_order_at` (two calls) |
+| 4 | this commit | this section; `PROGRESS.md` |
+
+Item 3b is the brief's list; the GO's §3 had left these four private warnings outside the amendment.
+It is a separate commit and touches no public statement, so it can be dropped on its own.
+
+### Signatures (old → new)
+
+| Declaration | Old | New |
+|---|---|---|
+| `JacobiTheta.odd_zero` | `(T : ℂ) (hT : 0 < T.im) : odd 0 T = 0` | `(T : ℂ) : odd 0 T = 0` |
+| `ComplexGeometry.automorphic_vanishing` | `… (hW : …) (μ : Γ → X → ℂ) (F : ℂ → ℂ) …` | `… (hW : …) (F : ℂ → ℂ) …` (rest unchanged) |
+| `Elliptic.weierstrass_lattice_congr` | `(L M : PeriodPair) (h : L.lattice = M.lattice) (x : ℂ) (hx : x ∉ L.lattice) : L.weierstrassP x = M.weierstrassP x` | `(L M : PeriodPair) (h : L.lattice = M.lattice) (x : ℂ) : L.weierstrassP x = M.weierstrassP x` |
+| `derivativeRatio` (definition body) | `Classical.choose derivativeRatio_exists` | `nativeDerivativeRatio` |
+| private `unitWeierstrass_periodic` | `(x T : ℂ) (hT : T.im ≠ 0) (hx : x ∉ JacobiTheta.unitLattice T) (m n : ℤ)` | `(x T : ℂ) (hT : T.im ≠ 0) (m n : ℤ)` |
+| private `odd_fun_eq`, `odd_integer_shift`, `odd_period_shift` | `(T : ℂ) (hT : 0 < T.im) …` | `(T : ℂ) …` |
+| private `weight_two_order_at` | `… (ξ : ℂ) (hξ : ξ ≠ 0) …` | `… (ξ : ℂ) …` |
+
+A whitespace-normalized comparison of the source with the ledger blocks: `odd_zero`,
+`automorphic_vanishing`, `weierstrass_lattice_congr`, `derivativeRatio`, `auxiliary`,
+`derivativeRatio_exists`, `auxiliary_holomorphic`, `auxiliary_generator_laws`, `auxiliary_divisor`
+all identical.
+
+### Line counts (`git diff --numstat 7effc956 HEAD`, `.lean`)
+
+`ThetaRecognition.lean` +13/−27, `Osgood.lean` −1, `WeierstrassDegeneration.lean` −2,
+`WeierstrassVariation.lean` +1/−1, `Modular.lean` +1/−5, `Odd.lean` +3/−3, `Product.lean` +6/−6,
+`AutomorphicVanishing.lean` +1/−2: the active files shrink by **22 lines** (as the receipt measured;
+item 3b is line-neutral). The archive is 29 lines (copyright header and module docstring in the
+`Unused/` style, longer than the patch's 17-line stub) plus one root import.
+
+### Returns
+
+None. Every binder drop compiles; no ledger record was found wrong.
+
+### Checks (head after this commit)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10191 jobs).`; axiom lines 9586 × `[propext, Classical.choice,
+  Quot.sound]`, 266 × `[propext, Quot.sound]`, 57 × `[propext]`, 5 × `[Quot.sound]`, 45 × no axioms;
+  0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9763 jobs).`;
+  only `sorry` warning the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation (`.lean` files): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared → Hopf/Center 0,
+  Center → Hopf 0, `Unused` imported only by `Unused.lean` and `Unused/`; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`admit` in added lines; no edits under `Hopf/`, `Shared/`;
+  `git diff --check 7effc956 HEAD` clean.
+- closure (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP`):
+  `Center.Native.mathoverflow_1973_of_native` → 103200, 0 / 0 (unchanged);
+  `selected_marked_period_receipt` → 86745, 0 / 0 (86747 before); `period_function_interface` →
+  82221, 0 / 0 (82223 before). The −2 in both is `derivativeRatio_exists` (formerly reached through
+  `Classical.choose` in the body of `derivativeRatio`) and the private `derivativeRatio_eq` (now
+  `rfl`, so the `simp only` of `auxiliary_eq` uses it definitionally and its proof term no longer
+  mentions it); both checked absent by a membership query with the same traversal.
+  `differentialRatio_exists_unique` stays in the closures through other uses. The removed private
+  binders change types only.
+
+Model: Claude Opus 5.5 (reasoning effort low).

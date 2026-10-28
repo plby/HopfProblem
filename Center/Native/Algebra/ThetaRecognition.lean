@@ -751,18 +751,14 @@ private theorem coarse_meromorphic : CurveMeromorphic baseAtlas coarse := by
 /-- The ratio of differentials `dt/dH` of the scalar period and the coarse coordinate exists. -/
 theorem derivativeRatio_exists : ∃ K : UpperHalfPlane → ℂ,
     DifferentialRatio baseAtlas period coarse K :=
-  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
-    coarse_meromorphic).exists
+  ⟨nativeDerivativeRatio, differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic⟩
 
 /-- The ratio of differentials `dt/dH`. -/
-def derivativeRatio : UpperHalfPlane → ℂ := Classical.choose derivativeRatio_exists
+def derivativeRatio : UpperHalfPlane → ℂ := nativeDerivativeRatio
 /-- The auxiliary weight-minus-two function `H²(H-1) dt/dH`. -/
 def auxiliary (z : UpperHalfPlane) : ℂ := coarse z^2*(coarse z-1)*derivativeRatio z
 
-private theorem derivativeRatio_eq : derivativeRatio = nativeDerivativeRatio :=
-  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
-    coarse_meromorphic).unique (Classical.choose_spec derivativeRatio_exists)
-    (differentialRatio_spec baseAtlas scalarLift nativeCoarseCoordinate _ _)
+private theorem derivativeRatio_eq : derivativeRatio = nativeDerivativeRatio := rfl
 
 private theorem auxiliary_eq : auxiliary = nativeAuxiliaryG := by
   funext z
@@ -897,7 +893,7 @@ private theorem derivativeRatio_value (z : UpperHalfPlane)
         simp only [Function.comp_apply, hsymm v hv]
     rw [he.deriv_eq]
     exact deriv_comp_add_const (fun v : ℂ => f (UpperHalfPlane.ofComplex v)) (z : ℂ) w
-  have hK := (Classical.choose_spec derivativeRatio_exists).2 z c
+  have hK := (ComplexGeometry.differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic).2 z c
   set R : ℂ → ℂ := fun v => deriv (fun w : ℂ => period (UpperHalfPlane.ofComplex w)) v /
     deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) v
   have h0 : ∀ᶠ w in 𝓝[≠] (0 : ℂ), derivativeRatio (UpperHalfPlane.ofComplex (w + z)) = R (w + z) := by
@@ -915,7 +911,7 @@ private theorem derivativeRatio_value (z : UpperHalfPlane)
   have h1 : (fun v : ℂ => derivativeRatio (UpperHalfPlane.ofComplex v)) =ᶠ[𝓝[≠] (z : ℂ)] R := by
     filter_upwards [hT.eventually h0] with v hv
     simpa using hv
-  have hKm := (Classical.choose_spec derivativeRatio_exists).1 z
+  have hKm := (ComplexGeometry.differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic).1 z
   change MeromorphicNFAt (fun w : ℂ => derivativeRatio (UpperHalfPlane.ofComplex w)) (z : ℂ) at hKm
   have hR : AnalyticAt ℂ R (z : ℂ) :=
     (hol_analytic period scalarLift_spec.1 z).deriv.div
@@ -1075,7 +1071,7 @@ private theorem hol_curveMeromorphic (f : UpperHalfPlane → ℂ) (hf : NativeHo
   exact this.meromorphicNFAt
 
 private theorem weight_two_order_at (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
-    (p : UpperHalfPlane) (s : Center.Native.Γ) (hs : s • p = p) (ξ : ℂ) (hξ : ξ ≠ 0)
+    (p : UpperHalfPlane) (s : Center.Native.Γ) (hs : s • p = p) (ξ : ℂ)
     (hsW : ∀ z, W (s • z) = period z^2*W z) (c : CenteredCurveChart baseAtlas p)
     (hrot : (fun w => c.chart (s • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ * w))
     (ψ : ℂ → ℂ) (hψa : AnalyticAt ℂ ψ 0) (hψ0 : ψ 0 = p)
@@ -1157,9 +1153,9 @@ theorem native_weight_two_orders (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
   obtain ⟨c₁, -, hrot₁, ψ₁, hψa₁, hψ0₁, hcψ₁⟩ := first_chart
   obtain ⟨c₂, -, hrot₂, ψ₂, hψa₂, hψ0₂, hcψ₂⟩ := second_chart
   obtain ⟨n₁, ho₁, hp₁⟩ := weight_two_order_at W hW nativeFirstPoint Center.Native.a₁
-    native_fixed_point_characters.1 _ (Complex.exp_ne_zero _) h1 c₁ hrot₁ ψ₁ hψa₁ hψ0₁ hcψ₁ hall
+    native_fixed_point_characters.1 _ h1 c₁ hrot₁ ψ₁ hψa₁ hψ0₁ hcψ₁ hall
   obtain ⟨n₂, ho₂, hp₂⟩ := weight_two_order_at W hW nativeSecondPoint Center.Native.a₂
-    native_fixed_point_characters.2.1 _ Complex.I_ne_zero h2 c₂ hrot₂ ψ₂ hψa₂ hψ0₂ hcψ₂ hall
+    native_fixed_point_characters.2.1 _ h2 c₂ hrot₂ ψ₂ hψa₂ hψ0₂ hcψ₂ hall
   have hv₁ : period nativeFirstPoint ^ 2 = Complex.exp (2*Real.pi*Complex.I/3) ^ 2 := by
     rw [scalar_finite_input.1, exp_two_pi_mul_I_div_three]
     ring
@@ -1668,18 +1664,12 @@ private theorem mem_lattice_iff (T : ℂ) (hT : T.im ≠ 0) (x : ℂ) :
   · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [← h]; ring⟩
   · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [h]; ring⟩
 
-/-- Off the lattice, the unit Weierstrass function is periodic under the two periods. -/
+/-- The unit Weierstrass function is periodic under the two periods. -/
 private theorem unitWeierstrass_periodic (x T : ℂ) (hT : T.im ≠ 0)
-    (hx : x ∉ JacobiTheta.unitLattice T) (m n : ℤ) :
+    (m n : ℤ) :
     Elliptic.unitWeierstrass (x + (m + n*T)) T = Elliptic.unitWeierstrass x T := by
   set L : PeriodPair := ⟨1, T, independent_one T hT⟩
-  have hxL : x ∉ L.lattice := fun h => hx ((mem_lattice_iff T hT x).mp h)
   have hl : (m : ℂ) + n*T ∈ L.lattice := (mem_lattice_iff T hT _).mpr ⟨m, n, rfl⟩
-  have hxl : x + (m + n*T) ∉ L.lattice := by
-    intro h
-    apply hxL
-    have := L.lattice.sub_mem h hl
-    simpa using this
   have e1 := Elliptic.weierstrass_eq L x
   have e2 := Elliptic.weierstrass_eq L (x + (m + n*T))
   have hp := Elliptic.weierstrass_periodic L x ⟨_, hl⟩
@@ -1714,7 +1704,6 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     weightTwo (Center.Native.a₂ • z) = period z^2*weightTwo z := by
   have ht0 : period z ≠ 0 := period_ne_zero z
   have him : (period z).im ≠ 0 := (scalar_input.2.1 z).ne
-  have hx := (native_lattice_avoidance z).1
   have hlaw := affine_laws z
   have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
     rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
@@ -1728,10 +1717,7 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     rw [show (1 - firstAffine z)/period z = (period z)⁻¹ * (1 - firstAffine z) by ring, e, hinv]
     congr 1
     have h1 := unitWeierstrass_neg (1 - firstAffine z) (period z)
-    have h2 := unitWeierstrass_periodic (firstAffine z + (-1 : ℤ)) (period z) him (by
-      intro hm; apply hx
-      obtain ⟨m, n, hmn⟩ := hm
-      exact ⟨m+1, n, by push_cast at hmn ⊢; linear_combination hmn⟩) 1 0
+    have h2 := unitWeierstrass_periodic (firstAffine z + (-1 : ℤ)) (period z) him 1 0
     unfold Elliptic.unitWeierstrass at h1 h2
     rw [← h1]
     push_cast at h2
@@ -1746,7 +1732,7 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     rw [show 1 + firstAffine z/period z = (period z)⁻¹ * (period z + firstAffine z) by
       field_simp, e, hinv]
     congr 1
-    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx 0 1
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him 0 1
     unfold Elliptic.unitWeierstrass at h2
     push_cast at h2
     rw [← h2]
@@ -2581,7 +2567,7 @@ theorem converted_weierstrass (c : ℂ) (z : UpperHalfPlane) :
         ring
     have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
       rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
-    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx (-1) 1
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him (-1) 1
     unfold Elliptic.unitWeierstrass at h2
     push_cast at h2
     unfold weightTwo Elliptic.unitWeierstrass

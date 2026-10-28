@@ -207,14 +207,14 @@ theorem odd_eq_jacobiTheta₂ (x T : ℂ) :
   simp_rw [oddTerm_zero_eq]
   rw [tsum_mul_left]
 
-private lemma odd_fun_eq (T : ℂ) (hT : 0 < T.im) :
+private lemma odd_fun_eq (T : ℂ) :
     (fun x => odd x T) = fun x => -Complex.I *
       Complex.exp (Real.pi*Complex.I*T/4+Real.pi*Complex.I*x) * jacobiTheta₂ (x+(T+1)/2) T :=
   funext fun x => odd_eq_jacobiTheta₂ x T
 
 /-- The odd theta function is entire in its first argument. -/
 theorem odd_entire (T : ℂ) (hT : 0 < T.im) : Differentiable ℂ (fun x => odd x T) := by
-  rw [odd_fun_eq T hT]
+  rw [odd_fun_eq T]
   intro x
   apply DifferentiableAt.mul (by fun_prop)
   exact (differentiableAt_jacobiTheta₂_fst (x+(T+1)/2) hT).comp x
@@ -357,7 +357,7 @@ theorem odd_eq_sine_series (x T : ℂ) (hT : 0 < T.im) :
 theorem oddDerivative_eq_jacobiTheta₂ (T : ℂ) (hT : 0 < T.im) :
     oddDerivative T = -Complex.I*Complex.exp (Real.pi*Complex.I*T/4)*
       (Real.pi*Complex.I*jacobiTheta₂ ((T+1)/2) T + jacobiTheta₂' ((T+1)/2) T) := by
-  rw [oddDerivative, odd_fun_eq T hT]
+  rw [oddDerivative, odd_fun_eq T]
   have hθ : HasDerivAt (fun x : ℂ => jacobiTheta₂ (x+(T+1)/2) T) (jacobiTheta₂' ((T+1)/2) T) 0 := by
     have := (hasDerivAt_jacobiTheta₂_fst ((0 : ℂ)+(T+1)/2) hT).comp_add_const 0 ((T+1)/2)
     simpa only [zero_add] using this

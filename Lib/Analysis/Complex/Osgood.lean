@@ -89,7 +89,6 @@ theorem analyticOnNhd_of_separately_holomorphic {f : ℂ × ℂ → ℂ} {U : Se
     hsub (by rw [mem_closedBall, Prod.dist_eq]; exact max_le hζ hη)
   obtain ⟨C, hC⟩ := (isCompact_closedBall (a, b) r).exists_bound_of_continuousOn (hc.mono hsub)
   set M := max C 0 with hM_def
-  have hM0 : 0 ≤ M := le_max_right _ _
   have hM : ∀ ζ ∈ closedBall a r, ∀ η ∈ closedBall b r, ‖f (ζ, η)‖ ≤ M := fun ζ hζ η hη =>
     (hC _ (by rw [mem_closedBall, Prod.dist_eq]; exact max_le hζ hη)).trans (le_max_left _ _)
   -- iterated Cauchy coefficients

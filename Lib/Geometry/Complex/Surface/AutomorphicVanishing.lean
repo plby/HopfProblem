@@ -136,7 +136,7 @@ private theorem product_vanishing_core {X : Type u} [TopologicalSpace X] [T2Spac
   exact (mul_eq_zero.mp (hprod x)).resolve_left hx
 
 /-- Automorphic vanishing: for holomorphic `G` and `W` on an analytic sphere quotient (for
-instance with reciprocal unit multipliers `μ`), if the descended product has nonnegative order at the punctures, a pole
+instance with reciprocal unit multipliers), if the descended product has nonnegative order at the punctures, a pole
 of order at most `d` at infinity and finite zeros of total multiplicity greater than `d`, then
 `G W = 0`, and `W = 0` whenever `G` is not identically zero. -/
 theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X]
@@ -145,7 +145,6 @@ theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X]
     (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ)
     (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G)
     (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W)
-    (μ : Γ → X → ℂ)
     (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x)
     (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p)
     (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0)
