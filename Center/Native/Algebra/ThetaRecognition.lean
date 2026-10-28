@@ -751,18 +751,14 @@ private theorem coarse_meromorphic : CurveMeromorphic baseAtlas coarse := by
 /-- The ratio of differentials `dt/dH` of the scalar period and the coarse coordinate exists. -/
 theorem derivativeRatio_exists : ∃ K : UpperHalfPlane → ℂ,
     DifferentialRatio baseAtlas period coarse K :=
-  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
-    coarse_meromorphic).exists
+  ⟨nativeDerivativeRatio, differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic⟩
 
 /-- The ratio of differentials `dt/dH`. -/
-def derivativeRatio : UpperHalfPlane → ℂ := Classical.choose derivativeRatio_exists
+def derivativeRatio : UpperHalfPlane → ℂ := nativeDerivativeRatio
 /-- The auxiliary weight-minus-two function `H²(H-1) dt/dH`. -/
 def auxiliary (z : UpperHalfPlane) : ℂ := coarse z^2*(coarse z-1)*derivativeRatio z
 
-private theorem derivativeRatio_eq : derivativeRatio = nativeDerivativeRatio :=
-  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
-    coarse_meromorphic).unique (Classical.choose_spec derivativeRatio_exists)
-    (differentialRatio_spec baseAtlas scalarLift nativeCoarseCoordinate _ _)
+private theorem derivativeRatio_eq : derivativeRatio = nativeDerivativeRatio := rfl
 
 private theorem auxiliary_eq : auxiliary = nativeAuxiliaryG := by
   funext z
@@ -897,7 +893,7 @@ private theorem derivativeRatio_value (z : UpperHalfPlane)
         simp only [Function.comp_apply, hsymm v hv]
     rw [he.deriv_eq]
     exact deriv_comp_add_const (fun v : ℂ => f (UpperHalfPlane.ofComplex v)) (z : ℂ) w
-  have hK := (Classical.choose_spec derivativeRatio_exists).2 z c
+  have hK := (ComplexGeometry.differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic).2 z c
   set R : ℂ → ℂ := fun v => deriv (fun w : ℂ => period (UpperHalfPlane.ofComplex w)) v /
     deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) v
   have h0 : ∀ᶠ w in 𝓝[≠] (0 : ℂ), derivativeRatio (UpperHalfPlane.ofComplex (w + z)) = R (w + z) := by
@@ -915,7 +911,7 @@ private theorem derivativeRatio_value (z : UpperHalfPlane)
   have h1 : (fun v : ℂ => derivativeRatio (UpperHalfPlane.ofComplex v)) =ᶠ[𝓝[≠] (z : ℂ)] R := by
     filter_upwards [hT.eventually h0] with v hv
     simpa using hv
-  have hKm := (Classical.choose_spec derivativeRatio_exists).1 z
+  have hKm := (ComplexGeometry.differentialRatio_spec baseAtlas period coarse period_meromorphic coarse_meromorphic).1 z
   change MeromorphicNFAt (fun w : ℂ => derivativeRatio (UpperHalfPlane.ofComplex w)) (z : ℂ) at hKm
   have hR : AnalyticAt ℂ R (z : ℂ) :=
     (hol_analytic period scalarLift_spec.1 z).deriv.div
