@@ -838,6 +838,14 @@ private theorem cuspParameter_inv_shift (w : UpperHalfPlane) :
   rw [smul_inv_smul] at this
   linear_combination -this
 
+private theorem rebasedLog_reversed (w : UpperHalfPlane) :
+    rebasedLog (reversedPeripheral • w) = rebasedLog w-1 := by
+  have hw : a₁ • reversedPeripheral • w = a₀⁻¹ • a₁ • w := by
+    rw [← mul_smul, ← mul_smul, reversed_peripheral_word.2.1, a₀, inv_inv]
+    congr 1
+    group
+  rw [rebasedLog, hw, cuspParameter_inv_shift, rebasedLog]
+
 /-- `b₀` decreases the rebased cusp logarithm by `1` and fixes the rebased parameter; the
 converted datum increments by `(T - 1, U, B + 1)` under `b₀`. -/
 theorem reversed_peripheral_coordinate (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
@@ -845,13 +853,7 @@ theorem reversed_peripheral_coordinate (c : ℂ) (hc : AdmissibleConstant c) (z 
     rebasedLog (reversedPeripheral⁻¹ • z) = rebasedLog z+1 ∧
     rebasedParameter (reversedPeripheral • z) = rebasedParameter z ∧
     upperTriple c (reversedPeripheral • z) = ((upperTriple c z).1-1,(upperTriple c z).2.1,(upperTriple c z).2.2+1) := by
-  have hL : ∀ w, rebasedLog (reversedPeripheral • w) = rebasedLog w-1 := by
-    intro w
-    have hw : a₁ • reversedPeripheral • w = a₀⁻¹ • a₁ • w := by
-      rw [← mul_smul, ← mul_smul, reversed_peripheral_word.2.1, a₀, inv_inv]
-      congr 1
-      group
-    rw [rebasedLog, hw, cuspParameter_inv_shift, rebasedLog]
+  have hL := rebasedLog_reversed
   refine ⟨hL z, ?_, ?_, ?_⟩
   · have := hL (reversedPeripheral⁻¹ • z)
     rw [smul_inv_smul] at this
@@ -2154,5 +2156,45 @@ theorem rebased_cusp_germ (c : ℂ) (hc : AdmissibleConstant c) :
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [graphMatrix, rebasedRemainder, B₀] <;> ring
+
+/-- The generator logarithm `-ζ_b`. -/
+def generatorLog (z : UpperHalfPlane) : ℂ := -rebasedLog z
+
+/-- The generator logarithm increases by `1` under `b₀`, has negative imaginary part, and its
+exponential `exp (-2πi ·)` is the rebased parameter. -/
+theorem logarithmic_signs (z : UpperHalfPlane) :
+    generatorLog (reversedPeripheral • z) = generatorLog z+1 ∧ (generatorLog z).im < 0 ∧
+    rebasedParameter z = Complex.exp (-2*Real.pi*Complex.I*generatorLog z) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [generatorLog, generatorLog, rebasedLog_reversed]; ring
+  · rw [generatorLog, Complex.neg_im, neg_lt_zero]
+    exact cuspParameter_positive (a₁ • z)
+  · rw [rebasedParameter, generatorLog]
+    congr 1
+    ring
+
+/-- The rebased graph matrix written with the generator logarithm. -/
+theorem generator_log_matrix (h m b : ℂ → ℂ) (c : ℂ) (z : UpperHalfPlane) :
+    rebasedLog z • B₀.map (Int.cast : ℤ → ℂ)+rebasedRemainder h m b c (rebasedParameter z) =
+      -generatorLog z • B₀.map (Int.cast : ℤ → ℂ)+
+        rebasedRemainder h m b c (Complex.exp (-2*Real.pi*Complex.I*generatorLog z)) := by
+  rw [← (logarithmic_signs z).2.2, generatorLog, neg_neg]
+
+/-- The converted monodromy of `b₀^{±1}` is `M₀^{±1}`, with `J e_w = -e_u + e_δ` and
+`J e_δ = e_δ`. -/
+theorem converted_monodromy_signs :
+    markingInvolution*(homologyRep reversedPeripheral : M4)*markingInvolution = M₀ ∧
+    markingInvolution*(homologyRep reversedPeripheral⁻¹ : M4)*markingInvolution = M₀inv ∧
+    markingInvolution.mulVec ew = -eu+eδ ∧ markingInvolution.mulVec eδ = eδ := by
+  have hb : (homologyRep reversedPeripheral : M4) = A₂ * A₁ := by
+    rw [reversed_peripheral_word.1, map_mul, Units.val_mul, homologyRep_a₁, homologyRep_a₂]
+    rfl
+  have hbi : (homologyRep reversedPeripheral⁻¹ : M4) = A₁^2 * A₂^3 := by
+    rw [reversed_peripheral_word.1, mul_inv_rev, map_mul, Units.val_mul, map_inv, map_inv,
+      homologyRep_a₁, homologyRep_a₂]
+    rfl
+  refine ⟨?_, ?_, by decide, markingInvolution_identities.2.2.2.2.2.2.2⟩
+  · rw [hb]; decide
+  · rw [hbi]; decide
 end Center.Native.PeriodConvention
 end

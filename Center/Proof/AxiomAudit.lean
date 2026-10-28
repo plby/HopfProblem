@@ -4604,3 +4604,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.rebasedRemainder
 #check @Center.Native.PeriodConvention.rebased_cusp_germ
 #print axioms Center.Native.PeriodConvention.rebased_cusp_germ
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N38) -/
+#check @Center.Native.PeriodConvention.generatorLog
+#print axioms Center.Native.PeriodConvention.generatorLog
+#check @Center.Native.PeriodConvention.logarithmic_signs
+#print axioms Center.Native.PeriodConvention.logarithmic_signs
+#check @Center.Native.PeriodConvention.generator_log_matrix
+#print axioms Center.Native.PeriodConvention.generator_log_matrix
+#check @Center.Native.PeriodConvention.converted_monodromy_signs
+#print axioms Center.Native.PeriodConvention.converted_monodromy_signs

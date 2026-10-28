@@ -43,7 +43,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B34 | ebd28292 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B35 | 3ddae34c | `Center/Native/Algebra/PeriodConvention.lean` |
 | B36 | 8b70e06d | `Center/Native/Algebra/PeriodConvention.lean` |
-| B37 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B37 | 3315be4d | `Center/Native/Algebra/PeriodConvention.lean` |
+| B38 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -51,7 +52,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B38 (logarithms, small parameter and peripheral signs), then B39 … B47.
+B39 (upper transverse indefinite row-plane theorem), then B40 … B47.
 
 ## Blocked / waiting
 
