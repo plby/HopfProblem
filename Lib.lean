@@ -900,6 +900,29 @@ import Lib.Topology.GermSpace
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Lib.Geometry.Complex.Surface.LineDivisor
 import Lib.Geometry.Complex.Surface.RealValued
+import Lib.Topology.MappingTorus.LatticeModel
+import Lib.Topology.Covering.LatticeLifting
+import Lib.Topology.MappingTorus.LatticeModelManifold
+import Lib.Topology.MappingTorus.AffineUntwisting
+import Lib.Topology.MappingTorus.TranslationCollar
+import Lib.Topology.Collar.Extension
+import Lib.Geometry.Manifold.Collar.Extension
+import Lib.Topology.Equivariant.AffineSections
+import Lib.Geometry.Manifold.Equivariant.AffineSections
+import Lib.Topology.Equivariant.TranslationCocycles
+import Lib.Topology.MappingTorus.Convention
+import Lib.Topology.Covering.OrbitComparison
+import Lib.Topology.Gluing.DiagramComparison
+import Lib.Data.ZMod.SignedChineseRemainder
+import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
+import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
+import Lib.RepresentationTheory.KernelObstruction
+import Lib.Topology.MappingTorus.RadialTranslation
+import Lib.Topology.MappingTorus.RadialCap
+import Lib.Topology.Gluing.TruncatedEnd
+import Lib.Topology.Gluing.RadialRestriction
+import Lib.Topology.Gluing.EqualWinding
+import Lib.Topology.Algebra.AffineTranslationConjugacy
 
 /-!
 # Reusable V10 Section 6 library

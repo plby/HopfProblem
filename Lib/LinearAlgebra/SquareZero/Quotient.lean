@@ -5,14 +5,16 @@ Authors: Fabian Franz
 -/
 import Lib.Algebra.MarkedLatticeExtensions.Quotients
 import Lib.LinearAlgebra.SquareZero
+import Mathlib.GroupTheory.Subgroup.Saturated
 
 /-!
 # The quotient-to-image map of a square-zero endomorphism
 
 For `D` with `D² = 0` the map `M / im D → im D`, `[x] ↦ D x`, is surjective with kernel
 `ker D / im D` (`squareZero_exact`); it is an isomorphism exactly when `ker D = im D`. The
-construction is natural in maps commuting with `D` (`squareZero_naturality`), and `1 + D` is a
-unipotent automorphism with `(1 + D) - 1` factoring through it (`squareZero_factorization`).
+construction is natural in maps commuting with `D` (`squareZero_naturality`), and for the
+unipotent automorphism `1 + D` (inverse `1 - D`, `Module.End.oneAddSMul_mul_oneAddSMul`) the
+difference `(1 + D) - 1` factors through it (`squareZero_factorization`).
 For a lattice, `ker D = im D` holds exactly when the image is saturated of half rank
 (`squareZero_integral_criterion`), giving block coordinates `D = [[0,0],[B,0]]` with
 `B ∈ GL_r(ℤ)` (`squareZero_block`); `(x, y) ↦ (0, 2x)` shows the integral hypothesis is needed
@@ -45,7 +47,7 @@ def squareZeroDesc (D : Module.End R M) (hD : D*D = 0) :
     simp [Module.End.squareZero_apply_apply D hD])
 
 /-- The inclusion `ker D / im D → M / im D`. -/
-def squareZeroKernelInclusion (D : Module.End R M) (hD : D*D = 0) :
+def squareZeroKernelInclusion (D : Module.End R M) :
     (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype) →ₗ[R]
       (M ⧸ LinearMap.range D) :=
   Submodule.mapQ _ _ (LinearMap.ker D).subtype le_rfl
@@ -55,8 +57,8 @@ theorem squareZeroDesc_mk (D : Module.End R M) (hD : D*D = 0) (x : M) :
 
 theorem squareZero_exact (D : Module.End R M) (hD : D*D = 0) :
     LinearMap.range D ≤ LinearMap.ker D ∧
-    Function.Injective (squareZeroKernelInclusion D hD) ∧
-    LinearMap.range (squareZeroKernelInclusion D hD) = LinearMap.ker (squareZeroDesc D hD) ∧
+    Function.Injective (squareZeroKernelInclusion D) ∧
+    LinearMap.range (squareZeroKernelInclusion D) = LinearMap.ker (squareZeroDesc D hD) ∧
     Function.Surjective (squareZeroDesc D hD) ∧
     (Function.Bijective (squareZeroDesc D hD) ↔ LinearMap.ker D = LinearMap.range D) := by
   have hle : LinearMap.range D ≤ LinearMap.ker D := by
@@ -116,9 +118,9 @@ theorem squareZeroEquiv_toLinearMap (D : Module.End R M) (hD : D*D = 0)
     (hexact : LinearMap.ker D = LinearMap.range D) :
     (squareZeroEquiv D hD hexact).toLinearMap = squareZeroDesc D hD := rfl
 
-theorem squareZeroKernelInclusion_mk (D : Module.End R M) (hD : D*D = 0)
+theorem squareZeroKernelInclusion_mk (D : Module.End R M)
     (x : LinearMap.ker D) :
-    squareZeroKernelInclusion D hD
+    squareZeroKernelInclusion D
       (((LinearMap.range D).comap (LinearMap.ker D).subtype).mkQ x) =
         (LinearMap.range D).mkQ x := rfl
 
@@ -159,15 +161,10 @@ theorem squareZero_naturality (D : Module.End R M) (D' : Module.End R M')
   exact LinearMap.congr_fun hF x
 
 theorem squareZero_factorization (D : Module.End R M) (hD : D*D = 0) :
-    (1+D)*(1-D) = 1 ∧ (1-D)*(1+D) = 1 ∧
     (1+D)-1 = (LinearMap.range D).subtype.comp ((squareZeroDesc D hD).comp (LinearMap.range D).mkQ) ∧
     1-(1+D) = -(LinearMap.range D).subtype.comp ((squareZeroDesc D hD).comp (LinearMap.range D).mkQ) ∧
     (1-D).dualMap - 1 = -D.dualMap ∧ (-D.dualMap)*(-D.dualMap) = 0 := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · calc (1+D)*(1-D) = 1 - D*D := by noncomm_ring
-      _ = 1 := by rw [hD, sub_zero]
-  · calc (1-D)*(1+D) = 1 - D*D := by noncomm_ring
-      _ = 1 := by rw [hD, sub_zero]
+  refine ⟨?_, ?_, ?_, ?_⟩
   · ext x
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, squareZeroDesc_mk,
       add_sub_cancel_left]
@@ -199,7 +196,6 @@ theorem squareZero_maps_comp {M'' : Type u} [AddCommGroup M''] [Module R M'']
 
 /-- The map of the homology groups `ker D / im D`. -/
 def squareZeroKernelQuotientMap (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M →ₗ[R] M') (hF : F.comp D = D'.comp F) :
     (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype) →ₗ[R]
       (LinearMap.ker D' ⧸ (LinearMap.range D').comap (LinearMap.ker D').subtype) :=
@@ -209,36 +205,33 @@ def squareZeroKernelQuotientMap (D : Module.End R M) (D' : Module.End R M')
     exact ⟨F y, by rw [← LinearMap.comp_apply D', ← hF, LinearMap.comp_apply, hy]; rfl⟩)
 
 theorem squareZeroKernelQuotientMap_mk (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M →ₗ[R] M') (hF : F.comp D = D'.comp F) (x : LinearMap.ker D) :
-    squareZeroKernelQuotientMap D D' hD hD' F hF
+    squareZeroKernelQuotientMap D D' F hF
       (((LinearMap.range D).comap (LinearMap.ker D).subtype).mkQ x) =
         ((LinearMap.range D').comap (LinearMap.ker D').subtype).mkQ
           (squareZeroKernelMap D D' F hF x) := rfl
 
 theorem squareZeroKernelInclusion_naturality (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M →ₗ[R] M') (hF : F.comp D = D'.comp F) :
-    (squareZeroQuotientMap D D' F hF).comp (squareZeroKernelInclusion D hD) =
-      (squareZeroKernelInclusion D' hD').comp (squareZeroKernelQuotientMap D D' hD hD' F hF) :=
+    (squareZeroQuotientMap D D' F hF).comp (squareZeroKernelInclusion D) =
+      (squareZeroKernelInclusion D').comp (squareZeroKernelQuotientMap D D' F hF) :=
   Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
 
-theorem squareZeroKernelQuotientMap_id (D : Module.End R M) (hD : D*D = 0) :
-    squareZeroKernelQuotientMap D D hD hD (LinearMap.id : M →ₗ[R] M) rfl = LinearMap.id :=
+theorem squareZeroKernelQuotientMap_id (D : Module.End R M) :
+    squareZeroKernelQuotientMap D D (LinearMap.id : M →ₗ[R] M) rfl = LinearMap.id :=
   Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
 
 theorem squareZeroKernelQuotientMap_comp {M'' : Type u} [AddCommGroup M''] [Module R M'']
     (D : Module.End R M) (D' : Module.End R M') (D'' : Module.End R M'')
-    (hD : D*D = 0) (hD' : D'*D' = 0) (hD'' : D''*D'' = 0)
     (F : M →ₗ[R] M') (F' : M' →ₗ[R] M'')
     (hF : F.comp D = D'.comp F) (hF' : F'.comp D' = D''.comp F')
     (hFF : (F'.comp F).comp D = D''.comp (F'.comp F)) :
-    squareZeroKernelQuotientMap D D'' hD hD'' (F'.comp F) hFF =
-      (squareZeroKernelQuotientMap D' D'' hD' hD'' F' hF').comp
-        (squareZeroKernelQuotientMap D D' hD hD' F hF) :=
+    squareZeroKernelQuotientMap D D'' (F'.comp F) hFF =
+      (squareZeroKernelQuotientMap D' D'' F' hF').comp
+        (squareZeroKernelQuotientMap D D' F hF) :=
   Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
 
-theorem squareZero_maps_id (D : Module.End R M) (hD : D*D = 0) :
+theorem squareZero_maps_id (D : Module.End R M) :
     squareZeroImageMap D D (LinearMap.id : M →ₗ[R] M) rfl = LinearMap.id ∧
     squareZeroQuotientMap D D (LinearMap.id : M →ₗ[R] M) rfl = LinearMap.id ∧
     squareZeroKernelMap D D (LinearMap.id : M →ₗ[R] M) rfl = LinearMap.id :=
@@ -256,7 +249,6 @@ theorem squareZero_symm_comm (D : Module.End R M) (D' : Module.End R M')
 
 /-- The isomorphism of images induced by an isomorphism commuting with the endomorphisms. -/
 def squareZeroImageEquiv (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M ≃ₗ[R] M') (hF : F.toLinearMap.comp D = D'.comp F.toLinearMap) :
     LinearMap.range D ≃ₗ[R] LinearMap.range D' :=
   LinearEquiv.ofLinearMap (squareZeroImageMap D D' F.toLinearMap hF)
@@ -266,7 +258,6 @@ def squareZeroImageEquiv (D : Module.End R M) (D' : Module.End R M')
 
 /-- The isomorphism of quotients by the images. -/
 def squareZeroQuotientEquiv (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M ≃ₗ[R] M') (hF : F.toLinearMap.comp D = D'.comp F.toLinearMap) :
     (M ⧸ LinearMap.range D) ≃ₗ[R] (M' ⧸ LinearMap.range D') :=
   LinearEquiv.ofLinearMap (squareZeroQuotientMap D D' F.toLinearMap hF)
@@ -280,7 +271,6 @@ def squareZeroQuotientEquiv (D : Module.End R M) (D' : Module.End R M')
 
 /-- The isomorphism of kernels. -/
 def squareZeroKernelEquiv (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M ≃ₗ[R] M') (hF : F.toLinearMap.comp D = D'.comp F.toLinearMap) :
     LinearMap.ker D ≃ₗ[R] LinearMap.ker D' :=
   LinearEquiv.ofLinearMap (squareZeroKernelMap D D' F.toLinearMap hF)
@@ -290,12 +280,11 @@ def squareZeroKernelEquiv (D : Module.End R M) (D' : Module.End R M')
 
 /-- The isomorphism of the homology groups `ker D / im D`. -/
 def squareZeroKernelQuotientEquiv (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M ≃ₗ[R] M') (hF : F.toLinearMap.comp D = D'.comp F.toLinearMap) :
     (LinearMap.ker D ⧸ (LinearMap.range D).comap (LinearMap.ker D).subtype) ≃ₗ[R]
       (LinearMap.ker D' ⧸ (LinearMap.range D').comap (LinearMap.ker D').subtype) :=
-  LinearEquiv.ofLinearMap (squareZeroKernelQuotientMap D D' hD hD' F.toLinearMap hF)
-    (squareZeroKernelQuotientMap D' D hD' hD F.symm.toLinearMap (squareZero_symm_comm D D' F hF))
+  LinearEquiv.ofLinearMap (squareZeroKernelQuotientMap D D' F.toLinearMap hF)
+    (squareZeroKernelQuotientMap D' D F.symm.toLinearMap (squareZero_symm_comm D D' F hF))
     (Submodule.linearMap_qext _ (LinearMap.ext fun x => by
       change ((LinearMap.range D').comap (LinearMap.ker D').subtype).mkQ
         (squareZeroKernelMap D D' F.toLinearMap hF (squareZeroKernelMap D' D F.symm.toLinearMap
@@ -312,31 +301,30 @@ def squareZeroKernelQuotientEquiv (D : Module.End R M) (D' : Module.End R M')
       exact Subtype.ext (F.symm_apply_apply (x : M))))
 
 theorem squareZero_equivs_toLinearMap (D : Module.End R M) (D' : Module.End R M')
-    (hD : D*D = 0) (hD' : D'*D' = 0)
     (F : M ≃ₗ[R] M') (hF : F.toLinearMap.comp D = D'.comp F.toLinearMap) :
-    (squareZeroImageEquiv D D' hD hD' F hF).toLinearMap = squareZeroImageMap D D' F.toLinearMap hF ∧
-    (squareZeroQuotientEquiv D D' hD hD' F hF).toLinearMap = squareZeroQuotientMap D D' F.toLinearMap hF ∧
-    (squareZeroKernelEquiv D D' hD hD' F hF).toLinearMap = squareZeroKernelMap D D' F.toLinearMap hF ∧
-    (squareZeroKernelQuotientEquiv D D' hD hD' F hF).toLinearMap =
-      squareZeroKernelQuotientMap D D' hD hD' F.toLinearMap hF :=
+    (squareZeroImageEquiv D D' F hF).toLinearMap = squareZeroImageMap D D' F.toLinearMap hF ∧
+    (squareZeroQuotientEquiv D D' F hF).toLinearMap = squareZeroQuotientMap D D' F.toLinearMap hF ∧
+    (squareZeroKernelEquiv D D' F hF).toLinearMap = squareZeroKernelMap D D' F.toLinearMap hF ∧
+    (squareZeroKernelQuotientEquiv D D' F hF).toLinearMap =
+      squareZeroKernelQuotientMap D D' F.toLinearMap hF :=
   ⟨rfl, rfl, rfl, rfl⟩
-
-/-- A subgroup is saturated if it contains every vector having a nonzero multiple in it. -/
-def Saturated (S : Submodule ℤ K) : Prop :=
-  ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ S → x ∈ S
 
 theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     (D : Module.End ℤ K) (hD : D*D = 0) :
-    Saturated (LinearMap.ker D) ∧
+    (LinearMap.ker D).toAddSubgroup.toAddSubmonoid.NSMulSaturated ∧
     (LinearMap.ker D = LinearMap.range D ↔
-      Saturated (LinearMap.range D) ∧ Module.finrank ℤ K = 2 * Module.finrank ℤ (LinearMap.range D)) ∧
+      (LinearMap.range D).toAddSubgroup.toAddSubmonoid.NSMulSaturated ∧ Module.finrank ℤ K = 2 * Module.finrank ℤ (LinearMap.range D)) ∧
     (LinearMap.ker D = LinearMap.range D → Module.Free ℤ (K ⧸ LinearMap.range D) ∧
       Module.Finite ℤ (K ⧸ LinearMap.range D)) := by
-  have htf : ∀ (n : ℤ) (x : K), n ≠ 0 → n • x = 0 → x = 0 := fun n x hn h =>
-    ((Module.isTorsionFree_iff_smul_eq_zero.1 inferInstance) n x h).resolve_left hn
-  have hsatker : Saturated (LinearMap.ker D) := fun n hn x hx => by
-    rw [LinearMap.mem_ker, map_zsmul] at hx
-    exact htf n _ hn hx
+  have hsatIff (S : Submodule ℤ K) : S.toAddSubgroup.toAddSubmonoid.NSMulSaturated ↔
+      ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ S → x ∈ S := by
+    rw [AddSubgroup.saturated_iff_zsmul]
+    exact ⟨fun h n hn x hx => (h n x hx).resolve_left hn,
+      fun h n x hx => (eq_or_ne n 0).imp_right fun hn => h n hn x hx⟩
+  have hsatker : ∀ (n : ℤ), n ≠ 0 → ∀ x : K, n • x ∈ LinearMap.ker D → x ∈ LinearMap.ker D := by
+    have : IsAddTorsionFree K := Module.isTorsionFree_int_iff_isAddTorsionFree.1 inferInstance
+    exact (hsatIff _).1 (AddSubmonoid.ker_saturated D.toAddMonoidHom)
+  simp only [hsatIff]
   have hle := (squareZero_exact D hD).1
   have hrn : Module.finrank ℤ (LinearMap.range D) + Module.finrank ℤ (LinearMap.ker D) =
       Module.finrank ℤ K := by
@@ -380,8 +368,8 @@ theorem squareZero_integral_criterion [Module.Free ℤ K] [Module.Finite ℤ K]
     exact hsatker n hn x hq
 
 /-- The decomposition `K ≃ (K / im D) ⊕ im D` in chosen bases and lifts. -/
-def squareZeroBlockEquiv [Module.Free ℤ K] [Module.Finite ℤ K]
-    (D : Module.End ℤ K) (hD : D*D = 0) (hexact : LinearMap.ker D = LinearMap.range D)
+def squareZeroBlockEquiv
+    (D : Module.End ℤ K)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
     (lifts : Fin r → K) (hlifts : ∀ i, (LinearMap.range D).mkQ (lifts i) = bq i) :
@@ -423,25 +411,25 @@ def squareZeroBlockEquiv [Module.Free ℤ K] [Module.Finite ℤ K]
         LinearMap.snd_apply, Fintype.linearCombination_apply, hbl, bl.sum_repr]
       abel)
 
-theorem squareZeroBlockEquiv_apply [Module.Free ℤ K] [Module.Finite ℤ K]
-    (D : Module.End ℤ K) (hD : D*D = 0) (hexact : LinearMap.ker D = LinearMap.range D)
+theorem squareZeroBlockEquiv_apply
+    (D : Module.End ℤ K)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
     (lifts : Fin r → K) (hlifts : ∀ i, (LinearMap.range D).mkQ (lifts i) = bq i)
     (x y : Fin r → ℤ) :
-    squareZeroBlockEquiv D hD hexact bq bl lifts hlifts (x,y) =
+    squareZeroBlockEquiv D bq bl lifts hlifts (x,y) =
       (∑ i, x i • lifts i) + ∑ i, y i • (bl i : K) := by
   change Fintype.linearCombination ℤ lifts x +
     Fintype.linearCombination ℤ (fun i => (bl i : K)) y = _
   rw [Fintype.linearCombination_apply, Fintype.linearCombination_apply]
 
-theorem squareZero_block [Module.Free ℤ K] [Module.Finite ℤ K]
+theorem squareZero_block
     (D : Module.End ℤ K) (hD : D*D = 0) (hexact : LinearMap.ker D = LinearMap.range D)
     {r : ℕ} (bq : Module.Basis (Fin r) ℤ (K ⧸ LinearMap.range D))
     (bl : Module.Basis (Fin r) ℤ (LinearMap.range D))
     (lifts : Fin r → K) (hlifts : ∀ i, (LinearMap.range D).mkQ (lifts i) = bq i) :
     let B := LinearMap.toMatrix bq bl (squareZeroDesc D hD)
-    let e := squareZeroBlockEquiv D hD hexact bq bl lifts hlifts
+    let e := squareZeroBlockEquiv D bq bl lifts hlifts
     IsUnit B.det ∧ (∀ x y, e.symm (D (e (x,y))) = (0,B.mulVec x)) ∧
       (∀ x y, e.symm ((1+D) (e (x,y))) = (x,B.mulVec x+y)) := by
   intro B e
@@ -482,7 +470,7 @@ def doubledSquareZero : Module.End ℤ (ℤ × ℤ) where
 theorem doubledSquareZero_counterexample :
     doubledSquareZero*doubledSquareZero = 0 ∧
     Module.finrank ℤ (LinearMap.range doubledSquareZero) = 1 ∧
-    ¬ Saturated (LinearMap.range doubledSquareZero) ∧
+    ¬ (LinearMap.range doubledSquareZero).toAddSubgroup.toAddSubmonoid.NSMulSaturated ∧
     Nonempty ((LinearMap.ker doubledSquareZero ⧸
       (LinearMap.range doubledSquareZero).comap (LinearMap.ker doubledSquareZero).subtype) ≃+ ZMod 2) := by
   have happ : ∀ x : ℤ × ℤ, doubledSquareZero x = (0, 2 * x.1) := fun _ => rfl
@@ -520,7 +508,8 @@ theorem doubledSquareZero_counterexample :
         rw [happ, happ]
     rw [← (LinearEquiv.ofBijective f hf).finrank_eq, Module.finrank_self]
   · intro h
-    have h2 := h 2 (by norm_num) (0, 1) ((hrange _).2 ⟨rfl, ⟨1, by simp⟩⟩)
+    have h2 := ((AddSubgroup.saturated_iff_zsmul.1 h) 2 (0, 1)
+      ((hrange _).2 ⟨rfl, ⟨1, by simp⟩⟩)).resolve_left (by norm_num)
     obtain ⟨-, ⟨c, hc⟩⟩ := (hrange _).1 h2
     omega
   · let f : LinearMap.ker doubledSquareZero →ₗ[ℤ] ZMod 2 :=
@@ -547,17 +536,16 @@ def squareZeroCharacter (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ)
     rw [LinearMap.mem_ker, ← LinearMap.comp_apply, h, LinearMap.zero_apply])
 
 /-- The inclusion `ker γ / im D → K / im D`. -/
-def squareZeroCharacterInclusion (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ)
-    (h : gamma.comp D = 0) :
+def squareZeroCharacterInclusion (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ) :
     (LinearMap.ker gamma ⧸ (LinearMap.range D).comap (LinearMap.ker gamma).subtype) →ₗ[ℤ]
       (K ⧸ LinearMap.range D) :=
   Submodule.mapQ _ _ (LinearMap.ker gamma).subtype le_rfl
 
-theorem squareZero_character_exact (D : Module.End ℤ K) (hD : D*D = 0)
+theorem squareZero_character_exact (D : Module.End ℤ K)
     (gamma : K →ₗ[ℤ] ℤ) (hgamma : Function.Surjective gamma) (h : gamma.comp D = 0) :
     LinearMap.range D ≤ LinearMap.ker gamma ∧
-    Function.Injective (squareZeroCharacterInclusion D gamma h) ∧
-    LinearMap.range (squareZeroCharacterInclusion D gamma h) = LinearMap.ker (squareZeroCharacter D gamma h) ∧
+    Function.Injective (squareZeroCharacterInclusion D gamma) ∧
+    LinearMap.range (squareZeroCharacterInclusion D gamma) = LinearMap.ker (squareZeroCharacter D gamma h) ∧
     Function.Surjective (squareZeroCharacter D gamma h) ∧
     (∀ x, squareZeroCharacter D gamma h ((LinearMap.range D).mkQ x) = gamma x) := by
   refine ⟨?_, ?_, ?_, ?_, fun x => rfl⟩
@@ -584,9 +572,8 @@ theorem squareZero_character_exact (D : Module.End ℤ K) (hD : D*D = 0)
     obtain ⟨x, hx⟩ := hgamma n
     exact ⟨(LinearMap.range D).mkQ x, hx⟩
 
-theorem squareZeroCharacterInclusion_mk (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ)
-    (h : gamma.comp D = 0) (x : LinearMap.ker gamma) :
-    squareZeroCharacterInclusion D gamma h
+theorem squareZeroCharacterInclusion_mk (D : Module.End ℤ K) (gamma : K →ₗ[ℤ] ℤ) (x : LinearMap.ker gamma) :
+    squareZeroCharacterInclusion D gamma
       (((LinearMap.range D).comap (LinearMap.ker gamma).subtype).mkQ x) =
         (LinearMap.range D).mkQ x := rfl
 

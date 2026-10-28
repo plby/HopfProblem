@@ -3,6 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
+import Mathlib.Data.Real.Basic
 import Mathlib.Topology.Bases
 import Mathlib.Topology.Constructions.SumProd
 import Mathlib.Topology.Compactness.Compact
@@ -544,5 +545,237 @@ theorem emptyGlueHomeomorph_inr [IsEmpty A] (y : Y) :
 end N11
 
 end ComplexManifold
+
+end
+
+/-! ### Maps between gluings -/
+
+noncomputable section
+
+universe u v w
+
+open Set Function Topology
+
+namespace Glue
+
+/-- A homeomorphism `K` of the exterior with `f₁ = K ∘ f₀` on the overlap induces, with the
+identity of the cap, a homeomorphism from the `f₀`-gluing to the `f₁`-gluing. -/
+def compatibleHomeomorph {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) :
+    _root_.Glue f₀ i ≃ₜ _root_.Glue f₁ i where
+  toFun := lift (fun x => inl f₁ i (K x)) (inr f₁ i) (fun b => by
+    rw [← h]; exact inl_eq_inr f₁ i b)
+  invFun := lift (fun x => inl f₀ i (K.symm x)) (inr f₀ i) (fun b => by
+    rw [h, Homeomorph.symm_apply_apply]; exact inl_eq_inr f₀ i b)
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk a =>
+      rcases a with x | y
+      · change inl f₀ i (K.symm (K x)) = inl f₀ i x
+        rw [Homeomorph.symm_apply_apply]
+      · rfl
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk a =>
+      rcases a with x | y
+      · change inl f₁ i (K (K.symm x)) = inl f₁ i x
+        rw [Homeomorph.apply_symm_apply]
+      · rfl
+  continuous_toFun := continuous_lift _ _ _ ((continuous_inl f₁ i).comp K.continuous)
+    (continuous_inr f₁ i)
+  continuous_invFun := continuous_lift _ _ _ ((continuous_inl f₀ i).comp K.symm.continuous)
+    (continuous_inr f₀ i)
+
+theorem compatibleHomeomorph_inl {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) (x : O) :
+    compatibleHomeomorph f₀ f₁ i K h (_root_.Glue.inl f₀ i x) = _root_.Glue.inl f₁ i (K x) :=
+  rfl
+
+theorem compatibleHomeomorph_inr {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace O] [TopologicalSpace C]
+    (f₀ f₁ : B → O) (i : B → C) (K : O ≃ₜ O) (h : ∀ b, f₁ b = K (f₀ b)) (x : C) :
+    compatibleHomeomorph f₀ f₁ i K h (_root_.Glue.inr f₀ i x) = _root_.Glue.inr f₁ i x :=
+  rfl
+
+/-- Gluing along an empty overlap is the disjoint union: the inverse of
+`ComplexManifold.emptyGlueHomeomorph` (whose topology on the overlap plays no role). -/
+def emptyGlueHomeomorph {B O C : Type*} [IsEmpty B] [TopologicalSpace O] [TopologicalSpace C]
+    (f : B → O) (i : B → C) : O ⊕ C ≃ₜ _root_.Glue f i :=
+  letI : TopologicalSpace B := ⊥
+  (ComplexManifold.emptyGlueHomeomorph (e := f) (f := i)).symm
+
+theorem emptyGlueHomeomorph_apply {B O C : Type*} [IsEmpty B] [TopologicalSpace O]
+    [TopologicalSpace C] (f : B → O) (i : B → C) (x : O ⊕ C) :
+    emptyGlueHomeomorph f i x = _root_.Glue.mk f i x :=
+  rfl
+
+/-- An agreement `f₁ = K ∘ f₀` on the inner part `r ≤ b` of an overlap parametrized by
+`A × (0, a)` holds on the part of the overlap lying in a subcap contained in `r < b`. -/
+theorem inner_agreement {A : Type u} {C : Type v} {O : Type w}
+    (B C' : Set C) (a b : ℝ) (param : B ≃ A × Ioo (0 : ℝ) a)
+    (f₀ f₁ : B → O) (K : O → O)
+    (hinner : ∀ y : B, ((param y).2 : ℝ) ≤ b → f₁ y = K (f₀ y))
+    (hsub : ∀ y : B, (y : C) ∈ C' → ((param y).2 : ℝ) < b) :
+    ∀ y : B, (y : C) ∈ C' → f₁ y = K (f₀ y) :=
+  fun y hy => hinner y (hsub y hy).le
+
+/-- Reparametrizing the overlap by a homeomorphism `s` moves it from the cap leg to the exterior
+leg of a gluing span: `Glue e (f ∘ s⁻¹) ≅ Glue (e ∘ s) f`, by the identity on both pieces. -/
+def reparamHomeomorph {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) :
+    _root_.Glue e (f ∘ s.symm) ≃ₜ _root_.Glue (e ∘ s) f where
+  toFun := lift (inl (e ∘ s) f) (inr (e ∘ s) f) (fun q => by
+    have := inl_eq_inr (e ∘ s) f (s.symm q)
+    simpa using this)
+  invFun := lift (inl e (f ∘ s.symm)) (inr e (f ∘ s.symm)) (fun q => by
+    have := inl_eq_inr e (f ∘ s.symm) (s q)
+    simpa using this)
+  left_inv z := by
+    induction z using Quot.ind with
+    | mk a => rcases a with x | y <;> rfl
+  right_inv z := by
+    induction z using Quot.ind with
+    | mk a => rcases a with x | y <;> rfl
+  continuous_toFun := continuous_lift _ _ _ (continuous_inl _ _) (continuous_inr _ _)
+  continuous_invFun := continuous_lift _ _ _ (continuous_inl _ _) (continuous_inr _ _)
+
+/-- In the gluing along `f ∘ s⁻¹` the cap point `f q` is attached to `e (s q)`. -/
+theorem reparam_forward {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (q : B) :
+    _root_.Glue.inr e (f ∘ s.symm) (f q) = _root_.Glue.inl e (f ∘ s.symm) (e (s q)) := by
+  have := inl_eq_inr e (f ∘ s.symm) (s q)
+  simp only [Function.comp_apply, Homeomorph.symm_apply_apply] at this
+  exact this.symm
+
+theorem reparamHomeomorph_inl {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (x : O) :
+    reparamHomeomorph e f s (_root_.Glue.inl e (f ∘ s.symm) x) = _root_.Glue.inl (e ∘ s) f x :=
+  rfl
+
+theorem reparamHomeomorph_inr {B : Type u} {O : Type v} {C : Type w}
+    [TopologicalSpace B] [TopologicalSpace O] [TopologicalSpace C]
+    (e : B → O) (f : B → C) (s : B ≃ₜ B) (x : C) :
+    reparamHomeomorph e f s (_root_.Glue.inr e (f ∘ s.symm) x) = _root_.Glue.inr (e ∘ s) f x :=
+  rfl
+
+/-! ### Comparing two gluings along an open embedding -/
+
+open Classical in
+/-- The cap side of the comparison of two gluings along `i`: a point `i z` of the overlap goes to
+the exterior point `K (e₀ z)`, every other point of the cap to itself. -/
+def capMap {A O C : Type*} (e₀ e₁ : A → O) (i : A → C) (K : O → O) (c : C) :
+    _root_.Glue e₁ i :=
+  if h : c ∈ Set.range i then _root_.Glue.inl e₁ i (K (e₀ h.choose)) else _root_.Glue.inr e₁ i c
+
+/-- On a point `i z` of the overlap the cap map is the exterior point `K (e₀ z)`. -/
+theorem capMap_apply {A O C : Type*} (e₀ e₁ : A → O) (i : A → C)
+    (hi : Function.Injective i) (K : O → O) (z : A) :
+    capMap e₀ e₁ i K (i z) = _root_.Glue.inl e₁ i (K (e₀ z)) := by
+  have h : i z ∈ Set.range i := Set.mem_range_self z
+  rw [capMap, dif_pos h, hi h.choose_spec]
+
+/-- Off the overlap the cap map is the inclusion of the cap. -/
+theorem capMap_of_not_mem {A O C : Type*} (e₀ e₁ : A → O) (i : A → C) (K : O → O)
+    {c : C} (hc : c ∉ Set.range i) : capMap e₀ e₁ i K c = _root_.Glue.inr e₁ i c := by
+  rw [capMap, dif_neg hc]
+
+/-- On a subcap `C'` over which `e₁ = K ∘ e₀`, the cap map is the inclusion of the cap. -/
+theorem capMap_of_mem {A O C : Type*} (e₀ e₁ : A → O) (i : A → C)
+    (hi : Function.Injective i) (K : O → O) (C' : Set C)
+    (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) {c : C} (hc : c ∈ C') :
+    capMap e₀ e₁ i K c = _root_.Glue.inr e₁ i c := by
+  by_cases hr : c ∈ Set.range i
+  · obtain ⟨z, rfl⟩ := hr
+    rw [capMap_apply e₀ e₁ i hi, ← h z hc]
+    exact _root_.Glue.inl_eq_inr e₁ i z
+  · exact capMap_of_not_mem e₀ e₁ i K hr
+
+/-- The cap map is continuous when `i` is an open embedding, `C = C' ∪ range i` with `C'` open
+and `e₁ = K ∘ e₀` over `C'`. -/
+theorem continuous_capMap {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
+    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (i : A → C)
+    (hi : IsOpenEmbedding i) (K : O ≃ₜ O) (C' : Set C) (hC' : IsOpen C')
+    (hcover : C' ∪ Set.range i = Set.univ) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) :
+    Continuous (capMap e₀ e₁ i K) := by
+  rw [continuous_iff_continuousAt]
+  intro c
+  by_cases hc : c ∈ C'
+  · refine (_root_.Glue.continuous_inr e₁ i).continuousAt.congr ?_
+    filter_upwards [hC'.mem_nhds hc] with c' hc'
+    exact (capMap_of_mem e₀ e₁ i hi.injective K C' h hc').symm
+  · have hr : c ∈ Set.range i := ((Set.mem_union _ _ _).mp (hcover ▸ Set.mem_univ c)).resolve_left hc
+    obtain ⟨z, rfl⟩ := hr
+    apply (hi.isInducing.continuousAt_iff' (x := z) (hi.isOpen_range.mem_nhds
+      (Set.mem_range_self _))).mp
+    have : capMap e₀ e₁ i K ∘ i = fun z => _root_.Glue.inl e₁ i (K (e₀ z)) := by
+      funext z
+      exact capMap_apply e₀ e₁ i hi.injective K z
+    rw [this]
+    exact ((_root_.Glue.continuous_inl e₁ i).comp (K.continuous.comp he₀)).continuousAt
+
+/-- Two gluings along an open embedding `i` of a cap `C = C' ∪ range i`, whose attachments agree
+up to a homeomorphism `K` of the exterior over the open subcap `C'`, are homeomorphic by `K` on
+the exterior and the identity on `C'`. -/
+def compareAlong {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
+    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (he₁ : Continuous e₁) (i : A → C)
+    (hi : IsOpenEmbedding i) (C' : Set C) (hC' : IsOpen C')
+    (hcover : C' ∪ Set.range i = Set.univ) (K : O ≃ₜ O) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z)) :
+    _root_.Glue e₀ i ≃ₜ _root_.Glue e₁ i where
+  toFun := _root_.Glue.lift (fun x => _root_.Glue.inl e₁ i (K x)) (capMap e₀ e₁ i K)
+    (fun z => (capMap_apply e₀ e₁ i hi.injective K z).symm)
+  invFun := _root_.Glue.lift (fun x => _root_.Glue.inl e₀ i (K.symm x)) (capMap e₁ e₀ i K.symm)
+    (fun z => (capMap_apply e₁ e₀ i hi.injective K.symm z).symm)
+  left_inv w := by
+    induction w using Quot.ind with
+    | mk a =>
+      rcases a with x | c
+      · change _root_.Glue.inl e₀ i (K.symm (K x)) = _root_.Glue.inl e₀ i x
+        rw [Homeomorph.symm_apply_apply]
+      · change _root_.Glue.lift _ _ _ (capMap e₀ e₁ i K c) = _root_.Glue.inr e₀ i c
+        by_cases hc : c ∈ Set.range i
+        · obtain ⟨z, rfl⟩ := hc
+          rw [capMap_apply e₀ e₁ i hi.injective, _root_.Glue.lift_inl,
+            Homeomorph.symm_apply_apply]
+          exact _root_.Glue.inl_eq_inr e₀ i z
+        · rw [capMap_of_not_mem e₀ e₁ i K hc, _root_.Glue.lift_inr,
+            capMap_of_not_mem e₁ e₀ i K.symm hc]
+  right_inv w := by
+    induction w using Quot.ind with
+    | mk a =>
+      rcases a with x | c
+      · change _root_.Glue.inl e₁ i (K (K.symm x)) = _root_.Glue.inl e₁ i x
+        rw [Homeomorph.apply_symm_apply]
+      · change _root_.Glue.lift _ _ _ (capMap e₁ e₀ i K.symm c) = _root_.Glue.inr e₁ i c
+        by_cases hc : c ∈ Set.range i
+        · obtain ⟨z, rfl⟩ := hc
+          rw [capMap_apply e₁ e₀ i hi.injective, _root_.Glue.lift_inl,
+            Homeomorph.apply_symm_apply]
+          exact _root_.Glue.inl_eq_inr e₁ i z
+        · rw [capMap_of_not_mem e₁ e₀ i K.symm hc, _root_.Glue.lift_inr,
+            capMap_of_not_mem e₀ e₁ i K hc]
+  continuous_toFun := _root_.Glue.continuous_lift _ _ _
+    ((_root_.Glue.continuous_inl e₁ i).comp K.continuous)
+    (continuous_capMap e₀ e₁ he₀ i hi K C' hC' hcover h)
+  continuous_invFun := _root_.Glue.continuous_lift _ _ _
+    ((_root_.Glue.continuous_inl e₀ i).comp K.symm.continuous)
+    (continuous_capMap e₁ e₀ he₁ i hi K.symm C' hC' hcover fun z hz => by
+      rw [h z hz, Homeomorph.symm_apply_apply])
+
+/-- The comparison homeomorphism is the identity on the subcap `C'`. -/
+theorem compareAlong_inr {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O]
+    [TopologicalSpace C] (e₀ e₁ : A → O) (he₀ : Continuous e₀) (he₁ : Continuous e₁) (i : A → C)
+    (hi : IsOpenEmbedding i) (C' : Set C) (hC' : IsOpen C')
+    (hcover : C' ∪ Set.range i = Set.univ) (K : O ≃ₜ O) (h : ∀ z, i z ∈ C' → e₁ z = K (e₀ z))
+    {c : C} (hc : c ∈ C') :
+    compareAlong e₀ e₁ he₀ he₁ i hi C' hC' hcover K h (_root_.Glue.inr e₀ i c) =
+      _root_.Glue.inr e₁ i c :=
+  capMap_of_mem e₀ e₁ i hi.injective K C' h hc
+
+end Glue
 
 end

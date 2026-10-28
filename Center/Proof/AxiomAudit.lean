@@ -151,6 +151,42 @@ import Center.Native.Complex.AnnularComparison
 import Center.Native.Complex.BoundaryClass
 import Center.Native.Complex.CuspReceipt
 import Center.Native.Complex.RelativeAttachment
+import Center.Native.Algebra.MappingTorusTranslations
+import Center.Native.Algebra.NoetherComplement.BaseData
+import Center.Native.Algebra.NoetherComplement.InnerEnd
+import Center.Native.Algebra.NoetherComplement.Character
+import Center.Native.Algebra.NoetherComplement.Coordinates
+import Center.Native.Algebra.NoetherComplement.Nonsplitting
+import Center.Native.Algebra.NoetherComplement.Forms
+import Center.Native.Algebra.NoetherComplement.FormDivisors
+import Center.Native.Algebra.NoetherComplement.OpenComparison
+import Center.Native.Algebra.NoetherComplement.FiniteCharts
+import Center.Native.Algebra.NoetherComplement.Deck
+import Center.Native.Algebra.NoetherComplement.KernelTorus
+import Center.Native.Algebra.NoetherComplement.Cusp
+import Center.Native.Algebra.NoetherComplement.Gauge
+import Center.Native.Algebra.NoetherComplement.GaugeGenerator
+import Center.Native.Algebra.NoetherComplement.GaugeImage
+import Center.Native.Algebra.NoetherComplement.Residues
+import Center.Native.Algebra.NoetherComplement.Collar
+import Center.Native.Algebra.NoetherComplement.PuncturedCap
+import Center.Native.Algebra.NoetherComplement.OverlapComparison
+import Center.Native.Algebra.NoetherComplement.CapComparison
+import Center.Native.Algebra.NoetherComplement.Reconstruction
+import Center.Native.Algebra.NoetherComplement.SmoothComparison
+import Center.Native.Algebra.NoetherComplement.Coherence
+import Center.Native.Algebra.NoetherComplement.EqualWinding
+import Center.Native.Algebra.NoetherComplement.MeridianDisc
+import Center.Native.Algebra.NoetherComplement.Meridian
+import Center.Native.Algebra.NoetherComplement.SignedCharge
+import Center.Native.Algebra.ProjectorExchangeCore
+import Center.Native.Algebra.NoetherComplement.CoreFlag
+import Center.Native.Algebra.NoetherComplement.CorePairing
+import Center.Native.Algebra.NoetherComplement.CoreInverse
+import Center.Native.Algebra.NoetherComplement.Nilpotents
+import Center.Native.Algebra.NoetherComplement.Nonfactorization
+import Center.Native.Algebra.NoetherComplement.NativeCarrier
+import Center.Native.Algebra.NoetherComplement
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -3050,3 +3086,922 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.C5RelativeFilledComparison.comparison
 #check @Center.Native.Complex.C5RelativeFilledComparison.restriction
 #print axioms Center.Native.Complex.C5RelativeFilledComparison.restriction
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B48) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.integerLattice
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integerLattice
+#check @Center.Native.Algebra.MappingTorusTranslations.mem_integerLattice
+#print axioms Center.Native.Algebra.MappingTorusTranslations.mem_integerLattice
+#check @Center.Native.Algebra.MappingTorusTranslations.realMonodromy
+#print axioms Center.Native.Algebra.MappingTorusTranslations.realMonodromy
+#check @Center.Native.Algebra.MappingTorusTranslations.realMonodromy_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.realMonodromy_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.integralMonodromy
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integralMonodromy
+#check @Center.Native.Algebra.MappingTorusTranslations.integralMonodromy_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.integralMonodromy_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeData
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeData
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeDiscrete
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeDiscrete
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeFull
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeFull
+#check @Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.latticeCoordinates_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.image_coordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.image_coordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.coinvariantCoordinates_mk
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B49) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates
+#check @Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.fibreCoordinates_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeHomeomorph_mk
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection
+#check @Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shearSection_apply
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_polynomial
+#check @Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_shear_agreement
+#check @Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+#print axioms Center.Native.Algebra.MappingTorusTranslations.shear_full_class
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B50) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation
+#check @Center.Native.Algebra.MappingTorusTranslations.native_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_classification
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTotalChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeChartedSpace
+#check @Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_chart_compatibility
+#check @Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
+#print axioms Center.Native.Algebra.MappingTorusTranslations.nativeTranslation_smooth
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B51) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.native_untwisting_polynomial
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_untwisting_polynomial
+#check @Center.Native.Algebra.MappingTorusTranslations.native_affineParam
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_affineParam
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B52) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.forward_attachment
+
+/-! ## `Center.Native.Algebra.MappingTorusTranslations` (B53) -/
+
+#check @Center.Native.Algebra.MappingTorusTranslations.attachment
+#print axioms Center.Native.Algebra.MappingTorusTranslations.attachment
+#check @Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#print axioms Center.Native.Algebra.MappingTorusTranslations.TranslationGluing
+#check @Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_gluing_comparison
+#check @Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
+#print axioms Center.Native.Algebra.MappingTorusTranslations.native_smooth_gluing_of_extension
+
+/-! ## Native exterior form: outputs added by the 2026-10-26 amendment (marked lattice extensions, B13) -/
+
+#check @Center.Native.Algebra.native_pfaffian
+#print axioms Center.Native.Algebra.native_pfaffian
+#check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+#print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
+
+/-! ## `Center.Native.Algebra.NoetherComplement.BaseData` (Noether complement B29) -/
+
+#check @Center.Native.Algebra.NoetherComplement.base_geometry
+#print axioms Center.Native.Algebra.NoetherComplement.base_geometry
+#check @Center.Native.Algebra.NoetherComplement.finite_input
+#print axioms Center.Native.Algebra.NoetherComplement.finite_input
+
+/-! ## `Center.Native.Algebra.NoetherComplement.InnerEnd` (Noether complement B30) -/
+
+#check @Center.Native.Algebra.NoetherComplement.native_inner_end
+#print axioms Center.Native.Algebra.NoetherComplement.native_inner_end
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Character` (Noether complement B31) -/
+
+#check @Center.Native.Algebra.NoetherComplement.signed_character_unique
+#print axioms Center.Native.Algebra.NoetherComplement.signed_character_unique
+#check @Center.Native.Algebra.NoetherComplement.kernelBasis
+#print axioms Center.Native.Algebra.NoetherComplement.kernelBasis
+#check @Center.Native.Algebra.NoetherComplement.kernelBasis_values
+#print axioms Center.Native.Algebra.NoetherComplement.kernelBasis_values
+#check @Center.Native.Algebra.NoetherComplement.kernel_primitive
+#print axioms Center.Native.Algebra.NoetherComplement.kernel_primitive
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Coordinates` (Noether complement B32) -/
+
+#check @Center.Native.Algebra.NoetherComplement.presentation
+#print axioms Center.Native.Algebra.NoetherComplement.presentation
+#check @Center.Native.Algebra.NoetherComplement.marked_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.marked_coordinates
+#check @Center.Native.Algebra.NoetherComplement.finite_norms
+#print axioms Center.Native.Algebra.NoetherComplement.finite_norms
+#check @Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_framing_coordinates
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Nonsplitting` (Noether complement B34) -/
+
+#check @Center.Native.Algebra.NoetherComplement.canonical_view
+#print axioms Center.Native.Algebra.NoetherComplement.canonical_view
+#check @Center.Native.Algebra.NoetherComplement.fixed_lattices
+#print axioms Center.Native.Algebra.NoetherComplement.fixed_lattices
+#check @Center.Native.Algebra.NoetherComplement.cocycle_infinite_order
+#print axioms Center.Native.Algebra.NoetherComplement.cocycle_infinite_order
+#check @Center.Native.Algebra.NoetherComplement.finite_factor_splittings
+#print axioms Center.Native.Algebra.NoetherComplement.finite_factor_splittings
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Forms` (Noether complement B35) -/
+
+#check @Center.Native.Algebra.NoetherComplement.signed_exterior
+#print axioms Center.Native.Algebra.NoetherComplement.signed_exterior
+
+/-! ## `Center.Native.Algebra.NoetherComplement.FormDivisors` (Noether complement B36) -/
+
+#check @Center.Native.Algebra.NoetherComplement.form_arithmetic
+#print axioms Center.Native.Algebra.NoetherComplement.form_arithmetic
+
+/-! ## `Center.Native.Algebra.NoetherComplement.OpenComparison` (Noether complement B37) -/
+
+#check @Center.Native.Algebra.NoetherComplement.SplitOpen
+#print axioms Center.Native.Algebra.NoetherComplement.SplitOpen
+#check @Center.Native.Algebra.NoetherComplement.SplitTorus
+#print axioms Center.Native.Algebra.NoetherComplement.SplitTorus
+#check @Center.Native.Algebra.NoetherComplement.splitTorusEquiv
+#print axioms Center.Native.Algebra.NoetherComplement.splitTorusEquiv
+#check @Center.Native.Algebra.NoetherComplement.splitTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.splitTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.split_open_over_base
+#print axioms Center.Native.Algebra.NoetherComplement.split_open_over_base
+
+/-! ## `Center.Native.Algebra.NoetherComplement.FiniteCharts` (Noether complement B38) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splitFiniteChart
+#print axioms Center.Native.Algebra.NoetherComplement.splitFiniteChart
+#check @Center.Native.Algebra.NoetherComplement.splitFiniteChart_mk
+#print axioms Center.Native.Algebra.NoetherComplement.splitFiniteChart_mk
+#check @Center.Native.Algebra.NoetherComplement.splitFiniteChart_embedding
+#print axioms Center.Native.Algebra.NoetherComplement.splitFiniteChart_embedding
+#check @Center.Native.Algebra.NoetherComplement.finite_lift_marks
+#print axioms Center.Native.Algebra.NoetherComplement.finite_lift_marks
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Deck` (Noether complement B39) -/
+
+#check @Center.Native.Algebra.NoetherComplement.actual_deck_torsion_free
+#print axioms Center.Native.Algebra.NoetherComplement.actual_deck_torsion_free
+#check @Center.Native.Algebra.NoetherComplement.actual_deck_nonsplit
+#print axioms Center.Native.Algebra.NoetherComplement.actual_deck_nonsplit
+#check @Center.Native.Algebra.NoetherComplement.character_values
+#print axioms Center.Native.Algebra.NoetherComplement.character_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.KernelTorus` (Noether complement B40) -/
+
+#check @Center.Native.Algebra.NoetherComplement.circleCharge
+#print axioms Center.Native.Algebra.NoetherComplement.circleCharge
+#check @Center.Native.Algebra.NoetherComplement.circleCharge_apply
+#print axioms Center.Native.Algebra.NoetherComplement.circleCharge_apply
+#check @Center.Native.Algebra.NoetherComplement.kernelTorusEquiv
+#print axioms Center.Native.Algebra.NoetherComplement.kernelTorusEquiv
+#check @Center.Native.Algebra.NoetherComplement.kernelTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.kernelTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.circleQuotient
+#print axioms Center.Native.Algebra.NoetherComplement.circleQuotient
+#check @Center.Native.Algebra.NoetherComplement.circleQuotient_mk
+#print axioms Center.Native.Algebra.NoetherComplement.circleQuotient_mk
+#check @Center.Native.Algebra.NoetherComplement.circle_affine_values
+#print axioms Center.Native.Algebra.NoetherComplement.circle_affine_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Cusp` (Noether complement B42) -/
+
+#check @Center.Native.Algebra.NoetherComplement.cuspPolynomial
+#print axioms Center.Native.Algebra.NoetherComplement.cuspPolynomial
+#check @Center.Native.Algebra.NoetherComplement.cusp_shift_values
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_shift_values
+#check @Center.Native.Algebra.NoetherComplement.cusp_polynomial_covariance
+#print axioms Center.Native.Algebra.NoetherComplement.cusp_polynomial_covariance
+#check @Center.Native.Algebra.NoetherComplement.negative_native_isotopy
+#print axioms Center.Native.Algebra.NoetherComplement.negative_native_isotopy
+#check @Center.Native.Algebra.NoetherComplement.no_constant_untwisting
+#print axioms Center.Native.Algebra.NoetherComplement.no_constant_untwisting
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Gauge` (Noether complement B45) -/
+
+#check @Center.Native.Algebra.NoetherComplement.globalRealAction
+#print axioms Center.Native.Algebra.NoetherComplement.globalRealAction
+#check @Center.Native.Algebra.NoetherComplement.globalIntegralAction
+#print axioms Center.Native.Algebra.NoetherComplement.globalIntegralAction
+#check @Center.Native.Algebra.NoetherComplement.global_action_values
+#print axioms Center.Native.Algebra.NoetherComplement.global_action_values
+#check @Center.Native.Algebra.NoetherComplement.globalData
+#print axioms Center.Native.Algebra.NoetherComplement.globalData
+#check @Center.Native.Algebra.NoetherComplement.GlobalTranslations
+#print axioms Center.Native.Algebra.NoetherComplement.GlobalTranslations
+#check @Center.Native.Algebra.NoetherComplement.cuspRestriction
+#print axioms Center.Native.Algebra.NoetherComplement.cuspRestriction
+#check @Center.Native.Algebra.NoetherComplement.cuspRestriction_apply
+#print axioms Center.Native.Algebra.NoetherComplement.cuspRestriction_apply
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass_containment
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass_containment
+
+/-! ## `Center.Native.Algebra.NoetherComplement.GaugeGenerator` (Noether complement B46) -/
+
+#check @Center.Native.Algebra.NoetherComplement.gaugeCocycle
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeCocycle
+#check @Center.Native.Algebra.NoetherComplement.gaugeCocycle_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeCocycle_values
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection_equivariant
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection_equivariant
+#check @Center.Native.Algebra.NoetherComplement.gaugeSection_charge
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeSection_charge
+#check @Center.Native.Algebra.NoetherComplement.gaugeTranslation
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation
+#check @Center.Native.Algebra.NoetherComplement.gaugeTranslation_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeTranslation_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.GaugeImage` (Noether complement B47) -/
+
+#check @Center.Native.Algebra.NoetherComplement.boundaryClass_range
+#print axioms Center.Native.Algebra.NoetherComplement.boundaryClass_range
+#check @Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeProductHomeomorph_values
+#check @Center.Native.Algebra.NoetherComplement.gauge_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.gauge_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_mk
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_mk
+#check @Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_base
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeOpenHomeomorph_base
+#check @Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.gaugeGluingHomeomorph_values
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Residues` (Noether complement B48) -/
+
+#check @Center.Native.Algebra.NoetherComplement.residueShear
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear
+#check @Center.Native.Algebra.NoetherComplement.residueShear_apply
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear_apply
+#check @Center.Native.Algebra.NoetherComplement.admissible_vectors
+#print axioms Center.Native.Algebra.NoetherComplement.admissible_vectors
+#check @Center.Native.Algebra.NoetherComplement.residueShear_preserves
+#print axioms Center.Native.Algebra.NoetherComplement.residueShear_preserves
+#check @Center.Native.Algebra.NoetherComplement.residue_orbit
+#print axioms Center.Native.Algebra.NoetherComplement.residue_orbit
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Collar` (Noether complement B49) -/
+
+#check @Center.Native.Algebra.NoetherComplement.collar_formula
+#print axioms Center.Native.Algebra.NoetherComplement.collar_formula
+#check @Center.Native.Algebra.NoetherComplement.collar_deck_label
+#print axioms Center.Native.Algebra.NoetherComplement.collar_deck_label
+#check @Center.Native.Algebra.NoetherComplement.retained_fan_rays
+#print axioms Center.Native.Algebra.NoetherComplement.retained_fan_rays
+
+/-! ## `Center.Native.Algebra.NoetherComplement.PuncturedCap` (Noether complement B50) -/
+
+#check @Center.Native.Algebra.NoetherComplement.nativeRadialCap
+#print axioms Center.Native.Algebra.NoetherComplement.nativeRadialCap
+#check @Center.Native.Algebra.NoetherComplement.nativeRadialCap_values
+#print axioms Center.Native.Algebra.NoetherComplement.nativeRadialCap_values
+#check @Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph_apply
+#print axioms Center.Native.Algebra.NoetherComplement.puncturedCapHomeomorph_apply
+
+/-! ## `Center.Native.Algebra.NoetherComplement.OverlapComparison` (Noether complement B52) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splitOverlapSetoid
+#print axioms Center.Native.Algebra.NoetherComplement.splitOverlapSetoid
+#check @Center.Native.Algebra.NoetherComplement.SplitMappingTorus
+#print axioms Center.Native.Algebra.NoetherComplement.SplitMappingTorus
+#check @Center.Native.Algebra.NoetherComplement.overlapComparison
+#print axioms Center.Native.Algebra.NoetherComplement.overlapComparison
+#check @Center.Native.Algebra.NoetherComplement.overlapComparison_mk
+#print axioms Center.Native.Algebra.NoetherComplement.overlapComparison_mk
+#check @Center.Native.Algebra.NoetherComplement.splitEnd
+#print axioms Center.Native.Algebra.NoetherComplement.splitEnd
+#check @Center.Native.Algebra.NoetherComplement.open_square
+#print axioms Center.Native.Algebra.NoetherComplement.open_square
+
+/-! ## `Center.Native.Algebra.NoetherComplement.CapComparison` (Noether complement B53) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splitCollar
+#print axioms Center.Native.Algebra.NoetherComplement.splitCollar
+#check @Center.Native.Algebra.NoetherComplement.splitShear
+#print axioms Center.Native.Algebra.NoetherComplement.splitShear
+#check @Center.Native.Algebra.NoetherComplement.cap_square
+#print axioms Center.Native.Algebra.NoetherComplement.cap_square
+#check @Center.Native.Algebra.NoetherComplement.splitShear_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.splitShear_conjugacy
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Reconstruction` (Noether complement B54) -/
+
+#check @Center.Native.Algebra.NoetherComplement.Reconstructed
+#print axioms Center.Native.Algebra.NoetherComplement.Reconstructed
+#check @Center.Native.Algebra.NoetherComplement.reconstructedProjection
+#print axioms Center.Native.Algebra.NoetherComplement.reconstructedProjection
+#check @Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph
+#print axioms Center.Native.Algebra.NoetherComplement.reconstructionHomeomorph
+#check @Center.Native.Algebra.NoetherComplement.reconstruction_values
+#print axioms Center.Native.Algebra.NoetherComplement.reconstruction_values
+#check @Center.Native.Algebra.NoetherComplement.reconstruction_unique
+#print axioms Center.Native.Algebra.NoetherComplement.reconstruction_unique
+
+/-! ## `Center.Native.Algebra.NoetherComplement.SmoothComparison` (Noether complement B55) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splitOpenCharts
+#print axioms Center.Native.Algebra.NoetherComplement.splitOpenCharts
+#check @Center.Native.Algebra.NoetherComplement.splitEmbeddings
+#print axioms Center.Native.Algebra.NoetherComplement.splitEmbeddings
+#check @Center.Native.Algebra.NoetherComplement.reconstructedZeroCharts
+#print axioms Center.Native.Algebra.NoetherComplement.reconstructedZeroCharts
+#check @Center.Native.Algebra.NoetherComplement.reconstructed_zero_smooth
+#print axioms Center.Native.Algebra.NoetherComplement.reconstructed_zero_smooth
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Coherence` (Noether complement B56) -/
+
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison_comp
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison_comp
+#check @Center.Native.Algebra.NoetherComplement.splittingComparison_identity
+#print axioms Center.Native.Algebra.NoetherComplement.splittingComparison_identity
+#check @Center.Native.Algebra.NoetherComplement.extraction_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.extraction_inverse
+
+/-! ## `Center.Native.Algebra.NoetherComplement.EqualWinding` (Noether complement B57) -/
+
+#check @Center.Native.Algebra.NoetherComplement.nativeFamilyTranslation
+#print axioms Center.Native.Algebra.NoetherComplement.nativeFamilyTranslation
+#check @Center.Native.Algebra.NoetherComplement.native_equal_winding
+#print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding
+#check @Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations
+#print axioms Center.Native.Algebra.NoetherComplement.native_equal_winding_piece_equations
+
+/-! ## `Center.Native.Algebra.NoetherComplement.MeridianDisc` (Noether complement B58) -/
+
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_chart
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_chart
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_continuous
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_continuous
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_height
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_height
+#check @Center.Native.Algebra.NoetherComplement.transverseDisc_boundary
+#print axioms Center.Native.Algebra.NoetherComplement.transverseDisc_boundary
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Meridian` (Noether complement B59) -/
+
+#check @Center.Native.Algebra.NoetherComplement.meridianLift
+#print axioms Center.Native.Algebra.NoetherComplement.meridianLift
+#check @Center.Native.Algebra.NoetherComplement.meridian_endpoint
+#print axioms Center.Native.Algebra.NoetherComplement.meridian_endpoint
+#check @Center.Native.Algebra.NoetherComplement.meridian_disc_boundary
+#print axioms Center.Native.Algebra.NoetherComplement.meridian_disc_boundary
+#check @Center.Native.Algebra.NoetherComplement.meridian_disc_fills
+#print axioms Center.Native.Algebra.NoetherComplement.meridian_disc_fills
+
+/-! ## `Center.Native.Algebra.NoetherComplement.SignedCharge` (Noether complement B60) -/
+
+#check @Center.Native.Algebra.NoetherComplement.geometric_charge
+#print axioms Center.Native.Algebra.NoetherComplement.geometric_charge
+#check @Center.Native.Algebra.NoetherComplement.signed_unit_framing
+#print axioms Center.Native.Algebra.NoetherComplement.signed_unit_framing
+
+/-! ## `Center.Native.Algebra.ProjectorExchangeCore`, `Center.Native.Algebra.NoetherComplement.CoreFlag`, `Center.Native.Algebra.NoetherComplement.CorePairing`, `Center.Native.Algebra.NoetherComplement.CoreInverse`, `Center.Native.Algebra.NoetherComplement.Nilpotents` (Noether complement B61_CORE) -/
+
+#check @Center.Native.Algebra.NoetherComplement.primitive_flag
+#print axioms Center.Native.Algebra.NoetherComplement.primitive_flag
+#check @Center.Native.Algebra.NoetherComplement.annihilator_flag
+#print axioms Center.Native.Algebra.NoetherComplement.annihilator_flag
+#check @Center.Native.ProjectorExchangeCore.V0
+#print axioms Center.Native.ProjectorExchangeCore.V0
+#check @Center.Native.ProjectorExchangeCore.gammaLine
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine
+#check @Center.Native.ProjectorExchangeCore.gammaInV0
+#print axioms Center.Native.ProjectorExchangeCore.gammaInV0
+#check @Center.Native.ProjectorExchangeCore.U_V
+#print axioms Center.Native.ProjectorExchangeCore.U_V
+#check @Center.Native.ProjectorExchangeCore.qV
+#print axioms Center.Native.ProjectorExchangeCore.qV
+#check @Center.Native.ProjectorExchangeCore.uV
+#print axioms Center.Native.ProjectorExchangeCore.uV
+#check @Center.Native.ProjectorExchangeCore.wV
+#print axioms Center.Native.ProjectorExchangeCore.wV
+#check @Center.Native.ProjectorExchangeCore.V0_span
+#print axioms Center.Native.ProjectorExchangeCore.V0_span
+#check @Center.Native.ProjectorExchangeCore.gammaLine_le_V0
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine_le_V0
+#check @Center.Native.ProjectorExchangeCore.V0_invariant
+#print axioms Center.Native.ProjectorExchangeCore.V0_invariant
+#check @Center.Native.ProjectorExchangeCore.gammaLine_invariant
+#print axioms Center.Native.ProjectorExchangeCore.gammaLine_invariant
+#check @Center.Native.ProjectorExchangeCore.basisV
+#print axioms Center.Native.ProjectorExchangeCore.basisV
+#check @Center.Native.ProjectorExchangeCore.basisV_apply
+#print axioms Center.Native.ProjectorExchangeCore.basisV_apply
+#check @Center.Native.ProjectorExchangeCore.basisV_coordinates
+#print axioms Center.Native.ProjectorExchangeCore.basisV_coordinates
+#check @Center.Native.ProjectorExchangeCore.freeUV
+#print axioms Center.Native.ProjectorExchangeCore.freeUV
+#check @Center.Native.ProjectorExchangeCore.finiteUV
+#print axioms Center.Native.ProjectorExchangeCore.finiteUV
+#check @Center.Native.ProjectorExchangeCore.finrank_UV
+#print axioms Center.Native.ProjectorExchangeCore.finrank_UV
+#check @Center.Native.ProjectorExchangeCore.actionV
+#print axioms Center.Native.ProjectorExchangeCore.actionV
+#check @Center.Native.ProjectorExchangeCore.actionV_quotient
+#print axioms Center.Native.ProjectorExchangeCore.actionV_quotient
+#check @Center.Native.ProjectorExchangeCore.K
+#print axioms Center.Native.ProjectorExchangeCore.K
+#check @Center.Native.ProjectorExchangeCore.deltaLine
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine
+#check @Center.Native.ProjectorExchangeCore.deltaInK
+#print axioms Center.Native.ProjectorExchangeCore.deltaInK
+#check @Center.Native.ProjectorExchangeCore.U_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.U_Lambda
+#check @Center.Native.ProjectorExchangeCore.qLambda
+#print axioms Center.Native.ProjectorExchangeCore.qLambda
+#check @Center.Native.ProjectorExchangeCore.euK
+#print axioms Center.Native.ProjectorExchangeCore.euK
+#check @Center.Native.ProjectorExchangeCore.ewK
+#print axioms Center.Native.ProjectorExchangeCore.ewK
+#check @Center.Native.ProjectorExchangeCore.deltaLine_le_K
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine_le_K
+#check @Center.Native.ProjectorExchangeCore.K_invariant
+#print axioms Center.Native.ProjectorExchangeCore.K_invariant
+#check @Center.Native.ProjectorExchangeCore.deltaLine_invariant
+#print axioms Center.Native.ProjectorExchangeCore.deltaLine_invariant
+#check @Center.Native.ProjectorExchangeCore.basisLambda
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda
+#check @Center.Native.ProjectorExchangeCore.basisLambda_apply
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda_apply
+#check @Center.Native.ProjectorExchangeCore.basisLambda_coordinates
+#print axioms Center.Native.ProjectorExchangeCore.basisLambda_coordinates
+#check @Center.Native.ProjectorExchangeCore.freeULambda
+#print axioms Center.Native.ProjectorExchangeCore.freeULambda
+#check @Center.Native.ProjectorExchangeCore.finiteULambda
+#print axioms Center.Native.ProjectorExchangeCore.finiteULambda
+#check @Center.Native.ProjectorExchangeCore.actionLambda
+#print axioms Center.Native.ProjectorExchangeCore.actionLambda
+#check @Center.Native.ProjectorExchangeCore.actionLambda_quotient
+#print axioms Center.Native.ProjectorExchangeCore.actionLambda_quotient
+#check @Center.Native.ProjectorExchangeCore.evaluation
+#print axioms Center.Native.ProjectorExchangeCore.evaluation
+#check @Center.Native.ProjectorExchangeCore.evaluation_quotient
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_quotient
+#check @Center.Native.ProjectorExchangeCore.evaluationEquiv
+#print axioms Center.Native.ProjectorExchangeCore.evaluationEquiv
+#check @Center.Native.ProjectorExchangeCore.evaluationEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.evaluationEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.evaluationRightEquiv
+#print axioms Center.Native.ProjectorExchangeCore.evaluationRightEquiv
+#check @Center.Native.ProjectorExchangeCore.evaluationRightEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.evaluationRightEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.evaluation_dual_basis
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_dual_basis
+#check @Center.Native.ProjectorExchangeCore.evaluation_invariant
+#print axioms Center.Native.ProjectorExchangeCore.evaluation_invariant
+#check @Center.Native.ProjectorExchangeCore.g3
+#print axioms Center.Native.ProjectorExchangeCore.g3
+#check @Center.Native.ProjectorExchangeCore.g4
+#print axioms Center.Native.ProjectorExchangeCore.g4
+#check @Center.Native.ProjectorExchangeCore.gInf
+#print axioms Center.Native.ProjectorExchangeCore.gInf
+#check @Center.Native.ProjectorExchangeCore.native_matrices
+#print axioms Center.Native.ProjectorExchangeCore.native_matrices
+#check @Center.Native.ProjectorExchangeCore.native_descent
+#print axioms Center.Native.ProjectorExchangeCore.native_descent
+#check @Center.Native.Algebra.NoetherComplement.intermediate_dual_matrices
+#print axioms Center.Native.Algebra.NoetherComplement.intermediate_dual_matrices
+#check @Center.Native.ProjectorExchangeCore.rotatedBasisLambda
+#print axioms Center.Native.ProjectorExchangeCore.rotatedBasisLambda
+#check @Center.Native.ProjectorExchangeCore.rotatedBasisLambda_apply
+#print axioms Center.Native.ProjectorExchangeCore.rotatedBasisLambda_apply
+#check @Center.Native.ProjectorExchangeCore.rotated_pairing_matrix
+#print axioms Center.Native.ProjectorExchangeCore.rotated_pairing_matrix
+#check @Center.Native.ProjectorExchangeCore.native_dual_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_dual_transport
+#check @Center.Native.ProjectorExchangeCore.native_rotated_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_rotated_transport
+#check @Center.Native.ProjectorExchangeCore.pullbackV
+#print axioms Center.Native.ProjectorExchangeCore.pullbackV
+#check @Center.Native.ProjectorExchangeCore.native_pullback_matrix
+#print axioms Center.Native.ProjectorExchangeCore.native_pullback_matrix
+#check @Center.Native.ProjectorExchangeCore.native_full_transport
+#print axioms Center.Native.ProjectorExchangeCore.native_full_transport
+#check @Center.Native.ProjectorExchangeCore.n
+#print axioms Center.Native.ProjectorExchangeCore.n
+#check @Center.Native.ProjectorExchangeCore.P
+#print axioms Center.Native.ProjectorExchangeCore.P
+#check @Center.Native.ProjectorExchangeCore.F
+#print axioms Center.Native.ProjectorExchangeCore.F
+#check @Center.Native.ProjectorExchangeCore.nativePair
+#print axioms Center.Native.ProjectorExchangeCore.nativePair
+#check @Center.Native.ProjectorExchangeCore.native_recovery
+#print axioms Center.Native.ProjectorExchangeCore.native_recovery
+#check @Center.Native.ProjectorExchangeCore.native_pair_unique
+#print axioms Center.Native.ProjectorExchangeCore.native_pair_unique
+#check @Center.Native.ProjectorExchangeCore.native_pair_matrices
+#print axioms Center.Native.ProjectorExchangeCore.native_pair_matrices
+#check @Center.Native.ProjectorExchangeCore.native_representation_injective
+#print axioms Center.Native.ProjectorExchangeCore.native_representation_injective
+#check @Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv
+#print axioms Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv
+#check @Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv_apply
+#print axioms Center.Native.ProjectorExchangeCore.nativeAlgebraEquiv_apply
+#check @Center.Native.ProjectorExchangeCore.rangeBasisV
+#print axioms Center.Native.ProjectorExchangeCore.rangeBasisV
+#check @Center.Native.ProjectorExchangeCore.rangeBasisV_apply
+#print axioms Center.Native.ProjectorExchangeCore.rangeBasisV_apply
+#check @Center.Native.Algebra.NoetherComplement.native_primitive_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.native_primitive_inverse
+#check @Center.Native.ProjectorExchangeCore.orientationV
+#print axioms Center.Native.ProjectorExchangeCore.orientationV
+#check @Center.Native.ProjectorExchangeCore.orientationV_apply
+#print axioms Center.Native.ProjectorExchangeCore.orientationV_apply
+#check @Center.Native.ProjectorExchangeCore.orientationV_sign
+#print axioms Center.Native.ProjectorExchangeCore.orientationV_sign
+#check @Center.Native.ProjectorExchangeCore.native_all_intertwiners
+#print axioms Center.Native.ProjectorExchangeCore.native_all_intertwiners
+#check @Center.Native.ProjectorExchangeCore.native_two_isomorphisms
+#print axioms Center.Native.ProjectorExchangeCore.native_two_isomorphisms
+#check @Center.Native.ProjectorExchangeCore.native_neg_determinant
+#print axioms Center.Native.ProjectorExchangeCore.native_neg_determinant
+#check @Center.Native.ProjectorExchangeCore.native_oriented_conjugacy
+#print axioms Center.Native.ProjectorExchangeCore.native_oriented_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.nilpotent_values
+#print axioms Center.Native.Algebra.NoetherComplement.nilpotent_values
+#check @Center.Native.ProjectorExchangeCore.N_V
+#print axioms Center.Native.ProjectorExchangeCore.N_V
+#check @Center.Native.ProjectorExchangeCore.descendedNV
+#print axioms Center.Native.ProjectorExchangeCore.descendedNV
+#check @Center.Native.ProjectorExchangeCore.N_V_preserves
+#print axioms Center.Native.ProjectorExchangeCore.N_V_preserves
+#check @Center.Native.ProjectorExchangeCore.descendedNV_quotient
+#print axioms Center.Native.ProjectorExchangeCore.descendedNV_quotient
+#check @Center.Native.ProjectorExchangeCore.native_peripheral_sign
+#print axioms Center.Native.ProjectorExchangeCore.native_peripheral_sign
+#check @Center.Native.ProjectorExchangeCore.fullT2
+#print axioms Center.Native.ProjectorExchangeCore.fullT2
+#check @Center.Native.ProjectorExchangeCore.fullA2
+#print axioms Center.Native.ProjectorExchangeCore.fullA2
+#check @Center.Native.ProjectorExchangeCore.N_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.N_Lambda
+#check @Center.Native.ProjectorExchangeCore.native_fixed_witnesses
+#print axioms Center.Native.ProjectorExchangeCore.native_fixed_witnesses
+#check @Center.Native.ProjectorExchangeCore.native_full_square_obstruction
+#print axioms Center.Native.ProjectorExchangeCore.native_full_square_obstruction
+#check @Center.Native.ProjectorExchangeCore.native_scalar_obstruction
+#print axioms Center.Native.ProjectorExchangeCore.native_scalar_obstruction
+#check @Center.Native.ProjectorExchangeCore.native_nilpotent_ranks
+#print axioms Center.Native.ProjectorExchangeCore.native_nilpotent_ranks
+#check @Center.Native.ProjectorExchangeCore.native_rank_obstruction_V
+#print axioms Center.Native.ProjectorExchangeCore.native_rank_obstruction_V
+#check @Center.Native.ProjectorExchangeCore.native_rank_obstruction_Lambda
+#print axioms Center.Native.ProjectorExchangeCore.native_rank_obstruction_Lambda
+#check @Center.Native.ProjectorExchangeCore.native_exact_orders
+#print axioms Center.Native.ProjectorExchangeCore.native_exact_orders
+#check @Center.Native.ProjectorExchangeCore.native_peripheral_zpow
+#print axioms Center.Native.ProjectorExchangeCore.native_peripheral_zpow
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep
+#check @Center.Native.ProjectorExchangeCore.actionV_eq_generic
+#print axioms Center.Native.ProjectorExchangeCore.actionV_eq_generic
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep_apply
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep_apply
+#check @Center.Native.ProjectorExchangeCore.nativeCoordinateRep_surjective
+#print axioms Center.Native.ProjectorExchangeCore.nativeCoordinateRep_surjective
+#check @Center.Native.ProjectorExchangeCore.nativeKilledWord
+#print axioms Center.Native.ProjectorExchangeCore.nativeKilledWord
+#check @Center.Native.ProjectorExchangeCore.native_killed_word
+#print axioms Center.Native.ProjectorExchangeCore.native_killed_word
+
+/-! ## `Center.Native.Algebra.NoetherComplement.Nonfactorization` (Noether complement B70) -/
+
+#check @Center.Native.Algebra.NoetherComplement.full_killed_word_matrix
+#print axioms Center.Native.Algebra.NoetherComplement.full_killed_word_matrix
+#check @Center.Native.Algebra.NoetherComplement.full_nonfactorization
+#print axioms Center.Native.Algebra.NoetherComplement.full_nonfactorization
+#check @Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
+#print axioms Center.Native.Algebra.NoetherComplement.full_functorial_obstruction
+
+/-! ## `Center.Native.Algebra.NoetherComplement.NativeCarrier` (Noether complement B71) -/
+
+#check @Center.Native.Algebra.NoetherComplement.retained_carrier
+#print axioms Center.Native.Algebra.NoetherComplement.retained_carrier
+#check @Center.Native.Algebra.NoetherComplement.retained_zero_signed
+#print axioms Center.Native.Algebra.NoetherComplement.retained_zero_signed
+
+/-! ## `Center.Native.Algebra.NoetherComplement` (Noether complement B72) -/
+
+#check @Center.Native.Algebra.NoetherComplement.Export
+#print axioms Center.Native.Algebra.NoetherComplement.Export
+#check @Center.Native.Algebra.NoetherComplement.nativeNoetherComplement
+#print axioms Center.Native.Algebra.NoetherComplement.nativeNoetherComplement
+#check @Center.Native.Algebra.NoetherComplement.native_noether_complement
+#print axioms Center.Native.Algebra.NoetherComplement.native_noether_complement
+#check @Center.Native.Algebra.NoetherComplement.Export.mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.mk
+#check @Center.Native.Algebra.NoetherComplement.Export.signedCharacter
+#print axioms Center.Native.Algebra.NoetherComplement.Export.signedCharacter
+#check @Center.Native.Algebra.NoetherComplement.Export.signedCharacter_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.signedCharacter_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.kernelLattice
+#print axioms Center.Native.Algebra.NoetherComplement.Export.kernelLattice
+#check @Center.Native.Algebra.NoetherComplement.Export.kernelLattice_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.kernelLattice_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.kernelRepresentation
+#print axioms Center.Native.Algebra.NoetherComplement.Export.kernelRepresentation
+#check @Center.Native.Algebra.NoetherComplement.Export.kernelRepresentation_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.kernelRepresentation_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.markedExtension
+#print axioms Center.Native.Algebra.NoetherComplement.Export.markedExtension
+#check @Center.Native.Algebra.NoetherComplement.Export.markedExtension_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.markedExtension_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.markedPresentation
+#print axioms Center.Native.Algebra.NoetherComplement.Export.markedPresentation
+#check @Center.Native.Algebra.NoetherComplement.Export.markedPresentation_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.markedPresentation_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.extensionCocycle
+#print axioms Center.Native.Algebra.NoetherComplement.Export.extensionCocycle
+#check @Center.Native.Algebra.NoetherComplement.Export.extensionCocycle_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.extensionCocycle_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.finiteCharges
+#print axioms Center.Native.Algebra.NoetherComplement.Export.finiteCharges
+#check @Center.Native.Algebra.NoetherComplement.Export.finiteCharges_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.finiteCharges_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.finiteMarks
+#print axioms Center.Native.Algebra.NoetherComplement.Export.finiteMarks
+#check @Center.Native.Algebra.NoetherComplement.Export.finiteMarks_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.finiteMarks_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.canonicalPresentation
+#print axioms Center.Native.Algebra.NoetherComplement.Export.canonicalPresentation
+#check @Center.Native.Algebra.NoetherComplement.Export.canonicalPresentation_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.canonicalPresentation_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.exteriorGenerator
+#print axioms Center.Native.Algebra.NoetherComplement.Export.exteriorGenerator
+#check @Center.Native.Algebra.NoetherComplement.Export.exteriorGenerator_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.exteriorGenerator_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.cohomologyForm
+#print axioms Center.Native.Algebra.NoetherComplement.Export.cohomologyForm
+#check @Center.Native.Algebra.NoetherComplement.Export.cohomologyForm_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.cohomologyForm_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.homologyForm
+#print axioms Center.Native.Algebra.NoetherComplement.Export.homologyForm
+#check @Center.Native.Algebra.NoetherComplement.Export.homologyForm_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.homologyForm_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.affineShift
+#print axioms Center.Native.Algebra.NoetherComplement.Export.affineShift
+#check @Center.Native.Algebra.NoetherComplement.Export.affineShift_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.affineShift_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.untwistingPolynomial
+#print axioms Center.Native.Algebra.NoetherComplement.Export.untwistingPolynomial
+#check @Center.Native.Algebra.NoetherComplement.Export.untwistingPolynomial_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.untwistingPolynomial_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.fullWinding
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullWinding
+#check @Center.Native.Algebra.NoetherComplement.Export.fullWinding_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullWinding_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.retainedCap
+#print axioms Center.Native.Algebra.NoetherComplement.Export.retainedCap
+#check @Center.Native.Algebra.NoetherComplement.Export.retainedCap_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.retainedCap_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.retainedCollar
+#print axioms Center.Native.Algebra.NoetherComplement.Export.retainedCollar
+#check @Center.Native.Algebra.NoetherComplement.Export.retainedCollar_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.retainedCollar_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.cohomologyCore
+#print axioms Center.Native.Algebra.NoetherComplement.Export.cohomologyCore
+#check @Center.Native.Algebra.NoetherComplement.Export.cohomologyCore_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.cohomologyCore_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.homologyCore
+#print axioms Center.Native.Algebra.NoetherComplement.Export.homologyCore
+#check @Center.Native.Algebra.NoetherComplement.Export.homologyCore_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.homologyCore_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.coreProjector
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreProjector
+#check @Center.Native.Algebra.NoetherComplement.Export.coreProjector_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreProjector_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.coreExchange
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreExchange
+#check @Center.Native.Algebra.NoetherComplement.Export.coreExchange_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreExchange_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.coreNilpotent
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreNilpotent
+#check @Center.Native.Algebra.NoetherComplement.Export.coreNilpotent_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.coreNilpotent_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.fullHomologyNilpotent
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullHomologyNilpotent
+#check @Center.Native.Algebra.NoetherComplement.Export.fullHomologyNilpotent_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullHomologyNilpotent_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.fullCohomologyNilpotent
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullCohomologyNilpotent
+#check @Center.Native.Algebra.NoetherComplement.Export.fullCohomologyNilpotent_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.fullCohomologyNilpotent_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.modularQuotient
+#print axioms Center.Native.Algebra.NoetherComplement.Export.modularQuotient
+#check @Center.Native.Algebra.NoetherComplement.Export.modularQuotient_eq
+#print axioms Center.Native.Algebra.NoetherComplement.Export.modularQuotient_eq
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N29_base_geometry
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N29_base_geometry
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N29_finite_input
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N29_finite_input
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N30_native_inner_end
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N30_native_inner_end
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N31_signed_character_unique
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N31_signed_character_unique
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N31_kernelBasis_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N31_kernelBasis_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N31_kernel_primitive
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N31_kernel_primitive
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N32_marked_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N32_marked_coordinates
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N32_finite_norms
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N32_finite_norms
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N32_cusp_framing_coordinates
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N32_cusp_framing_coordinates
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N34_canonical_view
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N34_canonical_view
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N34_fixed_lattices
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N34_fixed_lattices
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N34_cocycle_infinite_order
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N34_cocycle_infinite_order
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N34_finite_factor_splittings
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N34_finite_factor_splittings
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N35_signed_exterior
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N35_signed_exterior
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N36_form_arithmetic
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N36_form_arithmetic
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N37_splitTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N37_splitTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N37_split_open_over_base
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N37_split_open_over_base
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N38_splitFiniteChart_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N38_splitFiniteChart_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N38_splitFiniteChart_embedding
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N38_splitFiniteChart_embedding
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N38_finite_lift_marks
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N38_finite_lift_marks
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N39_actual_deck_torsion_free
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N39_actual_deck_torsion_free
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N39_actual_deck_nonsplit
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N39_actual_deck_nonsplit
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N39_character_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N39_character_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circleCharge_apply
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circleCharge_apply
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N40_kernelTorusEquiv_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N40_kernelTorusEquiv_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circleQuotient_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circleQuotient_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circle_affine_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N40_circle_affine_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N42_cusp_shift_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N42_cusp_shift_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N42_cusp_polynomial_covariance
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N42_cusp_polynomial_covariance
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N42_negative_native_isotopy
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N42_negative_native_isotopy
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N42_no_constant_untwisting
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N42_no_constant_untwisting
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N45_global_action_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N45_global_action_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N45_cuspRestriction_apply
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N45_cuspRestriction_apply
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N45_boundaryClass_containment
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N45_boundaryClass_containment
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeCocycle_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeCocycle_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeSection_equivariant
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeSection_equivariant
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeSection_charge
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeSection_charge
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeTranslation_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N46_gaugeTranslation_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_boundaryClass_range
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_boundaryClass_range
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeProductHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeProductHomeomorph_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gauge_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gauge_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeOpenHomeomorph_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeOpenHomeomorph_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeOpenHomeomorph_base
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeOpenHomeomorph_base
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeGluingHomeomorph_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N47_gaugeGluingHomeomorph_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residueShear_apply
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residueShear_apply
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N48_admissible_vectors
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N48_admissible_vectors
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residueShear_preserves
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residueShear_preserves
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residue_orbit
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N48_residue_orbit
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N49_collar_formula
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N49_collar_formula
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N49_collar_deck_label
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N49_collar_deck_label
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N49_retained_fan_rays
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N49_retained_fan_rays
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N50_nativeRadialCap_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N50_nativeRadialCap_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N50_puncturedCapHomeomorph_apply
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N50_puncturedCapHomeomorph_apply
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N52_overlapComparison_mk
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N52_overlapComparison_mk
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N52_open_square
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N52_open_square
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N53_cap_square
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N53_cap_square
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N53_splitShear_conjugacy
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N53_splitShear_conjugacy
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N54_reconstruction_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N54_reconstruction_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N54_reconstruction_unique
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N54_reconstruction_unique
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N55_splitEmbeddings
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N55_splitEmbeddings
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N55_reconstructed_zero_smooth
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N55_reconstructed_zero_smooth
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N56_splittingComparison_comp
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N56_splittingComparison_comp
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N56_splittingComparison_identity
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N56_splittingComparison_identity
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N56_extraction_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N56_extraction_inverse
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N57_native_equal_winding
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N57_native_equal_winding
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N57_native_equal_winding_piece_equations
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N57_native_equal_winding_piece_equations
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_chart
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_chart
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_continuous
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_continuous
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_height
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_height
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_boundary
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N58_transverseDisc_boundary
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_endpoint
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_endpoint
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_disc_boundary
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_disc_boundary
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_disc_fills
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N59_meridian_disc_fills
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N60_geometric_charge
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N60_geometric_charge
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N60_signed_unit_framing
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N60_signed_unit_framing
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N61_primitive_flag
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N61_primitive_flag
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N61_annihilator_flag
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N61_annihilator_flag
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N63_intermediate_dual_matrices
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N63_intermediate_dual_matrices
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N65_native_primitive_inverse
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N65_native_primitive_inverse
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N66_nilpotent_values
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N66_nilpotent_values
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_killed_word_matrix
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_killed_word_matrix
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_nonfactorization
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_nonfactorization
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_functorial_obstruction
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N70_full_functorial_obstruction
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N71_retained_carrier
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N71_retained_carrier
+#check @Center.Native.Algebra.NoetherComplement.Export.certificate_N71_retained_zero_signed
+#print axioms Center.Native.Algebra.NoetherComplement.Export.certificate_N71_retained_zero_signed
+#check @Center.Native.Algebra.NoetherComplement.Export.core_surjective
+#print axioms Center.Native.Algebra.NoetherComplement.Export.core_surjective
+#check @Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful
+#print axioms Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful

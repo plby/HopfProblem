@@ -15,7 +15,12 @@ import Unused.AlgebraicTopology.SingularCochains.RelativeCup
 import Unused.AlgebraicTopology.SingularHomology.OrientedPolygon
 import Unused.AlgebraicTopology.SingularHomology.ProjectiveLineCylinder
 import Unused.RepresentationTheory.CyclicIntegralAlgebra
+import Unused.Algebra.MarkedLatticeExtensions.Basic
 import Unused.Algebra.MarkedLatticeExtensions.Quotients
+import Unused.GroupTheory.AffineLatticeExtension.Basic
+import Unused.GroupTheory.AffineLatticeExtension.Classification
+import Unused.LinearAlgebra.SquareZero.Quotient
+import Unused.LinearAlgebra.ExteriorPower.VolumeDuality
 import Unused.Center.Native.CuspFibre.CollapseEdges
 import Unused.Center.Native.CuspFibre.CollapseFormula
 import Unused.Center.Native.CuspFibre.CollapsePeriods
@@ -27,6 +32,20 @@ import Unused.Topology.Dimension.CubeBoundaryThreeCells
 import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Unused.Topology.Collar.Extension
+import Unused.Topology.MappingTorus.LatticeModelManifold
+import Unused.Topology.MappingTorus.TranslationDefect
+import Unused.Topology.MappingTorus.TranslationCollar
+import Unused.Topology.Gluing.OpenEmbedding
+import Unused.Geometry.Manifold.Gluing.OpenEmbedding
+import Unused.Topology.Equivariant.AffineSections
+import Unused.RepresentationTheory.CyclicFreeProductPositive
+import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
+import Unused.GroupTheory.AffineLatticeExtension.PositiveRealization
+import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
+import Unused.Topology.MappingTorus.Compact
+import Unused.Topology.MappingTorus.RadialTranslation
+import Unused.Topology.MappingTorus.RadialCap
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -74,12 +93,39 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Center/reports/native/CF2-STAGE6.md`).
 * `Unused.Center.Native.CuspFibre.PolygonClass`: a dead helper of the CF2 polygon class
   (same receipt).
+* `Unused.Algebra.MarkedLatticeExtensions.Basic`: the finite freeness of the total group `K × ℤ`
+  of a reconstructed marked extension, given by the two product instances (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
 * `Unused.Algebra.MarkedLatticeExtensions.Quotients`,
   `Unused.Center.Native.Algebra.AffineDeckComparison`: four defining-equation lemmas of the
   lattice tori and of the native deck realization that nothing uses (receipt
   `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`).
+* `Unused.GroupTheory.AffineLatticeExtension.Basic`: the values of the real extensions on pure
+  tensors, which are Mathlib's `map_tmul`/`congr_tmul` (receipt
+  `Lib/reports/algebra-K1/ALGEBRA-K1-STAGE6.md`, "Amendment packet 2026-10-26").
+* `Unused.GroupTheory.AffineLatticeExtension.Classification`: the transport `cyclicCongr` of the
+  free products for equal orders with its four lemmas (Mathlib's `MulEquiv.cast`), and the integer
+  cancellation helper of the torsion theorem (same receipt).
+* `Unused.LinearAlgebra.SquareZero.Quotient`: the saturation predicate `Saturated` of integral
+  submodules, which is Mathlib's `AddSubmonoid.NSMulSaturated` (same receipt).
+* `Unused.LinearAlgebra.ExteriorPower.VolumeDuality`: the vanishing diagonal of the matrix of an
+  alternating form, no longer used by the scaled inverse (same receipt).
 * `Unused.Topology.Dimension.CubeBoundaryThreeCells`: the dead lemmas of the pieces of
   `Lib.Topology.Dimension.CubeBoundaryThreeCells` (receipt `Lib/reports/unused/cube3.md`).
+* `Unused.Topology.Collar.Extension`: the inverse of an extension by the identity, from
+  `Lib.Topology.Collar.Extension` (same receipt as the next item).
+* `Unused.Topology.MappingTorus.LatticeModelManifold`,
+  `Unused.Topology.MappingTorus.TranslationDefect`,
+  `Unused.Topology.MappingTorus.TranslationCollar`: six dead unfolding lemmas of the corresponding
+  `Lib.Topology.MappingTorus` files, moved out of the mapping-torus translation packet (receipt
+  `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Review fixes 2026-10-26").
+* `Unused.Topology.Gluing.OpenEmbedding`, `Unused.Geometry.Manifold.Gluing.OpenEmbedding`: the
+  gluing along an open subcap, its identification with the full gluing and the comparison of two
+  gluings obtained through it, continuous and smooth (with verbatim copies of two private lemmas
+  of the smooth source file), superseded by `Glue.compareAlong` (receipt
+  `Lib/reports/algebra-K3/ALGEBRA-K3-STAGE6.md`, "Amendment packet 2026-10-27").
+* `Unused.Topology.Equivariant.AffineSections`: the affine interpolation of two equivariant
+  sections and of two smooth maps, from `Lib.Topology.Equivariant.AffineSections` (same receipt).
 * `Unused.Geometry.Complex.*`: the retired declarations of the holomorphic torus families, one
   module per source file of `Lib.Geometry.Complex`, together with the verbatim source text of
   replaced proofs and representations (receipt `Lib/reports/complex-C2/COMPLEX-C2-STAGE6.md`).
@@ -87,4 +133,11 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Unused.Analysis.Complex.RiemannMapping.TriangleQuotient`: the dead helpers of the native
   period-plane packet, one module per source file (receipt
   `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`, "Review fixes 2026-10-26").
+* `Unused.RepresentationTheory.CyclicFreeProductPositive`,
+  `Unused.GroupTheory.AffineLatticeExtension.{PositiveOrder,PositiveRealization,PositiveFreeness}`,
+  `Unused.Topology.MappingTorus.Compact`: the positive-order copy of the affine lattice extension
+  of a cyclic free product and the compactness of mapping tori, whole files moved from `Lib`
+  (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
+* `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
+  radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
 -/
