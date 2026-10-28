@@ -81,3 +81,29 @@ Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked
 
 Final gate at 160bc3da: comprehensive build, chain, census, isolation, diff-check and closure all
 green (receipt "Final check and closure lines").
+
+## N47 amendment packet 2026-10-28 (ledger 8681fea9…)
+
+Model: codex (xhigh). Base: `bfe3ccb8`; branch: `seat/stage6-algebra-K7-N47`.
+
+### Done
+
+- Verified all three frozen hashes, the base, and landed K6 amendment.
+- Checked all named proof APIs and existing signature dependencies: 291 checks, exit 0;
+  verbatim certificate in `N47_SUPPLIER_SIGNATURES.txt`.
+
+- B47F: complete in this commit (`Generating conjugates of free-product factors`).
+  Focused build: 1159 jobs; two importing checks and two standard axiom lists.
+
+### In progress
+
+- B47R: local positive-meridian endpoint and conjugation invariance.
+
+### Next
+
+- Implement B47R, then B47a and B47b, one green commit each.
+- Complete comprehensive gate, chain, census, isolation and four closure checks.
+
+### Blocked
+
+None. The historical N47 return above is superseded by the frozen amendment.

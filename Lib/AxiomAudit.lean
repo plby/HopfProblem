@@ -16180,3 +16180,9 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.power_not_covering
 #check @RiemannSurface.restrict_free_locus
 #print axioms RiemannSurface.restrict_free_locus
+
+/-! ## Generating conjugates of free-product factors -/
+#check @Monoid.Coprod.conjugate_factors_generate_iff
+#print axioms Monoid.Coprod.conjugate_factors_generate_iff
+#check @Monoid.Coprod.surjective_factorwise_conjugate_is_inner
+#print axioms Monoid.Coprod.surjective_factorwise_conjugate_is_inner

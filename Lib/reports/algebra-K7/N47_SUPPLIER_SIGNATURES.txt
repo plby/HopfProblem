@@ -1,0 +1,636 @@
+Actual supplier signatures at bfe3ccb824f54356f4b87fec5fd4a064a7de2ea7
+Model: codex (xhigh). Checked 2026-10-28.
+291 #check commands, exit 0.
+
+@Monoid.Coprod.lift : {M : Type u_1} →
+  {N : Type u_2} →
+    {P : Type u_3} →
+      [inst : MulOneClass M] →
+        [inst_1 : MulOneClass N] → [inst_2 : Monoid P] → (M →* P) → (N →* P) → Monoid.Coprod M N →* P
+@Monoid.Coprod.hom_ext : ∀ {M : Type u_1} {N : Type u_2} {P : Type u_3} [inst : MulOneClass M] [inst_1 : MulOneClass N]
+  [inst_2 : MulOneClass P] {f g : Monoid.Coprod M N →* P},
+  f.comp Monoid.Coprod.inl = g.comp Monoid.Coprod.inl → f.comp Monoid.Coprod.inr = g.comp Monoid.Coprod.inr → f = g
+@Monoid.CoprodI.Word.equiv : {ι : Type u_1} →
+  {M : ι → Type u_2} →
+    [inst : (i : ι) → Monoid (M i)] →
+      [DecidableEq ι] → [(i : ι) → DecidableEq (M i)] → Monoid.CoprodI M ≃ Monoid.CoprodI.Word M
+@Monoid.CoprodI.NeWord.append_prod : ∀ {ι : Type u_1} {M : ι → Type u_2} [inst : (i : ι) → Monoid (M i)] {i j k l : ι}
+  {w₁ : Monoid.CoprodI.NeWord M i j} {hne : j ≠ k} {w₂ : Monoid.CoprodI.NeWord M k l},
+  (w₁.append hne w₂).prod = w₁.prod * w₂.prod
+@Monoid.CoprodI.NeWord.exists_head_decomp : ∀ {ι : Type u_1} {G : ι → Type u_2} [inst : (i : ι) → Group (G i)] {i j : ι}
+  (w : Monoid.CoprodI.NeWord G i j),
+  w.length = 1 ∨ ∃ k, ∃ (_ : i ≠ k), ∃ w', w.prod = Monoid.CoprodI.of w.head * w'.prod ∧ w'.length + 1 = w.length
+@Monoid.CoprodI.NeWord.exists_last_decomp : ∀ {ι : Type u_1} {G : ι → Type u_2} [inst : (i : ι) → Group (G i)] {i j : ι}
+  (w : Monoid.CoprodI.NeWord G i j),
+  w.length = 1 ∨ ∃ k, ∃ (_ : j ≠ k), ∃ w', w.prod = w'.prod * Monoid.CoprodI.of w.last ∧ w'.length + 1 = w.length
+@Monoid.CoprodI.of : {ι : Type u_1} →
+  {M : ι → Type u_2} → [inst : (i : ι) → Monoid (M i)] → {i : ι} → M i →* Monoid.CoprodI M
+@Monoid.CoprodI.lift : {ι : Type u_1} →
+  {M : ι → Type u_2} →
+    [inst : (i : ι) → Monoid (M i)] →
+      {N : Type u_3} → [inst_1 : Monoid N] → ((i : ι) → M i →* N) ≃ (Monoid.CoprodI M →* N)
+@Subgroup.closure_induction : ∀ {G : Type u_1} [inst : Group G] {k : Set G}
+  {p : (g : G) → g ∈ Subgroup.closure k → Prop},
+  (∀ (x : G) (hx : x ∈ k), p x ⋯) →
+    p 1 ⋯ →
+      (∀ (x y : G) (hx : x ∈ Subgroup.closure k) (hy : y ∈ Subgroup.closure k), p x hx → p y hy → p (x * y) ⋯) →
+        (∀ (x : G) (hx : x ∈ Subgroup.closure k), p x hx → p x⁻¹ ⋯) → ∀ {x : G} (hx : x ∈ Subgroup.closure k), p x hx
+@RiemannSurface.endpoint_exact : ∀ {B : Type u_2} [inst : TopologicalSpace B] {S : Type u_3}
+  [inst_1 : TopologicalSpace S] {G : Type u_1} [inst_2 : Group G] [inst_3 : MulAction G S] [PathConnectedSpace S]
+  (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b),
+  Function.Surjective ⇑(RiemannSurface.endpointHom p hp b s hs) ∧
+    Function.Injective ⇑(FundamentalGroup.mapOfEq { toFun := p, continuous_toFun := ⋯ } hs) ∧
+      ∀ (a : RiemannSurface.TraversalGroup b),
+        a ∈ (RiemannSurface.endpointHom p hp b s hs).ker ↔
+          MulOpposite.unop a ∈ (FundamentalGroup.mapOfEq { toFun := p, continuous_toFun := ⋯ } hs).range
+RiemannSurface.pair_of_pants_marking : ∀ (b : RiemannSurface.TwicePuncturedPlane),
+  ∃ e,
+    RiemannSurface.IsPositiveMeridian b 0 (e (FreeGroup.of 0)) ∧
+      RiemannSurface.IsPositiveMeridian b 1 (e (FreeGroup.of 1)) ∧
+        RiemannSurface.IsPositiveInfinityMeridian b (e (FreeGroup.of 0) * e (FreeGroup.of 1))⁻¹
+@RiemannSurface.peripheral_normal_closure : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : ChartedSpace ℂ S]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [SimplyConnectedSpace S]
+  {G : Type u_1} [inst_6 : Group G] [inst_7 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  [FaithfulSMul G S],
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 fun x => g • x) →
+    ∀ (O : TopologicalSpace.Opens S) [inst_11 : MulAction G ↥O],
+      (∀ (g : G) (x : ↥O), ↑(g • x) = g • ↑x) →
+        (∀ (x : S), x ∈ O ↔ ∀ (g : G), g • x = x → g = 1) →
+          DiscreteTopology ↑(↑O)ᶜ →
+            ∀ (hp : IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G ↥O)) G)
+              (full : MulAction.orbitRel.Quotient G S ≃ₜ ℂ)
+              (reg : MulAction.orbitRel.Quotient G ↥O ≃ₜ RiemannSurface.TwicePuncturedPlane),
+              (∀ (x : ↥O), ↑(reg ⟦x⟧) = full ⟦↑x⟧) →
+                ∀ (a b : ℕ),
+                  (∀ (x : S),
+                      Nat.card ↥(MulAction.stabilizer G x) =
+                        if full ⟦x⟧ = 0 then a else if full ⟦x⟧ = 1 then b else 1) →
+                    ∀ (x : ↥O) (mark : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup ⟦x⟧),
+                      RiemannSurface.IsPositiveMeridian (reg ⟦x⟧) 0
+                          ((RiemannSurface.traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧)
+                            (mark (FreeGroup.of 0))) →
+                        RiemannSurface.IsPositiveMeridian (reg ⟦x⟧) 1
+                            ((RiemannSurface.traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧)
+                              (mark (FreeGroup.of 1))) →
+                          (RiemannSurface.endpointHom (Quotient.mk (MulAction.orbitRel G ↥O)) hp ⟦x⟧ x ⋯).ker =
+                              Subgroup.normalClosure {mark (FreeGroup.of 0) ^ a, mark (FreeGroup.of 1) ^ b} ∧
+                            Nonempty (G ≃* Monoid.Coprod (Multiplicative (ZMod a)) (Multiplicative (ZMod b)))
+@RiemannSurface.effective_rotation : ∀ {S : Type u_2} [inst : TopologicalSpace S] [T2Space S]
+  [SecondCountableTopology S] [ConnectedSpace S] {G : Type u_1} [inst_4 : Group G] [inst_5 : MulAction G S]
+  [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S] [FaithfulSMul G S] (a : ComplexGeometry.Atlas ℂ S),
+  (∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p) →
+    ∀ (s : S) (u : OpenPartialHomeomorph S ℂ),
+      s ∈ u.source →
+        ↑u s = 0 →
+          ComplexGeometry.HolOn a.charts inferInstance (↑u) u.source →
+            ComplexGeometry.HolOn inferInstance a.charts (↑u.symm) u.target →
+              ∃ c,
+                Function.Injective ⇑c.character ∧
+                  c.order = Nat.card ↥(MulAction.stabilizer G s) ∧ IsCyclic ↥(MulAction.stabilizer G s)
+@ComplexGeometry.surfaceOrbitChart_holomorphic : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : T2Space S]
+  [inst_2 : SecondCountableTopology S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S]
+  [inst_5 : ContinuousConstSMul G S] [inst_6 : ProperlyDiscontinuousSMul G S] (a : ComplexGeometry.Atlas ℂ S)
+  (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p) {s : S} {u : OpenPartialHomeomorph S ℂ}
+  (c : ComplexGeometry.RotationChart a s u),
+  ComplexGeometry.HolOn (ComplexGeometry.surfaceQuotientAtlas a hG).charts inferInstance
+      (↑(ComplexGeometry.surfaceOrbitChart a c)) (ComplexGeometry.surfaceOrbitChart a c).source ∧
+    ComplexGeometry.HolOn inferInstance (ComplexGeometry.surfaceQuotientAtlas a hG).charts
+      (↑(ComplexGeometry.surfaceOrbitChart a c).symm) (ComplexGeometry.surfaceOrbitChart a c).target
+@ComplexGeometry.RotationChart.character_deriv : ∀ {S : Type u_2} [inst : TopologicalSpace S] {G : Type u_1}
+  [inst_1 : Group G] [inst_2 : MulAction G S] {a : ComplexGeometry.Atlas ℂ S} {s : S} {u : OpenPartialHomeomorph S ℂ}
+  (self : ComplexGeometry.RotationChart a s u) (h : ↥(MulAction.stabilizer G s)),
+  ↑(self.character h) = deriv (fun z => ↑u (↑h • ↑u.symm z)) 0
+@ComplexGeometry.liftGerm_injective_deriv : ∀ {F : ℂ → ℂ} {z : ℂ},
+  AnalyticAt ℂ F z → ∀ {V : Set ℂ}, V ∈ nhds z → Set.InjOn F V → deriv F z ≠ 0
+Center.Native.Complex.nativeTriangle_orders : orderOf Center.Native.a₁ = 3 ∧ orderOf Center.Native.a₂ = 4
+Center.Native.Complex.nativeCoarseCoordinate_holomorphic : ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts
+  ComplexGeometry.complexCharts Center.Native.Complex.nativeCoarseCoordinate
+Center.Native.Complex.nativeFirstMobius_deriv : deriv Center.Native.Complex.nativeFirstMobius
+    ↑Center.Native.Complex.nativeFirstPoint =
+  Complex.exp (2 * ↑Real.pi * Complex.I / 3)
+Center.Native.Complex.nativeSecondMobius_deriv : deriv Center.Native.Complex.nativeSecondMobius
+    ↑Center.Native.Complex.nativeSecondPoint =
+  Complex.I
+Center.Native.Complex.native_generator_formulas : ∀ (z : UpperHalfPlane),
+  ↑(Center.Native.a₁ • z) = Center.Native.Complex.nativeFirstMobius ↑z ∧
+    ↑(Center.Native.a₂ • z) = Center.Native.Complex.nativeSecondMobius ↑z ∧
+      Center.Native.Complex.nativeFirstMobius ↑z =
+          Center.Native.Complex.nativeReflectionU (Center.Native.Complex.nativeReflectionS ↑z) ∧
+        Center.Native.Complex.nativeSecondMobius ↑z =
+          Center.Native.Complex.nativeReflectionS (Center.Native.Complex.nativeReflectionV ↑z)
+Center.Native.Complex.nativeTriangle_first_stabilizer : MulAction.stabilizer Center.Native.Γ
+    Center.Native.Complex.nativeFirstPoint =
+  Subgroup.zpowers Center.Native.a₁
+Center.Native.Complex.nativeTriangle_second_stabilizer : MulAction.stabilizer Center.Native.Γ
+    Center.Native.Complex.nativeSecondPoint =
+  Subgroup.zpowers Center.Native.a₂
+@IsMulTorsionFree.pow_left_injective : ∀ {M : Type u_1} {inst : Monoid M} [self : IsMulTorsionFree M] ⦃n : ℕ⦄,
+  n ≠ 0 → Function.Injective fun a => a ^ n
+@Homeomorph.toHomotopyEquiv : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → X ≃ₜ Y → ContinuousMap.HomotopyEquiv X Y
+@FundamentalGroup.map : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (f : C(X, Y)) → (x : X) → FundamentalGroup X x →* FundamentalGroup Y (f x)
+@FundamentalGroup.mapOfEq : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        (f : C(X, Y)) → {x : X} → {y : Y} → f x = y → FundamentalGroup X x →* FundamentalGroup Y y
+@MulEquiv.op : {α : Type u_1} → {β : Type u_2} → [inst : Mul α] → [inst_1 : Mul β] → α ≃* β ≃ (αᵐᵒᵖ ≃* βᵐᵒᵖ)
+@MulAut.conj : {G : Type u_1} → [inst : Group G] → G →* MulAut G
+SimplyConnectedSpace : (X : Type u_1) → [TopologicalSpace X] → Prop
+@RiemannSurface.intermediate_cover : ∀ {B : Type u_1} [inst : TopologicalSpace B] {S : Type u_2}
+  [inst_1 : TopologicalSpace S] [inst_2 : ChartedSpace ℂ S] [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S]
+  [PathConnectedSpace S] [inst_5 : ChartedSpace ℂ B] [inst_6 : IsManifold (modelWithCornersSelf ℂ ℂ) 1 B]
+  [ConnectedSpace B] (p : S → B) (hp : IsCoveringMap p),
+  (∀ (x : S),
+      ∃ e,
+        x ∈ e.source ∧
+          (∀ y ∈ e.source, ↑e y = p y) ∧
+            ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (↑e) e.source ∧
+              ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (↑e.symm) e.target) →
+    ∀ (b : B) (s : S) (hs : p s = b),
+      p ∘ RiemannSurface.intermediateMap p hp b s hs = RiemannSurface.pathCoverProjection b ∧
+        RiemannSurface.intermediateMap p hp b s hs (RiemannSurface.pathCoverBase b) = s ∧
+          Function.Surjective (RiemannSurface.intermediateMap p hp b s hs) ∧
+            IsCoveringMap (RiemannSurface.intermediateMap p hp b s hs) ∧
+              ComplexGeometry.Hol (RiemannSurface.pathCoverAtlas b).charts inferInstance
+                  (RiemannSurface.intermediateMap p hp b s hs) ∧
+                ∀ (f : RiemannSurface.PathCover b → S),
+                  Continuous f →
+                    p ∘ f = RiemannSurface.pathCoverProjection b →
+                      f (RiemannSurface.pathCoverBase b) = s → f = RiemannSurface.intermediateMap p hp b s hs
+@RiemannSurface.universal_path_cover : ∀ {B : Type u_1} [inst : TopologicalSpace B] [inst_1 : ChartedSpace ℂ B]
+  [inst_2 : IsManifold (modelWithCornersSelf ℂ ℂ) 1 B] [ConnectedSpace B] (b : B),
+  IsCoveringMap (RiemannSurface.pathCoverProjection b) ∧
+    Function.Surjective (RiemannSurface.pathCoverProjection b) ∧
+      SimplyConnectedSpace (RiemannSurface.PathCover b) ∧
+        ComplexGeometry.Hol (RiemannSurface.pathCoverAtlas b).charts inferInstance
+          (RiemannSurface.pathCoverProjection b)
+@RiemannSurface.intermediate_equivariance : ∀ {B : Type u_2} [inst : TopologicalSpace B] {S : Type u_3}
+  [inst_1 : TopologicalSpace S] {G : Type u_1} [inst_2 : Group G] [inst_3 : MulAction G S] (p : S → B)
+  (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) (a : RiemannSurface.TraversalGroup b)
+  (x : RiemannSurface.PathCover b),
+  RiemannSurface.intermediateMap p ⋯ b s hs (RiemannSurface.prepend b a x) =
+    (RiemannSurface.endpointHom p hp b s hs) a • RiemannSurface.intermediateMap p ⋯ b s hs x
+Center.Native.isPathConnected_regularLocus : IsPathConnected Center.Native.regularLocus
+@FundamentalGroup.mulEquivOfHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        (h : X ≃ₜ Y) → {x : X} → {y : Y} → h x = y → FundamentalGroup X x ≃* FundamentalGroup Y y
+@FundamentalGroup.mulEquivOfHomeomorph_apply : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y) {x : X} {y : Y} (hxy : h x = y) (γ : FundamentalGroup X x),
+  (FundamentalGroup.mulEquivOfHomeomorph h hxy) γ =
+    (FundamentalGroup.mapOfEq { toFun := ⇑h, continuous_toFun := ⋯ } hxy) γ
+@pow_eq_one_iff_left : ∀ {M : Type u_1} [inst : Monoid M] [IsMulTorsionFree M] {n : ℕ} {a : M},
+  n ≠ 0 → (a ^ n = 1 ↔ a = 1)
+@Monoid.CoprodI.ext_hom : ∀ {ι : Type u_1} {M : ι → Type u_2} [inst : (i : ι) → Monoid (M i)] {N : Type u_3}
+  [inst_1 : Monoid N] (f g : Monoid.CoprodI M →* N),
+  (∀ (i : ι), f.comp Monoid.CoprodI.of = g.comp Monoid.CoprodI.of) → f = g
+Center.Native.Complex.admissibleConstant_iff : ∀ (c : ℂ),
+  Center.Native.Complex.AdmissibleConstant c ↔
+    ∀ (z : UpperHalfPlane),
+      0 <
+        Center.Native.Complex.discriminant (Center.Native.Complex.scalarLift z)
+          (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)
+Center.Native.Complex.constructedCoarseCoordinate : Center.Native.BaseOrbifold ≃ₜ ℂ
+Center.Native.Complex.constructedCoarseCoordinate_biholomorphic : ComplexGeometry.Bihol
+  Center.Native.Complex.coarseBaseAtlas.charts ComplexGeometry.complexCharts
+  Center.Native.Complex.constructedCoarseCoordinate
+Center.Native.Complex.constructedCoarseCoordinate_mk : ∀ (z : UpperHalfPlane),
+  Center.Native.Complex.constructedCoarseCoordinate (Center.Native.baseMk z) =
+    Center.Native.Complex.nativeCoarseCoordinate z
+Center.Native.Complex.gamma_holomorphic : ∀ (g : Center.Native.Γ),
+  ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts Center.Native.Complex.baseAtlas.charts fun z => g • z
+Center.Native.Complex.nativeCoarseCoordinate_values : Center.Native.Complex.nativeCoarseCoordinate
+      Center.Native.Complex.nativeFirstPoint =
+    0 ∧
+  Center.Native.Complex.nativeCoarseCoordinate Center.Native.Complex.nativeSecondPoint = 1
+Center.Native.Complex.native_fixed_point_characters : Center.Native.a₁ • Center.Native.Complex.nativeFirstPoint =
+    Center.Native.Complex.nativeFirstPoint ∧
+  Center.Native.a₂ • Center.Native.Complex.nativeSecondPoint = Center.Native.Complex.nativeSecondPoint ∧
+    deriv Center.Native.Complex.nativeFirstMobius ↑Center.Native.Complex.nativeFirstPoint =
+        Complex.exp (2 * ↑Real.pi * Complex.I / 3) ∧
+      deriv Center.Native.Complex.nativeSecondMobius ↑Center.Native.Complex.nativeSecondPoint = Complex.I
+Center.Native.Complex.scalarLift_spec : Center.Native.Complex.ScalarLiftCondition Center.Native.Complex.scalarLift
+@Center.Native.MonoidHom.ext_multiplicative_zmod : ∀ {G : Type u_1} [inst : Group G] (n : ℕ) [NeZero n]
+  {f g : Multiplicative (ZMod n) →* G}, f (Multiplicative.ofAdd 1) = g (Multiplicative.ofAdd 1) → f = g
+Center.Native.PeriodConvention.nativeTriple_spec : ∀ (c : ℂ),
+  Center.Native.Complex.AdmissibleConstant c →
+    ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts ComplexGeometry.complexCharts
+        Center.Native.Complex.scalarLift ∧
+      ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts ComplexGeometry.complexCharts
+          Center.Native.Complex.firstAffineFunction ∧
+        ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts ComplexGeometry.complexCharts
+            (Center.Native.Complex.shiftedSecond c) ∧
+          (∀ (z : UpperHalfPlane),
+              (Center.Native.Complex.scalarLift z).im < 0 ∧
+                0 <
+                  Center.Native.Complex.discriminant (Center.Native.Complex.scalarLift z)
+                    (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)) ∧
+            (∀ (z : UpperHalfPlane),
+                Center.Native.PeriodConvention.nativeTriple c (Center.Native.a₁ • z) =
+                  Center.Native.Complex.firstTransform (Center.Native.Complex.scalarLift z)
+                    (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)) ∧
+              ∀ (z : UpperHalfPlane),
+                Center.Native.PeriodConvention.nativeTriple c (Center.Native.a₂ • z) =
+                  Center.Native.Complex.secondTransform (Center.Native.Complex.scalarLift z)
+                    (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁_pow_three : Center.Native.a₁ ^ 3 = 1
+Center.Native.isQuotientCoveringMap_regularMk : IsQuotientCoveringMap Center.Native.regularMk Center.Native.Γ
+@Center.Native.Γ.hom_ext : ∀ {G : Type u_1} [inst : Group G] {f g : Center.Native.Γ →* G},
+  f Center.Native.a₁ = g Center.Native.a₁ → f Center.Native.a₂ = g Center.Native.a₂ → f = g
+@Center.Native.Γ.lift : {G : Type u_1} → [inst : Group G] → (g₁ g₂ : G) → g₁ ^ 3 = 1 → g₂ ^ 4 = 1 → Center.Native.Γ →* G
+@Center.Native.Γ.lift_a₁ : ∀ {G : Type u_1} [inst : Group G] (g₁ g₂ : G) (h₁ : g₁ ^ 3 = 1) (h₂ : g₂ ^ 4 = 1),
+  (Center.Native.Γ.lift g₁ g₂ h₁ h₂) Center.Native.a₁ = g₁
+@Center.Native.Γ.lift_a₂ : ∀ {G : Type u_1} [inst : Group G] (g₁ g₂ : G) (h₁ : g₁ ^ 3 = 1) (h₂ : g₂ ^ 4 = 1),
+  (Center.Native.Γ.lift g₁ g₂ h₁ h₂) Center.Native.a₂ = g₂
+@ComplexGeometry.RotationChart : {S : Type u_2} →
+  [inst : TopologicalSpace S] →
+    {G : Type u_1} →
+      [inst_1 : Group G] →
+        [MulAction G S] → ComplexGeometry.Atlas ℂ S → S → OpenPartialHomeomorph S ℂ → Type (max u_1 u_2)
+@ComplexGeometry.holComp : ∀ {E₁ : Type u_4} [inst : NormedAddCommGroup E₁] [inst_1 : NormedSpace ℂ E₁] {E₂ : Type u_5}
+  [inst_2 : NormedAddCommGroup E₂] [inst_3 : NormedSpace ℂ E₂] {E₃ : Type u_6} [inst_4 : NormedAddCommGroup E₃]
+  [inst_5 : NormedSpace ℂ E₃] {X : Type u_1} [inst_6 : TopologicalSpace X] {Y : Type u_2} [inst_7 : TopologicalSpace Y]
+  {Z : Type u_3} [inst_8 : TopologicalSpace Z] (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y)
+  (cZ : ChartedSpace E₃ Z) {g : Y → Z} {f : X → Y},
+  ComplexGeometry.Hol cY cZ g → ComplexGeometry.Hol cX cY f → ComplexGeometry.Hol cX cZ (g ∘ f)
+@FundamentalGroup.mapOfEq_apply : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (f : C(X, Y)) {x : X} {y : Y} (h : f x = y) (p : FundamentalGroup X x),
+  (FundamentalGroup.mapOfEq f h) p = (Path.Homotopic.Quotient.map p f).cast ⋯ ⋯
+@IsQuotientCoveringMap.isCoveringMap : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] (f : E → X) (G : Type u_3) [inst_2 : Group G] [inst_3 : MulAction G E],
+  IsQuotientCoveringMap f G → IsCoveringMap f
+@Path.Homotopic.Quotient.cast_rfl_rfl : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x y : X}
+  (γ : Path.Homotopic.Quotient x y), γ.cast ⋯ ⋯ = γ
+RiemannSurface.IsPositiveInfinityMeridian : (b : RiemannSurface.TwicePuncturedPlane) →
+  RiemannSurface.TraversalGroup b → Prop
+RiemannSurface.IsPositiveMeridian : (b : RiemannSurface.TwicePuncturedPlane) →
+  ℂ → RiemannSurface.TraversalGroup b → Prop
+@RiemannSurface.endpointHom : {B : Type u_2} →
+  [inst : TopologicalSpace B] →
+    {S : Type u_3} →
+      [inst_1 : TopologicalSpace S] →
+        {G : Type u_1} →
+          [inst_2 : Group G] →
+            [inst_3 : MulAction G S] →
+              (p : S → B) →
+                IsQuotientCoveringMap p G → (b : B) → (s : S) → p s = b → RiemannSurface.TraversalGroup b →* G
+@RiemannSurface.holomorphic_cover_localInverse : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (a : ComplexGeometry.Atlas ℂ X) (c : ComplexGeometry.Atlas ℂ Y) (p : X → Y),
+  IsCoveringMap p →
+    ComplexGeometry.Hol a.charts c.charts p →
+      ∀ (x : X),
+        ∃ e,
+          x ∈ e.source ∧
+            (∀ y ∈ e.source, ↑e y = p y) ∧
+              ComplexGeometry.HolOn a.charts c.charts (↑e) e.source ∧
+                ComplexGeometry.HolOn c.charts a.charts (↑e.symm) e.target
+@RiemannSurface.traversalMap_apply : ∀ {B : Type u_1} {C : Type u_2} [inst : TopologicalSpace B]
+  [inst_1 : TopologicalSpace C] (f : C(B, C)) (b : B) (a : RiemannSurface.TraversalGroup b),
+  MulOpposite.unop ((RiemannSurface.traversalMap f b) a) = Path.Homotopic.Quotient.map (MulOpposite.unop a) f
+And : Prop → Prop → Prop
+@CategoryTheory.Category.toCategoryStruct : {obj : Type u_2} →
+  [self : CategoryTheory.Category.{u_1, u_2} obj] → CategoryTheory.CategoryStruct.{u_1, u_2} obj
+@CategoryTheory.End.group : {C : Type u_2} → [inst : CategoryTheory.Groupoid C] → (X : C) → Group (CategoryTheory.End X)
+@CategoryTheory.End.monoid : {C : Type u_2} →
+  [inst : CategoryTheory.Category.{u_1, u_2} C] → {X : C} → Monoid (CategoryTheory.End X)
+@CategoryTheory.End.mul : {C : Type u_2} →
+  [inst : CategoryTheory.CategoryStruct.{u_1, u_2} C] → (X : C) → Mul (CategoryTheory.End X)
+@CategoryTheory.Groupoid.toCategory : {obj : Type u_2} →
+  [self : CategoryTheory.Groupoid obj] → CategoryTheory.Category.{u_1, u_2} obj
+CommCStarAlgebra.toNonUnitalCommCStarAlgebra : (A : Type u_1) → [CommCStarAlgebra A] → NonUnitalCommCStarAlgebra A
+@CommCStarAlgebra.toNormedCommRing : {A : Type u_1} → [self : CommCStarAlgebra A] → NormedCommRing A
+ℂ : Type
+Complex.I : ℂ
+Complex.exp : ℂ → ℂ
+Complex.instDivInvMonoid : DivInvMonoid ℂ
+Complex.instMul : Mul ℂ
+Complex.instNatCast : NatCast ℂ
+Complex.instNormedAddCommGroup : NormedAddCommGroup ℂ
+Complex.instOne : One ℂ
+Complex.instSemiring : Semiring ℂ
+Complex.instZero : Zero ℂ
+Complex.ofReal : ℝ → ℂ
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.RotationChart.character : {S : Type u_2} →
+  [inst : TopologicalSpace S] →
+    {G : Type u_1} →
+      [inst_1 : Group G] →
+        [inst_2 : MulAction G S] →
+          {a : ComplexGeometry.Atlas ℂ S} →
+            {s : S} →
+              {u : OpenPartialHomeomorph S ℂ} → ComplexGeometry.RotationChart a s u → ↥(MulAction.stabilizer G s) →* ℂˣ
+@ComplexGeometry.RotationChart.order : {S : Type u_2} →
+  [inst : TopologicalSpace S] →
+    {G : Type u_1} →
+      [inst_1 : Group G] →
+        [inst_2 : MulAction G S] →
+          {a : ComplexGeometry.Atlas ℂ S} →
+            {s : S} → {u : OpenPartialHomeomorph S ℂ} → ComplexGeometry.RotationChart a s u → ℕ
+ComplexGeometry.complexCharts : ChartedSpace ℂ ℂ
+ContinuousConstSMul : (Γ : Type u_1) → (T : Type u_2) → [TopologicalSpace T] → [SMul Γ T] → Prop
+@DFunLike.coe : {F : Sort u_1} →
+  {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a
+@DivInvMonoid.toDiv : {G : Type u_1} → [self : DivInvMonoid G] → Div G
+@DivInvMonoid.toMonoid : {G : Type u_1} → [self : DivInvMonoid G] → Monoid G
+@DivInvOneMonoid.toInvOneClass : {G : Type u_1} → [self : DivInvOneMonoid G] → InvOneClass G
+@DivisionMonoid.toDivInvOneMonoid : {α : Type u_1} → [DivisionMonoid α] → DivInvOneMonoid α
+@Eq : {α : Sort u_1} → α → α → Prop
+@EquivLike.toFunLike : {E : Sort u_1} → {α : Sort u_2} → {β : Sort u_3} → [EquivLike E α β] → FunLike E α β
+@Exists : {α : Sort u_1} → (α → Prop) → Prop
+@Function.Injective : {α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop
+FundamentalGroup : (X : Type u_1) → [TopologicalSpace X] → X → Type u_1
+FundamentalGroupoid : Type u_1 → Type u_1
+@FundamentalGroupoid.instGroupoid : {X : Type u_1} →
+  [TopologicalSpace X] → CategoryTheory.Groupoid (FundamentalGroupoid X)
+@FundamentalGroupoid.mk : {X : Type u_1} → X → FundamentalGroupoid X
+Group : Type u_1 → Type u_1
+@Group.toDivInvMonoid : {G : Type u_1} → [self : Group G] → DivInvMonoid G
+@Group.toDivisionMonoid : {G : Type u_1} → [Group G] → DivisionMonoid G
+@HDiv.hDiv : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HDiv α β γ] → α → β → γ
+@HMul.hMul : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HMul α β γ] → α → β → γ
+@HSMul.hSMul : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HSMul α β γ] → α → β → γ
+Homeomorph : (X : Type u_1) → (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+@Homeomorph.instEquivLike : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → EquivLike (X ≃ₜ Y) X Y
+Iff : Prop → Prop → Prop
+@Inv.inv : {α : Type u_1} → [self : Inv α] → α → α
+@InvOneClass.toInv : {G : Type u_1} → [self : InvOneClass G] → Inv G
+@InvOneClass.toOne : {G : Type u_1} → [self : InvOneClass G] → One G
+@IsQuotientCoveringMap : {E : Type u_1} →
+  {X : Type u_2} →
+    [TopologicalSpace E] → [TopologicalSpace X] → (E → X) → (G : Type u_3) → [inst : Group G] → [MulAction G E] → Prop
+@LE.le : {α : Type u_1} → [self : LE α] → α → α → Prop
+@Membership.mem : {α : outParam (Type u_1)} → {γ : Type u_2} → [self : Membership α γ] → γ → α → Prop
+@Monoid.toMulOneClass : {M : Type u_1} → [self : Monoid M] → MulOneClass M
+@Monoid.toSemigroup : {M : Type u_1} → [self : Monoid M] → Semigroup M
+MonoidHom : (M : Type u_1) → (N : Type u_2) → [MulOne M] → [MulOne N] → Type (max u_1 u_2)
+@MonoidHom.instFunLike : {M : Type u_1} →
+  {N : Type u_2} → [inst : MulOne M] → [inst_1 : MulOne N] → FunLike (M →* N) M N
+MulAction : (α : Type u_1) → Type u_2 → [Monoid α] → Type (max u_2 u_1)
+MulAction.orbitRel : (G : Type u_1) → (α : Type u_2) → [inst : Group G] → [MulAction G α] → Setoid α
+MulAction.orbitRel.Quotient : (G : Type u_1) → (α : Type u_2) → [inst : Group G] → [MulAction G α] → Type u_2
+MulAction.stabilizer : (G : Type u_1) → {α : Type u_2} → [inst : Group G] → [MulAction G α] → α → Subgroup G
+@MulAction.toSemigroupAction : {α : Type u_1} →
+  {β : Type u_2} → {inst : Monoid α} → [self : MulAction α β] → SemigroupAction α β
+@MulOne.toMul : {M : Type u_1} → [self : MulOne M] → Mul M
+@MulOneClass.toMulOne : {M : Type u_1} → [self : MulOneClass M] → MulOne M
+@MulOpposite.instInv : {α : Type u_1} → [Inv α] → Inv αᵐᵒᵖ
+@MulOpposite.instMul : {α : Type u_1} → [Mul α] → Mul αᵐᵒᵖ
+@MulOpposite.instMulOne : {α : Type u_1} → [MulOne α] → MulOne αᵐᵒᵖ
+ℕ : Type
+@Nat.cast : {R : Type u_1} → [NatCast R] → ℕ → R
+Nat.instAtLeastTwoHAddOfNat : ∀ (n : ℕ) [NeZero n], (n + 1).AtLeastTwo
+@Nat.instNeZeroSucc : ∀ {n : ℕ}, NeZero (n + 1)
+@Ne : {α : Sort u_1} → α → α → Prop
+@NonUnitalCStarAlgebra.toNormedSpace : {A : Type u_1} → [self : NonUnitalCStarAlgebra A] → NormedSpace ℂ A
+@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra : {A : Type u_1} →
+  [self : NonUnitalCommCStarAlgebra A] → NonUnitalCStarAlgebra A
+@NormedCommRing.toSeminormedCommRing : {α : Type u_1} → [β : NormedCommRing α] → SeminormedCommRing α
+@OfNat.ofNat : {α : Type u_1} → (x : ℕ) → [self : OfNat α x] → α
+@One.toOfNat1 : {α : Type u_1} → [One α] → OfNat α 1
+OpenPartialHomeomorph : (X : Type u_1) →
+  (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+Or : Prop → Prop → Prop
+ProperlyDiscontinuousSMul : (Γ : Type u_1) → (T : Type u_2) → [TopologicalSpace T] → [SMul Γ T] → Prop
+@PseudoMetricSpace.toUniformSpace : {α : Type u_1} → [self : PseudoMetricSpace α] → UniformSpace α
+@Quotient.mk : {α : Sort u_1} → (s : Setoid α) → α → Quotient s
+Real.pi : ℝ
+@RiemannSurface.TraversalGroup : {B : Type u_1} → [TopologicalSpace B] → B → Type u_1
+RiemannSurface.TwicePuncturedPlane : Type
+SecondCountableTopology : (α : Type u_1) → [t : TopologicalSpace α] → Prop
+@SemigroupAction.toSMul : {α : Type u_1} →
+  {β : Type u_2} → {inst : Semigroup α} → [self : SemigroupAction α β] → SMul α β
+@SeminormedCommRing.toSeminormedRing : {α : Type u_1} → [self : SeminormedCommRing α] → SeminormedRing α
+@SeminormedRing.toPseudoMetricSpace : {α : Type u_1} → [self : SeminormedRing α] → PseudoMetricSpace α
+@Semiring.toMonoid : {α : Type u_1} → [self : Semiring α] → Monoid α
+@SetLike.instMembership : {A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A
+Subgroup : (G : Type u_1) → [Group G] → Type u_1
+@Subgroup.instSetLike : {G : Type u_1} → [inst : Group G] → SetLike (Subgroup G) G
+@Subgroup.toGroup : {G : Type u_1} → [inst : Group G] → (H : Subgroup G) → Group ↥H
+@Subtype : {α : Sort u_1} → (α → Prop) → Sort (max 1 u_1)
+@Subtype.val : {α : Sort u_1} → {p : α → Prop} → Subtype p → α
+T2Space : (X : Type u_1) → [TopologicalSpace X] → Prop
+TopologicalSpace : Type u_1 → Type u_1
+TopologicalSpace.Opens : (α : Type u_1) → [TopologicalSpace α] → Type u_1
+@TopologicalSpace.Opens.instSetLike : {α : Type u_1} →
+  [inst : TopologicalSpace α] → SetLike (TopologicalSpace.Opens α) α
+@UniformSpace.toTopologicalSpace : {α : Type u_1} → [self : UniformSpace α] → TopologicalSpace α
+Units : (α : Type u_1) → [Monoid α] → Type u_1
+@Units.instMulOneClass : {α : Type u_1} → [inst : Monoid α] → MulOneClass αˣ
+@Units.val : {α : Type u_1} → [inst : Monoid α] → αˣ → α
+@Zero.toOfNat0 : {α : Type u_1} → [Zero α] → OfNat α 0
+instCommCStarAlgebraComplex : CommCStarAlgebra ℂ
+@instHDiv : {α : Type u_1} → [Div α] → HDiv α α α
+@instHMul : {α : Type u_1} → [Mul α] → HMul α α α
+@instHSMul : {α : Type u_1} → {β : Type u_2} → [SMul α β] → HSMul α β β
+instLENat : LE ℕ
+@instOfNatAtLeastTwo : {R : Type u_1} → {n : ℕ} → [NatCast R] → [n.AtLeastTwo] → OfNat R n
+instOfNatNat : (n : ℕ) → OfNat ℕ n
+@instTopologicalSpaceQuotient : {X : Type u_1} →
+  {s : Setoid X} → [t : TopologicalSpace X] → TopologicalSpace (Quotient s)
+@instTopologicalSpaceSubtype : {X : Type u_1} → {p : X → Prop} → [t : TopologicalSpace X] → TopologicalSpace (Subtype p)
+@rfl : ∀ {α : Sort u_1} {a : α}, a = a
+CommGroup : Type u_1 → Type u_1
+@CommGroup.toGroup : {G : Type u_1} → [self : CommGroup G] → Group G
+@Function.Surjective : {α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop
+Monoid.Coprod : (M : Type u_1) → (N : Type u_2) → [MulOneClass M] → [MulOneClass N] → Type (max u_1 u_2)
+@Monoid.Coprod.inl : {M : Type u_1} →
+  {N : Type u_2} → [inst : MulOneClass M] → [inst_1 : MulOneClass N] → M →* Monoid.Coprod M N
+@Monoid.Coprod.inr : {M : Type u_1} →
+  {N : Type u_2} → [inst : MulOneClass M] → [inst_1 : MulOneClass N] → N →* Monoid.Coprod M N
+@Monoid.Coprod.instGroup : {G : Type u_1} →
+  {H : Type u_2} → [inst : Group G] → [inst_1 : Group H] → Group (Monoid.Coprod G H)
+@Monoid.Coprod.instInv : {G : Type u_1} →
+  {H : Type u_2} → [inst : Group G] → [inst_1 : Group H] → Inv (Monoid.Coprod G H)
+@Monoid.Coprod.instMulOneClass : {M : Type u_1} →
+  {N : Type u_2} → [inst : MulOneClass M] → [inst_1 : MulOneClass N] → MulOneClass (Monoid.Coprod M N)
+Nontrivial : Type u_1 → Prop
+Set : Type u_1 → Type u_1
+@Set.instUnion : {α : Type u_1} → Union (Set α)
+@Set.range : {α : Type u_1} → {ι : Sort u_2} → (ι → α) → Set α
+@Subgroup.closure : {G : Type u_1} → [inst : Group G] → Set G → Subgroup G
+@Subgroup.instTop : {G : Type u_1} → [inst : Group G] → Top (Subgroup G)
+@Top.top : {α : Type u_1} → [self : Top α] → α
+@Union.union : {α : Type u_1} → [self : Union α] → α → α → α
+@AddCommGroup.toAddCommMonoid : {G : Type u_1} → [self : AddCommGroup G] → AddCommMonoid G
+@AddGroupWithOne.toAddGroup : {R : Type u_1} → [self : AddGroupWithOne R] → AddGroup R
+@AddGroupWithOne.toAddMonoidWithOne : {R : Type u_1} → [self : AddGroupWithOne R] → AddMonoidWithOne R
+@AddMonoid.toAddZeroClass : {M : Type u_1} → [self : AddMonoid M] → AddZeroClass M
+@AddMonoidWithOne.toAddMonoid : {R : Type u_1} → [self : AddMonoidWithOne R] → AddMonoid R
+Center.Native.BaseOrbifold : Type
+Center.Native.Complex.AdmissibleConstant : ℂ → Prop
+Center.Native.Complex.PeriodInput.periods : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.HolomorphicPeriodFamily (Fin 2 → ℂ) Center.Native.Complex.baseAtlas Center.Native.Complex.realForm
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+Center.Native.Complex.constructedPeriodInput : (c : ℂ) →
+  Center.Native.Complex.AdmissibleConstant c → Center.Native.Complex.PeriodInput
+Center.Native.Complex.constructedQuotientFrame : (c : ℂ) →
+  (hc : Center.Native.Complex.AdmissibleConstant c) →
+    ComplexGeometry.QuotientFrame (Center.Native.Complex.constructedPeriodInput c hc).periods
+Center.Native.Complex.nativePeriodMap : ℂ → ℂ → ℂ → (Fin 4 → ℂ) →L[ℂ] Fin 2 → ℂ
+Center.Native.Complex.realForm : ComplexGeometry.RealForm (Center.Native.E 4) (Fin 4 → ℂ)
+Center.Native.E : ℕ → Type
+Center.Native.PeriodConvention.lowerRegion : Set (ℂ × ℂ × ℂ)
+Center.Native.PeriodConvention.nativeTriple : ℂ → UpperHalfPlane → ℂ × ℂ × ℂ
+Center.Native.PeriodConvention.regularBaseAtlas : ComplexGeometry.Atlas ℂ ↑Center.Native.regularBase
+Center.Native.PeriodConvention.regularLocusAtlas : ComplexGeometry.Atlas ℂ ↑Center.Native.regularLocus
+Center.Native.instMulActionΓElemUpperHalfPlaneRegularLocus : MulAction Center.Native.Γ ↑Center.Native.regularLocus
+Center.Native.instMulActionΓUpperHalfPlane : MulAction Center.Native.Γ UpperHalfPlane
+Center.Native.regularBase : Set Center.Native.BaseOrbifold
+Center.Native.regularLocus : Set UpperHalfPlane
+Center.Native.regularMk : ↑Center.Native.regularLocus → ↑Center.Native.regularBase
+Center.Native.Γ : Type
+@CommRing.toRing : {α : Type u_1} → [self : CommRing α] → Ring α
+Complex.instNormedField : NormedField ℂ
+@ComplexGeometry.QuotientFrame.matrix : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily F a R} →
+                                  ComplexGeometry.QuotientFrame P → B → W →L[ℂ] F
+@Continuous : {X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop
+@ContinuousLinearMap : {R : Type u_1} →
+  {S : Type u_2} →
+    [inst : Semiring R] →
+      [inst_1 : Semiring S] →
+        (R →+* S) →
+          (M : Type u_3) →
+            [TopologicalSpace M] →
+              [inst_3 : AddCommMonoid M] →
+                (M₂ : Type u_4) →
+                  [TopologicalSpace M₂] →
+                    [inst_5 : AddCommMonoid M₂] → [Module R M] → [Module S M₂] → Type (max u_3 u_4)
+@DivisionRing.toRing : {K : Type u_1} → [self : DivisionRing K] → Ring K
+@Field.toDivisionRing : {K : Type u_1} → [self : Field K] → DivisionRing K
+Fin : ℕ → Type
+Fin.fintype : (n : ℕ) → Fintype (Fin n)
+@Function.comp : {α : Sort u_1} → {β : Sort u_2} → {δ : Sort u_3} → (β → δ) → (α → β) → α → δ
+@InnerProductSpace.toNormedSpace : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    {inst : RCLike 𝕜} → {inst_1 : SeminormedAddCommGroup E} → [self : InnerProductSpace 𝕜 E] → NormedSpace 𝕜 E
+@IsCoveringMap : {E : Type u_1} → {X : Type u_2} → [TopologicalSpace E] → [TopologicalSpace X] → (E → X) → Prop
+@Monoid.Coprod.inst : {M : Type u_1} →
+  {N : Type u_2} → [inst : Monoid M] → [inst_1 : Monoid N] → Monoid (Monoid.Coprod M N)
+Multiplicative : Type u_1 → Type u_1
+@Multiplicative.group : {α : Type u_1} → [AddGroup α] → Group (Multiplicative α)
+@Multiplicative.monoid : {α : Type u_1} → [h : AddMonoid α] → Monoid (Multiplicative α)
+@Multiplicative.mulOneClass : {α : Type u_1} → [AddZeroClass α] → MulOneClass (Multiplicative α)
+Nat.fact_prime_three : Fact (Nat.Prime 3)
+@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing : {α : Type u_1} →
+  [self : NonUnitalSeminormedCommRing α] → NonUnitalSeminormedRing α
+@NonUnitalSeminormedRing.toSeminormedAddCommGroup : {α : Type u_1} →
+  [NonUnitalSeminormedRing α] → SeminormedAddCommGroup α
+@NormedAddCommGroup.toAddCommGroup : {E : Type u_1} → [self : NormedAddCommGroup E] → AddCommGroup E
+@NormedAddCommGroup.toSeminormedAddCommGroup : {E : Type u_1} → [NormedAddCommGroup E] → SeminormedAddCommGroup E
+@NormedSpace.toModule : {𝕜 : Type u_1} →
+  {E : Type u_2} → {inst : NormedField 𝕜} → {inst_1 : SeminormedAddCommGroup E} → [self : NormedSpace 𝕜 E] → Module 𝕜 E
+Not : Prop → Prop
+@Pi.normedAddCommGroup : {ι : Type u_1} →
+  {G : ι → Type u_2} → [Fintype ι] → [(i : ι) → NormedAddCommGroup (G i)] → NormedAddCommGroup ((i : ι) → G i)
+@Pi.normedSpace : {𝕜 : Type u_1} →
+  [inst : NormedField 𝕜] →
+    {ι : Type u_2} →
+      {E : ι → Type u_3} →
+        [inst_1 : Fintype ι] →
+          [inst_2 : (i : ι) → SeminormedAddCommGroup (E i)] →
+            [(i : ι) → NormedSpace 𝕜 (E i)] → NormedSpace 𝕜 ((i : ι) → E i)
+Prod : Type u_1 → Type u_2 → Type (max u_1 u_2)
+@Prod.fst : {α : Type u_1} → {β : Type u_2} → α × β → α
+@Prod.snd : {α : Type u_1} → {β : Type u_2} → α × β → β
+@RCLike.toInnerProductSpaceReal : {𝕜 : Type u_1} → [inst : RCLike 𝕜] → InnerProductSpace ℝ 𝕜
+ℝ : Type
+Real.instRCLike : RCLike ℝ
+Real.normedAddCommGroup : NormedAddCommGroup ℝ
+Real.normedCommRing : NormedCommRing ℝ
+Real.normedField : NormedField ℝ
+@RiemannSurface.PathCover : {B : Type u_1} → [TopologicalSpace B] → B → Type u_1
+@RiemannSurface.intermediateMap : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {S : Type u_2} →
+      [inst_1 : TopologicalSpace S] →
+        (p : S → B) → IsCoveringMap p → (b : B) → (s : S) → p s = b → RiemannSurface.PathCover b → S
+@RiemannSurface.pathCoverAtlas : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    [inst_1 : ChartedSpace ℂ B] →
+      [IsManifold (modelWithCornersSelf ℂ ℂ) 1 B] → (b : B) → ComplexGeometry.Atlas ℂ (RiemannSurface.PathCover b)
+@RiemannSurface.pathCoverBase : {B : Type u_1} → [inst : TopologicalSpace B] → (b : B) → RiemannSurface.PathCover b
+@RiemannSurface.pathCoverProjection : {B : Type u_1} →
+  [inst : TopologicalSpace B] → (b : B) → RiemannSurface.PathCover b → B
+@RiemannSurface.pathCoverTopology : {B : Type u_1} →
+  [inst : TopologicalSpace B] → (b : B) → TopologicalSpace (RiemannSurface.PathCover b)
+@RiemannSurface.prepend : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    (b : B) → RiemannSurface.TraversalGroup b → RiemannSurface.PathCover b → RiemannSurface.PathCover b
+@Ring.toAddGroupWithOne : {R : Type u_1} → [self : Ring R] → AddGroupWithOne R
+RingHom.id : (α : Type u_1) → [inst : NonAssocSemiring α] → α →+* α
+@SeminormedAddCommGroup.toPseudoMetricSpace : {E : Type u_1} → [self : SeminormedAddCommGroup E] → PseudoMetricSpace E
+@SeminormedCommRing.toNonUnitalSeminormedCommRing : {α : Type u_1} →
+  [β : SeminormedCommRing α] → NonUnitalSeminormedCommRing α
+@Semiring.toNonAssocSemiring : {α : Type u_1} → [self : Semiring α] → NonAssocSemiring α
+@Set.Elem : {α : Type u_1} → Set α → Type u_1
+@Set.instMembership : {α : Type u_1} → Membership α (Set α)
+UpperHalfPlane : Type
+UpperHalfPlane.instTopologicalSpace : TopologicalSpace UpperHalfPlane
+ZMod : ℕ → Type
+ZMod.commRing : (n : ℕ) → CommRing (ZMod n)
+ZMod.instField : (p : ℕ) → [hp : Fact (Nat.Prime p)] → Field (ZMod p)
+@instNonUnitalCStarAlgebraForall : {ι : Type u_1} →
+  {A : ι → Type u_2} → [Fintype ι] → [(i : ι) → NonUnitalCStarAlgebra (A i)] → NonUnitalCStarAlgebra ((i : ι) → A i)
+Center.Native.PeriodConvention.regularCoarseCoordinate : ↑Center.Native.regularBase ≃ₜ
+  RiemannSurface.TwicePuncturedPlane
+Center.Native.a₁ : Center.Native.Γ
+Center.Native.a₂ : Center.Native.Γ
+ContinuousMap : (X : Type u_1) → (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+@ContinuousMap.instFunLike : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → FunLike C(X, Y) X Y
+@ContinuousMap.mk : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        (toFun : X → Y) → autoParam (Continuous toFun) ContinuousMap.continuous_toFun._autoParam → C(X, Y)
+@Fin.instOfNat : {n : ℕ} → [NeZero n] → {i : ℕ} → OfNat (Fin n) i
+FreeGroup : Type u_1 → Type u_1
+@FreeGroup.instMul : {α : Type u_1} → Mul (FreeGroup α)
+@FreeGroup.of : {α : Type u_1} → α → FreeGroup α
+@Homeomorph.continuous : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (h : X ≃ₜ Y), Continuous ⇑h
+MulEquiv : (M : Type u_1) → (N : Type u_2) → [Mul M] → [Mul N] → Type (max u_2 u_1)
+@MulEquiv.instEquivLike : {M : Type u_1} → {N : Type u_2} → [inst : Mul M] → [inst_1 : Mul N] → EquivLike (M ≃* N) M N
+@RiemannSurface.traversalMap : {B : Type u_1} →
+  {C : Type u_2} →
+    [inst : TopologicalSpace B] →
+      [inst_1 : TopologicalSpace C] →
+        (f : C(B, C)) → (b : B) → RiemannSurface.TraversalGroup b →* RiemannSurface.TraversalGroup (f b)

@@ -308,3 +308,58 @@ The review's §6 simplifications, one line each, ranked; no decision taken:
    is maintenance only.
 
 Fix seat model: Claude Opus 5.5, effort high.
+
+## N47 amendment packet 2026-10-28 (ledger 8681fea9…)
+
+Model: codex (xhigh), one seat, no delegation. Worktree
+`/home/goblin/hopf-stage6-algebra-K7-N47`; branch `seat/stage6-algebra-K7-N47`.
+Initial HEAD verified: `bfe3ccb824f54356f4b87fec5fd4a064a7de2ea7`.
+B01–B46 and the C3/K6 amendments are landed. The original N47 draft is read-only;
+a copy is retained in this seat's scratch directory.
+
+Verified frozen SHA-256 values before editing:
+
+- Ledger: `8681fea9c23ac0eda1563d1c58b41f723f70d7b255b7eef404265113fe47a85a`.
+- Textbook: `75149fdf8c5c2b3fcf3120969c43200a27f860641f2d36a9f712ea803a158bb0`.
+- Decomposition: `23b510dcf3dfc6c3d762e298e5b4770a69d18952b17e214b91962ac907799fa3`.
+
+The independent N47 textbook review and ledger re-freeze both give GO.
+The explicit task order is B47F, B47R, B47a, B47b; the first two are independent.
+The ledger classifies B47R as FREE and places its three generic outputs in
+`Lib/Geometry/Complex/Surface/MeridianEndpoint.lean`; this recorded destination
+is used despite the task summary's CHARGED label.
+
+### Actual supplier signatures
+
+[N47_SUPPLIER_SIGNATURES.txt](N47_SUPPLIER_SIGNATURES.txt) records the verbatim
+compiler output of all 65 proof-API checks plus the four records' existing
+type/definition dependencies (291 distinct checks, exit 0). The prospective
+N47a names and their generated proof constants were excluded because they are
+owned outputs, not suppliers. No missing or mismatched supplier was found.
+K6's current `peripheral_normal_closure` omits the former lower-bound binders,
+as already certified by the independent re-freeze.
+
+### B47F — generating conjugates and simultaneous conjugacy
+
+Commit: this boundary (locate by `Generating conjugates of free-product factors`).
+Both promised outputs are implemented in
+`Lib/GroupTheory/FreeProduct/ConjugateFactors.lean` and registered in `Lib.lean`
+and `Lib/AxiomAudit.lean`. Written signatures match the frozen record modulo
+whitespace. All auxiliary declarations are private.
+
+The proof uses the checked binary/indexed ULift maps. It strips the first and
+last letters, expands the remaining conjugations with `NeWord.append`, and uses
+`Word.equiv` uniqueness to exclude a nonidentity right-factor letter.
+`Subgroup.closure_induction` converts generation into surjectivity of that
+substitution. The second theorem applies the criterion to the conjugated
+surjection, then uses commutativity in each factor.
+
+- Focused build: `Build completed successfully (1159 jobs).`
+- Separate importing probe: both `#check` commands resolve; exit 0.
+- `Monoid.Coprod.conjugate_factors_generate_iff`: `[propext, Classical.choice, Quot.sound]`.
+- `Monoid.Coprod.surjective_factorwise_conjugate_is_inner`: `[propext, Classical.choice, Quot.sound]`.
+- `git diff --check`: no output. No forbidden imports or proof admissions.
+
+For the ledger: no additional public output. For the owner: no return or
+convention change. The required innerness theorem is retained even if the
+native consumer uses the reviewer's direct generating-pair argument.
