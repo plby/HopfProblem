@@ -2968,3 +2968,56 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CuspAttachment` — `Build completed successfully
   (9064 jobs).` No warning in the module. `lake.sh build Center Center.Proof.AxiomAudit` — 9753 jobs.
 - Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N16 — The native corrected analytic attachment
+
+- Destination: `Center/Native/Complex/CuspAttachment.lean` (appended after N16a; imports exactly the
+  recorded production imports). All recorded signatures verbatim (`NativeAttachment` with its 13
+  fields, `NativeCompletion`, `nativeCompletionTopology`, `completionProjection` verbatim bodies;
+  `completionAtlas`, `completionAtlas_spec`, `native_attachment_exists` proved).
+- Construction:
+  - `nativePeriodicFan`: the native fan as a `PeriodicFan 2` with block `B₀` and shears
+    `nativeFanShears` (definitional fields); cover, local finiteness (unit boxes of the
+    triangles), purity (each cone is a face of its full triangle cone, which has dimension 3 by
+    linear independence of the rays) and finiteness modulo translations (faces of the two
+    triangles at the origin).
+  - `nativeCorrection`: the correction `-C(q)` (`nativeToricCorrection`) on a disc `r ≤` the cusp
+    radius; its units `exp(2πi·1·(-C)m)` are the native units `cuspUnit` (`units_eq`), so the
+    native filled action is the corrected action at parameter one (`action_eq`).
+  - `nativeFilling`: from a `FillingData` (N07 `filling_exists`), the quotient at parameter one
+    is a `C5CorrectedFilling` (`Space := Filled …`, atlas `A.atlas 1`, height `filledHeight`);
+    every point has a chart in which the height is the product of all coordinates (maximal
+    toric chart through a local inverse of the quotient map); the action is properly
+    discontinuous (slice of the joint action); the punctured part is the part `‖q‖ < ρ` of the
+    corrected cusp quotient: N08 `punctured_uniformization`, `cuspExponentiation`, and the
+    restriction of the cusp toric quotient of radius `ρ` (monodromy `-B₀`, correction `-(-C)`)
+    into that of the cusp radius (relabelling `ℓ ↦ -ℓ`), with the dense-torus formula
+    `nativeFilling_punctured`.
+  - The end: `nativeEnd_identification` patches the landed annular identifications
+    `nativeHolomorphicCuspIdentification` (horocyclic radius `1/2`, annuli `(r/2, (r+δ)/2)`)
+    to a biholomorphism of `nativeEndOpen δ` onto `‖q‖ < exp (-2π/δ)`, with the recorded
+    exponential formula on horoball representatives.
+  - Base: the cusp chart of `compactBase_compatibility`; `projection := chart⁻¹ ∘ height`; the
+    radius is chosen below `exp (-2π T)` for a height `T ≥ 1` beyond which the chart is the cusp
+    exponential, so `δ = -2π / log ρ < 1` and `ρ = exp (-2π/δ)` (`common_radius`).
+  - Completion: for an arbitrary `A`, the gluing `ComplexManifold.glueAtlas` of the open-center
+    atlas and the filling atlas in the model `ℓ²(3)` (`changeModelAtlas`), the overlap condition
+    from `A.holomorphic`; Hausdorff by separating with the two projections (`A.projection_zero`,
+    `A.over_base`), the projection holomorphic by `holomorphic_glue_lift`. N15
+    `holomorphic_attachment` is not used: its chart hypothesis `U = pX⁻¹(e.source)` is not
+    available for an arbitrary `A.radius`; its gluing part is reproduced directly from the Lib
+    gluing API.
+- Unrecorded public helpers (consumed by N22 and later): `nativePeriodicFan` (+`_fan`,
+  `_heightOne`, `_block`, `_shears`), `nativeCorrection`, `nativeFilling`,
+  `nativeFilling_punctured`, `cuspChart`, `cuspChart_spec`, `cuspChartHeight`,
+  `cuspChartHeight_spec`, `one_le_cuspChartHeight`, `attachmentRadius`, `attachmentRadius_spec`,
+  `attachmentFilling`, `nativeAttachmentOf` (namespace `Center.Native.Complex.CuspFilling`).
+  Made public in landed files to avoid duplicates (statements unchanged, docstrings added):
+  `Center.Native.Complex.{nativeRealRay, nativeRayCone, nativeRayCone_faceCone, nativeRayPair,
+  nativeRayDual_pair, nativeRayCone_isFace, nativeRayCone_shear}` (`Fan.lean`) and
+  `ComplexGeometry.CuspFilling.{tubeChart, tubeChart_source, tubeChart_holomorphic}`
+  (`Filling.lean`). All probed in the audits.
+- Focused check: `lake.sh build Center.Native.Complex.CuspAttachment` — `Build completed
+  successfully (9115 jobs).` No warning in the module. Comprehensive build
+  `Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — 10181 jobs; all 9867
+  axiom lines within `[propext, Classical.choice, Quot.sound]`.

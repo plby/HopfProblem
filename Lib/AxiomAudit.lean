@@ -17040,3 +17040,11 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.dense_injective
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
+
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` tube charts (C5-N16, made public) -/
+#check @ComplexGeometry.CuspFilling.tubeChart
+#print axioms ComplexGeometry.CuspFilling.tubeChart
+#check @ComplexGeometry.CuspFilling.tubeChart_source
+#print axioms ComplexGeometry.CuspFilling.tubeChart_source
+#check @ComplexGeometry.CuspFilling.tubeChart_holomorphic
+#print axioms ComplexGeometry.CuspFilling.tubeChart_holomorphic

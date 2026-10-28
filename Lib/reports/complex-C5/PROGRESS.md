@@ -215,9 +215,13 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
   native end", 4 outputs, `CuspAttachment.lean`; also `Center.lean` now really imports six landed
   modules that were inside its docstring.
 
+- C5-N16 (second half): commit "feat(Center): the native corrected analytic attachment" —
+  `NativeAttachment`, completion atlas and spec, `native_attachment_exists`; public helpers
+  listed in the receipt.
+
 ### In progress
 
-- C5-N16 (second half: `NativeAttachment`, completion, `native_attachment_exists`).
+- C5-N21a/N21b (FREE; scratch proofs checked), then N21c, N21d, N22.
 
 ### Next
 

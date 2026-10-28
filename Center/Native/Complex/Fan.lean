@@ -87,13 +87,16 @@ private theorem nativeFaceSmoothCone_realCone (a b : ℤ) (down : Bool) (J : Fin
       exact (Equiv.sum_comp e (fun i => t i • fun j =>
         ((if down then nativeDownRays a b else nativeUpRays a b) j i : ℝ))).symm
 
-private def nativeRealRay (σ : Center.Native.ToricCap.Tri) (i : Fin 3) : Fin 3 → ℝ :=
+/-- The ray `i` of the cone over the triangle `σ`, as a real vector. -/
+def nativeRealRay (σ : Center.Native.ToricCap.Tri) (i : Fin 3) : Fin 3 → ℝ :=
   fun j => (Center.Native.ToricCap.ray σ i j : ℝ)
 
-private def nativeRayCone (σ : Center.Native.ToricCap.Tri) (J : Finset (Fin 3)) : Set (Fin 3 → ℝ) :=
+/-- The face of the cone over the triangle `σ` spanned by the rays in `J`. -/
+def nativeRayCone (σ : Center.Native.ToricCap.Tri) (J : Finset (Fin 3)) : Set (Fin 3 → ℝ) :=
   {v | ∃ t : Fin 3 → ℝ, (∀ i, 0 ≤ t i) ∧ (∀ i, i ∉ J → t i=0) ∧ v=∑ i, t i • nativeRealRay σ i}
 
-private theorem nativeRayCone_faceCone (a b : ℤ) (d : Bool) (J : Finset (Fin 3)) :
+/-- The face `J` of the cone over the triangle `(a, b, ¬d)` is the native face cone. -/
+theorem nativeRayCone_faceCone (a b : ℤ) (d : Bool) (J : Finset (Fin 3)) :
     nativeRayCone (a,b,!d) J=nativeFaceCone a b d J := by
   have h (i : Fin 3) : nativeRealRay (a,b,!d) i=
       fun j => ((if d then nativeDownRays a b else nativeUpRays a b) j i : ℝ) := by
@@ -146,7 +149,8 @@ private theorem nativeRayCone_cut (σ : Center.Native.ToricCap.Tri) (J : Finset 
     · simp [map_smul,(Finset.mem_filter.mp hi).2]
     · rw [hs i hi,zero_smul,map_zero]
 
-private def nativeRayPair (m : Center.Native.ToricCap.M) : (Fin 3 → ℝ) →ₗ[ℝ] ℝ :=
+/-- The pairing with an integral dual vector, as a real linear form. -/
+def nativeRayPair (m : Center.Native.ToricCap.M) : (Fin 3 → ℝ) →ₗ[ℝ] ℝ :=
   ∑ j : Fin 3, (m j : ℝ) • LinearMap.proj j
 
 private theorem nativeRayPair_ray (m : Center.Native.ToricCap.M)
@@ -154,7 +158,8 @@ private theorem nativeRayPair_ray (m : Center.Native.ToricCap.M)
     nativeRayPair m (nativeRealRay σ i)=(Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ i) : ℝ) := by
   simp [nativeRayPair,nativeRealRay,Center.Native.ToricCap.pair]
 
-private theorem nativeRayDual_pair (σ : Center.Native.ToricCap.Tri) (i j : Fin 3) :
+/-- The dual basis of a triangle pairs to the Kronecker delta with its rays. -/
+theorem nativeRayDual_pair (σ : Center.Native.ToricCap.Tri) (i j : Fin 3) :
     nativeRayPair (Center.Native.ToricCap.dual σ i) (nativeRealRay σ j)=if i=j then 1 else 0 := by
   rw [nativeRayPair_ray,Center.Native.ToricCap.pair_dual_ray]
   split <;> simp
@@ -277,7 +282,8 @@ private theorem nativeRayCone_inter (σ τ : Center.Native.ToricCap.Tri) (J K : 
     · rw [hs i hi,zero_smul]
       exact nativeRayCone_zero τ K
 
-private theorem nativeRayCone_isFace (σ : Center.Native.ToricCap.Tri) (J K : Finset (Fin 3))
+/-- A face of a triangle cone spanned by fewer rays is a face. -/
+theorem nativeRayCone_isFace (σ : Center.Native.ToricCap.Tri) (J K : Finset (Fin 3))
     (hK : K ⊆ J) (C D : SmoothCone 3) (hC : C.realCone=nativeRayCone σ K)
     (hD : D.realCone=nativeRayCone σ J) : C.IsFace D := by
   classical
@@ -385,7 +391,8 @@ private theorem nativeRealRay_shear (ell : Fin 2 → ℤ) (σ : Center.Native.To
     fin_cases k <;> simp [nativeRealRay,h,Center.Native.ToricCap.latticeShift,
       Center.Native.B₀,Matrix.mulVec,dotProduct,Fin.sum_univ_succ]
 
-private theorem nativeRayCone_shear (ell : Fin 2 → ℤ) (σ : Center.Native.ToricCap.Tri) (J : Finset (Fin 3)) :
+/-- The lattice shear by `ℓ` translates the triangle cones by `(ℓ₁, -ℓ₀)`. -/
+theorem nativeRayCone_shear (ell : Fin 2 → ℤ) (σ : Center.Native.ToricCap.Tri) (J : Finset (Fin 3)) :
     realLatticeShear Center.Native.B₀ ell '' nativeRayCone σ J=
       nativeRayCone (Center.Native.ToricCap.shift (ell 1,-ell 0) σ) J := by
   let S := realShearEquiv Center.Native.B₀ ell
