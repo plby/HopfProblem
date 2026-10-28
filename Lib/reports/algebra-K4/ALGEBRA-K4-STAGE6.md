@@ -181,3 +181,116 @@ Head after B72: `c2c10aa6` (all boundaries B01–B72 green; supplier-only bounda
 
 Model and effort: Claude Opus 5.5, effort high. B01–B15 by the first seat; B16–B72 and the final
 checks by the resuming seat (2026-10-27).
+
+## Amendment 2026-10-27 (ledger 8f816ce3…) and review fixes
+
+Fix seat (Claude Opus 5.5), brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`. Ledger SHA-256
+`8f816ce3c11c121f3b656a95f2775fdeee82e5ec0323f33b0e0645c54a3b0719` verified before editing; binding list
+= §5 "Frozen Stage-6 handoff" items 1–8 of the ledger review "Final GO 2026-10-27"; review
+`/home/goblin/s6-notes/review/stage6-algebra-K4-FABLE-REVIEW.md`. Base: merge `fc8e6791` of center/native
+`7c957af8` (K1 amendment-2, K3 amendment); `git merge-base --is-ancestor 7c957af8 HEAD` holds. Items 0–2
+by the first fix agent, items 3–10 by a fresh fix agent after a usage cut-off (item 3 was found
+uncommitted in the worktree, checked against the N22 record and §5 item 3, built and committed as is).
+
+| Item | Commit | Outputs touched | Focused check | Axioms |
+|---|---|---|---|---|
+| 0 full build of the merge | — | none | `Build completed successfully (10071 jobs)`, no merge breakage | — |
+| 1 whole-file moves (§5.1; M1, M3) | f77e4f6f | N02, N03, N04, N15, N24 files → `Unused/` | Lib, Unused, audits | Unused modules carry their lines |
+| 2 K1 carrier + imports (§5.2, §5.4; m1) | 52ce0519 | N20/N28/N32/N37/N38/N39/N46 already on K1 root names; 10 imports dropped | Lib, Center | unchanged |
+| 3 N22 / Radius (§5.3; M5a, m5) | 74df8d5a | `relative_corrective_constant`, `RadialCap.Radius` → `Unused/`; N23/N26/N27 on `MappingTorus.RadialTranslation.Radius` | changed modules, Unused, Center, Lib.AxiomAudit | ⊆ [propext, Classical.choice, Quot.sound] |
+| 4 N13 (§5.5; M4) | 4061cf4f | `relationHomeomorph{,_mk,_unique,_smooth}` | Lib, Center, both audits | ⊆ [propext, Classical.choice, Quot.sound] |
+| 5 binders (§5.6; M7, m2) | bc175f6f | `signed_crt`, `cutoff_extension`, `isClosed_truncated_end`, `restrictionHomeomorph{,_values}`, `translationConjugacy`, `equal_winding_*` | `#check` vs record; Lib, Center, both audits | ⊆ [propext, Classical.choice, Quot.sound] |
+| 6 N48/N66 (§5.7; M2, m3) | 242fad3c | `residue_orbit`, `nilpotent_values` (proofs only) | Center, Center audit | ⊆ [propext, Classical.choice, Quot.sound] |
+| 7 N29 (§5.8; M6) | 8cf64083 | `base_geometry` (proof only) | Center, Center audit | ⊆ [propext, Classical.choice, Quot.sound] |
+| 8 recert supplier scope | 076048bb | none (record) | see "Actual supplier signatures" | — |
+| 9 hygiene (M5b) | 6ae17574 | none public; private `isOpen_annulus`, `isOpenEmbedding_restrictedCap` deleted | changed modules | — |
+
+Proof routes, as recorded: N13 `Homeomorph.Quotient.congr b hb` and
+`contMDiff_of_comp_surjective_localDiffeomorph I I I' hqr Quotient.mk_surjective` (resp. `I' I' I hqs`);
+N48 `ZMod.signed_bezout_normalizer 3 4 (-1) 1 a b` (z = 4a + 3b) and `(ZMod.signed_crt 3 4 _ 0 0).2`;
+N66 `native_primitive_inverse.1` (`Nilpotents` imports `CoreInverse`); N29 `letI : TopologicalSpace Γ := ⊥`,
+`DiscreteTopology`, `properlyDiscontinuousSMul_iff_properSMul.mp inferInstance`,
+`EquivariantAffine.preciseSlices_of_proper`; N27 keeps its cut-off `max 0 (min 1 (4t − 1))`, its
+`hone` on `[1/2, 3/4]` and the annulus square (`hann`).
+
+### Retired outputs (52, ledger "Explicit retirement inventory")
+
+All landed declarations moved verbatim, never deleted; each name is defined only under `Unused/`
+(grep census; the `Lib`/`Center` hits of the same short names are K1's root `MarkedLatticeExtension.*`):
+
+- 1 → `Unused/RepresentationTheory/CyclicFreeProductPositive.lean` (`PositiveOrder.finite_presentation_criterion`);
+- 41 → `Unused/GroupTheory/AffineLatticeExtension/PositiveOrder.lean` (`FiniteAffineData` with `mk` and its
+  six projections, `latticeAction` … `finiteDeckPresentation_generators`, `Deck` with `mk` and three projections);
+- 4 → `Unused/GroupTheory/AffineLatticeExtension/PositiveRealization.lean` (`deckRealization{,_apply,_faithful,_range}`);
+- 2 → `Unused/GroupTheory/AffineLatticeExtension/PositiveFreeness.lean` (`finite_affine_iterate`, `affine_coprime_free`);
+- 2 → `Unused/Topology/MappingTorus/Compact.lean` (`MappingTorus.compact_torus`, `compact_fundamental_cylinder`);
+- 1 → `Unused/Topology/MappingTorus/RadialTranslation.lean` (`relative_corrective_constant`);
+- 1 → `Unused/Topology/MappingTorus/RadialCap.lean` (`RadialCap.Radius`).
+
+Deleted as branch-only private helpers: `OrbitComparison.contMDiff_descent` (item 4), `apply_basis'`,
+`range_n'` of `Nilpotents` (item 6), `preciseSlices_of_properlyDiscontinuous` of `BaseData` (item 7),
+`isOpen_annulus`, `isOpenEmbedding_restrictedCap` of `RadialRestriction` (item 9).
+
+### Retained signatures
+
+Grep-based inventory against the ledger: every declaration of every "New K4 declarations" and
+"K2 relocation" block of the `signature` fields of N01–N72 — **265 declarations** (= the ledger's
+"265 own explicit declarations (167 local + 98 adopted)") — was compared, whitespace removed and
+docstrings dropped, with the head source of the same name: 265 equal, 0 differences, 0 missing. All
+**1190 distinct names** of the §3 boundary output lists (own and supplier) resolve by `#check @`
+(`import Lib`, `import Center`, `import W4W1`), and none of them is a retired name. The brief's figure
+"309" does not occur in the frozen ledger; the counts above are the ledger's own (see "For the ledger").
+
+### Final check of the amendment
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10073 jobs).`; audit lines: 7829 × `[propext, Classical.choice, Quot.sound]`,
+  242 × `[propext, Quot.sound]`, 51 × `[propext]`, 3 × `[Quot.sound]`, 41 × no axioms; 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9695 jobs).`;
+  only `sorry` warning `Challenge.lean:42:8` (sanctioned).
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation: no `.lean` file of `Lib/` imports Shared/Hopf/Center/W4W1/Unused; Shared imports no
+  Hopf/Center; Center imports no Hopf; `Unused` imported only by `Unused.lean` and inside `Unused/`; the
+  changed `Lib/` files name no project constant; no `sorry`/`axiom`/`opaque`/`native_decide` in the
+  `.lean` files changed since `7c957af8` (one hit: the word "axiom" in the `Lib/AxiomAudit.lean` header);
+  `git diff --check 7c957af8 HEAD` → no output.
+- closure: `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → `103200 constants`,
+  0 `Shared.Proof.LCP`, 0 `Hopf` (unchanged). Main CHARGED output
+  `Center.Native.Algebra.NoetherComplement.native_noether_complement` → `59765 constants`, 0
+  `Shared.Proof.LCP`, 0 `Hopf` (was 59685: +80, the Mathlib/Lib constants of the recorded replacement
+  routes — `Homeomorph.Quotient.congr`/`Quot.congr`, `contMDiff_of_comp_surjective_localDiffeomorph`,
+  `ZMod.signed_bezout_normalizer`/`signed_crt`, `preciseSlices_of_proper` with `ProperSMul` and
+  `properlyDiscontinuousSMul_iff_properSMul` — net of the deleted private helpers).
+
+### Returns
+
+None. Every item was implementable as recorded.
+
+### For the ledger
+
+- This fix adds no helper, public or private; it only deletes private helpers. The packet's remaining
+  private helpers are those of the earlier "For the ledger" section.
+- Binder discrepancies: none between the amended records and the head (265/265 text matches; item 5
+  `#check`s). Section-variable inclusion in theorems of `RadialRestriction` still adds `[CompactSpace A]`
+  `[T2Space O]` to `restrictedOpen_val`, `restrictedCap_val` (linter `unusedSectionVars`); the record states
+  them in the same section, so this is as recorded. `restrictionHomeomorph{,_values}` keep the recorded,
+  now unused, `hrho1` (and `rho < 1`), as the record has them.
+- The brief names "309 retained signatures"; the frozen ledger counts 265 own explicit declarations /
+  411 own public names; this receipt certifies against the ledger's figures.
+- The recert supplier scope: 361 supplier declarations of N01, N05, N06, N09, N10, N11, N12, N29, N33,
+  N41, N43, N44, N51 equal to the head source; N51's `variable (D : Center.Native.CuspCapData)` is written
+  `variable (D : CuspCapData)` inside `namespace Center.Native` at the head (same constant).
+
+### For the owner (one line per rank, no decision)
+
+- Review §6.1 (drop the positive-order carrier): done by this amendment (items 1–2).
+- Review §6.2 (N26 with one closedness hypothesis): not done; it is the ledger review's deferred rank 1
+  and needs an owner-approved amendment.
+- Review §6.3 (library objects for N13 and N24): done (items 1 and 4).
+- Review §6.4 (residues as an instance of N18): done (item 6).
+- Review §6.5 (flatten the export, `_eq` packaging, certificate names): kept, out of scope per the frozen GO.
+- Review §6.6 (precise-slices lemma from the library): done via K3's `preciseSlices_of_proper` (item 7).
+- Ledger review §6 rank 1 (closed-end N26 interface, deferred): open, separate owner-approved amendment.
+
+Model and effort (amendment): Claude Opus 5.5; the fresh fix agent (items 3–10 and the finish) ran at
+effort low; the first fix agent did items 0–2.

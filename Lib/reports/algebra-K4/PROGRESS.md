@@ -93,10 +93,11 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 | 6 | N48 `residue_orbit` through `ZMod.signed_bezout_normalizer 3 4 (-1) 1 a b` and `(ZMod.signed_crt 3 4 _ 0 0).2`; N66 `nilpotent_values` through `native_primitive_inverse.1` (`Nilpotents` imports `CoreInverse`), the branch-only private `apply_basis'`/`range_n'` deleted; Center + Center audit green, ⊆ [propext, Classical.choice, Quot.sound] | 242fad3c |
 | 7 | N29 `base_geometry`: precise slices from K3 `EquivariantAffine.preciseSlices_of_proper` (discrete topology on Γ, `ProperSMul` by `properlyDiscontinuousSMul_iff_properSMul.mp inferInstance`); the branch-only private `preciseSlices_of_properlyDiscontinuous` deleted; other conjuncts unchanged; Center + audit green, ⊆ [propext, Classical.choice, Quot.sound] | 8cf64083 |
 | 8 | recert scope B01 B05 B06 B09 B10 B11 B12 B33 B43 B44 B51 + B41 + B29's `preciseSlices_of_proper`: 361 record declarations = head source (whitespace/docstrings aside), 373+1 names `#check`ed, 0 differences, no retired K1/K3 name in K4 consumers; `SUPPLIER-SIGNATURES-2026-10-27.md` | 076048bb |
-| 9 | M5 second half: the dead private `isOpen_annulus`, `isOpenEmbedding_restrictedCap` of `RadialRestriction.lean` deleted (branch-only); m3 done in item 6; m1's imports done in items 1–2 (PositiveOrder's own archived imports kept verbatim; EqualWinding's recorded TranslationDefect import kept); m6/n4 kept; focused build green | ITEM9 |
+| 9 | M5 second half: the dead private `isOpen_annulus`, `isOpenEmbedding_restrictedCap` of `RadialRestriction.lean` deleted (branch-only); m3 done in item 6; m1's imports done in items 1–2 (PositiveOrder's own archived imports kept verbatim; EqualWinding's recorded TranslationDefect import kept); m6/n4 kept; focused build green | 6ae17574 |
+| 10 | receipt section "Amendment 2026-10-27 (ledger 8f816ce3…) and review fixes" in `ALGEBRA-K4-STAGE6.md`; finish gate green (10073 jobs; chain 9695; census PASS; isolation clean; diff-check clean; closure 103200 / 59765, 0 LCP / 0 Hopf) | this commit |
 
 ## In progress
-- amendment item 10 and the Finish section (see the table above).
+- none — the amendment is **complete** (items 0–10 and the Finish section).
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section
