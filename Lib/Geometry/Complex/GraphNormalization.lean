@@ -2998,27 +2998,29 @@ theorem inertia_congruence (H A : Matrix (Fin n) (Fin n) ℂ)
     inertia (A.transpose*H*(A.map star)) = inertia H :=
   inertia_congr H A hA
 
+/-- Positive real scaling preserves inertia. -/
+private theorem inertia_pos_smul (H' : Matrix (Fin n) (Fin n) ℂ) (c : ℝ) (hc : 0 < c) :
+    inertia ((c : ℂ) • H') = inertia H' := by
+  set A : Matrix (Fin n) (Fin n) ℂ := (Real.sqrt c : ℂ) • 1
+  have hA : A.det ≠ 0 := by
+    simp only [A, Matrix.det_smul, Matrix.det_one, mul_one]
+    exact pow_ne_zero _ (by exact_mod_cast (Real.sqrt_pos.2 hc).ne')
+  have hAt : A.transpose * H' * A.map star = (c : ℂ) • H' := by
+    have hs : A.map star = A := by
+      ext i j
+      by_cases h : i = j <;> simp [A, h]
+    rw [hs]
+    simp only [A, Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul,
+      Matrix.one_mul, Matrix.mul_one, smul_smul]
+    congr 1
+    rw [← Complex.ofReal_mul, Real.mul_self_sqrt hc.le]
+  rw [← hAt, inertia_congr H' A hA]
+
 /-- Positive scaling preserves inertia and negative scaling exchanges its entries. -/
 theorem inertia_scaling (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) (k : ℝ) :
     (0 < k → inertia ((k : ℂ) • H) = inertia H) ∧
     (k < 0 → inertia ((k : ℂ) • H) = (inertia H).swap) := by
-  have hpos : ∀ (H' : Matrix (Fin n) (Fin n) ℂ) (c : ℝ), 0 < c →
-      inertia ((c : ℂ) • H') = inertia H' := by
-    intro H' c hc
-    set A : Matrix (Fin n) (Fin n) ℂ := (Real.sqrt c : ℂ) • 1
-    have hA : A.det ≠ 0 := by
-      simp only [A, Matrix.det_smul, Matrix.det_one, mul_one]
-      exact pow_ne_zero _ (by exact_mod_cast (Real.sqrt_pos.2 hc).ne')
-    have hAt : A.transpose * H' * A.map star = (c : ℂ) • H' := by
-      have hs : A.map star = A := by
-        ext i j
-        by_cases h : i = j <;> simp [A, h]
-      rw [hs]
-      simp only [A, Matrix.transpose_smul, Matrix.transpose_one, Matrix.smul_mul, Matrix.mul_smul,
-        Matrix.one_mul, Matrix.mul_one, smul_smul]
-      congr 1
-      rw [← Complex.ofReal_mul, Real.mul_self_sqrt hc.le]
-    rw [← hAt, inertia_congr H' A hA]
+  have hpos := inertia_pos_smul (n := n)
   refine ⟨hpos H k, fun hk => ?_⟩
   have : (k : ℂ) • H = ((-k : ℝ) : ℂ) • -H := by
     rw [smul_neg, ← neg_smul]; push_cast; ring_nf
@@ -3707,5 +3709,71 @@ theorem weighted_locus (k : ℝ) (hk : 0 < k) (Z : Matrix (Fin 2) (Fin 2) ℂ) :
     simp [hp, weightedGraph]
 
 end N26
+
+section N27
+
+/-- The symmetric graph `Ω = [[τ, μ], [μ, β/k]]` in the symplectic basis `(e₁, e₀/k; e₂, e₃)`. -/
+def weightedSymplecticGraph (k : ℝ) (tau mu beta : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![tau,mu;mu,beta/k]
+
+private theorem weightedCross_det {k : ℝ} (hk : 0 < k) : (weightedCross k).det ≠ 0 := by
+  simp [weightedCross, Matrix.det_fin_two_of]
+  exact hk.ne'
+
+private theorem weightedCross_inv {k : ℝ} (hk : 0 < k) :
+    (weightedCross k)⁻¹ = !![0, 1; 1/k, 0] := by
+  refine Matrix.inv_eq_left_inv ?_
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [weightedCross, Matrix.mul_apply, Fin.sum_univ_two,
+    hk.ne']
+
+/-- In symplectic coordinates the weighted graph becomes the symmetric `Ω`, the row Hermitian
+matrix is `-2k Im Ω`, and it has the inertia of the kernel Hermitian matrix. -/
+theorem weighted_coordinates (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) :
+    weightedGraph k tau mu beta * (!![0,1/k;1,0] : Matrix (Fin 2) (Fin 2) ℂ) =
+      weightedSymplecticGraph k tau mu beta ∧
+    rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta) =
+      (-2*(k : ℂ)) • ((weightedSymplecticGraph k tau mu beta).map Complex.im).map Complex.ofReal ∧
+    inertia (rowHermitian (-k • (weightedForm k)⁻¹) (weightedGraph k tau mu beta)) =
+      inertia (kernelHermitian (weightedForm k) (weightedGraph k tau mu beta)) := by
+  have hc := weightedCross_det hk
+  have hk' : (k : ℂ) ≠ 0 := by exact_mod_cast hk.ne'
+  have h1 : weightedGraph k tau mu beta * (!![0,1/k;1,0] : Matrix (Fin 2) (Fin 2) ℂ) =
+      weightedSymplecticGraph k tau mu beta := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [weightedGraph, weightedSymplecticGraph, Matrix.mul_apply, Fin.sum_univ_two] <;>
+      field_simp
+  have hsym : (weightedCross k).map Complex.ofReal * weightedGraph k tau mu beta =
+      ((weightedCross k).map Complex.ofReal * weightedGraph k tau mu beta).transpose := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [weightedCross, weightedGraph, Matrix.mul_apply, Fin.sum_univ_two]
+  obtain ⟨-, hL, hLP⟩ := (split_symplectic_graph _ hc (weightedGraph k tau mu beta) k).2 hsym
+  have hCiT : (weightedCross k)⁻¹.transpose.map Complex.ofReal =
+      (!![0,1/k;1,0] : Matrix (Fin 2) (Fin 2) ℂ) := by
+    rw [weightedCross_inv hk]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
+  refine ⟨h1, ?_, ?_⟩
+  · rw [weightedForm, hL, hCiT, ← h1]
+    congr 1
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [weightedGraph, Matrix.mul_apply, Fin.sum_univ_two]
+  · rw [weightedForm, hLP, inertia_pos_smul _ _ hk]
+    set A : Matrix (Fin 2) (Fin 2) ℂ := (weightedCross k)⁻¹.transpose.map Complex.ofReal
+    have hA : A.det ≠ 0 := by
+      rw [hCiT]
+      simp [Matrix.det_fin_two_of, hk.ne']
+    have hAT : A.transpose = (weightedCross k)⁻¹.map Complex.ofReal := by
+      rw [← Matrix.transpose_map, Matrix.transpose_transpose]
+    have hAs : A.map star = A := by ext i j; simp [A]
+    have := inertia_congr (kernelHermitian (Matrix.fromBlocks 0 (weightedCross k)
+      (-(weightedCross k).transpose) 0) (weightedGraph k tau mu beta)) A hA
+    rw [hAT, hAs] at this
+    exact this
+
+end N27
 
 end HolomorphicGraph

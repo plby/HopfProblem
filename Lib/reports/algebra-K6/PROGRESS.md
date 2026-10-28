@@ -33,7 +33,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B23 | c2a9f877 | Lib.Geometry.Complex.GraphNormalization |
 | B24 | ec0b84a8 | Lib.Geometry.Complex.GraphNormalization |
 | B25 | 20c42187 | Lib.Geometry.Complex.GraphNormalization |
-| B26 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B26 | adb7faa7 | Lib.Geometry.Complex.GraphNormalization |
+| B27 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -41,7 +42,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B27 (N27: weighted symplectic coordinates and Hermitian form).
+- B28 (N28: complete rank-two determinant and sign dictionary).
 
 ## Blocked / returns
 

@@ -15598,3 +15598,10 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.weightedGraph
 #check @HolomorphicGraph.weighted_locus
 #print axioms HolomorphicGraph.weighted_locus
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N27) -/
+
+#check @HolomorphicGraph.weightedSymplecticGraph
+#print axioms HolomorphicGraph.weightedSymplecticGraph
+#check @HolomorphicGraph.weighted_coordinates
+#print axioms HolomorphicGraph.weighted_coordinates
