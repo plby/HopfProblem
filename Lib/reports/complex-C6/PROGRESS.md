@@ -23,7 +23,17 @@ Each boundary is one commit whose subject names it; `git log --oneline` gives th
 
 ## Next
 
-All boundaries whose inputs are real at 75971594 are done; the final gate.
+All boundaries whose inputs are real at 75971594 are done (N01–N10, N12–N14, N20; N02/N03 adopted).
+A fresh seat, after the coordinator merges the C5 tail (`seat/stage6-complex-C5-5`) into this branch:
+re-run the supplier census (method in `SUPPLIER-SIGNATURES.md`; the 17 C5-tail names must now
+resolve with the ledger's quoted types), then implement in ledger order N11, N15, N16, N17, N18,
+N19, N21, N22, using the ledger's provider archive
+`/home/goblin/seats/amend-complex-C5-C6-common-height/scratch/C6Provider.lean.txt` (lines 565–883) as
+the signature template. Inputs already landed here for them: N05 (small cover), N06 (two-cover atlas
+and locality), N07 (marked periods, `marked_common_radius`), N08 (`signedNativePeriodicFan`), N09, N10
+(`markedCompactBaseAtlas`, uniqueness), N12–N14 (positive-generator bridge, covariant translation,
+frame residual), N20 (flat radial map, rank obstruction). Then the final gate and the closure of
+`nativeAnalyticRealization` (expected 0 `Shared.Proof.LCP`, 0 `Hopf`).
 
 ## Blocked / waiting
 

@@ -202,3 +202,62 @@ structure, which is the compact base atlas. The recorded hypothesis `hqi` is the
 `Center.Native.Complex.CuspBase`, `Lib.Geometry.Complex.Surface.BranchedCover`. Focused check
 `lake.sh build Center.Native.Complex.MarkedCompactBase Center.Proof.AxiomAudit`: exit 0; `#print axioms`
 of all three: `[propext, Classical.choice, Quot.sound]`.
+
+## Returns and supplier waits
+
+No Stage-5 or Stage-1–3 return. Supplier waits under ruling (a), all on the C5 tail
+(`seat/stage6-complex-C5-5`; when last checked it had two commits beyond 75971594, neither supplying
+these names), names in `Center.Native.Complex.CuspFilling`:
+
+- C6-N11: `NativeFilledComparison`, `NativeFilledComparison.attachment`, `NativeAttachment`,
+  `native_filled_comparison_exists`, `native_attachment_exists`.
+- C6-N15: `NativeFilledComparison` (`.annulus`, `.attachment`, `.comparison`), `NativeAttachment`
+  (`.filling`, `.map`, `.radius`), `commonHeightCollarRadius`, `nativeEndOpen`,
+  `native_filled_comparison_exists`; and C6-N11.
+- C6-N16: the N15 names and `NativeAttachment.projection`, `commonHeightRadius`,
+  `commonHeightRadius_inv_limit`, `commonHeightScalar_exists`, `native_regluing`; and N11, N15.
+- C6-N17: `NativeFilledComparison`; and N11, N16.
+- C6-N18, C6-N19, C6-N22: through N16/N17 (no direct missing supplier).
+- C6-N21 (one boundary, including its two FREE factors): `NativeFilledComparison`, `.attachment`,
+  `NativeAttachment.filling`, `.radius`, `nativeEndOpen`; and N11, N15–N18.
+
+## Final check (head after the N10 commit)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
+  `Build completed successfully (10186 jobs)`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0, `Build completed successfully (9761 jobs)`.
+- Audits: `#print axioms` lines `Lib/AxiomAudit.lean` 7477, `Center/Proof/AxiomAudit.lean` 2247; every
+  reported list is a subset of `[propext, Classical.choice, Quot.sound]` (none outside).
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf): 0, 0, 0.
+- `git diff --check 75971594 HEAD`: clean. No `sorry`/`axiom`/`opaque`/`native_decide` in changed files.
+- Closure (`scripts/closure_count.lean`) of `Center.Native.mathoverflow_1973_of_native`: **103200
+  constants, 0 `Shared.Proof.LCP`, 0 `Hopf`** — unchanged (no C6 module is in its closure; the appended Lib
+  declarations are not used by it). N19 is not implemented, so there is no closure of the native
+  realization yet.
+
+## For the ledger
+
+- Public unrecorded helper: `ComplexManifold.norm_flatRadial` (N20; named inside the exposed body of
+  `flatRadialDisc`, so it cannot be private in the module).
+- Exposed module bodies (N13) cannot name private lemmas; the deck-invariance proof of
+  `covariantTranslation` is a `have` inside its body.
+- Unused recorded binders, kept for the signatures: N04 `hi`, N05 `hδone`, N10 `hqi` (redundant: an
+  injective holomorphic map of curves has holomorphic inverse, C3 `liftGerm_curve_inverse`).
+- Context lines that do not elaborate in the recorded import closure: N01 `open ComplexGeometry` (omitted).
+  Record import fields list only C6 modules; the supplier modules actually imported are named per
+  boundary above. N14/N20 import `Mathlib` (record field empty).
+- Dependencies named but not needed: N09 C4 finite-point suppliers; N10 `coverAtlas_unique`
+  (`transport_unique` used); N13 N12 outputs.
+- Head defect outside C6: `Center.lean` has six C5 imports inside its module docstring (see top).
+
+## For the owner
+
+The native complex structure on the fixed carrier is assembled up to the C5 tail: the carrier
+topology, the restricted cover, the two-cover atlas theorem, the constructed marked periods with one
+common radius, the native periodic fan, the constructed open center and the unique complex compactified
+base are proved, all without the old analytic construction. The remaining eight boundaries (attachment,
+signed annulus, restricted comparison, analytic-center data, atlas, the native `AnalyticRealization`,
+obstructions, sphere application) wait only for the C5 filled-comparison package.
+
+Model: Claude Opus 5.5; effort high.
