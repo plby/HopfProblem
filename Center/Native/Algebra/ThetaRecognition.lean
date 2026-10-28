@@ -1071,7 +1071,7 @@ private theorem hol_curveMeromorphic (f : UpperHalfPlane → ℂ) (hf : NativeHo
   exact this.meromorphicNFAt
 
 private theorem weight_two_order_at (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
-    (p : UpperHalfPlane) (s : Center.Native.Γ) (hs : s • p = p) (ξ : ℂ) (hξ : ξ ≠ 0)
+    (p : UpperHalfPlane) (s : Center.Native.Γ) (hs : s • p = p) (ξ : ℂ)
     (hsW : ∀ z, W (s • z) = period z^2*W z) (c : CenteredCurveChart baseAtlas p)
     (hrot : (fun w => c.chart (s • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ * w))
     (ψ : ℂ → ℂ) (hψa : AnalyticAt ℂ ψ 0) (hψ0 : ψ 0 = p)
@@ -1153,9 +1153,9 @@ theorem native_weight_two_orders (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
   obtain ⟨c₁, -, hrot₁, ψ₁, hψa₁, hψ0₁, hcψ₁⟩ := first_chart
   obtain ⟨c₂, -, hrot₂, ψ₂, hψa₂, hψ0₂, hcψ₂⟩ := second_chart
   obtain ⟨n₁, ho₁, hp₁⟩ := weight_two_order_at W hW nativeFirstPoint Center.Native.a₁
-    native_fixed_point_characters.1 _ (Complex.exp_ne_zero _) h1 c₁ hrot₁ ψ₁ hψa₁ hψ0₁ hcψ₁ hall
+    native_fixed_point_characters.1 _ h1 c₁ hrot₁ ψ₁ hψa₁ hψ0₁ hcψ₁ hall
   obtain ⟨n₂, ho₂, hp₂⟩ := weight_two_order_at W hW nativeSecondPoint Center.Native.a₂
-    native_fixed_point_characters.2.1 _ Complex.I_ne_zero h2 c₂ hrot₂ ψ₂ hψa₂ hψ0₂ hcψ₂ hall
+    native_fixed_point_characters.2.1 _ h2 c₂ hrot₂ ψ₂ hψa₂ hψ0₂ hcψ₂ hall
   have hv₁ : period nativeFirstPoint ^ 2 = Complex.exp (2*Real.pi*Complex.I/3) ^ 2 := by
     rw [scalar_finite_input.1, exp_two_pi_mul_I_div_three]
     ring

@@ -423,7 +423,7 @@ theorem odd_zero (T : ℂ) : odd 0 T = 0 := by
   rw [neg_zero] at h
   linear_combination h / 2
 
-private lemma odd_integer_shift (T : ℂ) (hT : 0 < T.im) (m : ℤ) (y : ℂ) :
+private lemma odd_integer_shift (T : ℂ) (m : ℤ) (y : ℂ) :
     odd (y + m) T = (-1 : ℂ)^m * odd y T := by
   induction m using Int.induction_on generalizing y with
   | zero => simp
@@ -438,7 +438,7 @@ private lemma odd_integer_shift (T : ℂ) (hT : 0 < T.im) (m : ℤ) (y : ℂ) :
     rw [zpow_sub_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
     linear_combination h
 
-private lemma odd_period_shift (T : ℂ) (hT : 0 < T.im) (n : ℤ) :
+private lemma odd_period_shift (T : ℂ) (n : ℤ) :
     ∃ a b : ℂ, a ≠ 0 ∧ ∀ y, odd (y + n*T) T = a * Complex.exp (b*y) * odd y T := by
   induction n using Int.induction_on with
   | zero => exact ⟨1, 0, one_ne_zero, fun y => by simp⟩
@@ -521,11 +521,11 @@ theorem derivativeProduct_zero : derivativeProduct 0 = 1 := by
 theorem odd_simple_zero (x T : ℂ) (hT : 0 < T.im) (hx : x ∈ unitLattice T) :
     deriv (fun y => odd y T) x ≠ 0 := by
   obtain ⟨m, n, rfl⟩ := hx
-  obtain ⟨a, b, ha, h⟩ := odd_period_shift T hT n
+  obtain ⟨a, b, ha, h⟩ := odd_period_shift T n
   have hfun : (fun y => odd (y + ((m : ℂ) + n*T)) T) =
       fun y => (-1 : ℂ)^m * a * (Complex.exp (b*y) * odd y T) := by
     funext y
-    rw [show y + ((m : ℂ) + n*T) = (y + n*T) + m by ring, odd_integer_shift T hT, h]
+    rw [show y + ((m : ℂ) + n*T) = (y + n*T) + m by ring, odd_integer_shift T, h]
     ring
   have hd : deriv (fun y => odd y T) ((m : ℂ) + n*T) =
       deriv (fun y => odd (y + ((m : ℂ) + n*T)) T) 0 := by
