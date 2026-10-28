@@ -16108,3 +16108,12 @@ is an evidence command rather than library content.
 /-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N46) -/
 #check @RiemannSurface.peripheral_normal_closure
 #print axioms RiemannSurface.peripheral_normal_closure
+/-! ## Principal coverings of Riemann surfaces -/
+#check @RiemannSurface.regular_principal_cover
+#print axioms RiemannSurface.regular_principal_cover
+#check @RiemannSurface.regular_local_inverse
+#print axioms RiemannSurface.regular_local_inverse
+#check @RiemannSurface.power_not_covering
+#print axioms RiemannSurface.power_not_covering
+#check @RiemannSurface.restrict_free_locus
+#print axioms RiemannSurface.restrict_free_locus

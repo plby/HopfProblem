@@ -588,3 +588,89 @@ module docstring covering only N01. Ledger items it confirms: the N35 restatemen
 witnessed by a single point, `block_identity` with an always-true hypothesis). Its §6 rank 1: the native Γ
 is by definition `Monoid.Coprod (Multiplicative (ZMod 3)) (Multiplicative (ZMod 4))`, so N46's presentation
 conclusion is natively tautological — export `cone_order` + N39 surjectivity instead (~900 lines dead).
+
+
+## Amendment packet 2026-10-28 (ledger aed020d4…)
+
+Model: codex (GPT-6), effort xhigh. Seat `seat/stage6-algebra-K6-amend`, worktree
+`/home/goblin/hopf-stage6-algebra-K6-amend`. Working alone. Attribution: Fabian Franz;
+`Co-Authored-By: codex (xhigh) <noreply@openai.com>`;
+`Codex-Session: 01a1813e-092f-7d40-b5fa-adc10259041f` (the referenced C3 brief specifies no
+session trailer; this uses the established Codex trailer and this session's actual ID).
+
+Before editing, verified HEAD `146a7854216a580a771c878ec6fd98807dade72c` and all frozen hashes:
+
+- Ledger: `aed020d477ad853f22057f6f0e2ec8f2191d6969e5a9e13fc111db329d3727d9`.
+- Textbook: `297b5d7500f5d3c955c8ae189288e34a875f7f14936b79d0960fea0b23436936`.
+- Decomposition: `526814f5f358fd22826f038f9dd14eeafd14c9733933f1bae1d19648989349ec`.
+
+Read the collaboration protocol, C3 ground rules, algebra conventions and synthesis, local
+Lean protocol (handoff and Stages 6–7), frozen amendment/review and landed receipt. The later
+standing rule selects scratch `/home/goblin/seats/stage6-algebra-K6-amend/scratch/`.
+All Lean commands use this seat's guarded `lake.sh`, with the required git environment triple,
+one build at a time. No shared package change, push or merge is authorized.
+
+The brief's phrase “two already-landed outputs” does not describe HEAD: neither
+`regular_local_inverse` nor `power_not_covering` exists there. The historical N35 return and
+independent re-freeze explicitly confirm that all four names were stopped. This packet implements
+all four, exactly as the verified list requires; the two unchanged *recorded types* stay unchanged.
+No Stage-5 return is needed for that historical correction.
+
+### Item 1 — principal covers and local inverses
+
+Commit: this item's commit, `Principal coverings and holomorphic local inverses`.
+
+Old → new: `regular_principal_cover` and `restrict_free_locus` gain
+`[T2Space S] [LocallyCompactSpace S]` immediately after `[TopologicalSpace S]`, before the
+G-context. `restrict_free_locus` still omits ambient `[IsCancelSMul G S]`. The complete
+`regular_local_inverse` and `power_not_covering` types are unchanged from their old records;
+the former's recorded `omit` prevents the new local-compactness argument from leaking into its type.
+All four declaration headers and the section/omit scopes match N35 textually.
+
+Proofs: the principal cover is Mathlib's
+`isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul`. On the open locus, local
+compactness is inherited through `O.isOpen.locallyCompactSpace`; continuity and compact
+transporters restrict using `hact`, and `hfree` supplies cancellation. For the local inverse,
+the atlas supplies local compactness; the principal cover supplies a local homeomorphism;
+`surface_quotient_holomorphic` and `liftGerm_curve_inverse` give holomorphicity for the exact
+coarse atlas. `liftGerm_power_not_inj` excludes a local homeomorphism at zero for powers > 1.
+The latter two are existing FREE lemmas in the already-landed `Surface.BranchedCover` import;
+no new mathematical premise, chart choice or dependency module is introduced.
+
+Consumer changes: none; no pre-existing production call uses these names. Added all four
+`#check @` and `#print axioms` pairs to `Lib/AxiomAudit.lean`.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Surface.Covering` →
+`Build completed successfully (8775 jobs).` Separate importing probe `item1-probe.lean` → exit 0.
+The first compile exposed only the direction of the local-homeomorphism equality; reversing that
+rewrite and its pointwise use fixed it. No signature changed.
+
+```text
+@RiemannSurface.regular_principal_cover : ∀ {S : Type u_2} [inst : TopologicalSpace S] [T2Space S]
+  [LocallyCompactSpace S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S] [ContinuousConstSMul G S]
+  [ProperlyDiscontinuousSMul G S] [IsCancelSMul G S], IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G S)) G
+'RiemannSurface.regular_principal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.regular_local_inverse : ∀ {S : Type u_2} [inst : TopologicalSpace S] {G : Type u_1} [inst_1 : Group G]
+  [inst_2 : MulAction G S] [inst_3 : ContinuousConstSMul G S] [inst_4 : ProperlyDiscontinuousSMul G S]
+  [IsCancelSMul G S] [inst_6 : T2Space S] [inst_7 : SecondCountableTopology S] (a : ComplexGeometry.Atlas ℂ S)
+  (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p) (s : S),
+  ∃ e,
+    s ∈ e.source ∧
+      (∀ x ∈ e.source, ↑e x = ⟦x⟧) ∧
+        ComplexGeometry.HolOn a.charts (RiemannSurface.coarseAtlas a hG).charts (↑e) e.source ∧
+          ComplexGeometry.HolOn (RiemannSurface.coarseAtlas a hG).charts a.charts (↑e.symm) e.target
+'RiemannSurface.regular_local_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+RiemannSurface.power_not_covering : ∀ (a : ℕ), 1 < a → ¬IsLocalHomeomorph fun z => z ^ a
+'RiemannSurface.power_not_covering' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.restrict_free_locus : ∀ {S : Type u_2} [inst : TopologicalSpace S] [T2Space S] [LocallyCompactSpace S]
+  {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  (O : TopologicalSpace.Opens S) [inst_7 : MulAction G ↥O],
+  (∀ (g : G) (x : ↥O), ↑(g • x) = g • ↑x) →
+    (∀ x ∈ O, ∀ (g : G), g • x = x → g = 1) → IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G ↥O)) G
+'RiemannSurface.restrict_free_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Remaining items
+
+Item 2: exact nine binder drops; item 3: verify six existing imports; item 4: the six hygiene
+items and comprehensive gate. The native cone-order proposal is outside this packet.

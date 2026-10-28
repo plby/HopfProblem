@@ -1,4 +1,4 @@
-# K6 Stage 6 progress (seat/stage6-algebra-K6)
+# K6 Stage 6 progress
 
 Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 `/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md`
@@ -77,3 +77,28 @@ destination file, prove it, build the module with
 `/home/goblin/seats/stage6-algebra-K6/lake.sh build <module>` (git env triple exported), append the
 `#check @`/`#print axioms` block to `Lib/AxiomAudit.lean` (CHARGED: `Center/Proof/AxiomAudit.lean`),
 update this file and the receipt, commit.
+
+
+## Amendment 2026-10-28 — seat/stage6-algebra-K6-amend
+
+Base `146a7854`; ledger `aed020d477ad853f22057f6f0e2ec8f2191d6969e5a9e13fc111db329d3727d9`.
+The earlier Done/Next/Blocked sections above are the historical packet state.
+
+### Done
+
+- Item 1 / N35: all four recorded outputs implemented; focused build 8775 jobs and separate
+  signature/axiom probe pass. Commit: this commit (`Principal coverings and holomorphic local inverses`).
+  The historical N35 return is resolved by the frozen instance correction.
+
+### In progress
+
+- Item 2: nine binder removals in the five recorded outputs.
+
+### Next
+
+- Item 3: verify the six landed imports; item 4: hygiene and comprehensive gates.
+- Update this section before every commit. Logs/probes in the seat's `scratch/`.
+
+### Blocked
+
+- None. No owner proposal applied. No new hypotheses.
