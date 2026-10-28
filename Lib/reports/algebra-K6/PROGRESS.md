@@ -50,7 +50,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B44 | b971d8ef | Lib.Geometry.Complex.Surface.Covering |
 | B47 | 389f0d0b | Center.Native.Complex.GraphNormalization |
 | B36 | 13b4caad | Lib.Geometry.Complex.Surface.Covering |
-| B38 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B38 | 3d643eaa | Lib.Geometry.Complex.Surface.Covering |
+| B39 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -58,7 +59,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B39 (N39: deck groups, endpoint homomorphism and intermediate quotients)
+- B45 (N45: the twice-punctured plane and its marked meridians)
 
 ## Blocked / returns
 

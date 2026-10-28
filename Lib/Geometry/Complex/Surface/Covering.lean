@@ -1361,6 +1361,222 @@ theorem overlap_components_countable (U V : TopologicalSpace.Opens B) :
 
 end N38
 
+section N39
+variable {B : Type s} [TopologicalSpace B] {S : Type t} [TopologicalSpace S]
+variable {G : Type u} [Group G] [MulAction G S]
+abbrev TraversalGroup (b : B) := (FundamentalGroup B b)ᵐᵒᵖ
+def endpointHom (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) :
+    TraversalGroup b →* G where
+  toFun a := (hp.fundamentalGroupToMulOpposite ⟨s,hs⟩ a.unop).unop
+  map_one' := by
+    change (hp.fundamentalGroupToMulOpposite ⟨s,hs⟩ 1).unop = 1
+    rw [map_one]
+    rfl
+  map_mul' a c := by
+    change (hp.fundamentalGroupToMulOpposite ⟨s,hs⟩ (c.unop * a.unop)).unop = _
+    rw [map_mul, MulOpposite.unop_mul]
+theorem endpointHom_apply (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S)
+    (hs : p s = b) (a : TraversalGroup b) :
+    endpointHom p hp b s hs a = (hp.fundamentalGroupToMulOpposite ⟨s,hs⟩ a.unop).unop := rfl
+def prepend (b : B) (a : TraversalGroup b) (x : PathCover b) : PathCover b :=
+  ⟨x.1, a.unop.trans x.2⟩
+theorem traversal_mul (b : B) (a c : TraversalGroup b) :
+    (a*c).unop = a.unop.trans c.unop := rfl
+
+/-- Monodromy of a loop moves the base lift by its endpoint. -/
+private theorem monodromy_loop (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S)
+    (hs : p s = b) (a : TraversalGroup b) :
+    hp.isCoveringMap.monodromy a.unop ⟨s, hs⟩ =
+      hp.toPermFiber b (endpointHom p hp b s hs a) ⟨s, hs⟩ := by
+  refine Subtype.ext ?_
+  rw [hp.toPermFiber_apply_apply_coe]
+  exact (hp.unop_fundamentalGroupToMulOpposite_smul (e := ⟨s, hs⟩) (γ := a.unop)).symm
+
+theorem intermediate_equivariance (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) (a : TraversalGroup b) (x : PathCover b) :
+    intermediateMap p hp.isCoveringMap b s hs (prepend b a x) =
+      endpointHom p hp b s hs a • intermediateMap p hp.isCoveringMap b s hs x := by
+  change (hp.isCoveringMap.monodromy (a.unop.trans x.2) ⟨s, hs⟩).1 = _
+  rw [IsCoveringMap.monodromy_trans_apply, monodromy_loop p hp b s hs a, hp.monodromy_toPermFiber,
+    hp.toPermFiber_apply_apply_coe]
+  rfl
+
+private theorem endpointHom_eq_one_iff (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) (a : TraversalGroup b) :
+    endpointHom p hp b s hs a = 1 ↔ hp.isCoveringMap.monodromy a.unop ⟨s, hs⟩ = ⟨s, hs⟩ := by
+  rw [endpointHom_apply, ← hp.fundamentalGroupToMulOpposite_eq_one_iff, ← MulOpposite.unop_one,
+    MulOpposite.unop_inj]
+
+theorem endpoint_exact [PathConnectedSpace S] (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) :
+    Function.Surjective (endpointHom p hp b s hs) ∧
+    Function.Injective (FundamentalGroup.mapOfEq ⟨p,hp.continuous⟩ hs) ∧
+    (∀ a : TraversalGroup b, a ∈ (endpointHom p hp b s hs).ker ↔
+      a.unop ∈ (FundamentalGroup.mapOfEq ⟨p,hp.continuous⟩ hs).range) := by
+  refine ⟨fun g => ?_, fun γ γ' hγ => ?_, fun a => ?_⟩
+  · obtain ⟨γ, hγ⟩ := hp.fundamentalGroupToMulOpposite_surjective ⟨s, hs⟩ (MulOpposite.op g)
+    exact ⟨MulOpposite.op γ, by rw [endpointHom_apply, MulOpposite.unop_op, hγ,
+      MulOpposite.unop_op]⟩
+  · apply hp.isCoveringMap.injective_path_homotopic_map s s
+    rw [FundamentalGroup.mapOfEq_apply, FundamentalGroup.mapOfEq_apply] at hγ
+    have hγ' := congrArg (fun q : Path.Homotopic.Quotient b b => q.cast hs hs) hγ
+    simpa using hγ'
+  · rw [MonoidHom.mem_ker, endpointHom_apply, ← MulOpposite.unop_one, MulOpposite.unop_inj,
+      ← MonoidHom.mem_ker, hp.ker_fundamentalGroupToMulOpposite,
+      hp.ker_monodromyPerm ⟨s, hs⟩]
+
+def intermediateRel (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) : Setoid (PathCover b) where
+  r x y := ∃ a : TraversalGroup b, endpointHom p hp b s hs a = 1 ∧ prepend b a x = y
+  iseqv := by
+    refine ⟨fun x => ⟨1, map_one _, ?_⟩, ?_, ?_⟩
+    · change (⟨x.1, (Path.Homotopic.Quotient.refl b).trans x.2⟩ : PathCover b) = x
+      rw [Path.Homotopic.Quotient.refl_trans]
+    · rintro x _ ⟨a, ha, rfl⟩
+      refine ⟨a⁻¹, by rw [map_inv, ha, inv_one], ?_⟩
+      change (⟨x.1, (Path.Homotopic.Quotient.symm a.unop).trans (a.unop.trans x.2)⟩ :
+        PathCover b) = x
+      rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+        Path.Homotopic.Quotient.refl_trans]
+    · rintro x _ _ ⟨a, ha, rfl⟩ ⟨c, hc, rfl⟩
+      refine ⟨c * a, by rw [map_mul, ha, hc, mul_one], ?_⟩
+      change (⟨x.1, (c.unop.trans a.unop).trans x.2⟩ : PathCover b) =
+        ⟨x.1, c.unop.trans (a.unop.trans x.2)⟩
+      rw [Path.Homotopic.Quotient.trans_assoc]
+attribute [local instance] pathCoverTopology
+
+private theorem intermediateRel_iff [ChartedSpace ℂ B] (p : S → B)
+    (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) (x y : PathCover b) :
+    intermediateRel p hp b s hs x y ↔
+      intermediateMap p hp.isCoveringMap b s hs x = intermediateMap p hp.isCoveringMap b s hs y := by
+  rw [intermediateMap_fibre]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    refine ⟨⟨a⁻¹, ?_⟩, ?_⟩
+    · change hp.isCoveringMap.monodromy a⁻¹.unop ⟨s, hs⟩ = ⟨s, hs⟩
+      rw [← endpointHom_eq_one_iff p hp b s hs a⁻¹, map_inv, ha, inv_one]
+    · change (⟨x.1, (Path.Homotopic.Quotient.symm a.unop).trans (a.unop.trans x.2)⟩ :
+        PathCover b) = x
+      rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+        Path.Homotopic.Quotient.refl_trans]
+  · rintro ⟨⟨a, ha⟩, hax⟩
+    refine ⟨a⁻¹, ?_, ?_⟩
+    · rw [map_inv, (endpointHom_eq_one_iff p hp b s hs a).2 ha, inv_one]
+    · rw [← hax]
+      change (⟨y.1, (Path.Homotopic.Quotient.symm a.unop).trans (a.unop.trans y.2)⟩ :
+        PathCover b) = y
+      rw [← Path.Homotopic.Quotient.trans_assoc, Path.Homotopic.Quotient.symm_trans,
+        Path.Homotopic.Quotient.refl_trans]
+
+private theorem isQuotientMap_intermediateMap [ChartedSpace ℂ B] [PathConnectedSpace S]
+    (p : S → B) (hp : IsCoveringMap p) (b : B) (s : S) (hs : p s = b) :
+    IsQuotientMap (intermediateMap p hp b s hs) :=
+  (isOpenMap_intermediateMap p hp b s hs).isQuotientMap (continuous_intermediateMap p hp b s hs)
+    (intermediateMap_surjective p hp b s hs)
+
+def intermediateQuotientEquiv [PathConnectedSpace S] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ,ℂ) 1 B] (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) :
+    Quotient (intermediateRel p hp b s hs) ≃ₜ S where
+  toFun := Quotient.lift (intermediateMap p hp.isCoveringMap b s hs) fun x y h =>
+    (intermediateRel_iff p hp b s hs x y).1 h
+  invFun y := Quotient.mk _ (Function.surjInv (intermediateMap_surjective p hp.isCoveringMap b s hs) y)
+  left_inv := by
+    intro q
+    induction q using Quotient.inductionOn with
+    | h x =>
+      refine Quotient.sound ((intermediateRel_iff p hp b s hs _ _).2 ?_)
+      exact Function.surjInv_eq _ _
+  right_inv y := by
+    change Quotient.lift (intermediateMap p hp.isCoveringMap b s hs)
+      (fun x y h => (intermediateRel_iff p hp b s hs x y).1 h)
+      (Quotient.mk (intermediateRel p hp b s hs) _) = y
+    rw [Quotient.lift_mk]
+    exact Function.surjInv_eq (intermediateMap_surjective p hp.isCoveringMap b s hs) y
+  continuous_toFun := continuous_quot_lift _ (continuous_intermediateMap p hp.isCoveringMap b s hs)
+  continuous_invFun := by
+    rw [(isQuotientMap_intermediateMap p hp.isCoveringMap b s hs).continuous_iff]
+    have : (fun y => (Quotient.mk (intermediateRel p hp b s hs)
+        (Function.surjInv (intermediateMap_surjective p hp.isCoveringMap b s hs) y))) ∘
+          intermediateMap p hp.isCoveringMap b s hs = Quotient.mk _ := by
+      funext x
+      refine Quotient.sound ((intermediateRel_iff p hp b s hs _ _).2 ?_)
+      exact Function.surjInv_eq _ _
+    rw [this]
+    exact continuous_quot_mk
+theorem intermediateQuotientEquiv_mk [PathConnectedSpace S] [ChartedSpace ℂ B]
+    [IsManifold 𝓘(ℂ,ℂ) 1 B] (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (b : B) (s : S) (hs : p s = b) (x : PathCover b) :
+    intermediateQuotientEquiv p hp b s hs (Quotient.mk _ x) =
+      intermediateMap p hp.isCoveringMap b s hs x := by
+  change Quotient.lift (intermediateMap p hp.isCoveringMap b s hs)
+    (fun x y h => (intermediateRel_iff p hp b s hs x y).1 h)
+    (Quotient.mk (intermediateRel p hp b s hs) x) = _
+  exact Quotient.lift_mk _ _ x
+def intermediateQuotientAtlas [PathConnectedSpace S] [ChartedSpace ℂ S]
+    [IsManifold 𝓘(ℂ,ℂ) 1 S] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+    (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) :
+    ComplexGeometry.Atlas ℂ (Quotient (intermediateRel p hp b s hs)) :=
+  Classical.choose (ComplexGeometry.liftGerm_localHomeomorph_atlas ⟨inferInstance, inferInstance⟩
+    (intermediateQuotientEquiv p hp b s hs)
+    (intermediateQuotientEquiv p hp b s hs).isLocalHomeomorph)
+
+private theorem intermediateQuotientAtlas_hol [PathConnectedSpace S] [ChartedSpace ℂ S]
+    [IsManifold 𝓘(ℂ,ℂ) 1 S] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+    (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) :
+    ComplexGeometry.Hol (intermediateQuotientAtlas p hp b s hs).charts
+      (inferInstance : ChartedSpace ℂ S) (intermediateQuotientEquiv p hp b s hs) :=
+  Classical.choose_spec (ComplexGeometry.liftGerm_localHomeomorph_atlas
+    ⟨inferInstance, inferInstance⟩ (intermediateQuotientEquiv p hp b s hs)
+    (intermediateQuotientEquiv p hp b s hs).isLocalHomeomorph)
+
+theorem intermediate_quotient_biholomorphic [PathConnectedSpace S] [ChartedSpace ℂ S]
+    [IsManifold 𝓘(ℂ,ℂ) 1 S] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+    (p : S → B) (hp : IsQuotientCoveringMap p G) (b : B) (s : S) (hs : p s = b) :
+    ComplexGeometry.Bihol (intermediateQuotientAtlas p hp b s hs).charts
+      (inferInstance : ChartedSpace ℂ S) (intermediateQuotientEquiv p hp b s hs) := by
+  let e := intermediateQuotientEquiv p hp b s hs
+  have he := intermediateQuotientAtlas_hol p hp b s hs
+  refine ⟨he, ?_⟩
+  have hon : ComplexGeometry.HolOn (intermediateQuotientAtlas p hp b s hs).charts
+      (inferInstance : ChartedSpace ℂ S) e.toOpenPartialHomeomorph
+      e.toOpenPartialHomeomorph.source := by
+    let _ := (intermediateQuotientAtlas p hp b s hs).charts
+    exact he.contMDiffOn
+  have hinv := ComplexGeometry.liftGerm_curve_inverse (intermediateQuotientAtlas p hp b s hs)
+    ⟨inferInstance, inferInstance⟩ e.toOpenPartialHomeomorph hon
+  let _ := (intermediateQuotientAtlas p hp b s hs).charts
+  intro y
+  exact (hinv y (by simp)).contMDiffAt (by simp)
+
+theorem intermediate_quotient_projection_holomorphic [PathConnectedSpace S]
+    [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ,ℂ) 1 S]
+    [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+    (p : S → B) (hp : IsQuotientCoveringMap p G)
+    (hh : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 p) (b : B) (s : S) (hs : p s = b) :
+    ComplexGeometry.Hol (pathCoverAtlas b).charts
+      (intermediateQuotientAtlas p hp b s hs).charts
+      (Quotient.mk (intermediateRel p hp b s hs)) := by
+  have : ConnectedSpace B := hp.surjective.connectedSpace hp.continuous
+  have hph : ∀ x : S, ∃ e : OpenPartialHomeomorph S B, x ∈ e.source ∧
+      (∀ y ∈ e.source, e y = p y) ∧
+      ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e e.source ∧
+      ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target := fun x =>
+    holomorphic_cover_localInverse ⟨inferInstance, inferInstance⟩ ⟨inferInstance, inferInstance⟩
+      p hp.isCoveringMap hh x
+  have hf := (intermediate_cover p hp.isCoveringMap hph b s hs).2.2.2.2.1
+  let e := intermediateQuotientEquiv p hp b s hs
+  have hsymm := (intermediate_quotient_biholomorphic p hp b s hs).2
+  have hcomp : Quotient.mk (intermediateRel p hp b s hs) =
+      e.symm ∘ intermediateMap p hp.isCoveringMap b s hs := by
+    funext x
+    exact (e.symm_apply_eq.2 (intermediateQuotientEquiv_mk p hp b s hs x).symm).symm
+  rw [hcomp]
+  let _ := (pathCoverAtlas b).charts
+  let _ := (intermediateQuotientAtlas p hp b s hs).charts
+  exact hsymm.comp hf
+end N39
+
 section N40
 
 /-- The positive circle of radius `r` about the origin, as a loop in the punctured plane. -/

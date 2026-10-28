@@ -15744,3 +15744,32 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.path_cover_countability
 #check @RiemannSurface.overlap_components_countable
 #print axioms RiemannSurface.overlap_components_countable
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N39) -/
+
+#check @RiemannSurface.TraversalGroup
+#print axioms RiemannSurface.TraversalGroup
+#check @RiemannSurface.endpointHom
+#print axioms RiemannSurface.endpointHom
+#check @RiemannSurface.endpointHom_apply
+#print axioms RiemannSurface.endpointHom_apply
+#check @RiemannSurface.prepend
+#print axioms RiemannSurface.prepend
+#check @RiemannSurface.traversal_mul
+#print axioms RiemannSurface.traversal_mul
+#check @RiemannSurface.intermediate_equivariance
+#print axioms RiemannSurface.intermediate_equivariance
+#check @RiemannSurface.endpoint_exact
+#print axioms RiemannSurface.endpoint_exact
+#check @RiemannSurface.intermediateRel
+#print axioms RiemannSurface.intermediateRel
+#check @RiemannSurface.intermediateQuotientEquiv
+#print axioms RiemannSurface.intermediateQuotientEquiv
+#check @RiemannSurface.intermediateQuotientEquiv_mk
+#print axioms RiemannSurface.intermediateQuotientEquiv_mk
+#check @RiemannSurface.intermediateQuotientAtlas
+#print axioms RiemannSurface.intermediateQuotientAtlas
+#check @RiemannSurface.intermediate_quotient_biholomorphic
+#print axioms RiemannSurface.intermediate_quotient_biholomorphic
+#check @RiemannSurface.intermediate_quotient_projection_holomorphic
+#print axioms RiemannSurface.intermediate_quotient_projection_holomorphic
