@@ -47,3 +47,14 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   `Build completed successfully (8734 jobs).`
 - Axioms: separate importing probe, all 5 within `[propext, Classical.choice, Quot.sound]`.
 - Registered in `Lib.lean`; probed in `Lib/AxiomAudit.lean`.
+- Commit: `8106c520`.
+
+### C5-N02 — Native topological toric suppliers
+
+- Destination: new `Center/Native/Complex/CuspTopology.lean`; legacy; recorded `open Topology`,
+  namespace `Center.Native.Complex.CuspFilling`; import `Center.Native.ClosedCenterData`.
+- Output: `native_topological_inputs`, verbatim signature; proof assembles the landed instances and
+  `ToricCap.chart_isOpenEmbedding`, `ToricCap.isQuotientCoveringMap_capMk`.
+- Focused check: `lake.sh build Center.Native.Complex.CuspTopology` — `Build completed successfully (9006 jobs).`
+- Axioms: within `[propext, Classical.choice, Quot.sound]`. Registered in `Center.lean`, probed
+  in `Center/Proof/AxiomAudit.lean`.

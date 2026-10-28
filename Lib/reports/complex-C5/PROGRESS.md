@@ -3,14 +3,17 @@
 Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5` from `729e943e`.
 Ledger SHA-256 `e2d5b6667cdbdf61d8b8316a2291efccb79538160c89c4370951879becb9aede`.
 Receipt: `COMPLEX-C5-STAGE6.md` beside this file. Supplier types: `SUPPLIER-SIGNATURES.md`.
+Each boundary is one commit whose subject is given here; `git log --oneline` gives the hash
+(a boundary's own hash is filled in by the following commit).
 
 ## Done
 
-- C5-N01: commit in the log as "Regular characters on toric spaces and holomorphic quotients".
+- C5-N01: `8106c520`, 5 outputs.
+- C5-N02: this commit ("Topological inputs of the native toric cap"), 1 output.
 
 ## Next
 
-- C5-N02, then in ledger order.
+- C5-N03, then ledger order.
 
 ## Blocked / waiting
 

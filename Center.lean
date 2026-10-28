@@ -201,4 +201,5 @@ cap maps, the charges, and the carrier interface of the world circuit.  They wer
 verbatim from `Hopf/Proof/`, whose old proof is frozen.  A module of `Center` imports Mathlib,
 `Lib` and `Shared` only; `Center` never imports `Hopf`, `Hopf` never imports `Center`, and `Lib`
 imports neither.  `Center/Proof/AxiomAudit.lean` probes the tree and is not imported here.
+import Center.Native.Complex.CuspTopology
 -/
