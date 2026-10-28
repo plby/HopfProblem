@@ -70,22 +70,6 @@ private theorem symm_radius (tau : (A × MappingTorus.RadialTranslation.Radius) 
   rw [Homeomorph.apply_symm_apply] at h
   exact h.symm
 
-omit [CompactSpace A] [T2Space O] in
-private theorem isOpen_annulus (r₀ r₁ : ℝ) :
-    IsOpen {z : A × MappingTorus.RadialTranslation.Radius | r₀ < (z.2 : ℝ) ∧ (z.2 : ℝ) < r₁} :=
-  (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
-    (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)
-
-omit [CompactSpace A] [T2Space O] in
-private theorem isOpenEmbedding_restrictedCap (cap : Data A C)
-    (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius)) (htau : ∀ z, (tau z).2 = z.2) (r₀ r₁ : ℝ) :
-    Topology.IsOpenEmbedding (restrictedCap cap tau htau r₀ r₁) := by
-  have hP : IsOpen {x : C | cap.height x < r₁} :=
-    isOpen_lt cap.height.continuous continuous_const
-  rw [← Topology.IsOpenEmbedding.of_comp_iff _ hP.isOpenEmbedding_subtypeVal]
-  exact cap.embedding.comp (tau.symm.isOpenEmbedding.comp
-    (isOpen_annulus r₀ r₁).isOpenEmbedding_subtypeVal)
-
 /-- The comparison of the gluing over the annulus with the full gluing. -/
 def restrictionHomeomorph {A : Type u} [TopologicalSpace A] [CompactSpace A]
     {O : Type v} [TopologicalSpace O] [T2Space O] {C : Type w} [TopologicalSpace C]
