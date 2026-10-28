@@ -1288,6 +1288,187 @@ open Set Filter Topology
 open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+/-- The cusp expansion `256 π^{-4} e^{-2πi(b(q)+c)} sin^{12}(π m(q)) A(m(q), Q)^{12} / B(Q)^4`,
+`Q = q u(q)`, of the theta expression. -/
+def cuspPhi (D : AffineCuspData) (c q : ℂ) : ℂ :=
+  256/(Real.pi : ℂ)^4*Complex.exp (-2*Real.pi*Complex.I*(D.b q+c))*
+    Complex.sin (Real.pi*D.m q)^12 * JacobiTheta.normalizedProduct (D.m q) (q*D.unit q)^12 /
+      JacobiTheta.derivativeProduct (q*D.unit q)^4
+
+/-- The theta expression has a holomorphic expansion in the cusp exponential. -/
+theorem phi_cusp (D : AffineCuspData) (c : ℂ) : AnalyticAt ℂ (cuspPhi D c) 0 ∧
+    ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → phi c z = cuspPhi D c (cuspExponential z) := by
+  have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) D.radius := Metric.mem_ball_self D.radius_pos
+  have hb : AnalyticAt ℂ D.b 0 := D.b_analytic 0 h0
+  have hm : AnalyticAt ℂ D.m 0 := D.m_analytic 0 h0
+  have hu : AnalyticAt ℂ D.unit 0 := D.unit_analytic 0 h0
+  have hQ : AnalyticAt ℂ (fun q : ℂ => q*D.unit q) 0 := analyticAt_id.mul hu
+  refine ⟨?_, ?_⟩
+  · have hN : AnalyticAt ℂ (fun q : ℂ => JacobiTheta.normalizedProduct (D.m q) (q*D.unit q)) 0 := by
+      have hg : AnalyticAt ℂ (fun p : ℂ × ℂ => JacobiTheta.normalizedProduct p.1 p.2)
+          (D.m 0, 0*D.unit 0) := JacobiTheta.normalizedProduct_analytic _ (by simp)
+      exact hg.comp (f := fun q : ℂ => (D.m q, q*D.unit q)) (hm.prod hQ)
+    have hB : AnalyticAt ℂ (fun q : ℂ => JacobiTheta.derivativeProduct (q*D.unit q)) 0 := by
+      have hg : AnalyticAt ℂ JacobiTheta.derivativeProduct (0*D.unit 0) :=
+        JacobiTheta.derivativeProduct_analytic _ (by simp)
+      exact hg.comp (f := fun q : ℂ => q*D.unit q) hQ
+    have hE : AnalyticAt ℂ (fun q : ℂ => Complex.exp (-2*Real.pi*Complex.I*(D.b q+c))) 0 :=
+      analyticAt_cexp.comp (analyticAt_const.mul (hb.add analyticAt_const))
+    have hS : AnalyticAt ℂ (fun q : ℂ => Complex.sin (Real.pi*D.m q)) 0 :=
+      Complex.analyticAt_sin.comp (analyticAt_const.mul hm)
+    have hB0 : JacobiTheta.derivativeProduct (0*D.unit 0)^4 ≠ 0 := by
+      rw [zero_mul, JacobiTheta.derivativeProduct_zero]; norm_num
+    exact (((analyticAt_const.mul hE).mul (hS.pow 12)).mul (hN.pow 12)).div (hB.pow 4) hB0
+  · refine ⟨D.height, fun z hz => ?_⟩
+    obtain ⟨-, -, ht, hnome⟩ := D.expansion z hz
+    obtain ⟨hmz, hbz⟩ := D.affine_expansion z hz
+    set q := cuspExponential z
+    have hT : 0 < (-period z).im := by
+      rw [Complex.neg_im, neg_pos]; exact Center.Native.Complex.scalarLift_spec.2.1 z
+    rw [phi, JacobiTheta.quotient_product _ _ hT, cuspPhi]
+    have hsec : shifted c z = D.b q - period z + c := by
+      simp only [shifted]; rw [← hbz]; ring
+    have key : Complex.exp (-2*Real.pi*Complex.I*shifted c z) * JacobiTheta.nome (-period z) =
+        Complex.exp (-2*Real.pi*Complex.I*(D.b q+c)) := by
+      rw [JacobiTheta.nome, ← Complex.exp_add, hsec]; congr 1; ring
+    rw [show JacobiTheta.normalizedProduct (firstAffine z) (JacobiTheta.nome (-period z)) =
+        JacobiTheta.normalizedProduct (D.m q) (q*D.unit q) by rw [hmz, hnome],
+      show JacobiTheta.derivativeProduct (JacobiTheta.nome (-period z)) =
+        JacobiTheta.derivativeProduct (q*D.unit q) by rw [hnome], hmz]
+    linear_combination (256/(Real.pi : ℂ)^4 * Complex.sin (Real.pi*D.m q)^12 *
+      JacobiTheta.normalizedProduct (D.m q) (q*D.unit q)^12 /
+        JacobiTheta.derivativeProduct (q*D.unit q)^4) * key
+
+private theorem theta_sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
+    (hf : AnalyticAt ℂ (f ∘ RiemannSphere.standardCharts.affineMap b) z) :
+    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f
+      (RiemannSphere.standardCharts.affineMap b z) := by
+  let c := RiemannSphere.standardCharts.parametrization b
+  have hm : c.symm ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
+    IsManifold.subset_maximalAtlas (Set.mem_range_self b)
+  have hz : z ∈ c.source := Set.mem_univ z
+  have hi := contMDiffAt_of_mem_maximalAtlas hm (c.map_source hz)
+  have hh : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
+      (f ∘ RiemannSphere.standardCharts.affineMap b) (c.symm (c z)) := by
+    rw [c.left_inv hz]
+    exact hf.contDiffAt.contMDiffAt
+  apply (hh.comp (c z) hi).congr_of_eventuallyEq
+  filter_upwards [c.open_target.mem_nhds (c.map_source hz)] with x hx
+  exact (congrArg f (c.right_inv hx)).symm
+
+private theorem theta_sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
+    (hg : AnalyticAt ℂ g 0) (h0 : f OnePoint.infty = g 0)
+    (he : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), f (RiemannSphere.infinityParametrization ξ) = g ξ) :
+    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f OnePoint.infty := by
+  have he' : (f ∘ RiemannSphere.infinityParametrization) =ᶠ[𝓝 (0 : ℂ)] g := by
+    rw [Filter.EventuallyEq,← nhdsNE_sup_pure 0, Filter.eventually_sup]
+    exact ⟨he,by simpa using h0⟩
+  have hh := theta_sphere_at_of_affine true 0 f (hg.congr he'.symm)
+  simpa only [TwoAffineCharts.affineMap,RiemannSphere.standardCharts,↓reduceIte,
+    RiemannSphere.infinityParametrization_zero] using hh
+
+/-- The function of the coarse coordinate induced by the theta expression. -/
+private def descendedPhi (c : ℂ) (w : ℂ) : ℂ := phi c (Classical.choose (coarse_surjective w))
+
+private theorem descendedPhi_coarse (c : ℂ) (z : UpperHalfPlane) :
+    descendedPhi c (coarse z) = phi c z := by
+  have hz := Classical.choose_spec (coarse_surjective (coarse z))
+  obtain ⟨g, hg⟩ := (coarse_orbits _ z).mp hz
+  show phi c (Classical.choose (coarse_surjective (coarse z))) = phi c z
+  conv_rhs => rw [← hg]
+  rw [phi_invariant]
+
+private theorem norm_cuspExponential (z : UpperHalfPlane) :
+    ‖cuspExponential z‖ = Real.exp (-(2*Real.pi)*(cuspParameter z).im) := by
+  rw [cuspExponential, Complex.norm_exp]
+  congr 1
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    Complex.I_re, Complex.I_im, Complex.re_ofNat, Complex.im_ofNat]
+  ring
+
+/-- The descended theta expression tends to the cusp value at infinity. -/
+private theorem descendedPhi_tendsto (c : ℂ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ w : ℂ, (w : RiemannSphere) ∈ V → dist (descendedPhi c w) (cuspPhi cuspData c 0) < ε := by
+  obtain ⟨hA, Y₀, hY₀⟩ := phi_cusp cuspData c
+  obtain ⟨δ, hδ, hδe⟩ := Metric.continuousAt_iff.mp hA.continuousAt ε hε
+  set Y := max Y₀ (-(Real.log δ)/(2*Real.pi))
+  obtain ⟨V, hV, hVw⟩ := nativeCoarseCusp_neighborhood Y
+  refine ⟨V, hV, fun w hw => ?_⟩
+  obtain ⟨z, rfl⟩ := coarse_surjective w
+  obtain ⟨z', hz', hcz⟩ := hVw z hw
+  have hcz' : coarse z' = coarse z := hcz
+  rw [← hcz', descendedPhi_coarse, hY₀ z' ((le_max_left _ _).trans_lt hz')]
+  apply hδe
+  rw [dist_zero_right, norm_cuspExponential]
+  have h1 : -(Real.log δ) < (cuspParameter z').im * (2*Real.pi) :=
+    (div_lt_iff₀ Real.two_pi_pos).mp ((le_max_right _ _).trans_lt hz')
+  calc Real.exp (-(2*Real.pi)*(cuspParameter z').im) < Real.exp (Real.log δ) :=
+        Real.exp_lt_exp.mpr (by linarith)
+    _ = δ := Real.exp_log hδ
+
+/-- The theta expression is a holomorphic function of the coarse coordinate on the Riemann
+sphere. -/
+theorem phi_sphere_extension (c : ℂ) : ∃ F : RiemannSphere → ℂ,
+    Hol sphereAtlas.charts complexCharts F ∧
+      ∀ z, F (coarse z : RiemannSphere) = phi c z := by
+  set L := cuspPhi cuspData c 0
+  have hfin : ∀ a : ℂ, AnalyticAt ℂ (descendedPhi c) a := fun a => by
+    obtain ⟨x, rfl⟩ := coarse_surjective a
+    have h := ComplexGeometry.descended_analytic baseAtlas Center.Native.Γ nativeQuotient (phi c)
+      (phi_holomorphic c) (descendedPhi c)
+      (fun z => by rw [nativeQuotient_coordinate]; exact descendedPhi_coarse c z) x
+    rwa [nativeQuotient_coordinate] at h
+  let F : RiemannSphere → ℂ := fun x => x.elim L (descendedPhi c)
+  have hFc : ∀ w : ℂ, F (w : RiemannSphere) = descendedPhi c w := fun w => rfl
+  refine ⟨F, ?_, fun z => by rw [hFc, descendedPhi_coarse]⟩
+  change ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 F
+  intro x
+  induction x using OnePoint.rec with
+  | infty =>
+    let g : ℂ → ℂ := Function.update (fun ξ => descendedPhi c ξ⁻¹) 0 L
+    have hg : AnalyticAt ℂ g 0 := by
+      apply Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
+      · filter_upwards [self_mem_nhdsWithin] with ξ hξ
+        have he : g =ᶠ[𝓝 ξ] fun ξ => descendedPhi c ξ⁻¹ := by
+          filter_upwards [isOpen_ne.mem_nhds hξ] with η hη
+          exact Function.update_of_ne hη _ _
+        exact ((hfin ξ⁻¹).differentiableAt.comp ξ (differentiableAt_inv hξ)).congr_of_eventuallyEq he
+      · rw [Metric.continuousAt_iff']
+        intro ε hε
+        obtain ⟨V, hV, hVe⟩ := descendedPhi_tendsto c ε hε
+        have hcont := RiemannSphere.infinityParametrization_continuous.continuousAt (x := 0)
+        rw [ContinuousAt, RiemannSphere.infinityParametrization_zero] at hcont
+        filter_upwards [hcont (V.isOpen.mem_nhds hV)] with ξ hξ
+        by_cases h0 : ξ = 0
+        · subst h0; simpa [g] using hε
+        · rw [Set.mem_preimage, RiemannSphere.infinityParametrization_of_ne h0] at hξ
+          simp only [g, Function.update_of_ne h0, Function.update_self]
+          exact hVe _ hξ
+    refine theta_sphere_at_infinity hg (by simp [g, F, L]) ?_
+    filter_upwards [self_mem_nhdsWithin] with ξ hξ
+    rw [RiemannSphere.infinityParametrization_of_ne hξ, hFc]
+    simp only [g, Function.update_of_ne hξ]
+  | coe a =>
+    have h := theta_sphere_at_of_affine false a F (by
+      have : F ∘ RiemannSphere.standardCharts.affineMap false = descendedPhi c := by
+        funext w
+        simp [TwoAffineCharts.affineMap, RiemannSphere.standardCharts, F]
+      rw [this]; exact hfin a)
+    simpa [TwoAffineCharts.affineMap, RiemannSphere.standardCharts] using h
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
 
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=

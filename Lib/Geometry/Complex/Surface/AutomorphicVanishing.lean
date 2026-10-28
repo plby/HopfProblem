@@ -42,7 +42,7 @@ structure AnalyticSphereQuotient (X : Type u) [TopologicalSpace X]
       (fun w => c.chart (g • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ*w)
 
 /-- A holomorphic function on a curve is analytic in a centered chart. -/
-private theorem centered_analytic {X : Type u} [TopologicalSpace X]
+theorem centered_analytic {X : Type u} [TopologicalSpace X]
     (a : ComplexGeometry.Atlas ℂ X) (f : X → ℂ)
     (hf : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts f) (x : X)
     (c : ComplexGeometry.CenteredCurveChart a x) : AnalyticAt ℂ (f ∘ c.chart.symm) 0 := by
@@ -53,8 +53,9 @@ private theorem centered_analytic {X : Type u} [TopologicalSpace X]
   exact Complex.analyticAt_iff_eventually_differentiableAt.mpr
     ((hc.eventually (by norm_num)).mono fun _ hw => hw.differentiableAt one_ne_zero)
 
-/-- The descended function of a product is analytic away from the punctures. -/
-private theorem descended_analytic {X : Type u} [TopologicalSpace X] [T2Space X]
+/-- A function of the coarse coordinate whose pullback is holomorphic is analytic at every value
+of the coordinate. -/
+theorem descended_analytic {X : Type u} [TopologicalSpace X] [T2Space X]
     [SecondCountableTopology X]
     (a : ComplexGeometry.Atlas ℂ X) (Γ : Type v) [Group Γ] [MulAction Γ X]
     (Q : AnalyticSphereQuotient X a Γ) (P : X → ℂ)

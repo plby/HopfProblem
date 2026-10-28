@@ -16448,3 +16448,8 @@ is an evidence command rather than library content.
 #print axioms Elliptic.weierstrass_uniform_degeneration
 #check @Elliptic.weierstrass_row_bound
 #print axioms Elliptic.weierstrass_row_bound
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.AutomorphicVanishing` (K8 helpers made public for N36/N41) -/
+#check @ComplexGeometry.centered_analytic
+#print axioms ComplexGeometry.centered_analytic
+#check @ComplexGeometry.descended_analytic
+#print axioms ComplexGeometry.descended_analytic
