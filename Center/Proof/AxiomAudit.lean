@@ -190,6 +190,14 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Algebra.PeriodConvention
+import Center.Native.Complex.FiniteMarking
+import Center.Native.Complex.FiniteCoordinates
+import Center.Native.Complex.FinitePeriods
+import Center.Native.Complex.FiniteNeighborhoods
+import Center.Native.Complex.FiniteOpenQuotient
+import Center.Native.Complex.FiniteOverlap
+import Center.Native.Complex.FiniteSmooth
+import Center.Native.Complex.FiniteFillings
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4323,6 +4331,132 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
 #check @Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
 #print axioms Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
+#check @Center.Native.Complex.Finite.nativeTorusAction
+#print axioms Center.Native.Complex.Finite.nativeTorusAction
+#check @Center.Native.Complex.Finite.nativeTorusAction_formula
+#print axioms Center.Native.Complex.Finite.nativeTorusAction_formula
+#check @Center.Native.Complex.Finite.marking
+#print axioms Center.Native.Complex.Finite.marking
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
+#check @Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus
+#print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus
+#check @Center.Native.Complex.Finite.native_affine_data
+#print axioms Center.Native.Complex.Finite.native_affine_data
+#check @Center.Native.Complex.Finite.nativeMultiplier
+#print axioms Center.Native.Complex.Finite.nativeMultiplier
+#check @Center.Native.Complex.Finite.native_positive_rotation
+#print axioms Center.Native.Complex.Finite.native_positive_rotation
+#check @Center.Native.Complex.Finite.native_multiplier_primitive
+#print axioms Center.Native.Complex.Finite.native_multiplier_primitive
+#check @Center.Native.Complex.Finite.cayleyRadius
+#print axioms Center.Native.Complex.Finite.cayleyRadius
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate_formula
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_formula
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic
+#check @Center.Native.Complex.Finite.finitePeriods
+#print axioms Center.Native.Complex.Finite.finitePeriods
+#check @Center.Native.Complex.Finite.finitePeriods_plane
+#print axioms Center.Native.Complex.Finite.finitePeriods_plane
+#check @Center.Native.Complex.Finite.finitePeriods_covariance
+#print axioms Center.Native.Complex.Finite.finitePeriods_covariance
+#check @Center.Native.Complex.Finite.supplied_periods
+#print axioms Center.Native.Complex.Finite.supplied_periods
+#check @Center.Native.Complex.Finite.finiteProductAtlas
+#print axioms Center.Native.Complex.Finite.finiteProductAtlas
+#check @Center.Native.Complex.Finite.finiteProductAtlas_marking
+#print axioms Center.Native.Complex.Finite.finiteProductAtlas_marking
+#check @Center.Native.Complex.Finite.finiteSourceAtlas
+#print axioms Center.Native.Complex.Finite.finiteSourceAtlas
+#check @Center.Native.Complex.Finite.finiteSourceAtlas_cover
+#print axioms Center.Native.Complex.Finite.finiteSourceAtlas_cover
+#check @Center.Native.Complex.Finite.finiteNeighborhoodAtlas
+#print axioms Center.Native.Complex.Finite.finiteNeighborhoodAtlas
+#check @Center.Native.Complex.Finite.finiteBaseAtlas
+#print axioms Center.Native.Complex.Finite.finiteBaseAtlas
+#check @Center.Native.Complex.Finite.finiteBaseToOpen
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen
+#check @Center.Native.Complex.Finite.finiteBaseToOpen_val
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen_val
+#check @Center.Native.Complex.Finite.finiteBaseToOpen_localBiholomorphic
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen_localBiholomorphic
+#check @Center.Native.Complex.Finite.finiteProjection
+#print axioms Center.Native.Complex.Finite.finiteProjection
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate_formula
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate_formula
+#check @Center.Native.Complex.Finite.finite_chart_biholomorphic
+#print axioms Center.Native.Complex.Finite.finite_chart_biholomorphic
+#check @Center.Native.Complex.Finite.finite_projection_holomorphic
+#print axioms Center.Native.Complex.Finite.finite_projection_holomorphic
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate_biholomorphic
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate_biholomorphic
+#check @Center.Native.Complex.Finite.native_finite_multiplicity
+#print axioms Center.Native.Complex.Finite.native_finite_multiplicity
+#check @Center.Native.Complex.Finite.native_reduced_fibre
+#print axioms Center.Native.Complex.Finite.native_reduced_fibre
+#check @Center.Native.Complex.Finite.native_lattice_iff
+#print axioms Center.Native.Complex.Finite.native_lattice_iff
+#check @Center.Native.Complex.Finite.native_torus_shift
+#print axioms Center.Native.Complex.Finite.native_torus_shift
+#check @Center.Native.Complex.Finite.native_covariance
+#print axioms Center.Native.Complex.Finite.native_covariance
+#check @Center.Native.Complex.Finite.mem_disc_iff_cayley
+#print axioms Center.Native.Complex.Finite.mem_disc_iff_cayley
+#check @Center.Native.Complex.Finite.cayleyRadius_lt_one
+#print axioms Center.Native.Complex.Finite.cayleyRadius_lt_one
+#check @Center.Native.Complex.Finite.mem_discOpen_one_of_mem
+#print axioms Center.Native.Complex.Finite.mem_discOpen_one_of_mem
+#check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas
+#print axioms Center.Native.Complex.Finite.nativeTorusFamilyAtlas
+#check @Center.Native.Complex.Finite.nativeTorusFamilyAtlas_marking
+#print axioms Center.Native.Complex.Finite.nativeTorusFamilyAtlas_marking
+#check @Center.Native.Complex.Finite.native_diagonal_holomorphic
+#print axioms Center.Native.Complex.Finite.native_diagonal_holomorphic
+#check @Center.Native.Complex.Finite.native_diagonal_free_proper
+#print axioms Center.Native.Complex.Finite.native_diagonal_free_proper
+#check @Center.Native.Complex.Finite.nativeDiagonalAtlas
+#print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas
+#check @Center.Native.Complex.Finite.nativeDiagonalAtlas_cover
+#print axioms Center.Native.Complex.Finite.nativeDiagonalAtlas_cover
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph_mk
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_mk
+#check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic
+#print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic
+#check @Center.Native.Complex.Finite.finiteToOpen
+#print axioms Center.Native.Complex.Finite.finiteToOpen
+#check @Center.Native.Complex.Finite.finiteToOpen_inclusion
+#print axioms Center.Native.Complex.Finite.finiteToOpen_inclusion
+#check @Center.Native.Complex.Finite.finiteToOpen_projection
+#print axioms Center.Native.Complex.Finite.finiteToOpen_projection
+#check @Center.Native.Complex.Finite.finiteToOpen_mk
+#print axioms Center.Native.Complex.Finite.finiteToOpen_mk
+#check @Center.Native.Complex.Finite.finiteToOpen_openEmbedding
+#print axioms Center.Native.Complex.Finite.finiteToOpen_openEmbedding
+#check @Center.Native.Complex.Finite.finiteToOpen_localBiholomorphic
+#print axioms Center.Native.Complex.Finite.finiteToOpen_localBiholomorphic
+#check @Center.Native.Complex.Finite.finite_punctured_identity
+#print axioms Center.Native.Complex.Finite.finite_punctured_identity
+#check @Center.Native.Complex.Finite.nativeNeighborhoodSmoothCharts
+#print axioms Center.Native.Complex.Finite.nativeNeighborhoodSmoothCharts
+#check @Center.Native.Complex.Finite.finite_smooth_compatible
+#print axioms Center.Native.Complex.Finite.finite_smooth_compatible
+#check @Center.Native.Complex.Finite.finite_projection_equation
+#print axioms Center.Native.Complex.Finite.finite_projection_equation
+#check @Center.Native.Complex.Finite.finite_shrink_holomorphic
+#print axioms Center.Native.Complex.Finite.finite_shrink_holomorphic
+#check @Center.Native.Complex.Finite.finite_frames_compatible
+#print axioms Center.Native.Complex.Finite.finite_frames_compatible
+#check @Center.Native.Complex.Finite.finite_local_conclusion
+#print axioms Center.Native.Complex.Finite.finite_local_conclusion
 /-! ## Holomorphic graph normalization, `Center.Native.Complex.GraphNormalization` (K6 N47) -/
 #check @Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates
 #print axioms Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates

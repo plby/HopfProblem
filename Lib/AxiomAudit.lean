@@ -15655,6 +15655,150 @@ is an evidence command rather than library content.
 #print axioms NormalCrossingDeformation.fibreChartedSpace
 #check @NormalCrossingDeformation.fibre_manifold
 #print axioms NormalCrossingDeformation.fibre_manifold
+#check @ComplexGeometry.Finite.marked_family
+#print axioms ComplexGeometry.Finite.marked_family
+#check @ComplexGeometry.Finite.constant_affine
+#print axioms ComplexGeometry.Finite.constant_affine
+#check @ComplexGeometry.Finite.finiteAtlas
+#print axioms ComplexGeometry.Finite.finiteAtlas
+#check @ComplexGeometry.Finite.finiteAtlas_cover
+#print axioms ComplexGeometry.Finite.finiteAtlas_cover
+#check @ComplexGeometry.Finite.finiteAtlas_unique
+#print axioms ComplexGeometry.Finite.finiteAtlas_unique
+#check @ComplexGeometry.Finite.properAtlas
+#print axioms ComplexGeometry.Finite.properAtlas
+#check @ComplexGeometry.Finite.properAtlas_cover
+#print axioms ComplexGeometry.Finite.properAtlas_cover
+#check @ComplexGeometry.Finite.properAtlas_descent
+#print axioms ComplexGeometry.Finite.properAtlas_descent
+#check @ComplexGeometry.Finite.AffineData
+#print axioms ComplexGeometry.Finite.AffineData
+#check @ComplexGeometry.Finite.AffineData.mk
+#print axioms ComplexGeometry.Finite.AffineData.mk
+#check @ComplexGeometry.Finite.AffineData.at_least_two
+#print axioms ComplexGeometry.Finite.AffineData.at_least_two
+#check @ComplexGeometry.Finite.AffineData.base
+#print axioms ComplexGeometry.Finite.AffineData.base
+#check @ComplexGeometry.Finite.AffineData.base_holomorphic
+#print axioms ComplexGeometry.Finite.AffineData.base_holomorphic
+#check @ComplexGeometry.Finite.AffineData.base_period
+#print axioms ComplexGeometry.Finite.AffineData.base_period
+#check @ComplexGeometry.Finite.AffineData.linear
+#print axioms ComplexGeometry.Finite.AffineData.linear
+#check @ComplexGeometry.Finite.AffineData.lattice
+#print axioms ComplexGeometry.Finite.AffineData.lattice
+#check @ComplexGeometry.Finite.AffineData.linear_period
+#print axioms ComplexGeometry.Finite.AffineData.linear_period
+#check @ComplexGeometry.Finite.AffineData.twist
+#print axioms ComplexGeometry.Finite.AffineData.twist
+#check @ComplexGeometry.Finite.AffineData.twist_fixed
+#print axioms ComplexGeometry.Finite.AffineData.twist_fixed
+#check @ComplexGeometry.Finite.AffineData.covariance
+#print axioms ComplexGeometry.Finite.AffineData.covariance
+#check @ComplexGeometry.Finite.AffineData.character
+#print axioms ComplexGeometry.Finite.AffineData.character
+#check @ComplexGeometry.Finite.AffineData.invariant
+#print axioms ComplexGeometry.Finite.AffineData.invariant
+#check @ComplexGeometry.Finite.AffineData.coprime
+#print axioms ComplexGeometry.Finite.AffineData.coprime
+#check @ComplexGeometry.Finite.character_extension
+#print axioms ComplexGeometry.Finite.character_extension
+#check @ComplexGeometry.Finite.affineAction
+#print axioms ComplexGeometry.Finite.affineAction
+#check @ComplexGeometry.Finite.affineAction_formula
+#print axioms ComplexGeometry.Finite.affineAction_formula
+#check @ComplexGeometry.Finite.affineAction_free
+#print axioms ComplexGeometry.Finite.affineAction_free
+#check @ComplexGeometry.Finite.affineAction_holomorphic
+#print axioms ComplexGeometry.Finite.affineAction_holomorphic
+#check @ComplexGeometry.Finite.affineAtlas
+#print axioms ComplexGeometry.Finite.affineAtlas
+#check @ComplexGeometry.Finite.affineAtlas_cover
+#print axioms ComplexGeometry.Finite.affineAtlas_cover
+#check @ComplexGeometry.Finite.affine_lift_period
+#print axioms ComplexGeometry.Finite.affine_lift_period
+#check @ComplexGeometry.Finite.affineAtlas_product_marking
+#print axioms ComplexGeometry.Finite.affineAtlas_product_marking
+#check @ComplexGeometry.Finite.discOpen
+#print axioms ComplexGeometry.Finite.discOpen
+#check @ComplexGeometry.Finite.discAtlas
+#print axioms ComplexGeometry.Finite.discAtlas
+#check @ComplexGeometry.Finite.mem_discOpen_iff
+#print axioms ComplexGeometry.Finite.mem_discOpen_iff
+#check @ComplexGeometry.Finite.rotationAction
+#print axioms ComplexGeometry.Finite.rotationAction
+#check @ComplexGeometry.Finite.rotationAction_formula
+#print axioms ComplexGeometry.Finite.rotationAction_formula
+#check @ComplexGeometry.Finite.discPowerQuotient
+#print axioms ComplexGeometry.Finite.discPowerQuotient
+#check @ComplexGeometry.Finite.discPowerQuotient_formula
+#print axioms ComplexGeometry.Finite.discPowerQuotient_formula
+#check @ComplexGeometry.Finite.disc_invariant_holomorphic_factor
+#print axioms ComplexGeometry.Finite.disc_invariant_holomorphic_factor
+#check @ComplexGeometry.Finite.discProjection
+#print axioms ComplexGeometry.Finite.discProjection
+#check @ComplexGeometry.Finite.discProjection_formula
+#print axioms ComplexGeometry.Finite.discProjection_formula
+#check @ComplexGeometry.Finite.discProjection_holomorphic
+#print axioms ComplexGeometry.Finite.discProjection_holomorphic
+#check @ComplexGeometry.Finite.discProjection_local_equation
+#print axioms ComplexGeometry.Finite.discProjection_local_equation
+#check @ComplexGeometry.Finite.discProjection_reduced_fibre
+#print axioms ComplexGeometry.Finite.discProjection_reduced_fibre
+#check @ComplexGeometry.Finite.affineAction_fst
+#print axioms ComplexGeometry.Finite.affineAction_fst
+#check @ComplexGeometry.Finite.restrictedAction
+#print axioms ComplexGeometry.Finite.restrictedAction
+#check @ComplexGeometry.Finite.restrictedAction_formula
+#print axioms ComplexGeometry.Finite.restrictedAction_formula
+#check @ComplexGeometry.Finite.preciselyInvariantAtlas
+#print axioms ComplexGeometry.Finite.preciselyInvariantAtlas
+#check @ComplexGeometry.Finite.restrictedAction_free_proper
+#print axioms ComplexGeometry.Finite.restrictedAction_free_proper
+#check @ComplexGeometry.Finite.preciselyInvariantImage
+#print axioms ComplexGeometry.Finite.preciselyInvariantImage
+#check @ComplexGeometry.Finite.preciselyInvariantHomeomorph
+#print axioms ComplexGeometry.Finite.preciselyInvariantHomeomorph
+#check @ComplexGeometry.Finite.preciselyInvariantHomeomorph_mk
+#print axioms ComplexGeometry.Finite.preciselyInvariantHomeomorph_mk
+#check @ComplexGeometry.Finite.preciselyInvariant_biholomorphic
+#print axioms ComplexGeometry.Finite.preciselyInvariant_biholomorphic
+#check @ComplexGeometry.Finite.proper_through_projection
+#print axioms ComplexGeometry.Finite.proper_through_projection
+#check @ComplexGeometry.Finite.residualAction
+#print axioms ComplexGeometry.Finite.residualAction
+#check @ComplexGeometry.Finite.residualAction_formula
+#print axioms ComplexGeometry.Finite.residualAction_formula
+#check @ComplexGeometry.Finite.quotientInStages
+#print axioms ComplexGeometry.Finite.quotientInStages
+#check @ComplexGeometry.Finite.quotientInStages_mk
+#print axioms ComplexGeometry.Finite.quotientInStages_mk
+#check @ComplexGeometry.Finite.quotientInStages_orbits
+#print axioms ComplexGeometry.Finite.quotientInStages_orbits
+#check @ComplexGeometry.Finite.quotientInStages_biholomorphic
+#print axioms ComplexGeometry.Finite.quotientInStages_biholomorphic
+#check @ComplexGeometry.Finite.cayleyHomeomorph
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph
+#check @ComplexGeometry.Finite.cayleyInv_contDiffAt
+#print axioms ComplexGeometry.Finite.cayleyInv_contDiffAt
+#check @ComplexGeometry.Finite.cayley_contDiffAt
+#print axioms ComplexGeometry.Finite.cayley_contDiffAt
+#check @ComplexGeometry.Finite.norm_cayley
+#print axioms ComplexGeometry.Finite.norm_cayley
+#check @ComplexGeometry.Finite.cayleyHomeomorph_formula
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_formula
+#check @ComplexGeometry.Finite.cayleyHomeomorph_inverse
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_inverse
+#check @ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic
+#check @ComplexGeometry.Finite.cayley_rotation
+#print axioms ComplexGeometry.Finite.cayley_rotation
+#check @ComplexGeometry.Finite.cayley_rotation_order
+#print axioms ComplexGeometry.Finite.cayley_rotation_order
+#check @ComplexGeometry.Finite.rotation_derivative
+#print axioms ComplexGeometry.Finite.rotation_derivative
+#check @ComplexGeometry.Finite.zero_slice_atlas
+#print axioms ComplexGeometry.Finite.zero_slice_atlas
 /-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N01) -/
 #check @HolomorphicGraph.quotientMap
 #print axioms HolomorphicGraph.quotientMap

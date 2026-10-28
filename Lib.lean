@@ -943,6 +943,12 @@ import Lib.LinearAlgebra.AffineSpace.Marking
 import Lib.Topology.MappingTorus.PeripheralTransport
 import Lib.GroupTheory.FreeProduct.FactorInversion
 import Lib.Geometry.Complex.Quotient.ChangeOfMarking
+import Lib.Geometry.Complex.ProperQuotient
+import Lib.Geometry.Complex.FiniteAffine
+import Lib.Geometry.Complex.DiscQuotient
+import Lib.Geometry.Complex.PreciselyInvariant
+import Lib.Geometry.Complex.QuotientInStages
+import Lib.Geometry.Complex.Cayley
 
 /-!
 # Reusable V10 Section 6 library

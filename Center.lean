@@ -192,6 +192,14 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Algebra.PeriodConvention
+import Center.Native.Complex.FiniteMarking
+import Center.Native.Complex.FiniteCoordinates
+import Center.Native.Complex.FinitePeriods
+import Center.Native.Complex.FiniteNeighborhoods
+import Center.Native.Complex.FiniteOpenQuotient
+import Center.Native.Complex.FiniteOverlap
+import Center.Native.Complex.FiniteSmooth
+import Center.Native.Complex.FiniteFillings
 
 /-!
 # `Center`: material specific to the center construction
