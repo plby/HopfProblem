@@ -14423,6 +14423,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.planar_normalized_cousin
 #check @ComplexGeometry.sphere_torsor_translate
 #print axioms ComplexGeometry.sphere_torsor_translate
+#check @ComplexGeometry.sphere_at_of_affine
+#print axioms ComplexGeometry.sphere_at_of_affine
+#check @ComplexGeometry.sphere_at_infinity
+#print axioms ComplexGeometry.sphere_at_infinity
 #check @ComplexGeometry.LineTransition.mk
 #print axioms ComplexGeometry.LineTransition.mk
 #check @ComplexGeometry.LineTransition.domain

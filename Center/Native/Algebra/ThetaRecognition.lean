@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.Complex.ScalarLift
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
+import Lib.Analysis.Complex.Cousin
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
@@ -1363,34 +1364,6 @@ theorem phi_cusp (D : AffineCuspData) (c : ℂ) : AnalyticAt ℂ (cuspPhi D c) 0
       JacobiTheta.normalizedProduct (D.m q) (q*D.unit q)^12 /
         JacobiTheta.derivativeProduct (q*D.unit q)^4) * key
 
-private theorem theta_sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
-    (hf : AnalyticAt ℂ (f ∘ RiemannSphere.standardCharts.affineMap b) z) :
-    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f
-      (RiemannSphere.standardCharts.affineMap b z) := by
-  let c := RiemannSphere.standardCharts.parametrization b
-  have hm : c.symm ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
-    IsManifold.subset_maximalAtlas (Set.mem_range_self b)
-  have hz : z ∈ c.source := Set.mem_univ z
-  have hi := contMDiffAt_of_mem_maximalAtlas hm (c.map_source hz)
-  have hh : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
-      (f ∘ RiemannSphere.standardCharts.affineMap b) (c.symm (c z)) := by
-    rw [c.left_inv hz]
-    exact hf.contDiffAt.contMDiffAt
-  apply (hh.comp (c z) hi).congr_of_eventuallyEq
-  filter_upwards [c.open_target.mem_nhds (c.map_source hz)] with x hx
-  exact (congrArg f (c.right_inv hx)).symm
-
-private theorem theta_sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
-    (hg : AnalyticAt ℂ g 0) (h0 : f OnePoint.infty = g 0)
-    (he : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), f (RiemannSphere.infinityParametrization ξ) = g ξ) :
-    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f OnePoint.infty := by
-  have he' : (f ∘ RiemannSphere.infinityParametrization) =ᶠ[𝓝 (0 : ℂ)] g := by
-    rw [Filter.EventuallyEq,← nhdsNE_sup_pure 0, Filter.eventually_sup]
-    exact ⟨he,by simpa using h0⟩
-  have hh := theta_sphere_at_of_affine true 0 f (hg.congr he'.symm)
-  simpa only [TwoAffineCharts.affineMap,RiemannSphere.standardCharts,↓reduceIte,
-    RiemannSphere.infinityParametrization_zero] using hh
-
 /-- The function of the coarse coordinate induced by the theta expression. -/
 private def descendedPhi (c : ℂ) (w : ℂ) : ℂ := phi c (Classical.choose (coarse_surjective w))
 
@@ -1469,12 +1442,12 @@ theorem phi_sphere_extension (c : ℂ) : ∃ F : RiemannSphere → ℂ,
         · rw [Set.mem_preimage, RiemannSphere.infinityParametrization_of_ne h0] at hξ
           simp only [g, Function.update_of_ne h0, Function.update_self]
           exact hVe _ hξ
-    refine theta_sphere_at_infinity hg (by simp [g, F, L]) ?_
+    refine sphere_at_infinity hg (by simp [g, F, L]) ?_
     filter_upwards [self_mem_nhdsWithin] with ξ hξ
     rw [RiemannSphere.infinityParametrization_of_ne hξ, hFc]
     simp only [g, Function.update_of_ne hξ]
   | coe a =>
-    have h := theta_sphere_at_of_affine false a F (by
+    have h := sphere_at_of_affine false a F (by
       have : F ∘ RiemannSphere.standardCharts.affineMap false = descendedPhi c := by
         funext w
         simp [TwoAffineCharts.affineMap, RiemannSphere.standardCharts, F]

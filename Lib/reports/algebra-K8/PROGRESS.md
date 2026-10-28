@@ -1,5 +1,24 @@
 # K8 Stage 6 progress (seat/stage6-algebra-K8)
 
+## Amendment packet 2026-10-29 (seat/stage6-algebra-K8-amend, base 75971594)
+
+Brief `/home/goblin/seats/briefs/stage6-algebra-K8-amend.md`; ledger SHA-256 16b3131d… and C3 ledger
+ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
+`ALGEBRA_K8_REVIEW_AMENDMENT_RECEIPT.md` §§3, 6, 8 give the exact diffs). One commit per item.
+
+| Item | Status | Commit |
+|---|---|---|
+| 1 C3 sphere-chart lemmas public, K8 copies removed | done | (this commit) |
+| 2 N08 TwistedPoisson → Unused | next | |
+| 3 N26 chain rule → Unused | | |
+| 4 N13 Liouville import | | |
+| 5 N15 row bound order | | |
+| 6 public `JacobiTheta.odd_zero` | | |
+| 7 twenty binder drops | | |
+| 8 Osgood `_hC` | | |
+| 9 receipt section | | |
+
+
 Brief: `/home/goblin/seats/briefs/stage6-algebra-K8.md`. Ledger
 `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_THETA_RECOGNITION_LEDGER.md`
 (SHA-256 82af5474…, verified at start). Base bfe3ccb8. Receipt: `ALGEBRA-K8-STAGE6.md` next to
