@@ -210,6 +210,7 @@ import Center.Native.Complex.MarkedPeriods
 import Center.Native.Complex.PeriodicFan
 import Center.Native.Complex.MarkedOpenCenter
 import Center.Native.Complex.RestrictedCover
+import Center.Native.Complex.MarkedCompactBase
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5323,3 +5324,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.smallInclusion
 #check @Center.Native.Complex.FixedCarrier.smallCover
 #print axioms Center.Native.Complex.FixedCarrier.smallCover
+/-! ## `Center.Native.Complex.MarkedCompactBase` -/
+#check @Center.Native.Complex.FixedCarrier.markedCompactBaseAtlas
+#print axioms Center.Native.Complex.FixedCarrier.markedCompactBaseAtlas
+#check @Center.Native.Complex.FixedCarrier.marked_compact_inclusion
+#print axioms Center.Native.Complex.FixedCarrier.marked_compact_inclusion
+#check @Center.Native.Complex.FixedCarrier.markedCompactBase_unique
+#print axioms Center.Native.Complex.FixedCarrier.markedCompactBase_unique

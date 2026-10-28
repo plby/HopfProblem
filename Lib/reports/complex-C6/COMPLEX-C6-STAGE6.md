@@ -185,3 +185,20 @@ N01's height equation). The cover is `Topology.restrict_openEmbedding_cover` (N0
 `hδone` is part of the recorded signature but not needed (scoped `linter.unusedVariables` off).
 Focused check `lake.sh build Center.Native.Complex.RestrictedCover Center.Proof.AxiomAudit`: exit 0;
 `#print axioms` of all 6: `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N10 — `Center/Native/Complex/MarkedCompactBase.lean` (new, legacy)
+
+Outputs `markedCompactBaseAtlas` (literally `CuspFilling.compactBaseAtlas`), `marked_compact_inclusion`
+(second clause of C5 `compactBase_compatibility`), `markedCompactBase_unique`; signatures as recorded.
+Proof of uniqueness: the given cusp chart and the compact base's cusp chart agree near the cusp (a point
+of small chart value other than the cusp is `baseMk z` deep in the cusp, via `nativeCuspHomeomorph`);
+hence the sphere coordinate `compactBaseSphere` is holomorphic for `c` — at the cusp through the two
+charts, elsewhere through the coarse base, the local inverse of the inclusion being holomorphic by the C3
+`liftGerm_curve_inverse` (an injective holomorphic map of curves has holomorphic inverse) — its inverse is
+holomorphic by the same theorem, and `transport_unique` (N02) identifies `c` with the transported
+structure, which is the compact base atlas. The recorded hypothesis `hqi` is then not needed (scoped
+`linter.unusedVariables` off). The record's dependency `ComplexManifold.coverAtlas_unique` is not used;
+`transport_unique` (an N02 output) replaces it. Private helper `cusp_charts_agree`. Imports added:
+`Center.Native.Complex.CuspBase`, `Lib.Geometry.Complex.Surface.BranchedCover`. Focused check
+`lake.sh build Center.Native.Complex.MarkedCompactBase Center.Proof.AxiomAudit`: exit 0; `#print axioms`
+of all three: `[propext, Classical.choice, Quot.sound]`.

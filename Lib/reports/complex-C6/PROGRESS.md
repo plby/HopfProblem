@@ -19,10 +19,11 @@ Each boundary is one commit whose subject names it; `git log --oneline` gives th
 - C6-N08 (`Center/Native/Complex/PeriodicFan.lean`): commit "feat(Center): the native fan as a periodic fan with block -B₀".
 - C6-N09 (`Center/Native/Complex/MarkedOpenCenter.lean`): commit "feat(Center): the constructed open center".
 - C6-N05 (`Center/Native/Complex/RestrictedCover.lean`): commit "feat(Center): the restricted native cover".
+- C6-N10 (`Center/Native/Complex/MarkedCompactBase.lean`): commit "feat(Center): the fixed complex compactified base".
 
 ## Next
 
-N10; then the final gate.
+All boundaries whose inputs are real at 75971594 are done; the final gate.
 
 ## Blocked / waiting
 
