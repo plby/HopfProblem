@@ -73,32 +73,144 @@ so no K7 boundary waits on them.
 | B43 | 02f3ec89 | `Center.Native.PeriodConvention.full_kernel_supplier` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B44 | 2748321c | `Center.Native.PeriodConvention.nativeQuotientFactor`, `Center.Native.PeriodConvention.native_normalized_quotient`, `Center.Native.PeriodConvention.native_carrier_duality` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B45 | 6f14a3e7 | `Center.Native.PeriodConvention.nativeComplexStructureMatrix`, `Center.Native.PeriodConvention.native_signatures`, `Center.Native.PeriodConvention.nativeComplexStructure_coordinates` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B46 | (this commit) | `Center.Native.PeriodConvention.regularLocusAtlas`, `Center.Native.PeriodConvention.regularBaseAtlas`, `Center.Native.PeriodConvention.regular_atlas_compatibility`, `Center.Native.PeriodConvention.regularCoarseCoordinate`, `Center.Native.PeriodConvention.regularCoarseCoordinate_apply`, `Center.Native.PeriodConvention.native_surface_supplier` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B46 | 160bc3da | `Center.Native.PeriodConvention.regularLocusAtlas`, `Center.Native.PeriodConvention.regularBaseAtlas`, `Center.Native.PeriodConvention.regular_atlas_compatibility`, `Center.Native.PeriodConvention.regularCoarseCoordinate`, `Center.Native.PeriodConvention.regularCoarseCoordinate_apply`, `Center.Native.PeriodConvention.native_surface_supplier` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
-None so far.
+- **B47 / N47 — RETURN to Stage 1–3 (missing mathematical step): `marked_regular_meridians`.**
+  The record asks, for every regular point `z`, for a marking `mark : FreeGroup (Fin 2) ≃*
+  TraversalGroup (regularMk z)` whose two generators are positive meridians about `0` and `1` (and
+  whose product is a positive infinity meridian) *and* whose endpoint images are exactly `a₁`, `a₂`
+  (and `a₀`). The suppliers give only: an abstract pair-of-pants marking with the meridian properties
+  (`RiemannSurface.pair_of_pants_marking`, existential paths, no control of the lifted endpoints), and
+  `RiemannSurface.peripheral_normal_closure` (kernel of the endpoint map and an abstract isomorphism
+  `Γ ≅ C₃ * C₄`); the K6 analysis of the lifted meridians is private and yields only the orders `3`,
+  `4`. The textbook (K6 P027/P028b, register H7) treats "based loops compatible with the retained
+  marking" as given input; no accepted text proves that such a marking exists for the native
+  action. Two genuinely new steps are needed: (i) the local rotation analysis at the cone points
+  — a positive meridian about `0` lifts to a counterclockwise arc about a lift `u • p₁` of the cone
+  point, so its endpoint is `u a₁ u⁻¹` with exponent `+1` (this uses
+  `deriv nativeFirstMobius nativeFirstPoint = exp (2πi/3)`, `nativeFirstMobius_deriv`, and the
+  analogue `i` at `p₂`); (ii) a simultaneous-conjugacy argument: if the endpoint images `x, y` of a
+  free basis of meridians generate `Γ` as the factors `C₃ * C₄` and `x ~ a₁`, `y ~ a₂`, then
+  `(x, y) = (w a₁ w⁻¹, w a₂ w⁻¹)` for one `w` (automorphisms of `C₃ * C₄` preserving the conjugacy
+  classes of `a₁`, `a₂` are inner), after which conjugating the marking by a traversal with endpoint
+  `w⁻¹` gives the record. Neither step is in the K6/C3 suppliers or the K7 textbook. The node is not
+  false as far as I can tell (the orientation `exp (2πi/3)` matches `a₁`). Because the boundary is
+  one commit, the other eight N47 outputs are also not committed; a draft that compiles all of them
+  against the B46 head except `marked_regular_meridians` (and with one `sorry` for the
+  `¬ SimplyConnectedSpace regularLocus` conjunct of `three_covers`, provable from `endpoint_exact` +
+  the torsion of `a₁` + the free traversal group of `ℂ ∖ {0, 1}`) is kept *outside the tree* at
+  `/home/goblin/seats/stage6-algebra-K7/scratch/N47_draft.lean` for the next seat.
+- No supplier waits: all 1378 resolvable supplier names were present; the four absent K6 N35 names
+  are consumed by no K7 record.
 
 ## Unrecorded helpers
 
-- `PeriodLinearAlgebra.mulVec_surjective_iff_transpose_injective` (private, B04): a complex matrix is
-  surjective iff its transpose is injective (rank of the transpose).
-- `PeriodLinearAlgebra.splitTwo` (private, B07): the coordinate splitting `ℂ² ≅ ℂ × ℂ` by two
-  distinct indices.
-- `ComplexGeometry.symm_equivariant` (private, B15): the inverse of an equivariant homeomorphism is
-  equivariant along the inverse group isomorphism.
+All unrecorded declarations are `private` (none is consumed by another file):
+
+- `PeriodLinearAlgebra.mulVec_surjective_iff_transpose_injective` (B04).
+- `PeriodLinearAlgebra.splitTwo` (B07).
+- `PeripheralTransport.rho_conj_apply` (B10); the range equality of `reverseRebase` is proved inline
+  (an exposed definition of a `module` file cannot use a private lemma).
+- `ComplexGeometry.symm_equivariant` (B15).
+- B20: markingInvolution_sq, markingReal_involutive, markingComplex_involutive (private)
+- B23: ne_zero_of_im_ne_zero, conversion_mem_upper, conversion_mem_lower, continuous_conversion_on, continuousOn_discriminant, differentiableOn_conversion (private)
+- B25: upperTriple_im_ne, nativeTriple_first, nativeTriple_second, marking_conj_homology, castC_mul, mem_rowPlane_iff (private); conversion_intertwines placed before its consumer inverse_generator_covariance
+- B26: cuspParameter_inv_shift (private)
+- B27: realMat_A₁_cube, realMat_A₂_four, affine_iterate (private); converted_finite_powers placed before converted_lift_powers
+- B28: totalMarking_sq (private)
+- B29: convertedShift_charges, markingReal_zero_coord (private)
+- B31: M₀_sub_one_mulVec, mem_cuspImage, cuspCoordinateMap, cuspCoordinateMap_surjective, cuspImage_eq_ker (private)
+- B32: rebase_coords, rebase_inverse, rebase_map_cuspImage (private); windingTransport is Submodule.Quotient.equiv of x ↦ -C M₀⁻¹ x
+- B33: period_real_bijective, nativeTriple_mem_lower, upperTriple_mem, hol_periodMap, upperTriple_hol, globalPeriodHomeo, globalPeriodHomeo_bihol, embed_realMat (private); the by-sorry fields of convertedMatrixInput/convertedQuotientFrame/standardFibreAtlas filled; nativePeriodChart/convertedPeriodChart are globalPeriodHomeo of the C3 resp. converted global quotient frame
+- B34: hol_comp, hol_fibre_linear (private)
+- B35: totalMarking_symm_apply, marking_equivariant, native_free_proper, converted_free_proper, periodTotal_deck_holomorphic, periodTotal_marking_bihol, marking_translation, totalMarking_inv, deckConjugacy_symm_val, continuous_convertedProjection, contMDiff_of_val_comp, exists_transport_atlas, nativePreimage, convertedPreimage, nativePreimageAtlas, convertedPreimageAtlas, nativeDeck_period_covariance' (private; the last re-proves the private C3 lemma of the same content)
+- B36: rebased_algebra placed before its consumer rebased_upper_triple
+- B38: rebasedLog_reversed (private, extracted from the proof of reversed_peripheral_coordinate; that proof now uses it, statement unchanged)
+- B39: rowVec_coords, rowVec_injective, nativeGraphPlane_injective (private); upperRowRestriction is the inverse of LinearEquiv.ofInjective of the row frame
+- B40: cuspRegular_bounded (private; re-proves the private C3 lemma of the same content)
+- B44: rowPlane_covariance (private; extracted, now also used by converted_plane_covariance, statement unchanged), periodSection, periodMap_section, quotientFactorMap, quotientFactorMap_spec, quotientFactorMap_bijective (private); nativeQuotientFactor := LinearEquiv.ofBijective of w ↦ Π(p(gz)) A_g s(w)
+- B45: realPositiveIndex_reindex, realInertia_reindex, graph_im_det_ne (private); the identification Q_Λ = reindex (weightedForm 6) is proved locally (Center.Native.Complex.GraphNormalization.native_form_dictionary is outside the recorded import frontier)
+- B46: regularLocusOpens, regularBaseOpens, stabilizer_card_conj, stabilizer_card, regular_iff_coordinate (private); the atlases are the open-subset structures of baseAtlas resp. coarseBaseAtlas
+
+Where a C3 lemma was private (`nativeDeck_period_covariance`, `nativeCuspRegular_bounded`,
+`nativePeriod_holomorphic`), its short proof is repeated privately (B35, B40, B33 `hol_periodMap`).
 
 ## Import changes
 
 - B05: `Lib/LinearAlgebra/Complex/Realification.lean` additionally imports
-  `Mathlib.RingTheory.Complex` and `Mathlib.RingTheory.Norm.Transitivity` (the proof uses
-  `LinearMap.det_restrictScalars` and `Algebra.norm_complex_apply`).
-- B10: `Lib/Topology/MappingTorus/PeripheralTransport.lean` additionally imports
-  `Mathlib.Tactic.Abel` and `Mathlib.Tactic.Group` (tactics used in the proofs). The quotient
-  identification `reverseRebase` is `Submodule.Quotient.equiv` of `x ↦ -ρ(h) ρ(g)⁻¹ x`, with its
-  range equality proved inline (an exposed definition cannot use a private lemma);
-  `reverseRebase_mk` holds by `rfl`. Private helper `rho_conj_apply`.
+  `Mathlib.RingTheory.Complex` and `Mathlib.RingTheory.Norm.Transitivity` (`LinearMap.det_restrictScalars`,
+  `Algebra.norm_complex_apply`).
 - B07: `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` imports
-  `Lib.Geometry.Complex.GraphNormalization`, as the ledger's N07 imports field records
-  (`HolomorphicGraph.inertia`, `HolomorphicGraph.hermitian_inertia`); no cycle (GraphNormalization
-  does not import SymplecticGraph); `lake build Center` green after the change.
+  `Lib.Geometry.Complex.GraphNormalization` (the ledger's N07 imports field); no cycle; `lake build
+  Center` green after the change.
+- B10: `Lib/Topology/MappingTorus/PeripheralTransport.lean` additionally imports `Mathlib.Tactic.Abel`
+  and `Mathlib.Tactic.Group` (tactics).
+- B16: `Center/Native/Algebra/PeriodConvention.lean` imports exactly the recorded production frontier.
+- New modules registered: `Lib.lean` (+5: Realification, Marking, PeripheralTransport,
+  FactorInversion, ChangeOfMarking), `Center.lean` and `Center/Proof/AxiomAudit.lean`
+  (+PeriodConvention); every output is probed (`#check` + `#print axioms`) in `Lib/AxiomAudit.lean`
+  resp. `Center/Proof/AxiomAudit.lean`, appended per boundary.
+
+## Final check and closure lines
+
+Head after B46: `160bc3da` (42 commits on 146a7854; B01–B03, B11 reuse only; B47 returned).
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10121 jobs).`; audit lines (across wrapped output):
+  8863 × `[propext, Classical.choice, Quot.sound]`, 262 × `[propext, Quot.sound]`, 56 × `[propext]`,
+  5 × `[Quot.sound]`, 42 × `does not depend on any axioms`; 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9720 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: no `Lib/` file imports Shared/Hopf/Center/W4W1/Unused; `Shared/` imports no
+  Hopf/Center; `Center/` imports no Hopf; `Unused` is imported only inside `Unused/`; the new and
+  appended FREE code names no project constant; no `sorry`/`axiom`/`opaque`/`native_decide` in the
+  `.lean` files changed since 146a7854 (one hit: the word "axiom" in the `Lib/AxiomAudit.lean`
+  header); `git diff --check 146a7854 HEAD` → no output.
+- closure (`lake.sh env lean --run scripts/closure_count.lean <module> <constant> <prefix>`):
+  `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → `103200 constants`,
+  0 from `Hopf`, 0 from `Shared.Proof.LCP` (unchanged: no output of this packet enters it).
+  Main CHARGED output `Center.Native.PeriodConvention.nativePeriodConventionDictionary` →
+  `82478 constants`, 0 from `Hopf`, 0 from `Shared.Proof.LCP`; `native_surface_supplier` →
+  `70813 constants`, 0 / 0.
+- Public outputs: 284 of the 293 §3 names resolve (`#check` of each with `import Lib`, `import
+  Center`); the missing 9 are exactly the N47 outputs. A whitespace-normalized textual comparison of
+  every N01–N46 ledger declaration block with the source (fields displayed as `by sorry` matched as
+  wildcards) finds 221/221 present.
+
+## For the ledger
+
+- Order within the file differs from the record order only where a later-listed output is consumed
+  by an earlier one: `conversion_intertwines` precedes `inverse_generator_covariance` (B25),
+  `converted_finite_powers` precedes `converted_lift_powers` (B27), `rebased_algebra` precedes
+  `rebased_upper_triple` (B36). Signatures are unchanged.
+- Recorded hypotheses the proofs do not use are kept (linter `unusedVariables`/`unusedSectionVars`):
+  N06 `hQ`, `hn`; N08 `hm`, `hχ`; N14 `[FiniteDimensional ℂ E]` in `compact_pair_quotient`; N15
+  `hp` in `conjugacy_free_proper`; N25 `hc` in `inverse_generator_covariance`; N36 `hc` in
+  `rebased_upper_triple`; and the named `∀`-binders of the N41 `Dictionary` fields (`ht`, `hp`,
+  `hs`, `hE`, `hf`).
+- `windingTransport` (N32) is the quotient map of `λ ↦ -C M₀⁻¹ λ` (`Submodule.Quotient.equiv`);
+  `windingTransport_mk` holds by `rfl` in its first form. `nativeQuotientFactor` (N44) is
+  `LinearEquiv.ofBijective` of `w ↦ Π(p(g z)) A_g (0, 0, w₀, w₁)`. `upperRowRestriction` (N39) is the
+  inverse of the row frame `a ↦ Πᵀ a`. The period charts (N33) are global period coordinates of the
+  global quotient frames; `standardFibreAtlas` is the product structure. `deckConjugacy` (N35) is
+  `MulEquiv.subgroupMap`, so `deckConjugacy_apply` is `rfl`.
+- N45: the identification `Q_Λ = reindex (weightedForm 6)` is proved inside the boundary because
+  `Center.Native.Complex.GraphNormalization` (K6 N47, `native_form_dictionary`) is not in the
+  recorded import frontier.
+- N47: see the return above; the record should be split (covers, pullback and definitions are
+  provable now) and the marking statement given an accepted textbook proof.
+
+## For the owner
+
+The dictionary is complete except for the exact marking of the regular meridians (N47): the
+statement that the two standard meridians of `ℂ ∖ {0, 1}` lift, at every base point, to exactly
+`a₁` and `a₂` is used by the papers as a convention of the marking, but nothing proves that a
+marking with this property and with genuine positive meridians exists. The orientation data
+(`a₁` rotates by `+2π/3` at its vertex, `a₂` by `+π/2`) make it true; a short argument (local
+rotation at the cone points plus "automorphisms of `C₃ * C₄` fixing the two elliptic conjugacy
+classes are inner") would close it.
+
+Model: Claude Opus 5.5, effort high.

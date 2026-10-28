@@ -52,7 +52,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B43 | 02f3ec89 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B44 | 2748321c | `Center/Native/Algebra/PeriodConvention.lean` |
 | B45 | 6f14a3e7 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B46 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B46 | 160bc3da | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -60,8 +60,13 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B47 (three covers and marked period pullback).
+Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked); a fresh seat can start from the draft `/home/goblin/seats/stage6-algebra-K7/scratch/N47_draft.lean`.
 
 ## Blocked / waiting
 
-None.
+- B47 / N47 RETURNED to Stage 1–3: `marked_regular_meridians` needs a missing argument (existence of
+  a marking whose positive meridians lift exactly to `a₁`, `a₂`); details in the receipt. The other
+  eight N47 outputs are drafted (outside the tree) but not committed, as the boundary is one commit.
+
+Final gate at 160bc3da: comprehensive build, chain, census, isolation, diff-check and closure all
+green (receipt "Final check and closure lines").
