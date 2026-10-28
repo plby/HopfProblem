@@ -14566,12 +14566,6 @@ is an evidence command rather than library content.
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
 #print axioms ComplexGeometry.real_valued_holomorphic_constant
-#check @ComplexGeometry.HalfStripStraightening
-#print axioms ComplexGeometry.HalfStripStraightening
-#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph
-#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
-#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
-#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
 /-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
 
 #check @MappingTorus.LatticeModel.Data

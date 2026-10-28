@@ -186,7 +186,21 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-7/scratch/`.
 
 ## In progress
 
-None. All 51 frozen boundaries and all final comprehensive checks are complete.
+Review fixes 2026-10-28 (C3 packet), fix seat Claude Opus 5.5, on the merge head `7b34c174`
+(center/native `896ca931` merged; review `stage6-complex-C3-7-FABLE-REVIEW.md`, MERGEABLE WITH FIXES).
+Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
+
+- [x] 0. Merged head built: one breakage — the union merge of `Lib/AxiomAudit.lean` re-added six
+  probes of the three `HalfStripStraightening` names that this branch's N50 reconciliation had
+  retired to `Unused/`; removed. Standard build then green (10097 jobs).
+- [ ] 1. H1 `nativeSaturation` → public `nativeOrbitSaturation`.
+- [ ] 2. H2 seven dead private helpers.
+- [ ] 3. H3 `Cousin.lean` transparency option.
+- [ ] 4. H4 scoped `maxHeartbeats`.
+- [ ] 5. H5 re-proofs.
+- [ ] 6. H7 `curveMultiplicity_complexCharts`.
+- [ ] 7. H11/H9 notes.
+- [ ] 8. Receipt section.
 
 ## Next
 
