@@ -3,6 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
+import Lib.Analysis.Complex.StripCompactification
 import Lib.Geometry.Complex.PeriodBasics
 import Lib.Geometry.Manifold.Instances.RiemannSphere
 
@@ -1339,3 +1340,259 @@ theorem triangle_primitive_sectors :
 end
 end ComplexGeometry
 end
+
+namespace ComplexGeometry.ReflectedTriangle
+open HalfStripStraightening
+
+/-- A closed half-strip chart compactifies an open chamber to a closed disc,
+with the chamber as its open interior. -/
+theorem compactTriangleOfHalfStrip
+    (C : TopologicalSpace.Opens UpperHalfPlane)
+    (Φ : closure (C : Set UpperHalfPlane) → ℂ)
+    (hΦ : Topology.IsEmbedding Φ)
+    (hrange : Set.range Φ = {w : ℂ | 0 ≤ w.re ∧ w.re ≤ Real.pi ∧ 0 ≤ w.im})
+    (hint : ∀ z : closure (C : Set UpperHalfPlane),
+      (0 < (Φ z).re ∧ (Φ z).re < Real.pi ∧ 0 < (Φ z).im) ↔ z.val ∈ C) :
+    ∃ e : closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' (C : Set UpperHalfPlane)) ≃ₜ
+        Metric.closedBall (0 : ℂ) 1,
+      ∀ x, ‖(e x).val‖ < 1 ↔ ∃ z ∈ C, (z : OnePoint UpperHalfPlane) = x.val := by
+  let K : Set UpperHalfPlane := closure (C : Set UpperHalfPlane)
+  have hstrip (z : K) : 0 ≤ (Φ z).re ∧ (Φ z).re ≤ Real.pi ∧ 0 ≤ (Φ z).im := by
+    change Φ z ∈ {w : ℂ | 0 ≤ w.re ∧ w.re ≤ Real.pi ∧ 0 ≤ w.im}
+    rw [← hrange]
+    exact Set.mem_range_self z
+  have hsurj (ξ : ℂ) (h₀ : 0 ≤ ξ.re) (h₁ : ξ.re ≤ Real.pi) (h₂ : 0 ≤ ξ.im) :
+      ∃ z : K, Φ z = ξ := by
+    have : ξ ∈ Set.range Φ := hrange.symm ▸ ⟨h₀,h₁,h₂⟩
+    exact this
+  let pack (z : K) : UpperHalfPlane :=
+    ⟨((Φ z).re / (Real.pi*(1+(Φ z).im)) : ℝ) +
+      ((1 / (1+(Φ z).im) : ℝ) : ℂ)*Complex.I,by
+        have hi := (hstrip z).2.2
+        simp only [Complex.add_im,Complex.ofReal_im,Complex.mul_im,Complex.ofReal_re,
+          Complex.I_im,Complex.I_re,mul_one,mul_zero,add_zero,zero_add]
+        positivity⟩
+
+  let unpack (w : UpperHalfPlane) : ℂ :=
+    ((Real.pi*(w:ℂ).re/(w:ℂ).im : ℝ) : ℂ) +
+      ((1/(w:ℂ).im-1 : ℝ) : ℂ)*Complex.I
+
+  have pack_continuous : Continuous pack := by
+    apply UpperHalfPlane.isEmbedding_coe.continuous_iff.mpr
+    have hn (z : K) : 1+(Φ z).im ≠ 0 := by
+      have hi := (hstrip z).2.2
+      positivity
+    have hc : Continuous (fun z : K => Φ z) :=
+      hΦ.continuous
+    change Continuous (fun z : K =>
+      (((Φ z).re / (Real.pi*(1+(Φ z).im)) : ℝ) : ℂ) +
+        ((1 / (1+(Φ z).im) : ℝ) : ℂ)*Complex.I)
+    exact (Complex.continuous_ofReal.comp ((Complex.continuous_re.comp hc).div
+      (continuous_const.mul (continuous_const.add (Complex.continuous_im.comp hc)))
+      (fun z => mul_ne_zero Real.pi_pos.ne' (hn z)))).add
+        ((Complex.continuous_ofReal.comp (continuous_const.div
+          (continuous_const.add (Complex.continuous_im.comp hc)) hn)).mul continuous_const)
+
+  have unpack_continuous : Continuous unpack := by
+    unfold unpack
+    have hn (w : UpperHalfPlane) : (w:ℂ).im ≠ 0 := w.im_pos.ne'
+    fun_prop
+
+  have unpack_pack (z : K) :
+      unpack (pack z) = Φ z := by
+    have hi := (hstrip z).2.2
+    have hn : 1+(Φ z).im ≠ 0 := by positivity
+    apply Complex.ext <;>
+      simp only [unpack,pack,UpperHalfPlane.coe_mk,
+        Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
+        Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,
+        mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero] <;>
+      field_simp [hn,Real.pi_pos.ne'] <;> ring
+
+
+  have pack_embedding : Topology.IsEmbedding pack := by
+    apply Topology.IsEmbedding.of_comp pack_continuous unpack_continuous
+    convert hΦ using 1
+    funext z
+    exact unpack_pack z
+
+  have pack_mem (z : K) :
+      (pack z : ℂ) ∈ closedEuclideanTriangle := by
+    have hz := hstrip z
+    have hn : 0 < 1+(Φ z).im := by linarith [hz.2.2]
+    change 0 ≤ (pack z : ℂ).re ∧
+      (pack z : ℂ).re ≤ (pack z : ℂ).im ∧
+        (pack z : ℂ).im ≤ 1
+    simp only [pack,UpperHalfPlane.coe_mk,Complex.add_re,Complex.add_im,
+      Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
+      Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero]
+    refine ⟨div_nonneg hz.1 (mul_pos Real.pi_pos hn).le,?_,?_⟩
+    · rw [div_le_div_iff₀ (mul_pos Real.pi_pos hn) hn]
+      nlinarith [hz.2.1]
+    · rw [div_le_one hn]
+      linarith [hz.2.2]
+
+  let packToTriangle (z : K) : closedEuclideanTriangle :=
+    ⟨pack z,pack_mem z⟩
+
+  have packToTriangle_embedding : Topology.IsEmbedding packToTriangle :=
+    (UpperHalfPlane.isEmbedding_coe.comp pack_embedding).codRestrict _ _
+
+  have unpack_injective : Function.Injective unpack := by
+    intro w v h
+    have hr := congrArg Complex.re h
+    have hi := congrArg Complex.im h
+    simp only [unpack,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
+      Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,
+      add_zero,zero_add,sub_zero] at hr hi
+    have he : (w:ℂ).im = (v:ℂ).im := by
+      apply inv_injective
+      simpa only [one_div] using sub_left_injective hi
+    apply UpperHalfPlane.ext
+    apply Complex.ext _ he
+    rw [he] at hr
+    have ht := (div_left_inj' (show (v:ℂ).im ≠ 0 from v.im_pos.ne')).mp hr
+    exact mul_left_cancel₀ Real.pi_pos.ne' ht
+
+  have packToTriangle_range : Set.range packToTriangle =
+      {⟨0,by simp [closedEuclideanTriangle]⟩}ᶜ := by
+    ext w
+    simp only [Set.mem_compl_iff,Set.mem_singleton_iff,Set.mem_range]
+    constructor
+    · rintro ⟨z,rfl⟩ he
+      have hi := congrArg (fun q : closedEuclideanTriangle => q.val.im) he
+      have hp : 0 < (pack z : ℂ).im := (pack z).im_pos
+      change (pack z : ℂ).im = 0 at hi
+      linarith
+    · intro hw
+      have hi : 0 < w.val.im := by
+        have hnn := w.property.1.trans w.property.2.1
+        apply lt_of_le_of_ne hnn
+        intro he
+        have hre : w.val.re = 0 := le_antisymm (by linarith [w.property.2.1]) w.property.1
+        apply hw
+        apply Subtype.ext
+        exact Complex.ext hre he.symm
+      let W : UpperHalfPlane := ⟨w.val,hi⟩
+      have hu : 0 ≤ (unpack W).re ∧
+          (unpack W).re ≤ Real.pi ∧ 0 ≤ (unpack W).im := by
+        simp only [unpack,Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,
+          Complex.ofReal_re,Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,
+          add_zero,zero_add,sub_zero,W,UpperHalfPlane.coe_mk]
+        refine ⟨div_nonneg (mul_nonneg Real.pi_pos.le w.property.1) hi.le,?_,?_⟩
+        · rw [div_le_iff₀ hi]
+          exact mul_le_mul_of_nonneg_left w.property.2.1 Real.pi_pos.le
+        · rw [sub_nonneg,le_div_iff₀ hi,one_mul]
+          exact w.property.2.2
+      obtain ⟨z,hze⟩ := hsurj (unpack W) hu.1 hu.2.1 hu.2.2
+      refine ⟨z,?_⟩
+      apply Subtype.ext
+      change (pack z : ℂ) = (W : ℂ)
+      congr 1
+      exact unpack_injective ((unpack_pack z).trans hze)
+
+  have closed_noncompact : ¬ IsCompact K := by
+    intro h
+    letI : CompactSpace K := isCompact_iff_compactSpace.mp h
+    obtain ⟨M,hM⟩ := isCompact_univ.bddAbove_image
+      (Complex.continuous_im.comp hΦ.continuous).continuousOn
+    let t : ℝ := max M 0+1
+    obtain ⟨z,hze⟩ := hsurj ((t:ℂ)*Complex.I)
+      (by simp) (by simpa using Real.pi_pos.le) (by simp [t]; positivity)
+    have ht : (Φ z).im ≤ M := hM ⟨z,Set.mem_univ _,rfl⟩
+    rw [hze] at ht
+    simp only [Complex.mul_im,Complex.ofReal_re,Complex.I_im,Complex.ofReal_im,
+      Complex.I_re,mul_one,mul_zero,add_zero] at ht
+    dsimp [t] at ht
+    linarith [le_max_left M 0]
+  let D := closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' (C : Set UpperHalfPlane))
+  have compactTriangle_finite (z : UpperHalfPlane) :
+      (z : OnePoint UpperHalfPlane) ∈ D ↔ z ∈ K := by
+    change z ∈ ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) ⁻¹'
+      closure (((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' (C : Set UpperHalfPlane)) ↔ _
+    rw [← OnePoint.isOpenEmbedding_coe.isEmbedding.closure_eq_preimage_closure_image]
+  have compactTriangle_infty : (OnePoint.infty : OnePoint UpperHalfPlane) ∈ D := by
+    by_contra hn
+    have he : D = ((↑) : UpperHalfPlane → OnePoint UpperHalfPlane) '' K := by
+      ext x
+      induction x using OnePoint.rec with
+      | infty => simp [hn]
+      | coe z => simpa only [OnePoint.coe_injective.mem_set_image] using compactTriangle_finite z
+    apply closed_noncompact
+    have hc : IsClosed D := isClosed_closure
+    rw [he,OnePoint.isClosed_image_coe] at hc
+    exact hc.2
+  let finiteInclusion (z : K) : D :=
+    ⟨z.val,(compactTriangle_finite z.val).mpr z.property⟩
+  have finiteInclusion_embedding : Topology.IsEmbedding finiteInclusion :=
+    (OnePoint.isOpenEmbedding_coe.isEmbedding.comp Topology.IsEmbedding.subtypeVal).codRestrict _ _
+  have finiteInclusion_range : Set.range finiteInclusion =
+      {⟨OnePoint.infty,compactTriangle_infty⟩}ᶜ := by
+    ext x
+    constructor
+    · rintro ⟨z,rfl⟩ he
+      exact OnePoint.coe_ne_infty z.val (congrArg Subtype.val he)
+    · intro hx
+      have hn : x.val ≠ OnePoint.infty := fun he => hx (Subtype.ext he)
+      obtain ⟨z,hz⟩ := OnePoint.ne_infty_iff_exists.mp hn
+      refine ⟨⟨z,(compactTriangle_finite z).mp (hz.symm ▸ x.property)⟩,?_⟩
+      exact Subtype.ext hz
+  letI : CompactSpace D := isCompact_iff_compactSpace.mp isClosed_closure.isCompact
+  letI : CompactSpace closedEuclideanTriangle := isCompact_iff_compactSpace.mp closedEuclideanTriangle_compact
+  let e := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨OnePoint.infty,compactTriangle_infty⟩
+    finiteInclusion finiteInclusion_embedding finiteInclusion_range
+  let f := OnePoint.equivOfIsEmbeddingOfRangeEq ⟨0,by simp [closedEuclideanTriangle]⟩
+    packToTriangle packToTriangle_embedding packToTriangle_range
+  let compactHomeomorph := e.symm.trans f
+  have compactHomeomorph_finite (z : K) :
+      compactHomeomorph (finiteInclusion z) = packToTriangle z := by
+    change f (e.symm (finiteInclusion z)) = _
+    have he : e (z : OnePoint K) = finiteInclusion z := rfl
+    rw [← he,e.symm_apply_apply]
+    rfl
+  have compactHomeomorph_infty : compactHomeomorph ⟨OnePoint.infty,compactTriangle_infty⟩ =
+      ⟨0,by simp [closedEuclideanTriangle]⟩ := by
+    change f (e.symm ⟨OnePoint.infty,compactTriangle_infty⟩) = _
+    have he : e OnePoint.infty = ⟨OnePoint.infty,compactTriangle_infty⟩ := rfl
+    rw [← he,e.symm_apply_apply]
+    rfl
+  let diskHomeomorph : D ≃ₜ Metric.closedBall (0 : ℂ) 1 := compactHomeomorph.trans (closedEuclideanTriangleDisk.subtype (by
+    intro z
+    rw [← closedEuclideanTriangleDisk_image,closedEuclideanTriangleDisk.injective.mem_set_image]))
+  have pack_interior (z : K) :
+      (pack z : ℂ) ∈ _root_.interior closedEuclideanTriangle ↔ z.val ∈ C := by
+    rw [closedEuclideanTriangle_interior,← hint z]
+    have hz := hstrip z
+    have hn : 0 < 1+(Φ z).im := by linarith [hz.2.2]
+    simp only [Set.mem_setOf_eq,pack,UpperHalfPlane.coe_mk,
+      Complex.add_re,Complex.add_im,Complex.mul_re,Complex.mul_im,Complex.ofReal_re,
+      Complex.ofReal_im,Complex.I_re,Complex.I_im,mul_zero,zero_mul,mul_one,add_zero,zero_add,sub_zero]
+    rw [lt_div_iff₀ (mul_pos Real.pi_pos hn),zero_mul,
+      div_lt_div_iff₀ (mul_pos Real.pi_pos hn) hn,div_lt_one hn]
+    constructor
+    · rintro ⟨h0,hp,hi⟩
+      exact ⟨h0,by nlinarith,by linarith⟩
+    · rintro ⟨h0,hp,hi⟩
+      exact ⟨h0,by nlinarith,by linarith⟩
+
+  refine ⟨diskHomeomorph, ?_⟩
+  intro x
+  change ‖closedEuclideanTriangleDisk (compactHomeomorph x).val‖ < 1 ↔ _
+  have he (w : ℂ) : ‖w‖ < 1 ↔ w ∈ Metric.ball (0:ℂ) 1 := by simp only [Metric.mem_ball,dist_zero_right]
+  rw [he]
+  rw [← closedEuclideanTriangleDisk_interior,closedEuclideanTriangleDisk.injective.mem_set_image]
+  obtain ⟨x,hx⟩ := x
+  induction x using OnePoint.rec with
+  | infty =>
+      rw [compactHomeomorph_infty,closedEuclideanTriangle_interior]
+      simp
+  | coe z =>
+      have hz := (compactTriangle_finite z).mp hx
+      change (compactHomeomorph (finiteInclusion ⟨z,hz⟩)).val ∈
+        _root_.interior closedEuclideanTriangle ↔ _
+      rw [compactHomeomorph_finite]
+      change (pack ⟨z,hz⟩ : ℂ) ∈ _root_.interior closedEuclideanTriangle ↔ _
+      rw [pack_interior]
+      simp
+
+end ComplexGeometry.ReflectedTriangle

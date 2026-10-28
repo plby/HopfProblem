@@ -13977,6 +13977,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CurveMeromorphic
 #check @ComplexGeometry.curveMultiplicity
 #print axioms ComplexGeometry.curveMultiplicity
+#check @ComplexGeometry.curveMultiplicity_complexCharts
+#print axioms ComplexGeometry.curveMultiplicity_complexCharts
 #check @ComplexGeometry.centeredCurveChart_exists
 #print axioms ComplexGeometry.centeredCurveChart_exists
 #check @ComplexGeometry.curveMeromorphicOrder_chart
@@ -14055,7 +14057,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CurveBranchedCover.covering
 #print axioms ComplexGeometry.CurveBranchedCover.branchDisc
 #print axioms ComplexGeometry.completedPullback_regular_fibre
-#print axioms ComplexGeometry.completedPullback_distinct_branches
 #print axioms ComplexGeometry.completedPullback_unbranched
 #print axioms ComplexGeometry.branchedCover_unique_based_lift
 
@@ -14341,12 +14342,232 @@ is an evidence command rather than library content.
 
 /-! ## `Lib.Analysis.Complex.StripCompactification` -/
 
-#check @ComplexGeometry.HalfStripStraightening
-#print axioms ComplexGeometry.HalfStripStraightening
-#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph
-#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph
-#check @ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
-#print axioms ComplexGeometry.HalfStripStraightening.diskHomeomorph_interior
+
+#check @ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
+#print axioms ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip
+
+/-! ## Germs of locally admissible functions -/
+
+#check @GermSpace
+#print axioms GermSpace
+#check @GermSpace.Total
+#print axioms GermSpace.Total
+#check @GermSpace.projection
+#print axioms GermSpace.projection
+#check @GermSpace.evaluation
+#print axioms GermSpace.evaluation
+#check @GermSpace.topology
+#print axioms GermSpace.topology
+#check @GermSpace.basic
+#print axioms GermSpace.basic
+#check @GermSpace.sectionOf
+#print axioms GermSpace.sectionOf
+#check @GermSpace.evaluation_germ
+#print axioms GermSpace.evaluation_germ
+#check @GermSpace.basic_isOpen
+#print axioms GermSpace.basic_isOpen
+#check @GermSpace.sectionOf_continuous
+#print axioms GermSpace.sectionOf_continuous
+#check @GermSpace.projection_continuous
+#print axioms GermSpace.projection_continuous
+#check @GermSpace.projection_injOn_basic
+#print axioms GermSpace.projection_injOn_basic
+#check @GermSpace.projection_isOpenMap
+#print axioms GermSpace.projection_isOpenMap
+#check @GermSpace.projection_isLocalHomeomorph
+#print axioms GermSpace.projection_isLocalHomeomorph
+#check @GermSpace.evenlyCovered_of_branches
+#print axioms GermSpace.evenlyCovered_of_branches
+
+/-! ## Affine line torsors on the Riemann sphere -/
+
+#check @ComplexGeometry.negativeOne_cousin_unique
+#print axioms ComplexGeometry.negativeOne_cousin_unique
+#check @ComplexGeometry.normalized_cousin_unique
+#print axioms ComplexGeometry.normalized_cousin_unique
+#check @ComplexGeometry.LineTransition
+#print axioms ComplexGeometry.LineTransition
+#check @ComplexGeometry.LineSection
+#print axioms ComplexGeometry.LineSection
+#check @ComplexGeometry.AffineLineTorsor
+#print axioms ComplexGeometry.AffineLineTorsor
+#check @ComplexGeometry.TorsorSection
+#print axioms ComplexGeometry.TorsorSection
+#check @ComplexGeometry.LineIso
+#print axioms ComplexGeometry.LineIso
+#check @ComplexGeometry.sphereAtlas
+#print axioms ComplexGeometry.sphereAtlas
+#check @ComplexGeometry.sphereFiniteCoordinate
+#print axioms ComplexGeometry.sphereFiniteCoordinate
+#check @ComplexGeometry.sphereLine
+#print axioms ComplexGeometry.sphereLine
+#check @ComplexGeometry.sphereLine_infinity_transition
+#print axioms ComplexGeometry.sphereLine_infinity_transition
+#check @ComplexGeometry.PolynomialDegreeLE
+#print axioms ComplexGeometry.PolynomialDegreeLE
+#check @ComplexGeometry.spherePolynomialSection
+#print axioms ComplexGeometry.spherePolynomialSection
+#check @ComplexGeometry.spherePolynomialSection_finite
+#print axioms ComplexGeometry.spherePolynomialSection_finite
+#check @ComplexGeometry.sphere_torsor_exists
+#print axioms ComplexGeometry.sphere_torsor_exists
+#check @ComplexGeometry.sphere_torsor_polynomial_freedom
+#print axioms ComplexGeometry.sphere_torsor_polynomial_freedom
+#check @ComplexGeometry.sphere_torsor_negativeOne_unique
+#print axioms ComplexGeometry.sphere_torsor_negativeOne_unique
+#check @ComplexGeometry.sphere_torsor_zero_constant
+#print axioms ComplexGeometry.sphere_torsor_zero_constant
+#check @ComplexGeometry.planar_negativeOne_cousin
+#print axioms ComplexGeometry.planar_negativeOne_cousin
+#check @ComplexGeometry.planar_normalized_cousin
+#print axioms ComplexGeometry.planar_normalized_cousin
+#check @ComplexGeometry.sphere_torsor_translate
+#print axioms ComplexGeometry.sphere_torsor_translate
+#check @ComplexGeometry.LineTransition.mk
+#print axioms ComplexGeometry.LineTransition.mk
+#check @ComplexGeometry.LineTransition.domain
+#print axioms ComplexGeometry.LineTransition.domain
+#check @ComplexGeometry.LineTransition.cover
+#print axioms ComplexGeometry.LineTransition.cover
+#check @ComplexGeometry.LineTransition.change
+#print axioms ComplexGeometry.LineTransition.change
+#check @ComplexGeometry.LineTransition.holomorphic
+#print axioms ComplexGeometry.LineTransition.holomorphic
+#check @ComplexGeometry.LineTransition.nonzero
+#print axioms ComplexGeometry.LineTransition.nonzero
+#check @ComplexGeometry.LineTransition.self
+#print axioms ComplexGeometry.LineTransition.self
+#check @ComplexGeometry.LineTransition.cocycle
+#print axioms ComplexGeometry.LineTransition.cocycle
+#check @ComplexGeometry.LineSection.mk
+#print axioms ComplexGeometry.LineSection.mk
+#check @ComplexGeometry.LineSection.coefficient
+#print axioms ComplexGeometry.LineSection.coefficient
+#check @ComplexGeometry.LineSection.holomorphic
+#print axioms ComplexGeometry.LineSection.holomorphic
+#check @ComplexGeometry.LineSection.outside
+#print axioms ComplexGeometry.LineSection.outside
+#check @ComplexGeometry.LineSection.overlap
+#print axioms ComplexGeometry.LineSection.overlap
+#check @ComplexGeometry.AffineLineTorsor.mk
+#print axioms ComplexGeometry.AffineLineTorsor.mk
+#check @ComplexGeometry.AffineLineTorsor.shift
+#print axioms ComplexGeometry.AffineLineTorsor.shift
+#check @ComplexGeometry.AffineLineTorsor.holomorphic
+#print axioms ComplexGeometry.AffineLineTorsor.holomorphic
+#check @ComplexGeometry.AffineLineTorsor.cocycle
+#print axioms ComplexGeometry.AffineLineTorsor.cocycle
+#check @ComplexGeometry.TorsorSection.mk
+#print axioms ComplexGeometry.TorsorSection.mk
+#check @ComplexGeometry.TorsorSection.coefficient
+#print axioms ComplexGeometry.TorsorSection.coefficient
+#check @ComplexGeometry.TorsorSection.holomorphic
+#print axioms ComplexGeometry.TorsorSection.holomorphic
+#check @ComplexGeometry.TorsorSection.outside
+#print axioms ComplexGeometry.TorsorSection.outside
+#check @ComplexGeometry.TorsorSection.overlap
+#print axioms ComplexGeometry.TorsorSection.overlap
+#check @ComplexGeometry.LineIso.mk
+#print axioms ComplexGeometry.LineIso.mk
+#check @ComplexGeometry.LineIso.coefficient
+#print axioms ComplexGeometry.LineIso.coefficient
+#check @ComplexGeometry.LineIso.holomorphic
+#print axioms ComplexGeometry.LineIso.holomorphic
+#check @ComplexGeometry.LineIso.nonzero
+#print axioms ComplexGeometry.LineIso.nonzero
+#check @ComplexGeometry.LineIso.overlap
+#print axioms ComplexGeometry.LineIso.overlap
+
+/-! ## Differential ratios on complex curves -/
+
+#check @ComplexGeometry.DifferentialRatio
+#print axioms ComplexGeometry.DifferentialRatio
+#check @ComplexGeometry.differentialRatio_exists_unique
+#print axioms ComplexGeometry.differentialRatio_exists_unique
+#check @ComplexGeometry.differentialRatio
+#print axioms ComplexGeometry.differentialRatio
+#check @ComplexGeometry.differentialRatio_spec
+#print axioms ComplexGeometry.differentialRatio_spec
+#check @ComplexGeometry.sphereMap_meromorphic_coordinate
+#print axioms ComplexGeometry.sphereMap_meromorphic_coordinate
+#check @ComplexGeometry.differentialRatio_order
+#print axioms ComplexGeometry.differentialRatio_order
+#check @ComplexGeometry.differentialRatio_mobius
+#print axioms ComplexGeometry.differentialRatio_mobius
+#check @ComplexGeometry.squareRoot_character_from_order
+#print axioms ComplexGeometry.squareRoot_character_from_order
+#check @ComplexGeometry.logarithmic_differential_ratio
+#print axioms ComplexGeometry.logarithmic_differential_ratio
+
+/-! ## Meromorphic sections and divisor sheaves -/
+
+#check @ComplexGeometry.riemannSphereSecondCountable
+#print axioms ComplexGeometry.riemannSphereSecondCountable
+#check @ComplexGeometry.CurveMeromorphicOn
+#print axioms ComplexGeometry.CurveMeromorphicOn
+#check @ComplexGeometry.MeromorphicLineSection
+#print axioms ComplexGeometry.MeromorphicLineSection
+#check @ComplexGeometry.lineSectionDivisor
+#print axioms ComplexGeometry.lineSectionDivisor
+#check @ComplexGeometry.lineSectionDivisor_frame
+#print axioms ComplexGeometry.lineSectionDivisor_frame
+#check @ComplexGeometry.lineSectionDivisor_locallyFinite
+#print axioms ComplexGeometry.lineSectionDivisor_locallyFinite
+#check @ComplexGeometry.DivisorSection
+#print axioms ComplexGeometry.DivisorSection
+#check @ComplexGeometry.LineSectionOn
+#print axioms ComplexGeometry.LineSectionOn
+#check @ComplexGeometry.divisorMultiplication
+#print axioms ComplexGeometry.divisorMultiplication
+#check @ComplexGeometry.divisorMultiplication_germ
+#print axioms ComplexGeometry.divisorMultiplication_germ
+#check @ComplexGeometry.divisorDivision_germ
+#print axioms ComplexGeometry.divisorDivision_germ
+#check @ComplexGeometry.divisorSectionRestrict
+#print axioms ComplexGeometry.divisorSectionRestrict
+#check @ComplexGeometry.lineSectionRestrict
+#print axioms ComplexGeometry.lineSectionRestrict
+#check @ComplexGeometry.divisorMultiplication_natural
+#print axioms ComplexGeometry.divisorMultiplication_natural
+#check @ComplexGeometry.divisorSectionRestrict_value
+#print axioms ComplexGeometry.divisorSectionRestrict_value
+#check @ComplexGeometry.lineSectionRestrict_coefficient
+#print axioms ComplexGeometry.lineSectionRestrict_coefficient
+#check @ComplexGeometry.MeromorphicLineSection.mk
+#print axioms ComplexGeometry.MeromorphicLineSection.mk
+#check @ComplexGeometry.MeromorphicLineSection.coefficient
+#print axioms ComplexGeometry.MeromorphicLineSection.coefficient
+#check @ComplexGeometry.MeromorphicLineSection.meromorphic
+#print axioms ComplexGeometry.MeromorphicLineSection.meromorphic
+#check @ComplexGeometry.MeromorphicLineSection.overlap
+#print axioms ComplexGeometry.MeromorphicLineSection.overlap
+#check @ComplexGeometry.MeromorphicLineSection.nonzero
+#print axioms ComplexGeometry.MeromorphicLineSection.nonzero
+#check @ComplexGeometry.DivisorSection.mk
+#print axioms ComplexGeometry.DivisorSection.mk
+#check @ComplexGeometry.DivisorSection.value
+#print axioms ComplexGeometry.DivisorSection.value
+#check @ComplexGeometry.DivisorSection.meromorphic
+#print axioms ComplexGeometry.DivisorSection.meromorphic
+#check @ComplexGeometry.DivisorSection.outside
+#print axioms ComplexGeometry.DivisorSection.outside
+#check @ComplexGeometry.DivisorSection.order
+#print axioms ComplexGeometry.DivisorSection.order
+#check @ComplexGeometry.LineSectionOn.mk
+#print axioms ComplexGeometry.LineSectionOn.mk
+#check @ComplexGeometry.LineSectionOn.coefficient
+#print axioms ComplexGeometry.LineSectionOn.coefficient
+#check @ComplexGeometry.LineSectionOn.holomorphic
+#print axioms ComplexGeometry.LineSectionOn.holomorphic
+#check @ComplexGeometry.LineSectionOn.outside
+#print axioms ComplexGeometry.LineSectionOn.outside
+#check @ComplexGeometry.LineSectionOn.overlap
+#print axioms ComplexGeometry.LineSectionOn.overlap
+
+/-! ## Real-valued holomorphic functions -/
+
+#check @ComplexGeometry.real_valued_holomorphic_constant
+#print axioms ComplexGeometry.real_valued_holomorphic_constant
 /-! ## `Lib.Topology.MappingTorus.LatticeModel` (B01) -/
 
 #check @MappingTorus.LatticeModel.Data

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.Surface.BranchedCover
+import Lib.Analysis.Complex.SquareRoot
+import Lib.Topology.GermSpace
 
 noncomputable section
 open Set Function Filter Topology Manifold
@@ -207,12 +209,12 @@ theorem rootPowerOn_mono ⦃U V : Set X⦄ ⦃φ : X → ℂ⦄ (h : V ⊆ U) (h
   hφ.mono h
 
 /-- The space of germs of local normal-form meromorphic `r`th roots of `f`. -/
-abbrev CurveRootSpace := GermSpace (rootNFOn a) (rootPowerOn r f)
+abbrev CurveRootSpace := _root_.GermSpace.Total (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)
 
 /-- Evaluation of a meromorphic root germ lies over its base value. -/
 theorem curveRootEvaluation_over (z : CurveRootSpace a r f) :
-    germEvaluation (rootNFOn a) (rootPowerOn r f) z ^ r =
-      f (germProjection (rootNFOn a) (rootPowerOn r f) z) := by
+    _root_.GermSpace.evaluation (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) z ^ r =
+      f (_root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) z) := by
   obtain ⟨V,hV,hx,φ,hg,_,hpf⟩ := z.2.property
   change z.2.val.value ^ r = f z.1
   rw [hg]
@@ -222,14 +224,14 @@ theorem curveRootEvaluation_over (z : CurveRootSpace a r f) :
 theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
     (hnonzero : ∃ x, f x ≠ 0)
     (hdiv : ∀ x, ∃ n : ℤ, curveMeromorphicOrder a f x = (r : ℤ) * n) :
-    IsCoveringMap (germProjection (rootNFOn a) (rootPowerOn r f)) ∧
-      Function.Surjective (germProjection (rootNFOn a) (rootPowerOn r f)) := by
+    IsCoveringMap (_root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)) ∧
+      Function.Surjective (_root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)) := by
   letI := a.charts
   let ζ := Complex.exp (2 * Real.pi * Complex.I / r)
   have hζ : IsPrimitiveRoot ζ r := Complex.isPrimitiveRoot_exp r hr.ne'
   have hz : ζ ≠ 0 := hζ.ne_zero hr.ne'
-  have hevery (x : X) : IsEvenlyCovered (germProjection (rootNFOn a) (rootPowerOn r f)) x
-      ((germProjection (rootNFOn a) (rootPowerOn r f)) ⁻¹' {x}) ∧ Nonempty (LocalGerm (rootNFOn a) (rootPowerOn r f) x) := by
+  have hevery (x : X) : IsEvenlyCovered (_root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)) x
+      ((_root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)) ⁻¹' {x}) ∧ Nonempty (_root_.GermSpace (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) x) := by
     obtain ⟨n,hn⟩ := hdiv x
     obtain ⟨V,hV,hx,g,hg,hgp⟩ := curveRoot_local a r hr f hf x n hn
     letI : Nonempty (Fin r) := ⟨⟨0,hr⟩⟩
@@ -242,8 +244,9 @@ theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
       dsimp only [φ]
       rw [mul_pow,← pow_mul,mul_comm j.val r,pow_mul,hζ.pow_eq_one,one_pow,one_mul,hgp y hy]
     refine ⟨?_,⟨⟨Filter.Germ.ofFun (φ ⟨0,hr⟩),V,hV,hx,φ ⟨0,hr⟩,rfl,hφ _,hφp _⟩⟩⟩
-    apply germ_evenlyCovered_of_branches (rootNFOn a) (rootPowerOn r f)
-      (rootNFOn_mono a) (rootPowerOn_mono r f) x V hV hx φ hφ hφp
+    apply _root_.GermSpace.evenlyCovered_of_branches (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ)
+      (fun {_ _ _} h hφ => ⟨rootNFOn_mono a h hφ.1, rootPowerOn_mono r f h hφ.2⟩)
+      x V hV hx φ (fun i => ⟨hφ i,hφp i⟩)
     · intro y hy q
       obtain ⟨W,hW,hyW,k,hq,hk,hkp⟩ := q.property
       have hp : (fun z => k z ^ r) =ᶠ[𝓝 y] fun z => g z ^ r := by
@@ -270,17 +273,17 @@ theorem curveRoot_covering (hr : 0 < r) (hf : CurveMeromorphic a f)
 
 /-- A continuous section of the root-germ covering evaluates to a meromorphic function. -/
 theorem curveRoot_section_meromorphic (s : X → CurveRootSpace a r f)
-    (hs : Continuous s) (hπ : ∀ x, germProjection (rootNFOn a) (rootPowerOn r f) (s x) = x) :
-    CurveMeromorphic a (germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s) := by
+    (hs : Continuous s) (hπ : ∀ x, _root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) (s x) = x) :
+    CurveMeromorphic a (_root_.GermSpace.evaluation (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) ∘ s) := by
   letI := a.charts
   intro x
   obtain ⟨V,hV,hx,φ,hg,hφ,hpf⟩ := (s x).2.property
   have hxV : x ∈ V := hπ x ▸ hx
-  have he : (germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s) =ᶠ[𝓝 x] φ := by
-    have hB := (germBasic_isOpen (rootNFOn a) (rootPowerOn r f) V hV φ hφ hpf).mem_nhds
-      (show s x ∈ germBasic (rootNFOn a) (rootPowerOn r f) V φ from ⟨hx,hg⟩)
+  have he : (_root_.GermSpace.evaluation (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) ∘ s) =ᶠ[𝓝 x] φ := by
+    have hB := (_root_.GermSpace.basic_isOpen (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) V hV φ ⟨hφ,hpf⟩).mem_nhds
+      (show s x ∈ _root_.GermSpace.basic (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) V φ from ⟨hx,hg⟩)
     filter_upwards [hs.continuousAt hB] with w hw
-    exact (germEvaluation_germ (rootNFOn a) (rootPowerOn r f) (s w).1 (s w).2 φ hw.2).trans (congrArg φ (hπ w))
+    exact (_root_.GermSpace.evaluation_germ (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) (s w).1 (s w).2 φ hw.2).trans (congrArg φ (hπ w))
   exact (meromorphicNFAt_congr ((curveLocalFunction_eventuallyEq_iff a _ _ x).mpr he)).mpr (hφ x hxV)
 
 /-- A nonzero meromorphic function on a simply connected curve has a meromorphic root when its orders are divisible by the root degree. -/
@@ -297,8 +300,8 @@ theorem curveMeromorphic_root [SimplyConnectedSpace X] (r : ℕ) (hr : 0 < r)
   obtain ⟨x₀,hf₀⟩ := hnonzero
   obtain ⟨q₀,hq₀⟩ := hsurj x₀
   obtain ⟨s,hs,_⟩ := hcov.existsUnique_continuousMap_lifts (ContinuousMap.id X) x₀ q₀ hq₀
-  have hπ (x : X) : germProjection (rootNFOn a) (rootPowerOn r f) (s x) = x := congrFun hs.2 x
-  let g : X → ℂ := germEvaluation (rootNFOn a) (rootPowerOn r f) ∘ s
+  have hπ (x : X) : _root_.GermSpace.projection (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) (s x) = x := congrFun hs.2 x
+  let g : X → ℂ := _root_.GermSpace.evaluation (fun U φ => rootNFOn a U φ ∧ rootPowerOn r f U φ) ∘ s
   have hg : CurveMeromorphic a g := curveRoot_section_meromorphic a r f s s.continuous hπ
   have hgp (x : X) : g x ^ r = f x := (curveRootEvaluation_over a r f (s x)).trans (congrArg f (hπ x))
   refine ⟨g,hg,hgp,?_,?_⟩

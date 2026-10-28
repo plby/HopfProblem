@@ -6270,3 +6270,3255 @@ Amendment candidates from the review, verbatim:
 - Rank 7: wall avoidance from the boundary equality — implemented as item 4 (the P009a sentence is a textbook edit).
 - Rank 8: drop the sphere-level outputs of N07 (`triangleCompactAtlas`, `triangleSphereCoordinate*`) — ledger amendment.
 - Rank 9: rewrite three textbook sentences (P011a ×2, P011b) to the Lean routes — textbook only.
+
+
+## Resumed 2026-10-26 (fifth seat, ledger 33a44f16…)
+
+Model: GPT-6 (Codex), effort xhigh. One agent, branch `seat/stage6-complex-C3-5`.
+Before editing, verified HEAD `dda1dd64cba88bc2cadc041df5a34dd40a0f4d3d`.
+Verified SHA-256 values:
+
+- Ledger: `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+- Textbook: `006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df`.
+- Decomposition: `93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951`.
+
+Read the collaboration protocol, binding Stage 6/7 and exact handoff, SEAT.md, both
+2026-10-26 amendment receipts including the freeze correction, and the final independent GO.
+The 27 landed boundaries and previous receipt sections are preserved. The historical N11
+return is superseded by the restricted frozen contract. Scratch is
+`/home/goblin/seats/stage6-complex-C3-5/scratch/`, under the overriding standing seat rule.
+`SEAT.md` is untracked at the supplied HEAD and will not be committed.
+
+## C3-N50 — Compactification from a half-strip, 2026-10-26
+
+Commit: `fcd70815`, `Compactify a chamber from its closed half-strip chart`.
+Output: `ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip` in the recorded
+`TriangleGeometry.lean` namespace and legacy visibility. The complete written signature
+is copied from N50 and checked by an independent importing `example` with the exact type.
+The bounded-coordinate and one-point proof is adapted from the landed strip proof to the
+closure-only input, with local proof steps and no new public representation. The existing
+Euclidean triangle geometry is reused. Existing stronger strip adapters remain until N14/N16
+reconciliation; their obsolete proof blocks will be archived verbatim there.
+
+Focused check (guarded wrapper, taskset 16–19, safe-directory environment):
+`build Lib.Analysis.Complex.RiemannMapping.TriangleGeometry` →
+`Build completed successfully (8719 jobs).`
+Separate consumer `env lean .../scratch/N50Consumer.lean`: exit 0.
+Axiom line: `[propext, Classical.choice, Quot.sound]`.
+The destination is already registered in `Lib.lean`; its output probe is appended to
+`Lib/AxiomAudit.lean`. No return and no registered hypothesis.
+
+### Actual supplier signatures — N50 landed-head geometry
+
+The following actual-HEAD helpers from the landed FREE strip module are certified under
+coordinator ruling (f). Its source was unchanged for this check.
+
+```text
+'ComplexGeometry.ReflectedTriangle.compactTriangleOfHalfStrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle : Set.{0} ℂ
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle_compact : IsCompact.{0}
+  ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle_interior : Eq.{1}
+  (interior.{0} ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle)
+  (Set.ofPred.{0} fun w => LT.lt.{0} 0 w.re ∧ LT.lt.{0} w.re w.im ∧ LT.lt.{0} w.im 1)
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk : Homeomorph.{0, 0} ℂ ℂ
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_image : Eq.{1}
+  (Set.image.{0, 0} (⇑ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk)
+    ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle)
+  (Metric.closedBall.{0} 0 1)
+ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk_interior : Eq.{1}
+  (Set.image.{0, 0} (⇑ComplexGeometry.HalfStripStraightening.closedEuclideanTriangleDisk)
+    (interior.{0} ComplexGeometry.HalfStripStraightening.closedEuclideanTriangle))
+  (Metric.ball.{0} 0 1)
+```
+
+## C3-N51 — Étale space of local germs, 2026-10-26
+
+Commit: `c8e511fa`, `Construct the etale space of locally admissible germs`.
+Exact public outputs:
+
+```text
+GermSpace
+GermSpace.Total
+GermSpace.projection
+GermSpace.evaluation
+GermSpace.topology
+GermSpace.basic
+GermSpace.sectionOf
+GermSpace.evaluation_germ
+GermSpace.basic_isOpen
+GermSpace.sectionOf_continuous
+GermSpace.projection_continuous
+GermSpace.projection_injOn_basic
+GermSpace.projection_isOpenMap
+GermSpace.projection_isLocalHomeomorph
+GermSpace.evenlyCovered_of_branches
+```
+
+All 15 outputs in N51 are implemented in `Lib/Topology/GermSpace.lean`, root
+`GermSpace` and namespace `GermSpace`, with the exact frozen representation bodies.
+The two-predicate proof already landed in BranchedCover is specialized to the single
+restriction-stable predicate. The equal-germ-locus and section-identity details are private.
+The old generic block stays available until both N08 and N09 are rewired, then moves
+verbatim to `Unused/` with its surviving archive consumers.
+
+Focused check: `build Lib.Topology.GermSpace` →
+`Build completed successfully (1145 jobs).`
+Separate importing consumer `env lean .../scratch/N51Consumer.lean`: exit 0.
+The consumer reproduces the frozen declaration block, proves each recorded theorem by
+its production constant, and checks all seven definition/instance representations by
+function equality (`rfl`). Every definition's binders were also compared textually.
+All 15 `#print axioms` lines are subsets of `[propext, Classical.choice, Quot.sound]`.
+Registered by append-only additions to `Lib.lean` and `Lib/AxiomAudit.lean`.
+No return; no new registered hypothesis.
+
+## C3-N08 — Single-predicate germ-space reconciliation, 2026-10-26
+
+Commit: `c2e3d6a0`, `Use local-predicate germs for completed branched pullbacks`.
+All 36 retained outputs keep their written signatures, section binders, public visibility
+and displayed representation bodies. `completedPullbackEvaluation_germ`, projection local
+homeomorphy, both branch trivializations, and the section arguments use N51. A private
+topology equality reassociates the generating-set conjunction. Explicit topology arguments
+are used where inferred instances would select the generic presentation.
+
+The retired `completedPullback_distinct_branches` proof-bearing block and its full section
+context moved verbatim to `Unused/Geometry/Complex/Surface/BranchedCover.lean`. Its active
+axiom line moved to that archive, following the amendment's specific archival instruction.
+The old two-predicate generic block remains only until N09's next boundary, to preserve a
+green consumer between commits.
+
+Focused check: `build Lib.Geometry.Complex.Surface.BranchedCover` →
+`Build completed successfully (8733 jobs).`
+Independent consumer `env lean .../scratch/N08Consumer.lean`: exit 0, all 36 output
+checks and axiom probes; the four retained theorem types are reproduced literally from
+the frozen record. All axiom sets are subsets of `[propext, Classical.choice, Quot.sound]`.
+Archive check: `env lean Unused/Geometry/Complex/Surface/BranchedCover.lean` → exit 0;
+retired output's axiom line is `[propext, Classical.choice, Quot.sound]`.
+Source comparison confirms every retained definition/structure body and binder unchanged.
+No return and no new registered hypothesis.
+
+## C3-N09 — Meromorphic roots through the generic germ space, 2026-10-26
+
+Commit: `537658d7`, `Use the etale germ space for meromorphic roots`.
+All five mathematical outputs retain their exact frozen types. The root carrier is
+`GermSpace.Total` for the conjunction of normal-form meromorphy and the power equation;
+local branch classification, evaluation, and the covering use N51. The analytic root
+arguments are unchanged. The recorded explicit imports are present.
+
+With both concrete consumers rewired, the complete old 17-declaration two-predicate block
+was moved verbatim from BranchedCover to `Unused/Topology/GermSpace.lean`, including
+its original context. The existing Unused BranchedCover imports that archive so its
+old proofs stay verbatim. No production file imports `Unused/`.
+
+Focused check: `build Lib.Geometry.Complex.Surface.MeromorphicRoot` →
+`Build completed successfully (8735 jobs).`
+Archive check: `build Unused.Topology.GermSpace Unused.Geometry.Complex.Surface.BranchedCover`
+→ `Build completed successfully (8735 jobs).`
+Independent importing consumer `env lean .../scratch/N09Consumer.lean`: exit 0.
+All five theorem types are copied literally from the record and inhabited by the
+production constants; every public axiom set is `[propext, Classical.choice, Quot.sound]`.
+The first redirected consumer run left an empty log; the independently repeated
+consumer run above produced the complete five type/axiom lines and exited 0.
+No return and no registered hypothesis.
+
+## C3-N14 — Native triangle from the closure chart, 2026-10-26
+
+Commit: `886adfc5`, `Compactify the native triangle through its strip chart`.
+All 20 public outputs and their section context are unchanged. A private existence lemma
+applies N50 to `stripAngle` restricted to the chamber closure; its chosen homeomorphism
+and interior equivalence fill the original two fields of `nativeTriangle`. The inverse
+and embedding calculation remain live. The obsolete `nativeHalfStrip` adapter was moved
+verbatim to `Unused/Center/Native/Complex/Geometry.lean`.
+
+The amendment's older 34-name native packing list is already absent at the supplied merged
+HEAD: the hygiene commits had consolidated it into the shared strip module. No deleted
+historical helpers were recreated. The remaining shared stronger proof will be archived
+after N16 removes its final production consumer.
+
+Focused and archive check: `build Center.Native.Complex.Geometry Unused.Center.Native.Complex.Geometry`
+→ `Build completed successfully (9062 jobs).`
+Independent consumer `env lean .../scratch/N14Consumer.lean`: exit 0; all 20 names
+visible, all public axiom sets within `[propext, Classical.choice, Quot.sound]`.
+All retained public declaration headers compare byte for byte with the landed boundary.
+No return; no new registered hypothesis.
+
+### Actual supplier signatures — N14 closure-chart witnesses
+
+These are the actual current-HEAD types, including the already certified native strip inputs:
+
+```text
+Center.Native.Complex.nativeTriangleChamber_closure : closure ↑Center.Native.Complex.nativeTriangleChamber =
+  Center.Native.halfTile
+Center.Native.Complex.nativeStripAngle_embedding : Topology.IsEmbedding Center.Native.stripAngle
+Center.Native.mem_halfTile_iff_stripAngle : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.halfTile ↔
+    0 ≤ (Center.Native.stripAngle z).re ∧
+      (Center.Native.stripAngle z).re ≤ Real.pi ∧ 0 ≤ (Center.Native.stripAngle z).im
+Center.Native.exists_stripAngle_eq : ∀ (ξ : ℂ),
+  0 ≤ ξ.re → ξ.re ≤ Real.pi → 0 ≤ ξ.im → ∃ z ∈ Center.Native.halfTile, Center.Native.stripAngle z = ξ
+Center.Native.Complex.nativeTriangleChamber_stripAngle : ∀ (z : UpperHalfPlane),
+  z ∈ Center.Native.Complex.nativeTriangleChamber ↔
+    0 < (Center.Native.stripAngle z).re ∧
+      (Center.Native.stripAngle z).re < Real.pi ∧ 0 < (Center.Native.stripAngle z).im
+```
+
+## C3-N16 — Modular triangle through the common compactification, 2026-10-26
+
+Commit: `f22ae80f`, `Compactify the modular triangle through a rescaled strip`.
+All 24 retained public declaration headers and recorded representations are unchanged.
+A private real-coordinate rescaling homeomorphism carries the width-one modular strip
+to width π, leaving the imaginary coordinate fixed. N50's chosen homeomorphism and
+interior equivalence fill the two original triangle fields.
+
+The obsolete private `modularHalfStrip` adapter and the exact private context its proof
+requires are archived in `Unused/Geometry/Complex/Uniformization/ModularHalfStrip.lean`.
+The shared stronger global-map structure and its entire compactification proof move
+verbatim to `Unused/Analysis/Complex/StripCompactification.lean`. The ten independent
+Euclidean-triangle declarations remain verbatim in the live StripCompactification module
+and continue supplying N50. The old three-output audit entries move to the archive.
+The native adapter archive imports that same preserved stronger construction. The older
+34-name modular packing list was already absent at the supplied merged HEAD.
+
+Focused check: `build Lib.Geometry.Complex.Uniformization.ModularTriangle` →
+`Build completed successfully (8734 jobs).`
+Archive check: `build Unused.Analysis.Complex.StripCompactification
+Unused.Geometry.Complex.Uniformization.ModularHalfStrip Unused.Center.Native.Complex.Geometry`
+→ `Build completed successfully (9067 jobs).`
+Independent consumer `env lean .../scratch/N16Consumer.lean`: exit 0; all 24 names
+visible, all public axiom sets within `[propext, Classical.choice, Quot.sound]`.
+The archive axiom probes have the same permitted set. Textual header/representation and
+verbatim block comparisons pass. No production import reaches `Unused/`.
+No return and no new registered hypothesis.
+
+## C3-N17 — Scalar-lift metadata reconciliation, 2026-10-26
+
+Commit: `957e95bb`, `Marked scalar lifts over the compactified triangles`.
+No source or public type changes: the amendment removes only the retired N08 dependency
+from its ledger inventory. The actual scalar-lift source never consumed that declaration.
+All eight outputs are rechecked against the reconciled native/modular compactifications
+and completed pullback.
+
+Focused check: `build Center.Native.Complex.ScalarLift` →
+`Build completed successfully (9066 jobs).`
+Separate consumer `env lean .../scratch/N17Consumer.lean`: exit 0. All eight output
+names are visible; all five theorem signatures are copied from the frozen record
+and inhabited by the actual constants. Every public axiom set is within
+`[propext, Classical.choice, Quot.sound]`. ScalarLift.lean is byte-identical to the
+supplied resumed HEAD. No return and no registered hypothesis.
+
+The N50/N51 additions and N08/N09/N14/N16/N17 reconciliation are complete.
+The remaining 22 boundaries begin at restricted N11.
+
+### Actual supplier signatures — N11 analytic and sphere inputs
+
+Read-only probe `env lean .../scratch/N11Suppliers.lean`: exit 0. The following
+are the actual HEAD types before implementation of the restricted N11 boundary.
+
+```text
+@HolomorphicCousin.exists_normalized_holomorphic_cocycle_solution.{u_1} : ∀ {ι : Type u_1} {U : ι → Set.{0} ℂ},
+  (∀ (i : ι), IsOpen.{0} (U i)) →
+    (∀ (z : ℂ), ∃ i, Membership.mem.{0, 0} (U i) z) →
+      ∀ {h : ι → ι → ℂ → ℂ},
+        (∀ (i j : ι), AnalyticOnNhd.{0, 0, 0} ℂ (h i j) (Inter.inter.{0} (U i) (U j))) →
+          (∀ (i j k : ι) (z : ℂ),
+              Membership.mem.{0, 0} (U i) z →
+                Membership.mem.{0, 0} (U j) z →
+                  Membership.mem.{0, 0} (U k) z → Eq.{1} (HAdd.hAdd.{0, 0, 0} (h i j z) (h j k z)) (h i k z)) →
+            ∀ (i₀ : ι) {R : ℝ},
+              LT.lt.{0} 0 R →
+                compl.{0} (Metric.ball.{0} 0 R) ⊆ U i₀ →
+                  Nonempty.{u_1 + 1} (HolomorphicCousin.NormalizedCocycleSolution.{u_1} U h i₀ R)
+@HolomorphicCousin.exists_negativeOne_holomorphic_cocycle_solution.{u_1} : ∀ {ι : Type u_1} {U : ι → Set.{0} ℂ},
+  (∀ (i : ι), IsOpen.{0} (U i)) →
+    (∀ (z : ℂ), ∃ i, Membership.mem.{0, 0} (U i) z) →
+      ∀ {h : ι → ι → ℂ → ℂ},
+        (∀ (i j : ι), AnalyticOnNhd.{0, 0, 0} ℂ (h i j) (Inter.inter.{0} (U i) (U j))) →
+          (∀ (i j k : ι) (z : ℂ),
+              Membership.mem.{0, 0} (U i) z →
+                Membership.mem.{0, 0} (U j) z →
+                  Membership.mem.{0, 0} (U k) z → Eq.{1} (HAdd.hAdd.{0, 0, 0} (h i j z) (h j k z)) (h i k z)) →
+            ∀ (i₀ : ι) {R : ℝ},
+              LT.lt.{0} 0 R →
+                compl.{0} (Metric.ball.{0} 0 R) ⊆ U i₀ →
+                  Nonempty.{u_1 + 1} (HolomorphicCousin.NegativeOneCocycleSolution.{u_1} U h i₀ R)
+@HolomorphicCousin.NormalizedCocycleSolution.negativeOne.{u_1} : {ι : Type u_1} →
+  {U : ι → Set.{0} ℂ} →
+    {h : ι → ι → ℂ → ℂ} →
+      {i₀ : ι} →
+        {R : ℝ} →
+          LT.lt.{0} 0 R →
+            HolomorphicCousin.NormalizedCocycleSolution.{u_1} U h i₀ R →
+              HolomorphicCousin.NegativeOneCocycleSolution.{u_1} U h i₀ R
+@HolomorphicCousin.NormalizedCocycleSolution.{u_1} : {ι : Type u_1} →
+  (ι → Set.{0} ℂ) → (ι → ι → ℂ → ℂ) → ι → ℝ → Type u_1
+@HolomorphicCousin.NegativeOneCocycleSolution.{u_1} : {ι : Type u_1} →
+  (ι → Set.{0} ℂ) → (ι → ι → ℂ → ℂ) → ι → ℝ → Type u_1
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.mk.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] →
+          (charts : ChartedSpace.{u_2, u_1} E X) →
+            IsManifold.{0, u_2, u_2, u_1} (modelWithCornersSelf.{0, u_2} ℂ E) 1 X → ComplexGeometry.Atlas.{u_1, u_2} E X
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.HolOn.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Set.{u_1} X → Prop
+@Differentiable.exists_eq_const_of_bounded.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E] {F : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F] {f : E → F},
+  Differentiable.{0, u_1, u_2} ℂ f →
+    Bornology.IsBounded.{u_2} (Set.range.{u_2, u_1 + 1} f) →
+      ∃ c, Eq.{max (u_1 + 1) (u_2 + 1)} f (Function.const.{u_2 + 1, u_1 + 1} E c)
+@Differentiable.apply_eq_of_tendsto_cocompact.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E] {F : Type u_2}
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F] [Nontrivial.{u_1} E] {f : E → F},
+  Differentiable.{0, u_1, u_2} ℂ f →
+    ∀ {c : F} (x : E), Filter.Tendsto.{u_1, u_2} f (Filter.cocompact.{u_1} E) (nhds.{u_2} c) → Eq.{u_2 + 1} (f x) c
+@Filter.tendsto_inv₀_cobounded.{u_1} : ∀ {α : Type u_1} [inst : NormedDivisionRing.{u_1} α],
+  Filter.Tendsto.{u_1, u_1} Inv.inv.{u_1} (Bornology.cobounded.{u_1} α) (nhds.{u_1} 0)
+RiemannSphere.isManifold : IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℂ ℂ) Top.top.{0} RiemannSphere
+RiemannSphere.infinityParametrization : ℂ → RiemannSphere
+@RiemannSphere.infinityParametrization_of_ne : ∀ {z : ℂ},
+  Ne.{1} z 0 → Eq.{1} (RiemannSphere.infinityParametrization z) ↑(Inv.inv.{0} z)
+@TwoAffineCharts.affineMap_holomorphic.{u_1} : ∀ {Y : Type u_1} [inst : TopologicalSpace.{u_1} Y]
+  [inst_1 : T2Space.{u_1} Y] (A : TwoAffineCharts.{u_1} Y) (b : Bool),
+  ContMDiff.{0, 0, 0, 0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℂ ℂ) (modelWithCornersSelf.{0, 0} ℂ ℂ) Top.top.{0}
+    (TwoAffineCharts.affineMap.{u_1} A b)
+@TwoAffineCharts.contMDiff_of_comp_affineMaps.{u_1, u_2, u_3,
+    u_4} : ∀ {Y : Type u_1} [inst : TopologicalSpace.{u_1} Y] [inst_1 : T2Space.{u_1} Y] (A : TwoAffineCharts.{u_1} Y)
+  {F : Type u_2} {H : Type u_3} {N : Type u_4} [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℂ F]
+  [inst_4 : TopologicalSpace.{u_3} H] [inst_5 : TopologicalSpace.{u_4} N] [inst_6 : ChartedSpace.{u_3, u_4} H N]
+  (I : ModelWithCorners.{0, u_2, u_3} ℂ F H) (f : Y → N),
+  (∀ (b : Bool),
+      ContMDiff.{0, 0, 0, 0, u_2, u_3, u_4} (modelWithCornersSelf.{0, 0} ℂ ℂ) I Top.top.{0}
+        (Function.comp.{1, u_1 + 1, u_4 + 1} f (TwoAffineCharts.affineMap.{u_1} A b))) →
+    ContMDiff.{0, 0, 0, u_1, u_2, u_3, u_4} (modelWithCornersSelf.{0, 0} ℂ ℂ) I Top.top.{0} f
+```
+
+
+### C3-N11 — Holomorphic affine line torsors on the Riemann sphere
+
+Commit: `9cd60da1`, `Holomorphic affine line torsors on the Riemann sphere`.
+Model: GPT-6 (Codex), effort xhigh.
+
+Exact public outputs:
+
+```text
+ComplexGeometry.negativeOne_cousin_unique
+ComplexGeometry.normalized_cousin_unique
+ComplexGeometry.LineTransition
+ComplexGeometry.LineSection
+ComplexGeometry.AffineLineTorsor
+ComplexGeometry.TorsorSection
+ComplexGeometry.LineIso
+ComplexGeometry.sphereAtlas
+ComplexGeometry.sphereFiniteCoordinate
+ComplexGeometry.sphereLine
+ComplexGeometry.sphereLine_infinity_transition
+ComplexGeometry.PolynomialDegreeLE
+ComplexGeometry.spherePolynomialSection
+ComplexGeometry.spherePolynomialSection_finite
+ComplexGeometry.sphere_torsor_exists
+ComplexGeometry.sphere_torsor_polynomial_freedom
+ComplexGeometry.sphere_torsor_negativeOne_unique
+ComplexGeometry.sphere_torsor_zero_constant
+ComplexGeometry.planar_negativeOne_cousin
+ComplexGeometry.planar_normalized_cousin
+ComplexGeometry.sphere_torsor_translate
+ComplexGeometry.LineTransition.mk
+ComplexGeometry.LineTransition.domain
+ComplexGeometry.LineTransition.cover
+ComplexGeometry.LineTransition.change
+ComplexGeometry.LineTransition.holomorphic
+ComplexGeometry.LineTransition.nonzero
+ComplexGeometry.LineTransition.self
+ComplexGeometry.LineTransition.cocycle
+ComplexGeometry.LineSection.mk
+ComplexGeometry.LineSection.coefficient
+ComplexGeometry.LineSection.holomorphic
+ComplexGeometry.LineSection.outside
+ComplexGeometry.LineSection.overlap
+ComplexGeometry.AffineLineTorsor.mk
+ComplexGeometry.AffineLineTorsor.shift
+ComplexGeometry.AffineLineTorsor.holomorphic
+ComplexGeometry.AffineLineTorsor.cocycle
+ComplexGeometry.TorsorSection.mk
+ComplexGeometry.TorsorSection.coefficient
+ComplexGeometry.TorsorSection.holomorphic
+ComplexGeometry.TorsorSection.outside
+ComplexGeometry.TorsorSection.overlap
+ComplexGeometry.LineIso.mk
+ComplexGeometry.LineIso.coefficient
+ComplexGeometry.LineIso.holomorphic
+ComplexGeometry.LineIso.nonzero
+ComplexGeometry.LineIso.overlap
+```
+
+Implemented all 48 retained frozen outputs in `Lib/Analysis/Complex/Cousin.lean`.
+The existing scalar suppliers are unchanged. The only header addition is the recorded
+`Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` import. The module was already
+registered in `Lib.lean`; all 48 output probes are appended to `Lib/AxiomAudit.lean`.
+The two retired general open-curve exports remain absent.
+
+The line, section, affine torsor, and frame-isomorphism records have exactly their
+frozen fields. `sphereLine k` has the literal recorded domains and `z ^ k` transition.
+Polynomial reflection constructs the infinity-frame coefficient of a polynomial section.
+Local frame transport and density of the finite chart prove the section identities.
+Liouville gives scalar uniqueness and the degree-minus-one case. Repeated divided
+differences lower the degree bound to the constant Liouville case, proving full
+polynomial freedom without a further analytic assumption. The existence proof pulls
+an arbitrary cover to the finite plane, converts the shifts by the supplied frame
+isomorphism, invokes the landed negative-one Cousin theorem, and extends the infinity
+coefficient by the holomorphic factor `ξ ^ (k + 1)` for `-1 ≤ k`.
+
+Signature checks: all 21 explicit public declaration headers were compared textually
+with the frozen record after whitespace normalization. Every definition has its
+recorded binders explicitly. The independent importing consumer checks all 48 public
+names, 16 literal signature assignments, and six `rfl` representation equations.
+Supplier signatures are certified in the preceding “Actual supplier signatures” section.
+
+Checks (guarded wrapper, safe-directory environment, cores 16–19):
+
+```text
+lake.sh build Lib.Analysis.Complex.Cousin
+Build completed successfully (8733 jobs).
+lake.sh env lean scratch/N11Consumer.lean
+exit 0
+48 public axiom sets permitted: [propext, Classical.choice, Quot.sound]
+21 explicit public headers match the frozen record
+16 literal signature consumers and 6 representation equalities passed
+No forbidden proof terms or FREE project constants in the appended declarations
+git diff --check: exit 0
+```
+
+No return, no new registered hypothesis. The historical N11 scope return is resolved
+by the restricted frozen amendment. Next boundary: C3-N18.
+
+
+### Actual supplier signatures — N18 preparation
+
+The quoted C1/C2 inputs and the additional current-HEAD native group inputs used in
+the checked N18 prefix were probed with the guarded wrapper.
+`lake.sh env lean scratch/N18Suppliers.lean`: exit 0. No material mismatch.
+The cyclic suppliers are checked for the remaining local-frame construction.
+
+```text
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ UpperHalfPlane
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Hol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁_pow_three : Eq.{1} (HPow.hPow.{0, 0, 0} Center.Native.a₁ 3) 1
+Center.Native.a₂_pow_four : Eq.{1} (HPow.hPow.{0, 0, 0} Center.Native.a₂ 4) 1
+@Center.Native.Γ.lift.{u_1} : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    (g₁ g₂ : G) →
+      Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1 →
+        Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1 → MonoidHom.{0, u_1} Center.Native.Γ G
+@Center.Native.Γ.lift_a₁.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] (g₁ g₂ : G)
+  (h₁ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1) (h₂ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1),
+  Eq.{u_1 + 1} ((Center.Native.Γ.lift.{u_1} g₁ g₂ h₁ h₂) Center.Native.a₁) g₁
+@Center.Native.Γ.lift_a₂.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G] (g₁ g₂ : G)
+  (h₁ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₁ 3) 1) (h₂ : Eq.{u_1 + 1} (HPow.hPow.{u_1, 0, u_1} g₂ 4) 1),
+  Eq.{u_1 + 1} ((Center.Native.Γ.lift.{u_1} g₁ g₂ h₁ h₂) Center.Native.a₂) g₂
+@Center.Native.gamma_induction : ∀ {P : Center.Native.Γ → Prop},
+  P 1 →
+    P Center.Native.a₁ →
+      P Center.Native.a₂ →
+        (∀ (x y : Center.Native.Γ), P x → P y → P (HMul.hMul.{0, 0, 0} x y)) → ∀ (g : Center.Native.Γ), P g
+Center.Native.Complex.scalarLift_spec : Center.Native.Complex.ScalarLiftCondition Center.Native.Complex.scalarLift
+Center.Native.Complex.nativeTriangle : ComplexGeometry.ReflectedTriangle.{0} Center.Native.Γ 3 4
+@ComplexGeometry.ReflectedTriangle.holomorphic.{u_1} : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (self : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (g : G),
+  ComplexGeometry.Hol.{0, 0, 0, 0} (ComplexGeometry.Atlas.charts.{0, 0} ComplexGeometry.upperAtlas)
+    (ComplexGeometry.Atlas.charts.{0, 0} ComplexGeometry.upperAtlas) fun z => HSMul.hSMul.{u_1, 0, 0} g z
+ComplexGeometry.cyclic_line_eigenframe : ∀ (m r : ℕ),
+  LT.lt.{0} 0 m →
+    LT.lt.{0} r m →
+      ∀ (ζ : ℂ),
+        IsPrimitiveRoot.{0} ζ m →
+          ∀ (R : ℝ),
+            LT.lt.{0} 0 R →
+              ∀ (a : ℂ → ℂ),
+                AnalyticOnNhd.{0, 0, 0} ℂ a (Metric.ball.{0} 0 R) →
+                  Eq.{1} (a 0) (HPow.hPow.{0, 0, 0} ζ r) →
+                    (∀ (w : ℂ),
+                        Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                          Eq.{1} (ComplexGeometry.cyclicLineNorm m ζ a w) 1) →
+                      ∃ ρ,
+                        LT.lt.{0} 0 ρ ∧
+                          LE.le.{0} ρ R ∧
+                            ∃ e,
+                              AnalyticOnNhd.{0, 0, 0} ℂ e (Metric.ball.{0} 0 ρ) ∧
+                                Eq.{1} (e 0) 1 ∧
+                                  (∀ (w : ℂ), Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w → Ne.{1} (e w) 0) ∧
+                                    (∀ (w : ℂ),
+                                        Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                          Eq.{1} (HMul.hMul.{0, 0, 0} (a w) (e w))
+                                            (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} ζ r)
+                                              (e (HMul.hMul.{0, 0, 0} ζ w)))) ∧
+                                      ∀ (f : ℂ → ℂ),
+                                        AnalyticOnNhd.{0, 0, 0} ℂ f (Metric.ball.{0} 0 ρ) →
+                                          (∀ (w : ℂ),
+                                              Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                Eq.{1} (f (HMul.hMul.{0, 0, 0} ζ w))
+                                                  (HMul.hMul.{0, 0, 0} (a w) (f w))) →
+                                            ∃ F,
+                                              AnalyticOnNhd.{0, 0, 0} ℂ F
+                                                  (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m)) ∧
+                                                (∀ (w : ℂ),
+                                                    Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                      Eq.{1} (f w)
+                                                        (HMul.hMul.{0, 0, 0}
+                                                          (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} w r) (e w))
+                                                          (F (HPow.hPow.{0, 0, 0} w m)))) ∧
+                                                  ∀ (H : ℂ → ℂ),
+                                                    AnalyticOnNhd.{0, 0, 0} ℂ H
+                                                        (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m)) →
+                                                      (∀ (w : ℂ),
+                                                          Membership.mem.{0, 0} (Metric.ball.{0} 0 ρ) w →
+                                                            Eq.{1} (f w)
+                                                              (HMul.hMul.{0, 0, 0}
+                                                                (HMul.hMul.{0, 0, 0} (HPow.hPow.{0, 0, 0} w r) (e w))
+                                                                (H (HPow.hPow.{0, 0, 0} w m)))) →
+                                                        Set.EqOn.{0, 0} H F
+                                                          (Metric.ball.{0} 0 (HPow.hPow.{0, 0, 0} ρ m))
+ComplexGeometry.cyclic_affine_invariant_section : ∀ (m : ℕ),
+  LT.lt.{0} 0 m →
+    ∀ (ζ : ℂ),
+      IsPrimitiveRoot.{0} ζ m →
+        ∀ (R : ℝ),
+          LT.lt.{0} 0 R →
+            ∀ (a b : ℂ → ℂ),
+              AnalyticOnNhd.{0, 0, 0} ℂ a (Metric.ball.{0} 0 R) →
+                AnalyticOnNhd.{0, 0, 0} ℂ b (Metric.ball.{0} 0 R) →
+                  (∀ (p : Prod.{0, 0} ℂ ℂ),
+                      Membership.mem.{0, 0} (Metric.ball.{0} 0 R) p.1 →
+                        Eq.{1} (Nat.iterate.{1} (ComplexGeometry.cyclicAffineMap ζ a b) m p) p) →
+                    ∃ f,
+                      AnalyticOnNhd.{0, 0, 0} ℂ f (Metric.ball.{0} 0 R) ∧
+                        (∀ (w : ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                              Eq.{1} (f (HMul.hMul.{0, 0, 0} ζ w))
+                                (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (a w) (f w)) (b w))) ∧
+                          ∀ (w : ℂ),
+                            Membership.mem.{0, 0} (Metric.ball.{0} 0 R) w →
+                              Eq.{1} (f w)
+                                (HMul.hMul.{0, 0, 0} (Inv.inv.{0} ↑m)
+                                  (∑ j ∈ Finset.range m,
+                                    (Nat.iterate.{1} (ComplexGeometry.cyclicAffineMap ζ a b) j
+                                        (Prod.mk.{0, 0} (HMul.hMul.{0, 0, 0} (Inv.inv.{0} (HPow.hPow.{0, 0, 0} ζ j)) w)
+                                          0)).2))
+```
+
+
+### C3-N18 — Checked affine-action prefix, boundary unfinished
+
+The branch contains a reproducible prefix in `N18-PREFIX.md`, not a production
+implementation of C3-N18. Its four recorded definitions are byte-identical modulo
+whitespace to the frozen record: `CuspRegular`, `HomogeneousCondition`,
+`FirstAffineCondition`, and `nativeEllipticCoordinate`. Twenty-seven private
+proofs and constructions establish the affine generator cycles, the free-product
+action, its base projection, nonzero holomorphic multiplier, shift, both cocycle
+laws, trivial cusp fibre action, and the homogeneous difference of affine solutions.
+
+```text
+lake.sh env lean scratch/N18Prefix.lean
+exit 0
+lake.sh env lean scratch/N18PrefixAudit.lean
+exit 0
+31 prefix declaration axiom sets permitted: [propext, Classical.choice, Quot.sound]
+4 recorded definition bodies match the frozen record
+```
+
+Unfinished: local equivariant frames and affine solutions at regular points, the two
+elliptic points and the cusp; their descent to the sphere; `nativeCoefficientLine`,
+`nativeFirstTorsor`, their two section equivalences, and all recorded frame equations.
+The prefix file describes exactly where to continue. No mathematical or interface
+obstacle has been established, so no Stage-5 or Stage-1–3 return is asserted.
+No new registered hypothesis. No N18 destination module or audit registration has
+been added. The packet has 30 of 51 completed boundaries; 21 remain in the order
+recorded in `PROGRESS.md`.
+
+
+### N51 library registration correction
+
+The first comprehensive build found the newly added `Lib.Topology.GermSpace` import
+below the root module docstring in `Lib.lean`, where Lean no longer accepts imports.
+The import is now appended to the existing import block, before that docstring.
+Relative to the resumed base, `Lib.lean` has only the single required import addition;
+all pre-existing lines retain their order. This is an implementation correction, not
+a change to the frozen N51 interface or a return.
+
+```text
+lake.sh build Lib
+Build completed successfully (9617 jobs).
+git diff --check: exit 0
+```
+
+The comprehensive build, chain, and audits are rerun after this correction. N18's
+checked prefix is preserved in commit `8ec9daeb` and remains an unfinished boundary.
+
+
+### Current native-only closure checks — 2026-10-26
+
+Run through the guarded wrapper with safe-directory environment and `taskset -c 16-19`.
+The current principal completed CHARGED output is `scalarLift`; the final `PeriodPlane`
+output is not implemented yet and its target check remains due at packet completion.
+The new N11 existence theorem was checked separately as well. All four commands exited 0.
+
+```text
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Shared.Proof.LCP
+closure of Center.Native.Complex.scalarLift: 72282 constants, 0 from modules with prefix Shared.Proof.LCP
+
+lake.sh env lean --run scripts/closure_count.lean Center.Native.Complex.ScalarLift Center.Native.Complex.scalarLift Hopf
+closure of Center.Native.Complex.scalarLift: 72282 constants, 0 from modules with prefix Hopf
+
+lake.sh env lean --run scripts/closure_count.lean Lib.Analysis.Complex.Cousin ComplexGeometry.sphere_torsor_exists Shared.Proof.LCP
+closure of ComplexGeometry.sphere_torsor_exists: 53577 constants, 0 from modules with prefix Shared.Proof.LCP
+
+lake.sh env lean --run scripts/closure_count.lean Lib.Analysis.Complex.Cousin ComplexGeometry.sphere_torsor_exists Hopf
+closure of ComplexGeometry.sphere_torsor_exists: 53577 constants, 0 from modules with prefix Hopf
+
+```
+
+
+### Fifth-seat check results — 2026-10-26
+
+Model: GPT-6 (Codex), effort xhigh. Completed proof boundaries and reconciliations:
+`fcd70815` (N50), `c8e511fa` (N51), `c2e3d6a0` (N08), `537658d7` (N09),
+`886adfc5` (N14), `f22ae80f` (N16), `957e95bb` (N17), and `9cd60da1` (N11).
+The N51 root registration correction is `ac6bda5f`; the checked, unfinished N18
+prefix is preserved by `8ec9daeb`.
+
+All Lake commands below used `/home/goblin/seats/stage6-complex-C3-5/lake.sh`,
+`taskset -c 16-19`, and the required safe-directory environment. After correcting
+the import placement described above, the complete standard command was rerun.
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9964 jobs).
+932 reported axiom sets permitted.
+
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9673 jobs).
+1 reported axiom set permitted.
+warning: Challenge.lean:42:8: declaration uses `sorry`
+(The pre-existing sanctioned exception; Challenge.lean was not edited.)
+
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9917 jobs).
+9184 reported axiom sets permitted.
+
+All 10117 reported axiom sets are subsets of [propext, Classical.choice, Quot.sound].
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+
+Lib import isolation: 0 matches
+Shared import isolation: 0 matches
+Center import isolation: 0 matches
+Changed-file scope: PASS
+Changed Lean files: 0 proof stand-ins
+FREE additions: 0 project-constant references
+git diff --check: exit 0
+```
+
+The four native-only closure command lines and exact counts are in the preceding
+section: `scalarLift` has 72,282 constants, with 0 `Shared.Proof.LCP` and 0 `Hopf`;
+`sphere_torsor_exists` has 53,577 constants, likewise 0/0. No shared package source
+checkout was changed. No push or merge was performed. `SEAT.md` remains untracked
+and is not part of any commit.
+
+**Continuation:** 30 of 51 boundaries are complete. The packet is unfinished, with
+21 boundaries remaining in the frozen order beginning at N18. Restore and extend
+`N18-PREFIX.md` as described there; implement the local descent and exact line/torsor
+interfaces, then continue N19 onward. There is no current Stage-5 or Stage-1–3 return,
+and no new registered hypothesis. The final `Center.Native.Complex.PeriodPlane`
+output and its two target closure checks remain due at packet completion. These
+current check results do not assert that the final target exists.
+
+
+## Resumed 2026-10-27 (sixth seat)
+
+Model: GPT-6 (Codex), effort xhigh. Worktree `/home/goblin/hopf-stage6-complex-C3-6`,
+branch `seat/stage6-complex-C3-6`. The collaboration protocol, Stage 6, Stage 7,
+exact Axis-5/Axis-6 handoff, inherited brief, both amendment receipts and supplier
+rulings (a)/(f) were read before implementation. No other worktree is writable.
+
+Verified before editing:
+
+```text
+HEAD = seat/stage6-complex-C3-5 = d70e201dd836e1f42fd2d86d35c4bf402b5df422
+ledger SHA-256 = 33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea
+textbook SHA-256 = 006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df
+decomposition SHA-256 = 93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951
+git status --short = ?? SEAT.md
+```
+
+The standing seat rule selects `/home/goblin/seats/stage6-complex-C3-6/scratch/`
+over the inherited job-scratch paths. All Lake calls use this seat's guarded wrapper,
+cores 16–19 and the required safe-directory environment. `SEAT.md` is untracked
+at entry and will not be committed. No rebase, merge or push.
+
+N18's checked prefix has been restored to scratch. The 30 landed boundaries remain
+unchanged; this resumption starts at N18's local frames and descent.
+
+### N18 local constructions and supplier cache
+
+The restored prefix compiled with exit 0. The extension in seat scratch constructs centered-disc
+inverses, the exact rotations of both native generators, local cyclic affine solutions and
+eigenframes, equivariant holomorphic extension over translates, regular and cusp frames, and
+elliptic frames on saturated discs. It also constructs analytic coarse-coordinate germs and
+transfers coefficients through their local inverses. These remain private proof material for
+N18, not a completed boundary.
+
+The first check using `sphereAtlas` exposed a stale `Lib.Analysis.Complex.Cousin.olean` dated
+2026-10-11, while its source is the resumed N11 implementation. Rebuilding the two supplier
+targets through the guarded wrapper precedes the final combined-prefix check. No source
+interface change or Stage-5 return is inferred from a stale build artifact.
+
+### Actual supplier signatures — sixth-seat N18 local geometry
+
+All 23 full written types below were checked against actual current-HEAD constants in a
+separate file importing exactly N18's three recorded modules. `#check @...` first printed the
+types; these explicit `example` certificates then compiled with exit 0. Four printed upper
+half-plane coercions needed an explicit `: ℂ` target to re-elaborate; no binder or type changed.
+The previously certified affine-action, scalar-lift and cyclic-descent suppliers remain inputs.
+
+```text
+lake.sh build Lib.Analysis.Complex.Cousin Center.Native.Complex.ScalarLift
+Build completed successfully (9068 jobs).
+lake.sh env lean scratch/N18SupplierTypes.lean
+exit 0; 23 signatures
+lake.sh env lean scratch/N18SupplierCertificates.lean
+exit 0; 23 full written type certificates
+lake.sh env lean scratch/N18Prefix.lean
+exit 0; 80 declarations, no warnings
+4 recorded definition bodies and binders match the frozen N18 record
+Original 31-declaration prefix retained verbatim
+```
+
+The certificate source is preserved here:
+
+```lean
+-- Model: GPT-6 (Codex), effort xhigh.
+import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Analysis.Complex.Cousin
+import Center.Native.Complex.ScalarLift
+set_option linter.unusedVariables false
+noncomputable section
+universe u_1
+
+example : ∀ (p z : UpperHalfPlane),
+  Ne.{1} (HSub.hSub.{0, 0, 0} (↑z) ((starRingEnd.{0} ℂ) ↑p)) 0 := @ComplexGeometry.triangleCornerCoordinate_denominator_ne
+
+example : UpperHalfPlane → ℂ → ℂ := @ComplexGeometry.triangleDiscInverse
+
+example : ∀ (p : UpperHalfPlane) {w : ℂ},
+  LT.lt.{0} (norm.{0} w) 1 → LT.lt.{0} 0 (ComplexGeometry.triangleDiscInverse p w).im := @ComplexGeometry.triangleDiscInverse_im_pos
+
+example : ∀ (p z : UpperHalfPlane),
+  Eq.{1} (ComplexGeometry.triangleDiscInverse p (ComplexGeometry.triangleCornerCoordinate p 1 z)) ↑z := @ComplexGeometry.triangleDiscInverse_coordinate
+
+example : ∀ (p : UpperHalfPlane) {w : ℂ} (hw : LT.lt.{0} (norm.{0} w) 1),
+  Eq.{1}
+    (ComplexGeometry.triangleCornerCoordinate p 1
+      { coe := ComplexGeometry.triangleDiscInverse p w, coe_im_pos := ComplexGeometry.triangleDiscInverse_im_pos p hw })
+    w := @ComplexGeometry.triangleCoordinate_discInverse
+
+example : ∀ (p z : UpperHalfPlane) (u : ℂ),
+  Eq.{1} (ComplexGeometry.triangleCornerCoordinate p u z)
+    (HMul.hMul.{0, 0, 0} u (ComplexGeometry.triangleCornerCoordinate p 1 z)) := @ComplexGeometry.triangleCornerCoordinate_factor
+
+example : ∀ (p : UpperHalfPlane) (u : ℂ),
+  Eq.{1} (ComplexGeometry.triangleCornerCoordinate p u p) 0 := @ComplexGeometry.triangleCornerCoordinate_center
+
+example : ∀ (p : UpperHalfPlane) {u : ℂ},
+  Ne.{1} u 0 → Function.Injective.{1, 1} (ComplexGeometry.triangleCornerCoordinate p u) := @ComplexGeometry.triangleCornerCoordinate_injective
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (p : UpperHalfPlane),
+  Membership.mem.{0, 0} (frontier.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T)) p →
+    ∃ k,
+      LT.lt.{0} 0 k ∧
+        (Eq.{1} p (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) → Eq.{1} k m) ∧
+          (Eq.{1} p (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) → Eq.{1} k n) ∧
+            (Ne.{1} p (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) →
+                Ne.{1} p (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) → Eq.{1} k 1) ∧
+              ∃ u,
+                Eq.{1} (norm.{0} u) 1 ∧
+                  ∃ A,
+                    AnalyticAt.{0, 0, 0} ℂ A 0 ∧
+                      Ne.{1} (deriv.{0, 0} A 0) 0 ∧
+                        Filter.EventuallyEq.{0, 0} (nhds.{0} p) (ComplexGeometry.trianglePlaneLift.{u_1} T) fun z =>
+                          A (HPow.hPow.{0, 0, 0} (ComplexGeometry.triangleCornerCoordinate p u z) k) := @ComplexGeometry.trianglePlaneLift_boundary_germ.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (p : UpperHalfPlane),
+  Ne.{1} (ComplexGeometry.trianglePlaneLift.{u_1} T p) 0 →
+    Ne.{1} (ComplexGeometry.trianglePlaneLift.{u_1} T p) 1 →
+      Ne.{1}
+        (deriv.{0, 0} (Function.comp.{1, 1, 1} (ComplexGeometry.trianglePlaneLift.{u_1} T) ↑UpperHalfPlane.ofComplex)
+          ↑p)
+        0 := @ComplexGeometry.trianglePlaneLift_deriv_ne_zero.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  ∃ ε Y,
+    LT.lt.{0} 0 ε ∧
+      LE.le.{0} (ComplexGeometry.ReflectedTriangle.height.{u_1} T) Y ∧
+        ∃ u,
+          AnalyticOnNhd.{0, 0, 0} ℂ u (Metric.ball.{0} 0 ε) ∧
+            Ne.{1} (u 0) 0 ∧
+              ∀ (z : UpperHalfPlane),
+                LT.lt.{0} Y (((ComplexGeometry.ReflectedTriangle.cusp.{u_1} T) z : ℂ)).im →
+                  LT.lt.{0} (norm.{0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)) ε ∧
+                    Eq.{1} (Inv.inv.{0} (ComplexGeometry.triangleCoordinate.{u_1} T z))
+                      (HMul.hMul.{0, 0, 0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)
+                        (u (ComplexGeometry.triangleCuspExponential.{u_1} T z))) := @ComplexGeometry.triangleCoordinate_primitive_pole.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n) {ε : ℝ},
+  LT.lt.{0} 0 ε →
+    ∃ Y,
+      LE.le.{0} (ComplexGeometry.ReflectedTriangle.height.{u_1} T) Y ∧
+        ∀ (z : UpperHalfPlane),
+          LT.lt.{0} Y (((ComplexGeometry.ReflectedTriangle.cusp.{u_1} T) z : ℂ)).im →
+            LT.lt.{0} (norm.{0} (ComplexGeometry.triangleCuspExponential.{u_1} T z)) ε := @ComplexGeometry.triangleCusp_exponential_small.{u_1}
+
+example : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] →
+      {m n : ℕ} →
+        ComplexGeometry.ReflectedTriangle.{u_1} G m n →
+          Equiv.{1, 1} (MulAction.orbitRel.Quotient.{u_1, 0} G UpperHalfPlane) ℂ := @ComplexGeometry.trianglePlaneEquiv.{u_1}
+
+example : {G : Type u_1} →
+  [inst : Group.{u_1} G] →
+    [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] →
+      {m n : ℕ} →
+        ComplexGeometry.ReflectedTriangle.{u_1} G m n →
+          Homeomorph.{0, 0} (MulAction.orbitRel.Quotient.{u_1, 0} G UpperHalfPlane) ℂ := @ComplexGeometry.trianglePlaneHomeomorph.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  Eq.{1} (ComplexGeometry.triangleCoordinate.{u_1} T) (ComplexGeometry.trianglePlaneLift.{u_1} T) := @ComplexGeometry.triangleCoordinate_eq.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n)
+  (z w : UpperHalfPlane),
+  Eq.{1} (ComplexGeometry.triangleCoordinate.{u_1} T z) (ComplexGeometry.triangleCoordinate.{u_1} T w) ↔
+    Eq.{1} (ComplexGeometry.triangleOrbit.{u_1} G z) (ComplexGeometry.triangleOrbit.{u_1} G w) := @ComplexGeometry.triangleCoordinate_orbits.{u_1}
+
+example : ∀ {G : Type u_1} [inst : Group.{u_1} G]
+  [inst_1 : MulAction.{u_1, 0} G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle.{u_1} G m n),
+  (Membership.mem.{0, 0} (closure.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T))
+        (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) ∧
+      Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 0) (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T) ∧
+        Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 1) (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₁.{u_1} T)) ∧
+    Membership.mem.{0, 0} (closure.{0} ↑(ComplexGeometry.ReflectedTriangle.chamber.{u_1} T))
+        (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) ∧
+      Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 1) (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) ∧
+        Eq.{1} ((ComplexGeometry.ReflectedTriangle.reflection.{u_1} T 2) (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T))
+          (ComplexGeometry.ReflectedTriangle.p₂.{u_1} T) := @ComplexGeometry.triangle_vertex_properties.{u_1}
+
+example : ∀ {F : ℂ → ℂ} {z : ℂ},
+  ContDiffAt.{0, 0, 0} ℂ 1 F z → AnalyticAt.{0, 0, 0} ℂ F z := @ComplexGeometry.liftGerm_contDiffAt_analytic
+
+example : ∀ (z : UpperHalfPlane),
+  Ne.{1} (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ z)
+      (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ Center.Native.Complex.nativeFirstPoint) →
+    Ne.{1} (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ z)
+        (ComplexGeometry.triangleOrbit.{0} Center.Native.Γ Center.Native.Complex.nativeSecondPoint) →
+      Eq.{1} (MulAction.stabilizer.{0, 0} Center.Native.Γ z) Bot.bot.{0} := @Center.Native.Complex.nativeTriangle_other_stabilizers
+
+example : ∀ (g : Center.Native.Γ),
+  (∃ z,
+      LT.lt.{0} 2 ((Center.Native.Complex.nativeTriangleCusp z : ℂ)).im ∧
+        LT.lt.{0} 2 ((Center.Native.Complex.nativeTriangleCusp (HSMul.hSMul.{0, 0, 0} g z) : ℂ)).im) →
+    Membership.mem.{0, 0} (Subgroup.zpowers.{0} (Inv.inv.{0} (HMul.hMul.{0, 0, 0} Center.Native.a₁ Center.Native.a₂))) g := @Center.Native.Complex.nativeTriangleCusp_precisely_invariant
+
+example : Eq.{1}
+  (MulAction.stabilizer.{0, 0} Center.Native.Γ Center.Native.Complex.nativeFirstPoint)
+  (Subgroup.zpowers.{0} Center.Native.a₁) := @Center.Native.Complex.nativeTriangle_first_stabilizer
+
+example : Eq.{1}
+  (MulAction.stabilizer.{0, 0} Center.Native.Γ Center.Native.Complex.nativeSecondPoint)
+  (Subgroup.zpowers.{0} Center.Native.a₂) := @Center.Native.Complex.nativeTriangle_second_stabilizer
+
+example : ∀ (a B : ℝ) {c : ℝ},
+  LT.lt.{0} 0 c →
+    ∃ R,
+      GT.gt.{0} R 0 ∧
+        ∀ (q : ℂ),
+          Membership.mem.{0, 0} (Metric.ball.{0} 0 R) q →
+            Ne.{1} q 0 → LT.lt.{0} B (RiemannBoundary.logHalfStrip a c q).im := @RiemannBoundary.exists_logHalfStrip_height_radius
+
+end
+```
+
+### Actual supplier signatures — sixth-seat sphere charts
+
+The following nine further current-HEAD sphere-chart types were printed by `#check @...` and
+certified by these full written importing examples (exit 0). The explicit local charted-space
+instance in `affineMap_holomorphic` is retained. Together with the 23 earlier certificates,
+all 32 supplemental supplier types pass. These are landed HEAD inputs under ruling (f).
+
+```lean
+-- Model: GPT-6 (Codex), effort xhigh.
+import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Analysis.Complex.Cousin
+import Center.Native.Complex.ScalarLift
+noncomputable section
+open Manifold
+open scoped ContDiff
+universe u
+example : ∀ {Y : Type u} [TopologicalSpace Y] (A : TwoAffineCharts Y) [T2Space Y],
+    Topology.IsOpenEmbedding A.right := @TwoAffineCharts.right_isOpenEmbedding
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool),
+    (A.parametrization b).target = Set.range (A.affineMap b) := @TwoAffineCharts.parametrization_target
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool) (z : ℂ),
+    (A.parametrization b).symm (A.affineMap b z)=z := @TwoAffineCharts.parametrization_symm_apply
+example : ∀ {Y : Type u} [TopologicalSpace Y] (A : TwoAffineCharts Y) (z w : ℂ),
+    A.left z=A.right w ↔ z ≠ 0 ∧ w=z⁻¹ := @TwoAffineCharts.cross_eq_iff
+example : ∀ {Y : Type u} [TopologicalSpace Y] [T2Space Y] (A : TwoAffineCharts Y) (b : Bool),
+    letI := A.chartedSpace
+    ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) ω (A.affineMap b) :=
+  @TwoAffineCharts.affineMap_holomorphic
+example : RiemannSphere.infinityParametrization 0=((OnePoint.infty):RiemannSphere) :=
+  RiemannSphere.infinityParametrization_zero
+example : ∀ {z : ℂ}, z ≠ 0 → RiemannSphere.infinityParametrization z=(z⁻¹:ℂ) :=
+  @RiemannSphere.infinityParametrization_of_ne
+example : Continuous RiemannSphere.infinityParametrization := RiemannSphere.infinityParametrization_continuous
+example : TwoAffineCharts RiemannSphere := RiemannSphere.standardCharts
+end
+```
+
+### N18 — native coefficient line and first affine torsor
+
+**Complete in `98bf0379`.** All 15 frozen outputs are implemented in
+`Center/Native/Complex/CoefficientTorsor.lean`. The module has the three recorded ordinary
+imports and the exact namespace, opens and noncomputable context. Its public API is precisely
+the recorded 15 names. All other source declarations are private (142 declarations, including
+two inhabited internal records). `Center.lean` imports the module, and
+`Center/Proof/AxiomAudit.lean` has a type and axiom probe for every recorded output.
+
+This is the formal image of P023–P024. The finite-order affine actions yield the native
+multiplier and shift cocycles. Proper-action slices, cyclic averaging/eigenframes, and the
+precisely invariant cusp strip supply regular, elliptic and cusp frames and affine origins.
+The primitive finite/cusp coarse-coordinate germs give local coefficient descent. Those
+coefficients glue uniquely on an open sphere cover, with zero extension outside each
+cover element. Their ratios and affine differences give the line and torsor transition
+cocycles. Gluing and descent give both section equivalences, their application formulas,
+and the finite, cusp and overlap frame equations. No additional mathematical hypothesis
+is assumed; `NativeLocalFrame` has a proved inhabitant at every sphere point.
+
+The original 31-declaration prefix and the intermediate 80-declaration prefix occur
+verbatim in the production source. `N18-PREFIX.md` now points there. No legacy analytic
+source was read or used, and no supplier implementation was changed. The stale Cousin
+cache was resolved by the guarded 9068-job supplier rebuild recorded above.
+
+```text
+Full source check: exit 0, no warnings
+15 public signatures: exact textual comparison PASS (whitespace ignored)
+4 recorded definition bodies: exact textual comparison PASS (whitespace ignored)
+Original 31 and intermediate 80 declarations: verbatim PASS
+lake.sh build Center.Native.Complex.CoefficientTorsor
+Build completed successfully (9070 jobs).
+lake.sh env lean scratch/N18Interface.lean
+exit 0; 15 full written frozen types, separate importing consumer
+lake.sh env lean scratch/N18Audit.lean
+exit 0; 15 public axiom sets, all within [propext, Classical.choice, Quot.sound]
+N18 outputs: 15 roots, 72686 constants, Shared.Proof.LCP 0, Hopf 0
+32 full written supplemental supplier certificates: exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9598 jobs).
+All reported registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Production proof-stand-in scan: 0
+git diff --check: PASS
+```
+
+Production source SHA-256:
+`1d7b745703e7012131cfebe8de0ac5235b9f0f0bed704cb0a10346d7c43bf61d`.
+No return or added hypothesis. **31 of 51 boundaries are complete.** Continue with N19,
+then N20, N21, N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41,
+N44, N45, N46, N47, N48. The final PeriodPlane target and its closure remain due.
+
+
+### N19 — differential ratios on complex curves
+
+**Complete in `3a7f866a`.** All nine frozen outputs are implemented in
+`Lib/Geometry/Complex/Surface/DifferentialRatio.lean`, with the two recorded imports,
+legacy visibility, opens, namespace and noncomputable context. The nine public headers
+and the two prescribed definition bodies match textually (whitespace ignored). The two
+inline atlas instance proof holes in `differentialRatio_order` are filled by
+`infer_instance`; all frozen parameters and section instances are retained.
+
+The proof translates P025: the source-coordinate derivative factors cancel; normal-form
+meromorphic representatives give the coordinate-independent ratio and its uniqueness.
+Orders subtract, the quotient rule gives Mobius covariance, and the leading holomorphic
+units at a fixed point determine the square-root character. The local logarithmic
+numerator has order -1, giving the recorded puncture formula. Normalization is essential
+at removable singularities and poles. There are no added hypotheses or supplier edits.
+
+`Lib.lean` imports the module within its import block. `Lib/AxiomAudit.lean` probes all
+nine public names. Three linter warnings retain unused hypotheses/instances required by
+the frozen signatures; they do not indicate proof admissions.
+
+```text
+9 public signatures, 2 definition bodies: textual comparison PASS
+lake.sh build Lib.Geometry.Complex.Surface.DifferentialRatio
+Build completed successfully (8738 jobs).
+Separate importing consumer: 9 full written frozen types, exit 0
+Public axiom probe: 9 sets, all within [propext, Classical.choice, Quot.sound]
+6 supplemental full written supplier certificates: exit 0
+lake.sh build Lib Lib.AxiomAudit
+Build completed successfully (9619 jobs).
+6378 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins and FREE project-constant references: 0
+git diff --check: PASS
+```
+
+Production source SHA-256: `aac6acbceed40a56cc94cae1f57e8cf59497d43dbf1d94194bfb3e4b5f236123`.
+**32 of 51 boundaries are complete.** Next: N20, then the remaining frozen order.
+
+### Actual supplier signatures — sixth-seat differential ratios
+
+The following six current-HEAD declarations were printed by `#check @...` and certified
+by full written importing types (exit 0). These are landed inputs under ruling (f);
+no supplier was changed. The earlier 32 certificates also cover the sphere-chart inputs.
+
+```lean
+import Lib.Geometry.Complex.Surface.MeromorphicRoot
+import Lib.Analysis.Complex.Cousin
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+namespace ComplexGeometry
+universe uX
+example : ∀ {X : Type uX} [TopologicalSpace X] [T2Space X]
+    [SecondCountableTopology X] [ConnectedSpace X] (a : Atlas ℂ X) (f : X → ℂ)
+    (x : X) (c : CenteredCurveChart a x), MeromorphicNFAt (f ∘ c.chart.symm) 0 ↔
+      letI := a.charts
+      MeromorphicNFAt (curveLocalFunction a f x) (chartAt ℂ x x) :=
+  @curveMeromorphicNFAt_centered_iff
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    (x : X) (d : CenteredCurveChart a x), d.chart.symm 0=x := @liftGerm_chart_symm_zero
+example : ∀ {F : ℂ → ℂ} {z : ℂ}, ContDiffAt ℂ 1 F z → AnalyticAt ℂ F z :=
+  @liftGerm_contDiffAt_analytic
+example : ∀ {F : ℂ → ℂ} {z : ℂ}, AnalyticAt ℂ F z →
+    ∀ {V : Set ℂ}, V ∈ 𝓝 z → Set.InjOn F V → deriv F z ≠ 0 := @liftGerm_injective_deriv
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    [PreconnectedSpace X] (f g : X → ℂ), CurveMeromorphic a f →
+    CurveMeromorphic a g → ∀ x, f =ᶠ[𝓝 x] g → f=g := @curveMeromorphic_eq_of_eventuallyEq
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X)
+    (f : X → ℂ), CurveMeromorphic a f → ∀ (x : X) (c : CenteredCurveChart a x),
+      curveMeromorphicOrder a f x=meromorphicOrderAt (f ∘ c.chart.symm) 0 :=
+  @curveMeromorphicOrder_chart
+end ComplexGeometry
+end
+```
+
+### Comprehensive checks after N18
+
+```text
+Standard: Build completed successfully (9965 jobs).
+Chain: Build completed successfully (9673 jobs).
+Audits: Build completed successfully (9917 jobs).
+All 10134 reported axiom sets permitted.
+Census: ratchet PASS: 38 <= baseline 1648
+scalarLift: 72282 constants; Shared.Proof.LCP 0; Hopf 0
+sphere_torsor_exists: 53577 constants; Shared.Proof.LCP 0; Hopf 0
+```
+
+These complete gate runs precede N19; N19's own focused, importing and library-root/audit
+checks are recorded above. The final PeriodPlane target and its closure remain due.
+
+
+### N20 — meromorphic sections and divisor sheaves
+
+**Complete in `9394e8e4`.** All 31 frozen outputs are implemented in
+`Lib/Geometry/Complex/Surface/LineDivisor.lean` and registered in `Lib.lean` and
+`Lib/AxiomAudit.lean`. The sole recorded import is Cousin. All 16 source declaration
+headers, all three structure bodies and the two fixed bodies match textually
+(whitespace ignored), including `letI` in `CurveMeromorphicOn` and the explicit
+Hausdorff, second-countable and connected binders in the four amended definitions.
+
+This is the formal image of P025a. Holomorphic frame changes have order zero;
+connectedness propagates the section's nonvanishing germ, so every order is finite.
+The local isolated-zero/pole property gives local finiteness of its divisor.
+Normal-form representatives of the products and quotients provide the two section
+maps. Their prescribed punctured germs cancel the section where it is nonzero,
+and uniqueness of normal-form extension proves that the maps are inverse.
+Zero extensions give the recorded restrictions; the same germ identities prove
+naturality. No supplier was changed and no hypothesis was added.
+
+The four overlapping-instance linter warnings reflect the prescribed section
+context plus explicit amended binders. The separately written importing types
+confirm that each elaborated definition has exactly one instance of each required
+class, in the recorded parameter order. No private-helper warning remains.
+
+```text
+16 public headers: textual comparison PASS
+3 structure bodies, 2 fixed bodies: textual comparison PASS
+lake.sh build Lib.Geometry.Complex.Surface.LineDivisor
+Build completed successfully (8734 jobs).
+Separate importing consumer: 31 full written types and 2 representation equations, exit 0
+31 public axiom sets permitted
+2 additional supplier certificates: exit 0
+lake.sh build Lib Lib.AxiomAudit
+Build completed successfully (9620 jobs).
+6409 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins and FREE project-constant references: 0
+git diff --check: PASS
+```
+
+Production source SHA-256: `c5adbc3a6b7692d6b6c2470fad512764f4ff83ff5f08ef7d1ea4f5f5a3b55674`.
+No return. **33 of 51 boundaries are complete.** Next: N21, the native coefficient
+line, followed by N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41,
+N44, N45, N46, N47 and N48. Final PeriodPlane closure remains due.
+
+### Actual supplier signatures — sixth-seat divisor sheaves
+
+The local-germ equivalence was checked at HEAD with the following full written type.
+The second-countability constructor was also printed and its required specialization
+checked. These supplement the previously certified line-transition API; all pass.
+
+```lean
+import Lib.Analysis.Complex.Cousin
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe uX
+#check @ComplexGeometry.curveLocalFunction_eventuallyEq_iff
+#check @ChartedSpace.secondCountable_of_sigmaCompact
+example : ∀ {X : Type uX} [TopologicalSpace X] (a : ComplexGeometry.Atlas ℂ X)
+    (f g : X → ℂ) (x : X),
+    (letI := a.charts;
+      ComplexGeometry.curveLocalFunction a f x =ᶠ[𝓝 (chartAt ℂ x x)]
+        ComplexGeometry.curveLocalFunction a g x) ↔ f =ᶠ[𝓝 x] g :=
+  @ComplexGeometry.curveLocalFunction_eventuallyEq_iff
+example : SecondCountableTopology RiemannSphere :=
+  ChartedSpace.secondCountable_of_sigmaCompact ℂ RiemannSphere
+end
+```
+
+
+### N21 — the native coefficient line
+
+**Complete in `510429b8`.** All fourteen frozen outputs of P026 are
+implemented in `Center/Native/Complex/CoefficientLine.lean`. The three recorded
+ordinary imports and visibility context are retained. Fourteen declaration headers
+and the three prescribed definition bodies compare textually; only the three
+proof holes in the differential-ratio definition are filled.
+
+The derivative ratio has orders minus two on both elliptic fibres. Multiplication
+by the recorded polynomial in the coarse coordinate gives orders four and two.
+The meromorphic-root theorem gives the holomorphic root; local leading terms
+fix both generator signs. At the cusp the chain rule gives an analytic nonzero
+unit for the square of the exponential times the root. Periodicity, boundedness
+and removable singularities yield the prescribed simple pole. Descent in the
+native frames gives holomorphic unit coefficients for the root on the finite
+chart and for its quotient by the coarse coordinate at infinity. Their
+reciprocals are the local division maps of P025a, with the recorded line-isomorphism
+equation. The root section is in meromorphic normal form and its divisor is
+exactly minus infinity.
+
+Six access lemmas in CoefficientTorsor expose previously proved local-frame
+holomorphy, cusp values, local descent and uniqueness, coarse cusp convergence,
+and surjectivity. They reuse the existing proofs; the entire prior N18 source
+remains verbatim. The frozen N18 outputs and bodies are unchanged. Their full
+written types are certified below and their axioms are registered. No C1/C2
+supplier changed, no hypothesis was added, and there is no return.
+
+```text
+14 public headers and 3 fixed bodies: textual comparison PASS
+lake.sh build Center.Native.Complex.CoefficientLine
+Build completed successfully (9075 jobs).
+Importing consumer: 14 full written types, 2 representation equations, exit 0
+14 public outputs and 6 access lemmas: 20 permitted axiom sets
+16 additional full written supplier certificates: exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9602 jobs).
+967 registered-root axiom sets permitted
+Prior N18 source: verbatim PASS
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+The initial registered audit required its explicit CoefficientLine import; that
+registration was corrected and the successful build above is the rerun.
+Production source SHA-256: `6de2c391f16cea040db088b38c4adbffd126bfcd03e967eea4183094d50644fa`.
+The two nativeCoefficientLine_iso closure checks are running; their results will
+be recorded with the next boundary. **34 of 51 boundaries are complete.** N22's
+four-output proof checks in scratch; production registration and its boundary
+checks are next. The remaining sequence is N22, N23, N26, N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47, N48.
+
+### Actual supplier signatures — sixth-seat coefficient line
+
+Sixteen full written current types, checked against the actual constants in a
+separate importing consumer (exit 0). These supplement the earlier certificates.
+The six new access lemmas are separately audited and expose the already-proved
+P024 local representation; the other ten names are landed inputs under ruling (f).
+
+```lean
+import Center.Native.Complex.CoefficientLine
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u_1 u_2 u_3
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2} [inst_1 : TopologicalSpace Y]
+  {Z : Type u_3} [inst_2 : TopologicalSpace Z] (a : ComplexGeometry.Atlas ℂ X)
+  (b : ComplexGeometry.Atlas ℂ Y) (c : ComplexGeometry.Atlas ℂ Z) (f : X → Y) (g : Y → Z),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a)
+      (ComplexGeometry.Atlas.charts b) f →
+    ComplexGeometry.Hol (ComplexGeometry.Atlas.charts b)
+        (ComplexGeometry.Atlas.charts c) g →
+      ∀ (x : X),
+        Eq (ComplexGeometry.curveMultiplicity a c (Function.comp g f) x)
+          (HMul.hMul (ComplexGeometry.curveMultiplicity b c g (f x))
+            (ComplexGeometry.curveMultiplicity a b f x)) := @ComplexGeometry.curveMultiplicity_comp
+
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (f : X → ↥ComplexGeometry.LowerHalfPlane) (x : X),
+  Eq (ComplexGeometry.curveMultiplicity a ComplexGeometry.lowerAtlas f x)
+    (ComplexGeometry.curveMultiplicity a
+      (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance) (fun y => ↑(f y)) x) := @ComplexGeometry.lowerAtlas_curveMultiplicity
+
+example : ∀ (z : ↥ComplexGeometry.LowerHalfPlane),
+  (Eq (ComplexGeometry.modularCoordinate z) 0 →
+      Eq
+        (ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          ComplexGeometry.modularCoordinate z)
+        3) ∧
+    (Eq (ComplexGeometry.modularCoordinate z) 1 →
+      Eq
+        (ComplexGeometry.curveMultiplicity ComplexGeometry.lowerAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          ComplexGeometry.modularCoordinate z)
+        2) := @ComplexGeometry.modularCoordinate_elliptic_orders
+
+example : ∀ (t : UpperHalfPlane → ℂ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts ComplexGeometry.upperAtlas)
+      ComplexGeometry.complexCharts t →
+    ∀ (hn : ∀ (z : UpperHalfPlane), LT.lt (t z).im 0),
+      ComplexGeometry.Hol (ComplexGeometry.Atlas.charts ComplexGeometry.upperAtlas)
+        (ComplexGeometry.Atlas.charts ComplexGeometry.lowerAtlas) fun z => Subtype.mk (t z) (hn z) := @ComplexGeometry.hol_lowerHalfPlane_of_im_neg
+
+example : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : MulAction G UpperHalfPlane] {m n : ℕ} (T : ComplexGeometry.ReflectedTriangle G m n) (t : ℝ),
+  Eq (ComplexGeometry.triangleCoordinate T (ComplexGeometry.triangleRealSection T t)) ↑t := @ComplexGeometry.triangleRealSection_value
+
+example : ∀ (i : RiemannSphere),
+  ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+    ComplexGeometry.complexCharts (Center.Native.Complex.nativeCoefficientFrame i)
+    (Set.ofPred fun z =>
+      Membership.mem (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i)
+        ↑(Center.Native.Complex.nativeCoarseCoordinate z)) := @Center.Native.Complex.nativeCoefficientFrame_holomorphic
+
+example : ∀ (i : RiemannSphere),
+  Membership.mem (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i)
+      OnePoint.infty →
+    ∃ Y,
+      ∀ (z : UpperHalfPlane),
+        LT.lt Y (Center.Native.Complex.cuspParameter z).im →
+          Eq (Center.Native.Complex.nativeCoefficientFrame i z) 1 := @Center.Native.Complex.nativeCoefficientFrame_at_cusp
+
+example : ∀ (i : RiemannSphere)
+  (U : TopologicalSpace.Opens RiemannSphere),
+  LE.le U (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i) →
+    ∀ (f : UpperHalfPlane → ℂ),
+      ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+          ComplexGeometry.complexCharts f
+          (Set.ofPred fun z => Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z)) →
+        (∀ (z : UpperHalfPlane),
+            Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+              Eq (f (HSMul.hSMul Center.Native.a₁ z))
+                (HDiv.hDiv (Neg.neg (f z)) (Center.Native.Complex.scalarLift z))) →
+          (∀ (z : UpperHalfPlane),
+              Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                Eq (f (HSMul.hSMul Center.Native.a₂ z))
+                  (HDiv.hDiv (f z) (Center.Native.Complex.scalarLift z))) →
+            (Membership.mem U OnePoint.infty → Center.Native.Complex.CuspRegular f) →
+              ∃ k,
+                ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+                    ComplexGeometry.complexCharts k ↑U ∧
+                  (∀ a ∉ U, Eq (k a) 0) ∧
+                    (∀ (z : UpperHalfPlane),
+                        Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                          Eq (f z)
+                            (HMul.hMul (k ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                              (Center.Native.Complex.nativeCoefficientFrame i z))) ∧
+                      ∀ (h : RiemannSphere → ℂ),
+                        ComplexGeometry.HolOn
+                            (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+                            ComplexGeometry.complexCharts h ↑U →
+                          (∀ a ∉ U, Eq (h a) 0) →
+                            (∀ (z : UpperHalfPlane),
+                                Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                                  Eq (f z)
+                                    (HMul.hMul (h ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                                      (Center.Native.Complex.nativeCoefficientFrame i z))) →
+                              Eq h k := @Center.Native.Complex.nativeCoefficientFrame_descend
+
+example : ∀ (i : RiemannSphere)
+  (U : TopologicalSpace.Opens RiemannSphere),
+  LE.le U (ComplexGeometry.LineTransition.domain Center.Native.Complex.nativeCoefficientLine i) →
+    ∀ (f g : RiemannSphere → ℂ),
+      ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+          ComplexGeometry.complexCharts f ↑U →
+        ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts ComplexGeometry.sphereAtlas)
+            ComplexGeometry.complexCharts g ↑U →
+          (∀ (z : UpperHalfPlane),
+              Membership.mem U ↑(Center.Native.Complex.nativeCoarseCoordinate z) →
+                Eq
+                  (HMul.hMul (f ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                    (Center.Native.Complex.nativeCoefficientFrame i z))
+                  (HMul.hMul (g ↑(Center.Native.Complex.nativeCoarseCoordinate z))
+                    (Center.Native.Complex.nativeCoefficientFrame i z))) →
+            Set.EqOn f g ↑U := @Center.Native.Complex.nativeCoefficientFrame_unique
+
+example : Filter.Tendsto
+    (fun s : UpperHalfPlane => (Center.Native.Complex.nativeCoarseCoordinate
+      (Center.Native.Complex.nativeCuspHomeomorph.symm s) : RiemannSphere))
+    UpperHalfPlane.atImInfty (nhds (OnePoint.infty : RiemannSphere)) :=
+  @Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+
+example : Function.Surjective
+  Center.Native.Complex.nativeCoarseCoordinate := @Center.Native.Complex.nativeCoarseCoordinate_onto
+
+example : Eq
+    (Center.Native.Complex.nativeCoarseCoordinate Center.Native.Complex.nativeFirstPoint) 0 ∧
+  Eq (Center.Native.Complex.nativeCoarseCoordinate Center.Native.Complex.nativeSecondPoint) 1 := @Center.Native.Complex.nativeCoarseCoordinate_values
+
+example : ∀ (g : Center.Native.Γ) (z : UpperHalfPlane),
+  Eq (Center.Native.Complex.nativeCoarseCoordinate (HSMul.hSMul g z))
+    (Center.Native.Complex.nativeCoarseCoordinate z) := @Center.Native.Complex.nativeCoarseCoordinate_invariant
+
+example : ∀ (z : UpperHalfPlane),
+  (Eq (Center.Native.Complex.nativeCoarseCoordinate z) 0 →
+      Eq
+        (ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          Center.Native.Complex.nativeCoarseCoordinate z)
+        3) ∧
+    (Eq (Center.Native.Complex.nativeCoarseCoordinate z) 1 →
+      Eq
+        (ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          (ComplexGeometry.Atlas.mk ComplexGeometry.complexCharts inferInstance)
+          Center.Native.Complex.nativeCoarseCoordinate z)
+        4) := @Center.Native.Complex.nativeCoarseCoordinate_elliptic_orders
+
+example : ℝ → UpperHalfPlane := @Center.Native.Complex.nativeRealSection
+
+example :
+    deriv (fun w : ℂ => (Center.Native.a₁ • UpperHalfPlane.ofComplex w : UpperHalfPlane).coe)
+      (Center.Native.Complex.nativeFirstPoint : ℂ) = (-1+(Real.sqrt 3 : ℂ)*Complex.I)/2 ∧
+    deriv (fun w : ℂ => (Center.Native.a₂ • UpperHalfPlane.ofComplex w : UpperHalfPlane).coe)
+      (Center.Native.Complex.nativeSecondPoint : ℂ) = Complex.I :=
+  @Center.Native.Complex.scalarLift_native_action_derivatives
+end
+```
+
+
+### N22 — the first affine function
+
+**Complete in `80ddee3b`.** The four exact frozen outputs are implemented
+in `Center/Native/Complex/FirstExtension.lean` with the sole recorded import.
+This is P027: the sphere torsor theorem gives a section of the native first torsor
+through the degree-minus-one line isomorphism. N18 transports it to a holomorphic
+cusp-regular function. The degree-minus-one uniqueness theorem and the recorded
+upstairs section equation give uniqueness. The same uniqueness proves independence
+of the auxiliary root sign. The two unused-hypothesis warnings retain the frozen
+`hF` and `hpow` binders exactly. No helper, supplier change, hypothesis or return.
+
+```text
+4 public headers and 1 fixed definition body: textual PASS
+lake.sh build Center.Native.Complex.FirstExtension
+Build completed successfully (9076 jobs).
+Separate importing consumer: 4 full written types and 1 representation equation, exit 0
+4 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9603 jobs).
+971 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+closure of Center.Native.Complex.nativeCoefficientLine_iso: 73434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeCoefficientLine_iso: 73434 constants, 0 from modules with prefix Hopf
+```
+
+The final two lines complete the pending N21 closure checks. Source SHA-256:
+`bfa8ab8e84d6300abcaaa6a3ab99a106088e29af41f751cd69dff0a7ad104eaa`.
+**35 of 51 boundaries are complete.** Next: N23 (P028), the second affine torsor,
+its normalized global function and constant freedom. Its ledger and textbook
+have been read; implementation has not started. Then N26, N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48 remain. The final PeriodPlane
+target and closure are still due.
+
+
+### Verification through N22
+
+At `80ddee3b`, the standard build completed successfully (9969 jobs), the chain
+completed successfully (9675 jobs), and the audits completed successfully
+(9919 jobs). All 10198 reported axiom sets are permitted. Census rerun:
+`ratchet PASS: 38 <= baseline 1648`. These checks precede N23.
+
+### N23 — the normalized second affine function
+
+**Complete in `b200828f`.** All ten frozen outputs are implemented in
+`Center/Native/Complex/SecondExtension.lean` with the sole recorded import.
+The finite cyclic transformations define a holomorphic additive cocycle for the
+native free product. Cyclic averages give local affine sections at finite points;
+the function minus the scalar lift gives the primitive-cusp section. Proper
+discontinuity and precise cusp invariance extend these sections to saturated
+neighborhoods. Their invariant differences descend through the existing N18
+coefficient frames, giving an affine torsor for a trivial line and the exact
+upstairs section equivalence. The degree-zero sphere torsor theorem supplies a
+section and constant freedom. Subtracting its cusp value gives the normalized
+function; a constant with zero cusp limit is zero, proving uniqueness.
+
+Nine cross-file access declarations in `CoefficientTorsor.lean` expose its existing
+saturation, open coarse map, high-cusp representatives, frame laws and cusp-germ
+facts. All prior source there is preserved verbatim. All new local helpers in
+SecondExtension are private. No supplier change, new hypothesis or return.
+
+```text
+10 public headers and 3 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.SecondExtension
+Build completed successfully (9077 jobs).
+Separate importing consumer: 10 full written types and 1 representation equation, exit 0
+12 additional full written supplier types: exit 0
+19 public/access axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9604 jobs).
+990 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `af6583b434e0ffabc9239260b55602b6912963238e3bdbe6782a10982b1b54d6`.
+**36 of 51 boundaries are complete.** Next: N26, then N27, N28, N29, N30,
+N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48. The final PeriodPlane
+target and its native-only closure remain due.
+
+#### Actual supplier signatures used by N23
+
+The following literal-type importing certificate compiled successfully. Earlier
+frozen supplier certificates remain in force.
+
+```lean
+import Center.Native.Complex.SecondExtension
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace Center.Native.Complex
+open ComplexGeometry
+example : ∀ (U : Set UpperHalfPlane), Set UpperHalfPlane := @nativeOrbitSaturation
+example : ∀ (U : Set UpperHalfPlane), nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U := @nativeOrbitSaturation_coarse
+example : IsOpenMap nativeCoarseCoordinate := @nativeCoarseCoordinate_isOpenMap
+example : ∀ (Y : ℝ), ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ z : UpperHalfPlane, (nativeCoarseCoordinate z : RiemannSphere) ∈ V →
+        ∃ w : UpperHalfPlane, Y < (cuspParameter w).im ∧
+          nativeCoarseCoordinate w=nativeCoarseCoordinate z := @nativeCoarseCusp_neighborhood
+example : ∀ {f g : UpperHalfPlane → ℂ}
+    (hf : CuspRegular f) (hg : CuspRegular g), CuspRegular (fun z => f z-g z) := @nativeCuspRegular_sub
+example : ∀ (f : UpperHalfPlane → ℂ) (c : ℂ)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=c), CuspRegular f := @nativeCuspRegular_of_constant_high
+example : ∀ (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i)
+    (h0 : nativeCoarseCoordinate z ≠ 0) (h1 : nativeCoarseCoordinate z ≠ 1), nativeCoefficientFrame i z ≠ 0 := @nativeCoefficientFrame_nonzero
+example : ∀ (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i), nativeCoefficientFrame i (Center.Native.a₁•z) = -nativeCoefficientFrame i z/scalarLift z ∧
+    nativeCoefficientFrame i (Center.Native.a₂•z) = nativeCoefficientFrame i z/scalarLift z := @nativeCoefficientFrame_generators
+example : ∀ (f : UpperHalfPlane → ℂ) (k : RiemannSphere → ℂ)
+    (hk : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 k OnePoint.infty)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=k (nativeCoarseCoordinate z)), CuspRegular f := @nativeCuspRegular_of_sphere_germ
+example : ∀ (z : UpperHalfPlane), scalarLift (Center.Native.a₀ • z) = scalarLift z - 1 := @scalarLift_cusp_translation
+example : ∀ (t u v : ℂ) (ht : t.im ≠ 0),
+    (fun p : ℂ × ℂ × ℂ => firstTransform p.1 p.2.1 p.2.2)^[3] (t,u,v) = (t,u,v) ∧
+    (fun p : ℂ × ℂ × ℂ => secondTransform p.1 p.2.1 p.2.2)^[4] (t,u,v) = (t,u,v) := @native_transform_orders
+example : ∀ (t u v : ℂ) (ht : t ≠ 0),
+    let p := secondTransform t u v
+    firstTransform p.1 p.2.1 p.2.2 = (t+1,u,v-1) := @native_transform_product
+end Center.Native.Complex
+end
+```
+
+
+### N26 — the discriminant and its attained minimum
+
+**Complete in `6ecf98d9`.** All fourteen exact outputs are implemented
+in `Center/Native/Complex/Nondegeneracy.lean`, with the two recorded imports.
+The imaginary-square identity proves discriminant invariance under the two
+generators, and native group induction gives invariance everywhere. Holomorphicity
+gives continuity on the coarse quotient. The scalar lift's cusp correction and
+the second function's corrected cusp germ are bounded; their bounds and the
+negative imaginary part of the scalar lift give uniform discriminant divergence.
+N18's high-cusp representatives transfer this to the compactified coarse sphere.
+The existing minimum theorem gives an attained minimum; the constant shift adds
+exactly its imaginary part, yielding the exact nonempty open admissible half-plane.
+The only additional helper is private. No hypothesis, supplier change or return.
+
+```text
+14 public headers and 4 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.Nondegeneracy
+Build completed successfully (9079 jobs).
+Separate importing consumer: 14 full written types and 4 representation equations, exit 0
+Two full written supplier certificates: exit 0
+14 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9606 jobs).
+1004 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+closure of Center.Native.Complex.secondAffineFunction: 77254 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.secondAffineFunction: 77254 constants, 0 from modules with prefix Hopf
+```
+
+The last two lines complete the N23 closure checks. Source SHA-256:
+`16a1f2eaa1b172e3c204e7776bed798be3ac5c7df550886e44303bafbcfb633b`.
+**37 of 51 boundaries are complete.** Next: N27, the native period plane and
+finite stabilizer characters, followed by N28, N29, N30, N33, N35, N38, N40,
+N41, N44, N45, N46, N47 and N48. Final comprehensive checks and the PeriodPlane
+closure remain due.
+
+#### Actual supplier signatures used by N26
+
+The following literal-type importing certificate compiled successfully; earlier
+supplier certificates remain in force.
+
+```lean
+import Center.Native.Complex.Nondegeneracy
+example : Function.Surjective Center.Native.baseMk := @Center.Native.baseMk_surjective
+example : ∀ {K : Type u} [TopologicalSpace K] [CompactSpace K]
+    [T2Space K] (D : Set K) (hD : D.Finite) (hDn : D.Nonempty)
+    (hX : Dᶜ.Nonempty) (f : {x : K // x ∉ D} → ℝ) (hf : Continuous f)
+    (hdiv : ∀ A : ℝ, ∃ V : Set K, IsOpen V ∧ D ⊆ V ∧
+      ∀ x : {x : K // x ∉ D}, x.val ∈ V → A < f x),
+    ∃ x : {x : K // x ∉ D}, (∀ y, f x ≤ f y) ∧
+      ∀ c : ℂ, (∀ y, 0 < f y + c.im) ↔ -f x < c.im := @ComplexGeometry.minimum_of_divergence
+```
+
+
+### N27 — the native period plane
+
+**Complete in `158e7b39`.** All nine exact frozen outputs are implemented
+in `Center/Native/Complex/PeriodPlane.lean`, with its sole recorded import.
+The native matrix is holomorphic; its real restriction is the existing graph
+period map after splitting the four coordinates into two blocks. N26 gives its
+real bijectivity. The two matrix covariance equations give kernel covariance for
+the generators; native group induction extends it to every group element, and
+the inverse element gives equality of the planes. The frozen C2 matrix constructor
+then yields the literal native period input and quotient frame. The native form
+vanishes on the graph plane, and the existing inertia theorem gives signature
+(1,1). Stabilizer invariance follows from full equivariance. At each finite fixed
+point the affine equations force the stated values and zero increments. Explicit
+triangular linear equivalences and shears diagonalize the quotient actions, with
+characters `exp(4*pi*I/3)` and `I`.
+
+All file-local helpers are private. The sole new warning preserves the frozen
+unused `hc` binder in `finite_quotient_characters`. No new hypothesis, supplier
+change or return.
+
+```text
+9 complete public headers and 6 fixed representation fields: textual PASS
+lake.sh build Center.Native.Complex.PeriodPlane
+Build completed successfully (9080 jobs).
+Separate importing consumer: 9 full written types and 6 representation equations, exit 0
+17 quoted supplier declarations checked; 9 additional full written types checked
+9 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9607 jobs).
+1013 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `3494380df00104115a9113a89ad071b28134153ca4f47256c3456532e57a0cb3`.
+**38 of 51 boundaries are complete.** The PeriodPlane module and its constructed
+input are implemented; its two closure checks are running. Next: N28, then N29,
+N30, N33, N35, N38, N40, N41, N44, N45, N46, N47 and N48. Final comprehensive
+checks remain due.
+
+#### Actual supplier signatures used by N27
+
+All 17 quoted supplier declarations were checked before implementation against
+the following current types. Existing full-type certificates remain in force.
+
+```text
+Center.Native.Complex.PeriodInput : Type
+Center.Native.Complex.PeriodInput.mk : (periods :
+    ComplexGeometry.HolomorphicPeriodFamily.{0, 0, 0, 0, 0} (Fin 2 → ℂ) Center.Native.Complex.baseAtlas
+      Center.Native.Complex.realForm) →
+  (∀ (g : Center.Native.Γ),
+      ComplexGeometry.Covariant.{0, 0, 0, 0, 0, 0, 0, 0} periods periods (fun z => HSMul.hSMul.{0, 0, 0} g z)
+        (Center.Native.Complex.monodromy g)) →
+    Center.Native.Complex.PeriodInput
+Center.Native.Complex.PeriodInput.periods : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.HolomorphicPeriodFamily.{0, 0, 0, 0, 0} (Fin 2 → ℂ) Center.Native.Complex.baseAtlas
+    Center.Native.Complex.realForm
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ UpperHalfPlane
+Center.Native.Complex.monodromy : Center.Native.Γ →
+  ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) (Center.Native.E 4) (Center.Native.E 4)
+Center.Native.Complex.realForm : ComplexGeometry.RealForm.{0, 0} (Center.Native.E 4) (Fin 4 → ℂ)
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Covariant.{u_1, u_2, u_3, u_4, u_5, u_6, u_7,
+    u_8} : {B : Type u_4} →
+  [inst : TopologicalSpace.{u_4} B] →
+    {E : Type u_5} →
+      [inst_1 : NormedAddCommGroup.{u_5} E] →
+        [inst_2 : NormedSpace.{0, u_5} ℂ E] →
+          {V : Type u_6} →
+            [inst_3 : NormedAddCommGroup.{u_6} V] →
+              [inst_4 : NormedSpace.{0, u_6} ℝ V] →
+                {W : Type u_7} →
+                  [inst_5 : NormedAddCommGroup.{u_7} W] →
+                    [inst_6 : NormedSpace.{0, u_7} ℂ W] →
+                      {F : Type u_8} →
+                        [inst_7 : NormedAddCommGroup.{u_8} F] →
+                          [inst_8 : NormedSpace.{0, u_8} ℂ F] →
+                            {B' : Type u_1} →
+                              [inst_9 : TopologicalSpace.{u_1} B'] →
+                                {E' : Type u_2} →
+                                  [inst_10 : NormedAddCommGroup.{u_2} E'] →
+                                    [inst_11 : NormedSpace.{0, u_2} ℂ E'] →
+                                      {V' : Type u_3} →
+                                        [inst_12 : NormedAddCommGroup.{u_3} V'] →
+                                          [inst_13 : NormedSpace.{0, u_3} ℝ V'] →
+                                            {W' : Type u_7} →
+                                              [inst_14 : NormedAddCommGroup.{u_7} W'] →
+                                                [inst_15 : NormedSpace.{0, u_7} ℂ W'] →
+                                                  {F' : Type u_8} →
+                                                    [inst_16 : NormedAddCommGroup.{u_8} F'] →
+                                                      [inst_17 : NormedSpace.{0, u_8} ℂ F'] →
+                                                        {a : ComplexGeometry.Atlas.{u_4, u_5} E B} →
+                                                          {a' : ComplexGeometry.Atlas.{u_1, u_2} E' B'} →
+                                                            {R : ComplexGeometry.RealForm.{u_6, u_7} V W} →
+                                                              {R' : ComplexGeometry.RealForm.{u_3, u_7} V' W'} →
+                                                                ComplexGeometry.HolomorphicPeriodFamily.{u_4, u_5, u_6,
+                                                                      u_7, u_8}
+                                                                    F a R →
+                                                                  ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2,
+                                                                        u_3, u_7, u_8}
+                                                                      F' a' R' →
+                                                                    (B → B') →
+                                                                      ContinuousLinearMap.{0, 0, u_6, u_3}
+                                                                          (RingHom.id.{0} ℝ) V V' →
+                                                                        Prop
+@ComplexGeometry.HolOn.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Set.{u_1} X → Prop
+@ComplexGeometry.HolomorphicPeriodFamily.plane.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  B → Submodule.{0, u_4} ℂ W
+@ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  Type (max (max u_1 u_5) u_4)
+@ComplexGeometry.QuotientFrame.mk.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                {P : ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R} →
+                                  (domain : TopologicalSpace.Opens.{u_1} B) →
+                                    (matrix : B → ContinuousLinearMap.{0, 0, u_4, u_5} (RingHom.id.{0} ℂ) W F) →
+                                      ComplexGeometry.HolOn.{u_1, max u_5 u_4, u_2, max u_5 u_4}
+                                          (ComplexGeometry.Atlas.charts.{u_1, u_2} a)
+                                          inferInstance.{max (u_5 + 1) (u_4 + 1)} matrix ↑domain →
+                                        (∀ (b : B),
+                                            Membership.mem.{u_1, u_1} domain b →
+                                              Function.Surjective.{u_4 + 1, u_5 + 1} ⇑(matrix b)) →
+                                          (∀ (b : B),
+                                              Membership.mem.{u_1, u_1} domain b →
+                                                Eq.{u_4 + 1} (LinearMap.ker.{0, 0, u_4, u_5} ↑(matrix b))
+                                                  (ComplexGeometry.HolomorphicPeriodFamily.plane.{u_1, u_2, u_3, u_4,
+                                                      u_5}
+                                                    P b)) →
+                                            ComplexGeometry.QuotientFrame.{u_1, u_2, u_3, u_4, u_5} P
+@ComplexGeometry.QuotientMatrixInput.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_2} →
+  [inst : TopologicalSpace.{u_2} B] →
+    {E : Type u_3} →
+      [inst_1 : NormedAddCommGroup.{u_3} E] →
+        [inst_2 : NormedSpace.{0, u_3} ℂ E] →
+          {V : Type u_4} →
+            [inst_3 : NormedAddCommGroup.{u_4} V] →
+              [inst_4 : NormedSpace.{0, u_4} ℝ V] →
+                {W : Type u_5} →
+                  [inst_5 : NormedAddCommGroup.{u_5} W] →
+                    [inst_6 : NormedSpace.{0, u_5} ℂ W] →
+                      {F : Type u_6} →
+                        [inst_7 : NormedAddCommGroup.{u_6} F] →
+                          [NormedSpace.{0, u_6} ℂ F] →
+                            ComplexGeometry.Atlas.{u_2, u_3} E B →
+                              ComplexGeometry.RealForm.{u_4, u_5} V W → Type (max (max (max (u_1 + 1) u_2) u_6) u_5)
+@ComplexGeometry.QuotientMatrixInput.mk.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_2} →
+  [inst : TopologicalSpace.{u_2} B] →
+    {E : Type u_3} →
+      [inst_1 : NormedAddCommGroup.{u_3} E] →
+        [inst_2 : NormedSpace.{0, u_3} ℂ E] →
+          {V : Type u_4} →
+            [inst_3 : NormedAddCommGroup.{u_4} V] →
+              [inst_4 : NormedSpace.{0, u_4} ℝ V] →
+                {W : Type u_5} →
+                  [inst_5 : NormedAddCommGroup.{u_5} W] →
+                    [inst_6 : NormedSpace.{0, u_5} ℂ W] →
+                      {F : Type u_6} →
+                        [inst_7 : NormedAddCommGroup.{u_6} F] →
+                          [inst_8 : NormedSpace.{0, u_6} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_2, u_3} E B} →
+                              {R : ComplexGeometry.RealForm.{u_4, u_5} V W} →
+                                (Index : Type u_1) →
+                                  (domain : Index → TopologicalSpace.Opens.{u_2} B) →
+                                    (∀ (b : B), ∃ i, Membership.mem.{u_2, u_2} (domain i) b) →
+                                      (matrix :
+                                          Index → B → ContinuousLinearMap.{0, 0, u_5, u_6} (RingHom.id.{0} ℂ) W F) →
+                                        (∀ (i : Index),
+                                            ComplexGeometry.HolOn.{u_2, max u_6 u_5, u_3, max u_6 u_5}
+                                              (ComplexGeometry.Atlas.charts.{u_2, u_3} a)
+                                              inferInstance.{max (u_6 + 1) (u_5 + 1)} (matrix i) ↑(domain i)) →
+                                          (∀ (i : Index) (b : B),
+                                              Membership.mem.{u_2, u_2} (domain i) b →
+                                                Function.Bijective.{u_4 + 1, u_6 + 1} fun v =>
+                                                  (matrix i b) ((ComplexGeometry.RealForm.embed.{u_4, u_5} R) v)) →
+                                            (∀ (i j : Index) (b : B),
+                                                Membership.mem.{u_2, u_2} (domain i) b →
+                                                  Membership.mem.{u_2, u_2} (domain j) b →
+                                                    Eq.{u_5 + 1} (LinearMap.ker.{0, 0, u_5, u_6} ↑(matrix i b))
+                                                      (LinearMap.ker.{0, 0, u_5, u_6} ↑(matrix j b))) →
+                                              ComplexGeometry.QuotientMatrixInput.{u_1, u_2, u_3, u_4, u_5, u_6} a R
+@ComplexGeometry.RealForm.embed.{u_1,
+    u_2} : {V : Type u_1} →
+  [inst : NormedAddCommGroup.{u_1} V] →
+    [inst_1 : NormedSpace.{0, u_1} ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup.{u_2} W] →
+          [inst_3 : NormedSpace.{0, u_2} ℂ W] →
+            ComplexGeometry.RealForm.{u_1, u_2} V W → ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W
+@ComplexGeometry.complexify.{u_1, u_2,
+    u_3} : {V : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} V] →
+    [inst_1 : NormedSpace.{0, u_2} ℝ V] →
+      {W : Type u_3} →
+        [inst_2 : NormedAddCommGroup.{u_3} W] →
+          [inst_3 : NormedSpace.{0, u_3} ℂ W] →
+            {V' : Type u_1} →
+              [inst_4 : NormedAddCommGroup.{u_1} V'] →
+                [inst_5 : NormedSpace.{0, u_1} ℝ V'] →
+                  {W' : Type u_3} →
+                    [inst_6 : NormedAddCommGroup.{u_3} W'] →
+                      [inst_7 : NormedSpace.{0, u_3} ℂ W'] →
+                        ComplexGeometry.RealForm.{u_2, u_3} V W →
+                          ComplexGeometry.RealForm.{u_1, u_3} V' W' →
+                            ContinuousLinearMap.{0, 0, u_2, u_1} (RingHom.id.{0} ℝ) V V' →
+                              ContinuousLinearMap.{0, 0, u_3, u_3} (RingHom.id.{0} ℂ) W W'
+@ComplexGeometry.ofQuotientMatrices.{u_1, u_2, u_3, u_4, u_5,
+    u_6} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            (a : ComplexGeometry.Atlas.{u_1, u_2} E B) →
+                              (R : ComplexGeometry.RealForm.{u_3, u_4} V W) →
+                                ComplexGeometry.QuotientMatrixInput.{u_6, u_1, u_2, u_3, u_4, u_5} a R →
+                                  [FiniteDimensional.{0, u_2} ℂ E] →
+                                    [FiniteDimensional.{0, u_3} ℝ V] →
+                                      [FiniteDimensional.{0, u_4} ℂ W] →
+                                        [FiniteDimensional.{0, u_5} ℂ F] →
+                                          ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R
+```
+
+The additional landed inputs have the following full written certificate, which
+compiled successfully from the production module.
+
+```lean
+import Center.Native.Complex.PeriodPlane
+open scoped Matrix
+open Center.Native Center.Native.Complex ComplexGeometry
+example : ∀ (t u v : ℂ) (x : Fin 4 → ℂ),
+    x ∈ nativeGraphPlane t u v ↔ x 2 = -6*u*x 0-t*x 1 ∧ x 3 = -v*x 0-u*x 1 := @nativeGraphPlane_mem
+example : a₁ • nativeFirstPoint = nativeFirstPoint ∧ a₂ • nativeSecondPoint = nativeSecondPoint := @nativeVertices_fixed
+example : ∀ {n : ℕ} (D : LatticeData n), Γ →* (Matrix (Fin n) (Fin n) ℤ)ˣ := @LatticeData.linRep
+example : ∀ {n : ℕ} (D : LatticeData n), (Matrix (Fin n) (Fin n) ℤ)ˣ := @LatticeData.A₁unit
+example : ∀ {n : ℕ} (D : LatticeData n), (Matrix (Fin n) (Fin n) ℤ)ˣ := @LatticeData.A₂unit
+example : ∀ {n : ℕ} (D : LatticeData n), D.linRep a₁=D.A₁unit := @LatticeData.linRep_a₁
+example : ∀ {n : ℕ} (D : LatticeData n), D.linRep a₂=D.A₂unit := @LatticeData.linRep_a₂
+example : paperData.A₁=A₁ := @paperData_A₁
+example : paperData.A₂=A₂ := @paperData_A₂
+```
+
+
+### Verification through N27
+
+At `158e7b39`, the standard build completed successfully (9972 jobs), the chain
+completed successfully (9675 jobs), and the audits completed successfully
+(9919 jobs). All 10240 reported axiom sets are permitted. Census rerun:
+`ratchet PASS: 38 <= baseline 1648`. These checks precede N28.
+
+```text
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+```
+
+The required PeriodPlane target and its native-only closure are complete.
+N28 is in progress in scratch, with no current return.
+
+
+### N28 — the actual open center and its fibres
+
+**Complete in `49c6c330`.** All twelve frozen outputs are implemented
+in `Center/Native/Complex/PeriodOpenCenter.lean`, with both recorded imports.
+The landed C2 period atlas supplies smooth compatibility, holomorphic projection
+and holomorphic deck action. Invariant descent makes the normalized coarse
+homeomorphism holomorphic, and the curve inverse theorem makes it biholomorphic.
+The native affine quotient homeomorphism restricts to the literal fibres, giving
+the required residual-lattice fibre homeomorphism and its exact representative
+equation. The existing fibre theorem supplies the compact complex quotient;
+transporting its atlas across this identification gives the holomorphic inclusion
+into the actual open center. The residual stabilizer action is free by the exact
+extension theorem. All local helpers are private. No warning, hypothesis,
+supplier change or return.
+
+```text
+12 complete public headers and 3 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.PeriodOpenCenter
+Build completed successfully (9082 jobs).
+Separate importing consumer: 12 full written types and 3 representation equations, exit 0
+11 quoted supplier declarations checked; 8 additional full written types checked
+12 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9608 jobs).
+1025 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `00c6f33a667565dc2fa0bd4f0306f11a9ab055aa5be44d3ace88b685b87c72d2`.
+**39 of 51 boundaries are complete.** Next: N29, followed by N30, N33, N35,
+N38, N40, N41, N44, N45, N46, N47 and N48. The PeriodPlane target and its
+native-only closure are complete; final comprehensive checks remain due.
+
+#### Actual supplier signatures used by N28
+
+All eleven quoted supplier declarations checked before implementation:
+
+```text
+Center.Native.Complex.PeriodInput.periods : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.HolomorphicPeriodFamily.{0, 0, 0, 0, 0} (Fin 2 → ℂ) Center.Native.Complex.baseAtlas
+    Center.Native.Complex.realForm
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ UpperHalfPlane
+Center.Native.Complex.coarseBaseAtlas : ComplexGeometry.Atlas.{0, 0} ℂ Center.Native.BaseOrbifold
+Center.Native.Complex.periodOpenAtlas : Center.Native.Complex.PeriodInput →
+  ComplexGeometry.Atlas.{0, 0} (EuclideanSpace.{0, 0} ℂ (Fin 3)) Center.Native.OpenCenter
+Center.Native.Complex.realForm : ComplexGeometry.RealForm.{0, 0} (Center.Native.E 4) (Fin 4 → ℂ)
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+@ComplexGeometry.Bihol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → Homeomorph.{u_1, u_2} X Y → Prop
+@ComplexGeometry.Hol.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.Smooth.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℝ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℝ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+@ComplexGeometry.vectorAtlas.{u_1, u_2, u_3, u_4,
+    u_5} : {B : Type u_1} →
+  [inst : TopologicalSpace.{u_1} B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup.{u_2} E] →
+        [inst_2 : NormedSpace.{0, u_2} ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup.{u_3} V] →
+              [inst_4 : NormedSpace.{0, u_3} ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup.{u_4} W] →
+                    [inst_6 : NormedSpace.{0, u_4} ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup.{u_5} F] →
+                          [inst_8 : NormedSpace.{0, u_5} ℂ F] →
+                            {a : ComplexGeometry.Atlas.{u_1, u_2} E B} →
+                              {R : ComplexGeometry.RealForm.{u_3, u_4} V W} →
+                                ComplexGeometry.HolomorphicPeriodFamily.{u_1, u_2, u_3, u_4, u_5} F a R →
+                                  [FiniteDimensional.{0, u_2} ℂ E] →
+                                    [FiniteDimensional.{0, u_3} ℝ V] →
+                                      [FiniteDimensional.{0, u_4} ℂ W] →
+                                        [FiniteDimensional.{0, u_5} ℂ F] →
+                                          ComplexGeometry.Atlas.{max u_3 u_1, max u_5 u_2} (Prod.{u_2, u_5} E F)
+                                            (Prod.{u_1, u_3} B V)
+```
+
+The additional landed inputs have the following full written certificate, checked
+from the production module. Existing certificates remain in force.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u_1 u_2 u_3 u_4 u_5 u_6 u_7
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Smooth (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P))
+      Center.Native.instChartedSpaceOpenCenter id ∧
+    ComplexGeometry.Smooth Center.Native.instChartedSpaceOpenCenter
+      (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P)) id := @Center.Native.Complex.open_real_compatible
+
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P))
+    (ComplexGeometry.Atlas.charts Center.Native.Complex.coarseBaseAtlas) Center.Native.baseProjection := @Center.Native.Complex.open_projection_holomorphic
+
+example : ∀ (P : Center.Native.Complex.PeriodInput),
+  ComplexGeometry.Hol
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods))
+    (ComplexGeometry.Atlas.charts (Center.Native.Complex.periodOpenAtlas P)) Center.Native.openCenterMk := @Center.Native.Complex.openCenterMk_holomorphic
+
+example : ∀ (P : Center.Native.Complex.PeriodInput) (g : ↥Center.Native.DeckGroup),
+  ComplexGeometry.Hol
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods))
+    (ComplexGeometry.Atlas.charts (ComplexGeometry.vectorAtlas P.periods)) fun p =>
+    HSMul.hSMul g p := @Center.Native.Complex.deck_holomorphic
+
+example : ∀ (g : Center.Native.Γ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas)
+    (ComplexGeometry.Atlas.charts Center.Native.Complex.baseAtlas) fun z => HSMul.hSMul g z := @Center.Native.Complex.gamma_holomorphic
+
+example : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : T2Space S]
+  [inst_2 : SecondCountableTopology S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S]
+  [inst_5 : ContinuousConstSMul G S] [surfaceProper : ProperlyDiscontinuousSMul G S]
+  (a : ComplexGeometry.Atlas ℂ S)
+  (hG :
+    ∀ (g : G),
+      ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a)
+        (ComplexGeometry.Atlas.charts a) fun p => HSMul.hSMul g p)
+  (f : S → ℂ),
+  ComplexGeometry.Hol (ComplexGeometry.Atlas.charts a) (inferInstance : ChartedSpace ℂ ℂ) f →
+    (∀ (g : G) (p : S), Eq (f (HSMul.hSMul g p)) (f p)) →
+      ∃ F,
+        ComplexGeometry.Hol
+            (ComplexGeometry.Atlas.charts (ComplexGeometry.surfaceQuotientAtlas a hG))
+            (inferInstance : ChartedSpace ℂ ℂ) F ∧
+          ∀ (p : S), Eq (F ⟦p⟧) (f p) := @ComplexGeometry.surface_invariant_descent
+
+example : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2} [inst_1 : TopologicalSpace Y]
+  (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y)
+  (e : OpenPartialHomeomorph X Y),
+  ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts a)
+      (ComplexGeometry.Atlas.charts b) (↑e)
+      (PartialEquiv.source
+        (PartialHomeomorph.toPartialEquiv (OpenPartialHomeomorph.toPartialHomeomorph e))) →
+    ComplexGeometry.HolOn (ComplexGeometry.Atlas.charts b)
+      (ComplexGeometry.Atlas.charts a) (↑(OpenPartialHomeomorph.symm e))
+      (PartialEquiv.target
+        (PartialHomeomorph.toPartialEquiv (OpenPartialHomeomorph.toPartialHomeomorph e))) := @ComplexGeometry.liftGerm_curve_inverse
+
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {M : Type u_2}
+  [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] {N : Type u_3}
+  [inst_4 : TopologicalSpace N] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (h : Homeomorph M N),
+  letI := ManifoldAtlasTransport.chartedSpace (H := E) h
+  ∃ e : Diffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) M N 1, Eq (Diffeomorph.toHomeomorph e) h := @ComplexManifold.transport_biholomorph
+
+end
+```
+
+
+### N29 — exact freedom of the graph functions
+
+**Complete in `96d2160f`.** Both exact frozen theorems are implemented
+in `Center/Native/Complex/Freedom.lean` with the sole recorded import. The three
+normalized functions are unique by N17, N22 and N23. N23's constant-freedom
+equivalence and N26's exact admissibility criterion give the unique admissible
+constant parametrizing every nondegenerate solution. There are no helpers, new
+suppliers, warnings, hypotheses or returns.
+
+```text
+2 complete public headers: textual PASS
+lake.sh build Center.Native.Complex.Freedom
+Build completed successfully (9080 jobs).
+Separate importing consumer: 2 full written types, exit 0
+2 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9609 jobs).
+1027 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `db7f9e10c169d5555a6bc5a1f60c28e7893e9b15aa2f874ad9120bbe272dc4a9`.
+**40 of 51 boundaries are complete.** Next: N30, then N33, N35, N38, N40,
+N41, N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N30 — the marked logarithmic periods
+
+**Complete in `4bcb7b7a`.** All nineteen outputs, including the
+NativeCuspData constructor and projections, are implemented in
+`Center/Native/Complex/CuspFrame.lean` with the sole recorded import.
+The common radius is smaller than the three analytic germ radii, one and the
+exponential threshold for their common cusp height. The exact norm of the native
+exponential makes the expansions hold at every point satisfying the recorded
+norm bound. Adding the constant to the normalized second germ gives `b 0 = c`.
+Substitution gives the original four period columns. Exponential periodicity gives
+the monodromy shift identity. The literal native nilpotent is square-zero, so its
+exponential series has just two terms; matrix multiplication proves the positive
+exponential untwisting identity. All three local helpers are private. No warning,
+new supplier, hypothesis or return.
+
+```text
+6 complete public headers, full structure and 2 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspFrame
+Build completed successfully (9081 jobs).
+Separate importing consumer: 19 full written types and 2 representation equations, exit 0
+19 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9610 jobs).
+1046 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `bc5c429e29b8b55c25d14668be7b5a78c95231bc1d1bb58d47354f39e5a8dbd5`.
+**41 of 51 boundaries are complete.** Next: N33, then N35, N38, N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N33 — the native affine cusp gauge
+
+**Complete in `7deda689`.** All nine frozen outputs are implemented in
+`Center/Native/Complex/CuspGauge.lean` with the exact two imports and context.
+The native nilpotent and logarithmic period matrices induce continuous linear
+maps. The polynomial gauge is holomorphic on the recorded strip. The exact
+peripheral affine identity follows from the square-zero nilpotent and the
+logarithmic monodromy identity. A constant real translation cannot conjugate the
+peripheral lift to an integral translation: its first coordinate differs by
+minus one twelfth. Six local helpers are private. The frozen unused `hz` binder
+produces the expected linter warning. No hypothesis, supplier edit or return.
+
+```text
+9 complete public headers and 2 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspGauge
+Build completed successfully (9083 jobs).
+Separate importing consumer: 9 full written types and 2 representation equations, exit 0
+9 public axiom sets permitted
+Additional supplier certificates: 4 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9612 jobs).
+1055 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); the earlier N27 certificates also cover
+the quoted real form and embedding:
+
+```lean
+import Center.Native.Complex.CuspFrame
+import Lib.Geometry.Complex.Cusp.AffineGauge
+noncomputable section
+open Center.Native Center.Native.Complex ComplexGeometry
+example : RealForm (E 4) (Fin 4 → ℂ) := @realForm
+example : ∀ (p : Total 4), liftHomeo₀ p = (baseAction a₀ p.1, M₀ℝ.mulVec p.2 + paperData.cuspShift) := @liftHomeo₀_apply
+example : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (N : E →L[ℂ] E) (d : E) (U : Set ℂ) (P : ℂ → E →L[ℂ] F)
+  (hP : DifferentiableOn ℂ P U), DifferentiableOn ℂ (fun s => P s (affineCuspPolynomial N d s)) U := @affineCuspGauge_holomorphic
+example : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  (N : E →L[ℂ] E) (hN : N.comp N = 0) (d : E) (P : ℂ → E →L[ℂ] F)
+  (hP : ∀ s x, P (s+1) (x + N x) = P s x) (s : ℂ) (x : E),
+  P (s+1) (x + N x + d) - P (s+1) (affineCuspPolynomial N d (s+1)) =
+  P s x - P s (affineCuspPolynomial N d s) := @affineCuspGauge_shift
+end
+```
+
+Source SHA-256: `b0da1938202e35447da239fcb88ac7fb249f4605f8ff6b5d9e991e4175e59155`.
+**42 of 51 boundaries are complete.** Next: N35, then N38, N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N35 — simultaneous native cusp data
+
+**Complete in `f94c502b`.** All twenty-three frozen outputs are
+implemented in `Center/Native/Complex/CuspInput.lean` with the exact imports and
+context. The actual cusp coordinate identifies the logarithmic period data with
+the global nondegenerate graph. The integral exchange has inverse operator norm
+one, giving the recorded lower bound from the existing exponential quotient.
+A compact smaller disc bounds all imaginary correction entries by K; the explicit
+exponential radius gives the logarithmic entry bound. The real kernel/range
+are the literal last-coordinate plane. Square-zero exponentiation and the
+marked matrix identity give the untwisted kernel. The analytic first-order
+expansion, affine gauge, and exponential biholomorphism hold together on the
+chosen disc. No production warning, hypothesis, supplier edit or return.
+
+Three N33 access lemmas expose the already proved strip/disc, square-zero and
+monodromy facts; all prior N33 source is verbatim. Their importing full-type
+certificates and axiom probes pass. No additional external supplier: all quoted
+C2 interfaces and the native affine lift have earlier checked certificates.
+
+```text
+7 complete public headers, full structure, 3 fixed bodies and 5 data fields: textual PASS
+lake.sh build Center.Native.Complex.CuspInput
+Build completed successfully (9087 jobs).
+Separate importing consumer: 26 full written types and 6 representation equations, exit 0
+23 frozen outputs and 3 access lemmas: 26 permitted axiom sets
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9616 jobs).
+1081 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `48afdffa3e9eb52e36335a37cfa3101779205dce98528fdaa96bd874506574b9`.
+**43 of 51 boundaries are complete.** Next: N38, then N40, N41,
+N44, N45, N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N38 — the native height-one fan
+
+**Complete in `deb99c3f`.** All sixteen frozen outputs are implemented
+in `Center/Native/Complex/Fan.lean` with the two recorded imports and exact context.
+The two ray determinants are +1 and -1. Reordering their unimodular bases places
+any chosen face first. A supporting linear functional cuts out precisely its
+zero rays. The landed native separation lemma shows that an intersection uses
+only common rays, and the native dual basis excludes the unselected rays.
+These give the complete smooth fan on the recorded set-valued index, including
+all faces, with countability and height one. Images under the real lattice shears
+give its permutation action. The translation label, full lattice image and
+literal existing collar shift are checked. The existing unit-action theorem
+gives filled-chart biholomorphy. All local helpers are private. The one expected
+warning asks for `theorem` in place of the frozen `def nativeFanHeightOne`; the
+frozen declaration kind is preserved. No new hypothesis, supplier edit or return.
+
+```text
+16 complete public headers, 4 fixed bodies and 1 unit field: textual PASS
+lake.sh build Center.Native.Complex.Fan
+Build completed successfully (9090 jobs).
+Separate importing consumer: 16 full written types and 5 representation equations, exit 0
+16 public axiom sets permitted
+Additional supplier certificates: 19 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9619 jobs).
+1097 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); the certificates include the available
+face API, while the construction uses the native rays, pairings, separation,
+shifts and real shear equivalence directly:
+
+```lean
+import Center.Native.Complex.CuspInput
+import Lib.Geometry.Complex.Toric.UnitAction
+noncomputable section
+example : Center.Native.ToricCap.Tri → Fin 3 → Center.Native.ToricCap.N := @Center.Native.ToricCap.ray
+example : Center.Native.ToricCap.Tri → Fin 3 → Center.Native.ToricCap.M := @Center.Native.ToricCap.dual
+example : Center.Native.ToricCap.M → Center.Native.ToricCap.N → ℤ := @Center.Native.ToricCap.pair
+example : ∀ (σ : Center.Native.ToricCap.Tri) (i : Fin 3), Center.Native.ToricCap.ray σ i 2 = 1 := @Center.Native.ToricCap.ray_height
+example : ∀ (σ : Center.Native.ToricCap.Tri) (i j : Fin 3),
+  Center.Native.ToricCap.pair (Center.Native.ToricCap.dual σ i) (Center.Native.ToricCap.ray σ j) =
+    if i = j then 1 else 0 := @Center.Native.ToricCap.pair_dual_ray
+example : ∀ (σ σ' : Center.Native.ToricCap.Tri) (j : Fin 3),
+  (∀ (i : Fin 3), Center.Native.ToricCap.ray σ i ≠ Center.Native.ToricCap.ray σ' j) →
+    ∃ m,
+      (∀ (i : Fin 3), Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ i) ≤ 0) ∧
+        (∀ (k : Fin 3), 0 ≤ Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ' k)) ∧
+          0 < Center.Native.ToricCap.pair m (Center.Native.ToricCap.ray σ' j) := @Center.Native.ToricCap.exists_separating
+example : ∀ (σ : Center.Native.ToricCap.Tri),
+  Function.Injective (Center.Native.ToricCap.ray σ) := @Center.Native.ToricCap.ray_injective
+example : ℤ × ℤ → Center.Native.ToricCap.Tri → Center.Native.ToricCap.Tri := @Center.Native.ToricCap.shift
+example : ℤ × ℤ → Center.Native.ToricCap.N → Center.Native.ToricCap.N := @Center.Native.ToricCap.latticeShift
+example : ∀ (μ : ℤ × ℤ) (σ : Center.Native.ToricCap.Tri) (i : Fin 3),
+  Center.Native.ToricCap.ray (Center.Native.ToricCap.shift μ σ) i =
+    Center.Native.ToricCap.latticeShift μ (Center.Native.ToricCap.ray σ i) := @Center.Native.ToricCap.ray_shift
+example : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n), σ.IsFace σ := @ComplexGeometry.SmoothCone.IsFace.refl
+example : ∀ {n : ℕ} {σ τ : ComplexGeometry.SmoothCone n},
+  σ.IsFace τ → σ.realCone ⊆ τ.realCone := @ComplexGeometry.SmoothCone.IsFace.subset
+example : ∀ {n : ℕ} {σ σ' τ : ComplexGeometry.SmoothCone n},
+  σ.realCone = σ'.realCone → (σ.IsFace τ ↔ σ'.IsFace τ) := @ComplexGeometry.SmoothCone.IsFace.congr_left
+example : ∀ {n : ℕ} {σ τ τ' : ComplexGeometry.SmoothCone n},
+  τ.realCone = τ'.realCone → (σ.IsFace τ ↔ σ.IsFace τ') := @ComplexGeometry.SmoothCone.IsFace.congr_right
+example : ∀ {n : ℕ} {σ τ υ : ComplexGeometry.SmoothCone n},
+  σ.IsFace τ → τ.IsFace υ → σ.IsFace υ := @ComplexGeometry.SmoothCone.IsFace.trans
+example : ∀ {n : ℕ} {σ τ υ κ : ComplexGeometry.SmoothCone n},
+  σ.IsFace υ → τ.IsFace υ → κ.realCone = σ.realCone ∩ τ.realCone → κ.IsFace υ := @ComplexGeometry.SmoothCone.IsFace.inter
+example : ∀ {n : ℕ} {σ τ υ : ComplexGeometry.SmoothCone n},
+  σ.IsFace υ → σ.realCone ⊆ τ.realCone → τ.realCone ⊆ υ.realCone → σ.IsFace τ := @ComplexGeometry.SmoothCone.IsFace.intermediate
+example : ∀ {n : ℕ} (σ : ComplexGeometry.SmoothCone n) (i : Fin n),
+  ↑i < σ.dimension → (fun j => ↑(σ.basis i j)) ∈ σ.realCone := @ComplexGeometry.SmoothCone.ray_mem
+end
+```
+
+```lean
+import Lib.Geometry.Complex.Toric.UnitAction
+noncomputable section
+example : ∀ {r : ℕ} (B : Matrix (Fin r) (Fin r) ℤ) (ell : Fin r → ℤ),
+    (Fin (r+1) → ℝ) ≃ₗ[ℝ] (Fin (r+1) → ℝ) := @ComplexGeometry.realShearEquiv
+end
+```
+
+Source SHA-256: `828b88723558466a075b038cccc9b256414fe4c097c1be7f5ed91901386356b7`.
+**44 of 51 boundaries are complete.** Next: N40, then N41, N44, N45,
+N46, N47 and N48. The PeriodPlane target and closure are complete.
+
+The comprehensive checks were rerun at the preceding N35 commit `f94c502b`:
+standard `Build completed successfully (9977 jobs).`, chain
+`Build completed successfully (9675 jobs).`, audits
+`Build completed successfully (9919 jobs).`; 10308 axiom sets permitted;
+census `ratchet PASS: 38 <= baseline 1648`. These precede the N38 production
+change; the final comprehensive checks remain due.
+
+
+### N40 — existence of the native marked period plane
+
+**Complete in `46cb22e7`.** All five frozen outputs are implemented in
+`Center/Native/Complex/Existence.lean` with the exact imports and context.
+The native linear equivalences form the actual monodromy representation and
+preserve the full integral lattice. The native cusp homeomorphism restricts to
+the required positive logarithmic strip. Its primitive translation property on
+that strip follows from a sufficiently high point and the existing precise
+invariance theorem. The original ordered integral, real and complex bases give
+the exact B₀ monodromy block and marked period frame. The correction germ and
+quantitative unit estimate are those already constructed. Choosing an admissible
+constant gives the unconditional marked plane, Hermitian inertia (1,1), and
+actual open-center holomorphic projection and smooth compatibility. All local
+helpers are private. No production warning, hypothesis, supplier edit or return.
+
+```text
+5 complete public headers: textual PASS
+lake.sh build Center.Native.Complex.Existence
+Build completed successfully (9094 jobs).
+Separate importing consumer: 5 full written types and 2 representation equations, exit 0
+5 public axiom sets permitted
+Additional supplier certificates: 9 full written types, exit 0
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9621 jobs).
+1102 registered-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Actual supplier signatures (ruling (f)); several renew earlier certificates.
+All quoted C2 interfaces have preceding certificates in this receipt.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.PeriodPlane.MarkedCusp
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+open Center.Native Center.Native.Complex ComplexGeometry
+example : Γ → E 4 ≃L[ℝ] E 4 := @nativeLinearEquiv
+example : ∀ (g : Γ) (x : E 4), nativeLinearEquiv g x=(paperData.linRepReal g).mulVec x := @nativeLinearEquiv_apply
+example : ∀ {n : ℕ} (A : Matrix (Fin n) (Fin n) ℤ) (l : Fin n → ℤ),
+    (realMat A).mulVec (realVec l)=realVec (A.mulVec l) := @realMat_mulVec_realVec
+example : ∀ {n : ℕ} (D : LatticeData n) (g h : Γ),
+    D.linRepReal (g*h)=D.linRepReal g*D.linRepReal h := @LatticeData.linRepReal_mul
+example : ∀ {n : ℕ} (D : LatticeData n), D.linRepReal 1=1 := @LatticeData.linRepReal_one
+example : ∀ (n : ℤ) (z : UpperHalfPlane), cuspParameter (a₀^n • z)=cuspParameter z+n := @cuspParameter_zpow
+example : ∀ (g : Γ),
+    (∃ z,2 < (nativeTriangleCusp z : ℂ).im ∧ 2 < (nativeTriangleCusp (g • z) : ℂ).im) →
+      g ∈ Subgroup.zpowers (a₁*a₂)⁻¹ := @nativeTriangleCusp_precisely_invariant
+example : paperData.linRepReal a₀=M₀ℝ := @paperData_linRepReal_a₀
+example : ∀ (g : Γ), Hol baseAtlas.charts baseAtlas.charts (fun z : UpperHalfPlane => g • z) := @gamma_holomorphic
+end
+```
+
+Source SHA-256: `37bf8fed1a8281aefab5fee95cee4125d7096098b21ade10fdb44d797d40bc27`.
+**45 of 51 boundaries are complete.** Next: N41, then N44, N45,
+N46, N47 and N48. The PeriodPlane target and closure are complete;
+final comprehensive checks remain due.
+
+
+### N41 — real-valued holomorphy and native cusp asymptotics
+
+**Complete in `5d721775`.** The FREE constancy theorem is implemented
+in `Lib/Geometry/Complex/Surface/RealValued.lean`; the four charged outputs are in
+`Center/Native/Complex/CuspScope.lean`. Both have the recorded context and imports.
+Centered curve charts and the standard complex open-mapping constancy theorem
+give local constancy, then connectedness gives a global real constant.
+For the radial map, division by the nonzero coordinate would give a real-valued
+holomorphic function on a small tangent disc. Constancy at three positive radii
+forces incompatible exponential identities. The native nilpotent pairing is
+computed directly. The bounded cusp correction gives the entrywise O(1) error
+from the exact diagonal leading term. The frozen `hR` binder produces the expected
+unused-variable warning. No helper, new supplier, hypothesis or return.
+
+```text
+5 complete public headers and 1 fixed definition body: textual PASS
+lake.sh build Lib.Geometry.Complex.Surface.RealValued Center.Native.Complex.CuspScope
+Build completed successfully (9092 jobs).
+Separate importing consumer: 5 full written types and 1 representation equation, exit 0
+5 public axiom sets permitted
+lake.sh build Lib Lib.AxiomAudit Center Center.Proof.AxiomAudit
+Build completed successfully (9792 jobs).
+7516 registered-root axiom sets permitted (6410 Lib; 1106 Center)
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source `Lib/Geometry/Complex/Surface/RealValued.lean` SHA-256: `76fd2e4f2db4a8edb5a034ac6eb02d8886248adea3304c83ed31bd6c525398b0`.
+Source `Center/Native/Complex/CuspScope.lean` SHA-256: `776de21ac2a8598f1cfbdaa40a0e0fda6ccb1d07e20be4031ec7d87392764d0d`.
+
+**46 of 51 boundaries are complete.** Next: N44, then N45, N46, N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N44 — complex cusp polynomial and affine lift
+
+**Complete in `7073ca3d`.** All fifteen frozen outputs are implemented
+in `Center/Native/Complex/CuspLift.lean`, with the exact import and both recorded
+namespace contexts. The polynomial shift and nilpotent shift are computed in
+the original four coordinates. The logarithmic frame, product shifts and literal
+peripheral lift retain their original matrices and maps. Expanding the polynomial
+period proves the gauge vector formula; period covariance and exponential
+periodicity give its exact shift formula. No helper, new supplier, hypothesis or
+return; previously checked supplier types are reused.
+
+```text
+15 complete public headers and 5 fixed definition bodies: textual PASS
+lake.sh build Center.Native.Complex.CuspLift
+Build completed successfully (9084 jobs).
+Separate importing consumer: 15 full written types and 5 representation equations, exit 0
+15 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9624 jobs).
+1121 registered Center-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `2bc95c64fd135a8aea6529b8e16048abe0548610690e35d831e9d0e691b193fc`.
+
+**47 of 51 boundaries are complete.** Next: N45, then N46, N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N45 — specified annular comparison
+
+**Complete in `95024b40`.** All 51 frozen outputs are implemented in
+`Center/Native/Complex/AnnularComparison.lean`, with the four exact imports and
+recorded context. The parameter interval has compact positive closure inside
+the cusp disc. The native collar and cusp embedding give the literal annuli
+with their inherited charts. Real periods descend through the original integer
+lattice and mapping-torus gluing to the prescribed comparison and its inverse.
+The logarithmic period chart and affine gauge give the holomorphic cusp
+identification. The actual smooth collar transition and a smooth translation
+of logarithmic fibre coordinates prove smoothness in both directions. The
+original logarithmic parametrization and real period inverse give exactly the
+recorded boundary identity. No filled extension, new hypothesis or return.
+All unrecorded helpers are private; no supplier source is changed.
+
+```text
+42 complete public declaration headers, 24 fixed definition bodies,
+and the parameter structure: textual PASS
+lake.sh build Center.Native.Complex.AnnularComparison
+Build completed successfully (9095 jobs).
+Separate importing consumer: 51 full written types, exit 0
+51 public axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9626 jobs).
+1172 registered Center-root axiom sets permitted
+Lib / Shared / Center isolation: 0 / 0 / 0
+Proof stand-ins: 0; git diff --check: PASS
+```
+
+Source SHA-256: `9268dd599630e49a6fb6fdbeb1428394e54f952a94facd09fc3fda4daa39ef06`.
+
+#### Actual supplier signatures used by N45
+
+The following 72 full written type certificates were checked against the
+actual constants through the four frozen imports. They include the quotient
+charts, real period frames, native collar coordinates, smooth overlap, and
+representation accessors. All five certificate files exit 0. Earlier supplier
+certificates remain in force. These are current-HEAD inputs under ruling (f);
+there is no mismatch or new assumption.
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+example : ∀ {u : Fin 3 → ℂ},
+  (∀ (k : Fin 3), u k ≠ 0) → Center.Native.ToricCap.height (Center.Native.ToricCap.torusMk u) = u 2 := @Center.Native.ToricCap.height_torusMk
+example : ∀ (p : (Fin 4 → ℝ) × ℝ × ℝ) (k : Fin 3), Center.Native.ToricCap.param p k ≠ 0 := @Center.Native.ToricCap.param_ne_zero
+example : ∀ {p : (Fin 4 → ℝ) × ℝ × ℝ},
+  0 < p.2.2 → ‖Center.Native.ToricCap.param p 2‖ = p.2.2 := @Center.Native.ToricCap.norm_param_two
+example : Continuous Center.Native.ToricCap.capHeight := @Center.Native.ToricCap.continuous_capHeight
+example : ∀ (q : Center.Native.MappingTorus × ↑Center.Native.Collar),
+  ‖Center.Native.ToricCap.capHeight (Center.Native.ToricCap.collar q)‖ = ↑q.2 := @Center.Native.ToricCap.norm_capHeight_collar
+example : Topology.IsOpenEmbedding Center.Native.ToricCap.collar := @Center.Native.ToricCap.collar_isOpenEmbedding
+example : ∀ {p : Center.Native.ToricCap.Cap},
+  Center.Native.ToricCap.capHeight p ≠ 0 → ∃ q, Center.Native.ToricCap.collar q = p := @Center.Native.ToricCap.exists_collar_eq
+example : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : ↑Center.Native.Collar),
+  Center.Native.ToricCap.collar (Quotient.mk'' (Center.Native.toTorus x, s), r) =
+    Center.Native.ToricCap.collarLift x s r := @Center.Native.ToricCap.collar_mk_toTorus
+example : ∀ (y : Center.Native.ToricCap.Tube),
+  Center.Native.ToricCap.capHeight (Center.Native.ToricCap.capMk y) = Center.Native.ToricCap.tubeHeight y := @Center.Native.ToricCap.capHeight_capMk
+example : ∀ {R : ℝ} (hR : 0 < R),
+  Center.Native.HoroballPreciselyInvariant R → Topology.IsOpenEmbedding (Center.Native.cuspEnd R hR) := @Center.Native.cuspEnd_isOpenEmbedding
+example : ∀ {R : ℝ}, 1 / 2 ≤ R → Center.Native.HoroballPreciselyInvariant R := @Center.Native.horoballPreciselyInvariant
+example : ∀ (R : ℝ) (hR : 0 < R) (s : ℝ) (t : ↑Center.Native.Collar),
+  ↑(Center.Native.cuspCoord (Center.Native.horoPoint R hR s t)) = ↑(s / 2) + ↑(R / ↑t) * Complex.I := @Center.Native.cuspCoord_horoPoint
+example : ∀ (R : ℝ) (hR : 0 < R) {X : Type} [TopologicalSpace X] {f : X → ℝ} {g : X → Center.Native.Collar},
+    Continuous f → Continuous g → Continuous (fun x => Center.Native.horoPoint R hR (f x) (g x)) := @Center.Native.Continuous.horoPoint
+example : ∀ (R : ℝ) (hR : 0 < R) (p : Center.Native.HoroTotal R),
+    Center.Native.cuspEnd R hR (Center.Native.cuspEndHomeo R hR (Center.Native.cuspEndMk R p))=Center.Native.openCenterMk p.val := @Center.Native.cuspEnd_cuspEndHomeo
+example : ∀ (R : ℝ) (hR : 0 < R) (q : (Center.Native.E 4 × ℝ) × Center.Native.Collar),
+    Center.Native.horoCoordFun R hR (Center.Native.horoCoordInv R hR q)=q := @Center.Native.horoCoordFun_horoCoordInv
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3 u_4 u_5
+example : Function.Surjective (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.toTorus_surjective
+example : ∀ {n : ℕ} {c c' : Center.Native.E n},
+  Center.Native.toTorus c = Center.Native.toTorus c' → ∃ m : Fin n → ℤ, c = c' + fun i => (m i : ℝ) := @Center.Native.exists_int_of_toTorus_eq
+example : ∀ (x y : Center.Native.E 4),
+  Center.Native.toTorus (x + y) = Center.Native.toTorus x + Center.Native.toTorus y := @Center.Native.toTorus_add
+example : ∀ {n : ℕ} (l : Fin n → ℤ), (Center.Native.toTorus fun i => ↑(l i)) = 0 := @Center.Native.toTorus_intCast
+example : ∀ (k : ℤ) (p : Center.Native.Torus 4 × ℝ),
+  ((Center.Native.glueHomeo ^ k) p).2 = p.2 + ↑k := @Center.Native.glueHomeo_zpow_snd
+example : ∀ (x : Fin 4 → ℝ),
+  Center.Native.cuspMap (Center.Native.toTorus x) =
+    Center.Native.toTorus (Center.Native.M₀ℝ.mulVec x + Center.Native.paperData.cuspShift) := @Center.Native.ToricCap.cuspMap_toTorus
+example : IsOpenQuotientMap (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.ToricCap.isOpenQuotientMap_toTorus
+example : IsOpenQuotientMap (Quotient.mk'' : Center.Native.Torus 4 × ℝ → Center.Native.MappingTorus) := @Center.Native.ToricCap.isOpenQuotientMap_mappingTorus_mk
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (b : B) →
+                                      b ∈ Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] → [FiniteDimensional ℂ F] → V ≃L[ℝ] F := @ComplexGeometry.frameRealEquiv
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain) (x : V),
+  (ComplexGeometry.frameRealEquiv P Q b hb) x = (Q.matrix b) (R.embed x) := @ComplexGeometry.frameRealEquiv_apply
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  ComplexGeometry.QuotientFrame P → B → V →L[ℝ] F := @ComplexGeometry.frameRealMap
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (x : V),
+  (ComplexGeometry.frameRealMap P Q b) x = (Q.matrix b) (R.embed x) := @ComplexGeometry.frameRealMap_apply
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain),
+  ↑(ComplexGeometry.frameRealEquiv P Q b hb) = ComplexGeometry.frameRealMap P Q b := @ComplexGeometry.coe_frameRealEquiv
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (b : B) (hb : b ∈ Q.domain),
+  (ComplexGeometry.frameRealMap P Q b).inverse = ↑(ComplexGeometry.frameRealEquiv P Q b hb).symm := @ComplexGeometry.inverse_frameRealMap
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r)
+  (p q : ↥(ComplexGeometry.LogStrip (ComplexGeometry.cuspHeight D)) × (Fin r → ℂ)),
+  (∃ k : ℤ, ∃ n m : Fin r → ℤ,
+      q.1.val = p.1.val + (k:ℂ) ∧
+        q.2 = (p.2 + fun j => (n j:ℂ)) + (ComplexGeometry.cuspGraphMatrix D ↑p.1).mulVec fun j => ↑(m j)) ↔
+    ComplexGeometry.cuspToricMk D (ComplexGeometry.cuspExpPoint D p) =
+      ComplexGeometry.cuspToricMk D (ComplexGeometry.cuspExpPoint D q) := @ComplexGeometry.cuspLog_equiv_toric
+example : ∀ (q : ℂ), (Complex.log q / (2 * ↑Real.pi * Complex.I)).im = -Real.log ‖q‖ / (2 * Real.pi) := @ComplexGeometry.cuspLog_im
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  Function.Surjective (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_surjective
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  IsOpenMap (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_open
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  Continuous (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_continuous
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := (ComplexGeometry.logProductAtlas (F := Fin r → ℂ) (ComplexGeometry.cuspHeight D)).charts
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ (ℂ × (Fin r → ℂ))) (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) 1
+    (ComplexGeometry.cuspExpPoint D) := @ComplexGeometry.cuspExpPoint_local
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := ComplexGeometry.cuspToricAction D
+  IsQuotientCoveringMap (ComplexGeometry.cuspToricMk D) (Multiplicative (Fin r → ℤ)) := @ComplexGeometry.cuspToricMk_covering
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3 u_4 u_5 u_6 u_7 u_8
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (e : OpenPartialHomeomorph B E) (he : e.source ⊆ ↑Q.domain),
+  ComplexGeometry.HolOn a.charts (inferInstance : ChartedSpace E E) (↑e) e.source →
+    ComplexGeometry.HolOn (inferInstance : ChartedSpace E E) a.charts (↑e.symm) e.target →
+      ComplexGeometry.HolOn (ComplexGeometry.vectorAtlas P).charts (inferInstance : ChartedSpace (E × F) (E × F))
+          (↑(ComplexGeometry.periodChart P Q e he)) (ComplexGeometry.periodChart P Q e he).source ∧
+        ComplexGeometry.HolOn (inferInstance : ChartedSpace (E × F) (E × F)) (ComplexGeometry.vectorAtlas P).charts
+          (↑(ComplexGeometry.periodChart P Q e he).symm) (ComplexGeometry.periodChart P Q e he).target := @ComplexGeometry.vectorAtlas_chart
+example : {B : Type u_1} →
+  [inst : TopologicalSpace B] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace ℂ E] →
+          {V : Type u_3} →
+            [inst_3 : NormedAddCommGroup V] →
+              [inst_4 : NormedSpace ℝ V] →
+                {W : Type u_4} →
+                  [inst_5 : NormedAddCommGroup W] →
+                    [inst_6 : NormedSpace ℂ W] →
+                      {F : Type u_5} →
+                        [inst_7 : NormedAddCommGroup F] →
+                          [inst_8 : NormedSpace ℂ F] →
+                            {a : ComplexGeometry.Atlas E B} →
+                              {R : ComplexGeometry.RealForm V W} →
+                                (P : ComplexGeometry.HolomorphicPeriodFamily F a R) →
+                                  (Q : ComplexGeometry.QuotientFrame P) →
+                                    (e : OpenPartialHomeomorph B E) →
+                                      e.source ⊆ ↑Q.domain →
+                                        [FiniteDimensional ℂ E] →
+                                          [FiniteDimensional ℝ V] →
+                                            [FiniteDimensional ℂ W] →
+                                              [FiniteDimensional ℂ F] → OpenPartialHomeomorph (B × V) (E × F) := @ComplexGeometry.periodChart
+example : ∀ {B : Type u_1} [inst : TopologicalSpace B] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℂ E] [fdE : FiniteDimensional ℂ E] {V : Type u_3}
+  [inst_3 : NormedAddCommGroup V] [inst_4 : NormedSpace ℝ V] [fdV : FiniteDimensional ℝ V] {W : Type u_4}
+  [inst_5 : NormedAddCommGroup W] [inst_6 : NormedSpace ℂ W] [fdW : FiniteDimensional ℂ W] {F : Type u_5}
+  [inst_7 : NormedAddCommGroup F] [inst_8 : NormedSpace ℂ F] [fdF : FiniteDimensional ℂ F]
+  {a : ComplexGeometry.Atlas E B} {R : ComplexGeometry.RealForm V W} (P : ComplexGeometry.HolomorphicPeriodFamily F a R)
+  (Q : ComplexGeometry.QuotientFrame P) (e : OpenPartialHomeomorph B E) (he : e.source ⊆ ↑Q.domain) (z : E)
+  (hz : z ∈ e.target) (w : F),
+  (ComplexGeometry.periodChart P Q e he).symm (z, w) =
+    (e.symm z, (ComplexGeometry.frameRealEquiv P Q (e.symm z) (he (e.map_target hz))).symm w) := @ComplexGeometry.periodChart_symm_apply
+example : ∀ {F : Type u_1} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℂ F] (Y : ℝ) (A : ℂ → F) (hA : DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y)),
+  ComplexGeometry.Bihol (ComplexGeometry.logProductAtlas Y).charts (ComplexGeometry.logProductAtlas Y).charts
+    (ComplexGeometry.logarithmicTranslation Y A hA) := @ComplexGeometry.logarithmicTranslation_biholomorphic
+example : ∀ {E : Type u_1} {F : Type u_2} {E' : Type u_3} {F' : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  [inst_4 : NormedAddCommGroup E'] [inst_5 : NormedSpace ℂ E'] [inst_6 : NormedAddCommGroup F']
+  [inst_7 : NormedSpace ℂ F'] {X : Type u_5} {X' : Type u_6} {Y : Type u_7} {Y' : Type u_8}
+  [inst_8 : TopologicalSpace X] [inst_9 : TopologicalSpace X'] [inst_10 : TopologicalSpace Y]
+  [inst_11 : TopologicalSpace Y'] [inst_12 : ChartedSpace E X] [inst_13 : ChartedSpace E' X']
+  [inst_14 : ChartedSpace F Y] [inst_15 : ChartedSpace F' Y'] {f : X → Y} {g : X' → Y'} {x : X} {x' : X'},
+  IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f x →
+    IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E') (modelWithCornersSelf ℂ F') 1 g x' →
+      letI : ChartedSpace (E × E') (X × X') := prodChartedSpace E X E' X'
+      letI : ChartedSpace (F × F') (Y × Y') := prodChartedSpace F Y F' Y'
+      IsLocalDiffeomorphAt (modelWithCornersSelf ℂ (E × E')) (modelWithCornersSelf ℂ (F × F')) 1 (Prod.map f g) (x, x') := @ComplexGeometry.cusp_localDiffeomorph_prod
+example : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℂ G] {X : Type u_4} {Y : Type u_5} {Z : Type u_6}
+  [inst_6 : TopologicalSpace X] [inst_7 : TopologicalSpace Y] [inst_8 : TopologicalSpace Z] [inst_9 : ChartedSpace E X]
+  [inst_10 : ChartedSpace F Y] [inst_11 : ChartedSpace G Z] {f : X → Y} {g : Y → Z} {x : X},
+  Function.Injective g →
+    IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ G) 1 (g ∘ f) x →
+      IsLocalDiffeomorphAt (modelWithCornersSelf ℂ F) (modelWithCornersSelf ℂ G) 1 g (f x) →
+        IsLocalDiffeomorphAt (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ F) 1 f x := @ComplexGeometry.cusp_localDiffeomorph_cancel
+example : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r),
+  letI := (ComplexGeometry.cuspToricAtlas D).charts
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) (modelWithCornersSelf ℂ ((Fin r → ℂ) × ℂ)) 1
+    (ComplexGeometry.cuspToricMk D) := @ComplexGeometry.cuspToricMk_localBiholomorphic
+example : IsQuotientCoveringMap Center.Native.openCenterMk
+  ↥Center.Native.DeckGroup := @Center.Native.isQuotientCoveringMap_openCenterMk
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+open scoped ContDiff
+universe u_1 u_2 u_3 u_4 u_5 u_6
+example : ∀ (R : ℝ) (hR : 1 / 2 ≤ R),
+  ContMDiffOn (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ∞
+    (Glue.transitionLR (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd_isOpenEmbedding ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar 0))
+    (Set.range (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd) := @Center.Native.ToricCap.contMDiffOn_transitionLR
+example : ∀ (R : ℝ) (hR : 1 / 2 ≤ R),
+  ContMDiffOn (modelWithCornersSelf ℝ Center.Native.ModelSpace) (modelWithCornersSelf ℝ Center.Native.ModelSpace) ∞
+    (Glue.transitionRL ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar_isOpenEmbedding 0) (Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.cuspEnd)
+    (Set.range ((Center.Native.ToricCap.toricCuspData R hR).toCuspCapData.shearedCollar 0)) := @Center.Native.ToricCap.contMDiffOn_transitionRL
+example : ∀ (C : Center.Native.CuspData)
+  (q : Center.Native.MappingTorus × ↑Center.Native.Collar), C.toCuspCapData.shearedCollar 0 q = C.collar q := @Center.Native.ToricCap.shearedCollar_zero
+example : ∀ {X : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  [FiniteDimensional ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℂ Y]
+  [FiniteDimensional ℂ Y] {M : Type u_1} [inst_6 : TopologicalSpace M] [inst_7 : ChartedSpace X M] {N : Type u_2}
+  [inst_8 : TopologicalSpace N] [inst_9 : ChartedSpace Y N] {f : M → N} {x : M},
+  ContMDiffAt (modelWithCornersSelf ℂ X) (modelWithCornersSelf ℂ Y) 1 f x →
+    ContMDiffAt (modelWithCornersSelf ℝ X) (modelWithCornersSelf ℝ Y) ∞ f x := @ComplexGeometry.hol_real_at
+example : ∀ {X : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  [FiniteDimensional ℂ X] {Y : Type u_4} [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace ℂ Y]
+  [FiniteDimensional ℂ Y] {M : Type u_1} [inst_6 : TopologicalSpace M] {N : Type u_2} [inst_7 : TopologicalSpace N]
+  (cM : ChartedSpace X M) (cN : ChartedSpace Y N) {f : M → N},
+  ComplexGeometry.Hol cM cN f → ComplexGeometry.Smooth cM cN f := @ComplexGeometry.hol_real
+example : ∀ {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℂ F]
+  (Y : ℝ) (A : ℂ → F),
+  DifferentiableOn ℂ A ↑(ComplexGeometry.logStripOpen Y) →
+    ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ F) 1 fun s : ComplexGeometry.LogStrip Y => A s.val := @ComplexGeometry.logFunction_holomorphic
+example : ∀ {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X]
+  {Y : Type u_3} [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℂ Y] {M : Type u_1} [inst_4 : TopologicalSpace M]
+  (c : ComplexGeometry.Atlas X M) (L : X ≃L[ℂ] Y),
+  letI := c.charts
+  ComplexGeometry.Hol c.charts (ComplexManifold.modelChange L) id ∧
+    ComplexGeometry.Hol (ComplexManifold.modelChange L) c.charts id := @ComplexGeometry.hol_modelChange
+example : ∀ {E₁ : Type u_4} [inst : NormedAddCommGroup E₁] [inst_1 : NormedSpace ℂ E₁] {E₂ : Type u_5}
+  [inst_2 : NormedAddCommGroup E₂] [inst_3 : NormedSpace ℂ E₂] {E₃ : Type u_6} [inst_4 : NormedAddCommGroup E₃]
+  [inst_5 : NormedSpace ℂ E₃] {X : Type u_1} [inst_6 : TopologicalSpace X] {Y : Type u_2} [inst_7 : TopologicalSpace Y]
+  {Z : Type u_3} [inst_8 : TopologicalSpace Z] (cX : ChartedSpace E₁ X) (cY : ChartedSpace E₂ Y)
+  (cZ : ChartedSpace E₃ Z) {g : Y → Z} {f : X → Y},
+  ComplexGeometry.Hol cY cZ g → ComplexGeometry.Hol cX cY f → ComplexGeometry.Hol cX cZ (g ∘ f) := @ComplexGeometry.holComp
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  (U : TopologicalSpace.Opens M), IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 (Subtype.val : U → M) := @ComplexManifold.open_inclusion
+example : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  {M : Type u_2} [inst_2 : TopologicalSpace M] [inst_3 : ChartedSpace E M] [IsManifold (modelWithCornersSelf ℂ E) 1 M]
+  {Q : Type u_3} [inst_5 : TopologicalSpace Q] {G : Type u_4} [inst_6 : Group G] [inst_7 : MulAction G M] {q : M → Q}
+  (hq : IsQuotientCoveringMap q G),
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 fun x : M => g • x) →
+    letI := CoveringQuotient.chartedSpace (E := E) hq
+    IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q := @ComplexManifold.quotient_isManifold
+```
+
+```lean
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Fan
+import Lib.Geometry.Complex.Cusp.RealGauge
+import Center.Native.Complex.CuspLift
+noncomputable section
+universe u_1 u_2 u_3
+example : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : ↑Center.Native.Collar),
+  (Center.Native.ToricCap.collarTube x s r).val =
+    Center.Native.ToricCap.torusMk (Center.Native.ToricCap.affineParam (x, s, ↑r)) := @Center.Native.ToricCap.collarTube_val
+example : ∀ (p : Center.Native.Torus 4 × ℝ),
+  Center.Native.glueHomeo p = (Center.Native.cuspMap p.1, p.2 + 1) := @Center.Native.glueHomeo_apply
+example : (R : ℝ) → 1 / 2 ≤ R → Center.Native.CuspData := @Center.Native.ToricCap.toricCuspData
+example : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace A] →
+        [inst_1 : TopologicalSpace X] → [Nonempty A] → {e : A → X} → Topology.IsOpenEmbedding e → (A → Y) → X → Y := @Glue.transitionLR
+example : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      [inst : TopologicalSpace A] →
+        [inst_1 : TopologicalSpace Y] → [Nonempty A] → {f : A → Y} → Topology.IsOpenEmbedding f → (A → X) → Y → X := @Glue.transitionRL
+example : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [inst_1 : TopologicalSpace X] [TopologicalSpace Y] [inst_3 : Nonempty A] [Nonempty X] [Nonempty Y] {e : A → X}
+  {f : A → Y} (he : Topology.IsOpenEmbedding e) (q : A), Glue.transitionLR he f (e q) = f q := @Glue.transitionLR_apply
+example : ∀ {A : Type u_1} {X : Type u_2} {Y : Type u_3} [inst : TopologicalSpace A]
+  [TopologicalSpace X] [inst_2 : TopologicalSpace Y] [inst_3 : Nonempty A] [Nonempty X] [Nonempty Y] {e : A → X}
+  {f : A → Y} (hf : Topology.IsOpenEmbedding f) (q : A), Glue.transitionRL hf e (f q) = e q := @Glue.transitionRL_apply
+example : (Fin 4 → ℝ) → ℝ → ↑Center.Native.Collar → Center.Native.ToricCap.Cap := @Center.Native.ToricCap.collarLift
+example : (Fin 4 → ℝ) × ℝ × ℝ → Fin 3 → ℂ := @Center.Native.ToricCap.affineParam
+example : ℝ → Fin 4 → ℝ := @Center.Native.ToricCap.isotopy
+example : ℝ → ℝ → ℂ := @Center.Native.ToricCap.logHeight
+example : (Fin 4 → ℝ) × ℝ × ℝ → Fin 3 → ℂ := @Center.Native.ToricCap.logParam
+example : (Fin 4 → ℝ) → Fin 4 → ℝ := @Center.Native.ToricCap.nilpotent
+example : (R : ℝ) →
+  0 < R → Center.Native.HoroTotal R → (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar := @Center.Native.horoCoordFun
+example : (R : ℝ) →
+  0 < R → (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar → Center.Native.HoroTotal R := @Center.Native.horoCoordInv
+example : (R : ℝ) →
+  0 < R → Center.Native.CuspEnd R ≃ₜ Center.Native.MappingTorus × ↑Center.Native.Collar := @Center.Native.cuspEndHomeo
+example : (R : ℝ) → Center.Native.HoroTotal R → Center.Native.CuspEnd R := @Center.Native.cuspEndMk
+example : (Center.Native.E 4 × ℝ) × ↑Center.Native.Collar →
+  Center.Native.MappingTorus × ↑Center.Native.Collar := @Center.Native.torusProj
+```
+
+**48 of 51 boundaries are complete.** Next: N46, then N47 and N48.
+The PeriodPlane target and closure are complete; final comprehensive checks remain due.
+
+
+### N46 — returned to Stage 5: frozen import visibility
+
+At `95024b40`, the exact N46 import (`Center.Native.Complex.AnnularComparison`)
+fails to expose eight N42 declarations: `AffineMappingTorus`,
+`TranslationCoinvariants`, `latticeDifference`, `TranslationSection`,
+`TranslationLift`, `translationDefect`, `translationClass`, and
+`translation_family_isotopy`. The exact probe exits 1 with eight unknown-name
+errors; adding `Lib.Topology.MappingTorus.TranslationDefect` only in a scratch
+diagnostic gives exit 0. The first affected frozen public type is
+`nativeRealCoinvariantEquiv`.
+
+The landed N43 RealGauge import narrowing no longer exposes TranslationDefect,
+which N43's frozen import field still lists. This is the precise visibility
+seam for Stage 5 to reconcile and refreeze. No production import or frozen
+record was changed. See [N46-RETURN.md](N46-RETURN.md) for both exact probes
+and the minimal demonstrated repair.
+
+The eleven-output algebraic prefix passes Lean and all eleven axiom sets are
+permitted; it is preserved verbatim in [N46-PREFIX.md](N46-PREFIX.md). N46 is
+not registered or counted complete. N47 imports N46; N48 imports N47. They
+are blocked, and no remaining whole boundary is independent. No new
+hypothesis or mathematical return.
+
+
+### Final sixth-seat verification and continuation
+
+Model: **GPT-6 (Codex), xhigh**. Mathematical head `95024b40`.
+Eighteen whole boundaries were completed in this seat, one commit each:
+
+| Boundary | Commit |
+|---|---|
+| N18 | `98bf0379` |
+| N19 | `3a7f866a` |
+| N20 | `9394e8e4` |
+| N21 | `510429b8` |
+| N22 | `80ddee3b` |
+| N23 | `b200828f` |
+| N26 | `6ecf98d9` |
+| N27 | `158e7b39` |
+| N28 | `49c6c330` |
+| N29 | `96d2160f` |
+| N30 | `4bcb7b7a` |
+| N33 | `7deda689` |
+| N35 | `f94c502b` |
+| N38 | `deb99c3f` |
+| N40 | `46cb22e7` |
+| N41 | `5d721775` |
+| N44 | `7073ca3d` |
+| N45 | `95024b40` |
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9983 jobs).
+1172 axiom sets permitted
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9676 jobs).
+1 axiom set permitted; only the sanctioned Challenge warning
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9920 jobs).
+9227 axiom sets permitted
+Total: 10400 permitted axiom sets
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+Lib / Shared / Center isolation: 0 / 0 / 0
+23 changed Lean files: proof stand-ins 0
+Frozen-directory scope: PASS; git diff --check: PASS
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+```
+
+All final commands used the guarded sixth-seat wrapper with the required git
+environment. No package mutation occurred. The hashes of the frozen ledger,
+textbook and decomposition remain unchanged. No old analytic source was used,
+no supplier source was edited, and no new hypothesis was registered.
+
+**48/51 complete; stopped at an owner decision.** N46 is returned to Stage 5
+for the import/visibility mismatch documented above; N47 and N48 depend on it.
+A fresh agent should obtain the amended independent freeze, restore
+`N46-PREFIX.md`, complete N46–N48, and rerun the gates. All completed
+boundaries and the native PeriodPlane closure must be preserved.
+
+Emotional state: **+88**, clear on the verified result and the precise return seam.
+
+
+## Resumed 2026-10-28 (seventh seat)
+
+Model: GPT-6 (Codex), xhigh. Branch `seat/stage6-complex-C3-7`.
+Verified initial HEAD `c6610d34aaa5b4f3feb7aa625d8cc5d00508befa`.
+Ledger: `77ad0c25c1d4eea009b9d57007c4388a19c48bb26fea43b2fefc59013f71ffaa`;
+previous ledger: `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+Textbook: `006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df`.
+Decomposition: `93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951`.
+All hashes verified before edits. The independent GO in the N46 import-contract
+amendment adds only `Lib.Topology.MappingTorus.TranslationDefect` to N46.
+The earlier N46 return is resolved by this freeze. All 48 completed boundaries
+are preserved. Restored the checked eleven-output prefix with the amended import.
+Next: complete N46, then N47 and N48; focused checks and one commit per boundary,
+then the comprehensive gates. Scratch is confined to
+`/home/goblin/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
+in that scratch directory; other seats' scratch is untouched.
+
+### N46 — the native annular translation and integral class
+
+All 25 frozen public outputs are implemented in `Center/Native/Complex/BoundaryClass.lean`.
+The checked eleven-output prefix is restored under the amended two-import contract.
+The real lattice quotient is identified with the integer coinvariants and hence
+`Fin 2 → ℤ`; the affine mapping torus is identified with the native carrier.
+The finite-coordinate expansion gives the explicit real lift, exact monodromy,
+and zero integral defect and class. The N42 radial-family theorem gives the
+isotopy and its subtraction inverse. The native shear has class `(ell, 0)`.
+
+All 25 declaration headers (including definition binders and the four local
+`let` clauses of the coordinate expansion) match the ledger textually, ignoring
+whitespace and proof terms. The five fixed value definitions match the saved
+frozen prefix. A separate importing consumer checks all 25 written types.
+No new hypothesis, supplier change, or return.
+
+```text
+lake.sh build Center.Native.Complex.BoundaryClass
+Build completed successfully (9098 jobs).
+N46-consumer2: Lean exit 0, all 25 public types
+N46-audit: Lean exit 0, 25 axiom sets permitted
+```
+
+Center root/audit: `Build completed successfully (9628 jobs).` All 1197
+reported axiom sets are permitted. The seven supplier certificates and all
+eight repaired N42 visibility checks pass. `git diff --check` and the changed
+source proof-stand-in scan pass. Boundary commit: `e8e09a64`,
+`Native annular translation and its integral class`. **49/51 complete.**
+
+#### Actual supplier signatures — seventh seat, N46
+
+Under the amended exact two-import frontier, all eight formerly missing N42
+names are visible. Seven full written landed-HEAD type certificates below pass
+Lean (exit 0), as do the eight N42 signature checks. These inputs are at the
+verified base `c6610d34`; no supplier source is edited. The earlier C1/C2
+certificates remain applicable; N46 introduces no new C1/C2 quotation.
+
+```lean
+import Center.Native.Complex.AnnularComparison
+import Lib.Topology.MappingTorus.TranslationDefect
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u
+example : ∀ {n : ℕ} (v w : Fin n → ℤ),
+    Center.Native.realVec (v+w)=Center.Native.realVec v+Center.Native.realVec w := @Center.Native.realVec_add
+example : Function.Surjective (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.toTorus_surjective
+example : ∀ {n : ℕ} {c c' : Center.Native.E n},
+    Center.Native.toTorus c=Center.Native.toTorus c' →
+      ∃ m : Fin n → ℤ, c=c'+fun i => (m i:ℝ) := @Center.Native.exists_int_of_toTorus_eq
+example : Continuous (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := Center.Native.continuous_toTorus
+example : IsOpenMap (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.isOpenMap_toTorus
+example : ∀ (ell : ℤ) (θ : ℝ),
+    Center.Native.shearVector ell (θ+1)-Center.Native.M₀ℝ.mulVec (Center.Native.shearVector ell θ)=
+      fun i => ((ell • Center.Native.eγ) i:ℝ) := @Center.Native.shearVector_succ
+example : ∀ ell : ℤ, Continuous (Center.Native.shearVector ell) := @Center.Native.continuous_shearVector
+#check @ComplexGeometry.AffineMappingTorus
+#check @ComplexGeometry.TranslationCoinvariants
+#check @ComplexGeometry.latticeDifference
+#check @ComplexGeometry.TranslationSection
+#check @ComplexGeometry.TranslationLift
+#check @ComplexGeometry.translationDefect
+#check @ComplexGeometry.translationClass
+#check @ComplexGeometry.translation_family_isotopy
+```
+
+### N47 — simultaneous marked native cusp data
+
+`Center/Native/Complex/CuspReceipt.lean` supplies all 17 frozen outputs. For
+every admissible constant, one common quantitative shrink supplies the input
+disc and the positive-radius annulus at native height `1/2`. The constructed
+period plane, primitive peripheral element, signed exchange, analytic
+remainder, normalized vanishing periods, literal affine lift, corrected
+multiplicative marking, boundary zero class/isotopy and uniform control are
+assembled from their proved suppliers. No filled extension is used.
+
+The three explicit declaration headers, definition binders, and every field
+of `NativeMarkedCuspReceipt` match the frozen record textually (proof terms
+and whitespace ignored). The separate importing consumer checks all 17 names
+and the full written witness/existence types; every public axiom set is
+permitted. No new hypothesis, supplier change, or return.
+
+```text
+lake.sh build Center.Native.Complex.CuspReceipt
+Build completed successfully (9101 jobs).
+N47-consumer: Lean exit 0; 17 axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9629 jobs).
+1214 axiom sets permitted
+git diff --check: PASS; new source proof-stand-in scan: PASS
+```
+
+Boundary commit: `875b42ea`, `Marked annular cusp data for the native period plane`.
+**50/51 complete.** Next: N48's conditional relative filled comparison, then
+the complete standard/chain/audit/census/isolation/closure gates.
+
+### N48 — relative filled comparison and zero framing
+
+`Center/Native/Complex/RelativeAttachment.lean` implements all 37 frozen
+outputs: restricted units, the filled toric action, the exact C5 filling and
+relative-comparison records, the native neighborhood, the punctured map, and
+the conditional zero-framing theorem. The restriction field identifies the
+filled map with the prescribed annular comparison; N46's explicit isotopy
+and zero class supply the stated consequence. Neither C5 inhabitant is
+constructed or assumed by N46, N47, or the period plane.
+
+All eight explicit declaration headers and every field of both input records
+match the frozen ledger textually (whitespace/proof terms ignored). The
+separate importing consumer checks all 37 names and all eight full written
+explicit output types. The two already-frozen conditional inputs, their
+consumption, estimates and expected inhabitants are documented in
+`PLACEHOLDERS.md`; no hypothesis has been added. No return.
+
+```text
+lake.sh build Center.Native.Complex.RelativeAttachment
+Build completed successfully (9102 jobs).
+N48-consumer: Lean exit 0; 37 axiom sets permitted
+lake.sh build Center Center.Proof.AxiomAudit
+Build completed successfully (9630 jobs).
+1251 axiom sets permitted
+git diff --check: PASS; new source proof-stand-in scan: PASS
+```
+
+Boundary commit: `dda5ccee`, `Relative filled comparison and zero framing`.
+**51/51 complete.** Comprehensive builds, audits, census, isolation and final
+closure checks follow; they are not yet claimed by this boundary receipt.
+
+
+## Final verification — seventh seat (2026-10-28)
+
+Model: GPT-6 (Codex), xhigh. Mathematical head: `dda5ccee`.
+All **51/51** frozen boundaries are complete. This seat supplied all 79
+remaining outputs, preserving the amended imports, visibility, signatures and
+definition binders. All focused checks, separate importing consumers and
+textual header/structure comparisons pass.
+
+| Boundary | Commit | Public outputs | Focused build |
+|---|---|---:|---:|
+| N46 | `e8e09a64` | 25 | 9098 jobs |
+| N47 | `875b42ea` | 17 | 9101 jobs |
+| N48 | `dda5ccee` | 37 | 9102 jobs |
+
+The comprehensive commands all exited 0:
+
+```text
+lake.sh build Lib Shared Center Center.Proof.AxiomAudit W4W1
+Build completed successfully (9986 jobs).
+1251 axiom sets permitted
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9676 jobs).
+1 axiom set permitted
+lake.sh build Lib.AxiomAudit Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit
+Build completed successfully (9920 jobs).
+9227 axiom sets permitted
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+```
+
+All **10479** reported axiom sets are contained in
+`[propext, Classical.choice, Quot.sound]`. The chain retains the pre-existing
+sanctioned `Challenge.lean` warning. Import isolation is **0/0/0** for
+Lib/Shared/Center. The five changed Lean files contain no proof stand-ins.
+The changed-file scope contains only the three new native modules, their two
+registration/audit files, and the three C3 reports. The three production import
+lists match the frozen contract exactly. Frozen ledger, textbook and
+decomposition hashes remain verified; `git diff --check` passes.
+
+Every closure command exited 0:
+
+```text
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Hopf
+```
+
+All builds and closure checks used the guarded seventh-seat wrapper with the
+required git environment. No shared package mutation occurred. The 48 earlier
+boundaries and all supplier sources are preserved. No old analytic source was
+used as proof input. No new hypothesis or return was introduced.
+
+**Completed; no open C3 return.** The old N46 import return is superseded by
+the independently frozen amendment. C5 retains ownership of inhabitants of
+the two already-frozen conditional records documented in `PLACEHOLDERS.md`;
+their existence is not asserted by C3. The coordinator can review and integrate
+this branch. No merge, rebase or push was performed. This final verification
+commit changes only this receipt and `PROGRESS.md`.
+
+Emotional state: **+92**, clear and satisfied with the checked completion.
+
+## Review fixes 2026-10-28 (C3 packet)
+
+Fix seat: Claude Opus 5.5. Review: `/home/goblin/s6-notes/review/stage6-complex-C3-7-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES). Base: merge head `7b34c174` (center/native `896ca931` is an ancestor).
+Contract: the frozen ledger `77ad0c25…`; no recorded public output changed name, statement,
+destination file or visibility. No `sorry`/`axiom`/`opaque`/`native_decide`; nothing pushed or merged.
+The record items of the review (L1–L10, D1/D2, the N28 conjunct, the decorative binders) are left
+to the parallel ledger amendment.
+
+### Items
+
+| # | Finding | Status | Commit |
+|---|---|---|---|
+| 0 | merged head build | one merge breakage fixed (below); standard build green, 10097 jobs | `e905077e` |
+| 1 | H1 (code half) | done — `nativeOrbitSaturation` is now the definition itself (formerly the private `nativeSaturation` plus a public alias) | `52f3441c` |
+| 2 | H2 | done — 7 dead private helpers deleted; all 7 absent at `dda1dd64` (branch-only), so none goes to `Unused/` | `34173df6` |
+| 3 | H3 | done — `Cousin.lean` transparency option deleted; confirmed unnecessary (green, only the pre-existing `hk` warning) | `fe8431d3` |
+| 4 | H4 | done — no declaration needs a raised limit: AnnularComparison elaborates under the default, BoundaryClass's `200000` was the default; both file-wide options deleted | `d1486dc6` |
+| 5 | H5 | done for six re-proofs (`norm_qParam` ×2, `cuspExp_norm` ×1, `M₀ℝ_mulVec`, `triangleCusp_exponential_small`, `nativeSymplectic_graph.2.2`); the rest kept, listed below | `9b381537` |
+| 6 | H7 | done — `curveMultiplicity_complexCharts` in TriangleQuotient.lean (public: its consumer is another file), `rw` in `differentialRatio_order` | `5af7005b` |
+| 7 | H11 / H9 | H11 done (docstrings on the two `Freedom.lean` theorems); H9 deferred — the predicate lambda sits in public statements of `MeromorphicRoot.lean`; H6/H8/H10 untouched | `32acb6d9` |
+| 8 | this section | done | — |
+
+### Merge breakages fixed
+
+- `Lib/AxiomAudit.lean`: the union resolution re-added the six probes of
+  `ComplexGeometry.HalfStripStraightening`, `.diskHomeomorph`, `.diskHomeomorph_interior`, which this
+  branch's N50 reconciliation had retired to `Unused/Analysis/Complex/StripCompactification.lean`
+  (unknown identifiers). Removed. No other line removed on either side of the merge reappears in the
+  four conflicted files (checked line by line against `dda1dd64`). No C3 module names a name retired
+  by the K1-amendment-2/K3/K4 packets: the merged head built with no other error.
+
+### For the ledger
+
+- `Center.Native.Complex.nativeOrbitSaturation` is now a public `def` whose body is the orbit union
+  `{z | ∃ g : Γ, ∃ w ∈ U, g•w=z}` (type unchanged); register with the 18 access lemmas (L1).
+- New public FREE lemma `ComplexGeometry.curveMultiplicity_complexCharts`
+  (`Lib/Analysis/Complex/RiemannMapping/TriangleQuotient.lean`, probed in `Lib/AxiomAudit.lean`):
+  `curveMultiplicity a ⟨complexCharts,_⟩ f x = analyticOrderAt (fun z => curveLocalFunction a f x z-f x) (chartAt ℂ x x)`.
+- Kept, no existing Lib/Mathlib statement: `scalarLift z ≠ 0` (private `scalar_ne_zero`,
+  `nativeScalar_ne_zero`, inline in PeriodPlane ×2, ScalarLift, SecondExtension ×2) and the holomorphy of
+  `((↑) : ℂ → RiemannSphere)` via `affineMap_holomorphic false` (SecondExtension ×2, CoefficientLine ×3, CoefficientTorsor ×1); one public
+  lemma each would serve all sites.
+- Kept: the square-zero exponential (CuspFrame, CuspInput, Lib NormalForm) — §6 rank 4 material for an
+  `exp_of_sq_eq_zero` FREE lemma.
+- Kept: BoundaryClass's copies of N45's private `nativeAnnularStrip`/`nativeS_shift` (reuse needs them
+  public) and the radius computation `−4πR/(−4πR/r) = r` ×3 in AnnularComparison.
+- `cuspExp_norm` is not reachable from CuspFrame/CuspGauge's imports; those two use Mathlib's
+  `Function.Periodic.norm_qParam`.
+
+### Final checks
+
+```text
+lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1
+Build completed successfully (10097 jobs).
+8547 axiom sets + 41 axiom-free, all within [propext, Classical.choice, Quot.sound]
+lake.sh build Solution S6Shortcuts S6 Challenge
+Build completed successfully (9699 jobs).   (1 axiom set; pre-existing sanctioned Challenge.lean warning)
+python3 scripts/lib_stock_census.py --check
+ratchet PASS: 38 <= baseline 1648
+isolation: Lib 0 / Shared 0 / Center 0;  git diff --check 896ca931 HEAD: clean
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.constructedPeriodInput: 78208 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeAnnularComparison_smooth: 81184 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeBoundaryComparison_isotopy: 79434 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.nativeMarkedCuspReceipt_exists: 79910 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.relativeFilledComparison_zero_framing: 80043 constants, 0 from modules with prefix Hopf
+```
+
+All six closure counts are unchanged from the seventh seat's lines (and 103200 for the circuit).
+
+### For the owner (review §6, ranked; no decision taken)
+
+1. Coefficient line as O(−∞) with the global frames F and F/H instead of local frames at every point (−500 to −700 lines; Stage-1 change to the cusp-frame normalisation).
+2. Retire the P057/N43 real-gauge route (RealGauge.lean has no consumer; N45/N46 bypass it).
+3. One FREE saturation-extension lemma for N18 and N23 (≈ −90 net lines).
+4. `exp_of_sq_eq_zero` FREE lemma plus the norm dedups (≈ −45 lines).
+5. Generic countable smooth fan from a separation property (worth it only with a second fan).
+6. N45/N47 representation simplifications (target-radius parameters; explicit marked cusp receipt).
+7. Consolidate the N19/N20 chart infrastructure with three supplier lemmas (≈ −90 lines).
+8. Textbook alignment only (P015 ¶2, P011a/P011b).

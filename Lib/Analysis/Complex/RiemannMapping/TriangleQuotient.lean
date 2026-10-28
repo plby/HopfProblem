@@ -42,6 +42,12 @@ def curveMultiplicity {Y : Type uY} [TopologicalSpace Y] (b : Atlas ℂ Y)
   letI := b.charts
   analyticOrderAt (fun z => chartAt ℂ (f x) (f ((chartAt ℂ x).symm z)) -
     chartAt ℂ (f x) (f x)) (chartAt ℂ x x)
+/-- For a function into the plane with its identity chart, the multiplicity is the analytic
+order of the local function minus its value. -/
+theorem curveMultiplicity_complexCharts (f : X → ℂ) (x : X) :
+    curveMultiplicity a ⟨complexCharts,by infer_instance⟩ f x =
+      letI := a.charts
+      analyticOrderAt (fun z => curveLocalFunction a f x z-f x) (chartAt ℂ x x) := rfl
 theorem centeredCurveChart_exists (x : X) : Nonempty (CenteredCurveChart a x) := by
   letI := a.charts
   letI := a.manifold

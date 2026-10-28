@@ -8,6 +8,7 @@ Authors: Fabian Franz
 
 import Lib.Analysis.Calculus.MorseLemma.PartitionOfUnity
 import Lib.Geometry.Manifold.Instances.RiemannSphere
+import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
 import Mathlib
 
 /-!
@@ -1050,3 +1051,824 @@ theorem HolomorphicCousin.exists_negativeOne_holomorphic_cocycle_solution {ι : 
     Nonempty (NegativeOneCocycleSolution U h i₀ R) := by
   obtain ⟨s⟩ := exists_normalized_holomorphic_cocycle_solution hU hcover hh hc i₀ hR hRU
   exact ⟨s.negativeOne hR⟩
+
+
+/-! ### Holomorphic affine line torsors on the Riemann sphere -/
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+set_option autoImplicit false
+namespace ComplexGeometry
+universe u
+private theorem cousin_difference_zero {ι : Type u} {U : ι → Set ℂ}
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ z, ∃ i, z ∈ U i)
+    (s t : ι → ℂ → ℂ) (hs : ∀ i, AnalyticOnNhd ℂ (s i) (U i))
+    (ht : ∀ i, AnalyticOnNhd ℂ (t i) (U i))
+    (hover : ∀ i j z, z ∈ U i → z ∈ U j → s i z-s j z = t i z-t j z)
+    (i₀ : ι) (hext : ∀ᶠ z in cocompact ℂ, z ∈ U i₀)
+    (hlim : Tendsto (fun z => s i₀ z-t i₀ z) (cocompact ℂ) (𝓝 0)) :
+    ∀ i, EqOn (s i) (t i) (U i) := by
+  classical
+  let d (z : ℂ) := s (hcover z).choose z-t (hcover z).choose z
+  have hd (i : ι) (z : ℂ) (hz : z ∈ U i) : d z = s i z-t i z := by
+    have he := hover (hcover z).choose i z (hcover z).choose_spec hz
+    dsimp only [d]
+    linear_combination he
+  have hdiff : Differentiable ℂ d := by
+    intro z
+    obtain ⟨i,hi⟩ := hcover z
+    apply ((hs i z hi).differentiableAt.sub (ht i z hi).differentiableAt).congr_of_eventuallyEq
+    filter_upwards [(hU i).mem_nhds hi] with w hw
+    exact hd i w hw
+  have hdl : Tendsto d (cocompact ℂ) (𝓝 0) := hlim.congr' (hext.mono fun z hz => (hd i₀ z hz).symm)
+  intro i z hz
+  exact sub_eq_zero.mp ((hd i z hz).symm.trans (hdiff.apply_eq_of_tendsto_cocompact z hdl))
+
+private theorem cousin_exterior_mem {ι : Type u} {U : ι → Set ℂ} (i₀ : ι) {R : ℝ}
+    (hRU : (Metric.ball (0 : ℂ) R)ᶜ ⊆ U i₀) : ∀ᶠ z in cocompact ℂ, z ∈ U i₀ := by
+  filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop R] with z hz
+  apply hRU
+  simpa only [Set.mem_compl_iff, Metric.mem_ball, dist_zero_right, not_lt] using hz.le
+
+private theorem cousin_inv_limit : Tendsto (fun z : ℂ => z⁻¹) (cocompact ℂ) (𝓝 0) := by
+  simpa only [Metric.cobounded_eq_cocompact] using (Filter.tendsto_inv₀_cobounded (α := ℂ))
+
+private theorem cousin_eq_at_zero {R : ℝ} (hR : 0 < R) {s t : ℂ → ℂ}
+    (hs : AnalyticOnNhd ℂ s (Metric.ball 0 R)) (ht : AnalyticOnNhd ℂ t (Metric.ball 0 R))
+    (he : ∀ z ∈ Metric.ball (0 : ℂ) R, z ≠ 0 → s z = t z) : s 0 = t 0 := by
+  have hb : (0 : ℂ) ∈ Metric.ball 0 R := Metric.mem_ball_self hR
+  have he' : s =ᶠ[𝓝[≠] (0 : ℂ)] t := by
+    filter_upwards [self_mem_nhdsWithin,
+      mem_nhdsWithin_of_mem_nhds (Metric.isOpen_ball.mem_nhds hb)] with z hz hzR
+    exact he z hzR hz
+  exact tendsto_nhds_unique
+    ((hs 0 hb).continuousAt.tendsto.mono_left nhdsWithin_le_nhds)
+    (((ht 0 hb).continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' he'.symm)
+
+/-- The solution decaying to order one at infinity is unique. -/
+theorem negativeOne_cousin_unique {ι : Type u} {U : ι → Set ℂ}
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ z, ∃ i, z ∈ U i)
+    {h : ι → ι → ℂ → ℂ} (i₀ : ι) {R : ℝ} (hR : 0 < R)
+    (hRU : (Metric.ball (0 : ℂ) R)ᶜ ⊆ U i₀)
+    (s t : HolomorphicCousin.NegativeOneCocycleSolution U h i₀ R) :
+    (∀ i, Set.EqOn (s.localPart i) (t.localPart i) (U i)) ∧
+      Set.EqOn s.infinityPart t.infinityPart (Metric.ball 0 R⁻¹) := by
+  have h0 : (0 : ℂ) ∈ Metric.ball 0 R⁻¹ := Metric.mem_ball_self (inv_pos.mpr hR)
+  have hlim := cousin_inv_limit.mul
+    (((s.infinity_analytic 0 h0).continuousAt.tendsto.comp cousin_inv_limit).sub
+      ((t.infinity_analytic 0 h0).continuousAt.tendsto.comp cousin_inv_limit))
+  rw [zero_mul] at hlim
+  have hext : ∀ᶠ z in cocompact ℂ,
+      z⁻¹*(s.infinityPart z⁻¹-t.infinityPart z⁻¹) = s.localPart i₀ z-t.localPart i₀ z := by
+    filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop R] with z hz
+    rw [s.atInfinity z hz,t.atInfinity z hz,mul_sub]
+  have hl := cousin_difference_zero hU hcover s.localPart t.localPart s.local_analytic t.local_analytic
+    (fun i j z hi hj => (s.equation i j z hi hj).trans (t.equation i j z hi hj).symm)
+    i₀ (cousin_exterior_mem i₀ hRU) (hlim.congr' hext)
+  have hi (ξ : ℂ) (hξ : ξ ∈ Metric.ball 0 R⁻¹) (hn : ξ ≠ 0) : s.infinityPart ξ = t.infinityPart ξ := by
+    have hξR : ‖ξ‖ < R⁻¹ := by simpa using hξ
+    have hz : R < ‖ξ⁻¹‖ := by rw [norm_inv]; exact (lt_inv_comm₀ hR (norm_pos_iff.mpr hn)).mpr hξR
+    have hm : ξ⁻¹ ∈ U i₀ := hRU (by simpa using (not_lt.mpr hz.le))
+    have he := hl i₀ hm
+    rw [s.atInfinity _ hz,t.atInfinity _ hz,inv_inv] at he
+    exact mul_left_cancel₀ hn he
+  refine ⟨hl,fun ξ hξ => ?_⟩
+  by_cases hn : ξ = 0
+  · subst ξ
+    exact cousin_eq_at_zero (inv_pos.mpr hR) s.infinity_analytic t.infinity_analytic hi
+  · exact hi ξ hξ hn
+
+/-- The solution with zero value at infinity is unique. -/
+theorem normalized_cousin_unique {ι : Type u} {U : ι → Set ℂ}
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ z, ∃ i, z ∈ U i)
+    {h : ι → ι → ℂ → ℂ} (i₀ : ι) {R : ℝ} (hR : 0 < R)
+    (hRU : (Metric.ball (0 : ℂ) R)ᶜ ⊆ U i₀)
+    (s t : HolomorphicCousin.NormalizedCocycleSolution U h i₀ R) :
+    (∀ i, Set.EqOn (s.localPart i) (t.localPart i) (U i)) ∧
+      Set.EqOn s.infinityPart t.infinityPart (Metric.ball 0 R⁻¹) := by
+  have hl := (negativeOne_cousin_unique hU hcover i₀ hR hRU (s.negativeOne hR) (t.negativeOne hR)).1
+  refine ⟨hl,fun ξ hξ => ?_⟩
+  by_cases hn : ξ = 0
+  · subst ξ
+    rw [s.infinity_zero,t.infinity_zero]
+  · have hξR : ‖ξ‖ < R⁻¹ := by simpa using hξ
+    have hz : R < ‖ξ⁻¹‖ := by rw [norm_inv]; exact (lt_inv_comm₀ hR (norm_pos_iff.mpr hn)).mpr hξR
+    have hm : ξ⁻¹ ∈ U i₀ := hRU (by simpa using (not_lt.mpr hz.le))
+    have he := hl i₀ hm
+    change s.localPart i₀ ξ⁻¹ = t.localPart i₀ ξ⁻¹ at he
+    simpa only [s.atInfinity _ hz,t.atInfinity _ hz,inv_inv] using he
+end ComplexGeometry
+
+namespace ComplexGeometry
+universe uX uI uJ
+section
+variable {X : Type uX} [TopologicalSpace X] (a : Atlas ℂ X) (ι : Type uI)
+/-- Holomorphic transition functions for a line bundle on an open cover. -/
+structure LineTransition where
+  domain : ι → TopologicalSpace.Opens X
+  cover : ∀ x, ∃ i, x ∈ domain i
+  change : ι → ι → X → ℂ
+  holomorphic : ∀ i j, HolOn a.charts complexCharts (change i j) (domain i ∩ domain j)
+  nonzero : ∀ i j x, x ∈ domain i → x ∈ domain j → change i j x ≠ 0
+  self : ∀ i x, x ∈ domain i → change i i x = 1
+  cocycle : ∀ i j k x, x ∈ domain i → x ∈ domain j → x ∈ domain k →
+    change i j x * change j k x = change i k x
+variable {a ι}
+/-- A holomorphic section in the transition frames, extended by zero outside their domains. -/
+structure LineSection (L : LineTransition a ι) where
+  coefficient : ι → X → ℂ
+  holomorphic : ∀ i, HolOn a.charts complexCharts (coefficient i) (L.domain i)
+  outside : ∀ i x, x ∉ L.domain i → coefficient i x = 0
+  overlap : ∀ i j x, x ∈ L.domain i → x ∈ L.domain j →
+    coefficient i x = L.change i j x * coefficient j x
+/-- Affine transition shifts with the prescribed linear part. -/
+structure AffineLineTorsor (L : LineTransition a ι) where
+  shift : ι → ι → X → ℂ
+  holomorphic : ∀ i j, HolOn a.charts complexCharts (shift i j) (L.domain i ∩ L.domain j)
+  cocycle : ∀ i j k x, x ∈ L.domain i → x ∈ L.domain j → x ∈ L.domain k →
+    shift i j x + L.change i j x * shift j k x = shift i k x
+/-- A holomorphic section of an affine line torsor in local frames. -/
+structure TorsorSection {L : LineTransition a ι} (T : AffineLineTorsor L) where
+  coefficient : ι → X → ℂ
+  holomorphic : ∀ i, HolOn a.charts complexCharts (coefficient i) (L.domain i)
+  outside : ∀ i x, x ∉ L.domain i → coefficient i x = 0
+  overlap : ∀ i j x, x ∈ L.domain i → x ∈ L.domain j →
+    coefficient i x = L.change i j x * coefficient j x + T.shift i j x
+/-- A holomorphic change of frames between two line bundles. -/
+structure LineIso {κ : Type uJ} (L : LineTransition a ι) (M : LineTransition a κ) where
+  coefficient : κ → ι → X → ℂ
+  holomorphic : ∀ i j, HolOn a.charts complexCharts (coefficient i j) (M.domain i ∩ L.domain j)
+  nonzero : ∀ i j x, x ∈ M.domain i → x ∈ L.domain j → coefficient i j x ≠ 0
+  overlap : ∀ i h j k x, x ∈ M.domain i → x ∈ M.domain h →
+    x ∈ L.domain j → x ∈ L.domain k →
+    coefficient i j x * L.change j k x = M.change i h x * coefficient h k x
+end
+/-- The complex atlas on the Riemann sphere. -/
+def sphereAtlas : Atlas ℂ RiemannSphere where
+  charts := inferInstance
+  manifold := by infer_instance
+/-- The finite coordinate of the sphere, assigned the value zero at infinity. -/
+def sphereFiniteCoordinate (x : RiemannSphere) : ℂ := x.elim 0 id
+
+private theorem sphereFiniteCoordinate_holomorphic :
+    HolOn sphereAtlas.charts complexCharts sphereFiniteCoordinate {OnePoint.infty}ᶜ := by
+  have hm : (RiemannSphere.standardCharts.parametrization false).symm ∈
+      IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
+    IsManifold.subset_maximalAtlas (Set.mem_range_self false)
+  have hh := contMDiffOn_of_mem_maximalAtlas hm
+  have hd : (RiemannSphere.standardCharts.parametrization false).target =
+      ({OnePoint.infty}ᶜ : Set RiemannSphere) := by
+    rw [TwoAffineCharts.parametrization_target,OnePoint.compl_infty]
+    rfl
+  change ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
+    sphereFiniteCoordinate {OnePoint.infty}ᶜ
+  rw [← hd]
+  apply hh.congr
+  intro x hx
+  change x ∈ (RiemannSphere.standardCharts.parametrization false).target at hx
+  rw [hd] at hx
+  obtain ⟨z,rfl⟩ := OnePoint.ne_infty_iff_exists.mp hx
+  exact (RiemannSphere.standardCharts.parametrization_symm_apply false z).symm
+
+private theorem sphereFiniteCoordinate_ne_zero (x : RiemannSphere)
+    (hx : x ≠ OnePoint.infty) (hx0 : x ≠ ((0 : ℂ) : RiemannSphere)) :
+    sphereFiniteCoordinate x ≠ 0 := by
+  obtain ⟨z,rfl⟩ := OnePoint.ne_infty_iff_exists.mp hx
+  intro he
+  apply hx0
+  exact congrArg (fun z : ℂ => (z : RiemannSphere)) he
+
+private theorem sphereFiniteCoordinate_zpow (k : ℤ) :
+    HolOn sphereAtlas.charts complexCharts (fun x => sphereFiniteCoordinate x ^ k)
+      (({OnePoint.infty}ᶜ : Set RiemannSphere) ∩ {((0 : ℂ) : RiemannSphere)}ᶜ) := by
+  intro x hx
+  have hh := sphereFiniteCoordinate_holomorphic.contMDiffAt
+    (isOpen_compl_singleton.mem_nhds hx.1)
+  have hn := sphereFiniteCoordinate_ne_zero x hx.1 hx.2
+  exact (((analyticAt_id.zpow hn).contDiffAt.contMDiffAt).comp x hh).contMDiffWithinAt
+
+/-- The line bundle with transition function `z ^ k` from the infinity frame to the finite frame. -/
+def sphereLine (k : ℤ) : LineTransition sphereAtlas Bool where
+  domain := fun b => if b then ⟨({((0 : ℂ) : RiemannSphere)} : Set RiemannSphere)ᶜ,isOpen_compl_singleton⟩ else ⟨{OnePoint.infty}ᶜ,isOpen_compl_singleton⟩
+  cover := by
+    intro x
+    by_cases hx : x = OnePoint.infty
+    · exact ⟨true,by simp [hx]⟩
+    · exact ⟨false,hx⟩
+  change := fun i j x => if i = j then 1 else if i then
+    sphereFiniteCoordinate x ^ (-k) else sphereFiniteCoordinate x ^ k
+  holomorphic := by
+    intro i j
+    cases i <;> cases j
+    · exact contMDiffOn_const
+    · exact sphereFiniteCoordinate_zpow k
+    · change HolOn sphereAtlas.charts complexCharts (fun x => sphereFiniteCoordinate x ^ (-k))
+        (({((0 : ℂ) : RiemannSphere)}ᶜ : Set RiemannSphere) ∩ {OnePoint.infty}ᶜ)
+      rw [Set.inter_comm]
+      exact sphereFiniteCoordinate_zpow (-k)
+    · exact contMDiffOn_const
+  nonzero := by
+    intro i j x hi hj
+    cases i <;> cases j
+    · exact one_ne_zero
+    · exact zpow_ne_zero _ (sphereFiniteCoordinate_ne_zero x hi hj)
+    · exact zpow_ne_zero _ (sphereFiniteCoordinate_ne_zero x hj hi)
+    · exact one_ne_zero
+  self := by intros; simp
+  cocycle := by
+    intro i j l x hi hj hl
+    cases i <;> cases j <;> cases l <;> simp only [Bool.false_eq_true, Bool.true_eq_false,
+      ↓reduceIte, mul_one, one_mul]
+    · simpa only [zpow_neg] using mul_inv_cancel₀ (zpow_ne_zero k (sphereFiniteCoordinate_ne_zero x hi hj))
+    · simpa only [zpow_neg] using inv_mul_cancel₀ (zpow_ne_zero k (sphereFiniteCoordinate_ne_zero x hj hi))
+
+/-- The line transition in the inverse coordinate at infinity. -/
+theorem sphereLine_infinity_transition (k : ℤ) (ξ : ℂ) (hξ : ξ ≠ 0) :
+    (sphereLine k).change false true (RiemannSphere.infinityParametrization ξ) = ξ^(-k) := by
+  rw [RiemannSphere.infinityParametrization_of_ne hξ]
+  simp [sphereLine,sphereFiniteCoordinate,zpow_neg]
+
+/-- A polynomial is zero or has degree at most the given integer. -/
+def PolynomialDegreeLE (p : Polynomial ℂ) (k : ℤ) : Prop := p = 0 ∨ (p.natDegree : ℤ) ≤ k
+
+private theorem sphereLine_domain_chart (k : ℤ) (b : Bool) :
+    (sphereLine k).domain b = (RiemannSphere.standardCharts.parametrization b).target := by
+  cases b
+  · rw [TwoAffineCharts.parametrization_target]
+    exact OnePoint.compl_infty
+  · rw [TwoAffineCharts.parametrization_target]
+    change ({((0 : ℂ) : RiemannSphere)}ᶜ : Set RiemannSphere) =
+      Set.range RiemannSphere.infinityParametrization
+    ext x
+    constructor
+    · intro hx
+      by_cases hi : x = OnePoint.infty
+      · exact ⟨0, by simp [hi]⟩
+      · obtain ⟨z,rfl⟩ := OnePoint.ne_infty_iff_exists.mp hi
+        have hz : z ≠ 0 := by intro hz; exact hx (congrArg OnePoint.some hz)
+        exact ⟨z⁻¹,by simp [RiemannSphere.infinityParametrization,inv_ne_zero hz]⟩
+    · rintro ⟨z,rfl⟩
+      change RiemannSphere.infinityParametrization z ≠ ((0 : ℂ) : RiemannSphere)
+      by_cases hz : z = 0 <;> simp [RiemannSphere.infinityParametrization,hz]
+
+private theorem sphereChart_inverse (z : ℂ) (hz : z ≠ 0) :
+    (RiemannSphere.standardCharts.parametrization true).symm (z : RiemannSphere) = z⁻¹ := by
+  have h := RiemannSphere.standardCharts.parametrization_symm_apply true z⁻¹
+  change (RiemannSphere.standardCharts.parametrization true).symm
+    (RiemannSphere.infinityParametrization z⁻¹) = z⁻¹ at h
+  simpa only [RiemannSphere.infinityParametrization_of_ne (inv_ne_zero hz), inv_inv] using h
+
+private def spherePairSection (k : ℤ) (F G : ℂ → ℂ)
+    (hF : AnalyticOnNhd ℂ F Set.univ) (hG : AnalyticOnNhd ℂ G Set.univ)
+    (he : ∀ z : ℂ, z ≠ 0 → F z = z ^ k * G z⁻¹) : LineSection (sphereLine k) where
+  coefficient := by
+    classical
+    exact fun b x => if x ∈ (sphereLine k).domain b then
+      (if b then G else F) ((RiemannSphere.standardCharts.parametrization b).symm x) else 0
+  holomorphic := by
+    intro b
+    have hm : (RiemannSphere.standardCharts.parametrization b).symm ∈
+        IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
+      IsManifold.subset_maximalAtlas (Set.mem_range_self b)
+    have ha : ContDiff ℂ 1 (if b then G else F) := by
+      cases b
+      · exact hF.contDiff
+      · exact hG.contDiff
+    have hh := ha.contMDiff.comp_contMDiffOn (contMDiffOn_of_mem_maximalAtlas hm)
+    change HolOn sphereAtlas.charts complexCharts
+      ((if b then G else F) ∘ (RiemannSphere.standardCharts.parametrization b).symm)
+      (RiemannSphere.standardCharts.parametrization b).target at hh
+    rw [← sphereLine_domain_chart k b] at hh
+    exact hh.congr (fun x hx => if_pos hx)
+  outside := by intros; simp_all
+  overlap := by
+    intro i j x hi hj
+    rw [if_pos hi,if_pos hj]
+    by_cases hij : i = j
+    · subst j
+      simp only [sphereLine, ↓reduceIte, one_mul]
+    · have hx : x ≠ OnePoint.infty := by cases i <;> cases j <;> simp_all [sphereLine]
+      obtain ⟨z,rfl⟩ := OnePoint.ne_infty_iff_exists.mp hx
+      have hz : z ≠ 0 := by
+        intro hz
+        subst z
+        cases i <;> cases j <;> simp_all [sphereLine]
+      have hf : (RiemannSphere.standardCharts.parametrization false).symm (z : RiemannSphere) = z :=
+        RiemannSphere.standardCharts.parametrization_symm_apply false z
+      have hg := sphereChart_inverse z hz
+      cases i <;> cases j <;> simp only [Bool.false_eq_true, Bool.true_eq_false] at hij
+      · contradiction
+      · change F ((RiemannSphere.standardCharts.parametrization false).symm (z : RiemannSphere)) =
+          z^k * G ((RiemannSphere.standardCharts.parametrization true).symm (z : RiemannSphere))
+        simpa only [hf,hg] using he z hz
+      · change G ((RiemannSphere.standardCharts.parametrization true).symm (z : RiemannSphere)) =
+          z^(-k) * F ((RiemannSphere.standardCharts.parametrization false).symm (z : RiemannSphere))
+        rw [hf,hg,zpow_neg,he z hz,inv_mul_cancel_left₀ (zpow_ne_zero k hz)]
+      · contradiction
+
+private theorem polynomial_reflect_transition (k : ℤ) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) (z : ℂ) (hz : z ≠ 0) :
+    p.eval z = z ^ k * (p.reflect k.toNat).eval z⁻¹ := by
+  rcases hp with hp | hp
+  · subst p
+    simp
+  · have hk : 0 ≤ k := (Int.natCast_nonneg _).trans hp
+    have hd : p.natDegree ≤ k.toNat := by omega
+    let : Invertible z := invertibleOfNonzero hz
+    have he := Polynomial.eval₂_reflect_mul_pow (RingHom.id ℂ) z k.toNat p hd
+    simpa only [invOf_eq_inv,Polynomial.eval₂_id,Int.toNat_of_nonneg hk,
+      ← zpow_natCast,Int.toNat_of_nonneg hk,mul_comm] using he.symm
+
+/-- The sphere line section represented by a polynomial of degree at most `k`. -/
+def spherePolynomialSection (k : ℤ) (p : Polynomial ℂ) (hp : PolynomialDegreeLE p k) :
+    LineSection (sphereLine k) :=
+  spherePairSection k p.eval (p.reflect k.toNat).eval
+    (fun z _ => p.differentiable.analyticAt z)
+    (fun z _ => (p.reflect k.toNat).differentiable.analyticAt z) (polynomial_reflect_transition k p hp)
+
+/-- The finite-frame coefficient of a polynomial section is polynomial evaluation. -/
+theorem spherePolynomialSection_finite (k : ℤ) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) (z : ℂ) :
+    (spherePolynomialSection k p hp).coefficient false z = p.eval z := by
+  classical
+  change (if (z : RiemannSphere) ∈ (sphereLine k).domain false then
+    p.eval ((RiemannSphere.standardCharts.parametrization false).symm (z : RiemannSphere)) else 0) = p.eval z
+  rw [if_pos (show (z : RiemannSphere) ∈ (sphereLine k).domain false from OnePoint.coe_ne_infty z)]
+  exact congrArg p.eval (RiemannSphere.standardCharts.parametrization_symm_apply false z)
+
+
+private theorem entire_polynomial_of_infinity (n : ℕ) {F g : ℂ → ℂ}
+    (hF : Differentiable ℂ F) (hg : AnalyticAt ℂ g 0)
+    (he : ∀ᶠ z in cocompact ℂ, F z = z ^ n * g z⁻¹) :
+    ∃ p : Polynomial ℂ, p.natDegree ≤ n ∧ ∀ z, F z = p.eval z := by
+  induction n generalizing F g with
+  | zero =>
+    have hl : Tendsto F (cocompact ℂ) (𝓝 (g 0)) := by
+      apply (hg.continuousAt.tendsto.comp cousin_inv_limit).congr'
+      filter_upwards [he] with z hz
+      simpa only [pow_zero,one_mul,Function.comp_apply] using hz.symm
+    exact ⟨Polynomial.C (g 0),by simp,fun z => by
+      simpa only [Polynomial.eval_C] using hF.apply_eq_of_tendsto_cocompact z hl⟩
+  | succ n ih =>
+    have hD : Differentiable ℂ (dslope F 0) := differentiableOn_univ.mp
+      ((Complex.differentiableOn_dslope (by simp : Set.univ ∈ 𝓝 (0 : ℂ))).mpr hF.differentiableOn)
+    have hG : AnalyticAt ℂ (fun ξ => g ξ-F 0*ξ^(n+1)) 0 :=
+      hg.sub (analyticAt_const.mul (analyticAt_id.pow (n+1)))
+    have hE : ∀ᶠ z in cocompact ℂ,
+        dslope F 0 z = z^n * (g z⁻¹-F 0*(z⁻¹)^(n+1)) := by
+      filter_upwards [he,tendsto_norm_cocompact_atTop.eventually_gt_atTop 0] with z hz hn
+      have hn : z ≠ 0 := norm_pos_iff.mp hn
+      rw [dslope_of_ne _ hn, slope, sub_zero,smul_eq_mul,hz]
+      simp only [inv_pow,pow_succ,vsub_eq_sub]
+      field_simp
+    obtain ⟨p,hp,hval⟩ := ih hD hG hE
+    refine ⟨Polynomial.C (F 0)+Polynomial.X*p,?_,?_⟩
+    · apply (Polynomial.natDegree_add_le _ _).trans
+      apply max_le
+      · simp
+      · apply (Polynomial.natDegree_mul_le).trans
+        simp only [Polynomial.natDegree_X]
+        omega
+    · intro z
+      have hs := sub_smul_dslope F 0 z
+      simp only [sub_zero,smul_eq_mul,hval] at hs
+      simp only [Polynomial.eval_add,Polynomial.eval_C,Polynomial.eval_mul,Polynomial.eval_X]
+      linear_combination -hs
+
+private theorem entire_zero_of_negative_infinity {F g : ℂ → ℂ}
+    (hF : Differentiable ℂ F) (hg : AnalyticAt ℂ g 0)
+    (he : ∀ᶠ z in cocompact ℂ, F z = z⁻¹ * g z⁻¹) : ∀ z, F z = 0 := by
+  have hl := cousin_inv_limit.mul (hg.continuousAt.tendsto.comp cousin_inv_limit)
+  rw [zero_mul] at hl
+  exact fun z => hF.apply_eq_of_tendsto_cocompact z (hl.congr' (he.mono fun _ h => h.symm))
+
+
+private def torsorDifference {X : Type uX} [TopologicalSpace X] {a : Atlas ℂ X}
+    {ι : Type uI} {L : LineTransition a ι} {T : AffineLineTorsor L}
+    (s t : TorsorSection T) : LineSection L where
+  coefficient := fun i x => t.coefficient i x-s.coefficient i x
+  holomorphic := by
+    let := a.charts
+    exact fun i => (t.holomorphic i).sub (s.holomorphic i)
+  outside := by intro i x hx; rw [s.outside i x hx,t.outside i x hx,sub_self]
+  overlap := by
+    intro i j x hi hj
+    rw [s.overlap i j x hi hj,t.overlap i j x hi hj]
+    ring
+
+private def linePushforward {X : Type uX} [TopologicalSpace X] {a : Atlas ℂ X}
+    {ι : Type uI} {κ : Type uJ} {L : LineTransition a ι} {M : LineTransition a κ}
+    (e : LineIso L M) (s : LineSection L) : LineSection M := by
+  classical
+  letI := a.charts
+  let c (j : κ) (x : X) := if x ∈ M.domain j then
+    e.coefficient j (L.cover x).choose x*s.coefficient (L.cover x).choose x else 0
+  have hc (j : κ) (i : ι) (x : X) (hj : x ∈ M.domain j) (hi : x ∈ L.domain i) :
+      c j x = e.coefficient j i x*s.coefficient i x := by
+    dsimp only [c]
+    rw [if_pos hj,s.overlap (L.cover x).choose i x (L.cover x).choose_spec hi,← mul_assoc]
+    have he := e.overlap j j (L.cover x).choose i x hj hj (L.cover x).choose_spec hi
+    rw [M.self j x hj,one_mul] at he
+    rw [he]
+  refine ⟨c,?_,?_,?_⟩
+  · intro j x hx
+    obtain ⟨i,hi⟩ := L.cover x
+    have hh := ((e.holomorphic j i).contMDiffAt
+      ((M.domain j).isOpen.inter (L.domain i).isOpen |>.mem_nhds ⟨hx,hi⟩)).mul
+      ((s.holomorphic i).contMDiffAt ((L.domain i).isOpen.mem_nhds hi))
+    apply ContMDiffAt.contMDiffWithinAt
+    apply hh.congr_of_eventuallyEq
+    filter_upwards [(M.domain j).isOpen.mem_nhds hx,(L.domain i).isOpen.mem_nhds hi] with y hy hj
+    exact hc j i y hy hj
+  · intro j x hx
+    exact if_neg hx
+  · intro j h x hj hh
+    obtain ⟨i,hi⟩ := L.cover x
+    rw [hc j i x hj hi,hc h i x hh hi]
+    have he := e.overlap j h i i x hj hh hi hi
+    rw [L.self i x hi,mul_one] at he
+    rw [he,mul_assoc]
+
+private theorem linePushforward_coefficient {X : Type uX} [TopologicalSpace X] {a : Atlas ℂ X}
+    {ι : Type uI} {κ : Type uJ} {L : LineTransition a ι} {M : LineTransition a κ}
+    (e : LineIso L M) (s : LineSection L) (j : κ) (i : ι) (x : X)
+    (hj : x ∈ M.domain j) (hi : x ∈ L.domain i) :
+    (linePushforward e s).coefficient j x = e.coefficient j i x*s.coefficient i x := by
+  classical
+  change (if x ∈ M.domain j then _ else 0) = _
+  rw [if_pos hj,s.overlap (L.cover x).choose i x (L.cover x).choose_spec hi,← mul_assoc]
+  have he := e.overlap j j (L.cover x).choose i x hj hj (L.cover x).choose_spec hi
+  rw [M.self j x hj,one_mul] at he
+  rw [he]
+
+private theorem sphereSection_analytic (k : ℤ) (s : LineSection (sphereLine k)) (b : Bool) :
+    Differentiable ℂ (s.coefficient b ∘ RiemannSphere.standardCharts.affineMap b) := by
+  intro z
+  have hm : RiemannSphere.standardCharts.affineMap b z ∈ (sphereLine k).domain b := by
+    change RiemannSphere.standardCharts.affineMap b z ∈ ((sphereLine k).domain b : Set RiemannSphere)
+    rw [sphereLine_domain_chart,TwoAffineCharts.parametrization_target]
+    exact Set.mem_range_self z
+  have hh := (s.holomorphic b).contMDiffAt ((sphereLine k).domain b |>.isOpen.mem_nhds hm)
+  exact (hh.comp z ((RiemannSphere.standardCharts.affineMap_holomorphic b).of_le
+    (by norm_num : (1 : ℕ∞ω) ≤ ω)).contMDiffAt).contDiffAt.differentiableAt (by norm_num)
+
+private theorem sphereSection_polynomial (k : ℤ) (hk : -1 ≤ k)
+    (s : LineSection (sphereLine k)) :
+    ∃ p : Polynomial ℂ, PolynomialDegreeLE p k ∧
+      ∀ z : ℂ, s.coefficient false z = p.eval z := by
+  let F (z : ℂ) := s.coefficient false z
+  let G (ξ : ℂ) := s.coefficient true (RiemannSphere.infinityParametrization ξ)
+  have hF : Differentiable ℂ F := sphereSection_analytic k s false
+  have hG : AnalyticAt ℂ G 0 := (sphereSection_analytic k s true).analyticAt 0
+  have he : ∀ᶠ z in cocompact ℂ, F z = z^k * G z⁻¹ := by
+    filter_upwards [tendsto_norm_cocompact_atTop.eventually_gt_atTop 0] with z hz
+    have hn : z ≠ 0 := norm_pos_iff.mp hz
+    have hs := s.overlap false true (z : RiemannSphere) (OnePoint.coe_ne_infty z)
+      (by simpa [sphereLine] using hn)
+    simpa [F,G,sphereLine,sphereFiniteCoordinate,RiemannSphere.infinityParametrization,inv_ne_zero hn] using hs
+  by_cases hn : k = -1
+  · subst k
+    have hzero := entire_zero_of_negative_infinity hF hG (by simpa only [zpow_neg_one] using he)
+    exact ⟨0,Or.inl rfl,fun z => by simpa using hzero z⟩
+  · have hnonneg : 0 ≤ k := by omega
+    obtain ⟨p,hp,hval⟩ := entire_polynomial_of_infinity k.toNat hF hG
+      (by simpa only [← zpow_natCast,Int.toNat_of_nonneg hnonneg] using he)
+    exact ⟨p,Or.inr (by omega),hval⟩
+
+/-- The difference of two sphere torsor sections is a unique polynomial of bounded degree. -/
+theorem sphere_torsor_polynomial_freedom {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s t : TorsorSection T) :
+    ∃! p : Polynomial ℂ, PolynomialDegreeLE p k ∧
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z * (t.coefficient i z-s.coefficient i z) = p.eval z := by
+  obtain ⟨p,hp,hval⟩ := sphereSection_polynomial k hk (linePushforward e (torsorDifference s t))
+  have he (i : ι) (z : ℂ) (hz : (z : RiemannSphere) ∈ L.domain i) :
+      e.coefficient false i z*(t.coefficient i z-s.coefficient i z) = p.eval z := by
+    rw [← hval z]
+    exact (linePushforward_coefficient e (torsorDifference s t) false i z (OnePoint.coe_ne_infty z) hz).symm
+  refine ⟨p,⟨hp,he⟩,?_⟩
+  intro q hq
+  apply Polynomial.funext
+  intro z
+  obtain ⟨i,hi⟩ := L.cover (z : RiemannSphere)
+  exact (hq.2 i z hi).symm.trans (he i z hi)
+
+
+private theorem sphere_eqOn_of_finite {U : Set RiemannSphere} (hU : IsOpen U)
+    {f g : RiemannSphere → ℂ} (hf : ContinuousOn f U) (hg : ContinuousOn g U)
+    (he : ∀ z : ℂ, (z : RiemannSphere) ∈ U → f z = g z) : EqOn f g U := by
+  have hh : EqOn f g (U ∩ Set.range ((↑) : ℂ → RiemannSphere)) := by
+    rintro x ⟨hx,z,rfl⟩
+    exact he z hx
+  exact hh.of_subset_closure hf hg Set.inter_subset_left
+    (OnePoint.denseRange_coe.open_subset_closure_inter hU)
+
+/-- Sphere torsor sections with homogeneous line of degree minus one are unique. -/
+theorem sphere_torsor_negativeOne_unique {ι : Type uI}
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine (-1)))
+    (T : AffineLineTorsor L) (s t : TorsorSection T) :
+    ∀ i, EqOn (s.coefficient i) (t.coefficient i) (L.domain i) := by
+  obtain ⟨p,⟨hp,he⟩,_⟩ := sphere_torsor_polynomial_freedom (-1) le_rfl L e T s t
+  have hp0 : p = 0 := hp.elim id (fun hp => False.elim (by have := Int.natCast_nonneg p.natDegree; omega))
+  subst p
+  intro i
+  apply sphere_eqOn_of_finite (L.domain i).isOpen (s.holomorphic i).continuousOn (t.holomorphic i).continuousOn
+  intro z hz
+  have h := he i z hz
+  simp only [Polynomial.eval_zero] at h
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left
+    (e.nonzero false i z (OnePoint.coe_ne_infty z) hz))).symm
+
+private def lineIsoInverse {X : Type uX} [TopologicalSpace X] {a : Atlas ℂ X}
+    {ι : Type uI} {κ : Type uJ} {L : LineTransition a ι} {M : LineTransition a κ}
+    (e : LineIso L M) : LineIso M L where
+  coefficient := fun i j x => (e.coefficient j i x)⁻¹
+  holomorphic := by
+    let := a.charts
+    intro i j
+    rw [Set.inter_comm]
+    exact (e.holomorphic j i).inv₀ (fun x hx => e.nonzero j i x hx.1 hx.2)
+  nonzero := fun i j x hi hj => inv_ne_zero (e.nonzero j i x hj hi)
+  overlap := by
+    intro i h j k x hi hh hj hk
+    have hn := e.nonzero j i x hj hi
+    have hn' := e.nonzero k h x hk hh
+    have he := e.overlap j k i h x hj hk hi hh
+    field_simp
+    linear_combination -he
+
+private def torsorAddSection {X : Type uX} [TopologicalSpace X] {a : Atlas ℂ X}
+    {ι : Type uI} {L : LineTransition a ι} {T : AffineLineTorsor L}
+    (s : TorsorSection T) (v : LineSection L) : TorsorSection T where
+  coefficient := fun i x => s.coefficient i x+v.coefficient i x
+  holomorphic := by
+    let := a.charts
+    exact fun i => (s.holomorphic i).add (v.holomorphic i)
+  outside := by intro i x hx; rw [s.outside i x hx,v.outside i x hx,add_zero]
+  overlap := by
+    intro i j x hi hj
+    rw [s.overlap i j x hi hj,v.overlap i j x hi hj]
+    ring
+
+private theorem torsorSection_eq_of_finite {ι : Type uI}
+    {L : LineTransition sphereAtlas ι} {T : AffineLineTorsor L}
+    (s t : TorsorSection T)
+    (he : ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i → s.coefficient i z = t.coefficient i z) : s = t := by
+  have hall (i : ι) : s.coefficient i = t.coefficient i := by
+    funext x
+    by_cases hx : x ∈ L.domain i
+    · exact sphere_eqOn_of_finite (L.domain i).isOpen (s.holomorphic i).continuousOn
+        (t.holomorphic i).continuousOn (he i) hx
+    · rw [s.outside i x hx,t.outside i x hx]
+  have hcoeff : s.coefficient = t.coefficient := funext hall
+  cases s
+  cases t
+  cases hcoeff
+  rfl
+
+/-- Adding a polynomial section gives a unique translated torsor section. -/
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z := by
+  clear hk
+  let v := linePushforward (lineIsoInverse e) (spherePolynomialSection k p hp)
+  let t := torsorAddSection s v
+  have ht (i : ι) (z : ℂ) (hz : (z : RiemannSphere) ∈ L.domain i) :
+      e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z := by
+    change e.coefficient false i z*(s.coefficient i z+v.coefficient i z-s.coefficient i z)=p.eval z
+    rw [add_sub_cancel_left]
+    rw [linePushforward_coefficient (lineIsoInverse e) _ i false z hz (OnePoint.coe_ne_infty z)]
+    change e.coefficient false i z*((e.coefficient false i z)⁻¹ * _) = _
+    rw [mul_inv_cancel_left₀ (e.nonzero false i z (OnePoint.coe_ne_infty z) hz),spherePolynomialSection_finite]
+  refine ⟨t,ht,?_⟩
+  intro t' ht'
+  apply torsorSection_eq_of_finite t' t
+  intro i z hz
+  have he := (ht' i z hz).trans (ht i z hz).symm
+  have hh := mul_left_cancel₀ (e.nonzero false i z (OnePoint.coe_ne_infty z) hz) he
+  linear_combination hh
+
+
+/-- The difference of two degree-zero sphere torsor sections is a unique constant. -/
+theorem sphere_torsor_zero_constant {ι : Type uI}
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine 0))
+    (T : AffineLineTorsor L) (s t : TorsorSection T) :
+    ∃! c : ℂ, ∀ i x, x ∈ L.domain i → ∀ j, x ∈ (sphereLine 0).domain j →
+      e.coefficient j i x * (t.coefficient i x-s.coefficient i x) = c := by
+  obtain ⟨p,⟨hp,he⟩,_⟩ := sphere_torsor_polynomial_freedom 0 (by omega) L e T s t
+  have hd : p.natDegree ≤ 0 := by rcases hp with rfl | hp <;> simp_all
+  have hpC := Polynomial.eq_C_of_natDegree_le_zero hd
+  have hc (i : ι) (x : RiemannSphere) (hi : x ∈ L.domain i)
+      (j : Bool) (hj : x ∈ (sphereLine 0).domain j) :
+      e.coefficient j i x*(t.coefficient i x-s.coefficient i x)=p.coeff 0 := by
+    have hh := (e.holomorphic j i).mul
+      (((t.holomorphic i).sub (s.holomorphic i)).mono Set.inter_subset_right)
+    apply sphere_eqOn_of_finite ((sphereLine 0).domain j |>.isOpen.inter (L.domain i).isOpen)
+      hh.continuousOn continuousOn_const (f := fun x => e.coefficient j i x*(t.coefficient i x-s.coefficient i x))
+      (fun z hz => ?_) ⟨hj,hi⟩
+    have hcoef := e.overlap j false i i z hz.1 (OnePoint.coe_ne_infty z) hz.2 hz.2
+    rw [L.self i z hz.2,mul_one] at hcoef
+    have hchange : (sphereLine 0).change j false z = 1 := by cases j <;> simp [sphereLine]
+    rw [hchange,one_mul] at hcoef
+    rw [hcoef,he i z hz.2,hpC,Polynomial.eval_C,Polynomial.coeff_C_zero]
+  refine ⟨p.coeff 0,hc,?_⟩
+  intro c hc'
+  obtain ⟨i,hi⟩ := L.cover ((0 : ℂ) : RiemannSphere)
+  exact (hc' i ((0 : ℂ) : RiemannSphere) hi false (OnePoint.coe_ne_infty 0)).symm.trans (hc i ((0 : ℂ) : RiemannSphere) hi false (OnePoint.coe_ne_infty 0))
+
+/-- An additive cocycle on the plane has a solution vanishing to order one at infinity. -/
+theorem planar_negativeOne_cousin {ι : Type uI} {U : ι → Set ℂ}
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ z, ∃ i, z ∈ U i)
+    {h : ι → ι → ℂ → ℂ} (hh : ∀ i j, AnalyticOnNhd ℂ (h i j) (U i ∩ U j))
+    (hc : ∀ i j k z, z ∈ U i → z ∈ U j → z ∈ U k → h i j z+h j k z=h i k z)
+    (i₀ : ι) {R : ℝ} (hR : 0 < R) (hRU : (Metric.ball (0:ℂ) R)ᶜ ⊆ U i₀) :
+    Nonempty (HolomorphicCousin.NegativeOneCocycleSolution U h i₀ R) :=
+  HolomorphicCousin.exists_negativeOne_holomorphic_cocycle_solution hU hcover hh hc i₀ hR hRU
+
+/-- An additive cocycle on the plane has a solution normalized to vanish at infinity. -/
+theorem planar_normalized_cousin {ι : Type uI} {U : ι → Set ℂ}
+    (hU : ∀ i, IsOpen (U i)) (hcover : ∀ z, ∃ i, z ∈ U i)
+    {h : ι → ι → ℂ → ℂ} (hh : ∀ i j, AnalyticOnNhd ℂ (h i j) (U i ∩ U j))
+    (hc : ∀ i j k z, z ∈ U i → z ∈ U j → z ∈ U k → h i j z+h j k z=h i k z)
+    (i₀ : ι) {R : ℝ} (hR : 0 < R) (hRU : (Metric.ball (0:ℂ) R)ᶜ ⊆ U i₀) :
+    Nonempty (HolomorphicCousin.NormalizedCocycleSolution U h i₀ R) :=
+  HolomorphicCousin.exists_normalized_holomorphic_cocycle_solution hU hcover hh hc i₀ hR hRU
+
+
+private theorem sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
+    (hf : AnalyticAt ℂ (f ∘ RiemannSphere.standardCharts.affineMap b) z) :
+    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f
+      (RiemannSphere.standardCharts.affineMap b z) := by
+  let c := RiemannSphere.standardCharts.parametrization b
+  have hm : c.symm ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
+    IsManifold.subset_maximalAtlas (Set.mem_range_self b)
+  have hz : z ∈ c.source := Set.mem_univ z
+  have hi := contMDiffAt_of_mem_maximalAtlas hm (c.map_source hz)
+  have hh : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
+      (f ∘ RiemannSphere.standardCharts.affineMap b) (c.symm (c z)) := by
+    rw [c.left_inv hz]
+    exact hf.contDiffAt.contMDiffAt
+  apply (hh.comp (c z) hi).congr_of_eventuallyEq
+  filter_upwards [c.open_target.mem_nhds (c.map_source hz)] with x hx
+  exact (congrArg f (c.right_inv hx)).symm
+
+private theorem sphere_affine_analyticOn {U : Set RiemannSphere} (hU : IsOpen U)
+    {f : RiemannSphere → ℂ} (hf : HolOn sphereAtlas.charts complexCharts f U) (b : Bool) :
+    AnalyticOnNhd ℂ (f ∘ RiemannSphere.standardCharts.affineMap b)
+      (RiemannSphere.standardCharts.affineMap b ⁻¹' U) := by
+  apply (Complex.analyticOnNhd_iff_differentiableOn
+    (hU.preimage (RiemannSphere.standardCharts.affineMap_holomorphic b).continuous)).mpr
+  exact (hf.comp (RiemannSphere.standardCharts.affineMap_holomorphic b |>.of_le
+    (by norm_num : (1 : ℕ∞ω) ≤ ω)).contMDiffOn (fun _ hz => hz)).contDiffOn.differentiableOn (by norm_num)
+
+private theorem sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
+    (hg : AnalyticAt ℂ g 0) (h0 : f OnePoint.infty = g 0)
+    (he : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), f (RiemannSphere.infinityParametrization ξ) = g ξ) :
+    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f OnePoint.infty := by
+  have he' : (f ∘ RiemannSphere.infinityParametrization) =ᶠ[𝓝 (0 : ℂ)] g := by
+    rw [Filter.EventuallyEq,← nhdsNE_sup_pure 0, Filter.eventually_sup]
+    exact ⟨he,by simpa using h0⟩
+  have hh := sphere_at_of_affine true 0 f (hg.congr he'.symm)
+  simpa only [TwoAffineCharts.affineMap,RiemannSphere.standardCharts,↓reduceIte,
+    RiemannSphere.infinityParametrization_zero] using hh
+
+
+/-- An affine line torsor on the sphere of degree at least minus one has a holomorphic section. -/
+theorem sphere_torsor_exists {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) : Nonempty (TorsorSection T) := by
+  classical
+  let U (i : ι) : Set ℂ := ((↑) : ℂ → RiemannSphere) ⁻¹' L.domain i
+  let h (i j : ι) (z : ℂ) := e.coefficient false i z*T.shift i j z
+  have hU (i : ι) : IsOpen (U i) := (L.domain i).isOpen.preimage OnePoint.continuous_coe
+  have hcover (z : ℂ) : ∃ i, z ∈ U i := L.cover (z : RiemannSphere)
+  have hef (i : ι) : AnalyticOnNhd ℂ (fun z : ℂ => e.coefficient false i z) (U i) := by
+    intro z hz
+    exact sphere_affine_analyticOn ((sphereLine k).domain false |>.isOpen.inter (L.domain i).isOpen)
+      (e.holomorphic false i) false z ⟨OnePoint.coe_ne_infty z,hz⟩
+  have htf (i j : ι) : AnalyticOnNhd ℂ (fun z : ℂ => T.shift i j z) (U i ∩ U j) :=
+    sphere_affine_analyticOn ((L.domain i).isOpen.inter (L.domain j).isOpen) (T.holomorphic i j) false
+  have eftrans (i j : ι) (z : ℂ) (hi : z ∈ U i) (hj : z ∈ U j) :
+      e.coefficient false i z*L.change i j z = e.coefficient false j z := by
+    simpa only [sphereLine,↓reduceIte,one_mul] using
+      e.overlap false false i j z (OnePoint.coe_ne_infty z) (OnePoint.coe_ne_infty z) hi hj
+  have hh (i j : ι) : AnalyticOnNhd ℂ (h i j) (U i ∩ U j) :=
+    (hef i |>.mono Set.inter_subset_left).mul (htf i j)
+  have hc (i j l : ι) (z : ℂ) (hi : z ∈ U i) (hj : z ∈ U j) (hl : z ∈ U l) :
+      h i j z+h j l z=h i l z := by
+    dsimp only [h]
+    rw [← eftrans i j z hi hj]
+    calc
+      _ = e.coefficient false i z*(T.shift i j z+L.change i j z*T.shift j l z) := by ring
+      _ = _ := congrArg (fun w => e.coefficient false i z*w) (T.cocycle i j l z hi hj hl)
+  obtain ⟨i₀,hi₀⟩ := L.cover OnePoint.infty
+  have hInfinity : U i₀ ∈ cocompact ℂ := by
+    have ht : Tendsto ((↑) : ℂ → RiemannSphere) (cocompact ℂ) (𝓝 OnePoint.infty) := by
+      simpa only [Filter.coclosedCompact_eq_cocompact] using (OnePoint.tendsto_coe_infty (X := ℂ))
+    exact ht ((L.domain i₀).isOpen.mem_nhds hi₀)
+  rw [← Metric.cobounded_eq_cocompact] at hInfinity
+  obtain ⟨R₀,_,hR₀⟩ := (Metric.hasBasis_cobounded_compl_ball (0 : ℂ)).mem_iff.mp hInfinity
+  let R : ℝ := max R₀ 1
+  have hR : 0 < R := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+  have hRU : (Metric.ball (0 : ℂ) R)ᶜ ⊆ U i₀ := by
+    intro z hz
+    exact hR₀ (fun hn => hz (Metric.ball_subset_ball (le_max_left _ _) hn))
+  obtain ⟨s⟩ := planar_negativeOne_cousin hU hcover hh hc i₀ hR hRU
+  let q (i : ι) (z : ℂ) := s.localPart i z / e.coefficient false i z
+  have hq (i : ι) : AnalyticOnNhd ℂ (q i) (U i) :=
+    (s.local_analytic i).div (hef i) (fun z hz => e.nonzero false i z (OnePoint.coe_ne_infty z) hz)
+  have hqover (i j : ι) (z : ℂ) (hi : z ∈ U i) (hj : z ∈ U j) :
+      q i z = L.change i j z*q j z+T.shift i j z := by
+    have hn := e.nonzero false i z (OnePoint.coe_ne_infty z) hi
+    have hn' := e.nonzero false j z (OnePoint.coe_ne_infty z) hj
+    have hs := s.equation i j z hi hj
+    change s.localPart i z-s.localPart j z=e.coefficient false i z*T.shift i j z at hs
+    have ht := eftrans i j z hi hj
+    dsimp only [q]
+    field_simp
+    linear_combination e.coefficient false j z*hs - s.localPart j z*ht
+  let m := (k+1).toNat
+  have hm : (m : ℤ) = k+1 := Int.toNat_of_nonneg (by omega)
+  let d (ξ : ℂ) := ξ^m*s.infinityPart ξ /
+    e.coefficient true i₀ (RiemannSphere.infinityParametrization ξ)
+  have hzchart : RiemannSphere.standardCharts.affineMap true (0 : ℂ) = OnePoint.infty :=
+    RiemannSphere.infinityParametrization_zero
+  have hd : AnalyticAt ℂ d 0 := by
+    apply ((analyticAt_id.pow m).mul (s.infinity_analytic 0 (Metric.mem_ball_self (inv_pos.mpr hR)))).div
+    · exact sphere_affine_analyticOn ((sphereLine k).domain true |>.isOpen.inter (L.domain i₀).isOpen)
+        (e.holomorphic true i₀) true 0 ⟨by simp [hzchart,sphereLine],by
+          change RiemannSphere.standardCharts.affineMap true 0 ∈ L.domain i₀
+          rw [hzchart]
+          exact hi₀⟩
+    · simpa only [RiemannSphere.infinityParametrization_zero] using
+        e.nonzero true i₀ OnePoint.infty (by simp [sphereLine]) hi₀
+  have hqd (z : ℂ) (hz : R < ‖z‖) : q i₀ z = d z⁻¹ := by
+    have hn : z ≠ 0 := norm_pos_iff.mp (hR.trans hz)
+    have hi : z ∈ U i₀ := hRU (by simpa using (not_lt.mpr hz.le))
+    have ht := e.overlap false true i₀ i₀ z (OnePoint.coe_ne_infty z)
+      (by simpa [sphereLine] using hn) hi hi
+    rw [L.self i₀ z hi,mul_one] at ht
+    change e.coefficient false i₀ z=z^k*e.coefficient true i₀ z at ht
+    dsimp only [q,d]
+    rw [s.atInfinity z hz,ht,RiemannSphere.infinityParametrization_of_ne (inv_ne_zero hn),inv_inv]
+    rw [← zpow_natCast,hm,zpow_add₀ (inv_ne_zero hn),zpow_one,inv_zpow]
+    ring
+  let g (i : ι) (ξ : ℂ) := L.change i i₀ (RiemannSphere.infinityParametrization ξ)*d ξ+
+    T.shift i i₀ (RiemannSphere.infinityParametrization ξ)
+  have hg (i : ι) (hi : OnePoint.infty ∈ L.domain i) : AnalyticAt ℂ (g i) 0 := by
+    have hL := sphere_affine_analyticOn ((L.domain i).isOpen.inter (L.domain i₀).isOpen)
+      (L.holomorphic i i₀) true 0 (by
+        change RiemannSphere.standardCharts.affineMap true 0 ∈ L.domain i ∧
+          RiemannSphere.standardCharts.affineMap true 0 ∈ L.domain i₀
+        rw [hzchart]
+        exact ⟨hi,hi₀⟩)
+    have hT := sphere_affine_analyticOn ((L.domain i).isOpen.inter (L.domain i₀).isOpen)
+      (T.holomorphic i i₀) true 0 (by
+        change RiemannSphere.standardCharts.affineMap true 0 ∈ L.domain i ∧
+          RiemannSphere.standardCharts.affineMap true 0 ∈ L.domain i₀
+        rw [hzchart]
+        exact ⟨hi,hi₀⟩)
+    exact (hL.mul hd).add hT
+  let c (i : ι) (x : RiemannSphere) := if x ∈ L.domain i then x.elim (g i 0) (q i) else 0
+  have hcfin (i : ι) (z : ℂ) (hz : z ∈ U i) : c i z = q i z := if_pos hz
+  have hchol (i : ι) : HolOn sphereAtlas.charts complexCharts (c i) (L.domain i) := by
+    intro x hx
+    by_cases hxInfinity : x = OnePoint.infty
+    · subst x
+      apply ContMDiffAt.contMDiffWithinAt
+      apply sphere_at_infinity (hg i hx) (if_pos hx)
+      have hni : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), RiemannSphere.infinityParametrization ξ ∈ L.domain i :=
+        mem_nhdsWithin_of_mem_nhds ((RiemannSphere.infinityParametrization_continuous.continuousAt).preimage_mem_nhds
+          (by simpa using (L.domain i).isOpen.mem_nhds hx))
+      have hinv : Tendsto (fun ξ : ℂ => ξ⁻¹) (𝓝[≠] 0) (cocompact ℂ) := by
+        simpa only [Metric.cobounded_eq_cocompact] using (Filter.tendsto_inv₀_nhdsNE_zero (α := ℂ))
+      have hlarge := (tendsto_norm_cocompact_atTop.comp hinv).eventually_gt_atTop R
+      filter_upwards [self_mem_nhdsWithin,hni,hlarge] with ξ hξ hi hξR
+      have hξ : ξ ≠ 0 := hξ
+      rw [RiemannSphere.infinityParametrization_of_ne hξ] at hi ⊢
+      rw [hcfin i ξ⁻¹ hi,hqover i i₀ ξ⁻¹ hi (hRU (by simpa using (not_lt.mpr hξR.le))),hqd ξ⁻¹ hξR,inv_inv]
+      simp only [g,RiemannSphere.infinityParametrization_of_ne hξ]
+    · obtain ⟨z,rfl⟩ := OnePoint.ne_infty_iff_exists.mp hxInfinity
+      apply ContMDiffAt.contMDiffWithinAt
+      apply sphere_at_of_affine false z (c i)
+      apply (hq i z hx).congr
+      filter_upwards [(hU i).mem_nhds hx] with w hw
+      exact (hcfin i w hw).symm
+  refine ⟨⟨c,hchol,?_,?_⟩⟩
+  · intro i x hx
+    exact if_neg hx
+  · intro i j x hi hj
+    have hh := ((L.holomorphic i j).mul ((hchol j).mono Set.inter_subset_right)).add (T.holomorphic i j)
+    apply sphere_eqOn_of_finite ((L.domain i).isOpen.inter (L.domain j).isOpen)
+      ((hchol i).mono Set.inter_subset_left).continuousOn hh.continuousOn (fun z hz => ?_) ⟨hi,hj⟩
+    change c i z = L.change i j z*c j z+T.shift i j z
+    rw [hcfin i z hz.1,hcfin j z hz.2]
+    exact hqover i j z hz.1 hz.2
+
+end ComplexGeometry
+end

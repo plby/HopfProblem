@@ -132,6 +132,25 @@ import Center.Native.Algebra.SquareZeroQuotient
 import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
+import Center.Native.Complex.CoefficientTorsor
+import Center.Native.Complex.CoefficientLine
+import Center.Native.Complex.FirstExtension
+import Center.Native.Complex.SecondExtension
+import Center.Native.Complex.Nondegeneracy
+import Center.Native.Complex.PeriodPlane
+import Center.Native.Complex.PeriodOpenCenter
+import Center.Native.Complex.Freedom
+import Center.Native.Complex.CuspFrame
+import Center.Native.Complex.CuspGauge
+import Center.Native.Complex.CuspInput
+import Center.Native.Complex.Fan
+import Center.Native.Complex.Existence
+import Center.Native.Complex.CuspScope
+import Center.Native.Complex.CuspLift
+import Center.Native.Complex.AnnularComparison
+import Center.Native.Complex.BoundaryClass
+import Center.Native.Complex.CuspReceipt
+import Center.Native.Complex.RelativeAttachment
 import Center.Native.Algebra.MappingTorusTranslations
 import Center.Native.Algebra.SmoothFillingGauge
 import Center.Native.Algebra.NoetherComplement.BaseData
@@ -2381,6 +2400,693 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.scalarLift_finite_marking
 #check @Center.Native.Complex.scalarLift_cusp
 #print axioms Center.Native.Complex.scalarLift_cusp
+
+#check @Center.Native.Complex.CuspRegular
+#print axioms Center.Native.Complex.CuspRegular
+#check @Center.Native.Complex.HomogeneousCondition
+#print axioms Center.Native.Complex.HomogeneousCondition
+#check @Center.Native.Complex.FirstAffineCondition
+#print axioms Center.Native.Complex.FirstAffineCondition
+#check @Center.Native.Complex.nativeCoefficientLine
+#print axioms Center.Native.Complex.nativeCoefficientLine
+#check @Center.Native.Complex.nativeCoefficientFrame
+#print axioms Center.Native.Complex.nativeCoefficientFrame
+#check @Center.Native.Complex.nativeFirstTorsor
+#print axioms Center.Native.Complex.nativeFirstTorsor
+#check @Center.Native.Complex.nativeFirstLocalSolution
+#print axioms Center.Native.Complex.nativeFirstLocalSolution
+#check @Center.Native.Complex.nativeHomogeneousSectionEquiv
+#print axioms Center.Native.Complex.nativeHomogeneousSectionEquiv
+#check @Center.Native.Complex.nativeHomogeneousSectionEquiv_apply
+#print axioms Center.Native.Complex.nativeHomogeneousSectionEquiv_apply
+#check @Center.Native.Complex.nativeFirstSectionEquiv
+#print axioms Center.Native.Complex.nativeFirstSectionEquiv
+#check @Center.Native.Complex.nativeFirstSectionEquiv_apply
+#print axioms Center.Native.Complex.nativeFirstSectionEquiv_apply
+#check @Center.Native.Complex.nativeEllipticCoordinate
+#print axioms Center.Native.Complex.nativeEllipticCoordinate
+#check @Center.Native.Complex.nativeCoefficient_finite_frames
+#print axioms Center.Native.Complex.nativeCoefficient_finite_frames
+#check @Center.Native.Complex.nativeCoefficient_cusp_frame
+#print axioms Center.Native.Complex.nativeCoefficient_cusp_frame
+#check @Center.Native.Complex.nativeCoefficient_frame_overlap
+#print axioms Center.Native.Complex.nativeCoefficient_frame_overlap
+
+/-! ## The coefficient line and its meromorphic frame -/
+
+#check @Center.Native.Complex.nativeDerivativeRatio
+#print axioms Center.Native.Complex.nativeDerivativeRatio
+#check @Center.Native.Complex.nativeAuxiliaryG
+#print axioms Center.Native.Complex.nativeAuxiliaryG
+#check @Center.Native.Complex.nativeAuxiliaryG_holomorphic
+#print axioms Center.Native.Complex.nativeAuxiliaryG_holomorphic
+#check @Center.Native.Complex.nativeAuxiliaryG_orders
+#print axioms Center.Native.Complex.nativeAuxiliaryG_orders
+#check @Center.Native.Complex.nativeAuxiliaryG_automorphy
+#print axioms Center.Native.Complex.nativeAuxiliaryG_automorphy
+#check @Center.Native.Complex.nativeAuxiliaryRoot_exists
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_exists
+#check @Center.Native.Complex.nativeAuxiliaryRoot
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot
+#check @Center.Native.Complex.nativeAuxiliaryRoot_spec
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_spec
+#check @Center.Native.Complex.nativeAuxiliaryRoot_cusp
+#print axioms Center.Native.Complex.nativeAuxiliaryRoot_cusp
+#check @Center.Native.Complex.nativeRootSection
+#print axioms Center.Native.Complex.nativeRootSection
+#check @Center.Native.Complex.nativeRootSection_upstairs
+#print axioms Center.Native.Complex.nativeRootSection_upstairs
+#check @Center.Native.Complex.nativeRootSection_divisor
+#print axioms Center.Native.Complex.nativeRootSection_divisor
+#check @Center.Native.Complex.nativeCoefficientLine_iso
+#print axioms Center.Native.Complex.nativeCoefficientLine_iso
+#check @Center.Native.Complex.nativeCoefficientLine_iso_multiply
+#print axioms Center.Native.Complex.nativeCoefficientLine_iso_multiply
+#check @Center.Native.Complex.nativeCoefficientFrame_holomorphic
+#print axioms Center.Native.Complex.nativeCoefficientFrame_holomorphic
+#check @Center.Native.Complex.nativeCoefficientFrame_at_cusp
+#print axioms Center.Native.Complex.nativeCoefficientFrame_at_cusp
+#check @Center.Native.Complex.nativeCoefficientFrame_descend
+#print axioms Center.Native.Complex.nativeCoefficientFrame_descend
+#check @Center.Native.Complex.nativeCoefficientFrame_unique
+#print axioms Center.Native.Complex.nativeCoefficientFrame_unique
+#check @Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp
+#check @Center.Native.Complex.nativeCoarseCoordinate_onto
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_onto
+
+/-! ## The first affine function -/
+
+#check @Center.Native.Complex.firstAffine_exists_unique
+#print axioms Center.Native.Complex.firstAffine_exists_unique
+#check @Center.Native.Complex.firstAffineFunction
+#print axioms Center.Native.Complex.firstAffineFunction
+#check @Center.Native.Complex.firstAffineFunction_spec
+#print axioms Center.Native.Complex.firstAffineFunction_spec
+#check @Center.Native.Complex.firstAffineFunction_root_sign_independent
+#print axioms Center.Native.Complex.firstAffineFunction_root_sign_independent
+
+/-! ## The normalized second affine function -/
+
+#check @Center.Native.Complex.SecondAffineCondition
+#print axioms Center.Native.Complex.SecondAffineCondition
+#check @Center.Native.Complex.NormalizedSecondAffineCondition
+#print axioms Center.Native.Complex.NormalizedSecondAffineCondition
+#check @Center.Native.Complex.nativeSecondLine
+#print axioms Center.Native.Complex.nativeSecondLine
+#check @Center.Native.Complex.nativeSecondLine_iso
+#print axioms Center.Native.Complex.nativeSecondLine_iso
+#check @Center.Native.Complex.nativeSecondTorsor
+#print axioms Center.Native.Complex.nativeSecondTorsor
+#check @Center.Native.Complex.nativeSecondSectionEquiv
+#print axioms Center.Native.Complex.nativeSecondSectionEquiv
+#check @Center.Native.Complex.secondAffine_exists_normalized_unique
+#print axioms Center.Native.Complex.secondAffine_exists_normalized_unique
+#check @Center.Native.Complex.secondAffineFunction
+#print axioms Center.Native.Complex.secondAffineFunction
+#check @Center.Native.Complex.secondAffineFunction_spec
+#print axioms Center.Native.Complex.secondAffineFunction_spec
+#check @Center.Native.Complex.secondAffine_constant_freedom
+#print axioms Center.Native.Complex.secondAffine_constant_freedom
+#check @Center.Native.Complex.nativeOrbitSaturation
+#print axioms Center.Native.Complex.nativeOrbitSaturation
+#check @Center.Native.Complex.nativeOrbitSaturation_coarse
+#print axioms Center.Native.Complex.nativeOrbitSaturation_coarse
+#check @Center.Native.Complex.nativeCoarseCoordinate_isOpenMap
+#print axioms Center.Native.Complex.nativeCoarseCoordinate_isOpenMap
+#check @Center.Native.Complex.nativeCoarseCusp_neighborhood
+#print axioms Center.Native.Complex.nativeCoarseCusp_neighborhood
+#check @Center.Native.Complex.nativeCuspRegular_sub
+#print axioms Center.Native.Complex.nativeCuspRegular_sub
+#check @Center.Native.Complex.nativeCuspRegular_of_constant_high
+#print axioms Center.Native.Complex.nativeCuspRegular_of_constant_high
+#check @Center.Native.Complex.nativeCoefficientFrame_nonzero
+#print axioms Center.Native.Complex.nativeCoefficientFrame_nonzero
+#check @Center.Native.Complex.nativeCoefficientFrame_generators
+#print axioms Center.Native.Complex.nativeCoefficientFrame_generators
+#check @Center.Native.Complex.nativeCuspRegular_of_sphere_germ
+#print axioms Center.Native.Complex.nativeCuspRegular_of_sphere_germ
+
+/-! ## The native discriminant and its minimum -/
+
+#check @Center.Native.Complex.nativeDiscriminant
+#print axioms Center.Native.Complex.nativeDiscriminant
+#check @Center.Native.Complex.discriminant_transform_invariant
+#print axioms Center.Native.Complex.discriminant_transform_invariant
+#check @Center.Native.Complex.nativeDiscriminant_invariant
+#print axioms Center.Native.Complex.nativeDiscriminant_invariant
+#check @Center.Native.Complex.coarseDiscriminant
+#print axioms Center.Native.Complex.coarseDiscriminant
+#check @Center.Native.Complex.coarseDiscriminant_mk
+#print axioms Center.Native.Complex.coarseDiscriminant_mk
+#check @Center.Native.Complex.coarseDiscriminant_continuous
+#print axioms Center.Native.Complex.coarseDiscriminant_continuous
+#check @Center.Native.Complex.nativeDiscriminant_uniform_divergence
+#print axioms Center.Native.Complex.nativeDiscriminant_uniform_divergence
+#check @Center.Native.Complex.coarseDiscriminant_cusp_divergence
+#print axioms Center.Native.Complex.coarseDiscriminant_cusp_divergence
+#check @Center.Native.Complex.nativeDiscriminant_minimum_exists
+#print axioms Center.Native.Complex.nativeDiscriminant_minimum_exists
+#check @Center.Native.Complex.nativeDiscriminantMinimum
+#print axioms Center.Native.Complex.nativeDiscriminantMinimum
+#check @Center.Native.Complex.AdmissibleConstant
+#print axioms Center.Native.Complex.AdmissibleConstant
+#check @Center.Native.Complex.shiftedSecond
+#print axioms Center.Native.Complex.shiftedSecond
+#check @Center.Native.Complex.admissibleConstant_iff
+#print axioms Center.Native.Complex.admissibleConstant_iff
+#check @Center.Native.Complex.admissibleConstant_nonempty_open
+#print axioms Center.Native.Complex.admissibleConstant_nonempty_open
+
+/-! ## The native period plane -/
+
+#check @Center.Native.Complex.nativeMatrixInput
+#print axioms Center.Native.Complex.nativeMatrixInput
+#check @Center.Native.Complex.constructedPeriodInput
+#print axioms Center.Native.Complex.constructedPeriodInput
+#check @Center.Native.Complex.constructedQuotientFrame
+#print axioms Center.Native.Complex.constructedQuotientFrame
+#check @Center.Native.Complex.constructedPeriodInput_kernel
+#print axioms Center.Native.Complex.constructedPeriodInput_kernel
+#check @Center.Native.Complex.constructedPeriodInput_equivariant
+#print axioms Center.Native.Complex.constructedPeriodInput_equivariant
+#check @Center.Native.Complex.constructedPeriodInput_indefinite
+#print axioms Center.Native.Complex.constructedPeriodInput_indefinite
+#check @Center.Native.Complex.constructedPeriodInput_stabilizer
+#print axioms Center.Native.Complex.constructedPeriodInput_stabilizer
+#check @Center.Native.Complex.firstAffineFunction_fixed_values
+#print axioms Center.Native.Complex.firstAffineFunction_fixed_values
+#check @Center.Native.Complex.finite_quotient_characters
+#print axioms Center.Native.Complex.finite_quotient_characters
+
+/-! ## The native open-center atlas and complex fibres -/
+
+#check @Center.Native.Complex.constructedOpenAtlas
+#print axioms Center.Native.Complex.constructedOpenAtlas
+#check @Center.Native.Complex.constructedOpen_smooth
+#print axioms Center.Native.Complex.constructedOpen_smooth
+#check @Center.Native.Complex.constructedOpen_projection
+#print axioms Center.Native.Complex.constructedOpen_projection
+#check @Center.Native.Complex.constructedDeck_holomorphic
+#print axioms Center.Native.Complex.constructedDeck_holomorphic
+#check @Center.Native.Complex.constructedCoarseCoordinate
+#print axioms Center.Native.Complex.constructedCoarseCoordinate
+#check @Center.Native.Complex.constructedCoarseCoordinate_mk
+#print axioms Center.Native.Complex.constructedCoarseCoordinate_mk
+#check @Center.Native.Complex.constructedCoarseCoordinate_biholomorphic
+#print axioms Center.Native.Complex.constructedCoarseCoordinate_biholomorphic
+#check @Center.Native.Complex.NativeOpenFibre
+#print axioms Center.Native.Complex.NativeOpenFibre
+#check @Center.Native.Complex.nativeOpenFibreTopology
+#print axioms Center.Native.Complex.nativeOpenFibreTopology
+#check @Center.Native.Complex.nativeOpenFibreHomeomorph
+#print axioms Center.Native.Complex.nativeOpenFibreHomeomorph
+#check @Center.Native.Complex.nativeOpenFibreHomeomorph_mk
+#print axioms Center.Native.Complex.nativeOpenFibreHomeomorph_mk
+#check @Center.Native.Complex.nativeOpenFibre_complex
+#print axioms Center.Native.Complex.nativeOpenFibre_complex
+
+/-! ## Uniqueness and exact freedom of the graph functions -/
+
+#check @Center.Native.Complex.normalized_graph_canonicity
+#print axioms Center.Native.Complex.normalized_graph_canonicity
+#check @Center.Native.Complex.graph_freedom_exact
+#print axioms Center.Native.Complex.graph_freedom_exact
+
+/-! ## Native logarithmic periods on a common cusp disc -/
+
+#check @Center.Native.Complex.NativeCuspData
+#print axioms Center.Native.Complex.NativeCuspData
+#check @Center.Native.Complex.nativeCuspData
+#print axioms Center.Native.Complex.nativeCuspData
+#check @Center.Native.Complex.nativeCuspCorrection
+#print axioms Center.Native.Complex.nativeCuspCorrection
+#check @Center.Native.Complex.nativeLogPeriodMatrix
+#print axioms Center.Native.Complex.nativeLogPeriodMatrix
+#check @Center.Native.Complex.nativeLogPeriod_original_columns
+#print axioms Center.Native.Complex.nativeLogPeriod_original_columns
+#check @Center.Native.Complex.nativeLogPeriod_shift
+#print axioms Center.Native.Complex.nativeLogPeriod_shift
+#check @Center.Native.Complex.nativeLogPeriod_exponential
+#print axioms Center.Native.Complex.nativeLogPeriod_exponential
+#check @Center.Native.Complex.NativeCuspData.mk
+#print axioms Center.Native.Complex.NativeCuspData.mk
+#check @Center.Native.Complex.NativeCuspData.radius
+#print axioms Center.Native.Complex.NativeCuspData.radius
+#check @Center.Native.Complex.NativeCuspData.positive
+#print axioms Center.Native.Complex.NativeCuspData.positive
+#check @Center.Native.Complex.NativeCuspData.less_one
+#print axioms Center.Native.Complex.NativeCuspData.less_one
+#check @Center.Native.Complex.NativeCuspData.h
+#print axioms Center.Native.Complex.NativeCuspData.h
+#check @Center.Native.Complex.NativeCuspData.m
+#print axioms Center.Native.Complex.NativeCuspData.m
+#check @Center.Native.Complex.NativeCuspData.b
+#print axioms Center.Native.Complex.NativeCuspData.b
+#check @Center.Native.Complex.NativeCuspData.h_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.h_holomorphic
+#check @Center.Native.Complex.NativeCuspData.m_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.m_holomorphic
+#check @Center.Native.Complex.NativeCuspData.b_holomorphic
+#print axioms Center.Native.Complex.NativeCuspData.b_holomorphic
+#check @Center.Native.Complex.NativeCuspData.normalized
+#print axioms Center.Native.Complex.NativeCuspData.normalized
+#check @Center.Native.Complex.NativeCuspData.expansion
+#print axioms Center.Native.Complex.NativeCuspData.expansion
+
+/-! ## The native affine cusp gauge -/
+
+#check @Center.Native.Complex.nativeNilpotentOperator
+#print axioms Center.Native.Complex.nativeNilpotentOperator
+#check @Center.Native.Complex.nativeNilpotentOperator_apply
+#print axioms Center.Native.Complex.nativeNilpotentOperator_apply
+#check @Center.Native.Complex.nativeAffinePolynomial
+#print axioms Center.Native.Complex.nativeAffinePolynomial
+#check @Center.Native.Complex.nativeLogPeriodMap
+#print axioms Center.Native.Complex.nativeLogPeriodMap
+#check @Center.Native.Complex.nativeLogPeriodMap_apply
+#print axioms Center.Native.Complex.nativeLogPeriodMap_apply
+#check @Center.Native.Complex.nativeAffineGauge
+#print axioms Center.Native.Complex.nativeAffineGauge
+#check @Center.Native.Complex.nativeAffineGauge_holomorphic
+#print axioms Center.Native.Complex.nativeAffineGauge_holomorphic
+#check @Center.Native.Complex.nativeAffineGauge_peripheral
+#print axioms Center.Native.Complex.nativeAffineGauge_peripheral
+#check @Center.Native.Complex.nativeCusp_no_constant_real_conjugacy
+#print axioms Center.Native.Complex.nativeCusp_no_constant_real_conjugacy
+
+/-! ## Simultaneous native cusp data -/
+
+#check @Center.Native.Complex.nativeCuspPeriodData
+#print axioms Center.Native.Complex.nativeCuspPeriodData
+#check @Center.Native.Complex.nativeToricCorrection
+#print axioms Center.Native.Complex.nativeToricCorrection
+#check @Center.Native.Complex.nativeCusp_four_clauses
+#print axioms Center.Native.Complex.nativeCusp_four_clauses
+#check @Center.Native.Complex.nativeRegularPeriodMap
+#print axioms Center.Native.Complex.nativeRegularPeriodMap
+#check @Center.Native.Complex.native_quantitative_radius
+#print axioms Center.Native.Complex.native_quantitative_radius
+#check @Center.Native.Complex.NativeCuspInput
+#print axioms Center.Native.Complex.NativeCuspInput
+#check @Center.Native.Complex.nativeCuspInput_exists
+#print axioms Center.Native.Complex.nativeCuspInput_exists
+#check @Center.Native.Complex.nativeCuspInput
+#print axioms Center.Native.Complex.nativeCuspInput
+#check @Center.Native.Complex.NativeCuspInput.mk
+#print axioms Center.Native.Complex.NativeCuspInput.mk
+#check @Center.Native.Complex.NativeCuspInput.radius
+#print axioms Center.Native.Complex.NativeCuspInput.radius
+#check @Center.Native.Complex.NativeCuspInput.positive
+#print axioms Center.Native.Complex.NativeCuspInput.positive
+#check @Center.Native.Complex.NativeCuspInput.less_original
+#print axioms Center.Native.Complex.NativeCuspInput.less_original
+#check @Center.Native.Complex.NativeCuspInput.primitive
+#print axioms Center.Native.Complex.NativeCuspInput.primitive
+#check @Center.Native.Complex.NativeCuspInput.affine_lift
+#print axioms Center.Native.Complex.NativeCuspInput.affine_lift
+#check @Center.Native.Complex.NativeCuspInput.integral_kernel
+#print axioms Center.Native.Complex.NativeCuspInput.integral_kernel
+#check @Center.Native.Complex.NativeCuspInput.real_kernel
+#print axioms Center.Native.Complex.NativeCuspInput.real_kernel
+#check @Center.Native.Complex.NativeCuspInput.marked_frame
+#print axioms Center.Native.Complex.NativeCuspInput.marked_frame
+#check @Center.Native.Complex.NativeCuspInput.untwisted
+#print axioms Center.Native.Complex.NativeCuspInput.untwisted
+#check @Center.Native.Complex.NativeCuspInput.first_order
+#print axioms Center.Native.Complex.NativeCuspInput.first_order
+#check @Center.Native.Complex.NativeCuspInput.gauge
+#print axioms Center.Native.Complex.NativeCuspInput.gauge
+#check @Center.Native.Complex.NativeCuspInput.exponential
+#print axioms Center.Native.Complex.NativeCuspInput.exponential
+#check @Center.Native.Complex.NativeCuspInput.unit_bound
+#print axioms Center.Native.Complex.NativeCuspInput.unit_bound
+#check @Center.Native.Complex.NativeCuspInput.toric_convention
+#print axioms Center.Native.Complex.NativeCuspInput.toric_convention
+#check @Center.Native.Complex.nativeCusp_logarithmic_disc
+#print axioms Center.Native.Complex.nativeCusp_logarithmic_disc
+#check @Center.Native.Complex.nativeNilpotentOperator_comp_self
+#print axioms Center.Native.Complex.nativeNilpotentOperator_comp_self
+#check @Center.Native.Complex.nativeLogPeriodMap_monodromy
+#print axioms Center.Native.Complex.nativeLogPeriodMap_monodromy
+
+/-! ## The native height-one fan -/
+
+#check @Center.Native.Complex.nativeUpRays
+#print axioms Center.Native.Complex.nativeUpRays
+#check @Center.Native.Complex.nativeDownRays
+#print axioms Center.Native.Complex.nativeDownRays
+#check @Center.Native.Complex.nativeFan_ordered_determinants
+#print axioms Center.Native.Complex.nativeFan_ordered_determinants
+#check @Center.Native.Complex.nativeFaceCone
+#print axioms Center.Native.Complex.nativeFaceCone
+#check @Center.Native.Complex.NativeFanIndex
+#print axioms Center.Native.Complex.NativeFanIndex
+#check @Center.Native.Complex.nativeFanIndexCountable
+#print axioms Center.Native.Complex.nativeFanIndexCountable
+#check @Center.Native.Complex.nativeSmoothFan
+#print axioms Center.Native.Complex.nativeSmoothFan
+#check @Center.Native.Complex.nativeSmoothFan_cones
+#print axioms Center.Native.Complex.nativeSmoothFan_cones
+#check @Center.Native.Complex.nativeFanHeightOne
+#print axioms Center.Native.Complex.nativeFanHeightOne
+#check @Center.Native.Complex.nativeFanShears
+#print axioms Center.Native.Complex.nativeFanShears
+#check @Center.Native.Complex.nativeFan_translation_label
+#print axioms Center.Native.Complex.nativeFan_translation_label
+#check @Center.Native.Complex.nativeFan_translation_full
+#print axioms Center.Native.Complex.nativeFan_translation_full
+#check @Center.Native.Complex.nativeUnits
+#print axioms Center.Native.Complex.nativeUnits
+#check @Center.Native.Complex.native_units_filled_chart_holomorphic
+#print axioms Center.Native.Complex.native_units_filled_chart_holomorphic
+#check @Center.Native.Complex.nativeFan_existing_rays
+#print axioms Center.Native.Complex.nativeFan_existing_rays
+#check @Center.Native.Complex.nativeFan_existing_latticeShift
+#print axioms Center.Native.Complex.nativeFan_existing_latticeShift
+
+/-! ## The native marked period plane -/
+
+#check @Center.Native.Complex.nativeEquivariantPeriodPlane
+#print axioms Center.Native.Complex.nativeEquivariantPeriodPlane
+#check @Center.Native.Complex.nativeEquivariantPeriodPlane_family
+#print axioms Center.Native.Complex.nativeEquivariantPeriodPlane_family
+#check @Center.Native.Complex.nativeMarkedPeriodPlane
+#print axioms Center.Native.Complex.nativeMarkedPeriodPlane
+#check @Center.Native.Complex.nativeMarkedPeriodPlane_marking
+#print axioms Center.Native.Complex.nativeMarkedPeriodPlane_marking
+#check @Center.Native.Complex.native_period_plane_exists
+#print axioms Center.Native.Complex.native_period_plane_exists
+
+/-! ## Cusp asymptotics and radial nonholomorphy -/
+
+#check @Center.Native.Complex.nativeRadialBaseChange
+#print axioms Center.Native.Complex.nativeRadialBaseChange
+#check @Center.Native.Complex.nativeRadialBaseChange_not_holomorphic
+#print axioms Center.Native.Complex.nativeRadialBaseChange_not_holomorphic
+#check @Center.Native.Complex.nativeNilpotent_indefinite
+#print axioms Center.Native.Complex.nativeNilpotent_indefinite
+#check @Center.Native.Complex.nativeSymmetricPeriod_cusp
+#print axioms Center.Native.Complex.nativeSymmetricPeriod_cusp
+
+/-! ## Complex cusp polynomial and affine lift -/
+
+#check @Center.Native.Complex.nativeCuspPolynomial
+#print axioms Center.Native.Complex.nativeCuspPolynomial
+#check @Center.Native.Complex.nativeCuspPolynomial_shift
+#print axioms Center.Native.Complex.nativeCuspPolynomial_shift
+#check @Center.Native.Complex.nativeCuspShift_coordinates
+#print axioms Center.Native.Complex.nativeCuspShift_coordinates
+#check @Center.Native.Complex.nativeCuspShift_nilpotent
+#print axioms Center.Native.Complex.nativeCuspShift_nilpotent
+#check @Center.Native.Complex.cuspCorrection
+#print axioms Center.Native.Complex.cuspCorrection
+#check @Center.Native.Complex.native_logarithmic_frame
+#print axioms Center.Native.Complex.native_logarithmic_frame
+#check @Center.Native.Complex.native_affine_quotient_shift
+#print axioms Center.Native.Complex.native_affine_quotient_shift
+#check @Center.Native.Complex.nativeCuspFirstBlock
+#print axioms Center.Native.Complex.nativeCuspFirstBlock
+#check @Center.Native.Complex.nativeCuspLastBlock
+#print axioms Center.Native.Complex.nativeCuspLastBlock
+#check @Center.Native.Complex.nativeCuspNilpotentBlock
+#print axioms Center.Native.Complex.nativeCuspNilpotentBlock
+#check @Center.Native.Complex.nativeCuspPolynomial_eq
+#print axioms Center.Native.Complex.nativeCuspPolynomial_eq
+#check @Center.Native.Complex.nativeCusp_product_shifts
+#print axioms Center.Native.Complex.nativeCusp_product_shifts
+#check @Center.Native.Complex.nativePeripheralLift_literal
+#print axioms Center.Native.Complex.nativePeripheralLift_literal
+#check @Center.Native.Complex.nativeAffineGauge_vector_formula
+#print axioms Center.Native.Complex.nativeAffineGauge_vector_formula
+#check @Center.Native.Complex.nativeAffineGauge_shift_formula
+#print axioms Center.Native.Complex.nativeAffineGauge_shift_formula
+
+/-! ## Annular comparison of the real periods -/
+
+#check @Center.Native.Complex.nativeSigma
+#print axioms Center.Native.Complex.nativeSigma
+#check @Center.Native.Complex.nativeS
+#print axioms Center.Native.Complex.nativeS
+#check @Center.Native.Complex.nativeVarpi
+#print axioms Center.Native.Complex.nativeVarpi
+#check @Center.Native.Complex.nativeQ
+#print axioms Center.Native.Complex.nativeQ
+#check @Center.Native.Complex.nativeBoundaryMk
+#print axioms Center.Native.Complex.nativeBoundaryMk
+#check @Center.Native.Complex.nativeUncorrectedPeriod
+#print axioms Center.Native.Complex.nativeUncorrectedPeriod
+#check @Center.Native.Complex.nativeCapPeriodPoint
+#print axioms Center.Native.Complex.nativeCapPeriodPoint
+#check @Center.Native.Complex.NativeAnnularParameters
+#print axioms Center.Native.Complex.NativeAnnularParameters
+#check @Center.Native.Complex.nativeAnnularParameters_exists
+#print axioms Center.Native.Complex.nativeAnnularParameters_exists
+#check @Center.Native.Complex.NativeCapAnnulus
+#print axioms Center.Native.Complex.NativeCapAnnulus
+#check @Center.Native.Complex.nativeCapAnnulusTopology
+#print axioms Center.Native.Complex.nativeCapAnnulusTopology
+#check @Center.Native.Complex.nativeCapAnnulusCharts
+#print axioms Center.Native.Complex.nativeCapAnnulusCharts
+#check @Center.Native.Complex.NativeBoundaryAnnulus
+#print axioms Center.Native.Complex.NativeBoundaryAnnulus
+#check @Center.Native.Complex.nativeAnnularCollar
+#print axioms Center.Native.Complex.nativeAnnularCollar
+#check @Center.Native.Complex.nativeCollarAnnulusHomeomorph
+#print axioms Center.Native.Complex.nativeCollarAnnulusHomeomorph
+#check @Center.Native.Complex.nativeCollarAnnulusHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCollarAnnulusHomeomorph_apply
+#check @Center.Native.Complex.nativeAnnularEmbedding
+#print axioms Center.Native.Complex.nativeAnnularEmbedding
+#check @Center.Native.Complex.NativeCuspAnnulus
+#print axioms Center.Native.Complex.NativeCuspAnnulus
+#check @Center.Native.Complex.nativeCuspAnnulusTopology
+#print axioms Center.Native.Complex.nativeCuspAnnulusTopology
+#check @Center.Native.Complex.nativeCuspAnnulusHomeomorph
+#print axioms Center.Native.Complex.nativeCuspAnnulusHomeomorph
+#check @Center.Native.Complex.nativeCuspAnnulusHomeomorph_apply
+#print axioms Center.Native.Complex.nativeCuspAnnulusHomeomorph_apply
+#check @Center.Native.Complex.correctedCuspHeight
+#print axioms Center.Native.Complex.correctedCuspHeight
+#check @Center.Native.Complex.correctedCuspHeight_mk
+#print axioms Center.Native.Complex.correctedCuspHeight_mk
+#check @Center.Native.Complex.correctedNativeRadius
+#print axioms Center.Native.Complex.correctedNativeRadius
+#check @Center.Native.Complex.CorrectedAnnulus
+#print axioms Center.Native.Complex.CorrectedAnnulus
+#check @Center.Native.Complex.correctedAnnulusTopology
+#print axioms Center.Native.Complex.correctedAnnulusTopology
+#check @Center.Native.Complex.correctedAnnulusAtlas
+#print axioms Center.Native.Complex.correctedAnnulusAtlas
+#check @Center.Native.Complex.nativeCuspAnnulusAtlas
+#print axioms Center.Native.Complex.nativeCuspAnnulusAtlas
+#check @Center.Native.Complex.correctedRealPeriodPoint
+#print axioms Center.Native.Complex.correctedRealPeriodPoint
+#check @Center.Native.Complex.nativeRealPeriodPoint
+#print axioms Center.Native.Complex.nativeRealPeriodPoint
+#check @Center.Native.Complex.nativeAnnularComparison
+#print axioms Center.Native.Complex.nativeAnnularComparison
+#check @Center.Native.Complex.nativeAnnularComparison_real_period
+#print axioms Center.Native.Complex.nativeAnnularComparison_real_period
+#check @Center.Native.Complex.nativeAnnularComparison_smooth
+#print axioms Center.Native.Complex.nativeAnnularComparison_smooth
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification_biholomorphic
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification_biholomorphic
+#check @Center.Native.Complex.nativeHolomorphicCuspIdentification_formula
+#print axioms Center.Native.Complex.nativeHolomorphicCuspIdentification_formula
+#check @Center.Native.Complex.nativeBoundaryComparison
+#print axioms Center.Native.Complex.nativeBoundaryComparison
+#check @Center.Native.Complex.nativeBoundaryDelta
+#print axioms Center.Native.Complex.nativeBoundaryDelta
+#check @Center.Native.Complex.nativeCollar_formula
+#print axioms Center.Native.Complex.nativeCollar_formula
+#check @Center.Native.Complex.nativeCollar_original_logarithms
+#print axioms Center.Native.Complex.nativeCollar_original_logarithms
+#check @Center.Native.Complex.nativeAnnular_coordinates
+#print axioms Center.Native.Complex.nativeAnnular_coordinates
+#check @Center.Native.Complex.nativeBoundaryComparison_identity
+#print axioms Center.Native.Complex.nativeBoundaryComparison_identity
+#check @Center.Native.Complex.NativeAnnularParameters.mk
+#print axioms Center.Native.Complex.NativeAnnularParameters.mk
+#check @Center.Native.Complex.NativeAnnularParameters.R
+#print axioms Center.Native.Complex.NativeAnnularParameters.R
+#check @Center.Native.Complex.NativeAnnularParameters.half_le
+#print axioms Center.Native.Complex.NativeAnnularParameters.half_le
+#check @Center.Native.Complex.NativeAnnularParameters.inner
+#print axioms Center.Native.Complex.NativeAnnularParameters.inner
+#check @Center.Native.Complex.NativeAnnularParameters.outer
+#print axioms Center.Native.Complex.NativeAnnularParameters.outer
+#check @Center.Native.Complex.NativeAnnularParameters.inner_positive
+#print axioms Center.Native.Complex.NativeAnnularParameters.inner_positive
+#check @Center.Native.Complex.NativeAnnularParameters.ordered
+#print axioms Center.Native.Complex.NativeAnnularParameters.ordered
+#check @Center.Native.Complex.NativeAnnularParameters.outer_less_one
+#print axioms Center.Native.Complex.NativeAnnularParameters.outer_less_one
+#check @Center.Native.Complex.NativeAnnularParameters.disc
+#print axioms Center.Native.Complex.NativeAnnularParameters.disc
+
+#check @Center.Native.Complex.nativeBoundaryT
+#print axioms Center.Native.Complex.nativeBoundaryT
+#check @Center.Native.Complex.nativeBoundaryV
+#print axioms Center.Native.Complex.nativeBoundaryV
+#check @Center.Native.Complex.nativeExplicitDelta
+#print axioms Center.Native.Complex.nativeExplicitDelta
+#check @Center.Native.Complex.nativePeripheralLinear
+#print axioms Center.Native.Complex.nativePeripheralLinear
+#check @Center.Native.Complex.nativePeripheralLinear_apply
+#print axioms Center.Native.Complex.nativePeripheralLinear_apply
+#check @Center.Native.Complex.nativePeripheralLattice
+#print axioms Center.Native.Complex.nativePeripheralLattice
+#check @Center.Native.Complex.nativeCoinvariantRelations
+#print axioms Center.Native.Complex.nativeCoinvariantRelations
+#check @Center.Native.Complex.NativeCoinvariants
+#print axioms Center.Native.Complex.NativeCoinvariants
+#check @Center.Native.Complex.nativeCoinvariantEquiv
+#print axioms Center.Native.Complex.nativeCoinvariantEquiv
+#check @Center.Native.Complex.nativeCoinvariantEquiv_mk
+#print axioms Center.Native.Complex.nativeCoinvariantEquiv_mk
+#check @Center.Native.Complex.nativeCoinvariantRelations_exact
+#print axioms Center.Native.Complex.nativeCoinvariantRelations_exact
+#check @Center.Native.Complex.nativeRealCoinvariantEquiv
+#print axioms Center.Native.Complex.nativeRealCoinvariantEquiv
+#check @Center.Native.Complex.nativeRealCoinvariantEquiv_mk
+#print axioms Center.Native.Complex.nativeRealCoinvariantEquiv_mk
+#check @Center.Native.Complex.nativeMappingTorusHomeomorph
+#print axioms Center.Native.Complex.nativeMappingTorusHomeomorph
+#check @Center.Native.Complex.nativeMappingTorusHomeomorph_mk
+#print axioms Center.Native.Complex.nativeMappingTorusHomeomorph_mk
+#check @Center.Native.Complex.nativeBoundaryV_formula
+#print axioms Center.Native.Complex.nativeBoundaryV_formula
+#check @Center.Native.Complex.nativeBoundaryDelta_explicit
+#print axioms Center.Native.Complex.nativeBoundaryDelta_explicit
+#check @Center.Native.Complex.nativeBoundaryDelta_defect
+#print axioms Center.Native.Complex.nativeBoundaryDelta_defect
+#check @Center.Native.Complex.nativeBoundaryDelta_continuous
+#print axioms Center.Native.Complex.nativeBoundaryDelta_continuous
+#check @Center.Native.Complex.nativeBoundaryTranslation
+#print axioms Center.Native.Complex.nativeBoundaryTranslation
+#check @Center.Native.Complex.nativeBoundaryTranslationLift
+#print axioms Center.Native.Complex.nativeBoundaryTranslationLift
+#check @Center.Native.Complex.nativeBoundaryTranslation_zero
+#print axioms Center.Native.Complex.nativeBoundaryTranslation_zero
+#check @Center.Native.Complex.nativeBoundaryComparison_isotopy
+#print axioms Center.Native.Complex.nativeBoundaryComparison_isotopy
+#check @Center.Native.Complex.nativeShearTranslation
+#print axioms Center.Native.Complex.nativeShearTranslation
+#check @Center.Native.Complex.nativeShearTranslation_class
+#print axioms Center.Native.Complex.nativeShearTranslation_class
+
+#check @Center.Native.Complex.NativeMarkedCuspReceipt
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt
+#check @Center.Native.Complex.nativeMarkedCuspReceipt_exists
+#print axioms Center.Native.Complex.nativeMarkedCuspReceipt_exists
+#check @Center.Native.Complex.nativeMarkedCuspReceipt
+#print axioms Center.Native.Complex.nativeMarkedCuspReceipt
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.mk
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.mk
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.input
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.input
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.annulus
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.annulus
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.native_radius
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.native_radius
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.common_disc
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.common_disc
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.same_plane
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.same_plane
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.positive_primitive
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.positive_primitive
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.signed_exchange
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.signed_exchange
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.remainder
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.remainder
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.vanishing_periods
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.vanishing_periods
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.affine_parabolic
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.affine_parabolic
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.multiplicative_marking
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.multiplicative_marking
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.boundary
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.boundary
+#check @Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
+#print axioms Center.Native.Complex.NativeMarkedCuspReceipt.uniform_control
+
+#check @Center.Native.Complex.nativeRestrictedUnits
+#print axioms Center.Native.Complex.nativeRestrictedUnits
+#check @Center.Native.Complex.nativeFilledToricAction
+#print axioms Center.Native.Complex.nativeFilledToricAction
+#check @Center.Native.Complex.C5CorrectedFilling
+#print axioms Center.Native.Complex.C5CorrectedFilling
+#check @Center.Native.Complex.NativeFilledNeighborhood
+#print axioms Center.Native.Complex.NativeFilledNeighborhood
+#check @Center.Native.Complex.nativeFilledNeighborhoodTopology
+#print axioms Center.Native.Complex.nativeFilledNeighborhoodTopology
+#check @Center.Native.Complex.C5RelativeFilledComparison
+#print axioms Center.Native.Complex.C5RelativeFilledComparison
+#check @Center.Native.Complex.C5RelativeFilledComparison.punctured
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.punctured
+#check @Center.Native.Complex.relativeFilledComparison_zero_framing
+#print axioms Center.Native.Complex.relativeFilledComparison_zero_framing
+#check @Center.Native.Complex.C5CorrectedFilling.mk
+#print axioms Center.Native.Complex.C5CorrectedFilling.mk
+#check @Center.Native.Complex.C5CorrectedFilling.radius
+#print axioms Center.Native.Complex.C5CorrectedFilling.radius
+#check @Center.Native.Complex.C5CorrectedFilling.positive
+#print axioms Center.Native.Complex.C5CorrectedFilling.positive
+#check @Center.Native.Complex.C5CorrectedFilling.smaller
+#print axioms Center.Native.Complex.C5CorrectedFilling.smaller
+#check @Center.Native.Complex.C5CorrectedFilling.free
+#print axioms Center.Native.Complex.C5CorrectedFilling.free
+#check @Center.Native.Complex.C5CorrectedFilling.proper_action
+#print axioms Center.Native.Complex.C5CorrectedFilling.proper_action
+#check @Center.Native.Complex.C5CorrectedFilling.Space
+#print axioms Center.Native.Complex.C5CorrectedFilling.Space
+#check @Center.Native.Complex.C5CorrectedFilling.topology
+#print axioms Center.Native.Complex.C5CorrectedFilling.topology
+#check @Center.Native.Complex.C5CorrectedFilling.hausdorff
+#print axioms Center.Native.Complex.C5CorrectedFilling.hausdorff
+#check @Center.Native.Complex.C5CorrectedFilling.secondCountable
+#print axioms Center.Native.Complex.C5CorrectedFilling.secondCountable
+#check @Center.Native.Complex.C5CorrectedFilling.quotient
+#print axioms Center.Native.Complex.C5CorrectedFilling.quotient
+#check @Center.Native.Complex.C5CorrectedFilling.atlas
+#print axioms Center.Native.Complex.C5CorrectedFilling.atlas
+#check @Center.Native.Complex.C5CorrectedFilling.quotient_holomorphic
+#print axioms Center.Native.Complex.C5CorrectedFilling.quotient_holomorphic
+#check @Center.Native.Complex.C5CorrectedFilling.height
+#print axioms Center.Native.Complex.C5CorrectedFilling.height
+#check @Center.Native.Complex.C5CorrectedFilling.height_formula
+#print axioms Center.Native.Complex.C5CorrectedFilling.height_formula
+#check @Center.Native.Complex.C5CorrectedFilling.proper_height
+#print axioms Center.Native.Complex.C5CorrectedFilling.proper_height
+#check @Center.Native.Complex.C5CorrectedFilling.holomorphic_height
+#print axioms Center.Native.Complex.C5CorrectedFilling.holomorphic_height
+#check @Center.Native.Complex.C5CorrectedFilling.height_charts
+#print axioms Center.Native.Complex.C5CorrectedFilling.height_charts
+#check @Center.Native.Complex.C5CorrectedFilling.punctured
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured
+#check @Center.Native.Complex.C5CorrectedFilling.punctured_over_disc
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured_over_disc
+#check @Center.Native.Complex.C5CorrectedFilling.punctured_biholomorphic
+#print axioms Center.Native.Complex.C5CorrectedFilling.punctured_biholomorphic
+#check @Center.Native.Complex.C5RelativeFilledComparison.mk
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.mk
+#check @Center.Native.Complex.C5RelativeFilledComparison.filling
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.filling
+#check @Center.Native.Complex.C5RelativeFilledComparison.radius
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.radius
+#check @Center.Native.Complex.C5RelativeFilledComparison.outer_lt
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.outer_lt
+#check @Center.Native.Complex.C5RelativeFilledComparison.radius_le_one
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.radius_le_one
+#check @Center.Native.Complex.C5RelativeFilledComparison.annulus_in_filling
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.annulus_in_filling
+#check @Center.Native.Complex.C5RelativeFilledComparison.comparison
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.comparison
+#check @Center.Native.Complex.C5RelativeFilledComparison.restriction
+#print axioms Center.Native.Complex.C5RelativeFilledComparison.restriction
 /-! ## `Center.Native.Algebra.MappingTorusTranslations` (B48) -/
 
 #check @Center.Native.Algebra.MappingTorusTranslations.integerLattice
