@@ -3532,6 +3532,14 @@ private theorem splitForm_inv (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 0
   congr 1 <;> simp [Matrix.mul_nonsing_inv _ hu, ← Matrix.transpose_mul,
     Matrix.nonsing_inv_mul _ hu]
 
+/-- The complexified dual form `-k K⁻¹` of a split form. -/
+private theorem splitDual_map (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 0) (k : ℝ) :
+    ((-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹).map Complex.ofReal) =
+      Matrix.fromBlocks 0 ((k : ℂ) • (C.map Complex.ofReal)⁻¹.transpose)
+        (-(k : ℂ) • (C.map Complex.ofReal)⁻¹) 0 := by
+  rw [splitForm_inv C hc, ← map_ofReal_inv hc]
+  ext (i | i) (j | j) <;> simp [Matrix.transpose_apply]
+
 /-- For a real split form `[[0, C], [-Cᵀ, 0]]`: the graph is Lagrangian exactly when `CZ` is
 symmetric, and then `H_P = -2 C Y`, `H_L = -2k Y C⁻ᵀ = k C⁻¹ H_P C⁻ᵀ` for the dual form
 `-k K⁻¹`. -/
@@ -3596,10 +3604,7 @@ theorem split_symplectic_graph (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 
       rw [← hsymT, ← sub_eq_add_neg, ← Matrix.mul_sub, hZY, Matrix.mul_smul, smul_smul]
       congr 1
       linear_combination 2 * Complex.I_mul_I
-    have hBmap : ((-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹).map Complex.ofReal) =
-        Matrix.fromBlocks 0 ((k : ℂ) • Cc⁻¹.transpose) (-(k : ℂ) • Cc⁻¹) 0 := by
-      rw [splitForm_inv C hc, ← hCi]
-      ext (i | i) (j | j) <;> simp [Matrix.transpose_apply]
+    have hBmap := splitDual_map C hc k
     have hL : rowHermitian (-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹) Z =
         (-2*(k : ℂ)) • (Yc * Cc⁻¹.transpose) := by
       rw [rowHermitian, hBmap, quotientMatrix, Matrix.fromCols_mul_fromBlocks,
@@ -3623,5 +3628,84 @@ theorem split_symplectic_graph (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 
     rw [hL, hP, hCi, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc, hCiC, Matrix.one_mul,
       smul_smul, mul_comm]
 end N25
+
+section N26
+
+/-- The weighted cross block `[[0, k], [1, 0]]`. -/
+def weightedCross (k : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![0,k;1,0]
+
+/-- The weighted rank-two form `Q(e₀, e₃) = k`, `Q(e₁, e₂) = 1`. -/
+def weightedForm (k : ℝ) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℝ :=
+  Matrix.fromBlocks 0 (weightedCross k) (-(weightedCross k).transpose) 0
+
+/-- The weighted Lagrangian graph `[[kμ, τ], [β, μ]]`. -/
+def weightedGraph (k : ℝ) (tau mu beta : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![k*mu,tau;beta,mu]
+
+/-- For a split form, the row plane is isotropic for the dual form `-k K⁻¹`, `k ≠ 0`, exactly when
+`CZ` is symmetric. -/
+private theorem split_row_isotropic {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 0)
+    (Z : Matrix (Fin n) (Fin n) ℂ) {k : ℝ} (hk : k ≠ 0) :
+    quotientMatrix Z * ((-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹).map Complex.ofReal) *
+      (quotientMatrix Z).transpose = 0 ↔
+      C.map Complex.ofReal * Z = (C.map Complex.ofReal * Z).transpose := by
+  rw [splitDual_map C hc k, quotientMatrix, Matrix.fromCols_mul_fromBlocks,
+    Matrix.transpose_fromCols, Matrix.fromCols_mul_fromRows]
+  set Cc := C.map Complex.ofReal
+  have hu : IsUnit Cc.det := isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hc)
+  have hCiC : Cc⁻¹ * Cc = 1 := Matrix.nonsing_inv_mul _ hu
+  have hCCi : Cc * Cc⁻¹ = 1 := Matrix.mul_nonsing_inv _ hu
+  simp only [Matrix.transpose_one, Matrix.mul_one, Matrix.mul_zero, zero_add, add_zero,
+    Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul, neg_smul, Matrix.neg_mul]
+  rw [neg_add_eq_zero, smul_right_inj (by exact_mod_cast hk : (k : ℂ) ≠ 0), Matrix.transpose_mul]
+  constructor
+  · intro h
+    calc Cc * Z = Cc * (Z * Cc⁻¹.transpose) * Cc.transpose := by
+          rw [Matrix.mul_assoc Cc, Matrix.mul_assoc Z, ← Matrix.transpose_mul, hCCi,
+            Matrix.transpose_one, Matrix.mul_one]
+      _ = Z.transpose * Cc.transpose := by
+          rw [← h, ← Matrix.mul_assoc, hCCi, Matrix.one_mul]
+  · intro h
+    calc Cc⁻¹ * Z.transpose = Cc⁻¹ * (Z.transpose * Cc.transpose) * Cc⁻¹.transpose := by
+          rw [Matrix.mul_assoc Cc⁻¹, Matrix.mul_assoc Z.transpose, ← Matrix.transpose_mul, hCiC,
+            Matrix.transpose_one, Matrix.mul_one]
+      _ = Z * Cc⁻¹.transpose := by
+          rw [← h, ← Matrix.mul_assoc, hCiC, Matrix.one_mul]
+
+/-- The weighted Lagrangian locus: both the graph and the row plane are isotropic exactly when
+`Z₀₀ = k Z₁₁`, and then `Z` is uniquely `[[kμ, τ], [β, μ]]`. -/
+theorem weighted_locus (k : ℝ) (hk : 0 < k) (Z : Matrix (Fin 2) (Fin 2) ℂ) :
+    ((graphMatrix Z).transpose*(weightedForm k).map Complex.ofReal*graphMatrix Z = 0 ↔
+      Z 0 0 = (k : ℂ)*Z 1 1) ∧
+    (quotientMatrix Z*((-k • (weightedForm k)⁻¹).map Complex.ofReal)*(quotientMatrix Z).transpose = 0 ↔
+      Z 0 0 = (k : ℂ)*Z 1 1) ∧
+    (Z 0 0 = (k : ℂ)*Z 1 1 ↔ ∃! p : ℂ × ℂ × ℂ, Z = weightedGraph k p.1 p.2.1 p.2.2) := by
+  have hc : (weightedCross k).det ≠ 0 := by
+    simp [weightedCross, Matrix.det_fin_two_of]
+    exact hk.ne'
+  have hsym : (weightedCross k).map Complex.ofReal * Z =
+      ((weightedCross k).map Complex.ofReal * Z).transpose ↔ Z 0 0 = (k : ℂ) * Z 1 1 := by
+    constructor
+    · intro h
+      have := congrFun (congrFun h 1) 0
+      simp [weightedCross, Matrix.mul_apply, Fin.sum_univ_two] at this
+      exact this
+    · intro h
+      ext i j
+      fin_cases i <;> fin_cases j <;>
+        simp [weightedCross, Matrix.mul_apply, Fin.sum_univ_two, h]
+  refine ⟨(split_symplectic_graph _ hc Z k).1.trans hsym,
+    (split_row_isotropic _ hc Z hk.ne').trans hsym, ?_⟩
+  constructor
+  · intro h
+    refine ⟨(Z 0 1, Z 1 1, Z 1 0), ?_, ?_⟩
+    · ext i j
+      fin_cases i <;> fin_cases j <;> simp [weightedGraph, h]
+    · rintro ⟨t, m, b⟩ hp
+      simp only [hp, weightedGraph, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one]
+  · rintro ⟨⟨t, m, b⟩, hp, -⟩
+    simp [hp, weightedGraph]
+
+end N26
 
 end HolomorphicGraph

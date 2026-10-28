@@ -32,7 +32,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B22 | 6eec1952 | Lib.Geometry.Complex.GraphNormalization |
 | B23 | c2a9f877 | Lib.Geometry.Complex.GraphNormalization |
 | B24 | ec0b84a8 | Lib.Geometry.Complex.GraphNormalization |
-| B25 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B25 | 20c42187 | Lib.Geometry.Complex.GraphNormalization |
+| B26 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -40,7 +41,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B26 (N26: weighted rank-two Lagrangian locus).
+- B27 (N27: weighted symplectic coordinates and Hermitian form).
 
 ## Blocked / returns
 

@@ -15587,3 +15587,14 @@ is an evidence command rather than library content.
 
 #check @HolomorphicGraph.split_symplectic_graph
 #print axioms HolomorphicGraph.split_symplectic_graph
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N26) -/
+
+#check @HolomorphicGraph.weightedCross
+#print axioms HolomorphicGraph.weightedCross
+#check @HolomorphicGraph.weightedForm
+#print axioms HolomorphicGraph.weightedForm
+#check @HolomorphicGraph.weightedGraph
+#print axioms HolomorphicGraph.weightedGraph
+#check @HolomorphicGraph.weighted_locus
+#print axioms HolomorphicGraph.weighted_locus
