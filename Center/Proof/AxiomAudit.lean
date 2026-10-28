@@ -4838,3 +4838,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.scalarCuspData_exists
 #check @Center.Native.ThetaRecognition.scalarCuspData
 #print axioms Center.Native.ThetaRecognition.scalarCuspData
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N29) -/
+#check @Center.Native.ThetaRecognition.firstAffine
+#print axioms Center.Native.ThetaRecognition.firstAffine
+#check @Center.Native.ThetaRecognition.secondAffine
+#print axioms Center.Native.ThetaRecognition.secondAffine
+#check @Center.Native.ThetaRecognition.shifted
+#print axioms Center.Native.ThetaRecognition.shifted
+#check @Center.Native.ThetaRecognition.affine_input
+#print axioms Center.Native.ThetaRecognition.affine_input
+#check @Center.Native.ThetaRecognition.affine_laws
+#print axioms Center.Native.ThetaRecognition.affine_laws
+#check @Center.Native.ThetaRecognition.selected_family
+#print axioms Center.Native.ThetaRecognition.selected_family
+#check @Center.Native.ThetaRecognition.AffineCuspData
+#print axioms Center.Native.ThetaRecognition.AffineCuspData
+#check @Center.Native.ThetaRecognition.AffineCuspData.mk
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.mk
+#check @Center.Native.ThetaRecognition.AffineCuspData.toScalarCuspData
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.toScalarCuspData
+#check @Center.Native.ThetaRecognition.AffineCuspData.m
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.m
+#check @Center.Native.ThetaRecognition.AffineCuspData.b
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b
+#check @Center.Native.ThetaRecognition.AffineCuspData.m_analytic
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.m_analytic
+#check @Center.Native.ThetaRecognition.AffineCuspData.b_analytic
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b_analytic
+#check @Center.Native.ThetaRecognition.AffineCuspData.b_zero
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b_zero
+#check @Center.Native.ThetaRecognition.AffineCuspData.affine_expansion
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.affine_expansion
+#check @Center.Native.ThetaRecognition.affineCuspData_exists
+#print axioms Center.Native.ThetaRecognition.affineCuspData_exists
+#check @Center.Native.ThetaRecognition.cuspData
+#print axioms Center.Native.ThetaRecognition.cuspData

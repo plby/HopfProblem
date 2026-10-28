@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.Complex.ScalarLift
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
+import Center.Native.Complex.SecondExtension
 
 /-!
 # Theta recognition of the native period functions
@@ -510,6 +511,103 @@ theorem scalarCuspData_exists : Nonempty ScalarCuspData := by
 /-- A chosen expansion of the coarse coordinate and the scalar period at the cusp. -/
 def scalarCuspData : ScalarCuspData := Classical.choice scalarCuspData_exists
 
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+/-- The selected first affine function. -/
+abbrev firstAffine := firstAffineFunction
+/-- The selected normalized second affine function. -/
+abbrev secondAffine := secondAffineFunction
+/-- The second affine function shifted by a constant. -/
+def shifted (c : ℂ) (z : UpperHalfPlane) : ℂ := secondAffine z+c
+
+/-- The selected affine functions satisfy their defining conditions. -/
+theorem affine_input : FirstAffineCondition firstAffine ∧ NormalizedSecondAffineCondition secondAffine :=
+  ⟨firstAffineFunction_spec, secondAffineFunction_spec⟩
+
+/-- The transformation laws of the two affine functions under the generators. -/
+theorem affine_laws (z : UpperHalfPlane) :
+    firstAffine (Center.Native.a₁ • z) = (1-firstAffine z)/period z ∧
+    firstAffine (Center.Native.a₂ • z) = 1+firstAffine z/period z ∧
+    secondAffine (Center.Native.a₁ • z) = secondAffine z+2-6*(1-firstAffine z)^2/period z ∧
+    secondAffine (Center.Native.a₂ • z) = secondAffine z-3-6*firstAffine z^2/period z := by
+  have h1 := secondAffineFunction_spec.1.2.2.1 z
+  have h2 := secondAffineFunction_spec.1.2.2.2 z
+  exact ⟨firstAffineFunction_spec.2.2.1 z, firstAffineFunction_spec.2.2.2 z,
+    by linear_combination h1, by linear_combination h2⟩
+
+/-- The solutions of the second affine problem are exactly the shifts of the normalized one. -/
+theorem selected_family (f : UpperHalfPlane → ℂ) :
+    SecondAffineCondition f ↔ ∃! c : ℂ, f = shifted c := by
+  rw [secondAffine_constant_freedom]
+  refine existsUnique_congr fun c => ?_
+  rw [funext_iff]
+  rfl
+
+/-- Cusp expansion data together with the cusp germs of the two affine functions. -/
+structure AffineCuspData extends ScalarCuspData where
+  m : ℂ → ℂ
+  b : ℂ → ℂ
+  m_analytic : AnalyticOnNhd ℂ m (Metric.ball 0 radius)
+  b_analytic : AnalyticOnNhd ℂ b (Metric.ball 0 radius)
+  b_zero : b 0 = 0
+  affine_expansion : ∀ z, height < (cuspParameter z).im →
+    firstAffine z = m (cuspExponential z) ∧
+    secondAffine z+period z = b (cuspExponential z)
+
+/-- Cusp expansion data of the period and of the affine functions exist. -/
+theorem affineCuspData_exists : Nonempty AffineCuspData := by
+  obtain ⟨εm, Ym, hεm, m, hm, hmz⟩ := firstAffineFunction_spec.2.1
+  obtain ⟨εb, Yb, hεb, b, hb, hb0, hbz⟩ := secondAffineFunction_spec.2
+  let D := scalarCuspData
+  set r := min D.radius (min εm εb)
+  have hr : 0 < r := lt_min D.radius_pos (lt_min hεm hεb)
+  have hrD : r ≤ D.radius := min_le_left _ _
+  have hrm : r ≤ εm := (min_le_right _ _).trans (min_le_left _ _)
+  have hrb : r ≤ εb := (min_le_right _ _).trans (min_le_right _ _)
+  obtain ⟨Yr, -, hYr⟩ := triangleCusp_exponential_small nativeTriangle hr
+  refine ⟨{ radius := r
+            radius_pos := hr
+            height := max D.height (max (max Ym Yb) Yr)
+            leading := D.leading
+            leading_ne_zero := D.leading_ne_zero
+            h := D.h
+            tail := D.tail
+            unit := D.unit
+            h_analytic := D.h_analytic.mono (Metric.ball_subset_ball hrD)
+            tail_analytic := D.tail_analytic.mono (Metric.ball_subset_ball hrD)
+            unit_analytic := D.unit_analytic.mono (Metric.ball_subset_ball hrD)
+            unit_ne_zero := D.unit_ne_zero
+            expansion := ?_
+            m := m
+            b := b
+            m_analytic := hm.mono (Metric.ball_subset_ball hrm)
+            b_analytic := hb.mono (Metric.ball_subset_ball hrb)
+            b_zero := hb0
+            affine_expansion := ?_ }⟩
+  · intro z hz
+    have hzD : D.height < (cuspParameter z).im := (le_max_left _ _).trans_lt hz
+    have hzr : Yr < (cuspParameter z).im :=
+      (le_trans (le_max_right _ _) (le_max_right _ _)).trans_lt hz
+    exact ⟨hYr z hzr, (D.expansion z hzD).2⟩
+  · intro z hz
+    have hzm : Ym < (cuspParameter z).im :=
+      (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_right _ _)).trans_lt hz
+    have hzb : Yb < (cuspParameter z).im :=
+      (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_right _ _)).trans_lt hz
+    exact ⟨(hmz z hzm).2, (hbz z hzb).2⟩
+
+/-- A chosen cusp expansion of the period and affine functions. -/
+def cuspData : AffineCuspData := Classical.choice affineCuspData_exists
 end Center.Native.ThetaRecognition
 
 end
