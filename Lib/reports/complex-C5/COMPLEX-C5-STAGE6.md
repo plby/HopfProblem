@@ -2950,9 +2950,12 @@ the four modules.
 
 ### Actual supplier signatures (fifth seat)
 
-342 names (all `dependencies` fields of the fourteen nodes in scope, minus their own outputs, plus
-K5 `relative_field`/`endpoint_transport` and the N20 outputs and helpers `jointProjection`,
-`FillingData.coherent_joint`, `denseTorusPoint_localBiholomorphic`) resolve at `75971594`; their
+318 declaration names (all `dependencies` fields of the fourteen nodes in scope, minus their own
+outputs, plus K5 `relative_field`/`endpoint_transport` and the N20 outputs and helpers
+`jointProjection`, `FillingData.coherent_joint`, `denseTorusPoint_localBiholomorphic`) resolve at
+`75971594`; the 26 node identifiers `N03` … `N38` listed in the records' source-edge fields are not
+declarations and were wrongly included in the probe, where they fail (corrected 2026-10-30; the
+probe's 344 `#check` lines were 318 declarations + 26 node identifiers); their
 verbatim types are in `SUPPLIER-SIGNATURES.md`, section "Fifth seat (2026-10-29)". No missing
 supplier. Finding: `Center.lean` listed six landed modules (`CuspTopology`, `NaturalCusp`,
 `CuspIntegralPlane`, `CuspBase`, `ClosedCuspEnd`, `CuspObstruction`) inside its module docstring, so
@@ -3258,7 +3261,7 @@ Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP
 
 ### Returns and supplier waits (fifth seat)
 
-None. No Stage-5 return, no Stage 1–3 return, no supplier wait. All 342 named suppliers resolved.
+None. No Stage-5 return, no Stage 1–3 return, no supplier wait. All 318 named supplier declarations resolved (the 26 node identifiers `N03` … `N38` in the probe are not declarations).
 
 ### Order note
 

@@ -228,3 +228,25 @@ This section supersedes all earlier "Next" lists.
 ### Blocked
 
 - Nothing. No return, no supplier wait.
+
+## Review fixes 2026-10-30 (C5 tail) and the endpoint application
+
+Model: Claude Opus 5.5, effort high (fix seat). Branch `seat/stage6-complex-C5-5` from `74fdc51f`.
+Brief: review fixes F1–F5, ledger notes, the native endpoint application. This section supersedes
+all earlier "Next" lists.
+
+### Done
+
+- Item 1 (F1, supplier count 318 + 26 node identifiers): this commit.
+
+### In progress
+
+- Item 2 (F2).
+
+### Next
+
+- Items 3–7.
+
+### Blocked
+
+- Nothing.

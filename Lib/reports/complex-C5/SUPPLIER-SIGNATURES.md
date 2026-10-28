@@ -1007,7 +1007,7 @@ NormalCrossingDeformation.Family.{u_1} : (n : ℕ) →
 
 ## Fifth seat (2026-10-29): actual supplier signatures at `75971594` (+ `392aaa07`, Unused only)
 
-Every name in the `dependencies` fields (exact earlier interface names, existing HEAD declarations, proof construction, definition-body inputs) of N16a, N16, N21a–N21d, N22, N24, N28, N31, N32, N38, N39 and the native application, minus their own outputs, plus K5 `relative_field`/`endpoint_transport` and the N20 outputs/helpers: 342 names, all resolved (`lake env lean`, `pp.proofs false`). Note: `Center.lean` lists six modules (`CuspTopology`, `NaturalCusp`, `CuspIntegralPlane`, `CuspBase`, `ClosedCuspEnd`, `CuspObstruction`) inside its module docstring, so `import Center` does not import them; the probe imports them explicitly.
+Every name in the `dependencies` fields (exact earlier interface names, existing HEAD declarations, proof construction, definition-body inputs) of N16a, N16, N21a–N21d, N22, N24, N28, N31, N32, N38, N39 and the native application, minus their own outputs, plus K5 `relative_field`/`endpoint_transport` and the N20 outputs/helpers: 318 declaration names resolve (`lake env lean`, `pp.proofs false`); the 26 node identifiers `N03` … `N38` listed in the records' source-edge fields are not declarations and were wrongly included in the probe, where they fail (corrected 2026-10-30). Note: `Center.lean` lists six modules (`CuspTopology`, `NaturalCusp`, `CuspIntegralPlane`, `CuspBase`, `ClosedCuspEnd`, `CuspObstruction`) inside its module docstring, so `import Center` does not import them; the probe imports them explicitly.
 
 ```text
 @AddCircle : {𝕜 : Type u_1} → [AddCommGroup 𝕜] → 𝕜 → Type u_1
