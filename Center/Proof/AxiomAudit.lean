@@ -4932,3 +4932,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.admissible_iff
 #check @Center.Native.ThetaRecognition.admissible_supplier_iff
 #print axioms Center.Native.ThetaRecognition.admissible_supplier_iff
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N47) -/
+#check @Center.Native.ThetaRecognition.periodPlane_injective
+#print axioms Center.Native.ThetaRecognition.periodPlane_injective
+#check @Center.Native.ThetaRecognition.cusp_constant_recovery
+#print axioms Center.Native.ThetaRecognition.cusp_constant_recovery

@@ -13,6 +13,7 @@ import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Analysis.Complex.Mobius
 import Lib.Geometry.Complex.Cusp.Minimum
+import Lib.LinearAlgebra.ColumnKernel
 
 /-!
 # Theta recognition of the native period functions
@@ -1234,6 +1235,56 @@ theorem admissible_supplier_iff (c : ℂ) : AdmissibleConstant c ↔ -minimum < 
       exact Classical.choose_spec nativeDiscriminant_minimum_exists _
   rw [heq]
   rfl
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The `2 × 2` block `Z_c(z)` of the normalized period matrix `[Z_c(z), I_2]`. -/
+private def graphBlock (c : ℂ) (z : UpperHalfPlane) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![6*firstAffine z, period z; shifted c z, firstAffine z]
+
+/-- The splitting `(Fin 2 → ℂ) × (Fin 2 → ℂ) → (Fin 4 → ℂ)` into first and last two
+coordinates. -/
+private def splitting : ((Fin 2 → ℂ) × (Fin 2 → ℂ)) →ₗ[ℂ] (Fin 4 → ℂ) where
+  toFun p := ![p.1 0, p.1 1, p.2 0, p.2 1]
+  map_add' p q := by funext i; fin_cases i <;> simp
+  map_smul' a p := by funext i; fin_cases i <;> simp
+
+/-- In the fixed splitting the normalized period matrix is `[Z_c(z), I_2]`. -/
+private theorem periodMatrix_splitting (c : ℂ) (z : UpperHalfPlane) :
+    (periodMatrix c z).toLin' ∘ₗ splitting = (graphBlock c z).toLin'.coprod LinearMap.id := by
+  refine LinearMap.ext fun p => funext fun i => ?_
+  fin_cases i <;>
+    simp [splitting, periodMatrix, graphBlock, Matrix.mulVec, dotProduct, Fin.sum_univ_four,
+      Fin.sum_univ_two] <;> ring
+
+private theorem graphBlock_kernel (c : ℂ) (z : UpperHalfPlane) :
+    ((graphBlock c z).toLin'.coprod LinearMap.id).ker = (periodPlane c z).comap splitting := by
+  rw [← periodMatrix_splitting, LinearMap.ker_comp]; rfl
+
+/-- The fixed-frame normalized period plane determines the constant. -/
+theorem periodPlane_injective (z : UpperHalfPlane) (c d : ℂ) : periodPlane c z = periodPlane d z ↔ c = d := by
+  constructor
+  · intro h
+    have hZ : graphBlock c z = graphBlock d z := LinearMap.normalized_matrix_kernel_injective
+      (show ((graphBlock c z).toLin'.coprod LinearMap.id).ker =
+        ((graphBlock d z).toLin'.coprod LinearMap.id).ker by
+          rw [graphBlock_kernel, graphBlock_kernel, h])
+    have h10 := congrFun (congrFun hZ 1) 0
+    simp [graphBlock, shifted] at h10
+    exact h10
+  · rintro rfl; rfl
+
+/-- The cusp value of the normalized germ `v_c + t` is the constant `c`. -/
+theorem cusp_constant_recovery (D : AffineCuspData) (c : ℂ) : D.b 0+c = c := by
+  rw [D.b_zero, zero_add]
 
 end Center.Native.ThetaRecognition
 

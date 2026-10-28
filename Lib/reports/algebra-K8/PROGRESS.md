@@ -44,7 +44,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B33 | 0cbd109d | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; private helper `derivativeRatio_value`) |
 | B34 | 1d7c01a8 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
 | B44 | e80c8b50 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; `discriminant 0` identified with the landed C3 `nativeDiscriminant`, invariance and descent from `nativeDiscriminant_invariant`, `coarseDiscriminant`; private helper `discriminant_zero_eq`) |
-| B45 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; divergence and minimiser from the landed `nativeDiscriminant_uniform_divergence`, `nativeDiscriminant_minimum_exists`, which use `minimum_of_divergence`; `minimum = nativeDiscriminantMinimum` by antisymmetry; private helper `minimum_le`) |
+| B45 | 30c98d1b | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; divergence and minimiser from the landed `nativeDiscriminant_uniform_divergence`, `nativeDiscriminant_minimum_exists`, which use `minimum_of_divergence`; `minimum = nativeDiscriminantMinimum` by antisymmetry; private helper `minimum_le`) |
+| B47 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; injectivity through `LinearMap.normalized_matrix_kernel_injective` (N25); private helpers `graphBlock`, `splitting`, `periodMatrix_splitting`, `graphBlock_kernel`) |
 
 ## In progress
 
