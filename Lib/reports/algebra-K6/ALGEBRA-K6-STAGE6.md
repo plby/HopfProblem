@@ -60,7 +60,7 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B38 | 3d643eaa | `RiemannSurface.surface_fundamentalGroup_countable`, `RiemannSurface.path_cover_countability`, `RiemannSurface.overlap_components_countable` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B39 | 5e09d68b | `RiemannSurface.TraversalGroup`, `RiemannSurface.endpointHom`, `RiemannSurface.endpointHom_apply`, `RiemannSurface.prepend`, `RiemannSurface.traversal_mul`, `RiemannSurface.intermediate_equivariance`, `RiemannSurface.endpoint_exact`, `RiemannSurface.intermediateRel`, `RiemannSurface.intermediateQuotientEquiv`, `RiemannSurface.intermediateQuotientEquiv_mk`, `RiemannSurface.intermediateQuotientAtlas`, `RiemannSurface.intermediate_quotient_biholomorphic`, `RiemannSurface.intermediate_quotient_projection_holomorphic` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 13 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B45 | 3f0f6918 | `RiemannSurface.TwicePuncturedPlane`, `RiemannSurface.IsPositiveMeridian`, `RiemannSurface.IsPositiveInfinityMeridian`, `RiemannSurface.pair_of_pants_marking`, `RiemannSurface.traversalMap`, `RiemannSurface.traversalMap_apply` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B46 | (the commit adding this line) | `RiemannSurface.peripheral_normal_closure` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B46 | dee480b7 | `RiemannSurface.peripheral_normal_closure` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -482,3 +482,96 @@ ComplexGeometry.surface_quotient_holomorphic.{u, v} {S : Type v} [TopologicalSpa
   (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p) :
   ComplexGeometry.Hol a.charts (ComplexGeometry.surfaceQuotientAtlas a hG).charts (Quotient.mk (MulAction.orbitRel G S))
 ```
+
+## Reuse-only records N54–N56 (no commit)
+
+The three records name existing native declarations; they were checked at the final head by
+elaborating the recorded types against the landed constants (`example : <recorded type> := <name>`)
+and printing their axioms. All resolve with the recorded types; no file changes.
+
+```text
+isQuotientCoveringMap_regularMk : IsQuotientCoveringMap regularMk Γ
+regularBaseHomeo : ↑regularBase ≃ₜ ↥regularOpen
+regularMkOpen_eq : regularMkOpen = ⇑regularBaseHomeo ∘ regularMk
+isQuotientCoveringMap_regularMkOpen : IsQuotientCoveringMap regularMkOpen Γ
+isPathConnected_regularLocus : IsPathConnected regularLocus
+'Center.Native.isQuotientCoveringMap_regularMk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.regularMkOpen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.isQuotientCoveringMap_regularMkOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Center.Native.isPathConnected_regularLocus' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## Final check and closure lines
+
+Head after B46: `dee480b7` (all boundaries B01–B47 except B35 green; B48–B53 handed to K7;
+N54–N56 reuse-only).
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10076 jobs).`; audit entries across wrapped lines:
+  8042 × `[propext, Classical.choice, Quot.sound]`, 245 × `[propext, Quot.sound]`, 51 × `[propext]`,
+  3 × `[Quot.sound]`, 41 × `does not depend on any axioms`; 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9697 jobs).`;
+  the only `sorry` warning is the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: no `.lean` file of `Lib/` imports Shared/Hopf/Center/W4W1/Unused; `Shared/`
+  imports no Hopf/Center; `Center/` imports no Hopf; `Unused` is imported only by `Unused.lean` and
+  inside `Unused/`; the two FREE files `Lib/Geometry/Complex/GraphNormalization.lean` and
+  `Lib/Geometry/Complex/Surface/Covering.lean` name no project constant (no `Center.`, `Hopf`,
+  `Shared.`, `W4W1`, `LCP`); no `sorry`/`axiom`/`opaque`/`native_decide` in the `.lean` files changed
+  since `896ca931` (one hit: the word "axiom" in the `Lib/AxiomAudit.lean` header);
+  `git diff --check 896ca931 HEAD` → no output.
+- closure (`lake.sh env lean --run scripts/closure_count.lean …`):
+  `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → `103200 constants`,
+  0 from `Shared.Proof.LCP`, 0 from `Hopf` (unchanged: no output of this packet enters it).
+  CHARGED outputs (module `Center.Native.Complex.GraphNormalization`):
+  `native_form_dictionary` → `11664 constants`, `nativeEvaluation_coordinates` → `7990 constants`,
+  each 0 from `Shared.Proof.LCP` and 0 from `Hopf`.
+- Every boundary commit ran `lake.sh build <destination module>`, a textual comparison of every
+  public declaration with its ledger block (whitespace-normalized; private helpers ignored), and
+  `#print axioms` of every §3 output within `[propext, Classical.choice, Quot.sound]`.
+
+## For the ledger
+
+Public names are exactly the §3 outputs; every other new declaration is `private`. Recorded
+binders that the proofs do not need are kept as recorded (they appear as linter warnings
+`unusedVariables`/`unusedSectionVars`):
+
+- N03: recorded section binders `[FiniteDimensional ℂ U] [FiniteDimensional ℂ W]` are unused in `row_frame_formula` (U), `holomorphic_row` (both; also duplicated by its own explicit binders: linter overlappingInstances), `kernelPlane_injective` (both), `rowPlane_injective` (U); kept as recorded (linter unusedSectionVars).
+- N04: recorded section binders unused in `quotient_restriction_iff` (`[FiniteDimensional ℂ U]`), `same_kernel_unique_target` (U, W, F), `quotient_frame_invariance` (section binders); kept as recorded.
+- N05: the recorded binder names `j` in `(tu : ∀ j : J, ∀ s : S, BU s ≃ₗ[ℂ] U)` and `(tw : ∀ j : J, …)` of `relative_normalization` are unreferenced (linter unusedVariables); kept as recorded.
+- N05 (B05 commit): the frame argument of `column_normalization` (B02) was factored into the private `holLinear_of_frame`, now shared with `relative_normalization`; no statement changed.
+- N07/N08: recorded binders unused: `double_annihilator` (`[FiniteDimensional ℂ E]`), `restrictAnnihilator_apply` (section `[FiniteDimensional ℂ U] [FiniteDimensional ℂ W]`).
+- B09 commit: the restriction criteria of N08 were generalized to private lemmas for arbitrary subspaces `P Q` (used by N08 and by `perfect_pairing_complement`), and the complement-restriction argument of N04 was factored into `restrict_compl_bijective` (used by N04 and the kernel-bundle lemma); no statement changed.
+- N13: the recorded hypotheses `hbase`, `hZhol`, `hAhol` of `graph_equivariance_iff` and `quotient_cocycle` are not used by the proofs (the statements are pointwise algebra); kept as recorded (linter unusedVariables).
+- N14: the recorded hypothesis `hH : H.IsHermitian` of `real_change_inertia` is not used (real congruence preserves the indices of any matrix); kept as recorded.
+- N16: `musical` carries the recorded explicit `[FiniteDimensional ℂ E]` besides the section one (linter overlappingInstances); the recorded hypotheses `hQ` of `musical_lagrangian` and `hB` of `scaled_dual_lagrangian` are not needed; kept as recorded.
+- N17 (B17 commit): `Lib/Geometry/Complex/GraphNormalization.lean` additionally imports the existing `Lib.Geometry.Complex.PeriodPlane.Graph`, to reuse `ComplexGeometry.realGraphPeriod_bijective_iff`, `originalGraphPlane_transverse_iff` and `originalGraphPlane_conjugate` (and in N18 `realGraphInverse_left/right`) instead of re-proving them; `realQuotient` is definitionally `ComplexGeometry.realGraphPeriod`.
+- N21: `IntrinsicHermitian` keeps the recorded `[FiniteDimensional ℂ E]` and `[FiniteDimensional ℝ V]` and the hypothesis `hn : Q.Nondegenerate` of `intrinsic_hermitian_radical`, none of which the proof needs (Lagrangian of the conjugate plane follows from the conjugation law alone); kept as recorded.
+- N23: `hH` is unused in `inertia_congruence` and `inertia_scaling` (congruence and scaling preserve the indices of any matrix); kept as recorded.
+- N24: `graph_metric_pairing` does not use the recorded `hK`, `hKn` (only isotropy and det Im Z ≠ 0 enter); kept as recorded. B24 commit factors `decompose_kernel_conj` (from the N20 uniqueness proof) and `kernelHermitian_pairing` (from N21) into private lemmas; no statement changed.
+- B26 commit: the dual-form computation of `split_symplectic_graph` (N25) is factored into the private `splitDual_map`, shared with the row-isotropy lemma of N26; no statement changed.
+- N29: recorded section binders `[T2Space S] [LocallyCompactSpace S] [ProperlyDiscontinuousSMul G S]` are unused in `invariant_local_quotient`; kept as recorded.
+- N34: recorded `[IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [SecondCountableTopology S]` are unused by both theorems (only the charts and connectedness enter); kept as recorded.
+- N40: `punctured_domain_not_simplyConnected` does not use `hO`, `hc`, `hreg` (a small circle around one isolated deleted point already has winding number one); kept as recorded.
+- N43: `lineTopology` is a `def` of class type (as recorded), so Lean warns that it is semireducible; kept as recorded, used through `attribute [local instance]`. The ledger names `OnePoint.equivProjectivization`, which is the bare equivalence for `Fin 2 → K` (no topology, other coordinates); `graphLineCompactification` is built directly for `ℂ × ℂ` with `z ↦ [1 : -z]`, `∞ ↦ [0 : 1]`.
+- N43: `essential_graph_invariant` does not use its recorded `ha : 0 < a` (the invariance holds for every `a`); kept as recorded.
+- N44: `holomorphic_log_descent` does not use its recorded `hp : IsCoveringMap p` (surjectivity and the holomorphic local sections suffice); kept as recorded.
+- N36: the file gains three FREE `Lib` imports beyond the ledger's N29 list: `Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover` (homotopy of paths inside a simply connected set), `Lib.Geometry.Complex.Surface.BranchedCover` (`ComplexGeometry.liftGerm_localHomeomorph_atlas` for `pathCoverAtlas`, `ComplexGeometry.liftGerm_curve_inverse` for `holomorphic_cover_localInverse`) and `Lib.Topology.Homotopy.QuotientCoveringSpace` (the recognition criterion `simplyConnectedSpace_of_fundamentalGroupToMulOpposite_injective`). `pathCoverTopology` is a `def` of class type as recorded (semireducible warning, used through `attribute [local instance]`). `pathCoverAtlas` is the pulled-back atlas chosen by `Classical.choose`. A private deck action `prependAction` of `(FundamentalGroup B b)ᵐᵒᵖ` (the same formula as N39's `prepend`) is used as a local instance.
+- N38: `surface_fundamentalGroup_countable` and `overlap_components_countable` do not use the recorded `[IsManifold]`/`[T2Space]` instances (the latter also not `[ConnectedSpace]`); kept as recorded through the section variables. The countability of the fundamental group is proved directly: loops are subdivided along a countable cover by coordinate discs and rerouted through one chosen point in each of the countably many path components of the pairwise overlaps.
+- N39: `intermediateQuotientAtlas` is the atlas pulled back along the homeomorphism `intermediateQuotientEquiv` (chosen by `Classical.choose`), so the biholomorphism is by construction; `intermediate_quotient_projection_holomorphic` obtains the holomorphic local inverses of `p` from `holomorphic_cover_localInverse` and connectedness of `B` from surjectivity of `p`.
+- N45: the marking is constructed at the base point 1/4 and transported to an arbitrary base point by conjugation with a path. Generation: the cover by the two vertically slit planes (both simply connected, overlap with three convex components) and `TwoSimplyConnectedCover.subgroup_eq_top_of_switchClass_mem`. Freeness: a left inverse to `FreeGroup (Fin 2)` from the van Kampen lift (`TwoOpenCover.lift`) along the cover by the plane minus `[1,∞)` and minus `(-∞,0]` (simply connected, star-shaped overlap), with winding numbers about 0 and 1 computed from the exponential covering. The infinity relation is the product of the two switch classes. The commit also replaces two private cancellation lemmas of the path-cover section by the existing `FundamentalGroup.VanKampen.Cocone.PathClass` lemmas and deletes two unused private lemmas there.
+- N46: `peripheral_normal_closure` does not use the recorded `ha : 2 ≤ a`, `hb : 2 ≤ b` (the orders enter only through `horders`); kept as recorded. Proof (textbook P027): the covering is transported to the twice-punctured plane (`hp.homeomorph_comp reg`); punctured discs there have cyclic fundamental group with winding numbers as exponents; the lift of a small round circle about a cone value stays in one translate of a rotation disc (C2 `RotationChart` via N30 `effective_rotation`), so the endpoint of each marked meridian generates the stabilizer of a cone point and has order `a` resp. `b`. The kernel is the image of `π₁(O)`; a null-homotopy in `S` meets finitely many deleted points, and each is filled back by van Kampen (`TwoOpenCover.lift` into a quotient group for the kernel, `inclusionHomU_surjective_of_overlapHomV_surjective` for surjectivity), so `π₁(O)` is normally generated by loops in punctured rotation discs, each mapping to a conjugate of a power `m^w` with `a ∣ w`. The free product comes from the presentation `F₂/⟨⟨x^a, y^b⟩⟩ ≅ C_a * C_b`. The B46 commit adds the FREE imports `Lib.AlgebraicTopology.FundamentalGroup.MapOfEq` and `Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity`, and shares the private ball lemma with the path-cover section.
+
+## For the owner
+
+All 56 K6 records are settled: N01–N34, N36–N47 are proved (46 commits), N54–N56 are the existing
+native theorems (verified, no change), N48–N53 belong to K7, and N35 is returned to Stage 1–3 because
+two of its outputs are false without `[T2Space S] [LocallyCompactSpace S]` (counterexample above).
+The FREE part is general library mathematics: holomorphic graph normalization and its linear
+algebra (N01–N28); quotients and covers of Riemann surfaces, the universal cover by path classes,
+countability of the fundamental group, endpoint homomorphisms and intermediate quotients, the free
+fundamental group of the twice-punctured plane, and the orbifold fundamental group `C_a * C_b` of a
+plane with two cone points (N29–N46). The CHARGED part (N47) is the short native coordinate layer.
+Nothing in the packet uses the old analytic construction (closure lines above).
+
+Model and effort: Claude Opus 5.5, effort high.
