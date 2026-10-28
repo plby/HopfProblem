@@ -224,6 +224,7 @@ import Center.Native.Complex.CuspAnalyticRealization
 import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
+import Center.Native.Complex.MarkedAttachment
 
 /-!
 # `Center`: material specific to the center construction

@@ -222,6 +222,7 @@ import Center.Native.Complex.CuspAnalyticRealization
 import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
+import Center.Native.Complex.MarkedAttachment
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5528,3 +5529,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.Complex.MarkedCuspReceipt` (C5-N39) -/
 #check @Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
 #print axioms Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
+/-! ## `Center.Native.Complex.MarkedAttachment` (C6-N11) -/
+#check @Center.Native.Complex.FixedCarrier.initialComparison
+#print axioms Center.Native.Complex.FixedCarrier.initialComparison
+#check @Center.Native.Complex.FixedCarrier.initialAttachment
+#print axioms Center.Native.Complex.FixedCarrier.initialAttachment
+#check @Center.Native.Complex.FixedCarrier.initialAttachment_eq
+#print axioms Center.Native.Complex.FixedCarrier.initialAttachment_eq
