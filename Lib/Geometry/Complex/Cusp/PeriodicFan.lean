@@ -57,7 +57,7 @@ section DenseTorus
 variable {g : ℕ} {ι : Type u}
 
 /-- The dense-torus character `m ↦ u^m q^{m_g}` restricted to the character monoid of a cone. -/
-private def torusCharacter (fan : SmoothFan (g+1) ι) (i : ι) (u : Fin g → ℂ) (q : ℂ)
+def torusCharacter (fan : SmoothFan (g+1) ι) (i : ι) (u : Fin g → ℂ) (q : ℂ)
     (hu : ∀ j, u j ≠ 0) (hq : q ≠ 0) : (fan.cone i).characterPoint where
   toFun m := (∏ j : Fin g, u j ^ (Multiplicative.toAdd m).val j.castSucc) *
     q ^ (Multiplicative.toAdd m).val (Fin.last g)
@@ -67,7 +67,7 @@ private def torusCharacter (fan : SmoothFan (g+1) ι) (i : ι) (u : Fin g → �
       Finset.prod_mul_distrib]
     ring
 
-private theorem torusCharacter_apply (fan : SmoothFan (g+1) ι) (i : ι) (u : Fin g → ℂ) (q : ℂ)
+theorem torusCharacter_apply (fan : SmoothFan (g+1) ι) (i : ι) (u : Fin g → ℂ) (q : ℂ)
     (hu : ∀ j, u j ≠ 0) (hq : q ≠ 0) (m : (fan.cone i).characterMonoid) :
     torusCharacter fan i u q hu hq (Multiplicative.ofAdd m) =
       (∏ j : Fin g, u j ^ m.val j.castSucc) * q ^ m.val (Fin.last g) := rfl
@@ -128,6 +128,18 @@ theorem denseTorusPoint_characters {g : ℕ} {ι : Type u} (P : PeriodicFan g ι
     exact torusCharacter_eq P.fan _ i _ _ _ _
   rw [he]
   rfl
+
+/-- A character point with the dense-torus characters of `(u, q)` is the dense-torus point. -/
+theorem denseTorusPoint_of_characters {g : ℕ} {ι : Type u} (P : PeriodicFan g ι)
+    (ρ : ℝ) (p : ToricOpen g ρ) (i : ι) (x : (P.fan.cone i).characterPoint)
+    (hx : ∀ m : (P.fan.cone i).characterMonoid, x (Multiplicative.ofAdd m) =
+      (∏ j : Fin g, p.val.1 j ^ m.val j.castSucc) * p.val.2 ^ m.val (Fin.last g)) :
+    toricChartMap P.fan i x=(denseTorusPoint P ρ p).val := by
+  have : Nonempty ι := periodicFan_nonempty P
+  have he : x = torusCharacter P.fan i p.val.1 p.val.2 (toricOpen_ne ρ p).1 (toricOpen_ne ρ p).2 :=
+    MonoidHom.ext fun m => hx (Multiplicative.toAdd m)
+  rw [he]
+  exact torusCharacter_eq P.fan i _ _ _ _ _
 
 /-- The holomorphic unit cocycle `exp(2πi C(q) m)` of a correction. -/
 def correctionUnits {g : ℕ} (C : Correction g) (ρ : ℝ) (hρ : ρ ≤ C.radius) :

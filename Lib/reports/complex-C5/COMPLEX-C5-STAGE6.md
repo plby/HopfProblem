@@ -120,3 +120,25 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   unit-cube representatives and hence compactness of the quotient.
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.PeriodLattice` — `Build completed successfully`.
 - Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `347f7b5c`.
+
+### C5-N07 — The filled quotient is separated and proper
+
+- Destination: new `Lib/Geometry/Complex/Cusp/Filling.lean`; legacy; recorded context; imports the
+  record's two.
+- Outputs (36 incl. `FillingData` constructor and fields), verbatim.
+- Proof (P009–P011, P027 joint quotient): dense-torus position `log|u|/log|q|` bounded on maximal
+  chart balls and shifted by `L_a(q) m` under the action; with N05's margin this bounds returns
+  (`return_bound`), giving proper discontinuity of the joint action on tube × `[-ε, 1+ε]` and, by
+  torsion-freeness, freeness; Hausdorff second-countable complex quotients and holomorphic heights
+  by the Lib covering-quotient theorems; normal crossings by an explicit monomial coordinate change
+  in a maximal chart; properness from translates into finitely many unit polydiscs (locally finite
+  periodic triangulation) plus density of positive-height points near the central fibre; the
+  smooth joint quotient over `(-ε, 1+ε)` from joint holomorphy of the action in a complex scalar,
+  restricted to real scalars, as a covering quotient of tube × open interval.
+- Unrecorded helpers consumed from N04's file, made public there (for the ledger):
+  `ComplexGeometry.CuspFilling.torusCharacter`, `torusCharacter_apply`,
+  `denseTorusPoint_of_characters` (probed in `Lib/AxiomAudit.lean`).
+- Warning kept: `jointAction` is a recorded `def` of class type.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Filling` — `Build completed successfully (8768 jobs).`
+- Axioms: all 36 within `[propext, Classical.choice, Quot.sound]`.
