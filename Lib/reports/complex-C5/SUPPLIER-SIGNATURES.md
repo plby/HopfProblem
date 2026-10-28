@@ -411,3 +411,596 @@ ComplexGeometry.normalizedRealForm : (n : ℕ) →
   {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] [FiniteDimensional ℂ E]
   [FiniteDimensional ℂ F] {s : Set E}, IsOpen s → ∀ {f : E → F}, ContDiffOn ℂ 1 f s → ContDiffOn ℂ (↑⊤) f s
 ```
+
+## Resumed 2026-10-29 (fourth seat: N20) — suppliers of C5-N20 at f627782d + the N20 commit
+
+Output of `#check @name` (`set_option pp.universes true`, importing `Lib.Geometry.Complex.Cusp.RelativeDeformation`) for the 38 names of the N20 record's "exact earlier interface names" and "named source-order prerequisite outputs", plus 19 K5, C5 and complex-structure suppliers the proof uses (`NormalCrossingDeformation.Family`, `TangentToBranches`, `relative_field`, `endpoint_transport`, `Fibre`, `fibreChart*`, `fibreChartedSpace`, `chartAt_fibre`, `fibre_manifold`, `cuspToricCoordinate_smul`, `cuspDrift_unit`, `correctedAction_dense_formula`, `restrictedPeriods`, `ComplexManifold.contMDiffAt_real_of_holomorphic`, `induced_real_isManifold`). 57 names, all resolve (exit 0); output SHA-256 `7bd0956f23387e0d465623032e88163d7bc1bd2b1a371b9ae6df44b1b51bfec8`.
+
+```text
+ComplexGeometry.Atlas.{u_1,
+  u_2} : (E : Type u_2) →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [NormedSpace.{0, u_2} ℂ E] → (X : Type u_1) → [TopologicalSpace.{u_1} X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts.{u_1,
+    u_2} : {E : Type u_2} →
+  [inst : NormedAddCommGroup.{u_2} E] →
+    [inst_1 : NormedSpace.{0, u_2} ℂ E] →
+      {X : Type u_1} →
+        [inst_2 : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, u_2} E X → ChartedSpace.{u_2, u_1} E X
+ComplexGeometry.CuspFilling.Correction : ℕ → Type
+@ComplexGeometry.CuspFilling.Correction.radius : {g : ℕ} → ComplexGeometry.CuspFilling.Correction g → ℝ
+@ComplexGeometry.CuspFilling.Filled.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → LE.le.{0} ρ C.radius → Type u_1
+@ComplexGeometry.CuspFilling.FillingData.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → LE.le.{0} ρ C.radius → ℝ → Type u_1
+@ComplexGeometry.CuspFilling.FillingData.atlas.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    {P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι} →
+      {C : ComplexGeometry.CuspFilling.Correction g} →
+        {ρ : ℝ} →
+          {hρ : LE.le.{0} ρ C.radius} →
+            {ε : ℝ} →
+              ComplexGeometry.CuspFilling.FillingData.{u_1} P C ρ hρ ε →
+                (a : ℝ) →
+                  Membership.mem.{0, 0} (Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε)) a →
+                    ComplexGeometry.Atlas.{u_1, 0} (Fin (HAdd.hAdd.{0, 0, 0} g 1) → ℂ)
+                      (ComplexGeometry.CuspFilling.Filled.{u_1} P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ
+                        hρ)
+ComplexGeometry.CuspFilling.PeriodicFan.{u_1} : ℕ → Type u_1 → Type u_1
+@ComplexGeometry.CuspFilling.PeriodicFan.block.{u_1} : {g : ℕ} →
+  {ι : Type u_1} → ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι → Matrix.{0, 0, 0} (Fin g) (Fin g) ℤ
+@ComplexGeometry.CuspFilling.denseTorusPoint.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (ρ : ℝ) →
+        ↥(ComplexGeometry.ToricOpen g ρ) →
+          ComplexGeometry.ToricTube.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ρ
+@ComplexGeometry.CuspFilling.filledHeight.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) → ComplexGeometry.CuspFilling.Filled.{u_1} P C ρ hρ → ↑(Metric.ball.{0} 0 ρ)
+@ComplexGeometry.CuspFilling.filledMk.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            ComplexGeometry.ToricTube.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ρ →
+              ComplexGeometry.CuspFilling.Filled.{u_1} P C ρ hρ
+@ComplexGeometry.CuspFilling.periodMatrix : {g : ℕ} →
+  Matrix.{0, 0, 0} (Fin g) (Fin g) ℤ →
+    ComplexGeometry.CuspFilling.Correction g → ℝ → ℂ → Matrix.{0, 0, 0} (Fin g) (Fin g) ℂ
+@ComplexGeometry.CuspFilling.scaledCorrection : {g : ℕ} →
+  ComplexGeometry.CuspFilling.Correction g → ℝ → ComplexGeometry.CuspFilling.Correction g
+@ComplexGeometry.CuspFilling.scaledFilledTopology.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            (a : ℝ) →
+              TopologicalSpace.{u_1}
+                (ComplexGeometry.CuspFilling.Filled.{u_1} P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ)
+@ComplexGeometry.HolOn.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Set.{u_1} X → Prop
+@ComplexGeometry.Smooth.{u_1, u_2, u_3,
+    u_4} : {E : Type u_3} →
+  [inst : NormedAddCommGroup.{u_3} E] →
+    [NormedSpace.{0, u_3} ℝ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup.{u_4} F] →
+          [NormedSpace.{0, u_4} ℝ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace.{u_1} X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace.{u_2} Y] →
+                    ChartedSpace.{u_3, u_1} E X → ChartedSpace.{u_4, u_2} F Y → (X → Y) → Prop
+ComplexGeometry.ToricOpen : (r : ℕ) → ℝ → TopologicalSpace.Opens.{0} (Prod.{0, 0} (Fin r → ℂ) ℂ)
+@ComplexGeometry.CuspFilling.perturbation : {g : ℕ} →
+  ComplexGeometry.CuspFilling.Correction g → ℂ → Matrix.{0, 0, 0} (Fin g) (Fin g) ℝ
+@ComplexGeometry.CuspFilling.margin : {g : ℕ} → Matrix.{0, 0, 0} (Fin g) (Fin g) ℤ → ℝ
+@ComplexGeometry.CuspFilling.uniform_radius : ∀ {g : ℕ},
+  LT.lt.{0} 0 g →
+    ∀ (B : Matrix.{0, 0, 0} (Fin g) (Fin g) ℤ),
+      IsUnit.{0} (Matrix.det.{0, 0} B) →
+        ∀ (C : ComplexGeometry.CuspFilling.Correction g) (ε : ℝ),
+          LT.lt.{0} 0 ε →
+            LT.lt.{0} 0 (ComplexGeometry.CuspFilling.margin B) ∧
+              ∃ ρ,
+                LT.lt.{0} 0 ρ ∧
+                  LT.lt.{0} ρ C.radius ∧
+                    (∀ (q : ℂ),
+                        LT.lt.{0} 0 (norm.{0} q) →
+                          LT.lt.{0} (norm.{0} q) ρ →
+                            LE.le.{0}
+                              (HMul.hMul.{0, 0, 0} (HAdd.hAdd.{0, 0, 0} 1 ε)
+                                (norm.{0}
+                                  (ComplexGeometry.realMatrixOperator (ComplexGeometry.CuspFilling.perturbation C q))))
+                              (ComplexGeometry.CuspFilling.margin B)) ∧
+                      ∀ (a : ℝ),
+                        Membership.mem.{0, 0} (Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε)) a →
+                          ∀ (q : ℂ),
+                            LT.lt.{0} 0 (norm.{0} q) →
+                              LT.lt.{0} (norm.{0} q) ρ →
+                                (∀ (v : Fin g → ℝ),
+                                    LE.le.{0} (HMul.hMul.{0, 0, 0} (ComplexGeometry.CuspFilling.margin B) (norm.{0} v))
+                                      (norm.{0}
+                                        (Matrix.mulVec.{0, 0, 0}
+                                          (HAdd.hAdd.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} B Int.cast.{0})
+                                            (HSMul.hSMul.{0, 0, 0} a (ComplexGeometry.CuspFilling.perturbation C q)))
+                                          v))) ∧
+                                  LE.le.{0}
+                                      (norm.{0}
+                                        (ComplexGeometry.realMatrixOperator
+                                          (HAdd.hAdd.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} B Int.cast.{0})
+                                            (HSMul.hSMul.{0, 0, 0} a (ComplexGeometry.CuspFilling.perturbation C q)))))
+                                      (HAdd.hAdd.{0, 0, 0}
+                                        (norm.{0}
+                                          (ComplexGeometry.realMatrixOperator (Matrix.map.{0, 0, 0, 0} B Int.cast.{0})))
+                                        (ComplexGeometry.CuspFilling.margin B)) ∧
+                                    ∀ (ζ : ℂ),
+                                      Eq.{1}
+                                          (Complex.exp
+                                            (HMul.hMul.{0, 0, 0}
+                                              (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I) ζ))
+                                          q →
+                                        Eq.{1}
+                                          (Matrix.map.{0, 0, 0, 0} (ComplexGeometry.CuspFilling.periodMatrix B C a ζ)
+                                            Complex.im)
+                                          (HSMul.hSMul.{0, 0, 0}
+                                            (HDiv.hDiv.{0, 0, 0} (Neg.neg.{0} (Real.log (norm.{0} q)))
+                                              (HMul.hMul.{0, 0, 0} 2 Real.pi))
+                                            (HAdd.hAdd.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} B Int.cast.{0})
+                                              (HSMul.hSMul.{0, 0, 0} a (ComplexGeometry.CuspFilling.perturbation C q))))
+@ComplexGeometry.CuspFilling.realPeriodEquiv : {g : ℕ} →
+  (Q : Matrix.{0, 0, 0} (Fin g) (Fin g) ℂ) →
+    IsUnit.{0} (Matrix.det.{0, 0} (Matrix.map.{0, 0, 0, 0} Q Complex.im)) →
+      ContinuousLinearEquiv.{0, 0, 0, 0} (RingHom.id.{0} ℝ) (Prod.{0, 0} (Fin g → ℝ) (Fin g → ℝ)) (Fin g → ℂ)
+@ComplexGeometry.CuspFilling.realPeriodEquiv_formula : ∀ {g : ℕ} (Q : Matrix.{0, 0, 0} (Fin g) (Fin g) ℂ)
+  (hQ : IsUnit.{0} (Matrix.det.{0, 0} (Matrix.map.{0, 0, 0, 0} Q Complex.im))) (n m : Fin g → ℝ) (v : Fin g → ℂ),
+  Eq.{1} ((ComplexGeometry.CuspFilling.realPeriodEquiv Q hQ) (Prod.mk.{0, 0} n m))
+      (HAdd.hAdd.{0, 0, 0} (fun i => ↑(n i)) (Matrix.mulVec.{0, 0, 0} Q fun i => ↑(m i))) ∧
+    Eq.{1} ((ContinuousLinearEquiv.symm.{0, 0, 0, 0} (ComplexGeometry.CuspFilling.realPeriodEquiv Q hQ)) v)
+      (Prod.mk.{0, 0}
+        (HSub.hSub.{0, 0, 0} (fun i => (v i).re)
+          (Matrix.mulVec.{0, 0, 0} (Matrix.map.{0, 0, 0, 0} Q Complex.re)
+            (Matrix.mulVec.{0, 0, 0} (Inv.inv.{0} (Matrix.map.{0, 0, 0, 0} Q Complex.im)) fun i => (v i).im)))
+        (Matrix.mulVec.{0, 0, 0} (Inv.inv.{0} (Matrix.map.{0, 0, 0, 0} Q Complex.im)) fun i => (v i).im))
+@ComplexGeometry.CuspFilling.periodLattice : {g : ℕ} →
+  Matrix.{0, 0, 0} (Fin g) (Fin g) ℂ → Submodule.{0, 0} ℤ (Fin g → ℂ)
+@ComplexGeometry.CuspFilling.periodLattice_full : ∀ {g : ℕ} (Q : Matrix.{0, 0, 0} (Fin g) (Fin g) ℂ)
+  (hQ : IsUnit.{0} (Matrix.det.{0, 0} (Matrix.map.{0, 0, 0, 0} Q Complex.im))),
+  ∃ (hd : DiscreteTopology.{0} ↥(ComplexGeometry.CuspFilling.periodLattice Q)),
+    IsZLattice.{0, 0} ℝ (ComplexGeometry.CuspFilling.periodLattice Q) ∧
+      CompactSpace.{0} (HasQuotient.Quotient.{0, 0} (Fin g → ℂ) (ComplexGeometry.CuspFilling.periodLattice Q)) ∧
+        ∀ (v : Fin g → ℂ),
+          ∃ n m,
+            (∀ (i : Fin g),
+                Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (n i) ∧ Membership.mem.{0, 0} (Set.Icc.{0} 0 1) (m i)) ∧
+              Eq.{1}
+                ((Submodule.mkQ.{0, 0} (ComplexGeometry.CuspFilling.periodLattice Q))
+                  ((ComplexGeometry.CuspFilling.realPeriodEquiv Q hQ) (Prod.mk.{0, 0} n m)))
+                ((Submodule.mkQ.{0, 0} (ComplexGeometry.CuspFilling.periodLattice Q)) v)
+@ComplexGeometry.CuspFilling.filledTopology.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) → TopologicalSpace.{u_1} (ComplexGeometry.CuspFilling.Filled.{u_1} P C ρ hρ)
+@ComplexGeometry.CuspFilling.filledHeight_mk.{u_1} : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : LE.le.{0} ρ C.radius)
+  (x : ComplexGeometry.ToricTube.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ρ),
+  Eq.{1}
+    (↑(ComplexGeometry.CuspFilling.filledHeight.{u_1} P C ρ hρ (ComplexGeometry.CuspFilling.filledMk.{u_1} P C ρ hρ x)))
+    (ComplexGeometry.toricHeight.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ↑x)
+@ComplexGeometry.CuspFilling.NormalCrossings.{u_1} : {d : ℕ} →
+  {X : Type u_1} → [inst : TopologicalSpace.{u_1} X] → ComplexGeometry.Atlas.{u_1, 0} (Fin d → ℂ) X → (X → ℂ) → Prop
+@ComplexGeometry.CuspFilling.jointAction.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          LE.le.{0} ρ C.radius →
+            (ε : ℝ) →
+              MulAction.{0, u_1} (Multiplicative.{0} (Fin g → ℤ))
+                (Prod.{u_1, 0}
+                  (ComplexGeometry.ToricTube.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ρ)
+                  ↑(Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε)))
+@ComplexGeometry.CuspFilling.JointFilled.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → LE.le.{0} ρ C.radius → ℝ → Type u_1
+@ComplexGeometry.CuspFilling.jointFilledTopology.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            (ε : ℝ) → TopologicalSpace.{u_1} (ComplexGeometry.CuspFilling.JointFilled.{u_1} P C ρ hρ ε)
+@ComplexGeometry.CuspFilling.jointHeightParameter.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            (ε : ℝ) →
+              ComplexGeometry.CuspFilling.JointFilled.{u_1} P C ρ hρ ε →
+                Prod.{0, 0} ↑(Metric.ball.{0} 0 ρ) ↑(Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε))
+@ComplexGeometry.CuspFilling.jointHeightParameter_mk.{u_1} : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : LE.le.{0} ρ C.radius) (ε : ℝ)
+  (x :
+    Prod.{u_1, 0} (ComplexGeometry.ToricTube.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ρ)
+      ↑(Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε))),
+  Eq.{1}
+    (Prod.mk.{0, 0} (↑(ComplexGeometry.CuspFilling.jointHeightParameter.{u_1} P C ρ hρ ε ⟦x⟧).1)
+      (ComplexGeometry.CuspFilling.jointHeightParameter.{u_1} P C ρ hρ ε ⟦x⟧).2)
+    (Prod.mk.{0, 0} (ComplexGeometry.toricHeight.{u_1} (ComplexGeometry.CuspFilling.PeriodicFan.fan.{u_1} P) ⋯ ↑x.1)
+      x.2)
+@ComplexGeometry.CuspFilling.JointOpen.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι →
+      (C : ComplexGeometry.CuspFilling.Correction g) → (ρ : ℝ) → LE.le.{0} ρ C.radius → ℝ → Type u_1
+@ComplexGeometry.CuspFilling.jointOpenTopology.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            (ε : ℝ) → TopologicalSpace.{u_1} (ComplexGeometry.CuspFilling.JointOpen.{u_1} P C ρ hρ ε)
+@ComplexGeometry.CuspFilling.filling_exists.{u_1} : ∀ {g : ℕ} {ι : Type u_1} [Countable.{u_1 + 1} ι]
+  (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ε : ℝ),
+  LT.lt.{0} 0 ε →
+    ∃ ρ,
+      ∃ (hρ : LE.le.{0} ρ C.radius),
+        LT.lt.{0} 0 ρ ∧
+          LT.lt.{0} ρ C.radius ∧ Nonempty.{u_1 + 1} (ComplexGeometry.CuspFilling.FillingData.{u_1} P C ρ hρ ε)
+@ComplexGeometry.CuspFilling.smooth_local_flow.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  [FiniteDimensional.{0, u_1} ℝ E] {M : Type u_2} [inst_3 : TopologicalSpace.{u_2} M] [T2Space.{u_2} M]
+  [SecondCountableTopology.{u_2} M] [inst_6 : ChartedSpace.{u_1, u_2} E M]
+  [inst_7 : IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) (↑Top.top.{0}) M]
+  (V : (x : M) → TangentSpace.{u_1, 0, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) x),
+  (ContMDiff.{0, u_1, u_1, u_2, u_1, u_1, max u_1 u_2} (modelWithCornersSelf.{0, u_1} ℝ E)
+      (ModelWithCorners.tangent.{0, u_1, u_1} (modelWithCornersSelf.{0, u_1} ℝ E)) ↑Top.top.{0} fun x => ⟨x, V x⟩) →
+    ∀ (p : M),
+      ∃ U,
+        IsOpen.{u_2} U ∧
+          Membership.mem.{u_2, u_2} U p ∧
+            ∃ ε,
+              LT.lt.{0} 0 ε ∧
+                ∃ Φ,
+                  ContMDiffOn.{0, u_1, u_1, u_2, u_1, u_1, u_2}
+                      (ModelWithCorners.prod.{0, u_1, u_1, 0, 0} (modelWithCornersSelf.{0, u_1} ℝ E)
+                        (modelWithCornersSelf.{0, 0} ℝ ℝ))
+                      (modelWithCornersSelf.{0, u_1} ℝ E) (↑Top.top.{0}) Φ
+                      (SProd.sprod.{u_2, 0, u_2} U (Set.Ioo.{0} (Neg.neg.{0} ε) ε)) ∧
+                    (∀ (x : M),
+                        Membership.mem.{u_2, u_2} U x →
+                          Eq.{u_2 + 1} (Φ (Prod.mk.{u_2, 0} x 0)) x ∧
+                            IsMIntegralCurveOn.{u_1, u_1, u_2} (fun t => Φ (Prod.mk.{u_2, 0} x t)) V
+                              (Set.Ioo.{0} (Neg.neg.{0} ε) ε)) ∧
+                      ∀ (x : M),
+                        Membership.mem.{u_2, u_2} U x →
+                          ∀ (t : ℝ),
+                            Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} ε) ε) t →
+                              Membership.mem.{u_2, u_2} U (Φ (Prod.mk.{u_2, 0} x t)) →
+                                Eq.{u_2 + 1} (Φ (Prod.mk.{u_2, 0} (Φ (Prod.mk.{u_2, 0} x t)) (Neg.neg.{0} t))) x
+@ComplexGeometry.CuspFilling.compact_continuation.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  [FiniteDimensional.{0, u_1} ℝ E] {M : Type u_2} [inst_3 : TopologicalSpace.{u_2} M] [T2Space.{u_2} M]
+  [SecondCountableTopology.{u_2} M] [inst_6 : ChartedSpace.{u_1, u_2} E M]
+  [inst_7 : IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) (↑Top.top.{0}) M]
+  (V : (x : M) → TangentSpace.{u_1, 0, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) x),
+  (ContMDiff.{0, u_1, u_1, u_2, u_1, u_1, max u_1 u_2} (modelWithCornersSelf.{0, u_1} ℝ E)
+      (ModelWithCorners.tangent.{0, u_1, u_1} (modelWithCornersSelf.{0, u_1} ℝ E)) ↑Top.top.{0} fun x => ⟨x, V x⟩) →
+    ∀ (a b : ℝ),
+      LT.lt.{0} a b →
+        ∀ (γ : ℝ → M),
+          IsMIntegralCurveOn.{u_1, u_1, u_2} γ V (Set.Ioo.{0} a b) →
+            ∀ (K : Set.{u_2} M),
+              IsCompact.{u_2} K →
+                Set.MapsTo.{0, u_2} γ (Set.Ioo.{0} a b) K →
+                  ∃ ε,
+                    LT.lt.{0} 0 ε ∧
+                      ∃ γ',
+                        IsMIntegralCurveOn.{u_1, u_1, u_2} γ' V (Set.Ioo.{0} a (HAdd.hAdd.{0, 0, 0} b ε)) ∧
+                          Set.EqOn.{0, u_2} γ γ' (Set.Ioo.{0} a b)
+NormalCrossingDeformation.Family.{u_1} : (n : ℕ) →
+  (M : Type u_1) →
+    [inst : TopologicalSpace.{u_1} M] → [ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M] → Type u_1
+@NormalCrossingDeformation.TangentToBranches.{u_1} : {n : ℕ} →
+  {M : Type u_1} →
+    [inst : TopologicalSpace.{u_1} M] →
+      [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M] →
+        NormalCrossingDeformation.Family.{u_1} n M →
+          ((x : M) →
+              TangentSpace.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) x) →
+            Prop
+@NormalCrossingDeformation.relative_field.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [inst_2 :
+    IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (r₀ r₁ : ℝ),
+  LT.lt.{0} 0 r₀ →
+    LT.lt.{0} r₀ r₁ →
+      ∀ (Omega : Set.{0} ℂ),
+        IsOpen.{0} Omega →
+          0 ∉ Omega →
+            (Set.ofPred.{0} fun q => LE.le.{0} r₀ (norm.{0} q) ∧ LE.le.{0} (norm.{0} q) r₁) ⊆ Omega →
+              ∀
+                (W :
+                  (x : M) →
+                    TangentSpace.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) x),
+                ContMDiffOn.{0, 0, 0, u_1, 0, 0, u_1}
+                    (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n))
+                    (ModelWithCorners.tangent.{0, 0, 0}
+                      (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)))
+                    (↑Top.top.{0}) (fun x => ⟨x, W x⟩)
+                    (Set.preimage.{u_1, 0} (NormalCrossingDeformation.Family.height.{u_1} D) Omega) →
+                  (∀ (x : M),
+                      Membership.mem.{0, 0} Omega (NormalCrossingDeformation.Family.height.{u_1} D x) →
+                        Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.parameter.{u_1} D) x) (W x)) 1) →
+                    (∀ (x : M),
+                        Membership.mem.{0, 0} Omega (NormalCrossingDeformation.Family.height.{u_1} D x) →
+                          Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.height.{u_1} D) x) (W x)) 0) →
+                      ∃ V,
+                        (ContMDiff.{0, 0, 0, u_1, 0, 0, u_1}
+                            (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n))
+                            (ModelWithCorners.tangent.{0, 0, 0}
+                              (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)))
+                            ↑Top.top.{0} fun x => ⟨x, V x⟩) ∧
+                          (∀ (x : M),
+                              Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.parameter.{u_1} D) x) (V x)) 1) ∧
+                            (∀ (x : M),
+                                Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.height.{u_1} D) x) (V x)) 0) ∧
+                              NormalCrossingDeformation.TangentToBranches.{u_1} D V ∧
+                                ∃ U,
+                                  IsOpen.{0} U ∧
+                                    (Set.ofPred.{0} fun q => LE.le.{0} r₀ (norm.{0} q) ∧ LE.le.{0} (norm.{0} q) r₁) ⊆
+                                        U ∧
+                                      U ⊆ Omega ∧
+                                        ∀ (x : M),
+                                          Membership.mem.{0, 0} U (NormalCrossingDeformation.Family.height.{u_1} D x) →
+                                            Eq.{1} (V x) (W x)
+@NormalCrossingDeformation.endpoint_transport.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [inst_2 :
+    IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (J : Set.{0} ℝ),
+  IsOpen.{0} J →
+    Set.Icc.{0} 0 1 ⊆ J →
+      Set.range.{0, u_1 + 1} (NormalCrossingDeformation.Family.parameter.{u_1} D) ⊆ J →
+        ∀ (rho : ℝ),
+          LT.lt.{0} 0 rho →
+            (∀ (x : M), LT.lt.{0} (norm.{0} (NormalCrossingDeformation.Family.height.{u_1} D x)) rho) →
+              (∀ (K : Set.{0} ℂ),
+                  IsCompact.{0} K →
+                    K ⊆ Metric.ball.{0} 0 rho →
+                      IsCompact.{u_1}
+                        (Set.ofPred.{u_1} fun x =>
+                          Membership.mem.{0, 0} (Set.Icc.{0} 0 1)
+                              (NormalCrossingDeformation.Family.parameter.{u_1} D x) ∧
+                            Membership.mem.{0, 0} K (NormalCrossingDeformation.Family.height.{u_1} D x))) →
+                ∀
+                  (V :
+                    (x : M) →
+                      TangentSpace.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n))
+                        x),
+                  (ContMDiff.{0, 0, 0, u_1, 0, 0, u_1}
+                      (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n))
+                      (ModelWithCorners.tangent.{0, 0, 0}
+                        (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)))
+                      ↑Top.top.{0} fun x => ⟨x, V x⟩) →
+                    (∀ (x : M), Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.parameter.{u_1} D) x) (V x)) 1) →
+                      (∀ (x : M), Eq.{1} ((mfderiv% (NormalCrossingDeformation.Family.height.{u_1} D) x) (V x)) 0) →
+                        NormalCrossingDeformation.TangentToBranches.{u_1} D V →
+                          ∀
+                            (W :
+                              (x : M) →
+                                TangentSpace.{0, 0, 0, u_1}
+                                  (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) x)
+                            (A : Set.{0} ℂ),
+                            (∀ (x : M),
+                                Membership.mem.{0, 0} A (NormalCrossingDeformation.Family.height.{u_1} D x) →
+                                  Eq.{1} (V x) (W x)) →
+                              ∃ F,
+                                (∀ (x : NormalCrossingDeformation.Fibre.{u_1} D 0),
+                                    Eq.{1} (NormalCrossingDeformation.Family.height.{u_1} D ↑(F x))
+                                      (NormalCrossingDeformation.Family.height.{u_1} D ↑x)) ∧
+                                  ∀ (x : NormalCrossingDeformation.Fibre.{u_1} D 0),
+                                    ∃ g,
+                                      Eq.{u_1 + 1} (g 0) ↑x ∧
+                                        Eq.{u_1 + 1} (g 1) ↑(F x) ∧
+                                          IsMIntegralCurveOn.{0, 0, u_1} g V (Set.Icc.{0} 0 1) ∧
+                                            (∀ (t : ℝ),
+                                                Membership.mem.{0, 0} (Set.Icc.{0} 0 1) t →
+                                                  Eq.{1} (NormalCrossingDeformation.Family.parameter.{u_1} D (g t)) t ∧
+                                                    Eq.{1} (NormalCrossingDeformation.Family.height.{u_1} D (g t))
+                                                      (NormalCrossingDeformation.Family.height.{u_1} D ↑x)) ∧
+                                              (Membership.mem.{0, 0} A
+                                                    (NormalCrossingDeformation.Family.height.{u_1} D ↑x) →
+                                                  IsMIntegralCurveOn.{0, 0, u_1} g W (Set.Icc.{0} 0 1)) ∧
+                                                ∀ (y : M) (i : Fin n),
+                                                  Membership.mem.{0, 0}
+                                                      (NormalCrossingDeformation.Family.coordinates.{u_1} D y) i →
+                                                    ∀ (a : ℝ),
+                                                      Membership.mem.{0, 0} (Set.Icc.{0} 0 1) a →
+                                                        ∀ (b : ℝ),
+                                                          Membership.mem.{0, 0} (Set.Icc.{0} 0 1) b →
+                                                            Set.MapsTo.{0, u_1} g (Set.uIcc.{0} a b)
+                                                                (PartialEquiv.source.{u_1, 0}
+                                                                  (PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0,
+                                                                      u_1, 0}
+                                                                    (NormalCrossingDeformation.Family.charts.{u_1} D
+                                                                      y))) →
+                                                              (Eq.{1}
+                                                                  ((↑(PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0,
+                                                                              u_1, 0}
+                                                                            (NormalCrossingDeformation.Family.charts.{u_1}
+                                                                              D y))
+                                                                        (g a)).1
+                                                                    i)
+                                                                  0 ↔
+                                                                Eq.{1}
+                                                                  ((↑(PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0,
+                                                                              u_1, 0}
+                                                                            (NormalCrossingDeformation.Family.charts.{u_1}
+                                                                              D y))
+                                                                        (g b)).1
+                                                                    i)
+                                                                  0)
+@NormalCrossingDeformation.Fibre.{u_1} : {n : ℕ} →
+  {M : Type u_1} →
+    [inst : TopologicalSpace.{u_1} M] →
+      [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M] →
+        NormalCrossingDeformation.Family.{u_1} n M → ℝ → Type u_1
+@NormalCrossingDeformation.fibreChart.{u_1} : {n : ℕ} →
+  {M : Type u_1} →
+    [inst : TopologicalSpace.{u_1} M] →
+      [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M] →
+        (D : NormalCrossingDeformation.Family.{u_1} n M) →
+          (a : ℝ) →
+            NormalCrossingDeformation.Fibre.{u_1} D a →
+              OpenPartialHomeomorph.{u_1, 0} (NormalCrossingDeformation.Fibre.{u_1} D a) (Fin n → ℂ)
+@NormalCrossingDeformation.fibreChart_source.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ)
+  (x : NormalCrossingDeformation.Fibre.{u_1} D a),
+  Eq.{u_1 + 1}
+    (PartialEquiv.source.{u_1, 0}
+      (PartialHomeomorph.toPartialEquiv.{u_1, 0}
+        (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, 0} (NormalCrossingDeformation.fibreChart.{u_1} D a x))))
+    (Set.ofPred.{u_1} fun y =>
+      Membership.mem.{u_1, u_1}
+        (PartialEquiv.source.{u_1, 0}
+          (PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0, u_1, 0}
+            (NormalCrossingDeformation.Family.charts.{u_1} D ↑x)))
+        ↑y)
+@NormalCrossingDeformation.fibreChart_target.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ)
+  (x : NormalCrossingDeformation.Fibre.{u_1} D a),
+  Eq.{1}
+    (PartialEquiv.target.{u_1, 0}
+      (PartialHomeomorph.toPartialEquiv.{u_1, 0}
+        (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, 0} (NormalCrossingDeformation.fibreChart.{u_1} D a x))))
+    (Set.ofPred.{0} fun w =>
+      Membership.mem.{0, 0}
+        (PartialEquiv.target.{u_1, 0}
+          (PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0, u_1, 0}
+            (NormalCrossingDeformation.Family.charts.{u_1} D ↑x)))
+        (Prod.mk.{0, 0} w a))
+@NormalCrossingDeformation.fibreChart_apply.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ)
+  (x y : NormalCrossingDeformation.Fibre.{u_1} D a),
+  Eq.{1} (↑(NormalCrossingDeformation.fibreChart.{u_1} D a x) y)
+    (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0, u_1, 0} (NormalCrossingDeformation.Family.charts.{u_1} D ↑x))
+        ↑y).1
+@NormalCrossingDeformation.fibreChart_symm.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ)
+  (x : NormalCrossingDeformation.Fibre.{u_1} D a) (w : Fin n → ℂ),
+  Membership.mem.{0, 0}
+      (PartialEquiv.target.{u_1, 0}
+        (PartialHomeomorph.toPartialEquiv.{u_1, 0}
+          (OpenPartialHomeomorph.toPartialHomeomorph.{u_1, 0} (NormalCrossingDeformation.fibreChart.{u_1} D a x))))
+      w →
+    Eq.{u_1 + 1} (↑(↑(OpenPartialHomeomorph.symm.{u_1, 0} (NormalCrossingDeformation.fibreChart.{u_1} D a x)) w))
+      (↑(PartialDiffeomorph.toPartialEquiv.{0, 0, 0, 0, 0, 0, u_1}
+            (PartialDiffeomorph.symm.{0, 0, 0, 0, 0, u_1, 0} (NormalCrossingDeformation.Family.charts.{u_1} D ↑x)))
+        (Prod.mk.{0, 0} w a))
+@NormalCrossingDeformation.fibreChartedSpace.{u_1} : {n : ℕ} →
+  {M : Type u_1} →
+    [inst : TopologicalSpace.{u_1} M] →
+      [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M] →
+        (D : NormalCrossingDeformation.Family.{u_1} n M) →
+          (a : ℝ) → ChartedSpace.{0, u_1} (Fin n → ℂ) (NormalCrossingDeformation.Fibre.{u_1} D a)
+@NormalCrossingDeformation.chartAt_fibre.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ)
+  (x : NormalCrossingDeformation.Fibre.{u_1} D a),
+  Eq.{u_1 + 1} (chartAt.{0, u_1} (Fin n → ℂ) x) (NormalCrossingDeformation.fibreChart.{u_1} D a x)
+@NormalCrossingDeformation.fibre_manifold.{u_1} : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace.{u_1} M]
+  [inst_1 : ChartedSpace.{0, u_1} (NormalCrossingDeformation.Model n) M]
+  [IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (NormalCrossingDeformation.Model n)) (↑Top.top.{0}) M]
+  [T2Space.{u_1} M] [SecondCountableTopology.{u_1} M] (D : NormalCrossingDeformation.Family.{u_1} n M) (a : ℝ),
+  IsManifold.{0, 0, 0, u_1} (modelWithCornersSelf.{0, 0} ℝ (Fin n → ℂ)) (↑Top.top.{0})
+    (NormalCrossingDeformation.Fibre.{u_1} D a)
+@ComplexGeometry.cuspToricCoordinate_smul : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r) (ell : Fin r → ℤ)
+  (p : ↥(ComplexGeometry.ToricOpen r D.radius)),
+  Eq.{1} (ComplexGeometry.cuspToricCoordinate D (HSMul.hSMul.{0, 0, 0} (Multiplicative.ofAdd.{0} ell) p))
+    (HAdd.hAdd.{0, 0, 0} (ComplexGeometry.cuspToricCoordinate D p) fun j => ↑(ell j))
+@ComplexGeometry.cuspDrift_unit : ∀ {r : ℕ} (D : ComplexGeometry.CuspPeriodData r) (q : ℂ),
+  LT.lt.{0} 0 (norm.{0} q) →
+    LT.lt.{0} (norm.{0} q) D.radius → IsUnit.{0} (Matrix.det.{0, 0} (ComplexGeometry.cuspDrift D q))
+@ComplexGeometry.CuspFilling.correctedAction_dense_formula.{u_1} : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : LE.le.{0} ρ C.radius) (m : Fin g → ℤ) (p : ↥(ComplexGeometry.ToricOpen g ρ)),
+  Eq.{u_1 + 1}
+    (HSMul.hSMul.{0, u_1, u_1} (Multiplicative.ofAdd.{0} m) (ComplexGeometry.CuspFilling.denseTorusPoint.{u_1} P ρ p))
+    (ComplexGeometry.CuspFilling.denseTorusPoint.{u_1} P ρ
+      (Subtype.mk.{1}
+        (Prod.mk.{0, 0}
+          (fun j =>
+            HMul.hMul.{0, 0, 0}
+              (HMul.hMul.{0, 0, 0} ((↑p).1 j)
+                (HPow.hPow.{0, 0, 0} (↑p).2
+                  (Matrix.mulVec.{0, 0, 0} (ComplexGeometry.CuspFilling.PeriodicFan.block.{u_1} P) m j)))
+              (Complex.exp
+                (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 ↑Real.pi) Complex.I)
+                  (Matrix.mulVec.{0, 0, 0} (C.value (↑p).2) (fun i => ↑(m i)) j))))
+          (↑p).2)
+        ⋯))
+@ComplexGeometry.CuspFilling.restrictedPeriods.{u_1} : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan.{u_1} g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : LE.le.{0} ρ C.radius) →
+            (ε : ℝ) →
+              ComplexGeometry.CuspFilling.FillingData.{u_1} P C ρ hρ ε →
+                (a : ℝ) →
+                  Membership.mem.{0, 0} (Set.Icc.{0} (Neg.neg.{0} ε) (HAdd.hAdd.{0, 0, 0} 1 ε)) a →
+                    ComplexGeometry.CuspPeriodData g
+@ComplexManifold.contMDiffAt_real_of_holomorphic.{u_1, u_2, u_3,
+    u_4} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E]
+  [inst_2 : NormedSpace.{0, u_1} ℝ E] [IsScalarTower.{0, 0, u_1} ℝ ℂ E] [FiniteDimensional.{0, u_1} ℂ E] {F : Type u_2}
+  [inst_5 : NormedAddCommGroup.{u_2} F] [inst_6 : NormedSpace.{0, u_2} ℂ F] [inst_7 : NormedSpace.{0, u_2} ℝ F]
+  [IsScalarTower.{0, 0, u_2} ℝ ℂ F] [FiniteDimensional.{0, u_2} ℂ F] {M : Type u_3} [inst_10 : TopologicalSpace.{u_3} M]
+  [inst_11 : ChartedSpace.{u_1, u_3} E M] {N : Type u_4} [inst_12 : TopologicalSpace.{u_4} N]
+  [inst_13 : ChartedSpace.{u_2, u_4} F N] {f : M → N} {x : M},
+  ContMDiffAt.{0, u_1, u_1, u_3, u_2, u_2, u_4} (modelWithCornersSelf.{0, u_1} ℂ E) (modelWithCornersSelf.{0, u_2} ℂ F)
+      1 f x →
+    ContMDiffAt.{0, u_1, u_1, u_3, u_2, u_2, u_4} (modelWithCornersSelf.{0, u_1} ℝ E)
+      (modelWithCornersSelf.{0, u_2} ℝ F) (↑Top.top.{0}) f x
+@ComplexManifold.induced_real_isManifold.{u_1,
+    u_2} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℂ E]
+  [inst_2 : NormedSpace.{0, u_1} ℝ E] [IsScalarTower.{0, 0, u_1} ℝ ℂ E] [FiniteDimensional.{0, u_1} ℂ E] {M : Type u_2}
+  [inst_5 : TopologicalSpace.{u_2} M] [inst_6 : ChartedSpace.{u_1, u_2} E M]
+  [IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℂ E) 1 M],
+  IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) (↑Top.top.{0}) M
+```

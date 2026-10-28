@@ -17019,3 +17019,24 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.PuncturedDisc.pDisc_circle_wind
 #check @RiemannSurface.PuncturedDisc.circle_in_pDisc
 #print axioms RiemannSurface.PuncturedDisc.circle_in_pDisc
+/-! ## `Lib.Geometry.Complex.Cusp.RelativeDeformation` (C5-N20) -/
+#check @ComplexGeometry.CuspFilling.CrossingAt
+#print axioms ComplexGeometry.CuspFilling.CrossingAt
+#check @ComplexGeometry.CuspFilling.realPeriodPoint
+#print axioms ComplexGeometry.CuspFilling.realPeriodPoint
+#check @ComplexGeometry.CuspFilling.relative_filled_deformation
+#print axioms ComplexGeometry.CuspFilling.relative_filled_deformation
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` (C5-N20 consumed helpers) -/
+#check @ComplexGeometry.CuspFilling.jointProjection
+#print axioms ComplexGeometry.CuspFilling.jointProjection
+#check @ComplexGeometry.CuspFilling.FillingData.coherent_joint
+#print axioms ComplexGeometry.CuspFilling.FillingData.coherent_joint
+/-! ## `Lib.Geometry.Complex.Cusp.Uniformization` (C5-N20 consumed helpers) -/
+#check @ComplexGeometry.CuspFilling.toricHeight_dense
+#print axioms ComplexGeometry.CuspFilling.toricHeight_dense
+#check @ComplexGeometry.CuspFilling.exists_dense
+#print axioms ComplexGeometry.CuspFilling.exists_dense
+#check @ComplexGeometry.CuspFilling.dense_injective
+#print axioms ComplexGeometry.CuspFilling.dense_injective
+#check @ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic

@@ -1828,16 +1828,21 @@ private def openMk (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ) (hρ : �
   letI := jointAction P C ρ hρ ε
   ⟨Quotient.mk _ (inclOpen P ρ ε w), w.2.property⟩
 
-private theorem openMk_covering [Countable ι] (P : PeriodicFan g ι) (C : Correction g) {ρ ε : ℝ}
-    (hR : RadiusBound P C ρ ε) :
-    letI := openAction P C ρ hR.le_radius ε
-    IsQuotientCoveringMap (openMk P C ρ hR.le_radius ε) (Multiplicative (Fin g → ℤ)) := by
-  let _ := jointAction P C ρ hR.le_radius ε
-  let _ := openAction P C ρ hR.le_radius ε
+private theorem openMk_covering_of_action [Countable ι] (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (hfree : ∀ a ∈ Set.Icc (-ε) (1+ε),
+      letI := correctedAction P (scaledCorrection C a) ρ hρ
+      IsCancelSMul (Multiplicative (Fin g → ℤ)) (ToricTube P.fan P.heightOne ρ))
+    (hproper : letI := jointAction P C ρ hρ ε
+      ProperlyDiscontinuousSMul (Multiplicative (Fin g → ℤ))
+        (ToricTube P.fan P.heightOne ρ × Set.Icc (-ε) (1+ε))) :
+    letI := openAction P C ρ hρ ε
+    IsQuotientCoveringMap (openMk P C ρ hρ ε) (Multiplicative (Fin g → ℤ)) := by
+  let _ := jointAction P C ρ hρ ε
+  let _ := openAction P C ρ hρ ε
   have hequi : ∀ (γ : Multiplicative (Fin g → ℤ)) w, inclOpen P ρ ε (γ • w) = γ • inclOpen P ρ ε w :=
     fun _ _ => rfl
-  have hcJ := joint_continuousConstSMul P C ρ hR.le_radius ε
-  have hpJ := joint_properly_discontinuous P C hR
+  have hcJ := joint_continuousConstSMul P C ρ hρ ε
+  have hpJ := hproper
   have hemb := inclOpen_isOpenEmbedding P ρ ε
   obtain ⟨ht2, hsc⟩ := tube_t2_secondCountable P ρ
   have hlc := tube_locallyCompact P ρ
@@ -1863,19 +1868,19 @@ private theorem openMk_covering [Countable ι] (P : PeriodicFan g ι) (C : Corre
       (ToricTube P.fan P.heightOne ρ × openInterval ε) := by
     refine isCancelSMul_iff_eq_one_of_smul_eq.mpr fun γ w hw => ?_
     have ha : w.2.val ∈ Set.Icc (-ε) (1+ε) := Set.Ioo_subset_Icc_self w.2.property
-    obtain ⟨-, hfr⟩ := slice_properly_discontinuous P C hR ha
-    let _ := correctedAction P (scaledCorrection C w.2.val) ρ hR.le_radius
+    have hfr := hfree w.2.val ha
+    let _ := correctedAction P (scaledCorrection C w.2.val) ρ hρ
     exact IsCancelSMul.eq_one_of_smul (congrArg Prod.fst hw)
   have hmkopen : IsOpenMap (Quotient.mk (MulAction.orbitRel (Multiplicative (Fin g → ℤ))
       (ToricTube P.fan P.heightOne ρ × Set.Icc (-ε) (1+ε)))) := isOpenMap_quotient_mk'_mul
-  have hq : Topology.IsQuotientMap (openMk P C ρ hR.le_radius ε) := by
+  have hq : Topology.IsQuotientMap (openMk P C ρ hρ ε) := by
     refine IsOpenQuotientMap.isQuotientMap ⟨?_, ?_, ?_⟩
     · rintro ⟨y, hy⟩
       obtain ⟨⟨x, a⟩, rfl⟩ := Quotient.mk_surjective y
       exact ⟨(x, ⟨a.val, hy⟩), rfl⟩
     · exact (continuous_quot_mk.comp hemb.continuous).subtype_mk _
     · intro U hU
-      have : openMk P C ρ hR.le_radius ε '' U = Subtype.val ⁻¹'
+      have : openMk P C ρ hρ ε '' U = Subtype.val ⁻¹'
           (Quotient.mk _ '' (inclOpen P ρ ε '' U)) := by
         ext ⟨y, hy⟩
         constructor
@@ -1897,6 +1902,14 @@ private theorem openMk_covering [Countable ι] (P : PeriodicFan g ι) (C : Corre
   · rintro ⟨γ, rfl⟩
     apply Subtype.ext
     exact Quotient.sound ⟨γ, (hequi γ w₂).symm⟩
+
+private theorem openMk_covering [Countable ι] (P : PeriodicFan g ι) (C : Correction g) {ρ ε : ℝ}
+    (hR : RadiusBound P C ρ ε) :
+    letI := openAction P C ρ hR.le_radius ε
+    IsQuotientCoveringMap (openMk P C ρ hR.le_radius ε) (Multiplicative (Fin g → ℤ)) := by
+  exact openMk_covering_of_action P C ρ hR.le_radius ε
+    (fun _ ha => (slice_properly_discontinuous P C hR ha).2)
+    (joint_properly_discontinuous P C hR)
 
 /-- The product charts of the tube and the open parameter interval. -/
 @[instance_reducible]
@@ -1930,6 +1943,17 @@ private theorem open_smul_smooth (P : PeriodicFan g ι) (C : Correction g) (ρ :
   rw [modelWithCornersSelf_prod]
   exact (open_action_smooth P C ρ hρ ε (Multiplicative.toAdd γ)).prodMk contMDiff_snd
 
+/-- Smooth quotient charts for a covering of the open parameter interval. -/
+@[instance_reducible]
+private def jointChartsOfCovering (P : PeriodicFan g ι) (C : Correction g)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (hq : letI := openAction P C ρ hρ ε
+      IsQuotientCoveringMap (openMk P C ρ hρ ε) (Multiplicative (Fin g → ℤ))) :
+    ChartedSpace ((Fin (g+1) → ℂ) × ℝ) (JointOpen P C ρ hρ ε) :=
+  letI := openCharts P ρ ε
+  letI := openAction P C ρ hρ ε
+  CoveringQuotient.chartedSpace (E := (Fin (g+1) → ℂ) × ℝ) hq
+
 /-- The smooth charts of the open joint quotient. -/
 @[instance_reducible]
 private def jointCharts [Countable ι] (P : PeriodicFan g ι) (C : Correction g) {ρ ε : ℝ}
@@ -1950,27 +1974,28 @@ private theorem joint_isManifold [Countable ι] (P : PeriodicFan g ι) (C : Corr
 
 /-- Product charts on the open joint quotient: the height is the product of the coordinates and
 the parameter is the last coordinate. -/
-private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : Correction g)
-    {ρ ε : ℝ} (hR : RadiusBound P C ρ ε) :
-    letI := jointCharts P C hR
-    ∀ x : JointOpen P C ρ hR.le_radius ε,
-      ∃ e : OpenPartialHomeomorph (JointOpen P C ρ hR.le_radius ε) ((Fin (g+1) → ℂ) × ℝ),
+private theorem joint_product_charts_of_covering [Countable ι] (P : PeriodicFan g ι) (C : Correction g)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (hq : letI := openAction P C ρ hρ ε
+      IsQuotientCoveringMap (openMk P C ρ hρ ε) (Multiplicative (Fin g → ℤ))) :
+    letI := jointChartsOfCovering P C ρ hρ ε hq
+    ∀ x : JointOpen P C ρ hρ ε,
+      ∃ e : OpenPartialHomeomorph (JointOpen P C ρ hρ ε) ((Fin (g+1) → ℂ) × ℝ),
         x ∈ e.source ∧
         ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e e.source ∧
         ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e.symm e.target ∧
         ∀ y ∈ e.source,
-          (jointHeightParameter P C ρ hR.le_radius ε y.val).1.val=∏ i, (e y).1 i ∧
-          (jointHeightParameter P C ρ hR.le_radius ε y.val).2.val=(e y).2 := by
+          (jointHeightParameter P C ρ hρ ε y.val).1.val=∏ i, (e y).1 i ∧
+          (jointHeightParameter P C ρ hρ ε y.val).2.val=(e y).2 := by
   let _ := (toricTubeAtlas P.fan P.heightOne ρ).charts
   have hTm := (toricTubeAtlas P.fan P.heightOne ρ).manifold
   let _ := (toricFanAtlas P.fan).charts
   let _ := openCharts P ρ ε
-  let _ := openAction P C ρ hR.le_radius ε
-  let _ := jointAction P C ρ hR.le_radius ε
+  let _ := openAction P C ρ hρ ε
+  let _ := jointAction P C ρ hρ ε
   have hYm := open_isManifold P ρ ε
-  have hG := open_smul_smooth P C ρ hR.le_radius ε
-  have hq := openMk_covering P C hR
-  let _ := jointCharts P C hR
+  have hG := open_smul_smooth P C ρ hρ ε
+  let _ := jointChartsOfCovering P C ρ hρ ε hq
   intro x
   obtain ⟨w, rfl⟩ := hq.surjective x
   obtain ⟨j, hj, z₀, hz₀⟩ := exists_maximalChartPoint P w.1.val
@@ -1986,9 +2011,9 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
     rw [OpenPartialHomeomorph.subtypeRestr_source]; simp
   set e₂ := θT.prod τI
   set σ := CoveringQuotient.localInverse hq w
-  have hσs : openMk P C ρ hR.le_radius ε w ∈ σ.source :=
+  have hσs : openMk P C ρ hρ ε w ∈ σ.source :=
     hq.isCoveringMap.isLocalHomeomorph.apply_self_mem_localInverseAt_source
-  have hσv : σ (openMk P C ρ hR.le_radius ε w) = w :=
+  have hσv : σ (openMk P C ρ hρ ε w) = w :=
     hq.isCoveringMap.isLocalHomeomorph.localInverseAt_apply_self
   -- smoothness of the pieces
   have hσh : ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ σ σ.source :=
@@ -2009,7 +2034,7 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
     filter_upwards [τI.open_target.mem_nhds hb] with b' hb'
     exact (OpenPartialHomeomorph.refl ℝ).subtypeRestr_symm_apply hI hb'
   have hqs : ContMDiff 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞
-      (openMk P C ρ hR.le_radius ε) := CoveringQuotient.contMDiff_project hq ∞ hG
+      (openMk P C ρ hρ ε) := CoveringQuotient.contMDiff_project hq ∞ hG
   refine ⟨σ.trans e₂, ?_, ?_, ?_, ?_⟩
   · simp only [OpenPartialHomeomorph.trans_source, Set.mem_inter_iff, Set.mem_preimage]
     refine ⟨hσs, ?_⟩
@@ -2039,7 +2064,7 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
           ToricTube P.fan P.heightOne ρ × openInterval ε)) v := by
       rw [modelWithCornersSelf_prod]; exact hA.prodMk hB
     have hσsymm : (σ.symm : ToricTube P.fan P.heightOne ρ × openInterval ε →
-        JointOpen P C ρ hR.le_radius ε) = openMk P C ρ hR.le_radius ε :=
+        JointOpen P C ρ hρ ε) = openMk P C ρ hρ ε :=
       CoveringQuotient.localInverse_symm hq w
     have := (hqs _).comp v hpair
     simp only [OpenPartialHomeomorph.coe_trans_symm, hσsymm]
@@ -2047,7 +2072,7 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
   · intro y hy
     simp only [OpenPartialHomeomorph.trans_source, Set.mem_inter_iff, Set.mem_preimage] at hy
     obtain ⟨hyσ, hyθ, -⟩ := hy
-    have hqy : openMk P C ρ hR.le_radius ε (σ y) = y :=
+    have hqy : openMk P C ρ hρ ε (σ y) = y :=
       hq.isCoveringMap.isLocalHomeomorph.apply_localInverseAt_of_mem hyσ
     have hval : y.val = Quotient.mk _ (inclOpen P ρ ε (σ y)) := by
       conv_lhs => rw [← hqy]
@@ -2059,6 +2084,81 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
     refine ⟨?_, rfl⟩
     change toricHeight P.fan P.heightOne (σ y).1.val = ∏ i, θ (σ y).1.val i
     rw [← hp, hθv, ← maximalChartPoint_coordinates P hj p, toricHeight_maximalChartPoint, coordinates_maximalChartPoint]
+
+private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : Correction g)
+    {ρ ε : ℝ} (hR : RadiusBound P C ρ ε) :
+    letI := jointCharts P C hR
+    ∀ x : JointOpen P C ρ hR.le_radius ε,
+      ∃ e : OpenPartialHomeomorph (JointOpen P C ρ hR.le_radius ε) ((Fin (g+1) → ℂ) × ℝ),
+        x ∈ e.source ∧
+        ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e e.source ∧
+        ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e.symm e.target ∧
+        ∀ y ∈ e.source,
+          (jointHeightParameter P C ρ hR.le_radius ε y.val).1.val=∏ i, (e y).1 i ∧
+          (jointHeightParameter P C ρ hR.le_radius ε y.val).2.val=(e y).2 :=
+  joint_product_charts_of_covering P C ρ hR.le_radius ε (openMk_covering P C hR)
+
+/-- The projection from the height tube times the open parameter interval to its quotient. -/
+def jointProjection {g : ℕ} {ι : Type u} (P : PeriodicFan g ι) (C : Correction g)
+    (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (w : ToricTube P.fan P.heightOne ρ ×
+      (⟨Set.Ioo (-ε) (1+ε), isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ)) :
+    JointOpen P C ρ hρ ε := openMk P C ρ hρ ε w
+
+/-- The smooth quotient structure induced by the product of the tube and the parameter interval,
+with local product coordinates for the height and the parameter. -/
+theorem FillingData.coherent_joint {g : ℕ} {ι : Type u} [Countable ι]
+    (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (A : FillingData P C ρ hρ ε) :
+    ∃ J : ChartedSpace ((Fin (g+1) → ℂ) × ℝ) (JointOpen P C ρ hρ ε),
+      letI := (toricTubeAtlas P.fan P.heightOne ρ).charts
+      letI : ChartedSpace ((Fin (g+1) → ℂ) × ℝ)
+          (ToricTube P.fan P.heightOne ρ ×
+            (⟨Set.Ioo (-ε) (1+ε), isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ)) :=
+        prodChartedSpace _ _ _ _
+      letI := J
+      IsManifold 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ (JointOpen P C ρ hρ ε) ∧
+      IsLocalDiffeomorph 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞
+        (jointProjection P C ρ hρ ε) ∧
+      ∀ x : JointOpen P C ρ hρ ε,
+        ∃ e : OpenPartialHomeomorph (JointOpen P C ρ hρ ε) ((Fin (g+1) → ℂ) × ℝ),
+          x ∈ e.source ∧
+          ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e e.source ∧
+          ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ e.symm e.target ∧
+          ∀ y ∈ e.source,
+            (jointHeightParameter P C ρ hρ ε y.val).1.val=∏ i, (e y).1 i ∧
+            (jointHeightParameter P C ρ hρ ε y.val).2.val=(e y).2 := by
+  let _ := openCharts P ρ ε
+  let _ := openAction P C ρ hρ ε
+  have hq := openMk_covering_of_action P C ρ hρ ε A.free A.proper_action
+  let J := jointChartsOfCovering P C ρ hρ ε hq
+  let _ := J
+  have := open_isManifold P ρ ε
+  have hG := open_smul_smooth P C ρ hρ ε
+  have hsm := CoveringQuotient.isManifold hq ∞ hG
+  refine ⟨J, hsm, ?_, joint_product_charts_of_covering P C ρ hρ ε hq⟩
+  intro w
+  let σ := CoveringQuotient.localInverse hq w
+  have hσ : ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞
+      σ σ.source :=
+    CoveringQuotient.contMDiffOn_of_comp hq _ ∞ σ.open_source
+      (CoveringQuotient.contMDiffOn_lift hq ∞ hG w)
+  let e : PartialDiffeomorph 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ)
+      (ToricTube P.fan P.heightOne ρ × openInterval ε) (JointOpen P C ρ hρ ε) ∞ :=
+    { toPartialEquiv := σ.symm.toPartialEquiv
+      open_source := σ.open_target
+      open_target := σ.open_source
+      contMDiffOn_toFun := by
+        change ContMDiffOn _ _ ∞ σ.symm σ.target
+        have heq : (σ.symm : ToricTube P.fan P.heightOne ρ × openInterval ε →
+            JointOpen P C ρ hρ ε) = openMk P C ρ hρ ε :=
+          CoveringQuotient.localInverse_symm hq w
+        rw [heq]
+        exact (CoveringQuotient.contMDiff_project hq ∞ hG).contMDiffOn
+      contMDiffOn_invFun := hσ }
+  refine ⟨e, hq.isCoveringMap.isLocalHomeomorph.self_mem_localInverseAt_target, ?_⟩
+  intro y _
+  exact (congrFun (CoveringQuotient.localInverse_symm hq w) y).symm
 
 end OpenJoint
 
