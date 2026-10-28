@@ -148,6 +148,7 @@ import Center.Native.Complex.Existence
 import Center.Native.Complex.CuspScope
 import Center.Native.Complex.CuspLift
 import Center.Native.Complex.AnnularComparison
+import Center.Native.Complex.BoundaryClass
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2886,3 +2887,54 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.NativeAnnularParameters.outer_less_one
 #check @Center.Native.Complex.NativeAnnularParameters.disc
 #print axioms Center.Native.Complex.NativeAnnularParameters.disc
+
+#check @Center.Native.Complex.nativeBoundaryT
+#print axioms Center.Native.Complex.nativeBoundaryT
+#check @Center.Native.Complex.nativeBoundaryV
+#print axioms Center.Native.Complex.nativeBoundaryV
+#check @Center.Native.Complex.nativeExplicitDelta
+#print axioms Center.Native.Complex.nativeExplicitDelta
+#check @Center.Native.Complex.nativePeripheralLinear
+#print axioms Center.Native.Complex.nativePeripheralLinear
+#check @Center.Native.Complex.nativePeripheralLinear_apply
+#print axioms Center.Native.Complex.nativePeripheralLinear_apply
+#check @Center.Native.Complex.nativePeripheralLattice
+#print axioms Center.Native.Complex.nativePeripheralLattice
+#check @Center.Native.Complex.nativeCoinvariantRelations
+#print axioms Center.Native.Complex.nativeCoinvariantRelations
+#check @Center.Native.Complex.NativeCoinvariants
+#print axioms Center.Native.Complex.NativeCoinvariants
+#check @Center.Native.Complex.nativeCoinvariantEquiv
+#print axioms Center.Native.Complex.nativeCoinvariantEquiv
+#check @Center.Native.Complex.nativeCoinvariantEquiv_mk
+#print axioms Center.Native.Complex.nativeCoinvariantEquiv_mk
+#check @Center.Native.Complex.nativeCoinvariantRelations_exact
+#print axioms Center.Native.Complex.nativeCoinvariantRelations_exact
+#check @Center.Native.Complex.nativeRealCoinvariantEquiv
+#print axioms Center.Native.Complex.nativeRealCoinvariantEquiv
+#check @Center.Native.Complex.nativeRealCoinvariantEquiv_mk
+#print axioms Center.Native.Complex.nativeRealCoinvariantEquiv_mk
+#check @Center.Native.Complex.nativeMappingTorusHomeomorph
+#print axioms Center.Native.Complex.nativeMappingTorusHomeomorph
+#check @Center.Native.Complex.nativeMappingTorusHomeomorph_mk
+#print axioms Center.Native.Complex.nativeMappingTorusHomeomorph_mk
+#check @Center.Native.Complex.nativeBoundaryV_formula
+#print axioms Center.Native.Complex.nativeBoundaryV_formula
+#check @Center.Native.Complex.nativeBoundaryDelta_explicit
+#print axioms Center.Native.Complex.nativeBoundaryDelta_explicit
+#check @Center.Native.Complex.nativeBoundaryDelta_defect
+#print axioms Center.Native.Complex.nativeBoundaryDelta_defect
+#check @Center.Native.Complex.nativeBoundaryDelta_continuous
+#print axioms Center.Native.Complex.nativeBoundaryDelta_continuous
+#check @Center.Native.Complex.nativeBoundaryTranslation
+#print axioms Center.Native.Complex.nativeBoundaryTranslation
+#check @Center.Native.Complex.nativeBoundaryTranslationLift
+#print axioms Center.Native.Complex.nativeBoundaryTranslationLift
+#check @Center.Native.Complex.nativeBoundaryTranslation_zero
+#print axioms Center.Native.Complex.nativeBoundaryTranslation_zero
+#check @Center.Native.Complex.nativeBoundaryComparison_isotopy
+#print axioms Center.Native.Complex.nativeBoundaryComparison_isotopy
+#check @Center.Native.Complex.nativeShearTranslation
+#print axioms Center.Native.Complex.nativeShearTranslation
+#check @Center.Native.Complex.nativeShearTranslation_class
+#print axioms Center.Native.Complex.nativeShearTranslation_class

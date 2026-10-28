@@ -1,10 +1,10 @@
 # Native period plane: Stage 6 progress
 
-Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-6`.
-Resumed base `d70e201dd836e1f42fd2d86d35c4bf402b5df422`.
-Frozen amended ledger SHA-256 `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-7`.
+Resumed base `c6610d34aaa5b4f3feb7aa625d8cc5d00508befa`.
+Frozen amended ledger SHA-256 `77ad0c25c1d4eea009b9d57007c4388a19c48bb26fea43b2fefc59013f71ffaa`.
 Full receipt: `COMPLEX-C3-STAGE6.md` beside this file; historical first-seat sections are retained.
-Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
+Scratch: `/home/goblin/seats/stage6-complex-C3-7/scratch/`.
 
 ## Done
 
@@ -168,39 +168,30 @@ Scratch: `/home/goblin/seats/stage6-complex-C3-6/scratch/`.
   Focused 9095 jobs; Center roots 9626 jobs; 51 public / 1172 Center-root
   axiom sets permitted. 72 supplier type certificates pass. No return or hypothesis.
 
+- C3-N46: this commit, `Native annular translation and its integral class`.
+  All 25 exact outputs; focused 9098 jobs; importing consumer and seven
+  supplier type certificates exit 0; 25 public axiom sets permitted.
+  Center roots/audit: 9628 jobs, 1197 permitted sets. No new hypothesis or return.
+
 ## In progress
 
-### Resumed 2026-10-27 (sixth seat)
+### Resumed 2026-10-28 (seventh seat)
 
-48 of 51 boundaries are complete. This seat completed N18, N19, N20, N21,
-N22, N23, N26, N27, N28, N29, N30, N33, N35, N38, N40, N41, N44 and N45.
-All exact interfaces and focused checks are green. Mathematical head: `95024b40`.
-The PeriodPlane target is complete. No new hypothesis.
-
-N46 is returned to Stage 5 for a frozen import/visibility mismatch. Its exact
-import of AnnularComparison does not expose the required N42 declarations.
-An eleven-output algebraic prefix passes Lean and its axiom audit; it is
-preserved in `N46-PREFIX.md`. It is not a completed boundary.
+49 of 51 boundaries are complete. N46 is complete and registered; its
+focused, importing, supplier, textual and axiom checks pass.
 
 ## Next
 
-Stage 5 must reconcile N46's import contract and independently freeze the
-correction. A diagnostic adding `Lib.Topology.MappingTorus.TranslationDefect`
-resolves all eight missing names. After the new freeze, restore the checked
-prefix and finish N46, then N47 and N48. Rerun final gates after those changes.
-Do not reimplement any of the 48 completed boundaries.
+Implement N47 (`Center.Native.Complex.CuspReceipt`), then N48
+(`Center.Native.Complex.RelativeAttachment`). Rerun the comprehensive gates
+and PeriodPlane/annular/relative-attachment closure checks before completion.
+Do not reimplement any of the 49 completed boundaries.
 
 ## Blocked
 
-- **N46 → Stage 5:** frozen production-import visibility. Exact reproducer,
-  successful diagnostic, source discrepancy, and resume instructions are in
-  `N46-RETURN.md`. The supplier implementation already exists; no mathematical
-  statement is returned to Stages 1–3.
-- **N47:** imports N46's `BoundaryClass`, so blocked by that return.
-- **N48:** imports N47's `CuspReceipt`, so blocked transitively.
-
-No remaining whole boundary is independent. The previous N11 return is
-superseded by the restricted 2026-10-26 amendment. No new registered hypothesis.
+None. The N46 import return is superseded by the independently frozen
+2026-10-28 amendment. N47 and N48 follow N46 in dependency order.
+No new hypothesis is registered.
 
 ## Current verification — sixth seat
 
@@ -286,3 +277,28 @@ Fix seat: Claude Opus 5.5. Review `/home/goblin/s6-notes/review/stage6-complex-C
 10. Receipt "Review fixes 2026-10-26": done (`COMPLEX-C3-STAGE6.md`, section "Review fixes 2026-10-26")
 
 Review fixes: complete.
+
+
+## Resumed 2026-10-28 (seventh seat)
+
+Model: GPT-6 (Codex), xhigh. Branch `seat/stage6-complex-C3-7`.
+Verified initial HEAD `c6610d34aaa5b4f3feb7aa625d8cc5d00508befa`.
+Ledger: `77ad0c25c1d4eea009b9d57007c4388a19c48bb26fea43b2fefc59013f71ffaa`;
+previous ledger: `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+Textbook: `006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df`.
+Decomposition: `93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951`.
+All hashes verified before edits. The independent GO in the N46 import-contract
+amendment adds only `Lib.Topology.MappingTorus.TranslationDefect` to N46.
+The earlier N46 return is resolved by this freeze. All 48 completed boundaries
+are preserved. Restored the checked eleven-output prefix with the amended import.
+Next: complete N46, then N47 and N48; focused checks and one commit per boundary,
+then the comprehensive gates. Scratch is confined to
+`/home/goblin/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
+in that scratch directory; other seats' scratch is untouched.
+
+## Current verification — seventh seat
+
+N46: focused 9098 jobs; Center roots/audit 9628 jobs; separate consumer exit 0;
+25 public / 1197 Center-root permitted axiom sets. Seven full written supplier
+type certificates and eight N42 visibility checks pass. All 25 public headers
+match the amended ledger; `git diff --check` and the proof-stand-in scan pass.

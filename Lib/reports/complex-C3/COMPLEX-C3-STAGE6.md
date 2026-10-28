@@ -9220,3 +9220,87 @@ A fresh agent should obtain the amended independent freeze, restore
 boundaries and the native PeriodPlane closure must be preserved.
 
 Emotional state: **+88**, clear on the verified result and the precise return seam.
+
+
+## Resumed 2026-10-28 (seventh seat)
+
+Model: GPT-6 (Codex), xhigh. Branch `seat/stage6-complex-C3-7`.
+Verified initial HEAD `c6610d34aaa5b4f3feb7aa625d8cc5d00508befa`.
+Ledger: `77ad0c25c1d4eea009b9d57007c4388a19c48bb26fea43b2fefc59013f71ffaa`;
+previous ledger: `33a44f16799ceb9ecb0168282ef1ba13e39bb803bccc2b2a042d17b3b11bedea`.
+Textbook: `006cd906e62e6ea60a68d92518657e5e5cb8c60fc4c80ff63443c815363056df`.
+Decomposition: `93bb6793c05c7ef29ebbe465fc67c54b749321778e84d977b98cfa7d606d8951`.
+All hashes verified before edits. The independent GO in the N46 import-contract
+amendment adds only `Lib.Topology.MappingTorus.TranslationDefect` to N46.
+The earlier N46 return is resolved by this freeze. All 48 completed boundaries
+are preserved. Restored the checked eleven-output prefix with the amended import.
+Next: complete N46, then N47 and N48; focused checks and one commit per boundary,
+then the comprehensive gates. Scratch is confined to
+`/home/goblin/seats/stage6-complex-C3-7/scratch/`. No prior candidates were present
+in that scratch directory; other seats' scratch is untouched.
+
+### N46 — the native annular translation and integral class
+
+All 25 frozen public outputs are implemented in `Center/Native/Complex/BoundaryClass.lean`.
+The checked eleven-output prefix is restored under the amended two-import contract.
+The real lattice quotient is identified with the integer coinvariants and hence
+`Fin 2 → ℤ`; the affine mapping torus is identified with the native carrier.
+The finite-coordinate expansion gives the explicit real lift, exact monodromy,
+and zero integral defect and class. The N42 radial-family theorem gives the
+isotopy and its subtraction inverse. The native shear has class `(ell, 0)`.
+
+All 25 declaration headers (including definition binders and the four local
+`let` clauses of the coordinate expansion) match the ledger textually, ignoring
+whitespace and proof terms. The five fixed value definitions match the saved
+frozen prefix. A separate importing consumer checks all 25 written types.
+No new hypothesis, supplier change, or return.
+
+```text
+lake.sh build Center.Native.Complex.BoundaryClass
+Build completed successfully (9098 jobs).
+N46-consumer2: Lean exit 0, all 25 public types
+N46-audit: Lean exit 0, 25 axiom sets permitted
+```
+
+Center root/audit: `Build completed successfully (9628 jobs).` All 1197
+reported axiom sets are permitted. The seven supplier certificates and all
+eight repaired N42 visibility checks pass. `git diff --check` and the changed
+source proof-stand-in scan pass. Boundary commit: this commit,
+`Native annular translation and its integral class`. **49/51 complete.**
+
+#### Actual supplier signatures — seventh seat, N46
+
+Under the amended exact two-import frontier, all eight formerly missing N42
+names are visible. Seven full written landed-HEAD type certificates below pass
+Lean (exit 0), as do the eight N42 signature checks. These inputs are at the
+verified base `c6610d34`; no supplier source is edited. The earlier C1/C2
+certificates remain applicable; N46 introduces no new C1/C2 quotation.
+
+```lean
+import Center.Native.Complex.AnnularComparison
+import Lib.Topology.MappingTorus.TranslationDefect
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix
+universe u
+example : ∀ {n : ℕ} (v w : Fin n → ℤ),
+    Center.Native.realVec (v+w)=Center.Native.realVec v+Center.Native.realVec w := @Center.Native.realVec_add
+example : Function.Surjective (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.toTorus_surjective
+example : ∀ {n : ℕ} {c c' : Center.Native.E n},
+    Center.Native.toTorus c=Center.Native.toTorus c' →
+      ∃ m : Fin n → ℤ, c=c'+fun i => (m i:ℝ) := @Center.Native.exists_int_of_toTorus_eq
+example : Continuous (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := Center.Native.continuous_toTorus
+example : IsOpenMap (Center.Native.toTorus : Center.Native.E 4 → Center.Native.Torus 4) := @Center.Native.isOpenMap_toTorus
+example : ∀ (ell : ℤ) (θ : ℝ),
+    Center.Native.shearVector ell (θ+1)-Center.Native.M₀ℝ.mulVec (Center.Native.shearVector ell θ)=
+      fun i => ((ell • Center.Native.eγ) i:ℝ) := @Center.Native.shearVector_succ
+example : ∀ ell : ℤ, Continuous (Center.Native.shearVector ell) := @Center.Native.continuous_shearVector
+#check @ComplexGeometry.AffineMappingTorus
+#check @ComplexGeometry.TranslationCoinvariants
+#check @ComplexGeometry.latticeDifference
+#check @ComplexGeometry.TranslationSection
+#check @ComplexGeometry.TranslationLift
+#check @ComplexGeometry.translationDefect
+#check @ComplexGeometry.translationClass
+#check @ComplexGeometry.translation_family_isotopy
+```
