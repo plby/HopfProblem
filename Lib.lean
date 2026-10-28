@@ -922,6 +922,17 @@ import Lib.Topology.MappingTorus.TranslationRestriction
 import Lib.Topology.MappingTorus.TranslatedMeridian
 import Lib.Geometry.Manifold.Gluing.Annular
 import Lib.Geometry.Manifold.Gluing.TranslationReduction
+import Lib.Topology.Covering.OrbitComparison
+import Lib.Topology.Gluing.DiagramComparison
+import Lib.Algebra.MarkedLatticeExtensions.InvariantLift
+import Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion
+import Lib.RepresentationTheory.KernelObstruction
+import Lib.Topology.MappingTorus.RadialTranslation
+import Lib.Topology.MappingTorus.RadialCap
+import Lib.Topology.Gluing.TruncatedEnd
+import Lib.Topology.Gluing.RadialRestriction
+import Lib.Topology.Gluing.EqualWinding
+import Lib.Topology.Algebra.AffineTranslationConjugacy
 
 /-!
 # Reusable V10 Section 6 library

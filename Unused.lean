@@ -39,6 +39,13 @@ import Unused.Topology.MappingTorus.TranslationCollar
 import Unused.Topology.Gluing.OpenEmbedding
 import Unused.Geometry.Manifold.Gluing.OpenEmbedding
 import Unused.Topology.Equivariant.AffineSections
+import Unused.RepresentationTheory.CyclicFreeProductPositive
+import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
+import Unused.GroupTheory.AffineLatticeExtension.PositiveRealization
+import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
+import Unused.Topology.MappingTorus.Compact
+import Unused.Topology.MappingTorus.RadialTranslation
+import Unused.Topology.MappingTorus.RadialCap
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -126,4 +133,11 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Unused.Analysis.Complex.RiemannMapping.TriangleQuotient`: the dead helpers of the native
   period-plane packet, one module per source file (receipt
   `Lib/reports/complex-C3/COMPLEX-C3-STAGE6.md`, "Review fixes 2026-10-26").
+* `Unused.RepresentationTheory.CyclicFreeProductPositive`,
+  `Unused.GroupTheory.AffineLatticeExtension.{PositiveOrder,PositiveRealization,PositiveFreeness}`,
+  `Unused.Topology.MappingTorus.Compact`: the positive-order copy of the affine lattice extension
+  of a cyclic free product and the compactness of mapping tori, whole files moved from `Lib`
+  (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
+* `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
+  radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
 -/
