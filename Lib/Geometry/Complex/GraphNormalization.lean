@@ -1262,4 +1262,128 @@ theorem dual_matrix_dictionary {n : ℕ} (b : Module.Basis (Fin n) ℂ E) (A : E
 
 end N10
 
+section N11
+variable {U : Type u} {W : Type v} {U' : Type w} {W' : Type w'}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [AddCommGroup U'] [Module ℂ U'] [AddCommGroup W'] [Module ℂ W']
+
+/-- The denominator `H_M(Z) = [Z, 1] M|_{W'}` of a change of ambient columns. -/
+def blockDenominator (Z : U →ₗ[ℂ] W) (M : (U' × W') →ₗ[ℂ] (U × W)) : W' →ₗ[ℂ] W :=
+  (quotientMap Z).comp (M.comp (LinearMap.inr ℂ U' W'))
+
+/-- The numerator `[Z, 1] M|_{U'}` of a change of ambient columns. -/
+def blockNumerator (Z : U →ₗ[ℂ] W) (M : (U' × W') →ₗ[ℂ] (U × W)) : U' →ₗ[ℂ] W :=
+  (quotientMap Z).comp (M.comp (LinearMap.inl ℂ U' W'))
+
+/-- The transformed graph coordinate `F_M(Z) = H_M(Z)⁻¹ [Z, 1] M|_{U'}` on the domain where the
+denominator is invertible. -/
+def blockTransform (Z : U →ₗ[ℂ] W) (M : (U' × W') →ₗ[ℂ] (U × W))
+    (h : Function.Bijective (blockDenominator Z M)) : U' →ₗ[ℂ] W' :=
+  (LinearEquiv.ofBijective (blockDenominator Z M) h).symm.toLinearMap.comp (blockNumerator Z M)
+
+/-- The block factorization `[Z, 1] M = H_M(Z) [F_M(Z), 1]`. -/
+theorem block_factorization [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] (Z : U →ₗ[ℂ] W) (M : (U' × W') →ₗ[ℂ] (U × W))
+    (h : Function.Bijective (blockDenominator Z M)) :
+    (quotientMap Z).comp M = (blockDenominator Z M).comp (quotientMap (blockTransform Z M h)) := by
+  refine LinearMap.ext fun x => ?_
+  obtain ⟨u, w⟩ := x
+  have h1 : ((u, w) : U' × W') = (u, 0) + (0, w) := by simp
+  have h2 : blockDenominator Z M (blockTransform Z M h u) = blockNumerator Z M u :=
+    (LinearEquiv.ofBijective (blockDenominator Z M) h).apply_symm_apply _
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, quotientMap_apply (blockTransform Z M h),
+    map_add, h2, h1, map_add, map_add]
+  rfl
+
+/-- For an ambient isomorphism with equal second dimensions, the denominator is invertible exactly
+when the transformed plane is transverse to `W'`. -/
+theorem block_domain_iff [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W']
+    (Z : U →ₗ[ℂ] W) (M : (U' × W') ≃ₗ[ℂ] (U × W))
+    (hd : Module.finrank ℂ W' = Module.finrank ℂ W) :
+    Function.Bijective (blockDenominator Z M.toLinearMap) ↔
+      Disjoint ((kernelPlane Z).comap M.toLinearMap) (LinearMap.inr ℂ U' W').range := by
+  have hinj : Function.Injective (blockDenominator Z M.toLinearMap) ↔
+      Disjoint ((kernelPlane Z).comap M.toLinearMap) (LinearMap.inr ℂ U' W').range := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot', Submodule.disjoint_def]
+    constructor
+    · rintro h x hx ⟨w, rfl⟩
+      rw [h w hx, map_zero]
+    · intro h w hw
+      have := h _ hw ⟨w, rfl⟩
+      simpa using this
+  rw [← hinj]
+  exact ⟨fun hb => hb.1, fun hi =>
+    ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1 hi⟩⟩
+
+/-- On the denominator domain, the inverse image of the kernel plane and the transported row plane
+are the planes of the transformed coordinate. -/
+theorem block_planes [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] (Z : U →ₗ[ℂ] W) (M : (U' × W') ≃ₗ[ℂ] (U × W))
+    (h : Function.Bijective (blockDenominator Z M.toLinearMap)) :
+    (kernelPlane Z).comap M.toLinearMap = kernelPlane (blockTransform Z M.toLinearMap h) ∧
+    (rowPlane Z).map M.toLinearMap.dualMap = rowPlane (blockTransform Z M.toLinearMap h) := by
+  have hf := block_factorization Z M.toLinearMap h
+  refine ⟨?_, ?_⟩
+  · ext x
+    simp only [Submodule.mem_comap, kernelPlane, LinearMap.mem_ker]
+    rw [← LinearMap.comp_apply, hf, LinearMap.comp_apply]
+    exact ⟨fun h0 => h.1 (h0.trans (map_zero _).symm), fun h0 => by rw [h0, map_zero]⟩
+  · ext ell
+    simp only [rowPlane, Submodule.mem_map, LinearMap.mem_range]
+    constructor
+    · rintro ⟨_, ⟨φ, rfl⟩, rfl⟩
+      refine ⟨φ.comp (blockDenominator Z M.toLinearMap), ?_⟩
+      ext x <;> simp only [LinearMap.dualMap_apply, LinearMap.comp_apply] <;>
+        rw [← LinearMap.comp_apply (quotientMap Z), hf] <;> rfl
+    · rintro ⟨ψ, rfl⟩
+      let e := LinearEquiv.ofBijective _ h
+      refine ⟨_, ⟨ψ.comp e.symm.toLinearMap, rfl⟩, ?_⟩
+      ext x <;> simp only [LinearMap.dualMap_apply, LinearMap.comp_apply] <;>
+        rw [← LinearMap.comp_apply (quotientMap Z), hf, LinearMap.comp_apply, LinearEquiv.coe_coe,
+          show e.symm (blockDenominator Z M.toLinearMap _) = _ from e.symm_apply_apply _]
+
+/-- The coordinate of the active image `A P_Z` is the transform by the inverse `A⁻¹`. -/
+theorem active_graph [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] (Z : U →ₗ[ℂ] W) (A : (U × W) ≃ₗ[ℂ] (U' × W'))
+    (h : Function.Bijective (blockDenominator Z A.symm.toLinearMap)) :
+    (kernelPlane Z).map A.toLinearMap = kernelPlane (blockTransform Z A.symm.toLinearMap h) := by
+  rw [Submodule.map_equiv_eq_comap_symm]
+  exact (block_planes Z A.symm h).1
+
+omit [AddCommGroup U'] [Module ℂ U'] [AddCommGroup W'] [Module ℂ W'] in
+private theorem holLinear_quotientMap {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S] {Z : S → U →ₗ[ℂ] W} {O : Set S}
+    (hZ : HolLinear (H := H) Z O) : HolLinear (H := H) (fun s => quotientMap (Z s)) O :=
+  fun x => (hZ x.1).add (holVec_const x.2 O)
+
+/-- The denominator domain of a holomorphic family of ambient changes is open, and the transformed
+coordinate is holomorphic on it. -/
+theorem block_transform_holomorphic
+    {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+    {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+    [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S]
+    [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W']
+    (Z : S → U →ₗ[ℂ] W) (M : S → (U' × W') ≃ₗ[ℂ] (U × W))
+    (hZ : HolLinear (H := H) Z Set.univ)
+    (hM : HolLinear (H := H) (fun s => (M s).toLinearMap) Set.univ)
+    (hd : Module.finrank ℂ W' = Module.finrank ℂ W) :
+    IsOpen {s | Function.Bijective (blockDenominator (Z s) (M s).toLinearMap)} ∧
+    ∃ F : S → U' →ₗ[ℂ] W',
+      HolLinear (H := H) F {s | Function.Bijective (blockDenominator (Z s) (M s).toLinearMap)} ∧
+      ∀ s (hs : Function.Bijective (blockDenominator (Z s) (M s).toLinearMap)),
+        F s = blockTransform (Z s) (M s).toLinearMap hs := by
+  have hden : HolLinear (H := H) (fun s => blockDenominator (Z s) (M s).toLinearMap) Set.univ :=
+    (holLinear_quotientMap hZ).comp (hM.comp (holLinear_const _ _))
+  have hnum : HolLinear (H := H) (fun s => blockNumerator (Z s) (M s).toLinearMap) Set.univ :=
+    (holLinear_quotientMap hZ).comp (hM.comp (holLinear_const _ _))
+  obtain ⟨hopen, G, hG, hGD⟩ := hden.local_inverse isOpen_univ hd
+  simp only [Set.univ_inter] at hopen hG
+  refine ⟨hopen, fun s => (G s).comp (blockNumerator (Z s) (M s).toLinearMap),
+    hG.comp (hnum.mono (Set.subset_univ _)), fun s hs => ?_⟩
+  refine LinearMap.ext fun u => ?_
+  simp only [blockTransform, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  rw [LinearEquiv.eq_symm_apply, LinearEquiv.ofBijective_apply]
+  exact LinearMap.congr_fun (hGD s hs).2 _
+
+end N11
+
 end HolomorphicGraph

@@ -15392,3 +15392,22 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.pullback_pairing
 #check @HolomorphicGraph.dual_matrix_dictionary
 #print axioms HolomorphicGraph.dual_matrix_dictionary
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N11) -/
+
+#check @HolomorphicGraph.blockDenominator
+#print axioms HolomorphicGraph.blockDenominator
+#check @HolomorphicGraph.blockNumerator
+#print axioms HolomorphicGraph.blockNumerator
+#check @HolomorphicGraph.blockTransform
+#print axioms HolomorphicGraph.blockTransform
+#check @HolomorphicGraph.block_factorization
+#print axioms HolomorphicGraph.block_factorization
+#check @HolomorphicGraph.block_domain_iff
+#print axioms HolomorphicGraph.block_domain_iff
+#check @HolomorphicGraph.block_planes
+#print axioms HolomorphicGraph.block_planes
+#check @HolomorphicGraph.active_graph
+#print axioms HolomorphicGraph.active_graph
+#check @HolomorphicGraph.block_transform_holomorphic
+#print axioms HolomorphicGraph.block_transform_holomorphic

@@ -17,7 +17,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B07 | 0c834d1e | Lib.Geometry.Complex.GraphNormalization |
 | B08 | 18e90101 | Lib.Geometry.Complex.GraphNormalization |
 | B09 | 34d4cb5b | Lib.Geometry.Complex.GraphNormalization |
-| B10 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B10 | dc4977be | Lib.Geometry.Complex.GraphNormalization |
+| B11 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -25,7 +26,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B11 (N11: block change with its exact denominator domain).
+- B12 (N12: block composition, inverse charts, chart boundaries).
 
 ## Blocked / returns
 
