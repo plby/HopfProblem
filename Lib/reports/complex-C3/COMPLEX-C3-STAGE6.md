@@ -9555,7 +9555,7 @@ brief supplies no additional session-trailer name or value).
 
 ### Item 1 — real-valued holomorphy
 
-Commit: this boundary, `Real-valued holomorphy in the unused library`.
+Commit: `423ffc10`, `Real-valued holomorphy in the unused library`.
 Moved the complete file from `Lib/Geometry/Complex/Surface/RealValued.lean` to
 `Unused/Geometry/Complex/Surface/RealValued.lean` with **byte identity**:
 SHA-256 `76fd2e4f2db4a8edb5a034ac6eb02d8886248adea3304c83ed31bd6c525398b0`.
@@ -9588,3 +9588,54 @@ PROBE_EXIT=0
 ```
 
 No Stage-5 return. `git diff --check` passes. Full evidence: `item1.log`.
+
+### Item 2 — quotient holomorphy of the native open fibre
+
+Commit: this boundary, `Holomorphic torus projection to the native open fibre`.
+Retained `hprojection` from `extensionFibre_complex` for the same residual atlas
+`b`, and paired it with the existing transported fibre biholomorphy. The local
+residual-action instance is exactly the recorded instance. All prior premises,
+witnesses and conclusions remain. Textual comparison of the complete header
+with the candidate and verified annex passes modulo whitespace.
+
+Old:
+
+```lean
+theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    ∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z),
+      CompactSpace (NativeOpenFibre z) ∧
+      Hol a.charts (constructedOpenAtlas c hc).charts (Subtype.val : NativeOpenFibre z → Center.Native.OpenCenter) ∧
+      (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+       IsCancelSMul (MulAction.stabilizer Center.Native.Γ z) (Center.Native.E 4 ⧸ nativeFullLattice)) ∧
+      ∃ b : Atlas (Fin 2 → ℂ) (ResidualLatticeFibre nativeDeckAffine nativeFullLattice nativeExactExtension z),
+        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z)
+```
+
+New:
+
+```lean
+theorem nativeOpenFibre_complex (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    ∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z),
+      CompactSpace (NativeOpenFibre z) ∧
+      Hol a.charts (constructedOpenAtlas c hc).charts (Subtype.val : NativeOpenFibre z → Center.Native.OpenCenter) ∧
+      (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+       IsCancelSMul (MulAction.stabilizer Center.Native.Γ z) (Center.Native.E 4 ⧸ nativeFullLattice)) ∧
+      ∃ b : Atlas (Fin 2 → ℂ) (ResidualLatticeFibre nativeDeckAffine nativeFullLattice nativeExactExtension z),
+        Bihol b.charts a.charts (nativeOpenFibreHomeomorph z) ∧
+        (letI := residualLatticeAction nativeDeckAffine nativeFullLattice nativeExactExtension z
+         Hol (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z).charts b.charts
+           (Quotient.mk _))
+```
+
+No production call needed changing. Both a full written strengthened type and
+an old-shape consumer obtained by projection elaborate in `item2.lean`.
+Focused build includes PeriodOpenCenter, Existence, AnnularComparison, Center
+and Center.Proof.AxiomAudit (all importers, transitively); `BUILD_EXIT=0`.
+`Build completed successfully (9701 jobs).`; 1789 permitted axiom sets.
+
+```text
+'Center.Native.Complex.nativeOpenFibre_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROBE_EXIT=0
+```
+
+Full evidence: `item2.log`; no archive, new hypothesis or Stage-5 return.

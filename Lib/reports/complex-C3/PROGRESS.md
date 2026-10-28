@@ -7,16 +7,18 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
 
 - Landed C3: 51/51, including review fixes through `20de3df6`, merged at `729e943e`.
 - Item 1: verbatim RealValued archive and registration/import cleanup;
-  current commit `Real-valued holomorphy in the unused library`.
+  commit `423ffc10`, `Real-valued holomorphy in the unused library`.
   Focused modules, all importers and axiom probe pass; full receipt above.
+
+- Item 2: strengthened N28 and old-shape projection pass;
+  current commit `Holomorphic torus projection to the native open fibre`.
 
 ## In progress
 
-- Item 2: preserve N28 quotient-projection holomorphy.
+- Item 3: nine binder drops / eleven occurrences and consumer calls.
 
 ## Next
 
-- Item 3: nine binder drops / eleven occurrences and consumer calls.
 - Item 4: recorded import conformance.
 - Item 5: access-output certification; then comprehensive gates and six closures.
 
