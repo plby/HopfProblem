@@ -2466,5 +2466,296 @@ theorem cusp_limits (c : ℂ) :
       simp
       linarith [le_abs_self Y]
     exact absurd (hneg z) (not_lt.2 (hY z hzY).le)
+
+/-- The complete native period-convention dictionary for the admissible constant `c`. -/
+structure Dictionary (c : ℂ) (hc : AdmissibleConstant c) : Prop where
+  markingInvolution_identities : markingInvolution*markingInvolution = 1 ∧ markingInvolution.det = 1 ∧
+      markingInvolution*A₁ = (↑(A₁gl⁻¹) : M4)*markingInvolution ∧
+      markingInvolution*A₂ = (↑(A₂gl⁻¹) : M4)*markingInvolution ∧
+      markingInvolution.transpose*Center.Native.Algebra.nativeQLambda*markingInvolution = -Center.Native.Algebra.nativeQLambda ∧
+      markingInvolution*Center.Native.Algebra.nativeQ0*markingInvolution.transpose = -Center.Native.Algebra.nativeQ0 ∧
+      (∀ x, γ (markingInvolution.mulVec x) = -γ x) ∧ markingInvolution.mulVec eδ = eδ
+  conversion_normalized : ∀ (p : ℂ × ℂ × ℂ) (ht : p.1 ≠ 0),
+      (conversionFinalBlock p).det = -p.1 ∧
+      (conversionFinalBlock p)⁻¹ = conversionMultiplier p ∧
+      periodMatrix (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+        conversionMultiplier p * periodMatrix p.1 p.2.1 p.2.2 * markingInvolution.map (Int.cast : ℤ → ℂ) ∧
+      conversion (conversion p) = p
+  conversion_sign : ∀ (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0),
+      (conversion p).1.im = -p.1.im/Complex.normSq p.1 ∧
+      discriminant (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+        -discriminant p.1 p.2.1 p.2.2
+  graphRegionHomeomorph_apply : ∀ (p : lowerRegion),
+      (graphRegionHomeomorph p).val = conversion p.val
+  graphRegionHomeomorph_symm_apply : ∀ (p : upperRegion),
+      (graphRegionHomeomorph.symm p).val = conversion p.val
+  conversion_biholomorphic : IsOpen lowerRegion ∧ IsOpen upperRegion ∧
+      DifferentiableOn ℂ conversion lowerRegion ∧ DifferentiableOn ℂ conversion upperRegion
+  period_real_determinant : ∀ (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0),
+      (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det = p.1.im*discriminant p.1 p.2.1 p.2.2 ∧
+      (nativeOrderedRealPeriodMatrix (conversion p).1 (conversion p).2.1 (conversion p).2.2).det =
+        (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det/Complex.normSq p.1
+  native_and_converted_transverse : ∀ (p : ℂ × ℂ × ℂ) (hp : p ∈ lowerRegion ∪ upperRegion),
+      (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det < 0 ∧
+      IsCompl (nativeGraphPlane p.1 p.2.1 p.2.2) (conjugate realForm (nativeGraphPlane p.1 p.2.1 p.2.2)) ∧
+      (∀ x ∈ rowPlane p, star x ∈ rowPlane p → x = 0)
+  planes_annihilator : ∀ (p : ℂ × ℂ × ℂ),
+      (rowPlane p).map coordinateDual.toLinearMap = (nativeGraphPlane p.1 p.2.1 p.2.2).dualAnnihilator
+  converted_kernel : ∀ (p : ℂ × ℂ × ℂ) (ht : p.1 ≠ 0),
+      nativeGraphPlane (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+        (nativeGraphPlane p.1 p.2.1 p.2.2).map markingComplex.toLinearMap
+  normalized_block_lagrangian : ∀ (a b c d : ℂ),
+      (∀ x ∈ (Matrix.toLin' (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ)).ker,
+        ∀ y ∈ (Matrix.toLin' (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ)).ker,
+        nativeForm x y = 0) ↔ a = 6*d
+  normalized_row_lagrangian : ∀ (a b c d : ℂ),
+      (∀ x ∈ (Matrix.toLin' (Matrix.transpose (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ))).range,
+        ∀ y ∈ (Matrix.toLin' (Matrix.transpose (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ))).range,
+        dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ↔ a = 6*d
+  row_form_signature : ∀ (p : ℂ × ℂ × ℂ) (hp : p ∈ lowerRegion ∪ upperRegion),
+      (∀ x ∈ rowPlane p, ∀ y ∈ rowPlane p,
+        dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ∧
+      rowHermitian p = !![-12*(p.1.im:ℂ),-12*(p.2.1.im:ℂ);-12*(p.2.1.im:ℂ),-2*(p.2.2.im:ℂ)] ∧
+      (rowHermitian p).det = (24*p.1.im*discriminant p.1 p.2.1 p.2.2 : ℝ) ∧
+      HolomorphicGraph.inertia (rowHermitian p) = (1,1) ∧
+      HasHermitianInertia (fun x y : rowPlane p => Complex.I * dotProduct x.val
+        ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec (star y.val))) 1 1
+  exterior_transport : (wedge2 markingInvolution.transpose).mulVec q = -q ∧
+      markingInvolution.det = 1 ∧
+      exteriorPower.wedge ℤ 2 2 Center.Native.Algebra.nativeBivector Center.Native.Algebra.nativeBivector = 12 • Center.Native.Algebra.nativeVolume 0
+  inverse_generator_covariance : factorInversion a₁ = a₁⁻¹ ∧ factorInversion a₂ = a₂⁻¹ ∧ Function.Involutive factorInversion ∧
+      (∀ g : Γ, markingInvolution*(homologyRep g : M4)*markingInvolution = (homologyRep (factorInversion g) : M4)) ∧
+      (∀ z, upperTriple c (a₁⁻¹ • z) = firstTransform (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2) ∧
+      (∀ z, upperTriple c (a₂⁻¹ • z) = secondTransform (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2)
+  converted_plane_covariance : ∀ (g : Γ) (z : UpperHalfPlane),
+      nativeGraphPlane (upperTriple c (g • z)).1 (upperTriple c (g • z)).2.1 (upperTriple c (g • z)).2.2 =
+        (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2).map
+          ((homologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ)).toLin' ∧
+      rowPlane (upperTriple c (g • z)) = (rowPlane (upperTriple c z)).map
+        ((cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ)).toLin'
+  conversion_intertwines : ∀ (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0),
+      (let q := conversion (firstTransform p.1 p.2.1 p.2.2)
+       firstTransform q.1 q.2.1 q.2.2 = conversion p) ∧
+      (let q := conversion (secondTransform p.1 p.2.1 p.2.2)
+       secondTransform q.1 q.2.1 q.2.2 = conversion p)
+  reversed_peripheral_word : reversedPeripheral = a₂*a₁ ∧
+      reversedPeripheral = a₁⁻¹*a₀⁻¹*a₁ ∧
+      markingInvolution*M₀*markingInvolution = A₂*A₁ ∧
+      markingInvolution*M₀*markingInvolution = (↑(A₁gl⁻¹) : M4)*M₀inv*A₁
+  reversed_peripheral_coordinate : ∀ (z : UpperHalfPlane),
+      rebasedLog (reversedPeripheral • z) = rebasedLog z-1 ∧
+      rebasedLog (reversedPeripheral⁻¹ • z) = rebasedLog z+1 ∧
+      rebasedParameter (reversedPeripheral • z) = rebasedParameter z ∧
+      upperTriple c (reversedPeripheral • z) = ((upperTriple c z).1-1,(upperTriple c z).2.1,(upperTriple c z).2.2+1)
+  finite_marking_transport : markingInvolution.mulVec v₁ = -v₁-2 • eδ ∧ markingInvolution.mulVec v₂ = -v₂ ∧
+      convertedShiftOne = -markingReal paperData.shift₁ ∧ convertedShiftTwo = -markingReal paperData.shift₂ ∧
+      Function.Involutive residueInvolution ∧ residueInvolution (0,0) = (2,0) ∧
+      (∀ r₁ r₂ : ℤ,
+        -markingInvolution.mulVec (v₁+r₁ • eδ) = v₁+(2-r₁) • eδ ∧
+        -markingInvolution.mulVec (v₂+r₂ • eδ) = v₂+(-r₂) • eδ)
+  finite_charge_table : (γ v₁,γ v₂) = (1,-1) ∧
+      (-γ (markingInvolution.mulVec v₁),-γ (markingInvolution.mulVec v₂)) = (1,-1) ∧
+      (γ (markingInvolution.mulVec v₁),γ (markingInvolution.mulVec v₂)) = (-1,1) ∧
+      (γ (-markingInvolution.mulVec v₁),γ (-markingInvolution.mulVec v₂)) = (1,-1) ∧
+      (-γ (-markingInvolution.mulVec v₁),-γ (-markingInvolution.mulVec v₂)) = (-1,1)
+  converted_finite_powers : (∀ x : E 4, (fun y => (realMat A₁).mulVec y+convertedShiftOne)^[3] x = x+realVec (v₁+2 • eδ)) ∧
+      (∀ x : E 4, (fun y => (realMat A₂).mulVec y+convertedShiftTwo)^[4] x = x+realVec v₂)
+  converted_lift_coordinates : ∀ (z : UpperHalfPlane) (x : E 4),
+      convertedLiftOne (z,x) = (a₁⁻¹ • z,(realMat A₁).mulVec x+convertedShiftOne) ∧
+      convertedLiftTwo (z,x) = (a₂⁻¹ • z,(realMat A₂).mulVec x+convertedShiftTwo)
+  converted_lift_powers : convertedLiftOne^3 = translationHomeo (v₁+2 • eδ) ∧
+      convertedLiftTwo^4 = translationHomeo v₂
+  affine_cusp_transport : paperData.cuspShift = ![-1/12,1/12,-1/12,4/12] ∧
+      markingReal paperData.cuspShift = ![1/12,7/12,-7/12,4/12] ∧
+      convertedCuspShift = paperData.cuspShift-(2/3:ℝ) • realVec eδ ∧
+      convertedCuspShift = ![-1/12,1/12,-1/12,-4/12]
+  converted_cusp_lift : convertedCuspLift = totalMarking*liftHomeo₂*liftHomeo₁*totalMarking ∧
+      ∀ z x, convertedCuspLift (z,x) = (reversedPeripheral • z,(realMat M₀).mulVec x+convertedCuspShift)
+  signed_deck_receipt : deckCharacter dLift₁ = Multiplicative.ofAdd 4 ∧ deckCharacter dLift₂ = Multiplicative.ofAdd (-3) ∧
+      deckCharacter dLift₀ = Multiplicative.ofAdd (-1) ∧
+      (12*convertedShiftOne 0,12*convertedShiftTwo 0,12*convertedCuspShift 0) = (4,-3,-1) ∧
+      (∀ x : E 4, 12*(markingReal x) 0 = -(12*x 0)) ∧
+      (∀ ℓ : ℤ, p ℓ = 12*ℓ-1) ∧ p 0 = -1
+  deck_character_transport : ∀ (g : DeckGroup),
+      deckChargeReal (totalMarking*g.val*totalMarking) = -deckChargeReal g.val ∧
+      ∃ n : ℤ, deckChargeReal (totalMarking*g.val*totalMarking) = n
+  converted_deck_values : deckChargeReal convertedLiftOne = 4 ∧
+      deckChargeReal convertedLiftTwo = -3 ∧ deckChargeReal convertedCuspLift = -1
+  noether_joint_transport : ∀ (s : Λ) (hs : γ s = 1) (g : Γ) (v : Λ),
+      γ (transportedSplitting s) = 1 ∧
+      (homologyRep (factorInversion g) : M4).mulVec (transportedSplitting s)-transportedSplitting s =
+        -markingInvolution.mulVec ((homologyRep g : M4).mulVec s-s) ∧
+      -markingInvolution.mulVec v =
+        -markingInvolution.mulVec (v-(γ v) • s)+(γ v) • transportedSplitting s ∧
+      γ (-markingInvolution.mulVec v) = γ v
+  transportedSplitting_eγ : transportedSplitting eγ = eγ+6 • eu-6 • ew
+  cuspImage_exact : cuspImage = Submodule.span ℤ {ew,eδ} ∧
+      ∀ x : Λ, (M₀-1).mulVec x = ![0,0,x 1,-x 0]
+  cuspCoinvariantCoordinates_mk : ∀ (x : Λ),
+      cuspCoinvariantCoordinates (cuspImage.mkQ x) = (x 0,x 1)
+  windingTransport_mk : ∀ (lam : Λ),
+      windingTransport (cuspImage.mkQ lam) = cuspImage.mkQ (-(rebaseMatrix*M₀inv).mulVec lam) ∧
+      windingTransport (cuspImage.mkQ lam) = cuspImage.mkQ (-rebaseMatrix.mulVec lam)
+  winding_coordinates : ∀ (σ : cuspCoinvariants),
+      cuspCoinvariantCoordinates (windingTransport σ) = cuspCoinvariantCoordinates σ
+  boundary_section_transport : ∀ (E₀ : ℝ → E 4) (lam : Λ)
+      (hE : ∀ s, E₀ (s+1) = (realMat M₀).mulVec (E₀ s)+realVec lam),
+      ∀ s, (realMat rebaseMatrix).mulVec (E₀ (-(s+1))) =
+        (realMat M₀).mulVec ((realMat rebaseMatrix).mulVec (E₀ (-s))) +
+          realVec (-(rebaseMatrix*M₀inv).mulVec lam)
+  period_charts_apply : ∀ (z : UpperHalfPlane) (x : E 4),
+      nativePeriodChart c hc (z,x) = (z,nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (realForm.embed x)) ∧
+      convertedPeriodChart c hc (z,x) = (z,nativePeriodMap (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 (realForm.embed x))
+  period_charts_biholomorphic : Bihol (vectorAtlas (constructedPeriodInput c hc).periods).charts standardFibreAtlas.charts (nativePeriodChart c hc) ∧
+      Bihol (vectorAtlas (convertedPeriods c hc)).charts standardFibreAtlas.charts (convertedPeriodChart c hc)
+  native_affine_coordinates : ∀ (z : UpperHalfPlane) (w : Fin 2 → ℂ),
+      nativePeriodChart c hc (liftHomeo₁ ((nativePeriodChart c hc).symm (z,w))) =
+        (a₁ • z,(!![-1/scalarLift z,0;(1-firstAffineFunction z)/scalarLift z,1]).mulVec w+
+          nativePeriodMap (scalarLift (a₁ • z)) (firstAffineFunction (a₁ • z)) (shiftedSecond c (a₁ • z)) (realForm.embed paperData.shift₁)) ∧
+      nativePeriodChart c hc (liftHomeo₂ ((nativePeriodChart c hc).symm (z,w))) =
+        (a₂ • z,(!![1/scalarLift z,0;-firstAffineFunction z/scalarLift z,1]).mulVec w+
+          nativePeriodMap (scalarLift (a₂ • z)) (firstAffineFunction (a₂ • z)) (shiftedSecond c (a₂ • z)) (realForm.embed paperData.shift₂)) ∧
+      (∀ lam : Λ, nativePeriodChart c hc (translationHomeo lam ((nativePeriodChart c hc).symm (z,w))) =
+        (z,w+nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) (fun i => (lam i : ℂ))))
+  upstairs_comparison : Bihol (vectorAtlas (constructedPeriodInput c hc).periods).charts
+        (vectorAtlas (convertedPeriods c hc)).charts totalMarking ∧
+      (∀ z w, convertedPeriodChart c hc (totalMarking ((nativePeriodChart c hc).symm (z,w))) =
+        (z,(conversionMultiplier (nativeTriple c z)).mulVec w)) ∧
+      (∀ lam : Λ, totalMarking*translationHomeo lam*totalMarking = translationHomeo (markingInvolution.mulVec lam))
+  openComparison_mk : ∀ (z : UpperHalfPlane) (x : E 4),
+      openComparison (openCenterMk (z,x)) = convertedMk (z,markingReal x)
+  open_comparison_biholomorphic : Bihol (constructedOpenAtlas c hc).charts (convertedOpenAtlas c hc).charts openComparison ∧
+      convertedProjection ∘ openComparison = baseProjection ∧
+      (∀ z x, convertedProjection (convertedMk (z,x)) = baseMk z)
+  converted_exact_kernel : Function.Surjective convertedDeckProjection ∧
+      ∀ g : convertedDeckGroup, convertedDeckProjection g = 1 ↔ ∃ lam : Λ, g.val = translationHomeo lam
+  converted_generators : convertedDeckGroup = Subgroup.closure
+      (Set.range (translationHomeo : Λ → Total 4 ≃ₜ Total 4) ∪ {convertedLiftOne,convertedLiftTwo})
+  fibre_comparison_geometry : ∀ (z : UpperHalfPlane),
+      CompactSpace (ConvertedFibre z) ∧
+      (∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z), ∃ b : Atlas (Fin 2 → ℂ) (ConvertedFibre z),
+        Hol a.charts (constructedOpenAtlas c hc).charts Subtype.val ∧
+        Hol b.charts (convertedOpenAtlas c hc).charts Subtype.val ∧
+        Bihol a.charts b.charts (fibreComparison z)) ∧
+      (MulAction.stabilizer Γ z = ⊥ →
+        ∃ e : (E 4 ⧸ nativeFullLattice) ≃ₜ ConvertedFibre z,
+          (∀ x : E 4, (e (QuotientAddGroup.mk x)).val = convertedMk (z,markingReal x)) ∧
+          ∃ b : Atlas (Fin 2 → ℂ) (ConvertedFibre z),
+            Bihol (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z).charts b.charts e)
+  rebased_upper_triple : ∀ (z : UpperHalfPlane),
+      upperTriple c z = (1-scalarLift (a₁ • z),1-firstAffineFunction (a₁ • z),-shiftedSecond c (a₁ • z)-4)
+  rebased_algebra : ∀ (t u v : ℂ) (ht : t ≠ 0),
+      firstTransform (conversion (t,u,v)).1 (conversion (t,u,v)).2.1 (conversion (t,u,v)).2.2 = (1-t,1-u,-v-4)
+  rebased_cusp_germ : ∃ ε Y : ℝ, 0 < ε ∧ ∃ h m b : ℂ → ℂ,
+        AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧ AnalyticOnNhd ℂ m (Metric.ball 0 ε) ∧
+        AnalyticOnNhd ℂ b (Metric.ball 0 ε) ∧ b 0=0 ∧
+        (∀ i j, AnalyticOnNhd ℂ (fun q => rebasedRemainder h m b c q i j) (Metric.ball 0 ε)) ∧
+        (∀ z, Y < (cuspParameter z).im → ‖cuspExponential z‖ < ε ∧
+          nativeTriple c z = (-cuspParameter z+h (cuspExponential z),m (cuspExponential z),
+            cuspParameter z-h (cuspExponential z)+b (cuspExponential z)+c)) ∧
+        ∀ z, Y < (rebasedLog z).im → ‖rebasedParameter z‖ < ε ∧
+          graphMatrix (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 =
+            rebasedLog z • B₀.map (Int.cast : ℤ → ℂ)+rebasedRemainder h m b c (rebasedParameter z)
+  logarithmic_signs : ∀ (z : UpperHalfPlane),
+      generatorLog (reversedPeripheral • z) = generatorLog z+1 ∧ (generatorLog z).im < 0 ∧
+      rebasedParameter z = Complex.exp (-2*Real.pi*Complex.I*generatorLog z)
+  generator_log_matrix : ∀ (h m b : ℂ → ℂ)  (z : UpperHalfPlane),
+      rebasedLog z • B₀.map (Int.cast : ℤ → ℂ)+rebasedRemainder h m b c (rebasedParameter z) =
+        -generatorLog z • B₀.map (Int.cast : ℤ → ℂ)+
+          rebasedRemainder h m b c (Complex.exp (-2*Real.pi*Complex.I*generatorLog z))
+  converted_monodromy_signs : markingInvolution*(homologyRep reversedPeripheral : M4)*markingInvolution = M₀ ∧
+      markingInvolution*(homologyRep reversedPeripheral⁻¹ : M4)*markingInvolution = M₀inv ∧
+      markingInvolution.mulVec ew = -eu+eδ ∧ markingInvolution.mulVec eδ = eδ
+  upperRowRestriction_apply : ∀ (p : ℂ × ℂ × ℂ) (x : rowPlane p),
+      upperRowRestriction p x = ![x.val 2,x.val 3]
+  upper_presentation : Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).1) ∧
+      Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.1) ∧
+      Hol baseAtlas.charts complexCharts (fun z => (upperTriple c z).2.2) ∧
+      (∀ z, upperTriple c z ∈ upperRegion ∧ conversion (upperTriple c z) = nativeTriple c z) ∧
+      (letI := baseAtlas.charts
+       HolomorphicGraph.HolPlane (H := ℂ) (fun z => rowPlane (upperTriple c z)) 2) ∧
+      (∀ z, Module.finrank ℂ (rowPlane (upperTriple c z)) = 2 ∧
+        ∀ x ∈ rowPlane (upperTriple c z), ∀ y ∈ rowPlane (upperTriple c z),
+          dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ∧
+      (∀ z, IsCompl (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2)
+        (conjugate realForm (nativeGraphPlane (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2))) ∧
+      (∀ z, (rowPlane (upperTriple c z)).map coordinateDual.toLinearMap =
+        (((constructedPeriodInput c hc).periods.plane z).map markingComplex.toLinearMap).dualAnnihilator) ∧
+      (∀ z, HasHermitianInertia (fun x y : rowPlane (upperTriple c z) => Complex.I * dotProduct x.val
+        ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec (star y.val))) 1 1) ∧
+      (∀ z, ∀ x ∈ rowPlane (upperTriple c z), star x ∈ rowPlane (upperTriple c z) → x=0)
+  upper_presentation_unique : ∀ (f : UpperHalfPlane → ℂ × ℂ × ℂ)
+      (hf : ∀ z, nativeGraphPlane (f z).1 (f z).2.1 (f z).2.2 =
+        ((constructedPeriodInput c hc).periods.plane z).map markingComplex.toLinearMap),
+      f = upperTriple c
+  parameter_transport : ∀ (c a : ℂ) (z : UpperHalfPlane),
+      upperTriple (c+a) z = ((upperTriple c z).1,(upperTriple c z).2.1,(upperTriple c z).2.2-a) ∧
+      (AdmissibleConstant c ↔ -nativeDiscriminantMinimum < c.im)
+  cusp_limits : (∃ C Y : ℝ, ∀ z, Y < (cuspParameter z).im →
+        |discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)-(cuspParameter z).im| ≤ C ∧
+        |discriminant (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2+(cuspParameter z).im| ≤ C) ∧
+      (∀ A : ℝ, ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im →
+        A < discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) ∧
+        discriminant (upperTriple c z).1 (upperTriple c z).2.1 (upperTriple c z).2.2 < -A) ∧
+      (∀ ε : ℝ, 0 < ε → ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → ‖(upperTriple c z).1‖ < ε) ∧
+      ¬ (∀ z, discriminant (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) < 0)
+/-- The native period-convention dictionary holds for every admissible constant. -/
+theorem nativePeriodConventionDictionary (c : ℂ) (hc : AdmissibleConstant c) : Dictionary c hc where
+  markingInvolution_identities := markingInvolution_identities
+  conversion_normalized := conversion_normalized
+  conversion_sign := conversion_sign
+  graphRegionHomeomorph_apply := graphRegionHomeomorph_apply
+  graphRegionHomeomorph_symm_apply := graphRegionHomeomorph_symm_apply
+  conversion_biholomorphic := conversion_biholomorphic
+  period_real_determinant := period_real_determinant
+  native_and_converted_transverse := native_and_converted_transverse
+  planes_annihilator := planes_annihilator
+  converted_kernel := converted_kernel
+  normalized_block_lagrangian := normalized_block_lagrangian
+  normalized_row_lagrangian := normalized_row_lagrangian
+  row_form_signature := row_form_signature
+  exterior_transport := exterior_transport
+  inverse_generator_covariance := inverse_generator_covariance c hc
+  converted_plane_covariance := converted_plane_covariance c hc
+  conversion_intertwines := conversion_intertwines
+  reversed_peripheral_word := reversed_peripheral_word
+  reversed_peripheral_coordinate := reversed_peripheral_coordinate c hc
+  finite_marking_transport := finite_marking_transport
+  finite_charge_table := finite_charge_table
+  converted_finite_powers := converted_finite_powers
+  converted_lift_coordinates := converted_lift_coordinates
+  converted_lift_powers := converted_lift_powers
+  affine_cusp_transport := affine_cusp_transport
+  converted_cusp_lift := converted_cusp_lift
+  signed_deck_receipt := signed_deck_receipt
+  deck_character_transport := deck_character_transport
+  converted_deck_values := converted_deck_values
+  noether_joint_transport := noether_joint_transport
+  transportedSplitting_eγ := transportedSplitting_eγ
+  cuspImage_exact := cuspImage_exact
+  cuspCoinvariantCoordinates_mk := cuspCoinvariantCoordinates_mk
+  windingTransport_mk := windingTransport_mk
+  winding_coordinates := winding_coordinates
+  boundary_section_transport := boundary_section_transport
+  period_charts_apply := period_charts_apply c hc
+  period_charts_biholomorphic := period_charts_biholomorphic c hc
+  native_affine_coordinates := native_affine_coordinates c hc
+  upstairs_comparison := upstairs_comparison c hc
+  openComparison_mk := openComparison_mk
+  open_comparison_biholomorphic := open_comparison_biholomorphic c hc
+  converted_exact_kernel := converted_exact_kernel
+  converted_generators := converted_generators
+  fibre_comparison_geometry := fibre_comparison_geometry c hc
+  rebased_upper_triple := rebased_upper_triple c hc
+  rebased_algebra := rebased_algebra
+  rebased_cusp_germ := rebased_cusp_germ c hc
+  logarithmic_signs := logarithmic_signs
+  generator_log_matrix := fun h m b z => generator_log_matrix h m b c z
+  converted_monodromy_signs := converted_monodromy_signs
+  upperRowRestriction_apply := upperRowRestriction_apply
+  upper_presentation := upper_presentation c hc
+  upper_presentation_unique := upper_presentation_unique c hc
+  parameter_transport := parameter_transport
+  cusp_limits := cusp_limits c
 end Center.Native.PeriodConvention
 end

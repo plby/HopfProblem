@@ -46,7 +46,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B37 | 3315be4d | `Center/Native/Algebra/PeriodConvention.lean` |
 | B38 | 714097a8 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B39 | 64c2210a | `Center/Native/Algebra/PeriodConvention.lean` |
-| B40 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B40 | 8b5588bd | `Center/Native/Algebra/PeriodConvention.lean` |
+| B41 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -54,7 +55,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B41 (complete dictionary structure), then B42 … B47.
+B42 (admissible shifted period supplier, K6 N48), then B43 … B47.
 
 ## Blocked / waiting
 
