@@ -20,7 +20,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B11 | — | reuse only (C3 N24), verified |
 | B12 | 17044f45 | `Lib/Geometry/Complex/Surface/Covering.lean`, namespace `HolomorphicCover` (K6 N41 reuse verified) |
 | B13 | 9cda6b93 | new module `Lib/GroupTheory/FreeProduct/FactorInversion.lean` (registered in Lib.lean) |
-| B14 | (this commit) | new module `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (registered in Lib.lean) |
+| B14 | d3d0f701 | new module `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (registered in Lib.lean) |
+| B15 | (this commit) | `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (private helper `symm_equivariant`) |
 
 ## In progress
 
@@ -28,7 +29,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B15 (descent of equivariant biholomorphisms, append to ChangeOfMarking.lean), then B16 … B47.
+B16 (`Center/Native/Algebra/PeriodConvention.lean`, new CHARGED module), then B17 … B47.
 
 ## Blocked / waiting
 

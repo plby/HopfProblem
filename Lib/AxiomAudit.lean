@@ -16162,3 +16162,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.compactPairQuotientAtlas
 #check @ComplexGeometry.compactPairQuotientAtlas_local
 #print axioms ComplexGeometry.compactPairQuotientAtlas_local
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Quotient.ChangeOfMarking` (K7 N15) -/
+#check @ComplexGeometry.equivariantQuotientHomeomorph
+#print axioms ComplexGeometry.equivariantQuotientHomeomorph
+#check @ComplexGeometry.equivariantQuotientHomeomorph_mk
+#print axioms ComplexGeometry.equivariantQuotientHomeomorph_mk
+#check @ComplexGeometry.equivariantQuotient_biholomorphic
+#print axioms ComplexGeometry.equivariantQuotient_biholomorphic
+#check @ComplexGeometry.equivariantQuotient_base
+#print axioms ComplexGeometry.equivariantQuotient_base
+#check @ComplexGeometry.conjugacy_free_proper
+#print axioms ComplexGeometry.conjugacy_free_proper

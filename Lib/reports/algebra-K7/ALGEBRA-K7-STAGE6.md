@@ -41,7 +41,8 @@ so no K7 boundary waits on them.
 | B11 | — (reuse only) | C3 N24: `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
 | B12 | 17044f45 | `HolomorphicCover.pointed_lift` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B13 | 9cda6b93 | `Monoid.CoprodI.factorInversion`, `Monoid.CoprodI.factorInversion_of`, `Monoid.CoprodI.factorInversion_involutive`, `Monoid.Coprod.factorInversion`, `Monoid.Coprod.factorInversion_factors` | `lake.sh build Lib.GroupTheory.FreeProduct.FactorInversion` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B14 | (this commit) | `ComplexGeometry.compact_pair_quotient`, `ComplexGeometry.compactPairQuotientAtlas`, `ComplexGeometry.compactPairQuotientAtlas_local` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B14 | d3d0f701 | `ComplexGeometry.compact_pair_quotient`, `ComplexGeometry.compactPairQuotientAtlas`, `ComplexGeometry.compactPairQuotientAtlas_local` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B15 | (this commit) | `ComplexGeometry.equivariantQuotientHomeomorph`, `ComplexGeometry.equivariantQuotientHomeomorph_mk`, `ComplexGeometry.equivariantQuotient_biholomorphic`, `ComplexGeometry.equivariantQuotient_base`, `ComplexGeometry.conjugacy_free_proper` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -53,6 +54,8 @@ None so far.
   surjective iff its transpose is injective (rank of the transpose).
 - `PeriodLinearAlgebra.splitTwo` (private, B07): the coordinate splitting `ℂ² ≅ ℂ × ℂ` by two
   distinct indices.
+- `ComplexGeometry.symm_equivariant` (private, B15): the inverse of an equivariant homeomorphism is
+  equivariant along the inverse group isomorphism.
 
 ## Import changes
 
