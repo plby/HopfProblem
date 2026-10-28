@@ -1,0 +1,30 @@
+# C6 (analytic center on the fixed carrier): Stage 6 progress
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C6` from `75971594`.
+Ledger SHA-256 `713d1d2653f99e91360f8b3d6d231334182a24e821cfab81953b5ecc7f37bef0`.
+Receipt: `COMPLEX-C6-STAGE6.md` beside this file; supplier types: `SUPPLIER-SIGNATURES.md`.
+Each boundary is one commit whose subject names it; `git log --oneline` gives the hash.
+
+## Done
+
+- C6-N01 (`Center/Native/Complex/FixedCarrierTopology.lean`): commit "feat(Center): topology and literal projection of the fixed carrier".
+
+## Next
+
+C6-N02, C6-N03 (adopt: outputs landed by C1), C6-N04, N05, N06, N07, N08, N09, N10, N12, N13, N14, N20.
+
+## Blocked / waiting
+
+Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
+- C6-N11: `CuspFilling.NativeFilledComparison`, `.attachment`, `CuspFilling.NativeAttachment`,
+  `CuspFilling.native_filled_comparison_exists`, `CuspFilling.native_attachment_exists`.
+- C6-N15: `NativeFilledComparison` (`.annulus`, `.attachment`, `.comparison`), `NativeAttachment`
+  (`.filling`, `.map`, `.radius`), `commonHeightCollarRadius`, `nativeEndOpen`,
+  `native_filled_comparison_exists`; and C6-N11.
+- C6-N16: the N15 names and `NativeAttachment.projection`, `commonHeightRadius`,
+  `commonHeightRadius_inv_limit`, `commonHeightScalar_exists`, `native_regluing`; and C6-N11, N15.
+- C6-N17: `NativeFilledComparison`; and C6-N11, N16.
+- C6-N18, C6-N19, C6-N22: transitively through C6-N16/N17.
+- C6-N21: `NativeFilledComparison`, `.attachment`, `NativeAttachment.filling`, `.radius`,
+  `nativeEndOpen`; and C6-N11, N15, N16, N17, N18.
+(all names in namespace `Center.Native.Complex.CuspFilling`.)

@@ -201,6 +201,7 @@ import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
+import Center.Native.Complex.FixedCarrierTopology
 
 /-!
 # `Center`: material specific to the center construction

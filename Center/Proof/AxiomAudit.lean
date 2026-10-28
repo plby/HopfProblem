@@ -205,6 +205,7 @@ import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
+import Center.Native.Complex.FixedCarrierTopology
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5249,3 +5250,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.positive_regular_meridian_endpoints
 #check @Center.Native.PeriodConvention.marked_regular_meridians
 #print axioms Center.Native.PeriodConvention.marked_regular_meridians
+/-! ## `Center.Native.Complex.FixedCarrierTopology` -/
+#check @Center.Native.Complex.FixedCarrier.E₃
+#print axioms Center.Native.Complex.FixedCarrier.E₃
+#check @Center.Native.Complex.FixedCarrier.native_topology_projection
+#print axioms Center.Native.Complex.FixedCarrier.native_topology_projection
