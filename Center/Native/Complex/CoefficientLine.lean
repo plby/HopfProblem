@@ -14,43 +14,22 @@ set_option autoImplicit false
 namespace Center.Native.Complex
 open ComplexGeometry
 
-private theorem nativeCoarse_nonconstant : ∃ x y, nativeCoarseCoordinate x ≠ nativeCoarseCoordinate y := by
-  refine ⟨nativeFirstPoint,nativeSecondPoint,?_⟩
-  rw [nativeCoarseCoordinate_values.1,nativeCoarseCoordinate_values.2]
-  exact zero_ne_one
-
-private theorem nativeScalar_nonconstant : ∃ x y, scalarLift x ≠ scalarLift y := by
-  refine ⟨nativeFirstPoint,nativeSecondPoint,?_⟩
-  intro he
-  have hlow : (⟨scalarLift nativeFirstPoint,scalarLift_spec.2.1 _⟩ : LowerHalfPlane)=
-      ⟨scalarLift nativeSecondPoint,scalarLift_spec.2.1 _⟩ := Subtype.ext he
-  have h := (scalarLift_spec.2.2.1 nativeFirstPoint _).symm.trans
-    ((congrArg modularCoordinate hlow).trans (scalarLift_spec.2.2.1 nativeSecondPoint _))
-  rw [nativeCoarseCoordinate_values.1,nativeCoarseCoordinate_values.2] at h
-  exact zero_ne_one h
-
 private theorem nativeScalar_meromorphic : CurveMeromorphic baseAtlas scalarLift := by
   have hcoe : Hol complexCharts sphereAtlas.charts ((↑) : ℂ → RiemannSphere) :=
     (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by simp)
   have hh := hcoe.comp scalarLift_spec.1
-  obtain ⟨x,y,hxy⟩ := nativeScalar_nonconstant
-  have hn : ∃ x y, (scalarLift x : RiemannSphere) ≠ (scalarLift y : RiemannSphere) :=
-    ⟨x,y,fun h => hxy (OnePoint.coe_injective h)⟩
-  exact sphereMap_meromorphic_coordinate baseAtlas (fun z => (scalarLift z : RiemannSphere)) hh hn
+  exact sphereMap_meromorphic_coordinate baseAtlas (fun z => (scalarLift z : RiemannSphere)) hh
 
 private theorem nativeCoarse_meromorphic : CurveMeromorphic baseAtlas nativeCoarseCoordinate := by
   have hcoe : Hol complexCharts sphereAtlas.charts ((↑) : ℂ → RiemannSphere) :=
     (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by simp)
   have hh := hcoe.comp nativeCoarseCoordinate_holomorphic
-  obtain ⟨x,y,hxy⟩ := nativeCoarse_nonconstant
-  have hn : ∃ x y, (nativeCoarseCoordinate x : RiemannSphere) ≠ (nativeCoarseCoordinate y : RiemannSphere) :=
-    ⟨x,y,fun h => hxy (OnePoint.coe_injective h)⟩
-  exact sphereMap_meromorphic_coordinate baseAtlas (fun z => (nativeCoarseCoordinate z : RiemannSphere)) hh hn
+  exact sphereMap_meromorphic_coordinate baseAtlas (fun z => (nativeCoarseCoordinate z : RiemannSphere)) hh
 
 /-- The differential ratio of the scalar lift and the native coarse coordinate. -/
 def nativeDerivativeRatio : UpperHalfPlane → ℂ :=
   differentialRatio baseAtlas scalarLift nativeCoarseCoordinate
-    (by exact nativeScalar_meromorphic) (by exact nativeCoarse_meromorphic) (by exact nativeCoarse_nonconstant)
+    (by exact nativeScalar_meromorphic) (by exact nativeCoarse_meromorphic)
 
 /-- The auxiliary function whose square root is a meromorphic frame of the coefficient line. -/
 def nativeAuxiliaryG (z : UpperHalfPlane) : ℂ :=
@@ -59,7 +38,7 @@ def nativeAuxiliaryG (z : UpperHalfPlane) : ℂ :=
 private theorem nativeDerivativeRatio_spec :
     DifferentialRatio baseAtlas scalarLift nativeCoarseCoordinate nativeDerivativeRatio :=
   differentialRatio_spec baseAtlas scalarLift nativeCoarseCoordinate
-    nativeScalar_meromorphic nativeCoarse_meromorphic nativeCoarse_nonconstant
+    nativeScalar_meromorphic nativeCoarse_meromorphic
 
 private theorem nativeScalar_multiplicities (z : UpperHalfPlane) :
     curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift z=
@@ -429,7 +408,7 @@ private theorem nativeSquareRoot_characters (F : UpperHalfPlane → ℂ)
     rw [nativeSquareRoot_orders F hF hpow,nativeCoarseCoordinate_values.2]
     norm_num
   have h₁ := squareRoot_character_from_order baseAtlas F nativeAuxiliaryG
-    (fun z => (-1:ℂ)/scalarLift z) hF nativeAuxiliaryG_holomorphic hc₁
+    (fun z => (-1:ℂ)/scalarLift z) hF hc₁
     (fun z => div_ne_zero (by norm_num) (nativeScalar_ne_zero z)) hpow
     (Center.Native.baseAction Center.Native.a₁) (hb _) (by
       intro z
@@ -440,7 +419,7 @@ private theorem nativeSquareRoot_characters (F : UpperHalfPlane → ℂ)
     ((nativeFixed_chart_derivative Center.Native.a₁ nativeFirstPoint nativeVertices_fixed.1 c₁).trans
       scalarLift_native_action_derivatives.1) nativeRoot_local_characters.1
   have h₂ := squareRoot_character_from_order baseAtlas F nativeAuxiliaryG
-    (fun z => (1:ℂ)/scalarLift z) hF nativeAuxiliaryG_holomorphic hc₂
+    (fun z => (1:ℂ)/scalarLift z) hF hc₂
     (fun z => div_ne_zero one_ne_zero (nativeScalar_ne_zero z)) hpow
     (Center.Native.baseAction Center.Native.a₂) (hb _) (by
       intro z

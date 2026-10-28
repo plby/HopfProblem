@@ -265,7 +265,7 @@ private theorem nativeSecond_character : 1/scalarLift nativeSecondPoint=Complex.
   rw [scalarLift_finite_marking.2.1]
   simp
 
-theorem finite_quotient_characters (c : ℂ) (hc : AdmissibleConstant c) :
+theorem finite_quotient_characters (c : ℂ) :
     ∃ R₁ R₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
       (∀ x, nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint)
         (shiftedSecond c nativeFirstPoint) ((Center.Native.A₁.map (Int.cast : ℤ → ℂ)).mulVec x) =

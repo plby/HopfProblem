@@ -36,8 +36,8 @@ theorem firstAffineFunction_spec : FirstAffineCondition firstAffineFunction :=
 
 /-- Uniqueness of the first affine function is independent of the auxiliary square-root sign. -/
 theorem firstAffineFunction_root_sign_independent
-    (F : UpperHalfPlane → ℂ) (hF : Hol baseAtlas.charts complexCharts F)
-    (hpow : ∀ z, F z^2=nativeAuxiliaryG z) (f : UpperHalfPlane → ℂ)
+    (F : UpperHalfPlane → ℂ)
+    (f : UpperHalfPlane → ℂ)
     (hf : FirstAffineCondition f) : f=firstAffineFunction :=
   (Classical.choose_spec firstAffine_exists_unique).2 f hf
 

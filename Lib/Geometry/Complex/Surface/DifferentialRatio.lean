@@ -289,23 +289,22 @@ variable [ConnectedSpace X] (a : Atlas ℂ X)
 
 /-- A meromorphic differential ratio is uniquely determined by the coordinate quotients. -/
 theorem differentialRatio_exists_unique (f g : X → ℂ)
-    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) :
     ∃! K : X → ℂ, DifferentialRatio a f g K := by
-  rcases hgn with ⟨x,y,hxy⟩
   refine ⟨differentialRatioValue a f g,differentialRatioValue_spec a f g hf hg,?_⟩
   intro K hK
   exact differentialRatio_unique a f g K _ hK (differentialRatioValue_spec a f g hf hg)
 
 /-- The normalized meromorphic quotient of the differentials of two functions. -/
 def differentialRatio (f g : X → ℂ) (hf : CurveMeromorphic a f)
-    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) : X → ℂ :=
-  Classical.choose (differentialRatio_exists_unique a f g hf hg hgn)
+    (hg : CurveMeromorphic a g) : X → ℂ :=
+  Classical.choose (differentialRatio_exists_unique a f g hf hg)
 
 /-- The chosen meromorphic function represents the quotient in every centered chart. -/
 theorem differentialRatio_spec (f g : X → ℂ) (hf : CurveMeromorphic a f)
-    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
-    DifferentialRatio a f g (differentialRatio a f g hf hg hgn) :=
-  (Classical.choose_spec (differentialRatio_exists_unique a f g hf hg hgn)).1
+    (hg : CurveMeromorphic a g) :
+    DifferentialRatio a f g (differentialRatio a f g hf hg) :=
+  (Classical.choose_spec (differentialRatio_exists_unique a f g hf hg)).1
 
 private theorem differentialRatio_chart (f g K : X → ℂ)
     (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) (hK : DifferentialRatio a f g K)
@@ -426,9 +425,8 @@ variable [ConnectedSpace X] (a : Atlas ℂ X)
 
 /-- The finite coordinate of a holomorphic sphere-valued map is meromorphic in normal form. -/
 theorem sphereMap_meromorphic_coordinate (H : X → RiemannSphere)
-    (hH : Hol a.charts sphereAtlas.charts H) (hn : ∃ x y, H x ≠ H y) :
+    (hH : Hol a.charts sphereAtlas.charts H) :
     CurveMeromorphic a (sphereFiniteCoordinate ∘ H) := by
-  rcases hn with ⟨p,q,hpq⟩
   let := a.charts
   let := a.manifold
   intro x
@@ -610,7 +608,7 @@ variable [ConnectedSpace X] (a : Atlas ℂ X)
 
 /-- The leading term at a fixed point determines the character of a holomorphic square root. -/
 theorem squareRoot_character_from_order (F G c : X → ℂ)
-    (hF : Hol a.charts complexCharts F) (hG : Hol a.charts complexCharts G)
+    (hF : Hol a.charts complexCharts F)
     (hc : Hol a.charts complexCharts c) (hc0 : ∀ x, c x ≠ 0) (hpow : ∀ x, F x^2=G x)
     (e : X ≃ₜ X) (he : Bihol a.charts a.charts e) (hGaction : ∀ x, G (e x)=c x^2*G x)
     (p : X) (hp : e p=p) (k : ℕ) (horder : curveMeromorphicOrder a F p = k)

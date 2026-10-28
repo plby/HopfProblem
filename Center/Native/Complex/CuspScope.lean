@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Center.Native.Complex.Fan
-import Lib.Geometry.Complex.Surface.RealValued
 noncomputable section
 open Set Function Filter Topology Manifold
 open scoped ContDiff ComplexConjugate Matrix
@@ -15,7 +14,7 @@ open ComplexGeometry
 def nativeRadialBaseChange (R : ℝ) (t : ℂ) : ℂ :=
   (Real.exp (-4*Real.pi*R/‖t‖)/‖t‖ : ℝ)*t
 
-theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hR : 0 < R) (hρ : 0 < ρ) :
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hρ : 0 < ρ) :
     ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ} := by
   intro hf
   let r := ρ/2

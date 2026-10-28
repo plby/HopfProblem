@@ -1,3 +1,62 @@
+# C3 amendment progress — 2026-10-28
+
+Model: GPT-6 (Codex), xhigh. Candidate ledger `06cf0d2f…`; final GO pending.
+Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
+
+## Done
+
+- Landed C3: 51/51, including review fixes through `20de3df6`, merged at `729e943e`.
+- Item 1: verbatim RealValued archive and registration/import cleanup;
+  commit `423ffc10`, `Real-valued holomorphy in the unused library`.
+  Focused modules, all importers and axiom probe pass; receipt beside this file.
+
+- Item 2: strengthened N28 and old-shape projection pass;
+  commit `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
+
+- Item 3: all ten shortened signatures, consumer updates and two verbatim
+  private-helper archives pass. Commit `c2a02de7`,
+  `Differential ratios and native affine laws without unused hypotheses`.
+  G1 consumer: exit 0, 1,039 outputs, 42 typed examples, no axiom violations.
+
+- Item 4: N50/N43/N41 imports certified, N43 retained and N45 unchanged.
+  Commit `3d05d154`, `Triangle compactification and real gauge imports`.
+  Destination/importer build, Lib audit and 35 separate probes pass.
+
+- Item 5: all 18 access outputs match textually and pass the importing G1 probe.
+  Commit `90a58d4b`, `Native coefficient and cusp access identities`; no source edits.
+
+- Comprehensive gate at source HEAD `90a58d4b`: full build 10113 jobs, chain
+  9712, audits 9956, G1 producers 9107; G1 consumer exit 0, 1,039 outputs and
+  42 typed examples. All 17 gate commands pass; all 19,358 printed axiom sets
+  are permitted. Census 38 <= 1648; isolation 0/0/0; textual signatures pass;
+  `git diff --check 729e943e HEAD` passes.
+- Closures (total / Shared.Proof.LCP / Hopf): main 103200/0/0,
+  period 78204/0/0, annular 81180/0/0, boundary 79430/0/0,
+  marked cusp 79906/0/0, relative filling 80039/0/0. Each C3 total drops by four:
+  the two archived nonconstancy proofs, the retained auxiliary-holomorphy theorem
+  and its otherwise-unneeded `Nat.ofNat_nonneg'._simp_1` dependency. The narrow
+  closure diagnostic confirms the latter two for all five outputs.
+- Final verification: this commit, `Native period plane axiom and dependency
+  closures`, updates only the receipt and this progress file. Completion logs,
+  structured results and checksums are in
+  `/home/goblin/seats/stage6-complex-C3-amend/scratch/completion/`.
+
+## In progress
+
+None. All five authorized items and the comprehensive gate are complete.
+
+## Next
+
+- Independent final-GO review of candidate `06cf0d2f…`, then coordinator integration.
+- If final GO changes a record, a follow-up seat applies that change.
+
+## Blocked
+
+None. The resource question is resolved: no shared lock or reservation is needed.
+No mathematical or Stage-5 return, no new hypothesis.
+
+---
+
 # Native period plane: Stage 6 progress
 
 Model: GPT-6 (Codex), effort xhigh. Branch `seat/stage6-complex-C3-7`.
