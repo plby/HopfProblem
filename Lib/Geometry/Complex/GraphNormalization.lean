@@ -936,4 +936,24 @@ theorem annihilator_graph [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (Z
 
 end N06
 
+section N07
+variable {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+
+/-- The annihilator of a subspace has the complementary dimension. -/
+theorem annihilator_finrank (P : Submodule ℂ E) :
+    Module.finrank ℂ P.dualAnnihilator = Module.finrank ℂ E - Module.finrank ℂ P := by
+  have := Subspace.finrank_add_finrank_dualAnnihilator_eq P
+  omega
+
+/-- A subspace is the common kernel of its annihilator. -/
+theorem double_annihilator (P : Submodule ℂ E) : P.dualAnnihilator.dualCoannihilator = P :=
+  Subspace.dualAnnihilator_dualCoannihilator_eq
+
+/-- The kernel plane is the common kernel of the row plane. -/
+theorem annihilator_row {F : Type v} [AddCommGroup F] [Module ℂ F]
+    [FiniteDimensional ℂ F] (Z : E →ₗ[ℂ] F) : (rowPlane Z).dualCoannihilator = kernelPlane Z := by
+  rw [← annihilator_graph, double_annihilator]
+
+end N07
+
 end HolomorphicGraph

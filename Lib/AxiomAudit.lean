@@ -15348,3 +15348,12 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.annihilator_kernel
 #check @HolomorphicGraph.annihilator_graph
 #print axioms HolomorphicGraph.annihilator_graph
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N07) -/
+
+#check @HolomorphicGraph.annihilator_finrank
+#print axioms HolomorphicGraph.annihilator_finrank
+#check @HolomorphicGraph.double_annihilator
+#print axioms HolomorphicGraph.double_annihilator
+#check @HolomorphicGraph.annihilator_row
+#print axioms HolomorphicGraph.annihilator_row
