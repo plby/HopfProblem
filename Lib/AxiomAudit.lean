@@ -16188,3 +16188,8 @@ is an evidence command rather than library content.
 /-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N17) -/
 #check @ComplexGeometry.cyclic_holomorphic_descent
 #print axioms ComplexGeometry.cyclic_holomorphic_descent
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N18) -/
+#check @ComplexGeometry.varying_character_order
+#print axioms ComplexGeometry.varying_character_order
+#check @ComplexGeometry.holomorphic_zero_germ
+#print axioms ComplexGeometry.holomorphic_zero_germ

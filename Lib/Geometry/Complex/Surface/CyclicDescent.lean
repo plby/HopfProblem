@@ -494,5 +494,59 @@ theorem cyclic_holomorphic_descent (m : ℕ) (hm : 0 < m) (ξ : ℂ)
       push_cast
       rfl
 
+/-- The leading coefficient of a germ transformed by a rotation through a holomorphic unit
+multiplier: if `f(ξ w) = a(w) f(w)` and `f` has order `n`, then `ξ^n = a(0)`. -/
+theorem varying_character_order (f a : ℂ → ℂ) (hf : AnalyticAt ℂ f 0)
+    (ha : AnalyticAt ℂ a 0) (ha0 : a 0 ≠ 0) (ξ : ℂ) (hξ : ξ ≠ 0) (n : ℕ)
+    (hn : analyticOrderAt f 0 = n)
+    (heq : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => a w*f w)) : ξ^n = a 0 := by
+  obtain ⟨h, hh, hh0, hfh⟩ := (hf.analyticOrderAt_eq_natCast).mp hn
+  have hmul : Tendsto (fun w : ℂ => ξ * w) (𝓝 0) (𝓝 0) := by
+    simpa using (continuous_const_mul ξ).tendsto (0 : ℂ)
+  have hloc : ∀ᶠ w in 𝓝[≠] (0 : ℂ), ξ^n * h (ξ * w) = a w * h w := by
+    have h1 : ∀ᶠ w in 𝓝 (0 : ℂ), (ξ * w)^n * h (ξ * w) = a w * (w^n * h w) := by
+      filter_upwards [heq, hfh, hmul.eventually hfh] with w hw1 hw2 hw3
+      simp only [smul_eq_mul, sub_zero] at hw2 hw3
+      rw [← hw3, ← hw2]
+      exact hw1
+    filter_upwards [nhdsWithin_le_nhds h1, self_mem_nhdsWithin] with w hw hw0
+    have hwn : w ^ n ≠ 0 := pow_ne_zero _ hw0
+    rw [mul_pow] at hw
+    apply mul_left_cancel₀ hwn
+    linear_combination hw
+  have hL : Tendsto (fun w => ξ^n * h (ξ * w)) (𝓝[≠] (0 : ℂ)) (𝓝 (ξ^n * h 0)) := by
+    have : Tendsto (fun w => h (ξ * w)) (𝓝 (0 : ℂ)) (𝓝 (h 0)) := by
+      exact hh.continuousAt.tendsto.comp hmul
+    exact (this.const_mul _).mono_left nhdsWithin_le_nhds
+  have hR : Tendsto (fun w => a w * h w) (𝓝[≠] (0 : ℂ)) (𝓝 (a 0 * h 0)) :=
+    ((ha.continuousAt.tendsto).mul hh.continuousAt.tendsto).mono_left nhdsWithin_le_nhds
+  have := tendsto_nhds_unique (hL.congr' hloc) hR
+  exact mul_right_cancel₀ hh0 this
+
+universe u
+
+/-- Identity theorem on a connected complex curve: a holomorphic function vanishing near one point
+vanishes everywhere. -/
+theorem holomorphic_zero_germ {X : Type u} [TopologicalSpace X] [T2Space X]
+    [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X)
+    (f : X → ℂ) (hf : ComplexGeometry.Hol a.charts
+      ComplexGeometry.complexCharts f) (p : X)
+    (hp : f =ᶠ[𝓝 p] (fun _ => 0)) : ∀ x, f x = 0 := by
+  let := a.charts
+  let := a.manifold
+  have hmer : CurveMeromorphic a f := by
+    intro x
+    have hi := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 (modelWithCornersSelf ℂ ℂ)) x
+    have hsi := contMDiffAt_symm_of_mem_maximalAtlas hi (mem_chart_target ℂ x)
+    have hc := contMDiffAt_iff_contDiffAt.mp
+      ((hf ((chartAt ℂ x).symm (chartAt ℂ x x))).comp (chartAt ℂ x x) hsi)
+    have han : AnalyticAt ℂ (curveLocalFunction a f x) (chartAt ℂ x x) :=
+      Complex.analyticAt_iff_eventually_differentiableAt.mpr
+        ((hc.eventually (by norm_num)).mono fun _ hw => hw.differentiableAt one_ne_zero)
+    exact han.meromorphicNFAt
+  have h0 : CurveMeromorphic a (fun _ => (0 : ℂ)) := fun _ => analyticAt_const.meromorphicNFAt
+  have he := curveMeromorphic_eq_of_eventuallyEq a f _ hmer h0 p hp
+  exact fun x => congrFun he x
+
 end ComplexGeometry
 end
