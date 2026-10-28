@@ -12,7 +12,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B01–B03 | — | reuse only (K6 N03, N06/N07/N10, N11), verified |
 | B04 | 9166ef16 | `Lib/Geometry/Complex/GraphNormalization.lean`, namespace `PeriodLinearAlgebra` |
 | B05 | 5631057d | new module `Lib/LinearAlgebra/Complex/Realification.lean` (registered in Lib.lean) |
-| B06 | (this commit) | `Lib/Geometry/Complex/GraphNormalization.lean` (K6 N14 reuse verified) |
+| B06 | 48f6db2b | `Lib/Geometry/Complex/GraphNormalization.lean` (K6 N14 reuse verified) |
+| B07 | (this commit) | `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` (now imports GraphNormalization; C3 N12 reuse verified; private helper `splitTwo`) |
 
 ## In progress
 
@@ -20,7 +21,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B07 (`Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean`, C3 N12 reuse + new), then B08 … B47.
+B08 (`Lib/LinearAlgebra/AffineSpace/Marking.lean`, new module), then B09 … B47.
 
 ## Blocked / waiting
 

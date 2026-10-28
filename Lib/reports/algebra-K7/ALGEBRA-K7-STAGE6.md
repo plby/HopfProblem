@@ -33,7 +33,8 @@ so no K7 boundary waits on them.
 | B03 | — (reuse only) | K6 N11: 8 `HolomorphicGraph.block*`/`active_graph` outputs | landed source matches the ledger signatures | landed by K6 |
 | B04 | 9166ef16 | `PeriodLinearAlgebra.real_kernel_row_transversality` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B05 | 5631057d | `PeriodLinearAlgebra.det_restrictScalars_complex` | `lake.sh build Lib.LinearAlgebra.Complex.Realification` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B06 | (this commit) | `PeriodLinearAlgebra.antisymplectic_hermitian` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B06 | 48f6db2b | `PeriodLinearAlgebra.antisymplectic_hermitian` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B07 | (this commit) | `PeriodLinearAlgebra.symmetric_two_negative_det` | `lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
@@ -43,3 +44,15 @@ None so far.
 
 - `PeriodLinearAlgebra.mulVec_surjective_iff_transpose_injective` (private, B04): a complex matrix is
   surjective iff its transpose is injective (rank of the transpose).
+- `PeriodLinearAlgebra.splitTwo` (private, B07): the coordinate splitting `ℂ² ≅ ℂ × ℂ` by two
+  distinct indices.
+
+## Import changes
+
+- B05: `Lib/LinearAlgebra/Complex/Realification.lean` additionally imports
+  `Mathlib.RingTheory.Complex` and `Mathlib.RingTheory.Norm.Transitivity` (the proof uses
+  `LinearMap.det_restrictScalars` and `Algebra.norm_complex_apply`).
+- B07: `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` imports
+  `Lib.Geometry.Complex.GraphNormalization`, as the ledger's N07 imports field records
+  (`HolomorphicGraph.inertia`, `HolomorphicGraph.hermitian_inertia`); no cycle (GraphNormalization
+  does not import SymplecticGraph); `lake build Center` green after the change.

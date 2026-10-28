@@ -16117,3 +16117,6 @@ is an evidence command rather than library content.
 /-! ## Period convention dictionary, `Lib.Geometry.Complex.GraphNormalization` (K7 N06) -/
 #check @PeriodLinearAlgebra.antisymplectic_hermitian
 #print axioms PeriodLinearAlgebra.antisymplectic_hermitian
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` (K7 N07) -/
+#check @PeriodLinearAlgebra.symmetric_two_negative_det
+#print axioms PeriodLinearAlgebra.symmetric_two_negative_det
