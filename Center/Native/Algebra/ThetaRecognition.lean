@@ -19,6 +19,7 @@ import Lib.Geometry.Complex.Surface.Compact
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
 import Lib.Analysis.Complex.ExponentialCover
+import Center.Native.Algebra.PeriodConvention
 
 /-!
 # Theta recognition of the native period functions
@@ -2689,6 +2690,25 @@ theorem converted_theta (c : ℂ) (z : UpperHalfPlane) :
       Complex.exp_int_mul_two_pi_mul_I, mul_one]
   rw [hB, native_theta_identity, hrec, JacobiTheta.reciprocal]
   ring
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The converted coordinates are the change of marking of the period dictionary. -/
+theorem converted_eq_dictionary (c : ℂ) (z : UpperHalfPlane) :
+    converted c z = Center.Native.PeriodConvention.conversion (period z, firstAffine z, shifted c z) := rfl
+
+/-- The period convention dictionary for an admissible constant. -/
+theorem marking_dictionary (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) :
+    Center.Native.PeriodConvention.Dictionary c hc :=
+  Center.Native.PeriodConvention.nativePeriodConventionDictionary c hc
 
 end Center.Native.ThetaRecognition
 
