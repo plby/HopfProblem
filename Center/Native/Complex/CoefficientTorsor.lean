@@ -511,26 +511,27 @@ private theorem nativeLineTransport_mul (c : ℂ) (g h : Center.Native.Γ) (z : 
   simp only [nativeLineTransport,nativeAffineMultiplier_mul,nativeAffineShift_mul]
   ring
 
-private def nativeSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane :=
+/-- The union of all native translates of a set. -/
+def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane :=
   {z | ∃ g : Center.Native.Γ, ∃ w ∈ U, g•w=z}
 
 private theorem nativeSaturation_open (U : Set UpperHalfPlane) (hU : IsOpen U) :
-    IsOpen (nativeSaturation U) := by
-  have he : nativeSaturation U = ⋃ g : Center.Native.Γ, (fun z => g•z) '' U := by
+    IsOpen (nativeOrbitSaturation U) := by
+  have he : nativeOrbitSaturation U = ⋃ g : Center.Native.Γ, (fun z => g•z) '' U := by
     ext z
-    simp only [nativeSaturation,mem_ofPred_eq,mem_iUnion,mem_image]
+    simp only [nativeOrbitSaturation,mem_ofPred_eq,mem_iUnion,mem_image]
   rw [he]
   exact isOpen_iUnion (fun g => (Homeomorph.smul g).isOpenMap _ hU)
 
 private theorem nativeSaturation_smul (U : Set UpperHalfPlane) (g : Center.Native.Γ)
-    {z : UpperHalfPlane} (hz : z ∈ nativeSaturation U) : g•z ∈ nativeSaturation U := by
+    {z : UpperHalfPlane} (hz : z ∈ nativeOrbitSaturation U) : g•z ∈ nativeOrbitSaturation U := by
   obtain ⟨h,w,hw,rfl⟩ := hz
   exact ⟨g*h,w,hw,mul_smul _ _ _⟩
 
 private def nativeLocalExtension (c : ℂ) (U : Set UpperHalfPlane) (f : UpperHalfPlane → ℂ)
     (z : UpperHalfPlane) : ℂ := by
   classical
-  exact if h : z ∈ nativeSaturation U then
+  exact if h : z ∈ nativeOrbitSaturation U then
     nativeLineTransport c h.choose h.choose_spec.choose (f h.choose_spec.choose)
   else 0
 
@@ -538,7 +539,7 @@ private theorem nativeLocalExtension_formula (c : ℂ) (U : Set UpperHalfPlane) 
     (hf : ∀ g : Center.Native.Γ, ∀ z ∈ U, g•z ∈ U → f (g•z)=nativeLineTransport c g z (f z))
     (g : Center.Native.Γ) (z : UpperHalfPlane) (hz : z ∈ U) :
     nativeLocalExtension c U f (g•z)=nativeLineTransport c g z (f z) := by
-  have h : g•z ∈ nativeSaturation U := ⟨g,z,hz,rfl⟩
+  have h : g•z ∈ nativeOrbitSaturation U := ⟨g,z,hz,rfl⟩
   rw [nativeLocalExtension,dif_pos h]
   let k := h.choose
   let w := h.choose_spec.choose
@@ -558,7 +559,7 @@ private theorem nativeLocalExtension_restrict (c : ℂ) (U : Set UpperHalfPlane)
 
 private theorem nativeLocalExtension_covariant (c : ℂ) (U : Set UpperHalfPlane) (f : UpperHalfPlane → ℂ)
     (hf : ∀ g : Center.Native.Γ, ∀ z ∈ U, g•z ∈ U → f (g•z)=nativeLineTransport c g z (f z))
-    (g : Center.Native.Γ) (z : UpperHalfPlane) (hz : z ∈ nativeSaturation U) :
+    (g : Center.Native.Γ) (z : UpperHalfPlane) (hz : z ∈ nativeOrbitSaturation U) :
     nativeLocalExtension c U f (g•z)=nativeLineTransport c g z (nativeLocalExtension c U f z) := by
   obtain ⟨k,w,hw,rfl⟩ := hz
   rw [← mul_smul,nativeLocalExtension_formula c U f hf (g*k) w hw,
@@ -567,7 +568,7 @@ private theorem nativeLocalExtension_covariant (c : ℂ) (U : Set UpperHalfPlane
 private theorem nativeLocalExtension_holomorphic (c : ℂ) (U : Set UpperHalfPlane) (hU : IsOpen U)
     (f : UpperHalfPlane → ℂ) (hhol : HolOn baseAtlas.charts complexCharts f U)
     (hf : ∀ g : Center.Native.Γ, ∀ z ∈ U, g•z ∈ U → f (g•z)=nativeLineTransport c g z (f z)) :
-    HolOn baseAtlas.charts complexCharts (nativeLocalExtension c U f) (nativeSaturation U) := by
+    HolOn baseAtlas.charts complexCharts (nativeLocalExtension c U f) (nativeOrbitSaturation U) := by
   intro z hz
   obtain ⟨g,w,hw,rfl⟩ := hz
   have hinv : Hol baseAtlas.charts baseAtlas.charts (fun z => g⁻¹•z) := nativeTriangle.holomorphic g⁻¹
@@ -592,12 +593,12 @@ private theorem nativeRegular_local_sections (p : UpperHalfPlane)
     (hp0 : nativeCoarseCoordinate p ≠ 0) (hp1 : nativeCoarseCoordinate p ≠ 1) :
     ∃ U : TopologicalSpace.Opens UpperHalfPlane, p ∈ U ∧
       ∃ e b : UpperHalfPlane → ℂ,
-        HolOn baseAtlas.charts complexCharts e (nativeSaturation U) ∧
-        HolOn baseAtlas.charts complexCharts b (nativeSaturation U) ∧
-        (∀ z ∈ nativeSaturation U, e z ≠ 0) ∧
+        HolOn baseAtlas.charts complexCharts e (nativeOrbitSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts b (nativeOrbitSaturation U) ∧
+        (∀ z ∈ nativeOrbitSaturation U, e z ≠ 0) ∧
         EqOn e (fun _ => 1) U ∧ EqOn b (fun _ => 0) U ∧
-        (∀ g z, z ∈ nativeSaturation U → e (g•z)=nativeLineTransport 0 g z (e z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → b (g•z)=nativeLineTransport 1 g z (b z)) := by
+        (∀ g z, z ∈ nativeOrbitSaturation U → e (g•z)=nativeLineTransport 0 g z (e z)) ∧
+        (∀ g z, z ∈ nativeOrbitSaturation U → b (g•z)=nativeLineTransport 1 g z (b z)) := by
   have hs : MulAction.stabilizer Center.Native.Γ p = ⊥ := by
     apply nativeTriangle_other_stabilizers p
     · intro h
@@ -650,12 +651,12 @@ private theorem nativeCusp_local_sections :
     ∃ U : TopologicalSpace.Opens UpperHalfPlane,
       (∀ z, z ∈ U ↔ 2 < (cuspParameter z).im) ∧
       ∃ e b : UpperHalfPlane → ℂ,
-        HolOn baseAtlas.charts complexCharts e (nativeSaturation U) ∧
-        HolOn baseAtlas.charts complexCharts b (nativeSaturation U) ∧
-        (∀ z ∈ nativeSaturation U, e z ≠ 0) ∧
+        HolOn baseAtlas.charts complexCharts e (nativeOrbitSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts b (nativeOrbitSaturation U) ∧
+        (∀ z ∈ nativeOrbitSaturation U, e z ≠ 0) ∧
         EqOn e (fun _ => 1) U ∧ EqOn b (fun _ => 0) U ∧
-        (∀ g z, z ∈ nativeSaturation U → e (g•z)=nativeLineTransport 0 g z (e z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → b (g•z)=nativeLineTransport 1 g z (b z)) := by
+        (∀ g z, z ∈ nativeOrbitSaturation U → e (g•z)=nativeLineTransport 0 g z (e z)) ∧
+        (∀ g z, z ∈ nativeOrbitSaturation U → b (g•z)=nativeLineTransport 1 g z (b z)) := by
   let U : Set UpperHalfPlane := {z | 2 < (cuspParameter z).im}
   have hU : IsOpen U := isOpen_lt continuous_const (Complex.continuous_im.comp cuspParameter_holomorphic.continuous)
   have hcompat (c v : ℂ) : ∀ g : Center.Native.Γ, ∀ z ∈ U,
@@ -714,13 +715,13 @@ private theorem nativeElliptic_saturated_sections (p : UpperHalfPlane) (g : Cent
       e 0=1 ∧ (∀ w ∈ Metric.ball 0 ρ, e w ≠ 0) ∧
       ∃ E B : UpperHalfPlane → ℂ,
         let U : Set UpperHalfPlane := {z | ‖nativeEllipticCoordinate p z‖ < ρ}
-        HolOn baseAtlas.charts complexCharts E (nativeSaturation U) ∧
-        HolOn baseAtlas.charts complexCharts B (nativeSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts E (nativeOrbitSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts B (nativeOrbitSaturation U) ∧
         (∀ z ∈ U, E z=nativeEllipticCoordinate p z^r*e (nativeEllipticCoordinate p z)) ∧
         (∀ z ∈ U, B z=b (nativeEllipticCoordinate p z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
-        (∀ z ∈ nativeSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate p → E z ≠ 0) := by
+        (∀ g z, z ∈ nativeOrbitSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
+        (∀ g z, z ∈ nativeOrbitSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
+        (∀ z ∈ nativeOrbitSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate p → E z ≠ 0) := by
   obtain ⟨V,hV,hreturn⟩ := ProperlyDiscontinuousSMul.exists_nhds_image_smul_eq_self Center.Native.Γ p
   have hnear : ∀ᶠ w in 𝓝 (0:ℂ), nativeEllipticInverse p w ∈ V := by
     have hc := (nativeEllipticInverse_holomorphic p).contMDiffAt
@@ -948,7 +949,7 @@ private theorem nativeCoarseCoordinate_open : IsOpenMap nativeCoarseCoordinate :
   exact hh
 
 private theorem nativeCoarseCoordinate_saturation (U : Set UpperHalfPlane) :
-    nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeSaturation U := by
+    nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U := by
   ext z
   constructor
   · rintro ⟨w,hw,he⟩
@@ -1046,13 +1047,13 @@ private theorem nativeFirst_local_sections :
       e 0=1 ∧ (∀ w ∈ Metric.ball 0 ρ, e w ≠ 0) ∧
       ∃ E B : UpperHalfPlane → ℂ,
         let U : Set UpperHalfPlane := {z | ‖nativeEllipticCoordinate nativeFirstPoint z‖ < ρ}
-        HolOn baseAtlas.charts complexCharts E (nativeSaturation U) ∧
-        HolOn baseAtlas.charts complexCharts B (nativeSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts E (nativeOrbitSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts B (nativeOrbitSaturation U) ∧
         (∀ z ∈ U, E z=nativeEllipticCoordinate nativeFirstPoint z^2*e (nativeEllipticCoordinate nativeFirstPoint z)) ∧
         (∀ z ∈ U, B z=b (nativeEllipticCoordinate nativeFirstPoint z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
-        (∀ z ∈ nativeSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate nativeFirstPoint → E z ≠ 0) := by
+        (∀ g z, z ∈ nativeOrbitSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
+        (∀ g z, z ∈ nativeOrbitSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
+        (∀ z ∈ nativeOrbitSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate nativeFirstPoint → E z ≠ 0) := by
   exact nativeElliptic_saturated_sections nativeFirstPoint Center.Native.a₁ 3 2 (by norm_num) (by norm_num)
     Center.Native.a₁_pow_three (Complex.exp (2*Real.pi*Complex.I/3)) (Complex.isPrimitiveRoot_exp 3 (by norm_num))
     nativeEllipticCoordinate_first (nativeElliptic_local_characters.1) nativeTriangle_first_stabilizer
@@ -1063,13 +1064,13 @@ private theorem nativeSecond_local_sections :
       e 0=1 ∧ (∀ w ∈ Metric.ball 0 ρ, e w ≠ 0) ∧
       ∃ E B : UpperHalfPlane → ℂ,
         let U : Set UpperHalfPlane := {z | ‖nativeEllipticCoordinate nativeSecondPoint z‖ < ρ}
-        HolOn baseAtlas.charts complexCharts E (nativeSaturation U) ∧
-        HolOn baseAtlas.charts complexCharts B (nativeSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts E (nativeOrbitSaturation U) ∧
+        HolOn baseAtlas.charts complexCharts B (nativeOrbitSaturation U) ∧
         (∀ z ∈ U, E z=nativeEllipticCoordinate nativeSecondPoint z^1*e (nativeEllipticCoordinate nativeSecondPoint z)) ∧
         (∀ z ∈ U, B z=b (nativeEllipticCoordinate nativeSecondPoint z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
-        (∀ g z, z ∈ nativeSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
-        (∀ z ∈ nativeSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate nativeSecondPoint → E z ≠ 0) := by
+        (∀ g z, z ∈ nativeOrbitSaturation U → E (g•z)=nativeLineTransport 0 g z (E z)) ∧
+        (∀ g z, z ∈ nativeOrbitSaturation U → B (g•z)=nativeLineTransport 1 g z (B z)) ∧
+        (∀ z ∈ nativeOrbitSaturation U, nativeCoarseCoordinate z ≠ nativeCoarseCoordinate nativeSecondPoint → E z ≠ 0) := by
   exact nativeElliptic_saturated_sections nativeSecondPoint Center.Native.a₂ 4 1 (by norm_num) (by norm_num)
     Center.Native.a₂_pow_four (Complex.I) (Complex.isPrimitiveRoot_I)
     nativeEllipticCoordinate_second (by simpa only [pow_one] using nativeElliptic_local_characters.2) nativeTriangle_second_stabilizer
@@ -1213,7 +1214,7 @@ private def nativeFiniteSphereDomain (U : TopologicalSpace.Opens UpperHalfPlane)
 
 private theorem nativeFiniteSphereDomain_preimage (U : TopologicalSpace.Opens UpperHalfPlane)
     (z : UpperHalfPlane) :
-    (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeFiniteSphereDomain U ↔ z ∈ nativeSaturation U := by
+    (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeFiniteSphereDomain U ↔ z ∈ nativeOrbitSaturation U := by
   change (nativeCoarseCoordinate z : RiemannSphere) ∈ ((↑) : ℂ → RiemannSphere) '' (nativeCoarseCoordinate '' U) ↔ _
   have he : (nativeCoarseCoordinate z : RiemannSphere) ∈ ((↑) : ℂ → RiemannSphere) '' (nativeCoarseCoordinate '' U) ↔
       nativeCoarseCoordinate z ∈ nativeCoarseCoordinate '' U := by
@@ -1261,7 +1262,7 @@ private theorem nativeFrameFactor_saturation (U W : Set UpperHalfPlane) (hWU : W
     (he : ∀ g z, z ∈ U → e (g•z)=nativeLineTransport 0 g z (e z))
     (hf : ∀ g z, z ∈ U → f (g•z)=nativeLineTransport 0 g z (f z))
     (hfactor : ∀ z ∈ W, f z=K (nativeCoarseCoordinate z)*e z) :
-    ∀ z ∈ nativeSaturation W, f z=K (nativeCoarseCoordinate z)*e z := by
+    ∀ z ∈ nativeOrbitSaturation W, f z=K (nativeCoarseCoordinate z)*e z := by
   rintro z ⟨g,w,hw,rfl⟩
   rw [he g w (hWU hw),hf g w (hWU hw),nativeCoarseCoordinate_invariant,hfactor w hw]
   simp only [nativeLineTransport,zero_mul,add_zero]
@@ -1297,7 +1298,7 @@ private theorem nativeFiniteCoefficient_of_germ (U : TopologicalSpace.Opens Riem
       exact (hW hz).2.1
     exact nativeSphereChartFunction_holomorphic false K _ (nativeCoarseCoordinate_open W hWo) han
   · intro z hz
-    have hzW : z ∈ nativeSaturation W := (nativeFiniteSphereDomain_preimage Wo z).mp hz
+    have hzW : z ∈ nativeOrbitSaturation W := (nativeFiniteSphereDomain_preimage Wo z).mp hz
     have hh := nativeFrameFactor_saturation
       {w | (nativeCoarseCoordinate w : RiemannSphere) ∈ U} W (fun w hw => (hW hw).1)
       e f K he hf (fun w hw => (hW hw).2.2) z hzW
@@ -1480,7 +1481,7 @@ private theorem nativeRegular_frame (a : ℂ) (ha0 : a ≠ 0) (ha1 : a ≠ 1) :
     ⟨{((0:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩ ⊓
     ⟨{((1:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩
   have hVS (z : UpperHalfPlane) (hz : (nativeCoarseCoordinate z : RiemannSphere) ∈ V) :
-      z ∈ nativeSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1.1
+      z ∈ nativeOrbitSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1.1
   refine ⟨{
     domain := V,center := ?_,frame := E,origin := B,
     frame_holomorphic := hE.mono hVS,origin_holomorphic := hB.mono hVS,
@@ -1506,7 +1507,7 @@ private theorem nativeFirst_frame : Nonempty (NativeLocalFrame ((0:ℂ):RiemannS
   let V : TopologicalSpace.Opens RiemannSphere := nativeFiniteSphereDomain U ⊓
     ⟨{((1:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩
   have hVS (z : UpperHalfPlane) (hz : (nativeCoarseCoordinate z : RiemannSphere) ∈ V) :
-      z ∈ nativeSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1
+      z ∈ nativeOrbitSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1
   refine ⟨{
     domain := V,center := ?_,frame := E,origin := B,
     frame_holomorphic := hE.mono hVS,origin_holomorphic := hB.mono hVS,
@@ -1533,7 +1534,7 @@ private theorem nativeSecond_frame : Nonempty (NativeLocalFrame ((1:ℂ):Riemann
   let V : TopologicalSpace.Opens RiemannSphere := nativeFiniteSphereDomain U ⊓
     ⟨{((0:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩
   have hVS (z : UpperHalfPlane) (hz : (nativeCoarseCoordinate z : RiemannSphere) ∈ V) :
-      z ∈ nativeSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1
+      z ∈ nativeOrbitSaturation U := (nativeFiniteSphereDomain_preimage U z).mp hz.1
   refine ⟨{
     domain := V,center := ?_,frame := E,origin := B,
     frame_holomorphic := hE.mono hVS,origin_holomorphic := hB.mono hVS,
@@ -1559,7 +1560,7 @@ private theorem nativeCusp_frame : Nonempty (NativeLocalFrame OnePoint.infty) :=
     ⟨{((0:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩ ⊓
     ⟨{((1:ℂ):RiemannSphere)}ᶜ,isClosed_singleton.isOpen_compl⟩
   have hVS (z : UpperHalfPlane) (hz : (nativeCoarseCoordinate z : RiemannSphere) ∈ V) :
-      z ∈ nativeSaturation U := by
+      z ∈ nativeOrbitSaturation U := by
     obtain ⟨w,hw,hwH⟩ := hV z hz.1.1
     obtain ⟨g,hg⟩ := Quotient.exact ((triangleCoordinate_orbits nativeTriangle z w).mp hwH.symm)
     exact ⟨g,w,(hU w).mpr hw,hg⟩
@@ -2281,9 +2282,6 @@ theorem nativeCoarseCoordinate_tendsto_cusp :
 /-- Every finite coarse value has an upstairs representative. -/
 theorem nativeCoarseCoordinate_onto : Surjective nativeCoarseCoordinate :=
   nativeCoarseCoordinate_surjective
-
-/-- The union of all native translates of a set. -/
-def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane := nativeSaturation U
 
 /-- A coarse image pulls back to the union of native translates. -/
 theorem nativeOrbitSaturation_coarse (U : Set UpperHalfPlane) :

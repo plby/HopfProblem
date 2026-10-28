@@ -193,7 +193,7 @@ Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
 - [x] 0. Merged head built: one breakage — the union merge of `Lib/AxiomAudit.lean` re-added six
   probes of the three `HalfStripStraightening` names that this branch's N50 reconciliation had
   retired to `Unused/`; removed. Standard build then green (10097 jobs).
-- [ ] 1. H1 `nativeSaturation` → public `nativeOrbitSaturation`.
+- [x] 1. H1: the private `nativeSaturation` is now the public `nativeOrbitSaturation` (alias dropped); `Center` + `Center.Proof.AxiomAudit` green (9699 jobs).
 - [ ] 2. H2 seven dead private helpers.
 - [ ] 3. H3 `Cousin.lean` transparency option.
 - [ ] 4. H4 scoped `maxHeartbeats`.
