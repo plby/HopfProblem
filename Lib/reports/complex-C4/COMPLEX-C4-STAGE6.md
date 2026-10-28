@@ -117,3 +117,9 @@ Outputs: residualAction, residualAction_formula, quotientInStages, quotientInSta
 Outputs: nativeTorusHomeomorph, nativeTorusHomeomorph_mk, native_affine_data. Import Center.Native.Complex.Geometry added as recorded. The homeomorphism repeats the construction of the private BoundaryClass.nativeTorusHomeomorph (not importable: private in another file; private helper nativeTorusMap). Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=3 mismatch=0`; 3 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N12 — `Lib/Geometry/Complex/Cayley.lean`
+
+Outputs: cayleyHomeomorph, cayleyHomeomorph_formula, cayleyHomeomorph_inverse, cayleyHomeomorph_biholomorphic, cayley_rotation, cayley_rotation_order, rotation_derivative (7). Private helper: norm_lt_one. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=7 mismatch=0`; 7 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

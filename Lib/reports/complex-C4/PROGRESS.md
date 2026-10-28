@@ -16,9 +16,10 @@ with the production constants (see receipt, "Boundary check method").
 - C4-N09 (Lib/Topology/Covering/DiagonalQuotient.lean: proper_through_projection (the file's outer noncomputable section, previously open to end of file, is closed before the recorded context so that its universe line is verbatim))
 - C4-N10 (Lib/Geometry/Complex/QuotientInStages.lean: residualAction, residualAction_formula, quotientInStages, quotientInStages_mk, quotientInStages_orbits, quotientInStages_biholomorphic (6). The homeomorphism uses only the universal property of the quotient topologies (no openness, so no extra instance enters the recorded type))
 - C4-N11 (Center/Native/Complex/FiniteMarking.lean: nativeTorusHomeomorph, nativeTorusHomeomorph_mk, native_affine_data. Import Center.Native.Complex.Geometry added as recorded. The homeomorphism repeats the construction of the private BoundaryClass.nativeTorusHomeomorph (not importable: private in another file; private helper nativeTorusMap))
+- C4-N12 (Lib/Geometry/Complex/Cayley.lean: cayleyHomeomorph, cayleyHomeomorph_formula, cayleyHomeomorph_inverse, cayleyHomeomorph_biholomorphic, cayley_rotation, cayley_rotation_order, rotation_derivative (7). Private helper: norm_lt_one)
 
 ## Next
-- C4-N12 Lib/Geometry/Complex/Cayley.lean (7 names)
+- C4-N13 Center/Native/Complex/FiniteCoordinates.lean (7 names)
 
 ## Blocked / waiting
 - none

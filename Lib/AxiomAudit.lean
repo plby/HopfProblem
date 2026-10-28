@@ -15777,3 +15777,17 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.quotientInStages_orbits
 #check @ComplexGeometry.Finite.quotientInStages_biholomorphic
 #print axioms ComplexGeometry.Finite.quotientInStages_biholomorphic
+#check @ComplexGeometry.Finite.cayleyHomeomorph
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph
+#check @ComplexGeometry.Finite.cayleyHomeomorph_formula
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_formula
+#check @ComplexGeometry.Finite.cayleyHomeomorph_inverse
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_inverse
+#check @ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic
+#print axioms ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic
+#check @ComplexGeometry.Finite.cayley_rotation
+#print axioms ComplexGeometry.Finite.cayley_rotation
+#check @ComplexGeometry.Finite.cayley_rotation_order
+#print axioms ComplexGeometry.Finite.cayley_rotation_order
+#check @ComplexGeometry.Finite.rotation_derivative
+#print axioms ComplexGeometry.Finite.rotation_derivative

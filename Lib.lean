@@ -942,6 +942,7 @@ import Lib.Geometry.Complex.FiniteAffine
 import Lib.Geometry.Complex.DiscQuotient
 import Lib.Geometry.Complex.PreciselyInvariant
 import Lib.Geometry.Complex.QuotientInStages
+import Lib.Geometry.Complex.Cayley
 
 /-!
 # Reusable V10 Section 6 library
