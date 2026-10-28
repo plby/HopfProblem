@@ -8,7 +8,7 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
 - Landed C3: 51/51, including review fixes through `20de3df6`, merged at `729e943e`.
 - Item 1: verbatim RealValued archive and registration/import cleanup;
   commit `423ffc10`, `Real-valued holomorphy in the unused library`.
-  Focused modules, all importers and axiom probe pass; full receipt above.
+  Focused modules, all importers and axiom probe pass; receipt beside this file.
 
 - Item 2: strengthened N28 and old-shape projection pass;
   commit `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
@@ -19,21 +19,27 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
   G1 consumer: exit 0, 1,039 outputs, 42 typed examples, no axiom violations.
 
 - Item 4: N50/N43/N41 imports certified, N43 retained and N45 unchanged.
-  Current commit `Triangle compactification and real gauge imports`.
+  Commit `3d05d154`, `Triangle compactification and real gauge imports`.
   Destination/importer build, Lib audit and 35 separate probes pass.
 
-## In progress
+- Item 5: all 18 access outputs match textually and pass the importing G1 probe.
+  Current commit `Native coefficient and cusp access identities`; no source edits.
 
-- Item 5: access-output certification and comprehensive gates.
+## In progress
+- Comprehensive gate started at source HEAD `3d05d154`; standard build paused
+  by exact global PIDs 492098 (Lake) and 492914 (Lean) after another seat began
+  using cores 16–19. Await coordinator reservation or shared-lock mechanism.
+  Driver: `scratch/final_gate.py`; live log: `scratch/final-gate.log`, in this seat.
 
 ## Next
 - Complete the standard/chain/audit and aggregate G1 gates; six closure checks.
-- Commit item 5 with the final receipt and hand off for independent GO.
+- Complete the final receipt in the item-5 commit and hand off for independent GO.
 
 ## Blocked
 
-None. No new hypothesis or Stage-5 return. Independent final GO remains with
-its owner after implementation evidence is available.
+Shared-core coordination for the remaining comprehensive gate. An asynchronous
+question is pending with the coordinator. No mathematical or Stage-5 return,
+no new hypothesis. Independent final GO remains with its owner.
 
 ---
 

@@ -9920,7 +9920,7 @@ zero errors, including all 42 typed examples, all 1,039 output checks and all
 
 ### Item 4 — triangle, real-gauge and radial imports
 
-Commit: this boundary, `Triangle compactification and real gauge imports`.
+Commit: `3d05d154`, `Triangle compactification and real gauge imports`.
 No Lean source edit is needed: N50/N43 were already correct at the initial HEAD,
 and item 1 supplied N41's required removal. The exact import sets match their
 candidate records. N50's source puts StripCompactification first; the recorded
@@ -9958,3 +9958,151 @@ PROBE_EXIT=0
 
 All 8594 printed axiom sets are permitted. No new hypothesis, archive,
 consumer call change or Stage-5 return. Full evidence: `item4.log`, `imports.json`.
+
+### Item 5 — public access outputs and orbit saturation
+
+Commit: this boundary, `Native coefficient and cusp access identities`.
+No Lean source change. The ledger's exact census is **18 access outputs**:
+15 from N18 and 3 from N33. That total includes `nativeOrbitSaturation`, which
+is a definition: there are 17 lemmas and that definition, rather than nineteen
+distinct declarations. Every name is in `Center.Native.Complex`, in the
+recorded legacy ordinary-import/public-by-default context. Complete source
+headers match the candidate text modulo whitespace. The public definition's
+body is also exactly the recorded orbit saturation; the prior alias/private
+implementation does not reappear.
+
+Old → new signatures: unchanged. N18's destination is
+`Center/Native/Complex/CoefficientTorsor.lean`; N33's is
+`Center/Native/Complex/CuspGauge.lean`. The shared context remains
+`noncomputable section`, `open Set Function Filter Topology Manifold`,
+`open scoped ContDiff ComplexConjugate Matrix`, `set_option autoImplicit false`,
+`namespace Center.Native.Complex`, `open ComplexGeometry`.
+
+- N18: `Center.Native.Complex.nativeCoefficientFrame_holomorphic`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_at_cusp`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_descend`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_unique`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_tendsto_cusp`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_onto`.
+- N18: `Center.Native.Complex.nativeOrbitSaturation`.
+- N18: `Center.Native.Complex.nativeOrbitSaturation_coarse`.
+- N18: `Center.Native.Complex.nativeCoarseCoordinate_isOpenMap`.
+- N18: `Center.Native.Complex.nativeCoarseCusp_neighborhood`.
+- N18: `Center.Native.Complex.nativeCuspRegular_sub`.
+- N18: `Center.Native.Complex.nativeCuspRegular_of_constant_high`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_nonzero`.
+- N18: `Center.Native.Complex.nativeCoefficientFrame_generators`.
+- N18: `Center.Native.Complex.nativeCuspRegular_of_sphere_germ`.
+- N33: `Center.Native.Complex.nativeCusp_logarithmic_disc`.
+- N33: `Center.Native.Complex.nativeNilpotentOperator_comp_self`.
+- N33: `Center.Native.Complex.nativeLogPeriodMap_monodromy`.
+
+Full written headers checked textually and through separately importing examples:
+
+```lean
+theorem nativeCoefficientFrame_holomorphic (i : RiemannSphere) :
+    HolOn baseAtlas.charts complexCharts (nativeCoefficientFrame i)
+      {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i}
+
+theorem nativeCoefficientFrame_at_cusp (i : RiemannSphere)
+    (hi : OnePoint.infty ∈ nativeCoefficientLine.domain i) :
+    ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → nativeCoefficientFrame i z=1
+
+theorem nativeCoefficientFrame_descend (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f : UpperHalfPlane → ℂ)
+    (hf : HolOn baseAtlas.charts complexCharts f {z | (nativeCoarseCoordinate z : RiemannSphere) ∈ U})
+    (h1 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₁•z) = -f z/scalarLift z)
+    (h2 : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (Center.Native.a₂•z) = f z/scalarLift z)
+    (hc : OnePoint.infty ∈ U → CuspRegular f) :
+    ∃ k : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts k U ∧
+      (∀ a, a ∉ U → k a=0) ∧
+      (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+        f z=k (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) ∧
+      (∀ h : RiemannSphere → ℂ, HolOn sphereAtlas.charts complexCharts h U →
+        (∀ a, a ∉ U → h a=0) →
+        (∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+          f z=h (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) → h=k)
+
+theorem nativeCoefficientFrame_unique (i : RiemannSphere)
+    (U : TopologicalSpace.Opens RiemannSphere) (hUi : U ≤ nativeCoefficientLine.domain i)
+    (f g : RiemannSphere → ℂ)
+    (hf : HolOn sphereAtlas.charts complexCharts f U)
+    (hg : HolOn sphereAtlas.charts complexCharts g U)
+    (he : ∀ z, (nativeCoarseCoordinate z : RiemannSphere) ∈ U →
+      f (nativeCoarseCoordinate z)*nativeCoefficientFrame i z =
+        g (nativeCoarseCoordinate z)*nativeCoefficientFrame i z) : EqOn f g U
+
+theorem nativeCoarseCoordinate_tendsto_cusp :
+    Tendsto (fun s : UpperHalfPlane =>
+      (nativeCoarseCoordinate (nativeCuspHomeomorph.symm s) : RiemannSphere))
+      UpperHalfPlane.atImInfty (𝓝 OnePoint.infty)
+
+theorem nativeCoarseCoordinate_onto : Surjective nativeCoarseCoordinate
+
+def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane
+
+theorem nativeOrbitSaturation_coarse (U : Set UpperHalfPlane) :
+    nativeCoarseCoordinate ⁻¹' (nativeCoarseCoordinate '' U)=nativeOrbitSaturation U
+
+theorem nativeCoarseCoordinate_isOpenMap : IsOpenMap nativeCoarseCoordinate
+
+theorem nativeCoarseCusp_neighborhood (Y : ℝ) :
+    ∃ V : TopologicalSpace.Opens RiemannSphere, OnePoint.infty ∈ V ∧
+      ∀ z : UpperHalfPlane, (nativeCoarseCoordinate z : RiemannSphere) ∈ V →
+        ∃ w : UpperHalfPlane, Y < (cuspParameter w).im ∧
+          nativeCoarseCoordinate w=nativeCoarseCoordinate z
+
+theorem nativeCuspRegular_sub {f g : UpperHalfPlane → ℂ}
+    (hf : CuspRegular f) (hg : CuspRegular g) : CuspRegular (fun z => f z-g z)
+
+theorem nativeCuspRegular_of_constant_high (f : UpperHalfPlane → ℂ) (c : ℂ)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=c) : CuspRegular f
+
+theorem nativeCoefficientFrame_nonzero (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i)
+    (h0 : nativeCoarseCoordinate z ≠ 0) (h1 : nativeCoarseCoordinate z ≠ 1) :
+    nativeCoefficientFrame i z ≠ 0
+
+theorem nativeCoefficientFrame_generators (i : RiemannSphere) (z : UpperHalfPlane)
+    (hi : (nativeCoarseCoordinate z : RiemannSphere) ∈ nativeCoefficientLine.domain i) :
+    nativeCoefficientFrame i (Center.Native.a₁•z) = -nativeCoefficientFrame i z/scalarLift z ∧
+    nativeCoefficientFrame i (Center.Native.a₂•z) = nativeCoefficientFrame i z/scalarLift z
+
+theorem nativeCuspRegular_of_sphere_germ (f : UpperHalfPlane → ℂ) (k : RiemannSphere → ℂ)
+    (hk : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) 1 k OnePoint.infty)
+    (Y : ℝ) (hf : ∀ z, Y < (cuspParameter z).im → f z=k (nativeCoarseCoordinate z)) :
+    CuspRegular f
+
+theorem nativeCusp_logarithmic_disc (c s : ℂ)
+    (hs : s ∈ logStripOpen (-Real.log (nativeCuspData c).radius/(2*Real.pi))) :
+    Complex.exp (2*Real.pi*Complex.I*s) ∈ Metric.ball 0 (nativeCuspData c).radius
+
+theorem nativeNilpotentOperator_comp_self : nativeNilpotentOperator.comp nativeNilpotentOperator=0
+
+theorem nativeLogPeriodMap_monodromy (c s : ℂ) (x : Fin 4 → ℂ) :
+    nativeLogPeriodMap c (s+1) (x+nativeNilpotentOperator x)=nativeLogPeriodMap c s x
+```
+
+The additional representation check is:
+
+```lean
+example (U : Set UpperHalfPlane) :
+    nativeOrbitSaturation U = {z | ∃ g : Center.Native.Γ, ∃ w ∈ U, g • w = z} := rfl
+```
+
+The aggregate probe checks all eighteen typed applications and their recorded
+N21/N23/N26/N35/N40/N46 consumer schemas, including open-map/surjectivity use,
+evaluation of the nilpotent-map equality and the partial monodromy application.
+It also checks all ten amended signatures and the N19/N21 shorter call forms,
+the complete strengthened N28 type and old-shape projection, and the N41
+planar-ball constancy supplier. All 1,039 candidate outputs are checked by fully
+qualified name and have their axiom sets printed. No archive or additional
+production call change is needed for this item.
+
+Final comprehensive gate is in progress at source HEAD `3d05d154`.
+The standard build was paused by exact PID (Lake 492098, Lean 492914) when
+another seat began using cores 16–19. Resource coordination is pending;
+no unrun final gate or closure result is claimed here.
