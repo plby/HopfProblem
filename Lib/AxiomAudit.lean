@@ -15525,3 +15525,16 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.interleave_apply
 #check @HolomorphicGraph.real_determinant_orders
 #print axioms HolomorphicGraph.real_determinant_orders
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N20) -/
+
+#check @HolomorphicGraph.graphComplexStructure
+#print axioms HolomorphicGraph.graphComplexStructure
+#check @HolomorphicGraph.graphComplexStructure_square
+#print axioms HolomorphicGraph.graphComplexStructure_square
+#check @HolomorphicGraph.graphComplexStructure_eigen
+#print axioms HolomorphicGraph.graphComplexStructure_eigen
+#check @HolomorphicGraph.graphComplexStructure_unique
+#print axioms HolomorphicGraph.graphComplexStructure_unique
+#check @HolomorphicGraph.graphComplexStructure_smooth
+#print axioms HolomorphicGraph.graphComplexStructure_smooth

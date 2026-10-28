@@ -2226,4 +2226,251 @@ theorem real_determinant_orders {n : ℕ} (X Y : Matrix (Fin n) (Fin n) ℝ) :
 
 end N19
 
+section N20
+variable {n : ℕ}
+
+/-- The real complex structure `J = Π_ℝ⁻¹ i Π_ℝ` of a real-transverse graph `Z = X + iY`, in the
+block form `[[Y⁻¹X, Y⁻¹], [-Y - XY⁻¹X, -XY⁻¹]]`. -/
+def graphComplexStructure (Z : Matrix (Fin n) (Fin n) ℂ) :
+    Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ :=
+  let X := Z.map Complex.re
+  let Y := Z.map Complex.im
+  Matrix.fromBlocks (Y⁻¹*X) Y⁻¹ (-Y-X*Y⁻¹*X) (-X*Y⁻¹)
+
+/-- `J² = -1`. -/
+theorem graphComplexStructure_square (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0) :
+    graphComplexStructure Z * graphComplexStructure Z = -1 := by
+  set X := Z.map Complex.re
+  set Y := Z.map Complex.im
+  have hu : IsUnit Y.det := isUnit_iff_ne_zero.2 h
+  have h1 : Y⁻¹ * Y = 1 := Matrix.nonsing_inv_mul _ hu
+  have h2 : Y * Y⁻¹ = 1 := Matrix.mul_nonsing_inv _ hu
+  have h1' : ∀ B : Matrix (Fin n) (Fin n) ℝ, Y⁻¹ * (Y * B) = B := fun B => by
+    rw [← Matrix.mul_assoc, h1, Matrix.one_mul]
+  have h2' : ∀ B : Matrix (Fin n) (Fin n) ℝ, Y * (Y⁻¹ * B) = B := fun B => by
+    rw [← Matrix.mul_assoc, h2, Matrix.one_mul]
+  show Matrix.fromBlocks (Y⁻¹*X) Y⁻¹ (-Y-X*Y⁻¹*X) (-X*Y⁻¹) *
+    Matrix.fromBlocks (Y⁻¹*X) Y⁻¹ (-Y-X*Y⁻¹*X) (-X*Y⁻¹) = -1
+  rw [Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one, Matrix.fromBlocks_neg,
+    Matrix.fromBlocks_inj]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc, h1,
+    h2, h2', Matrix.mul_one, neg_zero, sub_eq_add_neg, neg_neg] <;> abel
+
+private theorem map_ofReal_sub {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) :
+    (A - B).map Complex.ofReal = A.map Complex.ofReal - B.map Complex.ofReal :=
+  Matrix.map_sub _ (fun a b => Complex.ofReal_sub a b) A B
+
+private theorem map_ofReal_neg {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) :
+    (-A).map Complex.ofReal = -A.map Complex.ofReal :=
+  Matrix.map_neg _ (fun a => Complex.ofReal_neg a) A
+
+private theorem map_ofReal_inv {Y : Matrix (Fin n) (Fin n) ℝ} (h : Y.det ≠ 0) :
+    Y⁻¹.map Complex.ofReal = (Y.map Complex.ofReal)⁻¹ := by
+  refine (Matrix.inv_eq_left_inv ?_).symm
+  rw [← map_ofReal_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 h), Matrix.map_one _
+    Complex.ofReal_zero Complex.ofReal_one]
+
+private theorem graph_re_im (Z : Matrix (Fin n) (Fin n) ℂ) :
+    Z = (Z.map Complex.re).map Complex.ofReal + Complex.I • (Z.map Complex.im).map Complex.ofReal := by
+  ext i j
+  simp only [Matrix.add_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [mul_comm]
+  exact (Complex.re_add_im _).symm
+
+/-- The complexified structure in complex blocks. -/
+private theorem graphComplexStructure_map (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0) :
+    (graphComplexStructure Z).map Complex.ofReal =
+      Matrix.fromBlocks
+        (((Z.map Complex.im).map Complex.ofReal)⁻¹ * (Z.map Complex.re).map Complex.ofReal)
+        ((Z.map Complex.im).map Complex.ofReal)⁻¹
+        (-(Z.map Complex.im).map Complex.ofReal - (Z.map Complex.re).map Complex.ofReal *
+          ((Z.map Complex.im).map Complex.ofReal)⁻¹ * (Z.map Complex.re).map Complex.ofReal)
+        (-(Z.map Complex.re).map Complex.ofReal * ((Z.map Complex.im).map Complex.ofReal)⁻¹) := by
+  simp only [graphComplexStructure, Matrix.fromBlocks_map, map_ofReal_mul, map_ofReal_sub,
+    map_ofReal_neg, map_ofReal_inv h]
+
+/-- The four square block identities behind `J_ℂ G_Z = -i G_Z` and `Π_Z J_ℂ = i Π_Z`. -/
+private theorem graph_block_identities (Xc Yc : Matrix (Fin n) (Fin n) ℂ) (hYc : Yc.det ≠ 0) :
+    Yc⁻¹*Xc - Yc⁻¹ * (Xc + Complex.I • Yc) = -Complex.I • 1 ∧
+    (-Yc-Xc*Yc⁻¹*Xc) - (-Xc*Yc⁻¹) * (Xc + Complex.I • Yc) = -Complex.I • -(Xc + Complex.I • Yc) ∧
+    (Xc + Complex.I • Yc) * (Yc⁻¹*Xc) + (-Yc-Xc*Yc⁻¹*Xc) = Complex.I • (Xc + Complex.I • Yc) ∧
+    (Xc + Complex.I • Yc) * Yc⁻¹ + (-Xc*Yc⁻¹) = Complex.I • 1 := by
+  have hu : IsUnit Yc.det := isUnit_iff_ne_zero.2 hYc
+  have h1 : Yc⁻¹ * Yc = 1 := Matrix.nonsing_inv_mul _ hu
+  have h2 : Yc * Yc⁻¹ = 1 := Matrix.mul_nonsing_inv _ hu
+  have h2' : ∀ B : Matrix (Fin n) (Fin n) ℂ, Yc * (Yc⁻¹ * B) = B := fun B => by
+    rw [← Matrix.mul_assoc, h2, Matrix.one_mul]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+  simp only [Matrix.mul_add, Matrix.add_mul, Matrix.neg_mul, Matrix.mul_assoc, Matrix.mul_smul,
+    Matrix.smul_mul, h1, h2, h2', Matrix.mul_one, sub_eq_add_neg, neg_neg, smul_add, smul_neg,
+    smul_smul, Complex.I_mul_I, neg_add_rev] <;>
+  (match_scalars <;> simp)
+
+/-- The complexified structure acts by `-i` exactly on the kernel plane, and its transpose acts by
+`+i` exactly on the row plane. -/
+theorem graphComplexStructure_eigen (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0) :
+    (∀ x : Fin n ⊕ Fin n → ℂ,
+      ((graphComplexStructure Z).map Complex.ofReal).mulVec x = -Complex.I • x ↔
+        (quotientMatrix Z).mulVec x = 0) ∧
+    (∀ ell : Fin n ⊕ Fin n → ℂ,
+      ((graphComplexStructure Z).map Complex.ofReal).transpose.mulVec ell = Complex.I • ell ↔
+        ∃ v : CVector n, ell = (quotientMatrix Z).transpose.mulVec v) := by
+  rw [graphComplexStructure_map Z h]
+  set Xc := (Z.map Complex.re).map Complex.ofReal
+  set Yc := (Z.map Complex.im).map Complex.ofReal
+  have hYc : Yc.det ≠ 0 := ofReal_det_ne_zero h
+  have hu : IsUnit Yc.det := isUnit_iff_ne_zero.2 hYc
+  have h2 : Yc * Yc⁻¹ = 1 := Matrix.mul_nonsing_inv _ hu
+  have hZ : Z = Xc + Complex.I • Yc := graph_re_im Z
+  obtain ⟨b1, b2, b3, b4⟩ := graph_block_identities Xc Yc hYc
+  rw [← hZ] at b1 b2 b3 b4
+  refine ⟨fun x => ?_, fun ell => ?_⟩
+  · rw [quotientMatrix, Matrix.fromCols_mulVec, Matrix.one_mulVec, Matrix.fromBlocks_mulVec,
+      ← Sum.elim_comp_inl_inr (-Complex.I • x), Sum.elim_eq_iff]
+    simp only [Function.comp_def, Pi.smul_apply]
+    set x₁ : CVector n := fun i => x (Sum.inl i)
+    set x₂ : CVector n := fun i => x (Sum.inr i)
+    change (Yc⁻¹ * Xc).mulVec x₁ + Yc⁻¹.mulVec x₂ = -Complex.I • x₁ ∧
+      (-Yc - Xc * Yc⁻¹ * Xc).mulVec x₁ + (-Xc * Yc⁻¹).mulVec x₂ = -Complex.I • x₂ ↔
+      Z.mulVec x₁ + x₂ = 0
+    constructor
+    · rintro ⟨e1, -⟩
+      have e1' := congrArg (fun v => Yc.mulVec v) e1
+      simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, h2,
+        Matrix.one_mul, Matrix.one_mulVec, Matrix.mulVec_smul] at e1'
+      rw [hZ, Matrix.add_mulVec, Matrix.smul_mulVec]
+      linear_combination (norm := module) e1'
+    · intro hx
+      have hx2 : x₂ = -Z.mulVec x₁ := eq_neg_of_add_eq_zero_right hx
+      rw [hx2]
+      simp only [Matrix.mulVec_neg, Matrix.mulVec_mulVec]
+      refine ⟨?_, ?_⟩
+      · rw [← sub_eq_add_neg, ← Matrix.sub_mulVec, b1, Matrix.smul_mulVec, Matrix.one_mulVec]
+      · rw [← sub_eq_add_neg, ← Matrix.sub_mulVec, b2, Matrix.smul_mulVec,
+          Matrix.neg_mulVec]
+  · have h1 : Yc⁻¹ * Yc = 1 := Matrix.nonsing_inv_mul _ hu
+    have hT : Yc.transpose * Yc⁻¹.transpose = 1 := by
+      rw [← Matrix.transpose_mul, h1, Matrix.transpose_one]
+    rw [quotientMatrix, Matrix.transpose_fromCols, Matrix.transpose_one,
+      Matrix.fromBlocks_transpose]
+    constructor
+    · intro he
+      have e2 := congrArg (fun f => f ∘ Sum.inr) he
+      simp only [Matrix.fromBlocks_mulVec, Sum.elim_comp_inr] at e2
+      have e2' := congrArg (fun v => Yc.transpose.mulVec v) e2
+      simp only [Matrix.mulVec_add, Matrix.mulVec_mulVec, Matrix.transpose_mul,
+        Matrix.transpose_neg, Matrix.mul_neg, Matrix.neg_mulVec, Matrix.mulVec_neg,
+        ← Matrix.mul_assoc, hT, Matrix.one_mul, Matrix.one_mulVec] at e2'
+      refine ⟨ell ∘ Sum.inr, ?_⟩
+      rw [Matrix.fromRows_mulVec, Matrix.one_mulVec]
+      conv_lhs => rw [← Sum.elim_comp_inl_inr ell]
+      rw [Sum.elim_eq_iff]
+      refine ⟨?_, rfl⟩
+      have hsm : Yc.transpose.mulVec ((Complex.I • ell) ∘ Sum.inr) =
+          Complex.I • Yc.transpose.mulVec (ell ∘ Sum.inr) := by
+        rw [← Matrix.mulVec_smul]; rfl
+      rw [hsm] at e2'
+      rw [hZ, Matrix.transpose_add, Matrix.transpose_smul, Matrix.add_mulVec,
+        Matrix.smul_mulVec]
+      linear_combination (norm := module) e2'
+    · rintro ⟨v, rfl⟩
+      rw [Matrix.fromRows_mulVec, Matrix.one_mulVec, Matrix.fromBlocks_mulVec, Sum.elim_comp_inl,
+        Sum.elim_comp_inr, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← Matrix.add_mulVec,
+        ← Matrix.add_mulVec, ← Matrix.transpose_mul, ← Matrix.transpose_mul, ← Matrix.transpose_add,
+        ← Matrix.transpose_add, b3, b4, Matrix.transpose_smul, Matrix.transpose_smul,
+        Matrix.transpose_one, Matrix.smul_mulVec, Matrix.smul_mulVec,
+        Matrix.one_mulVec]
+      ext (i | i) <;> simp
+
+private theorem mulVec_star_ofReal {ι : Type*} [Fintype ι] (M : Matrix ι ι ℝ) (x : ι → ℂ) :
+    (M.map Complex.ofReal).mulVec (star x) = star ((M.map Complex.ofReal).mulVec x) := by
+  ext i
+  simp [Matrix.mulVec, dotProduct]
+
+private theorem quotientMatrix_mulVec_elim (Z : Matrix (Fin n) (Fin n) ℂ) (a b : CVector n) :
+    (quotientMatrix Z).mulVec (Sum.elim a b) = Z.mulVec a + b := by
+  rw [quotientMatrix, Matrix.fromCols_mulVec, Sum.elim_comp_inl, Sum.elim_comp_inr,
+    Matrix.one_mulVec]
+
+/-- A real complex structure acting by `-i` on the kernel plane is the graph complex structure. -/
+theorem graphComplexStructure_unique (Z : Matrix (Fin n) (Fin n) ℂ)
+    (h : (Z.map Complex.im).det ≠ 0)
+    (J : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hJ : ∀ x : Fin n ⊕ Fin n → ℂ,
+      (quotientMatrix Z).mulVec x = 0 → (J.map Complex.ofReal).mulVec x = -Complex.I • x) :
+    J = graphComplexStructure Z := by
+  have he := (graphComplexStructure_eigen Z h).1
+  set D := (J - graphComplexStructure Z).map Complex.ofReal
+  have hD : ∀ x, D.mulVec x = (J.map Complex.ofReal).mulVec x -
+      ((graphComplexStructure Z).map Complex.ofReal).mulVec x := by
+    intro x
+    rw [← Matrix.sub_mulVec]
+    congr 1
+    ext i j
+    simp [D]
+  have hker : ∀ x, (quotientMatrix Z).mulVec x = 0 → D.mulVec x = 0 := by
+    intro x hx
+    rw [hD, hJ x hx, (he x).2 hx, sub_self]
+  have hall : ∀ x, D.mulVec x = 0 := by
+    intro x
+    obtain ⟨-, hcod⟩ := (real_transversality Z).1.2 h
+    have hmem : (fun i => x (Sum.inl i), fun i => x (Sum.inr i)) ∈
+        matrixKernel Z ⊔ matrixKernel (Z.map star) := by
+      rw [codisjoint_iff.1 hcod]; trivial
+    obtain ⟨p, hp, q, hq, hpq⟩ := Submodule.mem_sup.1 hmem
+    have hx : x = Sum.elim p.1 p.2 + Sum.elim q.1 q.2 := by
+      ext (i | i)
+      · exact (congrArg (fun y => y.1 i) hpq).symm
+      · exact (congrArg (fun y => y.2 i) hpq).symm
+    have hp' : (quotientMatrix Z).mulVec (Sum.elim p.1 p.2) = 0 := by
+      rw [quotientMatrix_mulVec_elim]
+      have := (mem_kernelPlane_iff _ _).1 hp
+      rw [Matrix.toLin'_apply] at this
+      rw [this, add_neg_cancel]
+    have hq' : (quotientMatrix Z).mulVec (star (Sum.elim q.1 q.2)) = 0 := by
+      have hq2 := (conjugate_graph_mem Z q).2 hq
+      have hs : star (Sum.elim q.1 q.2) = Sum.elim (star q.1) (star q.2) := by
+        ext (i | i) <;> rfl
+      rw [hs, quotientMatrix_mulVec_elim]
+      have := (mem_kernelPlane_iff _ _).1 hq2
+      rw [Matrix.toLin'_apply] at this
+      simp only [Prod.map_fst, Prod.map_snd] at this
+      rw [this, add_neg_cancel]
+    have h2 : D.mulVec (Sum.elim q.1 q.2) = 0 := by
+      have := hker _ hq'
+      rw [mulVec_star_ofReal] at this
+      simpa using congrArg star this
+    rw [hx, Matrix.mulVec_add, hker _ hp', h2, add_zero]
+  ext i j
+  have h1 := congrFun (hall (Pi.single j 1)) i
+  simp only [Matrix.mulVec, dotProduct, Pi.single_apply, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq', Finset.mem_univ, if_true, Pi.zero_apply, D, Matrix.map_apply,
+    Matrix.sub_apply, Complex.ofReal_eq_zero] at h1
+  exact sub_eq_zero.1 h1
+
+/-- The graph complex structure depends smoothly on the real-transverse graph. -/
+theorem graphComplexStructure_smooth : ContDiffOn ℝ ∞
+    (graphComplexStructure (n := n)) {Z | (Z.map Complex.im).det ≠ 0} := by
+  have hX : ∀ a b, ContDiffOn ℝ ∞ (fun Z : Matrix (Fin n) (Fin n) ℂ => Z.map Complex.re a b)
+      {Z | (Z.map Complex.im).det ≠ 0} := fun a b => (contDiff_re_entry a b).contDiffOn
+  have hY : ∀ a b, ContDiffOn ℝ ∞ (fun Z : Matrix (Fin n) (Fin n) ℂ => Z.map Complex.im a b)
+      {Z | (Z.map Complex.im).det ≠ 0} := fun a b => (contDiff_im_entry a b).contDiffOn
+  have hYi := contDiffOn_inv_real hY fun Z hZ => hZ
+  refine contDiffOn_pi.2 fun a => contDiffOn_pi.2 fun b => ?_
+  rcases a with a | a <;> rcases b with b | b <;>
+    simp only [graphComplexStructure, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+      Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Matrix.neg_apply,
+      Matrix.sub_apply]
+  · exact ContDiffOn.sum fun k _ => (hYi a k).mul (hX k b)
+  · exact hYi a b
+  · exact (hY a b).neg.sub (ContDiffOn.sum fun k _ =>
+      (ContDiffOn.sum fun l _ => (hX a l).mul (hYi l k)).mul (hX k b))
+  · exact ContDiffOn.sum fun k _ => (hX a k).neg.mul (hYi k b)
+
+end N20
+
 end HolomorphicGraph
