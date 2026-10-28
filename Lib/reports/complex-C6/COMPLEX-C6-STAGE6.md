@@ -100,8 +100,8 @@ proof fields). Focused check `lake.sh build Lib.Topology.MappingTorus.Basic`: ex
 Outputs `MappingTorus.covariantAffineHomeomorph`, `MappingTorus.covariantTranslation`,
 `MappingTorus.covariantTranslation_spec`; signatures and section variables as recorded; header
 `module` / `public import Lib.Topology.MappingTorus.Basic` / `@[expose] public section`. The
-deck-invariance of the translation is a `have` inside the body of `covariantTranslation` (an exposed
-body cannot name a private lemma). The record lists the N12 outputs as allowed inputs; the
+deck-invariance of the translation is a `have` inside the body of `covariantTranslation` (a private
+lemma would serve equally; an exposed body may name a private lemma). The record lists the N12 outputs as allowed inputs; the
 construction does not need them (it descends directly through `mk × id`, using
 `IsOpenQuotientMap.prodMap` and `IsOpenQuotientMap.continuous_comp_iff` as recorded). As in the
 elaborated record, `covariantTranslation_spec` carries the unused section instance
@@ -122,10 +122,9 @@ as the ledger's C6ModernFree provider does. Continuity of the inverse frames is
 
 Outputs `ComplexManifold.flatRadial`, `flatRadial_hasFDerivAt`, `flatRadialDisc`, `flatRadialDisc_spec`,
 `no_localDiffeomorph_of_rank`; signatures and the `Rank` section as recorded; header `module` /
-`public import Mathlib` (record import field empty, as N14) / `@[expose] public section`. One public
-unrecorded helper, `ComplexManifold.norm_flatRadial` (`‖flatRadial c t‖ = exp (-c/‖t‖)` for `t ≠ 0`):
-it is named inside the exposed body of `flatRadialDisc`, which a private lemma cannot be (listed under
-"For the ledger"). Private: `contDiffOn_flatRadial`, `contDiffOn_flatRadial_inv`. Flatness at `0` from
+`public import Mathlib` (record import field empty, as N14) / `@[expose] public section`. Private:
+`norm_flatRadial` (`‖flatRadial c t‖ = exp (-c/‖t‖)` for `t ≠ 0`; private since the review fixes —
+an exposed body may name a private lemma), `contDiffOn_flatRadial`, `contDiffOn_flatRadial_inv`. Flatness at `0` from
 `e^{x} ≥ x²/2`; the rank theorem from `mfderiv_comp`, `Filter.EventuallyEq.mfderiv_eq` and the
 differential of a local diffeomorphism as a linear equivalence. As in the elaborated record, the rank
 theorem carries the unused section instances of the `Rank` variable block (linter warning). Registered
@@ -238,10 +237,9 @@ these names), names in `Center.Native.Complex.CuspFilling`:
 
 ## For the ledger
 
-- Public unrecorded helper: `ComplexManifold.norm_flatRadial` (N20; named inside the exposed body of
-  `flatRadialDisc`, so it cannot be private in the module).
-- Exposed module bodies (N13) cannot name private lemmas; the deck-invariance proof of
-  `covariantTranslation` is a `have` inside its body.
+- No unrecorded public helper: N20's `norm_flatRadial` is private (an exposed body may name a private
+  lemma; the earlier claim to the contrary was wrong). N13's deck-invariance proof is a `have` inside
+  the body of `covariantTranslation`.
 - Unused recorded binders, kept for the signatures: N04 `hi`, N05 `hδone`, N10 `hqi` (redundant: an
   injective holomorphic map of curves has holomorphic inverse, C3 `liftGerm_curve_inverse`).
 - Context lines that do not elaborate in the recorded import closure: N01 `open ComplexGeometry` (omitted).

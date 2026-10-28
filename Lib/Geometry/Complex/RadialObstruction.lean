@@ -36,7 +36,7 @@ namespace ComplexManifold
 def flatRadial (c : ℝ) (t : ℂ) : ℂ :=
   if t = 0 then 0 else (Real.exp (-c/‖t‖)/‖t‖ : ℝ) • t
 
-theorem norm_flatRadial (c : ℝ) {t : ℂ} (ht : t ≠ 0) :
+private theorem norm_flatRadial (c : ℝ) {t : ℂ} (ht : t ≠ 0) :
     ‖flatRadial c t‖ = Real.exp (-c/‖t‖) := by
   have hn : ‖t‖ ≠ 0 := norm_ne_zero_iff.2 ht
   rw [flatRadial, if_neg ht, norm_smul, Real.norm_eq_abs,

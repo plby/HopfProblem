@@ -54,3 +54,4 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
 ## Review fixes 2026-10-29 (fix seat, Claude Opus 5.5; review `stage6-complex-C6-FABLE-REVIEW.md`)
 
 - F1 done: the six C5 imports of `Center.lean` moved out of the module docstring into the import block.
+- F2 done: `ComplexManifold.norm_flatRadial` (N20) is private; receipt corrected (N13, N20, "For the ledger").
