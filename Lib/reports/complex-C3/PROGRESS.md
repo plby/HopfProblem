@@ -194,7 +194,7 @@ Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
   probes of the three `HalfStripStraightening` names that this branch's N50 reconciliation had
   retired to `Unused/`; removed. Standard build then green (10097 jobs).
 - [x] 1. H1: the private `nativeSaturation` is now the public `nativeOrbitSaturation` (alias dropped); `Center` + `Center.Proof.AxiomAudit` green (9699 jobs).
-- [ ] 2. H2 seven dead private helpers.
+- [x] 2. H2: the seven dead private helpers (`firstAffine_sub`, `homogeneous_cusp_invariant`, `firstAffine_cusp_invariant`, `nativeSaturation_open`, `nativeSaturation_smul`, `nativeSphereChartFunction_finite`, `lineLocal_nf`) deleted — each is absent at `dda1dd64` (branch-only); Lib/Center/Unused + both audits green (9907 jobs).
 - [ ] 3. H3 `Cousin.lean` transparency option.
 - [ ] 4. H4 scoped `maxHeartbeats`.
 - [ ] 5. H5 re-proofs.

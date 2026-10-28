@@ -241,38 +241,6 @@ private theorem cuspRegular_sub {f g : UpperHalfPlane → ℂ}
   have hgz := heG z ((le_max_right _ _).trans_lt hz)
   exact ⟨lt_min hfz.1 hgz.1,by dsimp only; rw [hfz.2,hgz.2]⟩
 
-private theorem firstAffine_sub {f g : UpperHalfPlane → ℂ}
-    (hf : FirstAffineCondition f) (hg : FirstAffineCondition g) :
-    HomogeneousCondition (fun z => f z-g z) := by
-  refine ⟨hf.1.sub hg.1,cuspRegular_sub hf.2.1 hg.2.1,?_,?_⟩
-  · intro z
-    dsimp only
-    rw [hf.2.2.1,hg.2.2.1]
-    ring
-  · intro z
-    dsimp only
-    rw [hf.2.2.2,hg.2.2.2]
-    ring
-
-private theorem homogeneous_cusp_invariant {f : UpperHalfPlane → ℂ}
-    (hf : HomogeneousCondition f) (z : UpperHalfPlane) : f (Center.Native.a₀•z)=f z := by
-  have hp (w : UpperHalfPlane) : f ((Center.Native.a₁*Center.Native.a₂)•w)=f w := by
-    have hn := scalar_ne_zero w
-    rw [mul_smul,hf.2.2.1,hf.2.2.2,scalarLift_spec.2.2.2.2]
-    field_simp
-  have he := hp (Center.Native.a₀•z)
-  simpa only [Center.Native.a₀,smul_smul,mul_inv_cancel,one_smul] using he.symm
-
-private theorem firstAffine_cusp_invariant {f : UpperHalfPlane → ℂ}
-    (hf : FirstAffineCondition f) (z : UpperHalfPlane) : f (Center.Native.a₀•z)=f z := by
-  have hp (w : UpperHalfPlane) : f ((Center.Native.a₁*Center.Native.a₂)•w)=f w := by
-    have hn := scalar_ne_zero w
-    rw [mul_smul,hf.2.2.1,hf.2.2.2,scalarLift_spec.2.2.2.2]
-    field_simp
-    ring
-  have he := hp (Center.Native.a₀•z)
-  simpa only [Center.Native.a₀,smul_smul,mul_inv_cancel,one_smul] using he.symm
-
 
 private theorem nativeEllipticCoordinate_eq (p z : UpperHalfPlane) :
     nativeEllipticCoordinate p z = triangleCornerCoordinate p 1 z := by
@@ -514,19 +482,6 @@ private theorem nativeLineTransport_mul (c : ℂ) (g h : Center.Native.Γ) (z : 
 /-- The union of all native translates of a set. -/
 def nativeOrbitSaturation (U : Set UpperHalfPlane) : Set UpperHalfPlane :=
   {z | ∃ g : Center.Native.Γ, ∃ w ∈ U, g•w=z}
-
-private theorem nativeSaturation_open (U : Set UpperHalfPlane) (hU : IsOpen U) :
-    IsOpen (nativeOrbitSaturation U) := by
-  have he : nativeOrbitSaturation U = ⋃ g : Center.Native.Γ, (fun z => g•z) '' U := by
-    ext z
-    simp only [nativeOrbitSaturation,mem_ofPred_eq,mem_iUnion,mem_image]
-  rw [he]
-  exact isOpen_iUnion (fun g => (Homeomorph.smul g).isOpenMap _ hU)
-
-private theorem nativeSaturation_smul (U : Set UpperHalfPlane) (g : Center.Native.Γ)
-    {z : UpperHalfPlane} (hz : z ∈ nativeOrbitSaturation U) : g•z ∈ nativeOrbitSaturation U := by
-  obtain ⟨h,w,hw,rfl⟩ := hz
-  exact ⟨g*h,w,hw,mul_smul _ _ _⟩
 
 private def nativeLocalExtension (c : ℂ) (U : Set UpperHalfPlane) (f : UpperHalfPlane → ℂ)
     (z : UpperHalfPlane) : ℂ := by
@@ -1393,10 +1348,6 @@ private theorem nativeElliptic_coefficient_germ (p : UpperHalfPlane) (g : Center
   filter_upwards [hKe,hball] with z hz hzR
   rw [hE z (hzR.trans_le hRρ),hz]
   ring
-
-private theorem nativeSphereChartFunction_finite (K : ℂ → ℂ) (z : ℂ) :
-    nativeSphereChartFunction false K (z : RiemannSphere)=K z :=
-  nativeSphereChartFunction_apply false K z
 
 private theorem nativeSphereChartFunction_infinity (K : ℂ → ℂ) (z : ℂ) (hz : z ≠ 0) :
     nativeSphereChartFunction true K (z : RiemannSphere)=K z⁻¹ := by

@@ -92,17 +92,6 @@ private theorem lineLocal_comp (f : X → ℂ) (x y p : X)
   filter_upwards [t.open_source.mem_nhds hs] with w hw
   exact (congrArg f (d.left_inv hw.2)).symm
 
-private theorem lineLocal_nf (f : X → ℂ) (x p : X)
-    (hx : letI := a.charts; p ∈ (chartAt ℂ x).source) :
-    letI := a.charts
-    MeromorphicNFAt (curveLocalFunction a f x) (chartAt ℂ x p) ↔
-      MeromorphicNFAt (curveLocalFunction a f p) (chartAt ℂ p p) := by
-  let := a.charts
-  obtain ⟨ht,hd,hp⟩ := lineChart_transition a x p p hx (mem_chart_source ℂ p)
-  rw [meromorphicNFAt_congr (lineLocal_comp a f x p p hx (mem_chart_source ℂ p))]
-  have he := meromorphicNFAt_comp_iff_of_deriv_ne_zero (f := curveLocalFunction a f p) ht hd
-  rwa [hp] at he
-
 private theorem lineLocal_mero (f : X → ℂ) (x p : X)
     (hx : letI := a.charts; p ∈ (chartAt ℂ x).source) :
     letI := a.charts
