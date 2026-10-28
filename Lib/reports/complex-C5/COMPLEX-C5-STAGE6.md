@@ -254,8 +254,9 @@ declarations matched. No source change; no commit of their own (recorded here an
 
 ### C5-N23 — Real residual with exact covariance
 
-- Destinations: `Lib/Geometry/Complex/Cusp/RealGauge.lean` (first block: all 13 `ComplexGeometry` outputs
-  landed by C3 at `729e943e`, signatures match verbatim — adopted, not re-proved) and new
+- Destinations: `Lib/Geometry/Complex/Cusp/RealGauge.lean` (first block: its 13 signature blocks, i.e. all
+  22 `ComplexGeometry` outputs including the structure fields, landed by C3 at `729e943e`; signatures match
+  verbatim — adopted, not re-proved) and new
   `Lib/Geometry/Complex/Cusp/GaugeIsotopy.lean` (second block, namespace `ComplexGeometry.CuspFilling`,
   recorded context including its `set_option autoImplicit false`; imports `RealGauge`, `TranslationDefect`).
 - Outputs: `gaugeMonodromy`, `gaugeMonodromy_apply`, `gaugeMonodromy_symm_apply`,
@@ -443,3 +444,75 @@ statement, so it is returned to Stage 1–3 (then Stage 2).
 Blocked with it (all depend on `N16`): `N22` (its structure `NativeFilledComparison` has the field
 `attachment : NativeAttachment c hc`), `N24`, `N28`, `N31`, `N32`, `N38`, `N39` and the native
 application after `N32`/`N33`. Work continues with the other boundaries.
+
+## Not implemented in this seat
+
+- `C5-N20` (`Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`, `relative_filled_deformation`) and
+  `C5-N21` (`Lib/Geometry/Complex/Cusp/RadialLift.lean`, `normal_crossing_radial_lift`,
+  `normal_crossing_radial_lift_prescribed`): FREE, independent of the return, not started (no partial
+  code committed). Their only consumer `N22` is blocked by the `N16` return. Notes for the next seat:
+  - `N20` takes an arbitrary `FillingData`, whose `joint_charts` are not tied to `atlas a` or to the tube;
+    the deformation therefore has to be built on a joint quotient constructed from the tube × interval
+    (the construction of `filling_exists` in `Filling.lean`, now private, is the natural source), then run
+    through `NormalCrossingDeformation.relative_field` / `endpoint_transport` (`Lib/Geometry/Manifold/Flow`),
+    with the real-period field `∂ₐ` of `realPeriodPoint` on the annulus as `W`; the fibre structures agree
+    with `A.atlas a` because the filled projection is a local biholomorphism for both, and `CrossingAt`
+    is the vanishing order of the height, preserved by height-preserving diffeomorphisms.
+  - `N21` needs a radial lift `dh(V) = h/|h|` of the height off the central fibre, assembled by a partition
+    of unity from normal-crossing local fields `Σ wᵢ zᵢ ∂ᵢ /(|h| Σ wᵢ)` whose weights move only the
+    coordinates with `|zᵢ| ≲ |h|^{1/k}`; the flow for time `F(|h|) - |h|` (compact continuation, N19) gives `J`,
+    and `∫ s^{1/k-1} ds ≲ k r^{1/k}` gives the displacement bound in a metric adapted to finitely many
+    normal-crossing charts near the central fibre (properness).
+- Blocked by the `N16` return: `N22`, `N24`, `N28`, `N31`, `N32`, `N38`, `N39` and the native application
+  after `N32`/`N33`.
+
+## Final check
+
+At the head after the C5-N18 commit (`f500a73f`; receipt-only commits follow):
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10135 jobs).` No `sorry` warning.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9730 jobs).`
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: no new or changed `Lib` file imports `Shared`, `Hopf`, `Center` or `W4W1`; the import closure of
+  every new or changed module contains 0 `Shared.Proof` and 0 `Hopf` modules.
+- `git diff --check 729e943e HEAD` — clean. No `axiom`, `sorry`, `opaque`, `native_decide` in the diff.
+
+Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP`):
+
+- `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 / 0 (unchanged).
+- N31 and N39 outputs: not available (blocked by the `N16` return).
+- `Center.Native.Complex.CuspFilling.natural_cap_base_obstruction`: 80763, 0 / 0.
+- `Center.Native.Complex.CuspFilling.native_marked_period_obstruction`: 77679, 0 / 0.
+- `Center.Native.Complex.CuspFilling.compactBase_compatibility`: 71026, 0 / 0.
+
+## For the ledger
+
+- Unrecorded public helpers consumed in another file (made public, probed in the audits):
+  in `PeriodicFan.lean` `torusCharacter`, `torusCharacter_apply`, `denseTorusPoint_of_characters`; in
+  `Filling.lean` `IsMaximalCone`, `mem_smoothChartOpen_of_maximal`, `maximalChartPoint`,
+  `maximalChartPoint_apply`, `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
+  `maximal_basis_last`, `toricHeight_maximalChartPoint`, `exists_maximalChartPoint`,
+  `maximalTorusCoordinates`, `maximalChartPoint_characters`, `torusCharacters_unique` (all
+  `ComplexGeometry.CuspFilling`); in `NaturalCusp.lean` `Center.Native.Complex.CuspFilling.nativeChart_holomorphic`.
+- Imports added to recorded import lists because the recorded signatures need them: `complexCharts` lives in
+  `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` (N15, N33); N25 needs Mathlib topology on `ℝ`,
+  `AddCircle` and `Icc`; N10, N17, N19 add the Mathlib/Lib files of the results they reuse (periodic cusp
+  functions, covering lifts and Liouville, the landed smooth local flow); N18 replaces the import of the
+  returned `CuspAttachment` by the two modules it would have provided.
+- Recorded hypotheses not needed by the proofs (signatures kept): N10 `hA`, `hdisc`, `hP`, `hcov`; N15
+  `hezero`, `hehol`, `heinv`; N18 `ha`, `hc`; N25 `ha`, `hθ`, `CompactSpace A`; N26 `hr`, `hr'`, `hzero`,
+  `hzero'`. Recorded duplicate instance binders (N33 `functionField`, `sphereCoordinateRepresentative`)
+  trigger the overlapping-instance lint.
+- `N16`: see the return above; the formula of `NativeAttachment.exponential` should be stated for
+  representatives in the cusp horoball.
+
+## For the owner
+
+The holomorphic cusp-filling lane is complete except for the attachment node `N16`, whose `exponential`
+field is false for representatives of a point of the cusp end that lie outside the cusp horoball (the open
+center is the quotient by all of `Γ̃`); everything downstream of the attachment waits on its restatement.
+The two large FREE flow constructions `N20` (relative deformation of the filled caps) and `N21` (radial
+lift near a normal-crossing fibre) remain to be done; both are independent of the return.
+
+Model: Claude Opus 5.5; effort: high.

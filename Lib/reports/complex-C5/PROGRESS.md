@@ -31,14 +31,17 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N29: `2321ccdf`, 5 outputs.
 - C5-N33: `9134a9d3`, 33 outputs.
 - C5-N17: `6849a0f3`, 9 outputs.
-- C5-N18: this commit ("The two native obstructions"), 5 outputs.
+- C5-N18: `f500a73f`, 5 outputs.
 
 ## Next
 
-Independent boundaries: N20, N21 (N16 returned).
+A fresh seat: implement C5-N21 then C5-N20 (FREE; plans in the receipt); after the N16 restatement lands, N16, N22, N24, N28, N31, N32, N38, N39 and the native application in ledger order; then rerun the final gate.
 
 ## Blocked / waiting
 
 - RETURN C5-N16 (Stage 1–3): `NativeAttachment.exponential` is false for representatives outside the
   cusp horoball (details in the receipt). Blocked with it: N22 (its `NativeFilledComparison.attachment`
   has type `NativeAttachment`), N24, N28, N31, N32, N38, N39, native application.
+- Not started (FREE, independent of the return): N20 `relative_filled_deformation`, N21
+  `normal_crossing_radial_lift`, `normal_crossing_radial_lift_prescribed` — see the receipt section
+  "Not implemented in this seat" for the proof plan.
