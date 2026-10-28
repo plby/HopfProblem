@@ -1048,18 +1048,19 @@ section TubeCharts
 variable {g : ℕ} {ι : Type u}
 
 /-- A toric chart restricted to the tube. -/
-private def tubeChart (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+def tubeChart (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
     (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
     OpenPartialHomeomorph (ToricTube P.fan P.heightOne ρ) (Fin (g+1) → ℂ) :=
   (toricChartPartialHomeomorph P.fan j).subtypeRestr hU
 
-private theorem tubeChart_source (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+/-- The source of a restricted toric chart. -/
+theorem tubeChart_source (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
     (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
     (tubeChart P ρ j hU).source = Subtype.val ⁻¹' (toricChartPartialHomeomorph P.fan j).source :=
   (toricChartPartialHomeomorph P.fan j).subtypeRestr_source hU
 
 /-- A maximal toric chart restricted to the tube is holomorphic with holomorphic inverse. -/
-private theorem tubeChart_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
+theorem tubeChart_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
     (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
     letI := (toricTubeAtlas P.fan P.heightOne ρ).charts
     ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1

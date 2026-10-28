@@ -987,6 +987,7 @@ import Lib.Geometry.Complex.LogarithmicBound
 import Lib.Geometry.Manifold.Toric.ParameterQuotient
 import Lib.Geometry.Manifold.Orientation
 import Lib.Geometry.Manifold.Toric.BlockShear
+import Lib.Topology.Collar.Scalar
 
 /-!
 # Reusable V10 Section 6 library

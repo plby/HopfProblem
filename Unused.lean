@@ -52,6 +52,10 @@ import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Unused.Topology.MappingTorus.Compact
 import Unused.Topology.MappingTorus.RadialTranslation
 import Unused.Topology.MappingTorus.RadialCap
+import Unused.Geometry.Complex.Cusp.RadialField
+import Unused.Geometry.Manifold.VectorBundle.PositiveMetric
+import Unused.Topology.MetricSpace.TruncatedMetric
+import Unused.Geometry.Manifold.Flow.RadialTransport
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -159,6 +163,13 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   helpers (and verbatim copies of four private lemmas of that file); the native group is
   the free product by definition (receipt `Lib/reports/algebra-K6/ALGEBRA-K6-STAGE6.md`,
   "Amendment packet 2026-10-29 (N46 retired)").
+* `Unused.Geometry.Complex.Cusp.RadialField`, `Unused.Geometry.Manifold.VectorBundle.PositiveMetric`,
+  `Unused.Topology.MetricSpace.TruncatedMetric`, `Unused.Geometry.Manifold.Flow.RadialTransport`:
+  the checked radial fields near a reduced normal-crossing fibre, a smooth positive tangent
+  metric, a bounded metric dominated by an extended metric and the uniform-step transport along
+  integral curves, proved towards the retired radial lift `normal_crossing_radial_lift` (receipt
+  `Lib/reports/complex-C5/COMPLEX-C5-STAGE6.md`, "Resumed 2026-10-29 (fifth seat: the
+  common-height tail)").
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -184,3 +195,5 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 
 #check @RiemannSurface.peripheral_normal_closure
 #print axioms RiemannSurface.peripheral_normal_closure
+#check @ComplexGeometry.CuspFilling.radialChange
+#print axioms ComplexGeometry.CuspFilling.radialChange

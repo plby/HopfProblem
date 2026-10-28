@@ -1004,3 +1004,720 @@ NormalCrossingDeformation.Family.{u_1} : (n : ℕ) →
   [IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℂ E) 1 M],
   IsManifold.{0, u_1, u_1, u_2} (modelWithCornersSelf.{0, u_1} ℝ E) (↑Top.top.{0}) M
 ```
+
+## Fifth seat (2026-10-29): actual supplier signatures at `75971594` (+ `392aaa07`, Unused only)
+
+Every name in the `dependencies` fields (exact earlier interface names, existing HEAD declarations, proof construction, definition-body inputs) of N16a, N16, N21a–N21d, N22, N24, N28, N31, N32, N38, N39 and the native application, minus their own outputs, plus K5 `relative_field`/`endpoint_transport` and the N20 outputs/helpers: 318 declaration names resolve (`lake env lean`, `pp.proofs false`); the 26 node identifiers `N03` … `N38` listed in the records' source-edge fields are not declarations and were wrongly included in the probe, where they fail (corrected 2026-10-30). Note: `Center.lean` lists six modules (`CuspTopology`, `NaturalCusp`, `CuspIntegralPlane`, `CuspBase`, `ClosedCuspEnd`, `CuspObstruction`) inside its module docstring, so `import Center` does not import them; the probe imports them explicitly.
+
+```text
+@AddCircle : {𝕜 : Type u_1} → [AddCommGroup 𝕜] → 𝕜 → Type u_1
+@AddCommGroup.toAddCommMonoid : {G : Type u_1} → [self : AddCommGroup G] → AddCommMonoid G
+@AddCommGroup.toAddGroup : {G : Type u_1} → [self : AddCommGroup G] → AddGroup G
+AddCommGroup.toIntModule : (M : Type u_1) → [inst : AddCommGroup M] → Module ℤ M
+@AddCommMonoidWithOne.toAddMonoidWithOne : {R : Type u_1} → [self : AddCommMonoidWithOne R] → AddMonoidWithOne R
+@AddGroupWithOne.toAddGroup : {R : Type u_1} → [self : AddGroupWithOne R] → AddGroup R
+@AddMonoidWithOne.toNatCast : {R : Type u_1} → [self : AddMonoidWithOne R] → NatCast R
+@AddSubgroup.zmultiples : {G : Type u_1} → [inst : AddGroup G] → G → AddSubgroup G
+And : Prop → Prop → Prop
+false : Bool
+Center.Native.AnalyticRealization : Center.Native.ClosedCenter → Type
+@Center.Native.AnalyticRealization.chartedSpace : {X : Center.Native.ClosedCenter} →
+  Center.Native.AnalyticRealization X → ChartedSpace (EuclideanSpace ℂ (Fin 3)) (X.Space 0)
+Center.Native.BaseOrbifold : Type
+Center.Native.ClosedCenter.Space : Center.Native.ClosedCenter → ℤ → Type
+Center.Native.ClosedCenter.topologicalSpace : (self : Center.Native.ClosedCenter) →
+  (ℓ : ℤ) → TopologicalSpace (self.Space ℓ)
+Center.Native.Collar : Set ℝ
+Center.Native.CompactBase : Type
+Center.Native.Complex.AdmissibleConstant : ℂ → Prop
+Center.Native.Complex.C5CorrectedFilling : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type 1
+@Center.Native.Complex.C5CorrectedFilling.Space : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} → Center.Native.Complex.C5CorrectedFilling c hc → Type
+@Center.Native.Complex.C5CorrectedFilling.atlas : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.C5CorrectedFilling c hc) → ComplexGeometry.Atlas (Fin 3 → ℂ) self.Space
+@Center.Native.Complex.C5CorrectedFilling.height : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.C5CorrectedFilling c hc) → self.Space → ↑(Metric.ball 0 self.radius)
+@Center.Native.Complex.C5CorrectedFilling.holomorphic_height : ∀ {c : ℂ}
+  {hc : Center.Native.Complex.AdmissibleConstant c} (self : Center.Native.Complex.C5CorrectedFilling c hc),
+  ComplexGeometry.Hol self.atlas.charts ComplexGeometry.complexCharts fun x => ↑(self.height x)
+@Center.Native.Complex.C5CorrectedFilling.punctured : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.C5CorrectedFilling c hc) →
+      { x // ↑(self.height x) ≠ 0 } ≃ₜ { q // ‖Center.Native.Complex.correctedCuspHeight hc q‖ < self.radius }
+@Center.Native.Complex.C5CorrectedFilling.radius : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} → Center.Native.Complex.C5CorrectedFilling c hc → ℝ
+@Center.Native.Complex.C5CorrectedFilling.smaller : ∀ {c : ℂ} {hc : Center.Native.Complex.AdmissibleConstant c}
+  (self : Center.Native.Complex.C5CorrectedFilling c hc),
+  self.radius < (Center.Native.Complex.nativeCuspPeriodData c hc).radius
+@Center.Native.Complex.C5CorrectedFilling.topology : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    (self : Center.Native.Complex.C5CorrectedFilling c hc) → TopologicalSpace self.Space
+Center.Native.Complex.CuspFilling.compactBaseAtlas : ComplexGeometry.Atlas ℂ Center.Native.CompactBase
+Center.Native.Complex.CuspFilling.naturalCapAtlas : ComplexGeometry.Atlas (Fin 3 → ℂ) Center.Native.ToricCap.Cap
+Center.Native.Complex.NativeAnnularParameters : ℂ → Type
+@Center.Native.Complex.NativeAnnularParameters.R : {c : ℂ} → Center.Native.Complex.NativeAnnularParameters c → ℝ
+@Center.Native.Complex.NativeAnnularParameters.inner : {c : ℂ} → Center.Native.Complex.NativeAnnularParameters c → ℝ
+@Center.Native.Complex.NativeAnnularParameters.outer : {c : ℂ} → Center.Native.Complex.NativeAnnularParameters c → ℝ
+@Center.Native.Complex.NativeAnnularParameters.outer_less_one : ∀ {c : ℂ}
+  (self : Center.Native.Complex.NativeAnnularParameters c), self.outer < 1
+@Center.Native.Complex.NativeBoundaryAnnulus : {c : ℂ} → Center.Native.Complex.NativeAnnularParameters c → Type
+Center.Native.Complex.NativeFilledNeighborhood : ℝ → Type
+Center.Native.Complex.NativeMarkedCuspReceipt : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Type
+@Center.Native.Complex.NativeMarkedCuspReceipt.annulus : {c : ℂ} →
+  {hc : Center.Native.Complex.AdmissibleConstant c} →
+    Center.Native.Complex.NativeMarkedCuspReceipt c hc → Center.Native.Complex.NativeAnnularParameters c
+Center.Native.Complex.admissibleConstant_nonempty_open : {c | Center.Native.Complex.AdmissibleConstant c}.Nonempty ∧
+  IsOpen {c | Center.Native.Complex.AdmissibleConstant c} ∧
+    ∀ (c : ℂ),
+      Center.Native.Complex.AdmissibleConstant c → ∃ d, Center.Native.Complex.AdmissibleConstant d ∧ d.im < c.im
+Center.Native.Complex.constructedOpenAtlas : (c : ℂ) →
+  Center.Native.Complex.AdmissibleConstant c → ComplexGeometry.Atlas (EuclideanSpace ℂ (Fin 3)) Center.Native.OpenCenter
+Center.Native.Complex.cuspExponential : UpperHalfPlane → ℂ
+Center.Native.Complex.cuspParameter : UpperHalfPlane → ℂ
+@Center.Native.Complex.nativeAnnularCollar : {c : ℂ} →
+  (P : Center.Native.Complex.NativeAnnularParameters c) →
+    Center.Native.Complex.NativeBoundaryAnnulus P → Center.Native.ToricCap.Cap
+@Center.Native.Complex.nativeAnnularEmbedding : {c : ℂ} →
+  (P : Center.Native.Complex.NativeAnnularParameters c) →
+    Center.Native.Complex.NativeBoundaryAnnulus P → Center.Native.OpenCenter
+@Center.Native.Complex.nativeBoundaryComparison : {c : ℂ} →
+  (P : Center.Native.Complex.NativeAnnularParameters c) →
+    Center.Native.Complex.AdmissibleConstant c →
+      Center.Native.Complex.NativeBoundaryAnnulus P ≃ₜ Center.Native.Complex.NativeBoundaryAnnulus P
+Center.Native.Complex.nativeBoundaryDelta : ℂ → ℝ → ℝ → ℝ → Center.Native.E 4
+Center.Native.Complex.nativeBoundaryMk : ℝ → Center.Native.E 4 → Center.Native.MappingTorus
+@Center.Native.Complex.nativeBoundaryTranslation : {c : ℂ} →
+  (P : Center.Native.Complex.NativeAnnularParameters c) →
+    Center.Native.Complex.AdmissibleConstant c →
+      ↑(Set.Ioo P.inner P.outer) →
+        ComplexGeometry.TranslationSection Center.Native.Complex.nativeFullLattice
+          Center.Native.Complex.nativePeripheralLinear Center.Native.Complex.nativePeripheralLattice
+@Center.Native.Complex.nativeBoundaryTranslationLift : {c : ℂ} →
+  (P : Center.Native.Complex.NativeAnnularParameters c) →
+    (hc : Center.Native.Complex.AdmissibleConstant c) →
+      (r : ↑(Set.Ioo P.inner P.outer)) →
+        ComplexGeometry.TranslationLift Center.Native.Complex.nativeFullLattice
+          Center.Native.Complex.nativePeripheralLinear Center.Native.Complex.nativePeripheralLattice
+          (Center.Native.Complex.nativeBoundaryTranslation P hc r)
+Center.Native.Complex.nativeCuspPeriodData : (c : ℂ) →
+  Center.Native.Complex.AdmissibleConstant c → ComplexGeometry.CuspPeriodData 2
+Center.Native.Complex.nativeCuspPolynomial : ℂ → Fin 4 → ℂ
+Center.Native.Complex.nativeFilledNeighborhoodTopology : (ρ : ℝ) →
+  TopologicalSpace (Center.Native.Complex.NativeFilledNeighborhood ρ)
+Center.Native.Complex.nativeFullLattice : Submodule ℤ (Center.Native.E 4)
+Center.Native.Complex.nativeFullLattice_discrete : DiscreteTopology ↥Center.Native.Complex.nativeFullLattice
+Center.Native.Complex.nativeFullLattice_full : IsZLattice ℝ Center.Native.Complex.nativeFullLattice
+Center.Native.Complex.nativeLogPeriodMap : ℂ → ℂ → (Fin 4 → ℂ) →L[ℂ] Fin 2 → ℂ
+Center.Native.Complex.nativePeripheralLattice : ∀ (x : Center.Native.E 4),
+  x ∈ Center.Native.Complex.nativeFullLattice ↔
+    Center.Native.Complex.nativePeripheralLinear x ∈ Center.Native.Complex.nativeFullLattice
+Center.Native.Complex.nativePeripheralLinear : Center.Native.E 4 ≃L[ℝ] Center.Native.E 4
+Center.Native.Complex.nativeQ : ℝ → ℝ → ℝ → ℂ
+Center.Native.Complex.nativeRadialBaseChange : ℝ → ℂ → ℂ
+Center.Native.Complex.nativeRealCoinvariantEquiv : ComplexGeometry.TranslationCoinvariants
+    Center.Native.Complex.nativeFullLattice Center.Native.Complex.nativePeripheralLinear
+    Center.Native.Complex.nativePeripheralLattice ≃ₗ[ℤ]
+  Fin 2 → ℤ
+Center.Native.Complex.nativeS : ℝ → ℝ → ℝ → ℂ
+Center.Native.Complex.nativeSigma : ℝ → ℝ → ℂ
+Center.Native.Complex.realForm : ComplexGeometry.RealForm (Center.Native.E 4) (Fin 4 → ℂ)
+Center.Native.CuspCapData.capInclusion : (D : Center.Native.CuspCapData) → (ℓ : ℤ) → D.Cap → D.Glued ℓ
+Center.Native.CuspCapData.capProjection : (self : Center.Native.CuspCapData) → self.Cap → Center.Native.CompactBase
+Center.Native.CuspCapData.cuspEnd : Center.Native.CuspCapData →
+  Center.Native.MappingTorus × ↑Center.Native.Collar → Center.Native.OpenCenter
+Center.Native.CuspCapData.cuspEnd_isOpenEmbedding : ∀ (self : Center.Native.CuspCapData),
+  Topology.IsOpenEmbedding self.cuspEnd
+Center.Native.CuspCapData.inclusion : (D : Center.Native.CuspCapData) → (ℓ : ℤ) → Center.Native.OpenCenter → D.Glued ℓ
+Center.Native.CuspCapData.isClosed_inner : ∀ (self : Center.Native.CuspCapData),
+  IsClosed (self.cuspEnd '' {q | ↑q.2 ≤ 1 / 2})
+Center.Native.E : ℕ → Type
+@Center.Native.Homeomorph.instMulActionSelf : {X : Type u_1} → [inst : TopologicalSpace X] → MulAction (X ≃ₜ X) X
+Center.Native.HoroTotal : ℝ → Type
+@Center.Native.LatticeData.DeckGroup : {n : ℕ} →
+  Center.Native.LatticeData n → Subgroup (Center.Native.Total n ≃ₜ Center.Native.Total n)
+@Center.Native.LatticeData.instMulActionSubtypeHomeomorphTotalMemSubgroupDeckGroup : {n : ℕ} →
+  (D : Center.Native.LatticeData n) → MulAction (↥D.DeckGroup) (Center.Native.Total n)
+Center.Native.MappingTorus : Type
+Center.Native.OpenCenter : Type
+Center.Native.ToricCap.Cap : Type
+Center.Native.ToricCap.Deck : Type
+Center.Native.ToricCap.Threefold : Type
+Center.Native.ToricCap.Tube : Type
+Center.Native.ToricCap.capHeight : Center.Native.ToricCap.Cap → ℂ
+Center.Native.ToricCap.capHeight_collar_mk : ∀ (x : Fin 4 → ℝ) (s : ℝ) (r : ↑Center.Native.Collar),
+  Center.Native.ToricCap.capHeight (Center.Native.ToricCap.collar (Quotient.mk'' (Center.Native.toTorus x, s), r)) =
+    Complex.exp (Center.Native.ToricCap.logHeight s ↑r)
+Center.Native.ToricCap.collar : Center.Native.MappingTorus × ↑Center.Native.Collar → Center.Native.ToricCap.Cap
+Center.Native.ToricCap.instMulActionDeckTube : MulAction Center.Native.ToricCap.Deck Center.Native.ToricCap.Tube
+Center.Native.ToricCap.instTopologicalSpaceThreefold : TopologicalSpace Center.Native.ToricCap.Threefold
+Center.Native.ToricCap.logHeight : ℝ → ℝ → ℂ
+Center.Native.ToricCap.norm_capHeight_collar : ∀ (q : Center.Native.MappingTorus × ↑Center.Native.Collar),
+  ‖Center.Native.ToricCap.capHeight (Center.Native.ToricCap.collar q)‖ = ↑q.2
+Center.Native.ToricCap.tubeSet : Set Center.Native.ToricCap.Threefold
+Center.Native.Torus : ℕ → Type
+Center.Native.Total : ℕ → Type
+Center.Native.baseProjection : Center.Native.OpenCenter → Center.Native.BaseOrbifold
+Center.Native.closedCenter : Center.Native.ClosedCenter
+Center.Native.cuspCoord : UpperHalfPlane ≃ₜ UpperHalfPlane
+Center.Native.cuspEndHomeo : (R : ℝ) →
+  0 < R → Center.Native.CuspEnd R ≃ₜ Center.Native.MappingTorus × ↑Center.Native.Collar
+Center.Native.cuspEndMk : (R : ℝ) → Center.Native.HoroTotal R → Center.Native.CuspEnd R
+Center.Native.cuspEndMk_surjective : ∀ (R : ℝ), Function.Surjective (Center.Native.cuspEndMk R)
+Center.Native.cuspEndParam_apply : ∀ (R : ℝ) (hR : 0 < R) (p : Center.Native.HoroTotal R),
+  Center.Native.cuspEndParam R hR p = (Quotient.mk'' (Center.Native.cuspData ↑p), ⟨R / Center.Native.cuspHeight ↑p, ⋯⟩)
+Center.Native.cuspEnd_cuspEndHomeo : ∀ (R : ℝ) (hR : 0 < R) (p : Center.Native.HoroTotal R),
+  Center.Native.cuspEnd R hR ((Center.Native.cuspEndHomeo R hR) (Center.Native.cuspEndMk R p)) =
+    Center.Native.openCenterMk ↑p
+Center.Native.cuspPoint : Center.Native.CompactBase
+Center.Native.glueAction : Multiplicative ℤ →* Center.Native.Torus 4 × ℝ ≃ₜ Center.Native.Torus 4 × ℝ
+Center.Native.im_cuspCoord_horoPoint : ∀ (R : ℝ) (hR : 0 < R) (s : ℝ) (t : ↑Center.Native.Collar),
+  (Center.Native.cuspCoord (Center.Native.horoPoint R hR s t)).im = R / ↑t
+Center.Native.instMulActionΓUpperHalfPlane : MulAction Center.Native.Γ UpperHalfPlane
+Center.Native.openCenterMk : Center.Native.Total 4 → Center.Native.OpenCenter
+Center.Native.paperData : Center.Native.LatticeData 4
+Center.Native.toricCuspCap : Center.Native.CuspCapData
+Center.Native.toricProjection : (ℓ : ℤ) → Center.Native.ToricClosed ℓ → Center.Native.CompactBase
+Center.Native.Γ : Type
+@Collar.extendHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] →
+        (i : X → Y) →
+          Topology.IsOpenEmbedding i → (C : Set X) → IsClosed (i '' C) → (φ : X ≃ₜ X) → (∀ x ∉ C, φ x = x) → Y ≃ₜ Y
+@Collar.extendMap_apply : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (i : X → Y) (hi : Topology.IsOpenEmbedding i) (φ : X → X) (x : X), Collar.extendMap i hi φ (i x) = i (φ x)
+@Collar.extendMap_of_not_mem_image : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (i : X → Y) (hi : Topology.IsOpenEmbedding i) (φ : X → X) (C : Set X),
+  (∀ x ∉ C, φ x = x) → ∀ {y : Y}, y ∉ i '' C → Collar.extendMap i hi φ y = y
+@Collar.symm_apply_of_not_mem : ∀ {X : Type u_1} [inst : TopologicalSpace X] {C : Set X} (φ : X ≃ₜ X),
+  (∀ x ∉ C, φ x = x) → ∀ x ∉ C, φ.symm x = x
+CommCStarAlgebra.toNonUnitalCommCStarAlgebra : (A : Type u_1) → [CommCStarAlgebra A] → NonUnitalCommCStarAlgebra A
+@CommCStarAlgebra.toNormedCommRing : {A : Type u_1} → [self : CommCStarAlgebra A] → NormedCommRing A
+@CommRing.toRing : {α : Type u_1} → [self : CommRing α] → Ring α
+CompactSpace : (X : Type u_1) → [TopologicalSpace X] → Prop
+ℂ : Type
+Complex.instNorm : Norm ℂ
+Complex.instNormedAddCommGroup : NormedAddCommGroup ℂ
+Complex.instNormedField : NormedField ℂ
+Complex.instZero : Zero ℂ
+Complex.norm_exp : ∀ (z : ℂ), ‖Complex.exp z‖ = Real.exp z.re
+@Complex.ofReal_ne_zero : ∀ {z : ℝ}, ↑z ≠ 0 ↔ z ≠ 0
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Atlas.charts : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {X : Type u_1} → [inst_2 : TopologicalSpace X] → ComplexGeometry.Atlas E X → ChartedSpace E X
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.CuspFilling.CrossingAt : {d : ℕ} →
+  {X : Type u_1} → [inst : TopologicalSpace X] → ComplexGeometry.Atlas (Fin d → ℂ) X → (X → ℂ) → X → ℕ → Prop
+@ComplexGeometry.CuspFilling.FillingData.coherent_joint : ∀ {g : ℕ} {ι : Type u_1} [Countable ι]
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (ε : ℝ) (A : ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε),
+  ∃ J,
+    IsManifold (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ)) (↑⊤)
+        (ComplexGeometry.CuspFilling.JointOpen P C ρ hρ ε) ∧
+      IsLocalDiffeomorph (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ))
+          (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ)) (↑⊤)
+          (ComplexGeometry.CuspFilling.jointProjection P C ρ hρ ε) ∧
+        ∀ (x : ComplexGeometry.CuspFilling.JointOpen P C ρ hρ ε),
+          ∃ e,
+            x ∈ e.source ∧
+              ContMDiffOn (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ))
+                  (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ)) (↑⊤) (↑e) e.source ∧
+                ContMDiffOn (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ))
+                    (modelWithCornersSelf ℝ ((Fin (g + 1) → ℂ) × ℝ)) (↑⊤) (↑e.symm) e.target ∧
+                  ∀ y ∈ e.source,
+                    ↑(ComplexGeometry.CuspFilling.jointHeightParameter P C ρ hρ ε ↑y).1 = ∏ i, (↑e y).1 i ∧
+                      ↑(ComplexGeometry.CuspFilling.jointHeightParameter P C ρ hρ ε ↑y).2 = (↑e y).2
+@ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic : ∀ {g : ℕ} {ι : Type u_1}
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (ρ : ℝ),
+  IsLocalDiffeomorph (modelWithCornersSelf ℂ ((Fin g → ℂ) × ℂ)) (modelWithCornersSelf ℂ (Fin (g + 1) → ℂ)) 1
+    (ComplexGeometry.CuspFilling.denseTorusPoint P ρ)
+@ComplexGeometry.CuspFilling.jointProjection : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : ρ ≤ C.radius) →
+            (ε : ℝ) →
+              ComplexGeometry.ToricTube P.fan ⋯ ρ × ↥{ carrier := Set.Ioo (-ε) (1 + ε), is_open' := ⋯ } →
+                ComplexGeometry.CuspFilling.JointOpen P C ρ hρ ε
+@ComplexGeometry.CuspFilling.realPeriodPoint : {g : ℕ} →
+  {ι : Type u_1} →
+    (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) →
+      (C : ComplexGeometry.CuspFilling.Correction g) →
+        (ρ : ℝ) →
+          (hρ : ρ ≤ C.radius) →
+            (a : ℝ) →
+              (ζ : ℂ) →
+                ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ < ρ →
+                  (Fin g → ℝ) →
+                    (Fin g → ℝ) →
+                      ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C a) ρ hρ
+@ComplexGeometry.CuspFilling.relative_filled_deformation : ∀ {g : ℕ} {ι : Type u_1} [Countable ι]
+  (P : ComplexGeometry.CuspFilling.PeriodicFan g ι) (C : ComplexGeometry.CuspFilling.Correction g) (ρ : ℝ)
+  (hρ : ρ ≤ C.radius) (ε : ℝ) (hε : 0 < ε) (A : ComplexGeometry.CuspFilling.FillingData P C ρ hρ ε) (r s : ℝ),
+  0 < r →
+    r < s →
+      s < ρ →
+        ∃ D,
+          ComplexGeometry.Smooth (A.atlas 0 ⋯).charts (A.atlas 1 ⋯).charts ⇑D ∧
+            ComplexGeometry.Smooth (A.atlas 1 ⋯).charts (A.atlas 0 ⋯).charts ⇑D.symm ∧
+              (∀ (x : ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ),
+                  ↑(ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C 1) ρ hρ
+                        (D x)) =
+                    ↑(ComplexGeometry.CuspFilling.filledHeight P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ
+                        x)) ∧
+                (∀ (x : ComplexGeometry.CuspFilling.Filled P (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ)
+                    (k : ℕ),
+                    ComplexGeometry.CuspFilling.CrossingAt (A.atlas 0 ⋯)
+                        (fun y =>
+                          ↑(ComplexGeometry.CuspFilling.filledHeight P
+                              (ComplexGeometry.CuspFilling.scaledCorrection C 0) ρ hρ y))
+                        x k ↔
+                      ComplexGeometry.CuspFilling.CrossingAt (A.atlas 1 ⋯)
+                        (fun y =>
+                          ↑(ComplexGeometry.CuspFilling.filledHeight P
+                              (ComplexGeometry.CuspFilling.scaledCorrection C 1) ρ hρ y))
+                        (D x) k) ∧
+                  ∀ (ζ : ℂ) (hζ : ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ < ρ),
+                    ‖Complex.exp (2 * ↑Real.pi * Complex.I * ζ)‖ ∈ Set.Icc r s →
+                      ∀ (n m : Fin g → ℝ),
+                        D (ComplexGeometry.CuspFilling.realPeriodPoint P C ρ hρ 0 ζ hζ n m) =
+                          ComplexGeometry.CuspFilling.realPeriodPoint P C ρ hρ 1 ζ hζ n m
+@ComplexGeometry.CuspPeriodData.radius : {r : ℕ} → ComplexGeometry.CuspPeriodData r → ℝ
+@ComplexGeometry.CuspToricQuotient : {r : ℕ} → ComplexGeometry.CuspPeriodData r → Type
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.RealForm.embed : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      {W : Type u_2} →
+        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℂ W] → ComplexGeometry.RealForm V W → V →L[ℝ] W
+ComplexGeometry.ToricOpen : (r : ℕ) → ℝ → TopologicalSpace.Opens ((Fin r → ℂ) × ℂ)
+@ComplexGeometry.TranslationCoinvariants : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] → (Λ : Submodule ℤ V) → (M : V ≃L[ℝ] V) → (∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) → Type u_1
+@ComplexGeometry.cuspToricMk : {r : ℕ} →
+  (D : ComplexGeometry.CuspPeriodData r) → ↥(ComplexGeometry.ToricOpen r D.radius) → ComplexGeometry.CuspToricQuotient D
+@ComplexGeometry.cuspToricQuotientTopology : {r : ℕ} →
+  (D : ComplexGeometry.CuspPeriodData r) → TopologicalSpace (ComplexGeometry.CuspToricQuotient D)
+@ComplexGeometry.latticeDifference : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] → (Λ : Submodule ℤ V) → (M : V ≃L[ℝ] V) → (∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) → ↥Λ →ₗ[ℤ] ↥Λ
+@ComplexGeometry.restrictedAtlas : {E : Type u_2} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℂ E] →
+      {B : Type u_1} →
+        [inst_2 : TopologicalSpace B] →
+          ComplexGeometry.Atlas E B → (U : TopologicalSpace.Opens B) → ComplexGeometry.Atlas E ↥U
+@ComplexGeometry.translationClass : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      [FiniteDimensional ℝ V] →
+        (Λ : Submodule ℤ V) →
+          [inst_3 : DiscreteTopology ↥Λ] →
+            [IsZLattice ℝ Λ] →
+              (M : V ≃L[ℝ] V) →
+                (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) →
+                  ComplexGeometry.TranslationSection Λ M hM → ComplexGeometry.TranslationCoinvariants Λ M hM
+@ComplexGeometry.translationDefect : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : NormedSpace ℝ V] →
+      (Λ : Submodule ℤ V) →
+        (M : V ≃L[ℝ] V) →
+          (hM : ∀ (x : V), x ∈ Λ ↔ M x ∈ Λ) →
+            (σ : ComplexGeometry.TranslationSection Λ M hM) → ComplexGeometry.TranslationLift Λ M hM σ → ↥Λ
+ConnectedSpace : (α : Type u_1) → [TopologicalSpace α] → Prop
+@Continuous : {X : Type u_1} → {Y : Type u_2} → [TopologicalSpace X] → [TopologicalSpace Y] → (X → Y) → Prop
+@ContinuousLinearEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    [inst : Semiring R] →
+      [inst_1 : Semiring S] →
+        (σ : R →+* S) →
+          {σ' : S →+* R} →
+            [RingHomInvPair σ σ'] →
+              [RingHomInvPair σ' σ] →
+                (M : Type u_3) →
+                  [TopologicalSpace M] →
+                    [inst_5 : AddCommMonoid M] →
+                      (M₂ : Type u_4) →
+                        [TopologicalSpace M₂] →
+                          [inst_7 : AddCommMonoid M₂] → [Module R M] → [Module S M₂] → Type (max u_3 u_4)
+@ContinuousLinearEquiv.equivLike : {R₁ : Type u_1} →
+  {R₂ : Type u_2} →
+    [inst : Semiring R₁] →
+      [inst_1 : Semiring R₂] →
+        {σ₁₂ : R₁ →+* R₂} →
+          {σ₂₁ : R₂ →+* R₁} →
+            [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+              [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                {M₁ : Type u_3} →
+                  [inst_4 : TopologicalSpace M₁] →
+                    [inst_5 : AddCommMonoid M₁] →
+                      {M₂ : Type u_4} →
+                        [inst_6 : TopologicalSpace M₂] →
+                          [inst_7 : AddCommMonoid M₂] →
+                            [inst_8 : Module R₁ M₁] → [inst_9 : Module R₂ M₂] → EquivLike (M₁ ≃SL[σ₁₂] M₂) M₁ M₂
+@DFinsupp.instEquivLikeLinearEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    [inst : Semiring R] →
+      [inst_1 : Semiring S] →
+        (σ : R →+* S) →
+          {σ' : S →+* R} →
+            [inst_2 : RingHomInvPair σ σ'] →
+              [inst_3 : RingHomInvPair σ' σ] →
+                (M : Type u_3) →
+                  (M₂ : Type u_4) →
+                    [inst_4 : AddCommMonoid M] →
+                      [inst_5 : AddCommMonoid M₂] →
+                        [inst_6 : Module R M] → [inst_7 : Module S M₂] → EquivLike (M ≃ₛₗ[σ] M₂) M M₂
+@DFunLike.coe : {F : Sort u_1} →
+  {α : outParam (Sort u_2)} → {β : outParam (α → Sort u_3)} → [self : DFunLike F α β] → F → (a : α) → β a
+ENNReal : Type
+ENNReal.instAddCommMonoidWithOne : AddCommMonoidWithOne ENNReal
+@Eq : {α : Sort u_1} → α → α → Prop
+@EquivLike.toFunLike : {E : Sort u_1} → {α : Sort u_2} → {β : Sort u_3} → [EquivLike E α β] → FunLike E α β
+EuclideanSpace : Type u_1 → Type u_2 → Type (max u_1 u_2)
+@Exists : {α : Sort u_1} → (α → Prop) → Prop
+Fin : ℕ → Type
+Fin.fintype : (n : ℕ) → Fintype (Fin n)
+Finite.of_fintype : ∀ (α : Type u_1) [Fintype α], Finite α
+FiniteDimensional.finiteDimensional_pi' : ∀ (K : Type u_1) [inst : DivisionRing K] {ι : Type u_2} [Finite ι]
+  (M : ι → Type u_3) [inst_2 : (i : ι) → AddCommGroup (M i)] [inst_3 : (i : ι) → Module K (M i)]
+  [∀ (i : ι), FiniteDimensional K (M i)], FiniteDimensional K ((i : ι) → M i)
+@FiniteDimensional.rclike_to_real : ∀ {K : Type u_1} [inst : RCLike K], FiniteDimensional ℝ K
+@Function.hasSMul : {ι : Type u_1} → {M : Type u_2} → {α : Type u_3} → [SMul M α] → SMul M (ι → α)
+@Glue : {A : Type u_1} → {X : Type u_2} → {Y : Type u_3} → (A → X) → (A → Y) → Type (max u_3 u_2)
+@Glue.diagramHomeomorph : {A : Type u_1} →
+  {O : Type u_2} →
+    {C : Type u_3} →
+      {A' : Type u_4} →
+        {O' : Type u_5} →
+          {C' : Type u_6} →
+            [inst : TopologicalSpace O] →
+              [inst_1 : TopologicalSpace C] →
+                [inst_2 : TopologicalSpace O'] →
+                  [inst_3 : TopologicalSpace C'] →
+                    (e : A → O) →
+                      (j : A → C) →
+                        (e' : A' → O') →
+                          (j' : A' → C') →
+                            (bA : A ≃ A') →
+                              (bO : O ≃ₜ O') →
+                                (bC : C ≃ₜ C') →
+                                  (∀ (a : A), bO (e a) = e' (bA a)) →
+                                    (∀ (a : A), bC (j a) = j' (bA a)) → Glue e j ≃ₜ Glue e' j'
+@Glue.inl : {A : Type u_1} → {X : Type u_2} → {Y : Type u_3} → (e : A → X) → (f : A → Y) → X → Glue e f
+@Glue.inr : {A : Type u_1} → {X : Type u_2} → {Y : Type u_3} → (e : A → X) → (f : A → Y) → Y → Glue e f
+@Glue.instTopologicalSpace : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      (e : A → X) → (f : A → Y) → [TopologicalSpace X] → [TopologicalSpace Y] → TopologicalSpace (Glue e f)
+@Glue.lift : {A : Type u_1} →
+  {X : Type u_2} →
+    {Y : Type u_3} →
+      {Z : Type u_4} →
+        {e : A → X} → {f : A → Y} → (g : X → Z) → (h : Y → Z) → (∀ (q : A), g (e q) = h (f q)) → Glue e f → Z
+@HAdd.hAdd : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HAdd α β γ] → α → β → γ
+@HSMul.hSMul : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HSMul α β γ] → α → β → γ
+@HSub.hSub : {α : Type u_1} → {β : Type u_2} → {γ : outParam (Type u_3)} → [self : HSub α β γ] → α → β → γ
+Homeomorph : (X : Type u_1) → (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+@Homeomorph.instEquivLike : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → EquivLike (X ≃ₜ Y) X Y
+@Homeomorph.instGroup : {X : Type u_1} → [inst : TopologicalSpace X] → Group (X ≃ₜ X)
+Homeomorph.refl : (X : Type u_1) → [inst : TopologicalSpace X] → X ≃ₜ X
+@Homeomorph.symm : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → X ≃ₜ Y → Y ≃ₜ X
+@InnerProductSpace.toNormedSpace : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    {inst : RCLike 𝕜} → {inst_1 : SeminormedAddCommGroup E} → [self : InnerProductSpace 𝕜 E] → NormedSpace 𝕜 E
+ℤ : Type
+Int.instAddCommGroup : AddCommGroup ℤ
+Int.instAddCommMonoid : AddCommMonoid ℤ
+Int.instAddGroup : AddGroup ℤ
+Int.instCommRing : CommRing ℤ
+Int.instRing : Ring ℤ
+Int.instSemiring : Semiring ℤ
+@IsOpen : {X : Type u_1} → [TopologicalSpace X] → Set X → Prop
+@LT.lt : {α : Type u_1} → [self : LT α] → α → α → Prop
+Lean.Name : Type
+Lean.Name.anonymous : Lean.Name
+Lean.Name.num : Lean.Name → ℕ → Lean.Name
+Lean.Name.str : Lean.Name → String → Lean.Name
+@LinearEquiv : {R : Type u_1} →
+  {S : Type u_2} →
+    [inst : Semiring R] →
+      [inst_1 : Semiring S] →
+        (σ : R →+* S) →
+          {σ' : S →+* R} →
+            [RingHomInvPair σ σ'] →
+              [RingHomInvPair σ' σ] →
+                (M : Type u_3) →
+                  (M₂ : Type u_4) →
+                    [inst_4 : AddCommMonoid M] →
+                      [inst_5 : AddCommMonoid M₂] → [Module R M] → [Module S M₂] → Type (max u_3 u_4)
+@LinearMap.range : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                [inst_4 : Module R M] →
+                  [inst_5 : Module R₂ M₂] →
+                    {τ₁₂ : R →+* R₂} → [RingHomSurjective τ₁₂] → (M →ₛₗ[τ₁₂] M₂) → Submodule R₂ M₂
+@Matrix.vecCons : {α : Type u_1} → {n : ℕ} → α → (Fin n → α) → Fin n.succ → α
+@Matrix.vecEmpty : {α : Type u_1} → Fin 0 → α
+@Membership.mem : {α : outParam (Type u_1)} → {γ : Type u_2} → [self : Membership α γ] → γ → α → Prop
+@Metric.ball : {α : Type u_1} → [PseudoMetricSpace α] → α → ℝ → Set α
+@Monoid.Coprod.instGroup : {G : Type u_1} →
+  {H : Type u_2} → [inst : Group G] → [inst_1 : Group H] → Group (Monoid.Coprod G H)
+@MonoidHom.range : {G : Type u_1} → [inst : Group G] → {N : Type u_2} → [inst_1 : Group N] → (G →* N) → Subgroup N
+@MulAction.instMulAction : {G : Type u_1} →
+  {α : Type u_2} → [inst : Group G] → [MulAction G α] → (H : Subgroup G) → MulAction (↥H) α
+MulAction.orbitRel : (G : Type u_1) → (α : Type u_2) → [inst : Group G] → [MulAction G α] → Setoid α
+Multiplicative : Type u_1 → Type u_1
+@Multiplicative.group : {α : Type u_1} → [AddGroup α] → Group (Multiplicative α)
+ℕ : Type
+Nat.succ : ℕ → ℕ
+@Ne : {α : Sort u_1} → α → α → Prop
+@NonUnitalCStarAlgebra.toNormedSpace : {A : Type u_1} → [self : NonUnitalCStarAlgebra A] → NormedSpace ℂ A
+@NonUnitalCommCStarAlgebra.toNonUnitalCStarAlgebra : {A : Type u_1} →
+  [self : NonUnitalCommCStarAlgebra A] → NonUnitalCStarAlgebra A
+@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing : {α : Type u_1} →
+  [self : NonUnitalSeminormedCommRing α] → NonUnitalSeminormedRing α
+@NonUnitalSeminormedRing.toSeminormedAddCommGroup : {α : Type u_1} →
+  [NonUnitalSeminormedRing α] → SeminormedAddCommGroup α
+Nonempty : Sort u_1 → Prop
+@norm : {E : Type u_1} → [self : Norm E] → E → ℝ
+@NormedAddCommGroup.toAddCommGroup : {E : Type u_1} → [self : NormedAddCommGroup E] → AddCommGroup E
+@NormedCommRing.toSeminormedCommRing : {α : Type u_1} → [β : NormedCommRing α] → SeminormedCommRing α
+@NormedSpace.toModule : {𝕜 : Type u_1} →
+  {E : Type u_2} → {inst : NormedField 𝕜} → {inst_1 : SeminormedAddCommGroup E} → [self : NormedSpace 𝕜 E] → Module 𝕜 E
+Not : Prop → Prop
+@OfNat.ofNat : {α : Type u_1} → (x : ℕ) → [self : OfNat α x] → α
+@One.toOfNat1 : {α : Type u_1} → [One α] → OfNat α 1
+@OnePoint.instTopologicalSpace : {X : Type u_1} → [TopologicalSpace X] → TopologicalSpace (OnePoint X)
+@OnePoint.some : {X : Type u_1} → X → OnePoint X
+Pi.Function.module : (I : Type u_1) →
+  (α : Type u_2) → (β : Type u_3) → [inst : Semiring α] → [inst_1 : AddCommMonoid β] → [Module α β] → Module α (I → β)
+@Pi.addCommGroup : {I : Type u_1} → {f : I → Type u_2} → [(i : I) → AddCommGroup (f i)] → AddCommGroup ((i : I) → f i)
+@Pi.addCommMonoid : {I : Type u_1} →
+  {f : I → Type u_2} → [(i : I) → AddCommMonoid (f i)] → AddCommMonoid ((i : I) → f i)
+@Pi.instAdd : {ι : Type u_1} → {M : ι → Type u_2} → [(i : ι) → Add (M i)] → Add ((i : ι) → M i)
+@Pi.instSub : {ι : Type u_1} → {G : ι → Type u_2} → [(i : ι) → Sub (G i)] → Sub ((i : ι) → G i)
+@Pi.instZero : {ι : Type u_1} → {M : ι → Type u_2} → [(i : ι) → Zero (M i)] → Zero ((i : ι) → M i)
+@Pi.normedAddCommGroup : {ι : Type u_1} →
+  {G : ι → Type u_2} → [Fintype ι] → [(i : ι) → NormedAddCommGroup (G i)] → NormedAddCommGroup ((i : ι) → G i)
+@Pi.normedSpace : {𝕜 : Type u_1} →
+  [inst : NormedField 𝕜] →
+    {ι : Type u_2} →
+      {E : ι → Type u_3} →
+        [inst_1 : Fintype ι] →
+          [inst_2 : (i : ι) → SeminormedAddCommGroup (E i)] →
+            [(i : ι) → NormedSpace 𝕜 (E i)] → NormedSpace 𝕜 ((i : ι) → E i)
+@Pi.topologicalSpace : {ι : Type u_2} →
+  {Y : ι → Type u_1} → [t₂ : (i : ι) → TopologicalSpace (Y i)] → TopologicalSpace ((i : ι) → Y i)
+PiLp.innerProductSpace._proof_1 : (1 + 1).AtLeastTwo
+Suppliers.lean:265:8: warning: `PiLp.innerProductSpace._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+PiLp.normedAddCommGroup : (p : ENNReal) →
+  {ι : Type u_1} →
+    (α : ι → Type u_2) →
+      [hp : Fact (1 ≤ p)] → [Fintype ι] → [(i : ι) → NormedAddCommGroup (α i)] → NormedAddCommGroup (PiLp p α)
+PiLp.normedSpace : (p : ENNReal) →
+  (𝕜 : Type u_1) →
+    {ι : Type u_2} →
+      (β : ι → Type u_3) →
+        [hp : Fact (1 ≤ p)] →
+          [inst : Fintype ι] →
+            [inst_1 : NormedField 𝕜] →
+              [inst_2 : (i : ι) → SeminormedAddCommGroup (β i)] →
+                [(i : ι) → NormedSpace 𝕜 (β i)] → NormedSpace 𝕜 (PiLp p β)
+Prod : Type u_1 → Type u_2 → Type (max u_1 u_2)
+@Prod.fst : {α : Type u_1} → {β : Type u_2} → α × β → α
+@Prod.mk : {α : Type u_1} → {β : Type u_2} → α → β → α × β
+@Prod.snd : {α : Type u_1} → {β : Type u_2} → α × β → β
+@PseudoMetricSpace.toUniformSpace : {α : Type u_1} → [self : PseudoMetricSpace α] → UniformSpace α
+@QuotientAddGroup.instTopologicalSpace : {G : Type u_1} →
+  [TopologicalSpace G] → [inst : AddGroup G] → (N : AddSubgroup G) → TopologicalSpace (G ⧸ N)
+@RCLike.toInnerProductSpaceReal : {𝕜 : Type u_1} → [inst : RCLike 𝕜] → InnerProductSpace ℝ 𝕜
+ℝ : Type
+@Real.exp_lt_exp : ∀ {x y : ℝ}, Real.exp x < Real.exp y ↔ x < y
+Real.instAdd : Add ℝ
+Real.instAddCommGroup : AddCommGroup ℝ
+Real.instAddCommMonoid : AddCommMonoid ℝ
+Real.instDivisionRing : DivisionRing ℝ
+Real.instLT : LT ℝ
+Real.instMul : Mul ℝ
+Real.instOne : One ℝ
+Real.instPreorder : Preorder ℝ
+Real.instRCLike : RCLike ℝ
+Real.instSub : Sub ℝ
+Real.instZero : Zero ℝ
+Real.log_exp : ∀ (x : ℝ), Real.log (Real.exp x) = x
+Real.normedAddCommGroup : NormedAddCommGroup ℝ
+Real.normedCommRing : NormedCommRing ℝ
+Real.normedField : NormedField ℝ
+Real.pi_ne_zero : Real.pi ≠ 0
+Real.pi_pos : 0 < Real.pi
+Real.pseudoMetricSpace : PseudoMetricSpace ℝ
+Real.semiring : Semiring ℝ
+@Ring.toAddGroupWithOne : {R : Type u_1} → [self : Ring R] → AddGroupWithOne R
+RingHom.id : (α : Type u_1) → [inst : NonAssocSemiring α] → α →+* α
+@RingHomInvPair.ids : ∀ {R₁ : Type u_1} [inst : Semiring R₁], RingHomInvPair (RingHom.id R₁) (RingHom.id R₁)
+@RingHomSurjective.ids : ∀ {R₁ : Type u_1} [inst : Semiring R₁], RingHomSurjective (RingHom.id R₁)
+SecondCountableTopology : (α : Type u_1) → [t : TopologicalSpace α] → Prop
+@SeminormedCommRing.toNonUnitalSeminormedCommRing : {α : Type u_1} →
+  [β : SeminormedCommRing α] → NonUnitalSeminormedCommRing α
+@SeminormedCommRing.toSeminormedRing : {α : Type u_1} → [self : SeminormedCommRing α] → SeminormedRing α
+@SeminormedRing.toPseudoMetricSpace : {α : Type u_1} → [self : SeminormedRing α] → PseudoMetricSpace α
+@Semiring.toModule : {R : Type u_1} → [inst : Semiring R] → Module R R
+@Semiring.toNonAssocSemiring : {α : Type u_1} → [self : Semiring α] → NonAssocSemiring α
+Set : Type u_1 → Type u_1
+@Set.Elem : {α : Type u_1} → Set α → Type u_1
+@Set.Icc : {α : Type u_1} → [Preorder α] → α → α → Set α
+@Set.Ioo : {α : Type u_1} → [Preorder α] → α → α → Set α
+@Set.image : {α : Type u_1} → {β : Type u_2} → (α → β) → Set α → Set β
+@Set.instMembership : {α : Type u_1} → Membership α (Set α)
+@Set.ofPred : {α : Type u_1} → (α → Prop) → Set α
+@SetLike.instMembership : {A : Type u_1} → {B : Type u_2} → [i : SetLike A B] → Membership B A
+Subgroup : (G : Type u_1) → [Group G] → Type u_1
+@Subgroup.instSetLike : {G : Type u_1} → [inst : Group G] → SetLike (Subgroup G) G
+@Subgroup.toGroup : {G : Type u_1} → [inst : Group G] → (H : Subgroup G) → Group ↥H
+Submodule : (R : Type u_1) → (M : Type u_2) → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [Module R M] → Type u_2
+@Submodule.Quotient.addCommGroup : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Ring R] → [inst_1 : AddCommGroup M] → [inst_2 : Module R M] → (p : Submodule R M) → AddCommGroup (M ⧸ p)
+@Submodule.Quotient.addCommMonoid : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Ring R] → [inst_1 : AddCommGroup M] → [inst_2 : Module R M] → (p : Submodule R M) → AddCommMonoid (M ⧸ p)
+@Submodule.addCommGroup : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Ring R] → [inst_1 : AddCommGroup M] → {module_M : Module R M} → (p : Submodule R M) → AddCommGroup ↥p
+@Submodule.addCommMonoid : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Semiring R] → [inst_1 : AddCommMonoid M] → {module_M : Module R M} → (p : Submodule R M) → AddCommMonoid ↥p
+@Submodule.setLike : {R : Type u_1} →
+  {M : Type u_2} → [inst : Semiring R] → [inst_1 : AddCommMonoid M] → [inst_2 : Module R M] → SetLike (Submodule R M) M
+@Submodule.zero : {R : Type u_1} →
+  {M : Type u_2} →
+    [inst : Semiring R] → [inst_1 : AddCommMonoid M] → {module_M : Module R M} → (p : Submodule R M) → Zero ↥p
+@Subtype : {α : Sort u_1} → (α → Prop) → Sort (max 1 u_1)
+@Subtype.mk : {α : Sort u_1} → {p : α → Prop} → (val : α) → p val → Subtype p
+@Subtype.val : {α : Sort u_1} → {p : α → Prop} → Subtype p → α
+T2Space : (X : Type u_1) → [TopologicalSpace X] → Prop
+TopologicalSpace : Type u_1 → Type u_1
+TopologicalSpace.Opens : (α : Type u_1) → [TopologicalSpace α] → Type u_1
+@TopologicalSpace.Opens.instSetLike : {α : Type u_1} →
+  [inst : TopologicalSpace α] → SetLike (TopologicalSpace.Opens α) α
+@TopologicalSpace.Opens.mk : {α : Type u_1} →
+  [inst : TopologicalSpace α] → (carrier : Set α) → IsOpen carrier → TopologicalSpace.Opens α
+@UniformSpace.toTopologicalSpace : {α : Type u_1} → [self : UniformSpace α] → TopologicalSpace α
+UpperHalfPlane : Type
+UpperHalfPlane.instTopologicalSpace : TopologicalSpace UpperHalfPlane
+ZMod : ℕ → Type
+ZMod.commRing : (n : ℕ) → CommRing (ZMod n)
+@Zero.toOfNat0 : {α : Type u_1} → [Zero α] → OfNat α 0
+fact_one_le_two_ennreal : Fact (1 ≤ 2)
+@id : {α : Sort u_1} → α → α
+@inferInstance : {α : Sort u_1} → [i : α] → α
+instCommCStarAlgebraComplex : CommCStarAlgebra ℂ
+@instHAdd : {α : Type u_1} → [Add α] → HAdd α α α
+@instHSMul : {α : Type u_1} → {β : Type u_2} → [SMul α β] → HSMul α β β
+@instHSub : {α : Type u_1} → [Sub α] → HSub α α α
+@instNonUnitalCStarAlgebraForall : {ι : Type u_1} →
+  {A : ι → Type u_2} → [Fintype ι] → [(i : ι) → NonUnitalCStarAlgebra (A i)] → NonUnitalCStarAlgebra ((i : ι) → A i)
+@instOfNat : {n : ℕ} → OfNat ℤ n
+@instOfNatAtLeastTwo : {R : Type u_1} → {n : ℕ} → [NatCast R] → [n.AtLeastTwo] → OfNat R n
+instOfNatNat : (n : ℕ) → OfNat ℕ n
+@instSMulOfMul : {α : Type u_1} → [Mul α] → SMul α α
+@instTopologicalSpaceProd : {X : Type u_1} →
+  {Y : Type u_2} → [t₁ : TopologicalSpace X] → [t₂ : TopologicalSpace Y] → TopologicalSpace (X × Y)
+@instTopologicalSpaceQuotient : {X : Type u_1} →
+  {s : Setoid X} → [t : TopologicalSpace X] → TopologicalSpace (Quotient s)
+@instTopologicalSpaceSubtype : {X : Type u_1} → {p : X → Prop} → [t : TopologicalSpace X] → TopologicalSpace (Subtype p)
+@NormalCrossingDeformation.relative_field : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (NormalCrossingDeformation.Model n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)) (↑⊤) M] [T2Space M]
+  [SecondCountableTopology M] (D : NormalCrossingDeformation.Family n M) (r₀ r₁ : ℝ),
+  0 < r₀ →
+    r₀ < r₁ →
+      ∀ (Omega : Set ℂ),
+        IsOpen Omega →
+          0 ∉ Omega →
+            {q | r₀ ≤ ‖q‖ ∧ ‖q‖ ≤ r₁} ⊆ Omega →
+              ∀ (W : (x : M) → TangentSpace (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)) x),
+                ContMDiffOn (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n))
+                    (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)).tangent (↑⊤) (fun x => ⟨x, W x⟩)
+                    (D.height ⁻¹' Omega) →
+                  (∀ (x : M), D.height x ∈ Omega → (mfderiv% D.parameter x) (W x) = 1) →
+                    (∀ (x : M), D.height x ∈ Omega → (mfderiv% D.height x) (W x) = 0) →
+                      ∃ V,
+                        (ContMDiff (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n))
+                            (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)).tangent ↑⊤ fun x => ⟨x, V x⟩) ∧
+                          (∀ (x : M), (mfderiv% D.parameter x) (V x) = 1) ∧
+                            (∀ (x : M), (mfderiv% D.height x) (V x) = 0) ∧
+                              NormalCrossingDeformation.TangentToBranches D V ∧
+                                ∃ U,
+                                  IsOpen U ∧
+                                    {q | r₀ ≤ ‖q‖ ∧ ‖q‖ ≤ r₁} ⊆ U ∧ U ⊆ Omega ∧ ∀ (x : M), D.height x ∈ U → V x = W x
+@NormalCrossingDeformation.endpoint_transport : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (NormalCrossingDeformation.Model n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)) (↑⊤) M] [T2Space M]
+  [SecondCountableTopology M] (D : NormalCrossingDeformation.Family n M) (J : Set ℝ),
+  IsOpen J →
+    Set.Icc 0 1 ⊆ J →
+      Set.range D.parameter ⊆ J →
+        ∀ (rho : ℝ),
+          0 < rho →
+            (∀ (x : M), ‖D.height x‖ < rho) →
+              (∀ (K : Set ℂ),
+                  IsCompact K → K ⊆ Metric.ball 0 rho → IsCompact {x | D.parameter x ∈ Set.Icc 0 1 ∧ D.height x ∈ K}) →
+                ∀ (V : (x : M) → TangentSpace (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)) x),
+                  (ContMDiff (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n))
+                      (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)).tangent ↑⊤ fun x => ⟨x, V x⟩) →
+                    (∀ (x : M), (mfderiv% D.parameter x) (V x) = 1) →
+                      (∀ (x : M), (mfderiv% D.height x) (V x) = 0) →
+                        NormalCrossingDeformation.TangentToBranches D V →
+                          ∀ (W : (x : M) → TangentSpace (modelWithCornersSelf ℝ (NormalCrossingDeformation.Model n)) x)
+                            (A : Set ℂ),
+                            (∀ (x : M), D.height x ∈ A → V x = W x) →
+                              ∃ F,
+                                (∀ (x : NormalCrossingDeformation.Fibre D 0), D.height ↑(F x) = D.height ↑x) ∧
+                                  ∀ (x : NormalCrossingDeformation.Fibre D 0),
+                                    ∃ g,
+                                      g 0 = ↑x ∧
+                                        g 1 = ↑(F x) ∧
+                                          IsMIntegralCurveOn g V (Set.Icc 0 1) ∧
+                                            (∀ t ∈ Set.Icc 0 1, D.parameter (g t) = t ∧ D.height (g t) = D.height ↑x) ∧
+                                              (D.height ↑x ∈ A → IsMIntegralCurveOn g W (Set.Icc 0 1)) ∧
+                                                ∀ (y : M),
+                                                  ∀ i ∈ D.coordinates y,
+                                                    ∀ a ∈ Set.Icc 0 1,
+                                                      ∀ b ∈ Set.Icc 0 1,
+                                                        Set.MapsTo g (Set.uIcc a b) (D.charts y).source →
+                                                          ((↑(D.charts y).toPartialEquiv (g a)).1 i = 0 ↔
+                                                            (↑(D.charts y).toPartialEquiv (g b)).1 i = 0)
+```

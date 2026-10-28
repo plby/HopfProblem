@@ -5817,6 +5817,8 @@ FirstHurewicz owner and must not be co-imported with that package.
 #print axioms Center.Native.native_w1_zero
 #check Center.Native.mathoverflow_1973_of_native
 #print axioms Center.Native.mathoverflow_1973_of_native
+#check Center.Native.mathoverflow_1973_of_native_realization
+#print axioms Center.Native.mathoverflow_1973_of_native_realization
 
 -- The old-threefold identification applied to the native endpoint.
 #check Center.Native.mathoverflow_1973_of_identification

@@ -211,6 +211,17 @@ import Center.Native.Complex.PeriodicFan
 import Center.Native.Complex.MarkedOpenCenter
 import Center.Native.Complex.RestrictedCover
 import Center.Native.Complex.MarkedCompactBase
+import Center.Native.Complex.CuspAttachment
+import Center.Native.Complex.CommonHeightCollar
+import Center.Native.Complex.CommonHeightRegluing
+import Center.Native.Complex.FilledCuspComparison
+import Center.Native.Complex.CuspFraming
+import Center.Native.Complex.FilledCuspBoundary
+import Center.Native.Complex.CompletedCuspComparison
+import Center.Native.Complex.CuspAnalyticRealization
+import Center.Native.Complex.CuspCompactness
+import Center.Native.Complex.CuspAlgebraicDimension
+import Center.Native.Complex.MarkedCuspReceipt
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -2996,6 +3007,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeBoundaryTranslation_zero
 #check @Center.Native.Complex.nativeBoundaryComparison_isotopy
 #print axioms Center.Native.Complex.nativeBoundaryComparison_isotopy
+#check @Center.Native.Complex.nativeBoundaryMk_surjective
+#print axioms Center.Native.Complex.nativeBoundaryMk_surjective
+#check @Center.Native.Complex.nativeAnnularEmbedding_mk
+#print axioms Center.Native.Complex.nativeAnnularEmbedding_mk
 #check @Center.Native.Complex.nativeShearTranslation
 #print axioms Center.Native.Complex.nativeShearTranslation
 #check @Center.Native.Complex.nativeShearTranslation_class
@@ -5331,3 +5346,185 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.marked_compact_inclusion
 #check @Center.Native.Complex.FixedCarrier.markedCompactBase_unique
 #print axioms Center.Native.Complex.FixedCarrier.markedCompactBase_unique
+/-! ## `Center.Native.Complex.CuspAttachment` (C5-N16a) -/
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen_exists_rep
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen_exists_rep
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem
+#check @Center.Native.Complex.CuspFilling.cuspExponential_norm_lt
+#print axioms Center.Native.Complex.CuspFilling.cuspExponential_norm_lt
+/-! ## `Center.Native.Complex.CuspAttachment` (C5-N16) -/
+#check @Center.Native.Complex.CuspFilling.NativeAttachment
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.mk
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.mk
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.filling
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.filling
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.radius
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.radius
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.positive
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.positive
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.less_one
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.less_one
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.common_radius
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.common_radius
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.nonempty_divisor
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.nonempty_divisor
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.map
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.map
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.holomorphic
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.holomorphic
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.projection
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.projection
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.projection_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.projection_holomorphic
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.projection_zero
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.projection_zero
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.over_base
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.over_base
+#check @Center.Native.Complex.CuspFilling.NativeAttachment.exponential
+#print axioms Center.Native.Complex.CuspFilling.NativeAttachment.exponential
+#check @Center.Native.Complex.CuspFilling.NativeCompletion
+#print axioms Center.Native.Complex.CuspFilling.NativeCompletion
+#check @Center.Native.Complex.CuspFilling.nativeCompletionTopology
+#print axioms Center.Native.Complex.CuspFilling.nativeCompletionTopology
+#check @Center.Native.Complex.CuspFilling.completionProjection
+#print axioms Center.Native.Complex.CuspFilling.completionProjection
+#check @Center.Native.Complex.CuspFilling.completionAtlas
+#print axioms Center.Native.Complex.CuspFilling.completionAtlas
+#check @Center.Native.Complex.CuspFilling.completionAtlas_spec
+#print axioms Center.Native.Complex.CuspFilling.completionAtlas_spec
+#check @Center.Native.Complex.CuspFilling.native_attachment_exists
+#print axioms Center.Native.Complex.CuspFilling.native_attachment_exists
+#check @Center.Native.Complex.CuspFilling.nativePeriodicFan
+#print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan
+#check @Center.Native.Complex.CuspFilling.nativeCorrection
+#print axioms Center.Native.Complex.CuspFilling.nativeCorrection
+#check @Center.Native.Complex.CuspFilling.nativeFilling
+#print axioms Center.Native.Complex.CuspFilling.nativeFilling
+#check @Center.Native.Complex.CuspFilling.nativeFilling_punctured
+#print axioms Center.Native.Complex.CuspFilling.nativeFilling_punctured
+#check @Center.Native.Complex.CuspFilling.cuspChartHeight
+#print axioms Center.Native.Complex.CuspFilling.cuspChartHeight
+#check @Center.Native.Complex.CuspFilling.attachmentRadius
+#print axioms Center.Native.Complex.CuspFilling.attachmentRadius
+#check @Center.Native.Complex.CuspFilling.attachmentRadius_spec
+#print axioms Center.Native.Complex.CuspFilling.attachmentRadius_spec
+#check @Center.Native.Complex.CuspFilling.nativeAttachmentOf
+#print axioms Center.Native.Complex.CuspFilling.nativeAttachmentOf
+#check @Center.Native.Complex.nativeRealRay
+#print axioms Center.Native.Complex.nativeRealRay
+#check @Center.Native.Complex.nativeRayCone
+#print axioms Center.Native.Complex.nativeRayCone
+#check @Center.Native.Complex.nativeRayCone_faceCone
+#print axioms Center.Native.Complex.nativeRayCone_faceCone
+#check @Center.Native.Complex.nativeRayPair
+#print axioms Center.Native.Complex.nativeRayPair
+#check @Center.Native.Complex.nativeRayDual_pair
+#print axioms Center.Native.Complex.nativeRayDual_pair
+#check @Center.Native.Complex.nativeRayCone_isFace
+#print axioms Center.Native.Complex.nativeRayCone_isFace
+#check @Center.Native.Complex.nativeRayCone_shear
+#print axioms Center.Native.Complex.nativeRayCone_shear
+/-! ## `Center.Native.Complex.CommonHeightCollar` (C5-N21c) -/
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_pos
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_pos
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_lt_one
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_lt_one
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_strictMono
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_strictMono
+#check @Center.Native.Complex.CuspFilling.commonHeightRadius_inv_limit
+#print axioms Center.Native.Complex.CuspFilling.commonHeightRadius_inv_limit
+#check @Center.Native.Complex.CuspFilling.commonHeightCollarRadius
+#print axioms Center.Native.Complex.CuspFilling.commonHeightCollarRadius
+#check @Center.Native.Complex.CuspFilling.commonHeightScalar_exists
+#print axioms Center.Native.Complex.CuspFilling.commonHeightScalar_exists
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_norm
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_norm
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_mem
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_mem
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_height
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularCollar_height
+#check @Center.Native.Complex.CuspFilling.commonHeightAnnularComparison_mem
+#print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularComparison_mem
+#check @Center.Native.Complex.CuspFilling.naturalFilledAtlas
+#print axioms Center.Native.Complex.CuspFilling.naturalFilledAtlas
+/-! ## `Center.Native.Complex.CommonHeightRegluing` (C5-N21d) -/
+#check @Center.Native.Complex.CuspFilling.native_regluing
+#print axioms Center.Native.Complex.CuspFilling.native_regluing
+#check @Center.Native.Complex.CuspFilling.parameter_identity
+#print axioms Center.Native.Complex.CuspFilling.parameter_identity
+#check @Center.Native.Complex.CuspFilling.collar_common_height
+#print axioms Center.Native.Complex.CuspFilling.collar_common_height
+/-! ## `Center.Native.Complex.FilledCuspComparison` (C5-N22) -/
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.mk
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.mk
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.attachment
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.attachment
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.native_radius
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.native_radius
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus_inside
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus_inside
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.comparison
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.comparison
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.height
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.height
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth_symm
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth_symm
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.strata
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.strata
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annular_formula
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annular_formula
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_at_radius
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_at_radius
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_exists
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_exists
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_small
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_small
+#check @Center.Native.Complex.CuspFilling.zeroHomeomorph
+#print axioms Center.Native.Complex.CuspFilling.zeroHomeomorph
+#check @Center.Native.Complex.CuspFilling.nativeZeroFilled
+#print axioms Center.Native.Complex.CuspFilling.nativeZeroFilled
+/-! ## `Center.Native.Complex.CuspFraming` (C5-N24) -/
+#check @Center.Native.Complex.CuspFilling.native_zero_framing
+#print axioms Center.Native.Complex.CuspFilling.native_zero_framing
+#check @Center.Native.Complex.CuspFilling.attachment_annular_formula
+#print axioms Center.Native.Complex.CuspFilling.attachment_annular_formula
+#check @Center.Native.Complex.CuspFilling.annularEmbedding_mem_end
+#print axioms Center.Native.Complex.CuspFilling.annularEmbedding_mem_end
+/-! ## `Center.Native.Complex.FilledCuspBoundary` (C5-N38) -/
+#check @Center.Native.Complex.CuspFilling.native_filled_boundary_defect
+#print axioms Center.Native.Complex.CuspFilling.native_filled_boundary_defect
+/-! ## `Center.Native.Complex.CompletedCuspComparison` (C5-N28) -/
+#check @Center.Native.Complex.CuspFilling.native_completed_comparison
+#print axioms Center.Native.Complex.CuspFilling.native_completed_comparison
+/-! ## `Center.Native.Complex.CuspAnalyticRealization` (C5-N31) -/
+#check @Center.Native.Complex.CuspFilling.native_analytic_realization
+#print axioms Center.Native.Complex.CuspFilling.native_analytic_realization
+#check @Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
+/-! ## `Center.Native.Complex.CuspCompactness` (C5-N32) -/
+#check @Center.Native.Complex.CuspFilling.native_completion_compact_connected
+#print axioms Center.Native.Complex.CuspFilling.native_completion_compact_connected
+/-! ## `Center.Native.Complex.CuspAlgebraicDimension` (C5-N33-application) -/
+#check @Center.Native.Complex.CuspFilling.nativeSphereMap
+#print axioms Center.Native.Complex.CuspFilling.nativeSphereMap
+#check @Center.Native.Complex.CuspFilling.nativeSphereMap_holomorphic_nonconstant
+#print axioms Center.Native.Complex.CuspFilling.nativeSphereMap_holomorphic_nonconstant
+#check @Center.Native.Complex.CuspFilling.native_meromorphic_algebraic_dimension
+#print axioms Center.Native.Complex.CuspFilling.native_meromorphic_algebraic_dimension
+/-! ## `Center.Native.Complex.MarkedCuspReceipt` (C5-N39) -/
+#check @Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
+#print axioms Center.Native.Complex.CuspFilling.native_marked_cusp_receipt

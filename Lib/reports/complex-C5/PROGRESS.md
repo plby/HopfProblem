@@ -198,3 +198,74 @@ This section supersedes the third seat's "Next" list.
 ### Blocked
 
 - Unchanged: the N16 return and its dependents.
+
+## Resumed 2026-10-29 (fifth seat: the common-height tail)
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-5` from `75971594`.
+Ledger SHA-256 `ff88318c0bac4f27bab41acfcceed66787c8d26ef539419e9d45af4ddb1db0ca`.
+This section supersedes all earlier "Next" lists.
+
+### Done (all fourteen boundaries)
+
+- Retired old N21 scratch moved verbatim to `Unused/`: `392aaa07`.
+- C5-N16a `7a3bcd3a`; C5-N16 `a7d4b099`; C5-N21a `4a28f238`; C5-N21b `55d8e177`; C5-N21c `cf2cb324`;
+  C5-N21d `e1392325`; C5-N22 `28d566a3` (+ `2bb4b1f5` small-radius helper); C5-N24 `32d03726`;
+  C5-N38 `a5c49053`; hygiene `9ab6fc9c`; C5-N28 `66ab6d19`; C5-N31 `ebe2177c`; C5-N32 `3a4b7213`;
+  C5-N33-application `48dc7edd`; C5-N39 `00380c6f`; hygiene `f829fa6d`.
+- Final gate passed (receipt "Final check (fifth seat)"): comprehensive 10192 jobs, chain 9758,
+  census 38, isolation 0/0/0, `git diff --check` clean.
+- Closures: `mathoverflow_1973_of_native` 103200 / 0 / 0; `native_analytic_realization` 85103 / 0 / 0;
+  `native_marked_cusp_receipt` 85282 / 0 / 0.
+
+### In progress
+
+- Nothing.
+
+### Next
+
+- Coordinator: merge `seat/stage6-complex-C5-5`; C6's waiting boundaries can adopt the outputs.
+
+### Blocked
+
+- Nothing. No return, no supplier wait.
+
+## Review fixes 2026-10-30 (C5 tail) and the endpoint application
+
+Model: Claude Opus 5.5, effort high (fix seat). Branch `seat/stage6-complex-C5-5` from `74fdc51f`.
+Brief: review fixes F1–F5, ledger notes, the native endpoint application. This section supersedes
+all earlier "Next" lists.
+
+### Done
+
+- Item 1 (F1, supplier count 318 + 26 node identifiers): `1f98242c`.
+- Item 2 (F2, `nativeBoundaryMk_surjective` and `nativeAnnularEmbedding_mk` public, four re-proofs
+  deleted): `9e3775f4`.
+- Item 3 (F3, generic `hol_comp`, `Bihol.symm`, `Bihol.trans` in `PeriodBasics.lean`, four
+  private copies deleted; the composition lemma is `hol_comp`, not `Hol.comp`, because a
+  `Hol.comp` would capture the dot notation `h.comp` used on `Hol` terms at 28 sites): `a36d8ec8`.
+- Item 4 (F4 blank-line runs in `CuspAttachment.lean` and `FilledCuspComparison.lean`; F5 receipt
+  note on the Unused `maxHeartbeats` options): `a48ded46`.
+- Item 5 (receipt "For the ledger (review fixes)": N15 unconsumed, two periodic fans, `realPeriod_field`,
+  review §6 ranks): `3b1c6e4d`.
+- Item 6 (`mathoverflow_1973_of_native_realization` in `W4W1/NativeCircuit.lean`; `P.closed` and
+  `closedCenter` definitionally equal; closure 118869 / 0 Hopf / 0 Shared.Proof.LCP): `938371aa`.
+- Item 6b (`zeroHomeomorph`, `nativeZeroFilled` public in `FilledCuspComparison.lean`): `518f1e5a`.
+- Item 7: receipt section "Review fixes 2026-10-30 (C5 tail) and the endpoint application" of
+  `COMPLEX-C5-STAGE6.md`, final check: this commit.
+- Final gate passed: comprehensive 10192 jobs, `W4W1.AxiomAudit` 9831, chain 9758, census 38,
+  isolation 0/0/0, `git diff --check` clean.
+- Closures: `mathoverflow_1973_of_native_realization` 118869 / 0 / 0; `native_analytic_realization`
+  85099 / 0 / 0; `native_marked_cusp_receipt` 85278 / 0 / 0; `mathoverflow_1973_of_native`
+  103200 / 0 / 0.
+
+### In progress
+
+- Nothing. Complete.
+
+### Next
+
+- Coordinator: merge `seat/stage6-complex-C5-5`; update the placeholder register for P11.
+
+### Blocked
+
+- Nothing.

@@ -4,6 +4,7 @@ import Lib.Topology.Homotopy.RelativeDiskLifting
 import Lib.Topology.Dimension.CubeBoundaryThree
 import Lib.Topology.Dimension.CubeBoundaryThreeLebesgue
 import Lib.AlgebraicTopology.SingularHomology.TorusExterior
+import Lib.Topology.Collar.Scalar
 
 /-!
 # Per-export axiom audit for the reusable library
@@ -9593,6 +9594,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Smooth
 #check @ComplexGeometry.Bihol
 #print axioms ComplexGeometry.Bihol
+#check @ComplexGeometry.hol_comp
+#print axioms ComplexGeometry.hol_comp
+#check @ComplexGeometry.Bihol.symm
+#print axioms ComplexGeometry.Bihol.symm
+#check @ComplexGeometry.Bihol.trans
+#print axioms ComplexGeometry.Bihol.trans
 #check @ComplexGeometry.Submersive
 #print axioms ComplexGeometry.Submersive
 #check @ComplexGeometry.complex_differentiable_iff
@@ -17185,3 +17192,19 @@ is an evidence command rather than library content.
 #print axioms ToricBlockShear.filled_integral_shear
 #check @ToricBlockShear.positive_endpoint_formula
 #print axioms ToricBlockShear.positive_endpoint_formula
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` tube charts (C5-N16, made public) -/
+#check @ComplexGeometry.CuspFilling.tubeChart
+#print axioms ComplexGeometry.CuspFilling.tubeChart
+#check @ComplexGeometry.CuspFilling.tubeChart_source
+#print axioms ComplexGeometry.CuspFilling.tubeChart_source
+#check @ComplexGeometry.CuspFilling.tubeChart_holomorphic
+#print axioms ComplexGeometry.CuspFilling.tubeChart_holomorphic
+/-! ## `Lib.Topology.Collar.Scalar` (C5-N21a) -/
+#check @Collar.supported_scalar_homeomorph
+#print axioms Collar.supported_scalar_homeomorph
+/-! ## `Lib.Topology.Gluing.DiagramComparison` (C5-N21b) -/
+#check @Collar.supported_regluing
+#print axioms Collar.supported_regluing
+/-! ## `Lib.Topology.Gluing.EndComparison` (C5-N28 helper) -/
+#check @ComplexGeometry.CuspFilling.compare_capped_completions
+#print axioms ComplexGeometry.CuspFilling.compare_capped_completions
