@@ -15959,3 +15959,72 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.leraySpectralObjectIso
 #check @ComplexGeometry.CuspFilling.topological_invariants
 #print axioms ComplexGeometry.CuspFilling.topological_invariants
+
+/-! ## `Lib.Geometry.Complex.Meromorphic.AlgebraicDimension` (C5-N33) -/
+
+#check @ComplexGeometry.Meromorphic.HolomorphicOnOpen
+#print axioms ComplexGeometry.Meromorphic.HolomorphicOnOpen
+#check @ComplexGeometry.Meromorphic.Representative
+#print axioms ComplexGeometry.Meromorphic.Representative
+#check @ComplexGeometry.Meromorphic.Representative.mk
+#print axioms ComplexGeometry.Meromorphic.Representative.mk
+#check @ComplexGeometry.Meromorphic.Representative.domain
+#print axioms ComplexGeometry.Meromorphic.Representative.domain
+#check @ComplexGeometry.Meromorphic.Representative.dense
+#print axioms ComplexGeometry.Meromorphic.Representative.dense
+#check @ComplexGeometry.Meromorphic.Representative.value
+#print axioms ComplexGeometry.Meromorphic.Representative.value
+#check @ComplexGeometry.Meromorphic.Representative.holomorphic
+#print axioms ComplexGeometry.Meromorphic.Representative.holomorphic
+#check @ComplexGeometry.Meromorphic.Representative.local_fraction
+#print axioms ComplexGeometry.Meromorphic.Representative.local_fraction
+#check @ComplexGeometry.Meromorphic.Same
+#print axioms ComplexGeometry.Meromorphic.Same
+#check @ComplexGeometry.Meromorphic.representativeSetoid
+#print axioms ComplexGeometry.Meromorphic.representativeSetoid
+#check @ComplexGeometry.Meromorphic.FunctionField
+#print axioms ComplexGeometry.Meromorphic.FunctionField
+#check @ComplexGeometry.Meromorphic.classOf
+#print axioms ComplexGeometry.Meromorphic.classOf
+#check @ComplexGeometry.Meromorphic.classOf_eq_iff
+#print axioms ComplexGeometry.Meromorphic.classOf_eq_iff
+#check @ComplexGeometry.Meromorphic.constantRepresentative
+#print axioms ComplexGeometry.Meromorphic.constantRepresentative
+#check @ComplexGeometry.Meromorphic.RepresentsOn
+#print axioms ComplexGeometry.Meromorphic.RepresentsOn
+#check @ComplexGeometry.Meromorphic.functionField
+#print axioms ComplexGeometry.Meromorphic.functionField
+#check @ComplexGeometry.Meromorphic.functionFieldAlgebra
+#print axioms ComplexGeometry.Meromorphic.functionFieldAlgebra
+#check @ComplexGeometry.Meromorphic.algebraMap_eq_constant
+#print axioms ComplexGeometry.Meromorphic.algebraMap_eq_constant
+#check @ComplexGeometry.Meromorphic.add_representation
+#print axioms ComplexGeometry.Meromorphic.add_representation
+#check @ComplexGeometry.Meromorphic.mul_representation
+#print axioms ComplexGeometry.Meromorphic.mul_representation
+#check @ComplexGeometry.Meromorphic.neg_representation
+#print axioms ComplexGeometry.Meromorphic.neg_representation
+#check @ComplexGeometry.Meromorphic.inv_representation
+#print axioms ComplexGeometry.Meromorphic.inv_representation
+#check @ComplexGeometry.Meromorphic.algebraicDimension
+#print axioms ComplexGeometry.Meromorphic.algebraicDimension
+#check @ComplexGeometry.Meromorphic.sphereCoordinateRepresentative
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinateRepresentative
+#check @ComplexGeometry.Meromorphic.sphereMeromorphicCoordinate
+#print axioms ComplexGeometry.Meromorphic.sphereMeromorphicCoordinate
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_finite_value
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_finite_value
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_nonconstant
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_nonconstant
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_transcendental
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_transcendental
+#check @ComplexGeometry.Meromorphic.rationalPullback
+#print axioms ComplexGeometry.Meromorphic.rationalPullback
+#check @ComplexGeometry.Meromorphic.rationalPullback_X
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_X
+#check @ComplexGeometry.Meromorphic.rationalPullback_injective
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_injective
+#check @ComplexGeometry.Meromorphic.rationalPullback_fraction
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_fraction
+#check @ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence
+#print axioms ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence

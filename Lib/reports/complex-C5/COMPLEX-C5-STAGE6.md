@@ -341,6 +341,30 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.CategoryTheory.Sites.Leray.Homeomorph` — `Build completed successfully (8778 jobs).`
 - Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N33 — Meromorphic functions and algebraic dimension
+
+- Destination: new `Lib/Geometry/Complex/Meromorphic/AlgebraicDimension.lean`; namespace
+  `ComplexGeometry.Meromorphic`; recorded context (with its `set_option autoImplicit false`); recorded
+  imports plus `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient`, home of the frozen `complexCharts`
+  used in the recorded `HolomorphicOnOpen`.
+- Outputs: all 33 recorded names, verbatim.
+- Proof: agreement on common domains is transitive by density and continuity; sums, products and
+  negatives of representatives on the intersected domains, with local fractions `(a₁b₂ + a₂b₁)/(b₁b₂)`,
+  `a₁a₂/(b₁b₂)`, `-a/b` (a product of nowhere locally zero continuous functions is nowhere locally
+  zero). The identity theorem: on a convex open subset of `E` by restriction to complex lines and the
+  one-variable theorem (`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`), then on the
+  manifold in charts. On a connected manifold the set where a representative is locally zero is clopen,
+  so a nonzero class is nowhere locally zero and has an inverse on `{v ≠ 0}` with local fraction `b/a`.
+  The field axioms hold pointwise on common domains; `ℂ` acts by constants. For a nonconstant
+  holomorphic `f : X → ℙ¹`, `f = ∞` on no open set (identity theorem in the chart at `∞`), `f` is a
+  meromorphic function locally `1/(1/f)`; a polynomial relation would put `f` in a finite set on a
+  dense set, hence everywhere, so `f` would be constant; `ℂ(t) → ℳ(X)` is `RatFunc.liftAlgHom` of `aeval f`.
+- Warnings (recorded context): the recorded duplicate instance binders of `functionField` and
+  `sphereCoordinateRepresentative` (overlapping-instance lint) and an unused section instance on
+  `classOf_eq_iff`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Meromorphic.AlgebraicDimension` — `Build completed successfully (8732 jobs).`
+- Axioms: all 33 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated
