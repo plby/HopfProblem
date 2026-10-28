@@ -94,18 +94,28 @@ The earlier Done/Next/Blocked sections above are the historical packet state.
   signature/axiom probe pass. Commit: `21f45266`.
 
 - Item 3: all six imports already match; focused build 8777 jobs, 50 supplier checks,
-  70-module Lib closure with zero forbidden edges. Commit: this commit
-  (`Holomorphic graph and surface covering import certificates`).
+  70-module Lib closure with zero forbidden edges. Commit: `a4f46f57`.
+
+- Item 4: all six hygiene items accounted for; optional Hausdorff rewrite skipped because the
+  suggested lemma is absent. Five dead private declarations and thirteen supporting private
+  declarations preserved verbatim in Unused. All 140 GN public headers unchanged.
+  Commit: this commit (`Share graph matrix identities and preserve their auxiliary forms`).
+- Focused hygiene build: 8776 jobs; 145 importing checks pass. Comprehensive gate 10116 jobs;
+  chain 9715 jobs; auxiliary audits 9958 jobs. All axiom sets standard; zero sorryAx.
+- Census `38 <= 1648`; isolation greps empty; whitespace checks empty.
+- Closures unchanged: `mathoverflow_1973_of_native` 103200/0/0;
+  `native_form_dictionary` 11664/0/0; `nativeEvaluation_coordinates` 7990/0/0.
 
 ### In progress
 
-- Item 4: six hygiene items, followed by comprehensive gates and closure checks.
+- None. The amendment packet is complete.
 
 ### Next
 
-- Complete item 4; record final gate/closure lines and commit it.
-- Update this section before every commit. Logs/probes in the seat's `scratch/`.
+- Coordinator integration. K7/K8 recertification stays with the owning seats; no merge or push here.
+- Full evidence: receipt section “Amendment packet 2026-10-28 (ledger aed020d4…)”.
+  Reproducible probe/check scripts and logs live in this seat's `scratch/`.
 
 ### Blocked
 
-- None. No owner proposal applied. No new hypotheses.
+- None. No new Stage-5 return, owner proposal or hypothesis. The old N35 return is resolved.

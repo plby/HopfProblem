@@ -4349,3 +4349,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation
 #check @Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
+
+/-! ## The two presentations of the regular quotient base -/
+#check @Center.Native.regularBaseHomeo
+#print axioms Center.Native.regularBaseHomeo
+#check @Center.Native.regularMkOpen_eq
+#print axioms Center.Native.regularMkOpen_eq

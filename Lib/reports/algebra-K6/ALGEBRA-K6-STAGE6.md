@@ -762,7 +762,7 @@ RiemannSurface.essential_graph_invariant : ∀ (a : ℕ) (xi z : ℂ),
 
 ### Item 3 — six existing imports
 
-Commit: this item's commit, `Holomorphic graph and surface covering import certificates`.
+Commit: `a4f46f57` — `Holomorphic graph and surface covering import certificates`.
 No Lean source or import changed; signatures and consumer calls are unchanged.
 
 | Import | Recorded frontier / checked use |
@@ -788,3 +788,153 @@ Lib.Geometry.Complex.Surface.Covering Center.Native.Complex.GraphNormalization` 
 FREE destinations comprises 70 Lib modules, with zero forbidden imports. This count includes
 the destination modules and their entire Lib frontier, rather than just the six supplier roots.
 Scratch evidence: `item3-imports.json`, `item3-isolation.json`, `item3-probe.lean` and `.log`.
+
+### Item 4 — graph identities, topology documentation and audits
+
+Commit: this item's commit, `Share graph matrix identities and preserve their auxiliary forms`.
+Old → new signatures: unchanged for all 140 public GraphNormalization declarations, the topology
+definitions, `covering_hausdorff` and the N55 reuse names. The 140 headers match the frozen ledger
+and `146a7854` textually. All section contexts remain unchanged. Only private proof factoring and
+the order of `graph_metric_pairing` relative to its consumer change.
+
+The six hygiene items are accounted for individually:
+
+1. Added `#check @` and `#print axioms` for `Center.Native.regularBaseHomeo` and
+   `Center.Native.regularMkOpen_eq` in the Center audit.
+2. Moved the two K6 imports into the Complex geometry group of `Lib.lean`, immediately after
+   `PeriodPlane` and `Surface.Quotient`, respectively. Imported modules are unchanged.
+3. Retained `covering_hausdorff`: the suggested `IsCoveringMap.t2Space` does not exist in the
+   pinned Mathlib (also established by the freeze review). No speculative replacement was applied.
+4. Added local-instance usage notes to `pathCoverTopology` and `lineTopology`; their definitions,
+   reducibility and `attribute [local instance]` uses are unchanged.
+5. Consolidated the private graph algebra:
+   - Moved the existing general `map_ofReal_mul'` before its first consumer; all former
+     `map_ofReal_mul` calls use it.
+   - Moved the existing `weightedCross_det` before `weighted_locus` and reused it there,
+     removing the duplicate inline proof. It remains a live shared helper, so is not retired.
+   - Factored the repeated inverse-square-root rescaling into `inv_sqrt_abs_mul_self`, used
+     in both Hermitian diagonalization and real diagonal inertia.
+   - Put the original auxiliary pairing proof directly in the public `graph_metric_pairing`,
+     before `graph_metric`; the latter now calls the public name.
+   - Replaced `realChangeEquiv` and `matrixEquiv` uses by `Matrix.toLinearEquiv'` with
+     `Matrix.invertibleOfIsUnitDet`. The conjugation identity uses its defining matrix action.
+   The distinct complex/real positivity and holomorphic/smooth determinant proofs are left in
+   their recorded settings; no generalized field or calculus interface is introduced.
+6. Extended the module docstring through normalization, annihilators, block changes, real and
+   Hermitian algebra, complex structures, metrics and the weighted rank-two chart.
+
+Preservation: five retired landed private declarations moved verbatim to
+`Unused/Geometry/Complex/GraphNormalization.lean`, registered in `Unused.lean`:
+`map_ofReal_mul`, `realChangeEquiv`, `realChangeEquiv_apply`, `matrixEquiv`,
+`graph_metric_pairing_aux`. The thirteen private dependencies needed to compile their original
+proofs are copied verbatim there as well. They remain live in Lib and retain their existing names.
+No landed declaration is deleted or renamed. No temporary helper remains dead in Lib.
+The source file at `146a7854` has SHA-256
+`e6d3be6fa6da56a0dba26dd5c705e249e84ebe3bd6fc689c408946069c36b92d`;
+scratch `verbatim-moves.json` records the per-declaration hashes, and `check_hygiene.py` verifies
+all eighteen blocks byte for byte, including their adjoining docstrings.
+
+Consumer changes are exactly those private calls above and the `graph_metric` call to the
+public pairing theorem. No external public call changes. The owner's N46 cone-order proposal,
+N39 exports, native free-product recognition and all other recorded binders remain untouched.
+
+Focused build: `lake.sh build Lib.Geometry.Complex.GraphNormalization
+Lib.Geometry.Complex.Surface.Covering Unused.Geometry.Complex.GraphNormalization` →
+`Build completed successfully (8776 jobs).` The first compile caught one reversed conjugation
+rewrite, corrected without changing any signature. A separate importing probe checks all 140 GN
+public names plus the two topology defs, Hausdorff theorem and two N55 names: 145 checks, exit 0,
+all axiom lists within `[propext, Classical.choice, Quot.sound]`.
+
+N55 probe lines:
+
+```text
+Center.Native.regularBaseHomeo : ↑Center.Native.regularBase ≃ₜ ↥Center.Native.regularOpen
+'Center.Native.regularBaseHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Center.Native.regularMkOpen_eq : Center.Native.regularMkOpen = ⇑Center.Native.regularBaseHomeo ∘ Center.Native.regularMk
+'Center.Native.regularMkOpen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Actual N35 supplier signatures
+
+These already-landed FREE suppliers were source-checked and used above. The final independent
+`item1-suppliers.lean` import probe certifies their complete current types (exit 0); the
+BranchedCover results give the inverse theorem for the actual coarse atlas and the power-map
+obstruction, with no additional assumptions:
+
+```text
+@isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul : ∀ {E : Type u_1} [inst : TopologicalSpace E]
+  {G : Type u_2} [inst_1 : Group G] [inst_2 : MulAction G E] [ContinuousConstSMul G E] [ProperlyDiscontinuousSMul G E]
+  [LocallyCompactSpace E] [T2Space E] [IsCancelSMul G E], IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G E)) G
+ChartedSpace.locallyCompactSpace : ∀ (H : Type u_1) (M : Type u_2) [inst : TopologicalSpace H]
+  [inst_1 : TopologicalSpace M] [ChartedSpace H M] [LocallyCompactSpace H], LocallyCompactSpace M
+@ComplexGeometry.surface_quotient_holomorphic : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : T2Space S]
+  [inst_2 : SecondCountableTopology S] {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S]
+  [inst_5 : ContinuousConstSMul G S] [surfaceProper : ProperlyDiscontinuousSMul G S] (a : ComplexGeometry.Atlas ℂ S)
+  (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p),
+  ComplexGeometry.Hol a.charts (ComplexGeometry.surfaceQuotientAtlas a hG).charts (Quotient.mk (MulAction.orbitRel G S))
+@ComplexGeometry.liftGerm_curve_inverse : ∀ {X : Type u_1} [inst : TopologicalSpace X] {Y : Type u_2}
+  [inst_1 : TopologicalSpace Y] (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y)
+  (e : OpenPartialHomeomorph X Y),
+  ComplexGeometry.HolOn a.charts b.charts (↑e) e.source → ComplexGeometry.HolOn b.charts a.charts (↑e.symm) e.target
+@ComplexGeometry.liftGerm_power_not_inj : ∀ {m : ℕ}, 1 < m → ∀ {V : Set ℂ}, V ∈ nhds 0 → ¬Set.InjOn (fun w => w ^ m) V
+'ComplexGeometry.liftGerm_curve_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexGeometry.liftGerm_power_not_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+### Comprehensive gate and closure lines
+
+All commands use the guarded seat wrapper and exported git triple. The sequential runner
+`scratch/run-final-gates.sh` ends `ALL_GATES_PASS`, exit 0. Final source was unchanged during
+these gates; only this receipt and PROGRESS were completed afterward.
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10116 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` →
+  `Build completed successfully (9715 jobs).` Only the pre-existing sanctioned
+  `Challenge.lean:42:8` admission warning remains; that file is untouched.
+- `lake.sh build Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` →
+  `Build completed successfully (9958 jobs).`
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- Comprehensive audit: 8644 × `[propext, Classical.choice, Quot.sound]`,
+  261 × `[propext, Quot.sound]`, 55 × `[propext]`, 5 × `[Quot.sound]`, 42 axiom-free reports.
+  Auxiliary audits: 2734 × the three standard axioms, 53 × `[propext, Quot.sound]`,
+  15 × `[propext]`, 1 × `[propext, Classical.choice]`, 14 axiom-free reports.
+  Every printed axiom list is a subset of the permitted three; zero `sorryAx`.
+  Counts are emitted reports, not distinct declarations. Scratch `axiom-results.json` records
+  the complete parsed results, including all separate importing probes.
+- Isolation greps: zero forbidden imports for Lib/Shared/Center; Unused imports appear only in
+  `Unused/` and `Unused.lean`; the two FREE destinations name no project constant; no new code
+  under Hopf; no `sorry`/`axiom`/`opaque`/`native_decide` declarations in changed Lean files.
+- `git diff --check 146a7854 HEAD` and `git diff --check 146a7854` (including the final worktree)
+  are empty. All three frozen hashes remain unchanged. No package checkout mutation, wrapper
+  exit 99, re-clone, push or merge occurred.
+
+Exact closure output (`lake.sh env lean --run scripts/closure_count.lean` with modules
+`W4W1.NativeCircuit` and `Center.Native.Complex.GraphNormalization`):
+
+```text
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.GraphNormalization.native_form_dictionary: 11664 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.GraphNormalization.native_form_dictionary: 11664 constants, 0 from modules with prefix Hopf
+closure of Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates: 7990 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates: 7990 constants, 0 from modules with prefix Hopf
+```
+
+All three closure counts are unchanged from the landed receipt: **103200/0/0, 11664/0/0,
+7990/0/0**. The new N35 outputs do not enter these roots, and the binder/auxiliary-proof changes
+do not alter the form or evaluation dependencies. No closure change needs an exception.
+
+### Completion and handoff
+
+All four amendment items are complete. No new Stage-5 or earlier-stage return. The historical
+N35 return is resolved with the exact frozen hypotheses. The optional Hausdorff shortening was
+not applicable because the named Mathlib theorem is absent. K7/K8 supplier recertification and
+the owner's rank-1 proposal remain with their owners, outside this implementation packet.
+
+Commits: item 1 `79138083`; item 2 `21f45266`; item 3 `a4f46f57`; item 4 is the commit
+containing this completion section, `Share graph matrix identities and preserve their auxiliary forms`
+(the final seat message supplies its hash). The four commits each include their PROGRESS update.
+The only untracked seat input is `SEAT.md`, intentionally uncommitted.
+
+Model and effort: codex (GPT-6), xhigh. Emotional state: +85 — complete and verified.

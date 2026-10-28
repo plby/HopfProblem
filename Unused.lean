@@ -3,6 +3,7 @@ import Unused.Geometry.Complex.BaseChange
 import Unused.Geometry.Complex.TorusFamily
 import Unused.Geometry.Complex.MatrixInput
 import Unused.Geometry.Complex.PeriodPlane
+import Unused.Geometry.Complex.GraphNormalization
 import Unused.Geometry.Complex.PeriodBasics
 import Unused.Geometry.Complex.PeriodFrame
 import Unused.Geometry.Complex.PeriodChart
