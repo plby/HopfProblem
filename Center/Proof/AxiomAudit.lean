@@ -2567,3 +2567,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_shear
 #check @Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
 #print axioms Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B30) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizeOpen
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizeOpen
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizeOpen_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizeOpen_point
+#check @Center.Native.Algebra.SmoothFillingGauge.openShear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.openShear
+#check @Center.Native.Algebra.SmoothFillingGauge.openShear_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.openShear_point
+#check @Center.Native.Algebra.SmoothFillingGauge.open_comparisons_base
+#print axioms Center.Native.Algebra.SmoothFillingGauge.open_comparisons_base
+#check @Center.Native.Algebra.SmoothFillingGauge.residueEnd
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueEnd
+#check @Center.Native.Algebra.SmoothFillingGauge.residueEnd_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueEnd_point
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry

@@ -881,8 +881,41 @@ private theorem residueCollar_projection (r₁ r₂ : ℤ) (q : ((Fin 4 → ℝ)
   rw [residueCollar_point]
   rfl
 
-private theorem contMDiff_residueCollar (r₁ r₂ : ℤ) :
-    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞ (residueCollar r₁ r₂) := by
+/-- An open embedding that is smooth with smooth inverse on its image is a local
+diffeomorphism. -/
+private theorem isLocalDiffeomorph_of_isOpenEmbedding {E H M E' H' N : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    [TopologicalSpace N] [ChartedSpace H' N] [Nonempty M] {I : ModelWithCorners ℝ E H}
+    {J : ModelWithCorners ℝ E' H'} {f : M → N} (hf : IsOpenEmbedding f)
+    (hs : ContMDiff I J ∞ f) (hi : ContMDiffOn J I ∞ (hf.toOpenPartialHomeomorph f).symm
+      (Set.range f)) : IsLocalDiffeomorph I J ∞ f := by
+  set e := hf.toOpenPartialHomeomorph f with he
+  let Φ : PartialDiffeomorph I J M N ∞ :=
+    { toPartialEquiv := e.toPartialEquiv
+      open_source := e.open_source
+      open_target := e.open_target
+      contMDiffOn_toFun := hs.contMDiffOn
+      contMDiffOn_invFun := by
+        change ContMDiffOn J I ∞ e.symm e.target
+        rw [he, hf.toOpenPartialHomeomorph_target]
+        exact hi }
+  intro x
+  refine ⟨Φ, ?_, fun _ _ => rfl⟩
+  change x ∈ e.source
+  rw [he, hf.toOpenPartialHomeomorph_source]
+  trivial
+
+/-- A map out of the residue boundary times the collar is smooth when its lift to
+`(ℝ⁴ × ℝ) × (0,1)` is. -/
+private theorem contMDiff_boundary_of_lift (r₁ r₂ : ℤ) {F H N : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
+    (J : ModelWithCorners ℝ F H) (g : ResidueBoundary r₁ r₂ × Collar → N)
+    (G : ((Fin 4 → ℝ) × ℝ) × Collar → N)
+    (hG : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) J ∞ G)
+    (hg : ∀ q : ((Fin 4 → ℝ) × ℝ) × Collar,
+      g (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ q.1.1) q.1.2, q.2) = G q) :
+    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) J ∞ g := by
   rintro ⟨z, r⟩
   obtain ⟨p₀, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift r₁ r₂) z
   have hloc := (nativeData.total_smooth (residueCuspShift r₁ r₂)).2 p₀
@@ -894,8 +927,7 @@ private theorem contMDiff_residueCollar (r₁ r₂ : ℤ) :
     (hloc.localInverse_contMDiffAt.comp
       (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r)
       contMDiffAt_fst).prodMk contMDiffAt_snd
-  have h := ((ToricCap.contMDiff_capMk.comp (contMDiff_tubeLift r₁ r₂)).contMDiffAt).comp _ hL
-  refine h.congr_of_eventuallyEq ?_
+  refine ((hG.contMDiffAt).comp _ hL).congr_of_eventuallyEq ?_
   have hmem : (L.source ×ˢ (Set.univ : Set Collar)) ∈
       𝓝 (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r) :=
     (L.open_source.prod isOpen_univ).mem_nhds ⟨hloc.localInverse_mem_source, trivial⟩
@@ -903,9 +935,13 @@ private theorem contMDiff_residueCollar (r₁ r₂ : ℤ) :
   obtain ⟨w₁, w₂⟩ := w
   have hw₁ := hloc.localInverse_right_inv hw.1
   simp only [Function.comp_apply]
-  rw [← residueCollar_projection]
-  exact congrArg (fun z => residueCollar r₁ r₂ (z, w₂)) hw₁.symm
+  rw [← hg]
+  exact congrArg (fun z => g (z, w₂)) hw₁.symm
 
+private theorem contMDiff_residueCollar (r₁ r₂ : ℤ) :
+    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞ (residueCollar r₁ r₂) :=
+  contMDiff_boundary_of_lift r₁ r₂ _ _ (ToricCap.capMk ∘ tubeLift r₁ r₂)
+    (ToricCap.contMDiff_capMk.comp (contMDiff_tubeLift r₁ r₂)) (residueCollar_projection r₁ r₂)
 
 private theorem residueCollar_isOpenEmbedding (r₁ r₂ : ℤ) : IsOpenEmbedding (residueCollar r₁ r₂) :=
   ToricCap.collar_isOpenEmbedding.comp
@@ -1034,23 +1070,9 @@ theorem residue_collar_geometry (r₁ r₂ : ℤ) :
       filter_upwards [hnear] with y hy
       exact (hsymm y hy.1 hy.2).2
     exact h1.prodMk h2
-  let Φ : PartialDiffeomorph ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace))
-      (ResidueBoundary r₁ r₂ × Collar) ToricCap.Cap ∞ :=
-    { toPartialEquiv := e.toPartialEquiv
-      open_source := e.open_source
-      open_target := e.open_target
-      contMDiffOn_toFun := (contMDiff_residueCollar r₁ r₂).contMDiffOn
-      contMDiffOn_invFun := by
-        have ht : e.target = ToricCap.torusPart := by
-          rw [he, hemb.toOpenPartialHomeomorph_target, hrange]
-        change ContMDiffOn _ _ ∞ e.symm e.target
-        rw [ht]
-        exact hinv }
-  intro x
-  refine ⟨Φ, ?_, fun _ _ => rfl⟩
-  change x ∈ e.source
-  rw [he, hemb.toOpenPartialHomeomorph_source]
-  trivial
+  refine isLocalDiffeomorph_of_isOpenEmbedding hemb (contMDiff_residueCollar r₁ r₂) ?_
+  rw [hrange]
+  exact hinv
 
 /-- Along the collar the cap height is `exp (log r + 2πi s)`. -/
 theorem residue_collar_height (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
@@ -1066,5 +1088,522 @@ theorem residue_lift_word (r₁ r₂ : ℤ) :
   have h : (residueData r₁ r₂).linRepReal a₀ = M₀ℝ := paperData_linRepReal_a₀
   rw [LatticeData.cuspShift, LatticeData.productShift, h, residueCuspShift, add_comm]
   rfl
+
+/-! ### The open shear comparison and the residue cusp end -/
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+attribute [local instance] _root_.MappingTorus.LatticeModel.Data.totalChartedSpace
+
+/-- The fibrewise linear map `(b, x) ↦ (b, S x)` of `ℍ × ℝ⁴`. -/
+private def totalLinear (S T : M4) (hST : S * T = 1) (hTS : T * S = 1) : Total 4 ≃ₜ Total 4 :=
+  (Homeomorph.refl UpperHalfPlane).prodCongr (linearHomeo S T hST hTS)
+
+private theorem totalLinear_apply (S T : M4) (hST : S * T = 1) (hTS : T * S = 1) (p : Total 4) :
+    totalLinear S T hST hTS p = (p.1, (realMat S).mulVec p.2) := rfl
+
+private theorem totalLinear_symm_apply (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
+    (p : Total 4) : (totalLinear S T hST hTS).symm p = (p.1, (realMat T).mulVec p.2) := rfl
+
+private theorem realMat_mulVec_cancel (S T : M4) (hST : S * T = 1) (x : E 4) :
+    (realMat S).mulVec ((realMat T).mulVec x) = x := by
+  rw [Matrix.mulVec_mulVec, ← realMat_mul, hST, realMat_one, Matrix.one_mulVec]
+
+private theorem realVec_nsmul (k : ℕ) (l : Fin 4 → ℤ) : realVec (k • l) = (k : ℝ) • realVec l := by
+  funext i; simp [realVec]
+
+/-- Conjugation by a fibrewise integral linear map intertwining the monodromies and moving the
+finite vectors by multiples of their orders maps the deck group into the deck group. -/
+private theorem conj_mem_deckGroup {D D' : LatticeData 4} (S T : M4) (hST : S * T = 1)
+    (hTS : T * S = 1) (h₁ : S * D.A₁ = D'.A₁ * S) (h₂ : S * D.A₂ = D'.A₂ * S)
+    (l₁ l₂ : Fin 4 → ℤ) (hv₁ : S.mulVec D.v₁ = D'.v₁ + 3 • l₁)
+    (hv₂ : S.mulVec D.v₂ = D'.v₂ + 4 • l₂) {g : Total 4 ≃ₜ Total 4} (hg : g ∈ D.DeckGroup) :
+    totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup := by
+  set Φ := totalLinear S T hST hTS with hΦ
+  have hlift : ∀ (A A' : M4) (v v' l : Fin 4 → ℤ) (k : ℕ) (hk : (k : ℝ) ≠ 0),
+      S * A = A' * S → S.mulVec v = v' + k • l → ∀ x : E 4,
+      (realMat S).mulVec ((realMat A).mulVec ((realMat T).mulVec x) + (1 / (k : ℝ)) • realVec v) =
+        (realMat A').mulVec x + (1 / (k : ℝ)) • realVec v' + realVec l := by
+    intro A A' v v' l k hk hA hv x
+    rw [Matrix.mulVec_add, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← realMat_mul, ← realMat_mul,
+      hA, mul_assoc, hST, mul_one, Matrix.mulVec_smul, realMat_mulVec_realVec, hv, realVec_add,
+      realVec_nsmul, smul_add, smul_smul, one_div, inv_mul_cancel₀ hk, one_smul, add_assoc]
+  induction hg using Subgroup.closure_induction with
+  | mem x hx =>
+    rcases hx with ⟨l, rfl⟩ | hx
+    · have : Φ * translationHomeo l * Φ⁻¹ = translationHomeo (S.mulVec l) := by
+        refine Homeomorph.ext fun p => ?_
+        change Φ (translationHomeo l (Φ.symm p)) = _
+        rw [hΦ, totalLinear_symm_apply, translationHomeo_apply, totalLinear_apply,
+          translationHomeo_apply, Matrix.mulVec_add, realMat_mulVec_cancel S T hST,
+          realMat_mulVec_realVec]
+      rw [this]
+      exact D'.translationHomeo_mem _
+    · rcases hx with rfl | hx
+      · have : Φ * D.liftHomeo₁ * Φ⁻¹ = translationHomeo l₁ * D'.liftHomeo₁ := by
+          refine Homeomorph.ext fun p => ?_
+          change Φ (D.liftHomeo₁ (Φ.symm p)) = translationHomeo l₁ (D'.liftHomeo₁ p)
+          rw [hΦ, totalLinear_symm_apply, LatticeData.liftHomeo₁_apply, totalLinear_apply,
+            LatticeData.liftHomeo₁_apply, translationHomeo_apply]
+          refine Prod.ext rfl ?_
+          simp only [LatticeData.shift₁]
+          exact hlift _ _ _ _ _ 3 (by norm_num) h₁ hv₁ p.2
+        rw [this]
+        exact mul_mem (D'.translationHomeo_mem _) D'.liftHomeo₁_mem
+      · rw [Set.mem_singleton_iff] at hx
+        subst hx
+        have : Φ * D.liftHomeo₂ * Φ⁻¹ = translationHomeo l₂ * D'.liftHomeo₂ := by
+          refine Homeomorph.ext fun p => ?_
+          change Φ (D.liftHomeo₂ (Φ.symm p)) = translationHomeo l₂ (D'.liftHomeo₂ p)
+          rw [hΦ, totalLinear_symm_apply, LatticeData.liftHomeo₂_apply, totalLinear_apply,
+            LatticeData.liftHomeo₂_apply, translationHomeo_apply]
+          refine Prod.ext rfl ?_
+          simp only [LatticeData.shift₂]
+          exact hlift _ _ _ _ _ 4 (by norm_num) h₂ hv₂ p.2
+        rw [this]
+        exact mul_mem (D'.translationHomeo_mem _) D'.liftHomeo₂_mem
+  | one => simp
+  | mul x y _ _ hx hy =>
+    have : Φ * (x * y) * Φ⁻¹ = (Φ * x * Φ⁻¹) * (Φ * y * Φ⁻¹) := by group
+    rw [this]
+    exact mul_mem hx hy
+  | inv x _ hx =>
+    have : Φ * x⁻¹ * Φ⁻¹ = (Φ * x * Φ⁻¹)⁻¹ := by group
+    rw [this]
+    exact inv_mem hx
+
+
+/-- The map of open centers induced by a fibrewise linear map conjugating the deck groups. -/
+private def openMap (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
+    (hconj : ∀ g ∈ D.DeckGroup,
+      totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup) :
+    D.OpenCenter → D'.OpenCenter :=
+  Quotient.map' (totalLinear S T hST hTS) fun p q h => by
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp h
+    refine MulAction.mem_orbit_iff.mpr ⟨⟨_, hconj g g.2⟩, ?_⟩
+    change (totalLinear S T hST hTS * (g : Total 4 ≃ₜ Total 4) * (totalLinear S T hST hTS)⁻¹)
+      (totalLinear S T hST hTS q) = totalLinear S T hST hTS p
+    rw [← hg]
+    simp [LatticeData.deckGroup_smul_def]
+
+private theorem openMap_mk (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
+    (hconj : ∀ g ∈ D.DeckGroup,
+      totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup) (p : Total 4) :
+    openMap D D' S T hST hTS hconj (D.openCenterMk p) =
+      D'.openCenterMk (p.1, (realMat S).mulVec p.2) := rfl
+
+/-- The homeomorphism of open centers induced by an invertible fibrewise linear map conjugating
+the deck groups both ways. -/
+private def openHomeo (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
+    (hconj : ∀ g ∈ D.DeckGroup,
+      totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup)
+    (hconj' : ∀ g ∈ D'.DeckGroup,
+      totalLinear T S hTS hST * g * (totalLinear T S hTS hST)⁻¹ ∈ D.DeckGroup) :
+    D.OpenCenter ≃ₜ D'.OpenCenter where
+  toFun := openMap D D' S T hST hTS hconj
+  invFun := openMap D' D T S hTS hST hconj'
+  left_inv x := by
+    induction x using Quotient.inductionOn' with
+    | h p =>
+      change D.openCenterMk (p.1, (realMat T).mulVec ((realMat S).mulVec p.2)) = D.openCenterMk p
+      rw [realMat_mulVec_cancel T S hTS]
+  right_inv x := by
+    induction x using Quotient.inductionOn' with
+    | h p =>
+      change D'.openCenterMk (p.1, (realMat S).mulVec ((realMat T).mulVec p.2)) = D'.openCenterMk p
+      rw [realMat_mulVec_cancel S T hST]
+  continuous_toFun := (totalLinear S T hST hTS).continuous.quotient_map' _
+  continuous_invFun := (totalLinear T S hTS hST).continuous.quotient_map' _
+
+private theorem contMDiff_totalLinear (S T : M4) (hST : S * T = 1) (hTS : T * S = 1) :
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (totalLinear S T hST hTS) := by
+  rw [contMDiff_into_total_iff]
+  refine contMDiff_of_total (modelWithCornersSelf ℝ ModelSpace)
+    (G := fun w => tripleEquiv (w 0, fibreEquiv ((realMat S).mulVec (fibreEquiv.symm (w 1, w 2)))))
+    (ContDiff.contMDiff ?_).contMDiffOn fun p => ?_
+  · refine tripleEquiv.contDiff.comp ((contDiff_apply ℝ ℂ 0).prodMk ?_)
+    refine fibreEquiv.contDiff.comp ?_
+    refine (Matrix.mulVecLin (realMat S)).toContinuousLinearMap.contDiff.comp ?_
+    exact fibreEquiv.symm.contDiff.comp ((contDiff_apply ℝ ℂ 1).prodMk (contDiff_apply ℝ ℂ 2))
+  · simp only [Function.comp_apply, totalChart, totalLinear_apply, tripleEquiv_apply, Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Prod.mk.eta,
+      ContinuousLinearEquiv.symm_apply_apply]
+
+/-- The open-center map is smooth for the covering-quotient charts. -/
+private theorem contMDiff_openMap {D D' : LatticeData 4}
+    (hq : IsQuotientCoveringMap D.openCenterMk D.DeckGroup)
+    (hq' : IsQuotientCoveringMap D'.openCenterMk D'.DeckGroup)
+    (hG' : ∀ g : D'.DeckGroup,
+      ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (fun x : Total 4 => g • x))
+    (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
+    (hconj : ∀ g ∈ D.DeckGroup,
+      totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup) :
+    letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+    letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (openMap D D' S T hST hTS hconj) := by
+  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
+  exact CoveringQuotient.contMDiff_of_comp hq (𝓘(ℝ,ModelSpace)) ∞
+    ((CoveringQuotient.contMDiff_project hq' ∞ hG').comp (contMDiff_totalLinear S T hST hTS))
+
+private theorem shearMatrix_mul_neg (z : ℤ) : shearMatrix z * shearMatrix (-z) = 1 := by
+  rw [(native_shear z (-z) 0 0).1, add_neg_cancel]
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [shearMatrix]
+
+private theorem shearMatrix_neg_mul (z : ℤ) : shearMatrix (-z) * shearMatrix z = 1 := by
+  simpa using shearMatrix_mul_neg (-z)
+
+private theorem fillingVector_add_mul (i : Fin 2) (a m : ℤ) (k : ℕ) :
+    fillingVector i (a + k * m) = fillingVector i a + k • (m • deltaVector) := by
+  simp only [fillingVector]
+  rw [add_smul, add_assoc, mul_smul, natCast_zsmul]
+
+
+private theorem shear_conj (r₁ r₂ z : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData r₁ r₂).DeckGroup) :
+    totalLinear (shearMatrix z) (shearMatrix (-z)) (shearMatrix_mul_neg z) (shearMatrix_neg_mul z) *
+      g * (totalLinear (shearMatrix z) (shearMatrix (-z)) (shearMatrix_mul_neg z)
+        (shearMatrix_neg_mul z))⁻¹ ∈ (residueData (r₁-z) (r₂+z)).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (native_shear z 0 0 0).2.1 (native_shear z 0 0 0).2.2.1 0 0
+    (by rw [smul_zero, add_zero]; exact (shear_fillings z r₁ r₂).1)
+    (by rw [smul_zero, add_zero]; exact (shear_fillings z r₁ r₂).2) hg
+
+private theorem shear_conj_symm (r₁ r₂ z : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData (r₁-z) (r₂+z)).DeckGroup) :
+    totalLinear (shearMatrix (-z)) (shearMatrix z) (shearMatrix_neg_mul z) (shearMatrix_mul_neg z) *
+      g * (totalLinear (shearMatrix (-z)) (shearMatrix z) (shearMatrix_neg_mul z)
+        (shearMatrix_mul_neg z))⁻¹ ∈ (residueData r₁ r₂).DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (native_shear (-z) 0 0 0).2.1 (native_shear (-z) 0 0 0).2.2.1 0 0
+    (by
+      rw [smul_zero, add_zero]
+      refine ((shear_fillings (-z) (r₁-z) (r₂+z)).1).trans ?_
+      rw [sub_neg_eq_add, sub_add_cancel]; rfl)
+    (by
+      rw [smul_zero, add_zero]
+      refine ((shear_fillings (-z) (r₁-z) (r₂+z)).2).trans ?_
+      rw [add_neg_cancel_right]; rfl) hg
+
+/-- The open shear `[b, x] ↦ [b, S_z x]` from the residues `(r₁, r₂)` to `(r₁ - z, r₂ + z)`. -/
+def openShear (r₁ r₂ z : ℤ) :
+  (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+    (residueData (r₁-z) (r₂+z)).OpenCenter :=
+  { toEquiv := (openHomeo (residueData r₁ r₂) (residueData (r₁-z) (r₂+z)) (shearMatrix z)
+      (shearMatrix (-z)) (shearMatrix_mul_neg z) (shearMatrix_neg_mul z)
+      (fun _ hg => shear_conj r₁ r₂ z hg) (fun _ hg => shear_conj_symm r₁ r₂ z hg)).toEquiv
+    contMDiff_toFun := contMDiff_openMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residueHypotheses (r₁-z) (r₂+z)).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => shear_conj r₁ r₂ z hg)
+    contMDiff_invFun := contMDiff_openMap (residueHypotheses (r₁-z) (r₂+z)).isQuotientCoveringMap
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => shear_conj_symm r₁ r₂ z hg) }
+
+theorem openShear_point (r₁ r₂ z : ℤ) (b : UpperHalfPlane) (x : Fin 4 → ℝ) :
+  openShear r₁ r₂ z ((residueData r₁ r₂).openCenterMk (b,x))=
+    (residueData (r₁-z) (r₂+z)).openCenterMk (b,(realMat (shearMatrix z)).mulVec x) := rfl
+
+private theorem normalize_conj (r₁ r₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ (residueData r₁ r₂).DeckGroup) :
+    totalLinear (shearMatrix (4*r₁+3*r₂)) (shearMatrix (-(4*r₁+3*r₂)))
+      (shearMatrix_mul_neg _) (shearMatrix_neg_mul _) * g *
+      (totalLinear (shearMatrix (4*r₁+3*r₂)) (shearMatrix (-(4*r₁+3*r₂)))
+        (shearMatrix_mul_neg _) (shearMatrix_neg_mul _))⁻¹ ∈ paperData.DeckGroup :=
+  conj_mem_deckGroup _ _ _ _ (native_shear _ 0 0 0).2.1 (native_shear _ 0 0 0).2.2.1
+    ((-(r₁+r₂)) • deltaVector) ((r₁+r₂) • deltaVector)
+    (by
+      refine ((shear_fillings _ r₁ r₂).1).trans ?_
+      rw [show r₁ - (4*r₁+3*r₂) = 0 + ((3:ℕ):ℤ) * (-(r₁+r₂)) by push_cast; ring,
+        fillingVector_add_mul]
+      simp [fillingVector])
+    (by
+      refine ((shear_fillings _ r₁ r₂).2).trans ?_
+      rw [show r₂ + (4*r₁+3*r₂) = 0 + ((4:ℕ):ℤ) * (r₁+r₂) by push_cast; ring,
+        fillingVector_add_mul]
+      simp [fillingVector]) hg
+
+private theorem normalize_conj_symm (r₁ r₂ : ℤ) {g : Total 4 ≃ₜ Total 4}
+    (hg : g ∈ paperData.DeckGroup) :
+    totalLinear (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix (4*r₁+3*r₂))
+      (shearMatrix_neg_mul _) (shearMatrix_mul_neg _) * g *
+      (totalLinear (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix (4*r₁+3*r₂))
+        (shearMatrix_neg_mul _) (shearMatrix_mul_neg _))⁻¹ ∈ (residueData r₁ r₂).DeckGroup := by
+  have h₀ : ∀ i : Fin 2, (if i = 0 then v₁ else v₂) = fillingVector i 0 := fun i => by
+    simp [fillingVector]
+  refine conj_mem_deckGroup _ _ _ _ (native_shear _ 0 0 0).2.1 (native_shear _ 0 0 0).2.2.1
+    ((r₁+r₂) • deltaVector) ((-(r₁+r₂)) • deltaVector) ?_ ?_ hg
+  · refine (congrArg _ (h₀ 0)).trans (((shear_fillings _ 0 0).1).trans ?_)
+    rw [show (0:ℤ) - -(4*r₁+3*r₂) = r₁ + ((3:ℕ):ℤ) * (r₁+r₂) by push_cast; ring,
+      fillingVector_add_mul]
+    rfl
+  · refine (congrArg _ (h₀ 1)).trans (((shear_fillings _ 0 0).2).trans ?_)
+    rw [show (0:ℤ) + -(4*r₁+3*r₂) = r₂ + ((4:ℕ):ℤ) * (-(r₁+r₂)) by push_cast; ring,
+      fillingVector_add_mul]
+    rfl
+
+/-- The normalizing shear `[b, x] ↦ [b, S_{4r₁+3r₂} x]` onto the native open center. -/
+def normalizeOpen (r₁ r₂ : ℤ) :
+  (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ OpenCenter :=
+  { toEquiv := (openHomeo (residueData r₁ r₂) paperData (shearMatrix (4*r₁+3*r₂))
+      (shearMatrix (-(4*r₁+3*r₂))) (shearMatrix_mul_neg _) (shearMatrix_neg_mul _)
+      (fun _ hg => normalize_conj r₁ r₂ hg) (fun _ hg => normalize_conj_symm r₁ r₂ hg)).toEquiv
+    contMDiff_toFun := contMDiff_openMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      isQuotientCoveringMap_openCenterMk contMDiff_deck_smul _ _ _ _
+      (fun _ hg => normalize_conj r₁ r₂ hg)
+    contMDiff_invFun := contMDiff_openMap isQuotientCoveringMap_openCenterMk
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _ _ _ _
+      (fun _ hg => normalize_conj_symm r₁ r₂ hg) }
+
+theorem normalizeOpen_point (r₁ r₂ : ℤ) (b : UpperHalfPlane) (x : Fin 4 → ℝ) :
+  normalizeOpen r₁ r₂ ((residueData r₁ r₂).openCenterMk (b,x))=
+    openCenterMk (b,(realMat (shearMatrix (4*r₁+3*r₂))).mulVec x) := rfl
+
+/-- Both comparisons cover the identity of the base orbifold. -/
+theorem open_comparisons_base (r₁ r₂ z : ℤ) :
+  (∀ x, (residueData (r₁-z) (r₂+z)).baseProjection (openShear r₁ r₂ z x)=
+    (residueData r₁ r₂).baseProjection x) ∧
+  ∀ x, baseProjection (normalizeOpen r₁ r₂ x)=(residueData r₁ r₂).baseProjection x := by
+  refine ⟨fun x => ?_, fun x => ?_⟩
+  · obtain ⟨⟨b, y⟩, rfl⟩ := Quotient.mk_surjective x
+    change (residueData (r₁-z) (r₂+z)).baseProjection
+      (openShear r₁ r₂ z ((residueData r₁ r₂).openCenterMk (b, y))) =
+      (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (b, y))
+    rw [openShear_point, LatticeData.baseProjection_mk, LatticeData.baseProjection_mk]
+  · obtain ⟨⟨b, y⟩, rfl⟩ := Quotient.mk_surjective x
+    change baseProjection (normalizeOpen r₁ r₂ ((residueData r₁ r₂).openCenterMk (b, y))) =
+      (residueData r₁ r₂).baseProjection ((residueData r₁ r₂).openCenterMk (b, y))
+    rw [normalizeOpen_point, LatticeData.baseProjection_mk]
+    exact LatticeData.baseProjection_mk paperData _
+
+
+private theorem realMat_shear_mulVec (z : ℤ) (x : Fin 4 → ℝ) :
+    (realMat (shearMatrix z)).mulVec x = ![x 0, x 1, x 2, x 3 - z * x 0] := by
+  funext i
+  fin_cases i <;> simp [realMat, shearMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  ring
+
+/-- The shear `S_z` as a self-intertwiner of the native lattice datum. -/
+private def shearIntertwiner (z : ℤ) :
+    _root_.MappingTorus.LatticeModel.Data.Intertwiner nativeData nativeData where
+  realMap := LinearEquiv.toContinuousLinearEquiv
+    { toLinearMap := Matrix.mulVecLin (realMat (shearMatrix z))
+      invFun := (realMat (shearMatrix (-z))).mulVec
+      left_inv := fun x => realMat_mulVec_cancel _ _ (shearMatrix_neg_mul z) x
+      right_inv := fun x => realMat_mulVec_cancel _ _ (shearMatrix_mul_neg z) x }
+  latticeMap :=
+    { toFun := fun x => ⟨(realMat (shearMatrix z)).mulVec x, by
+        obtain ⟨l, hl⟩ := (mem_integerLattice _).mp x.2
+        have hx : (x : Fin 4 → ℝ) = realVec l := funext hl
+        refine (mem_integerLattice _).mpr ⟨(shearMatrix z).mulVec l, fun i => ?_⟩
+        rw [hx, realMat_mulVec_realVec]; rfl⟩
+      invFun := fun x => ⟨(realMat (shearMatrix (-z))).mulVec x, by
+        obtain ⟨l, hl⟩ := (mem_integerLattice _).mp x.2
+        have hx : (x : Fin 4 → ℝ) = realVec l := funext hl
+        refine (mem_integerLattice _).mpr ⟨(shearMatrix (-z)).mulVec l, fun i => ?_⟩
+        rw [hx, realMat_mulVec_realVec]; rfl⟩
+      map_add' := fun x y => Subtype.ext (by
+        change (realMat (shearMatrix z)).mulVec ((x + y : integerLattice) : Fin 4 → ℝ) =
+          (realMat (shearMatrix z)).mulVec x + (realMat (shearMatrix z)).mulVec y
+        rw [Submodule.coe_add, Matrix.mulVec_add])
+      map_smul' := fun a x => Subtype.ext (by
+        change (realMat (shearMatrix z)).mulVec ((a • x : integerLattice) : Fin 4 → ℝ) =
+          a • (realMat (shearMatrix z)).mulVec x
+        rw [Submodule.coe_smul, Matrix.mulVec_smul])
+      left_inv := fun x => Subtype.ext (realMat_mulVec_cancel _ _ (shearMatrix_neg_mul z) x)
+      right_inv := fun x => Subtype.ext (realMat_mulVec_cancel _ _ (shearMatrix_mul_neg z) x) }
+  latticeMap_apply := fun _ => rfl
+  commute := fun x => by
+    change (realMat (shearMatrix z)).mulVec (realMonodromy x) =
+      realMonodromy ((realMat (shearMatrix z)).mulVec x)
+    rw [realMonodromy_apply, realMonodromy_apply, M₀ℝ_mulVec, M₀ℝ_mulVec, realMat_shear_mulVec,
+      realMat_shear_mulVec]
+    funext i
+    fin_cases i <;> simp
+    ring
+
+/-- The normalizing shear moves the residue cusp shift to `c₀`. -/
+private theorem shear_residueCuspShift (r₁ r₂ : ℤ) :
+    (realMat (shearMatrix (4*r₁+3*r₂))).mulVec (residueCuspShift r₁ r₂) = paperData.cuspShift := by
+  rw [← residue_cusp_shift_shear, (residue_cusp_shift_formula _ _).1]
+  have : (((r₁ - (4*r₁+3*r₂) : ℤ) : ℝ) / 3 + ((r₂ + (4*r₁+3*r₂) : ℤ) : ℝ) / 4) = 0 := by
+    push_cast; ring
+  rw [this, zero_smul, sub_zero]
+
+private theorem boundaryShear_mem (r₁ r₂ : ℤ) :
+    (shearIntertwiner (4*r₁+3*r₂)).realMap (residueCuspShift r₁ r₂) + 0 -
+      nativeData.monodromy 0 - paperData.cuspShift ∈ nativeData.lattice := by
+  convert zero_mem nativeData.lattice using 1
+  rw [map_zero, add_zero, sub_zero]
+  exact sub_eq_zero.mpr (shear_residueCuspShift r₁ r₂)
+
+/-- The identification `[x, s] ↦ [S x, s]` of the residue boundary with `A_{M₀, c₀}`. -/
+private def boundaryShear (r₁ r₂ : ℤ) :
+    ResidueBoundary r₁ r₂ ≃ₜ nativeData.Total paperData.cuspShift :=
+  (shearIntertwiner (4*r₁+3*r₂)).affineConjugacy (residueCuspShift r₁ r₂) paperData.cuspShift 0
+    (boundaryShear_mem r₁ r₂)
+
+private theorem cuspEnd_mk (y : Fin 4 → ℝ) (s : ℝ) (t : Collar) :
+    toricCusp.toCuspCapData.cuspEnd (Quotient.mk'' (toTorus y, s), t) =
+      openCenterMk (horoPoint (1/2) (by norm_num) s t, y) := by
+  have h := cuspEnd_cuspEndHomeo (1/2) (by norm_num) (horoCoordInv (1/2) (by norm_num) ((y, s), t))
+  rw [cuspEndHomeo_apply, cuspEndParamQuot_mk, cuspEndParam, Function.comp_apply, horoCoord_apply,
+    horoCoordFun_horoCoordInv] at h
+  exact h
+
+/-- The cusp end of the residue open center. -/
+def residueEnd (r₁ r₂ : ℤ) : ResidueBoundary r₁ r₂ × Collar → (residueData r₁ r₂).OpenCenter :=
+  (normalizeOpen r₁ r₂).symm ∘ toricCusp.toCuspCapData.cuspEnd ∘
+    ((boundaryShear r₁ r₂).trans nativeHomeomorph).prodCongr (Homeomorph.refl Collar)
+
+theorem residueEnd_point (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+  residueEnd r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s,r)=
+    (residueData r₁ r₂).openCenterMk (horoPoint (1/2) (by norm_num) s r,x) := by
+  change (normalizeOpen r₁ r₂).symm (toricCusp.toCuspCapData.cuspEnd (nativeHomeomorph
+    ((shearIntertwiner (4*r₁+3*r₂)).affineConjugacy (residueCuspShift r₁ r₂) paperData.cuspShift 0
+      (boundaryShear_mem r₁ r₂) (nativeData.point _ (integerLattice.mkQ x) s)), r)) = _
+  rw [MappingTorus.LatticeModel.Data.Intertwiner.affineConjugacy_mk]
+  rw [MappingTorus.LatticeModel.Data.Intertwiner.fibreMap_mk, map_zero, add_zero]
+  erw [nativeHomeomorph_mk, fibreCoordinates_mk, cuspEnd_mk]
+  rw [show openCenterMk (horoPoint (1/2) (by norm_num) s r,
+      (shearIntertwiner (4*r₁+3*r₂)).realMap x) =
+      normalizeOpen r₁ r₂ ((residueData r₁ r₂).openCenterMk (horoPoint (1/2) (by norm_num) s r, x))
+      from (normalizeOpen_point r₁ r₂ _ x).symm, Diffeomorph.symm_apply_apply]
+
+
+/-- The lift `((x, s), r) ↦ (horoPoint s r, x)` of the residue end to `ℍ × ℝ⁴`. -/
+private def endLift (q : ((Fin 4 → ℝ) × ℝ) × Collar) : Total 4 :=
+  (horoPoint (1/2) (by norm_num) q.1.2 q.2, q.1.1)
+
+private theorem contMDiff_endLift :
+    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞ endLift := by
+  rw [contMDiff_into_total_iff]
+  have hval : ContMDiff (𝓘(ℝ,ℝ)) (𝓘(ℝ,ℝ)) ∞ (Subtype.val : Collar → ℝ) :=
+    contMDiff_subtype_val (U := (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  have hin : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,((Fin 4 → ℝ) × ℝ) × ℝ)) ∞
+      (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => (q.1, (q.2 : ℝ))) :=
+    ContMDiff.prodMk_space (contMDiff_fst : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞ (Prod.fst : ((Fin 4 → ℝ) × ℝ) × Collar → (Fin 4 → ℝ) × ℝ))
+      (hval.comp contMDiff_snd)
+  have harg : ContDiffOn ℝ ∞ (fun q : ((Fin 4 → ℝ) × ℝ) × ℝ =>
+      (((q.1.2 / 2 : ℝ) : ℂ) + (((1/2) / q.2 : ℝ) : ℂ) * Complex.I)) {q | 0 < q.2} := by
+    refine ContDiffOn.add (Complex.ofRealCLM.contDiff.comp ?_).contDiffOn
+      ((Complex.ofRealCLM.contDiff.comp_contDiffOn
+        (contDiffOn_const.div contDiffOn_snd fun q hq => (ne_of_gt hq))).mul contDiffOn_const)
+    exact (contDiff_snd.comp contDiff_fst).div_const _
+  have hG : ContDiffOn ℝ ∞ (fun q : ((Fin 4 → ℝ) × ℝ) × ℝ =>
+      tripleEquiv (UpperHalfPlane.mobius cuspCoordMat⁻¹
+        (((q.1.2 / 2 : ℝ) : ℂ) + (((1/2) / q.2 : ℝ) : ℂ) * Complex.I), fibreEquiv q.1.1))
+      {q | 0 < q.2} := by
+    refine tripleEquiv.contDiff.comp_contDiffOn (ContDiffOn.prodMk ?_ ?_)
+    · refine (UpperHalfPlane.contDiffOn_mobius cuspCoordMat⁻¹).comp harg fun q hq => ?_
+      show 0 < (((q.1.2 / 2 : ℝ) : ℂ) + (((1/2) / q.2 : ℝ) : ℂ) * Complex.I).im
+      simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
+        Complex.I_im, mul_one, Complex.I_re, mul_zero, add_zero, zero_add]
+      exact div_pos (by norm_num) hq
+    · exact (fibreEquiv.contDiff.comp (contDiff_fst.comp contDiff_fst)).contDiffOn
+  refine (hG.contMDiffOn.comp_contMDiff hin fun q => q.2.2.1).congr fun q => ?_
+  simp only [Function.comp_apply, endLift, totalChart, ToricCap.coe_horoPoint]
+
+private theorem residueEnd_isOpenEmbedding (r₁ r₂ : ℤ) : IsOpenEmbedding (residueEnd r₁ r₂) :=
+  (normalizeOpen r₁ r₂).symm.toHomeomorph.isOpenEmbedding.comp
+    (toricCusp.toCuspCapData.cuspEnd_isOpenEmbedding.comp
+      (((boundaryShear r₁ r₂).trans nativeHomeomorph).prodCongr
+        (Homeomorph.refl Collar)).isOpenEmbedding)
+
+/-- The horocyclic coordinates of a horoball point give a section of the residue end. -/
+private theorem residueEnd_horoParam (r₁ r₂ : ℤ) {p : Total 4} (hp : p.1 ∈ horoball (1/2)) :
+    ∃ h : 0 < (ToricCap.horoParam (1/2) p).2.2 ∧ (ToricCap.horoParam (1/2) p).2.2 < 1,
+      residueEnd r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂)
+        (integerLattice.mkQ (ToricCap.horoParam (1/2) p).1) (ToricCap.horoParam (1/2) p).2.1,
+        ⟨_, h⟩) = (residueData r₁ r₂).openCenterMk p := by
+  refine ⟨⟨div_pos (by norm_num) (UpperHalfPlane.im_pos _),
+    (div_lt_one (UpperHalfPlane.im_pos _)).mpr hp⟩, ?_⟩
+  rw [residueEnd_point]
+  exact congrArg _ (congrArg Subtype.val (horoCoordInv_horoCoordFun (1/2) (by norm_num) ⟨p, hp⟩))
+
+/-- The cusp end of the residue open center is an open embedding and a local diffeomorphism,
+its boundary is compact, and its smaller ends are closed. -/
+theorem residue_end_geometry (r₁ r₂ : ℤ) :
+  IsOpenEmbedding (residueEnd r₁ r₂) ∧
+  IsLocalDiffeomorph ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+    (𝓘(ℝ,ModelSpace)) ∞ (residueEnd r₁ r₂) ∧
+  CompactSpace (ResidueBoundary r₁ r₂) ∧
+  ∀ b : ℝ, 0 < b → b < 1 →
+    IsClosed (residueEnd r₁ r₂ '' {q : ResidueBoundary r₁ r₂ × Collar | (q.2:ℝ) ≤ b}) := by
+  have hemb := residueEnd_isOpenEmbedding r₁ r₂
+  have hq := (residueHypotheses r₁ r₂).isQuotientCoveringMap
+  have hproj := CoveringQuotient.contMDiff_project hq ∞ (residue_deck_smooth r₁ r₂)
+  have hsmooth : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞
+      (residueEnd r₁ r₂) :=
+    contMDiff_boundary_of_lift r₁ r₂ _ _ ((residueData r₁ r₂).openCenterMk ∘ endLift)
+      (hproj.comp contMDiff_endLift) fun q => residueEnd_point r₁ r₂ _ _ _
+  have hSU : (residueData r₁ r₂).openCenterMk '' {p : Total 4 | p.1 ∈ horoball (1/2)} =
+      Set.range (residueEnd r₁ r₂) := by
+    ext y
+    constructor
+    · rintro ⟨p, hp, rfl⟩
+      obtain ⟨h, hh⟩ := residueEnd_horoParam r₁ r₂ hp
+      exact ⟨_, hh⟩
+    · rintro ⟨⟨z, r⟩, rfl⟩
+      obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift r₁ r₂) z
+      exact ⟨(horoPoint (1/2) (by norm_num) s r, x), horoPoint_mem_horoball _ (by norm_num) _ _,
+        (residueEnd_point r₁ r₂ x s r).symm⟩
+  set e := hemb.toOpenPartialHomeomorph (residueEnd r₁ r₂) with he
+  have hinv : ContMDiffOn (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ e.symm
+      (Set.range (residueEnd r₁ r₂)) := by
+    refine CoveringQuotient.contMDiffOn_of_comp_of_image hq
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ (residue_deck_smooth r₁ r₂) hemb.isOpen_range
+      (isOpen_horoTotal (1/2)) hSU ?_
+    intro p₀ hp₀
+    refine ContMDiffAt.contMDiffWithinAt ?_
+    have hpar := ToricCap.contMDiff_horoParam (1/2) (by norm_num)
+    have hsymm : ∀ p : Total 4, p.1 ∈ horoball (1/2) →
+        (e.symm ((residueData r₁ r₂).openCenterMk p)).1 = nativeData.point (residueCuspShift r₁ r₂)
+          (integerLattice.mkQ (ToricCap.horoParam (1/2) p).1) (ToricCap.horoParam (1/2) p).2.1 ∧
+        ((e.symm ((residueData r₁ r₂).openCenterMk p)).2 : ℝ) =
+          (ToricCap.horoParam (1/2) p).2.2 := by
+      intro p hp
+      obtain ⟨h, hh⟩ := residueEnd_horoParam r₁ r₂ hp
+      rw [← hh, he, hemb.toOpenPartialHomeomorph_left_inv]
+      exact ⟨rfl, rfl⟩
+    have hnear : ∀ᶠ p in 𝓝 p₀, p ∈ {p : Total 4 | p.1 ∈ horoball (1/2)} :=
+      (isOpen_horoTotal (1/2)).mem_nhds hp₀
+    have h1 : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+        (fun p => (e.symm ((residueData r₁ r₂).openCenterMk p)).1) p₀ := by
+      have hpair : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+          (fun p => ((ToricCap.horoParam (1/2) p).1, (ToricCap.horoParam (1/2) p).2.1)) :=
+        (ContDiff.contMDiff (by fun_prop :
+          ContDiff ℝ ∞ (fun t : (Fin 4 → ℝ) × ℝ × ℝ => (t.1, t.2.1)))).comp hpar
+      refine (((nativeData.total_smooth (residueCuspShift r₁ r₂)).2.contMDiff.comp
+        hpair).contMDiffAt).congr_of_eventuallyEq ?_
+      filter_upwards [hnear] with p hp
+      exact (hsymm p hp).1
+    have h2 : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ℝ)) ∞
+        (fun p => (e.symm ((residueData r₁ r₂).openCenterMk p)).2) p₀ := by
+      refine (ContMDiffAt.subtypeVal_comp_iff
+        (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ)
+        (fun p => (e.symm ((residueData r₁ r₂).openCenterMk p)).2) p₀).mp ?_
+      refine (((ContDiff.contMDiff (by fun_prop :
+          ContDiff ℝ ∞ (fun t : (Fin 4 → ℝ) × ℝ × ℝ => t.2.2))).comp
+        hpar).contMDiffAt).congr_of_eventuallyEq ?_
+      filter_upwards [hnear] with p hp
+      exact (hsymm p hp).2
+    exact h1.prodMk h2
+  refine ⟨hemb, isLocalDiffeomorph_of_isOpenEmbedding hemb hsmooth hinv,
+    (nativeData.total_topology (residueCuspShift r₁ r₂)).2.2, fun b hb0 hb1 => ?_⟩
+  have hP : ((((boundaryShear r₁ r₂).trans nativeHomeomorph).prodCongr (Homeomorph.refl Collar)) ''
+      {q : ResidueBoundary r₁ r₂ × Collar | (q.2:ℝ) ≤ b}) =
+      {q : _root_.Center.Native.MappingTorus × Collar | (q.2:ℝ) ≤ b} := by
+    ext q
+    constructor
+    · rintro ⟨q', hq', rfl⟩
+      exact hq'
+    · intro hq
+      exact ⟨_, hq, Homeomorph.apply_symm_apply _ q⟩
+  have himg : residueEnd r₁ r₂ '' {q : ResidueBoundary r₁ r₂ × Collar | (q.2:ℝ) ≤ b} =
+      (normalizeOpen r₁ r₂).symm.toHomeomorph ''
+        (toricCusp.toCuspCapData.cuspEnd '' {q | (q.2:ℝ) ≤ b}) := by
+    rw [← hP, Set.image_image, Set.image_image]
+    rfl
+  rw [himg, Homeomorph.isClosed_image]
+  exact native_geometric_inputs.2.2.2.2.2.2.2 b hb0 hb1
 
 end Center.Native.Algebra.SmoothFillingGauge

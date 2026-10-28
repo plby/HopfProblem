@@ -40,6 +40,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B45 `Lib.Geometry.Manifold.Gluing.TranslationReduction` — committed (subject in `git log`).
 - B02 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B29 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B30 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 
@@ -47,7 +48,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- Remaining implementable (inputs at head): B30, B33, B37, B39, B44 (all consume N29), then
+- Remaining implementable (inputs at head): B33, B37, B39, B44 (consume N29/N30), then
   B06, B07 (relative flow field / endpoint transport, FREE).
 
 ## Blocked / waiting

@@ -76,6 +76,7 @@ Summary of the missing ones:
 | B45 | (commit `B45` subject in `git log`) | 3/3 | `lake.sh build Lib.Geometry.Manifold.Gluing.TranslationReduction` exit 0 | all 3 within `[propext, Classical.choice, Quot.sound]` |
 | B02 | (commit `B02` subject in `git log`) | 2/2 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
 | B29 | (commit `B29` subject in `git log`) | 13/13 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 13 within `[propext, Classical.choice, Quot.sound]` |
+| B30 | (commit `B30` subject in `git log`) | 8/8 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 8 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -109,6 +110,7 @@ Summary of the missing ones:
   `residueCollar_isOpenEmbedding`, `range_residueCollar`, `localBoundary`, `contDiffAt_localBoundary`,
   `residueCollar_localBoundary`, `capMk_torusTube`. The FREE N01 and the N18/N19 outputs are not needed by
   the proof.
+- B30: `openShear`/`normalizeOpen` are the maps of open centers induced by the fibrewise shear `(b, x) ↦ (b, S x)`, which conjugates `t_λ ↦ t_{Sλ}`, `ã_i ↦ t_{l_i} ã_i'` (`S v_i = v_i' + ord_i · l_i`); smooth through the covering-quotient charts. `residueEnd` is `normalizeOpen⁻¹ ∘ φ₀ ∘ (Ψ × id)` with `Ψ = nativeHomeomorph ∘ affineConjugacy` of the K3 intertwiner `S_{4r₁+3r₂}` (which moves `c(r₁, r₂)` to `c₀`), `φ₀ = toricCusp.cuspEnd`; embedding and closed smaller ends are transported from the landed `cuspEnd_isOpenEmbedding` and `native_geometric_inputs`, compactness is the K3 `total_topology`, the local-diffeomorphism clause comes from the lift `(horoPoint s r, x)` and the horocyclic coordinates `ToricCap.horoParam`. The B29 proof now shares the private helpers `isLocalDiffeomorph_of_isOpenEmbedding` and `contMDiff_boundary_of_lift` (B29 outputs unchanged). Further private helpers: `totalLinear` (+ apply lemmas), `realMat_mulVec_cancel`, `realVec_nsmul`, `conj_mem_deckGroup`, `openMap`, `openMap_mk`, `openHomeo`, `contMDiff_totalLinear`, `contMDiff_openMap`, `shearMatrix_mul_neg`, `shearMatrix_neg_mul`, `fillingVector_add_mul`, `shear_conj`, `shear_conj_symm`, `normalize_conj`, `normalize_conj_symm`, `realMat_shear_mulVec`, `shearIntertwiner`, `shear_residueCuspShift`, `boundaryShear_mem`, `boundaryShear`, `cuspEnd_mk`, `endLift`, `contMDiff_endLift`, `residueEnd_isOpenEmbedding`, `residueEnd_horoParam`.
 
 ## Returns and supplier waits
 
