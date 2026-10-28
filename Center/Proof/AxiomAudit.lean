@@ -223,6 +223,7 @@ import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
 import Center.Native.Complex.MarkedCuspReceipt
 import Center.Native.Complex.MarkedAttachment
+import Center.Native.Complex.SignedAnnulus
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5536,3 +5537,28 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.initialAttachment
 #check @Center.Native.Complex.FixedCarrier.initialAttachment_eq
 #print axioms Center.Native.Complex.FixedCarrier.initialAttachment_eq
+/-! ## `Center.Native.Complex.SignedAnnulus` (C6-N15) -/
+#check @Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#print axioms Center.Native.Complex.FixedCarrier.nativeAffineHomeomorph
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge
+#check @Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#print axioms Center.Native.Complex.FixedCarrier.nativeConventionBridge_mk
+#check @Center.Native.Complex.FixedCarrier.signedResidual
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual
+#check @Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#print axioms Center.Native.Complex.FixedCarrier.signedResidual_covariance
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy
+#check @Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
+#print axioms Center.Native.Complex.FixedCarrier.directAnnularIsotopy_spec
+#check @Center.Native.Complex.FixedCarrier.initialEnd
+#print axioms Center.Native.Complex.FixedCarrier.initialEnd
+#check @Center.Native.Complex.FixedCarrier.initialCollar
+#print axioms Center.Native.Complex.FixedCarrier.initialCollar
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_spec
+#check @Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
+#print axioms Center.Native.Complex.FixedCarrier.initialDiscrepancy_boundary
