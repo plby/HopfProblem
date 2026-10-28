@@ -11,8 +11,8 @@ ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 | 1 C3 sphere-chart lemmas public, K8 copies removed | done | ea6fecfc |
 | 2 N08 TwistedPoisson → Unused | done | 5287c60b |
 | 3 N26 chain rule → Unused | done | acebf8a5 |
-| 4 N13 Liouville import | done | (this commit) |
-| 5 N15 row bound order | | |
+| 4 N13 Liouville import | done | c30baa0c |
+| 5 N15 row bound order | done | (this commit) |
 | 6 public `JacobiTheta.odd_zero` | | |
 | 7 twenty binder drops | | |
 | 8 Osgood `_hC` | | |

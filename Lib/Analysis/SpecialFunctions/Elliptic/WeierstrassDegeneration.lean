@@ -350,8 +350,8 @@ private lemma inv_sin_sq_bound (z : ℂ) (h : 1 ≤ |z.im|) :
       field_simp
       ring
 
-/-- Uniform exponential bound for the rows (used before its public statement). -/
-private theorem row_bound_aux (M : ℝ) (hM : 0 ≤ M) :
+/-- Uniform exponential bound for the rows of the Weierstrass series. -/
+theorem weierstrass_row_bound (M : ℝ) (hM : 0 ≤ M) :
     ∃ C : ℝ, 0 < C ∧ ∀ (x T : ℂ) (n : ℤ), |x.im| ≤ M → M+1 < T.im → n ≠ 0 →
       ‖1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2‖ ≤
         C*Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) := by
@@ -423,7 +423,7 @@ theorem weierstrass_uniform_degeneration (K : Set ℂ) (hK : IsCompact K)
         rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hn
       nlinarith [mul_le_mul_of_nonneg_right hn1 hTp.le]
   -- the decay of the tail
-  obtain ⟨C, hC, hrow⟩ := row_bound_aux M hM0
+  obtain ⟨C, hC, hrow⟩ := weierstrass_row_bound M hM0
   have hw : Summable fun n : ℤ => Real.exp (-Real.pi * |(n : ℝ)|) := by
     have hg := summable_geometric_of_lt_one (Real.exp_pos (-Real.pi)).le
       (Real.exp_lt_one_iff.2 (by linarith [Real.pi_pos]))
@@ -501,12 +501,6 @@ theorem weierstrass_uniform_degeneration (K : Set ℂ) (hK : IsCompact K)
     have := norm_le_norm_add_norm_sub' (unitWeierstrass x T)
       ((Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3)
     linarith
-/-- Uniform exponential bound for the rows of the Weierstrass series. -/
-theorem weierstrass_row_bound (M : ℝ) (hM : 0 ≤ M) :
-    ∃ C : ℝ, 0 < C ∧ ∀ (x T : ℂ) (n : ℤ), |x.im| ≤ M → M+1 < T.im → n ≠ 0 →
-      ‖1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2‖ ≤
-        C*Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) :=
-  row_bound_aux M hM
 end Elliptic
 
 end
