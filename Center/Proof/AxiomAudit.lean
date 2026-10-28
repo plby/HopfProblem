@@ -4545,3 +4545,52 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N34) -/
 #check @Center.Native.PeriodConvention.upstairs_comparison
 #print axioms Center.Native.PeriodConvention.upstairs_comparison
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N35) -/
+#check @Center.Native.PeriodConvention.convertedDeckGroup
+#print axioms Center.Native.PeriodConvention.convertedDeckGroup
+#check @Center.Native.PeriodConvention.deckConjugacy
+#print axioms Center.Native.PeriodConvention.deckConjugacy
+#check @Center.Native.PeriodConvention.deckConjugacy_apply
+#print axioms Center.Native.PeriodConvention.deckConjugacy_apply
+#check @Center.Native.PeriodConvention.ConvertedOpen
+#print axioms Center.Native.PeriodConvention.ConvertedOpen
+#check @Center.Native.PeriodConvention.convertedOpenTopology
+#print axioms Center.Native.PeriodConvention.convertedOpenTopology
+#check @Center.Native.PeriodConvention.convertedMk
+#print axioms Center.Native.PeriodConvention.convertedMk
+#check @Center.Native.PeriodConvention.converted_quotient_topology
+#print axioms Center.Native.PeriodConvention.converted_quotient_topology
+#check @Center.Native.PeriodConvention.convertedDeck_holomorphic
+#print axioms Center.Native.PeriodConvention.convertedDeck_holomorphic
+#check @Center.Native.PeriodConvention.convertedOpenAtlas
+#print axioms Center.Native.PeriodConvention.convertedOpenAtlas
+#check @Center.Native.PeriodConvention.openComparison
+#print axioms Center.Native.PeriodConvention.openComparison
+#check @Center.Native.PeriodConvention.openComparison_mk
+#print axioms Center.Native.PeriodConvention.openComparison_mk
+#check @Center.Native.PeriodConvention.convertedProjection
+#print axioms Center.Native.PeriodConvention.convertedProjection
+#check @Center.Native.PeriodConvention.open_comparison_biholomorphic
+#print axioms Center.Native.PeriodConvention.open_comparison_biholomorphic
+#check @Center.Native.PeriodConvention.convertedDeckProjection
+#print axioms Center.Native.PeriodConvention.convertedDeckProjection
+#check @Center.Native.PeriodConvention.converted_exact_kernel
+#print axioms Center.Native.PeriodConvention.converted_exact_kernel
+#check @Center.Native.PeriodConvention.finiteNeighborhoodComparison
+#print axioms Center.Native.PeriodConvention.finiteNeighborhoodComparison
+#check @Center.Native.PeriodConvention.finiteNeighborhoodComparison_apply
+#print axioms Center.Native.PeriodConvention.finiteNeighborhoodComparison_apply
+#check @Center.Native.PeriodConvention.finiteNeighborhood_biholomorphic
+#print axioms Center.Native.PeriodConvention.finiteNeighborhood_biholomorphic
+#check @Center.Native.PeriodConvention.converted_generators
+#print axioms Center.Native.PeriodConvention.converted_generators
+#check @Center.Native.PeriodConvention.ConvertedFibre
+#print axioms Center.Native.PeriodConvention.ConvertedFibre
+#check @Center.Native.PeriodConvention.convertedFibreTopology
+#print axioms Center.Native.PeriodConvention.convertedFibreTopology
+#check @Center.Native.PeriodConvention.fibreComparison
+#print axioms Center.Native.PeriodConvention.fibreComparison
+#check @Center.Native.PeriodConvention.fibreComparison_apply
+#print axioms Center.Native.PeriodConvention.fibreComparison_apply
+#check @Center.Native.PeriodConvention.fibre_comparison_geometry
+#print axioms Center.Native.PeriodConvention.fibre_comparison_geometry

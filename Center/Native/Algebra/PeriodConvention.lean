@@ -1738,5 +1738,371 @@ theorem upstairs_comparison (c : ℂ) (hc : AdmissibleConstant c) :
   rw [← hfun1] at hA
   rw [← hfun2] at hB
   exact ⟨hA, hB⟩
+
+/-- The converted deck group `M Γ̃ M⁻¹`. -/
+def convertedDeckGroup : Subgroup (Total 4 ≃ₜ Total 4) :=
+  paperData.DeckGroup.map (MulAut.conj totalMarking).toMonoidHom
+/-- Conjugation by the total marking, as an isomorphism of deck groups. -/
+def deckConjugacy : DeckGroup ≃* convertedDeckGroup :=
+  (MulAut.conj totalMarking).subgroupMap paperData.DeckGroup
+theorem deckConjugacy_apply (g : DeckGroup) : (deckConjugacy g).val = totalMarking*g.val*totalMarking.symm :=
+  rfl
+/-- The converted open center `(ℍ × ℝ⁴) / M Γ̃ M⁻¹`. -/
+def ConvertedOpen := MulAction.orbitRel.Quotient convertedDeckGroup (Total 4)
+instance convertedOpenTopology : TopologicalSpace ConvertedOpen :=
+  inferInstanceAs (TopologicalSpace (MulAction.orbitRel.Quotient convertedDeckGroup (Total 4)))
+/-- The quotient map onto the converted open center. -/
+def convertedMk (x : Total 4) : ConvertedOpen := Quotient.mk _ x
+
+private theorem totalMarking_symm_apply (p : Total 4) : totalMarking.symm p = totalMarking p := by
+  rw [Homeomorph.symm_apply_eq]
+  exact (congrArg (fun f : Total 4 ≃ₜ Total 4 => f p) totalMarking_sq).symm
+
+private theorem marking_equivariant (g : DeckGroup) (x : Total 4) :
+    totalMarking (g • x) = deckConjugacy g • totalMarking x := by
+  change totalMarking (g.val x) = (totalMarking * g.val * totalMarking.symm) (totalMarking x)
+  rw [Homeomorph.mul_apply, Homeomorph.mul_apply, Homeomorph.symm_apply_apply]
+
+private theorem native_free_proper :
+    (∀ (g : DeckGroup) (x : Total 4), g • x = x → g = 1) ∧
+    (∀ K L : Set (Total 4), IsCompact K → IsCompact L →
+      {g : DeckGroup | (g • K ∩ L).Nonempty}.Finite) := by
+  have h := native_geometric_receipt
+  have _ := h.2.2.1
+  have _ := h.2.2.2.1
+  refine ⟨fun g x hx => ?_, fun K L hK hL => ?_⟩
+  · exact isCancelSMul_iff_eq_one_of_smul_eq.mp ‹IsCancelSMul DeckGroup (Total 4)› g x hx
+  · simpa only [Set.image_smul] using
+      ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := DeckGroup) hK hL
+
+private theorem converted_free_proper :
+    (∀ (g : convertedDeckGroup) (x : Total 4), g • x = x → g = 1) ∧
+    (∀ K L : Set (Total 4), IsCompact K → IsCompact L →
+      {g : convertedDeckGroup | (g • K ∩ L).Nonempty}.Finite) :=
+  conjugacy_free_proper totalMarking deckConjugacy marking_equivariant native_free_proper.1
+    native_free_proper.2
+
+/-- The converted open center is a Hausdorff, second countable free quotient. -/
+theorem converted_quotient_topology : IsQuotientCoveringMap convertedMk convertedDeckGroup ∧
+    T2Space ConvertedOpen ∧ SecondCountableTopology ConvertedOpen := by
+  have _ : ContinuousConstSMul convertedDeckGroup (Total 4) := ⟨fun g => g.val.continuous⟩
+  have _ : ProperlyDiscontinuousSMul convertedDeckGroup (Total 4) := ⟨fun {K L} hK hL => by
+    simpa only [Set.image_smul] using converted_free_proper.2 K L hK hL⟩
+  have _ : IsCancelSMul convertedDeckGroup (Total 4) :=
+    isCancelSMul_iff_eq_one_of_smul_eq.mpr converted_free_proper.1
+  exact ⟨isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul,
+    t2Space_of_properlyDiscontinuousSMul_of_t2Space,
+    ContinuousConstSMul.secondCountableTopology⟩
+
+/-- The converted deck transformations are holomorphic for the converted period structure. -/
+theorem convertedDeck_holomorphic (c : ℂ) (hc : AdmissibleConstant c) (g : convertedDeckGroup) :
+    Hol (vectorAtlas (convertedPeriods c hc)).charts (vectorAtlas (convertedPeriods c hc)).charts (fun x => g • x) := by
+  obtain ⟨h, rfl⟩ := deckConjugacy.surjective g
+  have hU := (upstairs_comparison c hc).1
+  have hf : (fun x => deckConjugacy h • x) =
+      (totalMarking : Total 4 → Total 4) ∘ (fun p : Total 4 => h • p) ∘ (totalMarking.symm : Total 4 → Total 4) := by
+    funext x
+    simp only [Function.comp_apply]
+    rw [marking_equivariant, Homeomorph.apply_symm_apply]
+  rw [hf]
+  exact holComp _ _ _ hU.1 (holComp _ _ _ (constructedDeck_holomorphic c hc h) hU.2)
+
+/-- The complex structure of the converted open center. -/
+def convertedOpenAtlas (c : ℂ) (hc : AdmissibleConstant c) : Atlas (ℂ × (Fin 2 → ℂ)) ConvertedOpen :=
+  quotientAtlas (vectorAtlas (convertedPeriods c hc)) converted_quotient_topology.1 (convertedDeck_holomorphic c hc)
+
+/-- The comparison of the native and the converted open centers induced by the marking. -/
+def openComparison : OpenCenter ≃ₜ ConvertedOpen :=
+  equivariantQuotientHomeomorph totalMarking deckConjugacy marking_equivariant
+theorem openComparison_mk (z : UpperHalfPlane) (x : E 4) :
+    openComparison (openCenterMk (z,x)) = convertedMk (z,markingReal x) := rfl
+
+/-- The projection of the converted open center to the base orbifold. -/
+def convertedProjection : ConvertedOpen → BaseOrbifold :=
+  Quotient.lift (fun x : Total 4 => baseMk x.1) (by
+    rintro a b ⟨g, rfl⟩
+    obtain ⟨h, rfl⟩ := deckConjugacy.surjective g
+    change baseMk ((deckConjugacy h • b).1) = baseMk b.1
+    have hb : b = totalMarking (totalMarking.symm b) := (Homeomorph.apply_symm_apply _ _).symm
+    conv_lhs => rw [hb, ← marking_equivariant]
+    obtain ⟨γ', hγ'⟩ := paperData.exists_fst_eq_smul h (totalMarking.symm b)
+    have h1 : (totalMarking (h • totalMarking.symm b)).1 = (h.val (totalMarking.symm b)).1 := rfl
+    rw [h1, hγ', baseMk_smul]
+    rfl)
+
+private theorem periodTotal_deck_holomorphic (c : ℂ) (hc : AdmissibleConstant c) (g : DeckGroup) :
+    Hol (periodTotalAtlas (constructedPeriodInput c hc)).charts
+      (periodTotalAtlas (constructedPeriodInput c hc)).charts (fun x : Total 4 => g • x) := by
+  have h := constructedDeck_holomorphic c hc g
+  have h₁ := (hol_modelChange (vectorAtlas (constructedPeriodInput c hc).periods) tripleModelEquiv).1
+  have h₂ := (hol_modelChange (vectorAtlas (constructedPeriodInput c hc).periods) tripleModelEquiv).2
+  show Hol (periodTotalAtlas (constructedPeriodInput c hc)).charts
+    (periodTotalAtlas (constructedPeriodInput c hc)).charts (id ∘ ((fun x : Total 4 => g • x) ∘ id))
+  exact holComp _ _ _ h₁ (holComp _ _ _ h h₂)
+
+private theorem periodTotal_marking_bihol (c : ℂ) (hc : AdmissibleConstant c) :
+    Bihol (periodTotalAtlas (constructedPeriodInput c hc)).charts
+      (vectorAtlas (convertedPeriods c hc)).charts totalMarking := by
+  have hU := (upstairs_comparison c hc).1
+  have h₁ := (hol_modelChange (vectorAtlas (constructedPeriodInput c hc).periods) tripleModelEquiv).1
+  have h₂ := (hol_modelChange (vectorAtlas (constructedPeriodInput c hc).periods) tripleModelEquiv).2
+  refine ⟨?_, ?_⟩
+  · show Hol (periodTotalAtlas (constructedPeriodInput c hc)).charts
+      (vectorAtlas (convertedPeriods c hc)).charts ((totalMarking : Total 4 → Total 4) ∘ id)
+    exact holComp _ _ _ hU.1 h₂
+  · show Hol (vectorAtlas (convertedPeriods c hc)).charts
+      (periodTotalAtlas (constructedPeriodInput c hc)).charts (id ∘ (totalMarking.symm : Total 4 → Total 4))
+    exact holComp _ _ _ h₁ hU.2
+
+/-- The open comparison is biholomorphic and respects the projections to the base orbifold. -/
+theorem open_comparison_biholomorphic (c : ℂ) (hc : AdmissibleConstant c) :
+    Bihol (constructedOpenAtlas c hc).charts (convertedOpenAtlas c hc).charts openComparison ∧
+    convertedProjection ∘ openComparison = baseProjection ∧
+    (∀ z x, convertedProjection (convertedMk (z,x)) = baseMk z) := by
+  refine ⟨?_, ?_, fun z x => rfl⟩
+  · exact equivariantQuotient_biholomorphic (periodTotalAtlas (constructedPeriodInput c hc))
+      (vectorAtlas (convertedPeriods c hc)) (periodTotal_deck_holomorphic c hc)
+      (convertedDeck_holomorphic c hc) isQuotientCoveringMap_openCenterMk
+      converted_quotient_topology.1 totalMarking deckConjugacy marking_equivariant
+      (periodTotal_marking_bihol c hc)
+  · exact equivariantQuotient_base totalMarking deckConjugacy marking_equivariant
+      (fun x : Total 4 => baseMk x.1) (fun x : Total 4 => baseMk x.1) baseProjection
+      convertedProjection (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
+
+/-- The projection of the converted deck group to `Γ`. -/
+def convertedDeckProjection : convertedDeckGroup →* Γ := nativeDeckProjection.comp deckConjugacy.symm.toMonoidHom
+
+private theorem marking_translation (lam : Λ) :
+    totalMarking*translationHomeo lam*totalMarking = translationHomeo (markingInvolution.mulVec lam) := by
+  refine Homeomorph.ext fun ⟨z, x⟩ => ?_
+  simp only [Homeomorph.mul_apply, totalMarking_apply, translationHomeo_apply]
+  refine Prod.ext rfl ?_
+  change markingReal (markingReal x + realVec lam) = x + realVec (markingInvolution.mulVec lam)
+  rw [map_add, marking_involutive.1 x, marking_involutive.2.2 lam]
+
+private theorem totalMarking_inv : totalMarking⁻¹ = totalMarking :=
+  (eq_inv_of_mul_eq_one_left totalMarking_sq).symm
+
+private theorem deckConjugacy_symm_val (g : convertedDeckGroup) :
+    (deckConjugacy.symm g).val = totalMarking*g.val*totalMarking := by
+  have h := deckConjugacy_apply (deckConjugacy.symm g)
+  rw [MulEquiv.apply_symm_apply] at h
+  rw [h, ← totalMarking_inv]
+  change _ = totalMarking⁻¹ * (totalMarking * _ * totalMarking⁻¹) * totalMarking
+  group
+
+/-- The converted deck projection is onto `Γ` with kernel the lattice translations. -/
+theorem converted_exact_kernel : Function.Surjective convertedDeckProjection ∧
+    ∀ g : convertedDeckGroup, convertedDeckProjection g = 1 ↔ ∃ lam : Λ, g.val = translationHomeo lam := by
+  have hK := native_geometric_receipt
+  refine ⟨fun b => ?_, fun g => ?_⟩
+  · obtain ⟨h, rfl⟩ := hK.2.2.2.2.2.2.1 b
+    exact ⟨deckConjugacy h, by simp [convertedDeckProjection]⟩
+  · change nativeDeckProjection (deckConjugacy.symm g) = 1 ↔ _
+    rw [hK.2.2.2.2.2.2.2]
+    constructor
+    · rintro ⟨v, hv⟩
+      refine ⟨markingInvolution.mulVec v, ?_⟩
+      have h := deckConjugacy_apply (deckConjugacy.symm g)
+      rw [MulEquiv.apply_symm_apply, hv, ← totalMarking_inv] at h
+      rw [h, ← marking_translation, totalMarking_inv]
+      rfl
+    · rintro ⟨lam, hl⟩
+      refine ⟨markingInvolution.mulVec lam, ?_⟩
+      rw [deckConjugacy_symm_val, hl, marking_translation]
+
+/-- The converted deck group is generated by the lattice translations and the two converted
+finite lifts. -/
+theorem converted_generators : convertedDeckGroup = Subgroup.closure
+    (Set.range (translationHomeo : Λ → Total 4 ≃ₜ Total 4) ∪ {convertedLiftOne,convertedLiftTwo}) := by
+  have hconj : ∀ f : Total 4 ≃ₜ Total 4, (MulAut.conj totalMarking).toMonoidHom f =
+      totalMarking * f * totalMarking := fun f => by
+    change totalMarking * f * totalMarking⁻¹ = _
+    rw [totalMarking_inv]
+  have hJinv : ∀ lam : Λ, markingInvolution.mulVec (markingInvolution.mulVec lam) = lam := by
+    intro lam
+    rw [Matrix.mulVec_mulVec, markingInvolution_identities.1, Matrix.one_mulVec]
+  have h1 : convertedLiftOne = (totalMarking * liftHomeo₁ * totalMarking)⁻¹ := by
+    rw [convertedLiftOne, mul_inv_rev, mul_inv_rev, totalMarking_inv, mul_assoc]
+  have h2 : convertedLiftTwo = (totalMarking * liftHomeo₂ * totalMarking)⁻¹ := by
+    rw [convertedLiftTwo, mul_inv_rev, mul_inv_rev, totalMarking_inv, mul_assoc]
+  rw [convertedDeckGroup, LatticeData.DeckGroup, MonoidHom.map_closure]
+  apply le_antisymm
+  · rw [Subgroup.closure_le]
+    rintro _ ⟨f, hf, rfl⟩
+    rw [hconj]
+    rcases hf with ⟨lam, rfl⟩ | hf
+    · rw [marking_translation]
+      exact Subgroup.subset_closure (Or.inl ⟨_, rfl⟩)
+    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hf
+      rcases hf with rfl | rfl
+      · have : convertedLiftOne⁻¹ = totalMarking * paperData.liftHomeo₁ * totalMarking := by
+          rw [h1, inv_inv]
+        rw [← this]
+        exact Subgroup.inv_mem _ (Subgroup.subset_closure (Or.inr (by simp)))
+      · have : convertedLiftTwo⁻¹ = totalMarking * paperData.liftHomeo₂ * totalMarking := by
+          rw [h2, inv_inv]
+        rw [← this]
+        exact Subgroup.inv_mem _ (Subgroup.subset_closure (Or.inr (by simp)))
+  · rw [Subgroup.closure_le]
+    rintro _ (⟨lam, rfl⟩ | hf)
+    · refine Subgroup.subset_closure ⟨translationHomeo (markingInvolution.mulVec lam), Or.inl ⟨_, rfl⟩, ?_⟩
+      rw [hconj, marking_translation, hJinv]
+    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hf
+      rcases hf with rfl | rfl
+      · rw [h1]
+        exact Subgroup.inv_mem _ (Subgroup.subset_closure ⟨paperData.liftHomeo₁, Or.inr (by simp), hconj _⟩)
+      · rw [h2]
+        exact Subgroup.inv_mem _ (Subgroup.subset_closure ⟨paperData.liftHomeo₂, Or.inr (by simp), hconj _⟩)
+
+private theorem continuous_convertedProjection : Continuous convertedProjection :=
+  continuous_quot_lift _ (continuous_baseMk.comp continuous_fst)
+
+/-- The comparison over the preimage of a set of the base orbifold. -/
+def finiteNeighborhoodComparison (U : Set BaseOrbifold) :
+    {x : OpenCenter // baseProjection x ∈ U} ≃ₜ {y : ConvertedOpen // convertedProjection y ∈ U} :=
+  openComparison.subtype fun x => by
+    rw [← (show convertedProjection ∘ openComparison = baseProjection from
+      equivariantQuotient_base totalMarking deckConjugacy marking_equivariant
+        (fun x : Total 4 => baseMk x.1) (fun x : Total 4 => baseMk x.1) baseProjection
+        convertedProjection (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))]
+    rfl
+theorem finiteNeighborhoodComparison_apply (U : Set BaseOrbifold) (x : {x : OpenCenter // baseProjection x ∈ U}) :
+    (finiteNeighborhoodComparison U x).val = openComparison x.val := rfl
+
+private theorem contMDiff_of_val_comp {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedSpace ℂ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℂ E₂] {M N : Type} [TopologicalSpace M] [ChartedSpace E₁ M]
+    [TopologicalSpace N] [ChartedSpace E₂ N] {O : TopologicalSpace.Opens N} {f : M → O}
+    (h : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, E₂) 1 (Subtype.val ∘ f)) : ContMDiff 𝓘(ℂ, E₁) 𝓘(ℂ, E₂) 1 f :=
+  fun x => (ChartedSpace.liftPropWithinAt_subtypeVal_comp_iff f Set.univ x).1 (h x)
+
+private theorem exists_transport_atlas {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (a : Atlas F X) (e : X ≃ₜ Y) :
+    ∃ b : Atlas F Y, Bihol a.charts b.charts e := by
+  let _ := a.charts
+  let _ := a.manifold
+  let b : Atlas F Y :=
+    ⟨ManifoldAtlasTransport.chartedSpace (H := F) e, ManifoldAtlasTransport.isManifold 𝓘(ℂ, F) 1 e⟩
+  refine ⟨b, ?_⟩
+  let _ := b.charts
+  obtain ⟨ed, hed⟩ := ComplexManifold.transport_biholomorph (E := F) e
+  exact ⟨by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph, hed] using ed.contMDiff,
+    by simpa only [Hol, ← Diffeomorph.coe_toHomeomorph_symm, hed] using ed.symm.contMDiff⟩
+
+/-- The preimage of an open set of the base orbifold in the native open center. -/
+private def nativePreimage (U : Set BaseOrbifold) (hU : IsOpen U) : TopologicalSpace.Opens OpenCenter :=
+  ⟨baseProjection ⁻¹' U, hU.preimage paperData.continuous_baseProjection⟩
+
+/-- The preimage of an open set of the base orbifold in the converted open center. -/
+private def convertedPreimage (U : Set BaseOrbifold) (hU : IsOpen U) :
+    TopologicalSpace.Opens ConvertedOpen :=
+  ⟨convertedProjection ⁻¹' U, hU.preimage continuous_convertedProjection⟩
+
+/-- The open-subset complex structure over an open set of the base orbifold, native side. -/
+private def nativePreimageAtlas (c : ℂ) (hc : AdmissibleConstant c) (U : Set BaseOrbifold)
+    (hU : IsOpen U) : Atlas (EuclideanSpace ℂ (Fin 3)) {x : OpenCenter // baseProjection x ∈ U} :=
+  letI := (constructedOpenAtlas c hc).charts
+  haveI := (constructedOpenAtlas c hc).manifold
+  { charts := inferInstanceAs (ChartedSpace _ (nativePreimage U hU))
+    manifold := inferInstanceAs (IsManifold 𝓘(ℂ, EuclideanSpace ℂ (Fin 3)) 1 (nativePreimage U hU)) }
+
+/-- The open-subset complex structure over an open set of the base orbifold, converted side. -/
+private def convertedPreimageAtlas (c : ℂ) (hc : AdmissibleConstant c) (U : Set BaseOrbifold)
+    (hU : IsOpen U) : Atlas (ℂ × (Fin 2 → ℂ)) {y : ConvertedOpen // convertedProjection y ∈ U} :=
+  letI := (convertedOpenAtlas c hc).charts
+  haveI := (convertedOpenAtlas c hc).manifold
+  { charts := inferInstanceAs (ChartedSpace _ (convertedPreimage U hU))
+    manifold := inferInstanceAs (IsManifold 𝓘(ℂ, ℂ × (Fin 2 → ℂ)) 1 (convertedPreimage U hU)) }
+
+/-- Over an open set of the base orbifold the comparison is biholomorphic for the induced
+open-subset structures. -/
+theorem finiteNeighborhood_biholomorphic (c : ℂ) (hc : AdmissibleConstant c) (U : Set BaseOrbifold) (hU : IsOpen U) :
+    ∃ a : Atlas (EuclideanSpace ℂ (Fin 3)) {x : OpenCenter // baseProjection x ∈ U},
+    ∃ b : Atlas (ℂ × (Fin 2 → ℂ)) {y : ConvertedOpen // convertedProjection y ∈ U},
+      Hol a.charts (constructedOpenAtlas c hc).charts Subtype.val ∧
+      Hol b.charts (convertedOpenAtlas c hc).charts Subtype.val ∧
+      Bihol a.charts b.charts (finiteNeighborhoodComparison U) := by
+  have ha : Hol (nativePreimageAtlas c hc U hU).charts (constructedOpenAtlas c hc).charts
+      (Subtype.val : {x : OpenCenter // baseProjection x ∈ U} → OpenCenter) := by
+    let _ := (constructedOpenAtlas c hc).charts
+    exact contMDiff_subtype_val (U := nativePreimage U hU)
+  have hb : Hol (convertedPreimageAtlas c hc U hU).charts (convertedOpenAtlas c hc).charts
+      (Subtype.val : {y : ConvertedOpen // convertedProjection y ∈ U} → ConvertedOpen) := by
+    let _ := (convertedOpenAtlas c hc).charts
+    exact contMDiff_subtype_val (U := convertedPreimage U hU)
+  have hO := (open_comparison_biholomorphic c hc).1
+  refine ⟨nativePreimageAtlas c hc U hU, convertedPreimageAtlas c hc U hU, ha, hb, ?_, ?_⟩
+  · have h := holComp _ _ _ hO.1 ha
+    let _ := (nativePreimageAtlas c hc U hU).charts
+    let _ := (convertedOpenAtlas c hc).charts
+    exact contMDiff_of_val_comp (O := convertedPreimage U hU) h
+  · have h := holComp _ _ _ hO.2 hb
+    let _ := (convertedPreimageAtlas c hc U hU).charts
+    let _ := (constructedOpenAtlas c hc).charts
+    exact contMDiff_of_val_comp (O := nativePreimage U hU) h
+
+/-- The fibre of the converted open center over the base point of `z`. -/
+def ConvertedFibre (z : UpperHalfPlane) := {x : ConvertedOpen // convertedProjection x=baseMk z}
+instance convertedFibreTopology (z : UpperHalfPlane) : TopologicalSpace (ConvertedFibre z) :=
+  inferInstanceAs (TopologicalSpace {x : ConvertedOpen // convertedProjection x=baseMk z})
+/-- The comparison of the native and converted fibres over `z`. -/
+def fibreComparison (z : UpperHalfPlane) : NativeOpenFibre z ≃ₜ ConvertedFibre z :=
+  openComparison.subtype fun x => by
+    rw [← (show convertedProjection ∘ openComparison = baseProjection from
+      equivariantQuotient_base totalMarking deckConjugacy marking_equivariant
+        (fun x : Total 4 => baseMk x.1) (fun x : Total 4 => baseMk x.1) baseProjection
+        convertedProjection (fun _ => rfl) (fun _ => rfl) (fun _ => rfl))]
+    rfl
+theorem fibreComparison_apply (z : UpperHalfPlane) (x : NativeOpenFibre z) :
+    (fibreComparison z x).val = openComparison x.val := rfl
+
+private theorem nativeDeck_period_covariance' (c : ℂ) (hc : AdmissibleConstant c) :
+    ∀ g : DeckGroup,
+      Covariant (constructedPeriodInput c hc).periods (constructedPeriodInput c hc).periods
+        (fun z => g • z) (nativeDeckAffine.linear g).toContinuousLinearMap := by
+  intro g
+  rw [(nativeDeckAffine_coordinates g UpperHalfPlane.I 0).2]
+  exact (constructedPeriodInput c hc).covariance (nativeDeckProjection g)
+
+/-- The converted fibres are compact complex tori (or their finite quotients), biholomorphic to the
+native fibres; over a point with trivial stabilizer the fibre is the torus `ℝ⁴/Λ` through the
+marking. -/
+theorem fibre_comparison_geometry (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    CompactSpace (ConvertedFibre z) ∧
+    (∃ a : Atlas (Fin 2 → ℂ) (NativeOpenFibre z), ∃ b : Atlas (Fin 2 → ℂ) (ConvertedFibre z),
+      Hol a.charts (constructedOpenAtlas c hc).charts Subtype.val ∧
+      Hol b.charts (convertedOpenAtlas c hc).charts Subtype.val ∧
+      Bihol a.charts b.charts (fibreComparison z)) ∧
+    (MulAction.stabilizer Γ z = ⊥ →
+      ∃ e : (E 4 ⧸ nativeFullLattice) ≃ₜ ConvertedFibre z,
+        (∀ x : E 4, (e (QuotientAddGroup.mk x)).val = convertedMk (z,markingReal x)) ∧
+        ∃ b : Atlas (Fin 2 → ℂ) (ConvertedFibre z),
+          Bihol (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z).charts b.charts e) := by
+  obtain ⟨a, hcomp, hval, -, -⟩ := nativeOpenFibre_complex c hc z
+  have hO := (open_comparison_biholomorphic c hc).1
+  refine ⟨(fibreComparison z).compactSpace, ?_, fun hstab => ?_⟩
+  · obtain ⟨b, hb⟩ := exists_transport_atlas a (fibreComparison z)
+    refine ⟨a, b, hval, ?_, hb⟩
+    have hf : (Subtype.val : ConvertedFibre z → ConvertedOpen) =
+        openComparison ∘ (Subtype.val : NativeOpenFibre z → OpenCenter) ∘ (fibreComparison z).symm := by
+      funext y
+      exact (congrArg Subtype.val ((fibreComparison z).apply_symm_apply (y : ConvertedFibre z))).symm
+    rw [hf]
+    exact holComp _ _ _ hO.1 (holComp _ _ _ hval hb.2)
+  · obtain ⟨e, he, -⟩ := extensionFibre_no_stabilizer nativeDeckAffine nativeFullLattice
+      nativeExactExtension nativeDeck_free_proper.1 nativeDeck_free_proper.2
+      (constructedPeriodInput c hc).periods (nativeDeck_period_covariance' c hc) z hstab
+    let ident : ExtensionFibre nativeDeckAffine nativeFullLattice nativeExactExtension z ≃ₜ
+        NativeOpenFibre z :=
+      nativeAffineQuotientHomeomorph.subtype fun x => by
+        induction x using Quotient.inductionOn with
+        | h p => rfl
+    let e' := (e.trans ident).trans (fibreComparison z)
+    obtain ⟨b, hb⟩ := exists_transport_atlas
+      (fibreTorusAtlas (constructedPeriodInput c hc).periods nativeFullLattice z) e'
+    refine ⟨e', fun x => ?_, b, hb⟩
+    change openComparison (nativeAffineQuotientHomeomorph (e (nativeFullLattice.mkQ x)).val) = _
+    rw [he]
+    rfl
 end Center.Native.PeriodConvention
 end

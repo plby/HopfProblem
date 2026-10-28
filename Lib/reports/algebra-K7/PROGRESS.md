@@ -40,7 +40,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B31 | 17ad7f19 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B32 | 80f680aa | `Center/Native/Algebra/PeriodConvention.lean` |
 | B33 | fe9465e8 | `Center/Native/Algebra/PeriodConvention.lean` |
-| B34 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B34 | ebd28292 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B35 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -48,7 +49,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B35 (open quotient and finite-neighborhood biholomorphism), then B36 … B47.
+B36 (rebased upper cusp triple), then B37 … B47.
 
 ## Blocked / waiting
 
