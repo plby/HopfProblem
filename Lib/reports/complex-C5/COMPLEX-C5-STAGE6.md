@@ -252,6 +252,26 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Geometry.Manifold.Flow.SmoothDependence` — `Build completed successfully (8726 jobs).`
 - Axioms: both within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N23 — Real residual with exact covariance
+
+- Destinations: `Lib/Geometry/Complex/Cusp/RealGauge.lean` (first block: all 13 `ComplexGeometry` outputs
+  landed by C3 at `729e943e`, signatures match verbatim — adopted, not re-proved) and new
+  `Lib/Geometry/Complex/Cusp/GaugeIsotopy.lean` (second block, namespace `ComplexGeometry.CuspFilling`,
+  recorded context including its `set_option autoImplicit false`; imports `RealGauge`, `TranslationDefect`).
+- Outputs: `gaugeMonodromy`, `gaugeMonodromy_apply`, `gaugeMonodromy_symm_apply`,
+  `negativeBoundaryPolynomial`, `realGaugeDefect`, `realGaugeDefect_formula`, `gaugeTranslationFamily`,
+  `gaugeTranslationFamily_covariant`, `gaugeTranslation_isotopy_specialization`,
+  `real_gauge_end_isotopy`, verbatim.
+- Proof: `I ± N` are inverse because `N² = 0`; the defect formula is `realGaugeDelta_formula` with
+  `-P(z) + P(θ) = -(P(z) - P(θ))`; covariance is `realGaugeDelta_exact_covariance`; the end isotopy is the
+  C3-N42 `translation_family_isotopy` (via the recorded specialization) with `x + uδ = x - uE`, and angle
+  and radius preservation read off on representatives (`MappingTorus.mk_surjective`, `base_mk`).
+- Warnings (recorded context): two unused-section-instance warnings on `gaugeMonodromy_apply`/`_symm_apply`,
+  and the `defProp` lint on the recorded `def gaugeTranslation_isotopy_specialization`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.RealGauge Lib.Geometry.Complex.Cusp.GaugeIsotopy` —
+  `Build completed successfully (8756 jobs).`
+- Axioms: all 10 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

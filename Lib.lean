@@ -946,6 +946,7 @@ import Lib.Geometry.Complex.Cusp.Uniformization
 import Lib.Geometry.Complex.Cusp.ExtendedPlane
 import Lib.Geometry.Complex.Cusp.Attachment
 import Lib.Geometry.Manifold.Flow.SmoothDependence
+import Lib.Geometry.Complex.Cusp.GaugeIsotopy
 
 /-!
 # Reusable V10 Section 6 library

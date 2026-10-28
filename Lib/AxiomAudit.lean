@@ -15900,3 +15900,26 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.smooth_local_flow
 #check @ComplexGeometry.CuspFilling.compact_continuation
 #print axioms ComplexGeometry.CuspFilling.compact_continuation
+
+/-! ## `Lib.Geometry.Complex.Cusp.GaugeIsotopy` (C5-N23) -/
+
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy_apply
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy_apply
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy_symm_apply
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy_symm_apply
+#check @ComplexGeometry.CuspFilling.negativeBoundaryPolynomial
+#print axioms ComplexGeometry.CuspFilling.negativeBoundaryPolynomial
+#check @ComplexGeometry.CuspFilling.realGaugeDefect
+#print axioms ComplexGeometry.CuspFilling.realGaugeDefect
+#check @ComplexGeometry.CuspFilling.realGaugeDefect_formula
+#print axioms ComplexGeometry.CuspFilling.realGaugeDefect_formula
+#check @ComplexGeometry.CuspFilling.gaugeTranslationFamily
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslationFamily
+#check @ComplexGeometry.CuspFilling.gaugeTranslationFamily_covariant
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslationFamily_covariant
+#check @ComplexGeometry.CuspFilling.gaugeTranslation_isotopy_specialization
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslation_isotopy_specialization
+#check @ComplexGeometry.CuspFilling.real_gauge_end_isotopy
+#print axioms ComplexGeometry.CuspFilling.real_gauge_end_isotopy

@@ -22,11 +22,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N11: `a3b80e5c`, 1 output.
 - C5-N13: `3df07a36`, 3 outputs.
 - C5-N15: `915a508f`, 5 outputs.
-- C5-N19: this commit ("Partitions, flow, and compact continuation"), 2 outputs.
+- C5-N19: `de91eb89`, 2 outputs.
+- C5-N23: this commit ("Real residual with exact covariance"), 10 new outputs (13 adopted from C3).
 
 ## Next
 
-Independent boundaries: N17, N18, N20–N23, N25–N27, N29, N30, N33 (N16 returned).
+Independent boundaries: N17, N18, N20–N22, N25–N27, N29, N30, N33 (N16 returned).
 
 ## Blocked / waiting
 
