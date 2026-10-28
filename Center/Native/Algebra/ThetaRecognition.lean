@@ -12,6 +12,7 @@ import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Analysis.Complex.Mobius
+import Lib.Geometry.Complex.Cusp.Minimum
 
 /-!
 # Theta recognition of the native period functions
@@ -1177,6 +1178,62 @@ theorem discriminant_coarse : ∃ d : Center.Native.BaseOrbifold → ℝ,
     Continuous d ∧ ∀ z, d (Center.Native.baseMk z) = discriminant 0 z :=
   ⟨Center.Native.Complex.coarseDiscriminant, Center.Native.Complex.coarseDiscriminant_continuous,
     fun z => by rw [Center.Native.Complex.coarseDiscriminant_mk, discriminant_zero_eq]⟩
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+
+/-- The discriminant tends to `+∞` uniformly at the cusp. -/
+theorem discriminant_cusp : ∀ A : ℝ, ∃ Y : ℝ, ∀ z,
+    Y < (cuspParameter z).im → A < discriminant 0 z := by
+  intro A
+  obtain ⟨Y, hY⟩ := nativeDiscriminant_uniform_divergence A
+  exact ⟨Y, fun z hz => by rw [discriminant_zero_eq]; exact hY z hz⟩
+
+/-- The discriminant attains a global minimum. -/
+theorem minimum_exists : ∃ z : UpperHalfPlane, ∀ w, discriminant 0 z ≤ discriminant 0 w := by
+  obtain ⟨z, hz⟩ := nativeDiscriminant_minimum_exists
+  exact ⟨z, fun w => by rw [discriminant_zero_eq, discriminant_zero_eq]; exact hz w⟩
+
+/-- The minimum value of the discriminant. -/
+def minimum : ℝ := discriminant 0 (Classical.choose minimum_exists)
+
+private theorem minimum_le (w : UpperHalfPlane) : minimum ≤ discriminant 0 w :=
+  Classical.choose_spec minimum_exists w
+
+/-- The shifted discriminant is everywhere positive exactly on the half-plane `Im c > -d_min`. -/
+theorem admissible_iff (c : ℂ) : (∀ z, 0 < discriminant c z) ↔ -minimum < c.im := by
+  constructor
+  · intro h
+    have := h (Classical.choose minimum_exists)
+    rw [discriminant_shift] at this
+    change 0 < minimum + c.im at this
+    linarith
+  · intro h z
+    rw [discriminant_shift]
+    have := minimum_le z
+    linarith
+
+/-- The admissible constants of the selected family are the half-plane `Im c > -d_min`. -/
+theorem admissible_supplier_iff (c : ℂ) : AdmissibleConstant c ↔ -minimum < c.im := by
+  have heq : minimum = nativeDiscriminantMinimum := by
+    apply le_antisymm
+    · have := minimum_le (Classical.choose nativeDiscriminant_minimum_exists)
+      rw [discriminant_zero_eq] at this
+      exact this
+    · change nativeDiscriminant (Classical.choose nativeDiscriminant_minimum_exists) ≤
+        discriminant 0 (Classical.choose minimum_exists)
+      rw [discriminant_zero_eq]
+      exact Classical.choose_spec nativeDiscriminant_minimum_exists _
+  rw [heq]
+  rfl
 
 end Center.Native.ThetaRecognition
 

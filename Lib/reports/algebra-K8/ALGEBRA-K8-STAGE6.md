@@ -55,6 +55,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B33 | see PROGRESS.md | `Center.Native.ThetaRecognition.cuspAuxiliary`, `auxiliary_cusp`, `auxiliary_peripheral`, `cusp_parameter_derivatives` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B34 | see PROGRESS.md | `Center.Native.ThetaRecognition.native_weight_two_orders` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B44 | see PROGRESS.md | `Center.Native.ThetaRecognition.discriminant`, `discriminant_shift`, `discriminant_invariant`, `discriminant_coarse` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B45 | see PROGRESS.md | `Center.Native.ThetaRecognition.discriminant_cusp`, `minimum_exists`, `minimum`, `admissible_iff`, `admissible_supplier_iff` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
