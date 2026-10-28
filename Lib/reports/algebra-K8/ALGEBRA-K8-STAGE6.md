@@ -50,6 +50,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B28 | see PROGRESS.md | `Center.Native.ThetaRecognition.period`, `coarse`, `NativeHol`, `nativeQuotient`, `nativeQuotient_coordinate`, `nativeQuotient_marking`, `scalar_input`, `scalar_finite_input`, `ScalarCuspData` (+ `mk` and 15 fields), `scalarCuspData_exists`, `scalarCuspData` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B29 | see PROGRESS.md | `Center.Native.ThetaRecognition.firstAffine`, `secondAffine`, `shifted`, `affine_input`, `affine_laws`, `selected_family`, `AffineCuspData` (+ `mk`, `toScalarCuspData` and 6 fields), `affineCuspData_exists`, `cuspData` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B30 | see PROGRESS.md | `Center.Native.ThetaRecognition.periodMatrix`, `periodPlane`, `periodPlane_eq_supplier`, `selected_plane` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B31 | see PROGRESS.md | `Center.Native.ThetaRecognition.native_peripheral`, `native_composition` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

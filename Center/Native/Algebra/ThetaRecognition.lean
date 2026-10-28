@@ -638,3 +638,62 @@ theorem selected_plane (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant 
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+
+private theorem period_ne_zero (z : UpperHalfPlane) : period z ≠ 0 := by
+  intro h
+  have hi := scalarLift_spec.2.1 z
+  rw [show scalarLift z = 0 from h, Complex.zero_im] at hi
+  exact lt_irrefl _ hi
+
+private theorem peripheral_product (c : ℂ) (z : UpperHalfPlane) :
+    period ((Center.Native.a₁ * Center.Native.a₂) • z) = period z+1 ∧
+    firstAffine ((Center.Native.a₁ * Center.Native.a₂) • z) = firstAffine z ∧
+    shifted c ((Center.Native.a₁ * Center.Native.a₂) • z) = shifted c z-1 := by
+  have ht := period_ne_zero z
+  obtain ⟨u1, u2, v1, v2⟩ := affine_laws (Center.Native.a₂ • z)
+  obtain ⟨u1', u2', v1', v2'⟩ := affine_laws z
+  have t1 := scalarLift_spec.2.2.2.1 (Center.Native.a₂ • z)
+  have t2 := scalarLift_spec.2.2.2.2 z
+  rw [mul_smul]
+  refine ⟨?_, ?_, ?_⟩
+  · change scalarLift _ = scalarLift z + 1
+    rw [t1, t2]; field_simp; ring
+  · rw [u1, u2']
+    change (1 - (1 + firstAffine z / scalarLift z)) / scalarLift (Center.Native.a₂ • z) = _
+    rw [t2]; field_simp; ring
+  · simp only [shifted]
+    rw [v1, v2', u2']
+    change _ + 2 - 6 * (1 - (1 + firstAffine z / scalarLift z))^2 /
+      scalarLift (Center.Native.a₂ • z) + c = _
+    rw [t2]; field_simp; ring
+
+/-- The positive peripheral element translates the scalar period by `-1` and the second affine
+function by `+1`. -/
+theorem native_peripheral (c : ℂ) (z : UpperHalfPlane) :
+    period (Center.Native.a₀ • z) = period z-1 ∧
+    firstAffine (Center.Native.a₀ • z) = firstAffine z ∧
+    shifted c (Center.Native.a₀ • z) = shifted c z+1 := by
+  obtain ⟨h1, h2, h3⟩ := peripheral_product c (Center.Native.a₀ • z)
+  have hz : (Center.Native.a₁ * Center.Native.a₂) • Center.Native.a₀ • z = z := by
+    rw [← mul_smul, Center.Native.a₀, mul_inv_cancel, one_smul]
+  rw [hz] at h1 h2 h3
+  exact ⟨by linear_combination -h1, h2.symm, by linear_combination -h3⟩
+
+/-- The composite of the two generator transformations is the unit translation. -/
+theorem native_composition (t u v : ℂ) (ht : t.im ≠ 0) :
+    let f := secondTransform t u v
+    firstTransform f.1 f.2.1 f.2.2 = (t+1,u,v-1) := by
+  have ht0 : t ≠ 0 := fun h => ht (by simp [h])
+  simp only [secondTransform, firstTransform, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+end Center.Native.ThetaRecognition
+
+end

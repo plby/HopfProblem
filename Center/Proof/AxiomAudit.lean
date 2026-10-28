@@ -4882,3 +4882,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.periodPlane_eq_supplier
 #check @Center.Native.ThetaRecognition.selected_plane
 #print axioms Center.Native.ThetaRecognition.selected_plane
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N31) -/
+#check @Center.Native.ThetaRecognition.native_peripheral
+#print axioms Center.Native.ThetaRecognition.native_peripheral
+#check @Center.Native.ThetaRecognition.native_composition
+#print axioms Center.Native.ThetaRecognition.native_composition
