@@ -2223,6 +2223,80 @@ open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
 
+/-- The theta scalar `C_* = 186624 / π⁴`. -/
+def scalarFactor : ℝ := 186624/Real.pi^4
+/-- The native theta scalar `Ψ(c)`, the constant value of the theta expression `Φ_c`. -/
+def psi (c : ℂ) : ℂ := phi c Center.Native.Complex.nativeSecondPoint
+
+/-- A function continuous at the origin of the cusp disc that takes a constant value at all cusp
+exponentials of large height takes this value at the origin. -/
+private theorem cusp_value (F : ℂ → ℂ) (hF : ContinuousAt F 0) (v : ℂ) (Y : ℝ)
+    (hY : ∀ z, Y < (Center.Native.Complex.cuspParameter z).im →
+      F (Center.Native.Complex.cuspExponential z) = v) : F 0 = v := by
+  set Y' := max Y 0
+  have hev : ∀ᶠ q in 𝓝[≠] (0 : ℂ), F q = v := by
+    have hball : Metric.ball (0 : ℂ) (Real.exp (-2*Real.pi*Y')) ∈ 𝓝[≠] (0 : ℂ) :=
+      mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds 0 (Real.exp_pos _))
+    filter_upwards [hball, self_mem_nhdsWithin] with q hq hq0
+    rw [Metric.mem_ball, dist_zero_right] at hq
+    obtain ⟨z, hz, rfl⟩ := cusp_point Y' q hq0 (le_max_right _ _) hq
+    exact hY z (lt_of_le_of_lt (le_max_left _ _) hz)
+  have h1 : Tendsto F (𝓝[≠] (0 : ℂ)) (𝓝 (F 0)) := hF.tendsto.mono_left nhdsWithin_le_nhds
+  have h2 : Tendsto F (𝓝[≠] (0 : ℂ)) (𝓝 v) := tendsto_const_nhds.congr' (hev.mono fun _ h => h.symm)
+  exact tendsto_nhds_unique h1 h2
+
+/-- At the cusp the theta argument satisfies `sin²(π m(0)) = 3`. -/
+theorem cusp_sine_square (D : AffineCuspData) : Complex.sin (Real.pi*D.m 0)^2 = 3 := by
+  obtain ⟨W, hW, hW0, Y, hY⟩ := weightTwo_cusp D
+  have hzero : W 0 = 0 := cusp_value W hW.continuousAt 0 Y fun z hz => by
+    rw [← hY z hz]; exact (native_weierstrass_zero z).2
+  rw [hW0] at hzero
+  have hs : Complex.sin (Real.pi*D.m 0)^2 ≠ 0 := pow_ne_zero _ (cusp_sine_ne_zero D)
+  have hπ : (Real.pi : ℂ)^2 ≠ 0 := pow_ne_zero _ (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  have h1 : (Real.pi : ℂ)^2 / Complex.sin (Real.pi*D.m 0)^2 = (Real.pi : ℂ)^2 / 3 :=
+    sub_eq_zero.mp hzero
+  rw [div_eq_div_iff hs (by norm_num)] at h1
+  exact (mul_left_cancel₀ hπ h1).symm
+
+/-- The theta scalar in the form `256 · 3⁶ / π⁴`. -/
+theorem scalarFactor_value : (scalarFactor : ℂ) = 256*3^6/(Real.pi : ℂ)^4 := by
+  rw [scalarFactor]; push_cast; norm_num
+
+/-- The theta scalar is positive. -/
+theorem scalarFactor_pos : 0 < scalarFactor :=
+  div_pos (by norm_num) (pow_pos Real.pi_pos 4)
+
+/-- The native theta scalar is `Ψ(c) = 186624 π⁻⁴ e^{-2πic}`. -/
+theorem psi_formula (c : ℂ) : psi c = scalarFactor*Complex.exp (-2*Real.pi*Complex.I*c) := by
+  obtain ⟨hA, Y, hY⟩ := phi_cusp cuspData c
+  have hval : cuspPhi cuspData c 0 = psi c := cusp_value _ hA.continuousAt (psi c) Y
+    fun z hz => by rw [← hY z hz, psi, phi_constant]
+  rw [← hval, cuspPhi, cuspData.b_zero, zero_mul, JacobiTheta.normalizedProduct_zero,
+    JacobiTheta.derivativeProduct_zero, zero_add, scalarFactor_value,
+    show Complex.sin (Real.pi*cuspData.m 0)^12 = (Complex.sin (Real.pi*cuspData.m 0)^2)^6 by ring,
+    cusp_sine_square]
+  ring
+
+/-- The native theta identity `e^{-2πi v_c} = Ψ(c) odd'(0; -t)^4 / odd(u; -t)^12`. -/
+theorem native_theta_identity (c : ℂ) (z : UpperHalfPlane) :
+    Complex.exp (-2*Real.pi*Complex.I*shifted c z) =
+      psi c * JacobiTheta.oddDerivative (-period z)^4 / JacobiTheta.odd (firstAffine z) (-period z)^12 := by
+  obtain ⟨-, ho, hd⟩ := native_lattice_avoidance z
+  have h : phi c z = psi c := phi_constant c z _
+  rw [phi, JacobiTheta.quotient] at h
+  rw [← h]
+  field_simp
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
   (shifted c z).im-6*(firstAffine z).im^2/(period z).im
