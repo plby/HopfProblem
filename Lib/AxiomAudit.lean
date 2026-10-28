@@ -16120,3 +16120,8 @@ is an evidence command rather than library content.
 /-! ## Period convention dictionary, `Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` (K7 N07) -/
 #check @PeriodLinearAlgebra.symmetric_two_negative_det
 #print axioms PeriodLinearAlgebra.symmetric_two_negative_det
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.AffineSpace.Marking` (K7 N08) -/
+#check @AffineMarking.linearAffine
+#print axioms AffineMarking.linearAffine
+#check @AffineMarking.involution_lifts
+#print axioms AffineMarking.involution_lifts

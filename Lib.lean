@@ -940,6 +940,7 @@ import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.Surface.Covering
 import Lib.LinearAlgebra.Complex.Realification
+import Lib.LinearAlgebra.AffineSpace.Marking
 
 /-!
 # Reusable V10 Section 6 library

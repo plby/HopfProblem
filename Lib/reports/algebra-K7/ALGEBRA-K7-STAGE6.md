@@ -34,7 +34,8 @@ so no K7 boundary waits on them.
 | B04 | 9166ef16 | `PeriodLinearAlgebra.real_kernel_row_transversality` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B05 | 5631057d | `PeriodLinearAlgebra.det_restrictScalars_complex` | `lake.sh build Lib.LinearAlgebra.Complex.Realification` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B06 | 48f6db2b | `PeriodLinearAlgebra.antisymplectic_hermitian` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B07 | (this commit) | `PeriodLinearAlgebra.symmetric_two_negative_det` | `lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B07 | deed4653 | `PeriodLinearAlgebra.symmetric_two_negative_det` | `lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B08 | (this commit) | `AffineMarking.linearAffine`, `AffineMarking.involution_lifts` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
