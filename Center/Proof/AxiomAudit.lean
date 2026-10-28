@@ -4975,3 +4975,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.weightTwo_peripheral
 #check @Center.Native.ThetaRecognition.weightTwo_cusp
 #print axioms Center.Native.ThetaRecognition.weightTwo_cusp
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N41) -/
+#check @Center.Native.ThetaRecognition.native_vanishing_hypotheses
+#print axioms Center.Native.ThetaRecognition.native_vanishing_hypotheses
+#check @Center.Native.ThetaRecognition.native_product_invariant
+#print axioms Center.Native.ThetaRecognition.native_product_invariant
+#check @Center.Native.ThetaRecognition.native_product_orders
+#print axioms Center.Native.ThetaRecognition.native_product_orders

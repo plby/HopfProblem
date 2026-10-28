@@ -1927,6 +1927,272 @@ open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
 
+/-- The product of the auxiliary function and the weight-two function is holomorphic. -/
+private theorem product_holomorphic : NativeHol (fun z => auxiliary z*weightTwo z) :=
+  (auxiliary_holomorphic : ContMDiff _ _ 1 auxiliary).mul
+    (weightTwo_holomorphic : ContMDiff _ _ 1 weightTwo)
+
+/-- The product of the auxiliary function and the weight-two function is invariant under the
+generators. -/
+private theorem product_invariant_aux (g : Center.Native.Γ) (z : UpperHalfPlane) :
+    auxiliary (g • z)*weightTwo (g • z) = auxiliary z*weightTwo z := by
+  have hgen : ∀ (s : Center.Native.Γ) (z : UpperHalfPlane), (s = Center.Native.a₁ ∨ s = Center.Native.a₂) →
+      auxiliary (s • z)*weightTwo (s • z) = auxiliary z*weightTwo z := by
+    intro s z hs
+    have ht := period_ne_zero z
+    rcases hs with rfl | rfl
+    · rw [(auxiliary_generator_laws z).1, (weightTwo_generator_laws z).1, zpow_neg, zpow_ofNat]
+      field_simp
+    · rw [(auxiliary_generator_laws z).2, (weightTwo_generator_laws z).2, zpow_neg, zpow_ofNat]
+      field_simp
+  have hg : g ∈ Subgroup.closure {Center.Native.a₁, Center.Native.a₂} := by
+    rw [Center.Native.Complex.nativeTriangle_generators]; trivial
+  induction hg using Subgroup.closure_induction generalizing z with
+  | mem s hs => exact hgen s z hs
+  | one => simp
+  | mul a b _ _ ha hb => rw [mul_smul, ha, hb]
+  | inv a _ ha =>
+    have := ha (a⁻¹ • z)
+    rw [smul_inv_smul] at this
+    exact this.symm
+
+/-- A holomorphic function on the native base is analytic in a centered chart. -/
+private theorem chart_analytic (f : UpperHalfPlane → ℂ) (hf : NativeHol f) (x : UpperHalfPlane)
+    (c : ComplexGeometry.CenteredCurveChart Center.Native.Complex.baseAtlas x) :
+    AnalyticAt ℂ (f ∘ c.chart.symm) 0 :=
+  ComplexGeometry.centered_analytic _ f hf x c
+
+/-- A function on the plane whose pullback by the coarse coordinate is a holomorphic function
+on the native base is analytic. -/
+private theorem descent_analytic (P : UpperHalfPlane → ℂ) (hP : NativeHol P)
+    (F : ℂ → ℂ) (hF : ∀ x, F (coarse x) = P x) (x : UpperHalfPlane) :
+    AnalyticAt ℂ F (coarse x) := by
+  have h := ComplexGeometry.descended_analytic Center.Native.Complex.baseAtlas Center.Native.Γ
+    nativeQuotient P hP F (fun z => by rw [nativeQuotient_coordinate]; exact hF z) x
+  rwa [nativeQuotient_coordinate] at h
+
+/-- The meromorphic order of a product of holomorphic functions on the native base. -/
+private theorem curveOrder_product (f g : UpperHalfPlane → ℂ) (hf : NativeHol f) (hg : NativeHol g)
+    (x : UpperHalfPlane) :
+    ComplexGeometry.curveMeromorphicOrder Center.Native.Complex.baseAtlas (fun z => f z*g z) x =
+      ComplexGeometry.curveMeromorphicOrder Center.Native.Complex.baseAtlas f x +
+      ComplexGeometry.curveMeromorphicOrder Center.Native.Complex.baseAtlas g x := by
+  unfold ComplexGeometry.curveMeromorphicOrder
+  exact meromorphicOrderAt_mul (hol_curveMeromorphic f hf x).meromorphicAt
+    (hol_curveMeromorphic g hg x).meromorphicAt
+
+/-- The orders of the product at the two elliptic points. -/
+private theorem product_orders_aux (hne : ∃ z, weightTwo z ≠ 0) :
+    6 ≤ ComplexGeometry.curveMeromorphicOrder Center.Native.Complex.baseAtlas
+      (fun z => auxiliary z*weightTwo z) Center.Native.Complex.nativeFirstPoint ∧
+    4 ≤ ComplexGeometry.curveMeromorphicOrder Center.Native.Complex.baseAtlas
+      (fun z => auxiliary z*weightTwo z) Center.Native.Complex.nativeSecondPoint := by
+  rcases native_weight_two_orders weightTwo weightTwo_holomorphic
+    (fun z => (weightTwo_generator_laws z).1) (fun z => (weightTwo_generator_laws z).2) with
+    hall | ⟨n₁, n₂, ho₁, ho₂, -, -, h₁, h₂⟩
+  · obtain ⟨z, hz⟩ := hne; exact absurd (hall z) hz
+  obtain ⟨ha₁, ha₂, -⟩ := auxiliary_divisor
+  rw [curveOrder_product _ _ auxiliary_holomorphic weightTwo_holomorphic,
+    curveOrder_product _ _ auxiliary_holomorphic weightTwo_holomorphic, ha₁, ha₂, ho₁, ho₂]
+  constructor
+  · have : ((6 : ℤ) : WithTop ℤ) ≤ ((4 : ℤ) : WithTop ℤ) + ((n₁ : ℤ) : WithTop ℤ) := by
+      rw [← WithTop.coe_add]; exact WithTop.coe_le_coe.mpr (by omega)
+    simpa using this
+  · have : ((4 : ℤ) : WithTop ℤ) ≤ ((2 : ℤ) : WithTop ℤ) + ((n₂ : ℤ) : WithTop ℤ) := by
+      rw [← WithTop.coe_add]; exact WithTop.coe_le_coe.mpr (by omega)
+    simpa using this
+
+/-- The order of the descended product at an elliptic value, from a power chart. -/
+private theorem descended_order (F : ℂ → ℂ) (hFa : AnalyticOnNhd ℂ F Set.univ)
+    (hF : ∀ x, F (coarse x) = auxiliary x*weightTwo x) (p : UpperHalfPlane) (m k : ℕ) (hm : 0 < m)
+    (c : ComplexGeometry.CenteredCurveChart Center.Native.Complex.baseAtlas p)
+    (hpow : (fun w => coarse (c.chart.symm w) - coarse p) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^m))
+    (hk : ((m*k : ℕ) : WithTop ℤ) ≤ ComplexGeometry.curveMeromorphicOrder
+      Center.Native.Complex.baseAtlas (fun z => auxiliary z*weightTwo z) p) :
+    (k : ℕ∞) ≤ analyticOrderAt F (coarse p) := by
+  have hP := product_holomorphic
+  set u := coarse p
+  have hφ := chart_analytic _ hP p c
+  have hφF : ((fun z => auxiliary z*weightTwo z) ∘ c.chart.symm) =ᶠ[𝓝 (0 : ℂ)]
+      F ∘ (fun w => u + w^m) := by
+    filter_upwards [hpow] with w hw
+    simp only [Function.comp_apply, ← hF]
+    congr 1; rw [← hw]; ring
+  rw [ComplexGeometry.curveMeromorphicOrder_chart _ _ (hol_curveMeromorphic _ hP) p c,
+    hφ.meromorphicOrderAt_eq, analyticOrderAt_congr hφF] at hk
+  have hg : AnalyticAt ℂ (fun w : ℂ => u + w^m) 0 := by fun_prop
+  have hcomp := AnalyticAt.analyticOrderAt_comp (f := F) (g := fun w : ℂ => u + w^m) (z₀ := 0)
+    (by simpa [zero_pow hm.ne'] using hFa u (Set.mem_univ _)) hg
+  rw [hcomp] at hk
+  have hord : analyticOrderAt (fun w : ℂ => (u + w^m) - (u + 0^m)) 0 = m := by
+    have : (fun w : ℂ => (u + w^m) - (u + 0^m)) = (id : ℂ → ℂ)^m := by
+      funext w; simp [zero_pow hm.ne']
+    rw [this, analyticOrderAt_pow analyticAt_id, analyticOrderAt_id]
+    simp
+  rw [hord] at hk
+  simp only [zero_pow hm.ne', add_zero] at hk
+  cases hF0 : analyticOrderAt F u with
+  | top => exact le_top
+  | coe n =>
+    rw [hF0] at hk
+    norm_cast at hk
+    rw [ENat.map_natCast] at hk
+    have h2' := WithTop.coe_le_coe.mp hk
+    have h2 : m*k ≤ n*m := by exact_mod_cast h2'
+    have : k ≤ n := by
+      by_contra h
+      push Not at h
+      have : n * m < k * m := Nat.mul_lt_mul_of_pos_right h hm
+      linarith [Nat.mul_comm m k]
+    exact_mod_cast this
+
+/-- Every point of a small punctured disc is the cusp exponential of a point arbitrarily high
+in the cusp. -/
+private theorem cusp_point (Y : ℝ) (q : ℂ) (hq : q ≠ 0) (hY : 0 ≤ Y)
+    (hqY : ‖q‖ < Real.exp (-2*Real.pi*Y)) :
+    ∃ z : UpperHalfPlane, Y < (Center.Native.Complex.cuspParameter z).im ∧
+      Center.Native.Complex.cuspExponential z = q := by
+  set s := Function.Periodic.invQParam 1 q
+  have hn : 0 < ‖q‖ := norm_pos_iff.mpr hq
+  have hlog : Real.log ‖q‖ < -2*Real.pi*Y := (Real.log_lt_iff_lt_exp hn).mpr hqY
+  have him : Y < s.im := by
+    rw [Function.Periodic.im_invQParam]
+    have hπ := Real.pi_pos
+    rw [show -(1 : ℝ) / (2*Real.pi) * Real.log ‖q‖ = -Real.log ‖q‖ / (2*Real.pi) by ring,
+      lt_div_iff₀ (by positivity)]
+    linarith
+  have hs : 0 < s.im := lt_of_le_of_lt hY him
+  refine ⟨Center.Native.Complex.nativeTriangleCusp.symm ⟨s, hs⟩, ?_, ?_⟩
+  · change Y < ((Center.Native.Complex.nativeTriangleCusp
+      (Center.Native.Complex.nativeTriangleCusp.symm ⟨s, hs⟩) : UpperHalfPlane) : ℂ).im
+    rw [Homeomorph.apply_symm_apply]; exact him
+  · change Complex.exp (2*Real.pi*Complex.I*((Center.Native.Complex.nativeTriangleCusp
+      (Center.Native.Complex.nativeTriangleCusp.symm ⟨s, hs⟩) : UpperHalfPlane) : ℂ)) = q
+    rw [Homeomorph.apply_symm_apply, ← qParam_one_eq]
+    exact Function.Periodic.qParam_right_inv one_ne_zero hq
+
+/-- The descended product has a pole of order at most two at infinity. -/
+private theorem infinity_bound (F : ℂ → ℂ) (hF : ∀ x, F (coarse x) = auxiliary x*weightTwo x) :
+    MeromorphicAt (fun z : ℂ => F z⁻¹) 0 ∧ (-2 : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0 := by
+  set D := cuspData
+  obtain ⟨⟨Ya, hYa⟩, hmer, hord, -⟩ := auxiliary_cusp D.toScalarCuspData
+  obtain ⟨Wc, hWa, -, Yw, hYw⟩ := weightTwo_cusp D
+  set φ : ℂ → ℂ := fun q => cuspAuxiliary D.toScalarCuspData q * Wc q
+  have hφm : MeromorphicAt φ 0 := hmer.mul hWa.meromorphicAt
+  have hφo : (-2 : ℤ) ≤ meromorphicOrderAt φ 0 := by
+    have h0 : (0 : WithTop ℤ) ≤ meromorphicOrderAt Wc 0 := by
+      rw [hWa.meromorphicOrderAt_eq]
+      cases analyticOrderAt Wc 0 with
+      | top => simp
+      | coe n => simp
+    have : meromorphicOrderAt φ 0 = meromorphicOrderAt (cuspAuxiliary D.toScalarCuspData) 0 +
+        meromorphicOrderAt Wc 0 := meromorphicOrderAt_mul hmer hWa.meromorphicAt
+    rw [this, hord]
+    exact le_add_of_nonneg_right h0
+  have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) D.radius := Metric.mem_ball_self D.radius_pos
+  have hTa : AnalyticAt ℂ D.tail 0 := D.tail_analytic 0 h0
+  set κ : ℂ → ℂ := fun q => q * (D.leading + q*D.tail q)⁻¹
+  have hden : D.leading + 0*D.tail 0 ≠ 0 := by simpa using D.leading_ne_zero
+  have hga : AnalyticAt ℂ (fun q => (D.leading + q*D.tail q)⁻¹) 0 :=
+    (analyticAt_const.add (analyticAt_id.mul hTa)).inv hden
+  have hκa : AnalyticAt ℂ κ 0 := analyticAt_id.mul hga
+  have hκ0 : κ 0 = 0 := by simp [κ]
+  have hκ' : deriv κ 0 ≠ 0 := by
+    have h := (hasDerivAt_id (0 : ℂ)).mul hga.differentiableAt.hasDerivAt
+    have h' : HasDerivAt κ _ 0 := h
+    rw [h'.deriv]
+    simpa using D.leading_ne_zero
+  set Y₀ := max (max Ya Yw) (max D.height 0)
+  have hY₀ : 0 ≤ Y₀ := le_max_of_le_right (le_max_right _ _)
+  have heq : ((fun u : ℂ => F u⁻¹) ∘ κ) =ᶠ[𝓝[≠] (0 : ℂ)] φ := by
+    filter_upwards [nhdsWithin_le_nhds (Metric.ball_mem_nhds (0 : ℂ)
+      (Real.exp_pos (-2*Real.pi*Y₀))), self_mem_nhdsWithin] with q hq hq0
+    rw [Metric.mem_ball, dist_zero_right] at hq
+    obtain ⟨z, hz, hzq⟩ := cusp_point Y₀ q hq0 hY₀ hq
+    have hza : Ya < (Center.Native.Complex.cuspParameter z).im :=
+      lt_of_le_of_lt (le_max_of_le_left (le_max_left _ _)) hz
+    have hzw : Yw < (Center.Native.Complex.cuspParameter z).im :=
+      lt_of_le_of_lt (le_max_of_le_left (le_max_right _ _)) hz
+    have hzh : D.height < (Center.Native.Complex.cuspParameter z).im :=
+      lt_of_le_of_lt (le_max_of_le_right (le_max_left _ _)) hz
+    have hcoarse := (D.expansion z hzh).2.1
+    have hinv : (κ q)⁻¹ = D.leading / q + D.tail q := by
+      simp only [κ, mul_inv, inv_inv]
+      rw [mul_comm, ← div_eq_mul_inv, add_div, mul_div_cancel_left₀ _ hq0]
+    simp only [Function.comp_apply, φ, hinv]
+    rw [← hzq, ← hcoarse, hF, hYa z hza, hYw z hzw]
+  have hcm : MeromorphicAt ((fun u : ℂ => F u⁻¹) ∘ κ) 0 := hφm.congr heq.symm
+  have hfm : MeromorphicAt (fun u : ℂ => F u⁻¹) 0 := by
+    have := (meromorphicAt_comp_iff_of_deriv_ne_zero hκa hκ').mp hcm
+    rwa [hκ0] at this
+  refine ⟨hfm, ?_⟩
+  have := meromorphicOrderAt_comp_of_deriv_ne_zero (f := fun u : ℂ => F u⁻¹) hκa hκ'
+  rw [hκ0, meromorphicOrderAt_congr heq] at this
+  rw [← this]
+  exact hφo
+
+/-- The data of the automorphic vanishing argument for the native product of the auxiliary
+function and the weight-two function: holomorphic descent to the plane, zeros of order at least
+two and one at the elliptic values, and pole order at most two at infinity. -/
+theorem native_vanishing_hypotheses (hne : ∃ z, weightTwo z ≠ 0) :
+    ∃ F : ℂ → ℂ, AnalyticOnNhd ℂ F Set.univ ∧
+      (∀ z, F (coarse z) = auxiliary z*weightTwo z) ∧
+      2 ≤ analyticOrderAt F 0 ∧ 1 ≤ analyticOrderAt F 1 ∧
+      MeromorphicAt (fun z : ℂ => F z⁻¹) 0 ∧
+      (-2 : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0 := by
+  set F : ℂ → ℂ := fun H => auxiliary (Classical.choose (coarse_surjective H)) *
+    weightTwo (Classical.choose (coarse_surjective H)) with hFdef
+  have hF : ∀ z, F (coarse z) = auxiliary z*weightTwo z := by
+    intro z
+    have hc := Classical.choose_spec (coarse_surjective (coarse z))
+    obtain ⟨g, hg⟩ := (coarse_orbits z _).mp hc.symm
+    simp only [hFdef, ← hg]
+    exact product_invariant_aux g z
+  have hFa : AnalyticOnNhd ℂ F Set.univ := by
+    intro H _
+    obtain ⟨x, rfl⟩ := coarse_surjective H
+    exact descent_analytic _ product_holomorphic F hF x
+  obtain ⟨h6, h4⟩ := product_orders_aux hne
+  obtain ⟨c₁, hpow₁, -⟩ := first_chart
+  obtain ⟨c₂, hpow₂, -⟩ := second_chart
+  have hv := nativeQuotient_marking
+  have o₁ := descended_order F hFa hF Center.Native.Complex.nativeFirstPoint 3 2 (by norm_num) c₁ hpow₁
+    (by exact_mod_cast h6)
+  have o₂ := descended_order F hFa hF Center.Native.Complex.nativeSecondPoint 4 1 (by norm_num) c₂ hpow₂
+    (by exact_mod_cast h4)
+  rw [hv.2.2.1] at o₁
+  rw [hv.2.2.2] at o₂
+  refine ⟨F, hFa, hF, by exact_mod_cast o₁, by exact_mod_cast o₂, ?_⟩
+  exact infinity_bound F hF
+
+end Center.Native.ThetaRecognition
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+/-- The product of the auxiliary function and the native weight-two function is invariant under
+the native triangle group. -/
+theorem native_product_invariant (g : Center.Native.Γ) (z : UpperHalfPlane) :
+    auxiliary (g • z)*weightTwo (g • z) = auxiliary z*weightTwo z :=
+  product_invariant_aux g z
+
+/-- If the weight-two function is not identically zero, the product has orders at least six and
+four at the two elliptic points. -/
+theorem native_product_orders (hne : ∃ z, weightTwo z ≠ 0) :
+    6 ≤ curveMeromorphicOrder baseAtlas (fun z => auxiliary z*weightTwo z) nativeFirstPoint ∧
+    4 ≤ curveMeromorphicOrder baseAtlas (fun z => auxiliary z*weightTwo z) nativeSecondPoint :=
+  product_orders_aux hne
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
   (shifted c z).im-6*(firstAffine z).im^2/(period z).im
