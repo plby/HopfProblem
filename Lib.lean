@@ -175,6 +175,7 @@ import Lib.Analysis.ODE.SmoothFlow
 import Lib.Geometry.Manifold.ChartedSpace.Transport
 import Lib.Geometry.Complex.Cusp.Minimum
 import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Geometry.Complex.Surface.Compact
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing

@@ -23,6 +23,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B16 | see PROGRESS.md | `ComplexGeometry.cyclicAverage`, `ComplexGeometry.finite_germ_linearization` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B17 | see PROGRESS.md | `ComplexGeometry.cyclic_holomorphic_descent` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B18 | see PROGRESS.md | `ComplexGeometry.varying_character_order`, `ComplexGeometry.holomorphic_zero_germ` | `lake.sh build Lib.Geometry.Complex.Surface.CyclicDescent` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B19 | see PROGRESS.md | `ComplexGeometry.compact_holomorphic_constancy`, `ComplexGeometry.bounded_puncture_extension` | `lake.sh build Lib.Geometry.Complex.Surface.Compact` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B21 | — (reuse only) | C3 N25 `ComplexGeometry.minimum_of_divergence` | landed source (`Lib/Geometry/Complex/Cusp/Minimum.lean`) matches the ledger signature | landed by C3 |
 | B27 | — (reuse only) | C3 N24 `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
 

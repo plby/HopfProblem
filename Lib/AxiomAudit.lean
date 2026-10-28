@@ -16193,3 +16193,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.varying_character_order
 #check @ComplexGeometry.holomorphic_zero_germ
 #print axioms ComplexGeometry.holomorphic_zero_germ
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.Compact` (K8 N19) -/
+#check @ComplexGeometry.compact_holomorphic_constancy
+#print axioms ComplexGeometry.compact_holomorphic_constancy
+#check @ComplexGeometry.bounded_puncture_extension
+#print axioms ComplexGeometry.bounded_puncture_extension
