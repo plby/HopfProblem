@@ -16185,3 +16185,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.cyclicAverage
 #check @ComplexGeometry.finite_germ_linearization
 #print axioms ComplexGeometry.finite_germ_linearization
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N17) -/
+#check @ComplexGeometry.cyclic_holomorphic_descent
+#print axioms ComplexGeometry.cyclic_holomorphic_descent

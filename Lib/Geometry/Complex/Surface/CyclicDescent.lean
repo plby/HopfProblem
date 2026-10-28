@@ -438,5 +438,61 @@ theorem finite_germ_linearization (g : ℂ → ℂ) (hg : AnalyticAt ℂ g 0)
     · exact (hinv.differentiableOn one_ne_zero).analyticOnNhd ψ.open_target
     · rw [hψ]
 
+/-- A holomorphic germ invariant under a primitive rotation of order `m` is a holomorphic function
+of `w^m`, uniquely, and its order is `m` times the order downstairs. -/
+theorem cyclic_holomorphic_descent (m : ℕ) (hm : 0 < m) (ξ : ℂ)
+    (hξ : IsPrimitiveRoot ξ m) (f : ℂ → ℂ) (hf : AnalyticAt ℂ f 0)
+    (hinv : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] f) :
+    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 0 ∧
+      f =ᶠ[𝓝 (0 : ℂ)] (fun w => F (w^m)) ∧
+      (∀ F' : ℂ → ℂ, AnalyticAt ℂ F' 0 →
+        f =ᶠ[𝓝 (0 : ℂ)] (fun w => F' (w^m)) → F' =ᶠ[𝓝 (0 : ℂ)] F) ∧
+      (analyticOrderAt f 0 ≠ ⊤ → analyticOrderAt f 0 = m*analyticOrderAt F 0) := by
+  obtain ⟨R₁, hR₁, h₁⟩ := Metric.eventually_nhds_iff_ball.mp (hinv.and hf.eventually_analyticAt)
+  have hfR : AnalyticOnNhd ℂ f (Metric.ball 0 R₁) := fun z hz => (h₁ z hz).2
+  have he : ∀ z ∈ Metric.ball (0 : ℂ) R₁, f (ξ*z) = ξ^0 * f z := fun z hz => by
+    rw [pow_zero, one_mul]; exact (h₁ z hz).1
+  obtain ⟨F, hF, hfF⟩ := cyclic_character_descent m 0 hm hm ξ hξ R₁ hR₁ f hfR he
+  have hFa : AnalyticAt ℂ F 0 := hF 0 (Metric.mem_ball_self (pow_pos hR₁ m))
+  have hfeq : f =ᶠ[𝓝 (0 : ℂ)] (fun w => F (w^m)) := by
+    filter_upwards [Metric.ball_mem_nhds 0 hR₁] with z hz
+    rw [hfF z hz, pow_zero, one_mul]
+  have hpow : Tendsto (fun w : ℂ => w^m) (𝓝 0) (𝓝 0) := by
+    simpa [zero_pow hm.ne'] using ((continuous_pow m).tendsto (0 : ℂ))
+  refine ⟨F, hFa, hfeq, ?_, ?_⟩
+  · intro F' _ hF'
+    obtain ⟨ε, hε, hεe⟩ := Metric.eventually_nhds_iff_ball.mp (hF'.symm.trans hfeq)
+    filter_upwards [Metric.ball_mem_nhds 0 (pow_pos hε m)] with u hu
+    obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq u hm
+    have hwε : w ∈ Metric.ball (0 : ℂ) ε := by
+      rw [Metric.mem_ball, dist_zero_right] at hu ⊢
+      rw [← hw, norm_pow] at hu
+      exact (pow_lt_pow_iff_left₀ (norm_nonneg w) hε.le hm.ne').mp hu
+    have := hεe w hwε
+    simpa [hw] using this
+  · intro htop
+    rw [analyticOrderAt_congr hfeq] at htop ⊢
+    cases hk : analyticOrderAt F 0 with
+    | top =>
+      exfalso
+      apply htop
+      rw [analyticOrderAt_eq_top] at hk ⊢
+      exact hpow.eventually hk
+    | coe k =>
+      obtain ⟨H, hH, hH0, hFH⟩ := (hFa.analyticOrderAt_eq_natCast).mp hk
+      have hp0 : AnalyticAt ℂ (fun w : ℂ => w^m) 0 := (differentiable_pow m).analyticAt 0
+      have hcomp : AnalyticAt ℂ (fun w : ℂ => H (w^m)) 0 :=
+        AnalyticAt.comp_of_eq hH hp0 (by simp [zero_pow hm.ne'])
+      have hcomp0 : H (0^m) ≠ 0 := by simpa [zero_pow hm.ne'] using hH0
+      have hord : analyticOrderAt (fun w => F (w^m)) 0 = ((m * k : ℕ) : ℕ∞) := by
+        apply ((AnalyticAt.comp_of_eq hFa hp0 (by simp [zero_pow hm.ne'])).analyticOrderAt_eq_natCast).mpr
+        refine ⟨fun w => H (w^m), hcomp, hcomp0, ?_⟩
+        filter_upwards [hpow.eventually hFH] with w hw
+        simp only [Function.comp_apply, smul_eq_mul, sub_zero] at hw ⊢
+        rw [hw, pow_mul]
+      rw [hord]
+      push_cast
+      rfl
+
 end ComplexGeometry
 end

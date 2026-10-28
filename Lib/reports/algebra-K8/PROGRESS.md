@@ -9,7 +9,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 
 | Boundary | Commit | Note |
 |---|---|---|
-| B16 | (this commit) | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
+| B16 | a02f69bd | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
+| B17 | (this commit) | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
 
