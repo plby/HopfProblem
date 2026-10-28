@@ -4,7 +4,7 @@ Method: every backquoted name of the `dependencies` fields (exact external APIs 
 elaborated public-type inventory) of the 22 C6 records, minus the 168 C6 own outputs, as `#check @name`
 against this head (`import Lib`, `import Center`, `import W4W1.NativeCircuit` and, directly, the six C5
 modules `Center.Native.Complex.{CuspTopology,NaturalCusp,CuspIntegralPlane,CuspBase,ClosedCuspEnd,CuspObstruction}`
-whose imports in `Center.lean` sit inside its module docstring at this head). 587 names checked; 570 resolve;
+whose imports in `Center.lean` sat inside its module docstring at this head; fixed since). 587 names checked; 568 resolve;
 17 are C5-tail supplier waits (listed in the receipt); 2 tokens of the fields are not declarations
 (`W4W1.NativeCircuit`, a module; `a176d42d…`, a commit hash).
 

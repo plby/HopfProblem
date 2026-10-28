@@ -55,3 +55,4 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
 
 - F1 done: the six C5 imports of `Center.lean` moved out of the module docstring into the import block.
 - F2 done: `ComplexManifold.norm_flatRadial` (N20) is private; receipt corrected (N13, N20, "For the ledger").
+- F3 done: receipt census 587 = 568 + 17 + 2, "(and the helper)" removed, N03 head-file section disclosed.

@@ -11,7 +11,8 @@ Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
 ## Actual supplier signatures
 
 Method and verbatim output: `SUPPLIER-SIGNATURES.md` beside this file. 587 supplier names of the 22
-records' `dependencies` fields checked at the head; 570 resolve. Every implemented boundary's exact
+records' `dependencies` fields checked at the head: 587 = 568 resolve + 17 C5-tail supplier waits + 2
+tokens that are not declarations (`W4W1.NativeCircuit`, a module; `a176d42d…`, a commit hash). Every implemented boundary's exact
 signature elaborates against them (the focused check of the boundary).
 
 Missing at the head — all owned by the C5 tail (`seat/stage6-complex-C5-5`, no commits beyond
@@ -57,7 +58,11 @@ is identical in snapshot and head. Already probed in `Lib/AxiomAudit.lean`, exce
 ### C6-N03 — adopted (receipt only)
 
 All 13 outputs landed by C1 in `Lib/Topology/Gluing/OpenEmbedding.lean`; the declaration header of each
-is identical to the record's snapshot. `Glue.exists_rep`, `Glue.lift`, `Glue.lift_inl`, `Glue.lift_inr`,
+is identical to the record's snapshot. The head file is longer than that snapshot: C1's later
+comparison of two gluings (already at 75971594, not a C6 change) added `import Mathlib.Data.Real.Basic` and
+the appended section "Maps between gluings" (+232 lines: `Glue.compatibleHomeomorph`,
+`emptyGlueHomeomorph`, `reparamHomeomorph`, `capMap`, `compareAlong` and their lemmas), outside the 13
+outputs and not touching them. `Glue.exists_rep`, `Glue.lift`, `Glue.lift_inl`, `Glue.lift_inr`,
 `ComplexManifold.glue_inl_eq_inr_iff` were not yet probed; probes appended with C6-N04.
 
 ### C6-N04 — `Lib/Topology/Gluing/OpenEmbedding.lean` (append)
@@ -129,7 +134,7 @@ an exposed body may name a private lemma), `contDiffOn_flatRadial`, `contDiffOn_
 differential of a local diffeomorphism as a linear equivalence. As in the elaborated record, the rank
 theorem carries the unused section instances of the `Rank` variable block (linter warning). Registered
 in `Lib.lean`. Focused check `lake.sh build Lib.Geometry.Complex.RadialObstruction`: exit 0;
-`#print axioms` of all 5 outputs (and the helper): `[propext, Classical.choice, Quot.sound]`.
+`#print axioms` of all 5 outputs: `[propext, Classical.choice, Quot.sound]`.
 
 ### C6-N07 — `Lib/Geometry/Complex/LogarithmicBound.lean` (new, modern) + `Center/Native/Complex/MarkedPeriods.lean` (new, legacy)
 
