@@ -183,6 +183,7 @@ import Lib.Geometry.Complex.AffineLattice
 import Lib.Geometry.Complex.Real
 import Lib.Geometry.Complex.PeriodBasics
 import Lib.Geometry.Complex.PeriodPlane
+import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.PeriodFrame
 import Lib.Geometry.Complex.PeriodChart
 import Lib.Geometry.Complex.PeriodPlane.Alternating
@@ -202,6 +203,7 @@ import Lib.Geometry.Complex.FlatBundle
 import Lib.Geometry.Complex.TorusQuotient
 import Lib.Geometry.Complex.Surface.RotationChart
 import Lib.Geometry.Complex.Surface.Quotient
+import Lib.Geometry.Complex.Surface.Covering
 import Lib.Geometry.Complex.Surface.PeriodProjection
 import Lib.Geometry.Complex.AffineTorsor
 import Lib.Geometry.Complex.TorsorSection
@@ -936,8 +938,6 @@ import Lib.Topology.Gluing.TruncatedEnd
 import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
-import Lib.Geometry.Complex.GraphNormalization
-import Lib.Geometry.Complex.Surface.Covering
 
 /-!
 # Reusable V10 Section 6 library

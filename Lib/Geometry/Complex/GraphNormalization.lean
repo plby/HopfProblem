@@ -15,6 +15,15 @@ quotient map `Π_Z = [Z, 1] : U × W → W` (`quotientMap`) has kernel the graph
 image the row plane `rowPlane Z` in the dual space. Projection to `U` identifies the kernel plane
 with `U` (`kernelProjection`), and restriction to `W` identifies the row plane with the dual of
 `W` (`rowRestriction`).
+
+Holomorphic frames give normalized graph coordinates and quotient frames. Annihilators identify
+kernel and row planes, including their covariance under linear changes and the block fractional
+transformations of graph charts. Real changes of coordinates preserve transversality and inertia.
+
+For real alternating forms, the Lagrangian equations determine the graph locus and its dual
+musical description. Real transversality determines the complex structure, and the induced
+Hermitian pairing gives the associated real metric and signature. The weighted rank-two chart
+makes these equations, coordinate changes, determinants and inertia signs explicit.
 -/
 
 noncomputable section
@@ -1605,18 +1614,6 @@ private theorem ofReal_det_ne_zero {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.det 
   rw [← this]
   simpa using hM
 
-/-- The linear automorphism of `ℂⁿ` given by an invertible real matrix. -/
-private def realChangeEquiv (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0) :
-    (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ) :=
-  LinearEquiv.ofBijective (M.map Complex.ofReal).toLin'
-    ⟨Matrix.mulVec_injective_iff_isUnit.2
-        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM))),
-      Matrix.mulVec_surjective_iff_isUnit.2
-        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM)))⟩
-
-private theorem realChangeEquiv_apply (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0)
-    (v : Fin n → ℂ) : realChangeEquiv M hM v = (M.map Complex.ofReal).mulVec v := rfl
-
 /-- The positive index is invariant under a linear change identifying the two pairings. -/
 private theorem positiveIndex_congr {H₁ H₂ : Matrix (Fin n) (Fin n) ℂ}
     (T : (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ))
@@ -1637,7 +1634,7 @@ private theorem positiveIndex_congr {H₁ H₂ : Matrix (Fin n) (Fin n) ℂ}
     rw [LinearEquiv.coe_coe, hT, LinearEquiv.apply_symm_apply]
     exact hpos v hv fun h => hne (by simp [h])
 
-private theorem map_ofReal_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) :
+private theorem map_ofReal_mul' {I : Type*} [Fintype I] (A B : Matrix I I ℝ) :
     (A * B).map Complex.ofReal = A.map Complex.ofReal * B.map Complex.ofReal :=
   Matrix.map_mul (f := Complex.ofRealHom)
 
@@ -1660,7 +1657,9 @@ theorem real_change_transversality (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det 
     (∀ x ∈ P, star x ∈ P → x = 0) ↔
     (∀ x ∈ P.map (M.map Complex.ofReal).toLin',
       star x ∈ P.map (M.map Complex.ofReal).toLin' → x = 0) := by
-  let T := realChangeEquiv M hM
+  let T := (M.map Complex.ofReal).toLinearEquiv'
+    ((M.map Complex.ofReal).invertibleOfIsUnitDet
+      (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM)))
   have hmem : ∀ y, y ∈ P.map (M.map Complex.ofReal).toLin' ↔ T.symm y ∈ P := by
     intro y
     rw [show (M.map Complex.ofReal).toLin' = T.toLinearMap from rfl,
@@ -1668,8 +1667,10 @@ theorem real_change_transversality (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det 
     rfl
   have hstar : ∀ y, T.symm (star y) = star (T.symm y) := by
     intro y
-    rw [LinearEquiv.symm_apply_eq, realChangeEquiv_apply, ← real_change_conjugation,
-      ← realChangeEquiv_apply M hM, LinearEquiv.apply_symm_apply]
+    rw [LinearEquiv.symm_apply_eq]
+    change star y = (M.map Complex.ofReal).mulVec (star (T.symm y))
+    rw [← real_change_conjugation]
+    exact congrArg star (T.apply_symm_apply y).symm
   constructor
   · intro h x hx hsx
     rw [hmem] at hx hsx
@@ -1687,7 +1688,7 @@ theorem transported_pairing (K M : Matrix (Fin n) (Fin n) ℝ) (x y : Fin n → 
     dotProduct x (((M.transpose*K*M).map Complex.ofReal).mulVec y) =
       dotProduct ((M.map Complex.ofReal).mulVec x)
         ((K.map Complex.ofReal).mulVec ((M.map Complex.ofReal).mulVec y)) := by
-  rw [map_ofReal_mul, map_ofReal_mul, Matrix.transpose_map, mulVec_triple,
+  rw [map_ofReal_mul', map_ofReal_mul', Matrix.transpose_map, mulVec_triple,
     Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
 
 /-- Inertia is invariant under real congruence, and reverses under negation. -/
@@ -1698,7 +1699,10 @@ theorem real_change_inertia (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian
   have hpos : ∀ H' : Matrix (Fin n) (Fin n) ℂ,
       positiveIndex ((M.map Complex.ofReal).transpose * H' * M.map Complex.ofReal) =
         positiveIndex H' := fun H' =>
-    positiveIndex_congr (realChangeEquiv M hM) fun v => firstLinearPairing_real_congr H' M v
+    positiveIndex_congr ((M.map Complex.ofReal).toLinearEquiv'
+      ((M.map Complex.ofReal).invertibleOfIsUnitDet
+        (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM)))) fun v =>
+      firstLinearPairing_real_congr H' M v
   have h1 : inertia ((M.map Complex.ofReal).transpose*H*M.map Complex.ofReal) = inertia H := by
     unfold inertia negativeIndex
     rw [hpos, ← hpos (-H), Matrix.mul_neg, Matrix.neg_mul]
@@ -2269,7 +2273,7 @@ private theorem map_ofReal_neg {m : ℕ} (A : Matrix (Fin m) (Fin m) ℝ) :
 private theorem map_ofReal_inv {Y : Matrix (Fin n) (Fin n) ℝ} (h : Y.det ≠ 0) :
     Y⁻¹.map Complex.ofReal = (Y.map Complex.ofReal)⁻¹ := by
   refine (Matrix.inv_eq_left_inv ?_).symm
-  rw [← map_ofReal_mul, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 h), Matrix.map_one _
+  rw [← map_ofReal_mul', Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 h), Matrix.map_one _
     Complex.ofReal_zero Complex.ofReal_one]
 
 private theorem graph_re_im (Z : Matrix (Fin n) (Fin n) ℂ) :
@@ -2289,7 +2293,7 @@ private theorem graphComplexStructure_map (Z : Matrix (Fin n) (Fin n) ℂ)
         (-(Z.map Complex.im).map Complex.ofReal - (Z.map Complex.re).map Complex.ofReal *
           ((Z.map Complex.im).map Complex.ofReal)⁻¹ * (Z.map Complex.re).map Complex.ofReal)
         (-(Z.map Complex.re).map Complex.ofReal * ((Z.map Complex.im).map Complex.ofReal)⁻¹) := by
-  simp only [graphComplexStructure, Matrix.fromBlocks_map, map_ofReal_mul, map_ofReal_sub,
+  simp only [graphComplexStructure, Matrix.fromBlocks_map, map_ofReal_mul', map_ofReal_sub,
     map_ofReal_neg, map_ofReal_inv h]
 
 /-- The four square block identities behind `J_ℂ G_Z = -i G_Z` and `Π_Z J_ℂ = i Π_Z`. -/
@@ -2893,15 +2897,6 @@ private theorem inertia_diagonal (d : Fin n → ℝ) (hd : ∀ j, d j = 1 ∨ d 
   congr 1
   exact Fintype.card_congr (Equiv.subtypeEquivRight fun j => by constructor <;> intro h <;> linarith)
 
-/-- The linear automorphism of `ℂⁿ` given by an invertible complex matrix. -/
-private def matrixEquiv (A : Matrix (Fin n) (Fin n) ℂ) (hA : A.det ≠ 0) :
-    (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ) :=
-  LinearEquiv.ofBijective A.toLin'
-    ⟨Matrix.mulVec_injective_iff_isUnit.2
-        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hA)),
-      Matrix.mulVec_surjective_iff_isUnit.2
-        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hA))⟩
-
 private theorem firstLinearPairing_congr (H A : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) :
     firstLinearPairing (A.transpose * H * A.map star) v v =
       firstLinearPairing H (A.mulVec v) (A.mulVec v) := by
@@ -2914,9 +2909,25 @@ private theorem inertia_congr (H A : Matrix (Fin n) (Fin n) ℂ) (hA : A.det ≠
     inertia (A.transpose * H * A.map star) = inertia H := by
   have hpos : ∀ H' : Matrix (Fin n) (Fin n) ℂ,
       positiveIndex (A.transpose * H' * A.map star) = positiveIndex H' := fun H' =>
-    positiveIndex_congr (matrixEquiv A hA) fun v => firstLinearPairing_congr H' A v
+    positiveIndex_congr (A.toLinearEquiv' (A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hA)))
+      fun v => firstLinearPairing_congr H' A v
   unfold inertia negativeIndex
   rw [hpos, ← hpos (-H), Matrix.mul_neg, Matrix.neg_mul]
+
+/-- Normalizing a nonzero real scalar by the square root of its absolute value gives its sign. -/
+private theorem inv_sqrt_abs_mul_self {x : ℝ} (hx : x ≠ 0) :
+    (Real.sqrt |x|)⁻¹ * x * (Real.sqrt |x|)⁻¹ = if 0 < x then 1 else -1 := by
+  rcases lt_or_gt_of_ne hx with h | h
+  · rw [if_neg (not_lt.2 h.le), abs_of_neg h]
+    have h1 : Real.sqrt (-x) ^ 2 = -x := Real.sq_sqrt (by linarith)
+    have h2 : Real.sqrt (-x) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
+    field_simp
+    nlinarith
+  · rw [if_pos h, abs_of_pos h]
+    have h1 : Real.sqrt x ^ 2 = x := Real.sq_sqrt h.le
+    have h2 : Real.sqrt x ≠ 0 := (Real.sqrt_pos.2 h).ne'
+    field_simp
+    nlinarith
 
 /-- Sylvester: a Hermitian matrix is congruent, `Aᵀ H Ā`, to a diagonal matrix of signs, whose
 numbers of `+1` and `-1` are its inertia. -/
@@ -2944,19 +2955,12 @@ theorem hermitian_inertia (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) 
     intro j; simp only [d]; split_ifs <;> simp
   have hscd : ∀ j, sc j * lam j * sc j = d j := by
     intro j
-    simp only [sc, d]
-    rcases lt_trichotomy (lam j) 0 with h | h | h
-    · rw [if_neg h.ne, if_neg (not_lt.2 h.le), if_pos h, abs_of_neg h]
-      have h1 : Real.sqrt (-lam j) ^ 2 = -lam j := Real.sq_sqrt (by linarith)
-      have h2 : Real.sqrt (-lam j) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
-      field_simp
-      nlinarith
-    · simp [h]
-    · rw [if_neg h.ne', if_pos h, abs_of_pos h]
-      have h1 : Real.sqrt (lam j) ^ 2 = lam j := Real.sq_sqrt h.le
-      have h2 : Real.sqrt (lam j) ≠ 0 := (Real.sqrt_pos.2 h).ne'
-      field_simp
-      nlinarith
+    by_cases h0 : lam j = 0
+    · simp [sc, d, h0]
+    · by_cases hp : 0 < lam j
+      · simpa [sc, d, h0, hp] using inv_sqrt_abs_mul_self h0
+      · have hn : lam j < 0 := lt_of_le_of_ne (le_of_not_gt hp) h0
+        simpa [sc, d, h0, hp, hn] using inv_sqrt_abs_mul_self h0
   let S : Matrix (Fin n) (Fin n) ℂ := Matrix.diagonal fun j => (sc j : ℂ)
   let A : Matrix (Fin n) (Fin n) ℂ := U.map star * S
   have hAT : A.transpose = S * U.conjTranspose := by
@@ -3162,10 +3166,6 @@ private theorem ofReal_dotProduct {I : Type*} [Fintype I] (x y : I → ℝ) (M :
       ((dotProduct x (M.mulVec y) : ℝ) : ℂ) := by
   simp [dotProduct, Matrix.mulVec]
 
-private theorem map_ofReal_mul' {I : Type*} [Fintype I] (A B : Matrix I I ℝ) :
-    (A * B).map Complex.ofReal = A.map Complex.ofReal * B.map Complex.ofReal :=
-  Matrix.map_mul (f := Complex.ofRealHom)
-
 /-- A vector of the kernel plane is the column frame applied to its `U` part. -/
 private theorem kernel_eq_graphMatrix {n : ℕ} (Z : Matrix (Fin n) (Fin n) ℂ) (p : Fin n ⊕ Fin n → ℂ)
     (hp : (quotientMatrix Z).mulVec p = 0) :
@@ -3340,7 +3340,9 @@ private theorem realDims_hermitian {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (h
   have hpos : positiveIndex H = Fintype.card {j // d j = 1} := congrArg Prod.fst hin
   rw [hpos, ← realDims_diagonal d hd, ← hAd]
   congr 1
-  refine (realDims_congr ((matrixEquiv A hA).restrictScalars ℝ) _ _ fun v => ?_).symm
+  refine (realDims_congr
+    ((A.toLinearEquiv' (A.invertibleOfIsUnitDet (isUnit_iff_ne_zero.2 hA))).restrictScalars ℝ)
+    _ _ fun v => ?_).symm
   rw [firstLinearPairing_congr]
   rfl
 
@@ -3362,7 +3364,8 @@ private theorem graph_transpose_form {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fi
     _ = (J.transpose * K * J) * -J := by simp only [Matrix.mul_assoc]
     _ = -(K * J) := by rw [hs, Matrix.mul_neg]
 
-private theorem graph_metric_pairing_aux {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+/-- The pairing identity `h(x + iJx, y + iJy) = 2 g(x, y) + 2i Q(x, y)` with `g(x, y) = Q(x, Jy)`. -/
+theorem graph_metric_pairing {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
     (hK : K.transpose = -K) (hKn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
     (hZ : (Z.map Complex.im).det ≠ 0)
     (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0)
@@ -3462,7 +3465,7 @@ theorem graph_metric {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) �
     have hpair : ∀ x : Fin n ⊕ Fin n → ℝ,
         (firstLinearPairing H (φl x) (φl x)).re = 2 * dotProduct x ((K * J).mulVec x) := by
       intro x
-      have hp := graph_metric_pairing_aux K hK hKn Z hZ hiso x x
+      have hp := graph_metric_pairing K hK hKn Z hZ hiso x x
       simp only at hp
       rw [firstLinearPairing, kernelHermitian_pairing, graphMatrix_star_mulVec, hv, matrixForm_apply,
         hp]
@@ -3497,22 +3500,6 @@ theorem graph_metric {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) �
     refine Prod.ext (hidx H (K * J) hH hpair) (hidx (-H) (-(K * J)) hH.neg fun x => ?_)
     rw [firstLinearPairing_neg, Complex.neg_re, hpair, Matrix.neg_mulVec, dotProduct_neg]
     ring
-
-/-- The pairing identity `h(x + iJx, y + iJy) = 2 g(x, y) + 2i Q(x, y)` with `g(x, y) = Q(x, Jy)`. -/
-theorem graph_metric_pairing {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
-    (hK : K.transpose = -K) (hKn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
-    (hZ : (Z.map Complex.im).det ≠ 0)
-    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0)
-    (x y : Fin n ⊕ Fin n → ℝ) :
-    let J := graphComplexStructure Z
-    let xc : Fin n ⊕ Fin n → ℂ := fun j => x j
-    let yc : Fin n ⊕ Fin n → ℂ := fun j => y j
-    let jx : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec x j
-    let jy : Fin n ⊕ Fin n → ℂ := fun j => J.mulVec y j
-    Complex.I * dotProduct (xc + Complex.I • jx)
-      ((K.map Complex.ofReal).mulVec (star (yc + Complex.I • jy))) =
-      2*((dotProduct x ((K*J).mulVec y) : ℝ) : ℂ) + 2*Complex.I*((dotProduct x (K.mulVec y) : ℝ) : ℂ) :=
-  graph_metric_pairing_aux K hK hKn Z hZ hiso x y
 
 end N24
 
@@ -3673,6 +3660,10 @@ private theorem split_row_isotropic {n : ℕ} (C : Matrix (Fin n) (Fin n) ℝ) (
       _ = Z * Cc⁻¹.transpose := by
           rw [← h, ← Matrix.mul_assoc, hCiC, Matrix.one_mul]
 
+private theorem weightedCross_det {k : ℝ} (hk : 0 < k) : (weightedCross k).det ≠ 0 := by
+  simp [weightedCross, Matrix.det_fin_two_of]
+  exact hk.ne'
+
 /-- The weighted Lagrangian locus: both the graph and the row plane are isotropic exactly when
 `Z₀₀ = k Z₁₁`, and then `Z` is uniquely `[[kμ, τ], [β, μ]]`. -/
 theorem weighted_locus (k : ℝ) (hk : 0 < k) (Z : Matrix (Fin 2) (Fin 2) ℂ) :
@@ -3681,9 +3672,7 @@ theorem weighted_locus (k : ℝ) (hk : 0 < k) (Z : Matrix (Fin 2) (Fin 2) ℂ) :
     (quotientMatrix Z*((-k • (weightedForm k)⁻¹).map Complex.ofReal)*(quotientMatrix Z).transpose = 0 ↔
       Z 0 0 = (k : ℂ)*Z 1 1) ∧
     (Z 0 0 = (k : ℂ)*Z 1 1 ↔ ∃! p : ℂ × ℂ × ℂ, Z = weightedGraph k p.1 p.2.1 p.2.2) := by
-  have hc : (weightedCross k).det ≠ 0 := by
-    simp [weightedCross, Matrix.det_fin_two_of]
-    exact hk.ne'
+  have hc := weightedCross_det hk
   have hsym : (weightedCross k).map Complex.ofReal * Z =
       ((weightedCross k).map Complex.ofReal * Z).transpose ↔ Z 0 0 = (k : ℂ) * Z 1 1 := by
     constructor
@@ -3715,10 +3704,6 @@ section N27
 /-- The symmetric graph `Ω = [[τ, μ], [μ, β/k]]` in the symplectic basis `(e₁, e₀/k; e₂, e₃)`. -/
 def weightedSymplecticGraph (k : ℝ) (tau mu beta : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![tau,mu;mu,beta/k]
-
-private theorem weightedCross_det {k : ℝ} (hk : 0 < k) : (weightedCross k).det ≠ 0 := by
-  simp [weightedCross, Matrix.det_fin_two_of]
-  exact hk.ne'
 
 private theorem weightedCross_inv {k : ℝ} (hk : 0 < k) :
     (weightedCross k)⁻¹ = !![0, 1; 1/k, 0] := by
@@ -3805,7 +3790,7 @@ private theorem inertia_real_congr {n : ℕ} (S A : Matrix (Fin n) (Fin n) ℝ) 
     inertia ((A.transpose * S * A).map Complex.ofReal) = inertia (S.map Complex.ofReal) := by
   have hAs : (A.map Complex.ofReal).map star = A.map Complex.ofReal := by ext i j; simp
   have := inertia_congr (S.map Complex.ofReal) (A.map Complex.ofReal) (ofReal_det_ne_zero hA)
-  rwa [hAs, ← Matrix.transpose_map, ← map_ofReal_mul, ← map_ofReal_mul] at this
+  rwa [hAs, ← Matrix.transpose_map, ← map_ofReal_mul', ← map_ofReal_mul'] at this
 
 /-- The inertia of a nondegenerate real diagonal matrix counts its signs. -/
 private theorem inertia_real_diagonal {n : ℕ} (e : Fin n → ℝ) (he : ∀ j, e j ≠ 0) :
@@ -3816,20 +3801,7 @@ private theorem inertia_real_diagonal {n : ℕ} (e : Fin n → ℝ) (he : ∀ j,
   let d : Fin n → ℝ := fun j => if 0 < e j then 1 else -1
   have hd : ∀ j, d j = 1 ∨ d j = -1 ∨ d j = 0 := by
     intro j; simp only [d]; split_ifs <;> simp
-  have hscd : ∀ j, sc j * e j * sc j = d j := by
-    intro j
-    simp only [sc, d]
-    rcases lt_or_gt_of_ne (he j) with h | h
-    · rw [if_neg (not_lt.2 h.le), abs_of_neg h]
-      have h1 : Real.sqrt (-e j) ^ 2 = -e j := Real.sq_sqrt (by linarith)
-      have h2 : Real.sqrt (-e j) ≠ 0 := (Real.sqrt_pos.2 (by linarith)).ne'
-      field_simp
-      nlinarith
-    · rw [if_pos h, abs_of_pos h]
-      have h1 : Real.sqrt (e j) ^ 2 = e j := Real.sq_sqrt h.le
-      have h2 : Real.sqrt (e j) ≠ 0 := (Real.sqrt_pos.2 h).ne'
-      field_simp
-      nlinarith
+  have hscd : ∀ j, sc j * e j * sc j = d j := fun j => inv_sqrt_abs_mul_self (he j)
   have hA : (Matrix.diagonal sc).det ≠ 0 := by
     rw [Matrix.det_diagonal]
     exact Finset.prod_ne_zero_iff.2 fun j _ => hsc j
