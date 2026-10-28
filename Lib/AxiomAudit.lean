@@ -15281,3 +15281,20 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.rowRestriction_apply
 #check @HolomorphicGraph.plane_finranks
 #print axioms HolomorphicGraph.plane_finranks
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N02) -/
+
+#check @HolomorphicGraph.HolVec
+#print axioms HolomorphicGraph.HolVec
+#check @HolomorphicGraph.HolLinear
+#print axioms HolomorphicGraph.HolLinear
+#check @HolomorphicGraph.HolPlane
+#print axioms HolomorphicGraph.HolPlane
+#check @HolomorphicGraph.column_normalization
+#print axioms HolomorphicGraph.column_normalization
+#check @HolomorphicGraph.column_frame_formula
+#print axioms HolomorphicGraph.column_frame_formula
+#check @HolomorphicGraph.holomorphic_kernel
+#print axioms HolomorphicGraph.holomorphic_kernel
+#check @HolomorphicGraph.holVec_iff_c2HolOn
+#print axioms HolomorphicGraph.holVec_iff_c2HolOn

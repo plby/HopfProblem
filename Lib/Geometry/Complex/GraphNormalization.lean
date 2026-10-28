@@ -116,4 +116,326 @@ theorem plane_finranks [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
 
 end N01
 
+section N02
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {U : Type u} {W : Type v} {E : Type w}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [AddCommGroup E] [Module ℂ E]
+
+/-- A family of vectors `f : S → E` is holomorphic on `O` when every linear functional of `f`
+is holomorphic there. -/
+def HolVec (f : S → E) (O : Set S) : Prop :=
+  ∀ ell : Module.Dual ℂ E, ContMDiffOn 𝓘(ℂ,H) 𝓘(ℂ,ℂ) 1 (fun s => ell (f s)) O
+
+/-- A family of linear maps is holomorphic on `O` when its value on every vector is. -/
+def HolLinear (f : S → U →ₗ[ℂ] W) (O : Set S) : Prop :=
+  ∀ u : U, HolVec (H := H) (fun s => f s u) O
+
+/-- A family of subspaces is a holomorphic rank-`n` subbundle when it has local holomorphic
+injective frames `ℂⁿ → E`. -/
+def HolPlane (P : S → Submodule ℂ E) (n : ℕ) : Prop :=
+  ∀ s : S, ∃ O : TopologicalSpace.Opens S, s ∈ O ∧
+    ∃ A : S → (Fin n → ℂ) →ₗ[ℂ] E,
+      HolLinear (H := H) A O ∧
+      ∀ t ∈ O, Function.Injective (A t) ∧ (A t).range = P t
+
+private abbrev CHol (c : S → ℂ) (O : Set S) : Prop := ContMDiffOn 𝓘(ℂ,H) 𝓘(ℂ,ℂ) 1 c O
+
+private theorem holVec_const (v : E) (O : Set S) : HolVec (H := H) (fun _ : S => v) O :=
+  fun _ => contMDiffOn_const
+
+private theorem HolVec.add {f g : S → E} {O : Set S} (hf : HolVec (H := H) f O)
+    (hg : HolVec (H := H) g O) : HolVec (H := H) (fun s => f s + g s) O := fun ell => by
+  simp only [map_add]; exact (hf ell).add (hg ell)
+
+private theorem HolVec.neg {f : S → E} {O : Set S} (hf : HolVec (H := H) f O) :
+    HolVec (H := H) (fun s => -f s) O := fun ell => by
+  simp only [map_neg]; exact (hf ell).neg
+
+private theorem HolVec.smul {c : S → ℂ} {f : S → E} {O : Set S} (hc : CHol (H := H) c O)
+    (hf : HolVec (H := H) f O) : HolVec (H := H) (fun s => c s • f s) O := fun ell => by
+  simp only [map_smul, smul_eq_mul]; exact hc.mul (hf ell)
+
+private theorem HolVec.sum {ι : Type*} (t : Finset ι) {f : ι → S → E} {O : Set S}
+    (hf : ∀ i ∈ t, HolVec (H := H) (f i) O) : HolVec (H := H) (fun s => ∑ i ∈ t, f i s) O :=
+  fun ell => by
+    simpa only [map_sum] using contMDiffOn_finsetSum fun i hi => hf i hi ell
+
+private theorem HolVec.map {F : Type*} [AddCommGroup F] [Module ℂ F] {f : S → E} {O : Set S}
+    (hf : HolVec (H := H) f O) (L : E →ₗ[ℂ] F) : HolVec (H := H) (fun s => L (f s)) O :=
+  fun ell => hf (ell.comp L)
+
+private theorem HolVec.mono {f : S → E} {O O' : Set S} (hf : HolVec (H := H) f O)
+    (h : O' ⊆ O) : HolVec (H := H) f O' := fun ell => (hf ell).mono h
+
+private theorem HolVec.congr {f g : S → E} {O : Set S} (hf : HolVec (H := H) f O)
+    (h : ∀ s ∈ O, g s = f s) : HolVec (H := H) g O := fun ell =>
+  (hf ell).congr fun s hs => by rw [h s hs]
+
+private theorem holVec_of_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ E) {f : S → E}
+    {O : Set S} (hf : ∀ i, CHol (H := H) (fun s => b.repr (f s) i) O) :
+    HolVec (H := H) f O := by
+  have : HolVec (H := H) (fun s => ∑ i ∈ Finset.univ, b.repr (f s) i • b i) O :=
+    HolVec.sum _ fun i _ => HolVec.smul (hf i) (holVec_const _ _)
+  exact this.congr fun s _ => (b.sum_repr (f s)).symm
+
+private theorem HolVec.coord {ι : Type*} (b : Module.Basis ι ℂ E) {f : S → E} {O : Set S}
+    (hf : HolVec (H := H) f O) (i : ι) : CHol (H := H) (fun s => b.repr (f s) i) O :=
+  hf (b.coord i)
+
+/-- A holomorphic vector family is holomorphic on every open set around each of its points: the
+global property is local. -/
+private theorem holVec_of_local {f : S → E}
+    (h : ∀ s, ∃ O : TopologicalSpace.Opens S, s ∈ O ∧ HolVec (H := H) f O) :
+    HolVec (H := H) f Set.univ := fun ell => by
+  refine contMDiffOn_univ.2 fun s => ?_
+  obtain ⟨O, hs, hO⟩ := h s
+  exact (hO ell).contMDiffAt (O.isOpen.mem_nhds hs)
+
+private theorem HolLinear.apply [FiniteDimensional ℂ U] {F : S → U →ₗ[ℂ] W} {v : S → U}
+    {O : Set S} (hF : HolLinear (H := H) F O) (hv : HolVec (H := H) v O) :
+    HolVec (H := H) (fun s => F s (v s)) O := by
+  let b := Module.finBasis ℂ U
+  have : HolVec (H := H) (fun s => ∑ i ∈ Finset.univ, b.repr (v s) i • F s (b i)) O :=
+    HolVec.sum _ fun i _ => HolVec.smul (hv.coord b i) (hF (b i))
+  refine this.congr fun s _ => ?_
+  conv_lhs => rw [← b.sum_repr (v s)]
+  simp only [map_sum, map_smul]
+
+private theorem HolLinear.comp {U' : Type*} [AddCommGroup U'] [Module ℂ U']
+    [FiniteDimensional ℂ U] {F : S → U →ₗ[ℂ] W} {G : S → U' →ₗ[ℂ] U} {O : Set S}
+    (hF : HolLinear (H := H) F O) (hG : HolLinear (H := H) G O) :
+    HolLinear (H := H) (fun s => (F s).comp (G s)) O := fun u => hF.apply (hG u)
+
+private theorem HolLinear.mono {F : S → U →ₗ[ℂ] W} {O O' : Set S}
+    (hF : HolLinear (H := H) F O) (h : O' ⊆ O) : HolLinear (H := H) F O' :=
+  fun u => (hF u).mono h
+
+private theorem HolLinear.congr {F G : S → U →ₗ[ℂ] W} {O : Set S}
+    (hF : HolLinear (H := H) F O) (h : ∀ s ∈ O, G s = F s) : HolLinear (H := H) G O :=
+  fun u => (hF u).congr fun s hs => by rw [h s hs]
+
+private theorem holLinear_const (F : U →ₗ[ℂ] W) (O : Set S) :
+    HolLinear (H := H) (fun _ : S => F) O := fun _ => holVec_const _ _
+
+private theorem holLinear_of_local {F : S → U →ₗ[ℂ] W}
+    (h : ∀ s, ∃ O : TopologicalSpace.Opens S, s ∈ O ∧ HolLinear (H := H) F O) :
+    HolLinear (H := H) F Set.univ := fun u =>
+  holVec_of_local fun s => let ⟨O, hs, hO⟩ := h s; ⟨O, hs, hO u⟩
+
+/-- The determinant of a matrix family with holomorphic entries is holomorphic. -/
+private theorem cHol_det {ι : Type*} [Fintype ι] [DecidableEq ι] {M : S → Matrix ι ι ℂ}
+    {O : Set S} (hM : ∀ i j, CHol (H := H) (fun s => M s i j) O) :
+    CHol (H := H) (fun s => (M s).det) O := by
+  simp only [Matrix.det_apply]
+  refine contMDiffOn_finsetSum fun σ _ => ?_
+  simp only [Units.smul_def, zsmul_eq_mul]
+  exact contMDiffOn_const.mul (contMDiffOn_finsetProd fun i _ => hM _ _)
+
+/-- Cramer's rule: the inverse of an invertible matrix family with holomorphic entries has
+holomorphic entries. -/
+private theorem cHol_inv {ι : Type*} [Fintype ι] [DecidableEq ι] {M : S → Matrix ι ι ℂ}
+    {O : Set S} (hM : ∀ i j, CHol (H := H) (fun s => M s i j) O)
+    (hd : ∀ s ∈ O, (M s).det ≠ 0) (i j : ι) :
+    CHol (H := H) (fun s => (M s)⁻¹ i j) O := by
+  simp only [Matrix.inv_def, Matrix.smul_apply, Matrix.adjugate_apply, Ring.inverse_eq_inv',
+    smul_eq_mul]
+  refine (ContMDiffOn.inv₀ (cHol_det hM) hd).mul (cHol_det fun k l => ?_)
+  simp only [Matrix.updateRow_apply]
+  split_ifs
+  · exact contMDiffOn_const
+  · exact hM k l
+
+/-- A family of linear maps is holomorphic exactly when its matrix entries in fixed bases are. -/
+private theorem holLinear_of_toMatrix {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    (bU : Module.Basis ι ℂ U) (bW : Module.Basis κ ℂ W) {F : S → U →ₗ[ℂ] W} {O : Set S}
+    (hF : ∀ i j, CHol (H := H) (fun s => LinearMap.toMatrix bU bW (F s) i j) O) :
+    HolLinear (H := H) F O := by
+  intro u
+  refine holVec_of_coord bW fun i => ?_
+  have : CHol (H := H)
+      (fun s => ∑ j, LinearMap.toMatrix bU bW (F s) i j * bU.repr u j) O :=
+    contMDiffOn_finsetSum fun j _ => (hF i j).mul contMDiffOn_const
+  refine this.congr fun s _ => ?_
+  rw [← LinearMap.toMatrix_mulVec_repr bU bW (F s) u]
+  rfl
+
+private theorem HolLinear.toMatrix {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι]
+    (bU : Module.Basis ι ℂ U) (bW : Module.Basis κ ℂ W) {F : S → U →ₗ[ℂ] W} {O : Set S}
+    (hF : HolLinear (H := H) F O) (i : κ) (j : ι) :
+    CHol (H := H) (fun s => LinearMap.toMatrix bU bW (F s) i j) O := by
+  simpa only [LinearMap.toMatrix_apply] using (hF (bU j)).coord bW i
+
+/-- The pointwise inverse of a holomorphic family of invertible linear maps is holomorphic. -/
+private theorem HolLinear.inverse {U' : Type*} [AddCommGroup U'] [Module ℂ U']
+    [FiniteDimensional ℂ U] [FiniteDimensional ℂ U']
+    {F : S → U →ₗ[ℂ] U'} {G : S → U' →ₗ[ℂ] U} {O : Set S} (hF : HolLinear (H := H) F O)
+    (hd : Module.finrank ℂ U = Module.finrank ℂ U')
+    (hG : ∀ s ∈ O, (G s).comp (F s) = LinearMap.id) : HolLinear (H := H) G O := by
+  let bU := Module.finBasis ℂ U
+  let bU' := Module.finBasisOfFinrankEq ℂ U' hd.symm
+  let M : S → Matrix (Fin (Module.finrank ℂ U)) (Fin (Module.finrank ℂ U)) ℂ :=
+    fun s => LinearMap.toMatrix bU bU' (F s)
+  have hinv : ∀ s ∈ O, LinearMap.toMatrix bU' bU (G s) = (M s)⁻¹ := by
+    intro s hs
+    refine (Matrix.inv_eq_left_inv ?_).symm
+    rw [← LinearMap.toMatrix_comp, hG s hs, LinearMap.toMatrix_id]
+  have hdet : ∀ s ∈ O, (M s).det ≠ 0 := by
+    intro s hs h0
+    have h1 : LinearMap.toMatrix bU' bU (G s) * M s = 1 := by
+      rw [← LinearMap.toMatrix_comp, hG s hs, LinearMap.toMatrix_id]
+    have := congrArg Matrix.det h1
+    rw [Matrix.det_mul, h0, mul_zero, Matrix.det_one] at this
+    exact zero_ne_one this
+  refine holLinear_of_toMatrix bU' bU fun i j => ?_
+  exact (cHol_inv (fun k l => hF.toMatrix bU bU' k l) hdet i j).congr fun s hs => by
+    rw [hinv s hs]
+
+private theorem HolLinear.neg {F : S → U →ₗ[ℂ] W} {O : Set S} (hF : HolLinear (H := H) F O) :
+    HolLinear (H := H) (fun s => -F s) O := fun u => (hF u).neg
+
+private theorem kernelPlane_inj {Z Z' : U →ₗ[ℂ] W} (h : kernelPlane Z = kernelPlane Z') :
+    Z = Z' := by
+  ext u
+  have hm : (u, -Z u) ∈ kernelPlane Z' := h ▸ (mem_kernelPlane_iff Z _).2 rfl
+  simpa using ((mem_kernelPlane_iff Z' _).1 hm)
+
+/-- A subspace of the dimension of `U` meeting `W` only in `0` is a kernel plane. -/
+private theorem exists_kernelPlane [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (P : Submodule ℂ (U × W)) (hd : Module.finrank ℂ P = Module.finrank ℂ U)
+    (ht : Disjoint P (LinearMap.inr ℂ U W).range) : ∃ Z : U →ₗ[ℂ] W, P = kernelPlane Z := by
+  let f : P →ₗ[ℂ] U := (LinearMap.fst ℂ U W).comp P.subtype
+  have hinj : Function.Injective f := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    have hx' : (x : U × W) ∈ (LinearMap.inr ℂ U W).range :=
+      ⟨(x : U × W).2, Prod.ext hx.symm rfl⟩
+    exact Subtype.ext ((Submodule.disjoint_def.1 ht) _ x.2 hx')
+  have hbij : Function.Bijective f :=
+    ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1 hinj⟩
+  let e := LinearEquiv.ofBijective f hbij
+  refine ⟨-((LinearMap.snd ℂ U W).comp (P.subtype.comp e.symm.toLinearMap)), ?_⟩
+  ext x
+  rw [mem_kernelPlane_iff]
+  simp only [LinearMap.neg_apply, neg_neg, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    Submodule.subtype_apply, LinearMap.snd_apply]
+  constructor
+  · intro hx
+    have : e.symm x.1 = ⟨x, hx⟩ := e.symm_apply_eq.2 rfl
+    rw [this]
+  · intro hx
+    have h1 : ((e.symm x.1 : P) : U × W).1 = x.1 := e.apply_symm_apply x.1
+    have : x = (e.symm x.1 : P) := Prod.ext h1.symm hx
+    rw [this]
+    exact (e.symm x.1).2
+
+/-- Unique holomorphic normalization of a holomorphic rank-`dim U` subbundle transverse to `W`:
+it is the family of kernel planes of a unique holomorphic `Z : S → Hom(U, W)`. -/
+theorem column_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (P : S → Submodule ℂ (U × W))
+    (hP : HolPlane (H := H) P (Module.finrank ℂ U))
+    (ht : ∀ s, Disjoint (P s) (LinearMap.inr ℂ U W).range) :
+    ∃! Z : S → U →ₗ[ℂ] W,
+      HolLinear (H := H) Z Set.univ ∧ ∀ s, P s = kernelPlane (Z s) := by
+  classical
+  set n := Module.finrank ℂ U
+  have hdim : ∀ s, Module.finrank ℂ (P s) = n := by
+    intro s
+    obtain ⟨O, hs, A, -, hfr⟩ := hP s
+    obtain ⟨hinj, hr⟩ := hfr s hs
+    rw [← hr, LinearMap.finrank_range_of_inj hinj, Module.finrank_fin_fun]
+  choose Z hZ using fun s => exists_kernelPlane (P s) (hdim s) (ht s)
+  refine ⟨Z, ⟨holLinear_of_local fun s => ?_, hZ⟩, fun Z' hZ' =>
+    funext fun s => kernelPlane_inj ((hZ'.2 s).symm.trans (hZ s))⟩
+  obtain ⟨O, hs, A, hA, hfr⟩ := hP s
+  refine ⟨O, hs, ?_⟩
+  let C : S → (Fin n → ℂ) →ₗ[ℂ] U := fun t => (LinearMap.fst ℂ U W).comp (A t)
+  let D : S → (Fin n → ℂ) →ₗ[ℂ] W := fun t => (LinearMap.snd ℂ U W).comp (A t)
+  have hCb : ∀ t ∈ O, Function.Bijective (C t) := by
+    intro t ht'
+    obtain ⟨hinj, hr⟩ := hfr t ht'
+    have hi : Function.Injective (C t) := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro v hv
+      have hmem : A t v ∈ P t := hr ▸ LinearMap.mem_range_self _ v
+      have hw : A t v ∈ (LinearMap.inr ℂ U W).range := ⟨(A t v).2, Prod.ext hv.symm rfl⟩
+      exact hinj (((Submodule.disjoint_def.1 (ht t)) _ hmem hw).trans (map_zero _).symm)
+    exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (Module.finrank_fin_fun ℂ)).1 hi⟩
+  let G : S → U →ₗ[ℂ] (Fin n → ℂ) := fun t =>
+    if hb : Function.Bijective (C t) then (LinearEquiv.ofBijective _ hb).symm.toLinearMap else 0
+  have hG : ∀ t ∈ O, (G t).comp (C t) = LinearMap.id := by
+    intro t ht'
+    refine LinearMap.ext fun v => ?_
+    simp only [G, dif_pos (hCb t ht'), LinearMap.comp_apply]
+    exact (LinearEquiv.ofBijective _ (hCb t ht')).symm_apply_apply v
+  have hCG : ∀ t ∈ O, ∀ u, C t (G t u) = u := by
+    intro t ht' u
+    simp only [G, dif_pos (hCb t ht'), LinearEquiv.coe_coe]
+    exact (LinearEquiv.ofBijective _ (hCb t ht')).apply_symm_apply u
+  have hC : HolLinear (H := H) C O := fun v => (hA v).map (LinearMap.fst ℂ U W)
+  have hD : HolLinear (H := H) D O := fun v => (hA v).map (LinearMap.snd ℂ U W)
+  have hGhol : HolLinear (H := H) G O :=
+    hC.inverse (Module.finrank_fin_fun ℂ) hG
+  refine (hD.comp hGhol).neg.congr fun t ht' => ?_
+  ext u
+  have hmem : A t (G t u) ∈ kernelPlane (Z t) :=
+    hZ t ▸ (hfr t ht').2 ▸ LinearMap.mem_range_self _ _
+  have h2 := (mem_kernelPlane_iff _ _).1 hmem
+  have h1 : (A t (G t u)).1 = u := hCG t ht' u
+  rw [h1] at h2
+  simp only [LinearMap.neg_apply, LinearMap.comp_apply, D, LinearMap.snd_apply, h2, neg_neg]
+
+/-- A column frame `(C, D)` of a kernel plane with invertible `C` gives `Z = -D C⁻¹`. -/
+theorem column_frame_formula [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] (Z : U →ₗ[ℂ] W) (C : U ≃ₗ[ℂ] U) (D : U →ₗ[ℂ] W)
+    (h : (C.toLinearMap.prod D).range = kernelPlane Z) :
+    Z = -D.comp C.symm.toLinearMap := by
+  ext u
+  have hm : (C.toLinearMap.prod D) (C.symm u) ∈ kernelPlane Z :=
+    h ▸ LinearMap.mem_range_self _ _
+  have h2 : D (C.symm u) = -Z u := by simpa using (mem_kernelPlane_iff _ _).1 hm
+  rw [LinearMap.neg_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, h2, neg_neg]
+
+/-- The kernel planes of a holomorphic family of linear maps form a holomorphic subbundle of the
+dimension of `U`. -/
+theorem holomorphic_kernel [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (Z : S → U →ₗ[ℂ] W) (hZ : HolLinear (H := H) Z Set.univ) :
+    HolPlane (H := H) (fun s => kernelPlane (Z s)) (Module.finrank ℂ U) := by
+  let e := (Module.finBasis ℂ U).equivFun.symm
+  intro s
+  refine ⟨⊤, trivial, fun t => (graphFrame (Z t)).comp e.toLinearMap, ?_, fun t _ => ⟨?_, ?_⟩⟩
+  · intro v
+    rw [TopologicalSpace.Opens.coe_top]
+    have : HolVec (H := H)
+        (fun t => LinearMap.inl ℂ U W (e v) + LinearMap.inr ℂ U W (-Z t (e v))) Set.univ :=
+      (holVec_const _ _).add ((hZ (e v)).neg.map _)
+    refine this.congr fun t _ => ?_
+    simp [graphFrame]
+  · intro v v' hv
+    have := congrArg Prod.fst hv
+    exact e.injective this
+  · rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range e)]
+    exact (kernelPlane_eq_range _).symm
+
+/-- In finite dimension `HolVec` is the holomorphy of the vector-valued map. -/
+theorem holVec_iff_c2HolOn [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] {V₀ : Type w'} [NormedAddCommGroup V₀] [NormedSpace ℂ V₀]
+    [FiniteDimensional ℂ V₀] (f : S → V₀) (O : Set S) :
+    HolVec (H := H) f O ↔ ComplexGeometry.HolOn (inferInstance : ChartedSpace H S)
+      (inferInstance : ChartedSpace V₀ V₀) f O := by
+  unfold ComplexGeometry.HolOn
+  constructor
+  · intro hf
+    let b := Module.finBasis ℂ V₀
+    let e := b.equivFun.toContinuousLinearEquiv
+    have he : ContMDiffOn 𝓘(ℂ,H) 𝓘(ℂ,Fin (Module.finrank ℂ V₀) → ℂ) 1 (fun s => e (f s)) O :=
+      contMDiffOn_pi_space.2 fun i => hf (b.coord i)
+    have := (e.symm : (Fin (Module.finrank ℂ V₀) → ℂ) →L[ℂ] V₀).contMDiff.comp_contMDiffOn he
+    refine this.congr fun s _ => ?_
+    simp
+  · intro hf ell
+    exact (LinearMap.toContinuousLinearMap ell).contMDiff.comp_contMDiffOn hf
+
+end N02
+
 end HolomorphicGraph

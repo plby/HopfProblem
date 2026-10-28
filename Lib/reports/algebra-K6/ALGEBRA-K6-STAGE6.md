@@ -15,6 +15,8 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 
 | Boundary | Commit | Outputs | Focused check | Axioms |
 |---|---|---|---|---|
+| B01 | c624aebc | `HolomorphicGraph.quotientMap`, `HolomorphicGraph.graphFrame`, `HolomorphicGraph.kernelPlane`, `HolomorphicGraph.rowPlane`, `HolomorphicGraph.quotientMap_apply`, `HolomorphicGraph.graphFrame_apply`, `HolomorphicGraph.kernelPlane_eq_graph`, `HolomorphicGraph.kernelPlane_eq_range`, `HolomorphicGraph.kernelProjection`, `HolomorphicGraph.kernelProjection_apply`, `HolomorphicGraph.rowRestriction`, `HolomorphicGraph.rowRestriction_apply`, `HolomorphicGraph.plane_finranks` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 13 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B02 | (the commit adding this line) | `HolomorphicGraph.HolVec`, `HolomorphicGraph.HolLinear`, `HolomorphicGraph.HolPlane`, `HolomorphicGraph.column_normalization`, `HolomorphicGraph.column_frame_formula`, `HolomorphicGraph.holomorphic_kernel`, `HolomorphicGraph.holVec_iff_c2HolOn` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 7 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
