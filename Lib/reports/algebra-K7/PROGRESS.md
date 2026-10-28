@@ -49,7 +49,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B40 | 8b5588bd | `Center/Native/Algebra/PeriodConvention.lean` |
 | B41 | b5268f07 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B42 | bf3df73a | `Center/Native/Algebra/PeriodConvention.lean` |
-| B43 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B43 | 02f3ec89 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B44 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -57,7 +58,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B44 (native normalization, annihilator and quotient covariance), then B45 … B47.
+B45 (native real transversality and signatures), then B46, B47.
 
 ## Blocked / waiting
 

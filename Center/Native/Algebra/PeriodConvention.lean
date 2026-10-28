@@ -763,6 +763,30 @@ private theorem mem_rowPlane_iff (p : ℂ × ℂ × ℂ) (x : Fin 4 → ℂ) :
     obtain ⟨y, hy, hxy⟩ := this
     rwa [← coordinateDual.injective hxy]
 
+/-- If the kernel planes are related by `A`, the row planes are related by the contragredient `T`
+(`Aᵀ T = 1`). -/
+private theorem rowPlane_covariance (p q : ℂ × ℂ × ℂ) (A T : M4) (hAT : A.transpose * T = 1)
+    (hk : nativeGraphPlane q.1 q.2.1 q.2.2 =
+      (nativeGraphPlane p.1 p.2.1 p.2.2).map (A.map (Int.cast : ℤ → ℂ)).toLin') :
+    rowPlane q = (rowPlane p).map (T.map (Int.cast : ℤ → ℂ)).toLin' := by
+  have hT : (A.map (Int.cast : ℤ → ℂ)).transpose * T.map (Int.cast : ℤ → ℂ) = 1 := by
+    rw [← Matrix.transpose_map, ← castC_mul, hAT]
+    exact Matrix.map_one _ Int.cast_zero Int.cast_one
+  have hT' : T.map (Int.cast : ℤ → ℂ) * (A.map (Int.cast : ℤ → ℂ)).transpose = 1 :=
+    mul_eq_one_comm.1 hT
+  ext x
+  rw [mem_rowPlane_iff, hk]
+  constructor
+  · intro hx
+    refine ⟨(A.map (Int.cast : ℤ → ℂ)).transpose.mulVec x, (mem_rowPlane_iff _ _).2 fun y hy => ?_, ?_⟩
+    · rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
+      exact hx _ ⟨y, hy, rfl⟩
+    · rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, hT', Matrix.one_mulVec]
+  · rintro ⟨r, hr, rfl⟩ y ⟨w, hw, rfl⟩
+    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.dotProduct_mulVec,
+      ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, hT, Matrix.one_mulVec]
+    exact (mem_rowPlane_iff _ _).1 hr w hw
+
 /-- The converted kernel planes transform by `A_{φ(g)}` and the converted row planes by the
 contragredient cohomology representation. -/
 theorem converted_plane_covariance (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane) :
@@ -793,26 +817,8 @@ theorem converted_plane_covariance (c : ℂ) (hc : AdmissibleConstant c) (g : Γ
     change markingComplex ((B.map (Int.cast : ℤ → ℂ)).mulVec x) =
       (A.map (Int.cast : ℤ → ℂ)).mulVec (markingComplex x)
     rw [hJc, hJc, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← castC_mul, ← castC_mul, hJA]
-  refine ⟨hker, ?_⟩
-  -- row planes are the orthogonals of the kernel planes
-  have hT : (A.map (Int.cast : ℤ → ℂ)).transpose *
-      (cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ) = 1 := by
-    rw [← Matrix.transpose_map, ← castC_mul, hA, homologyRep_transpose_mul_cohomologyRep]
-    exact Matrix.map_one _ Int.cast_zero Int.cast_one
-  have hT' : (cohomologyRep (factorInversion g) : M4).map (Int.cast : ℤ → ℂ) *
-      (A.map (Int.cast : ℤ → ℂ)).transpose = 1 := mul_eq_one_comm.1 hT
-  ext x
-  rw [mem_rowPlane_iff, hker]
-  constructor
-  · intro hx
-    refine ⟨(A.map (Int.cast : ℤ → ℂ)).transpose.mulVec x, (mem_rowPlane_iff _ _).2 fun y hy => ?_, ?_⟩
-    · rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
-      exact hx _ ⟨y, hy, rfl⟩
-    · rw [Matrix.toLin'_apply, Matrix.mulVec_mulVec, hT', Matrix.one_mulVec]
-  · rintro ⟨r, hr, rfl⟩ y ⟨w, hw, rfl⟩
-    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.dotProduct_mulVec,
-      ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, hT, Matrix.one_mulVec]
-    exact (mem_rowPlane_iff _ _).1 hr w hw
+  refine ⟨hker, rowPlane_covariance _ _ A _ ?_ hker⟩
+  rw [hA, homologyRep_transpose_mul_cohomologyRep]
 
 /-- The reversed peripheral element `b₀ = (b₁ b₂)⁻¹` with `b_i = a_i⁻¹`. -/
 def reversedPeripheral : Γ := (a₁⁻¹*a₂⁻¹)⁻¹
@@ -2783,5 +2789,105 @@ theorem full_kernel_supplier (c : ℂ) (hc : AdmissibleConstant c) :
       ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' = (constructedPeriodInput c hc).periods.plane (g • z) :=
     fun g z => (native_kernel_covariance c hc g z).symm
   exact ⟨fun _ => rfl, hcov, fun z g hg => by rw [hcov, hg], rfl⟩
+
+/-- The section `w ↦ (0, 0, w₀, w₁)` of every native period map. -/
+private def periodSection : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 4 → ℂ) where
+  toFun w := ![0, 0, w 0, w 1]
+  map_add' v w := by funext i; fin_cases i <;> simp
+  map_smul' a w := by funext i; fin_cases i <;> simp
+
+private theorem periodMap_section (t u v : ℂ) (w : Fin 2 → ℂ) :
+    nativePeriodMap t u v (periodSection w) = w := by
+  funext i
+  fin_cases i <;> simp [nativePeriodMap_apply, periodSection, periodMatrix, Matrix.mulVec,
+    dotProduct, Fin.sum_univ_four]
+
+/-- The linear map `w ↦ Π(p(g z)) A_g s(w)` inducing the quotient factor. -/
+private def quotientFactorMap (c : ℂ) (g : Γ) (z : UpperHalfPlane) : (Fin 2 → ℂ) →ₗ[ℂ] (Fin 2 → ℂ) :=
+  (nativePeriodMap (scalarLift (g • z)) (firstAffineFunction (g • z)) (shiftedSecond c (g • z))).toLinearMap ∘ₗ
+    (Matrix.toLin' ((homologyRep g : M4).map (Int.cast : ℤ → ℂ))) ∘ₗ periodSection
+
+private theorem quotientFactorMap_spec (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane)
+    (x : Fin 4 → ℂ) :
+    nativePeriodMap (scalarLift (g • z)) (firstAffineFunction (g • z)) (shiftedSecond c (g • z))
+        (((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).mulVec x) =
+      quotientFactorMap c g z (nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) x) := by
+  set y := x - periodSection (nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) x)
+  have hy : y ∈ nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) := by
+    change nativePeriodMap _ _ _ y = 0
+    rw [map_sub, periodMap_section, sub_self]
+  have hAy : ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).mulVec y ∈
+      nativeGraphPlane (scalarLift (g • z)) (firstAffineFunction (g • z)) (shiftedSecond c (g • z)) := by
+    rw [native_kernel_covariance c hc g z]
+    exact ⟨y, hy, rfl⟩
+  have hx : x = y + periodSection (nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) x) := by
+    simp [y]
+  conv_lhs => rw [hx]
+  rw [Matrix.mulVec_add, map_add, show nativePeriodMap _ _ _ (((homologyRep g : M4).map
+    (Int.cast : ℤ → ℂ)).mulVec y) = 0 from hAy, zero_add]
+  rfl
+
+private theorem quotientFactorMap_bijective (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane) :
+    Function.Bijective (quotientFactorMap c g z) := by
+  have hs : Function.Surjective (quotientFactorMap c g z) := by
+    intro w
+    let A := (homologyRep g : M4).map (Int.cast : ℤ → ℂ)
+    let B := (↑((homologyRep g)⁻¹) : M4).map (Int.cast : ℤ → ℂ)
+    have hAB : A * B = 1 := by
+      simp only [A, B]
+      rw [← castC_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one]
+      exact Matrix.map_one _ Int.cast_zero Int.cast_one
+    refine ⟨nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)
+      (B.mulVec (periodSection w)), ?_⟩
+    rw [← quotientFactorMap_spec c hc g z, Matrix.mulVec_mulVec, hAB, Matrix.one_mulVec,
+      periodMap_section]
+  exact ⟨LinearMap.injective_iff_surjective.2 hs, hs⟩
+
+/-- The quotient factor `R_g(z)` of the native periods: `Π(p(g z)) A_g = R_g(z) Π(p(z))`. -/
+def nativeQuotientFactor (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane) :
+    (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ) :=
+  LinearEquiv.ofBijective (quotientFactorMap c g z) (quotientFactorMap_bijective c hc g z)
+
+/-- Native normalization: the row planes annihilate the kernel planes, are Lagrangian and
+contragrediently covariant; the quotient factor intertwines the periods and is a cocycle; and the
+native datum is determined by its kernel plane. -/
+theorem native_normalized_quotient (c : ℂ) (hc : AdmissibleConstant c) (g h : Γ) (z : UpperHalfPlane) :
+    (rowPlane (nativeTriple c z)).map coordinateDual.toLinearMap = ((constructedPeriodInput c hc).periods.plane z).dualAnnihilator ∧
+    (∀ x ∈ rowPlane (nativeTriple c z), ∀ y ∈ rowPlane (nativeTriple c z),
+      dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ∧
+    rowPlane (nativeTriple c (g • z)) = (rowPlane (nativeTriple c z)).map
+      ((cohomologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' ∧
+    (∀ x, nativePeriodMap (scalarLift (g • z)) (firstAffineFunction (g • z)) (shiftedSecond c (g • z))
+        (((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).mulVec x) =
+      nativeQuotientFactor c hc g z (nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) x)) ∧
+    nativeQuotientFactor c hc (g*h) z = (nativeQuotientFactor c hc h z).trans (nativeQuotientFactor c hc g (h • z)) ∧
+    (∀ p : ℂ × ℂ × ℂ, nativeGraphPlane p.1 p.2.1 p.2.2 = (constructedPeriodInput c hc).periods.plane z → p = nativeTriple c z) := by
+  refine ⟨planes_annihilator _, (row_form_signature _ (Or.inl (nativeTriple_mem_lower c hc z))).1,
+    rowPlane_covariance _ _ _ _ (homologyRep_transpose_mul_cohomologyRep g)
+      (native_kernel_covariance c hc g z), quotientFactorMap_spec c hc g z, ?_,
+    fun p hp => nativeGraphPlane_injective hp⟩
+  apply LinearEquiv.ext
+  intro w
+  obtain ⟨x, rfl⟩ : ∃ x, nativePeriodMap (scalarLift z) (firstAffineFunction z) (shiftedSecond c z) x = w :=
+    ⟨periodSection w, periodMap_section _ _ _ w⟩
+  change quotientFactorMap c (g*h) z _ = quotientFactorMap c g (h • z) (quotientFactorMap c h z _)
+  rw [← quotientFactorMap_spec c hc, ← quotientFactorMap_spec c hc, ← quotientFactorMap_spec c hc,
+    Matrix.mulVec_mulVec, map_mul, Units.val_mul, castC_mul, mul_smul]
+
+/-- The cohomology representation is the contragredient of the homology representation, and the
+transpose of `A_g` is its adjoint for the coordinate pairing. -/
+theorem native_carrier_duality (g : Γ) :
+    (cohomologyRep g : M4) = (↑((homologyRep g)⁻¹) : M4).transpose ∧
+    (∀ ell x : Fin 4 → ℂ, dotProduct
+      (((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).transpose.mulVec ell) x =
+      dotProduct ell (((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).mulVec x)) := by
+  refine ⟨?_, fun ell x => ?_⟩
+  · have h := homologyRep_transpose_mul_cohomologyRep g
+    calc (cohomologyRep g : M4) = ((homologyRep g : M4) * (↑((homologyRep g)⁻¹) : M4)).transpose *
+          (cohomologyRep g : M4) := by
+            rw [← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.transpose_one, Matrix.one_mul]
+      _ = (↑((homologyRep g)⁻¹) : M4).transpose := by
+            rw [Matrix.transpose_mul, Matrix.mul_assoc, h, Matrix.mul_one]
+  · rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
 end Center.Native.PeriodConvention
 end

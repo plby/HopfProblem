@@ -4754,3 +4754,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N43) -/
 #check @Center.Native.PeriodConvention.full_kernel_supplier
 #print axioms Center.Native.PeriodConvention.full_kernel_supplier
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N44) -/
+#check @Center.Native.PeriodConvention.nativeQuotientFactor
+#print axioms Center.Native.PeriodConvention.nativeQuotientFactor
+#check @Center.Native.PeriodConvention.native_normalized_quotient
+#print axioms Center.Native.PeriodConvention.native_normalized_quotient
+#check @Center.Native.PeriodConvention.native_carrier_duality
+#print axioms Center.Native.PeriodConvention.native_carrier_duality
