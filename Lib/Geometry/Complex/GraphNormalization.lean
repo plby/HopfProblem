@@ -3974,3 +3974,163 @@ theorem weighted_zero_t (k : ℝ) (hk : 0 < k) (tau mu beta : ℂ) (ht : tau.im 
 end N28
 
 end HolomorphicGraph
+
+namespace PeriodLinearAlgebra
+
+/-- A complex matrix is surjective exactly when its transpose is injective. -/
+private theorem mulVec_surjective_iff_transpose_injective {m n : Type*} [Fintype m] [Fintype n]
+    [DecidableEq m] [DecidableEq n] (A : Matrix m n ℂ) :
+    Function.Surjective A.mulVec ↔ Function.Injective Aᵀ.mulVec := by
+  have hs : Function.Surjective A.mulVec ↔ A.rank = Fintype.card m := by
+    rw [Matrix.rank, ← Matrix.coe_mulVecLin, ← LinearMap.range_eq_top]
+    constructor
+    · intro h; rw [h, finrank_top, Module.finrank_fintype_fun_eq_card]
+    · intro h
+      apply Submodule.eq_top_of_finrank_eq
+      rw [h, Module.finrank_fintype_fun_eq_card]
+  have hi : Function.Injective Aᵀ.mulVec ↔ Aᵀ.rank = Fintype.card m := by
+    rw [Matrix.rank, ← Matrix.coe_mulVecLin, ← LinearMap.ker_eq_bot]
+    have := LinearMap.finrank_range_add_finrank_ker Aᵀ.mulVecLin
+    rw [Module.finrank_fintype_fun_eq_card] at this
+    constructor
+    · intro h; rw [h, finrank_bot] at this; omega
+    · intro h
+      apply Submodule.finrank_eq_zero.mp
+      omega
+  rw [hs, hi, Matrix.rank_transpose]
+
+/-- Transversality tests for a surjective period matrix `Π : ℂ^{2r} → ℂ^r` with kernel `P` and
+row space `L = Π^T ℂ^r`: restricted to real vectors `Π` is a real-linear isomorphism iff
+`P ∩ conj P = 0`, iff `L ∩ conj L = 0`. -/
+theorem real_kernel_row_transversality {r : ℕ}
+    (piq : Matrix (Fin r) (Fin (2*r)) ℂ) (hpiq : Function.Surjective piq.mulVec) :
+    (Function.Bijective (fun x : Fin (2*r) → ℝ => piq.mulVec (fun i => (x i : ℂ))) ↔
+      ∀ x : Fin (2*r) → ℂ, piq.mulVec x = 0 → piq.mulVec (star x) = 0 → x = 0) ∧
+    ((∀ x : Fin (2*r) → ℂ, piq.mulVec x = 0 → piq.mulVec (star x) = 0 → x = 0) ↔
+      ∀ x ∈ piq.transpose.toLin'.range, star x ∈ piq.transpose.toLin'.range → x = 0) := by
+  -- the conjugate matrix computes the conjugated kernel equation
+  have hconj : ∀ x : Fin (2*r) → ℂ,
+      (piq.map star).mulVec x = star (piq.mulVec (star x)) := by
+    intro x; ext i
+    simp [Matrix.mulVec, dotProduct, Matrix.map_apply]
+  have hconjT : ∀ c : Fin r → ℂ,
+      (piq.map star)ᵀ.mulVec c = star (piqᵀ.mulVec (star c)) := by
+    intro c; ext i
+    simp [Matrix.mulVec, dotProduct, Matrix.map_apply, Matrix.transpose_apply]
+  set M : Matrix (Fin r ⊕ Fin r) (Fin (2*r)) ℂ := Matrix.fromRows piq (piq.map star) with hM
+  -- condition (A) is injectivity of the stacked matrix
+  have hA : (∀ x : Fin (2*r) → ℂ, piq.mulVec x = 0 → piq.mulVec (star x) = 0 → x = 0) ↔
+      Function.Injective M.mulVec := by
+    rw [show Function.Injective M.mulVec ↔ Function.Injective M.mulVecLin from Iff.rfl,
+      ← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    simp only [Matrix.coe_mulVecLin, hM, Matrix.fromRows_mulVec]
+    constructor
+    · intro h x hx
+      have h1 : piq.mulVec x = 0 := by
+        ext i; simpa using congrFun hx (Sum.inl i)
+      have h2 : (piq.map star).mulVec x = 0 := by
+        ext i; simpa using congrFun hx (Sum.inr i)
+      refine h x h1 ?_
+      rw [hconj] at h2
+      simpa using congrArg star h2
+    · intro h x h1 h2
+      apply h x
+      rw [hconj, h1, h2]
+      ext (i | i) <;> simp
+  -- the real map is bijective iff injective, and injective iff condition (A)
+  have hreal : Function.Bijective (fun x : Fin (2*r) → ℝ => piq.mulVec (fun i => (x i : ℂ))) ↔
+      ∀ x : Fin (2*r) → ℂ, piq.mulVec x = 0 → piq.mulVec (star x) = 0 → x = 0 := by
+    let f : (Fin (2*r) → ℝ) →ₗ[ℝ] (Fin r → ℂ) :=
+      (piq.mulVecLin.restrictScalars ℝ).comp
+        (LinearMap.pi fun i => Complex.ofRealAm.toLinearMap.comp (LinearMap.proj i))
+    have hf : ∀ x, f x = piq.mulVec (fun i => (x i : ℂ)) := fun x => rfl
+    have hdim : Module.finrank ℝ (Fin (2*r) → ℝ) = Module.finrank ℝ (Fin r → ℂ) := by
+      rw [Module.finrank_fintype_fun_eq_card, Module.finrank_pi_fintype]
+      simp [Complex.finrank_real_complex]; ring
+    have hbij : Function.Bijective f ↔ Function.Injective f :=
+      ⟨fun h => h.1, fun h => ⟨h, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 h⟩⟩
+    have hfun : (fun x : Fin (2*r) → ℝ => piq.mulVec (fun i => (x i : ℂ))) = f := funext fun x => (hf x).symm
+    rw [hfun, hbij, ← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    constructor
+    · intro h x h1 h2
+      -- real and imaginary parts of `x` lie in the real kernel
+      have hre : ∀ i, (((x i).re : ℝ) : ℂ) = (x i + star (x i)) / 2 := by
+        intro i; apply Complex.ext <;> simp
+      have him : ∀ i, (((x i).im : ℝ) : ℂ) = (x i - star (x i)) / (2 * Complex.I) := by
+        intro i; apply Complex.ext <;> simp [Complex.div_re, Complex.div_im]; ring
+      have hsum : ∀ (a b : ℂ), piq.mulVec (fun i => a * x i + b * star (x i)) = 0 := by
+        intro a b
+        have : (fun i => a * x i + b * star (x i)) = a • x + b • star x := by
+          ext i; simp
+        rw [this, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_smul, h1, h2]
+        simp
+      have h0re : (fun i => (x i).re) = 0 := by
+        apply h; rw [hf]
+        have : (fun i => (((fun i => (x i).re) i : ℝ) : ℂ)) =
+            fun i => (1/2 : ℂ) * x i + (1/2 : ℂ) * star (x i) := by
+          ext i; simp only [hre]; ring
+        rw [this, hsum]
+      have h0im : (fun i => (x i).im) = 0 := by
+        apply h; rw [hf]
+        have : (fun i => (((fun i => (x i).im) i : ℝ) : ℂ)) =
+            fun i => (1 / (2 * Complex.I)) * x i + (-1 / (2 * Complex.I)) * star (x i) := by
+          ext i; simp only [him]; ring
+        rw [this, hsum]
+      ext i
+      apply Complex.ext
+      · simpa using congrFun h0re i
+      · simpa using congrFun h0im i
+    · intro h x hx
+      rw [hf] at hx
+      have hx' := h (fun i => (x i : ℂ)) hx (by
+        have : star (fun i => (x i : ℂ)) = fun i => (x i : ℂ) := by
+          ext i; simp
+        rw [this]; exact hx)
+      ext i
+      have := congrFun hx' i
+      simpa using this
+  refine ⟨hreal, ?_⟩
+  -- condition (B) is injectivity of the transposed stacked matrix
+  have hinjT : Function.Injective piqᵀ.mulVec :=
+    (mulVec_surjective_iff_transpose_injective piq).1 hpiq
+  have hinjT' : Function.Injective (piq.map star)ᵀ.mulVec := by
+    intro a b hab
+    rw [hconjT, hconjT] at hab
+    have := hinjT (star_injective hab)
+    exact star_injective this
+  have hB : (∀ x ∈ piq.transpose.toLin'.range, star x ∈ piq.transpose.toLin'.range → x = 0) ↔
+      Function.Injective Mᵀ.mulVec := by
+    rw [hM, Matrix.transpose_fromRows, ← Matrix.coe_mulVecLin, ← LinearMap.ker_eq_bot,
+      LinearMap.ker_eq_bot']
+    constructor
+    · intro h v hv
+      simp only [Matrix.coe_mulVecLin] at hv
+      rw [← Sum.elim_comp_inl_inr v, Matrix.fromCols_mulVec_sumElim] at hv
+      set a := v ∘ Sum.inl
+      set c := v ∘ Sum.inr
+      have hac : piqᵀ *ᵥ a = -((piq.map star)ᵀ *ᵥ c) := eq_neg_of_add_eq_zero_left hv
+      have hx := h (piqᵀ.mulVec a) ⟨a, rfl⟩ ⟨star (-c), by
+        rw [Matrix.toLin'_apply, hac, hconjT, star_neg, star_neg, star_star, Matrix.mulVec_neg]⟩
+      have ha : a = 0 := hinjT (by rw [hx, Matrix.mulVec_zero])
+      have hc : c = 0 := hinjT' (by
+        rw [ha, Matrix.mulVec_zero, zero_add] at hv; rw [hv, Matrix.mulVec_zero])
+      rw [← Sum.elim_comp_inl_inr v]
+      change Sum.elim a c = 0
+      rw [ha, hc]; ext (i | i) <;> rfl
+    · intro h x ⟨a, ha⟩ ⟨b, hb⟩
+      rw [Matrix.toLin'_apply] at ha hb
+      have hv : (Matrix.fromCols piqᵀ (piq.map star)ᵀ).mulVecLin (Sum.elim a (-star b)) = 0 := by
+        rw [Matrix.coe_mulVecLin, Matrix.fromCols_mulVec_sumElim, Matrix.mulVec_neg, hconjT,
+          star_star, hb, ha, star_star, add_neg_cancel]
+      have := h _ hv
+      have ha0 : a = 0 := by
+        ext i; simpa using congrFun this (Sum.inl i)
+      rw [← ha, ha0, Matrix.mulVec_zero]
+  -- injectivity of `M` and of `Mᵀ` agree since `M` is square in dimension
+  have hsq : Function.Injective M.mulVec ↔ Function.Injective Mᵀ.mulVec := by
+    rw [← mulVec_surjective_iff_transpose_injective M, ← Matrix.coe_mulVecLin]
+    apply LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    simp [Module.finrank_fintype_fun_eq_card]; ring
+  rw [hA, hB, hsq]
+
+end PeriodLinearAlgebra

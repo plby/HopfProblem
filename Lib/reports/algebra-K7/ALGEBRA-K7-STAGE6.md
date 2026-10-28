@@ -1,0 +1,43 @@
+# K7 period convention dictionary — Stage 6 receipt
+
+Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K7`, worktree
+`/home/goblin/hopf-stage6-algebra-K7`.
+
+## Inputs verified before editing
+
+- `sha256sum CENTER_NATIVE_PERIOD_CONVENTION_DICTIONARY_LEDGER.md` =
+  `e8504eb1f683b1552022afc9e103088273dc66341778a05c61c227207a5ba4a8` (equals the reviewed hash).
+- `git rev-parse HEAD` = `146a7854216a580a771c878ec6fd98807dade72c` (center/native).
+
+## Actual supplier signatures
+
+Every `#check` name of the ledger §4 inventories (1496 names; the `K7Interface` substitution reversed:
+`NativePeriods` → `Center.Native.Complex`, `NativeAlgebra` → `Center.Native.Algebra`,
+`NativeGraph` → `Center.Native.Complex.GraphNormalization`, other prefixes dropped), minus the 293 K7
+outputs and their 57 generated `Dictionary` names, was checked against HEAD 146a7854 with
+`import Lib`, `import Center`, `import Unused`: 1382 names, 1378 resolve. The verbatim `#check` output
+is `SUPPLIER_SIGNATURES.txt` next to this file.
+
+Missing at HEAD (all four are K6 N35, returned by K6 as false-as-stated and not landed):
+`RiemannSurface.power_not_covering`, `RiemannSurface.regular_local_inverse`,
+`RiemannSurface.regular_principal_cover`, `RiemannSurface.restrict_free_locus`. No K7 record names
+them in its signature, representation or dependencies (they occur only in the §4 supplier quotation),
+so no K7 boundary waits on them.
+
+## Boundaries
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B01 | — (reuse only) | K6 N03: `HolomorphicGraph.row_normalization`, `row_frame_formula`, `holomorphic_row`, `kernelPlane_injective`, `rowPlane_injective` | landed source matches the ledger signatures (whitespace-normalized) | landed by K6 |
+| B02 | — (reuse only) | K6 N06/N07/N10: 11 `HolomorphicGraph.annihilator_*`/`dual_*`/`pullback_pairing` outputs | landed source matches the ledger signatures | landed by K6 |
+| B03 | — (reuse only) | K6 N11: 8 `HolomorphicGraph.block*`/`active_graph` outputs | landed source matches the ledger signatures | landed by K6 |
+| B04 | see PROGRESS.md | `PeriodLinearAlgebra.real_kernel_row_transversality` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
+
+## Returns and supplier waits
+
+None so far.
+
+## Unrecorded helpers
+
+- `PeriodLinearAlgebra.mulVec_surjective_iff_transpose_injective` (private, B04): a complex matrix is
+  surjective iff its transpose is injective (rank of the transpose).
