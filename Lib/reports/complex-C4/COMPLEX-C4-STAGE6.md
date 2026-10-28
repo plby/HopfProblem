@@ -153,3 +153,9 @@ Outputs: nativeTorusFamilyAtlas, nativeTorusFamilyAtlas_marking, native_diagonal
 Outputs: nativeDiagonalHomeomorph, nativeDiagonalHomeomorph_mk, nativeDiagonalHomeomorph_biholomorphic (3). The two stages (lattice translations, then Γ) are carried out on representatives with the native affine lifts (nativeDeck_isAffineLift, translationHomeo) instead of through the generic N10 quotientInStages, so the recorded imports Lib.Geometry.Complex.QuotientInStages and Center.Native.Complex.PeriodOpenCenter are not added (they would be dead). Private helpers: openCenterMk_toTorus, openCenterMk_deck, diagonalLift(_spec), diagonalToOpen, openToDiagonal, deck_total_holomorphic, openCenterMk_localDiffeo, diagonalMk_localDiffeo. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=3 mismatch=0`; 3 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N19 — `Center/Native/Complex/FiniteOverlap.lean`
+
+Outputs: finiteToOpen, finiteToOpen_inclusion, finiteToOpen_projection, finiteToOpen_mk, finiteToOpen_openEmbedding, finiteToOpen_localBiholomorphic, finite_punctured_identity (7). The local biholomorphism is proved locally: on representatives finiteToOpen ∘ chart ∘ sourceMk = nativeDiagonalHomeomorph ∘ Quotient.mk ∘ (inclusion of Dᵢ × T⁴ in ℍ × T⁴), a composite of local biholomorphisms (C2 torus_restriction, N17 nativeDiagonalAtlas_cover, N18), then ComplexManifold.isLocalDiffeomorphAt_of_comp; the N08 precisely invariant comparison is not needed, so the recorded import Lib.Geometry.Complex.PreciselyInvariant is not added. Private helpers: chart_sourceMk_val, mem_range_inclusion, finiteToOpen_eq, disc_family_localDiffeo. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=7 mismatch=0`; 7 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

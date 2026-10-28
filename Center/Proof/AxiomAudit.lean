@@ -193,6 +193,7 @@ import Center.Native.Complex.FiniteCoordinates
 import Center.Native.Complex.FinitePeriods
 import Center.Native.Complex.FiniteNeighborhoods
 import Center.Native.Complex.FiniteOpenQuotient
+import Center.Native.Complex.FiniteOverlap
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4426,3 +4427,17 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_mk
 #check @Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic
 #print axioms Center.Native.Complex.Finite.nativeDiagonalHomeomorph_biholomorphic
+#check @Center.Native.Complex.Finite.finiteToOpen
+#print axioms Center.Native.Complex.Finite.finiteToOpen
+#check @Center.Native.Complex.Finite.finiteToOpen_inclusion
+#print axioms Center.Native.Complex.Finite.finiteToOpen_inclusion
+#check @Center.Native.Complex.Finite.finiteToOpen_projection
+#print axioms Center.Native.Complex.Finite.finiteToOpen_projection
+#check @Center.Native.Complex.Finite.finiteToOpen_mk
+#print axioms Center.Native.Complex.Finite.finiteToOpen_mk
+#check @Center.Native.Complex.Finite.finiteToOpen_openEmbedding
+#print axioms Center.Native.Complex.Finite.finiteToOpen_openEmbedding
+#check @Center.Native.Complex.Finite.finiteToOpen_localBiholomorphic
+#print axioms Center.Native.Complex.Finite.finiteToOpen_localBiholomorphic
+#check @Center.Native.Complex.Finite.finite_punctured_identity
+#print axioms Center.Native.Complex.Finite.finite_punctured_identity
