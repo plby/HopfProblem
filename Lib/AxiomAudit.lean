@@ -15799,6 +15799,369 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.rotation_derivative
 #check @ComplexGeometry.Finite.zero_slice_atlas
 #print axioms ComplexGeometry.Finite.zero_slice_atlas
+/-! ## `Lib.Geometry.Complex.Cusp.Characters` (C5-N01) -/
+#check @ComplexGeometry.CuspFilling.regularCharacter
+#print axioms ComplexGeometry.CuspFilling.regularCharacter
+#check @ComplexGeometry.CuspFilling.regularCharacter_chart
+#print axioms ComplexGeometry.CuspFilling.regularCharacter_chart
+#check @ComplexGeometry.CuspFilling.regularCharacter_holomorphic
+#print axioms ComplexGeometry.CuspFilling.regularCharacter_holomorphic
+#check @ComplexGeometry.CuspFilling.quotient_character
+#print axioms ComplexGeometry.CuspFilling.quotient_character
+#check @ComplexGeometry.CuspFilling.atlas_real_smooth
+#print axioms ComplexGeometry.CuspFilling.atlas_real_smooth
+/-! ## `Lib.Geometry.Complex.Cusp.PeriodicFan` (C5-N04) -/
+#check @ComplexGeometry.CuspFilling.fanSlice
+#print axioms ComplexGeometry.CuspFilling.fanSlice
+#check @ComplexGeometry.CuspFilling.PeriodicFan
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan
+#check @ComplexGeometry.CuspFilling.PeriodicFan.mk
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.mk
+#check @ComplexGeometry.CuspFilling.PeriodicFan.positive_rank
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.positive_rank
+#check @ComplexGeometry.CuspFilling.PeriodicFan.fan
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.fan
+#check @ComplexGeometry.CuspFilling.PeriodicFan.heightOne
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.heightOne
+#check @ComplexGeometry.CuspFilling.PeriodicFan.block
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.block
+#check @ComplexGeometry.CuspFilling.PeriodicFan.unimodular
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.unimodular
+#check @ComplexGeometry.CuspFilling.PeriodicFan.shears
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.shears
+#check @ComplexGeometry.CuspFilling.PeriodicFan.complete
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.complete
+#check @ComplexGeometry.CuspFilling.PeriodicFan.locallyFinite
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.locallyFinite
+#check @ComplexGeometry.CuspFilling.PeriodicFan.pure
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.pure
+#check @ComplexGeometry.CuspFilling.PeriodicFan.finite_mod_translation
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.finite_mod_translation
+#check @ComplexGeometry.CuspFilling.Correction
+#print axioms ComplexGeometry.CuspFilling.Correction
+#check @ComplexGeometry.CuspFilling.Correction.mk
+#print axioms ComplexGeometry.CuspFilling.Correction.mk
+#check @ComplexGeometry.CuspFilling.Correction.radius
+#print axioms ComplexGeometry.CuspFilling.Correction.radius
+#check @ComplexGeometry.CuspFilling.Correction.positive
+#print axioms ComplexGeometry.CuspFilling.Correction.positive
+#check @ComplexGeometry.CuspFilling.Correction.less_one
+#print axioms ComplexGeometry.CuspFilling.Correction.less_one
+#check @ComplexGeometry.CuspFilling.Correction.value
+#print axioms ComplexGeometry.CuspFilling.Correction.value
+#check @ComplexGeometry.CuspFilling.Correction.holomorphic
+#print axioms ComplexGeometry.CuspFilling.Correction.holomorphic
+#check @ComplexGeometry.CuspFilling.denseTorusPoint
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint
+#check @ComplexGeometry.CuspFilling.denseTorusPoint_characters
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint_characters
+#check @ComplexGeometry.CuspFilling.correctionUnits
+#print axioms ComplexGeometry.CuspFilling.correctionUnits
+#check @ComplexGeometry.CuspFilling.correctedAction
+#print axioms ComplexGeometry.CuspFilling.correctedAction
+#check @ComplexGeometry.CuspFilling.correctedAction_holomorphic
+#print axioms ComplexGeometry.CuspFilling.correctedAction_holomorphic
+#check @ComplexGeometry.CuspFilling.correctedAction_dense_formula
+#print axioms ComplexGeometry.CuspFilling.correctedAction_dense_formula
+/-! ## `Lib.Geometry.Complex.Cusp.SmallDrift` (C5-N05) -/
+#check @ComplexGeometry.CuspFilling.perturbation
+#print axioms ComplexGeometry.CuspFilling.perturbation
+#check @ComplexGeometry.CuspFilling.periodMatrix
+#print axioms ComplexGeometry.CuspFilling.periodMatrix
+#check @ComplexGeometry.CuspFilling.margin
+#print axioms ComplexGeometry.CuspFilling.margin
+#check @ComplexGeometry.CuspFilling.uniform_radius
+#print axioms ComplexGeometry.CuspFilling.uniform_radius
+/-! ## `Lib.Geometry.Complex.Cusp.PeriodLattice` (C5-N06) -/
+#check @ComplexGeometry.CuspFilling.realPeriodEquiv
+#print axioms ComplexGeometry.CuspFilling.realPeriodEquiv
+#check @ComplexGeometry.CuspFilling.realPeriodEquiv_formula
+#print axioms ComplexGeometry.CuspFilling.realPeriodEquiv_formula
+#check @ComplexGeometry.CuspFilling.periodLattice
+#print axioms ComplexGeometry.CuspFilling.periodLattice
+#check @ComplexGeometry.CuspFilling.periodLattice_full
+#print axioms ComplexGeometry.CuspFilling.periodLattice_full
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` (C5-N07) -/
+#check @ComplexGeometry.CuspFilling.scaledCorrection
+#print axioms ComplexGeometry.CuspFilling.scaledCorrection
+#check @ComplexGeometry.CuspFilling.Filled
+#print axioms ComplexGeometry.CuspFilling.Filled
+#check @ComplexGeometry.CuspFilling.filledTopology
+#print axioms ComplexGeometry.CuspFilling.filledTopology
+#check @ComplexGeometry.CuspFilling.scaledFilledTopology
+#print axioms ComplexGeometry.CuspFilling.scaledFilledTopology
+#check @ComplexGeometry.CuspFilling.filledMk
+#print axioms ComplexGeometry.CuspFilling.filledMk
+#check @ComplexGeometry.CuspFilling.filledHeight
+#print axioms ComplexGeometry.CuspFilling.filledHeight
+#check @ComplexGeometry.CuspFilling.filledHeight_mk
+#print axioms ComplexGeometry.CuspFilling.filledHeight_mk
+#check @ComplexGeometry.CuspFilling.NormalCrossings
+#print axioms ComplexGeometry.CuspFilling.NormalCrossings
+#check @ComplexGeometry.CuspFilling.jointAction
+#print axioms ComplexGeometry.CuspFilling.jointAction
+#check @ComplexGeometry.CuspFilling.JointFilled
+#print axioms ComplexGeometry.CuspFilling.JointFilled
+#check @ComplexGeometry.CuspFilling.jointFilledTopology
+#print axioms ComplexGeometry.CuspFilling.jointFilledTopology
+#check @ComplexGeometry.CuspFilling.jointHeightParameter
+#print axioms ComplexGeometry.CuspFilling.jointHeightParameter
+#check @ComplexGeometry.CuspFilling.jointHeightParameter_mk
+#print axioms ComplexGeometry.CuspFilling.jointHeightParameter_mk
+#check @ComplexGeometry.CuspFilling.JointOpen
+#print axioms ComplexGeometry.CuspFilling.JointOpen
+#check @ComplexGeometry.CuspFilling.jointOpenTopology
+#print axioms ComplexGeometry.CuspFilling.jointOpenTopology
+#check @ComplexGeometry.CuspFilling.FillingData
+#print axioms ComplexGeometry.CuspFilling.FillingData
+#check @ComplexGeometry.CuspFilling.FillingData.mk
+#print axioms ComplexGeometry.CuspFilling.FillingData.mk
+#check @ComplexGeometry.CuspFilling.FillingData.positive
+#print axioms ComplexGeometry.CuspFilling.FillingData.positive
+#check @ComplexGeometry.CuspFilling.FillingData.nondegenerate
+#print axioms ComplexGeometry.CuspFilling.FillingData.nondegenerate
+#check @ComplexGeometry.CuspFilling.FillingData.free
+#print axioms ComplexGeometry.CuspFilling.FillingData.free
+#check @ComplexGeometry.CuspFilling.FillingData.proper_action
+#print axioms ComplexGeometry.CuspFilling.FillingData.proper_action
+#check @ComplexGeometry.CuspFilling.FillingData.atlas
+#print axioms ComplexGeometry.CuspFilling.FillingData.atlas
+#check @ComplexGeometry.CuspFilling.FillingData.hausdorff
+#print axioms ComplexGeometry.CuspFilling.FillingData.hausdorff
+#check @ComplexGeometry.CuspFilling.FillingData.countable
+#print axioms ComplexGeometry.CuspFilling.FillingData.countable
+#check @ComplexGeometry.CuspFilling.FillingData.quotient_holomorphic
+#print axioms ComplexGeometry.CuspFilling.FillingData.quotient_holomorphic
+#check @ComplexGeometry.CuspFilling.FillingData.quotient_local
+#print axioms ComplexGeometry.CuspFilling.FillingData.quotient_local
+#check @ComplexGeometry.CuspFilling.FillingData.height_holomorphic
+#print axioms ComplexGeometry.CuspFilling.FillingData.height_holomorphic
+#check @ComplexGeometry.CuspFilling.FillingData.normal_crossings
+#print axioms ComplexGeometry.CuspFilling.FillingData.normal_crossings
+#check @ComplexGeometry.CuspFilling.FillingData.proper_height
+#print axioms ComplexGeometry.CuspFilling.FillingData.proper_height
+#check @ComplexGeometry.CuspFilling.FillingData.joint_proper
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_proper
+#check @ComplexGeometry.CuspFilling.FillingData.joint_hausdorff
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_hausdorff
+#check @ComplexGeometry.CuspFilling.FillingData.joint_countable
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_countable
+#check @ComplexGeometry.CuspFilling.FillingData.joint_charts
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_charts
+#check @ComplexGeometry.CuspFilling.FillingData.joint_smooth
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_smooth
+#check @ComplexGeometry.CuspFilling.FillingData.joint_product
+#print axioms ComplexGeometry.CuspFilling.FillingData.joint_product
+#check @ComplexGeometry.CuspFilling.filling_exists
+#print axioms ComplexGeometry.CuspFilling.filling_exists
+/-! ## `Lib.Geometry.Complex.Cusp.PeriodicFan` (C5-N07 consumed helpers) -/
+#check @ComplexGeometry.CuspFilling.torusCharacter
+#print axioms ComplexGeometry.CuspFilling.torusCharacter
+#check @ComplexGeometry.CuspFilling.torusCharacter_apply
+#print axioms ComplexGeometry.CuspFilling.torusCharacter_apply
+#check @ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
+#check @ComplexGeometry.CuspFilling.zpow_sum_of_ne
+#print axioms ComplexGeometry.CuspFilling.zpow_sum_of_ne
+/-! ## `Lib.Geometry.Complex.Cusp.Uniformization` (C5-N08) -/
+#check @ComplexGeometry.CuspFilling.restrictedPeriods
+#print axioms ComplexGeometry.CuspFilling.restrictedPeriods
+#check @ComplexGeometry.CuspFilling.puncturedOpen
+#print axioms ComplexGeometry.CuspFilling.puncturedOpen
+#check @ComplexGeometry.CuspFilling.punctured_uniformization
+#print axioms ComplexGeometry.CuspFilling.punctured_uniformization
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` (C5-N08 consumed helpers) -/
+#check @ComplexGeometry.CuspFilling.IsMaximalCone
+#print axioms ComplexGeometry.CuspFilling.IsMaximalCone
+#check @ComplexGeometry.CuspFilling.mem_smoothChartOpen_of_maximal
+#print axioms ComplexGeometry.CuspFilling.mem_smoothChartOpen_of_maximal
+#check @ComplexGeometry.CuspFilling.maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint
+#check @ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.maximalChartPoint_coordinates
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_coordinates
+#check @ComplexGeometry.CuspFilling.maximal_basis_last
+#print axioms ComplexGeometry.CuspFilling.maximal_basis_last
+#check @ComplexGeometry.CuspFilling.toricHeight_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.toricHeight_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.exists_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.exists_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.maximalTorusCoordinates
+#print axioms ComplexGeometry.CuspFilling.maximalTorusCoordinates
+#check @ComplexGeometry.CuspFilling.maximalChartPoint_characters
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_characters
+#check @ComplexGeometry.CuspFilling.torusCharacters_unique
+#print axioms ComplexGeometry.CuspFilling.torusCharacters_unique
+#check @ComplexGeometry.CuspFilling.continuous_tubeHeight
+#print axioms ComplexGeometry.CuspFilling.continuous_tubeHeight
+#check @ComplexManifold.contMDiffAt_of_localDiffeo_comp
+#print axioms ComplexManifold.contMDiffAt_of_localDiffeo_comp
+/-! ## `Lib.Geometry.Complex.Cusp.ExtendedPlane` (C5-N10) -/
+#check @ComplexGeometry.CuspFilling.extended_plane_graph
+#print axioms ComplexGeometry.CuspFilling.extended_plane_graph
+#check @ComplexGeometry.CuspFilling.bounded_log_remainder
+#print axioms ComplexGeometry.CuspFilling.bounded_log_remainder
+#check @ComplexGeometry.CuspFilling.normalizedPeriodFrame
+#print axioms ComplexGeometry.CuspFilling.normalizedPeriodFrame
+#check @ComplexGeometry.CuspFilling.normalizedPeriodFrame_apply
+#print axioms ComplexGeometry.CuspFilling.normalizedPeriodFrame_apply
+#check @ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame
+#print axioms ComplexGeometry.CuspFilling.equivariant_plane_normalized_frame
+/-! ## `Lib.Geometry.Complex.Cusp.Attachment` (C5-N15) -/
+#check @ComplexGeometry.CuspFilling.productFinModel
+#print axioms ComplexGeometry.CuspFilling.productFinModel
+#check @ComplexGeometry.CuspFilling.productFinModel_apply
+#print axioms ComplexGeometry.CuspFilling.productFinModel_apply
+#check @ComplexGeometry.CuspFilling.changeModelAtlas
+#print axioms ComplexGeometry.CuspFilling.changeModelAtlas
+#check @ComplexGeometry.CuspFilling.changeModelAtlas_identity
+#print axioms ComplexGeometry.CuspFilling.changeModelAtlas_identity
+#check @ComplexGeometry.CuspFilling.holomorphic_attachment
+#print axioms ComplexGeometry.CuspFilling.holomorphic_attachment
+/-! ## `Lib.Geometry.Manifold.Flow.SmoothDependence` (C5-N19) -/
+#check @ComplexGeometry.CuspFilling.smooth_local_flow
+#print axioms ComplexGeometry.CuspFilling.smooth_local_flow
+#check @ComplexGeometry.CuspFilling.compact_continuation
+#print axioms ComplexGeometry.CuspFilling.compact_continuation
+/-! ## `Lib.Geometry.Complex.Cusp.GaugeIsotopy` (C5-N23) -/
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy_apply
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy_apply
+#check @ComplexGeometry.CuspFilling.gaugeMonodromy_symm_apply
+#print axioms ComplexGeometry.CuspFilling.gaugeMonodromy_symm_apply
+#check @ComplexGeometry.CuspFilling.negativeBoundaryPolynomial
+#print axioms ComplexGeometry.CuspFilling.negativeBoundaryPolynomial
+#check @ComplexGeometry.CuspFilling.realGaugeDefect
+#print axioms ComplexGeometry.CuspFilling.realGaugeDefect
+#check @ComplexGeometry.CuspFilling.realGaugeDefect_formula
+#print axioms ComplexGeometry.CuspFilling.realGaugeDefect_formula
+#check @ComplexGeometry.CuspFilling.gaugeTranslationFamily
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslationFamily
+#check @ComplexGeometry.CuspFilling.gaugeTranslationFamily_covariant
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslationFamily_covariant
+#check @ComplexGeometry.CuspFilling.gaugeTranslation_isotopy_specialization
+#print axioms ComplexGeometry.CuspFilling.gaugeTranslation_isotopy_specialization
+#check @ComplexGeometry.CuspFilling.real_gauge_end_isotopy
+#print axioms ComplexGeometry.CuspFilling.real_gauge_end_isotopy
+/-! ## `Lib.Geometry.Complex.Transport` (C5-N30) -/
+#check @ComplexGeometry.CuspFilling.pullbackAtlas
+#print axioms ComplexGeometry.CuspFilling.pullbackAtlas
+#check @ComplexGeometry.CuspFilling.pullback_projection
+#print axioms ComplexGeometry.CuspFilling.pullback_projection
+#check @ComplexGeometry.CuspFilling.pullback_transition
+#print axioms ComplexGeometry.CuspFilling.pullback_transition
+/-! ## `Lib.Topology.Gluing.EndIsotopy` (C5-N25) -/
+#check @ComplexGeometry.CuspFilling.Radius
+#print axioms ComplexGeometry.CuspFilling.Radius
+#check @ComplexGeometry.CuspFilling.IsotopyOver
+#print axioms ComplexGeometry.CuspFilling.IsotopyOver
+#check @ComplexGeometry.CuspFilling.extend_end_isotopy
+#print axioms ComplexGeometry.CuspFilling.extend_end_isotopy
+/-! ## `Lib.Topology.Gluing.EndComparison` (C5-N26) -/
+#check @ComplexGeometry.CuspFilling.compare_completions
+#print axioms ComplexGeometry.CuspFilling.compare_completions
+/-! ## `Lib.CategoryTheory.Sites.Leray.Homeomorph` (C5-N29) -/
+#check @ComplexGeometry.CuspFilling.transportedResolution
+#print axioms ComplexGeometry.CuspFilling.transportedResolution
+#check @ComplexGeometry.CuspFilling.pushedResolutionIso
+#print axioms ComplexGeometry.CuspFilling.pushedResolutionIso
+#check @ComplexGeometry.CuspFilling.leraySpectralSequenceIso
+#print axioms ComplexGeometry.CuspFilling.leraySpectralSequenceIso
+#check @ComplexGeometry.CuspFilling.leraySpectralObjectIso
+#print axioms ComplexGeometry.CuspFilling.leraySpectralObjectIso
+#check @ComplexGeometry.CuspFilling.topological_invariants
+#print axioms ComplexGeometry.CuspFilling.topological_invariants
+/-! ## `Lib.Geometry.Complex.Meromorphic.AlgebraicDimension` (C5-N33) -/
+#check @ComplexGeometry.Meromorphic.HolomorphicOnOpen
+#print axioms ComplexGeometry.Meromorphic.HolomorphicOnOpen
+#check @ComplexGeometry.Meromorphic.Representative
+#print axioms ComplexGeometry.Meromorphic.Representative
+#check @ComplexGeometry.Meromorphic.Representative.mk
+#print axioms ComplexGeometry.Meromorphic.Representative.mk
+#check @ComplexGeometry.Meromorphic.Representative.domain
+#print axioms ComplexGeometry.Meromorphic.Representative.domain
+#check @ComplexGeometry.Meromorphic.Representative.dense
+#print axioms ComplexGeometry.Meromorphic.Representative.dense
+#check @ComplexGeometry.Meromorphic.Representative.value
+#print axioms ComplexGeometry.Meromorphic.Representative.value
+#check @ComplexGeometry.Meromorphic.Representative.holomorphic
+#print axioms ComplexGeometry.Meromorphic.Representative.holomorphic
+#check @ComplexGeometry.Meromorphic.Representative.local_fraction
+#print axioms ComplexGeometry.Meromorphic.Representative.local_fraction
+#check @ComplexGeometry.Meromorphic.Same
+#print axioms ComplexGeometry.Meromorphic.Same
+#check @ComplexGeometry.Meromorphic.representativeSetoid
+#print axioms ComplexGeometry.Meromorphic.representativeSetoid
+#check @ComplexGeometry.Meromorphic.FunctionField
+#print axioms ComplexGeometry.Meromorphic.FunctionField
+#check @ComplexGeometry.Meromorphic.classOf
+#print axioms ComplexGeometry.Meromorphic.classOf
+#check @ComplexGeometry.Meromorphic.classOf_eq_iff
+#print axioms ComplexGeometry.Meromorphic.classOf_eq_iff
+#check @ComplexGeometry.Meromorphic.constantRepresentative
+#print axioms ComplexGeometry.Meromorphic.constantRepresentative
+#check @ComplexGeometry.Meromorphic.RepresentsOn
+#print axioms ComplexGeometry.Meromorphic.RepresentsOn
+#check @ComplexGeometry.Meromorphic.functionField
+#print axioms ComplexGeometry.Meromorphic.functionField
+#check @ComplexGeometry.Meromorphic.functionFieldAlgebra
+#print axioms ComplexGeometry.Meromorphic.functionFieldAlgebra
+#check @ComplexGeometry.Meromorphic.algebraMap_eq_constant
+#print axioms ComplexGeometry.Meromorphic.algebraMap_eq_constant
+#check @ComplexGeometry.Meromorphic.add_representation
+#print axioms ComplexGeometry.Meromorphic.add_representation
+#check @ComplexGeometry.Meromorphic.mul_representation
+#print axioms ComplexGeometry.Meromorphic.mul_representation
+#check @ComplexGeometry.Meromorphic.neg_representation
+#print axioms ComplexGeometry.Meromorphic.neg_representation
+#check @ComplexGeometry.Meromorphic.inv_representation
+#print axioms ComplexGeometry.Meromorphic.inv_representation
+#check @ComplexGeometry.Meromorphic.algebraicDimension
+#print axioms ComplexGeometry.Meromorphic.algebraicDimension
+#check @ComplexGeometry.Meromorphic.sphereCoordinateRepresentative
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinateRepresentative
+#check @ComplexGeometry.Meromorphic.sphereMeromorphicCoordinate
+#print axioms ComplexGeometry.Meromorphic.sphereMeromorphicCoordinate
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_finite_value
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_finite_value
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_nonconstant
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_nonconstant
+#check @ComplexGeometry.Meromorphic.sphereCoordinate_transcendental
+#print axioms ComplexGeometry.Meromorphic.sphereCoordinate_transcendental
+#check @ComplexGeometry.Meromorphic.rationalPullback
+#print axioms ComplexGeometry.Meromorphic.rationalPullback
+#check @ComplexGeometry.Meromorphic.rationalPullback_X
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_X
+#check @ComplexGeometry.Meromorphic.rationalPullback_injective
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_injective
+#check @ComplexGeometry.Meromorphic.rationalPullback_fraction
+#print axioms ComplexGeometry.Meromorphic.rationalPullback_fraction
+#check @ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence
+#print axioms ComplexGeometry.Meromorphic.sphere_map_meromorphic_consequence
+/-! ## `Lib.Geometry.Complex.Cusp.MarkedRigidity` (C5-N17) -/
+#check @ComplexGeometry.CuspFilling.latticeAtlas
+#print axioms ComplexGeometry.CuspFilling.latticeAtlas
+#check @ComplexGeometry.CuspFilling.torus_affine_lift
+#print axioms ComplexGeometry.CuspFilling.torus_affine_lift
+#check @ComplexGeometry.CuspFilling.torus_affine_descend
+#print axioms ComplexGeometry.CuspFilling.torus_affine_descend
+#check @ComplexGeometry.CuspFilling.pure_period_lattice
+#print axioms ComplexGeometry.CuspFilling.pure_period_lattice
+#check @ComplexGeometry.CuspFilling.logQuotientHeight
+#print axioms ComplexGeometry.CuspFilling.logQuotientHeight
+#check @ComplexGeometry.CuspFilling.logQuotientHeight_mk
+#print axioms ComplexGeometry.CuspFilling.logQuotientHeight_mk
+#check @ComplexGeometry.CuspFilling.family_integral_period_equation
+#print axioms ComplexGeometry.CuspFilling.family_integral_period_equation
+#check @ComplexGeometry.CuspFilling.marked_period_rigidity
+#print axioms ComplexGeometry.CuspFilling.marked_period_rigidity
+#check @ComplexGeometry.CuspFilling.same_limit_counterexample
+#print axioms ComplexGeometry.CuspFilling.same_limit_counterexample
+/-! ## `Lib.Geometry.Complex.Cusp.RadialObstruction` (C5-N18) -/
+#check @ComplexGeometry.CuspFilling.radial_exponential_not_holomorphic
+#print axioms ComplexGeometry.CuspFilling.radial_exponential_not_holomorphic
 /-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N01) -/
 #check @HolomorphicGraph.quotientMap
 #print axioms HolomorphicGraph.quotientMap

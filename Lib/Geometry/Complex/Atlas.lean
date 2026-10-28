@@ -122,6 +122,29 @@ theorem identity_structomorph_iff (G : StructureGroupoid H)
 
 end N02
 
+section LocalDiffeoComp
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] {H₁ : Type*} [TopologicalSpace H₁]
+  {E₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂] {H₂ : Type*} [TopologicalSpace H₂]
+  {E₃ : Type*} [NormedAddCommGroup E₃] [NormedSpace 𝕜 E₃] {H₃ : Type*} [TopologicalSpace H₃]
+  {I₁ : ModelWithCorners 𝕜 E₁ H₁} {I₂ : ModelWithCorners 𝕜 E₂ H₂} {I₃ : ModelWithCorners 𝕜 E₃ H₃}
+  {X : Type*} [TopologicalSpace X] [ChartedSpace H₁ X]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H₂ M]
+  {N : Type*} [TopologicalSpace N] [ChartedSpace H₃ N] {n : WithTop ℕ∞}
+
+/-- A map into the source of a local diffeomorphism, for arbitrary models with corners, is `C^n` at
+a point when it is continuous there and its composite with the local diffeomorphism is `C^n`. -/
+theorem contMDiffAt_of_localDiffeo_comp {φ : M → N} {f : X → M} {x : X}
+    (hφ : IsLocalDiffeomorphAt I₂ I₃ n φ (f x)) (hf : ContinuousAt f x)
+    (h : ContMDiffAt I₁ I₃ n (φ ∘ f) x) : ContMDiffAt I₁ I₂ n f x := by
+  have h1 := hφ.localInverse_contMDiffAt.comp x h
+  refine h1.congr_of_eventuallyEq ?_
+  have := hf.eventually hφ.localInverse_eventuallyEq_left
+  filter_upwards [this] with y hy
+  exact hy.symm
+
+end LocalDiffeoComp
+
 /-! ## Chart representations of holomorphic maps -/
 
 section ChartRepresentation
@@ -174,18 +197,8 @@ theorem contMDiffAt_of_isLocalDiffeomorphAt_comp {D : Type b} [NormedAddCommGrou
     {φ : M → N} {g : X → M} {x : X}
     (hφ : IsLocalDiffeomorphAt 𝓘(ℂ, E) 𝓘(ℂ, F) n φ (g x)) (hg : ContinuousAt g x)
     (h : ContMDiffAt 𝓘(ℂ, D) 𝓘(ℂ, F) n (φ ∘ g) x) :
-    ContMDiffAt 𝓘(ℂ, D) 𝓘(ℂ, E) n g x := by
-  obtain ⟨Φ, hx, heq⟩ := hφ
-  have h1 : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) n Φ.invFun (φ (g x)) := by
-    have : Φ (g x) ∈ Φ.target := Φ.map_source hx
-    rw [heq hx]
-    exact Φ.contMDiffOn_invFun.contMDiffAt (Φ.open_target.mem_nhds this)
-  refine (h1.comp x h).congr_of_eventuallyEq ?_
-  have : ∀ᶠ y in 𝓝 x, g y ∈ Φ.source := hg.preimage_mem_nhds (Φ.open_source.mem_nhds hx)
-  filter_upwards [this] with y hy
-  show g y = Φ.invFun (φ (g y))
-  rw [heq hy]
-  exact (Φ.left_inv hy).symm
+    ContMDiffAt 𝓘(ℂ, D) 𝓘(ℂ, E) n g x :=
+  contMDiffAt_of_localDiffeo_comp hφ hg h
 
 /-- A map into the source of a local diffeomorphism is `C^n` as soon as its composite with the
 local diffeomorphism is. -/

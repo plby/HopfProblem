@@ -189,6 +189,12 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
+import Center.Native.Complex.CuspTopology
+import Center.Native.Complex.NaturalCusp
+import Center.Native.Complex.CuspIntegralPlane
+import Center.Native.Complex.CuspBase
+import Center.Native.Complex.ClosedCuspEnd
+import Center.Native.Complex.CuspObstruction
 import Center.Native.Algebra.PeriodConvention
 import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
@@ -4457,6 +4463,52 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.finite_frames_compatible
 #check @Center.Native.Complex.Finite.finite_local_conclusion
 #print axioms Center.Native.Complex.Finite.finite_local_conclusion
+/-! ## `Center.Native.Complex.CuspTopology` (C5-N02) -/
+#check @Center.Native.Complex.CuspFilling.native_topological_inputs
+#print axioms Center.Native.Complex.CuspFilling.native_topological_inputs
+/-! ## `Center.Native.Complex.NaturalCusp` (C5-N03) -/
+#check @Center.Native.Complex.CuspFilling.nativeConeIndex
+#print axioms Center.Native.Complex.CuspFilling.nativeConeIndex
+#check @Center.Native.Complex.CuspFilling.nativeChartCharacter
+#print axioms Center.Native.Complex.CuspFilling.nativeChartCharacter
+#check @Center.Native.Complex.CuspFilling.nativeChartCharacter_apply
+#print axioms Center.Native.Complex.CuspFilling.nativeChartCharacter_apply
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_chart
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_chart
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_height
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_height
+#check @Center.Native.Complex.CuspFilling.native_natural_complex
+#print axioms Center.Native.Complex.CuspFilling.native_natural_complex
+#check @Center.Native.Complex.CuspFilling.naturalCapAtlas
+#print axioms Center.Native.Complex.CuspFilling.naturalCapAtlas
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_holomorphic
+/-! ## `Center.Native.Complex.CuspIntegralPlane` (C5-N11) -/
+#check @Center.Native.Complex.CuspFilling.nilpotent_integral_and_scalar_kernels
+#print axioms Center.Native.Complex.CuspFilling.nilpotent_integral_and_scalar_kernels
+/-! ## `Center.Native.Complex.CuspBase` (C5-N13) -/
+#check @Center.Native.Complex.CuspFilling.compactBaseAtlas
+#print axioms Center.Native.Complex.CuspFilling.compactBaseAtlas
+#check @Center.Native.Complex.CuspFilling.compactBaseSphere
+#print axioms Center.Native.Complex.CuspFilling.compactBaseSphere
+#check @Center.Native.Complex.CuspFilling.compactBase_compatibility
+#print axioms Center.Native.Complex.CuspFilling.compactBase_compatibility
+/-! ## `Center.Native.Complex.ClosedCuspEnd` (C5-N27) -/
+#check @Center.Native.Complex.CuspFilling.compact_closed_native_end
+#print axioms Center.Native.Complex.CuspFilling.compact_closed_native_end
+/-! ## `Center.Native.Complex.CuspObstruction` (C5-N18) -/
+#check @Center.Native.Complex.CuspFilling.naturalPuncturedCap
+#print axioms Center.Native.Complex.CuspFilling.naturalPuncturedCap
+#check @Center.Native.Complex.CuspFilling.natural_cap_base_obstruction
+#print axioms Center.Native.Complex.CuspFilling.natural_cap_base_obstruction
+#check @Center.Native.Complex.CuspFilling.native_correction_nonzero
+#print axioms Center.Native.Complex.CuspFilling.native_correction_nonzero
+#check @Center.Native.Complex.CuspFilling.native_marked_period_obstruction
+#print axioms Center.Native.Complex.CuspFilling.native_marked_period_obstruction
+#check @Center.Native.Complex.CuspFilling.nativeChart_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.nativeChart_holomorphic
 /-! ## Holomorphic graph normalization, `Center.Native.Complex.GraphNormalization` (K6 N47) -/
 #check @Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates
 #print axioms Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates
