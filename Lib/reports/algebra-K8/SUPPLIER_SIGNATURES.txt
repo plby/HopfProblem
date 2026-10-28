@@ -1,0 +1,358 @@
+AnalyticAt : (𝕜 : Type u_1) →
+  {E : Type u_2} →
+    {F : Type u_3} →
+      [inst : NontriviallyNormedField 𝕜] →
+        [inst_1 : NormedAddCommGroup E] →
+          [NormedSpace 𝕜 E] → [inst_3 : NormedAddCommGroup F] → [NormedSpace 𝕜 F] → (E → F) → E → Prop
+@AnalyticAt.analyticOrderAt_deriv_add_one : ∀ {𝕜 : Type u_1} {E : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {f : 𝕜 → E} {x : 𝕜},
+  AnalyticAt 𝕜 f x →
+    ∀ [CompleteSpace E] [CharZero 𝕜], analyticOrderAt (deriv f) x + 1 = analyticOrderAt (fun x_1 => f x_1 - f x) x
+AnalyticOnNhd : (𝕜 : Type u_1) →
+  {E : Type u_2} →
+    {F : Type u_3} →
+      [inst : NontriviallyNormedField 𝕜] →
+        [inst_1 : NormedAddCommGroup E] →
+          [NormedSpace 𝕜 E] → [inst_3 : NormedAddCommGroup F] → [NormedSpace 𝕜 F] → (E → F) → Set E → Prop
+@And.intro : ∀ {a b : Prop}, a → b → a ∧ b
+Center.Native.BaseOrbifold : Type
+Center.Native.Complex.AdmissibleConstant : ℂ → Prop
+Center.Native.Complex.FirstAffineCondition : (UpperHalfPlane → ℂ) → Prop
+Center.Native.Complex.NormalizedSecondAffineCondition : (UpperHalfPlane → ℂ) → Prop
+Center.Native.Complex.ScalarLiftCondition : (UpperHalfPlane → ℂ) → Prop
+Center.Native.Complex.SecondAffineCondition : (UpperHalfPlane → ℂ) → Prop
+Center.Native.Complex.admissibleConstant_iff : ∀ (c : ℂ),
+  Center.Native.Complex.AdmissibleConstant c ↔
+    ∀ (z : UpperHalfPlane),
+      0 <
+        Center.Native.Complex.discriminant (Center.Native.Complex.scalarLift z)
+          (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)
+Center.Native.Complex.baseAtlas : ComplexGeometry.Atlas ℂ UpperHalfPlane
+Center.Native.Complex.constructedPeriodInput : (c : ℂ) →
+  Center.Native.Complex.AdmissibleConstant c → Center.Native.Complex.PeriodInput
+Center.Native.Complex.constructedPeriodInput_kernel : ∀ (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c)
+  (z : UpperHalfPlane),
+  (Center.Native.Complex.constructedPeriodInput c hc).periods.plane z =
+    Center.Native.Complex.nativeGraphPlane (Center.Native.Complex.scalarLift z)
+      (Center.Native.Complex.firstAffineFunction z) (Center.Native.Complex.shiftedSecond c z)
+Center.Native.Complex.cuspExponential : UpperHalfPlane → ℂ
+Center.Native.Complex.cuspParameter : UpperHalfPlane → ℂ
+Center.Native.Complex.firstAffineFunction : UpperHalfPlane → ℂ
+Center.Native.Complex.firstAffineFunction_spec : Center.Native.Complex.FirstAffineCondition
+  Center.Native.Complex.firstAffineFunction
+Center.Native.Complex.firstAffine_exists_unique : ∃! f, Center.Native.Complex.FirstAffineCondition f
+Center.Native.Complex.firstTransform : ℂ → ℂ → ℂ → ℂ × ℂ × ℂ
+Center.Native.Complex.nativeCoarseCoordinate : UpperHalfPlane → ℂ
+Center.Native.Complex.nativeCusp_primitive : ∀ (g : Center.Native.Γ) (t : ℝ),
+  (∀ (z : UpperHalfPlane), Center.Native.Complex.cuspParameter (g • z) = Center.Native.Complex.cuspParameter z + ↑t) ↔
+    ∃ n, g = Center.Native.a₀ ^ n ∧ t = ↑n
+Center.Native.Complex.nativeFirstPoint : UpperHalfPlane
+Center.Native.Complex.nativeGraphPlane : ℂ → ℂ → ℂ → Submodule ℂ (Fin 4 → ℂ)
+Center.Native.Complex.nativeSecondPoint : UpperHalfPlane
+Center.Native.Complex.scalarLift : UpperHalfPlane → ℂ
+Center.Native.Complex.scalarLift_cusp : ∃ ε Y,
+  0 < ε ∧
+    ∃ h u,
+      AnalyticOnNhd ℂ h (Metric.ball 0 ε) ∧
+        AnalyticOnNhd ℂ u (Metric.ball 0 ε) ∧
+          u 0 ≠ 0 ∧
+            ∀ (z : UpperHalfPlane),
+              Y < (Center.Native.Complex.cuspParameter z).im →
+                ‖Center.Native.Complex.cuspExponential z‖ < ε ∧
+                  Center.Native.Complex.scalarLift z =
+                      -Center.Native.Complex.cuspParameter z + h (Center.Native.Complex.cuspExponential z) ∧
+                    Complex.exp (-2 * ↑Real.pi * Complex.I * Center.Native.Complex.scalarLift z) =
+                      Center.Native.Complex.cuspExponential z * u (Center.Native.Complex.cuspExponential z)
+Center.Native.Complex.scalarLift_exists_unique : ∃! t, Center.Native.Complex.ScalarLiftCondition t
+Center.Native.Complex.scalarLift_finite_marking : Center.Native.Complex.scalarLift
+      Center.Native.Complex.nativeFirstPoint =
+    ↑ComplexGeometry.modularFirstPoint ∧
+  Center.Native.Complex.scalarLift Center.Native.Complex.nativeSecondPoint = -Complex.I ∧
+    ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          { charts := ComplexGeometry.complexCharts, manifold := ⋯ } Center.Native.Complex.scalarLift
+          Center.Native.Complex.nativeFirstPoint =
+        1 ∧
+      ComplexGeometry.curveMultiplicity Center.Native.Complex.baseAtlas
+          { charts := ComplexGeometry.complexCharts, manifold := ⋯ } Center.Native.Complex.scalarLift
+          Center.Native.Complex.nativeSecondPoint =
+        2
+Center.Native.Complex.scalarLift_spec : Center.Native.Complex.ScalarLiftCondition Center.Native.Complex.scalarLift
+Center.Native.Complex.secondAffineFunction : UpperHalfPlane → ℂ
+Center.Native.Complex.secondAffineFunction_spec : Center.Native.Complex.NormalizedSecondAffineCondition
+  Center.Native.Complex.secondAffineFunction
+Center.Native.Complex.secondAffine_constant_freedom : ∀ (f : UpperHalfPlane → ℂ),
+  Center.Native.Complex.SecondAffineCondition f ↔
+    ∃! c, ∀ (z : UpperHalfPlane), f z = Center.Native.Complex.secondAffineFunction z + c
+Center.Native.Complex.secondTransform : ℂ → ℂ → ℂ → ℂ × ℂ × ℂ
+Center.Native.PeriodConvention.Dictionary : (c : ℂ) → Center.Native.Complex.AdmissibleConstant c → Prop
+Center.Native.PeriodConvention.conversion : ℂ × ℂ × ℂ → ℂ × ℂ × ℂ
+Center.Native.PeriodConvention.nativePeriodConventionDictionary : ∀ (c : ℂ)
+  (hc : Center.Native.Complex.AdmissibleConstant c), Center.Native.PeriodConvention.Dictionary c hc
+Center.Native.a₀ : Center.Native.Γ
+Center.Native.a₁ : Center.Native.Γ
+Center.Native.a₂ : Center.Native.Γ
+Center.Native.baseMk : UpperHalfPlane → Center.Native.BaseOrbifold
+Center.Native.Γ : Type
+Complex.I : ℂ
+@Complex.differentiableOn_update_limUnder_of_bddAbove : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {f : ℂ → E} {s : Set ℂ} {c : ℂ},
+  s ∈ nhds c →
+    DifferentiableOn ℂ f (s \ {c}) →
+      BddAbove (norm ∘ f '' (s \ {c})) → DifferentiableOn ℂ (Function.update f c ((nhdsWithin c {c}ᶜ).limUnder f)) s
+Complex.div_im : ∀ (z w : ℂ), (z / w).im = z.im * w.re / Complex.normSq w - z.re * w.im / Complex.normSq w
+Complex.exp : ℂ → ℂ
+@Complex.exp_eq_exp_iff_exists_int : ∀ {x y : ℂ},
+  Complex.exp x = Complex.exp y ↔ ∃ n, x = y + ↑n * (2 * ↑Real.pi * Complex.I)
+@Complex.exp_log : ∀ {x : ℂ}, x ≠ 0 → Complex.exp (Complex.log x) = x
+Complex.exp_ne_zero : ∀ (x : ℂ), Complex.exp x ≠ 0
+Complex.hasDerivAt_exp : ∀ (x : ℂ), HasDerivAt Complex.exp (Complex.exp x) x
+Complex.isCoveringMap_exp : IsCoveringMap fun z => ⟨Complex.exp z, ⋯⟩
+Complex.normSq : ℂ →*₀ ℝ
+Complex.sin : ℂ → ℂ
+ComplexGeometry.Atlas : (E : Type u_2) →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (X : Type u_1) → [TopologicalSpace X] → Type (max u_1 u_2)
+@ComplexGeometry.Bihol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → X ≃ₜ Y → Prop
+@ComplexGeometry.CenteredCurveChart : {X : Type u_1} →
+  [inst : TopologicalSpace X] → ComplexGeometry.Atlas ℂ X → X → Type u_1
+@ComplexGeometry.DifferentialRatio : {X : Type u_1} →
+  [inst : TopologicalSpace X] → ComplexGeometry.Atlas ℂ X → (X → ℂ) → (X → ℂ) → (X → ℂ) → Prop
+@ComplexGeometry.Hol : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} → [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Prop
+@ComplexGeometry.HolOn : {E : Type u_3} →
+  [inst : NormedAddCommGroup E] →
+    [NormedSpace ℂ E] →
+      {F : Type u_4} →
+        [inst_2 : NormedAddCommGroup F] →
+          [NormedSpace ℂ F] →
+            {X : Type u_1} →
+              [inst_4 : TopologicalSpace X] →
+                {Y : Type u_2} →
+                  [inst_5 : TopologicalSpace Y] → ChartedSpace E X → ChartedSpace F Y → (X → Y) → Set X → Prop
+ComplexGeometry.complexCharts : ChartedSpace ℂ ℂ
+@ComplexGeometry.curveMeromorphicOrder : {X : Type u_1} →
+  [inst : TopologicalSpace X] → ComplexGeometry.Atlas ℂ X → (X → ℂ) → X → WithTop ℤ
+@ComplexGeometry.curveMultiplicity : {X : Type u_1} →
+  [inst : TopologicalSpace X] →
+    ComplexGeometry.Atlas ℂ X →
+      {Y : Type u_2} → [inst : TopologicalSpace Y] → ComplexGeometry.Atlas ℂ Y → (X → Y) → X → ℕ∞
+@ComplexGeometry.differentialRatio_exists_unique : ∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X]
+  [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (f g : X → ℂ),
+  ComplexGeometry.CurveMeromorphic a f →
+    ComplexGeometry.CurveMeromorphic a g → ∃! K, ComplexGeometry.DifferentialRatio a f g K
+@ComplexGeometry.differentialRatio_order : ∀ {X : Type u_1} [inst : TopologicalSpace X] [T2Space X]
+  [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (f g K : X → ℂ),
+  ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts f →
+    ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts g →
+      ComplexGeometry.DifferentialRatio a f g K →
+        ∀ (x : X) (b c : ℕ),
+          0 < b →
+            0 < c →
+              ComplexGeometry.curveMultiplicity a { charts := ComplexGeometry.complexCharts, manifold := ⋯ } f x = ↑b →
+                ComplexGeometry.curveMultiplicity a { charts := ComplexGeometry.complexCharts, manifold := ⋯ } g x =
+                    ↑c →
+                  ComplexGeometry.curveMeromorphicOrder a K x = ↑↑b - ↑↑c
+ComplexGeometry.imaginary_square_div : ∀ (t u : ℂ),
+  t.im ≠ 0 → (u ^ 2 / t).im + (u / t).im ^ 2 / (t.im / Complex.normSq t) = u.im ^ 2 / t.im
+@ComplexGeometry.minimum_of_divergence : ∀ {K : Type u_1} [inst : TopologicalSpace K] [CompactSpace K] [T2Space K]
+  (D : Set K),
+  D.Finite →
+    D.Nonempty →
+      Dᶜ.Nonempty →
+        ∀ (f : { x // x ∉ D } → ℝ),
+          Continuous f →
+            (∀ (A : ℝ), ∃ V, IsOpen V ∧ D ⊆ V ∧ ∀ (x : { x // x ∉ D }), ↑x ∈ V → A < f x) →
+              ∃ x,
+                (∀ (y : { x // x ∉ D }), f x ≤ f y) ∧ ∀ (c : ℂ), (∀ (y : { x // x ∉ D }), 0 < f y + c.im) ↔ -f x < c.im
+ComplexGeometry.sphereAtlas : ComplexGeometry.Atlas ℂ RiemannSphere
+@Differentiable.exists_const_forall_eq_of_bounded : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {f : E → F},
+  Differentiable ℂ f → Bornology.IsBounded (Set.range f) → ∃ c, ∀ (z : E), f z = c
+@Finset.prod_range_succ : ∀ {M : Type u_1} [inst : CommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∏ x ∈ Finset.range (n + 1), f x = (∏ x ∈ Finset.range n, f x) * f n
+@Function.Injective : {α : Sort u_1} → {β : Sort u_2} → (α → β) → Prop
+@HasDerivAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {F : Type u_2} →
+      [inst_1 : AddCommGroup F] →
+        [inst_2 : Module 𝕜 F] → [inst_3 : TopologicalSpace F] → [ContinuousSMul 𝕜 F] → (𝕜 → F) → F → 𝕜 → Prop
+@HasDerivAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] (x : 𝕜) {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {h : 𝕜 → 𝕜'} {h₂ : 𝕜' → 𝕜'} {h' h₂' : 𝕜'},
+  HasDerivAt h₂ h₂' (h x) → HasDerivAt h h' x → HasDerivAt (h₂ ∘ h) (h₂' * h') x
+@HasStrictDerivAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {F : Type u_2} →
+      [inst_1 : AddCommGroup F] →
+        [inst_2 : Module 𝕜 F] → [inst_3 : TopologicalSpace F] → [ContinuousSMul 𝕜 F] → (𝕜 → F) → F → 𝕜 → Prop
+@HasStrictDerivAt.localInverse : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    [CompleteSpace 𝕜] → (f : 𝕜 → 𝕜) → (f' a : 𝕜) → HasStrictDerivAt f f' a → f' ≠ 0 → 𝕜 → 𝕜
+@HasSum : {α : Type u_1} →
+  {β : Type u_2} →
+    [AddCommMonoid α] →
+      [TopologicalSpace α] → (β → α) → α → optParam (SummationFilter β) (SummationFilter.unconditional β) → Prop
+@HolomorphicGraph.block_factorization : ∀ {U : Type u_1} {W : Type u_2} {U' : Type u_3} {W' : Type u_4}
+  [inst : AddCommGroup U] [inst_1 : Module ℂ U] [inst_2 : AddCommGroup W] [inst_3 : Module ℂ W]
+  [inst_4 : AddCommGroup U'] [inst_5 : Module ℂ U'] [inst_6 : AddCommGroup W'] [inst_7 : Module ℂ W']
+  [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ U'] [FiniteDimensional ℂ W'] (Z : U →ₗ[ℂ] W)
+  (M : U' × W' →ₗ[ℂ] U × W) (h : Function.Bijective ⇑(HolomorphicGraph.blockDenominator Z M)),
+  HolomorphicGraph.quotientMap Z ∘ₗ M =
+    HolomorphicGraph.blockDenominator Z M ∘ₗ HolomorphicGraph.quotientMap (HolomorphicGraph.blockTransform Z M h)
+@IsCompact : {X : Type u_1} → [TopologicalSpace X] → Set X → Prop
+@IsCompact.exists_isMinOn : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : TopologicalSpace α]
+  [inst_2 : TopologicalSpace β] [ClosedIicTopology α] {s : Set β},
+  IsCompact s → s.Nonempty → ∀ {f : β → α}, ContinuousOn f s → ∃ x ∈ s, IsMinOn f s x
+@IsCoveringMap : {E : Type u_1} → {X : Type u_2} → [TopologicalSpace E] → [TopologicalSpace X] → (E → X) → Prop
+@IsPrimitiveRoot : {M : Type u_1} → [CommMonoid M] → M → ℕ → Prop
+@LinearMap.coprod : {R : Type u_1} →
+  {M : Type u_2} →
+    {M₂ : Type u_3} →
+      {M₃ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : AddCommMonoid M] →
+            [inst_2 : AddCommMonoid M₂] →
+              [inst_3 : AddCommMonoid M₃] →
+                [inst_4 : Module R M] →
+                  [inst_5 : Module R M₂] → [inst_6 : Module R M₃] → (M →ₗ[R] M₃) → (M₂ →ₗ[R] M₃) → M × M₂ →ₗ[R] M₃
+@LinearMap.graph : {R : Type u_1} →
+  {M : Type u_2} →
+    {M₂ : Type u_3} →
+      [inst : Semiring R] →
+        [inst_1 : AddCommMonoid M] →
+          [inst_2 : AddCommMonoid M₂] →
+            [inst_3 : Module R M] → [inst_4 : Module R M₂] → (M →ₗ[R] M₂) → Submodule R (M × M₂)
+@LinearMap.graph_eq_ker_coprod : ∀ {R : Type u_1} {M₃ : Type u_2} {M₄ : Type u_3} [inst : Semiring R]
+  [inst_1 : AddCommGroup M₃] [inst_2 : AddCommGroup M₄] [inst_3 : Module R M₃] [inst_4 : Module R M₄] (g : M₃ →ₗ[R] M₄),
+  g.graph = ((-g).coprod LinearMap.id).ker
+@LinearMap.ker : {R : Type u_1} →
+  {R₂ : Type u_2} →
+    {M : Type u_3} →
+      {M₂ : Type u_4} →
+        [inst : Semiring R] →
+          [inst_1 : Semiring R₂] →
+            [inst_2 : AddCommMonoid M] →
+              [inst_3 : AddCommMonoid M₂] →
+                [inst_4 : Module R M] → [inst_5 : Module R₂ M₂] → {τ₁₂ : R →+* R₂} → (M →ₛₗ[τ₁₂] M₂) → Submodule R M
+@LinearMap.kerEquivOfColumnIso : {A : Type u_1} →
+  {B : Type u_2} →
+    {D : Type u_3} →
+      [inst : AddCommGroup A] →
+        [inst_1 : AddCommGroup B] →
+          [inst_2 : AddCommGroup D] →
+            [inst_3 : Module ℤ A] →
+              [inst_4 : Module ℤ B] →
+                [inst_5 : Module ℤ D] →
+                  [inst_6 : Module ℤ (A × B)] →
+                    (F : A × B →ₗ[ℤ] D) →
+                      (f : A →ₗ[ℤ] D) →
+                        (e : B ≃ₗ[ℤ] D) →
+                          (∀ (a : A) (b : B), F (a, b) = f a + e b) → [inst_7 : Module ℤ ↥F.ker] → ↥F.ker ≃ₗ[ℤ] A
+@MDifferentiable.exists_eq_const_of_compactSpace : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {H : Type u_3}
+  [inst_4 : TopologicalSpace H] {I : ModelWithCorners ℂ E H} [I.Boundaryless] {M : Type u_4}
+  [inst_6 : TopologicalSpace M] [inst_7 : ChartedSpace H M] [IsManifold I 1 M] [CompactSpace M] [PreconnectedSpace M]
+  {f : M → F}, MDiff f → ∃ v, f = Function.const M v
+@Matrix.toLin' : {R : Type u_1} →
+  [inst : CommSemiring R] →
+    {m : Type u_2} → {n : Type u_3} → [DecidableEq n] → [Fintype n] → Matrix m n R ≃ₗ[R] (n → R) →ₗ[R] m → R
+@MeromorphicAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → (𝕜 → E) → 𝕜 → Prop
+@MeromorphicNFAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → (𝕜 → E) → 𝕜 → Prop
+OpenPartialHomeomorph : (X : Type u_1) →
+  (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+PeriodPair : Type
+PeriodPair.hasSumLocallyUniformly_weierstrassP : ∀ (L : PeriodPair),
+  HasSumLocallyUniformly (fun l z => 1 / (z - ↑l) ^ 2 - 1 / ↑l ^ 2) L.weierstrassP
+PeriodPair.hasSum_weierstrassP : ∀ (L : PeriodPair) (z : ℂ),
+  HasSum (fun l => 1 / (z - ↑l) ^ 2 - 1 / ↑l ^ 2) (L.weierstrassP z)
+PeriodPair.lattice : PeriodPair → Submodule ℤ ℂ
+PeriodPair.latticeEquivProd : (L : PeriodPair) → ↥L.lattice ≃ₗ[ℤ] ℤ × ℤ
+PeriodPair.meromorphic_weierstrassP : ∀ (L : PeriodPair), Meromorphic L.weierstrassP
+PeriodPair.mk : (ω₁ ω₂ : ℂ) → LinearIndependent ℝ ![ω₁, ω₂] → PeriodPair
+PeriodPair.order_weierstrassP : ∀ (L : PeriodPair), ∀ l₀ ∈ L.lattice, meromorphicOrderAt L.weierstrassP l₀ = -2
+PeriodPair.weierstrassP : PeriodPair → ℂ → ℂ
+PeriodPair.weierstrassP_add_coe : ∀ (L : PeriodPair) (z : ℂ) (l : ↥L.lattice),
+  L.weierstrassP (z + ↑l) = L.weierstrassP z
+PeriodPair.weierstrassP_neg : ∀ (L : PeriodPair) (z : ℂ), L.weierstrassP (-z) = L.weierstrassP z
+@PeripheralTransport.inverse_peripheral : ∀ {G : Type u_1} [inst : Group G] (a₁ a₂ : G),
+  (a₁⁻¹ * a₂⁻¹)⁻¹ = a₂ * a₁ ∧ (a₁⁻¹ * a₂⁻¹)⁻¹ = a₁⁻¹ * (a₁ * a₂)⁻¹⁻¹ * a₁
+Real.exp : ℝ → ℝ
+Real.pi : ℝ
+Real.sqrt : ℝ → ℝ
+SchwartzMap : (E : Type u_1) →
+  (F : Type u_2) →
+    [inst : NormedAddCommGroup E] →
+      [NormedSpace ℝ E] → [inst : NormedAddCommGroup F] → [NormedSpace ℝ F] → Type (max u_1 u_2)
+SchwartzMap.tsum_eq_tsum_fourier : ∀ (f : SchwartzMap ℝ ℂ) (x : ℝ),
+  ∑' (n : ℤ), f (x + ↑n) = ∑' (n : ℤ), (FourierTransform.fourier f) ↑n * (fourier n) ↑x
+@Summable : {α : Type u_1} →
+  {β : Type u_2} →
+    [AddCommMonoid α] →
+      [TopologicalSpace α] → (β → α) → optParam (SummationFilter β) (SummationFilter.unconditional β) → Prop
+@TendstoLocallyUniformlyOn : {α : Type u_1} →
+  {β : Type u_2} →
+    {ι : Type u_3} → [TopologicalSpace α] → [UniformSpace β] → (ι → α → β) → (α → β) → Filter ι → Set α → Prop
+@analyticOrderAt : {𝕜 : Type u_1} →
+  {E : Type u_2} →
+    [inst : NontriviallyNormedField 𝕜] → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → (𝕜 → E) → 𝕜 → ℕ∞
+@analyticOrderAt_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {f g : 𝕜 → 𝕜} {z₀ : 𝕜},
+  AnalyticAt 𝕜 f z₀ → AnalyticAt 𝕜 g z₀ → analyticOrderAt (f * g) z₀ = analyticOrderAt f z₀ + analyticOrderAt g z₀
+@div_div : ∀ {α : Type u_1} [inst : DivisionCommMonoid α] (a b c : α), a / b / c = a / (b * c)
+@fourierIntegral_gaussian : ∀ {b : ℂ},
+  0 < b.re →
+    ∀ (t : ℂ),
+      ∫ (x : ℝ), Complex.exp (Complex.I * t * ↑x) * Complex.exp (-b * ↑x ^ 2) =
+        (↑Real.pi / b) ^ (1 / 2) * Complex.exp (-t ^ 2 / (4 * b))
+@fourier_gaussian_pi' : ∀ {b : ℂ},
+  0 < b.re →
+    ∀ (c : ℂ),
+      (FourierTransform.fourier fun x => Complex.exp (-↑Real.pi * b * ↑x ^ 2 + 2 * ↑Real.pi * c * ↑x)) = fun t =>
+        1 / b ^ (1 / 2) * Complex.exp (-↑Real.pi / b * (↑t + Complex.I * c) ^ 2)
+hasDerivAt_jacobiTheta₂_fst : ∀ (z : ℂ) {τ : ℂ}, 0 < τ.im → HasDerivAt (fun x => jacobiTheta₂ x τ) (jacobiTheta₂' z τ) z
+hasFDerivAt_jacobiTheta₂ : ∀ (z : ℂ) {τ : ℂ},
+  0 < τ.im → HasFDerivAt (fun p => jacobiTheta₂ p.1 p.2) (jacobiTheta₂_fderiv z τ) (z, τ)
+@iteratedDeriv : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {F : Type u_2} → [inst_1 : NormedAddCommGroup F] → [NormedSpace 𝕜 F] → ℕ → (𝕜 → F) → 𝕜 → F
+jacobiTheta₂ : ℂ → ℂ → ℂ
+jacobiTheta₂' : ℂ → ℂ → ℂ
+jacobiTheta₂_functional_equation : ∀ (z τ : ℂ),
+  jacobiTheta₂ z τ =
+    1 / (-Complex.I * τ) ^ (1 / 2) * Complex.exp (-↑Real.pi * Complex.I * z ^ 2 / τ) * jacobiTheta₂ (z / τ) (-1 / τ)
+jacobiTheta₂_neg_left : ∀ (z τ : ℂ), jacobiTheta₂ (-z) τ = jacobiTheta₂ z τ
+@meromorphicOrderAt : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} → [inst_1 : NormedAddCommGroup E] → [NormedSpace 𝕜 E] → (𝕜 → E) → 𝕜 → WithTop ℤ
+@meromorphicOrderAt_div : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {x : 𝕜} {f g : 𝕜 → 𝕜'},
+  MeromorphicAt f x → MeromorphicAt g x → meromorphicOrderAt (f / g) x = meromorphicOrderAt f x - meromorphicOrderAt g x
+@meromorphicOrderAt_mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {𝕜' : Type u_2}
+  [inst_1 : NontriviallyNormedField 𝕜'] [inst_2 : NormedAlgebra 𝕜 𝕜'] {x : 𝕜} {f g : 𝕜 → 𝕜'},
+  MeromorphicAt f x → MeromorphicAt g x → meromorphicOrderAt (f * g) x = meromorphicOrderAt f x + meromorphicOrderAt g x
+@mul_add : ∀ {R : Type u_1} [inst : Mul R] [inst_1 : Add R] [LeftDistribClass R] (a b c : R),
+  a * (b + c) = a * b + a * c
+@multipliable_one_add_of_summable : ∀ {ι : Type u_1} {R : Type u_2} [inst : NormedCommRing R] [NormOneClass R]
+  {f : ι → R} [CompleteSpace R], (Summable fun i => ‖f i‖) → Multipliable fun i => 1 + f i
+@sub_mul : ∀ {α : Type u_1} [inst : NonUnitalNonAssocRing α] (a b c : α), (a - b) * c = a * c - b * c
+summable_pow_mul_jacobiTheta₂_term_bound : ∀ (S : ℝ) {T : ℝ},
+  0 < T → ∀ (k : ℕ), Summable fun n => ↑|n| ^ k * Real.exp (-Real.pi * (T * ↑n ^ 2 - 2 * S * ↑|n|))
+@tprod_one_add_ne_zero_of_summable : ∀ {ι : Type u_1} {R : Type u_2} [inst : NormedCommRing R] [NormOneClass R]
+  {f : ι → R} [CompleteSpace R] [NormMulClass R],
+  (∀ (i : ι), 1 + f i ≠ 0) → (Summable fun x => ‖f x‖) → ∏' (i : ι), (1 + f i) ≠ 0

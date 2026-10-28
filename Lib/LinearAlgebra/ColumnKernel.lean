@@ -1,6 +1,8 @@
 module
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import Mathlib.Algebra.Module.Submodule.Ker
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Kernels of linear maps with an invertible column
@@ -82,5 +84,37 @@ theorem surjective_of_columnIso {A B D : Type*} [AddCommGroup A]
   intro d
   refine ⟨(0, e.symm d), ?_⟩
   rw [hF, map_zero, LinearEquiv.apply_symm_apply, zero_add]
+
+end LinearMap
+namespace LinearMap
+
+/-- The kernel of the normalized map `(a, b) ↦ Z a + b` is the graph of `-Z`. -/
+theorem normalized_kernel_graph {k : Type u} [Field k] {E : Type v} {F : Type w}
+    [AddCommGroup E] [Module k E] [AddCommGroup F] [Module k F]
+    (Z : E →ₗ[k] F) :
+    (Z.coprod LinearMap.id).ker = (-Z).graph := by
+  rw [LinearMap.graph_eq_ker_coprod, neg_neg]
+
+/-- A linear map is determined by the kernel of its normalized map `(a, b) ↦ Z a + b`. -/
+theorem normalized_kernel_injective {k : Type u} [Field k] {E : Type v} {F : Type w}
+    [AddCommGroup E] [Module k E] [AddCommGroup F] [Module k F] :
+    Function.Injective (fun Z : E →ₗ[k] F => (Z.coprod LinearMap.id).ker) := by
+  intro Z Z' h
+  simp only [normalized_kernel_graph] at h
+  ext a
+  have ha : ((a, -Z a) : E × F) ∈ (-Z').graph := by
+    rw [← h, LinearMap.mem_graph_iff]; rfl
+  rw [LinearMap.mem_graph_iff] at ha
+  simpa using ha
+
+end LinearMap
+namespace LinearMap
+
+/-- A matrix is determined by the kernel of its normalized block matrix `[Z, I]`. -/
+theorem normalized_matrix_kernel_injective {k : Type u} [Field k] {m : Type v} {n : Type w}
+    [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] :
+    Function.Injective (fun Z : Matrix m n k => (Z.toLin'.coprod LinearMap.id).ker) := by
+  intro Z Z' h
+  exact Matrix.toLin'.injective (normalized_kernel_injective h)
 
 end LinearMap

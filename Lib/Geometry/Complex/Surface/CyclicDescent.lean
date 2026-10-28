@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Mathlib
+import Lib.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 /-! # Holomorphic functions and sections under a finite cyclic action -/
 
@@ -333,6 +335,218 @@ theorem cyclic_line_eigenframe (m r : ℕ) (hm : 0 < m) (hr : r < m)
   have hEq := (hHeq w hwρ).symm.trans (hfactor w hwρ)
   rw [hw] at hEq
   exact mul_left_cancel₀ hc hEq
+
+end ComplexGeometry
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators
+set_option autoImplicit false
+namespace ComplexGeometry
+
+/-- The character-weighted average `m⁻¹ ∑_{j<m} ξ^{-j} g^j` of the iterates of a germ. -/
+def cyclicAverage (g : ℂ → ℂ) (m : ℕ) (ξ w : ℂ) : ℂ :=
+  (m : ℂ)⁻¹ * ∑ j ∈ Finset.range m, ξ^(-(j : ℤ)) * g^[j] w
+
+/-- The iterates of an analytic germ fixing zero are analytic germs fixing zero, with derivative
+the corresponding power of the derivative. -/
+private theorem iterate_germ (g : ℂ → ℂ) (hg : AnalyticAt ℂ g 0) (hg0 : g 0 = 0) (j : ℕ) :
+    AnalyticAt ℂ g^[j] 0 ∧ g^[j] 0 = 0 ∧ deriv g^[j] 0 = deriv g 0 ^ j := by
+  induction j with
+  | zero => exact ⟨analyticAt_id, rfl, by simp⟩
+  | succ j ih =>
+    obtain ⟨ha, h0, hd⟩ := ih
+    rw [Function.iterate_succ]
+    have ha' : AnalyticAt ℂ g^[j] (g 0) := by rwa [hg0]
+    refine ⟨ha'.comp hg, by simp [hg0, h0], ?_⟩
+    rw [deriv_comp 0 ha'.differentiableAt hg.differentiableAt, hg0, hd, pow_succ]
+
+/-- Linearization of a finite-order holomorphic germ: the character-weighted average of its
+iterates has derivative one, intertwines the germ with multiplication by its derivative, and is
+a biholomorphic chart near zero. -/
+theorem finite_germ_linearization (g : ℂ → ℂ) (hg : AnalyticAt ℂ g 0)
+    (hg0 : g 0 = 0) (m : ℕ) (hm : 0 < m) (hgm : g^[m] =ᶠ[𝓝 (0 : ℂ)] id)
+    (ξ : ℂ) (hξ : IsPrimitiveRoot ξ m) (hd : deriv g 0 = ξ) :
+    deriv (cyclicAverage g m ξ) 0 = 1 ∧
+    (fun w => cyclicAverage g m ξ (g w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ*cyclicAverage g m ξ w) ∧
+    ∃ e : OpenPartialHomeomorph ℂ ℂ, 0 ∈ e.source ∧ e 0 = 0 ∧
+      AnalyticOnNhd ℂ e e.source ∧ AnalyticOnNhd ℂ e.symm e.target ∧
+      e =ᶠ[𝓝 (0 : ℂ)] cyclicAverage g m ξ := by
+  have hξ0 : ξ ≠ 0 := hξ.ne_zero hm.ne'
+  have hm0 : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
+  have hit := iterate_germ g hg hg0
+  -- analyticity and derivative of the average
+  have hA : AnalyticAt ℂ (cyclicAverage g m ξ) 0 := by
+    have : cyclicAverage g m ξ = fun w =>
+        (m : ℂ)⁻¹ * ∑ j ∈ Finset.range m, ξ^(-(j : ℤ)) * g^[j] w := rfl
+    rw [this]
+    apply analyticAt_const.mul
+    apply Finset.analyticAt_fun_sum
+    intro j _
+    exact analyticAt_const.mul (hit j).1
+  have hD : HasDerivAt (cyclicAverage g m ξ) 1 0 := by
+    have hs : HasDerivAt (fun w => ∑ j ∈ Finset.range m, ξ^(-(j : ℤ)) * g^[j] w)
+        (∑ j ∈ Finset.range m, ξ^(-(j : ℤ)) * deriv g 0 ^ j) 0 := by
+      apply HasDerivAt.fun_sum
+      intro j _
+      have h := ((hit j).1.differentiableAt.hasDerivAt).const_mul (ξ^(-(j : ℤ)))
+      rwa [(hit j).2.2] at h
+    have h1 := hs.const_mul ((m : ℂ)⁻¹)
+    have hval : (m : ℂ)⁻¹ * ∑ j ∈ Finset.range m, ξ^(-(j : ℤ)) * deriv g 0 ^ j = 1 := by
+      rw [hd]
+      have : ∀ j ∈ Finset.range m, ξ^(-(j : ℤ)) * ξ ^ j = 1 := by
+        intro j _
+        rw [zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_ne_zero _ hξ0)]
+      rw [Finset.sum_congr rfl this, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one,
+        inv_mul_cancel₀ hm0]
+    rw [hval] at h1
+    exact h1
+  refine ⟨hD.deriv, ?_, ?_⟩
+  · -- equivariance
+    obtain ⟨k, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, (Nat.sub_add_cancel hm).symm⟩
+    filter_upwards [hgm] with w hw
+    have hw' : g^[k+1] w = w := hw
+    have hξk : ξ ^ (k + 1) = 1 := hξ.pow_eq_one
+    simp only [cyclicAverage]
+    rw [Finset.sum_range_succ, Finset.sum_range_succ']
+    have hterm : ∀ j ∈ Finset.range k, ξ^(-(j : ℤ)) * g^[j] (g w) =
+        ξ * (ξ^(-((j + 1 : ℕ) : ℤ)) * g^[j + 1] w) := by
+      intro j _
+      rw [← Function.iterate_succ_apply, ← mul_assoc]
+      congr 1
+      rw [show (-((j + 1 : ℕ) : ℤ)) = -(j : ℤ) + -1 by push_cast; ring, zpow_add₀ hξ0,
+        zpow_neg_one]
+      field_simp
+    rw [Finset.sum_congr rfl hterm, ← Finset.mul_sum, ← Function.iterate_succ_apply, hw']
+    have hlast : ξ^(-(k : ℤ)) = ξ := by
+      rw [zpow_neg, zpow_natCast]
+      exact inv_eq_of_mul_eq_one_left (by rw [← pow_succ']; exact hξk)
+    rw [hlast]
+    simp only [Nat.cast_zero, neg_zero, zpow_zero, Function.iterate_zero, id_eq, one_mul]
+    ring
+  · -- the inverse function theorem
+    obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff_ball.mp hA.eventually_analyticAt
+    have hAon : AnalyticOnNhd ℂ (cyclicAverage g m ξ) (Metric.ball 0 ε) := fun y hy => hball y hy
+    obtain ⟨ψ, hψ, h0, hsub, hinv⟩ := holomorphic_inverse_chart Metric.isOpen_ball
+      (hAon.contDiffOn Metric.isOpen_ball.uniqueDiffOn) (Metric.mem_ball_self hε) (by rw [hD.deriv]; exact one_ne_zero)
+    refine ⟨ψ, h0, ?_, ?_, ?_, ?_⟩
+    · rw [hψ]
+      simp [cyclicAverage, (hit _).2.1]
+    · rw [hψ]
+      exact hAon.mono hsub
+    · exact (hinv.differentiableOn one_ne_zero).analyticOnNhd ψ.open_target
+    · rw [hψ]
+
+/-- A holomorphic germ invariant under a primitive rotation of order `m` is a holomorphic function
+of `w^m`, uniquely, and its order is `m` times the order downstairs. -/
+theorem cyclic_holomorphic_descent (m : ℕ) (hm : 0 < m) (ξ : ℂ)
+    (hξ : IsPrimitiveRoot ξ m) (f : ℂ → ℂ) (hf : AnalyticAt ℂ f 0)
+    (hinv : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] f) :
+    ∃ F : ℂ → ℂ, AnalyticAt ℂ F 0 ∧
+      f =ᶠ[𝓝 (0 : ℂ)] (fun w => F (w^m)) ∧
+      (∀ F' : ℂ → ℂ, AnalyticAt ℂ F' 0 →
+        f =ᶠ[𝓝 (0 : ℂ)] (fun w => F' (w^m)) → F' =ᶠ[𝓝 (0 : ℂ)] F) ∧
+      (analyticOrderAt f 0 ≠ ⊤ → analyticOrderAt f 0 = m*analyticOrderAt F 0) := by
+  obtain ⟨R₁, hR₁, h₁⟩ := Metric.eventually_nhds_iff_ball.mp (hinv.and hf.eventually_analyticAt)
+  have hfR : AnalyticOnNhd ℂ f (Metric.ball 0 R₁) := fun z hz => (h₁ z hz).2
+  have he : ∀ z ∈ Metric.ball (0 : ℂ) R₁, f (ξ*z) = ξ^0 * f z := fun z hz => by
+    rw [pow_zero, one_mul]; exact (h₁ z hz).1
+  obtain ⟨F, hF, hfF⟩ := cyclic_character_descent m 0 hm hm ξ hξ R₁ hR₁ f hfR he
+  have hFa : AnalyticAt ℂ F 0 := hF 0 (Metric.mem_ball_self (pow_pos hR₁ m))
+  have hfeq : f =ᶠ[𝓝 (0 : ℂ)] (fun w => F (w^m)) := by
+    filter_upwards [Metric.ball_mem_nhds 0 hR₁] with z hz
+    rw [hfF z hz, pow_zero, one_mul]
+  have hpow : Tendsto (fun w : ℂ => w^m) (𝓝 0) (𝓝 0) := by
+    simpa [zero_pow hm.ne'] using ((continuous_pow m).tendsto (0 : ℂ))
+  refine ⟨F, hFa, hfeq, ?_, ?_⟩
+  · intro F' _ hF'
+    obtain ⟨ε, hε, hεe⟩ := Metric.eventually_nhds_iff_ball.mp (hF'.symm.trans hfeq)
+    filter_upwards [Metric.ball_mem_nhds 0 (pow_pos hε m)] with u hu
+    obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq u hm
+    have hwε : w ∈ Metric.ball (0 : ℂ) ε := by
+      rw [Metric.mem_ball, dist_zero_right] at hu ⊢
+      rw [← hw, norm_pow] at hu
+      exact (pow_lt_pow_iff_left₀ (norm_nonneg w) hε.le hm.ne').mp hu
+    have := hεe w hwε
+    simpa [hw] using this
+  · intro htop
+    rw [analyticOrderAt_congr hfeq] at htop ⊢
+    cases hk : analyticOrderAt F 0 with
+    | top =>
+      exfalso
+      apply htop
+      rw [analyticOrderAt_eq_top] at hk ⊢
+      exact hpow.eventually hk
+    | coe k =>
+      obtain ⟨H, hH, hH0, hFH⟩ := (hFa.analyticOrderAt_eq_natCast).mp hk
+      have hp0 : AnalyticAt ℂ (fun w : ℂ => w^m) 0 := (differentiable_pow m).analyticAt 0
+      have hcomp : AnalyticAt ℂ (fun w : ℂ => H (w^m)) 0 :=
+        AnalyticAt.comp_of_eq hH hp0 (by simp [zero_pow hm.ne'])
+      have hcomp0 : H (0^m) ≠ 0 := by simpa [zero_pow hm.ne'] using hH0
+      have hord : analyticOrderAt (fun w => F (w^m)) 0 = ((m * k : ℕ) : ℕ∞) := by
+        apply ((AnalyticAt.comp_of_eq hFa hp0 (by simp [zero_pow hm.ne'])).analyticOrderAt_eq_natCast).mpr
+        refine ⟨fun w => H (w^m), hcomp, hcomp0, ?_⟩
+        filter_upwards [hpow.eventually hFH] with w hw
+        simp only [Function.comp_apply, smul_eq_mul, sub_zero] at hw ⊢
+        rw [hw, pow_mul]
+      rw [hord]
+      push_cast
+      rfl
+
+/-- The leading coefficient of a germ transformed by a rotation through a holomorphic unit
+multiplier: if `f(ξ w) = a(w) f(w)` and `f` has order `n`, then `ξ^n = a(0)`. -/
+theorem varying_character_order (f a : ℂ → ℂ) (hf : AnalyticAt ℂ f 0)
+    (ha : AnalyticAt ℂ a 0) (ha0 : a 0 ≠ 0) (ξ : ℂ) (hξ : ξ ≠ 0) (n : ℕ)
+    (hn : analyticOrderAt f 0 = n)
+    (heq : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => a w*f w)) : ξ^n = a 0 := by
+  obtain ⟨h, hh, hh0, hfh⟩ := (hf.analyticOrderAt_eq_natCast).mp hn
+  have hmul : Tendsto (fun w : ℂ => ξ * w) (𝓝 0) (𝓝 0) := by
+    simpa using (continuous_const_mul ξ).tendsto (0 : ℂ)
+  have hloc : ∀ᶠ w in 𝓝[≠] (0 : ℂ), ξ^n * h (ξ * w) = a w * h w := by
+    have h1 : ∀ᶠ w in 𝓝 (0 : ℂ), (ξ * w)^n * h (ξ * w) = a w * (w^n * h w) := by
+      filter_upwards [heq, hfh, hmul.eventually hfh] with w hw1 hw2 hw3
+      simp only [smul_eq_mul, sub_zero] at hw2 hw3
+      rw [← hw3, ← hw2]
+      exact hw1
+    filter_upwards [nhdsWithin_le_nhds h1, self_mem_nhdsWithin] with w hw hw0
+    have hwn : w ^ n ≠ 0 := pow_ne_zero _ hw0
+    rw [mul_pow] at hw
+    apply mul_left_cancel₀ hwn
+    linear_combination hw
+  have hL : Tendsto (fun w => ξ^n * h (ξ * w)) (𝓝[≠] (0 : ℂ)) (𝓝 (ξ^n * h 0)) := by
+    have : Tendsto (fun w => h (ξ * w)) (𝓝 (0 : ℂ)) (𝓝 (h 0)) := by
+      exact hh.continuousAt.tendsto.comp hmul
+    exact (this.const_mul _).mono_left nhdsWithin_le_nhds
+  have hR : Tendsto (fun w => a w * h w) (𝓝[≠] (0 : ℂ)) (𝓝 (a 0 * h 0)) :=
+    ((ha.continuousAt.tendsto).mul hh.continuousAt.tendsto).mono_left nhdsWithin_le_nhds
+  have := tendsto_nhds_unique (hL.congr' hloc) hR
+  exact mul_right_cancel₀ hh0 this
+
+universe u
+
+/-- Identity theorem on a connected complex curve: a holomorphic function vanishing near one point
+vanishes everywhere. -/
+theorem holomorphic_zero_germ {X : Type u} [TopologicalSpace X] [T2Space X]
+    [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X)
+    (f : X → ℂ) (hf : ComplexGeometry.Hol a.charts
+      ComplexGeometry.complexCharts f) (p : X)
+    (hp : f =ᶠ[𝓝 p] (fun _ => 0)) : ∀ x, f x = 0 := by
+  let := a.charts
+  let := a.manifold
+  have hmer : CurveMeromorphic a f := by
+    intro x
+    have hi := StructureGroupoid.chart_mem_maximalAtlas (G := contDiffGroupoid 1 (modelWithCornersSelf ℂ ℂ)) x
+    have hsi := contMDiffAt_symm_of_mem_maximalAtlas hi (mem_chart_target ℂ x)
+    have hc := contMDiffAt_iff_contDiffAt.mp
+      ((hf ((chartAt ℂ x).symm (chartAt ℂ x x))).comp (chartAt ℂ x x) hsi)
+    have han : AnalyticAt ℂ (curveLocalFunction a f x) (chartAt ℂ x x) :=
+      Complex.analyticAt_iff_eventually_differentiableAt.mpr
+        ((hc.eventually (by norm_num)).mono fun _ hw => hw.differentiableAt one_ne_zero)
+    exact han.meromorphicNFAt
+  have h0 : CurveMeromorphic a (fun _ => (0 : ℂ)) := fun _ => analyticAt_const.meromorphicNFAt
+  have he := curveMeromorphic_eq_of_eventuallyEq a f _ hmer h0 p hp
+  exact fun x => congrFun he x
 
 end ComplexGeometry
 end

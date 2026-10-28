@@ -204,6 +204,7 @@ import Center.Native.Complex.FiniteOpenQuotient
 import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
+import Center.Native.Algebra.ThetaRecognition
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4972,3 +4973,257 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.regularBaseHomeo
 #check @Center.Native.regularMkOpen_eq
 #print axioms Center.Native.regularMkOpen_eq
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N28) -/
+#check @Center.Native.ThetaRecognition.period
+#print axioms Center.Native.ThetaRecognition.period
+#check @Center.Native.ThetaRecognition.coarse
+#print axioms Center.Native.ThetaRecognition.coarse
+#check @Center.Native.ThetaRecognition.NativeHol
+#print axioms Center.Native.ThetaRecognition.NativeHol
+#check @Center.Native.ThetaRecognition.nativeQuotient
+#print axioms Center.Native.ThetaRecognition.nativeQuotient
+#check @Center.Native.ThetaRecognition.nativeQuotient_coordinate
+#print axioms Center.Native.ThetaRecognition.nativeQuotient_coordinate
+#check @Center.Native.ThetaRecognition.nativeQuotient_marking
+#print axioms Center.Native.ThetaRecognition.nativeQuotient_marking
+#check @Center.Native.ThetaRecognition.scalar_input
+#print axioms Center.Native.ThetaRecognition.scalar_input
+#check @Center.Native.ThetaRecognition.scalar_finite_input
+#print axioms Center.Native.ThetaRecognition.scalar_finite_input
+#check @Center.Native.ThetaRecognition.ScalarCuspData
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData
+#check @Center.Native.ThetaRecognition.ScalarCuspData.mk
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.mk
+#check @Center.Native.ThetaRecognition.ScalarCuspData.radius
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.radius
+#check @Center.Native.ThetaRecognition.ScalarCuspData.radius_pos
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.radius_pos
+#check @Center.Native.ThetaRecognition.ScalarCuspData.height
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.height
+#check @Center.Native.ThetaRecognition.ScalarCuspData.leading
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.leading
+#check @Center.Native.ThetaRecognition.ScalarCuspData.leading_ne_zero
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.leading_ne_zero
+#check @Center.Native.ThetaRecognition.ScalarCuspData.h
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.h
+#check @Center.Native.ThetaRecognition.ScalarCuspData.tail
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.tail
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit
+#check @Center.Native.ThetaRecognition.ScalarCuspData.h_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.h_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.tail_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.tail_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit_ne_zero
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit_ne_zero
+#check @Center.Native.ThetaRecognition.ScalarCuspData.expansion
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.expansion
+#check @Center.Native.ThetaRecognition.scalarCuspData_exists
+#print axioms Center.Native.ThetaRecognition.scalarCuspData_exists
+#check @Center.Native.ThetaRecognition.scalarCuspData
+#print axioms Center.Native.ThetaRecognition.scalarCuspData
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N29) -/
+#check @Center.Native.ThetaRecognition.firstAffine
+#print axioms Center.Native.ThetaRecognition.firstAffine
+#check @Center.Native.ThetaRecognition.secondAffine
+#print axioms Center.Native.ThetaRecognition.secondAffine
+#check @Center.Native.ThetaRecognition.shifted
+#print axioms Center.Native.ThetaRecognition.shifted
+#check @Center.Native.ThetaRecognition.affine_input
+#print axioms Center.Native.ThetaRecognition.affine_input
+#check @Center.Native.ThetaRecognition.affine_laws
+#print axioms Center.Native.ThetaRecognition.affine_laws
+#check @Center.Native.ThetaRecognition.selected_family
+#print axioms Center.Native.ThetaRecognition.selected_family
+#check @Center.Native.ThetaRecognition.AffineCuspData
+#print axioms Center.Native.ThetaRecognition.AffineCuspData
+#check @Center.Native.ThetaRecognition.AffineCuspData.mk
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.mk
+#check @Center.Native.ThetaRecognition.AffineCuspData.toScalarCuspData
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.toScalarCuspData
+#check @Center.Native.ThetaRecognition.AffineCuspData.m
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.m
+#check @Center.Native.ThetaRecognition.AffineCuspData.b
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b
+#check @Center.Native.ThetaRecognition.AffineCuspData.m_analytic
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.m_analytic
+#check @Center.Native.ThetaRecognition.AffineCuspData.b_analytic
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b_analytic
+#check @Center.Native.ThetaRecognition.AffineCuspData.b_zero
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.b_zero
+#check @Center.Native.ThetaRecognition.AffineCuspData.affine_expansion
+#print axioms Center.Native.ThetaRecognition.AffineCuspData.affine_expansion
+#check @Center.Native.ThetaRecognition.affineCuspData_exists
+#print axioms Center.Native.ThetaRecognition.affineCuspData_exists
+#check @Center.Native.ThetaRecognition.cuspData
+#print axioms Center.Native.ThetaRecognition.cuspData
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N30) -/
+#check @Center.Native.ThetaRecognition.periodMatrix
+#print axioms Center.Native.ThetaRecognition.periodMatrix
+#check @Center.Native.ThetaRecognition.periodPlane
+#print axioms Center.Native.ThetaRecognition.periodPlane
+#check @Center.Native.ThetaRecognition.periodPlane_eq_supplier
+#print axioms Center.Native.ThetaRecognition.periodPlane_eq_supplier
+#check @Center.Native.ThetaRecognition.selected_plane
+#print axioms Center.Native.ThetaRecognition.selected_plane
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N31) -/
+#check @Center.Native.ThetaRecognition.native_peripheral
+#print axioms Center.Native.ThetaRecognition.native_peripheral
+#check @Center.Native.ThetaRecognition.native_composition
+#print axioms Center.Native.ThetaRecognition.native_composition
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N32) -/
+#check @Center.Native.ThetaRecognition.derivativeRatio_exists
+#print axioms Center.Native.ThetaRecognition.derivativeRatio_exists
+#check @Center.Native.ThetaRecognition.derivativeRatio
+#print axioms Center.Native.ThetaRecognition.derivativeRatio
+#check @Center.Native.ThetaRecognition.auxiliary
+#print axioms Center.Native.ThetaRecognition.auxiliary
+#check @Center.Native.ThetaRecognition.auxiliary_holomorphic
+#print axioms Center.Native.ThetaRecognition.auxiliary_holomorphic
+#check @Center.Native.ThetaRecognition.auxiliary_generator_laws
+#print axioms Center.Native.ThetaRecognition.auxiliary_generator_laws
+#check @Center.Native.ThetaRecognition.auxiliary_divisor
+#print axioms Center.Native.ThetaRecognition.auxiliary_divisor
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N33) -/
+#check @Center.Native.ThetaRecognition.cuspAuxiliary
+#print axioms Center.Native.ThetaRecognition.cuspAuxiliary
+#check @Center.Native.ThetaRecognition.auxiliary_cusp
+#print axioms Center.Native.ThetaRecognition.auxiliary_cusp
+#check @Center.Native.ThetaRecognition.auxiliary_peripheral
+#print axioms Center.Native.ThetaRecognition.auxiliary_peripheral
+#check @Center.Native.ThetaRecognition.cusp_parameter_derivatives
+#print axioms Center.Native.ThetaRecognition.cusp_parameter_derivatives
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N34) -/
+#check @Center.Native.ThetaRecognition.native_weight_two_orders
+#print axioms Center.Native.ThetaRecognition.native_weight_two_orders
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N44) -/
+#check @Center.Native.ThetaRecognition.discriminant
+#print axioms Center.Native.ThetaRecognition.discriminant
+#check @Center.Native.ThetaRecognition.discriminant_shift
+#print axioms Center.Native.ThetaRecognition.discriminant_shift
+#check @Center.Native.ThetaRecognition.discriminant_invariant
+#print axioms Center.Native.ThetaRecognition.discriminant_invariant
+#check @Center.Native.ThetaRecognition.discriminant_coarse
+#print axioms Center.Native.ThetaRecognition.discriminant_coarse
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N45) -/
+#check @Center.Native.ThetaRecognition.discriminant_cusp
+#print axioms Center.Native.ThetaRecognition.discriminant_cusp
+#check @Center.Native.ThetaRecognition.minimum_exists
+#print axioms Center.Native.ThetaRecognition.minimum_exists
+#check @Center.Native.ThetaRecognition.minimum
+#print axioms Center.Native.ThetaRecognition.minimum
+#check @Center.Native.ThetaRecognition.admissible_iff
+#print axioms Center.Native.ThetaRecognition.admissible_iff
+#check @Center.Native.ThetaRecognition.admissible_supplier_iff
+#print axioms Center.Native.ThetaRecognition.admissible_supplier_iff
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N47) -/
+#check @Center.Native.ThetaRecognition.periodPlane_injective
+#print axioms Center.Native.ThetaRecognition.periodPlane_injective
+#check @Center.Native.ThetaRecognition.cusp_constant_recovery
+#print axioms Center.Native.ThetaRecognition.cusp_constant_recovery
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N35) -/
+#check @Center.Native.ThetaRecognition.phi
+#print axioms Center.Native.ThetaRecognition.phi
+#check @Center.Native.ThetaRecognition.phi_holomorphic
+#print axioms Center.Native.ThetaRecognition.phi_holomorphic
+#check @Center.Native.ThetaRecognition.phi_invariant
+#print axioms Center.Native.ThetaRecognition.phi_invariant
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N36) -/
+#check @Center.Native.ThetaRecognition.cuspPhi
+#print axioms Center.Native.ThetaRecognition.cuspPhi
+#check @Center.Native.ThetaRecognition.phi_cusp
+#print axioms Center.Native.ThetaRecognition.phi_cusp
+#check @Center.Native.ThetaRecognition.phi_sphere_extension
+#print axioms Center.Native.ThetaRecognition.phi_sphere_extension
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N37) -/
+#check @Center.Native.ThetaRecognition.phi_constant
+#print axioms Center.Native.ThetaRecognition.phi_constant
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N38) -/
+#check @Center.Native.ThetaRecognition.affine_square_point
+#print axioms Center.Native.ThetaRecognition.affine_square_point
+#check @Center.Native.ThetaRecognition.phi_ne_zero
+#print axioms Center.Native.ThetaRecognition.phi_ne_zero
+#check @Center.Native.ThetaRecognition.native_lattice_avoidance
+#print axioms Center.Native.ThetaRecognition.native_lattice_avoidance
+#check @Center.Native.ThetaRecognition.cusp_sine_ne_zero
+#print axioms Center.Native.ThetaRecognition.cusp_sine_ne_zero
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N39) -/
+#check @Center.Native.ThetaRecognition.weightTwo
+#print axioms Center.Native.ThetaRecognition.weightTwo
+#check @Center.Native.ThetaRecognition.weightTwo_holomorphic
+#print axioms Center.Native.ThetaRecognition.weightTwo_holomorphic
+#check @Center.Native.ThetaRecognition.weightTwo_generator_laws
+#print axioms Center.Native.ThetaRecognition.weightTwo_generator_laws
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N40) -/
+#check @Center.Native.ThetaRecognition.weightTwo_peripheral
+#print axioms Center.Native.ThetaRecognition.weightTwo_peripheral
+#check @Center.Native.ThetaRecognition.weightTwo_cusp
+#print axioms Center.Native.ThetaRecognition.weightTwo_cusp
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N41) -/
+#check @Center.Native.ThetaRecognition.native_vanishing_hypotheses
+#print axioms Center.Native.ThetaRecognition.native_vanishing_hypotheses
+#check @Center.Native.ThetaRecognition.native_product_invariant
+#print axioms Center.Native.ThetaRecognition.native_product_invariant
+#check @Center.Native.ThetaRecognition.native_product_orders
+#print axioms Center.Native.ThetaRecognition.native_product_orders
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N42) -/
+#check @Center.Native.ThetaRecognition.native_weierstrass_zero
+#print axioms Center.Native.ThetaRecognition.native_weierstrass_zero
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N43) -/
+#check @Center.Native.ThetaRecognition.scalarFactor
+#print axioms Center.Native.ThetaRecognition.scalarFactor
+#check @Center.Native.ThetaRecognition.psi
+#print axioms Center.Native.ThetaRecognition.psi
+#check @Center.Native.ThetaRecognition.cusp_sine_square
+#print axioms Center.Native.ThetaRecognition.cusp_sine_square
+#check @Center.Native.ThetaRecognition.scalarFactor_value
+#print axioms Center.Native.ThetaRecognition.scalarFactor_value
+#check @Center.Native.ThetaRecognition.scalarFactor_pos
+#print axioms Center.Native.ThetaRecognition.scalarFactor_pos
+#check @Center.Native.ThetaRecognition.psi_formula
+#print axioms Center.Native.ThetaRecognition.psi_formula
+#check @Center.Native.ThetaRecognition.native_theta_identity
+#print axioms Center.Native.ThetaRecognition.native_theta_identity
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N46) -/
+#check @Center.Native.ThetaRecognition.scalarRegion
+#print axioms Center.Native.ThetaRecognition.scalarRegion
+#check @Center.Native.ThetaRecognition.logarithmicLift
+#print axioms Center.Native.ThetaRecognition.logarithmicLift
+#check @Center.Native.ThetaRecognition.scalar_image
+#print axioms Center.Native.ThetaRecognition.scalar_image
+#check @Center.Native.ThetaRecognition.scalar_fibres
+#print axioms Center.Native.ThetaRecognition.scalar_fibres
+#check @Center.Native.ThetaRecognition.logarithmic_dictionary
+#print axioms Center.Native.ThetaRecognition.logarithmic_dictionary
+#check @Center.Native.ThetaRecognition.logarithmic_integer
+#print axioms Center.Native.ThetaRecognition.logarithmic_integer
+#check @Center.Native.ThetaRecognition.scalar_no_section
+#print axioms Center.Native.ThetaRecognition.scalar_no_section
+#check @Center.Native.ThetaRecognition.scalar_universal_cover
+#print axioms Center.Native.ThetaRecognition.scalar_universal_cover
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N48) -/
+#check @Center.Native.ThetaRecognition.converted
+#print axioms Center.Native.ThetaRecognition.converted
+#check @Center.Native.ThetaRecognition.converted_sign
+#print axioms Center.Native.ThetaRecognition.converted_sign
+#check @Center.Native.ThetaRecognition.converted_weierstrass
+#print axioms Center.Native.ThetaRecognition.converted_weierstrass
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N49) -/
+#check @Center.Native.ThetaRecognition.converted_theta
+#print axioms Center.Native.ThetaRecognition.converted_theta
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N50) -/
+#check @Center.Native.ThetaRecognition.converted_eq_dictionary
+#print axioms Center.Native.ThetaRecognition.converted_eq_dictionary
+#check @Center.Native.ThetaRecognition.marking_dictionary
+#print axioms Center.Native.ThetaRecognition.marking_dictionary
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N51) -/
+#check @Center.Native.ThetaRecognition.converted_marked_identities
+#print axioms Center.Native.ThetaRecognition.converted_marked_identities
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N52) -/
+#check @Center.Native.ThetaRecognition.selected_marked_period_receipt
+#print axioms Center.Native.ThetaRecognition.selected_marked_period_receipt
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N53) -/
+#check @Center.Native.ThetaRecognition.period_function_interface
+#print axioms Center.Native.ThetaRecognition.period_function_interface

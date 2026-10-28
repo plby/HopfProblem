@@ -16687,3 +16687,276 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.power_not_covering
 #check @RiemannSurface.restrict_free_locus
 #print axioms RiemannSurface.restrict_free_locus
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N16) -/
+#check @ComplexGeometry.cyclicAverage
+#print axioms ComplexGeometry.cyclicAverage
+#check @ComplexGeometry.finite_germ_linearization
+#print axioms ComplexGeometry.finite_germ_linearization
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N17) -/
+#check @ComplexGeometry.cyclic_holomorphic_descent
+#print axioms ComplexGeometry.cyclic_holomorphic_descent
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.CyclicDescent` (K8 N18) -/
+#check @ComplexGeometry.varying_character_order
+#print axioms ComplexGeometry.varying_character_order
+#check @ComplexGeometry.holomorphic_zero_germ
+#print axioms ComplexGeometry.holomorphic_zero_germ
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.Compact` (K8 N19) -/
+#check @ComplexGeometry.compact_holomorphic_constancy
+#print axioms ComplexGeometry.compact_holomorphic_constancy
+#check @ComplexGeometry.bounded_puncture_extension
+#print axioms ComplexGeometry.bounded_puncture_extension
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.Compact` (K8 N20) -/
+#check @ComplexGeometry.sphere_pole_budget
+#print axioms ComplexGeometry.sphere_pole_budget
+#check @ComplexGeometry.sphere_zero_obstruction
+#print axioms ComplexGeometry.sphere_zero_obstruction
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.AutomorphicVanishing` (K8 N22) -/
+#check @ComplexGeometry.AnalyticSphereQuotient
+#print axioms ComplexGeometry.AnalyticSphereQuotient
+#check @ComplexGeometry.AnalyticSphereQuotient.mk
+#print axioms ComplexGeometry.AnalyticSphereQuotient.mk
+#check @ComplexGeometry.AnalyticSphereQuotient.coordinate
+#print axioms ComplexGeometry.AnalyticSphereQuotient.coordinate
+#check @ComplexGeometry.AnalyticSphereQuotient.holomorphic
+#print axioms ComplexGeometry.AnalyticSphereQuotient.holomorphic
+#check @ComplexGeometry.AnalyticSphereQuotient.punctures
+#print axioms ComplexGeometry.AnalyticSphereQuotient.punctures
+#check @ComplexGeometry.AnalyticSphereQuotient.range_coordinate
+#print axioms ComplexGeometry.AnalyticSphereQuotient.range_coordinate
+#check @ComplexGeometry.AnalyticSphereQuotient.orbits
+#print axioms ComplexGeometry.AnalyticSphereQuotient.orbits
+#check @ComplexGeometry.AnalyticSphereQuotient.action_holomorphic
+#print axioms ComplexGeometry.AnalyticSphereQuotient.action_holomorphic
+#check @ComplexGeometry.AnalyticSphereQuotient.branchValues
+#print axioms ComplexGeometry.AnalyticSphereQuotient.branchValues
+#check @ComplexGeometry.AnalyticSphereQuotient.local_power
+#print axioms ComplexGeometry.AnalyticSphereQuotient.local_power
+#check @ComplexGeometry.automorphic_vanishing
+#print axioms ComplexGeometry.automorphic_vanishing
+#check @ComplexGeometry.invariant_product_vanishing
+#print axioms ComplexGeometry.invariant_product_vanishing
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.DifferentialRatio` (K8 N26) -/
+#check @ComplexGeometry.differentialRatio_chain
+#print axioms ComplexGeometry.differentialRatio_chain
+/-! ## Theta recognition, `Lib.LinearAlgebra.ColumnKernel` (K8 N25) -/
+#check @LinearMap.normalized_kernel_graph
+#print axioms LinearMap.normalized_kernel_graph
+#check @LinearMap.normalized_kernel_injective
+#print axioms LinearMap.normalized_kernel_injective
+#check @LinearMap.normalized_matrix_kernel_injective
+#print axioms LinearMap.normalized_matrix_kernel_injective
+/-! ## Theta recognition, `Lib.Analysis.Complex.ExponentialCover` (K8 N23) -/
+#check @ComplexGeometry.exteriorExponential
+#print axioms ComplexGeometry.exteriorExponential
+#check @ComplexGeometry.upperRegion
+#print axioms ComplexGeometry.upperRegion
+#check @ComplexGeometry.exteriorRegion
+#print axioms ComplexGeometry.exteriorRegion
+#check @ComplexGeometry.exteriorExponential_norm
+#print axioms ComplexGeometry.exteriorExponential_norm
+#check @ComplexGeometry.exteriorCover
+#print axioms ComplexGeometry.exteriorCover
+#check @ComplexGeometry.exteriorCover_universal
+#print axioms ComplexGeometry.exteriorCover_universal
+#check @ComplexGeometry.exteriorExponential_holomorphic
+#print axioms ComplexGeometry.exteriorExponential_holomorphic
+#check @ComplexGeometry.exteriorExponential_fibres
+#print axioms ComplexGeometry.exteriorExponential_fibres
+#check @ComplexGeometry.exteriorCover_deck
+#print axioms ComplexGeometry.exteriorCover_deck
+#check @ComplexGeometry.exteriorCover_integer_deck
+#print axioms ComplexGeometry.exteriorCover_integer_deck
+#check @ComplexGeometry.exteriorCover_logarithm
+#print axioms ComplexGeometry.exteriorCover_logarithm
+/-! ## Theta recognition, `Lib.Analysis.Complex.ExponentialCover` (K8 N24) -/
+#check @ComplexGeometry.exterior_no_section
+#print axioms ComplexGeometry.exterior_no_section
+#check @ComplexGeometry.exterior_no_logarithm
+#print axioms ComplexGeometry.exterior_no_logarithm
+#check @ComplexGeometry.positive_circle_lift
+#print axioms ComplexGeometry.positive_circle_lift
+#check @ComplexGeometry.exterior_strip_representative
+#print axioms ComplexGeometry.exterior_strip_representative
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson` (K8 N08) -/
+#check @JacobiTheta.fourier
+#print axioms JacobiTheta.fourier
+#check @JacobiTheta.gaussian
+#print axioms JacobiTheta.gaussian
+#check @JacobiTheta.twisted_poisson
+#print axioms JacobiTheta.twisted_poisson
+#check @JacobiTheta.gaussian_fourier
+#print axioms JacobiTheta.gaussian_fourier
+#check @JacobiTheta.gaussian_schwartz
+#print axioms JacobiTheta.gaussian_schwartz
+#check @JacobiTheta.gaussian_derivatives_summable
+#print axioms JacobiTheta.gaussian_derivatives_summable
+#check @JacobiTheta.sqrt_branch
+#print axioms JacobiTheta.sqrt_branch
+/-! ## Osgood's lemma, `Lib.Analysis.Complex.Osgood` (K8 supplier of N01/N05/N07/N11) -/
+#check @ComplexGeometry.analyticOnNhd_of_separately_holomorphic
+#print axioms ComplexGeometry.analyticOnNhd_of_separately_holomorphic
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` (K8 N01) -/
+#check @JacobiTheta.oddTerm
+#print axioms JacobiTheta.oddTerm
+#check @JacobiTheta.odd
+#print axioms JacobiTheta.odd
+#check @JacobiTheta.oddDerivative
+#print axioms JacobiTheta.oddDerivative
+#check @JacobiTheta.odd_gaussian_bound
+#print axioms JacobiTheta.odd_gaussian_bound
+#check @JacobiTheta.odd_summable
+#print axioms JacobiTheta.odd_summable
+#check @JacobiTheta.odd_analytic
+#print axioms JacobiTheta.odd_analytic
+#check @JacobiTheta.odd_entire
+#print axioms JacobiTheta.odd_entire
+#check @JacobiTheta.odd_termwise
+#print axioms JacobiTheta.odd_termwise
+#check @JacobiTheta.odd_eq_jacobiTheta₂
+#print axioms JacobiTheta.odd_eq_jacobiTheta₂
+#check @JacobiTheta.odd_eq_sine_series
+#print axioms JacobiTheta.odd_eq_sine_series
+#check @JacobiTheta.oddDerivative_eq_jacobiTheta₂
+#print axioms JacobiTheta.oddDerivative_eq_jacobiTheta₂
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Odd` (K8 N02) -/
+#check @JacobiTheta.odd_neg
+#print axioms JacobiTheta.odd_neg
+#check @JacobiTheta.odd_add_one
+#print axioms JacobiTheta.odd_add_one
+#check @JacobiTheta.odd_add_period
+#print axioms JacobiTheta.odd_add_period
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation` (K8 N11) -/
+#check @Elliptic.latticePoint
+#print axioms Elliptic.latticePoint
+#check @Elliptic.independentPeriods
+#print axioms Elliptic.independentPeriods
+#check @Elliptic.summand
+#print axioms Elliptic.summand
+#check @Elliptic.weierstrass
+#print axioms Elliptic.weierstrass
+#check @Elliptic.regularPairs
+#print axioms Elliptic.regularPairs
+#check @Elliptic.weierstrass_eq
+#print axioms Elliptic.weierstrass_eq
+#check @Elliptic.lattice_lower_bound
+#print axioms Elliptic.lattice_lower_bound
+#check @Elliptic.summand_bound
+#print axioms Elliptic.summand_bound
+#check @Elliptic.weierstrass_summable
+#print axioms Elliptic.weierstrass_summable
+#check @Elliptic.weierstrass_joint_analytic
+#print axioms Elliptic.weierstrass_joint_analytic
+#check @Elliptic.weierstrass_deriv
+#print axioms Elliptic.weierstrass_deriv
+#check @Elliptic.weierstrass_poles
+#print axioms Elliptic.weierstrass_poles
+#check @Elliptic.weierstrass_derivative_summable
+#print axioms Elliptic.weierstrass_derivative_summable
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation` (K8 N12) -/
+#check @Elliptic.weierstrass_even
+#print axioms Elliptic.weierstrass_even
+#check @Elliptic.weierstrass_periodic
+#print axioms Elliptic.weierstrass_periodic
+#check @Elliptic.weierstrass_scale
+#print axioms Elliptic.weierstrass_scale
+#check @Elliptic.weierstrass_lattice_congr
+#print axioms Elliptic.weierstrass_lattice_congr
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct` (K8 N03) -/
+#check @JacobiTheta.qPochhammer
+#print axioms JacobiTheta.qPochhammer
+#check @JacobiTheta.qBinomial
+#print axioms JacobiTheta.qBinomial
+#check @JacobiTheta.centeredCoefficient
+#print axioms JacobiTheta.centeredCoefficient
+#check @JacobiTheta.qPochhammer_ne_zero
+#print axioms JacobiTheta.qPochhammer_ne_zero
+#check @JacobiTheta.qBinomial_recurrence
+#print axioms JacobiTheta.qBinomial_recurrence
+#check @JacobiTheta.finite_qBinomial
+#print axioms JacobiTheta.finite_qBinomial
+#check @JacobiTheta.centered_product
+#print axioms JacobiTheta.centered_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct` (K8 N04) -/
+#check @JacobiTheta.qPochhammerInfinity
+#print axioms JacobiTheta.qPochhammerInfinity
+#check @JacobiTheta.centeredCoefficient_bound
+#print axioms JacobiTheta.centeredCoefficient_bound
+#check @JacobiTheta.centeredCoefficient_limit
+#print axioms JacobiTheta.centeredCoefficient_limit
+#check @JacobiTheta.tripleProduct_summable
+#print axioms JacobiTheta.tripleProduct_summable
+#check @JacobiTheta.centeredProduct_limit
+#print axioms JacobiTheta.centeredProduct_limit
+#check @JacobiTheta.triple_product
+#print axioms JacobiTheta.triple_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N05) -/
+#check @JacobiTheta.nome
+#print axioms JacobiTheta.nome
+#check @JacobiTheta.normalizedProduct
+#print axioms JacobiTheta.normalizedProduct
+#check @JacobiTheta.odd_product
+#print axioms JacobiTheta.odd_product
+#check @JacobiTheta.normalizedProduct_analytic
+#print axioms JacobiTheta.normalizedProduct_analytic
+#check @JacobiTheta.normalizedProduct_zero
+#print axioms JacobiTheta.normalizedProduct_zero
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N06) -/
+#check @JacobiTheta.unitLattice
+#print axioms JacobiTheta.unitLattice
+#check @JacobiTheta.derivativeProduct
+#print axioms JacobiTheta.derivativeProduct
+#check @JacobiTheta.odd_zero_iff
+#print axioms JacobiTheta.odd_zero_iff
+#check @JacobiTheta.odd_simple_zero
+#print axioms JacobiTheta.odd_simple_zero
+#check @JacobiTheta.oddDerivative_product
+#print axioms JacobiTheta.oddDerivative_product
+#check @JacobiTheta.derivativeProduct_analytic
+#print axioms JacobiTheta.derivativeProduct_analytic
+#check @JacobiTheta.derivativeProduct_ne_zero
+#print axioms JacobiTheta.derivativeProduct_ne_zero
+#check @JacobiTheta.derivativeProduct_zero
+#print axioms JacobiTheta.derivativeProduct_zero
+#check @JacobiTheta.oddDerivative_ne_zero
+#print axioms JacobiTheta.oddDerivative_ne_zero
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N07) -/
+#check @JacobiTheta.quotient
+#print axioms JacobiTheta.quotient
+#check @JacobiTheta.reciprocal
+#print axioms JacobiTheta.reciprocal
+#check @JacobiTheta.quotient_analytic
+#print axioms JacobiTheta.quotient_analytic
+#check @JacobiTheta.quotient_product
+#print axioms JacobiTheta.quotient_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Modular` (K8 N09) -/
+#check @JacobiTheta.odd_parameter_add_one
+#print axioms JacobiTheta.odd_parameter_add_one
+#check @JacobiTheta.odd_inversion
+#print axioms JacobiTheta.odd_inversion
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Modular` (K8 N10) -/
+#check @JacobiTheta.oddDerivative_inversion
+#print axioms JacobiTheta.oddDerivative_inversion
+#check @JacobiTheta.quotient_laws
+#print axioms JacobiTheta.quotient_laws
+#check @JacobiTheta.reciprocal_laws
+#print axioms JacobiTheta.reciprocal_laws
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N13) -/
+#check @Elliptic.cosecant_partial_fractions
+#print axioms Elliptic.cosecant_partial_fractions
+#check @Elliptic.integer_inverse_square_sum
+#print axioms Elliptic.integer_inverse_square_sum
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N14) -/
+#check @Elliptic.unitWeierstrass
+#print axioms Elliptic.unitWeierstrass
+#check @Elliptic.weierstrass_rows
+#print axioms Elliptic.weierstrass_rows
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N15) -/
+#check @Elliptic.weierstrass_uniform_degeneration
+#print axioms Elliptic.weierstrass_uniform_degeneration
+#check @Elliptic.weierstrass_row_bound
+#print axioms Elliptic.weierstrass_row_bound
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.AutomorphicVanishing` (K8 helpers made public for N36/N41) -/
+#check @ComplexGeometry.centered_analytic
+#print axioms ComplexGeometry.centered_analytic
+#check @ComplexGeometry.descended_analytic
+#print axioms ComplexGeometry.descended_analytic
