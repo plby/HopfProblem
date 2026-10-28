@@ -956,4 +956,88 @@ theorem annihilator_row {F : Type v} [AddCommGroup F] [Module ℂ F]
 
 end N07
 
+section N08
+variable {U : Type u} {W : Type v}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+
+/-- Restriction to `W` of the functionals vanishing on `P`. -/
+def restrictAnnihilator (P : Submodule ℂ (U × W)) :
+    P.dualAnnihilator →ₗ[ℂ] Module.Dual ℂ W :=
+  (LinearMap.inr ℂ U W).dualMap.comp P.dualAnnihilator.subtype
+
+theorem restrictAnnihilator_apply (P : Submodule ℂ (U × W))
+    (ell : P.dualAnnihilator) (w : W) : restrictAnnihilator P ell w = ell.val (0,w) := rfl
+
+private theorem restrictAnnihilator_injective_iff (P : Submodule ℂ (U × W)) :
+    Function.Injective (restrictAnnihilator P) ↔ P ⊔ (LinearMap.inr ℂ U W).range = ⊤ := by
+  rw [← Submodule.dualAnnihilator_eq_bot_iff, Submodule.dualAnnihilator_sup_eq,
+    ← LinearMap.ker_eq_bot, Submodule.eq_bot_iff, Submodule.eq_bot_iff]
+  constructor
+  · intro h ell hell
+    have h1 := h ⟨ell, (Submodule.mem_inf.1 hell).1⟩ (LinearMap.mem_ker.2 (LinearMap.ext fun w =>
+      (Submodule.mem_dualAnnihilator _).1 (Submodule.mem_inf.1 hell).2 _ ⟨w, rfl⟩))
+    exact congrArg Subtype.val h1
+  · intro h ell hell
+    refine Subtype.ext (h ell.val (Submodule.mem_inf.2 ⟨ell.2, ?_⟩))
+    rw [Submodule.mem_dualAnnihilator]
+    rintro _ ⟨w, rfl⟩
+    exact LinearMap.congr_fun (LinearMap.mem_ker.1 hell) w
+
+private theorem restrictAnnihilator_surjective_iff (P : Submodule ℂ (U × W)) :
+    Function.Surjective (restrictAnnihilator P) ↔ Disjoint P (LinearMap.inr ℂ U W).range := by
+  constructor
+  · intro h
+    rw [Submodule.disjoint_def]
+    rintro x hx ⟨w, rfl⟩
+    suffices w = 0 by simp [this]
+    rw [← Module.forall_dual_apply_eq_zero_iff ℂ]
+    intro φ
+    obtain ⟨ell, hell⟩ := h φ
+    rw [← hell, restrictAnnihilator_apply]
+    exact (Submodule.mem_dualAnnihilator _).1 ell.2 _ hx
+  · intro hdis φ
+    let j : W →ₗ[ℂ] (U × W) ⧸ P := P.mkQ.comp (LinearMap.inr ℂ U W)
+    have hj : LinearMap.ker j = ⊥ := by
+      rw [Submodule.eq_bot_iff]
+      intro w hw
+      have hP : LinearMap.inr ℂ U W w ∈ P := (Submodule.Quotient.mk_eq_zero P).1 hw
+      have := (Submodule.disjoint_def.1 hdis) _ hP ⟨w, rfl⟩
+      simpa using this
+    obtain ⟨g, hg⟩ := LinearMap.exists_leftInverse_of_injective j hj
+    refine ⟨⟨(φ.comp g).comp P.mkQ, (Submodule.mem_dualAnnihilator _).2 fun x hx => ?_⟩, ?_⟩
+    · simp [(Submodule.Quotient.mk_eq_zero P).2 hx]
+    · refine LinearMap.ext fun w => ?_
+      rw [restrictAnnihilator_apply]
+      have := LinearMap.congr_fun hg w
+      simp only [LinearMap.comp_apply, LinearMap.id_apply, j, LinearMap.inr_apply,
+        Submodule.mkQ_apply] at this
+      simp [this]
+
+/-- Restriction of the annihilator of `P` to `W` is injective exactly when `P + W` is everything,
+surjective exactly when `P ∩ W = 0`, and bijective exactly when `P` and `W` are complements. -/
+theorem dual_transversality (P : Submodule ℂ (U × W)) :
+    (Function.Injective (restrictAnnihilator P) ↔ P ⊔ (LinearMap.inr ℂ U W).range = ⊤) ∧
+    (Function.Surjective (restrictAnnihilator P) ↔ Disjoint P (LinearMap.inr ℂ U W).range) ∧
+    (Function.Bijective (restrictAnnihilator P) ↔ IsCompl P (LinearMap.inr ℂ U W).range) := by
+  refine ⟨restrictAnnihilator_injective_iff P, restrictAnnihilator_surjective_iff P, ?_⟩
+  rw [Function.Bijective, restrictAnnihilator_injective_iff, restrictAnnihilator_surjective_iff,
+    isCompl_iff, codisjoint_iff, and_comm]
+
+/-- For a subspace of the dimension of `U`, bijectivity of the restricted annihilator is
+transversality to `W`. -/
+theorem dual_transversality_of_rank (P : Submodule ℂ (U × W))
+    (h : Module.finrank ℂ P = Module.finrank ℂ U) :
+    Function.Bijective (restrictAnnihilator P) ↔ Disjoint P (LinearMap.inr ℂ U W).range := by
+  refine ⟨fun hb => (restrictAnnihilator_surjective_iff P).1 hb.2, fun hdis =>
+    ⟨(restrictAnnihilator_injective_iff P).2 ?_, (restrictAnnihilator_surjective_iff P).2 hdis⟩⟩
+  refine Submodule.eq_top_of_finrank_eq ?_
+  have h1 := Submodule.finrank_sup_add_finrank_inf_eq P (LinearMap.inr ℂ U W).range
+  rw [disjoint_iff.1 hdis, finrank_bot, LinearMap.finrank_range_of_inj LinearMap.inr_injective,
+    h] at h1
+  rw [Module.finrank_prod]
+  omega
+
+end N08
+
 end HolomorphicGraph

@@ -14,7 +14,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B04 | 5852e6de | Lib.Geometry.Complex.GraphNormalization |
 | B05 | 815e3729 | Lib.Geometry.Complex.GraphNormalization |
 | B06 | 24deacb7 | Lib.Geometry.Complex.GraphNormalization |
-| B07 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B07 | 0c834d1e | Lib.Geometry.Complex.GraphNormalization |
+| B08 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -22,7 +23,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B08 (N08: exact complement criterion for dual transversality).
+- B09 (N09: holomorphic annihilation and perfect pairings).
 
 ## Blocked / returns
 
