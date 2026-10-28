@@ -15893,3 +15893,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.changeModelAtlas_identity
 #check @ComplexGeometry.CuspFilling.holomorphic_attachment
 #print axioms ComplexGeometry.CuspFilling.holomorphic_attachment
+
+/-! ## `Lib.Geometry.Manifold.Flow.SmoothDependence` (C5-N19) -/
+
+#check @ComplexGeometry.CuspFilling.smooth_local_flow
+#print axioms ComplexGeometry.CuspFilling.smooth_local_flow
+#check @ComplexGeometry.CuspFilling.compact_continuation
+#print axioms ComplexGeometry.CuspFilling.compact_continuation

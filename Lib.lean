@@ -945,6 +945,7 @@ import Lib.Geometry.Complex.Cusp.Filling
 import Lib.Geometry.Complex.Cusp.Uniformization
 import Lib.Geometry.Complex.Cusp.ExtendedPlane
 import Lib.Geometry.Complex.Cusp.Attachment
+import Lib.Geometry.Manifold.Flow.SmoothDependence
 
 /-!
 # Reusable V10 Section 6 library

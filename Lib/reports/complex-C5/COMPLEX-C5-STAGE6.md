@@ -239,6 +239,19 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Attachment` — `Build completed successfully (8732 jobs).`
 - Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N19 — Partitions, flow, and compact continuation
+
+- Destination: new module `Lib/Geometry/Manifold/Flow/SmoothDependence.lean` (`module`, public imports,
+  `public noncomputable section`); namespace `ComplexGeometry.CuspFilling`; recorded import plus
+  `Lib.Geometry.Manifold.Flow.Continuation`, the landed home of the smooth local flow.
+- Outputs: `smooth_local_flow`, `compact_continuation`, verbatim.
+- Proof: `smooth_local_flow` is `FlowConstruction.exists_smooth_local_flow` (smooth in the initial point
+  and time by the Picard construction of `Lib.Analysis.ODE.SmoothFlow`), dropping its uniqueness clause;
+  `compact_continuation` applies `FlowConstruction.compact_trajectory_continuation` on `[(a+b)/2, b)` and
+  glues the extension to the given curve below `(a+b)/2`.
+- Focused check: `lake.sh build Lib.Geometry.Manifold.Flow.SmoothDependence` — `Build completed successfully (8726 jobs).`
+- Axioms: both within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated
