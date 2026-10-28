@@ -200,7 +200,7 @@ theorem odd_summable (x T : ℂ) (hT : 0 < T.im) (j k : ℕ) :
     fun n => hb (x, T) rfl n
 
 /-- The odd theta function through Mathlib's `jacobiTheta₂`. -/
-theorem odd_eq_jacobiTheta₂ (x T : ℂ) (hT : 0 < T.im) :
+theorem odd_eq_jacobiTheta₂ (x T : ℂ) :
     odd x T = -Complex.I * Complex.exp (Real.pi*Complex.I*T/4+Real.pi*Complex.I*x) *
       jacobiTheta₂ (x+(T+1)/2) T := by
   rw [odd, jacobiTheta₂]
@@ -210,7 +210,7 @@ theorem odd_eq_jacobiTheta₂ (x T : ℂ) (hT : 0 < T.im) :
 private lemma odd_fun_eq (T : ℂ) (hT : 0 < T.im) :
     (fun x => odd x T) = fun x => -Complex.I *
       Complex.exp (Real.pi*Complex.I*T/4+Real.pi*Complex.I*x) * jacobiTheta₂ (x+(T+1)/2) T :=
-  funext fun x => odd_eq_jacobiTheta₂ x T hT
+  funext fun x => odd_eq_jacobiTheta₂ x T
 
 /-- The odd theta function is entire in its first argument. -/
 theorem odd_entire (T : ℂ) (hT : 0 < T.im) : Differentiable ℂ (fun x => odd x T) := by
@@ -227,7 +227,7 @@ private lemma odd_differentiableAt (p : ℂ × ℂ) (hp : 0 < p.2.im) :
   have heq : (fun p : ℂ × ℂ => odd p.1 p.2) =ᶠ[𝓝 p] (fun p : ℂ × ℂ => -Complex.I *
       Complex.exp (Real.pi*Complex.I*p.2/4+Real.pi*Complex.I*p.1) *
         jacobiTheta₂ (p.1+(p.2+1)/2) p.2) :=
-    Filter.eventually_of_mem (hU.mem_nhds hp) fun q hq => odd_eq_jacobiTheta₂ q.1 q.2 hq
+    Filter.eventually_of_mem (hU.mem_nhds hp) fun q hq => odd_eq_jacobiTheta₂ q.1 q.2
   refine DifferentiableAt.congr_of_eventuallyEq ?_ heq
   apply DifferentiableAt.mul (by fun_prop)
   have h := (hasFDerivAt_jacobiTheta₂ (p.1+(p.2+1)/2) (τ := p.2) hp).differentiableAt
@@ -384,7 +384,7 @@ private lemma neg_one_zpow_neg_add_one (m : ℤ) : (-1 : ℂ)^(-(m+1)) = -(-1 : 
     rw [this.neg_one_zpow, hm.neg_one_zpow, neg_neg]
 
 /-- The odd theta function is odd in its first argument. -/
-theorem odd_neg (x T : ℂ) (hT : 0 < T.im) : odd (-x) T = -odd x T := by
+theorem odd_neg (x T : ℂ) : odd (-x) T = -odd x T := by
   let e : ℤ ≃ ℤ := (Equiv.addRight 1).trans (Equiv.neg ℤ)
   rw [odd, odd, ← e.tsum_eq, ← tsum_neg]
   refine tsum_congr fun m => ?_
@@ -397,7 +397,7 @@ theorem odd_neg (x T : ℂ) (hT : 0 < T.im) : odd (-x) T = -odd x T := by
   ring
 
 /-- The odd theta function changes sign under translation of its first argument by `1`. -/
-theorem odd_add_one (x T : ℂ) (hT : 0 < T.im) : odd (x+1) T = -odd x T := by
+theorem odd_add_one (x T : ℂ) : odd (x+1) T = -odd x T := by
   rw [odd, odd, ← tsum_neg]
   refine tsum_congr fun n => ?_
   simp only [oddTerm, pow_zero, mul_one]
@@ -411,7 +411,7 @@ theorem odd_add_one (x T : ℂ) (hT : 0 < T.im) : odd (x+1) T = -odd x T := by
   ring
 
 /-- Translation of the first argument by the period `T`. -/
-theorem odd_add_period (x T : ℂ) (hT : 0 < T.im) :
+theorem odd_add_period (x T : ℂ) :
     odd (x+T) T = -Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*x)*odd x T := by
   rw [odd, odd, ← (Equiv.addRight (1 : ℤ)).tsum_eq (fun n => oddTerm 0 0 n x T),
     ← tsum_mul_left]

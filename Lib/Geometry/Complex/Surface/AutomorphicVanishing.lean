@@ -135,8 +135,8 @@ private theorem product_vanishing_core {X : Type u} [TopologicalSpace X] [T2Spac
   filter_upwards [hopen] with x hx
   exact (mul_eq_zero.mp (hprod x)).resolve_left hx
 
-/-- Automorphic vanishing: for holomorphic `G` and `W` with reciprocal unit multipliers on an
-analytic sphere quotient, if the descended product has nonnegative order at the punctures, a pole
+/-- Automorphic vanishing: for holomorphic `G` and `W` on an analytic sphere quotient (for
+instance with reciprocal unit multipliers `μ`), if the descended product has nonnegative order at the punctures, a pole
 of order at most `d` at infinity and finite zeros of total multiplicity greater than `d`, then
 `G W = 0`, and `W = 0` whenever `G` is not identically zero. -/
 theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X]
@@ -146,10 +146,6 @@ theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X]
     (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G)
     (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W)
     (μ : Γ → X → ℂ)
-    (hμ : ∀ g, ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts (μ g))
-    (hμ0 : ∀ g x, μ g x ≠ 0)
-    (hGa : ∀ g x, G (g • x) = μ g x * G x)
-    (hWa : ∀ g x, W (g • x) = (μ g x)⁻¹ * W x)
     (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x)
     (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p)
     (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0)
@@ -170,7 +166,6 @@ theorem invariant_product_vanishing {X : Type u} [TopologicalSpace X] [T2Space X
     (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ)
     (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G)
     (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W)
-    (hinv : ∀ (g : Γ) (x : X), G (g • x)*W (g • x) = G x*W x)
     (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x)
     (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p)
     (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0)

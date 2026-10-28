@@ -19,7 +19,7 @@ set_option autoImplicit false
 namespace JacobiTheta
 
 /-- Translation of the period by `1` multiplies the odd theta function by `e^{πi/4}`. -/
-theorem odd_parameter_add_one (x T : ℂ) (hT : 0 < T.im) :
+theorem odd_parameter_add_one (x T : ℂ) :
     odd x (T+1) = Complex.exp (Real.pi*Complex.I/4)*odd x T := by
   rw [odd, odd, ← tsum_mul_left]
   refine tsum_congr fun n => ?_
@@ -58,7 +58,7 @@ theorem odd_inversion (x T : ℂ) (hT : 0 < T.im) :
     odd (x/T) (-1/T) = -Complex.I*(-Complex.I*T) ^ (1/2 : ℂ)*
       Complex.exp (Real.pi*Complex.I*x^2/T)*odd x T := by
   have hT0 : T ≠ 0 := fun h => by simp [h] at hT
-  rw [odd_eq_jacobiTheta₂ _ _ (inv_im_pos T hT), odd_eq_jacobiTheta₂ x T hT]
+  rw [odd_eq_jacobiTheta₂ _ _, odd_eq_jacobiTheta₂ x T]
   set z := x+(T+1)/2 with hz
   have hw : x/T + (-1/T+1)/2 = z/T + (-1/T) := by rw [hz]; field_simp; ring
   rw [hw, jacobiTheta₂_add_left']
@@ -121,7 +121,7 @@ theorem oddDerivative_inversion (T : ℂ) (hT : 0 < T.im) :
 private lemma oddDerivative_parameter_add_one (T : ℂ) (hT : 0 < T.im) :
     oddDerivative (T+1) = Complex.exp (Real.pi*Complex.I/4) * oddDerivative T := by
   have hfun : (fun x => odd x (T+1)) = fun x => Complex.exp (Real.pi*Complex.I/4) * odd x T :=
-    funext fun x => odd_parameter_add_one x T hT
+    funext fun x => odd_parameter_add_one x T
   rw [oddDerivative, hfun, ((oddDerivative_hasDerivAt T hT).const_mul _).deriv]
 
 private lemma exp_eighth_pow : Complex.exp (Real.pi*Complex.I/4)^8 = 1 := by
@@ -154,11 +154,11 @@ theorem quotient_laws (x T : ℂ) (hT : 0 < T.im) :
   set c := -Complex.I*(-Complex.I*T) ^ (1/2 : ℂ)
   have hc0 : c ≠ 0 := mul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) (sqrt_ne_zero T hT0)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [quotient, quotient, odd_parameter_add_one x T hT, oddDerivative_parameter_add_one T hT]
+  · rw [quotient, quotient, odd_parameter_add_one x T, oddDerivative_parameter_add_one T hT]
     rw [mul_pow, mul_pow, show e^12 = e^4 * e^8 by ring, exp_eighth_pow, mul_one,
       mul_div_mul_left _ _ (pow_ne_zero 4 he0)]
-  · rw [quotient, quotient, odd_neg x T hT]; ring
-  · rw [quotient, quotient, odd_add_one x T hT]; ring
+  · rw [quotient, quotient, odd_neg x T]; ring
+  · rw [quotient, quotient, odd_add_one x T]; ring
   · rw [quotient, quotient, odd_inversion x T hT, oddDerivative_inversion T hT]
     have h12 : Complex.exp (12*Real.pi*Complex.I*x^2/T) =
         Complex.exp (Real.pi*Complex.I*x^2/T)^12 := by
@@ -185,11 +185,11 @@ theorem reciprocal_laws (x T : ℂ) (hT : 0 < T.im) (hx : odd x T ≠ 0) :
   set c := -Complex.I*(-Complex.I*T) ^ (1/2 : ℂ)
   have hc0 : c ≠ 0 := mul_ne_zero (neg_ne_zero.mpr Complex.I_ne_zero) (sqrt_ne_zero T hT0)
   refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [reciprocal, reciprocal, odd_parameter_add_one x T hT, oddDerivative_parameter_add_one T hT]
+  · rw [reciprocal, reciprocal, odd_parameter_add_one x T, oddDerivative_parameter_add_one T hT]
     rw [mul_pow, mul_pow, show e^12 = e^4 * e^8 by ring, exp_eighth_pow, mul_one,
       mul_div_mul_left _ _ (pow_ne_zero 4 he0)]
-  · rw [reciprocal, reciprocal, odd_neg x T hT]; ring
-  · rw [reciprocal, reciprocal, odd_add_one x T hT]; ring
+  · rw [reciprocal, reciprocal, odd_neg x T]; ring
+  · rw [reciprocal, reciprocal, odd_add_one x T]; ring
   · rw [reciprocal, reciprocal, odd_inversion x T hT, oddDerivative_inversion T hT]
     set E := Complex.exp (Real.pi*Complex.I*x^2/T)
     have hE0 : E ≠ 0 := Complex.exp_ne_zero _

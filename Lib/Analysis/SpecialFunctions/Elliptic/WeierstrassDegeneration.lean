@@ -255,7 +255,7 @@ theorem weierstrass_rows (x T : ℂ) (hT : 0 < T.im) (hx : x ∉ JacobiTheta.uni
     exact ⟨h, rfl⟩
   have hreg : ∀ n : ℤ × ℤ, x ≠ latticePoint (1, T) n := fun n h =>
     hx ⟨n.1, n.2, by simp [h, latticePoint]⟩
-  have hS := (weierstrass_summable (1, T) hind x hreg).hasSum
+  have hS := (weierstrass_summable (1, T) hind x).hasSum
   have hS' : HasSum (fun p : ℤ × ℤ => summand (1, T) x (p.2, p.1)) (unitWeierstrass x T) :=
     hasSum_of_eq ((Equiv.prodComm ℤ ℤ).hasSum_iff.2 hS) (fun p => rfl) rfl
   have hxZ : ∀ k : ℤ, x ≠ k := fun k h => hx ⟨k, 0, by simp [h]⟩

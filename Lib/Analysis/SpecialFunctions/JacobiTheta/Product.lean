@@ -419,7 +419,7 @@ theorem odd_zero_iff (x T : ℂ) (hT : 0 < T.im) : odd x T = 0 ↔ x ∈ unitLat
 
 /-- The odd theta function vanishes at the origin. -/
 theorem odd_zero (T : ℂ) (hT : 0 < T.im) : odd 0 T = 0 := by
-  have h := odd_neg 0 T hT
+  have h := odd_neg 0 T
   rw [neg_zero] at h
   linear_combination h / 2
 
@@ -429,10 +429,10 @@ private lemma odd_integer_shift (T : ℂ) (hT : 0 < T.im) (m : ℤ) (y : ℂ) :
   | zero => simp
   | succ k ih =>
     have e : y + (((k : ℤ) + 1 : ℤ) : ℂ) = (y + ((k : ℤ) : ℂ)) + 1 := by push_cast; ring
-    rw [e, odd_add_one _ T hT, ih, zpow_add_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
+    rw [e, odd_add_one _ T, ih, zpow_add_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
     ring
   | pred k ih =>
-    have h := odd_add_one (y + ((-(k : ℤ) - 1 : ℤ) : ℂ)) T hT
+    have h := odd_add_one (y + ((-(k : ℤ) - 1 : ℤ) : ℂ)) T
     have e : y + ((-(k : ℤ) - 1 : ℤ) : ℂ) + 1 = y + ((-(k : ℤ) : ℤ) : ℂ) := by push_cast; ring
     rw [e, ih] at h
     rw [zpow_sub_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
@@ -448,7 +448,7 @@ private lemma odd_period_shift (T : ℂ) (hT : 0 < T.im) (n : ℤ) :
       b - 2*Real.pi*Complex.I, mul_ne_zero (neg_ne_zero.mpr (Complex.exp_ne_zero _)) ha,
       fun y => ?_⟩
     have e : y + (((k : ℤ) + 1 : ℤ) : ℂ)*T = (y + ((k : ℤ) : ℂ)*T) + T := by push_cast; ring
-    rw [e, odd_add_period _ T hT, h]
+    rw [e, odd_add_period _ T, h]
     have : Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*(y+((k : ℤ) : ℂ)*T)) *
         Complex.exp (b*y) =
         Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*(((k : ℤ) : ℂ)*T)) *
@@ -460,7 +460,7 @@ private lemma odd_period_shift (T : ℂ) (hT : 0 < T.im) (n : ℤ) :
     refine ⟨-Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
       ((((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) * a, b + 2*Real.pi*Complex.I,
       mul_ne_zero (neg_ne_zero.mpr (Complex.exp_ne_zero _)) ha, fun y => ?_⟩
-    have hp := odd_add_period (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T) T hT
+    have hp := odd_add_period (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T) T
     have e : y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T + T = y + (((-(k : ℤ) : ℤ)) : ℂ)*T := by
       push_cast; ring
     rw [e, h] at hp

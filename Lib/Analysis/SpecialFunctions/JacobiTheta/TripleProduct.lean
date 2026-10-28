@@ -284,7 +284,7 @@ private lemma norm_qPochhammer_bounds (Q : ℂ) (hQ : ‖Q‖ < 1) (k : ℕ) :
       _ ≤ Real.exp (‖Q‖/(1-‖Q‖)) := Real.exp_le_exp.mpr hgeom
 
 /-- The centered Gaussian binomial coefficients are bounded uniformly in `N` and `n`. -/
-theorem centeredCoefficient_bound (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) :
+theorem centeredCoefficient_bound (Q : ℂ) (hQ : ‖Q‖ < 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ N n, ‖centeredCoefficient Q N n‖ ≤ C := by
   have hL : 0 < Real.exp (-(‖Q‖/(1-‖Q‖)/(1-‖Q‖))) := Real.exp_pos _
   have hU : 0 < Real.exp (‖Q‖/(1-‖Q‖)) := Real.exp_pos _
@@ -305,7 +305,7 @@ theorem centeredCoefficient_bound (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) :
   · simpa using hC
 
 /-- For fixed `n`, the centered coefficients tend to `(Q;Q)_∞⁻¹`. -/
-theorem centeredCoefficient_limit (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) (n : ℤ) :
+theorem centeredCoefficient_limit (Q : ℂ) (hQ : ‖Q‖ < 1) (n : ℤ) :
     Filter.Tendsto (fun N => centeredCoefficient Q N n) Filter.atTop
       (𝓝 (qPochhammerInfinity Q)⁻¹) := by
   have hP := qPochhammer_tendsto Q hQ
@@ -398,7 +398,7 @@ theorem centeredProduct_limit (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) :
     · exact ((Real.le_norm_self _).trans (hR2 z hz)).trans
         (le_max_of_le_left (le_max_right _ _))
   have hu := summable_gauss_majorant Q hQ0 hQ R hR
-  obtain ⟨C, hC, hCb⟩ := centeredCoefficient_bound Q hQ0 hQ
+  obtain ⟨C, hC, hCb⟩ := centeredCoefficient_bound Q hQ
   set P := (qPochhammerInfinity Q)⁻¹
   have hbd : ∀ N n, ‖centeredCoefficient Q N n - P‖ * (‖Q^(n*(n-1)/2)‖ * R^n.natAbs) ≤
       (C + ‖P‖) * (‖Q^(n*(n-1)/2)‖ * R^n.natAbs) := fun N n =>
@@ -412,7 +412,7 @@ theorem centeredProduct_limit (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) :
       (hu.mul_left _) ?_ ?_
     · simpa using h
     · intro n
-      have h1 := ((centeredCoefficient_limit Q hQ0 hQ n).sub_const P).norm.mul_const
+      have h1 := ((centeredCoefficient_limit Q hQ n).sub_const P).norm.mul_const
         (‖Q^(n*(n-1)/2)‖ * R^n.natAbs)
       simpa [P] using h1
     · refine Eventually.of_forall fun N n => ?_
