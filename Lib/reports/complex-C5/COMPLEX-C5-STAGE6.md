@@ -324,6 +324,23 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Topology.Gluing.EndComparison` — `Build completed successfully (1578 jobs).`
 - Axioms: within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N29 — Topological invariants of a homeomorphism over a base
+
+- Destination: new module `Lib/CategoryTheory/Sites/Leray/Homeomorph.lean` (`module`, public imports,
+  `public noncomputable section`); namespace `ComplexGeometry.CuspFilling`; recorded imports.
+- Outputs: `transportedResolution`, `pushedResolutionIso`, `leraySpectralSequenceIso`,
+  `leraySpectralObjectIso`, `topological_invariants`, verbatim.
+- Proof: the transported resolution is the image complex under the sheaf equivalence
+  (`Equivalence.map_injective_iff`, `singleMapHomologicalComplex`, quasi-isomorphisms preserved by the
+  exact equivalence). After `subst hover`, `(H ≫ q)_*` and `q_* ∘ H_*` agree definitionally on
+  complexes (sheaf pushforward is precomposition with `Opens.map`, and `Opens.map (H ≫ q)` is
+  `Opens.map q ⋙ Opens.map H` on the nose), so the pushed resolutions, the derived objects, the
+  spectral sequences and spectral objects agree and all three isomorphisms are `Iso.refl` — the
+  differentials are identified literally. The invariants are `mulEquivOfHomotopyEquiv`,
+  `homeomorphHomologyEquiv` and `homotopyEquivCohomologyIso` of `H.toHomotopyEquiv`.
+- Focused check: `lake.sh build Lib.CategoryTheory.Sites.Leray.Homeomorph` — `Build completed successfully (8778 jobs).`
+- Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated

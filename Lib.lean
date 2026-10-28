@@ -950,6 +950,7 @@ import Lib.Geometry.Complex.Cusp.GaugeIsotopy
 import Lib.Geometry.Complex.Transport
 import Lib.Topology.Gluing.EndIsotopy
 import Lib.Topology.Gluing.EndComparison
+import Lib.CategoryTheory.Sites.Leray.Homeomorph
 
 /-!
 # Reusable V10 Section 6 library

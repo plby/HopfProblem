@@ -15946,3 +15946,16 @@ is an evidence command rather than library content.
 
 #check @ComplexGeometry.CuspFilling.compare_completions
 #print axioms ComplexGeometry.CuspFilling.compare_completions
+
+/-! ## `Lib.CategoryTheory.Sites.Leray.Homeomorph` (C5-N29) -/
+
+#check @ComplexGeometry.CuspFilling.transportedResolution
+#print axioms ComplexGeometry.CuspFilling.transportedResolution
+#check @ComplexGeometry.CuspFilling.pushedResolutionIso
+#print axioms ComplexGeometry.CuspFilling.pushedResolutionIso
+#check @ComplexGeometry.CuspFilling.leraySpectralSequenceIso
+#print axioms ComplexGeometry.CuspFilling.leraySpectralSequenceIso
+#check @ComplexGeometry.CuspFilling.leraySpectralObjectIso
+#print axioms ComplexGeometry.CuspFilling.leraySpectralObjectIso
+#check @ComplexGeometry.CuspFilling.topological_invariants
+#print axioms ComplexGeometry.CuspFilling.topological_invariants
