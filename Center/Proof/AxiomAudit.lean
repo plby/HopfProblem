@@ -191,6 +191,7 @@ import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.CuspTopology
 import Center.Native.Complex.NaturalCusp
 import Center.Native.Complex.CuspIntegralPlane
+import Center.Native.Complex.CuspBase
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4355,3 +4356,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Complex.CuspFilling.nilpotent_integral_and_scalar_kernels
 #print axioms Center.Native.Complex.CuspFilling.nilpotent_integral_and_scalar_kernels
+
+/-! ## `Center.Native.Complex.CuspBase` (C5-N13) -/
+
+#check @Center.Native.Complex.CuspFilling.compactBaseAtlas
+#print axioms Center.Native.Complex.CuspFilling.compactBaseAtlas
+#check @Center.Native.Complex.CuspFilling.compactBaseSphere
+#print axioms Center.Native.Complex.CuspFilling.compactBaseSphere
+#check @Center.Native.Complex.CuspFilling.compactBase_compatibility
+#print axioms Center.Native.Complex.CuspFilling.compactBase_compatibility

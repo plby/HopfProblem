@@ -19,11 +19,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N08: `4fdd7f41`, 3 outputs.
 - - C5-N09, C5-N12, C5-N14, C5-N34, C5-N35, C5-N36, C5-N37: adopted (all outputs landed by C3 at 729e943e; quoted signatures match verbatim); receipt-only.
 - C5-N10: `635cf238`, 5 outputs.
-- C5-N11: this commit ("Kernels and images of the native nilpotent part"), 1 output.
+- C5-N11: `a3b80e5c`, 1 output.
+- C5-N13: this commit ("The compact base and its cusp chart"), 3 outputs.
 
 ## Next
 
-- C5-N13, then N15 (ledger order).
+C5-N15 (next in ledger order).
 
 ## Blocked / waiting
 

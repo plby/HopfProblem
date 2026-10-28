@@ -207,3 +207,16 @@ declarations matched. No source change; no commit of their own (recorded here an
   first two coordinates (`quotKerEquivOfSurjective`); over a field `N x = (0, 0, x₁, -x₀)`.
 - Focused check: `lake.sh build Center.Native.Complex.CuspIntegralPlane` — `Build completed successfully (9084 jobs).`
 - Axioms: within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `a3b80e5c`.
+
+### C5-N13 — The compact base and its cusp chart
+
+- Destination: new `Center/Native/Complex/CuspBase.lean`; namespace `Center.Native.Complex.CuspFilling`;
+  imports `Center.Native.Complex.PeriodOpenCenter`, `Lib.Geometry.Manifold.Instances.RiemannSphere`.
+- Outputs: `compactBaseAtlas`, `compactBaseSphere`, `compactBase_compatibility`, verbatim.
+- Proof: the sphere coordinate is biholomorphic by `triangleSphereCoordinate_biholomorphic`; on
+  `ℍ / Γ` it is the plane coordinate, holomorphic by `surface_invariant_descent`, followed by the
+  affine chart of the sphere. The cusp chart is the chart at `∞` of the sphere composed with the local
+  inverse (`holomorphic_inverse_chart`) of `t ↦ t·u(t)` from `triangleCoordinate_primitive_pole`.
+- Focused check: `lake.sh build Center.Native.Complex.CuspBase` — `Build completed successfully (9083 jobs).`
+- Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
