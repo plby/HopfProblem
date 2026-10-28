@@ -14,16 +14,21 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
   commit `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
 
 - Item 3: all ten shortened signatures, consumer updates and two verbatim
-  private-helper archives pass. Current commit
+  private-helper archives pass. Commit `c2a02de7`,
   `Differential ratios and native affine laws without unused hypotheses`.
   G1 consumer: exit 0, 1,039 outputs, 42 typed examples, no axiom violations.
 
+- Item 4: N50/N43/N41 imports certified, N43 retained and N45 unchanged.
+  Current commit `Triangle compactification and real gauge imports`.
+  Destination/importer build, Lib audit and 35 separate probes pass.
+
 ## In progress
 
-- Item 4: certify the recorded imports.
+- Item 5: access-output certification and comprehensive gates.
 
 ## Next
-- Item 5: access-output certification; then comprehensive gates and six closures.
+- Complete the standard/chain/audit and aggregate G1 gates; six closure checks.
+- Commit item 5 with the final receipt and hand off for independent GO.
 
 ## Blocked
 

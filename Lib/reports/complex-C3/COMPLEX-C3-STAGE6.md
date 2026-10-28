@@ -9642,7 +9642,7 @@ Full evidence: `item2.log`; no archive, new hypothesis or Stage-5 return.
 
 ### Item 3 — unused hypotheses and their applications
 
-Commit: this boundary, `Differential ratios and native affine laws without unused hypotheses`.
+Commit: `c2a02de7`, `Differential ratios and native affine laws without unused hypotheses`.
 All ten complete source headers were compared with both the verified old/new
 annex and the candidate's node signature block, modulo whitespace. The old
 headers also match `729e943e`. Names, namespaces, universes, ambient section
@@ -9899,7 +9899,8 @@ nativeRadialBaseChange_not_holomorphic R ρ hρ
 ```
 
 Focused build: all eight changed/new implementation modules, their direct
-importers, Lib/Center/Unused roots and both corresponding audits. The exact
+importers, Lib/Center/Unused roots and Center.Proof.AxiomAudit. The Lib audit
+is also checked with item 4 below. The exact
 20-module command list is in `scratch/item3-modules.txt`; full output and the
 subsequent importing probe are in `scratch/item3.log`. The prepared G1 source is
 copied byte-identically from the correction seat, SHA-256
@@ -9916,3 +9917,44 @@ PROBE_EXIT=0
 All 3014 printed axiom sets are permitted. The importing probe reports
 zero errors, including all 42 typed examples, all 1,039 output checks and all
 1,039 public axiom sets. No Stage-5 return.
+
+### Item 4 — triangle, real-gauge and radial imports
+
+Commit: this boundary, `Triangle compactification and real gauge imports`.
+No Lean source edit is needed: N50/N43 were already correct at the initial HEAD,
+and item 1 supplied N41's required removal. The exact import sets match their
+candidate records. N50's source puts StripCompactification first; the recorded
+comma-separated list puts it last. No import is added, missing or substituted.
+N45's file is byte-identical to `729e943e`, with both RealGauge and Fan retained.
+N43 stays in Lib with all 13 declarations / 22 public names and active umbrella
+and audit registration. No declaration or public signature changes in this item.
+
+| Node | Source | Imports |
+|---|---|---|
+| N50 | `Lib/Analysis/Complex/RiemannMapping/TriangleGeometry.lean` | `Lib.Analysis.Complex.StripCompactification`, `Lib.Geometry.Complex.PeriodBasics`, `Lib.Geometry.Manifold.Instances.RiemannSphere` |
+| N43 | `Lib/Geometry/Complex/Cusp/RealGauge.lean` | `Lib.Geometry.Complex.PeriodChart`, `Lib.Geometry.Complex.LinearCovariance`, `Lib.Geometry.Complex.Cusp.AffineGauge` |
+| N41 | `Center/Native/Complex/CuspScope.lean` | `Center.Native.Complex.Fan` |
+| N45 | `Center/Native/Complex/AnnularComparison.lean` | `Center.Native.Complex.PeriodOpenCenter`, `Center.Native.Complex.Fan`, `Lib.Geometry.Complex.Cusp.RealGauge`, `Center.Native.Complex.CuspLift` |
+
+The obsolete RealValued import is absent from CuspScope, and GaugeRescale is
+absent from TriangleGeometry. N45's Fan import and N46's direct TranslationDefect
+import remain as recorded. All retained N43 names resolve across ordinary
+imports. `item4.lean` checks and prints the axiom sets of the 27 N50/N43/N41
+outputs plus eight suppliers: extensionFibre_complex, fibreTorusAtlas,
+AnalyticOnNhd.eq_const_of_im_eq_const and the five recorded triangle suppliers.
+Their actual types are in `item4.log`; the N41 planar-ball application and N28
+exact quotient application are also exercised by the G1 probe.
+
+Focused command: `lake.sh build Lib.AxiomAudit` followed in the same command by
+the nine modules listed in `scratch/item4-modules.txt` (destinations, all direct
+importers and roots). Separate importer: `lake.sh env lean .../scratch/item4.lean`.
+Both exits are 0.
+
+```text
+Build completed successfully (9870 jobs).
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+All 8594 printed axiom sets are permitted. No new hypothesis, archive,
+consumer call change or Stage-5 return. Full evidence: `item4.log`, `imports.json`.
