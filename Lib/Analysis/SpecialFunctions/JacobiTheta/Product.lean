@@ -10,7 +10,8 @@ public import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 
 The normalized Jacobi product `A(x, Q) = ∏ (1 - Q^j)(1 - Q^j e^{2πix})(1 - Q^j e^{-2πix})` is
 jointly analytic for `|Q| < 1` with `A(x, 0) = 1`, and `odd x T = 2 e^{πiT/4} sin(πx) A(x, e^{2πiT})`
-(DLMF 20.5.1).
+(DLMF 20.5.1). Consequently the zeros of `odd · T` are exactly the simple zeros at `ℤ + Tℤ`, and
+the first derivative at the origin is `2π e^{πiT/4} ∏ (1 - Q^j)^3`.
 -/
 
 @[expose] public noncomputable section
@@ -306,6 +307,249 @@ theorem odd_product (x T : ℂ) (hT : 0 < T.im) :
 /-- At zero nome the normalized product is one. -/
 theorem normalizedProduct_zero (x : ℂ) : normalizedProduct x 0 = 1 := by
   simp [normalizedProduct]
+
+end JacobiTheta
+namespace JacobiTheta
+
+/-- The period lattice `ℤ + Tℤ`. -/
+def unitLattice (T : ℂ) : Set ℂ := {x | ∃ m n : ℤ, x = m+n*T}
+
+/-- The product `B(Q) = ∏_{j ≥ 1} (1 - Q^j)^3`. -/
+def derivativeProduct (Q : ℂ) : ℂ := ∏' j : ℕ, (1-Q^(j+1))^3
+
+private lemma derivativeProduct_eq (Q : ℂ) : derivativeProduct Q = normalizedProduct 0 Q := by
+  unfold derivativeProduct normalizedProduct
+  refine tprod_congr fun j => ?_
+  simp only [mul_zero, Complex.exp_zero, mul_one]
+  ring
+
+private lemma normalizedProduct_slice_differentiableAt (x Q : ℂ) (hQ : ‖Q‖ < 1) :
+    DifferentiableAt ℂ (fun y => normalizedProduct y Q) x :=
+  ((normalizedProduct_analytic (x, Q) hQ).differentiableAt).comp x
+    (f := fun y : ℂ => (y, Q)) (by fun_prop)
+
+private lemma pow_succ_ne_one (Q : ℂ) (hQ : ‖Q‖ < 1) (j : ℕ) : Q^(j+1) ≠ 1 := by
+  intro h
+  have : ‖Q^(j+1)‖ < 1 := by
+    rw [norm_pow]; exact pow_lt_one₀ (norm_nonneg _) hQ (Nat.succ_ne_zero j)
+  rw [h, norm_one] at this
+  exact lt_irrefl _ this
+
+private lemma normalizedProduct_eq_zero_iff (x Q : ℂ) (hQ : ‖Q‖ < 1) :
+    normalizedProduct x Q = 0 ↔ ∃ j : ℕ, Q^(j+1)*Complex.exp (2*Real.pi*Complex.I*x) = 1 ∨
+      Q^(j+1)*Complex.exp (-2*Real.pi*Complex.I*x) = 1 := by
+  have hfac : ∀ j : ℕ, (1-Q^(j+1))*(1-Q^(j+1)*Complex.exp (2*Real.pi*Complex.I*x))*
+      (1-Q^(j+1)*Complex.exp (-2*Real.pi*Complex.I*x)) = 0 ↔
+      Q^(j+1)*Complex.exp (2*Real.pi*Complex.I*x) = 1 ∨
+        Q^(j+1)*Complex.exp (-2*Real.pi*Complex.I*x) = 1 := by
+    intro j
+    have h1 : 1 - Q^(j+1) ≠ 0 := sub_ne_zero.mpr (pow_succ_ne_one Q hQ j).symm
+    simp only [mul_eq_zero, h1, false_or, sub_eq_zero, eq_comm (a := (1 : ℂ))]
+  constructor
+  · intro h
+    by_contra hne
+    push Not at hne
+    have hne' : ∀ j : ℕ, 1 + productDefect x Q j ≠ 0 := by
+      intro j hj
+      have : (1-Q^(j+1))*(1-Q^(j+1)*Complex.exp (2*Real.pi*Complex.I*x))*
+          (1-Q^(j+1)*Complex.exp (-2*Real.pi*Complex.I*x)) = 0 := by
+        rw [← hj]; simp only [productDefect]; ring
+      rcases (hfac j).mp this with h' | h'
+      · exact (hne j).1 h'
+      · exact (hne j).2 h'
+    exact tprod_one_add_ne_zero_of_summable hne' (summable_productDefect x Q hQ)
+      ((normalizedProduct_eq x Q).symm.trans h)
+  · rintro ⟨j, hj⟩
+    exact tprod_of_exists_eq_zero ⟨j, (hfac j).mpr hj⟩
+
+private lemma nome_pow_mul_exp (T x : ℂ) (j : ℕ) :
+    nome T^(j+1)*Complex.exp (2*Real.pi*Complex.I*x) =
+      Complex.exp (2*Real.pi*Complex.I*(((j+1 : ℕ) : ℂ)*T+x)) := by
+  rw [nome, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+
+private lemma nome_pow_mul_exp' (T x : ℂ) (j : ℕ) :
+    nome T^(j+1)*Complex.exp (-2*Real.pi*Complex.I*x) =
+      Complex.exp (2*Real.pi*Complex.I*(((j+1 : ℕ) : ℂ)*T-x)) := by
+  rw [nome, ← Complex.exp_nat_mul, ← Complex.exp_add]; congr 1; ring
+
+private lemma exp_two_pi_eq_one_iff (w : ℂ) :
+    Complex.exp (2*Real.pi*Complex.I*w) = 1 ↔ ∃ m : ℤ, w = m := by
+  rw [Complex.exp_eq_one_iff]
+  have hπ : (2*Real.pi*Complex.I : ℂ) ≠ 0 := by
+    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  constructor
+  · rintro ⟨m, hm⟩
+    exact ⟨m, mul_left_cancel₀ hπ (by rw [hm]; ring)⟩
+  · rintro ⟨m, rfl⟩
+    exact ⟨m, by ring⟩
+
+/-- The zeros of the odd theta function are exactly the lattice points `ℤ + Tℤ`. -/
+theorem odd_zero_iff (x T : ℂ) (hT : 0 < T.im) : odd x T = 0 ↔ x ∈ unitLattice T := by
+  rw [odd_product x T hT]
+  have h2 : (2 : ℂ)*Complex.exp (Real.pi*Complex.I*T/4) ≠ 0 :=
+    mul_ne_zero two_ne_zero (Complex.exp_ne_zero _)
+  rw [mul_assoc, mul_eq_zero, or_iff_right h2, mul_eq_zero,
+    normalizedProduct_eq_zero_iff x _ (norm_nome_lt_one T hT), Complex.sin_eq_zero_iff]
+  simp only [nome_pow_mul_exp, nome_pow_mul_exp', exp_two_pi_eq_one_iff]
+  have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  constructor
+  · rintro (⟨k, hk⟩ | ⟨j, ⟨m, hm⟩ | ⟨m, hm⟩⟩)
+    · exact ⟨k, 0, by
+        have := mul_left_cancel₀ hπ (by rw [hk]; ring : (Real.pi : ℂ) * x = Real.pi * k)
+        rw [this]; push_cast; ring⟩
+    · exact ⟨m, -((j+1 : ℕ) : ℤ), by
+        have : x = m - ((j+1 : ℕ) : ℂ)*T := by rw [← hm]; ring
+        rw [this]; push_cast; ring⟩
+    · exact ⟨-m, ((j+1 : ℕ) : ℤ), by
+        have : x = ((j+1 : ℕ) : ℂ)*T - m := by rw [← hm]; ring
+        rw [this]; push_cast; ring⟩
+  · rintro ⟨m, n, rfl⟩
+    rcases lt_trichotomy n 0 with hn | hn | hn
+    · right
+      obtain ⟨j, hj⟩ : ∃ j : ℕ, n = -((j+1 : ℕ) : ℤ) := ⟨(-n).toNat - 1, by omega⟩
+      refine ⟨j, Or.inl ⟨m, ?_⟩⟩
+      rw [hj]; push_cast; ring
+    · left
+      exact ⟨m, by rw [hn]; push_cast; ring⟩
+    · right
+      obtain ⟨j, hj⟩ : ∃ j : ℕ, n = ((j+1 : ℕ) : ℤ) := ⟨n.toNat - 1, by omega⟩
+      refine ⟨j, Or.inr ⟨-m, ?_⟩⟩
+      rw [hj]; push_cast; ring
+
+private lemma odd_zero_value (T : ℂ) (hT : 0 < T.im) : odd 0 T = 0 := by
+  have h := odd_neg 0 T hT
+  rw [neg_zero] at h
+  linear_combination h / 2
+
+private lemma odd_integer_shift (T : ℂ) (hT : 0 < T.im) (m : ℤ) (y : ℂ) :
+    odd (y + m) T = (-1 : ℂ)^m * odd y T := by
+  induction m using Int.induction_on generalizing y with
+  | zero => simp
+  | succ k ih =>
+    have e : y + (((k : ℤ) + 1 : ℤ) : ℂ) = (y + ((k : ℤ) : ℂ)) + 1 := by push_cast; ring
+    rw [e, odd_add_one _ T hT, ih, zpow_add_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
+    ring
+  | pred k ih =>
+    have h := odd_add_one (y + ((-(k : ℤ) - 1 : ℤ) : ℂ)) T hT
+    have e : y + ((-(k : ℤ) - 1 : ℤ) : ℂ) + 1 = y + ((-(k : ℤ) : ℤ) : ℂ) := by push_cast; ring
+    rw [e, ih] at h
+    rw [zpow_sub_one₀ (by norm_num : (-1 : ℂ) ≠ 0)]
+    linear_combination h
+
+private lemma odd_period_shift (T : ℂ) (hT : 0 < T.im) (n : ℤ) :
+    ∃ a b : ℂ, a ≠ 0 ∧ ∀ y, odd (y + n*T) T = a * Complex.exp (b*y) * odd y T := by
+  induction n using Int.induction_on with
+  | zero => exact ⟨1, 0, one_ne_zero, fun y => by simp⟩
+  | succ k ih =>
+    obtain ⟨a, b, ha, h⟩ := ih
+    refine ⟨-Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*(((k : ℤ) : ℂ)*T)) * a,
+      b - 2*Real.pi*Complex.I, mul_ne_zero (neg_ne_zero.mpr (Complex.exp_ne_zero _)) ha,
+      fun y => ?_⟩
+    have e : y + (((k : ℤ) + 1 : ℤ) : ℂ)*T = (y + ((k : ℤ) : ℂ)*T) + T := by push_cast; ring
+    rw [e, odd_add_period _ T hT, h]
+    have : Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*(y+((k : ℤ) : ℂ)*T)) *
+        Complex.exp (b*y) =
+        Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*(((k : ℤ) : ℂ)*T)) *
+          Complex.exp ((b - 2*Real.pi*Complex.I)*y) := by
+      rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; ring
+    linear_combination (-a * odd y T) * this
+  | pred k ih =>
+    obtain ⟨a, b, ha, h⟩ := ih
+    refine ⟨-Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
+      ((((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) * a, b + 2*Real.pi*Complex.I,
+      mul_ne_zero (neg_ne_zero.mpr (Complex.exp_ne_zero _)) ha, fun y => ?_⟩
+    have hp := odd_add_period (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T) T hT
+    have e : y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T + T = y + (((-(k : ℤ) : ℤ)) : ℂ)*T := by
+      push_cast; ring
+    rw [e, h] at hp
+    have hZ : Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*
+        (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) * Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
+        (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) = 1 := by
+      rw [← Complex.exp_add]; ring_nf; exact Complex.exp_zero
+    have hw : odd (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T) T = -(a*Complex.exp (b*y)*odd y T) *
+        Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*(y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) := by
+      linear_combination Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
+        (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) * hp - odd (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T) T * hZ
+    have hXY : Complex.exp (b*y) * Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
+        (y + (((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) = Complex.exp (Real.pi*Complex.I*T+2*Real.pi*Complex.I*
+        ((((-(k : ℤ) - 1 : ℤ)) : ℂ)*T)) * Complex.exp ((b + 2*Real.pi*Complex.I)*y) := by
+      rw [← Complex.exp_add, ← Complex.exp_add]; congr 1; ring
+    rw [hw]
+    linear_combination (-(a * odd y T)) * hXY
+/-- The first derivative of the odd theta function at the origin is
+`2π e^{πiT/4} B(e^{2πiT})`. -/
+theorem oddDerivative_product (T : ℂ) (hT : 0 < T.im) :
+    oddDerivative T = 2*Real.pi*Complex.exp (Real.pi*Complex.I*T/4)*derivativeProduct (nome T) := by
+  have hfun : (fun x => odd x T) = fun x => 2*Complex.exp (Real.pi*Complex.I*T/4)*
+      Complex.sin (Real.pi*x)*normalizedProduct x (nome T) := funext fun x => odd_product x T hT
+  have hN := (normalizedProduct_slice_differentiableAt 0 (nome T) (norm_nome_lt_one T hT)).hasDerivAt
+  have hs : HasDerivAt (fun x : ℂ => Complex.sin (Real.pi*x)) (Complex.cos (Real.pi*0) * Real.pi) 0 :=
+    (Complex.hasDerivAt_sin _).comp 0 ((hasDerivAt_id (0 : ℂ)).const_mul (Real.pi : ℂ) |>.congr_deriv
+      (by simp))
+  have h := (hs.const_mul (2*Complex.exp (Real.pi*Complex.I*T/4))).mul hN
+  rw [oddDerivative, hfun]
+  have h' : HasDerivAt (fun x : ℂ => 2*Complex.exp (Real.pi*Complex.I*T/4)*
+      Complex.sin (Real.pi*x)*normalizedProduct x (nome T)) _ 0 := h
+  rw [h'.deriv, derivativeProduct_eq]
+  simp only [mul_zero, Complex.sin_zero, Complex.cos_zero, zero_mul, add_zero, one_mul]
+  ring
+
+/-- The normalized derivative product is analytic on the unit disc. -/
+theorem derivativeProduct_analytic : AnalyticOnNhd ℂ derivativeProduct {Q | ‖Q‖ < 1} := by
+  intro Q hQ
+  have h : derivativeProduct = fun Q => normalizedProduct 0 Q := funext derivativeProduct_eq
+  rw [h]
+  exact (normalizedProduct_analytic (0, Q) hQ).comp (f := fun Q : ℂ => ((0 : ℂ), Q))
+    (by fun_prop) |>.congr (Filter.Eventually.of_forall fun _ => rfl)
+
+/-- The normalized derivative product does not vanish on the unit disc. -/
+theorem derivativeProduct_ne_zero (Q : ℂ) (hQ : ‖Q‖ < 1) : derivativeProduct Q ≠ 0 := by
+  rw [derivativeProduct_eq, normalizedProduct_eq]
+  refine tprod_one_add_ne_zero_of_summable (fun j => ?_) (summable_productDefect 0 Q hQ)
+  have h : 1 + productDefect 0 Q j = (1 - Q^(j+1))^3 := by
+    simp only [productDefect, mul_zero, Complex.exp_zero, mul_one]; ring
+  rw [h]
+  exact pow_ne_zero _ (sub_ne_zero.mpr (pow_succ_ne_one Q hQ j).symm)
+
+/-- At zero nome the normalized derivative product is one. -/
+theorem derivativeProduct_zero : derivativeProduct 0 = 1 := by
+  simp [derivativeProduct]
+
+/-- The zeros of the odd theta function are simple. -/
+theorem odd_simple_zero (x T : ℂ) (hT : 0 < T.im) (hx : x ∈ unitLattice T) :
+    deriv (fun y => odd y T) x ≠ 0 := by
+  obtain ⟨m, n, rfl⟩ := hx
+  obtain ⟨a, b, ha, h⟩ := odd_period_shift T hT n
+  have hfun : (fun y => odd (y + ((m : ℂ) + n*T)) T) =
+      fun y => (-1 : ℂ)^m * a * (Complex.exp (b*y) * odd y T) := by
+    funext y
+    rw [show y + ((m : ℂ) + n*T) = (y + n*T) + m by ring, odd_integer_shift T hT, h]
+    ring
+  have hd : deriv (fun y => odd y T) ((m : ℂ) + n*T) =
+      deriv (fun y => odd (y + ((m : ℂ) + n*T)) T) 0 := by
+    have := deriv_comp_add_const (f := fun y => odd y T) (a := (m : ℂ) + n*T) (x := 0)
+    rw [zero_add] at this
+    exact this.symm
+  have he : HasDerivAt (fun y : ℂ => Complex.exp (b*y)) (Complex.exp (b*0) * b) 0 :=
+    (Complex.hasDerivAt_exp _).comp 0 (((hasDerivAt_id (0 : ℂ)).const_mul b).congr_deriv (by simp))
+  have ho := ((odd_entire T hT) 0).hasDerivAt
+  have hprod : HasDerivAt (fun y => (-1 : ℂ)^m * a * (Complex.exp (b*y) * odd y T)) _ 0 :=
+    (he.mul ho).const_mul ((-1 : ℂ)^m * a)
+  rw [hd, hfun, hprod.deriv, odd_zero_value T hT]
+  simp only [mul_zero, Complex.exp_zero, one_mul, zero_add]
+  refine mul_ne_zero (mul_ne_zero (zpow_ne_zero _ (by norm_num)) ha) ?_
+  have : deriv (fun x => odd x T) 0 = oddDerivative T := rfl
+  rw [this, oddDerivative_product T hT]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero
+    (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) (Complex.exp_ne_zero _))
+    (derivativeProduct_ne_zero _ (norm_nome_lt_one T hT))
+
+/-- The first derivative of the odd theta function at the origin does not vanish. -/
+theorem oddDerivative_ne_zero (T : ℂ) (hT : 0 < T.im) : oddDerivative T ≠ 0 := by
+  rw [oddDerivative_product T hT]
+  exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero
+    (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)) (Complex.exp_ne_zero _))
+    (derivativeProduct_ne_zero _ (norm_nome_lt_one T hT))
 
 end JacobiTheta
 end

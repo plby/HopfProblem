@@ -16393,3 +16393,22 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.normalizedProduct_analytic
 #check @JacobiTheta.normalizedProduct_zero
 #print axioms JacobiTheta.normalizedProduct_zero
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N06) -/
+#check @JacobiTheta.unitLattice
+#print axioms JacobiTheta.unitLattice
+#check @JacobiTheta.derivativeProduct
+#print axioms JacobiTheta.derivativeProduct
+#check @JacobiTheta.odd_zero_iff
+#print axioms JacobiTheta.odd_zero_iff
+#check @JacobiTheta.odd_simple_zero
+#print axioms JacobiTheta.odd_simple_zero
+#check @JacobiTheta.oddDerivative_product
+#print axioms JacobiTheta.oddDerivative_product
+#check @JacobiTheta.derivativeProduct_analytic
+#print axioms JacobiTheta.derivativeProduct_analytic
+#check @JacobiTheta.derivativeProduct_ne_zero
+#print axioms JacobiTheta.derivativeProduct_ne_zero
+#check @JacobiTheta.derivativeProduct_zero
+#print axioms JacobiTheta.derivativeProduct_zero
+#check @JacobiTheta.oddDerivative_ne_zero
+#print axioms JacobiTheta.oddDerivative_ne_zero
