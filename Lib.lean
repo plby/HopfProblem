@@ -945,6 +945,7 @@ import Lib.GroupTheory.FreeProduct.FactorInversion
 import Lib.Geometry.Complex.Quotient.ChangeOfMarking
 import Lib.GroupTheory.FreeProduct.ConjugateFactors
 import Lib.Geometry.Complex.Surface.MeridianEndpoint
+import Lib.Geometry.Complex.Surface.PuncturedDiscWinding
 
 /-!
 # Reusable V10 Section 6 library

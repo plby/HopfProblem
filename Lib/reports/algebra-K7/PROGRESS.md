@@ -125,3 +125,26 @@ in `ALGEBRA-K7-STAGE6.md`; logs are in the seat scratch directory.
 ### Blocked
 
 None. No Stage 1–3 or Stage 5 return, supplier wait, or new hypothesis.
+
+## Review fixes 2026-10-29 (N47 packet)
+
+Fix seat (Claude Opus 5.5). Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K7-N47.md`; review
+`/home/goblin/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`. Base head 37fcdebc.
+
+### Done
+
+| Item | Commit | Note |
+|---|---|---|
+| 1 F1 hoist punctured-disc winding helpers | see `git log` | new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean`; both private copies removed; 324 public types and definition values of Covering / MeridianEndpoint / PeriodConvention hash-identical before and after |
+
+### In progress
+
+Item 2 (F2–F4).
+
+### Next
+
+Items 3 (ledger/receipt notes F5, D1–D3), 4 (receipt section), final gate.
+
+### Blocked
+
+None.
