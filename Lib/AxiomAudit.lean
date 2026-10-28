@@ -15623,3 +15623,8 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.invariant_neighborhood
 #check @RiemannSurface.invariant_local_quotient
 #print axioms RiemannSurface.invariant_local_quotient
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N30) -/
+
+#check @RiemannSurface.effective_rotation
+#print axioms RiemannSurface.effective_rotation

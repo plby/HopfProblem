@@ -36,7 +36,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B26 | adb7faa7 | Lib.Geometry.Complex.GraphNormalization |
 | B27 | a59cb8fa | Lib.Geometry.Complex.GraphNormalization |
 | B28 | b42a4184 | Lib.Geometry.Complex.GraphNormalization |
-| B29 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B29 | 95c41c37 | Lib.Geometry.Complex.Surface.Covering |
+| B30 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -44,7 +45,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B30 (N30: effective cyclic stabilizers and power coordinates).
+- B31 (N31: Hausdorff separation of the quotient).
 
 ## Blocked / returns
 

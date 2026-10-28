@@ -61,4 +61,115 @@ theorem invariant_local_quotient (x : S) (U : StabilizerNeighborhood.Neighborhoo
 
 end N29
 
+section N30
+variable {S : Type s} [TopologicalSpace S] [T2Space S] [SecondCountableTopology S] [ConnectedSpace S]
+variable {G : Type u} [Group G] [MulAction G S] [ContinuousConstSMul G S]
+variable [ProperlyDiscontinuousSMul G S] [FaithfulSMul G S]
+variable (a : ComplexGeometry.Atlas ℂ S)
+variable (hG : ∀ g : G, ComplexGeometry.Hol a.charts a.charts (fun p : S => g • p))
+
+omit [SecondCountableTopology S] in
+/-- Identity principle: a holomorphic self-map of a connected Riemann surface which fixes a
+nonempty open set is the identity. -/
+private theorem fixed_of_open {f : S → S} (hf : ComplexGeometry.Hol a.charts a.charts f)
+    (V : Set S) (hV : IsOpen V) (hne : V.Nonempty) (hfix : ∀ p ∈ V, f p = p) :
+    ∀ p, f p = p := by
+  let ch : ChartedSpace ℂ S := a.charts
+  have hcont : Continuous f := ContMDiff.continuous hf
+  let A : Set S := {p | ∀ᶠ q in 𝓝 p, f q = q}
+  have hAo : IsOpen A := isOpen_iff_mem_nhds.2 fun p hp => hp.eventually_nhds
+  have hAne : A.Nonempty := by
+    obtain ⟨p, hp⟩ := hne
+    exact ⟨p, Filter.eventually_of_mem (hV.mem_nhds hp) hfix⟩
+  have hFc : IsClosed {q | f q = q} := isClosed_eq hcont continuous_id
+  have hAc : IsClosed A := by
+    rw [← closure_subset_iff_isClosed]
+    intro p hp
+    have hpf : f p = p :=
+      hFc.closure_subset (closure_mono (fun q (hq : q ∈ A) => hq.self_of_nhds) hp)
+    by_contra hpA
+    set φ := chartAt ℂ p
+    have hsrc : p ∈ φ.source := mem_chart_source ℂ p
+    have hrep : ContDiffAt ℂ 1 (φ ∘ f ∘ φ.symm) (φ p) := by
+      have := ComplexGeometry.contDiffAt_chartRep_of_contMDiffAt_hol (hf p)
+      rwa [hpf] at this
+    have han : AnalyticAt ℂ (φ ∘ f ∘ φ.symm) (φ p) := by
+      have hev := hrep.eventually (by simp)
+      exact DifferentiableOn.analyticAt (s := {y | ContDiffAt ℂ 1 (φ ∘ f ∘ φ.symm) y})
+        (fun y (hy : ContDiffAt ℂ 1 (φ ∘ f ∘ φ.symm) y) =>
+          (hy.differentiableAt one_ne_zero).differentiableWithinAt) hev
+    -- near `p`, the point and its image lie in the chart
+    have hnear : ∀ᶠ q in 𝓝 p, q ∈ φ.source ∧ f q ∈ φ.source := by
+      refine Filter.Eventually.and (φ.open_source.mem_nhds hsrc) ?_
+      exact hcont.continuousAt.preimage_mem_nhds (by rw [hpf]; exact φ.open_source.mem_nhds hsrc)
+    have hval : ∀ᶠ q in 𝓝 p, (φ ∘ f ∘ φ.symm) (φ q) = φ (f q) := by
+      filter_upwards [hnear] with q hq
+      simp [φ.left_inv hq.1]
+    rcases han.eventually_eq_or_eventually_ne analyticAt_id with h | h
+    · apply hpA
+      have h' : ∀ᶠ q in 𝓝 p, (φ ∘ f ∘ φ.symm) (φ q) = φ q :=
+        (φ.continuousAt hsrc).eventually h
+      filter_upwards [h', hval, hnear] with q h1 h2 h3
+      exact φ.injOn h3.2 h3.1 (h2.symm.trans h1)
+    · have htend : Filter.Tendsto φ (𝓝[≠] p) (𝓝[≠] (φ p)) := by
+        refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+          ((φ.continuousAt hsrc).mono_left nhdsWithin_le_nhds) ?_
+        filter_upwards [nhdsWithin_le_nhds (φ.open_source.mem_nhds hsrc), self_mem_nhdsWithin]
+          with q hq hqp
+        exact fun heq => hqp (φ.injOn hq hsrc heq)
+      have hne' : ∀ᶠ q in 𝓝[≠] p, f q ≠ q := by
+        filter_upwards [htend.eventually h, nhdsWithin_le_nhds hval, nhdsWithin_le_nhds hnear]
+          with q h1 h2 h3 heq
+        exact h1 (by rw [h2, heq]; rfl)
+      have hfreq : ∃ᶠ q in 𝓝[≠] p, q ∈ A := by
+        rw [← mem_closure_ne_iff_frequently_within]
+        rwa [show A \ {p} = A from Set.sdiff_singleton_eq_self hpA]
+      obtain ⟨q, hqA, hq⟩ := (hfreq.and_eventually hne').exists
+      exact hq hqA.self_of_nhds
+  have := (IsClopen.eq_univ ⟨hAc, hAo⟩ hAne)
+  intro p
+  have hp : p ∈ A := this ▸ Set.mem_univ p
+  exact hp.self_of_nhds
+
+include hG in
+/-- At a point with a centered holomorphic coordinate, an effective action has a rotation chart
+with faithful character; the stabilizer is cyclic of the order of the chart. -/
+theorem effective_rotation (s : S) (u : OpenPartialHomeomorph S ℂ)
+    (hs : s ∈ u.source) (hz : u s = 0)
+    (hu : ComplexGeometry.HolOn a.charts (inferInstance : ChartedSpace ℂ ℂ) u u.source)
+    (hui : ComplexGeometry.HolOn (inferInstance : ChartedSpace ℂ ℂ) a.charts u.symm u.target) :
+    ∃ c : ComplexGeometry.RotationChart (G := G) a s u,
+      Function.Injective c.character ∧ c.order = Nat.card (MulAction.stabilizer G s) ∧
+      IsCyclic (MulAction.stabilizer G s) := by
+  obtain ⟨c⟩ := ComplexGeometry.rotationChart_exists (G := G) a hG s u hs hz hu hui
+  have hinj : Function.Injective c.character := by
+    rw [injective_iff_map_eq_one]
+    intro h hh
+    have hfix : ∀ p ∈ c.coordinate.source, h.val • p = p := by
+      intro p hp
+      refine c.coordinate.injOn (c.invariant h p hp) hp ?_
+      rw [c.equivariant h p hp, hh, Units.val_one, one_mul]
+    have hall := fixed_of_open a (hG h.val) _ c.coordinate.open_source
+      ⟨s, c.center⟩ hfix
+    exact Subtype.ext (eq_of_smul_eq_smul (fun p => by rw [hall p, one_smul]) : h.val = 1)
+  have hfin := c.finite_stabilizer
+  refine ⟨c, hinj, ?_, ?_⟩
+  · have hpos : NeZero c.order := ⟨c.order_pos.ne'⟩
+    let e : MulAction.stabilizer G s → rootsOfUnity c.order ℂ := fun h =>
+      ⟨c.character h, (mem_rootsOfUnity _ _).2 (Units.ext (by
+        rw [Units.val_pow_eq_pow_val, Units.val_one]
+        exact (c.effective_image _).1 ⟨h, rfl⟩))⟩
+    have he : Function.Bijective e := by
+      refine ⟨fun h₁ h₂ heq => hinj (congrArg Subtype.val heq), fun ζ => ?_⟩
+      have hζ : ((ζ : ℂˣ) : ℂ) ^ c.order = 1 := by
+        have := (mem_rootsOfUnity _ _).1 ζ.2
+        rw [← Units.val_pow_eq_pow_val, this, Units.val_one]
+      obtain ⟨h, hh⟩ := (c.effective_image _).2 hζ
+      exact ⟨h, Subtype.ext (Units.ext hh)⟩
+    rw [Nat.card_eq_of_bijective e he, Complex.card_rootsOfUnity]
+  · exact isCyclic_of_injective_ringHom ((Units.coeHom ℂ).comp c.character)
+      (Units.val_injective.comp hinj)
+
+end N30
+
 end RiemannSurface
