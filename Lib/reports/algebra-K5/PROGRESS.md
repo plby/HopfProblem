@@ -1,0 +1,72 @@
+# K5 Stage 6 — progress
+
+Brief: `/home/goblin/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `824c58cd…4ef85` (re-freeze 2026-10-27 vs amended K4; boundaries up to B02 built against `bc0fed01…7132`, no implemented boundary affected). Base `7c957af8`.
+Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
+
+## Done
+
+- B01 (N01) `Lib/Topology/Toric/LogarithmicShear.lean` — commit: see `git log` ("logarithmic shear").
+- B04 `Lib.Geometry.Manifold.SmoothLocalization` — committed (subject in `git log`).
+- B05 `Lib.Geometry.Manifold.Flow.Continuation` — committed (subject in `git log`).
+- B11 external adoption (K3 landed outputs) — receipt-only commit.
+- B12 external adoption (K3 landed outputs) — receipt-only commit.
+- B13 external adoption (K3 landed outputs) — receipt-only commit.
+- B14 external adoption (K3 landed outputs) — receipt-only commit.
+- B15 external adoption (K3 landed outputs) — receipt-only commit.
+- B16 external adoption (K3 landed outputs) — receipt-only commit.
+- B23 external adoption (K3 landed outputs) — receipt-only commit.
+- B28 external adoption (K3 landed outputs) — receipt-only commit.
+- B20 `Lib.Topology.Covering.CyclicAffine` — committed (subject in `git log`).
+- B21 `Lib.GroupTheory.FreeProduct.Torsion` — committed (subject in `git log`).
+- B22 `Lib.Topology.Covering.FreeProductDiagonal` — committed (subject in `git log`).
+- B26 `Lib.LinearAlgebra.InvariantTransvection` — committed (subject in `git log`).
+- B35 `Lib.RepresentationTheory.CyclicFreeProductCocycle` — committed (subject in `git log`).
+- B41 `Lib.GroupTheory.AffineCharge` — committed (subject in `git log`).
+- B47 `Lib.LinearAlgebra.Matrix.GraphShear` — committed (subject in `git log`).
+- B03 `Lib.Data.ZMod.SignedChineseRemainder` — committed (subject in `git log`).
+- B34 `Lib.Topology.Equivariant.TranslationCocycles` — committed (subject in `git log`).
+- B36 `Lib.Topology.Covering.Quotient` — committed (subject in `git log`).
+- B32 `Lib.Topology.MappingTorus.AffineUntwisting` — committed (subject in `git log`).
+- B38 `Lib.Topology.MappingTorus.TranslationRestriction` — committed (subject in `git log`).
+- B42 `Lib.Topology.MappingTorus.TranslatedMeridian` — committed (subject in `git log`).
+- B18 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B19 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B24 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B25 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B27 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B48 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B40 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B17 `Lib.Geometry.Manifold.Gluing.Annular` — committed (subject in `git log`).
+- B45 `Lib.Geometry.Manifold.Gluing.TranslationReduction` — committed (subject in `git log`).
+- B02 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B29 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B30 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B33 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B37 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B39 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B44 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B06 `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` — committed (subject in `git log`).
+- B07 `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` — committed (subject in `git log`).
+- (second seat, 2026-10-28) merge `5089f148` built green unchanged (no fix commit).
+- B03 completed: K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` landed in the same file; adoption commit.
+- B43 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the signed charge of every admitted attachment").
+
+## In progress
+
+- none
+
+## Next
+
+- No boundary with inputs at head remains; comprehensive gate green at `89e97671` (receipt "Resumed 2026-10-28" → "Final check"). Next work arrives only with C5 landing (then B08–B10, B31, B46, B49).
+
+## Blocked / waiting
+
+- B08, B09, B10, B31: C5 records `ComplexGeometry.CuspFilling.*`, `Center.Native.Complex.CuspFilling.*`,
+  `Center.Native.Complex.nativeSmoothFan`, `NativeFanIndex` not at head.
+- B46 (needs B31), B49 (needs B46).
+
+## How to resume
+
+Build: `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+/home/goblin/seats/stage6-algebra-K5/lake.sh build <module>`. Register each new module in `Lib.lean`
+/ `Center.lean` and append its outputs to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`.

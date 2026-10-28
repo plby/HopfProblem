@@ -15252,3 +15252,187 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.torusCongr
 #check @MappingTorus.torusCongr_mk
 #print axioms MappingTorus.torusCongr_mk
+
+/-! ## Smooth filling gauge: `Lib.Topology.Toric.LogarithmicShear` (B01) -/
+
+#check @ToricLogarithmicShear.distinct_phases
+#print axioms ToricLogarithmicShear.distinct_phases
+#check @ToricLogarithmicShear.finite_translation_stabilizer
+#print axioms ToricLogarithmicShear.finite_translation_stabilizer
+#check @ToricLogarithmicShear.imagePath
+#print axioms ToricLogarithmicShear.imagePath
+#check @ToricLogarithmicShear.no_continuous_extension
+#print axioms ToricLogarithmicShear.no_continuous_extension
+#check @ToricLogarithmicShear.path
+#print axioms ToricLogarithmicShear.path
+#check @ToricLogarithmicShear.path_limits
+#print axioms ToricLogarithmicShear.path_limits
+#check @ToricLogarithmicShear.phase
+#print axioms ToricLogarithmicShear.phase
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.SmoothLocalization` (B04) -/
+
+#check @SmoothLocalization.cutoff
+#print axioms SmoothLocalization.cutoff
+#check @SmoothLocalization.partition
+#print axioms SmoothLocalization.partition
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.Continuation` (B05) -/
+
+#check @FlowConstruction.compact_trajectory_continuation
+#print axioms FlowConstruction.compact_trajectory_continuation
+#check @FlowConstruction.exists_smooth_local_flow
+#print axioms FlowConstruction.exists_smooth_local_flow
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.CyclicAffine` (B20) -/
+
+#check @AffineCyclicAction.coprime_charge_no_fixed_point
+#print axioms AffineCyclicAction.coprime_charge_no_fixed_point
+
+/-! ## Smooth filling gauge: `Lib.GroupTheory.FreeProduct.Torsion` (B21) -/
+
+#check @Monoid.CoprodI.nontrivial_torsion_conjugate_factor
+#print axioms Monoid.CoprodI.nontrivial_torsion_conjugate_factor
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.FreeProductDiagonal` (B22) -/
+
+#check @FreeProductDiagonal.free_proper_diagonal
+#print axioms FreeProductDiagonal.free_proper_diagonal
+#check @FreeProductDiagonal.quotient_cover
+#print axioms FreeProductDiagonal.quotient_cover
+
+/-! ## Smooth filling gauge: `Lib.LinearAlgebra.InvariantTransvection` (B26) -/
+
+#check @InvariantTransvection.centralizes
+#print axioms InvariantTransvection.centralizes
+#check @InvariantTransvection.determinant
+#print axioms InvariantTransvection.determinant
+#check @InvariantTransvection.laws
+#print axioms InvariantTransvection.laws
+#check @InvariantTransvection.preserves_form
+#print axioms InvariantTransvection.preserves_form
+#check @InvariantTransvection.shear
+#print axioms InvariantTransvection.shear
+
+/-! ## Smooth filling gauge: `Lib.RepresentationTheory.CyclicFreeProductCocycle` (B35) -/
+
+#check @CyclicFreeProductCocycle.exists_prescribed_cocycle
+#print axioms CyclicFreeProductCocycle.exists_prescribed_cocycle
+
+/-! ## Smooth filling gauge: `Lib.GroupTheory.AffineCharge` (B41) -/
+
+#check @AffineCharge.integer_character_on_generators
+#print axioms AffineCharge.integer_character_on_generators
+
+/-! ## Smooth filling gauge: `Lib.LinearAlgebra.Matrix.GraphShear` (B47) -/
+
+#check @Matrix.GraphShear.covariance
+#print axioms Matrix.GraphShear.covariance
+#check @Matrix.GraphShear.frame
+#print axioms Matrix.GraphShear.frame
+#check @Matrix.GraphShear.integral_exponential
+#print axioms Matrix.GraphShear.integral_exponential
+#check @Matrix.GraphShear.kernel_transport
+#print axioms Matrix.GraphShear.kernel_transport
+#check @Matrix.GraphShear.shear
+#print axioms Matrix.GraphShear.shear
+
+/-! ## Smooth filling gauge: `Lib.Data.ZMod.SignedChineseRemainder` (B03) -/
+
+#check @ZMod.signed_residue_bijective
+#print axioms ZMod.signed_residue_bijective
+
+/-! ## Smooth filling gauge: `Lib.Topology.Equivariant.TranslationCocycles` (B34) -/
+
+#check @EquivariantTranslation.invariant_character_cocycle
+#print axioms EquivariantTranslation.invariant_character_cocycle
+
+/-! ## Smooth filling gauge: `Lib.Topology.Covering.Quotient` (B36) -/
+
+#check @CoveringQuotient.smooth_descended_homeomorph
+#print axioms CoveringQuotient.smooth_descended_homeomorph
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.AffineUntwisting` (B32) -/
+
+#check @MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
+#print axioms MappingTorus.LatticeModel.Data.integral_fixed_shift_comparison
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.TranslationRestriction` (B38) -/
+
+#check @TranslationRestriction.exact_on_subset
+#print axioms TranslationRestriction.exact_on_subset
+
+/-! ## Smooth filling gauge: `Lib.Topology.MappingTorus.TranslatedMeridian` (B42) -/
+
+#check @MappingTorus.TranslatedMeridian.endpoints
+#print axioms MappingTorus.TranslatedMeridian.endpoints
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Gluing.Annular` (B17) -/
+
+#check @Glue.Annular.separated_by_full_base_fibres
+#print axioms Glue.Annular.separated_by_full_base_fibres
+#check @Glue.Annular.separated_truncation_topology
+#print axioms Glue.Annular.separated_truncation_topology
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Gluing.TranslationReduction` (B45) -/
+
+#check @Glue.orbit_invariant
+#print axioms Glue.orbit_invariant
+#check @Glue.pieceDiffeomorph
+#print axioms Glue.pieceDiffeomorph
+#check @Glue.pieceDiffeomorph_values
+#print axioms Glue.pieceDiffeomorph_values
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` (B06) -/
+
+#check @NormalCrossingDeformation.Family
+#print axioms NormalCrossingDeformation.Family
+#check @NormalCrossingDeformation.Model
+#print axioms NormalCrossingDeformation.Model
+#check @NormalCrossingDeformation.TangentToBranches
+#print axioms NormalCrossingDeformation.TangentToBranches
+#check @NormalCrossingDeformation.relative_field
+#print axioms NormalCrossingDeformation.relative_field
+#check @NormalCrossingDeformation.Family.centered
+#print axioms NormalCrossingDeformation.Family.centered
+#check @NormalCrossingDeformation.Family.charts
+#print axioms NormalCrossingDeformation.Family.charts
+#check @NormalCrossingDeformation.Family.coordinates
+#print axioms NormalCrossingDeformation.Family.coordinates
+#check @NormalCrossingDeformation.Family.height
+#print axioms NormalCrossingDeformation.Family.height
+#check @NormalCrossingDeformation.Family.height_chart
+#print axioms NormalCrossingDeformation.Family.height_chart
+#check @NormalCrossingDeformation.Family.height_smooth
+#print axioms NormalCrossingDeformation.Family.height_smooth
+#check @NormalCrossingDeformation.Family.mk
+#print axioms NormalCrossingDeformation.Family.mk
+#check @NormalCrossingDeformation.Family.parameter
+#print axioms NormalCrossingDeformation.Family.parameter
+#check @NormalCrossingDeformation.Family.parameter_chart
+#print axioms NormalCrossingDeformation.Family.parameter_chart
+#check @NormalCrossingDeformation.Family.parameter_smooth
+#print axioms NormalCrossingDeformation.Family.parameter_smooth
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` (B07) -/
+
+#check @NormalCrossingDeformation.Fibre
+#print axioms NormalCrossingDeformation.Fibre
+#check @NormalCrossingDeformation.chartAt_fibre
+#print axioms NormalCrossingDeformation.chartAt_fibre
+#check @NormalCrossingDeformation.endpoint_transport
+#print axioms NormalCrossingDeformation.endpoint_transport
+#check @NormalCrossingDeformation.fibreChart
+#print axioms NormalCrossingDeformation.fibreChart
+#check @NormalCrossingDeformation.fibreChart_apply
+#print axioms NormalCrossingDeformation.fibreChart_apply
+#check @NormalCrossingDeformation.fibreChart_source
+#print axioms NormalCrossingDeformation.fibreChart_source
+#check @NormalCrossingDeformation.fibreChart_symm
+#print axioms NormalCrossingDeformation.fibreChart_symm
+#check @NormalCrossingDeformation.fibreChart_target
+#print axioms NormalCrossingDeformation.fibreChart_target
+#check @NormalCrossingDeformation.fibreChartedSpace
+#print axioms NormalCrossingDeformation.fibreChartedSpace
+#check @NormalCrossingDeformation.fibre_manifold
+#print axioms NormalCrossingDeformation.fibre_manifold

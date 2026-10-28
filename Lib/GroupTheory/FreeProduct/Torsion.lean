@@ -7,6 +7,8 @@ import Mathlib.GroupTheory.CoprodI
 import Mathlib.GroupTheory.OrderOfElement
 import Mathlib.Tactic.Group
 
+universe u v
+
 /-!
 # Torsion in a free product is conjugate into a factor
 
@@ -242,5 +244,17 @@ theorem eq_one_or_exists_conj_of_isOfFinOrder [DecidableEq ι] [∀ i, Decidable
       obtain ⟨k, x, u, hu⟩ := NeWord.exists_conj_of_isOfFinOrder w.length w rfl (hprod ▸ hg)
       exact ⟨k, x, u, hprod ▸ hu⟩
     · exact absurd (hprod ▸ hg) (NeWord.not_isOfFinOrder_prod w (Ne.symm hij))
+
+/-- A nontrivial element of finite order in a free product of groups is conjugate to a nontrivial
+element of one of the factors. -/
+theorem nontrivial_torsion_conjugate_factor
+    {ι : Type u} {G : ι → Type v} [∀ i, Group (G i)]
+    (g : _root_.Monoid.CoprodI G) (hg : IsOfFinOrder g) (hne : g ≠ 1) :
+  ∃ (i : ι) (x : G i) (a : _root_.Monoid.CoprodI G), x ≠ 1 ∧ g = a * _root_.Monoid.CoprodI.of (M := G) x * a⁻¹ := by
+  classical
+  rcases eq_one_or_exists_conj_of_isOfFinOrder g hg with h | ⟨k, x, u, hu⟩
+  · exact absurd h hne
+  · refine ⟨k, x, u, fun hx => hne ?_, hu⟩
+    rw [hu, hx, map_one, mul_one, mul_inv_cancel]
 
 end Monoid.CoprodI

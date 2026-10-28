@@ -1,0 +1,292 @@
+# K5 — Stage 6 receipt: the smooth filling gauge
+
+Model: Claude Opus 5.5, effort high. Started 2026-10-27.
+
+Worktree `/home/goblin/hopf-stage6-algebra-K5`, branch `seat/stage6-algebra-K5`, created from
+`center/native` at `7c957af8a7b926a9b36fcb5ffe1cc6b7d1a737b7` (verified with `git rev-parse HEAD` before
+the first edit). Ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md`,
+SHA-256 `bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132` (verified, equal to the reviewed
+hash). Textbook SHA-256 `af402e670eed3001e3d5a8db4be784e0393e8fe49d845c3c0953a3eb884d2c8d` (verified).
+Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K5/lake.sh` (cores 8-15).
+Progress and resume notes: `PROGRESS.md` next to this file.
+
+Ledger re-freeze (recorded by the fresh agent that resumed the branch at `64cc1aa4`, 2026-10-28): the
+K5 ledger was recertified against the amended K4 ledger and is frozen GO at SHA-256
+`824c58cd54e9ccec4c355f55bb391b8e11efc3413d7de47fe6eb9400fde4ef85` (verified with `sha256sum`; section
+"Re-freeze 2026-10-27 — targeted recertification against amended K4" of
+`CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER_REVIEW.md`, receipt `RECERT_K5_VS_K4_AMEND_2026-10-27.md`).
+The boundaries up to B02 were built against the previous hash
+`bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132`; the only edits are the two K4 N18
+quotations (`ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` without the binders `hm`/`hr`) and the K4
+supplier fingerprint — CHARGED supplier records that are supplier waits at this head (K4 not merged), so
+no implemented boundary is affected. Boundaries from B29 on are built against `824c58cd…`.
+
+## Actual supplier signatures
+
+`SUPPLIER-SIGNATURES.md` next to this file: every declaration quoted in the ledger §4.3 supplier
+blocks, looked up at head `7c957af8` (905 resolve, with their actual types; 343 do not exist at head).
+Summary of the missing ones:
+
+- K3: all landed (the three N14 names listed as missing are an extraction artifact; they exist under
+  `MappingTorus.LatticeModel.Data`).
+- K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer`; K4 N60
+  `Center.Native.Algebra.NoetherComplement.geometric_charge`,
+  `Center.Native.Algebra.NoetherComplement.signed_unit_framing` — not at head (K4 Stage 6 on
+  `seat/stage6-algebra-K4`, not merged): supplier wait.
+- C5 N01, N03–N07, N20 (54 names) — C5 Stage 6 has not landed: supplier wait.
+- C3 N11, N18–N23, N26–N30, N33, N35, N38, N40, N41, N44–N48, N50, N51 — not at head (C3 Stage 6 on
+  `seat/stage6-complex-C3-6`): supplier wait wherever a K5 node consumes them.
+
+## Boundaries
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B01 | (this commit) | 7/7 | `lake.sh build Lib.Topology.Toric.LogarithmicShear` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+| B04 | (commit `B04` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.SmoothLocalization` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B05 | (commit `B05` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.Flow.Continuation` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B11 | (adoption; commit `B11` subject in `git log`) | 2/2 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B12 | (adoption; commit `B12` subject in `git log`) | 12/12 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B13 | (adoption; commit `B13` subject in `git log`) | 81/81 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B14 | (adoption; commit `B14` subject in `git log`) | 10/10 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B15 | (adoption; commit `B15` subject in `git log`) | 30/30 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B16 | (adoption; commit `B16` subject in `git log`) | 27/27 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B23 | (adoption; commit `B23` subject in `git log`) | 2/2 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B28 | (adoption; commit `B28` subject in `git log`) | 40/40 landed (K3) | name check at head, no new declaration | landed K3 outputs, audited in `Lib/AxiomAudit.lean` |
+| B20 | (commit `B20` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.CyclicAffine` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B21 | (commit `B21` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.FreeProduct.Torsion` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B22 | (commit `B22` subject in `git log`) | 2/2 | `lake.sh build Lib.Topology.Covering.FreeProductDiagonal` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B26 | (commit `B26` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.InvariantTransvection` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
+| B35 | (commit `B35` subject in `git log`) | 1/1 | `lake.sh build Lib.RepresentationTheory.CyclicFreeProductCocycle` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B41 | (commit `B41` subject in `git log`) | 1/1 | `lake.sh build Lib.GroupTheory.AffineCharge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B47 | (commit `B47` subject in `git log`) | 5/5 | `lake.sh build Lib.LinearAlgebra.Matrix.GraphShear` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
+| B03 | (commit `B03` subject in `git log`) | 1/1 | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B34 | (commit `B34` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Equivariant.TranslationCocycles` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B36 | (commit `B36` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.Covering.Quotient` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B32 | (commit `B32` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.AffineUntwisting` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B38 | (commit `B38` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslationRestriction` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B42 | (commit `B42` subject in `git log`) | 1/1 | `lake.sh build Lib.Topology.MappingTorus.TranslatedMeridian` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B18 | (commit `B18` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
+| B19 | (commit `B19` subject in `git log`) | 5/5 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 5 within `[propext, Classical.choice, Quot.sound]` |
+| B24 | (commit `B24` subject in `git log`) | 6/6 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 6 within `[propext, Classical.choice, Quot.sound]` |
+| B25 | (commit `B25` subject in `git log`) | 4/4 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 4 within `[propext, Classical.choice, Quot.sound]` |
+| B27 | (commit `B27` subject in `git log`) | 7/7 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+| B48 | (commit `B48` subject in `git log`) | 4/4 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 4 within `[propext, Classical.choice, Quot.sound]` |
+| B40 | (commit `B40` subject in `git log`) | 1/1 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B17 | (commit `B17` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.Gluing.Annular` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B45 | (commit `B45` subject in `git log`) | 3/3 | `lake.sh build Lib.Geometry.Manifold.Gluing.TranslationReduction` exit 0 | all 3 within `[propext, Classical.choice, Quot.sound]` |
+| B02 | (commit `B02` subject in `git log`) | 2/2 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B29 | (commit `B29` subject in `git log`) | 13/13 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 13 within `[propext, Classical.choice, Quot.sound]` |
+| B30 | (commit `B30` subject in `git log`) | 8/8 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 8 within `[propext, Classical.choice, Quot.sound]` |
+| B33 | (commit `B33` subject in `git log`) | 7/7 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 7 within `[propext, Classical.choice, Quot.sound]` |
+| B37 | (commit `B37` subject in `git log`) | 17/17 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 17 within `[propext, Classical.choice, Quot.sound]` |
+| B39 | (commit `B39` subject in `git log`) | 1/1 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 1 within `[propext, Classical.choice, Quot.sound]` |
+| B44 | (commit `B44` subject in `git log`) | 43/43 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 43 within `[propext, Classical.choice, Quot.sound]` |
+| B06 | (commit `B06` subject in `git log`) | 14/14 | `lake.sh build Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` exit 0 | all 14 within `[propext, Classical.choice, Quot.sound]` |
+| B07 | (commit `B07` subject in `git log`) | 10/10 | `lake.sh build Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` exit 0 | all 10 within `[propext, Classical.choice, Quot.sound]` |
+
+## Notes on the recorded contexts
+
+- B01: the recorded visibility line `open scoped ContDiff Manifold BigOperators Matrix` does not elaborate
+  with the recorded imports (the namespaces `ContDiff`, `Manifold` do not exist there); the file opens
+  `BigOperators Matrix` only. `Mathlib.Analysis.SpecialFunctions.Pow.Continuity` replaces
+  `Pow.Real` (it imports it) because the limit `r^a → 0` uses `Real.continuousAt_rpow_const`. No public
+  output changes.
+- B20: the recorded imports do not provide `NormedSpace` or `≃L`; `Mathlib.Analysis.Normed.Module.Basic` and `Mathlib.Topology.Algebra.Module.Equiv` are added. `hA`, `hM`, `hv` are recorded hypotheses the proof does not need (`linter.unusedVariables` off for the declaration).
+- B26: the recorded `open Set Function Filter Topology` does not elaborate with the recorded import (no `Topology` namespace); the file opens `Set Function Filter`.
+- B35: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`. Imports `Mathlib.LinearAlgebra.AffineSpace.AffineEquiv` and `Mathlib.Data.ZMod.Basic` are added (the affine action, `ZMod.lift`). The recorded `hm` is not needed by the proof.
+- B41: the recorded `open Set Function Filter Topology` does not elaborate with the recorded imports; the file opens `Set Function`; `Mathlib.Algebra.Group.Subgroup.Lattice` is added for `Subgroup.closure`.
+- B47: the recorded `open scoped ContDiff Manifold …` does not elaborate with the recorded imports; the file opens `BigOperators Matrix`.
+- B03: own output `ZMod.signed_residue_bijective` only. The other two recorded outputs `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` are the frozen K4 N18 contract (destination: this same file), not at head: SUPPLIER WAIT on K4 Stage 6 (`seat/stage6-algebra-K4` creates this file too — merging the two branches needs the two file contents concatenated).
+- B19: `Lib.Topology.Equivariant.AffineSections` is added to the imports (the recorded `EquivariantAffine.PreciseSlices` lives there). Closed smaller ends: for b ≤ 1/2 the end of radius b is the closed inner half minus the open image of radii > b; for b > 1/2 it is the inner half union the compact image of radii in [1/2, b].
+- B25: the freeness input is the recorded body of `residueHypotheses` (the native `openCenterHypotheses_of_baseDiscreteness`); the FREE N20/N22/N23 statements are not needed by this proof.
+- B27: the two residue statements are proved directly by integer divisibility (`ZMod.intCast_zmod_eq_zero_iff_dvd`, `omega`); the K4 N18 interface `ZMod.signed_crt`/`signed_bezout_normalizer` (not at head) is not used. No statement depends on it.
+- B48: the frame identity is proved by direct multiplication; the FREE N47 block lemma is not needed for the literal 2 × 4 frame.
+- B02: `Lib.Topology.Toric.LogarithmicShear` is imported (N01). The deck translation is excluded by enumerating the rays of the base cone rather than through `finite_translation_stabilizer`.
+
+- B29: `residueCollar` is `collar ∘ (Θ × id)` for the homeomorphism `Θ : A_{M₀,c(r₁,r₂)} ≃ₜ MT(g₀)`,
+  `[x, s] ↦ [x - p_c(s) + p_{c₀}(s), s]`, composed of the two landed K3 untwistings and
+  `nativeHomeomorph`; open embedding and range come from the landed `ToricCap.collar` results. The
+  local-diffeomorphism clause: the collar is smooth through its lift `capMk ∘ torusMk ∘ affineParam` on
+  `ℝ⁴ × ℝ × (0,1)` and the local inverses of the covering `ℝ⁴ × ℝ → A_{M₀,c}`; its inverse on the torus
+  part is smooth through `CoveringQuotient.contMDiffOn_of_comp_of_image` and the local logarithmic section
+  `ToricCap.localParam` (branch / `logInv` / `torusCoordMap`). Private helpers (not consumed by later
+  nodes): `realMat_A₁_mulVec`, `residueCuspShift_eq`, `paper_cuspShift_eq`, `cuspPolynomial_add_one`,
+  `contDiff_cuspPolynomial`, `cuspPath`, `isotopy_eq`, `boundaryHomeomorph`, `range_collar`,
+  `tubeLift`, `contMDiff_tubeLift`, `residueCollar_projection`, `contMDiff_residueCollar`,
+  `residueCollar_isOpenEmbedding`, `range_residueCollar`, `localBoundary`, `contDiffAt_localBoundary`,
+  `residueCollar_localBoundary`, `capMk_torusTube`. The FREE N01 and the N18/N19 outputs are not needed by
+  the proof.
+- B30: `openShear`/`normalizeOpen` are the maps of open centers induced by the fibrewise shear `(b, x) ↦ (b, S x)`, which conjugates `t_λ ↦ t_{Sλ}`, `ã_i ↦ t_{l_i} ã_i'` (`S v_i = v_i' + ord_i · l_i`); smooth through the covering-quotient charts. `residueEnd` is `normalizeOpen⁻¹ ∘ φ₀ ∘ (Ψ × id)` with `Ψ = nativeHomeomorph ∘ affineConjugacy` of the K3 intertwiner `S_{4r₁+3r₂}` (which moves `c(r₁, r₂)` to `c₀`), `φ₀ = toricCusp.cuspEnd`; embedding and closed smaller ends are transported from the landed `cuspEnd_isOpenEmbedding` and `native_geometric_inputs`, compactness is the K3 `total_topology`, the local-diffeomorphism clause comes from the lift `(horoPoint s r, x)` and the horocyclic coordinates `ToricCap.horoParam`. The B29 proof now shares the private helpers `isLocalDiffeomorph_of_isOpenEmbedding` and `contMDiff_boundary_of_lift` (B29 outputs unchanged). Further private helpers: `totalLinear` (+ apply lemmas), `realMat_mulVec_cancel`, `realVec_nsmul`, `conj_mem_deckGroup`, `openMap`, `openMap_mk`, `openHomeo`, `contMDiff_totalLinear`, `contMDiff_openMap`, `shearMatrix_mul_neg`, `shearMatrix_neg_mul`, `fillingVector_add_mul`, `shear_conj`, `shear_conj_symm`, `normalize_conj`, `normalize_conj_symm`, `realMat_shear_mulVec`, `shearIntertwiner`, `shear_residueCuspShift`, `boundaryShear_mem`, `boundaryShear`, `cuspEnd_mk`, `endLift`, `contMDiff_endLift`, `residueEnd_isOpenEmbedding`, `residueEnd_horoParam`.
+- B33: `finiteLiftChange` reuses the B30 open-center machinery with `S = T = 1` (the two deck groups coincide: `ã_i' = t_{n_i e_δ} ã_i`). `boundaryLiftChange` is the descent `[x, s] ↦ [x + s t, s]`, `t = (n₁+n₂) e_δ`, of K3's `descend` (exact on real lifts since `c(r₁+3n₁, r₂+4n₂) = c(r₁, r₂) - t` and `M₀ t = t`); the K3 N32 output `integral_fixed_shift_comparison` is existential over a type `Total (d - t)` that is only propositionally the residue boundary, so the descent is built directly (same construction). `finite_lift_exact_annulus`: `H` is the extension by the identity (`Collar.extendHomeomorph`) along `residueEnd` of the K3 `cutoff` of the exactly covariant lift `s ↦ s t - (n₁+n₂) e_γ` (a lift of `s ↦ [s t]`, covariant because `N_Λ(-e_γ) = e_δ`) with a `ContDiffBump` radial profile; its smoothness is a private single-map version of the K3 `Collar.smooth_extension`, which is stated for a common model space `F` on both sides and so does not apply to `residueEnd` (models `(ℝ⁴ × ℝ) × ℝ` and `ℂ³`) — for the ledger: `Collar.smooth_extension` could take two model spaces. Private helpers: `one_mulVec_filling`, `lift_conj`, `lift_conj_symm`, `liftShift`, `liftShift_fixed`, `residueCuspShift_lift`, `continuous_liftShift_mk`, `boundaryLiftHomeo`, `boundaryLiftHomeo_mk`, `boundaryLiftHomeo_symm_mk`, `contMDiff_extendMap_of_smooth`, `liftOffset`, `liftSection`, `liftSection_covariant`, `liftSection_mk`.
+- B37: imports `Lib.Topology.Equivariant.TranslationCocycles` (recorded; it provides `EquivariantAffine.smooth_section`); the recorded `Lib.RepresentationTheory.CyclicFreeProductCocycle` and `Lib.Topology.Covering.Quotient` imports are not added (the first unused, the second already transitive). The lift of `lift_smooth_torus_translation` is the K3 `lift_unique`/`lift_smooth` of `nativeData` on the simply connected `ℍ`; the cocycle is the constant lattice defect. `global_boundary_image` (⊆): `g ↦ γ(λ_g)` is a character of `Γ` (by `γ_homologyRep`), trivial on the finite-order generators, so `γ(λ_{a₀}) = 0` — proved directly instead of through the recorded N34 `invariant_character_cocycle` (whose `ℤ`-linear representation argument would need a separate packaging of `homologyRep`); (⊇): integer multiples of the generator. `boundary_generator`: the cocycle is the orbit of `0` under `Γ.lift` of the affine permutations `x ↦ A₁x + (0,1,-2,0)` (order 3: `(1 + A₁ + A₁²)w₁ = 0`) and `x ↦ A₂x`, instead of the recorded N35 `exists_prescribed_cocycle` (stated for `Monoid.CoprodI`, while `Γ` is the binary `Monoid.Coprod`); the smooth lift is `EquivariantAffine.smooth_section` (K3 N12). `globalTranslation` descends `liftedTranslation` through the generic covering-quotient map `quotMap` (the B30 `openMap` is now `quotMap` of `totalLinear`, outputs unchanged); the recorded N36 `smooth_descended_homeomorph` is not needed. The action smoothness `contMDiff_baseSmul` and the real manifold structure of `ℍ` are re-derived locally (the same facts are `Center.Native.FinitePoint.Charts.action_smooth`/`upperHalfPlane_isManifold_real`, not imported here because `FinitePointCharts` pulls singular homology). Private helpers: `lattice_const`, `intCast_vec_injective`, `SmoothTranslationLift.zsmul`, `contMDiff_baseSmul`, `realRep`, `realRep_apply`, `generatorValue`, `generatorPerm₁`, `generatorPerm₂`, `generatorPerm₁_pow`, `generatorPerm₂_pow`, `generatorAction`, `generatorAction_apply`, `liftedTranslation_symm`, `liftedTranslation_translation`, `liftedTranslation_conj`, `contMDiff_total_fst`, `contMDiff_liftedTranslation`, `quotMap`, `continuous_quotMap`, `contMDiff_quotMap`.
+- B39: the recorded import `Lib.Topology.MappingTorus.TranslationRestriction` (N38 `exact_on_subset`) is not needed and not added. Proof: a global lift `h` of class `(0, λ₁)` (B37); the difference `v(s, r) - h(b(s, r))` has defect `δ = λ - λ_{a₀}` with `δ₀ = δ₁ = 0`, made exactly covariant by the lattice vector `u = (-δ₃, δ₂, 0, 0)` (`N_Λ u = δ`); its radial cutoff `ψ` on `ℍ` (in the horocyclic coordinates `s = 2 re w`, `r = (1/2)/im w`) is cusp-covariant and supported in a closed horoball `B̄_H`, `H > 1/2`; it extends by `Γ`-equivariance from `B_{1/2}` (precise invariance) to a smooth equivariant map with zero cocycle — smooth because the translates of `B̄_H` form a closed set (a private generalization `isClosed_iUnion_closedHoroball` of the landed `isClosed_iUnion_preimage_closedHoroball` from `B̄_{2R}` to any `B̄_H`, `H > R`, needed since the collar annulus may reach `H < 1`). The global lift is `h` plus that extension. Private helpers: `log_le_dist_of_mem`, `isClosed_iUnion_closedHoroball`, `contMDiff_cuspCoord`, `horoS`, `horoR`, `contMDiff_horoS`, `contMDiff_horoR`, `horoS_a₀`, `horoR_a₀`, `equivariant_extension`.
+- B44: the translated end is `residueEnd` after the shift `([x, s], r) ↦ ([x + v(s, r)], s], r)` (the K3 translation by the section `s ↦ [v(s, r)]`, a section because `λ` is integral). Open embeddings via the shift homeomorphism of the annulus; transitions smooth through the local inverses of `residueEnd` (B30) and `residueCollar` (B29). The Hausdorff property is proved by a direct `Glue.Separated` argument with the radius `(lo+hi)/2` (the recorded N17 `separated_by_full_base_fibres`/`separated_truncation_topology` are not needed); second countability is `Glue.secondCountableTopology`; the manifold structure is `Glue.isManifold` after identifying `gluingCharts` with `Glue.chartedSpace` (nonempty annulus). The local-diffeomorphism clauses use `Glue.smoothCharts`, which needs charts on the annulus with the same model: they are pulled back from the open piece along the open embedding `left` (a homeomorphism onto an open subset), `left` is then a local diffeomorphism and `right` is `left` followed by the transition partial diffeomorphism. `restrictionDiffeomorph` is `IsLocalDiffeomorph.diffeomorphOfBijective` of the map induced by the inclusions of the smaller pieces (bijective because points of the removed bands are identified across the annulus). Private helpers: `contMDiffAt_boundary_of_lift`, `isOpenEmbedding_codRestrict`, `lift_continuous`, `annSection`, `annSection_apply`, `shift`, `shift_snd`, `shift_point`, `shift_neg_shift`, `contMDiffAt_shift`, `mem_Ioo_of_overlap`, `isOpen_overlap`, `norm_capHeight_residueCollar`, `continuous_shift`, `overlapHomeo`, `overlap_nonempty`, `contMDiffOn_transitionLR`, `contMDiffOn_transitionRL`, `mtProj_boundaryHomeomorph`, `isLocalDiffeomorphAt_of_comp`, `isLocalDiffeomorph_inclusion`, `restrict_openPart`, `restrict_capPart`, `restrictMap`, `restrictMap_bijective`, `restrict_openInclusion`, `restrictMap_isLocalDiffeomorph`.
+- B06: new module `Lib/Geometry/Manifold/Flow/NormalCrossingDeformation.lean` (registered in `Lib.lean`, audited in `Lib/AxiomAudit.lean`). The field is glued by Mathlib's `exists_contMDiffSection_forall_mem_convex_of_local` (the conditions `dp = 1`, `dh = 0`, `= W` over the closure of a thickening of the annulus are convex) from `W` and the chart coordinate fields `∂ₜ` (pullbacks of the constant field by the charts); the recorded N04 `SmoothLocalization.partition/cutoff` are not needed. Tangency to the branches holds for every smooth field with `dh = 0` (private `tangentToBranches_of_height`: in a chart `dh = (∏_{l≠i} zₗ) dzᵢ` on the branch where the other coordinates do not vanish, and these points are dense), via the Lib coordinate field `MorseCancellation.coordinateField`. The recorded hypotheses `hr₀`, `hr₁`, `hzero` are not needed (`linter.unusedVariables` off for the declaration). Private helpers: `mfderiv_chart_comp`, `mfderiv_parameter`, `mfderiv_coordinate`, `mfderiv_height`, `tangentToBranches_of_height`, `mfderiv_chart_isInvertible`, `timeField`, `mfderiv_timeField`, `contMDiffOn_timeField`.
+- B07: same file. The fibre chart is the complex part of the chart of `M` (its inverse uses `Classical` decidability of the target); `fibreChartedSpace` carries `@[instance_reducible]` (no type change; it silences the class-definition reducibility warning, as in earlier Lib charted-space definitions). `endpoint_transport`: the endpoint map is built locally as a composite of finitely many local flows of the recorded N05 `FlowConstruction.exists_smooth_local_flow` with a uniform time step over a finite flow-box cover of the compact set `{p ∈ [0,1], h = h x}` (the trajectories stay there since `p` grows with slope 1 and `h` is constant along integral curves); integral curves live on open intervals around `[0,1]`, glued at the junction by Mathlib's local uniqueness, and agree by `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless`. The inverse is the same construction for `-V` (Mathlib `ContMDiff.const_smul_section`, time reversal by `IsMIntegralCurveOn.comp_mul`/`comp_add`). Branch preservation: in a chart the branch coordinate `zᵢ` along the curve solves `ζ' = v(t, ζ)` with `v(t, ζ)` the `i`-th component of the coordinate field at the point with `i`-th coordinate replaced by `ζ`, locally Lipschitz in `ζ`, and `ζ ≡ 0` is a solution by tangency; Mathlib `ODE_solution_unique_of_mem_Ioo` gives local propagation of `zᵢ = 0`, and connectedness of `[a, b]` the iff. The recorded N05 `compact_trajectory_continuation` is not needed; `J`, `hJ`, `hI`, `hpJ`, `hrho` are recorded hypotheses the proof does not need (`linter.unusedVariables` off for the declaration). Private helpers: `isMIntegralCurveAt_congr`, `isMIntegralCurveOn_concat`, `curve_unique`, `sub_smul_along`, `transport_core`, `contMDiff_fibre_val`, `contMDiffAt_to_fibre`, `branch_along`, `reverse_curve`.
+
+## Returns and supplier waits
+
+Returns: none. Every implemented record elaborated as stated (recorded-but-unneeded hypotheses noted per
+boundary above); no Stage-5 return.
+
+Supplier waits (ruling (a); the names are not at head `7c957af8`):
+
+- B03 (N03, partial): own output `ZMod.signed_residue_bijective` committed; `ZMod.signed_crt`,
+  `ZMod.signed_bezout_normalizer` are K4 N18 (on `seat/stage6-algebra-K4`, not merged).
+- B08, B09, B10, B31 (N08, N09, N10, N31): C5 records `ComplexGeometry.CuspFilling.*`,
+  `Center.Native.Complex.CuspFilling.*`, `Center.Native.Complex.nativeSmoothFan`,
+  `Center.Native.Complex.NativeFanIndex` (C5 Stage 6 not landed).
+- B43 (N43): K4 N60 `Center.Native.Algebra.NoetherComplement.geometric_charge`,
+  `Center.Native.Algebra.NoetherComplement.signed_unit_framing`.
+- B46 (N46): needs B31 and B43. B49 (N49): needs B43 and B46.
+
+## Final check (head `ddec630e` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10035 jobs).` 7889 axiom lines (wrapped lists joined): 7564 ×
+  `[propext, Classical.choice, Quot.sound]`, 225 × `[propext, Quot.sound]`, 53 × `[propext]`, 5 ×
+  `[Quot.sound]`, 42 × none; nothing outside the allowed three, no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9698 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf;
+  only `Unused/` and `Unused.lean` import Unused); no `sorry`/`axiom`/`opaque`/`native_decide` in the
+  changed `.lean` files; `git diff --check 7c957af8 HEAD` empty.
+- closure (`scripts/closure_count.lean`): `Center.Native.mathoverflow_1973_of_native` → `103200 constants,
+  0 from modules with prefix Shared.Proof.LCP` / `0 … Hopf` (unchanged; K5 adds no input to it). The
+  packet's main CHARGED output (N49) is a supplier wait; the largest implemented CHARGED outputs:
+  `Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph` (B44) → 52894 / 0 /
+  0; `Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts` (B37) → 31407 / 0 / 0.
+
+## For the ledger
+
+- Recorded hypotheses the proofs do not need (kept, `linter.unusedVariables` off per declaration): B06
+  `hr₀`, `hr₁`, `hzero`; B07 `J`, `hJ`, `hI`, `hpJ`, `hrho`; B20 `hA`, `hM`, `hv`; B35 `hm`.
+- Recorded N04 (`SmoothLocalization.partition`, `cutoff`) is not used by N06, and N05
+  `compact_trajectory_continuation` is not used by N07 (N07 uses only `exists_smooth_local_flow`).
+- Recorded `open` lines that do not elaborate with the recorded imports: B01, B26, B35, B41, B47 (notes
+  above); added imports for B01, B19, B20, B35, B37, B41.
+- `fibreChartedSpace` carries `@[instance_reducible]`.
+
+## For the owner
+
+- Nothing to decide. Six boundaries wait on K4 (N18, N60) and C5; when K4 merges, its N18 file and this
+  branch's `Lib/Data/ZMod/SignedChineseRemainder.lean` must be concatenated.
+
+Model and effort: Claude Opus 5.5 (implementation, high effort), including the fresh agent that resumed
+at `64cc1aa4` on 2026-10-28.
+
+## Resumed 2026-10-28 (second seat, K4 landed)
+
+Fresh Opus agent (brief `/home/goblin/seats/briefs/stage6-algebra-K5-2.md`). Head at resumption
+`5089f148` (coordinator merge of `center/native` `896ca931`, K4 packet landed incl. its 2026-10-27
+amendment, into `a3ebce3a`), verified with `git rev-parse HEAD`. Ledger SHA-256
+`824c58cd54e9ccec4c355f55bb391b8e11efc3413d7de47fe6eb9400fde4ef85` (verified; differs from the earlier
+`bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132` only in the two K4 N18 quotations, which
+lost `hm`/`hr`). Textbook `af402e67…884d2c8d`, decomposition `d535c3a1…1256a0` verified unchanged.
+
+Item 0: `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` on `5089f148`
+→ `Build completed successfully (10088 jobs).` The concatenated `Lib/Data/ZMod/SignedChineseRemainder.lean`
+elaborates unchanged; no fix commit was needed.
+
+### Actual supplier signatures (K4, at `5089f148`)
+
+`#check @…` verbatim (`lake.sh env lean`):
+
+```text
+ZMod.signed_crt : ∀ (m r : ℕ),
+  m.Coprime r →
+    ∀ (a : ZMod m) (b : ZMod r),
+      (∃ (z : ℤ), a - ↑z = 0 ∧ b + ↑z = 0) ∧ ∀ (z : ℤ), a - ↑z = a ∧ b + ↑z = b ↔ ↑(m * r) ∣ z
+ZMod.signed_bezout_normalizer : ∀ (m r : ℕ) (u v a b : ℤ),
+  u * ↑m + v * ↑r = 1 → ↑a - ↑(v * ↑r * a - u * ↑m * b) = 0 ∧ ↑b + ↑(v * ↑r * a - u * ↑m * b) = 0
+Center.Native.Algebra.NoetherComplement.geometric_charge : ∀ (ell : ℤ),
+  Center.Native.deckCharacter (Center.Native.meridianRelator ell) = Multiplicative.ofAdd (Center.Native.p ell) ∧
+    Center.Native.p ell = 12 * ell - 1 ∧
+      Center.Native.p ell = 12 * ell - 4 * Center.Native.ℓ₁ - 3 * Center.Native.ℓ₂ ∧
+        (Center.Native.R ell).det = -Center.Native.p ell
+Center.Native.Algebra.NoetherComplement.signed_unit_framing : Center.Native.ℓ₁ = 1 ∧
+  Center.Native.ℓ₂ = -1 ∧
+    Center.Native.p 0 = -1 ∧
+      ∀ (ell : ℤ),
+        ((Center.Native.p ell).natAbs = 1 ↔ ell = 0) ∧ (ell = 0 ↔ Center.Native.p ell = -1) ∧ Center.Native.p ell ≠ 1
+```
+
+The source text of all four (`Lib/Data/ZMod/SignedChineseRemainder.lean`,
+`Center/Native/Algebra/NoetherComplement/SignedCharge.lean`) equals the ledger quotations byte for byte
+modulo whitespace, binders included (no `hm`/`hr`). No Stage-5 return. Axioms: `signed_crt`,
+`geometric_charge`, `signed_unit_framing` `[propext, Classical.choice, Quot.sound]`;
+`signed_bezout_normalizer` `[propext, Quot.sound]`.
+
+### Boundaries completed in this resumption
+
+| Boundary | Commit | Outputs | Focused check | Axioms |
+|---|---|---|---|---|
+| B03 (rest) | (commit "B03 … K4 N18 adopted" in `git log`) | 3/3 (`signed_residue_bijective` own; `signed_crt`, `signed_bezout_normalizer` landed K4 N18 in the same file) | `lake.sh build Lib.Data.ZMod.SignedChineseRemainder` exit 0 | `[propext, Classical.choice, Quot.sound]` ×2, `[propext, Quot.sound]` ×1; all three already probed in `Lib/AxiomAudit.lean` |
+| B43 | (commit "feat(Center): the signed charge of every admitted attachment" in `git log`) | 11/11 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 (signatures compared line by line with the ledger record) | all 11 within `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`) |
+
+B43 notes. New section "The signed charge of every admitted attachment" before the B44 assembly; adds the
+recorded import `Lib.GroupTheory.AffineCharge`. `residueCharacter` is the character of the recorded N41
+`AffineCharge.integer_character_on_generators` applied to `d(g) = c_g 0` (the `γ`-coordinate of the affine
+part, additive on residue affine lifts by `chargeReal_linRepReal`, trivial linear action on `ℝ`), scale
+`12`, generating set the preimage of the residue generators (`Subgroup.closure_closure_coe_preimage`),
+integral values `12 λ₀`, `4`, `-3` (charges `γ(v₁(r₁)) = 1`, `γ(v₂(r₂)) = -1` from B24
+`filling_fixed_charge`). `positive_meridian_endpoints`: the residue `ã₀` is the affine lift of `a₀` with
+linear part `M₀` and affine part `residueCuspShift` (B29 `residue_lift_word`), the base point moves by
+`horoPoint_add_int`; the recorded N42 `MappingTorus.TranslatedMeridian.endpoints` (stated on the mapping
+torus, not on `ℍ × ℝ⁴`) is not needed, and its import `Lib.Topology.MappingTorus.TranslatedMeridian` is
+not added. `native_meridian_character` uses `deckCharacter_meridianRelator` and `p_eq` of
+`Center.Native.DeckGroupCharacter`/`EulerClass` (already imported), which are exactly the inputs of the
+recorded K4 N60 `geometric_charge`; importing `Center.Native.Algebra.NoetherComplement.SignedCharge`
+(not among the recorded imports) is therefore not needed. Private helpers: `affinePart_zero_mul`,
+`residue_character_exists`, `residueCharacter_eq`.
+
+### Returns and supplier waits after this resumption
+
+Returns: none (the K4 N18/N60 types equal their ledger quotations; N43 elaborated as recorded).
+Supplier waits (ruling (a); still not at head `89e97671`, checked by grep of the tree):
+
+- B08, B09, B10, B31 (N08, N09, N10, N31): C5 records `ComplexGeometry.CuspFilling.*`,
+  `Center.Native.Complex.CuspFilling.*`, `Center.Native.Complex.nativeSmoothFan`,
+  `Center.Native.Complex.NativeFanIndex` (C5 Stage 6 not started). Nothing of the C5 textbook was
+  implemented here.
+- B46 (N46): backward edge N31 (C5 wait); its other inputs (N14, N27, N33, N39, N40, N43, N44, N45) are at
+  head. B49 (N49): needs B46.
+
+### Final check (head `89e97671` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10088 jobs).` 8363 axiom lines (wrapped lists joined): 8015 ×
+  `[propext, Classical.choice, Quot.sound]`, 246 × `[propext, Quot.sound]`, 55 × `[propext]`, 5 ×
+  `[Quot.sound]`, 42 × none; nothing outside the allowed three, no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9709 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps on `.lean` files empty (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center,
+  `Center` → Hopf; only `Unused/` and `Unused.lean` import Unused); no `sorry`/`axiom`/`opaque`/
+  `native_decide` in the `.lean` files changed since `896ca931`; `git diff --check 896ca931 HEAD` empty.
+- closure (`scripts/closure_count.lean`, prefixes `Shared.Proof.LCP` / `Hopf`):
+  `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → 103200 / 0 / 0 (unchanged);
+  new CHARGED `Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints` → 31856 / 0 / 0,
+  `…native_meridian_character` → 31580 / 0 / 0; largest implemented CHARGED output
+  `…AnnularAttachment.restrictionDiffeomorph` (B44) → 52894 / 0 / 0.
+
+### For the ledger (this resumption)
+
+- N43: recorded dependencies N42 (`MappingTorus.TranslatedMeridian.endpoints`) and K4 N60 are not used
+  (N60's own inputs `deckCharacter_meridianRelator`, `p_eq` give the clause directly); recorded import
+  `Lib.Topology.MappingTorus.TranslatedMeridian` not added. Private helpers `affinePart_zero_mul`,
+  `residue_character_exists`, `residueCharacter_eq`.
+- B17 (`Glue.Annular.separated_by_full_base_fibres`): the recorded hypotheses `hVO hVC hrC` are unused by
+  the proof (decorative; found by the zero-context review of 2026-10-28, which also lists the
+  consumer-free FREE outputs N03-own, N04, N05-continuation, N17, N20–N23, N26, N32, N34–N36, N38, N42,
+  N47 for a ruling (g)/Unused decision at the next amendment).
+- Deferred cosmetic items from that review for the next resumption: extend the module docstring of
+  `Center/Native/Algebra/SmoothFillingGauge.lean` beyond the N18 section; move `universe u v` in
+  `Lib/GroupTheory/FreeProduct/Torsion.lean` below the module docstring.
+
+### For the owner (this resumption)
+
+- Nothing to decide. 43 of 49 boundaries done; the remaining six (B08–B10, B31, B46, B49) all wait on C5.
+
+Model and effort (this resumption): Claude Opus 5.5, implementation.

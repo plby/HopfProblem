@@ -133,6 +133,7 @@ import Center.Native.Complex.Geometry
 import Center.Native.Complex.Marking
 import Center.Native.Complex.ScalarLift
 import Center.Native.Algebra.MappingTorusTranslations
+import Center.Native.Algebra.SmoothFillingGauge
 import Center.Native.Algebra.NoetherComplement.BaseData
 import Center.Native.Algebra.NoetherComplement.InnerEnd
 import Center.Native.Algebra.NoetherComplement.Character
@@ -2479,6 +2480,296 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #check @Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
 #print axioms Center.Native.Algebra.nativeQLambda_eq_bivectorMatrix
 
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B18) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.coinvariants_native_comparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.coinvariants_native_comparison
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates_mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariantCoordinates_mk
+#check @Center.Native.Algebra.SmoothFillingGauge.integralCoinvariants
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integralCoinvariants
+#check @Center.Native.Algebra.SmoothFillingGauge.latticeNilpotent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.latticeNilpotent
+#check @Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image
+#print axioms Center.Native.Algebra.SmoothFillingGauge.lattice_kernel_image
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B19) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.directedEdges
+#print axioms Center.Native.Algebra.SmoothFillingGauge.directedEdges
+#check @Center.Native.Algebra.SmoothFillingGauge.fan_locally_finite
+#print axioms Center.Native.Algebra.SmoothFillingGauge.fan_locally_finite
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeTriangle
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeTriangle
+#check @Center.Native.Algebra.SmoothFillingGauge.native_geometric_inputs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_geometric_inputs
+#check @Center.Native.Algebra.SmoothFillingGauge.retained_fan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.retained_fan
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B24) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.deltaVector
+#print axioms Center.Native.Algebra.SmoothFillingGauge.deltaVector
+#check @Center.Native.Algebra.SmoothFillingGauge.fillingVector
+#print axioms Center.Native.Algebra.SmoothFillingGauge.fillingVector
+#check @Center.Native.Algebra.SmoothFillingGauge.filling_fixed_charge
+#print axioms Center.Native.Algebra.SmoothFillingGauge.filling_fixed_charge
+#check @Center.Native.Algebra.SmoothFillingGauge.integral_filling_lift_change
+#print axioms Center.Native.Algebra.SmoothFillingGauge.integral_filling_lift_change
+#check @Center.Native.Algebra.SmoothFillingGauge.invariant_filling_vectors
+#print axioms Center.Native.Algebra.SmoothFillingGauge.invariant_filling_vectors
+#check @Center.Native.Algebra.SmoothFillingGauge.residueData
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueData
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B25) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.residueChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueHypotheses
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueHypotheses
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_deck_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_deck_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_manifold
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_manifold
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B27) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.latticeForm
+#print axioms Center.Native.Algebra.SmoothFillingGauge.latticeForm
+#check @Center.Native.Algebra.SmoothFillingGauge.native_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.native_shear_marks
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_shear_marks
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_normalizers
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_normalizers
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_stabilizer
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_stabilizer
+#check @Center.Native.Algebra.SmoothFillingGauge.shearMatrix
+#print axioms Center.Native.Algebra.SmoothFillingGauge.shearMatrix
+#check @Center.Native.Algebra.SmoothFillingGauge.shear_fillings
+#print axioms Center.Native.Algebra.SmoothFillingGauge.shear_fillings
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B48) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizedFrame
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizedFrame
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizing_period_lifts
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizing_period_lifts
+#check @Center.Native.Algebra.SmoothFillingGauge.period_lift_admissibility
+#print axioms Center.Native.Algebra.SmoothFillingGauge.period_lift_admissibility
+#check @Center.Native.Algebra.SmoothFillingGauge.period_lift_covariance
+#print axioms Center.Native.Algebra.SmoothFillingGauge.period_lift_covariance
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B40) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.framing_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.framing_sign
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B02) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.affine_untwisting_zero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.affine_untwisting_zero
+#check @Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension
+#print axioms Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B29) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.ResidueBoundary
+#print axioms Center.Native.Algebra.SmoothFillingGauge.ResidueBoundary
+#check @Center.Native.Algebra.SmoothFillingGauge.cuspPolynomial
+#print axioms Center.Native.Algebra.SmoothFillingGauge.cuspPolynomial
+#check @Center.Native.Algebra.SmoothFillingGauge.radiusChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.radiusChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueBoundaryChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueBoundaryChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollar
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollar
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollarLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollarLift
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollar_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollar_point
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCuspShift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCuspShift
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_collar_geometry
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_collar_geometry
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_collar_height
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_collar_height
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_formula
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_formula
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B30) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizeOpen
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizeOpen
+#check @Center.Native.Algebra.SmoothFillingGauge.normalizeOpen_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.normalizeOpen_point
+#check @Center.Native.Algebra.SmoothFillingGauge.openShear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.openShear
+#check @Center.Native.Algebra.SmoothFillingGauge.openShear_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.openShear_point
+#check @Center.Native.Algebra.SmoothFillingGauge.open_comparisons_base
+#print axioms Center.Native.Algebra.SmoothFillingGauge.open_comparisons_base
+#check @Center.Native.Algebra.SmoothFillingGauge.residueEnd
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueEnd
+#check @Center.Native.Algebra.SmoothFillingGauge.residueEnd_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueEnd_point
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_end_geometry
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B33) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryLiftChange_point
+#check @Center.Native.Algebra.SmoothFillingGauge.delta_class_zero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.delta_class_zero
+#check @Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange
+#check @Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finiteLiftChange_point
+#check @Center.Native.Algebra.SmoothFillingGauge.finite_lift_collar
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_collar
+#check @Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
+#print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B37) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryClass
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryClass
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryClass_lift_independent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryClass_lift_independent
+#check @Center.Native.Algebra.SmoothFillingGauge.boundary_generator
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundary_generator
+#check @Center.Native.Algebra.SmoothFillingGauge.globalTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.globalTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.globalTranslation_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.globalTranslation_point
+#check @Center.Native.Algebra.SmoothFillingGauge.global_boundary_image
+#print axioms Center.Native.Algebra.SmoothFillingGauge.global_boundary_image
+#check @Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts
+#print axioms Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts
+#check @Center.Native.Algebra.SmoothFillingGauge.lift_smooth_torus_translation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.lift_smooth_torus_translation
+#check @Center.Native.Algebra.SmoothFillingGauge.liftedTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.liftedTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.liftedTranslation_apply
+#print axioms Center.Native.Algebra.SmoothFillingGauge.liftedTranslation_apply
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle_mul
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle_mul
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.lift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.lift
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.mk
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B39) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus
+#print axioms Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus
+
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B44) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Overlap
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Overlap
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Space
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Space
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capPart
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capPart
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet_open
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.charts
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.charts
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.collar_mem
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.collar_mem
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.continuous_projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.continuous_projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left_openEmbedding
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left_openEmbedding
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.manifold
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.manifold
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openPart
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openPart
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet_open
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection_match
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection_match
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrict
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrict
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restriction_projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restriction_projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right_openEmbedding
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right_openEmbedding
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma_coordinates
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma_coordinates
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_mem
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_mem
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_point
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_lo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_lo
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_pos
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_pos
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b_one
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b_one
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi_b
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi_b
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lambda
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lambda
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lift
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo_hi
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo_hi
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.mk
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₁
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₁
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₂
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₂
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth
 /-! ## `Center.Native.Algebra.NoetherComplement.BaseData` (Noether complement B29) -/
 
 #check @Center.Native.Algebra.NoetherComplement.base_geometry
@@ -3299,3 +3590,28 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.NoetherComplement.Export.core_surjective
 #check @Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful
 #print axioms Center.Native.Algebra.NoetherComplement.Export.core_nonfaithful
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B43) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.native_meridian_character
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_meridian_character
+#check @Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints
+#print axioms Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCharacter
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCharacter
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCharacter_real
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCharacter_real
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftOne
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftOne
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftTwo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftTwo
+#check @Center.Native.Algebra.SmoothFillingGauge.residueLiftZero
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueLiftZero
+#check @Center.Native.Algebra.SmoothFillingGauge.residueTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_character_generators
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_character_generators
+#check @Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
+#print axioms Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
+#check @Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
+#print axioms Center.Native.Algebra.SmoothFillingGauge.translatedMeridian

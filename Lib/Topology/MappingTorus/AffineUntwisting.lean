@@ -301,6 +301,83 @@ theorem smooth_untwist (D : Data E) [DiscreteTopology D.lattice] (c : E) :
   have hk : ∀ s, k (s + 1) = D.monodromy (k s) + c := hrec
   exact ⟨k, hk, hb, D.untwist_smooth c k hk hb⟩
 
+/-! ### Changing the affine shift by a fixed lattice vector -/
+
+/-- Changing the affine shift `d` by a lattice vector `t` fixed by the monodromy: the mapping
+tori of `d - t` and `d` are smoothly identified by `[x, s] ↦ [x + [s t], s]`, the square-zero
+polynomials differ by `s t`, the affine fibre maps agree, and the identification is the translation
+section `s ↦ [s t]`, whose defect is the class of `t`. -/
+theorem integral_fixed_shift_comparison (D : _root_.MappingTorus.LatticeModel.Data E)
+    [DiscreteTopology D.lattice] (d : E) (t : D.lattice)
+    (ht : D.monodromy t = t)
+    (hM : (D.monodromy.toContinuousLinearMap-ContinuousLinearMap.id ℝ E) *
+      (D.monodromy.toContinuousLinearMap-ContinuousLinearMap.id ℝ E) = 0) :
+  ∃ F : D.Total (d-t) ≃ₜ D.Total d,
+    ContMDiff (𝓘(ℝ,E × ℝ)) (𝓘(ℝ,E × ℝ)) ∞ F ∧
+    ContMDiff (𝓘(ℝ,E × ℝ)) (𝓘(ℝ,E × ℝ)) ∞ F.symm ∧
+    (∀ x s, F (D.point (d-t) x s) = D.point d (x+D.lattice.mkQ (s • (t:E))) s) ∧
+    (∀ s, _root_.MappingTorus.LatticeModel.Data.polynomial D.monodromy d s =
+      _root_.MappingTorus.LatticeModel.Data.polynomial D.monodromy (d-t) s+s • (t:E)) ∧
+    D.affine (d-t)=D.affine d ∧
+    ∃ f : D.Section, (∀ s, f.1 s=D.lattice.mkQ (s • (t:E))) ∧
+      D.defect f=D.image.mkQ t := by
+  have htl : D.lattice.mkQ (t : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).mpr t.2
+  have haff : D.affine (d - t) = D.affine d := by
+    ext x
+    rw [affine_apply, affine_apply, map_sub, htl, sub_zero]
+  have hcont : Continuous fun s : ℝ => D.lattice.mkQ (s • (t : E)) :=
+    D.lattice.continuous_mkQ.comp (continuous_id.smul continuous_const)
+  let F : D.Total (d - t) ≃ₜ D.Total d :=
+    D.descend D (d - t) d (fun s => Homeomorph.addRight (D.lattice.mkQ (s • (t : E))))
+      (continuous_fst.add (hcont.comp continuous_snd))
+      (by
+        change Continuous (fun p : D.Fibre × ℝ => p.1 + -D.lattice.mkQ (p.2 • (t : E)))
+        exact continuous_fst.add (hcont.comp continuous_snd).neg)
+      (by
+        intro s x
+        change D.affine (d - t) x + D.lattice.mkQ ((s + 1) • (t : E)) =
+          D.affine d (x + D.lattice.mkQ (s • (t : E)))
+        rw [haff, affine_apply, affine_apply, map_add, fibreMonodromy_mk, D.monodromy.map_smul, ht,
+          add_smul, one_smul, map_add, htl, add_zero]
+        abel)
+  have hF : ∀ x s, F (D.point (d - t) x s) = D.point d (x + D.lattice.mkQ (s • (t : E))) s :=
+    fun x s => rfl
+  have hFs : ∀ x s, F.symm (D.point d x s) = D.point (d - t) (x - D.lattice.mkQ (s • (t : E))) s := by
+    intro x s
+    apply F.injective
+    rw [Homeomorph.apply_symm_apply, hF, sub_add_cancel]
+  refine ⟨F, ?_, ?_, hF, ?_, haff, ?_⟩
+  · apply D.contMDiff_total_of_comp (d - t)
+    have h : (fun p : E × ℝ => F (D.point (d - t) (D.lattice.mkQ p.1) p.2)) =
+        (fun p : E × ℝ => D.point d (D.lattice.mkQ p.1) p.2) ∘
+          (fun p : E × ℝ => (p.1 + p.2 • (t : E), p.2)) := by
+      funext p
+      rw [hF, Function.comp_apply, map_add]
+    rw [h]
+    exact (D.total_smooth d).2.contMDiff.comp
+      ((contDiff_fst.add (contDiff_snd.smul contDiff_const)).prodMk contDiff_snd).contMDiff
+  · apply D.contMDiff_total_of_comp d
+    have h : (fun p : E × ℝ => F.symm (D.point d (D.lattice.mkQ p.1) p.2)) =
+        (fun p : E × ℝ => D.point (d - t) (D.lattice.mkQ p.1) p.2) ∘
+          (fun p : E × ℝ => (p.1 - p.2 • (t : E), p.2)) := by
+      funext p
+      rw [hFs, Function.comp_apply, map_sub]
+    rw [h]
+    exact (D.total_smooth (d - t)).2.contMDiff.comp
+      ((contDiff_fst.sub (contDiff_snd.smul contDiff_const)).prodMk contDiff_snd).contMDiff
+  · intro s
+    simp only [polynomial, map_sub, ht, smul_sub]
+    abel
+  · let b : C(ℝ, E) := ⟨fun s => s • (t : E), continuous_id.smul continuous_const⟩
+    let f : D.Section := ⟨⟨fun s => D.lattice.mkQ (s • (t : E)), hcont⟩, by
+      intro s
+      change D.lattice.mkQ ((s + 1) • (t : E)) = D.fibreMonodromy (D.lattice.mkQ (s • (t : E)))
+      rw [fibreMonodromy_mk, D.monodromy.map_smul, ht, add_smul, one_smul, map_add, htl, add_zero]⟩
+    refine ⟨f, fun s => rfl, ?_⟩
+    exact D.defect_lift f b (fun s => rfl) t (fun s => by
+      change (s + 1) • (t : E) - D.monodromy (s • (t : E)) = t
+      rw [D.monodromy.map_smul, ht, add_smul, one_smul, add_sub_cancel_left])
+
 end Data
 
 end MappingTorus.LatticeModel

@@ -12,7 +12,8 @@ public import Mathlib.Data.ZMod.Basic
 For coprime positive integers `m, r`, the integers act on `ℤ/m × ℤ/r` by
 `z · (a, b) = (a - z, b + z)`. The action is transitive and every stabilizer is `mrℤ`
 (`ZMod.signed_crt`). Explicitly, if `um + vr = 1`, then `z = vr·a - um·b` sends `(a, b)` to zero
-(`ZMod.signed_bezout_normalizer`).
+(`ZMod.signed_bezout_normalizer`). The orbit map `z ↦ (-z, z)` induces a bijection
+`ℤ/(mr) → ℤ/m × ℤ/r` (`ZMod.signed_residue_bijective`).
 -/
 
 @[expose] public noncomputable section
@@ -55,4 +56,27 @@ theorem signed_crt (m r : ℕ) (hcop : Nat.Coprime m r)
       fun h => ⟨dvd_trans (dvd_mul_right _ _) h, dvd_trans (dvd_mul_left _ _) h⟩⟩
 
 end
+
+/-! ## The orbit map as a bijection (K5 N03) -/
+
+open Set Function
+
+/-- The signed orbit map `z ↦ (-z, z)` is a bijection `ℤ/(mn) → ℤ/m × ℤ/n` for coprime
+positive `m, n`. -/
+theorem signed_residue_bijective (m n : ℕ) (hm : 0 < m) (hn : 0 < n)
+    (hcop : Nat.Coprime m n) :
+  Function.Bijective (fun z : ZMod (m*n) => (-(z.val : ZMod m), (z.val : ZMod n))) := by
+  have hmn : NeZero (m * n) := ⟨(Nat.mul_pos hm hn).ne'⟩
+  let e := ZMod.chineseRemainder hcop
+  have he : ∀ z : ZMod (m * n), e z = ((z.val : ZMod m), (z.val : ZMod n)) := by
+    intro z
+    simp only [e, ZMod.chineseRemainder, RingEquiv.coe_mk, Equiv.coe_fn_mk]
+    ext <;> simp
+  have hfun : (fun z : ZMod (m*n) => (-(z.val : ZMod m), (z.val : ZMod n))) =
+      (Prod.map (fun a : ZMod m => -a) id) ∘ e := by
+    funext z; simp [he]
+  rw [hfun]
+  exact (Function.Bijective.prodMap (Equiv.neg (ZMod m)).bijective Function.bijective_id).comp
+    e.bijective
+
 end ZMod
