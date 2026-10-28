@@ -870,5 +870,176 @@ theorem reversed_peripheral_coordinate (c : ℂ) (hc : AdmissibleConstant c) (z 
       exact native_transform_product _ _ _ hT
     rw [hcalc]
     ext <;> simp
+
+/-- The shift `(v₁ + 2 e_δ)/3` of the first converted finite lift. -/
+def convertedShiftOne : E 4 := (1/3:ℝ) • realVec (v₁+2 • eδ)
+/-- The shift `v₂/4` of the second converted finite lift. -/
+def convertedShiftTwo : E 4 := (1/4:ℝ) • realVec v₂
+/-- The induced involution `(r₁, r₂) ↦ (2 - r₁, -r₂)` of the finite residues. -/
+def residueInvolution (r : ZMod 3 × ZMod 4) : ZMod 3 × ZMod 4 := (2-r.1,-r.2)
+/-- The first converted finite lift `J ã₁⁻¹ J`. -/
+def convertedLiftOne : Total 4 ≃ₜ Total 4 := totalMarking*liftHomeo₁⁻¹*totalMarking
+/-- The second converted finite lift `J ã₂⁻¹ J`. -/
+def convertedLiftTwo : Total 4 ≃ₜ Total 4 := totalMarking*liftHomeo₂⁻¹*totalMarking
+
+private theorem realMat_A₁_cube : realMat A₁ * (realMat A₁ * realMat A₁) = 1 := by
+  rw [← realMat_mul, ← realMat_mul, show A₁ * (A₁ * A₁) = 1 by decide, realMat_one]
+
+private theorem realMat_A₂_four :
+    realMat A₂ * (realMat A₂ * (realMat A₂ * realMat A₂)) = 1 := by
+  rw [← realMat_mul, ← realMat_mul, ← realMat_mul,
+    show A₂ * (A₂ * (A₂ * A₂)) = 1 by decide, realMat_one]
+
+/-- The two converted finite lifts in coordinates. -/
+theorem converted_lift_coordinates (z : UpperHalfPlane) (x : E 4) :
+    convertedLiftOne (z,x) = (a₁⁻¹ • z,(realMat A₁).mulVec x+convertedShiftOne) ∧
+    convertedLiftTwo (z,x) = (a₂⁻¹ • z,(realMat A₂).mulVec x+convertedShiftTwo) := by
+  have hM : ∀ y : E 4, markingReal y = (realMat markingInvolution).mulVec y :=
+    fun y => (marking_coordinates y 0).1
+  constructor
+  · set y := (liftHomeo₁⁻¹ (z, markingReal x)).2 with hy
+    have h1 : (realMat A₁).mulVec y + paperData.shift₁ = markingReal x :=
+      paperData.liftHomeo₁_symm_snd (z, markingReal x)
+    have hy' : y = (realMat (A₁*A₁)).mulVec (markingReal x - paperData.shift₁) := by
+      rw [← h1, add_sub_cancel_right, Matrix.mulVec_mulVec, realMat_mul, Matrix.mul_assoc,
+        realMat_A₁_cube, Matrix.one_mulVec]
+    have hJ : markingInvolution * (A₁*A₁) * markingInvolution = A₁ := by decide
+    have hs : (realMat (A₁*A₁)).mulVec paperData.shift₁ = paperData.shift₁ := by
+      have h := paperData.realMat_A₁_mulVec_shift₁
+      change (realMat A₁).mulVec paperData.shift₁ = paperData.shift₁ at h
+      rw [realMat_mul, ← Matrix.mulVec_mulVec, h, h]
+    have hJv : markingInvolution.mulVec v₁ = -v₁-2 • eδ := by decide
+    refine Prod.ext ?_ ?_
+    · change (baseAction a₁).symm z = baseAction a₁⁻¹ z
+      rw [map_inv]; rfl
+    · change markingReal y = (realMat A₁).mulVec x + convertedShiftOne
+      rw [hy', hM, hM, Matrix.mulVec_sub, hs, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
+        Matrix.mulVec_mulVec, ← realMat_mul, ← realMat_mul, hJ, convertedShiftOne,
+        LatticeData.shift₁, Matrix.mulVec_smul, realMat_mulVec_realVec]
+      change _ - (1/3:ℝ) • realVec (markingInvolution.mulVec v₁) = _
+      rw [hJv, sub_eq_add_neg, ← smul_neg]
+      congr 2
+      funext i; simp [realVec]; ring
+  · set y := (liftHomeo₂⁻¹ (z, markingReal x)).2 with hy
+    have h1 : (realMat A₂).mulVec y + paperData.shift₂ = markingReal x :=
+      paperData.liftHomeo₂_symm_snd (z, markingReal x)
+    have hy' : y = (realMat (A₂*(A₂*A₂))).mulVec (markingReal x - paperData.shift₂) := by
+      rw [← h1, add_sub_cancel_right, Matrix.mulVec_mulVec, realMat_mul, realMat_mul,
+        Matrix.mul_assoc, Matrix.mul_assoc, realMat_A₂_four, Matrix.one_mulVec]
+    have hJ : markingInvolution * (A₂*(A₂*A₂)) * markingInvolution = A₂ := by decide
+    have hs : (realMat (A₂*(A₂*A₂))).mulVec paperData.shift₂ = paperData.shift₂ := by
+      have h := paperData.realMat_A₂_mulVec_shift₂
+      change (realMat A₂).mulVec paperData.shift₂ = paperData.shift₂ at h
+      rw [realMat_mul, realMat_mul, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, h, h, h]
+    have hJv : markingInvolution.mulVec v₂ = -v₂ := by decide
+    refine Prod.ext ?_ ?_
+    · change (baseAction a₂).symm z = baseAction a₂⁻¹ z
+      rw [map_inv]; rfl
+    · change markingReal y = (realMat A₂).mulVec x + convertedShiftTwo
+      rw [hy', hM, hM, Matrix.mulVec_sub, hs, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
+        Matrix.mulVec_mulVec, ← realMat_mul, ← realMat_mul, hJ, convertedShiftTwo,
+        LatticeData.shift₂, Matrix.mulVec_smul, realMat_mulVec_realVec]
+      change _ - (1/4:ℝ) • realVec (markingInvolution.mulVec v₂) = _
+      rw [hJv, sub_eq_add_neg, ← smul_neg]
+      congr 2
+      funext i; simp [realVec]
+
+private theorem affine_iterate (M : Matrix (Fin 4) (Fin 4) ℝ) (c : E 4) (hc : M.mulVec c = c)
+    (n : ℕ) (x : E 4) : (fun y => M.mulVec y + c)^[n] x = (M^n).mulVec x + (n:ℝ) • c := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih, Matrix.mulVec_add, Matrix.mulVec_smul, hc,
+      Matrix.mulVec_mulVec, ← pow_succ']
+    push_cast
+    rw [add_smul, one_smul, add_assoc]
+
+/-- The fibre parts of the converted finite lifts have cubes, resp. fourth powers, the
+translations by `v₁ + 2 e_δ`, resp. `v₂`. -/
+theorem converted_finite_powers :
+    (∀ x : E 4, (fun y => (realMat A₁).mulVec y+convertedShiftOne)^[3] x = x+realVec (v₁+2 • eδ)) ∧
+    (∀ x : E 4, (fun y => (realMat A₂).mulVec y+convertedShiftTwo)^[4] x = x+realVec v₂) := by
+  have hc1 : (realMat A₁).mulVec convertedShiftOne = convertedShiftOne := by
+    rw [convertedShiftOne, Matrix.mulVec_smul, realMat_mulVec_realVec,
+      show A₁.mulVec (v₁+2 • eδ) = v₁+2 • eδ by decide]
+  have hc2 : (realMat A₂).mulVec convertedShiftTwo = convertedShiftTwo := by
+    rw [convertedShiftTwo, Matrix.mulVec_smul, realMat_mulVec_realVec, A₂_mulVec_v₂]
+  constructor
+  · intro x
+    rw [affine_iterate _ _ hc1, ← realMat_pow, A₁_pow_three, realMat_one, Matrix.one_mulVec,
+      convertedShiftOne, smul_smul]
+    norm_num
+  · intro x
+    rw [affine_iterate _ _ hc2, ← realMat_pow, A₂_pow_four, realMat_one, Matrix.one_mulVec,
+      convertedShiftTwo, smul_smul]
+    norm_num
+
+/-- The converted finite lifts have cubes, resp. fourth powers, the lattice translations by
+`v₁ + 2 e_δ`, resp. `v₂`. -/
+theorem converted_lift_powers : convertedLiftOne^3 = translationHomeo (v₁+2 • eδ) ∧
+    convertedLiftTwo^4 = translationHomeo v₂ := by
+  have hpow : ∀ (f : Total 4 ≃ₜ Total 4) (g : Γ) (F : E 4 → E 4),
+      (∀ z x, f (z, x) = (g • z, F x)) → ∀ (n : ℕ) z x, (f^n) (z, x) = ((g^n) • z, F^[n] x) := by
+    intro f g F hf n
+    induction n with
+    | zero => intro z x; simp
+    | succ n ih =>
+      intro z x
+      rw [pow_succ', Homeomorph.mul_apply, ih, hf, Function.iterate_succ_apply', pow_succ',
+        mul_smul]
+  have hc := converted_lift_coordinates
+  have hp := converted_finite_powers
+  constructor
+  · refine Homeomorph.ext fun ⟨z, x⟩ => ?_
+    rw [hpow _ _ _ (fun z x => (hc z x).1), translationHomeo_apply, hp.1, inv_pow, a₁_pow_three,
+      inv_one, one_smul]
+  · refine Homeomorph.ext fun ⟨z, x⟩ => ?_
+    rw [hpow _ _ _ (fun z x => (hc z x).2), translationHomeo_apply, hp.2, inv_pow, a₂_pow_four,
+      inv_one, one_smul]
+
+/-- `J v₁ = -v₁ - 2 e_δ` and `J v₂ = -v₂`, the converted shifts are the negated transported
+shifts, and the residues of admissible representatives transform by `(r₁, r₂) ↦ (2 - r₁, -r₂)`. -/
+theorem finite_marking_transport :
+    markingInvolution.mulVec v₁ = -v₁-2 • eδ ∧ markingInvolution.mulVec v₂ = -v₂ ∧
+    convertedShiftOne = -markingReal paperData.shift₁ ∧ convertedShiftTwo = -markingReal paperData.shift₂ ∧
+    Function.Involutive residueInvolution ∧ residueInvolution (0,0) = (2,0) ∧
+    (∀ r₁ r₂ : ℤ,
+      -markingInvolution.mulVec (v₁+r₁ • eδ) = v₁+(2-r₁) • eδ ∧
+      -markingInvolution.mulVec (v₂+r₂ • eδ) = v₂+(-r₂) • eδ) := by
+  have h1 : markingInvolution.mulVec v₁ = -v₁-2 • eδ := by decide
+  have h2 : markingInvolution.mulVec v₂ = -v₂ := by decide
+  have hδ : markingInvolution.mulVec eδ = eδ := markingInvolution_identities.2.2.2.2.2.2.2
+  have hM : ∀ y : E 4, markingReal y = (realMat markingInvolution).mulVec y :=
+    fun y => (marking_coordinates y 0).1
+  refine ⟨h1, h2, ?_, ?_, fun r => ?_, ?_, fun r₁ r₂ => ⟨?_, ?_⟩⟩
+  · rw [hM, LatticeData.shift₁, Matrix.mulVec_smul, realMat_mulVec_realVec, convertedShiftOne,
+      ← smul_neg]
+    change _ = (1/3:ℝ) • -realVec (markingInvolution.mulVec v₁)
+    rw [h1]
+    congr 1
+    funext i; simp [realVec]; ring
+  · rw [hM, LatticeData.shift₂, Matrix.mulVec_smul, realMat_mulVec_realVec, convertedShiftTwo,
+      ← smul_neg]
+    change _ = (1/4:ℝ) • -realVec (markingInvolution.mulVec v₂)
+    rw [h2]
+    congr 1
+    funext i; simp [realVec]
+  · simp [residueInvolution]
+  · simp [residueInvolution]
+  · rw [Matrix.mulVec_add, Matrix.mulVec_smul, h1, hδ]
+    module
+  · rw [Matrix.mulVec_add, Matrix.mulVec_smul, h2, hδ]
+    module
+
+/-- The finite charge table in the native, transported and converted conventions. -/
+theorem finite_charge_table :
+    (γ v₁,γ v₂) = (1,-1) ∧
+    (-γ (markingInvolution.mulVec v₁),-γ (markingInvolution.mulVec v₂)) = (1,-1) ∧
+    (γ (markingInvolution.mulVec v₁),γ (markingInvolution.mulVec v₂)) = (-1,1) ∧
+    (γ (-markingInvolution.mulVec v₁),γ (-markingInvolution.mulVec v₂)) = (1,-1) ∧
+    (-γ (-markingInvolution.mulVec v₁),-γ (-markingInvolution.mulVec v₂)) = (-1,1) := by
+  have hγ := markingInvolution_identities.2.2.2.2.2.2.1
+  simp only [map_neg, hγ, γ_v₁, γ_v₂, neg_neg]
+  norm_num
 end Center.Native.PeriodConvention
 end

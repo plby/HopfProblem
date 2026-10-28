@@ -4457,3 +4457,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.reversed_peripheral_word
 #check @Center.Native.PeriodConvention.reversed_peripheral_coordinate
 #print axioms Center.Native.PeriodConvention.reversed_peripheral_coordinate
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N27) -/
+#check @Center.Native.PeriodConvention.convertedShiftOne
+#print axioms Center.Native.PeriodConvention.convertedShiftOne
+#check @Center.Native.PeriodConvention.convertedShiftTwo
+#print axioms Center.Native.PeriodConvention.convertedShiftTwo
+#check @Center.Native.PeriodConvention.residueInvolution
+#print axioms Center.Native.PeriodConvention.residueInvolution
+#check @Center.Native.PeriodConvention.convertedLiftOne
+#print axioms Center.Native.PeriodConvention.convertedLiftOne
+#check @Center.Native.PeriodConvention.convertedLiftTwo
+#print axioms Center.Native.PeriodConvention.convertedLiftTwo
+#check @Center.Native.PeriodConvention.converted_lift_coordinates
+#print axioms Center.Native.PeriodConvention.converted_lift_coordinates
+#check @Center.Native.PeriodConvention.converted_lift_powers
+#print axioms Center.Native.PeriodConvention.converted_lift_powers
+#check @Center.Native.PeriodConvention.finite_marking_transport
+#print axioms Center.Native.PeriodConvention.finite_marking_transport
+#check @Center.Native.PeriodConvention.finite_charge_table
+#print axioms Center.Native.PeriodConvention.finite_charge_table
+#check @Center.Native.PeriodConvention.converted_finite_powers
+#print axioms Center.Native.PeriodConvention.converted_finite_powers
