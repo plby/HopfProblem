@@ -583,15 +583,6 @@ private theorem annulusAt_center (r : Set.Ioo (0:ℝ) δ) :
   rw [annulusAt_mem]
   constructor <;> linarith [r.property.1, r.property.2]
 
-/-- Every point of the mapping torus is the class of some `(x, θ)`. -/
-private theorem boundary_rep (b : Center.Native.MappingTorus) :
-    ∃ θ x, b = nativeBoundaryMk θ x := by
-  induction b using Quotient.inductionOn with
-  | h p =>
-    obtain ⟨y, θ⟩ := p
-    obtain ⟨x, rfl⟩ := Center.Native.toTorus_surjective y
-    exact ⟨θ, x, rfl⟩
-
 private theorem nativeQ_half_norm (θ t : ℝ) :
     ‖nativeQ (1/2) θ t‖ = Real.exp (-2*Real.pi/t) := by
   rw [nativeQ, cuspExp_norm]
@@ -671,7 +662,7 @@ private theorem annular_agree (r r' : Set.Ioo (0:ℝ) δ) (b : Center.Native.Map
       (nativeCuspAnnulusHomeomorph (annulusAt hδ1 hρ r) (b, ⟨t, ht⟩))).val =
     (nativeHolomorphicCuspIdentification (annulusAt hδ1 hρ r') hc
       (nativeCuspAnnulusHomeomorph (annulusAt hδ1 hρ r') (b, ⟨t, ht'⟩))).val := by
-  obtain ⟨θ, x, rfl⟩ := boundary_rep b
+  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective b
   rw [nativeHolomorphicCuspIdentification_formula, nativeHolomorphicCuspIdentification_formula]
   rfl
 
@@ -710,7 +701,7 @@ private theorem patch_formula (θ : ℝ) (x : Center.Native.E 4) (t : Center.Nat
 private theorem patch_height (p : EndBase δ) :
     ‖correctedCuspHeight hc (patch hc hδ1 hρ p)‖ = Real.exp (-2*Real.pi/p.val.2) := by
   obtain ⟨⟨b, t⟩, hp⟩ := p
-  obtain ⟨θ, x, rfl⟩ := boundary_rep b
+  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective b
   obtain ⟨h, he⟩ := patch_formula hc hδ1 hρ θ x t hp
   rw [he, correctedCuspHeight_mk]
   exact nativeQ_half_norm θ t

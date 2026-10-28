@@ -3001,6 +3001,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.nativeBoundaryTranslation_zero
 #check @Center.Native.Complex.nativeBoundaryComparison_isotopy
 #print axioms Center.Native.Complex.nativeBoundaryComparison_isotopy
+#check @Center.Native.Complex.nativeBoundaryMk_surjective
+#print axioms Center.Native.Complex.nativeBoundaryMk_surjective
+#check @Center.Native.Complex.nativeAnnularEmbedding_mk
+#print axioms Center.Native.Complex.nativeAnnularEmbedding_mk
 #check @Center.Native.Complex.nativeShearTranslation
 #print axioms Center.Native.Complex.nativeShearTranslation
 #check @Center.Native.Complex.nativeShearTranslation_class

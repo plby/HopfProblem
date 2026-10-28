@@ -73,15 +73,6 @@ private theorem shearedCollar_zero (q : Center.Native.MappingTorus × Center.Nat
   change collar ((Center.Native.cuspShearHomeo 0).symm q.1, q.2) = _
   rw [cuspShear_zero]
 
-/-- Every point of the mapping torus is a horocyclic boundary point. -/
-private theorem exists_boundaryMk (m : Center.Native.MappingTorus) :
-    ∃ θ x, m = nativeBoundaryMk θ x := by
-  induction m using Quotient.inductionOn with
-  | h p =>
-    obtain ⟨y, θ⟩ := p
-    obtain ⟨x, rfl⟩ := Center.Native.toTorus_surjective y
-    exact ⟨θ, x, rfl⟩
-
 /-- The native end at a horocyclic boundary point is the orbit of the horocyclic point. -/
 private theorem cuspEnd_boundaryMk (θ : ℝ) (x : Center.Native.E 4) (t : Center.Native.Collar) :
     Center.Native.toricCuspCap.cuspEnd (nativeBoundaryMk θ x, t) =
@@ -102,8 +93,8 @@ private theorem cuspEnd_boundaryMk (θ : ℝ) (x : Center.Native.E 4) (t : Cente
 private theorem mtProj_eq_of_capHeight (m m' : Center.Native.MappingTorus)
     (t t' : Center.Native.Collar) (h : capHeight (collar (m, t)) = capHeight (collar (m', t'))) :
     Center.Native.mtProj m = Center.Native.mtProj m' := by
-  obtain ⟨θ, x, rfl⟩ := exists_boundaryMk m
-  obtain ⟨θ', x', rfl⟩ := exists_boundaryMk m'
+  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
+  obtain ⟨θ', x', rfl⟩ := nativeBoundaryMk_surjective m'
   rw [nativeBoundaryMk, nativeBoundaryMk, capHeight_collar_mk, capHeight_collar_mk] at h
   obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.mp h
   have him := congrArg Complex.im hn
@@ -128,7 +119,7 @@ private theorem height_map (A : NativeAttachment c hc)
     (A.filling.height (A.map ⟨Center.Native.toricCuspCap.cuspEnd q, q, hq, rfl⟩).val).val =
       capHeight (collar (q.1, commonHeightCollarRadius q.2)) := by
   obtain ⟨m, t⟩ := q
-  obtain ⟨θ, x, rfl⟩ := exists_boundaryMk m
+  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
   set z := Center.Native.horoPoint (1/2) (by norm_num) θ t with hz
   have hpar : cuspParameter z = (θ : ℂ) + Complex.I * ((1 / t.val : ℝ) : ℂ) := by
     rw [cuspParameter, hz, Center.Native.cuspCoord_horoPoint]
@@ -386,15 +377,15 @@ private theorem psi_isotopy : ∃ b : Radius D.attachment.radius,
     ⟨(D.annulus.inner + D.annulus.outer)/2, by linarith, by linarith⟩
   have hrad : ∀ u m, I u (m, rb) = ((I u (m, rb)).1, rb) := by
     intro u m
-    obtain ⟨θ, x, rfl⟩ := exists_boundaryMk m
+    obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
     rw [hform]
   have hrad' : ∀ u m, (I u).symm (m, rb) = (((I u).symm (m, rb)).1, rb) := by
     intro u m
-    obtain ⟨θ, x, rfl⟩ := exists_boundaryMk m
+    obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
     rw [hform']
   have hang : ∀ u m, Center.Native.mtProj (I u (m, rb)).1 = Center.Native.mtProj m := by
     intro u m
-    obtain ⟨θ, x, rfl⟩ := exists_boundaryMk m
+    obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective m
     rw [hform]
     rfl
   let J : Set.Icc (0:ℝ) 1 → (Center.Native.MappingTorus ≃ₜ Center.Native.MappingTorus) := fun u =>

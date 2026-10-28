@@ -35,25 +35,6 @@ theorem annularEmbedding_mem_end {c : ℂ} (P : NativeAnnularParameters c) (hP :
     q.2.property.2.trans P.outer_less_one⟩), q.2.property.2.trans hδ, ?_⟩
   exact (cuspEnd_half P.R _ hP _).symm
 
-/-- The annular embedding at `(θ, x, r)` is the orbit of the horocyclic point. -/
-private theorem annularEmbedding_mk {c : ℂ} (P : NativeAnnularParameters c) (θ : ℝ)
-    (r : Set.Ioo P.inner P.outer) (x : Center.Native.E 4) :
-    nativeAnnularEmbedding P (nativeBoundaryMk θ x, r) =
-      Center.Native.openCenterMk (Center.Native.horoPoint P.R (by linarith [P.half_le]) θ
-        ⟨r.val, P.inner_positive.trans r.property.1, r.property.2.trans P.outer_less_one⟩, x) := by
-  let hR : 0 < P.R := by linarith [P.half_le]
-  let t : Center.Native.Collar := ⟨r.val, P.inner_positive.trans r.property.1,
-    r.property.2.trans P.outer_less_one⟩
-  let p := Center.Native.horoCoordInv P.R hR ((x, θ), t)
-  have he : Center.Native.cuspEndHomeo P.R hR (Center.Native.cuspEndMk P.R p) = (nativeBoundaryMk θ x, t) := by
-    change Center.Native.torusProj (Center.Native.horoCoordFun P.R hR
-      (Center.Native.horoCoordInv P.R hR ((x, θ), t))) = _
-    rw [Center.Native.horoCoordFun_horoCoordInv]
-    rfl
-  change Center.Native.cuspEnd P.R hR (nativeBoundaryMk θ x, t) = Center.Native.openCenterMk p.val
-  rw [← he]
-  exact Center.Native.cuspEnd_cuspEndHomeo P.R hR p
-
 /-- On an annulus of horocyclic radius `1/2` inside the attachment radius, the attaching map
 followed by the punctured identification of the filling is the annular holomorphic
 identification. -/
@@ -65,12 +46,7 @@ theorem attachment_annular_formula {c : ℂ} {hc : AdmissibleConstant c} (A : Na
       rw [← hq]; exact annularEmbedding_mem_end P hP A.radius hin q⟩)).val =
       (nativeHolomorphicCuspIdentification P hc w).val := by
   obtain ⟨⟨b, r⟩, rfl⟩ := (nativeCuspAnnulusHomeomorph P).surjective w
-  obtain ⟨θ, x, rfl⟩ : ∃ θ x, b = nativeBoundaryMk θ x := by
-    induction b using Quotient.inductionOn with
-    | h p =>
-      obtain ⟨y, θ⟩ := p
-      obtain ⟨x, rfl⟩ := Center.Native.toTorus_surjective y
-      exact ⟨θ, x, rfl⟩
+  obtain ⟨θ, x, rfl⟩ := nativeBoundaryMk_surjective b
   have hr0 : 0 < r.val := P.inner_positive.trans r.property.1
   set z := Center.Native.horoPoint P.R (by linarith [P.half_le]) θ
     ⟨r.val, P.inner_positive.trans r.property.1, r.property.2.trans P.outer_less_one⟩ with hz
@@ -86,7 +62,7 @@ theorem attachment_annular_formula {c : ℂ} {hc : AdmissibleConstant c} (A : Na
     exact one_div_lt_one_div_of_lt hr0 (r.property.2.trans hin)
   have hw : (nativeCuspAnnulusHomeomorph P (nativeBoundaryMk θ x, r)).val =
       Center.Native.openCenterMk (z, x) := by
-    rw [nativeCuspAnnulusHomeomorph_apply, annularEmbedding_mk]
+    rw [nativeCuspAnnulusHomeomorph_apply, nativeAnnularEmbedding_mk]
   have hsub : (⟨(nativeCuspAnnulusHomeomorph P (nativeBoundaryMk θ x, r)).val, by
       obtain ⟨q, hq⟩ := (nativeCuspAnnulusHomeomorph P (nativeBoundaryMk θ x, r)).property
       rw [← hq]; exact annularEmbedding_mem_end P hP A.radius hin q⟩ : nativeEndOpen A.radius) =

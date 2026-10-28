@@ -237,15 +237,17 @@ all earlier "Next" lists.
 
 ### Done
 
-- Item 1 (F1, supplier count 318 + 26 node identifiers): this commit.
+- Item 1 (F1, supplier count 318 + 26 node identifiers): `1f98242c`.
+- Item 2 (F2, `nativeBoundaryMk_surjective` and `nativeAnnularEmbedding_mk` public, four re-proofs
+  deleted): this commit.
 
 ### In progress
 
-- Item 2 (F2).
+- Item 3 (F3).
 
 ### Next
 
-- Items 3–7.
+- Items 4–7.
 
 ### Blocked
 

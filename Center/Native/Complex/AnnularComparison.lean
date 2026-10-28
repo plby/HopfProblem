@@ -857,8 +857,12 @@ theorem nativeBoundaryComparison_identity (θ : ℝ) (r : Set.Ioo P.inner P.oute
     cuspToricMk _ (cuspExpPoint _ (⟨_,_⟩,nativeAnnularLinear P hc θ r (x+nativeBoundaryDelta c P.R θ r.val)-nativeHolomorphicGauge P θ r))
   rw [hw]
 
-private theorem nativeAnnularEmbedding_mk (θ : ℝ) (r : Set.Ioo P.inner P.outer) (x : Center.Native.E 4) :
-    nativeAnnularEmbedding P (nativeBoundaryMk θ x,r)=Center.Native.openCenterMk (nativeAnnularBase P θ r,x) := by
+/-- The annular embedding at `(θ, x, r)` is the orbit of the horocyclic point of angle `θ` and
+radius `r`. -/
+theorem nativeAnnularEmbedding_mk (θ : ℝ) (r : Set.Ioo P.inner P.outer) (x : Center.Native.E 4) :
+    nativeAnnularEmbedding P (nativeBoundaryMk θ x,r)=Center.Native.openCenterMk
+      (Center.Native.horoPoint P.R (by linarith [P.half_le]) θ
+        ⟨r.val,⟨P.inner_positive.trans r.property.1,r.property.2.trans P.outer_less_one⟩⟩,x) := by
   let hR : 0 < P.R := by linarith [P.half_le]
   let t : Center.Native.Collar := ⟨r.val,⟨P.inner_positive.trans r.property.1,r.property.2.trans P.outer_less_one⟩⟩
   let p := Center.Native.horoCoordInv P.R hR ((x,θ),t)

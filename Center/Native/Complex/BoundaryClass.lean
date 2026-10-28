@@ -281,7 +281,8 @@ theorem nativeMappingTorusHomeomorph_mk (θ : ℝ) (x : Center.Native.E 4) :
     nativeMappingTorusHomeomorph (affineMappingTorusMk nativeFullLattice nativePeripheralLinear nativePeripheralLattice
       Center.Native.paperData.cuspShift θ (nativeFullLattice.mkQ x))=nativeBoundaryMk θ x := rfl
 
-private theorem nativeBoundaryMk_surjective (q : Center.Native.MappingTorus) :
+/-- Every point of the mapping torus is `nativeBoundaryMk θ x`. -/
+theorem nativeBoundaryMk_surjective (q : Center.Native.MappingTorus) :
     ∃ θ x, nativeBoundaryMk θ x=q := by
   obtain ⟨⟨x,θ⟩,rfl⟩ := Quotient.mk_surjective q
   obtain ⟨x,rfl⟩ := Center.Native.toTorus_surjective x
