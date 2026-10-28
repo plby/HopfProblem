@@ -178,6 +178,7 @@ import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Geometry.Complex.Surface.Compact
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.Complex.ExponentialCover
+import Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing

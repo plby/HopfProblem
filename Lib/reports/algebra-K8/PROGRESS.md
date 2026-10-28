@@ -9,6 +9,7 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 
 | Boundary | Commit | Note |
 |---|---|---|
+| B08 | (this commit) | new module `Lib/Analysis/SpecialFunctions/Gaussian/TwistedPoisson.lean` (registered in Lib.lean; extra proof import `Mathlib.Analysis.Calculus.Deriv.Polynomial`; private helpers `fourier_eq_fourierIntegral`, `gaussPoly`, `quad`, `quad_hasDerivAt`, `iteratedDeriv_quad`, `norm_quad`, `poly_norm_le`, `weight_le`, `quad_bound`, `quadSchwartz`, `gaussian_eq_quad`, `gaussian_re_pos`) |
 | B16 | a02f69bd | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
 | B17 | 99994120 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B18 | 80c56429 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
@@ -17,7 +18,7 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
 | B22 | 5665f820 | new module `Lib/Geometry/Complex/Surface/AutomorphicVanishing.lean` (registered in Lib.lean; private helpers `centered_analytic`, `descended_analytic`, `product_vanishing_core`) |
 | B23 | 463f9197 | new module `Lib/Analysis/Complex/ExponentialCover.lean` (registered in Lib.lean; extra proof import `Mathlib.Analysis.Convex.Contractible`; private helpers `integer_valued_constant`, `upperRegion_eq_preimage`, `exteriorExponential_coveringOn`; the `exteriorCover` membership placeholder filled) |
-| B24 | (this commit) | `Lib/Analysis/Complex/ExponentialCover.lean` (+1 recorded import; private helper `circle_lift_aux`) |
+| B24 | 740197c7 | `Lib/Analysis/Complex/ExponentialCover.lean` (+1 recorded import; private helper `circle_lift_aux`) |
 | B25 | eaf4abcb | `Lib/LinearAlgebra/ColumnKernel.lean` (+2 public imports) |
 | B26 | 3a922808 | `Lib/Geometry/Complex/Surface/DifferentialRatio.lean` (private helper `chain_analytic`; the three C3 N19 reuses verified identical, the record's `by sorry` charted-space proofs are the landed `by infer_instance`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
