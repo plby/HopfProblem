@@ -434,29 +434,13 @@ theorem marked_period_rigidity {g : ℕ} (Q Q' L : Matrix (Fin g) (Fin g) ℂ)
 section Family
 variable {g : ℕ}
 
-private theorem logStrip_convex (Y : ℝ) : Convex ℝ (logStripOpen Y : Set ℂ) := by
-  intro x hx y hy a b ha hb hab
-  change Y < (a • x+b • y).im
-  have hx' : Y < x.im := hx
-  have hy' : Y < y.im := hy
-  rw [Complex.add_im,Complex.smul_im,Complex.smul_im,smul_eq_mul,smul_eq_mul]
-  rcases ha.lt_or_eq with ha' | ha'
-  · have h1 := mul_lt_mul_of_pos_left hx' ha'
-    have h2 := mul_le_mul_of_nonneg_left hy'.le hb
-    have h3 : a*Y+b*Y=Y := by rw [← add_mul,hab,one_mul]
-    linarith
-  · subst ha'
-    simp only [zero_add] at hab
-    subst hab
-    linarith
-
 private theorem logStrip_nonempty (Y : ℝ) : (logStripOpen Y : Set ℂ).Nonempty :=
   ⟨Complex.I*((Y+1:ℝ):ℂ),by
     change Y < (Complex.I*((Y+1:ℝ):ℂ)).im
     simp⟩
 
 private theorem logStrip_contractible (Y : ℝ) : ContractibleSpace (LogStrip Y) :=
-  (logStrip_convex Y).contractibleSpace (logStrip_nonempty Y)
+  (convex_halfSpace_im_gt Y).contractibleSpace (logStrip_nonempty Y)
 
 private theorem logStrip_locallyPathConnected (Y : ℝ) : LocallyPathConnectedSpace (LogStrip Y) :=
   (logStripOpen Y).isOpen.locallyPathConnectedSpace
