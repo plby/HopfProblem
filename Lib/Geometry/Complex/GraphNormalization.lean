@@ -913,4 +913,27 @@ theorem tautological_misses_fixed_chart :
 
 end N05
 
+section N06
+variable {E : Type u} {F : Type v}
+variable [AddCommGroup E] [Module ℂ E] [AddCommGroup F] [Module ℂ F]
+
+/-- A functional vanishing on the kernel of a surjection factors uniquely through it. -/
+theorem annihilator_factorization [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (piq : E →ₗ[ℂ] F) (hpiq : Function.Surjective piq)
+    (ell : Module.Dual ℂ E) (hell : ∀ x ∈ piq.ker, ell x = 0) :
+    ∃! φ : Module.Dual ℂ F, φ.comp piq = ell := by
+  have hmem : ell ∈ piq.ker.dualAnnihilator := (Submodule.mem_dualAnnihilator _).2 hell
+  rw [← LinearMap.range_dualMap_eq_dualAnnihilator_ker] at hmem
+  obtain ⟨φ, hφ⟩ := hmem
+  exact ⟨φ, hφ, fun ψ hψ => LinearMap.dualMap_injective_of_surjective hpiq (hψ.trans hφ.symm)⟩
+
+/-- The annihilator of the kernel of a linear map is the image of its dual map. -/
+theorem annihilator_kernel [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (piq : E →ₗ[ℂ] F) : piq.ker.dualAnnihilator = piq.dualMap.range :=
+  (LinearMap.range_dualMap_eq_dualAnnihilator_ker piq).symm
+
+/-- The annihilator of the kernel plane is the row plane. -/
+theorem annihilator_graph [FiniteDimensional ℂ E] [FiniteDimensional ℂ F] (Z : E →ₗ[ℂ] F) : (kernelPlane Z).dualAnnihilator = rowPlane Z :=
+  annihilator_kernel (quotientMap Z)
+
+end N06
+
 end HolomorphicGraph

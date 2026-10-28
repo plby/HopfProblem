@@ -15339,3 +15339,12 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.relative_coordinate_change
 #check @HolomorphicGraph.tautological_misses_fixed_chart
 #print axioms HolomorphicGraph.tautological_misses_fixed_chart
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N06) -/
+
+#check @HolomorphicGraph.annihilator_factorization
+#print axioms HolomorphicGraph.annihilator_factorization
+#check @HolomorphicGraph.annihilator_kernel
+#print axioms HolomorphicGraph.annihilator_kernel
+#check @HolomorphicGraph.annihilator_graph
+#print axioms HolomorphicGraph.annihilator_graph

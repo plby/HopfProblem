@@ -12,7 +12,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B02 | a42f9f1a | Lib.Geometry.Complex.GraphNormalization |
 | B03 | 4704e795 | Lib.Geometry.Complex.GraphNormalization |
 | B04 | 5852e6de | Lib.Geometry.Complex.GraphNormalization |
-| B05 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B05 | 815e3729 | Lib.Geometry.Complex.GraphNormalization |
+| B06 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -20,7 +21,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B06 (N06: annihilator factorization through a quotient).
+- B07 (N07: dimension and double annihilation).
 
 ## Blocked / returns
 
