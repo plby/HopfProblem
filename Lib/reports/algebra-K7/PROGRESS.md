@@ -22,7 +22,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B13 | 9cda6b93 | new module `Lib/GroupTheory/FreeProduct/FactorInversion.lean` (registered in Lib.lean) |
 | B14 | d3d0f701 | new module `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (registered in Lib.lean) |
 | B15 | 5dddad24 | `Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean` (private helper `symm_equivariant`) |
-| B16 | (this commit) | new module `Center/Native/Algebra/PeriodConvention.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean) |
+| B16 | dcb4dcfa | new module `Center/Native/Algebra/PeriodConvention.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean) |
+| B17 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -30,7 +31,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B17 (`native_geometric_receipt`), then B18 … B47.
+B18 (`nativeTriple`, `nativeTriple_spec`, `native_cusp_germs`), then B19 … B47.
 
 ## Blocked / waiting
 

@@ -43,7 +43,8 @@ so no K7 boundary waits on them.
 | B13 | 9cda6b93 | `Monoid.CoprodI.factorInversion`, `Monoid.CoprodI.factorInversion_of`, `Monoid.CoprodI.factorInversion_involutive`, `Monoid.Coprod.factorInversion`, `Monoid.Coprod.factorInversion_factors` | `lake.sh build Lib.GroupTheory.FreeProduct.FactorInversion` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B14 | d3d0f701 | `ComplexGeometry.compact_pair_quotient`, `ComplexGeometry.compactPairQuotientAtlas`, `ComplexGeometry.compactPairQuotientAtlas_local` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 3 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B15 | 5dddad24 | `ComplexGeometry.equivariantQuotientHomeomorph`, `ComplexGeometry.equivariantQuotientHomeomorph_mk`, `ComplexGeometry.equivariantQuotient_biholomorphic`, `ComplexGeometry.equivariantQuotient_base`, `ComplexGeometry.conjugacy_free_proper` | `lake.sh build Lib.Geometry.Complex.Quotient.ChangeOfMarking` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B16 | (this commit) | `Center.Native.PeriodConvention.native_data` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B16 | dcb4dcfa | `Center.Native.PeriodConvention.native_data` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B17 | (this commit) | `Center.Native.PeriodConvention.native_geometric_receipt` | `lake.sh build Center.Native.Algebra.PeriodConvention` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

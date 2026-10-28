@@ -49,5 +49,19 @@ theorem native_data :
   have h := Center.Native.Algebra.native_exterior_comparisons
   exact ⟨A₁_pow_three, A₂_pow_four, M₀_mul_A₁_mul_A₂, A₁_mulVec_v₁, A₂_mulVec_v₂, γ_A₁, γ_A₂,
     Center.Native.Algebra.nativeQ0_eq, h.2.2.2.2.2.2.1, h.2.2.2.2.1, γ_v₁, γ_v₂⟩
+
+/-- The native geometric inputs: the faithful proper base action, the free proper deck action on
+`ℍ × ℝ⁴` with its separation and countability, and the exact lattice translation kernel of the
+deck projection. -/
+theorem native_geometric_receipt :
+    FaithfulSMul Γ UpperHalfPlane ∧ ProperlyDiscontinuousSMul Γ UpperHalfPlane ∧
+    IsCancelSMul DeckGroup (Total 4) ∧ ProperlyDiscontinuousSMul DeckGroup (Total 4) ∧
+    T2Space (Total 4) ∧ SecondCountableTopology (Total 4) ∧
+    Function.Surjective nativeDeckProjection ∧
+    (∀ g : DeckGroup, nativeDeckProjection g = 1 ↔ ∃ v : Λ, g.val = translationHomeo v) := by
+  have hb := native_geometric_inputs
+  have H := paperData.openCenterHypotheses_of_baseDiscreteness baseDiscreteness
+  exact ⟨hb.1, hb.2.1, H.isCancelSMul, H.properlyDiscontinuous, inferInstance, inferInstance,
+    nativeDeck_exact_kernel.1, nativeDeck_exact_kernel.2⟩
 end Center.Native.PeriodConvention
 end
