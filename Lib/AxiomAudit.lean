@@ -16111,3 +16111,6 @@ is an evidence command rather than library content.
 /-! ## Period convention dictionary, `Lib.Geometry.Complex.GraphNormalization` (K7 N04) -/
 #check @PeriodLinearAlgebra.real_kernel_row_transversality
 #print axioms PeriodLinearAlgebra.real_kernel_row_transversality
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.Complex.Realification` (K7 N05) -/
+#check @PeriodLinearAlgebra.det_restrictScalars_complex
+#print axioms PeriodLinearAlgebra.det_restrictScalars_complex

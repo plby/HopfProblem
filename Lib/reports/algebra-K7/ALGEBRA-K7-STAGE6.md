@@ -31,7 +31,8 @@ so no K7 boundary waits on them.
 | B01 | — (reuse only) | K6 N03: `HolomorphicGraph.row_normalization`, `row_frame_formula`, `holomorphic_row`, `kernelPlane_injective`, `rowPlane_injective` | landed source matches the ledger signatures (whitespace-normalized) | landed by K6 |
 | B02 | — (reuse only) | K6 N06/N07/N10: 11 `HolomorphicGraph.annihilator_*`/`dual_*`/`pullback_pairing` outputs | landed source matches the ledger signatures | landed by K6 |
 | B03 | — (reuse only) | K6 N11: 8 `HolomorphicGraph.block*`/`active_graph` outputs | landed source matches the ledger signatures | landed by K6 |
-| B04 | see PROGRESS.md | `PeriodLinearAlgebra.real_kernel_row_transversality` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B04 | 9166ef16 | `PeriodLinearAlgebra.real_kernel_row_transversality` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B05 | (this commit) | `PeriodLinearAlgebra.det_restrictScalars_complex` | `lake.sh build Lib.LinearAlgebra.Complex.Realification` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

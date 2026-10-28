@@ -10,7 +10,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | Boundary | Commit | Note |
 |---|---|---|
 | B01–B03 | — | reuse only (K6 N03, N06/N07/N10, N11), verified |
-| B04 | (this commit) | `Lib/Geometry/Complex/GraphNormalization.lean`, namespace `PeriodLinearAlgebra` |
+| B04 | 9166ef16 | `Lib/Geometry/Complex/GraphNormalization.lean`, namespace `PeriodLinearAlgebra` |
+| B05 | (this commit) | new module `Lib/LinearAlgebra/Complex/Realification.lean` (registered in Lib.lean) |
 
 ## In progress
 
@@ -18,7 +19,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B05 (`Lib/LinearAlgebra/Complex/Realification.lean`, new module), then B06 … B47 in ledger order.
+B06 (`PeriodLinearAlgebra.antisymplectic_hermitian` in GraphNormalization; K6 N14 reuse), then B07 … B47.
 
 ## Blocked / waiting
 
