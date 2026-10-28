@@ -16155,3 +16155,10 @@ is an evidence command rather than library content.
 #print axioms Monoid.Coprod.factorInversion
 #check @Monoid.Coprod.factorInversion_factors
 #print axioms Monoid.Coprod.factorInversion_factors
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Quotient.ChangeOfMarking` (K7 N14) -/
+#check @ComplexGeometry.compact_pair_quotient
+#print axioms ComplexGeometry.compact_pair_quotient
+#check @ComplexGeometry.compactPairQuotientAtlas
+#print axioms ComplexGeometry.compactPairQuotientAtlas
+#check @ComplexGeometry.compactPairQuotientAtlas_local
+#print axioms ComplexGeometry.compactPairQuotientAtlas_local
