@@ -2613,3 +2613,83 @@ theorem converted_weierstrass (c : ℂ) (z : UpperHalfPlane) :
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The converted theta identity with the same scalar: the converted theta numerator is nonzero,
+the converted reciprocal quotient is `e^{12πi(1-u)²/t}` times the native one, and
+`e^{2πiB} = Ψ(c) odd'(0;T)^4/odd(U;T)^12`. -/
+theorem converted_theta (c : ℂ) (z : UpperHalfPlane) :
+    JacobiTheta.odd (converted c z).2.1 (converted c z).1 ≠ 0 ∧
+    JacobiTheta.reciprocal (converted c z).2.1 (converted c z).1 =
+      Complex.exp (12*Real.pi*Complex.I*(1-firstAffine z)^2/period z)*
+        JacobiTheta.reciprocal (firstAffine z) (-period z) ∧
+    Complex.exp (2*Real.pi*Complex.I*(converted c z).2.2) =
+      psi c*JacobiTheta.reciprocal (converted c z).2.1 (converted c z).1 := by
+  have ht0 : period z ≠ 0 := period_ne_zero z
+  have hT0 : 0 < (-period z).im := neg_period_im_pos z
+  have hTpos : 0 < (converted c z).1.im := (converted_sign c z).1
+  obtain ⟨-, hodd, -⟩ := native_lattice_avoidance z
+  have hnz : JacobiTheta.odd (converted c z).2.1 (converted c z).1 ≠ 0 := fun h =>
+    (converted_weierstrass c z).1 ((JacobiTheta.odd_zero_iff _ _ hTpos).mp h)
+  -- the converted coordinates in terms of `x = 1 - u` and `T₀ = -t`
+  have hT : (converted c z).1 = -1/(-period z) := by
+    change 1/period z = -1/(-period z); rw [neg_div_neg_eq]
+  have hU : (converted c z).2.1 = (1-firstAffine z)/(-period z) + 1 := by
+    change 1+(firstAffine z-1)/period z = _
+    rw [div_neg, ← neg_div, neg_sub]; ring
+  -- the native reciprocal quotient at `1 - u`
+  have hx : JacobiTheta.odd (1-firstAffine z) (-period z) ≠ 0 := by
+    have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z) hT0
+    have h2 := JacobiTheta.odd_add_one (firstAffine z - 1) (-period z) hT0
+    rw [neg_sub] at h1
+    rw [sub_add_cancel] at h2
+    rw [h1, neg_ne_zero]
+    intro h; apply hodd; rw [h2, h, neg_zero]
+  have hrec_x : JacobiTheta.reciprocal (1-firstAffine z) (-period z) =
+      JacobiTheta.reciprocal (firstAffine z) (-period z) := by
+    have hx' : JacobiTheta.odd (firstAffine z - 1) (-period z) ≠ 0 := by
+      have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z) hT0
+      rw [neg_sub] at h1
+      rw [h1] at hx; exact neg_ne_zero.mp hx
+    have l1 := (JacobiTheta.reciprocal_laws (firstAffine z - 1) (-period z) hT0 hx').2.1
+    have l2 := (JacobiTheta.reciprocal_laws (firstAffine z - 1) (-period z) hT0 hx').2.2.1
+    rw [neg_sub] at l1
+    rw [sub_add_cancel] at l2
+    rw [l1, l2]
+  -- the inversion and the translation in the converted parameter
+  have hinv := (JacobiTheta.reciprocal_laws (1-firstAffine z) (-period z) hT0 hx).2.2.2
+  have hoddinv : JacobiTheta.odd ((1-firstAffine z)/(-period z)) (-1/(-period z)) ≠ 0 := by
+    have hpos' : 0 < (-1/(-period z)).im := by rw [← hT]; exact hTpos
+    have h := JacobiTheta.odd_add_one ((1-firstAffine z)/(-period z)) (-1/(-period z)) hpos'
+    intro h0; apply hnz; rw [hU, hT, h, h0, neg_zero]
+  have htrans := (JacobiTheta.reciprocal_laws ((1-firstAffine z)/(-period z)) (-1/(-period z))
+    (by rw [← hT]; exact hTpos) hoddinv).2.2.1
+  have hrec : JacobiTheta.reciprocal (converted c z).2.1 (converted c z).1 =
+      Complex.exp (12*Real.pi*Complex.I*(1-firstAffine z)^2/period z)*
+        JacobiTheta.reciprocal (firstAffine z) (-period z) := by
+    rw [hU, hT, htrans, hinv, hrec_x]
+    congr 2
+    rw [div_neg]; ring
+  refine ⟨hnz, hrec, ?_⟩
+  -- the exponential of the converted third coordinate
+  have hB : Complex.exp (2*Real.pi*Complex.I*(converted c z).2.2) =
+      Complex.exp (-2*Real.pi*Complex.I*shifted c z) *
+        Complex.exp (12*Real.pi*Complex.I*(1-firstAffine z)^2/period z) := by
+    change Complex.exp (2*Real.pi*Complex.I*(-shifted c z-6+6*(1-firstAffine z)^2/period z)) = _
+    rw [← Complex.exp_add]
+    have : 2*Real.pi*Complex.I*(-shifted c z-6+6*(1-firstAffine z)^2/period z) =
+        (-2*Real.pi*Complex.I*shifted c z + 12*Real.pi*Complex.I*(1-firstAffine z)^2/period z) +
+          ((-6 : ℤ) : ℂ) * (2*Real.pi*Complex.I) := by push_cast; ring
+    rw [this, Complex.exp_add _ (((-6 : ℤ) : ℂ) * (2*Real.pi*Complex.I)),
+      Complex.exp_int_mul_two_pi_mul_I, mul_one]
+  rw [hB, native_theta_identity, hrec, JacobiTheta.reciprocal]
+  ring
+
+end Center.Native.ThetaRecognition
+
+end

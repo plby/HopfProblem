@@ -56,7 +56,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B45 | 30c98d1b | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; divergence and minimiser from the landed `nativeDiscriminant_uniform_divergence`, `nativeDiscriminant_minimum_exists`, which use `minimum_of_divergence`; `minimum = nativeDiscriminantMinimum` by antisymmetry; private helper `minimum_le`) |
 | B46 | b6cc5243 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; private helpers `psi_eq_exterior`, `scalarRegion_iff`) |
 | B47 | b19938e7 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; injectivity through `LinearMap.normalized_matrix_kernel_injective` (N25); private helpers `graphBlock`, `splitting`, `periodMatrix_splitting`, `graphBlock_kernel`) |
-| B48 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B48 | 2c1b3a31 | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B49 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
 
 ## In progress
 
