@@ -99,3 +99,9 @@ Outputs: discOpen, discAtlas, rotationAction, rotationAction_formula, discPowerQ
 Outputs: restrictedAction, restrictedAction_formula, preciselyInvariantAtlas, restrictedAction_free_proper, preciselyInvariantImage, preciselyInvariantHomeomorph, preciselyInvariantHomeomorph_mk, preciselyInvariant_biholomorphic (8). Private helpers: restricted_continuousConstSMul, restricted_holomorphic. The recorded C2 BaseChange suppliers (torus_restriction, vector_base_change, base_coordinate_change) are not needed by the general statement; the biholomorphism uses properAtlas_descent, properAtlas_cover and ComplexManifold.IsLocalDiffeomorph.restrictOpens. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=8 mismatch=0`; 8 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N09 — `Lib/Topology/Covering/DiagonalQuotient.lean`
+
+Outputs: proper_through_projection (the file's outer noncomputable section, previously open to end of file, is closed before the recorded context so that its universe line is verbatim). Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

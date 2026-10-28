@@ -10,7 +10,8 @@ import Mathlib
   Diagonal quotients: the quotient of a space by an equivalence relation given as
   the orbit relation of a group action or a family of maps, its universal
   property, and the induced maps on fundamental groups (Hatcher, Algebraic
-  Topology, Section 1.3).
+  Topology, Section 1.3). An action admitting a continuous equivariant map to a properly
+  discontinuous action is properly discontinuous (`ComplexGeometry.Finite.proper_through_projection`).
 -/
 
 
@@ -1016,3 +1017,31 @@ theorem quotient_separation [ContinuousConstSMul G Y] [ProperlyDiscontinuousSMul
 end
 
 end ComplexGeometry
+
+end
+
+/-! ### Proper discontinuity through an equivariant map -/
+
+noncomputable section
+open Set Function Filter Topology Manifold TopologicalSpace
+open scoped ContDiff ComplexConjugate Matrix MatrixGroups
+set_option autoImplicit false
+universe u v w uB uE uV uW uF uG
+namespace ComplexGeometry.Finite
+/-- An action is properly discontinuous when it admits a continuous equivariant map to a
+properly discontinuous action: the elements moving a compact set into another one move their
+compact images into each other. -/
+theorem proper_through_projection {G : Type u} [Group G]
+    {M : Type v} [TopologicalSpace M] [MulAction G M] [ContinuousConstSMul G M]
+    {B : Type w} [TopologicalSpace B] [MulAction G B] [ContinuousConstSMul G B]
+    [ProperlyDiscontinuousSMul G B]
+    (p : M → B) (hp : Continuous p) (he : ∀ (g : G) (x : M), p (g • x)=g • p x) :
+    ProperlyDiscontinuousSMul G M := by
+  refine ⟨fun {K L} hK hL => ?_⟩
+  refine (ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := G)
+    (hK.image hp) (hL.image hp)).subset ?_
+  rintro g ⟨_, ⟨x, hx, rfl⟩, hxL⟩
+  exact ⟨p (g • x), ⟨p x, ⟨x, hx, rfl⟩, (he g x).symm⟩, ⟨g • x, hxL, rfl⟩⟩
+
+end ComplexGeometry.Finite
+end

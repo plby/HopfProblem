@@ -15763,3 +15763,5 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.preciselyInvariantHomeomorph_mk
 #check @ComplexGeometry.Finite.preciselyInvariant_biholomorphic
 #print axioms ComplexGeometry.Finite.preciselyInvariant_biholomorphic
+#check @ComplexGeometry.Finite.proper_through_projection
+#print axioms ComplexGeometry.Finite.proper_through_projection
