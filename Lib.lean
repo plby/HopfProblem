@@ -980,6 +980,10 @@ import Lib.GroupTheory.FreeProduct.ConjugateFactors
 import Lib.Geometry.Complex.Surface.MeridianEndpoint
 import Lib.Geometry.Complex.Surface.PuncturedDiscWinding
 import Lib.Geometry.Complex.Cusp.RelativeDeformation
+import Lib.Topology.MappingTorus.CovariantTranslation
+import Lib.Geometry.Complex.Cusp.FrameResidual
+import Lib.Geometry.Complex.RadialObstruction
+import Lib.Geometry.Complex.LogarithmicBound
 
 /-!
 # Reusable V10 Section 6 library

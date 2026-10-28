@@ -10,6 +10,7 @@ import Mathlib.Topology.Compactness.Compact
 import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.Topology.Maps.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
+import Mathlib.Geometry.Manifold.ChartedSpace
 
 /-!
 # Gluing two spaces along a common open subset
@@ -777,5 +778,39 @@ theorem compareAlong_inr {A O C : Type*} [TopologicalSpace A] [TopologicalSpace 
   capMap_of_mem e₀ e₁ i hi.injective K C' h hc
 
 end Glue
+
+end
+
+/-! ## Restricting one member of an open cover -/
+
+noncomputable section
+
+universe u v w
+
+open Set Function _root_.Topology
+
+namespace Topology
+
+set_option linter.unusedVariables false in
+/-- Restricting the second member `j` of a two-member open-embedding cover to an open subset `U`
+keeps a cover, provided `j` maps the complement of `U` into the first member; the restriction is
+`j ∘ Subtype.val`, and its mixed equalities with `i` are those of `j`. -/
+theorem restrict_openEmbedding_cover {P : Type u} [TopologicalSpace P]
+    {Q : Type v} [TopologicalSpace Q] {X : Type w} [TopologicalSpace X]
+    (i : P → X) (j : Q → X) (hi : IsOpenEmbedding i) (hj : IsOpenEmbedding j)
+    (hc : range i ∪ range j = univ) (U : TopologicalSpace.Opens Q)
+    (hout : j '' (U : Set Q)ᶜ ⊆ range i) :
+    IsOpenEmbedding (j ∘ (Subtype.val : U → Q)) ∧
+    range i ∪ range (j ∘ (Subtype.val : U → Q)) = univ ∧
+    ∀ p (q : U), i p = (j ∘ Subtype.val) q ↔ i p = j q.val := by
+  refine ⟨hj.comp U.isOpen.isOpenEmbedding_subtypeVal, eq_univ_of_forall fun x => ?_,
+    fun _ _ => Iff.rfl⟩
+  rcases (eq_univ_iff_forall.mp hc x) with hx | ⟨q, rfl⟩
+  · exact Or.inl hx
+  · by_cases hq : q ∈ U
+    · exact Or.inr ⟨⟨q, hq⟩, rfl⟩
+    · exact Or.inl (hout ⟨q, hq, rfl⟩)
+
+end Topology
 
 end

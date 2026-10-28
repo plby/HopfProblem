@@ -205,6 +205,12 @@ import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
+import Center.Native.Complex.FixedCarrierTopology
+import Center.Native.Complex.MarkedPeriods
+import Center.Native.Complex.PeriodicFan
+import Center.Native.Complex.MarkedOpenCenter
+import Center.Native.Complex.RestrictedCover
+import Center.Native.Complex.MarkedCompactBase
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5249,3 +5255,79 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.positive_regular_meridian_endpoints
 #check @Center.Native.PeriodConvention.marked_regular_meridians
 #print axioms Center.Native.PeriodConvention.marked_regular_meridians
+/-! ## `Center.Native.Complex.FixedCarrierTopology` -/
+#check @Center.Native.Complex.FixedCarrier.E₃
+#print axioms Center.Native.Complex.FixedCarrier.E₃
+#check @Center.Native.Complex.FixedCarrier.native_topology_projection
+#print axioms Center.Native.Complex.FixedCarrier.native_topology_projection
+/-! ## `Center.Native.Complex.MarkedPeriods` -/
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.mk
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.mk
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.input
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.input
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.radius
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.radius
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.positive
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.positive
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.less_one
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.less_one
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.correction
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.correction
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.holomorphic
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.frame
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.frame
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.frame_formula
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.frame_formula
+#check @Center.Native.Complex.FixedCarrier.MarkedPeriod.kernel
+#print axioms Center.Native.Complex.FixedCarrier.MarkedPeriod.kernel
+#check @Center.Native.Complex.FixedCarrier.constructedMarkedPeriod
+#print axioms Center.Native.Complex.FixedCarrier.constructedMarkedPeriod
+#check @Center.Native.Complex.FixedCarrier.constructedMarkedPeriod_input
+#print axioms Center.Native.Complex.FixedCarrier.constructedMarkedPeriod_input
+#check @Center.Native.Complex.FixedCarrier.marked_common_radius
+#print axioms Center.Native.Complex.FixedCarrier.marked_common_radius
+#check @Center.Native.Complex.FixedCarrier.marked_frame_nondegenerate
+#print axioms Center.Native.Complex.FixedCarrier.marked_frame_nondegenerate
+#check @Center.Native.Complex.FixedCarrier.marked_frame_covariance
+#print axioms Center.Native.Complex.FixedCarrier.marked_frame_covariance
+#check @Center.Native.Complex.FixedCarrier.constructedMarkedPeriod_frame
+#print axioms Center.Native.Complex.FixedCarrier.constructedMarkedPeriod_frame
+#check @Center.Native.Complex.FixedCarrier.selectedParameter
+#print axioms Center.Native.Complex.FixedCarrier.selectedParameter
+#check @Center.Native.Complex.FixedCarrier.selectedParameter_admissible
+#print axioms Center.Native.Complex.FixedCarrier.selectedParameter_admissible
+/-! ## `Center.Native.Complex.PeriodicFan` -/
+#check @Center.Native.Complex.FixedCarrier.signedNativePeriodicFan
+#print axioms Center.Native.Complex.FixedCarrier.signedNativePeriodicFan
+#check @Center.Native.Complex.FixedCarrier.signedNativePeriodicFan_spec
+#print axioms Center.Native.Complex.FixedCarrier.signedNativePeriodicFan_spec
+/-! ## `Center.Native.Complex.MarkedOpenCenter` -/
+#check @Center.Native.Complex.FixedCarrier.markedOpenAtlas
+#print axioms Center.Native.Complex.FixedCarrier.markedOpenAtlas
+#check @Center.Native.Complex.FixedCarrier.markedOpenAtlas_eq
+#print axioms Center.Native.Complex.FixedCarrier.markedOpenAtlas_eq
+#check @Center.Native.Complex.FixedCarrier.markedOpen_projection
+#print axioms Center.Native.Complex.FixedCarrier.markedOpen_projection
+/-! ## `Center.Native.Complex.RestrictedCover` -/
+#check @Center.Native.Complex.FixedCarrier.smallCap
+#print axioms Center.Native.Complex.FixedCarrier.smallCap
+#check @Center.Native.Complex.FixedCarrier.smallOverlap
+#print axioms Center.Native.Complex.FixedCarrier.smallOverlap
+#check @Center.Native.Complex.FixedCarrier.smallEnd
+#print axioms Center.Native.Complex.FixedCarrier.smallEnd
+#check @Center.Native.Complex.FixedCarrier.smallCollar
+#print axioms Center.Native.Complex.FixedCarrier.smallCollar
+#check @Center.Native.Complex.FixedCarrier.smallInclusion
+#print axioms Center.Native.Complex.FixedCarrier.smallInclusion
+#check @Center.Native.Complex.FixedCarrier.smallCover
+#print axioms Center.Native.Complex.FixedCarrier.smallCover
+/-! ## `Center.Native.Complex.MarkedCompactBase` -/
+#check @Center.Native.Complex.FixedCarrier.markedCompactBaseAtlas
+#print axioms Center.Native.Complex.FixedCarrier.markedCompactBaseAtlas
+#check @Center.Native.Complex.FixedCarrier.marked_compact_inclusion
+#print axioms Center.Native.Complex.FixedCarrier.marked_compact_inclusion
+#check @Center.Native.Complex.FixedCarrier.markedCompactBase_unique
+#print axioms Center.Native.Complex.FixedCarrier.markedCompactBase_unique

@@ -17028,3 +17028,66 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.dense_injective
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
+/-! ## `Topology.restrict_openEmbedding_cover` and the adopted C6-N02/N03 outputs not yet probed -/
+#check @Topology.restrict_openEmbedding_cover
+#print axioms Topology.restrict_openEmbedding_cover
+#check @Glue.exists_rep
+#print axioms Glue.exists_rep
+#check @Glue.lift
+#print axioms Glue.lift
+#check @Glue.lift_inl
+#print axioms Glue.lift_inl
+#check @Glue.lift_inr
+#print axioms Glue.lift_inr
+#check @ComplexManifold.glue_inl_eq_inr_iff
+#print axioms ComplexManifold.glue_inl_eq_inr_iff
+#check @ComplexManifold.contMDiff_real_of_holomorphic
+#print axioms ComplexManifold.contMDiff_real_of_holomorphic
+/-! ## Two-member open-embedding covers (C6-N06) -/
+#check @ComplexManifold.twoCoverCharts
+#print axioms ComplexManifold.twoCoverCharts
+#check @ComplexManifold.twoOpenEmbeddingCoverAtlas
+#print axioms ComplexManifold.twoOpenEmbeddingCoverAtlas
+#check @ComplexManifold.twoOpenEmbeddingCoverAtlas_atlas
+#print axioms ComplexManifold.twoOpenEmbeddingCoverAtlas_atlas
+#check @ComplexManifold.twoCover_mixed_transition
+#print axioms ComplexManifold.twoCover_mixed_transition
+#check @ComplexManifold.twoOpenEmbeddingCover_isManifold
+#print axioms ComplexManifold.twoOpenEmbeddingCover_isManifold
+#check @ComplexManifold.twoOpenEmbeddingCover_unique
+#print axioms ComplexManifold.twoOpenEmbeddingCover_unique
+#check @ComplexManifold.holomorphic_iff_two_parameterizations
+#print axioms ComplexManifold.holomorphic_iff_two_parameterizations
+#check @ComplexManifold.holomorphic_descend_two_parameterizations
+#print axioms ComplexManifold.holomorphic_descend_two_parameterizations
+/-! ## Mapping tori presented by a positive generator (C6-N12) -/
+#check @MappingTorus.homeomorphOfPositiveGenerator
+#print axioms MappingTorus.homeomorphOfPositiveGenerator
+#check @MappingTorus.homeomorphOfPositiveGenerator_spec
+#print axioms MappingTorus.homeomorphOfPositiveGenerator_spec
+/-! ## Covariant translations of an affine mapping torus (C6-N13) -/
+#check @MappingTorus.covariantAffineHomeomorph
+#print axioms MappingTorus.covariantAffineHomeomorph
+#check @MappingTorus.covariantTranslation
+#print axioms MappingTorus.covariantTranslation
+#check @MappingTorus.covariantTranslation_spec
+#print axioms MappingTorus.covariantTranslation_spec
+/-! ## Negative gauge polynomial and covariant frame residuals (C6-N14) -/
+#check @ComplexManifold.squareZero_negativePolynomial
+#print axioms ComplexManifold.squareZero_negativePolynomial
+#check @ComplexManifold.covariantFrameResidual
+#print axioms ComplexManifold.covariantFrameResidual
+/-! ## Flat radial map and rank obstruction (C6-N20) -/
+#check @ComplexManifold.flatRadial
+#print axioms ComplexManifold.flatRadial
+#check @ComplexManifold.flatRadial_hasFDerivAt
+#print axioms ComplexManifold.flatRadial_hasFDerivAt
+#check @ComplexManifold.flatRadialDisc
+#print axioms ComplexManifold.flatRadialDisc
+#check @ComplexManifold.flatRadialDisc_spec
+#print axioms ComplexManifold.flatRadialDisc_spec
+#check @ComplexManifold.no_localDiffeomorph_of_rank
+#print axioms ComplexManifold.no_localDiffeomorph_of_rank
+/-! ## Uniform logarithmic bound (C6-N07 FREE factor) -/
+#check @ComplexManifold.uniform_logarithmic_bound
+#print axioms ComplexManifold.uniform_logarithmic_bound
