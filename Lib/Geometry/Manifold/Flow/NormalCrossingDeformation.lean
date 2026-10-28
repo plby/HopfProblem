@@ -821,8 +821,8 @@ theorem endpoint_transport (D : Family n M) (J : Set ℝ) (hJ : IsOpen J)
     (hVW : ∀ x, D.height x ∈ A → V x=W x) :
   ∃ F : Fibre D 0 ≃ₘ^∞⟮𝓘(ℝ,Fin n → ℂ), 𝓘(ℝ,Fin n → ℂ)⟯ Fibre D 1,
     (∀ x, D.height (F x).1=D.height x.1) ∧
-    ∀ x : Fibre D 0, ∃ g : ℝ → M,
-      g 0=x.1 ∧ g 1=(F x).1 ∧ IsMIntegralCurveOn g V (Set.Icc 0 1) ∧
+    ∀ x : Fibre D 0, ∃ (g : ℝ → M) (η : ℝ), 0 < η ∧
+      g 0=x.1 ∧ g 1=(F x).1 ∧ IsMIntegralCurveOn g V (Set.Ioo (-η) (1 + η)) ∧
       (∀ t ∈ Set.Icc (0:ℝ) 1, D.parameter (g t)=t ∧ D.height (g t)=D.height x.1) ∧
       (D.height x.1 ∈ A → IsMIntegralCurveOn g W (Set.Icc 0 1)) ∧
       ∀ y (i : Fin n), i ∈ D.coordinates y → ∀ a ∈ Set.Icc (0:ℝ) 1,
@@ -975,8 +975,8 @@ theorem endpoint_transport (D : Family n M) (J : Set ℝ) (hJ : IsOpen J)
       right_inv := hright
       contMDiff_toFun := hsmooth hV fwd γ η hη hγ0 hγ (fun _ => rfl) hfwd
       contMDiff_invFun := hsmooth hB bwd β ζ hζ hβ0 hβ (fun _ => rfl) hbwd }
-  refine ⟨F, fun x => (hγpar x 1 hI1).2, fun x => ⟨γ x, hγ0 x, rfl,
-    (hγ x).mono (hIcc _ (hη x)), hγpar x, fun hA => ?_, ?_⟩⟩
+  refine ⟨F, fun x => (hγpar x 1 hI1).2, fun x => ⟨γ x, η x, hη x, hγ0 x, rfl,
+    hγ x, hγpar x, fun hA => ?_, ?_⟩⟩
   · intro t ht
     have hAt : D.height (γ x t) ∈ A := by rw [(hγpar x t ht).2]; exact hA
     rw [← hVW _ hAt]

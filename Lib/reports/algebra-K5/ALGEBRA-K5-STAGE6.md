@@ -290,3 +290,31 @@ Supplier waits (ruling (a); still not at head `89e97671`, checked by grep of the
 - Nothing to decide. 43 of 49 boundaries done; the remaining six (B08–B10, B31, B46, B49) all wait on C5.
 
 Model and effort (this resumption): Claude Opus 5.5, implementation.
+
+## Resumed 2026-10-29 (third seat: endpoint_transport packet + B08–B10/B31/B46/B49)
+
+Base `75971594` (center/native with C5 N01–N20 landed); branch `seat/stage6-algebra-K5-3`.
+Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
+`87decc542fd1c8ca9fef27b413a0db22e5e143cc89544438fcdaeb6cc8ca2027` (verified before the first edit;
+GO: "Final GO 2026-10-29 — endpoint_transport amendment after Correction 1").
+
+### Item 0 — the endpoint_transport amendment packet
+
+The author's patch `seats/amend-algebra-K5-endpoint-transport/STAGE6.patch` applied with `git apply`,
+except for its two `-- Model: …` first lines (attribution metadata, not mathematics; not added to the
+`.lean` files). Concurrent seats `hopf-stage6-complex-C5-5` and `hopf-stage6-complex-C6` have both files
+byte-identical to `75971594` (`git diff 75971594 -- <both files>` empty; their PROGRESS files name no edit).
+
+- N07 `NormalCrossingDeformation.endpoint_transport`: conclusion now
+  `∃ (g : ℝ → M) (η : ℝ), 0 < η ∧ g 0=x.1 ∧ g 1=(F x).1 ∧ IsMIntegralCurveOn g V (Set.Ioo (-η) (1 + η)) ∧ …`
+  — byte match (modulo whitespace) with the frozen N07 record; all hypotheses and other conclusions
+  unchanged; the proof already had the open-interval curve (`hγ x`) and only stops weakening it.
+- C5 N20 `Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`: the private `endpoint_comparison` forwards
+  the margin, and `relative_filled_deformation` uses Mathlib's
+  `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless` on `Ioo (-min η ε) (1 + min η ε)` directly; the
+  branch-only private helper `curve_eq_one` is deleted. Public statement of `relative_filled_deformation`
+  unchanged (`#check` compared).
+- focused check: `lake.sh build Lib.Geometry.Complex.Cusp.RelativeDeformation` (builds
+  `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` first) → `Build completed successfully (8793 jobs).`,
+  no warning in either file; the only other importer is `Lib.lean` (full `Lib` build in the gate).
+- `#print axioms`: both `[propext, Classical.choice, Quot.sound]`.

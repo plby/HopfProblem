@@ -51,19 +51,22 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B03 completed: K4 N18 `ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` landed in the same file; adoption commit.
 - B43 `Center.Native.Algebra.SmoothFillingGauge` — committed ("the signed charge of every admitted attachment").
 
+- (third seat, 2026-10-29, base `75971594`, ledger `87decc54…2027`) item 0: endpoint_transport
+  amendment packet (N07 open-interval curves; N20 uses Mathlib uniqueness, `curve_eq_one` deleted).
+
 ## In progress
 
-- none
+- B08 `Lib.Geometry.Manifold.Toric.ParameterQuotient` (third seat).
 
 ## Next
 
-- No boundary with inputs at head remains; comprehensive gate green at `89e97671` (receipt "Resumed 2026-10-28" → "Final check"). Next work arrives only with C5 landing (then B08–B10, B31, B46, B49).
+- B08 → B09 → B10 → B31 → B46 → B49 (third seat; C5 landed at `75971594`). Receipt section
+  "Resumed 2026-10-29 (third seat …)". Lake wrapper of the third seat:
+  `/home/goblin/seats/stage6-algebra-K5-3/lake.sh`.
 
 ## Blocked / waiting
 
-- B08, B09, B10, B31: C5 records `ComplexGeometry.CuspFilling.*`, `Center.Native.Complex.CuspFilling.*`,
-  `Center.Native.Complex.nativeSmoothFan`, `NativeFanIndex` not at head.
-- B46 (needs B31), B49 (needs B46).
+- none yet (C5 suppliers landed at `75971594`).
 
 ## How to resume
 
