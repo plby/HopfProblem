@@ -15721,3 +15721,29 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.affine_lift_period
 #check @ComplexGeometry.Finite.affineAtlas_product_marking
 #print axioms ComplexGeometry.Finite.affineAtlas_product_marking
+#check @ComplexGeometry.Finite.discOpen
+#print axioms ComplexGeometry.Finite.discOpen
+#check @ComplexGeometry.Finite.discAtlas
+#print axioms ComplexGeometry.Finite.discAtlas
+#check @ComplexGeometry.Finite.rotationAction
+#print axioms ComplexGeometry.Finite.rotationAction
+#check @ComplexGeometry.Finite.rotationAction_formula
+#print axioms ComplexGeometry.Finite.rotationAction_formula
+#check @ComplexGeometry.Finite.discPowerQuotient
+#print axioms ComplexGeometry.Finite.discPowerQuotient
+#check @ComplexGeometry.Finite.discPowerQuotient_formula
+#print axioms ComplexGeometry.Finite.discPowerQuotient_formula
+#check @ComplexGeometry.Finite.disc_invariant_holomorphic_factor
+#print axioms ComplexGeometry.Finite.disc_invariant_holomorphic_factor
+#check @ComplexGeometry.Finite.discProjection
+#print axioms ComplexGeometry.Finite.discProjection
+#check @ComplexGeometry.Finite.discProjection_formula
+#print axioms ComplexGeometry.Finite.discProjection_formula
+#check @ComplexGeometry.Finite.discProjection_holomorphic
+#print axioms ComplexGeometry.Finite.discProjection_holomorphic
+#check @ComplexGeometry.Finite.discProjection_local_equation
+#print axioms ComplexGeometry.Finite.discProjection_local_equation
+#check @ComplexGeometry.Finite.discProjection_reduced_fibre
+#print axioms ComplexGeometry.Finite.discProjection_reduced_fibre
+#check @ComplexGeometry.Finite.affineAction_fst
+#print axioms ComplexGeometry.Finite.affineAction_fst

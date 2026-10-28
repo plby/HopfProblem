@@ -939,6 +939,7 @@ import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.ProperQuotient
 import Lib.Geometry.Complex.FiniteAffine
+import Lib.Geometry.Complex.DiscQuotient
 
 /-!
 # Reusable V10 Section 6 library

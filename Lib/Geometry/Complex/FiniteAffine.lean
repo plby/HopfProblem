@@ -177,6 +177,18 @@ def affineAction (D : AffineData P Λ m) : MulAction (Multiplicative (ZMod m)) (
     rw [toAdd_mul, ZMod.val_add, ← Function.iterate_add_apply,
       ComplexManifold.iterate_mod_apply _ (generator_period D)]
 
+omit [T2Space B] [SecondCountableTopology B] [FiniteDimensional ℂ E] [FiniteDimensional ℝ V]
+    [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] [DiscreteTopology Λ] [IsZLattice ℝ Λ] in
+/-- On the base the residue `g` acts by the iterate of the base map of order its value. -/
+theorem affineAction_fst (g : Multiplicative (ZMod m)) (p : B × (V ⧸ Λ)) :
+    letI := affineAction D
+    (g • p).1 = (D.base : B → B)^[(Multiplicative.toAdd g).val] p.1 := by
+  show ((generator D : B × (V ⧸ Λ) → B × (V ⧸ Λ))^[(Multiplicative.toAdd g).val] p).1 = _
+  generalize (Multiplicative.toAdd g).val = n
+  induction n generalizing p with
+  | zero => rfl
+  | succ n ih => rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ih]; rfl
+
 /-- The residue `k` acts by `(s, [x]) ↦ (bᵏ s, [Lᵏ x + (k / m) v])`. -/
 theorem affineAction_formula (k : ℕ) (s : B) (x : V) :
     letI := affineAction D
