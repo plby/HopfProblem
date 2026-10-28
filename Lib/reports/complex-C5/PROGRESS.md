@@ -246,11 +246,13 @@ all earlier "Next" lists.
 - Item 4 (F4 blank-line runs in `CuspAttachment.lean` and `FilledCuspComparison.lean`; F5 receipt
   note on the Unused `maxHeartbeats` options): `a48ded46`.
 - Item 5 (receipt "For the ledger (review fixes)": N15 unconsumed, two periodic fans, `realPeriod_field`,
-  review §6 ranks): this commit.
+  review §6 ranks): `3b1c6e4d`.
+- Item 6 (`mathoverflow_1973_of_native_realization` in `W4W1/NativeCircuit.lean`; `P.closed` and
+  `closedCenter` definitionally equal; closure 118869 / 0 Hopf / 0 Shared.Proof.LCP): this commit.
 
 ### In progress
 
-- Item 6 (native endpoint application in `W4W1/NativeCircuit.lean`).
+- Item 6b.
 
 ### Next
 
