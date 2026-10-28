@@ -5000,3 +5000,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.psi_formula
 #check @Center.Native.ThetaRecognition.native_theta_identity
 #print axioms Center.Native.ThetaRecognition.native_theta_identity
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N46) -/
+#check @Center.Native.ThetaRecognition.scalarRegion
+#print axioms Center.Native.ThetaRecognition.scalarRegion
+#check @Center.Native.ThetaRecognition.logarithmicLift
+#print axioms Center.Native.ThetaRecognition.logarithmicLift
+#check @Center.Native.ThetaRecognition.scalar_image
+#print axioms Center.Native.ThetaRecognition.scalar_image
+#check @Center.Native.ThetaRecognition.scalar_fibres
+#print axioms Center.Native.ThetaRecognition.scalar_fibres
+#check @Center.Native.ThetaRecognition.logarithmic_dictionary
+#print axioms Center.Native.ThetaRecognition.logarithmic_dictionary
+#check @Center.Native.ThetaRecognition.logarithmic_integer
+#print axioms Center.Native.ThetaRecognition.logarithmic_integer
+#check @Center.Native.ThetaRecognition.scalar_no_section
+#print axioms Center.Native.ThetaRecognition.scalar_no_section
+#check @Center.Native.ThetaRecognition.scalar_universal_cover
+#print axioms Center.Native.ThetaRecognition.scalar_universal_cover

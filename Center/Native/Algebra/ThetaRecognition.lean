@@ -18,6 +18,7 @@ import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 import Lib.Geometry.Complex.Surface.Compact
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
+import Lib.Analysis.Complex.ExponentialCover
 
 /-!
 # Theta recognition of the native period functions
@@ -2378,6 +2379,101 @@ theorem admissible_supplier_iff (c : ℂ) : AdmissibleConstant c ↔ -minimum < 
       exact Classical.choose_spec nativeDiscriminant_minimum_exists _
   rw [heq]
   rfl
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The scalar region `{|Ψ| > C_* e^{-2π d_min}}` of the admissible constants. -/
+def scalarRegion : Set ℂ := {w | scalarFactor*Real.exp (-2*Real.pi*minimum) < ‖w‖}
+/-- The logarithmic parameter `ℓ = -2πic` of a constant. -/
+def logarithmicLift (c : ℂ) : ℂ := -2*Real.pi*Complex.I*c
+
+private theorem psi_eq_exterior (c : ℂ) :
+    ComplexGeometry.exteriorExponential scalarFactor c = psi c := by
+  rw [psi_formula, ComplexGeometry.exteriorExponential]
+
+private theorem scalarRegion_iff (w : ℂ) :
+    w ∈ scalarRegion ↔ scalarFactor*Real.exp (2*Real.pi*(-minimum)) < ‖w‖ := by
+  rw [scalarRegion, Set.mem_ofPred_eq, show 2*Real.pi*(-minimum) = -2*Real.pi*minimum by ring]
+
+/-- The image of the admissible half-plane under the theta scalar is the scalar region. -/
+theorem scalar_image : psi '' {c | -minimum < c.im} = scalarRegion := by
+  ext w
+  constructor
+  · rintro ⟨c, hc, rfl⟩
+    rw [scalarRegion_iff, ← psi_eq_exterior,
+      ComplexGeometry.exteriorExponential_norm scalarFactor scalarFactor_pos]
+    exact mul_lt_mul_of_pos_left (Real.exp_lt_exp.mpr (by nlinarith [Real.pi_pos, hc.out]))
+      scalarFactor_pos
+  · intro hw
+    obtain ⟨c, hc⟩ := (ComplexGeometry.exteriorCover_universal scalarFactor (-minimum)
+      scalarFactor_pos).2.1 ⟨w, (scalarRegion_iff w).mp hw⟩
+    refine ⟨c.val, c.property, ?_⟩
+    have := congrArg Subtype.val hc
+    rw [← psi_eq_exterior]
+    exact this
+
+/-- The theta scalar identifies exactly the constants differing by an integer. -/
+theorem scalar_fibres (c d : ℂ) : psi c = psi d ↔ ∃ n : ℤ, d = c+n := by
+  rw [← psi_eq_exterior, ← psi_eq_exterior]
+  exact ComplexGeometry.exteriorExponential_fibres scalarFactor scalarFactor_pos c d
+
+/-- The logarithmic parameters over a point of the scalar region are the `ℓ = -2πic` of its
+admissible constants `c = iℓ/(2π)`. -/
+theorem logarithmic_dictionary (w ℓ : ℂ) :
+    (Complex.exp ℓ = w/scalarFactor ∧ -2*Real.pi*minimum < ℓ.re) ↔
+    ∃ c : ℂ, -minimum < c.im ∧ psi c = w ∧ logarithmicLift c = ℓ ∧ c = Complex.I*ℓ/(2*Real.pi) := by
+  have h := ComplexGeometry.exteriorCover_logarithm scalarFactor (-minimum) scalarFactor_pos w ℓ
+  rw [show 2*Real.pi*(-minimum) = -2*Real.pi*minimum by ring, psi_eq_exterior] at h
+  rw [h]
+  have hπ : (2*Real.pi : ℂ) ≠ 0 := by
+    exact_mod_cast mul_ne_zero two_ne_zero Real.pi_ne_zero
+  have hlift : logarithmicLift (Complex.I*ℓ/(2*Real.pi)) = ℓ := by
+    rw [logarithmicLift]
+    field_simp
+    rw [Complex.I_sq]
+    ring
+  constructor
+  · rintro ⟨hw, him⟩
+    exact ⟨_, him, hw, hlift, rfl⟩
+  · rintro ⟨c, hc, hw, -, rfl⟩
+    exact ⟨hw, hc⟩
+
+/-- An integer translate of the constant changes the logarithmic parameter by `-2πin`. -/
+theorem logarithmic_integer (c : ℂ) (n : ℤ) :
+    logarithmicLift (c+n) = logarithmicLift c-2*Real.pi*Complex.I*n := by
+  rw [logarithmicLift, logarithmicLift]; ring
+
+/-- No continuous choice of an admissible constant over the scalar region. -/
+theorem scalar_no_section : ¬ ∃ s : scalarRegion → ℂ, Continuous s ∧
+    ∀ w, -minimum < (s w).im ∧ psi (s w) = w.val := by
+  rintro ⟨s, hs, hsw⟩
+  apply ComplexGeometry.exterior_no_section scalarFactor (-minimum) scalarFactor_pos
+  let t : ComplexGeometry.exteriorRegion scalarFactor (-minimum) → scalarRegion :=
+    fun w => ⟨w.val, (scalarRegion_iff w.val).mpr w.property⟩
+  have ht : Continuous t := continuous_subtype_val.subtype_mk _
+  refine ⟨fun w => ⟨s (t w), (hsw (t w)).1⟩, (hs.comp ht).subtype_mk _, fun w => ?_⟩
+  apply Subtype.ext
+  change ComplexGeometry.exteriorExponential scalarFactor (s (t w)) = w.val
+  rw [psi_eq_exterior]
+  exact (hsw (t w)).2
+
+/-- The theta scalar on the admissible half-plane is a universal covering of the scalar region. -/
+theorem scalar_universal_cover :
+    IsCoveringMap (ComplexGeometry.exteriorCover scalarFactor (-minimum) scalarFactor_pos) ∧
+    Function.Surjective (ComplexGeometry.exteriorCover scalarFactor (-minimum) scalarFactor_pos) ∧
+    SimplyConnectedSpace (ComplexGeometry.upperRegion (-minimum)) ∧
+    (∀ c, ComplexGeometry.exteriorExponential scalarFactor c = psi c) := by
+  obtain ⟨h1, h2, h3⟩ := ComplexGeometry.exteriorCover_universal scalarFactor (-minimum)
+    scalarFactor_pos
+  exact ⟨h1, h2, h3, psi_eq_exterior⟩
 
 end Center.Native.ThetaRecognition
 
