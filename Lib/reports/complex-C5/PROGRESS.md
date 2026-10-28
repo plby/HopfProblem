@@ -234,9 +234,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N24: commit "feat(Center): the native common-height zero framing", `native_zero_framing`
   (+ public helper `attachment_annular_formula`).
 
+- C5-N38 (ahead of N28; independent of it): commit "feat(Center): the common-height boundary
+  defect", `native_filled_boundary_defect`.
+
 ### In progress
 
-- C5-N28 (`CompletedCuspComparison.lean`).
+- C5-N28 (`CompletedCuspComparison.lean`), then N31, N32, N33-application, N39.
 
 ### Next
 

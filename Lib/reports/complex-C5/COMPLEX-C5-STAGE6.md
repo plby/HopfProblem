@@ -3110,3 +3110,17 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CuspFraming` — `Build completed successfully
   (9147 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9768 jobs. No warning in the
   module. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N38 — Common-height boundary defect
+
+- Destination: new `Center/Native/Complex/FilledCuspBoundary.lean` (legacy; recorded imports
+  `CuspFraming`, `BoundaryClass`).
+- Output: `native_filled_boundary_defect`, verbatim; the recorded anonymous proofs (`by sorry` in the
+  record) are `by constructor <;> norm_num` for the interval endpoints and the private
+  `annularEmbedding_mem_end'` for the end membership (a private copy of the private lemma of
+  `CuspFraming.lean`; to be shared when that file is next touched).
+- Proof: landed `nativeBoundaryDelta_defect`, `nativeBoundaryTranslation_zero`,
+  `nativeBoundaryComparison_isotopy` (ends at `nativeBoundaryComparison`), and N24.
+- Focused check: `lake.sh build Center.Native.Complex.FilledCuspBoundary` — `Build completed
+  successfully (9148 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9769 jobs. No warning
+  in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.

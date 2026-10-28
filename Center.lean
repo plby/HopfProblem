@@ -212,6 +212,7 @@ import Center.Native.Complex.CommonHeightCollar
 import Center.Native.Complex.CommonHeightRegluing
 import Center.Native.Complex.FilledCuspComparison
 import Center.Native.Complex.CuspFraming
+import Center.Native.Complex.FilledCuspBoundary
 
 /-!
 # `Center`: material specific to the center construction
