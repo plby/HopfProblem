@@ -8,6 +8,7 @@ import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
+import Lib.Geometry.Complex.Surface.DifferentialRatio
 
 /-!
 # Theta recognition of the native period functions
@@ -693,6 +694,88 @@ theorem native_composition (t u v : ℂ) (ht : t.im ≠ 0) :
   have ht0 : t ≠ 0 := fun h => ht (by simp [h])
   simp only [secondTransform, firstTransform, Prod.mk.injEq]
   refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+private theorem period_meromorphic : CurveMeromorphic baseAtlas period := by
+  have hcoe : Hol complexCharts sphereAtlas.charts ((↑) : ℂ → RiemannSphere) :=
+    (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by simp)
+  exact sphereMap_meromorphic_coordinate baseAtlas (fun z => (scalarLift z : RiemannSphere))
+    (hcoe.comp scalarLift_spec.1)
+
+private theorem coarse_meromorphic : CurveMeromorphic baseAtlas coarse := by
+  have hcoe : Hol complexCharts sphereAtlas.charts ((↑) : ℂ → RiemannSphere) :=
+    (RiemannSphere.standardCharts.affineMap_holomorphic false).of_le (by simp)
+  exact sphereMap_meromorphic_coordinate baseAtlas
+    (fun z => (nativeCoarseCoordinate z : RiemannSphere)) (hcoe.comp nativeCoarseCoordinate_holomorphic)
+
+/-- The ratio of differentials `dt/dH` of the scalar period and the coarse coordinate exists. -/
+theorem derivativeRatio_exists : ∃ K : UpperHalfPlane → ℂ,
+    DifferentialRatio baseAtlas period coarse K :=
+  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
+    coarse_meromorphic).exists
+
+/-- The ratio of differentials `dt/dH`. -/
+def derivativeRatio : UpperHalfPlane → ℂ := Classical.choose derivativeRatio_exists
+/-- The auxiliary weight-minus-two function `H²(H-1) dt/dH`. -/
+def auxiliary (z : UpperHalfPlane) : ℂ := coarse z^2*(coarse z-1)*derivativeRatio z
+
+private theorem derivativeRatio_eq : derivativeRatio = nativeDerivativeRatio :=
+  (differentialRatio_exists_unique baseAtlas period coarse period_meromorphic
+    coarse_meromorphic).unique (Classical.choose_spec derivativeRatio_exists)
+    (differentialRatio_spec baseAtlas scalarLift nativeCoarseCoordinate _ _)
+
+private theorem auxiliary_eq : auxiliary = nativeAuxiliaryG := by
+  funext z
+  simp only [auxiliary, nativeAuxiliaryG, derivativeRatio_eq]
+
+/-- The auxiliary function is holomorphic. -/
+theorem auxiliary_holomorphic : NativeHol auxiliary := by
+  rw [auxiliary_eq]; exact nativeAuxiliaryG_holomorphic
+
+/-- The auxiliary function transforms with weight minus two under both generators. -/
+theorem auxiliary_generator_laws (z : UpperHalfPlane) :
+    auxiliary (Center.Native.a₁ • z) = period z^(-2 : ℤ)*auxiliary z ∧
+    auxiliary (Center.Native.a₂ • z) = period z^(-2 : ℤ)*auxiliary z := by
+  rw [auxiliary_eq, (nativeAuxiliaryG_automorphy z).1, (nativeAuxiliaryG_automorphy z).2]
+  constructor <;> rw [zpow_neg, zpow_ofNat, div_eq_inv_mul]
+
+private theorem hol_analytic (f : UpperHalfPlane → ℂ) (hf : NativeHol f) (z : UpperHalfPlane) :
+    AnalyticAt ℂ (fun w : ℂ => f (UpperHalfPlane.ofComplex w)) (z : ℂ) :=
+  (UpperHalfPlane.mdifferentiable_iff.mp (hf.mdifferentiable one_ne_zero)).analyticAt
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
+
+/-- The divisor of the auxiliary function: orders four and two at the elliptic points, no other
+zeros. -/
+theorem auxiliary_divisor :
+    curveMeromorphicOrder baseAtlas auxiliary nativeFirstPoint = 4 ∧
+    curveMeromorphicOrder baseAtlas auxiliary nativeSecondPoint = 2 ∧
+    (∀ z, coarse z ≠ 0 → coarse z ≠ 1 → auxiliary z ≠ 0) ∧
+    ∃ z, auxiliary z ≠ 0 := by
+  have hreg : ∀ z, coarse z ≠ 0 → coarse z ≠ 1 → auxiliary z ≠ 0 := by
+    intro z h0 h1
+    have ho := nativeAuxiliaryG_orders z
+    rw [if_neg h0, if_neg h1, ← auxiliary_eq] at ho
+    have ha := hol_analytic auxiliary auxiliary_holomorphic z
+    change meromorphicOrderAt (fun w : ℂ => auxiliary (UpperHalfPlane.ofComplex w)) (z : ℂ) = 0 at ho
+    have := ha.meromorphicNFAt.meromorphicOrderAt_eq_zero_iff.mp ho
+    simpa only [UpperHalfPlane.ofComplex_apply] using this
+  refine ⟨?_, ?_, hreg, ?_⟩
+  · rw [auxiliary_eq, nativeAuxiliaryG_orders, if_pos nativeCoarseCoordinate_values.1]
+  · rw [auxiliary_eq, nativeAuxiliaryG_orders, if_neg (by rw [nativeCoarseCoordinate_values.2]; exact one_ne_zero),
+      if_pos nativeCoarseCoordinate_values.2]
+  · obtain ⟨z, hz⟩ := coarse_surjective (1/2)
+    exact ⟨z, hreg z (by rw [hz]; norm_num) (by rw [hz]; norm_num)⟩
 
 end Center.Native.ThetaRecognition
 

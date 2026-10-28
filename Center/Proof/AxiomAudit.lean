@@ -4887,3 +4887,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.native_peripheral
 #check @Center.Native.ThetaRecognition.native_composition
 #print axioms Center.Native.ThetaRecognition.native_composition
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N32) -/
+#check @Center.Native.ThetaRecognition.derivativeRatio_exists
+#print axioms Center.Native.ThetaRecognition.derivativeRatio_exists
+#check @Center.Native.ThetaRecognition.derivativeRatio
+#print axioms Center.Native.ThetaRecognition.derivativeRatio
+#check @Center.Native.ThetaRecognition.auxiliary
+#print axioms Center.Native.ThetaRecognition.auxiliary
+#check @Center.Native.ThetaRecognition.auxiliary_holomorphic
+#print axioms Center.Native.ThetaRecognition.auxiliary_holomorphic
+#check @Center.Native.ThetaRecognition.auxiliary_generator_laws
+#print axioms Center.Native.ThetaRecognition.auxiliary_generator_laws
+#check @Center.Native.ThetaRecognition.auxiliary_divisor
+#print axioms Center.Native.ThetaRecognition.auxiliary_divisor

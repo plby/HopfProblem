@@ -39,7 +39,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B28 | e0dd4b46 | new module `Center/Native/Algebra/ThetaRecognition.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean; private power-chart construction for `nativeQuotient.local_power`, regular multiplicity of the period re-proved since the C3 lemma is private) |
 | B29 | feaeb3fc | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
 | B30 | b160c901 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
-| B31 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B31 | 6195974c | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B32 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; `derivativeRatio` identified with the landed C3 `nativeDerivativeRatio` by the uniqueness of `differentialRatio_exists_unique` in its amended form; laws and divisor from the landed `nativeAuxiliaryG_*`) |
 
 ## In progress
 

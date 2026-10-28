@@ -51,6 +51,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B29 | see PROGRESS.md | `Center.Native.ThetaRecognition.firstAffine`, `secondAffine`, `shifted`, `affine_input`, `affine_laws`, `selected_family`, `AffineCuspData` (+ `mk`, `toScalarCuspData` and 6 fields), `affineCuspData_exists`, `cuspData` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B30 | see PROGRESS.md | `Center.Native.ThetaRecognition.periodMatrix`, `periodPlane`, `periodPlane_eq_supplier`, `selected_plane` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B31 | see PROGRESS.md | `Center.Native.ThetaRecognition.native_peripheral`, `native_composition` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B32 | see PROGRESS.md | `Center.Native.ThetaRecognition.derivativeRatio_exists`, `derivativeRatio`, `auxiliary`, `auxiliary_holomorphic`, `auxiliary_generator_laws`, `auxiliary_divisor` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
