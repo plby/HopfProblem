@@ -356,15 +356,16 @@ theorem differentialRatio_order (f g K : X → ℂ) (hf : Hol a.charts complexCh
   have hx : e.chart x ∈ e.chart.target := e.chart.map_source (mem_chart_source ℂ x)
   have hF : AnalyticAt ℂ F (e.chart x) := differentialChart_holomorphic a e f hf _ hx
   have hG : AnalyticAt ℂ G (e.chart x) := differentialChart_holomorphic a e g hg _ hx
-  change analyticOrderAt (fun z => F z-f x) (e.chart x)=b at hfOrder
-  change analyticOrderAt (fun z => G z-g x) (e.chart x)=c at hgOrder
+  rw [curveMultiplicity_complexCharts] at hfOrder hgOrder
   have hFord : meromorphicOrderAt (fun z => F z-f x) (e.chart x)=(b:ℤ) := by
     have hF0 : AnalyticAt ℂ (fun z => F z-f x) (e.chart x) := hF.sub analyticAt_const
-    rw [hF0.meromorphicOrderAt_eq,hfOrder]
+    rw [hF0.meromorphicOrderAt_eq,
+      show analyticOrderAt (fun z => F z-f x) (e.chart x)=b from hfOrder]
     simp
   have hGord : meromorphicOrderAt (fun z => G z-g x) (e.chart x)=(c:ℤ) := by
     have hG0 : AnalyticAt ℂ (fun z => G z-g x) (e.chart x) := hG.sub analyticAt_const
-    rw [hG0.meromorphicOrderAt_eq,hgOrder]
+    rw [hG0.meromorphicOrderAt_eq,
+      show analyticOrderAt (fun z => G z-g x) (e.chart x)=c from hgOrder]
     simp
   have hFd := meromorphicOrderAt_deriv_eq_sub_one (by exact_mod_cast hb.ne' : ((b:ℤ):ℂ) ≠ 0) hFord
   have hGd := meromorphicOrderAt_deriv_eq_sub_one (by exact_mod_cast hc.ne' : ((c:ℤ):ℂ) ≠ 0) hGord

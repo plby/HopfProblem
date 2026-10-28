@@ -13977,6 +13977,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CurveMeromorphic
 #check @ComplexGeometry.curveMultiplicity
 #print axioms ComplexGeometry.curveMultiplicity
+#check @ComplexGeometry.curveMultiplicity_complexCharts
+#print axioms ComplexGeometry.curveMultiplicity_complexCharts
 #check @ComplexGeometry.centeredCurveChart_exists
 #print axioms ComplexGeometry.centeredCurveChart_exists
 #check @ComplexGeometry.curveMeromorphicOrder_chart
