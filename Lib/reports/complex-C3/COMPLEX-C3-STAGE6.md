@@ -9591,7 +9591,7 @@ No Stage-5 return. `git diff --check` passes. Full evidence: `item1.log`.
 
 ### Item 2 — quotient holomorphy of the native open fibre
 
-Commit: this boundary, `Holomorphic torus projection to the native open fibre`.
+Commit: `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
 Retained `hprojection` from `extensionFibre_complex` for the same residual atlas
 `b`, and paired it with the existing transported fibre biholomorphy. The local
 residual-action instance is exactly the recorded instance. All prior premises,
@@ -9639,3 +9639,280 @@ PROBE_EXIT=0
 ```
 
 Full evidence: `item2.log`; no archive, new hypothesis or Stage-5 return.
+
+### Item 3 — unused hypotheses and their applications
+
+Commit: this boundary, `Differential ratios and native affine laws without unused hypotheses`.
+All ten complete source headers were compared with both the verified old/new
+annex and the candidate's node signature block, modulo whitespace. The old
+headers also match `729e943e`. Names, namespaces, universes, ambient section
+instances and noncomputable/scoped contexts are preserved. The nine named drops
+have eleven occurrences: hk; hgn in three declarations; hn; hG; hF; hpow; hc;
+hz; hR. The N22 F parameter is explicitly retained.
+
+#### N11 — `sphere_torsor_translate`
+
+Old:
+
+```lean
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ) (hk : -1 ≤ k)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z
+```
+
+New:
+
+```lean
+theorem sphere_torsor_translate {ι : Type uI} (k : ℤ)
+    (L : LineTransition sphereAtlas ι) (e : LineIso L (sphereLine k))
+    (T : AffineLineTorsor L) (s : TorsorSection T) (p : Polynomial ℂ)
+    (hp : PolynomialDegreeLE p k) : ∃! t : TorsorSection T,
+      ∀ i (z : ℂ), (z : RiemannSphere) ∈ L.domain i →
+        e.coefficient false i z*(t.coefficient i z-s.coefficient i z)=p.eval z
+```
+
+#### N19 — `differentialRatio_exists_unique`
+
+Old:
+
+```lean
+theorem differentialRatio_exists_unique (f g : X → ℂ)
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
+    ∃! K : X → ℂ, DifferentialRatio a f g K
+```
+
+New:
+
+```lean
+theorem differentialRatio_exists_unique (f g : X → ℂ)
+    (hf : CurveMeromorphic a f) (hg : CurveMeromorphic a g) :
+    ∃! K : X → ℂ, DifferentialRatio a f g K
+```
+
+#### N19 — `differentialRatio`
+
+Old:
+
+```lean
+def differentialRatio (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) : X → ℂ
+```
+
+New:
+
+```lean
+def differentialRatio (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) : X → ℂ
+```
+
+#### N19 — `differentialRatio_spec`
+
+Old:
+
+```lean
+theorem differentialRatio_spec (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) (hgn : ∃ x y, g x ≠ g y) :
+    DifferentialRatio a f g (differentialRatio a f g hf hg hgn)
+```
+
+New:
+
+```lean
+theorem differentialRatio_spec (f g : X → ℂ) (hf : CurveMeromorphic a f)
+    (hg : CurveMeromorphic a g) :
+    DifferentialRatio a f g (differentialRatio a f g hf hg)
+```
+
+#### N19 — `sphereMap_meromorphic_coordinate`
+
+Old:
+
+```lean
+theorem sphereMap_meromorphic_coordinate (H : X → RiemannSphere)
+    (hH : Hol a.charts sphereAtlas.charts H) (hn : ∃ x y, H x ≠ H y) :
+    CurveMeromorphic a (sphereFiniteCoordinate ∘ H)
+```
+
+New:
+
+```lean
+theorem sphereMap_meromorphic_coordinate (H : X → RiemannSphere)
+    (hH : Hol a.charts sphereAtlas.charts H) :
+    CurveMeromorphic a (sphereFiniteCoordinate ∘ H)
+```
+
+#### N19 — `squareRoot_character_from_order`
+
+Old:
+
+```lean
+theorem squareRoot_character_from_order (F G c : X → ℂ)
+    (hF : Hol a.charts complexCharts F) (hG : Hol a.charts complexCharts G)
+    (hc : Hol a.charts complexCharts c) (hc0 : ∀ x, c x ≠ 0) (hpow : ∀ x, F x^2=G x)
+    (e : X ≃ₜ X) (he : Bihol a.charts a.charts e) (hGaction : ∀ x, G (e x)=c x^2*G x)
+    (p : X) (hp : e p=p) (k : ℕ) (horder : curveMeromorphicOrder a F p = k)
+    (chart : CenteredCurveChart a p) (ζ : ℂ)
+    (hderiv : deriv (fun z => chart.chart (e (chart.chart.symm z))) 0 = ζ)
+    (hcharacter : c p=ζ^k) : ∀ x, F (e x)=c x*F x
+```
+
+New:
+
+```lean
+theorem squareRoot_character_from_order (F G c : X → ℂ)
+    (hF : Hol a.charts complexCharts F)
+    (hc : Hol a.charts complexCharts c) (hc0 : ∀ x, c x ≠ 0) (hpow : ∀ x, F x^2=G x)
+    (e : X ≃ₜ X) (he : Bihol a.charts a.charts e) (hGaction : ∀ x, G (e x)=c x^2*G x)
+    (p : X) (hp : e p=p) (k : ℕ) (horder : curveMeromorphicOrder a F p = k)
+    (chart : CenteredCurveChart a p) (ζ : ℂ)
+    (hderiv : deriv (fun z => chart.chart (e (chart.chart.symm z))) 0 = ζ)
+    (hcharacter : c p=ζ^k) : ∀ x, F (e x)=c x*F x
+```
+
+#### N22 — `firstAffineFunction_root_sign_independent`
+
+Old:
+
+```lean
+theorem firstAffineFunction_root_sign_independent
+    (F : UpperHalfPlane → ℂ) (hF : Hol baseAtlas.charts complexCharts F)
+    (hpow : ∀ z, F z^2=nativeAuxiliaryG z) (f : UpperHalfPlane → ℂ)
+    (hf : FirstAffineCondition f) : f=firstAffineFunction
+```
+
+New:
+
+```lean
+theorem firstAffineFunction_root_sign_independent
+    (F : UpperHalfPlane → ℂ)
+    (f : UpperHalfPlane → ℂ)
+    (hf : FirstAffineCondition f) : f=firstAffineFunction
+```
+
+#### N27 — `finite_quotient_characters`
+
+Old:
+
+```lean
+theorem finite_quotient_characters (c : ℂ) (hc : AdmissibleConstant c) :
+    ∃ R₁ R₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+      (∀ x, nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint)
+        (shiftedSecond c nativeFirstPoint) ((Center.Native.A₁.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₁ (nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint) (shiftedSecond c nativeFirstPoint) x)) ∧
+      (∀ x, nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint)
+        (shiftedSecond c nativeSecondPoint) ((Center.Native.A₂.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₂ (nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint) (shiftedSecond c nativeSecondPoint) x)) ∧
+      ∃ e₁ e₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+        (∀ v, e₁ (R₁ v) = ![Complex.exp (4*Real.pi*Complex.I/3)*(e₁ v) 0,(e₁ v) 1]) ∧
+        (∀ v, e₂ (R₂ v) = ![Complex.I*(e₂ v) 0,(e₂ v) 1])
+```
+
+New:
+
+```lean
+theorem finite_quotient_characters (c : ℂ) :
+    ∃ R₁ R₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+      (∀ x, nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint)
+        (shiftedSecond c nativeFirstPoint) ((Center.Native.A₁.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₁ (nativePeriodMap (scalarLift nativeFirstPoint) (firstAffineFunction nativeFirstPoint) (shiftedSecond c nativeFirstPoint) x)) ∧
+      (∀ x, nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint)
+        (shiftedSecond c nativeSecondPoint) ((Center.Native.A₂.map (Int.cast : ℤ → ℂ)).mulVec x) =
+        R₂ (nativePeriodMap (scalarLift nativeSecondPoint) (firstAffineFunction nativeSecondPoint) (shiftedSecond c nativeSecondPoint) x)) ∧
+      ∃ e₁ e₂ : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ),
+        (∀ v, e₁ (R₁ v) = ![Complex.exp (4*Real.pi*Complex.I/3)*(e₁ v) 0,(e₁ v) 1]) ∧
+        (∀ v, e₂ (R₂ v) = ![Complex.I*(e₂ v) 0,(e₂ v) 1])
+```
+
+#### N33 — `nativeAffineGauge_peripheral`
+
+Old:
+
+```lean
+theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4)
+    (hz : ‖cuspExponential z‖ < (nativeCuspData c).radius) :
+    let p := Center.Native.paperData.liftHomeo₀ (z,x)
+    nativeLogPeriodMap c (cuspParameter p.1) (realForm.embed p.2)-nativeAffineGauge c (cuspParameter p.1) =
+      nativeLogPeriodMap c (cuspParameter z) (realForm.embed x)-nativeAffineGauge c (cuspParameter z)
+```
+
+New:
+
+```lean
+theorem nativeAffineGauge_peripheral (c : ℂ) (z : UpperHalfPlane) (x : Center.Native.E 4) :
+    let p := Center.Native.paperData.liftHomeo₀ (z,x)
+    nativeLogPeriodMap c (cuspParameter p.1) (realForm.embed p.2)-nativeAffineGauge c (cuspParameter p.1) =
+      nativeLogPeriodMap c (cuspParameter z) (realForm.embed x)-nativeAffineGauge c (cuspParameter z)
+```
+
+#### N41 — `nativeRadialBaseChange_not_holomorphic`
+
+Old:
+
+```lean
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hR : 0 < R) (hρ : 0 < ρ) :
+    ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ}
+```
+
+New:
+
+```lean
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hρ : 0 < ρ) :
+    ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ}
+```
+
+The only proof-bookkeeping deletions are `clear hk`, `rcases hgn` and
+`rcases hn`. Other proof arguments remain as landed. DifferentialRatio's
+existence calls, chosen definition and specification all omit the removed
+nonconstancy argument. In CoefficientLine, the two sphere-coordinate calls omit
+`hn`; `nativeDerivativeRatio` and its specification omit the nonconstancy proof;
+the two root-character calls omit `nativeAuxiliaryG_holomorphic`. All other
+changed declarations have no production proof call sites. The latter theorem
+remains a promised N21 public output, unchanged; this packet does not retire
+registered outputs beyond N41's named helper.
+
+The two landed private declarations `nativeCoarse_nonconstant` and
+`nativeScalar_nonconstant` become unused after the shorter applications. Their
+complete original contiguous declaration block is copied **verbatim** to
+`Unused/Center/Native/Complex/CoefficientLine.lean`, with their private modifiers,
+names, namespace and proof terms preserved. The archive imports its origin,
+prints both axiom sets and is registered in `Unused.lean`. Block SHA-256:
+`2c121df936dc7230a8304f8c97e48fc3f3f594aa989c8f884efaa7e1d3dde8d6`.
+The corresponding local `obtain`/`have hn` proof fragments disappear with their
+arguments. No landed declaration is deleted. No new assumption is added.
+
+New importing call forms (all checked by the aggregate probe):
+
+```lean
+sphere_torsor_translate k L e T s p hp
+differentialRatio_exists_unique a f g hf hg
+differentialRatio a f g hf hg
+differentialRatio_spec a f g hf hg
+sphereMap_meromorphic_coordinate a H hH
+squareRoot_character_from_order a F G c hF hc hc0 hpow e he hGaction p hp k horder chart ζ hderiv hcharacter
+firstAffineFunction_root_sign_independent F f hf
+finite_quotient_characters c
+nativeAffineGauge_peripheral c z x
+nativeRadialBaseChange_not_holomorphic R ρ hρ
+```
+
+Focused build: all eight changed/new implementation modules, their direct
+importers, Lib/Center/Unused roots and both corresponding audits. The exact
+20-module command list is in `scratch/item3-modules.txt`; full output and the
+subsequent importing probe are in `scratch/item3.log`. The prepared G1 source is
+copied byte-identically from the correction seat, SHA-256
+`698d631427372ba222043e92062e2e99cfd243f836c014abdc241e3391142c9a`.
+This is actual amended implementation evidence, not a replacement namespace or
+an admitted provider. Full producer/consumer gate evidence follows under item 5.
+
+```text
+Build completed successfully (9922 jobs).
+BUILD_EXIT=0
+PROBE_EXIT=0
+```
+
+All 3014 printed axiom sets are permitted. The importing probe reports
+zero errors, including all 42 typed examples, all 1,039 output checks and all
+1,039 public axiom sets. No Stage-5 return.

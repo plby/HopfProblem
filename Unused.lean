@@ -28,6 +28,7 @@ import Unused.Center.Native.CuspFibre.CollapseSeparation
 import Unused.Center.Native.CuspFibre.IntegralSpecialization
 import Unused.Center.Native.CuspFibre.PolygonClass
 import Unused.Center.Native.Algebra.AffineDeckComparison
+import Unused.Center.Native.Complex.CoefficientLine
 import Unused.Topology.Dimension.CubeBoundaryThreeCells
 import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover

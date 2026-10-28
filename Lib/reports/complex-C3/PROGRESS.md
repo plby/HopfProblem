@@ -11,15 +11,18 @@ Base `729e943e2b6df91c4a8a717a8259185ee04adf42`.
   Focused modules, all importers and axiom probe pass; full receipt above.
 
 - Item 2: strengthened N28 and old-shape projection pass;
-  current commit `Holomorphic torus projection to the native open fibre`.
+  commit `f0b4b711`, `Holomorphic torus projection to the native open fibre`.
+
+- Item 3: all ten shortened signatures, consumer updates and two verbatim
+  private-helper archives pass. Current commit
+  `Differential ratios and native affine laws without unused hypotheses`.
+  G1 consumer: exit 0, 1,039 outputs, 42 typed examples, no axiom violations.
 
 ## In progress
 
-- Item 3: nine binder drops / eleven occurrences and consumer calls.
+- Item 4: certify the recorded imports.
 
 ## Next
-
-- Item 4: recorded import conformance.
 - Item 5: access-output certification; then comprehensive gates and six closures.
 
 ## Blocked

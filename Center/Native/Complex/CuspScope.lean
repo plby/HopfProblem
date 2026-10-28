@@ -14,7 +14,7 @@ open ComplexGeometry
 def nativeRadialBaseChange (R : ℝ) (t : ℂ) : ℂ :=
   (Real.exp (-4*Real.pi*R/‖t‖)/‖t‖ : ℝ)*t
 
-theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hR : 0 < R) (hρ : 0 < ρ) :
+theorem nativeRadialBaseChange_not_holomorphic (R ρ : ℝ) (hρ : 0 < ρ) :
     ¬ DifferentiableOn ℂ (nativeRadialBaseChange R) {t : ℂ | 0 < ‖t‖ ∧ ‖t‖ < ρ} := by
   intro hf
   let r := ρ/2
