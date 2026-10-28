@@ -15664,3 +15664,10 @@ is an evidence command rather than library content.
 
 #check @RiemannSurface.punctured_domain_not_simplyConnected
 #print axioms RiemannSurface.punctured_domain_not_simplyConnected
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N41) -/
+
+#check @RiemannSurface.plane_pullback
+#print axioms RiemannSurface.plane_pullback
+#check @RiemannSurface.local_graph_pullback
+#print axioms RiemannSurface.local_graph_pullback

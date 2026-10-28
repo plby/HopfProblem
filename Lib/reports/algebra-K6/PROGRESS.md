@@ -43,7 +43,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B33 | d43125c8 | Lib.Geometry.Complex.Surface.Covering |
 | B34 | 5dcacd39 | Lib.Geometry.Complex.Surface.Covering |
 | B37 | 2ba8c577 | Lib.Geometry.Complex.Surface.Covering |
-| B40 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B40 | d5c0b8fc | Lib.Geometry.Complex.Surface.Covering |
+| B41 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -51,7 +52,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B36, B38, B39 (universal path cover, its countability, deck homomorphism) pending; next B41.
+- B42 (N42: holomorphic equivariant descent).
 
 ## Blocked / returns
 

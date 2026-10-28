@@ -528,4 +528,32 @@ theorem punctured_domain_not_simplyConnected (O : TopologicalSpace.Opens ℂ)
 
 end N40
 
+section N41
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {T : Type t} [TopologicalSpace T] [ChartedSpace ℂ T]
+variable {E : Type u} {U : Type v} {W : Type w}
+variable [AddCommGroup E] [Module ℂ E] [AddCommGroup U] [Module ℂ U]
+variable [AddCommGroup W] [Module ℂ W]
+
+/-- A holomorphic subbundle pulls back along a holomorphic map from a Riemann surface, and so does
+its family of annihilators. -/
+theorem plane_pullback [FiniteDimensional ℂ E] [IsManifold 𝓘(ℂ,ℂ) 1 T] [T2Space T] [SecondCountableTopology T] [ConnectedSpace T] [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (P : S → Submodule ℂ E) (n : ℕ) (hP : HolPlane (H := H) P n)
+    (f : T → S) (hf : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,H) 1 f) :
+    HolPlane (H := ℂ) (P ∘ f) n ∧
+    (fun t => (P (f t)).dualAnnihilator) = (fun s => (P s).dualAnnihilator) ∘ f := by
+  refine ⟨fun t => ?_, rfl⟩
+  obtain ⟨O, hO, A, hA, hfr⟩ := hP (f t)
+  refine ⟨⟨f ⁻¹' O, O.isOpen.preimage hf.continuous⟩, hO, fun t => A (f t),
+    fun v ell => (hA v ell).comp hf.contMDiffOn fun _ ht => ht, fun t' ht' => hfr (f t') ht'⟩
+
+/-- On the inverse image of a graph domain, the pulled-back subbundle is the graph of the
+pulled-back coordinate. -/
+theorem local_graph_pullback [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [IsManifold 𝓘(ℂ,ℂ) 1 T] [T2Space T] [SecondCountableTopology T] [ConnectedSpace T] [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (P : S → Submodule ℂ (U × W)) (Z : S → U →ₗ[ℂ] W)
+    (O : Set S) (hZ : ∀ s ∈ O, P s = kernelPlane (Z s)) (f : T → S) :
+    ∀ t ∈ f ⁻¹' O, (P ∘ f) t = kernelPlane ((Z ∘ f) t) :=
+  fun t ht => hZ (f t) ht
+
+end N41
+
 end RiemannSurface
