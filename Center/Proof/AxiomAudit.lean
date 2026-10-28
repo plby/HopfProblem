@@ -2645,3 +2645,93 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus
 #print axioms Center.Native.Algebra.SmoothFillingGauge.second_coordinate_exact_annulus
+
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B44) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Overlap
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Overlap
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Space
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.Space
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capPart
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capPart
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.capSet_open
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.charts
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.charts
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.collar_mem
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.collar_mem
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.continuous_projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.continuous_projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left_openEmbedding
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.left_openEmbedding
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.manifold
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.manifold
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openPart
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openPart
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.openSet_open
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection_match
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.projection_match
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrict
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrict
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restriction_projection
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restriction_projection
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right_openEmbedding
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.right_openEmbedding
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma_coordinates
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.sigma_coordinates
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_mem
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_mem
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.translatedEnd_point
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_lo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_lo
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_pos
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.a_pos
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b_one
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.b_one
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi_b
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.hi_b
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lambda
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lambda
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lift
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo_hi
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.lo_hi
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.mk
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₁
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₁
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₂
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.r₂
+#check @Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.smooth

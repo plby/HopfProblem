@@ -44,6 +44,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B33 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B37 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 - B39 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B44 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 
@@ -51,8 +52,8 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- Remaining implementable (inputs at head): B44 (consumes N29/N30/N33/N37/N39), then
-  B06, B07 (relative flow field / endpoint transport, FREE).
+- Remaining implementable (inputs at head): B06, B07 (relative flow field / endpoint transport,
+  FREE, `Lib/Geometry/Manifold/Flow/NormalCrossingDeformation.lean`).
 
 ## Blocked / waiting
 

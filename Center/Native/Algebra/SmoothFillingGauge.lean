@@ -2772,4 +2772,764 @@ theorem second_coordinate_exact_annulus (r₁ r₂ : ℤ) (a b c d : ℝ)
       (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr ⟨u, fun _ => rfl⟩)
     rw [← add_assoc, map_add _ (x + v (s, r)), hu0, add_zero]
 
+/-! ### The admitted native truncated assembly -/
+
+/-- A smooth map out of the residue boundary times the collar is smooth at a point when a lift of
+it to `(ℝ⁴ × ℝ) × (0,1)` is smooth near a lift of the point. -/
+private theorem contMDiffAt_boundary_of_lift (r₁ r₂ : ℤ) {F H N : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
+    (J : ModelWithCorners ℝ F H) (g : ResidueBoundary r₁ r₂ × Collar → N)
+    (G : ((Fin 4 → ℝ) × ℝ) × Collar → N) (p₀ : (Fin 4 → ℝ) × ℝ) (r₀ : Collar)
+    (hG : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) J ∞ G (p₀, r₀))
+    (hg : ∀ᶠ q in 𝓝 (p₀, r₀),
+      g (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ q.1.1) q.1.2, q.2) = G q) :
+    ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) J ∞ g
+      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r₀) := by
+  have hloc := (nativeData.total_smooth (residueCuspShift r₁ r₂)).2 p₀
+  set L := hloc.localInverse
+  set w₀ : ResidueBoundary r₁ r₂ × Collar :=
+    (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r₀)
+  have hLx : L w₀.1 = p₀ := hloc.localInverse_left_inv hloc.localInverse_mem_target
+  have hL : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+      (fun w : ResidueBoundary r₁ r₂ × Collar => (L w.1, w.2)) w₀ :=
+    (hloc.localInverse_contMDiffAt.comp w₀ contMDiffAt_fst).prodMk contMDiffAt_snd
+  have hG' : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) J ∞ G (L w₀.1, w₀.2) := by
+    rw [hLx]; exact hG
+  refine (hG'.comp w₀ hL).congr_of_eventuallyEq ?_
+  have htend : Filter.Tendsto (fun w : ResidueBoundary r₁ r₂ × Collar => (L w.1, w.2)) (𝓝 w₀)
+      (𝓝 (p₀, r₀)) := by
+    have := hL.continuousAt.tendsto
+    rwa [hLx] at this
+  have hsrc : ∀ᶠ w in 𝓝 w₀, w.1 ∈ L.source :=
+    continuous_fst.continuousAt.preimage_mem_nhds
+      (L.open_source.mem_nhds hloc.localInverse_mem_source)
+  filter_upwards [htend.eventually hg, hsrc] with w hw hws
+  have h1 := hloc.localInverse_right_inv hws
+  simp only [Function.comp_apply]
+  rw [← hw]
+  exact congrArg (fun z => g (z, w.2)) h1.symm
+
+/-- An open-embedding composite into an open subset is an open embedding into it. -/
+private theorem isOpenEmbedding_codRestrict {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    {U : Set Y} (F : X → U) (hF : IsOpenEmbedding (fun x => (F x : Y))) : IsOpenEmbedding F := by
+  refine IsOpenEmbedding.of_continuous_injective_isOpenMap
+    (hF.continuous.subtype_mk _) (fun x y h => hF.injective (congrArg Subtype.val h)) ?_
+  intro V hV
+  have : F '' V = Subtype.val ⁻¹' ((fun x => (F x : Y)) '' V) := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact ⟨x, hx, rfl⟩
+    · rintro ⟨x, hx, hxy⟩; exact ⟨x, hx, Subtype.ext hxy⟩
+  rw [this]
+  exact (hF.isOpenMap V hV).preimage continuous_subtype_val
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+/-- An annular attachment datum of the residues `(r₁, r₂)`: a smooth translation family `v` on
+the collar annulus `a < r < b` with constant defect `λ`, and the gluing annulus `lo < r < hi`. -/
+structure AnnularAttachment where
+  r₁ : ℤ
+  r₂ : ℤ
+  a : ℝ
+  lo : ℝ
+  hi : ℝ
+  b : ℝ
+  a_pos : 0 < a
+  a_lo : a < lo
+  lo_hi : lo < hi
+  hi_b : hi < b
+  b_one : b < 1
+  lift : ℝ × ℝ → Fin 4 → ℝ
+  smooth : ContDiffOn ℝ ∞ lift (Set.univ ×ˢ Set.Ioo a b)
+  lambda : Λ
+  equivariant : ∀ s r, r ∈ Set.Ioo a b →
+    lift (s+1,r)-M₀ℝ.mulVec (lift (s,r))=(fun i => (lambda i:ℝ))
+namespace AnnularAttachment
+/-- The full defect class of the attachment. -/
+def sigma (D : AnnularAttachment) : integralCoinvariants := Submodule.Quotient.mk D.lambda
+theorem sigma_coordinates (D : AnnularAttachment) :
+  integralCoinvariantCoordinates D.sigma=(D.lambda 0,D.lambda 1) :=
+  integralCoinvariantCoordinates_mk D.lambda
+/-- The open piece: the open center minus the closed end `r ≤ lo`. -/
+def openSet (D : AnnularAttachment) : Set (residueData D.r₁ D.r₂).OpenCenter :=
+  (residueEnd D.r₁ D.r₂ '' {q : ResidueBoundary D.r₁ D.r₂ × Collar | (q.2:ℝ) ≤ D.lo})ᶜ
+/-- The cap piece `|t| < hi`. -/
+def capSet (D : AnnularAttachment) : Set ToricCap.Cap := {x | ‖ToricCap.capHeight x‖ < D.hi}
+theorem openSet_open (D : AnnularAttachment) : IsOpen D.openSet :=
+  ((residue_end_geometry D.r₁ D.r₂).2.2.2 D.lo (D.a_pos.trans D.a_lo)
+    (D.lo_hi.trans (D.hi_b.trans D.b_one))).isOpen_compl
+theorem capSet_open (D : AnnularAttachment) : IsOpen D.capSet :=
+  isOpen_lt ToricCap.continuous_capHeight.norm continuous_const
+/-- The open piece as an open subset. -/
+def openPart (D : AnnularAttachment) : TopologicalSpace.Opens (residueData D.r₁ D.r₂).OpenCenter :=
+  ⟨D.openSet,D.openSet_open⟩
+/-- The cap piece as an open subset. -/
+def capPart (D : AnnularAttachment) : TopologicalSpace.Opens ToricCap.Cap := ⟨D.capSet,D.capSet_open⟩
+/-- The gluing annulus `lo < r < hi`. -/
+abbrev Overlap (D : AnnularAttachment) :=
+  {q : ResidueBoundary D.r₁ D.r₂ × Collar // D.lo < (q.2:ℝ) ∧ (q.2:ℝ) < D.hi}
+
+private theorem lift_continuous (D : AnnularAttachment) {r : ℝ} (hr : r ∈ Set.Ioo D.a D.b) :
+    Continuous fun s : ℝ => D.lift (s, r) :=
+  D.smooth.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
+    fun _ => ⟨Set.mem_univ _, hr⟩
+
+/-- The translation section `s ↦ [ε v(s, r)]`, `ε ∈ ℤ`, of a radius `r` of the annulus. -/
+private def annSection (D : AnnularAttachment) (ε : ℤ) {r : ℝ} (hr : r ∈ Set.Ioo D.a D.b) :
+    nativeData.Section :=
+  ⟨⟨fun s => integerLattice.mkQ ((ε : ℝ) • D.lift (s, r)), integerLattice.continuous_mkQ.comp
+    ((D.lift_continuous hr).const_smul (ε : ℝ))⟩, fun s => by
+      change integerLattice.mkQ ((ε : ℝ) • D.lift (s + 1, r)) =
+        nativeData.fibreMonodromy (integerLattice.mkQ ((ε : ℝ) • D.lift (s, r)))
+      have h0 : integerLattice.mkQ ((ε : ℝ) • fun i => (D.lambda i : ℝ)) = 0 :=
+        (Submodule.Quotient.mk_eq_zero _).mpr ((mem_integerLattice _).mpr
+          ⟨ε • D.lambda, fun i => by simp⟩)
+      rw [MappingTorus.LatticeModel.Data.fibreMonodromy_mk,
+        sub_eq_iff_eq_add'.mp (D.equivariant s r hr), smul_add, map_add, h0, add_zero]
+      change _ = integerLattice.mkQ (realMonodromy _)
+      rw [realMonodromy_apply, Matrix.mulVec_smul]⟩
+
+private theorem annSection_apply (D : AnnularAttachment) (ε : ℤ) {r : ℝ}
+    (hr : r ∈ Set.Ioo D.a D.b) (s : ℝ) :
+    (D.annSection ε hr).1 s = integerLattice.mkQ ((ε : ℝ) • D.lift (s, r)) := rfl
+
+/-- The shift `([x, s], r) ↦ ([x + ε v(s, r)], s], r)` on the annulus `a < r < b`, the identity
+elsewhere. -/
+private def shift (D : AnnularAttachment) (ε : ℤ) (w : ResidueBoundary D.r₁ D.r₂ × Collar) :
+    ResidueBoundary D.r₁ D.r₂ × Collar :=
+  if h : (w.2 : ℝ) ∈ Set.Ioo D.a D.b then
+    (nativeData.translation (residueCuspShift D.r₁ D.r₂) (D.annSection ε h) w.1, w.2) else w
+
+private theorem shift_snd (D : AnnularAttachment) (ε : ℤ) (w : ResidueBoundary D.r₁ D.r₂ × Collar) :
+    (D.shift ε w).2 = w.2 := by
+  unfold shift; split_ifs <;> rfl
+
+private theorem shift_point (D : AnnularAttachment) (ε : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar)
+    (hr : (r : ℝ) ∈ Set.Ioo D.a D.b) :
+    D.shift ε (nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s, r) =
+      (nativeData.point (residueCuspShift D.r₁ D.r₂)
+        (integerLattice.mkQ (x + (ε : ℝ) • D.lift (s, r))) s, r) := by
+  simp only [shift, dif_pos hr]
+  rw [MappingTorus.LatticeModel.Data.translation_mk, annSection_apply, map_add]
+
+private theorem shift_neg_shift (D : AnnularAttachment) (ε : ℤ)
+    (w : ResidueBoundary D.r₁ D.r₂ × Collar) : D.shift (-ε) (D.shift ε w) = w := by
+  obtain ⟨z, r⟩ := w
+  by_cases hr : (r : ℝ) ∈ Set.Ioo D.a D.b
+  · obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) z
+    change D.shift (-ε) (D.shift ε (nativeData.point _ (integerLattice.mkQ x) s, r)) =
+      (nativeData.point _ (integerLattice.mkQ x) s, r)
+    rw [D.shift_point ε x s r hr, D.shift_point (-ε) _ s r hr]
+    congr 3
+    push_cast
+    rw [neg_smul, add_neg_cancel_right]
+  · simp only [shift, dif_neg hr]
+
+private theorem contMDiffAt_shift (D : AnnularAttachment) (ε : ℤ)
+    (w : ResidueBoundary D.r₁ D.r₂ × Collar) (hw : (w.2 : ℝ) ∈ Set.Ioo D.a D.b) :
+    ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ (D.shift ε) w := by
+  obtain ⟨z, r⟩ := w
+  obtain ⟨⟨x₀, s₀⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) z
+  have hval : ContMDiff (𝓘(ℝ,ℝ)) (𝓘(ℝ,ℝ)) ∞ (Subtype.val : Collar → ℝ) :=
+    contMDiff_subtype_val (U := (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  set G : ((Fin 4 → ℝ) × ℝ) × Collar → ResidueBoundary D.r₁ D.r₂ × Collar := fun q =>
+    (nativeData.point (residueCuspShift D.r₁ D.r₂)
+      (integerLattice.mkQ (q.1.1 + (ε : ℝ) • D.lift (q.1.2, q.2))) q.1.2, q.2)
+  have hliftAt : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,Fin 4 → ℝ)) ∞
+      (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => D.lift (q.1.2, (q.2 : ℝ))) ((x₀, s₀), r) := by
+    have h1 : ContDiffAt ℝ ∞ D.lift (s₀, (r : ℝ)) :=
+      D.smooth.contDiffAt ((isOpen_univ.prod isOpen_Ioo).mem_nhds ⟨Set.mem_univ _, hw⟩)
+    have h2 : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ℝ × ℝ)) ∞
+        (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => (q.1.2, (q.2 : ℝ))) :=
+      ContMDiff.prodMk_space ((contDiff_snd.contMDiff).comp contMDiff_fst) (hval.comp contMDiff_snd)
+    exact h1.contMDiffAt.comp ((x₀, s₀), r) (h2 ((x₀, s₀), r))
+  have hG : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ G ((x₀, s₀), r) := by
+    have hc : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ℝ)) ∞
+        (fun _ : ((Fin 4 → ℝ) × ℝ) × Collar => (ε : ℝ)) ((x₀, s₀), r) := contMDiffAt_const
+    have hin : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+        (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => (q.1.1 + (ε : ℝ) • D.lift (q.1.2, q.2), q.1.2))
+        ((x₀, s₀), r) :=
+      ContMDiffAt.prodMk_space ((((contDiff_fst.contMDiff).comp contMDiff_fst).contMDiffAt).add
+        (hc.smul hliftAt))
+        (((contDiff_snd.contMDiff).comp contMDiff_fst).contMDiffAt)
+    exact (((nativeData.total_smooth _).2.contMDiff.contMDiffAt).comp _ hin).prodMk
+      contMDiffAt_snd
+  refine contMDiffAt_boundary_of_lift D.r₁ D.r₂ _ (D.shift ε) G (x₀, s₀) r hG ?_
+  have hopen : IsOpen {q : ((Fin 4 → ℝ) × ℝ) × Collar | (q.2 : ℝ) ∈ Set.Ioo D.a D.b} :=
+    isOpen_Ioo.preimage (continuous_subtype_val.comp continuous_snd)
+  filter_upwards [hopen.mem_nhds hw] with q hq
+  exact D.shift_point ε q.1.1 q.1.2 q.2 hq
+
+private theorem mem_Ioo_of_overlap (D : AnnularAttachment) (q : D.Overlap) :
+    (q.1.2 : ℝ) ∈ Set.Ioo D.a D.b :=
+  ⟨D.a_lo.trans q.2.1, q.2.2.trans D.hi_b⟩
+
+private theorem isOpen_overlap (D : AnnularAttachment) :
+    IsOpen {q : ResidueBoundary D.r₁ D.r₂ × Collar | D.lo < (q.2:ℝ) ∧ (q.2:ℝ) < D.hi} :=
+  (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
+    (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)
+
+/-- The translated cusp end on the gluing annulus. -/
+def translatedEnd (D : AnnularAttachment) : D.Overlap → (residueData D.r₁ D.r₂).OpenCenter :=
+  fun q => residueEnd D.r₁ D.r₂ (D.shift 1 q.1)
+theorem translatedEnd_point (D : AnnularAttachment) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar)
+    (hr : D.lo < (r:ℝ) ∧ (r:ℝ) < D.hi) :
+  D.translatedEnd ⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ x) s,r),hr⟩=
+    residueEnd D.r₁ D.r₂
+      (nativeData.point (residueCuspShift D.r₁ D.r₂) (integerLattice.mkQ (x+D.lift (s,r))) s,r) := by
+  simp only [translatedEnd]
+  rw [D.shift_point 1 x s r ⟨D.a_lo.trans hr.1, hr.2.trans D.hi_b⟩, Int.cast_one, one_smul]
+theorem translatedEnd_mem (D : AnnularAttachment) (q : D.Overlap) : D.translatedEnd q ∈ D.openSet := by
+  rintro ⟨w, hw, hwq⟩
+  have h := congrArg (fun w : ResidueBoundary D.r₁ D.r₂ × Collar => (w.2 : ℝ))
+    ((residue_end_geometry D.r₁ D.r₂).1.injective hwq)
+  simp only [shift_snd] at h
+  have hw' : (w.2 : ℝ) ≤ D.lo := hw
+  linarith [q.2.1]
+private theorem norm_capHeight_residueCollar (D : AnnularAttachment)
+    (w : ResidueBoundary D.r₁ D.r₂ × Collar) :
+    ‖ToricCap.capHeight (residueCollar D.r₁ D.r₂ w)‖ = (w.2 : ℝ) := by
+  obtain ⟨z, r⟩ := w
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) z
+  change ‖ToricCap.capHeight (residueCollar D.r₁ D.r₂
+    (nativeData.point _ (integerLattice.mkQ x) s, r))‖ = r
+  rw [residueCollar_point, residue_collar_height, Complex.norm_exp]
+  simp only [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.mul_im, Complex.I_re,
+    Complex.I_im, Complex.ofReal_im, mul_zero, zero_mul, sub_zero, mul_one, add_zero,
+    Complex.re_ofNat, Complex.im_ofNat, sub_self]
+  rw [Real.exp_log r.2.1]
+theorem collar_mem (D : AnnularAttachment) (q : D.Overlap) : residueCollar D.r₁ D.r₂ q.1 ∈ D.capSet := by
+  change ‖ToricCap.capHeight (residueCollar D.r₁ D.r₂ q.1)‖ < D.hi
+  rw [D.norm_capHeight_residueCollar]
+  exact q.2.2
+/-- The open-piece attachment map. -/
+def left (D : AnnularAttachment) (q : D.Overlap) : D.openPart := ⟨D.translatedEnd q,D.translatedEnd_mem q⟩
+/-- The cap-piece attachment map. -/
+def right (D : AnnularAttachment) (q : D.Overlap) : D.capPart := ⟨residueCollar D.r₁ D.r₂ q.1,D.collar_mem q⟩
+
+private theorem continuous_shift (D : AnnularAttachment) (ε : ℤ) :
+    Continuous fun q : D.Overlap => D.shift ε q.1 :=
+  continuous_iff_continuousAt.mpr fun q =>
+    ((D.contMDiffAt_shift ε q.1 (D.mem_Ioo_of_overlap q)).continuousAt).comp
+      continuous_subtype_val.continuousAt
+
+/-- The shift is a homeomorphism of the gluing annulus. -/
+private def overlapHomeo (D : AnnularAttachment) : D.Overlap ≃ₜ D.Overlap where
+  toFun q := ⟨D.shift 1 q.1, by rw [shift_snd]; exact q.2⟩
+  invFun q := ⟨D.shift (-1) q.1, by rw [shift_snd]; exact q.2⟩
+  left_inv q := Subtype.ext (D.shift_neg_shift 1 q.1)
+  right_inv q := Subtype.ext (by simpa using D.shift_neg_shift (-1) q.1)
+  continuous_toFun := (D.continuous_shift 1).subtype_mk _
+  continuous_invFun := (D.continuous_shift (-1)).subtype_mk _
+
+theorem left_openEmbedding (D : AnnularAttachment) : IsOpenEmbedding D.left :=
+  isOpenEmbedding_codRestrict _ ((residue_end_geometry D.r₁ D.r₂).1.comp
+    ((D.isOpen_overlap.isOpenEmbedding_subtypeVal).comp D.overlapHomeo.isOpenEmbedding))
+theorem right_openEmbedding (D : AnnularAttachment) : IsOpenEmbedding D.right :=
+  isOpenEmbedding_codRestrict _ ((residue_collar_geometry D.r₁ D.r₂).1.comp
+    D.isOpen_overlap.isOpenEmbedding_subtypeVal)
+
+/-- The truncated assembly: the open piece and the cap piece glued along the annulus. -/
+abbrev Space (D : AnnularAttachment) := _root_.Glue D.left D.right
+/-- The charts of the truncated assembly. -/
+def charts (D : AnnularAttachment) : ChartedSpace ModelSpace D.Space :=
+  _root_.Glue.gluingCharts D.left D.right D.left_openEmbedding D.right_openEmbedding
+attribute [instance] charts
+
+private theorem overlap_nonempty (D : AnnularAttachment) : Nonempty D.Overlap :=
+  ⟨⟨(nativeData.point (residueCuspShift D.r₁ D.r₂) 0 0,
+    ⟨(D.lo + D.hi) / 2, by linarith [D.a_pos, D.a_lo, D.lo_hi],
+      by linarith [D.lo_hi, D.hi_b, D.b_one]⟩),
+    ⟨by change D.lo < (D.lo + D.hi) / 2; linarith [D.lo_hi],
+      by change (D.lo + D.hi) / 2 < D.hi; linarith [D.lo_hi]⟩⟩⟩
+
+/-- The open-to-cap transition is smooth. -/
+private theorem contMDiffOn_transitionLR (D : AnnularAttachment) [Nonempty D.Overlap] :
+    ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionLR D.left_openEmbedding D.right) (Set.range D.left) := by
+  have : Nonempty D.openPart := ⟨D.left (Classical.arbitrary D.Overlap)⟩
+  have : Nonempty D.capPart := ⟨D.right (Classical.arbitrary D.Overlap)⟩
+  rintro _ ⟨q₀, rfl⟩
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  have hres := residue_end_geometry D.r₁ D.r₂
+  set w₀ := D.shift 1 q₀.1
+  have hw₀ : D.lo < (w₀.2 : ℝ) ∧ (w₀.2 : ℝ) < D.hi := by rw [shift_snd]; exact q₀.2
+  have hloc := hres.2.1 w₀
+  set L := hloc.localInverse
+  have hLw : L (residueEnd D.r₁ D.r₂ w₀) = w₀ :=
+    hloc.localInverse_left_inv hloc.localInverse_mem_target
+  have hval : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun y : D.openPart => (y : (residueData D.r₁ D.r₂).OpenCenter)) (D.left q₀) :=
+    contMDiff_subtype_val.contMDiffAt
+  have hL : ContMDiffAt (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+      (fun y : D.openPart => L y.1) (D.left q₀) :=
+    hloc.localInverse_contMDiffAt.comp (D.left q₀) hval
+  have hsh : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ (D.shift (-1)) (L (D.left q₀).1) := by
+    change ContMDiffAt _ _ ∞ (D.shift (-1)) (L (residueEnd D.r₁ D.r₂ w₀))
+    rw [hLw]
+    exact D.contMDiffAt_shift (-1) w₀ ⟨D.a_lo.trans hw₀.1, hw₀.2.trans D.hi_b⟩
+  have hG : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun y : D.openPart => residueCollar D.r₁ D.r₂ (D.shift (-1) (L y.1))) (D.left q₀) := by
+    have h1 : ContMDiffAt (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+        (fun y : D.openPart => D.shift (-1) (L y.1)) (D.left q₀) := hsh.comp (D.left q₀) hL
+    exact (contMDiff_residueCollar D.r₁ D.r₂).contMDiffAt.comp (D.left q₀) h1
+  refine (ContMDiffAt.subtypeVal_comp_iff D.capPart _ _).mp (hG.congr_of_eventuallyEq ?_)
+  have hsrc : ∀ᶠ y : D.openPart in 𝓝 (D.left q₀), y.1 ∈ L.source :=
+    continuous_subtype_val.continuousAt.preimage_mem_nhds
+      (L.open_source.mem_nhds hloc.localInverse_mem_source)
+  have hW : ∀ᶠ y : D.openPart in 𝓝 (D.left q₀), L y.1 ∈
+      {q : ResidueBoundary D.r₁ D.r₂ × Collar | D.lo < (q.2:ℝ) ∧ (q.2:ℝ) < D.hi} := by
+    refine hL.continuousAt.preimage_mem_nhds (D.isOpen_overlap.mem_nhds ?_)
+    change L (residueEnd D.r₁ D.r₂ w₀) ∈ _
+    rw [hLw]; exact hw₀
+  filter_upwards [hsrc, hW] with y hy hyW
+  have hq : D.lo < ((D.shift (-1) (L y.1)).2 : ℝ) ∧ ((D.shift (-1) (L y.1)).2 : ℝ) < D.hi := by
+    rw [shift_snd]; exact hyW
+  have hleft : D.left ⟨D.shift (-1) (L y.1), hq⟩ = y := by
+    apply Subtype.ext
+    change residueEnd D.r₁ D.r₂ (D.shift 1 (D.shift (-1) (L y.1))) = y.1
+    have := D.shift_neg_shift (-1) (L y.1)
+    rw [neg_neg] at this
+    rw [this]
+    exact hloc.localInverse_right_inv hy
+  have e := Glue.transitionLR_apply (he := D.left_openEmbedding) (f := D.right)
+    (⟨D.shift (-1) (L y.1), hq⟩ : D.Overlap)
+  rw [hleft] at e
+  simp only [Function.comp_apply]
+  rw [e]
+  rfl
+
+/-- The cap-to-open transition is smooth. -/
+private theorem contMDiffOn_transitionRL (D : AnnularAttachment) [Nonempty D.Overlap] :
+    ContMDiffOn (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Glue.transitionRL D.right_openEmbedding D.left) (Set.range D.right) := by
+  have : Nonempty D.openPart := ⟨D.left (Classical.arbitrary D.Overlap)⟩
+  have : Nonempty D.capPart := ⟨D.right (Classical.arbitrary D.Overlap)⟩
+  rintro _ ⟨q₀, rfl⟩
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  have hcol := residue_collar_geometry D.r₁ D.r₂
+  have hloc := hcol.2.2 q₀.1
+  set L := hloc.localInverse
+  have hLw : L (residueCollar D.r₁ D.r₂ q₀.1) = q₀.1 :=
+    hloc.localInverse_left_inv hloc.localInverse_mem_target
+  have hval : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun y : D.capPart => (y : ToricCap.Cap)) (D.right q₀) :=
+    contMDiff_subtype_val.contMDiffAt
+  have hL : ContMDiffAt (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+      (fun y : D.capPart => L y.1) (D.right q₀) :=
+    hloc.localInverse_contMDiffAt.comp (D.right q₀) hval
+  have hsh : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ (D.shift 1) (L (D.right q₀).1) := by
+    change ContMDiffAt _ _ ∞ (D.shift 1) (L (residueCollar D.r₁ D.r₂ q₀.1))
+    rw [hLw]
+    exact D.contMDiffAt_shift 1 q₀.1 (D.mem_Ioo_of_overlap q₀)
+  have hG : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun y : D.capPart => residueEnd D.r₁ D.r₂ (D.shift 1 (L y.1))) (D.right q₀) := by
+    have h1 : ContMDiffAt (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+        (fun y : D.capPart => D.shift 1 (L y.1)) (D.right q₀) := hsh.comp (D.right q₀) hL
+    exact (residue_end_geometry D.r₁ D.r₂).2.1.contMDiff.contMDiffAt.comp (D.right q₀) h1
+  refine (ContMDiffAt.subtypeVal_comp_iff D.openPart _ _).mp (hG.congr_of_eventuallyEq ?_)
+  have hsrc : ∀ᶠ y : D.capPart in 𝓝 (D.right q₀), y.1 ∈ L.source :=
+    continuous_subtype_val.continuousAt.preimage_mem_nhds
+      (L.open_source.mem_nhds hloc.localInverse_mem_source)
+  have hW : ∀ᶠ y : D.capPart in 𝓝 (D.right q₀), L y.1 ∈
+      {q : ResidueBoundary D.r₁ D.r₂ × Collar | D.lo < (q.2:ℝ) ∧ (q.2:ℝ) < D.hi} := by
+    refine hL.continuousAt.preimage_mem_nhds (D.isOpen_overlap.mem_nhds ?_)
+    change L (residueCollar D.r₁ D.r₂ q₀.1) ∈ _
+    rw [hLw]; exact q₀.2
+  filter_upwards [hsrc, hW] with y hy hyW
+  have hright : D.right ⟨L y.1, hyW⟩ = y :=
+    Subtype.ext (hloc.localInverse_right_inv hy)
+  have e := Glue.transitionRL_apply (hf := D.right_openEmbedding) (e := D.left)
+    (⟨L y.1, hyW⟩ : D.Overlap)
+  rw [hright] at e
+  simp only [Function.comp_apply]
+  rw [e]
+  rfl
+
+theorem manifold (D : AnnularAttachment) :
+  T2Space D.Space ∧ SecondCountableTopology D.Space ∧ IsManifold (𝓘(ℝ,ModelSpace)) ∞ D.Space ∧
+  IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (_root_.Glue.inl D.left D.right) ∧
+  IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (_root_.Glue.inr D.left D.right) := by
+  have hne := D.overlap_nonempty
+  have : Nonempty D.openPart := ⟨D.left (Classical.arbitrary D.Overlap)⟩
+  have : Nonempty D.capPart := ⟨D.right (Classical.arbitrary D.Overlap)⟩
+  obtain ⟨hman, hT2O, hSCO, -⟩ := residue_manifold D.r₁ D.r₂
+  have hl := D.left_openEmbedding
+  have hr := D.right_openEmbedding
+  have hLR := D.contMDiffOn_transitionLR
+  have hRL := D.contMDiffOn_transitionRL
+  -- separation
+  have hsep : Glue.Separated D.left D.right := by
+    intro x hx y hy
+    set m := (D.lo + D.hi) / 2 with hm
+    have hm0 : 0 < m := by linarith [D.a_pos, D.a_lo, D.lo_hi]
+    have hm1 : m < 1 := by linarith [D.lo_hi, D.hi_b, D.b_one]
+    have hcl := (residue_end_geometry D.r₁ D.r₂).2.2.2 m hm0 hm1
+    refine ⟨{x : D.openPart | x.1 ∉ residueEnd D.r₁ D.r₂ '' {q | (q.2:ℝ) ≤ m}},
+      hcl.isOpen_compl.preimage continuous_subtype_val, ?_,
+      {y : D.capPart | ‖ToricCap.capHeight y.1‖ < m},
+      isOpen_lt (ToricCap.continuous_capHeight.norm.comp continuous_subtype_val) continuous_const,
+      ?_, ?_⟩
+    · rintro ⟨w, hw, hwx⟩
+      have hlo : D.lo < (w.2 : ℝ) := by
+        by_contra hle
+        exact x.2 ⟨w, not_lt.mp hle, hwx⟩
+      have hw' : (w.2 : ℝ) ≤ m := hw
+      apply hx
+      refine ⟨⟨D.shift (-1) w, by rw [shift_snd]; exact ⟨hlo, by linarith [D.lo_hi]⟩⟩,
+        Subtype.ext ?_⟩
+      change residueEnd D.r₁ D.r₂ (D.shift 1 (D.shift (-1) w)) = x.1
+      have := D.shift_neg_shift (-1) w
+      rw [neg_neg] at this
+      rw [this, hwx]
+    · by_contra hge
+      have hge' : m ≤ ‖ToricCap.capHeight y.1‖ := not_lt.mp hge
+      have hne0 : ToricCap.capHeight y.1 ≠ 0 := by
+        intro h0; rw [h0, norm_zero] at hge'; linarith
+      obtain ⟨w, hw⟩ : y.1 ∈ Set.range (residueCollar D.r₁ D.r₂) := by
+        rw [(residue_collar_geometry D.r₁ D.r₂).2.1]; exact hne0
+      have hnorm := D.norm_capHeight_residueCollar w
+      rw [hw] at hnorm
+      have hyhi : ‖ToricCap.capHeight y.1‖ < D.hi := y.2
+      apply hy
+      exact ⟨⟨w, ⟨by linarith [D.lo_hi], by linarith⟩⟩, Subtype.ext hw⟩
+    · intro q hqU hqV
+      apply hqU
+      refine ⟨D.shift 1 q.1, ?_, rfl⟩
+      change ((D.shift 1 q.1).2 : ℝ) ≤ m
+      rw [shift_snd]
+      have hqV' : ‖ToricCap.capHeight (residueCollar D.r₁ D.r₂ q.1)‖ < m := hqV
+      rw [D.norm_capHeight_residueCollar] at hqV'
+      exact hqV'.le
+  -- the manifold structure
+  have hcs : D.charts = Glue.chartedSpace (E := ModelSpace) hl hr := by
+    unfold charts Glue.gluingCharts
+    rw [dif_pos hne]
+  have hM : IsManifold (𝓘(ℝ,ModelSpace)) ∞ D.Space := by
+    have h := Glue.isManifold hl hr ∞ hLR hRL
+    rwa [← hcs] at h
+  -- pulled-back charts on the gluing annulus
+  let R : TopologicalSpace.Opens D.openPart := ⟨Set.range D.left, hl.isOpen_range⟩
+  have : Nonempty R := ⟨⟨D.left (Classical.arbitrary D.Overlap), Set.mem_range_self _⟩⟩
+  let φ : D.Overlap ≃ₜ R := hl.isEmbedding.toHomeomorph
+  let cB : ChartedSpace ModelSpace D.Overlap := φ.symm.chartedSpace
+  obtain ⟨hφsymm, hφs⟩ := Glue.pushed_homeomorph_smooth (I := 𝓘(ℝ,ModelSpace)) φ.symm
+  let Δ : R ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ D.Overlap :=
+    { toEquiv := φ.symm.toEquiv
+      contMDiff_toFun := hφsymm.contMDiff
+      contMDiff_invFun := hφs }
+  have hφ : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ φ :=
+    Δ.symm.isLocalDiffeomorph
+  have hRe : IsOpenEmbedding (Subtype.val : R → D.openPart) := R.isOpen.isOpenEmbedding_subtypeVal
+  have hval : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (Subtype.val : R → D.openPart) := by
+    refine isLocalDiffeomorph_of_isOpenEmbedding hRe contMDiff_subtype_val ?_
+    intro y hy
+    refine ContMDiffAt.contMDiffWithinAt ?_
+    apply (ContMDiffAt.subtypeVal_comp_iff R _ y).mp
+    refine contMDiffAt_id.congr_of_eventuallyEq ?_
+    filter_upwards [hRe.isOpen_range.mem_nhds hy] with z hz
+    obtain ⟨z', rfl⟩ := hz
+    simp [hRe.toOpenPartialHomeomorph_left_inv]
+  have hleftLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ D.left :=
+    fun q => IsLocalDiffeomorphAt.comp (hf := hφ q) (hg := hval (φ q))
+  let T : PartialDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) D.openPart D.capPart ∞ :=
+    { toFun := Glue.transitionLR hl D.right
+      invFun := Glue.transitionRL hr D.left
+      source := Set.range D.left
+      target := Set.range D.right
+      map_source' := by
+        rintro _ ⟨q, rfl⟩
+        exact ⟨q, (Glue.transitionLR_apply (he := hl) q).symm⟩
+      map_target' := by
+        rintro _ ⟨q, rfl⟩
+        exact ⟨q, (Glue.transitionRL_apply (hf := hr) q).symm⟩
+      left_inv' := by
+        rintro _ ⟨q, rfl⟩
+        rw [Glue.transitionLR_apply, Glue.transitionRL_apply]
+      right_inv' := by
+        rintro _ ⟨q, rfl⟩
+        rw [Glue.transitionRL_apply, Glue.transitionLR_apply]
+      open_source := hl.isOpen_range
+      open_target := hr.isOpen_range
+      contMDiffOn_toFun := hLR
+      contMDiffOn_invFun := hRL }
+  have hrightLD : IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ D.right := by
+    intro q
+    have h := IsLocalDiffeomorphAt.comp (hf := hleftLD q)
+      (hg := T.isLocalDiffeomorphAt _ _ _ (x := D.left q) ⟨q, rfl⟩)
+    have e : (T : D.openPart → D.capPart) ∘ D.left = D.right :=
+      funext fun q => Glue.transitionLR_apply (he := hl) (f := D.right) q
+    rwa [e] at h
+  let S := Glue.smoothCharts (𝓘(ℝ,ModelSpace)) D.left D.right hl hr hleftLD hrightLD
+  exact ⟨Glue.t2Space hl hr hsep, Glue.secondCountableTopology hl hr, hM, S.left, S.right⟩
+
+private theorem mtProj_boundaryHomeomorph (r₁ r₂ : ℤ) (y : nativeData.Fibre) (s : ℝ) :
+    mtProj (boundaryHomeomorph r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) y s)) =
+      (s : Circle₁) := rfl
+
+theorem projection_match (D : AnnularAttachment) (q : D.Overlap) :
+  ((residueData D.r₁ D.r₂).baseProjection (D.left q).1 : CompactBase)=
+    ToricCap.capProjection (1/2) (by norm_num) (D.right q).1 := by
+  obtain ⟨⟨z, r⟩, hr⟩ := q
+  obtain ⟨⟨x, s⟩, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift D.r₁ D.r₂) z
+  change ((residueData D.r₁ D.r₂).baseProjection
+      (D.translatedEnd ⟨(nativeData.point _ (integerLattice.mkQ x) s, r), hr⟩) : CompactBase) =
+    ToricCap.capProjection (1/2) _ (ToricCap.collar (boundaryHomeomorph D.r₁ D.r₂
+      (nativeData.point _ (integerLattice.mkQ x) s), r))
+  rw [translatedEnd_point, residueEnd_point, LatticeData.baseProjection_mk,
+    ToricCap.capProjection_collar, mtProj_boundaryHomeomorph]
+  rfl
+/-- The projection of the truncated assembly to the compactified base. -/
+def projection (D : AnnularAttachment) : D.Space → CompactBase :=
+  _root_.Glue.lift (e := D.left) (f := D.right)
+    (fun x => ((residueData D.r₁ D.r₂).baseProjection x.1 : CompactBase))
+    (fun x => ToricCap.capProjection (1/2) (by norm_num) x.1) D.projection_match
+theorem continuous_projection (D : AnnularAttachment) : Continuous D.projection :=
+  Glue.continuous_lift _ _ _
+    ((OnePoint.continuous_coe.comp (residueData D.r₁ D.r₂).continuous_baseProjection).comp
+      continuous_subtype_val)
+    ((ToricCap.continuous_capProjection le_rfl).comp continuous_subtype_val)
+/-- The attachment datum with a smaller gluing annulus `lo < r < hi`. -/
+def restrict (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo) (hm : lo < hi) (hh : hi < D.hi) :
+    AnnularAttachment :=
+  { D with lo := lo, hi := hi, a_lo := lt_trans D.a_lo hl, lo_hi := hm, hi_b := lt_trans hh D.hi_b }
+
+/-- A local diffeomorphism after a local diffeomorphism. -/
+private theorem isLocalDiffeomorphAt_of_comp {E H M E' H' N E'' H'' P : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [ChartedSpace H M] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+    [TopologicalSpace N] [ChartedSpace H' N] [NormedAddCommGroup E''] [NormedSpace ℝ E'']
+    [TopologicalSpace H''] [TopologicalSpace P] [ChartedSpace H'' P]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} {K : ModelWithCorners ℝ E'' H''}
+    {f : M → N} {g : P → M} {x : P} (hg : IsLocalDiffeomorphAt K I ∞ g x)
+    (hfg : IsLocalDiffeomorphAt K J ∞ (f ∘ g) x) : IsLocalDiffeomorphAt I J ∞ f (g x) := by
+  obtain ⟨Φ, hx, heq⟩ := hfg
+  refine ⟨hg.localInverse.trans Φ, ⟨hg.localInverse_mem_source, ?_⟩, ?_⟩
+  · change hg.localInverse (g x) ∈ Φ.source
+    rw [hg.localInverse_left_inv hg.localInverse_mem_target]
+    exact hx
+  · rintro y ⟨hyL, hyΦ⟩
+    exact (congrArg f (hg.localInverse_right_inv hyL)).symm.trans (heq hyΦ)
+
+/-- An inclusion of open subsets is a local diffeomorphism. -/
+private theorem isLocalDiffeomorph_inclusion {E H M : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+    {I : ModelWithCorners ℝ E H} {U V : TopologicalSpace.Opens M} [Nonempty U] (h : U ≤ V) :
+    IsLocalDiffeomorph I I ∞ (TopologicalSpace.Opens.inclusion h) := by
+  have hemb : IsOpenEmbedding (TopologicalSpace.Opens.inclusion h) :=
+    isOpenEmbedding_codRestrict _ U.isOpen.isOpenEmbedding_subtypeVal
+  refine isLocalDiffeomorph_of_isOpenEmbedding hemb (contMDiff_inclusion h) ?_
+  intro y hy
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  apply (ContMDiffAt.subtypeVal_comp_iff U _ y).mp
+  refine ((contMDiff_subtype_val (U := V)).contMDiffAt).congr_of_eventuallyEq ?_
+  filter_upwards [hemb.isOpen_range.mem_nhds hy] with z hz
+  obtain ⟨z', rfl⟩ := hz
+  simp [hemb.toOpenPartialHomeomorph_left_inv]
+
+private theorem restrict_openPart (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo)
+    (hm : lo < hi) (hh : hi < D.hi) : (D.restrict lo hi hl hm hh).openPart ≤ D.openPart := by
+  intro x hx hxD
+  apply hx
+  obtain ⟨w, hw, hwx⟩ := hxD
+  exact ⟨w, le_trans hw hl.le, hwx⟩
+
+private theorem restrict_capPart (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo)
+    (hm : lo < hi) (hh : hi < D.hi) : (D.restrict lo hi hl hm hh).capPart ≤ D.capPart :=
+  fun _ hx => lt_trans hx hh
+
+/-- The map of the assembly with the smaller gluing annulus into the assembly. -/
+private def restrictMap (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo) (hm : lo < hi)
+    (hh : hi < D.hi) : (D.restrict lo hi hl hm hh).Space → D.Space :=
+  _root_.Glue.lift
+    (fun x => _root_.Glue.inl D.left D.right
+      (TopologicalSpace.Opens.inclusion (D.restrict_openPart lo hi hl hm hh) x))
+    (fun y => _root_.Glue.inr D.left D.right
+      (TopologicalSpace.Opens.inclusion (D.restrict_capPart lo hi hl hm hh) y))
+    fun q => Glue.inl_eq_inr D.left D.right ⟨q.1, lt_trans hl q.2.1, lt_trans q.2.2 hh⟩
+
+private theorem restrictMap_bijective (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo)
+    (hm : lo < hi) (hh : hi < D.hi) : Function.Bijective (D.restrictMap lo hi hl hm hh) := by
+  set D' := D.restrict lo hi hl hm hh
+  have hlD := D.left_openEmbedding
+  have hrD := D.right_openEmbedding
+  have hlD' := D'.left_openEmbedding
+  have hrD' := D'.right_openEmbedding
+  constructor
+  · intro z₁ z₂ hz
+    obtain ⟨a₁, rfl⟩ := Glue.mk_surjective D'.left D'.right z₁
+    obtain ⟨a₂, rfl⟩ := Glue.mk_surjective D'.left D'.right z₂
+    have key : ∀ (x : D'.openPart) (y : D'.capPart) (q : D.Overlap),
+        TopologicalSpace.Opens.inclusion (D.restrict_openPart lo hi hl hm hh) x = D.left q →
+        TopologicalSpace.Opens.inclusion (D.restrict_capPart lo hi hl hm hh) y = D.right q →
+        Glue.mk D'.left D'.right (Sum.inl x) = Glue.mk D'.left D'.right (Sum.inr y) := by
+      intro x y q hx hy
+      have hq1 : lo < (q.1.2 : ℝ) := by
+        by_contra hle
+        apply x.2
+        refine ⟨D.shift 1 q.1, ?_, ?_⟩
+        · change ((D.shift 1 q.1).2 : ℝ) ≤ lo
+          rw [shift_snd]; exact not_lt.mp hle
+        · exact (congrArg Subtype.val hx).symm
+      have hq2 : (q.1.2 : ℝ) < hi := by
+        have h1 : ‖ToricCap.capHeight y.1‖ < hi := y.2
+        have h2 := congrArg Subtype.val hy
+        change y.1 = residueCollar D.r₁ D.r₂ q.1 at h2
+        rw [h2, D.norm_capHeight_residueCollar] at h1
+        exact h1
+      have e := Glue.inl_eq_inr D'.left D'.right (⟨q.1, hq1, hq2⟩ : D'.Overlap)
+      have hx' : D'.left ⟨q.1, hq1, hq2⟩ = x := Subtype.ext (congrArg Subtype.val hx).symm
+      have hy' : D'.right ⟨q.1, hq1, hq2⟩ = y := Subtype.ext (congrArg Subtype.val hy).symm
+      rw [hx', hy'] at e
+      exact e
+    rcases a₁ with x₁ | y₁ <;> rcases a₂ with x₂ | y₂
+    · have hz' : Glue.mk D.left D.right (Sum.inl (TopologicalSpace.Opens.inclusion
+          (D.restrict_openPart lo hi hl hm hh) x₁)) = Glue.mk D.left D.right (Sum.inl
+          (TopologicalSpace.Opens.inclusion (D.restrict_openPart lo hi hl hm hh) x₂)) := hz
+      rcases (Glue.mk_eq_mk_iff hlD.injective hrD.injective).mp hz' with h | ⟨q, h1, h2⟩ |
+        ⟨q, h1, h2⟩
+      · have h' := congrArg Subtype.val (Sum.inl_injective h)
+        rw [show x₁ = x₂ from Subtype.ext h']
+      · exact absurd h2 Sum.inl_ne_inr
+      · exact absurd h2 Sum.inl_ne_inr
+    · have hz' : Glue.mk D.left D.right (Sum.inl (TopologicalSpace.Opens.inclusion
+          (D.restrict_openPart lo hi hl hm hh) x₁)) = Glue.mk D.left D.right (Sum.inr
+          (TopologicalSpace.Opens.inclusion (D.restrict_capPart lo hi hl hm hh) y₂)) := hz
+      rcases (Glue.mk_eq_mk_iff hlD.injective hrD.injective).mp hz' with h | ⟨q, h1, h2⟩ |
+        ⟨q, h1, h2⟩
+      · exact absurd h Sum.inl_ne_inr
+      · exact key x₁ y₂ q (Sum.inl_injective h1) (Sum.inr_injective h2)
+      · exact absurd h1 Sum.inr_ne_inl
+    · have hz' : Glue.mk D.left D.right (Sum.inr (TopologicalSpace.Opens.inclusion
+          (D.restrict_capPart lo hi hl hm hh) y₁)) = Glue.mk D.left D.right (Sum.inl
+          (TopologicalSpace.Opens.inclusion (D.restrict_openPart lo hi hl hm hh) x₂)) := hz
+      rcases (Glue.mk_eq_mk_iff hlD.injective hrD.injective).mp hz' with h | ⟨q, h1, h2⟩ |
+        ⟨q, h1, h2⟩
+      · exact absurd h Sum.inr_ne_inl
+      · exact absurd h1 Sum.inr_ne_inl
+      · exact (key x₂ y₁ q (Sum.inl_injective h1) (Sum.inr_injective h2)).symm
+    · have hz' : Glue.mk D.left D.right (Sum.inr (TopologicalSpace.Opens.inclusion
+          (D.restrict_capPart lo hi hl hm hh) y₁)) = Glue.mk D.left D.right (Sum.inr
+          (TopologicalSpace.Opens.inclusion (D.restrict_capPart lo hi hl hm hh) y₂)) := hz
+      rcases (Glue.mk_eq_mk_iff hlD.injective hrD.injective).mp hz' with h | ⟨q, h1, h2⟩ |
+        ⟨q, h1, h2⟩
+      · have h' := congrArg Subtype.val (Sum.inr_injective h)
+        rw [show y₁ = y₂ from Subtype.ext h']
+      · exact absurd h1 Sum.inr_ne_inl
+      · exact absurd h1 Sum.inr_ne_inl
+  · intro z
+    rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, hy, rfl⟩
+    · by_cases hx : x.1 ∈ D'.openSet
+      · exact ⟨Glue.inl D'.left D'.right ⟨x.1, hx⟩, rfl⟩
+      · have hx' : x.1 ∈ residueEnd D.r₁ D.r₂ '' {q | (q.2:ℝ) ≤ lo} := by
+          by_contra h; exact hx h
+        obtain ⟨w, hw, hwx⟩ := hx'
+        have hlo : D.lo < (w.2 : ℝ) := by
+          by_contra hle
+          exact x.2 ⟨w, not_lt.mp hle, hwx⟩
+        have hw' : (w.2 : ℝ) ≤ lo := hw
+        set q : D.Overlap := ⟨D.shift (-1) w, by
+          rw [shift_snd]; exact ⟨hlo, by linarith⟩⟩
+        have hq : D.left q = x := by
+          apply Subtype.ext
+          change residueEnd D.r₁ D.r₂ (D.shift 1 (D.shift (-1) w)) = x.1
+          have := D.shift_neg_shift (-1) w
+          rw [neg_neg] at this
+          rw [this, hwx]
+        have hcap : (D.right q).1 ∈ D'.capSet := by
+          change ‖ToricCap.capHeight (residueCollar D.r₁ D.r₂ q.1)‖ < hi
+          rw [D.norm_capHeight_residueCollar]
+          change ((D.shift (-1) w).2 : ℝ) < hi
+          rw [shift_snd]; linarith
+        refine ⟨Glue.inr D'.left D'.right ⟨(D.right q).1, hcap⟩, ?_⟩
+        change Glue.inr D.left D.right _ = Glue.inl D.left D.right x
+        rw [← hq, Glue.inl_eq_inr]
+        rfl
+    · by_cases hy' : y.1 ∈ D'.capSet
+      · exact ⟨Glue.inr D'.left D'.right ⟨y.1, hy'⟩, rfl⟩
+      · exfalso
+        have hge : hi ≤ ‖ToricCap.capHeight y.1‖ := not_lt.mp hy'
+        have hne0 : ToricCap.capHeight y.1 ≠ 0 := by
+          intro h0; rw [h0, norm_zero] at hge; linarith [hl, D.a_lo, D.a_pos]
+        obtain ⟨w, hw⟩ : y.1 ∈ Set.range (residueCollar D.r₁ D.r₂) := by
+          rw [(residue_collar_geometry D.r₁ D.r₂).2.1]; exact hne0
+        have hnorm := D.norm_capHeight_residueCollar w
+        rw [hw] at hnorm
+        have hyhi : ‖ToricCap.capHeight y.1‖ < D.hi := y.2
+        exact hy ⟨⟨w, by linarith, by linarith⟩, Subtype.ext hw⟩
+
+/-- The inclusion of the smaller open piece is a local diffeomorphism. -/
+private theorem restrict_openInclusion (D : AnnularAttachment) (lo hi : ℝ) (hl : D.lo < lo)
+    (hm : lo < hi) (hh : hi < D.hi) :
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun x : (D.restrict lo hi hl hm hh).openPart =>
+        (⟨x.1, D.restrict_openPart lo hi hl hm hh x.2⟩ : D.openPart)) := by
+  have := (D.restrict lo hi hl hm hh).overlap_nonempty
+  have : Nonempty (D.restrict lo hi hl hm hh).openPart :=
+    ⟨(D.restrict lo hi hl hm hh).left (Classical.arbitrary _)⟩
+  have hU : IsOpenEmbedding (fun x : (D.restrict lo hi hl hm hh).openPart =>
+      (x.1 : (residueData D.r₁ D.r₂).OpenCenter)) :=
+    (D.restrict lo hi hl hm hh).openPart.isOpen.isOpenEmbedding_subtypeVal
+  have hemb := isOpenEmbedding_codRestrict
+    (fun x : (D.restrict lo hi hl hm hh).openPart =>
+      (⟨x.1, D.restrict_openPart lo hi hl hm hh x.2⟩ : D.openPart)) hU
+  have hval : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun x : (D.restrict lo hi hl hm hh).openPart => (x.1 : (residueData D.r₁ D.r₂).OpenCenter)) :=
+    contMDiff_subtype_val
+  refine isLocalDiffeomorph_of_isOpenEmbedding hemb
+    ((ContMDiff.subtypeVal_comp_iff D.openPart _).mp hval) ?_
+  intro y hy
+  refine ContMDiffAt.contMDiffWithinAt ?_
+  apply (ContMDiffAt.subtypeVal_comp_iff (D.restrict lo hi hl hm hh).openPart _ y).mp
+  have hval' : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+      (fun z : D.openPart => (z.1 : (residueData D.r₁ D.r₂).OpenCenter)) y :=
+    contMDiff_subtype_val.contMDiffAt
+  refine hval'.congr_of_eventuallyEq ?_
+  filter_upwards [hemb.isOpen_range.mem_nhds hy] with z hz
+  obtain ⟨z', rfl⟩ := hz
+  simp only [Function.comp_apply, hemb.toOpenPartialHomeomorph_left_inv]
+  rfl
+
+private theorem restrictMap_isLocalDiffeomorph (D : AnnularAttachment) (lo hi : ℝ)
+    (hl : D.lo < lo) (hm : lo < hi) (hh : hi < D.hi) :
+    IsLocalDiffeomorph (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (D.restrictMap lo hi hl hm hh) := by
+  have hne := (D.restrict lo hi hl hm hh).overlap_nonempty
+  have : Nonempty (D.restrict lo hi hl hm hh).openPart :=
+    ⟨(D.restrict lo hi hl hm hh).left (Classical.arbitrary _)⟩
+  have : Nonempty (D.restrict lo hi hl hm hh).capPart :=
+    ⟨(D.restrict lo hi hl hm hh).right (Classical.arbitrary _)⟩
+  obtain ⟨hman, -, -, -⟩ := residue_manifold D.r₁ D.r₂
+  obtain ⟨-, -, -, hinl, hinr⟩ := D.manifold
+  obtain ⟨-, -, -, hinl', hinr'⟩ := (D.restrict lo hi hl hm hh).manifold
+  intro z
+  rcases Glue.exists_rep z with ⟨x, rfl⟩ | ⟨y, -, rfl⟩
+  · have h := IsLocalDiffeomorphAt.comp
+      (hf := D.restrict_openInclusion lo hi hl hm hh x)
+      (hg := hinl ⟨x.1, D.restrict_openPart lo hi hl hm hh x.2⟩)
+    exact isLocalDiffeomorphAt_of_comp (hinl' x) h
+  · have h := IsLocalDiffeomorphAt.comp
+      (hf := isLocalDiffeomorph_inclusion (I := 𝓘(ℝ,ModelSpace))
+        (D.restrict_capPart lo hi hl hm hh) y)
+      (hg := hinr (TopologicalSpace.Opens.inclusion (D.restrict_capPart lo hi hl hm hh) y))
+    exact isLocalDiffeomorphAt_of_comp (hinr' y) h
+
+/-- The assembly with a smaller gluing annulus is diffeomorphic to the assembly. -/
+def restrictionDiffeomorph (D : AnnularAttachment) (lo hi : ℝ)
+    (hl : D.lo < lo) (hm : lo < hi) (hh : hi < D.hi) :
+  (D.restrict lo hi hl hm hh).Space ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯ D.Space :=
+  (D.restrictMap_isLocalDiffeomorph lo hi hl hm hh).diffeomorphOfBijective
+    (D.restrictMap_bijective lo hi hl hm hh)
+theorem restriction_projection (D : AnnularAttachment) (lo hi : ℝ)
+    (hl : D.lo < lo) (hm : lo < hi) (hh : hi < D.hi) (x : (D.restrict lo hi hl hm hh).Space) :
+  D.projection (D.restrictionDiffeomorph lo hi hl hm hh x)=(D.restrict lo hi hl hm hh).projection x := by
+  obtain ⟨a, rfl⟩ := Glue.mk_surjective _ _ x
+  rcases a with x | y <;> rfl
+
+end AnnularAttachment
+
 end Center.Native.Algebra.SmoothFillingGauge
