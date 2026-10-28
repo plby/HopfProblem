@@ -81,7 +81,8 @@ private theorem torusCharacter_eq (fan : SmoothFan (g+1) ι) (i j : ι) (u : Fin
   exact Quotient.sound ⟨k, hi, hj, torusCharacter fan k u q hu hq, MonoidHom.ext fun _ => rfl,
     MonoidHom.ext fun _ => rfl⟩
 
-private theorem zpow_sum_of_ne {x : ℂ} (hx : x ≠ 0) {κ : Type*} (s : Finset κ) (n : κ → ℤ) :
+/-- An integer power of a nonzero number with exponent a finite sum is the product of the powers. -/
+theorem zpow_sum_of_ne {x : ℂ} (hx : x ≠ 0) {κ : Type*} (s : Finset κ) (n : κ → ℤ) :
     x ^ (∑ i ∈ s, n i) = ∏ i ∈ s, x ^ n i := by
   classical
   induction s using Finset.induction_on with

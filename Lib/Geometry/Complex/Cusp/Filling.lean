@@ -196,13 +196,6 @@ structure FillingData {g : ℕ} {ι : Type u} (P : PeriodicFan g ι)
 section Toric
 variable {g : ℕ} {ι : Type u}
 
-private theorem zpow_sum_ne {x : ℂ} (hx : x ≠ 0) {κ : Type*} (s : Finset κ) (n : κ → ℤ) :
-    x ^ (∑ i ∈ s, n i) = ∏ i ∈ s, x ^ n i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, zpow_add₀ hx, ih]
-
 /-- A cone of full dimension. -/
 def IsMaximalCone (P : PeriodicFan g ι) (i : ι) : Prop := (P.fan.cone i).dimension=g+1
 
@@ -221,7 +214,7 @@ def maximalChartPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i) (
   (P.fan.cone i).characterOfCoordinates ⟨z, mem_smoothChartOpen_of_maximal P hi z⟩
 
 /-- The characters of a maximal chart point are monomials in its coordinates. -/
-theorem maximalChartPoint_apply (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
+private theorem maximalChartPoint_apply (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (z : Fin (g+1) → ℂ) (m : (P.fan.cone i).characterMonoid) :
     maximalChartPoint P hi z (Multiplicative.ofAdd m) = ∏ k, z k ^ dotProduct m.val ((P.fan.cone i).basis k) :=
   rfl
@@ -278,7 +271,7 @@ theorem maximalChartPoint_characters (P : PeriodicFan g ι) {i : ι} (hi : IsMax
   simp only [maximalTorusCoordinates, ← Finset.prod_zpow, ← zpow_mul]
   rw [Finset.prod_comm, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun k _ => ?_
-  rw [← zpow_sum_ne (hz k), ← zpow_add₀ (hz k)]
+  rw [← zpow_sum_of_ne (hz k), ← zpow_add₀ (hz k)]
   congr 1
   rw [dotProduct, Fin.sum_univ_castSucc, maximal_basis_last P hi k]
   simp only [mul_one]
@@ -1444,7 +1437,8 @@ private theorem central_limit (P : PeriodicFan g ι) {ρ η : ℝ} (hη0 : 0 < �
   rw [ht.closure_eq, Function.comp_apply, hGv₀] at this
   exact this
 
-private theorem continuous_tubeHeight (P : PeriodicFan g ι) (ρ : ℝ) :
+/-- The height of the tube is continuous as a map into the disc of radius `ρ`. -/
+theorem continuous_tubeHeight (P : PeriodicFan g ι) (ρ : ℝ) :
     Continuous (fun x : ToricTube P.fan P.heightOne ρ =>
       (⟨toricHeight P.fan P.heightOne x.val, mem_ball_zero_iff.mpr x.property⟩ :
         Metric.ball (0:ℂ) ρ)) := by
@@ -1955,10 +1949,6 @@ private theorem tubeChart_source (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
     (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) :
     (tubeChart P ρ j hU).source = Subtype.val ⁻¹' (toricChartPartialHomeomorph P.fan j).source :=
   (toricChartPartialHomeomorph P.fan j).subtypeRestr_source hU
-
-private theorem tubeChart_apply (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)
-    (hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ)) (y : ToricTube P.fan P.heightOne ρ) :
-    tubeChart P ρ j hU y = toricChartPartialHomeomorph P.fan j y.val := rfl
 
 /-- A maximal toric chart restricted to the tube is holomorphic with holomorphic inverse. -/
 private theorem tubeChart_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) (j : ι)

@@ -163,16 +163,11 @@ private theorem dense_holomorphic (P : PeriodicFan g ι) (ρ : ℝ) :
   refine hm.congr fun t => ?_
   exact dense_eq P hj t
 
-private theorem continuous_tubeHeightC (P : PeriodicFan g ι) (ρ : ℝ) :
-    Continuous (fun x : ToricTube P.fan P.heightOne ρ => toricHeight P.fan P.heightOne x.val) := by
-  let _ := (toricFanAtlas P.fan).charts
-  exact (toricHeight_holomorphic P.fan P.heightOne).continuous.comp continuous_subtype_val
-
 /-- The positive-height part of the tube. -/
 private def torusPart (P : PeriodicFan g ι) (ρ : ℝ) :
     TopologicalSpace.Opens (ToricTube P.fan P.heightOne ρ) :=
   ⟨(fun x : ToricTube P.fan P.heightOne ρ => toricHeight P.fan P.heightOne x.val) ⁻¹' {0}ᶜ,
-    (continuous_tubeHeightC P ρ).isOpen_preimage _ isOpen_compl_singleton⟩
+    (continuous_subtype_val.comp (continuous_tubeHeight P ρ)).isOpen_preimage _ isOpen_compl_singleton⟩
 
 /-- Every positive-height point of the tube is a dense-torus point. -/
 private theorem exists_dense (P : PeriodicFan g ι) {ρ : ℝ} (x : ToricTube P.fan P.heightOne ρ)

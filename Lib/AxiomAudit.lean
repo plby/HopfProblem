@@ -15829,6 +15829,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.torusCharacter_apply
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
+#check @ComplexGeometry.CuspFilling.zpow_sum_of_ne
+#print axioms ComplexGeometry.CuspFilling.zpow_sum_of_ne
 
 /-! ## `Lib.Geometry.Complex.Cusp.Uniformization` (C5-N08) -/
 
@@ -15847,8 +15849,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.mem_smoothChartOpen_of_maximal
 #check @ComplexGeometry.CuspFilling.maximalChartPoint
 #print axioms ComplexGeometry.CuspFilling.maximalChartPoint
-#check @ComplexGeometry.CuspFilling.maximalChartPoint_apply
-#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_apply
 #check @ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
 #print axioms ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
 #check @ComplexGeometry.CuspFilling.maximalChartPoint_coordinates
@@ -15865,6 +15865,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.maximalChartPoint_characters
 #check @ComplexGeometry.CuspFilling.torusCharacters_unique
 #print axioms ComplexGeometry.CuspFilling.torusCharacters_unique
+#check @ComplexGeometry.CuspFilling.continuous_tubeHeight
+#print axioms ComplexGeometry.CuspFilling.continuous_tubeHeight
 
 /-! ## `Lib.Geometry.Complex.Cusp.ExtendedPlane` (C5-N10) -/
 
