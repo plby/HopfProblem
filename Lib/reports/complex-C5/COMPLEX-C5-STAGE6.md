@@ -3183,3 +3183,16 @@ the six lines moved into the import block, unchanged.
 - **Closure (`scripts/closure_count.lean`): `native_analytic_realization` — 85103 constants,
   0 `Hopf`, 0 `Shared.Proof.LCP`.** The native inhabitant of `AnalyticRealization closedCenter`
   uses no part of the old atlas.
+
+### C5-N32 — Compact connected completion and nonconstant projection
+
+- Destination: new `Center/Native/Complex/CuspCompactness.lean` (legacy; recorded import
+  `CuspAnalyticRealization`).
+- Output: `native_completion_compact_connected`, verbatim.
+- Proof: the homeomorphism of N28 from the native closed center, compact (`Glued.compactSpace`) and
+  simply connected (`toric_simplyConnectedSpace_zero`), hence connected; the projection is a base
+  point `[i]` on the open center and the cusp on the nonempty central divisor
+  (`nonempty_divisor`, `projection_zero`).
+- Focused check: `lake.sh build Center.Native.Complex.CuspCompactness` — `Build completed
+  successfully (9154 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9775 jobs. No warning
+  in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.

@@ -215,6 +215,7 @@ import Center.Native.Complex.CuspFraming
 import Center.Native.Complex.FilledCuspBoundary
 import Center.Native.Complex.CompletedCuspComparison
 import Center.Native.Complex.CuspAnalyticRealization
+import Center.Native.Complex.CuspCompactness
 
 /-!
 # `Center`: material specific to the center construction

@@ -213,6 +213,7 @@ import Center.Native.Complex.CuspFraming
 import Center.Native.Complex.FilledCuspBoundary
 import Center.Native.Complex.CompletedCuspComparison
 import Center.Native.Complex.CuspAnalyticRealization
+import Center.Native.Complex.CuspCompactness
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5449,3 +5450,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_analytic_realization
 #check @Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
 #print axioms Center.Native.Complex.CuspFilling.native_transported_projection_holomorphic
+
+/-! ## `Center.Native.Complex.CuspCompactness` (C5-N32) -/
+#check @Center.Native.Complex.CuspFilling.native_completion_compact_connected
+#print axioms Center.Native.Complex.CuspFilling.native_completion_compact_connected

@@ -244,9 +244,11 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N31: commit "feat(Center): the native analytic realization of the closed center";
   closure 85103 / 0 Hopf / 0 Shared.Proof.LCP.
 
+- C5-N32: commit "feat(Center): compactness and connectedness of the native completion".
+
 ### In progress
 
-- C5-N32, N33-application, N39 (module files written and checked against N28).
+- C5-N33-application, N39 (module files written and checked).
 
 ### Next
 
