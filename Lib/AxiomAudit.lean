@@ -15701,3 +15701,14 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.holomorphic_plane_extension_unique
 #check @RiemannSurface.holomorphic_plane_extension_equivariant
 #print axioms RiemannSurface.holomorphic_plane_extension_equivariant
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N44) -/
+
+#check @RiemannSurface.holomorphic_logarithm
+#print axioms RiemannSurface.holomorphic_logarithm
+#check @RiemannSurface.logarithm_periods
+#print axioms RiemannSurface.logarithm_periods
+#check @RiemannSurface.logarithm_descent_iff
+#print axioms RiemannSurface.logarithm_descent_iff
+#check @RiemannSurface.holomorphic_log_descent
+#print axioms RiemannSurface.holomorphic_log_descent

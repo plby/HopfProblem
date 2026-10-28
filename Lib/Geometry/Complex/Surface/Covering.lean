@@ -1017,4 +1017,139 @@ theorem holomorphic_plane_extension_equivariant {H : Type h} [NormedAddCommGroup
 
 end N43
 
+section N44
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace ℂ S]
+variable [IsManifold 𝓘(ℂ,ℂ) 1 S] [SimplyConnectedSpace S]
+
+/-- A continuous logarithm of a holomorphic function is holomorphic. -/
+private theorem contMDiff_of_exp {F L : S → ℂ} (hF : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 F)
+    (hL : Continuous L) (he : ∀ x, Complex.exp (L x) = F x) :
+    ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 L := by
+  intro x
+  have hFx : F x ≠ 0 := by
+    rw [← he x]
+    exact Complex.exp_ne_zero _
+  let g : ℂ → ℂ := fun w => L x + Complex.log (w / F x)
+  have hg : ContDiffAt ℂ 1 g (F x) := by
+    refine contDiffAt_const.add ((Complex.contDiffAt_log ?_).comp _ (contDiffAt_id.div_const _))
+    simp [hFx]
+  refine (hg.comp_contMDiffAt (hF x)).congr_of_eventuallyEq ?_
+  have hnear : ∀ᶠ y in 𝓝 x, ‖L y - L x‖ < 1 := by
+    have : Continuous fun y => ‖L y - L x‖ := by fun_prop
+    exact this.continuousAt.eventually (gt_mem_nhds (by simp))
+  filter_upwards [hnear] with y hy
+  have him : |(L y - L x).im| < 1 := lt_of_le_of_lt (Complex.abs_im_le_norm _) hy
+  have hpi : (1 : ℝ) < Real.pi := by linarith [Real.pi_gt_three]
+  rw [abs_lt] at him
+  simp only [Function.comp_apply, g]
+  rw [← he y, ← he x, ← Complex.exp_sub, Complex.log_exp (by linarith) (by linarith)]
+  ring
+
+/-- Nonvanishing holomorphic functions on simply connected Riemann surfaces have holomorphic
+logarithms, unique given the value at one point. -/
+theorem holomorphic_logarithm [T2Space S] [SecondCountableTopology S] (F : S → ℂ) (hF : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 F)
+    (hn : ∀ s, F s ≠ 0) (s : S) (c : ℂ) (hc : Complex.exp c = F s) :
+    ∃! L : S → ℂ, ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 L ∧
+      (∀ x, Complex.exp (L x) = F x) ∧ L s = c := by
+  have : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace ℂ S
+  obtain ⟨L, ⟨hLs, hLF⟩, huniq⟩ :=
+    Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts ⟨F, hF.continuous⟩
+      (a₀ := s) (e₀ := c) hc (fun a => hn a)
+  have hLF' : ∀ x, Complex.exp (L x) = F x := fun x => congrFun hLF x
+  refine ⟨L, ⟨contMDiff_of_exp hF L.continuous hLF', hLF', hLs⟩, ?_⟩
+  rintro L' ⟨hL', hL'F, hL's⟩
+  have := huniq ⟨L', hL'.continuous⟩ ⟨hL's, funext hL'F⟩
+  exact congrArg (fun f : C(S, ℂ) => (f : S → ℂ)) this
+
+/-- The periods of a continuous logarithm of an invariant function form a homomorphism to `ℤ`. -/
+theorem logarithm_periods [T2Space S] [SecondCountableTopology S] {G : Type u} [Group G] [MulAction G S] [ContinuousConstSMul G S]
+    (F L : S → ℂ) (hL : Continuous L) (he : ∀ s, Complex.exp (L s) = F s)
+    (hinv : ∀ (g : G) (s : S), F (g • s) = F s) :
+    ∃ k : G →* Multiplicative ℤ,
+      ∀ g s, L (g • s) - L s = 2*Real.pi*Complex.I*((Multiplicative.toAdd (k g) : ℤ) : ℂ) := by
+  let T : Set ℂ := (AddSubgroup.zmultiples (2 * Real.pi * Complex.I) : Set ℂ)
+  have hTd : IsDiscrete T := isDiscrete_iff_discreteTopology.2
+    (NormedSpace.discreteTopology_zmultiples _)
+  have hT : ∀ (g : G) s, L (g • s) - L s ∈ T := by
+    intro g s
+    have h1 : Complex.exp (L (g • s) - L s) = 1 := by
+      rw [Complex.exp_sub, he, he, hinv, div_self]
+      rw [← he s]
+      exact Complex.exp_ne_zero _
+    obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h1
+    exact AddSubgroup.mem_zmultiples_iff.2 ⟨n, by rw [hn, zsmul_eq_mul]⟩
+  have hconst : ∀ (g : G) s t, L (g • s) - L s = L (g • t) - L t := by
+    intro g s t
+    exact isPreconnected_univ.constant_of_mapsTo hTd
+      (f := fun x => L (g • x) - L x)
+      ((hL.comp (continuous_const_smul g)).sub hL).continuousOn
+      (fun x _ => hT g x) (mem_univ s) (mem_univ t)
+  obtain ⟨s₀⟩ := (inferInstance : Nonempty S)
+  have hn : ∀ g : G, ∃ n : ℤ, L (g • s₀) - L s₀ = 2 * Real.pi * Complex.I * n := by
+    intro g
+    obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 (hT g s₀)
+    exact ⟨n, by rw [← hn, zsmul_eq_mul, mul_comm]⟩
+  choose n hn using hn
+  have hne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
+    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  have hcancel : ∀ a b : ℤ, 2 * Real.pi * Complex.I * (a : ℂ) = 2 * Real.pi * Complex.I * b →
+      a = b := fun a b h => by exact_mod_cast mul_left_cancel₀ hne h
+  refine ⟨{ toFun := fun g => Multiplicative.ofAdd (n g), map_one' := ?_, map_mul' := ?_ }, ?_⟩
+  · change Multiplicative.ofAdd (n 1) = Multiplicative.ofAdd 0
+    congr 1
+    apply hcancel
+    rw [← hn, one_smul, sub_self]
+    simp
+  · intro g h
+    change Multiplicative.ofAdd (n (g * h)) = Multiplicative.ofAdd (n g + n h)
+    congr 1
+    apply hcancel
+    rw [← hn, mul_smul, Int.cast_add, mul_add, ← hn, ← hn, ← hconst g (h • s₀) s₀]
+    ring
+  · intro g s
+    rw [hconst g s s₀]
+    exact hn g
+
+/-- A function descends to the orbit space exactly when it is invariant. -/
+theorem logarithm_descent_iff [T2Space S] [SecondCountableTopology S] {G : Type u} [Group G] [MulAction G S]
+    (L : S → ℂ) :
+    (∃ l : MulAction.orbitRel.Quotient G S → ℂ,
+      ∀ s, l (Quotient.mk (MulAction.orbitRel G S) s) = L s) ↔
+      ∀ (g : G) (s : S), L (g • s) - L s = 0 := by
+  constructor
+  · rintro ⟨l, hl⟩ g s
+    rw [← hl, ← hl, sub_eq_zero]
+    exact congrArg l (Quotient.sound ⟨g, rfl⟩)
+  · intro h
+    refine ⟨Quotient.lift L fun a b hab => ?_, fun s => rfl⟩
+    obtain ⟨g, rfl⟩ := hab
+    exact sub_eq_zero.1 (h g b)
+
+/-- A holomorphic function constant on the fibres of a covering with holomorphic local sections
+descends to a unique holomorphic function. -/
+theorem holomorphic_log_descent [T2Space S] [SecondCountableTopology S] {T : Type t} [TopologicalSpace T] [ChartedSpace ℂ T]
+    [IsManifold 𝓘(ℂ,ℂ) 1 T] [T2Space T] [SecondCountableTopology T] [ConnectedSpace T]
+    (p : S → T) (hp : IsCoveringMap p) (hs : Function.Surjective p)
+    (hloc : ∀ t : T, ∃ e : OpenPartialHomeomorph S T, t ∈ e.target ∧
+      (∀ x ∈ e.source, e x = p x) ∧ ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target)
+    (L : S → ℂ) (hL : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 L)
+    (hper : ∀ x y : S, p x = p y → L y - L x = 0) :
+    ∃! l : T → ℂ, ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 l ∧ l ∘ p = L := by
+  choose q hq using hs
+  have hfib : ∀ x y : S, p x = p y → L x = L y := fun x y h => (sub_eq_zero.1 (hper x y h)).symm
+  refine ⟨fun t => L (q t), ⟨fun t => ?_, funext fun x => hfib _ _ (hq (p x))⟩, ?_⟩
+  · obtain ⟨e, ht, hep, hsym⟩ := hloc t
+    have hc : ContMDiffAt 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 (L ∘ e.symm) t :=
+      (hL.comp_contMDiffOn hsym).contMDiffAt (e.open_target.mem_nhds ht)
+    refine hc.congr_of_eventuallyEq ?_
+    filter_upwards [e.open_target.mem_nhds ht] with y hy
+    refine hfib _ _ ?_
+    rw [hq, ← hep _ (e.map_target hy), e.right_inv hy]
+  · rintro l ⟨-, hl⟩
+    funext t
+    rw [← hq t]
+    simpa using (congrFun hl (q t)).trans (hfib _ _ (by rw [hq, hq])).symm
+
+end N44
+
 end RiemannSurface
