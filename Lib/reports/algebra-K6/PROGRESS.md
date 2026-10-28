@@ -23,7 +23,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B13 | cd36c140 | Lib.Geometry.Complex.GraphNormalization |
 | B14 | afd59c4e | Lib.Geometry.Complex.GraphNormalization |
 | B15 | 3bd62d0c | Lib.Geometry.Complex.GraphNormalization |
-| B16 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B16 | 6393251b | Lib.Geometry.Complex.GraphNormalization |
+| B17 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -31,7 +32,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B17 (N17: equivalent real-transversality tests).
+- B18 (N18: explicit real quotient inverse).
 
 ## Blocked / returns
 

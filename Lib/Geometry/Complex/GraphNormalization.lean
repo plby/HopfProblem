@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.PeriodPlane
+import Lib.Geometry.Complex.PeriodPlane.Graph
 
 /-!
 # Holomorphic graph normalization
@@ -1909,5 +1910,86 @@ theorem musical_toMatrix {n : ℕ} (b : Module.Basis (Fin n) ℂ E)
   rfl
 
 end N16
+
+section N17
+variable {n : ℕ}
+
+/-- Complex column vectors. -/
+abbrev CVector (n : ℕ) := Fin n → ℂ
+/-- Real column vectors. -/
+abbrev RVector (n : ℕ) := Fin n → ℝ
+
+/-- The kernel plane of a square complex matrix. -/
+def matrixKernel (Z : Matrix (Fin n) (Fin n) ℂ) : Submodule ℂ (CVector n × CVector n) :=
+  kernelPlane Z.toLin'
+
+/-- The row plane of a square complex matrix. -/
+def matrixRow (Z : Matrix (Fin n) (Fin n) ℂ) : Submodule ℂ (Module.Dual ℂ (CVector n × CVector n)) :=
+  rowPlane Z.toLin'
+
+/-- The quotient map `[Z, 1]` restricted to real vectors. -/
+def realQuotient (Z : Matrix (Fin n) (Fin n) ℂ) (x : RVector n × RVector n) : CVector n :=
+  Z.mulVec (fun j => (x.1 j : ℂ)) + (fun j => (x.2 j : ℂ))
+
+private theorem matrixKernel_eq (Z : Matrix (Fin n) (Fin n) ℂ) :
+    matrixKernel Z = ComplexGeometry.originalGraphPlane Z := by
+  ext x
+  rw [matrixKernel, mem_kernelPlane_iff, ComplexGeometry.originalGraphPlane_mem,
+    Matrix.toLin'_apply]
+
+private theorem star_mulVec_star (Z : Matrix (Fin n) (Fin n) ℂ) (v : CVector n) :
+    star (Z.mulVec (star v)) = (Z.map star).mulVec v := by
+  ext i
+  simp [Matrix.mulVec, dotProduct]
+
+/-- Two half-dimensional subspaces are complements exactly when their annihilators are. -/
+private theorem isCompl_dualAnnihilator_iff {E : Type*} [AddCommGroup E] [Module ℂ E]
+    [FiniteDimensional ℂ E] (P Q : Submodule ℂ E)
+    (hd : Module.finrank ℂ P + Module.finrank ℂ Q = Module.finrank ℂ E) :
+    IsCompl P.dualAnnihilator Q.dualAnnihilator ↔ IsCompl P Q := by
+  refine ⟨fun h => ?_, Subspace.isCompl_dualAnnihilator⟩
+  have hsup : P ⊔ Q = ⊤ := by
+    rw [← Submodule.dualAnnihilator_eq_bot_iff, Submodule.dualAnnihilator_sup_eq]
+    exact disjoint_iff.1 h.disjoint
+  refine ⟨?_, codisjoint_iff.2 hsup⟩
+  have h1 := Submodule.finrank_sup_add_finrank_inf_eq P Q
+  rw [hsup, finrank_top, hd] at h1
+  rw [disjoint_iff, ← Submodule.finrank_eq_zero]
+  omega
+
+/-- The four equivalent real-transversality tests: `P_Z ∩ P̄_Z = 0`, `L_Z ∩ L̄_Z = 0`, and
+bijectivity of `[Z, 1]` on real vectors are each equivalent to `det Im Z ≠ 0`. -/
+theorem real_transversality (Z : Matrix (Fin n) (Fin n) ℂ) :
+    (IsCompl (matrixKernel Z) (matrixKernel (Z.map star)) ↔ (Z.map Complex.im).det ≠ 0) ∧
+    (IsCompl (matrixRow Z) (matrixRow (Z.map star)) ↔ (Z.map Complex.im).det ≠ 0) ∧
+    (Function.Bijective (realQuotient Z) ↔ (Z.map Complex.im).det ≠ 0) := by
+  have h1 : IsCompl (matrixKernel Z) (matrixKernel (Z.map star)) ↔
+      (Z.map Complex.im).det ≠ 0 := by
+    rw [matrixKernel_eq, matrixKernel_eq,
+      show Z.map star = Z.map (starRingEnd ℂ) from rfl,
+      ← ComplexGeometry.originalGraphPlane_conjugate,
+      ComplexGeometry.originalGraphPlane_transverse_iff, isUnit_iff_ne_zero]
+  refine ⟨h1, ?_, ?_⟩
+  · rw [matrixRow, matrixRow, ← annihilator_graph, ← annihilator_graph,
+      isCompl_dualAnnihilator_iff]
+    · exact h1
+    · rw [(plane_finranks _).1, (plane_finranks _).1, Module.finrank_prod]
+  · exact (ComplexGeometry.realGraphPeriod_bijective_iff Z).trans isUnit_iff_ne_zero
+
+/-- Conjugating a vector of a kernel plane gives a vector of the conjugate kernel plane. -/
+theorem conjugate_graph_mem (Z : Matrix (Fin n) (Fin n) ℂ) (x : CVector n × CVector n) :
+    (Prod.map (fun v => star v) (fun v => star v) x) ∈ matrixKernel Z ↔
+      x ∈ matrixKernel (Z.map star) := by
+  rw [matrixKernel, matrixKernel, mem_kernelPlane_iff, mem_kernelPlane_iff, Matrix.toLin'_apply,
+    Matrix.toLin'_apply]
+  simp only [Prod.map_fst, Prod.map_snd]
+  constructor
+  · intro h
+    have := congrArg star h
+    rwa [star_star, star_neg, star_mulVec_star] at this
+  · intro h
+    rw [h, star_neg, ← star_mulVec_star, star_star]
+
+end N17
 
 end HolomorphicGraph
