@@ -16238,3 +16238,26 @@ is an evidence command rather than library content.
 #print axioms LinearMap.normalized_kernel_injective
 #check @LinearMap.normalized_matrix_kernel_injective
 #print axioms LinearMap.normalized_matrix_kernel_injective
+/-! ## Theta recognition, `Lib.Analysis.Complex.ExponentialCover` (K8 N23) -/
+#check @ComplexGeometry.exteriorExponential
+#print axioms ComplexGeometry.exteriorExponential
+#check @ComplexGeometry.upperRegion
+#print axioms ComplexGeometry.upperRegion
+#check @ComplexGeometry.exteriorRegion
+#print axioms ComplexGeometry.exteriorRegion
+#check @ComplexGeometry.exteriorExponential_norm
+#print axioms ComplexGeometry.exteriorExponential_norm
+#check @ComplexGeometry.exteriorCover
+#print axioms ComplexGeometry.exteriorCover
+#check @ComplexGeometry.exteriorCover_universal
+#print axioms ComplexGeometry.exteriorCover_universal
+#check @ComplexGeometry.exteriorExponential_holomorphic
+#print axioms ComplexGeometry.exteriorExponential_holomorphic
+#check @ComplexGeometry.exteriorExponential_fibres
+#print axioms ComplexGeometry.exteriorExponential_fibres
+#check @ComplexGeometry.exteriorCover_deck
+#print axioms ComplexGeometry.exteriorCover_deck
+#check @ComplexGeometry.exteriorCover_integer_deck
+#print axioms ComplexGeometry.exteriorCover_integer_deck
+#check @ComplexGeometry.exteriorCover_logarithm
+#print axioms ComplexGeometry.exteriorCover_logarithm

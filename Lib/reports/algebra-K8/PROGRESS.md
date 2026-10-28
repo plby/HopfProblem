@@ -16,7 +16,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B20 | 54f36737 | `Lib/Geometry/Complex/Surface/Compact.lean` (+1 import; private helpers `growth_of_pole_order`, `analyticOrderAt_polynomial`) |
 | B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
 | B22 | 5665f820 | new module `Lib/Geometry/Complex/Surface/AutomorphicVanishing.lean` (registered in Lib.lean; private helpers `centered_analytic`, `descended_analytic`, `product_vanishing_core`) |
-| B25 | (this commit) | `Lib/LinearAlgebra/ColumnKernel.lean` (+2 public imports) |
+| B23 | (this commit) | new module `Lib/Analysis/Complex/ExponentialCover.lean` (registered in Lib.lean; extra proof import `Mathlib.Analysis.Convex.Contractible`; private helpers `integer_valued_constant`, `upperRegion_eq_preimage`, `exteriorExponential_coveringOn`; the `exteriorCover` membership placeholder filled) |
+| B25 | eaf4abcb | `Lib/LinearAlgebra/ColumnKernel.lean` (+2 public imports) |
 | B26 | 3a922808 | `Lib/Geometry/Complex/Surface/DifferentialRatio.lean` (private helper `chain_analytic`; the three C3 N19 reuses verified identical, the record's `by sorry` charted-space proofs are the landed `by infer_instance`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
 
