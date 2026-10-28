@@ -14,7 +14,8 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N04: `8cad9a1a`, 26 outputs.
 - C5-N05: `84d50c8c`, 4 outputs.
 - C5-N06: `347f7b5c`, 4 outputs.
-- C5-N07: this commit ("The filled quotient is separated and proper"), 36 outputs.
+- C5-N07: `26f73815`, 36 outputs.
+- - (hygiene) `atlas_real_smooth` now uses `ComplexManifold.induced_real_isManifold`: commit "Use the existing real structure of a complex atlas".
 
 ## Next
 

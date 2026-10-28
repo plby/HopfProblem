@@ -85,18 +85,9 @@ theorem quotient_character {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ 
 theorem atlas_real_smooth {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [FiniteDimensional ℂ E] {X : Type v} [TopologicalSpace X]
     (A : Atlas E X) : letI := A.charts; IsManifold 𝓘(ℝ,E) ∞ X := by
-  let := A.charts
+  let _ := A.charts
   have := A.manifold
-  refine isManifold_of_contDiffOn 𝓘(ℝ, E) ∞ X ?_
-  intro e e' he he'
-  have h1 : ContDiffOn ℂ 1 (e.symm ≫ₕ e') (e.symm ≫ₕ e').source := by
-    have := (HasGroupoid.compatible (G := contDiffGroupoid 1 𝓘(ℂ, E)) he he').1
-    simpa only [contDiffGroupoid, contDiffPregroupoid, modelWithCornersSelf_coe,
-      modelWithCornersSelf_coe_symm, Function.comp_id, Function.id_comp, range_id,
-      preimage_id, inter_univ, mem_groupoid_of_pregroupoid] using this
-  have h2 := ComplexManifold.contDiffOn_infty_of_one (e.symm ≫ₕ e').open_source h1
-  simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id,
-    Function.id_comp, range_id, preimage_id, inter_univ] using h2.restrict_scalars ℝ
+  exact ComplexManifold.induced_real_isManifold
 
 end ComplexGeometry.CuspFilling
 end

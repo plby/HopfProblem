@@ -142,3 +142,6 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
 - Warning kept: `jointAction` is a recorded `def` of class type.
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Filling` — `Build completed successfully (8768 jobs).`
 - Axioms: all 36 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `26f73815`.
+- Hygiene follow-up: `atlas_real_smooth` (C5-N01) re-proved `ComplexManifold.induced_real_isManifold`;
+  it now applies that lemma (separate commit "Use the existing real structure of a complex atlas").
