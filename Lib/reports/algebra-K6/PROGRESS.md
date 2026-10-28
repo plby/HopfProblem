@@ -91,15 +91,19 @@ The earlier Done/Next/Blocked sections above are the historical packet state.
   The historical N35 return is resolved by the frozen instance correction.
 
 - Item 2: nine binder removals; proof bodies unchanged; focused build 8775 jobs and separate
-  signature/axiom probe pass. Commit: this commit (`Generalize surface countability and descent hypotheses`).
+  signature/axiom probe pass. Commit: `21f45266`.
+
+- Item 3: all six imports already match; focused build 8777 jobs, 50 supplier checks,
+  70-module Lib closure with zero forbidden edges. Commit: this commit
+  (`Holomorphic graph and surface covering import certificates`).
 
 ### In progress
 
-- Item 3: verify the six landed imports and their supplier signatures.
+- Item 4: six hygiene items, followed by comprehensive gates and closure checks.
 
 ### Next
 
-- Item 3: verify the six landed imports; item 4: hygiene and comprehensive gates.
+- Complete item 4; record final gate/closure lines and commit it.
 - Update this section before every commit. Logs/probes in the seat's `scratch/`.
 
 ### Blocked

@@ -672,7 +672,7 @@ RiemannSurface.power_not_covering : ∀ (a : ℕ), 1 < a → ¬IsLocalHomeomorph
 
 ### Item 2 — nine binder drops
 
-Commit: this item's commit, `Generalize surface countability and descent hypotheses`.
+Commit: `21f45266` — `Generalize surface countability and descent hypotheses`.
 
 | Record | Old → new |
 |---|---|
@@ -759,3 +759,32 @@ RiemannSurface.essential_graph_invariant : ∀ (a : ℕ) (xi z : ℂ),
                             Nonempty (G ≃* Monoid.Coprod (Multiplicative (ZMod a)) (Multiplicative (ZMod b)))
 'RiemannSurface.peripheral_normal_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
+
+### Item 3 — six existing imports
+
+Commit: this item's commit, `Holomorphic graph and surface covering import certificates`.
+No Lean source or import changed; signatures and consumer calls are unchanged.
+
+| Import | Recorded frontier / checked use |
+|---|---|
+| `Lib.Geometry.Complex.PeriodPlane.Graph` | N17/N18: `realGraphPeriod_bijective_iff`, `originalGraphPlane_transverse_iff`, `originalGraphPlane_conjugate`, `realGraphInverse_left/right` |
+| `Lib.AlgebraicTopology.FundamentalGroup.SimplyConnectedCover` | N29/N36: `homotopic_of_mem`, `quotient_cast_trans`, `trans_mem` |
+| `Lib.Geometry.Complex.Surface.BranchedCover` | N29/N36: `liftGerm_localHomeomorph_atlas`, `liftGerm_curve_inverse`; N35 also reuses the landed local-inverse and power-injectivity facts |
+| `Lib.Topology.Homotopy.QuotientCoveringSpace` | N29/N36: `simplyConnectedSpace_of_fundamentalGroupToMulOpposite_injective`, `IsLocalHomeomorph.locallyPathConnectedSpace` |
+| `Lib.AlgebraicTopology.FundamentalGroup.MapOfEq` | N29/N46: `mapOfEq_comp`, `map_eq_mapOfEq`, `mulEquivOfHomeomorph`, `mulEquivOfHomeomorph_apply`, `mapOfEq_homeomorph_surjective` |
+| `Lib.AlgebraicTopology.FundamentalGroup.VanKampen.Surjectivity` | N29/N46: `inclusionHomU_surjective_of_overlapHomV_surjective`, `map_surjective_at_of_path`, `basepointChange_naturality_apply` |
+
+All six import lines match the record fields and were already present at `146a7854`.
+The separate importing supplier probe replays all 50 checked names from the freeze review,
+including N43's `double_annihilator`/`holomorphic_annihilator`, N46's
+`discrete_complement_connected` and N39's `endpoint_exact`: exit 0, full types in
+scratch `item3-probe.log`. The existing proof uses agree with the amended dependency memberships.
+No ledger is edited. N05/N12's accepted shapes, the two chosen atlases and the private local deck
+action remain unchanged.
+
+Focused command: `lake.sh build Lib.Geometry.Complex.GraphNormalization
+Lib.Geometry.Complex.Surface.Covering Center.Native.Complex.GraphNormalization` →
+`Build completed successfully (8777 jobs).` The transitive project import closure of the two
+FREE destinations comprises 70 Lib modules, with zero forbidden imports. This count includes
+the destination modules and their entire Lib frontier, rather than just the six supplier roots.
+Scratch evidence: `item3-imports.json`, `item3-isolation.json`, `item3-probe.lean` and `.log`.
