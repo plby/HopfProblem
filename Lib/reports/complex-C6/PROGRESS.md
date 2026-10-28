@@ -23,14 +23,15 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
 - C6-N19 (`Center/Native/Complex/NativeRealization.lean`): commit "feat(Center): the native analytic realization of the closed center".
   Closure of `nativeAnalyticRealization` (`scripts/closure_count.lean`): 85742 constants, 0 `Hopf`,
   0 `Shared.Proof.LCP` (0 `Shared` at all).
+- C6-N22 (`Center/Native/Complex/SphereApplication.lean`): commit "feat(Center): the six-sphere atlas from the native realization"
+  (committed before N21: N22 depends only on N19, N21 has no consumer). Closure of `nativeSphere`
+  (`mathoverflow_1973_of_native P nativeAnalyticRealization`): 118962 constants, 0 `Hopf`,
+  0 `Shared.Proof.LCP`; `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 (unchanged).
 
 ## Next
 
-In ledger order: N21
-(`SmoothObstruction.lean` + FREE factors in `Lib/Geometry/Complex/{Real,Atlas}.lean`), N22
-(`SphereApplication.lean`). The C5 proof of `native_completed_comparison`
-(`Center/Native/Complex/CompletedCuspComparison.lean`) contains the discrepancy `Ψ_r` (private `psi`),
-its annulus identity, the end extension and the regluing that N15/N16 restate in the ledger's form.
+N21 (`SmoothObstruction.lean` + FREE factors in `Lib/Geometry/Complex/{Real,Atlas}.lean`), then the
+final gate and the receipt section "Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)".
 
 ## Blocked / waiting
 

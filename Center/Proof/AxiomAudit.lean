@@ -228,6 +228,7 @@ import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
+import Center.Native.Complex.SphereApplication
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5672,3 +5673,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization
 #check @Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
 #print axioms Center.Native.Complex.FixedCarrier.nativeAnalyticRealization_eq
+/-! ## `Center.Native.Complex.SphereApplication` (C6-N22) -/
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfData
+#check @Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
+#check @Center.Native.Complex.FixedCarrier.nativeSphere
+#print axioms Center.Native.Complex.FixedCarrier.nativeSphere

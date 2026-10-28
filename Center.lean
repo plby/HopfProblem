@@ -230,6 +230,7 @@ import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
+import Center.Native.Complex.SphereApplication
 
 /-!
 # `Center`: material specific to the center construction
