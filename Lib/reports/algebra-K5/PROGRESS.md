@@ -57,7 +57,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- Comprehensive gate and receipt close-out (no boundary with inputs at head remains after B43).
+- No boundary with inputs at head remains; comprehensive gate green at `89e97671` (receipt "Resumed 2026-10-28" → "Final check"). Next work arrives only with C5 landing (then B08–B10, B31, B46, B49).
 
 ## Blocked / waiting
 

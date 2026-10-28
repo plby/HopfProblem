@@ -240,3 +240,46 @@ not added. `native_meridian_character` uses `deckCharacter_meridianRelator` and 
 recorded K4 N60 `geometric_charge`; importing `Center.Native.Algebra.NoetherComplement.SignedCharge`
 (not among the recorded imports) is therefore not needed. Private helpers: `affinePart_zero_mul`,
 `residue_character_exists`, `residueCharacter_eq`.
+
+### Returns and supplier waits after this resumption
+
+Returns: none (the K4 N18/N60 types equal their ledger quotations; N43 elaborated as recorded).
+Supplier waits (ruling (a); still not at head `89e97671`, checked by grep of the tree):
+
+- B08, B09, B10, B31 (N08, N09, N10, N31): C5 records `ComplexGeometry.CuspFilling.*`,
+  `Center.Native.Complex.CuspFilling.*`, `Center.Native.Complex.nativeSmoothFan`,
+  `Center.Native.Complex.NativeFanIndex` (C5 Stage 6 not started). Nothing of the C5 textbook was
+  implemented here.
+- B46 (N46): backward edge N31 (C5 wait); its other inputs (N14, N27, N33, N39, N40, N43, N44, N45) are at
+  head. B49 (N49): needs B46.
+
+### Final check (head `89e97671` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10088 jobs).` 8363 axiom lines (wrapped lists joined): 8015 ×
+  `[propext, Classical.choice, Quot.sound]`, 246 × `[propext, Quot.sound]`, 55 × `[propext]`, 5 ×
+  `[Quot.sound]`, 42 × none; nothing outside the allowed three, no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9709 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps on `.lean` files empty (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center,
+  `Center` → Hopf; only `Unused/` and `Unused.lean` import Unused); no `sorry`/`axiom`/`opaque`/
+  `native_decide` in the `.lean` files changed since `896ca931`; `git diff --check 896ca931 HEAD` empty.
+- closure (`scripts/closure_count.lean`, prefixes `Shared.Proof.LCP` / `Hopf`):
+  `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) → 103200 / 0 / 0 (unchanged);
+  new CHARGED `Center.Native.Algebra.SmoothFillingGauge.positive_meridian_endpoints` → 31856 / 0 / 0,
+  `…native_meridian_character` → 31580 / 0 / 0; largest implemented CHARGED output
+  `…AnnularAttachment.restrictionDiffeomorph` (B44) → 52894 / 0 / 0.
+
+### For the ledger (this resumption)
+
+- N43: recorded dependencies N42 (`MappingTorus.TranslatedMeridian.endpoints`) and K4 N60 are not used
+  (N60's own inputs `deckCharacter_meridianRelator`, `p_eq` give the clause directly); recorded import
+  `Lib.Topology.MappingTorus.TranslatedMeridian` not added. Private helpers `affinePart_zero_mul`,
+  `residue_character_exists`, `residueCharacter_eq`.
+
+### For the owner (this resumption)
+
+- Nothing to decide. 43 of 49 boundaries done; the remaining six (B08–B10, B31, B46, B49) all wait on C5.
+
+Model and effort (this resumption): Claude Opus 5.5, implementation.
