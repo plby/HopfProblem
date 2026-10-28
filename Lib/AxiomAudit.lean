@@ -15661,3 +15661,9 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.marked_family
 #check @ComplexGeometry.Finite.constant_affine
 #print axioms ComplexGeometry.Finite.constant_affine
+#check @ComplexGeometry.Finite.finiteAtlas
+#print axioms ComplexGeometry.Finite.finiteAtlas
+#check @ComplexGeometry.Finite.finiteAtlas_cover
+#print axioms ComplexGeometry.Finite.finiteAtlas_cover
+#check @ComplexGeometry.Finite.finiteAtlas_unique
+#print axioms ComplexGeometry.Finite.finiteAtlas_unique

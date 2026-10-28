@@ -8,9 +8,10 @@ with the production constants (see receipt, "Boundary check method").
 - C4-N01 (FiniteMarking: nativeTorusAction, nativeTorusAction_formula, marking) — 7b612c4e
 - C4-N02 (Lib/Geometry/Complex/TorusFamily.lean: marked_family)
 - C4-N03 (Lib/Geometry/Complex/AffineMap.lean: constant_affine)
+- C4-N04 (Lib/Geometry/Complex/FiniteQuotient.lean: finiteAtlas, finiteAtlas_cover, finiteAtlas_unique (the recorded type of finiteAtlas carries the section instances [T2Space M] [SecondCountableTopology M] twice; reproduced, overlapping-instance linter warning))
 
 ## Next
-- C4-N04 Lib/Geometry/Complex/FiniteQuotient.lean (finiteAtlas, finiteAtlas_cover, finiteAtlas_unique)
+- C4-N05 Lib/Geometry/Complex/ProperQuotient.lean (properAtlas, properAtlas_cover, properAtlas_descent)
 
 ## Blocked / waiting
 - none

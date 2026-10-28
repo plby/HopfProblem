@@ -69,3 +69,9 @@ Outputs: marked_family. Focused check `lake.sh build` of the module: exit 0. Imp
 Outputs: constant_affine. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N04 — `Lib/Geometry/Complex/FiniteQuotient.lean`
+
+Outputs: finiteAtlas, finiteAtlas_cover, finiteAtlas_unique (the recorded type of finiteAtlas carries the section instances [T2Space M] [SecondCountableTopology M] twice; reproduced, overlapping-instance linter warning). Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=3 mismatch=0`; 3 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

@@ -1,4 +1,5 @@
 import Lib.Geometry.Complex.Quotient
+import Lib.Geometry.Complex.PeriodBasics
 import Lib.Topology.Covering.FiniteQuotientGeometry
 
 /-!
@@ -6,7 +7,9 @@ import Lib.Topology.Covering.FiniteQuotientGeometry
 
 The quotient of a complex manifold by a free holomorphic action of a finite group is a complex
 manifold on which the projection is a holomorphic local diffeomorphism with fibres of the order of
-the group (`finite_holomorphic_quotient`).
+the group (`finite_holomorphic_quotient`). As a complex structure it is the finite quotient atlas
+(`Finite.finiteAtlas`, `Finite.finiteAtlas_cover`), the only complex structure for which the
+projection is a holomorphic local diffeomorphism (`Finite.finiteAtlas_unique`).
 -/
 
 open Set Function Filter Manifold Topology
@@ -191,4 +194,73 @@ end N17
 
 end ComplexManifold
 
+end
+
+/-! ### The finite quotient atlas -/
+
+noncomputable section
+open Set Function Filter Topology Manifold TopologicalSpace
+open scoped ContDiff ComplexConjugate Matrix MatrixGroups
+set_option autoImplicit false
+universe u v w uB uE uV uW uF uG
+namespace ComplexGeometry.Finite
+section Quotients
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+variable {E : Type v} [NormedAddCommGroup E] [NormedSpace ℂ E]
+variable (a : Atlas E M) (G : Type w) [Group G] [MulAction G M] [ContinuousConstSMul G M]
+variable (hG : ∀ g : G, Hol a.charts a.charts (fun x : M => g • x))
+/-- The complex structure on the quotient of a complex manifold by a free holomorphic action of a
+finite group. -/
+def finiteAtlas (a : Atlas E M) (G : Type w) [Group G] [MulAction G M]
+    [ContinuousConstSMul G M] [T2Space M] [SecondCountableTopology M]
+    (hG : ∀ g : G, Hol a.charts a.charts (fun x : M => g • x))
+    [Finite G] (hf : ∀ (g : G) (x : M), g • x=x → g=1) :
+    Atlas E (MulAction.orbitRel.Quotient G M) :=
+  letI := a.charts
+  haveI := a.manifold
+  { charts := CoveringQuotient.chartedSpace (E := E)
+      (EquivariantQuotientGeometry.finiteFreeCover G hf)
+    manifold := (ComplexManifold.finite_holomorphic_quotient hf hG).1 }
+
+/-- For the finite quotient atlas the projection is a holomorphic local diffeomorphism, and the
+quotient is Hausdorff and second countable. -/
+theorem finiteAtlas_cover [Finite G] (hf : ∀ (g : G) (x : M), g • x=x → g=1) :
+    letI := a.charts
+    letI := (finiteAtlas a G hG hf).charts
+    IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 (Quotient.mk (MulAction.orbitRel G M)) ∧
+    T2Space (MulAction.orbitRel.Quotient G M) ∧
+    SecondCountableTopology (MulAction.orbitRel.Quotient G M) := by
+  let _a := a.charts
+  have _m := a.manifold
+  obtain ⟨-, hloc, ht, hs, -⟩ := ComplexManifold.finite_holomorphic_quotient hf hG
+  exact ⟨hloc, ht, hs⟩
+
+/-- A complex structure on the finite quotient for which the projection is a holomorphic local
+diffeomorphism is the finite quotient atlas. -/
+theorem finiteAtlas_unique [Finite G] (hf : ∀ (g : G) (x : M), g • x=x → g=1)
+    (c : Atlas E (MulAction.orbitRel.Quotient G M))
+    (hq : letI := a.charts; letI := c.charts
+      IsLocalDiffeomorph 𝓘(ℂ,E) 𝓘(ℂ,E) 1 (Quotient.mk (MulAction.orbitRel G M))) :
+    Hol c.charts (finiteAtlas a G hG hf).charts id ∧
+    Hol (finiteAtlas a G hG hf).charts c.charts id := by
+  have hcov := (finiteAtlas_cover a G hG hf).1
+  let _a := a.charts
+  have hq₁ : @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) M _ _ E _ _ E _ 𝓘(ℂ, E) _ _ c.charts 1
+      (Quotient.mk (MulAction.orbitRel G M)) := by
+    let _c := c.charts; exact IsLocalDiffeomorph.contMDiff hq
+  have hq₂ : @ContMDiff ℂ _ E _ _ E _ 𝓘(ℂ, E) M _ _ E _ _ E _ 𝓘(ℂ, E) _ _
+      (finiteAtlas a G hG hf).charts 1 (Quotient.mk (MulAction.orbitRel G M)) := by
+    let _c := (finiteAtlas a G hG hf).charts; exact IsLocalDiffeomorph.contMDiff hcov
+  constructor
+  · intro y
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective (s := MulAction.orbitRel G M) y
+    exact @ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt E _ _ E _ _ M _ _ _ _ c.charts 1 E _ _ _ _
+      (finiteAtlas a G hG hf).charts _ id x (hq x) (hq₂ x)
+  · intro y
+    obtain ⟨x, rfl⟩ := Quotient.mk_surjective (s := MulAction.orbitRel G M) y
+    exact @ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt E _ _ E _ _ M _ _ _ _
+      (finiteAtlas a G hG hf).charts 1 E _ _ _ _ c.charts _ id x (hcov x) (hq₁ x)
+
+end Quotients
+end ComplexGeometry.Finite
 end
