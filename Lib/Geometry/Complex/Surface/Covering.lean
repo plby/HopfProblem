@@ -4772,3 +4772,50 @@ theorem peripheral_normal_closure
 end N46
 
 end RiemannSurface
+
+namespace HolomorphicCover
+open Filter
+
+/-- A holomorphic map from a simply connected, locally path connected Riemann surface lifts
+uniquely through a holomorphic covering map once a lift of one point is chosen, and the lift is
+holomorphic: on each sheet it is the holomorphic inverse of the covering composed with the map. -/
+theorem pointed_lift
+    {X : Type u} {Y : Type v} {B : Type w}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace B]
+    [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
+    (a : ComplexGeometry.Atlas ℂ X) (b : ComplexGeometry.Atlas ℂ Y)
+    (c : ComplexGeometry.Atlas ℂ B)
+    (p : Y → B) (hp : IsCoveringMap p) (hhp : ComplexGeometry.Hol b.charts c.charts p)
+    (q : X → B) (hhq : ComplexGeometry.Hol a.charts c.charts q)
+    (x : X) (y : Y) (hxy : q x = p y) :
+    ∃! f : X → Y, ComplexGeometry.Hol a.charts b.charts f ∧ p ∘ f = q ∧ f x = y := by
+  let _ := a.charts
+  let _ := b.charts
+  let _ := c.charts
+  have hqc : Continuous q := ContMDiff.continuous (I := 𝓘(ℂ, ℂ)) (I' := 𝓘(ℂ, ℂ)) (n := 1) hhq
+  obtain ⟨F, ⟨hFx, hFq⟩, hFu⟩ := hp.existsUnique_continuousMap_lifts ⟨q, hqc⟩ x y hxy.symm
+  have hFq' : p ∘ F = q := hFq
+  have hhol : ComplexGeometry.Hol a.charts b.charts F := by
+    intro x'
+    obtain ⟨e, he, hpe⟩ := hp.isLocalHomeomorph (F x')
+    have heh : ComplexGeometry.HolOn b.charts c.charts e e.source := by
+      have : ContMDiff 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (⇑e) := hpe ▸ hhp
+      exact this.contMDiffOn
+    have hinv := ComplexGeometry.liftGerm_curve_inverse b c e heh
+    have hqx : q x' ∈ e.target := by
+      rw [← hFq', Function.comp_apply, hpe]; exact e.map_source he
+    have hev : (fun w => e.symm (q w)) =ᶠ[𝓝 x'] F := by
+      filter_upwards [F.continuous.continuousAt.preimage_mem_nhds (e.open_source.mem_nhds he)]
+        with w hw
+      rw [← hFq', Function.comp_apply, hpe]
+      exact e.left_inv hw
+    have hA : ContMDiffAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ) 1 (fun w => e.symm (q w)) x' :=
+      ((hinv (q x') hqx).contMDiffAt (e.open_target.mem_nhds hqx)).comp x' (hhq x')
+    exact hA.congr_of_eventuallyEq hev.symm
+  refine ⟨F, ⟨hhol, hFq', hFx⟩, ?_⟩
+  rintro f ⟨hf, hfq, hfx⟩
+  have hfc : Continuous f := ContMDiff.continuous (I := 𝓘(ℂ, ℂ)) (I' := 𝓘(ℂ, ℂ)) (n := 1) hf
+  have := hFu ⟨f, hfc⟩ ⟨hfx, hfq⟩
+  exact congrArg (fun g : C(X, Y) => (g : X → Y)) this
+
+end HolomorphicCover

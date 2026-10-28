@@ -16,7 +16,9 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B07 | deed4653 | `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` (now imports GraphNormalization; C3 N12 reuse verified; private helper `splitTwo`) |
 | B08 | 30b839f3 | new module `Lib/LinearAlgebra/AffineSpace/Marking.lean` (registered in Lib.lean) |
 | B09 | 1d658775 | `Lib/LinearAlgebra/AffineSpace/Marking.lean` |
-| B10 | (this commit) | new module `Lib/Topology/MappingTorus/PeripheralTransport.lean` (registered in Lib.lean) |
+| B10 | 103f0b44 | new module `Lib/Topology/MappingTorus/PeripheralTransport.lean` (registered in Lib.lean) |
+| B11 | — | reuse only (C3 N24), verified |
+| B12 | (this commit) | `Lib/Geometry/Complex/Surface/Covering.lean`, namespace `HolomorphicCover` (K6 N41 reuse verified) |
 
 ## In progress
 
@@ -24,7 +26,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B11 is reuse only (C3 N24 `imaginary_square_div`, verified); next B12 (`HolomorphicCover.pointed_lift` in `Lib/Geometry/Complex/Surface/Covering.lean`), then B13 … B47.
+B13 (`Lib/GroupTheory/FreeProduct/FactorInversion.lean`, new module), then B14 … B47.
 
 ## Blocked / waiting
 

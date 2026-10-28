@@ -37,7 +37,9 @@ so no K7 boundary waits on them.
 | B07 | deed4653 | `PeriodLinearAlgebra.symmetric_two_negative_det` | `lake.sh build Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B08 | 30b839f3 | `AffineMarking.linearAffine`, `AffineMarking.involution_lifts` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B09 | 1d658775 | `AffineMarking.marked_extension_transport` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B10 | (this commit) | `PeripheralTransport.inverse_peripheral`, `PeripheralTransport.coinvariants`, `PeripheralTransport.reverseRebase`, `PeripheralTransport.reverseRebase_mk`, `PeripheralTransport.cocycle_reverse_rebase`, `PeripheralTransport.boundary_reverse` | `lake.sh build Lib.Topology.MappingTorus.PeripheralTransport` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B10 | 103f0b44 | `PeripheralTransport.inverse_peripheral`, `PeripheralTransport.coinvariants`, `PeripheralTransport.reverseRebase`, `PeripheralTransport.reverseRebase_mk`, `PeripheralTransport.cocycle_reverse_rebase`, `PeripheralTransport.boundary_reverse` | `lake.sh build Lib.Topology.MappingTorus.PeripheralTransport` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B11 | — (reuse only) | C3 N24: `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
+| B12 | (this commit) | `HolomorphicCover.pointed_lift` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

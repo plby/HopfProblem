@@ -16141,3 +16141,6 @@ is an evidence command rather than library content.
 #print axioms PeripheralTransport.cocycle_reverse_rebase
 #check @PeripheralTransport.boundary_reverse
 #print axioms PeripheralTransport.boundary_reverse
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Surface.Covering` (K7 N12) -/
+#check @HolomorphicCover.pointed_lift
+#print axioms HolomorphicCover.pointed_lift
