@@ -181,6 +181,7 @@ import Lib.Analysis.Complex.ExponentialCover
 import Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Lib.Analysis.Complex.Osgood
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Odd
+import Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient

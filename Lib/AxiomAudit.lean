@@ -16354,3 +16354,18 @@ is an evidence command rather than library content.
 #print axioms Elliptic.weierstrass_scale
 #check @Elliptic.weierstrass_lattice_congr
 #print axioms Elliptic.weierstrass_lattice_congr
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct` (K8 N03) -/
+#check @JacobiTheta.qPochhammer
+#print axioms JacobiTheta.qPochhammer
+#check @JacobiTheta.qBinomial
+#print axioms JacobiTheta.qBinomial
+#check @JacobiTheta.centeredCoefficient
+#print axioms JacobiTheta.centeredCoefficient
+#check @JacobiTheta.qPochhammer_ne_zero
+#print axioms JacobiTheta.qPochhammer_ne_zero
+#check @JacobiTheta.qBinomial_recurrence
+#print axioms JacobiTheta.qBinomial_recurrence
+#check @JacobiTheta.finite_qBinomial
+#print axioms JacobiTheta.finite_qBinomial
+#check @JacobiTheta.centered_product
+#print axioms JacobiTheta.centered_product
