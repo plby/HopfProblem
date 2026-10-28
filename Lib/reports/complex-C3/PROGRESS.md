@@ -196,7 +196,7 @@ Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
 - [x] 1. H1: the private `nativeSaturation` is now the public `nativeOrbitSaturation` (alias dropped); `Center` + `Center.Proof.AxiomAudit` green (9699 jobs).
 - [x] 2. H2: the seven dead private helpers (`firstAffine_sub`, `homogeneous_cusp_invariant`, `firstAffine_cusp_invariant`, `nativeSaturation_open`, `nativeSaturation_smul`, `nativeSphereChartFunction_finite`, `lineLocal_nf`) deleted — each is absent at `dda1dd64` (branch-only); Lib/Center/Unused + both audits green (9907 jobs).
 - [x] 3. H3: `set_option backward.isDefEq.respectTransparency false` deleted from `Cousin.lean`; confirmed unnecessary — the standard build is green (10097 jobs) with only the pre-existing `hk` warning in the file.
-- [ ] 4. H4 scoped `maxHeartbeats`.
+- [x] 4. H4: no declaration needs a raised limit — `AnnularComparison.lean` elaborates under the default (`lake env lean`, exit 0) and `BoundaryClass.lean`'s `200000` was the default already; both file-wide options deleted. `Center` + audit green (9699 jobs), warning sets unchanged (59 lines each).
 - [ ] 5. H5 re-proofs.
 - [ ] 6. H7 `curveMultiplicity_complexCharts`.
 - [ ] 7. H11/H9 notes.

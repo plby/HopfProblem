@@ -12,7 +12,6 @@ noncomputable section
 open Set Function Filter Topology Manifold
 open scoped ContDiff ComplexConjugate Matrix
 set_option autoImplicit false
-set_option maxHeartbeats 200000
 namespace Center.Native.Complex
 open ComplexGeometry
 def nativeBoundaryT (c q : ℂ) : Fin 2 → ℂ :=

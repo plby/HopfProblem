@@ -11,7 +11,6 @@ noncomputable section
 open Set Function Filter Topology Manifold
 open scoped ContDiff ComplexConjugate Matrix
 set_option autoImplicit false
-set_option maxHeartbeats 400000
 namespace Center.Native.Complex
 open ComplexGeometry
 def nativeSigma (θ r : ℝ) : ℂ := θ-Complex.I*(Real.log r)/(2*Real.pi)
