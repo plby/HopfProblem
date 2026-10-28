@@ -16261,3 +16261,12 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.exteriorCover_integer_deck
 #check @ComplexGeometry.exteriorCover_logarithm
 #print axioms ComplexGeometry.exteriorCover_logarithm
+/-! ## Theta recognition, `Lib.Analysis.Complex.ExponentialCover` (K8 N24) -/
+#check @ComplexGeometry.exterior_no_section
+#print axioms ComplexGeometry.exterior_no_section
+#check @ComplexGeometry.exterior_no_logarithm
+#print axioms ComplexGeometry.exterior_no_logarithm
+#check @ComplexGeometry.positive_circle_lift
+#print axioms ComplexGeometry.positive_circle_lift
+#check @ComplexGeometry.exterior_strip_representative
+#print axioms ComplexGeometry.exterior_strip_representative

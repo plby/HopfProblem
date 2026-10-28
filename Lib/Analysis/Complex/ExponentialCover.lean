@@ -2,12 +2,15 @@ module
 public import Mathlib.Analysis.Complex.CoveringMap
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Topology.Homotopy.Lifting
 
 /-!
 # The exponential covering of the exterior of a disc
 
 For `C > 0`, the map `c ↦ C e^{-2πic}` is a universal covering of the exterior disc
-`{|w| > C e^{2πα}}` by the half-plane `{Im c > α}`, with integer translations as deck group.
+`{|w| > C e^{2πα}}` by the half-plane `{Im c > α}`, with integer translations as deck group;
+it has no continuous section, and the representative with real part in `[0, 1)` is not
+continuous.
 -/
 
 @[expose] public noncomputable section
@@ -191,6 +194,142 @@ theorem exteriorCover_logarithm (C α : ℝ) (hC : 0 < C) (w ℓ : ℂ) :
     rw [show (2*Real.pi : ℂ) = ((2*Real.pi : ℝ) : ℂ) by push_cast; ring, Complex.div_ofReal_im]
     simp
   rw [hE, him, eq_div_iff hC', mul_comm, lt_div_iff₀ (by positivity), mul_comm α]
+
+end ComplexGeometry
+namespace ComplexGeometry
+
+/-- Continuous lifts of the positive circle are the linear lifts. -/
+private theorem circle_lift_aux (C : ℝ) (hC : 0 < C) (c₀ : ℂ)
+    (f : ℝ → ℂ) (hf : ContinuousOn f (Set.Icc 0 (2*Real.pi)))
+    (h0 : f 0 = c₀) (hlift : ∀ θ ∈ Set.Icc 0 (2*Real.pi),
+      exteriorExponential C (f θ) = exteriorExponential C c₀*Complex.exp (Complex.I*θ)) :
+    (∀ θ ∈ Set.Icc 0 (2*Real.pi), f θ = c₀-θ/(2*Real.pi)) ∧ f (2*Real.pi) = c₀-1 := by
+  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+  have hmodel (θ : ℝ) : exteriorExponential C (c₀-θ/(2*Real.pi)) =
+      exteriorExponential C c₀*Complex.exp (Complex.I*θ) := by
+    rw [exteriorExponential, exteriorExponential, mul_assoc (C : ℂ), ← Complex.exp_add]
+    congr 2
+    field_simp
+    ring
+  have hint : ∀ θ ∈ Set.Icc 0 (2*Real.pi), ∃ n : ℤ, f θ - (c₀-θ/(2*Real.pi)) = n := by
+    intro θ hθ
+    obtain ⟨n, hn⟩ := (exteriorExponential_fibres C hC (c₀-θ/(2*Real.pi)) (f θ)).mp
+      ((hmodel θ).trans (hlift θ hθ).symm)
+    exact ⟨n, by rw [hn]; ring⟩
+  have hcont : ContinuousOn (fun θ : ℝ => f θ - (c₀-θ/(2*Real.pi))) (Set.Icc 0 (2*Real.pi)) :=
+    hf.sub (by fun_prop)
+  have h0m : (0 : ℝ) ∈ Set.Icc 0 (2*Real.pi) := ⟨le_rfl, by positivity⟩
+  have hall : ∀ θ ∈ Set.Icc 0 (2*Real.pi), f θ = c₀-θ/(2*Real.pi) := by
+    intro θ hθ
+    have := integer_valued_constant isPreconnected_Icc hcont hint hθ h0m
+    simp only [h0, Complex.ofReal_zero, zero_div, sub_zero, sub_self] at this
+    linear_combination this
+  refine ⟨hall, ?_⟩
+  rw [hall _ ⟨by positivity, le_rfl⟩]
+  congr 1
+  push_cast
+  field_simp
+
+/-- The exterior covering has no continuous section. -/
+theorem exterior_no_section (C α : ℝ) (hC : 0 < C) :
+    ¬ ∃ s : exteriorRegion C α → upperRegion α, Continuous s ∧
+      Function.RightInverse s (exteriorCover C α hC) := by
+  rintro ⟨s, hs, hsec⟩
+  set R : ℝ := C*Real.exp (2*Real.pi*α) + 1
+  have hR : C*Real.exp (2*Real.pi*α) < R := by simp [R]
+  have hR0 : 0 < R := lt_of_le_of_lt (by positivity) hR
+  have hmem (θ : ℝ) : C*Real.exp (2*Real.pi*α) < ‖(R : ℂ) * Complex.exp (Complex.I*θ)‖ := by
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hR0,
+      show Complex.I*θ = θ*Complex.I by ring, Complex.norm_exp_ofReal_mul_I, mul_one]
+    exact hR
+  let w : ℝ → exteriorRegion C α := fun θ => ⟨(R : ℂ) * Complex.exp (Complex.I*θ), hmem θ⟩
+  have hw : Continuous w := by
+    apply Continuous.subtype_mk
+    fun_prop
+  let f : ℝ → ℂ := fun θ => (s (w θ)).val
+  have hf : Continuous f := continuous_subtype_val.comp (hs.comp hw)
+  have hEf (θ : ℝ) : exteriorExponential C (f θ) = (R : ℂ) * Complex.exp (Complex.I*θ) :=
+    congrArg Subtype.val (hsec (w θ))
+  have hlift : ∀ θ ∈ Set.Icc 0 (2*Real.pi),
+      exteriorExponential C (f θ) = exteriorExponential C (f 0)*Complex.exp (Complex.I*θ) := by
+    intro θ _
+    rw [hEf, hEf]
+    simp
+  have h := (circle_lift_aux C hC (f 0) f hf.continuousOn rfl hlift).2
+  have hw2 : w (2*Real.pi) = w 0 := by
+    apply Subtype.ext
+    simp only [w, Complex.ofReal_zero, mul_zero, Complex.exp_zero]
+    rw [show Complex.I*((2*Real.pi : ℝ) : ℂ) = 2*Real.pi*Complex.I by push_cast; ring,
+      Complex.exp_two_pi_mul_I]
+  have : f (2*Real.pi) = f 0 := by simp only [f, hw2]
+  rw [this] at h
+  have : (0 : ℂ) = -1 := by linear_combination h
+  norm_num at this
+
+/-- The exterior disc carries no continuous logarithm of `w / C`. -/
+theorem exterior_no_logarithm (C α : ℝ) (hC : 0 < C) :
+    ¬ ∃ ℓ : exteriorRegion C α → ℂ, Continuous ℓ ∧ ∀ w, Complex.exp (ℓ w) = w.val/C := by
+  rintro ⟨ℓ, hℓ, hexp⟩
+  have hre (w : exteriorRegion C α) : 2*Real.pi*α < (ℓ w).re := by
+    have h := congrArg norm (hexp w)
+    rw [Complex.norm_exp, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hC] at h
+    have hw := w.2
+    have : Real.exp (2*Real.pi*α) < Real.exp (ℓ w).re := by
+      rw [h, lt_div_iff₀ hC, mul_comm]; exact hw
+    exact Real.exp_lt_exp.mp this
+  have hsec (w : exteriorRegion C α) := (exteriorCover_logarithm C α hC w.val (ℓ w)).mp
+    ⟨hexp w, hre w⟩
+  apply exterior_no_section C α hC
+  refine ⟨fun w => ⟨Complex.I*ℓ w/(2*Real.pi), (hsec w).2⟩, ?_, ?_⟩
+  · apply Continuous.subtype_mk
+    fun_prop
+  · intro w
+    exact Subtype.ext (hsec w).1
+
+/-- A continuous lift of the positively oriented circle through `c₀` decreases by `θ/2π`;
+after one turn it ends at `c₀ - 1`. -/
+theorem positive_circle_lift (C : ℝ) (hC : 0 < C) (c₀ : ℂ)
+    (f : ℝ → ℂ) (hf : ContinuousOn f (Set.Icc 0 (2*Real.pi)))
+    (h0 : f 0 = c₀) (hlift : ∀ θ ∈ Set.Icc 0 (2*Real.pi),
+      exteriorExponential C (f θ) = exteriorExponential C c₀*Complex.exp (Complex.I*θ)) :
+    (∀ θ ∈ Set.Icc 0 (2*Real.pi), f θ = c₀-θ/(2*Real.pi)) ∧ f (2*Real.pi) = c₀-1 :=
+  circle_lift_aux C hC c₀ f hf h0 hlift
+
+/-- Each point of the exterior disc has a unique preimage with real part in `[0, 1)`, and no
+choice of such preimages is continuous. -/
+theorem exterior_strip_representative (C α : ℝ) (hC : 0 < C) :
+    (∀ w : exteriorRegion C α, ∃! c : upperRegion α,
+      0 ≤ c.val.re ∧ c.val.re < 1 ∧ exteriorCover C α hC c = w) ∧
+    ∀ s : exteriorRegion C α → upperRegion α,
+      (∀ w, 0 ≤ (s w).val.re ∧ (s w).val.re < 1 ∧ exteriorCover C α hC (s w) = w) →
+      ¬ Continuous s := by
+  refine ⟨fun w => ?_, fun s hs hcont => exterior_no_section C α hC ⟨s, hcont, fun w => (hs w).2.2⟩⟩
+  obtain ⟨c, hc⟩ := (exteriorCover_universal C α hC).2.1 w
+  set m : ℤ := ⌊c.val.re⌋
+  obtain ⟨f, hf, hdeck⟩ := exteriorCover_integer_deck C α hC (-m)
+  refine ⟨f c, ⟨?_, ?_, ?_⟩, ?_⟩
+  · rw [hf]; simp [m, Int.floor_le]
+  · rw [hf]; simp only [Int.cast_neg, Complex.add_re, Complex.neg_re, Complex.intCast_re]
+    linarith [Int.lt_floor_add_one c.val.re]
+  · rw [← hc]; exact congrFun hdeck c
+  · rintro d ⟨hd0, hd1, hd⟩
+    have h : exteriorExponential C d.val = exteriorExponential C (f c).val :=
+      congrArg Subtype.val (hd.trans ((congrFun hdeck c).trans hc).symm)
+    obtain ⟨n, hn⟩ := (exteriorExponential_fibres C hC d.val (f c).val).mp h
+    have hre := congrArg Complex.re hn
+    simp only [Complex.add_re, Complex.intCast_re] at hre
+    have hfc0 : 0 ≤ (f c).val.re := by rw [hf]; simp [m, Int.floor_le]
+    have hfc1 : (f c).val.re < 1 := by
+      rw [hf]; simp only [Int.cast_neg, Complex.add_re, Complex.neg_re, Complex.intCast_re]
+      linarith [Int.lt_floor_add_one c.val.re]
+    have hn0 : n = 0 := by
+      have h1 : (n : ℝ) < 1 := by linarith
+      have h2 : (-1 : ℝ) < n := by linarith
+      have : n < 1 := by exact_mod_cast h1
+      have : -1 < n := by exact_mod_cast h2
+      omega
+    apply Subtype.ext
+    rw [hn, hn0]; simp
 
 end ComplexGeometry
 
