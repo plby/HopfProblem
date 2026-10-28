@@ -27,7 +27,7 @@ variable {A : Type u} [TopologicalSpace A] [CompactSpace A]
     {O : Type v} [TopologicalSpace O] [T2Space O] {C : Type w} [TopologicalSpace C]
 
 /-- The complement in `O` of the truncated end `e(A × (0, r₀])`. -/
-abbrev openPart (e : A × Radius → O) (r₀ : ℝ) :=
+abbrev openPart (e : A × MappingTorus.RadialTranslation.Radius → O) (r₀ : ℝ) :=
   {x : O // x ∉ e '' {z | (z.2 : ℝ) ≤ r₀}}
 
 /-- The subcap `{t < r₁}`. -/
@@ -35,10 +35,10 @@ abbrev capPart (cap : Data A C) (r₁ : ℝ) := {x : C // cap.height x < r₁}
 
 /-- The annulus `A × (r₀, r₁)`. -/
 abbrev annulus (A : Type u) [TopologicalSpace A] (r₀ r₁ : ℝ) :=
-  {z : A × Radius // r₀ < (z.2 : ℝ) ∧ (z.2 : ℝ) < r₁}
+  {z : A × MappingTorus.RadialTranslation.Radius // r₀ < (z.2 : ℝ) ∧ (z.2 : ℝ) < r₁}
 
 /-- The collar embedding restricted to the annulus, into the complement of the truncated end. -/
-def restrictedOpen (e : A × Radius → O) (he : Topology.IsEmbedding e)
+def restrictedOpen (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsEmbedding e)
     (r₀ r₁ : ℝ) : annulus A r₀ r₁ → openPart e r₀ := fun a =>
   ⟨e a.1, by
     rintro ⟨z, hz, hez⟩
@@ -46,7 +46,7 @@ def restrictedOpen (e : A × Radius → O) (he : Topology.IsEmbedding e)
     exact absurd a.2.1 (not_lt.mpr hz)⟩
 
 /-- The twisted cap collar restricted to the annulus, into the subcap `{t < r₁}`. -/
-def restrictedCap (cap : Data A C) (tau : (A × Radius) ≃ₜ (A × Radius))
+def restrictedCap (cap : Data A C) (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius))
     (htau : ∀ z, (tau z).2 = z.2) (r₀ r₁ : ℝ) : annulus A r₀ r₁ → capPart cap r₁ := fun a =>
   ⟨cap.collar (tau.symm a.1), by
     have h := htau (tau.symm a.1)
@@ -54,31 +54,31 @@ def restrictedCap (cap : Data A C) (tau : (A × Radius) ≃ₜ (A × Radius))
     rw [cap.height_collar, ← h]
     exact a.2.2⟩
 
-theorem restrictedOpen_val (e : A × Radius → O) (he : Topology.IsEmbedding e)
+theorem restrictedOpen_val (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsEmbedding e)
     (r₀ r₁ : ℝ) (a : annulus A r₀ r₁) : (restrictedOpen e he r₀ r₁ a).1 = e a.1 :=
   rfl
 
-theorem restrictedCap_val (cap : Data A C) (tau : (A × Radius) ≃ₜ (A × Radius))
+theorem restrictedCap_val (cap : Data A C) (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius))
     (htau : ∀ z, (tau z).2 = z.2) (r₀ r₁ : ℝ) (a : annulus A r₀ r₁) :
     (restrictedCap cap tau htau r₀ r₁ a).1 = cap.collar (tau.symm a.1) :=
   rfl
 
 omit [CompactSpace A] [T2Space O] in
-private theorem symm_radius (tau : (A × Radius) ≃ₜ (A × Radius))
-    (htau : ∀ z, (tau z).2 = z.2) (z : A × Radius) : (tau.symm z).2 = z.2 := by
+private theorem symm_radius (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius))
+    (htau : ∀ z, (tau z).2 = z.2) (z : A × MappingTorus.RadialTranslation.Radius) : (tau.symm z).2 = z.2 := by
   have h := htau (tau.symm z)
   rw [Homeomorph.apply_symm_apply] at h
   exact h.symm
 
 omit [CompactSpace A] [T2Space O] in
 private theorem isOpen_annulus (r₀ r₁ : ℝ) :
-    IsOpen {z : A × Radius | r₀ < (z.2 : ℝ) ∧ (z.2 : ℝ) < r₁} :=
+    IsOpen {z : A × MappingTorus.RadialTranslation.Radius | r₀ < (z.2 : ℝ) ∧ (z.2 : ℝ) < r₁} :=
   (isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)).inter
     (isOpen_lt (continuous_subtype_val.comp continuous_snd) continuous_const)
 
 omit [CompactSpace A] [T2Space O] in
 private theorem isOpenEmbedding_restrictedCap (cap : Data A C)
-    (tau : (A × Radius) ≃ₜ (A × Radius)) (htau : ∀ z, (tau z).2 = z.2) (r₀ r₁ : ℝ) :
+    (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius)) (htau : ∀ z, (tau z).2 = z.2) (r₀ r₁ : ℝ) :
     Topology.IsOpenEmbedding (restrictedCap cap tau htau r₀ r₁) := by
   have hP : IsOpen {x : C | cap.height x < r₁} :=
     isOpen_lt cap.height.continuous continuous_const
@@ -87,8 +87,8 @@ private theorem isOpenEmbedding_restrictedCap (cap : Data A C)
     (isOpen_annulus r₀ r₁).isOpenEmbedding_subtypeVal)
 
 /-- The comparison of the gluing over the annulus with the full gluing. -/
-def restrictionHomeomorph (e : A × Radius → O) (he : Topology.IsOpenEmbedding e)
-    (cap : Data A C) (tau : (A × Radius) ≃ₜ (A × Radius)) (htau : ∀ z, (tau z).2 = z.2)
+def restrictionHomeomorph (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
+    (cap : Data A C) (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius)) (htau : ∀ z, (tau z).2 = z.2)
     (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
     (r₀ r₁ : ℝ) (hr₀ : 0 < r₀) (hrr : r₀ < r₁) (hr₁ : r₁ < 1) :
@@ -179,8 +179,8 @@ def restrictionHomeomorph (e : A × Radius → O) (he : Topology.IsOpenEmbedding
         (hW.preimage (Glue.continuous_inr _ _))))
   exact (Equiv.ofBijective F ⟨hinj, hsurj⟩).toHomeomorphOfContinuousOpen hcont hopen
 
-theorem restrictionHomeomorph_values (e : A × Radius → O) (he : Topology.IsOpenEmbedding e)
-    (cap : Data A C) (tau : (A × Radius) ≃ₜ (A × Radius)) (htau : ∀ z, (tau z).2 = z.2)
+theorem restrictionHomeomorph_values (e : A × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
+    (cap : Data A C) (tau : (A × MappingTorus.RadialTranslation.Radius) ≃ₜ (A × MappingTorus.RadialTranslation.Radius)) (htau : ∀ z, (tau z).2 = z.2)
     (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
     (r₀ r₁ : ℝ) (hr₀ : 0 < r₀) (hrr : r₀ < r₁) (hr₁ : r₁ < 1) :

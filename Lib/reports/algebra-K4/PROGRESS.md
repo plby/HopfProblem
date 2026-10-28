@@ -86,10 +86,11 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 |---|---|---|
 | 0 | full build of the merged head: `Build completed successfully (10071 jobs)`, no breakage | — (no change) |
 | 1 | five whole files to `Unused/` (N02, N03, N04, N15, N24) + the seven importers' dead imports | f77e4f6f |
-| 2 | consumers N20/N28/N32/N37/N38/N39/N46 verified on K1 root names (no `PositiveOrder` name anywhere); dropped imports OrbitComparison:6, DiagramComparison:7, RadialTranslation:6 (the seven others in item 1) | ITEM2 |
+| 2 | consumers N20/N28/N32/N37/N38/N39/N46 verified on K1 root names (no `PositiveOrder` name anywhere); dropped imports OrbitComparison:6, DiagramComparison:7, RadialTranslation:6 (the seven others in item 1) | 52ce0519 |
+| 3 | N22: `relative_corrective_constant` → `Unused/Topology/MappingTorus/RadialTranslation.lean`, `RadialCap.Radius` → `Unused/Topology/MappingTorus/RadialCap.lean` (verbatim, own `#print axioms`, registered in `Unused.lean`, audit lines dropped); cap/restriction/equal-winding uses re-pointed to `MappingTorus.RadialTranslation.Radius`; focused build + Center + Lib.AxiomAudit green, axioms ⊆ [propext, Classical.choice, Quot.sound] | ITEM3 |
 
 ## In progress
-- amendment items 2–10 (see the table above).
+- amendment items 4–10 (see the table above).
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section

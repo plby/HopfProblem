@@ -10,9 +10,7 @@ import Lib.Topology.MappingTorus.TranslationDefect
 
 A continuous family `f : ℝ × (0, 1) → E / Λ` of translation sections, `f (s + 1, r) = M f (s, r)`,
 defines the homeomorphism `([x, s], r) ↦ ([x + f (s, r), s], r)` of `A_{M,c} × (0, 1)`
-(`familyTranslation`). If a vector-valued lift `b` of such a family has constant defect
-`d = t - M t` with `t ∈ Λ`, then `b - t` is an exactly covariant lift of the same family
-(`relative_corrective_constant`).
+(`familyTranslation`).
 -/
 
 noncomputable section
@@ -59,23 +57,6 @@ theorem familyTranslation_radius (D : MappingTorus.LatticeModel.Data E) (c : E)
     (hf : ∀ s r, f (s+1,r) = D.fibreMonodromy (f (s,r))) (z : D.Total c × Radius) :
     (familyTranslation D c f hf z).2 = z.2 :=
   rfl
-
-/-- A lift with constant defect `t - M t`, `t ∈ Λ`, becomes exactly covariant after subtracting
-`t`, without changing its class in the torus. -/
-theorem relative_corrective_constant (D : MappingTorus.LatticeModel.Data E)
-    (b : C(ℝ × Radius,E)) (d t : D.lattice)
-    (hb : ∀ s r, b (s+1,r) - D.monodromy (b (s,r)) = d)
-    (hd : d = t - D.integral t) :
-    (∀ s r, b (s+1,r) - t = D.monodromy (b (s,r) - t)) ∧
-    (∀ s r, D.lattice.mkQ (b (s,r) - t) = D.lattice.mkQ (b (s,r))) := by
-  refine ⟨fun s r => ?_, fun s r => ?_⟩
-  · have h := hb s r
-    rw [hd, Submodule.coe_sub, D.integral_apply] at h
-    rw [← sub_eq_zero] at h
-    rw [map_sub, ← sub_eq_zero, ← h]
-    abel
-  · have ht : D.lattice.mkQ (t : E) = 0 := (Submodule.Quotient.mk_eq_zero D.lattice).2 t.2
-    rw [map_sub, ht, sub_zero]
 
 end
 end MappingTorus.RadialTranslation

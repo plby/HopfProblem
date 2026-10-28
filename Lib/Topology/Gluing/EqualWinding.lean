@@ -32,8 +32,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 omit [FiniteDimensional ℝ E] [T2Space O] in
 /-- The inverse of a radial family translation on representatives. -/
 private theorem familyTranslation_symm_point (D : MappingTorus.LatticeModel.Data E) (c : E)
-    (f : C(ℝ × Radius,D.Fibre))
-    (hf : ∀ s r, f (s+1,r) = D.fibreMonodromy (f (s,r))) (x : D.Fibre) (s : ℝ) (r : Radius) :
+    (f : C(ℝ × MappingTorus.RadialTranslation.Radius,D.Fibre))
+    (hf : ∀ s r, f (s+1,r) = D.fibreMonodromy (f (s,r))) (x : D.Fibre) (s : ℝ) (r : MappingTorus.RadialTranslation.Radius) :
     (MappingTorus.RadialTranslation.familyTranslation D c f hf).symm (D.point c x s, r) =
       (D.point c (x - f (s,r)) s, r) := by
   rw [Homeomorph.symm_apply_eq, MappingTorus.RadialTranslation.familyTranslation_point,
@@ -42,14 +42,14 @@ private theorem familyTranslation_symm_point (D : MappingTorus.LatticeModel.Data
 /-- The pieces of the comparison of gluings along translations of equal winding. -/
 theorem equal_winding_piece_equations (D : MappingTorus.LatticeModel.Data E)
     [DiscreteTopology D.lattice] [IsZLattice ℝ D.lattice] (c : E)
-    (e : D.Total c × Radius → O) (he : Topology.IsOpenEmbedding e)
+    (e : D.Total c × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
     (cap : Data (D.Total c) C)
     (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
-    (f g : C(ℝ × Radius,D.Fibre))
+    (f g : C(ℝ × MappingTorus.RadialTranslation.Radius,D.Fibre))
     (hf : ∀ s r, f (s+1,r) = D.fibreMonodromy (f (s,r)))
     (hg : ∀ s r, g (s+1,r) = D.fibreMonodromy (g (s,r)))
-    (r : Radius)
+    (r : MappingTorus.RadialTranslation.Radius)
     (heq : D.defect (D.familySection f hf r) = D.defect (D.familySection g hg r)) :
     ∃ r₀ r₁ : ℝ, 0 < r₀ ∧ r₀ < r₁ ∧ r₁ < 1 ∧
     ∃ psi : C ≃ₜ C,
@@ -60,13 +60,13 @@ theorem equal_winding_piece_equations (D : MappingTorus.LatticeModel.Data E)
       (∀ x : O, x ∉ e '' {z | (z.2 : ℝ) ≤ r₀} →
         H (Glue.inl _ _ x) = Glue.inl _ _ x) ∧
       (∀ y : C, cap.height y < r₁ → H (Glue.inr _ _ y) = Glue.inr _ _ (psi y)) ∧
-      (∀ a : D.Total c × Radius,
+      (∀ a : D.Total c × MappingTorus.RadialTranslation.Radius,
         r₀ < (a.2 : ℝ) → (a.2 : ℝ) < r₁ →
         psi (cap.collar ((MappingTorus.RadialTranslation.familyTranslation D c f hf).symm a)) =
           cap.collar ((MappingTorus.RadialTranslation.familyTranslation D c g hg).symm a)) := by
   have : CompactSpace (D.Total c) := (D.total_topology c).2.2
   -- the difference family has vanishing defect
-  let k : C(ℝ × Radius, D.Fibre) := f - g
+  let k : C(ℝ × MappingTorus.RadialTranslation.Radius, D.Fibre) := f - g
   have hk : ∀ s r, k (s+1,r) = D.fibreMonodromy (k (s,r)) := by
     intro s r
     simp only [k, ContinuousMap.sub_apply, hf, hg, map_sub]
@@ -94,7 +94,7 @@ theorem equal_winding_piece_equations (D : MappingTorus.LatticeModel.Data E)
   have htf : ∀ z, (Tf z).2 = z.2 := MappingTorus.RadialTranslation.familyTranslation_radius D c f hf
   have htg : ∀ z, (Tg z).2 = z.2 := MappingTorus.RadialTranslation.familyTranslation_radius D c g hg
   -- the annulus equation
-  have hann : ∀ a : D.Total c × Radius, (1/2 : ℝ) < (a.2 : ℝ) → (a.2 : ℝ) < 3/4 →
+  have hann : ∀ a : D.Total c × MappingTorus.RadialTranslation.Radius, (1/2 : ℝ) < (a.2 : ℝ) → (a.2 : ℝ) < 3/4 →
       psi (cap.collar (Tf.symm a)) = cap.collar (Tg.symm a) := by
     rintro ⟨w, ρ⟩ h0 h1
     obtain ⟨x, s, rfl⟩ := D.point_surjective c w
@@ -131,14 +131,14 @@ theorem equal_winding_piece_equations (D : MappingTorus.LatticeModel.Data E)
 /-- Gluings along radial family translations of equal winding are homeomorphic. -/
 theorem equal_winding_gluing (D : MappingTorus.LatticeModel.Data E)
     [DiscreteTopology D.lattice] [IsZLattice ℝ D.lattice] (c : E)
-    (e : D.Total c × Radius → O) (he : Topology.IsOpenEmbedding e)
+    (e : D.Total c × MappingTorus.RadialTranslation.Radius → O) (he : Topology.IsOpenEmbedding e)
     (cap : Data (D.Total c) C)
     (rho : ℝ) (hrho : 0 < rho) (hrho1 : rho < 1)
     (hclosed : IsClosed (e '' {z | (z.2 : ℝ) ≤ rho}))
-    (f g : C(ℝ × Radius,D.Fibre))
+    (f g : C(ℝ × MappingTorus.RadialTranslation.Radius,D.Fibre))
     (hf : ∀ s r, f (s+1,r) = D.fibreMonodromy (f (s,r)))
     (hg : ∀ s r, g (s+1,r) = D.fibreMonodromy (g (s,r)))
-    (r : Radius)
+    (r : MappingTorus.RadialTranslation.Radius)
     (heq : D.defect (D.familySection f hf r) = D.defect (D.familySection g hg r)) :
     Nonempty (Glue e (cap.collar ∘ (MappingTorus.RadialTranslation.familyTranslation D c f hf).symm) ≃ₜ
       Glue e (cap.collar ∘ (MappingTorus.RadialTranslation.familyTranslation D c g hg).symm)) := by

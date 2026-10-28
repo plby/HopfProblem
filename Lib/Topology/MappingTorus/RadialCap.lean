@@ -23,16 +23,13 @@ namespace RadialCap
 section
 universe u v w
 
-/-- The open unit interval of radii. -/
-abbrev Radius := Set.Ioo (0 : ℝ) 1
-
 /-- A radial cap on `C` over `A`: a height `C → [0, 1)` and an open embedding of `A × (0, 1)` onto
 the locus of nonzero height, along which the height is the radius. -/
 structure Data (A : Type u) [TopologicalSpace A] (C : Type v) [TopologicalSpace C] where
   height : C(C,ℝ)
   nonneg : ∀ x, 0 ≤ height x
   lt_one : ∀ x, height x < 1
-  collar : A × Radius → C
+  collar : A × MappingTorus.RadialTranslation.Radius → C
   embedding : Topology.IsOpenEmbedding collar
   range_collar : Set.range collar = {x | height x ≠ 0}
   height_collar : ∀ z, height (collar z) = z.2
@@ -41,28 +38,28 @@ section capMap
 variable {A : Type u} [TopologicalSpace A] {C : Type v} [TopologicalSpace C]
 
 /-- Transport of a self-map of `A × (0, 1)` along the collar, extended by the identity. -/
-private def capMap (cap : Data A C) (T : A × Radius → A × Radius) (x : C) : C := by
+private def capMap (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius → A × MappingTorus.RadialTranslation.Radius) (x : C) : C := by
   classical
   exact if hx : x ∈ Set.range cap.collar then cap.collar (T hx.choose) else x
 
-private theorem capMap_collar (cap : Data A C) (T : A × Radius → A × Radius) (z : A × Radius) :
+private theorem capMap_collar (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius → A × MappingTorus.RadialTranslation.Radius) (z : A × MappingTorus.RadialTranslation.Radius) :
     capMap cap T (cap.collar z) = cap.collar (T z) := by
   have hx : cap.collar z ∈ Set.range cap.collar := ⟨z, rfl⟩
   rw [capMap, dif_pos hx, cap.embedding.injective hx.choose_spec]
 
-private theorem capMap_of_not_mem (cap : Data A C) (T : A × Radius → A × Radius) (x : C)
+private theorem capMap_of_not_mem (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius → A × MappingTorus.RadialTranslation.Radius) (x : C)
     (hx : x ∉ Set.range cap.collar) : capMap cap T x = x := by
   rw [capMap, dif_neg hx]
 
 /-- A self-homeomorphism of `A × (0, 1)` which is the identity at radii below `ε` transports to a
 continuous self-map of `C`. -/
-private theorem continuous_capMap (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) (eps : ℝ)
-    (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z) :
+private theorem continuous_capMap (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius) (eps : ℝ)
+    (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z) :
     Continuous (capMap cap T) := by
   rw [continuous_iff_continuousAt]
   intro x
   by_cases hx : x ∈ Set.range cap.collar
-  · have : Nonempty (A × Radius) := ⟨hx.choose⟩
+  · have : Nonempty (A × MappingTorus.RadialTranslation.Radius) := ⟨hx.choose⟩
     let P := cap.embedding.toOpenPartialHomeomorph cap.collar
     have htarget : x ∈ P.target := by
       rw [Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target]
@@ -92,8 +89,8 @@ private theorem continuous_capMap (cap : Data A C) (T : A × Radius ≃ₜ A × 
 
 /-- A self-homeomorphism of `A × (0, 1)` which is the identity at radii below `ε` transports to a
 self-homeomorphism of `C`. -/
-private def capHomeomorph (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) (eps : ℝ)
-    (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z) : C ≃ₜ C where
+private def capHomeomorph (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius) (eps : ℝ)
+    (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z) : C ≃ₜ C where
   toFun := capMap cap T
   invFun := capMap cap T.symm
   left_inv x := by
@@ -110,19 +107,19 @@ private def capHomeomorph (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) 
   continuous_invFun := continuous_capMap cap T.symm eps heps fun z hz => by
     rw [Homeomorph.symm_apply_eq, hT z hz]
 
-private theorem capHomeomorph_collar (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) (eps : ℝ)
-    (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z) (z : A × Radius) :
+private theorem capHomeomorph_collar (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius) (eps : ℝ)
+    (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z) (z : A × MappingTorus.RadialTranslation.Radius) :
     capHomeomorph cap T eps heps hT (cap.collar z) = cap.collar (T z) :=
   capMap_collar cap T z
 
-private theorem capHomeomorph_symm_collar (cap : Data A C) (T : A × Radius ≃ₜ A × Radius)
-    (eps : ℝ) (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z)
-    (z : A × Radius) :
+private theorem capHomeomorph_symm_collar (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius)
+    (eps : ℝ) (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z)
+    (z : A × MappingTorus.RadialTranslation.Radius) :
     (capHomeomorph cap T eps heps hT).symm (cap.collar z) = cap.collar (T.symm z) :=
   capMap_collar cap T.symm z
 
-private theorem capHomeomorph_height (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) (eps : ℝ)
-    (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z)
+private theorem capHomeomorph_height (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius) (eps : ℝ)
+    (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z)
     (hrad : ∀ z, (T z).2 = z.2) (x : C) :
     cap.height (capHomeomorph cap T eps heps hT x) = cap.height x := by
   by_cases hx : x ∈ Set.range cap.collar
@@ -130,8 +127,8 @@ private theorem capHomeomorph_height (cap : Data A C) (T : A × Radius ≃ₜ A 
     rw [capHomeomorph_collar, cap.height_collar, cap.height_collar, hrad]
   · exact congrArg cap.height (capMap_of_not_mem cap T x hx)
 
-private theorem capHomeomorph_small (cap : Data A C) (T : A × Radius ≃ₜ A × Radius) (eps : ℝ)
-    (heps : 0 < eps) (hT : ∀ z : A × Radius, (z.2 : ℝ) < eps → T z = z) (x : C)
+private theorem capHomeomorph_small (cap : Data A C) (T : A × MappingTorus.RadialTranslation.Radius ≃ₜ A × MappingTorus.RadialTranslation.Radius) (eps : ℝ)
+    (heps : 0 < eps) (hT : ∀ z : A × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z) (x : C)
     (hx : cap.height x < eps) : capHomeomorph cap T eps heps hT x = x := by
   by_cases hx' : x ∈ Set.range cap.collar
   · obtain ⟨z, rfl⟩ := hx'
@@ -147,7 +144,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 height-preserving homeomorphism of the cap, acting on the collar by the fibre translation
 `[x, s] ↦ [x + χ(r) h(s, r), s]` with inverse the subtraction. -/
 theorem cutoff_extension (D : MappingTorus.LatticeModel.Data E) (c : E)
-    (cap : Data (D.Total c) C) (h : C(ℝ × Radius,E))
+    (cap : Data (D.Total c) C) (h : C(ℝ × MappingTorus.RadialTranslation.Radius,E))
     (hh : ∀ s r, h (s+1,r) = D.monodromy (h (s,r)))
     (chi : C(ℝ,ℝ)) (eps r₀ r₁ : ℝ)
     (heps : 0 < eps) (her : eps < r₀) (hrr : r₀ < r₁) (hr1 : r₁ < 1)
@@ -160,7 +157,7 @@ theorem cutoff_extension (D : MappingTorus.LatticeModel.Data E) (c : E)
         cap.collar (D.point c (x + D.lattice.mkQ (chi r • h (s,r))) s,r)) ∧
       (∀ x s r, b.symm (cap.collar (D.point c x s,r)) =
         cap.collar (D.point c (x - D.lattice.mkQ (chi r • h (s,r))) s,r)) := by
-  let g : C(ℝ × Radius, D.Fibre) :=
+  let g : C(ℝ × MappingTorus.RadialTranslation.Radius, D.Fibre) :=
     ⟨fun p => D.lattice.mkQ (chi p.2 • h p), (Submodule.continuous_mkQ D.lattice).comp
       ((chi.continuous.comp (continuous_subtype_val.comp continuous_snd)).smul h.continuous)⟩
   have hg : ∀ s r, g (s+1,r) = D.fibreMonodromy (g (s,r)) := by
@@ -168,13 +165,13 @@ theorem cutoff_extension (D : MappingTorus.LatticeModel.Data E) (c : E)
     change D.lattice.mkQ (chi r • h (s+1,r)) = D.fibreMonodromy (D.lattice.mkQ (chi r • h (s,r)))
     rw [D.fibreMonodromy_mk, hh, D.monodromy.map_smul]
   let T := MappingTorus.RadialTranslation.familyTranslation D c g hg
-  have hpt : ∀ x s (r : Radius), T (D.point c x s, r) =
+  have hpt : ∀ x s (r : MappingTorus.RadialTranslation.Radius), T (D.point c x s, r) =
       (D.point c (x + D.lattice.mkQ (chi r • h (s,r))) s, r) := fun x s r =>
     MappingTorus.RadialTranslation.familyTranslation_point D c g hg x s r
-  have hptsymm : ∀ x s (r : Radius), T.symm (D.point c x s, r) =
+  have hptsymm : ∀ x s (r : MappingTorus.RadialTranslation.Radius), T.symm (D.point c x s, r) =
       (D.point c (x - D.lattice.mkQ (chi r • h (s,r))) s, r) := fun x s r => by
     rw [Homeomorph.symm_apply_eq, hpt, sub_add_cancel]
-  have hT : ∀ z : D.Total c × Radius, (z.2 : ℝ) < eps → T z = z := by
+  have hT : ∀ z : D.Total c × MappingTorus.RadialTranslation.Radius, (z.2 : ℝ) < eps → T z = z := by
     rintro ⟨w, r⟩ hr
     obtain ⟨x, s, rfl⟩ := D.point_surjective c w
     rw [hpt, hz r hr, zero_smul, map_zero, add_zero]

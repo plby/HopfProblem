@@ -15010,13 +15010,9 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.RadialTranslation.familyTranslation_point
 #check @MappingTorus.RadialTranslation.familyTranslation_radius
 #print axioms MappingTorus.RadialTranslation.familyTranslation_radius
-#check @MappingTorus.RadialTranslation.relative_corrective_constant
-#print axioms MappingTorus.RadialTranslation.relative_corrective_constant
 
 /-! ## `Lib.Topology.MappingTorus.RadialCap` (Noether complement B23) -/
 
-#check @RadialCap.Radius
-#print axioms RadialCap.Radius
 #check @RadialCap.Data
 #print axioms RadialCap.Data
 #check @RadialCap.cutoff_extension

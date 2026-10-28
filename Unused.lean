@@ -44,6 +44,8 @@ import Unused.GroupTheory.AffineLatticeExtension.PositiveOrder
 import Unused.GroupTheory.AffineLatticeExtension.PositiveRealization
 import Unused.GroupTheory.AffineLatticeExtension.PositiveFreeness
 import Unused.Topology.MappingTorus.Compact
+import Unused.Topology.MappingTorus.RadialTranslation
+import Unused.Topology.MappingTorus.RadialCap
 
 /-!
 # `Unused`: proved declarations that nothing uses
@@ -136,4 +138,6 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   `Unused.Topology.MappingTorus.Compact`: the positive-order copy of the affine lattice extension
   of a cyclic free product and the compactness of mapping tori, whole files moved from `Lib`
   (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
+* `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
+  radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
 -/
