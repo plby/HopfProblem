@@ -16369,3 +16369,16 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.finite_qBinomial
 #check @JacobiTheta.centered_product
 #print axioms JacobiTheta.centered_product
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct` (K8 N04) -/
+#check @JacobiTheta.qPochhammerInfinity
+#print axioms JacobiTheta.qPochhammerInfinity
+#check @JacobiTheta.centeredCoefficient_bound
+#print axioms JacobiTheta.centeredCoefficient_bound
+#check @JacobiTheta.centeredCoefficient_limit
+#print axioms JacobiTheta.centeredCoefficient_limit
+#check @JacobiTheta.tripleProduct_summable
+#print axioms JacobiTheta.tripleProduct_summable
+#check @JacobiTheta.centeredProduct_limit
+#print axioms JacobiTheta.centeredProduct_limit
+#check @JacobiTheta.triple_product
+#print axioms JacobiTheta.triple_product
