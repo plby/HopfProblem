@@ -9,6 +9,7 @@ import Center.Native.DeckGroupCharacter
 import Center.Native.Algebra.MappingTorusTranslations
 import Lib.Topology.Equivariant.AffineSections
 import Lib.Topology.Toric.LogarithmicShear
+import Lib.Topology.Equivariant.TranslationCocycles
 
 /-!
 # The smooth filling gauge of the native center
@@ -1172,18 +1173,26 @@ private theorem conj_mem_deckGroup {D D' : LatticeData 4} (S T : M4) (hST : S * 
     exact inv_mem hx
 
 
+/-- The map of open centers induced by a homeomorphism of `ℍ × ℝ⁴` conjugating the deck groups. -/
+private def quotMap (D D' : LatticeData 4) (Φ : Total 4 ≃ₜ Total 4)
+    (hconj : ∀ g ∈ D.DeckGroup, Φ * g * Φ⁻¹ ∈ D'.DeckGroup) : D.OpenCenter → D'.OpenCenter :=
+  Quotient.map' Φ fun p q h => by
+    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp h
+    refine MulAction.mem_orbit_iff.mpr ⟨⟨_, hconj g g.2⟩, ?_⟩
+    change (Φ * (g : Total 4 ≃ₜ Total 4) * Φ⁻¹) (Φ q) = Φ p
+    rw [← hg]
+    simp [LatticeData.deckGroup_smul_def]
+
+private theorem continuous_quotMap (D D' : LatticeData 4) (Φ : Total 4 ≃ₜ Total 4)
+    (hconj : ∀ g ∈ D.DeckGroup, Φ * g * Φ⁻¹ ∈ D'.DeckGroup) : Continuous (quotMap D D' Φ hconj) :=
+  Φ.continuous.quotient_map' _
+
 /-- The map of open centers induced by a fibrewise linear map conjugating the deck groups. -/
 private def openMap (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
     (hconj : ∀ g ∈ D.DeckGroup,
       totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup) :
     D.OpenCenter → D'.OpenCenter :=
-  Quotient.map' (totalLinear S T hST hTS) fun p q h => by
-    obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp h
-    refine MulAction.mem_orbit_iff.mpr ⟨⟨_, hconj g g.2⟩, ?_⟩
-    change (totalLinear S T hST hTS * (g : Total 4 ≃ₜ Total 4) * (totalLinear S T hST hTS)⁻¹)
-      (totalLinear S T hST hTS q) = totalLinear S T hST hTS p
-    rw [← hg]
-    simp [LatticeData.deckGroup_smul_def]
+  quotMap D D' (totalLinear S T hST hTS) hconj
 
 private theorem openMap_mk (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS : T * S = 1)
     (hconj : ∀ g ∈ D.DeckGroup,
@@ -1211,8 +1220,8 @@ private def openHomeo (D D' : LatticeData 4) (S T : M4) (hST : S * T = 1) (hTS :
     | h p =>
       change D'.openCenterMk (p.1, (realMat S).mulVec ((realMat T).mulVec p.2)) = D'.openCenterMk p
       rw [realMat_mulVec_cancel S T hST]
-  continuous_toFun := (totalLinear S T hST hTS).continuous.quotient_map' _
-  continuous_invFun := (totalLinear T S hTS hST).continuous.quotient_map' _
+  continuous_toFun := continuous_quotMap D D' _ hconj
+  continuous_invFun := continuous_quotMap D' D _ hconj'
 
 private theorem contMDiff_totalLinear (S T : M4) (hST : S * T = 1) (hTS : T * S = 1) :
     ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (totalLinear S T hST hTS) := by
@@ -1228,6 +1237,22 @@ private theorem contMDiff_totalLinear (S T : M4) (hST : S * T = 1) (hTS : T * S 
       Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, Prod.mk.eta,
       ContinuousLinearEquiv.symm_apply_apply]
 
+/-- The induced map of open centers is smooth for the covering-quotient charts. -/
+private theorem contMDiff_quotMap {D D' : LatticeData 4}
+    (hq : IsQuotientCoveringMap D.openCenterMk D.DeckGroup)
+    (hq' : IsQuotientCoveringMap D'.openCenterMk D'.DeckGroup)
+    (hG' : ∀ g : D'.DeckGroup,
+      ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (fun x : Total 4 => g • x))
+    (Φ : Total 4 ≃ₜ Total 4) (hΦ : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ Φ)
+    (hconj : ∀ g ∈ D.DeckGroup, Φ * g * Φ⁻¹ ∈ D'.DeckGroup) :
+    letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+    letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (quotMap D D' Φ hconj) := by
+  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
+  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
+  exact CoveringQuotient.contMDiff_of_comp hq (𝓘(ℝ,ModelSpace)) ∞
+    ((CoveringQuotient.contMDiff_project hq' ∞ hG').comp hΦ)
+
 /-- The open-center map is smooth for the covering-quotient charts. -/
 private theorem contMDiff_openMap {D D' : LatticeData 4}
     (hq : IsQuotientCoveringMap D.openCenterMk D.DeckGroup)
@@ -1239,11 +1264,8 @@ private theorem contMDiff_openMap {D D' : LatticeData 4}
       totalLinear S T hST hTS * g * (totalLinear S T hST hTS)⁻¹ ∈ D'.DeckGroup) :
     letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq
     letI := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
-    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (openMap D D' S T hST hTS hconj) := by
-  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq
-  let _ := CoveringQuotient.chartedSpace (E := ModelSpace) hq'
-  exact CoveringQuotient.contMDiff_of_comp hq (𝓘(ℝ,ModelSpace)) ∞
-    ((CoveringQuotient.contMDiff_project hq' ∞ hG').comp (contMDiff_totalLinear S T hST hTS))
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (openMap D D' S T hST hTS hconj) :=
+  contMDiff_quotMap hq hq' hG' _ (contMDiff_totalLinear S T hST hTS) hconj
 
 private theorem shearMatrix_mul_neg (z : ℤ) : shearMatrix z * shearMatrix (-z) = 1 := by
   rw [(native_shear z (-z) 0 0).1, add_neg_cancel]
@@ -1962,5 +1984,463 @@ theorem finite_lift_exact_annulus (r₁ r₂ n₁ n₂ : ℤ) (a b : ℝ)
       ρ.one_of_mem_closedBall (Metric.ball_subset_closedBall hr), mul_one, one_smul, liftSection_mk,
       ← map_add, boundaryLiftChange_point]
     rfl
+
+/-! ### Global smooth translations -/
+
+open _root_.Center.Native _root_.Center.Native.Algebra.MappingTorusTranslations
+/-- A smooth lift `h : ℍ → ℝ⁴` of an equivariant torus translation, with its lattice cocycle:
+`h (g b) = A_g h(b) + λ_g`. -/
+structure SmoothTranslationLift where
+  lift : UpperHalfPlane → Fin 4 → ℝ
+  smooth : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ lift
+  cocycle : Γ → Λ
+  cocycle_mul : ∀ g h, cocycle (g*h)=cocycle g+(homologyRep g : M4).mulVec (cocycle h)
+  equivariant : ∀ g b, lift (g • b)=
+    (realMat (homologyRep g : M4)).mulVec (lift b)+(fun i => (cocycle g i:ℝ))
+/-- The boundary class: the full coinvariant coordinates of the cocycle value at `a₀`. -/
+def boundaryClass (h : SmoothTranslationLift) : ℤ × ℤ := (h.cocycle a₀ 0,h.cocycle a₀ 1)
+
+/-- A continuous lattice-valued function on a preconnected space is constant. -/
+private theorem lattice_const {U : Type*} [TopologicalSpace U] [PreconnectedSpace U]
+    (k : U → Fin 4 → ℝ) (hk : Continuous k) (hmem : ∀ x, k x ∈ integerLattice) (x y : U) :
+    k x = k y :=
+  congrArg Subtype.val (PreconnectedSpace.constant (inferInstance : PreconnectedSpace U)
+    (f := fun x => (⟨k x, hmem x⟩ : integerLattice)) (hk.subtype_mk hmem) (x := x) (y := y))
+
+private theorem intCast_vec_injective {l m : Λ} (h : (fun i => (l i : ℝ)) = fun i => (m i : ℝ)) :
+    l = m :=
+  funext fun i => by exact_mod_cast congrFun h i
+
+/-- Every smooth equivariant translation of the torus has a smooth lift with a lattice cocycle. -/
+theorem lift_smooth_torus_translation (f : UpperHalfPlane → nativeData.Fibre)
+    (hf : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ f)
+    (heq : ∀ g b, fibreCoordinates (f (g • b))=
+      intAct (homologyRep g : M4) (fibreCoordinates (f b))) :
+  ∃ h : SmoothTranslationLift, ∀ b, integerLattice.mkQ (h.lift b)=f b := by
+  have : SimplyConnectedSpace UpperHalfPlane := SimplyConnectedSpace.ofContractible _
+  have : LocallyPathConnectedSpace UpperHalfPlane :=
+    UpperHalfPlane.isOpenEmbedding_coe.locallyPathConnectedSpace
+  obtain ⟨x₀, hx₀⟩ := integerLattice.mkQ_surjective (f UpperHalfPlane.I)
+  obtain ⟨b, ⟨-, hb'⟩, -⟩ := nativeData.lift_unique ⟨f, hf.continuous⟩ UpperHalfPlane.I x₀ hx₀
+  have hb : ∀ y, integerLattice.mkQ (b y) = f y := hb'
+  have hbs : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ b := nativeData.lift_smooth _ f b hf hb
+  have hmem : ∀ (g : Γ) x, b (g • x) - (realMat (homologyRep g : M4)).mulVec (b x) ∈
+      integerLattice := by
+    intro g x
+    apply (Submodule.Quotient.eq integerLattice).mp
+    change integerLattice.mkQ (b (g • x)) =
+      integerLattice.mkQ ((realMat (homologyRep g : M4)).mulVec (b x))
+    apply fibreCoordinates.injective
+    rw [hb, heq, ← hb, fibreCoordinates_mk, fibreCoordinates_mk, intAct_toTorus]
+    rfl
+  have hconst : ∀ (g : Γ) x, b (g • x) - (realMat (homologyRep g : M4)).mulVec (b x) =
+      b (g • UpperHalfPlane.I) - (realMat (homologyRep g : M4)).mulVec (b UpperHalfPlane.I) :=
+    fun g x => lattice_const _ ((b.continuous.comp (continuous_const_smul g)).sub
+      (continuous_const.matrix_mulVec b.continuous)) (hmem g) x _
+  choose c hc using fun g : Γ => (mem_integerLattice _).mp (hmem g UpperHalfPlane.I)
+  have hequiv : ∀ (g : Γ) x, b (g • x) =
+      (realMat (homologyRep g : M4)).mulVec (b x) + (fun i => (c g i : ℝ)) := by
+    intro g x
+    rw [← sub_eq_iff_eq_add', hconst g x]
+    exact funext (hc g)
+  refine ⟨⟨b, hbs, c, fun g h => ?_, hequiv⟩, hb⟩
+  apply intCast_vec_injective
+  have h1 := hequiv (g * h) UpperHalfPlane.I
+  rw [mul_smul, hequiv g, hequiv h, map_mul, Units.val_mul, realMat_mul, Matrix.mulVec_add,
+    ← Matrix.mulVec_mulVec, add_assoc] at h1
+  have h2 := add_left_cancel h1
+  change (fun i => (c (g * h) i : ℝ)) = realVec (c g + (homologyRep g : M4).mulVec (c h))
+  rw [realVec_add, ← realMat_mulVec_realVec]
+  rw [add_comm] at h2
+  exact h2.symm
+
+/-- Two smooth lifts of the same translation have the same boundary class. -/
+theorem boundaryClass_lift_independent (h k : SmoothTranslationLift)
+    (heq : ∀ b, integerLattice.mkQ (h.lift b)=integerLattice.mkQ (k.lift b)) :
+  boundaryClass h=boundaryClass k := by
+  have hmem : ∀ x, k.lift x - h.lift x ∈ integerLattice := fun x =>
+    (Submodule.Quotient.eq integerLattice).mp (heq x).symm
+  have hconst := lattice_const (fun x => k.lift x - h.lift x)
+    (k.smooth.continuous.sub h.smooth.continuous) hmem
+  set l := k.lift UpperHalfPlane.I - h.lift UpperHalfPlane.I
+  have key : (fun i => (k.cocycle a₀ i : ℝ)) - (fun i => (h.cocycle a₀ i : ℝ)) =
+      l - (realMat (homologyRep a₀ : M4)).mulVec l := by
+    have e1 := hconst (a₀ • UpperHalfPlane.I) UpperHalfPlane.I
+    rw [k.equivariant, h.equivariant] at e1
+    rw [Matrix.mulVec_sub]
+    change _ = k.lift UpperHalfPlane.I - h.lift UpperHalfPlane.I - _
+    rw [← e1]
+    abel
+  rw [homologyRep_a₀] at key
+  have h0 := congrFun key 0
+  have h1 := congrFun key 1
+  simp only [Pi.sub_apply] at h0 h1
+  have hM : ∀ v : Fin 4 → ℝ, (realMat M₀).mulVec v = M₀ℝ.mulVec v := fun v => rfl
+  rw [hM, M₀ℝ_mulVec] at h0 h1
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, sub_self] at h0 h1
+  simp only [boundaryClass, Prod.mk.injEq]
+  constructor
+  · exact_mod_cast (sub_eq_zero.mp h0).symm
+  · exact_mod_cast (sub_eq_zero.mp h1).symm
+
+/-- Integer multiples of smooth translation lifts. -/
+private def SmoothTranslationLift.zsmul (k : ℤ) (h : SmoothTranslationLift) :
+    SmoothTranslationLift where
+  lift b := (k : ℝ) • h.lift b
+  smooth := by
+    have hk : ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℝ)) ∞ (fun _ : UpperHalfPlane => (k : ℝ)) := contMDiff_const
+    exact hk.smul h.smooth
+  cocycle g := k • h.cocycle g
+  cocycle_mul g g' := by rw [h.cocycle_mul, smul_add, Matrix.mulVec_smul]
+  equivariant g b := by
+    rw [h.equivariant, smul_add, Matrix.mulVec_smul]
+    congr 1
+    funext i
+    simp
+
+/-- The action of `Γ` on `ℍ` is smooth. -/
+private theorem contMDiff_baseSmul (g : Γ) :
+    ContMDiff (𝓘(ℝ,ℂ)) (𝓘(ℝ,ℂ)) ∞ (fun b : UpperHalfPlane => g • b) := by
+  have : IsManifold (𝓘(ℝ,ℂ)) ∞ UpperHalfPlane :=
+    UpperHalfPlane.isOpenEmbedding_coe.isManifold_singleton
+  obtain ⟨m, hm⟩ := exists_sl_baseAction g
+  have he : (fun b : UpperHalfPlane => g • b) =
+      fun b => (Matrix.SpecialLinearGroup.mapGL ℝ m) • b := by
+    funext b
+    change baseAction g b = _
+    rw [hm, slToHomeo_apply]
+    rfl
+  rw [he]
+  have hc : ContMDiff (𝓘(ℂ)) (𝓘(ℂ)) ∞
+      (fun z : UpperHalfPlane => (Matrix.SpecialLinearGroup.mapGL ℝ m) • z) :=
+    UpperHalfPlane.contMDiff_smul (by simp)
+  rw [contMDiff_iff] at hc ⊢
+  exact ⟨hc.1, fun x y => (hc.2 x y).restrict_scalars ℝ⟩
+
+/-- The real monodromy representation `g ↦ A_g` on `ℝ⁴`. -/
+private def realRep : Γ →* ((Fin 4 → ℝ) ≃L[ℝ] (Fin 4 → ℝ)) where
+  toFun g := LinearEquiv.toContinuousLinearEquiv
+    (LinearEquiv.ofLinearMap (Matrix.mulVecLin (realMat (homologyRep g : M4)))
+      (Matrix.mulVecLin (realMat ((homologyRep g)⁻¹ : GL (Fin 4) ℤ)))
+      (LinearMap.ext fun x => by
+        simp [Matrix.mulVec_mulVec, ← realMat_mul, realMat_one])
+      (LinearMap.ext fun x => by
+        simp [Matrix.mulVec_mulVec, ← realMat_mul, realMat_one]))
+  map_one' := by
+    ext x i
+    change (realMat ((homologyRep 1 : GL (Fin 4) ℤ) : M4)).mulVec x i = x i
+    rw [map_one, Units.val_one, realMat_one, Matrix.one_mulVec]
+  map_mul' g h := by
+    ext x i
+    change (realMat ((homologyRep (g * h) : GL (Fin 4) ℤ) : M4)).mulVec x i =
+      (realMat (homologyRep g : M4)).mulVec ((realMat (homologyRep h : M4)).mulVec x) i
+    rw [map_mul, Units.val_mul, realMat_mul, Matrix.mulVec_mulVec]
+
+private theorem realRep_apply (g : Γ) (x : Fin 4 → ℝ) :
+    realRep g x = (realMat (homologyRep g : M4)).mulVec x := rfl
+
+/-- The prescribed value `w₁ = (0, 1, -2, 0)` of the generator cocycle at `a₁`. -/
+private def generatorValue : Λ := ![0, 1, -2, 0]
+
+/-- The affine permutation `x ↦ A₁ x + w₁` of `Λ`. -/
+private def generatorPerm₁ : Equiv.Perm Λ where
+  toFun x := A₁.mulVec x + generatorValue
+  invFun x := (A₁ ^ 2).mulVec (x - generatorValue)
+  left_inv x := by
+    change (A₁ ^ 2).mulVec (A₁.mulVec x + generatorValue - generatorValue) = x
+    rw [add_sub_cancel_right, Matrix.mulVec_mulVec, ← pow_succ, A₁_pow_three, Matrix.one_mulVec]
+  right_inv x := by
+    change A₁.mulVec ((A₁ ^ 2).mulVec (x - generatorValue)) + generatorValue = x
+    rw [Matrix.mulVec_mulVec, ← pow_succ', A₁_pow_three, Matrix.one_mulVec, sub_add_cancel]
+
+/-- The linear permutation `x ↦ A₂ x` of `Λ`. -/
+private def generatorPerm₂ : Equiv.Perm Λ where
+  toFun x := A₂.mulVec x
+  invFun x := (A₂ ^ 3).mulVec x
+  left_inv x := by
+    change (A₂ ^ 3).mulVec (A₂.mulVec x) = x
+    rw [Matrix.mulVec_mulVec, ← pow_succ, A₂_pow_four, Matrix.one_mulVec]
+  right_inv x := by
+    change A₂.mulVec ((A₂ ^ 3).mulVec x) = x
+    rw [Matrix.mulVec_mulVec, ← pow_succ', A₂_pow_four, Matrix.one_mulVec]
+
+private theorem generatorPerm₁_pow : generatorPerm₁ ^ 3 = 1 := by
+  ext x i
+  change (A₁.mulVec (A₁.mulVec (A₁.mulVec x + generatorValue) + generatorValue) +
+    generatorValue) i = x i
+  rw [A₁_mulVec_apply, A₁_mulVec_apply, A₁_mulVec_apply]
+  fin_cases i <;> simp [generatorValue] <;> ring
+
+private theorem generatorPerm₂_pow : generatorPerm₂ ^ 4 = 1 := by
+  ext x i
+  change (A₂.mulVec (A₂.mulVec (A₂.mulVec (A₂.mulVec x)))) i = x i
+  rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
+    show A₂ * A₂ * A₂ * A₂ = A₂ ^ 4 by rw [pow_succ, pow_succ, pow_succ, pow_one],
+    A₂_pow_four, Matrix.one_mulVec]
+
+/-- The affine representation of `Γ` with linear part `A_g` and `a₁ ↦ (A₁, w₁)`, `a₂ ↦ (A₂, 0)`. -/
+private def generatorAction : Γ →* Equiv.Perm Λ :=
+  Γ.lift generatorPerm₁ generatorPerm₂ generatorPerm₁_pow generatorPerm₂_pow
+
+private theorem generatorAction_apply (g : Γ) :
+    ∀ x : Λ, generatorAction g x = (homologyRep g : M4).mulVec x + generatorAction g 0 := by
+  refine gamma_induction (P := fun g => ∀ x : Λ,
+    generatorAction g x = (homologyRep g : M4).mulVec x + generatorAction g 0) ?_ ?_ ?_ ?_ g
+  · intro x
+    simp
+  · intro x
+    rw [generatorAction, Γ.lift_a₁, homologyRep_a₁, A₁gl_val]
+    change A₁.mulVec x + generatorValue = A₁.mulVec x + (A₁.mulVec 0 + generatorValue)
+    rw [Matrix.mulVec_zero, zero_add]
+  · intro x
+    rw [generatorAction, Γ.lift_a₂, homologyRep_a₂, A₂gl_val]
+    change A₂.mulVec x = A₂.mulVec x + A₂.mulVec 0
+    rw [Matrix.mulVec_zero, add_zero]
+  · intro a b ha hb x
+    rw [map_mul, Equiv.Perm.mul_apply, Equiv.Perm.mul_apply, hb x, ha, ha (generatorAction b 0),
+      map_mul, Units.val_mul, Matrix.mulVec_add, Matrix.mulVec_mulVec, add_assoc]
+
+/-- The generator of the global boundary classes. -/
+theorem boundary_generator :
+  ∃ h : SmoothTranslationLift,
+    h.cocycle a₁=![0,1,-2,0] ∧ h.cocycle a₂=0 ∧
+    h.cocycle a₀=![0,-1,1,0] ∧ boundaryClass h=(0,-1) := by
+  set c : Γ → Λ := fun g => generatorAction g 0
+  have hc : ∀ g h, c (g * h) = c g + (homologyRep g : M4).mulVec (c h) := by
+    intro g h
+    change generatorAction (g * h) 0 = _
+    rw [map_mul, Equiv.Perm.mul_apply, generatorAction_apply g, add_comm]
+  let _ : TopologicalSpace Γ := ⊥
+  have _ : DiscreteTopology Γ := ⟨rfl⟩
+  have _ : ProperSMul Γ UpperHalfPlane :=
+    (properlyDiscontinuousSMul_iff_properSMul).1 inferInstance
+  have _ : IsManifold (𝓘(ℝ,ℂ)) ∞ UpperHalfPlane :=
+    UpperHalfPlane.isOpenEmbedding_coe.isManifold_singleton
+  have _ := native_geometric_inputs.2.2.2.1
+  obtain ⟨f, hfs, hf⟩ := EquivariantAffine.smooth_section (𝓘(ℝ,ℂ)) contMDiff_baseSmul realRep
+    (fun g => fun i => (c g i : ℝ)) (fun g h => by
+      change realVec (c (g * h)) = realVec (c g) + (realMat (homologyRep g : M4)).mulVec (realVec (c h))
+      rw [hc g h, realVec_add, realMat_mulVec_realVec])
+  have h1 : c 1 = 0 := by
+    have := hc 1 1
+    rw [one_mul, map_one, Units.val_one, Matrix.one_mulVec] at this
+    simpa using this
+  have ha₁ : c a₁ = ![0,1,-2,0] := by
+    change generatorAction a₁ 0 = _
+    rw [generatorAction, Γ.lift_a₁]
+    change A₁.mulVec 0 + generatorValue = _
+    rw [Matrix.mulVec_zero, zero_add]; rfl
+  have ha₂ : c a₂ = 0 := by
+    change generatorAction a₂ 0 = _
+    rw [generatorAction, Γ.lift_a₂]
+    change A₂.mulVec 0 = 0
+    exact Matrix.mulVec_zero _
+  have ha₀ : c a₀ = ![0,-1,1,0] := by
+    have e := hc a₀ (a₁ * a₂)
+    rw [a₀, inv_mul_cancel, h1, hc, ha₁, ha₂, Matrix.mulVec_zero, add_zero,
+      ← a₀, homologyRep_a₀] at e
+    have e' : c a₀ = -M₀.mulVec ![0,1,-2,0] := eq_neg_of_add_eq_zero_left e.symm
+    rw [e']
+    funext i
+    fin_cases i <;> simp [M₀]
+  refine ⟨⟨f, hfs, c, hc, fun g b => by rw [hf, realRep_apply]⟩, ha₁, ha₂, ha₀, ?_⟩
+  simp only [boundaryClass]
+  change (c a₀ 0, c a₀ 1) = _
+  rw [ha₀]
+  rfl
+
+/-- The boundary classes of global smooth translations are exactly `0 ⊕ ℤ`. -/
+theorem global_boundary_image :
+  Set.range boundaryClass={v : ℤ × ℤ | v.1=0} := by
+  ext v
+  constructor
+  · rintro ⟨h, rfl⟩
+    have h1 : h.cocycle 1 = 0 := by
+      have := h.cocycle_mul 1 1
+      rw [one_mul, map_one, Units.val_one, Matrix.one_mulVec] at this
+      simpa using this
+    let χ : Γ →* Multiplicative ℤ :=
+      { toFun := fun g => Multiplicative.ofAdd (h.cocycle g 0)
+        map_one' := by simp [h1]
+        map_mul' := fun g g' => by
+          rw [← ofAdd_add]
+          congr 1
+          rw [h.cocycle_mul, Pi.add_apply]
+          congr 1
+          exact γ_homologyRep g (h.cocycle g') }
+    have htriv : ∀ (g : Γ) (n : ℕ), 0 < n → g ^ n = 1 → χ g = 1 := by
+      intro g n hn hg
+      have e : (χ g) ^ n = 1 := by rw [← map_pow, hg, map_one]
+      have e' : n • (Multiplicative.toAdd (χ g)) = 0 := by
+        rw [← toAdd_pow, e, toAdd_one]
+      rw [nsmul_eq_mul] at e'
+      have : Multiplicative.toAdd (χ g) = 0 :=
+        (mul_eq_zero.mp e').resolve_left (by exact_mod_cast hn.ne')
+      exact this
+    have hχ : χ = 1 := Γ.hom_ext (by rw [htriv a₁ 3 (by norm_num) a₁_pow_three]; rfl)
+      (by rw [htriv a₂ 4 (by norm_num) a₂_pow_four]; rfl)
+    have := congrArg (fun f : Γ →* Multiplicative ℤ => Multiplicative.toAdd (f a₀)) hχ
+    exact this
+  · intro hv
+    obtain ⟨h, -, -, -, hb⟩ := boundary_generator
+    refine ⟨h.zsmul (-v.2), ?_⟩
+    simp only [boundaryClass, Prod.mk.injEq] at hb
+    change (((-v.2) • h.cocycle a₀) 0, ((-v.2) • h.cocycle a₀) 1) = v
+    refine Prod.ext ?_ ?_
+    · simp only [Pi.smul_apply, smul_eq_mul, hb.1, mul_zero]
+      exact (hv : v.1 = 0).symm
+    · simp only [Pi.smul_apply, smul_eq_mul, hb.2]
+      ring
+
+/-- The fibrewise translation `(b, x) ↦ (b, x + h(b))` of `ℍ × ℝ⁴`. -/
+def liftedTranslation (h : SmoothTranslationLift) : Total 4 ≃ₜ Total 4 where
+  toFun p := (p.1, p.2 + h.lift p.1)
+  invFun p := (p.1, p.2 - h.lift p.1)
+  left_inv p := by simp
+  right_inv p := by simp
+  continuous_toFun := continuous_fst.prodMk
+    (continuous_snd.add (h.smooth.continuous.comp continuous_fst))
+  continuous_invFun := continuous_fst.prodMk
+    (continuous_snd.sub (h.smooth.continuous.comp continuous_fst))
+
+theorem liftedTranslation_apply (h : SmoothTranslationLift) (b : UpperHalfPlane) (x : Fin 4 → ℝ) :
+  liftedTranslation h (b,x)=(b,x+h.lift b) := rfl
+
+private theorem liftedTranslation_symm (h : SmoothTranslationLift) :
+    (liftedTranslation h).symm = liftedTranslation (h.zsmul (-1)) := by
+  refine Homeomorph.ext fun p => Prod.ext rfl ?_
+  change p.2 - h.lift p.1 = p.2 + ((-1 : ℤ) : ℝ) • h.lift p.1
+  rw [Int.cast_neg, Int.cast_one, neg_one_smul, sub_eq_add_neg]
+
+private theorem liftedTranslation_translation (h : SmoothTranslationLift) (l : Fin 4 → ℤ) :
+    liftedTranslation h * translationHomeo l * (liftedTranslation h)⁻¹ = translationHomeo l := by
+  refine Homeomorph.ext fun p => Prod.ext rfl ?_
+  change p.2 - h.lift p.1 + realVec l + h.lift p.1 = p.2 + realVec l
+  abel
+
+/-- The global translation conjugates the finite lifts to their translates by the cocycle
+values, and these translates still satisfy the finite relations. -/
+theorem global_translation_finite_lifts (r₁ r₂ : ℤ) (h : SmoothTranslationLift) :
+  liftedTranslation h * (residueData r₁ r₂).liftHomeo₁ * (liftedTranslation h)⁻¹=
+    translationHomeo (h.cocycle a₁) * (residueData r₁ r₂).liftHomeo₁ ∧
+  liftedTranslation h * (residueData r₁ r₂).liftHomeo₂ * (liftedTranslation h)⁻¹=
+    translationHomeo (h.cocycle a₂) * (residueData r₁ r₂).liftHomeo₂ ∧
+  (translationHomeo (h.cocycle a₁) * (residueData r₁ r₂).liftHomeo₁)^3=
+    translationHomeo (fillingVector 0 r₁) ∧
+  (translationHomeo (h.cocycle a₂) * (residueData r₁ r₂).liftHomeo₂)^4=
+    translationHomeo (fillingVector 1 r₂) := by
+  have e₁ : liftedTranslation h * (residueData r₁ r₂).liftHomeo₁ * (liftedTranslation h)⁻¹ =
+      translationHomeo (h.cocycle a₁) * (residueData r₁ r₂).liftHomeo₁ := by
+    refine Homeomorph.ext fun p => Prod.ext rfl ?_
+    have he := h.equivariant a₁ p.1
+    rw [homologyRep_a₁, A₁gl_val] at he
+    change (realMat A₁).mulVec (p.2 - h.lift p.1) + (residueData r₁ r₂).shift₁ +
+        h.lift (a₁ • p.1) = (realMat A₁).mulVec p.2 + (residueData r₁ r₂).shift₁ + realVec (h.cocycle a₁)
+    rw [he, Matrix.mulVec_sub]
+    change _ = _ + _ + (fun i => (h.cocycle a₁ i : ℝ))
+    abel
+  have e₂ : liftedTranslation h * (residueData r₁ r₂).liftHomeo₂ * (liftedTranslation h)⁻¹ =
+      translationHomeo (h.cocycle a₂) * (residueData r₁ r₂).liftHomeo₂ := by
+    refine Homeomorph.ext fun p => Prod.ext rfl ?_
+    have he := h.equivariant a₂ p.1
+    rw [homologyRep_a₂, A₂gl_val] at he
+    change (realMat A₂).mulVec (p.2 - h.lift p.1) + (residueData r₁ r₂).shift₂ +
+        h.lift (a₂ • p.1) = (realMat A₂).mulVec p.2 + (residueData r₁ r₂).shift₂ + realVec (h.cocycle a₂)
+    rw [he, Matrix.mulVec_sub]
+    change _ = _ + _ + (fun i => (h.cocycle a₂ i : ℝ))
+    abel
+  refine ⟨e₁, e₂, ?_, ?_⟩
+  · rw [← e₁, conj_pow, LatticeData.liftHomeo₁_pow_three, liftedTranslation_translation]
+    rfl
+  · rw [← e₂, conj_pow, LatticeData.liftHomeo₂_pow_four, liftedTranslation_translation]
+    rfl
+
+private theorem liftedTranslation_conj (r₁ r₂ : ℤ) (h : SmoothTranslationLift)
+    {g : Total 4 ≃ₜ Total 4} (hg : g ∈ (residueData r₁ r₂).DeckGroup) :
+    liftedTranslation h * g * (liftedTranslation h)⁻¹ ∈ (residueData r₁ r₂).DeckGroup := by
+  set Φ := liftedTranslation h
+  obtain ⟨e₁, e₂, -, -⟩ := global_translation_finite_lifts r₁ r₂ h
+  induction hg using Subgroup.closure_induction with
+  | mem x hx =>
+    rcases hx with ⟨l, rfl⟩ | hx
+    · rw [liftedTranslation_translation]
+      exact (residueData r₁ r₂).translationHomeo_mem l
+    · rcases hx with rfl | hx
+      · rw [e₁]
+        exact mul_mem ((residueData r₁ r₂).translationHomeo_mem _)
+          (residueData r₁ r₂).liftHomeo₁_mem
+      · rw [Set.mem_singleton_iff] at hx
+        subst hx
+        rw [e₂]
+        exact mul_mem ((residueData r₁ r₂).translationHomeo_mem _)
+          (residueData r₁ r₂).liftHomeo₂_mem
+  | one => simp
+  | mul x y _ _ hx hy =>
+    have : Φ * (x * y) * Φ⁻¹ = (Φ * x * Φ⁻¹) * (Φ * y * Φ⁻¹) := by group
+    rw [this]
+    exact mul_mem hx hy
+  | inv x _ hx =>
+    have : Φ * x⁻¹ * Φ⁻¹ = (Φ * x * Φ⁻¹)⁻¹ := by group
+    rw [this]
+    exact inv_mem hx
+
+/-- The first coordinate `(b, x) ↦ b` of `ℍ × ℝ⁴` is smooth. -/
+private theorem contMDiff_total_fst :
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ℂ)) ∞ (fun p : Total 4 => p.1) := by
+  intro p
+  refine contMDiffAt_iff_target.mpr ⟨continuous_fst.continuousAt, ?_⟩
+  have h : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ℂ)) ∞ (fun q : Total 4 => totalChart q 0) :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℂ) 0).contDiff.contMDiff.comp
+      contMDiff_totalChart
+  exact h p
+
+private theorem contMDiff_liftedTranslation (h : SmoothTranslationLift) :
+    ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞ (liftedTranslation h) := by
+  rw [contMDiff_into_total_iff]
+  have h0 : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ℂ)) ∞ (fun q : Total 4 => totalChart q 0) :=
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℂ) 0).contDiff.contMDiff.comp
+      contMDiff_totalChart
+  have h12 : ContMDiff (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,Fin 4 → ℝ)) ∞ (fun q : Total 4 => q.2) := by
+    refine ((fibreEquiv.symm.contDiff.comp ((contDiff_apply ℝ ℂ 1).prodMk
+      (contDiff_apply ℝ ℂ 2))).contMDiff.comp contMDiff_totalChart).congr fun q => ?_
+    change q.2 = fibreEquiv.symm ((fibreEquiv q.2).1, (fibreEquiv q.2).2)
+    rw [Prod.mk.eta, ContinuousLinearEquiv.symm_apply_apply]
+  have hl := h.smooth.comp contMDiff_total_fst
+  have := tripleEquiv.contDiff.contMDiff.comp (h0.prodMk_space
+    (fibreEquiv.contDiff.contMDiff.comp (h12.add hl)))
+  exact this
+
+/-- The global translation of the residue open center by a smooth translation lift. -/
+def globalTranslation (r₁ r₂ : ℤ) (h : SmoothTranslationLift) :
+  (residueData r₁ r₂).OpenCenter ≃ₘ^∞⟮𝓘(ℝ,ModelSpace),𝓘(ℝ,ModelSpace)⟯
+    (residueData r₁ r₂).OpenCenter :=
+  { toFun := quotMap (residueData r₁ r₂) (residueData r₁ r₂) (liftedTranslation h)
+      fun _ hg => liftedTranslation_conj r₁ r₂ h hg
+    invFun := quotMap (residueData r₁ r₂) (residueData r₁ r₂) (liftedTranslation (h.zsmul (-1)))
+      fun _ hg => liftedTranslation_conj r₁ r₂ (h.zsmul (-1)) hg
+    left_inv x := by
+      induction x using Quotient.inductionOn' with
+      | h p =>
+        change (residueData r₁ r₂).openCenterMk
+          (liftedTranslation (h.zsmul (-1)) (liftedTranslation h p)) = _
+        rw [← liftedTranslation_symm, Homeomorph.symm_apply_apply]
+        rfl
+    right_inv x := by
+      induction x using Quotient.inductionOn' with
+      | h p =>
+        change (residueData r₁ r₂).openCenterMk
+          (liftedTranslation h (liftedTranslation (h.zsmul (-1)) p)) = _
+        rw [← liftedTranslation_symm, Homeomorph.apply_symm_apply]
+        rfl
+    contMDiff_toFun := contMDiff_quotMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _
+      (contMDiff_liftedTranslation h) fun _ hg => liftedTranslation_conj r₁ r₂ h hg
+    contMDiff_invFun := contMDiff_quotMap (residueHypotheses r₁ r₂).isQuotientCoveringMap
+      (residueHypotheses r₁ r₂).isQuotientCoveringMap (residue_deck_smooth _ _) _
+      (contMDiff_liftedTranslation _) fun _ hg => liftedTranslation_conj r₁ r₂ (h.zsmul (-1)) hg }
+
+theorem globalTranslation_point (r₁ r₂ : ℤ) (h : SmoothTranslationLift) (b : UpperHalfPlane) (x : Fin 4 → ℝ) :
+  globalTranslation r₁ r₂ h ((residueData r₁ r₂).openCenterMk (b,x))=
+    (residueData r₁ r₂).openCenterMk (b,x+h.lift b) := rfl
 
 end Center.Native.Algebra.SmoothFillingGauge

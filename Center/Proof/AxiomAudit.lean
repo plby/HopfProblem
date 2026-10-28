@@ -2603,3 +2603,40 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_collar
 #check @Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
 #print axioms Center.Native.Algebra.SmoothFillingGauge.finite_lift_exact_annulus
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B37) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryClass
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryClass
+#check @Center.Native.Algebra.SmoothFillingGauge.boundaryClass_lift_independent
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundaryClass_lift_independent
+#check @Center.Native.Algebra.SmoothFillingGauge.boundary_generator
+#print axioms Center.Native.Algebra.SmoothFillingGauge.boundary_generator
+#check @Center.Native.Algebra.SmoothFillingGauge.globalTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.globalTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.globalTranslation_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.globalTranslation_point
+#check @Center.Native.Algebra.SmoothFillingGauge.global_boundary_image
+#print axioms Center.Native.Algebra.SmoothFillingGauge.global_boundary_image
+#check @Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts
+#print axioms Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts
+#check @Center.Native.Algebra.SmoothFillingGauge.lift_smooth_torus_translation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.lift_smooth_torus_translation
+#check @Center.Native.Algebra.SmoothFillingGauge.liftedTranslation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.liftedTranslation
+#check @Center.Native.Algebra.SmoothFillingGauge.liftedTranslation_apply
+#print axioms Center.Native.Algebra.SmoothFillingGauge.liftedTranslation_apply
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle_mul
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.cocycle_mul
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.equivariant
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.equivariant
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.lift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.lift
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.mk
+#check @Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.SmoothTranslationLift.smooth
