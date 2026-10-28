@@ -219,9 +219,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
   `NativeAttachment`, completion atlas and spec, `native_attachment_exists`; public helpers
   listed in the receipt.
 
+- C5-N21a: commit "feat(Lib): supported scalar change of the collar radius",
+  `Collar.supported_scalar_homeomorph`.
+
 ### In progress
 
-- C5-N21a/N21b (FREE; scratch proofs checked), then N21c, N21d, N22.
+- C5-N21b (FREE; scratch proof checked), then N21c, N21d, N22.
 
 ### Next
 

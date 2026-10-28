@@ -4,6 +4,7 @@ import Lib.Topology.Homotopy.RelativeDiskLifting
 import Lib.Topology.Dimension.CubeBoundaryThree
 import Lib.Topology.Dimension.CubeBoundaryThreeLebesgue
 import Lib.AlgebraicTopology.SingularHomology.TorusExterior
+import Lib.Topology.Collar.Scalar
 
 /-!
 # Per-export axiom audit for the reusable library
@@ -17048,3 +17049,7 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.tubeChart_source
 #check @ComplexGeometry.CuspFilling.tubeChart_holomorphic
 #print axioms ComplexGeometry.CuspFilling.tubeChart_holomorphic
+
+/-! ## `Lib.Topology.Collar.Scalar` (C5-N21a) -/
+#check @Collar.supported_scalar_homeomorph
+#print axioms Collar.supported_scalar_homeomorph

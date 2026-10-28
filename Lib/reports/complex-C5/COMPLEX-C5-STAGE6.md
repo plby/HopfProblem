@@ -3021,3 +3021,13 @@ the six lines moved into the import block, unchanged.
   successfully (9115 jobs).` No warning in the module. Comprehensive build
   `Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` — 10181 jobs; all 9867
   axiom lines within `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N21a — Supported scalar interval homeomorphism
+
+- Destination: new `Lib/Topology/Collar/Scalar.lean` (legacy; recorded Mathlib imports only).
+- Output: `Collar.supported_scalar_homeomorph`, verbatim. Witness: the piecewise extension `φ` on
+  `(0, a]`, affine from `(a, φ a)` to `(b, b)`, identity beyond `b`; strictly increasing and onto
+  `(0, 1)` (intermediate values of `φ` on `[ε, a]` with `φ ε` below the target, by the limit at
+  zero), hence an order isomorphism, hence a homeomorphism.
+- Focused check: `lake.sh build Lib.Topology.Collar.Scalar` — `Build completed successfully (1559 jobs).`
+  `lake.sh build Lib Lib.AxiomAudit` — 9703 jobs. Axioms: `[propext, Classical.choice, Quot.sound]`.
