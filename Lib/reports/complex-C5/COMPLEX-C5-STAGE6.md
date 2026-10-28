@@ -2775,3 +2775,127 @@ Logs: `/home/goblin/seats/stage6-complex-C5-3/scratch/gate-comprehensive.log`,
 `gate-chain.log`, `closure-hopf.log`, `closure-lcp.log`.
 Model and effort: codex (xhigh). Emotional state: +60 — steady, with the unfinished
 proof obligations explicitly separated from the checked constructions.
+
+## Resumed 2026-10-29 (fourth seat: N20)
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-4` from `f627782d`
+(= `47912cd6` plus the two receipt/progress checkpoints `08ebbd57`, `f627782d`; `git diff
+47912cd6 f627782d` touches only `Lib/reports/complex-C5/*`). Scope: C5-N20 only; N21 stays
+retired (C08 §3), N16 and the blocked nodes untouched.
+
+### Contract check
+
+- `.before` ledger (`/home/goblin/seats/recert-downstream-C3-K6-amend/…LEDGER.md.before`):
+  SHA-256 `e2d5b6667cdbdf61d8b8316a2291efccb79538160c89c4370951879becb9aede` (the reviewed hash).
+- Current ledger (`/home/goblin/s6-notes/S6-W1-W4/…LEDGER.md`): SHA-256
+  `d13bf2910d9c722a316334baf2e0b637044a4c32faac66f4ab2643d0ff7c49ce`.
+- N20 record (`### N20` to `### N21`): `.before` `dcf92cae97467b9f1dc0d56090bf7a178327f06c7a36af81fcdac3f6d6376554`,
+  current `dcb9ca5404e7cc201c244178d9b1c689bcf3ab8d517d19b4cc36c419fbef97fe`. **Not byte-identical**:
+  the only differences are the two textbook line references (`T P027, lines 292–297` → `300–305`,
+  `T P008a, lines 111–122` → `115–126`), in the `source:` line and in the "full decomposition
+  coordinate" paragraph (the textbook was renumbered: P027 now starts at line 300). Signature,
+  representation, dependencies, outputs and focused check are byte-identical; the §4 `## N20` block
+  is byte-identical. This is the difference the third seat recorded; I treated it as non-contract
+  and proceeded (flagged for the coordinator).
+- Frozen signatures compared textually (whitespace-normalized; `by sorry` placeholders replaced by
+  their proofs `by constructor <;> linarith` resp. the `ToricOpen` membership): `CrossingAt`,
+  `realPeriodPoint`, `relative_filled_deformation` all equal. No binder is forced by a body.
+
+### C5-N20 — Relative filled deformation at common height
+
+Commit `e4d5133b` (one boundary commit). Outputs (`Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`,
+namespace `ComplexGeometry.CuspFilling`): `CrossingAt`, `realPeriodPoint`,
+`relative_filled_deformation`. Registered in `Lib.lean`, probed in `Lib/AxiomAudit.lean`.
+
+Proof. The canonical smooth joint quotient of the tube × open parameter interval is built from the
+given filling (`FillingData.coherent_joint`; third-seat material, adopted), its fibres are the
+filled quotients with the given atlases (`filledFibreHomeomorph_smooth`), `endpoint_comparison`
+wraps K5 `endpoint_transport`. New in this seat:
+- the annular velocity `annularVelocity` (third seat) on the open set of dense-torus coordinates ×
+  parameter in `((Fin g → ℂ) × ℂ) × ℝ`, mapped to the joint quotient by `torusProjection`, which is
+  smooth there (`torusProjection_smooth`) and has smooth local sections (`torusProjection_section`,
+  from the local inverses of `jointProjection` and of the dense-torus local biholomorphism);
+- invariance: two coordinate points with the same image differ by the corrected action
+  `torusDeck` (`torusProjection_eq`, via `correctedAction_dense_formula` and `dense_injective`);
+  the velocity is `torusDeck`-equivariant (`torusDeck_velocity`: differentiate the covariance of the
+  finite transport, third seat's `toricTransport_covariant`, at `b = a`);
+- `descend_on`: an invariant field on an open subset of a vector space descends through a map with
+  smooth local sections to a smooth field on the image; `annular_field`: on `{h ≠ 0}` the descended
+  field `W` is smooth with `dp(W) = 1`, `dh(W) = 0`;
+- K5 `relative_field` with `Omega = {q ≠ 0}` extends `W` from a neighbourhood `U` of the annulus;
+- `curve_eq_one`: an integral curve on `[0,1]` (what K5 returns) and one on an open interval around
+  `[0,1]`, agreeing at `0`, agree at `1` (two-sided derivative at `0` by gluing, open-interval
+  uniqueness on `(-η,1)`, continuity at `1`);
+- the explicit curve `a ↦ torusProjection (realCoverPoint a ζ n m)` is an integral curve of `W`, hence
+  of `V`, on `(-ε, 1+ε)`; so `D (realPeriodPoint 0 ζ n m) = realPeriodPoint 1 ζ n m`.
+
+Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.RelativeDeformation` —
+`Build completed successfully (8793 jobs).`, no warning in the new module. Axioms:
+
+```text
+'ComplexGeometry.CuspFilling.CrossingAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexGeometry.CuspFilling.realPeriodPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComplexGeometry.CuspFilling.relative_filled_deformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The six new public helpers below have the same axiom line.
+
+### Actual supplier signatures (fourth seat)
+
+57 `#check @` lines (the 38 interface/prerequisite names of the N20 record and 19 K5/C5 suppliers
+the proof uses), all resolve: `SUPPLIER-SIGNATURES.md`, section "Resumed 2026-10-29 (fourth seat:
+N20)". No supplier/API mismatch.
+
+### Returns and supplier waits (fourth seat)
+
+None.
+
+### Final check (fourth seat)
+
+At `e4d5133b`, wrapper `/home/goblin/seats/stage6-complex-C5-4/lake.sh`, one build at a time, no
+package change:
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10136 jobs).` (baseline 10135 + the new module). 8942
+  dependency-on-axioms lines, all within `[propext, Classical.choice, Quot.sound]` (baseline 8933 +
+  9 new probes); 42 probes without axioms; no `sorry` warning.
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9731 jobs).`
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: files in `Lib` importing `Shared|Hopf|Center|W4W1`: 0; `Shared` importing
+  `Hopf|Center`: 0; `Center` importing `Hopf`: 0; `Hopf/` changes: 0.
+- `git diff --check f627782d HEAD` — clean. No `sorry`/`axiom`/`opaque`/`native_decide`/
+  `maxHeartbeats` in the changed Lean files.
+
+Closure lines (`scripts/closure_count.lean`):
+
+```text
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Hopf
+closure of Center.Native.mathoverflow_1973_of_native: 103200 constants, 0 from modules with prefix Shared.Proof.LCP
+closure of ComplexGeometry.CuspFilling.relative_filled_deformation: 68283 constants, 0 from modules with prefix Hopf
+closure of ComplexGeometry.CuspFilling.relative_filled_deformation: 68283 constants, 0 from modules with prefix Shared.Proof.LCP
+```
+
+The native closure is unchanged (N20 has no consumer at this head: N22 waits on the N16 return).
+
+### For the ledger (fourth seat)
+
+- New public helpers consumed by `RelativeDeformation.lean` (probed in the audit):
+  `ComplexGeometry.CuspFilling.jointProjection`, `FillingData.coherent_joint` (`Filling.lean`, new;
+  the private joint-chart constructions are factored through `openMk_covering_of_action`,
+  `jointChartsOfCovering`, `joint_product_charts_of_covering`, original private names kept);
+  `denseTorusPoint_localBiholomorphic` (`Uniformization.lean`, new), `toricHeight_dense`,
+  `exists_dense`, `dense_injective` (`Uniformization.lean`, previously private, now public). All other
+  helpers of the new file are private.
+- Import added to the recorded list: `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` (K5
+  `relative_field`, `endpoint_transport`, `Family`, `Fibre`). The recorded imports
+  `Lib.Geometry.Manifold.Flow.SmoothDependence` and `Mathlib.Geometry.Manifold.PartitionOfUnity`
+  are kept as recorded; they are implied by the others (the file compiles without them).
+- Recorded hypothesis not needed by the proof (signature kept): `hs : s < ρ`.
+- The N20 record's textbook line references differ between the `.before` and current ledgers (see
+  "Contract check").
+
+### For the owner (fourth seat)
+
+N20 is proved as recorded. Nothing to decide.
+
+Emotional state: +85 — the descent went through cleanly once the field lived on a vector space.

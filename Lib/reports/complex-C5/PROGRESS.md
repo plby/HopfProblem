@@ -161,3 +161,35 @@ sources equal `08ebbd57`; no N20 boundary commit or closure is claimed.
 - `relative_filled_deformation` is absent; its requested closure line cannot be
   produced. Earlier N16 returns and later amendments are outside this seat's
   scope and are not adjudicated here.
+
+## Resumed 2026-10-29 (fourth seat: N20)
+
+Model: Claude Opus 5.5, effort high. Branch `seat/stage6-complex-C5-4` from `f627782d`.
+This section supersedes the third seat's "Next" list.
+
+### Done
+
+- C5-N20: `e4d5133b`, 3 outputs (`CrossingAt`, `realPeriodPoint`, `relative_filled_deformation`)
+  in `Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`; the checked prefix of `N20-PREFIX.md`
+  is adopted there (dead scratch helpers dropped). Focused check, comprehensive gate (10136 jobs),
+  chain (9731 jobs), census, isolation, `git diff --check f627782d HEAD`: all pass.
+- Closures: `Center.Native.mathoverflow_1973_of_native` 103200 / 0 / 0 (unchanged);
+  `relative_filled_deformation` 68283 / 0 / 0.
+- Receipt: `COMPLEX-C5-STAGE6.md`, section "Resumed 2026-10-29 (fourth seat: N20)"; supplier
+  types in `SUPPLIER-SIGNATURES.md`.
+
+### In progress
+
+- Nothing.
+
+### Next
+
+- Coordinator: merge `seat/stage6-complex-C5-4` (it predates the review fixes of the landed C5
+  partial packet at `75911a9e`; the only overlapping files are `Filling.lean`,
+  `Uniformization.lean`, `Lib.lean`, `Lib/AxiomAudit.lean` and the reports).
+- After the N16 restatement: N16, N22 (consumes N20), N24, N28, N31, N32, N38, N39, native
+  application; N21 stays retired (C08).
+
+### Blocked
+
+- Unchanged: the N16 return and its dependents.

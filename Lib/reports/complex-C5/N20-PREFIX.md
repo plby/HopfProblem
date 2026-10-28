@@ -1,5 +1,10 @@
 # Checked relative deformation constructions
 
+Superseded 2026-10-29 (fourth seat): this material is in the library at `e4d5133b`
+(`Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`, with the supplier patch applied to
+`Filling.lean` and `Uniformization.lean`); the archive below is kept as the record of the
+third seat's checked prefix.
+
 Resumed 2026-10-29 (third seat: N20; N21 retired by C08).
 Model and effort: codex (xhigh).
 
