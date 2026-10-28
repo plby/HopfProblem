@@ -119,3 +119,34 @@ The earlier Done/Next/Blocked sections above are the historical packet state.
 ### Blocked
 
 - None. No new Stage-5 return, owner proposal or hypothesis. The old N35 return is resolved.
+
+
+## Amendment 2026-10-29 (N46 retired) — seat/stage6-algebra-K6-N46-retire
+
+Base `281aeca4`; ledger `c79b2a1c6bec9d86f60e2713a8f930c234a298bdaddaafaf4be891a77f59d9f8`
+(verified). Brief `/home/goblin/seats/briefs/stage6-algebra-K6-N46-retire.md`.
+The sections above are the historical packet states. Status: **complete**.
+
+### Done
+
+- Item 1: `section N46` (`Covering.lean:3432–4552` at `281aeca4`, SHA-256 `e13f9112…`, byte-equal)
+  moved to `Unused/Geometry/Complex/Surface/PeripheralPresentation.lean`, preceded by verbatim
+  copies of the four private helpers (242–255, 519–538, 2386–2393, 2788–2791); originals live.
+  Registered in `Unused.lean`; audit pair moved there from `Lib/AxiomAudit.lean`. Focused build
+  9468 jobs, standard axioms. Commit `4e7cf00f`.
+- Item 2: receipt section "Amendment packet 2026-10-29 (N46 retired)" in `ALGEBRA-K6-STAGE6.md`.
+  Comprehensive gate 10178 jobs, chain 9756, auxiliary audits 9999; census `38 <= 1648`;
+  isolation empty; diff check clean; closures 103200/0/0, 82474/0/0, 72980/0/0 (unchanged).
+  Commit: the commit "Record the archived peripheral normal closure theorem".
+
+### In progress
+
+- None.
+
+### Next
+
+- Coordinator integration; K7/K8 documentary recertification with their owners.
+
+### Blocked
+
+- None.

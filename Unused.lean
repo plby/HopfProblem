@@ -35,6 +35,7 @@ import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
 import Unused.Geometry.Complex.Surface.RealValued
 import Unused.Geometry.Complex.Surface.DifferentialRatio
+import Unused.Geometry.Complex.Surface.PeripheralPresentation
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
 import Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Unused.Topology.Collar.Extension
@@ -152,6 +153,12 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 * `Unused.Geometry.Complex.Surface.DifferentialRatio`: the chain rule for ratios of differentials,
   the final section of `Lib.Geometry.Complex.Surface.DifferentialRatio` moved verbatim; the native
   differential ratio is identified by uniqueness instead (same receipt).
+* `Unused.Geometry.Complex.Surface.PeripheralPresentation`: the normal closure of the finite
+  peripheral powers and the free-product presentation of the group of a plane with two cone
+  points, a section of `Lib.Geometry.Complex.Surface.Covering` moved verbatim with its private
+  helpers (and verbatim copies of four private lemmas of that file); the native group is
+  the free product by definition (receipt `Lib/reports/algebra-K6/ALGEBRA-K6-STAGE6.md`,
+  "Amendment packet 2026-10-29 (N46 retired)").
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -174,3 +181,6 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 
 #check @ComplexGeometry.differentialRatio_chain
 #print axioms ComplexGeometry.differentialRatio_chain
+
+#check @RiemannSurface.peripheral_normal_closure
+#print axioms RiemannSurface.peripheral_normal_closure

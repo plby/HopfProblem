@@ -938,3 +938,106 @@ containing this completion section, `Share graph matrix identities and preserve 
 The only untracked seat input is `SEAT.md`, intentionally uncommitted.
 
 Model and effort: codex (GPT-6), xhigh. Emotional state: +85 — complete and verified.
+
+## Amendment packet 2026-10-29 (N46 retired)
+
+Model: Claude Opus 5.5, high effort. Branch `seat/stage6-algebra-K6-N46-retire` from `281aeca4`.
+Frozen ledger `LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md` SHA-256
+`c79b2a1c6bec9d86f60e2713a8f930c234a298bdaddaafaf4be891a77f59d9f8` (verified); worklist: its
+RETIRED N46 record, the retirement receipt §5 with its freeze corrections, and the final GO of the
+ledger review. `Covering.lean` at `281aeca4` has SHA-256 `eeffaec3…ed660`; the section
+`3432–4552` has SHA-256 `e13f911263fbc78069b80e379c2add7642b0ae17396dcfc4b5f6f20854c9d45b`, as
+recorded.
+
+### Item 1 — the move (commit `4e7cf00f`)
+
+- `Unused/Geometry/Complex/Surface/PeripheralPresentation.lean`: imports
+  `Lib.Geometry.Complex.Surface.Covering`; the source's `noncomputable section`, universes
+  `u v w w' h s t`, `open Set Function Topology Manifold`, scopes
+  `ContDiff ComplexConjugate Matrix Matrix.Norms.Elementwise`, `autoImplicit false`, namespace
+  `RiemannSurface` with `open HolomorphicGraph PuncturedDisc`. Then, outside any variable
+  context, verbatim copies of the four private helpers, the originals staying private and live in
+  `Covering.lean`: `punctured_ball_isPathConnected` (242–255), `ball_image_simply` (519–538, with
+  its docstring), `planePath` (2386–2393, with its docstring), `quotient_symm_symm'` (2788–2791).
+  Line 257 (`omit … in` of `exists_coordinate_disc`) is not copied. Then `section N46 … end N46`
+  verbatim, and `end RiemannSurface`.
+- Byte checks against `git show 281aeca4:…/Covering.lean`: the section text occurs in the archive
+  with the recorded SHA-256; each of the four helper ranges occurs verbatim; the new `Covering.lean`
+  equals the old one with lines 3432–4553 removed (the section and the one blank separator line
+  after it, so that `end N45` and `end RiemannSurface` stay one blank line apart). The enclosing
+  `end RiemannSurface` and `HolomorphicCover.pointed_lift` stay.
+- Moved names (23; one public, 22 private, none renamed or promoted): `vanKampen_kernel`,
+  `vanKampen_surjective`, `zSet`, `mem_zSet`, `zSet_pathConnected`, `zIncl`,
+  `basepointChange_mk`, `fill_point`, `loops_normally_generated`, `lift_stays`,
+  `pdisc_loop_conj`, `circle_mem`, `circlePath`, `circlePath_apply`, `circles_conj`,
+  `deck_homeomorph_comp`, `zmodHom`, `zmodHom_one`, `multiplicative_zmod_ext`,
+  `coprodQuotientEquiv`, `rotation_disc`, `cone_order`, `peripheral_normal_closure`.
+- Consumer census after the move (`git grep -w -F` over `Lib Shared Center W4W1`, excluding
+  audits and `.md`): zero hits for 21 names; `circlePath` hits only the unrelated private
+  `SingularHomology.ProjectiveLineCylinder.circlePath`; `peripheral_normal_closure` hits only the
+  historical K7 signature transcripts `Lib/reports/algebra-K7/{N47_,}SUPPLIER_SIGNATURES.txt`.
+- `Unused.lean`: `import Unused.Geometry.Complex.Surface.PeripheralPresentation`, an index entry,
+  and the audit pair `#check @RiemannSurface.peripheral_normal_closure` /
+  `#print axioms RiemannSurface.peripheral_normal_closure` (the archive's only public name). Both
+  commands and their now empty heading comment are removed from `Lib/AxiomAudit.lean`
+  (old lines 16617–16619).
+- Focused build `lake.sh build Unused.Geometry.Complex.Surface.PeripheralPresentation
+  Lib.Geometry.Complex.Surface.Covering Lib.Geometry.Complex.Surface.MeridianEndpoint
+  Center.Native.Algebra.PeriodConvention Center.Native.Algebra.ThetaRecognition Unused` →
+  `Build completed successfully (9468 jobs).` The archive builds with no warning;
+  `'RiemannSurface.peripheral_normal_closure' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+
+### Line accounting
+
+| | Lines |
+|---|---:|
+| removed from `Lib/Geometry/Complex/Surface/Covering.lean` | 1122 (1121 section + 1 blank) |
+| removed from `Lib/AxiomAudit.lean` | 3 (2 commands + 1 heading) |
+| archive `PeripheralPresentation.lean`, total | 1204 |
+| of which the moved section | 1121 |
+| of which helper copies (44 declaration lines + 2 docstrings) | 46 |
+| of which header, module docstring, context, separators, `end` | 37 |
+| added to `Unused.lean` (import 1, index 6, audit 3) | 10 |
+
+Active Lib loses 1125 lines; the repository gains 1214 − 1125 = +89 lines net (overhead 46 + 37
++ 10 = 93 beyond the moved section, minus the 4 dropped blank/heading lines), within the recorded
+70–100. Zero charged proof lines change.
+
+### Comprehensive gate and closure lines
+
+All through the guarded wrapper with the git triple exported, sequentially (runner
+`/home/goblin/.claude/jobs/06995e68/tmp/stage6-K6-N46/gates.sh`).
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10178 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9756 jobs).`
+  Only the sanctioned `Challenge.lean:42:8` admission warning.
+- `lake.sh build Shared.Proof.AxiomAudit S6.AxiomAudit W4W1.AxiomAudit` →
+  `Build completed successfully (9999 jobs).`
+- Axiom reports: comprehensive 9481 × the three standard axioms, 265 × `[propext, Quot.sound]`,
+  57 × `[propext]`, 5 × `[Quot.sound]`, 42 axiom-free; auxiliary 2734 / 53 / 15 /
+  1 × `[propext, Classical.choice]`, 14 axiom-free. Every list within
+  `[propext, Classical.choice, Quot.sound]`; zero `sorryAx`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: no `Shared`/`Hopf`/`Center`/`W4W1`/`Unused` import in Lib, no `Hopf`/`Center`/`Unused`
+  import in Shared, no `Hopf`/`Unused` import in Center; no `Unused` import outside `Unused/` and
+  `Unused.lean`; nothing under `Hopf/` or `Shared/` changed; no `sorry`/`axiom`/`opaque`/
+  `native_decide` in the archive.
+- `git diff --check 281aeca4 HEAD`: clean.
+
+Closure (`lake.sh env lean --run scripts/closure_count.lean`; total / `Shared.Proof.LCP` / `Hopf`):
+
+| Declaration | Before | After |
+|---|---:|---:|
+| `Center.Native.mathoverflow_1973_of_native` (module `W4W1.NativeCircuit`) | 103200 / 0 / 0 | 103200 / 0 / 0 |
+| `Center.Native.PeriodConvention.nativePeriodConventionDictionary` | 82474 / 0 / 0 | 82474 / 0 / 0 |
+| `Center.Native.PeriodConvention.marked_regular_meridians` | 72980 / 0 / 0 | 72980 / 0 / 0 |
+
+Unchanged, as expected: none of the 23 declarations lies in these closures (they still build
+from the retained N39/N45/N57 and the K7 local endpoint theorem).
+
+### Completion
+
+Both items complete; no Stage-5 return, no new hypothesis, no public statement changed. The K7/K8
+documentary recertifications of the ledger review's final GO §5 stay with their owners. Commits:
+item 1 `4e7cf00f`; item 2 the commit containing this section.
