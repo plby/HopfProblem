@@ -185,6 +185,7 @@ import Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
+import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration
 import Lib.Geometry.Complex.Atlas
 import Lib.Geometry.Complex.Quotient
 import Lib.Geometry.Complex.Gluing

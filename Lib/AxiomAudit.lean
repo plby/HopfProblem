@@ -16433,3 +16433,8 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.quotient_laws
 #check @JacobiTheta.reciprocal_laws
 #print axioms JacobiTheta.reciprocal_laws
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N13) -/
+#check @Elliptic.cosecant_partial_fractions
+#print axioms Elliptic.cosecant_partial_fractions
+#check @Elliptic.integer_inverse_square_sum
+#print axioms Elliptic.integer_inverse_square_sum
