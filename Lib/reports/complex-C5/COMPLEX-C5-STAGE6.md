@@ -58,3 +58,25 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
 - Focused check: `lake.sh build Center.Native.Complex.CuspTopology` — `Build completed successfully (9006 jobs).`
 - Axioms: within `[propext, Classical.choice, Quot.sound]`. Registered in `Center.lean`, probed
   in `Center/Proof/AxiomAudit.lean`.
+- Commit: `dff60f35`.
+
+### C5-N03 — The natural native cap
+
+- Destination: new `Center/Native/Complex/NaturalCusp.lean`; legacy; recorded context
+  (`noncomputable section`, `open Manifold`, `open scoped ContDiff`, namespace
+  `Center.Native.Complex.CuspFilling`, `open ComplexGeometry`); imports exactly the record's three.
+- Outputs (9), verbatim signatures and the recorded `nativeConeIndex` body; `naturalCapAtlas`
+  keeps `charts := inferInstance`.
+- Proof (P003–P004): every native fan cone is a ray cone of each triangle whose cone contains it
+  (an integral height-one vector of a unimodular triangle cone is a ray); characters are those
+  nonnegative on the rays, and a character point is the monomial in the dual-basis values
+  (`char_expansion`). The comparison sends a character point to the chart of a chosen triangle
+  with dual-basis coordinates; independence of the triangle is the native transition lemma
+  `chartInv_eq_iff`. The inverse sends chart coordinates to the monomial character point;
+  invariance uses the intersection face of `nativeSmoothFan`. Holomorphy uses the toric chart
+  local diffeomorphisms, `characterEvaluation_holomorphic` and the coordinate biholomorphism of a
+  cone; the native complex structures use `contDiffOn_transition` and the covering quotient.
+- Private helpers only (cone combinatorics in dual coordinates, the two comparison maps,
+  chart-wise holomorphy on the native threefold); none is consumed elsewhere.
+- Focused check: `lake.sh build Center.Native.Complex.NaturalCusp` — `Build completed successfully (9093 jobs).`
+- Axioms: all 9 within `[propext, Classical.choice, Quot.sound]`.

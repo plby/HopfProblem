@@ -189,6 +189,7 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.CuspTopology
+import Center.Native.Complex.NaturalCusp
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4327,3 +4328,24 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 
 #check @Center.Native.Complex.CuspFilling.native_topological_inputs
 #print axioms Center.Native.Complex.CuspFilling.native_topological_inputs
+
+/-! ## `Center.Native.Complex.NaturalCusp` (C5-N03) -/
+
+#check @Center.Native.Complex.CuspFilling.nativeConeIndex
+#print axioms Center.Native.Complex.CuspFilling.nativeConeIndex
+#check @Center.Native.Complex.CuspFilling.nativeChartCharacter
+#print axioms Center.Native.Complex.CuspFilling.nativeChartCharacter
+#check @Center.Native.Complex.CuspFilling.nativeChartCharacter_apply
+#print axioms Center.Native.Complex.CuspFilling.nativeChartCharacter_apply
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_chart
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_chart
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_height
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_height
+#check @Center.Native.Complex.CuspFilling.native_natural_complex
+#print axioms Center.Native.Complex.CuspFilling.native_natural_complex
+#check @Center.Native.Complex.CuspFilling.naturalCapAtlas
+#print axioms Center.Native.Complex.CuspFilling.naturalCapAtlas
+#check @Center.Native.Complex.CuspFilling.nativeFanHomeomorph_holomorphic
+#print axioms Center.Native.Complex.CuspFilling.nativeFanHomeomorph_holomorphic

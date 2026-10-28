@@ -9,11 +9,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 ## Done
 
 - C5-N01: `8106c520`, 5 outputs.
-- C5-N02: this commit ("Topological inputs of the native toric cap"), 1 output.
+- C5-N02: `dff60f35`, 1 output.
+- C5-N03: this commit ("The natural complex structure of the native toric cap"), 9 outputs.
 
 ## Next
 
-- C5-N03, then ledger order.
+- C5-N04, then ledger order.
 
 ## Blocked / waiting
 
