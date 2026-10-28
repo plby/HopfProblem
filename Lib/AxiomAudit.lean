@@ -17091,3 +17091,34 @@ is an evidence command rather than library content.
 #print axioms ToricBlockShear.realPeriodCurve
 #check @ToricBlockShear.realPoint
 #print axioms ToricBlockShear.realPoint
+/-! ## `Lib.Geometry.Manifold.Orientation` (K5-N10) -/
+#check @SmoothOrientation.Data
+#print axioms SmoothOrientation.Data
+#check @SmoothOrientation.Preserving
+#print axioms SmoothOrientation.Preserving
+#check @SmoothOrientation.complexOrientation
+#print axioms SmoothOrientation.complexOrientation
+#check @SmoothOrientation.complexOrientation_sign
+#print axioms SmoothOrientation.complexOrientation_sign
+#check @SmoothOrientation.gluedOrientation
+#print axioms SmoothOrientation.gluedOrientation
+#check @SmoothOrientation.gluedOrientation_inclusions
+#print axioms SmoothOrientation.gluedOrientation_inclusions
+#check @SmoothOrientation.gluedOrientation_signs
+#print axioms SmoothOrientation.gluedOrientation_signs
+#check @SmoothOrientation.restrict
+#print axioms SmoothOrientation.restrict
+#check @SmoothOrientation.restrict_inclusion
+#print axioms SmoothOrientation.restrict_inclusion
+#check @SmoothOrientation.restrict_sign
+#print axioms SmoothOrientation.restrict_sign
+#check @SmoothOrientation.Data.compatible
+#print axioms SmoothOrientation.Data.compatible
+#check @SmoothOrientation.Data.continuous
+#print axioms SmoothOrientation.Data.continuous
+#check @SmoothOrientation.Data.mk
+#print axioms SmoothOrientation.Data.mk
+#check @SmoothOrientation.Data.sign
+#print axioms SmoothOrientation.Data.sign
+#check @SmoothOrientation.Data.unit
+#print axioms SmoothOrientation.Data.unit
