@@ -11,7 +11,8 @@ public import Mathlib.NumberTheory.ZetaValues
 
 The partial-fraction expansion `∑ (x - m)⁻² = π² / sin² (π x)` is obtained by differentiating
 Mathlib's cotangent series termwise. Grouping the Weierstrass series of the lattice `ℤ + ℤ T` by
-its rows gives the row formula.
+its rows gives the row formula; the rows decay like `exp (-2π |n| Im T)`, so the Weierstrass
+function tends to `π² / sin² (π x) - π² / 3` uniformly on compact sets off `ℤ` as `Im T → ∞`.
 -/
 
 @[expose] public noncomputable section
@@ -307,6 +308,206 @@ theorem weierstrass_rows (x T : ℂ) (hT : 0 < T.im) (hx : x ∉ JacobiTheta.uni
   rw [tsum_mul_left] at h
   linear_combination -h
 
+end Elliptic
+namespace Elliptic
+
+/-- The squared cosecant decays exponentially away from the real axis. -/
+private lemma inv_sin_sq_bound (z : ℂ) (h : 1 ≤ |z.im|) :
+    ‖1/Complex.sin z^2‖ ≤ 16 * Real.exp (-2*|z.im|) := by
+  set y := z.im
+  have hE : 0 < Real.exp |y| := Real.exp_pos _
+  have hnorm : ‖Complex.sin z‖ = ‖Complex.exp (-z * Complex.I) - Complex.exp (z * Complex.I)‖ / 2 := by
+    rw [Complex.sin, norm_div, norm_mul, Complex.norm_I, mul_one, Complex.norm_ofNat]
+  have h1 : ‖Complex.exp (-z * Complex.I)‖ = Real.exp y := by
+    rw [Complex.norm_exp]; congr 1; simp [y]
+  have h2 : ‖Complex.exp (z * Complex.I)‖ = Real.exp (-y) := by
+    rw [Complex.norm_exp]; congr 1; simp [y]
+  have hkey : Real.exp |y| / 2 ≤ |Real.exp y - Real.exp (-y)| := by
+    have hsq : 2 ≤ Real.exp |y| * Real.exp |y| := by
+      rw [← Real.exp_add]; linarith [Real.add_one_le_exp (|y| + |y|)]
+    have hinv : Real.exp (-|y|) ≤ Real.exp |y| / 2 := by
+      rw [Real.exp_neg, inv_le_iff_one_le_mul₀ hE]
+      nlinarith
+    rcases le_or_gt 0 y with hy | hy
+    · rw [abs_of_nonneg hy] at hinv ⊢
+      rw [abs_of_nonneg (show 0 ≤ Real.exp y - Real.exp (-y) by
+        linarith [Real.exp_le_exp.2 (show -y ≤ y by linarith)])]
+      linarith
+    · rw [abs_of_neg hy] at hinv ⊢
+      rw [neg_neg] at hinv
+      rw [abs_of_neg (show Real.exp y - Real.exp (-y) < 0 by
+        linarith [Real.exp_lt_exp.2 (show y < -y by linarith)])]
+      linarith
+  have hs : Real.exp |y| / 4 ≤ ‖Complex.sin z‖ := by
+    rw [hnorm]
+    have := abs_norm_sub_norm_le (Complex.exp (-z * Complex.I)) (Complex.exp (z * Complex.I))
+    rw [h1, h2] at this
+    linarith
+  have hs0 : 0 < ‖Complex.sin z‖ := lt_of_lt_of_le (by positivity) hs
+  rw [norm_div, norm_one, norm_pow]
+  calc 1 / ‖Complex.sin z‖ ^ 2 ≤ 1 / (Real.exp |y| / 4) ^ 2 := by gcongr
+    _ = 16 * Real.exp (-2 * |y|) := by
+      rw [show -2 * |y| = -(|y| + |y|) by ring, Real.exp_neg, Real.exp_add]
+      field_simp
+      ring
+
+/-- Uniform exponential bound for the rows (used before its public statement). -/
+private theorem row_bound_aux (M : ℝ) (hM : 0 ≤ M) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (x T : ℂ) (n : ℤ), |x.im| ≤ M → M+1 < T.im → n ≠ 0 →
+      ‖1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2‖ ≤
+        C*Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) := by
+  refine ⟨16 * Real.exp (2 * Real.pi * M) + 16, by positivity, fun x T n hx hT hn => ?_⟩
+  have hn1 : (1 : ℝ) ≤ |(n : ℝ)| := by
+    rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hn
+  have hTpos : 0 < T.im := by linarith
+  have hπ := Real.pi_pos
+  have hπ1 : 1 ≤ Real.pi := by linarith [Real.two_le_pi]
+  -- the first term
+  have him1 : ((Real.pi : ℂ) * (x - n * T)).im = Real.pi * (x.im - n * T.im) := by
+    simp [Complex.mul_im]
+  have hab : |(n : ℝ)| * T.im - M ≤ |x.im - n * T.im| := by
+    have := abs_sub_abs_le_abs_sub ((n : ℝ) * T.im) x.im
+    rw [abs_mul, abs_of_pos hTpos, abs_sub_comm] at this
+    linarith
+  have hTn : T.im ≤ |(n : ℝ)| * T.im := by nlinarith
+  have hge1' : 1 ≤ |x.im - n * T.im| := by linarith
+  have hge1 : 1 ≤ |(((Real.pi : ℂ) * (x - n * T))).im| := by
+    rw [him1, abs_mul, abs_of_pos hπ]
+    nlinarith
+  have b1 := inv_sin_sq_bound _ hge1
+  rw [him1, abs_mul, abs_of_pos hπ] at b1
+  have b1' : ‖1/Complex.sin (Real.pi*(x-n*T))^2‖ ≤
+      16 * Real.exp (2 * Real.pi * M) * Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) := by
+    refine b1.trans ?_
+    rw [mul_assoc, ← Real.exp_add]
+    gcongr
+    nlinarith
+  -- the second term
+  have him2 : ((Real.pi : ℂ) * n * T).im = Real.pi * n * T.im := by
+    simp [Complex.mul_im]
+  have hge2 : 1 ≤ |(((Real.pi : ℂ) * n * T)).im| := by
+    rw [him2, abs_mul, abs_mul, abs_of_pos hπ, abs_of_pos hTpos]
+    have hT1 : 1 ≤ T.im := by linarith
+    exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hπ1 hn1) hT1
+  have b2 := inv_sin_sq_bound _ hge2
+  rw [him2, abs_mul, abs_mul, abs_of_pos hπ, abs_of_pos hTpos] at b2
+  have b2' : ‖1/Complex.sin (Real.pi*n*T)^2‖ ≤ 16 * Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) := by
+    refine b2.trans (le_of_eq ?_)
+    ring_nf
+  calc _ ≤ ‖1/Complex.sin (Real.pi*(x-n*T))^2‖ + ‖1/Complex.sin (Real.pi*n*T)^2‖ :=
+        norm_sub_le _ _
+    _ ≤ _ := by
+      have := Real.exp_pos (-2*Real.pi*|(n : ℝ)| *T.im)
+      nlinarith
+
+/-- **Uniform degeneration** of the Weierstrass function as `Im T → ∞`. -/
+theorem weierstrass_uniform_degeneration (K : Set ℂ) (hK : IsCompact K)
+    (hZ : ∀ x ∈ K, ∀ n : ℤ, x ≠ n) :
+    (∃ Y : ℝ, ∀ T : ℂ, Y < T.im → ∀ x ∈ K, x ∉ JacobiTheta.unitLattice T) ∧
+    (∀ ε : ℝ, 0 < ε → ∃ Y : ℝ, ∀ T : ℂ, Y < T.im → ∀ x ∈ K,
+      ‖unitWeierstrass x T - ((Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3)‖ < ε) ∧
+    (∃ Y C : ℝ, ∀ T : ℂ, Y < T.im → ∀ x ∈ K, ‖unitWeierstrass x T‖ ≤ C) := by
+  obtain ⟨C₀, hC₀⟩ := hK.isBounded.exists_norm_le
+  set M := max C₀ 0 with hMdef
+  have hM0 : 0 ≤ M := le_max_right _ _
+  have hMx : ∀ x ∈ K, |x.im| ≤ M := fun x hx =>
+    (Complex.abs_im_le_norm x).trans ((hC₀ x hx).trans (le_max_left _ _))
+  have hA : ∀ T : ℂ, M < T.im → ∀ x ∈ K, x ∉ JacobiTheta.unitLattice T := by
+    rintro T hT x hx ⟨m, n, rfl⟩
+    by_cases hn : n = 0
+    · exact hZ _ hx m (by simp [hn])
+    · have him : ((m : ℂ) + n * T).im = n * T.im := by simp
+      have h1 := hMx _ hx
+      have hTp : 0 < T.im := by linarith
+      rw [him, abs_mul, abs_of_pos hTp] at h1
+      have hn1 : (1 : ℝ) ≤ |(n : ℝ)| := by
+        rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hn
+      nlinarith [mul_le_mul_of_nonneg_right hn1 hTp.le]
+  -- the decay of the tail
+  obtain ⟨C, hC, hrow⟩ := row_bound_aux M hM0
+  have hw : Summable fun n : ℤ => Real.exp (-Real.pi * |(n : ℝ)|) := by
+    have hg := summable_geometric_of_lt_one (Real.exp_pos (-Real.pi)).le
+      (Real.exp_lt_one_iff.2 (by linarith [Real.pi_pos]))
+    refine Summable.of_nat_of_neg_add_one ?_ ?_
+    · refine hg.congr fun n => ?_
+      rw [← Real.exp_nat_mul]
+      simp
+      ring_nf
+    · refine ((summable_nat_add_iff 1).2 hg).congr fun n => ?_
+      rw [← Real.exp_nat_mul]
+      push_cast
+      rw [abs_neg, abs_of_nonneg (by positivity)]
+      ring_nf
+  set S := ∑' n : ℤ, Real.exp (-Real.pi * |(n : ℝ)|)
+  have hdiff : ∀ T : ℂ, max (M + 1) 1 < T.im → ∀ x ∈ K,
+      ‖unitWeierstrass x T - ((Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3)‖ ≤
+        Real.pi ^ 2 * (C * S) * Real.exp (-Real.pi * T.im) := by
+    intro T hT x hx
+    have hT1 : M + 1 < T.im := lt_of_le_of_lt (le_max_left _ _) hT
+    have hT2 : 1 < T.im := lt_of_le_of_lt (le_max_right _ _) hT
+    have hxL := hA T (by linarith) x hx
+    rw [weierstrass_rows x T (by linarith) hxL]
+    rw [show ∀ a b c : ℂ, a - b + c - (a - b) = c by intros; ring, norm_mul, norm_pow,
+      Complex.norm_real, Real.norm_of_nonneg Real.pi_pos.le, mul_assoc]
+    gcongr
+    have hb : ∀ n : ℤ, ‖(if n = 0 then (0 : ℂ) else
+        1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2)‖ ≤
+        Real.exp (-Real.pi * T.im) * (C * Real.exp (-Real.pi * |(n : ℝ)|)) := by
+      intro n
+      by_cases hn : n = 0
+      · simp only [hn, if_true, norm_zero]; positivity
+      · simp only [hn, if_false]
+        refine (hrow x T n (hMx x hx) hT1 hn).trans ?_
+        have hn1 : (1 : ℝ) ≤ |(n : ℝ)| := by
+          rw [← Int.cast_abs]; exact_mod_cast Int.one_le_abs hn
+        rw [mul_left_comm, ← Real.exp_add]
+        gcongr
+        have h3 : 0 ≤ 2 * |(n : ℝ)| * T.im - T.im - |(n : ℝ)| := by
+          nlinarith [mul_nonneg (sub_nonneg.2 hn1) (le_of_lt (show (0:ℝ) < T.im by linarith)),
+            mul_nonneg (show (0:ℝ) ≤ |(n : ℝ)| by positivity) (sub_nonneg.2 hT2.le)]
+        nlinarith [mul_nonneg Real.pi_pos.le h3]
+    calc _ ≤ ∑' n : ℤ, Real.exp (-Real.pi * T.im) * (C * Real.exp (-Real.pi * |(n : ℝ)|)) :=
+          tsum_of_norm_bounded ((hw.mul_left C).mul_left _).hasSum hb
+      _ = C * S * Real.exp (-Real.pi * T.im) := by
+          rw [tsum_mul_left, tsum_mul_left]; ring
+  have hlim : Tendsto (fun y : ℝ => Real.pi ^ 2 * (C * S) * Real.exp (-Real.pi * y)) atTop
+      (𝓝 0) := by
+    have := Real.tendsto_exp_atBot.comp
+      (tendsto_id.const_mul_atTop_of_neg (show -Real.pi < 0 by linarith [Real.pi_pos]))
+    simpa using this.const_mul (Real.pi ^ 2 * (C * S))
+  refine ⟨⟨M, hA⟩, fun ε hε => ?_, ?_⟩
+  · obtain ⟨Y₁, hY₁⟩ := eventually_atTop.1 (hlim.eventually (gt_mem_nhds hε))
+    refine ⟨max (max (M + 1) 1) Y₁, fun T hT x hx => ?_⟩
+    exact (hdiff T (lt_of_le_of_lt (le_max_left _ _) hT) x hx).trans_lt
+      (hY₁ _ (le_max_right _ _ |>.trans hT.le))
+  · -- the limit is bounded on `K`
+    have hsin : ∀ x ∈ K, Complex.sin (Real.pi * x) ≠ 0 := by
+      intro x hx h
+      rw [Complex.sin_eq_zero_iff] at h
+      obtain ⟨k, hk⟩ := h
+      apply hZ x hx k
+      have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
+      have : (Real.pi : ℂ) * (x - k) = 0 := by linear_combination hk
+      exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_left hπ)
+    have hcont : ContinuousOn (fun x : ℂ => (Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-
+        (Real.pi : ℂ)^2/3) K :=
+      (continuousOn_const.div (by fun_prop) fun x hx => pow_ne_zero 2 (hsin x hx)).sub
+        continuousOn_const
+    obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hcont
+    obtain ⟨Y₁, hY₁⟩ := eventually_atTop.1 (hlim.eventually (gt_mem_nhds one_pos))
+    refine ⟨max (max (M + 1) 1) Y₁, B + 1, fun T hT x hx => ?_⟩
+    have h1 := (hdiff T (lt_of_le_of_lt (le_max_left _ _) hT) x hx).trans_lt
+      (hY₁ _ (le_max_right _ _ |>.trans hT.le))
+    have h2 := hB x hx
+    have := norm_le_norm_add_norm_sub' (unitWeierstrass x T)
+      ((Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3)
+    linarith
+/-- Uniform exponential bound for the rows of the Weierstrass series. -/
+theorem weierstrass_row_bound (M : ℝ) (hM : 0 ≤ M) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (x T : ℂ) (n : ℤ), |x.im| ≤ M → M+1 < T.im → n ≠ 0 →
+      ‖1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2‖ ≤
+        C*Real.exp (-2*Real.pi*|(n : ℝ)| *T.im) :=
+  row_bound_aux M hM
 end Elliptic
 
 end

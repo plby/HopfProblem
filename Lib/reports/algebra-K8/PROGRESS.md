@@ -22,7 +22,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B11 | 321aafe9 | new module `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassVariation.lean` (registered in Lib.lean; imports `Lib.Analysis.Complex.Osgood`; private helpers for the lattice comparison, the uniform lower bound, local domination and homogeneity) |
 | B12 | 419c9595 | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassVariation.lean` |
 | B13 | 7c88ed97 | new module `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (registered in Lib.lean; extra proof imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent`, `Mathlib.NumberTheory.ZetaValues`; termwise derivative of Mathlib's cotangent series instead of the Liouville argument, the recorded input `Differentiable.exists_const_forall_eq_of_bounded` unused; private helpers `hasSum_of_eq`, `int_separation`, `cotPair`, `cotPair_hasDerivAt`, `hasSum_int_inv_sq`) |
-| B14 | (this commit) | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (+1 recorded import) |
+| B14 | 045fd21c | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (+1 recorded import) |
+| B15 | (this commit) | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (private helpers `inv_sin_sq_bound`, `row_bound_aux`) |
 | B16 | a02f69bd | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
 | B17 | 99994120 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B18 | 80c56429 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |

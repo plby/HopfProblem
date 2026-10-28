@@ -16443,3 +16443,8 @@ is an evidence command rather than library content.
 #print axioms Elliptic.unitWeierstrass
 #check @Elliptic.weierstrass_rows
 #print axioms Elliptic.weierstrass_rows
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N15) -/
+#check @Elliptic.weierstrass_uniform_degeneration
+#print axioms Elliptic.weierstrass_uniform_degeneration
+#check @Elliptic.weierstrass_row_bound
+#print axioms Elliptic.weierstrass_row_bound
