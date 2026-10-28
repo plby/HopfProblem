@@ -2193,6 +2193,36 @@ open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
 
+/-- The native Weierstrass zero: the first affine function avoids the lattice of the scalar
+period and is a zero of its Weierstrass function. -/
+theorem native_weierstrass_zero (z : UpperHalfPlane) :
+    firstAffine z ∉ JacobiTheta.unitLattice (period z) ∧
+      Elliptic.unitWeierstrass (firstAffine z) (period z) = 0 := by
+  refine ⟨(native_lattice_avoidance z).1, ?_⟩
+  by_contra h
+  have hne : ∃ z, weightTwo z ≠ 0 := ⟨z, h⟩
+  obtain ⟨F, -, hF, h0, h1, hm, ho⟩ := native_vanishing_hypotheses hne
+  have hv := ComplexGeometry.invariant_product_vanishing Center.Native.Complex.baseAtlas
+    Center.Native.Γ nativeQuotient auxiliary weightTwo auxiliary_holomorphic weightTwo_holomorphic
+    native_product_invariant F hF (by simp [nativeQuotient_marking.1]) 2 hm (by exact_mod_cast ho)
+    {0, 1} (fun w => if w = 0 then 2 else 1) (by
+      intro w hw
+      rcases Finset.mem_insert.mp hw with rfl | hw
+      · simpa using h0
+      · rw [Finset.mem_singleton.mp hw]; simpa using h1)
+    (by rw [Finset.sum_pair (by norm_num)]; norm_num) auxiliary_divisor.2.2.2 z
+  exact h hv
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
   (shifted c z).im-6*(firstAffine z).im^2/(period z).im
