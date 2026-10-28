@@ -2473,4 +2473,238 @@ theorem graphComplexStructure_smooth : ContDiffOn ℝ ∞
 
 end N20
 
+section N21
+variable {n : ℕ}
+
+/-- The Hermitian matrix `H_P = i G_Zᵀ K Ḡ_Z` of the form `i Q(v, w̄)` in the graph frame. -/
+def kernelHermitian (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (Z : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
+  Complex.I • ((graphMatrix Z).transpose * K.map Complex.ofReal * (graphMatrix Z).map star)
+
+private theorem graphMatrix_mulVec (Z : Matrix (Fin n) (Fin n) ℂ) (u : CVector n) :
+    (graphMatrix Z).mulVec u = Sum.elim u (-Z.mulVec u) := by
+  rw [graphMatrix, Matrix.fromRows_mulVec, Matrix.one_mulVec, Matrix.neg_mulVec]
+
+private theorem graphMatrix_map_star (Z : Matrix (Fin n) (Fin n) ℂ) :
+    (graphMatrix Z).map star = graphMatrix (Z.map star) := by
+  ext (i | i) j <;> simp [graphMatrix, Matrix.one_apply, apply_ite]
+
+/-- The complexified bilinear form `x ⬝ K y` of a real matrix. -/
+private def matrixForm (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ) :
+    LinearMap.BilinForm ℂ (Fin n ⊕ Fin n → ℂ) :=
+  Matrix.toBilin' (K.map Complex.ofReal)
+
+private theorem matrixForm_apply (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (x y : Fin n ⊕ Fin n → ℂ) :
+    matrixForm K x y = dotProduct x ((K.map Complex.ofReal).mulVec y) :=
+  Matrix.toBilin'_apply' _ _ _
+
+private theorem matrixForm_isAlt (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) : (matrixForm K).IsAlt := by
+  intro x
+  rw [matrixForm_apply]
+  have hKc : (K.map Complex.ofReal).transpose = -K.map Complex.ofReal := by
+    rw [← Matrix.transpose_map, hK, Matrix.map_neg _ (fun a => Complex.ofReal_neg a)]
+  have : dotProduct x ((K.map Complex.ofReal).mulVec x) =
+      -dotProduct x ((K.map Complex.ofReal).mulVec x) := by
+    conv_lhs => rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, hKc, Matrix.neg_mulVec,
+      dotProduct_comm, dotProduct_neg]
+  exact CharZero.eq_neg_self_iff.1 this
+
+private theorem matrixForm_nondegenerate (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hn : K.det ≠ 0) : (matrixForm K).Nondegenerate := by
+  refine LinearMap.BilinForm.nondegenerate_toBilin'_iff_det_ne_zero.2 ?_
+  have := Complex.ofRealHom.map_det K
+  rw [show Complex.ofRealHom.mapMatrix K = K.map Complex.ofReal from rfl] at this
+  rw [← this]
+  simpa using hn
+
+/-- The graph plane `im G_Z`. -/
+private def graphPlane (Z : Matrix (Fin n) (Fin n) ℂ) : Submodule ℂ (Fin n ⊕ Fin n → ℂ) :=
+  LinearMap.range (graphMatrix Z).mulVecLin
+
+private theorem graphPlane_finrank (Z : Matrix (Fin n) (Fin n) ℂ) :
+    Module.finrank ℂ (graphPlane Z) = n := by
+  rw [graphPlane, LinearMap.finrank_range_of_inj, Module.finrank_fin_fun]
+  intro u v huv
+  have := congrArg (fun x : Fin n ⊕ Fin n → ℂ => x ∘ Sum.inl) huv
+  simpa [Matrix.mulVecLin_apply, graphMatrix_mulVec] using this
+
+/-- On the isotropic locus of a real nondegenerate alternating `K`, the conjugate graph plane is
+Lagrangian. -/
+private theorem graphPlane_star_lagrangian (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) (hn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0) :
+    IsLagrangian (matrixForm K) (graphPlane (Z.map star)) := by
+  have hiso' : (graphMatrix (Z.map star)).transpose * K.map Complex.ofReal *
+      graphMatrix (Z.map star) = 0 := by
+    have := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M.map star) hiso
+    simp only [Matrix.map_zero _ (star_zero ℂ)] at this
+    rw [← this, ← graphMatrix_map_star]
+    ext i j
+    simp [Matrix.mul_apply]
+  refine (isotropic_half_dim _ (matrixForm_isAlt K hK) (matrixForm_nondegenerate K hn) _ ?_).1 ?_
+  · rw [graphPlane_finrank, Module.finrank_fintype_fun_eq_card, Fintype.card_sum,
+      Fintype.card_fin]
+    ring
+  · rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩
+    rw [matrixForm_apply, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply]
+    exact (frame_pairing_zero_iff _ _).2 hiso' u v
+
+private theorem det_ne_zero_iff_mulVec {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (M : Matrix ι ι ℂ) : M.det ≠ 0 ↔ ∀ v, M.mulVec v = 0 → v = 0 := by
+  rw [ne_eq, ← Matrix.exists_mulVec_eq_zero_iff]
+  push Not
+  exact ⟨fun h v hv => by_contra fun hne => h v hne hv, fun h v hne hv => hne (h v hv)⟩
+
+private theorem sub_star_eq (Z : Matrix (Fin n) (Fin n) ℂ) :
+    Z - Z.map star = (2 * Complex.I) • (Z.map Complex.im).map Complex.ofReal := by
+  ext i j
+  simp only [Matrix.sub_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul]
+  apply Complex.ext <;> simp; ring
+
+/-- On the isotropic locus, `H_P` is Hermitian, its radical is `ker (Z - Z̄)`, and it is
+nondegenerate exactly when `det Im Z ≠ 0`. -/
+theorem hermitian_radical (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ)
+    (hK : K.transpose = -K) (hn : K.det ≠ 0) (Z : Matrix (Fin n) (Fin n) ℂ)
+    (hiso : (graphMatrix Z).transpose*K.map Complex.ofReal*graphMatrix Z = 0) :
+    (kernelHermitian K Z).IsHermitian ∧
+    (∀ v : CVector n, (∀ w : CVector n, firstLinearPairing (kernelHermitian K Z) v w = 0) ↔
+      (Z - Z.map star).mulVec v = 0) ∧
+    ((kernelHermitian K Z).det ≠ 0 ↔ (Z.map Complex.im).det ≠ 0) := by
+  have hpair : ∀ v y : CVector n, dotProduct v ((kernelHermitian K Z).mulVec y) =
+      Complex.I * matrixForm K ((graphMatrix Z).mulVec v)
+        ((graphMatrix (Z.map star)).mulVec y) := by
+    intro v y
+    rw [kernelHermitian, Matrix.smul_mulVec, dotProduct_smul, smul_eq_mul, matrixForm_apply,
+      graphMatrix_map_star, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+      Matrix.dotProduct_mulVec v (graphMatrix Z).transpose, Matrix.vecMul_transpose]
+  have hrad : ∀ v : CVector n, (∀ w : CVector n,
+      firstLinearPairing (kernelHermitian K Z) v w = 0) ↔ (Z - Z.map star).mulVec v = 0 := by
+    intro v
+    have hL := graphPlane_star_lagrangian K hK hn Z hiso
+    have step1 : (∀ w : CVector n, firstLinearPairing (kernelHermitian K Z) v w = 0) ↔
+        ∀ y, matrixForm K ((graphMatrix Z).mulVec v) ((graphMatrix (Z.map star)).mulVec y) = 0 := by
+      constructor
+      · intro h y
+        have := h (star y)
+        rw [firstLinearPairing, star_star, hpair] at this
+        exact (mul_eq_zero.1 this).resolve_left Complex.I_ne_zero
+      · intro h w
+        rw [firstLinearPairing, hpair, h, mul_zero]
+    have step2 : (∀ y, matrixForm K ((graphMatrix Z).mulVec v)
+        ((graphMatrix (Z.map star)).mulVec y) = 0) ↔
+        (graphMatrix Z).mulVec v ∈ graphPlane (Z.map star) := by
+      rw [← hL]
+      constructor
+      · rintro h _ ⟨y, rfl⟩
+        exact h y
+      · intro h y
+        exact h _ ⟨y, rfl⟩
+    rw [step1, step2]
+    constructor
+    · rintro ⟨u, hu⟩
+      rw [Matrix.mulVecLin_apply, graphMatrix_mulVec, graphMatrix_mulVec, Sum.elim_eq_iff] at hu
+      obtain ⟨rfl, h2⟩ := hu
+      rw [Matrix.sub_mulVec, sub_eq_zero]
+      exact (neg_inj.1 h2).symm
+    · intro h
+      refine ⟨v, ?_⟩
+      rw [Matrix.sub_mulVec, sub_eq_zero] at h
+      rw [Matrix.mulVecLin_apply, graphMatrix_mulVec, graphMatrix_mulVec, h]
+  refine ⟨?_, hrad, ?_⟩
+  · have hgb : ((graphMatrix Z).map star).conjTranspose = (graphMatrix Z).transpose := by
+      ext i j; simp [Matrix.conjTranspose_apply]
+    have hKH : (K.map Complex.ofReal).conjTranspose = -K.map Complex.ofReal := by
+      ext i j
+      have := congrFun (congrFun hK i) j
+      simp only [Matrix.transpose_apply, Matrix.neg_apply] at this
+      simp [Matrix.conjTranspose_apply, this]
+    have hgT : (graphMatrix Z).transpose.conjTranspose = (graphMatrix Z).map star := by
+      ext i j; simp [Matrix.conjTranspose_apply]
+    unfold Matrix.IsHermitian kernelHermitian
+    rw [Matrix.conjTranspose_smul, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hgb, hKH,
+      hgT, Complex.star_def, Complex.conj_I, Matrix.neg_mul, Matrix.mul_neg, smul_neg, neg_smul,
+      neg_neg, Matrix.mul_assoc]
+  · rw [← Matrix.det_transpose, det_ne_zero_iff_mulVec]
+    have hT : ∀ v : CVector n, (kernelHermitian K Z).transpose.mulVec v = 0 ↔
+        ∀ w : CVector n, firstLinearPairing (kernelHermitian K Z) v w = 0 := by
+      intro v
+      constructor
+      · intro h w
+        rw [firstLinearPairing, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, h,
+          zero_dotProduct]
+      · intro h
+        ext j
+        have := h (star (Pi.single j 1))
+        rw [firstLinearPairing, star_star, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose,
+          dotProduct_single, mul_one] at this
+        exact this
+    simp only [hT, hrad]
+    rw [← det_ne_zero_iff_mulVec, sub_star_eq, Matrix.det_smul]
+    have h2I : (2 * Complex.I) ≠ 0 := mul_ne_zero two_ne_zero Complex.I_ne_zero
+    rw [ne_eq, mul_eq_zero, not_or, pow_eq_zero_iff', not_and_or, not_not]
+    have := Complex.ofRealHom.map_det (Z.map Complex.im)
+    rw [show Complex.ofRealHom.mapMatrix (Z.map Complex.im) =
+      (Z.map Complex.im).map Complex.ofReal from rfl] at this
+    rw [← this]
+    simp [h2I]
+
+end N21
+
+section IntrinsicHermitian
+variable {V : Type u} {E : Type v}
+variable [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+
+/-- Complex conjugation with respect to a real form. -/
+def realConjugation (R : ComplexGeometry.RealForm V E) (x : E) : E :=
+  R.embed (R.re x) - Complex.I • R.embed (R.im x)
+
+/-- The form `i Q(x, ȳ)` of a bilinear form and a real form. -/
+def intrinsicHermitian (R : ComplexGeometry.RealForm V E) (Q : LinearMap.BilinForm ℂ E)
+    (x y : E) : ℂ := Complex.I * Q x (realConjugation R y)
+
+/-- For a real alternating form, `i Q(x, ȳ)` is Hermitian, and on a Lagrangian `P` its radical is
+`P ∩ P̄`. -/
+theorem intrinsic_hermitian_radical [FiniteDimensional ℝ V] (R : ComplexGeometry.RealForm V E)
+    (Q : LinearMap.BilinForm ℂ E) (ha : Q.IsAlt) (hn : Q.Nondegenerate)
+    (hr : ∀ x y, Q (realConjugation R x) (realConjugation R y) = star (Q x y))
+    (P : Submodule ℂ E) (hP : IsLagrangian Q P) :
+    (∀ x y, intrinsicHermitian R Q x y = star (intrinsicHermitian R Q y x)) ∧
+    (∀ x ∈ P, (∀ y ∈ P, intrinsicHermitian R Q x y = 0) ↔
+      x ∈ ComplexGeometry.conjugate R P) := by
+  have hcc : ∀ x, realConjugation R (realConjugation R x) = x := R.conjMap_conjMap
+  refine ⟨fun x y => ?_, fun x _ => ?_⟩
+  · unfold intrinsicHermitian
+    rw [star_mul', ← hr, hcc, Complex.star_def, Complex.conj_I, ← ha.neg_eq]
+    ring
+  · have hmem : ∀ w, w ∈ ComplexGeometry.conjugate R P ↔ realConjugation R w ∈ P :=
+      fun w => Iff.rfl
+    have hlag : IsLagrangian Q (ComplexGeometry.conjugate R P) := by
+      intro w
+      rw [hmem, ← hP]
+      have key : ∀ y, Q w (realConjugation R y) = star (Q (realConjugation R w) y) := by
+        intro y
+        rw [← hr, hcc]
+      constructor
+      · intro h y hy
+        have := h (realConjugation R y) ((hmem _).2 (by rw [hcc]; exact hy))
+        rwa [key, star_eq_zero] at this
+      · intro h z hz
+        rw [← hcc z, key, h _ ((hmem z).1 hz), star_zero]
+    rw [← hlag x]
+    constructor
+    · intro h z hz
+      have := h (realConjugation R z) ((hmem z).1 hz)
+      unfold intrinsicHermitian at this
+      rw [hcc] at this
+      exact (mul_eq_zero.1 this).resolve_left Complex.I_ne_zero
+    · intro h y hy
+      unfold intrinsicHermitian
+      rw [h _ ((hmem _).2 (by rw [hcc]; exact hy)), mul_zero]
+
+end IntrinsicHermitian
+
+
 end HolomorphicGraph

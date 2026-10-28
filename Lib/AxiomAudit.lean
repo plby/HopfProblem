@@ -15538,3 +15538,16 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.graphComplexStructure_unique
 #check @HolomorphicGraph.graphComplexStructure_smooth
 #print axioms HolomorphicGraph.graphComplexStructure_smooth
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N21) -/
+
+#check @HolomorphicGraph.kernelHermitian
+#print axioms HolomorphicGraph.kernelHermitian
+#check @HolomorphicGraph.hermitian_radical
+#print axioms HolomorphicGraph.hermitian_radical
+#check @HolomorphicGraph.realConjugation
+#print axioms HolomorphicGraph.realConjugation
+#check @HolomorphicGraph.intrinsicHermitian
+#print axioms HolomorphicGraph.intrinsicHermitian
+#check @HolomorphicGraph.intrinsic_hermitian_radical
+#print axioms HolomorphicGraph.intrinsic_hermitian_radical
