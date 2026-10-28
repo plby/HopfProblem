@@ -161,10 +161,12 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   filled projection); composed with C3's `cuspExponentiation`.
 - Unrecorded helpers of `Filling.lean` consumed here and made public there (for the ledger):
   `IsMaximalCone`, `mem_smoothChartOpen_of_maximal`, `maximalChartPoint`,
-  `maximalChartPoint_apply`, `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
+  `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
   `maximal_basis_last`, `toricHeight_maximalChartPoint`, `exists_maximalChartPoint`,
   `maximalTorusCoordinates`, `maximalChartPoint_characters`, `torusCharacters_unique`
-  (all in `ComplexGeometry.CuspFilling`; probed in `Lib/AxiomAudit.lean`).
+  (all in `ComplexGeometry.CuspFilling`; probed in `Lib/AxiomAudit.lean`). Correction 2026-10-28:
+  `maximalChartPoint_apply` was listed here but is used only inside `Filling.lean`; it is now private
+  (see "Integration and review fixes 2026-10-28").
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Uniformization` — `Build completed successfully (8769 jobs).`
 - Axioms: all 3 outputs and 12 helpers within `[propext, Classical.choice, Quot.sound]`.
 - Commit: `4fdd7f41`.
@@ -491,10 +493,11 @@ Closure lines (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP
 - Unrecorded public helpers consumed in another file (made public, probed in the audits):
   in `PeriodicFan.lean` `torusCharacter`, `torusCharacter_apply`, `denseTorusPoint_of_characters`; in
   `Filling.lean` `IsMaximalCone`, `mem_smoothChartOpen_of_maximal`, `maximalChartPoint`,
-  `maximalChartPoint_apply`, `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
+  `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
   `maximal_basis_last`, `toricHeight_maximalChartPoint`, `exists_maximalChartPoint`,
   `maximalTorusCoordinates`, `maximalChartPoint_characters`, `torusCharacters_unique` (all
   `ComplexGeometry.CuspFilling`); in `NaturalCusp.lean` `Center.Native.Complex.CuspFilling.nativeChart_holomorphic`.
+  (Updated list after the 2026-10-28 fixes: see that section's "For the ledger".)
 - Imports added to recorded import lists because the recorded signatures need them: `complexCharts` lives in
   `Lib.Analysis.Complex.RiemannMapping.TriangleQuotient` (N15, N33); N25 needs Mathlib topology on `ℝ`,
   `AddCircle` and `Icc`; N10, N17, N19 add the Mathlib/Lib files of the results they reuse (periodic cusp
@@ -543,3 +546,84 @@ The merged head built unchanged: `lake.sh build Lib Shared Center Unused Lib.Axi
   head this one declaration carries the strengthened conclusion of the recert's new column.
 
 Source changes: none (0 call-site edits). Commit: receipt only.
+
+### Review fixes (review `stage6-complex-C5-FABLE-REVIEW.md` §5, F1–F8): all done, none skipped
+
+- F1 `37cc2f09`: deleted `private theorem tubeChart_apply` (`Filling.lean`, dead, branch-only).
+- F2 `37cc2f09`: `maximalChartPoint_apply` is `private` (used only in `Filling.lean`); its `Lib/AxiomAudit.lean`
+  probe removed; the receipt's helper lists corrected (C5-N08 section and "For the ledger" above).
+- F3 `37cc2f09`: deleted `Filling.lean`'s `private zpow_sum_ne`; `PeriodicFan.lean`'s `zpow_sum_of_ne`
+  (same statement and proof) is public and used by `Filling.lean` (Mathlib has no `zpow` finite-sum
+  identity for groups with zero; the `Units.mk0` route would be longer than the lemma).
+- F4 `37cc2f09`: deleted `Uniformization.lean`'s `private continuous_tubeHeightC`; `Filling.lean`'s
+  `continuous_tubeHeight` (into the disc) is public and `torusPart` uses `continuous_subtype_val.comp
+  (continuous_tubeHeight P ρ)`.
+- F5 `f8f3960e`: `tubeChart`, `tubeChart_source`, `tubeChart_holomorphic` (private) moved into a section
+  `TubeCharts` before `Crossings`; `slice_normal_crossings` uses them instead of its inlined restriction of
+  the toric chart and the two inlined holomorphy proofs (−27 lines net in that proof).
+- F6 `f8f3960e`: the general-model `contMDiffAt_of_localDiffeo_comp` (arbitrary `ModelWithCorners`) moved
+  from `Filling.lean` (private) to `Lib/Geometry/Complex/Atlas.lean` (public, `ComplexManifold`, section
+  `LocalDiffeoComp`); `ComplexManifold.contMDiffAt_of_isLocalDiffeomorphAt_comp` keeps its statement and is
+  now proved by it; `Filling.lean`'s real-smooth consumer calls `ComplexManifold.contMDiffAt_of_localDiffeo_comp`.
+- F7 `17dd96e0`: deleted `MarkedRigidity.lean`'s `private logStrip_convex`; `logStrip_contractible` uses
+  Mathlib's `convex_halfSpace_im_gt Y` (import already present transitively).
+- F8 `17dd96e0`: `RadialObstruction.lean`'s `public import Mathlib` replaced by
+  `public import Mathlib.Analysis.SpecialFunctions.ExpDeriv` and `public import Mathlib.Analysis.Calculus.Deriv.Inv`
+  (each necessary: removing either gives errors; `Complex.RealDeriv`, `FieldSimp`, `LinearCombination`
+  arrive transitively). Its importer `CuspObstruction.lean` builds unchanged.
+
+No public statement changed; no recorded output touched; N16, N20, N21, `RadialLift.lean`,
+`RelativeDeformation.lean` untouched.
+
+### PROGRESS wording
+
+"C5-N23: … (13 adopted from C3)" meant 13 adopted signature blocks; they carry 22 adopted outputs (incl.
+structure fields). `PROGRESS.md` now says "13 adopted signature blocks = 22 outputs".
+
+### Final check 2026-10-28 (head after `17dd96e0`; the commit recording this is receipt-only)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` —
+  `Build completed successfully (10146 jobs).` Every `#print axioms` line within
+  `[propext, Classical.choice, Quot.sound]` (0 `sorryAx`).
+- Chain `lake.sh build Solution S6Shortcuts S6 Challenge` — `Build completed successfully (9736 jobs).`
+  (only the sanctioned `Challenge.lean:42` `sorry` warning).
+- `python3 scripts/lib_stock_census.py --check` — `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps (Lib ↛ Shared/Hopf/Center/W4W1, Shared ↛ Hopf/Center, Center ↛ Hopf): empty. No
+  `sorry`/`axiom`/`opaque`/`native_decide` added. `git diff --check bfe3ccb8 HEAD`: clean.
+- Closure lines (`scripts/closure_count.lean`, each 0 `Hopf` / 0 `Shared.Proof.LCP`):
+  - `Center.Native.mathoverflow_1973_of_native` (W4W1.NativeCircuit): 103200 (unchanged).
+  - `Center.Native.Complex.CuspFilling.natural_cap_base_obstruction`: 80663 (was 80763). Decomposition:
+    −112 from the merged C3 amendment proofs, +12 from F6 (the complex criterion now goes through Mathlib's
+    `IsLocalDiffeomorphAt.localInverse` API). The +12 is measured: the closure with the old proof of
+    `contMDiffAt_of_isLocalDiffeomorphAt_comp` substituted (scratch re-elaboration) is 80651.
+  - `Center.Native.Complex.CuspFilling.native_marked_period_obstruction`: 77675 (was 77679): −4, all from the
+    merge (its closure contains no declaration this fix seat changed; the only `MarkedRigidity` constant in it
+    is not `logStrip_*`).
+  - `Center.Native.Complex.CuspFilling.compactBase_compatibility`: 71026 (unchanged).
+
+### For the ledger (2026-10-28)
+
+Unrecorded public helpers, with consumers (all probed in `Lib/AxiomAudit.lean` resp. `Center/Proof/AxiomAudit.lean`):
+
+| Helper (`ComplexGeometry.CuspFilling` unless noted) | File | Consumers |
+|---|---|---|
+| `torusCharacter`, `torusCharacter_apply`, `denseTorusPoint_of_characters` | `PeriodicFan.lean` | `Filling.lean`, `Uniformization.lean` |
+| `zpow_sum_of_ne` (new public, F3) | `PeriodicFan.lean` | `Filling.lean` |
+| `IsMaximalCone`, `mem_smoothChartOpen_of_maximal`, `maximalChartPoint`, `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`, `maximal_basis_last`, `toricHeight_maximalChartPoint`, `exists_maximalChartPoint`, `maximalTorusCoordinates`, `maximalChartPoint_characters`, `torusCharacters_unique` | `Filling.lean` | `Uniformization.lean` (C5-N08) |
+| `continuous_tubeHeight` (new public, F4) | `Filling.lean` | `Uniformization.lean` |
+| `Center.Native.Complex.CuspFilling.nativeChart_holomorphic` | `NaturalCusp.lean` | `CuspObstruction.lean` (C5-N18) |
+
+That is the review's 16 minus `maximalChartPoint_apply` (now private) plus `zpow_sum_of_ne` and
+`continuous_tubeHeight`: 17. Promoted Lib lemma (F6): `ComplexManifold.contMDiffAt_of_localDiffeo_comp`
+in `Lib/Geometry/Complex/Atlas.lean` (general models with corners); consumers: `Atlas.lean`
+(`contMDiffAt_of_isLocalDiffeomorphAt_comp`, statement unchanged) and `Filling.lean` (real-smooth joint
+quotient charts).
+
+### For the owner (2026-10-28; review §6 ranks, no decision taken)
+
+1. Drop N21 and N31's fixed-projection clause: compare the two completions at common height after a collar
+   reparametrisation; ≈ −2500 lines; only if no C6/K-lane consumer uses N31's second conjunct.
+2. N20 as a thin wrapper of K5's `endpoint_transport` (≈500–900 lines instead of a new construction).
+3. N16 in end coordinates (`1/radius < Im (cuspParameter z)`), the textbook's own quantifier.
+4. Retire N19 (pure restatement of the landed flow theorems).
+5. Record the stronger forms of N10/N15/N25/N26 (unused hypotheses) to shorten N16/N22/N28.

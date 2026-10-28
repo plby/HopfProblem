@@ -23,7 +23,7 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N13: `3df07a36`, 3 outputs.
 - C5-N15: `915a508f`, 5 outputs.
 - C5-N19: `de91eb89`, 2 outputs.
-- C5-N23: `bf19faed`, 10 new outputs (13 adopted from C3).
+- C5-N23: `bf19faed`, 10 new outputs (13 adopted signature blocks = 22 outputs, landed by C3).
 - C5-N27: `ce7fc927`, 1 output.
 - C5-N30: `a938ae0e`, 3 outputs.
 - C5-N25: `b18ff0e7`, 3 outputs.
@@ -32,6 +32,11 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N33: `9134a9d3`, 33 outputs.
 - C5-N17: `6849a0f3`, 9 outputs.
 - C5-N18: `f500a73f`, 5 outputs.
+
+- Merge of center/native `bfe3ccb8` (`3e233aeb`) integrated: builds unchanged, no call-site edits
+  (`ed3af391`, receipt only).
+- Review fixes F1–F8 (2026-10-28): `37cc2f09` (F1–F4), `f8f3960e` (F5–F6), `17dd96e0` (F7–F8);
+  receipt section "Integration and review fixes 2026-10-28".
 
 ## Next
 
