@@ -72,6 +72,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B50 | see PROGRESS.md | `Center.Native.ThetaRecognition.converted_eq_dictionary`, `marking_dictionary` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B51 | see PROGRESS.md | `Center.Native.ThetaRecognition.converted_marked_identities` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B52 | see PROGRESS.md | `Center.Native.ThetaRecognition.selected_marked_period_receipt` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
+| B53 | see PROGRESS.md | `Center.Native.ThetaRecognition.period_function_interface` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signature identical | ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

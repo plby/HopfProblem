@@ -2788,3 +2788,22 @@ theorem selected_marked_period_receipt :
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The period-function clause of the analytic interface for an admissible constant:
+`℘(u; t) = 0`, `e^{-2πiv_c} = Ψ(c) odd'(0;-t)^4/odd(u;-t)^12` and `d_c > 0`. -/
+theorem period_function_interface (c : ℂ) (hc : -minimum < c.im) (z : UpperHalfPlane) :
+    Elliptic.unitWeierstrass (firstAffine z) (period z) = 0 ∧
+    Complex.exp (-2*Real.pi*Complex.I*shifted c z) =
+      psi c*JacobiTheta.oddDerivative (-period z)^4/JacobiTheta.odd (firstAffine z) (-period z)^12 ∧
+    0 < discriminant c z :=
+  ⟨(native_weierstrass_zero z).2, native_theta_identity c z, (admissible_iff c).mpr hc z⟩
+
+end Center.Native.ThetaRecognition
+
+end

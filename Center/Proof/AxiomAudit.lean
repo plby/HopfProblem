@@ -5038,3 +5038,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N52) -/
 #check @Center.Native.ThetaRecognition.selected_marked_period_receipt
 #print axioms Center.Native.ThetaRecognition.selected_marked_period_receipt
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N53) -/
+#check @Center.Native.ThetaRecognition.period_function_interface
+#print axioms Center.Native.ThetaRecognition.period_function_interface
