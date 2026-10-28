@@ -201,6 +201,13 @@ import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
+import Center.Native.Complex.CuspTopology
+import Center.Native.Complex.NaturalCusp
+import Center.Native.Complex.CuspIntegralPlane
+import Center.Native.Complex.CuspBase
+import Center.Native.Complex.ClosedCuspEnd
+import Center.Native.Complex.CuspObstruction
+import Center.Native.Complex.CuspAttachment
 
 /-!
 # `Center`: material specific to the center construction
@@ -212,10 +219,4 @@ cap maps, the charges, and the carrier interface of the world circuit.  They wer
 verbatim from `Hopf/Proof/`, whose old proof is frozen.  A module of `Center` imports Mathlib,
 `Lib` and `Shared` only; `Center` never imports `Hopf`, `Hopf` never imports `Center`, and `Lib`
 imports neither.  `Center/Proof/AxiomAudit.lean` probes the tree and is not imported here.
-import Center.Native.Complex.CuspTopology
-import Center.Native.Complex.NaturalCusp
-import Center.Native.Complex.CuspIntegralPlane
-import Center.Native.Complex.CuspBase
-import Center.Native.Complex.ClosedCuspEnd
-import Center.Native.Complex.CuspObstruction
 -/

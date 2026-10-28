@@ -2947,3 +2947,24 @@ of old N21 had landed. All four modules are registered in `Unused.lean` (probe
 `#print axioms ComplexGeometry.CuspFilling.radialChange`); every in-file probe is within
 `[propext, Classical.choice, Quot.sound]`. `lake build Unused`: 9443 jobs, success, no warning in
 the four modules.
+
+### Actual supplier signatures (fifth seat)
+
+342 names (all `dependencies` fields of the fourteen nodes in scope, minus their own outputs, plus
+K5 `relative_field`/`endpoint_transport` and the N20 outputs and helpers `jointProjection`,
+`FillingData.coherent_joint`, `denseTorusPoint_localBiholomorphic`) resolve at `75971594`; their
+verbatim types are in `SUPPLIER-SIGNATURES.md`, section "Fifth seat (2026-10-29)". No missing
+supplier. Finding: `Center.lean` listed six landed modules (`CuspTopology`, `NaturalCusp`,
+`CuspIntegralPlane`, `CuspBase`, `ClosedCuspEnd`, `CuspObstruction`) inside its module docstring, so
+`lake build Center` did not build them (the audit imports them directly). Fixed with the N16a commit:
+the six lines moved into the import block, unchanged.
+
+### C5-N16a — Horoball representatives of the native end
+
+- Destination: new `Center/Native/Complex/CuspAttachment.lean` (legacy; imports as recorded:
+  `Center.Native.ClosedCenterData`, `Center.Native.Complex.Marking`).
+- Outputs (verbatim signatures and recorded proof bodies): `nativeEndOpen`, `nativeEndOpen_exists_rep`,
+  `nativeEndOpen_mk_mem`, `cuspExponential_norm_lt`.
+- Focused check: `lake.sh build Center.Native.Complex.CuspAttachment` — `Build completed successfully
+  (9064 jobs).` No warning in the module. `lake.sh build Center Center.Proof.AxiomAudit` — 9753 jobs.
+- Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.

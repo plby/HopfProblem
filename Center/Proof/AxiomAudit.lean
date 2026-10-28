@@ -205,6 +205,7 @@ import Center.Native.Complex.FiniteOverlap
 import Center.Native.Complex.FiniteSmooth
 import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
+import Center.Native.Complex.CuspAttachment
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5249,3 +5250,13 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.positive_regular_meridian_endpoints
 #check @Center.Native.PeriodConvention.marked_regular_meridians
 #print axioms Center.Native.PeriodConvention.marked_regular_meridians
+
+/-! ## `Center.Native.Complex.CuspAttachment` (C5-N16a) -/
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen_exists_rep
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen_exists_rep
+#check @Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem
+#print axioms Center.Native.Complex.CuspFilling.nativeEndOpen_mk_mem
+#check @Center.Native.Complex.CuspFilling.cuspExponential_norm_lt
+#print axioms Center.Native.Complex.CuspFilling.cuspExponential_norm_lt

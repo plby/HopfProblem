@@ -209,11 +209,15 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 ### Done
 
 - Retired old N21 scratch moved verbatim to `Unused/` (four modules; receipt section "Resumed
-  2026-10-29 (fifth seat: the common-height tail)").
+  2026-10-29 (fifth seat: the common-height tail)"): `392aaa07`.
+- Supplier certification: 342 names, none missing (`SUPPLIER-SIGNATURES.md`, fifth-seat section).
+- C5-N16a (first half of boundary C5-N16): commit "feat(Center): horoball representatives of the
+  native end", 4 outputs, `CuspAttachment.lean`; also `Center.lean` now really imports six landed
+  modules that were inside its docstring.
 
 ### In progress
 
-- Supplier `#check` certification, then C5-N16 (N16a + N16).
+- C5-N16 (second half: `NativeAttachment`, completion, `native_attachment_exists`).
 
 ### Next
 
