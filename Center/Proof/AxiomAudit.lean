@@ -215,6 +215,7 @@ import Center.Native.Complex.CompletedCuspComparison
 import Center.Native.Complex.CuspAnalyticRealization
 import Center.Native.Complex.CuspCompactness
 import Center.Native.Complex.CuspAlgebraicDimension
+import Center.Native.Complex.MarkedCuspReceipt
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5463,3 +5464,7 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.nativeSphereMap_holomorphic_nonconstant
 #check @Center.Native.Complex.CuspFilling.native_meromorphic_algebraic_dimension
 #print axioms Center.Native.Complex.CuspFilling.native_meromorphic_algebraic_dimension
+
+/-! ## `Center.Native.Complex.MarkedCuspReceipt` (C5-N39) -/
+#check @Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
+#print axioms Center.Native.Complex.CuspFilling.native_marked_cusp_receipt

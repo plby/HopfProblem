@@ -3210,3 +3210,20 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CuspAlgebraicDimension` — `Build completed
   successfully (9156 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9777 jobs. No warning
   in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N39 — Marked cusp receipt and homeomorphism
+
+- Destination: new `Center/Native/Complex/MarkedCuspReceipt.lean` (legacy; recorded imports
+  `FilledCuspBoundary`, `CompletedCuspComparison`, `CuspReceipt`).
+- Output: `native_marked_cusp_receipt`, verbatim.
+- Proof: `D` from `native_filled_comparison_small` with height radius below the radius of the input
+  of the landed receipt `nativeMarkedCuspReceipt c hc`; the receipt with the annulus of `D` is that
+  receipt with `annulus`, `native_radius`, `common_disc` (from `exp(-2π/t) < exp(-2π/a) = ρ`) and
+  `boundary` (the landed proof pattern of `nativeMarkedCuspReceipt_exists`, for `D.annulus`)
+  replaced; `H` from N28; the zero class from N38.
+- The recorded signature binds `H` without using it in the body: one unused-variable linter
+  warning (signature kept as recorded).
+- Focused check: `lake.sh build Center.Native.Complex.MarkedCuspReceipt` — `Build completed
+  successfully (9153 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9778 jobs. Axioms:
+  `[propext, Classical.choice, Quot.sound]`.
+- **Closure: `native_marked_cusp_receipt` — 85282 constants, 0 `Hopf`, 0 `Shared.Proof.LCP`.**
