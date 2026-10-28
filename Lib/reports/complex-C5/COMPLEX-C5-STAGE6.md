@@ -3166,3 +3166,20 @@ the six lines moved into the import block, unchanged.
   successfully (9151 jobs).` `lake.sh build Lib Center Lib.AxiomAudit Center.Proof.AxiomAudit` —
   9940 jobs. No warning in the new module (the four unused-variable warnings of `EndComparison.lean`
   are the recorded hypotheses of N26). Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N31 — Native realization and transported projection
+
+- Destination: new `Center/Native/Complex/CuspAnalyticRealization.lean` (legacy; recorded imports
+  `CompletedCuspComparison`, `Lib.Geometry.Complex.Transport`).
+- Outputs (verbatim): `native_analytic_realization`, `native_transported_projection_holomorphic`.
+- Proof: N30 `pullbackAtlas`/`pullback_projection` of `completionAtlas D.attachment` along `H`
+  (`completionAtlas_spec` gives separation, countability and the holomorphic projection); the
+  realization takes an admissible constant `c = i(|m| + 1)`, `D` from `native_filled_comparison_exists`
+  and `H` from N28. The transported projection is the new object `completionProjection ∘ H`; it is
+  not identified with any earlier projection.
+- Focused check: `lake.sh build Center.Native.Complex.CuspAnalyticRealization` — `Build completed
+  successfully (9153 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9774 jobs. No warning in
+  the module. Axioms: `[propext, Classical.choice, Quot.sound]`.
+- **Closure (`scripts/closure_count.lean`): `native_analytic_realization` — 85103 constants,
+  0 `Hopf`, 0 `Shared.Proof.LCP`.** The native inhabitant of `AnalyticRealization closedCenter`
+  uses no part of the old atlas.

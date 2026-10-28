@@ -241,9 +241,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N28: commit "feat(Center): the supported completed comparison", `native_completed_comparison`
   (+ Lib helper `compare_capped_completions`).
 
+- C5-N31: commit "feat(Center): the native analytic realization of the closed center";
+  closure 85103 / 0 Hopf / 0 Shared.Proof.LCP.
+
 ### In progress
 
-- C5-N31, N32, N33-application, N39 (module files written and checked against N28).
+- C5-N32, N33-application, N39 (module files written and checked against N28).
 
 ### Next
 
