@@ -813,5 +813,62 @@ theorem converted_plane_covariance (c : ℂ) (hc : AdmissibleConstant c) (g : Γ
     rw [Matrix.toLin'_apply, Matrix.toLin'_apply, Matrix.dotProduct_mulVec,
       ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, hT, Matrix.one_mulVec]
     exact (mem_rowPlane_iff _ _).1 hr w hw
+
+/-- The reversed peripheral element `b₀ = (b₁ b₂)⁻¹` with `b_i = a_i⁻¹`. -/
+def reversedPeripheral : Γ := (a₁⁻¹*a₂⁻¹)⁻¹
+/-- The rebased cusp logarithm `ζ ∘ a₁`. -/
+def rebasedLog (z : UpperHalfPlane) : ℂ := cuspParameter (a₁ • z)
+/-- The rebased cusp parameter `exp (2πi ζ(a₁ z))`. -/
+def rebasedParameter (z : UpperHalfPlane) : ℂ := Complex.exp (2*Real.pi*Complex.I*rebasedLog z)
+
+/-- `b₀ = a₂ a₁ = a₁⁻¹ a₀⁻¹ a₁`, with raw homology `J M₀ J = A₂ A₁ = A₁⁻¹ M₀⁻¹ A₁`. -/
+theorem reversed_peripheral_word : reversedPeripheral = a₂*a₁ ∧
+    reversedPeripheral = a₁⁻¹*a₀⁻¹*a₁ ∧
+    markingInvolution*M₀*markingInvolution = A₂*A₁ ∧
+    markingInvolution*M₀*markingInvolution = (↑(A₁gl⁻¹) : M4)*M₀inv*A₁ := by
+  have h := PeripheralTransport.inverse_peripheral a₁ a₂
+  refine ⟨h.1, ?_, by decide, ?_⟩
+  · rw [reversedPeripheral, h.2, a₀]
+  · change markingInvolution*M₀*markingInvolution = A₁^2*M₀inv*A₁
+    decide
+
+private theorem cuspParameter_inv_shift (w : UpperHalfPlane) :
+    cuspParameter (a₀⁻¹ • w) = cuspParameter w - 1 := by
+  have := cuspParameter_shift (a₀⁻¹ • w)
+  rw [smul_inv_smul] at this
+  linear_combination -this
+
+/-- `b₀` decreases the rebased cusp logarithm by `1` and fixes the rebased parameter; the
+converted datum increments by `(T - 1, U, B + 1)` under `b₀`. -/
+theorem reversed_peripheral_coordinate (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    rebasedLog (reversedPeripheral • z) = rebasedLog z-1 ∧
+    rebasedLog (reversedPeripheral⁻¹ • z) = rebasedLog z+1 ∧
+    rebasedParameter (reversedPeripheral • z) = rebasedParameter z ∧
+    upperTriple c (reversedPeripheral • z) = ((upperTriple c z).1-1,(upperTriple c z).2.1,(upperTriple c z).2.2+1) := by
+  have hL : ∀ w, rebasedLog (reversedPeripheral • w) = rebasedLog w-1 := by
+    intro w
+    have hw : a₁ • reversedPeripheral • w = a₀⁻¹ • a₁ • w := by
+      rw [← mul_smul, ← mul_smul, reversed_peripheral_word.2.1, a₀, inv_inv]
+      congr 1
+      group
+    rw [rebasedLog, hw, cuspParameter_inv_shift, rebasedLog]
+  refine ⟨hL z, ?_, ?_, ?_⟩
+  · have := hL (reversedPeripheral⁻¹ • z)
+    rw [smul_inv_smul] at this
+    linear_combination -this
+  · rw [rebasedParameter, rebasedParameter, hL, mul_sub, mul_one, Complex.exp_sub,
+      Complex.exp_two_pi_mul_I, div_one]
+  · have hG := inverse_generator_covariance c hc
+    set y := reversedPeripheral • z with hy
+    have hz : z = a₁⁻¹ • a₂⁻¹ • y := by
+      rw [← mul_smul, hy, ← mul_smul, reversedPeripheral, mul_inv_cancel, one_smul]
+    have hT : (upperTriple c y).1 ≠ 0 := by
+      simp only [upperTriple, conversion]
+      exact one_div_ne_zero (fun h => upperTriple_im_ne c y (by rw [h, Complex.zero_im]))
+    have hcalc : upperTriple c z = ((upperTriple c y).1+1,(upperTriple c y).2.1,(upperTriple c y).2.2-1) := by
+      rw [hz, hG.2.2.2.2.1, hG.2.2.2.2.2]
+      exact native_transform_product _ _ _ hT
+    rw [hcalc]
+    ext <;> simp
 end Center.Native.PeriodConvention
 end

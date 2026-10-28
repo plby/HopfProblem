@@ -31,7 +31,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B22 | 834ad807 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B23 | 35322438 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B24 | 0f2444fe | `Center/Native/Algebra/PeriodConvention.lean` |
-| B25 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
+| B25 | 84b32141 | `Center/Native/Algebra/PeriodConvention.lean` |
+| B26 | (this commit) | `Center/Native/Algebra/PeriodConvention.lean` |
 
 ## In progress
 
@@ -39,7 +40,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B26 (reversed peripheral word and rebased coordinate), then B27 … B47.
+B27 (finite lifts, characters and residues), then B28 … B47.
 
 ## Blocked / waiting
 

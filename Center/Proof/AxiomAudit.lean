@@ -4446,3 +4446,14 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.converted_plane_covariance
 #check @Center.Native.PeriodConvention.conversion_intertwines
 #print axioms Center.Native.PeriodConvention.conversion_intertwines
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N26) -/
+#check @Center.Native.PeriodConvention.reversedPeripheral
+#print axioms Center.Native.PeriodConvention.reversedPeripheral
+#check @Center.Native.PeriodConvention.rebasedLog
+#print axioms Center.Native.PeriodConvention.rebasedLog
+#check @Center.Native.PeriodConvention.rebasedParameter
+#print axioms Center.Native.PeriodConvention.rebasedParameter
+#check @Center.Native.PeriodConvention.reversed_peripheral_word
+#print axioms Center.Native.PeriodConvention.reversed_peripheral_word
+#check @Center.Native.PeriodConvention.reversed_peripheral_coordinate
+#print axioms Center.Native.PeriodConvention.reversed_peripheral_coordinate
