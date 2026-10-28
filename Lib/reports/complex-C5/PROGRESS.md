@@ -228,10 +228,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 
 - C5-N21d: commit "feat(Center): native supported regluing at the exact common height", 3 outputs.
 
+- C5-N22: commit "feat(Center): the native common-height cap comparison",
+  `NativeFilledComparison`, `native_filled_comparison_at_radius`, `native_filled_comparison_exists`.
+
 ### In progress
 
-- C5-N22 (`FilledCuspComparison.lean`): zero-correction identification with the natural cap,
-  N20 deformation, annular formula.
+- C5-N24 (`CuspFraming.lean`), then N28.
 
 ### Next
 

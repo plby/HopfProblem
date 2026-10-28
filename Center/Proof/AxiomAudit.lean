@@ -208,6 +208,7 @@ import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.CuspAttachment
 import Center.Native.Complex.CommonHeightCollar
 import Center.Native.Complex.CommonHeightRegluing
+import Center.Native.Complex.FilledCuspComparison
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5390,3 +5391,33 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.parameter_identity
 #check @Center.Native.Complex.CuspFilling.collar_common_height
 #print axioms Center.Native.Complex.CuspFilling.collar_common_height
+
+/-! ## `Center.Native.Complex.FilledCuspComparison` (C5-N22) -/
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.mk
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.mk
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.attachment
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.attachment
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.native_radius
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.native_radius
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus_inside
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annulus_inside
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.comparison
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.comparison
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.height
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.height
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth_symm
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.smooth_symm
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.strata
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.strata
+#check @Center.Native.Complex.CuspFilling.NativeFilledComparison.annular_formula
+#print axioms Center.Native.Complex.CuspFilling.NativeFilledComparison.annular_formula
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_at_radius
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_at_radius
+#check @Center.Native.Complex.CuspFilling.native_filled_comparison_exists
+#print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_exists

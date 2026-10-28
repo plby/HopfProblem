@@ -3067,3 +3067,28 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CommonHeightRegluing` — `Build completed
   successfully (9099 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9761 jobs. No warning
   in the module. Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N22 — Native common-height cap comparison
+
+- Destination: new `Center/Native/Complex/FilledCuspComparison.lean` (legacy). Imports: the recorded
+  `CuspAttachment`, `CommonHeightCollar`, `Lib.Geometry.Complex.Cusp.RelativeDeformation`, plus
+  `Center.Native.Complex.CommonHeightRegluing` (for N21d `parameter_identity`; not in the recorded
+  list — listed under "For the ledger").
+- Outputs (verbatim): `NativeFilledComparison` with its 10 fields, `native_filled_comparison_at_radius`,
+  `native_filled_comparison_exists`.
+- Construction: the attachment is `nativeAttachmentOf` for a filling family `A` over `[-1, 2]`
+  (N07); the annulus `(r_b/2, (r_b + δ)/2)` with `R = 1/2`, `δ = attachmentRadius ρ`, `ε := δ`.
+  `comparison := Z⁻¹ ≫ D` with `Z` the zero-correction identification (private
+  `nativeZeroFilled`: the zero-correction action is the pure shear, carried by `nativeFanHomeomorph`
+  to the deck translation by `(ℓ₁, -ℓ₀)`; biholomorphic for `A.atlas 0` and `naturalFilledAtlas`)
+  and `D` N20 `relative_filled_deformation` on the height annulus `[F(inner), F(outer)]`.
+  Strata: crossings are local (restriction to `‖t‖ < ρ`) and invariant under the biholomorphism
+  `Z⁻¹`, then N20. Annular formula: with `v = x - k(θ)` and real period coordinates
+  `(n, m) = ((v₂, v₃), -(v₀, v₁))`, `Z` of the zero real period point is the collar point at height
+  radius `F(r)` (`nativeCollar_original_logarithms`, `parameter_identity`, the dense torus point is
+  `torusMk (u₀, u₁, q)`), `D` maps it to the real period point at correction one, and the filling's
+  punctured identification maps that to `correctedRealPeriodPoint θ r v`, the landed
+  `nativeAnnularComparison` of the collar point at radius `r` (`nativeAnnularComparison_real_period`).
+- Focused check: `lake.sh build Center.Native.Complex.FilledCuspComparison` — `Build completed
+  successfully (9146 jobs).` No warning in the module. `lake.sh build Center Center.Proof.AxiomAudit` —
+  9767 jobs; all axiom lines within `[propext, Classical.choice, Quot.sound]`.
