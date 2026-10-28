@@ -535,14 +535,8 @@ private theorem nativeCusp_deriv_ne_zero (z : UpperHalfPlane) :
 
 private theorem nativeCusp_eventually_small (ε : ℝ) (hε : 0 < ε) :
     ∃ Y : ℝ, ∀ z : UpperHalfPlane, Y < (cuspParameter z).im → ‖cuspExponential z‖ < ε := by
-  have he := (UpperHalfPlane.qParam_tendsto_atImInfty (by norm_num : (0:ℝ) < 1)).eventually
-    (Metric.ball_mem_nhds (0:ℂ) hε)
-  obtain ⟨Y,hY⟩ := UpperHalfPlane.atImInfty_mem _ |>.mp he
-  refine ⟨Y,fun z hz => ?_⟩
-  have hh := hY (nativeCuspHomeomorph z) hz.le
-  change dist (Function.Periodic.qParam 1 (nativeCuspHomeomorph z : ℂ)) 0 < ε at hh
-  simpa only [Metric.mem_ball,dist_zero_right,Function.Periodic.qParam,Complex.ofReal_one,div_one,
-    (nativeCuspHomeomorph_apply z).1,cuspExponential] using hh
+  obtain ⟨Y,_,hY⟩ := triangleCusp_exponential_small nativeTriangle hε
+  exact ⟨Y,hY⟩
 
 
 private theorem nativeAuxiliary_cusp_expression :

@@ -181,12 +181,8 @@ theorem constructedPeriodInput_indefinite (c : ℂ) (hc : AdmissibleConstant c) 
     HasHermitianInertia (fun x y : (constructedPeriodInput c hc).periods.plane z =>
       Complex.I*nativeForm x.val (fun i => conj (y.val i))) 1 1 := by
   rw [constructedPeriodInput_kernel]
-  refine ⟨?_,(native_hermitian_signature _ _ _ (scalarLift_spec.2.1 z) ((admissibleConstant_iff c).mp hc z)).1⟩
-  intro x hx y hy
-  rw [nativeGraphPlane_mem] at hx hy
-  dsimp [nativeForm]
-  rw [hx.1,hx.2,hy.1,hy.2]
-  ring
+  exact ⟨(nativeSymplectic_graph _ _ _).2.2,
+    (native_hermitian_signature _ _ _ (scalarLift_spec.2.1 z) ((admissibleConstant_iff c).mp hc z)).1⟩
 
 theorem constructedPeriodInput_stabilizer (c : ℂ) (hc : AdmissibleConstant c)
     (z : UpperHalfPlane) (g : Center.Native.Γ) (hg : g • z=z) :

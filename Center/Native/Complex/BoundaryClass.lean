@@ -30,8 +30,9 @@ def nativeExplicitDelta (c : ℂ) (R θ r : ℝ) : Center.Native.E 4 :=
 
 private theorem nativeM0_real (x : Center.Native.E 4) :
     (Center.Native.realMat Center.Native.M₀).mulVec x= ![x 0,x 1,x 2+x 1,x 3-x 0] := by
+  rw [show Center.Native.realMat Center.Native.M₀=Center.Native.M₀ℝ from rfl,Center.Native.M₀ℝ_mulVec]
   ext i
-  fin_cases i <;> simp [Center.Native.realMat,Center.Native.M₀,Matrix.mulVec,dotProduct,Fin.sum_univ_succ] <;> ring
+  fin_cases i <;> simp <;> ring
 
 def nativePeripheralLinear : Center.Native.E 4 ≃L[ℝ] Center.Native.E 4 :=
   LinearEquiv.toContinuousLinearEquiv {

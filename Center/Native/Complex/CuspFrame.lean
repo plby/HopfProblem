@@ -30,11 +30,7 @@ structure NativeCuspData (c : ℂ) where
 
 private theorem nativeCuspExponential_norm (z : UpperHalfPlane) :
     ‖cuspExponential z‖=Real.exp (-2*Real.pi*(cuspParameter z).im) := by
-  rw [cuspExponential,Complex.norm_exp]
-  congr 1
-  simp only [Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-    Complex.re_ofNat,Complex.im_ofNat,Complex.I_re,Complex.I_im]
-  ring
+  simpa [cuspExponential,Function.Periodic.qParam] using Function.Periodic.norm_qParam 1 (cuspParameter z)
 
 private theorem nativeCuspData_exists (c : ℂ) : Nonempty (NativeCuspData c) := by
   obtain ⟨εh,Yh,hεh,h,u,hh,_,_,hhe⟩ := scalarLift_cusp

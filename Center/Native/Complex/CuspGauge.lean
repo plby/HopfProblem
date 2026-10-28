@@ -30,11 +30,7 @@ private theorem nativeLogExponential_mem (c s : ℂ)
     Complex.exp (2*Real.pi*Complex.I*s) ∈ Metric.ball 0 (nativeCuspData c).radius := by
   rw [Metric.mem_ball,dist_zero_right]
   have hn : ‖Complex.exp (2*Real.pi*Complex.I*s)‖=Real.exp (-2*Real.pi*s.im) := by
-    rw [Complex.norm_exp]
-    congr 1
-    simp only [Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-      Complex.re_ofNat,Complex.im_ofNat,Complex.I_re,Complex.I_im]
-    ring
+    simpa [Function.Periodic.qParam] using Function.Periodic.norm_qParam 1 s
   rw [hn,← Real.exp_log (nativeCuspData c).positive,Real.exp_lt_exp]
   change -Real.log (nativeCuspData c).radius/(2*Real.pi)<s.im at hs
   have h := (div_lt_iff₀ (by positivity : (0:ℝ)<2*Real.pi)).mp hs

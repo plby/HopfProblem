@@ -197,7 +197,7 @@ Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
 - [x] 2. H2: the seven dead private helpers (`firstAffine_sub`, `homogeneous_cusp_invariant`, `firstAffine_cusp_invariant`, `nativeSaturation_open`, `nativeSaturation_smul`, `nativeSphereChartFunction_finite`, `lineLocal_nf`) deleted — each is absent at `dda1dd64` (branch-only); Lib/Center/Unused + both audits green (9907 jobs).
 - [x] 3. H3: `set_option backward.isDefEq.respectTransparency false` deleted from `Cousin.lean`; confirmed unnecessary — the standard build is green (10097 jobs) with only the pre-existing `hk` warning in the file.
 - [x] 4. H4: no declaration needs a raised limit — `AnnularComparison.lean` elaborates under the default (`lake env lean`, exit 0) and `BoundaryClass.lean`'s `200000` was the default already; both file-wide options deleted. `Center` + audit green (9699 jobs), warning sets unchanged (59 lines each).
-- [ ] 5. H5 re-proofs.
+- [x] 5. H5: six re-proofs replaced — `nativeCuspExponential_norm` (CuspFrame) and `nativeLogExponential_mem` (CuspGauge) by Mathlib `Function.Periodic.norm_qParam` (`cuspExp_norm` is not reachable from their imports), CuspScope's copy by `cuspExp_norm`; `nativeM0_real` through `M₀ℝ_mulVec`; `nativeCusp_eventually_small` by `triangleCusp_exponential_small nativeTriangle`; the isotropy conjunct of `constructedPeriodInput_indefinite` by `(nativeSymplectic_graph _ _ _).2.2`. Kept and listed for the ledger: `scalarLift ≠ 0`, coe-to-sphere holomorphy (no existing statement), `exp_of_sq_eq_zero`. `Center` + audit green (9699 jobs), warning counts unchanged.
 - [ ] 6. H7 `curveMultiplicity_complexCharts`.
 - [ ] 7. H11/H9 notes.
 - [ ] 8. Receipt section.

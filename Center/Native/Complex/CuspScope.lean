@@ -88,12 +88,8 @@ theorem nativeSymmetricPeriod_cusp (c : ℂ) : ∃ Y K : ℝ, 0 ≤ K ∧
   refine ⟨-Real.log r₁/(2*Real.pi),K,hK,?_⟩
   intro z hz
   have hq : ‖cuspExponential z‖ < r₁ := by
-    have he : ‖cuspExponential z‖=Real.exp (-2*Real.pi*(cuspParameter z).im) := by
-      rw [cuspExponential,Complex.norm_exp]
-      congr 1
-      simp only [Complex.mul_re,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-        Complex.re_ofNat,Complex.im_ofNat,Complex.I_re,Complex.I_im]
-      ring
+    have he : ‖cuspExponential z‖=Real.exp (-2*Real.pi*(cuspParameter z).im) :=
+      cuspExp_norm (cuspParameter z)
     rw [he,← Real.exp_log hr,Real.exp_lt_exp]
     have hh := (div_lt_iff₀ (by positivity : (0:ℝ)<2*Real.pi)).mp hz
     nlinarith
