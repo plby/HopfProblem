@@ -8102,3 +8102,107 @@ ComplexManifold.quotient_isManifold : ∀ {E : Type u} [inst : NormedAddCommGrou
     IsManifold (modelWithCornersSelf ℂ E) 1 Q ∧
       IsLocalDiffeomorph (modelWithCornersSelf ℂ E) (modelWithCornersSelf ℂ E) 1 q
 ```
+
+## At 565927db (after merging center/native eb058ecd)
+
+The 909 names were re-printed at 565927db (same `ppExpr` method, all 909 resolve). Nine types changed,
+all by the landed C3 amendment (recert table §4: binder drops in N11, N19, N22, N27 and the strengthened
+N28 conclusion); the other 900 are byte-identical to the list above. The nine head types:
+
+```text
+Center.Native.Complex.finite_quotient_characters : ∀ (c : ℂ),
+  ∃ R₁ R₂,
+    (∀ (x : Fin 4 → ℂ),
+        (Center.Native.Complex.nativePeriodMap (Center.Native.Complex.scalarLift Center.Native.Complex.nativeFirstPoint)
+              (Center.Native.Complex.firstAffineFunction Center.Native.Complex.nativeFirstPoint)
+              (Center.Native.Complex.shiftedSecond c Center.Native.Complex.nativeFirstPoint))
+            ((Matrix.map Center.Native.A₁ Int.cast).mulVec x) =
+          R₁
+            ((Center.Native.Complex.nativePeriodMap
+                (Center.Native.Complex.scalarLift Center.Native.Complex.nativeFirstPoint)
+                (Center.Native.Complex.firstAffineFunction Center.Native.Complex.nativeFirstPoint)
+                (Center.Native.Complex.shiftedSecond c Center.Native.Complex.nativeFirstPoint))
+              x)) ∧
+      (∀ (x : Fin 4 → ℂ),
+          (Center.Native.Complex.nativePeriodMap
+                (Center.Native.Complex.scalarLift Center.Native.Complex.nativeSecondPoint)
+                (Center.Native.Complex.firstAffineFunction Center.Native.Complex.nativeSecondPoint)
+                (Center.Native.Complex.shiftedSecond c Center.Native.Complex.nativeSecondPoint))
+              ((Matrix.map Center.Native.A₂ Int.cast).mulVec x) =
+            R₂
+              ((Center.Native.Complex.nativePeriodMap
+                  (Center.Native.Complex.scalarLift Center.Native.Complex.nativeSecondPoint)
+                  (Center.Native.Complex.firstAffineFunction Center.Native.Complex.nativeSecondPoint)
+                  (Center.Native.Complex.shiftedSecond c Center.Native.Complex.nativeSecondPoint))
+                x)) ∧
+        ∃ e₁ e₂,
+          (∀ (v : Fin 2 → ℂ), e₁ (R₁ v) = ![Complex.exp (4 * ↑Real.pi * Complex.I / 3) * e₁ v 0, e₁ v 1]) ∧
+            ∀ (v : Fin 2 → ℂ), e₂ (R₂ v) = ![Complex.I * e₂ v 0, e₂ v 1]
+
+Center.Native.Complex.firstAffineFunction_root_sign_independent : ∀ (F f : UpperHalfPlane → ℂ),
+  Center.Native.Complex.FirstAffineCondition f → f = Center.Native.Complex.firstAffineFunction
+
+Center.Native.Complex.nativeOpenFibre_complex : ∀ (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) (z : UpperHalfPlane),
+  ∃ a,
+    CompactSpace (Center.Native.Complex.NativeOpenFibre z) ∧
+      ComplexGeometry.Hol a.charts (Center.Native.Complex.constructedOpenAtlas c hc).charts Subtype.val ∧
+        IsCancelSMul (↥(MulAction.stabilizer Center.Native.Γ z))
+            (Center.Native.E 4 ⧸ Center.Native.Complex.nativeFullLattice) ∧
+          ∃ b,
+            ComplexGeometry.Bihol b.charts a.charts (Center.Native.Complex.nativeOpenFibreHomeomorph z) ∧
+              ComplexGeometry.Hol
+                (ComplexGeometry.fibreTorusAtlas (Center.Native.Complex.constructedPeriodInput c hc).periods
+                    Center.Native.Complex.nativeFullLattice z).charts
+                b.charts
+                (Quotient.mk
+                  (MulAction.orbitRel (↥(MulAction.stabilizer Center.Native.Γ z))
+                    (Center.Native.E 4 ⧸ Center.Native.Complex.nativeFullLattice)))
+
+ComplexGeometry.differentialRatio : {X : Type uX} →
+  [inst : TopologicalSpace X] →
+    [T2Space X] →
+      [SecondCountableTopology X] →
+        [ConnectedSpace X] →
+          (a : ComplexGeometry.Atlas ℂ X) →
+            (f g : X → ℂ) → ComplexGeometry.CurveMeromorphic a f → ComplexGeometry.CurveMeromorphic a g → X → ℂ
+
+ComplexGeometry.differentialRatio_exists_unique : ∀ {X : Type uX} [inst : TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (f g : X → ℂ),
+  ComplexGeometry.CurveMeromorphic a f →
+    ComplexGeometry.CurveMeromorphic a g → ∃! K, ComplexGeometry.DifferentialRatio a f g K
+
+ComplexGeometry.differentialRatio_spec : ∀ {X : Type uX} [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : SecondCountableTopology X]
+  [inst_3 : ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (f g : X → ℂ) (hf : ComplexGeometry.CurveMeromorphic a f)
+  (hg : ComplexGeometry.CurveMeromorphic a g),
+  ComplexGeometry.DifferentialRatio a f g (ComplexGeometry.differentialRatio a f g hf hg)
+
+ComplexGeometry.sphereMap_meromorphic_coordinate : ∀ {X : Type uX} [inst : TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (H : X → RiemannSphere),
+  ComplexGeometry.Hol a.charts ComplexGeometry.sphereAtlas.charts H →
+    ComplexGeometry.CurveMeromorphic a (ComplexGeometry.sphereFiniteCoordinate ∘ H)
+
+ComplexGeometry.sphere_torsor_translate : ∀ {ι : Type uI} (k : ℤ) (L : ComplexGeometry.LineTransition ComplexGeometry.sphereAtlas ι)
+  (e : ComplexGeometry.LineIso L (ComplexGeometry.sphereLine k)) (T : ComplexGeometry.AffineLineTorsor L)
+  (s : ComplexGeometry.TorsorSection T) (p : Polynomial ℂ),
+  ComplexGeometry.PolynomialDegreeLE p k →
+    ∃! t,
+      ∀ (i : ι) (z : ℂ),
+        ↑z ∈ L.domain i → e.coefficient false i ↑z * (t.coefficient i ↑z - s.coefficient i ↑z) = Polynomial.eval z p
+
+ComplexGeometry.squareRoot_character_from_order : ∀ {X : Type uX} [inst : TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X]
+  (a : ComplexGeometry.Atlas ℂ X) (F G c : X → ℂ),
+  ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts F →
+    ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts c →
+      (∀ (x : X), c x ≠ 0) →
+        (∀ (x : X), F x ^ 2 = G x) →
+          ∀ (e : X ≃ₜ X),
+            ComplexGeometry.Bihol a.charts a.charts e →
+              (∀ (x : X), G (e x) = c x ^ 2 * G x) →
+                ∀ (p : X),
+                  e p = p →
+                    ∀ (k : ℕ),
+                      ComplexGeometry.curveMeromorphicOrder a F p = ↑k →
+                        ∀ (chart : ComplexGeometry.CenteredCurveChart a p) (ζ : ℂ),
+                          deriv (fun z => ↑chart.chart (e (↑chart.chart.symm z))) 0 = ζ →
+                            c p = ζ ^ k → ∀ (x : X), F (e x) = c x * F x
+```

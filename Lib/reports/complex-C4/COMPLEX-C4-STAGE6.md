@@ -226,3 +226,31 @@ complex structure induces the native smooth structure. The multipliers checked f
 generators are the positive ones, e^{2πi/3} at t₁i and i at i.
 
 Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high.
+
+## Review fixes and integration 2026-10-28
+
+Fix seat (Claude Opus 5.5) on the merge head 565927db (center/native eb058ecd merged into the branch;
+`git merge-base --is-ancestor eb058ecd HEAD`: true). Review: `s6-notes/review/stage6-complex-C4-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES: F1, F2 minor; F3, F4 trivial). Contract: the frozen C4 ledger (now 80c05516… after
+the C3-amendment recert; no C4 record changed). No public statement changed.
+
+### Integration of the landed C3/K6 amendments (item 0)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` on 565927db:
+  exit 0, `Build completed successfully (10131 jobs).` (first try; all eight C4 Center modules rebuilt
+  against the amended C3 modules).
+- Call changes in C4 code: **0**. No C4 proof calls any of the amended C3 forms of the recert table §4
+  (`sphere_torsor_translate`, `differentialRatio{,_exists_unique,_spec}`, `sphereMap_meromorphic_coordinate`,
+  `squareRoot_character_from_order`, `firstAffineFunction_root_sign_independent`,
+  `finite_quotient_characters`, `nativeAffineGauge_peripheral`, N28 `nativeOpenFibre_complex`) and none
+  uses the archived N41 helper `real_valued_holomorphic_constant` (grep over the 25 C4 files outside the
+  two audit modules: no hit). The audit merge resolution keeps both sides' probes; the only removed probe
+  line is C3's own `real_valued_holomorphic_constant` (now probed in `Unused.lean`).
+- Supplier signatures re-printed at 565927db (all 909 resolve): nine types changed, exactly the nine
+  ledger-quoted C3 suppliers the amendment changes (N11 `sphere_torsor_translate` without `hk`; N19
+  `differentialRatio`, `_exists_unique`, `_spec` without `hgn`, `sphereMap_meromorphic_coordinate` without
+  `hn`, `squareRoot_character_from_order` without `hG`; N22 `firstAffineFunction_root_sign_independent`
+  without `hF hpow`; N27 `finite_quotient_characters` without `hc`; N28 `nativeOpenFibre_complex` with the
+  final `Bihol ∧ Hol` conjunction). Verbatim head types appended to `ACTUAL-SUPPLIER-SIGNATURES.md`
+  ("At 565927db"). All are binder drops or a strengthened conclusion of suppliers C4 does not call:
+  no return, no wait.
