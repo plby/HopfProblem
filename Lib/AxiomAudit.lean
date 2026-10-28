@@ -15670,3 +15670,58 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.quotient_character
 #check @ComplexGeometry.CuspFilling.atlas_real_smooth
 #print axioms ComplexGeometry.CuspFilling.atlas_real_smooth
+
+/-! ## `Lib.Geometry.Complex.Cusp.PeriodicFan` (C5-N04) -/
+
+#check @ComplexGeometry.CuspFilling.fanSlice
+#print axioms ComplexGeometry.CuspFilling.fanSlice
+#check @ComplexGeometry.CuspFilling.PeriodicFan
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan
+#check @ComplexGeometry.CuspFilling.PeriodicFan.mk
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.mk
+#check @ComplexGeometry.CuspFilling.PeriodicFan.positive_rank
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.positive_rank
+#check @ComplexGeometry.CuspFilling.PeriodicFan.fan
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.fan
+#check @ComplexGeometry.CuspFilling.PeriodicFan.heightOne
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.heightOne
+#check @ComplexGeometry.CuspFilling.PeriodicFan.block
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.block
+#check @ComplexGeometry.CuspFilling.PeriodicFan.unimodular
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.unimodular
+#check @ComplexGeometry.CuspFilling.PeriodicFan.shears
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.shears
+#check @ComplexGeometry.CuspFilling.PeriodicFan.complete
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.complete
+#check @ComplexGeometry.CuspFilling.PeriodicFan.locallyFinite
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.locallyFinite
+#check @ComplexGeometry.CuspFilling.PeriodicFan.pure
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.pure
+#check @ComplexGeometry.CuspFilling.PeriodicFan.finite_mod_translation
+#print axioms ComplexGeometry.CuspFilling.PeriodicFan.finite_mod_translation
+#check @ComplexGeometry.CuspFilling.Correction
+#print axioms ComplexGeometry.CuspFilling.Correction
+#check @ComplexGeometry.CuspFilling.Correction.mk
+#print axioms ComplexGeometry.CuspFilling.Correction.mk
+#check @ComplexGeometry.CuspFilling.Correction.radius
+#print axioms ComplexGeometry.CuspFilling.Correction.radius
+#check @ComplexGeometry.CuspFilling.Correction.positive
+#print axioms ComplexGeometry.CuspFilling.Correction.positive
+#check @ComplexGeometry.CuspFilling.Correction.less_one
+#print axioms ComplexGeometry.CuspFilling.Correction.less_one
+#check @ComplexGeometry.CuspFilling.Correction.value
+#print axioms ComplexGeometry.CuspFilling.Correction.value
+#check @ComplexGeometry.CuspFilling.Correction.holomorphic
+#print axioms ComplexGeometry.CuspFilling.Correction.holomorphic
+#check @ComplexGeometry.CuspFilling.denseTorusPoint
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint
+#check @ComplexGeometry.CuspFilling.denseTorusPoint_characters
+#print axioms ComplexGeometry.CuspFilling.denseTorusPoint_characters
+#check @ComplexGeometry.CuspFilling.correctionUnits
+#print axioms ComplexGeometry.CuspFilling.correctionUnits
+#check @ComplexGeometry.CuspFilling.correctedAction
+#print axioms ComplexGeometry.CuspFilling.correctedAction
+#check @ComplexGeometry.CuspFilling.correctedAction_holomorphic
+#print axioms ComplexGeometry.CuspFilling.correctedAction_holomorphic
+#check @ComplexGeometry.CuspFilling.correctedAction_dense_formula
+#print axioms ComplexGeometry.CuspFilling.correctedAction_dense_formula

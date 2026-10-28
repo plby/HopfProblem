@@ -80,3 +80,19 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
   chart-wise holomorphy on the native threefold); none is consumed elsewhere.
 - Focused check: `lake.sh build Center.Native.Complex.NaturalCusp` — `Build completed successfully (9093 jobs).`
 - Axioms: all 9 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `9765f174`.
+
+### C5-N04 — Full-period correction on a periodic toric space
+
+- Destination: new `Lib/Geometry/Complex/Cusp/PeriodicFan.lean`; legacy; recorded context; imports
+  the record's two.
+- Outputs (26 incl. structure constructors/fields), verbatim; the membership proof inside the
+  statement of `correctedAction_dense_formula` (a `by sorry` in the probe) is supplied.
+- Proof (P005–P006): the dense-torus point is the character point `m ↦ u^m q^{m_g}` of any cone;
+  all these chart points agree through intersection faces, so the formula holds in every chart.
+  The cocycle is `exp(2πi C(q) m)`; the action and its laws are `correctedToricAction` and
+  `correctedToricAction_laws`; the dense formula is `correctedToricAction_chart` with
+  `correctedChartAction_character` and the shear character.
+- Warning kept: `correctedAction` is a `def` of class type (semireducible), as recorded.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.PeriodicFan` — `Build completed successfully (8765 jobs).`
+- Axioms: all 26 within `[propext, Classical.choice, Quot.sound]`.
