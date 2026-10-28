@@ -203,6 +203,7 @@ import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.FixedCarrierTopology
 import Center.Native.Complex.MarkedPeriods
+import Center.Native.Complex.PeriodicFan
 
 /-!
 # `Center`: material specific to the center construction

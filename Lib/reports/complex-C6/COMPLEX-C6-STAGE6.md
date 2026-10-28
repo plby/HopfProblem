@@ -149,3 +149,21 @@ Imports beyond the record's field (supplier modules): `Center.Native.Complex.Cus
 and `Center.lean`, probed in both audits. Focused check `lake.sh build Center.Native.Complex.MarkedPeriods
 Center.Proof.AxiomAudit` (and `Lib.Geometry.Complex.LogarithmicBound`): exit 0; `#print axioms` of all
 20 outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N08 — `Center/Native/Complex/PeriodicFan.lean` (new, legacy)
+
+Outputs `signedNativePeriodicFan`, `signedNativePeriodicFan_spec`; signatures as recorded (the record's
+repeated `abbrev E₃` is the N01 declaration, imported). Representation: fan `nativeSmoothFan`, height
+`nativeFanHeightOne`, block `-B₀`, shears `nativeFanShears.permutation ∘ invMonoidHom` (the shears of
+`-B₀` with label `m` are those of `B₀` with label `-m`). The four triangulation facts are proved here:
+height-one slices cover `ℝ²` (floor coordinates, up/down triangle), are locally finite (a slice meeting the
+unit ball about `x` belongs to a triangle with corner within distance 2 of `x`), every cone is a face of the
+full triangle cone (face relation from the fan's `intersections` and `injective` fields; dimension three from
+three independent rays, determinant `±1`), and finitely many cones modulo translation (the 16 faces at the
+origin; shear image of a face cone computed on rays). Hausdorff/second countable from
+`toricFan_hausdorff_secondCountable`; surjectivity of `-B₀` from `nativeFan_translation_full`. The C4
+helper lemmas on native ray cones are private to `Fan.lean`/`NaturalCusp.lean` and could not be reused;
+the arguments here are self-contained. Imports beyond the record's field: `Center.Native.Complex.Fan`,
+`Lib.Geometry.Complex.Cusp.PeriodicFan`. All helpers private. Focused check `lake.sh build
+Center.Native.Complex.PeriodicFan Center.Proof.AxiomAudit`: exit 0; `#print axioms` of both outputs:
+`[propext, Classical.choice, Quot.sound]`.
