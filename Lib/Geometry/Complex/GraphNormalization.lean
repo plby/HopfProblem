@@ -3514,4 +3514,114 @@ theorem graph_metric_pairing {n : ℕ} (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ 
 
 end N24
 
+section N25
+variable {n : ℕ}
+
+private theorem splitForm_map (C : Matrix (Fin n) (Fin n) ℝ) :
+    (Matrix.fromBlocks 0 C (-C.transpose) 0).map Complex.ofReal =
+      Matrix.fromBlocks 0 (C.map Complex.ofReal) (-(C.map Complex.ofReal).transpose) 0 := by
+  rw [Matrix.fromBlocks_map, Matrix.map_zero _ Complex.ofReal_zero, map_ofReal_neg,
+    Matrix.transpose_map]
+
+private theorem splitForm_inv (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 0) :
+    (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹ =
+      Matrix.fromBlocks 0 (-C⁻¹.transpose) C⁻¹ 0 := by
+  have hu : IsUnit C.det := isUnit_iff_ne_zero.2 hc
+  refine Matrix.inv_eq_right_inv ?_
+  rw [Matrix.fromBlocks_multiply, ← Matrix.fromBlocks_one]
+  congr 1 <;> simp [Matrix.mul_nonsing_inv _ hu, ← Matrix.transpose_mul,
+    Matrix.nonsing_inv_mul _ hu]
+
+/-- For a real split form `[[0, C], [-Cᵀ, 0]]`: the graph is Lagrangian exactly when `CZ` is
+symmetric, and then `H_P = -2 C Y`, `H_L = -2k Y C⁻ᵀ = k C⁻¹ H_P C⁻ᵀ` for the dual form
+`-k K⁻¹`. -/
+theorem split_symplectic_graph (C : Matrix (Fin n) (Fin n) ℝ) (hc : C.det ≠ 0)
+    (Z : Matrix (Fin n) (Fin n) ℂ) (k : ℝ) :
+    ((graphMatrix Z).transpose * (Matrix.fromBlocks 0 C (-C.transpose) 0).map Complex.ofReal * graphMatrix Z = 0 ↔
+      C.map Complex.ofReal*Z = (C.map Complex.ofReal*Z).transpose) ∧
+    (C.map Complex.ofReal*Z = (C.map Complex.ofReal*Z).transpose →
+      kernelHermitian (Matrix.fromBlocks 0 C (-C.transpose) 0) Z =
+        (-2 : ℂ) • (C.map Complex.ofReal * (Z.map Complex.im).map Complex.ofReal) ∧
+      rowHermitian (-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹) Z =
+        (-2*(k : ℂ)) • ((Z.map Complex.im).map Complex.ofReal * C⁻¹.transpose.map Complex.ofReal) ∧
+      rowHermitian (-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹) Z =
+        (k : ℂ) • (C⁻¹.map Complex.ofReal * kernelHermitian (Matrix.fromBlocks 0 C (-C.transpose) 0) Z * C⁻¹.transpose.map Complex.ofReal)) := by
+  set Cc := C.map Complex.ofReal
+  set Yc := (Z.map Complex.im).map Complex.ofReal
+  have hCc : Cc.det ≠ 0 := ofReal_det_ne_zero hc
+  have hu : IsUnit Cc.det := isUnit_iff_ne_zero.2 hCc
+  have hCi : C⁻¹.map Complex.ofReal = Cc⁻¹ := map_ofReal_inv hc
+  have hZY : Z - Z.map star = (2 * Complex.I) • Yc := sub_star_eq Z
+  rw [splitForm_map]
+  refine ⟨?_, fun hsym => ?_⟩
+  · have := (isotropic_block_equations Z 0 Cc 0 0 0 0).1
+    rw [this]
+    simp only [Matrix.mul_zero, Matrix.zero_mul, zero_sub, add_zero, Matrix.transpose_mul]
+    constructor
+    · intro h
+      exact (neg_add_eq_zero).1 h
+    · intro h
+      rw [h, neg_add_cancel]
+  · have hsymT : Cc * Z = Z.transpose * Cc.transpose := by rw [hsym, Matrix.transpose_mul]
+    have hmap : ∀ A B : Matrix (Fin n) (Fin n) ℂ, (A * B).map star = A.map star * B.map star := by
+      intro A B
+      ext i j
+      simp [Matrix.mul_apply]
+    have hCs : Cc.map star = Cc := by ext i j; simp [Cc]
+    have hbar : Cc * Z.map star = (Z.map star).transpose * Cc.transpose := by
+      have := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => M.map star) hsymT
+      simp only [hmap, Matrix.transpose_map, hCs] at this
+      exact this
+    have hCiC : Cc⁻¹ * Cc = 1 := Matrix.nonsing_inv_mul _ hu
+    have hbar' : Cc⁻¹ * (Z.map star).transpose = Z.map star * Cc⁻¹.transpose := by
+      calc Cc⁻¹ * (Z.map star).transpose
+          = Cc⁻¹ * ((Z.map star).transpose * Cc.transpose) * Cc⁻¹.transpose := by
+            rw [Matrix.mul_assoc Cc⁻¹, Matrix.mul_assoc (Z.map star).transpose,
+              ← Matrix.transpose_mul, hCiC, Matrix.transpose_one, Matrix.mul_one]
+        _ = Z.map star * Cc⁻¹.transpose := by
+            rw [← hbar, ← Matrix.mul_assoc, hCiC, Matrix.one_mul]
+    have hsym' : Z * Cc⁻¹.transpose = Cc⁻¹ * Z.transpose := by
+      calc Z * Cc⁻¹.transpose = Cc⁻¹ * (Cc * Z) * Cc⁻¹.transpose := by
+            rw [← Matrix.mul_assoc, hCiC, Matrix.one_mul]
+        _ = Cc⁻¹ * Z.transpose := by
+            rw [hsymT, Matrix.mul_assoc Cc⁻¹, Matrix.mul_assoc Z.transpose,
+              ← Matrix.transpose_mul, hCiC, Matrix.transpose_one, Matrix.mul_one]
+    have hP : kernelHermitian (Matrix.fromBlocks 0 C (-C.transpose) 0) Z =
+        (-2 : ℂ) • (Cc * Yc) := by
+      rw [kernelHermitian, splitForm_map, graphMatrix_map_star, graphMatrix, graphMatrix,
+        Matrix.transpose_fromRows, Matrix.fromCols_mul_fromBlocks, Matrix.fromCols_mul_fromRows]
+      simp only [Matrix.transpose_one, Matrix.transpose_neg, Matrix.one_mul, Matrix.mul_one,
+        Matrix.mul_zero, zero_add, add_zero, Matrix.neg_mul, Matrix.mul_neg,
+        neg_neg]
+      rw [← hsymT, ← sub_eq_add_neg, ← Matrix.mul_sub, hZY, Matrix.mul_smul, smul_smul]
+      congr 1
+      linear_combination 2 * Complex.I_mul_I
+    have hBmap : ((-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹).map Complex.ofReal) =
+        Matrix.fromBlocks 0 ((k : ℂ) • Cc⁻¹.transpose) (-(k : ℂ) • Cc⁻¹) 0 := by
+      rw [splitForm_inv C hc, ← hCi]
+      ext (i | i) (j | j) <;> simp [Matrix.transpose_apply]
+    have hL : rowHermitian (-k • (Matrix.fromBlocks 0 C (-C.transpose) 0)⁻¹) Z =
+        (-2*(k : ℂ)) • (Yc * Cc⁻¹.transpose) := by
+      rw [rowHermitian, hBmap, quotientMatrix, Matrix.fromCols_mul_fromBlocks,
+        show (Matrix.fromCols Z (1 : Matrix (Fin n) (Fin n) ℂ)).map star =
+          Matrix.fromCols (Z.map star) 1 by ext i (j | j) <;> simp [Matrix.one_apply, apply_ite],
+        Matrix.transpose_fromCols, Matrix.fromCols_mul_fromRows]
+      simp only [Matrix.transpose_one, Matrix.mul_one, Matrix.mul_zero, zero_add, add_zero,
+        Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul, neg_smul, Matrix.neg_mul]
+      rw [hbar']
+      have : -((k : ℂ) • (Z.map star * Cc⁻¹.transpose)) + (k : ℂ) • (Z * Cc⁻¹.transpose) =
+          (k : ℂ) • ((Z - Z.map star) * Cc⁻¹.transpose) := by
+        rw [Matrix.sub_mul, smul_sub]
+        abel
+      rw [this, hZY, Matrix.smul_mul, smul_smul, smul_smul]
+      congr 1
+      linear_combination (2 * (k : ℂ)) * Complex.I_mul_I
+    have hT : C⁻¹.transpose.map Complex.ofReal = Cc⁻¹.transpose := by
+      rw [Matrix.transpose_map, hCi]
+    rw [hT]
+    refine ⟨hP, hL, ?_⟩
+    rw [hL, hP, hCi, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc, hCiC, Matrix.one_mul,
+      smul_smul, mul_comm]
+end N25
+
 end HolomorphicGraph

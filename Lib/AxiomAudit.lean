@@ -15582,3 +15582,8 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.graph_metric
 #check @HolomorphicGraph.graph_metric_pairing
 #print axioms HolomorphicGraph.graph_metric_pairing
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N25) -/
+
+#check @HolomorphicGraph.split_symplectic_graph
+#print axioms HolomorphicGraph.split_symplectic_graph

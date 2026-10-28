@@ -38,7 +38,8 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B21 | f6dd0130 | `HolomorphicGraph.kernelHermitian`, `HolomorphicGraph.hermitian_radical`, `HolomorphicGraph.realConjugation`, `HolomorphicGraph.intrinsicHermitian`, `HolomorphicGraph.intrinsic_hermitian_radical` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B22 | 6eec1952 | `HolomorphicGraph.rowHermitian`, `HolomorphicGraph.musical_hermitian_scale` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B23 | c2a9f877 | `HolomorphicGraph.hermitian_inertia`, `HolomorphicGraph.inertia_congruence`, `HolomorphicGraph.inertia_scaling`, `HolomorphicGraph.inertia_locally_constant`, `HolomorphicGraph.inertia_connected` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B24 | (the commit adding this line) | `HolomorphicGraph.realPositiveIndex`, `HolomorphicGraph.realInertia`, `HolomorphicGraph.graph_metric`, `HolomorphicGraph.graph_metric_pairing` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B24 | ec0b84a8 | `HolomorphicGraph.realPositiveIndex`, `HolomorphicGraph.realInertia`, `HolomorphicGraph.graph_metric`, `HolomorphicGraph.graph_metric_pairing` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B25 | (the commit adding this line) | `HolomorphicGraph.split_symplectic_graph` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
