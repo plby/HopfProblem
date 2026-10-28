@@ -366,7 +366,7 @@ native consumer uses the reviewer's direct generating-pair argument.
 
 ### B47R — positive local meridian endpoints
 
-Commit: this boundary (`Endpoints of positive meridians in rotation charts`).
+Commit: `5d2e3b46` (`Endpoints of positive meridians in rotation charts`).
 The three promised outputs are in
 `Lib/Geometry/Complex/Surface/MeridianEndpoint.lean`, registered in `Lib.lean`
 and `Lib/AxiomAudit.lean`. All written public signatures match the record modulo
@@ -392,3 +392,22 @@ to `N47_SUPPLIER_SIGNATURES.txt`.
 - `git diff --check`: no output; no admissions or forbidden imports.
 
 For the ledger: no additional public output. Returns: none.
+
+### B47a — native covers and period pullback
+
+Commit: this boundary (`Universal regular cover and native period pullback`).
+All eight outputs are appended to `Center/Native/Algebra/PeriodConvention.lean`;
+their written signatures and six data bodies match the frozen record. The original
+draft's existing proofs are retained. The sole admission is replaced by the private
+P032 proof: if the regular locus were simply connected, endpoint exactness would
+make the endpoint homomorphism injective; transporting the pair-of-pants marking
+would put an element of exact order three in a free group.
+
+- Focused build: `Build completed successfully (9161 jobs).`
+- Separate importing probe: eight outputs resolve, exit 0.
+- All eight axiom lists are contained in `[propext, Classical.choice, Quot.sound]`.
+- `git diff --check`: no output. No admissions, new hypotheses, or returns.
+
+No K6 call required a signature workaround. The current `endpoint_exact`,
+`universal_path_cover`, `intermediate_cover` and `intermediate_equivariance`
+elaborate directly. For the ledger: no additional public output.

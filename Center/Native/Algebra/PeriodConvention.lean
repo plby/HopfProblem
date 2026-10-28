@@ -3,6 +3,7 @@ Copyright (c) 2026 Fabian Franz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
+import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 import Lib.Geometry.Complex.GraphNormalization
 import Lib.Geometry.Complex.PeriodPlane.SymplecticGraph
 import Lib.LinearAlgebra.Complex.Realification
@@ -3197,5 +3198,106 @@ theorem native_surface_supplier : FaithfulSMul Γ UpperHalfPlane ∧
       rw [← constructedCoarseCoordinate_mk, hz, Homeomorph.apply_symm_apply]
     rw [this]
     norm_num
+
+abbrev UniversalRegular (b : regularBase) := RiemannSurface.PathCover b
+instance universalRegularTopology (b : regularBase) : TopologicalSpace (UniversalRegular b) :=
+  RiemannSurface.pathCoverTopology b
+def universalRegularAtlas (b : regularBase) : Atlas ℂ (UniversalRegular b) :=
+  letI := regularBaseAtlas.charts
+  letI := regularBaseAtlas.manifold
+  RiemannSurface.pathCoverAtlas b
+def regularIntermediate (z : regularLocus) : UniversalRegular (regularMk z) → regularLocus :=
+  RiemannSurface.intermediateMap regularMk isQuotientCoveringMap_regularMk.isCoveringMap (regularMk z) z rfl
+def regularEndpoint (z : regularLocus) : RiemannSurface.TraversalGroup (regularMk z) →* Γ :=
+  RiemannSurface.endpointHom regularMk isQuotientCoveringMap_regularMk (regularMk z) z rfl
+
+
+private theorem regularLocus_pathConnected : PathConnectedSpace regularLocus :=
+  isPathConnected_iff_pathConnectedSpace.mp isPathConnected_regularLocus
+
+private theorem regularBase_connected : ConnectedSpace regularBase := by
+  have _ := regularLocus_pathConnected
+  exact isQuotientCoveringMap_regularMk.surjective.connectedSpace continuous_regularMk
+
+private theorem regularLocus_not_simplyConnected (z : regularLocus) :
+    ¬ SimplyConnectedSpace regularLocus := by
+  intro h
+  let := h
+  have _ := regularLocus_pathConnected
+  obtain ⟨hsurj, -, hker⟩ := RiemannSurface.endpoint_exact regularMk
+    isQuotientCoveringMap_regularMk (regularMk z) z rfl
+  have hinj : Function.Injective (regularEndpoint z) := by
+    apply (regularEndpoint z).ker_eq_bot_iff.mp
+    apply le_antisymm ?_ bot_le
+    intro α hα
+    obtain ⟨β, hβ⟩ := (hker α).mp hα
+    have hb : β = 1 := Subsingleton.elim _ _
+    rw [hb, map_one] at hβ
+    exact (show α = 1 by apply MulOpposite.unop_injective; exact hβ.symm)
+  obtain ⟨mark, -⟩ := RiemannSurface.pair_of_pants_marking (regularCoarseCoordinate (regularMk z))
+  let e : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup (regularMk z) :=
+    mark.trans (MulEquiv.op (FundamentalGroup.mulEquivOfHomeomorph regularCoarseCoordinate rfl)).symm
+  obtain ⟨t, ht⟩ := hsurj.comp e.surjective a₁
+  change regularEndpoint z (e t) = a₁ at ht
+  have hpow : t ^ 3 = 1 := by
+    apply e.injective
+    apply hinj
+    rw [map_pow, map_one, map_pow, ht, a₁_pow_three, map_one]
+  have ht1 : t = 1 := (pow_eq_one_iff_left (by decide : (3 : ℕ) ≠ 0)).mp hpow
+  have ha : a₁ = 1 := by simpa [ht1] using ht.symm
+  have ho := nativeTriangle_orders.1
+  rw [ha, orderOf_one] at ho
+  norm_num at ho
+
+theorem three_covers (z : regularLocus) :
+    IsQuotientCoveringMap regularMk Γ ∧
+    SimplyConnectedSpace (UniversalRegular (regularMk z)) ∧
+    ¬ SimplyConnectedSpace regularLocus ∧
+    IsCoveringMap (RiemannSurface.pathCoverProjection (regularMk z)) ∧
+    IsCoveringMap (regularIntermediate z) ∧
+    Hol (universalRegularAtlas (regularMk z)).charts regularLocusAtlas.charts (regularIntermediate z) ∧
+    regularMk ∘ regularIntermediate z = RiemannSurface.pathCoverProjection (regularMk z) ∧
+    regularIntermediate z (RiemannSurface.pathCoverBase (regularMk z)) = z ∧
+    (∀ f : UniversalRegular (regularMk z) → regularLocus, Continuous f →
+      regularMk ∘ f = RiemannSurface.pathCoverProjection (regularMk z) →
+      f (RiemannSurface.pathCoverBase (regularMk z)) = z → f = regularIntermediate z) := by
+  have _ := regularLocus_pathConnected
+  have _ := regularBase_connected
+  let _ := regularLocusAtlas.charts
+  have _ := regularLocusAtlas.manifold
+  let _ := regularBaseAtlas.charts
+  have _ := regularBaseAtlas.manifold
+  have hU := RiemannSurface.universal_path_cover (regularMk z)
+  have hloc : ∀ x : regularLocus, ∃ e : OpenPartialHomeomorph regularLocus regularBase,
+      x ∈ e.source ∧ (∀ y ∈ e.source, e y = regularMk y) ∧
+      ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e e.source ∧ ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target :=
+    fun x => RiemannSurface.holomorphic_cover_localInverse regularLocusAtlas regularBaseAtlas regularMk
+      isQuotientCoveringMap_regularMk.isCoveringMap regular_atlas_compatibility.2.2.1 x
+  have hI := RiemannSurface.intermediate_cover regularMk isQuotientCoveringMap_regularMk.isCoveringMap hloc
+    (regularMk z) z rfl
+  exact ⟨isQuotientCoveringMap_regularMk, hU.2.2.1, regularLocus_not_simplyConnected z, hU.1, hI.2.2.2.1, hI.2.2.2.2.1, hI.1,
+    hI.2.1, hI.2.2.2.2.2⟩
+
+def pulledNativeTriple (c : ℂ) (z : regularLocus) (x : UniversalRegular (regularMk z)) : ℂ × ℂ × ℂ :=
+  nativeTriple c (regularIntermediate z x).val
+
+theorem marked_period_pullback (c : ℂ) (hc : AdmissibleConstant c) (z : regularLocus) :
+    Hol (universalRegularAtlas (regularMk z)).charts complexCharts (fun x => (pulledNativeTriple c z x).1) ∧
+    Hol (universalRegularAtlas (regularMk z)).charts complexCharts (fun x => (pulledNativeTriple c z x).2.1) ∧
+    Hol (universalRegularAtlas (regularMk z)).charts complexCharts (fun x => (pulledNativeTriple c z x).2.2) ∧
+    (∀ x, pulledNativeTriple c z x ∈ lowerRegion) ∧
+    (∀ a x, regularIntermediate z (RiemannSurface.prepend (regularMk z) a x) = regularEndpoint z a • regularIntermediate z x) ∧
+    (∀ x, (constructedQuotientFrame c hc).matrix (regularIntermediate z x).val =
+      nativePeriodMap (pulledNativeTriple c z x).1 (pulledNativeTriple c z x).2.1 (pulledNativeTriple c z x).2.2) := by
+  have hI := (three_covers z).2.2.2.2.2.1
+  have hv := regular_atlas_compatibility.1
+  obtain ⟨ht, hu, hw, -⟩ := nativeTriple_spec c hc
+  have hcomp : Hol (universalRegularAtlas (regularMk z)).charts baseAtlas.charts
+      (fun x => (regularIntermediate z x).val) := holComp _ _ _ hv hI
+  refine ⟨holComp _ _ _ (g := scalarLift) ht hcomp, holComp _ _ _ (g := firstAffineFunction) hu hcomp,
+    holComp _ _ _ (g := shiftedSecond c) hw hcomp,
+    fun x => ⟨scalarLift_spec.2.1 _, (admissibleConstant_iff c).1 hc _⟩, fun a x => ?_, fun x => rfl⟩
+  exact RiemannSurface.intermediate_equivariance regularMk isQuotientCoveringMap_regularMk
+      (regularMk z) z rfl a x
 end Center.Native.PeriodConvention
 end

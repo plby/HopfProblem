@@ -4786,3 +4786,21 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.regularBaseHomeo
 #check @Center.Native.regularMkOpen_eq
 #print axioms Center.Native.regularMkOpen_eq
+
+/-! ## Regular universal cover and period pullback -/
+#check @Center.Native.PeriodConvention.UniversalRegular
+#print axioms Center.Native.PeriodConvention.UniversalRegular
+#check @Center.Native.PeriodConvention.universalRegularTopology
+#print axioms Center.Native.PeriodConvention.universalRegularTopology
+#check @Center.Native.PeriodConvention.universalRegularAtlas
+#print axioms Center.Native.PeriodConvention.universalRegularAtlas
+#check @Center.Native.PeriodConvention.regularIntermediate
+#print axioms Center.Native.PeriodConvention.regularIntermediate
+#check @Center.Native.PeriodConvention.regularEndpoint
+#print axioms Center.Native.PeriodConvention.regularEndpoint
+#check @Center.Native.PeriodConvention.three_covers
+#print axioms Center.Native.PeriodConvention.three_covers
+#check @Center.Native.PeriodConvention.pulledNativeTriple
+#print axioms Center.Native.PeriodConvention.pulledNativeTriple
+#check @Center.Native.PeriodConvention.marked_period_pullback
+#print axioms Center.Native.PeriodConvention.marked_period_pullback

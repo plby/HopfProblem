@@ -95,17 +95,20 @@ Model: codex (xhigh). Base: `bfe3ccb8`; branch: `seat/stage6-algebra-K7-N47`.
 - B47F: complete at `27d0bcec` (`Generating conjugates of free-product factors`).
   Focused build: 1159 jobs; two importing checks and two standard axiom lists.
 
-- B47R: complete in this commit (`Endpoints of positive meridians in rotation charts`).
+- B47R: complete at `5d2e3b46` (`Endpoints of positive meridians in rotation charts`).
   Focused build: 8776 jobs; three importing checks and three standard axiom lists.
+
+- B47a: complete in this commit (`Universal regular cover and native period pullback`).
+  Focused build: 9161 jobs; eight importing checks and standard axiom lists.
 
 ### In progress
 
-- B47a: copied draft with the P032 torsion argument in scratch `NativeA.lean`.
-  The first current-HEAD elaboration is running; no native production edit yet.
+- B47b: native rotation characters, endpoint transport and one correcting conjugation.
+  Scratch: `/home/goblin/seats/stage6-algebra-K7-N47/scratch/NativeB.lean`.
 
 ### Next
 
-- Finish B47a, then B47b, one green commit each.
+- Finish B47b and commit after focused checks.
 - Complete comprehensive gate, chain, census, isolation and four closure checks.
 
 ### Blocked
