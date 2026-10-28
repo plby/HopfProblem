@@ -189,6 +189,7 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
+import Center.Native.Algebra.PeriodConvention
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4349,3 +4350,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation
 #check @Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N16) -/
+#check @Center.Native.PeriodConvention.native_data
+#print axioms Center.Native.PeriodConvention.native_data
