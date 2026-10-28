@@ -66,14 +66,16 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 - (fourth seat, 2026-10-30, base `c936d738`, ledger `c540eddd…9e15`, branch `seat/stage6-algebra-K5-4`)
   B30a `Lib.Geometry.Complex.Cusp.BlockSignReindex` — committed ("negating the block of a periodic fan").
+- B31 `Center.Native.Algebra.SmoothFillingGauge` (+ two FREE lemmas in `Lib.Geometry.Manifold.Orientation`)
+  — committed ("the relative native cap shear").
 
 ## In progress
 
-- B31 (N31) `Center.Native.Algebra.SmoothFillingGauge` (fourth seat).
+- B46 (N46) `Center.Native.Algebra.SmoothFillingGauge` (fourth seat).
 
 ## Next
 
-- B31 → B46 → B49, then the gate (receipt section "Resumed 2026-10-30 (fourth seat …)").
+- B46 → B49, then the gate (receipt section "Resumed 2026-10-30 (fourth seat …)").
 
 ## Blocked / waiting
 

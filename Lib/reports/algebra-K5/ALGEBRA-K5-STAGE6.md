@@ -448,6 +448,7 @@ Ledger `CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER.md` SHA-256
 | boundary | commit | outputs | focused check | axioms |
 |---|---|---|---|---|
 | B30a | (commit "feat(Lib): negating the block of a periodic fan" in `git log`) | 19/19 | `lake.sh build Lib.Geometry.Complex.Cusp.BlockSignReindex` → `Build completed successfully` | all 19 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`, run against the module) |
+| B31 | (commit "feat(Center): the relative native cap shear" in `git log`) | 17/17 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` → `Build completed successfully (9166 jobs).` | all 17 + 2 new `SmoothOrientation` lemmas `[propext, Classical.choice, Quot.sound]` (probed in `Center/Proof/AxiomAudit.lean`, `Lib/AxiomAudit.lean`) |
 
 B30a notes. New legacy module `Lib/Geometry/Complex/Cusp/BlockSignReindex.lean` with exactly the recorded
 import `Lib.Geometry.Complex.Cusp.RelativeDeformation`, registered in `Lib.lean`. The four constructor
@@ -476,3 +477,48 @@ Private helpers: `crossingAt_of_bihol`, `normalCrossings_iff`, `orbitRel_of_inv`
 `joint_proper_neg`, `jointChartsNeg`, `joint_smooth_neg`, `joint_product_neg`. Remaining linter
 warnings come only from the recorded text (`letI` in the normative `filledNegBlock` body; unused binder
 names `hf`, `hh` in the recorded `∀`-type of `crossingAt_bihol_iff`).
+
+B31 notes. Imports added to `Center/Native/Algebra/SmoothFillingGauge.lean` exactly as recorded
+(`Lib.Geometry.Manifold.Toric.BlockShear`, `Center.Native.Complex.NaturalCusp`, `…Complex.Fan`,
+`…Complex.PeriodicFan`, `Lib.Geometry.Complex.Cusp.BlockSignReindex`, `…Complex.FilledCuspComparison`;
+the other recorded imports were present). The N31 block is a `section` with the recorded opens; all 17
+signatures compared textually with the record (whitespace-normalised: identical).
+- Representation as recorded: `nativePeriodicFan := FixedCarrier.signedNativePeriodicFan` (block `-B₀`,
+  `_fan`/`_block` by `rfl`); `nativeFilledComparison := (filledNegBlock P C ρ hρ 0).symm ≫ (cast along
+  negBlock P = C5 nativePeriodicFan) ≫ zeroHomeomorph (negCorrection C) ρ hρ hsmall.le`, landing in
+  `NativeFilledNeighborhood ρ` = `capNeighborhood ρ` definitionally. `negBlock P = C5 fan` by
+  `fan_block_ext`; the cast is a private `subst` homeomorphism (`filledCast`) with its value, height and
+  biholomorphy lemmas. `_mk` holds by the representative equations.
+- `_smooth`: the Family is transported by `fillingData_neg` and the fan equality; `nativeZeroFilled`'s
+  existential `Z` is identified with `zeroHomeomorph` by the representative formula (private
+  `zeroFilled_eq`); the composite is biholomorphic (`filledNegBlock_bihol`, cast, `Z`), hence smooth both
+  ways (`contMDiffAt_real_of_holomorphic`), orientation preserving (new FREE
+  `SmoothOrientation.complexOrientation_preserving`; the restricted cap orientation has sign `+1` by
+  `restrict_sign`), and preserves crossings (`crossingAt_bihol_iff`, `crossingAt_restricted_iff`).
+- `native_relative_cap_shear`: `filling_exists` gives `A₀` (radius `ρ < 1/2`); with `m = min a ρ`,
+  `filled_integral_shear` on `coherentFamily A₀` for `[m/5, 4m/5]`. The cap map is
+  `Φ ∘ D_f ∘ Φ⁻¹` on `‖t‖ < 3m/5` and the explicit collar shear beyond (private `collarShear`:
+  `residueCollar (0-z) (0+z) ∘ (S_z × id) ∘ (residueCollar 0 0)⁻¹`, `S_z` the affine conjugacy of the
+  private `shearIntertwiner z`). Real-period dictionary: with `2πiζ = log r + 2πis`,
+  `Φ(realPoint ((v₀,v₁),(v₂,v₃))) = collarLift (v - isotopy s) s r` — sign-free because K5 keeps `-B₀`
+  (C5's `+B₀` dictionary is `((v₂,v₃), -(v₀,v₁))`); `L_z x = (0, -z x₀)` is `S_z`, so the two maps agree on
+  `(2m/5, 4m/5)`. Height, inverse and smoothness follow piecewise. Orientation: preserving on `‖t‖ < 3m/5`
+  by the new FREE chain-rule lemma `SmoothOrientation.preserving_comp_iff_at` (through `Φ` and the open
+  inclusion), and everywhere by `isClopen_preserving_points` on the preconnected collar region
+  `{‖t‖ > 2m/5}` (continuous image of `ℝ⁴ × ℝ × (2m/5, 1)`). Strata: on the divisor the map is the
+  filled one; off it both sides are false (a crossing point is a zero of the height). Formula on
+  `J = (3m/5, 1)` for all residues, by `residueCollarLift_shift` and `S_z p_c = p_{S_z c}`.
+- New public FREE declarations consumed by N31 (for the ledger), in `Lib/Geometry/Manifold/Orientation.lean`:
+  `SmoothOrientation.preserving_comp_iff_at`, `SmoothOrientation.complexOrientation_preserving`.
+- Private helpers (SmoothFillingGauge, N31): `negBlock_nativePeriodicFan`, `filledCast`, `filledCast_mk`,
+  `filledCast_height`, `filledCast_bihol`, `zeroFilled_eq`, `crossingAt_zero`, `cuspPolynomial_shear`,
+  `residueCollarLift_shift`, `shearBoundary_mem`, `shearBoundary`, `shearBoundary_point`,
+  `shearBoundary_symm_point`, `contMDiff_shearBoundary`, `contMDiff_shearBoundary_symm`, `collarChart`,
+  `collarChart_left`, `collarChart_right`, `contMDiffOn_collarChart_symm`, `exists_residueCollarLift`,
+  `norm_capHeight_residueCollarLift`, `collarShear`, `collarShearInv`, `collarShear_lift`,
+  `capHeight_collarShear`, `collarShearInv_collarShear`, `collarShear_collarShearInv`,
+  `collarShearInv_mem`, `capHeight_collarShearInv`, `contMDiffOn_collarShear`,
+  `contMDiffOn_collarShearInv`, `nativeFanHomeomorph_dense` (the statement of C5's private lemma of the
+  same name, for the signed fan), `nativeFilledComparison_collar`, `preservingAt_congr`,
+  `shear_period_coords`, `collar_logHeight`, `norm_collar_height`, `filled_shear_collar`,
+  `isOpen_torusPart`.

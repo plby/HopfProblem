@@ -17247,3 +17247,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_bihol_iff
 #check @ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_restricted_iff
 #print axioms ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_restricted_iff
+/-! ## `Lib.Geometry.Manifold.Orientation` (K5-N31 helpers) -/
+#check @SmoothOrientation.preserving_comp_iff_at
+#print axioms SmoothOrientation.preserving_comp_iff_at
+#check @SmoothOrientation.complexOrientation_preserving
+#print axioms SmoothOrientation.complexOrientation_preserving

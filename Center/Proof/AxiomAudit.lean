@@ -5528,3 +5528,38 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## `Center.Native.Complex.MarkedCuspReceipt` (C5-N39) -/
 #check @Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
 #print axioms Center.Native.Complex.CuspFilling.native_marked_cusp_receipt
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B31) -/
+#check @Center.Native.Algebra.SmoothFillingGauge.CapShear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.CapShear
+#check @Center.Native.Algebra.SmoothFillingGauge.CapStratum
+#print axioms Center.Native.Algebra.SmoothFillingGauge.CapStratum
+#check @Center.Native.Algebra.SmoothFillingGauge.capNeighborhood
+#print axioms Center.Native.Algebra.SmoothFillingGauge.capNeighborhood
+#check @Center.Native.Algebra.SmoothFillingGauge.capNeighborhood_open
+#print axioms Center.Native.Algebra.SmoothFillingGauge.capNeighborhood_open
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation_sign
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeCapOrientation_sign
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_mk
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_mk
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_smooth
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeFilledComparison_smooth
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeIntegralBlock_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_block
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_block
+#check @Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_fan
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativePeriodicFan_fan
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs
+#check @Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs_value
+#print axioms Center.Native.Algebra.SmoothFillingGauge.nativeUpstairs_value
+#check @Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.native_relative_cap_shear
