@@ -4768,3 +4768,16 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.native_signatures
 #check @Center.Native.PeriodConvention.nativeComplexStructure_coordinates
 #print axioms Center.Native.PeriodConvention.nativeComplexStructure_coordinates
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N46) -/
+#check @Center.Native.PeriodConvention.regularLocusAtlas
+#print axioms Center.Native.PeriodConvention.regularLocusAtlas
+#check @Center.Native.PeriodConvention.regularBaseAtlas
+#print axioms Center.Native.PeriodConvention.regularBaseAtlas
+#check @Center.Native.PeriodConvention.regular_atlas_compatibility
+#print axioms Center.Native.PeriodConvention.regular_atlas_compatibility
+#check @Center.Native.PeriodConvention.regularCoarseCoordinate
+#print axioms Center.Native.PeriodConvention.regularCoarseCoordinate
+#check @Center.Native.PeriodConvention.regularCoarseCoordinate_apply
+#print axioms Center.Native.PeriodConvention.regularCoarseCoordinate_apply
+#check @Center.Native.PeriodConvention.native_surface_supplier
+#print axioms Center.Native.PeriodConvention.native_surface_supplier

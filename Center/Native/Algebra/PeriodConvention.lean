@@ -3050,5 +3050,152 @@ theorem nativeComplexStructure_coordinates (c : ℂ) (hc : AdmissibleConstant c)
     have hQw := ((HolomorphicGraph.graphComplexStructure_eigen Z hdet).1 w).1 hw
     simp only [w, Matrix.mulVec_sub, Matrix.mulVec_smul] at hQw
     exact sub_eq_zero.1 hQw
+
+/-- The open subset `ℍ°` of free points, as an open set. -/
+private def regularLocusOpens : TopologicalSpace.Opens UpperHalfPlane := ⟨regularLocus, isOpen_regularLocus⟩
+/-- The regular part of the base orbifold, as an open set. -/
+private def regularBaseOpens : TopologicalSpace.Opens BaseOrbifold := ⟨regularBase, isOpen_regularBase⟩
+
+/-- The complex structure of the free locus `ℍ°` as an open subset of `ℍ`. -/
+def regularLocusAtlas : Atlas ℂ regularLocus :=
+  letI := baseAtlas.charts
+  haveI := baseAtlas.manifold
+  { charts := inferInstanceAs (ChartedSpace ℂ regularLocusOpens)
+    manifold := inferInstanceAs (IsManifold 𝓘(ℂ, ℂ) 1 regularLocusOpens) }
+/-- The complex structure of the regular base as an open subset of the coarse base. -/
+def regularBaseAtlas : Atlas ℂ regularBase :=
+  letI := coarseBaseAtlas.charts
+  haveI := coarseBaseAtlas.manifold
+  { charts := inferInstanceAs (ChartedSpace ℂ regularBaseOpens)
+    manifold := inferInstanceAs (IsManifold 𝓘(ℂ, ℂ) 1 regularBaseOpens) }
+
+/-- The inclusions are holomorphic, the regular quotient map is holomorphic, and it has local
+holomorphic sections. -/
+theorem regular_atlas_compatibility :
+    Hol regularLocusAtlas.charts baseAtlas.charts (Subtype.val : regularLocus → UpperHalfPlane) ∧
+    Hol regularBaseAtlas.charts coarseBaseAtlas.charts (Subtype.val : regularBase → BaseOrbifold) ∧
+    Hol regularLocusAtlas.charts regularBaseAtlas.charts regularMk ∧
+    (∀ z : regularLocus, ∃ e : OpenPartialHomeomorph regularBase regularLocus,
+      regularMk z ∈ e.source ∧ e (regularMk z) = z ∧
+      (∀ x ∈ e.source, regularMk (e x) = x) ∧ HolOn regularBaseAtlas.charts regularLocusAtlas.charts e e.source) := by
+  have h1 : Hol regularLocusAtlas.charts baseAtlas.charts (Subtype.val : regularLocus → UpperHalfPlane) := by
+    let _ := baseAtlas.charts
+    exact contMDiff_subtype_val (U := regularLocusOpens)
+  have h2 : Hol regularBaseAtlas.charts coarseBaseAtlas.charts (Subtype.val : regularBase → BaseOrbifold) := by
+    let _ := coarseBaseAtlas.charts
+    exact contMDiff_subtype_val (U := regularBaseOpens)
+  have h3 : Hol regularLocusAtlas.charts regularBaseAtlas.charts regularMk := by
+    have h := holComp _ _ _ baseMk_holomorphic h1
+    let _ := regularLocusAtlas.charts
+    let _ := coarseBaseAtlas.charts
+    exact contMDiff_of_val_comp (O := regularBaseOpens) h
+  refine ⟨h1, h2, h3, fun z => ?_⟩
+  obtain ⟨f, hz, hf⟩ := isQuotientCoveringMap_regularMk.isCoveringMap.isLocalHomeomorph z
+  have hfh : HolOn regularLocusAtlas.charts regularBaseAtlas.charts f f.source := by
+    have : Hol regularLocusAtlas.charts regularBaseAtlas.charts (⇑f) := hf ▸ h3
+    let _ := regularLocusAtlas.charts
+    let _ := regularBaseAtlas.charts
+    exact this.contMDiffOn
+  refine ⟨f.symm, ?_, ?_, fun x hx => ?_, liftGerm_curve_inverse regularLocusAtlas regularBaseAtlas f hfh⟩
+  · rw [hf]; exact f.map_source hz
+  · rw [hf]; exact f.left_inv hz
+  · rw [hf]; exact f.right_inv hx
+
+private theorem stabilizer_card_conj (g : Γ) (z : UpperHalfPlane) :
+    Nat.card (MulAction.stabilizer Γ (g • z)) = Nat.card (MulAction.stabilizer Γ z) := by
+  rw [MulAction.stabilizer_smul_eq_stabilizer_map_conj]
+  exact Nat.card_congr (Subgroup.equivMapOfInjective _ (MulAut.conj g).toMonoidHom
+    (MulAut.conj g).injective).toEquiv.symm
+
+private theorem stabilizer_card (z : UpperHalfPlane) : Nat.card (MulAction.stabilizer Γ z) =
+    if nativeCoarseCoordinate z = 0 then 3 else if nativeCoarseCoordinate z = 1 then 4 else 1 := by
+  by_cases h0 : nativeCoarseCoordinate z = 0
+  · rw [if_pos h0]
+    have he := h0.trans nativeCoarseCoordinate_values.1.symm
+    obtain ⟨g, hg⟩ := Quotient.exact ((triangleCoordinate_orbits nativeTriangle z nativeFirstPoint).mp he)
+    change g • nativeFirstPoint = z at hg
+    rw [← hg, stabilizer_card_conj, nativeTriangle_first_stabilizer, Nat.card_zpowers,
+      nativeTriangle_orders.1]
+  · rw [if_neg h0]
+    by_cases h1 : nativeCoarseCoordinate z = 1
+    · rw [if_pos h1]
+      have he := h1.trans nativeCoarseCoordinate_values.2.symm
+      obtain ⟨g, hg⟩ := Quotient.exact ((triangleCoordinate_orbits nativeTriangle z nativeSecondPoint).mp he)
+      change g • nativeSecondPoint = z at hg
+      rw [← hg, stabilizer_card_conj, nativeTriangle_second_stabilizer, Nat.card_zpowers,
+        nativeTriangle_orders.2]
+    · rw [if_neg h1]
+      have hF : triangleOrbit Γ z ≠ triangleOrbit Γ nativeFirstPoint := fun h =>
+        h0 ((triangleCoordinate_orbits nativeTriangle z nativeFirstPoint).mpr h |>.trans
+          nativeCoarseCoordinate_values.1)
+      have hS : triangleOrbit Γ z ≠ triangleOrbit Γ nativeSecondPoint := fun h =>
+        h1 ((triangleCoordinate_orbits nativeTriangle z nativeSecondPoint).mpr h |>.trans
+          nativeCoarseCoordinate_values.2)
+      rw [nativeTriangle_other_stabilizers z hF hS, Subgroup.card_bot]
+
+private theorem regular_iff_coordinate (z : UpperHalfPlane) :
+    z ∈ regularLocus ↔ nativeCoarseCoordinate z ≠ 0 ∧ nativeCoarseCoordinate z ≠ 1 := by
+  have hreg : z ∈ regularLocus ↔ MulAction.stabilizer Γ z = ⊥ := by
+    rw [Subgroup.eq_bot_iff_forall]
+    rfl
+  rw [hreg, ← Subgroup.card_eq_one, stabilizer_card]
+  by_cases h0 : nativeCoarseCoordinate z = 0
+  · simp [h0]
+  · by_cases h1 : nativeCoarseCoordinate z = 1
+    · simp [h1]
+    · simp [h0, h1]
+
+/-- The coarse coordinate identifies the regular base with `ℂ ∖ {0, 1}`. -/
+def regularCoarseCoordinate : regularBase ≃ₜ RiemannSurface.TwicePuncturedPlane :=
+  constructedCoarseCoordinate.subtype fun b => by
+    obtain ⟨z, rfl⟩ := baseMk_surjective b
+    rw [mem_regularBase_iff, regular_iff_coordinate]
+    rfl
+
+theorem regularCoarseCoordinate_apply (z : regularLocus) :
+    (regularCoarseCoordinate (regularMk z)).val = nativeCoarseCoordinate z.val := rfl
+
+/-- The native surface data: faithful proper holomorphic action, closed discrete non-free locus,
+nonempty free locus, the elliptic stabilizer orders and the primitive positive cusp. -/
+theorem native_surface_supplier : FaithfulSMul Γ UpperHalfPlane ∧
+    ProperlyDiscontinuousSMul Γ UpperHalfPlane ∧
+    (∀ g : Γ, Hol baseAtlas.charts baseAtlas.charts (fun z : UpperHalfPlane => g • z)) ∧
+    IsClosed (regularLocusᶜ : Set UpperHalfPlane) ∧ DiscreteTopology ↥(regularLocusᶜ : Set UpperHalfPlane) ∧
+    regularLocus.Nonempty ∧
+    (∀ z : UpperHalfPlane, Nat.card (MulAction.stabilizer Γ z) =
+      if nativeCoarseCoordinate z = 0 then 3 else if nativeCoarseCoordinate z = 1 then 4 else 1) ∧
+    (∀ g : Γ, ∀ t : ℝ, (∀ z, cuspParameter (g • z) = cuspParameter z+t) ↔ ∃ n : ℤ, g=a₀^n ∧ t=n) := by
+  have hb := native_geometric_receipt
+  refine ⟨hb.1, hb.2.1, gamma_holomorphic, isOpen_regularLocus.isClosed_compl, ?_, ?_,
+    stabilizer_card, nativeCusp_primitive⟩
+  · rw [discreteTopology_subtype_iff']
+    intro y hy
+    obtain ⟨K, hK, hKy⟩ := exists_compact_mem_nhds y
+    have hfin : ((regularLocusᶜ : Set UpperHalfPlane) ∩ K).Finite := by
+      have hsub : (regularLocusᶜ : Set UpperHalfPlane) ∩ K ⊆ ⋃ c ∈ conePoints,
+          (fun g : Γ => g • c) '' {g : Γ | ((g • ·) '' ({c} : Set UpperHalfPlane) ∩ K).Nonempty} := by
+        rintro w ⟨hw, hwK⟩
+        obtain ⟨u, hu⟩ := Set.mem_iUnion.1 (mem_orbit_conePoints_of_not_mem_regularLocus hw)
+        obtain ⟨c, hc, rfl⟩ := Set.mem_smul_set.1 hu
+        exact Set.mem_biUnion hc ⟨u, ⟨u • c, ⟨c, rfl, rfl⟩, hwK⟩, rfl⟩
+      refine Set.Finite.subset (conePoints_finite.biUnion fun c _ => ?_) hsub
+      exact (ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := Γ) isCompact_singleton
+        hK).image _
+    refine ⟨interior K \ (((regularLocusᶜ : Set UpperHalfPlane) ∩ K) \ {y}),
+      isOpen_interior.sdiff (hfin.subset Set.sdiff_subset).isClosed, ?_⟩
+    ext w
+    simp only [Set.mem_inter_iff, Set.mem_sdiff, Set.mem_singleton_iff, Set.mem_compl_iff]
+    constructor
+    · rintro ⟨⟨hwK, hn⟩, hw⟩
+      by_contra hne
+      exact hn ⟨⟨hw, interior_subset hwK⟩, hne⟩
+    · rintro rfl
+      exact ⟨⟨mem_interior_iff_mem_nhds.2 hKy, fun h => h.2 rfl⟩, hy⟩
+  · obtain ⟨z, hz⟩ := baseMk_surjective (constructedCoarseCoordinate.symm 2)
+    refine ⟨z, (regular_iff_coordinate z).2 ?_⟩
+    have : nativeCoarseCoordinate z = 2 := by
+      rw [← constructedCoarseCoordinate_mk, hz, Homeomorph.apply_symm_apply]
+    rw [this]
+    norm_num
 end Center.Native.PeriodConvention
 end
