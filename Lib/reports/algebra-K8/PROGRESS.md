@@ -13,8 +13,9 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B17 | 99994120 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B18 | 80c56429 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B19 | c1b94957 | new module `Lib/Geometry/Complex/Surface/Compact.lean` (registered in Lib.lean) |
-| B20 | (this commit) | `Lib/Geometry/Complex/Surface/Compact.lean` (+1 import; private helpers `growth_of_pole_order`, `analyticOrderAt_polynomial`) |
+| B20 | 54f36737 | `Lib/Geometry/Complex/Surface/Compact.lean` (+1 import; private helpers `growth_of_pole_order`, `analyticOrderAt_polynomial`) |
 | B21 | — | reuse only (C3 N25 `minimum_of_divergence`), landed signature identical |
+| B22 | (this commit) | new module `Lib/Geometry/Complex/Surface/AutomorphicVanishing.lean` (registered in Lib.lean; private helpers `centered_analytic`, `descended_analytic`, `product_vanishing_core`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
 
 ## In progress

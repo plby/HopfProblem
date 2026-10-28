@@ -26,6 +26,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B19 | see PROGRESS.md | `ComplexGeometry.compact_holomorphic_constancy`, `ComplexGeometry.bounded_puncture_extension` | `lake.sh build Lib.Geometry.Complex.Surface.Compact` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B20 | see PROGRESS.md | `ComplexGeometry.sphere_pole_budget`, `ComplexGeometry.sphere_zero_obstruction` | `lake.sh build Lib.Geometry.Complex.Surface.Compact` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B21 | — (reuse only) | C3 N25 `ComplexGeometry.minimum_of_divergence` | landed source (`Lib/Geometry/Complex/Cusp/Minimum.lean`) matches the ledger signature | landed by C3 |
+| B22 | see PROGRESS.md | `ComplexGeometry.AnalyticSphereQuotient` (+ `mk` and 9 fields), `ComplexGeometry.automorphic_vanishing`, `ComplexGeometry.invariant_product_vanishing` | `lake.sh build Lib.Geometry.Complex.Surface.AutomorphicVanishing` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B27 | — (reuse only) | C3 N24 `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
 
 ## Returns and supplier waits

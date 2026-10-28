@@ -16203,3 +16203,28 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.sphere_pole_budget
 #check @ComplexGeometry.sphere_zero_obstruction
 #print axioms ComplexGeometry.sphere_zero_obstruction
+/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.AutomorphicVanishing` (K8 N22) -/
+#check @ComplexGeometry.AnalyticSphereQuotient
+#print axioms ComplexGeometry.AnalyticSphereQuotient
+#check @ComplexGeometry.AnalyticSphereQuotient.mk
+#print axioms ComplexGeometry.AnalyticSphereQuotient.mk
+#check @ComplexGeometry.AnalyticSphereQuotient.coordinate
+#print axioms ComplexGeometry.AnalyticSphereQuotient.coordinate
+#check @ComplexGeometry.AnalyticSphereQuotient.holomorphic
+#print axioms ComplexGeometry.AnalyticSphereQuotient.holomorphic
+#check @ComplexGeometry.AnalyticSphereQuotient.punctures
+#print axioms ComplexGeometry.AnalyticSphereQuotient.punctures
+#check @ComplexGeometry.AnalyticSphereQuotient.range_coordinate
+#print axioms ComplexGeometry.AnalyticSphereQuotient.range_coordinate
+#check @ComplexGeometry.AnalyticSphereQuotient.orbits
+#print axioms ComplexGeometry.AnalyticSphereQuotient.orbits
+#check @ComplexGeometry.AnalyticSphereQuotient.action_holomorphic
+#print axioms ComplexGeometry.AnalyticSphereQuotient.action_holomorphic
+#check @ComplexGeometry.AnalyticSphereQuotient.branchValues
+#print axioms ComplexGeometry.AnalyticSphereQuotient.branchValues
+#check @ComplexGeometry.AnalyticSphereQuotient.local_power
+#print axioms ComplexGeometry.AnalyticSphereQuotient.local_power
+#check @ComplexGeometry.automorphic_vanishing
+#print axioms ComplexGeometry.automorphic_vanishing
+#check @ComplexGeometry.invariant_product_vanishing
+#print axioms ComplexGeometry.invariant_product_vanishing
