@@ -19,7 +19,9 @@ biholomorphically with `F ⧸ L_b Λ` (`fibre_uniformization`). For a lattice th
 is a proper holomorphic submersion (`torus_projection`) whose fibres are compact connected complex
 Lie groups, holomorphically embedded (`torus_fibres`). Across a change of quotient frame the
 lattice translations read as the frame change plus the coordinate of the lattice vector
-(`lattice_chart_transition`).
+(`lattice_chart_transition`). The marked family collects the holomorphic projection, the
+holomorphic constant sections `b ↦ (b, [x])` and the real smooth compatibility of the period
+structure with the product structure (`Finite.marked_family`).
 -/
 
 noncomputable section
@@ -771,4 +773,42 @@ end
 
 end ComplexGeometry
 
+end
+
+/-! ### The marked torus family -/
+
+noncomputable section
+open Set Function Filter Topology Manifold TopologicalSpace
+open scoped ContDiff ComplexConjugate Matrix MatrixGroups
+set_option autoImplicit false
+universe u v w uB uE uV uW uF uG
+namespace ComplexGeometry.Finite
+section Periods
+variable {B : Type uB} [TopologicalSpace B] [T2Space B] [SecondCountableTopology B]
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
+variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
+variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
+variable {a : Atlas E B} {R : RealForm V W} (P : HolomorphicPeriodFamily F a R)
+variable (Λ : Submodule ℤ V) [DiscreteTopology Λ] [IsZLattice ℝ Λ]
+/-- The marked torus family `B × (V ⧸ Λ)`: the projection to `B` and the constant sections
+`b ↦ (b, [x])` are holomorphic, and the period structure on `B × V` is real smoothly compatible
+with the real product structure. -/
+theorem marked_family :
+    Hol (torusAtlas P Λ).charts a.charts (Prod.fst : B × (V ⧸ Λ) → B) ∧
+    (∀ x : V, Hol a.charts (torusAtlas P Λ).charts (fun b => (b,Λ.mkQ x))) ∧
+    Smooth (vectorAtlas P).charts (realProductCharts (V := V) a) id ∧
+    Smooth (realProductCharts (V := V) a) (vectorAtlas P).charts id := by
+  refine ⟨(torus_projection P Λ).1, fun x => ?_, (vectorAtlas_real_compatible P).1,
+    (vectorAtlas_real_compatible P).2⟩
+  have h₁ := torus_cover_holomorphic P Λ
+  have h₂ := (vector_sections_fibres P).1 x
+  unfold Hol at h₁ h₂ ⊢
+  let _i := a.charts
+  let _c := (vectorAtlas P).charts
+  let _t := (torusAtlas P Λ).charts
+  exact h₁.comp h₂
+
+end Periods
+end ComplexGeometry.Finite
 end

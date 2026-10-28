@@ -43,9 +43,10 @@ In addition all 735 `#check` commands of the ledger's §4 external inventory ela
 ## Boundary check method
 
 For each boundary, the module is built with `lake.sh build <module>` (the ledger's `focused_check`), and a
-separate importing probe (scratch) re-elaborates the node's ledger signature blocks inside namespace
-`C4Q` and compares every §3 output's type with the production constant (alpha-equivalence, binder
-annotations, universe count), then runs `#print axioms` on every output.
+separate importing probe (scratch) re-elaborates the node's complete ledger signature blocks verbatim,
+with every output's short name renamed `X ↦ X_q`, on top of the production module; every §3 output's
+type is then compared with the production constant (constants `X_q ↦ X`; alpha-equivalence, equality
+of every binder annotation, universe count), and `#print axioms` runs on every output.
 
 ## Boundaries
 
@@ -56,3 +57,9 @@ Outputs (3): `nativeTorusAction`, `nativeTorusAction_formula`, `marking` (namesp
 Importing probe: `TYPECMP match=3 mismatch=0`; axioms of all 3 outputs within
 `[propext, Classical.choice, Quot.sound]`. Registered in `Center.lean`, probed in
 `Center/Proof/AxiomAudit.lean`.
+
+### C4-N02 — `Lib/Geometry/Complex/TorusFamily.lean`
+
+Outputs: marked_family. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=1 mismatch=0`; 1 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.

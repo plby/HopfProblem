@@ -15657,3 +15657,5 @@ is an evidence command rather than library content.
 #print axioms NormalCrossingDeformation.fibreChartedSpace
 #check @NormalCrossingDeformation.fibre_manifold
 #print axioms NormalCrossingDeformation.fibre_manifold
+#check @ComplexGeometry.Finite.marked_family
+#print axioms ComplexGeometry.Finite.marked_family
