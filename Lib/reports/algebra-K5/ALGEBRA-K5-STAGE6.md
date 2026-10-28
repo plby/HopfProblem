@@ -324,6 +324,7 @@ byte-identical to `75971594` (`git diff 75971594 -- <both files>` empty; their P
 | boundary | commit | outputs | focused check | axioms |
 |---|---|---|---|---|
 | B08 | (commit "feat(Lib): the filled parameter quotient of an integral block shear" in `git log`) | 9/9 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8769 jobs).` | all 9 `[propext, Classical.choice, Quot.sound]` (probed in `Lib/AxiomAudit.lean`) |
+| B09 | (commit "feat(Lib): real-period transport on the filled annulus" in `git log`) | 14/14 | `lake.sh build Lib.Geometry.Manifold.Toric.ParameterQuotient` → `Build completed successfully (8794 jobs).` | all 14 + `realPeriod_field` `[propext, Classical.choice, Quot.sound]` (probed) |
 
 B08 notes. New legacy module `Lib/Geometry/Manifold/Toric/ParameterQuotient.lean` (recorded imports
 `Lib.Geometry.Complex.Cusp.Filling`, `…PeriodLattice`), registered in `Lib.lean`. Suppliers used:
@@ -331,3 +332,17 @@ B08 notes. New legacy module `Lib/Geometry/Manifold/Toric/ParameterQuotient.lean
 `filling_exists` (`Filling.lean:2167`), `periodMatrix` (`SmallDrift.lean:29`), `scaledCorrection`
 (`Filling.lean:30`), `Correction`, `PeriodicFan` (`PeriodicFan.lean:35,49`) — types as at `75971594`.
 No private helper.
+
+B09 notes. Recorded imports `Lib.Geometry.Complex.Cusp.RelativeDeformation`,
+`Mathlib.Geometry.Manifold.IntegralCurve.Basic` added. The descended field is the annular field of C5 N20,
+which is private in `RelativeDeformation.lean` (`annular_field`, `torusProjection`, `realCover_derivative`,
+…). Instead of re-proving it, `RelativeDeformation.lean` gains ONE public FREE theorem
+`ComplexGeometry.CuspFilling.realPeriod_field` (general correction `C`, margin `ε`; smooth structure
+`(A.coherent_joint …).choose`; field smooth on positive height, `dp = 1`, `dh = 0`, every curve which on
+`Ioo (-ε) (1+ε)` equals `a ↦ jointProjection (denseTorusPoint e^{2πi(n + Q_a m)}, a)` is an integral curve
+there), proved from the private `annular_field` exactly as N20's own curve step. `descended_period_field`
+takes `{A₀ with joint_charts := (A₀.coherent_joint …).choose, …}` and applies it with `ε = 1`,
+`(n, m) = (y, x)`. The record has no `[Countable ι]` binder while `coherent_joint` needs it: the private
+helper `periodicFan_countable` proves `Countable ι` from the fan (cones are determined by their real cones,
+`SmoothFan.injective`, and a real cone by dimension and integral basis — countably many). Private helpers:
+`periodicFan_countable`, `realPoint_eq`.

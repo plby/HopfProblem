@@ -56,9 +56,12 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 - B08 `Lib.Geometry.Manifold.Toric.ParameterQuotient` — committed ("filled parameter quotient").
 
+- B09 `Lib.Geometry.Manifold.Toric.ParameterQuotient` — committed ("real-period transport"); adds
+  the public C5-side theorem `ComplexGeometry.CuspFilling.realPeriod_field` in `RelativeDeformation.lean`.
+
 ## In progress
 
-- B09 `Lib.Geometry.Manifold.Toric.ParameterQuotient` (third seat).
+- B10 (third seat).
 
 ## Next
 

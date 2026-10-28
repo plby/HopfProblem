@@ -1330,6 +1330,71 @@ private theorem realCoverPoint_mem {g : ℕ} (B : Matrix (Fin g) (Fin g) ℤ) (C
     realCoverPoint B C a ζ n m ∈ torusParamSet g ρ ε :=
   ⟨⟨fun _ => Complex.exp_ne_zero _, norm_pos_iff.mpr (Complex.exp_ne_zero _), hζ⟩, ha⟩
 
+/-- On the positive-height part of the joint quotient, with its smooth structure induced from the
+tube times the parameter interval, there is a smooth field with the parameter as time and constant
+height whose integral curves are the curves `a ↦ e^{2πi(n + (ζB + aC(q))m)}` of fixed real period
+coordinates `(n, m)` and fixed height `q = e^{2πiζ}`. -/
+theorem realPeriod_field {g : ℕ} {ι : Type u} [Countable ι]
+    (P : PeriodicFan g ι) (C : Correction g) (ρ : ℝ) (hρ : ρ ≤ C.radius) (ε : ℝ)
+    (A : FillingData P C ρ hρ ε) :
+    letI := (A.coherent_joint P C ρ hρ ε).choose
+    haveI : IsManifold 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) ∞ (JointOpen P C ρ hρ ε) :=
+      (A.coherent_joint P C ρ hρ ε).choose_spec.1
+    ∃ W : (y : JointOpen P C ρ hρ ε) → TangentSpace 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) y,
+      ContMDiffOn 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ).tangent ∞
+        (fun y => (⟨y, W y⟩ : TangentBundle 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) (JointOpen P C ρ hρ ε)))
+        {y | (jointHeightParameter P C ρ hρ ε y.val).1.val ≠ 0} ∧
+      (∀ y, (jointHeightParameter P C ρ hρ ε y.val).1.val ≠ 0 →
+        mfderiv 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, ℝ)
+          (fun y : JointOpen P C ρ hρ ε => (jointHeightParameter P C ρ hρ ε y.val).2.val) y (W y) = 1 ∧
+        mfderiv 𝓘(ℝ, (Fin (g+1) → ℂ) × ℝ) 𝓘(ℝ, ℂ)
+          (fun y : JointOpen P C ρ hρ ε => (jointHeightParameter P C ρ hρ ε y.val).1.val) y (W y) = 0) ∧
+      ∀ (ζ : ℂ) (hζ : ‖Complex.exp (2*Real.pi*Complex.I*ζ)‖ < ρ) (n m : Fin g → ℝ)
+        (c : ℝ → JointOpen P C ρ hρ ε),
+        (∀ a (ha : a ∈ Set.Ioo (-ε) (1+ε)), c a = jointProjection P C ρ hρ ε
+          (denseTorusPoint P ρ ⟨((fun j => Complex.exp (2*Real.pi*Complex.I*
+            ((n j:ℂ)+(periodMatrix P.block C a ζ).mulVec (fun i => (m i:ℂ)) j))),
+            Complex.exp (2*Real.pi*Complex.I*ζ)),
+            ⟨fun _ => Complex.exp_ne_zero _, norm_pos_iff.mpr (Complex.exp_ne_zero _), hζ⟩⟩,
+            ⟨a, ha⟩)) →
+        IsMIntegralCurveOn c W (Set.Ioo (-ε) (1+ε)) := by
+  let _ := canonicalJointCharts P C ρ hρ ε A
+  let _ := canonicalFamily_manifold P C ρ hρ ε A
+  by_cases hne : Nonempty (JointOpen P C ρ hρ ε)
+  swap
+  · refine ⟨fun y => (hne ⟨y⟩).elim, fun y _ => (hne ⟨y⟩).elim, fun y _ => (hne ⟨y⟩).elim, ?_⟩
+    intro ζ hζ n m c _ t _
+    exact (hne ⟨c t⟩).elim
+  obtain ⟨y₀⟩ := hne
+  obtain ⟨W, hW, hpW, hhW, hWq⟩ := annular_field P C ρ hρ ε A y₀
+  refine ⟨W, hW, fun y hy => ⟨hpW y hy, hhW y hy⟩, ?_⟩
+  intro ζ hζ n m c hc a ha
+  have hmem := realCoverPoint_mem P.block C a ha ζ hζ n m
+  have hq := ((torusProjection_smooth P C ρ hρ ε A y₀ hmem).mdifferentiableAt
+    (by simp)).hasMFDerivAt
+  have hrc := hasMFDerivAt_iff_hasFDerivAt.mpr (hasDerivAt_iff_hasFDerivAt.mp
+      (realCover_derivative P C ρ hρ ε A a (Set.Ioo_subset_Icc_self ha) ζ hζ n m))
+  have hcomp := HasMFDerivAt.comp (f := fun a => realCoverPoint P.block C a ζ n m) a hq hrc
+  have hceq : c =ᶠ[𝓝 a]
+      (torusProjection P C ρ hρ ε y₀ ∘ fun a => realCoverPoint P.block C a ζ n m) := by
+    filter_upwards [isOpen_Ioo.mem_nhds ha] with b hb
+    rw [hc b hb, Function.comp_apply,
+      torusProjection_of_mem P C ρ hρ ε y₀ (realCoverPoint_mem P.block C b hb ζ hζ n m)]
+    rfl
+  have hval : (W (c a) : Model (g+1)) = mfderiv 𝓘(ℝ, ((Fin g → ℂ) × ℂ) × ℝ) 𝓘(ℝ, Model (g+1))
+      (torusProjection P C ρ hρ ε y₀) (realCoverPoint P.block C a ζ n m)
+      (annularVelocity P.block C (realCoverPoint P.block C a ζ n m)) := by
+    rw [hceq.eq_of_nhds]
+    exact hWq _ hmem
+  refine HasMFDerivAt.hasMFDerivWithinAt ?_
+  refine (hcomp.congr_of_eventuallyEq hceq).congr_mfderiv ?_
+  ext
+  change (mfderiv 𝓘(ℝ, ((Fin g → ℂ) × ℂ) × ℝ) 𝓘(ℝ, Model (g+1))
+      (torusProjection P C ρ hρ ε y₀) (realCoverPoint P.block C a ζ n m))
+      ((1:ℝ) • annularVelocity P.block C (realCoverPoint P.block C a ζ n m)) =
+    (1:ℝ) • (W (c a) : Model (g+1))
+  rw [one_smul, one_smul, hval]
+
 /-- The filled caps for the corrections `0` and `C` are diffeomorphic by a map preserving the
 height and the crossing orders of the zero fibre which, over a prescribed compact annulus
 `r ≤ |q| ≤ s` of positive height, preserves the real period coordinates. -/

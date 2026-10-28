@@ -17059,3 +17059,35 @@ is an evidence command rather than library content.
 #print axioms ToricBlockShear.periodVector
 #check @ToricBlockShear.periodVector_formula
 #print axioms ToricBlockShear.periodVector_formula
+/-! ## `Lib.Geometry.Complex.Cusp.RelativeDeformation` (C5 field consumed by K5-N09) -/
+#check @ComplexGeometry.CuspFilling.realPeriod_field
+#print axioms ComplexGeometry.CuspFilling.realPeriod_field
+/-! ## `Lib.Geometry.Manifold.Toric.ParameterQuotient` (K5-N09) -/
+#check @ToricBlockShear.coherentFamily
+#print axioms ToricBlockShear.coherentFamily
+#check @ToricBlockShear.coherent_period_field
+#print axioms ToricBlockShear.coherent_period_field
+#check @ToricBlockShear.descended_period_field
+#print axioms ToricBlockShear.descended_period_field
+#check @ToricBlockShear.fibreInJoint
+#print axioms ToricBlockShear.fibreInJoint
+#check @ToricBlockShear.fibreInJoint_mk
+#print axioms ToricBlockShear.fibreInJoint_mk
+#check @ToricBlockShear.height
+#print axioms ToricBlockShear.height
+#check @ToricBlockShear.jointRealPoint
+#print axioms ToricBlockShear.jointRealPoint
+#check @ToricBlockShear.jointRealPoint_coordinates
+#print axioms ToricBlockShear.jointRealPoint_coordinates
+#check @ToricBlockShear.parameter
+#print axioms ToricBlockShear.parameter
+#check @ToricBlockShear.period_base_transition
+#print axioms ToricBlockShear.period_base_transition
+#check @ToricBlockShear.period_base_transition_quotient
+#print axioms ToricBlockShear.period_base_transition_quotient
+#check @ToricBlockShear.period_lattice_transition
+#print axioms ToricBlockShear.period_lattice_transition
+#check @ToricBlockShear.realPeriodCurve
+#print axioms ToricBlockShear.realPeriodCurve
+#check @ToricBlockShear.realPoint
+#print axioms ToricBlockShear.realPoint
