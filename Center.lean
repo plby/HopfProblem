@@ -231,6 +231,7 @@ import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SphereApplication
+import Center.Native.Complex.SmoothObstruction
 
 /-!
 # `Center`: material specific to the center construction

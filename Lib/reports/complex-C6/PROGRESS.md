@@ -27,11 +27,13 @@ N01–N10, N12–N14, N20 (N02/N03 adopted). See the receipt.
   (committed before N21: N22 depends only on N19, N21 has no consumer). Closure of `nativeSphere`
   (`mathoverflow_1973_of_native P nativeAnalyticRealization`): 118962 constants, 0 `Hopf`,
   0 `Shared.Proof.LCP`; `Center.Native.mathoverflow_1973_of_native`: 103200 / 0 / 0 (unchanged).
+- C6-N21 (`Center/Native/Complex/SmoothObstruction.lean`, FREE factors appended to
+  `Lib/Geometry/Complex/{Real,Atlas}.lean`): commit "feat(Center): native smooth criteria and obstructions".
+  `cuspEnd_boundaryMk` (N15 file) and `shearedCollar_zero` (N16 file) made public for this consumer.
 
 ## Next
 
-N21 (`SmoothObstruction.lean` + FREE factors in `Lib/Geometry/Complex/{Real,Atlas}.lean`), then the
-final gate and the receipt section "Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)".
+All eight boundaries are committed. The final gate and the receipt section "Resumed 2026-10-29 (second seat: N11, N15–N19, N21, N22)".
 
 ## Blocked / waiting
 

@@ -229,6 +229,7 @@ import Center.Native.Complex.AnalyticCenterData
 import Center.Native.Complex.FixedCarrierAtlas
 import Center.Native.Complex.NativeRealization
 import Center.Native.Complex.SphereApplication
+import Center.Native.Complex.SmoothObstruction
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5680,3 +5681,20 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.nativeSphereOfConstructed
 #check @Center.Native.Complex.FixedCarrier.nativeSphere
 #print axioms Center.Native.Complex.FixedCarrier.nativeSphere
+/-! ## `Center.Native.Complex.SmoothObstruction` (C6-N21) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.native_smooth_criterion
+#check @Center.Native.Complex.FixedCarrier.literal_collar_not_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.literal_collar_not_holomorphic
+#check @Center.Native.Complex.FixedCarrier.native_height_smooth
+#print axioms Center.Native.Complex.FixedCarrier.native_height_smooth
+#check @Center.Native.Complex.FixedCarrier.native_height_rank_obstruction
+#print axioms Center.Native.Complex.FixedCarrier.native_height_rank_obstruction
+#check @Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.native_literal_height_not_holomorphic
+#check @Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
+#print axioms Center.Native.Complex.FixedCarrier.native_stratum_comparison_obstruction
+#check @Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+#print axioms Center.Native.Complex.FixedCarrier.cuspEnd_boundaryMk
+#check @Center.Native.Complex.FixedCarrier.shearedCollar_zero
+#print axioms Center.Native.Complex.FixedCarrier.shearedCollar_zero

@@ -1250,8 +1250,28 @@ theorem holomorphic_descend_two_parameterizations (a : P → X) (b : Q → X)
 
 end Locality
 
+section LocalSections
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℂ E]
+  {F : Type v} [NormedAddCommGroup F] [NormedSpace ℂ F]
+  {G : Type w} [NormedAddCommGroup G] [NormedSpace ℂ G]
+  {X : Type*} [TopologicalSpace X] [ChartedSpace E X]
+  {Y : Type*} [TopologicalSpace Y] [ChartedSpace F Y]
+  {Z : Type*} [TopologicalSpace Z] [ChartedSpace G Z]
 
+/-- A map is holomorphic when its composite with a map admitting local holomorphic sections is:
+on the domain of a section `s` it is the composite with `s`. -/
+theorem holomorphic_of_local_sections (p : X → Y) (f : Y → Z)
+    (hp : ∀ y : Y, ∃ U : TopologicalSpace.Opens Y, y ∈ U ∧ ∃ s : U → X,
+      ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,E) 1 s ∧ ∀ u : U, p (s u)=u.val)
+    (hf : ContMDiff 𝓘(ℂ,E) 𝓘(ℂ,G) 1 (f ∘ p)) :
+    ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,G) 1 f := by
+  intro y
+  obtain ⟨U, hyU, s, hs, hps⟩ := hp y
+  have h1 : ContMDiff 𝓘(ℂ,F) 𝓘(ℂ,G) 1 (fun u : U => f u.val) :=
+    (hf.comp hs).congr fun u => by rw [Function.comp_apply, Function.comp_apply, hps]
+  exact contMDiffAt_subtype_iff.1 (h1 ⟨y, hyU⟩)
 
+end LocalSections
 
 end ComplexManifold
 

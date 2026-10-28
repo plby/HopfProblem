@@ -17208,3 +17208,8 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Gluing.EndComparison` (C5-N28 helper) -/
 #check @ComplexGeometry.CuspFilling.compare_capped_completions
 #print axioms ComplexGeometry.CuspFilling.compare_capped_completions
+/-! ## `Lib.Geometry.Complex.Real`, `Lib.Geometry.Complex.Atlas` (C6-N21 FREE factors) -/
+#check @ComplexManifold.smooth_identity_iff_on_two_parameterizations
+#print axioms ComplexManifold.smooth_identity_iff_on_two_parameterizations
+#check @ComplexManifold.holomorphic_of_local_sections
+#print axioms ComplexManifold.holomorphic_of_local_sections

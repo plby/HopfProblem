@@ -343,7 +343,7 @@ private theorem toCollar_isOpenEmbedding {a : ℝ} (ha : a < 1) : IsOpenEmbeddin
   · exact isOpen_Ioo.isOpenMap_subtype_val.codRestrict _
 
 /-- The native end at a horocyclic boundary point is the orbit of the horocyclic point. -/
-private theorem cuspEnd_boundaryMk (θ : ℝ) (x : Center.Native.E 4) (t : Center.Native.Collar) :
+theorem cuspEnd_boundaryMk (θ : ℝ) (x : Center.Native.E 4) (t : Center.Native.Collar) :
     toricCuspCap.cuspEnd (nativeBoundaryMk θ x, t) =
       openCenterMk (horoPoint (1/2) (by norm_num) θ t, x) := by
   have hR : (0:ℝ) < 1/2 := by norm_num

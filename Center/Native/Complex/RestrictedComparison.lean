@@ -245,7 +245,7 @@ private theorem collar_inv (t : Center.Native.Collar) :
   rw [this, Real.exp_log ht0]
 
 /-- The sheared collar at framing zero is the collar. -/
-private theorem shearedCollar_zero (q : Center.Native.MappingTorus × Center.Native.Collar) :
+theorem shearedCollar_zero (q : Center.Native.MappingTorus × Center.Native.Collar) :
     toricCuspCap.shearedCollar 0 q = ToricCap.collar q := by
   change ToricCap.collar ((cuspShearHomeo 0).symm q.1, q.2) = _
   have h : (cuspShearHomeo 0).symm q.1 = q.1 := by
