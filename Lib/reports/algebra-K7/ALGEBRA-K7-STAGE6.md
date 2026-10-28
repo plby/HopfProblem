@@ -395,7 +395,7 @@ For the ledger: no additional public output. Returns: none.
 
 ### B47a — native covers and period pullback
 
-Commit: this boundary (`Universal regular cover and native period pullback`).
+Commit: `061071a1` (`Universal regular cover and native period pullback`).
 All eight outputs are appended to `Center/Native/Algebra/PeriodConvention.lean`;
 their written signatures and six data bodies match the frozen record. The original
 draft's existing proofs are retained. The sole admission is replaced by the private
@@ -411,3 +411,100 @@ would put an element of exact order three in a free group.
 No K6 call required a signature workaround. The current `endpoint_exact`,
 `universal_path_cover`, `intermediate_cover` and `intermediate_equivariance`
 elaborate directly. For the ledger: no additional public output.
+
+### B47b — compatible positive regular meridians
+
+Commit: this boundary (`Compatible positive regular meridian marking`).
+Both promised outputs are appended to `Center/Native/Algebra/PeriodConvention.lean`
+and registered in `Center/Proof/AxiomAudit.lean`. All written public signatures
+match the amended record modulo whitespace; every auxiliary declaration is private.
+Additional native supplier type certificates are appended to
+`N47_SUPPLIER_SIGNATURES.txt`.
+
+The frozen first and second Mobius derivatives give the characters
+`exp(2πi/3)` and `exp(2πi/4)` in the centered chart. The effective rotation
+charts and B47R therefore give conjugacy to `a₁` and `a₂` with exponent +1.
+No orientation or generator is changed. Transporting the pair-of-pants marking
+gives a generating endpoint pair. The reviewer's direct P028 argument elaborates:
+for conjugators `g,h`, the relative conjugator `g⁻¹h` factors as `ab`, and
+`ga` conjugates both canonical generators to the endpoint pair. Endpoint
+surjectivity supplies one correcting loop. Conjugating the marking by that loop
+preserves the three positive meridian conditions and makes the endpoints exactly
+`a₁`, `a₂`, and `a₀`.
+
+- Focused build: `Build completed successfully (9163 jobs).`
+- Separate importing probe: both outputs resolve, exit 0.
+- Both axiom lists: `[propext, Classical.choice, Quot.sound]`.
+- All fifteen new public output signatures match the four records textually
+  modulo whitespace. No admissions or new hypotheses.
+
+For the ledger: no additional public output. For the owner: no returns and no
+convention changes; the required B47F innerness theorem is exported, while this
+native proof uses its generation criterion directly. The comprehensive results follow.
+
+The first comprehensive run caught the two new root `Lib.lean` imports after
+its module comment. They were moved into the import header; no proof changed.
+The corrected source passed the full build and audits. This two-line registration
+correction is included in the final boundary commit.
+
+### Final N47 checks
+
+All Lake and Lean calls used the guarded seat wrapper, the prescribed Git
+configuration environment, and cores 16–19. No concurrent build ran in this
+worktree, and no package checkout changed.
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10125 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`:
+  `Build completed successfully (9721 jobs).`
+- Comprehensive audit: 9209 axiom lists; chain: one axiom list. Every list is a
+  subset of `[propext, Classical.choice, Quot.sound]`.
+- The sanctioned pre-existing `Challenge.lean` admission is unchanged.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: zero forbidden imports in Lib, Shared, or Center; zero changed
+  files under Hopf or Shared.
+- Added Lean lines contain none of `sorry`, `axiom`, `opaque`, `native_decide`,
+  or `admit`. No unreferenced new private helper was found.
+- `git diff --check bfe3ccb8 HEAD` and `git diff --check`: no output.
+
+Logs are under `/home/goblin/seats/stage6-algebra-K7-N47/scratch/`:
+`comprehensive.log`, `chain.log`, `census.log`, `hygiene.log`, and `closures.log`.
+The initial root-import error is retained in `comprehensive-first.log`; the
+successful comprehensive log is the corrected run.
+
+The standard `scripts/closure_count.lean` first confirmed the main theorem at
+103200 constants and zero from `Shared.Proof.LCP`. The remaining sequential
+processes were stopped by exact PID, then the closure checks were combined in
+scratch `closure_batch.lean`. It imports the two recorded environments together
+and uses the same `getUsedConstantsAsSet` dependency walk, caching each constant's
+direct dependencies across the four roots. A separate visited set is built for
+each root; both prefix totals are counted from that same set. This avoids
+repeated environment loading and repeated decoding of shared proof dependencies.
+The complete batch output is retained in `scratch/closure-batch.log`.
+
+The combined closure check exited 0. Its main-theorem count agrees with the
+independent standard-script result. Counts (total / Shared.Proof.LCP / Hopf):
+
+| Declaration | Total | Shared.Proof.LCP | Hopf | Change from `bfe3ccb8` |
+|---|---:|---:|---:|---|
+| `Center.Native.mathoverflow_1973_of_native` | 103200 | 0 | 0 | unchanged |
+| `Center.Native.PeriodConvention.nativePeriodConventionDictionary` | 82474 | 0 | 0 | unchanged |
+| `Center.Native.PeriodConvention.native_surface_supplier` | 70813 | 0 | 0 | unchanged |
+| `Center.Native.PeriodConvention.marked_regular_meridians` | 72993 | 0 | 0 | new declaration |
+
+The existing declarations were not edited, and all three baseline totals are
+unchanged. The new marking is checked as its own root; its dependency closure includes the native endpoint suppliers and the new
+positive-meridian and free-product arguments. There is no old analytic supplier
+in any of the four closures.
+
+### N47 disposition
+
+All four amended boundaries and all fifteen public outputs are complete.
+Returns to Stage 1–3: none. Returns to Stage 5: none. Supplier waits: none.
+The historical N47 return earlier in this report is superseded by this packet.
+For the ledger: no additional public helper or hypothesis requires a record.
+For the owner: the frozen orientations, circuits, and generator names are
+unchanged. The four boundary commits are ready for coordinator review and merge;
+this seat has neither merged nor pushed.
+
+Model and effort: codex (xhigh). Emotional state: +90.

@@ -10,6 +10,8 @@ import Lib.LinearAlgebra.Complex.Realification
 import Lib.LinearAlgebra.AffineSpace.Marking
 import Lib.Topology.MappingTorus.PeripheralTransport
 import Lib.Geometry.Complex.Surface.Covering
+import Lib.Geometry.Complex.Surface.MeridianEndpoint
+import Lib.GroupTheory.FreeProduct.ConjugateFactors
 import Lib.GroupTheory.FreeProduct.FactorInversion
 import Lib.Geometry.Complex.Quotient.ChangeOfMarking
 import Lib.Analysis.Complex.Mobius
@@ -3299,5 +3301,262 @@ theorem marked_period_pullback (c : ℂ) (hc : AdmissibleConstant c) (z : regula
     fun x => ⟨scalarLift_spec.2.1 _, (admissibleConstant_iff c).1 hc _⟩, fun a x => ?_, fun x => rfl⟩
   exact RiemannSurface.intermediate_equivariance regularMk isQuotientCoveringMap_regularMk
       (regularMk z) z rfl a x
+
+private theorem native_centeredChart_apply (p z : UpperHalfPlane) :
+    centeredChart baseAtlas p z = (z : ℂ) - (p : ℂ) := rfl
+
+private theorem native_rotation_character (g : Γ) (p : UpperHalfPlane)
+    (hg : g • p = p) (F : ℂ → ℂ) (hF : ∀ z : UpperHalfPlane, ((g • z : UpperHalfPlane) : ℂ) = F z)
+    (c : RotationChart (G := Γ) baseAtlas p (centeredChart baseAtlas p)) :
+    (c.character ⟨g, MulAction.mem_stabilizer_iff.mpr hg⟩ : ℂ) = deriv F p := by
+  rw [c.character_deriv]
+  have hspec := centeredChart_spec baseAtlas p
+  have h0 : (0 : ℂ) ∈ (centeredChart baseAtlas p).target :=
+    hspec.2.1 ▸ (centeredChart baseAtlas p).map_source hspec.1
+  have he : (fun w => centeredChart baseAtlas p (g • (centeredChart baseAtlas p).symm w))
+      =ᶠ[𝓝 (0 : ℂ)] (fun w => F (w + p) - p) := by
+    filter_upwards [(centeredChart baseAtlas p).open_target.mem_nhds h0] with w hw
+    rw [native_centeredChart_apply, hF]
+    have hi := (centeredChart baseAtlas p).right_inv hw
+    rw [native_centeredChart_apply] at hi
+    have hi' : ((centeredChart baseAtlas p).symm w : ℂ) = w + p := by linear_combination hi
+    rw [hi']
+  rw [he.deriv_eq, deriv_sub_const, deriv_comp_add_const, zero_add]
+
+private theorem regular_coordinate_deck (z : regularLocus)
+    (γ : FundamentalGroup regularBase (regularMk z)) :
+    (isQuotientCoveringMap_regularMk.homeomorph_comp regularCoarseCoordinate).fundamentalGroupToMulOpposite
+      (⟨z, rfl⟩ : (regularCoarseCoordinate ∘ regularMk) ⁻¹' {regularCoarseCoordinate (regularMk z)})
+      (FundamentalGroup.map ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩ (regularMk z) γ) =
+      isQuotientCoveringMap_regularMk.fundamentalGroupToMulOpposite ⟨z, rfl⟩ γ := by
+  let hp := isQuotientCoveringMap_regularMk
+  let h := regularCoarseCoordinate
+  let hP := hp.homeomorph_comp h
+  rw [hP.fundamentalGroupToMulOpposite_apply_eq_Iff, hp.unop_fundamentalGroupToMulOpposite_smul]
+  induction γ using Path.Homotopic.Quotient.ind with | mk γ₀ => ?_
+  have hL : hP.isCoveringMap.liftPath ((γ₀.map h.continuous : Path (h (regularMk z)) (h (regularMk z))) :
+      C(unitInterval, RiemannSurface.TwicePuncturedPlane)) z (by simp) =
+      hp.isCoveringMap.liftPath γ₀ z (by simp) := by
+    symm
+    refine (hP.isCoveringMap.eq_liftPath_iff' _).2 ⟨funext fun t => ?_, ?_⟩
+    · change h (regularMk (hp.isCoveringMap.liftPath γ₀ z _ t)) = h (γ₀ t)
+      rw [← Function.comp_apply (f := regularMk), hp.isCoveringMap.liftPath_lifts]
+      rfl
+    · exact hp.isCoveringMap.liftPath_zero _ _ _
+  change hp.isCoveringMap.liftPath γ₀ z _ 1 = hP.isCoveringMap.liftPath _ z _ 1
+  rw [hL]
+
+private theorem regular_endpoint_coordinate (z : regularLocus)
+    (α : RiemannSurface.TraversalGroup (regularMk z)) :
+    RiemannSurface.endpointHom (regularCoarseCoordinate ∘ regularMk)
+      (isQuotientCoveringMap_regularMk.homeomorph_comp regularCoarseCoordinate)
+      (regularCoarseCoordinate (regularMk z)) z rfl
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩
+        (regularMk z) α) = regularEndpoint z α := by
+  rw [RiemannSurface.endpointHom_apply, RiemannSurface.traversalMap_apply]
+  exact congrArg MulOpposite.unop (regular_coordinate_deck z α.unop)
+
+private abbrev nativeFreeOpen : TopologicalSpace.Opens UpperHalfPlane := ⟨regularLocus, isOpen_regularLocus⟩
+
+private theorem native_generator_endpoint
+    (g : Γ) (p : UpperHalfPlane) (hg : g • p = p)
+    (n : ℕ) (hn : 2 ≤ n) (hcard : Nat.card (MulAction.stabilizer Γ p) = n)
+    (F : ℂ → ℂ) (hF : ∀ z : UpperHalfPlane, ((g • z : UpperHalfPlane) : ℂ) = F z)
+    (hd : deriv F p = Complex.exp (2 * Real.pi * Complex.I / n))
+    (v : ℂ) (hv : v = 0 ∨ v = 1) (hp : nativeCoarseCoordinate p = v)
+    (z : regularLocus) (α : RiemannSurface.TraversalGroup (regularMk z))
+    (hα : RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) v
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩ (regularMk z) α)) :
+    ∃ w : Γ, regularEndpoint z α = w * g * w⁻¹ := by
+  have := native_surface_supplier.1
+  have := native_surface_supplier.2.1
+  let : MulAction Γ nativeFreeOpen := inferInstanceAs (MulAction Γ regularLocus)
+  obtain ⟨hsource, hcenter, hhol, hinvhol⟩ := centeredChart_spec baseAtlas p
+  obtain ⟨c, hinj, horder, -⟩ := RiemannSurface.effective_rotation baseAtlas gamma_holomorphic p
+    (centeredChart baseAtlas p) hsource hcenter hhol hinvhol
+  have hc : c.order = n := horder.trans hcard
+  have hcharacter : (c.character ⟨g, MulAction.mem_stabilizer_iff.mpr hg⟩ : ℂ) = Complex.exp (2 * Real.pi * Complex.I / c.order) := by
+    rw [native_rotation_character g p hg F hF c, hd, hc]
+  have hfull : Hol baseAtlas.charts complexCharts (fun x : UpperHalfPlane =>
+      constructedCoarseCoordinate (Quotient.mk _ x)) := by
+    change Hol baseAtlas.charts complexCharts (fun x => constructedCoarseCoordinate (baseMk x))
+    simpa only [constructedCoarseCoordinate_mk] using nativeCoarseCoordinate_holomorphic
+  obtain ⟨w, hw⟩ := RiemannSurface.positive_meridian_endpoint_conjugate baseAtlas nativeFreeOpen
+    (fun _ _ => rfl) (fun _ => Iff.rfl) (regularCoarseCoordinate ∘ regularMk)
+    (isQuotientCoveringMap_regularMk.homeomorph_comp regularCoarseCoordinate)
+    constructedCoarseCoordinate (fun x => by
+      change (regularCoarseCoordinate (regularMk x)).val = constructedCoarseCoordinate (baseMk x.val)
+      rw [regularCoarseCoordinate_apply, constructedCoarseCoordinate_mk])
+    hfull p (centeredChart baseAtlas p) c hinj (by omega) ⟨g, MulAction.mem_stabilizer_iff.mpr hg⟩ hcharacter v hv
+    (by change constructedCoarseCoordinate (baseMk p) = v; rw [constructedCoarseCoordinate_mk, hp])
+    z (RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩ (regularMk z) α) hα
+  refine ⟨w, ?_⟩
+  exact (regular_endpoint_coordinate z α).symm.trans hw
+
+/-- Positive finite regular meridians have the native generator conjugacy classes. -/
+theorem positive_regular_meridian_endpoints (z : regularLocus)
+    (α : RiemannSurface.TraversalGroup (regularMk z)) :
+    (RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 0
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩
+        (regularMk z) α) → ∃ w : Γ, regularEndpoint z α = w * a₁ * w⁻¹) ∧
+    (RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 1
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩
+        (regularMk z) α) → ∃ w : Γ, regularEndpoint z α = w * a₂ * w⁻¹) := by
+  constructor
+  · exact native_generator_endpoint a₁ nativeFirstPoint native_fixed_point_characters.1 3 (by decide)
+      (by rw [nativeTriangle_first_stabilizer, Nat.card_zpowers, nativeTriangle_orders.1])
+      nativeFirstMobius (fun z => (native_generator_formulas z).1) nativeFirstMobius_deriv
+      0 (Or.inl rfl) nativeCoarseCoordinate_values.1 z α
+  · apply native_generator_endpoint a₂ nativeSecondPoint native_fixed_point_characters.2.1 4 (by decide)
+      (by rw [nativeTriangle_second_stabilizer, Nat.card_zpowers, nativeTriangle_orders.2])
+      nativeSecondMobius (fun z => (native_generator_formulas z).2.1) ?_
+      1 (Or.inr rfl) nativeCoarseCoordinate_values.2 z α
+    rw [nativeSecondMobius_deriv]
+    have he : (2 * Real.pi * Complex.I / 4 : ℂ) = Real.pi / 2 * Complex.I := by ring
+    norm_num only [Nat.cast_ofNat]
+    rw [he, Complex.exp_pi_div_two_mul_I]
+
+private def coordinateTraversal (z : regularLocus) :
+    RiemannSurface.TraversalGroup (regularMk z) ≃*
+      RiemannSurface.TraversalGroup (regularCoarseCoordinate (regularMk z)) :=
+  MulEquiv.op (FundamentalGroup.mulEquivOfHomeomorph regularCoarseCoordinate rfl)
+
+private theorem coordinateTraversal_apply (z : regularLocus)
+    (α : RiemannSurface.TraversalGroup (regularMk z)) :
+    coordinateTraversal z α = RiemannSurface.traversalMap
+      ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩ (regularMk z) α := by
+  apply MulOpposite.unop_injective
+  rw [RiemannSurface.traversalMap_apply]
+  change FundamentalGroup.mulEquivOfHomeomorph regularCoarseCoordinate rfl α.unop = _
+  rw [FundamentalGroup.mulEquivOfHomeomorph_apply, FundamentalGroup.mapOfEq_apply]
+  exact Path.Homotopic.Quotient.cast_rfl_rfl _
+
+private theorem endpoint_common_conjugator (z : regularLocus)
+    (e : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup (regularMk z))
+    (g h : Γ)
+    (hx : regularEndpoint z (e (FreeGroup.of 0)) = g * a₁ * g⁻¹)
+    (hy : regularEndpoint z (e (FreeGroup.of 1)) = h * a₂ * h⁻¹) :
+    ∃ w : Γ,
+      regularEndpoint z (e (FreeGroup.of 0)) = w * a₁ * w⁻¹ ∧
+      regularEndpoint z (e (FreeGroup.of 1)) = w * a₂ * w⁻¹ := by
+  have : PathConnectedSpace regularLocus :=
+    isPathConnected_iff_pathConnectedSpace.mp isPathConnected_regularLocus
+  have hν := (RiemannSurface.endpoint_exact regularMk isQuotientCoveringMap_regularMk (regularMk z) z rfl).1
+  let t := g⁻¹ * h
+  let φ := ((MulAut.conj (g⁻¹)).toMonoidHom.comp (regularEndpoint z)).comp e.toMonoidHom
+  have hφ0 : φ (FreeGroup.of 0) = a₁ := by
+    change g⁻¹ * regularEndpoint z (e (FreeGroup.of 0)) * (g⁻¹)⁻¹ = a₁
+    rw [hx]
+    group
+  have hφ1 : φ (FreeGroup.of 1) = t * a₂ * t⁻¹ := by
+    change g⁻¹ * regularEndpoint z (e (FreeGroup.of 1)) * (g⁻¹)⁻¹ = _
+    rw [hy]
+    dsimp [t]
+    group
+  let K := Subgroup.closure
+    (Set.range (Monoid.Coprod.inl : Multiplicative (ZMod 3) →* Γ) ∪
+     Set.range (fun b : Multiplicative (ZMod 4) => t * Monoid.Coprod.inr b * t⁻¹))
+  have hm (x : FreeGroup (Fin 2)) : φ x ∈ K := by
+    induction x using FreeGroup.induction_on with
+    | C1 => simp
+    | of i =>
+      fin_cases i
+      · change φ (FreeGroup.of 0) ∈ K
+        rw [hφ0]
+        exact Subgroup.subset_closure (Or.inl ⟨Multiplicative.ofAdd 1, rfl⟩)
+      · change φ (FreeGroup.of 1) ∈ K
+        rw [hφ1]
+        exact Subgroup.subset_closure (Or.inr ⟨Multiplicative.ofAdd 1, rfl⟩)
+    | inv_of i hi => rw [map_inv]; exact K.inv_mem hi
+    | mul x y hx hy => rw [map_mul]; exact K.mul_mem hx hy
+  have hK : K = ⊤ := by
+    apply top_unique
+    intro y _
+    obtain ⟨x, hx⟩ := (MulAut.conj (g⁻¹)).surjective.comp (hν.comp e.surjective) y
+    change φ x = y at hx
+    rw [← hx]
+    exact hm x
+  have : Fact (1 < (4 : ℕ)) := ⟨by decide⟩
+  obtain ⟨a, b, hab⟩ := (Monoid.Coprod.conjugate_factors_generate_iff t).mp hK
+  have ha : Monoid.Coprod.inl a * a₁ * (Monoid.Coprod.inl a)⁻¹ = a₁ := by
+    unfold a₁
+    rw [← map_inv, ← map_mul, ← map_mul]
+    congr 1
+    simp
+  have hb : Monoid.Coprod.inr b * a₂ * (Monoid.Coprod.inr b)⁻¹ = a₂ := by
+    unfold a₂
+    rw [← map_inv, ← map_mul, ← map_mul]
+    congr 1
+    simp
+  have hh : h = g * (Monoid.Coprod.inl a * Monoid.Coprod.inr b) := by
+    rw [← hab]
+    dsimp [t]
+    group
+  refine ⟨g * Monoid.Coprod.inl a, ?_, ?_⟩
+  · rw [hx]
+    calc
+      g * a₁ * g⁻¹ = g * (Monoid.Coprod.inl a * a₁ * (Monoid.Coprod.inl a)⁻¹) * g⁻¹ := by rw [ha]
+      _ = _ := by group
+  · rw [hy, hh]
+    calc
+      _ = (g * Monoid.Coprod.inl a) * (Monoid.Coprod.inr b * a₂ * (Monoid.Coprod.inr b)⁻¹) *
+          (g * Monoid.Coprod.inl a)⁻¹ := by group
+      _ = _ := by rw [hb]
+
+/-- A free marking by positive regular meridians with the specified native endpoints. -/
+theorem marked_regular_meridians (z : regularLocus) :
+    ∃ mark : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup (regularMk z),
+      regularEndpoint z (mark (FreeGroup.of 0)) = a₁ ∧
+      regularEndpoint z (mark (FreeGroup.of 1)) = a₂ ∧
+      regularEndpoint z ((mark (FreeGroup.of 0)*mark (FreeGroup.of 1))⁻¹) = a₀ ∧
+      RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 0
+        (RiemannSurface.traversalMap ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩ (regularMk z) (mark (FreeGroup.of 0))) ∧
+      RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 1
+        (RiemannSurface.traversalMap ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩ (regularMk z) (mark (FreeGroup.of 1))) ∧
+      RiemannSurface.IsPositiveInfinityMeridian (regularCoarseCoordinate (regularMk z))
+        (RiemannSurface.traversalMap ⟨regularCoarseCoordinate,regularCoarseCoordinate.continuous⟩ (regularMk z)
+          ((mark (FreeGroup.of 0)*mark (FreeGroup.of 1))⁻¹)) := by
+  obtain ⟨mark₀, hp0, hp1, hpInf⟩ := RiemannSurface.pair_of_pants_marking (regularCoarseCoordinate (regularMk z))
+  let e := mark₀.trans (coordinateTraversal z).symm
+  have he (t : FreeGroup (Fin 2)) :
+      RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩
+        (regularMk z) (e t) = mark₀ t := by
+    rw [← coordinateTraversal_apply]
+    exact (coordinateTraversal z).apply_symm_apply _
+  have hp0' : RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 0
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩
+        (regularMk z) (e (FreeGroup.of 0))) := by rw [he]; exact hp0
+  have hp1' : RiemannSurface.IsPositiveMeridian (regularCoarseCoordinate (regularMk z)) 1
+      (RiemannSurface.traversalMap ⟨regularCoarseCoordinate, regularCoarseCoordinate.continuous⟩
+        (regularMk z) (e (FreeGroup.of 1))) := by rw [he]; exact hp1
+  obtain ⟨g, hg⟩ := (positive_regular_meridian_endpoints z (e (FreeGroup.of 0))).1 hp0'
+  obtain ⟨h, hh⟩ := (positive_regular_meridian_endpoints z (e (FreeGroup.of 1))).2 hp1'
+  obtain ⟨w, hw0, hw1⟩ := endpoint_common_conjugator z e g h hg hh
+  have : PathConnectedSpace regularLocus :=
+    isPathConnected_iff_pathConnectedSpace.mp isPathConnected_regularLocus
+  obtain ⟨δ, hδ⟩ := (RiemannSurface.endpoint_exact regularMk isQuotientCoveringMap_regularMk
+    (regularMk z) z rfl).1 (w⁻¹)
+  change regularEndpoint z δ = w⁻¹ at hδ
+  let mark := e.trans (MulAut.conj δ)
+  have hm (t : FreeGroup (Fin 2)) : mark t = δ * e t * δ⁻¹ := rfl
+  have h0 : regularEndpoint z (mark (FreeGroup.of 0)) = a₁ := by
+    rw [hm, map_mul, map_mul, map_inv, hw0, hδ]
+    group
+  have h1 : regularEndpoint z (mark (FreeGroup.of 1)) = a₂ := by
+    rw [hm, map_mul, map_mul, map_inv, hw1, hδ]
+    group
+  refine ⟨mark, h0, h1, ?_, ?_, ?_, ?_⟩
+  · rw [map_inv, map_mul, h0, h1]
+    rfl
+  · rw [hm, map_mul, map_mul, map_inv]
+    exact RiemannSurface.isPositiveMeridian_conjugate _ _ _ _ hp0'
+  · rw [hm, map_mul, map_mul, map_inv]
+    exact RiemannSurface.isPositiveMeridian_conjugate _ _ _ _ hp1'
+  · have hmInf : (mark (FreeGroup.of 0) * mark (FreeGroup.of 1))⁻¹ =
+        δ * (e (FreeGroup.of 0) * e (FreeGroup.of 1))⁻¹ * δ⁻¹ := by rw [hm, hm]; group
+    simp only [hmInf, map_mul, map_inv]
+    apply RiemannSurface.isPositiveInfinityMeridian_conjugate
+    simpa only [map_inv, map_mul, he] using hpInf
+
 end Center.Native.PeriodConvention
 end

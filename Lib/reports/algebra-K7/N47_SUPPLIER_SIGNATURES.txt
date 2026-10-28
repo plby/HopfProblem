@@ -701,3 +701,60 @@ Complex.isAddQuotientCoveringMap_exp : IsAddQuotientCoveringMap (fun z => ⟨Com
   [inst : TopologicalSpace X] →
     {S : Set X} →
       {x y : X} → (p : Path x y) → (hx : x ∈ S) → (hy : y ∈ S) → (∀ (t : ↑unitInterval), p t ∈ S) → Path ⟨x, hx⟩ ⟨y, hy⟩
+
+Additional native endpoint and marking inputs at 061071a1 (15 checks, exit 0):
+
+@ComplexGeometry.centeredChart : {S : Type u_1} →
+  [inst : TopologicalSpace S] → ComplexGeometry.Atlas ℂ S → S → OpenPartialHomeomorph S ℂ
+@ComplexGeometry.centeredChart_spec : ∀ {S : Type u_1} [inst : TopologicalSpace S] (a : ComplexGeometry.Atlas ℂ S)
+  (s : S),
+  s ∈ (ComplexGeometry.centeredChart a s).source ∧
+    ↑(ComplexGeometry.centeredChart a s) s = 0 ∧
+      ComplexGeometry.HolOn a.charts inferInstance (↑(ComplexGeometry.centeredChart a s))
+          (ComplexGeometry.centeredChart a s).source ∧
+        ComplexGeometry.HolOn inferInstance a.charts (↑(ComplexGeometry.centeredChart a s).symm)
+          (ComplexGeometry.centeredChart a s).target
+Center.Native.PeriodConvention.native_surface_supplier : FaithfulSMul Center.Native.Γ UpperHalfPlane ∧
+  ProperlyDiscontinuousSMul Center.Native.Γ UpperHalfPlane ∧
+    (∀ (g : Center.Native.Γ),
+        ComplexGeometry.Hol Center.Native.Complex.baseAtlas.charts Center.Native.Complex.baseAtlas.charts fun z =>
+          g • z) ∧
+      IsClosed Center.Native.regularLocusᶜ ∧
+        DiscreteTopology ↑Center.Native.regularLocusᶜ ∧
+          Center.Native.regularLocus.Nonempty ∧
+            (∀ (z : UpperHalfPlane),
+                Nat.card ↥(MulAction.stabilizer Center.Native.Γ z) =
+                  if Center.Native.Complex.nativeCoarseCoordinate z = 0 then 3
+                  else if Center.Native.Complex.nativeCoarseCoordinate z = 1 then 4 else 1) ∧
+              ∀ (g : Center.Native.Γ) (t : ℝ),
+                (∀ (z : UpperHalfPlane),
+                    Center.Native.Complex.cuspParameter (g • z) = Center.Native.Complex.cuspParameter z + ↑t) ↔
+                  ∃ n, g = Center.Native.a₀ ^ n ∧ t = ↑n
+@Center.Native.mem_regularLocus_iff : ∀ {z : UpperHalfPlane},
+  z ∈ Center.Native.regularLocus ↔ ∀ (g : Center.Native.Γ), g • z = z → g = 1
+Center.Native.isOpen_regularLocus : IsOpen Center.Native.regularLocus
+@Nat.card_zpowers : ∀ {α : Type u_1} [inst : Group α] (a : α), Nat.card ↥(Subgroup.zpowers a) = orderOf a
+@FreeGroup.induction_on : ∀ {α : Type u_1} {C : FreeGroup α → Prop} (z : FreeGroup α),
+  C 1 →
+    (∀ (x : α), C (FreeGroup.of x)) →
+      (∀ (x : α), C (FreeGroup.of x) → C (FreeGroup.of x)⁻¹) → (∀ (x y : FreeGroup α), C x → C y → C (x * y)) → C z
+@MulAction.mem_stabilizer_iff : ∀ {G : Type u_1} {α : Type u_2} [inst : Group G] [inst_1 : MulAction G α] {a : α}
+  {g : G}, g ∈ MulAction.stabilizer G a ↔ g • a = a
+@deriv_comp_add_const : ∀ {𝕜 : Type u_1} {F : Type u_2} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] (f : 𝕜 → F) (a x : 𝕜),
+  deriv (fun x => f (x + a)) x = deriv f (x + a)
+@deriv_sub_const : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]
+  [inst_2 : NormedSpace 𝕜 F] {f : 𝕜 → F} {x : 𝕜} (c : F), deriv (fun y => f y - c) x = deriv f x
+Complex.exp_pi_div_two_mul_I : Complex.exp (↑Real.pi / 2 * Complex.I) = Complex.I
+@IsQuotientCoveringMap.homeomorph_comp : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {f : E → X} {G : Type u_3} [inst_2 : Group G] [inst_3 : MulAction G E],
+  IsQuotientCoveringMap f G →
+    ∀ {Y : Type u_4} [inst_4 : TopologicalSpace Y] (φ : X ≃ₜ Y), IsQuotientCoveringMap (⇑φ ∘ f) G
+@IsCoveringMap.eq_liftPath_iff' : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {p : E → X} (cov : IsCoveringMap p) {γ : C(↑unitInterval, X)} {e : E} (γ_0 : γ 0 = p e)
+  {Γ : C(↑unitInterval, E)}, Γ = cov.liftPath γ e γ_0 ↔ p ∘ ⇑Γ = ⇑γ ∧ Γ 0 = e
+@IsCoveringMap.liftPath_lifts : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E]
+  [inst_1 : TopologicalSpace X] {p : E → X} (cov : IsCoveringMap p) (γ : C(↑unitInterval, X)) (e : E) (γ_0 : γ 0 = p e),
+  p ∘ ⇑(cov.liftPath γ e γ_0) = ⇑γ
+@IsCoveringMap.liftPath_zero : ∀ {E : Type u_1} {X : Type u_2} [inst : TopologicalSpace E] [inst_1 : TopologicalSpace X]
+  {p : E → X} (cov : IsCoveringMap p) (γ : C(↑unitInterval, X)) (e : E) (γ_0 : γ 0 = p e), (cov.liftPath γ e γ_0) 0 = e

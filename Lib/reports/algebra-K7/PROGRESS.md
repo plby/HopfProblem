@@ -85,32 +85,43 @@ green (receipt "Final check and closure lines").
 ## N47 amendment packet 2026-10-28 (ledger 8681fea9…)
 
 Model: codex (xhigh). Base: `bfe3ccb8`; branch: `seat/stage6-algebra-K7-N47`.
+This section supersedes the historical N47 return above.
 
 ### Done
 
 - Verified all three frozen hashes, the base, and landed K6 amendment.
-- Checked all named proof APIs and existing signature dependencies: 291 checks, exit 0;
-  verbatim certificate in `N47_SUPPLIER_SIGNATURES.txt`.
-
-- B47F: complete at `27d0bcec` (`Generating conjugates of free-product factors`).
-  Focused build: 1159 jobs; two importing checks and two standard axiom lists.
-
-- B47R: complete at `5d2e3b46` (`Endpoints of positive meridians in rotation charts`).
-  Focused build: 8776 jobs; three importing checks and three standard axiom lists.
-
-- B47a: complete in this commit (`Universal regular cover and native period pullback`).
+- Checked all named proof APIs and existing signature dependencies: 291 checks,
+  plus additional supplier certificates; verbatim output in `N47_SUPPLIER_SIGNATURES.txt`.
+- B47F: `27d0bcec` (`Generating conjugates of free-product factors`).
+  Focused build: 1159 jobs; two importing checks and standard axiom lists.
+- B47R: `5d2e3b46` (`Endpoints of positive meridians in rotation charts`).
+  Focused build: 8776 jobs; three importing checks and standard axiom lists.
+- B47a: `061071a1` (`Universal regular cover and native period pullback`).
   Focused build: 9161 jobs; eight importing checks and standard axiom lists.
+- B47b: HEAD, this boundary commit (`Compatible positive regular meridian marking`;
+  see `git log -1` for its final hash). Focused build: 9163 jobs; two importing
+  checks and standard axiom lists. The direct P028 argument gives one correcting
+  conjugation. All fifteen signatures match the four records modulo whitespace.
+- Comprehensive build passed (10125 jobs), chain passed (9721 jobs), and census
+  passed (`38 <= 1648`). All 9209 comprehensive axiom lists and the chain's one
+  list use only permitted axioms. Isolation and diff checks are clean.
+- The two new root Lib imports were corrected into the import header; the full
+  successful build and audits include that correction.
+- Closure totals / LCP / Hopf: main theorem `103200 / 0 / 0`, dictionary
+  `82474 / 0 / 0`, surface supplier `70813 / 0 / 0`, new marking `72993 / 0 / 0`.
+  All existing totals are unchanged. Combined closure runner exited 0; its main
+  total also agrees with the independent standard-script result.
 
 ### In progress
 
-- B47b: native rotation characters, endpoint transport and one correcting conjugation.
-  Scratch: `/home/goblin/seats/stage6-algebra-K7-N47/scratch/NativeB.lean`.
+None.
 
 ### Next
 
-- Finish B47b and commit after focused checks.
-- Complete comprehensive gate, chain, census, isolation and four closure checks.
+Coordinator review and merge of the four boundary commits. No further proof or
+check is pending at this seat. Complete results and closure method are recorded
+in `ALGEBRA-K7-STAGE6.md`; logs are in the seat scratch directory.
 
 ### Blocked
 
-None. The historical N47 return above is superseded by the frozen amendment.
+None. No Stage 1–3 or Stage 5 return, supplier wait, or new hypothesis.

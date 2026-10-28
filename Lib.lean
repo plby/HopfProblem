@@ -943,6 +943,8 @@ import Lib.LinearAlgebra.AffineSpace.Marking
 import Lib.Topology.MappingTorus.PeripheralTransport
 import Lib.GroupTheory.FreeProduct.FactorInversion
 import Lib.Geometry.Complex.Quotient.ChangeOfMarking
+import Lib.GroupTheory.FreeProduct.ConjugateFactors
+import Lib.Geometry.Complex.Surface.MeridianEndpoint
 
 /-!
 # Reusable V10 Section 6 library
@@ -954,5 +956,3 @@ or `Solution`; proof-specific data and adapters live downstream.
 The exported modules contain the reusable algebraic results formalized from V10 Section 6. Results
 which still lack a Lean proof are documented as gaps rather than represented by placeholders.
 -/
-import Lib.GroupTheory.FreeProduct.ConjugateFactors
-import Lib.Geometry.Complex.Surface.MeridianEndpoint

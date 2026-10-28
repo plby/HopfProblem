@@ -4804,3 +4804,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.pulledNativeTriple
 #check @Center.Native.PeriodConvention.marked_period_pullback
 #print axioms Center.Native.PeriodConvention.marked_period_pullback
+
+/-! ## Marked positive regular meridians -/
+#check @Center.Native.PeriodConvention.positive_regular_meridian_endpoints
+#print axioms Center.Native.PeriodConvention.positive_regular_meridian_endpoints
+#check @Center.Native.PeriodConvention.marked_regular_meridians
+#print axioms Center.Native.PeriodConvention.marked_regular_meridians
