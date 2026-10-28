@@ -236,5 +236,40 @@ theorem marking_involutive : Function.Involutive markingReal ∧ Function.Involu
 def totalMarking : Total 4 ≃ₜ Total 4 :=
   Homeomorph.prodCongr (Homeomorph.refl UpperHalfPlane) markingReal.toHomeomorph
 theorem totalMarking_apply (z : UpperHalfPlane) (x : E 4) : totalMarking (z,x) = (z,markingReal x) := rfl
+
+/-- The normalized conversion `C(t, u, v)` of a native period datum. -/
+def conversion (p : ℂ × ℂ × ℂ) : ℂ × ℂ × ℂ :=
+  (1/p.1,1+(p.2.1-1)/p.1,-p.2.2-6+6*(1-p.2.1)^2/p.1)
+/-- The left multiplier `R_J` normalizing `Π J`. -/
+def conversionMultiplier (p : ℂ × ℂ × ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![-1/p.1,0;(1-p.2.1)/p.1,1]
+/-- The final block `K_J` of `Π J`. -/
+def conversionFinalBlock (p : ℂ × ℂ × ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  !![-p.1,0;1-p.2.1,1]
+
+/-- The final block of `Π J` has determinant `-t` and inverse `R_J`; normalizing `Π J` gives the
+period matrix of `C(p)`, and `C` is an involution. -/
+theorem conversion_normalized (p : ℂ × ℂ × ℂ) (ht : p.1 ≠ 0) :
+    (conversionFinalBlock p).det = -p.1 ∧
+    (conversionFinalBlock p)⁻¹ = conversionMultiplier p ∧
+    periodMatrix (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+      conversionMultiplier p * periodMatrix p.1 p.2.1 p.2.2 * markingInvolution.map (Int.cast : ℤ → ℂ) ∧
+    conversion (conversion p) = p := by
+  obtain ⟨t, u, v⟩ := p
+  simp only at ht ⊢
+  refine ⟨by simp [conversionFinalBlock, Matrix.det_fin_two], ?_, ?_, ?_⟩
+  · apply Matrix.inv_eq_left_inv
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [conversionMultiplier, conversionFinalBlock, Matrix.mul_apply, Fin.sum_univ_two]
+    all_goals field_simp
+    ring
+  · ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [periodMatrix, conversion, conversionMultiplier, markingInvolution, Matrix.mul_apply,
+        Fin.sum_univ_four] <;>
+      field_simp <;> ring
+  · simp only [conversion, Prod.mk.injEq]
+    refine ⟨by field_simp, by field_simp; ring, by field_simp; ring⟩
 end Center.Native.PeriodConvention
 end
