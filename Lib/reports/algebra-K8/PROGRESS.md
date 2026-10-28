@@ -59,7 +59,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B48 | 2c1b3a31 | `Center/Native/Algebra/ThetaRecognition.lean` |
 | B49 | 87146afe | `Center/Native/Algebra/ThetaRecognition.lean` |
 | B50 | e9c265bd | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; the K7 `conversion` is literally the N48 body; the dictionary is K7's landed `nativePeriodConventionDictionary`, which does not involve the unlanded K7 N47 outputs) |
-| B51 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B51 | 82be411e | `Center/Native/Algebra/ThetaRecognition.lean` |
+| B52 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
 
 ## In progress
 

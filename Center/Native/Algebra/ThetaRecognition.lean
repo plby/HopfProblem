@@ -2737,3 +2737,54 @@ theorem converted_marked_identities (c : ℂ) (hc : -minimum < c.im) (z : UpperH
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The complete scalar dictionary of the selected marked native period datum: lattice
+avoidance, the Weierstrass zero and the theta scalar `C_* e^{-2πic}`; the admissible
+half-plane; the scalar region with its fibres, logarithmic parameter and universal covering;
+the recovery of the constant from the fixed normalized plane; the period convention dictionary;
+and the converted identities. -/
+theorem selected_marked_period_receipt :
+    (∀ c z, firstAffine z ∉ JacobiTheta.unitLattice (period z) ∧
+      JacobiTheta.odd (firstAffine z) (-period z) ≠ 0 ∧ JacobiTheta.oddDerivative (-period z) ≠ 0 ∧
+      Elliptic.unitWeierstrass (firstAffine z) (period z) = 0 ∧
+      phi c z = scalarFactor*Complex.exp (-2*Real.pi*Complex.I*c)) ∧
+    (∀ c, (∀ z, 0 < discriminant c z) ↔ -minimum < c.im) ∧
+    psi '' {c | -minimum < c.im} = scalarRegion ∧
+    (∀ c d, psi c = psi d ↔ ∃ n : ℤ, d = c+n) ∧
+    (∀ w ℓ, (Complex.exp ℓ = w/scalarFactor ∧ -2*Real.pi*minimum < ℓ.re) ↔
+      ∃ c, -minimum < c.im ∧ psi c = w ∧ logarithmicLift c = ℓ ∧ c = Complex.I*ℓ/(2*Real.pi)) ∧
+    (∀ z c d, periodPlane c z = periodPlane d z ↔ c = d) ∧
+    (∀ c, psi c ≠ 0) ∧
+    IsCoveringMap (ComplexGeometry.exteriorCover scalarFactor (-minimum) scalarFactor_pos) ∧
+    Function.Surjective (ComplexGeometry.exteriorCover scalarFactor (-minimum) scalarFactor_pos) ∧
+    SimplyConnectedSpace (ComplexGeometry.upperRegion (-minimum)) ∧
+    (¬ ∃ s : scalarRegion → ℂ, Continuous s ∧ ∀ w, -minimum < (s w).im ∧ psi (s w) = w.val) ∧
+    (∀ c n, logarithmicLift (c+(n : ℤ)) = logarithmicLift c-2*Real.pi*Complex.I*n) ∧
+    (∀ c (hc : Center.Native.Complex.AdmissibleConstant c), Center.Native.PeriodConvention.Dictionary c hc) ∧
+    (∀ c, -minimum < c.im → ∀ z,
+      Elliptic.unitWeierstrass (converted c z).2.1 (converted c z).1 = 0 ∧
+      Complex.exp (2*Real.pi*Complex.I*(converted c z).2.2) =
+        psi c*JacobiTheta.reciprocal (converted c z).2.1 (converted c z).1 ∧
+      (converted c z).2.2.im-6*(converted c z).2.1.im^2/(converted c z).1.im < 0) := by
+  obtain ⟨hcov, hsurj, hsc, -⟩ := scalar_universal_cover
+  refine ⟨fun c z => ⟨(native_lattice_avoidance z).1, (native_lattice_avoidance z).2.1,
+      (native_lattice_avoidance z).2.2, (native_weierstrass_zero z).2, ?_⟩,
+    admissible_iff, scalar_image, scalar_fibres, logarithmic_dictionary,
+    fun z c d => periodPlane_injective z c d, fun c => ?_, hcov, hsurj, hsc, scalar_no_section,
+    logarithmic_integer, marking_dictionary, fun c hc z => ?_⟩
+  · rw [phi_constant c z Center.Native.Complex.nativeSecondPoint]
+    exact psi_formula c
+  · exact phi_ne_zero c Center.Native.Complex.nativeSecondPoint
+  · have h := converted_marked_identities c hc z
+    simp only [← converted_eq_dictionary] at h
+    exact h
+
+end Center.Native.ThetaRecognition
+
+end
