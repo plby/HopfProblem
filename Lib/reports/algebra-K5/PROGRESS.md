@@ -64,22 +64,23 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 - B10 part 2: `Lib.Geometry.Manifold.Toric.BlockShear` — committed ("filled block shear"). B10 done.
 
+- (fourth seat, 2026-10-30, base `c936d738`, ledger `c540eddd…9e15`, branch `seat/stage6-algebra-K5-4`)
+  B30a `Lib.Geometry.Complex.Cusp.BlockSignReindex` — committed ("negating the block of a periodic fan").
+
 ## In progress
 
-- none (third seat stopped before B31; receipt "Stopped before B31 (coordination point)").
+- B31 (N31) `Center.Native.Algebra.SmoothFillingGauge` (fourth seat).
 
 ## Next
 
-- Coordinator: land `seat/stage6-complex-C5-5`; Stage-5 decision on N31's `-B₀` periodic fan vs C5's `B₀`.
-- Then B31 → B46 → B49 (fresh seat). Gate at the third seat's head is green (receipt "Final check").
+- B31 → B46 → B49, then the gate (receipt section "Resumed 2026-10-30 (fourth seat …)").
 
 ## Blocked / waiting
 
-- B31 (and B46, B49 after it): coordination with C5-5 (see receipt), not a supplier wait in the sense of
-  ruling (a) — all recorded inputs resolve at `75971594`.
+- none.
 
 ## How to resume
 
 Build: `GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
-/home/goblin/seats/stage6-algebra-K5/lake.sh build <module>`. Register each new module in `Lib.lean`
+/home/goblin/seats/stage6-algebra-K5-4/lake.sh build <module>` (fourth seat's wrapper). Register each new module in `Lib.lean`
 / `Center.lean` and append its outputs to `Lib/AxiomAudit.lean` / `Center/Proof/AxiomAudit.lean`.

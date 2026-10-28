@@ -988,6 +988,7 @@ import Lib.Geometry.Manifold.Toric.ParameterQuotient
 import Lib.Geometry.Manifold.Orientation
 import Lib.Geometry.Manifold.Toric.BlockShear
 import Lib.Topology.Collar.Scalar
+import Lib.Geometry.Complex.Cusp.BlockSignReindex
 
 /-!
 # Reusable V10 Section 6 library

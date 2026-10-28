@@ -17208,3 +17208,42 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Gluing.EndComparison` (C5-N28 helper) -/
 #check @ComplexGeometry.CuspFilling.compare_capped_completions
 #print axioms ComplexGeometry.CuspFilling.compare_capped_completions
+/-! ## `Lib.Geometry.Complex.Cusp.BlockSignReindex` (K5-N30a) -/
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.negShears
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.negShears
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.negBlock
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.negBlock
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.correctionUnits_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.correctionUnits_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.actions_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.actions_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.orbitRel_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.orbitRel_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_mk
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_mk
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_height
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_height
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.periodMatrix_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.periodMatrix_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_realPeriod
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_realPeriod
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.fan_block_ext
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.fan_block_ext
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.negBlock_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.negBlock_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.negCorrection_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.fillingData_neg
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.fillingData_neg
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_bihol
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_bihol
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_crossings
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.filledNegBlock_crossings
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_bihol_iff
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_bihol_iff
+#check @ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_restricted_iff
+#print axioms ComplexGeometry.CuspFilling.BlockSignReindex.crossingAt_restricted_iff
