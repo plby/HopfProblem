@@ -4937,3 +4937,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.periodPlane_injective
 #check @Center.Native.ThetaRecognition.cusp_constant_recovery
 #print axioms Center.Native.ThetaRecognition.cusp_constant_recovery
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N35) -/
+#check @Center.Native.ThetaRecognition.phi
+#print axioms Center.Native.ThetaRecognition.phi
+#check @Center.Native.ThetaRecognition.phi_holomorphic
+#print axioms Center.Native.ThetaRecognition.phi_holomorphic
+#check @Center.Native.ThetaRecognition.phi_invariant
+#print axioms Center.Native.ThetaRecognition.phi_invariant

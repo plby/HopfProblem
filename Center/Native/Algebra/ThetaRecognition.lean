@@ -14,6 +14,7 @@ import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Analysis.Complex.Mobius
 import Lib.Geometry.Complex.Cusp.Minimum
 import Lib.LinearAlgebra.ColumnKernel
+import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 
 /-!
 # Theta recognition of the native period functions
@@ -1146,6 +1147,140 @@ theorem native_weight_two_orders (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
   exact ⟨n₁, n₂, ho₁, ho₂, hm₁, hm₂, by omega, by omega⟩
 
 end Center.Native.ThetaRecognition
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The theta expression `Φ_c = e^{-2πi v_c} ϑ(u; -t)^{12} / ϑ'(0; -t)^4` of the native
+period functions. -/
+def phi (c : ℂ) (z : UpperHalfPlane) : ℂ :=
+  Complex.exp (-2*Real.pi*Complex.I*shifted c z)*JacobiTheta.quotient (firstAffine z) (-period z)
+
+private theorem neg_period_im_pos (z : UpperHalfPlane) : 0 < (-period z).im := by
+  rw [Complex.neg_im, neg_pos]; exact Center.Native.Complex.scalarLift_spec.2.1 z
+
+/-- The theta expression is holomorphic on the native base. -/
+theorem phi_holomorphic (c : ℂ) : NativeHol (phi c) := by
+  have hu : ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 firstAffine :=
+    Center.Native.Complex.firstAffineFunction_spec.1
+  have ht : ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 period := Center.Native.Complex.scalarLift_spec.1
+  have hv : ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 secondAffine :=
+    Center.Native.Complex.secondAffineFunction_spec.1.1
+  change ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (phi c)
+  intro z
+  have hq : ContDiffAt ℂ 1 (fun p : ℂ × ℂ => JacobiTheta.quotient p.1 p.2)
+      (firstAffine z, -period z) :=
+    (JacobiTheta.quotient_analytic _ (neg_period_im_pos z)).contDiffAt
+  have hpair : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ (ℂ × ℂ)) 1 (fun z => (firstAffine z, -period z)) z :=
+    (hu z).prodMk_space (ht z).neg
+  have h1 : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
+      ((fun p : ℂ × ℂ => JacobiTheta.quotient p.1 p.2) ∘ (fun z => (firstAffine z, -period z))) z :=
+    ContDiffAt.comp_contMDiffAt (f := fun z => (firstAffine z, -period z)) (x := z) hq hpair
+  have hs : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (fun z => -2*Real.pi*Complex.I*shifted c z) z :=
+    contMDiffAt_const.mul ((hv z).add contMDiffAt_const)
+  have h2 := Complex.contDiff_exp.contDiffAt.comp_contMDiffAt hs
+  exact h2.mul h1
+
+private theorem exp_shift_int (w : ℂ) (n : ℤ) :
+    Complex.exp (-2*Real.pi*Complex.I*(w+n)) = Complex.exp (-2*Real.pi*Complex.I*w) := by
+  rw [show -2*Real.pi*Complex.I*(w+n) = -2*Real.pi*Complex.I*w + (-n : ℤ)*(2*Real.pi*Complex.I) by
+    push_cast; ring, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
+
+private theorem phi_first (c : ℂ) (z : UpperHalfPlane) :
+    phi c (Center.Native.a₁ • z) = phi c z := by
+  obtain ⟨hu1, -, hv1, -⟩ := affine_laws z
+  have ht1 : period (Center.Native.a₁ • z) = (period z-1)/period z :=
+    Center.Native.Complex.scalarLift_spec.2.2.2.1 z
+  have ht := Center.Native.Complex.scalarLift_spec.2.1 z
+  have ht0 : period z ≠ 0 := period_ne_zero z
+  set t := period z
+  set u := firstAffine z
+  set T := -t with hT
+  have hTim : 0 < T.im := by rw [hT, Complex.neg_im, neg_pos]; exact ht
+  have hT0 : T ≠ 0 := neg_ne_zero.mpr ht0
+  -- the theta factor
+  have hS : 0 < (-1/T).im := by
+    rw [neg_div, Complex.neg_im, one_div, Complex.inv_im, neg_div, neg_neg]
+    exact div_pos hTim (Complex.normSq_pos.mpr hT0)
+  have hq : JacobiTheta.quotient (firstAffine (Center.Native.a₁ • z))
+      (-period (Center.Native.a₁ • z)) =
+      Complex.exp (-12*Real.pi*Complex.I*(1-u)^2/t) * JacobiTheta.quotient u T := by
+    have e1 : -period (Center.Native.a₁ • z) = -1/T - 1 := by
+      rw [ht1, hT]; field_simp; ring
+    have e2 : firstAffine (Center.Native.a₁ • z) = (u-1)/T := by
+      rw [hu1, hT]; field_simp; ring
+    have hS1 : 0 < (-1/T - 1).im := by simpa using hS
+    have h1 := (JacobiTheta.quotient_laws ((u-1)/T) (-1/T - 1) hS1).1
+    rw [sub_add_cancel] at h1
+    have h3 := (JacobiTheta.quotient_laws (u-1) T hTim).2.2.1
+    rw [sub_add_cancel] at h3
+    rw [e1, e2, ← h1, (JacobiTheta.quotient_laws (u-1) T hTim).2.2.2, ← h3]
+    congr 1
+    rw [hT]; congr 1; field_simp; try ring
+  -- the exponential factor
+  have he : Complex.exp (-2*Real.pi*Complex.I*shifted c (Center.Native.a₁ • z)) =
+      Complex.exp (-2*Real.pi*Complex.I*shifted c z) * Complex.exp (12*Real.pi*Complex.I*(1-u)^2/t) := by
+    simp only [shifted]
+    rw [hv1, show secondAffine z + 2 - 6*(1-u)^2/t + c = (secondAffine z + c - 6*(1-u)^2/t) + (2 : ℤ) by
+      push_cast; ring, exp_shift_int, ← Complex.exp_add]
+    congr 1; ring
+  rw [phi, phi, hq, he]
+  have hinv : Complex.exp (12*Real.pi*Complex.I*(1-u)^2/t) *
+      Complex.exp (-12*Real.pi*Complex.I*(1-u)^2/t) = 1 := by
+    rw [← Complex.exp_add]; ring_nf; exact Complex.exp_zero
+  linear_combination (Complex.exp (-2*Real.pi*Complex.I*shifted c z) * JacobiTheta.quotient u T) * hinv
+
+private theorem phi_second (c : ℂ) (z : UpperHalfPlane) :
+    phi c (Center.Native.a₂ • z) = phi c z := by
+  obtain ⟨-, hu2, -, hv2⟩ := affine_laws z
+  have ht2 : period (Center.Native.a₂ • z) = -1/period z :=
+    Center.Native.Complex.scalarLift_spec.2.2.2.2 z
+  have ht := Center.Native.Complex.scalarLift_spec.2.1 z
+  have ht0 : period z ≠ 0 := period_ne_zero z
+  set t := period z
+  set u := firstAffine z
+  set T := -t with hT
+  have hTim : 0 < T.im := by rw [hT, Complex.neg_im, neg_pos]; exact ht
+  have hT0 : T ≠ 0 := neg_ne_zero.mpr ht0
+  have hq : JacobiTheta.quotient (firstAffine (Center.Native.a₂ • z))
+      (-period (Center.Native.a₂ • z)) =
+      Complex.exp (-12*Real.pi*Complex.I*u^2/t) * JacobiTheta.quotient u T := by
+    have e1 : -period (Center.Native.a₂ • z) = -1/T := by rw [ht2, hT]; field_simp
+    have e2 : firstAffine (Center.Native.a₂ • z) = -(u/T) + 1 := by
+      rw [hu2, hT]; field_simp; ring
+    have hS : 0 < (-1/T).im := by
+      rw [neg_div, Complex.neg_im, one_div, Complex.inv_im, neg_div, neg_neg]
+      exact div_pos hTim (Complex.normSq_pos.mpr hT0)
+    rw [e1, e2, (JacobiTheta.quotient_laws _ _ hS).2.2.1, (JacobiTheta.quotient_laws _ _ hS).2.1,
+      (JacobiTheta.quotient_laws u T hTim).2.2.2]
+    congr 1
+    rw [hT]; congr 1; field_simp; try ring
+  have he : Complex.exp (-2*Real.pi*Complex.I*shifted c (Center.Native.a₂ • z)) =
+      Complex.exp (-2*Real.pi*Complex.I*shifted c z) * Complex.exp (12*Real.pi*Complex.I*u^2/t) := by
+    simp only [shifted]
+    rw [hv2, show secondAffine z - 3 - 6*u^2/t + c = (secondAffine z + c - 6*u^2/t) + (-3 : ℤ) by
+      push_cast; ring, exp_shift_int, ← Complex.exp_add]
+    congr 1; ring
+  rw [phi, phi, hq, he]
+  have hinv : Complex.exp (12*Real.pi*Complex.I*u^2/t) *
+      Complex.exp (-12*Real.pi*Complex.I*u^2/t) = 1 := by
+    rw [← Complex.exp_add]; ring_nf; exact Complex.exp_zero
+  linear_combination (Complex.exp (-2*Real.pi*Complex.I*shifted c z) * JacobiTheta.quotient u T) * hinv
+
+/-- The theta expression is invariant under the native triangle group. -/
+theorem phi_invariant (c : ℂ) (g : Center.Native.Γ) (z : UpperHalfPlane) : phi c (g • z) = phi c z := by
+  induction g using Center.Native.gamma_induction generalizing z with
+  | h1 => rw [one_smul]
+  | ha₁ => exact phi_first c z
+  | ha₂ => exact phi_second c z
+  | hmul x y hx hy => rw [mul_smul, hx, hy]
+
+end Center.Native.ThetaRecognition
+
 end
 
 noncomputable section
