@@ -39,7 +39,8 @@ so no K7 boundary waits on them.
 | B09 | 1d658775 | `AffineMarking.marked_extension_transport` | `lake.sh build Lib.LinearAlgebra.AffineSpace.Marking` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B10 | 103f0b44 | `PeripheralTransport.inverse_peripheral`, `PeripheralTransport.coinvariants`, `PeripheralTransport.reverseRebase`, `PeripheralTransport.reverseRebase_mk`, `PeripheralTransport.cocycle_reverse_rebase`, `PeripheralTransport.boundary_reverse` | `lake.sh build Lib.Topology.MappingTorus.PeripheralTransport` green; ledger signatures identical | 6 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B11 | — (reuse only) | C3 N24: `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
-| B12 | (this commit) | `HolomorphicCover.pointed_lift` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B12 | 17044f45 | `HolomorphicCover.pointed_lift` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B13 | (this commit) | `Monoid.CoprodI.factorInversion`, `Monoid.CoprodI.factorInversion_of`, `Monoid.CoprodI.factorInversion_involutive`, `Monoid.Coprod.factorInversion`, `Monoid.Coprod.factorInversion_factors` | `lake.sh build Lib.GroupTheory.FreeProduct.FactorInversion` green; ledger signatures identical | 5 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

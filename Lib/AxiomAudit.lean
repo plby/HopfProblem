@@ -16144,3 +16144,14 @@ is an evidence command rather than library content.
 /-! ## Period convention dictionary, `Lib.Geometry.Complex.Surface.Covering` (K7 N12) -/
 #check @HolomorphicCover.pointed_lift
 #print axioms HolomorphicCover.pointed_lift
+/-! ## Period convention dictionary, `Lib.GroupTheory.FreeProduct.FactorInversion` (K7 N13) -/
+#check @Monoid.CoprodI.factorInversion
+#print axioms Monoid.CoprodI.factorInversion
+#check @Monoid.CoprodI.factorInversion_of
+#print axioms Monoid.CoprodI.factorInversion_of
+#check @Monoid.CoprodI.factorInversion_involutive
+#print axioms Monoid.CoprodI.factorInversion_involutive
+#check @Monoid.Coprod.factorInversion
+#print axioms Monoid.Coprod.factorInversion
+#check @Monoid.Coprod.factorInversion_factors
+#print axioms Monoid.Coprod.factorInversion_factors

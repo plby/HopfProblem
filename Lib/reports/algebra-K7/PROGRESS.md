@@ -18,7 +18,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B09 | 1d658775 | `Lib/LinearAlgebra/AffineSpace/Marking.lean` |
 | B10 | 103f0b44 | new module `Lib/Topology/MappingTorus/PeripheralTransport.lean` (registered in Lib.lean) |
 | B11 | — | reuse only (C3 N24), verified |
-| B12 | (this commit) | `Lib/Geometry/Complex/Surface/Covering.lean`, namespace `HolomorphicCover` (K6 N41 reuse verified) |
+| B12 | 17044f45 | `Lib/Geometry/Complex/Surface/Covering.lean`, namespace `HolomorphicCover` (K6 N41 reuse verified) |
+| B13 | (this commit) | new module `Lib/GroupTheory/FreeProduct/FactorInversion.lean` (registered in Lib.lean) |
 
 ## In progress
 
@@ -26,7 +27,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B13 (`Lib/GroupTheory/FreeProduct/FactorInversion.lean`, new module), then B14 … B47.
+B14 (`Lib/Geometry/Complex/Quotient/ChangeOfMarking.lean`, new module), then B15 … B47.
 
 ## Blocked / waiting
 

@@ -942,6 +942,7 @@ import Lib.Geometry.Complex.Surface.Covering
 import Lib.LinearAlgebra.Complex.Realification
 import Lib.LinearAlgebra.AffineSpace.Marking
 import Lib.Topology.MappingTorus.PeripheralTransport
+import Lib.GroupTheory.FreeProduct.FactorInversion
 
 /-!
 # Reusable V10 Section 6 library
