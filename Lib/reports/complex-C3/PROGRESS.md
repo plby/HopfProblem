@@ -199,7 +199,7 @@ Scratch `/home/goblin/.claude/jobs/06995e68/tmp/fix-C3-7/`.
 - [x] 4. H4: no declaration needs a raised limit — `AnnularComparison.lean` elaborates under the default (`lake env lean`, exit 0) and `BoundaryClass.lean`'s `200000` was the default already; both file-wide options deleted. `Center` + audit green (9699 jobs), warning sets unchanged (59 lines each).
 - [x] 5. H5: six re-proofs replaced — `nativeCuspExponential_norm` (CuspFrame) and `nativeLogExponential_mem` (CuspGauge) by Mathlib `Function.Periodic.norm_qParam` (`cuspExp_norm` is not reachable from their imports), CuspScope's copy by `cuspExp_norm`; `nativeM0_real` through `M₀ℝ_mulVec`; `nativeCusp_eventually_small` by `triangleCusp_exponential_small nativeTriangle`; the isotropy conjunct of `constructedPeriodInput_indefinite` by `(nativeSymplectic_graph _ _ _).2.2`. Kept and listed for the ledger: `scalarLift ≠ 0`, coe-to-sphere holomorphy (no existing statement), `exp_of_sq_eq_zero`. `Center` + audit green (9699 jobs), warning counts unchanged.
 - [x] 6. H7: public `curveMultiplicity_complexCharts` (by `rfl`) added after `curveMultiplicity` in `TriangleQuotient.lean` (public because its consumer `DifferentialRatio.lean` is another file; probed in `Lib/AxiomAudit.lean`); `differentialRatio_order` rewrites with it instead of unfolding `curveMultiplicity` through the self chart. Standard build green (10097 jobs).
-- [ ] 7. H11/H9 notes.
+- [x] 7. H11: docstrings on the two `Freedom.lean` theorems (4 lines; `Center` + audit + `W4W1` green, 9978 jobs). H9 deferred: the predicate lambda occurs in public statements of `MeromorphicRoot.lean` (`CurveRootSpace` and the recorded outputs), so an abbreviation is not a local change. H6/H8/H10 untouched (notes).
 - [ ] 8. Receipt section.
 
 ## Next

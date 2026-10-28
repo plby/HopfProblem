@@ -12,6 +12,8 @@ set_option autoImplicit false
 namespace Center.Native.Complex
 open ComplexGeometry
 
+/-- The scalar lift, the first affine function and the normalized second affine function are
+unique: any functions satisfying their defining conditions are these. -/
 theorem normalized_graph_canonicity (t m b : UpperHalfPlane → ℂ)
     (ht : ScalarLiftCondition t) (hm : FirstAffineCondition m) (hb : NormalizedSecondAffineCondition b) :
     t=scalarLift ∧ m=firstAffineFunction ∧ b=secondAffineFunction :=
@@ -19,6 +21,8 @@ theorem normalized_graph_canonicity (t m b : UpperHalfPlane → ℂ)
     (Classical.choose_spec firstAffine_exists_unique).2 m hm,
     (Classical.choose_spec secondAffine_exists_normalized_unique).2 b hb⟩
 
+/-- A second affine solution with positive discriminant along the canonical graph is the shifted
+second function of exactly one admissible constant, and conversely. -/
 theorem graph_freedom_exact (b : UpperHalfPlane → ℂ) :
     (SecondAffineCondition b ∧ ∀ z, 0 < discriminant (scalarLift z) (firstAffineFunction z) (b z)) ↔
       ∃! c : ℂ, AdmissibleConstant c ∧ b=shiftedSecond c := by
