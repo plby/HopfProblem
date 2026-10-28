@@ -189,6 +189,7 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.FiniteMarking
+import Center.Native.Complex.FiniteCoordinates
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4334,3 +4335,17 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.nativeTorusHomeomorph_mk
 #check @Center.Native.Complex.Finite.native_affine_data
 #print axioms Center.Native.Complex.Finite.native_affine_data
+#check @Center.Native.Complex.Finite.nativeMultiplier
+#print axioms Center.Native.Complex.Finite.nativeMultiplier
+#check @Center.Native.Complex.Finite.native_positive_rotation
+#print axioms Center.Native.Complex.Finite.native_positive_rotation
+#check @Center.Native.Complex.Finite.native_multiplier_primitive
+#print axioms Center.Native.Complex.Finite.native_multiplier_primitive
+#check @Center.Native.Complex.Finite.cayleyRadius
+#print axioms Center.Native.Complex.Finite.cayleyRadius
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate_formula
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_formula
+#check @Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic
+#print axioms Center.Native.Complex.Finite.nativeDiscCoordinate_biholomorphic

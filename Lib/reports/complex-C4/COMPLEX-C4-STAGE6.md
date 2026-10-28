@@ -123,3 +123,9 @@ Outputs: nativeTorusHomeomorph, nativeTorusHomeomorph_mk, native_affine_data. Im
 Outputs: cayleyHomeomorph, cayleyHomeomorph_formula, cayleyHomeomorph_inverse, cayleyHomeomorph_biholomorphic, cayley_rotation, cayley_rotation_order, rotation_derivative (7). Private helper: norm_lt_one. Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=7 mismatch=0`; 7 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N13 — `Center/Native/Complex/FiniteCoordinates.lean`
+
+Outputs: nativeMultiplier, native_positive_rotation, native_multiplier_primitive, cayleyRadius, nativeDiscCoordinate, nativeDiscCoordinate_formula, nativeDiscCoordinate_biholomorphic (7). Extra FREE imports: Lib.Geometry.Manifold.Morse.Cubic.Tanh (Real.strictMono_tanh) and Lib.Geometry.Complex.Examples.Shear (ComplexGeometry.hol_comp_explicit). Rotation factors computed from the literal matrices ell₁, ell₂: e^{2πi/3} at t₁i and i at i (the positive multipliers). Private helpers: rotationFactor_ell_zero, rotationFactor_ell_one, rotationFactor_ell, gen_smul_eq_ell, ell_fixes, norm_cayley, mem_disc_iff_cayley, cayleyRadius_lt_one, mem_discOpen_iff. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=7 mismatch=0`; 7 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
