@@ -4594,3 +4594,8 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.fibreComparison_apply
 #check @Center.Native.PeriodConvention.fibre_comparison_geometry
 #print axioms Center.Native.PeriodConvention.fibre_comparison_geometry
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N36) -/
+#check @Center.Native.PeriodConvention.rebased_upper_triple
+#print axioms Center.Native.PeriodConvention.rebased_upper_triple
+#check @Center.Native.PeriodConvention.rebased_algebra
+#print axioms Center.Native.PeriodConvention.rebased_algebra

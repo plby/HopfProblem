@@ -2104,5 +2104,22 @@ theorem fibre_comparison_geometry (c : ℂ) (hc : AdmissibleConstant c) (z : Upp
     change openComparison (nativeAffineQuotientHomeomorph (e (nativeFullLattice.mkQ x)).val) = _
     rw [he]
     rfl
+
+/-- The algebraic identity `f₁(C(t, u, v)) = (1 - t, 1 - u, -v - 4)`. -/
+theorem rebased_algebra (t u v : ℂ) (ht : t ≠ 0) :
+    firstTransform (conversion (t,u,v)).1 (conversion (t,u,v)).2.1 (conversion (t,u,v)).2.2 = (1-t,1-u,-v-4) := by
+  simp only [conversion, firstTransform, Prod.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
+
+/-- The converted datum at `z` is `(1 - t, 1 - u, -v - 4)` evaluated at the rebased point `a₁ z`. -/
+theorem rebased_upper_triple (c : ℂ) (hc : AdmissibleConstant c) (z : UpperHalfPlane) :
+    upperTriple c z = (1-scalarLift (a₁ • z),1-firstAffineFunction (a₁ • z),-shiftedSecond c (a₁ • z)-4) := by
+  have hne : (nativeTriple c (a₁ • z)).1 ≠ 0 := fun h =>
+    upperTriple_im_ne c (a₁ • z) (by rw [h, Complex.zero_im])
+  have h1 := (conversion_intertwines (nativeTriple c z) (upperTriple_im_ne c z)).1
+  rw [← nativeTriple_first] at h1
+  simp only [upperTriple]
+  rw [← h1]
+  exact rebased_algebra _ _ _ hne
 end Center.Native.PeriodConvention
 end
