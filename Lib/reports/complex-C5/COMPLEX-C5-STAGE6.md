@@ -310,6 +310,20 @@ declarations matched. No source change; no commit of their own (recorded here an
 - Focused check: `lake.sh build Lib.Topology.Gluing.EndIsotopy` — `Build completed successfully (1577 jobs).`
 - Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.
 
+### C5-N26 — Comparing two completions of an exterior
+
+- Destination: new `Lib/Topology/Gluing/EndComparison.lean`; namespace `ComplexGeometry.CuspFilling`; import
+  `Lib.Topology.Gluing.EndIsotopy`.
+- Output: `compare_completions`, verbatim.
+- Proof: `extend_end_isotopy` gives `K` on the exterior, equal to `e(x, r) ↦ e(Ψ_r x, r)` for `r ≤ b'`;
+  the comparison is `K` on the exterior and, on the cap, `H` below radius `b'` and `K` read through the
+  end at radii `≥ b'` (those points already lie in the exterior); the same construction with `K⁻¹`,
+  `H⁻¹` is the inverse; both commute with the projections by `hK`, `hH` and `hglue`.
+- The recorded hypotheses `hr`, `hr'`, `hzero`, `hzero'` are not needed (unused-variable warnings;
+  signature kept as recorded).
+- Focused check: `lake.sh build Lib.Topology.Gluing.EndComparison` — `Build completed successfully (1578 jobs).`
+- Axioms: within `[propext, Classical.choice, Quot.sound]`.
+
 ## Returns and supplier waits
 
 ### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated
@@ -335,5 +349,6 @@ provable restricts `z`, e.g. replaces `hx` by `hz : 1/radius < (cuspParameter z)
 membership in `nativeEndOpen radius` and in the toric open set follow). This changes the mathematical
 statement, so it is returned to Stage 1–3 (then Stage 2).
 
-Blocked with it (all depend on `N16`): `N24`, `N28`, `N31`, `N32`, `N38`, `N39` and the native
-application after `N32`/`N33`. Work continues with `N17`–`N23`, `N25`–`N27`, `N29`, `N30`, `N33`.
+Blocked with it (all depend on `N16`): `N22` (its structure `NativeFilledComparison` has the field
+`attachment : NativeAttachment c hc`), `N24`, `N28`, `N31`, `N32`, `N38`, `N39` and the native
+application after `N32`/`N33`. Work continues with the other boundaries.

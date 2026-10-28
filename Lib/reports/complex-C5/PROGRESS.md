@@ -26,11 +26,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N23: `bf19faed`, 10 new outputs (13 adopted from C3).
 - C5-N27: `ce7fc927`, 1 output.
 - C5-N30: `a938ae0e`, 3 outputs.
-- C5-N25: this commit ("Extending an end isotopy to the exterior"), 3 outputs.
+- C5-N25: `b18ff0e7`, 3 outputs.
+- C5-N26: this commit ("Comparing two completions of an exterior"), 1 output.
 
 ## Next
 
-Independent boundaries: N17, N18, N20, N21, N26, N29, N33 (N16 returned).
+Independent boundaries: N17, N18, N20, N21, N29, N33 (N16 returned).
 
 ## Blocked / waiting
 

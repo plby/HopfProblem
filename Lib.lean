@@ -949,6 +949,7 @@ import Lib.Geometry.Manifold.Flow.SmoothDependence
 import Lib.Geometry.Complex.Cusp.GaugeIsotopy
 import Lib.Geometry.Complex.Transport
 import Lib.Topology.Gluing.EndIsotopy
+import Lib.Topology.Gluing.EndComparison
 
 /-!
 # Reusable V10 Section 6 library

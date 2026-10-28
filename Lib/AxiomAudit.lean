@@ -15941,3 +15941,8 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.IsotopyOver
 #check @ComplexGeometry.CuspFilling.extend_end_isotopy
 #print axioms ComplexGeometry.CuspFilling.extend_end_isotopy
+
+/-! ## `Lib.Topology.Gluing.EndComparison` (C5-N26) -/
+
+#check @ComplexGeometry.CuspFilling.compare_completions
+#print axioms ComplexGeometry.CuspFilling.compare_completions
