@@ -16318,3 +16318,30 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.odd_add_one
 #check @JacobiTheta.odd_add_period
 #print axioms JacobiTheta.odd_add_period
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation` (K8 N11) -/
+#check @Elliptic.latticePoint
+#print axioms Elliptic.latticePoint
+#check @Elliptic.independentPeriods
+#print axioms Elliptic.independentPeriods
+#check @Elliptic.summand
+#print axioms Elliptic.summand
+#check @Elliptic.weierstrass
+#print axioms Elliptic.weierstrass
+#check @Elliptic.regularPairs
+#print axioms Elliptic.regularPairs
+#check @Elliptic.weierstrass_eq
+#print axioms Elliptic.weierstrass_eq
+#check @Elliptic.lattice_lower_bound
+#print axioms Elliptic.lattice_lower_bound
+#check @Elliptic.summand_bound
+#print axioms Elliptic.summand_bound
+#check @Elliptic.weierstrass_summable
+#print axioms Elliptic.weierstrass_summable
+#check @Elliptic.weierstrass_joint_analytic
+#print axioms Elliptic.weierstrass_joint_analytic
+#check @Elliptic.weierstrass_deriv
+#print axioms Elliptic.weierstrass_deriv
+#check @Elliptic.weierstrass_poles
+#print axioms Elliptic.weierstrass_poles
+#check @Elliptic.weierstrass_derivative_summable
+#print axioms Elliptic.weierstrass_derivative_summable
