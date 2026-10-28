@@ -2528,3 +2528,88 @@ theorem cusp_constant_recovery (D : AffineCuspData) (c : ℂ) : D.b 0+c = c := b
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The converted period coordinates `(T, U, B) = (1/t, 1 + (u-1)/t, -v_c - 6 + 6(1-u)²/t)`. -/
+def converted (c : ℂ) (z : UpperHalfPlane) : ℂ × ℂ × ℂ :=
+  (1/period z, 1+(firstAffine z-1)/period z, -shifted c z-6+6*(1-firstAffine z)^2/period z)
+
+/-- The converted period lies in the upper half-plane and the converted discriminant is the
+negative of the native one. -/
+theorem converted_sign (c : ℂ) (z : UpperHalfPlane) :
+    0 < (converted c z).1.im ∧
+    (converted c z).2.2.im-6*(converted c z).2.1.im^2/(converted c z).1.im = -discriminant c z := by
+  have ht : (period z).im < 0 := scalar_input.2.1 z
+  have ht0 : (period z).im ≠ 0 := ht.ne
+  have hn : 0 < Complex.normSq (period z) := Complex.normSq_pos.mpr (period_ne_zero z)
+  have hT : (1/period z).im = -((period z).im / Complex.normSq (period z)) := by
+    rw [one_div, Complex.inv_im, neg_div]
+  have hid := ComplexGeometry.imaginary_square_div (period z) (1-firstAffine z) ht0
+  have hU : (1+(firstAffine z-1)/period z).im = -((1-firstAffine z)/period z).im := by
+    rw [Complex.add_im, Complex.one_im, zero_add, show firstAffine z - 1 = -(1-firstAffine z) by ring,
+      neg_div, Complex.neg_im]
+  have hB : (-shifted c z-6+6*(1-firstAffine z)^2/period z).im =
+      -(shifted c z).im + 6*((1-firstAffine z)^2/period z).im := by
+    have h6 : ∀ w : ℂ, (6*w).im = 6*w.im := fun w => by simp [Complex.mul_im]
+    have h6' : (6 : ℂ).im = 0 := by norm_num
+    rw [Complex.add_im, Complex.sub_im, Complex.neg_im, mul_div_assoc, h6, h6']
+    ring
+  have h1u : (1-firstAffine z).im = -(firstAffine z).im := by simp
+  refine ⟨?_, ?_⟩
+  · show 0 < (1/period z).im
+    rw [hT, neg_pos]
+    exact div_neg_of_neg_of_pos ht hn
+  · change (-shifted c z-6+6*(1-firstAffine z)^2/period z).im -
+      6*(1+(firstAffine z-1)/period z).im^2/(1/period z).im = -discriminant c z
+    rw [hB, hU, hT, discriminant]
+    rw [h1u, neg_sq] at hid
+    have hq : (period z).im / Complex.normSq (period z) ≠ 0 := div_ne_zero ht0 hn.ne'
+    rw [neg_sq, div_neg]
+    linear_combination 6 * hid
+
+/-- The converted argument avoids the converted lattice, and the converted Weierstrass value is
+`t² ℘(u; t) = 0`. -/
+theorem converted_weierstrass (c : ℂ) (z : UpperHalfPlane) :
+    (converted c z).2.1 ∉ JacobiTheta.unitLattice (converted c z).1 ∧
+      Elliptic.unitWeierstrass (converted c z).2.1 (converted c z).1 =
+        period z^2*weightTwo z ∧ Elliptic.unitWeierstrass (converted c z).2.1 (converted c z).1 = 0 := by
+  have ht0 : period z ≠ 0 := period_ne_zero z
+  have him : (period z).im ≠ 0 := (scalar_input.2.1 z).ne
+  have hx := (native_lattice_avoidance z).1
+  have hscale : Elliptic.unitWeierstrass (converted c z).2.1 (converted c z).1 =
+      period z^2*weightTwo z := by
+    have e := weierstrass_reindex (1, period z) (1, 1/period z) (period z)⁻¹
+      (period z + firstAffine z - 1) (Equiv.prodComm ℤ ℤ) fun n => by
+        simp only [Elliptic.latticePoint, Equiv.prodComm_apply, Prod.fst_swap, Prod.snd_swap]
+        field_simp
+        ring
+    have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
+      rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx (-1) 1
+    unfold Elliptic.unitWeierstrass at h2
+    push_cast at h2
+    unfold weightTwo Elliptic.unitWeierstrass
+    change Elliptic.weierstrass (1, 1/period z) (1+(firstAffine z-1)/period z) = _
+    rw [show 1+(firstAffine z-1)/period z = (period z)⁻¹ * (period z + firstAffine z - 1) by
+      field_simp; ring, e, hinv, ← h2]
+    congr 2; ring
+  refine ⟨?_, hscale, ?_⟩
+  · rintro ⟨m, n, hmn⟩
+    apply hx
+    refine ⟨n+1, m-1, ?_⟩
+    change 1+(firstAffine z-1)/period z = m + n*(1/period z) at hmn
+    have : firstAffine z = (n : ℂ) + 1 + ((m : ℂ) - 1)*period z := by
+      field_simp at hmn
+      linear_combination hmn
+    rw [this]; push_cast; ring
+  · have : weightTwo z = 0 := (native_weierstrass_zero z).2
+    rw [hscale, this, mul_zero]
+
+end Center.Native.ThetaRecognition
+
+end

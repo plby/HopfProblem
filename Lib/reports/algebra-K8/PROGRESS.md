@@ -54,8 +54,9 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B43 | 614d2762 | `Center/Native/Algebra/ThetaRecognition.lean` (private helper `cusp_value`) |
 | B44 | e80c8b50 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; `discriminant 0` identified with the landed C3 `nativeDiscriminant`, invariance and descent from `nativeDiscriminant_invariant`, `coarseDiscriminant`; private helper `discriminant_zero_eq`) |
 | B45 | 30c98d1b | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; divergence and minimiser from the landed `nativeDiscriminant_uniform_divergence`, `nativeDiscriminant_minimum_exists`, which use `minimum_of_divergence`; `minimum = nativeDiscriminantMinimum` by antisymmetry; private helper `minimum_le`) |
-| B46 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; private helpers `psi_eq_exterior`, `scalarRegion_iff`) |
+| B46 | b6cc5243 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; private helpers `psi_eq_exterior`, `scalarRegion_iff`) |
 | B47 | b19938e7 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; injectivity through `LinearMap.normalized_matrix_kernel_injective` (N25); private helpers `graphBlock`, `splitting`, `periodMatrix_splitting`, `graphBlock_kernel`) |
+| B48 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
 
 ## In progress
 
