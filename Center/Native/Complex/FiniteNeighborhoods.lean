@@ -78,7 +78,7 @@ private theorem disc_biholomorphic (i : Fin 2) (r : Center.Native.FinitePoint.Ch
       (restrictedAtlas baseAtlas (Center.Native.FinitePoint.Charts.disc i r)) _).2 ?_
     show Hol _ _ ((fun z : UpperHalfPlane => factor i c • z) ∘
       (Subtype.val : Center.Native.FinitePoint.Charts.disc i r → UpperHalfPlane))
-    exact hol_comp_explicit _ _ _ (gamma_holomorphic (factor i c)) hv
+    exact holComp _ _ _ (gamma_holomorphic (factor i c)) hv
   exact ⟨hd c, hd c⁻¹⟩
 
 /-- A translation covering the torus action of the generator power `factor i c`. -/
@@ -121,7 +121,7 @@ private theorem source_action_holomorphic (P : PeriodInput) (i : Fin 2)
       (c • z, nativeTorusHomeomorph (nativeFullLattice.mkQ _))
     rw [nativeTorusHomeomorph_mk, sourceShift_spec, torusAction_factor]
   rw [heq]
-  exact hol_comp_explicit _ _ _ hm.1 (hol_comp_explicit _ _ _ he.1 hm.2)
+  exact holComp _ _ _ hm.1 (holComp _ _ _ he.1 hm.2)
 
 /-- The finite quotient structure on the chart source, before the change of model. -/
 private def sourceQuotientAtlas (P : PeriodInput) (i : Fin 2)
@@ -334,7 +334,7 @@ private def cayleyRotationChart (i : Fin 2) (r : Center.Native.FinitePoint.Chart
     have hc := ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic (point i)
     have hv := restriction_holomorphic (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
       (ComplexGeometry.Finite.discOpen 1)
-    have h := hol_comp_explicit _ _ _ hv hc.1
+    have h := holComp _ _ _ hv hc.1
     exact (h : ContMDiff 𝓘(ℂ) 𝓘(ℂ) 1 _).contMDiffOn
   inverse_holomorphic := by
     have hc := ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic (point i)
@@ -347,7 +347,7 @@ private def cayleyRotationChart (i : Fin 2) (r : Center.Native.FinitePoint.Chart
       (hol_restricted_iff (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
         (ComplexGeometry.Finite.discOpen 1) (ComplexGeometry.Finite.discAtlas (cayleyRadius i r))
         _).2 hvρ
-    have h := hol_comp_explicit _ _ _ hc.2 hincl
+    have h := holComp _ _ _ hc.2 hincl
     let _b := baseAtlas.charts
     show ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) 1 (cayleyCoordinate i r).symm
       (ComplexGeometry.Finite.discOpen (cayleyRadius i r))
@@ -646,10 +646,10 @@ private theorem product_cayley_holomorphic (P : PeriodInput) (i : Fin 2)
   have hc := ComplexGeometry.Finite.cayleyHomeomorph_biholomorphic (point i)
   have hv₁ := restriction_holomorphic (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
     (ComplexGeometry.Finite.discOpen 1)
-  have h₁ := hol_comp_explicit _ _ _ hfst hm.2
-  have h₂ := hol_comp_explicit _ _ _ hv h₁
-  have h₃ := hol_comp_explicit _ _ _ hc.1 h₂
-  exact hol_comp_explicit _ _ _ hv₁ h₃
+  have h₁ := holComp _ _ _ hfst hm.2
+  have h₂ := holComp _ _ _ hv h₁
+  have h₃ := holComp _ _ _ hc.1 h₂
+  exact holComp _ _ _ hv₁ h₃
 
 private theorem coarse_projection_mk (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i)
     (p : Center.Native.FinitePoint.Charts.disc i r × Center.Native.Torus 4) :
@@ -675,7 +675,7 @@ private theorem coarse_projection_holomorphic (P : PeriodInput) (i : Fin 2)
   have hpow : Hol (inferInstance : ChartedSpace ℂ ℂ) (inferInstance : ChartedSpace ℂ ℂ)
       (fun w : ℂ => w ^ Center.Native.FinitePoint.order i) :=
     (contDiff_id.pow (Center.Native.FinitePoint.order i)).contMDiff
-  have hF := hol_comp_explicit _ _ _ hpow hC
+  have hF := holComp _ _ _ hpow hC
   have hfun : (fun w : ℂ => w ^ Center.Native.FinitePoint.order i) ∘
       (fun p : Center.Native.FinitePoint.Charts.disc i r × Center.Native.Torus 4 =>
         (ComplexGeometry.Finite.cayleyHomeomorph (point i) p.1.val).val) =
@@ -695,7 +695,7 @@ private theorem coarse_projection_holomorphic (P : PeriodInput) (i : Fin 2)
       (Multiplicative (ZMod (Center.Native.FinitePoint.order i)))
       (Center.Native.FinitePoint.Charts.disc i r × Center.Native.Torus 4)) s
     exact ComplexManifold.contMDiffAt_of_comp_isLocalDiffeomorphAt (hcov p) (hF p)
-  have hf := hol_comp_explicit _ _ _ hg hch.2
+  have hf := holComp _ _ _ hg hch.2
   have hfun' : (fun s => ((coarseDiscCoordinate i r) (finiteProjection i r
         (Center.Native.FinitePoint.Charts.chart 0 i r s))).val) ∘
         (Center.Native.FinitePoint.Charts.chart 0 i r).symm =
@@ -714,7 +714,7 @@ theorem finite_projection_holomorphic (P : PeriodInput) (i : Fin 2) (r : Center.
     (hol_restricted_iff (⟨inferInstance, inferInstance⟩ : Atlas ℂ ℂ)
       (ComplexGeometry.Finite.discOpen _) (finiteNeighborhoodAtlas P i r) _).2
       (coarse_projection_holomorphic P i r)
-  have h := hol_comp_explicit _ _ _ hcd.2 hf'
+  have h := holComp _ _ _ hcd.2 hf'
   have hfun : ⇑(coarseDiscCoordinate i r).symm ∘ (coarseDiscCoordinate i r ∘ finiteProjection i r) =
       finiteProjection i r := by
     funext x
@@ -991,7 +991,7 @@ theorem native_reduced_fibre (P : PeriodInput) (i : Fin 2) (r : Center.Native.Fi
     rw [Function.comp_apply, ← Diffeomorph.coe_toHomeomorph_symm, hd, Homeomorph.symm_symm]
     rfl
   rw [hfun]
-  exact hol_comp_explicit _ _ _ ha d.symm.contMDiff
+  exact holComp _ _ _ ha d.symm.contMDiff
 
 end Center.Native.Complex.Finite
 end

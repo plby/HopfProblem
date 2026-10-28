@@ -26,8 +26,12 @@ with the production constants (see receipt, "Boundary check method").
 - C4-N16 (Center/Native/Complex/FiniteSmooth.lean: nativeNeighborhoodSmoothCharts (displayed body), finite_smooth_compatible. Proved after N19 and through it: the neighbourhood is included in the closed center through finiteToOpen and the open-center inclusion (Glue.inl, a smooth local diffeomorphism of the glued atlas by ComplexManifold.glue_chartAt_inl), finiteToOpen is a holomorphic local diffeomorphism (N19), and C3 open_real_compatible compares periodOpenAtlas with the native open-center smooth atlas; hence the file imports Center.Native.Complex.FiniteOverlap (which imports FiniteNeighborhoods) instead of FiniteNeighborhoods alone. Private helpers: inclusion_smooth_localDiffeo, real_contMDiffAt_of_comp. The recorded def keeps its displayed body (semireducible-class-def warning))
 - C4-N20 (Center/Native/Complex/FiniteFillings.lean: finite_projection_equation, finite_shrink_holomorphic, finite_frames_compatible, finite_local_conclusion (4). Shrinking is read through finiteToOpen (N19, ComplexManifold.contMDiff_of_isLocalDiffeomorph_comp); equal planes give equal period inputs (all other fields are propositions), so the frames statement is the identity. Extra import Center.Native.Complex.PeriodOpenCenter (constructedOpenAtlas; the ledger carries it through the N18 file). The recorded binder P of finite_projection_equation is unused (warning kept)) — 6fc28151
 
+## Review fixes and integration 2026-10-28 (fix seat, from merge head 565927db)
+- item 0 integration of the landed C3/K6 amendments: merged head green first try, 0 call changes, nine changed supplier types recorded — 55ce63a1
+- item 1 F1 (FiniteCoordinates imports; hol_comp_explicit → holComp, 18 occurrences; the landed hol_comp_explicit kept) — see git log
+
 ## Next
-- nothing: all 20 boundaries done; comprehensive gate passed (see receipt)
+- item 2 F2 (receipt), item 3 F3/F4, item 4 receipt section, final gate
 
 ## Blocked / waiting
 - none

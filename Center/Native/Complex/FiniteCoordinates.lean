@@ -5,8 +5,6 @@ Authors: Fabian Franz
 -/
 import Center.Native.Complex.FiniteMarking
 import Lib.Geometry.Complex.Cayley
-import Lib.Geometry.Manifold.Morse.Cubic.Tanh
-import Lib.Geometry.Complex.Examples.Shear
 
 /-!
 # Cayley coordinates at the native finite cone points
@@ -184,7 +182,7 @@ theorem nativeDiscCoordinate_biholomorphic (i : Fin 2) (r : Center.Native.Finite
       (restrictedAtlas baseAtlas (Center.Native.FinitePoint.Charts.disc i r)) _).2 ?_
     show Hol _ _ ((Subtype.val ∘ ⇑(ComplexGeometry.Finite.cayleyHomeomorph (point i))) ∘
       (Subtype.val : Center.Native.FinitePoint.Charts.disc i r → UpperHalfPlane))
-    exact hol_comp_explicit _ _ _ (hol_comp_explicit _ _ _ hv₁ hc.1) hvd
+    exact holComp _ _ _ (holComp _ _ _ hv₁ hc.1) hvd
   · refine (hol_restricted_iff baseAtlas (Center.Native.FinitePoint.Charts.disc i r)
       (ComplexGeometry.Finite.discAtlas (cayleyRadius i r)) _).2 ?_
     have hincl : Hol (ComplexGeometry.Finite.discAtlas (cayleyRadius i r)).charts
@@ -199,7 +197,7 @@ theorem nativeDiscCoordinate_biholomorphic (i : Fin 2) (r : Center.Native.Finite
       (fun w : ComplexGeometry.Finite.discOpen (cayleyRadius i r) =>
           (⟨w.val, (mem_discOpen_iff _ _).2 (((mem_discOpen_iff _ _).1 w.property).trans
             (cayleyRadius_lt_one i r))⟩ : ComplexGeometry.Finite.discOpen 1)))
-    exact hol_comp_explicit _ _ _ hc.2 hincl
+    exact holComp _ _ _ hc.2 hincl
 
 end Center.Native.Complex.Finite
 end

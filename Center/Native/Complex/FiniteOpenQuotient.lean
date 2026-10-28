@@ -87,7 +87,7 @@ theorem native_diagonal_holomorphic (P : PeriodInput) (g : Center.Native.Γ) :
     show (g • z, g • Center.Native.toTorus x) = (g • z, nativeTorusHomeomorph (nativeFullLattice.mkQ _))
     rw [nativeTorusHomeomorph_mk, hc, nativeTorusAction_formula]
   rw [heq]
-  exact hol_comp_explicit _ _ _ hm.1 (hol_comp_explicit _ _ _ he.1 hm.2)
+  exact holComp _ _ _ hm.1 (holComp _ _ _ he.1 hm.2)
 
 /-- The torus action of `Γ` is by homeomorphisms. -/
 private theorem torus_continuousConstSMul : ContinuousConstSMul Center.Native.Γ (Center.Native.Torus 4) := by

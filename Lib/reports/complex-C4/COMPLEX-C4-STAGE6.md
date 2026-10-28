@@ -254,3 +254,25 @@ the C3-amendment recert; no C4 record changed). No public statement changed.
   final `Bihol ∧ Hol` conjunction). Verbatim head types appended to `ACTUAL-SUPPLIER-SIGNATURES.md`
   ("At 565927db"). All are binder drops or a strengthened conclusion of suppliers C4 does not call:
   no return, no wait.
+
+### F1 — dead imports of FiniteCoordinates (item 1)
+
+- Deleted `import Lib.Geometry.Manifold.Morse.Cubic.Tanh` and `import Lib.Geometry.Complex.Examples.Shear`
+  (`Center/Native/Complex/FiniteCoordinates.lean:8–9`); `Real.strictMono_tanh` and `ComplexGeometry.holComp`
+  (`Lib/Geometry/Complex/AffineTorsor.lean:1099`, same statement and binders) resolve through the recorded
+  imports. FiniteCoordinates now has exactly its recorded imports.
+- `hol_comp_explicit` → `holComp` at 18 textual occurrences: FiniteCoordinates :187 (two), :202;
+  FiniteNeighborhoods :81, :124 (two), :337, :350, :649, :650, :651, :652, :678, :698, :717, :994; and
+  FiniteOpenQuotient :90 (two; not in the review's list — it reached `hol_comp_explicit` through
+  FinitePeriods → FiniteCoordinates).
+- Skipped part: `ComplexGeometry.hol_comp_explicit` is **not** deleted. It is not branch-only: it was landed
+  at 729e943e in `Lib/Geometry/Complex/Examples/Shear.lean:37` and is used by that file (:123, :132, :139,
+  :150) and by `Unused/Geometry/Complex/Examples/Shear.lean`; landed declarations are never deleted.
+  C4 no longer uses it.
+- Focused build `lake.sh build Center.Native.Complex.FiniteFillings Center.Native.Complex.FiniteSmooth`:
+  exit 0 (all eight C4 Center modules).
+- `Lib.Geometry.Complex.Examples` leaves the closure of `finite_local_conclusion`: `closure_count … 
+  Lib.Geometry.Complex.Examples` → 0 constants. Closure dumps before/after this commit (scratch
+  `cl_before.txt`, `cl_after.txt`): 81692 → 81691, the only difference being
+  `ComplexGeometry.hol_comp_explicit`. (`Lib.Geometry.Manifold.Morse.Cubic.Tanh` still contributes 2
+  constants, `Real.strictMono_tanh` through the recorded import closure.)
