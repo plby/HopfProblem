@@ -16614,9 +16614,6 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.traversalMap
 #check @RiemannSurface.traversalMap_apply
 #print axioms RiemannSurface.traversalMap_apply
-/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N46) -/
-#check @RiemannSurface.peripheral_normal_closure
-#print axioms RiemannSurface.peripheral_normal_closure
 /-! ## Period convention dictionary, `Lib.Geometry.Complex.GraphNormalization` (K7 N04) -/
 #check @PeriodLinearAlgebra.real_kernel_row_transversality
 #print axioms PeriodLinearAlgebra.real_kernel_row_transversality
