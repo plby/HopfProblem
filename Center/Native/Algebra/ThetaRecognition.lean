@@ -9,6 +9,7 @@ import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
+import Mathlib.Analysis.Meromorphic.Order
 
 /-!
 # Theta recognition of the native period functions
@@ -776,6 +777,256 @@ theorem auxiliary_divisor :
       if_pos nativeCoarseCoordinate_values.2]
   · obtain ⟨z, hz⟩ := coarse_surjective (1/2)
     exact ⟨z, hreg z (by rw [hz]; norm_num) (by rw [hz]; norm_num)⟩
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+/-- The auxiliary function expressed in the cusp coordinate `q`. -/
+def cuspAuxiliary (D : ScalarCuspData) (q : ℂ) : ℂ :=
+  (D.leading/q+D.tail q)^2*(D.leading/q+D.tail q-1)*
+    ((-1/(2*Real.pi*Complex.I*q)+deriv D.h q)/deriv (fun w => D.leading/w+D.tail w) q)
+
+private theorem cusp_hasDerivs (D : ScalarCuspData) (s : ℂ)
+    (hs : ‖Complex.exp (2*Real.pi*Complex.I*s)‖ < D.radius) :
+    HasDerivAt (fun w : ℂ => -w+D.h (Complex.exp (2*Real.pi*Complex.I*w)))
+      (-1+2*Real.pi*Complex.I*Complex.exp (2*Real.pi*Complex.I*s)*
+        deriv D.h (Complex.exp (2*Real.pi*Complex.I*s))) s ∧
+    HasDerivAt (fun w : ℂ => D.leading/Complex.exp (2*Real.pi*Complex.I*w)+
+      D.tail (Complex.exp (2*Real.pi*Complex.I*w)))
+      (-2*Real.pi*Complex.I*D.leading/Complex.exp (2*Real.pi*Complex.I*s)+
+        2*Real.pi*Complex.I*Complex.exp (2*Real.pi*Complex.I*s)*
+          deriv D.tail (Complex.exp (2*Real.pi*Complex.I*s))) s := by
+  set q := Complex.exp (2*Real.pi*Complex.I*s)
+  have hq : q ≠ 0 := Complex.exp_ne_zero _
+  have hmem : q ∈ Metric.ball (0 : ℂ) D.radius := by simpa using hs
+  have hE : HasDerivAt (fun w : ℂ => Complex.exp (2*Real.pi*Complex.I*w))
+      (q * (2*Real.pi*Complex.I)) s := by
+    have := ((hasDerivAt_id s).const_mul (2*Real.pi*Complex.I)).cexp
+    simpa using this
+  have hh : HasDerivAt D.h (deriv D.h q) q :=
+    (D.h_analytic q hmem).differentiableAt.hasDerivAt
+  have hT : HasDerivAt D.tail (deriv D.tail q) q :=
+    (D.tail_analytic q hmem).differentiableAt.hasDerivAt
+  constructor
+  · have := (hasDerivAt_id s).neg.add (hh.comp s hE)
+    exact this.congr_deriv (by ring)
+  · have h1 := (hasDerivAt_const s D.leading).div hE hq
+    have := h1.add (hT.comp s hE)
+    exact this.congr_deriv (by field_simp; ring)
+
+/-- The derivatives in the cusp parameter of the expansions of the scalar period and of the
+coarse coordinate. -/
+theorem cusp_parameter_derivatives (D : ScalarCuspData) (s : ℂ)
+    (hs : ‖Complex.exp (2*Real.pi*Complex.I*s)‖ < D.radius) :
+    let q := Complex.exp (2*Real.pi*Complex.I*s)
+    deriv (fun w : ℂ => -w+D.h (Complex.exp (2*Real.pi*Complex.I*w))) s =
+      -1+2*Real.pi*Complex.I*q*deriv D.h q ∧
+    deriv (fun w : ℂ => D.leading/Complex.exp (2*Real.pi*Complex.I*w)+
+      D.tail (Complex.exp (2*Real.pi*Complex.I*w))) s =
+      -2*Real.pi*Complex.I*D.leading/q+2*Real.pi*Complex.I*q*deriv D.tail q :=
+  ⟨(cusp_hasDerivs D s hs).1.deriv, (cusp_hasDerivs D s hs).2.deriv⟩
+
+/-- The auxiliary function is invariant under the positive peripheral element. -/
+theorem auxiliary_peripheral (z : UpperHalfPlane) : auxiliary (Center.Native.a₀ • z) = auxiliary z := by
+  have hz : (Center.Native.a₁ * Center.Native.a₂) • Center.Native.a₀ • z = z := by
+    rw [← mul_smul, Center.Native.a₀, mul_inv_cancel, one_smul]
+  set y := Center.Native.a₀ • z
+  have ht := period_ne_zero y
+  have h := (auxiliary_generator_laws (Center.Native.a₂ • y)).1
+  rw [(auxiliary_generator_laws y).2, ← mul_smul, hz,
+    show period (Center.Native.a₂ • y) = -1/period y from scalarLift_spec.2.2.2.2 y] at h
+  rw [h]
+  rw [zpow_neg, zpow_neg, zpow_ofNat, zpow_ofNat]
+  field_simp
+
+private theorem derivativeRatio_value (z : UpperHalfPlane)
+    (hH : deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) (z : ℂ) ≠ 0) :
+    derivativeRatio z = deriv (fun w : ℂ => period (UpperHalfPlane.ofComplex w)) (z : ℂ) /
+      deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) (z : ℂ) := by
+  obtain ⟨c, ψ, -, -, hcφ, -⟩ := upper_chart z (fun w => w - z)
+    (analyticAt_id.sub analyticAt_const) (sub_self _) (by simp) Set.univ Filter.univ_mem
+  have hsymm : ∀ w ∈ c.chart.target, c.chart.symm w = UpperHalfPlane.ofComplex (w + z) := by
+    intro w hw
+    have hy := c.chart.map_target hw
+    have h1 := (hcφ _ hy).1
+    rw [c.chart.right_inv hw] at h1
+    have h2 : (c.chart.symm w : ℂ) = w + z := by linear_combination -h1
+    rw [← h2, UpperHalfPlane.ofComplex_apply]
+  have htgt : c.chart.target ∈ 𝓝 (0 : ℂ) := by
+    rw [c.target]; exact Metric.ball_mem_nhds 0 c.positive
+  have hder (f : UpperHalfPlane → ℂ) : ∀ w ∈ c.chart.target,
+      deriv (f ∘ c.chart.symm) w = deriv (fun v : ℂ => f (UpperHalfPlane.ofComplex v)) (w + z) := by
+    intro w hw
+    have he : (f ∘ c.chart.symm) =ᶠ[𝓝 w] (fun v => f (UpperHalfPlane.ofComplex (v + z))) :=
+      Filter.eventually_of_mem (c.chart.open_target.mem_nhds hw) fun v hv => by
+        simp only [Function.comp_apply, hsymm v hv]
+    rw [he.deriv_eq]
+    exact deriv_comp_add_const (fun v : ℂ => f (UpperHalfPlane.ofComplex v)) (z : ℂ) w
+  have hK := (Classical.choose_spec derivativeRatio_exists).2 z c
+  set R : ℂ → ℂ := fun v => deriv (fun w : ℂ => period (UpperHalfPlane.ofComplex w)) v /
+    deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) v
+  have h0 : ∀ᶠ w in 𝓝[≠] (0 : ℂ), derivativeRatio (UpperHalfPlane.ofComplex (w + z)) = R (w + z) := by
+    filter_upwards [hK, nhdsWithin_le_nhds htgt] with w hw hwt
+    have := hw
+    simp only [Function.comp_apply] at this
+    rw [hsymm w hwt, hder period w hwt, hder coarse w hwt] at this
+    exact this
+  have hT : Tendsto (fun v : ℂ => v - z) (𝓝[≠] (z : ℂ)) (𝓝[≠] 0) := by
+    apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
+    · have := ((continuous_sub_right (z : ℂ)).tendsto (z : ℂ))
+      rw [sub_self] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    · exact eventually_nhdsWithin_of_forall fun v hv => sub_ne_zero.mpr hv
+  have h1 : (fun v : ℂ => derivativeRatio (UpperHalfPlane.ofComplex v)) =ᶠ[𝓝[≠] (z : ℂ)] R := by
+    filter_upwards [hT.eventually h0] with v hv
+    simpa using hv
+  have hKm := (Classical.choose_spec derivativeRatio_exists).1 z
+  change MeromorphicNFAt (fun w : ℂ => derivativeRatio (UpperHalfPlane.ofComplex w)) (z : ℂ) at hKm
+  have hR : AnalyticAt ℂ R (z : ℂ) :=
+    (hol_analytic period scalarLift_spec.1 z).deriv.div
+      (hol_analytic coarse nativeCoarseCoordinate_holomorphic z).deriv hH
+  have h2 := ((MeromorphicNFAt.eventuallyEq_nhdsNE_iff_eventuallyEq_nhds hKm
+    hR.meromorphicNFAt).mp h1).eq_of_nhds
+  simpa only [UpperHalfPlane.ofComplex_apply] using h2
+
+private theorem cusp_analytic (z : UpperHalfPlane) :
+    AnalyticAt ℂ (fun w : ℂ => cuspParameter (UpperHalfPlane.ofComplex w)) (z : ℂ) :=
+  (UpperHalfPlane.mdifferentiable_iff.mp (cuspParameter_holomorphic.mdifferentiable one_ne_zero)).analyticAt
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
+
+private theorem cusp_deriv_ne_zero (z : UpperHalfPlane) :
+    deriv (fun w : ℂ => cuspParameter (UpperHalfPlane.ofComplex w)) (z : ℂ) ≠ 0 := by
+  apply ComplexGeometry.liftGerm_injective_deriv (cusp_analytic z)
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
+  intro w hw v hv he
+  have hpoint : nativeCuspHomeomorph (UpperHalfPlane.ofComplex w) =
+      nativeCuspHomeomorph (UpperHalfPlane.ofComplex v) :=
+    UpperHalfPlane.ext he
+  have hpre := congrArg (fun z : UpperHalfPlane => (z : ℂ)) (nativeCuspHomeomorph.injective hpoint)
+  simpa only [UpperHalfPlane.ofComplex_apply_of_im_pos hw,
+    UpperHalfPlane.ofComplex_apply_of_im_pos hv] using hpre
+
+/-- The auxiliary function at the cusp: it is the cusp expression of the expansion data, with a
+pole of exact order two and leading coefficient `a²/(2πi)`. -/
+theorem auxiliary_cusp (D : ScalarCuspData) :
+    (∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → auxiliary z = cuspAuxiliary D (cuspExponential z)) ∧
+    MeromorphicAt (cuspAuxiliary D) 0 ∧ meromorphicOrderAt (cuspAuxiliary D) 0 = -2 ∧
+    ∃ e : ℂ → ℂ, AnalyticAt ℂ e 0 ∧ e 0 = 1 ∧
+      cuspAuxiliary D =ᶠ[𝓝[≠] (0 : ℂ)]
+        (fun q => D.leading^2/(2*Real.pi*Complex.I)*q^(-2 : ℤ)*e q) := by
+  have ha := D.leading_ne_zero
+  have hπ : (2*Real.pi*Complex.I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero]
+  have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) D.radius := Metric.mem_ball_self D.radius_pos
+  have hTa : AnalyticAt ℂ D.tail 0 := D.tail_analytic 0 h0
+  have hha : AnalyticAt ℂ D.h 0 := D.h_analytic 0 h0
+  set N : ℂ → ℂ := fun q => -D.leading + q^2*deriv D.tail q
+  have hNa : AnalyticAt ℂ N 0 := analyticAt_const.add ((analyticAt_id.pow 2).mul hTa.deriv)
+  have hN0 : N 0 ≠ 0 := by simpa [N] using ha
+  obtain ⟨δ, hδ, hδb⟩ := Metric.eventually_nhds_iff_ball.mp
+    ((hNa.continuousAt.eventually_ne hN0).and (Metric.ball_mem_nhds 0 D.radius_pos))
+  -- the derivative of the coarse expansion in `q`
+  have hHq : ∀ q, q ≠ 0 → q ∈ Metric.ball (0 : ℂ) D.radius →
+      deriv (fun w => D.leading/w+D.tail w) q = -D.leading/q^2+deriv D.tail q := by
+    intro q hq hqr
+    have : HasDerivAt (fun w => D.leading/w+D.tail w)
+        ((0 * q - D.leading * 1) / q^2 + deriv D.tail q) q :=
+      ((hasDerivAt_const q D.leading).div (hasDerivAt_id q) hq).add
+        (D.tail_analytic q hqr).differentiableAt.hasDerivAt
+    rw [this.deriv]
+    ring
+  set e : ℂ → ℂ := fun q => (D.leading+q*D.tail q)^2*(D.leading+q*D.tail q-q)*
+    (-1+2*Real.pi*Complex.I*q*deriv D.h q)/(D.leading^2*N q)
+  have hea : AnalyticAt ℂ e 0 := by
+    apply AnalyticAt.div
+    · exact (((analyticAt_const.add (analyticAt_id.mul hTa)).pow 2).mul
+        ((analyticAt_const.add (analyticAt_id.mul hTa)).sub analyticAt_id)).mul
+        (analyticAt_const.add ((analyticAt_const.mul analyticAt_id).mul hha.deriv))
+    · exact analyticAt_const.mul hNa
+    · exact mul_ne_zero (pow_ne_zero 2 ha) hN0
+  have he0 : e 0 = 1 := by
+    simp only [e, N, zero_mul, add_zero, sub_zero, mul_zero]
+    rw [div_eq_one_iff_eq (mul_ne_zero (pow_ne_zero 2 ha) (by simpa using ha))]
+    ring
+  have hloc : cuspAuxiliary D =ᶠ[𝓝[≠] (0 : ℂ)]
+      (fun q => D.leading^2/(2*Real.pi*Complex.I)*q^(-2 : ℤ)*e q) := by
+    filter_upwards [nhdsWithin_le_nhds (Metric.ball_mem_nhds 0 hδ), self_mem_nhdsWithin]
+      with q hq hq0
+    have hq0' : q ≠ 0 := hq0
+    obtain ⟨hNq, hqr⟩ := hδb q hq
+    change N q ≠ 0 at hNq
+    simp only [N] at hNq
+    rw [cuspAuxiliary, hHq q hq0' hqr]
+    simp only [e, N, zpow_neg, zpow_ofNat]
+    have hd : -D.leading/q^2+deriv D.tail q ≠ 0 := by
+      intro h
+      apply hNq
+      field_simp at h
+      linear_combination h
+    field_simp [hq0', hd, hπ, ha, hNq]
+  have hfm : MeromorphicAt (fun q : ℂ => D.leading^2/(2*Real.pi*Complex.I)*q^(-2 : ℤ)*e q) 0 :=
+    ((MeromorphicAt.const _ _).mul (MeromorphicAt.zpow (MeromorphicAt.id 0) _)).mul
+      hea.meromorphicAt
+  have hm : MeromorphicAt (cuspAuxiliary D) 0 := hfm.congr hloc.symm
+  refine ⟨?_, hm, ?_, e, hea, he0, hloc⟩
+  · obtain ⟨Yδ, -, hYδ⟩ := ComplexGeometry.triangleCusp_exponential_small nativeTriangle hδ
+    refine ⟨max D.height Yδ, fun z hz => ?_⟩
+    have hzD : D.height < (cuspParameter z).im := (le_max_left _ _).trans_lt hz
+    have hzδ : ‖cuspExponential z‖ < δ := hYδ z ((le_max_right _ _).trans_lt hz)
+    obtain ⟨-, hHz, -, -⟩ := D.expansion z hzD
+    set q := cuspExponential z
+    have hq : q ≠ 0 := Complex.exp_ne_zero _
+    obtain ⟨hNq, hqr⟩ := hδb q (by simpa using hzδ)
+    set P : ℂ → ℂ := fun w => cuspParameter (UpperHalfPlane.ofComplex w)
+    have hP := cusp_analytic z
+    have hPz : P (z : ℂ) = cuspParameter z := by simp [P, UpperHalfPlane.ofComplex_apply]
+    have hPd := cusp_deriv_ne_zero z
+    have hnear : ∀ᶠ w in 𝓝 (z : ℂ), D.height < (P w).im := by
+      have hc := Complex.continuous_im.continuousAt.comp hP.continuousAt
+      exact hc.tendsto.eventually (isOpen_Ioi.mem_nhds (by simpa [hPz] using hzD))
+    have hs : ‖Complex.exp (2*Real.pi*Complex.I*P (z : ℂ))‖ < D.radius := by
+      rw [hPz]; change ‖q‖ < D.radius; simpa using hqr
+    obtain ⟨hdt, hdH⟩ := cusp_hasDerivs D (P (z : ℂ)) hs
+    have het : (fun w : ℂ => period (UpperHalfPlane.ofComplex w)) =ᶠ[𝓝 (z : ℂ)]
+        (fun w : ℂ => -w+D.h (Complex.exp (2*Real.pi*Complex.I*w))) ∘ P := by
+      filter_upwards [hnear] with w hw
+      exact (D.expansion _ hw).2.2.1
+    have heH : (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) =ᶠ[𝓝 (z : ℂ)]
+        (fun w : ℂ => D.leading/Complex.exp (2*Real.pi*Complex.I*w)+
+          D.tail (Complex.exp (2*Real.pi*Complex.I*w))) ∘ P := by
+      filter_upwards [hnear] with w hw
+      exact (D.expansion _ hw).2.1
+    have hqP : Complex.exp (2*Real.pi*Complex.I*P (z : ℂ)) = q := by rw [hPz]; rfl
+    rw [hqP] at hdt hdH
+    have hdt' := (hdt.comp (z : ℂ) hP.differentiableAt.hasDerivAt).congr_of_eventuallyEq het
+    have hdH' := (hdH.comp (z : ℂ) hP.differentiableAt.hasDerivAt).congr_of_eventuallyEq heH
+    have hNq' : -D.leading+q^2*deriv D.tail q ≠ 0 := hNq
+    have hfac : -2*Real.pi*Complex.I*D.leading/q+2*Real.pi*Complex.I*q*deriv D.tail q ≠ 0 := by
+      have he : -2*Real.pi*Complex.I*D.leading/q+2*Real.pi*Complex.I*q*deriv D.tail q =
+          (2*Real.pi*Complex.I/q) * (-D.leading+q^2*deriv D.tail q) := by field_simp
+      rw [he]; exact mul_ne_zero (div_ne_zero hπ hq) hNq'
+    have hHne : deriv (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) (z : ℂ) ≠ 0 := by
+      rw [hdH'.deriv]; exact mul_ne_zero hfac hPd
+    have hd : -D.leading/q^2+deriv D.tail q ≠ 0 := by
+      intro h
+      apply hNq'
+      field_simp at h
+      linear_combination h
+    rw [auxiliary, derivativeRatio_value z hHne, hdt'.deriv, hdH'.deriv, cuspAuxiliary,
+      hHq q hq hqr, hHz]
+    field_simp
+  · rw [show (-2 : WithTop ℤ) = ((-2 : ℤ) : WithTop ℤ) by rfl, meromorphicOrderAt_eq_int_iff hm]
+    refine ⟨fun q => D.leading^2/(2*Real.pi*Complex.I)*e q, analyticAt_const.mul hea,
+      by simp [he0, ha, hπ], ?_⟩
+    filter_upwards [hloc] with q hq
+    rw [hq, sub_zero, smul_eq_mul]
+    ring
 
 end Center.Native.ThetaRecognition
 

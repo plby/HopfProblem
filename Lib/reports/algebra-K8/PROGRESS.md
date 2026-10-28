@@ -40,7 +40,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B29 | feaeb3fc | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
 | B30 | b160c901 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
 | B31 | 6195974c | `Center/Native/Algebra/ThetaRecognition.lean` |
-| B32 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; `derivativeRatio` identified with the landed C3 `nativeDerivativeRatio` by the uniqueness of `differentialRatio_exists_unique` in its amended form; laws and divisor from the landed `nativeAuxiliaryG_*`) |
+| B32 | bbee9341 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; `derivativeRatio` identified with the landed C3 `nativeDerivativeRatio` by the uniqueness of `differentialRatio_exists_unique` in its amended form; laws and divisor from the landed `nativeAuxiliaryG_*`) |
+| B33 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; private helper `derivativeRatio_value`) |
 
 ## In progress
 

@@ -4900,3 +4900,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.auxiliary_generator_laws
 #check @Center.Native.ThetaRecognition.auxiliary_divisor
 #print axioms Center.Native.ThetaRecognition.auxiliary_divisor
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N33) -/
+#check @Center.Native.ThetaRecognition.cuspAuxiliary
+#print axioms Center.Native.ThetaRecognition.cuspAuxiliary
+#check @Center.Native.ThetaRecognition.auxiliary_cusp
+#print axioms Center.Native.ThetaRecognition.auxiliary_cusp
+#check @Center.Native.ThetaRecognition.auxiliary_peripheral
+#print axioms Center.Native.ThetaRecognition.auxiliary_peripheral
+#check @Center.Native.ThetaRecognition.cusp_parameter_derivatives
+#print axioms Center.Native.ThetaRecognition.cusp_parameter_derivatives
