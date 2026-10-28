@@ -17053,3 +17053,7 @@ is an evidence command rather than library content.
 /-! ## `Lib.Topology.Collar.Scalar` (C5-N21a) -/
 #check @Collar.supported_scalar_homeomorph
 #print axioms Collar.supported_scalar_homeomorph
+
+/-! ## `Lib.Topology.Gluing.DiagramComparison` (C5-N21b) -/
+#check @Collar.supported_regluing
+#print axioms Collar.supported_regluing

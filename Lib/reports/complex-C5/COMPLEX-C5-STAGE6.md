@@ -3031,3 +3031,14 @@ the six lines moved into the import block, unchanged.
   zero), hence an order isomorphism, hence a homeomorphism.
 - Focused check: `lake.sh build Lib.Topology.Collar.Scalar` — `Build completed successfully (1559 jobs).`
   `lake.sh build Lib Lib.AxiomAudit` — 9703 jobs. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N21b — Supported regluing
+
+- Destination: appended to `Lib/Topology/Gluing/DiagramComparison.lean` (namespace `Collar`, a new
+  `noncomputable section`), which now imports `Lib.Topology.Collar.Extension` (recorded import;
+  no cycle: that file imports Mathlib only).
+- Output: `Collar.supported_regluing`, verbatim with the recorded proof body (landed
+  `Collar.extendHomeomorph`/`Glue.diagramHomeomorph`, no duplicate).
+- Focused check: `lake.sh build Lib.Topology.Gluing.DiagramComparison` — `Build completed
+  successfully (1403 jobs).` Comprehensive build — 10182 jobs, all axiom lines within the allowed
+  set. Axioms: `[propext, Classical.choice, Quot.sound]`.

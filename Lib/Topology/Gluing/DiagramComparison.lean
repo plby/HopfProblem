@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Topology.Gluing.OpenEmbedding
+import Lib.Topology.Collar.Extension
 
 /-!
 # Functorial comparison of gluings
@@ -13,6 +14,9 @@ overlaps and homeomorphisms of the two pieces commuting with the attaching maps,
 homeomorphism of the glued spaces restricting to the given homeomorphisms on both pieces
 (`diagramHomeomorph`). It is the unique map with these restrictions, the identity diagram gives the
 identity, and composition of diagram isomorphisms gives composition.
+
+Regluing along a homeomorphism `ψ` of the overlap supported in `S` with `e(S)` closed is the same
+gluing up to the extension of `ψ⁻¹` by the identity (`Collar.supported_regluing`).
 -/
 
 noncomputable section
@@ -105,3 +109,31 @@ theorem diagramHomeomorph_composition
 
 end
 end Glue
+
+noncomputable section
+open Set Function Topology
+namespace Collar
+/-- Regluing the cap collar by a supported change of the overlap coordinates. -/
+theorem supported_regluing
+    {A O C : Type*} [TopologicalSpace A] [TopologicalSpace O] [TopologicalSpace C]
+    (e : A → O) (j : A → C) (he : IsOpenEmbedding e)
+    (S : Set A) (hS : IsClosed (e '' S))
+    (ψ : A ≃ₜ A) (hs : ∀ x, x ∉ S → ψ x = x) :
+    ∃ K : O ≃ₜ O, ∃ H : Glue e j ≃ₜ Glue e (j ∘ ψ),
+      (∀ a, K (e a) = e (ψ.symm a)) ∧
+      (∀ x, x ∉ e '' S → K x = x) ∧
+      (∀ x, H (Glue.inl e j x) = Glue.inl e (j ∘ ψ) (K x)) ∧
+      (∀ y, H (Glue.inr e j y) = Glue.inr e (j ∘ ψ) y) := by
+  let K := Collar.extendHomeomorph e he S hS ψ.symm
+    (Collar.symm_apply_of_not_mem ψ hs)
+  have hK : ∀ a, K (e a) = e (ψ.symm a) := fun a =>
+    Collar.extendMap_apply e he ψ.symm a
+  let H := Glue.diagramHomeomorph e j e (j ∘ ψ) ψ.symm.toEquiv K
+    (Homeomorph.refl C) hK (fun a => by simp)
+  refine ⟨K, H, hK, ?_, fun _ => rfl, fun _ => rfl⟩
+  intro x hx
+  exact Collar.extendMap_of_not_mem_image e he ψ.symm S
+    (Collar.symm_apply_of_not_mem ψ hs) hx
+
+end Collar
+end

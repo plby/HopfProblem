@@ -222,9 +222,11 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 - C5-N21a: commit "feat(Lib): supported scalar change of the collar radius",
   `Collar.supported_scalar_homeomorph`.
 
+- C5-N21b: commit "feat(Lib): supported regluing of a collar", `Collar.supported_regluing`.
+
 ### In progress
 
-- C5-N21b (FREE; scratch proof checked), then N21c, N21d, N22.
+- C5-N21c, then N21d, N22.
 
 ### Next
 
