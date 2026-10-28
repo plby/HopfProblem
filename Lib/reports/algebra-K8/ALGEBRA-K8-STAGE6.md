@@ -183,3 +183,18 @@ theorem Mathlib lacks), which a library would want anyway.
 
 Model: Claude Opus 5.5 (effort high); the seat used Opus 5.5 subagents (forks) for parallel
 scratch work on disjoint nodes, with every commit built and made by the seat itself.
+
+## Zero-context review 2026-10-29 — notes for the ledger (coordinator)
+
+The review `/home/goblin/s6-notes/review/stage6-algebra-K8-FABLE-REVIEW.md` returned MERGEABLE with two low,
+optional items deferred to the K8 amendment: a duplicated private `odd 0 T = 0` lemma (`Modular.lean:91`
+vs `Product.lean:420`); an unused binder `_hC` in the private `norm_cauchyCoeff_le` (`Osgood.lean:33`). Ledger
+items it confirms: record `Lib/Analysis/Complex/Osgood.lean` as a FREE supplier (Osgood's lemma — absent from
+Mathlib at the pin, honestly proved); under ruling (g) N08 (seven outputs, 321 lines) and N26
+`differentialRatio_chain` (170 lines) have no consumer — `Unused/` by amendment, dropping the two dead
+recorded imports (`Liouville` in `WeierstrassDegeneration.lean`, `TwistedPoisson` in `Modular.lean`); record
+the public helpers `centered_analytic`/`descended_analytic`; make `Cousin.lean`'s two sphere-chart lemmas
+public and delete the N36 copies; `cusp_constant_recovery` is trivial as recorded. Its §6: (1) retire N08
+(Mathlib's functional equation supplies the inversion law); (2) retire N26's chain rule (N32's uniqueness
+identification replaces it); (3) cite Mathlib's cotangent series instead of P008's Liouville argument;
+(4) collapse N15's alias.
