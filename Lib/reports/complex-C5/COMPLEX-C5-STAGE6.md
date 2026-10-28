@@ -3124,3 +3124,12 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.FilledCuspBoundary` — `Build completed
   successfully (9148 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9769 jobs. No warning
   in the module. Axioms: `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N22 follow-up — comparisons of small height radius
+
+- `Center/Native/Complex/FilledCuspComparison.lean`: the construction of
+  `native_filled_comparison_at_radius` is now the private `native_filled_comparison_core` with an
+  extra bound `s` on the height radius (the filling radius `r₀` also below `s`); the recorded
+  theorems follow from it unchanged in statement. New unrecorded public helper
+  `native_filled_comparison_small` (∃ comparison of height radius `< s`), consumed by N39 (the
+  marked receipt's disc condition needs the height radius below the radius of the marked input).

@@ -500,19 +500,22 @@ private theorem bihol_symm' {E₁ E₂ : Type*} [NormedAddCommGroup E₁] [Norme
     Bihol cY cX f.symm :=
   ⟨hf.2, by simpa only [Homeomorph.symm_symm] using hf.1⟩
 
-/-- For every sufficiently small physical radius there is a common-height comparison whose
-prescribed annulus contains it. -/
-theorem native_filled_comparison_at_radius (c : ℂ) (hc : AdmissibleConstant c) :
+/-- For every bound `s > 0` and every sufficiently small physical radius there is a
+common-height comparison of height radius below `s` whose prescribed annulus contains it. -/
+private theorem native_filled_comparison_core (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ)
+    (hs : 0 < s) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ r_b : ℝ, 0 < r_b → r_b < ε →
       ∃ D : NativeFilledComparison c hc,
-        D.annulus.inner < r_b ∧ r_b < D.annulus.outer := by
-  let r₀ := min (nativeCuspPeriodData c hc).radius (Real.exp (-2*Real.pi*cuspChartHeight)/2)
-  have hr₀ : 0 < r₀ := lt_min (nativeCuspPeriodData c hc).positive (by positivity)
-  have hr₀D : r₀ ≤ (nativeCuspPeriodData c hc).radius := min_le_left _ _
+        (D.annulus.inner < r_b ∧ r_b < D.annulus.outer) ∧ D.attachment.filling.radius < s := by
+  let r₀ := min (min (nativeCuspPeriodData c hc).radius
+    (Real.exp (-2*Real.pi*cuspChartHeight)/2)) s
+  have hr₀ : 0 < r₀ := lt_min (lt_min (nativeCuspPeriodData c hc).positive (by positivity)) hs
+  have hr₀D : r₀ ≤ (nativeCuspPeriodData c hc).radius := (min_le_left _ _).trans (min_le_left _ _)
   obtain ⟨ρ, hρ, hρ0, hρlt, ⟨A⟩⟩ :=
     filling_exists nativePeriodicFan (nativeCorrection c hc r₀ hr₀ hr₀D) 1 one_pos
   have hρY : ρ < Real.exp (-2*Real.pi*cuspChartHeight) :=
-    (hρlt.trans_le (min_le_right _ _)).trans (half_lt_self (Real.exp_pos _))
+    (hρlt.trans_le ((min_le_left _ _).trans (min_le_right _ _))).trans (half_lt_self (Real.exp_pos _))
+  have hρs : ρ < s := hρlt.trans_le (min_le_right _ _)
   obtain ⟨hδ0, hδ1, hδρ⟩ := attachmentRadius_spec hρ0 hρY
   have hFδ : commonHeightRadius (attachmentRadius ρ) = ρ := hδρ
   refine ⟨attachmentRadius ρ, hδ0, fun r_b hb0 hbδ => ?_⟩
@@ -553,7 +556,8 @@ theorem native_filled_comparison_at_radius (c : ℂ) (hc : AdmissibleConstant c)
             smooth := ?_
             smooth_symm := ?_
             strata := ?_
-            annular_formula := ?_ }, half_lt_self hb0, show r_b < (r_b + attachmentRadius ρ)/2 by linarith⟩
+            annular_formula := ?_ }, ⟨half_lt_self hb0, show r_b < (r_b + attachmentRadius ρ)/2 by linarith⟩,
+    hρs⟩
   · intro x
     change (filledHeight nativePeriodicFan (scaledCorrection (nativeCorrection c hc r₀ hr₀ hr₀D) 1) ρ hρ
       (Dfm (Z.symm x))).val = _
@@ -716,6 +720,22 @@ theorem native_filled_comparison_at_radius (c : ℂ) (hc : AdmissibleConstant c)
     change Dfm (Z.symm ⟨_, _⟩) = _
     rw [hb, hZs, hD1]
     exact (key _ rfl).symm
+
+/-- For every sufficiently small physical radius there is a common-height comparison whose
+prescribed annulus contains it. -/
+theorem native_filled_comparison_at_radius (c : ℂ) (hc : AdmissibleConstant c) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ r_b : ℝ, 0 < r_b → r_b < ε →
+      ∃ D : NativeFilledComparison c hc,
+        D.annulus.inner < r_b ∧ r_b < D.annulus.outer := by
+  obtain ⟨ε, hε, h⟩ := native_filled_comparison_core c hc 1 one_pos
+  exact ⟨ε, hε, fun r_b hb hbε => (h r_b hb hbε).imp fun _ hD => hD.1⟩
+
+/-- There are common-height comparisons of arbitrarily small height radius. -/
+theorem native_filled_comparison_small (c : ℂ) (hc : AdmissibleConstant c) (s : ℝ) (hs : 0 < s) :
+    ∃ D : NativeFilledComparison c hc, D.attachment.filling.radius < s := by
+  obtain ⟨ε, hε, h⟩ := native_filled_comparison_core c hc s hs
+  obtain ⟨D, -, hD⟩ := h (ε/2) (half_pos hε) (half_lt_self hε)
+  exact ⟨D, hD⟩
 
 /-- A common-height comparison exists. -/
 theorem native_filled_comparison_exists (c : ℂ) (hc : AdmissibleConstant c) :
