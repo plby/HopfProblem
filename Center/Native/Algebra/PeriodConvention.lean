@@ -118,5 +118,57 @@ theorem native_cusp_germs (c : ℂ) : ∃ ε Y : ℝ, 0 < ε ∧ ∃ h m b : ℂ
   simp only [nativeTriple, shiftedSecond, Prod.mk.injEq]
   refine ⟨h1.2.1, h2.2, ?_⟩
   linear_combination h3.2 - h1.2.1
+
+/-- Kernel covariance of the native graph planes under the homology representation. -/
+theorem native_kernel_covariance (c : ℂ) (hc : AdmissibleConstant c) (g : Γ) (z : UpperHalfPlane) :
+    nativeGraphPlane (scalarLift (g • z)) (firstAffineFunction (g • z)) (shiftedSecond c (g • z)) =
+      (nativeGraphPlane (scalarLift z) (firstAffineFunction z) (shiftedSecond c z)).map
+        ((homologyRep g : M4).map (Int.cast : ℤ → ℂ)).toLin' := by
+  rw [← constructedPeriodInput_kernel c hc, ← constructedPeriodInput_kernel c hc,
+    constructedPeriodInput_equivariant]
+  congr 1
+  refine LinearMap.ext fun x => ?_
+  funext i
+  apply Complex.ext <;>
+    simp [complexify_apply, realForm, piOfRealCLM, piReCLM, piImCLM, monodromy,
+      LatticeData.linRepReal, realMat, Matrix.mulVec, dotProduct, Fin.sum_univ_succ,
+      paperData_linRep]
+
+/-- The positive peripheral generator `a₀ = (a₁ a₂)⁻¹` changes the native period datum by
+`(t, u, v) ↦ (t - 1, u, v + 1)`. -/
+theorem native_peripheral_increment (c : ℂ) (z : UpperHalfPlane) :
+    nativeTriple c (a₀ • z) = (scalarLift z-1,firstAffineFunction z,shiftedSecond c z+1) := by
+  have hT := scalarLift_spec
+  have hU := firstAffineFunction_spec
+  have hV := secondAffineFunction_spec.1
+  set w := a₀ • z with hw
+  have hz : z = a₁ • a₂ • w := by
+    rw [hw, ← mul_smul, ← mul_smul, a₀, mul_inv_cancel, one_smul]
+  have ht : scalarLift w ≠ 0 := by
+    intro h
+    have := hT.2.1 w
+    rw [h, Complex.zero_im] at this
+    exact lt_irrefl _ this
+  have e1 : scalarLift z = scalarLift w + 1 := by
+    rw [hz, hT.2.2.2.1, hT.2.2.2.2]
+    field_simp
+    ring
+  have e2 : firstAffineFunction z = firstAffineFunction w := by
+    rw [hz, hU.2.2.1, hU.2.2.2, hT.2.2.2.2]
+    field_simp
+    ring
+  have e3 : shiftedSecond c z = shiftedSecond c w - 1 := by
+    have h1 := hV.2.2.1 (a₂ • w)
+    have h2 := hV.2.2.2 w
+    rw [hU.2.2.2, hT.2.2.2.2] at h1
+    have key : 6*(1-(1+firstAffineFunction w/scalarLift w))^2/(-1/scalarLift w) =
+        -(6*firstAffineFunction w^2/scalarLift w) := by
+      field_simp
+      ring
+    simp only [shiftedSecond]
+    rw [hz]
+    linear_combination h1 + h2 - key
+  simp only [nativeTriple, Prod.mk.injEq]
+  refine ⟨by rw [e1]; ring, e2.symm, by rw [e3]; ring⟩
 end Center.Native.PeriodConvention
 end
