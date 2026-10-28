@@ -37,7 +37,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B27 | a59cb8fa | Lib.Geometry.Complex.GraphNormalization |
 | B28 | b42a4184 | Lib.Geometry.Complex.GraphNormalization |
 | B29 | 95c41c37 | Lib.Geometry.Complex.Surface.Covering |
-| B30 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B30 | d9a484c2 | Lib.Geometry.Complex.Surface.Covering |
+| B31 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -45,7 +46,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B31 (N31: Hausdorff separation of the quotient).
+- B32 (N32: second countability of the quotient).
 
 ## Blocked / returns
 

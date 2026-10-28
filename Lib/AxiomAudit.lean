@@ -15628,3 +15628,8 @@ is an evidence command rather than library content.
 
 #check @RiemannSurface.effective_rotation
 #print axioms RiemannSurface.effective_rotation
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N31) -/
+
+#check @RiemannSurface.quotient_separation
+#print axioms RiemannSurface.quotient_separation

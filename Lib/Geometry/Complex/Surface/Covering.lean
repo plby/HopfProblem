@@ -172,4 +172,16 @@ theorem effective_rotation (s : S) (u : OpenPartialHomeomorph S ℂ)
 
 end N30
 
+section N31
+variable (G : Type u) (S : Type s) [Group G] [TopologicalSpace S] [MulAction G S]
+variable [ContinuousConstSMul G S] [T2Space S] [LocallyCompactSpace S] [ProperlyDiscontinuousSMul G S]
+
+/-- The orbit space of a properly discontinuous action on a locally compact Hausdorff space is
+Hausdorff, and the quotient map is open. -/
+theorem quotient_separation : T2Space (MulAction.orbitRel.Quotient G S) ∧
+    IsOpenQuotientMap (Quotient.mk (MulAction.orbitRel G S)) :=
+  ⟨t2Space_of_properlyDiscontinuousSMul_of_t2Space, MulAction.isOpenQuotientMap_quotientMk⟩
+
+end N31
+
 end RiemannSurface
