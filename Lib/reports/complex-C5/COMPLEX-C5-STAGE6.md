@@ -238,3 +238,31 @@ declarations matched. No source change; no commit of their own (recorded here an
   warnings; signature kept as recorded).
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Attachment` — `Build completed successfully (8732 jobs).`
 - Axioms: all 5 within `[propext, Classical.choice, Quot.sound]`.
+
+## Returns and supplier waits
+
+### RETURN C5-N16 (Stage 1–3): the field `NativeAttachment.exponential` is false as stated
+
+Node `N16` (`Center/Native/Complex/CuspAttachment.lean`), field
+`Center.Native.Complex.CuspFilling.NativeAttachment.exponential`. Its hypothesis `hx` only asks that
+the *orbit* `openCenterMk (z,x)` lie in `nativeEndOpen radius`; the representative `(z,x)` is arbitrary
+in its deck orbit. The open center is `(ℍ × ℝ⁴)/DeckGroup` with `DeckGroup = ⟨Λ, ã₁, ã₂⟩` covering all
+of `Γ`, so with `(z',x')` in the deep horoball and `(z,x) := ã₁ • (z',x')` both representatives satisfy
+`hx`, while `z = a₁ z'` lies in the horoball at `a₁ (1+√2) ≠ 1+√2` (`a₁` is elliptic). Precise invariance
+of the horoball `B_{1/2}` (`Center.Native.horoballPreciselyInvariant`) gives `Im (cuspCoord z) ≤ 1/2`,
+hence `Im (cuspParameter z) ≤ 1` and `‖cuspExponential z‖ ≥ exp (-2π)`.
+
+- The anonymous membership proof required inside the field's type (`by sorry` in the record:
+  `‖cuspExponential z‖ < (nativeCuspPeriodData c hc).radius`) is therefore not provable for all
+  representatives (the norm tends to `1` on small horoballs), so the structure cannot be declared.
+- Even granting membership, the equation is false: `punctured_over_disc` forces the height of the
+  left side to be `(filling.height (map _)).val`, of norm `< filling.radius = exp (-2π/radius) < exp (-2π)`
+  (`radius < 1`), while the right side has height `cuspExponential z`, of norm `≥ exp (-2π)`.
+
+Obstacle: the formula holds only for representatives in the cusp horoball. A statement that would be
+provable restricts `z`, e.g. replaces `hx` by `hz : 1/radius < (cuspParameter z).im` (from which the
+membership in `nativeEndOpen radius` and in the toric open set follow). This changes the mathematical
+statement, so it is returned to Stage 1–3 (then Stage 2).
+
+Blocked with it (all depend on `N16`): `N24`, `N28`, `N31`, `N32`, `N38`, `N39` and the native
+application after `N32`/`N33`. Work continues with `N17`–`N23`, `N25`–`N27`, `N29`, `N30`, `N33`.

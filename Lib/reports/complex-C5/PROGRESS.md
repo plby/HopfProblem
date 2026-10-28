@@ -21,12 +21,13 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N10: `635cf238`, 5 outputs.
 - C5-N11: `a3b80e5c`, 1 output.
 - C5-N13: `3df07a36`, 3 outputs.
-- C5-N15: this commit ("Holomorphic attachment over a curve"), 5 outputs.
+- C5-N15: `915a508f`, 5 outputs.
 
 ## Next
 
-C5-N16 (next in ledger order).
+C5-N17 (next independent boundary in ledger order); N16 returned.
 
 ## Blocked / waiting
 
-- none so far.
+- RETURN C5-N16 (Stage 1–3): `NativeAttachment.exponential` is false for representatives outside the
+  cusp horoball (details in the receipt). Blocked with it: N24, N28, N31, N32, N38, N39, native application.
