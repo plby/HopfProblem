@@ -191,6 +191,7 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
+import Center.Native.Algebra.PeriodConvention
 
 /-!
 # `Center`: material specific to the center construction

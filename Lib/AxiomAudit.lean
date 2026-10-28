@@ -16106,6 +16106,71 @@ is an evidence command rather than library content.
 /-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N46) -/
 #check @RiemannSurface.peripheral_normal_closure
 #print axioms RiemannSurface.peripheral_normal_closure
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.GraphNormalization` (K7 N04) -/
+#check @PeriodLinearAlgebra.real_kernel_row_transversality
+#print axioms PeriodLinearAlgebra.real_kernel_row_transversality
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.Complex.Realification` (K7 N05) -/
+#check @PeriodLinearAlgebra.det_restrictScalars_complex
+#print axioms PeriodLinearAlgebra.det_restrictScalars_complex
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.GraphNormalization` (K7 N06) -/
+#check @PeriodLinearAlgebra.antisymplectic_hermitian
+#print axioms PeriodLinearAlgebra.antisymplectic_hermitian
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.PeriodPlane.SymplecticGraph` (K7 N07) -/
+#check @PeriodLinearAlgebra.symmetric_two_negative_det
+#print axioms PeriodLinearAlgebra.symmetric_two_negative_det
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.AffineSpace.Marking` (K7 N08) -/
+#check @AffineMarking.linearAffine
+#print axioms AffineMarking.linearAffine
+#check @AffineMarking.involution_lifts
+#print axioms AffineMarking.involution_lifts
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.AffineSpace.Marking` (K7 N09) -/
+#check @AffineMarking.marked_extension_transport
+#print axioms AffineMarking.marked_extension_transport
+/-! ## Period convention dictionary, `Lib.Topology.MappingTorus.PeripheralTransport` (K7 N10) -/
+#check @PeripheralTransport.inverse_peripheral
+#print axioms PeripheralTransport.inverse_peripheral
+#check @PeripheralTransport.coinvariants
+#print axioms PeripheralTransport.coinvariants
+#check @PeripheralTransport.reverseRebase
+#print axioms PeripheralTransport.reverseRebase
+#check @PeripheralTransport.reverseRebase_mk
+#print axioms PeripheralTransport.reverseRebase_mk
+#check @PeripheralTransport.cocycle_reverse_rebase
+#print axioms PeripheralTransport.cocycle_reverse_rebase
+#check @PeripheralTransport.boundary_reverse
+#print axioms PeripheralTransport.boundary_reverse
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Surface.Covering` (K7 N12) -/
+#check @HolomorphicCover.pointed_lift
+#print axioms HolomorphicCover.pointed_lift
+/-! ## Period convention dictionary, `Lib.GroupTheory.FreeProduct.FactorInversion` (K7 N13) -/
+#check @Monoid.CoprodI.factorInversion
+#print axioms Monoid.CoprodI.factorInversion
+#check @Monoid.CoprodI.factorInversion_of
+#print axioms Monoid.CoprodI.factorInversion_of
+#check @Monoid.CoprodI.factorInversion_involutive
+#print axioms Monoid.CoprodI.factorInversion_involutive
+#check @Monoid.Coprod.factorInversion
+#print axioms Monoid.Coprod.factorInversion
+#check @Monoid.Coprod.factorInversion_factors
+#print axioms Monoid.Coprod.factorInversion_factors
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Quotient.ChangeOfMarking` (K7 N14) -/
+#check @ComplexGeometry.compact_pair_quotient
+#print axioms ComplexGeometry.compact_pair_quotient
+#check @ComplexGeometry.compactPairQuotientAtlas
+#print axioms ComplexGeometry.compactPairQuotientAtlas
+#check @ComplexGeometry.compactPairQuotientAtlas_local
+#print axioms ComplexGeometry.compactPairQuotientAtlas_local
+/-! ## Period convention dictionary, `Lib.Geometry.Complex.Quotient.ChangeOfMarking` (K7 N15) -/
+#check @ComplexGeometry.equivariantQuotientHomeomorph
+#print axioms ComplexGeometry.equivariantQuotientHomeomorph
+#check @ComplexGeometry.equivariantQuotientHomeomorph_mk
+#print axioms ComplexGeometry.equivariantQuotientHomeomorph_mk
+#check @ComplexGeometry.equivariantQuotient_biholomorphic
+#print axioms ComplexGeometry.equivariantQuotient_biholomorphic
+#check @ComplexGeometry.equivariantQuotient_base
+#print axioms ComplexGeometry.equivariantQuotient_base
+#check @ComplexGeometry.conjugacy_free_proper
+#print axioms ComplexGeometry.conjugacy_free_proper
 /-! ## Principal coverings of Riemann surfaces -/
 #check @RiemannSurface.regular_principal_cover
 #print axioms RiemannSurface.regular_principal_cover

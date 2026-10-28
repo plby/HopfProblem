@@ -189,6 +189,7 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
+import Center.Native.Algebra.PeriodConvention
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4349,7 +4350,437 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation
 #check @Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
 #print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
-
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N16) -/
+#check @Center.Native.PeriodConvention.native_data
+#print axioms Center.Native.PeriodConvention.native_data
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N17) -/
+#check @Center.Native.PeriodConvention.native_geometric_receipt
+#print axioms Center.Native.PeriodConvention.native_geometric_receipt
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N18) -/
+#check @Center.Native.PeriodConvention.nativeTriple
+#print axioms Center.Native.PeriodConvention.nativeTriple
+#check @Center.Native.PeriodConvention.nativeTriple_spec
+#print axioms Center.Native.PeriodConvention.nativeTriple_spec
+#check @Center.Native.PeriodConvention.native_cusp_germs
+#print axioms Center.Native.PeriodConvention.native_cusp_germs
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N19) -/
+#check @Center.Native.PeriodConvention.native_kernel_covariance
+#print axioms Center.Native.PeriodConvention.native_kernel_covariance
+#check @Center.Native.PeriodConvention.native_peripheral_increment
+#print axioms Center.Native.PeriodConvention.native_peripheral_increment
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N20) -/
+#check @Center.Native.PeriodConvention.markingInvolution
+#print axioms Center.Native.PeriodConvention.markingInvolution
+#check @Center.Native.PeriodConvention.markingInvolution_identities
+#print axioms Center.Native.PeriodConvention.markingInvolution_identities
+#check @Center.Native.PeriodConvention.markingReal
+#print axioms Center.Native.PeriodConvention.markingReal
+#check @Center.Native.PeriodConvention.markingComplex
+#print axioms Center.Native.PeriodConvention.markingComplex
+#check @Center.Native.PeriodConvention.marking_coordinates
+#print axioms Center.Native.PeriodConvention.marking_coordinates
+#check @Center.Native.PeriodConvention.marking_involutive
+#print axioms Center.Native.PeriodConvention.marking_involutive
+#check @Center.Native.PeriodConvention.totalMarking
+#print axioms Center.Native.PeriodConvention.totalMarking
+#check @Center.Native.PeriodConvention.totalMarking_apply
+#print axioms Center.Native.PeriodConvention.totalMarking_apply
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N21) -/
+#check @Center.Native.PeriodConvention.conversion
+#print axioms Center.Native.PeriodConvention.conversion
+#check @Center.Native.PeriodConvention.conversionMultiplier
+#print axioms Center.Native.PeriodConvention.conversionMultiplier
+#check @Center.Native.PeriodConvention.conversionFinalBlock
+#print axioms Center.Native.PeriodConvention.conversionFinalBlock
+#check @Center.Native.PeriodConvention.conversion_normalized
+#print axioms Center.Native.PeriodConvention.conversion_normalized
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N22) -/
+#check @Center.Native.PeriodConvention.conversion_sign
+#print axioms Center.Native.PeriodConvention.conversion_sign
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N23) -/
+#check @Center.Native.PeriodConvention.lowerRegion
+#print axioms Center.Native.PeriodConvention.lowerRegion
+#check @Center.Native.PeriodConvention.upperRegion
+#print axioms Center.Native.PeriodConvention.upperRegion
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph_apply
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph_apply
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph_symm_apply
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph_symm_apply
+#check @Center.Native.PeriodConvention.conversion_biholomorphic
+#print axioms Center.Native.PeriodConvention.conversion_biholomorphic
+#check @Center.Native.PeriodConvention.rowPlane
+#print axioms Center.Native.PeriodConvention.rowPlane
+#check @Center.Native.PeriodConvention.period_real_determinant
+#print axioms Center.Native.PeriodConvention.period_real_determinant
+#check @Center.Native.PeriodConvention.native_and_converted_transverse
+#print axioms Center.Native.PeriodConvention.native_and_converted_transverse
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N24) -/
+#check @Center.Native.PeriodConvention.coordinateDual
+#print axioms Center.Native.PeriodConvention.coordinateDual
+#check @Center.Native.PeriodConvention.coordinateDual_apply
+#print axioms Center.Native.PeriodConvention.coordinateDual_apply
+#check @Center.Native.PeriodConvention.rowHermitian
+#print axioms Center.Native.PeriodConvention.rowHermitian
+#check @Center.Native.PeriodConvention.planes_annihilator
+#print axioms Center.Native.PeriodConvention.planes_annihilator
+#check @Center.Native.PeriodConvention.converted_kernel
+#print axioms Center.Native.PeriodConvention.converted_kernel
+#check @Center.Native.PeriodConvention.normalized_block_lagrangian
+#print axioms Center.Native.PeriodConvention.normalized_block_lagrangian
+#check @Center.Native.PeriodConvention.row_form_signature
+#print axioms Center.Native.PeriodConvention.row_form_signature
+#check @Center.Native.PeriodConvention.exterior_transport
+#print axioms Center.Native.PeriodConvention.exterior_transport
+#check @Center.Native.PeriodConvention.normalized_row_lagrangian
+#print axioms Center.Native.PeriodConvention.normalized_row_lagrangian
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N25) -/
+#check @Center.Native.PeriodConvention.factorInversion
+#print axioms Center.Native.PeriodConvention.factorInversion
+#check @Center.Native.PeriodConvention.upperTriple
+#print axioms Center.Native.PeriodConvention.upperTriple
+#check @Center.Native.PeriodConvention.inverse_generator_covariance
+#print axioms Center.Native.PeriodConvention.inverse_generator_covariance
+#check @Center.Native.PeriodConvention.converted_plane_covariance
+#print axioms Center.Native.PeriodConvention.converted_plane_covariance
+#check @Center.Native.PeriodConvention.conversion_intertwines
+#print axioms Center.Native.PeriodConvention.conversion_intertwines
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N26) -/
+#check @Center.Native.PeriodConvention.reversedPeripheral
+#print axioms Center.Native.PeriodConvention.reversedPeripheral
+#check @Center.Native.PeriodConvention.rebasedLog
+#print axioms Center.Native.PeriodConvention.rebasedLog
+#check @Center.Native.PeriodConvention.rebasedParameter
+#print axioms Center.Native.PeriodConvention.rebasedParameter
+#check @Center.Native.PeriodConvention.reversed_peripheral_word
+#print axioms Center.Native.PeriodConvention.reversed_peripheral_word
+#check @Center.Native.PeriodConvention.reversed_peripheral_coordinate
+#print axioms Center.Native.PeriodConvention.reversed_peripheral_coordinate
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N27) -/
+#check @Center.Native.PeriodConvention.convertedShiftOne
+#print axioms Center.Native.PeriodConvention.convertedShiftOne
+#check @Center.Native.PeriodConvention.convertedShiftTwo
+#print axioms Center.Native.PeriodConvention.convertedShiftTwo
+#check @Center.Native.PeriodConvention.residueInvolution
+#print axioms Center.Native.PeriodConvention.residueInvolution
+#check @Center.Native.PeriodConvention.convertedLiftOne
+#print axioms Center.Native.PeriodConvention.convertedLiftOne
+#check @Center.Native.PeriodConvention.convertedLiftTwo
+#print axioms Center.Native.PeriodConvention.convertedLiftTwo
+#check @Center.Native.PeriodConvention.converted_lift_coordinates
+#print axioms Center.Native.PeriodConvention.converted_lift_coordinates
+#check @Center.Native.PeriodConvention.converted_lift_powers
+#print axioms Center.Native.PeriodConvention.converted_lift_powers
+#check @Center.Native.PeriodConvention.finite_marking_transport
+#print axioms Center.Native.PeriodConvention.finite_marking_transport
+#check @Center.Native.PeriodConvention.finite_charge_table
+#print axioms Center.Native.PeriodConvention.finite_charge_table
+#check @Center.Native.PeriodConvention.converted_finite_powers
+#print axioms Center.Native.PeriodConvention.converted_finite_powers
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N28) -/
+#check @Center.Native.PeriodConvention.convertedCuspShift
+#print axioms Center.Native.PeriodConvention.convertedCuspShift
+#check @Center.Native.PeriodConvention.convertedCuspLift
+#print axioms Center.Native.PeriodConvention.convertedCuspLift
+#check @Center.Native.PeriodConvention.converted_cusp_lift
+#print axioms Center.Native.PeriodConvention.converted_cusp_lift
+#check @Center.Native.PeriodConvention.affine_cusp_transport
+#print axioms Center.Native.PeriodConvention.affine_cusp_transport
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N29) -/
+#check @Center.Native.PeriodConvention.signed_deck_receipt
+#print axioms Center.Native.PeriodConvention.signed_deck_receipt
+#check @Center.Native.PeriodConvention.deck_character_transport
+#print axioms Center.Native.PeriodConvention.deck_character_transport
+#check @Center.Native.PeriodConvention.converted_deck_values
+#print axioms Center.Native.PeriodConvention.converted_deck_values
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N30) -/
+#check @Center.Native.PeriodConvention.transportedSplitting
+#print axioms Center.Native.PeriodConvention.transportedSplitting
+#check @Center.Native.PeriodConvention.noether_joint_transport
+#print axioms Center.Native.PeriodConvention.noether_joint_transport
+#check @Center.Native.PeriodConvention.transportedSplitting_eγ
+#print axioms Center.Native.PeriodConvention.transportedSplitting_eγ
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N31) -/
+#check @Center.Native.PeriodConvention.cuspImage
+#print axioms Center.Native.PeriodConvention.cuspImage
+#check @Center.Native.PeriodConvention.cuspCoinvariants
+#print axioms Center.Native.PeriodConvention.cuspCoinvariants
+#check @Center.Native.PeriodConvention.cuspCoinvariantCoordinates
+#print axioms Center.Native.PeriodConvention.cuspCoinvariantCoordinates
+#check @Center.Native.PeriodConvention.cuspCoinvariantCoordinates_mk
+#print axioms Center.Native.PeriodConvention.cuspCoinvariantCoordinates_mk
+#check @Center.Native.PeriodConvention.cuspImage_exact
+#print axioms Center.Native.PeriodConvention.cuspImage_exact
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N32) -/
+#check @Center.Native.PeriodConvention.rebaseMatrix
+#print axioms Center.Native.PeriodConvention.rebaseMatrix
+#check @Center.Native.PeriodConvention.windingTransport
+#print axioms Center.Native.PeriodConvention.windingTransport
+#check @Center.Native.PeriodConvention.windingTransport_mk
+#print axioms Center.Native.PeriodConvention.windingTransport_mk
+#check @Center.Native.PeriodConvention.winding_coordinates
+#print axioms Center.Native.PeriodConvention.winding_coordinates
+#check @Center.Native.PeriodConvention.boundary_section_transport
+#print axioms Center.Native.PeriodConvention.boundary_section_transport
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N33) -/
+#check @Center.Native.PeriodConvention.convertedMatrixInput
+#print axioms Center.Native.PeriodConvention.convertedMatrixInput
+#check @Center.Native.PeriodConvention.convertedPeriods
+#print axioms Center.Native.PeriodConvention.convertedPeriods
+#check @Center.Native.PeriodConvention.convertedQuotientFrame
+#print axioms Center.Native.PeriodConvention.convertedQuotientFrame
+#check @Center.Native.PeriodConvention.standardFibreAtlas
+#print axioms Center.Native.PeriodConvention.standardFibreAtlas
+#check @Center.Native.PeriodConvention.nativePeriodChart
+#print axioms Center.Native.PeriodConvention.nativePeriodChart
+#check @Center.Native.PeriodConvention.convertedPeriodChart
+#print axioms Center.Native.PeriodConvention.convertedPeriodChart
+#check @Center.Native.PeriodConvention.period_charts_apply
+#print axioms Center.Native.PeriodConvention.period_charts_apply
+#check @Center.Native.PeriodConvention.period_charts_biholomorphic
+#print axioms Center.Native.PeriodConvention.period_charts_biholomorphic
+#check @Center.Native.PeriodConvention.native_affine_coordinates
+#print axioms Center.Native.PeriodConvention.native_affine_coordinates
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N34) -/
+#check @Center.Native.PeriodConvention.upstairs_comparison
+#print axioms Center.Native.PeriodConvention.upstairs_comparison
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N35) -/
+#check @Center.Native.PeriodConvention.convertedDeckGroup
+#print axioms Center.Native.PeriodConvention.convertedDeckGroup
+#check @Center.Native.PeriodConvention.deckConjugacy
+#print axioms Center.Native.PeriodConvention.deckConjugacy
+#check @Center.Native.PeriodConvention.deckConjugacy_apply
+#print axioms Center.Native.PeriodConvention.deckConjugacy_apply
+#check @Center.Native.PeriodConvention.ConvertedOpen
+#print axioms Center.Native.PeriodConvention.ConvertedOpen
+#check @Center.Native.PeriodConvention.convertedOpenTopology
+#print axioms Center.Native.PeriodConvention.convertedOpenTopology
+#check @Center.Native.PeriodConvention.convertedMk
+#print axioms Center.Native.PeriodConvention.convertedMk
+#check @Center.Native.PeriodConvention.converted_quotient_topology
+#print axioms Center.Native.PeriodConvention.converted_quotient_topology
+#check @Center.Native.PeriodConvention.convertedDeck_holomorphic
+#print axioms Center.Native.PeriodConvention.convertedDeck_holomorphic
+#check @Center.Native.PeriodConvention.convertedOpenAtlas
+#print axioms Center.Native.PeriodConvention.convertedOpenAtlas
+#check @Center.Native.PeriodConvention.openComparison
+#print axioms Center.Native.PeriodConvention.openComparison
+#check @Center.Native.PeriodConvention.openComparison_mk
+#print axioms Center.Native.PeriodConvention.openComparison_mk
+#check @Center.Native.PeriodConvention.convertedProjection
+#print axioms Center.Native.PeriodConvention.convertedProjection
+#check @Center.Native.PeriodConvention.open_comparison_biholomorphic
+#print axioms Center.Native.PeriodConvention.open_comparison_biholomorphic
+#check @Center.Native.PeriodConvention.convertedDeckProjection
+#print axioms Center.Native.PeriodConvention.convertedDeckProjection
+#check @Center.Native.PeriodConvention.converted_exact_kernel
+#print axioms Center.Native.PeriodConvention.converted_exact_kernel
+#check @Center.Native.PeriodConvention.finiteNeighborhoodComparison
+#print axioms Center.Native.PeriodConvention.finiteNeighborhoodComparison
+#check @Center.Native.PeriodConvention.finiteNeighborhoodComparison_apply
+#print axioms Center.Native.PeriodConvention.finiteNeighborhoodComparison_apply
+#check @Center.Native.PeriodConvention.finiteNeighborhood_biholomorphic
+#print axioms Center.Native.PeriodConvention.finiteNeighborhood_biholomorphic
+#check @Center.Native.PeriodConvention.converted_generators
+#print axioms Center.Native.PeriodConvention.converted_generators
+#check @Center.Native.PeriodConvention.ConvertedFibre
+#print axioms Center.Native.PeriodConvention.ConvertedFibre
+#check @Center.Native.PeriodConvention.convertedFibreTopology
+#print axioms Center.Native.PeriodConvention.convertedFibreTopology
+#check @Center.Native.PeriodConvention.fibreComparison
+#print axioms Center.Native.PeriodConvention.fibreComparison
+#check @Center.Native.PeriodConvention.fibreComparison_apply
+#print axioms Center.Native.PeriodConvention.fibreComparison_apply
+#check @Center.Native.PeriodConvention.fibre_comparison_geometry
+#print axioms Center.Native.PeriodConvention.fibre_comparison_geometry
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N36) -/
+#check @Center.Native.PeriodConvention.rebased_upper_triple
+#print axioms Center.Native.PeriodConvention.rebased_upper_triple
+#check @Center.Native.PeriodConvention.rebased_algebra
+#print axioms Center.Native.PeriodConvention.rebased_algebra
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N37) -/
+#check @Center.Native.PeriodConvention.rebasedRemainder
+#print axioms Center.Native.PeriodConvention.rebasedRemainder
+#check @Center.Native.PeriodConvention.rebased_cusp_germ
+#print axioms Center.Native.PeriodConvention.rebased_cusp_germ
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N38) -/
+#check @Center.Native.PeriodConvention.generatorLog
+#print axioms Center.Native.PeriodConvention.generatorLog
+#check @Center.Native.PeriodConvention.logarithmic_signs
+#print axioms Center.Native.PeriodConvention.logarithmic_signs
+#check @Center.Native.PeriodConvention.generator_log_matrix
+#print axioms Center.Native.PeriodConvention.generator_log_matrix
+#check @Center.Native.PeriodConvention.converted_monodromy_signs
+#print axioms Center.Native.PeriodConvention.converted_monodromy_signs
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N39) -/
+#check @Center.Native.PeriodConvention.upperRowRestriction
+#print axioms Center.Native.PeriodConvention.upperRowRestriction
+#check @Center.Native.PeriodConvention.upperRowRestriction_apply
+#print axioms Center.Native.PeriodConvention.upperRowRestriction_apply
+#check @Center.Native.PeriodConvention.upper_presentation
+#print axioms Center.Native.PeriodConvention.upper_presentation
+#check @Center.Native.PeriodConvention.upper_presentation_unique
+#print axioms Center.Native.PeriodConvention.upper_presentation_unique
+#check @Center.Native.PeriodConvention.upper_presentation_pullback
+#print axioms Center.Native.PeriodConvention.upper_presentation_pullback
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N40) -/
+#check @Center.Native.PeriodConvention.parameter_transport
+#print axioms Center.Native.PeriodConvention.parameter_transport
+#check @Center.Native.PeriodConvention.cusp_limits
+#print axioms Center.Native.PeriodConvention.cusp_limits
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N41) -/
+#check @Center.Native.PeriodConvention.Dictionary
+#print axioms Center.Native.PeriodConvention.Dictionary
+#check @Center.Native.PeriodConvention.nativePeriodConventionDictionary
+#print axioms Center.Native.PeriodConvention.nativePeriodConventionDictionary
+#check @Center.Native.PeriodConvention.Dictionary.mk
+#print axioms Center.Native.PeriodConvention.Dictionary.mk
+#check @Center.Native.PeriodConvention.Dictionary.markingInvolution_identities
+#print axioms Center.Native.PeriodConvention.Dictionary.markingInvolution_identities
+#check @Center.Native.PeriodConvention.Dictionary.conversion_normalized
+#print axioms Center.Native.PeriodConvention.Dictionary.conversion_normalized
+#check @Center.Native.PeriodConvention.Dictionary.conversion_sign
+#print axioms Center.Native.PeriodConvention.Dictionary.conversion_sign
+#check @Center.Native.PeriodConvention.Dictionary.graphRegionHomeomorph_apply
+#print axioms Center.Native.PeriodConvention.Dictionary.graphRegionHomeomorph_apply
+#check @Center.Native.PeriodConvention.Dictionary.graphRegionHomeomorph_symm_apply
+#print axioms Center.Native.PeriodConvention.Dictionary.graphRegionHomeomorph_symm_apply
+#check @Center.Native.PeriodConvention.Dictionary.conversion_biholomorphic
+#print axioms Center.Native.PeriodConvention.Dictionary.conversion_biholomorphic
+#check @Center.Native.PeriodConvention.Dictionary.period_real_determinant
+#print axioms Center.Native.PeriodConvention.Dictionary.period_real_determinant
+#check @Center.Native.PeriodConvention.Dictionary.native_and_converted_transverse
+#print axioms Center.Native.PeriodConvention.Dictionary.native_and_converted_transverse
+#check @Center.Native.PeriodConvention.Dictionary.planes_annihilator
+#print axioms Center.Native.PeriodConvention.Dictionary.planes_annihilator
+#check @Center.Native.PeriodConvention.Dictionary.converted_kernel
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_kernel
+#check @Center.Native.PeriodConvention.Dictionary.normalized_block_lagrangian
+#print axioms Center.Native.PeriodConvention.Dictionary.normalized_block_lagrangian
+#check @Center.Native.PeriodConvention.Dictionary.normalized_row_lagrangian
+#print axioms Center.Native.PeriodConvention.Dictionary.normalized_row_lagrangian
+#check @Center.Native.PeriodConvention.Dictionary.row_form_signature
+#print axioms Center.Native.PeriodConvention.Dictionary.row_form_signature
+#check @Center.Native.PeriodConvention.Dictionary.exterior_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.exterior_transport
+#check @Center.Native.PeriodConvention.Dictionary.inverse_generator_covariance
+#print axioms Center.Native.PeriodConvention.Dictionary.inverse_generator_covariance
+#check @Center.Native.PeriodConvention.Dictionary.converted_plane_covariance
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_plane_covariance
+#check @Center.Native.PeriodConvention.Dictionary.conversion_intertwines
+#print axioms Center.Native.PeriodConvention.Dictionary.conversion_intertwines
+#check @Center.Native.PeriodConvention.Dictionary.reversed_peripheral_word
+#print axioms Center.Native.PeriodConvention.Dictionary.reversed_peripheral_word
+#check @Center.Native.PeriodConvention.Dictionary.reversed_peripheral_coordinate
+#print axioms Center.Native.PeriodConvention.Dictionary.reversed_peripheral_coordinate
+#check @Center.Native.PeriodConvention.Dictionary.finite_marking_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.finite_marking_transport
+#check @Center.Native.PeriodConvention.Dictionary.finite_charge_table
+#print axioms Center.Native.PeriodConvention.Dictionary.finite_charge_table
+#check @Center.Native.PeriodConvention.Dictionary.converted_finite_powers
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_finite_powers
+#check @Center.Native.PeriodConvention.Dictionary.converted_lift_coordinates
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_lift_coordinates
+#check @Center.Native.PeriodConvention.Dictionary.converted_lift_powers
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_lift_powers
+#check @Center.Native.PeriodConvention.Dictionary.affine_cusp_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.affine_cusp_transport
+#check @Center.Native.PeriodConvention.Dictionary.converted_cusp_lift
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_cusp_lift
+#check @Center.Native.PeriodConvention.Dictionary.signed_deck_receipt
+#print axioms Center.Native.PeriodConvention.Dictionary.signed_deck_receipt
+#check @Center.Native.PeriodConvention.Dictionary.deck_character_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.deck_character_transport
+#check @Center.Native.PeriodConvention.Dictionary.converted_deck_values
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_deck_values
+#check @Center.Native.PeriodConvention.Dictionary.noether_joint_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.noether_joint_transport
+#check @Center.Native.PeriodConvention.Dictionary.transportedSplitting_eγ
+#print axioms Center.Native.PeriodConvention.Dictionary.transportedSplitting_eγ
+#check @Center.Native.PeriodConvention.Dictionary.cuspImage_exact
+#print axioms Center.Native.PeriodConvention.Dictionary.cuspImage_exact
+#check @Center.Native.PeriodConvention.Dictionary.cuspCoinvariantCoordinates_mk
+#print axioms Center.Native.PeriodConvention.Dictionary.cuspCoinvariantCoordinates_mk
+#check @Center.Native.PeriodConvention.Dictionary.windingTransport_mk
+#print axioms Center.Native.PeriodConvention.Dictionary.windingTransport_mk
+#check @Center.Native.PeriodConvention.Dictionary.winding_coordinates
+#print axioms Center.Native.PeriodConvention.Dictionary.winding_coordinates
+#check @Center.Native.PeriodConvention.Dictionary.boundary_section_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.boundary_section_transport
+#check @Center.Native.PeriodConvention.Dictionary.period_charts_apply
+#print axioms Center.Native.PeriodConvention.Dictionary.period_charts_apply
+#check @Center.Native.PeriodConvention.Dictionary.period_charts_biholomorphic
+#print axioms Center.Native.PeriodConvention.Dictionary.period_charts_biholomorphic
+#check @Center.Native.PeriodConvention.Dictionary.native_affine_coordinates
+#print axioms Center.Native.PeriodConvention.Dictionary.native_affine_coordinates
+#check @Center.Native.PeriodConvention.Dictionary.upstairs_comparison
+#print axioms Center.Native.PeriodConvention.Dictionary.upstairs_comparison
+#check @Center.Native.PeriodConvention.Dictionary.openComparison_mk
+#print axioms Center.Native.PeriodConvention.Dictionary.openComparison_mk
+#check @Center.Native.PeriodConvention.Dictionary.open_comparison_biholomorphic
+#print axioms Center.Native.PeriodConvention.Dictionary.open_comparison_biholomorphic
+#check @Center.Native.PeriodConvention.Dictionary.converted_exact_kernel
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_exact_kernel
+#check @Center.Native.PeriodConvention.Dictionary.converted_generators
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_generators
+#check @Center.Native.PeriodConvention.Dictionary.fibre_comparison_geometry
+#print axioms Center.Native.PeriodConvention.Dictionary.fibre_comparison_geometry
+#check @Center.Native.PeriodConvention.Dictionary.rebased_upper_triple
+#print axioms Center.Native.PeriodConvention.Dictionary.rebased_upper_triple
+#check @Center.Native.PeriodConvention.Dictionary.rebased_algebra
+#print axioms Center.Native.PeriodConvention.Dictionary.rebased_algebra
+#check @Center.Native.PeriodConvention.Dictionary.rebased_cusp_germ
+#print axioms Center.Native.PeriodConvention.Dictionary.rebased_cusp_germ
+#check @Center.Native.PeriodConvention.Dictionary.logarithmic_signs
+#print axioms Center.Native.PeriodConvention.Dictionary.logarithmic_signs
+#check @Center.Native.PeriodConvention.Dictionary.generator_log_matrix
+#print axioms Center.Native.PeriodConvention.Dictionary.generator_log_matrix
+#check @Center.Native.PeriodConvention.Dictionary.converted_monodromy_signs
+#print axioms Center.Native.PeriodConvention.Dictionary.converted_monodromy_signs
+#check @Center.Native.PeriodConvention.Dictionary.upperRowRestriction_apply
+#print axioms Center.Native.PeriodConvention.Dictionary.upperRowRestriction_apply
+#check @Center.Native.PeriodConvention.Dictionary.upper_presentation
+#print axioms Center.Native.PeriodConvention.Dictionary.upper_presentation
+#check @Center.Native.PeriodConvention.Dictionary.upper_presentation_unique
+#print axioms Center.Native.PeriodConvention.Dictionary.upper_presentation_unique
+#check @Center.Native.PeriodConvention.Dictionary.parameter_transport
+#print axioms Center.Native.PeriodConvention.Dictionary.parameter_transport
+#check @Center.Native.PeriodConvention.Dictionary.cusp_limits
+#print axioms Center.Native.PeriodConvention.Dictionary.cusp_limits
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N42) -/
+#check @Center.Native.PeriodConvention.admissible_shifted_supplier
+#print axioms Center.Native.PeriodConvention.admissible_shifted_supplier
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N43) -/
+#check @Center.Native.PeriodConvention.full_kernel_supplier
+#print axioms Center.Native.PeriodConvention.full_kernel_supplier
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N44) -/
+#check @Center.Native.PeriodConvention.nativeQuotientFactor
+#print axioms Center.Native.PeriodConvention.nativeQuotientFactor
+#check @Center.Native.PeriodConvention.native_normalized_quotient
+#print axioms Center.Native.PeriodConvention.native_normalized_quotient
+#check @Center.Native.PeriodConvention.native_carrier_duality
+#print axioms Center.Native.PeriodConvention.native_carrier_duality
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N45) -/
+#check @Center.Native.PeriodConvention.nativeComplexStructureMatrix
+#print axioms Center.Native.PeriodConvention.nativeComplexStructureMatrix
+#check @Center.Native.PeriodConvention.native_signatures
+#print axioms Center.Native.PeriodConvention.native_signatures
+#check @Center.Native.PeriodConvention.nativeComplexStructure_coordinates
+#print axioms Center.Native.PeriodConvention.nativeComplexStructure_coordinates
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N46) -/
+#check @Center.Native.PeriodConvention.regularLocusAtlas
+#print axioms Center.Native.PeriodConvention.regularLocusAtlas
+#check @Center.Native.PeriodConvention.regularBaseAtlas
+#print axioms Center.Native.PeriodConvention.regularBaseAtlas
+#check @Center.Native.PeriodConvention.regular_atlas_compatibility
+#print axioms Center.Native.PeriodConvention.regular_atlas_compatibility
+#check @Center.Native.PeriodConvention.regularCoarseCoordinate
+#print axioms Center.Native.PeriodConvention.regularCoarseCoordinate
+#check @Center.Native.PeriodConvention.regularCoarseCoordinate_apply
+#print axioms Center.Native.PeriodConvention.regularCoarseCoordinate_apply
+#check @Center.Native.PeriodConvention.native_surface_supplier
+#print axioms Center.Native.PeriodConvention.native_surface_supplier
 /-! ## The two presentations of the regular quotient base -/
 #check @Center.Native.regularBaseHomeo
 #print axioms Center.Native.regularBaseHomeo

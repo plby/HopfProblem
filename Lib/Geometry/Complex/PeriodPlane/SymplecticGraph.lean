@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Fabian Franz
 -/
 import Lib.Geometry.Complex.PeriodPlane.Graph
+import Lib.Geometry.Complex.GraphNormalization
 
 /-! # Symplectic graph planes and their Hermitian forms -/
 
@@ -335,4 +336,97 @@ theorem symplecticBasisHermitian_inertia (Ω : Matrix (Fin r) (Fin r) ℂ)
   ring
 end
 end ComplexGeometry
+end
+
+noncomputable section
+open Set Function Filter Topology Manifold
+open scoped ContDiff ComplexConjugate Matrix Pointwise
+set_option autoImplicit false
+namespace PeriodLinearAlgebra
+
+/-- The coordinate splitting `ℂ² ≅ ℂ × ℂ` reading off the coordinates `p` and `n ≠ p`. -/
+private def splitTwo (p n : Fin 2) (h : p ≠ n) :
+    (Fin 2 → ℂ) ≃ₗ[ℂ] ((Fin 1 → ℂ) × (Fin 1 → ℂ)) where
+  toFun y := (fun _ => y p, fun _ => y n)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+  invFun z j := if j = p then z.1 0 else z.2 0
+  left_inv y := by
+    funext j
+    by_cases hj : j = p
+    · simp [hj]
+    · have : j = n := by fin_cases j <;> fin_cases p <;> fin_cases n <;> simp_all
+      simp [this, Ne.symm h]
+  right_inv z := by
+    refine Prod.ext (funext fun i => ?_) (funext fun i => ?_)
+    · simp [Fin.fin_one_eq_zero i]
+    · simp [Fin.fin_one_eq_zero i, h.symm]
+
+/-- A real symmetric `2 × 2` matrix of negative determinant has Hermitian inertia `(1, 1)`. -/
+theorem symmetric_two_negative_det (H : Matrix (Fin 2) (Fin 2) ℝ)
+    (hs : H.transpose = H) (hd : H.det < 0) :
+    HolomorphicGraph.inertia (H.map Complex.ofReal) = (1,1) ∧
+    ComplexGeometry.HasHermitianInertia
+      (fun x y : Fin 2 → ℂ => dotProduct x ((H.map Complex.ofReal).mulVec (star y))) 1 1 := by
+  have hH : (H.map Complex.ofReal).IsHermitian := by
+    ext i j
+    have := congrFun (congrFun hs i) j
+    simp only [Matrix.transpose_apply] at this
+    simp [Matrix.conjTranspose_apply, this]
+  obtain ⟨A, hA, d, hd1, hdiag, hin⟩ := HolomorphicGraph.hermitian_inertia _ hH
+  -- the determinant forces opposite signs
+  have hdet : ((d 0 * d 1 : ℝ) : ℂ) = ((Complex.normSq A.det * H.det : ℝ) : ℂ) := by
+    have h := congrArg Matrix.det hdiag
+    rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal,
+      Fin.prod_univ_two] at h
+    have hc : (A.map star).det = conj A.det := ((starRingEnd ℂ).map_det A).symm
+    have hr : (H.map Complex.ofReal).det = (H.det : ℂ) := (Complex.ofRealHom.map_det H).symm
+    rw [hc, hr] at h
+    push_cast
+    rw [← h, ← Complex.mul_conj]
+    ring
+  have hneg : d 0 * d 1 < 0 := by
+    have h := Complex.ofReal_injective hdet
+    rw [h]
+    exact mul_neg_of_pos_of_neg (Complex.normSq_pos.2 hA) hd
+  -- the two admissible sign patterns
+  obtain ⟨p, n, hpn, hp, hn⟩ : ∃ p n : Fin 2, p ≠ n ∧ d p = 1 ∧ d n = -1 := by
+    rcases hd1 0 with h0 | h0 | h0 <;> rcases hd1 1 with h1 | h1 | h1 <;>
+      rw [h0, h1] at hneg <;> norm_num at hneg
+    · exact ⟨0, 1, by decide, h0, h1⟩
+    · exact ⟨1, 0, by decide, h1, h0⟩
+  have hcard : ∀ c : ℝ, (c = 1 ∨ c = -1) →
+      Fintype.card {j // d j = c} = 1 := by
+    intro c hc
+    rw [Fintype.card_subtype, Finset.card_filter, Fin.sum_univ_two]
+    fin_cases p <;> fin_cases n <;> simp_all <;> rcases hc with rfl | rfl <;> norm_num
+  refine ⟨?_, ?_⟩
+  · rw [hin, hcard 1 (Or.inl rfl), hcard (-1) (Or.inr rfl)]
+  · have hu : IsUnit A.det := isUnit_iff_ne_zero.mpr hA
+    let E : (Fin 2 → ℂ) ≃ₗ[ℂ] (Fin 2 → ℂ) :=
+      LinearEquiv.ofLinearMap (Matrix.toLin' A⁻¹) (Matrix.toLin' A)
+        (by rw [← Matrix.toLin'_mul, Matrix.nonsing_inv_mul _ hu, Matrix.toLin'_one])
+        (by rw [← Matrix.toLin'_mul, Matrix.mul_nonsing_inv _ hu, Matrix.toLin'_one])
+    refine ⟨E.trans (splitTwo p n hpn), fun v => ?_⟩
+    obtain ⟨y, rfl⟩ : ∃ y, A *ᵥ y = v := ⟨A⁻¹ *ᵥ v, by
+      rw [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hu, Matrix.one_mulVec]⟩
+    have hEy : E (A *ᵥ y) = y := by
+      change A⁻¹ *ᵥ (A *ᵥ y) = y
+      rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hu, Matrix.one_mulVec]
+    simp only [LinearEquiv.trans_apply, hEy]
+    have hstar : star (A *ᵥ y) = (A.map star) *ᵥ star y := by
+      funext i
+      simp only [Pi.star_apply, Matrix.mulVec, dotProduct, star_sum, star_mul', Matrix.map_apply]
+    have key : (A *ᵥ y) ⬝ᵥ ((H.map Complex.ofReal) *ᵥ ((A.map star) *ᵥ star y)) =
+        y ⬝ᵥ ((A.transpose * H.map Complex.ofReal * A.map star) *ᵥ star y) := by
+      rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
+        Matrix.dotProduct_mulVec y A.transpose, Matrix.vecMul_transpose]
+    rw [hstar, key, hdiag]
+    change y ⬝ᵥ (Matrix.diagonal fun j => (d j : ℂ)) *ᵥ star y =
+      ((∑ _i : Fin 1, Complex.normSq (y p)) - (∑ _i : Fin 1, Complex.normSq (y n)) : ℝ)
+    simp only [dotProduct, Matrix.mulVec_diagonal, Fin.sum_univ_two, Finset.univ_unique,
+      Finset.sum_singleton]
+    fin_cases p <;> fin_cases n <;> simp_all [← Complex.mul_conj] <;> ring
+
+end PeriodLinearAlgebra
 end
