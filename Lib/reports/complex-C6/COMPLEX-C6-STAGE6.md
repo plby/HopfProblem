@@ -253,6 +253,21 @@ these names), names in `Center.Native.Complex.CuspFilling`:
 - Dependencies named but not needed: N09 C4 finite-point suppliers; N10 `coverAtlas_unique`
   (`transport_unique` used); N13 N12 outputs.
 - Head defect outside C6: `Center.lean` has six C5 imports inside its module docstring (see top).
+- Lib candidate (FREE-first): N08's private `dimension_eq_three` (a smooth cone of ℝ³ containing three
+  linearly independent vectors has dimension three) is generic `SmoothCone` mathematics; it could move to
+  `Lib/Geometry/Complex/Toric/CountableFan.lean` as `SmoothCone.dimension_eq_of_linearIndependent` (for
+  `SmoothCone n`). Not moved here.
+- Simplifications proposed by the review (§6, ranked; no decision taken, nothing applied):
+  1. drop the N09/N10 renaming layer — `markedOpenAtlas`, `markedOpenAtlas_eq`, `markedOpen_projection`,
+     `markedCompactBaseAtlas`, `marked_compact_inclusion` are `rfl`-aliases of C3/C4/C5 names (−50 lines,
+     −5 names; consumers re-quote the C3/C4/C5 names);
+  2. drop the `MarkedPeriod` structure of N07 — 13 of its 20 names are `rfl`-aliases of C3 objects
+     (−45 lines; six downstream records re-quoted);
+  3. drop the three redundant binders N04 `hi`, N05 `hδone`, N10 `hqi` (strict strengthenings);
+  4. FREE-first antidiagonal periodic fan for N08 in `Lib` (net size ≈ 0; touches frozen C4).
+- Two-cover local-diffeomorphism lemma (N06, private `isLocalDiffeomorph_of_lift`): it repeats the
+  argument inside C1's `openEmbeddingCover_isManifold`, which is not reusable as stated (other chart
+  family and index type); hoisting it public and re-proving C1's theorem from it is a ledger decision.
 
 ## For the owner
 

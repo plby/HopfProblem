@@ -62,3 +62,4 @@ Supplier waits (ruling (a)) on the C5 tail, `seat/stage6-complex-C5-5`:
   `P ⊕ Q`, `P`, `Q` in different universes). Calling C1 would need a `ULift` family and a proof that
   the two chart families give the same structure; the review's alternative (hoist the private lemma
   and re-prove C1's theorem from it) changes a landed proof and adds a public name — ledger item.
+- F5 and §6 done: recorded under "For the ledger" (no Lean change).
