@@ -47,6 +47,7 @@ input" of every record) were checked against HEAD bfe3ccb8 with `import Mathlib`
 | B25 | see PROGRESS.md | `LinearMap.normalized_kernel_graph`, `LinearMap.normalized_kernel_injective`, `LinearMap.normalized_matrix_kernel_injective` | `lake.sh build Lib.LinearAlgebra.ColumnKernel` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B26 | see PROGRESS.md | `ComplexGeometry.differentialRatio_chain` (new); reuses `ComplexGeometry.DifferentialRatio`, `ComplexGeometry.differentialRatio_exists_unique`, `ComplexGeometry.differentialRatio_order` (C3 N19, landed) | `lake.sh build Lib.Geometry.Complex.Surface.DifferentialRatio` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 | B27 | — (reuse only) | C3 N24 `ComplexGeometry.imaginary_square_div` | landed source (`Lib/Analysis/Complex/Mobius.lean`) matches the ledger signature | landed by C3 |
+| B28 | see PROGRESS.md | `Center.Native.ThetaRecognition.period`, `coarse`, `NativeHol`, `nativeQuotient`, `nativeQuotient_coordinate`, `nativeQuotient_marking`, `scalar_input`, `scalar_finite_input`, `ScalarCuspData` (+ `mk` and 15 fields), `scalarCuspData_exists`, `scalarCuspData` | `lake.sh build Center.Native.Algebra.ThetaRecognition` green; ledger signatures identical | ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

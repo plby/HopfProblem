@@ -23,7 +23,7 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B12 | 419c9595 | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassVariation.lean` |
 | B13 | 7c88ed97 | new module `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (registered in Lib.lean; extra proof imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent`, `Mathlib.NumberTheory.ZetaValues`; termwise derivative of Mathlib's cotangent series instead of the Liouville argument, the recorded input `Differentiable.exists_const_forall_eq_of_bounded` unused; private helpers `hasSum_of_eq`, `int_separation`, `cotPair`, `cotPair_hasDerivAt`, `hasSum_int_inv_sq`) |
 | B14 | 045fd21c | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (+1 recorded import) |
-| B15 | (this commit) | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (private helpers `inv_sin_sq_bound`, `row_bound_aux`) |
+| B15 | 100736f5 | `Lib/Analysis/SpecialFunctions/Elliptic/WeierstrassDegeneration.lean` (private helpers `inv_sin_sq_bound`, `row_bound_aux`) |
 | B16 | a02f69bd | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` (+2 imports; private helper `iterate_germ`) |
 | B17 | 99994120 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
 | B18 | 80c56429 | `Lib/Geometry/Complex/Surface/CyclicDescent.lean` |
@@ -36,15 +36,17 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B25 | eaf4abcb | `Lib/LinearAlgebra/ColumnKernel.lean` (+2 public imports) |
 | B26 | 3a922808 | `Lib/Geometry/Complex/Surface/DifferentialRatio.lean` (private helper `chain_analytic`; the three C3 N19 reuses verified identical, the record's `by sorry` charted-space proofs are the landed `by infer_instance`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
+| B28 | (this commit) | new module `Center/Native/Algebra/ThetaRecognition.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean; private power-chart construction for `nativeQuotient.local_power`, regular multiplicity of the period re-proved since the C3 lemma is private) |
 
 ## In progress
 
-Theta files (B01–B10), Osgood helper, Weierstrass (B11–B15), B08/B23–B25 in scratch; surface
-boundaries B17–B20, B22, B26 proved in scratch, being committed.
+CHARGED file `Center/Native/Algebra/ThetaRecognition.lean`: B28–B34 proved in scratch
+(`/home/goblin/.claude/jobs/06995e68/tmp/algebra-K8/forkC/TR.lean`), being committed one boundary at a
+time; B35–B42, B44, B45, B47, B50 being proved in scratch on top of it.
 
 ## Next
 
-B17, B18, B19, B20, B22, B26, then the theta and Weierstrass chain, then the CHARGED file.
+B43, B46, B48, B49, B51–B53; then the comprehensive gate.
 
 ## Blocked / waiting
 

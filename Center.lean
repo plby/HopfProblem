@@ -192,6 +192,7 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Algebra.PeriodConvention
+import Center.Native.Algebra.ThetaRecognition
 
 /-!
 # `Center`: material specific to the center construction

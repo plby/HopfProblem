@@ -190,6 +190,7 @@ import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
 import Center.Native.Algebra.PeriodConvention
+import Center.Native.Algebra.ThetaRecognition
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4786,3 +4787,54 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.regularBaseHomeo
 #check @Center.Native.regularMkOpen_eq
 #print axioms Center.Native.regularMkOpen_eq
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N28) -/
+#check @Center.Native.ThetaRecognition.period
+#print axioms Center.Native.ThetaRecognition.period
+#check @Center.Native.ThetaRecognition.coarse
+#print axioms Center.Native.ThetaRecognition.coarse
+#check @Center.Native.ThetaRecognition.NativeHol
+#print axioms Center.Native.ThetaRecognition.NativeHol
+#check @Center.Native.ThetaRecognition.nativeQuotient
+#print axioms Center.Native.ThetaRecognition.nativeQuotient
+#check @Center.Native.ThetaRecognition.nativeQuotient_coordinate
+#print axioms Center.Native.ThetaRecognition.nativeQuotient_coordinate
+#check @Center.Native.ThetaRecognition.nativeQuotient_marking
+#print axioms Center.Native.ThetaRecognition.nativeQuotient_marking
+#check @Center.Native.ThetaRecognition.scalar_input
+#print axioms Center.Native.ThetaRecognition.scalar_input
+#check @Center.Native.ThetaRecognition.scalar_finite_input
+#print axioms Center.Native.ThetaRecognition.scalar_finite_input
+#check @Center.Native.ThetaRecognition.ScalarCuspData
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData
+#check @Center.Native.ThetaRecognition.ScalarCuspData.mk
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.mk
+#check @Center.Native.ThetaRecognition.ScalarCuspData.radius
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.radius
+#check @Center.Native.ThetaRecognition.ScalarCuspData.radius_pos
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.radius_pos
+#check @Center.Native.ThetaRecognition.ScalarCuspData.height
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.height
+#check @Center.Native.ThetaRecognition.ScalarCuspData.leading
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.leading
+#check @Center.Native.ThetaRecognition.ScalarCuspData.leading_ne_zero
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.leading_ne_zero
+#check @Center.Native.ThetaRecognition.ScalarCuspData.h
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.h
+#check @Center.Native.ThetaRecognition.ScalarCuspData.tail
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.tail
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit
+#check @Center.Native.ThetaRecognition.ScalarCuspData.h_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.h_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.tail_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.tail_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit_analytic
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit_analytic
+#check @Center.Native.ThetaRecognition.ScalarCuspData.unit_ne_zero
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.unit_ne_zero
+#check @Center.Native.ThetaRecognition.ScalarCuspData.expansion
+#print axioms Center.Native.ThetaRecognition.ScalarCuspData.expansion
+#check @Center.Native.ThetaRecognition.scalarCuspData_exists
+#print axioms Center.Native.ThetaRecognition.scalarCuspData_exists
+#check @Center.Native.ThetaRecognition.scalarCuspData
+#print axioms Center.Native.ThetaRecognition.scalarCuspData

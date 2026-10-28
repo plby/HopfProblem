@@ -1,0 +1,515 @@
+/-
+Copyright (c) 2026 Fabian Franz. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Fabian Franz
+-/
+import Center.Native.Complex.ScalarLift
+import Lib.Geometry.Complex.Surface.AutomorphicVanishing
+import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
+
+/-!
+# Theta recognition of the native period functions
+
+The native base `ℍ` with the selected scalar period `t` (the lower-half-plane lift of the native
+coarse coordinate `H`) as an analytic sphere quotient of the native triangle group, with its
+finite-point marking and its cusp expansions.
+-/
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+open ComplexGeometry
+
+/-- The selected scalar period function. -/
+abbrev period := scalarLift
+/-- The normalized coarse coordinate. -/
+abbrev coarse := nativeCoarseCoordinate
+/-- Holomorphy on the native base. -/
+abbrev NativeHol (f : UpperHalfPlane → ℂ) := Hol baseAtlas.charts complexCharts f
+
+private theorem coarse_surjective : Function.Surjective coarse := by
+  intro w
+  obtain ⟨z, hz⟩ := Quotient.exists_rep ((trianglePlaneEquiv nativeTriangle).symm w)
+  refine ⟨z, ?_⟩
+  change triangleCoordinate nativeTriangle z = w
+  rw [triangleCoordinate_eq]
+  change trianglePlaneEquiv nativeTriangle (Quotient.mk _ z) = w
+  rw [hz, Equiv.apply_symm_apply]
+
+private theorem coarse_orbits (x y : UpperHalfPlane) :
+    coarse x = coarse y ↔ ∃ g : Center.Native.Γ, g • x = y := by
+  change triangleCoordinate nativeTriangle x = triangleCoordinate nativeTriangle y ↔ _
+  rw [triangleCoordinate_orbits]
+  constructor
+  · intro h
+    obtain ⟨g, hg⟩ := Quotient.exact h.symm
+    exact ⟨g, hg⟩
+  · rintro ⟨g, hg⟩
+    exact (Quotient.sound (s := MulAction.orbitRel Center.Native.Γ UpperHalfPlane) (a := y) (b := x)
+      ⟨g, hg⟩).symm
+
+/-- A holomorphic function of the ambient coordinate with nonzero derivative at a point of the
+upper half-plane is a centered chart there, with analytic ambient inverse. -/
+private theorem upper_chart (p : UpperHalfPlane) (φ : ℂ → ℂ) (hφ : AnalyticAt ℂ φ p)
+    (h0 : φ p = 0) (hd : deriv φ p ≠ 0) (U : Set ℂ) (hU : U ∈ 𝓝 (p : ℂ)) :
+    ∃ c : CenteredCurveChart baseAtlas p, ∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ 0 ∧ ψ 0 = p ∧
+      (∀ z ∈ c.chart.source, c.chart z = φ z ∧ (z : ℂ) ∈ U) ∧
+      (∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w) := by
+  have hH : {w : ℂ | 0 < w.im} ∈ 𝓝 (p : ℂ) :=
+    UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds p.im_pos
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp
+    ((hφ.eventually_analyticAt.and (Filter.inter_mem hU hH)))
+  set D := Metric.ball (p : ℂ) r
+  have hDa : AnalyticOnNhd ℂ φ D := fun w hw => (hball hw).1
+  have hf : ContDiffOn ℂ 1 φ D := hDa.contDiffOn Metric.isOpen_ball.uniqueDiffOn
+  obtain ⟨ψ₀, hψ₀, hp₀, hsub, hinv⟩ := holomorphic_inverse_chart Metric.isOpen_ball hf
+    (Metric.mem_ball_self hr) hd
+  let e₀ : OpenPartialHomeomorph UpperHalfPlane ℂ :=
+    UpperHalfPlane.isOpenEmbedding_coe.toOpenPartialHomeomorph _
+  let e := e₀.trans ψ₀
+  have hpe : p ∈ e.source := ⟨trivial, hp₀⟩
+  have hep : e p = 0 := by
+    change ψ₀ (p : ℂ) = 0
+    rw [hψ₀]; exact h0
+  have h0t : (0 : ℂ) ∈ e.target := hep ▸ e.map_source hpe
+  obtain ⟨ρ, hρ, hρb⟩ := Metric.isOpen_iff.1 e.open_target 0 h0t
+  let d := (e.symm.restrOpen (Metric.ball 0 ρ) Metric.isOpen_ball).symm
+  have hdsrc : ∀ z ∈ d.source, z ∈ e.source := fun z hz => hz.1
+  have hdapp : ∀ z, d z = φ z := fun z => by
+    change ψ₀ (z : ℂ) = φ z
+    rw [hψ₀]
+  have hDH : ∀ w ∈ D, 0 < w.im := fun w hw => (hball hw).2.2
+  have hhol : HolOn baseAtlas.charts complexCharts d d.source := by
+    change ContMDiffOn _ _ 1 d d.source
+    have hc : ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
+        (fun z : UpperHalfPlane => φ (z : ℂ)) {z | (z : ℂ) ∈ D} :=
+      hf.contMDiffOn.comp UpperHalfPlane.contMDiff_coe.contMDiffOn (fun z hz => hz)
+    refine (hc.mono fun z hz => ?_).congr fun z _ => hdapp z
+    exact hsub (hdsrc z hz).2
+  refine ⟨{ chart := d
+            mem_source := ⟨hpe, by change e p ∈ Metric.ball (0 : ℂ) ρ; rw [hep]; exact Metric.mem_ball_self hρ⟩
+            center := by rw [hdapp, h0]
+            radius := ρ
+            positive := hρ
+            target := Set.inter_eq_right.mpr hρb
+            holomorphic := hhol
+            inverse_holomorphic := liftGerm_curve_inverse baseAtlas
+              ⟨complexCharts, by infer_instance⟩ d hhol }, ψ₀.symm, ?_, ?_, ?_, ?_⟩
+  · have hdiff : DifferentiableOn ℂ ψ₀.symm ψ₀.target := hinv.differentiableOn one_ne_zero
+    have h0' : (0 : ℂ) ∈ ψ₀.target := h0t.1
+    exact hdiff.analyticAt (ψ₀.open_target.mem_nhds h0')
+  · have : ψ₀ (p : ℂ) = 0 := by rw [hψ₀]; exact h0
+    rw [← this, ψ₀.left_inv hp₀]
+  · intro z hz
+    refine ⟨hdapp z, ?_⟩
+    exact (hball (hsub (hdsrc z hz).2)).2.1
+  · intro w hw
+    have hwt : w ∈ e.target := hρb (by simpa [d] using hw.2)
+    change ((e₀.symm (ψ₀.symm w) : UpperHalfPlane) : ℂ) = ψ₀.symm w
+    have hm : ψ₀.symm w ∈ Set.range ((↑) : UpperHalfPlane → ℂ) := by
+      have h1 : ψ₀.symm w ∈ ψ₀.source := ψ₀.map_target hwt.1
+      exact ⟨⟨ψ₀.symm w, hDH _ (hsub h1)⟩, rfl⟩
+    exact UpperHalfPlane.isOpenEmbedding_coe.toOpenPartialHomeomorph_right_inv _ hm
+
+private theorem coarse_analytic (z : UpperHalfPlane) :
+    AnalyticAt ℂ (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w)) (z : ℂ) :=
+  (UpperHalfPlane.mdifferentiable_iff.mp
+    (nativeCoarseCoordinate_holomorphic.mdifferentiable one_ne_zero)).analyticAt
+    (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds z.im_pos)
+
+/-- At a point where the coarse coordinate has local order `m` and a group element fixes the
+point with primitive derivative `ξ`, there is a centered chart in which the coarse coordinate is
+`w ↦ w^m` and the element is the rotation `w ↦ ξ w`. -/
+private theorem power_chart (p : UpperHalfPlane) (m : ℕ) (hm : 0 < m) (s : Center.Native.Γ)
+    (hs : s • p = p) (A : ℂ → ℂ) (hA : ∀ z : UpperHalfPlane, ((s • z : UpperHalfPlane) : ℂ) = A z)
+    (hAa : AnalyticAt ℂ A p) (ξ : ℂ) (hAd : deriv A p = ξ)
+    (hord : analyticOrderAt (fun w : ℂ => coarse (UpperHalfPlane.ofComplex w) - coarse p) p = m) :
+    ∃ c : CenteredCurveChart baseAtlas p,
+      (fun w => coarse (c.chart.symm w) - coarse p) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^m) ∧
+      (fun w => c.chart (s • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ * w) ∧
+      ∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ 0 ∧ ψ 0 = p ∧
+        ∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w := by
+  set F : ℂ → ℂ := fun w => coarse (UpperHalfPlane.ofComplex ((p : ℂ) + w)) - coarse p
+  have hsh : AnalyticAt ℂ (fun w : ℂ => (p : ℂ) + w) 0 := analyticAt_const.add analyticAt_id
+  have hshd : deriv (fun w : ℂ => (p : ℂ) + w) 0 ≠ 0 := by
+    rw [deriv_const_add, deriv_id'']; exact one_ne_zero
+  have hFa : AnalyticAt ℂ F 0 := by
+    have := (coarse_analytic p).sub (analyticAt_const (v := coarse p))
+    exact this.comp_of_eq hsh (by simp)
+  have hFo : analyticOrderAt F 0 = m := by
+    have := analyticOrderAt_comp_of_deriv_ne_zero
+      (f := fun w : ℂ => coarse (UpperHalfPlane.ofComplex w) - coarse p) hsh hshd
+    rw [add_zero] at this
+    rw [← hord, ← this]
+    rfl
+  obtain ⟨G, hGa, hG0, hGd, hFG⟩ := liftGerm_analytic_power_normal_form hFa m hm hFo
+  set φ : ℂ → ℂ := fun z => G (z - p)
+  have hsub : AnalyticAt ℂ (fun z : ℂ => z - p) p := analyticAt_id.sub analyticAt_const
+  have hφa : AnalyticAt ℂ φ p := hGa.comp_of_eq hsub (by simp)
+  have hφ0 : φ p = 0 := by simp [φ, hG0]
+  have hφd : deriv φ p ≠ 0 := by
+    change deriv (fun z => G (z - p)) p ≠ 0
+    rw [deriv_comp_sub_const, sub_self]; exact hGd
+  have hT : Tendsto (fun z : ℂ => z - p) (𝓝 (p : ℂ)) (𝓝 0) := by
+    simpa using (continuous_sub_right (p : ℂ)).tendsto (p : ℂ)
+  set U' : Set ℂ := {z | F (z - p) = G (z - p)^m}
+  have hU' : U' ∈ 𝓝 (p : ℂ) := hT.eventually hFG
+  have hAT : Tendsto A (𝓝 (p : ℂ)) (𝓝 (p : ℂ)) := by
+    have := hAa.continuousAt.tendsto
+    rwa [show A p = p by rw [← hA p, hs]] at this
+  obtain ⟨c, ψ, hψa, hψ0, hcφ, hcψ⟩ := upper_chart p φ hφa hφ0 hφd (U' ∩ A ⁻¹' U')
+    (Filter.inter_mem hU' (hAT hU'))
+  have htgt : c.chart.target ∈ 𝓝 (0 : ℂ) := by
+    rw [c.target]; exact Metric.ball_mem_nhds 0 c.positive
+  have hsymm0 : c.chart.symm 0 = p := by
+    rw [← c.center, c.chart.left_inv c.mem_source]
+  have hcoarse (y : UpperHalfPlane) : F ((y : ℂ) - p) = coarse y - coarse p := by
+    simp [F, UpperHalfPlane.ofComplex_apply]
+  -- the power identity
+  have hpow : ∀ w ∈ c.chart.target, coarse (c.chart.symm w) - coarse p = w^m := by
+    intro w hw
+    have hy := c.chart.map_target hw
+    obtain ⟨hcy, hyU⟩ := hcφ _ hy
+    rw [← hcoarse, hyU.1]
+    change φ (c.chart.symm w : ℂ) ^ m = w ^ m
+    rw [← hcy, c.chart.right_inv hw]
+  refine ⟨c, Filter.eventually_of_mem htgt hpow, ?_, ψ, hψa, hψ0, hcψ⟩
+  -- the rotation
+  have hcont : ContinuousAt (fun w => s • c.chart.symm w) 0 :=
+    (continuous_const_smul s).continuousAt.comp
+      (c.chart.continuousAt_symm (by rw [c.target]; exact Metric.mem_ball_self c.positive))
+  have hsrc : ∀ᶠ w in 𝓝 (0 : ℂ), s • c.chart.symm w ∈ c.chart.source := by
+    apply hcont.preimage_mem_nhds
+    simp only [hsymm0, hs]
+    exact c.chart.open_source.mem_nhds c.mem_source
+  set ρ : ℂ → ℂ := fun w => φ (A (ψ w))
+  have hρa : AnalyticAt ℂ ρ 0 := by
+    have h1 : AnalyticAt ℂ A (ψ 0) := by rw [hψ0]; exact hAa
+    have h2 : AnalyticAt ℂ φ (A (ψ 0)) := by rw [hψ0, ← hA p, hs]; exact hφa
+    exact h2.comp (f := A ∘ ψ) (h1.comp hψa)
+  have hρeq : (fun w => c.chart (s • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] ρ := by
+    filter_upwards [hsrc, htgt] with w hw hwt
+    rw [(hcφ _ hw).1, hA, hcψ w hwt]
+  have hρpow : ∀ᶠ w in 𝓝 (0 : ℂ), ρ w ^ m = (id w) ^ m := by
+    filter_upwards [hsrc, htgt] with w hw hwt
+    have hy := c.chart.map_target hwt
+    obtain ⟨_, hyU⟩ := hcφ _ hy
+    have hAU : A (c.chart.symm w : ℂ) ∈ U' := hyU.2
+    change G (A (ψ w) - p)^m = w^m
+    rw [← hcψ w hwt, ← hAU, ← hA, hcoarse]
+    change nativeCoarseCoordinate (s • _) - nativeCoarseCoordinate p = _
+    rw [nativeCoarseCoordinate_invariant]
+    exact hpow w hwt
+  have hζ := Complex.isPrimitiveRoot_exp m hm.ne'
+  obtain ⟨j, hj⟩ := liftGerm_analytic_equal_powers hm hζ hρa analyticAt_id hρpow
+  -- identify the root through the derivative
+  have hφψ : (φ ∘ ψ) =ᶠ[𝓝 (0 : ℂ)] id := by
+    filter_upwards [htgt] with w hwt
+    have hy := c.chart.map_target hwt
+    change φ (ψ w) = w
+    rw [← hcψ w hwt, ← (hcφ _ hy).1, c.chart.right_inv hwt]
+  have hφd' : DifferentiableAt ℂ φ (ψ 0) := by rw [hψ0]; exact hφa.differentiableAt
+  have hprod : deriv φ (ψ 0) * deriv ψ 0 = 1 := by
+    have := (hφd'.hasDerivAt.comp 0 hψa.differentiableAt.hasDerivAt).deriv
+    rw [← this, hφψ.deriv_eq, deriv_id]
+  have hdρ : deriv ρ 0 = ξ := by
+    have hAd' : DifferentiableAt ℂ A (ψ 0) := by rw [hψ0]; exact hAa.differentiableAt
+    have hφd'' : DifferentiableAt ℂ φ (A (ψ 0)) := by
+      rw [hψ0, ← hA p, hs]; exact hφa.differentiableAt
+    have h := (hφd''.hasDerivAt.comp 0 (hAd'.hasDerivAt.comp 0 hψa.differentiableAt.hasDerivAt)).deriv
+    change deriv (φ ∘ A ∘ ψ) 0 = ξ
+    rw [h]
+    have hAψ : A (ψ 0) = ψ 0 := by rw [hψ0, ← hA p, hs]
+    rw [hAψ, hψ0, hAd] at *
+    rw [hψ0] at hprod
+    linear_combination ξ * hprod
+  have hdj : deriv ρ 0 = Complex.exp (2 * Real.pi * Complex.I / m) ^ (j : ℕ) := by
+    rw [hj.deriv_eq]
+    have := ((hasDerivAt_id (0 : ℂ)).const_mul
+      (Complex.exp (2 * Real.pi * Complex.I / m) ^ (j : ℕ))).deriv
+    simp only [mul_one] at this
+    exact this
+  rw [hdρ] at hdj
+  filter_upwards [hρeq, hj] with w h1 h2
+  rw [h1, h2, ← hdj]
+  rfl
+
+/-- Transport of a centered chart by an element of the group. -/
+private theorem transport_chart (p : UpperHalfPlane) (g : Center.Native.Γ)
+    (c : CenteredCurveChart baseAtlas p) :
+    ∃ c' : CenteredCurveChart baseAtlas (g • p),
+      (∀ w, c'.chart.symm w = g • c.chart.symm w) ∧ ∀ z, c'.chart z = c.chart (g⁻¹ • z) := by
+  have hhol (h : Center.Native.Γ) :
+      Hol baseAtlas.charts baseAtlas.charts (Center.Native.baseAction h) :=
+    nativeTriangle.holomorphic h
+  let e := (Center.Native.baseAction g⁻¹).toOpenPartialHomeomorph.trans c.chart
+  have hsymm : ∀ w, e.symm w = g • c.chart.symm w := by
+    intro w
+    change (Center.Native.baseAction g⁻¹).symm (c.chart.symm w) = _
+    rw [map_inv]
+    rfl
+  have he : HolOn baseAtlas.charts complexCharts e e.source := by
+    change ContMDiffOn _ _ 1 (c.chart ∘ Center.Native.baseAction g⁻¹) e.source
+    exact (c.holomorphic : ContMDiffOn _ _ 1 c.chart c.chart.source).comp
+      ((hhol g⁻¹).contMDiffOn) (fun z hz => hz.2)
+  refine ⟨{ chart := e
+            mem_source := ⟨trivial, by
+              change (g⁻¹ • g • p) ∈ c.chart.source
+              rw [inv_smul_smul]; exact c.mem_source⟩
+            center := by
+              change c.chart (g⁻¹ • g • p) = 0
+              rw [inv_smul_smul]; exact c.center
+            radius := c.radius
+            positive := c.positive
+            target := by
+              rw [← c.target]
+              ext w
+              simp [e]
+            holomorphic := he
+            inverse_holomorphic := liftGerm_curve_inverse baseAtlas
+              ⟨complexCharts, by infer_instance⟩ e he }, hsymm, fun z => rfl⟩
+
+private theorem first_chart : ∃ c : CenteredCurveChart baseAtlas nativeFirstPoint,
+    (fun w => coarse (c.chart.symm w) - coarse nativeFirstPoint) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^3) ∧
+    (fun w => c.chart (Center.Native.a₁ • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)]
+      (fun w => Complex.exp (2*Real.pi*Complex.I/3) * w) ∧
+      ∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ 0 ∧ ψ 0 = nativeFirstPoint ∧
+        ∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w := by
+  have hd := Center.Native.c₁_sub_coe_ne nativeFirstPoint
+  simp only [Center.Native.c₁, Complex.ofReal_add, Complex.ofReal_one] at hd
+  have hA : AnalyticAt ℂ nativeFirstMobius nativeFirstPoint :=
+    (analyticAt_const.mul (analyticAt_id.add analyticAt_const)).div
+      (analyticAt_const.sub analyticAt_id) hd
+  have hord := (nativeCoarseCoordinate_elliptic_orders nativeFirstPoint).1
+    nativeCoarseCoordinate_values.1
+  change analyticOrderAt (fun w : ℂ => nativeCoarseCoordinate (UpperHalfPlane.ofComplex w) -
+    nativeCoarseCoordinate nativeFirstPoint) (nativeFirstPoint : ℂ) = 3 at hord
+  exact power_chart nativeFirstPoint 3 (by norm_num) Center.Native.a₁
+    native_fixed_point_characters.1 nativeFirstMobius (fun z => (native_generator_formulas z).1)
+    hA _ native_fixed_point_characters.2.2.1 (by exact_mod_cast hord)
+
+private theorem second_chart : ∃ c : CenteredCurveChart baseAtlas nativeSecondPoint,
+    (fun w => coarse (c.chart.symm w) - coarse nativeSecondPoint) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^4) ∧
+    (fun w => c.chart (Center.Native.a₂ • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)]
+      (fun w => Complex.I * w) ∧
+      ∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ 0 ∧ ψ 0 = nativeSecondPoint ∧
+        ∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w := by
+  have hd := Center.Native.one_sub_coe_ne nativeSecondPoint
+  have hA : AnalyticAt ℂ nativeSecondMobius nativeSecondPoint :=
+    (analyticAt_id.add analyticAt_const).div (analyticAt_const.sub analyticAt_id) hd
+  have hord := (nativeCoarseCoordinate_elliptic_orders nativeSecondPoint).2
+    nativeCoarseCoordinate_values.2
+  change analyticOrderAt (fun w : ℂ => nativeCoarseCoordinate (UpperHalfPlane.ofComplex w) -
+    nativeCoarseCoordinate nativeSecondPoint) (nativeSecondPoint : ℂ) = 4 at hord
+  exact power_chart nativeSecondPoint 4 (by norm_num) Center.Native.a₂
+    native_fixed_point_characters.2.1 nativeSecondMobius (fun z => (native_generator_formulas z).2.1)
+    hA _ native_fixed_point_characters.2.2.2 (by exact_mod_cast hord)
+
+private theorem regular_chart (x : UpperHalfPlane) (h0 : coarse x ≠ 0) (h1 : coarse x ≠ 1) :
+    ∃ c : CenteredCurveChart baseAtlas x,
+    (fun w => coarse (c.chart.symm w) - coarse x) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^1) ∧
+    (fun w => c.chart ((1 : Center.Native.Γ) • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)]
+      (fun w => 1 * w) ∧
+      ∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ 0 ∧ ψ 0 = x ∧
+        ∀ w ∈ c.chart.target, (c.chart.symm w : ℂ) = ψ w := by
+  have hord := (triangleCoordinate_orders nativeTriangle).2.2 x h0 h1
+  change analyticOrderAt (fun w : ℂ => nativeCoarseCoordinate (UpperHalfPlane.ofComplex w) -
+    nativeCoarseCoordinate x) (x : ℂ) = 1 at hord
+  exact power_chart x 1 one_pos 1 (one_smul _ _) id (fun z => by simp) analyticAt_id 1
+    (deriv_id _) (by exact_mod_cast hord)
+
+private theorem local_power_at (x : UpperHalfPlane) : ∃ (c : CenteredCurveChart baseAtlas x) (m : ℕ),
+    0 < m ∧ (coarse x ∉ ({0,1} : Finset ℂ) → m = 1) ∧
+    (fun w => coarse (c.chart.symm w)-coarse x) =ᶠ[𝓝 (0 : ℂ)] (fun w => w^m) ∧
+    ∃ ξ : ℂ, IsPrimitiveRoot ξ m ∧ ∃ g : Center.Native.Γ, g • x = x ∧
+      (fun w => c.chart (g • c.chart.symm w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => ξ*w) := by
+  by_cases h0 : coarse x = 0
+  · obtain ⟨g, rfl⟩ := (coarse_orbits nativeFirstPoint x).mp
+      (nativeCoarseCoordinate_values.1.trans h0.symm)
+    obtain ⟨c, hpow, hrot, -⟩ := first_chart
+    obtain ⟨c', hc's, hc'⟩ := transport_chart nativeFirstPoint g c
+    refine ⟨c', 3, by norm_num, fun h => absurd (by simp [h0]) h, ?_,
+      Complex.exp (2*Real.pi*Complex.I/3), by exact_mod_cast Complex.isPrimitiveRoot_exp 3 (by norm_num),
+      g * Center.Native.a₁ * g⁻¹, ?_, ?_⟩
+    · filter_upwards [hpow] with w hw
+      rw [hc's]
+      change nativeCoarseCoordinate (g • _) - nativeCoarseCoordinate (g • _) = _
+      rw [nativeCoarseCoordinate_invariant, nativeCoarseCoordinate_invariant]
+      exact hw
+    · rw [mul_smul, mul_smul, inv_smul_smul, native_fixed_point_characters.1]
+    · filter_upwards [hrot] with w hw
+      rw [hc's, hc', mul_smul, mul_smul, inv_smul_smul, inv_smul_smul]
+      exact hw
+  by_cases h1 : coarse x = 1
+  · obtain ⟨g, rfl⟩ := (coarse_orbits nativeSecondPoint x).mp
+      (nativeCoarseCoordinate_values.2.trans h1.symm)
+    obtain ⟨c, hpow, hrot, -⟩ := second_chart
+    obtain ⟨c', hc's, hc'⟩ := transport_chart nativeSecondPoint g c
+    refine ⟨c', 4, by norm_num, fun h => absurd (by simp [h1]) h, ?_,
+      Complex.I, Complex.isPrimitiveRoot_I, g * Center.Native.a₂ * g⁻¹, ?_, ?_⟩
+    · filter_upwards [hpow] with w hw
+      rw [hc's]
+      change nativeCoarseCoordinate (g • _) - nativeCoarseCoordinate (g • _) = _
+      rw [nativeCoarseCoordinate_invariant, nativeCoarseCoordinate_invariant]
+      exact hw
+    · rw [mul_smul, mul_smul, inv_smul_smul, native_fixed_point_characters.2.1]
+    · filter_upwards [hrot] with w hw
+      rw [hc's, hc', mul_smul, mul_smul, inv_smul_smul, inv_smul_smul]
+      exact hw
+  obtain ⟨c, hpow, hrot, -⟩ := regular_chart x h0 h1
+  exact ⟨c, 1, one_pos, fun _ => rfl, hpow, 1, IsPrimitiveRoot.one, 1, one_smul _ _, hrot⟩
+
+/-- The native base is an analytic quotient over the plane: the coarse coordinate identifies the
+orbit space with `ℂ`, and has power charts at every point. -/
+def nativeQuotient : ComplexGeometry.AnalyticSphereQuotient UpperHalfPlane baseAtlas Center.Native.Γ := by
+  exact { coordinate := coarse
+          holomorphic := nativeCoarseCoordinate_holomorphic
+          punctures := ∅
+          range_coordinate := by
+            rw [Finset.coe_empty, Set.compl_empty]
+            exact coarse_surjective.range_eq
+          orbits := coarse_orbits
+          action_holomorphic := fun g => nativeTriangle.holomorphic g
+          branchValues := {0,1}
+          local_power := local_power_at }
+
+/-- The coordinate of the native quotient is the coarse coordinate. -/
+theorem nativeQuotient_coordinate : nativeQuotient.coordinate = coarse := rfl
+
+/-- The native quotient has no finite punctures, branch values `0` and `1`, attained at the two
+elliptic points. -/
+theorem nativeQuotient_marking : nativeQuotient.punctures = ∅ ∧ nativeQuotient.branchValues = {0,1} ∧
+    coarse nativeFirstPoint = 0 ∧ coarse nativeSecondPoint = 1 :=
+  ⟨rfl, rfl, nativeCoarseCoordinate_values.1, nativeCoarseCoordinate_values.2⟩
+
+/-- The scalar period satisfies the scalar lift condition. -/
+theorem scalar_input : ScalarLiftCondition period := scalarLift_spec
+
+private theorem period_regular_multiplicity (z : UpperHalfPlane) (h0 : coarse z ≠ 0)
+    (h1 : coarse z ≠ 1) :
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ period z = 1 := by
+  let f : UpperHalfPlane → LowerHalfPlane := fun w => ⟨scalarLift w,scalarLift_spec.2.1 w⟩
+  have hf := hol_lowerHalfPlane_of_im_neg scalarLift scalarLift_spec.1 scalarLift_spec.2.1
+  have hc : modularCoordinate ∘ f = nativeCoarseCoordinate :=
+    funext fun w => scalarLift_spec.2.2.1 w _
+  have hmul := curveMultiplicity_comp baseAtlas lowerAtlas ⟨complexCharts,by infer_instance⟩
+    f modularCoordinate hf modularCoordinate_holomorphic z
+  rw [hc,lowerAtlas_curveMultiplicity] at hmul
+  change curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ nativeCoarseCoordinate z =
+    curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate (f z) *
+      curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ scalarLift z at hmul
+  have hc0 : modularCoordinate (f z) ≠ 0 := fun h => h0 ((congrFun hc z).symm.trans h)
+  have hc1 : modularCoordinate (f z) ≠ 1 := fun h => h1 ((congrFun hc z).symm.trans h)
+  have hmod : curveMultiplicity lowerAtlas ⟨complexCharts,by infer_instance⟩ modularCoordinate
+      (f z) = 1 := by
+    change curveMultiplicity lowerAtlas _
+      (fun w => triangleCoordinate modularTriangle (lowerToUpper w)) (f z) = 1
+    rw [modularMultiplicity_neg]
+    exact (triangleCoordinate_orders modularTriangle).2.2 _ hc0 hc1
+  have hnat : curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩
+      nativeCoarseCoordinate z = 1 := (triangleCoordinate_orders nativeTriangle).2.2 z h0 h1
+  rw [hnat,hmod,one_mul] at hmul
+  exact hmul.symm
+
+/-- Values and local orders of the scalar period and of the coarse coordinate at the elliptic
+points, and their unramifiedness elsewhere. -/
+theorem scalar_finite_input :
+    period nativeFirstPoint = (1-Complex.I*Real.sqrt 3)/2 ∧ period nativeSecondPoint = -Complex.I ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ period nativeFirstPoint = 1 ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ period nativeSecondPoint = 2 ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ coarse nativeFirstPoint = 3 ∧
+    curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ coarse nativeSecondPoint = 4 ∧
+    ∀ z, coarse z ≠ 0 → coarse z ≠ 1 →
+      curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ period z = 1 ∧
+      curveMultiplicity baseAtlas ⟨complexCharts,by infer_instance⟩ coarse z = 1 := by
+  obtain ⟨h1, h2, h3, h4⟩ := scalarLift_finite_marking
+  refine ⟨by rw [period, h1]; rfl, h2, h3, h4,
+    (nativeCoarseCoordinate_elliptic_orders nativeFirstPoint).1 nativeCoarseCoordinate_values.1,
+    (nativeCoarseCoordinate_elliptic_orders nativeSecondPoint).2 nativeCoarseCoordinate_values.2,
+    fun z h0 h1 => ⟨period_regular_multiplicity z h0 h1,
+      (triangleCoordinate_orders nativeTriangle).2.2 z h0 h1⟩⟩
+
+/-- Expansion data of the coarse coordinate and of the scalar period at the cusp. -/
+structure ScalarCuspData where
+  radius : ℝ
+  radius_pos : 0 < radius
+  height : ℝ
+  leading : ℂ
+  leading_ne_zero : leading ≠ 0
+  h : ℂ → ℂ
+  tail : ℂ → ℂ
+  unit : ℂ → ℂ
+  h_analytic : AnalyticOnNhd ℂ h (Metric.ball 0 radius)
+  tail_analytic : AnalyticOnNhd ℂ tail (Metric.ball 0 radius)
+  unit_analytic : AnalyticOnNhd ℂ unit (Metric.ball 0 radius)
+  unit_ne_zero : unit 0 ≠ 0
+  expansion : ∀ z, height < (cuspParameter z).im →
+    ‖cuspExponential z‖ < radius ∧
+    coarse z = leading / cuspExponential z + tail (cuspExponential z) ∧
+    period z = -cuspParameter z+h (cuspExponential z) ∧
+    JacobiTheta.nome (-period z) = cuspExponential z*unit (cuspExponential z)
+
+/-- Cusp expansion data exist. -/
+theorem scalarCuspData_exists : Nonempty ScalarCuspData := by
+  obtain ⟨εu,Yu,hεu,_,u,hu,hu0,hH⟩ := triangleCoordinate_primitive_pole nativeTriangle
+  obtain ⟨εh,Yh,hεh,h,v,hh,hv,hv0,hτ⟩ := scalarLift_cusp
+  have huA : AnalyticAt ℂ u 0 := hu 0 (by simpa using hεu)
+  obtain ⟨δ, hδ, hδb⟩ := Metric.eventually_nhds_iff_ball.mp
+    (huA.eventually_analyticAt.and (huA.continuousAt.eventually_ne hu0))
+  set r := min δ εh
+  have hr : 0 < r := lt_min hδ hεh
+  obtain ⟨Yr, -, hYr⟩ := triangleCusp_exponential_small nativeTriangle hr
+  set T : ℂ → ℂ := dslope (fun q => (u q)⁻¹) 0
+  have hinvd : DifferentiableOn ℂ (fun q => (u q)⁻¹) (Metric.ball 0 r) := fun q hq =>
+    ((hδb q (Metric.ball_subset_ball (min_le_left _ _) hq)).1.differentiableAt.inv
+      (hδb q (Metric.ball_subset_ball (min_le_left _ _) hq)).2).differentiableWithinAt
+  have hT : AnalyticOnNhd ℂ T (Metric.ball 0 r) :=
+    ((Complex.differentiableOn_dslope (Metric.ball_mem_nhds 0 hr)).mpr hinvd).analyticOnNhd
+      Metric.isOpen_ball
+  refine ⟨{ radius := r
+            radius_pos := hr
+            height := max Yu (max Yh Yr)
+            leading := (u 0)⁻¹
+            leading_ne_zero := inv_ne_zero hu0
+            h := h
+            tail := T
+            unit := v
+            h_analytic := hh.mono (Metric.ball_subset_ball (min_le_right _ _))
+            tail_analytic := hT
+            unit_analytic := hv.mono (Metric.ball_subset_ball (min_le_right _ _))
+            unit_ne_zero := hv0
+            expansion := ?_ }⟩
+  intro z hz
+  have hzu : Yu < (cuspParameter z).im := (le_max_left _ _).trans_lt hz
+  have hzh : Yh < (cuspParameter z).im := (le_trans (le_max_left _ _) (le_max_right _ _)).trans_lt hz
+  have hzr : Yr < (cuspParameter z).im := (le_trans (le_max_right _ _) (le_max_right _ _)).trans_lt hz
+  have hq : cuspExponential z ≠ 0 := Complex.exp_ne_zero _
+  have hqr : ‖cuspExponential z‖ < r := hYr z hzr
+  obtain ⟨-, hτ1, hτ2⟩ := hτ z hzh
+  refine ⟨hqr, ?_, hτ1, ?_⟩
+  · have he := (hH z hzu).2
+    change (nativeCoarseCoordinate z)⁻¹ = cuspExponential z * u (cuspExponential z) at he
+    have hun : u (cuspExponential z) ≠ 0 :=
+      (hδb _ (by simpa using hqr.trans_le (min_le_left _ _))).2
+    have hTq : T (cuspExponential z) =
+        ((u (cuspExponential z))⁻¹ - (u 0)⁻¹) / cuspExponential z := by
+      simp only [T, dslope_of_ne _ hq, slope, sub_zero, vsub_eq_sub, smul_eq_mul]
+      ring
+    change nativeCoarseCoordinate z = _
+    rw [hTq, ← inv_inv (nativeCoarseCoordinate z), he]
+    field_simp
+    ring
+  · change Complex.exp (2*Real.pi*Complex.I*(-scalarLift z)) = _
+    rw [← hτ2]
+    congr 1
+    ring
+
+/-- A chosen expansion of the coarse coordinate and the scalar period at the cusp. -/
+def scalarCuspData : ScalarCuspData := Classical.choice scalarCuspData_exists
+
+end Center.Native.ThetaRecognition
+
+end
