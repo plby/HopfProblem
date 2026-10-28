@@ -15,11 +15,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N05: `84d50c8c`, 4 outputs.
 - C5-N06: `347f7b5c`, 4 outputs.
 - C5-N07: `26f73815`, 36 outputs.
-- - (hygiene) `atlas_real_smooth` now uses `ComplexManifold.induced_real_isManifold`: commit "Use the existing real structure of a complex atlas".
+- - (hygiene) `atlas_real_smooth` now uses `ComplexManifold.induced_real_isManifold`: `40237e16`.
+- C5-N08: this commit ("Exact exponential uniformization of the punctured filled quotient"), 3 outputs.
 
 ## Next
 
-- C5-N08, then ledger order.
+- C5-N09 (adoption: all outputs landed by C3; verify types), then C5-N10.
 
 ## Blocked / waiting
 

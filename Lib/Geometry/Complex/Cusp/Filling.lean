@@ -204,82 +204,89 @@ private theorem zpow_sum_ne {x : ℂ} (hx : x ≠ 0) {κ : Type*} (s : Finset κ
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, zpow_add₀ hx, ih]
 
 /-- A cone of full dimension. -/
-private def IsMaximal (P : PeriodicFan g ι) (i : ι) : Prop := (P.fan.cone i).dimension=g+1
+def IsMaximalCone (P : PeriodicFan g ι) (i : ι) : Prop := (P.fan.cone i).dimension=g+1
 
-private theorem mem_smoothChartOpen_maximal (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+/-- Every coordinate vector lies in the chart domain of a maximal cone. -/
+theorem mem_smoothChartOpen_of_maximal (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (z : Fin (g+1) → ℂ) : z ∈ (P.fan.cone i).smoothChartOpen := by
   intro k hk
   exfalso
   have := k.isLt
-  unfold IsMaximal at hi
+  unfold IsMaximalCone at hi
   omega
 
 /-- The character point of a maximal cone with chart coordinates `z`. -/
-private def maxPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i) (z : Fin (g+1) → ℂ) :
+def maximalChartPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i) (z : Fin (g+1) → ℂ) :
     (P.fan.cone i).characterPoint :=
-  (P.fan.cone i).characterOfCoordinates ⟨z, mem_smoothChartOpen_maximal P hi z⟩
+  (P.fan.cone i).characterOfCoordinates ⟨z, mem_smoothChartOpen_of_maximal P hi z⟩
 
-private theorem maxPoint_apply (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+/-- The characters of a maximal chart point are monomials in its coordinates. -/
+theorem maximalChartPoint_apply (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (z : Fin (g+1) → ℂ) (m : (P.fan.cone i).characterMonoid) :
-    maxPoint P hi z (Multiplicative.ofAdd m) = ∏ k, z k ^ dotProduct m.val ((P.fan.cone i).basis k) :=
+    maximalChartPoint P hi z (Multiplicative.ofAdd m) = ∏ k, z k ^ dotProduct m.val ((P.fan.cone i).basis k) :=
   rfl
 
-private theorem coords_maxPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
-    (z : Fin (g+1) → ℂ) : ((P.fan.cone i).coordinateHomeomorph (maxPoint P hi z)).val = z :=
+/-- The coordinates of the maximal chart point with coordinates `z` are `z`. -/
+theorem coordinates_maximalChartPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
+    (z : Fin (g+1) → ℂ) : ((P.fan.cone i).coordinateHomeomorph (maximalChartPoint P hi z)).val = z :=
   congrArg Subtype.val ((P.fan.cone i).coordinates_character ⟨z, _⟩)
 
-private theorem maxPoint_coords (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+/-- A character point of a maximal cone is the chart point of its coordinates. -/
+theorem maximalChartPoint_coordinates (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (p : (P.fan.cone i).characterPoint) :
-    maxPoint P hi ((P.fan.cone i).coordinateHomeomorph p).val = p :=
+    maximalChartPoint P hi ((P.fan.cone i).coordinateHomeomorph p).val = p :=
   (P.fan.cone i).character_coordinates p
 
-private theorem basis_last (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i) (k : Fin (g+1)) :
+/-- The rays of a maximal cone lie at height one. -/
+theorem maximal_basis_last (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i) (k : Fin (g+1)) :
     (P.fan.cone i).basis k (Fin.last g) = 1 :=
-  P.heightOne i k (by unfold IsMaximal at hi; omega)
+  P.heightOne i k (by unfold IsMaximalCone at hi; omega)
 
 /-- In a maximal chart the height is the product of the coordinates. -/
-private theorem toricHeight_maxPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+theorem toricHeight_maximalChartPoint (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (z : Fin (g+1) → ℂ) :
-    toricHeight P.fan P.heightOne (toricChartMap P.fan i (maxPoint P hi z)) = ∏ k, z k := by
-  rw [toricHeight_chart, maxPoint_apply]
+    toricHeight P.fan P.heightOne (toricChartMap P.fan i (maximalChartPoint P hi z)) = ∏ k, z k := by
+  rw [toricHeight_chart, maximalChartPoint_apply]
   refine Finset.prod_congr rfl fun k _ => ?_
   have : dotProduct (heightCharacter g) ((P.fan.cone i).basis k) = 1 := by
-    simp [heightCharacter, dotProduct, Pi.single_apply, basis_last P hi k]
+    simp [heightCharacter, dotProduct, Pi.single_apply, maximal_basis_last P hi k]
   rw [this, zpow_one]
 
 /-- Every point of the toric space lies in a maximal chart. -/
-private theorem exists_maxPoint (P : PeriodicFan g ι) (x : ToricFanSpace P.fan) :
-    ∃ i, ∃ hi : IsMaximal P i, ∃ z, toricChartMap P.fan i (maxPoint P hi z) = x := by
+theorem exists_maximalChartPoint (P : PeriodicFan g ι) (x : ToricFanSpace P.fan) :
+    ∃ i, ∃ hi : IsMaximalCone P i, ∃ z, toricChartMap P.fan i (maximalChartPoint P hi z) = x := by
   obtain ⟨i₀, p₀, rfl⟩ := toricChartMap_surjective P.fan x
   obtain ⟨j, hj, hface⟩ := P.pure i₀
-  have hj : IsMaximal P j := hj
+  have hj : IsMaximalCone P j := hj
   refine ⟨j, hj, ((P.fan.cone j).coordinateHomeomorph
     ((P.fan.cone i₀).faceEmbedding (P.fan.cone j) hface p₀)).val, ?_⟩
-  rw [maxPoint_coords]
+  rw [maximalChartPoint_coordinates]
   have h := toricChartMap_overlap P.fan j i₀ i₀ hface (SmoothCone.IsFace.refl _) p₀
   rwa [SmoothCone.faceEmbedding_refl] at h
 
 /-- The dense-torus coordinates `(u, q)` of a maximal chart point with nonzero coordinates. -/
-private def torusOf (P : PeriodicFan g ι) (i : ι) (z : Fin (g+1) → ℂ) : (Fin g → ℂ) × ℂ :=
+def maximalTorusCoordinates (P : PeriodicFan g ι) (i : ι) (z : Fin (g+1) → ℂ) : (Fin g → ℂ) × ℂ :=
   (fun l => ∏ k, z k ^ (P.fan.cone i).basis k l.castSucc, ∏ k, z k)
 
-private theorem maxPoint_characters (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+/-- A maximal chart point with nonzero coordinates has the dense-torus characters of its torus
+coordinates. -/
+theorem maximalChartPoint_characters (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     {z : Fin (g+1) → ℂ} (hz : ∀ k, z k ≠ 0) (m : (P.fan.cone i).characterMonoid) :
-    maxPoint P hi z (Multiplicative.ofAdd m) =
-      (∏ l : Fin g, (torusOf P i z).1 l ^ m.val l.castSucc) * (torusOf P i z).2 ^ m.val (Fin.last g) := by
-  rw [maxPoint_apply]
-  simp only [torusOf, ← Finset.prod_zpow, ← zpow_mul]
+    maximalChartPoint P hi z (Multiplicative.ofAdd m) =
+      (∏ l : Fin g, (maximalTorusCoordinates P i z).1 l ^ m.val l.castSucc) * (maximalTorusCoordinates P i z).2 ^ m.val (Fin.last g) := by
+  rw [maximalChartPoint_apply]
+  simp only [maximalTorusCoordinates, ← Finset.prod_zpow, ← zpow_mul]
   rw [Finset.prod_comm, ← Finset.prod_mul_distrib]
   refine Finset.prod_congr rfl fun k _ => ?_
   rw [← zpow_sum_ne (hz k), ← zpow_add₀ (hz k)]
   congr 1
-  rw [dotProduct, Fin.sum_univ_castSucc, basis_last P hi k]
+  rw [dotProduct, Fin.sum_univ_castSucc, maximal_basis_last P hi k]
   simp only [mul_one]
   congr 1
   exact Finset.sum_congr rfl fun l _ => mul_comm _ _
 
 /-- The dense-torus characters determine the dense-torus coordinates. -/
-private theorem torus_unique (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i)
+theorem torusCharacters_unique (P : PeriodicFan g ι) {i : ι} (hi : IsMaximalCone P i)
     (x : (P.fan.cone i).characterPoint) {u u' : Fin g → ℂ} {q q' : ℂ} (hq : q ≠ 0)
     (h : ∀ m : (P.fan.cone i).characterMonoid, x (Multiplicative.ofAdd m) =
       (∏ l : Fin g, u l ^ m.val l.castSucc) * q ^ m.val (Fin.last g))
@@ -297,7 +304,7 @@ private theorem torus_unique (P : PeriodicFan g ι) {i : ι} (hi : IsMaximal P i
   let m := Pi.single l.castSucc 1 + N • heightCharacter g
   have hm : m ∈ (P.fan.cone i).characterMonoid := by
     intro k hk
-    have hb := basis_last P hi k
+    have hb := maximal_basis_last P hi k
     have hN : |(P.fan.cone i).basis k l.castSucc| ≤ N :=
       Finset.single_le_sum (f := fun k => |(P.fan.cone i).basis k l.castSucc|)
         (fun _ _ => abs_nonneg _) (Finset.mem_univ k)
@@ -349,10 +356,10 @@ private theorem log_norm_prod_zpow {κ : Type*} (s : Finset κ) (z : κ → ℂ)
 
 private theorem position_torusOf (P : PeriodicFan g ι) (i : ι) {z : Fin (g+1) → ℂ}
     (hz : ∀ k, z k ≠ 0) :
-    position (torusOf P i z) =
+    position (maximalTorusCoordinates P i z) =
       ∑ k, (Real.log ‖z k‖ / Real.log ‖∏ k, z k‖) • rayVec P i k := by
   funext l
-  simp only [position, torusOf, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, rayVec]
+  simp only [position, maximalTorusCoordinates, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, rayVec]
   rw [log_norm_prod_zpow _ _ hz, Finset.sum_div]
   refine Finset.sum_congr rfl fun k _ => ?_
   ring
@@ -361,7 +368,7 @@ private theorem position_torusOf (P : PeriodicFan g ι) (i : ι) {z : Fin (g+1) 
 private theorem position_bound (P : PeriodicFan g ι) (i : ι) {z : Fin (g+1) → ℂ}
     (hz : ∀ k, z k ≠ 0) {S ρ : ℝ} (hS1 : 1 ≤ S) (hS : ∀ k, ‖z k‖ ≤ S) (hρ0 : 0 < ρ) (hρ1 : ρ < 1)
     (hq : ‖∏ k, z k‖ < ρ) :
-    ‖position (torusOf P i z)‖ ≤
+    ‖position (maximalTorusCoordinates P i z)‖ ≤
       (1 + (g+1) * (Real.log S / -Real.log ρ)) * ∑ k, ‖rayVec P i k‖ := by
   set ℓ := Real.log ‖∏ k, z k‖
   have hq0 : 0 < ‖∏ k, z k‖ := norm_pos_iff.mpr (Finset.prod_ne_zero_iff.mpr fun k _ => hz k)
@@ -601,10 +608,10 @@ private theorem isOpen_chartBall (P : PeriodicFan g ι) (i : ι) (S : ℝ) :
       (P.fan.cone i).coordinateHomeomorph.continuous).norm continuous_const
 
 private theorem mem_chartBall (P : PeriodicFan g ι) (x : ToricFanSpace P.fan) :
-    ∃ i, IsMaximal P i ∧ ∃ n : ℕ, x ∈ chartBall P i (n+1) := by
-  obtain ⟨i, hi, z, rfl⟩ := exists_maxPoint P x
-  refine ⟨i, hi, ⌈‖z‖⌉₊, maxPoint P hi z, fun k => ?_, rfl⟩
-  rw [coords_maxPoint]
+    ∃ i, IsMaximalCone P i ∧ ∃ n : ℕ, x ∈ chartBall P i (n+1) := by
+  obtain ⟨i, hi, z, rfl⟩ := exists_maximalChartPoint P x
+  refine ⟨i, hi, ⌈‖z‖⌉₊, maximalChartPoint P hi z, fun k => ?_, rfl⟩
+  rw [coordinates_maximalChartPoint]
   calc ‖z k‖ ≤ ‖z‖ := norm_le_pi_norm z k
     _ ≤ ⌈‖z‖⌉₊ := Nat.le_ceil _
     _ < ⌈‖z‖⌉₊ + 1 := by linarith
@@ -615,7 +622,7 @@ private def ballBound (P : PeriodicFan g ι) (i : ι) (S ρ : ℝ) : ℝ :=
 
 /-- Finite returns between two maximal chart balls: a uniform bound on the translation. -/
 private theorem return_bound (P : PeriodicFan g ι) (C : Correction g) {ρ ε : ℝ}
-    (hR : RadiusBound P C ρ ε) {i j : ι} (hi : IsMaximal P i) (hj : IsMaximal P j)
+    (hR : RadiusBound P C ρ ε) {i j : ι} (hi : IsMaximalCone P i) (hj : IsMaximalCone P j)
     {S S' : ℝ} (hS : 1 ≤ S) (hS' : 1 ≤ S') {a : ℝ} (ha : a ∈ Set.Icc (-ε) (1+ε))
     {m : Fin g → ℤ} (x : ToricTube P.fan P.heightOne ρ) (hx : x.val ∈ chartBall P i S)
     (hy : (correctedToricAction P.fan P.heightOne P.block P.shears ρ
@@ -624,10 +631,10 @@ private theorem return_bound (P : PeriodicFan g ι) (C : Correction g) {ρ ε : 
   set T := correctedToricAction P.fan P.heightOne P.block P.shears ρ
     (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m
   -- an open set of chart coordinates realizing the return
-  let φ : (Fin (g+1) → ℂ) → ToricFanSpace P.fan := fun z => toricChartMap P.fan i (maxPoint P hi z)
+  let φ : (Fin (g+1) → ℂ) → ToricFanSpace P.fan := fun z => toricChartMap P.fan i (maximalChartPoint P hi z)
   have hφ : Continuous φ := (toricChartMap_continuous P.fan i).comp
     ((P.fan.cone i).coordinateHomeomorph.symm.continuous.comp
-      (continuous_id.subtype_mk fun z => mem_smoothChartOpen_maximal P hi z))
+      (continuous_id.subtype_mk fun z => mem_smoothChartOpen_of_maximal P hi z))
   let V : Set (ToricFanSpace P.fan) :=
     Subtype.val '' (T ⁻¹' (Subtype.val ⁻¹' chartBall P j S'))
   have hV : IsOpen V := by
@@ -646,7 +653,7 @@ private theorem return_bound (P : PeriodicFan g ι) (C : Correction g) {ρ ε : 
     obtain ⟨p, hp, hpx⟩ := hx
     refine ⟨((P.fan.cone i).coordinateHomeomorph p).val, hp, ?_⟩
     change φ _ ∈ V
-    simp only [φ, maxPoint_coords P hi]
+    simp only [φ, maximalChartPoint_coordinates P hi]
     exact ⟨x, hy, hpx.symm⟩
   obtain ⟨z, hzO, hz⟩ := (dense_torus g).inter_open_nonempty O hO hOne
   obtain ⟨hzS, ⟨x', hx'T, hx'⟩⟩ := hzO
@@ -654,15 +661,15 @@ private theorem return_bound (P : PeriodicFan g ι) (C : Correction g) {ρ ε : 
   have hz' : ∀ k, z k ≠ 0 := hz
   have hq0 : ∏ k, z k ≠ 0 := Finset.prod_ne_zero_iff.mpr fun k _ => hz' k
   have hheight : toricHeight P.fan P.heightOne x'.val = ∏ k, z k := by
-    rw [hx']; exact toricHeight_maxPoint P hi z
+    rw [hx']; exact toricHeight_maximalChartPoint P hi z
   have hqρ : ‖∏ k, z k‖ < ρ := by rw [← hheight]; exact x'.property
-  let pt : ToricOpen g ρ := ⟨torusOf P i z, fun l => by
-    simp only [torusOf]; exact Finset.prod_ne_zero_iff.mpr fun k _ => zpow_ne_zero _ (hz' k),
+  let pt : ToricOpen g ρ := ⟨maximalTorusCoordinates P i z, fun l => by
+    simp only [maximalTorusCoordinates]; exact Finset.prod_ne_zero_iff.mpr fun k _ => zpow_ne_zero _ (hz' k),
     norm_pos_iff.mpr hq0, hqρ⟩
   have hx'd : x' = denseTorusPoint P ρ pt := by
     apply Subtype.ext
     rw [hx']
-    exact denseTorusPoint_of_characters P ρ pt i _ (maxPoint_characters P hi hz')
+    exact denseTorusPoint_of_characters P ρ pt i _ (maximalChartPoint_characters P hi hz')
   have hdense := correctedAction_dense_formula P (scaledCorrection C a) ρ hR.le_radius m pt
   let _ := correctedAction P (scaledCorrection C a) ρ hR.le_radius
   have hTx' : T x' = Multiplicative.ofAdd m • denseTorusPoint P ρ pt := by rw [hx'd]; rfl
@@ -687,37 +694,37 @@ private theorem return_bound (P : PeriodicFan g ι) (C : Correction g) {ρ ε : 
       (zpow_ne_zero _ (norm_pos_iff.mp pt.property.2.1))
     exact mul_ne_zero (mul_ne_zero (pt.property.1 l)
         (zpow_ne_zero _ (norm_pos_iff.mp pt.property.2.1))) (Complex.exp_ne_zero _)
-  have hp'eq : maxPoint P hj z' = p' := maxPoint_coords P hj p'
-  have huniq := torus_unique P hj p' (q := pt.val.2) (norm_pos_iff.mp pt.property.2.1) hchar
-    (fun m' => by rw [← hp'eq]; exact maxPoint_characters P hj hz'0 m')
+  have hp'eq : maximalChartPoint P hj z' = p' := maximalChartPoint_coordinates P hj p'
+  have huniq := torusCharacters_unique P hj p' (q := pt.val.2) (norm_pos_iff.mp pt.property.2.1) hchar
+    (fun m' => by rw [← hp'eq]; exact maximalChartPoint_characters P hj hz'0 m')
   -- positions
   have hρ1 := hR.lt_one
   have hlog : Real.log ‖pt.val.2‖ ≠ 0 :=
     (Real.log_neg pt.property.2.1 (lt_trans pt.property.2.2 hρ1)).ne
   have hshift := position_shift P.block C a m pt.val.1 pt.val.2 pt.property.1
     (norm_pos_iff.mp pt.property.2.1) hlog
-  have hb1 : ‖position (torusOf P i z)‖ ≤ ballBound P i S ρ :=
+  have hb1 : ‖position (maximalTorusCoordinates P i z)‖ ≤ ballBound P i S ρ :=
     position_bound P i hz' hS (fun k => (hzS k).le) hR.pos hρ1 hqρ
   have hqz' : ∏ k, z' k = pt.val.2 := by
     have := huniq.2
-    simp only [torusOf] at this
+    simp only [maximalTorusCoordinates] at this
     exact this.symm
-  have hb2 : ‖position (torusOf P j z')‖ ≤ ballBound P j S' ρ := by
+  have hb2 : ‖position (maximalTorusCoordinates P j z')‖ ≤ ballBound P j S' ρ := by
     refine position_bound P j hz'0 hS' (fun k => (hp'S k).le) hR.pos hρ1 ?_
     rw [hqz']; exact pt.property.2.2
-  have htor : torusOf P j z' = (u', pt.val.2) := by
+  have htor : maximalTorusCoordinates P j z' = (u', pt.val.2) := by
     ext1
     · exact huniq.1.symm
     · exact hqz'
   have hL := hR.lower a ha pt.val.2 pt.property.2.1 pt.property.2.2 (fun l => (m l : ℝ))
   have : (P.block.map (Int.cast : ℤ → ℝ) + a • perturbation C pt.val.2).mulVec (fun l => (m l : ℝ)) =
-      position (torusOf P j z') - position (torusOf P i z) := by
+      position (maximalTorusCoordinates P j z') - position (maximalTorusCoordinates P i z) := by
     rw [htor, hshift]
     simp [pt]
   rw [this] at hL
   calc margin P.block * ‖(fun l => (m l : ℝ))‖
-      ≤ ‖position (torusOf P j z') - position (torusOf P i z)‖ := hL
-    _ ≤ ‖position (torusOf P j z')‖ + ‖position (torusOf P i z)‖ := norm_sub_le _ _
+      ≤ ‖position (maximalTorusCoordinates P j z') - position (maximalTorusCoordinates P i z)‖ := hL
+    _ ≤ ‖position (maximalTorusCoordinates P j z')‖ + ‖position (maximalTorusCoordinates P i z)‖ := norm_sub_le _ _
     _ ≤ ballBound P i S ρ + ballBound P j S' ρ := by linarith
 
 private theorem finite_bounded (g : ℕ) (R : ℝ) :
@@ -742,7 +749,7 @@ private theorem joint_properly_discontinuous (P : PeriodicFan g ι) (C : Correct
       (ToricTube P.fan P.heightOne ρ × Set.Icc (-ε) (1+ε)) := by
   let _ := jointAction P C ρ hR.le_radius ε
   refine ⟨fun {K L} hK hL => ?_⟩
-  let W : {i // IsMaximal P i} × ℕ → Set (ToricFanSpace P.fan) := fun t => chartBall P t.1.1 (t.2+1)
+  let W : {i // IsMaximalCone P i} × ℕ → Set (ToricFanSpace P.fan) := fun t => chartBall P t.1.1 (t.2+1)
   have hWo : ∀ t, IsOpen (W t) := fun t => isOpen_chartBall P _ _
   have hcov : ∀ y, ∃ t, y ∈ W t := by
     intro y
@@ -1062,9 +1069,9 @@ private theorem slice_normal_crossings [Countable ι] (P : PeriodicFan g ι) (C 
   have hG := action_holomorphic P C ρ hR.le_radius a
   let _ := (sliceAtlas P C hR ha).charts
   obtain ⟨y₀, rfl⟩ := hq.surjective x
-  obtain ⟨i, hi, z₀, hz₀⟩ := exists_maxPoint P y₀.val
+  obtain ⟨i, hi, z₀, hz₀⟩ := exists_maximalChartPoint P y₀.val
   have hprod : ∏ k, z₀ k = 0 := by
-    rw [← toricHeight_maxPoint P hi, hz₀]; exact hx0
+    rw [← toricHeight_maximalChartPoint P hi, hz₀]; exact hx0
   obtain ⟨ψ, hψ0, k, hk0, hkd, hψc, hψc', hψz, hψp⟩ := normal_coordinates z₀ hprod
   obtain ⟨hθs, hθt, hθv, hθh, hθh'⟩ := toricChartPartialHomeomorph_spec P.fan i
   set θ := toricChartPartialHomeomorph P.fan i with hθdef
@@ -1082,7 +1089,7 @@ private theorem slice_normal_crossings [Countable ι] (P : PeriodicFan g ι) (C 
     rw [hθTs]; show y₀.val ∈ θ.source; rw [hθs, ← hz₀]; exact Set.mem_range_self _
   have hθTy₀ : θT y₀ = z₀ := by
     change θ y₀.val = z₀
-    rw [← hz₀, hθv, coords_maxPoint]
+    rw [← hz₀, hθv, coordinates_maximalChartPoint]
   -- holomorphy of the pieces
   have hσh : ContMDiffOn 𝓘(ℂ, Fin (g+1) → ℂ) 𝓘(ℂ, Fin (g+1) → ℂ) 1 σ σ.source :=
     CoveringQuotient.localInverse_holomorphic hq 1 hG y₀
@@ -1156,7 +1163,7 @@ private theorem slice_normal_crossings [Countable ι] (P : PeriodicFan g ι) (C 
         toricHeight P.fan P.heightOne (σ y).val := by
       conv_lhs => rw [← hqy]
       rfl
-    rw [hh, ← hp, ← maxPoint_coords P hi p, toricHeight_maxPoint]
+    rw [hh, ← hp, ← maximalChartPoint_coordinates P hi p, toricHeight_maximalChartPoint]
     have hθT : θT (σ y) = ((P.fan.cone i).coordinateHomeomorph p).val := by
       change θ (σ y).val = _
       rw [← hp, hθv]
@@ -1174,10 +1181,10 @@ private theorem translate_into_charts (P : PeriodicFan g ι) (C : Correction g) 
     (hR : RadiusBound P C ρ ε) :
     ∃ J₀ : Finset ι, ∀ a ∈ Set.Icc (-ε) (1+ε), ∀ x : ToricTube P.fan P.heightOne ρ,
       toricHeight P.fan P.heightOne x.val ≠ 0 →
-      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximal P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
+      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximalCone P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
         (correctedToricAction P.fan P.heightOne P.block P.shears ρ
           (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m x).val =
-          toricChartMap P.fan j (maxPoint P hj w) := by
+          toricChartMap P.fan j (maximalChartPoint P hj w) := by
   classical
   set R₀ := ‖realMatrixOperator (P.block.map (Int.cast : ℤ → ℝ))‖ + margin P.block
   have hF := P.locallyFinite.finite_nonempty_inter_compact
@@ -1185,19 +1192,19 @@ private theorem translate_into_charts (P : PeriodicFan g ι) (C : Correction g) 
   choose jmax hjmax hjface using P.pure
   refine ⟨hF.toFinset.image jmax, ?_⟩
   intro a ha x hx
-  obtain ⟨i, hi, z, hz⟩ := exists_maxPoint P x.val
+  obtain ⟨i, hi, z, hz⟩ := exists_maximalChartPoint P x.val
   have hheight : toricHeight P.fan P.heightOne x.val = ∏ k, z k := by
-    rw [← hz]; exact toricHeight_maxPoint P hi z
+    rw [← hz]; exact toricHeight_maximalChartPoint P hi z
   have hq0 : ∏ k, z k ≠ 0 := by rw [← hheight]; exact hx
   have hz' : ∀ k, z k ≠ 0 := fun k => (Finset.prod_ne_zero_iff.mp hq0) k (Finset.mem_univ k)
   have hqρ : ‖∏ k, z k‖ < ρ := by rw [← hheight]; exact x.property
-  let pt : ToricOpen g ρ := ⟨torusOf P i z, fun l => by
-    simp only [torusOf]; exact Finset.prod_ne_zero_iff.mpr fun k _ => zpow_ne_zero _ (hz' k),
+  let pt : ToricOpen g ρ := ⟨maximalTorusCoordinates P i z, fun l => by
+    simp only [maximalTorusCoordinates]; exact Finset.prod_ne_zero_iff.mpr fun k _ => zpow_ne_zero _ (hz' k),
     norm_pos_iff.mpr hq0, hqρ⟩
   have hxd : x = denseTorusPoint P ρ pt := by
     apply Subtype.ext
     rw [← hz]
-    exact denseTorusPoint_of_characters P ρ pt i _ (maxPoint_characters P hi hz')
+    exact denseTorusPoint_of_characters P ρ pt i _ (maximalChartPoint_characters P hi hz')
   set q := pt.val.2
   have hq0' : 0 < ‖q‖ := pt.property.2.1
   have hqρ' : ‖q‖ < ρ := pt.property.2.2
@@ -1249,7 +1256,7 @@ private theorem translate_into_charts (P : PeriodicFan g ι) (C : Correction g) 
   have hi'F : i' ∈ hF.toFinset := by
     rw [Set.Finite.mem_toFinset]; exact ⟨_, hi', hball⟩
   set j := jmax i'
-  have hj : IsMaximal P j := hjmax i'
+  have hj : IsMaximalCone P j := hjmax i'
   have hslice : Fin.lastCases 1 (position (u', q)) ∈ (P.fan.cone j).realCone :=
     (hjface i').subset hi'
   let pt' : ToricOpen g ρ := ⟨(u', q), fun l => hu'0 l, pt.property.2⟩
@@ -1291,7 +1298,7 @@ private theorem translate_into_charts (P : PeriodicFan g ι) (C : Correction g) 
       · ring
     rw [key]
     exact mul_nonpos_of_nonpos_of_nonneg hlog.le hnn
-  · rw [hyc, maxPoint_coords]
+  · rw [hyc, maximalChartPoint_coordinates]
 
 end Translate
 
@@ -1316,28 +1323,28 @@ private theorem isCompact_unitCompact (g : ℕ) (η : ℝ) : IsCompact (unitComp
 
 /-- The union of the unit polydisc pieces of height at most `η` in finitely many maximal charts. -/
 private def chartCompact (P : PeriodicFan g ι) (J₀ : Finset ι) (η : ℝ) : Set (ToricFanSpace P.fan) :=
-  ⋃ j ∈ J₀, {y | ∃ hj : IsMaximal P j, ∃ z ∈ unitCompact g η, toricChartMap P.fan j (maxPoint P hj z) = y}
+  ⋃ j ∈ J₀, {y | ∃ hj : IsMaximalCone P j, ∃ z ∈ unitCompact g η, toricChartMap P.fan j (maximalChartPoint P hj z) = y}
 
-private theorem continuous_maxPoint_chart (P : PeriodicFan g ι) {j : ι} (hj : IsMaximal P j) :
-    Continuous (fun z => toricChartMap P.fan j (maxPoint P hj z)) :=
+private theorem continuous_maxPoint_chart (P : PeriodicFan g ι) {j : ι} (hj : IsMaximalCone P j) :
+    Continuous (fun z => toricChartMap P.fan j (maximalChartPoint P hj z)) :=
   (toricChartMap_continuous P.fan j).comp
     ((P.fan.cone j).coordinateHomeomorph.symm.continuous.comp
-      (continuous_id.subtype_mk fun z => mem_smoothChartOpen_maximal P hj z))
+      (continuous_id.subtype_mk fun z => mem_smoothChartOpen_of_maximal P hj z))
 
 private theorem isCompact_chartCompact (P : PeriodicFan g ι) (J₀ : Finset ι) (η : ℝ) :
     IsCompact (chartCompact P J₀ η) := by
   refine J₀.isCompact_biUnion fun j _ => ?_
-  by_cases hj : IsMaximal P j
-  · have : {y | ∃ hj : IsMaximal P j, ∃ z ∈ unitCompact g η,
-        toricChartMap P.fan j (maxPoint P hj z) = y} =
-        (fun z => toricChartMap P.fan j (maxPoint P hj z)) '' unitCompact g η := by
+  by_cases hj : IsMaximalCone P j
+  · have : {y | ∃ hj : IsMaximalCone P j, ∃ z ∈ unitCompact g η,
+        toricChartMap P.fan j (maximalChartPoint P hj z) = y} =
+        (fun z => toricChartMap P.fan j (maximalChartPoint P hj z)) '' unitCompact g η := by
       ext y; constructor
       · rintro ⟨_, z, hz, rfl⟩; exact ⟨z, hz, rfl⟩
       · rintro ⟨z, hz, rfl⟩; exact ⟨hj, z, hz, rfl⟩
     rw [this]
     exact (isCompact_unitCompact g η).image (continuous_maxPoint_chart P hj)
-  · have : {y | ∃ hj : IsMaximal P j, ∃ z ∈ unitCompact g η,
-        toricChartMap P.fan j (maxPoint P hj z) = y} = ∅ := by
+  · have : {y | ∃ hj : IsMaximalCone P j, ∃ z ∈ unitCompact g η,
+        toricChartMap P.fan j (maximalChartPoint P hj z) = y} = ∅ := by
       ext y; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨h, -⟩; exact hj h
     rw [this]; exact isCompact_empty
@@ -1346,7 +1353,7 @@ private theorem chartCompact_height (P : PeriodicFan g ι) (J₀ : Finset ι) (�
     {y : ToricFanSpace P.fan} (hy : y ∈ chartCompact P J₀ η) :
     ‖toricHeight P.fan P.heightOne y‖ ≤ η := by
   obtain ⟨j, -, hj, z, hz, rfl⟩ := Set.mem_iUnion₂.mp hy
-  rw [toricHeight_maxPoint]
+  rw [toricHeight_maximalChartPoint]
   exact hz.2
 
 /-- The compact part of the tube over the chart pieces. -/
@@ -1372,17 +1379,17 @@ private theorem positive_translate (P : PeriodicFan g ι) (C : Correction g) {ρ
     (hR : RadiusBound P C ρ ε) {J₀ : Finset ι}
     (hJ : ∀ a ∈ Set.Icc (-ε) (1+ε), ∀ x : ToricTube P.fan P.heightOne ρ,
       toricHeight P.fan P.heightOne x.val ≠ 0 →
-      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximal P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
+      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximalCone P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
         (correctedToricAction P.fan P.heightOne P.block P.shears ρ
           (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m x).val =
-          toricChartMap P.fan j (maxPoint P hj w))
+          toricChartMap P.fan j (maximalChartPoint P hj w))
     {a : ℝ} (ha : a ∈ Set.Icc (-ε) (1+ε)) {η : ℝ} (x : ToricTube P.fan P.heightOne ρ)
     (hx0 : toricHeight P.fan P.heightOne x.val ≠ 0) (hxη : ‖toricHeight P.fan P.heightOne x.val‖ ≤ η) :
     ∃ m : Fin g → ℤ, correctedToricAction P.fan P.heightOne P.block P.shears ρ
       (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m x ∈ tubeCompact P ρ J₀ η := by
   obtain ⟨m, j, hjJ, hj, w, hw, hT⟩ := hJ a ha x hx0
   refine ⟨m, Set.mem_iUnion₂.mpr ⟨j, hjJ, hj, w, ⟨hw, ?_⟩, hT.symm⟩⟩
-  rw [← toricHeight_maxPoint P hj w, ← hT,
+  rw [← toricHeight_maximalChartPoint P hj w, ← hT,
     (correctedToricAction_laws P.fan P.heightOne P.block P.shears ρ _ m 0 x).2.2.2]
   exact hxη
 
@@ -1401,12 +1408,12 @@ private theorem central_limit (P : PeriodicFan g ι) {ρ η : ℝ} (hη0 : 0 < �
       ‖toricHeight P.fan P.heightOne x.val‖ ≤ η → F x ∈ t)
     (x : ToricTube P.fan P.heightOne ρ) (hx0 : toricHeight P.fan P.heightOne x.val = 0) :
     F x ∈ t := by
-  obtain ⟨j, hj, z₀, hz₀⟩ := exists_maxPoint P x.val
-  have hprod : ∏ k, z₀ k = 0 := by rw [← toricHeight_maxPoint P hj, hz₀, hx0]
+  obtain ⟨j, hj, z₀, hz₀⟩ := exists_maximalChartPoint P x.val
+  have hprod : ∏ k, z₀ k = 0 := by rw [← toricHeight_maximalChartPoint P hj, hz₀, hx0]
   let V : Set (Fin (g+1) → ℂ) := {z | ‖∏ k, z k‖ < ρ}
   let G : V → ToricTube P.fan P.heightOne ρ := fun v =>
-    ⟨toricChartMap P.fan j (maxPoint P hj v.val), by
-      rw [toricHeight_maxPoint]; exact v.property⟩
+    ⟨toricChartMap P.fan j (maximalChartPoint P hj v.val), by
+      rw [toricHeight_maximalChartPoint]; exact v.property⟩
   have hG : Continuous G :=
     ((continuous_maxPoint_chart P hj).comp continuous_subtype_val).subtype_mk _
   let v₀ : V := ⟨z₀, by show ‖∏ k, z₀ k‖ < ρ; rw [hprod, norm_zero]; linarith⟩
@@ -1429,10 +1436,10 @@ private theorem central_limit (P : PeriodicFan g ι) {ρ η : ℝ} (hη0 : 0 < �
     intro v hv
     have hne : ∏ k, v.val k ≠ 0 := Finset.prod_ne_zero_iff.mpr fun k _ => hv.2 k
     apply hpos
-    · change toricHeight P.fan P.heightOne (toricChartMap P.fan j (maxPoint P hj v.val)) ≠ 0
-      rw [toricHeight_maxPoint]; exact hne
-    · change ‖toricHeight P.fan P.heightOne (toricChartMap P.fan j (maxPoint P hj v.val))‖ ≤ η
-      rw [toricHeight_maxPoint]; exact hv.1.le
+    · change toricHeight P.fan P.heightOne (toricChartMap P.fan j (maximalChartPoint P hj v.val)) ≠ 0
+      rw [toricHeight_maximalChartPoint]; exact hne
+    · change ‖toricHeight P.fan P.heightOne (toricChartMap P.fan j (maximalChartPoint P hj v.val))‖ ≤ η
+      rw [toricHeight_maximalChartPoint]; exact hv.1.le
   have := map_mem_closure (hF.comp hG) hA hmap
   rw [ht.closure_eq, Function.comp_apply, hGv₀] at this
   exact this
@@ -1460,10 +1467,10 @@ private theorem slice_proper [Countable ι] (P : PeriodicFan g ι) (C : Correcti
     (hR : RadiusBound P C ρ ε) {J₀ : Finset ι}
     (hJ : ∀ a ∈ Set.Icc (-ε) (1+ε), ∀ x : ToricTube P.fan P.heightOne ρ,
       toricHeight P.fan P.heightOne x.val ≠ 0 →
-      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximal P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
+      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximalCone P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
         (correctedToricAction P.fan P.heightOne P.block P.shears ρ
           (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m x).val =
-          toricChartMap P.fan j (maxPoint P hj w))
+          toricChartMap P.fan j (maximalChartPoint P hj w))
     {a : ℝ} (ha : a ∈ Set.Icc (-ε) (1+ε)) :
     IsProperMap (filledHeight P (scaledCorrection C a) ρ hR.le_radius) := by
   let _ := correctedAction P (scaledCorrection C a) ρ hR.le_radius
@@ -1521,10 +1528,10 @@ private theorem joint_proper_map [Countable ι] (P : PeriodicFan g ι) (C : Corr
     (hR : RadiusBound P C ρ ε) {J₀ : Finset ι}
     (hJ : ∀ a ∈ Set.Icc (-ε) (1+ε), ∀ x : ToricTube P.fan P.heightOne ρ,
       toricHeight P.fan P.heightOne x.val ≠ 0 →
-      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximal P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
+      ∃ m : Fin g → ℤ, ∃ j ∈ J₀, ∃ hj : IsMaximalCone P j, ∃ w : Fin (g+1) → ℂ, (∀ k, ‖w k‖ ≤ 1) ∧
         (correctedToricAction P.fan P.heightOne P.block P.shears ρ
           (correctionUnits (scaledCorrection C a) ρ hR.le_radius) m x).val =
-          toricChartMap P.fan j (maxPoint P hj w)) :
+          toricChartMap P.fan j (maximalChartPoint P hj w)) :
     IsProperMap (jointHeightParameter P C ρ hR.le_radius ε) := by
   let _ := jointAction P C ρ hR.le_radius ε
   obtain ⟨hT2, -⟩ := joint_t2_secondCountable P C hR
@@ -2013,7 +2020,7 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
   let _ := jointCharts P C hR
   intro x
   obtain ⟨w, rfl⟩ := hq.surjective x
-  obtain ⟨j, hj, z₀, hz₀⟩ := exists_maxPoint P w.1.val
+  obtain ⟨j, hj, z₀, hz₀⟩ := exists_maximalChartPoint P w.1.val
   obtain ⟨hθs, -, hθv, -, -⟩ := toricChartPartialHomeomorph_spec P.fan j
   set θ := toricChartPartialHomeomorph P.fan j
   have hU : Nonempty (toricTubeOpen P.fan P.heightOne ρ) := ⟨w.1⟩
@@ -2098,7 +2105,7 @@ private theorem joint_product_charts [Countable ι] (P : PeriodicFan g ι) (C : 
     rw [hval]
     refine ⟨?_, rfl⟩
     change toricHeight P.fan P.heightOne (σ y).1.val = ∏ i, θ (σ y).1.val i
-    rw [← hp, hθv, ← maxPoint_coords P hj p, toricHeight_maxPoint, coords_maxPoint]
+    rw [← hp, hθv, ← maximalChartPoint_coordinates P hj p, toricHeight_maximalChartPoint, coordinates_maximalChartPoint]
 
 end OpenJoint
 

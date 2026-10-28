@@ -145,3 +145,25 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
 - Commit: `26f73815`.
 - Hygiene follow-up: `atlas_real_smooth` (C5-N01) re-proved `ComplexManifold.induced_real_isManifold`;
   it now applies that lemma (separate commit "Use the existing real structure of a complex atlas").
+
+### C5-N08 — Exact exponential uniformization
+
+- Destination: new `Lib/Geometry/Complex/Cusp/Uniformization.lean`; legacy; recorded context;
+  imports the record's two.
+- Outputs (3), verbatim; the `by sorry` obligations inside `restrictedPeriods` and
+  `puncturedOpen` are supplied (unimodularity of `-B`, holomorphy, nondegeneracy from
+  `FillingData.nondegenerate`, openness).
+- Proof (P012–P013): the dense-torus map is a biholomorphism of the toric domain onto the
+  positive-height part of the tube (holomorphic in a maximal chart; inverse by the torus
+  coordinates of the chart); it intertwines the cusp toric action with label `ℓ` and the corrected
+  action with label `-ℓ`, so it induces a homeomorphism of orbit spaces (`orbitHomeomorph`), which
+  is biholomorphic (covering-quotient holomorphy and the restricted local diffeomorphism of the
+  filled projection); composed with C3's `cuspExponentiation`.
+- Unrecorded helpers of `Filling.lean` consumed here and made public there (for the ledger):
+  `IsMaximalCone`, `mem_smoothChartOpen_of_maximal`, `maximalChartPoint`,
+  `maximalChartPoint_apply`, `coordinates_maximalChartPoint`, `maximalChartPoint_coordinates`,
+  `maximal_basis_last`, `toricHeight_maximalChartPoint`, `exists_maximalChartPoint`,
+  `maximalTorusCoordinates`, `maximalChartPoint_characters`, `torusCharacters_unique`
+  (all in `ComplexGeometry.CuspFilling`; probed in `Lib/AxiomAudit.lean`).
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.Uniformization` — `Build completed successfully (8769 jobs).`
+- Axioms: all 3 outputs and 12 helpers within `[propext, Classical.choice, Quot.sound]`.

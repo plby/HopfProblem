@@ -15831,3 +15831,39 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.torusCharacter_apply
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_of_characters
+
+/-! ## `Lib.Geometry.Complex.Cusp.Uniformization` (C5-N08) -/
+
+#check @ComplexGeometry.CuspFilling.restrictedPeriods
+#print axioms ComplexGeometry.CuspFilling.restrictedPeriods
+#check @ComplexGeometry.CuspFilling.puncturedOpen
+#print axioms ComplexGeometry.CuspFilling.puncturedOpen
+#check @ComplexGeometry.CuspFilling.punctured_uniformization
+#print axioms ComplexGeometry.CuspFilling.punctured_uniformization
+
+/-! ## `Lib.Geometry.Complex.Cusp.Filling` (C5-N08 consumed helpers) -/
+
+#check @ComplexGeometry.CuspFilling.IsMaximalCone
+#print axioms ComplexGeometry.CuspFilling.IsMaximalCone
+#check @ComplexGeometry.CuspFilling.mem_smoothChartOpen_of_maximal
+#print axioms ComplexGeometry.CuspFilling.mem_smoothChartOpen_of_maximal
+#check @ComplexGeometry.CuspFilling.maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint
+#check @ComplexGeometry.CuspFilling.maximalChartPoint_apply
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_apply
+#check @ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.coordinates_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.maximalChartPoint_coordinates
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_coordinates
+#check @ComplexGeometry.CuspFilling.maximal_basis_last
+#print axioms ComplexGeometry.CuspFilling.maximal_basis_last
+#check @ComplexGeometry.CuspFilling.toricHeight_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.toricHeight_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.exists_maximalChartPoint
+#print axioms ComplexGeometry.CuspFilling.exists_maximalChartPoint
+#check @ComplexGeometry.CuspFilling.maximalTorusCoordinates
+#print axioms ComplexGeometry.CuspFilling.maximalTorusCoordinates
+#check @ComplexGeometry.CuspFilling.maximalChartPoint_characters
+#print axioms ComplexGeometry.CuspFilling.maximalChartPoint_characters
+#check @ComplexGeometry.CuspFilling.torusCharacters_unique
+#print axioms ComplexGeometry.CuspFilling.torusCharacters_unique

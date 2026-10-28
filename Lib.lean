@@ -942,6 +942,7 @@ import Lib.Geometry.Complex.Cusp.PeriodicFan
 import Lib.Geometry.Complex.Cusp.SmallDrift
 import Lib.Geometry.Complex.Cusp.PeriodLattice
 import Lib.Geometry.Complex.Cusp.Filling
+import Lib.Geometry.Complex.Cusp.Uniformization
 
 /-!
 # Reusable V10 Section 6 library
