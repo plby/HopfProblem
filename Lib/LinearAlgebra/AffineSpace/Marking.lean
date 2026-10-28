@@ -15,7 +15,8 @@ public import Mathlib.Algebra.Group.Subgroup.Defs
 Conjugating an affine map `F x = A x + c` of a real vector space by a linear involution `S` with
 `S A S = A⁻¹` gives the affine map `x ↦ A⁻¹ x + S c`; powers that are translations by `v` become
 translations by `S v`, and a character `χ` with `χ ∘ S = -χ` changes sign on the transported
-translations.
+translations. An isomorphism of lattices transports a marked extension (action, character,
+splitting vector, cocycle and charges) simultaneously.
 -/
 
 @[expose] public noncomputable section
@@ -92,5 +93,27 @@ theorem involution_lifts (F : E ≃ᵃ[ℝ] E) (S : E ≃ₗ[ℝ] E)
         _ = F 0 := F.linear.symm_apply_apply _
     rw [this]
 end
+
+/-- Transport of a marked lattice extension along an isomorphism `S : L ≃ L'`: the action, the
+character, the splitting vector `s` with `χ s = 1`, the cocycle and the marked vectors with their
+charges are transported simultaneously. -/
+theorem marked_extension_transport
+    {G : Type u} [Group G] {L : Type v} {L' : Type w}
+    [AddCommGroup L] [AddCommGroup L']
+    (A : G →* (L ≃ₗ[ℤ] L)) (χ : L →+ ℤ) (s : L)
+    (hχ : ∀ g x, χ (A g x) = χ x) (hs : χ s = 1)
+    (S : L ≃+ L') {I : Type a} (v : I → L) :
+    (∀ g x, χ (S.symm (S (A g (S.symm x)))) = χ (S.symm x)) ∧
+    χ (S.symm (S s)) = 1 ∧
+    (∀ g, S (A g s-s) = S (A g (S.symm (S s)))-S s) ∧
+    (∀ i, S (v i-(χ (v i)) • s) = S (v i)-(χ (v i)) • S s) ∧
+    (∀ i, χ (S.symm (S (v i))) = χ (v i)) ∧
+    (∀ i, S (v i) = S (v i-(χ (v i)) • s)+(χ (v i)) • S s) := by
+  refine ⟨fun g x => ?_, by rw [S.symm_apply_apply, hs], fun g => ?_, fun i => ?_,
+    fun i => by rw [S.symm_apply_apply], fun i => ?_⟩
+  · rw [S.symm_apply_apply, hχ]
+  · rw [S.symm_apply_apply, map_sub]
+  · rw [map_sub, map_zsmul]
+  · rw [map_sub, map_zsmul, sub_add_cancel]
 end AffineMarking
 end

@@ -16125,3 +16125,6 @@ is an evidence command rather than library content.
 #print axioms AffineMarking.linearAffine
 #check @AffineMarking.involution_lifts
 #print axioms AffineMarking.involution_lifts
+/-! ## Period convention dictionary, `Lib.LinearAlgebra.AffineSpace.Marking` (K7 N09) -/
+#check @AffineMarking.marked_extension_transport
+#print axioms AffineMarking.marked_extension_transport

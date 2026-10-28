@@ -14,7 +14,8 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B05 | 5631057d | new module `Lib/LinearAlgebra/Complex/Realification.lean` (registered in Lib.lean) |
 | B06 | 48f6db2b | `Lib/Geometry/Complex/GraphNormalization.lean` (K6 N14 reuse verified) |
 | B07 | deed4653 | `Lib/Geometry/Complex/PeriodPlane/SymplecticGraph.lean` (now imports GraphNormalization; C3 N12 reuse verified; private helper `splitTwo`) |
-| B08 | (this commit) | new module `Lib/LinearAlgebra/AffineSpace/Marking.lean` (registered in Lib.lean) |
+| B08 | 30b839f3 | new module `Lib/LinearAlgebra/AffineSpace/Marking.lean` (registered in Lib.lean) |
+| B09 | (this commit) | `Lib/LinearAlgebra/AffineSpace/Marking.lean` |
 
 ## In progress
 
@@ -22,7 +23,7 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 
 ## Next
 
-B09 (`AffineMarking.marked_extension_transport`, append to Marking.lean), then B10 … B47.
+B10 (`Lib/Topology/MappingTorus/PeripheralTransport.lean`, new module), then B11 … B47.
 
 ## Blocked / waiting
 
