@@ -15657,3 +15657,16 @@ is an evidence command rather than library content.
 #print axioms NormalCrossingDeformation.fibreChartedSpace
 #check @NormalCrossingDeformation.fibre_manifold
 #print axioms NormalCrossingDeformation.fibre_manifold
+
+/-! ## `Lib.Geometry.Complex.Cusp.Characters` (C5-N01) -/
+
+#check @ComplexGeometry.CuspFilling.regularCharacter
+#print axioms ComplexGeometry.CuspFilling.regularCharacter
+#check @ComplexGeometry.CuspFilling.regularCharacter_chart
+#print axioms ComplexGeometry.CuspFilling.regularCharacter_chart
+#check @ComplexGeometry.CuspFilling.regularCharacter_holomorphic
+#print axioms ComplexGeometry.CuspFilling.regularCharacter_holomorphic
+#check @ComplexGeometry.CuspFilling.quotient_character
+#print axioms ComplexGeometry.CuspFilling.quotient_character
+#check @ComplexGeometry.CuspFilling.atlas_real_smooth
+#print axioms ComplexGeometry.CuspFilling.atlas_real_smooth
