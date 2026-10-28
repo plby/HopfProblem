@@ -15298,3 +15298,16 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.holomorphic_kernel
 #check @HolomorphicGraph.holVec_iff_c2HolOn
 #print axioms HolomorphicGraph.holVec_iff_c2HolOn
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N03) -/
+
+#check @HolomorphicGraph.row_normalization
+#print axioms HolomorphicGraph.row_normalization
+#check @HolomorphicGraph.row_frame_formula
+#print axioms HolomorphicGraph.row_frame_formula
+#check @HolomorphicGraph.holomorphic_row
+#print axioms HolomorphicGraph.holomorphic_row
+#check @HolomorphicGraph.kernelPlane_injective
+#print axioms HolomorphicGraph.kernelPlane_injective
+#check @HolomorphicGraph.rowPlane_injective
+#print axioms HolomorphicGraph.rowPlane_injective

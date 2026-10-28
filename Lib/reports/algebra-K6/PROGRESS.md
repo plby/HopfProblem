@@ -9,7 +9,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | Boundary | Commit | Note |
 |---|---|---|
 | B01 | c624aebc | N01 in `Lib/Geometry/Complex/GraphNormalization.lean` |
-| B02 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B02 | a42f9f1a | Lib.Geometry.Complex.GraphNormalization |
+| B03 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -17,7 +18,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B03 (N03: row normalization, injectivity of kernel and row planes).
+- B04 (N04: quotient normalization and frame independence).
 
 ## Blocked / returns
 

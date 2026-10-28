@@ -438,4 +438,166 @@ theorem holVec_iff_c2HolOn [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S
 
 end N02
 
+section N03
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {U : Type u} {W : Type v}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] in
+private theorem mem_rowPlane_iff (Z : U →ₗ[ℂ] W) (ell : Module.Dual ℂ (U × W)) :
+    ell ∈ rowPlane Z ↔ ell = (quotientMap Z).dualMap (ell.comp (LinearMap.inr ℂ U W)) := by
+  constructor
+  · rintro ⟨φ, rfl⟩
+    congr 1
+    ext w
+    simp [quotientMap]
+  · intro h
+    exact h ▸ LinearMap.mem_range_self _ _
+
+omit [FiniteDimensional ℂ U] in
+private theorem rowPlane_inj {Z Z' : U →ₗ[ℂ] W} (h : rowPlane Z = rowPlane Z') : Z = Z' := by
+  ext u
+  rw [← sub_eq_zero, ← Module.forall_dual_apply_eq_zero_iff ℂ]
+  intro φ
+  have hm : (quotientMap Z).dualMap φ ∈ rowPlane Z' := h ▸ LinearMap.mem_range_self _ _
+  have := congrArg (fun ell : Module.Dual ℂ (U × W) => ell (u, 0)) ((mem_rowPlane_iff _ _).1 hm)
+  simp [quotientMap] at this
+  rw [map_sub, this, sub_self]
+
+/-- A subspace of the dual whose restriction to `W` is an isomorphism is a row plane. -/
+private theorem exists_rowPlane (L : Submodule ℂ (Module.Dual ℂ (U × W)))
+    (hb : Function.Bijective (fun ell : L => ell.val.comp (LinearMap.inr ℂ U W))) :
+    ∃ Z : U →ₗ[ℂ] W, L = rowPlane Z := by
+  let r : L →ₗ[ℂ] Module.Dual ℂ W := (LinearMap.inr ℂ U W).dualMap.comp L.subtype
+  have hr : Function.Bijective r := hb
+  let e := LinearEquiv.ofBijective r hr
+  let K : Module.Dual ℂ W →ₗ[ℂ] Module.Dual ℂ U :=
+    (LinearMap.inl ℂ U W).dualMap.comp (L.subtype.comp e.symm.toLinearMap)
+  let Z : U →ₗ[ℂ] W :=
+    (Module.evalEquiv ℂ W).symm.toLinearMap.comp (K.dualMap.comp (Module.Dual.eval ℂ U))
+  have hZ : ∀ φ u, φ (Z u) = (e.symm φ : Module.Dual ℂ (U × W)) (u, 0) := by
+    intro φ u
+    simp [Z, K]
+  refine ⟨Z, Submodule.eq_of_le_of_finrank_eq (fun ell hell => ?_) ?_⟩
+  · have he : e.symm (r ⟨ell, hell⟩) = ⟨ell, hell⟩ := e.symm_apply_apply _
+    refine (mem_rowPlane_iff Z ell).2 (LinearMap.ext fun x => ?_)
+    have key : ∀ u, ell (0, Z u) = ell (u, 0) := by
+      intro u
+      have := hZ (ell.comp (LinearMap.inr ℂ U W)) u
+      rw [show e.symm (ell.comp (LinearMap.inr ℂ U W)) = ⟨ell, hell⟩ from he] at this
+      simpa using this
+    obtain ⟨u, w⟩ := x
+    have h1 : ((u, w) : U × W) = (u, 0) + (0, w) := by simp
+    have h2 : ((0 : U), Z u + w) = (0, Z u) + (0, w) := by simp
+    simp only [LinearMap.dualMap_apply, LinearMap.comp_apply, LinearMap.inr_apply,
+      quotientMap_apply]
+    rw [h1, h2, map_add, map_add, key]
+  · rw [(plane_finranks Z).2, ← Subspace.dual_finrank_eq (K := ℂ) (V := W),
+      ← e.finrank_eq]
+
+/-- Unique holomorphic normalization of a holomorphic rank-`dim W` subbundle of the dual whose
+restriction to `W` is an isomorphism: it is the family of row planes of a unique holomorphic
+`Z`. -/
+theorem row_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (L : S → Submodule ℂ (Module.Dual ℂ (U × W)))
+    (hL : HolPlane (H := H) L (Module.finrank ℂ W))
+    (ht : ∀ s, Function.Bijective
+      (fun ell : L s => ell.val.comp (LinearMap.inr ℂ U W))) :
+    ∃! Z : S → U →ₗ[ℂ] W,
+      HolLinear (H := H) Z Set.univ ∧ ∀ s, L s = rowPlane (Z s) := by
+  classical
+  set r := Module.finrank ℂ W
+  choose Z hZ using fun s => exists_rowPlane (L s) (ht s)
+  refine ⟨Z, ⟨holLinear_of_local fun s => ?_, hZ⟩, fun Z' hZ' => funext fun s => ?_⟩
+  · obtain ⟨O, hs, B, hB, hfr⟩ := hL s
+    refine ⟨O, hs, ?_⟩
+    let R : S → (Fin r → ℂ) →ₗ[ℂ] Module.Dual ℂ W :=
+      fun t => (LinearMap.inr ℂ U W).dualMap.comp (B t)
+    have hRb : ∀ t ∈ O, Function.Bijective (R t) := by
+      intro t ht'
+      obtain ⟨hinj, hr⟩ := hfr t ht'
+      have hi : Function.Injective (R t) := by
+        intro v v' hv
+        have hm : ∀ v, B t v ∈ L t := fun v => hr ▸ LinearMap.mem_range_self _ v
+        have : (⟨B t v, hm v⟩ : L t) = ⟨B t v', hm v'⟩ := (ht t).1 hv
+        exact hinj (congrArg Subtype.val this)
+      exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+        ((Module.finrank_fin_fun ℂ).trans Subspace.dual_finrank_eq.symm)).1 hi⟩
+    let G : S → Module.Dual ℂ W →ₗ[ℂ] (Fin r → ℂ) := fun t =>
+      if hb : Function.Bijective (R t) then (LinearEquiv.ofBijective _ hb).symm.toLinearMap
+      else 0
+    have hG : ∀ t ∈ O, (G t).comp (R t) = LinearMap.id := by
+      intro t ht'
+      refine LinearMap.ext fun v => ?_
+      simp only [G, dif_pos (hRb t ht'), LinearMap.comp_apply]
+      exact (LinearEquiv.ofBijective _ (hRb t ht')).symm_apply_apply v
+    have hRG : ∀ t ∈ O, ∀ ψ, R t (G t ψ) = ψ := by
+      intro t ht' ψ
+      simp only [G, dif_pos (hRb t ht'), LinearEquiv.coe_coe]
+      exact (LinearEquiv.ofBijective _ (hRb t ht')).apply_symm_apply ψ
+    have hR : HolLinear (H := H) R O := fun v => (hB v).map (LinearMap.inr ℂ U W).dualMap
+    have hGhol : HolLinear (H := H) G O :=
+      hR.inverse ((Module.finrank_fin_fun ℂ).trans Subspace.dual_finrank_eq.symm) hG
+    have hBG : HolLinear (H := H) (fun t => (B t).comp (G t)) O := hB.comp hGhol
+    let bW := Module.finBasis ℂ W
+    intro u
+    refine holVec_of_coord bW fun j => ?_
+    have h1 : CHol (H := H) (fun t => (B t) (G t (bW.dualBasis j)) (u, 0)) O :=
+      hBG (bW.dualBasis j) (Module.Dual.eval ℂ (U × W) (u, 0))
+    refine h1.congr fun t ht' => ?_
+    have hmem : B t (G t (bW.dualBasis j)) ∈ rowPlane (Z t) :=
+      hZ t ▸ (hfr t ht').2 ▸ LinearMap.mem_range_self _ _
+    have hres : (B t (G t (bW.dualBasis j))).comp (LinearMap.inr ℂ U W) = bW.dualBasis j :=
+      hRG t ht' _
+    rw [(mem_rowPlane_iff _ _).1 hmem, hres]
+    simp [quotientMap]
+  · exact rowPlane_inj ((hZ'.2 s).symm.trans (hZ s))
+
+/-- A row frame `[B₁, B₂]` of a row plane with invertible `B₂` gives `Z = B₂⁻¹ B₁`. -/
+theorem row_frame_formula (Z : U →ₗ[ℂ] W) (B₁ : U →ₗ[ℂ] W) (B₂ : W ≃ₗ[ℂ] W)
+    (h : (B₁.coprod B₂.toLinearMap).dualMap.range = rowPlane Z) :
+    Z = B₂.symm.toLinearMap.comp B₁ := by
+  ext u
+  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.eq_symm_apply, ← sub_eq_zero,
+    ← Module.forall_dual_apply_eq_zero_iff ℂ]
+  intro φ
+  have hm : (B₁.coprod B₂.toLinearMap).dualMap φ ∈ rowPlane Z := h ▸ LinearMap.mem_range_self _ _
+  have := congrArg (fun ell : Module.Dual ℂ (U × W) => ell (u, 0)) ((mem_rowPlane_iff _ _).1 hm)
+  simp [quotientMap] at this
+  rw [map_sub, this, sub_self]
+
+/-- The row planes of a holomorphic family of linear maps form a holomorphic subbundle of the
+dual of the dimension of `W`. -/
+theorem holomorphic_row [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
+    (Z : S → U →ₗ[ℂ] W) (hZ : HolLinear (H := H) Z Set.univ) :
+    HolPlane (H := H) (fun s => rowPlane (Z s)) (Module.finrank ℂ W) := by
+  let bU := Module.finBasis ℂ U
+  let e := (Module.finBasis ℂ W).dualBasis.equivFun.symm
+  intro s
+  refine ⟨⊤, trivial, fun t => (quotientMap (Z t)).dualMap.comp e.toLinearMap, ?_,
+    fun t _ => ⟨?_, ?_⟩⟩
+  · intro v
+    rw [TopologicalSpace.Opens.coe_top]
+    have hd : HolVec (H := H) (fun t => (Z t).dualMap (e v)) Set.univ :=
+      holVec_of_coord bU.dualBasis fun j => by
+        simpa using (hZ (bU j)) (e v)
+    have : HolVec (H := H) (fun t => (LinearMap.fst ℂ U W).dualMap ((Z t).dualMap (e v)) +
+        (LinearMap.snd ℂ U W).dualMap (e v)) Set.univ :=
+      (hd.map _).add (holVec_const _ _)
+    refine this.congr fun t _ => ?_
+    ext x <;> simp [quotientMap]
+  · exact (LinearMap.dualMap_injective_of_surjective fun w => ⟨(0, w), by simp [quotientMap]⟩).comp
+      e.injective
+  · rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range e)]
+    rfl
+
+theorem kernelPlane_injective : Function.Injective (kernelPlane : (U →ₗ[ℂ] W) → Submodule ℂ (U × W)) :=
+  fun _ _ h => kernelPlane_inj h
+
+theorem rowPlane_injective : Function.Injective (rowPlane : (U →ₗ[ℂ] W) → Submodule ℂ (Module.Dual ℂ (U × W))) :=
+  fun _ _ h => rowPlane_inj h
+
+end N03
+
 end HolomorphicGraph
