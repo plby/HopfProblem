@@ -420,3 +420,17 @@ proof with `m ↦ -m`) or is aligned to C5's `B₀` fan.
 - N07 amendment applied with the author's patch minus its two `-- Model:` header lines.
 
 Model and effort (third seat): Claude Opus 5.5, implementation.
+
+## Zero-context review 2026-10-30 of the third-seat partial (item 0 + B08–B10) — notes (coordinator)
+
+`/home/goblin/s6-notes/review/stage6-algebra-K5-3-FABLE-REVIEW.md`: MERGEABLE; two optional lows deferred: dead
+private `SmoothOrientation.transitionLR_mem` (`Lib/Geometry/Manifold/Orientation.lean:533–537`); the wrapped
+axiom lists counted (2134 + 9; totals 9524/265/57/5, all permitted). Ledger items confirmed: `realPeriod_field`
+(public, added to the C5-owned `RelativeDeformation.lean` — the C5 ledger must record it) and
+`isClopen_preserving_points`; no recorded `[Countable ι]` binder was dropped (N09 never had one; it is
+redundant everywhere). Ledger-level observation (no decision): N10 reaches the block shear through C5 N20
+directly, so the N09 descended-field layer and `realPeriod_field` have no consumer in the K5 ledger — §6.1
+proposes stating `filled_integral_shear` for `A₀` directly and retiring ≈230 lines (Stage-5 re-freeze of two
+records). §6.3: the B31 route via a FREE `m ↦ −m` re-indexing lemma between periodic fans over the same fan
+(block sign flip also flips the correction sign `L ↔ −L` and `x ↦ −x` in real period coordinates; 150–300
+lines through `toricUnitShear`).
