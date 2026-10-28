@@ -294,7 +294,7 @@ the C3-amendment recert; no C4 record changed). No public statement changed.
   C4 no longer uses it.
 - Focused build `lake.sh build Center.Native.Complex.FiniteFillings Center.Native.Complex.FiniteSmooth`:
   exit 0 (all eight C4 Center modules).
-- `Lib.Geometry.Complex.Examples` leaves the closure of `finite_local_conclusion`: `closure_count … 
+- `Lib.Geometry.Complex.Examples` leaves the closure of `finite_local_conclusion`: `closure_count …
   Lib.Geometry.Complex.Examples` → 0 constants. Closure dumps before/after this commit (scratch
   `cl_before.txt`, `cl_after.txt`): 81692 → 81691, the only difference being
   `ComplexGeometry.hol_comp_explicit`. (`Lib.Geometry.Manifold.Morse.Cubic.Tanh` still contributes 2
@@ -339,3 +339,65 @@ the C3-amendment recert; no C4 record changed). No public statement changed.
   (`Build completed successfully (10131 jobs).`); the two audit modules: 8915 lists + 41 axiom-free = 8956
   probes (Lib 7089, Center 1867), 0 outside `[propext, Classical.choice, Quot.sound]`. No new warnings in
   the touched files.
+
+### Summary of the fix pass (item 4)
+
+Items: 0 done (55ce63a1, 0 call changes); 1 F1 done (b9280e0f) except the deletion of the landed
+`hol_comp_explicit` (skipped: landed at 729e943e and used by `Examples/Shear.lean` and `Unused/`); 2 F2 done
+(532c01a0); 3 F3/F4 done (fbba4dba); 4 this section. No public recorded statement changed; no
+`sorry`/`axiom`/`opaque`/`native_decide`.
+
+Final check at the head of this section's commit (the code is that of fbba4dba):
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
+  `Build completed successfully (10131 jobs).`
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0, `Build completed successfully (9720 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps: Lib → Shared/Hopf/Center/W4W1 0; Shared → Hopf/Center 0; Center → Hopf 0; no change
+  under `Hopf/`; the two touched Lib files name no project constant.
+- `git diff --check eb058ecd HEAD`: clean.
+- Closure `Center.Native.mathoverflow_1973_of_native`: 103200 constants, 0 `Shared.Proof.LCP`, 0 `Hopf`
+  (unchanged: no C4 module is in its closure, and the C3 amendment did not change it).
+- Closure `Center.Native.Complex.Finite.finite_local_conclusion`: **81692** constants, 0 `Shared.Proof.LCP`,
+  0 `Hopf` (was 81696 at e870110b). Changes, from closure dumps: −4 by the C3 amendment (81692 at
+  565927db; the amendment deletes the private nonconstancy lemmas `nativeCoarse_nonconstant`,
+  `nativeScalar_nonconstant` of `CoefficientLine.lean`, which the old `hgn`/`hn` arguments consumed, and with
+  them constants reached only through them — the 729e943e closure itself was not re-dumped); −1 by F1
+  (`ComplexGeometry.hol_comp_explicit`); +1 by F3/F4 (+7 public: `ComplexGeometry.Finite.{mem_discOpen_iff,
+  norm_cayley, cayleyInv_contDiffAt, cayley_contDiffAt}`, `Center.Native.Complex.Finite.{mem_discOpen_one_of_mem,
+  nativeTorusHomeomorph_symm_toTorus}`; −6: the two old `Center.Native.Complex.Finite` names
+  `mem_discOpen_iff`, `norm_cayley` and the private `nativeTorusHomeomorph_symm_toTorus`, `norm_lt_one_of_mem`,
+  `toTorus_symm`; the private `cayleyInv_contDiffOn`/`cayley_contDiffOn` stay). `Lib.Geometry.Complex.Examples`:
+  0 constants.
+
+For the ledger (no decision taken here):
+
+- Consumer-free FREE chain at HEAD: N06 (all 24 names), N07's projection chain (10 names), N08 (8), N10 (6),
+  N12's `cayleyHomeomorph_inverse`, `cayley_rotation_order`, `rotation_derivative` — names listed under
+  "Dependencies recorded but not used". They are recorded outputs, and the C6 ledger quotes N07/N08/N10, so
+  they stay in `Lib/`; a ruling (g)/`Unused/` decision belongs to a ledger amendment.
+- `finite_frames_compatible` is vacuous as recorded: equal planes force `P = Q` (`HolomorphicPeriodFamily`
+  has the one datum `plane`, `PeriodInput` the one datum `periods`, all other fields are propositions), so both
+  conjuncts are `contMDiff_id`. Retire or restate (review L5).
+- Public helpers to record (now 13): `ComplexGeometry.Finite.affineAction_fst` (FiniteAffine),
+  `ComplexGeometry.Finite.zero_slice_atlas`, `ComplexGeometry.Finite.mem_discOpen_iff` (DiscQuotient),
+  `ComplexGeometry.Finite.norm_cayley`, `cayleyInv_contDiffAt`, `cayley_contDiffAt` (Cayley),
+  `Center.Native.Complex.Finite.nativeTorusHomeomorph_symm_toTorus` (FiniteMarking),
+  `mem_disc_iff_cayley`, `cayleyRadius_lt_one`, `mem_discOpen_one_of_mem` (FiniteCoordinates),
+  `native_lattice_iff`, `native_torus_shift`, `native_covariance` (FinitePeriods). The receipt's original nine
+  are these minus the four new ones, with `norm_cayley`, `mem_discOpen_iff` moved from
+  `Center.Native.Complex.Finite` to `ComplexGeometry.Finite`.
+- Import record: FiniteCoordinates now has exactly its recorded imports (review L3); the other deviations stand.
+
+For the owner (the review's §6 ranks, one line each, no decision):
+
+1. The finite fillings as the restriction of C3's open-center structure along the open embedding
+   `finiteToOpen`: the diagonal quotient and the finite-quotient atlas leave the critical path (≈1,800 lines
+   dead, ≈80 to write; frozen N20 unchanged; needs an N15–N19 amendment and a C6 recert).
+2. Retire the generic finite-affine/disc machinery (N06, N07's projection half, N08, N10; ≈1,100 Lib lines,
+   four textbook paragraphs); the native proof never instantiates it.
+3. Retire `finite_frames_compatible` (vacuous; frame independence is internal to C2).
+4. N16 by restriction in the textbook (P010a's explicit transitions are not needed; the Lean already does this).
+5. Trim N12/N13 (`rotation_derivative`, `cayley_rotation_order`, `cayleyHomeomorph_inverse` become remarks).
+
+Model and effort (fix pass): Claude Opus 5.5 (claude-opus-5-5), effort low.
