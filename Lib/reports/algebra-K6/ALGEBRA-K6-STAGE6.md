@@ -618,7 +618,7 @@ No Stage-5 return is needed for that historical correction.
 
 ### Item 1 — principal covers and local inverses
 
-Commit: this item's commit, `Principal coverings and holomorphic local inverses`.
+Commit: `79138083` — `Principal coverings and holomorphic local inverses`.
 
 Old → new: `regular_principal_cover` and `restrict_free_locus` gain
 `[T2Space S] [LocallyCompactSpace S]` immediately after `[TopologicalSpace S]`, before the
@@ -670,7 +670,92 @@ RiemannSurface.power_not_covering : ∀ (a : ℕ), 1 < a → ¬IsLocalHomeomorph
 'RiemannSurface.restrict_free_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-### Remaining items
+### Item 2 — nine binder drops
 
-Item 2: exact nine binder drops; item 3: verify six existing imports; item 4: the six hygiene
-items and comprehensive gate. The native cone-order proposal is outside this packet.
+Commit: this item's commit, `Generalize surface countability and descent hypotheses`.
+
+| Record | Old → new |
+|---|---|
+| N38 `surface_fundamentalGroup_countable` | Omit `[IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B]`; keep charted space, second countability and connectedness |
+| N38 `overlap_components_countable` | Omit those two instances and `[ConnectedSpace B]`; keep charted space and second countability |
+| N43 `essential_graph_invariant` | `(a : ℕ) (ha : 0 < a) (xi z : ℂ)` → `(a : ℕ) (xi z : ℂ)` |
+| N44 `holomorphic_log_descent` | `(p : S → T) (hp : IsCoveringMap p) (hs : Function.Surjective p)` → `(p : S → T) (hs : Function.Surjective p)` |
+| N46 `peripheral_normal_closure` | `(a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b)` → `(a b : ℕ)` |
+
+All five proof bodies are byte-identical. The diff consists of the two recorded `omit` lines
+and three binder edits only. Every other argument and both N46 conclusions remain. The unchanged
+`path_cover_countability` is included in the importing probe to certify its retained context.
+All five headers and the N38 context/omit scopes were compared textually with the frozen records;
+all pass, including the ConnectedSpace drop from the overlap theorem.
+
+Consumer sweep of production Lean: the sole ordinary call is
+`surface_fundamentalGroup_countable b` in `path_cover_countability`, unchanged and re-elaborated.
+The five existing audit pairs retain their names. There are no external positional calls to edit.
+New call forms: `overlap_components_countable U V`, `essential_graph_invariant a xi z hxi`,
+`holomorphic_log_descent p hs hloc L hL hper`, and
+`peripheral_normal_closure hhol O hact hfree hdisc hp full reg hreg a b horders x mark hm0 hm1`.
+An explicit `@` call to the N38 outputs now omits the two/three removed instance arguments.
+
+Focused build: `Build completed successfully (8775 jobs).` Separate importing probe:
+`item2-probe.lean`, exit 0; all six axiom reports standard. Full source comparison and consumer
+occurrences are retained in scratch `signature-comparison.json` and `item2-consumers.txt`.
+
+```text
+@RiemannSurface.surface_fundamentalGroup_countable : ∀ {B : Type u_1} [inst : TopologicalSpace B] [ChartedSpace ℂ B]
+  [SecondCountableTopology B] [ConnectedSpace B] (b : B), Countable (FundamentalGroup B b)
+'RiemannSurface.surface_fundamentalGroup_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.path_cover_countability : ∀ {B : Type u_1} [inst : TopologicalSpace B] [inst_1 : ChartedSpace ℂ B]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 B] [T2Space B] [SecondCountableTopology B] [ConnectedSpace B] (b : B),
+  SecondCountableTopology (RiemannSurface.PathCover b) ∧ PathConnectedSpace (RiemannSurface.PathCover b)
+'RiemannSurface.path_cover_countability' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.overlap_components_countable : ∀ {B : Type u_1} [inst : TopologicalSpace B] [ChartedSpace ℂ B]
+  [SecondCountableTopology B] (U V : TopologicalSpace.Opens B),
+  (Set.range fun x => pathComponentIn (↑U ∩ ↑V) ↑x).Countable
+'RiemannSurface.overlap_components_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+RiemannSurface.essential_graph_invariant : ∀ (a : ℕ) (xi z : ℂ),
+  xi ^ a = 1 → RiemannSurface.essentialGraph a (xi * z) = RiemannSurface.essentialGraph a z
+'RiemannSurface.essential_graph_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.holomorphic_log_descent : ∀ {S : Type u_1} [inst : TopologicalSpace S] [inst_1 : ChartedSpace ℂ S]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S] [SimplyConnectedSpace S] [T2Space S] [SecondCountableTopology S]
+  {T : Type u_2} [inst_6 : TopologicalSpace T] [inst_7 : ChartedSpace ℂ T] [IsManifold (modelWithCornersSelf ℂ ℂ) 1 T]
+  [T2Space T] [SecondCountableTopology T] [ConnectedSpace T] (p : S → T),
+  Function.Surjective p →
+    (∀ (t : T),
+        ∃ e,
+          t ∈ e.target ∧
+            (∀ x ∈ e.source, ↑e x = p x) ∧
+              ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (↑e.symm) e.target) →
+      ∀ (L : S → ℂ),
+        ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 L →
+          (∀ (x y : S), p x = p y → L y - L x = 0) →
+            ∃! l, ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 l ∧ l ∘ p = L
+'RiemannSurface.holomorphic_log_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RiemannSurface.peripheral_normal_closure : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : ChartedSpace ℂ S]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [SimplyConnectedSpace S]
+  {G : Type u_1} [inst_6 : Group G] [inst_7 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  [FaithfulSMul G S],
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 fun x => g • x) →
+    ∀ (O : TopologicalSpace.Opens S) [inst_11 : MulAction G ↥O],
+      (∀ (g : G) (x : ↥O), ↑(g • x) = g • ↑x) →
+        (∀ (x : S), x ∈ O ↔ ∀ (g : G), g • x = x → g = 1) →
+          DiscreteTopology ↑(↑O)ᶜ →
+            ∀ (hp : IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G ↥O)) G)
+              (full : MulAction.orbitRel.Quotient G S ≃ₜ ℂ)
+              (reg : MulAction.orbitRel.Quotient G ↥O ≃ₜ RiemannSurface.TwicePuncturedPlane),
+              (∀ (x : ↥O), ↑(reg ⟦x⟧) = full ⟦↑x⟧) →
+                ∀ (a b : ℕ),
+                  (∀ (x : S),
+                      Nat.card ↥(MulAction.stabilizer G x) =
+                        if full ⟦x⟧ = 0 then a else if full ⟦x⟧ = 1 then b else 1) →
+                    ∀ (x : ↥O) (mark : FreeGroup (Fin 2) ≃* RiemannSurface.TraversalGroup ⟦x⟧),
+                      RiemannSurface.IsPositiveMeridian (reg ⟦x⟧) 0
+                          ((RiemannSurface.traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧)
+                            (mark (FreeGroup.of 0))) →
+                        RiemannSurface.IsPositiveMeridian (reg ⟦x⟧) 1
+                            ((RiemannSurface.traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧)
+                              (mark (FreeGroup.of 1))) →
+                          (RiemannSurface.endpointHom (Quotient.mk (MulAction.orbitRel G ↥O)) hp ⟦x⟧ x ⋯).ker =
+                              Subgroup.normalClosure {mark (FreeGroup.of 0) ^ a, mark (FreeGroup.of 1) ^ b} ∧
+                            Nonempty (G ≃* Monoid.Coprod (Multiplicative (ZMod a)) (Multiplicative (ZMod b)))
+'RiemannSurface.peripheral_normal_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+```

@@ -87,12 +87,15 @@ The earlier Done/Next/Blocked sections above are the historical packet state.
 ### Done
 
 - Item 1 / N35: all four recorded outputs implemented; focused build 8775 jobs and separate
-  signature/axiom probe pass. Commit: this commit (`Principal coverings and holomorphic local inverses`).
+  signature/axiom probe pass. Commit: `79138083`.
   The historical N35 return is resolved by the frozen instance correction.
+
+- Item 2: nine binder removals; proof bodies unchanged; focused build 8775 jobs and separate
+  signature/axiom probe pass. Commit: this commit (`Generalize surface countability and descent hypotheses`).
 
 ### In progress
 
-- Item 2: nine binder removals in the five recorded outputs.
+- Item 3: verify the six landed imports and their supplier signatures.
 
 ### Next
 

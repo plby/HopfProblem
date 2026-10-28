@@ -1198,6 +1198,7 @@ private theorem range_cast_trans_symm {x y z x' : B} (p : Path x y) (hx : x' = x
   rw [Path.trans_range, Path.symm_range]
   rfl
 
+omit [IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B] in
 theorem surface_fundamentalGroup_countable (b : B) : Countable (FundamentalGroup B b) := by
   classical
   have : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
@@ -1414,6 +1415,7 @@ theorem path_cover_countability (b : B) :
     · exact neighborhood_mono (self_mem_neighborhood z hzW₀) hWW₀
         (neighborhood_mono hz'z le_rfl hw)
 
+omit [IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B] [ConnectedSpace B] in
 theorem overlap_components_countable (U V : TopologicalSpace.Opens B) :
     (Set.range (fun x : ↥((U : Set B) ∩ V) =>
       pathComponentIn ((U : Set B) ∩ V) x.val)).Countable :=
@@ -1824,7 +1826,7 @@ section N43
 def essentialGraph (a : ℕ) (z : ℂ) : OnePoint ℂ := (Complex.exp (z⁻¹ ^ a) : ℂ)
 
 /-- The essential graph is invariant under the rotations of order `a`. -/
-theorem essential_graph_invariant (a : ℕ) (ha : 0 < a) (xi z : ℂ) (hxi : xi^a = 1) :
+theorem essential_graph_invariant (a : ℕ) (xi z : ℂ) (hxi : xi^a = 1) :
     essentialGraph a (xi*z) = essentialGraph a z := by
   unfold essentialGraph
   rw [mul_inv, mul_pow, inv_pow, hxi, inv_one, one_mul]
@@ -2340,7 +2342,7 @@ theorem logarithm_descent_iff [T2Space S] [SecondCountableTopology S] {G : Type 
 descends to a unique holomorphic function. -/
 theorem holomorphic_log_descent [T2Space S] [SecondCountableTopology S] {T : Type t} [TopologicalSpace T] [ChartedSpace ℂ T]
     [IsManifold 𝓘(ℂ,ℂ) 1 T] [T2Space T] [SecondCountableTopology T] [ConnectedSpace T]
-    (p : S → T) (hp : IsCoveringMap p) (hs : Function.Surjective p)
+    (p : S → T) (hs : Function.Surjective p)
     (hloc : ∀ t : T, ∃ e : OpenPartialHomeomorph S T, t ∈ e.target ∧
       (∀ x ∈ e.source, e x = p x) ∧ ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target)
     (L : S → ℂ) (hL : ContMDiff 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 L)
@@ -4631,7 +4633,7 @@ theorem peripheral_normal_closure
     (full : MulAction.orbitRel.Quotient G S ≃ₜ ℂ)
     (reg : MulAction.orbitRel.Quotient G O ≃ₜ TwicePuncturedPlane)
     (hreg : ∀ x : O, (reg (Quotient.mk _ x)).val = full (Quotient.mk _ (x : S)))
-    (a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b)
+    (a b : ℕ)
     (horders : ∀ x : S,
       Nat.card (MulAction.stabilizer G x) =
         if full (Quotient.mk _ x) = 0 then a else if full (Quotient.mk _ x) = 1 then b else 1)
