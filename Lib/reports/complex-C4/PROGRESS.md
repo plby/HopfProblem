@@ -28,10 +28,11 @@ with the production constants (see receipt, "Boundary check method").
 
 ## Review fixes and integration 2026-10-28 (fix seat, from merge head 565927db)
 - item 0 integration of the landed C3/K6 amendments: merged head green first try, 0 call changes, nine changed supplier types recorded — 55ce63a1
-- item 1 F1 (FiniteCoordinates imports; hol_comp_explicit → holComp, 18 occurrences; the landed hol_comp_explicit kept) — see git log
+- item 1 F1 (FiniteCoordinates imports; hol_comp_explicit → holComp, 18 occurrences; the landed hol_comp_explicit kept) — b9280e0f
+- item 2 F2 (receipt: unused dependencies, reproduced axiom counts) — see git log
 
 ## Next
-- item 2 F2 (receipt), item 3 F3/F4, item 4 receipt section, final gate
+- item 3 F3/F4, item 4 receipt section, final gate
 
 ## Blocked / waiting
 - none

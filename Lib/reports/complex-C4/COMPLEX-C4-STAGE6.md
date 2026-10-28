@@ -181,9 +181,11 @@ supplier wait (909/909 supplier declarations resolve at the head).
 ## Final check (head after C4-N20)
 
 - `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
-  `Build completed successfully (10126 jobs).` 8869 axiom lists, all within
-  `[propext, Classical.choice, Quot.sound]` (0 outside), 42 axiom-free lines; 131 lists belong to C4
-  outputs and helpers.
+  `Build completed successfully (10126 jobs).` All axiom lines within
+  `[propext, Classical.choice, Quot.sound]` (0 outside); 131 probes belong to C4 outputs and helpers.
+  (Corrected 2026-10-28: the counts "8869 axiom lists / 42 axiom-free" given here first are not
+  reproducible from the two audit modules; reproduced counts at the fix head are in
+  "Review fixes and integration 2026-10-28".)
 - `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0, `Build completed successfully (9719 jobs).`
 - `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
 - Isolation greps: `Lib` imports of Shared/Hopf/Center/W4W1: 0; `Shared` imports of Hopf/Center: 0;
@@ -202,7 +204,8 @@ supplier wait (909/909 supplier declarations resolve at the head).
   `native_covariance` (FinitePeriods, used by N15 and N17), `norm_cayley`, `mem_disc_iff_cayley`,
   `cayleyRadius_lt_one`, `mem_discOpen_iff` (FiniteCoordinates, used by N15). All probed in the audits.
 - Import deviations: DiscQuotient adds `Lib.Geometry.Complex.Surface.CyclicDescent`; FiniteCoordinates
-  adds `Lib.Geometry.Manifold.Morse.Cubic.Tanh` and `Lib.Geometry.Complex.Examples.Shear`;
+  added `Lib.Geometry.Manifold.Morse.Cubic.Tanh` and `Lib.Geometry.Complex.Examples.Shear` (both
+  unnecessary; removed 2026-10-28 by review fix F1, FiniteCoordinates now has its recorded imports);
   FiniteOpenQuotient omits the recorded `Lib.Geometry.Complex.QuotientInStages` and
   `Center.Native.Complex.PeriodOpenCenter` (unused there; the latter is imported by FiniteFillings,
   which uses `constructedOpenAtlas`); FiniteOverlap omits `Lib.Geometry.Complex.PreciselyInvariant`;
@@ -210,6 +213,26 @@ supplier wait (909/909 supplier declarations resolve at the head).
 - Dependencies recorded but not used by the proofs: N08's C2 base-change suppliers; N10 in N18 (the
   two quotient stages are done on representatives); N08 in N19 (the local biholomorphism is checked
   locally). N08 and N10 are still delivered as FREE outputs.
+- (Added 2026-10-28, review F2.) N15 uses neither N06 (`AffineData`, `affineAction`, `affineAtlas`, …)
+  nor N07's projection chain (`rotationAction`, `discPowerQuotient`, `disc_invariant_holomorphic_factor`,
+  `discProjection*`): it uses `finiteAtlas` (N04), `zero_slice_atlas`, `discOpen`/`discAtlas`,
+  `constant_affine` (N03) and the landed native/C3 inputs (`source_free`, `cyclicAction`,
+  `surfaceOrbitChart`, `RotationChart`). N13 uses none of `cayley_rotation_order`, `rotation_derivative`,
+  `cayleyHomeomorph_inverse` (the multipliers are computed from the literal matrices). Consequently the
+  following delivered FREE outputs have no consumer at HEAD outside their own FREE chain (`git grep -w`
+  over all `.lean` files except the audits; same-named Hopf/W4W1 hits are different constants):
+  N06 — `AffineData` (constructor and 13 fields), `character_extension`, `affineAction`,
+  `affineAction_formula`, `affineAction_free`, `affineAction_holomorphic`, `affineAtlas`,
+  `affineAtlas_cover`, `affine_lift_period`, `affineAtlas_product_marking` (used only by N07's
+  projection chain); N07 projection chain — `rotationAction`, `rotationAction_formula`,
+  `discPowerQuotient`, `discPowerQuotient_formula`, `disc_invariant_holomorphic_factor`, `discProjection`,
+  `discProjection_formula`, `discProjection_holomorphic`, `discProjection_local_equation`,
+  `discProjection_reduced_fibre`; N08 — `restrictedAction`, `restrictedAction_formula`,
+  `preciselyInvariantAtlas`, `restrictedAction_free_proper`, `preciselyInvariantImage`,
+  `preciselyInvariantHomeomorph`, `preciselyInvariantHomeomorph_mk`, `preciselyInvariant_biholomorphic`;
+  N10 — `residualAction`, `residualAction_formula`, `quotientInStages`, `quotientInStages_mk`,
+  `quotientInStages_orbits`, `quotientInStages_biholomorphic`; N12 — `cayleyHomeomorph_inverse`,
+  `cayley_rotation_order`, `rotation_derivative`.
 - Recorded types carry duplicated or unused instance binders (finiteAtlas, properAtlas,
   affineAction_free, affineAtlas, character_extension, constant_affine, …; the `hr`/`P` binders of
   discProjection and finite_projection_equation): reproduced, linter warnings kept.
@@ -276,3 +299,18 @@ the C3-amendment recert; no C4 record changed). No public statement changed.
   `cl_before.txt`, `cl_after.txt`): 81692 → 81691, the only difference being
   `ComplexGeometry.hol_comp_explicit`. (`Lib.Geometry.Manifold.Morse.Cubic.Tanh` still contributes 2
   constants, `Real.strictMono_tanh` through the recorded import closure.)
+
+### F2 — receipt corrections (item 2)
+
+- "For the ledger / Dependencies recorded but not used" extended by the N15/N13 non-uses and the list of
+  FREE outputs without a consumer at HEAD; the import-deviation line notes that the two FiniteCoordinates
+  imports were unnecessary (removed by F1).
+- Axiom counts reproduced at b9280e0f from the two audit modules:
+  `lake.sh build Lib.AxiomAudit Center.Proof.AxiomAudit > audit.log` (exit 0,
+  `Build completed successfully (9883 jobs).`), then the messages are joined at line wraps and counted
+  (scratch `count_axioms.py audit.log`): **8911 `depends on axioms` lists + 41 `does not depend on any
+  axioms` = 8952** = the number of `#print axioms` lines (`Lib/AxiomAudit.lean` 7085 = 7045 + 40,
+  `Center/Proof/AxiomAudit.lean` 1867 = 1866 + 1); **0 lists outside `[propext, Classical.choice,
+  Quot.sound]`**; 131 of the probes are C4's (122 outputs + 9 helpers). (The reviewer's 8731 at e870110b
+  is the same count before the merge of eb058ecd.)
+
