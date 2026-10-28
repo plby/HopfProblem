@@ -4134,3 +4134,32 @@ theorem real_kernel_row_transversality {r : ℕ}
   rw [hA, hB, hsq]
 
 end PeriodLinearAlgebra
+
+namespace PeriodLinearAlgebra
+
+/-- An anti-symplectic real change of basis `S` (`Sᵀ Q S = -Q`) also satisfies
+`S⁻ᵀ Q S⁻¹ = -Q`, and it reverses the sign of the Hermitian form `i · x ⬝ Q ȳ` of the
+alternating form `Q`. -/
+theorem antisymplectic_hermitian {n : ℕ}
+    (Q S : Matrix (Fin n) (Fin n) ℝ)
+    (hS : S.det ≠ 0) (hQ : Q.transpose = -Q) (hn : Q.det ≠ 0)
+    (hanti : S.transpose*Q*S = -Q) (x y : Fin n → ℂ) :
+    S⁻¹.transpose*Q*S⁻¹ = -Q ∧
+    Complex.I * dotProduct ((S.map Complex.ofReal).mulVec x)
+      ((Q.map Complex.ofReal).mulVec (star ((S.map Complex.ofReal).mulVec y))) =
+      -(Complex.I * dotProduct x ((Q.map Complex.ofReal).mulVec (star y))) := by
+  constructor
+  · have hu : IsUnit S.det := isUnit_iff_ne_zero.mpr hS
+    have h1 : S⁻¹.transpose * S.transpose = 1 := by
+      rw [← Matrix.transpose_mul, Matrix.mul_nonsing_inv _ hu, Matrix.transpose_one]
+    calc S⁻¹.transpose * Q * S⁻¹
+        = S⁻¹.transpose * (-(S.transpose * Q * S)) * S⁻¹ := by rw [hanti, neg_neg]
+      _ = -((S⁻¹.transpose * S.transpose) * Q * (S * S⁻¹)) := by
+          simp only [Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc]
+      _ = -Q := by rw [h1, Matrix.mul_nonsing_inv _ hu, Matrix.one_mul, Matrix.mul_one]
+  · rw [HolomorphicGraph.real_change_conjugation, ← HolomorphicGraph.transported_pairing, hanti]
+    have hm : (-Q).map Complex.ofReal = -(Q.map Complex.ofReal) := by
+      ext i j; simp
+    rw [hm, Matrix.neg_mulVec, dotProduct_neg, mul_neg]
+
+end PeriodLinearAlgebra
