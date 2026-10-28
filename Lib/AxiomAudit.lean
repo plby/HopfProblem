@@ -15283,3 +15283,26 @@ is an evidence command rather than library content.
 #print axioms NormalCrossingDeformation.Family.parameter_chart
 #check @NormalCrossingDeformation.Family.parameter_smooth
 #print axioms NormalCrossingDeformation.Family.parameter_smooth
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` (B07) -/
+
+#check @NormalCrossingDeformation.Fibre
+#print axioms NormalCrossingDeformation.Fibre
+#check @NormalCrossingDeformation.chartAt_fibre
+#print axioms NormalCrossingDeformation.chartAt_fibre
+#check @NormalCrossingDeformation.endpoint_transport
+#print axioms NormalCrossingDeformation.endpoint_transport
+#check @NormalCrossingDeformation.fibreChart
+#print axioms NormalCrossingDeformation.fibreChart
+#check @NormalCrossingDeformation.fibreChart_apply
+#print axioms NormalCrossingDeformation.fibreChart_apply
+#check @NormalCrossingDeformation.fibreChart_source
+#print axioms NormalCrossingDeformation.fibreChart_source
+#check @NormalCrossingDeformation.fibreChart_symm
+#print axioms NormalCrossingDeformation.fibreChart_symm
+#check @NormalCrossingDeformation.fibreChart_target
+#print axioms NormalCrossingDeformation.fibreChart_target
+#check @NormalCrossingDeformation.fibreChartedSpace
+#print axioms NormalCrossingDeformation.fibreChartedSpace
+#check @NormalCrossingDeformation.fibre_manifold
+#print axioms NormalCrossingDeformation.fibre_manifold
