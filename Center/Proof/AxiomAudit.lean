@@ -4873,3 +4873,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.affineCuspData_exists
 #check @Center.Native.ThetaRecognition.cuspData
 #print axioms Center.Native.ThetaRecognition.cuspData
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N30) -/
+#check @Center.Native.ThetaRecognition.periodMatrix
+#print axioms Center.Native.ThetaRecognition.periodMatrix
+#check @Center.Native.ThetaRecognition.periodPlane
+#print axioms Center.Native.ThetaRecognition.periodPlane
+#check @Center.Native.ThetaRecognition.periodPlane_eq_supplier
+#print axioms Center.Native.ThetaRecognition.periodPlane_eq_supplier
+#check @Center.Native.ThetaRecognition.selected_plane
+#print axioms Center.Native.ThetaRecognition.selected_plane

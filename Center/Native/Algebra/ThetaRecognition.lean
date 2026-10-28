@@ -7,6 +7,7 @@ import Center.Native.Complex.ScalarLift
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
 import Center.Native.Complex.SecondExtension
+import Center.Native.Complex.PeriodPlane
 
 /-!
 # Theta recognition of the native period functions
@@ -608,6 +609,32 @@ theorem affineCuspData_exists : Nonempty AffineCuspData := by
 
 /-- A chosen cusp expansion of the period and affine functions. -/
 def cuspData : AffineCuspData := Classical.choice affineCuspData_exists
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+/-- The normalized native period matrix `[Z_c, I₂]`. -/
+def periodMatrix (c : ℂ) (z : UpperHalfPlane) : Matrix (Fin 2) (Fin 4) ℂ :=
+  !![6*firstAffine z, period z, 1, 0; shifted c z, firstAffine z, 0, 1]
+/-- The normalized period plane, the kernel of the period matrix. -/
+def periodPlane (c : ℂ) (z : UpperHalfPlane) : Submodule ℂ (Fin 4 → ℂ) :=
+  (periodMatrix c z).toLin'.ker
+/-- The period plane is the kernel plane of the native graph convention. -/
+theorem periodPlane_eq_supplier (c : ℂ) (z : UpperHalfPlane) :
+    periodPlane c z = nativeGraphPlane (period z) (firstAffine z) (shifted c z) := rfl
+end Center.Native.ThetaRecognition
+namespace Center.Native.ThetaRecognition
+/-- For an admissible constant the period plane is the selected native period plane. -/
+theorem selected_plane (c : ℂ) (hc : Center.Native.Complex.AdmissibleConstant c) (z : UpperHalfPlane) :
+    periodPlane c z = (Center.Native.Complex.constructedPeriodInput c hc).periods.plane z := by
+  rw [Center.Native.Complex.constructedPeriodInput_kernel, periodPlane_eq_supplier]
+  rfl
 end Center.Native.ThetaRecognition
 
 end

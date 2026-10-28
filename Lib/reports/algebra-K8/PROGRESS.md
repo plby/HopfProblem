@@ -37,7 +37,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B26 | 3a922808 | `Lib/Geometry/Complex/Surface/DifferentialRatio.lean` (private helper `chain_analytic`; the three C3 N19 reuses verified identical, the record's `by sorry` charted-space proofs are the landed `by infer_instance`) |
 | B27 | — | reuse only (C3 N24 `imaginary_square_div`), landed signature identical |
 | B28 | e0dd4b46 | new module `Center/Native/Algebra/ThetaRecognition.lean` (registered in Center.lean and Center/Proof/AxiomAudit.lean; private power-chart construction for `nativeQuotient.local_power`, regular multiplicity of the period re-proved since the C3 lemma is private) |
-| B29 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
+| B29 | feaeb3fc | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
+| B30 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import) |
 
 ## In progress
 
