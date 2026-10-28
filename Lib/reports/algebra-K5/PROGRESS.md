@@ -1,6 +1,6 @@
 # K5 Stage 6 — progress
 
-Brief: `/home/goblin/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `bc0fed01…7132`. Base `7c957af8`.
+Brief: `/home/goblin/seats/stage6-algebra-K5/SEAT.md`. Ledger SHA-256 `824c58cd…4ef85` (re-freeze 2026-10-27 vs amended K4; boundaries up to B02 built against `bc0fed01…7132`, no implemented boundary affected). Base `7c957af8`.
 Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Done
@@ -39,6 +39,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 - B17 `Lib.Geometry.Manifold.Gluing.Annular` — committed (subject in `git log`).
 - B45 `Lib.Geometry.Manifold.Gluing.TranslationReduction` — committed (subject in `git log`).
 - B02 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
+- B29 `Center.Native.Algebra.SmoothFillingGauge` — committed (subject in `git log`).
 
 ## In progress
 
@@ -46,10 +47,8 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- Remaining implementable (inputs at head): B02 (N02 native nonextension via N01 in the cap charts),
-  B06, B07 (relative flow field / endpoint transport, FREE), B29 (residue collar; the local
-  diffeomorphism clause needs a local inverse built from `OverlapInverse`'s branch/logInv/torusCoordMap
-  and the capMk covering), then B30, B33, B37, B39, B44 (all consume N29).
+- Remaining implementable (inputs at head): B30, B33, B37, B39, B44 (all consume N29), then
+  B06, B07 (relative flow field / endpoint transport, FREE).
 
 ## Blocked / waiting
 

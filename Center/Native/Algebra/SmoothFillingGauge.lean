@@ -717,4 +717,354 @@ theorem whole_punctured_shear_nonextension (z : ℤ) (hz : z ≠ 0) :
     fin_cases i <;> simp [rc]
   rw [hl, hr', hx]
 
+/-! ### The residue-dependent cusp shift and its literal collar -/
+
+/-- The cusp shift `c(r₁, r₂) = -M₀ (v₁(r₁)/3 + A₁ v₂(r₂)/4)` of the admitted residues. -/
+def residueCuspShift (r₁ r₂ : ℤ) : Fin 4 → ℝ :=
+  -(M₀ℝ.mulVec ((1/3:ℝ) • (fun i => (fillingVector 0 r₁ i:ℝ)) +
+    (realMat A₁).mulVec ((1/4:ℝ) • (fun i => (fillingVector 1 r₂ i:ℝ)))))
+
+private theorem realMat_A₁_mulVec (x : Fin 4 → ℝ) :
+    (realMat A₁).mulVec x = ![x 0, 6 * x 0 + x 2, -6 * x 0 - x 1 - x 2, -2 * x 0 + x 1 + x 3] := by
+  funext i
+  fin_cases i <;> simp [realMat, A₁, Matrix.mulVec, dotProduct, Fin.sum_univ_four]; ring
+
+private theorem residueCuspShift_eq (r₁ r₂ : ℤ) :
+    residueCuspShift r₁ r₂ = ![-1/12, 1/12, -1/12, 1/3 - ((r₁:ℝ)/3 + (r₂:ℝ)/4)] := by
+  have h0 : (fun i => (fillingVector 0 r₁ i : ℝ)) = ![1, 2, -4, (r₁:ℝ)] := by
+    funext i; fin_cases i <;> simp [fillingVector, v₁, ε, deltaVector]
+  have h1 : (fun i => (fillingVector 1 r₂ i : ℝ)) = ![-1, -3, 3, (r₂:ℝ)] := by
+    funext i; fin_cases i <;> simp [fillingVector, v₂, ε', deltaVector]
+  rw [residueCuspShift, h0, h1, realMat_A₁_mulVec, M₀ℝ_mulVec]
+  funext i
+  fin_cases i <;> simp <;> ring
+
+private theorem paper_cuspShift_eq : paperData.cuspShift = ![-1/12, 1/12, -1/12, 1/3] := by
+  have hs₁ : paperData.shift₁ = ![1/3,2/3,-4/3,0] := by
+    ext i
+    fin_cases i <;> norm_num [LatticeData.shift₁, paperData, v₁, ε, realVec]
+  have hs₂ : paperData.shift₂ = ![-1/4,-3/4,3/4,0] := by
+    ext i
+    fin_cases i <;> norm_num [LatticeData.shift₂, paperData, v₂, ε', realVec]
+  rw [LatticeData.cuspShift, LatticeData.productShift, paperData_linRepReal_a₀, paperData_A₁, hs₁,
+    hs₂, realMat_A₁_mulVec, M₀ℝ_mulVec]
+  ext i
+  fin_cases i <;> simp <;> norm_num
+
+/-- The residue cusp shift is the paper's `c₀` moved along `e_δ` by `r₁/3 + r₂/4`; its charge is
+`-1/12` for all residues. -/
+theorem residue_cusp_shift_formula (r₁ r₂ : ℤ) :
+  residueCuspShift r₁ r₂ = paperData.cuspShift -
+    ((r₁:ℝ)/3+(r₂:ℝ)/4) • (fun i => (deltaVector i:ℝ)) ∧
+  residueCuspShift r₁ r₂ 0 = -1/12 := by
+  rw [residueCuspShift_eq, paper_cuspShift_eq]
+  refine ⟨?_, by simp⟩
+  funext i
+  fin_cases i <;> simp [deltaVector]
+
+/-- The shear `S_z` moves the residues `(r₁, r₂)` to `(r₁ - z, r₂ + z)`. -/
+theorem residue_cusp_shift_shear (r₁ r₂ z : ℤ) :
+  residueCuspShift (r₁-z) (r₂+z) = (realMat (shearMatrix z)).mulVec (residueCuspShift r₁ r₂) := by
+  rw [residueCuspShift_eq, residueCuspShift_eq]
+  funext i
+  fin_cases i <;> simp [realMat, shearMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  ring
+
+attribute [local instance] _root_.MappingTorus.LatticeModel.Data.totalChartedSpace
+open _root_.Center.Native.Algebra.MappingTorusTranslations
+/-- The residue boundary `A_{M₀, c(r₁, r₂)}`. -/
+abbrev ResidueBoundary (r₁ r₂ : ℤ) := nativeData.Total (residueCuspShift r₁ r₂)
+
+/-- The charts of the residue boundary. -/
+def residueBoundaryChartedSpace (r₁ r₂ : ℤ) : ChartedSpace ((Fin 4 → ℝ) × ℝ) (ResidueBoundary r₁ r₂) :=
+  nativeData.totalChartedSpace (residueCuspShift r₁ r₂)
+attribute [instance] residueBoundaryChartedSpace
+
+/-- The radius `(0, 1)` as an open subset of `ℝ`. -/
+def radiusChartedSpace : ChartedSpace ℝ Collar :=
+  inferInstanceAs (ChartedSpace ℝ (⟨Set.Ioo (0:ℝ) 1,isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+attribute [instance] radiusChartedSpace
+/-- The square-zero polynomial `p_d(s) = s d + (s (s - 1) / 2) N d`. -/
+def cuspPolynomial (d : Fin 4 → ℝ) (s : ℝ) : Fin 4 → ℝ :=
+  s • d + (s*(s-1)/2) • ToricCap.nilpotent d
+/-- The collar lift `(x, s, r) ↦ [torusMk (param (x - p_c(s), s, r))]`. -/
+def residueCollarLift (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) : ToricCap.Cap :=
+  ToricCap.collarLift (x-cuspPolynomial (residueCuspShift r₁ r₂) s-ToricCap.isotopy s) s r
+
+private theorem cuspPolynomial_add_one (d : Fin 4 → ℝ) (s : ℝ) :
+    cuspPolynomial d (s + 1) = realMonodromy (cuspPolynomial d s) + d := by
+  rw [realMonodromy_apply, ToricCap.M₀ℝ_mulVec_eq]
+  simp only [cuspPolynomial, ToricCap.nilpotent_add, ToricCap.nilpotent_smul,
+    ToricCap.nilpotent_nilpotent, smul_zero, add_zero]
+  funext i
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private theorem contDiff_cuspPolynomial (d : Fin 4 → ℝ) : ContDiff ℝ ∞ (cuspPolynomial d) := by
+  unfold cuspPolynomial; fun_prop
+
+private def cuspPath (d : Fin 4 → ℝ) : C(ℝ, Fin 4 → ℝ) :=
+  ⟨cuspPolynomial d, (contDiff_cuspPolynomial d).continuous⟩
+
+private theorem isotopy_eq (s : ℝ) :
+    ToricCap.isotopy s = -cuspPolynomial paperData.cuspShift s := by
+  simp only [ToricCap.isotopy, cuspPolynomial, neg_add, sub_eq_add_neg]
+
+/-- The identification `[x, s] ↦ [x - p_c(s) + p_{c₀}(s), s]` of the residue boundary with
+`MT(g₀)`. -/
+private def boundaryHomeomorph (r₁ r₂ : ℤ) :
+    ResidueBoundary r₁ r₂ ≃ₜ _root_.Center.Native.MappingTorus :=
+  (nativeData.untwist (residueCuspShift r₁ r₂) (cuspPath _)
+    (fun s => cuspPolynomial_add_one _ s)).trans
+    ((nativeData.untwist paperData.cuspShift (cuspPath _)
+      (fun s => cuspPolynomial_add_one _ s)).symm.trans nativeHomeomorph)
+
+/-- The literal collar of the residue boundary in the cap. -/
+def residueCollar (r₁ r₂ : ℤ) : ResidueBoundary r₁ r₂ × Collar → ToricCap.Cap :=
+  fun q => ToricCap.collar (boundaryHomeomorph r₁ r₂ q.1, q.2)
+
+theorem residueCollar_point (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+  residueCollar r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ x) s,r)=
+    residueCollarLift r₁ r₂ x s r := by
+  simp only [residueCollar, boundaryHomeomorph, Homeomorph.trans_apply]
+  erw [MappingTorus.LatticeModel.Data.untwist_mk, MappingTorus.LatticeModel.Data.untwist_symm_mk,
+    nativeHomeomorph_mk]
+  have h : integerLattice.mkQ x - integerLattice.mkQ (cuspPath (residueCuspShift r₁ r₂) s) +
+      integerLattice.mkQ (cuspPath paperData.cuspShift s) =
+      integerLattice.mkQ (x - cuspPolynomial (residueCuspShift r₁ r₂) s - ToricCap.isotopy s) := by
+    rw [isotopy_eq, sub_neg_eq_add, map_add, map_sub]; rfl
+  erw [h, fibreCoordinates_mk, ToricCap.collar_mk_toTorus]
+  rfl
+
+
+private theorem range_collar : Set.range ToricCap.collar = ToricCap.torusPart := by
+  ext p
+  constructor
+  · rintro ⟨q, rfl⟩
+    exact ToricCap.capHeight_collar_ne_zero q
+  · intro hp
+    exact ToricCap.exists_collar_eq hp
+
+/-- The ambient lift `((x, s), r) ↦ torusMk (param (x - p_c(s), s, r))` of the collar into the
+tube. -/
+private def tubeLift (r₁ r₂ : ℤ) (q : ((Fin 4 → ℝ) × ℝ) × Collar) : ToricCap.Tube :=
+  ToricCap.collarTube (q.1.1 - cuspPolynomial (residueCuspShift r₁ r₂) q.1.2 - ToricCap.isotopy q.1.2)
+    q.1.2 q.2
+
+private theorem contMDiff_tubeLift (r₁ r₂ : ℤ) :
+    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞ (tubeLift r₁ r₂) := by
+  rw [ToricCap.contMDiff_into_tube_iff]
+  have hval : ContMDiff (𝓘(ℝ,ℝ)) (𝓘(ℝ,ℝ)) ∞ (Subtype.val : Collar → ℝ) :=
+    contMDiff_subtype_val (U := (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ))
+  have hin : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,((Fin 4 → ℝ) × ℝ) × ℝ)) ∞
+      (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => (q.1, (q.2 : ℝ))) := by
+    exact ContMDiff.prodMk_space (contMDiff_fst : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞ (Prod.fst : ((Fin 4 → ℝ) × ℝ) × Collar → (Fin 4 → ℝ) × ℝ))
+      (hval.comp contMDiff_snd)
+  have hG : ContDiff ℝ ∞ (fun q : ((Fin 4 → ℝ) × ℝ) × ℝ =>
+      ((q.1.1 - cuspPolynomial (residueCuspShift r₁ r₂) q.1.2 - ToricCap.isotopy q.1.2, q.1.2, q.2) :
+        (Fin 4 → ℝ) × ℝ × ℝ)) := by
+    have hc := contDiff_cuspPolynomial (residueCuspShift r₁ r₂)
+    have hi := ToricCap.contDiff_isotopy
+    fun_prop
+  have h1 : ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞
+      (fun q : ((Fin 4 → ℝ) × ℝ) × Collar => ToricCap.affineParam
+        (q.1.1 - cuspPolynomial (residueCuspShift r₁ r₂) q.1.2 - ToricCap.isotopy q.1.2, q.1.2,
+          (q.2 : ℝ))) :=
+    ToricCap.contDiffOn_affineParam.contMDiffOn.comp_contMDiff (hG.contMDiff.comp hin)
+      fun q => q.2.2.1
+  exact ToricCap.contMDiffOn_torusMk.comp_contMDiff h1 fun q k => ToricCap.affineParam_ne_zero _ k
+
+private theorem residueCollar_projection (r₁ r₂ : ℤ) (q : ((Fin 4 → ℝ) × ℝ) × Collar) :
+    residueCollar r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ q.1.1) q.1.2,
+      q.2) = ToricCap.capMk (tubeLift r₁ r₂ q) := by
+  rw [residueCollar_point]
+  rfl
+
+private theorem contMDiff_residueCollar (r₁ r₂ : ℤ) :
+    ContMDiff ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace)) ∞ (residueCollar r₁ r₂) := by
+  rintro ⟨z, r⟩
+  obtain ⟨p₀, rfl⟩ := nativeData.total_projection_surjective (residueCuspShift r₁ r₂) z
+  have hloc := (nativeData.total_smooth (residueCuspShift r₁ r₂)).2 p₀
+  set L := hloc.localInverse
+  have hL : ContMDiffAt ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞
+      (fun w : ResidueBoundary r₁ r₂ × Collar => (L w.1, w.2))
+      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r) :=
+    (hloc.localInverse_contMDiffAt.comp
+      (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r)
+      contMDiffAt_fst).prodMk contMDiffAt_snd
+  have h := ((ToricCap.contMDiff_capMk.comp (contMDiff_tubeLift r₁ r₂)).contMDiffAt).comp _ hL
+  refine h.congr_of_eventuallyEq ?_
+  have hmem : (L.source ×ˢ (Set.univ : Set Collar)) ∈
+      𝓝 (nativeData.point (residueCuspShift r₁ r₂) (integerLattice.mkQ p₀.1) p₀.2, r) :=
+    (L.open_source.prod isOpen_univ).mem_nhds ⟨hloc.localInverse_mem_source, trivial⟩
+  filter_upwards [hmem] with w hw
+  obtain ⟨w₁, w₂⟩ := w
+  have hw₁ := hloc.localInverse_right_inv hw.1
+  simp only [Function.comp_apply]
+  rw [← residueCollar_projection]
+  exact congrArg (fun z => residueCollar r₁ r₂ (z, w₂)) hw₁.symm
+
+
+private theorem residueCollar_isOpenEmbedding (r₁ r₂ : ℤ) : IsOpenEmbedding (residueCollar r₁ r₂) :=
+  ToricCap.collar_isOpenEmbedding.comp
+    ((boundaryHomeomorph r₁ r₂).prodCongr (Homeomorph.refl Collar)).isOpenEmbedding
+
+private theorem range_residueCollar (r₁ r₂ : ℤ) :
+    Set.range (residueCollar r₁ r₂) = ToricCap.torusPart := by
+  rw [← range_collar]
+  change Set.range (ToricCap.collar ∘
+    ((boundaryHomeomorph r₁ r₂).prodCongr (Homeomorph.refl Collar))) = _
+  rw [Set.range_comp, Homeomorph.range_coe, Set.image_univ]
+
+/-- The boundary parameters `(x, s)` of the local logarithmic section near `u₀`. -/
+private def localBoundary (r₁ r₂ : ℤ) (u₀ w₀ u : Fin 3 → ℂ) : (Fin 4 → ℝ) × ℝ :=
+  ((ToricCap.localParam u₀ w₀ u).1 +
+      cuspPolynomial (residueCuspShift r₁ r₂) (ToricCap.localParam u₀ w₀ u).2.1 +
+      ToricCap.isotopy (ToricCap.localParam u₀ w₀ u).2.1,
+    (ToricCap.localParam u₀ w₀ u).2.1)
+
+private theorem contDiffAt_localBoundary (r₁ r₂ : ℤ) {u₀ w₀ u : Fin 3 → ℂ} (hu₀ : ∀ k, u₀ k ≠ 0)
+    (hw₀ : ∀ k, Complex.exp (w₀ k) = u₀ k) (hu : u ∈ ToricCap.goodSet u₀) :
+    ContDiffAt ℝ ∞ (localBoundary r₁ r₂ u₀ w₀) u := by
+  have hp := ToricCap.contDiffAt_localParam hu₀ hu.1.1 hw₀ hu.1.2 hu.2
+  have hx : ContDiffAt ℝ ∞ (fun u => (ToricCap.localParam u₀ w₀ u).1) u := contDiffAt_fst.comp u hp
+  have hs : ContDiffAt ℝ ∞ (fun u => (ToricCap.localParam u₀ w₀ u).2.1) u :=
+    contDiffAt_fst.comp u (contDiffAt_snd.comp u hp)
+  exact ((hx.add ((contDiff_cuspPolynomial _).contDiffAt.comp u hs)).add
+    (ToricCap.contDiff_isotopy.contDiffAt.comp u hs)).prodMk hs
+
+/-- The local logarithmic section is a section of the collar. -/
+private theorem residueCollar_localBoundary (r₁ r₂ : ℤ) {u₀ w₀ : Fin 3 → ℂ} (hu₀ : ∀ k, u₀ k ≠ 0)
+    (hw₀ : ∀ k, Complex.exp (w₀ k) = u₀ k) {y : ToricCap.Tube} (hy : ToricCap.height y.1 ≠ 0)
+    (hu : ToricCap.torusCoordMap y.1 ∈ ToricCap.goodSet u₀) :
+    ∃ h : 0 < (ToricCap.localParam u₀ w₀ (ToricCap.torusCoordMap y.1)).2.2 ∧
+        (ToricCap.localParam u₀ w₀ (ToricCap.torusCoordMap y.1)).2.2 < 1,
+      residueCollar r₁ r₂ (nativeData.point (residueCuspShift r₁ r₂)
+        (integerLattice.mkQ (localBoundary r₁ r₂ u₀ w₀ (ToricCap.torusCoordMap y.1)).1)
+        (localBoundary r₁ r₂ u₀ w₀ (ToricCap.torusCoordMap y.1)).2,
+        ⟨_, h⟩) = ToricCap.capMk y := by
+  set u := ToricCap.torusCoordMap y.1
+  have hr := ToricCap.localParam_radius_eq (w₀ := w₀) hu₀ hu.1.1 hw₀
+  refine ⟨⟨hr ▸ norm_pos_iff.mpr (hu.1.1 2), hr ▸ hu.1.2⟩, ?_⟩
+  rw [residueCollar_point, residueCollarLift, ToricCap.collarLift]
+  congr 1
+  apply Subtype.ext
+  rw [ToricCap.collarTube_val]
+  have hx : ∀ a b c : Fin 4 → ℝ, a + b + c - b - c = a := fun a b c => by abel
+  simp only [localBoundary, hx]
+  rw [show ((ToricCap.localParam u₀ w₀ u).1, (ToricCap.localParam u₀ w₀ u).2.1,
+      (ToricCap.localParam u₀ w₀ u).2.2) = ToricCap.localParam u₀ w₀ u from rfl,
+    ToricCap.affineParam_localParam hu₀ hu.1.1 hw₀ hu.1.2, ToricCap.torusMk_torusCoordMap hy]
+
+private theorem capMk_torusTube : ToricCap.capMk '' ToricCap.torusTube = ToricCap.torusPart := by
+  ext p
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact hy
+  · intro hp
+    obtain ⟨y, rfl⟩ := ToricCap.capMk_surjective p
+    exact ⟨y, hp, rfl⟩
+
+/-- The residue boundary collar is an open embedding onto the torus part of the cap and a local
+diffeomorphism. -/
+theorem residue_collar_geometry (r₁ r₂ : ℤ) :
+  IsOpenEmbedding (residueCollar r₁ r₂) ∧
+  Set.range (residueCollar r₁ r₂)=ToricCap.torusPart ∧
+  IsLocalDiffeomorph ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ)))
+    (𝓘(ℝ,ModelSpace)) ∞ (residueCollar r₁ r₂) := by
+  have hemb := residueCollar_isOpenEmbedding r₁ r₂
+  have hrange := range_residueCollar r₁ r₂
+  refine ⟨hemb, hrange, ?_⟩
+  set e := hemb.toOpenPartialHomeomorph (residueCollar r₁ r₂) with he
+  have hinv : ContMDiffOn (𝓘(ℝ,ModelSpace)) ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ e.symm
+      ToricCap.torusPart := by
+    refine CoveringQuotient.contMDiffOn_of_comp_of_image ToricCap.isQuotientCoveringMap_capMk
+      ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) ∞ ToricCap.contMDiff_tube_smul
+      (isOpen_ne_fun ToricCap.continuous_capHeight continuous_const) ToricCap.isOpen_torusTube
+      capMk_torusTube ?_
+    intro y₀ hy₀
+    refine ContMDiffAt.contMDiffWithinAt ?_
+    obtain ⟨u₀, hu₀, hu₀y⟩ := ToricCap.exists_torusMk_of_height_ne_zero hy₀
+    have hu₀2 : ‖u₀ 2‖ < 1 := by
+      have h : ‖ToricCap.height y₀.1‖ < 1 := y₀.2
+      rwa [← hu₀y, ToricCap.height_torusMk hu₀] at h
+    obtain ⟨⟨x₀, s₀, r₀⟩, _, _, hp₀⟩ := ToricCap.exists_affineParam_eq hu₀ hu₀2
+    set w₀ : Fin 3 → ℂ := ToricCap.logParam (x₀ + ToricCap.isotopy s₀, s₀, r₀) with hw₀def
+    have hw₀ : ∀ k, Complex.exp (w₀ k) = u₀ k := fun k => by rw [← hp₀]; rfl
+    have hu₀good : ToricCap.torusCoordMap y₀.1 ∈ ToricCap.goodSet u₀ := by
+      rw [← hu₀y, ToricCap.torusCoordMap_torusMk hu₀]
+      exact ⟨⟨hu₀, hu₀2⟩, ToricCap.self_mem_branchDom hu₀⟩
+    have hval : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ModelSpace)) ∞
+        (fun y : ToricCap.Tube => ToricCap.torusCoordMap y.1) y₀ :=
+      (ToricCap.contMDiffAt_torusCoordMap hy₀).comp y₀ ToricCap.contMDiff_tube_val.contMDiffAt
+    have hnear : ∀ᶠ y in 𝓝 y₀, y ∈ ToricCap.torusTube ∧
+        ToricCap.torusCoordMap y.1 ∈ ToricCap.goodSet u₀ :=
+      Filter.Eventually.and (ToricCap.isOpen_torusTube.mem_nhds hy₀)
+        (hval.continuousAt.preimage_mem_nhds ((ToricCap.isOpen_goodSet u₀).mem_nhds hu₀good))
+    have hsymm : ∀ y : ToricCap.Tube, y ∈ ToricCap.torusTube →
+        ToricCap.torusCoordMap y.1 ∈ ToricCap.goodSet u₀ →
+        (e.symm (ToricCap.capMk y)).1 = nativeData.point (residueCuspShift r₁ r₂)
+          (integerLattice.mkQ (localBoundary r₁ r₂ u₀ w₀ (ToricCap.torusCoordMap y.1)).1)
+          (localBoundary r₁ r₂ u₀ w₀ (ToricCap.torusCoordMap y.1)).2 ∧
+        ((e.symm (ToricCap.capMk y)).2 : ℝ) =
+          (ToricCap.localParam u₀ w₀ (ToricCap.torusCoordMap y.1)).2.2 := by
+      intro y hy hu
+      obtain ⟨h, hcol⟩ := residueCollar_localBoundary r₁ r₂ hu₀ hw₀ hy hu
+      rw [← hcol, he, hemb.toOpenPartialHomeomorph_left_inv]
+      exact ⟨rfl, rfl⟩
+    have h1 : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,(Fin 4 → ℝ) × ℝ)) ∞
+        (fun y => (e.symm (ToricCap.capMk y)).1) y₀ := by
+      have hb := (contDiffAt_localBoundary r₁ r₂ hu₀ hw₀ hu₀good).contMDiffAt.comp y₀ hval
+      refine (((nativeData.total_smooth (residueCuspShift r₁ r₂)).2.contMDiff.contMDiffAt).comp y₀
+        hb).congr_of_eventuallyEq ?_
+      filter_upwards [hnear] with y hy
+      exact (hsymm y hy.1 hy.2).1
+    have h2 : ContMDiffAt (𝓘(ℝ,ModelSpace)) (𝓘(ℝ,ℝ)) ∞
+        (fun y => (e.symm (ToricCap.capMk y)).2) y₀ := by
+      refine (ContMDiffAt.subtypeVal_comp_iff
+        (⟨Set.Ioo (0:ℝ) 1, isOpen_Ioo⟩ : TopologicalSpace.Opens ℝ)
+        (fun y => (e.symm (ToricCap.capMk y)).2) y₀).mp ?_
+      have hp := ToricCap.contDiffAt_localParam (w₀ := w₀) hu₀ hu₀good.1.1 hw₀ hu₀good.1.2
+        hu₀good.2
+      have hr : ContDiffAt ℝ ∞ (fun u => (ToricCap.localParam u₀ w₀ u).2.2)
+          (ToricCap.torusCoordMap y₀.1) := contDiffAt_snd.comp _ (contDiffAt_snd.comp _ hp)
+      refine (hr.contMDiffAt.comp y₀ hval).congr_of_eventuallyEq ?_
+      filter_upwards [hnear] with y hy
+      exact (hsymm y hy.1 hy.2).2
+    exact h1.prodMk h2
+  let Φ : PartialDiffeomorph ((𝓘(ℝ,(Fin 4 → ℝ) × ℝ)).prod (𝓘(ℝ,ℝ))) (𝓘(ℝ,ModelSpace))
+      (ResidueBoundary r₁ r₂ × Collar) ToricCap.Cap ∞ :=
+    { toPartialEquiv := e.toPartialEquiv
+      open_source := e.open_source
+      open_target := e.open_target
+      contMDiffOn_toFun := (contMDiff_residueCollar r₁ r₂).contMDiffOn
+      contMDiffOn_invFun := by
+        have ht : e.target = ToricCap.torusPart := by
+          rw [he, hemb.toOpenPartialHomeomorph_target, hrange]
+        change ContMDiffOn _ _ ∞ e.symm e.target
+        rw [ht]
+        exact hinv }
+  intro x
+  refine ⟨Φ, ?_, fun _ _ => rfl⟩
+  change x ∈ e.source
+  rw [he, hemb.toOpenPartialHomeomorph_source]
+  trivial
+
+/-- Along the collar the cap height is `exp (log r + 2πi s)`. -/
+theorem residue_collar_height (r₁ r₂ : ℤ) (x : Fin 4 → ℝ) (s : ℝ) (r : Collar) :
+  ToricCap.capHeight (residueCollarLift r₁ r₂ x s r)=
+    Complex.exp ((Real.log (r:ℝ):ℂ)+2*Real.pi*Complex.I*s) := by
+  rw [residueCollarLift, ToricCap.capHeight_collarLift, ToricCap.logHeight]
+  congr 1
+  ring
+
+/-- The cusp lift of the residue datum has affine part the residue cusp shift. -/
+theorem residue_lift_word (r₁ r₂ : ℤ) :
+  (residueData r₁ r₂).cuspShift=residueCuspShift r₁ r₂ := by
+  have h : (residueData r₁ r₂).linRepReal a₀ = M₀ℝ := paperData_linRepReal_a₀
+  rw [LatticeData.cuspShift, LatticeData.productShift, h, residueCuspShift, add_comm]
+  rfl
+
 end Center.Native.Algebra.SmoothFillingGauge

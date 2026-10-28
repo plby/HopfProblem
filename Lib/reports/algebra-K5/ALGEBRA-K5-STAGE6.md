@@ -10,6 +10,17 @@ hash). Textbook SHA-256 `af402e670eed3001e3d5a8db4be784e0393e8fe49d845c3c0953a3e
 Toolchain Lean v4.33.0, Lake 5, through `/home/goblin/seats/stage6-algebra-K5/lake.sh` (cores 8-15).
 Progress and resume notes: `PROGRESS.md` next to this file.
 
+Ledger re-freeze (recorded by the fresh agent that resumed the branch at `64cc1aa4`, 2026-10-28): the
+K5 ledger was recertified against the amended K4 ledger and is frozen GO at SHA-256
+`824c58cd54e9ccec4c355f55bb391b8e11efc3413d7de47fe6eb9400fde4ef85` (verified with `sha256sum`; section
+"Re-freeze 2026-10-27 — targeted recertification against amended K4" of
+`CENTER_NATIVE_SMOOTH_FILLING_GAUGE_LEDGER_REVIEW.md`, receipt `RECERT_K5_VS_K4_AMEND_2026-10-27.md`).
+The boundaries up to B02 were built against the previous hash
+`bc0fed0192b5991f571a55df44398bc8b91993696279378c70ff60d3117e7132`; the only edits are the two K4 N18
+quotations (`ZMod.signed_crt`, `ZMod.signed_bezout_normalizer` without the binders `hm`/`hr`) and the K4
+supplier fingerprint — CHARGED supplier records that are supplier waits at this head (K4 not merged), so
+no implemented boundary is affected. Boundaries from B29 on are built against `824c58cd…`.
+
 ## Actual supplier signatures
 
 `SUPPLIER-SIGNATURES.md` next to this file: every declaration quoted in the ledger §4.3 supplier
@@ -64,6 +75,7 @@ Summary of the missing ones:
 | B17 | (commit `B17` subject in `git log`) | 2/2 | `lake.sh build Lib.Geometry.Manifold.Gluing.Annular` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
 | B45 | (commit `B45` subject in `git log`) | 3/3 | `lake.sh build Lib.Geometry.Manifold.Gluing.TranslationReduction` exit 0 | all 3 within `[propext, Classical.choice, Quot.sound]` |
 | B02 | (commit `B02` subject in `git log`) | 2/2 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 2 within `[propext, Classical.choice, Quot.sound]` |
+| B29 | (commit `B29` subject in `git log`) | 13/13 | `lake.sh build Center.Native.Algebra.SmoothFillingGauge` exit 0 | all 13 within `[propext, Classical.choice, Quot.sound]` |
 
 ## Notes on the recorded contexts
 
@@ -83,6 +95,20 @@ Summary of the missing ones:
 - B27: the two residue statements are proved directly by integer divisibility (`ZMod.intCast_zmod_eq_zero_iff_dvd`, `omega`); the K4 N18 interface `ZMod.signed_crt`/`signed_bezout_normalizer` (not at head) is not used. No statement depends on it.
 - B48: the frame identity is proved by direct multiplication; the FREE N47 block lemma is not needed for the literal 2 × 4 frame.
 - B02: `Lib.Topology.Toric.LogarithmicShear` is imported (N01). The deck translation is excluded by enumerating the rays of the base cone rather than through `finite_translation_stabilizer`.
+
+- B29: `residueCollar` is `collar ∘ (Θ × id)` for the homeomorphism `Θ : A_{M₀,c(r₁,r₂)} ≃ₜ MT(g₀)`,
+  `[x, s] ↦ [x - p_c(s) + p_{c₀}(s), s]`, composed of the two landed K3 untwistings and
+  `nativeHomeomorph`; open embedding and range come from the landed `ToricCap.collar` results. The
+  local-diffeomorphism clause: the collar is smooth through its lift `capMk ∘ torusMk ∘ affineParam` on
+  `ℝ⁴ × ℝ × (0,1)` and the local inverses of the covering `ℝ⁴ × ℝ → A_{M₀,c}`; its inverse on the torus
+  part is smooth through `CoveringQuotient.contMDiffOn_of_comp_of_image` and the local logarithmic section
+  `ToricCap.localParam` (branch / `logInv` / `torusCoordMap`). Private helpers (not consumed by later
+  nodes): `realMat_A₁_mulVec`, `residueCuspShift_eq`, `paper_cuspShift_eq`, `cuspPolynomial_add_one`,
+  `contDiff_cuspPolynomial`, `cuspPath`, `isotopy_eq`, `boundaryHomeomorph`, `range_collar`,
+  `tubeLift`, `contMDiff_tubeLift`, `residueCollar_projection`, `contMDiff_residueCollar`,
+  `residueCollar_isOpenEmbedding`, `range_residueCollar`, `localBoundary`, `contDiffAt_localBoundary`,
+  `residueCollar_localBoundary`, `capMk_torusTube`. The FREE N01 and the N18/N19 outputs are not needed by
+  the proof.
 
 ## Returns and supplier waits
 

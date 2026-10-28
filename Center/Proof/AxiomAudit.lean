@@ -2538,3 +2538,32 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.affine_untwisting_zero
 #check @Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension
 #print axioms Center.Native.Algebra.SmoothFillingGauge.whole_punctured_shear_nonextension
+
+/-! ## Smooth filling gauge: `Center.Native.Algebra.SmoothFillingGauge` (B29) -/
+
+#check @Center.Native.Algebra.SmoothFillingGauge.ResidueBoundary
+#print axioms Center.Native.Algebra.SmoothFillingGauge.ResidueBoundary
+#check @Center.Native.Algebra.SmoothFillingGauge.cuspPolynomial
+#print axioms Center.Native.Algebra.SmoothFillingGauge.cuspPolynomial
+#check @Center.Native.Algebra.SmoothFillingGauge.radiusChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.radiusChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueBoundaryChartedSpace
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueBoundaryChartedSpace
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollar
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollar
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollarLift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollarLift
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCollar_point
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCollar_point
+#check @Center.Native.Algebra.SmoothFillingGauge.residueCuspShift
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residueCuspShift
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_collar_geometry
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_collar_geometry
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_collar_height
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_collar_height
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_formula
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_formula
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_shear
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_cusp_shift_shear
+#check @Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
+#print axioms Center.Native.Algebra.SmoothFillingGauge.residue_lift_word
