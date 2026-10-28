@@ -114,7 +114,7 @@ theorem oddDerivative_inversion (T : ℂ) (hT : 0 < T.im) :
     (f₁ := fun y => c * Complex.exp (Real.pi*Complex.I*(y*T)^2/T) * odd (y*T) T)
     (Filter.Eventually.of_forall fun y => by simp only [Pi.mul_apply]; ring)
   rw [h'.deriv]
-  simp only [zero_mul, odd_zero T hT, mul_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero,
+  simp only [zero_mul, odd_zero T, mul_zero, zero_add, ne_eq, OfNat.ofNat_ne_zero,
     not_false_eq_true, zero_pow, zero_div, Complex.exp_zero, one_mul]
   ring
 

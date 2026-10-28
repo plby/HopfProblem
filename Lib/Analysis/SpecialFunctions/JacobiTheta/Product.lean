@@ -418,7 +418,7 @@ theorem odd_zero_iff (x T : ℂ) (hT : 0 < T.im) : odd x T = 0 ↔ x ∈ unitLat
       rw [hj]; push_cast; ring
 
 /-- The odd theta function vanishes at the origin. -/
-theorem odd_zero (T : ℂ) (hT : 0 < T.im) : odd 0 T = 0 := by
+theorem odd_zero (T : ℂ) : odd 0 T = 0 := by
   have h := odd_neg 0 T
   rw [neg_zero] at h
   linear_combination h / 2
@@ -537,7 +537,7 @@ theorem odd_simple_zero (x T : ℂ) (hT : 0 < T.im) (hx : x ∈ unitLattice T) :
   have ho := ((odd_entire T hT) 0).hasDerivAt
   have hprod : HasDerivAt (fun y => (-1 : ℂ)^m * a * (Complex.exp (b*y) * odd y T)) _ 0 :=
     (he.mul ho).const_mul ((-1 : ℂ)^m * a)
-  rw [hd, hfun, hprod.deriv, odd_zero T hT]
+  rw [hd, hfun, hprod.deriv, odd_zero T]
   simp only [mul_zero, Complex.exp_zero, one_mul, zero_add]
   refine mul_ne_zero (mul_ne_zero (zpow_ne_zero _ (by norm_num)) ha) ?_
   have : deriv (fun x => odd x T) 0 = oddDerivative T := rfl
