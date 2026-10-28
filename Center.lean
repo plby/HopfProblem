@@ -196,6 +196,7 @@ import Center.Native.Complex.FinitePeriods
 import Center.Native.Complex.FiniteNeighborhoods
 import Center.Native.Complex.FiniteOpenQuotient
 import Center.Native.Complex.FiniteOverlap
+import Center.Native.Complex.FiniteSmooth
 
 /-!
 # `Center`: material specific to the center construction
