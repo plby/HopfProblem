@@ -171,3 +171,58 @@ Outputs: nativeNeighborhoodSmoothCharts (displayed body), finite_smooth_compatib
 Outputs: finite_projection_equation, finite_shrink_holomorphic, finite_frames_compatible, finite_local_conclusion (4). Shrinking is read through finiteToOpen (N19, ComplexManifold.contMDiff_of_isLocalDiffeomorph_comp); equal planes give equal period inputs (all other fields are propositions), so the frames statement is the identity. Extra import Center.Native.Complex.PeriodOpenCenter (constructedOpenAtlas; the ledger carries it through the N18 file). The recorded binder P of finite_projection_equation is unused (warning kept). Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=4 mismatch=0`; 4 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+## Returns and supplier waits
+
+None. All 20 boundaries are constructed with the recorded signatures (per-boundary probes: every
+output matches the ledger type including binder annotations); no Stage-5 or Stage-1–3 return, no
+supplier wait (909/909 supplier declarations resolve at the head).
+
+## Final check (head after C4-N20)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`: exit 0,
+  `Build completed successfully (10126 jobs).` 8869 axiom lists, all within
+  `[propext, Classical.choice, Quot.sound]` (0 outside), 42 axiom-free lines; 131 lists belong to C4
+  outputs and helpers.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: exit 0, `Build completed successfully (9719 jobs).`
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation greps: `Lib` imports of Shared/Hopf/Center/W4W1: 0; `Shared` imports of Hopf/Center: 0;
+  `Center` imports of Hopf: 0; no new Lib file names a project constant; no change under `Hopf/`.
+- `git diff --check 729e943e HEAD`: clean. No `sorry`/`axiom`/`opaque`/`native_decide` in changed files.
+- Closure `Center.Native.mathoverflow_1973_of_native` (`W4W1.NativeCircuit`): 103200 constants,
+  0 from `Shared.Proof.LCP`, 0 from `Hopf` (unchanged from 103200: no C4 module is in its closure).
+- Closure `Center.Native.Complex.Finite.finite_local_conclusion` (`Center.Native.Complex.FiniteFillings`):
+  81696 constants, 0 from `Shared.Proof.LCP`, 0 from `Hopf`.
+
+## For the ledger
+
+- Unrecorded public helpers consumed across files: `ComplexGeometry.Finite.affineAction_fst`
+  (FiniteAffine, used by DiscQuotient), `ComplexGeometry.Finite.zero_slice_atlas` (DiscQuotient, used
+  by N07 and N15), `Center.Native.Complex.Finite.native_lattice_iff`, `native_torus_shift`,
+  `native_covariance` (FinitePeriods, used by N15 and N17), `norm_cayley`, `mem_disc_iff_cayley`,
+  `cayleyRadius_lt_one`, `mem_discOpen_iff` (FiniteCoordinates, used by N15). All probed in the audits.
+- Import deviations: DiscQuotient adds `Lib.Geometry.Complex.Surface.CyclicDescent`; FiniteCoordinates
+  adds `Lib.Geometry.Manifold.Morse.Cubic.Tanh` and `Lib.Geometry.Complex.Examples.Shear`;
+  FiniteOpenQuotient omits the recorded `Lib.Geometry.Complex.QuotientInStages` and
+  `Center.Native.Complex.PeriodOpenCenter` (unused there; the latter is imported by FiniteFillings,
+  which uses `constructedOpenAtlas`); FiniteOverlap omits `Lib.Geometry.Complex.PreciselyInvariant`;
+  FiniteSmooth imports `Center.Native.Complex.FiniteOverlap` (its proof goes through N19).
+- Dependencies recorded but not used by the proofs: N08's C2 base-change suppliers; N10 in N18 (the
+  two quotient stages are done on representatives); N08 in N19 (the local biholomorphism is checked
+  locally). N08 and N10 are still delivered as FREE outputs.
+- Recorded types carry duplicated or unused instance binders (finiteAtlas, properAtlas,
+  affineAction_free, affineAtlas, character_extension, constant_affine, …; the `hr`/`P` binders of
+  discProjection and finite_projection_equation): reproduced, linter warnings kept.
+- The recorded `affineAction` type has no instance binders, so its body is the action by iterates of
+  the affine homeomorphism (definitionally the C1 `cyclicAction` of the biholomorphic generator).
+
+## For the owner
+
+The finite fillings are complete as recorded: at both cone points the neighbourhood carries a
+complex structure from the restricted period family, the coarse coordinate `[z] ↦ C(z)^m` is a chart
+of the C3 coarse base (via the Cayley rotation chart), the projection has multiplicity 3 resp. 4 with
+a smooth reduced central fibre, the neighbourhood embeds holomorphically in the open center, and the
+complex structure induces the native smooth structure. The multipliers checked from the literal
+generators are the positive ones, e^{2πi/3} at t₁i and i at i.
+
+Model and effort: Claude Opus 5.5 (claude-opus-5-5), effort high.
