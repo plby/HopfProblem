@@ -16781,21 +16781,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.positive_circle_lift
 #check @ComplexGeometry.exterior_strip_representative
 #print axioms ComplexGeometry.exterior_strip_representative
-/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson` (K8 N08) -/
-#check @JacobiTheta.fourier
-#print axioms JacobiTheta.fourier
-#check @JacobiTheta.gaussian
-#print axioms JacobiTheta.gaussian
-#check @JacobiTheta.twisted_poisson
-#print axioms JacobiTheta.twisted_poisson
-#check @JacobiTheta.gaussian_fourier
-#print axioms JacobiTheta.gaussian_fourier
-#check @JacobiTheta.gaussian_schwartz
-#print axioms JacobiTheta.gaussian_schwartz
-#check @JacobiTheta.gaussian_derivatives_summable
-#print axioms JacobiTheta.gaussian_derivatives_summable
-#check @JacobiTheta.sqrt_branch
-#print axioms JacobiTheta.sqrt_branch
 /-! ## Osgood's lemma, `Lib.Analysis.Complex.Osgood` (K8 supplier of N01/N05/N07/N11) -/
 #check @ComplexGeometry.analyticOnNhd_of_separately_holomorphic
 #print axioms ComplexGeometry.analyticOnNhd_of_separately_holomorphic

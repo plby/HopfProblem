@@ -1,6 +1,5 @@
 module
 public import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
-public import Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 public import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
 
 /-!

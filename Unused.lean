@@ -35,6 +35,7 @@ import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
 import Unused.Geometry.Complex.Surface.RealValued
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
+import Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Unused.Topology.Collar.Extension
 import Unused.Topology.MappingTorus.LatticeModelManifold
 import Unused.Topology.MappingTorus.TranslationDefect
@@ -143,7 +144,26 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   (receipt `Lib/reports/algebra-K4/ALGEBRA-K4-STAGE6.md`, "Amendment 2026-10-27").
 * `Unused.Topology.MappingTorus.{RadialTranslation,RadialCap}`: the constant correction of a
   radial lift and the second name `RadialCap.Radius` of the interval of radii (same receipt).
+* `Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson`: twisted Poisson summation and the
+  Fourier transform of a complex Gaussian, whole file moved from `Lib`; the theta inversion law
+  uses Mathlib's functional equation of `jacobiTheta₂` instead (receipt
+  `Lib/reports/algebra-K8/ALGEBRA-K8-STAGE6.md`, "Amendment packet 2026-10-29").
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
 #print axioms ComplexGeometry.real_valued_holomorphic_constant
+
+#check @JacobiTheta.fourier
+#print axioms JacobiTheta.fourier
+#check @JacobiTheta.gaussian
+#print axioms JacobiTheta.gaussian
+#check @JacobiTheta.twisted_poisson
+#print axioms JacobiTheta.twisted_poisson
+#check @JacobiTheta.gaussian_fourier
+#print axioms JacobiTheta.gaussian_fourier
+#check @JacobiTheta.gaussian_schwartz
+#print axioms JacobiTheta.gaussian_schwartz
+#check @JacobiTheta.gaussian_derivatives_summable
+#print axioms JacobiTheta.gaussian_derivatives_summable
+#check @JacobiTheta.sqrt_branch
+#print axioms JacobiTheta.sqrt_branch
