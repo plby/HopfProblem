@@ -15654,3 +15654,8 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.discrete_complement_connected
 #check @RiemannSurface.surface_cover_prerequisites
 #print axioms RiemannSurface.surface_cover_prerequisites
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N37) -/
+
+#check @RiemannSurface.covering_hausdorff
+#print axioms RiemannSurface.covering_hausdorff

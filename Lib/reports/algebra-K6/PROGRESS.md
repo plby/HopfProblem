@@ -41,7 +41,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B31 | 28262fba | Lib.Geometry.Complex.Surface.Covering |
 | B32 | 59cbf8dd | Lib.Geometry.Complex.Surface.Covering |
 | B33 | d43125c8 | Lib.Geometry.Complex.Surface.Covering |
-| B34 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B34 | 5dcacd39 | Lib.Geometry.Complex.Surface.Covering |
+| B37 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -49,11 +50,12 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B35 is returned (two outputs false as stated); next B36 (N36: marked universal path cover).
+- B36 (N36, universal path cover) pending; next tractable: B40, B41, B42, B43, B44, B47, B54–B56.
 
 ## Blocked / returns
 
-- none yet
+- B35 (N35): RETURN to Stage 1–3, `regular_principal_cover` and `restrict_free_locus` false as
+  stated (no `T2Space`/`LocallyCompactSpace`); see the receipt. Boundary not committed.
 
 ## How to resume
 

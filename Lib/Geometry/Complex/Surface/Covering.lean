@@ -411,4 +411,19 @@ theorem surface_cover_prerequisites : PathConnectedSpace S ∧ LocallyPathConnec
 
 end N34
 
+section N37
+variable {E : Type u} {B : Type v} [TopologicalSpace E] [TopologicalSpace B] [T2Space B]
+
+/-- The total space of a covering of a Hausdorff space is Hausdorff. -/
+theorem covering_hausdorff (p : E → B) (hp : IsCoveringMap p) : T2Space E := by
+  refine ⟨fun e₁ e₂ hne => ?_⟩
+  by_cases hp12 : p e₁ = p e₂
+  · obtain ⟨s₁, s₂, h₁, h₂, he₁, he₂, hdis⟩ := hp.isSeparatedMap e₁ e₂ hp12 hne
+    exact ⟨s₁, s₂, h₁, h₂, he₁, he₂, hdis⟩
+  · obtain ⟨u₁, u₂, h₁, h₂, hu₁, hu₂, hdis⟩ := t2_separation hp12
+    exact ⟨p ⁻¹' u₁, p ⁻¹' u₂, h₁.preimage hp.continuous, h₂.preimage hp.continuous, hu₁, hu₂,
+      hdis.preimage p⟩
+
+end N37
+
 end RiemannSurface

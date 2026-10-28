@@ -48,9 +48,28 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B31 | 28262fba | `RiemannSurface.quotient_separation` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B32 | 59cbf8dd | `RiemannSurface.quotient_countability`, `RiemannSurface.quotient_open_countability` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B33 | d43125c8 | `RiemannSurface.coarseAtlas`, `RiemannSurface.coarse_chart_holomorphic` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B34 | (the commit adding this line) | `RiemannSurface.discrete_complement_connected`, `RiemannSurface.surface_cover_prerequisites` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B34 | 5dcacd39 | `RiemannSurface.discrete_complement_connected`, `RiemannSurface.surface_cover_prerequisites` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B37 | (the commit adding this line) | `RiemannSurface.covering_hausdorff` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
+
+- **B35 / N35 — RETURN to Stage 1–3 (false as stated): `RiemannSurface.regular_principal_cover`
+  and `RiemannSurface.restrict_free_locus`.** Their context has only `[TopologicalSpace S]` with
+  `[ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]` (and `[IsCancelSMul G S]` resp. freeness
+  on `O`), no `[T2Space S]` and no `[LocallyCompactSpace S]`. Counterexample: `S = ℝ` with the
+  cocountable topology and `G = Multiplicative ℚ` acting by translations. Translations are
+  homeomorphisms, the action is free, and it is properly discontinuous in Mathlib's sense, since
+  compact subsets of an uncountable cocountable space are finite and a free action moves a finite
+  `K` onto a finite `L` for at most `|K| |L|` elements. But any two nonempty open sets meet, so no
+  neighbourhood `U` of a point satisfies `g • U ∩ U = ∅` for `g ≠ 1`, and the `disjoint` field of
+  `IsQuotientCoveringMap` fails; with `O = ⊤` the same space refutes `restrict_free_locus`. Mathlib's
+  `isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul` assumes
+  `[LocallyCompactSpace E] [T2Space E]`; adding `[T2Space S] [LocallyCompactSpace S]` to both records
+  (as N29 and N31 already carry) makes them provable (for `restrict_free_locus`, applied to the open
+  subspace `O`). The other two outputs of N35 (`regular_local_inverse`, `power_not_covering`) are
+  true, but the boundary is stopped as the brief directs. No later K6 node consumes the two false
+  outputs (N36, N39 and N46 take the covering property as a hypothesis; N54 is the existing native
+  theorem).
 
 ## Actual supplier signatures
 
