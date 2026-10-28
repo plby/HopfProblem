@@ -4912,3 +4912,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N34) -/
 #check @Center.Native.ThetaRecognition.native_weight_two_orders
 #print axioms Center.Native.ThetaRecognition.native_weight_two_orders
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N44) -/
+#check @Center.Native.ThetaRecognition.discriminant
+#print axioms Center.Native.ThetaRecognition.discriminant
+#check @Center.Native.ThetaRecognition.discriminant_shift
+#print axioms Center.Native.ThetaRecognition.discriminant_shift
+#check @Center.Native.ThetaRecognition.discriminant_invariant
+#print axioms Center.Native.ThetaRecognition.discriminant_invariant
+#check @Center.Native.ThetaRecognition.discriminant_coarse
+#print axioms Center.Native.ThetaRecognition.discriminant_coarse

@@ -11,6 +11,7 @@ import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
 import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
+import Lib.Analysis.Complex.Mobius
 
 /-!
 # Theta recognition of the native period functions
@@ -1143,4 +1144,40 @@ theorem native_weight_two_orders (W : UpperHalfPlane → ℂ) (hW : NativeHol W)
   exact ⟨n₁, n₂, ho₁, ho₂, hm₁, hm₂, by omega, by omega⟩
 
 end Center.Native.ThetaRecognition
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
+def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
+  (shifted c z).im-6*(firstAffine z).im^2/(period z).im
+
+/-- Shifting the constant adds its imaginary part to the discriminant. -/
+theorem discriminant_shift (c : ℂ) (z : UpperHalfPlane) : discriminant c z = discriminant 0 z+c.im := by
+  simp only [discriminant, shifted, Complex.add_im, Complex.zero_im, add_zero]
+  ring
+
+private theorem discriminant_zero_eq (z : UpperHalfPlane) :
+    discriminant 0 z = Center.Native.Complex.nativeDiscriminant z := by
+  simp only [discriminant, shifted, Center.Native.Complex.nativeDiscriminant,
+    Center.Native.Complex.discriminant, add_zero, period, firstAffine, secondAffine]
+
+/-- The discriminant is invariant under the native triangle group. -/
+theorem discriminant_invariant (c : ℂ) (g : Center.Native.Γ) (z : UpperHalfPlane) :
+    discriminant c (g • z) = discriminant c z := by
+  rw [discriminant_shift, discriminant_shift c z, discriminant_zero_eq, discriminant_zero_eq,
+    Center.Native.Complex.nativeDiscriminant_invariant]
+
+/-- The discriminant descends to a continuous function on the coarse base. -/
+theorem discriminant_coarse : ∃ d : Center.Native.BaseOrbifold → ℝ,
+    Continuous d ∧ ∀ z, d (Center.Native.baseMk z) = discriminant 0 z :=
+  ⟨Center.Native.Complex.coarseDiscriminant, Center.Native.Complex.coarseDiscriminant_continuous,
+    fun z => by rw [Center.Native.Complex.coarseDiscriminant_mk, discriminant_zero_eq]⟩
+
+end Center.Native.ThetaRecognition
+
 end
