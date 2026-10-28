@@ -31,7 +31,7 @@ private lemma cauchyPowerSeries_apply_eq (g : ℂ → ℂ) (c : ℂ) (R : ℝ) (
 
 /-- The Cauchy estimate for the coefficients. -/
 private lemma norm_cauchyCoeff_le {g : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R) {C : ℝ}
-    (_hC : 0 ≤ C) (hg : ∀ z ∈ sphere c R, ‖g z‖ ≤ C) (n : ℕ) :
+    (hg : ∀ z ∈ sphere c R, ‖g z‖ ≤ C) (n : ℕ) :
     ‖cauchyCoeff g c R n‖ ≤ C * R⁻¹ ^ n := by
   have h := circleIntegral.norm_two_pi_i_inv_smul_integral_le_of_norm_le_const hR.le
     (f := fun z => (z - c)⁻¹ ^ n • (z - c)⁻¹ • g z) (C := R⁻¹ ^ n * R⁻¹ * C) (by
@@ -96,9 +96,9 @@ theorem analyticOnNhd_of_separately_holomorphic {f : ℂ × ℂ → ℂ} {U : Se
   let c : ℕ → ℂ → ℂ := fun k ζ => cauchyCoeff (fun η => f (ζ, η)) b r k
   let B : ℕ → ℕ → ℂ := fun j k => cauchyCoeff (c k) a r j
   have hc_bound : ∀ k, ∀ ζ ∈ closedBall a r, ‖c k ζ‖ ≤ M * r⁻¹ ^ k := fun k ζ hζ =>
-    norm_cauchyCoeff_le hr hM0 (fun η hη => hM ζ hζ η (sphere_subset_closedBall hη)) k
+    norm_cauchyCoeff_le hr (fun η hη => hM ζ hζ η (sphere_subset_closedBall hη)) k
   have hB_bound : ∀ j k, ‖B j k‖ ≤ M * r⁻¹ ^ k * r⁻¹ ^ j := fun j k =>
-    norm_cauchyCoeff_le hr (by positivity)
+    norm_cauchyCoeff_le hr
       (fun ζ hζ => hc_bound k ζ (sphere_subset_closedBall hζ)) j
   set R : ℝ≥0 := ⟨r, hr.le⟩ with hR_def
   have hR : (0 : ℝ≥0) < R := hr

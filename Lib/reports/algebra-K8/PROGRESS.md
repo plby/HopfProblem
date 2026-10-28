@@ -14,8 +14,8 @@ ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 | 4 N13 Liouville import | done | c30baa0c |
 | 5 N15 row bound order | done | bc78eb34 |
 | 6 public `JacobiTheta.odd_zero` | done | 967c102d |
-| 7 twenty binder drops | done, all 20 compile, no return | (this commit) |
-| 8 Osgood `_hC` | | |
+| 7 twenty binder drops | done, all 20 compile, no return | a6e4a5b4 |
+| 8 Osgood `_hC` | done | (this commit) |
 | 9 receipt section | | |
 
 
