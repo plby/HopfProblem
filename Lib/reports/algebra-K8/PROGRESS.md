@@ -15,8 +15,12 @@ ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 | 5 N15 row bound order | done | bc78eb34 |
 | 6 public `JacobiTheta.odd_zero` | done | 967c102d |
 | 7 twenty binder drops | done, all 20 compile, no return | a6e4a5b4 |
-| 8 Osgood `_hC` | done | (this commit) |
-| 9 receipt section | | |
+| 8 Osgood `_hC` | done | 4fc9bf93 |
+| 9 receipt section | done | (this commit) |
+
+**Complete.** All nine items done, no returns. Receipt: `ALGEBRA-K8-STAGE6.md`, "Amendment packet
+2026-10-29" (checks, closure lines, the twenty signatures). Next: independent review; integration by
+the coordinator.
 
 
 Brief: `/home/goblin/seats/briefs/stage6-algebra-K8.md`. Ledger
