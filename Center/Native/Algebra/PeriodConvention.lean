@@ -1143,5 +1143,33 @@ theorem converted_deck_values : deckChargeReal convertedLiftOne = 4 ∧
     exact hc.2.1
   · rw [deckChargeReal, affinePart, converted_cusp_lift.2, Matrix.mulVec_zero, zero_add]
     exact hc.2.2
+
+/-- The transported splitting vector `s⁺ = -J s`. -/
+def transportedSplitting (s : Λ) : Λ := -markingInvolution.mulVec s
+
+/-- The marked extension data transport jointly along `-J`: the splitting, the cocycle, the
+kernel vectors and the charges. -/
+theorem noether_joint_transport (s : Λ) (hs : γ s = 1) (g : Γ) (v : Λ) :
+    γ (transportedSplitting s) = 1 ∧
+    (homologyRep (factorInversion g) : M4).mulVec (transportedSplitting s)-transportedSplitting s =
+      -markingInvolution.mulVec ((homologyRep g : M4).mulVec s-s) ∧
+    -markingInvolution.mulVec v =
+      -markingInvolution.mulVec (v-(γ v) • s)+(γ v) • transportedSplitting s ∧
+    γ (-markingInvolution.mulVec v) = γ v := by
+  have hγ := markingInvolution_identities.2.2.2.2.2.2.1
+  have hJ := markingInvolution_identities.1
+  have hconj : (homologyRep (factorInversion g) : M4) * markingInvolution =
+      markingInvolution * (homologyRep g : M4) := by
+    rw [← marking_conj_homology g, Matrix.mul_assoc, hJ, Matrix.mul_one]
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [transportedSplitting, map_neg, hγ, neg_neg, hs]
+  · rw [transportedSplitting, Matrix.mulVec_neg, Matrix.mulVec_mulVec, hconj,
+      ← Matrix.mulVec_mulVec, Matrix.mulVec_sub]
+    abel
+  · rw [transportedSplitting, Matrix.mulVec_sub, Matrix.mulVec_smul, smul_neg]
+    abel
+  · rw [map_neg, hγ, neg_neg]
+
+theorem transportedSplitting_eγ : transportedSplitting eγ = eγ+6 • eu-6 • ew := by decide
 end Center.Native.PeriodConvention
 end

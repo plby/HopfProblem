@@ -4494,3 +4494,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.deck_character_transport
 #check @Center.Native.PeriodConvention.converted_deck_values
 #print axioms Center.Native.PeriodConvention.converted_deck_values
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N30) -/
+#check @Center.Native.PeriodConvention.transportedSplitting
+#print axioms Center.Native.PeriodConvention.transportedSplitting
+#check @Center.Native.PeriodConvention.noether_joint_transport
+#print axioms Center.Native.PeriodConvention.noether_joint_transport
+#check @Center.Native.PeriodConvention.transportedSplitting_eγ
+#print axioms Center.Native.PeriodConvention.transportedSplitting_eγ
