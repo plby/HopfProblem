@@ -15725,3 +15725,14 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.correctedAction_holomorphic
 #check @ComplexGeometry.CuspFilling.correctedAction_dense_formula
 #print axioms ComplexGeometry.CuspFilling.correctedAction_dense_formula
+
+/-! ## `Lib.Geometry.Complex.Cusp.SmallDrift` (C5-N05) -/
+
+#check @ComplexGeometry.CuspFilling.perturbation
+#print axioms ComplexGeometry.CuspFilling.perturbation
+#check @ComplexGeometry.CuspFilling.periodMatrix
+#print axioms ComplexGeometry.CuspFilling.periodMatrix
+#check @ComplexGeometry.CuspFilling.margin
+#print axioms ComplexGeometry.CuspFilling.margin
+#check @ComplexGeometry.CuspFilling.uniform_radius
+#print axioms ComplexGeometry.CuspFilling.uniform_radius

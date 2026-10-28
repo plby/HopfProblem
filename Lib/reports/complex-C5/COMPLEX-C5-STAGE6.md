@@ -96,3 +96,15 @@ own nodes). These boundaries are adoption boundaries; their status is recorded b
 - Warning kept: `correctedAction` is a `def` of class type (semireducible), as recorded.
 - Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.PeriodicFan` — `Build completed successfully (8765 jobs).`
 - Axioms: all 26 within `[propext, Classical.choice, Quot.sound]`.
+- Commit: `8cad9a1a`.
+
+### C5-N05 — Uniform radius on an extended parameter interval
+
+- Destination: new `Lib/Geometry/Complex/Cusp/SmallDrift.lean`; legacy; recorded context.
+- Outputs (4), verbatim.
+- Proof (P008–P008a): `‖v‖ ≤ ‖B⁻¹‖‖Bv‖` gives `‖Bv‖ ≥ 2c‖v‖`; the imaginary correction is bounded
+  on the closed half-radius disc (compactness, `realMatrixOperatorMap`), so the radius
+  `min(r₀/2, e^{-T}, 1/2)` with `T = 2πK(1+ε)/c` gives `(1+ε)‖D/ℓ‖ ≤ c`; then the reverse and direct
+  triangle inequalities; the imaginary-part identity from `log|e^{2πiζ}| = -2π Im ζ`.
+- Focused check: `lake.sh build Lib.Geometry.Complex.Cusp.SmallDrift` — `Build completed successfully (8766 jobs).`
+- Axioms: all 4 within `[propext, Classical.choice, Quot.sound]`.

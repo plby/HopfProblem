@@ -11,11 +11,12 @@ Each boundary is one commit whose subject is given here; `git log --oneline` giv
 - C5-N01: `8106c520`, 5 outputs.
 - C5-N02: `dff60f35`, 1 output.
 - C5-N03: `9765f174`, 9 outputs.
-- C5-N04: this commit ("Full-period correction on a periodic toric space"), 26 outputs.
+- C5-N04: `8cad9a1a`, 26 outputs.
+- C5-N05: this commit ("A uniform radius for the real period matrices"), 4 outputs.
 
 ## Next
 
-- C5-N05, then ledger order.
+- C5-N06, then ledger order.
 
 ## Blocked / waiting
 

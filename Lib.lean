@@ -939,6 +939,7 @@ import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.Cusp.Characters
 import Lib.Geometry.Complex.Cusp.PeriodicFan
+import Lib.Geometry.Complex.Cusp.SmallDrift
 
 /-!
 # Reusable V10 Section 6 library
