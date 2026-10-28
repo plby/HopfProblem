@@ -1,0 +1,58 @@
+# C4 Stage 6 receipt — holomorphic finite fillings of the native center
+
+Model: Claude Opus 5.5 (claude-opus-5-5). Effort: high (seat brief).
+
+- Branch `seat/stage6-complex-C4`, start head `729e943e2b6df91c4a8a717a8259185ee04adf42` (verified with
+  `git rev-parse HEAD` before editing).
+- Frozen ledger `/home/goblin/s6-notes/S6-W1-W4/CENTER_NATIVE_FINITE_FILLINGS_HOLOMORPHIC_LEDGER.md`,
+  `sha256sum` = `4b7202d6ea373a8af7a26ace2e28589f48741d1c370b864da729d7433abdb20a` (equals the reviewed hash).
+- Textbook SHA-256 `0a311d256a918896d16df3c34c9a57ba7ca95dbccf6e35be4b0a1a1f6c8d9e94`, decomposition SHA-256
+  `fb003201af1cab4fdf0c240e42a895908468d4e2a9140bd1af7037b4968771fd` (both verified).
+
+## Actual supplier signatures
+
+Method (before the first boundary). All 62 `lean` blocks of the ledger's §3 supplier register were
+concatenated in order (bodiless quoted signatures completed by `:= by sorry`, quoted `:= rfl` bodies of
+lemmas about sorried definitions replaced by `:= by sorry`) inside an outer namespace `C4Q`, on top of
+`import Lib`, `import Center` at the seat head; supplier names inside the quotations therefore resolve to
+the quotation copies, everything else to the real head constants. The file elaborates with 0 errors. For
+every quoted declaration `C4Q.X` the type, with each constant `C4Q.Y` renamed to `Y`, was compared with
+the type of the real constant `X`: alpha-equivalence plus equality of every binder annotation, and for
+the remainder reducible definitional equality.
+
+Result: 909 quoted supplier declarations; 909 resolve at the head (0 missing, 0 supplier waits);
+895 identical (including binder implicitness); 13 equal up to reducible unfolding; 1 differs only
+through the probe context:
+
+- `ComplexGeometry.base_coordinate_change` — the ledger quotes it as a printed `∀ {E …} …` type inside a
+  section that declares variables `E V W F E'`; the probe copy therefore picks up those section
+  variables as a leading prefix. After that prefix the quoted type is identical to the head constant.
+  Not a return.
+- Reducibly defeq only (printed-form quotations): `Center.Native.Complex.scalarLift_finite_marking`,
+  `ComplexGeometry.ComplexStructure`, `ComplexGeometry.RankPlane`,
+  `ComplexGeometry.completedPullback_regular_fibre`, `ComplexGeometry.differentialRatio_order`,
+  `ComplexGeometry.fibreTorusAtlas_quotient`, `ComplexGeometry.flatPlaneSectionEquiv_apply`,
+  `ComplexGeometry.modularBranchedCover`, `ComplexGeometry.modularBranchedCover_map`,
+  `ComplexGeometry.modularCoordinate_normalized`, `ComplexGeometry.planeComplexStructureEquiv`,
+  `ComplexGeometry.sphere_torsor_exists`, `ComplexGeometry.triangleCoordinate_orders`. Not returns.
+
+In addition all 735 `#check` commands of the ledger's §4 external inventory elaborate at the head
+(0 errors). The verbatim head types of all 909 supplier declarations are in
+`ACTUAL-SUPPLIER-SIGNATURES.md` next to this receipt.
+
+## Boundary check method
+
+For each boundary, the module is built with `lake.sh build <module>` (the ledger's `focused_check`), and a
+separate importing probe (scratch) re-elaborates the node's ledger signature blocks inside namespace
+`C4Q` and compares every §3 output's type with the production constant (alpha-equivalence, binder
+annotations, universe count), then runs `#print axioms` on every output.
+
+## Boundaries
+
+### C4-N01 — `Center/Native/Complex/FiniteMarking.lean`
+
+Outputs (3): `nativeTorusAction`, `nativeTorusAction_formula`, `marking` (namespace
+`Center.Native.Complex.Finite`). Focused check `lake.sh build Center.Native.Complex.FiniteMarking`: exit 0.
+Importing probe: `TYPECMP match=3 mismatch=0`; axioms of all 3 outputs within
+`[propext, Classical.choice, Quot.sound]`. Registered in `Center.lean`, probed in
+`Center/Proof/AxiomAudit.lean`.

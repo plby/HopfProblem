@@ -188,6 +188,7 @@ import Center.Native.Algebra.NoetherComplement.Nilpotents
 import Center.Native.Algebra.NoetherComplement.Nonfactorization
 import Center.Native.Algebra.NoetherComplement.NativeCarrier
 import Center.Native.Algebra.NoetherComplement
+import Center.Native.Complex.FiniteMarking
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4321,3 +4322,9 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
 #check @Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
 #print axioms Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
+#check @Center.Native.Complex.Finite.nativeTorusAction
+#print axioms Center.Native.Complex.Finite.nativeTorusAction
+#check @Center.Native.Complex.Finite.nativeTorusAction_formula
+#print axioms Center.Native.Complex.Finite.nativeTorusAction_formula
+#check @Center.Native.Complex.Finite.marking
+#print axioms Center.Native.Complex.Finite.marking
