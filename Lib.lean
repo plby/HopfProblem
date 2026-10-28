@@ -938,6 +938,7 @@ import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.ProperQuotient
+import Lib.Geometry.Complex.FiniteAffine
 
 /-!
 # Reusable V10 Section 6 library

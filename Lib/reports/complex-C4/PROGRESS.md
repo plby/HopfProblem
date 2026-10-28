@@ -10,9 +10,10 @@ with the production constants (see receipt, "Boundary check method").
 - C4-N03 (Lib/Geometry/Complex/AffineMap.lean: constant_affine)
 - C4-N04 (Lib/Geometry/Complex/FiniteQuotient.lean: finiteAtlas, finiteAtlas_cover, finiteAtlas_unique (the recorded type of finiteAtlas carries the section instances [T2Space M] [SecondCountableTopology M] twice; reproduced, overlapping-instance linter warning))
 - C4-N05 (Lib/Geometry/Complex/ProperQuotient.lean: properAtlas, properAtlas_cover, properAtlas_descent (recorded properAtlas type carries [T2Space M] [SecondCountableTopology M] twice; reproduced))
+- C4-N06 (Lib/Geometry/Complex/FiniteAffine.lean: AffineData (with constructor and 13 fields), character_extension, affineAction, affineAction_formula, affineAction_free, affineAction_holomorphic, affineAtlas, affineAtlas_cover, affine_lift_period, affineAtlas_product_marking (24 names). Private helpers: order_pos, lift_iterate, generator, generator_mk, generator_iterate, generator_period, generator_biholomorphic, generatorDiffeo, affine_continuousConstSMul, torus_t2, torus_secondCountable, affine_projection_isLocalDiffeomorph. The recorded type of affineAction carries no instance binders, so its body cannot use a complex structure: it is the action by iterates of the affine homeomorphism Homeomorph.prodCongr base (ComplexManifold.affineLatticeHomeomorph …), definitionally the C1 ComplexManifold.cyclicAction of the biholomorphic generator, whose smul/free/holomorphic lemmas the theorems use; the helpers it uses omit the section instances)
 
 ## Next
-- C4-N06 Lib/Geometry/Complex/FiniteAffine.lean (AffineData and 9 more)
+- C4-N07 Lib/Geometry/Complex/DiscQuotient.lean (discOpen … discProjection_reduced_fibre, 12 names)
 
 ## Blocked / waiting
 - none

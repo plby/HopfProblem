@@ -15673,3 +15673,51 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.properAtlas_cover
 #check @ComplexGeometry.Finite.properAtlas_descent
 #print axioms ComplexGeometry.Finite.properAtlas_descent
+#check @ComplexGeometry.Finite.AffineData
+#print axioms ComplexGeometry.Finite.AffineData
+#check @ComplexGeometry.Finite.AffineData.mk
+#print axioms ComplexGeometry.Finite.AffineData.mk
+#check @ComplexGeometry.Finite.AffineData.at_least_two
+#print axioms ComplexGeometry.Finite.AffineData.at_least_two
+#check @ComplexGeometry.Finite.AffineData.base
+#print axioms ComplexGeometry.Finite.AffineData.base
+#check @ComplexGeometry.Finite.AffineData.base_holomorphic
+#print axioms ComplexGeometry.Finite.AffineData.base_holomorphic
+#check @ComplexGeometry.Finite.AffineData.base_period
+#print axioms ComplexGeometry.Finite.AffineData.base_period
+#check @ComplexGeometry.Finite.AffineData.linear
+#print axioms ComplexGeometry.Finite.AffineData.linear
+#check @ComplexGeometry.Finite.AffineData.lattice
+#print axioms ComplexGeometry.Finite.AffineData.lattice
+#check @ComplexGeometry.Finite.AffineData.linear_period
+#print axioms ComplexGeometry.Finite.AffineData.linear_period
+#check @ComplexGeometry.Finite.AffineData.twist
+#print axioms ComplexGeometry.Finite.AffineData.twist
+#check @ComplexGeometry.Finite.AffineData.twist_fixed
+#print axioms ComplexGeometry.Finite.AffineData.twist_fixed
+#check @ComplexGeometry.Finite.AffineData.covariance
+#print axioms ComplexGeometry.Finite.AffineData.covariance
+#check @ComplexGeometry.Finite.AffineData.character
+#print axioms ComplexGeometry.Finite.AffineData.character
+#check @ComplexGeometry.Finite.AffineData.invariant
+#print axioms ComplexGeometry.Finite.AffineData.invariant
+#check @ComplexGeometry.Finite.AffineData.coprime
+#print axioms ComplexGeometry.Finite.AffineData.coprime
+#check @ComplexGeometry.Finite.character_extension
+#print axioms ComplexGeometry.Finite.character_extension
+#check @ComplexGeometry.Finite.affineAction
+#print axioms ComplexGeometry.Finite.affineAction
+#check @ComplexGeometry.Finite.affineAction_formula
+#print axioms ComplexGeometry.Finite.affineAction_formula
+#check @ComplexGeometry.Finite.affineAction_free
+#print axioms ComplexGeometry.Finite.affineAction_free
+#check @ComplexGeometry.Finite.affineAction_holomorphic
+#print axioms ComplexGeometry.Finite.affineAction_holomorphic
+#check @ComplexGeometry.Finite.affineAtlas
+#print axioms ComplexGeometry.Finite.affineAtlas
+#check @ComplexGeometry.Finite.affineAtlas_cover
+#print axioms ComplexGeometry.Finite.affineAtlas_cover
+#check @ComplexGeometry.Finite.affine_lift_period
+#print axioms ComplexGeometry.Finite.affine_lift_period
+#check @ComplexGeometry.Finite.affineAtlas_product_marking
+#print axioms ComplexGeometry.Finite.affineAtlas_product_marking

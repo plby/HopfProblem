@@ -81,3 +81,9 @@ Outputs: finiteAtlas, finiteAtlas_cover, finiteAtlas_unique (the recorded type o
 Outputs: properAtlas, properAtlas_cover, properAtlas_descent (recorded properAtlas type carries [T2Space M] [SecondCountableTopology M] twice; reproduced). Focused check `lake.sh build` of the module: exit 0. Importing probe:
 `TYPECMP match=3 mismatch=0`; 3 axiom lines, all within
 `[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
+
+### C4-N06 — `Lib/Geometry/Complex/FiniteAffine.lean`
+
+Outputs: AffineData (with constructor and 13 fields), character_extension, affineAction, affineAction_formula, affineAction_free, affineAction_holomorphic, affineAtlas, affineAtlas_cover, affine_lift_period, affineAtlas_product_marking (24 names). Private helpers: order_pos, lift_iterate, generator, generator_mk, generator_iterate, generator_period, generator_biholomorphic, generatorDiffeo, affine_continuousConstSMul, torus_t2, torus_secondCountable, affine_projection_isLocalDiffeomorph. The recorded type of affineAction carries no instance binders, so its body cannot use a complex structure: it is the action by iterates of the affine homeomorphism Homeomorph.prodCongr base (ComplexManifold.affineLatticeHomeomorph …), definitionally the C1 ComplexManifold.cyclicAction of the biholomorphic generator, whose smul/free/holomorphic lemmas the theorems use; the helpers it uses omit the section instances. Focused check `lake.sh build` of the module: exit 0. Importing probe:
+`TYPECMP match=24 mismatch=0`; 24 axiom lines, all within
+`[propext, Classical.choice, Quot.sound]`. Registered and probed append-only.
