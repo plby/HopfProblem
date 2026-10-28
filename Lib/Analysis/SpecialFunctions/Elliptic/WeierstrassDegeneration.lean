@@ -2,6 +2,7 @@ module
 public import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
 public import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
 public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 public import Mathlib.NumberTheory.ZetaValues
 
@@ -9,7 +10,8 @@ public import Mathlib.NumberTheory.ZetaValues
 # Degeneration of the Weierstrass function at the cusp
 
 The partial-fraction expansion `∑ (x - m)⁻² = π² / sin² (π x)` is obtained by differentiating
-Mathlib's cotangent series termwise.
+Mathlib's cotangent series termwise. Grouping the Weierstrass series of the lattice `ℤ + ℤ T` by
+its rows gives the row formula.
 -/
 
 @[expose] public noncomputable section
@@ -226,6 +228,85 @@ private lemma hasSum_int_inv_sq :
 theorem integer_inverse_square_sum :
     (∑' m : ℤ, if m = 0 then (0 : ℂ) else (m : ℂ)^(-2 : ℤ)) = (Real.pi : ℂ)^2/3 :=
   hasSum_int_inv_sq.tsum_eq
+end Elliptic
+namespace Elliptic
+/-- The Weierstrass function of the lattice `ℤ + ℤ T`. -/
+def unitWeierstrass (x T : ℂ) : ℂ := weierstrass (1,T) x
+
+/-- **Row formula**: the Weierstrass series grouped by the coefficient of `T`. -/
+theorem weierstrass_rows (x T : ℂ) (hT : 0 < T.im) (hx : x ∉ JacobiTheta.unitLattice T) :
+    unitWeierstrass x T = (Real.pi : ℂ)^2 / Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3 +
+      (Real.pi : ℂ)^2 * ∑' n : ℤ, if n = 0 then 0 else
+        1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2 := by
+  have hind : independentPeriods (1, T) := by
+    unfold independentPeriods
+    rw [LinearIndependent.pair_iff]
+    intro s t h
+    simp only [Complex.real_smul, mul_one] at h
+    have him := congrArg Complex.im h
+    simp only [Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, zero_mul,
+      add_zero, zero_add, Complex.zero_im] at him
+    have ht : t = 0 := by
+      rcases mul_eq_zero.1 him with h' | h'
+      · exact h'
+      · linarith
+    subst ht
+    simp only [Complex.ofReal_zero, zero_mul, add_zero, Complex.ofReal_eq_zero] at h
+    exact ⟨h, rfl⟩
+  have hreg : ∀ n : ℤ × ℤ, x ≠ latticePoint (1, T) n := fun n h =>
+    hx ⟨n.1, n.2, by simp [h, latticePoint]⟩
+  have hS := (weierstrass_summable (1, T) hind x hreg).hasSum
+  have hS' : HasSum (fun p : ℤ × ℤ => summand (1, T) x (p.2, p.1)) (unitWeierstrass x T) :=
+    hasSum_of_eq ((Equiv.prodComm ℤ ℤ).hasSum_iff.2 hS) (fun p => rfl) rfl
+  have hxZ : ∀ k : ℤ, x ≠ k := fun k h => hx ⟨k, 0, by simp [h]⟩
+  have hπ2 : ∀ z : ℂ, Complex.sin (Real.pi * (-z)) ^ 2 = Complex.sin (Real.pi * z) ^ 2 := by
+    intro z
+    rw [mul_neg, Complex.sin_neg, neg_sq]
+  let g : ℤ → ℂ := fun n => if n = 0 then
+      (Real.pi : ℂ)^2 / Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3 else
+      (Real.pi : ℂ)^2 / Complex.sin (Real.pi*(x-n*T))^2 -
+        (Real.pi : ℂ)^2 / Complex.sin (Real.pi*n*T)^2
+  have hfib : ∀ n : ℤ, HasSum (fun m : ℤ => summand (1, T) x (m, n)) (g n) := by
+    intro n
+    by_cases hn : n = 0
+    · subst hn
+      refine hasSum_of_eq ((cosecant_partial_fractions x hxZ).sub hasSum_int_inv_sq)
+        (fun m => ?_) (by simp [g])
+      simp only [summand, latticePoint, Int.cast_zero, zero_mul, add_zero, mul_one]
+      by_cases hm : m = 0
+      · simp [hm]
+      · simp [hm, zpow_neg]
+    · have hA := cosecant_partial_fractions (x - n * T) (fun k h => hx ⟨k, n, by
+        linear_combination h⟩)
+      have hB := cosecant_partial_fractions (-(n * T)) (fun k h => by
+        have him := congrArg Complex.im h
+        simp only [Complex.neg_im, Complex.mul_im, Complex.intCast_re, Complex.intCast_im,
+          zero_mul, add_zero, neg_eq_zero] at him
+        rcases mul_eq_zero.1 him with h' | h'
+        · exact hn (by exact_mod_cast h')
+        · linarith)
+      refine hasSum_of_eq (hA.sub hB) (fun m => ?_) ?_
+      · simp only [summand, latticePoint, mul_one, zpow_neg, zpow_ofNat, one_div]
+        congr 2 <;> ring
+      · simp only [g, hn, if_false]
+        rw [hπ2, mul_assoc]
+  have hg := hS'.prod_fiberwise hfib
+  set g₀ : ℂ := (Real.pi : ℂ)^2 / Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3
+  have hsplit : ∀ n : ℤ, g n = (if n = 0 then g₀ else 0) + (Real.pi : ℂ)^2 * (if n = 0 then 0
+      else 1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2) := by
+    intro n
+    by_cases hn : n = 0
+    · simp [g, hn, g₀]
+    · simp only [g, hn, if_false]
+      ring
+  have hπh : HasSum (fun n : ℤ => (Real.pi : ℂ)^2 * (if n = 0 then 0
+      else 1/Complex.sin (Real.pi*(x-n*T))^2-1/Complex.sin (Real.pi*n*T)^2))
+      (unitWeierstrass x T - g₀) :=
+    hasSum_of_eq (hg.sub (hasSum_ite_eq (0 : ℤ) g₀)) (fun n => by rw [hsplit n]; ring) rfl
+  have h := hπh.tsum_eq
+  rw [tsum_mul_left] at h
+  linear_combination -h
+
 end Elliptic
 
 end

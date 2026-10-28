@@ -16438,3 +16438,8 @@ is an evidence command rather than library content.
 #print axioms Elliptic.cosecant_partial_fractions
 #check @Elliptic.integer_inverse_square_sum
 #print axioms Elliptic.integer_inverse_square_sum
+/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N14) -/
+#check @Elliptic.unitWeierstrass
+#print axioms Elliptic.unitWeierstrass
+#check @Elliptic.weierstrass_rows
+#print axioms Elliptic.weierstrass_rows
