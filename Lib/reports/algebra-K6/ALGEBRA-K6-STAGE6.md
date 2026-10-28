@@ -45,7 +45,8 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B28 | b42a4184 | `HolomorphicGraph.weighted_determinants`, `HolomorphicGraph.weighted_complete_square`, `HolomorphicGraph.weighted_sign_dictionary`, `HolomorphicGraph.weighted_zero_t` | `lake.sh build Lib.Geometry.Complex.GraphNormalization` green; ledger signatures identical | 4 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B29 | 95c41c37 | `RiemannSurface.invariant_neighborhood`, `RiemannSurface.invariant_local_quotient` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B30 | d9a484c2 | `RiemannSurface.effective_rotation` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B31 | (the commit adding this line) | `RiemannSurface.quotient_separation` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B31 | 28262fba | `RiemannSurface.quotient_separation` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B32 | (the commit adding this line) | `RiemannSurface.quotient_countability`, `RiemannSurface.quotient_open_countability` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 

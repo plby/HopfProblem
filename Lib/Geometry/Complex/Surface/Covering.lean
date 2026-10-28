@@ -184,4 +184,20 @@ theorem quotient_separation : T2Space (MulAction.orbitRel.Quotient G S) ∧
 
 end N31
 
+section N32
+variable (G : Type u) (S : Type s) [Group G] [TopologicalSpace S] [MulAction G S]
+variable [ContinuousConstSMul G S] [SecondCountableTopology S]
+
+/-- The orbit space of a continuous action on a second-countable space is second countable. -/
+theorem quotient_countability : SecondCountableTopology (MulAction.orbitRel.Quotient G S) :=
+  ContinuousConstSMul.secondCountableTopology
+
+/-- Every open subset of the orbit space is second countable. -/
+theorem quotient_open_countability (O : TopologicalSpace.Opens (MulAction.orbitRel.Quotient G S)) :
+    SecondCountableTopology O := by
+  have := quotient_countability G S
+  infer_instance
+
+end N32
+
 end RiemannSurface

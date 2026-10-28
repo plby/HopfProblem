@@ -38,7 +38,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B28 | b42a4184 | Lib.Geometry.Complex.GraphNormalization |
 | B29 | 95c41c37 | Lib.Geometry.Complex.Surface.Covering |
 | B30 | d9a484c2 | Lib.Geometry.Complex.Surface.Covering |
-| B31 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B31 | 28262fba | Lib.Geometry.Complex.Surface.Covering |
+| B32 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -46,7 +47,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B32 (N32: second countability of the quotient).
+- B33 (N33: holomorphic quotient charts including cone values).
 
 ## Blocked / returns
 
