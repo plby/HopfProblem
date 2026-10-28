@@ -15,6 +15,7 @@ import Lib.Analysis.Complex.Mobius
 import Lib.Geometry.Complex.Cusp.Minimum
 import Lib.LinearAlgebra.ColumnKernel
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
+import Lib.Geometry.Complex.Surface.Compact
 
 /-!
 # Theta recognition of the native period functions
@@ -1459,6 +1460,22 @@ theorem phi_sphere_extension (c : ℂ) : ∃ F : RiemannSphere → ℂ,
         simp [TwoAffineCharts.affineMap, RiemannSphere.standardCharts, F]
       rw [this]; exact hfin a)
     simpa [TwoAffineCharts.affineMap, RiemannSphere.standardCharts] using h
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The theta expression is constant on the native base. -/
+theorem phi_constant (c : ℂ) (z w : UpperHalfPlane) : phi c z = phi c w := by
+  obtain ⟨F, hF, hFz⟩ := phi_sphere_extension c
+  obtain ⟨k, hk⟩ := ComplexGeometry.compact_holomorphic_constancy ComplexGeometry.sphereAtlas F hF
+  rw [← hFz, ← hFz, hk, hk]
 
 end Center.Native.ThetaRecognition
 
