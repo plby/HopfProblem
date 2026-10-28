@@ -15647,3 +15647,10 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.coarseAtlas
 #check @RiemannSurface.coarse_chart_holomorphic
 #print axioms RiemannSurface.coarse_chart_holomorphic
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N34) -/
+
+#check @RiemannSurface.discrete_complement_connected
+#print axioms RiemannSurface.discrete_complement_connected
+#check @RiemannSurface.surface_cover_prerequisites
+#print axioms RiemannSurface.surface_cover_prerequisites

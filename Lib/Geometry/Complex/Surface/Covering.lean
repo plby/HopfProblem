@@ -229,4 +229,186 @@ theorem coarse_chart_holomorphic [ConnectedSpace S] [FaithfulSMul G S] {x : S} {
 
 end N33
 
+section N34
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace ℂ S] [IsManifold 𝓘(ℂ,ℂ) 1 S]
+variable [T2Space S] [SecondCountableTopology S] [ConnectedSpace S]
+
+private theorem punctured_ball_isPathConnected (c : ℂ) {r : ℝ} (hr : 0 < r) :
+    IsPathConnected (Metric.ball c r \ {c}) := by
+  have := PuncturedPlaneCyclic.puncturedBall_pathConnectedSpace r hr
+  have h := isPathConnected_range (f := fun z : PuncturedPlaneCyclic.PuncturedBall r =>
+    c + ((z.1 : Metric.ball (0 : ℂ) r) : ℂ)) (by fun_prop)
+  convert h using 1
+  ext w
+  constructor
+  · rintro ⟨hw, hne⟩
+    refine ⟨⟨⟨w - c, ?_⟩, sub_ne_zero.2 hne⟩, by simp⟩
+    simpa [Metric.mem_ball, dist_eq_norm] using hw
+  · rintro ⟨⟨⟨z, hz⟩, hz0⟩, rfl⟩
+    refine ⟨?_, by simpa using hz0⟩
+    simpa [Metric.mem_ball, dist_eq_norm] using hz
+
+omit [IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [ConnectedSpace S] in
+/-- Every point has arbitrarily small open coordinate discs: chart preimages of round balls. -/
+private theorem exists_coordinate_disc (x : S) (O : Set S) (hO : IsOpen O) (hx : x ∈ O) :
+    ∃ r > 0, Metric.ball (chartAt ℂ x x) r ⊆ (chartAt ℂ x).target ∧
+      (chartAt ℂ x).symm '' Metric.ball (chartAt ℂ x x) r ⊆ O := by
+  set φ := chartAt ℂ x
+  have hT : IsOpen (φ.target ∩ φ.symm ⁻¹' O) := φ.continuousOn_symm.isOpen_inter_preimage
+    φ.open_target hO
+  have hmem : φ x ∈ φ.target ∩ φ.symm ⁻¹' O :=
+    ⟨φ.map_source (mem_chart_source ℂ x), by simpa [φ.left_inv (mem_chart_source ℂ x)] using hx⟩
+  obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hT _ hmem
+  exact ⟨r, hr, fun z hz => (hball hz).1, by rintro _ ⟨z, hz, rfl⟩; exact (hball hz).2⟩
+
+omit [IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [ConnectedSpace S] in
+private theorem coordinate_disc_open (x : S) {r : ℝ}
+    (hsub : Metric.ball (chartAt ℂ x x) r ⊆ (chartAt ℂ x).target) :
+    IsOpen ((chartAt ℂ x).symm '' Metric.ball (chartAt ℂ x x) r) := by
+  rw [(chartAt ℂ x).symm_image_eq_source_inter_preimage hsub]
+  exact (chartAt ℂ x).continuousOn.isOpen_inter_preimage (chartAt ℂ x).open_source
+    Metric.isOpen_ball
+
+omit [IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [ConnectedSpace S] in
+/-- A punctured coordinate disc is path connected and nonempty. -/
+private theorem coordinate_disc_punctured (x : S) {r : ℝ} (hr : 0 < r)
+    (hsub : Metric.ball (chartAt ℂ x x) r ⊆ (chartAt ℂ x).target) :
+    (chartAt ℂ x).symm '' Metric.ball (chartAt ℂ x x) r \ {x} =
+        (chartAt ℂ x).symm '' (Metric.ball (chartAt ℂ x x) r \ {chartAt ℂ x x}) ∧
+      IsPathConnected ((chartAt ℂ x).symm '' Metric.ball (chartAt ℂ x x) r \ {x}) := by
+  set φ := chartAt ℂ x
+  have hsrc := mem_chart_source ℂ x
+  have heq : φ.symm '' Metric.ball (φ x) r \ {x} = φ.symm '' (Metric.ball (φ x) r \ {φ x}) := by
+    ext y
+    constructor
+    · rintro ⟨⟨z, hz, rfl⟩, hne⟩
+      refine ⟨z, ⟨hz, fun hzx => hne ?_⟩, rfl⟩
+      rw [Set.mem_singleton_iff] at hzx ⊢
+      rw [hzx, φ.left_inv hsrc]
+    · rintro ⟨z, ⟨hz, hne⟩, rfl⟩
+      refine ⟨⟨z, hz, rfl⟩, fun hzx => hne ?_⟩
+      rw [Set.mem_singleton_iff] at hzx ⊢
+      rw [← hzx, φ.right_inv (hsub hz)]
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  exact (punctured_ball_isPathConnected _ hr).image' (φ.continuousOn_symm.mono
+    (Set.sdiff_subset.trans hsub))
+
+/-- The complement of a closed discrete subset of a connected Riemann surface is path connected:
+paths are rerouted around the deleted points through punctured coordinate discs. -/
+theorem discrete_complement_connected (D : Set S) (hc : IsClosed D) (hd : DiscreteTopology D)
+    (hne : Dᶜ.Nonempty) : PathConnectedSpace ↥(Dᶜ) := by
+  have : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace ℂ S
+  have : LocallyPathConnectedSpace ↥(Dᶜ) := hc.isOpen_compl.locallyPathConnectedSpace
+  rw [pathConnectedSpace_iff_connectedSpace, ← isConnected_iff_connectedSpace]
+  refine ⟨hne, fun u v hu hv hcov hDu hDv => ?_⟩
+  by_contra hempty
+  rw [Set.not_nonempty_iff_eq_empty] at hempty
+  -- at a deleted point, small punctured discs avoid `D`
+  have hdisc : ∀ d ∈ D, ∀ O : Set S, IsOpen O → d ∈ O → ∃ B : Set S, IsOpen B ∧ d ∈ B ∧ B ⊆ O ∧
+      B \ {d} ⊆ Dᶜ ∧ IsPreconnected (B \ {d}) ∧ (B \ {d}).Nonempty := by
+    intro d hdD O hO hdO
+    obtain ⟨W, hW, hWD⟩ : ∃ W : Set S, IsOpen W ∧ W ∩ D = {d} := by
+      have := isOpen_discrete ({⟨d, hdD⟩} : Set D)
+      obtain ⟨W, hW, hWe⟩ := isOpen_induced_iff.1 this
+      refine ⟨W, hW, Set.ext fun y => ⟨fun ⟨hyW, hyD⟩ => ?_, ?_⟩⟩
+      · have : (⟨y, hyD⟩ : D) ∈ ({⟨d, hdD⟩} : Set D) := by
+          rw [← hWe]; exact hyW
+        simpa using this
+      · intro hy
+        rw [Set.mem_singleton_iff.1 hy]
+        have : (⟨d, hdD⟩ : D) ∈ Subtype.val ⁻¹' W := by rw [hWe]; rfl
+        exact ⟨this, hdD⟩
+    have hdW : d ∈ W := (hWD.symm ▸ Set.mem_singleton d : d ∈ W ∩ D).1
+    obtain ⟨r, hr, hsub, himg⟩ := exists_coordinate_disc d (O ∩ W) (hO.inter hW) ⟨hdO, hdW⟩
+    obtain ⟨heq, hpc⟩ := coordinate_disc_punctured d hr hsub
+    refine ⟨_, coordinate_disc_open d hsub, ⟨chartAt ℂ d d, Metric.mem_ball_self hr,
+      (chartAt ℂ d).left_inv (mem_chart_source ℂ d)⟩, himg.trans Set.inter_subset_left,
+      ?_, hpc.isConnected.isPreconnected, ?_⟩
+    · rintro y ⟨hyB, hyd⟩ hyD
+      exact hyd (by simpa [← hWD] using (⟨(himg hyB).2, hyD⟩ : y ∈ W ∩ D))
+    · rw [heq]
+      refine Set.Nonempty.image _ ⟨chartAt ℂ d d + (r / 2 : ℝ), ?_, ?_⟩
+      · rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, Complex.norm_real,
+          Real.norm_eq_abs, abs_of_pos (by linarith)]
+        linarith
+      · rw [Set.mem_singleton_iff, add_eq_left, Complex.ofReal_eq_zero]
+        exact (by linarith : r / 2 ≠ 0)
+  -- the two sides of a separation, extended over the deleted points
+  let U' : Set S := {x | ∃ W ∈ 𝓝 x, W ∩ Dᶜ ⊆ u}
+  let V' : Set S := {x | ∃ W ∈ 𝓝 x, W ∩ Dᶜ ⊆ v}
+  have hU'o : IsOpen U' := isOpen_iff_mem_nhds.2 fun x ⟨W, hW, hWu⟩ => by
+    filter_upwards [eventually_mem_nhds_iff.2 hW] with y hy using ⟨W, hy, hWu⟩
+  have hV'o : IsOpen V' := isOpen_iff_mem_nhds.2 fun x ⟨W, hW, hWv⟩ => by
+    filter_upwards [eventually_mem_nhds_iff.2 hW] with y hy using ⟨W, hy, hWv⟩
+  have hcover : ∀ x, x ∈ U' ∨ x ∈ V' := by
+    intro x
+    by_cases hxD : x ∈ D
+    · obtain ⟨B, hB, hxB, -, hBD, hBc, -⟩ := hdisc x hxD Set.univ isOpen_univ trivial
+      have hsplit : B \ {x} ⊆ u ∩ Dᶜ ∨ B \ {x} ⊆ v ∩ Dᶜ := by
+        refine hBc.subset_or_subset (hu.inter hc.isOpen_compl) (hv.inter hc.isOpen_compl) ?_ ?_
+        · rw [Set.disjoint_left]
+          rintro y ⟨hyu, hyD⟩ ⟨hyv, -⟩
+          have : y ∈ Dᶜ ∩ (u ∩ v) := ⟨hyD, hyu, hyv⟩
+          rw [hempty] at this
+          exact this
+        · exact fun y hy => (hcov (hBD hy)).elim (fun h => Or.inl ⟨h, hBD hy⟩)
+            (fun h => Or.inr ⟨h, hBD hy⟩)
+      have hB' : ∀ y ∈ B ∩ Dᶜ, y ∈ B \ {x} := fun y ⟨hyB, hyD⟩ =>
+        ⟨hyB, fun hyx => hyD (by rw [Set.mem_singleton_iff.1 hyx]; exact hxD)⟩
+      rcases hsplit with h | h
+      · exact Or.inl ⟨B, hB.mem_nhds hxB, fun y hy => (h (hB' y hy)).1⟩
+      · exact Or.inr ⟨B, hB.mem_nhds hxB, fun y hy => (h (hB' y hy)).1⟩
+    · rcases hcov hxD with h | h
+      · exact Or.inl ⟨u, hu.mem_nhds h, Set.inter_subset_left⟩
+      · exact Or.inr ⟨v, hv.mem_nhds h, Set.inter_subset_left⟩
+  have hdisj : ∀ x, x ∈ U' → x ∈ V' → False := by
+    rintro x ⟨W₁, hW₁, hW₁u⟩ ⟨W₂, hW₂, hW₂v⟩
+    obtain ⟨y, hyW, hyD⟩ : ∃ y, y ∈ W₁ ∩ W₂ ∧ y ∈ Dᶜ := by
+      by_cases hxD : x ∈ D
+      · obtain ⟨O, hOsub, hO, hxO⟩ := mem_nhds_iff.1 (Filter.inter_mem hW₁ hW₂)
+        obtain ⟨B, -, -, hBO, hBD, -, ⟨y, hy⟩⟩ := hdisc x hxD O hO hxO
+        exact ⟨y, hOsub (hBO hy.1), hBD hy⟩
+      · exact ⟨x, ⟨mem_of_mem_nhds hW₁, mem_of_mem_nhds hW₂⟩, hxD⟩
+    have : y ∈ Dᶜ ∩ (u ∩ v) := ⟨hyD, hW₁u ⟨hyW.1, hyD⟩, hW₂v ⟨hyW.2, hyD⟩⟩
+    rw [hempty] at this
+    exact this
+  have hU'ne : U'.Nonempty := by
+    obtain ⟨x, hxD, hxu⟩ := hDu
+    exact ⟨x, u, hu.mem_nhds hxu, Set.inter_subset_left⟩
+  have hV'ne : V'.Nonempty := by
+    obtain ⟨x, hxD, hxv⟩ := hDv
+    exact ⟨x, v, hv.mem_nhds hxv, Set.inter_subset_left⟩
+  have hcl : IsClosed U' := by
+    have : U'ᶜ = V' := Set.ext fun x =>
+      ⟨fun hx => (hcover x).resolve_left hx, fun hx hxU => hdisj x hxU hx⟩
+    rw [← isOpen_compl_iff, this]
+    exact hV'o
+  have huniv := IsClopen.eq_univ ⟨hcl, hU'o⟩ hU'ne
+  obtain ⟨x, hx⟩ := hV'ne
+  exact hdisj x (huniv ▸ Set.mem_univ x) hx
+
+/-- A connected Riemann surface is path connected and locally path connected, and every point has
+a simply connected open neighbourhood (a coordinate disc). -/
+theorem surface_cover_prerequisites : PathConnectedSpace S ∧ LocallyPathConnectedSpace S ∧
+    ∀ x : S, ∃ V : TopologicalSpace.Opens S, x ∈ V ∧ SimplyConnectedSpace V := by
+  have hlpc : LocallyPathConnectedSpace S := ChartedSpace.locallyPathConnectedSpace ℂ S
+  refine ⟨pathConnectedSpace_iff_connectedSpace.2 inferInstance, hlpc, fun x => ?_⟩
+  set φ := chartAt ℂ x
+  obtain ⟨r, hr, hsub, -⟩ := exists_coordinate_disc x Set.univ isOpen_univ trivial
+  refine ⟨⟨_, coordinate_disc_open x hsub⟩, ⟨φ x, Metric.mem_ball_self hr,
+    φ.left_inv (mem_chart_source ℂ x)⟩, ?_⟩
+  have hs : φ.symm '' Metric.ball (φ x) r ⊆ φ.source := by
+    rintro _ ⟨z, hz, rfl⟩
+    exact φ.map_target (hsub hz)
+  have hi : φ '' (φ.symm '' Metric.ball (φ x) r) = Metric.ball (φ x) r := by
+    rw [Set.image_image, Set.image_congr (fun z hz => φ.right_inv (hsub hz)), Set.image_id']
+  have : ContractibleSpace (Metric.ball (φ x) r) :=
+    (convex_ball _ _).contractibleSpace ⟨_, Metric.mem_ball_self hr⟩
+  have : ContractibleSpace (φ.symm '' Metric.ball (φ x) r) :=
+    (φ.homeomorphOfImageSubsetSource hs hi).contractibleSpace
+  exact SimplyConnectedSpace.ofContractible _
+
+end N34
+
 end RiemannSurface

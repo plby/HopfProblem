@@ -40,7 +40,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B30 | d9a484c2 | Lib.Geometry.Complex.Surface.Covering |
 | B31 | 28262fba | Lib.Geometry.Complex.Surface.Covering |
 | B32 | 59cbf8dd | Lib.Geometry.Complex.Surface.Covering |
-| B33 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B33 | d43125c8 | Lib.Geometry.Complex.Surface.Covering |
+| B34 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -48,7 +49,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B34 (N34: deleted-point avoidance and covering prerequisites).
+- B35 is returned (two outputs false as stated); next B36 (N36: marked universal path cover).
 
 ## Blocked / returns
 
