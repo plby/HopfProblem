@@ -15640,3 +15640,10 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.quotient_countability
 #check @RiemannSurface.quotient_open_countability
 #print axioms RiemannSurface.quotient_open_countability
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N33) -/
+
+#check @RiemannSurface.coarseAtlas
+#print axioms RiemannSurface.coarseAtlas
+#check @RiemannSurface.coarse_chart_holomorphic
+#print axioms RiemannSurface.coarse_chart_holomorphic

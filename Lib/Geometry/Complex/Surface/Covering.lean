@@ -200,4 +200,33 @@ theorem quotient_open_countability (O : TopologicalSpace.Opens (MulAction.orbitR
 
 end N32
 
+section N33
+variable {S : Type s} [TopologicalSpace S] [T2Space S] [SecondCountableTopology S]
+variable {G : Type u} [Group G] [MulAction G S] [ContinuousConstSMul G S]
+variable [ProperlyDiscontinuousSMul G S]
+variable (a : ComplexGeometry.Atlas ℂ S)
+variable (hG : ∀ g : G, ComplexGeometry.Hol a.charts a.charts (fun p : S => g • p))
+
+/-- The coarse quotient atlas: the holomorphic atlas of the orbit space given by the power
+coordinates of rotation charts. -/
+def coarseAtlas {S : Type s} [TopologicalSpace S] [T2Space S]
+    [SecondCountableTopology S] {G : Type u} [Group G] [MulAction G S]
+    [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+    (a : ComplexGeometry.Atlas ℂ S)
+    (hG : ∀ g : G, ComplexGeometry.Hol a.charts a.charts (fun p : S => g • p)) :
+    ComplexGeometry.Atlas ℂ (MulAction.orbitRel.Quotient G S) :=
+  ComplexGeometry.surfaceQuotientAtlas (G := G) a hG
+
+/-- Each quotient chart, including those at cone values, is biholomorphic onto its image for the
+coarse atlas. -/
+theorem coarse_chart_holomorphic [ConnectedSpace S] [FaithfulSMul G S] {x : S} {u : OpenPartialHomeomorph S ℂ}
+    (c : ComplexGeometry.RotationChart (G := G) a x u) :
+    ComplexGeometry.HolOn (coarseAtlas a hG).charts (inferInstance : ChartedSpace ℂ ℂ)
+      (ComplexGeometry.surfaceOrbitChart a c) (ComplexGeometry.surfaceOrbitChart a c).source ∧
+    ComplexGeometry.HolOn (inferInstance : ChartedSpace ℂ ℂ) (coarseAtlas a hG).charts
+      (ComplexGeometry.surfaceOrbitChart a c).symm (ComplexGeometry.surfaceOrbitChart a c).target :=
+  ComplexGeometry.surfaceOrbitChart_holomorphic a hG c
+
+end N33
+
 end RiemannSurface
