@@ -15433,3 +15433,24 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.quotient_cocycle
 #check @HolomorphicGraph.quotientFactor_holomorphic
 #print axioms HolomorphicGraph.quotientFactor_holomorphic
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N14) -/
+
+#check @HolomorphicGraph.firstLinearPairing
+#print axioms HolomorphicGraph.firstLinearPairing
+#check @HolomorphicGraph.positiveIndex
+#print axioms HolomorphicGraph.positiveIndex
+#check @HolomorphicGraph.negativeIndex
+#print axioms HolomorphicGraph.negativeIndex
+#check @HolomorphicGraph.inertia
+#print axioms HolomorphicGraph.inertia
+#check @HolomorphicGraph.real_change_conjugation
+#print axioms HolomorphicGraph.real_change_conjugation
+#check @HolomorphicGraph.real_change_transversality
+#print axioms HolomorphicGraph.real_change_transversality
+#check @HolomorphicGraph.transported_pairing
+#print axioms HolomorphicGraph.transported_pairing
+#check @HolomorphicGraph.real_change_inertia
+#print axioms HolomorphicGraph.real_change_inertia
+#check @HolomorphicGraph.transported_isotropy
+#print axioms HolomorphicGraph.transported_isotropy

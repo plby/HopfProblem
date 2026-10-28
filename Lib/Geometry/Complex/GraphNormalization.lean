@@ -1572,4 +1572,151 @@ theorem quotientFactor_holomorphic {H : Type h} [NormedAddCommGroup H] [NormedSp
 
 end N13
 
+section N14
+variable {n : ℕ}
+
+/-- The pairing `(v, w) ↦ vᵀ H w̄`, linear in its first argument. -/
+def firstLinearPairing (H : Matrix (Fin n) (Fin n) ℂ) (v w : Fin n → ℂ) : ℂ :=
+  dotProduct v (H.mulVec (star w))
+
+/-- The positive index of `H`: the largest dimension of a subspace on which the real part of the
+pairing is positive definite. -/
+def positiveIndex (H : Matrix (Fin n) (Fin n) ℂ) : ℕ :=
+  sSup {d : ℕ | ∃ P : Submodule ℂ (Fin n → ℂ), Module.finrank ℂ P = d ∧
+    ∀ v ∈ P, v ≠ 0 → 0 < (firstLinearPairing H v v).re}
+
+/-- The negative index of `H`, the positive index of `-H`. -/
+def negativeIndex (H : Matrix (Fin n) (Fin n) ℂ) : ℕ := positiveIndex (-H)
+
+/-- The inertia (signature) of `H`: positive, then negative index. -/
+def inertia (H : Matrix (Fin n) (Fin n) ℂ) : ℕ × ℕ := (positiveIndex H, negativeIndex H)
+
+/-- A real matrix commutes with complex conjugation. -/
+theorem real_change_conjugation (M : Matrix (Fin n) (Fin n) ℝ) (x : Fin n → ℂ) :
+    star ((M.map Complex.ofReal).mulVec x) = (M.map Complex.ofReal).mulVec (star x) := by
+  ext i
+  simp [Matrix.mulVec, dotProduct]
+
+private theorem ofReal_det_ne_zero {M : Matrix (Fin n) (Fin n) ℝ} (hM : M.det ≠ 0) :
+    (M.map Complex.ofReal).det ≠ 0 := by
+  have := Complex.ofRealHom.map_det M
+  rw [show Complex.ofRealHom.mapMatrix M = M.map Complex.ofReal from rfl] at this
+  rw [← this]
+  simpa using hM
+
+/-- The linear automorphism of `ℂⁿ` given by an invertible real matrix. -/
+private def realChangeEquiv (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0) :
+    (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ) :=
+  LinearEquiv.ofBijective (M.map Complex.ofReal).toLin'
+    ⟨Matrix.mulVec_injective_iff_isUnit.2
+        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM))),
+      Matrix.mulVec_surjective_iff_isUnit.2
+        ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (ofReal_det_ne_zero hM)))⟩
+
+private theorem realChangeEquiv_apply (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0)
+    (v : Fin n → ℂ) : realChangeEquiv M hM v = (M.map Complex.ofReal).mulVec v := rfl
+
+/-- The positive index is invariant under a linear change identifying the two pairings. -/
+private theorem positiveIndex_congr {H₁ H₂ : Matrix (Fin n) (Fin n) ℂ}
+    (T : (Fin n → ℂ) ≃ₗ[ℂ] (Fin n → ℂ))
+    (hT : ∀ v, firstLinearPairing H₁ v v = firstLinearPairing H₂ (T v) (T v)) :
+    positiveIndex H₁ = positiveIndex H₂ := by
+  unfold positiveIndex
+  congr 1
+  ext d
+  constructor
+  · rintro ⟨P, hd, hpos⟩
+    refine ⟨P.map T.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hd], ?_⟩
+    rintro _ ⟨v, hv, rfl⟩ hne
+    rw [LinearEquiv.coe_coe, ← hT]
+    exact hpos v hv fun h => hne (by simp [h])
+  · rintro ⟨P, hd, hpos⟩
+    refine ⟨P.map T.symm.toLinearMap, by rw [LinearEquiv.finrank_map_eq, hd], ?_⟩
+    rintro _ ⟨v, hv, rfl⟩ hne
+    rw [LinearEquiv.coe_coe, hT, LinearEquiv.apply_symm_apply]
+    exact hpos v hv fun h => hne (by simp [h])
+
+private theorem map_ofReal_mul {m : ℕ} (A B : Matrix (Fin m) (Fin m) ℝ) :
+    (A * B).map Complex.ofReal = A.map Complex.ofReal * B.map Complex.ofReal :=
+  Matrix.map_mul (f := Complex.ofRealHom)
+
+private theorem mulVec_triple (A B C : Matrix (Fin n) (Fin n) ℂ) (v : Fin n → ℂ) :
+    (A * B * C).mulVec v = A.mulVec (B.mulVec (C.mulVec v)) := by
+  rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
+
+/-- The congruence pairing `vᵀ (Mᵀ H M) v̄` of a real `M` is `(Mv)ᵀ H (Mv)‾`. -/
+private theorem firstLinearPairing_real_congr (H : Matrix (Fin n) (Fin n) ℂ)
+    (M : Matrix (Fin n) (Fin n) ℝ) (v : Fin n → ℂ) :
+    firstLinearPairing ((M.map Complex.ofReal).transpose * H * M.map Complex.ofReal) v v =
+      firstLinearPairing H ((M.map Complex.ofReal).mulVec v) ((M.map Complex.ofReal).mulVec v) := by
+  unfold firstLinearPairing
+  rw [mulVec_triple, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose,
+    real_change_conjugation]
+
+/-- Real transversality `P ∩ P̄ = 0` is preserved by an invertible real change. -/
+theorem real_change_transversality (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0)
+    (P : Submodule ℂ (Fin n → ℂ)) :
+    (∀ x ∈ P, star x ∈ P → x = 0) ↔
+    (∀ x ∈ P.map (M.map Complex.ofReal).toLin',
+      star x ∈ P.map (M.map Complex.ofReal).toLin' → x = 0) := by
+  let T := realChangeEquiv M hM
+  have hmem : ∀ y, y ∈ P.map (M.map Complex.ofReal).toLin' ↔ T.symm y ∈ P := by
+    intro y
+    rw [show (M.map Complex.ofReal).toLin' = T.toLinearMap from rfl,
+      Submodule.map_equiv_eq_comap_symm]
+    rfl
+  have hstar : ∀ y, T.symm (star y) = star (T.symm y) := by
+    intro y
+    rw [LinearEquiv.symm_apply_eq, realChangeEquiv_apply, ← real_change_conjugation,
+      ← realChangeEquiv_apply M hM, LinearEquiv.apply_symm_apply]
+  constructor
+  · intro h x hx hsx
+    rw [hmem] at hx hsx
+    rw [hstar] at hsx
+    have := h _ hx hsx
+    simpa using congrArg T this
+  · intro h x hx hsx
+    have h1 : T x ∈ P.map (M.map Complex.ofReal).toLin' := by rw [hmem]; simpa using hx
+    have h2 : star (T x) ∈ P.map (M.map Complex.ofReal).toLin' := by
+      rw [hmem, hstar]; simpa using hsx
+    simpa using h _ h1 h2
+
+/-- The bilinear pairing of the transported matrix `Mᵀ K M` is the pairing of `K` after `M`. -/
+theorem transported_pairing (K M : Matrix (Fin n) (Fin n) ℝ) (x y : Fin n → ℂ) :
+    dotProduct x (((M.transpose*K*M).map Complex.ofReal).mulVec y) =
+      dotProduct ((M.map Complex.ofReal).mulVec x)
+        ((K.map Complex.ofReal).mulVec ((M.map Complex.ofReal).mulVec y)) := by
+  rw [map_ofReal_mul, map_ofReal_mul, Matrix.transpose_map, mulVec_triple,
+    Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+
+/-- Inertia is invariant under real congruence, and reverses under negation. -/
+theorem real_change_inertia (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian)
+    (M : Matrix (Fin n) (Fin n) ℝ) (hM : M.det ≠ 0) :
+    inertia ((M.map Complex.ofReal).transpose*H*M.map Complex.ofReal) = inertia H ∧
+    inertia (-((M.map Complex.ofReal).transpose*H*M.map Complex.ofReal)) = (inertia H).swap := by
+  have hpos : ∀ H' : Matrix (Fin n) (Fin n) ℂ,
+      positiveIndex ((M.map Complex.ofReal).transpose * H' * M.map Complex.ofReal) =
+        positiveIndex H' := fun H' =>
+    positiveIndex_congr (realChangeEquiv M hM) fun v => firstLinearPairing_real_congr H' M v
+  have h1 : inertia ((M.map Complex.ofReal).transpose*H*M.map Complex.ofReal) = inertia H := by
+    unfold inertia negativeIndex
+    rw [hpos, ← hpos (-H), Matrix.mul_neg, Matrix.neg_mul]
+  refine ⟨h1, ?_⟩
+  rw [← h1]
+  unfold inertia negativeIndex
+  rw [neg_neg]
+  rfl
+
+/-- Isotropy for the transported form `Mᵀ K M` is isotropy of the image for `K`. -/
+theorem transported_isotropy (K M : Matrix (Fin n) (Fin n) ℝ)
+    (P : Submodule ℂ (Fin n → ℂ)) :
+    (∀ x ∈ P, ∀ y ∈ P, dotProduct x (((M.transpose*K*M).map Complex.ofReal).mulVec y) = 0) ↔
+    (∀ x ∈ P.map (M.map Complex.ofReal).toLin',
+      ∀ y ∈ P.map (M.map Complex.ofReal).toLin',
+        dotProduct x ((K.map Complex.ofReal).mulVec y) = 0) := by
+  simp only [transported_pairing, Submodule.mem_map, Matrix.toLin'_apply, forall_exists_index,
+    and_imp, forall_apply_eq_imp_iff₂]
+
+end N14
+
 end HolomorphicGraph

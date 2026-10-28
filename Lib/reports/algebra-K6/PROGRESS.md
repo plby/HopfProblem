@@ -20,7 +20,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B10 | dc4977be | Lib.Geometry.Complex.GraphNormalization |
 | B11 | 1b4c060f | Lib.Geometry.Complex.GraphNormalization |
 | B12 | 17e70e39 | Lib.Geometry.Complex.GraphNormalization |
-| B13 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B13 | cd36c140 | Lib.Geometry.Complex.GraphNormalization |
+| B14 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -28,7 +29,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B14 (N14: real marking changes and transported forms).
+- B15 (N15: polynomial isotropic and Lagrangian loci).
 
 ## Blocked / returns
 
