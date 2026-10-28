@@ -470,5 +470,199 @@ theorem native_and_converted_transverse (p : ℂ × ℂ × ℂ) (hp : p ∈ lowe
     simpa using this
   exact (PeriodLinearAlgebra.real_kernel_row_transversality (r := 2) (periodMatrix t u v)
     hsurj).2.1 hA
+
+/-- The coordinate identification of `ℂ⁴` with its dual by the dot product. -/
+def coordinateDual : (Fin 4 → ℂ) ≃ₗ[ℂ] Module.Dual ℂ (Fin 4 → ℂ) := dotProductEquiv ℂ (Fin 4)
+theorem coordinateDual_apply (x y : Fin 4 → ℂ) : coordinateDual x y = dotProduct x y := rfl
+
+/-- The Hermitian matrix `i Π Q₀ Π̄ᵀ` of the row plane. -/
+def rowHermitian (p : ℂ × ℂ × ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Complex.I • (periodMatrix p.1 p.2.1 p.2.2 * Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ) *
+    ((periodMatrix p.1 p.2.1 p.2.2).map star).transpose)
+
+/-- The row plane is the annihilator of the kernel plane under the coordinate duality. -/
+theorem planes_annihilator (p : ℂ × ℂ × ℂ) :
+    (rowPlane p).map coordinateDual.toLinearMap = (nativeGraphPlane p.1 p.2.1 p.2.2).dualAnnihilator := by
+  set P' := periodMatrix p.1 p.2.1 p.2.2
+  have hker : nativeGraphPlane p.1 p.2.1 p.2.2 = (Matrix.toLin' P').ker := rfl
+  rw [hker, ← LinearMap.range_dualMap_eq_dualAnnihilator_ker, rowPlane, ← LinearMap.range_comp]
+  have hcomp : coordinateDual.toLinearMap.comp (Matrix.toLin' P'.transpose) =
+      (Matrix.toLin' P').dualMap.comp (dotProductEquiv ℂ (Fin 2)).toLinearMap := by
+    refine LinearMap.ext fun a => LinearMap.ext fun x => ?_
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, coordinateDual_apply,
+      Matrix.toLin'_apply, LinearMap.dualMap_apply, dotProductEquiv_apply_apply]
+    rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec]
+  rw [hcomp, LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)]
+
+/-- The converted kernel plane is the image of the native kernel plane under `J`. -/
+theorem converted_kernel (p : ℂ × ℂ × ℂ) (ht : p.1 ≠ 0) :
+    nativeGraphPlane (conversion p).1 (conversion p).2.1 (conversion p).2.2 =
+      (nativeGraphPlane p.1 p.2.1 p.2.2).map markingComplex.toLinearMap := by
+  obtain ⟨hdet, hinv, hPi, -⟩ := conversion_normalized p ht
+  have hK : IsUnit (conversionFinalBlock p).det := by
+    rw [hdet]; exact isUnit_iff_ne_zero.2 (neg_ne_zero.2 ht)
+  have hR : ∀ w : Fin 2 → ℂ, (conversionMultiplier p).mulVec w = 0 → w = 0 := by
+    intro w hw
+    have h1 : (conversionFinalBlock p * conversionMultiplier p).mulVec w = 0 := by
+      rw [← Matrix.mulVec_mulVec, hw, Matrix.mulVec_zero]
+    rwa [← hinv, Matrix.mul_nonsing_inv _ hK, Matrix.one_mulVec] at h1
+  have hJ : ∀ x, markingComplex (markingComplex x) = x := marking_involutive.2.1
+  ext x
+  change (periodMatrix _ _ _).mulVec x = 0 ↔ x ∈ Submodule.map _ _
+  rw [hPi, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec]
+  constructor
+  · intro hx
+    refine ⟨markingComplex x, ?_, hJ x⟩
+    change (periodMatrix _ _ _).mulVec (markingComplex x) = 0
+    rw [(marking_coordinates 0 x).2]
+    exact hR _ hx
+  · rintro ⟨y, hy, rfl⟩
+    change (periodMatrix _ _ _).mulVec y = 0 at hy
+    change (conversionMultiplier p).mulVec ((periodMatrix _ _ _).mulVec
+      ((markingInvolution.map (Int.cast : ℤ → ℂ)).mulVec (markingComplex y))) = 0
+    rw [← (marking_coordinates 0 (markingComplex y)).2, hJ, hy, Matrix.mulVec_zero]
+
+/-- A normalized kernel plane `ker [[a, b, 1, 0], [c, d, 0, 1]]` is Lagrangian for the native form
+exactly when `a = 6 d`. -/
+theorem normalized_block_lagrangian (a b c d : ℂ) :
+    (∀ x ∈ (Matrix.toLin' (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ)).ker,
+      ∀ y ∈ (Matrix.toLin' (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ)).ker,
+      nativeForm x y = 0) ↔ a = 6*d := by
+  have hmem : ∀ x : Fin 4 → ℂ, x ∈ (Matrix.toLin' (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ)).ker ↔
+      x 2 = -(a*x 0+b*x 1) ∧ x 3 = -(c*x 0+d*x 1) := by
+    intro x
+    rw [LinearMap.mem_ker, Matrix.toLin'_apply]
+    constructor
+    · intro h
+      have h0 := congrFun h 0
+      have h1 := congrFun h 1
+      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four] at h0 h1
+      exact ⟨by linear_combination h0, by linear_combination h1⟩
+    · rintro ⟨h2, h3⟩
+      funext i
+      fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four, h2, h3]
+  constructor
+  · intro h
+    have := h ![1,0,-a,-c] ((hmem _).2 ⟨by simp, by simp⟩) ![0,1,-b,-d] ((hmem _).2 ⟨by simp, by simp⟩)
+    simp [nativeForm] at this
+    linear_combination this
+  · intro had x hx y hy
+    obtain ⟨hx2, hx3⟩ := (hmem x).1 hx
+    obtain ⟨hy2, hy3⟩ := (hmem y).1 hy
+    simp only [nativeForm, hx2, hx3, hy2, hy3, had]
+    ring
+
+/-- The row plane is Lagrangian for `Q₀`, its Hermitian matrix is the displayed real symmetric
+matrix of determinant `24 Im t · d < 0`, and its Hermitian form has signature `(1, 1)`. -/
+theorem row_form_signature (p : ℂ × ℂ × ℂ) (hp : p ∈ lowerRegion ∪ upperRegion) :
+    (∀ x ∈ rowPlane p, ∀ y ∈ rowPlane p,
+      dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ∧
+    rowHermitian p = !![-12*(p.1.im:ℂ),-12*(p.2.1.im:ℂ);-12*(p.2.1.im:ℂ),-2*(p.2.2.im:ℂ)] ∧
+    (rowHermitian p).det = (24*p.1.im*discriminant p.1 p.2.1 p.2.2 : ℝ) ∧
+    HolomorphicGraph.inertia (rowHermitian p) = (1,1) ∧
+    HasHermitianInertia (fun x y : rowPlane p => Complex.I * dotProduct x.val
+      ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec (star y.val))) 1 1 := by
+  obtain ⟨t, u, v⟩ := p
+  have ht : t.im ≠ 0 := by rcases hp with hp | hp; exacts [hp.1.ne, hp.1.ne']
+  have hprod : t.im*discriminant t u v < 0 := by
+    rcases hp with hp | hp
+    · exact mul_neg_of_neg_of_pos hp.1 hp.2
+    · exact mul_neg_of_pos_of_neg hp.1 hp.2
+  set Q := Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ) with hQ
+  have hQe : Q = !![0,0,0,1;0,0,6,0;0,-6,0,0;-1,0,0,0] := by
+    rw [hQ, Center.Native.Algebra.nativeQ0_eq]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+  set P := periodMatrix t u v with hP
+  -- the row plane is isotropic
+  have hiso : P * Q * P.transpose = 0 := by
+    rw [hQe, hP]
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [periodMatrix, Matrix.mul_apply, Fin.sum_univ_four] <;> ring
+  have hpairN : ∀ (N : Matrix (Fin 4) (Fin 2) ℂ) (a b : Fin 2 → ℂ),
+      dotProduct (P.transpose.mulVec a) (Q.mulVec (N.mulVec b)) =
+      dotProduct a ((P * Q * N).mulVec b) := by
+    intro N a b
+    rw [Matrix.mulVec_transpose, ← Matrix.dotProduct_mulVec, Matrix.mulVec_mulVec,
+      Matrix.mulVec_mulVec, Matrix.mul_assoc]
+  have hpair : ∀ a b : Fin 2 → ℂ, dotProduct (P.transpose.mulVec a) (Q.mulVec (P.transpose.mulVec b)) =
+      dotProduct a ((P * Q * P.transpose).mulVec b) := hpairN P.transpose
+  -- the Hermitian matrix of the row plane
+  set H : Matrix (Fin 2) (Fin 2) ℝ := !![-12*t.im,-12*u.im;-12*u.im,-2*v.im] with hH
+  have hherm : rowHermitian (t, u, v) = H.map Complex.ofReal := by
+    simp only [rowHermitian]
+    rw [← hQ, hQe, hH]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [periodMatrix, Matrix.smul_apply, Matrix.mul_apply, Fin.sum_univ_four,
+        Matrix.transpose_apply, Matrix.map_apply, Matrix.of_apply, Matrix.cons_val',
+        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
+        Matrix.empty_val', Matrix.cons_val_fin_one, smul_eq_mul, Fin.isValue] <;>
+      apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im] <;> ring
+  have hHs : H.transpose = H := by
+    rw [hH]; ext i j; fin_cases i <;> fin_cases j <;> rfl
+  have hHd : H.det = 24*t.im*discriminant t u v := by
+    rw [hH, Matrix.det_fin_two_of, discriminant]
+    field_simp
+    ring
+  have hsig := PeriodLinearAlgebra.symmetric_two_negative_det H hHs (by
+    rw [hHd]; nlinarith)
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rintro x ⟨a, rfl⟩ y ⟨b, rfl⟩
+    rw [Matrix.toLin'_apply, Matrix.toLin'_apply, hpair, hiso, Matrix.zero_mulVec, dotProduct_zero]
+  · rw [hherm]; ext i j; fin_cases i <;> fin_cases j <;> simp [hH]
+  · rw [hherm, show H.map Complex.ofReal = Complex.ofRealHom.mapMatrix H from rfl,
+      ← RingHom.map_det, hHd]
+    rfl
+  · rw [hherm]; exact hsig.1
+  · -- the coordinates of the row plane
+    have hinj : Function.Injective (Matrix.toLin' P.transpose) := by
+      intro a b hab
+      have h2 := congrFun hab 2
+      have h3 := congrFun hab 3
+      simp [hP, periodMatrix, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h2 h3
+      funext i; fin_cases i
+      · exact h2
+      · exact h3
+    obtain ⟨e, he⟩ := hsig.2
+    let C : (Fin 2 → ℂ) ≃ₗ[ℂ] rowPlane (t, u, v) := LinearEquiv.ofInjective _ hinj
+    refine ⟨C.symm.trans e, fun x => ?_⟩
+    obtain ⟨a, rfl⟩ := C.surjective x
+    rw [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply, ← he a]
+    beta_reduce
+    have hCa : ((C a : rowPlane (t, u, v)) : Fin 4 → ℂ) = P.transpose.mulVec a := rfl
+    rw [hCa]
+    have hstar : star (P.transpose.mulVec a) = (P.map star).transpose.mulVec (star a) := by
+      funext i
+      simp [Matrix.mulVec, dotProduct, Matrix.transpose_apply, Matrix.map_apply]
+    change Complex.I * dotProduct (P.transpose.mulVec a) (Q.mulVec (star (P.transpose.mulVec a))) =
+      dotProduct a ((H.map Complex.ofReal).mulVec (star a))
+    rw [hstar, hpairN, ← hherm, rowHermitian, ← hQ, Matrix.smul_mulVec, dotProduct_smul,
+      smul_eq_mul]
+
+/-- Pullback by `Jᵀ` negates the native bivector `q` and preserves the volume. -/
+theorem exterior_transport : (wedge2 markingInvolution.transpose).mulVec q = -q ∧
+    markingInvolution.det = 1 ∧
+    exteriorPower.wedge ℤ 2 2 Center.Native.Algebra.nativeBivector Center.Native.Algebra.nativeBivector = 12 • Center.Native.Algebra.nativeVolume 0 :=
+  ⟨by decide, markingInvolution_identities.2.1, Center.Native.Algebra.NoetherComplement.signed_exterior.2.1⟩
+
+/-- A normalized row plane `rowspan [[a, b, 1, 0], [c, d, 0, 1]]` is Lagrangian for `Q₀` exactly
+when `a = 6 d`. -/
+theorem normalized_row_lagrangian (a b c d : ℂ) :
+    (∀ x ∈ (Matrix.toLin' (Matrix.transpose (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ))).range,
+      ∀ y ∈ (Matrix.toLin' (Matrix.transpose (!![a,b,1,0;c,d,0,1] : Matrix (Fin 2) (Fin 4) ℂ))).range,
+      dotProduct x ((Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ)).mulVec y) = 0) ↔ a = 6*d := by
+  have hQe : Center.Native.Algebra.nativeQ0.map (Int.cast : ℤ → ℂ) =
+      !![0,0,0,1;0,0,6,0;0,-6,0,0;-1,0,0,0] := by
+    rw [Center.Native.Algebra.nativeQ0_eq]
+    ext i j; fin_cases i <;> fin_cases j <;> simp
+  rw [hQe]
+  constructor
+  · intro h
+    have := h _ ⟨![1,0], rfl⟩ _ ⟨![0,1], rfl⟩
+    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Fin.sum_univ_two] at this
+    linear_combination this
+  · rintro had x ⟨α, rfl⟩ y ⟨β, rfl⟩
+    simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_four, Fin.sum_univ_two, had]
+    ring
 end Center.Native.PeriodConvention
 end

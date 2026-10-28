@@ -4416,3 +4416,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.PeriodConvention.period_real_determinant
 #check @Center.Native.PeriodConvention.native_and_converted_transverse
 #print axioms Center.Native.PeriodConvention.native_and_converted_transverse
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N24) -/
+#check @Center.Native.PeriodConvention.coordinateDual
+#print axioms Center.Native.PeriodConvention.coordinateDual
+#check @Center.Native.PeriodConvention.coordinateDual_apply
+#print axioms Center.Native.PeriodConvention.coordinateDual_apply
+#check @Center.Native.PeriodConvention.rowHermitian
+#print axioms Center.Native.PeriodConvention.rowHermitian
+#check @Center.Native.PeriodConvention.planes_annihilator
+#print axioms Center.Native.PeriodConvention.planes_annihilator
+#check @Center.Native.PeriodConvention.converted_kernel
+#print axioms Center.Native.PeriodConvention.converted_kernel
+#check @Center.Native.PeriodConvention.normalized_block_lagrangian
+#print axioms Center.Native.PeriodConvention.normalized_block_lagrangian
+#check @Center.Native.PeriodConvention.row_form_signature
+#print axioms Center.Native.PeriodConvention.row_form_signature
+#check @Center.Native.PeriodConvention.exterior_transport
+#print axioms Center.Native.PeriodConvention.exterior_transport
+#check @Center.Native.PeriodConvention.normalized_row_lagrangian
+#print axioms Center.Native.PeriodConvention.normalized_row_lagrangian
