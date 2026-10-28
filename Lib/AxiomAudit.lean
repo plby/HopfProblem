@@ -15379,3 +15379,16 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.perfect_pairing_double
 #check @HolomorphicGraph.perfect_pairing_complement
 #print axioms HolomorphicGraph.perfect_pairing_complement
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N10) -/
+
+#check @HolomorphicGraph.annihilator_map
+#print axioms HolomorphicGraph.annihilator_map
+#check @HolomorphicGraph.annihilator_equivariance_iff
+#print axioms HolomorphicGraph.annihilator_equivariance_iff
+#check @HolomorphicGraph.dual_action_pairing
+#print axioms HolomorphicGraph.dual_action_pairing
+#check @HolomorphicGraph.pullback_pairing
+#print axioms HolomorphicGraph.pullback_pairing
+#check @HolomorphicGraph.dual_matrix_dictionary
+#print axioms HolomorphicGraph.dual_matrix_dictionary

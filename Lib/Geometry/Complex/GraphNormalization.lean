@@ -1029,6 +1029,7 @@ private theorem annihilator_restrict_surjective_iff {E : Type*} [AddCommGroup E]
         Submodule.subtype_apply] at this
       simp [this]
 
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] in
 private theorem restrictAnnihilator_eq (P : Submodule ℂ (U × W)) :
     ⇑(restrictAnnihilator P) = (LinearEquiv.ofInjective _ (LinearMap.inr_injective (R := ℂ)
       (M := U) (M₂ := W))).dualMap ∘ (fun ell : P.dualAnnihilator =>
@@ -1208,5 +1209,57 @@ theorem perfect_pairing_complement (b : F ≃ₗ[ℂ] Module.Dual ℂ E)
     codisjoint_iff, and_comm]
 
 end N09
+
+section N10
+variable {E : Type u} [AddCommGroup E] [Module ℂ E] [FiniteDimensional ℂ E]
+
+/-- The annihilator of the image `A P` is the image of the annihilator of `P` under the inverse
+transpose of `A`. -/
+theorem annihilator_map (A : E ≃ₗ[ℂ] E) (P : Submodule ℂ E) :
+    (P.map A.toLinearMap).dualAnnihilator =
+      P.dualAnnihilator.map A.symm.toLinearMap.dualMap := by
+  ext ell
+  simp only [Submodule.mem_dualAnnihilator, Submodule.mem_map, LinearEquiv.coe_coe,
+    forall_exists_index, and_imp, forall_apply_eq_imp_iff₂]
+  constructor
+  · intro h
+    refine ⟨ell.comp A.toLinearMap, fun x hx => h x hx, ?_⟩
+    ext y
+    simp
+  · rintro ⟨μ, hμ, rfl⟩ x hx
+    simpa using hμ x hx
+
+/-- Equivariance of subspaces is equivalent to equivariance of their annihilators under the
+inverse transpose. -/
+theorem annihilator_equivariance_iff (A : E ≃ₗ[ℂ] E) (P Q : Submodule ℂ E) :
+    P.map A.toLinearMap = Q ↔
+      P.dualAnnihilator.map A.symm.toLinearMap.dualMap = Q.dualAnnihilator := by
+  rw [← annihilator_map, Subspace.dualAnnihilator_inj]
+
+/-- The inverse transpose preserves the evaluation pairing. -/
+theorem dual_action_pairing (A : E ≃ₗ[ℂ] E) (ell : Module.Dual ℂ E) (x : E) :
+    A.symm.toLinearMap.dualMap ell (A x) = ell x := by
+  simp
+
+/-- Pullback of a functional is precomposition. -/
+theorem pullback_pairing (A : E →ₗ[ℂ] E) (ell : Module.Dual ℂ E) (x : E) :
+    A.dualMap ell x = ell (A x) := rfl
+
+/-- In dual bases, the inverse transpose has matrix `(M⁻¹)ᵀ` and the pullback has matrix `Mᵀ`. -/
+theorem dual_matrix_dictionary {n : ℕ} (b : Module.Basis (Fin n) ℂ E) (A : E ≃ₗ[ℂ] E) :
+    LinearMap.toMatrix b.dualBasis b.dualBasis A.symm.toLinearMap.dualMap =
+      (LinearMap.toMatrix b b A.toLinearMap)⁻¹.transpose ∧
+    LinearMap.toMatrix b.dualBasis b.dualBasis A.toLinearMap.dualMap =
+      (LinearMap.toMatrix b b A.toLinearMap).transpose := by
+  have hinv : LinearMap.toMatrix b b A.symm.toLinearMap =
+      (LinearMap.toMatrix b b A.toLinearMap)⁻¹ := by
+    refine (Matrix.inv_eq_left_inv ?_).symm
+    rw [← LinearMap.toMatrix_comp]
+    simp
+  refine ⟨?_, LinearMap.toMatrix_transpose _⟩
+  rw [← hinv]
+  exact LinearMap.toMatrix_transpose _
+
+end N10
 
 end HolomorphicGraph

@@ -16,7 +16,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B06 | 24deacb7 | Lib.Geometry.Complex.GraphNormalization |
 | B07 | 0c834d1e | Lib.Geometry.Complex.GraphNormalization |
 | B08 | 18e90101 | Lib.Geometry.Complex.GraphNormalization |
-| B09 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B09 | 34d4cb5b | Lib.Geometry.Complex.GraphNormalization |
+| B10 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -24,7 +25,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B10 (N10: contravariant naturality of annihilators).
+- B11 (N11: block change with its exact denominator domain).
 
 ## Blocked / returns
 
