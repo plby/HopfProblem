@@ -919,6 +919,7 @@ import Lib.Topology.Gluing.TruncatedEnd
 import Lib.Topology.Gluing.RadialRestriction
 import Lib.Topology.Gluing.EqualWinding
 import Lib.Topology.Algebra.AffineTranslationConjugacy
+import Lib.Geometry.Complex.GraphNormalization
 
 /-!
 # Reusable V10 Section 6 library

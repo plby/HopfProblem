@@ -1,0 +1,31 @@
+# K6 Stage 6 progress (seat/stage6-algebra-K6)
+
+Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
+`/home/goblin/s6-notes/S6-W1-W4/LIB_HOLOMORPHIC_GRAPH_NORMALIZATION_LEDGER.md`
+(SHA-256 6128171e…, verified). Base 896ca931. Receipt: `ALGEBRA-K6-STAGE6.md` next to this file.
+
+## Done
+
+| Boundary | Commit | Note |
+|---|---|---|
+| B01 | (the commit adding this line) | N01 in `Lib/Geometry/Complex/GraphNormalization.lean` |
+
+## In progress
+
+- none
+
+## Next
+
+- B02 (N02: `HolVec`, `HolLinear`, `HolPlane`, column normalization).
+
+## Blocked / returns
+
+- none yet
+
+## How to resume
+
+Each boundary: copy the ledger block of node Nkk verbatim into `section Nkk … end Nkk` of the
+destination file, prove it, build the module with
+`/home/goblin/seats/stage6-algebra-K6/lake.sh build <module>` (git env triple exported), append the
+`#check @`/`#print axioms` block to `Lib/AxiomAudit.lean` (CHARGED: `Center/Proof/AxiomAudit.lean`),
+update this file and the receipt, commit.

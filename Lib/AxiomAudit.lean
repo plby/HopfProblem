@@ -15252,3 +15252,32 @@ is an evidence command rather than library content.
 #print axioms MappingTorus.torusCongr
 #check @MappingTorus.torusCongr_mk
 #print axioms MappingTorus.torusCongr_mk
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N01) -/
+
+#check @HolomorphicGraph.quotientMap
+#print axioms HolomorphicGraph.quotientMap
+#check @HolomorphicGraph.graphFrame
+#print axioms HolomorphicGraph.graphFrame
+#check @HolomorphicGraph.kernelPlane
+#print axioms HolomorphicGraph.kernelPlane
+#check @HolomorphicGraph.rowPlane
+#print axioms HolomorphicGraph.rowPlane
+#check @HolomorphicGraph.quotientMap_apply
+#print axioms HolomorphicGraph.quotientMap_apply
+#check @HolomorphicGraph.graphFrame_apply
+#print axioms HolomorphicGraph.graphFrame_apply
+#check @HolomorphicGraph.kernelPlane_eq_graph
+#print axioms HolomorphicGraph.kernelPlane_eq_graph
+#check @HolomorphicGraph.kernelPlane_eq_range
+#print axioms HolomorphicGraph.kernelPlane_eq_range
+#check @HolomorphicGraph.kernelProjection
+#print axioms HolomorphicGraph.kernelProjection
+#check @HolomorphicGraph.kernelProjection_apply
+#print axioms HolomorphicGraph.kernelProjection_apply
+#check @HolomorphicGraph.rowRestriction
+#print axioms HolomorphicGraph.rowRestriction
+#check @HolomorphicGraph.rowRestriction_apply
+#print axioms HolomorphicGraph.rowRestriction_apply
+#check @HolomorphicGraph.plane_finranks
+#print axioms HolomorphicGraph.plane_finranks
