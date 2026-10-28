@@ -135,17 +135,18 @@ Fix seat (Claude Opus 5.5). Brief `/home/goblin/seats/briefs/fix-stage6-algebra-
 
 | Item | Commit | Note |
 |---|---|---|
-| 1 F1 hoist punctured-disc winding helpers | see `git log` | new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean`; both private copies removed; 324 public types and definition values of Covering / MeridianEndpoint / PeriodConvention hash-identical before and after |
-| 2 F2–F4 PeriodConvention tidy and N47a docstrings | see `git log` | reuse `regularLocus_pathConnected` twice; drop no-op `let := h`; eight mathematical docstrings; public types and values unchanged |
-| 3 F5, D1–D3 ledger/receipt notes | see `git log` | receipt section "Review fixes 2026-10-29 (N47 packet)": For the ledger / For the owner; no Lean change |
+| 1 F1 hoist punctured-disc winding helpers | 1a696018 | new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean`; both private copies removed; 324 public types and definition values of Covering / MeridianEndpoint / PeriodConvention hash-identical before and after |
+| 2 F2–F4 PeriodConvention tidy and N47a docstrings | 5f4aa26a | reuse `regularLocus_pathConnected` twice; drop no-op `let := h`; eight mathematical docstrings; public types and values unchanged |
+| 3 F5, D1–D3 ledger/receipt notes | d6ba7ddf | receipt section "Review fixes 2026-10-29 (N47 packet)": For the ledger / For the owner; no Lean change |
+| 4 receipt items and final gate | see `git log` | comprehensive 10126 jobs, chain 9722, census 38 ≤ 1648, isolation and diff-check clean; closure 103200 / 82474 / 70813 / 72980 (marking −13 from the dedup), 0 LCP / 0 Hopf |
 
 ### In progress
 
-Item 4.
+None. Review fixes complete.
 
 ### Next
 
-Final gate and receipt items list.
+Coordinator review and merge. D4 (K8 recertification scope) remains outside this seat.
 
 ### Blocked
 

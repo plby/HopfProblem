@@ -561,3 +561,46 @@ The review's §6 ranking, one line each, no decision requested:
 4. Path-transport route for N47b — rejected by the reviewer; it presupposes a compatible marking.
 5. N47R without the winding machinery — no change; the current route is shorter with item 1.
 6. P032 by torsion — already the simplest; no change.
+
+### Items
+
+- 1 F1 (medium): done, `1a696018` — new FREE module `PuncturedDiscWinding.lean`, both private copies removed.
+- 2 F2–F4 (low): done, `5f4aa26a` — `regularLocus_pathConnected` reused at both sites, no-op `let := h` dropped, eight N47a docstrings.
+- 3 F5, D1–D3 (ledger/receipt): done, `d6ba7ddf` — notes above; no Lean change.
+- D2: decided by the coordinator (hoist in this merge) and carried out as item 1.
+- D4 (K8 recertification scope): outside this fix seat; not touched.
+- 4 this list and `PROGRESS.md`: done, this commit.
+
+### Final check and closure lines
+
+All Lake and Lean calls used the guarded seat wrapper with the Git environment triple, cores 16–19,
+one at a time; no package checkout change was reported. Logs:
+`/home/goblin/.claude/jobs/06995e68/tmp/fix-K7-N47/`.
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1`:
+  `Build completed successfully (10126 jobs).` (one new module). 9232 axiom lists (9209 + the 23 new
+  probes), every one within `[propext, Classical.choice, Quot.sound]`; no `sorryAx`.
+- `lake.sh build Solution S6Shortcuts S6 Challenge`: `Build completed successfully (9722 jobs).`;
+  the chain's axiom list is standard; the sanctioned `Challenge.lean` admission is unchanged.
+- `python3 scripts/lib_stock_census.py --check`: `ratchet PASS: 38 <= baseline 1648`.
+- Isolation: no `Shared`/`Hopf`/`Center`/`W4W1` import in Lib, no `Hopf`/`Center` import in Shared,
+  no `Hopf` import in Center; no changed file under `Hopf/` or `Shared/`; no added `sorry`, `axiom`,
+  `opaque`, `native_decide` or `admit`.
+- `git diff --check bfe3ccb8 HEAD`: clean.
+- No new warnings: the warning lines of `Covering.lean` and `PeriodConvention.lean` match the
+  pre-fix comprehensive log up to line numbers; `PuncturedDiscWinding.lean` and
+  `MeridianEndpoint.lean` have none.
+
+Closure (total / `Shared.Proof.LCP` / `Hopf`), same batch runner as the N47 packet:
+
+| Declaration | Before (37fcdebc) | After |
+|---|---:|---:|
+| `Center.Native.mathoverflow_1973_of_native` | 103200 / 0 / 0 | 103200 / 0 / 0 |
+| `Center.Native.PeriodConvention.nativePeriodConventionDictionary` | 82474 / 0 / 0 | 82474 / 0 / 0 |
+| `Center.Native.PeriodConvention.native_surface_supplier` | 70813 / 0 / 0 | 70813 / 0 / 0 |
+| `Center.Native.PeriodConvention.marked_regular_meridians` | 72993 / 0 / 0 | 72980 / 0 / 0 |
+
+`marked_regular_meridians` reached both copies of the helpers it shares (the `Covering.lean` copies
+through K6 N45/N46, the `MeridianEndpoint.lean` copies through N47R); now it reaches one; the 13
+fewer constants are those duplicates. The other three closures reach only the `Covering.lean` copies, which are replaced
+one for one by the public declarations, so their totals are unchanged.
