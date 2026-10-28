@@ -1664,18 +1664,12 @@ private theorem mem_lattice_iff (T : ℂ) (hT : T.im ≠ 0) (x : ℂ) :
   · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [← h]; ring⟩
   · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [h]; ring⟩
 
-/-- Off the lattice, the unit Weierstrass function is periodic under the two periods. -/
+/-- The unit Weierstrass function is periodic under the two periods. -/
 private theorem unitWeierstrass_periodic (x T : ℂ) (hT : T.im ≠ 0)
-    (hx : x ∉ JacobiTheta.unitLattice T) (m n : ℤ) :
+    (m n : ℤ) :
     Elliptic.unitWeierstrass (x + (m + n*T)) T = Elliptic.unitWeierstrass x T := by
   set L : PeriodPair := ⟨1, T, independent_one T hT⟩
-  have hxL : x ∉ L.lattice := fun h => hx ((mem_lattice_iff T hT x).mp h)
   have hl : (m : ℂ) + n*T ∈ L.lattice := (mem_lattice_iff T hT _).mpr ⟨m, n, rfl⟩
-  have hxl : x + (m + n*T) ∉ L.lattice := by
-    intro h
-    apply hxL
-    have := L.lattice.sub_mem h hl
-    simpa using this
   have e1 := Elliptic.weierstrass_eq L x
   have e2 := Elliptic.weierstrass_eq L (x + (m + n*T))
   have hp := Elliptic.weierstrass_periodic L x ⟨_, hl⟩
@@ -1710,7 +1704,6 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     weightTwo (Center.Native.a₂ • z) = period z^2*weightTwo z := by
   have ht0 : period z ≠ 0 := period_ne_zero z
   have him : (period z).im ≠ 0 := (scalar_input.2.1 z).ne
-  have hx := (native_lattice_avoidance z).1
   have hlaw := affine_laws z
   have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
     rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
@@ -1724,10 +1717,7 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     rw [show (1 - firstAffine z)/period z = (period z)⁻¹ * (1 - firstAffine z) by ring, e, hinv]
     congr 1
     have h1 := unitWeierstrass_neg (1 - firstAffine z) (period z)
-    have h2 := unitWeierstrass_periodic (firstAffine z + (-1 : ℤ)) (period z) him (by
-      intro hm; apply hx
-      obtain ⟨m, n, hmn⟩ := hm
-      exact ⟨m+1, n, by push_cast at hmn ⊢; linear_combination hmn⟩) 1 0
+    have h2 := unitWeierstrass_periodic (firstAffine z + (-1 : ℤ)) (period z) him 1 0
     unfold Elliptic.unitWeierstrass at h1 h2
     rw [← h1]
     push_cast at h2
@@ -1742,7 +1732,7 @@ theorem weightTwo_generator_laws (z : UpperHalfPlane) :
     rw [show 1 + firstAffine z/period z = (period z)⁻¹ * (period z + firstAffine z) by
       field_simp, e, hinv]
     congr 1
-    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx 0 1
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him 0 1
     unfold Elliptic.unitWeierstrass at h2
     push_cast at h2
     rw [← h2]
@@ -2577,7 +2567,7 @@ theorem converted_weierstrass (c : ℂ) (z : UpperHalfPlane) :
         ring
     have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
       rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
-    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx (-1) 1
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him (-1) 1
     unfold Elliptic.unitWeierstrass at h2
     push_cast at h2
     unfold weightTwo Elliptic.unitWeierstrass

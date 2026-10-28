@@ -9,8 +9,9 @@ GO section "Re-freeze of the 2026-10-30 hygiene amendment" §3. One commit per i
 | Item | Status | Commit |
 |---|---|---|
 | 1 three binder drops (`odd_zero.hT`, `automorphic_vanishing.μ`, `weierstrass_lattice_congr.hx`) | done | 6d87e044 |
-| 2 N32 `derivativeRatio := nativeDerivativeRatio` | done | (this commit) |
-| 3 dead `have`s, private binders, `inv_im_pos` → Unused | next | |
+| 2 N32 `derivativeRatio := nativeDerivativeRatio` | done | 1b0bc98d |
+| 3a dead `have`s (hM0, hreg, hxL, hxl), private periodicity `hx` and its consequent local, `inv_im_pos` → Unused | done | (this commit) |
+| 3b the brief's further private binders (`odd_fun_eq`, `odd_integer_shift`, `odd_period_shift` hT; `weight_two_order_at` hξ) | next | |
 | 4 receipt section | next | |
 
 ## Amendment packet 2026-10-29 (seat/stage6-algebra-K8-amend, base 75971594)

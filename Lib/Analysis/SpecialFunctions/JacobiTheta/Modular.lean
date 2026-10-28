@@ -49,10 +49,6 @@ private lemma sqrt_ne_zero (T : ℂ) (hT : T ≠ 0) : (-Complex.I*T) ^ (1/2 : �
   intro h
   exact hT (by simpa [Complex.I_ne_zero] using h.1)
 
-private lemma inv_im_pos (T : ℂ) (hT : 0 < T.im) : 0 < (-1/T).im := by
-  rw [neg_div, Complex.neg_im, one_div, Complex.inv_im, neg_div, neg_neg]
-  exact div_pos hT (Complex.normSq_pos.mpr (fun h => by simp [h] at hT))
-
 /-- The inversion law of the odd theta function. -/
 theorem odd_inversion (x T : ℂ) (hT : 0 < T.im) :
     odd (x/T) (-1/T) = -Complex.I*(-Complex.I*T) ^ (1/2 : ℂ)*
