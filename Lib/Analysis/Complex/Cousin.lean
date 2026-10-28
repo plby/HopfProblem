@@ -1059,7 +1059,6 @@ noncomputable section
 open Set Function Filter Topology Manifold
 open scoped ContDiff ComplexConjugate Matrix
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 namespace ComplexGeometry
 universe u
 private theorem cousin_difference_zero {ι : Type u} {U : ι → Set ℂ}
