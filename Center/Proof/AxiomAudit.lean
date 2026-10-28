@@ -226,6 +226,7 @@ import Center.Native.Complex.MarkedAttachment
 import Center.Native.Complex.SignedAnnulus
 import Center.Native.Complex.RestrictedComparison
 import Center.Native.Complex.AnalyticCenterData
+import Center.Native.Complex.FixedCarrierAtlas
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5630,3 +5631,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.beta
 #check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations
 #print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.parameterizations
+/-! ## `Center.Native.Complex.FixedCarrierAtlas` (C6-N18) -/
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.manifold
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.manifold
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.localDiffeomorph
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.localDiffeomorph
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.centerProjection
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.centerProjection
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_equations
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_equations
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_holomorphic
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_nonconstant
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.projection_nonconstant
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas_unique
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.atlas_unique
+#check @Center.Native.Complex.FixedCarrier.AnalyticCenterData.quotientDiffeomorph
+#print axioms Center.Native.Complex.FixedCarrier.AnalyticCenterData.quotientDiffeomorph
+#check @Center.Native.Complex.FixedCarrier.constructedAtlas
+#print axioms Center.Native.Complex.FixedCarrier.constructedAtlas
+#check @Center.Native.Complex.FixedCarrier.constructedAtlas_manifold
+#print axioms Center.Native.Complex.FixedCarrier.constructedAtlas_manifold
+#check @Center.Native.Complex.FixedCarrier.constructedCenterProjection
+#print axioms Center.Native.Complex.FixedCarrier.constructedCenterProjection
+#check @Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
+#print axioms Center.Native.Complex.FixedCarrier.constructed_projection_holomorphic
