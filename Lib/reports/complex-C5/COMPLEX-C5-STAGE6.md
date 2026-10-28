@@ -3058,3 +3058,12 @@ the six lines moved into the import block, unchanged.
 - Focused check: `lake.sh build Center.Native.Complex.CommonHeightCollar` — `Build completed
   successfully (9111 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9760 jobs. No warning
   in the module. Axioms: all 13 within `[propext, Classical.choice, Quot.sound]`.
+
+### C5-N21d — Native supported regluing and exact height
+
+- Destination: new `Center/Native/Complex/CommonHeightRegluing.lean` (legacy; the recorded imports).
+- Outputs (verbatim, with the recorded proof bodies): `native_regluing`, `parameter_identity`,
+  `collar_common_height`.
+- Focused check: `lake.sh build Center.Native.Complex.CommonHeightRegluing` — `Build completed
+  successfully (9099 jobs).` `lake.sh build Center Center.Proof.AxiomAudit` — 9761 jobs. No warning
+  in the module. Axioms: all 3 within `[propext, Classical.choice, Quot.sound]`.

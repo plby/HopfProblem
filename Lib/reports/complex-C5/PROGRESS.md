@@ -226,9 +226,12 @@ N21d → N22 → N24 → N28 → N31 → N32 → N33-application → N38 → N39
 
 - C5-N21c: commit "feat(Center): the native exponential collar", 13 outputs.
 
+- C5-N21d: commit "feat(Center): native supported regluing at the exact common height", 3 outputs.
+
 ### In progress
 
-- C5-N21d, then N22.
+- C5-N22 (`FilledCuspComparison.lean`): zero-correction identification with the natural cap,
+  N20 deformation, annular formula.
 
 ### Next
 

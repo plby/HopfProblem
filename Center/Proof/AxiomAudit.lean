@@ -207,6 +207,7 @@ import Center.Native.Complex.FiniteFillings
 import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.CuspAttachment
 import Center.Native.Complex.CommonHeightCollar
+import Center.Native.Complex.CommonHeightRegluing
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5381,3 +5382,11 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.commonHeightAnnularComparison_mem
 #check @Center.Native.Complex.CuspFilling.naturalFilledAtlas
 #print axioms Center.Native.Complex.CuspFilling.naturalFilledAtlas
+
+/-! ## `Center.Native.Complex.CommonHeightRegluing` (C5-N21d) -/
+#check @Center.Native.Complex.CuspFilling.native_regluing
+#print axioms Center.Native.Complex.CuspFilling.native_regluing
+#check @Center.Native.Complex.CuspFilling.parameter_identity
+#print axioms Center.Native.Complex.CuspFilling.parameter_identity
+#check @Center.Native.Complex.CuspFilling.collar_common_height
+#print axioms Center.Native.Complex.CuspFilling.collar_common_height
