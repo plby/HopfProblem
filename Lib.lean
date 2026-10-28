@@ -977,6 +977,9 @@ import Lib.Geometry.Complex.DiscQuotient
 import Lib.Geometry.Complex.PreciselyInvariant
 import Lib.Geometry.Complex.QuotientInStages
 import Lib.Geometry.Complex.Cayley
+import Lib.GroupTheory.FreeProduct.ConjugateFactors
+import Lib.Geometry.Complex.Surface.MeridianEndpoint
+import Lib.Geometry.Complex.Surface.PuncturedDiscWinding
 
 /-!
 # Reusable V10 Section 6 library

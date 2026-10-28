@@ -81,3 +81,73 @@ Nothing further at this seat. B47 waits for a Stage 1–3 amendment (see Blocked
 
 Final gate at 160bc3da: comprehensive build, chain, census, isolation, diff-check and closure all
 green (receipt "Final check and closure lines").
+
+## N47 amendment packet 2026-10-28 (ledger 8681fea9…)
+
+Model: codex (xhigh). Base: `bfe3ccb8`; branch: `seat/stage6-algebra-K7-N47`.
+This section supersedes the historical N47 return above.
+
+### Done
+
+- Verified all three frozen hashes, the base, and landed K6 amendment.
+- Checked all named proof APIs and existing signature dependencies: 291 checks,
+  plus additional supplier certificates; verbatim output in `N47_SUPPLIER_SIGNATURES.txt`.
+- B47F: `27d0bcec` (`Generating conjugates of free-product factors`).
+  Focused build: 1159 jobs; two importing checks and standard axiom lists.
+- B47R: `5d2e3b46` (`Endpoints of positive meridians in rotation charts`).
+  Focused build: 8776 jobs; three importing checks and standard axiom lists.
+- B47a: `061071a1` (`Universal regular cover and native period pullback`).
+  Focused build: 9161 jobs; eight importing checks and standard axiom lists.
+- B47b: HEAD, this boundary commit (`Compatible positive regular meridian marking`;
+  see `git log -1` for its final hash). Focused build: 9163 jobs; two importing
+  checks and standard axiom lists. The direct P028 argument gives one correcting
+  conjugation. All fifteen signatures match the four records modulo whitespace.
+- Comprehensive build passed (10125 jobs), chain passed (9721 jobs), and census
+  passed (`38 <= 1648`). All 9209 comprehensive axiom lists and the chain's one
+  list use only permitted axioms. Isolation and diff checks are clean.
+- The two new root Lib imports were corrected into the import header; the full
+  successful build and audits include that correction.
+- Closure totals / LCP / Hopf: main theorem `103200 / 0 / 0`, dictionary
+  `82474 / 0 / 0`, surface supplier `70813 / 0 / 0`, new marking `72993 / 0 / 0`.
+  All existing totals are unchanged. Combined closure runner exited 0; its main
+  total also agrees with the independent standard-script result.
+
+### In progress
+
+None.
+
+### Next
+
+Coordinator review and merge of the four boundary commits. No further proof or
+check is pending at this seat. Complete results and closure method are recorded
+in `ALGEBRA-K7-STAGE6.md`; logs are in the seat scratch directory.
+
+### Blocked
+
+None. No Stage 1–3 or Stage 5 return, supplier wait, or new hypothesis.
+
+## Review fixes 2026-10-29 (N47 packet)
+
+Fix seat (Claude Opus 5.5). Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K7-N47.md`; review
+`/home/goblin/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`. Base head 37fcdebc.
+
+### Done
+
+| Item | Commit | Note |
+|---|---|---|
+| 1 F1 hoist punctured-disc winding helpers | 1a696018 | new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean`; both private copies removed; 324 public types and definition values of Covering / MeridianEndpoint / PeriodConvention hash-identical before and after |
+| 2 F2–F4 PeriodConvention tidy and N47a docstrings | 5f4aa26a | reuse `regularLocus_pathConnected` twice; drop no-op `let := h`; eight mathematical docstrings; public types and values unchanged |
+| 3 F5, D1–D3 ledger/receipt notes | d6ba7ddf | receipt section "Review fixes 2026-10-29 (N47 packet)": For the ledger / For the owner; no Lean change |
+| 4 receipt items and final gate | see `git log` | comprehensive 10126 jobs, chain 9722, census 38 ≤ 1648, isolation and diff-check clean; closure 103200 / 82474 / 70813 / 72980 (marking −13 from the dedup), 0 LCP / 0 Hopf |
+
+### In progress
+
+None. Review fixes complete.
+
+### Next
+
+Coordinator review and merge. D4 (K8 recertification scope) remains outside this seat.
+
+### Blocked
+
+None.

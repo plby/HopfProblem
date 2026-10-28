@@ -16960,3 +16960,62 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.centered_analytic
 #check @ComplexGeometry.descended_analytic
 #print axioms ComplexGeometry.descended_analytic
+/-! ## Generating conjugates of free-product factors -/
+#check @Monoid.Coprod.conjugate_factors_generate_iff
+#print axioms Monoid.Coprod.conjugate_factors_generate_iff
+#check @Monoid.Coprod.surjective_factorwise_conjugate_is_inner
+#print axioms Monoid.Coprod.surjective_factorwise_conjugate_is_inner
+/-! ## Endpoints of positive meridians -/
+#check @RiemannSurface.positive_meridian_endpoint_conjugate
+#print axioms RiemannSurface.positive_meridian_endpoint_conjugate
+#check @RiemannSurface.isPositiveMeridian_conjugate
+#print axioms RiemannSurface.isPositiveMeridian_conjugate
+#check @RiemannSurface.isPositiveInfinityMeridian_conjugate
+#print axioms RiemannSurface.isPositiveInfinityMeridian_conjugate
+/-! ## Winding numbers in punctured discs, `Lib.Geometry.Complex.Surface.PuncturedDiscWinding` -/
+#check @RiemannSurface.PuncturedDisc.quotient_symm_trans'
+#print axioms RiemannSurface.PuncturedDisc.quotient_symm_trans'
+#check @RiemannSurface.PuncturedDisc.period_zsmul_inj
+#print axioms RiemannSurface.PuncturedDisc.period_zsmul_inj
+#check @RiemannSurface.PuncturedDisc.periodIndex
+#print axioms RiemannSurface.PuncturedDisc.periodIndex
+#check @RiemannSurface.PuncturedDisc.periodIndex_eq
+#print axioms RiemannSurface.PuncturedDisc.periodIndex_eq
+#check @RiemannSurface.PuncturedDisc.windingHom
+#print axioms RiemannSurface.PuncturedDisc.windingHom
+#check @RiemannSurface.PuncturedDisc.windingHom_mk
+#print axioms RiemannSurface.PuncturedDisc.windingHom_mk
+#check @RiemannSurface.PuncturedDisc.cPath
+#print axioms RiemannSurface.PuncturedDisc.cPath
+#check @RiemannSurface.PuncturedDisc.exp_log_real
+#print axioms RiemannSurface.PuncturedDisc.exp_log_real
+#check @RiemannSurface.PuncturedDisc.pDisc
+#print axioms RiemannSurface.PuncturedDisc.pDisc
+#check @RiemannSurface.PuncturedDisc.pDisc_ne
+#print axioms RiemannSurface.PuncturedDisc.pDisc_ne
+#check @RiemannSurface.PuncturedDisc.pDiscCoord
+#print axioms RiemannSurface.PuncturedDisc.pDiscCoord
+#check @RiemannSurface.PuncturedDisc.pDiscWind
+#print axioms RiemannSurface.PuncturedDisc.pDiscWind
+#check @RiemannSurface.PuncturedDisc.pDiscHomeomorph
+#print axioms RiemannSurface.PuncturedDisc.pDiscHomeomorph
+#check @RiemannSurface.PuncturedDisc.pDisc_cyclic
+#print axioms RiemannSurface.PuncturedDisc.pDisc_cyclic
+#check @RiemannSurface.PuncturedDisc.pDisc_eq_pow
+#print axioms RiemannSurface.PuncturedDisc.pDisc_eq_pow
+#check @RiemannSurface.PuncturedDisc.deck_conj
+#print axioms RiemannSurface.PuncturedDisc.deck_conj
+#check @RiemannSurface.PuncturedDisc.deck_translate
+#print axioms RiemannSurface.PuncturedDisc.deck_translate
+#check @RiemannSurface.PuncturedDisc.quotient_cast_cast_self
+#print axioms RiemannSurface.PuncturedDisc.quotient_cast_cast_self
+#check @RiemannSurface.PuncturedDisc.deck_of_path
+#print axioms RiemannSurface.PuncturedDisc.deck_of_path
+#check @RiemannSurface.PuncturedDisc.windingHom_conj
+#print axioms RiemannSurface.PuncturedDisc.windingHom_conj
+#check @RiemannSurface.PuncturedDisc.pDisc_pathConnected
+#print axioms RiemannSurface.PuncturedDisc.pDisc_pathConnected
+#check @RiemannSurface.PuncturedDisc.pDisc_circle_wind
+#print axioms RiemannSurface.PuncturedDisc.pDisc_circle_wind
+#check @RiemannSurface.PuncturedDisc.circle_in_pDisc
+#print axioms RiemannSurface.PuncturedDisc.circle_in_pDisc
