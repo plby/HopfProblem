@@ -4954,3 +4954,12 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N37) -/
 #check @Center.Native.ThetaRecognition.phi_constant
 #print axioms Center.Native.ThetaRecognition.phi_constant
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N38) -/
+#check @Center.Native.ThetaRecognition.affine_square_point
+#print axioms Center.Native.ThetaRecognition.affine_square_point
+#check @Center.Native.ThetaRecognition.phi_ne_zero
+#print axioms Center.Native.ThetaRecognition.phi_ne_zero
+#check @Center.Native.ThetaRecognition.native_lattice_avoidance
+#print axioms Center.Native.ThetaRecognition.native_lattice_avoidance
+#check @Center.Native.ThetaRecognition.cusp_sine_ne_zero
+#print axioms Center.Native.ThetaRecognition.cusp_sine_ne_zero

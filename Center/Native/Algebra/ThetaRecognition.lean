@@ -1486,6 +1486,101 @@ open Set Filter Topology
 open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+
+/-- At the second elliptic point the first affine function takes the value `(1+i)/2`, which is
+not a lattice point of `ℤ + iℤ`. -/
+theorem affine_square_point : firstAffine nativeSecondPoint = (1+Complex.I)/2 ∧
+    (1+Complex.I)/2 ∉ JacobiTheta.unitLattice Complex.I := by
+  refine ⟨?_, ?_⟩
+  · have hfix := nativeVertices_fixed.2
+    have hlaw := (affine_laws nativeSecondPoint).2.1
+    rw [hfix, scalar_finite_input.2.1, div_neg, Complex.div_I, neg_neg] at hlaw
+    linear_combination ((1+Complex.I)/2) * hlaw +
+      (firstAffine nativeSecondPoint/2) * Complex.I_sq
+  · rintro ⟨m, n, h⟩
+    have hre := congrArg Complex.re h
+    simp only [Complex.div_ofNat_re, Complex.add_re, Complex.one_re, Complex.I_re,
+      Complex.intCast_re, Complex.mul_re, Complex.intCast_im, Complex.I_im] at hre
+    have h2 : (2 * m : ℝ) = 1 := by linarith
+    have h3 : (2 * m : ℤ) = 1 := by exact_mod_cast h2
+    omega
+
+/-- The theta expression vanishes nowhere. -/
+theorem phi_ne_zero (c : ℂ) (z : UpperHalfPlane) : phi c z ≠ 0 := by
+  rw [phi_constant c z nativeSecondPoint, phi, affine_square_point.1, scalar_finite_input.2.1,
+    neg_neg]
+  have hI : (0 : ℝ) < Complex.I.im := by simp
+  refine mul_ne_zero (Complex.exp_ne_zero _) (div_ne_zero (pow_ne_zero _ ?_)
+    (pow_ne_zero _ (JacobiTheta.oddDerivative_ne_zero _ hI)))
+  exact fun h => affine_square_point.2 ((JacobiTheta.odd_zero_iff _ _ hI).mp h)
+
+/-- The first affine function avoids the period lattice, so the theta numerator and the theta
+derivative do not vanish along the native base. -/
+theorem native_lattice_avoidance (z : UpperHalfPlane) :
+    firstAffine z ∉ JacobiTheta.unitLattice (period z) ∧
+    JacobiTheta.odd (firstAffine z) (-period z) ≠ 0 ∧ JacobiTheta.oddDerivative (-period z) ≠ 0 := by
+  have hT : 0 < (-period z).im := by
+    rw [Complex.neg_im, neg_pos]; exact scalarLift_spec.2.1 z
+  have hodd : JacobiTheta.odd (firstAffine z) (-period z) ≠ 0 := by
+    intro h
+    apply phi_ne_zero 0 z
+    rw [phi, JacobiTheta.quotient, h]
+    simp
+  refine ⟨fun ⟨m, n, h⟩ => hodd ((JacobiTheta.odd_zero_iff _ _ hT).mpr ⟨m, -n, ?_⟩), hodd,
+    JacobiTheta.oddDerivative_ne_zero _ hT⟩
+  rw [h]; push_cast; ring
+
+/-- The cusp value of the first affine function has nonzero sine. -/
+theorem cusp_sine_ne_zero (D : AffineCuspData) : Complex.sin (Real.pi*D.m 0) ≠ 0 := by
+  obtain ⟨hA, Y, hY⟩ := phi_cusp D 0
+  set K := phi 0 nativeSecondPoint
+  have hK : K ≠ 0 := phi_ne_zero 0 nativeSecondPoint
+  -- points of the cusp on the imaginary axis of the cusp parameter
+  have hval : ∀ y : ℝ, max Y 1 < y →
+      cuspPhi D 0 (Complex.exp (-2*Real.pi*y)) = K := by
+    intro y hy
+    have hy0 : 0 < (Complex.I * y).im := by
+      simp only [Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im]
+      linarith [le_max_right Y 1]
+    set s : UpperHalfPlane := ⟨Complex.I * y, hy0⟩
+    set z := nativeCuspHomeomorph.symm s
+    have hcz : cuspParameter z = Complex.I * y := by
+      rw [← (nativeCuspHomeomorph_apply z).1, Homeomorph.apply_symm_apply]
+    have hz : Y < (cuspParameter z).im := by
+      rw [hcz]; simp only [Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
+        Complex.ofReal_im]; linarith [le_max_left Y 1]
+    have hq : cuspExponential z = Complex.exp (-2*Real.pi*y) := by
+      rw [cuspExponential, hcz]; congr 1; ring_nf; rw [Complex.I_sq]; ring
+    rw [← hq, ← hY z hz]
+    exact phi_constant 0 z nativeSecondPoint
+  have htend : Tendsto (fun y : ℝ => Complex.exp (-2*Real.pi*y)) atTop (𝓝 0) := by
+    have h1 : Tendsto (fun y : ℝ => Real.exp (-2*Real.pi*y)) atTop (𝓝 0) := by
+      apply Real.tendsto_exp_atBot.comp
+      exact tendsto_id.const_mul_atTop_of_neg (by linarith [Real.pi_pos])
+    have h2 := (Complex.continuous_ofReal.tendsto 0).comp h1
+    simp only [Complex.ofReal_zero] at h2
+    refine h2.congr fun y => ?_
+    simp [Complex.ofReal_exp]
+  have hlim := (hA.continuousAt.tendsto.comp htend)
+  have hev : ∀ᶠ y in atTop, (cuspPhi D 0 ∘ fun y : ℝ => Complex.exp (-2*Real.pi*y)) y = K :=
+    Filter.eventually_atTop.mpr ⟨max Y 1 + 1, fun y hy => hval y (by linarith)⟩
+  have h0 : cuspPhi D 0 0 = K := tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (hev.mono
+    fun _ h => h.symm))
+  intro hs
+  apply hK
+  rw [← h0, cuspPhi, hs]
+  simp
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
 
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
