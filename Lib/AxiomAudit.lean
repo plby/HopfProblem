@@ -15671,3 +15671,8 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.plane_pullback
 #check @RiemannSurface.local_graph_pullback
 #print axioms RiemannSurface.local_graph_pullback
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N42) -/
+
+#check @RiemannSurface.equivariant_plane_descent
+#print axioms RiemannSurface.equivariant_plane_descent

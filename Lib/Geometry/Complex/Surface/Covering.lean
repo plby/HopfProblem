@@ -556,4 +556,55 @@ theorem local_graph_pullback [FiniteDimensional ℂ U] [FiniteDimensional ℂ W]
 
 end N41
 
+section N42
+variable {S : Type s} {T : Type t} [TopologicalSpace S] [TopologicalSpace T]
+variable [ChartedSpace ℂ S] [ChartedSpace ℂ T]
+variable {E : Type u} [AddCommGroup E] [Module ℂ E]
+variable {H : Type v} {G : Type w} [Group H] [Group G] [MulAction H T] [MulAction G S]
+
+/-- An equivariant holomorphic subbundle on an intermediate cover, invariant under the kernel of the
+deck homomorphism, descends uniquely to a holomorphic equivariant subbundle of the base. -/
+theorem equivariant_plane_descent [IsManifold 𝓘(ℂ,ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [ConnectedSpace S]
+    [IsManifold 𝓘(ℂ,ℂ) 1 T] [T2Space T] [SecondCountableTopology T] [ConnectedSpace T]
+    [FiniteDimensional ℂ E] (f : T → S) (hf : IsQuotientMap f)
+    (nu : H →* G) (hnu : Function.Surjective nu)
+    (he : ∀ h t, f (h • t) = nu h • f t)
+    (hfib : ∀ x y : T, f x = f y ↔ ∃ h : H, nu h = 1 ∧ h • x = y)
+    (hlocal : ∀ s : S, ∃ e : OpenPartialHomeomorph T S, s ∈ e.target ∧
+      (∀ t ∈ e.source, e t = f t) ∧ ContMDiffOn 𝓘(ℂ,ℂ) 𝓘(ℂ,ℂ) 1 e.symm e.target)
+    (A : G →* E ≃ₗ[ℂ] E) (P : T → Submodule ℂ E) (n : ℕ)
+    (hP : HolPlane (H := ℂ) P n)
+    (hc : ∀ h t, P (h • t) = (P t).map (A (nu h)).toLinearMap) :
+    ∃! Q : S → Submodule ℂ E,
+      HolPlane (H := ℂ) Q n ∧ Q ∘ f = P ∧
+      ∀ g s, Q (g • s) = (Q s).map (A g).toLinearMap := by
+  classical
+  have hsurj := hf.surjective
+  have hwd : ∀ x y : T, f x = f y → P x = P y := by
+    intro x y hxy
+    obtain ⟨h, hh, rfl⟩ := (hfib x y).1 hxy
+    rw [hc, hh, map_one]
+    ext v
+    simp
+  let Q : S → Submodule ℂ E := fun s => P (hsurj s).choose
+  have hQf : Q ∘ f = P := funext fun t => hwd _ _ ((hsurj (f t)).choose_spec)
+  have hQ : ∀ t, Q (f t) = P t := fun t => congrFun hQf t
+  refine ⟨Q, ⟨fun s => ?_, hQf, fun g s => ?_⟩, fun Q' ⟨_, hQ'f, _⟩ => funext fun s => ?_⟩
+  · obtain ⟨e, hse, hef, hesymm⟩ := hlocal s
+    obtain ⟨O, hO, B, hB, hfr⟩ := hP (e.symm s)
+    refine ⟨⟨e.target ∩ e.symm ⁻¹' O, e.continuousOn_symm.isOpen_inter_preimage e.open_target
+      O.isOpen⟩, ⟨hse, hO⟩, fun s' => B (e.symm s'), fun v ell => ?_, fun s' hs' => ?_⟩
+    · exact (hB v ell).comp (hesymm.mono Set.inter_subset_left) fun _ h => h.2
+    · have hfs : f (e.symm s') = s' := by rw [← hef _ (e.map_target hs'.1), e.right_inv hs'.1]
+      refine ⟨(hfr _ hs'.2).1, ?_⟩
+      rw [(hfr _ hs'.2).2, ← hQ, hfs]
+  · obtain ⟨t, rfl⟩ := hsurj s
+    obtain ⟨h, rfl⟩ := hnu g
+    rw [← he, hQ, hQ, hc]
+  · obtain ⟨t, rfl⟩ := hsurj s
+    rw [hQ, ← congrFun hQ'f t]
+    rfl
+
+end N42
+
 end RiemannSurface

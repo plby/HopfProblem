@@ -51,7 +51,8 @@ Model: Claude Opus 5.5 (effort: high). Seat `seat/stage6-algebra-K6`, worktree
 | B34 | 5dcacd39 | `RiemannSurface.discrete_complement_connected`, `RiemannSurface.surface_cover_prerequisites` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B37 | 2ba8c577 | `RiemannSurface.covering_hausdorff` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 | B40 | d5c0b8fc | `RiemannSurface.punctured_domain_not_simplyConnected` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
-| B41 | (the commit adding this line) | `RiemannSurface.plane_pullback`, `RiemannSurface.local_graph_pullback` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B41 | 0f7243af | `RiemannSurface.plane_pullback`, `RiemannSurface.local_graph_pullback` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 2 outputs ⊆ [propext, Classical.choice, Quot.sound] |
+| B42 | (the commit adding this line) | `RiemannSurface.equivariant_plane_descent` | `lake.sh build Lib.Geometry.Complex.Surface.Covering` green; ledger signatures identical | 1 outputs ⊆ [propext, Classical.choice, Quot.sound] |
 
 ## Returns and supplier waits
 
