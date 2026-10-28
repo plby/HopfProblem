@@ -426,4 +426,106 @@ theorem covering_hausdorff (p : E → B) (hp : IsCoveringMap p) : T2Space E := b
 
 end N37
 
+section N40
+
+/-- The positive circle of radius `r` about the origin, as a loop in the punctured plane. -/
+private def circleLoop (r : ℝ) (hr : 0 < r) : C(unitInterval, {z : ℂ // z ≠ 0}) :=
+  ⟨fun t => ⟨r * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)), mul_ne_zero
+    (by exact_mod_cast hr.ne') (Complex.exp_ne_zero _)⟩, by fun_prop⟩
+
+/-- The circle loop is not null-homotopic in the punctured plane: its lift through the
+exponential covering ends at `log r + 2πi`, not at `log r`. -/
+private theorem circleLoop_not_null (r : ℝ) (hr : 0 < r) :
+    ¬ (circleLoop r hr).HomotopicRel
+      (ContinuousMap.const unitInterval ⟨(r : ℂ), by exact_mod_cast hr.ne'⟩) {0, 1} := by
+  intro h
+  have cov := Complex.isCoveringMap_exp
+  set e : ℂ := (Real.log r : ℂ)
+  have hexp : Complex.exp e = r := by
+    rw [← Complex.ofReal_exp, Real.exp_log hr]
+  have he : circleLoop r hr 0 = (⟨Complex.exp e, Complex.exp_ne_zero _⟩ : {z : ℂ // z ≠ 0}) :=
+    Subtype.ext (by simp [circleLoop, hexp])
+  have he' : ContinuousMap.const unitInterval
+      (⟨(r : ℂ), by exact_mod_cast hr.ne'⟩ : {z : ℂ // z ≠ 0}) 0 =
+      (⟨Complex.exp e, Complex.exp_ne_zero _⟩ : {z : ℂ // z ≠ 0}) :=
+    Subtype.ext (by simp [hexp])
+  have h1 := cov.liftPath_apply_one_eq_of_homotopicRel h e he he'
+  let Γ : C(unitInterval, ℂ) := ⟨fun t => e + 2 * Real.pi * Complex.I * (t : ℝ), by fun_prop⟩
+  have hΓ : Γ = cov.liftPath (circleLoop r hr) e he := by
+    refine (cov.eq_liftPath_iff' he).2 ⟨funext fun t => Subtype.ext ?_, by simp [Γ]⟩
+    simp only [Function.comp_apply, Γ, ContinuousMap.coe_mk, circleLoop, Complex.exp_add, hexp]
+  have hconst : cov.liftPath (ContinuousMap.const unitInterval
+      (⟨(r : ℂ), by exact_mod_cast hr.ne'⟩ : {z : ℂ // z ≠ 0})) e he' =
+      ContinuousMap.const unitInterval e := cov.liftPath_const he'
+  rw [← hΓ, hconst] at h1
+  simp only [Γ, ContinuousMap.coe_mk, Set.Icc.coe_one, Complex.ofReal_one, mul_one,
+    ContinuousMap.const_apply, add_eq_left] at h1
+  have : (2 * Real.pi : ℂ) * Complex.I ≠ 0 :=
+    mul_ne_zero (by exact_mod_cast Real.two_pi_pos.ne') Complex.I_ne_zero
+  exact this h1
+
+/-- Deleting from a simply connected plane domain a nonempty closed discrete set leaves a domain
+that is not simply connected: a small circle around a deleted point has winding number one. -/
+theorem punctured_domain_not_simplyConnected (O : TopologicalSpace.Opens ℂ)
+    (hO : SimplyConnectedSpace O) (D : Set ℂ) (hc : IsClosed D) (hd : DiscreteTopology D)
+    (hne : (D ∩ (O : Set ℂ)).Nonempty) (hreg : ((O : Set ℂ) \ D).Nonempty) :
+    ¬ SimplyConnectedSpace ↥((O : Set ℂ) \ D) := by
+  intro hsc
+  obtain ⟨p₀, hpD, hpO⟩ := hne
+  obtain ⟨W, hW, hWD⟩ : ∃ W : Set ℂ, IsOpen W ∧ W ∩ D = {p₀} := by
+    have := isOpen_discrete ({⟨p₀, hpD⟩} : Set D)
+    obtain ⟨W, hW, hWe⟩ := isOpen_induced_iff.1 this
+    refine ⟨W, hW, Set.ext fun y => ⟨fun ⟨hyW, hyD⟩ => ?_, fun hy => ?_⟩⟩
+    · have : (⟨y, hyD⟩ : D) ∈ ({⟨p₀, hpD⟩} : Set D) := by rw [← hWe]; exact hyW
+      simpa using this
+    · rw [Set.mem_singleton_iff.1 hy]
+      have : (⟨p₀, hpD⟩ : D) ∈ Subtype.val ⁻¹' W := by rw [hWe]; rfl
+      exact ⟨this, hpD⟩
+  have hpW : p₀ ∈ W := (hWD.symm ▸ Set.mem_singleton p₀ : p₀ ∈ W ∩ D).1
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (hW.inter O.isOpen) p₀ ⟨hpW, hpO⟩
+  set r := ε / 2
+  have hr : 0 < r := by positivity
+  have hmem : ∀ t : unitInterval,
+      p₀ + r * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)) ∈ (O : Set ℂ) \ D := by
+    intro t
+    have hin : p₀ + r * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)) ∈ Metric.ball p₀ ε := by
+      have hn : ‖Complex.exp (2 * Real.pi * Complex.I * (t : ℝ))‖ = 1 := by
+        rw [show (2 * Real.pi * Complex.I * (t : ℝ) : ℂ) = ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I by
+          push_cast; ring, Complex.norm_exp_ofReal_mul_I]
+      rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, hn, mul_one,
+        Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr]
+      show ε / 2 < ε
+      linarith
+    refine ⟨(hball hin).2, fun hD => ?_⟩
+    have : p₀ + r * Complex.exp (2 * Real.pi * Complex.I * (t : ℝ)) ∈ W ∩ D := ⟨(hball hin).1, hD⟩
+    rw [hWD, Set.mem_singleton_iff, add_eq_left] at this
+    exact mul_ne_zero (by exact_mod_cast hr.ne') (Complex.exp_ne_zero _) this
+  have h1 : Complex.exp (2 * Real.pi * Complex.I * ((1 : unitInterval) : ℝ)) =
+      Complex.exp (2 * Real.pi * Complex.I * ((0 : unitInterval) : ℝ)) := by
+    simp only [Set.Icc.coe_one, Set.Icc.coe_zero, Complex.ofReal_one, Complex.ofReal_zero, mul_one,
+      mul_zero, Complex.exp_zero]
+    exact Complex.exp_two_pi_mul_I
+  let x₀ : ↥((O : Set ℂ) \ D) := ⟨_, hmem 0⟩
+  let c : Path x₀ x₀ :=
+    { toFun := fun t => ⟨_, hmem t⟩
+      continuous_toFun := by fun_prop
+      source' := rfl
+      target' := Subtype.ext (by simp only; rw [h1]) }
+  have hh : c.Homotopic (Path.refl x₀) := SimplyConnectedSpace.paths_homotopic c (Path.refl x₀)
+  let F : C(↥((O : Set ℂ) \ D), {z : ℂ // z ≠ 0}) :=
+    ⟨fun z => ⟨z.1 - p₀, sub_ne_zero.2 fun h => z.2.2 (h ▸ hpD)⟩, by fun_prop⟩
+  have h2 := hh.map F
+  apply circleLoop_not_null r hr
+  have e1 : (c.map F.continuous).toContinuousMap = circleLoop r hr := by
+    ext t
+    simp [c, F, circleLoop]
+  have e2 : ((Path.refl x₀).map F.continuous).toContinuousMap =
+      ContinuousMap.const unitInterval ⟨(r : ℂ), by exact_mod_cast hr.ne'⟩ := by
+    ext t
+    simp [x₀, F]
+  rw [← e1, ← e2]
+  exact h2
+
+end N40
+
 end RiemannSurface
