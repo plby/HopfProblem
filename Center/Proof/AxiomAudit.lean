@@ -4397,3 +4397,22 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 /-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N22) -/
 #check @Center.Native.PeriodConvention.conversion_sign
 #print axioms Center.Native.PeriodConvention.conversion_sign
+/-! ## Period convention dictionary, `Center.Native.Algebra.PeriodConvention` (K7 N23) -/
+#check @Center.Native.PeriodConvention.lowerRegion
+#print axioms Center.Native.PeriodConvention.lowerRegion
+#check @Center.Native.PeriodConvention.upperRegion
+#print axioms Center.Native.PeriodConvention.upperRegion
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph_apply
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph_apply
+#check @Center.Native.PeriodConvention.graphRegionHomeomorph_symm_apply
+#print axioms Center.Native.PeriodConvention.graphRegionHomeomorph_symm_apply
+#check @Center.Native.PeriodConvention.conversion_biholomorphic
+#print axioms Center.Native.PeriodConvention.conversion_biholomorphic
+#check @Center.Native.PeriodConvention.rowPlane
+#print axioms Center.Native.PeriodConvention.rowPlane
+#check @Center.Native.PeriodConvention.period_real_determinant
+#print axioms Center.Native.PeriodConvention.period_real_determinant
+#check @Center.Native.PeriodConvention.native_and_converted_transverse
+#print axioms Center.Native.PeriodConvention.native_and_converted_transverse

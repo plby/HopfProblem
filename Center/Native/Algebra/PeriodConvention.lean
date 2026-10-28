@@ -298,5 +298,177 @@ theorem conversion_sign (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0) :
   rw [h1u] at key
   field_simp at key ⊢
   linear_combination 6 * key
+
+/-- The native graph domain `D₋ = {Im t < 0, d > 0}`. -/
+def lowerRegion : Set (ℂ × ℂ × ℂ) := {p | p.1.im < 0 ∧ 0 < discriminant p.1 p.2.1 p.2.2}
+/-- The upper-half-plane graph domain `D₊ = {Im T > 0, D < 0}`. -/
+def upperRegion : Set (ℂ × ℂ × ℂ) := {p | 0 < p.1.im ∧ discriminant p.1 p.2.1 p.2.2 < 0}
+
+private theorem ne_zero_of_im_ne_zero {t : ℂ} (ht : t.im ≠ 0) : t ≠ 0 := fun h => ht (by simp [h])
+
+private theorem conversion_mem_upper {p : ℂ × ℂ × ℂ} (hp : p ∈ lowerRegion) :
+    conversion p ∈ upperRegion := by
+  have hs := conversion_sign p hp.1.ne
+  have hn : 0 < Complex.normSq p.1 := Complex.normSq_pos.2 (ne_zero_of_im_ne_zero hp.1.ne)
+  refine ⟨?_, ?_⟩
+  · rw [hs.1]; exact div_pos (neg_pos.2 hp.1) hn
+  · rw [hs.2]; exact neg_neg_of_pos hp.2
+
+private theorem conversion_mem_lower {p : ℂ × ℂ × ℂ} (hp : p ∈ upperRegion) :
+    conversion p ∈ lowerRegion := by
+  have hs := conversion_sign p hp.1.ne'
+  have hn : 0 < Complex.normSq p.1 := Complex.normSq_pos.2 (ne_zero_of_im_ne_zero hp.1.ne')
+  refine ⟨?_, ?_⟩
+  · rw [hs.1]; exact div_neg_of_neg_of_pos (neg_neg_of_pos hp.1) hn
+  · rw [hs.2]; exact neg_pos.2 hp.2
+
+private theorem continuous_conversion_on {S : Set (ℂ × ℂ × ℂ)} (hS : ∀ p ∈ S, p.1 ≠ 0) :
+    Continuous (fun p : S => conversion p.val) := by
+  have h1 : Continuous (fun p : S => p.val.1) := continuous_fst.comp continuous_subtype_val
+  have h2 : Continuous (fun p : S => p.val.2.1) :=
+    continuous_fst.comp (continuous_snd.comp continuous_subtype_val)
+  have h3 : Continuous (fun p : S => p.val.2.2) :=
+    continuous_snd.comp (continuous_snd.comp continuous_subtype_val)
+  have h0 : ∀ p : S, p.val.1 ≠ 0 := fun p => hS p.val p.property
+  unfold conversion
+  refine (continuous_const.div h1 h0).prodMk ((continuous_const.add ((h2.sub continuous_const).div
+    h1 h0)).prodMk ((h3.neg.sub continuous_const).add ((continuous_const.mul
+      ((continuous_const.sub h2).pow 2)).div h1 h0)))
+
+/-- The conversion as a homeomorphism `D₋ ≃ D₊`; it is its own inverse. -/
+def graphRegionHomeomorph : lowerRegion ≃ₜ upperRegion where
+  toFun p := ⟨conversion p.val, conversion_mem_upper p.property⟩
+  invFun p := ⟨conversion p.val, conversion_mem_lower p.property⟩
+  left_inv p := Subtype.ext ((conversion_normalized p.val
+    (ne_zero_of_im_ne_zero p.property.1.ne)).2.2.2)
+  right_inv p := Subtype.ext ((conversion_normalized p.val
+    (ne_zero_of_im_ne_zero p.property.1.ne')).2.2.2)
+  continuous_toFun := (continuous_conversion_on fun _ hp =>
+    ne_zero_of_im_ne_zero hp.1.ne).subtype_mk _
+  continuous_invFun := (continuous_conversion_on fun _ hp =>
+    ne_zero_of_im_ne_zero hp.1.ne').subtype_mk _
+
+theorem graphRegionHomeomorph_apply (p : lowerRegion) :
+    (graphRegionHomeomorph p).val = conversion p.val := rfl
+
+theorem graphRegionHomeomorph_symm_apply (p : upperRegion) :
+    (graphRegionHomeomorph.symm p).val = conversion p.val := rfl
+
+private theorem continuousOn_discriminant :
+    ContinuousOn (fun p : ℂ × ℂ × ℂ => discriminant p.1 p.2.1 p.2.2) {p | p.1.im ≠ 0} := by
+  unfold discriminant
+  refine (Complex.continuous_im.comp (continuous_snd.comp continuous_snd)).continuousOn.sub
+    (ContinuousOn.div (continuous_const.mul ((Complex.continuous_im.comp
+      (continuous_fst.comp continuous_snd)).pow 2)).continuousOn
+      (Complex.continuous_im.comp continuous_fst).continuousOn fun p hp => hp)
+
+private theorem differentiableOn_conversion {S : Set (ℂ × ℂ × ℂ)} (hS : ∀ p ∈ S, p.1 ≠ 0) :
+    DifferentiableOn ℂ conversion S := by
+  have h1 : DifferentiableOn ℂ (fun p : ℂ × ℂ × ℂ => p.1) S := differentiableOn_fst
+  have h2 : DifferentiableOn ℂ (fun p : ℂ × ℂ × ℂ => p.2.1) S :=
+    differentiable_fst.comp_differentiableOn differentiableOn_snd
+  have h3 : DifferentiableOn ℂ (fun p : ℂ × ℂ × ℂ => p.2.2) S :=
+    differentiable_snd.comp_differentiableOn differentiableOn_snd
+  unfold conversion
+  have c : ∀ a : ℂ, DifferentiableOn ℂ (fun _ : ℂ × ℂ × ℂ => a) S :=
+    fun a => differentiableOn_const a
+  have hdiv : ∀ {f : ℂ × ℂ × ℂ → ℂ}, DifferentiableOn ℂ f S →
+      DifferentiableOn ℂ (fun p => f p / p.1) S := fun hf => by
+    have := hf.mul (h1.inv hS)
+    refine this.congr fun p _ => ?_
+    simp [div_eq_mul_inv]
+  exact (hdiv (c 1)).prodMk (((c 1).add (hdiv (h2.sub (c 1)))).prodMk
+    ((h3.neg.sub (c 6)).add (hdiv ((c 6).mul (((c 1).sub h2).pow 2)))))
+
+/-- Both graph domains are open and the conversion is holomorphic on each. -/
+theorem conversion_biholomorphic : IsOpen lowerRegion ∧ IsOpen upperRegion ∧
+    DifferentiableOn ℂ conversion lowerRegion ∧ DifferentiableOn ℂ conversion upperRegion := by
+  have hlo : IsOpen {p : ℂ × ℂ × ℂ | p.1.im < 0} :=
+    isOpen_lt (Complex.continuous_im.comp continuous_fst) continuous_const
+  have hup : IsOpen {p : ℂ × ℂ × ℂ | 0 < p.1.im} :=
+    isOpen_lt continuous_const (Complex.continuous_im.comp continuous_fst)
+  have hl : lowerRegion = {p : ℂ × ℂ × ℂ | p.1.im < 0} ∩
+      (fun p : ℂ × ℂ × ℂ => discriminant p.1 p.2.1 p.2.2) ⁻¹' Set.Ioi 0 := rfl
+  have hu : upperRegion = {p : ℂ × ℂ × ℂ | 0 < p.1.im} ∩
+      (fun p : ℂ × ℂ × ℂ => discriminant p.1 p.2.1 p.2.2) ⁻¹' Set.Iio 0 := rfl
+  refine ⟨?_, ?_, differentiableOn_conversion fun _ hp => ne_zero_of_im_ne_zero hp.1.ne,
+    differentiableOn_conversion fun _ hp => ne_zero_of_im_ne_zero hp.1.ne'⟩
+  · rw [hl]
+    exact (continuousOn_discriminant.mono fun p hp => (show p.1.im < 0 from hp).ne).isOpen_inter_preimage
+      hlo isOpen_Ioi
+  · rw [hu]
+    exact (continuousOn_discriminant.mono fun p hp => (show 0 < p.1.im from hp).ne').isOpen_inter_preimage
+      hup isOpen_Iio
+
+/-- The row plane of the native period matrix. -/
+def rowPlane (p : ℂ × ℂ × ℂ) : Submodule ℂ (Fin 4 → ℂ) :=
+  (periodMatrix p.1 p.2.1 p.2.2).transpose.toLin'.range
+
+/-- The real determinant of the native period map is `Im t · d`, and it is divided by `|t|²`
+under the conversion. -/
+theorem period_real_determinant (p : ℂ × ℂ × ℂ) (ht : p.1.im ≠ 0) :
+    (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det = p.1.im*discriminant p.1 p.2.1 p.2.2 ∧
+    (nativeOrderedRealPeriodMatrix (conversion p).1 (conversion p).2.1 (conversion p).2.2).det =
+      (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det/Complex.normSq p.1 := by
+  have hdet : ∀ q : ℂ × ℂ × ℂ, q.1.im ≠ 0 →
+      (nativeOrderedRealPeriodMatrix q.1 q.2.1 q.2.2).det = q.1.im*discriminant q.1 q.2.1 q.2.2 := by
+    intro q hq
+    rw [(native_real_determinant _ _ _).1, discriminant]
+    field_simp
+  have hs := conversion_sign p ht
+  have hn : Complex.normSq p.1 ≠ 0 := (Complex.normSq_pos.2 (ne_zero_of_im_ne_zero ht)).ne'
+  have hT : (conversion p).1.im ≠ 0 := by
+    rw [hs.1]; exact div_ne_zero (neg_ne_zero.2 ht) hn
+  refine ⟨hdet p ht, ?_⟩
+  rw [hdet _ hT, hdet p ht, hs.1, hs.2]
+  field_simp
+
+/-- On both graph domains the real determinant is negative, the kernel plane is transverse to its
+conjugate and the row plane meets its conjugate trivially. -/
+theorem native_and_converted_transverse (p : ℂ × ℂ × ℂ) (hp : p ∈ lowerRegion ∪ upperRegion) :
+    (nativeOrderedRealPeriodMatrix p.1 p.2.1 p.2.2).det < 0 ∧
+    IsCompl (nativeGraphPlane p.1 p.2.1 p.2.2) (conjugate realForm (nativeGraphPlane p.1 p.2.1 p.2.2)) ∧
+    (∀ x ∈ rowPlane p, star x ∈ rowPlane p → x = 0) := by
+  obtain ⟨t, u, v⟩ := p
+  have ht : t.im ≠ 0 := by rcases hp with hp | hp; exacts [hp.1.ne, hp.1.ne']
+  have hprod : t.im*discriminant t u v < 0 := by
+    rcases hp with hp | hp
+    · exact mul_neg_of_neg_of_pos hp.1 hp.2
+    · exact mul_neg_of_pos_of_neg hp.1 hp.2
+  have hneg : (nativeOrderedRealPeriodMatrix t u v).det < 0 := by
+    rw [(period_real_determinant (t, u, v) ht).1]; exact hprod
+  -- transversality of the kernel plane
+  have hcompl : IsCompl (nativeGraphPlane t u v) (conjugate realForm (nativeGraphPlane t u v)) := by
+    have hg := (nativeSymplectic_graph t u v).1
+    have hdet : ((nativeSymmetricPeriod t u v).map Complex.im).det =
+        t.im * discriminant t u v / 6 := by
+      simp [nativeSymmetricPeriod, Matrix.det_fin_two, discriminant]
+      field_simp
+    have hunit : IsUnit ((nativeSymmetricPeriod t u v).map Complex.im).det := by
+      rw [isUnit_iff_ne_zero, hdet]
+      exact div_ne_zero hprod.ne (by norm_num)
+    have hc := (symplecticBasisGraph_transverse_iff nativeSymplecticBasis _).mpr hunit
+    rwa [hg] at hc
+  refine ⟨hneg, hcompl, ?_⟩
+  -- row transversality from kernel transversality
+  have hconj : ∀ x : Fin 4 → ℂ, realForm.conjMap x = star x := by
+    intro x; funext i
+    apply Complex.ext <;> simp [RealForm.conjMap_apply, realForm, piOfRealCLM, piReCLM, piImCLM]
+  have hsurj : Function.Surjective (periodMatrix t u v).mulVec := by
+    intro y
+    refine ⟨![0, 0, y 0, y 1], ?_⟩
+    funext i
+    fin_cases i <;> simp [periodMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+  have hA : ∀ x : Fin (2*2) → ℂ, (periodMatrix t u v).mulVec x = 0 →
+      (periodMatrix t u v).mulVec (star x) = 0 → x = 0 := by
+    intro x hx hsx
+    have h1 : x ∈ nativeGraphPlane t u v := hx
+    have h2 : x ∈ conjugate realForm (nativeGraphPlane t u v) := by
+      change realForm.conjMap x ∈ nativeGraphPlane t u v
+      rw [hconj]; exact hsx
+    have := hcompl.disjoint.le_bot ⟨h1, h2⟩
+    simpa using this
+  exact (PeriodLinearAlgebra.real_kernel_row_transversality (r := 2) (periodMatrix t u v)
+    hsurj).2.1 hA
 end Center.Native.PeriodConvention
 end
