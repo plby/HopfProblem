@@ -838,6 +838,10 @@ private theorem pathCoverProjection_surjective [ChartedSpace ℂ B] [ConnectedSp
   intro y
   exact ⟨⟨y, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath b y)⟩, rfl⟩
 
+private theorem isCoveringMap_pathCoverProjection [ChartedSpace ℂ B] (b : B)
+    (hs : Surjective (pathCoverProjection b)) : IsCoveringMap (pathCoverProjection b) :=
+  (isQuotientCoveringMap_projection b hs).isCoveringMap
+
 private theorem monodromy_base [ChartedSpace ℂ B] {b : B}
     (cov : IsCoveringMap (pathCoverProjection b)) {y : B} (γ : Path.Homotopic.Quotient b y) :
     (cov.monodromy γ ⟨pathCoverBase b, rfl⟩).1 = ⟨y, γ⟩ := by
@@ -1107,6 +1111,255 @@ theorem covering_hausdorff (p : E → B) (hp : IsCoveringMap p) : T2Space E := b
       hdis.preimage p⟩
 
 end N37
+
+section N38
+variable {B : Type s} [TopologicalSpace B] [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B]
+variable [T2Space B] [SecondCountableTopology B] [ConnectedSpace B]
+attribute [local instance] pathCoverTopology
+
+omit [IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B] [ConnectedSpace B] in
+/-- An open set of a second countable Riemann surface has countably many path components. -/
+private theorem components_countable (W : Set B) (hW : IsOpen W) :
+    (Set.range (fun x : ↥W => pathComponentIn W x.val)).Countable := by
+  have : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
+  refine Set.PairwiseDisjoint.countable_of_isOpen (s := id) ?_ ?_ ?_
+  · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hne
+    refine Set.disjoint_left.2 fun z hzx hzy => hne ?_
+    exact (pathComponentIn_congr hzx).symm.trans (pathComponentIn_congr hzy)
+  · rintro _ ⟨x, rfl⟩
+    exact hW.pathComponentIn x
+  · rintro _ ⟨x, rfl⟩
+    exact ⟨x, mem_pathComponentIn_self x.2⟩
+
+omit [ChartedSpace ℂ B] [IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B] [SecondCountableTopology B]
+  [ConnectedSpace B] in
+private theorem range_cast_trans_symm {x y z x' : B} (p : Path x y) (hx : x' = x) (q : Path z y) :
+    Set.range ((p.cast hx rfl).trans q.symm) = Set.range p ∪ Set.range q := by
+  rw [Path.trans_range, Path.symm_range]
+  rfl
+
+theorem surface_fundamentalGroup_countable (b : B) : Countable (FundamentalGroup B b) := by
+  classical
+  have : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
+  have : PathConnectedSpace B := pathConnectedSpace_iff_connectedSpace.2 inferInstance
+  choose V hxV _ hV using fun x : B => exists_simply_connected x Set.univ isOpen_univ trivial
+  obtain ⟨T, hTc, hTU⟩ :=
+    TopologicalSpace.isOpen_iUnion_countable (fun x => (V x : Set B)) fun x => (V x).isOpen
+  have hcov : ∀ y : B, ∃ i ∈ T, y ∈ V i := by
+    intro y
+    have : y ∈ ⋃ i ∈ T, (V i : Set B) := by
+      rw [hTU]
+      exact Set.mem_iUnion.2 ⟨y, hxV y⟩
+    simpa using this
+  let comps : B → B → Set (Set B) := fun i j =>
+    Set.range (fun x : ↥((V i : Set B) ∩ V j) => pathComponentIn ((V i : Set B) ∩ V j) x.val)
+  let pick : Set B → B := fun C => if h : C.Nonempty then h.some else b
+  let P : Set B := insert b (⋃ i ∈ T, ⋃ j ∈ T, pick '' comps i j)
+  have hPc : P.Countable := (hTc.biUnion fun i _ => hTc.biUnion fun j _ =>
+    (components_countable _ ((V i).isOpen.inter (V j).isOpen)).image _).insert b
+  have : Countable ↥T := hTc.to_subtype
+  have : Countable ↥P := hPc.to_subtype
+  let κ : B → (x y : B) → Path.Homotopic.Quotient x y := fun i x y =>
+    if h : x ∈ V i ∧ y ∈ V i then Path.Homotopic.Quotient.mk (innerPath (hV i) h.1 h.2)
+    else Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x y)
+  have hκ : ∀ {i x y : B} (hx : x ∈ V i) (hy : y ∈ V i) (q : Path x y),
+      Set.range q ⊆ V i → κ i x y = Path.Homotopic.Quotient.mk q := by
+    intro i x y hx hy q hq
+    simp only [κ, dif_pos (And.intro hx hy)]
+    exact class_eq_of_range (hV i) _ _ (innerPath_range _ _ _) hq
+  let step : PathCover b → B × B → PathCover b := fun z iy => ⟨iy.2, z.2.trans (κ iy.1 z.1 iy.2)⟩
+  let eval : List (↥T × ↥P) → PathCover b := fun l =>
+    (l.map fun a => ((a.1 : B), (a.2 : B))).foldl step (pathCoverBase b)
+  have heval : ∀ l a, eval (l ++ [a]) = step (eval l) ((a.1 : B), (a.2 : B)) := by
+    intro l a
+    simp [eval, List.foldl_append]
+  have hmain : ∀ γ : Path b b, (⟨b, Path.Homotopic.Quotient.mk γ⟩ : PathCover b) ∈
+      Set.range eval := by
+    intro γ
+    obtain ⟨t, ht0, hmono, ⟨n, hn⟩, hsub⟩ :=
+      exists_monotone_Icc_subset_open_cover_unitInterval (c := fun i : ↥T => γ ⁻¹' V i)
+        (fun i => (V i).isOpen.preimage γ.continuous) (by
+          intro u _
+          obtain ⟨i, hi, hu⟩ := hcov (γ u)
+          exact Set.mem_iUnion.2 ⟨⟨i, hi⟩, hu⟩)
+    choose idx hidx using hsub
+    let F : ℕ → Set B := fun k => (V (idx (k - 1)) : Set B) ∩ V (idx k)
+    have hmemk : ∀ k, γ (t k) ∈ F k := by
+      intro k
+      refine ⟨hidx (k - 1) ?_, hidx k ⟨le_rfl, hmono (Nat.le_succ k)⟩⟩
+      rcases k with _ | k
+      · exact ⟨le_rfl, hmono (Nat.zero_le 1)⟩
+      · exact ⟨hmono (Nat.le_succ k), le_rfl⟩
+    let C : ℕ → Set B := fun k => pathComponentIn (F k) (γ (t k))
+    let c : ℕ → B := fun k => pick (C k)
+    have hcC : ∀ k, c k ∈ C k := fun k => by
+      have hne : (C k).Nonempty := ⟨_, mem_pathComponentIn_self (hmemk k)⟩
+      simp only [c, pick, dif_pos hne]
+      exact hne.some_mem
+    have hcP : ∀ k, c k ∈ P := fun k => Set.mem_insert_of_mem _ (Set.mem_iUnion₂.2
+      ⟨idx (k - 1), (idx (k - 1)).2, Set.mem_iUnion₂.2 ⟨idx k, (idx k).2,
+        ⟨C k, ⟨⟨γ (t k), hmemk k⟩, rfl⟩, rfl⟩⟩⟩)
+    let δ : ∀ k, Path (c k) (γ (t k)) := fun k => (hcC k).symm.somePath
+    have hδ : ∀ k, Set.range (δ k) ⊆ F k := fun k => by
+      rintro _ ⟨u, rfl⟩
+      exact (hcC k).symm.somePath_mem u
+    let Fp : ∀ k, Path b (c k) := fun k =>
+      ((γ.subpath 0 (t k)).cast γ.source.symm rfl).trans (δ k).symm
+    have hclaim : ∀ k, ∃ l, eval l = ⟨c k, Path.Homotopic.Quotient.mk (Fp k)⟩ := by
+      intro k
+      induction k with
+      | zero =>
+        refine ⟨[(idx 0, ⟨c 0, hcP 0⟩)], ?_⟩
+        change step (pathCoverBase b) ((idx 0 : B), c 0) = _
+        have hb : b ∈ V (idx 0) := by
+          have := (hmemk 0).2
+          rwa [ht0, γ.source] at this
+        have hrange : Set.range (Fp 0) ⊆ V (idx 0) := by
+          rw [range_cast_trans_symm]
+          refine Set.union_subset ?_ ((hδ 0).trans Set.inter_subset_right)
+          rw [γ.range_subpath_of_le _ _ (by rw [ht0])]
+          rintro _ ⟨u, hu, rfl⟩
+          exact hidx 0 ⟨by rw [ht0]; exact hu.1, hu.2.trans (hmono (Nat.zero_le 1))⟩
+        change (⟨c 0, (Path.Homotopic.Quotient.refl b).trans (κ (idx 0) b (c 0))⟩ : PathCover b) = _
+        rw [Path.Homotopic.Quotient.refl_trans, hκ hb ((hδ 0 ⟨0, (δ 0).source⟩).2) (Fp 0) hrange]
+      | succ k ih =>
+        obtain ⟨l, hl⟩ := ih
+        refine ⟨l ++ [(idx k, ⟨c (k + 1), hcP (k + 1)⟩)], ?_⟩
+        rw [heval, hl]
+        let sk : Path (γ (t k)) (γ (t (k + 1))) := γ.subpath (t k) (t (k + 1))
+        have hsk : Set.range sk ⊆ V (idx k) := by
+          rw [γ.range_subpath_of_le _ _ (hmono (Nat.le_succ k))]
+          rintro _ ⟨u, hu, rfl⟩
+          exact hidx k hu
+        have hF1 : F (k + 1) ⊆ V (idx k) := Set.inter_subset_left
+        have hstep : κ (idx k) (c k) (c (k + 1)) =
+            Path.Homotopic.Quotient.mk ((δ k).trans (sk.trans (δ (k + 1)).symm)) := by
+          refine hκ ((hδ k ⟨0, (δ k).source⟩).2) (hF1 (hδ (k + 1) ⟨0, (δ (k + 1)).source⟩)) _ ?_
+          rw [Path.trans_range, Path.trans_range, Path.symm_range]
+          exact Set.union_subset ((hδ k).trans Set.inter_subset_right)
+            (Set.union_subset hsk ((hδ (k + 1)).trans hF1))
+        have hconcat : (Path.Homotopic.Quotient.mk (γ.subpath 0 (t (k + 1)))) =
+            (Path.Homotopic.Quotient.mk (γ.subpath 0 (t k))).trans (Path.Homotopic.Quotient.mk sk) := by
+          rw [← Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.eq]
+          exact ⟨(Path.Homotopy.subpathTransSubpath γ 0 (t k) (t (k + 1))).symm⟩
+        change (⟨c (k + 1), (Path.Homotopic.Quotient.mk (Fp k)).trans
+          (κ (idx k) (c k) (c (k + 1)))⟩ : PathCover b) = ⟨c (k + 1), Path.Homotopic.Quotient.mk (Fp (k + 1))⟩
+        congr 1
+        simp only [hstep, Fp, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
+          Path.Homotopic.Quotient.mk_cast, hconcat,
+          SimplyConnectedCover.quotient_cast_trans _ _ γ.source.symm rfl rfl,
+          Path.Homotopic.Quotient.cast_rfl_rfl, Path.Homotopic.Quotient.trans_assoc]
+        rw [← Path.Homotopic.Quotient.trans_assoc (Path.Homotopic.Quotient.symm _),
+          Path.Homotopic.Quotient.symm_trans, Path.Homotopic.Quotient.refl_trans]
+    obtain ⟨l, hl⟩ := hclaim n
+    have hbn : b = γ (t n) := by rw [hn n le_rfl, γ.target]
+    have hbV : b ∈ V (idx n) := hbn ▸ (hmemk n).2
+    refine ⟨l ++ [(idx n, ⟨b, Set.mem_insert b _⟩)], ?_⟩
+    rw [heval, hl]
+    change (⟨b, (Path.Homotopic.Quotient.mk (Fp n)).trans (κ (idx n) (c n) b)⟩ : PathCover b) = _
+    have hlast : κ (idx n) (c n) b = Path.Homotopic.Quotient.mk ((δ n).cast rfl hbn) := by
+      refine hκ ((hδ n ⟨0, (δ n).source⟩).2) hbV _ ?_
+      rw [show Set.range ((δ n).cast rfl hbn) = Set.range (δ n) from rfl]
+      exact (hδ n).trans Set.inter_subset_right
+    rw [hlast]
+    congr 1
+    have hfin : ∀ (u : unitInterval) (hu : u = 1) (hb : b = γ u),
+        (Path.Homotopic.Quotient.mk (γ.subpath 0 u)).cast γ.source.symm hb =
+          Path.Homotopic.Quotient.mk γ := by
+      intro u hu hb
+      subst hu
+      rw [Path.subpath_zero_one, Path.Homotopic.Quotient.mk_cast, Path.Homotopic.Quotient.cast_cast]
+      exact Path.Homotopic.Quotient.cast_rfl_rfl _
+    rw [← hfin (t n) (hn n le_rfl) hbn]
+    simp only [Fp, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_symm,
+      Path.Homotopic.Quotient.mk_cast, Path.Homotopic.Quotient.trans_assoc]
+    have e1 : (Path.Homotopic.Quotient.mk (δ n)).symm.trans
+        ((Path.Homotopic.Quotient.mk (δ n)).cast rfl hbn) =
+          (Path.Homotopic.Quotient.refl _).cast rfl hbn := by
+      rw [← Path.Homotopic.Quotient.symm_trans (Path.Homotopic.Quotient.mk (δ n)),
+        SimplyConnectedCover.quotient_cast_trans _ _ rfl rfl hbn,
+        Path.Homotopic.Quotient.cast_rfl_rfl]
+    rw [e1]
+    have e2 := SimplyConnectedCover.quotient_cast_trans
+      ((Path.Homotopic.Quotient.mk (γ.subpath 0 (t n))).cast γ.source.symm rfl)
+      (Path.Homotopic.Quotient.refl _) rfl rfl hbn
+    rw [Path.Homotopic.Quotient.trans_refl, Path.Homotopic.Quotient.cast_rfl_rfl] at e2
+    rw [← e2, Path.Homotopic.Quotient.cast_cast]
+  have hR : (Set.range eval).Countable := Set.countable_range eval
+  have : Countable ↥(Set.range eval) := hR.to_subtype
+  have hmem : ∀ α : FundamentalGroup B b, (⟨b, α⟩ : PathCover b) ∈ Set.range eval := by
+    intro α
+    induction α using Path.Homotopic.Quotient.ind with | mk γ => exact hmain γ
+  refine Function.Injective.countable
+    (f := fun α : FundamentalGroup B b => (⟨⟨b, α⟩, hmem α⟩ : ↥(Set.range eval))) ?_
+  intro α β h
+  have := congrArg Subtype.val h
+  exact eq_of_heq (Sigma.mk.inj this).2
+
+theorem path_cover_countability (b : B) :
+    SecondCountableTopology (PathCover b) ∧ PathConnectedSpace (PathCover b) := by
+  classical
+  have : PathConnectedSpace B := by
+    have : LocallyPathConnectedSpace B := ChartedSpace.locallyPathConnectedSpace ℂ B
+    exact pathConnectedSpace_iff_connectedSpace.2 inferInstance
+  have hcovB := isCoveringMap_pathCoverProjection b (pathCoverProjection_surjective b)
+  refine ⟨?_, pathConnectedSpace_pathCover hcovB⟩
+  have : Countable (Path.Homotopic.Quotient b b) := surface_fundamentalGroup_countable b
+  have hQ : ∀ x : B, Countable (Path.Homotopic.Quotient b x) := fun x =>
+    Function.Injective.countable (f := fun α : Path.Homotopic.Quotient b x =>
+      α.trans (Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath x b)))
+      fun α β h => quotient_trans_right_cancel _ h
+  obtain ⟨𝔅, h𝔅c, -, h𝔅⟩ := TopologicalSpace.exists_countable_basis B
+  choose W hxW hWU hW using fun (U : ↥𝔅) (x : ↥(U : Set B)) =>
+    exists_simply_connected x.1 U.1 (h𝔅.isOpen U.2) x.2
+  have hT : ∀ U : ↥𝔅, ∃ T : Set ↥(U : Set B), T.Countable ∧
+      ⋃ i ∈ T, (W U i : Set B) = ⋃ i, (W U i : Set B) := fun U =>
+    TopologicalSpace.isOpen_iUnion_countable (fun i => (W U i : Set B)) fun i => (W U i).isOpen
+  choose T hTc hTU using hT
+  have : Countable ↥𝔅 := h𝔅c.to_subtype
+  have : ∀ U, Countable ↥(T U) := fun U => (hTc U).to_subtype
+  let J := Σ U : ↥𝔅, ↥(T U)
+  let 𝔑 : Set (Set (PathCover b)) := ⋃ j : J,
+    Set.range (fun α : Path.Homotopic.Quotient b j.2.1.1 =>
+      pathCoverNeighborhood b ⟨j.2.1.1, α⟩ (W j.1 j.2.1))
+  have h𝔑c : 𝔑.Countable := Set.countable_iUnion fun j => Set.countable_range _
+  refine (TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (s := 𝔑) ?_ ?_).secondCountableTopology
+    h𝔑c
+  · intro O hO
+    obtain ⟨j, α, rfl⟩ := Set.mem_iUnion.1 hO
+    exact neighborhood_isOpen _ (hxW j.1 j.2.1) (hW j.1 j.2.1)
+  · intro z O hzO hO
+    obtain ⟨W₀, hzW₀, -, hsub⟩ := exists_neighborhood_subset (hO.mem_nhds hzO)
+    obtain ⟨U, hU, hzU, hUW₀⟩ := h𝔅.exists_subset_of_mem_open hzW₀ W₀.isOpen
+    have hzT : z.1 ∈ ⋃ i ∈ T ⟨U, hU⟩, (W ⟨U, hU⟩ i : Set B) := by
+      rw [hTU]
+      exact Set.mem_iUnion.2 ⟨⟨z.1, hzU⟩, hxW _ _⟩
+    obtain ⟨i, hi, hzi⟩ := Set.mem_iUnion₂.1 hzT
+    let j : J := ⟨⟨U, hU⟩, ⟨i, hi⟩⟩
+    have hWW₀ : W j.1 j.2.1 ≤ W₀ := fun y hy => hUW₀ (hWU j.1 j.2.1 hy)
+    have hV := hW j.1 j.2.1
+    have hxj : (i : B) ∈ W j.1 j.2.1 := hxW j.1 j.2.1
+    let z' : PathCover b := ⟨i, z.2.trans (Path.Homotopic.Quotient.mk (innerPath hV hzi hxj))⟩
+    have hz'z : z' ∈ pathCoverNeighborhood b z (W j.1 j.2.1) :=
+      ⟨innerPath hV hzi hxj, innerPath_range hV hzi hxj, rfl⟩
+    refine ⟨pathCoverNeighborhood b z' (W j.1 j.2.1),
+      Set.mem_iUnion.2 ⟨j, _, rfl⟩, ?_, fun w hw => hsub ?_⟩
+    · refine ⟨innerPath hV hxj hzi, innerPath_range hV hxj hzi, ?_⟩
+      change z.2 = (z.2.trans _).trans _
+      rw [Path.Homotopic.Quotient.trans_assoc, ← Path.Homotopic.Quotient.mk_trans,
+        class_eq_of_range hV _ (Path.refl _) _ (Set.range_subset_iff.2 fun _ => hzi),
+        Path.Homotopic.Quotient.mk_refl, Path.Homotopic.Quotient.trans_refl]
+      rw [Path.trans_range]
+      exact Set.union_subset (innerPath_range hV hzi hxj) (innerPath_range hV hxj hzi)
+    · exact neighborhood_mono (self_mem_neighborhood z hzW₀) hWW₀
+        (neighborhood_mono hz'z le_rfl hw)
+
+theorem overlap_components_countable (U V : TopologicalSpace.Opens B) :
+    (Set.range (fun x : ↥((U : Set B) ∩ V) =>
+      pathComponentIn ((U : Set B) ∩ V) x.val)).Countable :=
+  components_countable _ (U.isOpen.inter V.isOpen)
+
+end N38
 
 section N40
 

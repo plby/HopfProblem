@@ -49,7 +49,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B43 | 99b2c3f5 | Lib.Geometry.Complex.Surface.Covering |
 | B44 | b971d8ef | Lib.Geometry.Complex.Surface.Covering |
 | B47 | 389f0d0b | Center.Native.Complex.GraphNormalization |
-| B36 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
+| B36 | 13b4caad | Lib.Geometry.Complex.Surface.Covering |
+| B38 | (the commit adding this line) | Lib.Geometry.Complex.Surface.Covering |
 
 ## In progress
 
@@ -57,7 +58,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B38 (N38: countability of the fundamental group and the path cover)
+- B39 (N39: deck groups, endpoint homomorphism and intermediate quotients)
 
 ## Blocked / returns
 

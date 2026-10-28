@@ -15735,3 +15735,12 @@ is an evidence command rather than library content.
 #print axioms RiemannSurface.intermediate_cover
 #check @RiemannSurface.holomorphic_cover_localInverse
 #print axioms RiemannSurface.holomorphic_cover_localInverse
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N38) -/
+
+#check @RiemannSurface.surface_fundamentalGroup_countable
+#print axioms RiemannSurface.surface_fundamentalGroup_countable
+#check @RiemannSurface.path_cover_countability
+#print axioms RiemannSurface.path_cover_countability
+#check @RiemannSurface.overlap_components_countable
+#print axioms RiemannSurface.overlap_components_countable
