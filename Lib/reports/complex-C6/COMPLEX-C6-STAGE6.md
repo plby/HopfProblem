@@ -43,3 +43,28 @@ signatures as recorded. Import `Center.Native.ClosedCenterData` only. The record
 `open` of it is an error), and no recorded type uses it. Focused check
 `lake.sh build Center.Native.Complex.FixedCarrierTopology Center.Proof.AxiomAudit`: exit 0;
 `#print axioms` of both outputs within `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N02 — adopted (receipt only)
+
+All 21 outputs landed by C1 at the head (`Lib/Analysis/Calculus/ContDiff/ComplexBasic.lean`,
+`Lib/Geometry/Complex/Atlas.lean`, `Lib/Geometry/Complex/Real.lean`). The record's source snapshots of
+`ComplexBasic.lean` and `Real.lean` equal the head files byte for byte; `Atlas.lean` differs only by a
+later proof refactor (the helper `contMDiffAt_of_localDiffeo_comp` and one shortened proof body). The
+declaration header of each of the 21 outputs (binders and type up to `:=`, whitespace-normalized)
+is identical in snapshot and head. Already probed in `Lib/AxiomAudit.lean`, except
+`ComplexManifold.contMDiff_real_of_holomorphic`, probed with C6-N04.
+
+### C6-N03 — adopted (receipt only)
+
+All 13 outputs landed by C1 in `Lib/Topology/Gluing/OpenEmbedding.lean`; the declaration header of each
+is identical to the record's snapshot. `Glue.exists_rep`, `Glue.lift`, `Glue.lift_inl`, `Glue.lift_inr`,
+`ComplexManifold.glue_inl_eq_inr_iff` were not yet probed; probes appended with C6-N04.
+
+### C6-N04 — `Lib/Topology/Gluing/OpenEmbedding.lean` (append)
+
+Output `Topology.restrict_openEmbedding_cover`, signature as recorded. Import added:
+`Mathlib.Geometry.Manifold.ChartedSpace` (§1 production import clarification); the shared
+`Manifold`/`ContDiff` opens are omitted as that clarification states. The binder `hi` is part of the
+recorded signature but not needed by the proof (`set_option linter.unusedVariables false in`, scoped
+to the declaration). Focused check `lake.sh build Lib.Topology.Gluing.OpenEmbedding`: exit 0;
+`#print axioms`: `[propext, Classical.choice, Quot.sound]`.

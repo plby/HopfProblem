@@ -17040,3 +17040,18 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.CuspFilling.dense_injective
 #check @ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
 #print axioms ComplexGeometry.CuspFilling.denseTorusPoint_localBiholomorphic
+/-! ## `Topology.restrict_openEmbedding_cover` and the adopted C6-N02/N03 outputs not yet probed -/
+#check @Topology.restrict_openEmbedding_cover
+#print axioms Topology.restrict_openEmbedding_cover
+#check @Glue.exists_rep
+#print axioms Glue.exists_rep
+#check @Glue.lift
+#print axioms Glue.lift
+#check @Glue.lift_inl
+#print axioms Glue.lift_inl
+#check @Glue.lift_inr
+#print axioms Glue.lift_inr
+#check @ComplexManifold.glue_inl_eq_inr_iff
+#print axioms ComplexManifold.glue_inl_eq_inr_iff
+#check @ComplexManifold.contMDiff_real_of_holomorphic
+#print axioms ComplexManifold.contMDiff_real_of_holomorphic
