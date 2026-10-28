@@ -105,7 +105,7 @@ theorem native_multiplier_primitive (i : Fin 2) : IsPrimitiveRoot (nativeMultipl
 def cayleyRadius (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) : ℝ := Real.tanh (r.val/2)
 
 /-- The Cayley coordinate has modulus `tanh(d/2)` at hyperbolic distance `d` from the centre. -/
-private theorem norm_cayley (p z : UpperHalfPlane) :
+theorem norm_cayley (p z : UpperHalfPlane) :
     ‖(ComplexGeometry.Finite.cayleyHomeomorph p z).val‖ = Real.tanh (dist z p/2) := by
   set v := (StabilizerNeighborhood.hyperbolicExp p).symm z
   have hz : StabilizerNeighborhood.hyperbolicExp p v = z := Homeomorph.apply_symm_apply _ z
@@ -119,17 +119,21 @@ private theorem norm_cayley (p z : UpperHalfPlane) :
   congr 1
   field_simp
 
-private theorem mem_disc_iff_cayley (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i)
+/-- A point lies in the hyperbolic disc of radius `r` about `pᵢ` exactly when its Cayley coordinate
+has modulus less than `tanh(r/2)`. -/
+theorem mem_disc_iff_cayley (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i)
     (z : UpperHalfPlane) :
     z ∈ Center.Native.FinitePoint.Charts.disc i r ↔
       ‖(ComplexGeometry.Finite.cayleyHomeomorph (point i) z).val‖ < cayleyRadius i r := by
   rw [mem_disc_iff, norm_cayley, cayleyRadius, Real.strictMono_tanh.lt_iff_lt]
   constructor <;> intro h <;> linarith
 
-private theorem cayleyRadius_lt_one (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) :
+/-- The Cayley radius is less than one. -/
+theorem cayleyRadius_lt_one (i : Fin 2) (r : Center.Native.FinitePoint.Charts.Radius i) :
     cayleyRadius i r < 1 := Real.tanh_lt_one _
 
-private theorem mem_discOpen_iff (ρ : ℝ) (w : ℂ) :
+/-- Membership in the open disc of radius `ρ`. -/
+theorem mem_discOpen_iff (ρ : ℝ) (w : ℂ) :
     w ∈ ComplexGeometry.Finite.discOpen ρ ↔ ‖w‖ < ρ := by
   show w ∈ Metric.ball (0 : ℂ) ρ ↔ _
   rw [Metric.mem_ball, dist_zero_right]

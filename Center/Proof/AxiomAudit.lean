@@ -191,6 +191,7 @@ import Center.Native.Algebra.NoetherComplement
 import Center.Native.Complex.FiniteMarking
 import Center.Native.Complex.FiniteCoordinates
 import Center.Native.Complex.FinitePeriods
+import Center.Native.Complex.FiniteNeighborhoods
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -4358,3 +4359,51 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.Finite.finitePeriods_covariance
 #check @Center.Native.Complex.Finite.supplied_periods
 #print axioms Center.Native.Complex.Finite.supplied_periods
+#check @Center.Native.Complex.Finite.finiteProductAtlas
+#print axioms Center.Native.Complex.Finite.finiteProductAtlas
+#check @Center.Native.Complex.Finite.finiteProductAtlas_marking
+#print axioms Center.Native.Complex.Finite.finiteProductAtlas_marking
+#check @Center.Native.Complex.Finite.finiteSourceAtlas
+#print axioms Center.Native.Complex.Finite.finiteSourceAtlas
+#check @Center.Native.Complex.Finite.finiteSourceAtlas_cover
+#print axioms Center.Native.Complex.Finite.finiteSourceAtlas_cover
+#check @Center.Native.Complex.Finite.finiteNeighborhoodAtlas
+#print axioms Center.Native.Complex.Finite.finiteNeighborhoodAtlas
+#check @Center.Native.Complex.Finite.finiteBaseAtlas
+#print axioms Center.Native.Complex.Finite.finiteBaseAtlas
+#check @Center.Native.Complex.Finite.finiteBaseToOpen
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen
+#check @Center.Native.Complex.Finite.finiteBaseToOpen_val
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen_val
+#check @Center.Native.Complex.Finite.finiteBaseToOpen_localBiholomorphic
+#print axioms Center.Native.Complex.Finite.finiteBaseToOpen_localBiholomorphic
+#check @Center.Native.Complex.Finite.finiteProjection
+#print axioms Center.Native.Complex.Finite.finiteProjection
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate_formula
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate_formula
+#check @Center.Native.Complex.Finite.finite_chart_biholomorphic
+#print axioms Center.Native.Complex.Finite.finite_chart_biholomorphic
+#check @Center.Native.Complex.Finite.finite_projection_holomorphic
+#print axioms Center.Native.Complex.Finite.finite_projection_holomorphic
+#check @Center.Native.Complex.Finite.coarseDiscCoordinate_biholomorphic
+#print axioms Center.Native.Complex.Finite.coarseDiscCoordinate_biholomorphic
+#check @Center.Native.Complex.Finite.native_finite_multiplicity
+#print axioms Center.Native.Complex.Finite.native_finite_multiplicity
+#check @Center.Native.Complex.Finite.native_reduced_fibre
+#print axioms Center.Native.Complex.Finite.native_reduced_fibre
+#check @Center.Native.Complex.Finite.native_lattice_iff
+#print axioms Center.Native.Complex.Finite.native_lattice_iff
+#check @Center.Native.Complex.Finite.native_torus_shift
+#print axioms Center.Native.Complex.Finite.native_torus_shift
+#check @Center.Native.Complex.Finite.native_covariance
+#print axioms Center.Native.Complex.Finite.native_covariance
+#check @Center.Native.Complex.Finite.norm_cayley
+#print axioms Center.Native.Complex.Finite.norm_cayley
+#check @Center.Native.Complex.Finite.mem_disc_iff_cayley
+#print axioms Center.Native.Complex.Finite.mem_disc_iff_cayley
+#check @Center.Native.Complex.Finite.cayleyRadius_lt_one
+#print axioms Center.Native.Complex.Finite.cayleyRadius_lt_one
+#check @Center.Native.Complex.Finite.mem_discOpen_iff
+#print axioms Center.Native.Complex.Finite.mem_discOpen_iff

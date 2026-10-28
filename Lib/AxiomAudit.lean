@@ -15791,3 +15791,5 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.cayley_rotation_order
 #check @ComplexGeometry.Finite.rotation_derivative
 #print axioms ComplexGeometry.Finite.rotation_derivative
+#check @ComplexGeometry.Finite.zero_slice_atlas
+#print axioms ComplexGeometry.Finite.zero_slice_atlas

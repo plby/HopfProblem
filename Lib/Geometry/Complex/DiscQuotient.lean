@@ -21,7 +21,7 @@ carries the holomorphic projection `[(z, x)] ↦ z^m` (`discProjection`, `discPr
 `discProjection_holomorphic`). In the quotient charts the projection is the `m`-th power of the
 first coordinate (`discProjection_local_equation`), so the central fibre has multiplicity `m`, and
 the reduced central fibre is a complex submanifold cut out by the first coordinate
-(`discProjection_reduced_fibre`).
+(`zero_slice_atlas`, `discProjection_reduced_fibre`).
 -/
 
 noncomputable section
@@ -213,6 +213,133 @@ theorem disc_invariant_holomorphic_factor (r : ℝ) (hr : 0 < r) (m : ℕ) (hm :
     rw [pow_zero, one_mul] at h
     exact h.symm
 
+/-- A zero set which near each of its points is the vanishing of the first coordinate of a
+holomorphic chart, in which the function is a power of that coordinate, is a complex submanifold
+modelled on the second factor, with holomorphic inclusion. -/
+theorem zero_slice_atlas {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℂ F]
+    {N : Type u} [TopologicalSpace N] (c : Atlas E N) (f : N → ℂ) {m : ℕ} (hm : 0 < m)
+    (hloc : ∀ q : N, f q = 0 → ∃ φ : OpenPartialHomeomorph N (ℂ × F), q ∈ φ.source ∧
+      HolOn c.charts (inferInstance : ChartedSpace (ℂ × F) (ℂ × F)) φ φ.source ∧
+      HolOn (inferInstance : ChartedSpace (ℂ × F) (ℂ × F)) c.charts φ.symm φ.target ∧
+      ∀ p ∈ φ.source, f p = (φ p).1 ^ m) :
+    ∃ a : Atlas F {q : N // f q = 0}, Hol a.charts c.charts Subtype.val := by
+  classical
+  let Z := {q : N // f q = 0}
+  let φ : Z → OpenPartialHomeomorph N (ℂ × F) := fun z => (hloc z.val z.property).choose
+  have hφ : ∀ z : Z, z.val ∈ (φ z).source ∧
+      HolOn c.charts (inferInstance : ChartedSpace (ℂ × F) (ℂ × F)) (φ z) (φ z).source ∧
+      HolOn (inferInstance : ChartedSpace (ℂ × F) (ℂ × F)) c.charts (φ z).symm (φ z).target ∧
+      ∀ p ∈ (φ z).source, f p = ((φ z) p).1 ^ m :=
+    fun z => (hloc z.val z.property).choose_spec
+  have h0 : ∀ (z : Z) (y : N), y ∈ (φ z).source → f y = 0 → ((φ z) y).1 = 0 :=
+    fun z y hy hfy => (pow_eq_zero_iff hm.ne').1 (((hφ z).2.2.2 y hy).symm.trans hfy)
+  have hinv0 : ∀ (z : Z) (v : F), ((0 : ℂ), v) ∈ (φ z).target → f ((φ z).symm (0, v)) = 0 := by
+    intro z v hv
+    rw [(hφ z).2.2.2 _ ((φ z).map_target hv), (φ z).right_inv hv, zero_pow hm.ne']
+  have hpt : ∀ (z x : Z), x.val ∈ (φ z).source → ((0 : ℂ), ((φ z) x.val).2) = (φ z) x.val :=
+    fun z x hx => Prod.ext (h0 z x.val hx x.property).symm rfl
+  -- the slice chart through the chart at `z`
+  let slice : Z → OpenPartialHomeomorph Z F := fun z =>
+    { toFun := fun x => ((φ z) x.val).2
+      invFun := fun v => if hv : ((0 : ℂ), v) ∈ (φ z).target then
+        ⟨(φ z).symm (0, v), hinv0 z v hv⟩ else z
+      source := {x | x.val ∈ (φ z).source}
+      target := {v | ((0 : ℂ), v) ∈ (φ z).target}
+      map_source' := by
+        intro x hx
+        change ((0 : ℂ), ((φ z) x.val).2) ∈ (φ z).target
+        rw [hpt z x hx]
+        exact (φ z).map_source hx
+      map_target' := by
+        intro v hv
+        change ((0 : ℂ), v) ∈ (φ z).target at hv
+        simp only [dif_pos hv]
+        exact (φ z).map_target hv
+      left_inv' := by
+        intro x hx
+        have ht : ((0 : ℂ), ((φ z) x.val).2) ∈ (φ z).target :=
+          (hpt z x hx) ▸ (φ z).map_source hx
+        simp only [dif_pos ht]
+        apply Subtype.ext
+        change (φ z).symm (0, ((φ z) x.val).2) = x.val
+        rw [hpt z x hx]
+        exact (φ z).left_inv hx
+      right_inv' := by
+        intro v hv
+        change ((0 : ℂ), v) ∈ (φ z).target at hv
+        simp only [dif_pos hv]
+        rw [(φ z).right_inv hv]
+      open_source := (φ z).open_source.preimage continuous_subtype_val
+      open_target := (φ z).open_target.preimage (continuous_const.prodMk continuous_id)
+      continuousOn_toFun := continuous_snd.comp_continuousOn
+        ((φ z).continuousOn.comp continuous_subtype_val.continuousOn (fun _ hx => hx))
+      continuousOn_invFun := by
+        apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
+        apply ((φ z).symm.continuousOn.comp
+          (continuous_const.prodMk continuous_id).continuousOn (fun _ hv => hv)).congr
+        intro v hv
+        change ((0 : ℂ), v) ∈ (φ z).target at hv
+        simp only [Function.comp_apply, dif_pos hv]
+        rfl }
+  have hslice_symm : ∀ (z : Z) (v : F), v ∈ (slice z).target →
+      ((slice z).symm v).val = (φ z).symm (0, v) := by
+    intro z v hv
+    change ((0 : ℂ), v) ∈ (φ z).target at hv
+    have h : (slice z).symm v = ⟨(φ z).symm (0, v), hinv0 z v hv⟩ := dif_pos hv
+    exact congrArg Subtype.val h
+  let cZ : ChartedSpace F Z :=
+    { atlas := Set.range slice
+      chartAt := slice
+      mem_chart_source := fun z => ((hφ z).1 : z.val ∈ _)
+      chart_mem_atlas := fun z => ⟨z, rfl⟩ }
+  let _c := c.charts
+  have hman : @IsManifold ℂ _ F _ _ F _ 𝓘(ℂ, F) 1 Z _ cZ := by
+    let _z := cZ
+    apply isManifold_of_contDiffOn
+    rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩
+    have hS (v : F) (hv : v ∈ ((slice x).symm.trans (slice y)).source) :
+        ((0 : ℂ), v) ∈ (φ x).target ∧ (φ x).symm (0, v) ∈ (φ y).source := by
+      refine ⟨hv.1, ?_⟩
+      have hh : ((slice x).symm v).val ∈ (φ y).source := hv.2
+      rwa [hslice_symm x v hv.1] at hh
+    have hfirst : ContMDiffOn 𝓘(ℂ, F) 𝓘(ℂ, E) 1 (fun v => (φ x).symm (0, v))
+        ((slice x).symm.trans (slice y)).source :=
+      ((hφ x).2.2.1 : ContMDiffOn 𝓘(ℂ, ℂ × F) 𝓘(ℂ, E) 1 _ _).comp
+        ((contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn) (fun v hv => (hS v hv).1)
+    have hsecond := ((hφ y).2.1 : ContMDiffOn 𝓘(ℂ, E) 𝓘(ℂ, ℂ × F) 1 _ _).comp hfirst
+      (fun v hv => (hS v hv).2)
+    have hfull : ContDiffOn ℂ 1 (fun v => ((φ y) ((φ x).symm (0, v))).2)
+        ((slice x).symm.trans (slice y)).source :=
+      (contDiff_snd.contMDiff.comp_contMDiffOn hsecond).contDiffOn
+    have heq : ContDiffOn ℂ 1 ((slice x).symm.trans (slice y))
+        ((slice x).symm.trans (slice y)).source := by
+      apply hfull.congr
+      intro v hv
+      change ((φ y) ((slice x).symm v).val).2 = _
+      rw [hslice_symm x v hv.1]
+    simpa only [mfld_simps] using heq
+  refine ⟨⟨cZ, hman⟩, ?_⟩
+  let _z := cZ
+  have _hm := hman
+  show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, E) 1 (Subtype.val : Z → N)
+  intro x
+  let s := slice x
+  have hx : x ∈ s.source := ((hφ x).1 : x.val ∈ _)
+  have hc : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, F) 1 s x :=
+    contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hx
+  have ht : ((0 : ℂ), s x) ∈ (φ x).target := s.map_source hx
+  have hslicem : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, E) 1 (fun v => (φ x).symm (0, v)) (s x) :=
+    (((hφ x).2.2.1 : ContMDiffOn 𝓘(ℂ, ℂ × F) 𝓘(ℂ, E) 1 _ _).contMDiffAt
+      ((φ x).open_target.mem_nhds ht)).comp (s x)
+      (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffAt
+  have hcomp := hslicem.comp x hc
+  apply hcomp.congr_of_eventuallyEq
+  filter_upwards [s.open_source.mem_nhds hx] with y hy
+  change y.val = (φ x).symm (0, ((φ x) y.val).2)
+  rw [hpt x y hy]
+  exact ((φ x).left_inv hy).symm
+
 section Disc
 variable {V : Type uV} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 variable {W : Type uW} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W]
@@ -357,126 +484,11 @@ theorem discProjection_reduced_fibre :
     ∃ c : Atlas F {q : MulAction.orbitRel.Quotient (Multiplicative (ZMod m))
       ((discOpen r) × (V ⧸ Λ)) // discProjection hr P Λ D ζ hζ hb q=0},
       Hol c.charts (affineAtlas D).charts Subtype.val := by
-  classical
   let _i := affineAction D
   have hm : 0 < m := by have := D.at_least_two; omega
-  have hpow := chart_power hr P Λ D ζ hζ hb
-  let _q := (affineAtlas D).charts
-  have _m := (affineAtlas D).manifold
-  let Q := MulAction.orbitRel.Quotient (Multiplicative (ZMod m)) ((discOpen r) × (V ⧸ Λ))
-  let f := discProjection hr P Λ D ζ hζ hb
-  let Z := {q : Q // f q = 0}
-  have h0 : ∀ (q y : Q), y ∈ (chartAt (ℂ × F) q).source → f y = 0 → (chartAt (ℂ × F) q y).1 = 0 :=
-    fun q y hy hfy => (pow_eq_zero_iff hm.ne').1 ((hpow q y hy).symm.trans hfy)
-  have hinv0 : ∀ (q : Q) (v : F), ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target →
-      f ((chartAt (ℂ × F) q).symm (0, v)) = 0 := by
-    intro q v hv
-    show discProjection hr P Λ D ζ hζ hb _ = 0
-    rw [hpow q _ ((chartAt (ℂ × F) q).map_target hv), (chartAt (ℂ × F) q).right_inv hv,
-      zero_pow hm.ne']
-  have hpt : ∀ (q : Q) (x : Z), x.val ∈ (chartAt (ℂ × F) q).source →
-      ((0 : ℂ), (chartAt (ℂ × F) q x.val).2) = chartAt (ℂ × F) q x.val :=
-    fun q x hx => Prod.ext (h0 q x.val hx x.property).symm rfl
-  -- the slice chart of the fibre through a quotient chart
-  let slice : Q → Z → OpenPartialHomeomorph Z F := fun q z₀ =>
-    { toFun := fun x => (chartAt (ℂ × F) q x.val).2
-      invFun := fun v => if hv : ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target then
-        ⟨(chartAt (ℂ × F) q).symm (0, v), hinv0 q v hv⟩ else z₀
-      source := {x | x.val ∈ (chartAt (ℂ × F) q).source}
-      target := {v | ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target}
-      map_source' := by
-        intro x hx
-        change ((0 : ℂ), (chartAt (ℂ × F) q x.val).2) ∈ (chartAt (ℂ × F) q).target
-        rw [hpt q x hx]
-        exact (chartAt (ℂ × F) q).map_source hx
-      map_target' := by
-        intro v hv
-        change ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target at hv
-        simp only [dif_pos hv]
-        exact (chartAt (ℂ × F) q).map_target hv
-      left_inv' := by
-        intro x hx
-        have ht : ((0 : ℂ), (chartAt (ℂ × F) q x.val).2) ∈ (chartAt (ℂ × F) q).target :=
-          (hpt q x hx) ▸ (chartAt (ℂ × F) q).map_source hx
-        simp only [dif_pos ht]
-        apply Subtype.ext
-        change (chartAt (ℂ × F) q).symm (0, (chartAt (ℂ × F) q x.val).2) = x.val
-        rw [hpt q x hx]
-        exact (chartAt (ℂ × F) q).left_inv hx
-      right_inv' := by
-        intro v hv
-        change ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target at hv
-        simp only [dif_pos hv]
-        rw [(chartAt (ℂ × F) q).right_inv hv]
-      open_source := (chartAt (ℂ × F) q).open_source.preimage continuous_subtype_val
-      open_target := (chartAt (ℂ × F) q).open_target.preimage (continuous_const.prodMk continuous_id)
-      continuousOn_toFun := continuous_snd.comp_continuousOn
-        ((chartAt (ℂ × F) q).continuousOn.comp continuous_subtype_val.continuousOn (fun _ hx => hx))
-      continuousOn_invFun := by
-        apply Topology.IsInducing.subtypeVal.continuousOn_iff.mpr
-        apply ((chartAt (ℂ × F) q).symm.continuousOn.comp
-          (continuous_const.prodMk continuous_id).continuousOn (fun _ hv => hv)).congr
-        intro v hv
-        change ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target at hv
-        simp only [Function.comp_apply, dif_pos hv]
-        rfl }
-  have hslice_symm : ∀ (q : Q) (z₀ : Z) (v : F), v ∈ (slice q z₀).target →
-      ((slice q z₀).symm v).val = (chartAt (ℂ × F) q).symm (0, v) := by
-    intro q z₀ v hv
-    change ((0 : ℂ), v) ∈ (chartAt (ℂ × F) q).target at hv
-    have h : (slice q z₀).symm v = ⟨(chartAt (ℂ × F) q).symm (0, v), hinv0 q v hv⟩ := dif_pos hv
-    exact congrArg Subtype.val h
-  let cZ : ChartedSpace F Z :=
-    { atlas := Set.range (fun z : Z => slice z.val z)
-      chartAt := fun z => slice z.val z
-      mem_chart_source := fun z => (mem_chart_source (ℂ × F) z.val : z.val ∈ _)
-      chart_mem_atlas := fun z => ⟨z, rfl⟩ }
-  have hman : @IsManifold ℂ _ F _ _ F _ 𝓘(ℂ, F) 1 Z _ cZ := by
-    let _c := cZ
-    apply isManifold_of_contDiffOn
-    rintro c d ⟨x, rfl⟩ ⟨y, rfl⟩
-    have hS (v : F) (hv : v ∈ ((slice x.val x).symm.trans (slice y.val y)).source) : ((0 : ℂ), v) ∈ (chartAt (ℂ × F) x.val).target ∧
-        (chartAt (ℂ × F) x.val).symm (0, v) ∈ (chartAt (ℂ × F) y.val).source := by
-      refine ⟨hv.1, ?_⟩
-      have hh : ((slice x.val x).symm v).val ∈ (chartAt (ℂ × F) y.val).source := hv.2
-      rwa [hslice_symm x.val x v hv.1] at hh
-    have hfirst : ContMDiffOn 𝓘(ℂ, F) 𝓘(ℂ, ℂ × F) 1
-        (fun v => (chartAt (ℂ × F) x.val).symm (0, v))
-        ((slice x.val x).symm.trans (slice y.val y)).source :=
-      (contMDiffOn_chart_symm (x := x.val)).comp
-        ((contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn) (fun v hv => (hS v hv).1)
-    have hsecond := (contMDiffOn_chart (x := y.val)).comp hfirst (fun v hv => (hS v hv).2)
-    have hfull : ContDiffOn ℂ 1
-        (fun v => (chartAt (ℂ × F) y.val ((chartAt (ℂ × F) x.val).symm (0, v))).2)
-        ((slice x.val x).symm.trans (slice y.val y)).source :=
-      (contDiff_snd.contMDiff.comp_contMDiffOn hsecond).contDiffOn
-    have heq : ContDiffOn ℂ 1 ((slice x.val x).symm.trans (slice y.val y))
-        ((slice x.val x).symm.trans (slice y.val y)).source := by
-      apply hfull.congr
-      intro v hv
-      change (chartAt (ℂ × F) y.val ((slice x.val x).symm v).val).2 = _
-      rw [hslice_symm x.val x v hv.1]
-    simpa only [mfld_simps] using heq
-  refine ⟨⟨cZ, hman⟩, ?_⟩
-  let _c := cZ
-  have _hm := hman
-  show ContMDiff 𝓘(ℂ, F) 𝓘(ℂ, ℂ × F) 1 (Subtype.val : Z → Q)
-  intro x
-  let Φ := chartAt (ℂ × F) x.val
-  let c := slice x.val x
-  have hx : x ∈ c.source := (mem_chart_source (ℂ × F) x.val : x.val ∈ _)
-  have hc : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, F) 1 c x :=
-    contMDiffAt_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas x) hx
-  have ht : ((0 : ℂ), c x) ∈ Φ.target := c.map_source hx
-  have hslicem : ContMDiffAt 𝓘(ℂ, F) 𝓘(ℂ, ℂ × F) 1 (fun v => Φ.symm (0, v)) (c x) :=
-    ((contMDiffOn_chart_symm (x := x.val)).contMDiffAt (Φ.open_target.mem_nhds ht)).comp (c x)
-      (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffAt
-  have hcomp := hslicem.comp x hc
-  apply hcomp.congr_of_eventuallyEq
-  filter_upwards [c.open_source.mem_nhds hx] with y hy
-  change y.val = Φ.symm (0, (Φ y.val).2)
-  rw [hpt x.val y hy]
-  exact (Φ.left_inv hy).symm
+  refine zero_slice_atlas (affineAtlas D) (discProjection hr P Λ D ζ hζ hb) hm fun q hq => ?_
+  obtain ⟨φ, h₁, -, h₃, h₄, h₅⟩ := discProjection_local_equation hr P Λ D ζ hζ hb q hq
+  exact ⟨φ, h₁, h₃, h₄, h₅⟩
 
 end Disc
 end ComplexGeometry.Finite
