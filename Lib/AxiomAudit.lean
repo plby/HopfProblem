@@ -16739,9 +16739,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.automorphic_vanishing
 #check @ComplexGeometry.invariant_product_vanishing
 #print axioms ComplexGeometry.invariant_product_vanishing
-/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.DifferentialRatio` (K8 N26) -/
-#check @ComplexGeometry.differentialRatio_chain
-#print axioms ComplexGeometry.differentialRatio_chain
 /-! ## Theta recognition, `Lib.LinearAlgebra.ColumnKernel` (K8 N25) -/
 #check @LinearMap.normalized_kernel_graph
 #print axioms LinearMap.normalized_kernel_graph

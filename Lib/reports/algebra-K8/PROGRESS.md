@@ -9,8 +9,8 @@ ae97084d… verified at start. Worklist: the brief's items 1–9 (the receipt
 | Item | Status | Commit |
 |---|---|---|
 | 1 C3 sphere-chart lemmas public, K8 copies removed | done | ea6fecfc |
-| 2 N08 TwistedPoisson → Unused | done | (this commit) |
-| 3 N26 chain rule → Unused | | |
+| 2 N08 TwistedPoisson → Unused | done | 5287c60b |
+| 3 N26 chain rule → Unused | done | (this commit) |
 | 4 N13 Liouville import | | |
 | 5 N15 row bound order | | |
 | 6 public `JacobiTheta.odd_zero` | | |

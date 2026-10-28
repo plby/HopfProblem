@@ -10,6 +10,7 @@ import Lib.Analysis.Complex.Cousin
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
+import Center.Native.Complex.CoefficientLine
 import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular

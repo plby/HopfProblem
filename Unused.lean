@@ -34,6 +34,7 @@ import Unused.Topology.Dimension.CubeBoundaryThreeCells
 import Unused.Geometry.Complex.FibreQuotient
 import Unused.Geometry.Complex.Surface.BranchedCover
 import Unused.Geometry.Complex.Surface.RealValued
+import Unused.Geometry.Complex.Surface.DifferentialRatio
 import Unused.Analysis.Complex.RiemannMapping.TriangleQuotient
 import Unused.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Unused.Topology.Collar.Extension
@@ -148,6 +149,9 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
   Fourier transform of a complex Gaussian, whole file moved from `Lib`; the theta inversion law
   uses Mathlib's functional equation of `jacobiTheta₂` instead (receipt
   `Lib/reports/algebra-K8/ALGEBRA-K8-STAGE6.md`, "Amendment packet 2026-10-29").
+* `Unused.Geometry.Complex.Surface.DifferentialRatio`: the chain rule for ratios of differentials,
+  the final section of `Lib.Geometry.Complex.Surface.DifferentialRatio` moved verbatim; the native
+  differential ratio is identified by uniqueness instead (same receipt).
 -/
 
 #check @ComplexGeometry.real_valued_holomorphic_constant
@@ -167,3 +171,6 @@ the `Center` module they came from; nothing imports `Unused` — not `Lib`, not
 #print axioms JacobiTheta.gaussian_derivatives_summable
 #check @JacobiTheta.sqrt_branch
 #print axioms JacobiTheta.sqrt_branch
+
+#check @ComplexGeometry.differentialRatio_chain
+#print axioms ComplexGeometry.differentialRatio_chain
