@@ -214,3 +214,30 @@ rotation at the cone points plus "automorphisms of `C₃ * C₄` fixing the two 
 classes are inner") would close it.
 
 Model: Claude Opus 5.5, effort high.
+
+## Integration and review notes 2026-10-28
+
+Fix seat (Claude Opus 5.5, effort high). Merge head `993b16b1` = `seat/stage6-algebra-K7` (160bc3da)
++ center/native `eb058ecd` (C3 amendment `d74d65a2`, K6 amendment); `git merge-base --is-ancestor
+eb058ecd HEAD` holds. Own ledger records unchanged by the recertification (`bd7e9903…`).
+
+### Integration of the landed C3/K6 amendment forms (item 0)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` at `993b16b1`
+  → `Build completed successfully (10123 jobs).` on the first run, with no source change.
+- Integration changes: **0**. The K7 additions since 146a7854 (the eleven `.lean` files of
+  B04–B46) call none of the changed supplier forms of the recert §4 table: no occurrence of K6
+  `surface_fundamentalGroup_countable`, `overlap_components_countable` (N38),
+  `essential_graph_invariant` (N43), `holomorphic_log_descent` (N44), `peripheral_normal_closure`
+  (N46), the four N35 outputs, nor of C3 `sphere_torsor_translate`, `differentialRatio*`,
+  `sphereMap_meromorphic_coordinate`, `squareRoot_character_from_order`,
+  `firstAffineFunction_root_sign_independent`, `finite_quotient_characters`, the N28 witness,
+  `nativeAffineGauge_peripheral`, `nativeRadialBaseChange_not_holomorphic` (grep of the added lines).
+  The K6 moves to `Unused/` touch no K7 consumer (no `Lib`/`Center`/`Shared` file imports `Unused`).
+- Actual amended supplier signatures at `993b16b1` (verbatim `#check`, appended to
+  `SUPPLIER_SIGNATURES.txt`): the four K6 N35 outputs now resolve (`regular_principal_cover` and
+  `restrict_free_locus` with `[T2Space S] [LocallyCompactSpace S]` after the topology;
+  `regular_local_inverse`, `power_not_covering`); `essential_graph_invariant a xi z hxi`;
+  `holomorphic_log_descent p hs hloc L hL hper`; `peripheral_normal_closure` without `ha hb`; N38's
+  two theorems with the `omit` scopes of the new column. All agree with the recert §4 new column.
+  The earlier "Missing at HEAD" list is therefore empty at this head.

@@ -7346,3 +7346,65 @@ prodChartedSpace : (H : Type u_1) →
                 [inst_4 : TopologicalSpace M'] → [ChartedSpace H' M'] → ChartedSpace (ModelProd H H') (M × M')
 @rfl : ∀ {α : Sort u_1} {a : α}, a = a
 unitInterval : Set ℝ
+
+-- 2026-10-28, merge head 993b16b1 (center/native eb058ecd): amended K6 suppliers, verbatim #check output
+-- (surface_fundamentalGroup_countable / overlap_components_countable: types unchanged; scopes now
+--  'omit [IsManifold 𝓘(ℂ,ℂ) 1 B] [T2Space B] in' resp. '... [ConnectedSpace B] in', Covering.lean:1203/1420)
+@regular_principal_cover : ∀ {S : Type u_2} [inst : TopologicalSpace S] [T2Space S] [LocallyCompactSpace S]
+  {G : Type u_1} [inst_3 : Group G] [inst_4 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  [IsCancelSMul G S], IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G S)) G
+@restrict_free_locus : ∀ {S : Type u_2} [inst : TopologicalSpace S] [T2Space S] [LocallyCompactSpace S] {G : Type u_1}
+  [inst_3 : Group G] [inst_4 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  (O : TopologicalSpace.Opens S) [inst_7 : MulAction G ↥O],
+  (∀ (g : G) (x : ↥O), ↑(g • x) = g • ↑x) →
+    (∀ x ∈ O, ∀ (g : G), g • x = x → g = 1) → IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G ↥O)) G
+@regular_local_inverse : ∀ {S : Type u_2} [inst : TopologicalSpace S] {G : Type u_1} [inst_1 : Group G]
+  [inst_2 : MulAction G S] [inst_3 : ContinuousConstSMul G S] [inst_4 : ProperlyDiscontinuousSMul G S]
+  [IsCancelSMul G S] [inst_6 : T2Space S] [inst_7 : SecondCountableTopology S] (a : ComplexGeometry.Atlas ℂ S)
+  (hG : ∀ (g : G), ComplexGeometry.Hol a.charts a.charts fun p => g • p) (s : S),
+  ∃ e,
+    s ∈ e.source ∧
+      (∀ x ∈ e.source, ↑e x = ⟦x⟧) ∧
+        ComplexGeometry.HolOn a.charts (coarseAtlas a hG).charts (↑e) e.source ∧
+          ComplexGeometry.HolOn (coarseAtlas a hG).charts a.charts (↑e.symm) e.target
+power_not_covering : ∀ (a : ℕ), 1 < a → ¬IsLocalHomeomorph fun z => z ^ a
+essential_graph_invariant : ∀ (a : ℕ) (xi z : ℂ), xi ^ a = 1 → essentialGraph a (xi * z) = essentialGraph a z
+@holomorphic_log_descent : ∀ {S : Type u_1} [inst : TopologicalSpace S] [inst_1 : ChartedSpace ℂ S]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S] [SimplyConnectedSpace S] [T2Space S] [SecondCountableTopology S]
+  {T : Type u_2} [inst_6 : TopologicalSpace T] [inst_7 : ChartedSpace ℂ T] [IsManifold (modelWithCornersSelf ℂ ℂ) 1 T]
+  [T2Space T] [SecondCountableTopology T] [ConnectedSpace T] (p : S → T),
+  Function.Surjective p →
+    (∀ (t : T),
+        ∃ e,
+          t ∈ e.target ∧
+            (∀ x ∈ e.source, ↑e x = p x) ∧
+              ContMDiffOn (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 (↑e.symm) e.target) →
+      ∀ (L : S → ℂ),
+        ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 L →
+          (∀ (x y : S), p x = p y → L y - L x = 0) →
+            ∃! l, ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 l ∧ l ∘ p = L
+@peripheral_normal_closure : ∀ {S : Type u_2} [inst : TopologicalSpace S] [inst_1 : ChartedSpace ℂ S]
+  [IsManifold (modelWithCornersSelf ℂ ℂ) 1 S] [T2Space S] [SecondCountableTopology S] [SimplyConnectedSpace S]
+  {G : Type u_1} [inst_6 : Group G] [inst_7 : MulAction G S] [ContinuousConstSMul G S] [ProperlyDiscontinuousSMul G S]
+  [FaithfulSMul G S],
+  (∀ (g : G), ContMDiff (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 fun x => g • x) →
+    ∀ (O : TopologicalSpace.Opens S) [inst_11 : MulAction G ↥O],
+      (∀ (g : G) (x : ↥O), ↑(g • x) = g • ↑x) →
+        (∀ (x : S), x ∈ O ↔ ∀ (g : G), g • x = x → g = 1) →
+          DiscreteTopology ↑(↑O)ᶜ →
+            ∀ (hp : IsQuotientCoveringMap (Quotient.mk (MulAction.orbitRel G ↥O)) G)
+              (full : MulAction.orbitRel.Quotient G S ≃ₜ ℂ)
+              (reg : MulAction.orbitRel.Quotient G ↥O ≃ₜ TwicePuncturedPlane),
+              (∀ (x : ↥O), ↑(reg ⟦x⟧) = full ⟦↑x⟧) →
+                ∀ (a b : ℕ),
+                  (∀ (x : S),
+                      Nat.card ↥(MulAction.stabilizer G x) =
+                        if full ⟦x⟧ = 0 then a else if full ⟦x⟧ = 1 then b else 1) →
+                    ∀ (x : ↥O) (mark : FreeGroup (Fin 2) ≃* TraversalGroup ⟦x⟧),
+                      IsPositiveMeridian (reg ⟦x⟧) 0
+                          ((traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧) (mark (FreeGroup.of 0))) →
+                        IsPositiveMeridian (reg ⟦x⟧) 1
+                            ((traversalMap { toFun := ⇑reg, continuous_toFun := ⋯ } ⟦x⟧) (mark (FreeGroup.of 1))) →
+                          (endpointHom (Quotient.mk (MulAction.orbitRel G ↥O)) hp ⟦x⟧ x ⋯).ker =
+                              Subgroup.normalClosure {mark (FreeGroup.of 0) ^ a, mark (FreeGroup.of 1) ^ b} ∧
+                            Nonempty (G ≃* Monoid.Coprod (Multiplicative (ZMod a)) (Multiplicative (ZMod b)))
