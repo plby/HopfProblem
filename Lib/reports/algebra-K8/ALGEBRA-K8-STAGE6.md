@@ -304,3 +304,15 @@ None. No binder drop failed; no ledger record was found wrong.
   the record). A later hygiene pass could drop the private ones.
 
 Model: Claude Opus 5.5 (reasoning effort low).
+
+## Zero-context review 2026-10-29 of the amendment packet — notes (coordinator)
+
+`/home/goblin/s6-notes/review/stage6-algebra-K8-amend-FABLE-REVIEW.md`: MERGEABLE, no blocking finding; five
+optional hygiene items deferred to the next K8 pass: private `inv_im_pos` (`Modular.lean:52`) dead after the
+`hT` drop; dead `have hreg` in `weierstrass_rows` (`WeierstrassDegeneration.lean:256`); dead `have hxL/hxl` in
+the private `unitWeierstrass_periodic` (`ThetaRecognition.lean:1674–1680`, its `hx` then droppable); `have
+hM0` in `Osgood.lean:92` without explicit use; and the −4 closure narrative above is corrected by the review:
+sphere copies −2, `inv_im_pos` −1, the `odd_zero` and row-bound pairs are swaps (Product's `odd_simple_zero`
+is outside the closure), plus one Mathlib leaf. §6 (no decision): the records still freeze three unused
+binders (`odd_zero`'s `hT`, `automorphic_vanishing`'s `μ`, `weierstrass_lattice_congr`'s `hx`) — one ledger
+amendment, −15 lines; N32 could use `nativeDerivativeRatio` directly.
