@@ -6,9 +6,11 @@ Authors: Fabian Franz
 import Center.Native.Complex.ScalarLift
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
+import Lib.Analysis.Complex.Cousin
 import Center.Native.Complex.SecondExtension
 import Center.Native.Complex.PeriodPlane
 import Lib.Geometry.Complex.Surface.DifferentialRatio
+import Center.Native.Complex.CoefficientLine
 import Mathlib.Analysis.Meromorphic.Order
 import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
@@ -1126,7 +1128,7 @@ private theorem weight_two_order_at (W : UpperHalfPlane → ℂ) (hW : NativeHol
       simp only [f, Function.comp_apply]
       rw [← hw, c.chart.left_inv hws, hsW]
     have hv := varying_character_order f (fun w => period (c.chart.symm w)^2) hf ha
-      (by simp only [hsymm0]; exact pow_ne_zero 2 (period_ne_zero p)) ξ hξ n hn.symm heq
+      ξ n hn.symm heq
     simpa only [hsymm0] using hv
 
 private theorem mod_of_pow_eq {ξ : ℂ} {m : ℕ} (hξ : IsPrimitiveRoot ξ m) (hm : 2 < m) (n : ℕ)
@@ -1363,34 +1365,6 @@ theorem phi_cusp (D : AffineCuspData) (c : ℂ) : AnalyticAt ℂ (cuspPhi D c) 0
       JacobiTheta.normalizedProduct (D.m q) (q*D.unit q)^12 /
         JacobiTheta.derivativeProduct (q*D.unit q)^4) * key
 
-private theorem theta_sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
-    (hf : AnalyticAt ℂ (f ∘ RiemannSphere.standardCharts.affineMap b) z) :
-    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f
-      (RiemannSphere.standardCharts.affineMap b z) := by
-  let c := RiemannSphere.standardCharts.parametrization b
-  have hm : c.symm ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℂ ℂ) 1 RiemannSphere :=
-    IsManifold.subset_maximalAtlas (Set.mem_range_self b)
-  have hz : z ∈ c.source := Set.mem_univ z
-  have hi := contMDiffAt_of_mem_maximalAtlas hm (c.map_source hz)
-  have hh : ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1
-      (f ∘ RiemannSphere.standardCharts.affineMap b) (c.symm (c z)) := by
-    rw [c.left_inv hz]
-    exact hf.contDiffAt.contMDiffAt
-  apply (hh.comp (c z) hi).congr_of_eventuallyEq
-  filter_upwards [c.open_target.mem_nhds (c.map_source hz)] with x hx
-  exact (congrArg f (c.right_inv hx)).symm
-
-private theorem theta_sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
-    (hg : AnalyticAt ℂ g 0) (h0 : f OnePoint.infty = g 0)
-    (he : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), f (RiemannSphere.infinityParametrization ξ) = g ξ) :
-    ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f OnePoint.infty := by
-  have he' : (f ∘ RiemannSphere.infinityParametrization) =ᶠ[𝓝 (0 : ℂ)] g := by
-    rw [Filter.EventuallyEq,← nhdsNE_sup_pure 0, Filter.eventually_sup]
-    exact ⟨he,by simpa using h0⟩
-  have hh := theta_sphere_at_of_affine true 0 f (hg.congr he'.symm)
-  simpa only [TwoAffineCharts.affineMap,RiemannSphere.standardCharts,↓reduceIte,
-    RiemannSphere.infinityParametrization_zero] using hh
-
 /-- The function of the coarse coordinate induced by the theta expression. -/
 private def descendedPhi (c : ℂ) (w : ℂ) : ℂ := phi c (Classical.choose (coarse_surjective w))
 
@@ -1469,12 +1443,12 @@ theorem phi_sphere_extension (c : ℂ) : ∃ F : RiemannSphere → ℂ,
         · rw [Set.mem_preimage, RiemannSphere.infinityParametrization_of_ne h0] at hξ
           simp only [g, Function.update_of_ne h0, Function.update_self]
           exact hVe _ hξ
-    refine theta_sphere_at_infinity hg (by simp [g, F, L]) ?_
+    refine sphere_at_infinity hg (by simp [g, F, L]) ?_
     filter_upwards [self_mem_nhdsWithin] with ξ hξ
     rw [RiemannSphere.infinityParametrization_of_ne hξ, hFc]
     simp only [g, Function.update_of_ne hξ]
   | coe a =>
-    have h := theta_sphere_at_of_affine false a F (by
+    have h := sphere_at_of_affine false a F (by
       have : F ∘ RiemannSphere.standardCharts.affineMap false = descendedPhi c := by
         funext w
         simp [TwoAffineCharts.affineMap, RiemannSphere.standardCharts, F]
@@ -1706,9 +1680,9 @@ private theorem unitWeierstrass_periodic (x T : ℂ) (hT : T.im ≠ 0)
     apply hxL
     have := L.lattice.sub_mem h hl
     simpa using this
-  have e1 := Elliptic.weierstrass_eq L x hxL
-  have e2 := Elliptic.weierstrass_eq L (x + (m + n*T)) hxl
-  have hp := Elliptic.weierstrass_periodic L x hxL ⟨_, hl⟩
+  have e1 := Elliptic.weierstrass_eq L x
+  have e2 := Elliptic.weierstrass_eq L (x + (m + n*T))
+  have hp := Elliptic.weierstrass_periodic L x ⟨_, hl⟩
   unfold Elliptic.unitWeierstrass
   change Elliptic.weierstrass (L.ω₁, L.ω₂) _ = Elliptic.weierstrass (L.ω₁, L.ω₂) _
   rw [e1, e2]
@@ -2222,7 +2196,7 @@ theorem native_weierstrass_zero (z : UpperHalfPlane) :
   obtain ⟨F, -, hF, h0, h1, hm, ho⟩ := native_vanishing_hypotheses hne
   have hv := ComplexGeometry.invariant_product_vanishing Center.Native.Complex.baseAtlas
     Center.Native.Γ nativeQuotient auxiliary weightTwo auxiliary_holomorphic weightTwo_holomorphic
-    native_product_invariant F hF (by simp [nativeQuotient_marking.1]) 2 hm (by exact_mod_cast ho)
+    F hF (by simp [nativeQuotient_marking.1]) 2 hm (by exact_mod_cast ho)
     {0, 1} (fun w => if w = 0 then 2 else 1) (by
       intro w hw
       rcases Finset.mem_insert.mp hw with rfl | hw
@@ -2661,8 +2635,8 @@ theorem converted_theta (c : ℂ) (z : UpperHalfPlane) :
     rw [div_neg, ← neg_div, neg_sub]; ring
   -- the native reciprocal quotient at `1 - u`
   have hx : JacobiTheta.odd (1-firstAffine z) (-period z) ≠ 0 := by
-    have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z) hT0
-    have h2 := JacobiTheta.odd_add_one (firstAffine z - 1) (-period z) hT0
+    have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z)
+    have h2 := JacobiTheta.odd_add_one (firstAffine z - 1) (-period z)
     rw [neg_sub] at h1
     rw [sub_add_cancel] at h2
     rw [h1, neg_ne_zero]
@@ -2670,7 +2644,7 @@ theorem converted_theta (c : ℂ) (z : UpperHalfPlane) :
   have hrec_x : JacobiTheta.reciprocal (1-firstAffine z) (-period z) =
       JacobiTheta.reciprocal (firstAffine z) (-period z) := by
     have hx' : JacobiTheta.odd (firstAffine z - 1) (-period z) ≠ 0 := by
-      have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z) hT0
+      have h1 := JacobiTheta.odd_neg (firstAffine z - 1) (-period z)
       rw [neg_sub] at h1
       rw [h1] at hx; exact neg_ne_zero.mp hx
     have l1 := (JacobiTheta.reciprocal_laws (firstAffine z - 1) (-period z) hT0 hx').2.1
@@ -2682,7 +2656,7 @@ theorem converted_theta (c : ℂ) (z : UpperHalfPlane) :
   have hinv := (JacobiTheta.reciprocal_laws (1-firstAffine z) (-period z) hT0 hx).2.2.2
   have hoddinv : JacobiTheta.odd ((1-firstAffine z)/(-period z)) (-1/(-period z)) ≠ 0 := by
     have hpos' : 0 < (-1/(-period z)).im := by rw [← hT]; exact hTpos
-    have h := JacobiTheta.odd_add_one ((1-firstAffine z)/(-period z)) (-1/(-period z)) hpos'
+    have h := JacobiTheta.odd_add_one ((1-firstAffine z)/(-period z)) (-1/(-period z))
     intro h0; apply hnz; rw [hU, hT, h, h0, neg_zero]
   have htrans := (JacobiTheta.reciprocal_laws ((1-firstAffine z)/(-period z)) (-1/(-period z))
     (by rw [← hT]; exact hTpos) hoddinv).2.2.1

@@ -178,7 +178,6 @@ import Lib.Geometry.Complex.Surface.CyclicDescent
 import Lib.Geometry.Complex.Surface.Compact
 import Lib.Geometry.Complex.Surface.AutomorphicVanishing
 import Lib.Analysis.Complex.ExponentialCover
-import Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson
 import Lib.Analysis.Complex.Osgood
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Odd
 import Lib.Analysis.SpecialFunctions.JacobiTheta.TripleProduct

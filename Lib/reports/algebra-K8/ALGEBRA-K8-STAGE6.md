@@ -198,3 +198,121 @@ public and delete the N36 copies; `cusp_constant_recovery` is trivial as recorde
 (Mathlib's functional equation supplies the inversion law); (2) retire N26's chain rule (N32's uniqueness
 identification replaces it); (3) cite Mathlib's cotangent series instead of P008's Liouville argument;
 (4) collapse N15's alias.
+
+## Amendment packet 2026-10-29
+
+Branch `seat/stage6-algebra-K8-amend` from 75971594. Brief
+`/home/goblin/seats/briefs/stage6-algebra-K8-amend.md`; inputs verified before editing: K8 ledger
+SHA-256 16b3131d2b023237310146266cb4cd69fb3e9f28eb39e24a9b2d3f5b277625fd, textbook e5dbaf55…,
+decomposition 7f34c09a…, C3 ledger ae97084d6f366ea8e6fd71e27c2c34bd0e2dead8d4a6d3b843a329c1cede23d5.
+Worklist: the brief's items in the order of the author receipt `ALGEBRA_K8_REVIEW_AMENDMENT_RECEIPT.md`.
+
+### Items
+
+1. `ea6fecfc` — done. `ComplexGeometry.sphere_at_of_affine`, `ComplexGeometry.sphere_at_infinity`
+   public in `Lib/Analysis/Complex/Cousin.lean` (proofs unchanged, docstrings added; +6/−3); the
+   branch-only private copies `theta_sphere_at_of_affine`/`theta_sphere_at_infinity` deleted from
+   `ThetaRecognition.lean` (−27 lines plus a blank line), which imports `Lib.Analysis.Complex.Cousin`
+   (N36 record); two audit pairs.
+2. `5287c60b` — done. `TwistedPoisson.lean` moved by `git mv`, byte-identical (321 lines, SHA-256
+   263be104…), to `Unused/Analysis/SpecialFunctions/Gaussian/`; registration and the seven audit
+   pairs (14 lines plus the section header) moved from `Lib.lean`/`Lib/AxiomAudit.lean` to
+   `Unused.lean`; dead import of `Modular.lean` removed.
+3. `acebf8a5` — done. Lines 676–843 of `DifferentialRatio.lean` (168 lines: `chain_analytic`,
+   `differentialRatio_chain`; SHA-256 of the block 812b2a6d…) and the separating blank line moved
+   verbatim to `Unused/Geometry/Complex/Surface/DifferentialRatio.lean` (copyright header plus
+   `import Lib.Geometry.Complex.Surface.DifferentialRatio`); the three retained N26 outputs stay;
+   audit pair moved to `Unused.lean`; `ThetaRecognition.lean` imports
+   `Center.Native.Complex.CoefficientLine` directly (N32 record).
+4. `c30baa0c` — done. `Mathlib.Analysis.Complex.Liouville` import of `WeierstrassDegeneration.lean`
+   deleted.
+5. `bc78eb34` — done. `Elliptic.weierstrass_row_bound` carries the proof of the former private
+   `row_bound_aux` and precedes `weierstrass_uniform_degeneration`; trailing restatement deleted
+   (+3/−9); audit pairs reordered.
+6. `967c102d` — done. `JacobiTheta.odd_zero (T : ℂ) (hT : 0 < T.im) : odd 0 T = 0` public in
+   `Product.lean` (former private `odd_zero_value`); `Modular.lean`'s private duplicate deleted (−5);
+   audit pair.
+7. `a6e4a5b4` — done; all 20 drops compile, **no return**. Every call in the tree updated (the
+   census of the 16 names over all `.lean` files outside `Hopf/`, `Shared/`, `Unused/` and the
+   audits found exactly the call sites of the author receipt §8). Docstrings that named a dropped
+   hypothesis were reworded (`weierstrass_summable`, `weierstrass_derivative_summable`: "at every
+   point"; `varying_character_order`: "holomorphic multiplier"; `automorphic_vanishing`: the
+   multiplier is an example). Textual check: the whitespace-normalized new signature of each of the
+   16 declarations occurs verbatim in its source file and in the frozen ledger; `#check` output in
+   `seats/stage6-algebra-K8-amend/scratch/SigCheck.after.txt`.
+8. `4fc9bf93` — done. `_hC` removed from the private `norm_cauchyCoeff_le` and its two calls;
+   `#check ComplexGeometry.analyticOnNhd_of_separately_holomorphic` identical before and after.
+9. This section — done.
+
+Nothing skipped. Lines leaving the active library: 321 (item 2) + 169 (item 3) moved to `Unused`;
+deleted duplicates: 28 (item 1, the sphere copies), 6 net (item 5, alias), 5 (item 6, `odd_zero`);
+binder/call edits +51/−56 (item 7), Osgood ±3 (item 8).
+
+### The twenty signatures (old → new; conclusions unchanged)
+
+| Declaration | Old | New |
+|---|---|---|
+| `odd_eq_jacobiTheta₂` | `theorem odd_eq_jacobiTheta₂ (x T : ℂ) (hT : 0 < T.im) : odd x T = -Complex.I * Complex.exp (Real.pi*Complex.I*T/4+Real.pi*Complex.I*x) * jacobiTheta₂ (x+(T+1)/2) T` | `theorem odd_eq_jacobiTheta₂ (x T : ℂ) : odd x T = -Complex.I * Complex.exp (Real.pi*Complex.I*T/4+Real.pi*Complex.I*x) * jacobiTheta₂ (x+(T+1)/2) T` |
+| `odd_neg` | `theorem odd_neg (x T : ℂ) (hT : 0 < T.im) : odd (-x) T = -odd x T` | `theorem odd_neg (x T : ℂ) : odd (-x) T = -odd x T` |
+| `odd_add_one` | `theorem odd_add_one (x T : ℂ) (hT : 0 < T.im) : odd (x+1) T = -odd x T` | `theorem odd_add_one (x T : ℂ) : odd (x+1) T = -odd x T` |
+| `odd_add_period` | `theorem odd_add_period (x T : ℂ) (hT : 0 < T.im) : odd (x+T) T = -Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*x)*odd x T` | `theorem odd_add_period (x T : ℂ) : odd (x+T) T = -Complex.exp (-Real.pi*Complex.I*T-2*Real.pi*Complex.I*x)*odd x T` |
+| `centeredCoefficient_bound` | `theorem centeredCoefficient_bound (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) : ∃ C : ℝ, 0 < C ∧ ∀ N n, ‖centeredCoefficient Q N n‖ ≤ C` | `theorem centeredCoefficient_bound (Q : ℂ) (hQ : ‖Q‖ < 1) : ∃ C : ℝ, 0 < C ∧ ∀ N n, ‖centeredCoefficient Q N n‖ ≤ C` |
+| `centeredCoefficient_limit` | `theorem centeredCoefficient_limit (Q : ℂ) (hQ0 : Q ≠ 0) (hQ : ‖Q‖ < 1) (n : ℤ) : Filter.Tendsto (fun N => centeredCoefficient Q N n) Filter.atTop (𝓝 (qPochhammerInfinity Q)⁻¹)` | `theorem centeredCoefficient_limit (Q : ℂ) (hQ : ‖Q‖ < 1) (n : ℤ) : Filter.Tendsto (fun N => centeredCoefficient Q N n) Filter.atTop (𝓝 (qPochhammerInfinity Q)⁻¹)` |
+| `odd_parameter_add_one` | `theorem odd_parameter_add_one (x T : ℂ) (hT : 0 < T.im) : odd x (T+1) = Complex.exp (Real.pi*Complex.I/4)*odd x T` | `theorem odd_parameter_add_one (x T : ℂ) : odd x (T+1) = Complex.exp (Real.pi*Complex.I/4)*odd x T` |
+| `weierstrass_eq` | `theorem weierstrass_eq (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) : weierstrass (L.ω₁,L.ω₂) x = L.weierstrassP x` | `theorem weierstrass_eq (L : PeriodPair) (x : ℂ) : weierstrass (L.ω₁,L.ω₂) x = L.weierstrassP x` |
+| `weierstrass_summable` | `theorem weierstrass_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ) (hx : ∀ n, x ≠ latticePoint ω n) : Summable (summand ω x)` | `theorem weierstrass_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ) : Summable (summand ω x)` |
+| `weierstrass_derivative_summable` | `theorem weierstrass_derivative_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ) (hx : ∀ n, x ≠ latticePoint ω n) : Summable (fun n : ℤ × ℤ => (x-latticePoint ω n)^(-3 : ℤ))` | `theorem weierstrass_derivative_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ) : Summable (fun n : ℤ × ℤ => (x-latticePoint ω n)^(-3 : ℤ))` |
+| `weierstrass_even` | `theorem weierstrass_even (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) : L.weierstrassP (-x) = L.weierstrassP x` | `theorem weierstrass_even (L : PeriodPair) (x : ℂ) : L.weierstrassP (-x) = L.weierstrassP x` |
+| `weierstrass_periodic` | `theorem weierstrass_periodic (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) (l : L.lattice) : L.weierstrassP (x+l) = L.weierstrassP x` | `theorem weierstrass_periodic (L : PeriodPair) (x : ℂ) (l : L.lattice) : L.weierstrassP (x+l) = L.weierstrassP x` |
+| `weierstrass_scale` | `theorem weierstrass_scale (L M : PeriodPair) (a x : ℂ) (ha : a ≠ 0) (hLM : ∀ z : ℂ, z ∈ M.lattice ↔ ∃ l : L.lattice, z = a*l) (hx : x ∉ L.lattice) : M.weierstrassP (a*x) = a^(-2 : ℤ)*L.weierstrassP x` | `theorem weierstrass_scale (L M : PeriodPair) (a x : ℂ) (ha : a ≠ 0) (hLM : ∀ z : ℂ, z ∈ M.lattice ↔ ∃ l : L.lattice, z = a*l) : M.weierstrassP (a*x) = a^(-2 : ℤ)*L.weierstrassP x` |
+| `varying_character_order` | `theorem varying_character_order (f a : ℂ → ℂ) (hf : AnalyticAt ℂ f 0) (ha : AnalyticAt ℂ a 0) (ha0 : a 0 ≠ 0) (ξ : ℂ) (hξ : ξ ≠ 0) (n : ℕ) (hn : analyticOrderAt f 0 = n) (heq : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => a w*f w)) : ξ^n = a 0` | `theorem varying_character_order (f a : ℂ → ℂ) (hf : AnalyticAt ℂ f 0) (ha : AnalyticAt ℂ a 0) (ξ : ℂ) (n : ℕ) (hn : analyticOrderAt f 0 = n) (heq : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => a w*f w)) : ξ^n = a 0` |
+| `automorphic_vanishing` | `theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (Γ : Type v) [Group Γ] [MulAction Γ X] (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ) (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G) (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W) (μ : Γ → X → ℂ) (hμ : ∀ g, ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts (μ g)) (hμ0 : ∀ g x, μ g x ≠ 0) (hGa : ∀ g x, G (g • x) = μ g x * G x) (hWa : ∀ g x, W (g • x) = (μ g x)⁻¹ * W x) (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x) (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p) (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0) (hord : -(d : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0) (s : Finset ℂ) (m : ℂ → ℕ) (hz : ∀ z ∈ s, m z ≤ analyticOrderAt F z) (hm : d < ∑ z ∈ s, m z) : (∀ x, G x*W x = 0) ∧ ((∃ x, G x ≠ 0) → ∀ x, W x = 0)` | `theorem automorphic_vanishing {X : Type u} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (Γ : Type v) [Group Γ] [MulAction Γ X] (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ) (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G) (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W) (μ : Γ → X → ℂ) (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x) (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p) (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0) (hord : -(d : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0) (s : Finset ℂ) (m : ℂ → ℕ) (hz : ∀ z ∈ s, m z ≤ analyticOrderAt F z) (hm : d < ∑ z ∈ s, m z) : (∀ x, G x*W x = 0) ∧ ((∃ x, G x ≠ 0) → ∀ x, W x = 0)` |
+| `invariant_product_vanishing` | `theorem invariant_product_vanishing {X : Type u} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (Γ : Type v) [Group Γ] [MulAction Γ X] (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ) (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G) (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W) (hinv : ∀ (g : Γ) (x : X), G (g • x)*W (g • x) = G x*W x) (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x) (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p) (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0) (hord : -(d : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0) (s : Finset ℂ) (m : ℂ → ℕ) (hz : ∀ z ∈ s, m z ≤ analyticOrderAt F z) (hm : d < ∑ z ∈ s, m z) (hne : ∃ x, G x ≠ 0) : ∀ x, W x = 0` | `theorem invariant_product_vanishing {X : Type u} [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ConnectedSpace X] (a : ComplexGeometry.Atlas ℂ X) (Γ : Type v) [Group Γ] [MulAction Γ X] (Q : AnalyticSphereQuotient X a Γ) (G W : X → ℂ) (hG : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts G) (hW : ComplexGeometry.Hol a.charts ComplexGeometry.complexCharts W) (F : ℂ → ℂ) (hF : ∀ x, F (Q.coordinate x) = G x*W x) (hfinite : ∀ p ∈ Q.punctures, MeromorphicNFAt F p ∧ 0 ≤ meromorphicOrderAt F p) (d : ℕ) (hinfty : MeromorphicAt (fun z : ℂ => F z⁻¹) 0) (hord : -(d : ℤ) ≤ meromorphicOrderAt (fun z : ℂ => F z⁻¹) 0) (s : Finset ℂ) (m : ℂ → ℕ) (hz : ∀ z ∈ s, m z ≤ analyticOrderAt F z) (hm : d < ∑ z ∈ s, m z) (hne : ∃ x, G x ≠ 0) : ∀ x, W x = 0` |
+
+### Returns
+
+None. No binder drop failed; no ledger record was found wrong.
+
+### Checks (head after this commit)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10177 jobs).`; axiom lines 9481 × `[propext, Classical.choice,
+  Quot.sound]`, 265 × `[propext, Quot.sound]`, 57 × `[propext]`, 5 × `[Quot.sound]`, 42 × no axioms;
+  0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9756 jobs).`;
+  only `sorry` warning the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation (`.lean` files): Lib → Shared/Hopf/Center/W4W1/Unused 0, Shared → Hopf/Center 0,
+  Center → Hopf 0, `Unused` imported only by `Unused.lean` and `Unused/`; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`admit` in added lines; `git diff --check 75971594 HEAD`
+  clean.
+- closure (`scripts/closure_count.lean`, prefixes `Hopf` / `Shared.Proof.LCP`):
+  `Center.Native.mathoverflow_1973_of_native` → 103200, 0 / 0 (unchanged);
+  `selected_marked_period_receipt` → 86747, 0 / 0 (86751 before); `period_function_interface` →
+  82223, 0 / 0 (82227 before). The −4 is consistent with the constants removed from the closure:
+  the two private sphere copies (their Cousin originals were already in it), `row_bound_aux`
+  (alias collapsed) and `Modular.lean`'s private `odd_zero` (its Product twin was already in it).
+  The binder drops change types only; the retired N08/N26 declarations were never in these closures.
+
+### Notes
+
+- New unused-variable lint warnings caused by the drops, in declarations outside the brief's scope
+  (left unchanged): `hT` of the private `odd_fun_eq` (`Odd.lean`), of the private
+  `odd_integer_shift`/`odd_period_shift` (`Product.lean`) and of the public `odd_zero` (retained by
+  the record); `hξ` of a private lemma of `ThetaRecognition.lean` (line 1078); `μ` of
+  `automorphic_vanishing` (retained by the record); `hx` of `weierstrass_lattice_congr` (retained by
+  the record). A later hygiene pass could drop the private ones.
+
+Model: Claude Opus 5.5 (reasoning effort low).
+
+## Zero-context review 2026-10-29 of the amendment packet — notes (coordinator)
+
+`/home/goblin/s6-notes/review/stage6-algebra-K8-amend-FABLE-REVIEW.md`: MERGEABLE, no blocking finding; five
+optional hygiene items deferred to the next K8 pass: private `inv_im_pos` (`Modular.lean:52`) dead after the
+`hT` drop; dead `have hreg` in `weierstrass_rows` (`WeierstrassDegeneration.lean:256`); dead `have hxL/hxl` in
+the private `unitWeierstrass_periodic` (`ThetaRecognition.lean:1674–1680`, its `hx` then droppable); `have
+hM0` in `Osgood.lean:92` without explicit use; and the −4 closure narrative above is corrected by the review:
+sphere copies −2, `inv_im_pos` −1, the `odd_zero` and row-bound pairs are swaps (Product's `odd_simple_zero`
+is outside the closure), plus one Mathlib leaf. §6 (no decision): the records still freeze three unused
+binders (`odd_zero`'s `hT`, `automorphic_vanishing`'s `μ`, `weierstrass_lattice_congr`'s `hx`) — one ledger
+amendment, −15 lines; N32 could use `nativeDerivativeRatio` directly.

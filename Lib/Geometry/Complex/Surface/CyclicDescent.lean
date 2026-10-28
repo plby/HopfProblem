@@ -494,10 +494,10 @@ theorem cyclic_holomorphic_descent (m : ℕ) (hm : 0 < m) (ξ : ℂ)
       push_cast
       rfl
 
-/-- The leading coefficient of a germ transformed by a rotation through a holomorphic unit
+/-- The leading coefficient of a germ transformed by a rotation through a holomorphic
 multiplier: if `f(ξ w) = a(w) f(w)` and `f` has order `n`, then `ξ^n = a(0)`. -/
 theorem varying_character_order (f a : ℂ → ℂ) (hf : AnalyticAt ℂ f 0)
-    (ha : AnalyticAt ℂ a 0) (ha0 : a 0 ≠ 0) (ξ : ℂ) (hξ : ξ ≠ 0) (n : ℕ)
+    (ha : AnalyticAt ℂ a 0) (ξ : ℂ) (n : ℕ)
     (hn : analyticOrderAt f 0 = n)
     (heq : (fun w => f (ξ*w)) =ᶠ[𝓝 (0 : ℂ)] (fun w => a w*f w)) : ξ^n = a 0 := by
   obtain ⟨h, hh, hh0, hfh⟩ := (hf.analyticOrderAt_eq_natCast).mp hn

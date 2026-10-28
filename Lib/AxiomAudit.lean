@@ -14423,6 +14423,10 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.planar_normalized_cousin
 #check @ComplexGeometry.sphere_torsor_translate
 #print axioms ComplexGeometry.sphere_torsor_translate
+#check @ComplexGeometry.sphere_at_of_affine
+#print axioms ComplexGeometry.sphere_at_of_affine
+#check @ComplexGeometry.sphere_at_infinity
+#print axioms ComplexGeometry.sphere_at_infinity
 #check @ComplexGeometry.LineTransition.mk
 #print axioms ComplexGeometry.LineTransition.mk
 #check @ComplexGeometry.LineTransition.domain
@@ -16735,9 +16739,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.automorphic_vanishing
 #check @ComplexGeometry.invariant_product_vanishing
 #print axioms ComplexGeometry.invariant_product_vanishing
-/-! ## Theta recognition, `Lib.Geometry.Complex.Surface.DifferentialRatio` (K8 N26) -/
-#check @ComplexGeometry.differentialRatio_chain
-#print axioms ComplexGeometry.differentialRatio_chain
 /-! ## Theta recognition, `Lib.LinearAlgebra.ColumnKernel` (K8 N25) -/
 #check @LinearMap.normalized_kernel_graph
 #print axioms LinearMap.normalized_kernel_graph
@@ -16777,21 +16778,6 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.positive_circle_lift
 #check @ComplexGeometry.exterior_strip_representative
 #print axioms ComplexGeometry.exterior_strip_representative
-/-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Gaussian.TwistedPoisson` (K8 N08) -/
-#check @JacobiTheta.fourier
-#print axioms JacobiTheta.fourier
-#check @JacobiTheta.gaussian
-#print axioms JacobiTheta.gaussian
-#check @JacobiTheta.twisted_poisson
-#print axioms JacobiTheta.twisted_poisson
-#check @JacobiTheta.gaussian_fourier
-#print axioms JacobiTheta.gaussian_fourier
-#check @JacobiTheta.gaussian_schwartz
-#print axioms JacobiTheta.gaussian_schwartz
-#check @JacobiTheta.gaussian_derivatives_summable
-#print axioms JacobiTheta.gaussian_derivatives_summable
-#check @JacobiTheta.sqrt_branch
-#print axioms JacobiTheta.sqrt_branch
 /-! ## Osgood's lemma, `Lib.Analysis.Complex.Osgood` (K8 supplier of N01/N05/N07/N11) -/
 #check @ComplexGeometry.analyticOnNhd_of_separately_holomorphic
 #print axioms ComplexGeometry.analyticOnNhd_of_separately_holomorphic
@@ -16900,6 +16886,8 @@ is an evidence command rather than library content.
 #print axioms JacobiTheta.normalizedProduct_analytic
 #check @JacobiTheta.normalizedProduct_zero
 #print axioms JacobiTheta.normalizedProduct_zero
+#check @JacobiTheta.odd_zero
+#print axioms JacobiTheta.odd_zero
 /-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.JacobiTheta.Product` (K8 N06) -/
 #check @JacobiTheta.unitLattice
 #print axioms JacobiTheta.unitLattice
@@ -16951,10 +16939,10 @@ is an evidence command rather than library content.
 #check @Elliptic.weierstrass_rows
 #print axioms Elliptic.weierstrass_rows
 /-! ## Theta recognition, `Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration` (K8 N15) -/
-#check @Elliptic.weierstrass_uniform_degeneration
-#print axioms Elliptic.weierstrass_uniform_degeneration
 #check @Elliptic.weierstrass_row_bound
 #print axioms Elliptic.weierstrass_row_bound
+#check @Elliptic.weierstrass_uniform_degeneration
+#print axioms Elliptic.weierstrass_uniform_degeneration
 /-! ## Theta recognition, `Lib.Geometry.Complex.Surface.AutomorphicVanishing` (K8 helpers made public for N36/N41) -/
 #check @ComplexGeometry.centered_analytic
 #print axioms ComplexGeometry.centered_analytic

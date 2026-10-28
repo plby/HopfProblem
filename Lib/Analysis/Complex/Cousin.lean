@@ -1698,8 +1698,9 @@ theorem planar_normalized_cousin {ι : Type uI} {U : ι → Set ℂ}
     Nonempty (HolomorphicCousin.NormalizedCocycleSolution U h i₀ R) :=
   HolomorphicCousin.exists_normalized_holomorphic_cocycle_solution hU hcover hh hc i₀ hR hRU
 
-
-private theorem sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
+/-- A function on the Riemann sphere whose composite with an affine chart parametrization is
+analytic at `z` is holomorphic at the image of `z`. -/
+theorem sphere_at_of_affine (b : Bool) (z : ℂ) (f : RiemannSphere → ℂ)
     (hf : AnalyticAt ℂ (f ∘ RiemannSphere.standardCharts.affineMap b) z) :
     ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f
       (RiemannSphere.standardCharts.affineMap b z) := by
@@ -1725,7 +1726,9 @@ private theorem sphere_affine_analyticOn {U : Set RiemannSphere} (hU : IsOpen U)
   exact (hf.comp (RiemannSphere.standardCharts.affineMap_holomorphic b |>.of_le
     (by norm_num : (1 : ℕ∞ω) ≤ ω)).contMDiffOn (fun _ hz => hz)).contDiffOn.differentiableOn (by norm_num)
 
-private theorem sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
+/-- A function on the Riemann sphere that agrees near infinity, in the coordinate `ξ = 1/z`, with a
+function analytic at `0` (with the matching value at infinity) is holomorphic at infinity. -/
+theorem sphere_at_infinity {f : RiemannSphere → ℂ} {g : ℂ → ℂ}
     (hg : AnalyticAt ℂ g 0) (h0 : f OnePoint.infty = g 0)
     (he : ∀ᶠ ξ in 𝓝[≠] (0 : ℂ), f (RiemannSphere.infinityParametrization ξ) = g ξ) :
     ContMDiffAt (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) 1 f OnePoint.infty := by

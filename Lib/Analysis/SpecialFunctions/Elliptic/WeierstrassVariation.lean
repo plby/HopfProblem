@@ -65,7 +65,7 @@ private lemma mem_pair_lattice (ω : ℂ × ℂ) (hω : independentPeriods ω) (
     exact ⟨n.1, n.2, by simp [latticePoint, pair, h]⟩
 
 /-- The series agrees with Mathlib's Weierstrass function of the period pair. -/
-theorem weierstrass_eq (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) :
+theorem weierstrass_eq (L : PeriodPair) (x : ℂ) :
     weierstrass (L.ω₁,L.ω₂) x = L.weierstrassP x :=
   (hasSum_summand (L.ω₁, L.ω₂) L.indep x).tsum_eq
 
@@ -195,9 +195,9 @@ theorem summand_bound (R : ℝ) (hR : 0 < R) :
         linarith
     _ = 10 * R / ‖l‖ ^ 3 := by field
 
-/-- The Weierstrass series converges at points off the lattice. -/
-theorem weierstrass_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ)
-    (hx : ∀ n, x ≠ latticePoint ω n) : Summable (summand ω x) :=
+/-- The Weierstrass series converges at every point. -/
+theorem weierstrass_summable (ω : ℂ × ℂ) (hω : independentPeriods ω) (x : ℂ) :
+    Summable (summand ω x) :=
   (hasSum_summand ω hω x).summable
 
 private lemma regular_ne (q : (ℂ × ℂ) × ℂ) (hq : q ∈ regularPairs) (n : ℤ × ℤ) :
@@ -493,9 +493,9 @@ theorem weierstrass_poles (L : PeriodPair) : MeromorphicOn L.weierstrassP Set.un
       fun h => (L.analyticOnNhd_weierstrassP x h).meromorphicOrderAt_nonneg⟩⟩
 end Elliptic
 namespace Elliptic
-/-- The differentiated Weierstrass series converges off the lattice. -/
+/-- The differentiated Weierstrass series converges at every point. -/
 theorem weierstrass_derivative_summable (ω : ℂ × ℂ) (hω : independentPeriods ω)
-    (x : ℂ) (hx : ∀ n, x ≠ latticePoint ω n) :
+    (x : ℂ) :
     Summable (fun n : ℤ × ℤ => (x-latticePoint ω n)^(-3 : ℤ)) := by
   have hs := ((pair ω hω).latticeEquivProd.symm.toEquiv.summable_iff).2
     ((pair ω hω).hasSum_derivWeierstrassP x).summable
@@ -504,15 +504,15 @@ theorem weierstrass_derivative_summable (ω : ℂ × ℂ) (hω : independentPeri
   ring
 
 /-- The Weierstrass function is even. -/
-theorem weierstrass_even (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) :
+theorem weierstrass_even (L : PeriodPair) (x : ℂ) :
     L.weierstrassP (-x) = L.weierstrassP x := L.weierstrassP_neg x
 /-- The Weierstrass function is periodic for its lattice. -/
-theorem weierstrass_periodic (L : PeriodPair) (x : ℂ) (hx : x ∉ L.lattice) (l : L.lattice) :
+theorem weierstrass_periodic (L : PeriodPair) (x : ℂ) (l : L.lattice) :
     L.weierstrassP (x+l) = L.weierstrassP x := L.weierstrassP_add_coe x l
 /-- Homogeneity of degree `-2` under scaling of the lattice. -/
 theorem weierstrass_scale (L M : PeriodPair) (a x : ℂ) (ha : a ≠ 0)
-    (hLM : ∀ z : ℂ, z ∈ M.lattice ↔ ∃ l : L.lattice, z = a*l)
-    (hx : x ∉ L.lattice) : M.weierstrassP (a*x) = a^(-2 : ℤ)*L.weierstrassP x := by
+    (hLM : ∀ z : ℂ, z ∈ M.lattice ↔ ∃ l : L.lattice, z = a*l) :
+    M.weierstrassP (a*x) = a^(-2 : ℤ)*L.weierstrassP x := by
   let e : L.lattice ≃ M.lattice := Equiv.ofBijective
     (fun l => ⟨a * l, (hLM _).2 ⟨l, rfl⟩⟩)
     ⟨fun l₁ l₂ h => Subtype.ext (mul_left_cancel₀ ha (congrArg Subtype.val h)),
@@ -531,7 +531,7 @@ theorem weierstrass_lattice_congr (L M : PeriodPair) (h : L.lattice = M.lattice)
     (x : ℂ) (hx : x ∉ L.lattice) : L.weierstrassP x = M.weierstrassP x := by
   have := weierstrass_scale L M 1 x one_ne_zero (fun z => by
     rw [← h]
-    exact ⟨fun hz => ⟨⟨z, hz⟩, by simp⟩, fun ⟨l, hl⟩ => hl ▸ by simp⟩) hx
+    exact ⟨fun hz => ⟨⟨z, hz⟩, by simp⟩, fun ⟨l, hl⟩ => hl ▸ by simp⟩)
   simpa using this.symm
 
 end Elliptic
