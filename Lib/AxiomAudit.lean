@@ -14945,6 +14945,136 @@ is an evidence command rather than library content.
 #print axioms MarkedLatticeExtension.bivectorMatrix_invariant
 #check @MarkedLatticeExtension.bivectorMatrix_scaled_inverse
 #print axioms MarkedLatticeExtension.bivectorMatrix_scaled_inverse
+
+/-! ## `Lib.Topology.Covering.OrbitComparison` (Noether complement B13) -/
+
+#check @OrbitComparison.relationHomeomorph
+#print axioms OrbitComparison.relationHomeomorph
+#check @OrbitComparison.relationHomeomorph_mk
+#print axioms OrbitComparison.relationHomeomorph_mk
+#check @OrbitComparison.relationHomeomorph_unique
+#print axioms OrbitComparison.relationHomeomorph_unique
+#check @OrbitComparison.relationHomeomorph_smooth
+#print axioms OrbitComparison.relationHomeomorph_smooth
+
+/-! ## `Lib.Topology.Gluing.DiagramComparison` (Noether complement B14) -/
+
+#check @Glue.diagramHomeomorph
+#print axioms Glue.diagramHomeomorph
+#check @Glue.diagramHomeomorph_inl
+#print axioms Glue.diagramHomeomorph_inl
+#check @Glue.diagramHomeomorph_inr
+#print axioms Glue.diagramHomeomorph_inr
+#check @Glue.diagramHomeomorph_unique
+#print axioms Glue.diagramHomeomorph_unique
+#check @Glue.diagramHomeomorph_identity
+#print axioms Glue.diagramHomeomorph_identity
+#check @Glue.diagramHomeomorph_composition
+#print axioms Glue.diagramHomeomorph_composition
+
+/-! ## `Lib.Data.ZMod.SignedChineseRemainder` (Noether complement B18) -/
+
+#check @ZMod.signed_crt
+#print axioms ZMod.signed_crt
+#check @ZMod.signed_bezout_normalizer
+#print axioms ZMod.signed_bezout_normalizer
+
+/-! ## `Lib.Algebra.MarkedLatticeExtensions.InvariantLift` (Noether complement B19) -/
+
+#check @MarkedLatticeExtension.multiple_coboundary_iff
+#print axioms MarkedLatticeExtension.multiple_coboundary_iff
+#check @MarkedLatticeExtension.invariant_lift_charge
+#print axioms MarkedLatticeExtension.invariant_lift_charge
+#check @MarkedLatticeExtension.infinite_cocycle_order
+#print axioms MarkedLatticeExtension.infinite_cocycle_order
+
+/-! ## `Lib.GroupTheory.AffineLatticeExtension.CharacterTorsion` (Noether complement B20) -/
+
+#check @MarkedLatticeExtension.character_torsion_free
+#print axioms MarkedLatticeExtension.character_torsion_free
+
+/-! ## `Lib.RepresentationTheory.KernelObstruction` (Noether complement B21) -/
+
+#check @MonoidHom.no_factor_of_kernel_witness
+#print axioms MonoidHom.no_factor_of_kernel_witness
+#check @MonoidHom.functorial_kernel_obstruction
+#print axioms MonoidHom.functorial_kernel_obstruction
+
+/-! ## `Lib.Topology.MappingTorus.RadialTranslation` (Noether complement B22) -/
+
+#check @MappingTorus.RadialTranslation.Radius
+#print axioms MappingTorus.RadialTranslation.Radius
+#check @MappingTorus.RadialTranslation.familyTranslation
+#print axioms MappingTorus.RadialTranslation.familyTranslation
+#check @MappingTorus.RadialTranslation.familyTranslation_point
+#print axioms MappingTorus.RadialTranslation.familyTranslation_point
+#check @MappingTorus.RadialTranslation.familyTranslation_radius
+#print axioms MappingTorus.RadialTranslation.familyTranslation_radius
+
+/-! ## `Lib.Topology.MappingTorus.RadialCap` (Noether complement B23) -/
+
+#check @RadialCap.Data
+#print axioms RadialCap.Data
+#check @RadialCap.cutoff_extension
+#print axioms RadialCap.cutoff_extension
+#check @RadialCap.Data.mk
+#print axioms RadialCap.Data.mk
+#check @RadialCap.Data.height
+#print axioms RadialCap.Data.height
+#check @RadialCap.Data.nonneg
+#print axioms RadialCap.Data.nonneg
+#check @RadialCap.Data.lt_one
+#print axioms RadialCap.Data.lt_one
+#check @RadialCap.Data.collar
+#print axioms RadialCap.Data.collar
+#check @RadialCap.Data.embedding
+#print axioms RadialCap.Data.embedding
+#check @RadialCap.Data.range_collar
+#print axioms RadialCap.Data.range_collar
+#check @RadialCap.Data.height_collar
+#print axioms RadialCap.Data.height_collar
+
+/-! ## `Lib.Topology.Gluing.TruncatedEnd` (Noether complement B25) -/
+
+#check @RadialCap.isClosed_truncated_end
+#print axioms RadialCap.isClosed_truncated_end
+
+/-! ## `Lib.Topology.Gluing.RadialRestriction` (Noether complement B26) -/
+
+#check @RadialCap.openPart
+#print axioms RadialCap.openPart
+#check @RadialCap.capPart
+#print axioms RadialCap.capPart
+#check @RadialCap.annulus
+#print axioms RadialCap.annulus
+#check @RadialCap.restrictedOpen
+#print axioms RadialCap.restrictedOpen
+#check @RadialCap.restrictedCap
+#print axioms RadialCap.restrictedCap
+#check @RadialCap.restrictedOpen_val
+#print axioms RadialCap.restrictedOpen_val
+#check @RadialCap.restrictedCap_val
+#print axioms RadialCap.restrictedCap_val
+#check @RadialCap.restrictionHomeomorph
+#print axioms RadialCap.restrictionHomeomorph
+#check @RadialCap.restrictionHomeomorph_values
+#print axioms RadialCap.restrictionHomeomorph_values
+
+/-! ## `Lib.Topology.Gluing.EqualWinding` (Noether complement B27) -/
+
+#check @RadialCap.equal_winding_gluing
+#print axioms RadialCap.equal_winding_gluing
+#check @RadialCap.equal_winding_piece_equations
+#print axioms RadialCap.equal_winding_piece_equations
+
+/-! ## `Lib.Topology.Algebra.AffineTranslationConjugacy` (Noether complement B28) -/
+
+#check @AffineTranslation.translationConjugacy
+#print axioms AffineTranslation.translationConjugacy
+#check @AffineTranslation.translationConjugacy_values
+#print axioms AffineTranslation.translationConjugacy_values
+#check @AffineTranslation.translationConjugacy_affine
+#print axioms AffineTranslation.translationConjugacy_affine
 #check @MarkedLatticeExtension.CentralQuotient
 #print axioms MarkedLatticeExtension.CentralQuotient
 #check @MarkedLatticeExtension.instGroupCentralQuotient
