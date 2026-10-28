@@ -23,6 +23,13 @@ receipt says N38–N46 were not implemented. The ledger records them as K4-owned
 `B61_CORE`; they are therefore implemented in that boundary, with their recorded signatures and
 representation bodies.
 
+Recertification of 2026-10-27 (ledger `8f816ce3…`, recert receipt §"K4: exact scope"): recorded in
+[SUPPLIER-SIGNATURES-2026-10-27.md](SUPPLIER-SIGNATURES-2026-10-27.md). The supplier-only boundaries
+B01, B05, B06, B09, B10, B11, B12, B33, B43, B44, B51, the rechecked B41 and B29's
+`EquivariantAffine.preciseSlices_of_proper`: 361 recorded declarations equal to the head source modulo
+whitespace and docstrings, 373 + 1 output names resolved by `#check @`, 0 differences, 0 retired
+K1/K3 names in K4 consumers, no Stage-5 return.
+
 ## Boundaries
 
 | Boundary | Commit | K4 outputs | Focused check | Axioms of the K4 outputs |

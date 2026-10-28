@@ -91,10 +91,11 @@ Brief `/home/goblin/seats/briefs/fix-stage6-algebra-K4.md`; ledger SHA-256
 | 4 | N13: `relationHomeomorph := Homeomorph.Quotient.congr b hb`; both smooth directions by `contMDiff_of_comp_surjective_localDiffeomorph` (I I I' / I' I' I); recorded imports (`ContMDiff.Descent`, `Homeomorph.Quotient`, `LocalDiffeomorph`); the branch-only private `contMDiff_descent` deleted; Lib + Center + both audits green, the four outputs ⊆ [propext, Classical.choice, Quot.sound] | 4061cf4f |
 | 5 | binders: N18 `signed_crt` minus `hm hr`; N23 `cutoff_extension` minus `r₀ r₁ her hrr hr1 hone`; N25 `isClosed_truncated_end` minus `hrho1 hr`; N26 `restrictionHomeomorph` with its full `{A}[CompactSpace A]{O}[T2Space O]{C}` context; N28 `translationConjugacy` with its full `{U}{E}[AddCommGroup E][TopologicalSpace E][IsTopologicalAddGroup E]` context; N26's truncated-end call and N27's cutoff call updated (N27 keeps `hone` on [1/2,3/4] for the square); `#check` of all eight against the records; Lib + Center + both audits green, ⊆ [propext, Classical.choice, Quot.sound] | bc175f6f |
 | 6 | N48 `residue_orbit` through `ZMod.signed_bezout_normalizer 3 4 (-1) 1 a b` and `(ZMod.signed_crt 3 4 _ 0 0).2`; N66 `nilpotent_values` through `native_primitive_inverse.1` (`Nilpotents` imports `CoreInverse`), the branch-only private `apply_basis'`/`range_n'` deleted; Center + Center audit green, ⊆ [propext, Classical.choice, Quot.sound] | 242fad3c |
-| 7 | N29 `base_geometry`: precise slices from K3 `EquivariantAffine.preciseSlices_of_proper` (discrete topology on Γ, `ProperSMul` by `properlyDiscontinuousSMul_iff_properSMul.mp inferInstance`); the branch-only private `preciseSlices_of_properlyDiscontinuous` deleted; other conjuncts unchanged; Center + audit green, ⊆ [propext, Classical.choice, Quot.sound] | ITEM7 |
+| 7 | N29 `base_geometry`: precise slices from K3 `EquivariantAffine.preciseSlices_of_proper` (discrete topology on Γ, `ProperSMul` by `properlyDiscontinuousSMul_iff_properSMul.mp inferInstance`); the branch-only private `preciseSlices_of_properlyDiscontinuous` deleted; other conjuncts unchanged; Center + audit green, ⊆ [propext, Classical.choice, Quot.sound] | 8cf64083 |
+| 8 | recert scope B01 B05 B06 B09 B10 B11 B12 B33 B43 B44 B51 + B41 + B29's `preciseSlices_of_proper`: 361 record declarations = head source (whitespace/docstrings aside), 373+1 names `#check`ed, 0 differences, no retired K1/K3 name in K4 consumers; `SUPPLIER-SIGNATURES-2026-10-27.md` | ITEM8 |
 
 ## In progress
-- amendment items 8–10 (see the table above).
+- amendment items 9–10 (see the table above).
 
 ## Next
 - Nothing for this packet. Final checks recorded in the receipt (`ALGEBRA-K4-STAGE6.md`, section
