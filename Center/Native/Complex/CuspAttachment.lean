@@ -293,18 +293,6 @@ def nativePeriodicFan : PeriodicFan 2 NativeFanIndex where
     congr 1
     simp [ToricCap.shift]
 
-/-- The fan of the native periodic fan is the native fan. -/
-theorem nativePeriodicFan_fan : nativePeriodicFan.fan=nativeSmoothFan := rfl
-
-/-- The height-one condition of the native periodic fan. -/
-theorem nativePeriodicFan_heightOne : nativePeriodicFan.heightOne=nativeFanHeightOne := rfl
-
-/-- The block of the native periodic fan is `B₀`. -/
-theorem nativePeriodicFan_block : nativePeriodicFan.block=Center.Native.B₀ := rfl
-
-/-- The shears of the native periodic fan are the native shears. -/
-theorem nativePeriodicFan_shears : nativePeriodicFan.shears=nativeFanShears := rfl
-
 end Center.Native.Complex.CuspFilling
 end
 end
@@ -658,9 +646,6 @@ private theorem annulusIncl_open (r : Set.Ioo (0:ℝ) δ) : IsOpenEmbedding (ann
     · intro x y h; exact Subtype.ext (congrArg (fun z : Center.Native.Collar => z.val) h)
     · exact isOpen_Ioo.isOpenMap_subtype_val.codRestrict _
   exact (IsOpenEmbedding.of_comp_iff _ (endBase_open δ)).mp (IsOpenEmbedding.id.prodMap h)
-
-private theorem annulusEmbedding_eq (r : Set.Ioo (0:ℝ) δ) (q : NativeBoundaryAnnulus (annulusAt hδ1 hρ r)) :
-    nativeAnnularEmbedding (annulusAt hδ1 hρ r) q = endMap (annulusIncl hδ1 hρ r q).val := rfl
 
 /-- The open annulus around `r` in the open center. -/
 private def annulusOpen (r : Set.Ioo (0:ℝ) δ) : TopologicalSpace.Opens Center.Native.OpenCenter :=
@@ -1501,12 +1486,12 @@ section Construction
 variable (c : ℂ) (hc : AdmissibleConstant c)
 
 /-- The holomorphic cusp chart of the compact base. -/
-def cuspChart : OpenPartialHomeomorph Center.Native.CompactBase ℂ :=
+private def cuspChart : OpenPartialHomeomorph Center.Native.CompactBase ℂ :=
   Classical.choose compactBase_compatibility.2.2
 
 /-- The cusp chart is holomorphic with holomorphic inverse, sends the cusp to `0`, and is the
 cusp exponential on high orbits. -/
-theorem cuspChart_spec :
+private theorem cuspChart_spec :
     Center.Native.cuspPoint ∈ cuspChart.source ∧ cuspChart Center.Native.cuspPoint=0 ∧
       HolOn compactBaseAtlas.charts complexCharts cuspChart cuspChart.source ∧
       HolOn complexCharts compactBaseAtlas.charts cuspChart.symm cuspChart.target ∧
@@ -1519,13 +1504,13 @@ theorem cuspChart_spec :
 def cuspChartHeight : ℝ := max (Classical.choose cuspChart_spec.2.2.2.2) 1
 
 /-- Above the chart height the cusp chart is the cusp exponential. -/
-theorem cuspChartHeight_spec (z : UpperHalfPlane) (hz : cuspChartHeight < (cuspParameter z).im) :
+private theorem cuspChartHeight_spec (z : UpperHalfPlane) (hz : cuspChartHeight < (cuspParameter z).im) :
     (Center.Native.baseMk z : Center.Native.CompactBase) ∈ cuspChart.source ∧
       cuspChart (Center.Native.baseMk z)=cuspExponential z :=
   Classical.choose_spec cuspChart_spec.2.2.2.2 z ((le_max_left _ _).trans_lt hz)
 
 /-- The chart height is at least one. -/
-theorem one_le_cuspChartHeight : 1 ≤ cuspChartHeight := le_max_right _ _
+private theorem one_le_cuspChartHeight : 1 ≤ cuspChartHeight := le_max_right _ _
 
 /-- The cusp chart maps a punctured neighbourhood of the cusp onto the disc of radius
 `exp (-2π T)` for `T ≥` its height. -/
@@ -1601,7 +1586,7 @@ variable (c : ℂ) (hc : AdmissibleConstant c) {r₀ : ℝ} (hr₀ : 0 < r₀)
   (A : FillingData nativePeriodicFan (nativeCorrection c hc r₀ hr₀ hr₀D) ρ hρ 1)
 
 /-- The corrected filling of the attachment, at parameter one of the filling family. -/
-def attachmentFilling : C5CorrectedFilling c hc :=
+private def attachmentFilling : C5CorrectedFilling c hc :=
   nativeFilling c hc r₀ hr₀ hr₀D ρ hρ hρ0 hρr 1 A one_mem_Icc_one
 
 include hρY in

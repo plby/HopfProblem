@@ -58,4 +58,3 @@ theorem native_meromorphic_algebraic_dimension {c : ℂ} {hc : AdmissibleConstan
     (nativeSphereMap_holomorphic_nonconstant D).1 (nativeSphereMap_holomorphic_nonconstant D).2
 end Center.Native.Complex.CuspFilling
 end
-

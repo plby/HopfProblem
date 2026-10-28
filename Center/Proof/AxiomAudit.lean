@@ -5316,36 +5316,18 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_attachment_exists
 #check @Center.Native.Complex.CuspFilling.nativePeriodicFan
 #print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan
-#check @Center.Native.Complex.CuspFilling.nativePeriodicFan_fan
-#print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan_fan
-#check @Center.Native.Complex.CuspFilling.nativePeriodicFan_heightOne
-#print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan_heightOne
-#check @Center.Native.Complex.CuspFilling.nativePeriodicFan_block
-#print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan_block
-#check @Center.Native.Complex.CuspFilling.nativePeriodicFan_shears
-#print axioms Center.Native.Complex.CuspFilling.nativePeriodicFan_shears
 #check @Center.Native.Complex.CuspFilling.nativeCorrection
 #print axioms Center.Native.Complex.CuspFilling.nativeCorrection
 #check @Center.Native.Complex.CuspFilling.nativeFilling
 #print axioms Center.Native.Complex.CuspFilling.nativeFilling
 #check @Center.Native.Complex.CuspFilling.nativeFilling_punctured
 #print axioms Center.Native.Complex.CuspFilling.nativeFilling_punctured
-#check @Center.Native.Complex.CuspFilling.cuspChart
-#print axioms Center.Native.Complex.CuspFilling.cuspChart
-#check @Center.Native.Complex.CuspFilling.cuspChart_spec
-#print axioms Center.Native.Complex.CuspFilling.cuspChart_spec
 #check @Center.Native.Complex.CuspFilling.cuspChartHeight
 #print axioms Center.Native.Complex.CuspFilling.cuspChartHeight
-#check @Center.Native.Complex.CuspFilling.cuspChartHeight_spec
-#print axioms Center.Native.Complex.CuspFilling.cuspChartHeight_spec
-#check @Center.Native.Complex.CuspFilling.one_le_cuspChartHeight
-#print axioms Center.Native.Complex.CuspFilling.one_le_cuspChartHeight
 #check @Center.Native.Complex.CuspFilling.attachmentRadius
 #print axioms Center.Native.Complex.CuspFilling.attachmentRadius
 #check @Center.Native.Complex.CuspFilling.attachmentRadius_spec
 #print axioms Center.Native.Complex.CuspFilling.attachmentRadius_spec
-#check @Center.Native.Complex.CuspFilling.attachmentFilling
-#print axioms Center.Native.Complex.CuspFilling.attachmentFilling
 #check @Center.Native.Complex.CuspFilling.nativeAttachmentOf
 #print axioms Center.Native.Complex.CuspFilling.nativeAttachmentOf
 #check @Center.Native.Complex.nativeRealRay

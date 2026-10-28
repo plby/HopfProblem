@@ -32,4 +32,3 @@ theorem native_completion_compact_connected {c : ℂ} {hc : AdmissibleConstant c
   rw [D.attachment.projection_zero y hy]
   exact OnePoint.coe_ne_infty _
 end Center.Native.Complex.CuspFilling
-
