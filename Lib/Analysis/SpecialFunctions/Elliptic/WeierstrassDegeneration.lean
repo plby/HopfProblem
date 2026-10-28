@@ -1,7 +1,6 @@
 module
 public import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
 public import Lib.Analysis.SpecialFunctions.JacobiTheta.Product
-public import Mathlib.Analysis.Complex.Liouville
 public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
 public import Mathlib.NumberTheory.ZetaValues
