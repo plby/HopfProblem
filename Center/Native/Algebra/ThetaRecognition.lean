@@ -16,6 +16,8 @@ import Lib.Geometry.Complex.Cusp.Minimum
 import Lib.LinearAlgebra.ColumnKernel
 import Lib.Analysis.SpecialFunctions.JacobiTheta.Modular
 import Lib.Geometry.Complex.Surface.Compact
+import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassDegeneration
+import Lib.Analysis.SpecialFunctions.Elliptic.WeierstrassVariation
 
 /-!
 # Theta recognition of the native period functions
@@ -1571,6 +1573,192 @@ theorem cusp_sine_ne_zero (D : AffineCuspData) : Complex.sin (Real.pi*D.m 0) ≠
   apply hK
   rw [← h0, cuspPhi, hs]
   simp
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- The Weierstrass function of the native lattice `ℤ + t ℤ` evaluated at the first affine
+function. -/
+def weightTwo (z : UpperHalfPlane) : ℂ := Elliptic.unitWeierstrass (firstAffine z) (period z)
+
+/-- A function on the upper half-plane whose composite with `ofComplex` is analytic at every
+point is holomorphic for the native atlas. -/
+private theorem hol_of_analytic (f : UpperHalfPlane → ℂ)
+    (hf : ∀ z : UpperHalfPlane, AnalyticAt ℂ (fun w : ℂ => f (UpperHalfPlane.ofComplex w)) (z : ℂ)) :
+    NativeHol f := fun z => UpperHalfPlane.contMDiffAt_iff.mpr (hf z).contDiffAt
+
+/-- The pair `(1, T)` is linearly independent over `ℝ` when `T` is not real. -/
+private theorem independent_one (T : ℂ) (hT : T.im ≠ 0) : Elliptic.independentPeriods (1, T) := by
+  change LinearIndependent ℝ ![(1 : ℂ), T]
+  rw [LinearIndependent.pair_iff]
+  intro s r h
+  have him := congrArg Complex.im h
+  simp only [Complex.real_smul, Complex.add_im, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.one_im, Complex.one_re, Complex.zero_im, mul_zero, zero_mul,
+    add_zero, zero_add] at him
+  have hr : r = 0 := by
+    rcases mul_eq_zero.mp him with h' | h'
+    · exact h'
+    · exact absurd h' hT
+  subst hr
+  simp only [zero_smul, add_zero, Complex.real_smul, mul_one] at h
+  exact ⟨by exact_mod_cast h, rfl⟩
+
+/-- Rescaling the variable and changing the lattice basis by an integral equivalence. -/
+private theorem weierstrass_reindex (ω ω' : ℂ × ℂ) (a x : ℂ) (e : ℤ × ℤ ≃ ℤ × ℤ)
+    (he : ∀ n, Elliptic.latticePoint ω' n = a * Elliptic.latticePoint ω (e n)) :
+    Elliptic.weierstrass ω' (a*x) = a^(-2 : ℤ) * Elliptic.weierstrass ω x := by
+  unfold Elliptic.weierstrass
+  rw [← e.tsum_eq (Elliptic.summand ω x), ← tsum_mul_left]
+  refine tsum_congr fun n => ?_
+  simp only [Elliptic.summand, he n]
+  rw [← mul_sub]
+  simp only [one_div, mul_pow, mul_inv, zpow_neg, zpow_ofNat]
+  ring
+
+private def reindexA : ℤ × ℤ ≃ ℤ × ℤ where
+  toFun n := (-n.2, n.1+n.2)
+  invFun n := (n.1+n.2, -n.1)
+  left_inv n := by ext <;> simp
+  right_inv n := by ext <;> simp
+
+private def reindexB : ℤ × ℤ ≃ ℤ × ℤ where
+  toFun n := (-n.2, n.1)
+  invFun n := (n.2, -n.1)
+  left_inv n := by ext <;> simp
+  right_inv n := by ext <;> simp
+
+private def reindexShift (k : ℤ) : ℤ × ℤ ≃ ℤ × ℤ where
+  toFun n := (n.1+k*n.2, n.2)
+  invFun n := (n.1-k*n.2, n.2)
+  left_inv n := by ext <;> simp
+  right_inv n := by ext <;> simp
+
+private def reindexNeg : ℤ × ℤ ≃ ℤ × ℤ where
+  toFun n := (n.1, -n.2)
+  invFun n := (n.1, -n.2)
+  left_inv n := by ext <;> simp
+  right_inv n := by ext <;> simp
+
+/-- The unit Weierstrass function depends on the period only through its lattice: it is
+unchanged under `T ↦ T + k`. -/
+private theorem unitWeierstrass_add_int (x T : ℂ) (k : ℤ) :
+    Elliptic.unitWeierstrass x (T + k) = Elliptic.unitWeierstrass x T := by
+  have h := weierstrass_reindex (1, T) (1, T + k) 1 x (reindexShift k) fun n => by
+    simp only [Elliptic.latticePoint, reindexShift, Equiv.coe_fn_mk]; push_cast; ring
+  simpa [Elliptic.unitWeierstrass] using h
+
+/-- The unit Weierstrass function is unchanged under `T ↦ -T`. -/
+private theorem unitWeierstrass_neg_period (x T : ℂ) :
+    Elliptic.unitWeierstrass x (-T) = Elliptic.unitWeierstrass x T := by
+  have h := weierstrass_reindex (1, T) (1, -T) 1 x reindexNeg fun n => by
+    simp only [Elliptic.latticePoint, reindexNeg, Equiv.coe_fn_mk]; push_cast; ring
+  simpa [Elliptic.unitWeierstrass] using h
+
+/-- The unit Weierstrass function is even. -/
+private theorem unitWeierstrass_neg (x T : ℂ) :
+    Elliptic.unitWeierstrass (-x) T = Elliptic.unitWeierstrass x T := by
+  have h := weierstrass_reindex (1, T) (1, T) (-1) x (Equiv.neg (ℤ × ℤ)) fun n => by
+    simp only [Elliptic.latticePoint, Equiv.neg_apply, Prod.fst_neg, Prod.snd_neg]; push_cast; ring
+  simpa [Elliptic.unitWeierstrass] using h
+
+private theorem mem_lattice_iff (T : ℂ) (hT : T.im ≠ 0) (x : ℂ) :
+    x ∈ (⟨1, T, independent_one T hT⟩ : PeriodPair).lattice ↔ x ∈ JacobiTheta.unitLattice T := by
+  rw [PeriodPair.mem_lattice]
+  constructor
+  · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [← h]; ring⟩
+  · rintro ⟨m, n, h⟩; exact ⟨m, n, by rw [h]; ring⟩
+
+/-- Off the lattice, the unit Weierstrass function is periodic under the two periods. -/
+private theorem unitWeierstrass_periodic (x T : ℂ) (hT : T.im ≠ 0)
+    (hx : x ∉ JacobiTheta.unitLattice T) (m n : ℤ) :
+    Elliptic.unitWeierstrass (x + (m + n*T)) T = Elliptic.unitWeierstrass x T := by
+  set L : PeriodPair := ⟨1, T, independent_one T hT⟩
+  have hxL : x ∉ L.lattice := fun h => hx ((mem_lattice_iff T hT x).mp h)
+  have hl : (m : ℂ) + n*T ∈ L.lattice := (mem_lattice_iff T hT _).mpr ⟨m, n, rfl⟩
+  have hxl : x + (m + n*T) ∉ L.lattice := by
+    intro h
+    apply hxL
+    have := L.lattice.sub_mem h hl
+    simpa using this
+  have e1 := Elliptic.weierstrass_eq L x hxL
+  have e2 := Elliptic.weierstrass_eq L (x + (m + n*T)) hxl
+  have hp := Elliptic.weierstrass_periodic L x hxL ⟨_, hl⟩
+  unfold Elliptic.unitWeierstrass
+  change Elliptic.weierstrass (L.ω₁, L.ω₂) _ = Elliptic.weierstrass (L.ω₁, L.ω₂) _
+  rw [e1, e2]
+  exact hp
+
+/-- The native weight-two function is holomorphic. -/
+theorem weightTwo_holomorphic : NativeHol weightTwo := by
+  apply hol_of_analytic
+  intro z
+  have ht := hol_analytic period scalar_input.1 z
+  have hu := hol_analytic firstAffine affine_input.1.1 z
+  have hreg : (((1 : ℂ), period z), firstAffine z) ∈ Elliptic.regularPairs := by
+    refine ⟨independent_one _ (scalar_input.2.1 z).ne, fun n h => ?_⟩
+    apply (native_lattice_avoidance z).1
+    exact ⟨n.1, n.2, by simp only at h; rw [h]; simp [Elliptic.latticePoint]⟩
+  have hΦ := Elliptic.weierstrass_joint_analytic _ hreg
+  have hγ : AnalyticAt ℂ (fun w : ℂ => (((1 : ℂ), period (UpperHalfPlane.ofComplex w)),
+      firstAffine (UpperHalfPlane.ofComplex w))) (z : ℂ) :=
+    (analyticAt_const.prod ht).prod hu
+  have hγz : (((1 : ℂ), period (UpperHalfPlane.ofComplex (z : ℂ))),
+      firstAffine (UpperHalfPlane.ofComplex (z : ℂ))) = (((1 : ℂ), period z), firstAffine z) := by
+    rw [UpperHalfPlane.ofComplex_apply]
+  have hc := AnalyticAt.comp_of_eq hΦ hγ hγz
+  exact hc
+
+/-- Weight-two transformation of the native Weierstrass function under the two generators. -/
+theorem weightTwo_generator_laws (z : UpperHalfPlane) :
+    weightTwo (Center.Native.a₁ • z) = period z^2*weightTwo z ∧
+    weightTwo (Center.Native.a₂ • z) = period z^2*weightTwo z := by
+  have ht0 : period z ≠ 0 := period_ne_zero z
+  have him : (period z).im ≠ 0 := (scalar_input.2.1 z).ne
+  have hx := (native_lattice_avoidance z).1
+  have hlaw := affine_laws z
+  have hinv : ((period z)⁻¹)^(-2 : ℤ) = period z^2 := by
+    rw [zpow_neg, inv_zpow, inv_inv, zpow_ofNat]
+  constructor
+  · unfold weightTwo
+    rw [hlaw.1, scalar_input.2.2.2.1 z]
+    have e := weierstrass_reindex (1, period z) (1, (period z - 1)/period z) (period z)⁻¹
+      (1 - firstAffine z) reindexA fun n => by
+        simp only [Elliptic.latticePoint, reindexA, Equiv.coe_fn_mk]; push_cast; field_simp; ring
+    unfold Elliptic.unitWeierstrass at *
+    rw [show (1 - firstAffine z)/period z = (period z)⁻¹ * (1 - firstAffine z) by ring, e, hinv]
+    congr 1
+    have h1 := unitWeierstrass_neg (1 - firstAffine z) (period z)
+    have h2 := unitWeierstrass_periodic (firstAffine z + (-1 : ℤ)) (period z) him (by
+      intro hm; apply hx
+      obtain ⟨m, n, hmn⟩ := hm
+      exact ⟨m+1, n, by push_cast at hmn ⊢; linear_combination hmn⟩) 1 0
+    unfold Elliptic.unitWeierstrass at h1 h2
+    rw [← h1]
+    push_cast at h2
+    rw [show -(1 - firstAffine z) = firstAffine z + -1 by ring, ← h2]
+    congr 1; ring
+  · unfold weightTwo
+    rw [hlaw.2.1, scalar_input.2.2.2.2 z]
+    have e := weierstrass_reindex (1, period z) (1, -1/period z) (period z)⁻¹
+      (period z + firstAffine z) reindexB fun n => by
+        simp only [Elliptic.latticePoint, reindexB, Equiv.coe_fn_mk]; push_cast; field_simp; ring
+    unfold Elliptic.unitWeierstrass at *
+    rw [show 1 + firstAffine z/period z = (period z)⁻¹ * (period z + firstAffine z) by
+      field_simp, e, hinv]
+    congr 1
+    have h2 := unitWeierstrass_periodic (firstAffine z) (period z) him hx 0 1
+    unfold Elliptic.unitWeierstrass at h2
+    push_cast at h2
+    rw [← h2]
+    congr 1; ring
 
 end Center.Native.ThetaRecognition
 

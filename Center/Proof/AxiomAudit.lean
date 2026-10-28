@@ -4963,3 +4963,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.native_lattice_avoidance
 #check @Center.Native.ThetaRecognition.cusp_sine_ne_zero
 #print axioms Center.Native.ThetaRecognition.cusp_sine_ne_zero
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N39) -/
+#check @Center.Native.ThetaRecognition.weightTwo
+#print axioms Center.Native.ThetaRecognition.weightTwo
+#check @Center.Native.ThetaRecognition.weightTwo_holomorphic
+#print axioms Center.Native.ThetaRecognition.weightTwo_holomorphic
+#check @Center.Native.ThetaRecognition.weightTwo_generator_laws
+#print axioms Center.Native.ThetaRecognition.weightTwo_generator_laws
