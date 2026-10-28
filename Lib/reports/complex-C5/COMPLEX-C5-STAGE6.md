@@ -3311,3 +3311,40 @@ unchanged (103200 / 0 / 0) since it does not consume the new realization.
 Model: Claude Opus 5.5; effort: high. Several sub-proofs were written by Claude Opus subagents in
 scratch (the native periodic fan, the end identification, the cusp toric restriction, the
 zero-correction identification, the completed comparison) and integrated and checked here.
+
+## Review fixes 2026-10-30 (C5 tail) and the endpoint application
+
+Fix seat on `seat/stage6-complex-C5-5` from `74fdc51f`, after the zero-context review
+`/home/goblin/s6-notes/review/stage6-complex-C5-5-FABLE-REVIEW.md` (MERGEABLE WITH FIXES: F1 medium,
+F2–F5 low). Contract: the recertified ledger `8e430113…`; no recorded statement changed.
+
+### For the ledger (review fixes; no decision taken)
+
+- **N15 `holomorphic_attachment` is unconsumed.** Its chart hypotheses (`hU : U = pX⁻¹ e.source`,
+  `hehol`, `heinv` for a base chart `e` whose source is exactly the horoball region over
+  `U = nativeEndOpen A.radius`) cannot be met for an arbitrary `A : NativeAttachment c hc`: the landed
+  `compactBase_compatibility` gives the cusp exponential as a chart only above some height, while
+  N16's `completionAtlas` is recorded for arbitrary `A`. The theorem is true and landed, only
+  unconsumed; its "consumer: N16" line is stale. Proposal (review §6 rank 2): a chart-free N15 keeping
+  `hX`, `hV`, `hover` and concluding `T2 ∧ SecondCountable ∧ ∃ A, Hol inl ∧ Hol inr ∧ Hol (lift)`,
+  proved by the body of `completionAtlas`/`completionAtlas_spec` moved to Lib (FREE); N16 then a
+  one-line application.
+- **Two native periodic fans after the merge.** C5's `nativePeriodicFan` (`CuspAttachment.lean`,
+  `block := B₀`, forced by its `shears` field being the landed `nativeFanShears : ShearInvariantFan
+  nativeSmoothFan B₀`; its corrected action at parameter one is proved equal to the landed
+  `nativeFilledToricAction`) and C6's `signedNativePeriodicFan` (`Center/Native/Complex/PeriodicFan.lean`
+  on `center/native`, `block := −B₀`, private `signedShears`) are both legitimate and will coexist.
+  Which one survives, and the re-pointing of the other lane's consumers, is a C5/C6 ledger decision,
+  not a sign question (review §6 rank 3: the `B₀` choice is the smaller total, since with `−B₀` the
+  relabelling `ℓ ↦ −ℓ` is still needed for the correction).
+- **`realPeriod_field`** (K5's public addition to `Lib/Geometry/Complex/Cusp/RelativeDeformation.lean`
+  on `center/native`, line 1337; not on this branch): to be recorded as a public N20 helper in the C5
+  ledger's N20 record. This branch does not touch that file, so it merges cleanly.
+- **Review §6 ranks** (one line each):
+  1. The bare endpoint from N31 directly: `mathoverflow_1973_of_native P` applied to
+     `Classical.choice native_analytic_realization` — done below as item 6.
+  2. N15 without the chart (above).
+  3. One periodic fan (above).
+  4. Drop N39's `∃ H` conjunct (N28 restated; the only Lean warning of the tail) — statement only.
+  5. State `nativeAttachmentOf`'s radius bound existentially and make `cuspChartHeight` private —
+     statement only.

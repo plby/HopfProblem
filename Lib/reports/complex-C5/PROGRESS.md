@@ -244,15 +244,17 @@ all earlier "Next" lists.
   private copies deleted; the composition lemma is `hol_comp`, not `Hol.comp`, because a
   `Hol.comp` would capture the dot notation `h.comp` used on `Hol` terms at 28 sites): `a36d8ec8`.
 - Item 4 (F4 blank-line runs in `CuspAttachment.lean` and `FilledCuspComparison.lean`; F5 receipt
-  note on the Unused `maxHeartbeats` options): this commit.
+  note on the Unused `maxHeartbeats` options): `a48ded46`.
+- Item 5 (receipt "For the ledger (review fixes)": N15 unconsumed, two periodic fans, `realPeriod_field`,
+  review §6 ranks): this commit.
 
 ### In progress
 
-- Item 5 (ledger notes).
+- Item 6 (native endpoint application in `W4W1/NativeCircuit.lean`).
 
 ### Next
 
-- Items 6, 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
+- Items 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
 
 ### Blocked
 
