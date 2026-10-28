@@ -1769,6 +1769,163 @@ open Set Filter Topology
 open scoped BigOperators Matrix
 set_option autoImplicit false
 namespace Center.Native.ThetaRecognition
+open Center.Native.Complex
+
+/-- The native weight-two function is invariant under the positive peripheral generator. -/
+theorem weightTwo_peripheral (z : UpperHalfPlane) : weightTwo (Center.Native.a₀ • z) = weightTwo z := by
+  obtain ⟨h1, h2, -⟩ := native_peripheral 0 z
+  unfold weightTwo
+  rw [h1, h2]
+  have := unitWeierstrass_add_int (firstAffine z) (period z) (-1)
+  push_cast at this
+  rw [← this, sub_eq_add_neg]
+
+private theorem qParam_one_add (s : ℂ) :
+    Function.Periodic.qParam 1 (s + 1) = Function.Periodic.qParam 1 s := by
+  unfold Function.Periodic.qParam
+  rw [show 2 * (Real.pi : ℂ) * Complex.I * (s + 1) / ((1 : ℝ) : ℂ) =
+    2 * Real.pi * Complex.I * s / ((1 : ℝ) : ℂ) + 2 * Real.pi * Complex.I by push_cast; ring,
+    Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
+
+private theorem qParam_one_eq (s : ℂ) :
+    Function.Periodic.qParam 1 s = Complex.exp (2*Real.pi*Complex.I*s) := by
+  unfold Function.Periodic.qParam; push_cast; rw [div_one]
+
+/-- The native weight-two function is an analytic function of the cusp exponential near the
+cusp, with value `π² / sin² (π m(0)) - π² / 3` at the cusp. -/
+theorem weightTwo_cusp (D : AffineCuspData) : ∃ W : ℂ → ℂ, AnalyticAt ℂ W 0 ∧
+    W 0 = (Real.pi : ℂ)^2/Complex.sin (Real.pi*D.m 0)^2-(Real.pi : ℂ)^2/3 ∧
+    ∃ Y : ℝ, ∀ z, Y < (cuspParameter z).im → weightTwo z = W (cuspExponential z) := by
+  set 𝕢 := Function.Periodic.qParam 1 with h𝕢
+  have h0 : (0 : ℂ) ∈ Metric.ball (0 : ℂ) D.radius := Metric.mem_ball_self D.radius_pos
+  have hmA : AnalyticAt ℂ D.m 0 := D.m_analytic 0 h0
+  have hhA : AnalyticAt ℂ D.h 0 := D.h_analytic 0 h0
+  have hs0 := cusp_sine_ne_zero D
+  -- a compact neighbourhood of `m(0)` without integers
+  obtain ⟨ε, hε, hεs⟩ := Metric.eventually_nhds_iff_ball.mp
+    (((Complex.continuous_sin.comp (continuous_const.mul continuous_id)).continuousAt
+      (x := D.m 0)).eventually_ne hs0)
+  set K := Metric.closedBall (D.m 0) (ε/2)
+  have hKc : IsCompact K := isCompact_closedBall _ _
+  have hKs : ∀ x ∈ K, Complex.sin (Real.pi*x) ≠ 0 := fun x hx =>
+    hεs x (Metric.closedBall_subset_ball (by linarith) hx)
+  have hKZ : ∀ x ∈ K, ∀ n : ℤ, x ≠ n := by
+    intro x hx n hn
+    apply hKs x hx
+    rw [hn, mul_comm]
+    exact Complex.sin_int_mul_pi n
+  obtain ⟨⟨Y₁, hY₁⟩, hconv, ⟨Y₂, C, hbd⟩⟩ := Elliptic.weierstrass_uniform_degeneration K hKc hKZ
+  -- the cusp germs are in range near the cusp
+  obtain ⟨ρ₁, hρ₁, hρ₁m⟩ := Metric.eventually_nhds_iff_ball.mp
+    ((hmA.continuousAt.eventually (Metric.closedBall_mem_nhds (D.m 0) (by linarith : (0:ℝ) < ε/2))).and
+      ((hhA.continuousAt.eventually (Metric.ball_mem_nhds (D.h 0) one_pos)).and
+        (Metric.ball_mem_nhds (0 : ℂ) D.radius_pos)))
+  set B := ‖D.h 0‖ + 1
+  set f : ℂ → ℂ := fun s => Elliptic.unitWeierstrass (D.m (𝕢 s)) (s - D.h (𝕢 s)) with hf
+  have hper : Function.Periodic f 1 := by
+    intro s
+    simp only [hf]
+    have hq1 : 𝕢 (s+1) = 𝕢 s := by rw [h𝕢]; exact qParam_one_add s
+    rw [hq1, show s + 1 - D.h (𝕢 s) = (s - D.h (𝕢 s)) + ((1 : ℤ) : ℂ) by
+      push_cast; ring, unitWeierstrass_add_int]
+  -- eventually near the cusp
+  have hq : Tendsto 𝕢 (comap Complex.im atTop) (𝓝 0) :=
+    (Function.Periodic.qParam_tendsto one_pos).mono_right nhdsWithin_le_nhds
+  have hsmall : ∀ᶠ s in comap Complex.im atTop, 𝕢 s ∈ Metric.ball (0 : ℂ) ρ₁ :=
+    hq.eventually (Metric.ball_mem_nhds 0 hρ₁)
+  have hhigh : ∀ A : ℝ, ∀ᶠ s in comap Complex.im atTop, A < s.im := fun A =>
+    Filter.tendsto_comap.eventually (eventually_gt_atTop A)
+  have hTim : ∀ s : ℂ, 𝕢 s ∈ Metric.ball (0 : ℂ) ρ₁ → s.im - B ≤ (s - D.h (𝕢 s)).im := by
+    intro s hs
+    have h1 := (hρ₁m _ hs).2.1
+    rw [dist_eq_norm] at h1
+    have : (D.h (𝕢 s)).im ≤ B := by
+      calc (D.h (𝕢 s)).im ≤ ‖D.h (𝕢 s)‖ := Complex.im_le_norm _
+        _ ≤ ‖D.h (𝕢 s) - D.h 0‖ + ‖D.h 0‖ := norm_le_norm_sub_add _ _
+        _ ≤ B := by simp only [B]; linarith
+    simp only [Complex.sub_im]; linarith
+  have hhol : ∀ᶠ s in comap Complex.im atTop, DifferentiableAt ℂ f s := by
+    filter_upwards [hsmall, hhigh (max Y₁ 0 + B)] with s hs hsY
+    have hT := hTim s hs
+    have hTpos : max Y₁ 0 < (s - D.h (𝕢 s)).im := by linarith
+    have hmK : D.m (𝕢 s) ∈ K := (hρ₁m _ hs).1
+    have hreg : (((1 : ℂ), s - D.h (𝕢 s)), D.m (𝕢 s)) ∈ Elliptic.regularPairs := by
+      refine ⟨independent_one _ (by linarith [le_max_right Y₁ 0]), fun n hn => ?_⟩
+      apply hY₁ _ (lt_of_le_of_lt (le_max_left _ _) hTpos) _ hmK
+      exact ⟨n.1, n.2, by simp only at hn; rw [hn]; simp [Elliptic.latticePoint]⟩
+    have hqA : AnalyticAt ℂ 𝕢 s := by
+      rw [h𝕢]; unfold Function.Periodic.qParam; fun_prop
+    have hball := (hρ₁m _ hs).2.2
+    have hmA' : AnalyticAt ℂ (fun s => D.m (𝕢 s)) s :=
+      (D.m_analytic _ hball).comp hqA
+    have hhA' : AnalyticAt ℂ (fun s => D.h (𝕢 s)) s :=
+      (D.h_analytic _ hball).comp hqA
+    have hγ : AnalyticAt ℂ (fun s : ℂ => (((1 : ℂ), s - D.h (𝕢 s)), D.m (𝕢 s))) s :=
+      (analyticAt_const.prod (analyticAt_id.sub hhA')).prod hmA'
+    exact (AnalyticAt.comp_of_eq (Elliptic.weierstrass_joint_analytic _ hreg) hγ rfl).differentiableAt
+  have hbdd : BoundedAtFilter (comap Complex.im atTop) f := by
+    refine Asymptotics.IsBigO.of_bound C ?_
+    filter_upwards [hsmall, hhigh (Y₂ + B)] with s hs hsY
+    have hT := hTim s hs
+    have := hbd _ (by linarith) _ (hρ₁m _ hs).1
+    simpa [f] using this
+  set W := Function.Periodic.cuspFunction 1 f
+  have hW0 : DifferentiableAt ℂ W 0 :=
+    Function.Periodic.differentiableAt_cuspFunction_zero one_pos hper hhol hbdd
+  have hWne := Function.Periodic.eventually_differentiableAt_cuspFunction_nhds_ne_zero one_pos
+    hper hhol
+  have hWa : AnalyticAt ℂ W 0 := by
+    apply Complex.analyticAt_iff_eventually_differentiableAt.mpr
+    filter_upwards [eventually_nhdsWithin_iff.mp hWne] with q hq
+    by_cases hq0 : q = 0
+    · rw [hq0]; exact hW0
+    · exact hq hq0
+  refine ⟨W, hWa, ?_, D.height, fun z hz => ?_⟩
+  · -- the value at the cusp
+    have hlim := Function.Periodic.tendsto_at_I_inf one_pos hper hhol hbdd
+    have hne : (comap Complex.im atTop).NeBot :=
+      Filter.NeBot.comap_of_surj atTop_neBot fun r => ⟨r * Complex.I, by simp⟩
+    set g : ℂ → ℂ := fun x => (Real.pi : ℂ)^2/Complex.sin (Real.pi*x)^2-(Real.pi : ℂ)^2/3
+    have hgc : ContinuousAt g (D.m 0) := by
+      have hs : ContinuousAt (fun x : ℂ => Complex.sin (Real.pi*x)) (D.m 0) := by fun_prop
+      exact ((continuousAt_const.div (hs.pow 2) (pow_ne_zero 2 hs0)).sub continuousAt_const)
+    have hgm : Tendsto (fun s => g (D.m (𝕢 s))) (comap Complex.im atTop) (𝓝 (g (D.m 0))) :=
+      hgc.tendsto.comp (hmA.continuousAt.tendsto.comp hq)
+    have hdiff : Tendsto (fun s => f s - g (D.m (𝕢 s))) (comap Complex.im atTop) (𝓝 0) := by
+      rw [Metric.tendsto_nhds]
+      intro δ hδ
+      obtain ⟨Y, hY⟩ := hconv δ hδ
+      filter_upwards [hsmall, hhigh (Y + B)] with s hs hsY
+      have hT := hTim s hs
+      rw [dist_zero_right]
+      exact hY _ (by linarith) _ (hρ₁m _ hs).1
+    have hf' : Tendsto f (comap Complex.im atTop) (𝓝 (g (D.m 0))) := by
+      have := hdiff.add hgm
+      simpa using this
+    exact tendsto_nhds_unique hlim hf'
+  · -- the identity near the cusp
+    obtain ⟨-, -, hper', -⟩ := D.expansion z hz
+    obtain ⟨hm', -⟩ := D.affine_expansion z hz
+    have hc : cuspExponential z = 𝕢 (cuspParameter z) := by
+      rw [h𝕢, qParam_one_eq]; rfl
+    have heq : W (𝕢 (cuspParameter z)) = f (cuspParameter z) :=
+      Function.Periodic.eq_cuspFunction one_ne_zero hper _
+    rw [hc, heq]
+    simp only [f]
+    unfold weightTwo
+    rw [hm', ← hc, hper', ← unitWeierstrass_neg_period]
+    congr 1
+    ring
+
+end Center.Native.ThetaRecognition
+
+end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
 
 /-- The real discriminant `Im v_c - 6 (Im u)² / Im t` of the shifted native period functions. -/
 def discriminant (c : ℂ) (z : UpperHalfPlane) : ℝ :=
