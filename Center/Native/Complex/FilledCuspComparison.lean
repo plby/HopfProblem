@@ -217,7 +217,7 @@ private theorem isOpenMap_zeroMap : IsOpenMap (zeroMap C ρ hρ hρ1) := by
   exact isOpenMap_zeroLift ρ hρ1 _ (hU.preimage continuous_quot_mk)
 
 /-- The homeomorphism of the zero-corrected filled quotient with the natural cap over `‖t‖ < ρ`. -/
-private def zeroHomeomorph :
+def zeroHomeomorph :
     Filled nativePeriodicFan (scaledCorrection C 0) ρ hρ ≃ₜ NativeFilledNeighborhood ρ :=
   (Equiv.ofBijective _ ⟨zeroMap_injective C ρ hρ hρ1, zeroMap_surjective C ρ hρ hρ1⟩).toHomeomorphOfContinuousOpen
     (continuous_zeroMap C ρ hρ hρ1) (isOpenMap_zeroMap C ρ hρ hρ1)
@@ -262,8 +262,9 @@ end Descent
 
 end ZeroCorrection
 
-/-- (Z) The filled quotient with zero correction is the natural cap over `‖t‖ < ρ`. -/
-private theorem nativeZeroFilled (C : Correction 2) (ρ : ℝ) (hρ : ρ ≤ C.radius) (hρ1 : ρ ≤ 1) (ε : ℝ)
+/-- The filled quotient with zero correction is the natural cap over `‖t‖ < ρ`, compatibly with the
+heights, biholomorphically, and by the native fan homeomorphism on the dense torus. -/
+theorem nativeZeroFilled (C : Correction 2) (ρ : ℝ) (hρ : ρ ≤ C.radius) (hρ1 : ρ ≤ 1) (ε : ℝ)
     (A : FillingData nativePeriodicFan C ρ hρ ε) (ha : (0:ℝ) ∈ Set.Icc (-ε) (1+ε)) :
     ∃ Z : Filled nativePeriodicFan (scaledCorrection C 0) ρ hρ ≃ₜ NativeFilledNeighborhood ρ,
       (∀ x, Center.Native.ToricCap.capHeight (Z x).val =

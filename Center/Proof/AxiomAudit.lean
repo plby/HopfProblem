@@ -5416,6 +5416,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_exists
 #check @Center.Native.Complex.CuspFilling.native_filled_comparison_small
 #print axioms Center.Native.Complex.CuspFilling.native_filled_comparison_small
+#check @Center.Native.Complex.CuspFilling.zeroHomeomorph
+#print axioms Center.Native.Complex.CuspFilling.zeroHomeomorph
+#check @Center.Native.Complex.CuspFilling.nativeZeroFilled
+#print axioms Center.Native.Complex.CuspFilling.nativeZeroFilled
 
 /-! ## `Center.Native.Complex.CuspFraming` (C5-N24) -/
 #check @Center.Native.Complex.CuspFilling.native_zero_framing

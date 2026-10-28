@@ -3348,3 +3348,14 @@ F2–F5 low). Contract: the recertified ledger `8e430113…`; no recorded statem
   4. Drop N39's `∃ H` conjunct (N28 restated; the only Lean warning of the tail) — statement only.
   5. State `nativeAttachmentOf`'s radius bound existentially and make `cuspChartHeight` private —
      statement only.
+- **Made public for the K5 block-sign re-indexing amendment** (`FilledCuspComparison.lean`, same
+  proofs, no statement change, both probed): `zeroHomeomorph : Filled nativePeriodicFan
+  (scaledCorrection C 0) ρ hρ ≃ₜ NativeFilledNeighborhood ρ` and `nativeZeroFilled` (the
+  zero-correction filled quotient is the natural cap over `‖t‖ < ρ`, height-preserving,
+  biholomorphic, by the fan homeomorphism on the dense torus) — to be recorded as C5 outputs; the
+  amendment's N31 composes K5's re-indexing with C5's zero-correction comparison through these two.
+- **Made public by F2/F3** (to be recorded): `Center.Native.Complex.nativeBoundaryMk_surjective`
+  (`BoundaryClass.lean`), `Center.Native.Complex.nativeAnnularEmbedding_mk` (`AnnularComparison.lean`;
+  its statement now names the horocyclic base point `horoPoint P.R _ θ ⟨r, _⟩` instead of the private
+  abbreviation `nativeAnnularBase`, definitionally the same); FREE `ComplexGeometry.hol_comp`,
+  `ComplexGeometry.Bihol.symm`, `ComplexGeometry.Bihol.trans` (`Lib/Geometry/Complex/PeriodBasics.lean`).

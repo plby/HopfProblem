@@ -248,15 +248,16 @@ all earlier "Next" lists.
 - Item 5 (receipt "For the ledger (review fixes)": N15 unconsumed, two periodic fans, `realPeriod_field`,
   review §6 ranks): `3b1c6e4d`.
 - Item 6 (`mathoverflow_1973_of_native_realization` in `W4W1/NativeCircuit.lean`; `P.closed` and
-  `closedCenter` definitionally equal; closure 118869 / 0 Hopf / 0 Shared.Proof.LCP): this commit.
+  `closedCenter` definitionally equal; closure 118869 / 0 Hopf / 0 Shared.Proof.LCP): `938371aa`.
+- Item 6b (`zeroHomeomorph`, `nativeZeroFilled` public in `FilledCuspComparison.lean`): this commit.
 
 ### In progress
 
-- Item 6b.
+- Item 7 (receipt, final gate).
 
 ### Next
 
-- Items 6b (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
+- Item (`zeroHomeomorph`, `nativeZeroFilled` public), 7.
 
 ### Blocked
 
