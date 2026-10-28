@@ -257,3 +257,54 @@ eb058ecd HEAD` holds. Own ledger records unchanged by the recertification (`bd7e
   `holomorphic_log_descent p hs hloc L hL hper`; `peripheral_normal_closure` without `ha hb`; N38's
   two theorems with the `omit` scopes of the new column. All agree with the recert §4 new column.
   The earlier "Missing at HEAD" list is therefore empty at this head.
+
+### Items
+
+| Item | Status | Commit |
+|---|---|---|
+| 0 Build the merged head, integrate the amendment forms | done; green first try, 0 source changes | `b63ed9b1` |
+| 1 Review lows L1–L4 (documentation/ledger) | done (L1 N15 `hp` removed from the unused list; L2 `hol_periodMap` a generalisation, listed as Lib-promotion candidate; L3 consumer-free FREE records and the two frontier-only imports; L4 shadowed `c`) | `9529d465` |
+| 2 Optional tidy of `realPositiveIndex_reindex`/`realInertia_reindex` (L5) | skipped: the review's tidy is a new public FREE lemma in K6's `GraphNormalization.lean` ("realInertia is invariant under coordinate permutation"), which is a public change outside this seat's mandate; a private-only rewrite saves only a few lines. Left for the next K6/K7 amendment. | — |
+| 3 This section, `PROGRESS.md` | done | this commit |
+
+N47 is not implemented (still returned to Stage 1–3; `scratch/N47_draft.lean` untouched).
+
+### Final check and closure lines at the integrated head
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10123 jobs).`; audit lines (across wrapped output, including the
+  chain): 8872 × `[propext, Classical.choice, Quot.sound]`, 262 × `[propext, Quot.sound]`,
+  56 × `[propext]`, 5 × `[Quot.sound]`, 42 × `does not depend on any axioms`; 0 `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9719 jobs).`;
+  only `sorry` warning the sanctioned `Challenge.lean:42:8`.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps: no `Lib/` `.lean` file imports Shared/Hopf/Center/W4W1/Unused; `Shared/` imports
+  no Hopf/Center; `Center/` imports no Hopf; `Unused` is imported only inside `Unused/`; no
+  `sorry`/`axiom`/`opaque`/`native_decide`/`admit` in added `.lean` lines since 146a7854;
+  `git diff --check eb058ecd HEAD` → no output.
+- closure (`scripts/closure_count.lean`), prefixes `Hopf` and `Shared.Proof.LCP`:
+  `Center.Native.mathoverflow_1973_of_native` → `103200 constants`, 0 / 0 (unchanged);
+  `nativePeriodConventionDictionary` → `82474 constants`, 0 / 0 (was 82478: −4, with no K7 source
+  change; the closure meets the amendments only in K6's `GraphNormalization.lean`, whose hygiene
+  rewrite factors the duplicated diagonal-rescaling step of `hermitian_inertia`/`inertia_real_diagonal`
+  into the private `inv_sqrt_abs_mul_self` (now in the closure) and shortens proofs, so the count of
+  auxiliary proof constants drops; none of the changed C3 forms is in this closure — not traced
+  constant by constant); `native_surface_supplier` → `70813 constants`, 0 / 0 (unchanged).
+
+### For the owner
+
+The review's §6 simplifications, one line each, ranked; no decision taken:
+
+1. Close N47 by transporting one base-point marking along paths in the regular locus
+   (`isPathConnected_regularLocus`): mark at an interior point of the fundamental triangle and
+   conjugate by the projected path; this needs only a local rotation/orientation lemma in K6
+   (`cone_order` made public with the clause "the positive meridian about cone value `i` acts with
+   derivative `e^{2πi/a_i}`"), not the theorem on automorphisms of `C₃ * C₄`.
+2. Retire the content-free FREE record N09 and the trivial conjuncts of N08 (the joint transport is
+   the definition `transportedSplitting s = −Js` plus `noether_joint_transport`).
+3. Give N41 one public surface: either the `Dictionary` structure or the 56 theorems, not both
+   (−290 duplicated lines).
+4. N05 and N14 (and `antisymplectic_hermitian`) are true FREE facts with no K7 consumer; the saving
+   is maintenance only.
+
+Fix seat model: Claude Opus 5.5, effort high.

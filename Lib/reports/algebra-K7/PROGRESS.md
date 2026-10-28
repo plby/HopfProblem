@@ -54,6 +54,17 @@ Supplier census: `SUPPLIER_SIGNATURES.txt` (1378/1382 resolve; the 4 missing are
 | B45 | 6f14a3e7 | `Center/Native/Algebra/PeriodConvention.lean` |
 | B46 | 160bc3da | `Center/Native/Algebra/PeriodConvention.lean` |
 
+## Integration and review fixes 2026-10-28
+
+Merge head 993b16b1 (center/native eb058ecd: C3 and K6 amendment packets).
+
+| Item | Commit | Note |
+|---|---|---|
+| 0 integrate the landed C3/K6 amendment forms | b63ed9b1 | green first try, 0 source changes; amended supplier signatures recorded |
+| 1 review lows L1–L4 (receipt) | 9529d465 | documentation only |
+| 2 optional L5 tidy | — | skipped (would be a public K6 lemma) |
+| 3 receipt section, this file | see `git log` | gate green; closure 103200 / 82474 / 70813, 0 Hopf / 0 LCP |
+
 ## In progress
 
 —
