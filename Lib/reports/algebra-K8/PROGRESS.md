@@ -58,7 +58,8 @@ this file. Supplier census: `SUPPLIER_SIGNATURES.txt` (all 129 §4 names resolve
 | B47 | b19938e7 | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; injectivity through `LinearMap.normalized_matrix_kernel_injective` (N25); private helpers `graphBlock`, `splitting`, `periodMatrix_splitting`, `graphBlock_kernel`) |
 | B48 | 2c1b3a31 | `Center/Native/Algebra/ThetaRecognition.lean` |
 | B49 | 87146afe | `Center/Native/Algebra/ThetaRecognition.lean` |
-| B50 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; the K7 `conversion` is literally the N48 body; the dictionary is K7's landed `nativePeriodConventionDictionary`, which does not involve the unlanded K7 N47 outputs) |
+| B50 | e9c265bd | `Center/Native/Algebra/ThetaRecognition.lean` (+1 recorded import; the K7 `conversion` is literally the N48 body; the dictionary is K7's landed `nativePeriodConventionDictionary`, which does not involve the unlanded K7 N47 outputs) |
+| B51 | (this commit) | `Center/Native/Algebra/ThetaRecognition.lean` |
 
 ## In progress
 

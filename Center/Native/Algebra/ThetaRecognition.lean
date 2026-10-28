@@ -2713,3 +2713,27 @@ theorem marking_dictionary (c : ℂ) (hc : Center.Native.Complex.AdmissibleConst
 end Center.Native.ThetaRecognition
 
 end
+
+noncomputable section
+open Set Filter Topology
+open scoped BigOperators Matrix
+set_option autoImplicit false
+namespace Center.Native.ThetaRecognition
+
+/-- In the converted marking of the period dictionary, for an admissible constant:
+`℘(U; T) = 0`, `e^{2πiB} = Ψ(c) odd'(0;T)^4/odd(U;T)^12` and the converted discriminant is
+negative. -/
+theorem converted_marked_identities (c : ℂ) (hc : -minimum < c.im) (z : UpperHalfPlane) :
+    let p := Center.Native.PeriodConvention.conversion (period z, firstAffine z, shifted c z)
+    Elliptic.unitWeierstrass p.2.1 p.1 = 0 ∧
+    Complex.exp (2*Real.pi*Complex.I*p.2.2) = psi c*JacobiTheta.reciprocal p.2.1 p.1 ∧
+    p.2.2.im-6*p.2.1.im^2/p.1.im < 0 := by
+  intro p
+  have hp : p = converted c z := (converted_eq_dictionary c z).symm
+  rw [hp, (converted_sign c z).2]
+  exact ⟨(converted_weierstrass c z).2.2, (converted_theta c z).2.2,
+    neg_neg_iff_pos.mpr ((admissible_iff c).mpr hc z)⟩
+
+end Center.Native.ThetaRecognition
+
+end

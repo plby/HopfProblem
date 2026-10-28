@@ -5032,3 +5032,6 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.ThetaRecognition.converted_eq_dictionary
 #check @Center.Native.ThetaRecognition.marking_dictionary
 #print axioms Center.Native.ThetaRecognition.marking_dictionary
+/-! ## Theta recognition, `Center.Native.Algebra.ThetaRecognition` (K8 N51) -/
+#check @Center.Native.ThetaRecognition.converted_marked_identities
+#print axioms Center.Native.ThetaRecognition.converted_marked_identities
