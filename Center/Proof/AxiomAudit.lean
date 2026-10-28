@@ -125,6 +125,7 @@ import Center.Native.CuspFibre.CupSpecialization
 import Center.Native.CuspFibre.CupSections
 import Center.Native.CuspFibre.IntegralSpecialization
 import Center.Native.Complex.GraphAlgebra
+import Center.Native.Complex.GraphNormalization
 import Center.Native.Algebra.MarkedExtension
 import Center.Native.Algebra.AffineDeckComparison
 import Center.Native.Algebra.ExteriorForm
@@ -4321,3 +4322,30 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Algebra.SmoothFillingGauge.signed_attachment_charge
 #check @Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
 #print axioms Center.Native.Algebra.SmoothFillingGauge.translatedMeridian
+/-! ## Holomorphic graph normalization, `Center.Native.Complex.GraphNormalization` (K6 N47) -/
+#check @Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates
+#print axioms Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates
+#check @Center.Native.Complex.GraphNormalization.nativeCohomologyCoordinates
+#print axioms Center.Native.Complex.GraphNormalization.nativeCohomologyCoordinates
+#check @Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates_tmul
+#print axioms Center.Native.Complex.GraphNormalization.nativeHomologyCoordinates_tmul
+#check @Center.Native.Complex.GraphNormalization.nativeCohomologyCoordinates_tmul
+#print axioms Center.Native.Complex.GraphNormalization.nativeCohomologyCoordinates_tmul
+#check @Center.Native.Complex.GraphNormalization.nativeHomologyForm
+#print axioms Center.Native.Complex.GraphNormalization.nativeHomologyForm
+#check @Center.Native.Complex.GraphNormalization.nativeCohomologyForm
+#print axioms Center.Native.Complex.GraphNormalization.nativeCohomologyForm
+#check @Center.Native.Complex.GraphNormalization.native_form_dictionary
+#print axioms Center.Native.Complex.GraphNormalization.native_form_dictionary
+#check @Center.Native.Complex.GraphNormalization.nativeRealCoordinates
+#print axioms Center.Native.Complex.GraphNormalization.nativeRealCoordinates
+#check @Center.Native.Complex.GraphNormalization.nativeRealCoordinates_tmul
+#print axioms Center.Native.Complex.GraphNormalization.nativeRealCoordinates_tmul
+#check @Center.Native.Complex.GraphNormalization.nativeComplexification
+#print axioms Center.Native.Complex.GraphNormalization.nativeComplexification
+#check @Center.Native.Complex.GraphNormalization.nativeComplexification_tmul
+#print axioms Center.Native.Complex.GraphNormalization.nativeComplexification_tmul
+#check @Center.Native.Complex.GraphNormalization.nativeEvaluation
+#print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation
+#check @Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates
+#print axioms Center.Native.Complex.GraphNormalization.nativeEvaluation_coordinates

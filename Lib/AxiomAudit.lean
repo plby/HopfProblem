@@ -15657,3 +15657,454 @@ is an evidence command rather than library content.
 #print axioms NormalCrossingDeformation.fibreChartedSpace
 #check @NormalCrossingDeformation.fibre_manifold
 #print axioms NormalCrossingDeformation.fibre_manifold
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N01) -/
+#check @HolomorphicGraph.quotientMap
+#print axioms HolomorphicGraph.quotientMap
+#check @HolomorphicGraph.graphFrame
+#print axioms HolomorphicGraph.graphFrame
+#check @HolomorphicGraph.kernelPlane
+#print axioms HolomorphicGraph.kernelPlane
+#check @HolomorphicGraph.rowPlane
+#print axioms HolomorphicGraph.rowPlane
+#check @HolomorphicGraph.quotientMap_apply
+#print axioms HolomorphicGraph.quotientMap_apply
+#check @HolomorphicGraph.graphFrame_apply
+#print axioms HolomorphicGraph.graphFrame_apply
+#check @HolomorphicGraph.kernelPlane_eq_graph
+#print axioms HolomorphicGraph.kernelPlane_eq_graph
+#check @HolomorphicGraph.kernelPlane_eq_range
+#print axioms HolomorphicGraph.kernelPlane_eq_range
+#check @HolomorphicGraph.kernelProjection
+#print axioms HolomorphicGraph.kernelProjection
+#check @HolomorphicGraph.kernelProjection_apply
+#print axioms HolomorphicGraph.kernelProjection_apply
+#check @HolomorphicGraph.rowRestriction
+#print axioms HolomorphicGraph.rowRestriction
+#check @HolomorphicGraph.rowRestriction_apply
+#print axioms HolomorphicGraph.rowRestriction_apply
+#check @HolomorphicGraph.plane_finranks
+#print axioms HolomorphicGraph.plane_finranks
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N02) -/
+#check @HolomorphicGraph.HolVec
+#print axioms HolomorphicGraph.HolVec
+#check @HolomorphicGraph.HolLinear
+#print axioms HolomorphicGraph.HolLinear
+#check @HolomorphicGraph.HolPlane
+#print axioms HolomorphicGraph.HolPlane
+#check @HolomorphicGraph.column_normalization
+#print axioms HolomorphicGraph.column_normalization
+#check @HolomorphicGraph.column_frame_formula
+#print axioms HolomorphicGraph.column_frame_formula
+#check @HolomorphicGraph.holomorphic_kernel
+#print axioms HolomorphicGraph.holomorphic_kernel
+#check @HolomorphicGraph.holVec_iff_c2HolOn
+#print axioms HolomorphicGraph.holVec_iff_c2HolOn
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N03) -/
+#check @HolomorphicGraph.row_normalization
+#print axioms HolomorphicGraph.row_normalization
+#check @HolomorphicGraph.row_frame_formula
+#print axioms HolomorphicGraph.row_frame_formula
+#check @HolomorphicGraph.holomorphic_row
+#print axioms HolomorphicGraph.holomorphic_row
+#check @HolomorphicGraph.kernelPlane_injective
+#print axioms HolomorphicGraph.kernelPlane_injective
+#check @HolomorphicGraph.rowPlane_injective
+#print axioms HolomorphicGraph.rowPlane_injective
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N04) -/
+#check @HolomorphicGraph.quotient_normalization
+#print axioms HolomorphicGraph.quotient_normalization
+#check @HolomorphicGraph.quotient_restriction_iff
+#print axioms HolomorphicGraph.quotient_restriction_iff
+#check @HolomorphicGraph.same_kernel_unique_target
+#print axioms HolomorphicGraph.same_kernel_unique_target
+#check @HolomorphicGraph.quotient_frame_invariance
+#print axioms HolomorphicGraph.quotient_frame_invariance
+#check @HolomorphicGraph.same_kernel_target_holomorphic
+#print axioms HolomorphicGraph.same_kernel_target_holomorphic
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N05) -/
+#check @HolomorphicGraph.HolPlaneOn
+#print axioms HolomorphicGraph.HolPlaneOn
+#check @HolomorphicGraph.graph_domain_open
+#print axioms HolomorphicGraph.graph_domain_open
+#check @HolomorphicGraph.graph_holomorphic_pullback
+#print axioms HolomorphicGraph.graph_holomorphic_pullback
+#check @HolomorphicGraph.relative_normalization
+#print axioms HolomorphicGraph.relative_normalization
+#check @HolomorphicGraph.relative_coordinate_change
+#print axioms HolomorphicGraph.relative_coordinate_change
+#check @HolomorphicGraph.tautological_misses_fixed_chart
+#print axioms HolomorphicGraph.tautological_misses_fixed_chart
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N06) -/
+#check @HolomorphicGraph.annihilator_factorization
+#print axioms HolomorphicGraph.annihilator_factorization
+#check @HolomorphicGraph.annihilator_kernel
+#print axioms HolomorphicGraph.annihilator_kernel
+#check @HolomorphicGraph.annihilator_graph
+#print axioms HolomorphicGraph.annihilator_graph
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N07) -/
+#check @HolomorphicGraph.annihilator_finrank
+#print axioms HolomorphicGraph.annihilator_finrank
+#check @HolomorphicGraph.double_annihilator
+#print axioms HolomorphicGraph.double_annihilator
+#check @HolomorphicGraph.annihilator_row
+#print axioms HolomorphicGraph.annihilator_row
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N08) -/
+#check @HolomorphicGraph.restrictAnnihilator
+#print axioms HolomorphicGraph.restrictAnnihilator
+#check @HolomorphicGraph.restrictAnnihilator_apply
+#print axioms HolomorphicGraph.restrictAnnihilator_apply
+#check @HolomorphicGraph.dual_transversality
+#print axioms HolomorphicGraph.dual_transversality
+#check @HolomorphicGraph.dual_transversality_of_rank
+#print axioms HolomorphicGraph.dual_transversality_of_rank
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N09) -/
+#check @HolomorphicGraph.holomorphic_annihilator
+#print axioms HolomorphicGraph.holomorphic_annihilator
+#check @HolomorphicGraph.perfect_pairing_annihilator
+#print axioms HolomorphicGraph.perfect_pairing_annihilator
+#check @HolomorphicGraph.perfect_pairing_double
+#print axioms HolomorphicGraph.perfect_pairing_double
+#check @HolomorphicGraph.perfect_pairing_complement
+#print axioms HolomorphicGraph.perfect_pairing_complement
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N10) -/
+#check @HolomorphicGraph.annihilator_map
+#print axioms HolomorphicGraph.annihilator_map
+#check @HolomorphicGraph.annihilator_equivariance_iff
+#print axioms HolomorphicGraph.annihilator_equivariance_iff
+#check @HolomorphicGraph.dual_action_pairing
+#print axioms HolomorphicGraph.dual_action_pairing
+#check @HolomorphicGraph.pullback_pairing
+#print axioms HolomorphicGraph.pullback_pairing
+#check @HolomorphicGraph.dual_matrix_dictionary
+#print axioms HolomorphicGraph.dual_matrix_dictionary
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N11) -/
+#check @HolomorphicGraph.blockDenominator
+#print axioms HolomorphicGraph.blockDenominator
+#check @HolomorphicGraph.blockNumerator
+#print axioms HolomorphicGraph.blockNumerator
+#check @HolomorphicGraph.blockTransform
+#print axioms HolomorphicGraph.blockTransform
+#check @HolomorphicGraph.block_factorization
+#print axioms HolomorphicGraph.block_factorization
+#check @HolomorphicGraph.block_domain_iff
+#print axioms HolomorphicGraph.block_domain_iff
+#check @HolomorphicGraph.block_planes
+#print axioms HolomorphicGraph.block_planes
+#check @HolomorphicGraph.active_graph
+#print axioms HolomorphicGraph.active_graph
+#check @HolomorphicGraph.block_transform_holomorphic
+#print axioms HolomorphicGraph.block_transform_holomorphic
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N12) -/
+#check @HolomorphicGraph.block_comp
+#print axioms HolomorphicGraph.block_comp
+#check @HolomorphicGraph.block_inverse
+#print axioms HolomorphicGraph.block_inverse
+#check @HolomorphicGraph.swap_boundary
+#print axioms HolomorphicGraph.swap_boundary
+#check @HolomorphicGraph.block_identity
+#print axioms HolomorphicGraph.block_identity
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N13) -/
+#check @HolomorphicGraph.quotientFactor
+#print axioms HolomorphicGraph.quotientFactor
+#check @HolomorphicGraph.graph_equivariance_iff
+#print axioms HolomorphicGraph.graph_equivariance_iff
+#check @HolomorphicGraph.quotient_cocycle
+#print axioms HolomorphicGraph.quotient_cocycle
+#check @HolomorphicGraph.quotientFactor_holomorphic
+#print axioms HolomorphicGraph.quotientFactor_holomorphic
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N14) -/
+#check @HolomorphicGraph.firstLinearPairing
+#print axioms HolomorphicGraph.firstLinearPairing
+#check @HolomorphicGraph.positiveIndex
+#print axioms HolomorphicGraph.positiveIndex
+#check @HolomorphicGraph.negativeIndex
+#print axioms HolomorphicGraph.negativeIndex
+#check @HolomorphicGraph.inertia
+#print axioms HolomorphicGraph.inertia
+#check @HolomorphicGraph.real_change_conjugation
+#print axioms HolomorphicGraph.real_change_conjugation
+#check @HolomorphicGraph.real_change_transversality
+#print axioms HolomorphicGraph.real_change_transversality
+#check @HolomorphicGraph.transported_pairing
+#print axioms HolomorphicGraph.transported_pairing
+#check @HolomorphicGraph.real_change_inertia
+#print axioms HolomorphicGraph.real_change_inertia
+#check @HolomorphicGraph.transported_isotropy
+#print axioms HolomorphicGraph.transported_isotropy
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N15) -/
+#check @HolomorphicGraph.IsIsotropic
+#print axioms HolomorphicGraph.IsIsotropic
+#check @HolomorphicGraph.IsLagrangian
+#print axioms HolomorphicGraph.IsLagrangian
+#check @HolomorphicGraph.isotropic_half_dim
+#print axioms HolomorphicGraph.isotropic_half_dim
+#check @HolomorphicGraph.graphMatrix
+#print axioms HolomorphicGraph.graphMatrix
+#check @HolomorphicGraph.quotientMatrix
+#print axioms HolomorphicGraph.quotientMatrix
+#check @HolomorphicGraph.isotropic_block_equations
+#print axioms HolomorphicGraph.isotropic_block_equations
+#check @HolomorphicGraph.graph_isotropic_matrix
+#print axioms HolomorphicGraph.graph_isotropic_matrix
+#check @HolomorphicGraph.row_isotropic_matrix
+#print axioms HolomorphicGraph.row_isotropic_matrix
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N16) -/
+#check @HolomorphicGraph.musical
+#print axioms HolomorphicGraph.musical
+#check @HolomorphicGraph.musical_apply
+#print axioms HolomorphicGraph.musical_apply
+#check @HolomorphicGraph.musical_lagrangian
+#print axioms HolomorphicGraph.musical_lagrangian
+#check @HolomorphicGraph.scaled_dual_lagrangian
+#print axioms HolomorphicGraph.scaled_dual_lagrangian
+#check @HolomorphicGraph.musical_matrix
+#print axioms HolomorphicGraph.musical_matrix
+#check @HolomorphicGraph.musical_toMatrix
+#print axioms HolomorphicGraph.musical_toMatrix
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N17) -/
+#check @HolomorphicGraph.CVector
+#print axioms HolomorphicGraph.CVector
+#check @HolomorphicGraph.RVector
+#print axioms HolomorphicGraph.RVector
+#check @HolomorphicGraph.matrixKernel
+#print axioms HolomorphicGraph.matrixKernel
+#check @HolomorphicGraph.matrixRow
+#print axioms HolomorphicGraph.matrixRow
+#check @HolomorphicGraph.realQuotient
+#print axioms HolomorphicGraph.realQuotient
+#check @HolomorphicGraph.real_transversality
+#print axioms HolomorphicGraph.real_transversality
+#check @HolomorphicGraph.conjugate_graph_mem
+#print axioms HolomorphicGraph.conjugate_graph_mem
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N18) -/
+#check @HolomorphicGraph.realQuotientInverse
+#print axioms HolomorphicGraph.realQuotientInverse
+#check @HolomorphicGraph.realQuotient_inverse
+#print axioms HolomorphicGraph.realQuotient_inverse
+#check @HolomorphicGraph.realQuotientInverse_smooth
+#print axioms HolomorphicGraph.realQuotientInverse_smooth
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N19) -/
+#check @HolomorphicGraph.groupedOrder
+#print axioms HolomorphicGraph.groupedOrder
+#check @HolomorphicGraph.interleave
+#print axioms HolomorphicGraph.interleave
+#check @HolomorphicGraph.interleave_apply
+#print axioms HolomorphicGraph.interleave_apply
+#check @HolomorphicGraph.real_determinant_orders
+#print axioms HolomorphicGraph.real_determinant_orders
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N20) -/
+#check @HolomorphicGraph.graphComplexStructure
+#print axioms HolomorphicGraph.graphComplexStructure
+#check @HolomorphicGraph.graphComplexStructure_square
+#print axioms HolomorphicGraph.graphComplexStructure_square
+#check @HolomorphicGraph.graphComplexStructure_eigen
+#print axioms HolomorphicGraph.graphComplexStructure_eigen
+#check @HolomorphicGraph.graphComplexStructure_unique
+#print axioms HolomorphicGraph.graphComplexStructure_unique
+#check @HolomorphicGraph.graphComplexStructure_smooth
+#print axioms HolomorphicGraph.graphComplexStructure_smooth
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N21) -/
+#check @HolomorphicGraph.kernelHermitian
+#print axioms HolomorphicGraph.kernelHermitian
+#check @HolomorphicGraph.hermitian_radical
+#print axioms HolomorphicGraph.hermitian_radical
+#check @HolomorphicGraph.realConjugation
+#print axioms HolomorphicGraph.realConjugation
+#check @HolomorphicGraph.intrinsicHermitian
+#print axioms HolomorphicGraph.intrinsicHermitian
+#check @HolomorphicGraph.intrinsic_hermitian_radical
+#print axioms HolomorphicGraph.intrinsic_hermitian_radical
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N22) -/
+#check @HolomorphicGraph.rowHermitian
+#print axioms HolomorphicGraph.rowHermitian
+#check @HolomorphicGraph.musical_hermitian_scale
+#print axioms HolomorphicGraph.musical_hermitian_scale
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N23) -/
+#check @HolomorphicGraph.hermitian_inertia
+#print axioms HolomorphicGraph.hermitian_inertia
+#check @HolomorphicGraph.inertia_congruence
+#print axioms HolomorphicGraph.inertia_congruence
+#check @HolomorphicGraph.inertia_scaling
+#print axioms HolomorphicGraph.inertia_scaling
+#check @HolomorphicGraph.inertia_locally_constant
+#print axioms HolomorphicGraph.inertia_locally_constant
+#check @HolomorphicGraph.inertia_connected
+#print axioms HolomorphicGraph.inertia_connected
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N24) -/
+#check @HolomorphicGraph.realPositiveIndex
+#print axioms HolomorphicGraph.realPositiveIndex
+#check @HolomorphicGraph.realInertia
+#print axioms HolomorphicGraph.realInertia
+#check @HolomorphicGraph.graph_metric
+#print axioms HolomorphicGraph.graph_metric
+#check @HolomorphicGraph.graph_metric_pairing
+#print axioms HolomorphicGraph.graph_metric_pairing
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N25) -/
+#check @HolomorphicGraph.split_symplectic_graph
+#print axioms HolomorphicGraph.split_symplectic_graph
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N26) -/
+#check @HolomorphicGraph.weightedCross
+#print axioms HolomorphicGraph.weightedCross
+#check @HolomorphicGraph.weightedForm
+#print axioms HolomorphicGraph.weightedForm
+#check @HolomorphicGraph.weightedGraph
+#print axioms HolomorphicGraph.weightedGraph
+#check @HolomorphicGraph.weighted_locus
+#print axioms HolomorphicGraph.weighted_locus
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N27) -/
+#check @HolomorphicGraph.weightedSymplecticGraph
+#print axioms HolomorphicGraph.weightedSymplecticGraph
+#check @HolomorphicGraph.weighted_coordinates
+#print axioms HolomorphicGraph.weighted_coordinates
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N28) -/
+#check @HolomorphicGraph.weighted_determinants
+#print axioms HolomorphicGraph.weighted_determinants
+#check @HolomorphicGraph.weighted_complete_square
+#print axioms HolomorphicGraph.weighted_complete_square
+#check @HolomorphicGraph.weighted_sign_dictionary
+#print axioms HolomorphicGraph.weighted_sign_dictionary
+#check @HolomorphicGraph.weighted_zero_t
+#print axioms HolomorphicGraph.weighted_zero_t
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N29) -/
+#check @RiemannSurface.invariant_neighborhood
+#print axioms RiemannSurface.invariant_neighborhood
+#check @RiemannSurface.invariant_local_quotient
+#print axioms RiemannSurface.invariant_local_quotient
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N30) -/
+#check @RiemannSurface.effective_rotation
+#print axioms RiemannSurface.effective_rotation
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N31) -/
+#check @RiemannSurface.quotient_separation
+#print axioms RiemannSurface.quotient_separation
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N32) -/
+#check @RiemannSurface.quotient_countability
+#print axioms RiemannSurface.quotient_countability
+#check @RiemannSurface.quotient_open_countability
+#print axioms RiemannSurface.quotient_open_countability
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N33) -/
+#check @RiemannSurface.coarseAtlas
+#print axioms RiemannSurface.coarseAtlas
+#check @RiemannSurface.coarse_chart_holomorphic
+#print axioms RiemannSurface.coarse_chart_holomorphic
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N34) -/
+#check @RiemannSurface.discrete_complement_connected
+#print axioms RiemannSurface.discrete_complement_connected
+#check @RiemannSurface.surface_cover_prerequisites
+#print axioms RiemannSurface.surface_cover_prerequisites
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N37) -/
+#check @RiemannSurface.covering_hausdorff
+#print axioms RiemannSurface.covering_hausdorff
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N40) -/
+#check @RiemannSurface.punctured_domain_not_simplyConnected
+#print axioms RiemannSurface.punctured_domain_not_simplyConnected
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N41) -/
+#check @RiemannSurface.plane_pullback
+#print axioms RiemannSurface.plane_pullback
+#check @RiemannSurface.local_graph_pullback
+#print axioms RiemannSurface.local_graph_pullback
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N42) -/
+#check @RiemannSurface.equivariant_plane_descent
+#print axioms RiemannSurface.equivariant_plane_descent
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N43) -/
+#check @RiemannSurface.essentialGraph
+#print axioms RiemannSurface.essentialGraph
+#check @RiemannSurface.essential_graph_invariant
+#print axioms RiemannSurface.essential_graph_invariant
+#check @RiemannSurface.essential_graph_no_extension
+#print axioms RiemannSurface.essential_graph_no_extension
+#check @RiemannSurface.continuous_extension_unique
+#print axioms RiemannSurface.continuous_extension_unique
+#check @RiemannSurface.extension_equivariant
+#print axioms RiemannSurface.extension_equivariant
+#check @RiemannSurface.lineTopology
+#print axioms RiemannSurface.lineTopology
+#check @RiemannSurface.graphLineCompactification
+#print axioms RiemannSurface.graphLineCompactification
+#check @RiemannSurface.graphLineCompactification_submodule
+#print axioms RiemannSurface.graphLineCompactification_submodule
+#check @RiemannSurface.essential_graph_no_projective_extension
+#print axioms RiemannSurface.essential_graph_no_projective_extension
+#check @RiemannSurface.holomorphic_plane_extension_unique
+#print axioms RiemannSurface.holomorphic_plane_extension_unique
+#check @RiemannSurface.holomorphic_plane_extension_equivariant
+#print axioms RiemannSurface.holomorphic_plane_extension_equivariant
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N44) -/
+#check @RiemannSurface.holomorphic_logarithm
+#print axioms RiemannSurface.holomorphic_logarithm
+#check @RiemannSurface.logarithm_periods
+#print axioms RiemannSurface.logarithm_periods
+#check @RiemannSurface.logarithm_descent_iff
+#print axioms RiemannSurface.logarithm_descent_iff
+#check @RiemannSurface.holomorphic_log_descent
+#print axioms RiemannSurface.holomorphic_log_descent
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N36) -/
+#check @RiemannSurface.PathCover
+#print axioms RiemannSurface.PathCover
+#check @RiemannSurface.pathCoverNeighborhood
+#print axioms RiemannSurface.pathCoverNeighborhood
+#check @RiemannSurface.pathCoverTopology
+#print axioms RiemannSurface.pathCoverTopology
+#check @RiemannSurface.pathCoverBase
+#print axioms RiemannSurface.pathCoverBase
+#check @RiemannSurface.pathCoverProjection
+#print axioms RiemannSurface.pathCoverProjection
+#check @RiemannSurface.pathCoverAtlas
+#print axioms RiemannSurface.pathCoverAtlas
+#check @RiemannSurface.universal_path_cover
+#print axioms RiemannSurface.universal_path_cover
+#check @RiemannSurface.intermediateMap
+#print axioms RiemannSurface.intermediateMap
+#check @RiemannSurface.intermediate_cover
+#print axioms RiemannSurface.intermediate_cover
+#check @RiemannSurface.holomorphic_cover_localInverse
+#print axioms RiemannSurface.holomorphic_cover_localInverse
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N38) -/
+#check @RiemannSurface.surface_fundamentalGroup_countable
+#print axioms RiemannSurface.surface_fundamentalGroup_countable
+#check @RiemannSurface.path_cover_countability
+#print axioms RiemannSurface.path_cover_countability
+#check @RiemannSurface.overlap_components_countable
+#print axioms RiemannSurface.overlap_components_countable
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N39) -/
+#check @RiemannSurface.TraversalGroup
+#print axioms RiemannSurface.TraversalGroup
+#check @RiemannSurface.endpointHom
+#print axioms RiemannSurface.endpointHom
+#check @RiemannSurface.endpointHom_apply
+#print axioms RiemannSurface.endpointHom_apply
+#check @RiemannSurface.prepend
+#print axioms RiemannSurface.prepend
+#check @RiemannSurface.traversal_mul
+#print axioms RiemannSurface.traversal_mul
+#check @RiemannSurface.intermediate_equivariance
+#print axioms RiemannSurface.intermediate_equivariance
+#check @RiemannSurface.endpoint_exact
+#print axioms RiemannSurface.endpoint_exact
+#check @RiemannSurface.intermediateRel
+#print axioms RiemannSurface.intermediateRel
+#check @RiemannSurface.intermediateQuotientEquiv
+#print axioms RiemannSurface.intermediateQuotientEquiv
+#check @RiemannSurface.intermediateQuotientEquiv_mk
+#print axioms RiemannSurface.intermediateQuotientEquiv_mk
+#check @RiemannSurface.intermediateQuotientAtlas
+#print axioms RiemannSurface.intermediateQuotientAtlas
+#check @RiemannSurface.intermediate_quotient_biholomorphic
+#print axioms RiemannSurface.intermediate_quotient_biholomorphic
+#check @RiemannSurface.intermediate_quotient_projection_holomorphic
+#print axioms RiemannSurface.intermediate_quotient_projection_holomorphic
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N45) -/
+#check @RiemannSurface.TwicePuncturedPlane
+#print axioms RiemannSurface.TwicePuncturedPlane
+#check @RiemannSurface.IsPositiveMeridian
+#print axioms RiemannSurface.IsPositiveMeridian
+#check @RiemannSurface.IsPositiveInfinityMeridian
+#print axioms RiemannSurface.IsPositiveInfinityMeridian
+#check @RiemannSurface.pair_of_pants_marking
+#print axioms RiemannSurface.pair_of_pants_marking
+#check @RiemannSurface.traversalMap
+#print axioms RiemannSurface.traversalMap
+#check @RiemannSurface.traversalMap_apply
+#print axioms RiemannSurface.traversalMap_apply
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.Surface.Covering` (K6 N46) -/
+#check @RiemannSurface.peripheral_normal_closure
+#print axioms RiemannSurface.peripheral_normal_closure
