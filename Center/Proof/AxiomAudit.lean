@@ -208,6 +208,7 @@ import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.FixedCarrierTopology
 import Center.Native.Complex.MarkedPeriods
 import Center.Native.Complex.PeriodicFan
+import Center.Native.Complex.MarkedOpenCenter
 
 /-!
 # Axiom probes for the center construction's declarations under `Center/Proof`
@@ -5301,3 +5302,10 @@ when their files went to `Hopf/Proof` (review of 2026-10-04, F6); with them ever
 #print axioms Center.Native.Complex.FixedCarrier.signedNativePeriodicFan
 #check @Center.Native.Complex.FixedCarrier.signedNativePeriodicFan_spec
 #print axioms Center.Native.Complex.FixedCarrier.signedNativePeriodicFan_spec
+/-! ## `Center.Native.Complex.MarkedOpenCenter` -/
+#check @Center.Native.Complex.FixedCarrier.markedOpenAtlas
+#print axioms Center.Native.Complex.FixedCarrier.markedOpenAtlas
+#check @Center.Native.Complex.FixedCarrier.markedOpenAtlas_eq
+#print axioms Center.Native.Complex.FixedCarrier.markedOpenAtlas_eq
+#check @Center.Native.Complex.FixedCarrier.markedOpen_projection
+#print axioms Center.Native.Complex.FixedCarrier.markedOpen_projection

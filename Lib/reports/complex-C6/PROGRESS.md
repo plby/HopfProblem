@@ -17,10 +17,11 @@ Each boundary is one commit whose subject names it; `git log --oneline` gives th
 - C6-N20 (`Lib/Geometry/Complex/RadialObstruction.lean`): commit "feat(Lib): flat radial map and a rank obstruction to local diffeomorphisms".
 - C6-N07 (`Lib/Geometry/Complex/LogarithmicBound.lean`, `Center/Native/Complex/MarkedPeriods.lean`): commit "feat(Center): constructed marked periods and one common small radius".
 - C6-N08 (`Center/Native/Complex/PeriodicFan.lean`): commit "feat(Center): the native fan as a periodic fan with block -B₀".
+- C6-N09 (`Center/Native/Complex/MarkedOpenCenter.lean`): commit "feat(Center): the constructed open center".
 
 ## Next
 
-N09 (`MarkedOpenCenter.lean`, draft in tree), N05, N10; then the final gate.
+N05, N10; then the final gate.
 
 ## Blocked / waiting
 

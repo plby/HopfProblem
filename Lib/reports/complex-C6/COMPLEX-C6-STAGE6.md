@@ -167,3 +167,11 @@ the arguments here are self-contained. Imports beyond the record's field: `Cente
 `Lib.Geometry.Complex.Cusp.PeriodicFan`. All helpers private. Focused check `lake.sh build
 Center.Native.Complex.PeriodicFan Center.Proof.AxiomAudit`: exit 0; `#print axioms` of both outputs:
 `[propext, Classical.choice, Quot.sound]`.
+
+### C6-N09 — `Center/Native/Complex/MarkedOpenCenter.lean` (new, legacy)
+
+Outputs `markedOpenAtlas` (literally `constructedOpenAtlas c hc`), `markedOpenAtlas_eq` (`rfl`),
+`markedOpen_projection` (C3 `open_projection_holomorphic` at `constructedPeriodInput c hc`). The record's
+C4 finite-point suppliers are not needed for these three statements. Import added:
+`Center.Native.Complex.PeriodOpenCenter`. Focused check `lake.sh build Center.Native.Complex.MarkedOpenCenter
+Center.Proof.AxiomAudit`: exit 0; `#print axioms` of all three: `[propext, Classical.choice, Quot.sound]`.

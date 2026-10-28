@@ -204,6 +204,7 @@ import Center.Native.Algebra.ThetaRecognition
 import Center.Native.Complex.FixedCarrierTopology
 import Center.Native.Complex.MarkedPeriods
 import Center.Native.Complex.PeriodicFan
+import Center.Native.Complex.MarkedOpenCenter
 
 /-!
 # `Center`: material specific to the center construction
