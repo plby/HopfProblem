@@ -21,7 +21,8 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 | B11 | 1b4c060f | Lib.Geometry.Complex.GraphNormalization |
 | B12 | 17e70e39 | Lib.Geometry.Complex.GraphNormalization |
 | B13 | cd36c140 | Lib.Geometry.Complex.GraphNormalization |
-| B14 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
+| B14 | afd59c4e | Lib.Geometry.Complex.GraphNormalization |
+| B15 | (the commit adding this line) | Lib.Geometry.Complex.GraphNormalization |
 
 ## In progress
 
@@ -29,7 +30,7 @@ Brief: `/home/goblin/seats/briefs/stage6-algebra-K6.md`. Ledger
 
 ## Next
 
-- B15 (N15: polynomial isotropic and Lagrangian loci).
+- B16 (N16: scaled musical duality).
 
 ## Blocked / returns
 

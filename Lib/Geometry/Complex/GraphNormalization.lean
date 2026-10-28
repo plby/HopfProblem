@@ -1719,4 +1719,103 @@ theorem transported_isotropy (K M : Matrix (Fin n) (Fin n) ℝ)
 
 end N14
 
+section N15
+variable {E : Type u} [AddCommGroup E] [Module ℂ E]
+
+/-- A subspace is isotropic for a bilinear form when the form vanishes on it. -/
+def IsIsotropic (Q : LinearMap.BilinForm ℂ E) (P : Submodule ℂ E) : Prop :=
+  ∀ x ∈ P, ∀ y ∈ P, Q x y = 0
+
+/-- A subspace is Lagrangian when it is its own orthogonal. -/
+def IsLagrangian (Q : LinearMap.BilinForm ℂ E) (P : Submodule ℂ E) : Prop :=
+  ∀ x : E, (∀ y ∈ P, Q x y = 0) ↔ x ∈ P
+
+/-- For a nondegenerate alternating form, a half-dimensional subspace is isotropic exactly when
+it is Lagrangian. -/
+theorem isotropic_half_dim [FiniteDimensional ℂ E] (Q : LinearMap.BilinForm ℂ E)
+    (hQ : Q.IsAlt) (hn : Q.Nondegenerate) (P : Submodule ℂ E)
+    (hd : 2 * Module.finrank ℂ P = Module.finrank ℂ E) :
+    IsIsotropic Q P ↔ IsLagrangian Q P := by
+  constructor
+  · intro hiso
+    have hle : P ≤ Q.orthogonal P := fun x hx y hy => hiso y hy x hx
+    have heq : Q.orthogonal P = P := (Submodule.eq_of_le_of_finrank_eq hle (by
+      rw [LinearMap.BilinForm.finrank_orthogonal hn]; omega)).symm
+    intro x
+    constructor
+    · intro hx
+      rw [← heq]
+      exact fun y hy => hQ.isRefl _ _ (hx y hy)
+    · intro hx y hy
+      exact hiso x hx y hy
+  · intro hlag x hx y hy
+    exact (hlag x).2 hx y hy
+
+variable {n : ℕ}
+
+/-- The column frame `(1, -Z)` as a matrix. -/
+def graphMatrix (Z : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n ⊕ Fin n) (Fin n) ℂ :=
+  Matrix.fromRows 1 (-Z)
+
+/-- The quotient matrix `[Z, 1]`. -/
+def quotientMatrix (Z : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n ⊕ Fin n) ℂ :=
+  Matrix.fromCols Z 1
+
+/-- The isotropy equations of the graph and row frames for block forms. -/
+theorem isotropic_block_equations (Z K₁₁ K₁₂ K₂₂ B₁₁ B₁₂ B₂₂ : Matrix (Fin n) (Fin n) ℂ) :
+    (graphMatrix Z).transpose * Matrix.fromBlocks K₁₁ K₁₂ (-K₁₂.transpose) K₂₂ * graphMatrix Z =
+      K₁₁ - K₁₂*Z + Z.transpose*K₁₂.transpose + Z.transpose*K₂₂*Z ∧
+    quotientMatrix Z * Matrix.fromBlocks B₁₁ B₁₂ (-B₁₂.transpose) B₂₂ * (quotientMatrix Z).transpose =
+      Z*B₁₁*Z.transpose + Z*B₁₂ - B₁₂.transpose*Z.transpose + B₂₂ := by
+  refine ⟨?_, ?_⟩
+  · rw [graphMatrix, Matrix.transpose_fromRows, Matrix.fromCols_mul_fromBlocks,
+      Matrix.fromCols_mul_fromRows]
+    simp only [Matrix.transpose_one, Matrix.transpose_neg, Matrix.one_mul, Matrix.mul_one,
+      Matrix.neg_mul, Matrix.mul_neg, neg_neg, Matrix.add_mul, Matrix.mul_assoc]
+    abel
+  · rw [quotientMatrix, Matrix.transpose_fromCols, Matrix.fromCols_mul_fromBlocks,
+      Matrix.fromCols_mul_fromRows]
+    simp only [Matrix.transpose_one, Matrix.one_mul, Matrix.mul_one, Matrix.neg_mul,
+      Matrix.add_mul, Matrix.mul_assoc]
+    abel
+
+omit [AddCommGroup E] [Module ℂ E] in
+/-- The bilinear pairing `(Ax)ᵀ K (Ay)` vanishes identically exactly when `Aᵀ K A = 0`. -/
+private theorem frame_pairing_zero_iff {I J : Type*} [Fintype I] [Fintype J] [DecidableEq J]
+    (A : Matrix I J ℂ) (K : Matrix I I ℂ) :
+    (∀ x y : J → ℂ, dotProduct (A.mulVec x) (K.mulVec (A.mulVec y)) = 0) ↔
+      A.transpose * K * A = 0 := by
+  have key : ∀ x y : J → ℂ, dotProduct (A.mulVec x) (K.mulVec (A.mulVec y)) =
+      dotProduct x ((A.transpose * K * A).mulVec y) := by
+    intro x y
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec x A.transpose,
+      Matrix.vecMul_transpose]
+  simp only [key]
+  constructor
+  · intro h
+    ext i j
+    have := h (Pi.single i 1) (Pi.single j 1)
+    simpa [Matrix.mulVec_single, dotProduct_single] using this
+  · intro h x y
+    simp [h]
+
+/-- Isotropy of the graph plane in matrix form. -/
+theorem graph_isotropic_matrix (Z : Matrix (Fin n) (Fin n) ℂ)
+    (K : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) :
+    (∀ x y : Fin n → ℂ,
+      dotProduct ((graphMatrix Z).mulVec x) (K.mulVec ((graphMatrix Z).mulVec y)) = 0) ↔
+      (graphMatrix Z).transpose*K*graphMatrix Z = 0 :=
+  frame_pairing_zero_iff _ _
+
+/-- Isotropy of the row plane in matrix form. -/
+theorem row_isotropic_matrix (Z : Matrix (Fin n) (Fin n) ℂ)
+    (B : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ) :
+    (∀ x y : Fin n → ℂ,
+      dotProduct ((quotientMatrix Z).transpose.mulVec x)
+        (B.mulVec ((quotientMatrix Z).transpose.mulVec y)) = 0) ↔
+      quotientMatrix Z*B*(quotientMatrix Z).transpose = 0 := by
+  rw [frame_pairing_zero_iff, Matrix.transpose_transpose]
+
+end N15
+
 end HolomorphicGraph

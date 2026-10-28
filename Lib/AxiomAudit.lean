@@ -15454,3 +15454,22 @@ is an evidence command rather than library content.
 #print axioms HolomorphicGraph.real_change_inertia
 #check @HolomorphicGraph.transported_isotropy
 #print axioms HolomorphicGraph.transported_isotropy
+
+/-! ## Holomorphic graph normalization, `Lib.Geometry.Complex.GraphNormalization` (K6 N15) -/
+
+#check @HolomorphicGraph.IsIsotropic
+#print axioms HolomorphicGraph.IsIsotropic
+#check @HolomorphicGraph.IsLagrangian
+#print axioms HolomorphicGraph.IsLagrangian
+#check @HolomorphicGraph.isotropic_half_dim
+#print axioms HolomorphicGraph.isotropic_half_dim
+#check @HolomorphicGraph.graphMatrix
+#print axioms HolomorphicGraph.graphMatrix
+#check @HolomorphicGraph.quotientMatrix
+#print axioms HolomorphicGraph.quotientMatrix
+#check @HolomorphicGraph.isotropic_block_equations
+#print axioms HolomorphicGraph.isotropic_block_equations
+#check @HolomorphicGraph.graph_isotropic_matrix
+#print axioms HolomorphicGraph.graph_isotropic_matrix
+#check @HolomorphicGraph.row_isotropic_matrix
+#print axioms HolomorphicGraph.row_isotropic_matrix
