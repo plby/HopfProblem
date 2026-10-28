@@ -137,14 +137,15 @@ Fix seat (Claude Opus 5.5). Brief `/home/goblin/seats/briefs/fix-stage6-algebra-
 |---|---|---|
 | 1 F1 hoist punctured-disc winding helpers | see `git log` | new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean`; both private copies removed; 324 public types and definition values of Covering / MeridianEndpoint / PeriodConvention hash-identical before and after |
 | 2 F2–F4 PeriodConvention tidy and N47a docstrings | see `git log` | reuse `regularLocus_pathConnected` twice; drop no-op `let := h`; eight mathematical docstrings; public types and values unchanged |
+| 3 F5, D1–D3 ledger/receipt notes | see `git log` | receipt section "Review fixes 2026-10-29 (N47 packet)": For the ledger / For the owner; no Lean change |
 
 ### In progress
 
-Item 3.
+Item 4.
 
 ### Next
 
-Item 4 (receipt section), final gate.
+Final gate and receipt items list.
 
 ### Blocked
 

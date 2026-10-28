@@ -508,3 +508,56 @@ unchanged. The four boundary commits are ready for coordinator review and merge;
 this seat has neither merged nor pushed.
 
 Model and effort: codex (xhigh). Emotional state: +90.
+
+## Review fixes 2026-10-29 (N47 packet)
+
+Fix seat: Claude Opus 5.5. Review: `/home/goblin/s6-notes/review/stage6-algebra-K7-N47-FABLE-REVIEW.md`
+(MERGEABLE WITH FIXES; F1 medium, F2–F5 low; decisions D1–D4). Base head `37fcdebc`.
+No recorded public statement changed: the type of every public declaration of
+`Lib.Geometry.Complex.Surface.Covering`, `Lib.Geometry.Complex.Surface.MeridianEndpoint` and
+`Center.Native.Algebra.PeriodConvention` (324 constants), together with the value of every public
+definition among them, has the same expression hash before and after the fixes.
+
+### For the ledger
+
+- **F1 dedup (K6 N45/N46, K7 N47R).** The 23 punctured-disc winding helpers that were private,
+  verbatim-identical copies in `Lib/Geometry/Complex/Surface/Covering.lean` and
+  `Lib/Geometry/Complex/Surface/MeridianEndpoint.lean` now exist once, as public declarations of
+  the new FREE module `Lib/Geometry/Complex/Surface/PuncturedDiscWinding.lean` (namespace
+  `RiemannSurface.PuncturedDisc`; imports `Mathlib.Analysis.Complex.CoveringMap`,
+  `Mathlib.Topology.Homotopy.Lifting`, `Lib.Topology.Homotopy.PuncturedPlaneCyclic`,
+  `Lib.AlgebraicTopology.FundamentalGroup.MapOfEq`; registered in `Lib.lean`, probed in
+  `Lib/AxiomAudit.lean`). Both files import it; both private copies are gone (same statements, same
+  proofs). Only statement adjustments: `pDisc` and `circle_in_pDisc` write the twice-punctured plane
+  as the subtype `{z : ℂ // z ≠ 0 ∧ z ≠ 1}` it abbreviates (the module precedes `Covering.lean`,
+  which defines the abbreviation), and `quotient_symm_trans'` is stated for an arbitrary
+  topological space. The K6 N45/N46 records (`Covering.lean`) and the K7 N47R record
+  (`MeridianEndpoint.lean`) gain a dependency on this module. New public names:
+  `RiemannSurface.PuncturedDisc.quotient_symm_trans'`, `period_zsmul_inj`, `periodIndex`,
+  `periodIndex_eq`, `windingHom`, `windingHom_mk`, `cPath`, `exp_log_real`, `pDisc`, `pDisc_ne`,
+  `pDiscCoord`, `pDiscWind`, `pDiscHomeomorph`, `pDisc_cyclic`, `pDisc_eq_pow`, `deck_conj`,
+  `deck_translate`, `quotient_cast_cast_self`, `deck_of_path`, `windingHom_conj`,
+  `pDisc_pathConnected`, `pDisc_circle_wind`, `circle_in_pDisc` (all in `RiemannSurface.PuncturedDisc`).
+- **F5 / D1 (N47b dependencies).** N47b consumes `Monoid.Coprod.conjugate_factors_generate_iff`
+  directly (in the private `endpoint_common_conjugator`), together with `effective_rotation`,
+  `endpoint_exact`, `pair_of_pants_marking`, the two N47R conjugation lemmas and the native
+  derivative, stabilizer and coordinate facts. It does not consume `Γ.lift`, `Γ.lift_a₁`,
+  `Γ.lift_a₂`, `Γ.hom_ext`, `MonoidHom.ext_multiplicative_zmod`, nor
+  `Monoid.Coprod.surjective_factorwise_conjugate_is_inner`. Coordinator decision D1: the latter stays
+  in Lib as library-grade, unconsumed mathematics (P029), not moved to `Unused/`.
+- **D3 (textbook, no Lean change).** The textbook's P031 should cite P028 directly: conjugate the
+  generating endpoint pair `(g a₁ g⁻¹, h a₂ h⁻¹)` by `g⁻¹`, apply P028 to `t = g⁻¹h` to get `t = ab`,
+  and take `w = ga`; P029 becomes a remark. This is the route the Lean proof takes.
+
+### For the owner
+
+The review's §6 ranking, one line each, no decision requested:
+
+1. Dedup of the punctured-disc winding toolkit — done here (F1).
+2. Textbook P031 through P028 directly — already the Lean route; textbook note under D3.
+3. Upstream N47F to Mathlib: the `Monoid.Coprod ≃* CoprodI` bridge is an explicit Mathlib TODO
+   (`Mathlib/GroupTheory/Coprod/Basic.lean:114`), and Mathlib has no generation criterion for
+   conjugated factors.
+4. Path-transport route for N47b — rejected by the reviewer; it presupposes a compatible marking.
+5. N47R without the winding machinery — no change; the current route is shorter with item 1.
+6. P032 by torsion — already the simplest; no change.
