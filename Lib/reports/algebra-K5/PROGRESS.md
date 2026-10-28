@@ -54,7 +54,7 @@ Receipt: `ALGEBRA-K5-STAGE6.md`; supplier census: `SUPPLIER-SIGNATURES.md`.
 
 ## Next
 
-- No boundary with inputs at head remains; comprehensive gate and final report.
+- No boundary with inputs at head remains; comprehensive gate green at `ddec630e` (receipt "Final check"). Next work arrives only with K4 N18/N60 or C5 landing.
 
 ## Blocked / waiting
 

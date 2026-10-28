@@ -126,4 +126,52 @@ Summary of the missing ones:
 
 ## Returns and supplier waits
 
-(filled per boundary below)
+Returns: none. Every implemented record elaborated as stated (recorded-but-unneeded hypotheses noted per
+boundary above); no Stage-5 return.
+
+Supplier waits (ruling (a); the names are not at head `7c957af8`):
+
+- B03 (N03, partial): own output `ZMod.signed_residue_bijective` committed; `ZMod.signed_crt`,
+  `ZMod.signed_bezout_normalizer` are K4 N18 (on `seat/stage6-algebra-K4`, not merged).
+- B08, B09, B10, B31 (N08, N09, N10, N31): C5 records `ComplexGeometry.CuspFilling.*`,
+  `Center.Native.Complex.CuspFilling.*`, `Center.Native.Complex.nativeSmoothFan`,
+  `Center.Native.Complex.NativeFanIndex` (C5 Stage 6 not landed).
+- B43 (N43): K4 N60 `Center.Native.Algebra.NoetherComplement.geometric_charge`,
+  `Center.Native.Algebra.NoetherComplement.signed_unit_framing`.
+- B46 (N46): needs B31 and B43. B49 (N49): needs B43 and B46.
+
+## Final check (head `ddec630e` + this receipt)
+
+- `lake.sh build Lib Shared Center Unused Lib.AxiomAudit Center.Proof.AxiomAudit W4W1` →
+  `Build completed successfully (10035 jobs).` 7889 axiom lines (wrapped lists joined): 7564 ×
+  `[propext, Classical.choice, Quot.sound]`, 225 × `[propext, Quot.sound]`, 53 × `[propext]`, 5 ×
+  `[Quot.sound]`, 42 × none; nothing outside the allowed three, no `sorryAx`.
+- chain `lake.sh build Solution S6Shortcuts S6 Challenge` → `Build completed successfully (9698 jobs).`;
+  only the sanctioned `Challenge.lean:42:8` `sorry` warning.
+- `python3 scripts/lib_stock_census.py --check` → `ratchet PASS: 38 <= baseline 1648`.
+- isolation greps empty (`Lib` → Shared/Hopf/Center/W4W1, `Shared` → Hopf/Center, `Center` → Hopf;
+  only `Unused/` and `Unused.lean` import Unused); no `sorry`/`axiom`/`opaque`/`native_decide` in the
+  changed `.lean` files; `git diff --check 7c957af8 HEAD` empty.
+- closure (`scripts/closure_count.lean`): `Center.Native.mathoverflow_1973_of_native` → `103200 constants,
+  0 from modules with prefix Shared.Proof.LCP` / `0 … Hopf` (unchanged; K5 adds no input to it). The
+  packet's main CHARGED output (N49) is a supplier wait; the largest implemented CHARGED outputs:
+  `Center.Native.Algebra.SmoothFillingGauge.AnnularAttachment.restrictionDiffeomorph` (B44) → 52894 / 0 /
+  0; `Center.Native.Algebra.SmoothFillingGauge.global_translation_finite_lifts` (B37) → 31407 / 0 / 0.
+
+## For the ledger
+
+- Recorded hypotheses the proofs do not need (kept, `linter.unusedVariables` off per declaration): B06
+  `hr₀`, `hr₁`, `hzero`; B07 `J`, `hJ`, `hI`, `hpJ`, `hrho`; B20 `hA`, `hM`, `hv`; B35 `hm`.
+- Recorded N04 (`SmoothLocalization.partition`, `cutoff`) is not used by N06, and N05
+  `compact_trajectory_continuation` is not used by N07 (N07 uses only `exists_smooth_local_flow`).
+- Recorded `open` lines that do not elaborate with the recorded imports: B01, B26, B35, B41, B47 (notes
+  above); added imports for B01, B19, B20, B35, B37, B41.
+- `fibreChartedSpace` carries `@[instance_reducible]`.
+
+## For the owner
+
+- Nothing to decide. Six boundaries wait on K4 (N18, N60) and C5; when K4 merges, its N18 file and this
+  branch's `Lib/Data/ZMod/SignedChineseRemainder.lean` must be concatenated.
+
+Model and effort: Claude Opus 5.5 (implementation, high effort), including the fresh agent that resumed
+at `64cc1aa4` on 2026-10-28.
