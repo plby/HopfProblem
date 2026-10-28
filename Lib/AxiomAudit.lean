@@ -15747,3 +15747,19 @@ is an evidence command rather than library content.
 #print axioms ComplexGeometry.Finite.discProjection_reduced_fibre
 #check @ComplexGeometry.Finite.affineAction_fst
 #print axioms ComplexGeometry.Finite.affineAction_fst
+#check @ComplexGeometry.Finite.restrictedAction
+#print axioms ComplexGeometry.Finite.restrictedAction
+#check @ComplexGeometry.Finite.restrictedAction_formula
+#print axioms ComplexGeometry.Finite.restrictedAction_formula
+#check @ComplexGeometry.Finite.preciselyInvariantAtlas
+#print axioms ComplexGeometry.Finite.preciselyInvariantAtlas
+#check @ComplexGeometry.Finite.restrictedAction_free_proper
+#print axioms ComplexGeometry.Finite.restrictedAction_free_proper
+#check @ComplexGeometry.Finite.preciselyInvariantImage
+#print axioms ComplexGeometry.Finite.preciselyInvariantImage
+#check @ComplexGeometry.Finite.preciselyInvariantHomeomorph
+#print axioms ComplexGeometry.Finite.preciselyInvariantHomeomorph
+#check @ComplexGeometry.Finite.preciselyInvariantHomeomorph_mk
+#print axioms ComplexGeometry.Finite.preciselyInvariantHomeomorph_mk
+#check @ComplexGeometry.Finite.preciselyInvariant_biholomorphic
+#print axioms ComplexGeometry.Finite.preciselyInvariant_biholomorphic

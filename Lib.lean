@@ -940,6 +940,7 @@ import Lib.Topology.Algebra.AffineTranslationConjugacy
 import Lib.Geometry.Complex.ProperQuotient
 import Lib.Geometry.Complex.FiniteAffine
 import Lib.Geometry.Complex.DiscQuotient
+import Lib.Geometry.Complex.PreciselyInvariant
 
 /-!
 # Reusable V10 Section 6 library
