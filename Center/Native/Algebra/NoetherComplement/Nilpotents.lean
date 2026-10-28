@@ -6,6 +6,7 @@ Authors: Fabian Franz
 import Center.Native.Algebra.ProjectorExchangeCore
 import Center.Native.Algebra.NoetherComplement.CoreFlag
 import Center.Native.Algebra.SquareZeroQuotient
+import Center.Native.Algebra.NoetherComplement.CoreInverse
 
 /-!
 # Values of the nilpotents
@@ -26,26 +27,6 @@ open scoped BigOperators
 
 open _root_.Center.Native.ProjectorExchangeCore
 
-private theorem apply_basis' (f : Module.End ℤ U_V) (j : Fin 2) :
-    f (basisV j) = ∑ i, LinearMap.toMatrix basisV basisV f i j • basisV i := by
-  conv_lhs => rw [← Matrix.toLin_toMatrix basisV basisV f]
-  rw [Matrix.toLin_self]
-
-private theorem range_n' : LinearMap.range n = Submodule.span ℤ {basisV 0} := by
-  have h0 : n (basisV 0) = 0 := by
-    rw [apply_basis', Fin.sum_univ_two, native_pair_matrices.2.2]; simp
-  have h1 : n (basisV 1) = basisV 0 := by
-    rw [apply_basis', Fin.sum_univ_two, native_pair_matrices.2.2]; simp
-  apply le_antisymm
-  · rintro _ ⟨z, rfl⟩
-    have hz : z = basisV.repr z 0 • basisV 0 + basisV.repr z 1 • basisV 1 := by
-      conv_lhs => rw [← basisV.sum_repr z]
-      rw [Fin.sum_univ_two]
-    rw [hz, map_add, map_smul, map_smul, h0, h1, smul_zero, zero_add]
-    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
-  · rw [Submodule.span_le, Set.singleton_subset_iff]
-    exact ⟨basisV 1, h1⟩
-
 /-- The values of the nilpotents and the parity obstruction on `K`. -/
 theorem nilpotent_values :
     N_V ![0,0,0,1] = vγ ∧ N_V ![0,0,1,0] = -![0,1,0,0] ∧
@@ -65,7 +46,7 @@ theorem nilpotent_values :
     have hr : ({basisV 0} : Set U_V) = Set.range (basisV ∘ ![0]) := by
       ext z
       simp [eq_comm]
-    rw [range_n', hr, finrank_span_eq_card hli, Fintype.card_fin]
+    rw [native_primitive_inverse.1, hr, finrank_span_eq_card hli, Fintype.card_fin]
   · rintro ⟨x, hx⟩
     have h := congrFun hx 1
     rw [N_Lambda, Matrix.toLin'_apply] at h

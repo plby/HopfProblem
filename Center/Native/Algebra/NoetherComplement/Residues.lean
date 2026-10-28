@@ -102,14 +102,11 @@ theorem residue_orbit (a b : ℤ) :
     ((a-(4*a+3*b) : ℤ) : ZMod 3) = 0 ∧
     ((b+(4*a+3*b) : ℤ) : ZMod 4) = 0 ∧
     (∀ z : ℤ, ((z : ZMod 3) = 0 ∧ (z : ZMod 4) = 0) ↔ (12 : ℤ) ∣ z) := by
-  refine ⟨?_, ?_, fun z => ?_⟩
-  · rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-    exact ⟨-a - b, by push_cast; ring⟩
-  · rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-    exact ⟨a + b, by push_cast; ring⟩
-  · rw [ZMod.intCast_zmod_eq_zero_iff_dvd, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    omega
+  obtain ⟨h₃, h₄⟩ := ZMod.signed_bezout_normalizer 3 4 (-1) 1 a b (by norm_num)
+  have hz : (1 * ((4 : ℕ) : ℤ) * a - -1 * ((3 : ℕ) : ℤ) * b) = 4*a+3*b := by push_cast; ring
+  rw [hz] at h₃ h₄
+  refine ⟨by push_cast at h₃ ⊢; exact h₃, by push_cast at h₄ ⊢; exact h₄, fun z => ?_⟩
+  simpa using (ZMod.signed_crt 3 4 (by decide) 0 0).2 z
 
 end
 end Center.Native.Algebra.NoetherComplement
