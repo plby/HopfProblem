@@ -910,6 +910,7 @@ import Lib.Topology.MappingTorus.Convention
 import Lib.Topology.Toric.LogarithmicShear
 import Lib.Geometry.Manifold.SmoothLocalization
 import Lib.Geometry.Manifold.Flow.Continuation
+import Lib.Geometry.Manifold.Flow.NormalCrossingDeformation
 import Lib.Topology.Covering.CyclicAffine
 import Lib.Topology.Covering.FreeProductDiagonal
 import Lib.LinearAlgebra.InvariantTransvection

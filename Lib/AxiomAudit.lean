@@ -15252,3 +15252,34 @@ is an evidence command rather than library content.
 #print axioms Glue.pieceDiffeomorph
 #check @Glue.pieceDiffeomorph_values
 #print axioms Glue.pieceDiffeomorph_values
+
+/-! ## Smooth filling gauge: `Lib.Geometry.Manifold.Flow.NormalCrossingDeformation` (B06) -/
+
+#check @NormalCrossingDeformation.Family
+#print axioms NormalCrossingDeformation.Family
+#check @NormalCrossingDeformation.Model
+#print axioms NormalCrossingDeformation.Model
+#check @NormalCrossingDeformation.TangentToBranches
+#print axioms NormalCrossingDeformation.TangentToBranches
+#check @NormalCrossingDeformation.relative_field
+#print axioms NormalCrossingDeformation.relative_field
+#check @NormalCrossingDeformation.Family.centered
+#print axioms NormalCrossingDeformation.Family.centered
+#check @NormalCrossingDeformation.Family.charts
+#print axioms NormalCrossingDeformation.Family.charts
+#check @NormalCrossingDeformation.Family.coordinates
+#print axioms NormalCrossingDeformation.Family.coordinates
+#check @NormalCrossingDeformation.Family.height
+#print axioms NormalCrossingDeformation.Family.height
+#check @NormalCrossingDeformation.Family.height_chart
+#print axioms NormalCrossingDeformation.Family.height_chart
+#check @NormalCrossingDeformation.Family.height_smooth
+#print axioms NormalCrossingDeformation.Family.height_smooth
+#check @NormalCrossingDeformation.Family.mk
+#print axioms NormalCrossingDeformation.Family.mk
+#check @NormalCrossingDeformation.Family.parameter
+#print axioms NormalCrossingDeformation.Family.parameter
+#check @NormalCrossingDeformation.Family.parameter_chart
+#print axioms NormalCrossingDeformation.Family.parameter_chart
+#check @NormalCrossingDeformation.Family.parameter_smooth
+#print axioms NormalCrossingDeformation.Family.parameter_smooth
