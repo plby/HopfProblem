@@ -600,4 +600,167 @@ theorem rowPlane_injective : Function.Injective (rowPlane : (U →ₗ[ℂ] W) �
 
 end N03
 
+section N04
+variable {H : Type h} [NormedAddCommGroup H] [NormedSpace ℂ H]
+variable {S : Type s} [TopologicalSpace S] [ChartedSpace H S]
+variable {U : Type u} {W : Type v} {F : Type w} {F' : Type w'}
+variable [AddCommGroup U] [Module ℂ U] [AddCommGroup W] [Module ℂ W]
+variable [AddCommGroup F] [Module ℂ F] [AddCommGroup F'] [Module ℂ F']
+variable [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F]
+
+omit [FiniteDimensional ℂ U] [FiniteDimensional ℂ W] [FiniteDimensional ℂ F] in
+/-- For a holomorphic family of linear maps between spaces of equal dimension, the points where
+it is bijective form an open set, on which the pointwise inverse is holomorphic. -/
+private theorem HolLinear.local_inverse {V V' : Type*} [AddCommGroup V] [Module ℂ V]
+    [AddCommGroup V'] [Module ℂ V'] [FiniteDimensional ℂ V] [FiniteDimensional ℂ V']
+    {L : S → V →ₗ[ℂ] V'} {O : Set S} (hL : HolLinear (H := H) L O) (hO : IsOpen O)
+    (hd : Module.finrank ℂ V = Module.finrank ℂ V') :
+    IsOpen (O ∩ {s | Function.Bijective (L s)}) ∧
+    ∃ G : S → V' →ₗ[ℂ] V, HolLinear (H := H) G (O ∩ {s | Function.Bijective (L s)}) ∧
+      ∀ s, Function.Bijective (L s) →
+        (G s).comp (L s) = LinearMap.id ∧ (L s).comp (G s) = LinearMap.id := by
+  classical
+  let φ : V' ≃ₗ[ℂ] V := (LinearEquiv.ofFinrankEq _ _ hd).symm
+  let b := Module.finBasis ℂ V
+  have hbij : ∀ s, Function.Bijective (L s) ↔
+      (LinearMap.toMatrix b b (φ.toLinearMap.comp (L s))).det ≠ 0 := by
+    intro s
+    rw [LinearMap.det_toMatrix, ← isUnit_iff_ne_zero, ← LinearMap.isUnit_iff_isUnit_det,
+      Module.End.isUnit_iff, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      EquivLike.comp_bijective]
+  have hc : ContinuousOn (fun s => (LinearMap.toMatrix b b (φ.toLinearMap.comp (L s))).det) O :=
+    (cHol_det fun i j => (HolLinear.comp (holLinear_const φ.toLinearMap O) hL).toMatrix b b i j).continuousOn
+  refine ⟨?_, ?_⟩
+  · have := hc.isOpen_inter_preimage hO (isOpen_compl_singleton (x := (0 : ℂ)))
+    convert this using 2
+    ext s
+    exact hbij s
+  · let G : S → V' →ₗ[ℂ] V := fun s =>
+      if hb : Function.Bijective (L s) then (LinearEquiv.ofBijective _ hb).symm.toLinearMap
+      else 0
+    have hG : ∀ s, Function.Bijective (L s) →
+        (G s).comp (L s) = LinearMap.id ∧ (L s).comp (G s) = LinearMap.id := by
+      intro s hb
+      refine ⟨LinearMap.ext fun v => ?_, LinearMap.ext fun v => ?_⟩
+      · simp only [G, dif_pos hb, LinearMap.comp_apply]
+        exact (LinearEquiv.ofBijective _ hb).symm_apply_apply v
+      · simp only [G, dif_pos hb, LinearMap.comp_apply, LinearEquiv.coe_coe]
+        exact (LinearEquiv.ofBijective _ hb).apply_symm_apply v
+    exact ⟨G, (hL.mono Set.inter_subset_left).inverse hd fun s hs => (hG s hs.2).1, hG⟩
+
+/-- Normalization of a holomorphic family of quotient maps whose restriction to `W` is an
+isomorphism: `(Π|_W)⁻¹ Π = [Z, 1]` with the holomorphic `Z = (Π|_W)⁻¹ Π|_U`. -/
+theorem quotient_normalization [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] (piq : S → (U × W) →ₗ[ℂ] F)
+    (hpiq : HolLinear (H := H) piq Set.univ)
+    (e : S → W ≃ₗ[ℂ] F) (he : ∀ s w, e s w = piq s (0,w)) :
+    HolLinear (H := H) (fun s => (e s).symm.toLinearMap.comp
+      ((piq s).comp (LinearMap.inl ℂ U W))) Set.univ ∧
+    ∀ s, (e s).symm.toLinearMap.comp (piq s) =
+      quotientMap ((e s).symm.toLinearMap.comp ((piq s).comp (LinearMap.inl ℂ U W))) := by
+  refine ⟨holLinear_of_local fun s => ⟨⊤, trivial, ?_⟩, fun s => ?_⟩
+  · rw [TopologicalSpace.Opens.coe_top]
+    have hinr : HolLinear (H := H) (fun t => (piq t).comp (LinearMap.inr ℂ U W)) Set.univ :=
+      hpiq.comp (holLinear_const _ _)
+    have hinv : HolLinear (H := H) (fun t => (e t).symm.toLinearMap) Set.univ :=
+      hinr.inverse (e s).finrank_eq fun t _ => LinearMap.ext fun w => by
+        simp only [LinearMap.comp_apply, LinearMap.inr_apply, LinearEquiv.coe_coe,
+          LinearMap.id_apply, ← he]
+        exact (e t).symm_apply_apply w
+    exact hinv.comp (hpiq.comp (holLinear_const _ _))
+  · refine LinearMap.ext fun x => ?_
+    obtain ⟨u, w⟩ := x
+    have h1 : ((u, w) : U × W) = (u, 0) + (0, w) := by simp
+    rw [LinearMap.comp_apply, h1, map_add, ← he, map_add, LinearEquiv.coe_coe,
+      LinearEquiv.symm_apply_apply]
+    simp [quotientMap]
+
+/-- For a quotient map onto a space of the dimension of `W`, bijectivity on `W` is transversality
+of the kernel to `W`. -/
+theorem quotient_restriction_iff (piq : (U × W) →ₗ[ℂ] F)
+    (hd : Module.finrank ℂ F = Module.finrank ℂ W) :
+    Function.Bijective (piq.comp (LinearMap.inr ℂ U W)) ↔
+      Disjoint piq.ker (LinearMap.inr ℂ U W).range := by
+  constructor
+  · intro hb
+    rw [Submodule.disjoint_def]
+    rintro x hx ⟨w, rfl⟩
+    have : w = 0 := hb.1 (show piq.comp (LinearMap.inr ℂ U W) w =
+      piq.comp (LinearMap.inr ℂ U W) 0 by rw [map_zero]; exact LinearMap.mem_ker.1 hx)
+    simp [this]
+  · intro hdis
+    have hi : Function.Injective (piq.comp (LinearMap.inr ℂ U W)) := by
+      rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro w hw
+      have := (Submodule.disjoint_def.1 hdis) (LinearMap.inr ℂ U W w) hw ⟨w, rfl⟩
+      simpa using this
+    exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd.symm).1 hi⟩
+
+/-- Two surjections with the same kernel differ by a unique isomorphism of their targets. -/
+theorem same_kernel_unique_target [FiniteDimensional ℂ F'] (piq : (U × W) →ₗ[ℂ] F) (piq' : (U × W) →ₗ[ℂ] F')
+    (hs : Function.Surjective piq) (hs' : Function.Surjective piq') (hk : piq.ker = piq'.ker) :
+    ∃! e : F ≃ₗ[ℂ] F', e.toLinearMap.comp piq = piq' := by
+  refine ⟨(piq.quotKerEquivOfSurjective hs).symm.trans ((Submodule.quotEquivOfEq _ _ hk).trans
+    (piq'.quotKerEquivOfSurjective hs')), ?_, fun e' he' => ?_⟩
+  · refine LinearMap.ext fun x => ?_
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.trans_apply]
+    rw [show (piq.quotKerEquivOfSurjective hs).symm (piq x) = Submodule.Quotient.mk x from
+      (LinearEquiv.symm_apply_eq _).2 (LinearMap.quotKerEquivOfSurjective_apply_mk _ _ _).symm]
+    rw [Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk]
+  · refine LinearEquiv.ext fun y => ?_
+    obtain ⟨x, rfl⟩ := hs y
+    have h1 := LinearMap.congr_fun he' x
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h1
+    rw [h1, LinearEquiv.trans_apply, LinearEquiv.trans_apply,
+      show (piq.quotKerEquivOfSurjective hs).symm (piq x) = Submodule.Quotient.mk x from
+      (LinearEquiv.symm_apply_eq _).2 (LinearMap.quotKerEquivOfSurjective_apply_mk _ _ _).symm,
+      Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk]
+
+/-- The normalized quotient map does not depend on the choice of a quotient frame. -/
+theorem quotient_frame_invariance [FiniteDimensional ℂ F'] (piq : (U × W) →ₗ[ℂ] F)
+    (e : W ≃ₗ[ℂ] F) (k : F ≃ₗ[ℂ] F') :
+    (e.trans k).symm.toLinearMap.comp (k.toLinearMap.comp piq) =
+      e.symm.toLinearMap.comp piq := by
+  ext x <;> simp
+
+/-- Two holomorphic families of surjections with the same kernels differ by a unique holomorphic
+family of isomorphisms of their targets. -/
+theorem same_kernel_target_holomorphic [FiniteDimensional ℂ H] [IsManifold 𝓘(ℂ,H) 1 S] [T2Space S] [SecondCountableTopology S] [FiniteDimensional ℂ F']
+    (piq : S → (U × W) →ₗ[ℂ] F) (piq' : S → (U × W) →ₗ[ℂ] F')
+    (hpiq : HolLinear (H := H) piq Set.univ) (hpiq' : HolLinear (H := H) piq' Set.univ)
+    (hs : ∀ s, Function.Surjective (piq s)) (hs' : ∀ s, Function.Surjective (piq' s))
+    (hk : ∀ s, (piq s).ker = (piq' s).ker) :
+    ∃! e : S → F ≃ₗ[ℂ] F', HolLinear (H := H) (fun s => (e s).toLinearMap) Set.univ ∧
+      ∀ s, (e s).toLinearMap.comp (piq s) = piq' s := by
+  classical
+  choose e he hu using fun s => same_kernel_unique_target (piq s) (piq' s) (hs s) (hs' s) (hk s)
+  refine ⟨e, ⟨holLinear_of_local fun s₀ => ?_, he⟩, fun e' h' => funext fun s => hu s _ (h'.2 s)⟩
+  obtain ⟨C, hC⟩ := Submodule.exists_isCompl (piq s₀).ker
+  let L : S → C →ₗ[ℂ] F := fun s => (piq s).comp C.subtype
+  have hL0 : Function.Bijective (L s₀) := by
+    refine ⟨?_, fun y => ?_⟩
+    · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+      intro x hx
+      exact Subtype.ext ((Submodule.disjoint_def.1 hC.disjoint) _ hx x.2)
+    · obtain ⟨x, rfl⟩ := hs s₀ y
+      have hx : x ∈ (piq s₀).ker ⊔ C := by rw [hC.sup_eq_top]; exact Submodule.mem_top
+      obtain ⟨k, hk', c, hc', hkc⟩ := Submodule.mem_sup.1 hx
+      refine ⟨⟨c, hc'⟩, ?_⟩
+      simp only [L, LinearMap.comp_apply, Submodule.subtype_apply, ← hkc, map_add,
+        LinearMap.mem_ker.1 hk', zero_add]
+  have hd : Module.finrank ℂ C = Module.finrank ℂ F := (LinearEquiv.ofBijective _ hL0).finrank_eq
+  have hLhol : HolLinear (H := H) L Set.univ := hpiq.comp (holLinear_const _ _)
+  obtain ⟨hopen, G, hG, hGL⟩ := hLhol.local_inverse isOpen_univ hd
+  refine ⟨⟨_, hopen⟩, ⟨trivial, hL0⟩, ?_⟩
+  have h' : HolLinear (H := H) (fun s => (piq' s).comp (C.subtype.comp (G s)))
+      (Set.univ ∩ {s | Function.Bijective (L s)}) :=
+    (hpiq'.mono Set.inter_subset_left).comp ((holLinear_const C.subtype _).comp hG)
+  refine h'.congr fun s hs' => LinearMap.ext fun y => ?_
+  have hLG := LinearMap.congr_fun (hGL s hs'.2).2 y
+  simp only [LinearMap.comp_apply, LinearMap.id_apply, L, Submodule.subtype_apply] at hLG
+  have := LinearMap.congr_fun (he s) ((G s y : C) : U × W)
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hLG] at this
+  simpa using this
+
+end N04
+
 end HolomorphicGraph
